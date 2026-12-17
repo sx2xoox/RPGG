@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import signal
 import json
 import os
 import re
@@ -203,15 +204,20 @@ class Session:
 
     def acquire_lock(self, timeout: float):
         self.lock_fd = open(LOCK_PATH, "a")
-        deadline = time.time() + timeout
-        while True:
-            try:
-                fcntl.flock(self.lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return
-            except BlockingIOError:
-                if time.time() > deadline:
-                    raise RuntimeError("test server lock busy (tools/test-server.sh running?)")
-                time.sleep(1)
+        # Blocking flock (woken by the kernel on release, like tools/test-server.sh) instead of 1 s polling,
+        # which lost every hand-off to blocking waiters; SIGALRM enforces the timeout.
+        def _expired(*_):
+            raise TimeoutError
+
+        previous = signal.signal(signal.SIGALRM, _expired)
+        signal.setitimer(signal.ITIMER_REAL, max(1.0, timeout))
+        try:
+            fcntl.flock(self.lock_fd, fcntl.LOCK_EX)
+        except TimeoutError:
+            raise RuntimeError("test server lock busy (tools/test-server.sh running?)") from None
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
 
     def deploy_plugin(self):
         """Copy the already-built plugin jar into the server (no build; run gradle first)."""
@@ -374,8 +380,16 @@ class Session:
             if src and Path(src).exists():
                 lines = Path(src).read_text(errors="replace").splitlines()
                 (self.out / dst).write_text("\n".join(lines[-max(1, self.args.log_lines):]) + "\n")
+        # release only now: the next waiter truncates qa-session.log / qa-client.log as soon as it gets the lock
+        self.release_lock()
         log(f"{status}: {len([e for e in self.events if e['step'] == 'screenshot'])} screenshots in {self.out}")
         return 0 if status == "ok" else 1
+
+    def release_lock(self):
+        if self.lock_fd:
+            fcntl.flock(self.lock_fd, fcntl.LOCK_UN)
+            self.lock_fd.close()
+            self.lock_fd = None
 
     def shutdown(self):
         try:
@@ -390,9 +404,6 @@ class Session:
             self.client.stop()
         if self.server:
             self.server.stop()
-        if self.lock_fd:
-            fcntl.flock(self.lock_fd, fcntl.LOCK_UN)
-            self.lock_fd.close()
 
 
 def main():

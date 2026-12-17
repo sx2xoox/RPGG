@@ -1112,13 +1112,15 @@ def cowl(band, k=None, ident=None, opts=None):
         m.add((6, 12.5, 8), (10, 13.5, 13), name="peak2",
               faces={"north": drawn("5555", k), "east": drawn("55566", k), "west": drawn("66555", k),
                      "up": drawn("5555\n5665\n6666\n6666\n6666", k), "south": drawn("6666", k), "down": "skip"})
-        m.add((6.5, 9, 13), (9.5, 13, 14), name="tail1",
+        # the tail lies on the back of the cowl (a gap behind it read as a loose stick from the side; a light tip
+        # read as a lone dot between the shoulders - armor-worn critique)
+        m.add((6.5, 9, 12), (9.5, 13, 13), name="tail1",
               faces={"south": drawn("666\n676\n777\n777", k), "east": drawn("6\n7\n7\n8", k),
                      "west": drawn("6\n7\n7\n8", k), "up": drawn("566", k), "down": drawn("888", k),
                      "north": drawn("777\n777\n888\n888", k)})
-        m.add((7, 6, 13.25), (9, 9, 14.25), name="tail2",
-              faces={"south": drawn("77\n78\n8A", k), "east": drawn("7\n8\nA", k), "west": drawn("7\n8\nA", k),
-                     "down": drawn("AG", k), "north": drawn("88\n88\n88", k)})
+        m.add((7, 6, 12), (9, 9, 13), name="tail2",
+              faces={"south": drawn("77\n78\n88", k), "east": drawn("7\n8\n8", k), "west": drawn("7\n8\n8", k),
+                     "down": drawn("88", k), "north": drawn("88\n88\n88", k)})
     else:
         m.add((6, 13, 8), (10, 14, 12), name="peak2",
               faces={"north": drawn("5555", k), "south": drawn("6666", k), "east": drawn("5566", k),
@@ -1160,10 +1162,12 @@ def cowl(band, k=None, ident=None, opts=None):
                 down="J")
     if o.get("tassels"):
         for i, (x0, z0, h) in enumerate(((4, 2.75, 3), (10.5, 2.75, 2), (7, 12.75, 3))):
+            # the back tassel ends dark: a void-lit tip between the shoulders read as a lone dot (critique)
+            tip, tip_s = ("x", "y") if i < 2 else ("8", "8")
             box(m, k, (x0, 2.5 - h, z0), (x0 + 1, 2.5, z0 + 0.5), f"tassel{i}",
-                north="\n".join(["7"] + ["8"] * (h - 2) + ["x"]),
-                south="\n".join(["7"] + ["8"] * (h - 2) + ["y"]), east="\n".join(["7"] + ["8"] * (h - 2) + ["y"]),
-                west="\n".join(["7"] + ["8"] * (h - 2) + ["y"]), down="x")
+                north="\n".join(["7"] + ["8"] * (h - 2) + [tip]),
+                south="\n".join(["7"] + ["8"] * (h - 2) + [tip_s]), east="\n".join(["7"] + ["8"] * (h - 2) + [tip_s]),
+                west="\n".join(["7"] + ["8"] * (h - 2) + [tip_s]), down=tip)
     m.display = HEAD_DISPLAY
     return m, f"Hermit's cowl ({band} robe): {doc_line(cowl.__doc__, band)}."
 

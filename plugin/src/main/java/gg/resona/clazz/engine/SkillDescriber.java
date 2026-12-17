@@ -107,10 +107,17 @@ public final class SkillDescriber {
         String indent = depth == 0 ? "" : "  ".repeat(depth);
         for (SkillAction a : actions) {
             Component c = switch (a) {
-                case SkillAction.Damage d -> line(d.dot() ? "clazz.desc.damage_dot" : "clazz.desc.damage",
-                        pair(d.coefficient().at(r), d.coefficient().at(n), PCT, next && changes(d.coefficient(), r, n)),
-                        Text.ph("element", Messages.get("combat.element." + d.element().name().toLowerCase(Locale.ROOT))
-                                .color(Text.color(d.element().name().toLowerCase(Locale.ROOT)))));
+                case SkillAction.Damage d -> {
+                    Component dl = line(d.dot() ? "clazz.desc.damage_dot" : "clazz.desc.damage",
+                            pair(d.coefficient().at(r), d.coefficient().at(n), PCT, next && changes(d.coefficient(), r, n)),
+                            Text.ph("element", Messages.get("combat.element." + d.element().name().toLowerCase(Locale.ROOT))
+                                    .color(Text.color(d.element().name().toLowerCase(Locale.ROOT)))));
+                    // a second hit centred ahead of the caster (whip tip) would otherwise read as a duplicate line
+                    if (d.selector() != null && d.selector().offset() > 0) {
+                        dl = dl.append(Messages.get("clazz.desc.offset", Text.ph("n", Formats.decimal(d.selector().offset()))));
+                    }
+                    yield dl;
+                }
                 case SkillAction.Heal h -> support("clazz.desc.heal", h.coefficient(), h.percent(), r, n, next);
                 case SkillAction.Shield sh -> line("clazz.desc.shield_line", support("clazz.desc.shield", sh.coefficient(), sh.percent(), r, n, next),
                         Text.ph("duration", pair(sh.duration().at(r), sh.duration().at(n), SEC, next && changes(sh.duration(), r, n))));

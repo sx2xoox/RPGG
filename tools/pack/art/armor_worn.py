@@ -233,6 +233,29 @@ class Worn:
                     g[2 + y][24 + x] = ch
         return self
 
+    def paint(self, part, face, art, x0=0, y0=0, layer="humanoid"):
+        """Overlay a decal on one face after the template is drawn: rows of key letters, '_' keeps the texel
+        below, '.' clears it. Arms / legs carry it on both limbs (mirrored UVs); body 'right' does not touch
+        'left' (paint both for a symmetric detail)."""
+        u, v, w, h = face_rects(part)[face]
+        g = self.grid[layer]
+        for y, r in enumerate(_rows(art)):
+            for x, ch in enumerate(r):
+                if ch == "_":
+                    continue
+                X, Y = x0 + x, y0 + y
+                if not (0 <= X < w and 0 <= Y < h):
+                    raise ValueError(f"{self.id}: decal outside {part}.{face} at {X},{Y}")
+                g[v + Y][u + X] = ch
+        return self
+
+    def recolor(self, part, face, cells, layer="humanoid"):
+        """Set listed texels of one face: cells = {(x, y): key}."""
+        u, v, w, h = face_rects(part)[face]
+        for (x, y), ch in cells.items():
+            self.grid[layer][v + y][u + x] = ch
+        return self
+
     # -- output
     def pixels(self, layer):
         out = []

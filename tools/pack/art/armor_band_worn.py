@@ -24,7 +24,7 @@ a b c cloth (a mid, b dark, c light), x y buckle / gem / glow, l m strap leather
 from __future__ import annotations
 
 from armor_hero_worn import _heavy_boots, _heavy_head, _heavy_legs
-from armor_worn import wraps
+from armor_worn import face_rects, grain, wraps
 
 MAIL = {"M": ("2", "3"), "N": ("3", "4")}
 
@@ -43,7 +43,7 @@ HK = {
                "a": "cloth.1", "b": "cloth.0", "c": "cloth.2",
                "x": "bronze.3", "y": "bronze.1", "l": "leather.1", "m": "leather.0",
                "B": "bronze.3", "C": "bronze.2", "D": "bronze.1", "E": "bronze.0"},
-    "rustwood": {"w": "steel.3", "1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "rust.0",
+    "rustwood": {"w": "steel.2", "1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "rust.0",
                  "p": "steel.2", "q": "steel.1", "r": "steel.0",
                  "a": "uncommon.1", "b": "uncommon.0", "c": "xp.1",
                  "x": "bronze.3", "y": "bronze.1", "l": "wood.1", "m": "wood.0",
@@ -254,7 +254,7 @@ wwww wwww 1111 wwww
 2112 2112 2222 2112
 3223 3223 3333 3223
 4334 4334 4444 4334
-4..4 4..4 4444 4..4
+4NN4 4NN4 4444 4NN4
 MMMM MMMM NNNN MMMM
 MMMM MMMM NNNN MMMM
 NNNN NNNN NNNN NNNN
@@ -460,6 +460,7 @@ def heavy(W, band):
     else:
         _heavy_boots(w)
         _tasset_legs(w, band)
+        knee_motif(w, band)
     return w
 
 
@@ -522,6 +523,7 @@ NNNN NNNN NNNN NNNN
         _fields_boots(w)
     else:
         _heavy_boots(w)
+        knee_motif(w, band)
     _heavy_legs(w, tabard=True)
     hem = "DCCCCCCCCC\nDEDDDDDDDD\n..........\n..........\n.........."
     if band == "mire":
@@ -697,6 +699,7 @@ NNNN NNNNNNNN NNNNNNNN
 6666
 6666
 """)
+    light_motif(w, band)
     return w
 
 
@@ -831,6 +834,7 @@ bbbb bbbbbbbb bbbbbbbb
     inner = ["7777", "7777", "7877", "7877", "7877", "7877", "8888", "8888", "8888", "8888", "8888", "8888"]
     back = ["6766", "6766", "6766", "6766", "6766", "6766", "6766", "7877", "7877", "7877", "7877", "8888"]
     w.legs(sides="\n".join(" ".join(t) for t in zip(outer, front, inner, back)), top="\n".join(["6666"] * 4))
+    robe_motif(w, band)
     return w
 
 
@@ -890,6 +894,8 @@ BCCB BCCB CCCC BCCB
 4334 4334 4444 4334
 """)
     _heavy_boots(w)
+    # the cracked bell on the greaves as on the vambraces (set table: the bell on every piece)
+    w.paint("leg", "front", "_BC_\nBCDD", 0, 8)
     _tasset_legs(w, "belfry")
     return w
 
@@ -958,6 +964,207 @@ def set_prism_sage(W):
                 note="Prism sage (robe set): cold white silk over a set-teal inner robe, violet binding, a rosary "
                      "of spectrum beads (red, yellow, cyan)")
 
+
+# ============================================================================================ band motifs
+# The light / robe templates and the plate legs are shared by every band (same construction, docs/ART.md 무게별
+# 언어); the art-director pass (armor-worn critique) found them to be pure recolours, which the bible forbids
+# ("밴드 구분은 색만으로 하지 않는다"). Each band now adds one structural motif of its row in the band material
+# table on the torso (and the legs for plate), drawn as decals over the template (Worn.paint, '_' keeps).
+
+# light template baldric (right shoulder -> left hip): lit edge T, shade U on the front and back faces
+_BALDRIC_F = {**{(r - 2, r): "T" for r in range(2, 9)}, **{(r - 1, r): "U" for r in range(2, 8)}}
+_BALDRIC_B = {**{(8 - r, r): "T" for r in range(2, 9)}, **{(9 - r, r): "U" for r in range(2, 9)}}
+
+LIGHT_MOTIF_KEYS = {
+    "fields": {"g": "wood.1", "h": "ink.3", "j": "ink.2", "f": "parch.5", "e": "parch.3"},
+    "rustwood": {},
+    "dunes": {"T": "gold.4", "U": "gold.2"},
+    "mire": {},
+    "deep": {"T": "void.1", "U": "ink.1"},
+    "belfry": {"T": "gold.4", "U": "gold.2"},
+    "resonant": {"z": "cyan.2"},
+    "windrunner": {},
+}
+
+
+def light_motif(w, band):
+    k = w.keys
+    k.setdefault("T", k["L"])
+    k.setdefault("U", k["M"])
+    k.update({kk: v for kk, v in LIGHT_MOTIF_KEYS.get(band, {}).items()})
+    w.recolor("body", "front", _BALDRIC_F)
+    w.recolor("body", "back", _BALDRIC_B)
+    if band == "fields":
+        # a quiver on the strap across the back, three cream fletchings over the shoulder (the tracker of the plains)
+        w.paint("body", "back", """
+_____fef
+______eg
+_____ghj
+____ghj_
+___ghj__
+__ghj___
+_ghj____
+ghj_____
+hj______
+""", 0, 2)
+    elif band == "rustwood":
+        # bark leather: vertical dark grain over the jerkin (structured streaks, armor_worn.grain), a bronze cog buckle
+        w.patterns["G"] = grain("M", "N")
+        w.patterns["Q"] = grain("N", "O")
+        for face in ("front", "back", "right", "left"):
+            u, v, fw, fh = face_rects("body")[face]
+            for y in range(v + 2, v + fh):
+                for x in range(u, u + fw):
+                    c = w.grid["humanoid"][y][x]
+                    w.grid["humanoid"][y][x] = {"M": "G", "N": "Q"}.get(c, c)
+        w.paint("body", "front", "_12_\n_21_", 1, 7)
+    elif band == "dunes":
+        # sand-cloth wound sleeves (the wraps of the boots on the forearms and upper arms), a coin bandolier, glass bead
+        w.patterns["V"] = wraps("5", "6", "7")
+        for face in ("right", "front", "left", "back"):
+            w.paint("arm", face, "VVVV\nVVVV\nVVVV\nVVVV", 0, 3)
+        w.recolor("body", "front", {(2, 4): "x"})
+    elif band == "mire":
+        # no baldric: the jerkin is laced shut with an ember thread zig-zag; a tattered moss rag hangs at the back
+        w.recolor("body", "front", {xy: "N" for xy in _BALDRIC_F})
+        w.paint("body", "front", "xO\nOx\nxO\nOx\nyO", 3, 2)
+        w.paint("body", "back", """
+pqqppqqp
+qrrqqrrq
+r.rr.r.r
+""", 0, 9)
+    elif band == "deep":
+        # a void-lit strap, ink wraps on the forearms
+        w.patterns["Y"] = wraps("q", "r", "s")
+        for face in ("right", "front", "left", "back"):
+            w.paint("arm", face, "YYYY\nYYYY\nYYYY", 0, 7)
+    elif band == "belfry":
+        # a gold bandolier; the crimson scarf's two tails hang over the back
+        w.paint("body", "back", """
+_____pq_
+_____pq_
+_____pq_
+_____qr_
+_____qr_
+______r_
+""", 0, 2)
+    elif band == "resonant":
+        # a faceted crystal clasp at the collar; gold-embroidered resonance ring (concentric ripple) on the back
+        w.paint("body", "front", "xy\nyz", 3, 1)
+        w.recolor("body", "back", {xy: "N" for xy in _BALDRIC_B})
+        w.paint("body", "back", """
+__1111__
+_2____2_
+_2_xy_2_
+_2_yz_2_
+__2222__
+""", 0, 2)
+    elif band == "windrunner":
+        # the wind ribbon as a sash: knotted at the left hip, two tails streaming out (set table: ribbon ends)
+        for face, row in (("front", "pqqpqpqq"), ("back", "qqpqqpqq"), ("right", "qpqq"), ("left", "qqpq")):
+            w.paint("body", face, row, 0, 7)
+        w.paint("body", "front", "_____pq_\n______pr\n_______r", 0, 8)
+        w.paint("body", "back", "pq______\nrp______\nr_______", 0, 8)
+
+
+ROBE_MOTIF_KEYS = {
+    "dunes": {"z": "epic.2"},
+    "deep": {},
+    "belfry": {},
+    "resonant": {"z": "cyan.2"},
+    "prism_sage": {"z": "epic.2", "s": "set.2", "t": "set.1", "u": "set.0", "v": "set.3"},
+}
+
+
+def robe_motif(w, band):
+    w.keys.update(ROBE_MOTIF_KEYS.get(band, {}))
+    if band == "fields":
+        # a twisted rope girdle (two-pixel strands) knotted at the right hip
+        for face, a, b in (("front", "AGGAAGyA", "GGAAGGAA"), ("back", "AGGAAGGA", "GGAAGGAA"),
+                           ("right", "AGGA", "GGAA"), ("left", "AGGA", "GGAA")):
+            w.paint("body", face, f"{a}\n{b}", 0, 7)
+    elif band == "rustwood":
+        # torn hem on the skirt and the sleeves, a bark patch sewn on the back
+        w.paint("leg", "right", "9.89", 0, 11)
+        w.paint("leg", "front", "98.9", 0, 11)
+        w.paint("leg", "left", "9.9.", 0, 11)
+        w.paint("leg", "back", ".989", 0, 11)
+        for face, row in (("right", "8.98"), ("front", "89.8"), ("left", "9.99"), ("back", ".998")):
+            w.paint("arm", face, row, 0, 11)
+        w.paint("body", "back", "AAG\nGHG\nGGH", 4, 2)
+    elif band == "dunes":
+        # the rosary becomes a gold sash from the right shoulder to the left hip with a spectrum prism jewel
+        w.paint("body", "front", """
+AG______
+_AG_____
+__xy____
+__wz____
+____AG__
+_____AG_
+______AG
+""", 0, 0)
+        w.paint("body", "back", """
+______GA
+_____GA_
+____GA__
+___GA___
+__GA____
+_GA_____
+GA______
+""", 0, 0)
+    elif band == "mire":
+        # scorched hem: burnt through at the edge, the ember line above it, on the skirt and the sleeves
+        w.paint("leg", "right", "f9ff\n.9..", 0, 10)
+        w.paint("leg", "front", "9ff9\n9..9", 0, 10)
+        w.paint("leg", "left", "ff9f\n..9.", 0, 10)
+        w.paint("leg", "back", "f9ff\n.9.9", 0, 10)
+        for face, row in (("right", "8.9."), ("front", ".99."), ("left", ".9.8"), ("back", "8..9")):
+            w.paint("arm", face, row, 0, 11)
+    elif band == "deep":
+        # tentacle tassels hang from the belt (ink, void-lit tips); the void eye sigil on the back
+        w.paint("body", "front", "_b____b_\nb______b\nx______x", 0, 9)
+        w.paint("body", "back", "__b__b__\n_b____b_\n_x____x_", 0, 9)
+        w.paint("body", "back", "___bb___\n__bxyb__\n___bb___", 0, 4)
+    elif band == "belfry":
+        # the silent order's gold padlock on the belt (shackle above, keyhole)
+        w.paint("body", "front", "___yy___\n__wxxy__\n__xkxy__\n__yyyy__", 0, 6)
+    elif band == "resonant":
+        # gold-embroidered resonance ring with a crystal at its heart on the back
+        w.paint("body", "back", """
+__AAAA__
+_G____G_
+_G_xy_G_
+_G_yz_G_
+__HHHH__
+""", 0, 2)
+    elif band == "prism_sage":
+        # the set's teal prism crystal on the back and the spectrum band (red, yellow, cyan, violet) at the hem
+        w.paint("body", "back", "___vs___\n__vsst__\n__sttu__\n___tu___", 0, 2)
+        for face in ("right", "front", "left", "back"):
+            w.paint("leg", face, "xywz", 0, 9)
+
+
+def knee_motif(w, band):
+    """Plate legs (armor_hero_worn._heavy_boots): one band fitting on the poleyn / greave front."""
+    if band == "rustwood":
+        w.paint("leg", "front", "_BC_\n_DE_", 0, 6)          # bronze cog boss on the knee
+    elif band == "dunes":
+        w.paint("leg", "front", "BCCB", 0, 5)                 # brass-rimmed knee cop
+        w.paint("leg", "right", "BCCB", 0, 5)
+        w.paint("leg", "left", "CDDC", 0, 5)
+        w.paint("leg", "front", "_x__\n_x__", 0, 0, layer="humanoid_leggings")   # glass glint on the cuisse
+    elif band == "mire":
+        w.paint("leg", "front", "__y_\n_x__\nyz__", 0, 8)     # ember seam down the greave
+    elif band == "deep":
+        w.paint("leg", "front", "_x__\n__y_\n__y_", 0, 8)     # void fissure (zig-zag) down the greave
+    elif band == "belfry":
+        w.paint("leg", "front", "BCCB", 0, 5)                 # gold-edged knee cop and sabaton
+        w.paint("leg", "right", "BCCB", 0, 5)
+        w.paint("leg", "left", "CDDC", 0, 5)
+        w.paint("leg", "front", "DCCD", 0, 10)
+        w.paint("leg", "right", "DCCD", 0, 10)
+    elif band == "resonant":
+        w.paint("leg", "front", "BCCB\n_x1_\n_12_", 0, 5)           # gold rim + crystal on the knee
 
 BANDS = ["fields", "rustwood", "dunes", "mire", "deep", "belfry", "resonant"]
 

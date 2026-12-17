@@ -65,17 +65,20 @@ def design(ident, family):
     return deco
 
 
-def glass(lit="holy.2", base="frost.2", shade="frost.1", dark="frost.0"):
-    """Clear crystal face: lit upper-left edge, light body, a shaded lower-right edge."""
+def glass(lit="holy.2", base="frost.1", shine="frost.2", shade="frost.0"):
+    """Clear crystal face: lit upper-left edge, a saturated ice-blue body (a near-white body greys out under the
+    item shading and reads as slate), one bright vertical glint a texel in from the lit edge, shaded far edge."""
     def f(t):
         if t.d == "up":
             return lit
         if t.d == "down":
-            return dark
+            return shade
         if t.r == 0 or t.c == 0:
             return lit
         if t.c >= t.w - 1 or t.r >= t.h - 1:
             return shade
+        if t.c == 1 and 1 < t.r < t.h - 2:
+            return shine
         return base
     return f
 
@@ -87,21 +90,26 @@ def spectral(t):
     if t.r == 0 or t.c == 0:
         return "holy.2"
     if t.r < t.h * 0.42:
-        return "frost.2"                      # clear glass above: the light enters here
+        return "frost.2" if t.c == 1 else "frost.1"   # clear glass above: the light enters here
     k = ((t.r - int(t.h * 0.42)) // 2) % len(SPECTRUM)
     return SPECTRUM[k]                        # ... and leaves split into bands below
 
 
-def crystal(m, cy0, cy1, half, faces, name, emission=12, steps=(0.7, 0.35)):
-    """Square-section crystal turned 45 degrees about Y with stepped points at both ends.
-    faces: material for the side faces (by_face can split clear / spectral faces)."""
+def crystal(m, cy0, cy1, half, faces, name, emission=12, steps=(0.7, 0.35), shade=False, core=None):
+    """Octagonal-section crystal (an axis box + the same box turned 45 degrees about Y, 0.83) with stepped points
+    at both ends. faces: material of the turned box; core: material of the axis box (default = faces).
+    In the 26.4 hand pose the camera looks straight at the axis box's west face, which the item light catches
+    fully; the turned faces alone sat at half light and a glass prism made only of them read as grey slate."""
     hs = [half * s for s in steps]
     tip = (cy1 - cy0) * 0.12
     parts = [(cy0, cy0 + tip * 0.5, hs[1]), (cy0 + tip * 0.5, cy0 + tip, hs[0]), (cy0 + tip, cy1 - tip, half),
              (cy1 - tip, cy1 - tip * 0.5, hs[0]), (cy1 - tip * 0.5, cy1, hs[1])]
     for i, (y0, y1, h) in enumerate(parts):
-        m.add((8 - h, y0, 8 - h), (8 + h, y1, 8 + h), faces, rot=("y", 45, (8, (y0 + y1) / 2, 8)),
-              emission=emission, name=f"{name}{i}")
+        m.add((8 - h, y0, 8 - h), (8 + h, y1, 8 + h), core or faces, emission=emission, shade=shade,
+              name=f"{name}{i}")
+        k = h * 0.83
+        m.add((8 - k, y0 + 0.02, 8 - k), (8 + k, y1 - 0.02, 8 + k), faces, rot=("y", 45, (8, (y0 + y1) / 2, 8)),
+              emission=emission, shade=shade, name=f"{name}{i}_45")
 
 
 def claw(m, pts, t0, mat, plane, name, x=8.0, z=8.0):
@@ -159,7 +167,7 @@ def prism_heart():
         claw(m, [(8 + sgn * 1.5, 20.4), (8 + sgn * 2.8, 21.8), (8 + sgn * 3.0, 24.0), (8 + sgn * 2.1, 25.8)],
              0.9, Gm, "xy", f"claw_{nm}")
     # the prism: clear faces west/east, spectral faces north/south (one of each seen from either side)
-    crystal(m, 21.0, 31.8, 1.35, by_face(glass(), north=spectral, south=spectral), "prism", steps=(0.62, 0.28))
+    crystal(m, 21.0, 31.8, 1.25, glass(), "prism", steps=(0.62, 0.28), core=by_face(glass(), west=spectral, east=spectral))
     # split light: three thin rays fanning out of the prism's +Z side (unshaded, glowing)
     for k, (ang, ref) in enumerate(((22.5, "hp.2"), (0.0, "lightning.1"), (-22.5, "mp.2"))):
         a = math.radians(ang)
@@ -208,12 +216,25 @@ def ashen_hymn():
              0.7, metal(SOOT, 3), "xy", f"rib_{nm}")
     diamond(m, 30.8, 8.0, 0.9, 1.4, metal(GOLD, 3), name="keystone")
     m.add((7.6, 31.2, 7.6), (8.4, 31.9, 8.4), metal(GOLD, 4), name="finial")
-    # hymn flame: ember core rising into a grey ash tip (turned 45 so the cage frames a diamond)
-    for i, (y0, y1, h, ref, em) in enumerate(((21.6, 23.2, 1.25, "fire.2", 14), (23.2, 25.0, 1.0, "fire.1", 12),
-                                              (25.0, 26.6, 0.7, "ash.4", 8), (26.6, 27.8, 0.4, "ash.3", 6))):
-        m.add((8 - h, y0, 8 - h), (8 + h, y1, 8 + h),
-              lambda t, ref=ref: ("holy.1" if ref == "fire.2" and t.r == 0 else ref),
-              rot=("y", 45, (8, (y0 + y1) / 2, 8)), emission=em, name=f"flame{i}")
+    # hymn flame (turned 45 so the cage frames a diamond): a tapering tongue, orange skin round a pale-gold core,
+    # unshaded so it reads as light, not as a jar; the "ash" of the hymn is two grey cinders drifting off the tip
+    def tongue(skin, core):
+        def f(t):
+            if t.d in ("up", "down"):
+                return core
+            return core if 0 < t.c < t.w - 1 else skin
+        return f
+    for i, (y0, y1, h, skin, core, em) in enumerate(((21.6, 23.0, 1.3, "fire.0", "fire.1", 13),
+                                                     (23.0, 24.6, 1.0, "fire.1", "fire.2", 14),
+                                                     (24.6, 26.0, 0.65, "fire.1", "holy.1", 14),
+                                                     (26.0, 27.3, 0.35, "fire.2", "holy.2", 12))):
+        m.add((8 - h, y0, 8 - h), (8 + h, y1, 8 + h), tongue(skin, core), emission=em, shade=False, name=f"flame{i}")
+        k = h * 0.83
+        m.add((8 - k, y0 + 0.02, 8 - k), (8 + k, y1 - 0.02, 8 + k), tongue(skin, core),
+              rot=("y", 45, (8, (y0 + y1) / 2, 8)), emission=em, shade=False, name=f"flame{i}_45")
+    for k, (x, y, z) in enumerate(((8.5, 28.2, 7.7), (7.6, 29.3, 8.3))):
+        m.add((x - 0.25, y - 0.25, z - 0.25), (x + 0.25, y + 0.25, z + 0.25), flat("ash.3" if k else "ash.4"),
+              name=f"cinder{k}")
     m.hold = (8.0, 1.5, 8.0)
     return m, "Ashen Hymn (legendary staff): charred shaft with ember seams, censer under a lancet cage, ember-to-ash hymn flame"
 
@@ -318,7 +339,7 @@ def prism_sage_weapon():
             m.add((xc - L / 2, cy - 0.25, zc - 0.25), (xc + L / 2, cy + 0.25, zc + 0.25), metal(GOLD, 3, rim=False),
                   rot=("y", 45 if i in (3, 7) else -45, (xc, cy, zc)), name=f"equator{i}")
     # the floating prism (clear + spectral faces)
-    crystal(m, cy - 2.6, cy + 2.6, 1.05, by_face(glass(), north=spectral, south=spectral), "prism", steps=(0.6, 0.3))
+    crystal(m, cy - 2.6, cy + 2.6, 1.0, glass(), "prism", steps=(0.6, 0.3), core=by_face(glass(), west=spectral, east=spectral))
     # three spectral orbs riding the meridian
     for k, (deg, ramp) in enumerate(((-55, ["hp.1", "hp.2", "hp.3"]), (0, ["lightning.0", "lightning.1", "lightning.2"]),
                                      (55, ["mp.1", "mp.2", "mp.3"]))):
@@ -345,8 +366,12 @@ def bell_body(m, layers, mat_at, mouth_y, mouth_r, lip_mat, mouth="ink.0", name=
     for i, (y0, y1, r) in enumerate(layers):
         octo(m, (8 - r, y0, 8 - r), (8 + r, y1, 8 + r), mat_at(i), "y", name=f"{name}{i}")
     octo(m, (8 - mouth_r, mouth_y, 8 - mouth_r), (8 + mouth_r, mouth_y + 0.7, 8 + mouth_r), lip_mat, "y", name=f"{name}_lip")
+    # the mouth reads as a hollow, not a black lid: stepped rings darkening toward the centre (where the haft enters)
+    def hollow(t):
+        d = min(t.r, t.c, t.h - 1 - t.r, t.w - 1 - t.c)
+        return "ink.4" if d < 1 else "ink.2" if d < 3 else "ink.1" if d < 5 else mouth
     m.add((8 - mouth_r + 0.6, mouth_y - 0.02, 8 - mouth_r + 0.6), (8 + mouth_r - 0.6, mouth_y, 8 + mouth_r - 0.6),
-          by_face(flat(mouth)), name=f"{name}_mouth")
+          by_face(flat(mouth), down=hollow), name=f"{name}_mouth")
 
 
 @design("dawn_bell", "bellhammer")

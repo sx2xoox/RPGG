@@ -21,14 +21,17 @@ python3 tools/client/session.py --script tools/client/scripts/hud_1080p.yml
 # options: --size 1920x1080  --gui-scale 3  --install-pack yes|no|auto  --pack path.zip
 #          --deploy-plugin (copy plugin/build/libs/Resona-*.jar into the server; it does NOT build)
 #          --keep-open (leave client+server running after the script; Ctrl+C to stop)
+#          --log-lines N (lines of client.log/server.log kept in the output folder, default 400)
+#          --lock-timeout S (seconds to wait for the shared server lock, default 900)
 ```
 
 Output: `resourcepack/build/screens/<name>/NN_<label>.png`, `session.json` (timings, step log),
 `client.log`, `server.log` (last 400 lines). On a failing step an `NN_error_state.png` is saved.
 
 What `session.py` does:
-1. Takes `/tmp/resona-test-server.lock` with `flock` (the same lock `tools/test-server.sh` holds), so
-   the two never run concurrently. Builds nothing.
+1. Takes `/tmp/resona-test-server.lock` with a blocking `flock` (the same lock `tools/test-server.sh` holds), so
+   the two never run concurrently. Builds nothing. The lock is released only after `client.log`/`server.log`
+   are copied, because the next waiter truncates `qa-session.log`/`qa-client.log` as soon as it starts.
 2. Boots `/home/user/server` (`paper.jar --nogui`, log `qa-session.log`), waits for `Done (`,
    `whitelist add ResonaQA` (the test server is whitelisted), then launches the client.
 3. Client joins via `--quickPlayMultiplayer localhost:25565`; the session waits for
