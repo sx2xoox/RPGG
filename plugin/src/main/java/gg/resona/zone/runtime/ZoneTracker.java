@@ -290,7 +290,8 @@ public final class ZoneTracker implements Listener {
         apply(p, t, z);
         if (z == null) return;
         ZoneCharacterData data = s.character().get(ZoneService.DATA);
-        boolean first = data.zones.add(z.id());
+        // Closed zones (soft border) are only reachable with the bypass permission: never a discovery.
+        boolean first = z.rules().enterable() && data.zones.add(z.id());
         plugin.getServer().getPluginManager().callEvent(new ZoneEnterEvent(p, z, prev, first));
         RpgActivityEvent.fire(p, Activity.REACH, z.id(), 1, Map.of("first", Boolean.toString(first), "type", z.type().id()));
         present(p, s, t, z, first);

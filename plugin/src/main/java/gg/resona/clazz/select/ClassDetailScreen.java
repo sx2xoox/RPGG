@@ -20,22 +20,31 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One class in detail: banner with the emblem, epithet and facts, starting weapon choice, and the
- * class lore in the lower panel. Prev/next cycle through the classes in place.
+ * One class in detail: banner with the crest in the left wing, epithet, a fact panel (role, difficulty,
+ * stats, armor, specializations), the starting weapon pick, and the class lore in the lower panel.
+ * Prev/next cycle through the classes in place.
  *
  * <pre>
- * banner | epithet                     (body 22)
- *        | role, difficulty            (34)
- *        | main / secondary / armor    (46)
- *        | "starting weapon"           (70)
- * row 4  | [weapon A] label   [weapon B] label
- * row 5  [back] [prev] [==== choose ====] [next]
- * lower  description, chosen weapon summary, specializations
+ * banner | epithet                                   (body 22)
+ *        | [facts: role        difficulty]           (34)
+ *        | [       main stat   armor     ]           (46)
+ *        | [       specs                 ]           (58)
+ *        | ◆ starting weapon                         (70)
+ * row 4  | [icon| weapon A    ]   [icon| weapon B    ]
+ * row 5  [back] [prev] [===== choose =====] [next]
+ * lower  description, chosen weapon summary
  * </pre>
  */
 final class ClassDetailScreen extends Screen {
 
     private static final int TEXT_X = 4;
+    private static final int LABEL_X = 8;
+    private static final int VALUE_X = 62;
+    private static final int LABEL2_X = 162;
+    private static final int VALUE2_X = 196;
+    private static final int VALUE2_WIDTH = 30;
+    private static final int[] FACT_TOPS = {34, 46, 58};
+    private static final int SECTION_TOP = 70;
     private static final int WEAPON_ROW = 4;
     private static final int[] WEAPON_COLS = {0, 5};
     private static final int NAV_ROW = 5;
@@ -82,38 +91,43 @@ final class ClassDetailScreen extends Screen {
         if (def == null) return;
         header(c, CharacterScreens.name(def), Messages.get("clazz.create.detail.counter",
                 Text.ph("i", index + 1), Text.ph("n", classes().size())));
-        String banner = Art.banner(def.color());
-        c.glyph(banner, Art.BANNER_LEFT_X);
-        c.glyph(Art.bannerEmblem(def.id()), Art.BANNER_LEFT_X + Art.BANNER_EMBLEM_DX);
+        c.glyph(Art.banner(def.color()), Art.BANNER_LEFT_X);
+        c.glyph(Art.crest(def.id(), Art.CrestAt.BANNER), Art.BANNER_CREST_X);
 
         int width = Grid.TEXT_RIGHT - TEXT_X;
         c.text(fonts.body(), Grid.bodyTop(0), TEXT_X, Messages.get("clazz.create.detail.epithet",
                 Text.ph("epithet", Text.mm(def.epithet()))), Canvas.Align.LEFT, width);
-        c.text(fonts.body(), Grid.bodyTop(1), TEXT_X, Messages.get("clazz.create.detail.facts_role",
-                Text.ph("role", Text.mm(def.role())), Text.ph("difficulty", CharacterScreens.stars(def.difficulty()))),
-                Canvas.Align.LEFT, width);
-        c.text(fonts.body(), Grid.bodyTop(2), TEXT_X, Messages.get("clazz.create.detail.facts_stats",
-                Text.ph("main", Messages.get("stat." + def.mainStat().id())),
-                Text.ph("secondary", Messages.get("stat." + def.secondaryStat().id())),
-                Text.ph("armor", Messages.get(def.armor().langKey()))), Canvas.Align.LEFT, width);
+
+        c.glyph(Art.FACTS, Art.FACTS_X);
+        fact(c, 0, LABEL_X, VALUE_X, "clazz.create.detail.label_role",
+                Messages.get("clazz.create.detail.value_role", Text.ph("role", Text.mm(def.role()))), LABEL2_X - VALUE_X - 4);
+        fact(c, 0, LABEL2_X, VALUE2_X, "clazz.create.detail.label_difficulty",
+                Messages.get("clazz.create.detail.value_difficulty", Text.ph("difficulty", CharacterScreens.stars(def.difficulty()))), VALUE2_WIDTH);
+        fact(c, 1, LABEL_X, VALUE_X, "clazz.create.detail.label_stats",
+                Messages.get("clazz.create.detail.value_stats",
+                        Text.ph("main", Messages.get("stat." + def.mainStat().id())),
+                        Text.ph("secondary", Messages.get("stat." + def.secondaryStat().id()))), LABEL2_X - VALUE_X - 4);
+        fact(c, 1, LABEL2_X, VALUE2_X, "clazz.create.detail.label_armor",
+                Messages.get("clazz.create.detail.value_armor", Text.ph("armor", Messages.get(def.armor().langKey()))), VALUE2_WIDTH);
         if (!def.specs().isEmpty()) {
             List<Component> specs = new ArrayList<>();
             for (SpecDef sp : def.specs().values()) specs.add(Messages.get("clazz.create.detail.spec", Text.ph("spec", Text.mm(sp.name()))));
-            c.text(fonts.body(), Grid.bodyTop(3), TEXT_X, Messages.get("clazz.create.detail.specs", Text.ph("level", ClassDef.SPEC_LEVEL),
-                    Text.ph("list", Component.join(JoinConfiguration.separator(Messages.get("clazz.create.detail.spec_sep")), specs))),
-                    Canvas.Align.LEFT, width);
+            fact(c, 2, LABEL_X, VALUE_X, "clazz.create.detail.label_spec",
+                    Messages.get("clazz.create.detail.value_spec", Text.ph("level", ClassDef.SPEC_LEVEL),
+                            Text.ph("list", Component.join(JoinConfiguration.separator(Messages.get("clazz.create.detail.spec_sep")), specs))),
+                    Grid.TEXT_RIGHT - VALUE_X - 4);
         }
-        c.text(fonts.body(), Grid.bodyTop(4), TEXT_X, Messages.get("clazz.create.detail.weapon_label"), Canvas.Align.LEFT, width);
+        c.text(fonts.body(), SECTION_TOP, TEXT_X, Messages.get("clazz.create.detail.weapon_label"), Canvas.Align.LEFT, width);
 
         List<WeaponFamily> ws = weapons(def);
         for (int k = 0; k < ws.size(); k++) {
             WeaponFamily w = ws.get(k);
             boolean on = w.type() == weapon;
             int col = WEAPON_COLS[k];
-            c.glyph(Art.seat(WEAPON_ROW, on), Grid.slotX(col));
-            c.text(fonts.body(), Grid.rowTop(WEAPON_ROW), Grid.slotX(col) + 22,
+            c.glyph(Art.choice(on, WEAPON_ROW), Grid.slotX(col));
+            c.text(fonts.body(), Grid.rowTop(WEAPON_ROW), Grid.slotX(col) + Art.CHOICE_LABEL_DX,
                     Messages.get(on ? "clazz.create.detail.weapon_on" : "clazz.create.detail.weapon_off",
-                            Text.ph("weapon", Messages.get(w.type().langKey()))), Canvas.Align.LEFT, 64);
+                            Text.ph("weapon", Messages.get(w.type().langKey()))), Canvas.Align.LEFT, Art.CHOICE_LABEL_WIDTH);
         }
 
         c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(BACK_COL));
@@ -123,7 +137,7 @@ final class ClassDetailScreen extends Screen {
         }
         c.glyph(Art.button(5, Art.Style.PRIMARY, NAV_ROW), Grid.slotX(CHOOSE_COL));
         c.text(fonts.body(), Grid.rowTop(NAV_ROW), Grid.slotX(CHOOSE_COL) + 45, Messages.get("clazz.create.detail.choose"),
-                Canvas.Align.CENTER, 84);
+                Canvas.Align.CENTER, 76);
 
         // lower panel: lore, then the chosen weapon's summary
         int lowerWidth = Grid.TEXT_WIDTH - 8;
@@ -134,16 +148,23 @@ final class ClassDetailScreen extends Screen {
                     Text.ph("summary", Text.mm(fam.summary()))), lowerWidth));
         }
         int capacity = Grid.linesBetween(Grid.LOWER_FIRST, Grid.LOWER_LAST);
-        List<TextLayout.Line> lore = wrap(CharacterScreens.joinLines(def.description()), lowerWidth);
+        List<TextLayout.Line> lore = wrap(Messages.get("clazz.create.detail.lore", Text.ph("lore", CharacterScreens.joinLines(def.description()))),
+                lowerWidth);
         int room = Math.max(1, capacity - tail.size() - (tail.isEmpty() ? 0 : 1));
         List<TextLayout.Line> lines = new ArrayList<>(lore.subList(0, Math.min(room, lore.size())));
         if (lore.size() > room) {
-            // cut: the last kept line ends with an ellipsis
             lines.add(TextLayout.ellipsize(lines.removeLast(), fonts.body(), lowerWidth));
         }
         if (!lines.isEmpty() && !tail.isEmpty()) lines.add(TextLayout.Line.EMPTY);
         lines.addAll(tail);
         block(c, lines, Grid.LOWER_FIRST, Grid.LOWER_LAST, Grid.TEXT_LEFT + 4, Canvas.Align.LEFT);
+    }
+
+    /** One label/value pair on fact line {@code line}. */
+    private void fact(Canvas c, int line, int labelX, int valueX, String labelKey, Component value, int valueWidth) {
+        int top = FACT_TOPS[line];
+        c.text(fonts.body(), top, labelX, Messages.get(labelKey), Canvas.Align.LEFT, valueX - labelX - 4);
+        c.text(fonts.body(), top, valueX, value, Canvas.Align.LEFT, valueWidth);
     }
 
     @Override

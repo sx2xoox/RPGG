@@ -1,0 +1,88 @@
+# Worn armor (equipment assets resona:<id>, docs/modules/item.md §8.4): 8 bands x heavy/light/robe + 4 sets.
+# Sprites: resourcepack/sprites/equipment/<id>.yml (humanoid: helmet + chest + boots) and <id>_legs.yml
+# (humanoid_leggings), authored with tools/pack/art/armor_worn.py. Review: tools/pack/preview_armor.py.
+equipment:
+  belfry_heavy:
+    humanoid: {sprite: equipment/belfry_heavy}
+    humanoid_leggings: {sprite: equipment/belfry_heavy_legs}
+  belfry_light:
+    humanoid: {sprite: equipment/belfry_light}
+    humanoid_leggings: {sprite: equipment/belfry_light_legs}
+  belfry_robe:
+    humanoid: {sprite: equipment/belfry_robe}
+    humanoid_leggings: {sprite: equipment/belfry_robe_legs}
+  deep_heavy:
+    humanoid: {sprite: equipment/deep_heavy}
+    humanoid_leggings: {sprite: equipment/deep_heavy_legs}
+  deep_light:
+    humanoid: {sprite: equipment/deep_light}
+    humanoid_leggings: {sprite: equipment/deep_light_legs}
+  deep_robe:
+    humanoid: {sprite: equipment/deep_robe}
+    humanoid_leggings: {sprite: equipment/deep_robe_legs}
+  dunes_heavy:
+    humanoid: {sprite: equipment/dunes_heavy}
+    humanoid_leggings: {sprite: equipment/dunes_heavy_legs}
+  dunes_light:
+    humanoid: {sprite: equipment/dunes_light}
+    humanoid_leggings: {sprite: equipment/dunes_light_legs}
+  dunes_robe:
+    humanoid: {sprite: equipment/dunes_robe}
+    humanoid_leggings: {sprite: equipment/dunes_robe_legs}
+  fields_heavy:
+    humanoid: {sprite: equipment/fields_heavy}
+    humanoid_leggings: {sprite: equipment/fields_heavy_legs}
+  fields_light:
+    humanoid: {sprite: equipment/fields_light}
+    humanoid_leggings: {sprite: equipment/fields_light_legs}
+  fields_robe:
+    humanoid: {sprite: equipment/fields_robe}
+    humanoid_leggings: {sprite: equipment/fields_robe_legs}
+  mire_heavy:
+    humanoid: {sprite: equipment/mire_heavy}
+    humanoid_leggings: {sprite: equipment/mire_heavy_legs}
+  mire_light:
+    humanoid: {sprite: equipment/mire_light}
+    humanoid_leggings: {sprite: equipment/mire_light_legs}
+  mire_robe:
+    humanoid: {sprite: equipment/mire_robe}
+    humanoid_leggings: {sprite: equipment/mire_robe_legs}
+  resonant_heavy:
+    humanoid: {sprite: equipment/resonant_heavy}
+    humanoid_leggings: {sprite: equipment/resonant_heavy_legs}
+  resonant_light:
+    humanoid: {sprite: equipment/resonant_light}
+    humanoid_leggings: {sprite: equipment/resonant_light_legs}
+  resonant_robe:
+    humanoid: {sprite: equipment/resonant_robe}
+    humanoid_leggings: {sprite: equipment/resonant_robe_legs}
+  rustwood_heavy:
+    humanoid: {sprite: equipment/rustwood_heavy}
+    humanoid_leggings: {sprite: equipment/rustwood_heavy_legs}
+  rustwood_light:
+    humanoid: {sprite: equipment/rustwood_light}
+    humanoid_leggings: {sprite: equipment/rustwood_light_legs}
+  rustwood_robe:
+    humanoid: {sprite: equipment/rustwood_robe}
+    humanoid_leggings: {sprite: equipment/rustwood_robe_legs}
+  set_ashen_choir:
+    humanoid: {sprite: equipment/set_ashen_choir}
+    humanoid_leggings: {sprite: equipment/set_ashen_choir_legs}
+  set_bellwarden_oath:
+    humanoid: {sprite: equipment/set_bellwarden_oath}
+    humanoid_leggings: {sprite: equipment/set_bellwarden_oath_legs}
+  set_prism_sage:
+    humanoid: {sprite: equipment/set_prism_sage}
+    humanoid_leggings: {sprite: equipment/set_prism_sage_legs}
+  set_windrunner:
+    humanoid: {sprite: equipment/set_windrunner}
+    humanoid_leggings: {sprite: equipment/set_windrunner_legs}
+  tundra_heavy:
+    humanoid: {sprite: equipment/tundra_heavy}
+    humanoid_leggings: {sprite: equipment/tundra_heavy_legs}
+  tundra_light:
+    humanoid: {sprite: equipment/tundra_light}
+    humanoid_leggings: {sprite: equipment/tundra_light_legs}
+  tundra_robe:
+    humanoid: {sprite: equipment/tundra_robe}
+    humanoid_leggings: {sprite: equipment/tundra_robe_legs}

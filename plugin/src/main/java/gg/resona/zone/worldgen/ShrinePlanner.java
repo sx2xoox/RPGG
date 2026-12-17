@@ -18,6 +18,12 @@ public final class ShrinePlanner {
     /** Local offsets of the interactive blocks (pedestal, core, crown) relative to the floor center. */
     public static final int[] INTERACTIVE_DY = {1, 2, 3};
 
+    /**
+     * Height of the floating name label above the floor block: clear of the keystone light (y+5..y+6) so the text is not
+     * buried inside it.
+     */
+    public static final double LABEL_DY = 6.45;
+
     private ShrinePlanner() {
     }
 

@@ -8,35 +8,51 @@ import gg.resona.ui.screen.Art;
 import gg.resona.ui.screen.Canvas;
 import gg.resona.ui.screen.Grid;
 import gg.resona.ui.screen.Screen;
-import gg.resona.ui.screen.text.TextLayout;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryCloseEvent;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Class list for a new character: up to four class cards per page ("butterfly" layout, two rows each,
- * emblems in the centre columns 3 and 5), a summary table in the lower panel. Limbo only (FULL frame).
+ * Class list for a new character: up to four class cards per page ("butterfly" layout, two slot rows
+ * each, crests at the inner ends), a hint line, the back button with its label, and a comparison table
+ * (role, main stat, difficulty) in the lower panel. Limbo only (FULL frame).
  *
  * <pre>
- * rows 0-1   [card 0 ........ emblem][divider][emblem ........ card 1]
- * rows 2-3   [card 2 ........ emblem][divider][emblem ........ card 3]
- * row  5     [back]       [prev] [next]
- * lower      intro + one line per class (name, role, difficulty)
+ * rows 0-1   [card 0: name / epithet  (crest)] [(crest)  name / epithet: card 1]
+ * rows 2-3   [card 2 ...                     ] [                    ... card 3]
+ * row  4     hint
+ * row  5     [back] label          [prev] page [next]
+ * lower      table header, one row per class, footnote
  * </pre>
+ * Card click areas: columns 0-3 (left cards) and 5-8 (right cards); column 4 is the gap.
  */
 final class ClassListScreen extends Screen {
 
     static final int PER_PAGE = 4;
-    private static final int LEFT_TEXT_RIGHT = Grid.slotX(3) - 5;      // 56
-    private static final int RIGHT_TEXT_LEFT = Grid.slotX(6) + 5;      // 120
     private static final int CARD_LEFT_X = -58;
-    private static final int CARD_RIGHT_X = Grid.slotX(5);
-    private static final int CARD_TEXT_WIDTH = 110;
+    private static final int CARD_RIGHT_X = 90;
+    private static final int CREST_LEFT_X = 52;
+    private static final int CREST_RIGHT_X = 93;
+    /** Text edge on the cards: left cards right-aligned to 47, right cards left-aligned from 129. */
+    private static final int LEFT_TEXT_RIGHT = 47;
+    private static final int RIGHT_TEXT_LEFT = 129;
+    private static final int CARD_TEXT_WIDTH = 100;
+    private static final int[] NAME_TOP = {21, 57};
+    private static final int[] EPITHET_TOP = {40, 76};
+    private static final int HINT_ROW = 4;
+    private static final int NAV_ROW = 5;
+    /** Table columns (lower panel). */
+    private static final int COL_NAME = -40;
+    private static final int COL_ROLE = 30;
+    private static final int COL_STAT = 140;
+    private static final int COL_DIFF_RIGHT = 226;
+    private static final int TABLE_HEAD = 142;
+    private static final int TABLE_FIRST = 154;
+    private static final int FOOTNOTE = 202;
 
     private final CharacterScreens flow;
     private final int slot;
@@ -70,48 +86,51 @@ final class ClassListScreen extends Screen {
         List<ClassDef> shown = shown();
         for (int k = 0; k < shown.size(); k++) {
             ClassDef def = shown.get(k);
-            int r0 = (k / 2) * 2;
+            int pair = k / 2;
             boolean left = k % 2 == 0;
-            var tint = Text.color(def.color());
-            if (left) {
-                c.glyph(Art.card(true, r0), CARD_LEFT_X);
-                c.glyph(Art.cardAccent(r0), CARD_LEFT_X + 4, tint);
-            } else {
-                c.glyph(Art.card(false, r0), CARD_RIGHT_X);
-                c.glyph(Art.cardAccent(r0), CARD_RIGHT_X + 132, tint);
-            }
-            Component name = CharacterScreens.name(def);
+            int row = pair * 2;
+            Art.CrestAt at = pair == 0 ? Art.CrestAt.CARD_TOP : Art.CrestAt.CARD_BOTTOM;
+            c.glyph(Art.card(left, row), left ? CARD_LEFT_X : CARD_RIGHT_X);
+            c.glyph(Art.crest(def.id(), at), left ? CREST_LEFT_X : CREST_RIGHT_X);
             Component epithet = Messages.get("clazz.create.list.epithet", Text.ph("epithet", Text.mm(def.epithet())));
             int x = left ? LEFT_TEXT_RIGHT : RIGHT_TEXT_LEFT;
             Canvas.Align a = left ? Canvas.Align.RIGHT : Canvas.Align.LEFT;
-            c.text(fonts.body(), Grid.rowTop(r0), x, name, a, CARD_TEXT_WIDTH);
-            c.text(fonts.body(), Grid.rowTop(r0 + 1), x, epithet, a, CARD_TEXT_WIDTH);
+            c.text(fonts.heading(), NAME_TOP[pair], x, CharacterScreens.name(def), a, CARD_TEXT_WIDTH);
+            c.text(fonts.body(), EPITHET_TOP[pair], x, epithet, a, CARD_TEXT_WIDTH);
         }
-        c.glyph(Art.seat(5, false), Grid.slotX(0));
+        c.text(fonts.body(), Grid.rowTop(HINT_ROW), Grid.CENTER, Messages.get("clazz.create.list.hint_line"), Canvas.Align.CENTER,
+                Grid.TEXT_WIDTH);
+
+        c.glyph(Art.navbar(NAV_ROW), Art.OPTION_X);
+        c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(0));
+        int backRoom = (pages() > 1 ? Grid.slotX(6) : Grid.slotX(9)) - Grid.slotX(1) - 8;
+        c.text(fonts.body(), Grid.rowTop(NAV_ROW), Grid.slotX(1) + 4, Messages.get("clazz.screen.back_to_select"), Canvas.Align.LEFT, backRoom);
         if (pages() > 1) {
-            c.glyph(Art.seat(5, false), Grid.slotX(3));
-            c.glyph(Art.seat(5, false), Grid.slotX(5));
-            c.text(fonts.body(), Grid.rowTop(5), Grid.CENTER, Messages.get("clazz.create.list.page",
-                    Text.ph("page", page + 1), Text.ph("pages", pages())), Canvas.Align.CENTER, 16);
+            c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(6));
+            c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(8));
+            c.text(fonts.body(), Grid.rowTop(NAV_ROW), Grid.slotX(7) + 9, Messages.get("clazz.create.list.page",
+                    Text.ph("page", page + 1), Text.ph("pages", pages())), Canvas.Align.CENTER, 18);
         }
 
-        // lower panel: intro and a summary table
-        int top = Grid.LOWER_FIRST;
-        List<TextLayout.Line> intro = wrap(Messages.get("clazz.create.list.intro"), Grid.TEXT_WIDTH - 20);
-        int introLines = Math.min(intro.size(), Grid.linesBetween(Grid.LOWER_FIRST, Grid.LOWER_LAST) - shown.size());
-        for (var line : intro.subList(0, Math.max(0, introLines))) {
-            c.text(fonts.body(), top, Grid.CENTER, line, Canvas.Align.CENTER);
-            top += Grid.BODY_PITCH;
-        }
+        // lower panel: comparison table
+        c.glyph(Art.TABLE_L, Art.TABLE_X);
+        c.glyph(Art.TABLE_R, Art.TABLE_R_X);
+        c.text(fonts.body(), TABLE_HEAD, COL_NAME, Messages.get("clazz.create.list.col_class"), Canvas.Align.LEFT, 60);
+        c.text(fonts.body(), TABLE_HEAD, COL_ROLE, Messages.get("clazz.create.list.col_role"), Canvas.Align.LEFT, 100);
+        c.text(fonts.body(), TABLE_HEAD, COL_STAT, Messages.get("clazz.create.list.col_stat"), Canvas.Align.LEFT, 60);
+        c.text(fonts.body(), TABLE_HEAD, COL_DIFF_RIGHT, Messages.get("clazz.create.list.col_difficulty"), Canvas.Align.RIGHT, 50);
+        int top = TABLE_FIRST;
         for (ClassDef def : shown) {
-            if (top > Grid.LOWER_LAST) break;
-            c.text(fonts.body(), top, -40, CharacterScreens.name(def), Canvas.Align.LEFT, 56);
-            c.text(fonts.body(), top, 24, Messages.get("clazz.create.list.row_role", Text.ph("role", Text.mm(def.role()))),
-                    Canvas.Align.LEFT, 120);
-            c.text(fonts.body(), top, 216, Messages.get("clazz.create.list.row_difficulty",
-                    Text.ph("difficulty", CharacterScreens.stars(def.difficulty()))), Canvas.Align.RIGHT, 72);
+            c.text(fonts.body(), top, COL_NAME, CharacterScreens.name(def), Canvas.Align.LEFT, 66);
+            c.text(fonts.body(), top, COL_ROLE, Messages.get("clazz.create.list.row_role", Text.ph("role", Text.mm(def.role()))),
+                    Canvas.Align.LEFT, COL_STAT - COL_ROLE - 6);
+            c.text(fonts.body(), top, COL_STAT, Messages.get("clazz.create.list.row_stat",
+                    Text.ph("stat", Messages.get("stat." + def.mainStat().id()))), Canvas.Align.LEFT, 50);
+            c.text(fonts.body(), top, COL_DIFF_RIGHT, Messages.get("clazz.create.list.row_difficulty",
+                    Text.ph("difficulty", CharacterScreens.stars(def.difficulty()))), Canvas.Align.RIGHT, 40);
             top += Grid.BODY_PITCH;
         }
+        c.text(fonts.body(), FOOTNOTE, Grid.CENTER, Messages.get("clazz.create.list.footnote"), Canvas.Align.CENTER, Grid.TEXT_WIDTH);
     }
 
     @Override
@@ -123,26 +142,29 @@ final class ClassListScreen extends Screen {
             int index = base + k;
             int r0 = (k / 2) * 2;
             boolean left = k % 2 == 0;
-            List<Component> tip = tooltip(def);
-            Component name = CharacterScreens.name(def);
-            var open = action(Art.blank(name, tip), ctx -> flow.detail(viewer, slot, index, null));
-            int emblemCol = left ? 3 : 5;
+            var open = action(Art.blank(CharacterScreens.name(def), tooltip(def)), ctx -> {
+                sound(org.bukkit.Sound.UI_BUTTON_CLICK, 1.3f);
+                flow.detail(viewer, slot, index, null);
+            });
             for (int r = r0; r <= r0 + 1; r++) {
-                for (int col = left ? 0 : 6; col <= (left ? 2 : 8); col++) set(Grid.slot(r, col), open);
+                for (int col = left ? 0 : 5; col <= (left ? 3 : 8); col++) set(Grid.slot(r, col), open);
             }
-            set(Grid.slot(r0, emblemCol), action(Art.icon(def.buttonModel(), name, tip), ctx -> flow.detail(viewer, slot, index, null)));
-            ItemStack weapon = flow.weaponIcon(def.defaultWeapon(), name, tip);
-            set(Grid.slot(r0 + 1, emblemCol), action(weapon, ctx -> flow.detail(viewer, slot, index, null)));
         }
-        set(Grid.slot(5, 0), action(Art.icon("gui/back", Messages.get("clazz.screen.back_to_select"), List.of()),
+        set(Grid.slot(NAV_ROW, 0), action(Art.icon("gui/back", Messages.get("clazz.screen.back_to_select"), List.of()),
                 ctx -> flow.backToSelect(viewer)));
+        var backLabel = action(Art.blank(Messages.get("clazz.screen.back_to_select"), List.of()), ctx -> flow.backToSelect(viewer));
+        set(Grid.slot(NAV_ROW, 1), backLabel);
+        set(Grid.slot(NAV_ROW, 2), backLabel);
+        set(Grid.slot(NAV_ROW, 3), backLabel);
         if (pages() > 1) {
-            if (page > 0) set(Grid.slot(5, 3), toggle(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
+            if (page > 0) set(Grid.slot(NAV_ROW, 6), toggle(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
                 page--;
+                sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
                 reopen();
             }));
-            if (page + 1 < pages()) set(Grid.slot(5, 5), toggle(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
+            if (page + 1 < pages()) set(Grid.slot(NAV_ROW, 8), toggle(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
+                sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
                 reopen();
             }));
         }

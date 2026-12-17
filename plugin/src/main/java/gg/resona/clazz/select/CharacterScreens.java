@@ -125,7 +125,8 @@ final class CharacterScreens {
         ConfirmScreen.builder(p)
                 .frame(Screen.Frame.FULL)
                 .title(Messages.get("clazz.create.confirm.title"))
-                .icon(emblem(c))
+                .medallion(Art.crest(c.id(), Art.CrestAt.MEDAL), false,
+                        List.of(Messages.get("clazz.create.list.epithet", Text.ph("epithet", Text.mm(c.epithet())))))
                 .heading(Messages.get("clazz.create.confirm.body", Text.ph("class", name(c)),
                         Text.ph("weapon", Messages.get(weapon.langKey()))))
                 .body(body)
@@ -150,7 +151,7 @@ final class CharacterScreens {
         ConfirmScreen.builder(p)
                 .frame(Screen.Frame.FULL)
                 .title(Messages.get("clazz.delete.title"))
-                .icon(emblem(c))
+                .medallion(Art.crest(c.id(), Art.CrestAt.MEDAL), true, List.of())
                 .heading(Messages.get("clazz.delete.summary", Text.ph("class", name(c)), Text.ph("level", ch.level()),
                         Text.ph("time", Formats.duration(ch.playtimeSeconds()))))
                 .note(Messages.get("clazz.delete.warning"))

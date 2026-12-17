@@ -15,24 +15,30 @@ steps:
 - wait: 8
 - click:
     button: left
-    x: 798
-    y: 339
+    x: 800
+    y: 341
 - wait: 3
 - click:
     button: left
-    x: 729
-    y: 732
+    x: 800
+    y: 287
 - wait: 3
 - click:
     button: left
-    x: 958
-    y: 822
+    x: 962
+    y: 557
 - wait: 3
 - click:
     button: left
-    x: 721
-    y: 1032
+    x: 854
+    y: 557
 - wait: 3
+- wait_log:
+    source: server
+    pattern: Character|캐릭터|loaded|selected
+    timeout: 20
+    required: false
+- wait: 4
 - server:
   - gamemode spectator {player}
   - fill -4 -63 -4 4 -63 4 grass_block keep

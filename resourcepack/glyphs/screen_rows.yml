@@ -13,8 +13,13 @@ glyphs:
   screen.button.5: {gen: screen/button_5, ascent: -4}
   screen.button.5.primary: {gen: screen/button_5_primary, ascent: -4}
   screen.button.5.danger: {gen: screen/button_5_danger, ascent: -4}
+  screen.button.3.disabled: {gen: screen/button_3_disabled, ascent: -4}
+  screen.button.5.disabled: {gen: screen/button_5_disabled, ascent: -4}
   screen.option: {gen: screen/option, ascent: -4}             # 164x18 at x 6
   screen.option.selected: {gen: screen/option_selected, ascent: -4}
-  screen.card.l: {gen: screen/card_l, ascent: -4}             # 138x36 at x -58 (wells in column 3)
-  screen.card.r: {gen: screen/card_r, ascent: -4}             # 138x36 at x 97 (wells in column 5)
+  screen.choice: {gen: screen/choice, ascent: -4}             # 82x18 pick plate at slotX (4 cells + 10 px)
+  screen.choice.selected: {gen: screen/choice_selected, ascent: -4}
+  screen.navbar: {gen: screen/navbar, ascent: -4}             # 164x18 footer rail at x 6
+  screen.card.l: {gen: screen/card_l, ascent: -4}             # 145x36 at x -58 (crest bay at the inner end)
+  screen.card.r: {gen: screen/card_r, ascent: -4}             # 145x36 at x 90
   screen.card.accent: {gen: screen/card_accent, ascent: -10}  # 2x24 tinted bar, card top + 6

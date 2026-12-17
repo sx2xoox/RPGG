@@ -3,6 +3,7 @@ package gg.resona.ui.screen;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.ui.menu.Button;
+import gg.resona.ui.screen.text.Span;
 import gg.resona.ui.screen.text.TextLayout;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -14,7 +15,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * NPC conversation: speaker name in the header, portrait in the left wing, the line of dialogue paged
+ * NPC conversation: speaker name on a name plate in the header, portrait in the left wing, the line of dialogue paged
  * over as many pages as needed ("계속" bar), then 1-4 responses as bars at the bottom. Without
  * responses the last page shows a close bar. Escape calls {@code onClose} (default: the screen ends).
  *
@@ -161,7 +162,10 @@ public final class DialogueScreen extends Screen {
     @Override
     protected void compose(Canvas c) {
         if (speaker != null) {
-            c.text(fonts.heading(), Grid.HEAD_TOP, Grid.TEXT_LEFT, TextLayout.fit(spans(speaker), fonts.heading(), 150), Canvas.Align.LEFT);
+            c.glyph(Art.SPEAKER, Art.SPEAKER_X);
+            c.text(fonts.heading(), Grid.HEAD_TOP, Art.SPEAKER_TEXT_X,
+                    TextLayout.fit(Span.of(speaker, gg.resona.core.text.Palette.PRIMARY), fonts.heading(), Art.SPEAKER_TEXT_WIDTH),
+                    Canvas.Align.LEFT);
         }
         Component right = role;
         if (pages.size() > 1) {

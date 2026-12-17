@@ -1,4 +1,4 @@
-# Screen framework art (font resona:screen), drawn by tools/pack/gen/screens.py.
+# Screen framework art (font resona:screen), drawn by tools/pack/gen/screens.py (+ screen_crests.py).
 # Single pieces; slot-row pieces are in screen_rows.yml. Names are listed in docs/modules/screen.md.
 # ascent = 13 - (top y in the GUI); container titles are drawn at y 6 (chest and anvil).
 font: screen
@@ -11,17 +11,34 @@ glyphs:
   screen.frame.input.r: {gen: screen/frame/input_r, ascent: 13}
   screen.frame.input_inventory.l: {gen: screen/frame/input_inventory_l, ascent: 13}
   screen.frame.input_inventory.r: {gen: screen/frame/input_inventory_r, ascent: 13}
+  # title ornaments either side of the heading (header floor y 4..15)
+  screen.title.flourish.l: {gen: screen/title/flourish_l, ascent: 9}
+  screen.title.flourish.r: {gen: screen/title/flourish_r, ascent: 9}
+  screen.title.flourish_short.l: {gen: screen/title/flourish_short_l, ascent: 9}
+  screen.title.flourish_short.r: {gen: screen/title/flourish_short_r, ascent: 9}
+  screen.speaker: {gen: screen/speaker, ascent: 11}                    # x -60, y 2 (dialogue name plate)
   screen.portrait.frame: {gen: screen/portrait_frame, ascent: -6}       # x -60, y 19
   screen.portrait.unknown: {gen: screen/portrait_unknown, ascent: -10}  # x -56, y 23
-  screen.banner.hp: {gen: screen/banner/hp, ascent: -5}           # y 18
-  screen.banner.rare: {gen: screen/banner/rare, ascent: -5}           # y 18
-  screen.banner.set: {gen: screen/banner/set, ascent: -5}           # y 18
-  screen.banner.uncommon: {gen: screen/banner/uncommon, ascent: -5}           # y 18
-  screen.emblem.arcanist: {gen: screen/emblem/arcanist, ascent: -27}       # banner x + 20, y 40
-  screen.emblem.cantor: {gen: screen/emblem/cantor, ascent: -27}       # banner x + 20, y 40
-  screen.emblem.seeker: {gen: screen/emblem/seeker, ascent: -27}       # banner x + 20, y 40
-  screen.emblem.vanguard: {gen: screen/emblem/vanguard, ascent: -27}       # banner x + 20, y 40
-  screen.divider:            # 284x5 at x -54; @y<top> = in the body line at that top (groove at top + 4)
+  screen.banner.hp: {gen: screen/banner/hp, ascent: -5}                 # x -58, y 18
+  screen.banner.rare: {gen: screen/banner/rare, ascent: -5}
+  screen.banner.set: {gen: screen/banner/set, ascent: -5}
+  screen.banner.uncommon: {gen: screen/banner/uncommon, ascent: -5}
+  screen.emblem.arcanist: {gen: screen/emblem/arcanist, ascent: -27}    # banner x + 20, y 40 (16 px emblem)
+  screen.emblem.cantor: {gen: screen/emblem/cantor, ascent: -27}
+  screen.emblem.seeker: {gen: screen/emblem/seeker, ascent: -27}
+  screen.emblem.vanguard: {gen: screen/emblem/vanguard, ascent: -27}
+  # 32x32 class crests: base = card row 0 (y 19), @card2 = card rows 2-3 (y 55), @banner = on the
+  # banner (x -46, y 32), @medal = inside the medallion (x 72, y 25)
+  screen.crest.arcanist: {gen: screen/crest/arcanist, ascent: -6, variants: &crest {card2: {ascent: -42}, banner: {ascent: -19}, medal: {ascent: -12}}}
+  screen.crest.cantor: {gen: screen/crest/cantor, ascent: -6, variants: *crest}
+  screen.crest.seeker: {gen: screen/crest/seeker, ascent: -6, variants: *crest}
+  screen.crest.vanguard: {gen: screen/crest/vanguard, ascent: -6, variants: *crest}
+  screen.medallion: {gen: screen/medallion, ascent: -5}                 # 46x46 at x 65, y 18
+  screen.medallion.danger: {gen: screen/medallion_danger, ascent: -5}
+  screen.facts: {gen: screen/facts, ascent: -19}                        # 228x37 at x 2, y 32 (lines 34, 46, 58)
+  screen.table.l: {gen: screen/table_l, ascent: -127}                   # 142x61 at x -54, y 140 (lower panel)
+  screen.table.r: {gen: screen/table_r, ascent: -127}                   # 142x61 at x 88
+  screen.divider:            # 252x5 at x -38; @y<top> = in the body line at that top (groove at top + 4)
     gen: screen/divider
     ascent: -11
     variants: {y22: {ascent: -11}, y34: {ascent: -23}, y46: {ascent: -35}, y58: {ascent: -47}, y70: {ascent: -59}, y82: {ascent: -71}, y94: {ascent: -83}, y106: {ascent: -95}, y118: {ascent: -107}, y142: {ascent: -131}, y154: {ascent: -143}, y166: {ascent: -155}, y178: {ascent: -167}, y190: {ascent: -179}, y202: {ascent: -191}}

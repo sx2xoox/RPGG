@@ -32,7 +32,8 @@ A drawing is given per face, in UV-net order, as rows of whitespace-separated to
 
 '.' is transparent. Letters are palette keys from the asset's key map (shared role letters per weight class,
 see the band modules). Upper-case pattern letters expand to a 2-tone 1 px checker by absolute texel position
-(mail rings): the asset's ``patterns`` maps a letter to (key_even, key_odd).
+(mail rings): the asset's ``patterns`` maps a letter to (key_even, key_odd), or to a function
+(x, y) -> key for other regular fabrics (diagonal wraps, bark grain; see ``diag`` / ``grain``).
 
 The written sprite YAML (resourcepack/sprites/equipment/<id>.yml, <id>_legs.yml) is the shipped source.
 """
@@ -97,6 +98,29 @@ def parse_block(text, widths, where):
                 raise ValueError(f"{where}: row {n} token {i}: width {len(t)} != {w}: {t!r}")
             faces[i].append(t)
     return faces
+
+
+def diag(period, base, line, slope=1, shade=None):
+    """Diagonal wrap fabric: a 1 px overlap line every `period` texels (x + slope*y), optional shade
+    pixel directly below each line (the strip's lower edge)."""
+    def f(x, y):
+        t = (x + slope * y) % period
+        if t == 0:
+            return line
+        if shade and t == (period - slope) % period:
+            return shade
+        return base
+    return f
+
+
+def grain(base, line, length=3, cols=(2, 6), alt=(0, 4)):
+    """Vertical bark / wood grain: streaks `length` rows long on columns `cols`, the next band of rows
+    offset to `alt` (brick rhythm, never random)."""
+    def f(x, y):
+        band = (y // length) % 2
+        c = cols if band == 0 else alt
+        return line if (x % 8) in c else base
+    return f
 
 
 def mirror(face):
@@ -195,8 +219,12 @@ class Worn:
             line = []
             for x, ch in enumerate(row):
                 if ch in self.patterns:
-                    a, b = self.patterns[ch]
-                    ch = a if (x + y) % 2 == 0 else b
+                    pat = self.patterns[ch]
+                    if callable(pat):
+                        ch = pat(x, y)
+                    else:
+                        a, b = pat
+                        ch = a if (x + y) % 2 == 0 else b
                 line.append(ch)
             out.append("".join(line))
         return out

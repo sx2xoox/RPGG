@@ -14,6 +14,7 @@ import gg.resona.core.event.RpgActivityEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
+import gg.resona.core.util.Keys;
 import gg.resona.profile.PlayerSession;
 import gg.resona.zone.worldgen.BuildQueue;
 import gg.resona.zone.worldgen.BuiltState;
@@ -47,6 +48,10 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Transformation;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
 
@@ -77,6 +82,7 @@ public final class WaystoneService implements Listener {
     private static final Key ARRIVE_SOUND = Key.key("minecraft:block.amethyst_block.resonate");
     private static final Particle.DustOptions CHANNEL_TEAL = new Particle.DustOptions(Color.fromRGB(0x7FE3E0), 0.9f);
     private static final Particle.DustOptions CHANNEL_VIOLET = new Particle.DustOptions(Color.fromRGB(0xB58CF0), 0.9f);
+    private static final float LABEL_SCALE = 1.6f;
     private static final Key FAIL_SOUND = Key.key("minecraft:block.note_block.bass");
 
     /** A waystone with its resolved floor position ({@code floorY} is null until the ground is measured). */
@@ -585,7 +591,16 @@ public final class WaystoneService implements Listener {
             Location origin = player.getLocation();
             origin.getWorld().spawnParticle(Particle.REVERSE_PORTAL, origin.add(0, 1, 0), 40, 0.3, 0.8, 0.3, 0.05);
             player.teleportAsync(dest).thenAccept(ok -> {
-                if (!ok) return;
+                if (!ok) {
+                    // Teleport refused (another plugin, player gone): give the fare and the cooldown back.
+                    PlayerSession now = plugin.sessions().active(player);
+                    if (now != null && now.character().id() == character) {
+                        if (cost > 0 && wallet != null) wallet.deposit(now, Currency.GOLD, cost, "waystone_refund:" + to);
+                        now.character().get(ZoneService.DATA).lastTravel = 0;
+                    }
+                    if (player.isOnline()) refuse(player, s, Refusal.UNRESOLVED, from, to);
+                    return;
+                }
                 Component name = waystone(to).map(d -> Text.mm(d.name())).orElse(Component.empty());
                 player.sendActionBar(Messages.get(cost > 0 ? "zone.travel.arrived" : "zone.travel.arrived_free", Text.ph("waystone", name),
                         Text.ph("cost", Formats.integer(cost))));
@@ -628,15 +643,19 @@ public final class WaystoneService implements Listener {
                 continue;
             }
             if (label != null && label.isValid()) continue;
-            Location at = new Location(w, s.def().x() + 0.5, s.floorY() + 5.35, s.def().z() + 0.5);
+            Location at = new Location(w, s.def().x() + 0.5, s.floorY() + ShrinePlanner.LABEL_DY, s.def().z() + 0.5);
             Component zoneName = zones.zone(s.def().zone()).map(zones::displayName).orElse(Component.empty());
             TextDisplay d = w.spawn(at, TextDisplay.class, t -> {
                 t.setPersistent(false);
+                t.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
                 t.text(Messages.get("zone.waystone.label", Text.ph("waystone", Text.mm(s.def().name())), Text.ph("zone", zoneName)));
                 t.setBillboard(Display.Billboard.CENTER);
                 t.setShadowed(true);
                 t.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
                 t.setViewRange(0.5f);
+                // Readable from the approach path (default text is tiny beyond a few blocks).
+                t.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(LABEL_SCALE),
+                        new AxisAngle4f()));
             });
             labels.put(s.def().id(), d.getUniqueId());
         }

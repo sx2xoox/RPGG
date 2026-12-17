@@ -565,3 +565,47 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 검수: `python3 tools/pack/art/armor_icons.py` → `python3 tools/pack/build.py --strict` → `python3 tools/client/scripts/gen_armor_icons.py`
 → 계정 이름을 바꿔(`sed "s/ResonaARQA/ResonaAR$RANDOM/"`) `session.py --script …`. 검수 스크립트는 바닐라 `item replace … [item_model=…]`
 로 아이콘을 놓으므로 테스트 서버 플러그인 jar 가 새 팩을 품었는지와 무관하다(이름·툴팁 스타일은 컴포넌트로 흉내).
+캐릭터 생성은 화면 프레임워크(상자 176×222) 순서(빈 슬롯 I → 직업 목록 → 선봉 상세 → "이 직업으로" → "생성")를
+클릭으로 밟는다(`CREATE` 좌표, `screen_a_1280_g2.yml` 과 같은 흐름). 화면 배치가 바뀌면 `CREATE` 만 고치면 된다.
+`/home/user/server` 가 다른 프로세스에 잡혀 있으면(`world/session.lock: already locked`) 서버 폴더를 복사해
+`server-port` 를 바꾸고 `RESONA_SERVER=<복사본>` + 클라이언트 `join: "localhost:<포트>"` 로 돌린다.
+
+## 방어구 착용 텍스처 배치 (armor-worn, 구현 완료)
+
+범위: `docs/modules/item.md` §8.4 의 장비 에셋 `resona:<밴드>_<heavy|light|robe>` 24종 + 세트 `resona:set_<세트>` 4종(= 28).
+플러그인 `equipment_asset`(`content/items/armor_*.yml`, `set_items.yml`)과 이름이 같아야 한다. 각 에셋은 `humanoid`
+(투구 + 흉갑·팔 + 장화)와 `humanoid_leggings`(허리 + 다리) 두 층, 각 64×32(바닐라 26.4 장비 형식).
+
+| 위치 | 내용 |
+|---|---|
+| `tools/pack/art/armor_worn.py` | 틀(`Worn` 클래스: 면별 행 그림 → 64×32 UV 그물, 좌우 거울 처리, 무늬 함수 `diag`/`grain`, 검사, 쓰기). 실행하면 `resourcepack/sprites/equipment/<id>.yml`·`<id>_legs.yml`(56) 과 `resourcepack/equipment/armor.yml` 을 다시 쓴다. `--check` 는 검사만 |
+| `tools/pack/art/armor_worn_{heavy,light,robe,sets}.py` | 손으로 찍은 면별 그림(밴드별 키) |
+| `tools/pack/preview_armor.py` | **빌드된 팩 zip** 에서 장비 텍스처를 읽어 기본 스티브 피부 위에 입혀 그린다(앞·뒤·좌·우·3/4 앞뒤, ×6, 어두운/중간 배경 + 실제 크기 띠 + UV 그물 ×8). `--all` → `resourcepack/build/previews/armor_worn/<id>.png` |
+| `tools/client/scripts/gen_armor_worn.py` | 실제 클라이언트 검수 `armor_worn_<heavy|light|robe|sets>_g{2,3}.yml`. 결과 `resourcepack/build/screens/armor_worn/<group>_g<S>/` |
+
+### 26.4 기하 (client.jar `HumanoidModel` 에서 확인)
+- HEAD 슬롯은 머리(+1.0) **와 그 자식 hat(+1.5)** 을 함께 그린다 → 투구는 껍질이 두 겹. 바깥 껍질(UV 32,0)은 투명 바탕에
+  장식만 찍는다: 볏·깃털·고깔 삼각형·뿔·결정·리본. 64×32 형식은 실루엣을 늘릴 수 없으므로 뾰족한 고깔·뿔은 이 껍질에 그린다.
+- CHEST = 몸통 + 두 팔(+1.0), LEGS = 몸통(허리, +0.5) + 두 다리(`humanoid_leggings`), FEET = 두 다리(+1.0, `humanoid`).
+- 왼팔·왼다리는 오른쪽 UV 를 거울로 쓴다 → 팔·다리 그림은 **좌우 대칭**으로 그리고(바깥/안쪽 면을 혼동하지 않게), 비대칭
+  장식(어깨띠, 대각 리본)은 몸통에만 둔다.
+- 갑옷은 cutout 렌더 → 반투명 없음. 모피·해진 단의 들쭉날쭉한 아랫단은 투명 픽셀로 낸다.
+
+### 그리기 규약
+- 광원은 위(모델이 사방으로 돌기 때문에 좌상단 대신 위에서 오는 빛): 각 판의 윗줄이 밝고 아랫단이 어둡다. 이랑은 밝은/그늘 두 픽셀 짝.
+- 판 경계·띠·테는 연속된 형태로. 낱점 리벳·노이즈 금지, 같은 간격 가로줄 반복(밴딩) 금지 — 팔다리는 판 2–3장 + 띠 하나 정도.
+- 사슬·결·감개는 구조적 무늬 함수로(`diag(period, …)` 감개 사선, `grain(…)` 엇갈린 나무결, 체크 = 사슬 고리)만 만든다. 무작위 없음.
+- 얼굴: 투구 앞면은 눈 줄(행 4)을 면갑 틈·눈구멍으로 맞춘다. 두건·고깔은 얼굴을 비워 피부가 보이게 하고 테만 두른다.
+- 무게별 뼈대: 중갑 = 판금·사슬 + 어깨받이·무릎 보호대·철장화, 경갑 = 두건 + 셔츠 위 조끼·가죽 바지·감개, 로브 = 고깔(hat 껍질의
+  삼각형 + 다이아몬드 윗면) + 넓은 소매·발목까지의 치마 자락(허리 층이 허벅지를 덮고 다리 층이 이어 받는다).
+- 밴드 색·모티프는 위 "밴드 재료 언어" 표를 그대로 따른다(아이콘과 착용 모습이 같은 물건으로 읽혀야 한다).
+  세트는 "세트" 표의 문장을 투구·흉판·허리·장화에 반복한다(종, 리본, 프리즘, 성화·오르간 창살).
+
+### 검수
+`python3 tools/pack/art/armor_worn.py` → `python3 tools/pack/build.py --strict` → `python3 tools/pack/preview_armor.py --all`
+(시트 검토) → `python3 tools/client/scripts/gen_armor_worn.py` → `sed "s/ResonaAWQA/ResonaAW$RANDOM/" … > /tmp/a.yml` →
+`python3 tools/client/session.py --script /tmp/a.yml`. 검수 스크립트는 바닐라 가죽 방어구에
+`minecraft:equippable={slot,asset_id:"resona:<id>"}` 를 붙여 입히므로(플러그인 `ItemStacks` 와 같은 컴포넌트) 서버 jar 와 무관하다.
+단계: ① QA 플레이어가 그룹의 모든 세트를 입고 3인칭 뒤(F5)·앞(F5 두 번), HUD 숨김(F1) ② 인벤토리 인물(커서 좌·중·우)
+③ 세트마다 마네킹 한 줄을 몸 방향 180(앞)·145(3/4)·90/270(옆)·0(뒤)·35(3/4 뒤)로 다시 소환해 전경 + 두 명씩 근접.
+3인칭 카메라는 플레이어 뒤를 따라오므로 옆모습은 `tp` 로 플레이어를 돌려서는 얻을 수 없다 — 옆·3/4 은 마네킹 회전으로 본다.

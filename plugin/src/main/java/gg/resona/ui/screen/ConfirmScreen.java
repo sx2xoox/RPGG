@@ -12,8 +12,9 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * Yes/no screen: optional icon in an ornate frame, a heading, up to five body lines, a note (lower panel
- * on {@link Frame#FULL}, else under the body) and two plate buttons in the bottom row. Escape = cancel.
+ * Yes/no screen: optional emblem in a medallion ({@link Builder#medallion}) or icon in an ornate frame, a
+ * heading, up to three body lines, a note (lower panel on {@link Frame#FULL}, centred vertically; else
+ * under the body) and two plate buttons in the bottom row. Escape = cancel.
  *
  * <pre>
  * new ConfirmScreen.Builder(player)
@@ -41,6 +42,9 @@ public final class ConfirmScreen extends Screen {
         private Frame frame = Frame.FULL;
         private Component title;
         private ItemStack icon;
+        private String medalEmblem;
+        private boolean medalDanger;
+        private List<Component> medalTooltip = List.of();
         private Component heading;
         private Component body;
         private Component note;
@@ -68,6 +72,19 @@ public final class ConfirmScreen extends Screen {
         /** Item shown in the ornate frame (a GUI-only copy is made). */
         public Builder icon(ItemStack i) {
             this.icon = i;
+            return this;
+        }
+
+        /**
+         * Large emblem in a round medallion at the top (rows 0-2) instead of the small icon frame:
+         * {@code emblemGlyph} is a 32x32 glyph placed for the medallion (e.g.
+         * {@code Art.crest(id, Art.CrestAt.MEDAL)}); danger = violet studs and a red ring. The tooltip
+         * shows on the medallion's centre slot (name = the heading).
+         */
+        public Builder medallion(String emblemGlyph, boolean danger, List<Component> tooltip) {
+            this.medalEmblem = emblemGlyph;
+            this.medalDanger = danger;
+            this.medalTooltip = tooltip == null ? List.of() : List.copyOf(tooltip);
             return this;
         }
 
@@ -121,7 +138,11 @@ public final class ConfirmScreen extends Screen {
     protected void compose(Canvas c) {
         header(c, b.title, null);
         int top;
-        if (b.icon != null) {
+        if (b.medalEmblem != null) {
+            c.glyph(Art.medallion(b.medalDanger), Art.MEDAL_X);
+            c.glyph(b.medalEmblem, Art.MEDAL_CREST_X);
+            top = Art.MEDAL_TEXT_TOP;                   // 70, under the medallion
+        } else if (b.icon != null) {
             c.glyph(Art.ornate(1), Grid.slotX(4) - Art.ORNATE_PAD);
             top = Grid.rowTop(2);                       // 58, under the frame
         } else {
@@ -143,13 +164,19 @@ public final class ConfirmScreen extends Screen {
         c.text(fonts.body(), Grid.rowTop(BUTTON_ROW), Grid.slotX(CANCEL_COL) + 27, fit(b.cancelLabel, 48), Canvas.Align.CENTER);
 
         if (frame == Frame.FULL && b.note != null) {
-            block(c, wrap(b.note, Grid.TEXT_WIDTH - 24), Grid.LOWER_FIRST, Grid.LOWER_LAST, Grid.CENTER, Canvas.Align.CENTER);
+            List<TextLayout.Line> note = wrap(b.note, Grid.TEXT_WIDTH - 24);
+            block(c, note, lowerTop(note.size()), Grid.LOWER_LAST, Grid.CENTER, Canvas.Align.CENTER);
         }
     }
 
     @Override
     protected void render() {
-        if (b.icon != null) set(Grid.slot(1, 4), gg.resona.ui.menu.Button.display(Art.display(b.icon)));
+        if (b.medalEmblem != null) {
+            Component name = b.heading != null ? b.heading : (b.title != null ? b.title : Component.empty());
+            set(Grid.slot(1, 4), gg.resona.ui.menu.Button.display(Art.blank(name, b.medalTooltip)));
+        } else if (b.icon != null) {
+            set(Grid.slot(1, 4), gg.resona.ui.menu.Button.display(Art.display(b.icon)));
+        }
         var yes = action(Art.blank(b.confirmLabel, b.confirmTooltip), ctx -> {
             sound(org.bukkit.Sound.UI_BUTTON_CLICK, 1.2f);
             b.onConfirm.accept(viewer);

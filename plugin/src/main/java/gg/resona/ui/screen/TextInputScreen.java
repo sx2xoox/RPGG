@@ -206,10 +206,7 @@ public final class TextInputScreen {
         String base = b.full ? Art.INPUT_FULL : Art.INPUT_INVENTORY;
         c.glyph(base + ".l", Grid.LEFT);
         c.glyph(base + ".r", Grid.LEFT + Grid.HALF);
-        if (b.title != null) {
-            c.text(fonts.heading(), Grid.HEAD_TOP, Grid.CENTER, TextLayout.fit(Span.of(b.title, Palette.TEXT), fonts.heading(), 200),
-                    Canvas.Align.CENTER);
-        }
+        Screen.drawHeader(c, fonts, b.title, null);
         if (b.label != null) {
             c.text(fonts.body(), LABEL_TOP, 52, TextLayout.fit(Span.of(b.label, Palette.MUTED), fonts.body(), 100), Canvas.Align.RIGHT);
         }

@@ -210,13 +210,41 @@ public abstract class Screen extends Menu {
         return TextLayout.fit(spans(text), fonts.body(), width);
     }
 
-    /** Header: heading centred over the panel, optional small text at the right edge. */
+    /** Header: heading centred over the panel (gold unless coloured), ornaments either side, optional small text at the right edge. */
     protected final void header(Canvas c, Component title, Component right) {
-        if (title != null) {
-            c.text(fonts.heading(), Grid.HEAD_TOP, Grid.CENTER, TextLayout.fit(spans(title), fonts.heading(), Grid.TEXT_WIDTH - 80),
-                    Canvas.Align.CENTER);
+        drawHeader(c, fonts, title, right);
+    }
+
+    /** Shared by {@link TextInputScreen}. */
+    static void drawHeader(Canvas c, FontMetrics fonts, Component title, Component right) {
+        int rightEdge = Grid.TEXT_RIGHT;
+        if (right != null) {
+            TextLayout.Line r = TextLayout.fit(Span.of(right, Palette.MUTED), fonts.body(), 70);
+            c.text(fonts.body(), Grid.HEAD_SMALL_TOP, Grid.TEXT_RIGHT, r, Canvas.Align.RIGHT);
+            if (!r.isEmpty()) rightEdge = Grid.TEXT_RIGHT - r.width() - 6;
         }
-        if (right != null) c.text(fonts.body(), Grid.HEAD_SMALL_TOP, Grid.TEXT_RIGHT, fit(right, 70), Canvas.Align.RIGHT);
+        if (title == null) return;
+        TextLayout.Line t = TextLayout.fit(Span.of(title, Palette.PRIMARY), fonts.heading(), Grid.TEXT_WIDTH - 80);
+        int left = Grid.CENTER - t.width() / 2;
+        int end = left + t.width();
+        int room = Math.min(left - Art.FLOURISH_GAP - Grid.TEXT_LEFT, rightEdge - end - Art.FLOURISH_GAP);
+        if (room >= FLOURISH_LONG) {
+            c.glyph(Art.FLOURISH_L, left - Art.FLOURISH_GAP - FLOURISH_LONG);
+            c.glyph(Art.FLOURISH_R, end + Art.FLOURISH_GAP);
+        } else if (room >= FLOURISH_SHORT) {
+            c.glyph(Art.FLOURISH_SHORT_L, left - Art.FLOURISH_GAP - FLOURISH_SHORT);
+            c.glyph(Art.FLOURISH_SHORT_R, end + Art.FLOURISH_GAP);
+        }
+        c.text(fonts.heading(), Grid.HEAD_TOP, Grid.CENTER, t, Canvas.Align.CENTER);
+    }
+
+    private static final int FLOURISH_LONG = 46;
+    private static final int FLOURISH_SHORT = 16;
+
+    /** First top that centres {@code n} lines vertically in the lower panel (FULL frame), on the 12 px grid. */
+    protected static int lowerTop(int n) {
+        int cap = Grid.linesBetween(Grid.LOWER_FIRST, Grid.LOWER_LAST);
+        return Grid.LOWER_FIRST + Grid.BODY_PITCH * Math.max(0, (cap - n) / 2);
     }
 
     /**

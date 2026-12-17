@@ -211,10 +211,11 @@ final class ZoneCommands {
         String name = StringArgumentType.getString(ctx, "name");
         Location loc = p.getLocation();
         ZoneDef z = zones.zoneAt(loc);
-        if (z == null) {
+        if (z == null || !z.rules().enterable()) {
             send(p, "zone.cmd.setwaystone.no_zone");
             return 0;
         }
+        // The arrival point goes on the side the admin looks at (docs/modules/zone.md §7).
         WaystoneDef.Facing facing = switch (gg.resona.zone.worldgen.Dir.of(-Math.sin(Math.toRadians(loc.getYaw())),
                 Math.cos(Math.toRadians(loc.getYaw())))) {
             case NORTH -> WaystoneDef.Facing.NORTH;
@@ -223,7 +224,7 @@ final class ZoneCommands {
             case WEST -> WaystoneDef.Facing.WEST;
         };
         try {
-            waystones.putRuntime(id, name, z.id(), loc.getWorld(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ(), facing.opposite());
+            waystones.putRuntime(id, name, z.id(), loc.getWorld(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ(), facing);
         } catch (IOException e) {
             send(p, "zone.cmd.setwaystone.failed", Text.ph("error", e.getMessage()));
             return 0;

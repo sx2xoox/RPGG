@@ -31,6 +31,7 @@ ConfirmScreen.builder(player)
         .frame(Screen.Frame.INVENTORY)              // FULL 은 인벤토리가 빈 경우(대기 상태)만
         .title(Messages.get("x.title"))
         .icon(itemStack)                            // 선택: 가운데 장식 칸
+        .medallion(Art.crest("vanguard", Art.CrestAt.MEDAL), false, tooltip)   // 선택: 아이콘 대신 메달 + 문장(true = 위험)
         .heading(Messages.get("x.heading"))
         .body(Messages.get("x.body"))
         .note(Messages.get("x.note"))               // FULL: 아래 패널, INVENTORY: 본문 뒤
@@ -119,7 +120,7 @@ final class MyScreen extends Screen {
 | 위치 | 값 |
 |---|---|
 | 슬롯 (r, c) 칸 왼쪽 위 | (7 + 18c, 17 + 18r) — `Grid.slotX/slotY` |
-| 머리줄 | 제목(Galmuri11) 위 5, 가운데 x 88 · 오른쪽 작은 글씨 위 6, 오른쪽 끝 x 230 |
+| 머리줄 | 제목(Galmuri11, 기본 금색) 위 5, 가운데 x 88, 양옆 장식 · 오른쪽 작은 글씨(muted) 위 6, 오른쪽 끝 x 230 |
 | 본문 줄(위쪽 패널) | 위 22 + 12k (22..118) — `Grid.bodyTop(k)` |
 | 슬롯 줄 가운데 | 위 22 + 18r (22, 40, 58, 76, 94, 112) — `Grid.rowTop(r)` |
 | 아래 패널(FULL) | 위 142..202, 6줄. 텍스트 x -54..230 |
@@ -144,31 +145,55 @@ final class MyScreen extends Screen {
 
 | 글리프 | 크기 | 위치 | 설명 |
 |---|---|---|---|
-| `screen.frame.full.l` / `.r` | 152×222 ×2 | x -64 / 88, y 0 | 인벤토리까지 덮는 패널(머리줄, 위 패널, 라벨 판이 있는 레일, 아래 패널) |
+| `screen.frame.full.l` / `.r` | 152×222 ×2 | x -64 / 88, y 0 | 인벤토리까지 덮는 패널: 금테 + 모서리 보석·금사 장식, 머리줄 바닥(y 4..15, 금 실선 16), 위 판, 가운데 마름모 메달이 있는 레일(놋쇠 라벨 판), 아래 판 |
 | `screen.frame.inventory.l` / `.r` | 152×222 ×2 | 〃 | 위 넓은 패널 + 기본 인벤토리(라벨 판, 칸) |
 | `screen.frame.input.l` / `.r` | 152×166 ×2 | 〃 (모루) | 모루 전체 패널, 이름 칸 구멍, 칸 3개, 레일, 아래 패널 |
 | `screen.frame.input_inventory.l` / `.r` | 152×166 ×2 | 〃 | 모루 + 기본 인벤토리 |
+| `screen.title.flourish.l` / `.r` | 46×12 | 제목 양옆(간격 4) | 제목 장식: 글자 쪽 보석 마름모 + 가늘어지는 금사 + 끝 보석. `Screen.drawHeader` 가 자리를 재서 놓는다 |
+| `screen.title.flourish_short.l` / `.r` | 16×12 | 〃 | 제목이 길어 46 px 가 안 들어갈 때 |
+| `screen.speaker` | 130×16 | x -60, y 2 | 대화 화자 이름판(금테 + 어두운 안쪽 선, 오른쪽 끝 뾰족, 보이는 부분 x -56부터). 이름은 x -49, 폭 104, 제목 글꼴 금색 |
 | `screen.well` | 18×18 | slotX, 줄 | 오목한 칸 |
 | `screen.seat` / `screen.seat.active` | 18×18 | slotX, 줄 | 볼록한 버튼 받침 / 선택됨(청록 밑줄) |
 | `screen.ornate` | 28×28 | slotX − 5 | 강조 칸 장식 틀 |
-| `screen.button.3` / `.5` (+`.primary`, `.danger`) | 54 / 90 × 18 | 첫 칸 slotX | 넓은 버튼 판, 라벨은 판 가운데 rowTop |
-| `screen.option` / `screen.option.selected` | 164×18 | x 6 | 선택지 줄(왼쪽 아이콘 칸 포함) |
-| `screen.card.l` / `screen.card.r` | 138×36 | x -58 / 97 | 직업 카드(두 줄, 문장·무기 칸 3열/5열) |
-| `screen.card.accent` | 2×24 | 카드 바깥 끝, 카드 위 + 6 | 직업 색으로 물들이는 막대(tint) |
-| `screen.divider@y<top>` | 284×5 | x -54 | 본문 줄 자리의 장식 구분선 |
-| `screen.portrait.frame` | 56×56 | x -60, y 19 | 초상 틀 |
+| `screen.button.3` / `.5` (+`.primary`, `.danger`, `.disabled`) | 54 / 90 × 18 | 첫 칸 slotX | 넓은 버튼 판(양끝 징). primary = 금, danger = 붉은 테, disabled = 무광 강철. 라벨은 판 가운데 rowTop |
+| `screen.option` / `screen.option.selected` | 164×18 | x 6 | 선택지 줄(왼쪽 아이콘 칸 + 오른쪽 갈매기 표) |
+| `screen.choice` / `screen.choice.selected` | 82×18 | 첫 칸 slotX (4칸 + 10 px) | 고르기 판(시작 무기 등): 0..17 아이콘 칸, 라벨 x +21 폭 57, 오른쪽 위 테 보석(선택 = 청록 + 밑줄) |
+| `screen.navbar` | 164×18 | x 6 | 버튼 줄 뒤 홈 막대(`Art.navbar(row)`) |
+| `screen.card.l` / `screen.card.r` | 145×36 | x -58 / 90 | 직업 카드(두 슬롯 줄). 안쪽 끝에 문장 자리(어두운 홈 + 금 입술), y 18 새김선 |
+| `screen.card.accent` | 2×24 | 카드 바깥 끝, 카드 위 + 6 | 직업 색 막대(tint, 지금은 안 씀) |
+| `screen.crest.<class>` (+`@card2`, `@banner`, `@medal`) | 30×32 | 카드 0줄 y 19 / 카드 2줄 y 55 / 깃발 x -46 y 32 / 메달 x 72 y 25 | 직업 문장 방패(`gen/screen_crests.py`): 금테, 직업색 바탕, 위 청록 보석, 선봉 대검 · 추적자 엇갈린 화살 · 비전학자 수정 지팡이 · 울림사제 금 간 종과 울림 호. `Art.crest(id, CrestAt)` |
+| `screen.medallion` / `.danger` | 46×46 | x 65, y 18 | 확인 창 가운데 메달(금 고리, 징 8개). danger = 보라 징 + 붉은 안쪽 고리(삭제). 안에 문장 |
+| `screen.facts` | 228×37 | x 2, y 32 | 직업 상세 사실 판(줄 위 34/46/58, 점선 구분) |
+| `screen.table.l` / `.r` | 142×61 ×2 | x -54 / 88, y 140 | 아래 패널 비교 표: 머리줄 위 142 + 금선, 줄무늬 줄 154..190 |
+| `screen.divider@y<top>` | 252×5 | x -38 (`Art.DIVIDER_X`) | 본문 줄 자리의 장식 구분선 |
+| `screen.portrait.frame` | 56×60 | x -60, y 19 | 초상 틀(모서리 보석, 쐐기돌) |
 | `screen.portrait.unknown` / `screen.portrait.<id>` | 48×48 | x -56, y 23 | 초상(기본: 두건 실루엣) |
-| `screen.banner.<ramp>` | 56×100 | x -58 또는 178, y 18 | 직업 색 깃발(hp, uncommon, rare, set) |
-| `screen.emblem.<class>` | 16×16 | 깃발 x + 20, y 40 | 직업 문장(`gui/class/<id>` 사본) |
+| `screen.banner.<ramp>` | 56×104 | x -58 또는 178, y 18 | 직업 색 깃발(금실 테두리, 수놓은 마름모 3개, 술, 보석 끝 막대). hp, uncommon, rare, set |
+| `screen.emblem.<class>` | 16×16 | 깃발 x + 20, y 40 | 작은 직업 문장(`gui/class/<id>` 사본, 예전 배치용) |
+
+**한 글리프는 256×256 을 넘을 수 없다**(클라이언트 글리프 아틀라스 한 장). 넘으면 클라이언트가 그 글자를 버리고 빈 네모(tofu, 위 줄 높이)
+를 그리며 전진폭도 틀어져 뒤 글자가 모두 밀린다. 그래서 패널·표는 반쪽으로 나눈다. `screens.py` 가 빌드 때 이를 검사한다.
+
+색 의미(ART.md): 금 = 제목·주 버튼, 청록 = 공명/플레이어 쪽 선택(고른 무기, 선택 보석), 보라 = 적·위험(삭제 메달 징)만.
+직업 이름은 직업색(선봉 hp, 추적자 uncommon, 비전학자 rare, 울림사제 set), 라벨은 muted, 값은 text.
 
 아이템 모델: `screen/blank`(투명 — 툴팁만 있는 칸), `screen/option`(목록 글머리표). 버튼 아이콘은 기존 `gui/*`(back, arrow_prev/next,
 confirm, cancel, close, slot_locked) 를 쓴다. 바닐라 재스킨: `container/anvil/text_field(_disabled)` 를 잉크색으로(모루 이름 칸이 패널 구멍 안에 보인다).
-패널 반쪽 나눔은 글리프 아틀라스(256 px) 제한 때문 — 한 글리프는 256 px 를 넘을 수 없다.
+
+### 캐릭터 생성 · 삭제 화면 배치 (`clazz.select`)
+
+- **직업 목록**(`ClassListScreen`, FULL): 0–1줄 / 2–3줄에 나비 모양 카드 두 쌍(왼쪽 x -58, 오른쪽 x 90, 가운데 x 88 대칭).
+  문장은 카드 안쪽 끝, 이름(제목 글꼴, 직업색)·별칭(본문)은 바깥쪽. 클릭 영역 0–3열 / 5–8열(4열은 틈). 4줄 안내 문장,
+  5줄 navbar + 뒤로(0열, 라벨 1열부터) + 쪽 화살표(6/8열, 쪽 수 7열, 쪽이 둘 이상일 때). 아래 패널은 비교 표(직업·역할·주 능력치·난이도)와 각주.
+- **직업 상세**(`ClassDetailScreen`): 왼쪽 날개 깃발 + 문장, 별칭(위 22), 사실 판(역할 | 난이도, 주 능력치 | 방어구, 전직 — 값 x 62, 둘째 열 라벨 x 162 · 값 x 196),
+  "◆ 시작 무기"(위 70), 4줄 고르기 판 두 개(0열, 5열), 5줄 뒤로 · 이전 · "이 직업으로"(5칸 primary) · 다음. 아래 패널은 설명 + 고른 무기 요약(청록).
+- **생성 확인 / 삭제 확인**(`ConfirmScreen` + 메달): 가운데 메달 속 문장, 아래 줄 위 70부터 이름·요약, 아래 패널 안내는 세로 가운데.
+  삭제는 danger 메달과 danger 버튼, 이어서 모루 입력 화면(직업 이름 입력).
 
 ## 6. 한계
 
 - 텍스트는 정해진 줄 위(`fonts.yml`)에만 놓을 수 있다. 새 위치마다 글꼴 제공자가 하나 늘고, 클라이언트는 제공자마다 TTF를 따로
-  읽는다(Galmuri9 약 4.6 MB, Galmuri11 약 5.4 MB 메모리). 지금 본문 20줄 + 제목 2줄 ≈ 100 MB(클라이언트 네이티브 메모리).
+  읽는다(Galmuri9 약 4.6 MB, Galmuri11 약 5.4 MB 메모리). 지금 본문 20줄 + 제목 3줄(위 5, 21, 57 — 57 은 직업 카드 아래 줄 이름) ≈ 110 MB(클라이언트 네이티브 메모리).
   줄을 늘리기 전에 기존 줄 위를 쓸 수 있는지 먼저 본다. 팩 크기는 TTF 두 개로 약 1.5 MB 늘었다.
 - 한 줄 길이: 본문 패널 전체 폭 284 px ≈ 한글 28자, 대화 본문 228 px ≈ 22자, 응답 라벨 ≈ 13자, 3칸 버튼 라벨 ≈ 4자, 5칸 ≈ 8자.
   넘치면 `fit` 이 말줄임표로 자른다(제목·라벨) 또는 줄바꿈(본문).

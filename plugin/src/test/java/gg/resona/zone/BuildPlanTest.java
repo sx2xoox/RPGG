@@ -96,6 +96,14 @@ class BuildPlanTest {
         int[] b = plan.bounds();
         assertTrue(b[0] >= 16 - 3 && b[2] <= 16 + 3 && b[1] >= 16 - 3 && b[3] <= 16 + 3, "7×7 footprint");
         for (int dy : ShrinePlanner.INTERACTIVE_DY) assertNotNull(plan.get(16, 64 + dy, 16), "interactive block at dy " + dy);
+        // The name label floats in open air above the roof, not inside the keystone.
+        int labelBlock = 64 + (int) Math.floor(ShrinePlanner.LABEL_DY);
+        for (int y = labelBlock; y <= labelBlock + 1; y++) {
+            BlockSpec above = plan.get(16, y, 16);
+            assertTrue(above == null || above.isAir(), "label space clear at y " + y + ": " + above);
+        }
+        BlockSpec under = plan.get(16, labelBlock - 1, 16);
+        assertTrue(under != null && !under.isAir(), "label sits right above the keystone");
     }
 
     @Test

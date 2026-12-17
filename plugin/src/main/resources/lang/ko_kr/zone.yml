@@ -136,7 +136,7 @@ zone:
       waystones: "<prefix><c:text>공명 신전 재건설 시작</c:text> <c:dim>· 진행은 /rpgzone info</c:dim>"
     bad_id: "<c:error>잘못된 id · <id></c:error> <c:dim>(소문자·숫자·_ 만 허용)</c:dim>"
     setwaystone:
-      no_zone: "<c:error>지역 밖에는 신전을 둘 수 없음</c:error>"
+      no_zone: "<c:error>지역 밖이나 진입 불가 지역에는 신전을 둘 수 없음</c:error>"
       failed: "<c:error>저장 실패 · <error></c:error>"
       done: "<prefix><c:text>공명 신전 등록</c:text> <c:dim>·</c:dim> <c:secondary><id></c:secondary> <c:dim>·</c:dim> <zone>"
     unlock: "<prefix><c:text>신전 <count>개 공명</c:text> <c:dim>· 대상 <players>명</c:dim>"

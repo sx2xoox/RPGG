@@ -30,8 +30,10 @@ CARRIER = {"helmet": "leather_helmet", "chest": "leather_chestplate", "legs": "l
 STYLE = dict(zip(BANDS, ["common", "uncommon", "rare", "rare", "epic", "epic", "legendary", "mythic"]))
 PX, PY, PZ = 6108, 100, 6108
 SIZES = {2: (1280, 720), 3: (1920, 1080)}
-# character-creation clicks (fresh account): GUI 2 at 1280x720 and GUI 3 at 1920x1080 share the same GUI space
-CREATE = {2: [(532, 226), (486, 488), (639, 548), (481, 688)], 3: [(798, 339), (729, 732), (958, 822), (721, 1032)]}
+# character-creation clicks (fresh account; screen framework chest 176x222): empty slot I -> class list ->
+# first class (vanguard) detail -> "choose this class" -> confirm "create". GUI 2 at 1280x720 and GUI 3 at
+# 1920x1080 share the same 640x360 GUI space (same flow as screen_a_1280_g2.yml).
+CREATE = {2: [(533, 227), (533, 191), (641, 371), (569, 371)], 3: [(800, 341), (800, 287), (962, 557), (854, 557)]}
 
 
 def names():
@@ -87,6 +89,8 @@ def script(group, items, g):
     ]
     for x, y in CREATE[g]:
         steps += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
+    steps += [{"wait_log": {"source": "server", "pattern": "Character|캐릭터|loaded|selected", "timeout": 20,
+                            "required": False}}, {"wait": 4}]
     steps += [
         {"server": ["gamemode spectator {player}", "fill -4 -63 -4 4 -63 4 grass_block keep",
                     "gamerule spawn_mobs false", f"forceload add {PX - 8} {PZ - 8} {PX + 8} {PZ + 8}",
