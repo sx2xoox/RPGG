@@ -621,6 +621,76 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 마네킹은 회전마다 다시 소환하고, 이전 줄은 `tp … ~ -200 ~` 로 공허에 떨어뜨린 뒤 지운다(제자리 `kill` 은 다음 캡처에 죽음 연기를
 남긴다). 인벤토리 인물은 서바이벌 모드에서 연다(크리에이티브의 E 는 크리에이티브 탭이다).
 
+## 방어구 디자인 언어 — 영웅 세트 (armor-hero)
+
+`docs/DESIGN_GUIDE.md` 방어구 항목(구조 부위 · 겹과 깊이 · 재질 구분 · 직업 실루엣 · 실제 크기 검수)을 무게마다 한 벌씩 최종 품질로
+만든 기준 세트. 밴드는 `tundra`(서리강철 · 흰 모피 · 남색 천 · 서리 장식). 나머지 밴드·세트를 다시 그릴 때 이 절을 따른다.
+
+| 위치 | 내용 |
+|---|---|
+| `tools/pack/art/armor_hero_worn.py` | 착용 텍스처: `tundra_heavy`(선봉), `tundra_heavy__cantor`(성가자, 망토 포함), `tundra_light`, `tundra_robe`. `armor_worn.py` 가 같은 id 의 밴드 그림 대신 쓴다 |
+| `tools/pack/art/armor_hero_helms.py` | 3D 투구 4종(아이템 모델): 선봉 개주둥이 투구, 성가자 종 투구, 경갑 모피 두건, 로브 고깔 |
+| `tools/pack/art/armor_hero.py` | 투구 모델·아틀라스 → `resourcepack/models/armor_hero/`, `sprites/item/armor_hero/`, `items/armor_hero.yml`, 미리보기 `build/previews/armor_hero/helms_3d.png` |
+| `tools/pack/art/armor_hero_icons.py` | 인벤토리 아이콘 14종(12 + `__cantor` 투구·흉갑). `armor_icons.py` 가 같은 id 의 밴드 아이콘 대신 쓴다 |
+| `tools/client/scripts/gen_armor_hero.py` | 실제 클라이언트 검수 `armor_hero_g{2,3}.yml` → `resourcepack/build/screens/armor_hero/g<S>/` |
+| `gg.resona.item.render.ItemModels` / `ItemStacks` | 직업 변형·3D 투구 선택(`docs/modules/item.md` §8.4) |
+
+### 무게별 언어 (실루엣이 먼저, 색은 나중)
+- **중갑** = 단단한 판의 겹. 몸통은 용골(가운데 세로 이랑)이 선 흉판 + 그 아래 허리띠 + 가운데가 갈라진 허리 판(faulds). 팔은
+  어깨받이 → 사슬 → 팔목받이, 다리는 허벅지 판(cuisse) → 무릎(poleyn) → 정강이(greave). **판 2–3장 + 사슬 하나**로 끊는다(가로줄 반복 금지).
+- **경갑** = 부드러운 덩어리와 끈. 두건(얼굴을 연다) + 목 모피 + 가죽 조끼 위의 대각 어깨끈(baldric) + 쇠 버클 허리띠 + 갈라진 자락.
+  소매는 양모(세로 주름), 팔목은 X 끈, 모피 소매단, 장갑. 장화는 들쭉날쭉한 모피 단 + 감개. 금속은 버클·징 정도만.
+- **로브** = 길고 수직. 높은 고깔(뒤로 기우는 3단 꼭지) + 깊은 챙 + 흰 베일 + 어깨 망토 고리. 몸판은 가운데 남색 여밈을 흰 테가
+  감싸고, 허리끈 매듭과 꼬리는 오른쪽 엉덩이, 묵주는 대각. 소매는 넓게 + 흰 소맷부리 + 어두운 소매 입. 여밈은 다리 층까지 이어진다.
+
+### 직업 언어 (같은 무게 안에서 색만 바꾸지 않는다)
+- **선봉(중갑 기본)**: 작고 단단하다. 개주둥이 투구(앞으로 2단 튀어나온 주둥이 + 눈 틈 + 한쪽 숨구멍 + 뒤로 쓸린 볏 + 바닷가재 목 가리개),
+  망토 없음. 강철 위주 + 남색 허리띠 + 서리 버클 한 점.
+- **성가자(중갑 `__cantor`)**: 종의 형태. 투구 자체가 종(곧은 허리 → 좁아지는 어깨 → 종 고리, 아래로 벌어진 청동 입술), T 자 면갑 = 첫 타종의
+  금. 남색 겉옷(tabard)에 금 간 청동 종 문장, 가죽 허리띠, 뒤로 **청동 테를 두른 남색 망토**(직업 표지 — 뒤 25 m 에서도 읽힌다). 청동은 종의
+  금속에만(입술·띠·고리·문장·망토 테), 판은 밴드 강철 그대로.
+- **경갑(추적자/파공자)**: 두건 + 모피 테 + 목 주름 + 두건 꼬리. **로브(비전술사/선무사)**: 고깔 + 베일 + 망토 고리.
+  나머지 직업 변형(`__seeker`, `__lasher`, `__arcanist`, `__dancer`, `__vanguard` 등)은 같은 규약으로 더할 수 있다(아래).
+
+### 겹과 깊이
+- 투구: 3D 아이템 모델이라 64×32 껍질의 한계가 없다 — 면갑·주둥이·볏·종 입술·두건 꼬리·망토 고리가 실제로 튀어나온다.
+- 흉갑 층(+1.0)은 허리 층(+0.5)을 덮는다 → 허리 판 틈·자락 틈으로 아래층(사슬·바지)이 보이게 그려 겹을 만든다.
+- 장화 층(+1.0)은 다리 층 위에 한 겹 더 — 무릎 판·장화 단이 다리 위에 얹혀 보인다.
+- 망토: 흉갑 장비 에셋의 `wings` 층(겉날개 모델, 10×20×2, 서 있을 때 15° 뒤로 · 웅크리면 벌어짐). 뒷면 UV (36,2) 10×20, 0열이 바깥(어깨)
+  가장자리. 옆에서는 얇은 판으로 보이고 웅크리면 넓게 펴진다(게임 확인, 보기 좋다). 직업 표지 하나에만 쓴다(성가자) — 모두에게 주면 표지가 아니다.
+
+### 재질 (한 화면에서 섞여도 구분되게)
+- 금속: 차가운 4단 램프(`steel`) + 위로 향한 모서리에만 서리 하이라이트(`frost.2`), 판마다 아래로 어두워짐, 두 픽셀 이랑. 사슬 = 2톤 체크.
+- 가죽: 따뜻한 갈색(`leather`), 가장자리만 밝게, 끈·바느질은 이어진 선.
+- 천: 양모 회색(`ash` 위쪽 톤) 세로 주름, 흰 천(`common`) 테, 남색(`mp`) 여밈. 모피: 크림(`parch` 위쪽) 들쭉날쭉한 단(투명 픽셀).
+- 청동(`bronze`) = 종의 금속, 성가자 전용.
+
+### 3D 투구 (26.4 클라이언트에서 확인)
+- 머리 슬롯 아이템에 `equippable` 이 있고 **`asset_id` 가 없으면** `HumanoidArmorLayer` 대신 `CustomHeadLayer` 가 아이템 모델을 `head`
+  표시로 머리에 그린다. 아이템 정의는 `minecraft:select` on `minecraft:display_context` — `head` 는 3D 모델, 인벤토리·손·바닥·액자는 평면 아이콘.
+- `display.head.scale = 2` → 모델 1단위 = 피부 1.25px(바닐라 갑옷 껍질과 같은 크기). 머리 = 4.8..11.2, 피부 모자층 = 4.4..11.6, 바닐라 껍질 = 4..12.
+  모델 북쪽(-z)이 착용자 앞, 동쪽(+x)이 착용자 오른쪽(거울 없음).
+- **껍질은 4..12 정육면체(얼굴 구멍 제외)를 반드시 덮는다.** 그보다 좁거나 낮으면 피부 모자층(머리카락)이 비져 나온다(첫 검수에서 선봉 정수리·
+  성가자 종 어깨에 주황 머리카락 확인 → 4..12 로 올리고 좁아지는 부분은 머리 위 y 12 이상에 둔다).
+- 빛: 클라이언트가 면 방향으로 음영(위 1.0, 옆 0.6–0.8, 아래 0.5)을 준다 — 텍스처는 위 빛만 더한다.
+
+### 직업 변형 규약
+팩에 `items/<model>__<직업>.json` · `equipment/<asset>__<직업>.json` 을 두면 플러그인이 소지자 직업에 따라 고른다(없으면 기본). 변형이 필요한
+부위만 만든다(성가자: 투구·흉갑 모델 + 장비 에셋; 다리·장화 아이콘은 기본 그대로). 직업이 바뀌면 다음 툴팁 갱신 때 다시 그린다(게임 확인:
+`rpgclass setclass` → 종 투구·망토 ↔ 개주둥이 투구).
+
+### 아이콘
+착용 모습과 같은 물건: 투구 아이콘은 3D 투구의 정면, 흉갑은 몸판 + 어깨, 같은 키(재질) 램프. 성가자 흉갑 아이콘에는 망토 테가 어깨 뒤로 보인다.
+16×16, `armor_icons.outline()` 의 자동 외곽선, 1px 낱점 없음.
+
+### 검수
+`python3 tools/pack/art/armor_hero.py` → `python3 tools/pack/art/armor_worn.py` → `python3 tools/pack/art/armor_icons.py` →
+`python3 tools/pack/build.py` → (jar 빌드) → `python3 tools/pack/preview_armor.py --helmet armor/heavy_helmet_tundra tundra_heavy` 등
+(3D 투구 · 망토 포함 시트) → `python3 tools/client/scripts/gen_armor_hero.py` → `sed "s/ResonaAHQA/ResonaAH$RANDOM/" … > /tmp/a.yml` →
+`python3 tools/client/session.py --script /tmp/a.yml --install-pack yes --deploy-plugin --lock-timeout 6000`.
+단계: 3인칭 앞·뒤, 서바이벌 인벤토리(16개 + 착용 인형), 1인칭 손, 마네킹 5방향 × 3·10·25 m + 근접, 웅크린 성가자(망토), 바닥, 플러그인 경로
+(`rpgitem give` 로 받은 실제 아이템을 성가자가 입고 → 선봉으로 직업 변경).
+
 ## 기타 아이템 배치 (misc-items, 구현 완료)
 
 범위: `docs/modules/item.md` §8.3 의 장신구 `accessory/ring_<밴드>`·`accessory/amulet_<밴드>`(16), 유물 `relic/relic_<밴드>`(8),
@@ -873,3 +943,77 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 | belfry | 장식 구조: 문장(종) · 상감 · 보석 세팅 · 비대칭 장식이 부품으로 붙는다(금은 테와 상감에만, 덩어리 금 금지) |
 | resonant | 부품이 떨어져 뜬다: 결정 · 후광 · 고리가 본체와 틈을 두고 떠 있고, 형태 자체가 공명 모티프(동심 고리)를 따른다 |
 같은 계열 안에서 밴드가 올라가도 **쥐는 점 · 길이 · 비대칭 장식 자리**는 그대로 둔다(손 변환을 계열 하나로 공유하기 위해).
+
+### 손 · 바닥 변환 (26.4 클라이언트에서 확인, `hero_display.PRESETS`)
+- 손에 들면 카메라는 모델의 **−X(서)면**을 본다. +X 는 플레이어 앞쪽(방패 앞면은 마주 선 사람에게 보인다), +Y 는 날 방향이고
+  z 회전이 "정면(0) → 똑바로 위(90)" 사이의 들어 올린 각이다. 그래서 방패 · 매단 날 같은 큰 부품은 +X(뒤) · −Y(손 아래)에 둔다.
+- 기준 크기(모델 길이 L 단위): 1인칭은 무기 전체가 화면 오른쪽 아래 1/4 안 — 대검 · 종망치 · 채찍 · 철선 · 쌍선 0.3, 검과 방패 0.36,
+  지팡이 · 종지팡이 0.36, 사슬낫 0.38, 마도서 0.4, 활 0.42, 쌍단검 0.5. 3인칭은 긴 무기가 1.2–1.6 블록(0.55–0.6), 마도서는 똑바로
+  세워(z 90) 0.5. 바닥은 긴 변이 약 1 블록(대검 0.36, 지팡이 0.34, 그 밖 0.4–0.5). 인벤토리 · 액자 · 선반은 16×16 아이콘.
+- 활: 배치 A `BOW_DISPLAY`(XY 판, 쥐는 점 (4, 11.5)) 를 1인칭 0.42 · 3인칭 0.8 로 줄임. 당김 3단은 `hero/bow_dunes_pulling_N`.
+- **전설 대검 1인칭 수정**: `first_toll` · `frozen_vow` · `bellsplitter` 는 1인칭이 0.56, z 25 라 화면 오른쪽 1/3 을 덮었다.
+  `weapons_legendary.GREATSWORD_FP` = 회전 (0, −90, 35), 이동 (1.13, 1.782, 0.76), 크기 0.42 — 날 끝까지 화면 안, 십자선과 멀리
+  (`weapons_a_3d.py` 의 `hand_poses`, 왼손은 y · z 회전 반전).
+
+### 검수 기록
+- `build/screens/hero/r3/`(46장): 1인칭 13, 마네킹 3 블록 정면 · 좌 · 우 · 뒤, 10 · 25 블록, 바닥 + 액자, 생존 인벤토리(GUI 2),
+  당김 0 · 2 단, 전설 대검 1인칭 후보 4. 여기서 축 방향 · 크기를 잡았다(대검 · 종망치 · 마도서 · 활 1인칭이 너무 컸고, 지팡이 3인칭
+  2.5 블록, 바닥 지팡이 3 블록). `r4/` 가 고친 값의 확인.
+- GUI 3 아이콘은 16×16 을 3배 최근접 확대한 것과 같아 `build/previews/hero/<id>.png` 의 3배 칸으로 본다.
+
+### 검수 (실제 클라이언트, `gen_skills_fx.py`)
+- `build/screens/skills_fx/g2/`(1280×720 GUI 2)·`skills_fx/1920x1080_g3/`: 효과 진열(앞·위·옆, 궁극기 앞·45° 돌림), 글리프 60개 채팅,
+  전직 메달 핫바, 직업마다 `/skills` 미습득·습득·툴팁(일반/궁극기)·칸 장착, 자세 HUD(평상·재사용 대기), 시전 중 효과(자세 키 + `castskill`).
+- 플러그인은 jar 에 묶인 팩(`pack/resona-pack.zip`)에 있는 모델만 가리킨다(`PackModels`). 팩을 고친 뒤에는 jar 를 다시 빌드·배포해야
+  메뉴·HUD·효과에 새 그림이 나온다(그 전에는 바닐라 운반 아이템과 빈 HUD 칸).
+- 스크립트 주의: `/rpgclass castskill` 은 시전하며 재사용 대기를 남기므로 배우기는 메뉴 우클릭으로, 넓은 판(65×65)과
+  `gamerule fall_damage false`(도약·돌진 스킬), 허수아비는 지속 엔티티라 끝에 그 자리에서 `rpgcombat dummy remove` 반복.
+
+## 몬스터 비주얼 배치 (mob-visuals, 구현 완료)
+
+범위: `docs/modules/mob.md` §9 — 몬스터 장비·투사체 아이템 모델 `resona:mob/*` 19종(+ 유리 활 당김 3단)과 이름표 배지 글리프 5종.
+텔레그래프는 입자 전용(`Telegraphs.java`, 디스플레이 모델 없음), 체력 틀·채움(`hud.mob.*`)과 보스 바(§8, §13 `hud.boss.*`)는 이미 완료,
+접사는 이름표에 색 글자로만 표시되어(`Nameplates.affixLine`) 아이콘을 참조하지 않는다.
+
+| 위치 | 내용 |
+|---|---|
+| `tools/pack/art/mob_visuals.py` | 공통(4-이웃 `ink.1` 자동 외곽선, `*`/`_`, `noline`, 쓰기, 검수 시트). 실행하면 `resourcepack/sprites/item/mob/*.yml`, `resourcepack/sprites/icon/mob/*.yml`, `items/mob.yml`, `glyphs/icons_mob.yml` 을 다시 쓴다. `--preview` 는 시트만 |
+| `tools/pack/art/mob_visuals_items.py` | 손으로 찍은 16행 무기 그림, 유리 활 프레임(당김 상태는 시위 꼭짓점 + 화살을 코드로 얹음), 투사체(번개·프리즘·서리는 대칭 생성, 불·공허는 손 그림) |
+| `tools/pack/art/mob_visuals_glyphs.py` | 배지 8×8 / 9×8 (외곽선까지 손으로 찍음, 글꼴 `resona:icons`, ascent 7) |
+| `resourcepack/build/previews/mob/` | `weapons_a/b.png`, `glass_bow.png`, `projectiles.png`(×8 + 슬롯 ×1·×2·×3), `projectiles_world.png`(하늘·풀·눈·밤 위 0.6배 빌보드 근사), `inventory_x1/x2.png`, `badges.png`, `nameplates_x1/x3.png`(실제 `hud.mob.frame_*` 위 이름표 목업) |
+| `tools/client/scripts/gen_mob_visuals.py` | 실제 클라이언트 검수 `mob_visuals_g{2,3}.yml`: 인벤토리·툴팁·1/3인칭·바닥·액자 → 콘텐츠와 같은 운반체·갑옷·염색·크기의 NoAI 진열 → 떠 있는 투사체 디스플레이 + 배지 판 → 지역별 `/rpgmob spawn` 실전(서바이벌 전환으로 무기 들기·구체 발사·실제 이름표). 결과 `resourcepack/build/screens/mob_visuals/g<S>/`. **`--deploy-plugin` 필수** — `PackModels` 는 플러그인 jar 에 묶인 팩에 모델이 있어야 `item_model` 을 붙인다(없으면 운반체 바닐라 아이템) |
+
+### 지역 재료 언어 (무기 배치 표와 같은 어휘 — 몬스터 장비가 플레이어 장비와 같은 세계의 물건으로 읽히게)
+| 지역 | 몬스터 장비 |
+|---|---|
+| 들판(도적) | 정직한 쇠·물푸레·싸구려 천·청동: `bandit_dagger` 끝이 위로 휜 짧은 단검(등에 녹 얼룩 한 덩이, 청동 가드, 천 감은 손잡이) · `bandit_cleaver` 긴 자루 위 고기칼 슬래브(날에 이 빠진 홈, 등에서 흘러내린 녹) · `bran_cleaver` 45° 넓은 두 손 식칼(사각 끝 + 매다는 구멍, 검은 받침쇠 + 금 리벳 한 쌍, 받침쇠 아래 붉은 천 매듭) · `thrown_knife` 잎날 + 천 손잡이 + 고리 폼멜 |
+| 녹슨 숲 | `rust_greataxe` 부식 철(`rust`) 턱수염 벌목 도끼, 2톤 강철 연마 날이 톱니(x 3/4 교대), 청동 띠 |
+| 유리 사구 | `glass_bow` 바다유리(`frost`) 리커브 + 흰 반짝임 + 놋쇠 손잡이 + 크림 시위. 당김 3단은 바닐라 활 프레임(시위 꼭짓점이 오른쪽 아래로, 화살 x = y, 촉 왼쪽 위) |
+| 침묵의 설원 | 차가운 강철 + 서리: `hushed_blade` 빛 받는 날에 흰 서리 띠·남색 손잡이·서리 폼멜 · `hushed_greatsword` 4 px 날 + 서리 홈(fuller) + 가드 중앙 서리 종 상감 · `orvin_blade` 어두운 왕의 강철, 등에서 자라는 얼음 결정 셋, 금 왕관 가드 + 얼음 보석, 보라 손잡이 |
+| 잿빛 늪 | 그을음(`ash`) + 불씨: `bell_clapper` 그을린 자루 끝에 볼트로 박은 종추(위에 매달던 고리, 불씨 균열), 노끈 손잡이 · `ash_harpoon` 잿빛 긴 자루 + 미늘 두 개 작살촉 + 노끈 묶음과 늘어진 고리 |
+| 무너진 종탑(침묵교단) | 검은 쇠 + 새김 금: `hush_axe` 턱수염 날 + 금 종 상감 + 뒤 가시, 가는 검은 자루 + 금 고리 · `executioner_axe` 반달 날(연마한 테) + 검은 천 매듭(자루는 짙은 나무 — 검은 자루면 천과 뭉친다) · `hush_halberd` 금 고리 셋 검은 장대 + 끝 가시 + 도끼날·뒤 갈고리 + 소켓에 매단 작은 금 종 |
+
+### 투사체 (ItemDisplay 0.6배, CENTER 빌보드, 밝기 15 — `Projectiles.display`)
+외곽선 없음(빛나는 물체), 원소마다 **실루엣이 다르다**: 번개 = 밝은 1 px 테 + 흰 심 + 대각 번개 갈래 둘, 프리즘 = 정면에서 본 팔면체(하늘 2면 / 보라 2면, 흰 능선),
+서리 = 8갈래 눈결정(직교 팔 끝 V 가지), 불 = 위로 혀를 내미는 불덩이(흰 노랑 심 → 주황 → 검붉은 밑), 공허 = 보라 껍질 속 검은 심 + 반투명 실오라기.
+`thrown_knife` 는 같은 0.6배 빌보드라 대각 하나로 1배에서도 칼로 읽히게 했다.
+
+### 이름표 배지 (`icon.mob.*`, 8–9×8, ascent 7 — "Lv." 앞 대문자 자리)
+| 글리프 | 그림 |
+|---|---|
+| `rank_elite` | 금 테 히터 방패 + 어두운 바탕 + 주황 보석 하나(`hud.mob.frame_elite` 와 같은 금·주황) |
+| `rank_champion` | 같은 방패 바탕에 교차한 두 칼날 + 테 위 모서리 주황 보석 둘 — 정예와 실루엣은 같고 내용으로 한 단계 위 |
+| `rank_boss` | 세 꼭지 금 왕관 + 보라 띠 + 보라 보석(`frame_rare` 와 같은 보라) |
+| `rank_world_boss` | 금 간 금 종(무너진 종탑) + 검붉은(`hp.0`) 테두리 — 테두리를 외곽선 자리에 둬 어떤 배경에서도 읽히면서 붉게 보인다 |
+| `enraged` | 붉은 뿔 해골 + 밝은 주황 눈. 콘텐츠 `icon:` 으로만 쓰인다(현재 지정한 몬스터 없음) |
+
+### 바닐라 몸체 제약 (검수에서 확인할 것)
+- 약탈자·변명자(vindicator)는 **공격 상태일 때만** 손의 무기를 그린다(평상시 팔짱). 들판 도적·두목·브란·교단 광신자의 무기는 교전 중에만 보인다 —
+  검수 스크립트는 실전 단계에서 서바이벌로 바꿔 어그로를 끈 뒤 찍는다.
+- 몸체 크기(`scale`)가 장비도 함께 키운다(오르빈 1.9배). 16×16 평면 아이템이 바닐라 몹 장비와 같은 텍셀 밀도라 크기가 커져도 갑옷과 어울린다.
+- 장비 없는 몸체(쥐·골렘·거미·늑대 등 49종 중 대부분)는 바닐라 텍스처 그대로다. 지역별 외형 차이를 더 내려면 콘텐츠 `equipment.head`
+  에 `{material, model}` 로 머리 장식 모델을 지정해야 한다(콘텐츠·플러그인 쪽 작업 — 아래 "남은 일").
+
+검수: `python3 tools/pack/art/mob_visuals.py` → `python3 tools/pack/build.py --strict` → (플러그인 jar 재빌드: `gradlew shadowJar`) →
+`python3 tools/client/scripts/gen_mob_visuals.py` → `sed "s/ResonaMVQA/ResonaMV$RANDOM/" tools/client/scripts/mob_visuals_g2.yml > /tmp/mv.yml` →
+`python3 tools/client/session.py --script /tmp/mv.yml --deploy-plugin`.

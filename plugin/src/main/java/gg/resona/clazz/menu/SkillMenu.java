@@ -114,7 +114,8 @@ public final class SkillMenu extends Menu {
         }
         if (!learned) b.lore(Messages.item("clazz.menu.skill.unlearned"));
         b.blankLine();
-        for (String line : def.description()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
+        for (String line : skills.resolved(session, def).description()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
+        if (def.hasVariants()) b.lore(Messages.item("clazz.menu.skill.by_weapon"));
         b.blankLine();
         b.lore(skills.describe(session, def, rank, true));
         b.blankLine();

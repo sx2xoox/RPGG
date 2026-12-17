@@ -72,22 +72,27 @@ def display_for(family, hold):
 
 
 # family -> hands(tp_rot, tp_tr, tp_s, fp_rot, fp_tr, fp_s), rest(ground_s, gui_rot, gui_s, fixed_s)
+# Calibrated in the 26.4 client (build/screens/hero/r3, r4): in hand the camera sees the -X (west) faces, +X
+# points away from the player (the shield's blue face shows to people in front); +Y is the blade direction,
+# tilted up from "forward" by the z rotation (0 = straight ahead like a lance, 90 = upright).
+# Sizes: first person keeps the whole weapon inside the lower right quarter of the screen; third person
+# ~1.2-1.6 blocks for long weapons; on the ground the longest side ~1 block.
 PRESETS = {
-    "greatsword": {"hands": ((0, 90, 35), (0, 3, 1), 0.7, (0, 90, -25), (0, 1.5, 0), 0.4), "rest": (0.4, (0, 90, -45), 0.42, 0.6)},
-    "sword_shield": {"hands": ((0, 90, 35), (0, 3, 1), 0.75, (0, 90, -25), (0, 2, 0), 0.5), "rest": (0.45, (0, 90, -45), 0.5, 0.7)},
-    "daggers": {"hands": ((0, 90, 35), (0, 3, 1), 0.75, (0, 90, -25), (0, 2.5, 0), 0.55), "rest": (0.5, (0, 90, -45), 0.6, 0.8)},
-    "staff": {"hands": ((0, 90, 10), (0, 4, 1.5), 0.85, (0, 90, -20), (0, 1, 0), 0.42), "rest": (0.45, (0, 90, -45), 0.42, 0.6)},
-    "bellstaff": {"hands": ((0, 90, 10), (0, 4, 1.5), 0.85, (0, 90, -20), (0, 1, 0), 0.42), "rest": (0.45, (0, 90, -45), 0.42, 0.6)},
-    "bellhammer": {"hands": ((0, 90, 10), (0, 3, 1), 0.7, (0, 90, -20), (0, 0.5, 0), 0.45), "rest": (0.5, (0, 90, -45), 0.45, 0.65)},
-    "tome": {"hands": ((0, 90, 0), (0, 2, 1), 0.8, (0, 90, -10), (0, 3, 0), 0.6), "rest": (0.55, (0, 90, 0), 0.75, 0.9)},
-    "whip": {"hands": ((0, 90, 20), (0, 4, 1.5), 0.6, (0, 90, -15), (0, 2.5, 0), 0.36), "rest": (0.3, (0, 90, -30), 0.38, 0.55)},
-    "chain_sickle": {"hands": ((0, 90, 10), (0, 3, 1), 0.7, (0, 90, -15), (0, 3, 0), 0.38), "rest": (0.32, (0, 90, -30), 0.45, 0.65)},
-    "war_fan": {"hands": ((0, 90, 90), (0, 2, 1), 0.45, (0, 90, -10), (0, 3, 0), 0.3), "rest": (0.3, (0, 90, 0), 0.5, 0.7)},
-    "twin_fans": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -10), (0, 3, 0), 0.34), "rest": (0.3, (0, 90, 0), 0.55, 0.75)},
+    "greatsword": {"hands": ((0, 90, 35), (0, 3, 1), 0.55, (0, 90, -25), (0, 1.5, 0), 0.3), "rest": (0.36, (0, 90, -45), 0.42, 0.6)},
+    "sword_shield": {"hands": ((0, 90, 35), (0, 3, 1), 0.6, (0, 90, -25), (0, 2, 0), 0.36), "rest": (0.45, (0, 90, -45), 0.5, 0.7)},
+    "daggers": {"hands": ((0, 90, 35), (0, 3, 1), 0.6, (0, 90, -25), (0, 3.5, 0), 0.5), "rest": (0.45, (0, 90, -45), 0.6, 0.8)},
+    "staff": {"hands": ((0, 90, 45), (0, 4, 1.5), 0.55, (0, 90, -20), (0, 1, 0), 0.36), "rest": (0.34, (0, 90, -45), 0.42, 0.6)},
+    "bellstaff": {"hands": ((0, 90, 45), (0, 4, 1.5), 0.55, (0, 90, -20), (0, 1, 0), 0.36), "rest": (0.34, (0, 90, -45), 0.42, 0.6)},
+    "bellhammer": {"hands": ((0, 90, 35), (0, 3, 1), 0.55, (0, 90, -20), (0, 0.5, 0), 0.3), "rest": (0.4, (0, 90, -45), 0.45, 0.65)},
+    "tome": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -15), (0, 2, 0), 0.4), "rest": (0.5, (0, 90, 0), 0.75, 0.9)},
+    "whip": {"hands": ((0, 90, 20), (0, 4, 1.5), 0.6, (0, 90, -15), (0, 2.5, 0), 0.3), "rest": (0.4, (0, 90, -30), 0.38, 0.55)},
+    "chain_sickle": {"hands": ((0, 90, 10), (0, 3, 1), 0.6, (0, 90, -15), (0, 3, 0), 0.38), "rest": (0.45, (0, 90, -30), 0.45, 0.65)},
+    "war_fan": {"hands": ((0, 90, 90), (0, 2, 1), 0.45, (0, 90, -10), (0, 3, 0), 0.3), "rest": (0.45, (0, 90, 0), 0.5, 0.7)},
+    "twin_fans": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -10), (0, 3, 0), 0.3), "rest": (0.45, (0, 90, 0), 0.55, 0.75)},
 }
 
 
-def bow_display(hold, fp_s=0.6, tp_s=0.8, gui_s=0.72):
+def bow_display(hold, fp_s=0.42, tp_s=0.8, gui_s=0.72):
     """Bows keep the vanilla-bow layout (XY plane, grip at (4, 11.5)) and batch A's calibrated BOW_DISPLAY,
     rescaled about the grip so the hero bow (19 x 21 units, larger than a 16 px sprite) sits like the others."""
     from weapons_a_3d import BOW_DISPLAY, rescaled

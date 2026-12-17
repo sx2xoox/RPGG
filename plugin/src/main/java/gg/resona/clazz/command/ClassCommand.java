@@ -236,7 +236,9 @@ public final class ClassCommand {
         skills.resetCooldowns(s);
         s.setMana(s.maxMana());
         boolean ok = skills.cast(s, 0);
-        Messages.send(to, ok ? "clazz.cmd.cast_ok" : "clazz.cmd.cast_failed", Text.ph("player", p.getName()), Text.ph("skill", id));
+        // mana right after the cast (refilled first): shows refunds such as a self-targeted mana restore
+        Messages.send(to, ok ? "clazz.cmd.cast_ok" : "clazz.cmd.cast_failed", Text.ph("player", p.getName()), Text.ph("skill", id),
+                Text.ph("mana", (int) Math.round(s.mana())), Text.ph("max", (int) Math.round(s.maxMana())));
         return ok ? 1 : 0;
     }
 

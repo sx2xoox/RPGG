@@ -106,9 +106,11 @@ def heavy_vanguard():
     upward ledges; every plate darkens toward its lower edge."""
     k = K(STEEL)
     m = Model("armor/heavy_helmet_tundra")
-    # can: 8 x 7 (y 4..11); its front is mostly covered by the visor (y 5..9)
+    # can: 8 x 8 (y 4..12, the vanilla shell: it must enclose the skin's hat layer 4.4..11.6 or hair shows
+    # through); its front is mostly covered by the visor (y 5..9)
     front = drawn("""
         21111112
+        32222223
         32222223
         33333333
         33333333
@@ -119,6 +121,7 @@ def heavy_vanguard():
     side = drawn("""
         21111112
         32222222
+        32222222
         32222223
         33222223
         33322233
@@ -127,6 +130,7 @@ def heavy_vanguard():
     """, k)
     back = drawn("""
         21111112
+        32222223
         32222223
         32222223
         33222233
@@ -144,10 +148,10 @@ def heavy_vanguard():
         12222221
         11111111
     """, k)
-    m.add((4, 4, 4), (12, 11, 12), name="can",
+    m.add((4, 4, 4), (12, 12, 12), name="can",
           faces={"north": front, "south": back, "east": side, "west": side, "up": top,
                  "down": solid(8, 8, "ink.1")})
-    m.add((5, 11, 5), (11, 12, 11), name="crown",
+    m.add((5, 12, 5), (11, 13, 11), name="crown",
           faces={"north": drawn("w1111w", k), "south": drawn("222222", k), "east": drawn("w11112", k),
                  "west": drawn("21111w", k),
                  "up": drawn("""
@@ -188,10 +192,10 @@ def heavy_vanguard():
                  "down": drawn("44444444\n44444444", k), "east": drawn("33", k), "west": drawn("33", k),
                  "north": drawn("44444444", k)})
     # crest: a steel fin with a rimed spine, tall at the brow and sweeping down to the back
-    m.add((7.5, 12, 4.5), (8.5, 14, 7.5), name="crest_front",
+    m.add((7.5, 13, 4.5), (8.5, 15, 7.5), name="crest_front",
           faces={"east": drawn("ww1\n123", k), "west": drawn("1ww\n321", k),
                  "north": drawn("w\n2", k), "up": drawn("w\nw\nw", k), "south": drawn("1\n3", k)})
-    m.add((7.5, 12, 7.5), (8.5, 13, 11.5), name="crest_back",
+    m.add((7.5, 13, 7.5), (8.5, 14, 11.5), name="crest_back",
           faces={"east": drawn("1123", k), "west": drawn("3211", k), "up": drawn("w\n1\n1\n2", k),
                  "south": drawn("3", k)})
     m.display = HEAD_DISPLAY
@@ -207,23 +211,29 @@ def heavy_cantor():
     the sound-bow band and the crown loop; the can stays frost steel (band identity)."""
     k = K(STEEL, BRONZE)
     m = Model("armor/heavy_helmet_tundra__cantor")
+    # waist up to y 12 (the shell top): the hat layer of the skin (4.4..11.6) must stay inside, so the bell's
+    # taper (shoulder, crown, loop) sits above the head
     front = drawn("""
         CBBBBBBC
         DCCCCCCD
+        32222223
         3kkkkkk3
         322kk223
         322kk223
         3333k333
+        33333333
     """, k)
     side = drawn("""
         CBBBBBBC
         DCCCCCCD
         32222223
         32222223
+        32222223
         33222233
         33333333
+        33333333
     """, k)
-    m.add((4, 4, 4), (12, 10, 12), name="waist",
+    m.add((4, 4, 4), (12, 12, 12), name="waist",
           faces={"north": front, "south": side, "east": side, "west": side, "down": solid(8, 8, "ink.1"),
                  "up": drawn("""
                     w111111w
@@ -235,12 +245,9 @@ def heavy_cantor():
                     1......1
                     w111111w
                  """.replace(".", "2"), k)})
-    # shoulder: 6x2x6 stepping in
-    sh = drawn("""
-        w1111w
-        122221
-    """, k)
-    m.add((5, 10, 5), (11, 12, 11), name="shoulder",
+    # shoulder: 6x1x6 stepping in
+    sh = drawn("w1111w", k)
+    m.add((5, 12, 5), (11, 13, 11), name="shoulder",
           faces={"north": sh, "south": sh, "east": sh, "west": sh, "down": "skip",
                  "up": drawn("""
                     w1111w
@@ -251,10 +258,10 @@ def heavy_cantor():
                     w1111w
                  """, k)})
     # crown 4x1x4 + canon loop (bronze)
-    m.add((6, 12, 6), (10, 13, 10), name="crown",
+    m.add((6, 13, 6), (10, 14, 10), name="crown",
           faces={"north": drawn("BBBC", k), "south": drawn("CCCD", k), "east": drawn("BBBC", k),
                  "west": drawn("CBBB", k), "up": drawn("BBBB\nBCCB\nBCCB\nBBBB", k), "down": "skip"})
-    m.add((7, 13, 7.5), (9, 14.5, 8.5), name="canon",
+    m.add((7, 14, 7.5), (9, 15.5, 8.5), name="canon",
           faces={"north": drawn("BC\nC_", k),
                  "south": drawn("CB\n_C", k), "up": drawn("BB", k), "east": drawn("C\nD", k),
                  "west": drawn("C\nD", k), "down": "skip"})

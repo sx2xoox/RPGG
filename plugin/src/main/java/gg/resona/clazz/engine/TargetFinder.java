@@ -107,7 +107,7 @@ public final class TargetFinder {
                 LivingEntity p = ctx.primary();
                 if (p == null || !p.isValid()) return List.of();
                 if (!p.getWorld().equals(ctx.origin().getWorld())) return List.of();
-                return matches(caster, p, who, true) ? List.of(p) : List.of();
+                return matches(caster, p, who, sel.includeSelf()) ? List.of(p) : List.of();
             }
             default -> {
                 return area(sel, who, ctx);

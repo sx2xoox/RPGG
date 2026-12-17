@@ -2,6 +2,8 @@ package gg.resona.clazz.engine;
 
 import gg.resona.clazz.model.WeaponFamily;
 import gg.resona.combat.status.StatusMechanic;
+import gg.resona.core.balance.Balance;
+import gg.resona.mob.model.AbilityType;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.Test;
 
@@ -64,6 +66,14 @@ class NewClassEngineTest {
     }
 
     @Test
+    void targetDashArrivalNeedsTheTargetWithinReach() {
+        assertTrue(SkillEngine.arrivalWithin(1.5, 0, 1.5));
+        assertTrue(SkillEngine.arrivalWithin(3.5, 2.5, 1.5));
+        assertFalse(SkillEngine.arrivalWithin(3.6, 0, 1.5), "dash cut short by a wall: no hit from afar");
+        assertFalse(SkillEngine.arrivalWithin(1.0, 3.5, 1.5), "target on a ledge above");
+    }
+
+    @Test
     void dashToTargetStopsShortAndNeverExceedsTheDistance() {
         assertEquals(6.5, SkillEngine.dashToTargetDistance(8, 10, 1.5), 1e-9);
         assertEquals(10, SkillEngine.dashToTargetDistance(14, 10, 1.5), 1e-9);
@@ -89,5 +99,20 @@ class NewClassEngineTest {
         assertFalse(StatusMechanic.ROOT.control(), "rooted targets may still attack and cast");
         assertTrue(StatusMechanic.ROOT.affectsAttributes());
         assertTrue(StatusMechanic.ROOT.harmfulByDefault());
+        // a bound mob keeps attacking but may not dash, jump or blink out of the bind
+        assertTrue(AbilityType.CHARGE.movesCaster());
+        assertTrue(AbilityType.LEAP_SLAM.movesCaster());
+        assertTrue(AbilityType.TELEPORT_BEHIND.movesCaster());
+        assertFalse(AbilityType.PROJECTILE_VOLLEY.movesCaster());
+        assertFalse(AbilityType.AOE_PULSE.movesCaster());
+    }
+
+    @Test
+    void whipTipCritBonusRespectsTheCritCap() {
+        assertEquals(0.40, Balance.critChanceWithBonus(0.30, 0.10), 1e-9);
+        assertEquals(0.75, Balance.critChanceWithBonus(0.70, 0.10), 1e-9, "tip bonus stops at the 75% cap");
+        assertEquals(0.75, Balance.critChanceWithBonus(0.75, 0.10), 1e-9);
+        assertEquals(0.80, Balance.critChanceWithBonus(0.80, 0.10), 1e-9, "a sheet above the cap is not lowered");
+        assertEquals(0.30, Balance.critChanceWithBonus(0.30, 0), 1e-9);
     }
 }

@@ -117,6 +117,15 @@ class NewClassContentTest {
         SkillAction.RestoreMana mana = (SkillAction.RestoreMana) skills.get("gale_verse").actions().stream()
                 .filter(a -> a instanceof SkillAction.RestoreMana).findFirst().orElseThrow();
         assertEquals(Selector.Target.PRIMARY, mana.selector().target(), "gale verse restores the ally's mana");
+        // with no ally under the crosshair the primary is the caster: no self mana refund, no self empower
+        assertFalse(mana.selector().includeSelf(), "gale verse must not refund the caster's own mana");
+        SkillAction.When empower = (SkillAction.When) skills.get("gale_verse").actions().stream()
+                .filter(a -> a instanceof SkillAction.When w && w.action() instanceof SkillAction.Status st && st.effect().equals("empower"))
+                .findFirst().orElseThrow();
+        assertFalse(((SkillAction.Status) empower.action()).selector().includeSelf());
+        // other ally-aimed primaries keep the self fallback (heals on self when no ally is aimed)
+        SkillAction.Status selfHaste = (SkillAction.Status) skills.get("gale_verse").actions().get(1);
+        assertTrue(selfHaste.selector().includeSelf());
     }
 
     @Test

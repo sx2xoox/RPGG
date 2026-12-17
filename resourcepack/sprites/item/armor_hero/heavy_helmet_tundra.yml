@@ -9,21 +9,22 @@ keys:
   f: steel.2
   g: steel.3
 pixels: |
-  ggggggggccccccccfggggggffggggggf
-  gffffffgcccccccceffffffeefffffff
-  gffffffgcccccccceeeeeeeeeffffffe
-  gffffffgcccccccceeeeeeeeeefffffe
-  gffffffgcccccccceeeeeeeeeeefffee
-  gffffffgcccccccceeeeeeeeeeeeeeee
-  gffffffgccccccccdeeeeeeddeeeeeed
+  fggggggffggggggffggggggffggggggf
+  effffffeefffffffeffffffeefffffff
+  effffffeefffffffeffffffeefffffff
+  eeeeeeeeeffffffeeffffffeeffffffe
+  eeeeeeeeeefffffeeeffffeeeefffffe
+  eeeeeeeeeeefffeeeeeeeeeeeeefffee
+  eeeeeeeeeeeeeeeeeddddddeeeeeeeee
+  deeeeeeddeeeeeeddddddddddeeeeeed
+  ggggggggccccccccaggggagaaaaaaggg
+  gffffffgccccccccgffffgebbffbbeee
+  gffffffgccccccccgffffgeffffffeee
+  gffffffgccccccccgffffgdeeeeeeddd
+  gffffffgccccccccgffffg..........
+  gffffffgccccccccffffff..........
+  gffffffgcccccccc................
   ggggggggcccccccc................
-  fggggggffggggggfaggggagaaaaaaggg
-  effffffeefffffffgffffgebbffbbeee
-  effffffeeffffffegffffgeffffffeee
-  eeffffeeeefffffegffffgdeeeeeeddd
-  eeeeeeeeeeefffeegffffg..........
-  eddddddeeeeeeeeeffffff..........
-  dddddddddeeeeeed................
   agaagggaggggggggffffffffdddddddd
   gbfbffeaaggggggagaaaaaagdddddddd
   geeeeeda........................
@@ -33,7 +34,6 @@ pixels: |
   gaaaaaagddddddddgeeeeeegagggga..
   aggggffffffffggggaaaaaddddggfe..
   efggaaddggggeeeee...............
-  ................................
   ................................
   ................................
   ................................

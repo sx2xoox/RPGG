@@ -59,8 +59,20 @@ public final class Balance {
         return 2 + 0.05 * spirit + flat;
     }
 
+    /** Crit chance cap (BALANCE.md). Per-hit bonuses (whip tip) may not push past it either. */
+    public static final double CRIT_CHANCE_CAP = 0.75;
+
     public static double critChance(double dexterity, double flat) {
-        return Math.min(0.75, 0.05 + 0.0005 * dexterity + flat);
+        return Math.min(CRIT_CHANCE_CAP, 0.05 + 0.0005 * dexterity + flat);
+    }
+
+    /**
+     * Crit chance of one hit: the sheet value plus a per-hit bonus, the bonus capped at
+     * {@link #CRIT_CHANCE_CAP} (a sheet already above the cap, e.g. from an admin stat, is kept).
+     */
+    public static double critChanceWithBonus(double sheet, double bonus) {
+        if (!(bonus > 0)) return sheet;
+        return Math.max(sheet, Math.min(CRIT_CHANCE_CAP, sheet + bonus));
     }
 
     public static double critDamage(double flat) {

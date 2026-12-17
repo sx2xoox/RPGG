@@ -1,0 +1,31 @@
+# Batch mob-visuals: mob equipment and projectile models referenced by content/mobs (docs/modules/mob.md 9.2).
+# Sprites: resourcepack/sprites/item/mob/ (authored with tools/pack/art/mob_visuals.py).
+# Hand-held pieces use the vanilla handheld pose (mobs render thirdperson_righthand); the glass bow parents
+# minecraft:item/bow and animates its draw states while a skeleton aims. Projectiles are flat billboards.
+defaults: {type: handheld}
+items:
+  mob/bandit_dagger: {texture: {sprite: item/mob/bandit_dagger}}
+  mob/bandit_cleaver: {texture: {sprite: item/mob/bandit_cleaver}}
+  mob/bran_cleaver: {texture: {sprite: item/mob/bran_cleaver}}
+  mob/rust_greataxe: {texture: {sprite: item/mob/rust_greataxe}}
+  mob/hushed_blade: {texture: {sprite: item/mob/hushed_blade}}
+  mob/hushed_greatsword: {texture: {sprite: item/mob/hushed_greatsword}}
+  mob/orvin_blade: {texture: {sprite: item/mob/orvin_blade}}
+  mob/bell_clapper: {texture: {sprite: item/mob/bell_clapper}}
+  mob/ash_harpoon: {texture: {sprite: item/mob/ash_harpoon}}
+  mob/hush_axe: {texture: {sprite: item/mob/hush_axe}}
+  mob/executioner_axe: {texture: {sprite: item/mob/executioner_axe}}
+  mob/hush_halberd: {texture: {sprite: item/mob/hush_halberd}}
+  mob/glass_bow:
+    type: bow
+    texture: {sprite: item/mob/glass_bow}
+    pulling:
+      - {sprite: item/mob/glass_bow_pulling_0}
+      - {sprite: item/mob/glass_bow_pulling_1}
+      - {sprite: item/mob/glass_bow_pulling_2}
+  mob/thrown_knife: {type: generated, texture: {sprite: item/mob/thrown_knife}}
+  mob/orb_lightning: {type: generated, texture: {sprite: item/mob/orb_lightning}}
+  mob/orb_prism: {type: generated, texture: {sprite: item/mob/orb_prism}}
+  mob/orb_frost: {type: generated, texture: {sprite: item/mob/orb_frost}}
+  mob/orb_fire: {type: generated, texture: {sprite: item/mob/orb_fire}}
+  mob/orb_void: {type: generated, texture: {sprite: item/mob/orb_void}}

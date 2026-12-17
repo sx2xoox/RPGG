@@ -35,4 +35,9 @@ public enum AbilityType {
     public boolean needsTarget() {
         return needsTarget;
     }
+
+    /** Moves the mob itself (dash, jump, teleport): not usable while rooted. */
+    public boolean movesCaster() {
+        return this == CHARGE || this == LEAP_SLAM || this == TELEPORT_BEHIND;
+    }
 }

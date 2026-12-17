@@ -24,11 +24,7 @@ HERO = ["greatsword_belfry", "sword_shield_tundra", "daggers_mire", "bow_dunes",
         "bellhammer_rustwood", "bellstaff_fields", "whip_belfry", "chain_sickle_deep", "war_fan_rustwood",
         "twin_fans_resonant"]
 GROUPS = {
-    "calib": ["hero/calib_axes", "hero/calib_ft0", "hero/calib_ft1", "hero/calib_ft2", "hero/calib_ft3",
-              "weapon/first_toll", "hero/calib_bowp0", "hero/calib_bowp2"],
-    "draft_a": [f"hero/{h}" for h in ("greatsword_belfry", "staff_resonant", "tome_deep", "bellhammer_rustwood",
-                                       "bellstaff_fields", "whip_belfry", "chain_sickle_deep", "war_fan_rustwood")],
-    "draft_b": ["hero/twin_fans_resonant", "hero/calib_axes"],
+    "extra": ["weapon/frozen_vow", "weapon/bellsplitter"],
     "hero_a": [f"weapon/{h}" for h in HERO[:6]] + ["weapon/first_toll"],
     "hero_b": [f"weapon/{h}" for h in HERO[6:]],
 }

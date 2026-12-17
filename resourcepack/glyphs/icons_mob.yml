@@ -1,0 +1,10 @@
+# Batch mob-visuals: nameplate rank badges and the enraged mark (docs/modules/mob.md 9.1).
+# Sprites: resourcepack/sprites/icon/mob/ (authored with tools/pack/art/mob_visuals.py). Font resona:icons,
+# ascent 7 = sits on the text baseline like a capital letter before "Lv.<n>" on the mob nameplate.
+font: icons
+glyphs:
+  icon.mob.rank_elite: {sprite: icon/mob/rank_elite, ascent: 7}
+  icon.mob.rank_champion: {sprite: icon/mob/rank_champion, ascent: 7}
+  icon.mob.rank_boss: {sprite: icon/mob/rank_boss, ascent: 7}
+  icon.mob.rank_world_boss: {sprite: icon/mob/rank_world_boss, ascent: 7}
+  icon.mob.enraged: {sprite: icon/mob/enraged, ascent: 7}

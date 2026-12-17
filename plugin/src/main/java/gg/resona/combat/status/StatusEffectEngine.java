@@ -316,6 +316,11 @@ public final class StatusEffectEngine {
         return false;
     }
 
+    /** True while rooted (bind): no walking, jumping or self-propelled movement; attacking and casting still allowed. */
+    public boolean isRooted(LivingEntity e) {
+        return hasMechanic(e.getUniqueId(), StatusMechanic.ROOT);
+    }
+
     /** False while stunned or frozen: no attacks, no movement. */
     public boolean canAct(LivingEntity e) {
         return !isControlled(e);

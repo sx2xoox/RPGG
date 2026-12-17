@@ -346,8 +346,17 @@ public final class SkillService {
         targets.removeAllyRule(rule);
     }
 
+    /**
+     * The definition the character would cast now: the {@code by_weapon} variant of the held weapon family
+     * (else the chosen one). Tooltips must use it, or a sickle/twin-fan user reads the whip/war-fan numbers.
+     */
+    public SkillDef resolved(PlayerSession s, SkillDef def) {
+        return engine.resolve(s, def);
+    }
+
     /** Tooltip lines (cost, cooldown, effects) of a skill at a rank for the given character. */
-    public List<Component> describe(PlayerSession s, SkillDef def, int rank, boolean showNext) {
+    public List<Component> describe(PlayerSession s, SkillDef base, int rank, boolean showNext) {
+        SkillDef def = resolved(s, base);
         int r = Math.max(1, rank);
         List<Component> out = new ArrayList<>(SkillDescriber.header(def, rank, showNext, engine.cooldownMillis(s, def, r),
                 engine.cooldownMillis(s, def, Math.min(5, r + 1)),

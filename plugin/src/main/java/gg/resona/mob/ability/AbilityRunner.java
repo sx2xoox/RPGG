@@ -184,9 +184,11 @@ public final class AbilityRunner {
         double hp = m.hpFraction();
         int bestPriority = Integer.MIN_VALUE;
         List<Integer> pool = new ArrayList<>(4);
+        boolean rooted = rt.combat.isRooted(e);
         for (int i = 0; i < m.abilities.size(); i++) {
             if (!m.cooldowns.ready(i, now)) continue;
             AbilityDef a = m.abilities.get(i);
+            if (rooted && a.type().movesCaster()) continue;
             if (a.priority() < bestPriority) continue;
             int near = a.minPlayers() > 0 ? countPlayers(e.getLocation(), a.radius() > 0 ? a.radius() : 8) : 0;
             int wounded = a.type() == AbilityType.HEAL_ALLIES ? woundedAllies(m, a.radius()) : 0;
@@ -253,7 +255,9 @@ public final class AbilityRunner {
 
     private void progress(ActiveMob m, Cast c, long now) {
         Mob e = m.entity;
-        if (!rt.combat.canAct(e) || (c.stage == Stage.WINDUP && !rt.combat.canCast(e))) {
+        // a bind (root) stops a dash, jump or teleport whether it is winding up or under way
+        if (!rt.combat.canAct(e) || (c.stage == Stage.WINDUP && !rt.combat.canCast(e))
+                || (c.a.type().movesCaster() && rt.combat.isRooted(e))) {
             interrupt(m);
             return;
         }

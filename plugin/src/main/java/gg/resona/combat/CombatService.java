@@ -338,6 +338,11 @@ public final class CombatService {
         return status.canAct(e);
     }
 
+    /** Rooted (bind): may attack and cast but must not move itself (mob charges, leaps, teleports). */
+    public boolean isRooted(LivingEntity e) {
+        return status.isRooted(e);
+    }
+
     // ------------------------------------------------------------------ settings
 
     /** The player's account combat settings (never null). */

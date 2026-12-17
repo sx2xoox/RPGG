@@ -11,6 +11,7 @@ import gg.resona.combat.display.DamageIndicators;
 import gg.resona.combat.event.RpgDamageEvent;
 import gg.resona.combat.event.RpgPostDamageEvent;
 import gg.resona.combat.status.StatusEffectEngine;
+import gg.resona.core.balance.Balance;
 import gg.resona.core.balance.Balance.MobRank;
 import gg.resona.profile.PlayerSession;
 import gg.resona.profile.SessionRegistry;
@@ -146,7 +147,7 @@ public final class DamageEngine {
         double dealt = a.isSnapshot() && a instanceof SnapshotCombatant snap ? snap.dealtMultiplier() : status.dealtMultiplier(a.entity());
         return new DamageFormula.Inputs(r.type(), el, r.coefficient(), r.flatBase(),
                 as.get(Stat.WEAPON_DAMAGE_MIN), as.get(Stat.WEAPON_DAMAGE_MAX), a.mainStatValue(), amp,
-                as.get(Stat.CRIT_CHANCE) + r.critBonus(), as.get(Stat.CRIT_DAMAGE), r.canCrit(),
+                Balance.critChanceWithBonus(as.get(Stat.CRIT_CHANCE), r.critBonus()), as.get(Stat.CRIT_DAMAGE), r.canCrit(),
                 Math.max(1, a.level()), t.level(), defense, as.get(Stat.ARMOR_PENETRATION), r.ignoreArmor(),
                 dealt, taken, dr, dodge, r.type().dodgeable());
     }

@@ -140,6 +140,12 @@ def main():
         display = BOW_DISPLAY if spec["kind"] == "bow" else HANDHELD_DISPLAY
         if spec.get("hand_scales"):
             display = rescaled(display, spec["grip"], spec["hand_scales"])
+        for ctx, (rot, tr, sc) in (spec.get("hand_poses") or {}).items():
+            # explicit right-hand pose (calibrated in the client); the left hand mirrors it like vanilla
+            display = {k: dict(v) for k, v in display.items()}
+            display[ctx] = {"rotation": list(rot), "translation": list(tr), "scale": [sc] * 3}
+            display[ctx.replace("righthand", "lefthand")] = {"rotation": [rot[0], -rot[1], -rot[2]],
+                                                             "translation": list(tr), "scale": [sc] * 3}
         write_weapon(name, states, outlined_depth(spec["depth"]), display, spec["comment"], states[0].keys)
 
 

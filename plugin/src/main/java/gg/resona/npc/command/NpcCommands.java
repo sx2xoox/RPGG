@@ -15,6 +15,7 @@ import gg.resona.npc.DialogueService;
 import gg.resona.npc.NpcService;
 import gg.resona.npc.data.NpcCharacterData;
 import gg.resona.npc.logic.Flags;
+import gg.resona.npc.logic.LookMath;
 import gg.resona.npc.model.NpcDef;
 import gg.resona.npc.runtime.NpcRuntime;
 import gg.resona.profile.PlayerSession;
@@ -149,7 +150,9 @@ public final class NpcCommands {
         // two blocks in front, facing the NPC
         Location dest = at.clone().add(at.getDirection().setY(0).normalize().multiply(2.0));
         dest.setYaw(at.getYaw() + 180f);
-        dest.setPitch(0f);
+        // aim at the NPC's face (small NPCs such as children stand below a player's eye line)
+        double npcEye = at.getY() + d.scale() * 1.62;
+        dest.setPitch(Math.clamp(LookMath.pitchTo(dest.getY() + 1.62, npcEye, 2.0), -30f, 30f));
         p.teleportAsync(dest, PlayerTeleportEvent.TeleportCause.COMMAND);
         send(p, "npc.cmd.tp", Text.ph("name", Text.mm(d.name())));
         return Command.SINGLE_SUCCESS;

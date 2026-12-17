@@ -600,15 +600,18 @@ def silent_volley_depth(k):
             "m": 0.5, "M": 0.5, "N": 0.5, "w": 1.0, "W": 1.0,
             "P": 1.1, "g": 1.2, "G": 1.2, "h": 1.15,
             "q": 0.15, "a": 0.25, "b": 0.25, "f": 0.3, "F": 0.3, "x": 0.3, "X": 0.3, "n": 0.3}.get(k, 0.6)
+# first person of the legendary greatswords: smaller and steeper than the batch default (0.56, z 25), which
+# filled the right third of the screen; calibrated in the 26.4 client (docs/ART.md 영웅 무기, build/screens/hero/r3)
+GREATSWORD_FP = {"firstperson_righthand": ([0, -90, 35], [1.13, 1.782, 0.76], 0.42)}
 LEGENDARIES = {
     "first_toll": dict(kind="sword", draw=first_toll, depth=first_toll_depth, origin=(-0.25, -0.25), grip=(4, 4),
-                       hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72},
+                       hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72}, hand_poses=GREATSWORD_FP,
                        comment="First Toll (legendary greatsword): gold-mended glowing crack, cracked bell guard."),
     "frozen_vow": dict(kind="sword", draw=frozen_vow, depth=frozen_vow_depth, origin=(-0.25, -0.25), grip=(4, 4),
-                       hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72},
+                       hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72}, hand_poses=GREATSWORD_FP,
                        comment="Frozen Vow (legendary greatsword): cold steel overgrown with ice crystals, icicle guard."),
     "bellsplitter": dict(kind="sword", draw=bellsplitter, depth=bellsplitter_depth, origin=(-0.25, -0.25), grip=(4, 4),
-                         hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72},
+                         hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72}, hand_poses=GREATSWORD_FP,
                          comment="Bellsplitter (legendary greatsword): split bell-bronze blade leaking white-gold light."),
     "whisper_of_wind": dict(kind="bow", draw=whisper_of_wind, depth=whisper_depth, origin=(-2.25, -0.25), grip=(4, 11.5),
                             hand_scales={"firstperson_righthand": 0.64, "thirdperson_righthand": 0.85},

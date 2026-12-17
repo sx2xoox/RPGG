@@ -498,6 +498,10 @@ public final class SkillEngine {
                     : m.dir.clone().multiply(m.leap ? 0.05 : 0.15));
             p.setFallDistance(0);
             LivingEntity arrivalTarget = m.target != null && m.target.isValid() && !m.target.isDead() ? m.target : null;
+            // the dash was cut short (wall, ledge) or the target ran behind cover: no hit from afar or through walls
+            if (arrivalTarget != null && !arrivalInReach(p, arrivalTarget, ((Delivery.Dash) m.skill.delivery()).stopShort())) {
+                arrivalTarget = null;
+            }
             // after a backward dash the caster still faces the enemy: arrival actions follow the look direction
             Vector arriveDir = !m.leap && ((Delivery.Dash) m.skill.delivery()).backward()
                     ? p.getEyeLocation().getDirection() : m.dir;
@@ -507,6 +511,20 @@ public final class SkillEngine {
             return;
         }
         steer(p, m, (int) k + 1);
+    }
+
+    /** Arrival reach of a target dash: {@code stop_short} plus melee slack, same world, clear line from the eyes. */
+    static final double ARRIVAL_SLACK = 2.0;
+
+    private static boolean arrivalInReach(Player p, LivingEntity target, double stopShort) {
+        if (!target.getWorld().equals(p.getWorld())) return false;
+        if (!arrivalWithin(flatDistance(p.getLocation(), target.getLocation()), Math.abs(target.getY() - p.getY()), stopShort)) return false;
+        return TargetFinder.clearPath(p.getWorld(), p.getEyeLocation().toVector(), target.getBoundingBox().getCenter());
+    }
+
+    /** Pure reach rule of {@link #arrivalInReach}: horizontal ≤ stop_short + slack, vertical ≤ 3 blocks. */
+    static boolean arrivalWithin(double flat, double dy, double stopShort) {
+        return flat <= stopShort + ARRIVAL_SLACK && dy <= 3.0;
     }
 
     private static double flatDistance(Location a, Location b) {

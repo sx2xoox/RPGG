@@ -176,11 +176,13 @@ gale_verse:
   on_cast:
     - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
     - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+  # 아군이 조준선에 없으면 대상이 자신이 된다. 공명력·강화는 include_self: false 로 자신에게 주지 않는다
+  # (자신에게 주면 비용 16 에 최대 공명력 10% 를 돌려받아 마력이 남고, 박자와 겹친 자기 강화가 생긴다).
   actions:
-    - {type: status, target: primary, effect: haste, duration: [5, 5, 6, 6, 7]}
+    - {type: status, target: primary, include_self: false, effect: haste, duration: [5, 5, 6, 6, 7]}
     - {type: status, target: self, effect: haste, duration: [5, 5, 6, 6, 7]}
-    - {type: mana, target: primary, percent: {base: 0.08, per_rank: 0.005}}       # 기존 직업에 없는 지원 축
-    - {type: status, target: primary, effect: empower, duration: [5, 5, 6, 6, 7], when: {status: tempo, of: caster, min_stacks: 3}}
+    - {type: mana, target: primary, include_self: false, percent: {base: 0.08, per_rank: 0.005}}       # 기존 직업에 없는 지원 축
+    - {type: status, target: primary, include_self: false, effect: empower, duration: [5, 5, 6, 6, 7], when: {status: tempo, of: caster, min_stacks: 3}}
     # 치유(재생)는 뺐다: 울림사제의 몫. 자신 강화도 뺐다: 박자(+15%)와 겹쳐 선무사 혼자 +30% 가 상시가 된다.
     - {type: particles, particle: cherry_leaves, shape: spiral, radius: 0.8, height: 2.2, turns: 2, points: 24, at: primary, y: 0}
     - {type: sound, sound: block.note_block.flute, volume: 1.0, pitch: 1.4, at: primary}

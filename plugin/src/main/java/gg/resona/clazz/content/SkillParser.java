@@ -437,8 +437,9 @@ public final class SkillParser implements ContentParser<SkillDef> {
                         Selector.Anchor.CASTER, 1, true, false);
             }
             case "primary" -> {
+                // include_self: false skips the caster when an ally-aimed skill fell back to self
                 return new Selector(Selector.Target.PRIMARY, who, Selector.Shape.CIRCLE, 0, 0, 0, 0, Selector.Anchor.ORIGIN,
-                        1, true, false);
+                        1, ctx.bool(a, "include_self", true), false);
             }
             case "area" -> {
                 ConfigurationSection s = area != null ? area : a;

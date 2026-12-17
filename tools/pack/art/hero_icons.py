@@ -123,57 +123,6 @@ def _rows(g):
     return ["".join(r) for r in g]
 
 
-def _bellhammer():
-    keys = {"1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "rust.0", "x": "ink.0", "J": "steel.2", "I": "steel.1",
-            "i": "steel.0", "L": "leather.2", "l": "leather.1", "n": "ink.4", "N": "steel.0"}
-    g = _grid()
-    # bell frame: axis from crown (upper left) to mouth (lower right)
-    cx, cy = 9.3, 6.2
-    ax = (math.sqrt(0.5), math.sqrt(0.5))
-    prof = [(-4.6, 1.1), (-3.6, 1.9), (-2.4, 2.4), (0.0, 2.5), (1.6, 2.9), (2.8, 3.6), (3.4, 3.9)]
-
-    def rad(u):
-        if u < prof[0][0] or u > prof[-1][0]:
-            return -1
-        for (u0, r0), (u1, r1) in zip(prof, prof[1:]):
-            if u0 <= u <= u1:
-                return r0 + (r1 - r0) * (u - u0) / (u1 - u0)
-        return -1
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x + 0.5 - cx, y + 0.5 - cy
-            u = dx * ax[0] + dy * ax[1]
-            v = -dx * ax[1] + dy * ax[0]           # + = lower left side (shadow), - = upper right (lit)
-            r = rad(u)
-            if r < 0 or abs(v) > r:
-                continue
-            if u > 2.4 and abs(v) < r - 1.1:
-                g[y][x] = "J" if (abs(v) < 0.6 and u < 3.0) else "x"
-            elif v < -r + 0.9:
-                g[y][x] = "1"
-            elif v > r - 0.9:
-                g[y][x] = "4"
-            elif v > 0.4:
-                g[y][x] = "3"
-            else:
-                g[y][x] = "2"
-    # corrosion pits
-    for (x, y) in ((8, 5), (10, 4)):
-        if g[y][x] in "23":
-            g[y][x] = "n"
-    # cog-toothed spike behind the crown
-    for (x, y), k in {(4, 1): "J", (5, 2): "I", (6, 3): "I", (4, 2): "i", (5, 1): "i"}.items():
-        g[y][x] = k
-    # haft (steel tube) from the bell waist down to the lower left, leather grip, pommel
-    for i, (x, y) in enumerate(((7, 9), (6, 10), (5, 11), (4, 12), (3, 13), (2, 14), (1, 15))):
-        if g[y][x] == ".":
-            g[y][x] = "I" if i < 3 else ("L" if i % 2 else "l")
-    for i, (x, y) in enumerate(((7, 10), (6, 11))):
-        g[y][x] = "i"
-    g[15][1] = "N"
-    return raw("bellhammer_rustwood", keys, outline(_rows(g)))
-
-
 def _war_fan():
     keys = {"r": "rust.1", "R": "rust.2", "T": "rust.3", "k": "ink.5", "K": "ink.6", "s": "steel.1", "S": "steel.2",
             "W": "steel.3", "b": "bronze.2", "B": "bronze.3", "l": "leather.1", "L": "leather.2"}

@@ -17,19 +17,6 @@ def design(ident):
     return deco
 
 
-# ---------------------------------------------------------------------------- calibration (temporary)
-@design("calib_axes")
-def calib_axes():
-    m = HModel("calib_axes")
-    m.add((7, 0, 7), (9, 8, 9), flat("common.2"), name="grip")
-    m.add((9, 3, 7.5), (18, 5, 8.5), flat("hp.2"), name="+x")
-    m.add((7.5, 8, 7.5), (8.5, 24, 8.5), flat("xp.2"), name="+y")
-    m.add((7.5, 3, 9), (8.5, 5, 20), flat("mp.2"), name="+z")
-    m.add((7.5, 3, 2), (8.5, 5, 7), flat("lightning.1"), name="-z")
-    m.add((7.5, -6, 7.5), (8.5, 0, 8.5), flat("vio.4"), name="-y")
-    return m, "calibration axes"
-
-
 # ---------------------------------------------------------------------------- shared ramps (palette refs, dark -> light)
 STEEL = ["steel.0", "steel.1", "steel.2", "steel.3", "physical.2"]
 BRIGHT = ["steel.1", "steel.2", "steel.3", "physical.1", "physical.2"]
