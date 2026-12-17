@@ -2,7 +2,7 @@
 # 반지/목걸이/유물: 구간별.
 
 ring_fields:
-  name: 들판의 구리 반지
+  name: 구리 반지
   category: accessory
   slot: ring
   item_level: [1, 11]
@@ -54,7 +54,7 @@ ring_rustwood:
   tags: [accessory, rustwood]
 
 amulet_rustwood:
-  name: 녹철 펜던트
+  name: 쇠도토리 목걸이
   category: accessory
   slot: amulet
   item_level: [12, 24]
@@ -80,7 +80,7 @@ relic_rustwood:
   tags: [relic, rustwood]
 
 ring_dunes:
-  name: 프리즘 반지
+  name: 유리 구슬 반지
   category: accessory
   slot: ring
   item_level: [25, 39]
@@ -132,7 +132,7 @@ ring_tundra:
   tags: [accessory, tundra]
 
 amulet_tundra:
-  name: 얼음 눈물 목걸이
+  name: 고드름 목걸이
   category: accessory
   slot: amulet
   item_level: [40, 54]
@@ -171,7 +171,7 @@ ring_mire:
   tags: [accessory, mire]
 
 amulet_mire:
-  name: 잿빛 성물함
+  name: 재 묻은 성물함
   category: accessory
   slot: amulet
   item_level: [55, 69]
@@ -197,7 +197,7 @@ relic_mire:
   tags: [relic, mire]
 
 ring_deep:
-  name: 심연의 반지
+  name: 심연 진주 반지
   category: accessory
   slot: ring
   item_level: [70, 84]
@@ -210,7 +210,7 @@ ring_deep:
   tags: [accessory, deep]
 
 amulet_deep:
-  name: 심연의 눈 목걸이
+  name: 사제의 묵주
   category: accessory
   slot: amulet
   item_level: [70, 84]
@@ -223,7 +223,7 @@ amulet_deep:
   tags: [accessory, deep]
 
 relic_deep:
-  name: 공허의 파편
+  name: 소리 먹는 돌
   category: relic
   item_level: [70, 84]
   rarity: rolled
@@ -236,7 +236,7 @@ relic_deep:
   tags: [relic, deep]
 
 ring_belfry:
-  name: 종탑 인장 반지
+  name: 기사단 인장 반지
   category: accessory
   slot: ring
   item_level: [85, 99]
@@ -249,7 +249,7 @@ ring_belfry:
   tags: [accessory, belfry]
 
 amulet_belfry:
-  name: 종의 심장 목걸이
+  name: 종지기 명패 목걸이
   category: accessory
   slot: amulet
   item_level: [85, 99]
@@ -262,7 +262,7 @@ amulet_belfry:
   tags: [accessory, belfry]
 
 relic_belfry:
-  name: 침묵교단 성유물
+  name: 입 막은 종
   category: relic
   item_level: [85, 99]
   rarity: rolled
@@ -271,11 +271,11 @@ relic_belfry:
   implicits: [implicit_relic]
   random_drop: true
   drop_weight: 3
-  flavor: 교단의 문양이 손끝에서 미지근하게 떨린다.
+  flavor: 침묵교단은 종을 부수지 않고 이렇게 입을 막아 둔다. 밀랍 아래에서 아직 미지근하게 떤다.
   tags: [relic, belfry]
 
 ring_resonant:
-  name: 공명의 고리
+  name: 공명편 반지
   category: accessory
   slot: ring
   item_level: [100, 150]
@@ -288,7 +288,7 @@ ring_resonant:
   tags: [accessory, resonant]
 
 amulet_resonant:
-  name: 공명의 목걸이
+  name: 관문 열쇠 목걸이
   category: accessory
   slot: amulet
   item_level: [100, 150]
@@ -301,7 +301,7 @@ amulet_resonant:
   tags: [accessory, resonant]
 
 relic_resonant:
-  name: 공명의 핵
+  name: 균열 나침반
   category: relic
   item_level: [100, 150]
   rarity: rolled
@@ -310,5 +310,5 @@ relic_resonant:
   implicits: [implicit_relic]
   random_drop: true
   drop_weight: 3
-  flavor: 세계의 박동과 같은 속도로 맥동한다.
+  flavor: 바늘 대신 공명편이 고리 안에서 돈다. 가리키는 쪽엔 늘 균열이 있다. 그게 쓸모 있는지는 아직 아무도 모른다.
   tags: [relic, resonant]

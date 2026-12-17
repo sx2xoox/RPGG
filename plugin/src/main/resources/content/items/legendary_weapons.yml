@@ -12,7 +12,7 @@ first_toll:
   implicits: [implicit_greatsword]
   unique_affixes: [unique_first_toll_1, unique_first_toll_2]
   bind: on_equip
-  flavor: 세계가 처음 노래했을 때, 그 첫 음을 베어 낸 검. 검을 쥔 자는 적의 숨이 멎는 순간을 듣는다.
+  flavor: 침묵의 날 아침, 종이 깨지기 직전에 경종을 친 종지기의 검. 칼등으로 종을 쳤다고 한다. 칼등이 아직 우그러져 있다.
   tags: [weapon, legendary, named]
 
 frozen_vow:
@@ -26,7 +26,7 @@ frozen_vow:
   implicits: [implicit_greatsword]
   unique_affixes: [unique_frozen_vow_1, unique_frozen_vow_2]
   bind: on_equip
-  flavor: 무음 기사단장이 침묵의 설원에 꽂아 두고 떠난 검. 맹세를 지키는 한 날은 무뎌지지 않는다.
+  flavor: 무음 기사단장이 설원에 꽂아 두고 떠난 검. 누가 뽑아 가도 이듬해 겨울이면 같은 자리에 꽂혀 있다는 말이 돈다.
   tags: [weapon, legendary, named]
 
 bellsplitter:
@@ -40,11 +40,11 @@ bellsplitter:
   implicits: [implicit_greatsword]
   unique_affixes: [unique_bellsplitter_1, unique_bellsplitter_2]
   bind: on_equip
-  flavor: 벨카르의 대종을 두 동강 낸 검. 갈라진 틈으로 지금도 마지막 종소리가 새어 나온다.
+  flavor: 벨카르의 대종을 두 동강 냈다는 검. 그런데 날에는 이 하나 빠진 데가 없다. 그래서 다들 반쯤만 믿는다.
   tags: [weapon, legendary, named]
 
 whisper_of_wind:
-  name: 바람의 속삭임
+  name: 풀피리
   category: weapon
   weapon_type: bow
   item_level: [25, 150]
@@ -54,7 +54,7 @@ whisper_of_wind:
   implicits: [implicit_bow]
   unique_affixes: [unique_whisper_of_wind_1, unique_whisper_of_wind_2]
   bind: on_equip
-  flavor: 들판의 바람이 처음으로 사람에게 노래를 가르친 날 만들어졌다. 시위는 바람보다 먼저 운다.
+  flavor: 들판 목동이 풀피리 불던 버릇대로 시위를 튕겼더니 소리가 똑같았다고 한다. 그 뒤로 다들 이 활을 풀피리라고 부른다.
   tags: [weapon, legendary, named]
 
 glass_tear:
@@ -68,7 +68,7 @@ glass_tear:
   implicits: [implicit_bow]
   unique_affixes: [unique_glass_tear_1, unique_glass_tear_2]
   bind: on_equip
-  flavor: 유리 사구에 떨어진 번개가 모래를 눈물처럼 굳혔다. 그 눈물로 깎은 활은 빗나가는 법이 없다.
+  flavor: 사구에 벼락이 떨어진 자리에서 캐낸 유리 줄기로 깎았다. 끝이 눈물방울처럼 맺혀 있어 붙은 이름이다. 상회는 그 자리를 팻말로 막고 구경값을 받는다.
   tags: [weapon, legendary, named]
 
 silent_volley:
@@ -86,7 +86,7 @@ silent_volley:
   tags: [weapon, legendary, named]
 
 prism_heart:
-  name: 프리즘의 심장
+  name: 일곱 갈래
   category: weapon
   weapon_type: staff
   item_level: [25, 150]
@@ -96,7 +96,7 @@ prism_heart:
   implicits: [implicit_staff]
   unique_affixes: [unique_prism_heart_1, unique_prism_heart_2]
   bind: on_equip
-  flavor: 사구 깊은 곳에서 빛을 먹고 자란 프리즘. 심장처럼 고동치며 주문을 일곱 갈래로 나눈다.
+  flavor: 사구 유리 장인 넷이 깎다가 둘이 눈을 버렸다는 프리즘을 박았다. 주문을 넣으면 일곱 갈래로 나오는데, 쓰는 사람도 어느 게 진짜인지 모른다.
   tags: [weapon, legendary, named]
 
 ashen_hymn:
@@ -110,7 +110,7 @@ ashen_hymn:
   implicits: [implicit_staff]
   unique_affixes: [unique_ashen_hymn_1, unique_ashen_hymn_2]
   bind: on_equip
-  flavor: 불타 버린 성당의 마지막 성가가 재가 되어 지팡이에 스며들었다. 불꽃은 여전히 찬송을 부른다.
+  flavor: 늪 예배당 성가대장이 쓰던 지팡이. 예배당이 불탄 날 재 속에서 혼자 멀쩡히 나왔다. 불을 붙이면 아직 음이 맞는다.
   tags: [weapon, legendary, named]
 
 eye_of_hollow:
@@ -166,7 +166,7 @@ last_toll:
   implicits: [implicit_bellhammer]
   unique_affixes: [unique_last_toll_1, unique_last_toll_2]
   bind: on_equip
-  flavor: 세계가 침묵하기 전, 무너진 종탑에서 울린 마지막 종소리를 담았다. 그 소리는 아직 끝나지 않았다.
+  flavor: 종탑이 떨어지던 날 끝까지 종을 친 사제의 망치. 자루에 손가락 자국이 패어 있고, 이 망치를 쥐는 사람은 다들 그 자국에 손을 맞춘다.
   tags: [weapon, legendary, named]
 
 # 신규 직업 전설 무기 6종(파공자 채찍 2·사슬낫 1, 선무사 철선 2·쌍선 1). docs/modules/clazz_new_classes.md §6.4

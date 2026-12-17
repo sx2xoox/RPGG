@@ -1,0 +1,231 @@
+# RESONA - 루멘 항구 시장 NPC 대화. 형식: docs/modules/npc.md §3.2
+# 상점: open: shop, id: <상점 id> (economy 모듈). 대사 한 마디는 1~3문장, 말투는 npcs/*.yml voice 카드.
+
+# ---------------------------------------------------------------- 무기상 가론 (퉁명 반말)
+garon:
+  npc: garon
+  start:
+    - {if: {not_met: garon}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "손님 무기부터 보자. …쯧. 그걸로 들쥐는 잡겠다. 사람은 못 잡고."
+      next: greet
+    greet:
+      text: "골라. 만지는 건 공짜고, 떨어뜨리면 값 받는다."
+      extensions: true
+      choices:
+        - text: "무기 좀 보여 줘."
+          actions: [{open: shop, id: weapons}]
+        - text: "요즘 쓸 만한 건?"
+          goto: advice
+        - text: "<c:muted>구경만 할게.</c:muted>"
+    advice:
+      branch:
+        - {if: {class: vanguard}, node: advice_vanguard}
+        - {if: {class: seeker}, node: advice_seeker}
+        - {if: {class: arcanist}, node: advice_arcanist}
+        - {if: {class: cantor}, node: advice_cantor}
+        - {if: {class: lasher}, node: advice_lasher}
+        - {if: {class: dancer}, node: advice_dancer}
+        - advice_any
+    advice_vanguard:
+      text: "무거운 건 허리로 드는 거야. 팔로 들면 사흘 만에 어깨 나가. 나처럼 무릎까지 나가면 이렇게 장사나 하는 거고."
+      next: greet
+    advice_seeker:
+      text: "활? 시위는 피오한테 밀랍 사서 먹여. 습기 먹은 시위는 첫발에 끊어져. 들판 아침 이슬 우습게 보지 마."
+      next: greet
+    advice_arcanist:
+      text: "지팡이는 내 전문 아니야. 끝 쇠장식 헐거운 거나 가져와. 그건 오르반 영감한테 넘겨 줄 테니."
+      next: greet
+    advice_cantor:
+      text: "성종 지팡이는 두드려 보고 사. 울림이 맑으면 좋은 거고, 탁하면 어디 금 간 거야. 종지기들한테 배운 거다."
+      next: greet
+    advice_lasher:
+      text: "채찍은 내가 안 다뤄. 서쪽 관문 마구간에 카심이라고 있어. 귀가 어두우니까 크게 말해."
+      next: greet
+    advice_dancer:
+      text: "부채 들고 싸운다길래 처음엔 웃었지. 하늬가 그걸로 내 손등을 친 다음엔 안 웃어. 아직도 멍들었어."
+      next: greet
+    advice_any:
+      text: "쓸 만한 거? 네 손에 맞는 거. 남이 좋다는 거 사서 들판 나갔다가 실려 오는 놈 많다."
+      next: greet
+
+# ---------------------------------------------------------------- 방어구상 에미 (다정한 해요체, 치수 잔소리)
+emi:
+  npc: emi
+  start:
+    - {if: {not_met: emi}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어머, 잠깐만요. 가만히 서 봐요. …어깨가 왼쪽이 더 넓네요. 그동안 갑옷이 한쪽으로 쏠렸을 거예요."
+      next: greet
+    greet:
+      text: "끈 풀린 데 있으면 말해요. 바느질은 공짜예요. 새로 사는 건 공짜 아니고요."
+      extensions: true
+      choices:
+        - text: "갑옷 보여 줘."
+          actions: [{open: shop, id: armor}]
+        - text: "갑옷은 뭘 골라야 해?"
+          goto: advice
+        - text: "<c:muted>다음에 올게.</c:muted>"
+    advice:
+      branch:
+        - {if: {class: [vanguard, cantor]}, node: advice_heavy}
+        - {if: {class: [seeker, lasher, dancer]}, node: advice_light}
+        - {if: {class: arcanist}, node: advice_robe}
+        - advice_any
+    advice_heavy:
+      text: "앞에 서는 사람은 판금이요. 대신 무릎 안쪽은 꼭 가죽으로 대요. 거기 쇠 대면 열 걸음 걷고 다리 쥐 나요."
+      next: greet
+    advice_light:
+      text: "많이 움직이는 사람은 가죽이요. 소매는 손목에서 딱 끊어야 해요. 펄럭이면 그게 다 걸려요."
+      next: greet
+    advice_robe:
+      text: "로브는 품이 넉넉해야 해요. 주문 외울 때 숨이 차면 소용없잖아요. 대신 밑단은 짧게. 들판 풀에 다 젖어요."
+      next: greet
+    advice_any:
+      text: "뭘 입든 한 번은 여기 와서 입어 보고 가요. 치수 안 맞는 갑옷은 없는 것보다 나빠요."
+      next: greet
+
+# ---------------------------------------------------------------- 물약상 피오 (학자 해요체, 말이 샘)
+pio:
+  npc: pio
+  start:
+    - {if: {not_met: pio}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "아, 손님이다. 어서 와요. 회복약은 왼쪽, 마나 물약은 오른쪽이에요. 가운데 건 실험 중이니까 만지지 말고요."
+      next: greet
+    greet:
+      text: "오늘 회복약은 쓴맛을 3할 줄였어요. 스승님 거보다요. 아, 스승님은 이 얘기 모르셔야 해요."
+      extensions: true
+      choices:
+        - text: "물약 보여 줘."
+          actions: [{open: shop, id: potions}]
+        - text: "왜 순례단에서 나왔어?"
+          goto: exiled
+        - text: "<c:muted>또 올게.</c:muted>"
+    exiled:
+      text: "나온 게 아니라 쫓겨났죠. 약초 달이는 솥에 공명편 가루를 조금 넣었거든요. 아주 조금요. 0.2돈."
+      next: exiled2
+    exiled2:
+      text: "솥이 노래를 했어요. 진짜로요. 한 시간 동안. 그 뒤로 그 솥은 아무도 안 써요. …아, 미안해요. 또 혼자 떠들었네요."
+      choices:
+        - text: "그 가루 아직 있어?"
+          goto: powder
+        - text: "물약이나 보여 줘."
+          actions: [{open: shop, id: potions}]
+    powder:
+      text: "있으면 팔았겠죠. 상회에서 공명편은 장부에 다 달아 놔요. 몰래 쓰다 걸리면 저 이번엔 항구에서도 쫓겨나요."
+      next: greet
+
+# ---------------------------------------------------------------- 잡화상 벤 (능청 반말, 은퇴한 갑판장)
+ben:
+  npc: ben
+  start:
+    - {if: {not_met: ben}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어이, 이 친구야. 처음 보는 얼굴인데 나침반 하나 안 필요해? 북쪽만 가리키는 아주 성실한 놈이야."
+      next: greet
+    greet:
+      text: "밧줄, 횃불, 도시락통. 바다에서 쓰던 건 땅에서도 다 쓸모 있어. 땅이 덜 흔들릴 뿐이지."
+      extensions: true
+      choices:
+        - text: "물건 좀 보자."
+          actions: [{open: shop, id: general}]
+        - text: "나침반은 왜 그렇게 많아?"
+          goto: compass
+        - text: "<c:muted>됐어, 다음에.</c:muted>"
+    compass:
+      text: "서른 개 떼다 놨는데 하나도 안 팔렸어. 마누라가 그거 다 팔기 전엔 집에 들어오지 말래."
+      next: compass2
+    compass2:
+      text: "근데 웃긴 게 뭔지 알아? 무너진 종탑 쪽으로 들고 가면 바늘이 빙빙 돈대. 북쪽이 어딘지 모르겠다는 거지. 나도 들은 얘기야."
+      choices:
+        - text: "하나 살게."
+          actions: [{open: shop, id: general}]
+        - text: "<c:muted>사모님한테 안부 전해.</c:muted>"
+
+# ---------------------------------------------------------------- 거래소 관리인 라힘 (유리 상회, 능청 반말)
+rahim:
+  npc: rahim
+  start:
+    - {if: {not_met: rahim}, node: first}
+    - {if: {flag: rahim_friend}, node: greet_friend}
+    - greet
+  nodes:
+    first:
+      text: "에이~ 새 얼굴이네. 유리 상회 거래소야. 여기 올라온 물건은 대륙 끝에서 끝까지 간다고. 한 열두 군데쯤?"
+      next: first2
+    first2:
+      text: "올릴 때 1푼, 팔릴 때 7푼 떼. 비싸다고? 상회 마차가 사막 건너는 값이 얼만데. 내 몫은 거기서 쥐꼬리지 뭐."
+      next: greet
+    greet:
+      text: "사려고, 팔려고? 둘 다면 더 좋고."
+      choices:
+        - text: "거래소 열어 줘."
+          actions: [{open: market}]
+        - text: "상회 물건 볼 수 있어?"
+          actions: [{open: reputation_shop, faction: glass_consortium}]
+        - text: "사막 얘기 좀 해 줘."
+          goto: dunes
+        - text: "<c:muted>구경만 할게.</c:muted>"
+    greet_friend:
+      text: "왔어, 친구? 오늘 시세 좋아. 내 기분도 좋고. 둘 다 오래 안 가니까 빨리 해."
+      choices:
+        - text: "거래소 열어 줘."
+          actions: [{open: market}]
+        - text: "상회 물건 볼 수 있어?"
+          actions: [{open: reputation_shop, faction: glass_consortium}]
+        - text: "딸 혼수는 잘 돼 가?"
+          goto: daughter
+        - text: "<c:muted>다음에 올게.</c:muted>"
+    dunes:
+      text: "사구? 한낮엔 땅이 하늘을 비춰. 거기서 발밑 오래 보면 길 잃어. 우리 삼촌이 그렇게 사흘 헤맸지 뭐. 오 년이었나."
+      next: dunes2
+    dunes2:
+      text: "상회가 처음 천막 친 자리에 마른 우물이 있어. 그 바닥에 첫 장부가 묻혀 있대. 누가 얼마 빚졌는지 다 적힌 거. 우리 집안 이름도 있을걸."
+      choices:
+        - text: "빚이 있어?"
+          actions: [{set_flag: rahim_friend}]
+          goto: debt
+        - text: "<c:muted>그렇구나.</c:muted>"
+          goto: greet
+    debt:
+      text: "…에이, 얘기가 이상하게 흘렀네. 있지, 빚. 딸 혼수까지 생각하면 거래소 수수료 한 백 년은 더 떼야 돼. 됐고, 물건이나 올려."
+      next: greet_friend
+    daughter:
+      text: "사위 될 놈이 침묵의 설원 기사단에 들어갔어. 편지가 석 달째 안 와. 거기는 소리가 얼어서 편지도 얼어붙나 봐. …농담이야."
+      next: greet_friend
+
+# ---------------------------------------------------------------- 식료품상 마사 (충청 방언)
+masa:
+  npc: masa
+  start:
+    - {if: {not_met: masa}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "아유, 얼굴 핼쑥한 것 좀 봐. 배에서 멀미 났쥬? 이거 들판 약초 달인 거유. 돈 안 받을 테니께 가져가유."
+      actions: [{give_item: health_potion_fields, amount: 1, once: masa_first_bread}]
+      next: greet
+    greet:
+      text: "들판 나갈 거면 도시락 싸 가유. 사냥은 배가 든든해야 손이 안 떨려유."
+      extensions: true
+      choices:
+        - text: "먹을 것 좀 보여 줘."
+          actions: [{open: shop, id: provisions}]
+        - text: "들판 친정은 괜찮아?"
+          goto: family
+        - text: "<c:muted>잘 먹고 다닐게.</c:muted>"
+    family:
+      text: "작년엔 들쥐 떼가 밀을 다 갉아먹었슈. 올해는 오빠가 허수아비를 열셋이나 세웠는디, 그게 아침마다 바다 쪽을 보고 있대유."
+      next: family2
+    family2:
+      text: "누가 돌려놓는지 모른대유. 오빠는 귀신이라는디, 난 동네 애들 짓 같어. 들판 가거든 허수아비 언덕 한번 봐 줘유."
+      next: greet

@@ -6,12 +6,12 @@ chain/cord (from the top corners to a bail at x 7-8) and a pendant hanging in ro
 free-standing curios, one silhouette per zone, drawn bigger (12-14 px).
 
 Content names (plugin/src/main/resources/content/items/accessories.yml):
-  ring    fields 들판의 구리 반지 | rustwood 톱니 반지 | dunes 프리즘 반지 | tundra 서리꽃 반지 | mire 잿불 반지 |
-          deep 심연의 반지 | belfry 종탑 인장 반지 | resonant 공명의 고리
-  amulet  바람 부적 | 녹철 펜던트 | 모래시계 목걸이 | 얼음 눈물 목걸이 | 잿빛 성물함 | 심연의 눈 목걸이 |
-          종의 심장 목걸이 | 공명의 목걸이
-  relic   노래하는 조개껍데기 | 녹슨 태엽 | 프리즘 렌즈 | 얼어붙은 음표 | 그을린 종추 | 공허의 파편 |
-          침묵교단 성유물 | 공명의 핵
+  ring    fields 구리 반지 | rustwood 톱니 반지 | dunes 유리 구슬 반지 | tundra 서리꽃 반지 | mire 잿불 반지 |
+          deep 심연 진주 반지 | belfry 기사단 인장 반지 | resonant 공명편 반지
+  amulet  바람 부적 | 쇠도토리 목걸이 | 모래시계 목걸이 | 고드름 목걸이 | 재 묻은 성물함 | 사제의 묵주 |
+          종지기 명패 목걸이 | 관문 열쇠 목걸이
+  relic   노래하는 조개껍데기 | 녹슨 태엽 | 프리즘 렌즈 | 얼어붙은 음표 | 그을린 종추 | 소리 먹는 돌 |
+          입 막은 종 | 균열 나침반
 """
 from __future__ import annotations
 

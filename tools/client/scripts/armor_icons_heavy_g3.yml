@@ -93,16 +93,16 @@ steps:
   - item replace entity {player} inventory.16 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/heavy_chest_belfry",minecraft:item_name="종탑 수호자의 흉갑",minecraft:tooltip_style="resona:legendary"]
   - item replace entity {player} inventory.17 with minecraft:leather_leggings[minecraft:item_model="resona:armor/heavy_legs_belfry",minecraft:item_name="종탑 수호자의 다리갑옷",minecraft:tooltip_style="resona:legendary"]
   - item replace entity {player} inventory.18 with minecraft:leather_boots[minecraft:item_model="resona:armor/heavy_boots_belfry",minecraft:item_name="종탑 수호자의 철장화",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.19 with minecraft:leather_helmet[minecraft:item_model="resona:armor/heavy_helmet_resonant",minecraft:item_name="공명강철 투구",minecraft:tooltip_style="resona:mythic"]
-  - item replace entity {player} inventory.20 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/heavy_chest_resonant",minecraft:item_name="공명강철 흉갑",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.19 with minecraft:leather_helmet[minecraft:item_model="resona:armor/heavy_helmet_resonant",minecraft:item_name="관문 수비대의 투구",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.20 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/heavy_chest_resonant",minecraft:item_name="관문 수비대의 흉갑",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
-  - item replace entity {player} inventory.21 with minecraft:leather_leggings[minecraft:item_model="resona:armor/heavy_legs_resonant",minecraft:item_name="공명강철 다리갑옷",minecraft:tooltip_style="resona:mythic"]
-  - item replace entity {player} inventory.22 with minecraft:leather_boots[minecraft:item_model="resona:armor/heavy_boots_resonant",minecraft:item_name="공명강철 철장화",minecraft:tooltip_style="resona:mythic"]
-  - item replace entity {player} armor.head with minecraft:leather_helmet[minecraft:item_model="resona:armor/heavy_helmet_resonant",minecraft:item_name="공명강철 투구",minecraft:tooltip_style="resona:mythic"]
-  - item replace entity {player} armor.chest with minecraft:leather_chestplate[minecraft:item_model="resona:armor/heavy_chest_resonant",minecraft:item_name="공명강철 흉갑",minecraft:tooltip_style="resona:mythic"]
-  - item replace entity {player} armor.legs with minecraft:leather_leggings[minecraft:item_model="resona:armor/heavy_legs_resonant",minecraft:item_name="공명강철 다리갑옷",minecraft:tooltip_style="resona:mythic"]
-  - item replace entity {player} armor.feet with minecraft:leather_boots[minecraft:item_model="resona:armor/heavy_boots_resonant",minecraft:item_name="공명강철 철장화",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.21 with minecraft:leather_leggings[minecraft:item_model="resona:armor/heavy_legs_resonant",minecraft:item_name="관문 수비대의 다리갑옷",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.22 with minecraft:leather_boots[minecraft:item_model="resona:armor/heavy_boots_resonant",minecraft:item_name="관문 수비대의 철장화",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} armor.head with minecraft:leather_helmet[minecraft:item_model="resona:armor/heavy_helmet_resonant",minecraft:item_name="관문 수비대의 투구",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} armor.chest with minecraft:leather_chestplate[minecraft:item_model="resona:armor/heavy_chest_resonant",minecraft:item_name="관문 수비대의 흉갑",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} armor.legs with minecraft:leather_leggings[minecraft:item_model="resona:armor/heavy_legs_resonant",minecraft:item_name="관문 수비대의 다리갑옷",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} armor.feet with minecraft:leather_boots[minecraft:item_model="resona:armor/heavy_boots_resonant",minecraft:item_name="관문 수비대의 철장화",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - gamemode survival {player}

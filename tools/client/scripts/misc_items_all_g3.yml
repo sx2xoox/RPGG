@@ -60,24 +60,24 @@ steps:
   - clear {player}
 - wait: 3
 - server:
-  - item replace entity {player} hotbar.0 with minecraft:paper[minecraft:item_model="resona:accessory/ring_fields",minecraft:item_name="들판의 구리 반지",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.0 with minecraft:paper[minecraft:item_model="resona:accessory/ring_fields",minecraft:item_name="구리 반지",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.1 with minecraft:paper[minecraft:item_model="resona:accessory/ring_rustwood",minecraft:item_name="톱니 반지",minecraft:tooltip_style="resona:uncommon"]
-  - item replace entity {player} hotbar.2 with minecraft:paper[minecraft:item_model="resona:accessory/ring_dunes",minecraft:item_name="프리즘 반지",minecraft:tooltip_style="resona:rare"]
+  - item replace entity {player} hotbar.2 with minecraft:paper[minecraft:item_model="resona:accessory/ring_dunes",minecraft:item_name="유리 구슬 반지",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} hotbar.3 with minecraft:paper[minecraft:item_model="resona:accessory/ring_tundra",minecraft:item_name="서리꽃 반지",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:accessory/ring_mire",minecraft:item_name="잿불 반지",minecraft:tooltip_style="resona:epic"]
-  - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:accessory/ring_deep",minecraft:item_name="심연의 반지",minecraft:tooltip_style="resona:epic"]
-  - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:accessory/ring_belfry",minecraft:item_name="종탑 인장 반지",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:accessory/ring_resonant",minecraft:item_name="공명의 고리",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:accessory/ring_deep",minecraft:item_name="심연 진주 반지",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:accessory/ring_belfry",minecraft:item_name="기사단 인장 반지",minecraft:tooltip_style="resona:legendary"]
+  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:accessory/ring_resonant",minecraft:item_name="공명편 반지",minecraft:tooltip_style="resona:mythic"]
   - item replace entity {player} hotbar.8 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_fields",minecraft:item_name="바람 부적",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_rustwood",minecraft:item_name="녹철 펜던트",minecraft:tooltip_style="resona:uncommon"]
+  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_rustwood",minecraft:item_name="쇠도토리 목걸이",minecraft:tooltip_style="resona:uncommon"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_dunes",minecraft:item_name="모래시계 목걸이",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.2 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_tundra",minecraft:item_name="얼음 눈물 목걸이",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.3 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_mire",minecraft:item_name="잿빛 성물함",minecraft:tooltip_style="resona:epic"]
-  - item replace entity {player} inventory.4 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_deep",minecraft:item_name="심연의 눈 목걸이",minecraft:tooltip_style="resona:epic"]
-  - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_belfry",minecraft:item_name="종의 심장 목걸이",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_resonant",minecraft:item_name="공명의 목걸이",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.2 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_tundra",minecraft:item_name="고드름 목걸이",minecraft:tooltip_style="resona:rare"]
+  - item replace entity {player} inventory.3 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_mire",minecraft:item_name="재 묻은 성물함",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.4 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_deep",minecraft:item_name="사제의 묵주",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_belfry",minecraft:item_name="종지기 명패 목걸이",minecraft:tooltip_style="resona:legendary"]
+  - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:accessory/amulet_resonant",minecraft:item_name="관문 열쇠 목걸이",minecraft:tooltip_style="resona:mythic"]
   - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:relic/relic_fields",minecraft:item_name="노래하는 조개껍데기",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:relic/relic_rustwood",minecraft:item_name="녹슨 태엽",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.9 with minecraft:paper[minecraft:item_model="resona:relic/relic_dunes",minecraft:item_name="프리즘 렌즈",minecraft:tooltip_style="resona:rare"]
@@ -85,9 +85,9 @@ steps:
 - wait: 1
 - server:
   - item replace entity {player} inventory.11 with minecraft:paper[minecraft:item_model="resona:relic/relic_mire",minecraft:item_name="그을린 종추",minecraft:tooltip_style="resona:epic"]
-  - item replace entity {player} inventory.12 with minecraft:paper[minecraft:item_model="resona:relic/relic_deep",minecraft:item_name="공허의 파편",minecraft:tooltip_style="resona:epic"]
-  - item replace entity {player} inventory.13 with minecraft:paper[minecraft:item_model="resona:relic/relic_belfry",minecraft:item_name="침묵교단 성유물",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.14 with minecraft:paper[minecraft:item_model="resona:relic/relic_resonant",minecraft:item_name="공명의 핵",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.12 with minecraft:paper[minecraft:item_model="resona:relic/relic_deep",minecraft:item_name="소리 먹는 돌",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.13 with minecraft:paper[minecraft:item_model="resona:relic/relic_belfry",minecraft:item_name="입 막은 종",minecraft:tooltip_style="resona:legendary"]
+  - item replace entity {player} inventory.14 with minecraft:paper[minecraft:item_model="resona:relic/relic_resonant",minecraft:item_name="균열 나침반",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - gamemode survival {player}
@@ -194,7 +194,7 @@ steps:
   - item replace entity {player} hotbar.1 with minecraft:paper[minecraft:item_model="resona:material/echo_rat_pelt",minecraft:item_name="메아리 들쥐 가죽",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.2 with minecraft:paper[minecraft:item_model="resona:material/song_grass",minecraft:item_name="노래풀 잎",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.3 with minecraft:paper[minecraft:item_model="resona:material/rust_bark",minecraft:item_name="녹철 나무껍질",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:material/cog_spider_leg",minecraft:item_name="톱니거미 다리",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:material/cog_spider_leg",minecraft:item_name="톱니 거미 다리",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:material/rusted_gear",minecraft:item_name="녹슨 톱니바퀴",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:material/glass_sand",minecraft:item_name="유리 모래",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:material/scorpion_stinger",minecraft:item_name="프리즘 전갈 독침",minecraft:tooltip_style="resona:common"]
@@ -203,12 +203,12 @@ steps:
 - wait: 1
 - server:
   - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:material/frost_wolf_pelt",minecraft:item_name="서리 늑대 모피",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.2 with minecraft:paper[minecraft:item_model="resona:material/silent_ice_core",minecraft:item_name="무음 얼음핵",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.3 with minecraft:paper[minecraft:item_model="resona:material/ash_bell_shard",minecraft:item_name="잿빛 종 조각",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.2 with minecraft:paper[minecraft:item_model="resona:material/silent_ice_core",minecraft:item_name="소리 갇힌 얼음",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.3 with minecraft:paper[minecraft:item_model="resona:material/ash_bell_shard",minecraft:item_name="탄 종 조각",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.4 with minecraft:paper[minecraft:item_model="resona:material/toad_gland",minecraft:item_name="역병 두꺼비 분비샘",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:material/mire_peat",minecraft:item_name="늪 이탄",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:material/void_tendril",minecraft:item_name="공허 촉수",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:material/hollow_dust",minecraft:item_name="심연 가루",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:material/hollow_dust",minecraft:item_name="빛 먹는 가루",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:material/abyss_pearl",minecraft:item_name="심연 진주",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.9 with minecraft:paper[minecraft:item_model="resona:material/bell_fragment",minecraft:item_name="대종 파편",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:material/silent_vow_seal",minecraft:item_name="침묵 서약 인장",minecraft:tooltip_style="resona:common"]
@@ -326,24 +326,24 @@ steps:
   - clear {player}
 - wait: 3
 - server:
-  - item replace entity {player} hotbar.0 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_1",minecraft:item_name="미약한 생명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.0 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_1",minecraft:item_name="묽은 생명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.1 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_2",minecraft:item_name="작은 생명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} hotbar.2 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_3",minecraft:item_name="평범한 생명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.2 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_3",minecraft:item_name="생명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.3 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_4",minecraft:item_name="진한 생명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_5",minecraft:item_name="강력한 생명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_5",minecraft:item_name="아주 진한 생명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_6",minecraft:item_name="고농축 생명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_7",minecraft:item_name="종탑의 생명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_8",minecraft:item_name="공명의 생명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} hotbar.8 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_1",minecraft:item_name="미약한 공명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_7",minecraft:item_name="기사단 생명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:consumable/health_potion_8",minecraft:item_name="상회 특제 생명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} hotbar.8 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_1",minecraft:item_name="묽은 공명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_2",minecraft:item_name="작은 공명력 물약",minecraft:tooltip_style="resona:common"]
 - wait: 1
 - server:
-  - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_3",minecraft:item_name="평범한 공명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_3",minecraft:item_name="공명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.2 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_4",minecraft:item_name="진한 공명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.3 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_5",minecraft:item_name="강력한 공명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.3 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_5",minecraft:item_name="아주 진한 공명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.4 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_6",minecraft:item_name="고농축 공명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_7",minecraft:item_name="종탑의 공명력 물약",minecraft:tooltip_style="resona:common"]
-  - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_8",minecraft:item_name="공명의 공명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_7",minecraft:item_name="기사단 공명력 물약",minecraft:tooltip_style="resona:common"]
+  - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:consumable/mana_potion_8",minecraft:item_name="상회 특제 공명력 물약",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:currency/gold_small",minecraft:item_name="currency/gold_small",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:currency/gold_medium",minecraft:item_name="currency/gold_medium",minecraft:tooltip_style="resona:common"]
   - item replace entity {player} inventory.9 with minecraft:paper[minecraft:item_model="resona:currency/gold_large",minecraft:item_name="currency/gold_large",minecraft:tooltip_style="resona:common"]
@@ -475,9 +475,9 @@ steps:
   - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:gem/ruby_5",minecraft:item_name="루비",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:gem/ruby_6",minecraft:item_name="정제된 루비",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:gem/ruby_7",minecraft:item_name="빛나는 루비",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:gem/ruby_8",minecraft:item_name="찬란한 루비",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:gem/ruby_8",minecraft:item_name="무결점 루비",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} hotbar.8 with minecraft:paper[minecraft:item_model="resona:gem/ruby_9",minecraft:item_name="왕실 루비",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:gem/ruby_10",minecraft:item_name="공명하는 루비",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:gem/ruby_10",minecraft:item_name="노래하는 루비",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_1",minecraft:item_name="깨진 사파이어",minecraft:tooltip_style="resona:common"]
@@ -487,9 +487,9 @@ steps:
   - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_5",minecraft:item_name="사파이어",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_6",minecraft:item_name="정제된 사파이어",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_7",minecraft:item_name="빛나는 사파이어",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_8",minecraft:item_name="찬란한 사파이어",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_8",minecraft:item_name="무결점 사파이어",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} inventory.9 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_9",minecraft:item_name="왕실 사파이어",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_10",minecraft:item_name="공명하는 사파이어",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_10",minecraft:item_name="노래하는 사파이어",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.11 with minecraft:paper[minecraft:item_model="resona:gem/topaz_1",minecraft:item_name="깨진 토파즈",minecraft:tooltip_style="resona:common"]
@@ -499,9 +499,9 @@ steps:
   - item replace entity {player} inventory.15 with minecraft:paper[minecraft:item_model="resona:gem/topaz_5",minecraft:item_name="토파즈",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.16 with minecraft:paper[minecraft:item_model="resona:gem/topaz_6",minecraft:item_name="정제된 토파즈",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.17 with minecraft:paper[minecraft:item_model="resona:gem/topaz_7",minecraft:item_name="빛나는 토파즈",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.18 with minecraft:paper[minecraft:item_model="resona:gem/topaz_8",minecraft:item_name="찬란한 토파즈",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.18 with minecraft:paper[minecraft:item_model="resona:gem/topaz_8",minecraft:item_name="무결점 토파즈",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} inventory.19 with minecraft:paper[minecraft:item_model="resona:gem/topaz_9",minecraft:item_name="왕실 토파즈",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.20 with minecraft:paper[minecraft:item_model="resona:gem/topaz_10",minecraft:item_name="공명하는 토파즈",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.20 with minecraft:paper[minecraft:item_model="resona:gem/topaz_10",minecraft:item_name="노래하는 토파즈",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - gamemode survival {player}
@@ -619,9 +619,9 @@ steps:
   - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:gem/emerald_5",minecraft:item_name="에메랄드",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:gem/emerald_6",minecraft:item_name="정제된 에메랄드",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:gem/emerald_7",minecraft:item_name="빛나는 에메랄드",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:gem/emerald_8",minecraft:item_name="찬란한 에메랄드",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:gem/emerald_8",minecraft:item_name="무결점 에메랄드",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} hotbar.8 with minecraft:paper[minecraft:item_model="resona:gem/emerald_9",minecraft:item_name="왕실 에메랄드",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:gem/emerald_10",minecraft:item_name="공명하는 에메랄드",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:gem/emerald_10",minecraft:item_name="노래하는 에메랄드",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_1",minecraft:item_name="깨진 자수정",minecraft:tooltip_style="resona:common"]
@@ -631,9 +631,9 @@ steps:
   - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_5",minecraft:item_name="자수정",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_6",minecraft:item_name="정제된 자수정",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_7",minecraft:item_name="빛나는 자수정",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_8",minecraft:item_name="찬란한 자수정",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_8",minecraft:item_name="무결점 자수정",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} inventory.9 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_9",minecraft:item_name="왕실 자수정",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_10",minecraft:item_name="공명하는 자수정",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:gem/amethyst_10",minecraft:item_name="노래하는 자수정",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.11 with minecraft:paper[minecraft:item_model="resona:gem/diamond_1",minecraft:item_name="깨진 다이아몬드",minecraft:tooltip_style="resona:common"]
@@ -643,9 +643,9 @@ steps:
   - item replace entity {player} inventory.15 with minecraft:paper[minecraft:item_model="resona:gem/diamond_5",minecraft:item_name="다이아몬드",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.16 with minecraft:paper[minecraft:item_model="resona:gem/diamond_6",minecraft:item_name="정제된 다이아몬드",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.17 with minecraft:paper[minecraft:item_model="resona:gem/diamond_7",minecraft:item_name="빛나는 다이아몬드",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.18 with minecraft:paper[minecraft:item_model="resona:gem/diamond_8",minecraft:item_name="찬란한 다이아몬드",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.18 with minecraft:paper[minecraft:item_model="resona:gem/diamond_8",minecraft:item_name="무결점 다이아몬드",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} inventory.19 with minecraft:paper[minecraft:item_model="resona:gem/diamond_9",minecraft:item_name="왕실 다이아몬드",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.20 with minecraft:paper[minecraft:item_model="resona:gem/diamond_10",minecraft:item_name="공명하는 다이아몬드",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.20 with minecraft:paper[minecraft:item_model="resona:gem/diamond_10",minecraft:item_name="노래하는 다이아몬드",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - gamemode survival {player}

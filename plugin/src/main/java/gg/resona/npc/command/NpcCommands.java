@@ -14,6 +14,7 @@ import gg.resona.core.text.Text;
 import gg.resona.npc.DialogueService;
 import gg.resona.npc.NpcService;
 import gg.resona.npc.data.NpcCharacterData;
+import gg.resona.npc.logic.Flags;
 import gg.resona.npc.model.NpcDef;
 import gg.resona.npc.runtime.NpcRuntime;
 import gg.resona.profile.PlayerSession;
@@ -85,7 +86,7 @@ public final class NpcCommands {
                 .then(Commands.literal("setflag")
                         .then(Commands.argument("player", ArgumentTypes.player())
                                 .then(Commands.argument("key", StringArgumentType.word())
-                                        .then(Commands.argument("value", IntegerArgumentType.integer(-1_000_000, 1_000_000))
+                                        .then(Commands.argument("value", IntegerArgumentType.integer(0, Flags.MAX))
                                                 .executes(this::setFlag)))))
                 .build();
         registry.register(node, "RESONA NPC 관리 명령", "rnpc");

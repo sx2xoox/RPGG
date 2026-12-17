@@ -56,7 +56,7 @@ war_fan_tundra:
   tags: [weapon, tundra]
 
 war_fan_mire:
-  name: 잿빛 장례 철선
+  name: 재쫓이 철선
   category: weapon
   weapon_type: war_fan
   item_level: [55, 69]
@@ -95,7 +95,7 @@ war_fan_belfry:
   tags: [weapon, belfry]
 
 war_fan_resonant:
-  name: 공명의 철선
+  name: 파편살 철선
   category: weapon
   weapon_type: war_fan
   item_level: [100, 150]
@@ -173,7 +173,7 @@ twin_fans_mire:
   tags: [weapon, mire]
 
 twin_fans_deep:
-  name: 심연 비늘 쌍선
+  name: 눈먼고기 비늘 쌍선
   category: weapon
   weapon_type: twin_fans
   item_level: [70, 84]
@@ -182,11 +182,11 @@ twin_fans_deep:
   sell_value: 12
   implicits: [implicit_twin_fans]
   random_drop: true
-  flavor: 심연 물고기 비늘을 이어 붙였다. 돌아올 때 미끄러운 소리가 난다.
+  flavor: 심연 바닥에 사는 눈먼 물고기 비늘을 이어 붙였다. 돌아올 때 미끄러운 소리가 난다.
   tags: [weapon, deep]
 
 twin_fans_belfry:
-  name: 종탑 무희의 쌍선
+  name: 축일 무희의 쌍선
   category: weapon
   weapon_type: twin_fans
   item_level: [85, 99]
@@ -199,7 +199,7 @@ twin_fans_belfry:
   tags: [weapon, belfry]
 
 twin_fans_resonant:
-  name: 공명의 쌍선
+  name: 짝부름 쌍선
   category: weapon
   weapon_type: twin_fans
   item_level: [100, 150]

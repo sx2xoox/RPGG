@@ -226,7 +226,7 @@ robe_boots_tundra:
   tags: [armor, tundra]
 
 robe_helmet_mire:
-  name: 잿빛 성직자의 고깔
+  name: 장의사의 고깔
   category: armor
   slot: helmet
   armor_type: robe
@@ -240,7 +240,7 @@ robe_helmet_mire:
   tags: [armor, mire]
 
 robe_chest_mire:
-  name: 잿빛 성직자의 로브
+  name: 장의사의 로브
   category: armor
   slot: chest
   armor_type: robe
@@ -254,7 +254,7 @@ robe_chest_mire:
   tags: [armor, mire]
 
 robe_legs_mire:
-  name: 잿빛 성직자의 하의
+  name: 장의사의 하의
   category: armor
   slot: legs
   armor_type: robe
@@ -268,7 +268,7 @@ robe_legs_mire:
   tags: [armor, mire]
 
 robe_boots_mire:
-  name: 잿빛 성직자의 신발
+  name: 장의사의 신발
   category: armor
   slot: boots
   armor_type: robe
@@ -394,7 +394,7 @@ robe_boots_belfry:
   tags: [armor, belfry]
 
 robe_helmet_resonant:
-  name: 공명 현자의 고깔
+  name: 순례단 원로의 고깔
   category: armor
   slot: helmet
   armor_type: robe
@@ -408,7 +408,7 @@ robe_helmet_resonant:
   tags: [armor, resonant]
 
 robe_chest_resonant:
-  name: 공명 현자의 로브
+  name: 순례단 원로의 로브
   category: armor
   slot: chest
   armor_type: robe
@@ -422,7 +422,7 @@ robe_chest_resonant:
   tags: [armor, resonant]
 
 robe_legs_resonant:
-  name: 공명 현자의 하의
+  name: 순례단 원로의 하의
   category: armor
   slot: legs
   armor_type: robe
@@ -436,7 +436,7 @@ robe_legs_resonant:
   tags: [armor, resonant]
 
 robe_boots_resonant:
-  name: 공명 현자의 신발
+  name: 순례단 원로의 신발
   category: armor
   slot: boots
   armor_type: robe

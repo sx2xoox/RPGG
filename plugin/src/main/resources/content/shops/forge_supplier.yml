@@ -1,0 +1,88 @@
+# Forge consumables. Scrolls are rationed per day so gold alone cannot buy unlimited enhancement safety.
+
+forge_supplier:
+  name: 대장간 보급관 토르바
+  greeting: 강화는 운이 아니라 준비야. 재료부터 갖추고 오라고.
+  sell_rate: 1.0
+  categories:
+    scrolls:
+      name: 주문서
+      icon: scroll/protection
+      entries:
+        protection:
+          item: scroll_protection
+          price: 900
+          limit: {amount: 5, per: daily}
+          requires: {level: 20}
+        blessing:
+          item: scroll_blessing
+          price: 1600
+          limit: {amount: 2, per: daily}
+          requires: {level: 30}
+    stones:
+      name: 재련 · 세공 재료
+      icon: gui/feature/forge_reforge
+      entries:
+        reforge_1:
+          item: reforge_stone_1
+          price: 120
+        reforge_2:
+          item: reforge_stone_2
+          price: 380
+          requires: {level: 25}
+        reforge_3:
+          item: reforge_stone_3
+          price: 950
+          limit: {amount: 10, per: weekly}
+          requires: {level: 45}
+        drill:
+          item: resonant_drill
+          price: 600
+          limit: {amount: 3, per: daily}
+          requires: {level: 15}
+    gems:
+      name: 원석
+      icon: gem/ruby_1
+      entries:
+        ruby_1:
+          item: gem_ruby_1
+          price: 40
+        ruby_2:
+          item: gem_ruby_2
+          price: 110
+          requires: {level: 15}
+        sapphire_1:
+          item: gem_sapphire_1
+          price: 40
+        sapphire_2:
+          item: gem_sapphire_2
+          price: 110
+          requires: {level: 15}
+        topaz_1:
+          item: gem_topaz_1
+          price: 40
+        topaz_2:
+          item: gem_topaz_2
+          price: 110
+          requires: {level: 15}
+        emerald_1:
+          item: gem_emerald_1
+          price: 40
+        emerald_2:
+          item: gem_emerald_2
+          price: 110
+          requires: {level: 15}
+        amethyst_1:
+          item: gem_amethyst_1
+          price: 40
+        amethyst_2:
+          item: gem_amethyst_2
+          price: 110
+          requires: {level: 15}
+        diamond_1:
+          item: gem_diamond_1
+          price: 40
+        diamond_2:
+          item: gem_diamond_2
+          price: 110
+          requires: {level: 15}

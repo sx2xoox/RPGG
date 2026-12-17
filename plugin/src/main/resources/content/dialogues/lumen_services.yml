@@ -1,0 +1,256 @@
+# RESONA - 루멘 항구 시설 NPC 대화 (은행, 대장간, 길드관, 의뢰 게시판, 훈련장, 균열 광장).
+
+# ---------------------------------------------------------------- 은행원 세실 (유리 상회, 하십시오체)
+cecil:
+  npc: cecil
+  start:
+    - {if: {not_met: cecil}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "유리 상회 루멘 지점입니다. 맡기신 물건은 한 칸 단위로, 골드는 한 닢 단위로 기록합니다. 반올림은 하지 않습니다."
+      next: greet
+    greet:
+      text: "용건 말씀하십시오."
+      extensions: true
+      choices:
+        - text: "금고를 열어 줘."
+          goto: vault
+        - text: "우편 온 거 있어?"
+          actions: [{open: mail}]
+        - text: "<c:muted>됐어.</c:muted>"
+    vault:
+      text: "개인 금고와 공유 금고가 있습니다. 공유 금고는 같은 계정의 모든 캐릭터가 씁니다. 꺼내 간 쪽도 기록됩니다."
+      choices:
+        - text: "개인 금고."
+          actions: [{open: bank}]
+        - text: "공유 금고."
+          actions: [{open: bank, shared: true}]
+        - text: "반올림을 왜 안 해?"
+          goto: rounding
+        - text: "<c:muted>다음에.</c:muted>"
+    rounding:
+      text: "작년에 반올림 한 번으로 장부가 0.4골드 틀렸습니다. 찾는 데 열하루 걸렸습니다. 그 뒤로 지점에서 반올림은 금지입니다."
+      next: rounding2
+    rounding2:
+      text: "…제가 정한 규칙입니다. 확인했습니다. 다른 용건 있으십니까?"
+      next: greet
+
+# ---------------------------------------------------------------- 대장장이 오르반 (퉁명 반말, 말수 적음)
+orban:
+  npc: orban
+  start:
+    - {if: {not_met: orban}, node: first}
+    - {if: {level: 30}, node: greet_veteran}
+    - greet
+  nodes:
+    first:
+      text: "…그거 내려놔. 그 집게 네 거 아니야. 일 맡길 거면 물건 올려."
+      next: greet
+    greet:
+      text: "강화, 재련, 분해. 보석도 박아 준다. 실패해도 쇠 탓이지 내 탓 아니야."
+      extensions: true
+      choices:
+        - text: "일 맡길게."
+          goto: work
+        - text: "그 망치, 오래돼 보여."
+          goto: hammer
+        - text: "<c:muted>나중에.</c:muted>"
+    greet_veteran:
+      text: "왔냐. 그 칼 소리 들어 보니 꽤 굴렸구나. 올려 봐."
+      extensions: true
+      choices:
+        - text: "일 맡길게."
+          goto: work
+        - text: "그 망치, 오래돼 보여."
+          goto: hammer
+        - text: "<c:muted>나중에.</c:muted>"
+    work:
+      text: "뭐 할 건데."
+      choices:
+        - text: "강화해 줘."
+          tooltip: ["<c:muted>손에 든 장비가 먼저 올라감</c:muted>"]
+          actions: [{open: forge, tab: enhance}]
+        - text: "재련해 줘."
+          actions: [{open: forge, tab: reforge}]
+        - text: "분해해 줘."
+          actions: [{open: forge, tab: salvage}]
+        - text: "보석 박아 줘."
+          actions: [{open: forge, tab: gems}]
+    hammer:
+      text: "할아버지 거다. 오르반네 망치. 침묵의 날 다음 날에도 이걸로 쇠를 두드렸대. 소리가 안 나서 손바닥으로 울림을 쟀다더라."
+      next: hammer2
+    hammer2:
+      text: "너도 귀로만 듣지 마. 쇠는 손으로도 들려. …말 많이 했다. 일 있으면 올려."
+      next: greet
+
+# ---------------------------------------------------------------- 길드 관리인 펠릭스 (서류 좋아하는 해요체)
+felix:
+  npc: felix
+  start:
+    - {if: {not_met: felix}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어서 와요. 루멘 항구 길드 등록소예요. 서식 1호부터 12호까지 다 여기 있어요. 서명 칸은 빨간 줄이에요."
+      next: greet
+    greet:
+      text: "길드 일이면 이쪽이에요. 가입, 탈퇴, 명칭 변경, 창고 열람. 다 서식이 있어요."
+      extensions: true
+      choices:
+        - text: "길드 업무 보자."
+          actions: [{open: guild}]
+        - text: "길드는 뭘 하는 데야?"
+          goto: about
+        - text: "<c:muted>서식은 나중에.</c:muted>"
+    about:
+      text: "같이 사냥하고, 같이 창고 쓰고, 같이 목표 세우는 모임이요. 주마다 목표를 채우면 길드 등급이 올라요. 등급 올리는 서식은 9호예요."
+      next: about2
+    about2:
+      text: "작년에 어떤 길드는 이름을 '침묵교단 박멸회'로 냈다가 교단 첩자로 오해받았어요. 이름 짓는 건 신중하게요. 변경은 서식 7호."
+      next: greet
+
+# ---------------------------------------------------------------- 의뢰 게시판 관리인 누리 (빠른 해요체)
+nuri:
+  npc: nuri
+  start:
+    - {if: {not_met: nuri}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "다음 분! 아, 처음이시구나. 여기 붙은 게 다 의뢰예요. 하루에 세 장, 주에 세 장까지 받을 수 있어요."
+      next: greet
+    greet:
+      text: "의뢰 받으러 왔어요? 오늘 거 방금 붙였어요. 압정 아직 따뜻해요."
+      extensions: true
+      choices:
+        - text: "게시판 보여 줘."
+          actions: [{open: bounty_board}]
+        - text: "요즘 무슨 의뢰가 많아?"
+          goto: rumor
+        - text: "<c:muted>다음에.</c:muted>"
+    rumor:
+      branch:
+        - {if: {level: [1, 11]}, node: rumor_fields}
+        - {if: {level: [12, 24]}, node: rumor_rustwood}
+        - {if: {level: [25, 39]}, node: rumor_dunes}
+        - {if: {level: [40, 54]}, node: rumor_tundra}
+        - {if: {level: [55, 69]}, node: rumor_mire}
+        - rumor_late
+    rumor_fields:
+      text: "들쥐요. 또 들쥐. 들판 창고 밀이 반은 들쥐 배 속에 있대요. 브란 도적단 얘기도 있는데, 그건 아직 혼자 가지 마요."
+      next: greet
+    rumor_rustwood:
+      text: "녹슨 숲 벌목장이요. 도르카 반장님이 사람을 구한대요. 톱니 거미 둥지 때문에 벌목장이 반년째 닫혀 있거든요."
+      next: greet
+    rumor_dunes:
+      text: "사막은 상회 마차 호위가 제일 많아요. 프리즘 전갈이 마차 바퀴만 노린대요. 반짝이는 걸 좋아하나 봐요."
+      next: greet
+    rumor_tundra:
+      text: "설원 기사단 보급이요. 근데 거긴 의뢰서를 보내도 답장이 늦어요. 소리가 얼어서 그렇다나. 노르만 영감님 편지만 꼬박꼬박 와요."
+      next: greet
+    rumor_mire:
+      text: "늪이요. 밤에 늪 바닥에서 종소리가 난다는 신고가 일주일에 네 건. 셋은 술 취한 뱃사람이고, 하나는… 모르겠어요."
+      next: greet
+    rumor_late:
+      text: "그 정도 실력이면 게시판보다 균열 쪽이 맞을걸요. 자하 언니한테 가 봐요. 아, 언니라고 부르면 싫어해요."
+      next: greet
+
+# ---------------------------------------------------------------- 클래스 교관 이반 (하십시오체)
+ivan:
+  npc: ivan
+  start:
+    - {if: {not_met: ivan}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "훈련장 교관 이반입니다. 이름은 됐고, 허수아비부터 치십시오. 세 번 치고 한 번 피하는 겁니다. 그게 기본입니다."
+      next: greet
+    greet:
+      text: "용건은 짧게 하십시오. 뒤에 기다리는 신참이 많습니다."
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬을 손보고 싶어."
+          goto: training
+        - text: "요령 하나만 알려 줘."
+          goto: tips
+        - text: "<c:muted>물러갈게.</c:muted>"
+    training:
+      text: "스킬 배우기, 재능 찍기, 전부 되돌리기. 되돌리는 건 돈이 듭니다. 자주 되돌릴수록 비싸집니다."
+      choices:
+        - text: "스킬 배우기."
+          actions: [{open: skills}]
+        - text: "재능 찍기."
+          actions: [{open: talents}]
+        - text: "스킬 초기화."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>돌아갈게.</c:muted>"
+          goto: greet
+    tips:
+      branch:
+        - {if: {class: vanguard}, node: tip_vanguard}
+        - {if: {class: seeker}, node: tip_seeker}
+        - {if: {class: arcanist}, node: tip_arcanist}
+        - {if: {class: cantor}, node: tip_cantor}
+        - {if: {class: lasher}, node: tip_lasher}
+        - {if: {class: dancer}, node: tip_dancer}
+        - tip_any
+    tip_vanguard:
+      text: "선봉은 맞는 게 일입니다. 막을 때 발을 넓게 서십시오. 좁게 서면 다음 타격에 넘어집니다."
+      next: greet
+    tip_seeker:
+      text: "추적자는 거리가 목숨입니다. 쏘기 전에 물러날 자리를 먼저 보십시오. 벽을 등지면 끝입니다."
+      next: greet
+    tip_arcanist:
+      text: "비전학자는 주문이 길수록 위험합니다. 적이 붙으면 끊고 물러나십시오. 끝까지 외우다 죽는 자가 제일 많습니다."
+      next: greet
+    tip_cantor:
+      text: "울림사제는 혼자 싸울 때도 종을 치십시오. 아군이 없으면 자기 자신이 아군입니다."
+      next: greet
+    tip_lasher:
+      text: "파공자는 끝으로 치는 겁니다. 너무 붙으면 채찍이 죽습니다. 그건 카심 말이 맞습니다. 그 사람 말은 그것만 맞습니다."
+      next: greet
+    tip_dancer:
+      text: "선무사는 멈추면 집니다. 박자를 세십시오. 하늬 선생은 손뼉으로 세고, 저는 숫자로 셉니다. 하나, 둘."
+      next: greet
+    tip_any:
+      text: "세 번 치고 한 번 피하십시오. 다시."
+      next: greet
+
+# ---------------------------------------------------------------- 균열 관리인 자하 (낮은 반말)
+zaha:
+  npc: zaha
+  start:
+    - {if: {not_met: zaha}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "장막 가까이 서지 마. …처음이야? 그럼 들어가기 전에 이름 적고 가. 나오면 지워 줄게."
+      next: greet
+    greet:
+      text: "몇 단계까지 갈 건데."
+      extensions: true
+      choices:
+        - text: "균열에 들어갈게."
+          actions: [{open: rift}]
+        - text: "균열이 뭐야?"
+          goto: what
+        - text: "<c:muted>아직은 아니야.</c:muted>"
+    what:
+      text: "공명편 근처 땅이 찢어진 거. 들어갈 때마다 안이 달라. 방이 바뀌고 길이 바뀌어. 단계가 올라갈수록 놈들이 질겨지고."
+      next: what2
+    what2:
+      text: "여섯이 들어갔어. 나 혼자 나왔고. 안에서 누가 이름을 불러도 대답하지 마. 그게 다야."
+      choices:
+        - text: "같이 간 사람들은?"
+          goto: names
+        - text: "<c:muted>알았어.</c:muted>"
+          goto: greet
+    names:
+      text: "…베인, 토르, 일라, 마스, 케이. 됐지. 이름 물어본 사람 네가 처음이야."
+      actions: [{set_flag: zaha_names}]
+      next: greet

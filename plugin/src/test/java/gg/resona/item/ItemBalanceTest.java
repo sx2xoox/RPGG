@@ -90,7 +90,7 @@ class ItemBalanceTest {
 
     @Test
     void tooltipWrapStaysWithinWidth() {
-        String flavor = "세계가 처음 노래했을 때, 그 첫 음을 베어 낸 검. 검을 쥔 자는 적의 숨이 멎는 순간을 듣는다.";
+        String flavor = "침묵의 날 아침, 종이 깨지기 직전에 경종을 친 종지기의 검. 칼등으로 종을 쳤다고 한다. 칼등이 아직 우그러져 있다.";
         List<String> lines = TextWrap.wrap(flavor, 168);
         assertTrue(lines.size() >= 2);
         for (String l : lines) assertTrue(TextWrap.width(l) <= 168, l);

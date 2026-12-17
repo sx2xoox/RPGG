@@ -1,0 +1,293 @@
+# RESONA - 루멘 항구 사람들 대화 (등대지기 미라, 부두, 광장, 관문, 직업 안내).
+
+# ---------------------------------------------------------------- 등대지기 미라 (튜토리얼 안내, 다정한 해요체)
+mira:
+  npc: mira
+  start:
+    - {if: {not_met: mira}, node: first}
+    - {if: {level: 20}, node: greet_far}
+    - greet
+  nodes:
+    first:
+      text: "배에서 막 내렸어요? 얼굴이 하얗네. 첫 배는 다들 그래요. 바닥이 안 흔들려서 오히려 어지럽죠."
+      next: first2
+    first2:
+      text: "나는 미라예요. 저 등대 불 지키는 사람. 이백 년 동안 한 번도 안 꺼진 불이에요. …뭐예요, 그 눈은."
+      choices:
+        - text: "이백 년이라고?"
+          goto: lamp
+        - text: "항구 좀 알려 줘."
+          goto: tour
+        - text: "<c:muted>혼자 둘러볼게.</c:muted>"
+          goto: alone
+    alone:
+      text: "그래요. 길 잃으면 등대만 보고 와요. 여기서는 어디서든 보여요."
+      actions: [{give_item: health_potion_fields, amount: 3, once: mira_gift}]
+    greet:
+      text: "또 왔네요. 오늘은 안개가 낮아서 불빛이 멀리 갈 거예요."
+      extensions: true
+      choices:
+        - text: "항구 좀 알려 줘."
+          goto: tour
+        - text: "등대 얘기 해 줘."
+          goto: lamp
+        - text: "<c:muted>가 볼게.</c:muted>"
+    greet_far:
+      text: "어머, 멀리 다녀왔구나. 옷에서 쇠 냄새가 나요. 녹슨 숲 너머까지 갔어요?"
+      extensions: true
+      choices:
+        - text: "항구 좀 알려 줘."
+          goto: tour
+        - text: "등대 얘기 해 줘."
+          goto: lamp
+        - text: "<c:muted>가 볼게.</c:muted>"
+    tour:
+      text: "어디부터 알려 줄까요?"
+      choices:
+        - text: "장비는 어디서 사?"
+          goto: tour_market
+        - text: "강화는 어디서 해?"
+          goto: tour_smith
+        - text: "다른 데 가려면?"
+          goto: tour_roads
+        - text: "<c:muted>이제 됐어.</c:muted>"
+          goto: tour_done
+    tour_market:
+      text: "시장 골목이요. 위쪽 줄에 가론 아저씨 무기, 에미 언니 갑옷, 피오네 물약. 아래쪽 줄엔 벤 할아버지 잡화, 라힘 씨 거래소, 마사 아주머니 먹을거리요."
+      next: tour_market2
+    tour_market2:
+      text: "라힘 씨가 하는 말은 숫자를 반으로 나눠서 들어요. 마사 아주머니 말은 두 배로 듣고요. 그분은 늘 줄여서 말해요."
+      next: tour
+    tour_smith:
+      text: "동쪽이요. 망치 소리 나는 데가 오르반 아저씨 대장간이고, 바로 옆이 은행이에요. 은행 세실 씨는 한 푼도 안 틀려요. 웃지도 않고요."
+      next: tour
+    tour_roads:
+      text: "광장 신전에 손을 대 봐요. 공명이 남으면 다음부터 신전끼리 오갈 수 있어요. 들판은 북쪽 관문으로 나가요. 토비가 마차를 대고 있을 거예요."
+      next: tour_roads2
+    tour_roads2:
+      text: "싸우는 법은 서남쪽 훈련장에서 이반 교관한테 배워요. 무서워 보여도 사람 하나는 안 버려요. 의뢰는 게시판 누리한테 받고요."
+      next: tour
+    tour_done:
+      text: "들판 바람이 차요. 이거 가져가요. 처음 나가는 사람한테는 다 줘요. …다는 아니고, 마음에 드는 사람한테만요."
+      actions: [{give_item: health_potion_fields, amount: 3, once: mira_gift}]
+    lamp:
+      text: "우리 할머니의 할머니가 불을 받았고, 그 위로도 쭉이요. 기록이요? 기록은 불 옆에 두면 타잖아요."
+      next: lamp2
+    lamp2:
+      text: "침묵의 날에도 이 불은 켜져 있었대요. 종 깨지는 소리에 항구 유리가 다 울렸는데, 불은 가만있었대요."
+      choices:
+        - text: "믿을게."
+          actions: [{set_flag: mira_believer}]
+          goto: believe
+        - text: "증거 있어?"
+          goto: proof
+        - text: "<c:muted>다른 얘기 하자.</c:muted>"
+          goto: greet
+    believe:
+      text: "…그렇게 쉽게 믿으면 안 되는데. 고마워요. 사실 할머니가 한 번 졸았대요. 아주 잠깐. 이건 비밀이에요."
+      next: greet
+    proof:
+      text: "매일 밤 저기 켜져 있잖아요. 하하, 됐어요. 다들 그렇게 물어요. 그 질문도 이백 년째예요."
+      next: greet
+
+# ---------------------------------------------------------------- 늙은 선원 바오 (노인 반말, 허풍)
+bao:
+  npc: bao
+  start:
+    - {if: {not_met: bao}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "젊은이, 거기 서 봐. 바다 냄새 맡아 봤어? 짠내 말고. 그 뒤에 쇠 냄새. 그게 안개 냄새야."
+      next: greet
+    greet:
+      text: "내가 젊었을 때는 해도 끝까지 갔었지. 끝의 끝까지."
+      extensions: true
+      choices:
+        - text: "해도 끝엔 뭐가 있어?"
+          goto: fog
+        - text: "종 파편 얘기 알아?"
+          goto: shard
+        - text: "<c:muted>또 봐요, 할아버지.</c:muted>"
+    fog:
+      text: "안개. 벽처럼 서 있는 안개. 배를 대니까 안에서 종소리가 났어. 한 번. 두 번. 세 번째는 안 나더라고."
+      next: fog2
+    fog2:
+      text: "선장이 뱃머리를 돌렸지. 그때 안 돌렸으면 난 여기 없어. …이 얘기 믿는 사람이 없어. 미라만 믿어. 그 사람은 원래 다 믿어."
+      actions: [{set_flag: bao_fog}]
+      next: greet
+    shard:
+      text: "광장 위에 뜬 거? 그게 제일 큰 조각이래. 항구 사람들은 그 밑에서 약속을 해. 깨면 종이 알고 있다나."
+      next: shard2
+    shard2:
+      text: "난 거기서 마누라한테 술 끊는다고 했지. 마흔 해 전에. 종이 아직 모르는 거 보면 깨진 종은 귀도 먹었나 봐."
+      next: greet
+
+# ---------------------------------------------------------------- 낚시꾼 에사 (무심한 반말)
+esa:
+  npc: esa
+  start:
+    - {if: {not_met: esa}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "쉿. …찌 움직였어. 아니다. 바람이네. 너 누리 친구야? 누리가 내 동생이야. 안 닮았지."
+      next: greet
+    greet:
+      text: "말 걸면 고기 도망가."
+      extensions: true
+      choices:
+        - text: "뭘 기다리는 거야?"
+          goto: mullet
+        - text: "<c:muted>방해 안 할게.</c:muted>"
+    mullet:
+      text: "은빛 숭어. 종소리 나는 날만 올라온대. 할아버지가 그랬어. …할아버지는 종소리 들은 적 없어."
+      next: mullet2
+    mullet2:
+      text: "그래도 기다려. 다른 할 일도 없고. 잡으면 보여 줄게. 아마."
+      next: greet
+
+# ---------------------------------------------------------------- 항구 꼬마 루 (아이 말투)
+lu:
+  npc: lu
+  start:
+    - {if: {not_met: lu}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "너 공명자지? 진짜야? 그럼 저 파편 노래 들려? 나는 안 들려. 엄마는 귀를 대 보래. 너무 높잖아."
+      next: greet
+    greet:
+      text: "나 오늘 저 밑에서 약속했다? 내일도 놀자고. 깨면 종이 다 알아."
+      extensions: true
+      choices:
+        - text: "누구랑 약속했어?"
+          goto: friend
+        - text: "침묵교단 알아?"
+          goto: hush
+        - text: "<c:muted>잘 놀아.</c:muted>"
+    friend:
+      text: "생선 가게 옆집 테오. 걔는 맨날 늦게 와. 근데 약속은 안 깨. 종이 알거든. 히히."
+      next: greet
+    hush:
+      text: "알아! 말 안 하는 사람들. 말 안 하는 애들을 데려간대. 그래서 난 맨날 떠들어. 엄마는 시끄럽대. …엄마한텐 비밀이야."
+      next: greet
+
+# ---------------------------------------------------------------- 짐마차꾼 토비 (능청 반말)
+tobi:
+  npc: tobi
+  start:
+    - {if: {not_met: tobi}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어이, 들판 가? 걸어가면 반나절, 보리 타면 금방이야. 보리가 내 말이야. 저기 졸고 있는 애."
+      next: greet
+    greet:
+      text: "타, 타. 초보는 공짜야. 길에서 쓰러지면 내 장사 망하거든."
+      extensions: true
+      choices:
+        - text: "들판까지 태워 줘."
+          if: {level: [1, 12]}
+          locked: true
+          tooltip: ["<c:muted>속삭이는 들판 길가 신전 앞까지</c:muted>"]
+          actions: [{teleport: {waystone: fields_wayside}}]
+        - text: "들판 소문 있어?"
+          goto: rumor
+        - text: "<c:muted>걸어갈게.</c:muted>"
+    rumor:
+      text: "도적왕 브란 알지? 들판 도적 우두머리. 걔가 요즘 마차는 안 털고 허수아비를 털어 간대. 지푸라기를 뭐에 쓰나 몰라."
+      next: rumor2
+    rumor2:
+      text: "…아니다, 그건 내가 지어낸 거고. 마차 털리는 건 진짜야. 그러니까 내 마차 타. 보리는 도적 냄새 맡으면 알아서 뛰어."
+      next: greet
+
+# ---------------------------------------------------------------- 채찍 조련사 카심 (파공자 직업 안내, 퉁명 반말)
+kasim:
+  npc: kasim
+  start:
+    - {if: {not_met: kasim}, node: first}
+    - {if: {class: lasher}, node: greet_lasher}
+    - greet
+  nodes:
+    first:
+      text: "뭐라고? …크게 말해. 채찍 소리를 삼십 년 들었더니 왼쪽이 먹었어."
+      next: greet
+    greet:
+      text: "말 사러 왔어? 말은 안 팔아. 채찍은 가르쳐 주고."
+      extensions: true
+      choices:
+        - text: "채찍 쓰는 법 알려 줘."
+          goto: whip
+        - text: "파공자가 뭐야?"
+          goto: lasher
+        - text: "<c:muted>됐어요.</c:muted>"
+    greet_lasher:
+      text: "왔냐, 귀 좋은 놈. 손목 봐. …아직 팔로 치네. 손목으로 쳐."
+      extensions: true
+      choices:
+        - text: "채찍 쓰는 법 알려 줘."
+          goto: whip
+        - text: "사슬낫은 어때?"
+          goto: sickle
+        - text: "<c:muted>또 올게요.</c:muted>"
+    whip:
+      text: "끝으로 쳐. 끝으로. 가운데로 치면 그건 빨랫줄이야. 끝이 터질 때 소리가 나. 그 소리가 놈들 주문을 끊어."
+      next: whip2
+    whip2:
+      text: "너무 붙지 마. 두 칸 안에선 채찍이 죽어. 물러서서 끝 거리 재. 그게 다야."
+      next: greet
+    lasher:
+      text: "뭐? …아, 파공자. 공기를 찢는다고 그렇게 불러. 종이 쩍 하고 깨졌대. 그 소리가 무섭대, 불협체 놈들이."
+      next: lasher2
+    lasher2:
+      text: "난 몰라. 통하니까 쓰는 거지. 묶는 놈이 될지, 벼락 치는 놈이 될지는 서른 넘어서 교관한테 물어."
+      next: greet
+    sickle:
+      text: "사슬낫은 녹슨 숲 벌목장 도르카한테 배워. 손가락 하나 없는 노인네야. 그거 사슬에 날린 거다. 그러니까 말 잘 들어."
+      next: greet_lasher
+
+# ---------------------------------------------------------------- 춤선생 하늬 (선무사 직업 안내, 다정한 해요체)
+haneui:
+  npc: haneui
+  start:
+    - {if: {not_met: haneui}, node: first}
+    - {if: {class: dancer}, node: greet_dancer}
+    - greet
+  nodes:
+    first:
+      text: "하나, 둘. …아, 손님이구나. 연습 중이었어요. 서 있지 말고 박자 맞춰서 걸어 봐요. 하나, 둘."
+      next: greet
+    greet:
+      text: "부채가 무기냐고요? 다들 그거부터 물어요. 바람을 접었다 펴는 거예요."
+      extensions: true
+      choices:
+        - text: "부채로 어떻게 싸워?"
+          goto: fan
+        - text: "선무사가 뭐야?"
+          goto: dancer
+        - text: "<c:muted>구경만 할게.</c:muted>"
+    greet_dancer:
+      text: "왔어요? 지난번에 셋째 박에서 늦었어요. 오늘은 그거부터 고쳐요. 하나, 둘."
+      extensions: true
+      choices:
+        - text: "부채로 어떻게 싸워?"
+          goto: fan
+        - text: "철선은 누가 알려 줘?"
+          goto: iron_fan
+        - text: "<c:muted>다음에 할게요.</c:muted>"
+    fan:
+      text: "같은 동작 두 번이요? 다시요. 바람은 같은 데로 두 번 안 불어요. 펼 때 베고, 접을 때 막아요."
+      next: fan2
+    fan2:
+      text: "쌍선은 던져서 돌아오게 하는 거예요. 받을 자리에 먼저 가 있어요. 부채보다 사람이 늦으면 손가락이 남아나질 않아요."
+      next: greet
+    dancer:
+      text: "들꽃 순례단 축제 춤에서 나왔어요. 바람 따라 도는 춤이요. 언제부턴가 그 춤으로 들쥐를 쫓았고, 그다음엔 도적을 쫓았죠."
+      next: dancer2
+    dancer2:
+      text: "어제 들판에서 노래가 한 소절 들렸어요. 진짜예요. 올해는 축제를 열 수 있을지도 몰라요. 그러니까 연습해요."
+      next: greet
+    iron_fan:
+      text: "철선은 노르만 할아버지요. 설원 기사단 전초에 계세요. 말씀이 아주 길어요. 끝까지 들어요. 끝에 꼭 쓸 말이 하나 있어요."
+      next: greet_dancer

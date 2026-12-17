@@ -79,7 +79,7 @@ bellwarden_oath_weapon:
   tags: [weapon, set]
 
 windrunner_helmet:
-  name: 바람달리기 두건
+  name: 모래바람 두건
   category: armor
   slot: helmet
   armor_type: light
@@ -95,7 +95,7 @@ windrunner_helmet:
   tags: [armor, set]
 
 windrunner_chest:
-  name: 바람달리기 조끼
+  name: 모래바람 조끼
   category: armor
   slot: chest
   armor_type: light
@@ -111,7 +111,7 @@ windrunner_chest:
   tags: [armor, set]
 
 windrunner_legs:
-  name: 바람달리기 바지
+  name: 모래바람 바지
   category: armor
   slot: legs
   armor_type: light
@@ -127,7 +127,7 @@ windrunner_legs:
   tags: [armor, set]
 
 windrunner_boots:
-  name: 바람달리기 장화
+  name: 모래바람 장화
   category: armor
   slot: boots
   armor_type: light
@@ -143,7 +143,7 @@ windrunner_boots:
   tags: [armor, set]
 
 windrunner_weapon:
-  name: 바람달리기 장궁
+  name: 모래바람 장궁
   category: weapon
   weapon_type: bow
   item_level: [25, 150]
@@ -156,7 +156,7 @@ windrunner_weapon:
   tags: [weapon, set]
 
 prism_sage_helmet:
-  name: 프리즘 현자의 고깔
+  name: 천문대 학자의 고깔
   category: armor
   slot: helmet
   armor_type: robe
@@ -172,7 +172,7 @@ prism_sage_helmet:
   tags: [armor, set]
 
 prism_sage_chest:
-  name: 프리즘 현자의 로브
+  name: 천문대 학자의 로브
   category: armor
   slot: chest
   armor_type: robe
@@ -188,7 +188,7 @@ prism_sage_chest:
   tags: [armor, set]
 
 prism_sage_legs:
-  name: 프리즘 현자의 하의
+  name: 천문대 학자의 하의
   category: armor
   slot: legs
   armor_type: robe
@@ -204,7 +204,7 @@ prism_sage_legs:
   tags: [armor, set]
 
 prism_sage_boots:
-  name: 프리즘 현자의 신발
+  name: 천문대 학자의 신발
   category: armor
   slot: boots
   armor_type: robe
@@ -220,7 +220,7 @@ prism_sage_boots:
   tags: [armor, set]
 
 prism_sage_weapon:
-  name: 프리즘 현자의 지팡이
+  name: 천문대 학자의 지팡이
   category: weapon
   weapon_type: staff
   item_level: [25, 150]

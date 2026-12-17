@@ -26,7 +26,7 @@ sword_shield_rustwood:
   sell_value: 12
   implicits: [implicit_sword_shield]
   random_drop: true
-  flavor: 녹슨 방패에 남은 톱니 자국이 지난 싸움을 증언한다.
+  flavor: 녹슨 방패에 톱니 거미가 물어뜯은 자국이 그대로 남았다. 펴서 고칠 생각은 아무도 안 했다.
   tags: [weapon, rustwood]
 
 sword_shield_dunes:
@@ -43,7 +43,7 @@ sword_shield_dunes:
   tags: [weapon, dunes]
 
 sword_shield_tundra:
-  name: 서리맹세 검과 방패
+  name: 무음 기사의 검과 방패
   category: weapon
   weapon_type: sword_shield
   item_level: [40, 54]
@@ -52,11 +52,11 @@ sword_shield_tundra:
   sell_value: 12
   implicits: [implicit_sword_shield]
   random_drop: true
-  flavor: 방패를 두드리면 맹세의 구절이 얼음처럼 울린다.
+  flavor: 무음 기사들은 방패 안쪽에 맹세문을 새긴다. 그걸 소리 내어 읽은 기사는 없다고 한다.
   tags: [weapon, tundra]
 
 sword_shield_mire:
-  name: 잿빛 수호자의 검과 방패
+  name: 종루 수호자의 검과 방패
   category: weapon
   weapon_type: sword_shield
   item_level: [55, 69]
@@ -69,7 +69,7 @@ sword_shield_mire:
   tags: [weapon, mire]
 
 sword_shield_deep:
-  name: 공허강철 검과 방패
+  name: 탐사대 검과 방패
   category: weapon
   weapon_type: sword_shield
   item_level: [70, 84]
@@ -78,11 +78,11 @@ sword_shield_deep:
   sell_value: 12
   implicits: [implicit_sword_shield]
   random_drop: true
-  flavor: 방패에 닿은 공격은 소리 없이 심연으로 가라앉는다.
+  flavor: 심연 탐사대 지급품. 방패 가장자리에 밧줄 고리가 달려 있어서 내려갈 때는 등에 멘다.
   tags: [weapon, deep]
 
 sword_shield_belfry:
-  name: 종탑 근위대의 검과 방패
+  name: 기사단 근위대 검과 방패
   category: weapon
   weapon_type: sword_shield
   item_level: [85, 99]
@@ -95,7 +95,7 @@ sword_shield_belfry:
   tags: [weapon, belfry]
 
 sword_shield_resonant:
-  name: 공명의 검과 방패
+  name: 관문 수비대의 검과 방패
   category: weapon
   weapon_type: sword_shield
   item_level: [100, 150]
@@ -104,7 +104,7 @@ sword_shield_resonant:
   sell_value: 12
   implicits: [implicit_sword_shield]
   random_drop: true
-  flavor: 검이 노래하면 방패가 화음을 받친다.
+  flavor: 균열 관문은 하루도 쉬지 않고 열린다. 수비대 방패는 보통 한 달을 못 버티는데, 이건 석 달째 멀쩡하다.
   tags: [weapon, resonant]
 
 daggers_fields:
@@ -147,7 +147,7 @@ daggers_dunes:
   tags: [weapon, dunes]
 
 daggers_tundra:
-  name: 서리송곳니 쌍단검
+  name: 늑대 송곳니 쌍단검
   category: weapon
   weapon_type: daggers
   item_level: [40, 54]
@@ -156,7 +156,7 @@ daggers_tundra:
   sell_value: 12
   implicits: [implicit_daggers]
   random_drop: true
-  flavor: 서리 늑대의 송곳니처럼, 두 번 물면 놓지 않는다.
+  flavor: 서리 늑대 송곳니를 갈아 날을 세웠다. 늑대처럼, 두 번 물면 놓지 않는다.
   tags: [weapon, tundra]
 
 daggers_mire:
@@ -173,7 +173,7 @@ daggers_mire:
   tags: [weapon, mire]
 
 daggers_deep:
-  name: 촉수 그림자 쌍단검
+  name: 먹칠 쌍단검
   category: weapon
   weapon_type: daggers
   item_level: [70, 84]
@@ -182,11 +182,11 @@ daggers_deep:
   sell_value: 12
   implicits: [implicit_daggers]
   random_drop: true
-  flavor: 심연의 그림자가 칼끝을 따라 길게 늘어진다.
+  flavor: 칼날에 그을음을 먹여 빛을 죽였다. 어두운 데서는 쥔 사람도 칼끝이 어디 있는지 모른다.
   tags: [weapon, deep]
 
 daggers_belfry:
-  name: 침묵 처단자의 쌍단검
+  name: 교단 자객의 쌍단검
   category: weapon
   weapon_type: daggers
   item_level: [85, 99]
@@ -195,11 +195,11 @@ daggers_belfry:
   sell_value: 12
   implicits: [implicit_daggers]
   random_drop: true
-  flavor: 침묵교단 처단자는 비명조차 남기지 않았다.
+  flavor: 침묵교단 자객들은 일을 끝낸 뒤에도 숨소리를 죽였다. 이건 그중 하나가 떨어뜨리고 간 것이다.
   tags: [weapon, belfry]
 
 daggers_resonant:
-  name: 공명의 쌍단검
+  name: 엇박 쌍단검
   category: weapon
   weapon_type: daggers
   item_level: [100, 150]
@@ -208,7 +208,7 @@ daggers_resonant:
   sell_value: 12
   implicits: [implicit_daggers]
   random_drop: true
-  flavor: 두 날이 엇갈릴 때마다 짧은 화음이 터진다.
+  flavor: 두 날을 일부러 조금 다르게 벼렸다. 부딪치면 소리가 반 박자씩 어긋나는데, 적은 그 반 박자를 못 따라온다.
   tags: [weapon, resonant]
 
 tome_fields:
@@ -238,7 +238,7 @@ tome_rustwood:
   tags: [weapon, rustwood]
 
 tome_dunes:
-  name: 프리즘 마도서
+  name: 유리장 마도서
   category: weapon
   weapon_type: tome
   item_level: [25, 39]
@@ -247,7 +247,7 @@ tome_dunes:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 책장을 넘길 때마다 빛이 일곱 갈래로 흩어진다.
+  flavor: 책장이 얇은 유리판이다. 넘길 때마다 빛이 일곱 갈래로 흩어지고, 가끔 손가락을 벤다.
   tags: [weapon, dunes]
 
 tome_tundra:
@@ -264,7 +264,7 @@ tome_tundra:
   tags: [weapon, tundra]
 
 tome_mire:
-  name: 잿빛 장송서
+  name: 젖은 장송서
   category: weapon
   weapon_type: tome
   item_level: [55, 69]
@@ -273,11 +273,11 @@ tome_mire:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 타버린 종을 위한 장송곡이 끝없이 이어진다.
+  flavor: 늪에 한 번 빠졌다 건진 책이라 장마다 얼룩이 졌다. 타 버린 종을 위한 장송곡은 그래도 다 읽힌다.
   tags: [weapon, mire]
 
 tome_deep:
-  name: 심연의 금서
+  name: 빼앗은 금서
   category: weapon
   weapon_type: tome
   item_level: [70, 84]
@@ -286,7 +286,7 @@ tome_deep:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 읽는 자보다 책이 먼저 상대를 들여다본다.
+  flavor: 심연 사제한테서 빼앗은 책. 펴 두면 책이 먼저 이쪽을 들여다본다는 말이 있어서, 다들 반쯤 덮고 읽는다.
   tags: [weapon, deep]
 
 tome_belfry:
@@ -303,7 +303,7 @@ tome_belfry:
   tags: [weapon, belfry]
 
 tome_resonant:
-  name: 공명의 마도서
+  name: 첫 노래 필사본
   category: weapon
   weapon_type: tome
   item_level: [100, 150]
@@ -312,7 +312,7 @@ tome_resonant:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 책장마다 세계의 첫 노래가 한 줄씩 남아 있다.
+  flavor: 시원의 종이 울리던 시절의 노래를 받아 적었다는 책. 베낀 사람마다 가사가 조금씩 다르다.
   tags: [weapon, resonant]
 
 bellstaff_fields:
@@ -355,7 +355,7 @@ bellstaff_dunes:
   tags: [weapon, dunes]
 
 bellstaff_tundra:
-  name: 서리방울 성종 지팡이
+  name: 얼음방울 성종 지팡이
   category: weapon
   weapon_type: bellstaff
   item_level: [40, 54]
@@ -368,7 +368,7 @@ bellstaff_tundra:
   tags: [weapon, tundra]
 
 bellstaff_mire:
-  name: 잿빛 성가 지팡이
+  name: 재에서 건진 성종 지팡이
   category: weapon
   weapon_type: bellstaff
   item_level: [55, 69]
@@ -381,7 +381,7 @@ bellstaff_mire:
   tags: [weapon, mire]
 
 bellstaff_deep:
-  name: 심연 등불 성종 지팡이
+  name: 등불 성종 지팡이
   category: weapon
   weapon_type: bellstaff
   item_level: [70, 84]
@@ -394,7 +394,7 @@ bellstaff_deep:
   tags: [weapon, deep]
 
 bellstaff_belfry:
-  name: 종탑 대사제의 성종 지팡이
+  name: 대사제의 성종 지팡이
   category: weapon
   weapon_type: bellstaff
   item_level: [85, 99]
@@ -403,11 +403,11 @@ bellstaff_belfry:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 무너진 종탑의 대사제가 마지막까지 놓지 않은 지팡이.
+  flavor: 무너진 종탑 대사제의 지팡이. 교단은 대사제를 끌고 가면서 이것만은 두고 갔다. 왜인지는 아무도 모른다.
   tags: [weapon, belfry]
 
 bellstaff_resonant:
-  name: 공명의 성종 지팡이
+  name: 야전 사제의 성종 지팡이
   category: weapon
   weapon_type: bellstaff
   item_level: [100, 150]
@@ -416,5 +416,5 @@ bellstaff_resonant:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 종이 울릴 때마다 주변의 모든 상처가 화음에 맞춰 아문다.
+  flavor: 균열에서 다친 사람을 끌고 나오는 사제들이 쓴다. 종이 작고 소리가 날카롭다. 멀리서도 들려야 하니까.
   tags: [weapon, resonant]

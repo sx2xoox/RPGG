@@ -2,7 +2,7 @@
 # 생명력/공명력 물약: 구간별.
 
 health_potion_fields:
-  name: 미약한 생명력 물약
+  name: 묽은 생명력 물약
   category: consumable
   rarity: common
   material: potion
@@ -14,7 +14,7 @@ health_potion_fields:
   tags: [potion, health]
 
 mana_potion_fields:
-  name: 미약한 공명력 물약
+  name: 묽은 공명력 물약
   category: consumable
   rarity: common
   material: potion
@@ -50,7 +50,7 @@ mana_potion_rustwood:
   tags: [potion, mana]
 
 health_potion_dunes:
-  name: 평범한 생명력 물약
+  name: 생명력 물약
   category: consumable
   rarity: common
   material: potion
@@ -62,7 +62,7 @@ health_potion_dunes:
   tags: [potion, health]
 
 mana_potion_dunes:
-  name: 평범한 공명력 물약
+  name: 공명력 물약
   category: consumable
   rarity: common
   material: potion
@@ -98,7 +98,7 @@ mana_potion_tundra:
   tags: [potion, mana]
 
 health_potion_mire:
-  name: 강력한 생명력 물약
+  name: 아주 진한 생명력 물약
   category: consumable
   rarity: common
   material: potion
@@ -110,7 +110,7 @@ health_potion_mire:
   tags: [potion, health]
 
 mana_potion_mire:
-  name: 강력한 공명력 물약
+  name: 아주 진한 공명력 물약
   category: consumable
   rarity: common
   material: potion
@@ -146,7 +146,7 @@ mana_potion_deep:
   tags: [potion, mana]
 
 health_potion_belfry:
-  name: 종탑의 생명력 물약
+  name: 기사단 생명력 물약
   category: consumable
   rarity: uncommon
   material: potion
@@ -158,7 +158,7 @@ health_potion_belfry:
   tags: [potion, health]
 
 mana_potion_belfry:
-  name: 종탑의 공명력 물약
+  name: 기사단 공명력 물약
   category: consumable
   rarity: uncommon
   material: potion
@@ -170,7 +170,7 @@ mana_potion_belfry:
   tags: [potion, mana]
 
 health_potion_resonant:
-  name: 공명의 생명력 물약
+  name: 상회 특제 생명력 물약
   category: consumable
   rarity: uncommon
   material: potion
@@ -182,7 +182,7 @@ health_potion_resonant:
   tags: [potion, health]
 
 mana_potion_resonant:
-  name: 공명의 공명력 물약
+  name: 상회 특제 공명력 물약
   category: consumable
   rarity: uncommon
   material: potion

@@ -43,7 +43,7 @@ whip_dunes:
   tags: [weapon, dunes]
 
 whip_tundra:
-  name: 서리가죽 채찍
+  name: 늑대가죽 채찍
   category: weapon
   weapon_type: whip
   item_level: [40, 54]
@@ -56,7 +56,7 @@ whip_tundra:
   tags: [weapon, tundra]
 
 whip_mire:
-  name: 잿빛 가시 채찍
+  name: 두꺼비몰이 채찍
   category: weapon
   weapon_type: whip
   item_level: [55, 69]
@@ -69,7 +69,7 @@ whip_mire:
   tags: [weapon, mire]
 
 whip_deep:
-  name: 심연 촉수 채찍
+  name: 잘린 촉수 채찍
   category: weapon
   weapon_type: whip
   item_level: [70, 84]
@@ -82,7 +82,7 @@ whip_deep:
   tags: [weapon, deep]
 
 whip_belfry:
-  name: 종탑 형리의 채찍
+  name: 교단 형리의 채찍
   category: weapon
   weapon_type: whip
   item_level: [85, 99]
@@ -95,7 +95,7 @@ whip_belfry:
   tags: [weapon, belfry]
 
 whip_resonant:
-  name: 공명의 채찍
+  name: 호위대장 채찍
   category: weapon
   weapon_type: whip
   item_level: [100, 150]
@@ -104,7 +104,7 @@ whip_resonant:
   sell_value: 12
   implicits: [implicit_whip]
   random_drop: true
-  flavor: 끝이 공기를 찢을 때마다 공명편이 짧게 따라 운다.
+  flavor: 유리 상회 호위대장이 은퇴하면서 내놓은 채찍. 끝에 매단 공명편이 공기를 찢을 때마다 짧게 따라 운다.
   tags: [weapon, resonant]
 
 chain_sickle_fields:
@@ -160,7 +160,7 @@ chain_sickle_tundra:
   tags: [weapon, tundra]
 
 chain_sickle_mire:
-  name: 잿빛 수확 사슬낫
+  name: 갈대베기 사슬낫
   category: weapon
   weapon_type: chain_sickle
   item_level: [55, 69]
@@ -173,7 +173,7 @@ chain_sickle_mire:
   tags: [weapon, mire]
 
 chain_sickle_deep:
-  name: 공허 갈고리 사슬낫
+  name: 물귀신 사슬낫
   category: weapon
   weapon_type: chain_sickle
   item_level: [70, 84]
@@ -186,7 +186,7 @@ chain_sickle_deep:
   tags: [weapon, deep]
 
 chain_sickle_belfry:
-  name: 침묵교단 처형 사슬낫
+  name: 이름 지운 사슬낫
   category: weapon
   weapon_type: chain_sickle
   item_level: [85, 99]
@@ -199,7 +199,7 @@ chain_sickle_belfry:
   tags: [weapon, belfry]
 
 chain_sickle_resonant:
-  name: 공명의 사슬낫
+  name: 도르래 사슬낫
   category: weapon
   weapon_type: chain_sickle
   item_level: [100, 150]

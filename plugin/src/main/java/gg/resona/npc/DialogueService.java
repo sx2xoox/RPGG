@@ -121,7 +121,7 @@ public final class DialogueService {
         return Flags.get(s.character().peek(DATA), key);
     }
 
-    /** Sets a flag (0 removes it). Values are clamped to ±{@value Flags#MAX}. */
+    /** Sets a flag (0 removes it). Values are clamped to 0..{@value Flags#MAX}. */
     public void setFlag(PlayerSession s, String key, int value) {
         Flags.set(s.character().get(DATA), key, value);
     }

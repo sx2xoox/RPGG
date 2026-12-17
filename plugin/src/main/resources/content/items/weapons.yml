@@ -89,11 +89,11 @@ greatsword_belfry:
   sell_value: 12
   implicits: [implicit_greatsword]
   random_drop: true
-  flavor: 종탑을 지키던 자들은 마지막 순간까지 이 검을 놓지 않았다.
+  flavor: 종탑이 떨어질 때 기사단이 두고 내려온 검. 손잡이 가죽만 새로 감았다.
   tags: [weapon, belfry]
 
 greatsword_resonant:
-  name: 공명의 대검
+  name: 파편박이 대검
   category: weapon
   weapon_type: greatsword
   item_level: [100, 150]
@@ -102,7 +102,7 @@ greatsword_resonant:
   sell_value: 12
   implicits: [implicit_greatsword]
   random_drop: true
-  flavor: 검신이 공명할 때, 세계의 박동이 손끝에 닿는다.
+  flavor: 날 가운데 홈을 파고 공명편을 줄지어 박았다. 무게 중심이 엉망인데 왜 잘 팔리는지 만든 대장장이도 모른다.
   tags: [weapon, resonant]
 
 bow_fields:
@@ -171,7 +171,7 @@ bow_mire:
   tags: [weapon, mire]
 
 bow_deep:
-  name: 심연 촉수궁
+  name: 촉수 시위 장궁
   category: weapon
   weapon_type: bow
   item_level: [70, 84]
@@ -184,7 +184,7 @@ bow_deep:
   tags: [weapon, deep]
 
 bow_belfry:
-  name: 종탑 저격궁
+  name: 하늘섬 저격궁
   category: weapon
   weapon_type: bow
   item_level: [85, 99]
@@ -197,7 +197,7 @@ bow_belfry:
   tags: [weapon, belfry]
 
 bow_resonant:
-  name: 공명의 장궁
+  name: 균열 사냥꾼 장궁
   category: weapon
   weapon_type: bow
   item_level: [100, 150]
@@ -206,7 +206,7 @@ bow_resonant:
   sell_value: 12
   implicits: [implicit_bow]
   random_drop: true
-  flavor: 화살이 떠나는 순간, 공명이 길을 연다.
+  flavor: 균열 안에는 바람이 없다. 그래서 바람을 읽을 필요가 없게 무겁고 곧게 만든 활이다.
   tags: [weapon, resonant]
 
 staff_fields:
@@ -284,7 +284,7 @@ staff_deep:
   sell_value: 12
   implicits: [implicit_staff]
   random_drop: true
-  flavor: 심연 사제들은 이것으로 별빛을 지웠다.
+  flavor: 심연 사제들은 이걸 짚고 계단을 내려간다. 짚고 올라오는 사제는 본 적이 없다.
   tags: [weapon, deep]
 
 staff_belfry:
@@ -301,7 +301,7 @@ staff_belfry:
   tags: [weapon, belfry]
 
 staff_resonant:
-  name: 공명의 지팡이
+  name: 균열 결정 지팡이
   category: weapon
   weapon_type: staff
   item_level: [100, 150]
@@ -310,7 +310,7 @@ staff_resonant:
   sell_value: 12
   implicits: [implicit_staff]
   random_drop: true
-  flavor: 공명의 흐름을 그대로 움켜쥔 지팡이.
+  flavor: 균열 결정은 원래 열쇠를 깎는 데 쓴다. 이걸 지팡이 끝에 박은 사람은 관문 앞에서 한참 욕을 먹었다.
   tags: [weapon, resonant]
 
 bellhammer_fields:
@@ -327,7 +327,7 @@ bellhammer_fields:
   tags: [weapon, fields]
 
 bellhammer_rustwood:
-  name: 녹철 종망치
+  name: 쇠참나무 종망치
   category: weapon
   weapon_type: bellhammer
   item_level: [12, 24]
@@ -336,7 +336,7 @@ bellhammer_rustwood:
   sell_value: 12
   implicits: [implicit_bellhammer]
   random_drop: true
-  flavor: 녹슨 종소리라도 상처는 아문다.
+  flavor: 쇠참나무 옹이를 깎아 머리로 썼다. 소리는 녹슨 깡통 같아도 상처는 잘 아문다.
   tags: [weapon, rustwood]
 
 bellhammer_dunes:
@@ -379,7 +379,7 @@ bellhammer_mire:
   tags: [weapon, mire]
 
 bellhammer_deep:
-  name: 공허울림 종망치
+  name: 측심추 종망치
   category: weapon
   weapon_type: bellhammer
   item_level: [70, 84]
@@ -388,7 +388,7 @@ bellhammer_deep:
   sell_value: 12
   implicits: [implicit_bellhammer]
   random_drop: true
-  flavor: 울림이 심연의 바닥까지 닿는다.
+  flavor: 원래는 구멍 깊이를 재려고 줄에 매달아 내리던 추다. 줄을 다 풀어도 바닥 닿는 소리가 안 나서, 자루를 박아 망치로 쓴다.
   tags: [weapon, deep]
 
 bellhammer_belfry:
@@ -405,7 +405,7 @@ bellhammer_belfry:
   tags: [weapon, belfry]
 
 bellhammer_resonant:
-  name: 공명의 종망치
+  name: 늙은 종장이 망치
   category: weapon
   weapon_type: bellhammer
   item_level: [100, 150]
@@ -414,5 +414,5 @@ bellhammer_resonant:
   sell_value: 12
   implicits: [implicit_bellhammer]
   random_drop: true
-  flavor: 망치가 닿는 곳마다 공명이 피어난다.
+  flavor: 평생 종만 고친 노인이 쓰던 망치. 두드려 보면 금 간 데를 안다고 했다. 사람 뼈도 마찬가지라나.
   tags: [weapon, resonant]

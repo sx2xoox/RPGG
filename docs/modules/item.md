@@ -309,7 +309,7 @@ zone_tundra_boss:
 | 전설 고유 무기 | 12 | 직업당 3(최소 ilvl 25/40·55/85), 고유 접사 2개 + 설명 문구 |
 | 방어구 베이스 | 96 | 중갑/경갑/로브 × 4부위 × 8구간, 장비 에셋 `<구간>_<종류>` |
 | 장신구·유물 | 24 | 반지/목걸이/유물 × 8구간 |
-| 세트 | 4 세트 × 5부위 = 20 | 종지기의 맹세(선봉), 바람달리기(추적자), 프리즘 현자(비전학자), 잿빛 성가대(울림사제). ilvl 25–150 |
+| 세트 | 4 세트 × 5부위 = 20 | 종지기의 맹세(선봉), 모래바람(추적자), 천문대 학자(비전학자), 잿빛 성가대(울림사제). ilvl 25–150 |
 | 지역 재료 | 21 | 7지역 × 3 |
 | 물약 | 16 | 생명력/공명력 × 8구간 |
 | 접사 | 85 | 접두 20, 접미 20, 고정 14, 고유 31(전설 24 + 신화 풀 7) |
@@ -447,7 +447,7 @@ forge: {...}   # §10.6
 | `gui/slot_locked` | 1 | 자물쇠(캐릭터 미선택) |
 | `gui/equipment_stats` | 1 | 능력치 요약 버튼(두루마리 + 저울) |
 | `gui/info` | 1 | 안내 버튼(금 테두리 `?`) |
-| `gem/<ruby\|sapphire\|topaz\|emerald\|amethyst\|diamond>_<1..10>` | 60 | 보석. 계열 색: 루비 `fire` 적색, 사파이어 `frost` 청색, 토파즈 `lightning` 황색, 에메랄드 `uncommon` 녹색, 자수정 `void` 보라, 다이아몬드 `holy` 백금. 등급 진행: 1 깨진 조각(무광, 금 간 모서리) → 2 금 간 원석 → 3 흐린 원석 → 4 작은 컷 → 5 표준 컷 → 6 정제된 다면 컷 → 7 빛나는(하이라이트 2점) → 8 찬란한(큰 다면 + 반짝임) → 9 왕실(금 물림 받침) → 10 공명하는(금 받침 + 청록 울림 고리 + 은은한 빛). 운반체: redstone, prismarine_crystals, glowstone_dust, emerald, amethyst_shard, diamond |
+| `gem/<ruby\|sapphire\|topaz\|emerald\|amethyst\|diamond>_<1..10>` | 60 | 보석. 계열 색: 루비 `fire` 적색, 사파이어 `frost` 청색, 토파즈 `lightning` 황색, 에메랄드 `uncommon` 녹색, 자수정 `void` 보라, 다이아몬드 `holy` 백금. 등급 진행: 1 깨진 조각(무광, 금 간 모서리) → 2 금 간 원석 → 3 흐린 원석 → 4 작은 컷 → 5 표준 컷 → 6 정제된 다면 컷 → 7 빛나는(하이라이트 2점) → 8 무결점(큰 다면 + 반짝임) → 9 왕실(금 물림 받침) → 10 노래하는(금 받침 + 청록 울림 고리 + 은은한 빛). 운반체: redstone, prismarine_crystals, glowstone_dust, emerald, amethyst_shard, diamond |
 | `scroll/protection` | 1 | 보호 주문서: 말린 양피지 + `steel` 방패 밀랍 인장 |
 | `scroll/blessing` | 1 | 축복 주문서: 말린 양피지 + `gold` 종 인장 + `holy` 빛 |
 | `material/resonant_drill` | 1 | 공명 송곳: 놋쇠 손잡이 송곳, 끝에 `cyan` 공명 결정 |
@@ -464,7 +464,7 @@ forge: {...}   # §10.6
 
 | 에셋 | 설명 |
 |---|---|
-| `<구간>_heavy` (8) | `fields`(사슬), `rustwood`(녹철 판금), `dunes`(유리강 — 하늘색 반사판), `tundra`(서리강철 — 흰 서리 가장자리), `mire`(잿빛 강철 — 그을음), `deep`(공허강철 — 보라 균열), `belfry`(종탑 수호자 — 금 종 문양), `resonant`(공명강철 — 청록 결정) |
+| `<구간>_heavy` (8) | `fields`(사슬), `rustwood`(녹철 판금), `dunes`(유리강 — 하늘색 반사판), `tundra`(서리강철 — 흰 서리 가장자리), `mire`(잿빛 강철 — 그을음), `deep`(공허강철 — 보라 균열), `belfry`(종탑 수호자 — 금 종 문양), `resonant`(관문 수비대 — 청록 결정) |
 | `<구간>_light` (8) | 가죽·천 경갑. 같은 구간 테마, 두건 |
 | `<구간>_robe` (8) | 로브·고깔. 같은 구간 테마, 천 재질 |
 | `set_bellwarden_oath` | 금 간 종 문장 중갑(`steel` + `gold`) |

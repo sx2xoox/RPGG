@@ -42,7 +42,7 @@ rust_bark:
   tags: [material, rustwood]
 
 cog_spider_leg:
-  name: 톱니거미 다리
+  name: 톱니 거미 다리
   category: material
   rarity: common
   material: spider_eye
@@ -112,17 +112,17 @@ frost_wolf_pelt:
   tags: [material, tundra]
 
 silent_ice_core:
-  name: 무음 얼음핵
+  name: 소리 갇힌 얼음
   category: material
   rarity: rare
   material: quartz
   stack: 64
   sell_value: 24
-  description: [안에 갇힌 소리가 절대 새어 나오지 않는다., 침묵의 설원에서 얻는 재료.]
+  description: [깨뜨려도 아무 소리가 안 난다. 갇힌 소리는 끝내 새어 나오지 않는다., 침묵의 설원에서 얻는 재료.]
   tags: [material, tundra]
 
 ash_bell_shard:
-  name: 잿빛 종 조각
+  name: 탄 종 조각
   category: material
   rarity: common
   material: gunpowder
@@ -152,7 +152,7 @@ mire_peat:
   tags: [material, mire]
 
 void_tendril:
-  name: 공허 촉수
+  name: 공허 촉수 토막
   category: material
   rarity: common
   material: phantom_membrane
@@ -162,7 +162,7 @@ void_tendril:
   tags: [material, deep]
 
 hollow_dust:
-  name: 심연 가루
+  name: 빛 먹는 가루
   category: material
   rarity: uncommon
   material: glowstone_dust

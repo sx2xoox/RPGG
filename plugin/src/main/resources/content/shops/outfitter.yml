@@ -1,0 +1,317 @@
+# Basic gear made to the buyer's level (clamped to each item's level band). Common rarity, random affixes.
+# A level-12 requirement keeps rustwood gear away from characters who could not equip it.
+
+outfitter:
+  name: 무구상 하브론
+  greeting: 쓸 만한 것부터 고르게. 좋은 건 들판이 알아서 내줄 테니.
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_fields
+      entries:
+        greatsword_fields:
+          item: greatsword_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        sword_shield_fields:
+          item: sword_shield_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        bow_fields:
+          item: bow_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        daggers_fields:
+          item: daggers_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        staff_fields:
+          item: staff_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        tome_fields:
+          item: tome_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        bellhammer_fields:
+          item: bellhammer_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        bellstaff_fields:
+          item: bellstaff_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        war_fan_fields:
+          item: war_fan_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        twin_fans_fields:
+          item: twin_fans_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        whip_fields:
+          item: whip_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        chain_sickle_fields:
+          item: chain_sickle_fields
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+        greatsword_rustwood:
+          item: greatsword_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        sword_shield_rustwood:
+          item: sword_shield_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        bow_rustwood:
+          item: bow_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        daggers_rustwood:
+          item: daggers_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        staff_rustwood:
+          item: staff_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        tome_rustwood:
+          item: tome_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        bellhammer_rustwood:
+          item: bellhammer_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        bellstaff_rustwood:
+          item: bellstaff_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        war_fan_rustwood:
+          item: war_fan_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        twin_fans_rustwood:
+          item: twin_fans_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        whip_rustwood:
+          item: whip_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        chain_sickle_rustwood:
+          item: chain_sickle_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_fields
+      entries:
+        heavy_helmet_fields:
+          item: heavy_helmet_fields
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+        heavy_chest_fields:
+          item: heavy_chest_fields
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+        heavy_legs_fields:
+          item: heavy_legs_fields
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+        heavy_boots_fields:
+          item: heavy_boots_fields
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+        light_helmet_fields:
+          item: light_helmet_fields
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+        light_chest_fields:
+          item: light_chest_fields
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+        light_legs_fields:
+          item: light_legs_fields
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+        light_boots_fields:
+          item: light_boots_fields
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+        robe_helmet_fields:
+          item: robe_helmet_fields
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+        robe_chest_fields:
+          item: robe_chest_fields
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+        robe_legs_fields:
+          item: robe_legs_fields
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+        robe_boots_fields:
+          item: robe_boots_fields
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+        heavy_helmet_rustwood:
+          item: heavy_helmet_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        heavy_chest_rustwood:
+          item: heavy_chest_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        heavy_legs_rustwood:
+          item: heavy_legs_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        heavy_boots_rustwood:
+          item: heavy_boots_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        light_helmet_rustwood:
+          item: light_helmet_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        light_chest_rustwood:
+          item: light_chest_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        light_legs_rustwood:
+          item: light_legs_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        light_boots_rustwood:
+          item: light_boots_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        robe_helmet_rustwood:
+          item: robe_helmet_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        robe_chest_rustwood:
+          item: robe_chest_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        robe_legs_rustwood:
+          item: robe_legs_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        robe_boots_rustwood:
+          item: robe_boots_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+    accessories:
+      name: 장신구 · 유물
+      icon: accessory/ring_fields
+      entries:
+        ring_fields:
+          item: ring_fields
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+        amulet_fields:
+          item: amulet_fields
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+        relic_fields:
+          item: relic_fields
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+        ring_rustwood:
+          item: ring_rustwood
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+          requires: {level: 12}
+        amulet_rustwood:
+          item: amulet_rustwood
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+          requires: {level: 12}
+        relic_rustwood:
+          item: relic_rustwood
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+          requires: {level: 12}

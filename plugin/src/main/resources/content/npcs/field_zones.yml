@@ -1,0 +1,292 @@
+# RESONA - 필드 지역 NPC (지역마다 2~3명). 형식: docs/modules/npc.md §3.1
+# 자리: 공명 신전(waystone) 또는 명소(poi) 기준 [dx, dz] 오프셋, 그 근처 땅 위. 신전 7x7 바깥이 되도록 8칸 이상 띄운다.
+
+# ---------------------------------------------------------------- 속삭이는 들판 (1–12)
+popo:
+  name: 포포
+  role: 목동 아이
+  zone: whispering_fields
+  location: {waystone: fields_wayside, offset: [8, 3]}
+  skin: {model: slim, fallback: sunny}
+  scale: 0.75
+  equipment:
+    main_hand: {material: STICK}
+  gestures: {swing: [80, 160]}
+  dialogue: popo
+  voice:
+    age: 10살
+    origin: 속삭이는 들판 길가 마을, 양치기 집
+    register: 아이 말투
+    tics: [자랑, "진짜야!", 양 이름을 하나하나 부름]
+    wants: 없어진 양 두 마리(솜이, 뭉치) 찾기
+    fears: 반짝이는 발자국
+    avoid: 어려운 말
+
+gord:
+  name: 고드
+  role: 방앗간 주인
+  zone: whispering_fields
+  location: {waystone: fields_old_mill, offset: [-9, 3]}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {material: WHEAT}
+  gestures: {swing: [200, 400]}
+  dialogue: gord
+  voice:
+    age: 50대
+    origin: 물레방아 터 방앗간 4대째
+    register: 투덜거리는 반말, 한숨이 많음
+    tics: ["어휴", 물레 소리를 흉내 냄, 브란 욕을 꼭 한 마디]
+    wants: 멈춘 물레를 다시 돌리기
+    fears: 도적들이 창고 열쇠를 알아내는 것
+    avoid: 희망찬 말
+
+ona:
+  name: 오나
+  role: 들꽃 순례자
+  zone: whispering_fields
+  location: {poi: singing_stones, offset: [7, 6]}
+  skin: {model: slim, fallback: makena}
+  equipment:
+    main_hand: {material: POPPY}
+  dialogue: ona
+  voice:
+    age: 60대
+    origin: 들꽃 순례단 원로, 선돌 곁에서 서른 해를 지냄
+    register: 느긋한 해요체, 말 사이가 김
+    tics: [바람 방향부터 확인함, "들어 봐요", 대답 대신 되물음]
+    wants: 선돌이 남풍에도 우는 날을 보는 것
+    fears: 젊은 순례자들이 소리를 듣지 않고 지나가는 것
+    avoid: 단정, 서두름
+
+# ---------------------------------------------------------------- 녹슨 숲 (12–25)
+dorka:
+  name: 도르카
+  role: 벌목장 반장
+  icon: trainer
+  zone: rustwood
+  place: 녹슨 숲 벌목장
+  location: {waystone: rustwood_gate, offset: [-8, 4]}
+  skin: {model: slim, fallback: zuri}
+  equipment:
+    main_hand: {item: chain_sickle_rustwood}
+  gestures: {swing: [60, 140]}
+  dialogue: dorka
+  voice:
+    age: 60대
+    origin: 녹슨 숲 벌목장
+    register: 경상 방언 반말, 무뚝뚝
+    tics: [마, "~카이", 사슬 감는 소리를 흉내 냄]
+    wants: 벌목장 다시 열기
+    fears: 톱니 거미 둥지
+    avoid: 표준어 존댓말
+
+pippin:
+  name: 피핀
+  role: 태엽공
+  zone: rustwood
+  location: {waystone: rustwood_cog_hollow, offset: [8, -3]}
+  skin: {model: wide, fallback: efe}
+  equipment:
+    main_hand: {material: CLOCK}
+  gestures: {swing: [100, 220]}
+  dialogue: pippin
+  voice:
+    age: 40대
+    origin: 루멘 항구 시계방 출신, 숲에 천막 치고 산 지 칠 년
+    register: 학자 말투 반말, 곁가지로 샘
+    tics: [톱니 수를 셈, "잠깐, 잠깐", 말하다 메모함]
+    wants: 톱니 거미가 어디서 태엽을 감는지 알아내기
+    fears: 자기 천막 쪽으로 쇳소리가 다가오는 밤
+    avoid: 미신
+
+# ---------------------------------------------------------------- 유리 사구 (25–40)
+ibra:
+  name: 이브라
+  role: 상회 측량사
+  zone: glass_dunes
+  location: {waystone: dunes_oasis, offset: [-8, 5]}
+  skin: {model: slim, fallback: noor}
+  equipment:
+    main_hand: {material: SPYGLASS}
+  dialogue: ibra
+  voice:
+    age: 30대
+    origin: 유리 상회 측량대, 세실의 동기
+    register: 건조한 해요체, 숫자로 말함
+    tics: [모래 언덕 높이를 손가락으로 잼, "기록할게요", 세실 흉을 봄]
+    wants: 사구가 움직이는 법칙을 장부처럼 정리하는 것
+    fears: 자기 측량 기록이 틀렸다고 밝혀지는 것
+    avoid: 감상, 과장
+
+tali:
+  name: 탈리
+  role: 사막 길잡이
+  zone: glass_dunes
+  location: {waystone: dunes_mirror_flats, offset: [8, 2]}
+  skin: {model: wide, fallback: kai}
+  scale: 0.85
+  equipment:
+    main_hand: {material: STICK}
+  dialogue: tali
+  voice:
+    age: 10대 중반
+    origin: 유리 사구 오아시스 마을, 낙타몰이 집
+    register: 건방진 반말, 아는 척
+    tics: [발밑 보지 말라고 잔소리, "내가 말했지", 할머니 말을 인용함]
+    wants: 상회 정식 길잡이 증표
+    fears: 거울 속 자기가 먼저 움직이는 것
+    avoid: 존댓말, 겁먹은 티
+
+# ---------------------------------------------------------------- 침묵의 설원 (40–55)
+norman:
+  name: 노르만
+  role: 퇴역 부채잡이
+  icon: trainer
+  zone: hushed_tundra
+  place: 기사단 전초
+  location: {waystone: tundra_bellward_camp, offset: [6, 8]}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {item: war_fan_tundra}
+  gestures: {swing: [200, 400]}
+  dialogue: norman
+  voice:
+    age: 70대
+    origin: 종지기 기사단 의장대(빈 종대 의식, 마흔 해 복무)
+    register: 노인 하게체, 느림
+    tics: [자네, 그랬지, 옛 의식 순서를 혼잣말로 읊음]
+    wants: 의장대 부채 한 벌을 제대로 물려주기
+    fears: 잊히는 것
+    avoid: 반말, 서두름
+
+isu:
+  name: 이수
+  role: 기사단 척후병
+  zone: hushed_tundra
+  location: {waystone: tundra_frozen_choir, offset: [-8, -4]}
+  skin: {model: slim, fallback: alex}
+  equipment:
+    main_hand: {item: bow_tundra}
+  dialogue: isu
+  voice:
+    age: 20대
+    origin: 종지기 기사단 설원 척후대
+    register: 격식 하십시오체, 보고하듯 짧음
+    tics: [숫자로 보고함, 숨을 손으로 가림(입김 소리도 숨김), "이상입니다"]
+    wants: 무음 기사들이 어디서 오는지 알아내 공을 세우는 것
+    fears: 자기 발소리가 안 들리는 순간
+    avoid: 수다, 감정 표현
+
+# ---------------------------------------------------------------- 잿빛 늪 (55–70)
+mor:
+  name: 모르
+  role: 늪 뱃사공
+  zone: ashen_mire
+  location: {waystone: mire_ember_ferry, offset: [8, 3]}
+  skin: {model: wide, fallback: makena}
+  equipment:
+    main_hand: {material: OAK_BOAT}
+  dialogue: mor
+  voice:
+    age: 50대
+    origin: 잿빛 늪 나루터
+    register: 음울한 농담 반말
+    tics: [뱃삯 얘기, "살아 돌아오면 반값", 물에 뜬 재를 손가락으로 저음]
+    wants: 나룻배에 새 노를 다는 것
+    fears: 밤에 늪 바닥에서 올라오는 종소리
+    avoid: 밝은 위로
+
+bori:
+  name: 보리
+  role: 약초꾼
+  zone: ashen_mire
+  location: {waystone: mire_sunken_belltower, offset: [-8, 5]}
+  skin: {model: slim, fallback: ari}
+  equipment:
+    main_hand: {material: FERN}
+  dialogue: bori
+  voice:
+    age: 40대
+    origin: 잿빛 늪 갈대 마을
+    register: 전라 방언, 수다스러움
+    tics: ["워메", "~당가", 독초 이름을 줄줄 읊음]
+    wants: 역병 두꺼비 독을 해독약으로 바꾸는 방법
+    fears: 늪지기 대모 헤사
+    avoid: 표준어, 조심스러운 말
+
+# ---------------------------------------------------------------- 공허 심연 (70–85)
+gren:
+  name: 그렌
+  role: 늙은 광부
+  zone: hollow_deep
+  location: {waystone: deep_rim, offset: [8, -4]}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {material: IRON_PICKAXE}
+  dialogue: gren
+  voice:
+    age: 60대
+    origin: 심연 가장자리 광산촌 마지막 주민
+    register: 투박한 반말, 숫자 세는 버릇
+    tics: [돌을 던지고 셈, "들렸어?", 동료 광부 이름을 부름]
+    wants: 떨어진 돌이 바닥에 닿는 소리를 한 번 듣는 것
+    fears: 셈이 끝나지 않는 것
+    avoid: 희망찬 말
+
+edel:
+  name: 에델
+  role: 교단 이탈자
+  zone: hollow_deep
+  location: {waystone: deep_descent, offset: [-8, 3]}
+  skin: {model: slim, fallback: zuri}
+  look_at: true
+  dialogue: edel
+  voice:
+    age: 30대
+    origin: 침묵교단 심연 사제단, 삼 년 전 이탈
+    register: 차갑고 조용한 해요체. 아직 교단 말버릇이 남음
+    tics: [말끝을 흐림, 소리 나는 걸 싫어해서 목소리를 낮춤, "쉿" 하다가 멈춤]
+    wants: 자기가 바쳤던 이름들을 되찾는 것
+    fears: 교단이 자기를 다시 부르는 것
+    avoid: 감탄, 큰 소리
+
+# ---------------------------------------------------------------- 무너진 종탑 (85–100)
+seel:
+  name: 세엘
+  role: 종지기 기사
+  zone: fallen_belfry
+  location: {waystone: belfry_last_landing, offset: [5, 2]}
+  skin: {model: slim, fallback: alex}
+  equipment:
+    main_hand: {item: sword_shield_belfry}
+    chest: {material: IRON_CHESTPLATE}
+  gestures: {glance: false}
+  dialogue: seel
+  voice:
+    age: 40대
+    origin: 종지기 기사단 마지막 상륙대
+    register: 격식 하십시오체, 의식 문구 섞임
+    tics: [종 치는 횟수를 셈, 무덤 쪽으로 고개를 숙임, "기록하십시오"]
+    wants: 마흔두 번째 종을 칠 사람을 찾는 것
+    fears: 자기가 마지막 종지기가 되는 것
+    avoid: 농담, 반말
+
+lupo:
+  name: 루포
+  role: 파편 밀수꾼
+  zone: fallen_belfry
+  location: {waystone: belfry_broken_choir, offset: [-5, 4]}
+  skin: {model: wide, fallback: noor}
+  equipment:
+    main_hand: {material: AMETHYST_SHARD}
+  gestures: {swing: [120, 260]}
+  dialogue: lupo
+  voice:
+    age: 40대
+    origin: 유리 상회에서 쫓겨난 중개인, 라힘의 옛 동료
+    register: 능청 반말, 귓속말 버릇
+    tics: [값을 먼저 부름, "내가 말한 거 아니다", 라힘 험담]
+    wants: 종관 파편 한 조각 팔아서 은퇴
+    fears: 침묵교단 정예의 칼과 상회 감사관, 둘 다
+    avoid: 진심, 공짜

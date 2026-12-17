@@ -67,9 +67,9 @@ steps:
   - item replace entity {player} hotbar.4 with minecraft:paper[minecraft:item_model="resona:gem/ruby_5",minecraft:item_name="루비",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} hotbar.5 with minecraft:paper[minecraft:item_model="resona:gem/ruby_6",minecraft:item_name="정제된 루비",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} hotbar.6 with minecraft:paper[minecraft:item_model="resona:gem/ruby_7",minecraft:item_name="빛나는 루비",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:gem/ruby_8",minecraft:item_name="찬란한 루비",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} hotbar.7 with minecraft:paper[minecraft:item_model="resona:gem/ruby_8",minecraft:item_name="무결점 루비",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} hotbar.8 with minecraft:paper[minecraft:item_model="resona:gem/ruby_9",minecraft:item_name="왕실 루비",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:gem/ruby_10",minecraft:item_name="공명하는 루비",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.0 with minecraft:paper[minecraft:item_model="resona:gem/ruby_10",minecraft:item_name="노래하는 루비",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.1 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_1",minecraft:item_name="깨진 사파이어",minecraft:tooltip_style="resona:common"]
@@ -79,9 +79,9 @@ steps:
   - item replace entity {player} inventory.5 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_5",minecraft:item_name="사파이어",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.6 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_6",minecraft:item_name="정제된 사파이어",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.7 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_7",minecraft:item_name="빛나는 사파이어",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_8",minecraft:item_name="찬란한 사파이어",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.8 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_8",minecraft:item_name="무결점 사파이어",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} inventory.9 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_9",minecraft:item_name="왕실 사파이어",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_10",minecraft:item_name="공명하는 사파이어",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.10 with minecraft:paper[minecraft:item_model="resona:gem/sapphire_10",minecraft:item_name="노래하는 사파이어",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - item replace entity {player} inventory.11 with minecraft:paper[minecraft:item_model="resona:gem/topaz_1",minecraft:item_name="깨진 토파즈",minecraft:tooltip_style="resona:common"]
@@ -91,9 +91,9 @@ steps:
   - item replace entity {player} inventory.15 with minecraft:paper[minecraft:item_model="resona:gem/topaz_5",minecraft:item_name="토파즈",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} inventory.16 with minecraft:paper[minecraft:item_model="resona:gem/topaz_6",minecraft:item_name="정제된 토파즈",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.17 with minecraft:paper[minecraft:item_model="resona:gem/topaz_7",minecraft:item_name="빛나는 토파즈",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.18 with minecraft:paper[minecraft:item_model="resona:gem/topaz_8",minecraft:item_name="찬란한 토파즈",minecraft:tooltip_style="resona:epic"]
+  - item replace entity {player} inventory.18 with minecraft:paper[minecraft:item_model="resona:gem/topaz_8",minecraft:item_name="무결점 토파즈",minecraft:tooltip_style="resona:epic"]
   - item replace entity {player} inventory.19 with minecraft:paper[minecraft:item_model="resona:gem/topaz_9",minecraft:item_name="왕실 토파즈",minecraft:tooltip_style="resona:legendary"]
-  - item replace entity {player} inventory.20 with minecraft:paper[minecraft:item_model="resona:gem/topaz_10",minecraft:item_name="공명하는 토파즈",minecraft:tooltip_style="resona:mythic"]
+  - item replace entity {player} inventory.20 with minecraft:paper[minecraft:item_model="resona:gem/topaz_10",minecraft:item_name="노래하는 토파즈",minecraft:tooltip_style="resona:mythic"]
 - wait: 1
 - server:
   - gamemode survival {player}

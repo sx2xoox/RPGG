@@ -23,7 +23,7 @@ scroll_blessing:
   stack: 64
   sell_value: 200
   description: [강화 성공 확률 +10%p., 실패할 수 있는 강화에만 소모된다.]
-  flavor: 들꽃 순례단이 첫 울림의 새벽마다 한 장씩 축성한다.
+  flavor: 들꽃 순례단이 아침 기도 때마다 한 장씩 축성한다. 한 장에 얼마를 받는지는 말하지 않는다.
   tags: [scroll, forge_blessing]
 
 resonant_drill:
@@ -74,5 +74,5 @@ reforge_stone_3:
   stack: 64
   sell_value: 160
   description: [아이템 레벨 101–150 승천 장비의 접사 하나를 다시 새긴다.]
-  flavor: 균열 깊은 곳에서만 굳는, 시간이 멈춘 돌.
+  flavor: 균열 깊은 곳에서만 나온다. 쥐고 있으면 맥박이 느려지는 것 같다.
   tags: [material, forge_reforge]

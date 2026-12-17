@@ -10,16 +10,16 @@ bellwarden_oath:
     '4': {physical_damage_percent: 0.2, skill_damage_percent: 0.1}
 
 windrunner:
-  name: 바람달리기
-  flavor: [유리 사구를 맨발로 건넌 추적자들의 장비.]
+  name: 모래바람
+  flavor: [유리 사구를 하루 만에 건넜다는 추적자들의 장비. 장화 밑창이 유난히 얇다.]
   pieces: [windrunner_helmet, windrunner_chest, windrunner_legs, windrunner_boots, windrunner_weapon]
   bonuses:
     '2': {move_speed_percent: 0.08, dodge_chance: 0.04}
     '4': {crit_chance: 0.06, attack_speed_percent: 0.12}
 
 prism_sage:
-  name: 프리즘 현자
-  flavor: [공허 심연의 빛을 일곱 갈래로 나누어 기록한 현자들의 의복.]
+  name: 천문대 학자
+  flavor: [사구 천문대 학자들이 입던 옷. 밤마다 하늘 대신 유리 바닥에 비친 하늘을 보고 기록했다.]
   pieces: [prism_sage_helmet, prism_sage_chest, prism_sage_legs, prism_sage_boots, prism_sage_weapon]
   bonuses:
     '2': {cooldown_reduction: 0.06, mana_regen: 3.0}

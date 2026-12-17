@@ -352,7 +352,7 @@ public final class MarketMenu extends Menu {
                 .body(Messages.get("economy.market.list.body", Text.ph("price", Ui.amount(Currency.GOLD, price)),
                         Text.ph("fee", Ui.amount(Currency.GOLD, fee)), Text.ph("payout", Ui.amount(Currency.GOLD, payout)),
                         Text.ph("hours", market.config().market().durationHours())))
-                .note(Messages.get("economy.market.list.note"))
+                .note(Messages.get("economy.market.list.note", Text.ph("hours", market.config().market().durationHours())))
                 .confirm(Messages.get("economy.market.list.ok"), Art.Style.PRIMARY, p -> market.list(p, slot, snapshot, price, res -> {
                     if (!res.ok()) refuse(res);
                     go(back);

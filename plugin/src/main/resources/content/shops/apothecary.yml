@@ -1,0 +1,78 @@
+# RESONA - vendor inventories (format: docs/modules/economy.md §3).
+# Prices are always above the vendor sell value of the same item, so buying and selling back never profits.
+
+apothecary:
+  name: 약초상 미렐
+  greeting: 물약은 넉넉히 챙겨 가요. 들판은 생각보다 길거든요.
+  sell_rate: 1.0
+  categories:
+    health:
+      name: 생명력 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_fields:
+          item: health_potion_fields
+          price: 15
+        health_rustwood:
+          item: health_potion_rustwood
+          price: 30
+          requires: {level: 12}
+        health_dunes:
+          item: health_potion_dunes
+          price: 55
+          requires: {level: 25}
+        health_tundra:
+          item: health_potion_tundra
+          price: 90
+          requires: {level: 40}
+        health_mire:
+          item: health_potion_mire
+          price: 140
+          requires: {level: 55}
+        health_deep:
+          item: health_potion_deep
+          price: 210
+          requires: {level: 70}
+        health_belfry:
+          item: health_potion_belfry
+          price: 300
+          requires: {level: 85}
+        health_resonant:
+          item: health_potion_resonant
+          price: 420
+          requires: {level: 100}
+    mana:
+      name: 공명력 물약
+      icon: consumable/mana_potion_1
+      entries:
+        mana_fields:
+          item: mana_potion_fields
+          price: 15
+        mana_rustwood:
+          item: mana_potion_rustwood
+          price: 30
+          requires: {level: 12}
+        mana_dunes:
+          item: mana_potion_dunes
+          price: 55
+          requires: {level: 25}
+        mana_tundra:
+          item: mana_potion_tundra
+          price: 90
+          requires: {level: 40}
+        mana_mire:
+          item: mana_potion_mire
+          price: 140
+          requires: {level: 55}
+        mana_deep:
+          item: mana_potion_deep
+          price: 210
+          requires: {level: 70}
+        mana_belfry:
+          item: mana_potion_belfry
+          price: 300
+          requires: {level: 85}
+        mana_resonant:
+          item: mana_potion_resonant
+          price: 420
+          requires: {level: 100}

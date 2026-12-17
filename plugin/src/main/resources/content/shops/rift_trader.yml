@@ -1,0 +1,109 @@
+# Rift trader: rift crystals from rift runs. Weekly-limited rare accessories at the buyer's level.
+
+rift_trader:
+  name: 균열 상인 노아
+  greeting: 균열 너머에서 건진 것들이야. 결정으로만 거래하지.
+  buys: false
+  categories:
+    relics:
+      name: 균열 장신구
+      icon: accessory/ring_tundra
+      entries:
+        ring_tundra:
+          item: ring_tundra
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 12}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 40}
+        ring_mire:
+          item: ring_mire
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 18}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 55}
+        ring_deep:
+          item: ring_deep
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 26}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 70}
+        amulet_tundra:
+          item: amulet_tundra
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 12}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 40}
+        amulet_mire:
+          item: amulet_mire
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 18}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 55}
+        amulet_deep:
+          item: amulet_deep
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 26}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 70}
+        relic_tundra:
+          item: relic_tundra
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 12}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 40}
+        relic_mire:
+          item: relic_mire
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 18}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 55}
+        relic_deep:
+          item: relic_deep
+          gear: {level: player, rarity: rare}
+          price: {rift_crystal: 26}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 70}
+    forge:
+      name: 균열 재료
+      icon: scroll/blessing
+      entries:
+        blessing:
+          item: scroll_blessing
+          price: {rift_crystal: 10}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40}
+        reforge_3:
+          item: reforge_stone_3
+          price: {rift_crystal: 6}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 45}
+        ruby_5:
+          item: gem_ruby_5
+          price: {rift_crystal: 8}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 55}
+        sapphire_5:
+          item: gem_sapphire_5
+          price: {rift_crystal: 8}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 55}
+        topaz_5:
+          item: gem_topaz_5
+          price: {rift_crystal: 8}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 55}
+        emerald_5:
+          item: gem_emerald_5
+          price: {rift_crystal: 8}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 55}
+        amethyst_5:
+          item: gem_amethyst_5
+          price: {rift_crystal: 8}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 55}
+        diamond_5:
+          item: gem_diamond_5
+          price: {rift_crystal: 8}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 55}

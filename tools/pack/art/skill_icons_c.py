@@ -77,21 +77,21 @@ def spec(cls, sid, comment, noline=""):
     return deco
 
 
-@skill("lasher", "air_crack", "Air Crack - a straight lash ending in a white crack star.")
+@skill("lasher", "air_crack", "Air Crack - a leather lash snapping forward into a white crack star, a spark under it.")
 def _():
     return [
-        "............",
-        "........W...",
-        "......w.W.w.",
-        ".......WWW..",
-        ".....WWWYWWW",
-        "......aWWW..",
-        ".....ab.W.w.",
-        "....ab..W...",
-        "...ab.......",
-        "..ab........",
-        ".ab.........",
-        "Hj..........",
+        ".......W.W.W",
+        "........WWW.",
+        ".......WWYWW",
+        "......hHWWW.",
+        ".....h.w.W.w",
+        "....h.......",
+        "...h......Y.",
+        "...h.....Y..",
+        "....h.....y.",
+        "...hH.......",
+        "..jH........",
+        ".Jj.........",
     ]
 
 
@@ -113,111 +113,111 @@ def _():
     ]
 
 
-@skill("lasher", "snapback", "Snapback - a lash cracking back over a boot kicking off.")
-def _():
-    return [
-        "...aaaaaa...",
-        "..a......a..",
-        ".a........b.",
-        "a.........b.",
-        "W.........b.",
-        ".W.......Hj.",
-        "W.W.........",
-        "............",
-        "..W...ii....",
-        ".W....ie....",
-        "W.W...ieeee.",
-        ".....jjjjjj.",
-    ]
-
-
-@skill("lasher", "lash_flurry", "Lash Flurry - three whip arcs stacked one over another.")
+@skill("lasher", "snapback", "Snapback - an arrow leaping back over the lash that cracks forward under it.")
 def _():
     return [
         "............",
-        "....AAAAA...",
-        "..AA.....A..",
-        ".A..aaaaa.A.",
-        "...a.....a..",
-        "..a.bbbbb.a.",
-        ".a.b.....b..",
-        "...b......b.",
-        "..b.........",
-        ".b..........",
-        "Hj..........",
+        "..W.........",
+        ".Ww.........",
+        "WwwwwwwwW...",
+        ".Ww.........",
+        "..W.........",
+        "............",
+        "..........W.",
+        "...hh....WYW",
+        "jHh..h..h.W.",
+        "......hh....",
         "............",
     ]
 
 
-@skill("lasher", "thunderclap", "Thunderclap - a lash cracked overhead and yellow sound waves falling from it.")
-def _():
-    return [
-        "...aaaaa.W..",
-        "..a.....aWW.",
-        ".a........W.",
-        "Hj..........",
-        "............",
-        "...yyyyyy...",
-        "..y......y..",
-        ".y..YYYY..y.",
-        "...Y....Y...",
-        "..Y..pp..Y..",
-        ".....pq.....",
-        "....ppqq....",
-    ]
-
-
-@skill("lasher", "hook_and_reel", "Hook and Reel - a hook dragging three marks along its cord.")
+@skill("lasher", "lash_flurry", "Lash Flurry - three lashes struck one after another along the same line.")
 def _():
     return [
         "............",
-        "..sSS.......",
-        ".s...S......",
-        ".t...Sa.....",
-        "..t..s.a....",
-        "...tt...a...",
-        ".........a..",
-        "..RR......a.",
-        "..rr.ww.RR..",
-        ".....RR.rr..",
-        ".....rr..www",
-        "...www......",
+        "......w..w..",
+        "......Ww.Www",
+        ".....H..H..W",
+        "....H..H..H.",
+        "...H..H..H..",
+        "..H..H..H...",
+        ".h..H..H....",
+        "j..h..h.....",
+        "..j..j......",
+        "............",
+        "............",
     ]
 
 
-@skill("lasher", "shatter_echo", "Shatter Echo - a cracked ring and the arc coming back to it.")
+@skill("lasher", "thunderclap", "Thunderclap - a lash cracked overhead, a lightning bolt and a sound wave thrown from it.")
 def _():
     return [
-        "...wwww.....",
-        "..w..W.w....",
-        ".w..W...w...",
-        ".w...W..w...",
-        ".w..W...w...",
-        "..w..W.w....",
-        "...ww.ww....",
-        "........b...",
-        "..a......b..",
-        ".aa......b..",
-        "aaaaaaaabb..",
-        ".aa.........",
+        "......hhW...",
+        "jHhhhh..W...",
+        ".......Yy...",
+        "......Yyy...",
+        ".....YYyyy..",
+        ".......yy...",
+        "......Yy..c.",
+        ".....Yyy...c",
+        "....YYyyy..c",
+        "......yz..c.",
+        ".....yz.....",
+        "....y.......",
     ]
 
 
-@skill("lasher", "sonic_cage", "Sonic Cage - a round wall of sound around a single mark.")
+@skill("lasher", "hook_and_reel", "Hook and Reel - an iron hook on its lash, two marks dragged in toward it from the sides.")
 def _():
     return [
-        "....aaaa....",
-        "..aa....aa..",
-        ".a..yyyy..a.",
-        ".a.y....y.a.",
-        "a.y......y.a",
-        "a.y..RR..y.a",
-        "a.y..rr..y.a",
-        "a.y......y.a",
-        ".a.y....y.a.",
-        ".a..yyyy..a.",
-        "..aa....aa..",
-        "....aaaa....",
+        "......hH....",
+        "......h.....",
+        "......h.....",
+        ".....sSs....",
+        "......S.....",
+        "......S.....",
+        "...S..S.....",
+        "...Ss.S.....",
+        "....tSt.....",
+        "............",
+        "RR.W....W.RR",
+        "Pr..W..W..Pr",
+    ]
+
+
+@skill("lasher", "shatter_echo", "Shatter Echo - a white crack star, its echo coming back in cyan rings on both sides.")
+def _():
+    return [
+        "............",
+        ".....WW.....",
+        "..c..WW..c..",
+        ".c.W.WW.W.c.",
+        "c.C.WWWW.C.c",
+        "c.C.WYYWWC.c",
+        "c.C.WYYWWC.c",
+        "c.C.WWWW.C.c",
+        ".c.W.WW.W.c.",
+        "..c..WW..c..",
+        ".....WW.....",
+        "............",
+    ]
+
+
+@skill("lasher", "sonic_cage", "Sonic Cage - a cage of cyan sound bars shut round a single mark.")
+def _():
+    return [
+        ".....CC.....",
+        "...cCKKCc...",
+        "..c......c..",
+        ".c........c.",
+        ".C..C..C..C.",
+        ".C..CRRC..C.",
+        ".C..CPrC..C.",
+        ".C..CrrC..C.",
+        ".c..c..c..c.",
+        ".c..c..c..c.",
+        ".CCCCCCCCCCc",
+        "............",
     ]
 
 
@@ -240,21 +240,21 @@ def _():
     ])
 
 
-@skill("dancer", "fan_step", "Fan Step - a folded fan darting forward, a line of petals trailing behind.")
+@skill("dancer", "fan_step", "Fan Step - a half-open fan gliding forward, speed lines behind it.")
 def _():
     return [
-        "..........GJ",
-        ".........mnJ",
-        "........mn..",
-        ".......mn...",
-        "......mn....",
-        ".....mn.....",
-        "....Jn......",
-        "..M.JJ......",
-        ".Mm.........",
-        "....M.......",
-        "...Mm..M....",
-        "......Mm....",
+        "............",
+        "....mmnn....",
+        "....mmMMn...",
+        "www.mMMmmn..",
+        "....mMMmmMn.",
+        "wwwwmMmmMMmn",
+        "....JmmMmmmn",
+        "ww.J.JMmmmMM",
+        "...JJ.JMMMMM",
+        "..JJJJ......",
+        "..GJ........",
+        "............",
     ]
 
 
@@ -276,21 +276,21 @@ def _():
     ]
 
 
-@skill("dancer", "whirling_petals", "Whirling Petals - pink petals turning in a ring.")
+@skill("dancer", "whirling_petals", "Whirling Petals - three white wind arms turning round, a petal at the end of each.")
 def _():
     return [
-        ".....MM.....",
-        "....Mmm.....",
-        ".m.......Mm.",
-        "Mm......w.M.",
-        "Mm..........",
-        ".w..........",
-        "..........w.",
-        "..........mM",
-        ".M.w......mM",
-        ".mM.......m.",
-        ".....mmM....",
-        ".....MM.....",
+        "............",
+        "............",
+        ".....wwww...",
+        ".Mm.ww...Mm.",
+        ".mn.w.WW.mn.",
+        ".w..W..Ww...",
+        ".ww.W.W.ww..",
+        "..ww..W..w..",
+        "...www..w...",
+        ".......ww...",
+        ".....mn.....",
+        "............",
     ]
 
 
@@ -367,38 +367,38 @@ def _():
 
 
 # ================================================================ specs (12x12 inside the medallion at 2,2)
-@spec("lasher", "binder", "Binder - two marks bound together by a chain.")
+@spec("lasher", "binder", "Binder - an iron cuff chained to a heavy ball.")
 def _():
     return [
         "............",
-        "............",
-        "..RR....RR..",
-        ".RPRr..RPRr.",
-        ".RRRr..RRRr.",
-        "..rr.ss.rr..",
-        "...sS..Ss...",
-        "..sS....Ss..",
-        "...sS..Ss...",
-        "....sSSs....",
-        "............",
+        "..SSS.......",
+        ".SS.tt......",
+        ".S...t......",
+        ".St.ts......",
+        "..tttSt.....",
+        ".......SSs..",
+        "......SWsss.",
+        "......Sssst.",
+        "......ssstt.",
+        ".......stt..",
         "............",
     ]
 
 
-@spec("lasher", "thunderlash", "Thunderlash - the tip of a lash wrapped in lightning.")
+@spec("lasher", "thunderlash", "Thunderlash - the end of a leather lash with lightning coiled round it.")
 def _():
     return [
         "............",
-        ".........YY.",
-        "......y.YW..",
-        ".....yYaY...",
-        "......aY....",
-        ".....ay.....",
-        "....aYy.....",
-        "...ab.y.....",
-        "..ab........",
-        ".ab.........",
-        ".j..........",
+        "........W...",
+        ".......yWy..",
+        "......yh.Y..",
+        ".....Y.hy...",
+        "......yh....",
+        ".....hY.....",
+        "....h.......",
+        "...h........",
+        "..Hh........",
+        ".jH.........",
         "............",
     ]
 
@@ -421,21 +421,21 @@ def _():
     ]
 
 
-@spec("dancer", "rhythmist", "Rhythmist - a drumstick inside a ring of notes.")
+@spec("dancer", "rhythmist", "Rhythmist - a sogo hand drum with a three-colour swirl, a stick striking its head.")
 def _():
     return [
-        "....G.......",
-        "..G.GG...G..",
-        "..GGG....GG.",
-        ".........G..",
-        ".G.....EGGG.",
-        ".GG...ED....",
-        ".G...ED.....",
-        "GG..ED......",
-        "...ED.......",
-        "..ED......G.",
-        "..D.....GGG.",
-        "........G...",
+        "...........E",
+        "..........D.",
+        "...JGJJG.E..",
+        "..JGyyyJe...",
+        "..GyyycyG...",
+        ".GRyyccccJ..",
+        ".JRRRRcccG..",
+        "..GRRRccG...",
+        "..JJRRcGJ...",
+        "...GJJGJ....",
+        "............",
+        "............",
     ]
 
 

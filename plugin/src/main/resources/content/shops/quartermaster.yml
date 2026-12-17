@@ -1,0 +1,166 @@
+# Bounty board quartermaster: bounty tokens only. Higher items need standing with the Bellwardens
+# (reputation is checked through ShopService.ReputationHook; without a progression module they stay locked).
+
+quartermaster:
+  name: 의뢰 보급관 세라인
+  greeting: 의뢰 증표는 거짓말을 안 하지. 일한 만큼 가져가.
+  buys: false
+  categories:
+    supplies:
+      name: 보급품
+      icon: currency/bounty_token_large
+      entries:
+        reforge_2:
+          item: reforge_stone_2
+          price: {bounty_token: 4}
+          limit: {amount: 10, per: weekly}
+        protection:
+          item: scroll_protection
+          price: {bounty_token: 8}
+          limit: {amount: 3, per: weekly}
+          requires: {level: 20}
+        drill:
+          item: resonant_drill
+          price: {bounty_token: 6}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 15}
+    gems:
+      name: 보석
+      icon: gem/ruby_3
+      entries:
+        ruby_3:
+          item: gem_ruby_3
+          price: {bounty_token: 5}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 25}
+        ruby_4:
+          item: gem_ruby_4
+          price: {bounty_token: 12, gold: 1500}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40, reputation: {faction: bellwardens, rank: 3}}
+        sapphire_3:
+          item: gem_sapphire_3
+          price: {bounty_token: 5}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 25}
+        sapphire_4:
+          item: gem_sapphire_4
+          price: {bounty_token: 12, gold: 1500}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40, reputation: {faction: bellwardens, rank: 3}}
+        topaz_3:
+          item: gem_topaz_3
+          price: {bounty_token: 5}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 25}
+        topaz_4:
+          item: gem_topaz_4
+          price: {bounty_token: 12, gold: 1500}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40, reputation: {faction: bellwardens, rank: 3}}
+        emerald_3:
+          item: gem_emerald_3
+          price: {bounty_token: 5}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 25}
+        emerald_4:
+          item: gem_emerald_4
+          price: {bounty_token: 12, gold: 1500}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40, reputation: {faction: bellwardens, rank: 3}}
+        amethyst_3:
+          item: gem_amethyst_3
+          price: {bounty_token: 5}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 25}
+        amethyst_4:
+          item: gem_amethyst_4
+          price: {bounty_token: 12, gold: 1500}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40, reputation: {faction: bellwardens, rank: 3}}
+        diamond_3:
+          item: gem_diamond_3
+          price: {bounty_token: 5}
+          limit: {amount: 5, per: weekly}
+          requires: {level: 25}
+        diamond_4:
+          item: gem_diamond_4
+          price: {bounty_token: 12, gold: 1500}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 40, reputation: {faction: bellwardens, rank: 3}}
+    gear:
+      name: 기사단 장비
+      icon: armor/heavy_chest_rustwood
+      entries:
+        greatsword_dunes:
+          item: greatsword_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        sword_shield_dunes:
+          item: sword_shield_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        bow_dunes:
+          item: bow_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        daggers_dunes:
+          item: daggers_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        staff_dunes:
+          item: staff_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        tome_dunes:
+          item: tome_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        bellhammer_dunes:
+          item: bellhammer_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        bellstaff_dunes:
+          item: bellstaff_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        war_fan_dunes:
+          item: war_fan_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        twin_fans_dunes:
+          item: twin_fans_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        whip_dunes:
+          item: whip_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        chain_sickle_dunes:
+          item: chain_sickle_dunes
+          gear: {level: player, rarity: uncommon}
+          price: {bounty_token: 15}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}

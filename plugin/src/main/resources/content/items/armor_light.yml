@@ -58,7 +58,7 @@ light_boots_fields:
   tags: [armor, fields]
 
 light_helmet_rustwood:
-  name: 녹나무 껍질 두건
+  name: 덫꾼의 두건
   category: armor
   slot: helmet
   armor_type: light
@@ -72,7 +72,7 @@ light_helmet_rustwood:
   tags: [armor, rustwood]
 
 light_chest_rustwood:
-  name: 녹나무 껍질 가죽 조끼
+  name: 덫꾼의 가죽 조끼
   category: armor
   slot: chest
   armor_type: light
@@ -86,7 +86,7 @@ light_chest_rustwood:
   tags: [armor, rustwood]
 
 light_legs_rustwood:
-  name: 녹나무 껍질 가죽 바지
+  name: 덫꾼의 가죽 바지
   category: armor
   slot: legs
   armor_type: light
@@ -100,7 +100,7 @@ light_legs_rustwood:
   tags: [armor, rustwood]
 
 light_boots_rustwood:
-  name: 녹나무 껍질 가죽 장화
+  name: 덫꾼의 가죽 장화
   category: armor
   slot: boots
   armor_type: light
@@ -282,7 +282,7 @@ light_boots_mire:
   tags: [armor, mire]
 
 light_helmet_deep:
-  name: 심연 잠행자의 두건
+  name: 밧줄꾼의 두건
   category: armor
   slot: helmet
   armor_type: light
@@ -296,7 +296,7 @@ light_helmet_deep:
   tags: [armor, deep]
 
 light_chest_deep:
-  name: 심연 잠행자의 가죽 조끼
+  name: 밧줄꾼의 가죽 조끼
   category: armor
   slot: chest
   armor_type: light
@@ -310,7 +310,7 @@ light_chest_deep:
   tags: [armor, deep]
 
 light_legs_deep:
-  name: 심연 잠행자의 가죽 바지
+  name: 밧줄꾼의 가죽 바지
   category: armor
   slot: legs
   armor_type: light
@@ -324,7 +324,7 @@ light_legs_deep:
   tags: [armor, deep]
 
 light_boots_deep:
-  name: 심연 잠행자의 가죽 장화
+  name: 밧줄꾼의 가죽 장화
   category: armor
   slot: boots
   armor_type: light
@@ -338,7 +338,7 @@ light_boots_deep:
   tags: [armor, deep]
 
 light_helmet_belfry:
-  name: 종탑 저격수의 두건
+  name: 하늘섬 저격수의 두건
   category: armor
   slot: helmet
   armor_type: light
@@ -352,7 +352,7 @@ light_helmet_belfry:
   tags: [armor, belfry]
 
 light_chest_belfry:
-  name: 종탑 저격수의 가죽 조끼
+  name: 하늘섬 저격수의 가죽 조끼
   category: armor
   slot: chest
   armor_type: light
@@ -366,7 +366,7 @@ light_chest_belfry:
   tags: [armor, belfry]
 
 light_legs_belfry:
-  name: 종탑 저격수의 가죽 바지
+  name: 하늘섬 저격수의 가죽 바지
   category: armor
   slot: legs
   armor_type: light
@@ -380,7 +380,7 @@ light_legs_belfry:
   tags: [armor, belfry]
 
 light_boots_belfry:
-  name: 종탑 저격수의 가죽 장화
+  name: 하늘섬 저격수의 가죽 장화
   category: armor
   slot: boots
   armor_type: light
@@ -394,7 +394,7 @@ light_boots_belfry:
   tags: [armor, belfry]
 
 light_helmet_resonant:
-  name: 공명 사냥꾼의 두건
+  name: 균열 사냥꾼의 두건
   category: armor
   slot: helmet
   armor_type: light
@@ -408,7 +408,7 @@ light_helmet_resonant:
   tags: [armor, resonant]
 
 light_chest_resonant:
-  name: 공명 사냥꾼의 가죽 조끼
+  name: 균열 사냥꾼의 가죽 조끼
   category: armor
   slot: chest
   armor_type: light
@@ -422,7 +422,7 @@ light_chest_resonant:
   tags: [armor, resonant]
 
 light_legs_resonant:
-  name: 공명 사냥꾼의 가죽 바지
+  name: 균열 사냥꾼의 가죽 바지
   category: armor
   slot: legs
   armor_type: light
@@ -436,7 +436,7 @@ light_legs_resonant:
   tags: [armor, resonant]
 
 light_boots_resonant:
-  name: 공명 사냥꾼의 가죽 장화
+  name: 균열 사냥꾼의 가죽 장화
   category: armor
   slot: boots
   armor_type: light

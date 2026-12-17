@@ -1,0 +1,539 @@
+# RESONA - 필드 지역 NPC 대화. 전승은 한 사람이 아는 만큼만, 그 사람의 오해를 섞어서 (WRITING.md §1, §2).
+
+# ================================================================ 속삭이는 들판
+# ---------------------------------------------------------------- 목동 아이 포포
+popo:
+  npc: popo
+  start:
+    - {if: {not_met: popo}, node: first}
+    - {if: {flag: popo_found}, node: greet_after}
+    - greet
+  nodes:
+    first:
+      text: "너 공명자야? 칼 들었네. 그럼 우리 솜이랑 뭉치 좀 찾아 줘. 어제 울타리째 없어졌어."
+      next: greet
+    greet:
+      text: "솜이는 흰 거, 뭉치는 더 흰 거. 발자국이 유리처럼 반짝였어. 진짜야!"
+      extensions: true
+      choices:
+        - text: "반짝이는 발자국?"
+          goto: prints
+        - text: "들쥐는 어디 많아?"
+          goto: rats
+        - text: "<c:muted>찾아볼게.</c:muted>"
+    greet_after:
+      text: "솜이는 찾았어! 덤불에 걸려 있었어. 뭉치는 아직. 뭉치는 원래 혼자 잘 놀아."
+      extensions: true
+      choices:
+        - text: "반짝이는 발자국?"
+          goto: prints
+        - text: "들쥐는 어디 많아?"
+          goto: rats
+        - text: "<c:muted>또 올게.</c:muted>"
+    prints:
+      text: "응. 밤에 보면 별처럼 빛나. 엄마는 유리 사구 바람이 모래를 날려 온 거래. 근데 사구는 엄청 멀잖아."
+      next: prints2
+    prints2:
+      text: "할아버지는 종 파편 때문이래. 파편 근처 땅은 이상해진대. 나는 솜이가 파편을 밟은 것 같아. 그래서 반짝이는 거야."
+      choices:
+        - text: "솜이 찾으면 알려 줄게."
+          actions: [{set_flag: popo_found}]
+          goto: promise
+        - text: "<c:muted>그럴 수도 있겠다.</c:muted>"
+          goto: greet
+    promise:
+      text: "진짜? 약속이야. 항구 파편 밑에서 한 약속은 아니지만, 그래도 약속이야. 아, 근데 솜이는 방금 저기서 봤어. 히히."
+      next: greet_after
+    rats:
+      text: "들쥐는 노래하는 선돌 쪽에 많아. 걔들은 바람 소리를 따라 다녀. 메아리 들쥐라고 하잖아. 찍찍 하면 저쪽에서 또 찍찍 해."
+      next: greet
+
+# ---------------------------------------------------------------- 방앗간 주인 고드
+gord:
+  npc: gord
+  start:
+    - {if: {not_met: gord}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어휴. 또 공명자야? 지난번 공명자는 밀가루만 한 포대 얻어먹고 갔지. 도적은 안 잡고."
+      next: greet
+    greet:
+      text: "물레가 멈춘 지 석 달째야. 끼익, 끼익… 그 소리가 그리울 줄은 몰랐지."
+      extensions: true
+      choices:
+        - text: "물레는 왜 멈췄어?"
+          goto: wheel
+        - text: "브란이 누구야?"
+          goto: bran
+        - text: "<c:muted>힘내요.</c:muted>"
+    wheel:
+      text: "물이 노래를 해. 물레방아 도랑에 흐르는 물이 언제부턴가 흥얼거려. 그러더니 물레가 그 박자에 맞춰 멈추더라고. 노래 사이 쉬는 데서."
+      next: wheel2
+    wheel2:
+      text: "순례자 할멈은 좋은 징조래. 좋긴 뭐가 좋아. 밀은 안 빻아지는데. 어휴."
+      next: greet
+    bran:
+      text: "도적왕 브란. 왕은 무슨. 들판 도적 서른 명 데리고 길목 지키는 놈이야. 내 창고 열쇠를 노려. 열쇠는 내 장화 안에 있지."
+      next: bran2
+    bran2:
+      text: "…방금 그거 못 들은 거로 해. 어휴, 입이 방정이야."
+      next: greet
+
+# ---------------------------------------------------------------- 들꽃 순례자 오나
+ona:
+  npc: ona
+  start:
+    - {if: {not_met: ona}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "…쉬. 바람이 바뀌려고 해요. 들어 봐요. 북풍이 불면 돌이 울어요. 남풍엔 입을 다물고요."
+      next: greet
+    greet:
+      text: "들꽃 순례단은 소리 나는 데로 걸어요. 나는 여기서 서른 해째 멈춰 있고요. 다리가 멈추라고 해서."
+      extensions: true
+      choices:
+        - text: "돌은 왜 울어?"
+          goto: stones
+        - text: "순례단은 뭘 해?"
+          goto: pilgrims
+        - text: "<c:muted>방해했네요.</c:muted>"
+    stones:
+      text: "종이 깨질 때 소리가 땅으로 숨었대요. 이 돌들은 그 소리를 조금 쥐고 있는 거예요. 북쪽에서 바람이 불면 그 기억이 나는 거고."
+      next: stones2
+    stones2:
+      text: "젊은 학자들은 돌 속 공명편 가루 때문이라고 해요. 그 말도 맞겠죠. 그럼 공명편은 왜 우는데요? 아무도 대답 못 해요."
+      next: greet
+    pilgrims:
+      text: "약초 캐고, 밥 짓고, 길 잃은 사람 재우고. 소리가 고운 데를 찾아서 지도에 적어요. 상회는 그 지도를 비싸게 사 가고요."
+      next: pilgrims2
+    pilgrims2:
+      text: "하늬라고 알아요? 항구에서 부채 가르치는 애. 그 애가 어릴 때 여기서 춤을 췄어요. 돌이 남풍에도 한 번 울었어요. 딱 한 번."
+      next: greet
+
+# ================================================================ 녹슨 숲
+# ---------------------------------------------------------------- 벌목장 반장 도르카 (사슬낫)
+dorka:
+  npc: dorka
+  start:
+    - {if: {not_met: dorka}, node: first}
+    - {if: {class: lasher}, node: greet_lasher}
+    - greet
+  nodes:
+    first:
+      text: "거 누고. 벌목장 닫혔다. 거미 둥지 치우기 전엔 나무 한 그루도 못 벤다 카이."
+      next: greet
+    greet:
+      text: "마, 할 일 없으면 쇠나무 소리나 들어 봐라. 두드리면 종처럼 운다. 그 소리 듣고 거미가 온다."
+      extensions: true
+      choices:
+        - text: "벌목장은 왜 닫혔어?"
+          goto: camp
+        - text: "손가락은 왜 그래?"
+          goto: finger
+        - text: "<c:muted>조심할게요.</c:muted>"
+    greet_lasher:
+      text: "니 카심이 보냈제. 그 영감 귀 아직 안 나았나. 사슬낫 배우러 왔으면 손부터 보자."
+      extensions: true
+      choices:
+        - text: "사슬낫 알려 줘."
+          goto: sickle
+        - text: "벌목장은 왜 닫혔어?"
+          goto: camp
+        - text: "<c:muted>다음에 올게요.</c:muted>"
+    camp:
+      text: "반년 전에 쇠참나무 고목 밑에 톱니 거미가 둥지를 틀었다. 여왕이 있다 카더라. 클로카라. 이름도 거미 같은 기."
+      next: camp2
+    camp2:
+      text: "사람 넷이 다쳤고 하나는 아직 못 찾았다. 벌목장 다시 열 끼다. 내 죽기 전에."
+      next: greet
+    finger:
+      text: "가까이 가가 베믄 덩굴이 튕긴다 카이. 손가락 하나 그래 날렸다. 쇠덩굴이라 피도 안 나더라. 차가워서."
+      next: greet
+    sickle:
+      text: "걸고, 당기고, 끊고. 세 박자다. 마, 해 봐라. …당길 때 허리 쓰라 캤제. 팔로 당기면 니가 끌려간다."
+      next: sickle2
+    sickle2:
+      text: "사슬은 소리가 난다. 차르르. 그 소리가 끝나기 전에 끊어야 된다. 늦으면 놈이 사슬을 잡는다."
+      next: greet_lasher
+
+# ---------------------------------------------------------------- 태엽공 피핀
+pippin:
+  npc: pippin
+  start:
+    - {if: {not_met: pippin}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "잠깐, 잠깐. 움직이지 마. …열일곱, 열여덟. 됐다. 방금 저 거미 다리 톱니가 열여덟 개야. 지난주엔 열여섯이었는데."
+      next: greet
+    greet:
+      text: "칠 년째 이 숲에서 톱니를 세고 있어. 미쳤다고? 항구 시계방에선 다들 그랬지. 여기선 거미들만 날 쳐다봐."
+      extensions: true
+      choices:
+        - text: "숲이 왜 쇠가 됐어?"
+          goto: rust
+        - text: "멈춘 태엽 숲터는?"
+          goto: clockwork
+        - text: "<c:muted>계속 세세요.</c:muted>"
+    rust:
+      text: "나무가 종소리를 너무 오래 들었어. 그게 내 가설이야. 쇠참나무 고목 나이테를 봤는데, 나이테 대신 톱니 자국이 있더라고. 소리가 나무를 깎은 거야."
+      next: rust2
+    rust2:
+      text: "도르카 반장은 저주래. 저주든 가설이든 결과는 같아. 나무를 두드리면 울고, 울면 거미가 와. 아, 미안. 메모 좀 할게."
+      next: greet
+    clockwork:
+      text: "숲 한가운데에 태엽들이 멈춘 자리가 있어. 거기선 시간이 안 간다는 소문이 있는데, 틀렸어. 내 시계로 재 봤거든. 시간은 가. 소리만 안 가."
+      next: clockwork2
+    clockwork2:
+      text: "거미 여왕이 거기서 태엽을 감는 것 같아. 아직 증명은 못 했어. 증명하러 갔다가 돌아온 사람이 없어서. 나도 안 가."
+      next: greet
+
+# ================================================================ 유리 사구
+# ---------------------------------------------------------------- 상회 측량사 이브라
+ibra:
+  npc: ibra
+  start:
+    - {if: {not_met: ibra}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "유리 상회 측량대 이브라예요. 이 언덕, 어제보다 북쪽으로 네 걸음 갔어요. 기록할게요. …아, 손님이었구나."
+      next: greet
+    greet:
+      text: "사구는 움직여요. 하루 평균 세 걸음 반. 상회 지도는 매주 새로 그려요. 그래서 지도값이 비싸요."
+      extensions: true
+      choices:
+        - text: "상회의 마른 우물?"
+          goto: well
+        - text: "세실을 알아?"
+          goto: cecil
+        - text: "<c:muted>측량 잘 해요.</c:muted>"
+    well:
+      text: "상회가 처음 천막 친 자리요. 우물 바닥에 첫 장부가 묻혀 있다는 말이 있어요. 근거 없는 얘기예요. 내가 두 번 파 봤어요."
+      next: well2
+    well2:
+      text: "세 번째는 안 팠어요. 바닥에서 종이 넘기는 소리가 났거든요. 바람이었을 거예요. 기록은 안 했어요."
+      next: greet
+    cecil:
+      text: "회계 학교 동기예요. 걔가 수석, 내가 차석. 반올림 금지 규칙 걔가 만든 거 알아요? 0.4골드 때문에요. 나라면 그냥 버렸어요."
+      next: cecil2
+    cecil2:
+      text: "…항구 가면 안부 전해 줘요. 아니, 전하지 마요. 걔는 안부도 장부에 적을 거예요."
+      next: greet
+
+# ---------------------------------------------------------------- 사막 길잡이 탈리
+tali:
+  npc: tali
+  start:
+    - {if: {not_met: tali}, node: first}
+    - {if: {level: [1, 24]}, node: greet_low}
+    - greet
+  nodes:
+    first:
+      text: "야, 발밑 보지 마. 내가 말했지. 거울 평원에서 땅 오래 보면 땅이 너를 봐."
+      next: greet
+    greet_low:
+      text: "너 여기 오기엔 좀 일러 보이는데. 전갈 한 방이면 끝나. 할머니가 그랬어. 사막은 실력보다 운이 먼저 바닥난대."
+      extensions: true
+      choices:
+        - text: "거울 평원이 뭐야?"
+          goto: mirror
+        - text: "이세라가 누구야?"
+          goto: isera
+        - text: "<c:muted>조심할게.</c:muted>"
+    greet:
+      text: "길잡이 필요해? 나 정식 증표는 없어. 근데 이 평원에서 길 잃은 적 한 번도 없어. 두 번밖에."
+      extensions: true
+      choices:
+        - text: "거울 평원이 뭐야?"
+          goto: mirror
+        - text: "이세라가 누구야?"
+          goto: isera
+        - text: "<c:muted>혼자 갈게.</c:muted>"
+    mirror:
+      text: "한낮엔 땅이 하늘을 그대로 비춰. 위도 하늘, 아래도 하늘. 그 사이에서 걷다 보면 어느 쪽으로 떨어질지 몰라."
+      next: mirror2
+    mirror2:
+      text: "거울 속 나보다 내가 먼저 움직이면 괜찮아. 거울 속 내가 먼저 움직이면… 그땐 뛰어. 이유는 묻지 말고."
+      next: greet
+    isera:
+      text: "깨진 거울의 여왕. 유리 망령들 우두머리래. 원래는 상회 사람이었대. 자기 얼굴이 너무 좋아서 거울 속에 들어갔다나."
+      next: isera2
+    isera2:
+      text: "…할머니 얘기야. 할머니는 거울을 다 깨 버렸어. 그래서 우리 집엔 거울이 없어. 머리는 물동이에 비춰 보고 빗어."
+      next: greet
+
+# ================================================================ 침묵의 설원
+# ---------------------------------------------------------------- 퇴역 부채잡이 노르만 (철선)
+norman:
+  npc: norman
+  start:
+    - {if: {not_met: norman}, node: first}
+    - {if: {class: dancer}, node: greet_dancer}
+    - greet
+  nodes:
+    first:
+      text: "어서 오게. 불 옆으로 오게나. 설원에선 말소리도 얼어. 가까이 와야 들리네."
+      next: greet
+    greet:
+      text: "나는 노르만일세. 기사단 의장대에서 부채를 잡았지. 마흔 해를. …앉게. 이야기가 좀 기네."
+      extensions: true
+      choices:
+        - text: "의장대가 뭐예요?"
+          goto: guard
+        - text: "얼어붙은 종루요?"
+          goto: bell_post
+        - text: "<c:muted>다음에 들을게요.</c:muted>"
+    greet_dancer:
+      text: "하늬가 보냈구먼. 그 아이 손뼉은 아직도 빠른가. 부채 들어 보게. …펴지 말고. 접은 채로."
+      extensions: true
+      choices:
+        - text: "철선을 배우고 싶어요."
+          goto: fan
+        - text: "의장대가 뭐예요?"
+          goto: guard
+        - text: "<c:muted>다음에 올게요.</c:muted>"
+    guard:
+      text: "종대 앞에 서는 사람들일세. 종이 울릴 때 부채를 펴서 소리를 사방으로 고르게 보냈지. 하나, 접고. 둘, 들고. 셋, 펴고…"
+      next: guard2
+    guard2:
+      text: "그날 타종수 곁에도 열둘이 섰다더군. 종이 먼저 갔고. …나는 빈 종대 앞에 마흔 해를 섰네. 화살 한 대 안 날아오더구먼."
+      next: guard3
+    guard3:
+      text: "빈 종대를 지키는 게 무슨 의미냐고들 묻지. 잊지 않는 거라네. 잊으면 거기 종이 있었다는 것도 없어지니까."
+      next: greet
+    bell_post:
+      text: "북쪽 고개 너머일세. 종 치는 줄이 얼음 기둥이 됐지. 마지막으로 당긴 손자국이 그대로 남았어. 내 동기 손일세. 손가락 마디가 굵었거든."
+      next: bell_post2
+    bell_post2:
+      text: "무음 기사들이 거길 지키네. 소리 없이 오지. 기사왕 오르빈이라는 자도 있고. 한때는 우리 쪽 기사였다는 말도 있네. 나는 믿지 않네. 믿고 싶지 않은 거겠지."
+      next: greet
+    fan:
+      text: "부채는 펴는 게 아닐세. 접힌 채로 받아 내고, 받아 낸 다음에 펴는 거지. 바람을 모았다가 내보내는 걸세."
+      next: fan2
+    fan2:
+      text: "하늬는 빨리 펴라고 가르쳤을 걸세. 그것도 맞아. 들판 바람은 가볍거든. 여긴 바람도 무거워. 천천히. 그랬지, 천천히."
+      next: greet_dancer
+
+# ---------------------------------------------------------------- 기사단 척후병 이수
+isu:
+  npc: isu
+  start:
+    - {if: {not_met: isu}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "정지. 신원을 말하십시오. …공명자. 확인했습니다. 목소리 낮추십시오. 여기선 소리가 멀리 안 가도, 놈들은 듣습니다."
+      next: greet
+    greet:
+      text: "척후 보고는 짧게 하겠습니다. 무음 기사 셋, 북동 고개. 서리 늑대 무리 둘. 이상입니다."
+      extensions: true
+      choices:
+        - text: "무음 기사는 뭐야?"
+          goto: knights
+        - text: "외치면 어떻게 돼?"
+          goto: echo
+        - text: "<c:muted>수고해.</c:muted>"
+    knights:
+      text: "갑옷을 입었는데 소리가 안 납니다. 발소리도, 칼 뽑는 소리도. 침묵교단이 데려간 기사들이라는 보고가 있습니다. 확인되지 않았습니다."
+      next: knights2
+    knights2:
+      text: "개인 의견을 말해도 되겠습니까. …저 갑옷 문양이 우리 기사단 것과 같습니다. 이상입니다."
+      next: greet
+    echo:
+      text: "메아리가 돌아오지 않습니다. 외친 소리가 눈에 묻힙니다. 신병 때 한 번 해 봤습니다. 내 이름이 사흘 뒤에 눈 녹은 자리에서 들렸습니다."
+      next: greet
+
+# ================================================================ 잿빛 늪
+# ---------------------------------------------------------------- 늪 뱃사공 모르
+mor:
+  npc: mor
+  start:
+    - {if: {not_met: mor}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "건너갈 거야? 뱃삯은 갈 때 받아. 살아 돌아오면 반값으로 태워 주고. 손해 보는 장사는 아니야. 대개는."
+      next: greet
+    greet:
+      text: "물에 뜬 거 재야. 손대지 마. 타버린 종소리라는데, 손에 묻으면 사흘은 귀가 먹먹해."
+      extensions: true
+      choices:
+        - text: "늪 바닥 종소리?"
+          goto: bells
+        - text: "노가 왜 하나야?"
+          goto: oar
+        - text: "<c:muted>다음에 탈게.</c:muted>"
+    bells:
+      text: "밤이면 올라와. 둥, 하고. 가라앉은 예배당 종이라는 놈도 있고, 늪 밑에 큰 종 조각이 박혔다는 놈도 있어."
+      next: bells2
+    bells2:
+      text: "나는 세어 봤어. 밤마다 서른일곱 번. 하루도 안 틀려. 사람이 치는 거야. 누가 밑에서. 그 생각 하면 노를 못 젓겠어."
+      next: greet
+    oar:
+      text: "하나는 늪이 가져갔어. 지난달에. 물속에서 누가 잡아당기더라고. 두꺼비였을 거야. 큰 두꺼비. 그렇다고 해 두자."
+      next: greet
+
+# ---------------------------------------------------------------- 약초꾼 보리 (전라 방언)
+bori:
+  npc: bori
+  start:
+    - {if: {not_met: bori}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "워메, 사람이네. 이 늪에 사람 발 들인 거 보름 만이여. 거그 서 있지 말고 이리 와. 그 풀은 독초여."
+      next: greet
+    greet:
+      text: "재고사리, 늪쑥, 두꺼비 혀풀. 여긴 다 독이랑께. 근디 독도 잘 달이면 약이 되는 법이여."
+      extensions: true
+      choices:
+        - text: "역병 두꺼비는?"
+          goto: toads
+        - text: "헤사가 누구야?"
+          goto: hesa
+        - text: "<c:muted>조심할게요.</c:muted>"
+    toads:
+      text: "그놈들 등에서 나오는 진물이 문제여. 묻으면 살이 잿빛이 된당께. 근디 그 진물을 사흘 말리면 상처 붙이는 약이 되는 것 같어. 아직 확실친 않어."
+      next: toads2
+    toads2:
+      text: "확실해지면 항구 피오한테 팔 거여. 그 총각 순례단에서 쫓겨났다며? 나랑 비슷하네. 나도 마을에서 쫓겨났거든. 독초 끓이다가."
+      next: greet
+    hesa:
+      text: "늪지기 대모 헤사. 늪지기들 엄니여. 원래는 이 늪 지키던 사람이었는디, 종이 깨진 뒤로 늪이랑 한 몸이 됐다는구먼."
+      next: hesa2
+    hesa2:
+      text: "우리 할매는 헤사가 늪을 지키는 거라 했어. 지금도. 누구한테서 지키는 건지는 말 안 해 주고 돌아가셨어. 워메, 얘기가 길어졌네."
+      next: greet
+
+# ================================================================ 공허 심연
+# ---------------------------------------------------------------- 늙은 광부 그렌
+gren:
+  npc: gren
+  start:
+    - {if: {not_met: gren}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "…아흔여덟, 아흔아홉. 들렸어? 안 들렸지. 방금 돌 던졌어. 아직 떨어지는 중이야. 사흘째."
+      next: greet
+    greet:
+      text: "이 마을에 광부가 마흔 있었어. 이제 나 하나야. 다른 놈들은 내려갔어. 바닥 소리 들으러."
+      extensions: true
+      choices:
+        - text: "바닥이 없어?"
+          goto: bottom
+        - text: "심연 사제들은?"
+          goto: priests
+        - text: "<c:muted>몸조심해요.</c:muted>"
+    bottom:
+      text: "있겠지. 소리가 안 올라올 뿐이야. 고요의 가장자리부터는 자기 발소리도 늦게 들려. 걸음 다 걷고 나서야 뚜벅, 하고."
+      next: bottom2
+    bottom2:
+      text: "하스, 몰리, 키트. 다 그 소리를 따라갔어. 셈은 내가 하고 있어. 걔들이 바닥에 닿으면 그때 셈을 멈출 거야."
+      next: greet
+    priests:
+      text: "검은 옷 입고 계단에서 기도하는 놈들. 돌 떨어지는 소리가 안 나는 걸 기도라고 불러. 바닥이 없으니까 신이 받았대."
+      next: priests2
+    priests2:
+      text: "놈들 우두머리가 아무르래. 심연 포식자. 사제들이 그놈한테 이름을 바친대. 이름을 바치면 아무도 그 사람을 못 불러. …걔들이 그래서 대답을 안 하나."
+      next: greet
+
+# ---------------------------------------------------------------- 교단 이탈자 에델
+edel:
+  npc: edel
+  start:
+    - {if: {not_met: edel}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "쉬… 아니에요. 버릇이에요. 교단에선 말하기 전에 쉬, 하고 시작해요. 그만둔 지 삼 년인데 아직도 그래요."
+      next: greet
+    greet:
+      text: "침묵교단이 뭘 원하는지 궁금해서 왔죠. 다들 그래요. 원하는 건 하나예요. 아무것도 들리지 않는 세상."
+      extensions: true
+      choices:
+        - text: "왜 그만뒀어?"
+          goto: left
+        - text: "벨카르는 누구야?"
+          goto: velkar
+        - text: "<c:muted>또 올게.</c:muted>"
+    left:
+      text: "이름을 바쳐요. 교단에 들어가면. 바친 이름은 아무도 못 불러요. 엄마가 날 부르는 소리가 안 들리는 날이 왔어요. 엄마는 계속 부르는데."
+      next: left2
+    left2:
+      text: "에델은 새로 지은 이름이에요. 진짜 이름은… 아직 못 찾았어요. 심연 사제들이 갖고 있어요. 계단 어딘가에."
+      next: greet
+    velkar:
+      text: "적막왕. 종의 마지막 파편을 삼킨 사람이요. 교단에선 그분이 세상을 조용히 해 줄 거라고 가르쳐요. 다툼도, 울음도, 비명도 없는 세상."
+      next: velkar2
+    velkar2:
+      text: "자장가도 없겠죠. …그 생각을 처음 했을 때 교단을 나왔어요. 소리 내서 말하는 건 당신이 처음이에요."
+      next: greet
+
+# ================================================================ 무너진 종탑
+# ---------------------------------------------------------------- 종지기 기사 세엘
+seel:
+  npc: seel
+  start:
+    - {if: {not_met: seel}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "종지기 기사단 마지막 상륙대, 세엘입니다. 여기까지 올라온 공명자는 다섯 번째입니다. 기록하십시오. 저는 기록했습니다."
+      next: greet
+    greet:
+      text: "해가 지는 채로 멈춰 있습니다. 여기 온 뒤로 밤이 온 적이 없습니다. 그래서 날짜를 종 치는 횟수로 셉니다."
+      extensions: true
+      choices:
+        - text: "마지막 종지기 무덤?"
+          goto: grave
+        - text: "벨카르는 어디 있어?"
+          goto: velkar
+        - text: "<c:muted>기록해 둘게.</c:muted>"
+    grave:
+      text: "비석에 이름 대신 종 친 횟수가 새겨져 있습니다. 마흔한 번. 침묵의 날, 종이 깨지기 전까지 친 횟수입니다."
+      next: grave2
+    grave2:
+      text: "마흔두 번째를 칠 사람이 없었습니다. 기사단은 그 한 번을 이백 년째 기다립니다. …제가 칠 생각은 없습니다. 손이 떨립니다."
+      next: greet
+    velkar:
+      text: "종관 파편 너머, 부서진 성가대석 위입니다. 적막왕 벨카르. 마지막 파편을 삼켰습니다. 그 뒤로 그의 목소리를 들은 자는 없습니다."
+      next: velkar2
+    velkar2:
+      text: "그의 종지기들이 앞을 지킵니다. 원래 우리 기사단이었습니다. 기록에는 없습니다. 제가 지웠습니다."
+      next: greet
+
+# ---------------------------------------------------------------- 파편 밀수꾼 루포
+lupo:
+  npc: lupo
+  start:
+    - {if: {not_met: lupo}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "쉿, 쉿. 교단 아니지? 상회 감사관도 아니고? 좋아. 반가워. 여기까지 올라오는 손님은 귀하거든."
+      next: greet
+    greet:
+      text: "종관 파편 한 조각. 사람 키 세 배짜리 고리에서 떨어진 거야. 값은… 너 얼마 있어? 그 두 배."
+      extensions: true
+      choices:
+        - text: "라힘 알아?"
+          goto: rahim
+        - text: "교단 정예는?"
+          goto: elite
+        - text: "<c:muted>안 살래.</c:muted>"
+    rahim:
+      text: "라힘? 그 친구 아직 숫자 부풀리나? 같이 상회 다닐 때 내 몫까지 장부에 지 이름으로 적었지. 실수였대. 열두 번."
+      next: rahim2
+    rahim2:
+      text: "내가 쫓겨난 건 파편 빼돌려서고. 걔는 안 쫓겨났고. 세상이 그래. 내가 말한 거 아니다."
+      next: greet
+    elite:
+      text: "침묵교단 정예는 말을 안 해. 협상이 안 돼. 장사꾼한텐 최악의 손님이지. 칼 맞기 전에 값을 불러 봤는데, 대답이 칼이더라."
+      next: elite2
+    elite2:
+      text: "그래서 나는 놈들 순찰 사이 비는 시간에만 움직여. 종 치는 횟수로 세. 세엘 그 아가씨한테 배운 거야. 공짜로. 처음이자 마지막 공짜."
+      next: greet

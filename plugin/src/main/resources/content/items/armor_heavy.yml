@@ -394,7 +394,7 @@ heavy_boots_belfry:
   tags: [armor, belfry]
 
 heavy_helmet_resonant:
-  name: 공명강철 투구
+  name: 관문 수비대의 투구
   category: armor
   slot: helmet
   armor_type: heavy
@@ -408,7 +408,7 @@ heavy_helmet_resonant:
   tags: [armor, resonant]
 
 heavy_chest_resonant:
-  name: 공명강철 흉갑
+  name: 관문 수비대의 흉갑
   category: armor
   slot: chest
   armor_type: heavy
@@ -422,7 +422,7 @@ heavy_chest_resonant:
   tags: [armor, resonant]
 
 heavy_legs_resonant:
-  name: 공명강철 다리갑옷
+  name: 관문 수비대의 다리갑옷
   category: armor
   slot: legs
   armor_type: heavy
@@ -436,7 +436,7 @@ heavy_legs_resonant:
   tags: [armor, resonant]
 
 heavy_boots_resonant:
-  name: 공명강철 철장화
+  name: 관문 수비대의 철장화
   category: armor
   slot: boots
   armor_type: heavy
