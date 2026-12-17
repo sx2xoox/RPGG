@@ -1,0 +1,231 @@
+package gg.resona.ui.screen;
+
+import gg.resona.ResonaPlugin;
+import gg.resona.core.text.Palette;
+import gg.resona.ui.menu.Button;
+import gg.resona.ui.menu.ClickContext;
+import gg.resona.ui.menu.Menu;
+import gg.resona.ui.screen.text.FontMetrics;
+import gg.resona.ui.screen.text.Span;
+import gg.resona.ui.screen.text.TextLayout;
+import net.kyori.adventure.sound.Sound;
+import net.kyori.adventure.text.Component;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * A self-made full screen: a 6-row chest whose title draws the whole panel (frame, text, art) and whose
+ * slots are the buttons. Subclasses implement {@link #compose(Canvas)} (background + text, run once per
+ * open) and {@link #render()} (buttons via {@link #action}/{@link #toggle}).
+ *
+ * <p>Rules: open with {@link #show()} (any thread). Text can only change by reopening ({@link #reopen()});
+ * items can change in place ({@link #refresh()}). Clicks pass only when the screen is the player's
+ * current one, the click is a plain left/right (shift) click and the per-player cooldown allows it; an
+ * {@link #action} consumes the screen so a double click never runs two actions. Escape / the inventory
+ * key call {@link #onEscape()} on the next tick (default: just close). Disconnects, deaths and teleports
+ * call {@link #onInterrupted(InventoryCloseEvent.Reason)}.
+ */
+public abstract class Screen extends Menu {
+
+    /** Panel shapes. */
+    public enum Frame {
+        /** Panel covers the whole GUI incl. the player inventory: text there. Only for empty inventories (limbo). */
+        FULL("screen.frame.full"),
+        /** Panel above, normal player inventory below (players carrying items: NPC dialogue). */
+        INVENTORY("screen.frame.inventory");
+
+        final String glyph;
+
+        Frame(String glyph) {
+            this.glyph = glyph;
+        }
+
+        public String left() {
+            return glyph + ".l";
+        }
+
+        public String right() {
+            return glyph + ".r";
+        }
+    }
+
+    protected final ScreenService screens;
+    protected final FontMetrics fonts;
+    protected final Frame frame;
+    private long generation;
+    private boolean consumed;
+    private boolean reopening;
+
+    protected Screen(Player viewer, Frame frame) {
+        super(viewer, 6);
+        this.screens = ResonaPlugin.get().services().get(ScreenService.class);
+        this.fonts = screens.fonts();
+        this.frame = frame;
+    }
+
+    /** Background pieces and text, drawn over the frame. */
+    protected abstract void compose(Canvas c);
+
+    @Override
+    protected final Component title() {
+        generation = screens.begin(viewer, this);
+        consumed = false;
+        Canvas c = Canvas.chest();
+        c.glyph(frame.left(), Grid.LEFT);
+        c.glyph(frame.right(), Grid.LEFT + Grid.HALF);
+        compose(c);
+        return c.build();
+    }
+
+    /** Opens (or re-opens) this screen on the main thread. */
+    public final void show() {
+        screens.show(this);
+    }
+
+    /** Re-opens this screen so a changed text/background is drawn (keeps the cursor position). */
+    protected final void reopen() {
+        reopening = true;
+        try {
+            open();
+        } finally {
+            reopening = false;
+        }
+    }
+
+    /** True while this screen is what the player sees. */
+    public final boolean isCurrent() {
+        return screens.isCurrent(viewer, this, generation);
+    }
+
+    /** Escape / inventory key. Runs one tick after the close. Default: the screen just ends. */
+    protected void onEscape() {
+    }
+
+    /** Closed by the server for another reason (death, teleport, disconnect...). Default: nothing. */
+    protected void onInterrupted(InventoryCloseEvent.Reason reason) {
+    }
+
+    @Override
+    protected final void onClose(InventoryCloseEvent.Reason reason) {
+        long gen = generation;
+        if (reopening) return;
+        if (reason == InventoryCloseEvent.Reason.OPEN_NEW) {
+            // replaced: by another screen (it took over the session) or by a plain menu (session ends)
+            screens.runLater(() -> {
+                if (screens.isCurrent(viewer, this, gen) && viewer.getOpenInventory().getTopInventory().getHolder(false) != this) {
+                    screens.ended(viewer, this);
+                }
+            });
+            return;
+        }
+        if (reason == InventoryCloseEvent.Reason.PLAYER) {
+            screens.runLater(() -> {
+                if (!viewer.isOnline() || !screens.isCurrent(viewer, this, gen)) return;
+                screens.ended(viewer, this);
+                onEscape();
+            });
+            return;
+        }
+        if (reason == InventoryCloseEvent.Reason.PLUGIN) {
+            screens.ended(viewer, this);
+            return;
+        }
+        screens.ended(viewer, this);
+        if (reason != InventoryCloseEvent.Reason.DISCONNECT) {
+            screens.runLater(() -> {
+                if (viewer.isOnline()) onInterrupted(reason);
+            });
+        }
+    }
+
+    // ------------------------------------------------------------------ buttons
+
+    private static boolean plainClick(ClickType t) {
+        return t == ClickType.LEFT || t == ClickType.RIGHT || t == ClickType.SHIFT_LEFT || t == ClickType.SHIFT_RIGHT;
+    }
+
+    private boolean pass(ClickContext ctx) {
+        if (!plainClick(ctx.click()) || consumed || !isCurrent()) return false;
+        return screens.tryAction(viewer);
+    }
+
+    /**
+     * A button that leaves this screen (navigate, confirm, close): runs at most once per open. If the
+     * handler opened no other screen, this one closes afterwards.
+     */
+    protected final Button action(ItemStack icon, Consumer<ClickContext> handler) {
+        return Button.of(icon, ctx -> {
+            if (!pass(ctx)) return;
+            consumed = true;
+            handler.accept(ctx);
+            if (isCurrent()) closeQuietly();
+        });
+    }
+
+    /** A button that changes this screen in place (selection, page); may run again after the cooldown. */
+    protected final Button toggle(ItemStack icon, Consumer<ClickContext> handler) {
+        return Button.of(icon, ctx -> {
+            if (pass(ctx)) handler.accept(ctx);
+        });
+    }
+
+    /** Puts the same button on several slots (wide plates / option bars). */
+    protected final void span(Button b, int... slots) {
+        for (int s : slots) set(s, b);
+    }
+
+    /** Puts the same button on every slot of row r from column c0 to c1 (inclusive). */
+    protected final void spanRow(Button b, int row, int c0, int c1) {
+        for (int c = c0; c <= c1; c++) set(Grid.slot(row, c), b);
+    }
+
+    /** Closes the screen without running {@link #onEscape()}. */
+    protected final void closeQuietly() {
+        consumed = true;
+        screens.close(viewer);
+    }
+
+    protected final void sound(org.bukkit.Sound s, float pitch) {
+        viewer.playSound(Sound.sound(s, Sound.Source.MASTER, 0.4f, pitch));
+    }
+
+    // ------------------------------------------------------------------ text helpers
+
+    protected final List<Span> spans(Component text) {
+        return Span.of(text, Palette.TEXT);
+    }
+
+    /** Wraps body text to a width. */
+    protected final List<TextLayout.Line> wrap(Component text, int width) {
+        return TextLayout.wrap(spans(text), fonts.body(), width);
+    }
+
+    /** One body line cut with an ellipsis. */
+    protected final TextLayout.Line fit(Component text, int width) {
+        return TextLayout.fit(spans(text), fonts.body(), width);
+    }
+
+    /** Header: heading centred over the panel, optional small text at the right edge. */
+    protected final void header(Canvas c, Component title, Component right) {
+        if (title != null) {
+            c.text(fonts.heading(), Grid.HEAD_TOP, Grid.CENTER, TextLayout.fit(spans(title), fonts.heading(), Grid.TEXT_WIDTH - 80),
+                    Canvas.Align.CENTER);
+        }
+        if (right != null) c.text(fonts.body(), Grid.HEAD_SMALL_TOP, Grid.TEXT_RIGHT, fit(right, 70), Canvas.Align.RIGHT);
+    }
+
+    /**
+     * Draws wrapped body text on the 12 px grid between two line tops; returns the lines that did not fit.
+     */
+    protected final List<TextLayout.Line> block(Canvas c, List<TextLayout.Line> lines, int firstTop, int lastTop, int x,
+                                                Canvas.Align align) {
+        int n = Math.min(lines.size(), Grid.linesBetween(firstTop, lastTop));
+        c.lines(fonts.body(), firstTop, Grid.BODY_PITCH, x, lines.subList(0, n), align);
+        return lines.subList(n, lines.size());
+    }
+}

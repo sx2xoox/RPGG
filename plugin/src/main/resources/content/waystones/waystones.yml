@@ -1,0 +1,113 @@
+# RESONA 공명 신전(웨이스톤). 형식: docs/modules/zone.md §3.2
+# location 이 [x, z] 이면 지면 위에 자동 배치(최초 생성 시 높이를 재고 기록), [x, y, z] 면 바닥 블록 높이를 고정한다.
+# facing 은 도착 지점이 놓이는 방향(코어 기준). map_slot 은 menu.bg.waystones 의 소켓 번호.
+
+lumen_plaza:
+  name: 루멘 광장 신전
+  zone: lumen_harbor
+  location: [16, 16]
+  facing: north
+  map_slot: 40
+  starter: true
+  description:
+    - 처음 공명시키는 신전. 귀환 지점의 기본값.
+
+fields_wayside:
+  name: 길섶 신전
+  zone: whispering_fields
+  location: [0, -140]
+  facing: south
+  map_slot: 30
+  description:
+    - 북쪽 길 옆. 순례자들이 들꽃을 꽂아 두고 간다.
+
+fields_old_mill:
+  name: 옛 물레방아 신전
+  zone: whispering_fields
+  location: [-210, 190]
+  facing: east
+  map_slot: 31
+
+rustwood_gate:
+  name: 쇠나무 어귀 신전
+  zone: rustwood
+  location: [470, 120]
+  facing: west
+  map_slot: 19
+
+rustwood_cog_hollow:
+  name: 톱니 우묵지 신전
+  zone: rustwood
+  location: [520, 330]
+  facing: west
+  map_slot: 28
+
+dunes_oasis:
+  name: 마른 오아시스 신전
+  zone: glass_dunes
+  location: [-900, 260]
+  facing: east
+  map_slot: 24
+
+dunes_mirror_flats:
+  name: 거울 평원 신전
+  zone: glass_dunes
+  location: [-1080, -240]
+  facing: east
+  map_slot: 33
+
+tundra_bellward_camp:
+  name: 종지기 야영지 신전
+  zone: hushed_tundra
+  location: [220, 1300]
+  facing: north
+  map_slot: 2
+
+tundra_frozen_choir:
+  name: 언 성가대 신전
+  zone: hushed_tundra
+  location: [-560, 1330]
+  facing: north
+  map_slot: 3
+
+mire_sunken_belltower:
+  name: 가라앉은 종루 신전
+  zone: ashen_mire
+  location: [1180, -1180]
+  facing: west
+  map_slot: 36
+
+mire_ember_ferry:
+  name: 잉걸 나루 신전
+  zone: ashen_mire
+  location: [1700, -420]
+  facing: west
+  map_slot: 37
+
+deep_rim:
+  name: 심연 가장자리 신전
+  zone: hollow_deep
+  location: [-1460, -1470]
+  facing: east
+  map_slot: 13
+
+deep_descent:
+  name: 내리막 신전
+  zone: hollow_deep
+  location: [-2150, -600]
+  facing: east
+  map_slot: 22
+
+belfry_last_landing:
+  name: 마지막 선착장 신전
+  zone: fallen_belfry
+  location: [2480, 200]
+  facing: west
+  map_slot: 7
+
+belfry_broken_choir:
+  name: 부서진 성가대석 신전
+  zone: fallen_belfry
+  location: [1800, 1800]
+  facing: north
+  map_slot: 16

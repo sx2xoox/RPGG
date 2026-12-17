@@ -1,0 +1,165 @@
+# Screen framework QA (gg.resona.ui.screen): character creation/deletion in the real client.
+# Generated from the GUI geometry (chest 176x222, anvil 176x166); account ScreenQA (3 slots).
+name: screen/d_1920_g3
+client:
+  size: 1920x1080
+  gui_scale: 3
+  install_pack: 'yes'
+  render_distance: 4
+  username: ScreenQA
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: select
+- click:
+    button: left
+    x: 799
+    y: 340
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_selected
+- click:
+    button: left
+    x: 1177
+    y: 556
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_delete_confirm
+- click:
+    button: left
+    x: 1069
+    y: 556
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_delete_cancel_to_select
+- click:
+    button: left
+    x: 1177
+    y: 556
+- wait: 3
+- click:
+    button: left
+    x: 853
+    y: 556
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_input
+- type: 선봉아님
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_input_typed_wrong
+- click:
+    button: left
+    x: 1122
+    y: 456
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_input_wrong_name
+- click:
+    button: left
+    x: 948
+    y: 456
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_input_cancel_to_select
+- click:
+    button: left
+    x: 1177
+    y: 556
+- wait: 3
+- click:
+    button: left
+    x: 853
+    y: 556
+- wait: 3
+- type: 선봉
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_input_typed_right
+- click:
+    button: left
+    x: 1122
+    y: 456
+- wait: 6
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_deleted
+- click:
+    button: left
+    x: 799
+    y: 340
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_list
+- move:
+  - 1123
+  - 394
+- wait: 1
+- screenshot: d_list_tooltip
+- click:
+    button: left
+    x: 1123
+    y: 394
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_detail
+- click:
+    button: left
+    x: 961
+    y: 556
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: d_confirm
+- click:
+    button: left
+    x: 853
+    y: 556
+- wait: 3
+- wait_log:
+    source: server
+    pattern: Character|캐릭터|loaded|selected
+    timeout: 20
+    required: false
+- wait: 10
+- screenshot: d_world

@@ -778,7 +778,7 @@ def bw_tundra():
     """Snowfield hunting bow: bleached bone-white stave, blue fur grip, frost crystals at the nocks."""
     def make():
         c = canvas("tundra", dict(ARROW_KEYS, A="frost.2", D="steel.2", s="parch.5", S="parch.3", k="parch.2",
-                                  F="frost.1", q="frost.2"))
+                                  F="frost.1", q="steel.2"))
         stave(c, lambda i, n: "w" if i < 2 else ("s" if i < n - 1 else "F"), r=12.5, thick=4, inner="S")
         transpose_paint(c, [".A", "F."], 12, 0)       # frost crystal at the nock
         c.pts([(4, 5), (5, 4)], "W")
@@ -867,6 +867,215 @@ GREATSWORDS = {
 }
 
 
+# ================================================================================ legendary icons
+# Flat 16x16 inventory icons of the 3D legendaries (weapons_legendary.py) - the item definitions show
+# them in GUI contexts only. Same frame as the band items but drawn larger, so they out-rank them.
+def ic_first_toll():
+    """First Toll icon: broad steel blade split by a glowing cyan crack stapled with gold, cracked gold
+    bell guard (mouth toward the hand), leather grip, gold pommel with a cyan gem."""
+    c = Canvas(dict(A="physical.2", B="steel.3", C="steel.2", D="steel.1", r="cyan.4", y="gold.4",
+                    g="gold.5", h="gold.4", j="gold.2", k="gold.1", w="leather.2", W="leather.1",
+                    c="cyan.5", n="cyan.3"))
+
+    def sh(d, t):
+        if t <= 13:
+            return "A"
+        if t == 14:
+            return "B"
+        if t == 15:
+            return "r" if 0 <= d <= 9 else "C"
+        return "D"
+    c.diag(-1, 13, 13, 16, tipcut(13, sh))
+    c.diag(3, 3, 14, 16, "y")                         # gold staples across the crack
+    c.diag(7, 7, 14, 16, "y")
+    for d, lo, hi in ((-2, 12, 17), (-3, 11, 18), (-4, 10, 19)):     # the bell, mouth toward the hand
+        c.diag(d, d, lo, hi, lambda dd, t: "g" if t <= lo + 1 else ("h" if t <= 15 else ("j" if t < hi else "k")))
+    c.diag(-3, -3, 16, 16, "k")                       # its crack
+    grip(c, -9, -5)
+    c.diag(-12, -10, 13, 16, lambda d, t: "c" if (d == -11 and t in (14, 15)) else ("h" if t <= 13 else "j"))
+    return c
+
+
+def ic_frozen_vow():
+    """Frozen Vow icon: cold steel blade with an ice fuller, ice crystals erupting from both edges,
+    frost-steel guard with icicles, blue grip, seal-crystal pommel."""
+    c = Canvas(dict(A="steel.3", B="steel.2", C="steel.1", D="steel.0", f="frost.2", F="frost.1",
+                    G="frost.0", m="steel.3", M="steel.2", n="steel.1", w="mp.1", W="mp.0"))
+    c.diag(-1, 13, 13, 16, tipcut(13, lambda d, t: "A" if t <= 13 else ("B" if t == 14 else
+                                                       ("F" if (t == 15 and 0 <= d <= 9) else ("C" if t == 15 else "D")))))
+    # ice crystals growing straight out of both edges (perpendicular spikes)
+    for ax, ay in ((11, 2), (8, 5)):                  # lit edge: spike up-left
+        c.pts([(ax - 1, ay), (ax - 1, ay - 1)], "F")
+        c.set(ax - 2, ay - 1, "f")
+    for dx, dy in ((12, 4), (9, 7)):                  # shadow edge: spike down-right
+        c.pts([(dx + 1, dy), (dx + 1, dy + 1)], "F")
+        c.set(dx + 2, dy + 1, "G")
+    c.diag(-3, -2, 9, 20, lambda d, t: "m" if t <= 12 else ("M" if t <= 16 else "n"))
+    c.pts([(2, 6), (2, 7), (3, 7)], "f")              # icicles hanging off the guard ends
+    c.pts([(8, 12), (9, 12)], "F")
+    c.set(8, 13, "G")
+    grip(c, -9, -4)
+    c.paint([".f.",
+             "fFG",
+             ".G."], 0, 12)
+    return c
+
+
+def ic_bellsplitter():
+    """Bellsplitter icon: a cleaver of bell bronze widening to a broken top, rolled gold lip on the
+    lower edge, a white-gold crack leaking light, blackened iron guard, gold clapper pommel."""
+    c = Canvas(dict(a="bronze.3", b="bronze.2", c="bronze.1", d="bronze.0", i="gold.4", j="gold.2",
+                    l="holy.2", q="holy.0", m="steel.2", M="steel.1", N="steel.0", g="gold.5", h="gold.4",
+                    w="ink.4", W="ink.3"))
+
+    def sh(d, t):
+        hi = 16 + (1 if d >= 5 else 0)
+        lo = 13 - (1 if d >= 6 else 0)
+        if not lo <= t <= hi:
+            return None
+        if d >= 12 and t not in (13, 15):            # broken, jagged top
+            return None
+        if t == hi:
+            return "j"
+        if t == hi - 1:
+            return "i"                                # rolled lip
+        if t == lo:
+            return "a"
+        return "b" if t <= 14 else "c"
+    c.diag(-1, 13, 11, 17, sh)
+    for x, y in ((6, 8), (7, 6), (8, 6), (9, 4), (10, 4), (11, 2)):   # the crack
+        c.set(x, y, "l")
+    c.pts([(7, 7), (9, 5), (11, 3)], "q")
+    c.diag(-3, -2, 10, 19, lambda d, t: "m" if t <= 12 else ("M" if t <= 17 else "N"))
+    c.pts([(4, 7), (8, 10)], "h")                     # gold rivets
+    grip(c, -9, -4)
+    c.paint(["gh",
+             "hj"], 1, 12)                            # clapper pommel
+    return c
+
+
+def stave16(c, hw, key, cc=14, R=12.0):
+    """2-px stave on the arc of the 3D bows (weapons_legendary.limb_frame), scaled to 16 px."""
+    import weapons_legendary as L
+    for y in range(c.h):
+        for x in range(c.w):
+            f = L.limb_frame(x, y, c=cc, R=R)
+            if f and f[0] <= 1.0 and abs(f[1]) <= hw(f[0]):
+                k = key(*f)
+                if k:
+                    c.set(x, y, k)
+
+
+def ic_bow(c, string="q"):
+    o = c.outlined()
+    o.line(13, 3, 3, 13, string)
+    return o
+
+
+def ic_whisper_of_wind():
+    """Whisper of the Wind icon: ivory stave, gold grip and gust curls at the tips, white feathers,
+    green ribbon at the grip."""
+    c = Canvas(dict(k="parch.5", s="parch.4", S="parch.2", g="gold.4", G="gold.2", H="parch.1",
+                    f="physical.2", F="physical.0", r="uncommon.2", R="uncommon.1", q="parch.3"))
+    stave16(c, lambda u: 1.3 if u < 0.15 else 1.0,
+            lambda u, s, side: ("g" if s > 0 else "G") if u < 0.15 else
+            ("H" if abs(u - 0.55) < 0.05 and s <= 0 else ("k" if s > 0.1 else ("s" if s > -0.6 else "S"))))
+    transpose_paint(c, ["gg",
+                        ".G"], 14, 0)                  # gust curls
+    transpose_paint(c, ["f",
+                        "F"], 14, 3)                   # feathers under the tips
+    c.paint(["r.",
+             "Rr",
+             ".R"], 7, 7)                              # ribbon
+    return ic_bow(c)
+
+
+def ic_glass_tear():
+    """Glass Tear icon: sea-glass limbs veined with lightning, forked tips, teardrop crystal under the
+    sand-cloth grip."""
+    c = Canvas(dict(k="frost.2", s="cyan.4", S="cyan.2", L="lightning.1", w="parch.3", W="parch.2",
+                    t="mp.3", T="mp.2", U="mp.1", q="lightning.0"))
+    stave16(c, lambda u: 1.3 if u < 0.15 else 1.0,
+            lambda u, s, side: ("w" if s > 0 else "W") if u < 0.15 else
+            ("L" if (abs(u - 0.45) < 0.05 or abs(u - 0.75) < 0.05) and s > 0 else ("k" if s > 0.4 else ("s" if s > -0.4 else "S"))))
+    transpose_paint(c, ["k.k",
+                        ".k."], 13, 0)                 # forked crystal tips
+    c.paint([".t",
+             "tT",
+             "TU"], 7, 8)                              # the tear
+    return ic_bow(c)
+
+
+def ic_silent_volley():
+    """Silent Volley icon: black lacquer stave with a violet inlay, steel blade tips, gold closed eye
+    at the grip."""
+    c = Canvas(dict(k="ash.3", s="ash.2", S="ash.1", v="vio.3", m="steel.3", M="steel.2",
+                    g="gold.4", w="vio.1", W="vio.0", q="vio.2"))
+    stave16(c, lambda u: 1.3 if u < 0.15 else 1.0,
+            lambda u, s, side: ("w" if s > 0 else "W") if u < 0.15 else
+            (("m" if s > 0 else "M") if u > 0.82 else ("v" if s > 0.3 and 0.3 < u < 0.75 else ("s" if s > -0.4 else "S"))))
+    transpose_paint(c, ["mM"], 14, 1)                  # blades drawn out past the tips
+    c.pts([(4, 4)], "g")                               # the closed eye on the grip
+    c.pts([(3, 5), (5, 3)], "g")
+    return ic_bow(c)
+
+
+ICONS = {
+    "first_toll": (ic_first_toll, "First Toll inventory icon (legendary greatsword; 3D model weapon/first_toll)."),
+    "frozen_vow": (ic_frozen_vow, "Frozen Vow inventory icon (legendary greatsword; 3D model weapon/frozen_vow)."),
+    "bellsplitter": (ic_bellsplitter, "Bellsplitter inventory icon (legendary greatsword; 3D model weapon/bellsplitter)."),
+    "whisper_of_wind": (ic_whisper_of_wind, "Whisper of the Wind inventory icon (legendary bow; 3D model)."),
+    "glass_tear": (ic_glass_tear, "Glass Tear inventory icon (legendary bow; 3D model)."),
+    "silent_volley": (ic_silent_volley, "Silent Volley inventory icon (legendary bow; 3D model)."),
+}
+
+
+# ================================================================================ set weapons
+def set_bellwarden_oath():
+    """Bellwarden's oath greatsword (set bellwarden_oath): broad steel blade with a teal enamel oath
+    line down the fuller, bronze guard whose quillons droop like a bell's shoulders, a small cracked
+    bell hung at the cross, teal-wrapped grip, gold pommel ring around a teal set stone."""
+    c = Canvas(dict(A="physical.2", B="steel.3", C="steel.2", D="steel.1", e="set.3", E="set.2",
+                    g="bronze.3", h="bronze.2", j="bronze.1", k="bronze.0", w="set.1", W="set.0",
+                    y="gold.4", Y="gold.2", n="set.2"))
+
+    def sh(d, t):
+        if t <= 13:
+            return "A"
+        if t == 14:
+            return "B"
+        if t == 15:
+            return ("e" if d in (1, 8) else "E") if 1 <= d <= 8 else "C"
+        return "D"
+    c.diag(-1, 13, 13, 16, tipcut(13, sh))
+    c.diag(-3, -2, 9, 20, lambda d, t: "g" if t <= 12 else ("h" if t <= 16 else "j"))
+    c.pts([(2, 7), (9, 12)], "j")                     # drooping quillon ends
+    c.paint(["gh",
+             "hk"], 7, 9)                             # little bell at the cross
+    grip(c, -9, -4)
+    c.paint([".y.",
+             "ynY",
+             ".Y."], 0, 12)
+    return c
+
+
+def bw_windrunner():
+    """Windrunner longbow (set windrunner): long recurved stave of dark yew in teal-dyed leather, teal
+    wind-streamers knotted under both tips, a feather charm at the grip."""
+    def make():
+        c = Canvas(dict(ARROW_KEYS, A="steel.3", D="steel.1", s="wood.2", S="wood.1", k="wood.0",
+                        w="set.2", W="set.1", e="set.3", E="set.1", f="physical.2", F="physical.0", q="parch.3"))
+        stave(c, lambda i, n: "w" if i < 2 else ("w" if i == 6 else ("s" if i < n - 1 else "k")),
+              r=13.5, thick=5, inner="S")
+        transpose_paint(c, ["eE"], 14, 2)             # streamers under the tips
+        transpose_paint(c, ["s"], 14, 1)              # recurve flick
+        c.pts([(4, 5), (5, 4)], "W")
+        c.paint(["f.",
+                 "fF"], 6, 6)                         # feather charm hanging from the grip
+        return c, ((14, 2), (2, 14))
+    return bow_states(make)
+
+
 def write(name, c: Canvas, comment):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{name}.yml").write_text(c.outlined().sprite_yaml(comment), encoding="utf-8")
@@ -886,6 +1095,17 @@ def main():
         write(f"daggers_{band}", fn(), comment)
     for band, (fn, comment) in SWORD_SHIELDS.items():
         write(f"sword_shield_{band}", fn(), comment)
+    for name, (fn, comment) in ICONS.items():
+        c = fn()
+        (write_raw if c.get(0, 0) is not None or name in ("whisper_of_wind", "glass_tear", "silent_volley")
+         else write)(name, c, comment)
+    write("bellwarden_oath_weapon", set_bellwarden_oath(),
+          "Bellwarden's oath greatsword (set bellwarden_oath): teal enamel oath fuller, bronze bell-shoulder guard.")
+    states = bw_windrunner()
+    comment = "Windrunner longbow (set windrunner): dark yew in teal leather, teal wind-streamers under the tips."
+    write_raw("windrunner_weapon", states[0], comment)
+    for n in range(3):
+        write_raw(f"windrunner_weapon_pulling_{n}", states[n + 1], comment + f" Draw state {n}.")
     for band, (fn, comment) in BOWS.items():
         states = fn()
         write_raw(f"bow_{band}", states[0], comment)

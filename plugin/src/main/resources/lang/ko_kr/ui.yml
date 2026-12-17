@@ -1,0 +1,17 @@
+# RESONA - ui module strings (screen framework, gg.resona.ui.screen). Colors only via <c:palette>.
+# Screen text is drawn in the Galmuri pixel font on dark ink panels: use <c:text>/<c:muted> for body text,
+# <c:dim> only for minor hints. UI tone (명사형/평서형).
+ui:
+  screen:
+    confirm: "<c:success>확인</c:success>"
+    cancel: "<c:text>취소</c:text>"
+    back: "<c:muted>뒤로</c:muted>"
+    prev: "<c:muted>이전 쪽</c:muted>"
+    next: "<c:muted>다음 쪽</c:muted>"
+    page: "<c:muted><page></c:muted><c:dim> / <pages></c:dim>"
+    separator: "<c:dim>  ·  </c:dim>"
+    dialogue:
+      continue: "<c:text>계속</c:text> <c:muted>▸</c:muted>"
+      close: "<c:muted>대화 종료</c:muted>"
+    input:
+      invalid: "<c:warning>입력 확인 필요</c:warning>"

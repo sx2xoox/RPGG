@@ -1,0 +1,236 @@
+package gg.resona.ui.screen;
+
+import gg.resona.core.text.Messages;
+import gg.resona.core.text.Text;
+import gg.resona.ui.menu.Button;
+import gg.resona.ui.screen.text.TextLayout;
+import net.kyori.adventure.text.Component;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+
+/**
+ * NPC conversation: speaker name in the header, portrait in the left wing, the line of dialogue paged
+ * over as many pages as needed ("계속" bar), then 1-4 responses as bars at the bottom. Without
+ * responses the last page shows a close bar. Escape calls {@code onClose} (default: the screen ends).
+ *
+ * <p>Default frame is {@link Frame#INVENTORY} (the player's inventory stays visible below). Text capacity
+ * per page: 7 lines of ~22 Hangul syllables; the last page holds 7/7/5/4/2 lines with 0/1/2/3/4
+ * responses. Response labels are one line (~13 syllables, longer ones end with "…" and show in full in
+ * the tooltip).
+ */
+public final class DialogueScreen extends Screen {
+
+    /** A player response. {@code icon} null = option bullet. */
+    public record Response(Component label, List<Component> tooltip, ItemStack icon, Consumer<Player> onPick) {
+        public Response {
+            Objects.requireNonNull(label, "label");
+            Objects.requireNonNull(onPick, "onPick");
+            tooltip = tooltip == null ? List.of() : List.copyOf(tooltip);
+        }
+
+        public static Response of(Component label, Consumer<Player> onPick) {
+            return new Response(label, List.of(), null, onPick);
+        }
+    }
+
+    public static final int MAX_RESPONSES = 4;
+    /** Body text left edge (right of the portrait) and width. */
+    public static final int BODY_X = 2;
+    public static final int BODY_WIDTH = Grid.TEXT_RIGHT - BODY_X;
+    private static final int FULL_PAGE = 7;
+    private static final int LABEL_X = Grid.slotX(1) + 3;
+    private static final int LABEL_RIGHT = Grid.slotX(9) - 4;
+
+    private final Component speaker;
+    private final Component role;
+    private final String portrait;
+    private final List<Response> responses;
+    private final Consumer<Player> onClose;
+    private final List<List<TextLayout.Line>> pages;
+    private int page;
+
+    private DialogueScreen(Builder b) {
+        super(b.viewer, b.frame);
+        this.speaker = b.speaker;
+        this.role = b.role;
+        this.portrait = b.portrait;
+        this.responses = List.copyOf(b.responses);
+        this.onClose = b.onClose;
+        this.pages = paginate(wrap(b.text == null ? Component.empty() : b.text, BODY_WIDTH), responses.size());
+    }
+
+    public static Builder builder(Player viewer) {
+        return new Builder(viewer);
+    }
+
+    public static final class Builder {
+        private final Player viewer;
+        private Frame frame = Frame.INVENTORY;
+        private Component speaker;
+        private Component role;
+        private String portrait;
+        private Component text;
+        private final List<Response> responses = new ArrayList<>();
+        private Consumer<Player> onClose;
+
+        Builder(Player viewer) {
+            this.viewer = viewer;
+        }
+
+        public Builder frame(Frame f) {
+            this.frame = f;
+            return this;
+        }
+
+        /** Speaker name (header, heading face). */
+        public Builder speaker(Component name) {
+            this.speaker = name;
+            return this;
+        }
+
+        /** Small text at the right of the header (title, place). */
+        public Builder role(Component r) {
+            this.role = r;
+            return this;
+        }
+
+        /** Portrait id: glyph {@code screen.portrait.<id>} (48x48). Missing glyph = silhouette. */
+        public Builder portrait(String id) {
+            this.portrait = id;
+            return this;
+        }
+
+        /** The spoken text; {@code <newline>} starts a new paragraph. */
+        public Builder text(Component t) {
+            this.text = t;
+            return this;
+        }
+
+        public Builder response(Response r) {
+            if (responses.size() >= MAX_RESPONSES) throw new IllegalStateException("at most " + MAX_RESPONSES + " responses");
+            responses.add(r);
+            return this;
+        }
+
+        /** Escape and the close bar. */
+        public Builder onClose(Consumer<Player> c) {
+            this.onClose = c;
+            return this;
+        }
+
+        public DialogueScreen build() {
+            return new DialogueScreen(this);
+        }
+    }
+
+    /** Body lines the last page can hold with n responses. */
+    static int finalCapacity(int responses) {
+        int firstRow = 6 - Math.max(1, responses);
+        int lastTop = Grid.BODY_FIRST + Grid.BODY_PITCH * ((18 * firstRow - 15) / Grid.BODY_PITCH);
+        return Grid.linesBetween(Grid.BODY_FIRST, lastTop);
+    }
+
+    /** Splits lines into pages: full pages first, the last page leaves room for the responses. */
+    static List<List<TextLayout.Line>> paginate(List<TextLayout.Line> lines, int responses) {
+        int cap = finalCapacity(responses);
+        List<List<TextLayout.Line>> out = new ArrayList<>();
+        int i = 0;
+        while (lines.size() - i > cap) {
+            int rem = lines.size() - i;
+            int take = Math.min(FULL_PAGE, rem - 1);
+            out.add(List.copyOf(lines.subList(i, i + take)));
+            i += take;
+        }
+        out.add(List.copyOf(lines.subList(i, lines.size())));
+        return out;
+    }
+
+    public int pages() {
+        return pages.size();
+    }
+
+    private boolean lastPage() {
+        return page >= pages.size() - 1;
+    }
+
+    @Override
+    protected void compose(Canvas c) {
+        if (speaker != null) {
+            c.text(fonts.heading(), Grid.HEAD_TOP, Grid.TEXT_LEFT, TextLayout.fit(spans(speaker), fonts.heading(), 150), Canvas.Align.LEFT);
+        }
+        Component right = role;
+        if (pages.size() > 1) {
+            Component pg = Messages.get("ui.screen.page", Text.ph("page", page + 1), Text.ph("pages", pages.size()));
+            right = right == null ? pg : right.append(Messages.get("ui.screen.separator")).append(pg);
+        }
+        if (right != null) c.text(fonts.body(), Grid.HEAD_SMALL_TOP, Grid.TEXT_RIGHT, fit(right, 120), Canvas.Align.RIGHT);
+
+        c.glyph(Art.PORTRAIT_FRAME, Art.PORTRAIT_X);
+        String pg = portrait != null && gg.resona.core.text.Glyphs.has(Art.portrait(portrait)) ? Art.portrait(portrait) : Art.PORTRAIT_UNKNOWN;
+        c.glyph(pg, Art.PORTRAIT_INNER_X);
+
+        c.lines(fonts.body(), Grid.BODY_FIRST, Grid.BODY_PITCH, BODY_X, pages.get(page), Canvas.Align.LEFT);
+
+        if (!lastPage()) {
+            bar(c, 5, Messages.get("ui.screen.dialogue.continue"));
+        } else if (responses.isEmpty()) {
+            bar(c, 5, Messages.get("ui.screen.dialogue.close"));
+        } else {
+            int r0 = 6 - responses.size();
+            for (int k = 0; k < responses.size(); k++) bar(c, r0 + k, responses.get(k).label());
+        }
+    }
+
+    private void bar(Canvas c, int row, Component label) {
+        c.glyph(Art.option(row), Art.OPTION_X);
+        c.text(fonts.body(), Grid.rowTop(row), LABEL_X, fit(label, LABEL_RIGHT - LABEL_X), Canvas.Align.LEFT);
+    }
+
+    @Override
+    protected void render() {
+        if (!lastPage()) {
+            Component label = Messages.get("ui.screen.dialogue.continue");
+            set(Grid.slot(5, 0), toggle(Art.icon("gui/arrow_next", label, List.of()), ctx -> next()));
+            spanRow(toggle(Art.blank(label, List.of()), ctx -> next()), 5, 1, 8);
+            return;
+        }
+        if (responses.isEmpty()) {
+            Component label = Messages.get("ui.screen.dialogue.close");
+            set(Grid.slot(5, 0), action(Art.icon("gui/close", label, List.of()), ctx -> close()));
+            spanRow(action(Art.blank(label, List.of()), ctx -> close()), 5, 1, 8);
+            return;
+        }
+        int r0 = 6 - responses.size();
+        for (int k = 0; k < responses.size(); k++) {
+            Response resp = responses.get(k);
+            List<Component> tip = resp.tooltip();   // the item name is the full label
+            ItemStack icon = resp.icon() != null ? Art.display(resp.icon()) : Art.icon(Art.OPTION_MODEL, resp.label(), tip);
+            Button main = action(icon, ctx -> resp.onPick().accept(viewer));
+            set(Grid.slot(r0 + k, 0), main);
+            spanRow(action(Art.blank(resp.label(), tip), ctx -> resp.onPick().accept(viewer)), r0 + k, 1, 8);
+        }
+    }
+
+    private void next() {
+        if (page + 1 < pages.size()) {
+            page++;
+            sound(org.bukkit.Sound.UI_BUTTON_CLICK, 1.5f);
+            reopen();
+        }
+    }
+
+    private void close() {
+        closeQuietly();
+        if (onClose != null) onClose.accept(viewer);
+    }
+
+    @Override
+    protected void onEscape() {
+        if (onClose != null) onClose.accept(viewer);
+    }
+}

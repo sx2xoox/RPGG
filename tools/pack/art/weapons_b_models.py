@@ -68,21 +68,25 @@ def sides(fn, up=None, down=None):
 
 # ---------------------------------------------------------------------------- displays
 # Staffs: held like a long staff (upright, tip forward a little), first person diagonal across the view.
+# Display transforms calibrated in the 26.4 client (tools/client/scripts/weapons_b_legend.yml): the staffs
+# are ~46 texels tall, so they need much smaller hand scales than a 16 px item. First person leans the staff
+# 20 degrees toward the screen centre so the head sits in the lower-right third; third person holds it
+# upright like a walking staff. GUI / item frame / shelf use the 16x16 icon (icon_contexts in weapons_b.yml).
 STAFF_DISPLAY = {
     "thirdperson_righthand": {"rotation": [0, 90, 10], "translation": [0, 4, 1.5], "scale": [0.85, 0.85, 0.85]},
     "thirdperson_lefthand": {"rotation": [0, -90, -10], "translation": [0, 4, 1.5], "scale": [0.85, 0.85, 0.85]},
-    "firstperson_righthand": {"rotation": [0, 90, 25], "translation": [1.5, 3, 0.8], "scale": [0.6, 0.6, 0.6]},
-    "firstperson_lefthand": {"rotation": [0, -90, -25], "translation": [1.5, 3, 0.8], "scale": [0.6, 0.6, 0.6]},
+    "firstperson_righthand": {"rotation": [0, 90, -20], "translation": [0, 1, 0], "scale": [0.42, 0.42, 0.42]},
+    "firstperson_lefthand": {"rotation": [0, -90, 20], "translation": [0, 1, 0], "scale": [0.42, 0.42, 0.42]},
     "ground": {"rotation": [0, 0, 90], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]},
     "gui": {"rotation": [0, 90, -45], "translation": [0, 0, 0], "scale": [0.42, 0.42, 0.42]},
     "fixed": {"rotation": [0, 90, -45], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]},
     "head": {"rotation": [0, 90, 0], "translation": [0, 4, 0], "scale": [0.8, 0.8, 0.8]},
 }
 HAMMER_DISPLAY = {
-    "thirdperson_righthand": {"rotation": [0, 90, 20], "translation": [0, 5, 1], "scale": [0.85, 0.85, 0.85]},
-    "thirdperson_lefthand": {"rotation": [0, -90, -20], "translation": [0, 5, 1], "scale": [0.85, 0.85, 0.85]},
-    "firstperson_righthand": {"rotation": [0, 90, 25], "translation": [1.5, 3.5, 0.8], "scale": [0.68, 0.68, 0.68]},
-    "firstperson_lefthand": {"rotation": [0, -90, -25], "translation": [1.5, 3.5, 0.8], "scale": [0.68, 0.68, 0.68]},
+    "thirdperson_righthand": {"rotation": [0, 90, 10], "translation": [0, 3, 1], "scale": [0.7, 0.7, 0.7]},
+    "thirdperson_lefthand": {"rotation": [0, -90, -10], "translation": [0, 3, 1], "scale": [0.7, 0.7, 0.7]},
+    "firstperson_righthand": {"rotation": [0, 90, -20], "translation": [0, 0.5, 0], "scale": [0.45, 0.45, 0.45]},
+    "firstperson_lefthand": {"rotation": [0, -90, 20], "translation": [0, 0.5, 0], "scale": [0.45, 0.45, 0.45]},
     "ground": {"rotation": [0, 0, 90], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
     "gui": {"rotation": [0, 90, -45], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
     "fixed": {"rotation": [0, 90, -45], "translation": [0, 0, 0], "scale": [0.7, 0.7, 0.7]},
@@ -322,6 +326,7 @@ def prism_sage_weapon():
     for i, (x, col) in enumerate(((6, "hp.2"), (8, "lightning.1"), (10, "mp.2"))):
         m.add((x - 0.5, cy - 4, 7.5), (x + 0.5, cy - 3, 8.5), None, emission=10, faces=all_faces(solid(col)), name=f"bead_{i}")
     m.add((7.5, cy + 5, 7.5), (8.5, cy + 6, 8.5), gold, name="finial")
+    swap_xz(m)   # ring faces the viewer in the held poses (see swap_xz)
     m.display = STAFF_DISPLAY
     return m, "Prism Sage staff (set) - white-gold staff with set cloth, gold astrolabe ring holding a floating spectral prism."
 

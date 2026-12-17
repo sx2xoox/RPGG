@@ -16,6 +16,7 @@ import gg.resona.item.forge.Selection;
 import gg.resona.ui.menu.Button;
 import gg.resona.ui.menu.ClickContext;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -203,11 +204,14 @@ final class EnhanceMenu extends ForgeMenu implements ForgeService.EnhanceWatcher
         boolean glyphs = Glyphs.has("icon.ui.tier_dot") && Glyphs.has("icon.ui.tier_dot_empty");
         Component out = Component.empty();
         for (int i = 1; i <= EnhanceRules.MAX; i++) {
-            TextColor tint = i <= from ? Palette.PRIMARY : i <= to ? Palette.ACCENT : Palette.DIM;
             Component dot;
             if (glyphs) {
-                dot = Glyphs.get(i <= to ? "icon.ui.tier_dot" : "icon.ui.tier_dot_empty").component(tint);
+                // Empty dots keep the glyph's own outline colour: a tint multiplies the texture and would sink it into the tooltip.
+                dot = i <= to
+                        ? Glyphs.get("icon.ui.tier_dot").component(i <= from ? Palette.PRIMARY : Palette.ACCENT)
+                        : Glyphs.get("icon.ui.tier_dot_empty").component(NamedTextColor.WHITE);
             } else {
+                TextColor tint = i <= from ? Palette.PRIMARY : i <= to ? Palette.ACCENT : Palette.MUTED;
                 dot = Messages.item(i <= to ? "item.forge.enhance.dot_on" : "item.forge.enhance.dot_off").color(tint);
             }
             out = out.append(dot);

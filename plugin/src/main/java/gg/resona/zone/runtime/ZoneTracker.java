@@ -352,7 +352,7 @@ public final class ZoneTracker implements Listener {
         SoundCue a = t.ambient;
         if (a == null || now < t.ambientNext) return;
         p.playSound(Sound.sound(Key.key(a.key()), source(a), a.volume(), a.pitch()));
-        t.ambientNext = a.interval() > 0 ? now + a.interval() * 50L : Long.MAX_VALUE;
+        t.ambientNext = a.interval() > 0 ? now + a.interval() * 1000L : Long.MAX_VALUE;
     }
 
     private static Sound.Source source(SoundCue c) {

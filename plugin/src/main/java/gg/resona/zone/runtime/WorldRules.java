@@ -76,7 +76,7 @@ public final class WorldRules implements Listener {
 
     /** Spawn reasons that count as "natural": blocked in zones with {@code mob_spawning: false}. */
     private static final Set<CreatureSpawnEvent.SpawnReason> NATURAL = EnumSet.of(
-            CreatureSpawnEvent.SpawnReason.NATURAL, CreatureSpawnEvent.SpawnReason.CHUNK_GEN,
+            CreatureSpawnEvent.SpawnReason.NATURAL,
             CreatureSpawnEvent.SpawnReason.PATROL, CreatureSpawnEvent.SpawnReason.RAID,
             CreatureSpawnEvent.SpawnReason.REINFORCEMENTS, CreatureSpawnEvent.SpawnReason.TRAP,
             CreatureSpawnEvent.SpawnReason.VILLAGE_DEFENSE, CreatureSpawnEvent.SpawnReason.VILLAGE_INVASION,

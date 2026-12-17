@@ -221,6 +221,14 @@ public final class TextLayout {
         return r.line(0, r.n);
     }
 
+    /** {@code line} marked as cut: an ellipsis (in the last span's style) appended, shortened to fit. */
+    public static Line ellipsize(Line line, FontMetrics.Face face, int maxWidth) {
+        List<Span> spans = new ArrayList<>(line.spans());
+        Span last = spans.isEmpty() ? Span.of("", null) : spans.getLast();
+        spans.add(last.with(new String(Character.toChars(face.supports(ELLIPSIS) ? ELLIPSIS : '.'))));
+        return fit(spans, face, maxWidth);
+    }
+
     /** Splits lines into pages of at most {@code perPage} lines (at least one page). */
     public static List<List<Line>> paginate(List<Line> lines, int perPage) {
         List<List<Line>> pages = new ArrayList<>();

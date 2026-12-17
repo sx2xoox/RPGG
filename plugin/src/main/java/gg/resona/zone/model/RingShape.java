@@ -62,6 +62,7 @@ public record RingShape(double cx, double cz, double inner, double outer, double
     }
 
     static String fmt(double v) {
+        if (Double.isInfinite(v)) return v > 0 ? "∞" : "-∞";
         return v == Math.rint(v) ? Long.toString((long) v) : Double.toString(v);
     }
 }

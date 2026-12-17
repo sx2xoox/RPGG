@@ -32,8 +32,19 @@ public final class MenuService implements Listener {
     private final ResonaPlugin plugin;
     private final Map<UUID, Long> lastClick = new WeakHashMap<>();
 
+    private final gg.resona.ui.screen.ScreenService screens;
+
     public MenuService(ResonaPlugin plugin) {
         this.plugin = plugin;
+        // self-made screens (multi-line text, dialogue, text input) live on top of menus
+        this.screens = new gg.resona.ui.screen.ScreenService(plugin);
+        plugin.getServer().getPluginManager().registerEvents(screens, plugin);
+        plugin.services().register(gg.resona.ui.screen.ScreenService.class, screens);
+    }
+
+    /** The screen framework ({@code gg.resona.ui.screen}). */
+    public gg.resona.ui.screen.ScreenService screens() {
+        return screens;
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -75,7 +86,7 @@ public final class MenuService implements Listener {
     public void onClose(InventoryCloseEvent e) {
         if (e.getInventory().getHolder(false) instanceof Menu menu) {
             try {
-                menu.handleClose();
+                menu.handleClose(e.getReason());
             } catch (Exception ex) {
                 plugin.getLogger().log(Level.SEVERE, "Menu close failed", ex);
             }

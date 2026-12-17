@@ -1,0 +1,163 @@
+# RESONA 명소(Point of Interest). 형식: docs/modules/zone.md §3.3
+# radius 안으로 들어오면 발견. 발견 시 REACH "poi:<id>" 와 경험치. codex 는 도감 전승 항목 id.
+
+first_toll_shard:
+  name: 시원의 종 파편
+  zone: lumen_harbor
+  location: [0, 0]
+  radius: 7
+  codex: lore_first_toll
+  discovery_xp: 40
+  description:
+    - 침묵의 날에 떨어진 조각 중 제일 큰 것. 항구 사람들은 그 아래에서 약속을 한다.
+
+lumen_lighthouse:
+  name: 루멘 등대
+  zone: lumen_harbor
+  location: [0, 45]
+  radius: 9
+  codex: lore_lumen_lighthouse
+  discovery_xp: 30
+  description:
+    - 등대지기 미라가 이백 년 동안 한 번도 불을 끄지 않았다고 우긴다. 미라는 쉰 살이다.
+
+rift_veil:
+  name: 보랏빛 장막
+  zone: lumen_rift_court
+  location: [30, -34]
+  radius: 6
+  discovery_xp: 30
+  description:
+    - 관문 안쪽의 빛은 손을 넣어도 따뜻하지도 차갑지도 않다.
+
+singing_stones:
+  name: 노래하는 선돌
+  zone: whispering_fields
+  location: [-120, -210]
+  radius: 12
+  codex: lore_singing_stones
+  discovery_xp: 25
+  description:
+    - 바람이 북쪽에서 불 때만 운다. 남풍엔 입을 다문다.
+
+scarecrow_hill:
+  name: 허수아비 언덕
+  zone: whispering_fields
+  location: [180, -90]
+  radius: 12
+  discovery_xp: 25
+  description:
+    - 허수아비 열세 개가 전부 바다 쪽을 보고 서 있다. 누가 돌려놓는지는 아무도 모른다.
+
+old_mill_race:
+  name: 물레방아 터
+  zone: whispering_fields
+  location: [-245, 175]
+  radius: 10
+  discovery_xp: 25
+
+iron_oak:
+  name: 쇠참나무 고목
+  zone: rustwood
+  location: [610, 40]
+  radius: 14
+  codex: lore_iron_oak
+  discovery_xp: 900
+  description:
+    - 숲에서 제일 먼저 녹이 슨 나무. 나이테 대신 톱니 자국이 있다.
+
+stopped_clockwork:
+  name: 멈춘 태엽 숲터
+  zone: rustwood
+  location: [450, 560]
+  radius: 14
+  discovery_xp: 900
+
+consortium_well:
+  name: 상회의 마른 우물
+  zone: glass_dunes
+  location: [-1150, 180]
+  radius: 10
+  codex: lore_consortium_well
+  discovery_xp: 3200
+  description:
+    - 유리 상회가 처음 천막을 친 자리. 우물 바닥에 아직 장부가 묻혀 있다는 말이 돈다.
+
+glass_lake:
+  name: 굳은 유리 호수
+  zone: glass_dunes
+  location: [-880, -420]
+  radius: 16
+  discovery_xp: 3200
+
+frozen_bell_post:
+  name: 얼어붙은 종루
+  zone: hushed_tundra
+  location: [-120, 1250]
+  radius: 12
+  codex: lore_frozen_bell_post
+  discovery_xp: 7500
+  description:
+    - 종 치는 줄이 얼음 기둥이 됐다. 마지막으로 당긴 손자국이 그대로 남았다.
+
+wolf_pass:
+  name: 늑대 고개
+  zone: hushed_tundra
+  location: [420, 1480]
+  radius: 14
+  discovery_xp: 7500
+
+drowned_chapel:
+  name: 가라앉은 예배당
+  zone: ashen_mire
+  location: [1450, -950]
+  radius: 14
+  codex: lore_drowned_chapel
+  discovery_xp: 13000
+  description:
+    - 지붕만 물 위에 나와 있다. 안에서 누가 의자를 끄는 소리가 난다.
+
+ash_heap:
+  name: 재의 언덕
+  zone: ashen_mire
+  location: [1850, -200]
+  radius: 14
+  discovery_xp: 13000
+
+edge_of_quiet:
+  name: 고요의 가장자리
+  zone: hollow_deep
+  location: [-1700, -1200]
+  radius: 16
+  codex: lore_edge_of_quiet
+  discovery_xp: 21000
+  description:
+    - 여기서부터는 자기 발소리도 늦게 들린다.
+
+priests_stair:
+  name: 사제의 계단
+  zone: hollow_deep
+  location: [-2250, -300]
+  radius: 12
+  discovery_xp: 21000
+
+crown_debris:
+  name: 종관 파편
+  zone: fallen_belfry
+  location: [2650, -300]
+  radius: 16
+  codex: lore_crown_debris
+  discovery_xp: 30000
+  description:
+    - 종을 매달던 고리의 일부. 사람 키 세 배는 된다.
+
+last_bellwarden_grave:
+  name: 마지막 종지기의 무덤
+  zone: fallen_belfry
+  location: [2100, 1500]
+  radius: 8
+  codex: lore_last_bellwarden
+  discovery_xp: 30000
+  hidden: true
+  description:
+    - 비석에 이름 대신 종 치는 횟수가 새겨져 있다. 마흔한 번.

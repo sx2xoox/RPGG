@@ -1,0 +1,276 @@
+# 지역 모듈 (`zone`)
+
+패키지 `gg.resona.zone`. 지역 정의와 판정, 진입·발견 연출, 월드 규칙(어드벤처 모드·보호), 공명 신전(웨이스톤),
+허브 루멘 항구 자동 생성, 명소(POI), 관리자 명령을 맡는다. 의존: `combat`(PvP·레벨·부활 훅), `mob`(지역 조회 훅).
+콘텐츠 디렉터리: `content/zones`, `content/waystones`, `content/points_of_interest`. 설정: `modules/zone.yml`.
+
+```java
+ZoneService zones = plugin.services().require(ZoneService.class);
+WaystoneService waystones = plugin.services().require(WaystoneService.class);
+```
+
+## 1. 핵심 개념
+
+- **지역(zone)**: 모양(`ring`·`cuboid`·`cylinder`·`polygon`) + 종류 + 레벨 범위 + 규칙. 겹치는 곳은 `priority` 가 높은 지역,
+  같으면 면적이 작은 지역, 그다음 id 순으로 이긴다. 예: 허브 고리(10) 안의 훈련장 직육면체(20).
+- **기본 배치**: `(0, 0)` 중심 동심원. 루멘 항구 0–80, 속삭이는 들판 80–400(Lv.1–12), 녹슨 숲 400–800(12–25),
+  유리 사구 800–1200(25–40), 침묵의 설원 1200–1600(40–55), 잿빛 늪 1600–2000(55–70), 텅 빈 심연 2000–2400(70–85),
+  무너진 종루 2400–2800(85–100), 그 밖은 미지(uncharted, 진입 불가 — 부드러운 경계).
+- **종류(type)와 기본 규칙**
+
+  | type | pvp | 몹 자연 생성 | 건축 | 낙하 피해 | 진입 | 진입 연출 |
+  |---|---|---|---|---|---|---|
+  | `safe_town` | ✗ | ✗ | ✗ | 0 | ✓ | 제목 |
+  | `field` | ✗ | ✓ | ✗ | 1 | ✓ | 제목 |
+  | `dungeon_entry` | ✗ | ✗ | ✗ | 0 | ✓ | 액션 바 |
+  | `pvp` | ✓ | ✓ | ✗ | 1 | ✓ | 제목 |
+  | `uncharted` | ✗ | ✗ | ✗ | 1 | ✗ | — |
+
+- **판정**: 월드별 청크 캐시(`ZoneIndex`) — 청크와 겹치는 후보만 순서대로 저장해 조회는 해시 1회 + 도형 검사 몇 번.
+  링의 빈 구멍 안 청크는 후보에서 빠진다. 스레드 안전.
+- **추적**: 캐릭터별 현재 지역. 블록이 바뀐 이동만, 플레이어당 `move-throttle-ms` 간격으로 판정(진입 불가 지역과 맞닿은 청크는 매번).
+  텔레포트·부활·월드 이동은 다음 틱에 재판정, 1초 주기 스윕이 탈것·활강·누락을 보정한다.
+- **발견**: 처음 들어간 지역은 `새 지역 발견` 제목 + 경험치(`discovery_xp`, 지역 최소 레벨 기준 값). 레벨이 낮은 캐릭터는
+  `xpToNext(플레이어) / xpToNext(지역 최소)` 비율로 줄여 지급(최대 100%). 기록은 캐릭터 데이터 `zone.progress`.
+
+### 캐릭터 데이터 `zone.progress`
+`zones`(발견 지역), `pois`(발견 명소), `waystones`(공명한 신전), `respawn`(부활 신전 id), `lastTravel`(마지막 공명 이동 시각 ms).
+
+## 2. 공개 API
+
+### `ZoneService`
+| 메서드 | 설명 |
+|---|---|
+| `zones()`, `zone(idOrAlias)`, `canonical(idOrAlias)` | 지역 조회. 별칭(aliases)도 받는다. |
+| `zoneAt(loc)`, `zoneAt(world, x, y, z)`, `stack(loc)` | 위치의 지역(없으면 null) / 겹친 지역 전부(우선순위 순). |
+| `currentZone(player)` | 추적 중인 현재 지역(캐릭터 없으면 null). |
+| `rules(loc)`, `levelAt(loc)`, `isSafe(loc)` | 위치의 규칙 / 권장 레벨(링은 안쪽 → 바깥쪽 보간) / PvP 없는 안전 지대 여부. |
+| `danger(playerLevel, zone)`, `displayName(zone)` | 위험도 `DangerLevel`(NONE·TRIVIAL·EASY·FAIR·HARD·DEADLY, 팔레트 색) / 색 입힌 이름. |
+| `isRpgWorld(world)` | 월드 규칙 적용 대상(메인 월드, 설정 `world-rules.worlds`, 인스턴스 월드). |
+| `canEnter(loc)`, `canBuild(player, loc)`, `nearBorder(world, cx, cz)` | 진입 가능 / 건축 가능(우회 권한·창작 포함) / 경계 청크. |
+| `allowInteraction(Predicate<Block>)`, `removeInteraction`, `whitelisted(block)` | 보호 구역에서도 쓸 수 있는 블록(제작대 NPC, 퀘스트 오브젝트 등)을 다른 모듈이 등록. |
+| `discoveredZones(session)`, `hasDiscovered(session, id)`, `discoveredPois(session)` | 탐험 진행도. |
+| `pois()`, `poi(id)`, `poisNear(loc)`, `world(poi)` | 명소 조회(청크 버킷 인덱스). |
+| `anchor(name)`, `anchors(prefix)`, `anchors()` | 허브 앵커(§5) — NPC 모듈이 상인·훈련 허수아비 위치로 사용. |
+| `bearing(player, target)` | 나침반 판독 `Compass.Reading(bearing, relative, distance, dy)`, `wind()` → `zone.compass.<n…nw>`. |
+| `DATA` | 캐릭터 데이터 키 `zone.progress`. |
+
+### `WaystoneService`
+| 메서드 | 설명 |
+|---|---|
+| `waystones()`, `waystone(id)`, `site(id)`, `palette(def)` | 정의 / 해석된 위치(바닥 높이) / 적용 팔레트. |
+| `arrival(id)`, `core(id)`, `at(block)` | 도착 지점(코어에서 `facing` 쪽 2칸, 신전을 바라봄) / 코어 블록 위치 / 블록 → 신전 id. |
+| `isActivated(session, id)`, `activated(session)`, `activate(player, id)` | 공명(활성화). `starter: true` 신전은 모든 캐릭터에 자동 공명. |
+| `respawnWaystone(session)`, `setRespawn(session, id)` | 부활 신전(없으면 첫 시작 신전). combat 의 `RespawnPointProvider` 로 등록됨. |
+| `travelCost(fromId, fromPos, toId)`, `cooldownLeft(session)`, `gold(session)` | 비용(골드) / 남은 대기(초) / 보유 골드. |
+| `canTravel(session, fromId, toId)` → `Refusal` | `NONE·UNKNOWN·SAME·LOCKED·COMBAT·COOLDOWN·GOLD·BUSY·UNRESOLVED`. |
+| `travel(player, fromId, toId)`, `cancelTravel(player)`, `isTraveling(player)` | 3초 공명(시전) → 골드 차감(`WalletService`, 사유 `waystone:<도착 id>`) → 이동. |
+| `use(player, id)` | 신전 우클릭과 같은 동작(공명 + 부활 지정 + 이동 메뉴). |
+| `openTravelMenu(player, back)` | 원격 메뉴. `waystones.remote-travel: true` 일 때만(비용 × `remote-multiplier`). |
+
+### 이벤트·활동
+- `ZoneEnterEvent(player, zone, from, firstVisit)`, `ZoneLeaveEvent(player, zone, to)` — 지역이 바뀔 때(취소 불가).
+- `RpgActivityEvent` — `REACH` `zone:<id>`(context `first`, `type`), `REACH` `poi:<id>`(context `first`, `zone`, `codex`),
+  `INTERACT` `waystone:<id>`(context `first`). 퀘스트·업적·도감 모듈이 구독한다. id 는 항상 정식 지역 id.
+
+### 다른 모듈에 등록하는 훅
+| 대상 | 내용 |
+|---|---|
+| combat `PvpRule` | 공격자·대상 위치가 **둘 다** `pvp: true` 인 지역이어야 PvP 허용. |
+| combat `ZoneLevelHook` | `levelAt(loc)` — 레벨 차 보정용 지역 레벨. |
+| combat `RespawnPointProvider` | 부활 신전의 도착 지점. |
+| mob `ZoneLookup` | `zoneAt` 은 사냥터만(safe_town·uncharted 는 null) **mob 지역 id**(별칭 첫 항목, 없으면 정식 id)로 반환, `area(id)` 는 별칭도 받는다. |
+| 낙하 피해 | 바닐라 `FALL` 과 `RpgDamageEvent`(environment `fall`)에 `fall_damage` 배율 적용(0 이면 취소). |
+
+## 3. 콘텐츠 YAML
+
+### 3.1 지역 (`content/zones/*.yml`)
+```yaml
+rustwood:
+  name: 녹슨 숲                # 필수. MiniMessage(<c:…>) 가능
+  subtitle: 멈춘 톱니가 숨 쉬는 숲
+  type: field                  # safe_town | field | dungeon_entry | pvp | uncharted (기본 field)
+  level: [12, 25]              # 선택. 없으면 레벨 없음(마을)
+  world: ""                    # 비우면 메인 월드
+  priority: 0
+  shape: {type: ring, center: [0, 0], inner: 400, outer: 800}
+  # {type: cuboid, min: [x, y, z], max: [x, y, z]}              양 끝 블록 포함
+  # {type: cylinder, center: [x, z], radius: 12, min_y: 60, max_y: 90}
+  # {type: polygon, points: [[x, z], [x, z], [x, z]], min_y: 0, max_y: 255}
+  # outer: infinite 가능. min_y/max_y 는 블록 높이(포함), 생략 시 무제한(cuboid 는 필수)
+  color: primary               # 이름 팔레트 색(기본: 종류별)
+  aliases: [rustwood_old]      # 다른 모듈이 쓰는 id. 첫 항목은 mob 지역 id
+  discovery_xp: 3200           # 지역 최소 레벨 캐릭터 기준 발견 경험치
+  rules:                       # 종류 기본값 덮어쓰기
+    pvp: false
+    mob_spawning: true         # false 면 자연 생성(NATURAL·패트롤 등) 차단. 플러그인 생성은 허용
+    build: false               # true 면 서바이벌 모드 + 블록 변경 허용
+    fall_damage: 1.0           # 배율, 0 = 없음
+    flight: false
+    enterable: true            # false = 부드러운 경계(밀려남)
+    weather: none              # none | clear | rain (플레이어별 날씨)
+    time: none                 # 0..23999 이면 플레이어별 시간 고정
+    ambient: {sound: minecraft:block.copper_bulb.turn_on, category: ambient, volume: 0.3, pitch: 0.8, interval: 45}
+  title:
+    style: full                # full(제목) | subtle(액션 바) | none
+    fade_in: 0.5               # 초
+    stay: 2.5
+    fade_out: 1.0
+    sound: minecraft:block.bell.use
+  shrine:                      # 이 지역 신전의 블록 팔레트(역할별, 생략 역할은 기본값)
+    floor: OXIDIZED_CUT_COPPER
+    light: COPPER_LANTERN
+  description: [한 줄 설명]
+```
+팔레트 역할: `foundation apron floor edge corner pillar light pedestal core crown beam cap lantern`.
+`minecraft:` 사운드는 서버 레지스트리로 검증하고, 다른 네임스페이스(리소스 팩)는 형식만 검사한다.
+
+### 3.2 공명 신전 (`content/waystones/*.yml`)
+```yaml
+rustwood_gate:
+  name: 녹슨 문 신전
+  zone: rustwood               # 필수. 정식 지역 id(별칭 불가 — 검증기가 알려 줌)
+  location: [470, 120]         # [x, z] = 지면 자동 배치(처음 높이를 재고 월드에 기록) / [x, y, z] = 바닥 블록 높이 고정
+  world: ""
+  facing: west                 # 코어 → 도착 지점 방향
+  map_slot: 19                 # menu.bg.waystones 소켓 번호(2,3,7,16,13,22,19,28,24,33,30,31,36,37,40,41) 또는 -1
+  starter: false               # true = 모든 캐릭터 자동 공명(부활 기본값)
+  palette: ""                  # 다른 지역 팔레트 사용 시 지역 id
+  build: true                  # false = 직접 지은 신전(블록 생성 안 함, 코어 위치만 사용)
+  description: [한 줄 설명]
+```
+신전 구조(7×7): 바닥 slab 테두리, 5×5 정자(기둥 4개 + 빛 + 들보), 중앙 받침(y+1)·코어(y+2)·결정(y+3)이 상호작용 블록.
+지형은 바닥 아래를 메우고 위 6칸을 비운다. 상태(바닥 높이·팔레트 서명)는 월드 PDC `resona:zone_state` 에 저장되어
+`--fresh` 로 플러그인 데이터를 지워도 다시 짓지 않는다. 팔레트가 바뀌면 다음 시작 때 다시 짓는다.
+
+### 3.3 명소 (`content/points_of_interest/*.yml`)
+```yaml
+iron_oak:
+  name: 쇠참나무 고목
+  zone: rustwood
+  location: [610, 40]        # [x, z] 또는 [x, y, z](y 기준 ±height 안에서만)
+  radius: 14                   # 2..128
+  height: 24
+  codex: lore_iron_oak         # 발견 시 도감 항목(progression 모듈 소유), REACH context 로 전달
+  discovery_xp: 0
+  hidden: false                # true = 발견 전 지도·나침반 표시 안 함
+  description: [한 줄 설명]
+```
+
+### 3.4 검증 (`ZoneValidator`)
+별칭 중복, 신전·명소의 지역 참조(별칭이면 정식 id 안내), 지도 소켓 범위·중복, 좌표가 실제로 해당 지역 안인지(경고),
+진입 불가 지역의 신전(오류), 시작 신전 없음(경고), 마을에 레벨 범위(경고).
+
+### 3.5 실제 맵으로 교체
+1. 지역 `shape` 를 `polygon`/`cuboid` 로 바꾸고 `priority` 로 겹침을 정리한다. 링 대신 다각형이면 `levelAt` 은 범위 중간값.
+2. 직접 지은 신전은 `build: false` + `location: [x, y, z]`(바닥 블록 높이). 코어는 `(x, y+2, z)`.
+3. `modules/zone.yml` `hub.generate: false`, `plugins/Resona/zone/hub_anchors.yml` 좌표를 직접 수정(이후 이 파일이 기준).
+4. mob 모듈의 `zones.rings` 는 링 배치 전용 — 실제 맵에서는 `ZoneLookup.area` 가 지역 모양에서 생성 위치를 뽑는다.
+
+## 4. 월드 규칙 (`runtime/WorldRules`)
+RPG 월드(`isRpgWorld`)에서, `resona.zone.bypass` 권한·창작 모드는 예외.
+- `build: false` 지역: 어드벤처 모드, 블록 파괴·설치·양동이 차단, 농지·거북알 밟기 차단, 블록 사용은 문·다락문·울타리 문·버튼·종과
+  `allowInteraction` 등록 블록만. 컨테이너·간판·독서대·뼛가루 차단.
+- 엔더 상자 사용 차단(은행 안내), 침대·리스폰 정박기 차단(신전 부활 안내), 겉날개 활공 차단, 차원문 생성·이동 차단, 습격 차단.
+- 폭발은 블록을 부수지 않음, 불 번짐·연소 차단, 비플레이어 블록 변경(엔더맨·파괴수) 차단, 액자·그림·갑옷 거치대·탈것 보호.
+- `mob_spawning: false` 지역은 자연 생성 차단, 팬텀은 어디서나 차단.
+- 게임 규칙(`world-rules.gamerules`): `mob_griefing false`, `raids false`, `spawn_phantoms false`, `spawn_patrols false`,
+  `spawn_wandering_traders false`, `fire_spread_radius_around_player 0`, `tnt_explodes false`,
+  `allow_entering_nether_using_portals false`, `projectiles_can_break_blocks false`. 월드 로드 때마다 다시 적용.
+
+## 5. 허브 — 루멘 항구
+`hub.generate: true` 이고 월드 PDC 에 허브 기록이 없으면 `hub.center` 에 자동 생성(한 번만, 중단되면 다음 시작에 이어서).
+틱당 `build-millis-per-tick` 만큼 비동기 청크 로드 + 메인 스레드 배치. 지름 125 원형 부지(잔디·흙), 위 32칸 정리.
+
+구성: 동심 문양 광장과 분수, 공중에 뜬 금 간 구리 종(빛나는 추·파편), 이중 가로등, 북·동·서 대로(경계석·마모 변주·끝은 흙길)와
+아치 문, 시장 노점 6곳(줄무늬 2단 차양, 품목별 장식), 은행(석영 기둥 현관·금고), 대장간(개방형·화덕·굴뚝), 길드 회관(목조 박공),
+의뢰 게시판, 훈련장(울타리·허수아비 자리 4·과녁), 균열 광장(흑암석, 영혼 화로, 우는 흑요석 첨두 아치와 보라 장막),
+항구(부두·방파제·모래 바닥과 해초, 섬과 등대 — 방해석/짙은 프리즈머린 띠, 회랑, 바다 랜턴 등실, 구리 지붕), 낚시 부두,
+꽃 정원 고리와 진달래 울타리, 나무, 광장 신전 자리. 하늘 위(`limboY`, 기본 바닥+280 이내)에 캐릭터 선택 대기실(17×17, 장미창·천창).
+
+앵커(`plugins/Resona/zone/hub_anchors.yml`, `/rpgzone anchors`):
+`spawn`(config `world.spawn`), `limbo`(config `world.limbo`), `plaza`, `tutorial_start`, `guide`, `harbor`, `fishing`, `lighthouse`,
+`market`, `vendor_weapons`, `vendor_armor`, `vendor_potions`, `vendor_general`, `vendor_market`, `vendor_provisions`, `bank`,
+`blacksmith`, `guild_hall`, `guild_hall_door`, `quest_board`, `trainer`, `training_dummy_1..4`, `rift_gate`,
+`gate_north`, `gate_east`, `gate_west`. `hub.manage-spawn: true` 면 config.yml 의 `world.spawn`·`world.limbo` 를 앵커로 기록하고
+월드 스폰도 맞춘다(값이 같으면 저장하지 않음).
+
+허브 하위 지역(`lumen_training_yard`, `lumen_rift_court`)은 허브 중심 `(0, 0)` 기준 좌표다 — `hub.center` 를 바꾸면 함께 옮긴다.
+
+## 6. 공명 신전 사용 흐름
+1. 신전 블록 우클릭(400ms 디바운스) → 처음이면 공명(메시지·소리·입자, `INTERACT waystone:<id>`), 부활 지점 지정, 이동 메뉴.
+2. 메뉴 지도 보기(`menu.bg.waystones`): 신전은 `map_slot` 소켓에. 45 닫기/뒤로, 49 요약(공명 수·부활 신전·골드·대기), 53 지역별 목록.
+   목록 보기(`menu.bg.generic_6`): 0열 지역 머리(레벨 위험도 색·발견 여부), 1–8열 신전, 쪽당 5지역, 45 지도, 48/50 쪽 넘김.
+   툴팁: 지역·레벨, 설명, 부활 표시, 비용(골드 아이콘), 거리·방위, 거절 사유.
+3. 클릭 → 3초 공명(액션 바 진행 막대, 입자). 0.6블록 이상 이동·전투 진입·피해 시 취소. 완료 시 골드 차감, 30초 대기 시작.
+4. 비용: `base + per-block × 수평 거리`, `[min, max]` 로 제한, 다른 월드는 `cross-world`, 원격은 × `remote-multiplier`.
+   기본값으로 허브 → 가장 먼 신전 약 222 골드.
+5. 신전 이름표: 플레이어가 `label-range` 안에 있을 때만 비영속 TextDisplay.
+
+## 7. 명령어 · 권한
+| 명령 | 설명 |
+|---|---|
+| `/rpgzone info` | 현재 위치의 지역 스택·규칙·근처 명소·가까운 신전·건설 대기열. |
+| `/rpgzone list` | 모든 지역(종류·레벨·모양). |
+| `/rpgzone anchors` | 허브 앵커 좌표. |
+| `/rpgzone tp <zone>` | 지역 중심 지면으로 이동(별칭 가능). |
+| `/rpgzone rebuild hub\|waystones` | 강제 재건설(허브는 기록된 높이 사용, 앵커 파일 다시 씀). |
+| `/rpgzone setwaystone <id> <name>` | 현재 위치에 신전 등록(바라보는 방향 = facing) → `plugins/Resona/zone/waystones_runtime.yml`, 즉시 반영·건설. 같은 id 의 콘텐츠 정의를 덮어쓴다. |
+| `/rpgzone unlock <players> [waystone\|all]` | 신전 공명 지급. |
+
+별칭 `/rzone`. 권한: `resona.admin`(명령), `resona.zone.bypass`(월드 규칙·어드벤처 모드·경계 예외, 등록되지 않은 권한이라 OP 기본).
+
+## 8. 설정 (`modules/zone.yml`)
+`world-rules`(enabled·worlds·adventure-mode·gamerules), `tracking`(move-throttle-ms 200·cache-chunks),
+`presentation.repeat-cooldown-seconds`(60, 같은 지역 재진입 제목 생략), `border.message-cooldown-seconds`(3),
+`hub`(generate·world·center·manage-spawn·build-millis-per-tick 12),
+`waystones`(build·channel-seconds 3·cooldown-seconds 30·move-tolerance 0.6·remote-travel false·label-range 40·
+cost{base 20·per-block 0.08·min 10·max 2000·cross-world 500·remote-multiplier 2}). 플러그인 전체 다시 읽기(`ResonaPlugin.reloadAll`) 때 함께 반영된다.
+
+## 9. 성능
+- 이동 판정: 블록 변경 + 200ms 스로틀, 청크 캐시 1회 조회. 경계 청크만 매 이동.
+- 건설: 단일 대기열, 틱당 12ms 예산, 같은 블록이면 건너뜀(재건설이 싸다), 청크는 플러그인 티켓으로 비동기 로드 후 해제.
+  허브 약 1.9만 칸 + 지형 열 연산(서버 기준 약 3초), 신전 133칸.
+- 명소·신전 근접 판정: 청크 버킷 인덱스.
+
+## 10. Art requirements (아트 요구 사항)
+
+### 10.1 글리프 (기존, 사용만 함)
+| 글리프 | 크기 | 용도 |
+|---|---|---|
+| `menu.bg.waystones` | 177×221 (6줄) | 이동 메뉴 지도 보기. 소켓 2,3,7,16,13,22,19,28,24,33,30,31,36,37,40,41 은 `tools/pack/gen/menus.py` `WAYSTONES` 와 일치. |
+| `menu.bg.generic_6` | 177×221 (6줄) | 지역별 목록 보기. |
+| `icon.currency.gold` | 9×8 | 비용·보유 골드 줄. 없으면 `zone.menu.gold_fallback`. |
+
+### 10.2 아이템 모델 (신규 필요, 16×16, `resona:gui/...`)
+| 모델 | 용도 | 없을 때 |
+|---|---|---|
+| `gui/waystone` | 공명한 신전 아이콘(보라 결정이 박힌 작은 석조 탑) | `AMETHYST_SHARD` |
+| `gui/waystone_current` | 지금 서 있는 신전(같은 탑 + 금빛 테두리 고리) | `RECOVERY_COMPASS` |
+| `gui/waystone_locked` | 미공명 신전(빛 꺼진 회색 탑) | `GRAY_DYE` |
+| `gui/zone/<zone_id>` | 목록 보기 지역 머리 아이콘: `lumen_harbor`(등대), `whispering_fields`(밀 이삭), `rustwood`(녹슨 톱니 잎), `glass_dunes`(유리 사구), `hushed_tundra`(얼어붙은 종), `ashen_mire`(재 덮인 갈대), `hollow_deep`(심연 눈), `fallen_belfry`(부서진 종탑), 그 외 지역은 선택 | `FILLED_MAP` |
+
+기존 모델 사용: `gui/back`, `gui/close`, `gui/info`, `gui/arrow_prev`, `gui/arrow_next`, `gui/feature/waystones`(요약 칸).
+모델 존재 여부는 시작 시 리소스 팩 zip 에서 읽는다(`PackModels`) — 모델이 추가되면 코드 변경 없이 바뀐다.
+
+### 10.3 3D 월드 구조물
+허브·신전은 바닐라 블록으로 절차 생성하므로 리소스 팩 에셋이 필요 없다. 사운드는 바닐라 키(종·구리·자수정).
+
+## 11. 번들 콘텐츠
+- 지역 11: 허브 3(루멘 항구·훈련장·균열 광장), 사냥터 링 7, 미지 1.
+- 신전 15: 허브 1(시작) + 지역별 2.
+- 명소 18(숨김 1), 모두 도감 id `lore_*`.
+- 메시지 `lang/ko_kr/zone.yml`.
+
+## 12. 테스트
+`src/test/java/gg/resona/zone/`: 도형(경계 포함/제외, 표본·중심), `ZoneIndex`(우선순위, 면적, 높이 띠, 음수 좌표, 캐시 한도,
+경계 청크), `PointIndex`, 이동 비용, 나침반, 위험도, 발견 경험치, 번들 콘텐츠(오류·경고 0, 링 연속성, 모든 좌표의 소유 지역,
+mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회전, 울타리·벽·판유리 연결, 축 상태, 신전·허브 계획의 블록 이름과
+상태·앵커), 언어 키(사용된 모든 `zone.*` 키 존재, 팔레트 색만, 어투).
+
+## 13. 한계
+- mob 모듈은 짧은 지역 id(`fields`, `dunes`…)를 쓴다 — 별칭으로 연결했고 `ZoneLookup` 은 mob id 를 돌려준다. 퀘스트·활동은 정식 id.
+  장기적으로 mob 콘텐츠를 정식 id 로 옮기면 별칭을 지울 수 있다.
+- 허브 하위 지역 좌표는 허브 중심 `(0, 0)` 가정(§5).
+- 신전 아이콘·지역 아이콘 모델(§10.2)이 아직 없어 바닐라 아이템으로 표시된다.
+- 블록 상태는 서버 없이 이름 규칙으로만 테스트한다 — 실제 상태 검증은 건설 시(잘못된 상태는 블록당 1회 경고 후 기본 상태).

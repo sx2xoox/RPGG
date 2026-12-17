@@ -64,7 +64,7 @@ public final class HubManager {
         BuiltState state = BuiltState.load(world);
         Map<String, Location> fileAnchors = readAnchors();
         boolean built = state.hub != null;
-        boolean needsBuild = cfg.hubGenerate() && (force || !built || state.hub.version < VERSION);
+        boolean needsBuild = cfg.hubGenerate() && (force || !built || state.hub.version < VERSION || state.hub.builtAt == 0);
         if (!needsBuild) {
             Map<String, Location> anchors = fileAnchors;
             if (anchors.isEmpty() && built) {

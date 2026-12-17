@@ -59,7 +59,43 @@ items:
     type: bow
     texture: {sprite: item/weapon/bow_resonant}
     pulling: [{sprite: item/weapon/bow_resonant_pulling_0}, {sprite: item/weapon/bow_resonant_pulling_1}, {sprite: item/weapon/bow_resonant_pulling_2}]
+  # set weapons (flat)
+  weapon/bellwarden_oath_weapon: {texture: {sprite: item/weapon/bellwarden_oath_weapon}}
+  weapon/windrunner_weapon:
+    type: bow
+    texture: {sprite: item/weapon/windrunner_weapon}
+    pulling: [{sprite: item/weapon/windrunner_weapon_pulling_0}, {sprite: item/weapon/windrunner_weapon_pulling_1}, {sprite: item/weapon/windrunner_weapon_pulling_2}]
+  # legendaries: 3D voxel models (tools/pack/art/weapons_a_3d.py) + flat 16x16 icons in GUIs
   weapon/first_toll:
     type: model
     model: weapon/first_toll
-    textures: {"0": {sprite: item/weapon/first_toll_3d}}
+    textures: {"0": {sprite: item/weapon/first_toll_3d}, particle: {sprite: item/weapon/first_toll}}
+    icon: {sprite: item/weapon/first_toll}
+  weapon/frozen_vow:
+    type: model
+    model: weapon/frozen_vow
+    textures: {"0": {sprite: item/weapon/frozen_vow_3d}, particle: {sprite: item/weapon/frozen_vow}}
+    icon: {sprite: item/weapon/frozen_vow}
+  weapon/bellsplitter:
+    type: model
+    model: weapon/bellsplitter
+    textures: {"0": {sprite: item/weapon/bellsplitter_3d}, particle: {sprite: item/weapon/bellsplitter}}
+    icon: {sprite: item/weapon/bellsplitter}
+  weapon/whisper_of_wind:
+    type: model
+    model: weapon/whisper_of_wind
+    textures: {"0": {sprite: item/weapon/whisper_of_wind_3d}, particle: {sprite: item/weapon/whisper_of_wind}}
+    pulling: [weapon/whisper_of_wind_pulling_0, weapon/whisper_of_wind_pulling_1, weapon/whisper_of_wind_pulling_2]
+    icon: {sprite: item/weapon/whisper_of_wind}
+  weapon/glass_tear:
+    type: model
+    model: weapon/glass_tear
+    textures: {"0": {sprite: item/weapon/glass_tear_3d}, particle: {sprite: item/weapon/glass_tear}}
+    pulling: [weapon/glass_tear_pulling_0, weapon/glass_tear_pulling_1, weapon/glass_tear_pulling_2]
+    icon: {sprite: item/weapon/glass_tear}
+  weapon/silent_volley:
+    type: model
+    model: weapon/silent_volley
+    textures: {"0": {sprite: item/weapon/silent_volley_3d}, particle: {sprite: item/weapon/silent_volley}}
+    pulling: [weapon/silent_volley_pulling_0, weapon/silent_volley_pulling_1, weapon/silent_volley_pulling_2]
+    icon: {sprite: item/weapon/silent_volley}

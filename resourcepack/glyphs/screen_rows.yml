@@ -1,0 +1,20 @@
+# Screen pieces that sit on a container slot row (font resona:screen). Base = row 0, @rN = row N
+# (18 px lower per row). Drawn by tools/pack/gen/screens.py; names in docs/modules/screen.md.
+font: screen
+variants: {r1: {shift: 18}, r2: {shift: 36}, r3: {shift: 54}, r4: {shift: 72}, r5: {shift: 90}}
+glyphs:
+  screen.well: {gen: screen/well, ascent: -4}                 # 18x18 at slotX
+  screen.seat: {gen: screen/seat, ascent: -4}
+  screen.seat.active: {gen: screen/seat_active, ascent: -4}
+  screen.ornate: {gen: screen/ornate, ascent: 1}              # 28x28 at slotX - 5
+  screen.button.3: {gen: screen/button_3, ascent: -4}
+  screen.button.3.primary: {gen: screen/button_3_primary, ascent: -4}
+  screen.button.3.danger: {gen: screen/button_3_danger, ascent: -4}
+  screen.button.5: {gen: screen/button_5, ascent: -4}
+  screen.button.5.primary: {gen: screen/button_5_primary, ascent: -4}
+  screen.button.5.danger: {gen: screen/button_5_danger, ascent: -4}
+  screen.option: {gen: screen/option, ascent: -4}             # 164x18 at x 6
+  screen.option.selected: {gen: screen/option_selected, ascent: -4}
+  screen.card.l: {gen: screen/card_l, ascent: -4}             # 138x36 at x -58 (wells in column 3)
+  screen.card.r: {gen: screen/card_r, ascent: -4}             # 138x36 at x 97 (wells in column 5)
+  screen.card.accent: {gen: screen/card_accent, ascent: -10}  # 2x24 tinted bar, card top + 6

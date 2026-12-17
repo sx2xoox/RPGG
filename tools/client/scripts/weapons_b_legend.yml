@@ -5,7 +5,7 @@ name: weapons_b/legend
 client: {size: 1280x720, gui_scale: 2, install_pack: yes, render_distance: 4, username: ResonaWBQA}
 server:
   op: true
-  setup: ["gamemode spectator {player}", "spawnpoint {player} 0 -60 0", "clear {player}", "time set noon", "weather clear"]
+  setup: ["gamemode spectator {player}", "spawnpoint {player} 24 -60 24", "clear {player}", "time set noon", "weather clear"]
 steps:
   - wait_join: 300
   - wait: 8
@@ -17,15 +17,15 @@ steps:
   - wait: 3
   - click: {button: left, x: 481, y: 688}   # 생성 -> enters the world
   - wait: 1
-  - server: ["gamemode spectator {player}", "spreadplayers 0 0 0 1 false {player}"]   # start point may be over the void:
+  - server: ["gamemode spectator {player}", "spreadplayers 24 24 0 1 false {player}"]   # start point may be over the void:
   - wait: 1                                                                          # stay spectator until grounded
-  - server: ["spreadplayers 0 0 0 1 false {player}"]
+  - server: ["spreadplayers 24 24 0 1 false {player}"]
   - wait: 2
-  - server: ["spreadplayers 0 0 0 1 false {player}"]
+  - server: ["spreadplayers 24 24 0 1 false {player}"]
   - wait: 3
-  - server: ["spreadplayers 0 0 0 1 false {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
+  - server: ["spreadplayers 24 24 0 1 false {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
   - wait_world: 180
-  - server: ["spreadplayers 0 0 0 1 false {player}", "gamemode creative {player}"]
+  - server: ["spreadplayers 24 24 0 1 false {player}", "gamemode creative {player}"]
   - wait: 4
   - server: ["rpgitem give {player} prism_heart", "rpgitem give {player} ashen_hymn", "rpgitem give {player} eye_of_hollow", "rpgitem give {player} prism_sage_weapon", "rpgitem give {player} dawn_bell", "rpgitem give {player} mire_requiem", "rpgitem give {player} last_toll", "rpgitem give {player} ashen_choir_weapon"]
   - wait: 2
@@ -106,7 +106,7 @@ steps:
   - key: Escape
   - wait: 1
   - server: ["gamemode creative {player}"]
-  - server: ["tp {player} ~ ~ ~ 0 50"]
+  - server: ["execute as {player} at @s run tp @s ~ ~ ~ 0 50"]
   - server: ["execute at {player} run summon item ~-1.2 ~ ~1.6 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/prism_heart\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~0 ~ ~1.6 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/ashen_hymn\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~1.2 ~ ~1.6 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/eye_of_hollow\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~-0.6 ~ ~2.8 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/dawn_bell\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~0.6 ~ ~2.8 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/last_toll\"}},PickupDelay:32767,Age:-32768}"]
   - wait: 3
   - screenshot: ground

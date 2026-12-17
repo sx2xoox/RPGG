@@ -1,0 +1,185 @@
+# Screen framework QA (gg.resona.ui.screen): character creation/deletion in the real client.
+# Generated from the GUI geometry (chest 176x222, anvil 176x166); account ScreenQA (3 slots).
+name: screen/a_1280_g2
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 4
+  username: ScreenQA
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_list
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_list_escape_to_select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 533
+    y: 191
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_vanguard
+- click:
+    button: left
+    x: 749
+    y: 371
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_seeker
+- click:
+    button: left
+    x: 749
+    y: 371
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_arcanist
+- click:
+    button: left
+    x: 749
+    y: 371
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_cantor
+- click:
+    button: left
+    x: 677
+    y: 335
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_cantor_weapon_b
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_escape_to_list
+- click:
+    button: left
+    x: 497
+    y: 371
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_list_back_to_select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_list
+- move:
+  - 533
+  - 191
+- wait: 1
+- screenshot: a_list_tooltip
+- click:
+    button: left
+    x: 533
+    y: 191
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail
+- click:
+    button: left
+    x: 677
+    y: 335
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_detail_weapon_b
+- click:
+    button: left
+    x: 497
+    y: 335
+- wait: 2
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_confirm
+- click:
+    button: left
+    x: 713
+    y: 371
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: a_confirm_back
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 3
+- wait_log:
+    source: server
+    pattern: Character|캐릭터|loaded|selected
+    timeout: 20
+    required: false
+- wait: 10
+- screenshot: a_world

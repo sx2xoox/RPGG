@@ -1,0 +1,140 @@
+# RESONA - zone module strings (지역·공명 신전·허브). Colors only via <c:palette>. Game UI tone (명사형/평서형).
+zone:
+  # 권장 레벨 표기. 색은 코드에서 위험도(DangerLevel)로 덮어씀.
+  level: "Lv.<min>–<max>"
+
+  border:
+    blocked: "<c:warning>아직 발을 들일 수 없는 곳</c:warning> <c:dim>·</c:dim> <zone>"
+
+  rule:
+    build: "<c:muted>이곳의 지형은 바꿀 수 없습니다</c:muted>"
+    ender_chest: "<c:muted>엔더 상자는 봉인되어 있습니다 · 루멘 항구 은행 이용</c:muted>"
+    bed: "<c:muted>잠들 수 없는 곳 · 부활 지점은 공명 신전에서 지정</c:muted>"
+    elytra: "<c:muted>이 세계의 바람은 날개를 받쳐 주지 않습니다</c:muted>"
+
+  # ---------------------------------------------------------------- 지역 진입 연출
+  enter:
+    title: "<zone>"
+    subtitle: "<c:muted><subtitle></c:muted>"
+    subtitle_level: "<c:muted><subtitle></c:muted>  <level>"
+    discover: "<c:primary>새 지역 발견</c:primary>  <c:muted><subtitle></c:muted>"
+    discover_level: "<c:primary>새 지역 발견</c:primary>  <level>"
+    bar: "<zone>"
+    bar_level: "<zone>  <level>"
+
+  discover:
+    chat: "<prefix><c:text>새 지역 발견</c:text> <c:dim>·</c:dim> <zone>"
+    chat_xp: "<prefix><c:text>새 지역 발견</c:text> <c:dim>·</c:dim> <zone>  <c:xp>+<xp> XP</c:xp>"
+
+  poi:
+    bar: "<c:secondary>명소 발견</c:secondary> <c:dim>·</c:dim> <c:text><poi></c:text>"
+    chat: "<prefix><c:text>명소 발견</c:text> <c:dim>·</c:dim> <c:secondary><poi></c:secondary>"
+    chat_xp: "<prefix><c:text>명소 발견</c:text> <c:dim>·</c:dim> <c:secondary><poi></c:secondary>  <c:xp>+<xp> XP</c:xp>"
+
+  # ---------------------------------------------------------------- 공명 신전
+  waystone:
+    activated: "<prefix><c:text>공명 신전 활성화</c:text> <c:dim>·</c:dim> <c:secondary><waystone></c:secondary> <c:muted>· 부활 지점으로 지정됨</c:muted>"
+    respawn_set: "<c:secondary><waystone></c:secondary> <c:muted>· 부활 지점으로 지정됨</c:muted>"
+    label: "<c:secondary><waystone></c:secondary>\n<c:dim><zone></c:dim>"
+
+  travel:
+    remote_disabled: "<prefix><c:warning>공명 신전 앞에서만 이동할 수 있습니다</c:warning>"
+    same: "<c:muted>지금 서 있는 신전</c:muted>"
+    locked: "<c:warning>아직 공명하지 않은 신전 · 직접 방문 필요</c:warning>"
+    combat: "<c:error>전투 중에는 공명 이동 불가</c:error>"
+    cooldown: "<c:warning>공명 이동 대기 중 · <seconds>초</c:warning>"
+    gold: "<c:warning>골드가 부족합니다 · <c:gold><cost></c:gold> 필요</c:warning>"
+    busy: "<c:warning>이미 공명 이동 중</c:warning>"
+    unavailable: "<c:error>신전과 공명할 수 없습니다 · 잠시 후 다시 시도</c:error>"
+    unknown: "<c:error>알 수 없는 신전</c:error>"
+    cancelled: "<c:muted>공명 이동 취소</c:muted>"
+    interrupted: "<c:error>피해를 입어 공명이 끊어졌습니다</c:error>"
+    moved: "<c:warning>움직여서 공명이 끊어졌습니다</c:warning>"
+    channel: "<c:secondary>공명 중</c:secondary> <c:dim>→</c:dim> <c:text><waystone></c:text>  <bar>"
+    arrived: "<c:secondary><waystone></c:secondary> <c:muted>도착 ·</c:muted> <c:gold>-<cost> 골드</c:gold>"
+
+  # ---------------------------------------------------------------- 공명 신전 메뉴
+  menu:
+    title: "공명 신전"
+    title_list: "공명 신전 · 지역별"
+    back: "<c:text>뒤로</c:text>"
+    close: "<c:text>닫기</c:text>"
+    map: "<c:text>지도 보기</c:text>"
+    prev: "<c:text>이전 페이지</c:text>"
+    next: "<c:text>다음 페이지</c:text>"
+    gold_fallback: "<c:gold>⛁</c:gold> "
+    list:
+      name: "<c:text>지역별 목록</c:text>"
+      lore: "<c:muted>모든 신전을 지역 순으로 보기</c:muted>"
+    zone:
+      name: "<zone>"
+      level: "<c:muted>권장</c:muted> <level>"
+      subtitle: "<c:dim><subtitle></c:dim>"
+      discovered: "<c:success>발견한 지역</c:success>"
+      undiscovered: "<c:dim>미발견 지역</c:dim>"
+    waystone:
+      name: "<c:secondary><waystone></c:secondary>"
+      name_current: "<c:primary><waystone></c:primary>"
+      name_locked: "<c:dim><waystone></c:dim>"
+      zone: "<zone>"
+      zone_level: "<zone>  <level>"
+      respawn: "<c:info>부활 지점</c:info>"
+      here: "<c:primary>현재 위치</c:primary>"
+      locked: "<c:dim>미공명 · 직접 방문해 활성화</c:dim>"
+      cost: "<c:muted>이동 비용</c:muted> <icon><c:gold><cost></c:gold>"
+      distance: "<c:muted>거리</c:muted> <c:text><distance>m</c:text> <c:dim>·</c:dim> <c:text><direction></c:text>"
+      click: "<c:primary>클릭 · 공명 이동</c:primary>"
+      cooldown: "<c:warning>재사용 대기 · <seconds>초</c:warning>"
+      no_gold: "<c:error>골드 부족</c:error>"
+      combat: "<c:error>전투 중 이동 불가</c:error>"
+      unavailable: "<c:error>지금은 이동 불가</c:error>"
+    summary:
+      name: "<c:primary>공명 신전 네트워크</c:primary>"
+      count: "<c:muted>공명한 신전</c:muted> <c:text><open></c:text><c:dim>/<total></c:dim>"
+      respawn: "<c:muted>부활 지점</c:muted> <c:info><waystone></c:info>"
+      gold: "<c:muted>보유 골드</c:muted> <icon><c:gold><amount></c:gold>"
+      cooldown: "<c:muted>재사용 대기</c:muted> <c:warning><seconds>초</c:warning>"
+      remote: "<c:dim>원격 공명 · 비용 증가</c:dim>"
+      hint: "<c:dim>이동 중 움직이거나 피해를 입으면 취소</c:dim>"
+
+  compass:
+    "n": "북"
+    "ne": "북동"
+    "e": "동"
+    "se": "남동"
+    "s": "남"
+    "sw": "남서"
+    "w": "서"
+    "nw": "북서"
+
+  # ---------------------------------------------------------------- 관리 명령 (/rpgzone)
+  cmd:
+    players_only: "<c:error>플레이어만 사용할 수 있는 명령</c:error>"
+    info:
+      header: "<prefix><c:text>지역 정보</c:text> <c:dim><world> · <x>, <y>, <z></c:dim>"
+      none: "<c:muted>  지역 없음</c:muted>"
+      top: "<c:text>  ▸</c:text> <zone> <c:dim>(<id> · <type> · 우선순위 <priority> · Lv.<level>)</c:dim>"
+      under: "<c:dim>    └ <zone> (<id> · <type> · 우선순위 <priority>)</c:dim>"
+      rules: "<c:muted>  규칙</c:muted> <c:dim>pvp=<pvp> spawn=<spawning> build=<build> fall=<fall> flight=<flight> enter=<enterable></c:dim>"
+      poi: "<c:muted>  명소</c:muted> <c:secondary><poi></c:secondary> <c:dim>(<id> · <distance>m / 반경 <radius>)</c:dim>"
+      waystone: "<c:muted>  가까운 신전</c:muted> <c:secondary><waystone></c:secondary> <c:dim>(<id> · <distance>m)</c:dim>"
+      build: "<c:muted>  건설 대기열</c:muted> <c:text><queue></c:text> <c:dim>· 진행 중 <job></c:dim>"
+    list:
+      header: "<prefix><c:text>지역 <count>개</c:text> <c:dim>· 신전 <waystones> · 명소 <pois></c:dim>"
+      entry: "<c:dim>  ·</c:dim> <zone> <c:dim>(<id> · <type>) <shape></c:dim>"
+      entry_level: "<c:dim>  ·</c:dim> <zone> <c:muted>Lv.<min>–<max></c:muted> <c:dim>(<id> · <type>) <shape></c:dim>"
+    anchors:
+      header: "<prefix><c:text>허브 앵커 <count>개</c:text>"
+      entry: "<c:dim>  ·</c:dim> <c:text><name></c:text> <c:dim><x>, <y>, <z></c:dim>"
+    unknown_zone: "<c:error>알 수 없는 지역 · <id></c:error>"
+    world_missing: "<c:error>월드를 찾을 수 없음 · <world></c:error>"
+    tp: "<prefix><c:text>이동</c:text> <c:dim>·</c:dim> <zone>"
+    rebuild:
+      hub: "<prefix><c:text>허브 재건설 시작</c:text> <c:dim>· 진행은 /rpgzone info</c:dim>"
+      waystones: "<prefix><c:text>공명 신전 재건설 시작</c:text> <c:dim>· 진행은 /rpgzone info</c:dim>"
+    bad_id: "<c:error>잘못된 id · <id></c:error> <c:dim>(소문자·숫자·_ 만 허용)</c:dim>"
+    setwaystone:
+      no_zone: "<c:error>지역 밖에는 신전을 둘 수 없음</c:error>"
+      failed: "<c:error>저장 실패 · <error></c:error>"
+      done: "<prefix><c:text>공명 신전 등록</c:text> <c:dim>·</c:dim> <c:secondary><id></c:secondary> <c:dim>·</c:dim> <zone>"
+    unlock: "<prefix><c:text>신전 <count>개 공명</c:text> <c:dim>· 대상 <players>명</c:dim>"

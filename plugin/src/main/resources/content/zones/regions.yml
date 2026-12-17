@@ -1,0 +1,312 @@
+# RESONA 지역 정의. 형식: docs/modules/zone.md §3.1
+# 기본 배치는 (0, 0) 을 중심으로 한 동심원 고리다. 실제 맵을 쓰면 shape 를 cuboid / cylinder / polygon 으로 바꾼다.
+# 겹치는 곳은 priority 가 높은 지역, 같으면 면적이 작은 지역이 이긴다.
+# aliases 의 첫 항목은 mob 모듈이 쓰는 지역 id(스폰 그룹·전리품 테이블) 다.
+
+lumen_harbor:
+  name: 루멘 항구
+  subtitle: 등대 불이 꺼진 적 없는 항구
+  type: safe_town
+  priority: 10
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 0
+    outer: 80
+  rules:
+    weather: clear
+    ambient:
+      sound: minecraft:block.bell.resonate
+      volume: 0.12
+      pitch: 0.6
+      interval: 50
+  discovery_xp: 0
+  shrine:
+    apron: SMOOTH_STONE_SLAB
+    floor: POLISHED_ANDESITE
+    edge: STONE_BRICKS
+    corner: CHISELED_STONE_BRICKS
+    pillar: STONE_BRICK_WALL
+    light: SEA_LANTERN
+    cap: CHISELED_STONE_BRICKS
+    beam: SMOOTH_STONE_SLAB
+  description:
+    - 깨진 종이 광장 위에 떠 있다. 아무도 내리지 못했다.
+    - 공명자들이 처음 배를 내리는 곳.
+
+lumen_training_yard:
+  name: 훈련장
+  subtitle: 허수아비는 맞아도 불평하지 않는다
+  type: safe_town
+  priority: 20
+  shape:
+    type: cuboid
+    min: [-46, -64, 8]
+    max: [-24, 319, 24]
+  rules:
+    weather: clear
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 루멘 항구 서남쪽 울타리 안. 기본기를 익히는 곳.
+
+lumen_rift_court:
+  name: 균열 광장
+  subtitle: 보랏빛 장막 너머로 균열이 열린다
+  type: dungeon_entry
+  priority: 20
+  shape:
+    type: cylinder
+    center: [30, -27]
+    radius: 9
+  rules:
+    weather: clear
+  title:
+    style: subtle
+  discovery_xp: 0
+  color: accent
+  description:
+    - 균열 관문이 서 있는 검은 돌 광장.
+
+whispering_fields:
+  name: 속삭이는 들판
+  subtitle: 바람에 노래가 실린 초원
+  type: field
+  level: [1, 12]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 80
+    outer: 400
+  rules:
+    ambient:
+      sound: minecraft:block.amethyst_block.resonate
+      volume: 0.18
+      pitch: 1.7
+      interval: 28
+  discovery_xp: 70
+  aliases: [fields]
+  shrine:
+    foundation: MOSSY_STONE_BRICKS
+    apron: MOSSY_STONE_BRICK_SLAB
+    floor: MOSS_BLOCK
+    edge: MOSSY_STONE_BRICKS
+    corner: CHISELED_STONE_BRICKS
+    pillar: MOSSY_STONE_BRICK_WALL
+    light: OCHRE_FROGLIGHT
+    pedestal: CHISELED_STONE_BRICKS
+    beam: SPRUCE_SLAB
+    cap: STRIPPED_SPRUCE_WOOD
+  description:
+    - 풀잎이 서로 스칠 때 사람 목소리 같은 음이 난다.
+    - 들쥐와 들판 도적이 흔하다. 첫 사냥터.
+
+rustwood:
+  name: 녹슨 숲
+  subtitle: 나무가 쇠로 변해 삐걱이는 숲
+  type: field
+  level: [12, 25]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 400
+    outer: 800
+  rules:
+    ambient:
+      sound: minecraft:block.chain.step
+      volume: 0.35
+      pitch: 0.6
+      interval: 18
+  discovery_xp: 3200
+  shrine:
+    foundation: WAXED_WEATHERED_CUT_COPPER
+    apron: WAXED_WEATHERED_CUT_COPPER_SLAB
+    floor: WAXED_EXPOSED_CUT_COPPER
+    edge: WAXED_WEATHERED_CUT_COPPER
+    corner: WAXED_WEATHERED_CHISELED_COPPER
+    pillar: WAXED_WEATHERED_COPPER_GRATE
+    light: WAXED_COPPER_BULB
+    pedestal: WAXED_OXIDIZED_CHISELED_COPPER
+    beam: WAXED_OXIDIZED_CUT_COPPER_SLAB
+    cap: WAXED_OXIDIZED_CUT_COPPER
+    lantern: COPPER_LANTERN
+  description:
+    - 껍질을 두드리면 종처럼 운다. 톱니 거미가 그 소리를 따라온다.
+
+glass_dunes:
+  name: 유리 사구
+  subtitle: 모래가 녹아 유리로 굳은 사막
+  type: field
+  level: [25, 40]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 800
+    outer: 1200
+  rules:
+    weather: clear
+    ambient:
+      sound: minecraft:block.amethyst_cluster.hit
+      volume: 0.3
+      pitch: 1.4
+      interval: 22
+  discovery_xp: 12000
+  aliases: [dunes]
+  shrine:
+    foundation: CUT_SANDSTONE
+    apron: SMOOTH_SANDSTONE_SLAB
+    floor: SMOOTH_SANDSTONE
+    edge: CUT_SANDSTONE
+    corner: CHISELED_SANDSTONE
+    pillar: SANDSTONE_WALL
+    light: SEA_LANTERN
+    pedestal: CHISELED_SANDSTONE
+    beam: CUT_SANDSTONE_SLAB
+    cap: CHISELED_SANDSTONE
+  description:
+    - 한낮엔 땅이 거울처럼 하늘을 비춘다. 발밑을 오래 보면 길을 잃는다.
+
+hushed_tundra:
+  name: 침묵의 설원
+  subtitle: 소리마저 얼어붙은 설원
+  type: field
+  level: [40, 55]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 1200
+    outer: 1600
+  rules:
+    weather: clear
+    ambient:
+      sound: minecraft:ambient.soul_sand_valley.mood
+      volume: 0.35
+      pitch: 0.8
+      interval: 40
+  discovery_xp: 28000
+  aliases: [tundra]
+  shrine:
+    foundation: CALCITE
+    apron: QUARTZ_SLAB
+    floor: POLISHED_DIORITE
+    edge: CALCITE
+    corner: CHISELED_QUARTZ_BLOCK
+    pillar: DIORITE_WALL
+    light: SEA_LANTERN
+    pedestal: QUARTZ_PILLAR
+    beam: QUARTZ_SLAB
+    cap: CHISELED_QUARTZ_BLOCK
+  description:
+    - 외쳐도 메아리가 돌아오지 않는다. 무음 기사들은 그걸 좋아한다.
+
+ashen_mire:
+  name: 잿빛 늪
+  subtitle: 타버린 종소리가 가라앉은 늪
+  type: field
+  level: [55, 70]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 1600
+    outer: 2000
+  rules:
+    weather: rain
+    ambient:
+      sound: minecraft:ambient.basalt_deltas.mood
+      volume: 0.4
+      interval: 35
+  discovery_xp: 51000
+  aliases: [mire]
+  shrine:
+    foundation: MUD_BRICKS
+    apron: MUD_BRICK_SLAB
+    floor: PACKED_MUD
+    edge: MUD_BRICKS
+    corner: GILDED_BLACKSTONE
+    pillar: MUD_BRICK_WALL
+    light: OCHRE_FROGLIGHT
+    pedestal: POLISHED_BLACKSTONE_BRICKS
+    beam: POLISHED_BLACKSTONE_BRICK_SLAB
+    cap: POLISHED_BASALT
+  description:
+    - 물 위에 재가 뜬다. 밤이면 늪 바닥에서 종 치는 소리가 올라온다는 소문이 있다.
+
+hollow_deep:
+  name: 공허 심연
+  subtitle: 대지가 꺼져 내린 거대한 구멍
+  type: field
+  level: [70, 85]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 2000
+    outer: 2400
+  rules:
+    ambient:
+      sound: minecraft:ambient.cave
+      volume: 0.5
+      interval: 30
+  discovery_xp: 80000
+  aliases: [deep]
+  shrine:
+    foundation: DEEPSLATE_TILES
+    apron: DEEPSLATE_TILE_SLAB
+    floor: POLISHED_DEEPSLATE
+    edge: DEEPSLATE_TILES
+    corner: CHISELED_DEEPSLATE
+    pillar: DEEPSLATE_TILE_WALL
+    light: CRYING_OBSIDIAN
+    pedestal: CHISELED_DEEPSLATE
+    beam: DEEPSLATE_TILE_SLAB
+    cap: CHISELED_DEEPSLATE
+    lantern: SOUL_LANTERN
+  description:
+    - 돌을 던지면 떨어지는 소리가 들리지 않는다. 심연 사제들은 그걸 기도라 부른다.
+
+fallen_belfry:
+  name: 무너진 종탑
+  subtitle: 종의 잔해가 떠도는 하늘섬
+  type: field
+  level: [85, 100]
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 2400
+    outer: 2800
+  rules:
+    weather: clear
+    time: 12800
+    ambient:
+      sound: minecraft:block.bell.resonate
+      volume: 0.25
+      pitch: 0.55
+      interval: 30
+  discovery_xp: 115000
+  aliases: [belfry]
+  shrine:
+    foundation: TUFF_BRICKS
+    apron: TUFF_BRICK_SLAB
+    floor: POLISHED_TUFF
+    edge: TUFF_BRICKS
+    corner: CHISELED_TUFF_BRICKS
+    pillar: TUFF_BRICK_WALL
+    light: PEARLESCENT_FROGLIGHT
+    pedestal: CHISELED_TUFF
+    beam: TUFF_BRICK_SLAB
+    cap: CHISELED_TUFF_BRICKS
+  description:
+    - 해가 지는 채로 멈춰 있다. 벨카르의 종지기들이 마지막 파편을 지킨다.
+
+uncharted:
+  name: 미지의 바다
+  subtitle: 해도에 없는 곳
+  type: uncharted
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 2800
+    outer: infinite
+  discovery_xp: 0
+  description:
+    - 지도 끝. 짙은 안개 때문에 더 나아갈 수 없다.

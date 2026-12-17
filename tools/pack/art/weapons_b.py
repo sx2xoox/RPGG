@@ -714,26 +714,31 @@ TOMES = {
 
 # ---------------------------------------------------------------------------- AMMO
 def resonant_quiver():
+    # leather tube from (0,13) up to (8,6) with gold bands and a cyan stud; the cyan mouth rim holds three
+    # echo arrows whose wooden shafts and crystal fletchings rise out of it
     g = canvas()
-    rod(g, range(4, 13), lambda r: 13 - r,
-        lambda r: "gGGh" if r in (6, 10) else ("1223" if r != 8 else "1c23"))
-    paste(g, 1, 13, ["44"])
+    rod(g, range(6, 14), lambda r: 14 - r,
+        lambda r: "gGGh" if r in (7, 11) else ("1223" if r != 9 else "1c23"))
+    g[13][0] = "4"
+    g[13][1] = "4"
     g[12][1] = "1"
-    paste(g, 9, 0, [
-        "  W  W",
-        " Ww Wk",
-        " wCwCk",
-        "gyyyh ",
+    paste(g, 7, 0, [
+        "    W   W",
+        "   WCk Wk",
+        "  W.s.Ws ",
+        "   s  s  ",
+        "  s  s   ",
+        " yyyh    ",
     ])
     return rows_of(g)
 
 
 AMMO = {
-    "resonant_quiver": ("Resonant quiver - leather quiver with gold bands and a cyan stud; the mouth glows cyan and crystal "
-                        "fletchings of 'echo arrows' rise from it.",
+    "resonant_quiver": ("Resonant quiver - leather quiver with gold bands and a cyan stud; three 'echo arrows' with wooden "
+                        "shafts and crystal fletchings rise from its glowing cyan mouth.",
                         {"1": "leather.3", "2": "leather.2", "3": "leather.1", "4": "leather.0", "c": "cyan.3",
                          "g": "gold.4", "G": "gold.3", "h": "gold.1", "y": "cyan.4", "W": "cyan.5", "C": "cyan.3",
-                         "w": "cyan.4", "k": "cyan.2"},
+                         "w": "cyan.4", "k": "cyan.2", "s": "wood.3"},
                         resonant_quiver),
 }
 

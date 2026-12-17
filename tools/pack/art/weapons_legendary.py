@@ -453,3 +453,170 @@ def whisper_depth(k):
             "g": 0.9, "G": 0.9, "j": 0.9, "J": 0.9, "w": 1.0, "W": 1.0,
             "r": 0.3, "R": 0.3, "s": 0.3, "S": 0.4, "f": 0.35, "F": 0.35, "e": 0.35,
             "q": 0.15, "a": 0.25, "b": 0.25, "x": 0.3, "X": 0.3, "n": 0.3}.get(k, 0.6)
+
+
+# ------------------------------------------------------------------------------- glass_tear
+GLASS_TEAR_KEYS = {
+    "A": "frost.2", "B": "cyan.4", "C": "cyan.3", "D": "cyan.2", "E": "cyan.1",
+    "s": "parch.2", "S": "parch.1",
+    "l": "lightning.2", "L": "lightning.1",
+    "g": "gold.4", "G": "gold.3", "J": "gold.2",
+    "w": "parch.3", "W": "parch.2",
+    "t": "mp.3", "T": "mp.2", "u": "frost.2", "U": "mp.1",
+    "q": "lightning.0",
+    "a": "cyan.3", "b": "cyan.2", "f": "frost.2", "F": "frost.1", "x": "lightning.2", "X": "lightning.0", "n": "gold.4",
+}
+GLASS_TEAR_ARROW = ("a", "b", "f", "F", "x", "X", "n")
+
+
+def glass_tear():
+    """Glass Tear: lightning struck the glass dunes and froze the sand into tears - limbs of fulgurite
+    glass still veined with the strike, crusted with sand on their inner faces, forked crystal tips, a
+    teardrop crystal hanging from the sand-cloth grip on a gold wire."""
+    def make():
+        c = Canvas(GLASS_TEAR_KEYS, BOW_W, BOW_W)
+
+        def hw(u):
+            return 2.4 if u < 0.13 else 2.1 - 0.9 * u
+
+        def key(u, s, h, side):
+            if u < 0.11:
+                return "w" if s > -0.8 else "W"
+            if u < 0.15:
+                return "g" if s > 0.3 else ("G" if s > -0.8 else "J")
+            if u < 0.21:                                   # fused sand sleeve where glass meets grip
+                return "s" if s > -0.5 else "S"
+            rel = s / h
+            if rel > 0.5:
+                return "A"
+            if rel > 0:
+                return "B"
+            if rel > -0.55:
+                return "C"
+            return "D"
+        stave36(c, hw, key)
+        # the frozen strike: one vein of light down the core of each limb, forking twice
+        for side in ("top", "left"):
+            pts = [at_limb(u / 100, -0.3, side) for u in range(22, 88, 2)]
+            for p in pts:
+                c.set(*p, "L")
+            for u0 in (0.42, 0.68):
+                x, y = at_limb(u0, -0.3, side)
+                x2, y2 = at_limb(u0 + 0.05, 0.9, side)
+                c.line(x, y, x2, y2, "l")
+        # glass shards jutting from the outer face
+        sym_paint(c, ["A.",
+                      "AB",
+                      ".C"], 17, 4)
+        sym_paint(c, ["A..",
+                      ".AB",
+                      ".BC"], 23, 4)
+        # forked crystal tips
+        sym_paint(c, ["..A..",
+                      ".AB.A",
+                      "ABCAB",
+                      "BCDC.",
+                      "CD..."], 29, 0)
+        # teardrop crystal on a gold wire under the grip
+        c.paint(["g",
+                 "G",
+                 "J"], 13, 14)
+        c.paint(["..t..",
+                 "..t..",
+                 ".tuT.",
+                 "tuuTT",
+                 "tuTTU",
+                 "tTTUU",
+                 ".TUU."], 11, 17)
+        return c
+    return bow_states36(make, "q", GLASS_TEAR_ARROW)
+
+
+def glass_tear_depth(k):
+    return {"A": 0.75, "B": 0.8, "C": 0.8, "D": 0.7, "E": 0.7, "s": 0.95, "S": 0.95,
+            "l": 0.85, "L": 0.85, "g": 0.95, "G": 0.95, "J": 0.95, "w": 1.0, "W": 1.0,
+            "t": 0.75, "T": 0.75, "u": 0.85, "U": 0.7,
+            "q": 0.15, "a": 0.25, "b": 0.25, "f": 0.3, "F": 0.3, "x": 0.3, "X": 0.3, "n": 0.3}.get(k, 0.6)
+
+
+# ---------------------------------------------------------------------------- silent_volley
+SILENT_VOLLEY_KEYS = {
+    "A": "ash.3", "B": "ash.2", "C": "ash.1", "D": "ash.0",
+    "v": "vio.4", "V": "vio.3",
+    "m": "steel.3", "M": "steel.2", "N": "steel.1",
+    "w": "vio.1", "W": "vio.0",
+    "P": "ink.2", "g": "gold.4", "G": "gold.3", "h": "vio.3",
+    "q": "vio.2",
+    "a": "ash.3", "b": "ash.2", "f": "vio.3", "F": "vio.2", "x": "void.2", "X": "void.1", "n": "steel.3",
+}
+SILENT_VOLLEY_ARROW = ("a", "b", "f", "F", "x", "X", "n")
+
+
+def silent_volley():
+    """Silent Volley: the Hush order's marksman bow - matte black lacquer inlaid with a thread of violet,
+    steel-bound grip, closed-eye sigils (they shoot without looking, and without sound), tips drawn out
+    into steel blades; violet-fletched arrows."""
+    def make():
+        c = Canvas(SILENT_VOLLEY_KEYS, BOW_W, BOW_W)
+
+        def hw(u):
+            return 2.4 if u < 0.13 else 1.9 - 0.8 * u
+
+        def key(u, s, h, side):
+            if u < 0.11:
+                return ("w" if s > -0.8 else "W") if int(u * 100) % 4 else "V"
+            if u < 0.15:
+                return "m" if s > 0.6 else ("M" if s > -0.6 else "N")
+            rel = s / h
+            if 0.2 < u < 0.88 and 0.05 < rel < 0.45:
+                return "V"                                 # violet inlay thread
+            if rel > 0.45:
+                return "A"
+            if rel > -0.2:
+                return "B"
+            if rel > -0.65:
+                return "C"
+            return "D"
+        stave36(c, hw, key, u_max=0.9)
+        # steel blades drawn out of the tips
+        sym_paint(c, ["......mm",
+                      "....mmMN",
+                      "..mmMMN.",
+                      ".mMMNN..",
+                      "mMMN....",
+                      ], 27, 1)
+        # closed-eye sigils on both limbs above the grip: gold lid over violet lashes on a black plate
+        sym_paint(c, [".NNNNN.",
+                      "NgPPPgN",
+                      "NPgggPN",
+                      "NhPhPhN",
+                      ".NNNNN."], 13, 5)
+        return c
+    return bow_states36(make, "q", SILENT_VOLLEY_ARROW)
+
+
+def silent_volley_depth(k):
+    return {"A": 0.75, "B": 0.8, "C": 0.8, "D": 0.7, "v": 0.85, "V": 0.85,
+            "m": 0.5, "M": 0.5, "N": 0.5, "w": 1.0, "W": 1.0,
+            "P": 1.1, "g": 1.2, "G": 1.2, "h": 1.15,
+            "q": 0.15, "a": 0.25, "b": 0.25, "f": 0.3, "F": 0.3, "x": 0.3, "X": 0.3, "n": 0.3}.get(k, 0.6)
+LEGENDARIES = {
+    "first_toll": dict(kind="sword", draw=first_toll, depth=first_toll_depth, origin=(-0.25, -0.25), grip=(4, 4),
+                       hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72},
+                       comment="First Toll (legendary greatsword): gold-mended glowing crack, cracked bell guard."),
+    "frozen_vow": dict(kind="sword", draw=frozen_vow, depth=frozen_vow_depth, origin=(-0.25, -0.25), grip=(4, 4),
+                       hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72},
+                       comment="Frozen Vow (legendary greatsword): cold steel overgrown with ice crystals, icicle guard."),
+    "bellsplitter": dict(kind="sword", draw=bellsplitter, depth=bellsplitter_depth, origin=(-0.25, -0.25), grip=(4, 4),
+                         hand_scales={"firstperson_righthand": 0.56, "thirdperson_righthand": 0.72},
+                         comment="Bellsplitter (legendary greatsword): split bell-bronze blade leaking white-gold light."),
+    "whisper_of_wind": dict(kind="bow", draw=whisper_of_wind, depth=whisper_depth, origin=(-2.25, -0.25), grip=(4, 11.5),
+                            hand_scales={"firstperson_righthand": 0.64, "thirdperson_righthand": 0.85},
+                            comment="Whisper of the Wind (legendary bow): flute-pierced ivory stave, gust-curl tips, green ribbon."),
+    "glass_tear": dict(kind="bow", draw=glass_tear, depth=glass_tear_depth, origin=(-2.25, -0.25), grip=(4, 11.5),
+                       hand_scales={"firstperson_righthand": 0.64, "thirdperson_righthand": 0.85},
+                       comment="Glass Tear (legendary bow): fulgurite-glass limbs veined with lightning, teardrop crystal."),
+    "silent_volley": dict(kind="bow", draw=silent_volley, depth=silent_volley_depth, origin=(-2.25, -0.25), grip=(4, 11.5),
+                          hand_scales={"firstperson_righthand": 0.64, "thirdperson_righthand": 0.85},
+                          comment="Silent Volley (legendary bow): black lacquer, violet inlay, closed-eye sigils, bladed tips."),
+}

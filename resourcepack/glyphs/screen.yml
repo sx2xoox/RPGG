@@ -1,0 +1,27 @@
+# Screen framework art (font resona:screen), drawn by tools/pack/gen/screens.py.
+# Single pieces; slot-row pieces are in screen_rows.yml. Names are listed in docs/modules/screen.md.
+# ascent = 13 - (top y in the GUI); container titles are drawn at y 6 (chest and anvil).
+font: screen
+glyphs:
+  screen.frame.full.l: {gen: screen/frame/full_l, ascent: 13}
+  screen.frame.full.r: {gen: screen/frame/full_r, ascent: 13}
+  screen.frame.inventory.l: {gen: screen/frame/inventory_l, ascent: 13}
+  screen.frame.inventory.r: {gen: screen/frame/inventory_r, ascent: 13}
+  screen.frame.input.l: {gen: screen/frame/input_l, ascent: 13}
+  screen.frame.input.r: {gen: screen/frame/input_r, ascent: 13}
+  screen.frame.input_inventory.l: {gen: screen/frame/input_inventory_l, ascent: 13}
+  screen.frame.input_inventory.r: {gen: screen/frame/input_inventory_r, ascent: 13}
+  screen.portrait.frame: {gen: screen/portrait_frame, ascent: -6}       # x -60, y 19
+  screen.portrait.unknown: {gen: screen/portrait_unknown, ascent: -10}  # x -56, y 23
+  screen.banner.hp: {gen: screen/banner/hp, ascent: -5}           # y 18
+  screen.banner.rare: {gen: screen/banner/rare, ascent: -5}           # y 18
+  screen.banner.set: {gen: screen/banner/set, ascent: -5}           # y 18
+  screen.banner.uncommon: {gen: screen/banner/uncommon, ascent: -5}           # y 18
+  screen.emblem.arcanist: {gen: screen/emblem/arcanist, ascent: -27}       # banner x + 20, y 40
+  screen.emblem.cantor: {gen: screen/emblem/cantor, ascent: -27}       # banner x + 20, y 40
+  screen.emblem.seeker: {gen: screen/emblem/seeker, ascent: -27}       # banner x + 20, y 40
+  screen.emblem.vanguard: {gen: screen/emblem/vanguard, ascent: -27}       # banner x + 20, y 40
+  screen.divider:            # 284x5 at x -54; @y<top> = in the body line at that top (groove at top + 4)
+    gen: screen/divider
+    ascent: -11
+    variants: {y22: {ascent: -11}, y34: {ascent: -23}, y46: {ascent: -35}, y58: {ascent: -47}, y70: {ascent: -59}, y82: {ascent: -71}, y94: {ascent: -83}, y106: {ascent: -95}, y118: {ascent: -107}, y142: {ascent: -131}, y154: {ascent: -143}, y166: {ascent: -155}, y178: {ascent: -167}, y190: {ascent: -179}, y202: {ascent: -191}}

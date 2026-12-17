@@ -572,10 +572,11 @@ public final class ForgeActions {
         PlayerSession s = session(p);
         if (s == null) blockers.add(reason("no_character"));
         else if (batch.isEmpty()) blockers.add(reason("salvage_empty"));
-        boolean confirm = false;
         int precious = 0, bound = 0, enhanced = 0, socketed = 0;
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
         for (Selection sel : batch) {
-            ItemStack stack = sel.resolve(p.getInventory());
+            // The same slot twice would pay out twice for one destroyed item: refuse the whole batch.
+            ItemStack stack = seen.add(sel.slot()) ? sel.resolve(p.getInventory()) : null;
             Component refusal = stack == null ? reason("item_changed") : salvageRefusal(p, sel.slot(), stack);
             if (refusal != null) {
                 if (!blockers.contains(refusal)) blockers.add(refusal);
@@ -594,7 +595,7 @@ public final class ForgeActions {
         if (bound > 0) warnings.add(reason("warn_bound", Text.ph("count", bound)));
         if (enhanced > 0) warnings.add(reason("warn_enhanced", Text.ph("count", enhanced)));
         if (socketed > 0) warnings.add(reason("warn_socketed", Text.ph("count", socketed)));
-        confirm = !warnings.isEmpty();
+        boolean confirm = !warnings.isEmpty();
         SalvageCalculator.Preview preview = SalvageCalculator.preview(inputs(entries), cat()::salvageRule, cfg());
         return new SalvagePlan(List.copyOf(entries), preview, confirm, List.copyOf(warnings), List.copyOf(blockers));
     }

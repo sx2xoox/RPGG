@@ -1,0 +1,6 @@
+# Screen framework items (gg.resona.ui.screen.Art): GUI-only, never real items.
+# Textures are drawn by tools/pack/gen/screens.py.
+defaults: {type: generated}
+items:
+  screen/blank: {texture: {gen: screen/item/blank}}     # invisible: tooltip-only cells on plates and bars
+  screen/option: {texture: {gen: screen/item/option}}   # bullet for list entries / responses without an icon

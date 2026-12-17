@@ -38,7 +38,7 @@ from rpack.palette import Palette  # noqa: E402
 from rpack.ttf import build_ttf_fonts  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
-GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons"]
+GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens"]
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
@@ -115,9 +115,9 @@ def write_outputs(ctx: BuildContext):
     (out / "manifest.json").write_bytes(json_bytes(manifest))
     res = ctx.root / "plugin" / "src" / "main" / "resources"
     (res / "glyphs.json").write_bytes(json_bytes(glyphs_json(ctx)))
-    for sid, data in sorted(getattr(ctx, "ttf_sets", {}).items()):
+    for sid, tables in sorted(getattr(ctx, "ttf_sets", {}).items()):
         # compact: the advance tables are long lists of small arrays
-        (res / f"{sid}_fonts.json").write_text(json.dumps(data, separators=(",", ":"), sort_keys=True) + "\n")
+        (res / f"{sid}_fonts.json").write_text(json.dumps(tables, separators=(",", ":"), sort_keys=True) + "\n")
     (res / "pack").mkdir(parents=True, exist_ok=True)
     (res / "pack" / "resona-pack.zip").write_bytes(data)
     return sha1, len(data)

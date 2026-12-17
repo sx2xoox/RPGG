@@ -33,20 +33,20 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Character selection: keeps players without a character in a quiet limbo (invisible, held near the
- * limbo point, no chat), shows the selection menu and drives the creation and deletion dialogs.
+ * limbo point, no chat), shows the selection menu and drives the creation and deletion screens.
  * Main thread only except {@link #inLimbo} (read by the async chat listener).
  */
 public final class SelectController implements Listener {
 
     /** What the player is looking at while in limbo. */
-    enum Screen { MENU, DIALOG, LOADING }
+    enum Screen { MENU, SCREEN, LOADING }
 
     /** Per-player selection state. */
     static final class Flow {
         List<CharacterSummary> characters = List.of();
         int selected = -1;
         Screen screen = Screen.MENU;
-        /** Incremented for every dialog shown; callbacks from older dialogs are ignored. */
+        /** Incremented whenever the selection menu is (re)opened or the flow ends. */
         int token;
         long lastChatWarn;
     }
@@ -55,16 +55,16 @@ public final class SelectController implements Listener {
     private final ClassService classes;
     private final Set<UUID> limbo = ConcurrentHashMap.newKeySet();
     private final Map<UUID, Flow> flows = new HashMap<>();
-    /** Weapon chosen in the creation dialog, consumed by the starting kit. */
+    /** Weapon chosen at creation, consumed by the starting kit. */
     private final Map<UUID, WeaponType> pendingWeapon = new HashMap<>();
-    private final CharacterDialogs dialogs;
+    private final CharacterScreens screens;
     private double radius;
 
     public SelectController(ResonaPlugin plugin, ClassService classes, double radius) {
         this.plugin = plugin;
         this.classes = classes;
         this.radius = radius;
-        this.dialogs = new CharacterDialogs(this);
+        this.screens = new CharacterScreens(this);
     }
 
     public void configure(double radius) {
@@ -137,7 +137,7 @@ public final class SelectController implements Listener {
         p.setInvisible(false);
         p.setCollidable(true);
         if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof CharacterSelectMenu) p.closeInventory();
-        p.closeDialog();
+        screens.close(p);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -156,7 +156,6 @@ public final class SelectController implements Listener {
         Flow f = flow(p);
         f.screen = Screen.MENU;
         f.token++;
-        p.closeDialog();
         new CharacterSelectMenu(p, this, f).open();
     }
 
@@ -172,7 +171,7 @@ public final class SelectController implements Listener {
         });
     }
 
-    /** The menu closed: put it back unless a dialog or loading took over. */
+    /** The menu closed: put it back unless a screen or loading took over. */
     void menuClosed(Player p) {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!p.isOnline() || !inLimbo(p.getUniqueId())) return;
@@ -184,17 +183,11 @@ public final class SelectController implements Listener {
     }
 
     void startCreation(Player p, int slot) {
-        Flow f = flow(p);
-        f.screen = Screen.DIALOG;
-        p.closeInventory();
-        dialogs.classList(p, slot);
+        screens.list(p, slot, 0);
     }
 
     void startDeletion(Player p, CharacterSummary c) {
-        Flow f = flow(p);
-        f.screen = Screen.DIALOG;
-        p.closeInventory();
-        dialogs.deleteConfirm(p, c);
+        screens.deleteConfirm(p, c);
     }
 
     void play(Player p, int slot) {
@@ -219,7 +212,6 @@ public final class SelectController implements Listener {
         if (s == null || s.isLoading()) return;
         Flow f = flow(p);
         f.screen = Screen.LOADING;
-        p.closeDialog();
         pendingWeapon(p.getUniqueId(), weapon);
         Messages.send(p, "clazz.select.creating");
         plugin.profiles().createCharacter(p, slot, classId, rec -> {
@@ -297,7 +289,7 @@ public final class SelectController implements Listener {
             Player p = Bukkit.getPlayer(id);
             if (p == null) continue;
             if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof CharacterSelectMenu) p.closeInventory();
-            p.closeDialog();
+            screens.close(p);
             p.setInvisible(false);
             p.setCollidable(true);
         }

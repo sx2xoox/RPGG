@@ -1,0 +1,96 @@
+# Screen framework QA (gg.resona.ui.screen): character creation/deletion in the real client.
+# Generated from the GUI geometry (chest 176x222, anvil 176x166); account ScreenQA (3 slots).
+name: screen/b_1280_g3
+client:
+  size: 1280x720
+  gui_scale: 3
+  install_pack: 'yes'
+  render_distance: 4
+  username: ScreenQA
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: select
+- click:
+    button: left
+    x: 532
+    y: 160
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: b_list
+- move:
+  - 802
+  - 106
+- wait: 1
+- screenshot: b_list_tooltip
+- click:
+    button: left
+    x: 802
+    y: 106
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: b_detail
+- click:
+    button: left
+    x: 694
+    y: 322
+- wait: 2
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: b_detail_weapon_b
+- click:
+    button: left
+    x: 424
+    y: 322
+- wait: 2
+- click:
+    button: left
+    x: 640
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: b_confirm
+- click:
+    button: left
+    x: 748
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: b_confirm_back
+- click:
+    button: left
+    x: 640
+    y: 376
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 376
+- wait: 3
+- wait_log:
+    source: server
+    pattern: Character|캐릭터|loaded|selected
+    timeout: 20
+    required: false
+- wait: 10
+- screenshot: b_world

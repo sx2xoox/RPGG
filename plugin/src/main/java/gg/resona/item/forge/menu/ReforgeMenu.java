@@ -187,8 +187,8 @@ final class ReforgeMenu extends ForgeMenu {
 
     private void renderPending(RpgItemView view) {
         ForgeActions.ReforgeRoll r = roll;
-        Component prev = items.affixLine(r.previous(), true);
-        Component next = items.affixLine(r.candidate(), true);
+        Component prev = items.affixLine(r.previous(), false);
+        Component next = items.affixLine(r.candidate(), false);
         ItemStack live = selectedStack();
         if (live != null) {
             ItemStack copy = live.clone();

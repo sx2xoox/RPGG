@@ -84,6 +84,8 @@ def script(group, items, g):
         {"wait": 2},
     ]
     # first person
+    platform = f"fill {PX - 8} {PY - 1} {PZ - 8} {PX + 8} {PY - 1} {PZ + 8} grass_block"
+    steps += [{"server": [platform, f"tp {{player}} {PX} {PY} {PZ} 0 10"]}, {"wait": 2}]
     for i, it in enumerate(items):
         steps += [{"key": str(i + 1)}, {"wait": 1.5}, {"screenshot": f"fp_{i + 1}_{it}"}]
     steps += [{"key": "9"}]
@@ -94,18 +96,18 @@ def script(group, items, g):
     for x, it in zip(xs, items):
         cmds.append(f"summon mannequin {x:.2f} {PY} {PZ + 4.2} {{Tags:[\"wa_qa\"],Rotation:[180f,0f],"
                     f"equipment:{{mainhand:{stack(it)}}}}}")
-    steps += [{"server": cmds}, {"look": [0, 12]}, {"wait": 3}, {"screenshot": "tp_front"}]
+    steps += [{"server": [platform] + cmds}, {"server": [f"tp {{player}} {PX} {PY} {PZ} 0 12"]}, {"wait": 3}, {"screenshot": "tp_front"}]
     steps += [{"server": ["execute as @e[tag=wa_qa] run data merge entity @s {Rotation:[90f,0f]}"]},
               {"wait": 2}, {"screenshot": "tp_side"}]
     steps += [{"server": ["execute as @e[tag=wa_qa] run data merge entity @s {Rotation:[-90f,0f]}"]},
               {"wait": 2}, {"screenshot": "tp_side_left"}]
     steps += [{"server": ["kill @e[tag=wa_qa]"]}]
     # ground items + item frames on a back wall
-    cmds = [f"fill {PX - 6} {PY} {PZ + 5} {PX + 6} {PY + 3} {PZ + 5} stone"]
+    cmds = [platform, f"tp {{player}} {PX} {PY} {PZ} 0 10", f"fill {PX - 6} {PY} {PZ + 5} {PX + 6} {PY + 3} {PZ + 5} stone"]
     for x, it in zip(xs, items):
         cmds.append(f"summon item {x:.2f} {PY} {PZ + 2.2} {{Tags:[\"wa_qa\"],PickupDelay:32767,Age:-32768,Item:{stack(it)}}}")
         cmds.append(f"summon item_frame {int(x // 1)} {PY + 1} {PZ + 4} {{Tags:[\"wa_qa\"],Facing:2b,Fixed:1b,Item:{stack(it)}}}")
-    steps += [{"server": cmds}, {"look": [0, 35]}, {"wait": 3}, {"screenshot": "ground_frames"}]
+    steps += [{"server": cmds}, {"server": [f"tp {{player}} {PX} {PY} {PZ} 0 35"]}, {"wait": 3}, {"screenshot": "ground_frames"}]
     steps += [{"server": ["kill @e[tag=wa_qa]", f"fill {PX - 6} {PY} {PZ + 5} {PX + 6} {PY + 3} {PZ + 5} air"]}]
     # survival inventory + tooltips
     steps += [{"server": ["gamemode survival {player}"]}, {"wait": 1}, {"key": "e"}, {"wait": 2},

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -50,6 +51,14 @@ public abstract class Menu implements InventoryHolder {
 
     /** Called when the menu closes for any reason. */
     protected void onClose() {
+    }
+
+    /**
+     * Called when the menu closes, with the reason (player pressed Escape, another inventory opened,
+     * plugin close, disconnect...). Defaults to {@link #onClose()}.
+     */
+    protected void onClose(InventoryCloseEvent.Reason reason) {
+        onClose();
     }
 
     public final void open() {
@@ -100,8 +109,8 @@ public abstract class Menu implements InventoryHolder {
         onPlayerInventoryClick(ctx, playerSlot, item);
     }
 
-    void handleClose() {
-        onClose();
+    void handleClose(InventoryCloseEvent.Reason reason) {
+        onClose(reason);
     }
 
     @Override

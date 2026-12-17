@@ -1,31 +1,32 @@
-# Weapons batch B - inventory icons at GUI scale 3 (all 33 flat icons + 8 legendary icons across two fills).
+# Weapons batch B - inventory icons at GUI scale 3 (1920x1080 = the same 640x360 GUI space as 1280x720 GUI 2, so
+# the character-dialog clicks are the GUI-2 points x1.5) (all 33 flat icons + 8 legendary icons across two fills).
 # Run with a fresh account each time (the script creates its character):
 #   sed "s/ResonaWBQA/ResonaWB$RANDOM/" <this file> > /tmp/x.yml && python3 tools/client/session.py --script /tmp/x.yml
 name: weapons_b/inv_g3
-client: {size: 1280x720, gui_scale: 3, install_pack: yes, render_distance: 4, username: ResonaWBQA}
+client: {size: 1920x1080, gui_scale: 3, install_pack: yes, render_distance: 4, username: ResonaWBQA}
 server:
   op: true
-  setup: ["gamemode spectator {player}", "spawnpoint {player} 0 -60 0", "clear {player}", "time set noon", "weather clear"]
+  setup: ["gamemode spectator {player}", "spawnpoint {player} 24 -60 24", "clear {player}", "time set noon", "weather clear"]
 steps:
   - wait_join: 300
   - wait: 8
-  - click: {button: left, x: 532, y: 226}   # empty alcove I (fresh account, see header)
+  - click: {button: left, x: 798, y: 339}   # empty alcove I (fresh account, see header)
   - wait: 3
-  - click: {button: left, x: 486, y: 488}   # class: 선봉
+  - click: {button: left, x: 729, y: 732}   # class: 선봉
   - wait: 3
-  - click: {button: left, x: 639, y: 548}   # 이 직업으로
+  - click: {button: left, x: 958, y: 822}   # 이 직업으로
   - wait: 3
-  - click: {button: left, x: 481, y: 688}   # 생성 -> enters the world
+  - click: {button: left, x: 721, y: 1032}   # 생성 -> enters the world
   - wait: 1
-  - server: ["gamemode spectator {player}", "spreadplayers 0 0 0 1 false {player}"]   # start point may be over the void:
+  - server: ["gamemode spectator {player}", "spreadplayers 24 24 0 1 false {player}"]   # start point may be over the void:
   - wait: 1                                                                          # stay spectator until grounded
-  - server: ["spreadplayers 0 0 0 1 false {player}"]
+  - server: ["spreadplayers 24 24 0 1 false {player}"]
   - wait: 2
-  - server: ["spreadplayers 0 0 0 1 false {player}"]
+  - server: ["spreadplayers 24 24 0 1 false {player}"]
   - wait: 3
-  - server: ["spreadplayers 0 0 0 1 false {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
+  - server: ["spreadplayers 24 24 0 1 false {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
   - wait_world: 180
-  - server: ["spreadplayers 0 0 0 1 false {player}", "gamemode creative {player}"]
+  - server: ["spreadplayers 24 24 0 1 false {player}", "gamemode creative {player}"]
   - wait: 4
   - server: ["rpgitem give {player} staff_fields", "rpgitem give {player} bellstaff_fields", "rpgitem give {player} bellhammer_fields", "rpgitem give {player} tome_fields", "rpgitem give {player} staff_deep", "rpgitem give {player} bellstaff_resonant", "rpgitem give {player} bellhammer_belfry", "rpgitem give {player} tome_resonant", "rpgitem give {player} resonant_quiver"]
   - wait: 2
@@ -39,7 +40,7 @@ steps:
   - wait: 2
   - move: [8, 8]
   - screenshot: inventory_family_g3
-  - move: [423, 561]
+  - move: [744, 741]
   - wait: 1
   - screenshot: tooltip_family_g3
   - key: Escape
@@ -55,7 +56,7 @@ steps:
   - wait: 2
   - move: [8, 8]
   - screenshot: inventory_legend_g3
-  - move: [423, 561]
+  - move: [744, 741]
   - wait: 1
   - screenshot: tooltip_legend_g3
   - key: Escape
