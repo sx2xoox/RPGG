@@ -1,0 +1,17 @@
+{
+  "features": [
+    {
+      "data": "minecraft:spruce_checked",
+      "weight": 50
+    },
+    {
+      "data": "minecraft:oak_leaf_litter",
+      "weight": 40
+    },
+    {
+      "data": "minecraft:fallen_spruce_tree",
+      "weight": 8
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

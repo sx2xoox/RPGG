@@ -1,0 +1,137 @@
+# RESONA - 의뢰 게시판: 침묵의 설원 (Lv.40–55). 형식: docs/modules/quest.md §5
+# 일일 의뢰 6종, 주간 의뢰 5종(정예·우두머리는 지역 상위 레벨에만). group 이 같은 의뢰는 한 게시판에 함께 걸리지 않는다.
+# 골드·경험치·증표는 modules/quest.yml bounty.daily / bounty.weekly 기본값(레벨 비례)을 쓴다.
+
+bounty_tundra_patrol:
+  kind: weekly
+  title: 설원 순찰
+  summary: "척후대 인원 부족. 이번 주 순찰 대신 바람. 척후병 이수"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: frost_wolf, count: 20, text: 서리 늑대 처치}
+    - {type: kill, mob: hushed_knight, count: 10, text: 무음 기사 처치}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_tundra_fangs:
+  kind: weekly
+  title: 송곳니 납품
+  summary: "야영지 화살촉용 서리 송곳니 구함. 종지기 야영지"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: collect, item: frost_fang, count: 6, consume: true, text: 서리 송곳니 납품}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_tundra_wolves:
+  kind: daily
+  title: 보급로 늑대
+  summary: "보급로에 늑대 무리 둘. 줄여 주기 바람. 척후병 이수"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: frost_wolf, count: 12, text: 서리 늑대 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_tundra_knights:
+  kind: daily
+  title: 무음 기사 경계
+  summary: "북동 고개 무음 기사 셋 이상. 확인 바람. 척후대"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hushed_knight, count: 6, text: 무음 기사 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_tundra_stalkers:
+  kind: daily
+  title: 뒷걸음 곰
+  summary: "발자국이 거꾸로 찍힌 곰이 야영지를 맴돎. 종지기 야영지"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: snow_stalker, count: 6, text: 뒷걸음 곰 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_tundra_goats:
+  kind: daily
+  title: 비탈 산양
+  summary: "산양이 비탈에서 돌을 굴림. 천막 둘 망가짐. 종지기 야영지"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: frosthorn_goat, count: 8, text: 고드름뿔 산양 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_tundra_pilgrims:
+  kind: daily
+  title: 동상 입은 순례자
+  summary: "길 잃은 순례자들이 사람을 덮침. 말이 안 통함. 들꽃 순례단"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: frostbitten_pilgrim, count: 8, text: 동상 입은 순례자 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_tundra_choir:
+  kind: daily
+  title: 소리 없는 성가대
+  summary: "성가대원이 입을 벌리고 다가옴. 노래는 안 들림. 척후대"
+  zone: hushed_tundra
+  levels: [41, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: frozen_chorister, count: 6, text: 얼어붙은 성가대원 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_tundra_rime:
+  kind: weekly
+  title: 눈보라 망령
+  summary: "밤마다 눈보라 속 망령이 늘어남. 야영지 불이 꺼짐. 노르만"
+  zone: hushed_tundra
+  levels: [40, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: rime_wing, count: 12, text: 눈보라 망령 처치}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_tundra_elites:
+  kind: weekly
+  title: 단장과 우두머리
+  summary: "무음 기사 단장과 늑대 우두머리 목격. 척후병 이수"
+  zone: hushed_tundra
+  levels: [47, 55]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hushed_captain, text: 무음 기사 단장 처치}
+    - {type: kill, mob: pack_alpha, text: 서리 늑대 우두머리 처치}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_tundra_orvin:
+  kind: weekly
+  title: 기사왕의 행군
+  summary: "기사왕 오르빈이 다시 고개에 섬. 기사단 본대 요청. 척후대"
+  zone: hushed_tundra
+  levels: [52, 55]
+  weight: 8
+  objectives:
+    - {type: kill, mob: silent_king_orvin, text: 무음 기사왕 오르빈 처치}
+  rewards:
+    reputation: {bellwardens: 50}

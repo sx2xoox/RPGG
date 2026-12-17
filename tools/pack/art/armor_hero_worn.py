@@ -405,7 +405,7 @@ def robe(W):
           "a frost rosary across the chest from the right shoulder (asymmetric) with a crystal pendant. Wide\n"
           "sleeves with vertical folds, a white cuff and a dark sleeve mouth that hides the hands. The skirt\n"
           "carries the opening down both legs (navy centre panel, white binding) and ends in a white hem band\n"
-          "on the boot shell, flared over soft dark shoes. Helmet = 3D cowl with brim, veil and mantle.")
+          "on the boot shell, flared over soft dark shoes. Helmet = 3D cowl with brim, navy veil and mantle.")
     w.head(
         top="""
 66666666
@@ -422,9 +422,9 @@ def robe(W):
 66677666 6......6 66766766
 66677766 7......7 67766776
 77777766 7......7 67766776
-77787777 7AAAAAA7 77766777
-77887777 8AGAAGA8 77877877
-88888888 8GGHGGH8 78877887
+77787777 7baabbb7 77766777
+77887777 8babbab8 77877877
+88888888 8bbbbab8 78877887
 bbbbbbbb bbbbbbbb bbbbbbbb
 """)
     w.body(

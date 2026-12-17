@@ -1,0 +1,80 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.swamp"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.03
+        },
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.008
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#857f74",
+    "minecraft:visual/sky_color": "#8f938e",
+    "minecraft:visual/water_fog_color": "#2a3328",
+    "minecraft:visual/water_fog_end_distance": {
+      "argument": 0.7,
+      "modifier": "multiply"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "dry_foliage_color": "#4a3e30",
+    "foliage_color": "#585c46",
+    "grass_color": "#666a50",
+    "water_color": "#4e5c4c"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:patch_grass_normal",
+      "resona:dead_bush_rare",
+      "minecraft:brown_mushroom_swamp"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.8
+}

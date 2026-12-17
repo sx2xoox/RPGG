@@ -1,0 +1,72 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.meadow"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [],
+          "monster": [],
+          "water_ambient": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cod",
+              "weight": 10
+            }
+          ],
+          "water_creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:squid",
+              "weight": 4
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#cfe2f5",
+    "minecraft:visual/sky_color": "#7fb0ff",
+    "minecraft:visual/water_fog_color": "#24548a"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": "#6aa83a",
+    "grass_color": "#86bf55",
+    "water_color": "#3276c8"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:disk_sand"
+    ],
+    [],
+    [],
+    [
+      "resona:seagrass_patchy"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.6
+}

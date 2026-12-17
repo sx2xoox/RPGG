@@ -1,0 +1,70 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:fox",
+              "weight": 2
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#c4a888",
+    "minecraft:visual/sky_color": "#9db0d8",
+    "minecraft:visual/water_fog_color": "#5a3a20",
+    "minecraft:visual/water_fog_end_distance": {
+      "argument": 0.8,
+      "modifier": "multiply"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "dry_foliage_color": "#8a3a12",
+    "foliage_color": "#a06a34",
+    "grass_color": "#8f9a50",
+    "water_color": "#b0703a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:disk_gravel"
+    ],
+    [],
+    [],
+    [
+      "minecraft:glow_lichen",
+      "resona:gorge_trees",
+      "minecraft:patch_grass_forest",
+      "resona:large_fern",
+      "minecraft:seagrass_river",
+      "minecraft:vines"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.6
+}

@@ -1,0 +1,17 @@
+{
+  "features": [
+    {
+      "data": "minecraft:spruce_checked",
+      "weight": 50
+    },
+    {
+      "data": "minecraft:mangrove_checked",
+      "weight": 30
+    },
+    {
+      "data": "minecraft:fallen_spruce_tree",
+      "weight": 10
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

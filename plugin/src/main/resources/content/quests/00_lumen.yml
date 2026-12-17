@@ -1,0 +1,93 @@
+# RESONA - 루멘 항구 퀘스트 (안내 퀘스트, 항구 서브 퀘스트). 형식: docs/modules/quest.md §4
+# 대사는 의뢰인의 사정부터, 목표 문구는 시스템 문체로 (docs/WRITING.md §5).
+
+# ---------------------------------------------------------------- 안내: 등대지기 미라
+tut_first_day:
+  type: tutorial
+  order: 1
+  title: 등대 아래 첫날
+  summary: 미라가 항구에서 꼭 알아 둘 곳 몇 군데를 짚어 준다.
+  description:
+    - 배에서 내린 첫날, 등대지기 미라가 항구를 한 바퀴 돌고 오라고 했다. 대장간, 의뢰 게시판, 훈련장. 길을 잃으면 등대만 보고 돌아오면 된다고.
+  giver: mira
+  level: 1
+  zone: lumen_harbor
+  offer:
+    lines:
+      - "처음엔 다들 어디가 어딘지 몰라요. 나도 그랬어요. 등대 계단 수도 몰랐으니까. 백열두 개예요."
+      - "세 군데만 들렀다 와요. 오르반 아저씨 대장간, 누리네 의뢰 게시판, 그리고 서쪽 훈련장. 훈련장에선 허수아비라도 한 번 때려 보고요."
+      - "다 돌고 오면 등대 밑으로 와요. 차 한 잔은 줄게요. 식었을 수도 있지만."
+  progress:
+    lines:
+      - "아직 덜 돌았죠? 괜찮아요. 등대는 어디 안 가요."
+  complete:
+    lines:
+      - "다 돌았어요? 오르반 아저씨가 집게 만지지 말라고 했죠. 다들 그 말부터 들어요."
+      - "이제 항구 사람이 다 됐네. 반쯤은. 나머지 반은 바다에 한 번 빠져 봐야 돼요. 농담이에요."
+  stages:
+    - id: tour
+      journal: 대장간, 의뢰 게시판, 훈련장을 둘러보고 등대 아래 미라에게 돌아간다.
+      objectives:
+        - type: talk
+          npc: orban
+          text: 대장장이 오르반에게 인사
+          marker: {npc: orban}
+          scene:
+            lines:
+              - "…미라가 보냈냐. 그 사람은 신참만 보면 나한테 보내."
+              - "강화는 쇠를 두드리는 거다. 두드릴수록 단단해지는데, 너무 두드리면 깨져. 일곱 번째부터 조심해. 깨지면 쇠 탓이다."
+              - "됐다. 가 봐. 다음엔 물건 들고 와."
+        - type: talk
+          npc: nuri
+          text: 의뢰 게시판 누리에게 인사
+          marker: {npc: nuri}
+          scene:
+            lines:
+              - "아, 미라 언니가 보냈구나. 여기 붙은 게 다 의뢰예요. 매일 아침 여섯 시에 새로 붙여요. 압정 꽂느라 손가락이 남아나질 않아요."
+              - "하루 세 장, 주에 세 장. 끝내면 증표를 드려요. 증표는 옆 창구에서 보급품으로 바꾸고요. 다음 분!"
+        - type: reach
+          zone: lumen_training_yard
+          text: 훈련장 들르기
+          marker: {location: [-35, 16]}
+        - type: skill_cast
+          text: 스킬 한 번 써 보기
+  rewards:
+    xp_share: 0.6
+    gold: 15
+    items:
+      - health_potion_fields:3
+      - mana_potion_fields:2
+
+# ---------------------------------------------------------------- 항구 서브: 대장장이 오르반
+lumen_first_temper:
+  type: side
+  order: 1
+  title: 첫 담금질
+  summary: 오르반이 손님 물건 하나를 직접 두드려 보라고 한다.
+  description:
+    - 오르반은 말이 없다. 대신 망치를 내밀었다. 남의 물건 말고 네 물건으로, 세 번은 올려 보라고.
+  giver: orban
+  level: 5
+  zone: lumen_harbor
+  offer:
+    lines:
+      - "망치 소리 들리지. 그게 내 일이다. 근데 강화는 네가 맡겨야 시작된다."
+      - "네 물건 하나 골라서 +3까지 올려 봐. 실패하면 다시. 쇠가 버틸 때까지."
+  complete:
+    lines:
+      - "들어 봐. 탕. …괜찮은 소리다. 쇠가 아직 안 울어."
+      - "+7부터는 깨질 수 있다. 그때 와. 보호 주문서 챙겨서."
+  stages:
+    - id: temper
+      journal: 대장간에서 장비 하나를 +3 이상으로 강화한다.
+      objectives:
+        - type: enhance
+          level: 3
+          text: 장비 +3 강화
+          marker: {npc: orban}
+  rewards:
+    xp_share: 0.3
+    gold: 20
+    gold_per_level: 4
+    items:
+      - scroll_blessing:1

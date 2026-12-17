@@ -48,3 +48,21 @@ waystones:
     max: 2000
     cross-world: 500
     remote-multiplier: 2.0
+
+terrain:
+  # RESONA 대륙 월드(docs/WORLD.md). 커스텀 생성기 + 데이터팩 바이옴(resona_world).
+  enabled: true
+  world: resona
+  # auto: 서버 기본 월드가 평지(FLAT)가 아니면 RPG 월드를 메인 월드(world.main)로 쓴다 — 공유 테스트 서버(평지)는 그대로.
+  # true: 항상 메인 월드로. false: 메인으로 쓰지 않음(폴더가 있거나 always-load 면 불러오기만).
+  make-main: auto
+  always-load: false
+  # 날씨 고정·무작위 틱 0·얼음/눈 생성·녹음·잎 부패 차단(생성된 모습 유지).
+  freeze-world: true
+  view-distance: 12
+  simulation-distance: 6
+  # 데이터팩 바이옴이 없을 때도 월드를 만들지(바닐라 대체 바이옴이 청크에 저장됨 — 시험용).
+  allow-missing-biomes: false
+  pregen:
+    # 동시에 요청하는 청크 수 상한(MSPT 에 따라 자동 조절).
+    max-inflight: 48

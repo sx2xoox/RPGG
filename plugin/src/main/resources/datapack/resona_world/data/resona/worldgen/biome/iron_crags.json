@@ -1,0 +1,61 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.stony_peaks"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:goat",
+              "weight": 4
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#cbb39a",
+    "minecraft:visual/sky_color": "#9db0d8",
+    "minecraft:visual/water_fog_color": "#5a3a20"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "dry_foliage_color": "#8a3a12",
+    "foliage_color": "#b0703a",
+    "grass_color": "#9a8a5a",
+    "water_color": "#b0703a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:crag_trees",
+      "minecraft:patch_red_shrub",
+      "resona:meadow_grass_light"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
+}

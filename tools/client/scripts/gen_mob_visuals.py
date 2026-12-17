@@ -87,15 +87,17 @@ LINEUP = [
 ]
 ORBS = ["thrown_knife", "orb_lightning", "orb_prism", "orb_frost", "orb_fire", "orb_void"]
 
-# Live spawns per group: (mob id, level, rank or None, dx, dz) relative to (PX, PZ + 9).
+# Live spawns per group: (mob id, level, rank or None, dx, dz) relative to (PX, PZ + 9). Levels are kept low on
+# purpose: the QA character is level 1 and a zone-level belfry pack kills it inside the aggro window (round 1 did);
+# the level only changes the number on the nameplate, not the look.
 LIVE = {
-    "fields": [("field_bandit", 6, None, -3, 0), ("bandit_captain", 11, None, -1, 1),
-               ("bandit_king_bran", 12, None, 1, 2), ("field_bandit_archer", 6, None, 3, 0)],
-    "belfry": [("hush_zealot", 88, None, -3, 0), ("hush_executioner", 90, None, -1, 1),
-               ("hush_vanguard", 92, None, 1, 1), ("hush_crossbowman", 88, None, 3, 0)],
-    "casters": [("reed_wisp", 9, None, -4, 2), ("frozen_chorister", 44, None, -1, 3),
-                ("mire_witch", 60, None, 2, 3), ("bell_ember", 88, None, 4, 2)],
-    "ranks": [("rust_golem", 20, "champion", -3, 1), ("herald_of_silence", 60, None, 2, 4)],
+    "fields": [("field_bandit", 6, None, -3, 0), ("bandit_captain", 8, None, -1, 1),
+               ("bandit_king_bran", 10, None, 1, 2), ("field_bandit_archer", 6, None, 3, 0)],
+    "belfry": [("hush_zealot", 4, None, -3, 0), ("hush_executioner", 5, None, -1, 1),
+               ("hush_vanguard", 5, None, 1, 1), ("hush_crossbowman", 4, None, 3, 0)],
+    "casters": [("reed_wisp", 4, None, -4, 2), ("frozen_chorister", 5, None, -1, 3),
+                ("mire_witch", 5, None, 2, 3), ("bell_ember", 5, None, 4, 2)],
+    "ranks": [("rust_golem", 6, "champion", -3, 1), ("herald_of_silence", 8, None, 2, 4)],
 }
 
 
@@ -223,7 +225,8 @@ def script(gs):
         steps += [{"server": ["gamemode creative {player}"] + cmds}, {"wait": 1},
                   {"server": [f"tp {{player}} {PX + 0.5} {PY} {PZ - 1.5} 0 6"]}, {"wait": 3},
                   {"screenshot": f"live_{group}_idle"},
-                  {"server": ["gamemode survival {player}", "effect give {player} instant_health 1 4 true"]},
+                  {"server": ["gamemode survival {player}", "effect give {player} instant_health 1 4 true",
+                              "effect give {player} resistance 30 4 true"]},
                   {"wait": 2.0}, {"screenshot": f"live_{group}_aggro"}, {"wait": 1.5},
                   {"screenshot": f"live_{group}_aggro2"},
                   {"server": ["gamemode creative {player}", "rpgmob killall", "kill @e[type=arrow]"]}, {"wait": 2}]

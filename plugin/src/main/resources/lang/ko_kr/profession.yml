@@ -1,0 +1,299 @@
+# RESONA - profession module strings (gathering, crafting, mastery, buffs). Colors only via <c:palette>. Game UI tone.
+profession:
+  name:
+    mining: "<c:secondary>채광</c:secondary>"
+    woodcutting: "<c:secondary>벌목</c:secondary>"
+    herbalism: "<c:secondary>약초 채집</c:secondary>"
+    fishing: "<c:secondary>낚시</c:secondary>"
+    smithing: "<c:secondary>대장 기술</c:secondary>"
+    alchemy: "<c:secondary>연금술</c:secondary>"
+    cooking: "<c:secondary>요리</c:secondary>"
+    jewelcrafting: "<c:secondary>보석 세공</c:secondary>"
+
+  category:
+    material: 재료 가공
+    weapon: 무기
+    armor: 방어구
+    accessory: 장신구
+    tool: 도구
+    potion: 물약
+    elixir: 탕약
+    food: 요리
+    gem: 보석
+    forge: 강화 재료
+
+  condition: "<profession> <level> 이상"
+
+  ui:
+    bar: "<c:primary><full></c:primary><c:dark><empty></c:dark>"
+    separator: "<c:dim>, </c:dim>"
+    back: "<c:text>돌아가기</c:text>"
+    close: "<c:text>닫기</c:text>"
+    prev: "<c:text>이전 페이지</c:text> <c:dim><page>/<pages></c:dim>"
+    next: "<c:text>다음 페이지</c:text> <c:dim><page>/<pages></c:dim>"
+    page: "<c:dim><page>/<pages> 쪽</c:dim>"
+    cancel: "취소"
+    level: "<c:muted>숙련도</c:muted> <c:text><level></c:text><c:dim>/<max></c:dim>"
+    xp: "<bar> <c:dim><xp>/<next></c:dim>"
+
+  level:
+    toast: "<profession> <c:gold><level></c:gold> 달성"
+    chat: "<prefix><profession> 숙련도가 <c:gold><level></c:gold>(으)로 올랐습니다."
+    milestone: "<prefix><c:success><profession> <milestone> 숙련 특성을 고를 수 있습니다.</c:success> <c:dim>/전문기술</c:dim>"
+
+  cmd:
+    no_character: "<prefix><c:error>캐릭터를 선택한 뒤 사용할 수 있습니다.</c:error>"
+
+  # ------------------------------------------------------------------ gathering
+  gather:
+    need_level: "<profession> <c:error><level></c:error> 이상 필요"
+    depleted: "<c:warning>이미 채집함</c:warning> <c:dim>· <time> 뒤 다시 자람</c:dim>"
+    progress: "<profession> <node> <bar> <c:dim><percent></c:dim>"
+    loot_part: "<item> <c:text>×<count></c:text>"
+    done: "<items> <c:dim>· <profession> +<xp></c:dim>"
+    cancel:
+      damage: "<c:warning>공격받아 채집 중단</c:warning>"
+      moved: "<c:warning>움직여서 채집 중단</c:warning>"
+      far: "<c:warning>너무 멀어져 채집 중단</c:warning>"
+      gone: "<c:warning>대상이 사라져 채집 중단</c:warning>"
+
+  fishing:
+    no_fish: "<c:warning>이 물에는 낚을 게 없습니다</c:warning>"
+    escaped: "<c:warning>놓쳤습니다</c:warning>"
+    gold: "<c:gold>골드 주머니</c:gold>"
+    caught: "<item> <c:dim>· 낚시 +<xp></c:dim>"
+    junk: "<c:dim>건진 것:</c:dim> <item>"
+    treasure: "<c:gold>보물</c:gold> <item> <c:dim>· 낚시 +<xp></c:dim>"
+
+  # ------------------------------------------------------------------ crafting
+  craft:
+    title: "<profession> 작업대"
+    title_book: "<profession> 제작법"
+    empty: "<c:dim>제작법 없음</c:dim>"
+    empty_filtered: "<c:dim>지금 만들 수 있는 제작법 없음</c:dim>"
+    empty_none: "<c:dim>배운 제작법이 아직 없습니다</c:dim>"
+    help:
+      name: "<c:primary>제작 안내</c:primary>"
+      lore:
+        - "<c:muted>왼쪽 목록에서 제작법을 고른 뒤</c:muted>"
+        - "<c:muted>수량을 정하고 제작 버튼을 누릅니다.</c:muted>"
+        - ""
+        - "<c:muted>제작 중에는 작업대 곁에 머물러야 합니다.</c:muted>"
+        - "<c:muted>움직이거나 공격받으면 남은 작업이 취소됩니다.</c:muted>"
+        - "<c:dim>재료는 하나씩 만들 때마다 가방에서 꺼냅니다.</c:dim>"
+        - ""
+        - "<c:muted>숙련도가 제작법보다 높을수록</c:muted>"
+        - "<c:muted>정교함, 걸작이 나올 확률이 오릅니다.</c:muted>"
+    lore:
+      category: "<c:dim><category></c:dim>"
+      level_ok: "<c:muted>필요 숙련도</c:muted> <c:text><level></c:text>"
+      level_low: "<c:muted>필요 숙련도</c:muted> <c:error><level></c:error>"
+      ingredient_ok: "<c:success>✔</c:success> <item> <c:text><have>/<need></c:text>"
+      ingredient_low: "<c:error>✘</c:error> <item> <c:error><have></c:error><c:dim>/<need></c:dim>"
+      time: "<c:muted>제작 시간</c:muted> <c:text><time></c:text> <c:dim>· 숙련도 +<xp></c:dim>"
+      selected: "<c:primary>선택됨</c:primary> <c:dim>· 지금 <count>개 제작 가능</c:dim>"
+      craftable: "<c:success>지금 <count>개 제작 가능</c:success>"
+      select: "<c:primary>클릭</c:primary> <c:muted>선택</c:muted> <c:dim>· 가능 <count>개</c:dim>"
+      name_amount: "<item> <c:text>×<count></c:text>"
+      ingredient_have_ok: "<c:muted>보유</c:muted> <c:success><have></c:success><c:dim>/<need></c:dim>"
+      ingredient_have_low: "<c:muted>보유</c:muted> <c:error><have></c:error><c:dim>/<need></c:dim>"
+    result:
+      gear: "<c:muted>품질별 확률 · 품질이 높을수록 아이템 레벨과 옵션이 오름</c:muted>"
+      stack: "<c:muted>품질별 확률 · 정교함과 걸작은 추가로 나옴</c:muted>"
+      quality_gear_0: "<quality> <c:text><chance></c:text> <c:dim>일반 등급</c:dim>"
+      quality_gear_1: "<quality> <c:text><chance></c:text> <c:dim>고급 등급</c:dim>"
+      quality_gear_2: "<quality> <c:text><chance></c:text> <c:dim>희귀 등급 · 아이템 레벨 +1</c:dim>"
+      quality_gear_3: "<quality> <c:text><chance></c:text> <c:dim>희귀 등급 · 아이템 레벨 +2</c:dim>"
+      quality_gear_4: "<quality> <c:text><chance></c:text> <c:dim>영웅 등급 · 아이템 레벨 +3 · 옵션 1개 추가</c:dim>"
+      quality_stack_0: "<quality> <c:text><chance></c:text> <c:dim>기본 수량</c:dim>"
+      quality_stack_1: "<quality> <c:text><chance></c:text> <c:dim>기본 수량</c:dim>"
+      quality_stack_2: "<quality> <c:text><chance></c:text> <c:dim>기본 수량</c:dim>"
+      quality_stack_3: "<quality> <c:text><chance></c:text> <c:dim>수량 50% 추가</c:dim>"
+      quality_stack_4: "<quality> <c:text><chance></c:text> <c:dim>수량 2배</c:dim>"
+      item_level: "<c:muted>기본 아이템 레벨</c:muted> <c:text><level></c:text>"
+    qty:
+      minus: "<c:text>수량 줄이기</c:text> <c:dim><count>/<max></c:dim>"
+      plus: "<c:text>수량 늘리기</c:text> <c:dim><count>/<max></c:dim>"
+      lore:
+        - "<c:muted>제작 수량</c:muted> <c:text><count></c:text><c:dim>/<max></c:dim>"
+        - ""
+        - "<c:primary>클릭</c:primary> <c:muted>1개</c:muted>"
+        - "<c:primary>쉬프트+클릭</c:primary> <c:muted>10개</c:muted>"
+        - "<c:primary>우클릭</c:primary> <c:muted>끝까지</c:muted>"
+    button:
+      name: "<c:success>제작 시작</c:success>"
+      name_off: "<c:dim>제작 불가</c:dim>"
+      book: "<c:warning>작업대에서만 만들 수 있습니다.</c:warning>"
+      level: "<c:error>숙련도가 부족합니다.</c:error>"
+      missing: "<c:error>재료가 부족합니다.</c:error>"
+      ready: "<c:text><count>개</c:text> <c:dim>· 총 <time></c:dim>"
+    refuse:
+      ok: "<prefix><c:success>제작 대기열에 추가했습니다.</c:success>"
+      level: "<prefix><c:error>숙련도가 부족합니다.</c:error>"
+      missing: "<prefix><c:error>재료가 부족합니다.</c:error>"
+      queue_full: "<prefix><c:warning>대기열이 가득 찼습니다.</c:warning> <c:dim>최대 <size>건</c:dim>"
+      other_station: "<prefix><c:warning>다른 작업대의 제작이 진행 중입니다.</c:warning>"
+      no_character: "<prefix><c:error>캐릭터를 선택한 뒤 사용할 수 있습니다.</c:error>"
+      quantity: "<prefix><c:error>제작 수량이 올바르지 않습니다.</c:error>"
+      in_combat: "<prefix><c:warning>전투 중에는 제작할 수 없습니다.</c:warning>"
+    queue:
+      name: "<c:primary>제작 대기열</c:primary>"
+      name_idle: "<c:muted>제작 대기열</c:muted>"
+      empty: "<c:dim>비어 있음 · 최대 <size>건</c:dim>"
+      header: "<profession> <c:dim><count>/<size>건</c:dim>"
+      current: "<c:primary>▶</c:primary> <item> <c:text><done>/<total></c:text> <bar>"
+      line: "<c:dim>·</c:dim> <item> <c:text>×<total></c:text>"
+      cancel_hint:
+        - ""
+        - "<c:primary>우클릭</c:primary> <c:muted>마지막 작업 취소</c:muted>"
+        - "<c:primary>쉬프트+클릭</c:primary> <c:muted>전부 취소</c:muted>"
+    filter:
+      only: "<c:success>만들 수 있는 것만 보기</c:success>"
+      all: "<c:muted>전체 제작법 보기</c:muted>"
+      hint: "<c:primary>클릭</c:primary> <c:muted>보기 전환</c:muted>"
+    progress: "<item> <c:dim><index>/<total></c:dim> <bar> <c:dim><percent></c:dim>"
+    finished: "<c:success>제작 완료</c:success>"
+    made: "<item> <c:text>×<count></c:text> <c:dim>· <quality> · 숙련도 +<xp></c:dim>"
+    made_gear: "<item> <c:dim>· <quality> · 숙련도 +<xp></c:dim>"
+    made_saved: "<item> <c:text>×<count></c:text> <c:dim>· <quality> · 재료 절약 · 숙련도 +<xp></c:dim>"
+    masterwork_chat: "<prefix><c:legendary>걸작</c:legendary> <item>을(를) 만들었습니다."
+    cancel:
+      manual: "<c:warning>제작 취소</c:warning>"
+      moved: "<c:warning>움직여서 제작 중단</c:warning>"
+      far: "<c:warning>작업대에서 멀어져 제작 중단</c:warning>"
+      damage: "<c:warning>공격받아 제작 중단</c:warning>"
+      level: "<c:warning>숙련도가 부족해 제작 중단</c:warning>"
+      missing: "<c:warning>재료가 떨어져 제작 중단</c:warning>"
+
+  # ------------------------------------------------------------------ buffs
+  buff:
+    kind:
+      food: "<c:secondary>요리</c:secondary>"
+      elixir: "<c:secondary>탕약</c:secondary>"
+    confirm_replace: "<kind> 효과 <current> 적용 중 <c:dim>· 3초 안에 한 번 더 쓰면</c:dim> <item><c:dim>(으)로 교체</c:dim>"
+    applied: "<kind> <item> <c:dim>· <time></c:dim>"
+    refreshed: "<kind> <item> <c:dim>· 시간 갱신 <time></c:dim>"
+    replaced: "<kind> <item> <c:dim>· 교체 <time></c:dim>"
+    applied_chat: "<prefix><item> <c:dim>(<time>)</c:dim> <stats>"
+    stat: "<c:muted><stat></c:muted> <c:success><value></c:success>"
+    expired: "<item> <c:dim>효과 종료</c:dim>"
+    expiring: "<item> <c:warning><time> 남음</c:warning>"
+
+  # ------------------------------------------------------------------ overview menu
+  menu:
+    title: "전문 기술"
+    emblem: "<profession> <c:gold><level></c:gold>"
+    summary:
+      name: "<c:primary>전문 기술</c:primary> <c:dim>숙련도 합계 <total>/<max></c:dim>"
+      lore:
+        - "<c:muted>채집 기술은 들판의 광맥, 나무, 약초와</c:muted>"
+        - "<c:muted>물가의 낚시로 숙련도를 쌓습니다.</c:muted>"
+        - "<c:muted>제작 기술은 마을 작업대에서 익힙니다.</c:muted>"
+        - ""
+        - "<c:dim>25, 50, 75, 100 숙련도마다 특성 하나를 고릅니다.</c:dim>"
+    help:
+      name: "<c:primary>안내</c:primary>"
+      lore:
+        - "<c:muted>반짝이는 광맥, 약초, 나무를 우클릭하면 채집합니다.</c:muted>"
+        - "<c:muted>채집한 자리는 나에게만 비어 보이고</c:muted>"
+        - "<c:muted>시간이 지나면 다시 자랍니다.</c:muted>"
+        - ""
+        - "<c:muted>모루</c:muted> <c:dim>대장 기술</c:dim> <c:dim>·</c:dim> <c:muted>양조대</c:muted> <c:dim>연금술</c:dim>"
+        - "<c:muted>모닥불, 훈연기</c:muted> <c:dim>요리</c:dim> <c:dim>·</c:dim> <c:muted>숫돌, 지도 제작대</c:muted> <c:dim>보석 세공</c:dim>"
+        - ""
+        - "<c:muted>요리와 탕약 효과는 하나씩 함께 유지됩니다.</c:muted>"
+    kind:
+      gathering: "<c:dim>채집 기술</c:dim>"
+      crafting: "<c:dim>제작 기술</c:dim>"
+    here: "<c:muted>이 지역에서 채집 가능</c:muted>"
+    here_ok: "<c:dim>·</c:dim> <item> <c:dim><level></c:dim>"
+    here_low: "<c:dim>·</c:dim> <item> <c:error><level></c:error>"
+    perk_ready: "<c:success><milestone> 숙련 특성 선택 가능</c:success>"
+    perk_next: "<c:dim>다음 특성 <milestone></c:dim>"
+    hint:
+      crafting: "<c:primary>좌클릭</c:primary> <c:muted>제작법</c:muted> <c:dim>·</c:dim> <c:primary>우클릭</c:primary> <c:muted>숙련 특성</c:muted>"
+      gathering: "<c:primary>클릭</c:primary> <c:muted>숙련 특성</c:muted>"
+    pip:
+      name: "<c:text>숙련 특성</c:text> <c:dim><count>/4</c:dim>"
+      active: "<c:success><milestone></c:success> <c:text><perk></c:text>"
+      inactive: "<c:dim><milestone> <perk> · 숙련도 미달</c:dim>"
+      ready: "<c:success><milestone> 선택 가능</c:success>"
+      locked: "<c:dim><milestone> 잠김</c:dim>"
+      hint: "<c:primary>클릭</c:primary> <c:muted>특성 보기</c:muted>"
+    buff:
+      name: "<kind> <c:muted>효과</c:muted>"
+      empty_name: "<kind> <c:dim>효과 없음</c:dim>"
+      empty_food:
+        - "<c:muted>요리를 먹으면 일정 시간 능력치가 오릅니다.</c:muted>"
+        - "<c:dim>요리 효과는 한 번에 하나만 유지됩니다.</c:dim>"
+      empty_elixir:
+        - "<c:muted>탕약을 마시면 일정 시간 능력치가 오릅니다.</c:muted>"
+        - "<c:dim>탕약 효과는 한 번에 하나만 유지됩니다.</c:dim>"
+      item: "<item>"
+      stats: "<stats>"
+      left: "<bar> <c:text><time></c:text> <c:dim>남음</c:dim>"
+
+  # ------------------------------------------------------------------ mastery
+  mastery:
+    title: "<profession> 숙련 특성"
+    info:
+      - "<c:muted>숙련도 25, 50, 75, 100마다</c:muted>"
+      - "<c:muted>두 특성 중 하나를 고릅니다.</c:muted>"
+      - "<c:dim>숙련도가 다시 내려가면 그 단계 특성은 꺼집니다.</c:dim>"
+    help:
+      name: "<c:primary>특성 바꾸기</c:primary>"
+      lore:
+        - "<c:muted>이미 고른 특성은 골드를 내고 바꿀 수 있습니다.</c:muted>"
+        - "<c:dim>단계가 높을수록 비용이 큽니다.</c:dim>"
+    marker:
+      name: "<c:text>숙련도 <milestone></c:text>"
+      ready: "<c:success>특성 선택 가능</c:success> <c:dim>· 현재 <level></c:dim>"
+      done: "<c:muted>특성 선택 완료</c:muted> <c:dim>· 현재 <level></c:dim>"
+      locked: "<c:dim>숙련도 <milestone>에 열림 · 현재 <level></c:dim>"
+      reset: "<c:muted>바꾸는 비용</c:muted> <c:gold><cost> 골드</c:gold>"
+    effect: "<c:muted>효과</c:muted> <effect>"
+    state:
+      chosen: "<c:success>✔ 선택한 특성</c:success>"
+      locked: "<c:dim>숙련도 <milestone>에 열림</c:dim>"
+      choose: "<c:primary>클릭</c:primary> <c:muted>이 특성 선택</c:muted>"
+      switch: "<c:primary>클릭</c:primary> <c:muted>이 특성으로 바꾸기</c:muted> <c:gold><cost> 골드</c:gold>"
+    confirm:
+      title: "숙련 특성"
+      heading: "<milestone> 숙련 · <perk>"
+      body: "<c:muted>이 특성을 고릅니다. 나중에 골드를 내고 바꿀 수 있습니다.</c:muted>"
+      body_switch: "<c:muted>지금 특성을 버리고 바꿉니다. 비용</c:muted> <c:gold><cost> 골드</c:gold>"
+      ok: "선택"
+    stale: "<prefix><c:warning>상태가 바뀌었습니다. 다시 확인하십시오.</c:warning>"
+    no_gold: "<prefix><c:error>골드가 부족합니다.</c:error> <c:dim>필요 <cost> 골드</c:dim>"
+    chosen: "<prefix><profession> 특성 <c:success><perk></c:success>을(를) 골랐습니다."
+
+  perk_effect:
+    gather_speed: "<c:success>채집 속도 +<value></c:success>"
+    yield_double: "<c:success><value> 확률로 채집량 2배</c:success>"
+    rare_find: "<c:success>희귀 재료 확률 +<value></c:success>"
+    node_respawn: "<c:success>다시 자라는 시간 -<value></c:success>"
+    bite_speed: "<c:success>입질 대기 시간 -<value></c:success>"
+    profession_xp: "<c:success>숙련도 획득량 +<value></c:success>"
+    craft_speed: "<c:success>제작 속도 +<value></c:success>"
+    masterwork: "<c:success>걸작 확률 +<value></c:success>"
+    material_save: "<c:success><value> 확률로 재료 절반만 소모</c:success>"
+    quality_bonus: "<c:success>품질 보정 +<value></c:success>"
+    bonus_output: "<c:success><value> 확률로 결과물 1개 추가</c:success>"
+
+  # ------------------------------------------------------------------ admin
+  admin:
+    rescan: "<prefix>불러온 청크 다시 검사 · 대기 <chunks>개"
+    unknown_profession: "<prefix><c:error>알 수 없는 전문 기술: <id></c:error>"
+    no_character: "<prefix><c:error><player>: 선택한 캐릭터 없음</c:error>"
+    players_only: "<prefix><c:error>플레이어만 쓸 수 있습니다.</c:error>"
+    level_set: "<prefix><player> <profession> 숙련도 <c:gold><level></c:gold>(으)로 설정"
+    xp_added: "<prefix><player> <profession> 경험치 +<xp> <c:dim>· 숙련도 <level></c:dim>"
+    info_header: "<prefix><c:primary><player></c:primary> 전문 기술"
+    info_line: "<c:dim>·</c:dim> <profession> <c:gold><level></c:gold> <c:dim><xp>/<next> · 특성 [<perks>]</c:dim>"
+    info_buff: "<c:dim>·</c:dim> <c:muted><kind></c:muted> <item> <c:dim><seconds>초</c:dim>"
+    perks_reset: "<prefix><player> <profession> 특성 초기화"
+    buffs_cleared: "<prefix><player> 요리, 탕약 효과 제거"
+    nodes_info: "<prefix>채집 정의 <defs> · 낚시 <tables> · 제작법 <recipes> · 버프 <buffs><newline><c:dim>색인 청크 <chunks> · 노드 <indexed> · 검사 대기 <pending> · 채집 기록 <depleted></c:dim>"
+    nodes_line: "<c:dim>·</c:dim> <profession> <c:text><count></c:text>"
+    near_line: "<c:dim>·</c:dim> <c:text><node></c:text> <c:dim><x> <y> <z></c:dim>"
+    near_summary: "<prefix>반경 안 노드 <count>개 <c:dim>· 바라보는 블록 <target></c:dim>"

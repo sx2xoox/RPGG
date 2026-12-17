@@ -1,0 +1,45 @@
+# RESONA - 메인 퀘스트 의뢰인 NPC (quest 모듈 소유). 형식: docs/modules/npc.md §3.1
+# 자리: 공명 신전(waystone) 기준 [dx, dz] 오프셋. 신전 7x7 바깥이 되도록 5칸 이상 띄운다.
+# 대사는 voice 카드를 보고 쓴다 (docs/WRITING.md §4). 퀘스트 대사는 content/quests 에 있다.
+
+# ---------------------------------------------------------------- 속삭이는 들판: 갈대피리 마을 촌장
+brita:
+  name: 브리타
+  role: 갈대피리 마을 촌장
+  zone: whispering_fields
+  place: 길섶 신전 앞
+  location: {waystone: fields_wayside, offset: [-8, -6]}
+  skin: {model: slim, fallback: makena}
+  equipment:
+    main_hand: {material: STRING}
+  gestures: {swing: [160, 320]}
+  dialogue: brita
+  voice:
+    age: 50대
+    origin: 갈대피리 마을 촌장 집안 삼 대째, 빵 화덕을 직접 지킴
+    register: 충청 말씨가 섞인 느긋한 반말. 화가 나면 오히려 존댓말이 됨
+    tics: ["그려, 그려", 매듭 끈으로 셈, 밀가루 값을 외워서 말함]
+    wants: 첫서리 전에 북쪽 길을 열어 밀가루를 항구로 보내는 것
+    fears: 젊은 사람들이 항구로 떠나 마을이 비는 것
+    avoid: 영웅 대접, 서두르는 말
+
+# ---------------------------------------------------------------- 유리 사구: 유리 상회 오아시스 지부장
+selma:
+  name: 셀마
+  role: 유리 상회 지부장
+  zone: glass_dunes
+  place: 오아시스 대상관
+  location: {waystone: dunes_oasis, offset: [8, -6]}
+  skin: {model: slim, fallback: noor}
+  equipment:
+    main_hand: {material: GOLD_NUGGET}
+  gestures: {swing: [200, 400]}
+  dialogue: selma
+  voice:
+    age: 40대
+    origin: 유리 상회 오아시스 지부, 낙타 셋으로 장사를 시작함
+    register: 정중한 하십시오체. 값 얘기가 나오면 말이 빨라짐
+    tics: [금 조각을 손가락 사이로 굴림, "그건 장부에 없습니다", 세실을 '본점 그분'이라고 부름]
+    wants: 오아시스 지부를 본점보다 크게 키우는 것
+    fears: 본점 감사관이 낙타를 타고 오는 날
+    avoid: 솔직한 사과, 감상

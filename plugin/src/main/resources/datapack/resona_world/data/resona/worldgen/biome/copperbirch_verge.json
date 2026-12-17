@@ -1,0 +1,72 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:rabbit",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:fox",
+              "weight": 2
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#d8caa8",
+    "minecraft:visual/sky_color": "#90b2e8",
+    "minecraft:visual/water_fog_color": "#3a3a2a"
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "dry_foliage_color": "#8a4a1a",
+    "foliage_color": "#a8803a",
+    "grass_color": "#9aa452",
+    "water_color": "#7a8a6a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:verge_trees",
+      "minecraft:patch_red_shrub",
+      "minecraft:wildflowers_birch_forest",
+      "minecraft:patch_grass_forest",
+      "minecraft:patch_leaf_litter"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.65
+}

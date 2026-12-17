@@ -1,0 +1,167 @@
+# RESONA - 서브 퀘스트: 잿빛 늪 (Lv.55–70). 메인 5장은 docs/modules/quest_chapters.md 참고(예정).
+
+mire_new_oar:
+  type: side
+  order: 1
+  title: 늪이 가져간 노
+  summary: 모르의 노 하나를 늪 속 무언가가 잡아당겨 가져갔다.
+  description:
+    - 모르는 두꺼비였을 거라고 했다. 큰 두꺼비. 그렇다고 해 두자고. 역병 두꺼비들은 물에 뜬 건 뭐든 삼킨다.
+  giver: mor
+  level: 57
+  zone: ashen_mire
+  offer:
+    lines:
+      - "노가 하나야. 하나로 저으면 배가 제자리에서 돌아. 손님들이 멀미를 해. 멀미하면 뱃삯을 안 내."
+      - "역병 두꺼비 배 속에 있을 거야. 그놈들은 물에 뜬 건 다 삼켜. 노도, 재도, 사람도. 마지막 건 농담이야. 반쯤."
+  progress:
+    lines:
+      - "두꺼비 등에 묻은 진물 조심해. 묻으면 살이 잿빛이 돼. 나처럼. 이건 원래 내 색이야."
+  complete:
+    lines:
+      - "이거 내 노 맞네. 이빨 자국까지 있어. 두꺼비가 씹다 뱉었구먼."
+      - "다음엔 반값으로 태워 줄게. 살아 돌아왔으니까. 약속은 약속이야."
+  stages:
+    - id: oar
+      journal: 역병 두꺼비를 잡아 모르의 노를 찾는다.
+      objectives:
+        - type: kill
+          mob: plague_toad
+          count: 8
+          text: 역병 두꺼비 처치
+        - type: kill
+          mob: plague_toad
+          count: 1
+          chance: 0.2
+          text: 모르의 노 찾기
+  rewards:
+    xp_share: 0.35
+    gold: 300
+    gold_per_level: 10
+    items:
+      - health_potion_mire:3
+
+mire_toad_glands:
+  type: side
+  order: 2
+  title: 사흘 말린 진물
+  summary: 보리는 두꺼비 진물을 사흘 말리면 상처 붙이는 약이 된다고 믿는다.
+  description:
+    - 아직 확실하지는 않다. 보리는 확실해지면 항구 물약상 피오에게 팔겠다고 했다. 분비샘 세 개가 있어야 한 번 달여 볼 수 있다.
+  giver: bori
+  level: 60
+  zone: ashen_mire
+  offer:
+    lines:
+      - "워메, 마침 잘 왔네. 역병 두꺼비 분비샘 시 개만 구해 줘. 사흘 말려서 달여 볼 거여."
+      - "잘 되면 상처 붙이는 약이 되는 거고, 안 되면… 안 되는 거제. 그건 그때 생각하자고."
+  progress:
+    lines:
+      - "분비샘은 맨손으로 만지지 마. 장갑 껴. 장갑 없으면 나뭇잎이라도. 늪쑥 말고. 늪쑥도 독이여."
+  complete:
+    lines:
+      - "시 개. 이걸로 한 솥은 달이겄네. 사흘 뒤에 와. 아니, 닷새. 사흘은 내가 견딜 자신이 없어. 냄새가."
+      - "약이 되면 니 이름 붙여 줄까? …농담이여. 내 이름 붙일 거여."
+  stages:
+    - id: glands
+      journal: 역병 두꺼비 분비샘 세 개를 모아 보리에게 건넨다.
+      objectives:
+        - type: collect
+          item: toad_gland
+          count: 3
+          consume: true
+          text: 역병 두꺼비 분비샘 모으기
+  rewards:
+    xp_share: 0.35
+    gold: 320
+    gold_per_level: 10
+    reputation: {wildbloom: 30}
+    items:
+      - mana_potion_mire:3
+
+mire_thirty_seven:
+  type: side
+  order: 3
+  title: 서른일곱 번
+  summary: 밤마다 늪 바닥에서 종이 서른일곱 번 울린다. 모르는 누가 친다고 믿는다.
+  description:
+    - 모르는 밤마다 종소리를 세었다. 하루도 틀리지 않고 서른일곱 번. 가라앉은 예배당 근처에서 재투성이 종지기들이 종을 흔들고 다닌다.
+  giver: mor
+  level: 64
+  zone: ashen_mire
+  requires:
+    quests: [mire_new_oar]
+  offer:
+    lines:
+      - "밤마다 서른일곱 번. 하루도 안 틀려. 사람이 치는 거야. 누가 밑에서. 그 생각 하면 노를 못 젓겠어."
+      - "가라앉은 예배당 쪽에 재투성이 종지기들이 돌아다녀. 손에 종을 들고. 그놈들 짓이면 차라리 좋겠어. 그럼 사람은 아니니까."
+  progress:
+    lines:
+      - "예배당은 반쯤 물에 잠겼어. 종탑만 나와 있어. 거기서 나는 소린지는 몰라."
+  complete:
+    lines:
+      - "어젯밤엔 서른한 번이었어. 여섯 번이 줄었네. 종지기 여섯을 쓰러뜨렸다고? 계산이 맞네."
+      - "남은 서른한 번은 누가 치는 거지. …됐어. 그건 묻지 말자. 노는 두 개가 됐으니까."
+  stages:
+    - id: chapel
+      journal: 가라앉은 예배당에 가 보고 근처를 도는 재투성이 종지기들을 쓰러뜨린다.
+      objectives:
+        - type: reach
+          poi: drowned_chapel
+          text: 가라앉은 예배당 도착
+          marker: {poi: drowned_chapel}
+        - type: kill
+          mob: ash_bellringer
+          count: 6
+          text: 재투성이 종지기 처치
+  rewards:
+    xp_share: 0.45
+    gold: 360
+    gold_per_level: 11
+    reputation: {bellwardens: 25}
+
+mire_witch_recipe:
+  type: side
+  order: 4
+  title: 오두막 마녀의 약초 장부
+  summary: 오두막 마녀들은 보리보다 독초를 잘 안다. 장부가 있다는 소문이다.
+  description:
+    - 보리는 마녀들이 자기보다 독초를 잘 안다는 걸 인정하기 싫어한다. 그래도 장부는 보고 싶어 한다. 마을에서 쫓겨난 사람끼리 배울 건 배워야 한다고.
+  giver: bori
+  level: 66
+  zone: ashen_mire
+  requires:
+    quests: [mire_toad_glands]
+  offer:
+    lines:
+      - "오두막 마녀들 있잖여. 그것들이 나보다 독초를 잘 알어. 인정하기 싫은디, 사실이여."
+      - "약초 장부를 들고 다닌대. 몇 쪽만 구해 와. 배울 건 배워야제. 마을에서 쫓겨난 사람끼리."
+  progress:
+    lines:
+      - "마녀들은 솥 옆에 있어. 솥은 건드리지 마. 뭐가 들었는지 나도 몰라. 알고 싶지도 않고."
+  complete:
+    lines:
+      - "워메, 이것 봐. 재고사리를 물에 안 담그고 불에 굽네. 이렇게 하면 독이 빠진당가? …빠지겄네."
+      - "이 장부는 내가 가질게. 대신 다음 물약은 반값이여. 아니, 삼 할 깎아 줄게. 반값은 너무했어."
+  stages:
+    - id: pages
+      journal: 오두막 마녀들을 쓰러뜨리고 약초 장부 쪽을 모아 보리에게 가져간다.
+      objectives:
+        - type: kill
+          mob: mire_witch
+          count: 6
+          text: 오두막 마녀 처치
+        - type: kill
+          mob: mire_witch
+          count: 3
+          chance: 0.4
+          text: 약초 장부 쪽 모으기
+  rewards:
+    xp_share: 0.5
+    gold: 400
+    gold_per_level: 12
+    reputation: {wildbloom: 30}
+    choice:
+      - {item: ring_mire, rarity: rare}
+      - {item: amulet_mire, rarity: rare}
+      - {item: relic_mire, rarity: rare}

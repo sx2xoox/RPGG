@@ -1,0 +1,77 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.snowy_slopes"
+      }
+    },
+    "minecraft:audio/music_volume": 0.8,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:rabbit",
+              "weight": 3
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:snowflake"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.001
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#ece8dc",
+    "minecraft:visual/sky_color": "#acc6ec",
+    "minecraft:visual/water_fog_color": "#22396a"
+  },
+  "carvers": [],
+  "downfall": 0.2,
+  "effects": {
+    "foliage_color": "#8a9a80",
+    "grass_color": "#a8a888",
+    "water_color": "#3a78a8"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:dry_grass_sparse",
+      "resona:dead_bush_rare"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.2
+}

@@ -1,0 +1,17 @@
+{
+  "features": [
+    {
+      "data": "minecraft:pale_oak_checked",
+      "weight": 55
+    },
+    {
+      "data": "minecraft:spruce_on_snow",
+      "weight": 35
+    },
+    {
+      "data": "minecraft:pine_on_snow",
+      "weight": 25
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

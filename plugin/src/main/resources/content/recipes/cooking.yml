@@ -1,0 +1,164 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 요리: 30분 능력치 요리. 공격형(피해·치명타 피해)과 방어형(생명력·방어) 두 갈래.
+
+cook_grilled_mackerel:
+  profession: cooking
+  category: food
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {mackerel: 2, song_grass: 1}
+  output: {item: grilled_mackerel, amount: 2}
+
+cook_steamed_crucian:
+  profession: cooking
+  category: food
+  level: 4
+  time: 3
+  xp: 30
+  ingredients: {crucian_carp: 2, pale_chub: 2}
+  output: {item: steamed_crucian, amount: 2}
+
+cook_catfish_stew:
+  profession: cooking
+  category: food
+  level: 10
+  time: 3
+  xp: 60
+  ingredients: {catfish: 2, parasol_mushroom: 1}
+  output: {item: catfish_stew, amount: 2}
+
+cook_mandarin_fish_steam:
+  profession: cooking
+  category: food
+  level: 13
+  time: 3
+  xp: 60
+  ingredients: {mandarin_fish: 2, parasol_mushroom: 2}
+  output: {item: mandarin_fish_steam, amount: 2}
+
+cook_carp_skewer:
+  profession: cooking
+  category: food
+  level: 22
+  time: 3
+  xp: 110
+  ingredients: {carp: 2, cactus_bloom: 1}
+  output: {item: carp_skewer, amount: 2}
+
+cook_fried_gudgeon:
+  profession: cooking
+  category: food
+  level: 25
+  time: 3
+  xp: 110
+  ingredients: {sand_gudgeon: 3, cactus_bloom: 1}
+  output: {item: fried_gudgeon, amount: 2}
+
+cook_fried_smelt:
+  profession: cooking
+  category: food
+  level: 35
+  time: 3
+  xp: 180
+  ingredients: {smelt: 3, parasol_mushroom: 1}
+  output: {item: fried_smelt, amount: 2}
+
+cook_lenok_soup:
+  profession: cooking
+  category: food
+  level: 38
+  time: 3
+  xp: 180
+  ingredients: {lenok: 2, parasol_mushroom: 2}
+  output: {item: lenok_soup, amount: 2}
+
+cook_glazed_eel:
+  profession: cooking
+  category: food
+  level: 48
+  time: 3
+  xp: 280
+  ingredients: {eel: 2, mire_peat: 1}
+  output: {item: glazed_eel, amount: 2}
+
+cook_snakehead_broth:
+  profession: cooking
+  category: food
+  level: 51
+  time: 3
+  xp: 280
+  ingredients: {snakehead: 2, parasol_mushroom: 2}
+  output: {item: snakehead_broth, amount: 2}
+
+cook_smoked_cavefish:
+  profession: cooking
+  category: food
+  level: 60
+  time: 3
+  xp: 420
+  ingredients: {blind_cavefish: 2, mire_peat: 1}
+  output: {item: smoked_cavefish, amount: 2}
+
+cook_lamprey_hotpot:
+  profession: cooking
+  category: food
+  level: 63
+  time: 3
+  xp: 420
+  ingredients: {lamprey: 2, lantern_mushroom: 2}
+  output: {item: lamprey_hotpot, amount: 2}
+
+cook_grilled_trout:
+  profession: cooking
+  category: food
+  level: 72
+  time: 3
+  xp: 600
+  ingredients: {trout: 2, lantern_mushroom: 1}
+  output: {item: grilled_trout, amount: 2}
+
+cook_braised_masu:
+  profession: cooking
+  category: food
+  level: 75
+  time: 3
+  xp: 600
+  ingredients: {masu_salmon: 2, lantern_mushroom: 1, windflower: 1}
+  output: {item: braised_masu, amount: 2}
+
+cook_golden_carp_sashimi:
+  profession: cooking
+  category: food
+  level: 85
+  time: 3
+  xp: 850
+  ingredients: {golden_carp: 1, trout: 2}
+  output: {item: golden_carp_sashimi, amount: 2}
+
+cook_ginseng_carp_steam:
+  profession: cooking
+  category: food
+  level: 88
+  time: 3
+  xp: 850
+  ingredients: {golden_carp: 1, wild_ginseng: 1, carp: 2}
+  output: {item: ginseng_carp_steam, amount: 2}
+
+cook_harbor_grill_platter:
+  profession: cooking
+  category: food
+  level: 15
+  time: 3
+  xp: 60
+  ingredients: {mackerel: 2, horse_mackerel: 2, crucian_carp: 1}
+  output: {item: harbor_grill_platter, amount: 2}
+
+cook_mushroom_hotpot:
+  profession: cooking
+  category: food
+  level: 40
+  time: 3
+  xp: 180
+  ingredients: {parasol_mushroom: 4, catfish: 1, lenok: 1}
+  output: {item: mushroom_hotpot, amount: 2}

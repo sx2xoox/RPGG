@@ -1,0 +1,72 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.meadow"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sheep",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:chicken",
+              "weight": 4
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#cfe2f5",
+    "minecraft:visual/sky_color": "#7fb0ff",
+    "minecraft:visual/water_fog_color": "#2a5f8f"
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "foliage_color": "#6aa83a",
+    "grass_color": "#86bf55",
+    "water_color": "#3a8fd6"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:coast_trees",
+      "minecraft:patch_bush",
+      "minecraft:flower_default",
+      "resona:meadow_grass",
+      "minecraft:patch_sugar_cane",
+      "resona:seagrass_patchy"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.7
+}

@@ -1,0 +1,137 @@
+# RESONA - 의뢰 게시판: 무너진 종탑 (Lv.85–100). 형식: docs/modules/quest.md §5
+# 일일 의뢰 6종, 주간 의뢰 5종(정예·우두머리는 지역 상위 레벨에만). group 이 같은 의뢰는 한 게시판에 함께 걸리지 않는다.
+# 골드·경험치·증표는 modules/quest.yml bounty.daily / bounty.weekly 기본값(레벨 비례)을 쓴다.
+
+bounty_belfry_patrol:
+  kind: weekly
+  title: 선착장 방어
+  summary: "이번 주 상륙대 교대까지 선착장 방어 요청. 기사단 선착장"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_zealot, count: 20, text: 침묵교단 광신도 처치}
+    - {type: kill, mob: hush_crossbowman, count: 12, text: 종탑 석궁병 처치}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_belfry_seals:
+  kind: weekly
+  title: 서약 인장 회수
+  summary: "광신도들의 침묵 서약 인장 회수. 기록하십시오. 세엘"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: collect, item: silent_vow_seal, count: 6, consume: true, text: 침묵 서약 인장 회수}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_belfry_zealots:
+  kind: daily
+  title: 광신도 물리기
+  summary: "선착장 종을 광신도가 노림. 종지기 기사 세엘"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_zealot, count: 12, text: 침묵교단 광신도 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_belfry_cantors:
+  kind: daily
+  title: 독창자
+  summary: "독창자 노래가 들리면 귀가 먹먹해짐. 기록하십시오. 세엘"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_cantor, count: 6, text: 교단 독창자 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_belfry_embers:
+  kind: daily
+  title: 식지 않은 조각
+  summary: "종 조각이 굴러다니며 불을 붙임. 밀수꾼 루포"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: bell_ember, count: 8, text: 식지 않은 종 조각 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_belfry_executioners:
+  kind: daily
+  title: 망나니
+  summary: "망나니가 선착장 길목에 섬. 기사단 선착장"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_executioner, count: 6, text: 망나니 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_belfry_gargoyles:
+  kind: daily
+  title: 종탑 가고일
+  summary: "가고일이 하늘섬 다리를 부숨. 밀수꾼 루포"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: belfry_gargoyle, count: 8, text: 종탑 가고일 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_belfry_crossbows:
+  kind: daily
+  title: 종탑 석궁병
+  summary: "석궁병 순찰 사이가 짧아짐. 장사가 안 됨. 루포"
+  zone: fallen_belfry
+  levels: [87, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_crossbowman, count: 8, text: 종탑 석궁병 처치}
+  rewards:
+    reputation: {bellwardens: 15}
+
+bounty_belfry_echoes:
+  kind: weekly
+  title: 떠도는 유언
+  summary: "밤이 없는데 유언이 떠돎. 무덤 쪽. 종지기 기사 세엘"
+  zone: fallen_belfry
+  levels: [85, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_echo, count: 12, text: 떠도는 유언 처치}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_belfry_elites:
+  kind: weekly
+  title: 변절 기사와 성가대장
+  summary: "변절 기사와 성가대장이 함께 순찰함. 기사단 선착장"
+  zone: fallen_belfry
+  levels: [92, 100]
+  weight: 10
+  objectives:
+    - {type: kill, mob: hush_vanguard, text: 변절 기사 처치}
+    - {type: kill, mob: grand_cantor, text: 성가대장 처치}
+  rewards:
+    reputation: {bellwardens: 50}
+
+bounty_belfry_serban:
+  kind: weekly
+  title: 대주교 세르반
+  summary: "대주교가 성가대석에서 내려옴. 기사단 마지막 상륙대"
+  zone: fallen_belfry
+  levels: [97, 100]
+  weight: 8
+  objectives:
+    - {type: kill, mob: archbishop_serban, text: 대주교 세르반 처치}
+  rewards:
+    reputation: {bellwardens: 50}

@@ -99,11 +99,13 @@ def K(*maps):
 
 # ============================================================================ heavy (vanguard): hounskull great helm
 def heavy_vanguard():
-    """Frost-steel hounskull: a closed can with a stepped crown and a swept ice-steel crest, and a visor that
-    projects forward in two steps to a blunt snout (the profile reads as a beak at any distance). The eye
-    slits sit on the visor's upper face either side of the snout; breaths only on the wearer's right side of
-    the snout (asymmetry, a working detail). A lobster neck guard flares over the nape. Rime (frost.2) only on
-    upward ledges; every plate darkens toward its lower edge."""
+    """Frost-steel hounskull: a closed can with a stepped crown and a swept ice-steel comb, and a visor that
+    projects forward in two steps to a blunt beak. ONE sight slit runs unbroken across the visor and around
+    the beak (two separate eye holes either side of a projection read as a face with a nose - the first
+    in-game review); the beak's ridge carries on up from the brow. Breaths are a small cluster of holes on
+    the wearer's right cheek only (asymmetry, a working detail), never on the beak's front (two dots there
+    read as nostrils). A lobster neck guard flares over the nape. Rime (frost.2) only on upward ledges;
+    every plate darkens toward its lower edge."""
     k = K(STEEL)
     m = Model("armor/heavy_helmet_tundra")
     # can: 8 x 8 (y 4..12, the vanilla shell: it must enclose the skin's hat layer 4.4..11.6 or hair shows
@@ -162,27 +164,28 @@ def heavy_vanguard():
                     122221
                     222222
                  """, k), "down": "skip"})
-    # visor plate: 8 x 4 (y 5..9), 0.5 proud. Row y8-9 = brow (rimed), y7-8 = eye slits beside the snout.
+    # visor plate: 8 x 4 (y 5..9), 0.5 proud. Row y8-9 = brow, y7-8 = the sight slit (continues across the
+    # beak), y5-7 = cheeks; breaths on the wearer's right cheek (north face column 0 = +x = wearer's right)
     m.add((4, 5, 3.5), (12, 9, 4), name="visor",
           faces={"north": drawn("""
-                    1wwwwww1
-                    3kk22kk3
-                    32222223
-                    43333334
+                    21111112
+                    4kkkkkk4
+                    k3k22223
+                    3k333334
                  """, k), "up": drawn("wwwwwwww", k), "down": drawn("44444444", k),
-                 "east": drawn("1\n3\n3\n4", k), "west": drawn("1\n3\n3\n4", k)})
-    # snout, two steps: 4 x 2 x 1 then 2 x 2 x 1; breaths on the wearer's right (+x, the left of the face
-    # as drawn from outside)
-    m.add((6, 5, 2.5), (10, 7.5, 3.5), name="snout1",
+                 "east": drawn("2\nk\n3\n4", k), "west": drawn("2\nk\n3\n4", k)})
+    # beak, two steps: 4 x 4 x 1 (its top continues the brow) then 2 x 3 x 1; the slit wraps round both
+    m.add((6, 5, 2.5), (10, 9, 3.5), name="beak1",
           faces={"north": drawn("""
-                    1ww1
-                    k2k2
-                    3333
+                    2112
+                    kkkk
+                    3223
+                    4334
                  """, k), "up": drawn("wwww", k), "down": drawn("4444", k),
-                 "east": drawn("1\n2\n3", k), "west": drawn("1\n3\n4", k)})
-    m.add((7, 5, 1.5), (9, 7, 2.5), name="snout2",
-          faces={"north": drawn("w1\n32", k), "up": drawn("ww", k), "down": drawn("44", k),
-                 "east": drawn("1\n3", k), "west": drawn("1\n3", k)})
+                 "east": drawn("1\nk\n2\n3", k), "west": drawn("2\nk\n3\n4", k)})
+    m.add((7, 5, 1.5), (9, 8, 2.5), name="beak2",
+          faces={"north": drawn("kk\n1w\n23", k), "up": drawn("ww", k), "down": drawn("44", k),
+                 "east": drawn("k\n1\n3", k), "west": drawn("k\n2\n4", k)})
     # lobster neck guard: two lames at the back, the lower one flaring out over the nape
     m.add((4, 4, 11), (12, 5, 12.5), name="nape1",
           faces={"south": drawn("1wwwwww1", k), "up": drawn("11111111\nw111111w", k), "down": "skip",
@@ -191,50 +194,67 @@ def heavy_vanguard():
           faces={"south": drawn("13333331", k), "up": drawn("22222222\n1wwwwww1", k),
                  "down": drawn("44444444\n44444444", k), "east": drawn("33", k), "west": drawn("33", k),
                  "north": drawn("44444444", k)})
-    # crest: a steel fin with a rimed spine, tall at the brow and sweeping down to the back
-    m.add((7.5, 13, 4.5), (8.5, 15, 7.5), name="crest_front",
-          faces={"east": drawn("ww1\n123", k), "west": drawn("1ww\n321", k),
-                 "north": drawn("w\n2", k), "up": drawn("w\nw\nw", k), "south": drawn("1\n3", k)})
-    m.add((7.5, 13, 7.5), (8.5, 14, 11.5), name="crest_back",
-          faces={"east": drawn("1123", k), "west": drawn("3211", k), "up": drawn("w\n1\n1\n2", k),
-                 "south": drawn("3", k)})
+    # comb: a steel fin with a rimed spine, tallest over the brow and sweeping down to the back in three
+    # steps (the side profile reads at 25 m; one step read as a stub)
+    m.add((7.5, 13, 5), (8.5, 16, 7), name="comb_front",
+          faces={"east": drawn("1w\n21\n32", k), "west": drawn("w1\n12\n23", k),
+                 "north": drawn("w\n1\n2", k), "up": drawn("w\nw", k), "south": drawn("1\n2\n3", k)})
+    m.add((7.5, 13, 7), (8.5, 15, 10), name="comb_mid",
+          faces={"east": drawn("w11\n322", k), "west": drawn("11w\n223", k), "up": drawn("w\n1\n1", k),
+                 "south": drawn("1\n3", k), "north": "skip"})
+    m.add((7.5, 13, 10), (8.5, 14, 11), name="comb_back",
+          faces={"east": drawn("2", k), "west": drawn("2", k), "up": drawn("1", k),
+                 "south": drawn("3", k), "north": "skip"})
     m.display = HEAD_DISPLAY
-    return m, ("Frost-steel hounskull great helm (vanguard / heavy hero): stepped crown, swept crest, visor projecting "
-               "to a blunt two-step snout with eye slits beside it, breaths on one side, lobster neck guard.")
+    return m, ("Frost-steel hounskull great helm (vanguard / heavy hero): stepped crown, swept three-step comb, visor "
+               "projecting to a two-step beak with one unbroken sight slit, breaths on one cheek, lobster neck guard.")
 
 
 # ============================================================================ heavy (cantor): bell helm
 def heavy_cantor():
-    """Bell helm: the helm IS a bell - a straight waist (can), a rounded shoulder stepping in, a crown with
-    the hanging loop (canon) on top, and a flared lip ring proud of the can at the bottom. T-shaped visor
-    (eye slit + a vertical breath slit = the crack of the First Toll). Bronze (bell metal) only on the lip,
-    the sound-bow band and the crown loop; the can stays frost steel (band identity)."""
+    """Bell helm: the helm IS a bell - a straight waist (can), a shoulder stepping in twice, the hanging loop
+    (canon) on top, and a mouth that flares out in two rings at the bottom. T-shaped visor (eye slit + a
+    vertical breath slit = the crack of the First Toll). Bronze (bell metal) only where a bell is thickest
+    and where it hangs: the sound bow (lowest waist row + the two lip rings) and the canon. Steel from the
+    sound bow up to the crown in one run: alternating bronze/steel bands up the crown read as a stacked cake
+    in the first review. Bronze is drawn as metal, not wood: bronze.2 body, bronze.3 only on the lit rim and
+    a single glint, bronze.1/0 below - a body of bronze.3 read as pale timber."""
     k = K(STEEL, BRONZE)
     m = Model("armor/heavy_helmet_tundra__cantor")
     # waist up to y 12 (the shell top): the hat layer of the skin (4.4..11.6) must stay inside, so the bell's
     # taper (shoulder, crown, loop) sits above the head
     front = drawn("""
-        CBBBBBBC
-        DCCCCCCD
+        21111112
+        32222223
         32222223
         3kkkkkk3
         322kk223
         322kk223
         3333k333
-        33333333
+        DCCBCCCD
     """, k)
     side = drawn("""
-        CBBBBBBC
-        DCCCCCCD
+        21111112
+        32222223
         32222223
         32222223
         32222223
         33222233
         33333333
+        DCCCBCCD
+    """, k)
+    back = drawn("""
+        21111112
+        32222223
+        32222223
+        32222223
+        33222233
+        33322333
         33333333
+        DCCCCCCD
     """, k)
     m.add((4, 4, 4), (12, 12, 12), name="waist",
-          faces={"north": front, "south": side, "east": side, "west": side, "down": solid(8, 8, "ink.1"),
+          faces={"north": front, "south": back, "east": side, "west": side, "down": solid(8, 8, "ink.1"),
                  "up": drawn("""
                     w111111w
                     1......1
@@ -245,42 +265,31 @@ def heavy_cantor():
                     1......1
                     w111111w
                  """.replace(".", "2"), k)})
-    # shoulder: 6x1x6 stepping in
+    # shoulder: 6x1x6 then 4x1x4, stepping in (one material, rime on each ledge)
     sh = drawn("w1111w", k)
     m.add((5, 12, 5), (11, 13, 11), name="shoulder",
-          faces={"north": sh, "south": sh, "east": sh, "west": sh, "down": "skip",
+          faces={"north": sh, "south": drawn("122221", k), "east": sh, "west": sh, "down": "skip",
                  "up": drawn("""
                     w1111w
-                    122221
-                    122221
-                    122221
-                    122221
+                    1....1
+                    1....1
+                    1....1
+                    1....1
                     w1111w
-                 """, k)})
-    # crown 4x1x4 + canon loop (bronze)
+                 """.replace(".", "2"), k)})
     m.add((6, 13, 6), (10, 14, 10), name="crown",
-          faces={"north": drawn("BBBC", k), "south": drawn("CCCD", k), "east": drawn("BBBC", k),
-                 "west": drawn("CBBB", k), "up": drawn("BBBB\nBCCB\nBCCB\nBBBB", k), "down": "skip"})
+          faces={"north": drawn("1ww1", k), "south": drawn("2112", k), "east": drawn("1ww1", k),
+                 "west": drawn("1ww1", k), "up": drawn("1ww1\nw11w\nw11w\n1ww1", k), "down": "skip"})
+    # canon: the bronze hanging loop (the cut-out keeps it a loop, not a knob)
     m.add((7, 14, 7.5), (9, 15.5, 8.5), name="canon",
           faces={"north": drawn("BC\nC_", k),
-                 "south": drawn("CB\n_C", k), "up": drawn("BB", k), "east": drawn("C\nD", k),
+                 "south": drawn("CD\n_D", k), "up": drawn("BC", k), "east": drawn("C\nD", k),
                  "west": drawn("C\nD", k), "down": "skip"})
-    # lip ring: 9x1x9, 0.5 proud all round - the bell mouth
-    lip = drawn("BBBBBBBBB", k)
-    m.add((3.5, 3.5, 3.5), (12.5, 4.5, 12.5), name="lip",
-          faces={"north": lip, "south": drawn("CCCCCCCCC", k), "east": drawn("BBBBBBBBC", k),
-                 "west": drawn("CBBBBBBBB", k), "down": drawn("""
-                    DDDDDDDDD
-                    DEEEEEEED
-                    DEEEEEEED
-                    DEEEEEEED
-                    DEEEEEEED
-                    DEEEEEEED
-                    DEEEEEEED
-                    DEEEEEEED
-                    DDDDDDDDD
-                 """, k), "up": drawn("""
-                    BBBBBBBBB
+    # the mouth: a 9x1x9 ring 0.5 proud, then a 10x1x10 lip 1 proud - the bell's flare
+    m.add((3.5, 4.5, 3.5), (12.5, 5.5, 12.5), name="sound_bow",
+          faces={"north": drawn("DCCCBCCCD", k), "south": drawn("DCCCCCCCD", k), "east": drawn("DCCCCCCBD", k),
+                 "west": drawn("DBCCCCCCD", k), "down": "skip", "up": drawn("""
+                    CBBBBBBBC
                     B.......B
                     B.......B
                     B.......B
@@ -288,11 +297,36 @@ def heavy_cantor():
                     B.......B
                     B.......B
                     B.......B
-                    BBBBBBBBB
+                    CBBBBBBBC
+                 """.replace(".", "_"), k)})
+    m.add((3, 3.5, 3), (13, 4.5, 13), name="lip",
+          faces={"north": drawn("EDCCBCCCDE", k), "south": drawn("EDDDDDDDDE", k), "east": drawn("EDCCCCCBDE", k),
+                 "west": drawn("EDBCCCCCDE", k), "down": drawn("""
+                    EEEEEEEEEE
+                    E........E
+                    E........E
+                    E........E
+                    E........E
+                    E........E
+                    E........E
+                    E........E
+                    E........E
+                    EEEEEEEEEE
+                 """.replace(".", "_"), k), "up": drawn("""
+                    CBBBBBBBBC
+                    B........B
+                    B........B
+                    B........B
+                    B........B
+                    B........B
+                    B........B
+                    B........B
+                    B........B
+                    CBBBBBBBBC
                  """.replace(".", "_"), k)})
     m.display = HEAD_DISPLAY
-    return m, ("Bell helm (cantor class variant of the tundra heavy helm): straight waist, stepped shoulder, crown "
-               "with a bronze hanging loop, bronze sound-bow band and a flared bronze lip; T visor = the crack.")
+    return m, ("Bell helm (cantor class variant of the tundra heavy helm): straight steel waist, shoulder stepping in "
+               "twice, bronze hanging loop, bronze sound bow flaring in two rings at the mouth; T visor = the crack.")
 
 
 # ============================================================================ light: fur-lined hood
@@ -356,14 +390,22 @@ def light_hood():
                     MMMMMM
                     MNNNNM
                  """, k), "down": "skip"})
-    # fur frame around the opening, 0.5 proud (top + both sides)
-    m.add((4.5, 10, 3.5), (11.5, 11, 4), name="fur_top",
-          faces={"north": drawn("pqpqppq", k), "up": drawn("ppppppp", k), "down": drawn("srrsrrs", k),
-                 "east": drawn("q", k), "west": drawn("q", k)})
-    for x0, nm in ((4.5, "fur_r"), (10.5, "fur_l")):
-        m.add((x0, 5, 3.5), (x0 + 1, 10, 4), name=nm,
-              faces={"north": drawn("p\nq\np\nq\nr", k), "east": drawn("q\nr\nq\nr\ns", k),
-                     "west": drawn("q\nr\nq\nr\ns", k), "down": drawn("s", k)})
+    # fur frame around the opening, a full unit proud: a thick brow roll, uneven sides (the wearer's right
+    # runs lower than the left) and clumps that fall over the brow and the cheek. An even ring of one
+    # thickness read as a picture frame round the face in the first in-game review.
+    m.add((4.5, 10, 3), (11.5, 11, 4), name="fur_brow",
+          faces={"north": drawn("pqppqpq", k), "up": drawn("ppqpppq", k), "down": drawn("srrsrrs", k),
+                 "east": drawn("q", k), "west": drawn("r", k), "south": "skip"})
+    m.add((10.5, 5, 3), (11.5, 10, 4), name="fur_r",          # wearer's right (+x): long, down to the jaw
+          faces={"north": drawn("p\nq\np\nq\nr", k), "east": drawn("q\nr\nq\nr\ns", k),
+                 "west": drawn("r\ns\nr\ns\ns", k), "down": drawn("s", k), "south": "skip", "up": "skip"})
+    m.add((4.5, 6, 3), (5.5, 10, 4), name="fur_l",            # wearer's left: shorter, ends at the cheek
+          faces={"north": drawn("q\np\nq\nr", k), "east": drawn("r\ns\nr\ns", k),
+                 "west": drawn("q\nr\nq\nr", k), "down": drawn("r", k), "south": "skip", "up": "skip"})
+    for (x0, y0), nm in (((6.5, 9), "clump_brow1"), ((8.5, 9), "clump_brow2"), ((9.5, 6), "clump_cheek")):
+        m.add((x0, y0, 3.25), (x0 + 1, y0 + 1, 4), name=nm,
+              faces={"north": drawn("q" if nm != "clump_brow2" else "r", k), "east": drawn("r", k),
+                     "west": drawn("r", k), "down": drawn("s", k), "up": drawn("p", k), "south": "skip"})
     # fur ruff at the throat: 9x2x9 ring, ragged lower edge
     ruff_side = drawn("""
         pqppqppqp
@@ -415,7 +457,7 @@ def light_hood():
 # ============================================================================ robe: deep cowl, veil, mantle
 def robe_cowl():
     """Hermit's cowl: grey wool cowl with a deep brim standing a full unit proud over the brow (the face sits in
-    shadow), a peak that leans back in three steps, a white veil over mouth and chin, and a short wool mantle
+    shadow), a peak that leans back in three steps, a navy veil over mouth and chin, and a short wool mantle
     falling onto the shoulders with a frost-embroidered (navy + frost) border. Cloth = low contrast, long soft
     folds, no specular."""
     k = K(ASHW, WOOL, NAVY, {"x": "frost.1", "y": "frost.0", "k": "ink.0", "i": "ink.2", "o": "ink.1"})
@@ -497,13 +539,14 @@ def robe_cowl():
                         7i
                         8i
                      """, k), "down": drawn("8\n8", k)})
-    # veil over mouth and chin (white wool), just in front of the face
+    # veil over mouth and chin: navy wool (the colour of the mantle border and the robe's opening), soft
+    # vertical folds. A white veil read as a white beard in the first in-game review.
     m.add((5, 4, 3.5), (11, 7, 4), name="veil",
           faces={"north": drawn("""
-                    AAAAAA
-                    AGAAGA
-                    GGHGGH
-                 """, k), "up": drawn("AAAAAA", k), "down": drawn("HHHHHH", k)})
+                    cbcccc
+                    cbccbc
+                    ccccbc
+                 """, k), "up": drawn("bbbbbb", k), "down": drawn("cccccc", k)})
     # peak leaning back in three steps
     m.add((5, 12, 6), (11, 13, 12), name="peak1",
           faces={"north": drawn("555555", k), "south": drawn("666666", k), "east": drawn("556666", k),
@@ -550,7 +593,7 @@ def robe_cowl():
                  """.replace(".", "_"), k)})
     m.display = HEAD_DISPLAY
     return m, ("Hermit's cowl (robe hero): grey wool cowl with a deep brim shading the face, a peak leaning back "
-               "in three steps, a white veil over the mouth, a wool mantle with a navy/frost border.")
+               "in three steps, a navy wool veil over the mouth, a wool mantle with a navy/frost border.")
 
 
 HELMS = {

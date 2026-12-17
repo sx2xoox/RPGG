@@ -1,0 +1,368 @@
+# RESONA - 메인 퀘스트 2장: 녹슨 숲 (Lv.12–25). 선돌 가루의 매듭 → 톱니 여왕 클로카라.
+# 의뢰인: 브리타(들판) → 도르카(쇠나무 어귀, 경상 방언) · 피핀(톱니 구렁, 학자 말투).
+
+ch2_01_dust_buyer:
+  type: main
+  chapter: 2
+  order: 1
+  title: 쇠사슬 매듭
+  summary: 선돌 가루 자루는 녹슨 숲 벌목꾼들이 묶는 매듭으로 묶여 있었다.
+  description:
+    - 도적들이 선돌 가루를 넘기던 자루에는 받는 사람 이름 대신 매듭이 묶여 있었다. 사슬 감듯이 감은 매듭. 브리타는 녹슨 숲 벌목장 반장 도르카를 찾아가 보라고 했다.
+  giver: brita
+  turn_in: dorka
+  level: 12
+  zone: rustwood
+  requires:
+    quests: [ch1_09_bran]
+  offer:
+    lines:
+      - "그 가루 자루 매듭 말이여. 녹슨 숲 벌목장 반장이 도르카라는 양반인디, 그 집 벌목꾼들이 다 그렇게 묶어."
+      - "도적한테 선돌 가루를 산 게 벌목장이면… 물어볼 일이여. 따지는 건 내가 할 테니 너는 묻기만 혀."
+      - "녹슨 숲은 동쪽이여. 쇠나무 어귀 신전 근처에 벌목장 사람들이 있어."
+  progress:
+    lines:
+      - "동쪽으로 가. 나무에서 쇳소리가 나기 시작하면 다 온 거여."
+  complete:
+    lines:
+      - "선돌 가루? 마, 내가 샀다. 숨길 거 없다."
+      - "가루를 쇠나무에 뿌리면 덜 운다 캤다. 나무가 덜 울면 거미가 안 온다. 그래서 샀다."
+      - "…근데 거미는 왔다. 더 많이."
+  stages:
+    - id: road
+      journal: 동쪽 녹슨 숲으로 가서 쇠나무 어귀 신전 근처의 벌목장 반장 도르카를 찾는다.
+      objectives:
+        - type: reach
+          zone: rustwood
+          text: 녹슨 숲 도착
+          marker: {waystone: rustwood_gate}
+  rewards:
+    xp_share: 0.4
+    gold: 40
+    gold_per_level: 3
+
+ch2_02_quiet_trees:
+  type: main
+  chapter: 2
+  order: 2
+  title: 덜 우는 나무
+  summary: 선돌 가루를 뿌린 쇠나무 밑에 거미가 모여든다.
+  description:
+    - 가루를 뿌린 나무는 덜 우는 게 아니라 소리를 모아 두고 있었다. 도르카는 가루를 뿌린 자리마다 거미와 녹물 점액을 치워 달라고 했다.
+  giver: dorka
+  level: 13
+  zone: rustwood
+  requires:
+    quests: [ch2_01_dust_buyer]
+  offer:
+    lines:
+      - "가루 뿌린 나무 밑에 거미가 바글바글하다. 덜 우는 게 아이라 소리를 모아 두는 기라. 거미는 그 소리 맡고 온다 카이."
+      - "뿌린 데마다 거미 치우고, 녹물 점액도 좀 걷어 내라. 그것들이 가루를 먹고 불어난다."
+  progress:
+    lines:
+      - "아직 바글바글하다. 마, 거미는 하나 보이면 열 있다."
+  complete:
+    lines:
+      - "됐다. 나무가 다시 운다. 시끄럽네. 그래도 이기 맞는 소리다."
+      - "가루는 다 걷었다. 도적한테 다시는 안 산다. 마, 그 표정 치아라. 나도 안다."
+  stages:
+    - id: clear
+      journal: 선돌 가루를 뿌린 쇠나무 주변의 톱니 거미와 녹물 점액을 치운다.
+      objectives:
+        - type: kill
+          mob: cog_spider
+          count: 10
+          text: 톱니 거미 처치
+        - type: kill
+          mob: rust_ooze
+          count: 6
+          text: 녹물 점액 처치
+  rewards:
+    xp_share: 0.45
+    gold: 45
+    gold_per_level: 3
+    items:
+      - health_potion_rustwood:3
+
+ch2_03_teeth:
+  type: main
+  chapter: 2
+  order: 3
+  title: 톱니 세는 사람
+  summary: 톱니 구렁의 태엽공 피핀은 칠 년째 거미 다리 톱니를 센다.
+  description:
+    - 도르카는 피핀을 미친 사람이라 부르면서도 아는 건 많다고 했다. 선물 없이 가면 딴소리만 한다니 성한 거미 다리를 몇 개 챙겨 가기로 했다.
+  giver: dorka
+  turn_in: pippin
+  level: 14
+  zone: rustwood
+  requires:
+    quests: [ch2_02_quiet_trees]
+  offer:
+    lines:
+      - "숲 안쪽 톱니 구렁에 피핀이라는 태엽쟁이가 산다. 거미 다리 톱니를 센다 카더라. 미친 놈이다. 근데 아는 건 많다."
+      - "거미 다리 성한 놈으로 몇 개 챙겨 가라. 그놈은 선물 없으면 말을 안 듣는다. 들어도 딴소리하고."
+  progress:
+    lines:
+      - "다리 성한 거미는 잘 없다. 때릴 때 다리 말고 몸통을 때리라."
+  complete:
+    lines:
+      - "잠깐, 잠깐. …스물하나, 스물둘. 이건 스물넷이야. 가루 뿌린 나무 근처 거미지? 역시."
+      - "거미는 소리를 먹고 톱니를 늘려. 많이 들을수록 많이. 내 가설이 맞았어. 증명은 거미 여왕까지 가야 되지만."
+  stages:
+    - id: legs
+      journal: 성한 톱니 거미 다리를 챙겨 톱니 구렁 신전 근처의 피핀에게 가져간다.
+      objectives:
+        - type: kill
+          mob: cog_spider
+          count: 3
+          chance: 0.5
+          text: 성한 거미 다리 챙기기
+          marker: {npc: pippin}
+  rewards:
+    xp_share: 0.45
+    gold: 45
+    gold_per_level: 3
+
+ch2_04_rusted_crew:
+  type: main
+  chapter: 2
+  order: 4
+  title: 녹슨 벌목꾼
+  summary: 숲을 떠도는 녹슨 벌목꾼들 목에 벌목장 명찰이 걸려 있다.
+  description:
+    - 반년 전 쇠참나무 고목 밑에서 벌목꾼들이 다치고 사라졌다. 피핀은 숲을 떠도는 녹슨 벌목꾼들이 그때 그 사람들이라고 했다. 명찰을 보면 도르카도 알 거라고.
+  giver: pippin
+  turn_in: dorka
+  level: 16
+  zone: rustwood
+  requires:
+    quests: [ch2_03_teeth]
+  offer:
+    lines:
+      - "숲에서 도끼 들고 다니는 녹슨 사람들 봤지? 녹슨 벌목꾼. 목에 명찰이 걸려 있어. 벌목장 명찰."
+      - "도르카 반장은 그 사람들이 그날 다 죽었다고 생각해. …명찰을 보면 알 거야. 몰랐으면 좋겠지만. 그래도 가져가."
+  progress:
+    lines:
+      - "명찰은 쇠라서 안 녹슬어. 이상하지. 사람은 녹스는데."
+  complete:
+    lines:
+      - "…한스. 미로. 베른. 이 명찰 내가 달아 준 기다."
+      - "놈들 아직 도끼 들고 있더나. 나무 베러 가는 것맨치로."
+    choices:
+      - label: 본 대로 말한다
+        reply:
+          - "그래. 그래야지. 끝까지 일하다 갔네."
+          - "마, 술 한잔 받아라. 니가 안 마시면 내가 마신다."
+        flags: {quest.ch2.crew_told: 1}
+      - label: 편히 갔다고 한다
+        reply:
+          - "…거짓말 못하는 얼굴이네."
+          - "고맙다. 그래도 고맙다."
+        flags: {quest.ch2.crew_told: 2}
+  stages:
+    - id: crew
+      journal: 녹슨 벌목꾼들을 쓰러뜨리고 목에 걸린 벌목장 명찰을 거둬 도르카에게 가져간다.
+      objectives:
+        - type: kill
+          mob: rusted_logger
+          count: 8
+          text: 녹슨 벌목꾼 처치
+        - type: kill
+          mob: rusted_logger
+          count: 3
+          chance: 0.4
+          text: 벌목장 명찰 거두기
+  rewards:
+    xp_share: 0.5
+    gold: 50
+    gold_per_level: 3
+    reputation: {wildbloom: 30}
+
+ch2_05_watchtower:
+  type: main
+  chapter: 2
+  order: 5
+  title: 망루 너머 고목
+  summary: 옛 벌목장 망루를 녹슨 망루지기와 들개들이 막고 있다.
+  description:
+    - 쇠참나무 고목으로 가는 길은 옛 벌목장 망루를 지난다. 망루에는 망루지기가 서 있고, 원래 벌목장 개였던 들개들이 그 아래를 돈다. 도르카는 고목까지 길을 내 달라고 했다.
+  giver: dorka
+  level: 18
+  zone: rustwood
+  requires:
+    quests: [ch2_04_rusted_crew]
+  offer:
+    lines:
+      - "옛 벌목장 망루에 녹슨 놈들이 서 있다. 망루지기. 우리 망루를 우리가 못 올라간다. 웃기제."
+      - "들개들도 거기 있다. 원래 벌목장 개들이다. 이름도 다 있었다. 마, 이름은 묻지 마라."
+      - "쇠참나무 고목까지 길을 내라. 거기 다시 가야 된다."
+  progress:
+    lines:
+      - "망루지기는 멀리서 쏜다. 나무 뒤로 붙어 가라."
+  complete:
+    lines:
+      - "고목이 아직 서 있더나. 그 밑에서 넷이 다쳤다. 하나는… 됐다."
+      - "조장 놈이 거기 있다 카더라. 내 밑에서 십 년 일한 놈이다. 오토."
+  stages:
+    - id: tower
+      journal: 옛 벌목장 망루의 망루지기와 들개를 치우고 쇠참나무 고목까지 길을 낸다.
+      objectives:
+        - type: kill
+          mob: rust_sentry
+          count: 5
+          text: 망루지기 처치
+        - type: kill
+          mob: cog_hound
+          count: 6
+          text: 벌목장 들개 처치
+        - type: reach
+          poi: iron_oak
+          text: 쇠참나무 고목 도착
+          marker: {poi: iron_oak}
+  rewards:
+    xp_share: 0.5
+    gold: 55
+    gold_per_level: 4
+    items:
+      - mana_potion_rustwood:3
+
+ch2_06_foreman:
+  type: main
+  chapter: 2
+  order: 6
+  title: 조장 오토
+  summary: 도르카의 오른팔이던 벌목 조장 오토가 녹슨 채 고목 앞을 지킨다.
+  description:
+    - 오토는 사슬 감는 소리만 들어도 나무가 어디로 넘어갈지 알던 사람이었다. 녹슨 뒤에도 도끼를 들고 고목 앞을 지킨다. 남들이 오지 못하게. 도르카는 자기 손으로는 못 하겠다고 했다.
+  giver: dorka
+  level: 20
+  zone: rustwood
+  requires:
+    quests: [ch2_05_watchtower]
+  offer:
+    lines:
+      - "오토는 내 오른팔이었다. 사슬 감는 소리만 들어도 나무가 어디로 넘어갈지 알던 놈이다."
+      - "녹슬었다 카더라. 도끼 들고 고목 앞을 지킨다. 남들 못 오게. …지 딴엔 아직 일하는 기다."
+      - "보내 주라. 내가 하믄 손이 안 나간다."
+  progress:
+    lines:
+      - "오토는 혼자 안 있다. 녹슨 놈들이 따라다닌다. 조장이라서."
+  complete:
+    lines:
+      - "오토 도끼네. 날이 아직 서 있다. 녹슬어도 날은 세워 놨다 이기제."
+      - "이건 벌목장 문에 걸어 둘 끼다. 니는 이거 가져가라. 벌목장 창고에 있던 기다. 오토가 아끼던 거."
+  stages:
+    - id: otto
+      journal: 쇠참나무 고목 앞을 지키는 벌목 조장 오토를 쓰러뜨린다. 오토는 정예다.
+      objectives:
+        - type: kill
+          mob: logger_foreman
+          text: 벌목 조장 처치
+          marker: {poi: iron_oak}
+  rewards:
+    xp_share: 0.6
+    gold: 70
+    gold_per_level: 4
+    choice:
+      - {item: heavy_chest_rustwood, rarity: uncommon}
+      - {item: light_chest_rustwood, rarity: uncommon}
+      - {item: robe_chest_rustwood, rarity: uncommon}
+      - {item: ring_rustwood, rarity: uncommon}
+      - {item: amulet_rustwood, rarity: uncommon}
+
+ch2_07_clockwork:
+  type: main
+  chapter: 2
+  order: 7
+  title: 태엽 멈춘 빈터
+  summary: 거미 여왕이 태엽을 감는 자리. 피핀은 그곳에 소리가 가지 않는다고 했다.
+  description:
+    - 숲 한가운데 태엽들이 멈춘 빈터가 있다. 시간은 가는데 소리가 가지 않는다. 피핀은 거미 여왕이 거기서 태엽을 감는다고 믿는다. 태엽 딱정벌레들이 빈터를 지킨다.
+  giver: pippin
+  level: 22
+  zone: rustwood
+  requires:
+    quests: [ch2_06_foreman]
+  offer:
+    lines:
+      - "거미 톱니가 늘어나는 이유를 알았어. 거의. 여왕이 태엽을 감는 자리가 있어. 태엽 멈춘 빈터."
+      - "거기선 소리가 안 가. 시간은 가는데. 내 시계를 들고 가 줘. …아니, 시계는 내가 들고 있을게. 네가 가."
+      - "딱정벌레들이 빈터를 지켜. 등에 태엽이 달렸어. 감겨 있으면 위험해. 풀려 있으면 더 위험하고."
+  progress:
+    lines:
+      - "빈터에 가면 손뼉을 쳐 봐. 소리가 안 나면 제대로 간 거야."
+  complete:
+    lines:
+      - "빈터 한가운데 사람 키만 한 톱니가 박혀 있었다고? …낙인이 있었어? 어떤 낙인?"
+      - "유리 상회 낙인이야. 상회가 판 톱니라고. 거미 여왕이 상회 물건으로 태엽을 감는다. 아니, 누가 감아 준 거지."
+  stages:
+    - id: clearing
+      journal: 태엽 멈춘 빈터로 가서 빈터를 지키는 태엽 딱정벌레를 치우고 한가운데를 살핀다.
+      objectives:
+        - type: reach
+          poi: stopped_clockwork
+          text: 태엽 멈춘 빈터 도착
+          marker: {poi: stopped_clockwork}
+        - type: kill
+          mob: clockwork_beetle
+          count: 8
+          text: 태엽 딱정벌레 처치
+  rewards:
+    xp_share: 0.55
+    gold: 70
+    gold_per_level: 4
+    items:
+      - health_potion_rustwood:3
+
+ch2_08_clocara:
+  type: main
+  chapter: 2
+  order: 8
+  title: 톱니 여왕 클로카라
+  summary: 벌목장 문을 다시 열려면 빈터 옆 둥지의 거미 여왕을 쓰러뜨려야 한다.
+  description:
+    - 누가 태엽을 감아 줬든 감는 손은 여왕이다. 도르카는 여왕을 잡으면 벌목장 문을 연다고 했다. 죽기 전에 연다고 했는데 아직 안 죽었다고.
+  giver: dorka
+  level: 24
+  zone: rustwood
+  requires:
+    quests: [ch2_07_clockwork]
+  offer:
+    lines:
+      - "태엽쟁이 말 들었다. 여왕이 상회 톱니로 태엽을 감는다꼬. 누가 감아 줬든, 감는 손은 여왕이다."
+      - "태엽 멈춘 빈터 옆 둥지다. 마, 여왕 잡고 오면 벌목장 문 연다. 내 죽기 전에 연다 캤제. 아직 안 죽었다."
+  progress:
+    lines:
+      - "여왕은 새끼를 부른다. 새끼부터 치우고 여왕을 쳐라. 순서 바꾸면 니가 거미 밥이다."
+  complete:
+    lines:
+      - "들리나. 사슬 소리. 벌목장에서 나는 소리다. 반년 만이다."
+      - "태엽쟁이가 니 찾더라. 상회 낙인 그거, 사구 쪽 상회 사람한테 물어볼 게 있다꼬. 마, 가 봐라. 벌목장은 우리가 지킨다."
+  stages:
+    - id: queen
+      journal: 태엽 멈춘 빈터 옆 둥지에서 톱니 여왕 클로카라를 쓰러뜨린다. 클로카라는 지역 우두머리다.
+      objectives:
+        - type: kill
+          mob: cog_queen_clocara
+          text: 톱니 여왕 클로카라 처치
+          marker: {location: [420, 420]}
+  rewards:
+    xp_share: 0.9
+    gold: 140
+    gold_per_level: 6
+    flags: {quest.ch2.done: 1}
+    titles: [cog_counter]
+    choice:
+      - {item: greatsword_rustwood, rarity: rare}
+      - {item: sword_shield_rustwood, rarity: rare}
+      - {item: bow_rustwood, rarity: rare}
+      - {item: daggers_rustwood, rarity: rare}
+      - {item: staff_rustwood, rarity: rare}
+      - {item: tome_rustwood, rarity: rare}
+      - {item: bellhammer_rustwood, rarity: rare}
+      - {item: bellstaff_rustwood, rarity: rare}
+      - {item: whip_rustwood, rarity: rare}
+      - {item: chain_sickle_rustwood, rarity: rare}
+      - {item: war_fan_rustwood, rarity: rare}
+      - {item: twin_fans_rustwood, rarity: rare}

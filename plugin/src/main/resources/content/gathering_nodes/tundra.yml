@@ -1,0 +1,72 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 침묵의 설원 채집 노드와 낚시 테이블.
+
+mine_silver_ore:
+  type: node
+  zone: hushed_tundra
+  profession: mining
+  tier: 4
+  level: 35
+  blocks: [stone, andesite, diorite, granite, tuff, deepslate, calcite, sandstone, red_sandstone, terracotta, packed_ice, dripstone_block, mud]
+  display: diamond_ore
+  depleted: real
+  density: 0.015
+  respawn: 150
+  gather_time: 3.2
+  xp: 180
+  yields:
+    - {item: silver_ore, min: 1, max: 2}
+    - {items: [rough_ruby, rough_sapphire, rough_topaz, rough_emerald, rough_amethyst, rough_diamond], chance: 0.05, rare: true}
+
+wood_frozen_log:
+  type: node
+  zone: hushed_tundra
+  profession: woodcutting
+  tier: 4
+  level: 35
+  blocks: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log, pale_oak_log, oak_wood, spruce_wood, birch_wood, jungle_wood, acacia_wood, dark_oak_wood, mangrove_wood, cherry_wood, pale_oak_wood]
+  depleted: stripped
+  density: 1
+  respawn: 150
+  gather_time: 3.2
+  xp: 180
+  yields:
+    - {item: frozen_log, min: 1, max: 2}
+    - {item: pine_resin, chance: 0.35}
+    - {item: amber_chip, chance: 0.02, rare: true}
+
+herb_lily_of_valley:
+  type: node
+  zone: hushed_tundra
+  profession: herbalism
+  tier: 4
+  level: 35
+  blocks: [short_grass, fern, short_dry_grass]
+  display: lily_of_the_valley
+  depleted: air
+  density: 0.045
+  respawn: 150
+  gather_time: 2.7
+  xp: 180
+  yields:
+    - {item: lily_of_valley, min: 1, max: 2}
+    - {item: four_leaf_clover, chance: 0.02, rare: true}
+
+fish_hushed_tundra:
+  type: fishing
+  zone: hushed_tundra
+  tier: 4
+  level: 35
+  fish:
+    - {item: smelt, weight: 6, level: 35, xp: 216}
+    - {item: lenok, weight: 3, level: 40, xp: 216}
+  junk:
+    - {item: old_boot, weight: 3}
+    - {item: tangled_line, weight: 4}
+    - {item: soggy_branch, weight: 3}
+  treasure:
+    - {table: forge_gems, weight: 6}
+    - {item: amber_chip, weight: 3}
+    - {item: scroll_protection, weight: 1}
+  junk_chance: 0.12
+  treasure_chance: 0.028

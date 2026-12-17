@@ -1,0 +1,165 @@
+# RESONA - 서브 퀘스트: 침묵의 설원 (Lv.40–55). 메인 4장은 docs/modules/quest_chapters.md 참고(예정).
+
+tundra_wolf_count:
+  type: side
+  order: 1
+  title: 척후 보고 · 늑대
+  summary: 척후병 이수는 서리 늑대 무리 수를 줄여야 보고를 올릴 수 있다.
+  description:
+    - 척후대는 무리 둘을 셋으로 잘못 보고한 적이 있다. 이수는 그 뒤로 숫자를 직접 확인한다. 이번 보고는 늑대 열 마리가 줄었다는 숫자로 시작하고 싶어 한다.
+  giver: isu
+  level: 41
+  zone: hushed_tundra
+  offer:
+    lines:
+      - "보고 사항 하나. 북동 고개 서리 늑대 무리 둘. 야영지 보급로를 끊고 있습니다."
+      - "열 마리를 줄여 주십시오. 그러면 무리가 셋으로 갈라집니다. 갈라진 무리는 보급로를 못 끊습니다. 이상입니다."
+  progress:
+    lines:
+      - "늑대는 소리 없이 둘러쌉니다. 뒤를 확인하십시오. 두 번."
+  complete:
+    lines:
+      - "열 마리 확인했습니다. 무리가 셋으로 갈라졌습니다. 보고서에 쓰겠습니다. 공명자 협조, 한 줄."
+      - "…한 줄이 짧다고 생각하십니까. 척후 보고서에서 한 줄은 깁니다."
+  stages:
+    - id: wolves
+      journal: 북동 고개의 서리 늑대를 줄여 야영지 보급로를 연다.
+      objectives:
+        - type: kill
+          mob: frost_wolf
+          count: 10
+          text: 서리 늑대 처치
+  rewards:
+    xp_share: 0.35
+    gold: 200
+    gold_per_level: 8
+    reputation: {bellwardens: 25}
+
+tundra_fan_silk:
+  type: side
+  order: 2
+  title: 의장대 부채
+  summary: 노르만은 의장대 부채 한 벌을 제대로 물려주고 싶어 한다.
+  description:
+    - 의장대 부채살은 산양 뿔로, 부채 천은 늑대 모피 안쪽 털로 짰다고 한다. 노르만은 마흔 해 쓴 부채를 물려줄 수가 없다고 했다. 살이 다 갈라졌다고.
+  giver: norman
+  level: 44
+  zone: hushed_tundra
+  offer:
+    lines:
+      - "의장대 부채는 살을 고드름뿔 산양 뿔로 깎았네. 천은 서리 늑대 모피 안쪽 털로 짰고. 바람이 무거워도 휘지 않게."
+      - "내 부채는 살이 다 갈라졌어. 마흔 해를 폈다 접었으니 그럴 테지. 새로 한 벌 짓고 싶네. 물려줄 사람이 생기면 줘야 하니까."
+  progress:
+    lines:
+      - "산양은 비탈에 있네. 쫓으면 위로 가지. 위에서 기다리게."
+  complete:
+    lines:
+      - "이 뿔이면 살 열두 개는 나오겠군. 모피도 좋아. 안쪽 털이 길어."
+      - "자네가 가지겠나. …아니, 아직 짓지도 않았지. 다 지으면 그때 묻겠네. 그랬지, 그때."
+  stages:
+    - id: fan
+      journal: 고드름뿔 산양을 사냥해 뿔을 얻고, 서리 늑대 모피를 모아 노르만에게 건넨다.
+      objectives:
+        - type: kill
+          mob: frosthorn_goat
+          count: 5
+          text: 고드름뿔 산양 사냥
+        - type: collect
+          item: frost_wolf_pelt
+          count: 3
+          consume: true
+          text: 서리 늑대 모피 모으기
+  rewards:
+    xp_share: 0.4
+    gold: 220
+    gold_per_level: 8
+    reputation: {bellwardens: 20}
+    items:
+      - health_potion_tundra:3
+
+tundra_same_crest:
+  type: side
+  order: 3
+  title: 같은 문양
+  summary: 무음 기사 갑옷 문양이 종지기 기사단 것과 같다.
+  description:
+    - 이수는 개인 의견이라며 조심스럽게 말했다. 무음 기사들 갑옷 문양이 기사단 것과 같다고. 확인하려면 문장 몇 개가 필요하다.
+  giver: isu
+  level: 48
+  zone: hushed_tundra
+  requires:
+    quests: [tundra_wolf_count]
+  offer:
+    lines:
+      - "확인 요청 하나. 무음 기사 갑옷에 붙은 문장을 가져와 주십시오. 셋이면 됩니다."
+      - "기사단 문장 대장과 맞춰 보겠습니다. 다르면 다행이고, 같으면… 같으면 보고서를 다시 쓰겠습니다."
+  progress:
+    lines:
+      - "무음 기사는 칼 뽑는 소리가 나지 않습니다. 칼날을 보십시오. 소리 말고."
+  complete:
+    lines:
+      - "…같습니다. 셋 다. 문장 뒤에 이름이 새겨져 있습니다. 대장에 있는 이름입니다. 실종 처리된 이름."
+      - "보고서를 다시 쓰겠습니다. 이번에는 길게. 이상입니다."
+  stages:
+    - id: crests
+      journal: 무음 기사들을 쓰러뜨리고 갑옷에 붙은 문장을 모아 이수에게 가져간다.
+      objectives:
+        - type: kill
+          mob: hushed_knight
+          count: 6
+          text: 무음 기사 처치
+        - type: kill
+          mob: hushed_knight
+          count: 3
+          chance: 0.4
+          text: 무음 기사 문장 떼어 내기
+  rewards:
+    xp_share: 0.45
+    gold: 250
+    gold_per_level: 9
+    reputation: {bellwardens: 40}
+
+tundra_bell_post:
+  type: side
+  order: 4
+  title: 얼어붙은 종루의 손자국
+  summary: 종 치는 줄이 얼음 기둥이 됐다. 마지막으로 당긴 손자국이 남아 있다.
+  description:
+    - 노르만은 얼어붙은 종루의 손자국이 자기 동기의 손이라고 믿는다. 손가락 마디가 굵었다고. 그 앞에는 얼어붙은 성가대원들이 아직도 노래를 부르는 자세로 서 있다.
+  giver: norman
+  level: 52
+  zone: hushed_tundra
+  requires:
+    quests: [tundra_fan_silk]
+  offer:
+    lines:
+      - "얼어붙은 종루에 가 보겠나. 줄에 손자국이 있네. 내 동기 손일세. 마디가 굵었거든. 보고 와서 말해 주게. 아직 거기 있는지."
+      - "성가대원들이 앞을 막을 걸세. 얼어서도 입은 벌리고 있지. 소리는 안 나고. 그게 더 무섭네."
+  progress:
+    lines:
+      - "종루는 북쪽 고개 너머일세. 천천히 가게. 서두르면 숨이 얼어."
+  complete:
+    lines:
+      - "아직 있던가. …그렇군. 손가락 마디가 굵었지. 그 친구는 종을 세게 쳤어. 늘 세게."
+      - "고맙네. 이 얘기를 해 줄 사람이 생겼어. 들어 줄 사람 말일세. 앉게. 이야기가 좀 기네."
+  stages:
+    - id: post
+      journal: 얼어붙은 종루로 가서 줄에 남은 손자국을 보고, 앞을 막는 얼어붙은 성가대원을 쓰러뜨린다.
+      objectives:
+        - type: reach
+          poi: frozen_bell_post
+          text: 얼어붙은 종루 도착
+          marker: {poi: frozen_bell_post}
+        - type: kill
+          mob: frozen_chorister
+          count: 6
+          text: 얼어붙은 성가대원 처치
+  rewards:
+    xp_share: 0.5
+    gold: 280
+    gold_per_level: 10
+    reputation: {bellwardens: 30}
+    choice:
+      - {item: ring_tundra, rarity: rare}
+      - {item: amulet_tundra, rarity: rare}
+      - {item: relic_tundra, rarity: rare}

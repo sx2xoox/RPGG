@@ -1,0 +1,68 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.bell.resonate",
+        "tick_chance": 0.002
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.jagged_peaks"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.006
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#e0a27a",
+    "minecraft:visual/sky_color": "#7a6fa8",
+    "minecraft:visual/water_fog_color": "#263866"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": "#7a8a6a",
+    "grass_color": "#8a9a7a",
+    "water_color": "#4a6ab0"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:sky_trees",
+      "minecraft:flower_default",
+      "resona:meadow_grass_light",
+      "minecraft:patch_grass_meadow"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.6
+}

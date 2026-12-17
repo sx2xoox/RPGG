@@ -1,0 +1,56 @@
+# RESONA quest 모듈 설정 (퀘스트·일지·의뢰 게시판). 자세한 설명: docs/modules/quest.md
+
+# 동시에 진행할 수 있는 퀘스트 수 (1~25). 의뢰 포함.
+max-active: 25
+# HUD 추적기와 나침반에 동시에 표시하는 퀘스트 수 (1~5).
+max-tracked: 3
+
+reset:
+  # 일일·주간 의뢰 초기화 기준 시간대와 시각(HH:mm).
+  zone: Asia/Seoul
+  time: "06:00"
+  # 주간 의뢰 초기화 요일 (MONDAY ~ SUNDAY).
+  weekly-day: MONDAY
+
+bounty:
+  # 게시판에 걸리는 의뢰 수 (1~6).
+  daily-count: 3
+  weekly-count: 3
+  # 하루에 일일 의뢰를 새로 받을 수 있는 횟수 (0이면 끔). 비용 = reroll-gold + reroll-gold-per-level × 레벨.
+  rerolls-per-day: 1
+  reroll-gold: 200
+  reroll-gold-per-level: 20
+  # 게시판 NPC id. 의뢰의 수락·보고 대상이 된다.
+  board-npc: nuri
+  # 의뢰 파일에 보상을 적지 않았을 때 쓰는 기본값.
+  # 골드 = gold + gold-per-level × 레벨, 경험치 = xp-share × 그 레벨의 다음 레벨까지 필요 경험치.
+  daily:
+    gold: 40
+    gold-per-level: 12
+    xp-share: 0.08
+    tokens: 2
+  weekly:
+    gold: 200
+    gold-per-level: 60
+    xp-share: 0.30
+    tokens: 8
+
+# 퀘스트 보상에 쓸 수 있는 평판 세력 id (progression 모듈이 평판 훅을 등록하면 그쪽 목록을 따른다).
+factions: [bellwardens, glass_consortium, wildbloom]
+
+party-share:
+  # 파티원이 잡은 처치 목표를 근처 파티원에게도 올려 준다 (social 모듈의 파티 훅 필요).
+  enabled: true
+  # 같은 월드에서 이 거리(블록) 안에 있어야 함께 올라간다.
+  radius: 48
+
+# 가방 수집 목표·위치 목표를 다시 세는 간격(틱, 20~1200). 이벤트로 놓친 변화를 메운다.
+scan-ticks: 100
+# NPC 머리 위 퀘스트 표식 계산 결과를 캐릭터별로 재사용하는 시간(ms).
+marker-cache-ms: 2000
+# 퀘스트 장면 이후 NPC 대화창을 다시 열어 줄 최대 거리(블록).
+dialogue-distance: 12
+# '받을 수 있음' 탭에 미리 보여 줄 레벨 차이 (현재 레벨 + N 이하 퀘스트를 잠김 상태로 표시).
+upcoming-levels: 3
+# 제한 시간 퀘스트의 남은 시간 경고 (초, 0이면 끔).
+timer-warn-seconds: 60

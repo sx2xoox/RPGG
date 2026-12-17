@@ -1,0 +1,13 @@
+{
+  "features": [
+    {
+      "data": "minecraft:acacia_checked",
+      "weight": 70
+    },
+    {
+      "data": "minecraft:oak_checked",
+      "weight": 30
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

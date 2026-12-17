@@ -1,0 +1,276 @@
+# RESONA - 서브 퀘스트: 속삭이는 들판 (Lv.1–12).
+
+fields_lost_sheep:
+  type: side
+  order: 1
+  title: 솜이와 뭉치
+  summary: 포포네 양 두 마리가 울타리째 없어졌다. 뭉치는 물을 좋아한다.
+  description:
+    - 솜이는 흰 양, 뭉치는 더 흰 양. 솜이는 덤불에서 찾았는데 뭉치는 아직이다. 포포 말로는 뭉치는 물가에서 혼자 잘 논다.
+  giver: popo
+  level: 3
+  zone: whispering_fields
+  offer:
+    lines:
+      - "뭉치가 아직 안 왔어. 뭉치는 물 좋아해. 비 오면 혼자 나가서 웅덩이에 앉아 있어. 진짜야!"
+      - "물레방아 터 쪽에 가 봤어? 나는 못 가. 엄마가 거긴 들쥐 많다고 했어. 들쥐가 내 발가락 물면 어떡해."
+  progress:
+    lines:
+      - "뭉치 봤어? 더 흰 거. 아니면 진흙 묻은 흰 거."
+  complete:
+    lines:
+      - "뭉치다! 봐 봐, 더 희지? …아니, 이건 진흙이야. 씻기면 더 희어."
+      - "고마워. 이거 줄게. 엄마 몰래 챙긴 거야. 엄마한텐 비밀."
+  stages:
+    - id: search
+      journal: 물레방아 터 근처 물가에서 뭉치를 찾고, 근처 들쥐를 쫓는다.
+      objectives:
+        - type: reach
+          poi: old_mill_race
+          text: 물레방아 터 물가 살펴보기
+          marker: {poi: old_mill_race}
+        - type: kill
+          mob: echo_rat
+          count: 5
+          text: 뭉치 곁 들쥐 쫓기
+  rewards:
+    xp_share: 0.3
+    gold: 8
+    gold_per_level: 1
+    items:
+      - health_potion_fields:2
+    flags: {quest.side.popo_sheep: 1}
+
+fields_north_wind:
+  type: side
+  order: 2
+  title: 북풍을 기다리며
+  summary: 순례자들은 선돌에 깃털을 묶어 바람의 방향을 본다.
+  description:
+    - 들꽃 순례단은 선돌마다 깃털을 하나씩 묶어 둔다. 깃털이 북쪽을 가리키면 돌이 운다. 도적들이 돌을 긁고 간 뒤로 깃털이 다 떨어졌다.
+  giver: ona
+  level: 5
+  zone: whispering_fields
+  offer:
+    lines:
+      - "선돌마다 깃털을 하나씩 묶어요. 바람결 매 깃털이요. 깃털이 북쪽을 가리키면 돌이 울 차례예요."
+      - "다 떨어졌어요. 바람 탓도 있고, 사람 탓도 있고. 깃털 네 개만 구해 줘요. 매는 날 미워해서 나한텐 안 떨어뜨려요."
+  progress:
+    lines:
+      - "매는 하늘 높이 날아요. 그래도 내려와요. 쥐를 보면."
+  complete:
+    lines:
+      - "하나, 둘… 넷. 이렇게 묶어요. 매듭은 느슨하게. 꽉 묶으면 깃털이 바람을 못 들어요."
+      - "봐요. 북쪽을 가리키죠. 오늘 밤엔 울겠네요. 듣고 가요. 아니, 바쁘면 가요. 돌은 기다려요."
+  stages:
+    - id: feathers
+      journal: 바람결 깃털 네 개를 구해 오나에게 건넨다.
+      objectives:
+        - type: collect
+          item: wind_feather
+          count: 4
+          consume: true
+          text: 바람결 깃털 모으기
+  rewards:
+    xp_share: 0.3
+    gold: 12
+    gold_per_level: 2
+    reputation: {wildbloom: 25}
+
+fields_mill_song:
+  type: side
+  order: 3
+  title: 노래풀로 도랑 막기
+  summary: 오나는 노래풀 잎이 물의 노래를 먹는다고 했다. 고드는 믿지 않는다.
+  description:
+    - 고드는 순례자 말은 안 믿는다. 그래도 물레를 돌릴 수만 있다면 뭐든 해 보겠다고 했다. 노래풀 잎 두 장을 도랑 틈에 끼워 보기로.
+  giver: gord
+  level: 6
+  zone: whispering_fields
+  requires:
+    quests: [ch1_03_mill]
+  offer:
+    lines:
+      - "순례자 할멈이 그러더라. 노래풀 잎을 도랑 틈에 끼우면 물이 노래를 덜 한대. 노래풀이 노래를 먹는다나."
+      - "안 믿어. 근데 해 볼 거야. 어휴, 내가 이런 걸 다 해 보네. 노래풀 잎 두 장만 구해 와."
+  progress:
+    lines:
+      - "노래풀은 들판 아무 데나 있어. 근데 찾으면 없어. 꼭 그래."
+  complete:
+    lines:
+      - "여기 하나, 여기 하나. …끼익. 끼익. 끼익. 들려? 안 멈춰!"
+      - "노래가 그친 건 좀 아쉽네. 아니, 하나도 안 아쉬워. 밀 빻자, 밀."
+  stages:
+    - id: grass
+      journal: 노래풀 잎 두 장을 구해 고드에게 건넨다.
+      objectives:
+        - type: collect
+          item: song_grass
+          count: 2
+          consume: true
+          text: 노래풀 잎 모으기
+  rewards:
+    xp_share: 0.35
+    gold: 20
+    gold_per_level: 2
+    items:
+      - mana_potion_fields:2
+
+fields_boar_wheat:
+  type: side
+  order: 4
+  title: 밀밭의 멧돼지
+  summary: 노래하는 멧돼지들이 마을 둘레 밀밭을 갈아엎고 있다.
+  description:
+    - 노래하는 멧돼지는 콧소리로 흥얼거리며 밭을 판다. 브리타 말로는 흥얼거리는 것까진 봐주겠는데 밭은 못 봐준다고.
+  giver: brita
+  level: 7
+  zone: whispering_fields
+  requires:
+    quests: [ch1_02_granary]
+  offer:
+    lines:
+      - "멧돼지가 밀밭을 갈아엎어. 콧소리로 흥얼거리면서. 노래하는 멧돼지라고들 불러. 흥얼거리는 건 봐주겄는디, 밭은 못 봐줘."
+      - "여섯 마리만 쫓아 줘. 일곱 마리면 더 좋고. 아니, 여섯만 혀. 욕심부리면 탈 나."
+  progress:
+    lines:
+      - "멧돼지는 해 질 녘에 많이 나와. 배고플 때."
+  complete:
+    lines:
+      - "밭이 조용하구먼. 멧돼지 고기는 화덕에 구우면 노래를 안 혀. 다행이지."
+      - "그려, 그려. 이거 받아. 마을 사람들이 조금씩 모은 거여. 많진 않어."
+  stages:
+    - id: boars
+      journal: 마을 둘레 밀밭을 파헤치는 노래하는 멧돼지를 쫓는다.
+      objectives:
+        - type: kill
+          mob: song_boar
+          count: 6
+          text: 노래하는 멧돼지 처치
+  rewards:
+    xp_share: 0.35
+    gold: 25
+    gold_per_level: 3
+    reputation: {wildbloom: 20}
+
+fields_shiny_prints:
+  type: side
+  order: 5
+  title: 반짝이는 발자국
+  summary: 포포는 솜이가 종 파편을 밟아서 발자국이 반짝인다고 믿는다.
+  description:
+    - 밤에 보면 별처럼 빛나는 발자국. 엄마는 사구 모래가 날려 온 거라 하고, 할아버지는 종 파편 때문이라 한다. 포포는 그 반짝이는 걸 한 줌만 보고 싶어 한다.
+  giver: popo
+  level: 8
+  zone: whispering_fields
+  requires:
+    quests: [fields_lost_sheep]
+  offer:
+    lines:
+      - "반짝이는 거, 도깨비불 지나간 자리에도 있대. 할아버지가 그랬어. 도깨비불이 반짝이를 흘리고 다닌대."
+      - "한 줌만 갖다줘. 진짜 별 가루인지 볼 거야. 엄마한텐 말하지 마. 엄마는 도깨비불 얘기만 하면 화내."
+  progress:
+    lines:
+      - "도깨비불은 갈대 많은 데 있어. 밤엔 더 많아. 근데 밤엔 나 못 나가."
+  complete:
+    lines:
+      - "우와. 이거 별 가루야? …손바닥이 따끔해. 별은 따끔하구나."
+      - "할아버지한텐 보여 줄 거야. 할아버지는 비밀 잘 지켜. 귀가 어두워서."
+  stages:
+    - id: dust
+      journal: 갈대피리 도깨비불을 쫓아 흘린 반짝이는 가루를 한 줌 모은다.
+      objectives:
+        - type: kill
+          mob: reed_wisp
+          count: 4
+          text: 갈대피리 도깨비불 처치
+        - type: kill
+          mob: reed_wisp
+          count: 1
+          chance: 0.5
+          text: 반짝이는 가루 한 줌 줍기
+  rewards:
+    xp_share: 0.35
+    gold: 20
+    gold_per_level: 2
+    items:
+      - health_potion_fields:3
+
+fields_old_ram:
+  type: side
+  order: 6
+  title: 금간뿔 숫양
+  summary: 뿔에 금이 간 늙은 숫양이 선돌이 긁힌 뒤로 사람을 들이받는다.
+  description:
+    - 들판 사람들은 그 숫양을 들판 지킴이라고 불렀다. 오나는 숫양이 선돌 소리를 듣고 살았다고 믿는다. 소리가 아파진 뒤로 숫양도 아파졌다고.
+  giver: ona
+  level: 10
+  zone: whispering_fields
+  requires:
+    quests: [ch1_06_stones]
+  offer:
+    lines:
+      - "뿔에 금이 간 숫양 봤어요? 들판에서 제일 늙은 숫양이에요. 내가 여기 처음 왔을 때도 늙어 있었어요."
+      - "선돌이 긁힌 뒤로 사람을 들이받아요. 순례자 둘이 다쳤어요. …보내 줘요. 그 애도 그만 쉬고 싶을 거예요."
+  progress:
+    lines:
+      - "숫양은 혼자 다녀요. 무리는 오래전에 떠났어요."
+  complete:
+    lines:
+      - "…그래요. 뿔은 두고 갔네요. 금 간 자리로 바람이 지나가요. 들어 봐요. 작게 울죠."
+      - "선돌 곁에 놓아둘게요. 돌이랑 같이 울라고."
+  stages:
+    - id: ram
+      journal: 들판을 떠도는 금간뿔 숫양을 찾아 쓰러뜨린다. 숫양은 정예다.
+      objectives:
+        - type: kill
+          mob: old_ram
+          text: 금간뿔 숫양 처치
+  rewards:
+    xp_share: 0.5
+    gold: 40
+    gold_per_level: 3
+    reputation: {wildbloom: 30}
+    choice:
+      - {item: ring_fields, rarity: uncommon}
+      - {item: amulet_fields, rarity: uncommon}
+      - {item: relic_fields, rarity: uncommon}
+
+fields_spare_key:
+  type: side
+  order: 7
+  title: 장화 속 열쇠
+  summary: 고드는 창고 열쇠를 장화 안에 넣고 다닌다. 복사본이 하나 더 있었다.
+  description:
+    - 창고 열쇠는 두 개였다. 하나는 고드의 장화 안에, 하나는 어릴 적 동생에게 준 것. 고드는 그 열쇠를 돌려받고 싶어 한다. 이유는 말하지 않는다.
+  giver: gord
+  level: 11
+  zone: whispering_fields
+  requires:
+    quests: [ch1_09_bran]
+  offer:
+    lines:
+      - "…브리타한테 들었어. 됐어. 그 얘긴 됐고."
+      - "창고 열쇠가 원래 두 개였어. 하나는 내 장화 안에. 하나는 어릴 때 그놈한테 줬지. 형 없을 때 밀가루 훔쳐 먹으라고."
+      - "그놈 졸개들 중에 누가 갖고 있을 거야. 찾아 줘. 녹은 안 닦아도 돼."
+  progress:
+    lines:
+      - "열쇠고리에 물레 모양이 새겨져 있어. 내가 새긴 거야. 삐뚤어."
+  complete:
+    lines:
+      - "…이거 맞네. 삐뚤어."
+      - "어휴. 가 봐. 물레 돌려야 돼. 끼익, 끼익. 그 소리 안 나면 잠이 안 와."
+  stages:
+    - id: key
+      journal: 남은 들판 도적들 품에서 물레 모양이 새겨진 창고 열쇠를 찾는다.
+      objectives:
+        - type: kill
+          mobs: [field_bandit, field_bandit_archer, bandit_captain]
+          count: 1
+          chance: 0.2
+          text: 물레 새긴 창고 열쇠 찾기
+  rewards:
+    xp_share: 0.4
+    gold: 30
+    gold_per_level: 3
+    titles: [mill_regular]

@@ -1,0 +1,102 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 탕약 효과. 키 = 아이템 id. 탕약은 한 번에 하나만 유지된다.
+
+ox_tonic_1:
+  kind: elixir
+  duration: 1800
+  stats: {strength: 10, crit_damage: 0.03}
+
+ox_tonic_2:
+  kind: elixir
+  duration: 1800
+  stats: {strength: 25, crit_damage: 0.06}
+
+ox_tonic_3:
+  kind: elixir
+  duration: 1800
+  stats: {strength: 45, crit_damage: 0.09}
+
+ox_tonic_4:
+  kind: elixir
+  duration: 1800
+  stats: {strength: 70, crit_damage: 0.12}
+
+swallow_tonic_1:
+  kind: elixir
+  duration: 1800
+  stats: {dexterity: 10, crit_chance: 0.01}
+
+swallow_tonic_2:
+  kind: elixir
+  duration: 1800
+  stats: {dexterity: 25, crit_chance: 0.02}
+
+swallow_tonic_3:
+  kind: elixir
+  duration: 1800
+  stats: {dexterity: 45, crit_chance: 0.03}
+
+swallow_tonic_4:
+  kind: elixir
+  duration: 1800
+  stats: {dexterity: 70, crit_chance: 0.04}
+
+owl_tonic_1:
+  kind: elixir
+  duration: 1800
+  stats: {intelligence: 10, max_mana: 15}
+
+owl_tonic_2:
+  kind: elixir
+  duration: 1800
+  stats: {intelligence: 25, max_mana: 35}
+
+owl_tonic_3:
+  kind: elixir
+  duration: 1800
+  stats: {intelligence: 45, max_mana: 60}
+
+owl_tonic_4:
+  kind: elixir
+  duration: 1800
+  stats: {intelligence: 70, max_mana: 90}
+
+crane_tonic_1:
+  kind: elixir
+  duration: 1800
+  stats: {spirit: 10, cooldown_reduction: 0.01}
+
+crane_tonic_2:
+  kind: elixir
+  duration: 1800
+  stats: {spirit: 25, cooldown_reduction: 0.02}
+
+crane_tonic_3:
+  kind: elixir
+  duration: 1800
+  stats: {spirit: 45, cooldown_reduction: 0.03}
+
+crane_tonic_4:
+  kind: elixir
+  duration: 1800
+  stats: {spirit: 70, cooldown_reduction: 0.04}
+
+bear_tonic_1:
+  kind: elixir
+  duration: 1800
+  stats: {vitality: 10, damage_reduction: 0.01}
+
+bear_tonic_2:
+  kind: elixir
+  duration: 1800
+  stats: {vitality: 25, damage_reduction: 0.02}
+
+bear_tonic_3:
+  kind: elixir
+  duration: 1800
+  stats: {vitality: 45, damage_reduction: 0.03}
+
+bear_tonic_4:
+  kind: elixir
+  duration: 1800
+  stats: {vitality: 70, damage_reduction: 0.04}

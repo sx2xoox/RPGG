@@ -1,0 +1,137 @@
+# RESONA - 의뢰 게시판: 녹슨 숲 (Lv.12–25). 형식: docs/modules/quest.md §5
+# 일일 의뢰 6종, 주간 의뢰 5종(정예·우두머리는 지역 상위 레벨에만). group 이 같은 의뢰는 한 게시판에 함께 걸리지 않는다.
+# 골드·경험치·증표는 modules/quest.yml bounty.daily / bounty.weekly 기본값(레벨 비례)을 쓴다.
+
+bounty_rust_patrol:
+  kind: weekly
+  title: 벌목장 길 순찰
+  summary: "벌목장 재개장 전까지 길을 비워 두기 바람. 벌목장 도르카"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: cog_spider, count: 20, text: 톱니 거미 처치}
+    - {type: kill, mob: rust_golem, count: 8, text: 녹슨 골렘 처치}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_rust_legs:
+  kind: weekly
+  title: 거미 다리 납품
+  summary: "성한 거미 다리 여섯. 세기 좋은 걸로. 톱니 구렁 피핀"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: collect, item: cog_spider_leg, count: 6, consume: true, text: 톱니 거미 다리 납품}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_rust_spiders:
+  kind: daily
+  title: 거미 둥지 정리
+  summary: "쇠나무 밑에 거미가 또 바글바글함. 벌목장 도르카"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: cog_spider, count: 12, text: 톱니 거미 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_rust_ooze:
+  kind: daily
+  title: 녹물 걷기
+  summary: "물길에 녹물 점액이 떴음. 장화 녹기 전에. 벌목장"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: rust_ooze, count: 10, text: 녹물 점액 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_rust_golems:
+  kind: daily
+  title: 쇠 먹는 골렘
+  summary: "골렘이 망치 두 개를 삼킴. 톱니골 대장간"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: rust_golem, count: 6, text: 녹슨 골렘 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_rust_beetles:
+  kind: daily
+  title: 태엽 딱정벌레
+  summary: "천막 근처에 딱정벌레가 태엽을 감고 다님. 시끄러움. 피핀"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: clockwork_beetle, count: 8, text: 태엽 딱정벌레 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_rust_hounds:
+  kind: daily
+  title: 벌목장 들개
+  summary: "들개들이 보급 마차를 따라옴. 짐마차꾼 토비"
+  zone: rustwood
+  levels: [13, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: cog_hound, count: 8, text: 벌목장 들개 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_rust_loggers:
+  kind: daily
+  title: 녹슨 벌목꾼
+  summary: "벌목장 쪽에서 도끼 소리가 남. 우리 사람은 아님. 벌목장 도르카"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: rusted_logger, count: 8, text: 녹슨 벌목꾼 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_rust_sentries:
+  kind: weekly
+  title: 망루 탈환
+  summary: "옛 망루를 이번 주 안에 비워 주기 바람. 벌목장 일동"
+  zone: rustwood
+  levels: [12, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: rust_sentry, count: 12, text: 망루지기 처치}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_rust_elites:
+  kind: weekly
+  title: 조장과 거인
+  summary: "조장 무리와 고철 거인이 또 보임. 벌목장 도르카"
+  zone: rustwood
+  levels: [18, 25]
+  weight: 10
+  objectives:
+    - {type: kill, mob: logger_foreman, text: 벌목 조장 처치}
+    - {type: kill, mob: scrap_colossus, text: 고철 거인 처치}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_rust_queen:
+  kind: weekly
+  title: 새 여왕
+  summary: "빈터 옆 둥지에 여왕이 또 들어앉음. 톱니 구렁 피핀"
+  zone: rustwood
+  levels: [22, 25]
+  weight: 8
+  objectives:
+    - {type: kill, mob: cog_queen_clocara, text: 톱니 여왕 클로카라 처치}
+  rewards:
+    reputation: {wildbloom: 50}

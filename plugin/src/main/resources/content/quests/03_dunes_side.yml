@@ -1,0 +1,277 @@
+# RESONA - 서브 퀘스트: 유리 사구 (Lv.25–40).
+
+dune_glass_sand:
+  type: side
+  order: 1
+  title: 유리 모래 납품
+  summary: 본점에 보낼 유리 모래가 모자란다. 셀마는 납기를 어긴 적이 없다.
+  description:
+    - 유리 모래는 상회 본점의 주문품이다. 대상이 늦는 바람에 이번 납기가 걸렸다. 셀마는 납기를 어긴 적이 한 번도 없다고 했다. 앞으로도 없을 거라고.
+  giver: selma
+  level: 26
+  zone: glass_dunes
+  offer:
+    lines:
+      - "본점 주문입니다. 유리 모래 네 자루. 대상이 늦어서 모자랍니다. 저는 납기를 어긴 적이 없습니다. 한 번도."
+      - "구해 오시면 시세대로 쳐 드립니다. 시세는 제가 정합니다. 오늘 시세는 좋습니다."
+  progress:
+    lines:
+      - "유리 모래는 사구 생물들이 몸에 묻히고 다닙니다. 털어 내시면 됩니다. 털어 내는 방법은 맡기겠습니다."
+  complete:
+    lines:
+      - "네 자루. 정확합니다. 납기 사흘 전입니다. 본점 그분이 아시면 칭찬하시겠지요. 속으로."
+  stages:
+    - id: sand
+      journal: 유리 모래 네 자루를 구해 셀마에게 넘긴다.
+      objectives:
+        - type: collect
+          item: glass_sand
+          count: 4
+          consume: true
+          text: 유리 모래 모으기
+  rewards:
+    xp_share: 0.3
+    gold: 110
+    gold_per_level: 6
+    reputation: {glass_consortium: 25}
+
+dune_jackal_bells:
+  type: side
+  order: 2
+  title: 자칼이 물어 간 방울
+  summary: 가시털 자칼들이 대상 낙타 목에서 방울을 뜯어 간다.
+  description:
+    - 대상 낙타는 방울 소리로 서로를 찾는다. 방울이 없으면 모래 바람 속에서 무리가 흩어진다. 탈리는 자칼들이 반짝이는 건 다 물어 간다고 했다.
+  giver: tali
+  level: 27
+  zone: glass_dunes
+  offer:
+    lines:
+      - "자칼들이 낙타 방울을 물어 가. 반짝이는 건 다 물어 가. 할머니 은반지도 물어 갔어. 그건 내가 찾았지만."
+      - "방울 없으면 바람 불 때 낙타들이 흩어져. 흩어진 낙타 찾는 게 내 일이야. 일 좀 줄여 줘."
+  progress:
+    lines:
+      - "자칼은 떼로 다녀. 하나 보이면 셋 있어. 내가 말했지."
+  complete:
+    lines:
+      - "방울 넷. 이거 소리 좀 들어 봐. 딸랑. 낙타들은 이 소리 들으면 고개를 들어. 사람도 그래."
+      - "하나는 내가 가질게. 정식 길잡이는 방울을 단대. 아직 정식은 아니지만 미리."
+  stages:
+    - id: bells
+      journal: 가시털 자칼을 쫓고 물어 간 대상 방울을 되찾는다.
+      objectives:
+        - type: kill
+          mob: glass_jackal
+          count: 8
+          text: 가시털 자칼 처치
+        - type: kill
+          mob: glass_jackal
+          count: 4
+          chance: 0.5
+          text: 대상 방울 되찾기
+  rewards:
+    xp_share: 0.35
+    gold: 100
+    gold_per_level: 5
+    items:
+      - health_potion_dunes:2
+
+dune_laughing_wind:
+  type: side
+  order: 3
+  title: 웃는 회오리
+  summary: 사구에는 사람 웃음소리를 내며 모자를 날려 가는 회오리가 있다.
+  description:
+    - 탈리 할머니 말로는 웃는 회오리는 모래에 파묻힌 사람들 웃음이 바람에 남은 거란다. 탈리는 믿지 않는다고 했다. 그러면서 모자를 꼭 붙잡았다.
+  giver: tali
+  level: 29
+  zone: glass_dunes
+  offer:
+    lines:
+      - "웃는 회오리 봤어? 지나갈 때 깔깔 웃어. 할머니는 모래에 묻힌 사람들 웃음이 바람에 남은 거래. 난 안 믿어."
+      - "…근데 내 모자를 세 개나 가져갔어. 웃으면서. 여섯 개만 흩어 줘. 웃음소리 듣기 싫어."
+  progress:
+    lines:
+      - "회오리는 웃음소리 쪽에 있어. 당연하지. 웃음소리 반대쪽으로 가면 안 돼."
+  complete:
+    lines:
+      - "조용하다. 바람만 불어. 웃음 없는 바람. …이게 원래 소리야."
+      - "모자는 못 찾았지? 괜찮아. 할머니 모자 쓰면 돼. 할머니는 모자가 열한 개야."
+  stages:
+    - id: wind
+      journal: 웃음소리를 내며 사구를 도는 웃는 회오리를 흩는다.
+      objectives:
+        - type: kill
+          mob: sand_breeze
+          count: 6
+          text: 웃는 회오리 흩기
+  rewards:
+    xp_share: 0.35
+    gold: 105
+    gold_per_level: 5
+
+dune_sniper_maps:
+  type: side
+  order: 4
+  title: 매복꾼의 지도
+  summary: 사구 매복꾼들은 상회보다 정확한 사구 지도를 갖고 다닌다.
+  description:
+    - 이브라는 매복꾼들이 대상을 정확히 기다리는 걸 보고 그들 지도가 상회 지도보다 낫다는 결론을 냈다. 기록할 만한 결론은 아니라면서도 지도는 보고 싶어 했다.
+  giver: ibra
+  level: 31
+  zone: glass_dunes
+  offer:
+    lines:
+      - "매복꾼들은 대상이 지나갈 자리를 정확히 알아요. 오차 반 걸음. 상회 지도는 오차가 네 걸음이에요."
+      - "그 사람들 지도를 보고 싶어요. 조각 셋이면 돼요. 이건 기록 안 할 거예요. 상회가 알면 안 되니까."
+  progress:
+    lines:
+      - "매복꾼은 모래 언덕 뒤에 엎드려 있어요. 언덕 높이 평균 열세 칸. 뒤로 돌아가요."
+  complete:
+    lines:
+      - "…아, 이 사람들. 언덕이 움직이는 걸 아는구나. 하루 세 걸음 반. 내 숫자랑 같아요."
+      - "같은 숫자를 아는 사람이 도적이라니. 기분이 이상해요. 기록할게요. 아니, 안 할게요."
+  stages:
+    - id: maps
+      journal: 사구 매복꾼들을 쓰러뜨리고 그들이 지닌 사구 지도 조각을 모은다.
+      objectives:
+        - type: kill
+          mob: dune_sniper
+          count: 6
+          text: 사구 매복꾼 처치
+        - type: kill
+          mob: dune_sniper
+          count: 3
+          chance: 0.4
+          text: 매복꾼 지도 조각 모으기
+  rewards:
+    xp_share: 0.4
+    gold: 120
+    gold_per_level: 6
+    reputation: {glass_consortium: 20}
+
+dune_survey_stakes:
+  type: side
+  order: 5
+  title: 뽑힌 측량 말뚝
+  summary: 모래벌레들이 이브라의 측량 말뚝을 뽑아 먹는다.
+  description:
+    - 이브라는 사구에 말뚝을 박아 언덕이 움직이는 거리를 잰다. 요즘 말뚝이 하룻밤에 넷씩 사라진다. 모래벌레 짓이다.
+  giver: ibra
+  level: 33
+  zone: glass_dunes
+  requires:
+    quests: [dune_sniper_maps]
+  offer:
+    lines:
+      - "측량 말뚝이 하룻밤에 넷씩 없어져요. 모래벌레가 뽑아 먹어요. 나무 말뚝이라서요. 쇠 말뚝은 비싸서요."
+      - "벌레 여섯만 줄여 줘요. 말뚝도 찾으면 가져다주고요. 이빨 자국 난 건 그대로 써요. 표시해 두면 돼요."
+  progress:
+    lines:
+      - "모래벌레는 땅이 울리면 올라와요. 발을 구르면 와요. 기록해 둔 사실이에요."
+  complete:
+    lines:
+      - "말뚝 넷. 이빨 자국 셋, 멀쩡한 거 하나. 멀쩡한 건 쇠 말뚝 옆에 박을게요."
+      - "벌레가 왜 나무만 먹는지 알아요? 나도 몰라요. 기록하고 싶은데 근거가 없어요."
+  stages:
+    - id: stakes
+      journal: 모래벌레를 줄이고 뽑힌 측량 말뚝을 되찾는다.
+      objectives:
+        - type: kill
+          mob: sand_burrower
+          count: 6
+          text: 모래벌레 처치
+        - type: kill
+          mob: sand_burrower
+          count: 4
+          chance: 0.5
+          text: 측량 말뚝 되찾기
+  rewards:
+    xp_share: 0.4
+    gold: 130
+    gold_per_level: 6
+    items:
+      - mana_potion_dunes:2
+
+dune_matriarch:
+  type: side
+  order: 6
+  title: 전갈 여왕
+  summary: 프리즘 전갈 여왕이 오아시스 남쪽 대상로에 자리를 잡았다.
+  description:
+    - 전갈 여왕 껍질은 빛을 일곱 갈래로 쪼갠다. 셀마는 그 껍질에 값이 붙는다는 걸 안다. 그래도 먼저 대상로부터 열어 달라고 했다. 값은 그다음이라고.
+  giver: selma
+  level: 35
+  zone: glass_dunes
+  requires:
+    quests: [ch3_02_scorpion_road]
+  offer:
+    lines:
+      - "프리즘 전갈 여왕이 남쪽 대상로에 자리를 잡았습니다. 대상 둘이 돌아갔습니다. 돌아간 길만큼 운임이 오릅니다."
+      - "그 껍질은 빛을 일곱 갈래로 쪼갭니다. 값이 꽤 나갑니다. 하지만 대상로가 먼저입니다. 값은 그다음입니다."
+  progress:
+    lines:
+      - "여왕은 새끼들을 끼고 다닙니다. 장사로 치면 호위가 붙은 셈이지요."
+  complete:
+    lines:
+      - "대상로가 열렸습니다. 운임은 내일부터 내리겠습니다. 모레부터일 수도 있습니다."
+      - "껍질은 가지셔도 됩니다. 정 파시겠다면 저에게 파십시오. 시세는 제가 정합니다."
+  stages:
+    - id: queen
+      journal: 오아시스 남쪽 대상로를 막은 프리즘 전갈 여왕을 쓰러뜨린다. 전갈 여왕은 정예다.
+      objectives:
+        - type: kill
+          mob: prism_matriarch
+          text: 프리즘 전갈 여왕 처치
+  rewards:
+    xp_share: 0.55
+    gold: 160
+    gold_per_level: 7
+    reputation: {glass_consortium: 30}
+    choice:
+      - {item: ring_dunes, rarity: rare}
+      - {item: amulet_dunes, rarity: rare}
+      - {item: relic_dunes, rarity: rare}
+
+dune_guide_token:
+  type: side
+  order: 7
+  title: 정식 길잡이 증표
+  summary: 탈리는 상회 정식 길잡이 증표를 갖고 싶어 한다. 증표는 셀마가 내준다.
+  description:
+    - 증표가 있으면 상회 대상을 이끌 수 있다. 탈리는 길을 두 번밖에 안 잃었다고 했지만, 셀마에게 직접 말할 용기는 없다고 했다.
+  giver: tali
+  level: 37
+  zone: glass_dunes
+  requires:
+    quests: [ch3_05_wraith_ledger]
+  offer:
+    lines:
+      - "있잖아. 셀마 아줌마한테 말 좀 해 줄래? 나 증표 달라고. 내가 말하면 아줌마가 숫자로 대답해. 길 잃은 횟수 같은 거."
+      - "너는 그 망령 군주 잡았잖아. 아줌마가 네 말은 들을 거야. 아마도."
+  progress:
+    lines:
+      - "아줌마 만났어? 뭐래? 아니, 말하지 마. 다녀와서 한꺼번에 말해."
+  complete:
+    lines:
+      - "이게… 증표야? 낙타 세 마리. 진짜다. 진짜야!"
+      - "할머니한테 보여 줘야지. 할머니는 상회 싫어하는데. 그래도 좋아하겠지. 이건 내 거니까."
+  stages:
+    - id: selma
+      journal: 오아시스 대상관의 셀마를 찾아가 탈리에게 정식 길잡이 증표를 내 달라고 부탁한다.
+      objectives:
+        - type: talk
+          npc: selma
+          text: 셀마에게 탈리 이야기 하기
+          marker: {npc: selma}
+          scene:
+            lines:
+              - "탈리 말씀이십니까. 길을 두 번 잃은 아이요. 두 번이면 적은 겁니다. 저희 정식 길잡이는 평균 다섯 번입니다."
+              - "…장부에 없는 얘기를 하나 하지요. 저도 그 나이 때 증표가 없었습니다. 낙타 세 마리뿐이었지요."
+              - "가져가십시오. 낙인은 제가 찍었습니다. 비뚤게 찍혔으면 그 아이 탓입니다."
+  rewards:
+    xp_share: 0.4
+    gold: 150
+    gold_per_level: 6
+    reputation: {glass_consortium: 20}
+    flags: {quest.side.tali_token: 1}

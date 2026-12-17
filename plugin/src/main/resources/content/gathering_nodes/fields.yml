@@ -1,0 +1,72 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 속삭이는 들판 채집 노드와 낚시 테이블.
+
+mine_copper_ore:
+  type: node
+  zone: whispering_fields
+  profession: mining
+  tier: 1
+  level: 1
+  blocks: [stone, andesite, diorite, granite, tuff, deepslate, calcite, sandstone, red_sandstone, terracotta, packed_ice, dripstone_block, mud]
+  display: copper_ore
+  depleted: real
+  density: 0.016
+  respawn: 60
+  gather_time: 2.5
+  xp: 30
+  yields:
+    - {item: copper_ore, min: 1, max: 2}
+    - {items: [rough_ruby, rough_sapphire, rough_topaz, rough_emerald, rough_amethyst, rough_diamond], chance: 0.05, rare: true}
+
+wood_young_log:
+  type: node
+  zone: whispering_fields
+  profession: woodcutting
+  tier: 1
+  level: 1
+  blocks: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log, pale_oak_log, oak_wood, spruce_wood, birch_wood, jungle_wood, acacia_wood, dark_oak_wood, mangrove_wood, cherry_wood, pale_oak_wood]
+  depleted: stripped
+  density: 1
+  respawn: 60
+  gather_time: 2.5
+  xp: 30
+  yields:
+    - {item: young_log, min: 1, max: 2}
+    - {item: pine_resin, chance: 0.35}
+    - {item: amber_chip, chance: 0.02, rare: true}
+
+herb_cornflower_herb:
+  type: node
+  zone: whispering_fields
+  profession: herbalism
+  tier: 1
+  level: 1
+  blocks: [short_grass, fern, short_dry_grass]
+  display: cornflower
+  depleted: air
+  density: 0.05
+  respawn: 60
+  gather_time: 2
+  xp: 30
+  yields:
+    - {item: cornflower_herb, min: 1, max: 2}
+    - {item: four_leaf_clover, chance: 0.02, rare: true}
+
+fish_whispering_fields:
+  type: fishing
+  zone: whispering_fields
+  tier: 1
+  level: 1
+  fish:
+    - {item: crucian_carp, weight: 6, level: 1, xp: 36}
+    - {item: pale_chub, weight: 4, level: 5, xp: 36}
+  junk:
+    - {item: old_boot, weight: 3}
+    - {item: tangled_line, weight: 4}
+    - {item: soggy_branch, weight: 3}
+  treasure:
+    - {table: forge_gems, weight: 6}
+    - {item: amber_chip, weight: 3}
+    - {item: scroll_protection, weight: 1}
+  junk_chance: 0.12
+  treasure_chance: 0.022

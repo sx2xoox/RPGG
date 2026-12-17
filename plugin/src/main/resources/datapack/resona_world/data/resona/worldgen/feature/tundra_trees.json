@@ -1,0 +1,13 @@
+{
+  "features": [
+    {
+      "data": "minecraft:spruce_on_snow",
+      "weight": 70
+    },
+    {
+      "data": "minecraft:pine_on_snow",
+      "weight": 30
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

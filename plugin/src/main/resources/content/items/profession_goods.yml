@@ -1,0 +1,402 @@
+# RESONA item content (profession module). Format: docs/modules/item.md
+# 전문 기술 결과물: 요리, 탕약, 낚싯대. 요리·탕약 효과 수치는 content/buffs 와 같아야 한다.
+
+grilled_mackerel:
+  name: 고등어 구이
+  category: material
+  rarity: common
+  material: cooked_cod
+  stack: 16
+  sell_value: 7
+  description: [항구 사람들이 아침마다 굽는 생선. 노래풀 잎을 얹는다., "먹으면 30분 동안 피해 증가 +1%, 치명타 피해 +2%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+steamed_crucian:
+  name: 붕어찜
+  category: material
+  rarity: common
+  material: cooked_salmon
+  stack: 16
+  sell_value: 7
+  description: [들판 아낙들이 장날에 내놓는 찜., "먹으면 30분 동안 생명력 증가 +2%, 방어 +8.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+catfish_stew:
+  name: 메기 매운탕
+  category: material
+  rarity: common
+  material: rabbit_stew
+  stack: 16
+  sell_value: 16
+  description: [얼큰해서 땀이 쏙 빠진다., "먹으면 30분 동안 피해 증가 +2%, 치명타 피해 +4%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+mandarin_fish_steam:
+  name: 쏘가리 버섯찜
+  category: material
+  rarity: common
+  material: mushroom_stew
+  stack: 16
+  sell_value: 16
+  description: [가시를 발라내는 데 반나절이 걸린다., "먹으면 30분 동안 생명력 증가 +4%, 방어 +37.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+carp_skewer:
+  name: 잉어 꼬치구이
+  category: material
+  rarity: common
+  material: cooked_salmon
+  stack: 16
+  sell_value: 27
+  description: [선인장꽃 즙을 발라 굽는다. 사구 상인들의 별미., "먹으면 30분 동안 피해 증가 +3%, 치명타 피해 +6%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+fried_gudgeon:
+  name: 모래무지 튀김
+  category: material
+  rarity: common
+  material: baked_potato
+  stack: 16
+  sell_value: 27
+  description: [씹다 보면 가끔 모래가 서걱거린다., "먹으면 30분 동안 생명력 증가 +6%, 방어 +90.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+fried_smelt:
+  name: 빙어 튀김
+  category: material
+  rarity: uncommon
+  material: baked_potato
+  stack: 16
+  sell_value: 40
+  description: [얼음낚시 끝나고 바로 튀겨 먹어야 제맛이다., "먹으면 30분 동안 피해 증가 +4%, 치명타 피해 +8%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+lenok_soup:
+  name: 열목어 맑은탕
+  category: material
+  rarity: uncommon
+  material: beetroot_soup
+  stack: 16
+  sell_value: 40
+  description: [설원 사냥꾼들이 몸을 녹일 때 끓인다., "먹으면 30분 동안 생명력 증가 +8%, 방어 +168.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+glazed_eel:
+  name: 장어 양념구이
+  category: material
+  rarity: uncommon
+  material: cooked_cod
+  stack: 16
+  sell_value: 55
+  description: [이탄 불에 천천히 구워 연기 냄새가 밴다., "먹으면 30분 동안 피해 증가 +5%, 치명타 피해 +10%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+snakehead_broth:
+  name: 가물치 곰탕
+  category: material
+  rarity: uncommon
+  material: mushroom_stew
+  stack: 16
+  sell_value: 55
+  description: [밤새 고아 국물이 뽀얗다., "먹으면 30분 동안 생명력 증가 +10%, 방어 +276.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+smoked_cavefish:
+  name: 동굴고기 훈제
+  category: material
+  rarity: uncommon
+  material: cooked_cod
+  stack: 16
+  sell_value: 72
+  description: [심연 광부들이 도시락으로 싸 들고 다닌다., "먹으면 30분 동안 피해 증가 +6%, 치명타 피해 +12%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+lamprey_hotpot:
+  name: 칠성장어 버섯전골
+  category: material
+  rarity: uncommon
+  material: rabbit_stew
+  stack: 16
+  sell_value: 72
+  description: [생김새는 흉해도 국물은 시원하다., "먹으면 30분 동안 생명력 증가 +12%, 방어 +413.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+grilled_trout:
+  name: 송어 구이
+  category: material
+  rarity: rare
+  material: cooked_salmon
+  stack: 16
+  sell_value: 91
+  description: [종탑 순례자들이 계곡에서 구워 먹던 그대로., "먹으면 30분 동안 피해 증가 +7%, 치명타 피해 +14%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+braised_masu:
+  name: 산천어 조림
+  category: material
+  rarity: rare
+  material: beetroot_soup
+  stack: 16
+  sell_value: 91
+  description: [짭조름하게 졸여 오래 두고 먹는다., "먹으면 30분 동안 생명력 증가 +14%, 방어 +580.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+golden_carp_sashimi:
+  name: 금빛 잉어 회
+  category: material
+  rarity: rare
+  material: cooked_salmon
+  stack: 16
+  sell_value: 112
+  description: [종탑지기들이 큰 제사 때만 올리던 상., "먹으면 30분 동안 피해 증가 +8%, 치명타 피해 +16%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+ginseng_carp_steam:
+  name: 산삼 잉어찜
+  category: material
+  rarity: rare
+  material: mushroom_stew
+  stack: 16
+  sell_value: 112
+  description: [한 그릇이면 사흘을 굶어도 버틴다는 말이 있다., "먹으면 30분 동안 생명력 증가 +16%, 방어 +776.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+harbor_grill_platter:
+  name: 항구 모둠 구이
+  category: material
+  rarity: uncommon
+  material: cooked_cod
+  stack: 16
+  sell_value: 16
+  description: [루멘 항구 선술집의 안주. 주인장 말로는 손님이 이걸 먹고 나가면 발걸음이 가볍단다., "먹으면 30분 동안 경험치 보너스 +3%, 이동 속도 +3%.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+mushroom_hotpot:
+  name: 갓버섯 전골
+  category: material
+  rarity: uncommon
+  material: rabbit_stew
+  stack: 16
+  sell_value: 40
+  description: [버섯을 아끼지 않고 넣은 전골. 먹고 나면 숨이 덜 찬다., "먹으면 30분 동안 생명력 재생 +8, 공명력 재생 +1.", 요리 효과는 하나만 유지된다.]
+  tags: [food, buff, cooking]
+
+ox_tonic_1:
+  name: 묽은 황소 탕약
+  category: material
+  rarity: common
+  material: potion
+  stack: 16
+  sell_value: 28
+  description: [마시면 어깨가 묵직해진다. 짐꾼들이 즐겨 찾는다., "마시면 30분 동안 힘 +10, 치명타 피해 +3%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+ox_tonic_2:
+  name: 황소 탕약
+  category: material
+  rarity: uncommon
+  material: potion
+  stack: 16
+  sell_value: 72
+  description: [마시면 어깨가 묵직해진다. 짐꾼들이 즐겨 찾는다., "마시면 30분 동안 힘 +25, 치명타 피해 +6%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+ox_tonic_3:
+  name: 진한 황소 탕약
+  category: material
+  rarity: rare
+  material: potion
+  stack: 16
+  sell_value: 132
+  description: [마시면 어깨가 묵직해진다. 짐꾼들이 즐겨 찾는다., "마시면 30분 동안 힘 +45, 치명타 피해 +9%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+ox_tonic_4:
+  name: 오래 달인 황소 탕약
+  category: material
+  rarity: epic
+  material: potion
+  stack: 16
+  sell_value: 208
+  description: [마시면 어깨가 묵직해진다. 짐꾼들이 즐겨 찾는다., "마시면 30분 동안 힘 +70, 치명타 피해 +12%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+swallow_tonic_1:
+  name: 묽은 제비 탕약
+  category: material
+  rarity: common
+  material: potion
+  stack: 16
+  sell_value: 28
+  description: [혀끝이 찌릿하고 손이 가벼워진다., "마시면 30분 동안 민첩 +10, 치명타 확률 +1%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+swallow_tonic_2:
+  name: 제비 탕약
+  category: material
+  rarity: uncommon
+  material: potion
+  stack: 16
+  sell_value: 72
+  description: [혀끝이 찌릿하고 손이 가벼워진다., "마시면 30분 동안 민첩 +25, 치명타 확률 +2%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+swallow_tonic_3:
+  name: 진한 제비 탕약
+  category: material
+  rarity: rare
+  material: potion
+  stack: 16
+  sell_value: 132
+  description: [혀끝이 찌릿하고 손이 가벼워진다., "마시면 30분 동안 민첩 +45, 치명타 확률 +3%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+swallow_tonic_4:
+  name: 오래 달인 제비 탕약
+  category: material
+  rarity: epic
+  material: potion
+  stack: 16
+  sell_value: 208
+  description: [혀끝이 찌릿하고 손이 가벼워진다., "마시면 30분 동안 민첩 +70, 치명타 확률 +4%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+owl_tonic_1:
+  name: 묽은 올빼미 탕약
+  category: material
+  rarity: common
+  material: potion
+  stack: 16
+  sell_value: 28
+  description: [학자들이 밤샘 공부할 때 마신다. 쓰다., "마시면 30분 동안 지능 +10, 최대 공명력 +15.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+owl_tonic_2:
+  name: 올빼미 탕약
+  category: material
+  rarity: uncommon
+  material: potion
+  stack: 16
+  sell_value: 72
+  description: [학자들이 밤샘 공부할 때 마신다. 쓰다., "마시면 30분 동안 지능 +25, 최대 공명력 +35.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+owl_tonic_3:
+  name: 진한 올빼미 탕약
+  category: material
+  rarity: rare
+  material: potion
+  stack: 16
+  sell_value: 132
+  description: [학자들이 밤샘 공부할 때 마신다. 쓰다., "마시면 30분 동안 지능 +45, 최대 공명력 +60.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+owl_tonic_4:
+  name: 오래 달인 올빼미 탕약
+  category: material
+  rarity: epic
+  material: potion
+  stack: 16
+  sell_value: 208
+  description: [학자들이 밤샘 공부할 때 마신다. 쓰다., "마시면 30분 동안 지능 +70, 최대 공명력 +90.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+crane_tonic_1:
+  name: 묽은 학 탕약
+  category: material
+  rarity: common
+  material: potion
+  stack: 16
+  sell_value: 28
+  description: [마시고 나면 한동안 주변 소리가 멀게 들린다., "마시면 30분 동안 정신 +10, 재사용 대기 감소 +1%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+crane_tonic_2:
+  name: 학 탕약
+  category: material
+  rarity: uncommon
+  material: potion
+  stack: 16
+  sell_value: 72
+  description: [마시고 나면 한동안 주변 소리가 멀게 들린다., "마시면 30분 동안 정신 +25, 재사용 대기 감소 +2%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+crane_tonic_3:
+  name: 진한 학 탕약
+  category: material
+  rarity: rare
+  material: potion
+  stack: 16
+  sell_value: 132
+  description: [마시고 나면 한동안 주변 소리가 멀게 들린다., "마시면 30분 동안 정신 +45, 재사용 대기 감소 +3%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+crane_tonic_4:
+  name: 오래 달인 학 탕약
+  category: material
+  rarity: epic
+  material: potion
+  stack: 16
+  sell_value: 208
+  description: [마시고 나면 한동안 주변 소리가 멀게 들린다., "마시면 30분 동안 정신 +70, 재사용 대기 감소 +4%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+bear_tonic_1:
+  name: 묽은 곰 탕약
+  category: material
+  rarity: common
+  material: potion
+  stack: 16
+  sell_value: 28
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +10, 받는 피해 감소 +1%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+bear_tonic_2:
+  name: 곰 탕약
+  category: material
+  rarity: uncommon
+  material: potion
+  stack: 16
+  sell_value: 72
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +25, 받는 피해 감소 +2%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+bear_tonic_3:
+  name: 진한 곰 탕약
+  category: material
+  rarity: rare
+  material: potion
+  stack: 16
+  sell_value: 132
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +45, 받는 피해 감소 +3%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+bear_tonic_4:
+  name: 오래 달인 곰 탕약
+  category: material
+  rarity: epic
+  material: potion
+  stack: 16
+  sell_value: 208
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +70, 받는 피해 감소 +4%.", 탕약 효과는 하나만 유지된다.]
+  tags: [elixir, buff, alchemy]
+
+oak_fishing_rod:
+  name: 나무 낚싯대
+  category: material
+  rarity: uncommon
+  material: fishing_rod
+  stack: 1
+  sell_value: 20
+  description: [풋나무를 깎고 주운 낚싯줄을 감아 만든 낚싯대., "입질 대기 시간 10% 감소."]
+  tags: [tool, fishing]
+
+steel_fishing_rod:
+  name: 강철 낚싯대
+  category: material
+  rarity: rare
+  material: fishing_rod
+  stack: 1
+  sell_value: 300
+  description: [강철 테에 늪나무 손잡이를 끼운 낚싯대. 물에 젖어도 뒤틀리지 않는다., "입질 대기 시간 20% 감소."]
+  tags: [tool, fishing]

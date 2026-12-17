@@ -3,11 +3,11 @@
 keys:
   "E": fire.0
   "e": fire.1
-  "k": ink.4
+  "k": ash.2
   "o": ink.1
-  "q": ink.6
-  "S": ink.3
-  "s": ink.5
+  "q": ash.4
+  "S": ash.1
+  "s": ash.3
   "W": cloth.0
   "w": cloth.1
 pixels: |

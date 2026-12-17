@@ -1,0 +1,13 @@
+{
+  "features": [
+    {
+      "data": "minecraft:mangrove_checked",
+      "weight": 70
+    },
+    {
+      "data": "minecraft:tall_mangrove_checked",
+      "weight": 25
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

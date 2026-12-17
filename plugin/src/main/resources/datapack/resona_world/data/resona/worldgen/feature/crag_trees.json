@@ -1,0 +1,17 @@
+{
+  "features": [
+    {
+      "data": "minecraft:spruce_checked",
+      "weight": 60
+    },
+    {
+      "data": "minecraft:orange_poplar",
+      "weight": 30
+    },
+    {
+      "data": "minecraft:red_poplar",
+      "weight": 20
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

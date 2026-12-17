@@ -1,0 +1,72 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 녹슨 숲 채집 노드와 낚시 테이블.
+
+mine_iron_ore:
+  type: node
+  zone: rustwood
+  profession: mining
+  tier: 2
+  level: 10
+  blocks: [stone, andesite, diorite, granite, tuff, deepslate, calcite, sandstone, red_sandstone, terracotta, packed_ice, dripstone_block, mud]
+  display: iron_ore
+  depleted: real
+  density: 0.016
+  respawn: 90
+  gather_time: 2.8
+  xp: 60
+  yields:
+    - {item: iron_ore, min: 1, max: 2}
+    - {items: [rough_ruby, rough_sapphire, rough_topaz, rough_emerald, rough_amethyst, rough_diamond], chance: 0.05, rare: true}
+
+wood_rust_stained_log:
+  type: node
+  zone: rustwood
+  profession: woodcutting
+  tier: 2
+  level: 10
+  blocks: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log, pale_oak_log, oak_wood, spruce_wood, birch_wood, jungle_wood, acacia_wood, dark_oak_wood, mangrove_wood, cherry_wood, pale_oak_wood]
+  depleted: stripped
+  density: 1
+  respawn: 90
+  gather_time: 2.8
+  xp: 60
+  yields:
+    - {item: rust_stained_log, min: 1, max: 2}
+    - {item: pine_resin, chance: 0.35}
+    - {item: amber_chip, chance: 0.02, rare: true}
+
+herb_parasol_mushroom:
+  type: node
+  zone: rustwood
+  profession: herbalism
+  tier: 2
+  level: 10
+  blocks: [short_grass, fern, short_dry_grass]
+  display: brown_mushroom
+  depleted: air
+  density: 0.05
+  respawn: 90
+  gather_time: 2.3
+  xp: 60
+  yields:
+    - {item: parasol_mushroom, min: 1, max: 2}
+    - {item: four_leaf_clover, chance: 0.02, rare: true}
+
+fish_rustwood:
+  type: fishing
+  zone: rustwood
+  tier: 2
+  level: 10
+  fish:
+    - {item: catfish, weight: 6, level: 10, xp: 72}
+    - {item: mandarin_fish, weight: 3, level: 15, xp: 72}
+  junk:
+    - {item: old_boot, weight: 3}
+    - {item: tangled_line, weight: 4}
+    - {item: soggy_branch, weight: 3}
+  treasure:
+    - {table: forge_gems, weight: 6}
+    - {item: amber_chip, weight: 3}
+    - {item: scroll_protection, weight: 1}
+  junk_chance: 0.12
+  treasure_chance: 0.024

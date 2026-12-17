@@ -1,0 +1,80 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.swamp"
+      }
+    },
+    "minecraft:audio/music_volume": 0.8,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:frog",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 1,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:fox",
+              "weight": 2
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#b8b8b0",
+    "minecraft:visual/sky_color": "#a0aabc",
+    "minecraft:visual/water_fog_color": "#22302e",
+    "minecraft:visual/water_fog_end_distance": {
+      "argument": 0.7,
+      "modifier": "multiply"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "dry_foliage_color": "#5a5040",
+    "foliage_color": "#62725a",
+    "grass_color": "#7a8a6a",
+    "water_color": "#4a5c5c"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:disk_clay"
+    ],
+    [],
+    [],
+    [
+      "resona:peat_trees",
+      "minecraft:patch_grass_taiga",
+      "resona:large_fern",
+      "minecraft:brown_mushroom_taiga",
+      "minecraft:patch_waterlily",
+      "minecraft:seagrass_swamp"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.25
+}

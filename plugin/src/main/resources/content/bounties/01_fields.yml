@@ -1,0 +1,137 @@
+# RESONA - 의뢰 게시판: 속삭이는 들판 (Lv.1–12). 형식: docs/modules/quest.md §5
+# 일일 의뢰 6종, 주간 의뢰 5종(정예·우두머리는 지역 상위 레벨에만). group 이 같은 의뢰는 한 게시판에 함께 걸리지 않는다.
+# 골드·경험치·증표는 modules/quest.yml bounty.daily / bounty.weekly 기본값(레벨 비례)을 쓴다.
+
+bounty_fields_patrol:
+  kind: weekly
+  title: 들판 순찰
+  summary: "북쪽 길 순찰 인원 모집. 이번 주 내내. 갈대피리 마을 브리타"
+  zone: whispering_fields
+  levels: [1, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: field_bandit, count: 20, text: 들판 도적 처치}
+    - {type: kill, mob: field_bandit_archer, count: 10, text: 들판 도적 석궁수 처치}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_fields_pelts:
+  kind: weekly
+  title: 들쥐 가죽 납품
+  summary: "겨울 장갑용 들쥐 가죽 구함. 질긴 걸로. 항구 잡화상 벤"
+  zone: whispering_fields
+  levels: [1, 12]
+  weight: 10
+  objectives:
+    - {type: collect, item: echo_rat_pelt, count: 6, consume: true, text: 메아리 들쥐 가죽 납품}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_fields_rats:
+  kind: daily
+  title: 곳간 들쥐 구제
+  summary: "곳간 들쥐가 또 늘었음. 굴 앞에서 몇 마리만. 갈대피리 마을 브리타"
+  zone: whispering_fields
+  levels: [1, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: echo_rat, count: 12, text: 메아리 들쥐 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_fields_tolls:
+  kind: daily
+  title: 길목 도적 소탕
+  summary: "방앗간 길목에 도적이 또 앉았음. 밀가루 마차가 서 있음. 물레방아 터 고드"
+  zone: whispering_fields
+  levels: [1, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: field_bandit, count: 8, text: 들판 도적 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_fields_archers:
+  kind: daily
+  title: 석궁수 경계
+  summary: "석궁 소리에 말이 놀라 마차가 뒤집힘. 짐마차꾼 토비"
+  zone: whispering_fields
+  levels: [1, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: field_bandit_archer, count: 6, text: 들판 도적 석궁수 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_fields_hawks:
+  kind: daily
+  title: 바람결 매 쫓기
+  summary: "매가 병아리를 채 감. 지붕 위에서 지켜보는 중. 포포네 할아버지"
+  zone: whispering_fields
+  levels: [2, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: breeze_hawk, count: 6, text: 바람결 매 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_fields_boars:
+  kind: daily
+  title: 멧돼지 울타리
+  summary: "밀밭 울타리가 또 넘어감. 콧소리 나는 놈들 짓. 갈대피리 마을"
+  zone: whispering_fields
+  levels: [3, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: song_boar, count: 6, text: 노래하는 멧돼지 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_fields_wisps:
+  kind: daily
+  title: 갈대밭 도깨비불
+  summary: "밤에 갈대밭이 환함. 순례자들이 길을 잃음. 들꽃 순례단"
+  zone: whispering_fields
+  levels: [4, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: reed_wisp, count: 6, text: 갈대피리 도깨비불 처치}
+  rewards:
+    reputation: {wildbloom: 15}
+
+bounty_fields_night:
+  kind: weekly
+  title: 허수아비가 일어나는 밤
+  summary: "해 지면 밭에 나갈 수가 없음. 이번 주 안에 정리 바람. 갈대피리 마을 일동"
+  zone: whispering_fields
+  levels: [1, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: scarecrow_sentinel, count: 12, text: 허수아비 파수꾼 처치}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_fields_elites:
+  kind: weekly
+  title: 두목과 숫양
+  summary: "들판 정예가 다시 보임. 두목 하나, 숫양 하나. 들꽃 순례단 쉼터"
+  zone: whispering_fields
+  levels: [6, 12]
+  weight: 10
+  objectives:
+    - {type: kill, mob: bandit_captain, text: 들판 도적 두목 처치}
+    - {type: kill, mob: old_ram, text: 금간뿔 숫양 처치}
+  rewards:
+    reputation: {wildbloom: 50}
+
+bounty_fields_bran:
+  kind: weekly
+  title: 도적왕의 빈자리
+  summary: "브란 야영지에 또 불이 켜졌음. 누가 앉았는지 확인 바람. 길섶 신전 브리타"
+  zone: whispering_fields
+  levels: [9, 12]
+  weight: 8
+  objectives:
+    - {type: kill, mob: bandit_king_bran, text: 도적왕 브란 처치}
+  rewards:
+    reputation: {wildbloom: 50}

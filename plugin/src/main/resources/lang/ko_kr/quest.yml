@@ -1,0 +1,294 @@
+# RESONA - quest module strings (journal, bounty board, quest scenes, HUD tracker, admin commands).
+# Colors only via <c:palette>. System text: short declarative / noun phrases. Story text lives in content/quests.
+quest:
+  # ------------------------------------------------------------------ names and kinds
+  name:
+    main: "<c:gold><title></c:gold>"
+    tutorial: "<c:gold><title></c:gold>"
+    side: "<c:primary><title></c:primary>"
+    daily: "<c:success><title></c:success>"
+    weekly: "<c:secondary><title></c:secondary>"
+  kind:
+    main: "메인 퀘스트"
+    main_chapter: "메인 퀘스트 · <chapter>장"
+    tutorial: "안내 퀘스트"
+    side: "서브 퀘스트"
+    daily: "일일 의뢰"
+    weekly: "주간 의뢰"
+  npc:
+    where: "<name> <c:dim>· <place></c:dim>"
+    none: "<c:dim>보고 대상 없음</c:dim>"
+  faction:
+    bellwardens: "<c:secondary>종지기 기사단</c:secondary>"
+    glass_consortium: "<c:secondary>유리 상회</c:secondary>"
+    wildbloom: "<c:secondary>들꽃 순례단</c:secondary>"
+  title_name:
+    fields_roadsweeper: "<c:accent>길목 청소부</c:accent>"
+    mill_regular: "<c:accent>방앗간 단골</c:accent>"
+    cog_counter: "<c:accent>톱니 세는 사람</c:accent>"
+    mirror_breaker: "<c:accent>거울 깬 사람</c:accent>"
+
+  # ------------------------------------------------------------------ objectives
+  objective:
+    done: "<check> <c:dim><text></c:dim>"
+    count: "<c:text><text></c:text> <c:muted><value>/<count></c:muted>"
+    single: "<c:text><text></c:text>"
+    waiting: "<c:dim><text> · 이전 목표 먼저</c:dim>"
+
+  # ------------------------------------------------------------------ toasts and chat
+  toast:
+    accepted: "<c:primary>퀘스트 수락</c:primary> <c:text><title></c:text>"
+    objective: "<c:text><text></c:text> <c:primary><value>/<count></c:primary>"
+    objective_done: "<c:success>목표 완료</c:success> <c:text><text></c:text>"
+    stage: "<c:primary>다음 단계</c:primary> <c:text><title></c:text> <c:muted><step>단계</c:muted>"
+    ready: "<c:success>보고 가능</c:success> <c:text><title></c:text> <c:muted>· <npc></c:muted>"
+    ready_self: "<c:success>보상 수령 가능</c:success> <c:text><title></c:text> <c:muted>· 일지</c:muted>"
+    completed: "<c:gold>퀘스트 완료</c:gold> <c:text><title></c:text>"
+    expired: "<c:error>시간 초과</c:error> <c:text><title></c:text>"
+    bounty_expired: "<c:warning>의뢰 기간 만료</c:warning> <c:text><title></c:text>"
+    timer: "<c:warning>남은 시간 <time></c:warning> <c:text><title></c:text>"
+  msg:
+    completed: "<prefix><c:gold>퀘스트 완료</c:gold> <c:text><title></c:text>"
+    reward_line: "<c:dim>  · </c:dim><line>"
+    abandoned: "<prefix><c:muted>퀘스트 포기</c:muted> <c:text><title></c:text>"
+    cannot_abandon: "<prefix><c:error>포기할 수 없는 퀘스트입니다.</c:error>"
+    tracked: "<prefix><c:primary>추적 시작</c:primary> <c:text><title></c:text>"
+    untracked: "<prefix><c:muted>추적 해제</c:muted> <c:text><title></c:text>"
+    no_character: "<prefix><c:error>캐릭터를 선택한 뒤 사용할 수 있습니다.</c:error>"
+
+  # ------------------------------------------------------------------ requirement blocks
+  block:
+    active: "<c:muted>진행 중</c:muted>"
+    done: "<c:muted>완료함</c:muted>"
+    cooldown: "<c:muted>초기화 대기</c:muted>"
+    level: "<c:error>레벨 <level> 필요</c:error>"
+    max_level: "<c:error>레벨 <max> 이하 전용</c:error>"
+    class: "<c:error>다른 직업 전용</c:error>"
+    prerequisite: "<c:error>선행 퀘스트 필요</c:error>"
+    flag: "<c:error>조건 미충족</c:error>"
+    no_flag: "<c:error>이미 다른 길을 고름</c:error>"
+    full: "<c:error>진행 중 퀘스트 <limit>개 한도</c:error>"
+  accept:
+    ok: "<prefix><c:primary>퀘스트 수락</c:primary> <c:text><title></c:text>"
+    unknown: "<prefix><c:error>알 수 없는 퀘스트입니다.</c:error>"
+    no_character: "<prefix><c:error>캐릭터를 선택한 뒤 수락할 수 있습니다.</c:error>"
+    active: "<prefix><c:muted>이미 진행 중입니다.</c:muted> <c:text><title></c:text>"
+    done: "<prefix><c:muted>이미 완료한 퀘스트입니다.</c:muted>"
+    cooldown: "<prefix><c:muted>다음 초기화 뒤 다시 받을 수 있습니다.</c:muted>"
+    level: "<prefix><c:error>레벨 <level>부터 수락할 수 있습니다.</c:error>"
+    max_level: "<prefix><c:error>레벨이 높아 수락할 수 없습니다.</c:error>"
+    class: "<prefix><c:error>다른 직업 전용 퀘스트입니다.</c:error>"
+    prerequisite: "<prefix><c:error>선행 퀘스트를 먼저 완료해야 합니다.</c:error>"
+    flag: "<prefix><c:error>수락 조건을 아직 갖추지 못했습니다.</c:error>"
+    no_flag: "<prefix><c:error>이미 다른 길을 골라 수락할 수 없습니다.</c:error>"
+    full: "<prefix><c:error>진행 중 퀘스트가 <limit>개로 가득 찼습니다.</c:error>"
+    not_offered: "<prefix><c:error>지금 게시판에 없는 의뢰입니다.</c:error>"
+    bounty_done: "<prefix><c:muted>이번 기간에 이미 끝낸 의뢰입니다.</c:muted>"
+  turnin:
+    ok: "<prefix><c:gold>퀘스트 완료</c:gold> <c:text><title></c:text>"
+    unknown: "<prefix><c:error>알 수 없는 퀘스트입니다.</c:error>"
+    no_character: "<prefix><c:error>캐릭터를 선택한 뒤 보고할 수 있습니다.</c:error>"
+    not_active: "<prefix><c:error>진행 중인 퀘스트가 아닙니다.</c:error>"
+    not_ready: "<prefix><c:error>목표를 아직 끝내지 못했습니다.</c:error>"
+    wrong_npc: "<prefix><c:error>보고 대상은 <npc>입니다.</c:error>"
+    needs_choice: "<prefix><c:warning>받을 보상을 먼저 골라야 합니다.</c:warning>"
+    bad_choice: "<prefix><c:error>고를 수 없는 보상입니다.</c:error>"
+    missing_items: "<prefix><c:error>넘겨줄 물품이 가방에 부족합니다.</c:error>"
+  time_left: "<c:warning>남은 시간 <time></c:warning>"
+
+  # ------------------------------------------------------------------ rewards
+  reward:
+    xp: "<c:xp>경험치</c:xp> <c:text><amount></c:text>"
+    currency: "<icon> <c:gold><amount></c:gold> <c:muted><currency></c:muted>"
+    item: "<item>"
+    item_amount: "<item> <c:muted>×<amount></c:muted>"
+    item_stack: "<item> <c:muted>×<amount></c:muted>"
+    choice: "<c:primary>선택 보상</c:primary> <c:muted><count>종 중 1개</c:muted>"
+    reputation: "<faction> <c:success>평판 +<amount></c:success>"
+    reputation_loss: "<faction> <c:error>평판 -<amount></c:error>"
+    title: "<c:muted>칭호</c:muted> <title>"
+
+  # ------------------------------------------------------------------ HUD tracker
+  tracker:
+    quest: "<c:gold>▸</c:gold> <title>"
+    objective: "<c:dim>  </c:dim><line>"
+    turnin: "<c:dim>  </c:dim><c:success>보고</c:success> <c:text><npc></c:text>"
+    claim: "<c:dim>  </c:dim><c:success>일지에서 보상 수령</c:success>"
+    timer: "<c:dim>  </c:dim><c:warning>남은 시간 <time></c:warning>"
+
+  # ------------------------------------------------------------------ NPC conversation entries
+  condition:
+    available: "<c:muted>수락 가능:</c:muted> <title>"
+    active: "<c:muted>진행 중:</c:muted> <title>"
+    complete: "<c:muted>완료함:</c:muted> <title>"
+  choice:
+    turnin_tip: "<c:success>보고하고 보상 받기</c:success>"
+    talk_tip: "<c:muted>목표</c:muted> <c:text><text></c:text>"
+    offer_tip: "<c:muted><kind> · 권장 레벨 <level></c:muted>"
+    summary: "<c:text><text></c:text>"
+    progress_tip: "<c:muted>진행 상황 확인</c:muted>"
+    title: "보상 선택 · <title>"
+    intro: "<c:text><title></c:text> <c:muted>보상 중 하나를 고릅니다.</c:muted>"
+    pick_hint: "<c:primary>클릭</c:primary> <c:muted>이 보상 받기</c:muted>"
+
+  # ------------------------------------------------------------------ quest scenes (dialogue screen)
+  scene:
+    place: "<c:dim><place></c:dim>"
+    narrator: "<c:muted>기록</c:muted>"
+    accept: "맡는다"
+    later: "나중에"
+    ok: "알겠다"
+    done: "대화를 마친다"
+    claim: "보상을 받는다"
+    choose: "보상을 고른다"
+    complete_default: "고맙다. 덕분에 한시름 덜었어."
+    rewards_head: "<c:muted>보상</c:muted>"
+    time_limit: "<c:warning>제한 시간 <time></c:warning>"
+
+  # ------------------------------------------------------------------ item lore pieces
+  lore:
+    kind: "<c:muted><kind> · 레벨 <level></c:muted>"
+    text: "<c:muted><text></c:muted>"
+    story: "<c:dim><text></c:dim>"
+    claim: "<c:success>일지에서 보상 수령 가능</c:success>"
+    turnin: "<c:success>보고</c:success> <c:text><npc></c:text>"
+    objective: "<line>"
+    tracked: "<c:primary>◆ 추적 중</c:primary>"
+    completed: "<c:muted>완료 <count>회</c:muted>"
+    giver: "<c:muted>의뢰인</c:muted> <c:text><npc></c:text>"
+    rewards: "<c:muted>보상</c:muted>"
+
+  # ------------------------------------------------------------------ quest detail screen
+  detail:
+    step: "<c:primary><step>/<steps>단계</c:primary> <c:text><text></c:text>"
+    claim: "<c:success>목표 달성 · 일지에서 보상 수령</c:success>"
+    turnin: "<c:success>목표 달성 · 보고</c:success> <c:text><npc></c:text>"
+    completed: "<c:muted>완료 <count>회 · 마지막 <date></c:muted>"
+    giver: "<c:muted>의뢰인</c:muted> <c:text><npc></c:text>"
+    turnin_npc: "<c:muted>보고 대상</c:muted> <c:text><npc></c:text>"
+
+  # ------------------------------------------------------------------ journal
+  journal:
+    title:
+      main: "퀘스트 일지 · 메인"
+      side: "퀘스트 일지 · 서브"
+      bounty: "퀘스트 일지 · 의뢰"
+      completed: "퀘스트 일지 · 완료"
+      available: "퀘스트 일지 · 받을 수 있음"
+    tab:
+      main: "<c:gold>메인</c:gold>"
+      side: "<c:primary>서브</c:primary>"
+      bounty: "<c:success>의뢰</c:success>"
+      completed: "<c:muted>완료</c:muted>"
+      available: "<c:text>받을 수 있음</c:text>"
+    tab_count: "<c:muted><count>개</c:muted>"
+    empty:
+      main: "<c:muted>진행 중인 메인 퀘스트 없음</c:muted>"
+      side: "<c:muted>진행 중인 서브 퀘스트 없음</c:muted>"
+      bounty: "<c:muted>진행 중인 의뢰 없음 · 루멘 항구 게시판</c:muted>"
+      completed: "<c:muted>완료한 퀘스트 없음</c:muted>"
+      available: "<c:muted>지금 받을 수 있는 퀘스트 없음</c:muted>"
+    hint:
+      active: "<c:primary>좌클릭</c:primary> <c:muted>선택</c:muted> <c:dim>·</c:dim> <c:primary>우클릭</c:primary> <c:muted>추적</c:muted> <c:dim>·</c:dim> <c:primary>쉬프트</c:primary> <c:muted>자세히</c:muted>"
+      other: "<c:primary>좌클릭</c:primary> <c:muted>선택</c:muted> <c:dim>·</c:dim> <c:primary>쉬프트</c:primary> <c:muted>자세히</c:muted>"
+      read: "<c:primary>클릭</c:primary> <c:muted>전체 내용 보기</c:muted>"
+    track: "<c:primary>추적하기</c:primary>"
+    untrack: "<c:muted>추적 해제</c:muted>"
+    track_lore:
+      - "<c:muted>화면 오른쪽과 나침반에 목표 표시</c:muted>"
+      - "<c:dim>동시에 최대 <max>개</c:dim>"
+    abandon: "<c:error>퀘스트 포기</c:error>"
+    abandon_lore:
+      - "<c:muted>진행 상황 삭제 · 다시 받으면 처음부터</c:muted>"
+      - "<c:primary>클릭</c:primary> <c:muted>확인 창 열기</c:muted>"
+    rewards: "<c:muted>보상 미리보기</c:muted>"
+    reward_fixed: "<c:success>고정 보상</c:success>"
+    reward_choice: "<c:primary>선택 보상</c:primary> <c:muted><count>종 중 1개</c:muted>"
+    reward_choice_name: "<c:primary>선택</c:primary> <item>"
+    reward_more: "<c:muted>외 <count>종</c:muted>"
+    summary:
+      name: "<c:text>퀘스트 일지</c:text>"
+      active: "<c:muted>진행 중</c:muted> <c:text><count>/<max></c:text>"
+      completed: "<c:muted>완료</c:muted> <c:text><count></c:text>"
+      tracked: "<c:muted>추적 중</c:muted> <c:text><count>/<max></c:text>"
+      page: "<c:muted>페이지</c:muted> <c:text><page>/<pages></c:text>"
+    help:
+      name: "<c:text>사용법</c:text>"
+      lore:
+        - "<c:primary>좌클릭</c:primary> <c:muted>퀘스트 선택 · 목표와 보상 확인</c:muted>"
+        - "<c:primary>우클릭</c:primary> <c:muted>추적 켜기/끄기</c:muted>"
+        - "<c:primary>쉬프트+클릭</c:primary> <c:muted>자세한 내용</c:muted>"
+        - "<c:dim>명령어 /퀘스트 · 의뢰는 루멘 항구 누리</c:dim>"
+
+  abandon:
+    title: "퀘스트 포기"
+    body: "<c:text><title></c:text><newline><c:muted>모은 진행 상황이 사라집니다.</c:muted>"
+    body_bounty: "<c:text><title></c:text><newline><c:muted>포기한 의뢰는 이번 기간에 다시 받을 수 없습니다.</c:muted>"
+    confirm: "포기한다"
+    cancel: "그만둔다"
+
+  # ------------------------------------------------------------------ bounty board
+  board:
+    title_daily: "의뢰 게시판 · 일일"
+    title_weekly: "의뢰 게시판 · 주간"
+    tab_daily: "<c:success>일일 의뢰</c:success>"
+    tab_weekly: "<c:secondary>주간 의뢰</c:secondary>"
+    empty: "<c:muted>맞는 의뢰 없음</c:muted>"
+    status:
+      open: "<c:primary>수락 가능</c:primary>"
+      active: "<c:text><percent>%</c:text>"
+      ready: "<c:success>보상 수령</c:success>"
+      done: "<c:dim>완료</c:dim>"
+    carried: "<c:muted>지난 의뢰</c:muted> <title>"
+    reset_in: "<c:muted>새 의뢰까지</c:muted> <c:text><time></c:text>"
+    tokens: "<c:gold><amount></c:gold> <c:muted>의뢰 증표</c:muted>"
+    reset_name: "<c:text>의뢰 초기화</c:text>"
+    reset_lore:
+      - "<c:muted>일일 의뢰 매일 <time> · 주간 의뢰 <day> <time></c:muted>"
+      - "<c:muted>끝내지 못한 의뢰는 초기화 때 사라짐</c:muted>"
+      - "<c:dim>의뢰 증표는 누리 옆 창구에서 보급품으로 교환</c:dim>"
+    day:
+      monday: "월요일"
+      tuesday: "화요일"
+      wednesday: "수요일"
+      thursday: "목요일"
+      friday: "금요일"
+      saturday: "토요일"
+      sunday: "일요일"
+    reroll: "<c:text>의뢰 새로 받기</c:text>"
+    reroll_off: "<c:dim>의뢰 새로 받기</c:dim>"
+    reroll_cost: "<c:gold><amount></c:gold> <c:muted>골드</c:muted>"
+    reroll_used: "<c:dim>오늘 사용함</c:dim>"
+    reroll_lore:
+      - "<c:muted>받지 않은 일일 의뢰를 새로 뽑음</c:muted>"
+      - "<c:muted>하루 1회 · 비용</c:muted> <c:gold><amount></c:gold> <c:muted>골드</c:muted>"
+      - "<c:dim>받은 의뢰와 끝낸 의뢰는 유지</c:dim>"
+    weekly_note: "<c:muted>주간 의뢰는 새로 받을 수 없음</c:muted>"
+    hint:
+      accept: "<c:primary>클릭</c:primary> <c:muted>의뢰 수락</c:muted>"
+      claim: "<c:primary>클릭</c:primary> <c:muted>보상 수령</c:muted>"
+      active: "<c:muted>진행 중 · 목표를 채우면 이곳에서 보고</c:muted>"
+      done: "<c:dim>이번 기간에 끝낸 의뢰</c:dim>"
+    reroll_result:
+      ok: "<prefix><c:primary>일일 의뢰를 새로 받았습니다.</c:primary> <c:muted>-<amount> 골드</c:muted>"
+      no_character: "<prefix><c:error>캐릭터를 선택한 뒤 사용할 수 있습니다.</c:error>"
+      weekly: "<prefix><c:error>주간 의뢰는 새로 받을 수 없습니다.</c:error>"
+      used: "<prefix><c:error>오늘은 이미 새로 받았습니다.</c:error>"
+      nothing: "<prefix><c:muted>바꿀 의뢰가 없습니다.</c:muted>"
+      not_enough_gold: "<prefix><c:error>골드가 부족합니다.</c:error> <c:muted>필요 <amount></c:muted>"
+
+  # ------------------------------------------------------------------ commands
+  cmd:
+    players_only: "<prefix><c:error>플레이어만 사용할 수 있습니다.</c:error>"
+    no_player: "<prefix><c:error>접속 중인 플레이어가 아닙니다.</c:error>"
+    no_character: "<prefix><c:error><player>: 선택한 캐릭터 없음</c:error>"
+    unknown: "<prefix><c:error>알 수 없는 퀘스트: <id></c:error>"
+    list_head: "<prefix><c:text><player></c:text> <c:muted>진행 <active> · 완료 <completed></c:muted>"
+    list_line: "<c:dim> - </c:dim><c:text><id></c:text> <c:muted><state></c:muted> <tracked>"
+    info: "<prefix><c:text><id></c:text> <c:muted><type> · <title> · 레벨 <level></c:muted><newline><c:muted>의뢰인 <giver> · 보고 <turnin> · 단계 <stages></c:muted><newline><c:muted>조건 <requires></c:muted>"
+    result: "<prefix><c:text><id></c:text> <c:muted>→</c:muted> <c:text><result></c:text>"
+    reset_all: "<prefix><c:warning><player>의 퀘스트 기록 전체 초기화</c:warning>"
+    bounty: "<prefix><c:text><kind></c:text> <c:muted><board></c:muted>"
+    validate: "<prefix><c:text>퀘스트 <quests> · 의뢰 <bounties></c:text> <c:muted>오류 <errors> · 경고 <warnings></c:muted>"
+    issue_error: "<c:error> - <text></c:error>"
+    issue_warn: "<c:warning> - <text></c:warning>"

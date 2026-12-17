@@ -1,0 +1,67 @@
+# RESONA 전문 기술 모듈 설정 (채집·낚시·제작·숙련·음식/비약 효과). /resona reload 로 다시 읽는다.
+
+gather:
+  # 채집 중 이만큼(블록) 넘게 움직이면 중단된다.
+  move-tolerance: 0.75
+  # 눈에서 채집물 중심까지 최대 거리.
+  reach: 6.0
+  # 같은 플레이어의 연속 클릭을 무시하는 시간(ms).
+  click-cooldown-ms: 250
+  # 채집 1회 캐릭터 경험치 = 그 지역 레벨 일반 몬스터 경험치 × 이 값 (레벨 차이 보정 적용).
+  character-xp: 0.35
+  # 채집물 요구 레벨보다 높은 전문 레벨 1당 채집 시간 감소, 그 상한.
+  level-speed: 0.01
+  max-level-speed: 0.3
+  sparkle:
+    # 채집물 반짝임 주기(틱)·반경(블록)·한 번에 보이는 최대 수.
+    interval-ticks: 20
+    radius: 12
+    max: 6
+
+scan:
+  # 열 꼭대기에서 아래로 이만큼 블록까지 표시형 채집물(광맥·약초)을 찾는다.
+  band: 48
+  # 틱당 비동기 검사로 넘기는 청크 수.
+  snapshots-per-tick: 4
+
+fishing:
+  # 제작 낚싯대 아이템 id → 입질 대기 시간 감소.
+  rods:
+    oak_fishing_rod: 0.1
+    steel_fishing_rod: 0.2
+  # 숙련 적용 전 입질 대기 시간(틱).
+  wait-min-ticks: 100
+  wait-max-ticks: 600
+  # 물고기 1마리 캐릭터 경험치 = 지역 레벨 일반 몬스터 경험치 × 이 값.
+  character-xp: 0.35
+  # true = RPG 월드가 아닌 곳의 낚시는 바닐라 그대로 둔다.
+  vanilla-outside-rpg: true
+
+craft:
+  # 이 지역 유형 안의 제작대 블록에서만 제작 창이 열린다 (safe_town, field, dungeon_entry, pvp).
+  zone-types: [safe_town]
+  # 제작 중 제작대(또는 NPC)에서 벗어날 수 있는 거리.
+  station-range: 6.0
+  # 제작 중 이만큼 넘게 움직이면 남은 대기열이 취소된다.
+  move-tolerance: 0.6
+  # 대기열 최대 항목 수, 한 항목 최대 수량.
+  queue-size: 5
+  max-quantity: 50
+  # 제작 1회 캐릭터 경험치 = 레시피 레벨 일반 몬스터 경험치 × 이 값.
+  character-xp: 0.2
+
+mastery:
+  # 이미 고른 숙련 효과를 바꾸는 골드 (구간별).
+  reset-gold:
+    25: 2000
+    50: 10000
+    75: 40000
+    100: 100000
+
+buffs:
+  # 남은 시간이 이만큼(초) 되면 한 번 알린다. 0 = 알리지 않음.
+  warn-seconds: 60
+
+commands:
+  # /전문기술 (/professions) 등록 여부 (재시작 시 적용).
+  player: true

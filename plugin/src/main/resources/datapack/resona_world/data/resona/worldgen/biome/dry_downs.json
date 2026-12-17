@@ -1,0 +1,70 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.meadow"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:rabbit",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sheep",
+              "weight": 2
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#eae0c4",
+    "minecraft:visual/sky_color": "#90bcf6",
+    "minecraft:visual/water_fog_color": "#1f5a6e"
+  },
+  "carvers": [],
+  "downfall": 0.2,
+  "effects": {
+    "foliage_color": "#9aa048",
+    "grass_color": "#b8b060",
+    "water_color": "#3fa8c8"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:dry_trees",
+      "minecraft:patch_grass_savanna",
+      "resona:dry_grass_sparse",
+      "resona:dead_bush_rare"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.2
+}

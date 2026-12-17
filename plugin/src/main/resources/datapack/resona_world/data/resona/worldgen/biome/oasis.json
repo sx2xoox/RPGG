@@ -1,0 +1,65 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.desert"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:camel",
+              "weight": 2
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#eadfc0",
+    "minecraft:visual/sky_color": "#9ec4f0",
+    "minecraft:visual/water_fog_color": "#1a6a66"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": "#5fae38",
+    "grass_color": "#7fbf4a",
+    "water_color": "#35c9c0"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:disk_sand"
+    ],
+    [],
+    [],
+    [
+      "minecraft:jungle_bush",
+      "minecraft:patch_grass_jungle",
+      "minecraft:patch_sugar_cane_desert",
+      "minecraft:patch_firefly_bush_near_water",
+      "minecraft:patch_waterlily",
+      "minecraft:seagrass_warm"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.6
+}

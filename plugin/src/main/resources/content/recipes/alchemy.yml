@@ -1,0 +1,344 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 연금술: 생명력·공명력 물약, 탕약(30분 능력치), 보호·축복 주문서.
+
+alch_health_potion_fields:
+  profession: alchemy
+  category: potion
+  level: 1
+  time: 3
+  xp: 24
+  ingredients: {cornflower_herb: 2, pine_resin: 1}
+  output: {item: health_potion_fields, amount: 3}
+
+alch_mana_potion_fields:
+  profession: alchemy
+  category: potion
+  level: 3
+  time: 3
+  xp: 24
+  ingredients: {cornflower_herb: 2, song_grass: 1}
+  output: {item: mana_potion_fields, amount: 3}
+
+alch_health_potion_rustwood:
+  profession: alchemy
+  category: potion
+  level: 10
+  time: 3
+  xp: 48
+  ingredients: {parasol_mushroom: 2, pine_resin: 1}
+  output: {item: health_potion_rustwood, amount: 3}
+
+alch_mana_potion_rustwood:
+  profession: alchemy
+  category: potion
+  level: 12
+  time: 3
+  xp: 48
+  ingredients: {parasol_mushroom: 2, cog_spider_leg: 1}
+  output: {item: mana_potion_rustwood, amount: 3}
+
+alch_health_potion_dunes:
+  profession: alchemy
+  category: potion
+  level: 22
+  time: 3
+  xp: 88
+  ingredients: {cactus_bloom: 2, pine_resin: 1}
+  output: {item: health_potion_dunes, amount: 3}
+
+alch_mana_potion_dunes:
+  profession: alchemy
+  category: potion
+  level: 24
+  time: 3
+  xp: 88
+  ingredients: {cactus_bloom: 2, glass_sand: 1}
+  output: {item: mana_potion_dunes, amount: 3}
+
+alch_health_potion_tundra:
+  profession: alchemy
+  category: potion
+  level: 35
+  time: 3
+  xp: 144
+  ingredients: {lily_of_valley: 2, pine_resin: 1}
+  output: {item: health_potion_tundra, amount: 3}
+
+alch_mana_potion_tundra:
+  profession: alchemy
+  category: potion
+  level: 37
+  time: 3
+  xp: 144
+  ingredients: {lily_of_valley: 2, frost_fang: 1}
+  output: {item: mana_potion_tundra, amount: 3}
+
+alch_health_potion_mire:
+  profession: alchemy
+  category: potion
+  level: 48
+  time: 3
+  xp: 224
+  ingredients: {marsh_orchid: 2, pine_resin: 1}
+  output: {item: health_potion_mire, amount: 3}
+
+alch_mana_potion_mire:
+  profession: alchemy
+  category: potion
+  level: 50
+  time: 3
+  xp: 224
+  ingredients: {marsh_orchid: 2, toad_gland: 1}
+  output: {item: mana_potion_mire, amount: 3}
+
+alch_health_potion_deep:
+  profession: alchemy
+  category: potion
+  level: 60
+  time: 3
+  xp: 336
+  ingredients: {lantern_mushroom: 2, pine_resin: 1}
+  output: {item: health_potion_deep, amount: 3}
+
+alch_mana_potion_deep:
+  profession: alchemy
+  category: potion
+  level: 62
+  time: 3
+  xp: 336
+  ingredients: {lantern_mushroom: 2, void_tendril: 1}
+  output: {item: mana_potion_deep, amount: 3}
+
+alch_health_potion_belfry:
+  profession: alchemy
+  category: potion
+  level: 72
+  time: 3
+  xp: 480
+  ingredients: {windflower: 2, pine_resin: 1}
+  output: {item: health_potion_belfry, amount: 3}
+
+alch_mana_potion_belfry:
+  profession: alchemy
+  category: potion
+  level: 74
+  time: 3
+  xp: 480
+  ingredients: {windflower: 2, bell_fragment: 1}
+  output: {item: mana_potion_belfry, amount: 3}
+
+alch_health_potion_resonant:
+  profession: alchemy
+  category: potion
+  level: 85
+  time: 3
+  xp: 680
+  ingredients: {wild_ginseng: 1, windflower: 2, pine_resin: 1}
+  output: {item: health_potion_resonant, amount: 3}
+
+alch_mana_potion_resonant:
+  profession: alchemy
+  category: potion
+  level: 87
+  time: 3
+  xp: 680
+  ingredients: {wild_ginseng: 1, windflower: 2, bell_fragment: 1}
+  output: {item: mana_potion_resonant, amount: 3}
+
+alch_ox_tonic_1:
+  profession: alchemy
+  category: elixir
+  level: 10
+  time: 4
+  xp: 90
+  ingredients: {parasol_mushroom: 3, cog_spider_leg: 2, pine_resin: 1}
+  output: {item: ox_tonic_1, amount: 2}
+
+alch_ox_tonic_2:
+  profession: alchemy
+  category: elixir
+  level: 35
+  time: 4
+  xp: 270
+  ingredients: {lily_of_valley: 3, frost_fang: 2, pine_resin: 1}
+  output: {item: ox_tonic_2, amount: 2}
+
+alch_ox_tonic_3:
+  profession: alchemy
+  category: elixir
+  level: 60
+  time: 4
+  xp: 630
+  ingredients: {lantern_mushroom: 3, toad_gland: 2, pine_resin: 1}
+  output: {item: ox_tonic_3, amount: 2}
+
+alch_ox_tonic_4:
+  profession: alchemy
+  category: elixir
+  level: 85
+  time: 4
+  xp: 1275
+  ingredients: {wild_ginseng: 1, windflower: 2, bell_fragment: 2, pine_resin: 1}
+  output: {item: ox_tonic_4, amount: 2}
+
+alch_swallow_tonic_1:
+  profession: alchemy
+  category: elixir
+  level: 11
+  time: 4
+  xp: 90
+  ingredients: {parasol_mushroom: 3, wind_feather: 3, pine_resin: 1}
+  output: {item: swallow_tonic_1, amount: 2}
+
+alch_swallow_tonic_2:
+  profession: alchemy
+  category: elixir
+  level: 36
+  time: 4
+  xp: 270
+  ingredients: {lily_of_valley: 3, scorpion_stinger: 2, pine_resin: 1}
+  output: {item: swallow_tonic_2, amount: 2}
+
+alch_swallow_tonic_3:
+  profession: alchemy
+  category: elixir
+  level: 61
+  time: 4
+  xp: 630
+  ingredients: {lantern_mushroom: 3, void_tendril: 2, pine_resin: 1}
+  output: {item: swallow_tonic_3, amount: 2}
+
+alch_swallow_tonic_4:
+  profession: alchemy
+  category: elixir
+  level: 86
+  time: 4
+  xp: 1275
+  ingredients: {wild_ginseng: 1, windflower: 2, scorpion_stinger: 4, pine_resin: 1}
+  output: {item: swallow_tonic_4, amount: 2}
+
+alch_owl_tonic_1:
+  profession: alchemy
+  category: elixir
+  level: 12
+  time: 4
+  xp: 90
+  ingredients: {parasol_mushroom: 3, song_grass: 2, pine_resin: 1}
+  output: {item: owl_tonic_1, amount: 2}
+
+alch_owl_tonic_2:
+  profession: alchemy
+  category: elixir
+  level: 37
+  time: 4
+  xp: 270
+  ingredients: {lily_of_valley: 3, prism_shard: 1, pine_resin: 1}
+  output: {item: owl_tonic_2, amount: 2}
+
+alch_owl_tonic_3:
+  profession: alchemy
+  category: elixir
+  level: 62
+  time: 4
+  xp: 630
+  ingredients: {lantern_mushroom: 3, hollow_dust: 2, pine_resin: 1}
+  output: {item: owl_tonic_3, amount: 2}
+
+alch_owl_tonic_4:
+  profession: alchemy
+  category: elixir
+  level: 87
+  time: 4
+  xp: 1275
+  ingredients: {wild_ginseng: 1, windflower: 2, abyss_pearl: 1, pine_resin: 1}
+  output: {item: owl_tonic_4, amount: 2}
+
+alch_crane_tonic_1:
+  profession: alchemy
+  category: elixir
+  level: 13
+  time: 4
+  xp: 90
+  ingredients: {parasol_mushroom: 3, cornflower_herb: 3, pine_resin: 1}
+  output: {item: crane_tonic_1, amount: 2}
+
+alch_crane_tonic_2:
+  profession: alchemy
+  category: elixir
+  level: 38
+  time: 4
+  xp: 270
+  ingredients: {lily_of_valley: 3, silent_ice_core: 1, pine_resin: 1}
+  output: {item: crane_tonic_2, amount: 2}
+
+alch_crane_tonic_3:
+  profession: alchemy
+  category: elixir
+  level: 63
+  time: 4
+  xp: 630
+  ingredients: {lantern_mushroom: 3, marsh_orchid: 2, pine_resin: 1}
+  output: {item: crane_tonic_3, amount: 2}
+
+alch_crane_tonic_4:
+  profession: alchemy
+  category: elixir
+  level: 88
+  time: 4
+  xp: 1275
+  ingredients: {wild_ginseng: 1, windflower: 2, silent_vow_seal: 1, pine_resin: 1}
+  output: {item: crane_tonic_4, amount: 2}
+
+alch_bear_tonic_1:
+  profession: alchemy
+  category: elixir
+  level: 14
+  time: 4
+  xp: 90
+  ingredients: {parasol_mushroom: 3, rust_bark: 2, pine_resin: 1}
+  output: {item: bear_tonic_1, amount: 2}
+
+alch_bear_tonic_2:
+  profession: alchemy
+  category: elixir
+  level: 39
+  time: 4
+  xp: 270
+  ingredients: {lily_of_valley: 3, frost_wolf_pelt: 2, pine_resin: 1}
+  output: {item: bear_tonic_2, amount: 2}
+
+alch_bear_tonic_3:
+  profession: alchemy
+  category: elixir
+  level: 64
+  time: 4
+  xp: 630
+  ingredients: {lantern_mushroom: 3, mire_peat: 2, pine_resin: 1}
+  output: {item: bear_tonic_3, amount: 2}
+
+alch_bear_tonic_4:
+  profession: alchemy
+  category: elixir
+  level: 89
+  time: 4
+  xp: 1275
+  ingredients: {wild_ginseng: 1, windflower: 2, belfry_oil: 1, pine_resin: 1}
+  output: {item: bear_tonic_4, amount: 2}
+
+alch_scroll_protection:
+  profession: alchemy
+  category: forge
+  level: 50
+  time: 8
+  xp: 600
+  ingredients: {lily_of_valley: 4, silent_ice_core: 1, amber_chip: 1}
+  output: {item: scroll_protection}
+
+alch_scroll_blessing:
+  profession: alchemy
+  category: forge
+  level: 70
+  time: 10
+  xp: 900
+  ingredients: {lantern_mushroom: 4, abyss_pearl: 1, four_leaf_clover: 1}
+  output: {item: scroll_blessing}

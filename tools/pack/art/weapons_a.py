@@ -158,16 +158,16 @@ def gs_dunes():
     return c
 
 def gs_tundra():
+    """Frost steel: white rime on the lit edge, two rime nubs grown onto the shadow edge, steel guard whose
+    ends turn into ice-crystal points, blue wrap, ice-diamond pommel. Every ice piece touches the metal."""
     c = canvas("tundra", dict(F="frost.1", G="frost.0", m="steel.2", M="steel.1", n="steel.0"))
     c.diag(-1, 12, 13, 16, tipcut(12, sh4))
-    c.diag(-1, 10, 16, 16, lambda d,t: 'F' if d in (1,5,9) else 'D')
-    c.pts([(6,5),(7,4)], 'A'); c.set(6,4,'F')
-    c.pts([(11,6),(12,6)], 'F'); c.set(12,7,'G')
-    guard(c, -3, -2, 10, 19, keys='mMn')
-    c.pts([(3,5),(4,4)], 'g'); c.set(4,5,'h')       # ice shards growing off the guard ends
-    c.pts([(10,11),(10,12)], 'h'); c.set(11,12,'j')
+    c.diag(1, 9, 16, 16, lambda d, t: "F" if d in (3, 7) else "D")      # rime spots on the shadow edge
+    c.pts([(10, 7), (12, 5)], "F")                                        # rime nubs grown onto the edge
+    c.diag(-3, -2, 7, 22, lambda d, t: ("g" if t <= 8 else "h") if t <= 9 else
+           (("h" if t <= 20 else "j") if t >= 20 else ("m" if t <= 12 else ("M" if t <= 18 else "n"))))
     grip(c, -9, -4)
-    c.diag(-12, -10, 13, 16, lambda d,t: 'g' if t<=13 else ('h' if t<=15 else 'j'))
+    c.diag(-12, -10, 13, 16, lambda d, t: "g" if t <= 13 else ("h" if t <= 15 else "j"))
     return c
 
 def gs_mire():
@@ -178,6 +178,7 @@ def gs_mire():
     c.diag(11, 11, 13, 16, sh)
     c.diag(0, 10, 17, 17, lambda d,t: 'e' if d in (3,4,8) else 'E')
     c.diag(11, 11, 16, 16, 'E')
+    c.keys.update(g="ash.3", h="ash.2", j="ash.1")        # ash-steel guard (readable on night ground)
     c.diag(-3, -2, 11, 18, lambda d,t: 'g' if t<=13 else ('h' if t<=16 else 'j'))
     grip(c, -9, -4)
     c.paint([
@@ -188,15 +189,31 @@ def gs_mire():
     return c
 
 def gs_deep():
-    c = canvas("deep", dict(v="vio.2", V="vio.1"))
-    c.diag(-1, 12, 13, 16, tipcut(12, sh4))
-    c.diag(1, 9, 15, 15, lambda d,t: 'e' if d in (4,5) else 'E')   # violet fissure down the flat
-    c.diag(5, 6, 11, 12, lambda d,t: 'A' if t==11 else 'B')       # hooked barb
-    c.diag(-3, -2, 10, 19, lambda d,t: 'g' if t<=12 else ('h' if t<=16 else 'j'))
-    c.pts([(3,4),(2,5)], 'V'); c.set(2,6,'v')   # tendril curling off the guard
-    c.pts([(10,11),(11,12)], 'V')
+    """Void steel: cold slate edge, one continuous violet fissure down the flat with two glowing nodes, two
+    hooked barbs on the lit edge pointing back at the hilt, a violet tendril guard curling at both ends,
+    void-orb pommel in a steel claw."""
+    c = canvas("deep", dict(A="steel.2", B="steel.1", f="vio.3", F="void.2", D="vio.1",
+                            t="vio.4", N="vio.3", n="vio.2", p="void.1", P="void.2", q="vio.0", k="steel.0",
+                            w="steel.1", W="ink.3"))
+    def sh(d, t):
+        if t <= 13:
+            return "A"
+        if t == 14:
+            return "B"
+        if t == 15:
+            return "B" if d >= 10 or d < 0 else ("F" if d in (3, 7) else "f")
+        return "D"
+    c.diag(-1, 12, 13, 16, tipcut(12, sh))
+    c.pts([(8, 4), (10, 2)], "A")                       # hooked barbs on the lit edge
+    c.diag(-3, -2, 10, 19, lambda d, t: "N" if t <= 12 else ("n" if t <= 16 else "q"))
+    c.pts([(3, 5), (2, 4), (2, 3)], "n"); c.set(3, 2, "t")      # upper tendril curls up and back
+    c.pts([(9, 12), (10, 13), (11, 13)], "n"); c.set(12, 12, "t")  # lower tendril curls down and out
     grip(c, -9, -4)
-    c.diag(-12, -10, 13, 16, lambda d,t: 'e' if t<=13 else ('E' if t<=15 else 'V'))
+    c.paint([
+        ".Pp",
+        ".pqk",
+        "..k",
+    ], 0, 12)
     return c
 
 def gs_belfry():
@@ -369,19 +386,21 @@ def dg_mire():
 
 
 def dg_deep():
-    """Tentacle-shadow daggers: lightless wavy tendril blades with violet suckers and glowing tips."""
-    c = canvas("deep", dict(v="vio.3", V="vio.2"))
+    """Tentacle daggers: each blade is a tapering violet tendril that hooks over at the glowing tip, pale
+    suckers on every other turn of the shadow side; dark steel beak guard, violet grip, void-orb pommel."""
+    c = canvas("deep", dict(v="vio.3", V="vio.2", D="vio.1", s="void.2", F="void.2", p="void.1",
+                            m="steel.2", n="steel.0", w="vio.2", W="vio.1", e="void.2", E="void.1"))
     c.paint([
-        "............e...",   # 1  glowing tendril tip
-        "............E...",   # 2
-        "...........AD...",   # 3
-        "...........vD...",   # 4  sucker
-        "..........AD....",   # 5
-        ".........vCD....",   # 6  sucker
-        "........ACD.....",   # 7
-        ".......ACD......",   # 8
+        "............F...",   # 1  glowing tip hooks over
+        ".............p..",   # 2
+        "............vD..",   # 3
+        "...........vs...",   # 4  sucker
+        "..........vVD...",   # 5
+        ".........vVs....",   # 6  sucker
+        "........vVD.....",   # 7
+        ".......vVs......",   # 8  sucker
     ], 0, 1)
-    hilt(c, "VS", "wW", "eE")
+    hilt(c, "mn", "wW", "eE")
     return layered(mirror(c), c)
 
 
@@ -568,8 +587,8 @@ def ss_tundra():
 
 def ss_mire():
     """Ash guardian sword and heater: charred heater with a cracked bronze bell and ember scorch."""
-    sh_c = canvas("mire", dict(m="ink.5", M="ink.4", n="ink.3", b="bronze.2", u="bronze.1", U="bronze.0",
-                               s="ink.3", S="ink.2"))
+    sh_c = canvas("mire", dict(m="ash.3", M="ash.2", n="ash.1", b="bronze.2", u="bronze.1", U="bronze.0",
+                               s="ash.2", S="ash.1"))
     shield(sh_c, SHIELD_HEATER, 1, 1, ("m", "M", "n"), ("s", "S"))
     sh_c.paint([
         "...b...",
@@ -588,19 +607,21 @@ def ss_mire():
 
 
 def ss_deep():
-    """Void-steel sword and shield: lightless round shield with a violet eye; dark blade, violet seam."""
-    sh_c = canvas("deep", dict(m="steel.1", M="steel.0", n="ink.2", s="ink.3", S="ink.2", v="vio.3", V="vio.2",
-                               x="vio.5"))
+    """Void-steel sword and shield: dark violet round shield in a cold steel rim, one open eye (pale
+    sclera, slit pupil) clear of the sword; slate blade with a violet fissure."""
+    sh_c = canvas("deep", dict(m="steel.2", M="steel.1", n="vio.0", s="vio.1", S="vio.0", v="vio.3",
+                               x="void.2", y="vio.0"))
     shield(sh_c, SHIELD_ROUND, 1, 1, ("m", "M", "n"), ("s", "S"))
     sh_c.paint([
-        "..VVV.",
-        ".VvevV",
-        ".VexEV",
-        "..VVV.",
+        ".vvv.",
+        "vxyxv",
+        ".vvv.",
     ], 2, 4)
-    sw = canvas("deep")
-    ss_sword(sw, "ABCD", "ghj", "wW", "eE")
-    sw.diag(1, 8, 15, 15, lambda d, t: "e" if d in (4, 5) else "E")
+    sw = canvas("deep", dict(A="steel.2", B="steel.1", D="vio.1", E="vio.3", e="void.2", g="steel.2",
+                             h="steel.1", j="steel.0", w="vio.2", W="vio.1"))
+    ss_sword(sw, "ABBD", "ghj", "wW", "eE")
+    sw.diag(1, 8, 15, 15, lambda d, t: "e" if d == 5 else "E")
+    sw.keys["E"] = "vio.3"
     return ss_compose(sh_c, sw)
 
 
@@ -790,8 +811,8 @@ def bw_tundra():
 def bw_mire():
     """Mire-keeper's longbow: charred ash stave with ember cracks, soot-grey string."""
     def make():
-        c = canvas("mire", dict(ARROW_KEYS, A="steel.2", D="steel.0", s="ink.5", S="ink.3", k="ink.4",
-                                q="ink.6"))
+        c = canvas("mire", dict(ARROW_KEYS, A="steel.2", D="steel.0", s="ash.3", S="ash.1", k="ash.2",
+                                q="ash.4"))
         stave(c, lambda i, n: "w" if i < 2 else ("E" if i in (4, 8) else "s") if i < n - 1 else "k",
               r=13.5, thick=5, inner="S")
         c.pts([(4, 5), (5, 4)], "W")
@@ -801,12 +822,16 @@ def bw_mire():
 
 
 def bw_deep():
-    """Abyss tentacle bow: wavy lightless tendril stave with violet suckers, a glowing tendril string."""
+    """Abyss tentacle bow: violet tendril stave (lit outer edge, dark inner), pale suckers along the
+    inside of each limb, tendril tips curling past the nocks, glowing void string."""
     def make():
-        c = canvas("deep", dict(ARROW_KEYS, A="vio.4", D="vio.2", s="vio.2", S="ink.3", k="vio.1", v="vio.4",
-                                q="void.1"))
-        pts = stave(c, lambda i, n: "w" if i < 2 else ("v" if i in (3, 6) else "s") if i < n - 1 else "e",
-                    r=12.5, thick=5, inner="S")
+        c = canvas("deep", dict(ARROW_KEYS, A="vio.4", D="vio.2", s="vio.3", S="vio.1", k="vio.2", x="void.2",
+                                q="void.2"))
+        pts = stave(c, lambda i, n: "w" if i < 2 else ("s" if i < n - 1 else "e"), r=12.5, thick=5, inner="S")
+        for i in (2, 4):                                  # suckers on the inner (shadow) pixel
+            x, y = pts[i]
+            c.set(x, y + 1, "x")
+            c.set(y + 1, x, "x")
         transpose_paint(c, ["e", "s"], 14, 1)          # tendril tips curling past the nock
         c.pts([(4, 5), (5, 4)], "W")
         return c, ((13, 2), (2, 13))
@@ -995,7 +1020,7 @@ def ic_glass_tear():
     """Glass Tear icon: sea-glass limbs veined with lightning, forked tips, teardrop crystal under the
     sand-cloth grip."""
     c = Canvas(dict(k="frost.2", s="cyan.4", S="cyan.2", L="lightning.1", w="parch.3", W="parch.2",
-                    t="mp.3", T="mp.2", U="mp.1", q="lightning.0"))
+                    t="mp.3", T="mp.2", U="mp.1", q="frost.1"))
     stave16(c, lambda u: 1.3 if u < 0.15 else 1.0,
             lambda u, s, side: ("w" if s > 0 else "W") if u < 0.15 else
             ("L" if (abs(u - 0.45) < 0.05 or abs(u - 0.75) < 0.05) and s > 0 else ("k" if s > 0.4 else ("s" if s > -0.4 else "S"))))

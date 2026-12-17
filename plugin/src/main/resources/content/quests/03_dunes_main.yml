@@ -1,0 +1,330 @@
+# RESONA - 메인 퀘스트 3장: 유리 사구 (Lv.25–40). 빈터 톱니의 상회 낙인 → 거울 여왕 이세라.
+# 의뢰인: 피핀(녹슨 숲) → 셀마(오아시스 대상관) · 이브라(측량사) · 탈리(길잡이).
+# 4장부터는 docs/modules/quest_chapters.md 의 개요를 따른다 (아직 콘텐츠 없음).
+
+ch3_01_stamp:
+  type: main
+  chapter: 3
+  order: 1
+  title: 낙타 세 마리 낙인
+  summary: 빈터 톱니에 찍힌 낙인은 유리 상회 오아시스 지부의 것이었다.
+  description:
+    - 상회 낙인은 지부마다 모양이 다르다. 빈터 톱니의 낙인은 낙타 세 마리, 오아시스 대상관 지부의 것이다. 피핀은 지부장 셀마에게 톱니를 누구에게 팔았는지 물어보라고 했다.
+  giver: pippin
+  turn_in: selma
+  level: 25
+  zone: glass_dunes
+  requires:
+    quests: [ch2_08_clocara]
+  offer:
+    lines:
+      - "빈터 톱니의 낙인 말이야. 유리 상회 오아시스 지부 낙인이야. 상회 낙인은 지부마다 모양이 달라. 이건 낙타 세 마리."
+      - "그 지부장이 셀마라는 사람이래. 가서 물어봐. 누구한테 톱니를 팔았는지. 상회는 뭐든 장부에 적으니까."
+      - "나는 안 가. 사막엔 톱니가 없어. 모래만 있어. 모래는 셀 수가 없어."
+  progress:
+    lines:
+      - "오아시스는 서쪽이야. 땅이 반짝이기 시작하면 다 온 거야. 눈 조심해."
+  complete:
+    lines:
+      - "낙타 세 마리. 저희 지부 낙인 맞습니다. 톱니는 팝니다. 저희는 뭐든 팝니다."
+      - "누구에게 팔았는지는… 그건 장부에 없습니다. 정확히는 장부가 없습니다. 사흘 전에 장부 실은 대상이 전갈 떼를 만났거든요."
+  stages:
+    - id: road
+      journal: 서쪽 유리 사구의 오아시스 대상관으로 가서 지부장 셀마를 찾는다.
+      objectives:
+        - type: reach
+          zone: glass_dunes
+          text: 유리 사구 도착
+          marker: {waystone: dunes_oasis}
+  rewards:
+    xp_share: 0.4
+    gold: 90
+    gold_per_level: 5
+
+ch3_02_scorpion_road:
+  type: main
+  chapter: 3
+  order: 2
+  title: 전갈 길
+  summary: 장부를 실은 낙타가 전갈 떼에 쫓겨 흩어졌다.
+  description:
+    - 셀마는 장부부터 찾아야 낙인 얘기를 할 수 있다고 했다. 전갈 길에는 프리즘 전갈과 가시털 자칼이 함께 다닌다. 상회 대상만 골라 문다고.
+  giver: selma
+  level: 26
+  zone: glass_dunes
+  requires:
+    quests: [ch3_01_stamp]
+  offer:
+    lines:
+      - "장부를 실은 낙타가 전갈 떼한테 쫓겨 흩어졌습니다. 장부도 흩어졌겠지요. 장부부터 찾으셔야 낙인 얘기를 할 수 있습니다."
+      - "전갈 길에 프리즘 전갈과 가시털 자칼이 들끓습니다. 둘이 사이가 좋습니다. 저희한테만 나쁩니다."
+  progress:
+    lines:
+      - "장부는 가죽 표지입니다. 모래색이 아닙니다. 저희가 일부러 그렇게 만듭니다. 찾기 쉬우라고."
+  complete:
+    lines:
+      - "세 권. 날짜가… 맞습니다. 이번 철 장부입니다. 톱니 판매. 사는 사람… 비었군요."
+      - "비어 있는 칸은 저희 지부 규칙상 있을 수 없습니다. 누가 지웠습니다. 측량사 이브라라면 지운 자리도 읽을 겁니다. 숫자로 사는 사람이니까요."
+  stages:
+    - id: road
+      journal: 전갈 길의 프리즘 전갈과 가시털 자칼을 쫓고 흩어진 대상 장부를 줍는다.
+      objectives:
+        - type: kill
+          mob: prism_scorpion
+          count: 10
+          text: 프리즘 전갈 처치
+        - type: kill
+          mob: glass_jackal
+          count: 6
+          text: 가시털 자칼 처치
+        - type: kill
+          mobs: [prism_scorpion, glass_jackal]
+          count: 3
+          chance: 0.35
+          text: 흩어진 대상 장부 줍기
+  rewards:
+    xp_share: 0.45
+    gold: 100
+    gold_per_level: 5
+    items:
+      - health_potion_dunes:3
+
+ch3_03_surveyor:
+  type: main
+  chapter: 3
+  order: 3
+  title: 지운 칸
+  summary: 장부의 지운 칸에 유리 모래가 박혀 있었다.
+  description:
+    - 측량사 이브라는 지운 자리에 박힌 모래와 옆에 남은 숫자를 읽었다. 우물 깊이. 거래는 상회의 마른 우물에서 있었다.
+  giver: selma
+  turn_in: ibra
+  level: 28
+  zone: glass_dunes
+  requires:
+    quests: [ch3_02_scorpion_road]
+  offer:
+    lines:
+      - "이브라는 오아시스 신전 근처에 있습니다. 모래 언덕 높이를 손가락으로 재고 있으면 그 사람입니다."
+      - "장부를 보여 주십시오. 지운 칸을 읽어 달라고요. 수고비는… 이브라한테 받으십시오. 농담입니다."
+  progress:
+    lines:
+      - "이브라는 셈이 끝나야 대답합니다. 기다리십시오."
+  complete:
+    lines:
+      - "우물 바닥에 장부가 있었다고요? 나는 두 번 팠는데. 세 번째는 안 팠어요. 기록할게요. …아니, 기록 안 할게요."
+      - "사 간 사람 칸에 이름 대신 그림이 있네요. 귀를 막은 손. 침묵교단 표식이에요."
+  stages:
+    - id: ibra
+      journal: 오아시스 신전 근처의 측량사 이브라에게 장부의 지운 칸을 보인다.
+      objectives:
+        - type: talk
+          npc: ibra
+          text: 측량사 이브라에게 장부 보이기
+          marker: {npc: ibra}
+          scene:
+            lines:
+              - "셀마가 보냈어요? 장부 줘 봐요. …지운 자리에 유리 모래가 박혔어요. 지운 사람이 사구 바람 속에서 지웠다는 뜻이에요."
+              - "글자는 안 보여요. 근데 지운 칸 옆에 숫자가 남았어요. 열일곱 길. 상회의 마른 우물 깊이예요."
+              - "거기서 거래했다는 거예요. 우물가엔 모래 망자가 많아요. 하루 평균 여덟. 오늘은 더 많겠죠."
+    - id: well
+      journal: 상회의 마른 우물로 가서 우물가의 모래 망자를 치우고 바닥을 살핀다.
+      objectives:
+        - type: reach
+          poi: consortium_well
+          text: 상회의 마른 우물 살피기
+          marker: {poi: consortium_well}
+        - type: kill
+          mob: dune_ghoul
+          count: 8
+          text: 우물가 모래 망자 처치
+  rewards:
+    xp_share: 0.5
+    gold: 110
+    gold_per_level: 5
+    reputation: {glass_consortium: 30}
+
+ch3_04_mirror_flats:
+  type: main
+  chapter: 3
+  order: 4
+  title: 거울 속이 먼저 움직이면
+  summary: 교단 사람들의 발자국이 거울 평원에서 끊긴다.
+  description:
+    - 이브라는 길잡이 없이 거울 평원에 들어가면 안 된다고 했다. 하루 평균 두 명이 길을 잃는다고. 정식 증표는 없지만 길을 두 번밖에 안 잃었다는 탈리를 찾아갔다.
+  giver: ibra
+  turn_in: tali
+  level: 31
+  zone: glass_dunes
+  requires:
+    quests: [ch3_03_surveyor]
+  offer:
+    lines:
+      - "교단 사람 발자국이 거울 평원에서 끊겨요. 평원은 길잡이 없이 가면 안 돼요. 하루 평균 두 명이 길을 잃어요."
+      - "탈리라는 애가 있어요. 정식 길잡이는 아니에요. 길을 잃은 적이 두 번밖에 없대요. 그 애 기준으로는 적은 거래요."
+  progress:
+    lines:
+      - "평원에선 발밑을 보지 마요. 탈리가 그렇게 말했죠? 그건 맞는 말이에요. 측량해 봤어요."
+  complete:
+    lines:
+      - "봤지? 망령들 얼굴. 다 상회 옷이었어. 할머니 말이 맞았어. 이세라가 데려간 거야."
+      - "교단 놈들은 호수 위에서 망령들한테 뭘 넘겼어. 장부였어. 왜 장부를 바쳐? 장부는 사람이 쓰는 건데."
+  stages:
+    - id: tali
+      journal: 거울 평원 신전 근처의 길잡이 탈리를 찾아 교단 발자국 얘기를 묻는다.
+      objectives:
+        - type: talk
+          npc: tali
+          text: 길잡이 탈리와 이야기
+          marker: {npc: tali}
+          scene:
+            lines:
+              - "교단 발자국? 봤어. 굳은 유리 호수 쪽으로 갔어. 밤에만 다니더라. 망령들이랑 같이."
+              - "데려다줄 수는 있어. 공짜는 아니고. 너 뭐 줄 건데?"
+            choices:
+              - label: 정식 증표를 약속한다
+                reply:
+                  - "진짜? 셀마 아줌마한테 말해 줄 거야? …좋아. 내가 앞에서 걸을게. 발밑 보지 마. 내가 말했지."
+                flags: {quest.ch3.tali_promise: 1}
+              - label: 길잡이 값을 치른다
+                reply:
+                  - "좋아, 거래. 할머니가 그랬어. 돈 먼저 내는 손님이 제일 오래 산대. 이유는 안 알려 줬어."
+                flags: {quest.ch3.tali_paid: 1}
+              - label: 혼자 가겠다
+                reply:
+                  - "맘대로 해. 거울 속 네가 먼저 움직이면 그때 불러. 들리면."
+                flags: {quest.ch3.tali_alone: 1}
+    - id: lake
+      journal: 굳은 유리 호수로 가서 밤에 나오는 유리 망령들을 쫓는다. 유리 망령은 해가 진 뒤에 나타난다.
+      objectives:
+        - type: reach
+          poi: glass_lake
+          text: 굳은 유리 호수 도착
+          marker: {poi: glass_lake}
+        - type: kill
+          mob: glass_wraith
+          count: 6
+          text: 유리 망령 처치
+  rewards:
+    xp_share: 0.5
+    gold: 120
+    gold_per_level: 6
+    items:
+      - mana_potion_dunes:3
+
+ch3_05_wraith_ledger:
+  type: main
+  chapter: 3
+  order: 5
+  title: 망령 군주의 장부
+  summary: 교단이 망령들에게 넘긴 장부를 망령 군주가 지니고 있다.
+  description:
+    - 탈리는 망령에게도 계급이 있다며 웃었다. 군주가 지닌 장부를 셀마에게 가져가면 누가 톱니를 샀는지 알 수 있다.
+  giver: tali
+  turn_in: selma
+  level: 35
+  zone: glass_dunes
+  requires:
+    quests: [ch3_04_mirror_flats]
+  offer:
+    lines:
+      - "망령들 우두머리가 그 장부를 갖고 있대. 망령 군주. 군주라니. 망령한테도 계급이 있어."
+      - "그거 뺏어서 셀마 아줌마한테 갖다줘. 그 아줌마는 장부 보면 눈이 반짝여. 금 볼 때처럼."
+  progress:
+    lines:
+      - "군주는 호수랑 평원 사이를 돌아. 망령 여럿 데리고. 군주라서."
+  complete:
+    lines:
+      - "…이건 저희 지부 장부입니다. 제 글씨입니다. 톱니 마흔 개. 사는 사람, 귀를 막은 손."
+      - "팔았습니다. 값을 잘 쳐줬습니다. 무엇에 쓰는지는 묻지 않았습니다. 상회는 묻지 않습니다."
+      - "이제 어떻게 하시겠습니까."
+    choices:
+      - label: 본점에 알린다
+        tooltip: "<c:muted>유리 상회 평판</c:muted>"
+        reply:
+          - "본점 그분이 오시겠군요. 낙타를 타고. …알겠습니다. 장부는 제가 직접 보내겠습니다. 지운 칸까지 전부."
+        flags: {quest.ch3.selma: 1}
+        reputation: {glass_consortium: 60}
+      - label: 기사단에 넘긴다
+        tooltip: "<c:muted>종지기 기사단 평판 · 유리 상회 평판 하락</c:muted>"
+        reply:
+          - "기사단이요. 그 사람들은 장부를 읽지 않습니다. 태웁니다."
+          - "…그래도 막을 권리는 없지요. 가져가십시오."
+        flags: {quest.ch3.selma: 2}
+        reputation: {bellwardens: 60, glass_consortium: -30}
+      - label: 덮어 주기로 한다
+        tooltip: "<c:muted>유리 상회 평판 · 종지기 기사단 평판 하락</c:muted>"
+        reply:
+          - "…말이 통하는 분이군요. 이 일은 장부에 없습니다. 당신 이름도요. 좋은 뜻입니다."
+        flags: {quest.ch3.selma: 3}
+        reputation: {glass_consortium: 40, bellwardens: -30}
+  stages:
+    - id: lord
+      journal: 굳은 유리 호수와 거울 평원 사이를 도는 유리 망령 군주를 쓰러뜨리고 장부를 되찾는다. 망령 군주는 정예다.
+      objectives:
+        - type: kill
+          mob: wraith_lord
+          text: 유리 망령 군주 처치
+  rewards:
+    xp_share: 0.6
+    gold: 140
+    gold_per_level: 6
+    choice:
+      - {item: heavy_chest_dunes, rarity: uncommon}
+      - {item: light_chest_dunes, rarity: uncommon}
+      - {item: robe_chest_dunes, rarity: uncommon}
+      - {item: ring_dunes, rarity: uncommon}
+      - {item: amulet_dunes, rarity: uncommon}
+
+ch3_06_isera:
+  type: main
+  chapter: 3
+  order: 6
+  title: 거울 여왕 이세라
+  summary: 교단의 장부를 받아 간 거울 여왕. 대상로가 막힌 지 한 달이다.
+  description:
+    - 교단은 사막에서 소리를 지우는 물건을 사 모으고 있다. 시작은 상회의 톱니였다. 셀마는 대상로를 막은 이세라부터 치워 달라고 했다. 그다음 일은 장부에 없다고.
+  giver: selma
+  turn_in: tali
+  level: 38
+  zone: glass_dunes
+  requires:
+    quests: [ch3_05_wraith_ledger]
+  offer:
+    lines:
+      - "거울 여왕이 장부를 받는다면, 교단은 사막에서 무언가를 사 모으고 있는 겁니다. 소리를 지우는 물건을요. 저희 톱니로 시작해서."
+      - "대상로가 막힌 지 한 달입니다. 이세라를 치워 주십시오. 그다음은… 저도 모르겠습니다. 장부에 없는 일이라서요."
+  progress:
+    lines:
+      - "이세라는 거울 평원과 오아시스 사이 모래 위에 있습니다. 탈리가 길을 압니다. 값은 그 아이와 따로 정하십시오."
+  complete:
+    lines:
+      - "이세라 거울 깨졌어? 진짜로? …할머니한테 말해야지. 이제 거울 하나는 사도 된대. 작은 거."
+      - "근데 깨진 조각에 눈 덮인 데가 비쳤다며. 종루 같은 거. 사막엔 눈이 없는데. 이상하지."
+  stages:
+    - id: queen
+      journal: 거울 평원과 오아시스 사이의 거울 여왕 이세라를 쓰러뜨린다. 이세라는 지역 우두머리다.
+      objectives:
+        - type: kill
+          mob: mirror_queen_isera
+          text: 거울 여왕 이세라 처치
+          marker: {location: [-1000, 0]}
+  rewards:
+    xp_share: 0.9
+    gold: 220
+    gold_per_level: 8
+    flags: {quest.ch3.done: 1}
+    titles: [mirror_breaker]
+    choice:
+      - {item: greatsword_dunes, rarity: rare}
+      - {item: sword_shield_dunes, rarity: rare}
+      - {item: bow_dunes, rarity: rare}
+      - {item: daggers_dunes, rarity: rare}
+      - {item: staff_dunes, rarity: rare}
+      - {item: tome_dunes, rarity: rare}
+      - {item: bellhammer_dunes, rarity: rare}
+      - {item: bellstaff_dunes, rarity: rare}
+      - {item: whip_dunes, rarity: rare}
+      - {item: chain_sickle_dunes, rarity: rare}
+      - {item: war_fan_dunes, rarity: rare}
+      - {item: twin_fans_dunes, rarity: rare}

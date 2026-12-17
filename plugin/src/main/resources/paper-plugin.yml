@@ -5,3 +5,4 @@ api-version: '26.4'
 description: RESONA — 부서진 종의 세계. 대규모 RPG 서버 코어.
 authors: [Resona Team]
 load: POSTWORLD
+bootstrapper: gg.resona.ResonaBootstrap

@@ -1,0 +1,235 @@
+# RESONA - 서브 퀘스트: 녹슨 숲 (Lv.12–25).
+
+rust_bark_roof:
+  type: side
+  order: 1
+  title: 벌목장 지붕
+  summary: 벌목장 숙소 지붕이 샌다. 녹철 나무껍질은 비를 막는다.
+  description:
+    - 녹철 나무껍질은 물을 먹지 않는다. 도르카는 그걸로 숙소 지붕을 덧대려 한다. 벌목장이 닫힌 뒤로는 껍질 벗길 사람도 없다.
+  giver: dorka
+  level: 13
+  zone: rustwood
+  offer:
+    lines:
+      - "숙소 지붕이 샌다. 비 오면 침상 셋이 젖는다. 셋 다 비었지만 그래도 젖는 건 싫다."
+      - "녹철 나무껍질 석 장만 구해 와라. 그 껍질은 물을 안 먹는다. 쇠니까."
+  progress:
+    lines:
+      - "껍질은 쓰러진 쇠나무에서 잘 벗겨진다. 서 있는 나무는 건드리지 마라. 운다."
+  complete:
+    lines:
+      - "됐다. 이걸로 한 철은 버틴다. 마, 니 침상도 하나 비워 둘까. …농담이다. 니는 떠돌이 아이가."
+  stages:
+    - id: bark
+      journal: 녹철 나무껍질 석 장을 구해 도르카에게 건넨다.
+      objectives:
+        - type: collect
+          item: rust_bark
+          count: 3
+          consume: true
+          text: 녹철 나무껍질 모으기
+  rewards:
+    xp_share: 0.3
+    gold: 35
+    gold_per_level: 3
+
+rust_flume:
+  type: side
+  order: 2
+  title: 막힌 물길
+  summary: 통나무를 띄워 보내던 물길을 녹물 점액이 막았다.
+  description:
+    - 벌목장은 벤 나무를 물길에 띄워 톱니골로 보냈다. 지금 물길에는 통나무 대신 녹물 점액이 떠 있다.
+  giver: dorka
+  level: 14
+  zone: rustwood
+  requires:
+    quests: [ch2_01_dust_buyer]
+  offer:
+    lines:
+      - "벌목장 물길 말이다. 통나무 띄워서 톱니골까지 보내던 물길. 지금은 녹물 점액이 떠 있다. 통나무보다 많다."
+      - "열 마리만 걷어 내라. 벌목장 열면 물길부터 써야 된다."
+  progress:
+    lines:
+      - "점액은 밟지 마라. 장화가 녹는다. 내 장화가 그래서 두 켤레째다."
+  complete:
+    lines:
+      - "물 흐르는 소리 들리나. 저기 저 돌 틈에서 꾸르륵 하는 거. 저 소리 반년 만이다."
+  stages:
+    - id: flume
+      journal: 벌목장 물길을 막은 녹물 점액을 걷어 낸다.
+      objectives:
+        - type: kill
+          mob: rust_ooze
+          count: 10
+          text: 물길의 녹물 점액 처치
+  rewards:
+    xp_share: 0.35
+    gold: 40
+    gold_per_level: 3
+    items:
+      - health_potion_rustwood:2
+
+rust_golem_axes:
+  type: side
+  order: 3
+  title: 도끼 삼킨 골렘
+  summary: 녹슨 골렘들이 벌목장 도끼를 삼키고 다닌다.
+  description:
+    - 녹슨 골렘은 쇠를 먹는다. 벌목장이 닫히던 날 창고 문이 열려 있었고, 도끼 서른 자루가 사라졌다. 도르카는 몇 자루라도 되찾고 싶어 한다.
+  giver: dorka
+  level: 16
+  zone: rustwood
+  requires:
+    quests: [ch2_02_quiet_trees]
+  offer:
+    lines:
+      - "녹슨 골렘 봤제. 그놈들 쇠를 먹는다. 벌목장 닫던 날 창고 문을 안 잠갔다. 내 잘못이다. 도끼 서른 자루가 없어졌다."
+      - "골렘 배 속에 아직 있을 끼다. 쇠는 소화가 잘 안 된다 카더라. 몇 자루만 찾아 와라."
+  progress:
+    lines:
+      - "골렘은 느리다. 근데 한 대 맞으면 니도 느려진다."
+  complete:
+    lines:
+      - "이 도끼 자루에 내 이름 새긴 거 보이나. 도. 르. 카. 서른 자루 다 이렇다. 남은 스물일곱은 골렘 줘라. 아이다, 주지 마라."
+  stages:
+    - id: axes
+      journal: 녹슨 골렘을 쓰러뜨리고 배 속에서 벌목장 도끼를 되찾는다.
+      objectives:
+        - type: kill
+          mob: rust_golem
+          count: 6
+          text: 녹슨 골렘 처치
+        - type: kill
+          mob: rust_golem
+          count: 3
+          chance: 0.4
+          text: 벌목장 도끼 되찾기
+  rewards:
+    xp_share: 0.4
+    gold: 50
+    gold_per_level: 3
+    reputation: {wildbloom: 20}
+
+rust_gear_samples:
+  type: side
+  order: 4
+  title: 녹슨 톱니바퀴 표본
+  summary: 피핀은 숲에서 주운 톱니바퀴의 이 수를 세어 지도를 만들고 있다.
+  description:
+    - 톱니바퀴마다 이 수가 다르다. 피핀은 이 수가 많은 톱니가 어디서 나오는지 지도에 적는다. 표본 셋이 더 필요하다.
+  giver: pippin
+  level: 16
+  zone: rustwood
+  requires:
+    quests: [ch2_03_teeth]
+  offer:
+    lines:
+      - "톱니바퀴 표본이 셋 더 필요해. 녹슨 걸로. 새것은 의미가 없어. 소리를 들은 시간이 짧으니까."
+      - "주운 자리도 기억해 줘. …아니, 기억 못 하지? 괜찮아. 다들 못 해. 나만 해."
+  progress:
+    lines:
+      - "숲에 떨어진 게 톱니바퀴 반, 낙엽 반이야. 녹슨 쪽이 톱니바퀴야."
+  complete:
+    lines:
+      - "열아홉, 스물셋, 서른. 서른이라고? 잠깐, 잠깐. 메모 좀 할게."
+      - "이 숲에서 서른짜리는 처음이야. 너 어디서 주웠어? …역시 기억 못 하는구나."
+  stages:
+    - id: gears
+      journal: 녹슨 톱니바퀴 세 개를 모아 피핀에게 건넨다.
+      objectives:
+        - type: collect
+          item: rusted_gear
+          count: 3
+          consume: true
+          text: 녹슨 톱니바퀴 모으기
+  rewards:
+    xp_share: 0.35
+    gold: 45
+    gold_per_level: 3
+    items:
+      - mana_potion_rustwood:2
+
+rust_ringing_map:
+  type: side
+  order: 5
+  title: 우는 나무 지도
+  summary: 피핀은 숲 세 곳에서 나무가 우는 소리를 비교하고 싶어 한다.
+  description:
+    - 쇠참나무 고목, 태엽 멈춘 빈터, 쇠나무 어귀 신전. 피핀은 세 곳의 소리를 비교하면 숲이 어디서부터 쇠가 됐는지 알 수 있다고 했다.
+  giver: pippin
+  level: 19
+  zone: rustwood
+  requires:
+    quests: [ch2_04_rusted_crew]
+  offer:
+    lines:
+      - "숲이 어디서부터 쇠가 됐는지 알고 싶어. 세 군데 소리를 비교하면 돼. 쇠참나무 고목, 태엽 멈춘 빈터, 쇠나무 어귀 신전."
+      - "가서 듣기만 하면 돼. 신전은 손을 대 봐야 울고. 나는 못 가. 내 천막은 누가 지켜. 거미가."
+  progress:
+    lines:
+      - "세 군데 다 들었어? 순서는 상관없어. 내 가설엔 상관있지만."
+  complete:
+    lines:
+      - "고목이 제일 낮게 울고, 신전이 제일 높게 운다고? 그럼 숲은 고목에서부터 쇠가 된 거야."
+      - "가설이 하나 늘었어. 증명이 하나도 안 늘었지만. 그게 연구야."
+  stages:
+    - id: listen
+      journal: 쇠참나무 고목과 태엽 멈춘 빈터에 가 보고, 쇠나무 어귀 신전에 손을 대 울림을 듣는다.
+      objectives:
+        - type: reach
+          poi: iron_oak
+          text: 쇠참나무 고목 소리 듣기
+          marker: {poi: iron_oak}
+        - type: reach
+          poi: stopped_clockwork
+          text: 태엽 멈춘 빈터 소리 듣기
+          marker: {poi: stopped_clockwork}
+        - type: interact
+          waystone: rustwood_gate
+          text: 쇠나무 어귀 신전 울리기
+          marker: {waystone: rustwood_gate}
+  rewards:
+    xp_share: 0.45
+    gold: 55
+    gold_per_level: 4
+
+rust_colossus_core:
+  type: side
+  order: 6
+  title: 고철 거인의 심장
+  summary: 고철 거인 가슴에서 돌아가는 톱니바퀴 하나. 피핀은 그걸 심장이라고 부른다.
+  description:
+    - 고철 거인은 숲에 버려진 쇠붙이가 뭉쳐 일어난 것이다. 피핀은 거인 가슴의 톱니바퀴가 숲에서 제일 오래 소리를 들은 쇠일 거라고 했다.
+  giver: pippin
+  level: 22
+  zone: rustwood
+  requires:
+    quests: [rust_gear_samples]
+  offer:
+    lines:
+      - "고철 거인 가슴에 톱니바퀴가 하나 돌아. 다른 쇠는 다 녹슬었는데 그것만 반짝여. 나는 그걸 심장이라고 불러."
+      - "그 톱니가 숲에서 제일 오래 소리를 들은 쇠일 거야. 갖고 싶어. 아니, 세고 싶어. 갖는 건 무서워."
+  progress:
+    lines:
+      - "거인은 크게 휘둘러. 크게 휘두르는 건 다 늦어. 늦을 때 들어가."
+  complete:
+    lines:
+      - "…아흔여섯. 아흔여섯 개야. 이 숲에서 제일 많아."
+      - "가져. 나는 세기만 하면 돼. 세고 나면 무서운 게 줄어. 조금."
+  stages:
+    - id: core
+      journal: 숲을 떠도는 고철 거인을 쓰러뜨리고 가슴의 톱니바퀴를 피핀에게 보인다. 고철 거인은 정예다.
+      objectives:
+        - type: kill
+          mob: scrap_colossus
+          text: 고철 거인 처치
+  rewards:
+    xp_share: 0.55
+    gold: 70
+    gold_per_level: 4
+    choice:
+      - {item: ring_rustwood, rarity: rare}
+      - {item: amulet_rustwood, rarity: rare}
+      - {item: relic_rustwood, rarity: rare}

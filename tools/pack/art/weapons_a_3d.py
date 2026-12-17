@@ -133,7 +133,15 @@ ORIGIN = {}
 import weapons_legendary as L  # noqa: E402
 
 
-def main():
+def main(argv=None):
+    """Superseded: the six legendaries are now part-built box models (tools/pack/art/legendary_a.py). The voxel
+    extrusion stays available with --voxel for comparison only; BOW_DISPLAY / rescaled() are still used by
+    hero_display.bow_display()."""
+    argv = sys.argv[1:] if argv is None else argv
+    if "--voxel" not in argv:
+        print("weapons_a_3d.py: legendaries are built by tools/pack/art/legendary_a.py (pass --voxel to write the "
+              "old voxel models)")
+        return
     for name, spec in L.LEGENDARIES.items():
         states = spec["draw"]()
         ORIGIN[name] = spec["origin"]

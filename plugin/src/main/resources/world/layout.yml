@@ -267,7 +267,7 @@ waystones:
   - {id: fields_wayside, region: whispering_fields, at: [84, -312], facing: west, map_slot: 31, site: reedpipe_village}
   - {id: fields_old_mill, region: whispering_fields, at: [-70, -392], facing: east, map_slot: 30, site: old_mill_race}
   - {id: rustwood_gate, region: rustwood, at: [-800, -580], facing: east, map_slot: 28, site: cogvale}
-  - {id: rustwood_cog_hollow, region: rustwood, at: [-718, -1262], facing: east, map_slot: 19, site: stopped_clockwork}
+  - {id: rustwood_cog_hollow, region: rustwood, at: [-684, -1264], facing: east, map_slot: 19, site: stopped_clockwork}
   - {id: dunes_oasis, region: glass_dunes, at: [930, -380], facing: east, map_slot: 33, site: oasis_caravanserai}
   - {id: dunes_mirror_flats, region: glass_dunes, at: [1250, -1250], facing: west, map_slot: 24}
   - {id: tundra_bellward_camp, region: hushed_tundra, at: [600, -1935], facing: south, map_slot: 3, site: bellwarden_camp}

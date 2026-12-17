@@ -1,0 +1,50 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.desert"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#f0e2c0",
+    "minecraft:visual/sky_color": "#9ec4f0",
+    "minecraft:visual/water_fog_color": "#1f6e72"
+  },
+  "carvers": [],
+  "downfall": 0.2,
+  "effects": {
+    "foliage_color": "#b5a65a",
+    "grass_color": "#c9b46c",
+    "water_color": "#3fc2c4"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:dead_bush_rare",
+      "minecraft:patch_sugar_cane_desert",
+      "minecraft:seagrass_warm"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.8
+}

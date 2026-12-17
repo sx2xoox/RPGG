@@ -56,6 +56,8 @@ public final class ResonaPlugin extends JavaPlugin {
         saveDefaultConfig();
         Messages.load(this);
         Glyphs.load(getResource("glyphs.json"), getLogger());
+        // RPG continent world (modules/zone.yml terrain): created before modules so mainWorld() points at it
+        gg.resona.zone.terrain.WorldBootstrap.ensure(this);
 
         try {
             database = new Database(this);
@@ -234,7 +236,7 @@ public final class ResonaPlugin extends JavaPlugin {
     }
 
     public World mainWorld() {
-        World w = Bukkit.getWorld(getConfig().getString("world.main", "world"));
+        World w = Bukkit.getWorld(gg.resona.zone.terrain.WorldBootstrap.mainWorldName(getConfig().getString("world.main", "world")));
         return w != null ? w : Bukkit.getWorlds().getFirst();
     }
 

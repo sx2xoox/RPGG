@@ -1,0 +1,21 @@
+{
+  "features": [
+    {
+      "data": "minecraft:red_poplar_leaf_litter",
+      "weight": 300
+    },
+    {
+      "data": "minecraft:orange_poplar_leaf_litter",
+      "weight": 120
+    },
+    {
+      "data": "minecraft:dark_oak_leaf_litter",
+      "weight": 60
+    },
+    {
+      "data": "minecraft:fallen_poplar_tree",
+      "weight": 60
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

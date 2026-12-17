@@ -1,0 +1,326 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 보석 세공: 원석 연마, 반지·목걸이, 재련석.
+
+jewel_gem_ruby_1:
+  profession: jewelcrafting
+  category: gem
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {rough_ruby: 2}
+  output: {item: gem_ruby_1}
+
+jewel_gem_ruby_3:
+  profession: jewelcrafting
+  category: gem
+  level: 35
+  time: 5
+  xp: 360
+  ingredients: {rough_ruby: 6, silver_ingot: 1}
+  output: {item: gem_ruby_3}
+
+jewel_gem_ruby_5:
+  profession: jewelcrafting
+  category: gem
+  level: 60
+  time: 8
+  xp: 1200
+  ingredients: {rough_ruby: 20, black_iron_ingot: 2}
+  output: {item: gem_ruby_5}
+
+jewel_gem_sapphire_1:
+  profession: jewelcrafting
+  category: gem
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {rough_sapphire: 2}
+  output: {item: gem_sapphire_1}
+
+jewel_gem_sapphire_3:
+  profession: jewelcrafting
+  category: gem
+  level: 35
+  time: 5
+  xp: 360
+  ingredients: {rough_sapphire: 6, silver_ingot: 1}
+  output: {item: gem_sapphire_3}
+
+jewel_gem_sapphire_5:
+  profession: jewelcrafting
+  category: gem
+  level: 60
+  time: 8
+  xp: 1200
+  ingredients: {rough_sapphire: 20, black_iron_ingot: 2}
+  output: {item: gem_sapphire_5}
+
+jewel_gem_topaz_1:
+  profession: jewelcrafting
+  category: gem
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {rough_topaz: 2}
+  output: {item: gem_topaz_1}
+
+jewel_gem_topaz_3:
+  profession: jewelcrafting
+  category: gem
+  level: 35
+  time: 5
+  xp: 360
+  ingredients: {rough_topaz: 6, silver_ingot: 1}
+  output: {item: gem_topaz_3}
+
+jewel_gem_topaz_5:
+  profession: jewelcrafting
+  category: gem
+  level: 60
+  time: 8
+  xp: 1200
+  ingredients: {rough_topaz: 20, black_iron_ingot: 2}
+  output: {item: gem_topaz_5}
+
+jewel_gem_emerald_1:
+  profession: jewelcrafting
+  category: gem
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {rough_emerald: 2}
+  output: {item: gem_emerald_1}
+
+jewel_gem_emerald_3:
+  profession: jewelcrafting
+  category: gem
+  level: 35
+  time: 5
+  xp: 360
+  ingredients: {rough_emerald: 6, silver_ingot: 1}
+  output: {item: gem_emerald_3}
+
+jewel_gem_emerald_5:
+  profession: jewelcrafting
+  category: gem
+  level: 60
+  time: 8
+  xp: 1200
+  ingredients: {rough_emerald: 20, black_iron_ingot: 2}
+  output: {item: gem_emerald_5}
+
+jewel_gem_amethyst_1:
+  profession: jewelcrafting
+  category: gem
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {rough_amethyst: 2}
+  output: {item: gem_amethyst_1}
+
+jewel_gem_amethyst_3:
+  profession: jewelcrafting
+  category: gem
+  level: 35
+  time: 5
+  xp: 360
+  ingredients: {rough_amethyst: 6, silver_ingot: 1}
+  output: {item: gem_amethyst_3}
+
+jewel_gem_amethyst_5:
+  profession: jewelcrafting
+  category: gem
+  level: 60
+  time: 8
+  xp: 1200
+  ingredients: {rough_amethyst: 20, black_iron_ingot: 2}
+  output: {item: gem_amethyst_5}
+
+jewel_gem_diamond_1:
+  profession: jewelcrafting
+  category: gem
+  level: 1
+  time: 3
+  xp: 30
+  ingredients: {rough_diamond: 2}
+  output: {item: gem_diamond_1}
+
+jewel_gem_diamond_3:
+  profession: jewelcrafting
+  category: gem
+  level: 35
+  time: 5
+  xp: 360
+  ingredients: {rough_diamond: 6, silver_ingot: 1}
+  output: {item: gem_diamond_3}
+
+jewel_gem_diamond_5:
+  profession: jewelcrafting
+  category: gem
+  level: 60
+  time: 8
+  xp: 1200
+  ingredients: {rough_diamond: 20, black_iron_ingot: 2}
+  output: {item: gem_diamond_5}
+
+jewel_ring_fields:
+  profession: jewelcrafting
+  category: accessory
+  level: 3
+  time: 5
+  xp: 54
+  ingredients: {copper_ingot: 3, rough_ruby: 2}
+  output: {gear: ring, band: fields}
+
+jewel_amulet_fields:
+  profession: jewelcrafting
+  category: accessory
+  level: 5
+  time: 6
+  xp: 60
+  ingredients: {copper_ingot: 2, song_grass: 1}
+  output: {gear: amulet, band: fields}
+
+jewel_ring_rustwood:
+  profession: jewelcrafting
+  category: accessory
+  level: 12
+  time: 5
+  xp: 108
+  ingredients: {wrought_iron_ingot: 3, rough_sapphire: 2}
+  output: {gear: ring, band: rustwood}
+
+jewel_amulet_rustwood:
+  profession: jewelcrafting
+  category: accessory
+  level: 14
+  time: 6
+  xp: 120
+  ingredients: {wrought_iron_ingot: 2, rusted_gear: 1}
+  output: {gear: amulet, band: rustwood}
+
+jewel_ring_dunes:
+  profession: jewelcrafting
+  category: accessory
+  level: 24
+  time: 5
+  xp: 198
+  ingredients: {gilt_bronze_ingot: 3, rough_topaz: 2}
+  output: {gear: ring, band: dunes}
+
+jewel_amulet_dunes:
+  profession: jewelcrafting
+  category: accessory
+  level: 26
+  time: 6
+  xp: 220
+  ingredients: {gilt_bronze_ingot: 2, prism_shard: 1, amber_chip: 1}
+  output: {gear: amulet, band: dunes}
+
+jewel_ring_tundra:
+  profession: jewelcrafting
+  category: accessory
+  level: 37
+  time: 5
+  xp: 324
+  ingredients: {silver_ingot: 3, rough_emerald: 2}
+  output: {gear: ring, band: tundra}
+
+jewel_amulet_tundra:
+  profession: jewelcrafting
+  category: accessory
+  level: 39
+  time: 6
+  xp: 360
+  ingredients: {silver_ingot: 2, silent_ice_core: 1, amber_chip: 1}
+  output: {gear: amulet, band: tundra}
+
+jewel_ring_mire:
+  profession: jewelcrafting
+  category: accessory
+  level: 50
+  time: 5
+  xp: 504
+  ingredients: {steel_ingot: 3, rough_amethyst: 2}
+  output: {gear: ring, band: mire}
+
+jewel_amulet_mire:
+  profession: jewelcrafting
+  category: accessory
+  level: 52
+  time: 6
+  xp: 560
+  ingredients: {steel_ingot: 2, mire_peat: 1, amber_chip: 1}
+  output: {gear: amulet, band: mire}
+
+jewel_ring_deep:
+  profession: jewelcrafting
+  category: accessory
+  level: 62
+  time: 5
+  xp: 756
+  ingredients: {black_iron_ingot: 3, rough_diamond: 2}
+  output: {gear: ring, band: deep}
+
+jewel_amulet_deep:
+  profession: jewelcrafting
+  category: accessory
+  level: 64
+  time: 6
+  xp: 840
+  ingredients: {black_iron_ingot: 2, abyss_pearl: 1, amber_chip: 1}
+  output: {gear: amulet, band: deep}
+
+jewel_ring_belfry:
+  profession: jewelcrafting
+  category: accessory
+  level: 74
+  time: 5
+  xp: 1080
+  ingredients: {bell_metal_ingot: 3, rough_ruby: 2}
+  output: {gear: ring, band: belfry}
+
+jewel_amulet_belfry:
+  profession: jewelcrafting
+  category: accessory
+  level: 76
+  time: 6
+  xp: 1200
+  ingredients: {bell_metal_ingot: 2, belfry_oil: 1, amber_chip: 1}
+  output: {gear: amulet, band: belfry}
+
+jewel_ring_resonant:
+  profession: jewelcrafting
+  category: accessory
+  level: 87
+  time: 5
+  xp: 1530
+  ingredients: {meteoric_iron_ingot: 3, rough_sapphire: 2}
+  output: {gear: ring, band: resonant}
+
+jewel_amulet_resonant:
+  profession: jewelcrafting
+  category: accessory
+  level: 89
+  time: 6
+  xp: 1700
+  ingredients: {meteoric_iron_ingot: 2, silent_vow_seal: 1, amber_chip: 1}
+  output: {gear: amulet, band: resonant}
+
+jewel_reforge_stone_1:
+  profession: jewelcrafting
+  category: forge
+  level: 30
+  time: 5
+  xp: 300
+  ingredients: {gilt_bronze_ingot: 2, prism_shard: 2}
+  output: {item: reforge_stone_1}
+
+jewel_reforge_stone_2:
+  profession: jewelcrafting
+  category: forge
+  level: 65
+  time: 8
+  xp: 800
+  ingredients: {black_iron_ingot: 2, hollow_dust: 3, amber_chip: 1}
+  output: {item: reforge_stone_2}

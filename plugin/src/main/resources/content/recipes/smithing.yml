@@ -1,0 +1,533 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 대장 기술: 주괴 제련, 직업별 무기·방어구(gear + band → 제작자 직업에 맞는 장비), 낚싯대, 공명 송곳.
+
+smith_copper_ingot:
+  profession: smithing
+  category: material
+  level: 1
+  time: 2
+  xp: 18
+  ingredients: {copper_ore: 3}
+  output: {item: copper_ingot}
+
+smith_wrought_iron_ingot:
+  profession: smithing
+  category: material
+  level: 10
+  time: 2
+  xp: 36
+  ingredients: {iron_ore: 3}
+  output: {item: wrought_iron_ingot}
+
+smith_gilt_bronze_ingot:
+  profession: smithing
+  category: material
+  level: 22
+  time: 2
+  xp: 66
+  ingredients: {gold_ore: 3, copper_ingot: 1}
+  output: {item: gilt_bronze_ingot}
+
+smith_silver_ingot:
+  profession: smithing
+  category: material
+  level: 35
+  time: 2
+  xp: 108
+  ingredients: {silver_ore: 3}
+  output: {item: silver_ingot}
+
+smith_steel_ingot:
+  profession: smithing
+  category: material
+  level: 48
+  time: 2
+  xp: 168
+  ingredients: {bog_iron_ore: 3, wrought_iron_ingot: 1}
+  output: {item: steel_ingot}
+
+smith_black_iron_ingot:
+  profession: smithing
+  category: material
+  level: 60
+  time: 2
+  xp: 252
+  ingredients: {black_iron_ore: 3}
+  output: {item: black_iron_ingot}
+
+smith_bell_metal_ingot:
+  profession: smithing
+  category: material
+  level: 72
+  time: 2
+  xp: 360
+  ingredients: {bell_metal_lump: 3}
+  output: {item: bell_metal_ingot}
+
+smith_meteoric_iron_ingot:
+  profession: smithing
+  category: material
+  level: 85
+  time: 2
+  xp: 510
+  ingredients: {meteoric_iron: 3, black_iron_ingot: 1}
+  output: {item: meteoric_iron_ingot}
+
+smith_weapon_primary_fields:
+  profession: smithing
+  category: weapon
+  level: 1
+  time: 6
+  xp: 60
+  ingredients: {copper_ingot: 4, young_log: 2, wind_feather: 3}
+  output: {gear: weapon_primary, band: fields}
+
+smith_weapon_secondary_fields:
+  profession: smithing
+  category: weapon
+  level: 3
+  time: 6
+  xp: 60
+  ingredients: {copper_ingot: 3, young_log: 1, wind_feather: 2, song_grass: 2}
+  output: {gear: weapon_secondary, band: fields}
+
+smith_helmet_fields:
+  profession: smithing
+  category: armor
+  level: 2
+  time: 5
+  xp: 48
+  ingredients: {copper_ingot: 3, echo_rat_pelt: 2}
+  output: {gear: helmet, band: fields}
+
+smith_chest_fields:
+  profession: smithing
+  category: armor
+  level: 5
+  time: 7
+  xp: 72
+  ingredients: {copper_ingot: 5, echo_rat_pelt: 4, song_grass: 2}
+  output: {gear: chest, band: fields}
+
+smith_legs_fields:
+  profession: smithing
+  category: armor
+  level: 4
+  time: 6
+  xp: 60
+  ingredients: {copper_ingot: 4, echo_rat_pelt: 3}
+  output: {gear: legs, band: fields}
+
+smith_boots_fields:
+  profession: smithing
+  category: armor
+  level: 2
+  time: 5
+  xp: 42
+  ingredients: {copper_ingot: 2, echo_rat_pelt: 2, young_log: 1}
+  output: {gear: boots, band: fields}
+
+smith_weapon_primary_rustwood:
+  profession: smithing
+  category: weapon
+  level: 10
+  time: 6
+  xp: 120
+  ingredients: {wrought_iron_ingot: 4, rust_stained_log: 2, cog_spider_leg: 3}
+  output: {gear: weapon_primary, band: rustwood}
+
+smith_weapon_secondary_rustwood:
+  profession: smithing
+  category: weapon
+  level: 12
+  time: 6
+  xp: 120
+  ingredients: {wrought_iron_ingot: 3, rust_stained_log: 1, cog_spider_leg: 2, rusted_gear: 2}
+  output: {gear: weapon_secondary, band: rustwood}
+
+smith_helmet_rustwood:
+  profession: smithing
+  category: armor
+  level: 11
+  time: 5
+  xp: 96
+  ingredients: {wrought_iron_ingot: 3, rust_bark: 2}
+  output: {gear: helmet, band: rustwood}
+
+smith_chest_rustwood:
+  profession: smithing
+  category: armor
+  level: 14
+  time: 7
+  xp: 144
+  ingredients: {wrought_iron_ingot: 5, rust_bark: 4, rusted_gear: 2}
+  output: {gear: chest, band: rustwood}
+
+smith_legs_rustwood:
+  profession: smithing
+  category: armor
+  level: 13
+  time: 6
+  xp: 120
+  ingredients: {wrought_iron_ingot: 4, rust_bark: 3}
+  output: {gear: legs, band: rustwood}
+
+smith_boots_rustwood:
+  profession: smithing
+  category: armor
+  level: 11
+  time: 5
+  xp: 84
+  ingredients: {wrought_iron_ingot: 2, rust_bark: 2, rust_stained_log: 1}
+  output: {gear: boots, band: rustwood}
+
+smith_weapon_primary_dunes:
+  profession: smithing
+  category: weapon
+  level: 22
+  time: 6
+  xp: 220
+  ingredients: {gilt_bronze_ingot: 4, dry_log: 2, scorpion_stinger: 3}
+  output: {gear: weapon_primary, band: dunes}
+
+smith_weapon_secondary_dunes:
+  profession: smithing
+  category: weapon
+  level: 24
+  time: 6
+  xp: 220
+  ingredients: {gilt_bronze_ingot: 3, dry_log: 1, scorpion_stinger: 2, prism_shard: 2}
+  output: {gear: weapon_secondary, band: dunes}
+
+smith_helmet_dunes:
+  profession: smithing
+  category: armor
+  level: 23
+  time: 5
+  xp: 176
+  ingredients: {gilt_bronze_ingot: 3, glass_sand: 2}
+  output: {gear: helmet, band: dunes}
+
+smith_chest_dunes:
+  profession: smithing
+  category: armor
+  level: 26
+  time: 7
+  xp: 264
+  ingredients: {gilt_bronze_ingot: 5, glass_sand: 4, prism_shard: 2}
+  output: {gear: chest, band: dunes}
+
+smith_legs_dunes:
+  profession: smithing
+  category: armor
+  level: 25
+  time: 6
+  xp: 220
+  ingredients: {gilt_bronze_ingot: 4, glass_sand: 3}
+  output: {gear: legs, band: dunes}
+
+smith_boots_dunes:
+  profession: smithing
+  category: armor
+  level: 23
+  time: 5
+  xp: 154
+  ingredients: {gilt_bronze_ingot: 2, glass_sand: 2, dry_log: 1}
+  output: {gear: boots, band: dunes}
+
+smith_weapon_primary_tundra:
+  profession: smithing
+  category: weapon
+  level: 35
+  time: 6
+  xp: 360
+  ingredients: {silver_ingot: 4, frozen_log: 2, frost_fang: 3}
+  output: {gear: weapon_primary, band: tundra}
+
+smith_weapon_secondary_tundra:
+  profession: smithing
+  category: weapon
+  level: 37
+  time: 6
+  xp: 360
+  ingredients: {silver_ingot: 3, frozen_log: 1, frost_fang: 2, silent_ice_core: 1}
+  output: {gear: weapon_secondary, band: tundra}
+
+smith_helmet_tundra:
+  profession: smithing
+  category: armor
+  level: 36
+  time: 5
+  xp: 288
+  ingredients: {silver_ingot: 3, frost_wolf_pelt: 2}
+  output: {gear: helmet, band: tundra}
+
+smith_chest_tundra:
+  profession: smithing
+  category: armor
+  level: 39
+  time: 7
+  xp: 432
+  ingredients: {silver_ingot: 5, frost_wolf_pelt: 4, silent_ice_core: 1}
+  output: {gear: chest, band: tundra}
+
+smith_legs_tundra:
+  profession: smithing
+  category: armor
+  level: 38
+  time: 6
+  xp: 360
+  ingredients: {silver_ingot: 4, frost_wolf_pelt: 3}
+  output: {gear: legs, band: tundra}
+
+smith_boots_tundra:
+  profession: smithing
+  category: armor
+  level: 36
+  time: 5
+  xp: 252
+  ingredients: {silver_ingot: 2, frost_wolf_pelt: 2, frozen_log: 1}
+  output: {gear: boots, band: tundra}
+
+smith_weapon_primary_mire:
+  profession: smithing
+  category: weapon
+  level: 48
+  time: 6
+  xp: 560
+  ingredients: {steel_ingot: 4, bog_log: 2, ash_bell_shard: 3}
+  output: {gear: weapon_primary, band: mire}
+
+smith_weapon_secondary_mire:
+  profession: smithing
+  category: weapon
+  level: 50
+  time: 6
+  xp: 560
+  ingredients: {steel_ingot: 3, bog_log: 1, ash_bell_shard: 2, mire_peat: 2}
+  output: {gear: weapon_secondary, band: mire}
+
+smith_helmet_mire:
+  profession: smithing
+  category: armor
+  level: 49
+  time: 5
+  xp: 448
+  ingredients: {steel_ingot: 3, toad_gland: 2}
+  output: {gear: helmet, band: mire}
+
+smith_chest_mire:
+  profession: smithing
+  category: armor
+  level: 52
+  time: 7
+  xp: 672
+  ingredients: {steel_ingot: 5, toad_gland: 4, mire_peat: 2}
+  output: {gear: chest, band: mire}
+
+smith_legs_mire:
+  profession: smithing
+  category: armor
+  level: 51
+  time: 6
+  xp: 560
+  ingredients: {steel_ingot: 4, toad_gland: 3}
+  output: {gear: legs, band: mire}
+
+smith_boots_mire:
+  profession: smithing
+  category: armor
+  level: 49
+  time: 5
+  xp: 392
+  ingredients: {steel_ingot: 2, toad_gland: 2, bog_log: 1}
+  output: {gear: boots, band: mire}
+
+smith_weapon_primary_deep:
+  profession: smithing
+  category: weapon
+  level: 60
+  time: 6
+  xp: 840
+  ingredients: {black_iron_ingot: 4, dark_log: 2, void_tendril: 3}
+  output: {gear: weapon_primary, band: deep}
+
+smith_weapon_secondary_deep:
+  profession: smithing
+  category: weapon
+  level: 62
+  time: 6
+  xp: 840
+  ingredients: {black_iron_ingot: 3, dark_log: 1, void_tendril: 2, abyss_pearl: 1}
+  output: {gear: weapon_secondary, band: deep}
+
+smith_helmet_deep:
+  profession: smithing
+  category: armor
+  level: 61
+  time: 5
+  xp: 672
+  ingredients: {black_iron_ingot: 3, hollow_dust: 2}
+  output: {gear: helmet, band: deep}
+
+smith_chest_deep:
+  profession: smithing
+  category: armor
+  level: 64
+  time: 7
+  xp: 1008
+  ingredients: {black_iron_ingot: 5, hollow_dust: 4, abyss_pearl: 1}
+  output: {gear: chest, band: deep}
+
+smith_legs_deep:
+  profession: smithing
+  category: armor
+  level: 63
+  time: 6
+  xp: 840
+  ingredients: {black_iron_ingot: 4, hollow_dust: 3}
+  output: {gear: legs, band: deep}
+
+smith_boots_deep:
+  profession: smithing
+  category: armor
+  level: 61
+  time: 5
+  xp: 588
+  ingredients: {black_iron_ingot: 2, hollow_dust: 2, dark_log: 1}
+  output: {gear: boots, band: deep}
+
+smith_weapon_primary_belfry:
+  profession: smithing
+  category: weapon
+  level: 72
+  time: 6
+  xp: 1200
+  ingredients: {bell_metal_ingot: 4, hard_log: 2, bell_fragment: 3}
+  output: {gear: weapon_primary, band: belfry}
+
+smith_weapon_secondary_belfry:
+  profession: smithing
+  category: weapon
+  level: 74
+  time: 6
+  xp: 1200
+  ingredients: {bell_metal_ingot: 3, hard_log: 1, bell_fragment: 2, belfry_oil: 1}
+  output: {gear: weapon_secondary, band: belfry}
+
+smith_helmet_belfry:
+  profession: smithing
+  category: armor
+  level: 73
+  time: 5
+  xp: 960
+  ingredients: {bell_metal_ingot: 3, bell_fragment: 2}
+  output: {gear: helmet, band: belfry}
+
+smith_chest_belfry:
+  profession: smithing
+  category: armor
+  level: 76
+  time: 7
+  xp: 1440
+  ingredients: {bell_metal_ingot: 5, bell_fragment: 4, belfry_oil: 1}
+  output: {gear: chest, band: belfry}
+
+smith_legs_belfry:
+  profession: smithing
+  category: armor
+  level: 75
+  time: 6
+  xp: 1200
+  ingredients: {bell_metal_ingot: 4, bell_fragment: 3}
+  output: {gear: legs, band: belfry}
+
+smith_boots_belfry:
+  profession: smithing
+  category: armor
+  level: 73
+  time: 5
+  xp: 840
+  ingredients: {bell_metal_ingot: 2, bell_fragment: 2, hard_log: 1}
+  output: {gear: boots, band: belfry}
+
+smith_weapon_primary_resonant:
+  profession: smithing
+  category: weapon
+  level: 85
+  time: 6
+  xp: 1700
+  ingredients: {meteoric_iron_ingot: 4, lightning_log: 2, bell_fragment: 3}
+  output: {gear: weapon_primary, band: resonant}
+
+smith_weapon_secondary_resonant:
+  profession: smithing
+  category: weapon
+  level: 87
+  time: 6
+  xp: 1700
+  ingredients: {meteoric_iron_ingot: 3, lightning_log: 1, bell_fragment: 2, silent_vow_seal: 1}
+  output: {gear: weapon_secondary, band: resonant}
+
+smith_helmet_resonant:
+  profession: smithing
+  category: armor
+  level: 86
+  time: 5
+  xp: 1360
+  ingredients: {meteoric_iron_ingot: 3, bell_fragment: 2}
+  output: {gear: helmet, band: resonant}
+
+smith_chest_resonant:
+  profession: smithing
+  category: armor
+  level: 89
+  time: 7
+  xp: 2040
+  ingredients: {meteoric_iron_ingot: 5, bell_fragment: 4, silent_vow_seal: 1}
+  output: {gear: chest, band: resonant}
+
+smith_legs_resonant:
+  profession: smithing
+  category: armor
+  level: 88
+  time: 6
+  xp: 1700
+  ingredients: {meteoric_iron_ingot: 4, bell_fragment: 3}
+  output: {gear: legs, band: resonant}
+
+smith_boots_resonant:
+  profession: smithing
+  category: armor
+  level: 86
+  time: 5
+  xp: 1190
+  ingredients: {meteoric_iron_ingot: 2, bell_fragment: 2, lightning_log: 1}
+  output: {gear: boots, band: resonant}
+
+smith_oak_fishing_rod:
+  profession: smithing
+  category: tool
+  level: 5
+  time: 4
+  xp: 40
+  ingredients: {young_log: 3, tangled_line: 2}
+  output: {item: oak_fishing_rod}
+
+smith_steel_fishing_rod:
+  profession: smithing
+  category: tool
+  level: 50
+  time: 8
+  xp: 400
+  ingredients: {steel_ingot: 2, bog_log: 1, tangled_line: 4}
+  output: {item: steel_fishing_rod}
+
+smith_resonant_drill:
+  profession: smithing
+  category: forge
+  level: 55
+  time: 8
+  xp: 500
+  ingredients: {steel_ingot: 3, rusted_gear: 4, pine_resin: 2}
+  output: {item: resonant_drill}

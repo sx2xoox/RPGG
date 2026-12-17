@@ -1,0 +1,21 @@
+{
+  "feature": "minecraft:seagrass_short",
+  "placement": [
+    {
+      "noise_factor": 70.0,
+      "noise_offset": -0.25,
+      "noise_to_count_ratio": 14,
+      "type": "minecraft:noise_based_count"
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "heightmap": "OCEAN_FLOOR_WG",
+      "type": "minecraft:heightmap"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

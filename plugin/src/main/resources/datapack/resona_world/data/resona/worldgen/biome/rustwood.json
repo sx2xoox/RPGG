@@ -1,0 +1,104 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.chain.step",
+        "tick_chance": 0.008
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:fox",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:rabbit",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:chicken",
+              "weight": 3
+            }
+          ],
+          "monster": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "block_state": "minecraft:raw_copper_block",
+            "type": "minecraft:falling_dust"
+          },
+          "probability": 0.003
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#d4b08a",
+    "minecraft:visual/sky_color": "#9db0d8",
+    "minecraft:visual/water_fog_color": "#5a3a20",
+    "minecraft:visual/water_fog_end_distance": {
+      "argument": 0.8,
+      "modifier": "multiply"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "dry_foliage_color": "#8a3a12",
+    "foliage_color": "#c4642c",
+    "grass_color": "#a38a4d",
+    "water_color": "#b0703a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "resona:rust_trees",
+      "minecraft:patch_red_shrub",
+      "minecraft:patch_grass_forest",
+      "minecraft:patch_leaf_litter",
+      "minecraft:brown_mushroom_dappled_forest",
+      "minecraft:seagrass_river"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.6
+}

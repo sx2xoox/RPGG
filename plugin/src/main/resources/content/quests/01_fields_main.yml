@@ -1,0 +1,435 @@
+# RESONA - 메인 퀘스트 1장: 속삭이는 들판 (Lv.1–12). 항구에서 넘어온 편지 → 도적왕 브란.
+# 의뢰인: 미라(항구) → 브리타(길섶 신전 앞) · 고드(물레방아 터) · 오나(노래하는 선돌).
+
+ch1_01_letter:
+  type: main
+  chapter: 1
+  order: 1
+  title: 갈대피리 마을의 편지
+  summary: 들판 마을 촌장이 보낸 편지가 짐마차에 실려 항구로 왔다.
+  description:
+    - 짐마차꾼 토비가 밀가루 포대 사이에 끼워 온 편지. 갈대피리 마을 촌장 브리타가 항구에 도움을 청했다. 북쪽 길에 도적이 앉아 마차가 내려오지 못한다고.
+    - 미라 말로는 요즘 항구 빵이 작아진 것도 그 탓이란다.
+  giver: mira
+  turn_in: brita
+  level: 1
+  zone: whispering_fields
+  offer:
+    lines:
+      - "토비 아저씨 마차에 편지가 한 통 실려 왔어요. 밀가루 포대 사이에 끼워서요. 갈대피리 마을 촌장 브리타 씨가 보낸 거예요."
+      - "북쪽 길에 도적이 앉아서 마차가 못 내려온대요. 요즘 빵이 작아진 게 그 탓이었네. 나만 그렇게 느낀 게 아니었어요."
+      - "브리타 씨는 들판 길섶 신전 앞에 나와 있대요. 북문으로 나가서 길만 따라가요. 등대가 안 보이면 거의 다 온 거예요."
+  progress:
+    lines:
+      - "북문으로 나가서 길만 따라가면 돼요. 길섶 신전이요. 거기 브리타 씨가 있어요."
+  complete:
+    lines:
+      - "미라가 보냈다고? 편지가 진짜 닿았구먼. 토비 그 양반이 밀가루 포대에 끼워 갔다길래 반은 포기했었어."
+      - "그려, 그려. 앉아. 할 얘기가 많은디, 하나씩 하자고."
+  stages:
+    - id: road
+      journal: 북문을 나서 속삭이는 들판 길섶 신전 앞의 브리타를 찾아간다.
+      objectives:
+        - type: reach
+          zone: whispering_fields
+          text: 속삭이는 들판 도착
+          marker: {waystone: fields_wayside}
+  rewards:
+    xp_share: 0.5
+    gold: 10
+    items:
+      - health_potion_fields:3
+
+ch1_02_granary:
+  type: main
+  chapter: 1
+  order: 2
+  title: 곳간 들쥐
+  summary: 마을 곳간에 메아리 들쥐가 들었다. 겨울 밀이 줄고 있다.
+  description:
+    - 마차가 못 나가니 밀을 팔 수도 없고, 그 밀을 들쥐가 먹는다. 브리타는 봄에 뿌릴 씨앗까지 걱정했다.
+  giver: brita
+  level: 2
+  zone: whispering_fields
+  requires:
+    quests: [ch1_01_letter]
+  offer:
+    lines:
+      - "마을 곳간에 들쥐가 들었어. 메아리 들쥐. 한 놈이 찍 하면 저 건너에서 또 찍 혀. 몇 마린지 세다가 포기했어."
+      - "곳간 밀은 겨울 날 거여. 마차가 못 나가니 팔 수도 없고, 쥐는 먹고. 이러다 봄에 뿌릴 씨앗도 없겄어."
+      - "들쥐 굴 앞에서 몇 놈만 혼내 줘. 굴에 끌고 간 이삭도 있으면 좀 챙겨 오고."
+  progress:
+    lines:
+      - "쥐가 어디 하루 이틀에 줄겄어. 천천히 혀."
+  complete:
+    lines:
+      - "이삭이 이만큼이나. 쥐가 먹은 게 아니라 쌓아 둔 거였구먼. 겨울 준비는 쥐가 우리보다 잘혀."
+      - "이걸로 빵 한 판은 굽겄어. 첫 판은 화덕 앞에서 니가 먹고 가."
+  stages:
+    - id: rats
+      journal: 마을 둘레 풀밭의 메아리 들쥐를 쫓고, 굴에 끌려간 밀 이삭을 되찾는다.
+      objectives:
+        - type: kill
+          mob: echo_rat
+          count: 8
+          text: 메아리 들쥐 처치
+        - type: kill
+          mob: echo_rat
+          count: 5
+          chance: 0.5
+          text: 밀 이삭 되찾기
+  rewards:
+    xp_share: 0.45
+    gold: 15
+    gold_per_level: 2
+    items:
+      - health_potion_fields:2
+
+ch1_03_mill:
+  type: main
+  chapter: 1
+  order: 3
+  title: 멈춘 물레
+  summary: 물레방아 터 고드네 물레가 석 달째 멈춰 있다.
+  description:
+    - 밀가루가 안 나오는 게 길 탓만은 아니었다. 방앗간 주인 고드는 도랑물이 노래를 한다고 우긴다. 노래가 쉬는 데서 물레가 선다고.
+  giver: brita
+  turn_in: gord
+  level: 3
+  zone: whispering_fields
+  requires:
+    quests: [ch1_02_granary]
+  offer:
+    lines:
+      - "밀가루가 안 나오는 게 길 탓만은 아니여. 물레방아 터 고드네 물레가 멈췄어. 석 달째."
+      - "고드는 투덜이여. 도와주러 가도 투덜거릴 거야. 그래도 속은 착혀. 아마도."
+      - "물레방아 터는 서쪽 강가여. 가서 왜 멈췄는지 좀 들어 봐."
+  progress:
+    lines:
+      - "도랑에 귀 대 봤어? 안 대 봤으면 나한테 미쳤다고 하지 마."
+  complete:
+    lines:
+      - "들었지? 흥얼거리는 거. 미친 건 내가 아니라 물이야."
+      - "도랑 바닥에 반짝이는 가루가 깔렸다고? …그 길, 도적 놈들이 밤마다 지나가는 길이야. 어휴, 또 브란이야."
+  stages:
+    - id: gord
+      journal: 물레방아 터의 방앗간 주인 고드를 찾아가 사정을 듣는다.
+      objectives:
+        - type: talk
+          npc: gord
+          text: 방앗간 주인 고드와 이야기
+          marker: {npc: gord}
+          scene:
+            lines:
+              - "어휴, 브리타가 보냈어? 그 양반은 사람 보낼 시간에 밀이나 덜 빻지. 아, 지금은 못 빻지."
+              - "물레가 노래 쉬는 데서 멈춘다니까. 끼익… 끼익… 하다가 딱. 물이 숨 쉬는 거야."
+              - "도랑 끝에 가서 귀 대 봐. 듣고 와서 나보고 미쳤다고 하든가."
+    - id: race
+      journal: 물레방아 터 도랑을 따라가 물소리를 들어 본다.
+      objectives:
+        - type: reach
+          poi: old_mill_race
+          text: 물레방아 터 도랑 살펴보기
+          marker: {poi: old_mill_race}
+  rewards:
+    xp_share: 0.45
+    gold: 20
+    gold_per_level: 2
+
+ch1_04_tolls:
+  type: main
+  chapter: 1
+  order: 4
+  title: 길목의 통행세
+  summary: 밀가루 한 포대에 1골드. 길목마다 도적이 통행세를 받는다.
+  description:
+    - 물레가 서도 밀은 손으로라도 빻는다. 문제는 실어 나를 수가 없다는 것. 도적들은 그 통행세를 브란 몫이라고 부른다.
+  giver: gord
+  level: 4
+  zone: whispering_fields
+  requires:
+    quests: [ch1_03_mill]
+  offer:
+    lines:
+      - "물레가 서도 밀은 손으로라도 빻아. 문제는 실어 나를 수가 없다는 거야. 길목마다 도적이 통행세를 받거든."
+      - "한 포대에 1골드. 브란 몫이래. 왕은 무슨. 남의 밀가루 뜯어먹는 놈이 왕이면 들쥐도 왕이지."
+      - "길목 놈들 좀 쫓아 줘. 석궁 든 놈들부터. 그놈들이 제일 악착같아."
+  progress:
+    lines:
+      - "아직도 길목에 앉아 있더라. 어휴. 석궁 소리만 나면 마차 말이 서."
+  complete:
+    lines:
+      - "길목이 비었다고? 오늘 밤에 마차 한 대 보낸다. 내일 아침이면 또 앉아 있겠지만."
+      - "그놈들 품에서 종잇장 안 나왔어? 다들 뭘 적고 다니던데. 도적이 글을 쓴다니까. 말세야, 말세."
+  stages:
+    - id: road
+      journal: 방앗간 길목을 막고 통행세를 받는 들판 도적들을 쫓아낸다.
+      objectives:
+        - type: kill
+          mob: field_bandit
+          count: 8
+          text: 들판 도적 처치
+        - type: kill
+          mob: field_bandit_archer
+          count: 4
+          text: 들판 도적 석궁수 처치
+  rewards:
+    xp_share: 0.5
+    gold: 25
+    gold_per_level: 3
+
+ch1_05_ledger:
+  type: main
+  chapter: 1
+  order: 5
+  title: 도적의 장부
+  summary: 도적들이 품에 넣고 다니는 종잇장은 통행세 장부였다.
+  description:
+    - 누가 통행세를 냈는지, 무엇을 실었는지. 도적들은 그걸 꼬박꼬박 적어 두었다. 고드는 장부 몇 장을 모아 브리타에게 가져가라고 했다. 매듭은 세도 글은 잘 읽는 사람이라고.
+  giver: gord
+  turn_in: brita
+  level: 5
+  zone: whispering_fields
+  requires:
+    quests: [ch1_04_tolls]
+  offer:
+    lines:
+      - "그 종잇장 말이야. 그게 장부래. 누가 통행세를 냈는지, 뭘 실었는지 다 적혀 있대. 도적이 장부를 쓴다니. 우리 방앗간도 장부 없이 사 대째인데."
+      - "몇 장 모아서 브리타한테 가져가. 그 양반이 매듭은 세도 글은 잘 읽어."
+  progress:
+    lines:
+      - "장부는? 아직? 도적들 품을 잘 뒤져 봐. 놈들이 소중한 건 꼭 품에 넣더라."
+  complete:
+    lines:
+      - "어디 보자. 밀 열둘, 양털 넷, 고드네 밀가루 여섯… 우리 마을 걸 다 적어 놨구먼."
+      - "근데 이건 뭐여. 선돌 가루 두 자루. 받는 사람 칸이 비어 있네. 선돌을 긁어서 판다고?"
+      - "오나 할멈이 알면 기절하겄어. 아니, 그 할멈은 기절 안 혀. 조용히 화내지. 그게 더 무서워."
+  stages:
+    - id: pages
+      journal: 들판 도적들이 품에 넣고 다니는 장부 쪽을 모아 브리타에게 가져간다.
+      objectives:
+        - type: kill
+          mobs: [field_bandit, field_bandit_archer]
+          count: 4
+          chance: 0.4
+          text: 도적 장부 쪽 찾기
+  rewards:
+    xp_share: 0.5
+    gold: 25
+    gold_per_level: 3
+    items:
+      - mana_potion_fields:2
+
+ch1_06_stones:
+  type: main
+  chapter: 1
+  order: 6
+  title: 선돌이 아픈 소리를 낸다
+  summary: 도적 장부에 노래하는 선돌을 긁어 간 기록이 있었다.
+  description:
+    - 선돌 가루는 공명편 가루라며 비싸게 팔린다고 한다. 서른 해째 선돌 곁을 지킨 순례자 오나는 남풍에도 돌이 울었다고 했다. 아픈 소리로.
+  giver: brita
+  turn_in: ona
+  level: 7
+  zone: whispering_fields
+  requires:
+    quests: [ch1_05_ledger]
+  offer:
+    lines:
+      - "노래하는 선돌 알지? 오나 할멈이 서른 해째 지키는 돌이여. 도적 장부엔 거기서 가루를 긁어 갔다고 적혀 있어."
+      - "할멈한테 가서 얘기 좀 해 줘. 나는 못 혀. 그 할멈은 내가 가면 바람 얘기만 해."
+  progress:
+    lines:
+      - "할멈은 만났어? 바람 얘기만 들었으면 한 번 더 가 봐. 두 번째부터는 사람 얘기도 혀."
+  complete:
+    lines:
+      - "들어 봐요. …조용하죠. 아픈 소리가 그쳤어요. 이제 북풍만 기다리면 돼요."
+      - "가루를 사 가는 사람 얘기요? 도적들이 허수아비 언덕에서 물건을 넘긴대요. 허수아비가 일어나는 밤에요. 이상한 데서 장사를 하죠."
+  stages:
+    - id: ona
+      journal: 노래하는 선돌 곁의 순례자 오나에게 도적 장부 얘기를 전한다.
+      objectives:
+        - type: talk
+          npc: ona
+          text: 들꽃 순례자 오나와 이야기
+          marker: {npc: ona}
+          scene:
+            lines:
+              - "…도적들이 돌을 긁었다고요. 알아요. 남풍이 부는데 돌이 울었거든요. 아픈 소리로."
+              - "가루는 비싸게 팔린대요. 공명편 가루라나. 그걸 사 가는 사람들은 돌이 왜 우는지는 안 물어봐요."
+              - "당신은 어떻게 할 거예요?"
+            choices:
+              - label: 돌을 지키겠다
+                tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+                reply:
+                  - "그래요. 그럼 돌 곁에 붙은 것들부터 떼어 줘요. 도깨비불이 긁힌 자리로 모여들어요. 상처에 파리 꼬이듯이."
+                flags: {quest.ch1.stones: 1}
+                reputation: {wildbloom: 40}
+              - label: 가루 값부터 묻는다
+                tooltip: "<c:muted>유리 상회 평판</c:muted>"
+                reply:
+                  - "…상회 사람처럼 묻네요. 한 줌에 은화 셋이래요. 됐어요?"
+                  - "그럼 돌 곁 도깨비불이나 치워 줘요. 값은 그다음에 매기고요."
+                flags: {quest.ch1.stones: 2}
+                reputation: {glass_consortium: 40}
+    - id: wisps
+      journal: 선돌의 긁힌 자리로 모여든 도깨비불을 쫓는다.
+      objectives:
+        - type: reach
+          poi: singing_stones
+          text: 노래하는 선돌 둘러보기
+          marker: {poi: singing_stones}
+        - type: kill
+          mob: reed_wisp
+          count: 5
+          text: 갈대피리 도깨비불 처치
+  rewards:
+    xp_share: 0.5
+    gold: 30
+    gold_per_level: 3
+
+ch1_07_scarecrows:
+  type: main
+  chapter: 1
+  order: 7
+  title: 허수아비 언덕의 밤장
+  summary: 도적들은 허수아비가 일어나는 밤에 언덕에서 가루를 넘긴다.
+  description:
+    - 해가 지면 허수아비 언덕의 허수아비들이 밭에서 일어난다. 도적들은 그 틈에 섞여 물건을 넘긴다고 한다. 밤에 보면 허수아비와 도적이 구분되지 않는다.
+  giver: ona
+  turn_in: brita
+  level: 8
+  zone: whispering_fields
+  requires:
+    quests: [ch1_06_stones]
+  offer:
+    lines:
+      - "허수아비 언덕은 밤이면 허수아비가 일어나요. 처음엔 아무도 안 믿었는데, 이젠 다 믿어요. 밭에 나가는 사람이 없거든요."
+      - "도적들은 그 틈에 섞여서 가루를 넘긴대요. 밤에 보면 둘이 구분이 안 된대요. 둘 다 남의 옷을 입고 있으니까."
+      - "해 지고 나서 언덕에 가 봐요. 뭘 봤는지는 브리타한테 말해 줘요. 마을 일은 그 애가 정하니까."
+  progress:
+    lines:
+      - "해가 져야 일어나요. 낮에 가면 그냥 허수아비예요. 낮엔 착하죠."
+  complete:
+    lines:
+      - "선돌 가루 두 자루. 받을 사람 이름은 없고 매듭만 묶여 있구먼. 쇠사슬 감듯이 감은 매듭. 녹슨 숲 벌목꾼들이 이렇게 묶어."
+      - "그건 나중 일이고. 언덕에 도적 두목이 하나 있다며. 띠를 두 겹으로 맨 놈. 브란 바로 밑이래."
+  stages:
+    - id: hill
+      journal: 해가 진 뒤 허수아비 언덕에 올라 일어난 허수아비들을 쓰러뜨리고 도적들이 넘기던 가루 자루를 찾는다. 허수아비 파수꾼은 밤에만 나타난다.
+      objectives:
+        - type: reach
+          poi: scarecrow_hill
+          text: 허수아비 언덕 가 보기
+          marker: {poi: scarecrow_hill}
+        - type: kill
+          mob: scarecrow_sentinel
+          count: 4
+          text: 허수아비 파수꾼 처치
+        - type: kill
+          mobs: [field_bandit, field_bandit_archer]
+          count: 2
+          chance: 0.3
+          text: 선돌 가루 자루 되찾기
+  rewards:
+    xp_share: 0.55
+    gold: 35
+    gold_per_level: 3
+    items:
+      - health_potion_fields:3
+
+ch1_08_captain:
+  type: main
+  chapter: 1
+  order: 8
+  title: 두 겹 띠
+  summary: 띠를 두 겹으로 맨 도적 두목이 브란의 야영지를 안다.
+  description:
+    - 두목은 띠를 두 겹으로 맨다. 한 겹은 자기 것, 한 겹은 브란이 준 것. 그 띠가 없으면 졸개들이 말을 듣지 않는다고 한다.
+  giver: brita
+  level: 10
+  zone: whispering_fields
+  requires:
+    quests: [ch1_07_scarecrows]
+  offer:
+    lines:
+      - "두목 놈은 띠를 두 겹으로 매. 한 겹은 자기 거, 한 겹은 브란이 준 거래. 그 띠 없으면 졸개들이 말을 안 듣는대."
+      - "두목을 잡으면 브란이 숨은 데도 알 수 있을 거여. 졸개 셋은 끼고 다닌다니까 조심혀."
+  progress:
+    lines:
+      - "두목은 들판을 돌아다녀. 졸개들 거느리고. 한 놈만 따로 노는 법이 없어."
+  complete:
+    lines:
+      - "띠 두 겹. 진짜구먼. 안쪽에 그림이 있네. 길섶 신전 북쪽, 언덕 셋 넘어 불 피운 자리."
+      - "브란 야영지여. 그려, 그려. 이제 거기만 남았어."
+  stages:
+    - id: captain
+      journal: 들판을 도는 도적 두목을 쓰러뜨리고 두 겹 띠를 가져온다. 두목은 졸개를 거느린 정예다.
+      objectives:
+        - type: kill
+          mob: bandit_captain
+          text: 들판 도적 두목 처치
+  rewards:
+    xp_share: 0.6
+    gold: 45
+    gold_per_level: 4
+    choice:
+      - {item: heavy_legs_fields, rarity: uncommon}
+      - {item: light_legs_fields, rarity: uncommon}
+      - {item: robe_legs_fields, rarity: uncommon}
+      - {item: ring_fields, rarity: uncommon}
+      - {item: amulet_fields, rarity: uncommon}
+
+ch1_09_bran:
+  type: main
+  chapter: 1
+  order: 9
+  title: 도적왕 브란
+  summary: 북쪽 길을 막은 도적왕 브란. 고드가 말하지 않은 사정이 있다.
+  description:
+    - 브란은 원래 갈대피리 마을 사람이다. 물레방아 터 방앗간 집 둘째. 고드의 동생.
+    - 브리타는 죽이든 쫓아내든 북쪽 길만 열어 달라고 했다. 나머지는 고드가 정할 일이라고.
+  giver: brita
+  level: 11
+  zone: whispering_fields
+  requires:
+    quests: [ch1_08_captain]
+  offer:
+    lines:
+      - "브란은 원래 이 마을 사람이여. 방앗간 집 둘째. 고드 동생."
+      - "…고드는 말 안 했지? 그 양반 입이 방정이라도 그 얘긴 안 혀."
+      - "야영지는 언덕 셋 너머여. 죽이든 쫓아내든, 북쪽 길만 열어 줘. 나머지는 고드가 정할 일이여."
+  progress:
+    lines:
+      - "브란은 혼자 안 싸워. 주변에 졸개를 부를 거여. 숨 고르고 가."
+  complete:
+    lines:
+      - "끝났구먼. …고드한테는 내가 말할게. 니가 말하면 그 양반 투덜거릴 데가 없잖여."
+      - "북쪽 길이 열렸어. 첫 마차는 내일 새벽에 떠나. 빵 두 판 싣고. 하나는 항구 미라한테, 하나는 니 거여."
+  stages:
+    - id: camp
+      journal: 길섶 신전 북쪽, 언덕 셋 너머 브란의 야영지로 가서 도적왕 브란을 쓰러뜨린다. 브란은 지역 우두머리다.
+      objectives:
+        - type: kill
+          mob: bandit_king_bran
+          text: 도적왕 브란 처치
+          marker: {location: [0, -260]}
+  rewards:
+    xp_share: 0.9
+    gold: 80
+    gold_per_level: 5
+    flags: {quest.ch1.done: 1}
+    titles: [fields_roadsweeper]
+    choice:
+      - {item: greatsword_fields, rarity: rare}
+      - {item: sword_shield_fields, rarity: rare}
+      - {item: bow_fields, rarity: rare}
+      - {item: daggers_fields, rarity: rare}
+      - {item: staff_fields, rarity: rare}
+      - {item: tome_fields, rarity: rare}
+      - {item: bellhammer_fields, rarity: rare}
+      - {item: bellstaff_fields, rarity: rare}
+      - {item: whip_fields, rarity: rare}
+      - {item: chain_sickle_fields, rarity: rare}
+      - {item: war_fan_fields, rarity: rare}
+      - {item: twin_fans_fields, rarity: rare}

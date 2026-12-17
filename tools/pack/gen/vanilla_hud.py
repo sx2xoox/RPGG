@@ -110,14 +110,43 @@ def notches(pal, n: int, on_fill: bool) -> Image.Image:
     return cv.image()
 
 
+# XP level number: the client draws it centred at y = H - 35 (rows H-36..H-28 with its 1 px black outline),
+# so its bottom two rows land on the top rim of the bar (H-29..H-25). A centred notch (x 79..102 in bar
+# space, wide enough for "999" + outline) drops the rim two rows there: the number sits in the notch,
+# clear of the green fill, and the bar reads as one shape around it.
+NOTCH = (79, 102)
+
+
+def notch_trough(img: Image.Image, pal) -> Image.Image:
+    cv = Canvas(W, H, pal)
+    cv.a[:] = __import__("numpy").array(img.convert("RGBA"))
+    x0, x1 = NOTCH
+    cv.a[0:2, x0:x1 + 1] = 0
+    cv.hline(x0 + 1, x1 - 1, 2, "ink.1")               # notch floor = new top rim
+    cv.hline(x0 + 1, x1 - 1, 3, "ink.3")
+    for x in (x0, x1):
+        cv.vline(x, 0, 2, "ink.1")                      # notch walls
+    cv.px(x0, 0, "gold.3")                              # gold shoulder studs (light from top-left)
+    cv.px(x1, 0, "gold.1")
+    return cv.image()
+
+
+def notch_fill(img: Image.Image) -> Image.Image:
+    import numpy as np
+    a = np.array(img.convert("RGBA"))
+    x0, x1 = NOTCH
+    a[0:3, x0:x1 + 1] = 0                               # fill only on row 3 inside the notch
+    return Image.fromarray(a, "RGBA")
+
+
 def generate(ctx):
     pal = ctx.palette
     blank9 = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
     for name in HIDDEN:
         ctx.put_png(f"{SPR}/{name}.png", blank9)
 
-    bg_xp = trough(pal, segments=10)
-    fg_xp = fill(pal, FILLS["xp"], segments=10)
+    bg_xp = notch_trough(trough(pal, segments=10), pal)
+    fg_xp = notch_fill(fill(pal, FILLS["xp"], segments=10))
     ctx.put_png(f"{SPR}/hud/experience_bar_background.png", bg_xp)
     ctx.put_png(f"{SPR}/hud/experience_bar_progress.png", fg_xp)
     ctx.add_preview("vanilla_hud", "experience_bar", bg_xp, progress=fg_xp)

@@ -1,0 +1,127 @@
+# RESONA - 서브 퀘스트: 공허 심연 (Lv.70–85). 메인 6장은 docs/modules/quest_chapters.md 참고(예정).
+
+deep_three_names:
+  type: side
+  order: 1
+  title: 하스, 몰리, 키트
+  summary: 그렌의 동료 광부 셋이 바닥 소리를 따라 내려갔다.
+  description:
+    - 홀린 광부들은 곡괭이를 든 채 갱도를 돈다. 그렌은 그중에 하스와 몰리와 키트가 있을 거라고 했다. 명찰을 보면 안다고.
+  giver: gren
+  level: 72
+  zone: hollow_deep
+  offer:
+    lines:
+      - "하스, 몰리, 키트. 다 바닥 소리를 따라갔어. 갱도에 홀린 광부들 돌아다니는 거 봤지? 그중에 있을 거야."
+      - "명찰을 찾아 줘. 광부 명찰은 놋쇠야. 안 녹아. 셈은 내가 계속할게. 걔들이 바닥에 닿을 때까지."
+  progress:
+    lines:
+      - "들렸어? 안 들렸지. 나도. 아직 떨어지는 중이야."
+  complete:
+    lines:
+      - "하스. 몰리. …키트는 없네. 그래, 키트는 원래 늦어. 점심도 늦게 먹었어."
+      - "둘은 바닥에 닿은 거야. 셈 두 개를 멈출게. 하나는 계속 세고."
+  stages:
+    - id: miners
+      journal: 홀린 광부들을 쓰러뜨리고 놋쇠 광부 명찰을 모아 그렌에게 가져간다.
+      objectives:
+        - type: kill
+          mob: entranced_miner
+          count: 8
+          text: 홀린 광부 처치
+        - type: kill
+          mob: entranced_miner
+          count: 2
+          chance: 0.3
+          text: 놋쇠 광부 명찰 찾기
+  rewards:
+    xp_share: 0.4
+    gold: 500
+    gold_per_level: 14
+    reputation: {bellwardens: 25}
+    items:
+      - health_potion_deep:3
+
+deep_wall_crawlers:
+  type: side
+  order: 2
+  title: 벽거미
+  summary: 벽거미들이 광산촌 승강 줄을 갉아 놓았다.
+  description:
+    - 광산촌 승강 줄은 그렌이 혼자 고쳐 왔다. 요즘은 벽거미들이 밤마다 줄을 갉는다. 줄이 끊기면 내려간 사람도 올라올 사람도 없어진다.
+  giver: gren
+  level: 75
+  zone: hollow_deep
+  requires:
+    quests: [deep_three_names]
+  offer:
+    lines:
+      - "승강 줄을 벽거미가 갉아. 줄 끊기면 끝이야. 내려간 놈들 올라올 길이 없어져."
+      - "열 마리. 열 마리면 한동안 안 와. 셀 테니까 잡아. 하나, 둘."
+  progress:
+    lines:
+      - "…일곱, 여덟. 아니, 내가 센 건 돌이야. 거미는 네가 세."
+  complete:
+    lines:
+      - "줄이 안 흔들려. 거미가 붙으면 줄이 떨거든. 지금은 가만히 있어."
+      - "키트가 올라오려면 줄이 있어야 돼. 걔는 늦으니까. 줄은 오래 있어야 돼."
+  stages:
+    - id: crawlers
+      journal: 광산촌 승강 줄을 갉는 벽거미를 쫓는다.
+      objectives:
+        - type: kill
+          mob: hollow_crawler
+          count: 10
+          text: 벽거미 처치
+  rewards:
+    xp_share: 0.4
+    gold: 540
+    gold_per_level: 14
+
+deep_stair_names:
+  type: side
+  order: 3
+  title: 계단의 이름들
+  summary: 에델은 교단에 바친 자기 이름을 되찾고 싶어 한다.
+  description:
+    - 침묵교단에 들어가면 이름을 바친다. 바친 이름은 아무도 부르지 못한다. 에델은 심연 사제들이 바친 이름을 쪽지에 적어 사제의 계단 어딘가에 두었다고 했다.
+  giver: edel
+  level: 78
+  zone: hollow_deep
+  offer:
+    lines:
+      - "이름을 바치면 쪽지에 적어요. 사제들이 그 쪽지를 품고 계단을 내려가요. 사제의 계단이요."
+      - "내 이름도 거기 있어요. 어느 쪽지인지는 몰라요. 다 가져와 줘요. 읽는 건 내가 할게요. …쉬, 아니에요. 버릇이에요."
+  progress:
+    lines:
+      - "사제들은 기도할 때 눈을 감아요. 그때가 제일 위험해요. 눈 감은 채로 싸우거든요."
+  complete:
+    lines:
+      - "넷이네요. 이건 아니고, 이것도 아니고… 이건."
+      - "…읽어 줄래요? 나는 소리 내서 못 읽어요. 아직. 아니, 됐어요. 나중에. 고마워요. 이건 진짜예요."
+  stages:
+    - id: stair
+      journal: 사제의 계단으로 내려가 심연 사제들을 쓰러뜨리고 이름 적힌 쪽지를 모은다.
+      objectives:
+        - type: reach
+          poi: priests_stair
+          text: 사제의 계단 도착
+          marker: {poi: priests_stair}
+        - type: kill
+          mob: abyss_priest
+          count: 6
+          text: 심연 사제 처치
+        - type: kill
+          mob: abyss_priest
+          count: 4
+          chance: 0.4
+          text: 이름 적힌 쪽지 모으기
+  rewards:
+    xp_share: 0.5
+    gold: 600
+    gold_per_level: 16
+    reputation: {wildbloom: 40}
+    choice:
+      - {item: ring_deep, rarity: rare}
+      - {item: amulet_deep, rarity: rare}
+      - {item: relic_deep, rarity: rare}

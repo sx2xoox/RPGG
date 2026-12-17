@@ -1,0 +1,17 @@
+{
+  "features": [
+    {
+      "data": "minecraft:birch_leaf_litter",
+      "weight": 40
+    },
+    {
+      "data": "minecraft:oak_leaf_litter",
+      "weight": 40
+    },
+    {
+      "data": "minecraft:fallen_birch_tree",
+      "weight": 6
+    }
+  ],
+  "type": "minecraft:weighted_random_selector"
+}

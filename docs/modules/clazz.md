@@ -217,6 +217,7 @@ vanguard:
 
 대상 선택(동작 공통): `target: primary | self | area`(기본: `area` 가 있거나 장판 안이면 area, 아니면 primary), `who: enemies | allies | all`,
 `area: {shape: circle | cone | line, radius, angle, length, width, at: origin | caster | primary, max, include_self, los}`.
+`target: primary` 도 `include_self: false` 를 받는다: `aim: ally` 가 아군을 못 찾아 대상이 시전자가 됐을 때 그 동작을 건너뛴다(순풍가 공명력·강화).
 원뿔·직선은 수평 기준이다(시선의 위아래 각도 무시, 위아래 허용 폭 2.5칸 이상). 직선 파티클(`shape: line`)도 수평으로 그린다.
 장판 안의 area 반경 기본값은 장판 반경. 원뿔 기본 기준점은 시전자.
 

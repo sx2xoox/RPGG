@@ -1,0 +1,92 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 요리 효과. 키 = 아이템 id. 요리는 한 번에 하나만 유지된다.
+
+grilled_mackerel:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.01, crit_damage: 0.02}
+
+steamed_crucian:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.02, armor: 8}
+
+catfish_stew:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.02, crit_damage: 0.04}
+
+mandarin_fish_steam:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.04, armor: 37}
+
+carp_skewer:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.03, crit_damage: 0.06}
+
+fried_gudgeon:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.06, armor: 90}
+
+fried_smelt:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.04, crit_damage: 0.08}
+
+lenok_soup:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.08, armor: 168}
+
+glazed_eel:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.05, crit_damage: 0.1}
+
+snakehead_broth:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.1, armor: 276}
+
+smoked_cavefish:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.06, crit_damage: 0.12}
+
+lamprey_hotpot:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.12, armor: 413}
+
+grilled_trout:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.07, crit_damage: 0.14}
+
+braised_masu:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.14, armor: 580}
+
+golden_carp_sashimi:
+  kind: food
+  duration: 1800
+  stats: {damage_percent: 0.08, crit_damage: 0.16}
+
+ginseng_carp_steam:
+  kind: food
+  duration: 1800
+  stats: {health_percent: 0.16, armor: 776}
+
+harbor_grill_platter:
+  kind: food
+  duration: 1800
+  stats: {xp_bonus: 0.03, move_speed_percent: 0.03}
+
+mushroom_hotpot:
+  kind: food
+  duration: 1800
+  stats: {health_regen: 8, mana_regen: 1}

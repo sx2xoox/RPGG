@@ -1,0 +1,85 @@
+# RESONA - 메인 퀘스트 의뢰인 NPC 대화 (quest 모듈 소유). 퀘스트 선택지는 extensions 노드에 quest 모듈이 붙인다.
+
+# ---------------------------------------------------------------- 갈대피리 마을 촌장 브리타 (충청 말씨 반말)
+brita:
+  npc: brita
+  start:
+    - {if: {not_met: brita}, node: first}
+    - {if: {quest: {id: ch1_09_bran, state: completed}}, node: greet_after}
+    - greet
+  nodes:
+    first:
+      text: "어서 와. 항구에서 왔지? 칼 찬 걸 보니 그려. …아니면 그냥 지나가는 길이여? 어느 쪽이든 앉아. 서 있으면 다리 아퍼."
+      next: greet
+    greet:
+      text: "북쪽 길이 막힌 지 두 달이여. 밀가루 한 포대에 3골드 20. 항구에선 그 두 배를 받는다더구먼."
+      extensions: true
+      choices:
+        - text: "마을은 어디 있어?"
+          goto: village
+        - text: "그 매듭 끈은 뭐야?"
+          goto: knots
+        - text: "<c:muted>또 올게.</c:muted>"
+    greet_after:
+      text: "브란이 없으니 길이 조용하구먼. 너무 조용해서 이상허다는 사람도 있어. 사람 마음이 그려."
+      extensions: true
+      choices:
+        - text: "마을은 어디 있어?"
+          goto: village
+        - text: "그 매듭 끈은 뭐야?"
+          goto: knots
+        - text: "<c:muted>또 올게.</c:muted>"
+    village:
+      text: "갈대피리 마을은 저 북쪽 언덕 너머여. 바람이 불면 갈대가 피리 소리를 내서 그렇게 불러. 지금은 길목에 도적들이 앉아 있어서 내가 신전까지 나와 있는 거고."
+      next: village2
+    village2:
+      text: "마을 사람들은 내가 기도하러 나온 줄 알어. 기도는 무슨. 지나가는 공명자 하나 붙잡으려고 나온 거여."
+      next: greet
+    knots:
+      text: "장부 대신이여. 매듭 하나가 밀 한 포대. 우리 할머니가 글을 몰라서 이렇게 셌거든. 나는 글을 아는데도 이게 더 편혀."
+      next: knots2
+    knots2:
+      text: "도적들은 종이 장부를 쓴다더구먼. 글 아는 도적이라니. 세상 참 별일이여."
+      next: greet
+
+# ---------------------------------------------------------------- 유리 상회 지부장 셀마 (하십시오체)
+selma:
+  npc: selma
+  start:
+    - {if: {not_met: selma}, node: first}
+    - {if: {quest: {id: ch3_06_isera, state: completed}}, node: greet_after}
+    - greet
+  nodes:
+    first:
+      text: "유리 상회 오아시스 지부, 셀마입니다. 물은 한 바가지에 2골드, 그늘은 무료입니다. 오늘만."
+      next: greet
+    greet:
+      text: "용건 있으십니까. 없으시면 그늘값을 받겠습니다. 농담입니다. 반쯤은."
+      extensions: true
+      choices:
+        - text: "지부는 장사가 잘돼?"
+          goto: trade
+        - text: "세실을 알아?"
+          goto: cecil
+        - text: "<c:muted>구경만 할게.</c:muted>"
+    greet_after:
+      text: "거울 평원 대상로가 다시 열렸습니다. 운임을 내릴 생각은 없습니다. 아직은."
+      extensions: true
+      choices:
+        - text: "지부는 장사가 잘돼?"
+          goto: trade
+        - text: "세실을 알아?"
+          goto: cecil
+        - text: "<c:muted>구경만 할게.</c:muted>"
+    trade:
+      text: "낙타 세 마리로 시작했습니다. 지금은 마흔한 마리입니다. 본점은 그걸 운이라고 적더군요. 운은 장부에 없습니다."
+      next: trade2
+    trade2:
+      text: "요즘은 전갈 때문에 대상이 둘에 하나꼴로 늦습니다. 늦은 물건값은 누가 냅니까. 제가 냅니다."
+      next: greet
+    cecil:
+      text: "본점 그분 말씀이십니까. 0.4골드 때문에 규칙을 만드신 분이지요. 존경합니다. 진심입니다. 그분 앞에서는."
+      next: cecil2
+    cecil2:
+      text: "…방금 그 말은 장부에 없습니다."
+      next: greet

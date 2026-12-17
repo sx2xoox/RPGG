@@ -1,0 +1,612 @@
+# RESONA item content (profession module). Format: docs/modules/item.md
+# 전문 기술 재료: 광석, 주괴, 원목, 약초, 물고기, 잡동사니. 채집과 낚시로 얻는다.
+
+copper_ore:
+  name: 구리 원석
+  category: material
+  rarity: common
+  material: raw_copper
+  stack: 64
+  sell_value: 2
+  description: [들판 언덕의 드러난 바위에서 캔다. 초록 녹이 슨 자리가 표시다., 속삭이는 들판 채광 재료.]
+  tags: [material, ore, mining]
+
+copper_ingot:
+  name: 구리 주괴
+  category: material
+  rarity: common
+  material: copper_ingot
+  stack: 64
+  sell_value: 10
+  description: [처음 망치를 잡는 대장장이가 가장 많이 두드리는 쇠., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+iron_ore:
+  name: 철광석
+  category: material
+  rarity: common
+  material: raw_iron
+  stack: 64
+  sell_value: 6
+  description: [녹슨 숲 바위틈의 붉은 줄무늬 돌. 비 온 뒤엔 녹물이 흐른다., 녹슨 숲 채광 재료.]
+  tags: [material, ore, mining]
+
+wrought_iron_ingot:
+  name: 연철 주괴
+  category: material
+  rarity: common
+  material: iron_ingot
+  stack: 64
+  sell_value: 24
+  description: [여러 번 접어 두드려 불순물을 빼낸 무른 쇠., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+gold_ore:
+  name: 금광석
+  category: material
+  rarity: common
+  material: raw_gold
+  stack: 64
+  sell_value: 10
+  description: [모래에 깎인 바위 속에 금빛 알갱이가 박혀 있다., 유리 사구 채광 재료.]
+  tags: [material, ore, mining]
+
+gilt_bronze_ingot:
+  name: 금동 주괴
+  category: material
+  rarity: common
+  material: gold_ingot
+  stack: 64
+  sell_value: 42
+  description: [구리에 금을 입혀 녹인 주괴. 장신구와 장식에 쓴다., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+silver_ore:
+  name: 은 원석
+  category: material
+  rarity: uncommon
+  material: quartz
+  stack: 64
+  sell_value: 16
+  description: [눈 덮인 바위를 깨면 희게 빛나는 결이 나온다., 침묵의 설원 채광 재료.]
+  tags: [material, ore, mining]
+
+silver_ingot:
+  name: 은 주괴
+  category: material
+  rarity: uncommon
+  material: iron_ingot
+  stack: 64
+  sell_value: 64
+  description: [설원 사람들은 은 숟가락으로 독을 가린다고 믿는다., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+bog_iron_ore:
+  name: 늪 철광석
+  category: material
+  rarity: uncommon
+  material: flint
+  stack: 64
+  sell_value: 22
+  description: [늪 바닥에서 녹물이 굳어 생긴 검붉은 돌., 잿빛 늪 채광 재료.]
+  tags: [material, ore, mining]
+
+steel_ingot:
+  name: 강철 주괴
+  category: material
+  rarity: uncommon
+  material: netherite_scrap
+  stack: 64
+  sell_value: 90
+  description: [늪 철광석에 연철을 섞어 오래 달군 단단한 쇠., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+black_iron_ore:
+  name: 흑철광
+  category: material
+  rarity: uncommon
+  material: coal
+  stack: 64
+  sell_value: 30
+  description: [심연 벽에 박힌 검은 돌. 불빛을 비춰도 잘 반사되지 않는다., 공허 심연 채광 재료.]
+  tags: [material, ore, mining]
+
+black_iron_ingot:
+  name: 흑철 주괴
+  category: material
+  rarity: uncommon
+  material: netherite_ingot
+  stack: 64
+  sell_value: 120
+  description: [빛을 먹은 듯 어두운 쇠. 날을 세우면 오래 간다., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+bell_metal_lump:
+  name: 종동 덩이
+  category: material
+  rarity: rare
+  material: raw_copper
+  stack: 64
+  sell_value: 38
+  description: [무너진 종탑 아래 흙에 박힌 쇳덩이. 녹여 보면 구리와 주석이 섞여 있다., 무너진 종탑 채광 재료.]
+  tags: [material, ore, mining]
+
+bell_metal_ingot:
+  name: 종동 주괴
+  category: material
+  rarity: rare
+  material: copper_ingot
+  stack: 64
+  sell_value: 154
+  description: [옛 종을 녹여 다시 부은 주괴. 두드리면 맑게 운다., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+meteoric_iron:
+  name: 운철
+  category: material
+  rarity: rare
+  material: netherite_scrap
+  stack: 64
+  sell_value: 48
+  description: [하늘에서 떨어졌다는 돌. 종탑지기들은 벼락이 남긴 쇠라고 부른다., 무너진 종탑 채광 재료.]
+  tags: [material, ore, mining]
+
+meteoric_iron_ingot:
+  name: 운철 주괴
+  category: material
+  rarity: rare
+  material: netherite_ingot
+  stack: 64
+  sell_value: 192
+  description: [평생 한 번 만져 보기도 어려운 쇠. 대장장이들의 자랑거리., 대장 기술로 제련한다.]
+  tags: [material, ingot, smithing]
+
+rough_ruby:
+  name: 루비 원석
+  category: material
+  rarity: uncommon
+  material: redstone
+  stack: 64
+  sell_value: 6
+  description: [아직 다듬지 않은 보석. 광맥을 캐다 가끔 나온다., 보석 세공으로 연마한다.]
+  tags: [material, rough_gem, mining]
+
+rough_sapphire:
+  name: 사파이어 원석
+  category: material
+  rarity: uncommon
+  material: prismarine_crystals
+  stack: 64
+  sell_value: 6
+  description: [아직 다듬지 않은 보석. 광맥을 캐다 가끔 나온다., 보석 세공으로 연마한다.]
+  tags: [material, rough_gem, mining]
+
+rough_topaz:
+  name: 토파즈 원석
+  category: material
+  rarity: uncommon
+  material: glowstone_dust
+  stack: 64
+  sell_value: 6
+  description: [아직 다듬지 않은 보석. 광맥을 캐다 가끔 나온다., 보석 세공으로 연마한다.]
+  tags: [material, rough_gem, mining]
+
+rough_emerald:
+  name: 에메랄드 원석
+  category: material
+  rarity: uncommon
+  material: emerald
+  stack: 64
+  sell_value: 6
+  description: [아직 다듬지 않은 보석. 광맥을 캐다 가끔 나온다., 보석 세공으로 연마한다.]
+  tags: [material, rough_gem, mining]
+
+rough_amethyst:
+  name: 자수정 원석
+  category: material
+  rarity: uncommon
+  material: amethyst_shard
+  stack: 64
+  sell_value: 6
+  description: [아직 다듬지 않은 보석. 광맥을 캐다 가끔 나온다., 보석 세공으로 연마한다.]
+  tags: [material, rough_gem, mining]
+
+rough_diamond:
+  name: 다이아몬드 원석
+  category: material
+  rarity: uncommon
+  material: diamond
+  stack: 64
+  sell_value: 6
+  description: [아직 다듬지 않은 보석. 광맥을 캐다 가끔 나온다., 보석 세공으로 연마한다.]
+  tags: [material, rough_gem, mining]
+
+young_log:
+  name: 풋나무 원목
+  category: material
+  rarity: common
+  material: oak_log
+  stack: 64
+  sell_value: 2
+  description: [들판 가장자리에서 자란 어린 나무. 가볍고 잘 휜다., 속삭이는 들판 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+rust_stained_log:
+  name: 녹물 밴 원목
+  category: material
+  rarity: common
+  material: dark_oak_log
+  stack: 64
+  sell_value: 6
+  description: [뿌리로 녹물을 빨아올려 결마다 붉은 줄이 섰다., 녹슨 숲 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+dry_log:
+  name: 바싹 마른 원목
+  category: material
+  rarity: common
+  material: acacia_log
+  stack: 64
+  sell_value: 10
+  description: [사막 바람에 물기가 다 빠져 돌처럼 단단하다., 유리 사구 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+frozen_log:
+  name: 언 원목
+  category: material
+  rarity: uncommon
+  material: spruce_log
+  stack: 64
+  sell_value: 16
+  description: [속까지 얼어 도끼날이 튕긴다. 녹이면 송진 냄새가 진하다., 침묵의 설원 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+bog_log:
+  name: 늪나무 원목
+  category: material
+  rarity: uncommon
+  material: mangrove_log
+  stack: 64
+  sell_value: 22
+  description: [물속에서 오래 버틴 나무라 잘 썩지 않는다., 잿빛 늪 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+dark_log:
+  name: 빛 못 본 고목
+  category: material
+  rarity: uncommon
+  material: pale_oak_log
+  stack: 64
+  sell_value: 30
+  description: [해를 한 번도 못 보고 자란 나무. 나이테가 촘촘하다., 공허 심연 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+hard_log:
+  name: 종탑 단단목
+  category: material
+  rarity: rare
+  material: cherry_log
+  stack: 64
+  sell_value: 38
+  description: [종탑 들보로 쓰던 나무의 후손. 쇠못이 잘 안 박힌다., 무너진 종탑 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+lightning_log:
+  name: 벼락 맞은 고목
+  category: material
+  rarity: rare
+  material: pale_oak_log
+  stack: 64
+  sell_value: 48
+  description: [벼락을 맞고도 살아남은 나무. 액운을 막는다고 귀하게 친다., 무너진 종탑 벌목 재료.]
+  tags: [material, wood, woodcutting]
+
+pine_resin:
+  name: 송진
+  category: material
+  rarity: common
+  material: resin_clump
+  stack: 64
+  sell_value: 2
+  description: [나무를 벨 때 흘러나온 끈끈한 진. 약을 굳히는 데 쓴다.]
+  tags: [material, woodcutting]
+
+amber_chip:
+  name: 호박 조각
+  category: material
+  rarity: rare
+  material: resin_brick
+  stack: 64
+  sell_value: 40
+  description: [송진이 오래 굳어 돌이 된 것. 안에 벌레가 갇힌 것도 있다.]
+  tags: [material, woodcutting]
+
+cornflower_herb:
+  name: 수레국화
+  category: material
+  rarity: common
+  material: cornflower
+  stack: 64
+  sell_value: 2
+  description: [들판 어디에나 피는 파란 꽃. 달이면 눈이 맑아진다고 한다., 속삭이는 들판 약초.]
+  tags: [material, herb, herbalism]
+
+parasol_mushroom:
+  name: 갓버섯
+  category: material
+  rarity: common
+  material: brown_mushroom
+  stack: 64
+  sell_value: 6
+  description: [갓이 우산처럼 넓게 펴지는 버섯. 국에 넣으면 맛이 깊다., 녹슨 숲 약초.]
+  tags: [material, herb, herbalism]
+
+cactus_bloom:
+  name: 선인장꽃
+  category: material
+  rarity: common
+  material: cactus_flower
+  stack: 64
+  sell_value: 10
+  description: [해 질 녘에만 피는 분홍 꽃. 꽃잎에 물이 고여 있다., 유리 사구 약초.]
+  tags: [material, herb, herbalism]
+
+lily_of_valley:
+  name: 은방울꽃
+  category: material
+  rarity: uncommon
+  material: lily_of_the_valley
+  stack: 64
+  sell_value: 16
+  description: [눈 밑에서 피는 흰 꽃. 독이 있어 함부로 먹으면 안 된다., 침묵의 설원 약초.]
+  tags: [material, herb, herbalism]
+
+marsh_orchid:
+  name: 늪 난초
+  category: material
+  rarity: uncommon
+  material: blue_orchid
+  stack: 64
+  sell_value: 22
+  description: [잿빛 늪에서 유일하게 색이 고운 꽃. 뿌리가 약재로 쓰인다., 잿빛 늪 약초.]
+  tags: [material, herb, herbalism]
+
+lantern_mushroom:
+  name: 등불버섯
+  category: material
+  rarity: uncommon
+  material: warped_fungus
+  stack: 64
+  sell_value: 30
+  description: [어둠 속에서 희미하게 빛난다. 심연 광부들이 길잡이로 썼다., 공허 심연 약초.]
+  tags: [material, herb, herbalism]
+
+windflower:
+  name: 바람꽃
+  category: material
+  rarity: rare
+  material: oxeye_daisy
+  stack: 64
+  sell_value: 38
+  description: [종탑 터 바람 길목에 핀다. 바람이 잦아들면 꽃잎을 오므린다., 무너진 종탑 약초.]
+  tags: [material, herb, herbalism]
+
+wild_ginseng:
+  name: 산삼
+  category: material
+  rarity: rare
+  material: carrot
+  stack: 64
+  sell_value: 48
+  description: [심마니도 평생 몇 뿌리 못 캔다는 귀한 뿌리., 무너진 종탑 약초.]
+  tags: [material, herb, herbalism]
+
+four_leaf_clover:
+  name: 네잎 토끼풀
+  category: material
+  rarity: rare
+  material: fern
+  stack: 64
+  sell_value: 30
+  description: [풀숲을 뒤지다 아주 가끔 눈에 띈다. 말려서 부적에 넣는다.]
+  tags: [material, herbalism]
+
+mackerel:
+  name: 고등어
+  category: material
+  rarity: common
+  material: cod
+  stack: 64
+  sell_value: 3
+  description: [항구 앞바다에 떼로 몰려다닌다. 등이 푸르스름하다., 루멘 항구에서 낚는다.]
+  tags: [material, fish, fishing]
+
+horse_mackerel:
+  name: 전갱이
+  category: material
+  rarity: common
+  material: cod
+  stack: 64
+  sell_value: 3
+  description: [꼬리 쪽 비늘이 가시처럼 거칠다. 구우면 고소하다., 루멘 항구에서 낚는다.]
+  tags: [material, fish, fishing]
+
+crucian_carp:
+  name: 붕어
+  category: material
+  rarity: common
+  material: cod
+  stack: 64
+  sell_value: 3
+  description: [들판 개울 어디서나 잡힌다. 손맛이 쏠쏠하다., 속삭이는 들판에서 낚는다.]
+  tags: [material, fish, fishing]
+
+pale_chub:
+  name: 피라미
+  category: material
+  rarity: common
+  material: tropical_fish
+  stack: 64
+  sell_value: 3
+  description: [여름이면 수컷 배에 붉은 혼인색이 돈다., 속삭이는 들판에서 낚는다.]
+  tags: [material, fish, fishing]
+
+catfish:
+  name: 메기
+  category: material
+  rarity: common
+  material: cod
+  stack: 64
+  sell_value: 8
+  description: [녹물 섞인 물에서도 잘 산다. 수염이 길다., 녹슨 숲에서 낚는다.]
+  tags: [material, fish, fishing]
+
+mandarin_fish:
+  name: 쏘가리
+  category: material
+  rarity: common
+  material: tropical_fish
+  stack: 64
+  sell_value: 8
+  description: [얼룩무늬가 표범 같다. 등지느러미 가시를 조심할 것., 녹슨 숲에서 낚는다.]
+  tags: [material, fish, fishing]
+
+sand_gudgeon:
+  name: 모래무지
+  category: material
+  rarity: common
+  material: cod
+  stack: 64
+  sell_value: 13
+  description: [모래 속에 몸을 묻고 숨는다. 가끔 유리 알갱이를 삼키고 있다., 유리 사구에서 낚는다.]
+  tags: [material, fish, fishing]
+
+carp:
+  name: 잉어
+  category: material
+  rarity: common
+  material: salmon
+  stack: 64
+  sell_value: 13
+  description: [사구 오아시스의 터줏대감. 오래 살수록 비늘이 커진다., 유리 사구에서 낚는다.]
+  tags: [material, fish, fishing]
+
+smelt:
+  name: 빙어
+  category: material
+  rarity: uncommon
+  material: cod
+  stack: 64
+  sell_value: 20
+  description: [얼음 구멍 아래서 잡힌다. 몸이 투명해 뼈가 비친다., 침묵의 설원에서 낚는다.]
+  tags: [material, fish, fishing]
+
+lenok:
+  name: 열목어
+  category: material
+  rarity: uncommon
+  material: salmon
+  stack: 64
+  sell_value: 20
+  description: [찬물에만 사는 물고기. 눈가가 붉게 달아올라 있다., 침묵의 설원에서 낚는다.]
+  tags: [material, fish, fishing]
+
+snakehead:
+  name: 가물치
+  category: material
+  rarity: uncommon
+  material: cod
+  stack: 64
+  sell_value: 27
+  description: [진흙 속에서도 숨을 쉰다. 산모에게 고아 먹인다., 잿빛 늪에서 낚는다.]
+  tags: [material, fish, fishing]
+
+eel:
+  name: 뱀장어
+  category: material
+  rarity: uncommon
+  material: salmon
+  stack: 64
+  sell_value: 27
+  description: [미끄러워서 맨손으로는 못 잡는다., 잿빛 늪에서 낚는다.]
+  tags: [material, fish, fishing]
+
+blind_cavefish:
+  name: 눈먼 동굴고기
+  category: material
+  rarity: uncommon
+  material: cod
+  stack: 64
+  sell_value: 36
+  description: [눈이 퇴화해 피부로 물살을 느낀다., 공허 심연에서 낚는다.]
+  tags: [material, fish, fishing]
+
+lamprey:
+  name: 칠성장어
+  category: material
+  rarity: uncommon
+  material: salmon
+  stack: 64
+  sell_value: 36
+  description: [옆구리에 구멍 일곱 개가 나 있다. 입에 이빨이 빼곡하다., 공허 심연에서 낚는다.]
+  tags: [material, fish, fishing]
+
+trout:
+  name: 송어
+  category: material
+  rarity: rare
+  material: salmon
+  stack: 64
+  sell_value: 45
+  description: [종탑 아래 계곡물을 거슬러 오른다., 무너진 종탑에서 낚는다.]
+  tags: [material, fish, fishing]
+
+masu_salmon:
+  name: 산천어
+  category: material
+  rarity: rare
+  material: salmon
+  stack: 64
+  sell_value: 45
+  description: [바다로 가지 않고 계곡에 남은 송어. 몸에 둥근 무늬가 있다., 무너진 종탑에서 낚는다.]
+  tags: [material, fish, fishing]
+
+golden_carp:
+  name: 금빛 잉어
+  category: material
+  rarity: rare
+  material: tropical_fish
+  stack: 64
+  sell_value: 225
+  description: [종탑지기들은 이 물고기를 보면 그해 종이 안 깨진다고 믿었다., 무너진 종탑에서 낚는다.]
+  tags: [material, fish, fishing]
+
+old_boot:
+  name: 낡은 장화
+  category: material
+  rarity: common
+  material: leather
+  stack: 64
+  sell_value: 1
+  description: [누가 신다 버렸는지 밑창에 구멍이 났다.]
+  tags: [material, junk, fishing]
+
+tangled_line:
+  name: 엉킨 낚싯줄
+  category: material
+  rarity: common
+  material: string
+  stack: 64
+  sell_value: 1
+  description: [풀다 보면 쓸 만한 줄이 나온다. 낚싯대 만들 때 쓴다.]
+  tags: [material, junk, fishing]
+
+soggy_branch:
+  name: 물먹은 나뭇가지
+  category: material
+  rarity: common
+  material: stick
+  stack: 64
+  sell_value: 1
+  description: [물에 퉁퉁 불었다. 땔감으로도 못 쓴다.]
+  tags: [material, junk, fishing]

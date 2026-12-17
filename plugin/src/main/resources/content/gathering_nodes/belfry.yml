@@ -1,0 +1,124 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 무너진 종탑 채집 노드와 낚시 테이블.
+
+mine_bell_metal_lump:
+  type: node
+  zone: fallen_belfry
+  profession: mining
+  tier: 7
+  level: 72
+  blocks: [stone, andesite, diorite, granite, tuff, deepslate, calcite, sandstone, red_sandstone, terracotta, packed_ice, dripstone_block, mud]
+  display: deepslate_copper_ore
+  depleted: real
+  density: 0.012
+  respawn: 240
+  gather_time: 4
+  xp: 600
+  yields:
+    - {item: bell_metal_lump, min: 1, max: 2}
+    - {items: [rough_ruby, rough_sapphire, rough_topaz, rough_emerald, rough_amethyst, rough_diamond], chance: 0.05, rare: true}
+
+wood_hard_log:
+  type: node
+  zone: fallen_belfry
+  profession: woodcutting
+  tier: 7
+  level: 72
+  blocks: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log, pale_oak_log, oak_wood, spruce_wood, birch_wood, jungle_wood, acacia_wood, dark_oak_wood, mangrove_wood, cherry_wood, pale_oak_wood]
+  depleted: stripped
+  density: 0.85
+  respawn: 240
+  gather_time: 4
+  xp: 600
+  yields:
+    - {item: hard_log, min: 1, max: 2}
+    - {item: pine_resin, chance: 0.35}
+    - {item: amber_chip, chance: 0.02, rare: true}
+
+herb_windflower:
+  type: node
+  zone: fallen_belfry
+  profession: herbalism
+  tier: 7
+  level: 72
+  blocks: [short_grass, fern, short_dry_grass]
+  display: oxeye_daisy
+  depleted: air
+  density: 0.035
+  respawn: 240
+  gather_time: 3.5
+  xp: 600
+  yields:
+    - {item: windflower, min: 1, max: 2}
+    - {item: four_leaf_clover, chance: 0.02, rare: true}
+
+mine_meteoric_iron:
+  type: node
+  zone: fallen_belfry
+  profession: mining
+  tier: 8
+  level: 85
+  blocks: [stone, andesite, diorite, granite, tuff, deepslate, calcite, sandstone, red_sandstone, terracotta, packed_ice, dripstone_block, mud]
+  display: ancient_debris
+  depleted: real
+  density: 0.003
+  respawn: 300
+  gather_time: 4.5
+  xp: 850
+  yields:
+    - {item: meteoric_iron, min: 1, max: 1}
+    - {items: [rough_ruby, rough_sapphire, rough_topaz, rough_emerald, rough_amethyst, rough_diamond], chance: 0.05, rare: true}
+
+wood_lightning_log:
+  type: node
+  zone: fallen_belfry
+  profession: woodcutting
+  tier: 8
+  level: 85
+  blocks: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log, pale_oak_log, oak_wood, spruce_wood, birch_wood, jungle_wood, acacia_wood, dark_oak_wood, mangrove_wood, cherry_wood, pale_oak_wood]
+  depleted: stripped
+  density: 0.15
+  respawn: 300
+  gather_time: 4.5
+  xp: 850
+  yields:
+    - {item: lightning_log, min: 1, max: 1}
+    - {item: pine_resin, chance: 0.35}
+    - {item: amber_chip, chance: 0.02, rare: true}
+
+herb_wild_ginseng:
+  type: node
+  zone: fallen_belfry
+  profession: herbalism
+  tier: 8
+  level: 85
+  blocks: [short_grass, fern, short_dry_grass]
+  display: bush
+  depleted: air
+  density: 0.008
+  respawn: 300
+  gather_time: 4
+  xp: 850
+  yields:
+    - {item: wild_ginseng, min: 1, max: 1}
+    - {item: four_leaf_clover, chance: 0.02, rare: true}
+
+fish_fallen_belfry:
+  type: fishing
+  zone: fallen_belfry
+  tier: 7
+  level: 72
+  fish:
+    - {item: trout, weight: 6, level: 72, xp: 720}
+    - {item: masu_salmon, weight: 3, level: 78, xp: 720}
+    - {item: golden_carp, weight: 1, level: 85, xp: 1020}
+  junk:
+    - {item: old_boot, weight: 3}
+    - {item: tangled_line, weight: 4}
+    - {item: soggy_branch, weight: 3}
+  treasure:
+    - {table: forge_gems, weight: 6}
+    - {item: amber_chip, weight: 3}
+    - {item: scroll_protection, weight: 1}
+  junk_chance: 0.12
+  treasure_chance: 0.034

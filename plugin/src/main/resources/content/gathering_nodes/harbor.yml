@@ -1,0 +1,21 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 루멘 항구 채집 노드와 낚시 테이블.
+
+fish_lumen_harbor:
+  type: fishing
+  zone: lumen_harbor
+  tier: 1
+  level: 1
+  fish:
+    - {item: mackerel, weight: 6, level: 1, xp: 36}
+    - {item: horse_mackerel, weight: 4, level: 4, xp: 36}
+  junk:
+    - {item: old_boot, weight: 3}
+    - {item: tangled_line, weight: 4}
+    - {item: soggy_branch, weight: 3}
+  treasure:
+    - {table: forge_gems, weight: 6}
+    - {item: amber_chip, weight: 3}
+    - {item: scroll_protection, weight: 1}
+  junk_chance: 0.12
+  treasure_chance: 0.022
