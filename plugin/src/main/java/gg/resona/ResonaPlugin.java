@@ -1,0 +1,262 @@
+package gg.resona;
+
+import gg.resona.core.ResourceTicker;
+import gg.resona.core.content.ContentManager;
+import gg.resona.core.module.RpgModule;
+import gg.resona.core.service.CommandRegistry;
+import gg.resona.core.service.Services;
+import gg.resona.core.text.Glyphs;
+import gg.resona.core.text.Messages;
+import gg.resona.data.Database;
+import gg.resona.profile.AttributeService;
+import gg.resona.profile.LevelService;
+import gg.resona.profile.ProfileService;
+import gg.resona.profile.SessionRegistry;
+import gg.resona.stat.StatService;
+import gg.resona.ui.menu.MenuService;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+
+/**
+ * Plugin entry point. Boot order:
+ * config → messages/glyphs → database → core services → modules (in {@link Modules#create()} order)
+ * → content load + validation → commands.
+ */
+public final class ResonaPlugin extends JavaPlugin {
+
+    private static ResonaPlugin instance;
+
+    private final Services services = new Services();
+    private final CommandRegistry commands = new CommandRegistry();
+    private final List<RpgModule> modules = new ArrayList<>();
+    private final List<RpgModule> enabled = new ArrayList<>();
+    private Database database;
+    private ContentManager content;
+    private SessionRegistry sessions;
+    private StatService stats;
+    private ProfileService profiles;
+    private LevelService levels;
+
+    public static ResonaPlugin get() {
+        return instance;
+    }
+
+    @Override
+    public void onEnable() {
+        instance = this;
+        long start = System.nanoTime();
+        saveDefaultConfig();
+        Messages.load(this);
+        Glyphs.load(getResource("glyphs.json"), getLogger());
+
+        try {
+            database = new Database(this);
+            database.start(getConfig().getConfigurationSection("database"));
+        } catch (Exception e) {
+            getLogger().log(Level.SEVERE, "Database unavailable; disabling Resona", e);
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        content = new ContentManager(this);
+        content.copyDefaults();
+        sessions = new SessionRegistry();
+        stats = new StatService(this, sessions);
+        levels = new LevelService(this, stats);
+        AttributeService attributes = new AttributeService(stats);
+        stats.register(attributes);
+        profiles = new ProfileService(this, database, sessions, stats);
+        MenuService menus = new MenuService(this);
+
+        services.register(ResonaPlugin.class, this);
+        services.register(Database.class, database);
+        services.register(ContentManager.class, content);
+        services.register(SessionRegistry.class, sessions);
+        services.register(StatService.class, stats);
+        services.register(LevelService.class, levels);
+        services.register(AttributeService.class, attributes);
+        services.register(ProfileService.class, profiles);
+        services.register(MenuService.class, menus);
+        services.register(CommandRegistry.class, commands);
+
+        try {
+            profiles.start();
+        } catch (Exception e) {
+            getLogger().log(Level.SEVERE, "Profile storage migration failed; disabling Resona", e);
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
+        Bukkit.getPluginManager().registerEvents(profiles, this);
+        Bukkit.getPluginManager().registerEvents(menus, this);
+
+        modules.addAll(Modules.create());
+        for (RpgModule m : modules) {
+            if (!getConfig().getBoolean("modules." + m.id(), true)) {
+                getLogger().info("Module disabled by config: " + m.id());
+                continue;
+            }
+            try {
+                m.enable(this);
+                enabled.add(m);
+            } catch (Exception e) {
+                getLogger().log(Level.SEVERE, "Module '" + m.id() + "' failed to enable", e);
+            }
+        }
+
+        long errors = content.loadAll();
+        reportContent(errors);
+        commands.install(this);
+        Bukkit.getScheduler().runTaskTimer(this, new ResourceTicker(this, sessions), 1L, 1L);
+
+        getLogger().info(String.format("Resona enabled: %d modules in %d ms", enabled.size(),
+                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)));
+    }
+
+    @Override
+    public void onDisable() {
+        if (profiles != null) profiles.shutdown();
+        for (int i = enabled.size() - 1; i >= 0; i--) {
+            RpgModule m = enabled.get(i);
+            try {
+                m.disable(this);
+            } catch (Exception e) {
+                getLogger().log(Level.SEVERE, "Module '" + m.id() + "' failed to disable cleanly", e);
+            }
+        }
+        enabled.clear();
+        if (database != null) database.shutdown();
+        services.clear();
+        instance = null;
+    }
+
+    /** Reloads config, messages, glyphs and all content. Runtime state is kept. */
+    public long reloadAll() {
+        reloadConfig();
+        Messages.load(this);
+        Glyphs.load(getResource("glyphs.json"), getLogger());
+        content.copyDefaults();
+        for (RpgModule m : enabled) {
+            try {
+                m.reload(this);
+            } catch (Exception e) {
+                getLogger().log(Level.SEVERE, "Module '" + m.id() + "' failed to reload", e);
+            }
+        }
+        long errors = content.loadAll();
+        reportContent(errors);
+        stats.markAllDirty();
+        return errors;
+    }
+
+    private void reportContent(long errors) {
+        getLogger().info("Content loaded: " + content.counts());
+        for (var issue : content.issues().all()) {
+            if (issue.severity() == gg.resona.core.content.ContentIssues.Severity.ERROR) getLogger().severe(issue.toString());
+            else getLogger().warning(issue.toString());
+        }
+        if (errors > 0) getLogger().severe(errors + " content error(s). Run /rpgadmin validate in game for details.");
+    }
+
+    // ------------------------------------------------------------------ accessors
+
+    public Services services() {
+        return services;
+    }
+
+    public CommandRegistry commands() {
+        return commands;
+    }
+
+    public Database database() {
+        return database;
+    }
+
+    public ContentManager content() {
+        return content;
+    }
+
+    public SessionRegistry sessions() {
+        return sessions;
+    }
+
+    public StatService stats() {
+        return stats;
+    }
+
+    public ProfileService profiles() {
+        return profiles;
+    }
+
+    public LevelService levels() {
+        return levels;
+    }
+
+    public List<RpgModule> enabledModules() {
+        return List.copyOf(enabled);
+    }
+
+    /**
+     * Per-module configuration {@code plugins/Resona/modules/<id>.yml}, created from the bundled
+     * {@code modules/<id>.yml} on first use. Missing keys fall back to bundled defaults.
+     */
+    public org.bukkit.configuration.file.YamlConfiguration moduleConfig(String id) {
+        String res = "modules/" + id + ".yml";
+        File f = new File(getDataFolder(), res);
+        if (!f.exists() && getResource(res) != null) saveResource(res, false);
+        org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
+        try (var in = getResource(res)) {
+            if (in != null) {
+                y.setDefaults(org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                        new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)));
+            }
+        } catch (java.io.IOException ignored) {
+        }
+        return y;
+    }
+
+    public File jarFile() {
+        return getFile();
+    }
+
+    /** Runs on the main thread (immediately if already on it). */
+    public void sync(Runnable r) {
+        if (Bukkit.isPrimaryThread()) r.run();
+        else Bukkit.getScheduler().runTask(this, r);
+    }
+
+    public World mainWorld() {
+        World w = Bukkit.getWorld(getConfig().getString("world.main", "world"));
+        return w != null ? w : Bukkit.getWorlds().getFirst();
+    }
+
+    /** Default spawn (hub). Zone module may override via config "world.spawn". */
+    public Location spawnLocation() {
+        World w = mainWorld();
+        var sec = getConfig().getConfigurationSection("world.spawn");
+        if (sec == null) return w.getSpawnLocation().add(0.5, 0, 0.5);
+        return new Location(w, sec.getDouble("x"), sec.getDouble("y"), sec.getDouble("z"),
+                (float) sec.getDouble("yaw"), (float) sec.getDouble("pitch"));
+    }
+
+    /** Where players without a character wait (character selection). */
+    public Location limboLocation() {
+        World w = mainWorld();
+        var sec = getConfig().getConfigurationSection("world.limbo");
+        if (sec == null) return spawnLocation();
+        return new Location(w, sec.getDouble("x"), sec.getDouble("y"), sec.getDouble("z"),
+                (float) sec.getDouble("yaw"), (float) sec.getDouble("pitch"));
+    }
+
+    /** False for temporary instance worlds whose locations must not be persisted. */
+    public boolean isPersistentWorld(World w) {
+        return !w.getName().startsWith(getConfig().getString("world.instance-prefix", "resona_instance"));
+    }
+}

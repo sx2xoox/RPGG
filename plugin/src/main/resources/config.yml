@@ -1,0 +1,23 @@
+# RESONA 서버 설정
+database:
+  type: sqlite          # sqlite | mysql
+  file: resona.db
+  host: localhost
+  port: 3306
+  database: resona
+  username: resona
+  password: ''
+  pool-size: 8
+
+characters:
+  default-slots: 3
+  max-slots: 6
+  autosave-minutes: 5
+
+world:
+  main: world
+  instance-prefix: resona_instance
+  # spawn / limbo 는 zone 모듈 허브 생성 시 자동 기록된다.
+
+# 모듈 개별 비활성화 (기본 전부 활성)
+modules: {}

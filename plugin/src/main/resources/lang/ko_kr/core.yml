@@ -1,0 +1,51 @@
+prefix: "<c:primary>◆</c:primary> "
+core:
+  profile_load_failed: "<c:error>캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 접속해 주세요.</c:error>"
+  switch_in_combat: "<prefix><c:warning>전투 중에는 캐릭터를 바꿀 수 없습니다.</c:warning>"
+  level_up_title: "<gradient:#F2C46D:#FFF2B0><bold>LEVEL <level></bold></gradient>"
+  level_up_subtitle: "<c:muted>능력치 포인트 <c:primary>+<points></c:primary></c:muted>"
+  paragon_up_title: "<gradient:#7FD6E8:#C89BFF><bold>공명 <level></bold></gradient>"
+  paragon_up_subtitle: "<c:muted>공명 포인트 <c:secondary>+1</c:secondary></c:muted>"
+stat:
+  strength: 힘
+  dexterity: 민첩
+  intelligence: 지능
+  vitality: 체력
+  spirit: 정신
+  max_health: 최대 생명력
+  health_percent: 생명력 증가
+  health_regen: 생명력 재생
+  max_mana: 최대 공명력
+  mana_regen: 공명력 재생
+  weapon_damage_min: 최소 무기 피해
+  weapon_damage_max: 최대 무기 피해
+  damage_percent: 피해 증가
+  physical_damage_percent: 물리 피해
+  magic_damage_percent: 마법 피해
+  fire_damage_percent: 화염 피해
+  frost_damage_percent: 냉기 피해
+  lightning_damage_percent: 번개 피해
+  void_damage_percent: 공허 피해
+  holy_damage_percent: 신성 피해
+  skill_damage_percent: 스킬 피해
+  elite_damage_percent: 정예 대상 피해
+  crit_chance: 치명타 확률
+  crit_damage: 치명타 피해
+  attack_speed_percent: 공격 속도
+  armor_penetration: 방어 관통
+  life_steal: 생명력 흡수
+  armor: 방어
+  fire_resistance: 화염 저항
+  frost_resistance: 냉기 저항
+  lightning_resistance: 번개 저항
+  void_resistance: 공허 저항
+  holy_resistance: 신성 저항
+  damage_reduction: 받는 피해 감소
+  dodge_chance: 회피 확률
+  thorns: 가시
+  move_speed_percent: 이동 속도
+  cooldown_reduction: 재사용 대기 감소
+  healing_percent: 치유량 증가
+  xp_bonus: 경험치 보너스
+  gold_bonus: 골드 보너스
+  item_find: 아이템 발견

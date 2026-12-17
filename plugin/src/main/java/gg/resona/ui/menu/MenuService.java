@@ -1,0 +1,108 @@
+package gg.resona.ui.menu;
+
+import gg.resona.ResonaPlugin;
+import gg.resona.core.util.Keys;
+import net.kyori.adventure.sound.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.logging.Level;
+
+/**
+ * Global GUI guard. Cancels every interaction with a {@link Menu}, dispatches button clicks with a
+ * per-player click throttle, and purges stray GUI items from player inventories.
+ */
+public final class MenuService implements Listener {
+
+    private static final long CLICK_THROTTLE_MS = 120;
+
+    private final ResonaPlugin plugin;
+    private final Map<UUID, Long> lastClick = new WeakHashMap<>();
+
+    public MenuService(ResonaPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onClick(InventoryClickEvent e) {
+        if (!(e.getView().getTopInventory().getHolder(false) instanceof Menu menu)) return;
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player player)) return;
+        long now = System.currentTimeMillis();
+        Long last = lastClick.get(player.getUniqueId());
+        if (last != null && now - last < CLICK_THROTTLE_MS) return;
+        lastClick.put(player.getUniqueId(), now);
+
+        Inventory clicked = e.getClickedInventory();
+        if (clicked == null) return;
+        ClickContext ctx = new ClickContext(player, menu, e.getSlot(), e.getClick());
+        try {
+            if (clicked == e.getView().getTopInventory()) {
+                Button b = menu.button(e.getSlot());
+                if (b != null && b.onClick() != null) {
+                    player.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.35f, 1.4f));
+                    b.onClick().accept(ctx);
+                }
+            } else {
+                ItemStack item = e.getCurrentItem();
+                menu.handlePlayerInventoryClick(ctx, e.getSlot(), item == null ? null : item.clone());
+            }
+        } catch (Exception ex) {
+            plugin.getLogger().log(Level.SEVERE, "Menu click failed in " + menu.getClass().getSimpleName(), ex);
+            player.closeInventory();
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onDrag(InventoryDragEvent e) {
+        if (e.getView().getTopInventory().getHolder(false) instanceof Menu) e.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onClose(InventoryCloseEvent e) {
+        if (e.getInventory().getHolder(false) instanceof Menu menu) {
+            try {
+                menu.handleClose();
+            } catch (Exception ex) {
+                plugin.getLogger().log(Level.SEVERE, "Menu close failed", ex);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onDrop(PlayerDropItemEvent e) {
+        if (isMenuItem(e.getItemDrop().getItemStack())) e.getItemDrop().remove();
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent e) {
+        purge(e.getPlayer());
+    }
+
+    public static boolean isMenuItem(ItemStack item) {
+        return item != null && !item.isEmpty()
+                && item.getPersistentDataContainer().has(Keys.MENU_ITEM, PersistentDataType.BYTE);
+    }
+
+    /** Removes any GUI-only items that leaked into a player's inventory. */
+    public static void purge(Player p) {
+        ItemStack[] contents = p.getInventory().getContents();
+        for (int i = 0; i < contents.length; i++) {
+            if (isMenuItem(contents[i])) p.getInventory().setItem(i, null);
+        }
+        if (isMenuItem(p.getItemOnCursor())) p.setItemOnCursor(null);
+    }
+}
