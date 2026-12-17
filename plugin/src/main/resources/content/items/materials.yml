@@ -1,0 +1,212 @@
+# RESONA item content. Format: docs/modules/item.md
+# 지역 재료 (지역당 3종).
+
+wind_feather:
+  name: 바람결 깃털
+  category: material
+  rarity: common
+  material: feather
+  stack: 64
+  sell_value: 2
+  description: [들판의 바람이 머물다 간 깃털., 속삭이는 들판에서 얻는 재료.]
+  tags: [material, fields]
+
+echo_rat_pelt:
+  name: 메아리 들쥐 가죽
+  category: material
+  rarity: common
+  material: rabbit_hide
+  stack: 64
+  sell_value: 3
+  description: [문지르면 작게 찍찍거리는 소리가 난다., 속삭이는 들판에서 얻는 재료.]
+  tags: [material, fields]
+
+song_grass:
+  name: 노래풀 잎
+  category: material
+  rarity: uncommon
+  material: dried_kelp
+  stack: 64
+  sell_value: 6
+  description: [바람이 불 때마다 가느다란 음을 낸다., 속삭이는 들판에서 얻는 재료.]
+  tags: [material, fields]
+
+rust_bark:
+  name: 녹철 나무껍질
+  category: material
+  rarity: common
+  material: brick
+  stack: 64
+  sell_value: 4
+  description: [나무였던 시절의 결이 금속에 남아 있다., 녹슨 숲에서 얻는 재료.]
+  tags: [material, rustwood]
+
+cog_spider_leg:
+  name: 톱니거미 다리
+  category: material
+  rarity: common
+  material: spider_eye
+  stack: 64
+  sell_value: 5
+  description: [관절마다 작은 톱니가 맞물려 있다., 녹슨 숲에서 얻는 재료.]
+  tags: [material, rustwood]
+
+rusted_gear:
+  name: 녹슨 톱니바퀴
+  category: material
+  rarity: uncommon
+  material: raw_iron
+  stack: 64
+  sell_value: 9
+  description: [녹슨 골렘의 심장 부품., 녹슨 숲에서 얻는 재료.]
+  tags: [material, rustwood]
+
+glass_sand:
+  name: 유리 모래
+  category: material
+  rarity: common
+  material: sugar
+  stack: 64
+  sell_value: 6
+  description: [손가락 사이로 흘러내리며 반짝인다., 유리 사구에서 얻는 재료.]
+  tags: [material, dunes]
+
+scorpion_stinger:
+  name: 프리즘 전갈 독침
+  category: material
+  rarity: common
+  material: flint
+  stack: 64
+  sell_value: 8
+  description: [빛을 받으면 독이 무지갯빛으로 번진다., 유리 사구에서 얻는 재료.]
+  tags: [material, dunes]
+
+prism_shard:
+  name: 프리즘 파편
+  category: material
+  rarity: uncommon
+  material: prismarine_shard
+  stack: 64
+  sell_value: 14
+  description: [빛을 일곱 갈래로 나누는 결정., 유리 사구에서 얻는 재료.]
+  tags: [material, dunes]
+
+frost_fang:
+  name: 서리 송곳니
+  category: material
+  rarity: common
+  material: bone
+  stack: 64
+  sell_value: 9
+  description: [서리 늑대의 송곳니. 만지면 손끝이 시리다., 침묵의 설원에서 얻는 재료.]
+  tags: [material, tundra]
+
+frost_wolf_pelt:
+  name: 서리 늑대 모피
+  category: material
+  rarity: common
+  material: leather
+  stack: 64
+  sell_value: 11
+  description: [눈보라도 뚫지 못하는 두꺼운 모피., 침묵의 설원에서 얻는 재료.]
+  tags: [material, tundra]
+
+silent_ice_core:
+  name: 무음 얼음핵
+  category: material
+  rarity: rare
+  material: quartz
+  stack: 64
+  sell_value: 24
+  description: [안에 갇힌 소리가 절대 새어 나오지 않는다., 침묵의 설원에서 얻는 재료.]
+  tags: [material, tundra]
+
+ash_bell_shard:
+  name: 잿빛 종 조각
+  category: material
+  rarity: common
+  material: gunpowder
+  stack: 64
+  sell_value: 12
+  description: [타 버린 종에서 떨어진 검은 조각., 잿빛 늪에서 얻는 재료.]
+  tags: [material, mire]
+
+toad_gland:
+  name: 역병 두꺼비 분비샘
+  category: material
+  rarity: common
+  material: slime_ball
+  stack: 64
+  sell_value: 14
+  description: [끈적하고 고약한 냄새가 난다., 잿빛 늪에서 얻는 재료.]
+  tags: [material, mire]
+
+mire_peat:
+  name: 늪 이탄
+  category: material
+  rarity: uncommon
+  material: charcoal
+  stack: 64
+  sell_value: 22
+  description: [불을 붙이면 낮은 종소리처럼 탄다., 잿빛 늪에서 얻는 재료.]
+  tags: [material, mire]
+
+void_tendril:
+  name: 공허 촉수
+  category: material
+  rarity: common
+  material: phantom_membrane
+  stack: 64
+  sell_value: 16
+  description: [잘린 뒤에도 천천히 꿈틀거린다., 공허 심연에서 얻는 재료.]
+  tags: [material, deep]
+
+hollow_dust:
+  name: 심연 가루
+  category: material
+  rarity: uncommon
+  material: glowstone_dust
+  stack: 64
+  sell_value: 26
+  description: [어둠 속에서 희미하게 빛을 빨아들인다., 공허 심연에서 얻는 재료.]
+  tags: [material, deep]
+
+abyss_pearl:
+  name: 심연 진주
+  category: material
+  rarity: rare
+  material: shulker_shell
+  stack: 64
+  sell_value: 45
+  description: [심연 사제들이 기도할 때 쥐던 진주., 공허 심연에서 얻는 재료.]
+  tags: [material, deep]
+
+bell_fragment:
+  name: 대종 파편
+  category: material
+  rarity: uncommon
+  material: gold_ingot
+  stack: 64
+  sell_value: 30
+  description: [벨카르의 대종에서 떨어져 나온 파편., 무너진 종탑에서 얻는 재료.]
+  tags: [material, belfry]
+
+silent_vow_seal:
+  name: 침묵 서약 인장
+  category: material
+  rarity: rare
+  material: netherite_scrap
+  stack: 64
+  sell_value: 55
+  description: [침묵교단 정예의 서약이 새겨진 인장., 무너진 종탑에서 얻는 재료.]
+  tags: [material, belfry]
+
+belfry_oil:
+  name: 종탑 성유
+  category: material
+  rarity: rare
+  material: honey_bottle
+  stack: 64
+  sell_value: 60
+  description: [종을 닦던 성유. 아직도 은은한 울림이 배어 있다., 무너진 종탑에서 얻는 재료.]
+  tags: [material, belfry]

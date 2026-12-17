@@ -1,0 +1,615 @@
+# RESONA item content. Format: docs/modules/item.md
+# 전리품 테이블. zone_<지역>_<normal|elite|boss>, rift_*, world_boss, shared_*.
+
+shared_potions:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: health_potion_fields, weight: 3, min_level: 1, max_level: 11}
+    - {type: item, id: mana_potion_fields, weight: 2, min_level: 1, max_level: 11}
+    - {type: item, id: health_potion_rustwood, weight: 3, min_level: 12, max_level: 24}
+    - {type: item, id: mana_potion_rustwood, weight: 2, min_level: 12, max_level: 24}
+    - {type: item, id: health_potion_dunes, weight: 3, min_level: 25, max_level: 39}
+    - {type: item, id: mana_potion_dunes, weight: 2, min_level: 25, max_level: 39}
+    - {type: item, id: health_potion_tundra, weight: 3, min_level: 40, max_level: 54}
+    - {type: item, id: mana_potion_tundra, weight: 2, min_level: 40, max_level: 54}
+    - {type: item, id: health_potion_mire, weight: 3, min_level: 55, max_level: 69}
+    - {type: item, id: mana_potion_mire, weight: 2, min_level: 55, max_level: 69}
+    - {type: item, id: health_potion_deep, weight: 3, min_level: 70, max_level: 84}
+    - {type: item, id: mana_potion_deep, weight: 2, min_level: 70, max_level: 84}
+    - {type: item, id: health_potion_belfry, weight: 3, min_level: 85, max_level: 99}
+    - {type: item, id: mana_potion_belfry, weight: 2, min_level: 85, max_level: 99}
+    - {type: item, id: health_potion_resonant, weight: 3, min_level: 100, max_level: 150}
+    - {type: item, id: mana_potion_resonant, weight: 2, min_level: 100, max_level: 150}
+
+legendary_named:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: first_toll, weight: 1, min_level: 25}
+    - {type: item, id: whisper_of_wind, weight: 1, min_level: 25}
+    - {type: item, id: prism_heart, weight: 1, min_level: 25}
+    - {type: item, id: dawn_bell, weight: 1, min_level: 25}
+    - {type: item, id: frozen_vow, weight: 1, min_level: 40}
+    - {type: item, id: glass_tear, weight: 1, min_level: 55}
+    - {type: item, id: ashen_hymn, weight: 1, min_level: 55}
+    - {type: item, id: mire_requiem, weight: 1, min_level: 55}
+    - {type: item, id: bellsplitter, weight: 1, min_level: 85}
+    - {type: item, id: silent_volley, weight: 1, min_level: 85}
+    - {type: item, id: eye_of_hollow, weight: 1, min_level: 85}
+    - {type: item, id: last_toll, weight: 1, min_level: 85}
+
+set_bellwarden_oath:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: bellwarden_oath_helmet, weight: 1}
+    - {type: item, id: bellwarden_oath_chest, weight: 1}
+    - {type: item, id: bellwarden_oath_legs, weight: 1}
+    - {type: item, id: bellwarden_oath_boots, weight: 1}
+    - {type: item, id: bellwarden_oath_weapon, weight: 1}
+
+set_windrunner:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: windrunner_helmet, weight: 1}
+    - {type: item, id: windrunner_chest, weight: 1}
+    - {type: item, id: windrunner_legs, weight: 1}
+    - {type: item, id: windrunner_boots, weight: 1}
+    - {type: item, id: windrunner_weapon, weight: 1}
+
+set_prism_sage:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: prism_sage_helmet, weight: 1}
+    - {type: item, id: prism_sage_chest, weight: 1}
+    - {type: item, id: prism_sage_legs, weight: 1}
+    - {type: item, id: prism_sage_boots, weight: 1}
+    - {type: item, id: prism_sage_weapon, weight: 1}
+
+set_ashen_choir:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: ashen_choir_helmet, weight: 1}
+    - {type: item, id: ashen_choir_chest, weight: 1}
+    - {type: item, id: ashen_choir_legs, weight: 1}
+    - {type: item, id: ashen_choir_boots, weight: 1}
+    - {type: item, id: ashen_choir_weapon, weight: 1}
+
+set_any:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: table, id: set_bellwarden_oath, weight: 1}
+    - {type: table, id: set_windrunner, weight: 1}
+    - {type: table, id: set_prism_sage, weight: 1}
+    - {type: table, id: set_ashen_choir, weight: 1}
+
+zone_fields_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries:
+    - type: item
+      id: wind_feather
+      weight: 1
+      amount: [1, 2]
+    - type: item
+      id: echo_rat_pelt
+      weight: 1
+      amount: [1, 2]
+  - chance: 0.1
+    entries:
+    - {type: item, id: song_grass}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_fields_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: &id001
+    - {type: item, id: wind_feather, weight: 10}
+    - {type: item, id: echo_rat_pelt, weight: 10}
+    - {type: item, id: song_grass, weight: 4}
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_fields_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id001
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+
+zone_rustwood_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries:
+    - type: item
+      id: rust_bark
+      weight: 1
+      amount: [1, 2]
+    - type: item
+      id: cog_spider_leg
+      weight: 1
+      amount: [1, 2]
+  - chance: 0.1
+    entries:
+    - {type: item, id: rusted_gear}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_rustwood_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: &id002
+    - {type: item, id: rust_bark, weight: 10}
+    - {type: item, id: cog_spider_leg, weight: 10}
+    - {type: item, id: rusted_gear, weight: 4}
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_rustwood_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id002
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+
+zone_dunes_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries:
+    - type: item
+      id: glass_sand
+      weight: 1
+      amount: [1, 2]
+    - type: item
+      id: scorpion_stinger
+      weight: 1
+      amount: [1, 2]
+  - chance: 0.1
+    entries:
+    - {type: item, id: prism_shard}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_dunes_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: &id003
+    - {type: item, id: glass_sand, weight: 10}
+    - {type: item, id: scorpion_stinger, weight: 10}
+    - {type: item, id: prism_shard, weight: 4}
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_dunes_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id003
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - chance: 0.12
+    entries:
+    - {type: table, id: set_windrunner}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+
+zone_tundra_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries:
+    - type: item
+      id: frost_fang
+      weight: 1
+      amount: [1, 2]
+    - type: item
+      id: frost_wolf_pelt
+      weight: 1
+      amount: [1, 2]
+  - chance: 0.1
+    entries:
+    - {type: item, id: silent_ice_core}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_tundra_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: &id004
+    - {type: item, id: frost_fang, weight: 10}
+    - {type: item, id: frost_wolf_pelt, weight: 10}
+    - {type: item, id: silent_ice_core, weight: 1}
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_tundra_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id004
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - chance: 0.12
+    entries:
+    - {type: table, id: set_bellwarden_oath}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+
+zone_mire_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries:
+    - type: item
+      id: ash_bell_shard
+      weight: 1
+      amount: [1, 2]
+    - type: item
+      id: toad_gland
+      weight: 1
+      amount: [1, 2]
+  - chance: 0.1
+    entries:
+    - {type: item, id: mire_peat}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_mire_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: &id005
+    - {type: item, id: ash_bell_shard, weight: 10}
+    - {type: item, id: toad_gland, weight: 10}
+    - {type: item, id: mire_peat, weight: 4}
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_mire_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id005
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - chance: 0.12
+    entries:
+    - {type: table, id: set_ashen_choir}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+
+zone_deep_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries:
+    - type: item
+      id: void_tendril
+      weight: 1
+      amount: [1, 2]
+  - chance: 0.1
+    entries:
+    - {type: item, id: abyss_pearl}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_deep_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: &id006
+    - {type: item, id: void_tendril, weight: 10}
+    - {type: item, id: hollow_dust, weight: 4}
+    - {type: item, id: abyss_pearl, weight: 1}
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_deep_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id006
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - chance: 0.12
+    entries:
+    - {type: table, id: set_prism_sage}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+
+zone_belfry_normal:
+  pools:
+  - chance: 0.65
+    entries:
+    - {type: gold, min: 2, max: 5, level_scale: 0.12, weight: 1}
+  - chance: 0.08
+    entries:
+    - {type: gear, rarity_bias: 0.0}
+  - chance: 0.3
+    entries: &id007
+    - {type: item, id: bell_fragment, weight: 4}
+    - {type: item, id: silent_vow_seal, weight: 1}
+    - {type: item, id: belfry_oil, weight: 1}
+  - chance: 0.1
+    entries:
+    - {type: item, id: belfry_oil}
+  - chance: 0.05
+    entries:
+    - {type: table, id: shared_potions}
+
+zone_belfry_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: gear, rarity_bias: 0.6, level_offset: 1}
+  - rolls: [1, 2]
+    chance: 0.75
+    entries: *id007
+  - chance: 0.15
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.04
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 2}
+
+zone_belfry_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
+  - rolls: [2, 3]
+    entries:
+    - {type: gear, rarity_bias: 1.5, min_rarity: rare, level_offset: 2, class_bias: 0.7}
+  - chance: 0.45
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: epic, level_offset: 2, class_bias: 0.8}
+  - rolls: [3, 5]
+    entries: *id007
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: shared_potions}
+  - entries:
+    - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+  - chance: 0.06
+    entries:
+    - {type: table, id: set_any}
+
+rift_normal:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gold, min: 3, max: 7, level_scale: 0.14, weight: 1}
+  - chance: 0.12
+    entries:
+    - {type: gear, rarity_bias: 0.5, level_offset: 1}
+  - chance: 0.1
+    entries:
+    - {type: currency, currency: rift_crystal, min: 1, max: 1}
+  - chance: 0.06
+    entries:
+    - {type: table, id: shared_potions}
+
+rift_elite:
+  pools:
+  - entries:
+    - {type: gold, min: 12, max: 24, level_scale: 0.14, weight: 1}
+  - chance: 0.55
+    entries:
+    - {type: gear, rarity_bias: 1.0, level_offset: 2}
+  - chance: 0.4
+    entries:
+    - {type: currency, currency: rift_crystal, min: 1, max: 3}
+  - chance: 0.08
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+
+rift_guardian:
+  pools:
+  - entries:
+    - {type: gold, min: 150, max: 260, level_scale: 0.15, weight: 1}
+  - rolls: [3, 4]
+    entries:
+    - {type: gear, rarity_bias: 2.5, min_rarity: rare, level_offset: 3, class_bias: 0.75}
+  - entries:
+    - {type: currency, currency: rift_crystal, min: 5, max: 10, level_scale: 0.01}
+  - entries:
+    - {type: currency, currency: shard, min: 4, max: 8, level_scale: 0.02}
+  - chance: 0.1
+    min_level: 25
+    entries:
+    - {type: table, id: set_any}
+  - chance: 0.06
+    min_level: 25
+    entries:
+    - {type: table, id: legendary_named}
+
+world_boss:
+  pools:
+  - entries:
+    - {type: gold, min: 400, max: 800, level_scale: 0.2, weight: 1}
+  - rolls: [3, 4]
+    entries:
+    - {type: gear, rarity_bias: 3.0, min_rarity: epic, level_offset: 3, class_bias: 0.85}
+  - entries:
+    - {type: currency, currency: shard, min: 10, max: 20, level_scale: 0.02}
+  - chance: 0.25
+    min_level: 25
+    entries:
+    - {type: table, id: set_any}
+  - chance: 0.15
+    min_level: 25
+    entries:
+    - {type: table, id: legendary_named}

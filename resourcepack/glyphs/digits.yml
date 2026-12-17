@@ -1,0 +1,31 @@
+# HUD digit font (font.digits.*). 3x5 glyphs with a baked 1 px ink outline -> 5x7 bitmaps.
+# Base ascent 6 puts the digit body on the text baseline (like vanilla text, outline 1 px below).
+# Variants: copies of every digit at other heights for stacked HUD rows (name@variant, font
+# resona:digits_<variant>). Shifts are in GUI pixels downward; the HUD module may add more rows here.
+font: digits
+defaults: {ascent: 6}
+variants:
+  up12: {shift: -12}
+  up24: {shift: -24}
+  down12: {shift: 12}
+glyphs:
+  font.digits.0: {gen: digits/0, preview_group: font.digits}
+  font.digits.1: {gen: digits/1, preview_group: font.digits}
+  font.digits.2: {gen: digits/2, preview_group: font.digits}
+  font.digits.3: {gen: digits/3, preview_group: font.digits}
+  font.digits.4: {gen: digits/4, preview_group: font.digits}
+  font.digits.5: {gen: digits/5, preview_group: font.digits}
+  font.digits.6: {gen: digits/6, preview_group: font.digits}
+  font.digits.7: {gen: digits/7, preview_group: font.digits}
+  font.digits.8: {gen: digits/8, preview_group: font.digits}
+  font.digits.9: {gen: digits/9, preview_group: font.digits}
+  font.digits.slash: {gen: digits/slash, preview_group: font.digits}
+  font.digits.plus: {gen: digits/plus, preview_group: font.digits}
+  font.digits.minus: {gen: digits/minus, preview_group: font.digits}
+  font.digits.percent: {gen: digits/percent, preview_group: font.digits}
+  font.digits.dot: {gen: digits/dot, preview_group: font.digits}
+  font.digits.comma: {gen: digits/comma, preview_group: font.digits}
+  font.digits.colon: {gen: digits/colon, preview_group: font.digits}
+  font.digits.x: {gen: digits/x, preview_group: font.digits}
+  font.digits.k: {gen: digits/k, preview_group: font.digits}
+  font.digits.m: {gen: digits/m, preview_group: font.digits}

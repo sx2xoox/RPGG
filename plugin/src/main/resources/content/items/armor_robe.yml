@@ -1,0 +1,450 @@
+# RESONA item content. Format: docs/modules/item.md
+# 방어구 (robe): 4부위 x 8구간.
+
+robe_helmet_fields:
+  name: 견습생의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: fields_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, fields]
+
+robe_chest_fields:
+  name: 견습생의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: fields_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, fields]
+
+robe_legs_fields:
+  name: 견습생의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: fields_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, fields]
+
+robe_boots_fields:
+  name: 견습생의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: fields_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, fields]
+
+robe_helmet_rustwood:
+  name: 녹슨 숲 은자의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: rustwood_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, rustwood]
+
+robe_chest_rustwood:
+  name: 녹슨 숲 은자의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: rustwood_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, rustwood]
+
+robe_legs_rustwood:
+  name: 녹슨 숲 은자의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: rustwood_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, rustwood]
+
+robe_boots_rustwood:
+  name: 녹슨 숲 은자의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: rustwood_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, rustwood]
+
+robe_helmet_dunes:
+  name: 프리즘 학자의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: dunes_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, dunes]
+
+robe_chest_dunes:
+  name: 프리즘 학자의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: dunes_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, dunes]
+
+robe_legs_dunes:
+  name: 프리즘 학자의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: dunes_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, dunes]
+
+robe_boots_dunes:
+  name: 프리즘 학자의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: dunes_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, dunes]
+
+robe_helmet_tundra:
+  name: 무음 수도사의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: tundra_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, tundra]
+
+robe_chest_tundra:
+  name: 무음 수도사의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: tundra_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, tundra]
+
+robe_legs_tundra:
+  name: 무음 수도사의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: tundra_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, tundra]
+
+robe_boots_tundra:
+  name: 무음 수도사의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: tundra_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, tundra]
+
+robe_helmet_mire:
+  name: 잿빛 성직자의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: mire_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, mire]
+
+robe_chest_mire:
+  name: 잿빛 성직자의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: mire_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, mire]
+
+robe_legs_mire:
+  name: 잿빛 성직자의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: mire_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, mire]
+
+robe_boots_mire:
+  name: 잿빛 성직자의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: mire_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, mire]
+
+robe_helmet_deep:
+  name: 심연 사제의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: deep_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, deep]
+
+robe_chest_deep:
+  name: 심연 사제의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: deep_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, deep]
+
+robe_legs_deep:
+  name: 심연 사제의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: deep_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, deep]
+
+robe_boots_deep:
+  name: 심연 사제의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: deep_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, deep]
+
+robe_helmet_belfry:
+  name: 침묵교단의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: belfry_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, belfry]
+
+robe_chest_belfry:
+  name: 침묵교단의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: belfry_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, belfry]
+
+robe_legs_belfry:
+  name: 침묵교단의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: belfry_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, belfry]
+
+robe_boots_belfry:
+  name: 침묵교단의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: belfry_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, belfry]
+
+robe_helmet_resonant:
+  name: 공명 현자의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: resonant_robe
+  sell_value: 7
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, resonant]
+
+robe_chest_resonant:
+  name: 공명 현자의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: resonant_robe
+  sell_value: 10
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, resonant]
+
+robe_legs_resonant:
+  name: 공명 현자의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: resonant_robe
+  sell_value: 9
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, resonant]
+
+robe_boots_resonant:
+  name: 공명 현자의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: resonant_robe
+  sell_value: 6
+  implicits: [implicit_robe]
+  random_drop: true
+  tags: [armor, resonant]

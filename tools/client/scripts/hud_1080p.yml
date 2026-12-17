@@ -1,0 +1,20 @@
+# 1920x1080 / GUI scale 3 captures of the in-game HUD (with and without F3) for art review.
+name: hud_1080p
+client: {size: 1920x1080, gui_scale: 3, install_pack: auto, render_distance: 4}
+steps:
+  - wait_join: 300
+  - server:
+      - time set noon
+      - weather clear
+      - gamemode survival {player}
+  - look: [0, 10]
+  - wait_world: 180
+  - clear_chat
+  - screenshot: hud
+  - f3_snapshot: debug
+  - key: e
+  - wait: 2
+  - move: [8, 8]
+  - wait: 1
+  - screenshot: inventory
+  - key: Escape

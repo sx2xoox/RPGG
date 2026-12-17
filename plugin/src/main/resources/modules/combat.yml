@@ -1,0 +1,70 @@
+# RESONA 전투 모듈 설정
+combat-tag-seconds: 8
+contribution-idle-seconds: 120
+
+melee:
+  # 같은 대상에 대한 근접 타격 최소 간격(틱). 연타 이벤트 남용 방지.
+  min-interval-ticks: 4
+  # 바닐라 휩쓸기 공격 계수(주 타격 대비).
+  sweep-coefficient: 0.3
+
+mob:
+  creeper-coefficient: 2.5
+  sonic-boom-coefficient: 2.0
+  # 다수 플레이어 타격이 모두 들어가도록 몬스터의 바닐라 무적 시간을 초기화한다.
+  reset-invulnerability: true
+
+# 몬스터 약점 원소 피해 증가
+weakness-bonus: 0.25
+
+life-steal:
+  aoe-factor: 0.5
+  # 타격당 흡혈 상한(공격자 최대 생명력 비율)
+  per-hit-cap: 0.1
+
+potions:
+  heal-factor: 1.0
+  regen-factor: 0.5
+
+death:
+  xp-penalty: 0.05
+  debuff-effect: disrupted_echo
+  debuff-seconds: 30
+  respawn-protection-seconds: 3
+  message-radius: 48
+  kill-credit-seconds: 15
+  # 미관리 바닐라 몬스터의 바닐라 드롭 유지 여부
+  vanilla-mob-drops: false
+
+status:
+  control-dr-window-seconds: 15
+
+indicators:
+  enabled: true
+  lifetime-ticks: 16
+  per-viewer-cap: 24
+  per-target-cap: 6
+  dot-min-interval-ticks: 10
+
+low-health:
+  threshold: 0.25
+  critical: 0.10
+  tint-min: 0.35
+  tint-max: 0.8
+
+dummy:
+  default-level: 1
+  window-seconds: 10
+  idle-seconds: 3
+
+# 환경 피해: 바닐라 피해 / 20 × factor = 최대 생명력 대비 비율
+# mode: percent | non_lethal | kill | ignore
+environment:
+  default-factor: 1.0
+  causes: {}
+  rank-factor:
+    normal: 1.0
+    elite: 0.5
+    champion: 0.25
+    boss: 0.0
+    world_boss: 0.0

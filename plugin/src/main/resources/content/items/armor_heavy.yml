@@ -1,0 +1,450 @@
+# RESONA item content. Format: docs/modules/item.md
+# 방어구 (heavy): 4부위 x 8구간.
+
+heavy_helmet_fields:
+  name: 개척민의 사슬 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [1, 11]
+  rarity: rolled
+  material: chainmail_helmet
+  equipment_asset: fields_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, fields]
+
+heavy_chest_fields:
+  name: 개척민의 사슬 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [1, 11]
+  rarity: rolled
+  material: chainmail_chestplate
+  equipment_asset: fields_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, fields]
+
+heavy_legs_fields:
+  name: 개척민의 사슬 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [1, 11]
+  rarity: rolled
+  material: chainmail_leggings
+  equipment_asset: fields_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, fields]
+
+heavy_boots_fields:
+  name: 개척민의 사슬 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [1, 11]
+  rarity: rolled
+  material: chainmail_boots
+  equipment_asset: fields_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, fields]
+
+heavy_helmet_rustwood:
+  name: 녹철 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_helmet
+  equipment_asset: rustwood_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, rustwood]
+
+heavy_chest_rustwood:
+  name: 녹철 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_chestplate
+  equipment_asset: rustwood_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, rustwood]
+
+heavy_legs_rustwood:
+  name: 녹철 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_leggings
+  equipment_asset: rustwood_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, rustwood]
+
+heavy_boots_rustwood:
+  name: 녹철 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_boots
+  equipment_asset: rustwood_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, rustwood]
+
+heavy_helmet_dunes:
+  name: 유리강 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_helmet
+  equipment_asset: dunes_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, dunes]
+
+heavy_chest_dunes:
+  name: 유리강 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_chestplate
+  equipment_asset: dunes_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, dunes]
+
+heavy_legs_dunes:
+  name: 유리강 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_leggings
+  equipment_asset: dunes_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, dunes]
+
+heavy_boots_dunes:
+  name: 유리강 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_boots
+  equipment_asset: dunes_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, dunes]
+
+heavy_helmet_tundra:
+  name: 서리강철 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_helmet
+  equipment_asset: tundra_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, tundra]
+
+heavy_chest_tundra:
+  name: 서리강철 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_chestplate
+  equipment_asset: tundra_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, tundra]
+
+heavy_legs_tundra:
+  name: 서리강철 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_leggings
+  equipment_asset: tundra_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, tundra]
+
+heavy_boots_tundra:
+  name: 서리강철 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_boots
+  equipment_asset: tundra_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, tundra]
+
+heavy_helmet_mire:
+  name: 잿빛 강철 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_helmet
+  equipment_asset: mire_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, mire]
+
+heavy_chest_mire:
+  name: 잿빛 강철 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_chestplate
+  equipment_asset: mire_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, mire]
+
+heavy_legs_mire:
+  name: 잿빛 강철 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_leggings
+  equipment_asset: mire_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, mire]
+
+heavy_boots_mire:
+  name: 잿빛 강철 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_boots
+  equipment_asset: mire_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, mire]
+
+heavy_helmet_deep:
+  name: 공허강철 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_helmet
+  equipment_asset: deep_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, deep]
+
+heavy_chest_deep:
+  name: 공허강철 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_chestplate
+  equipment_asset: deep_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, deep]
+
+heavy_legs_deep:
+  name: 공허강철 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_leggings
+  equipment_asset: deep_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, deep]
+
+heavy_boots_deep:
+  name: 공허강철 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_boots
+  equipment_asset: deep_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, deep]
+
+heavy_helmet_belfry:
+  name: 종탑 수호자의 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_helmet
+  equipment_asset: belfry_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, belfry]
+
+heavy_chest_belfry:
+  name: 종탑 수호자의 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_chestplate
+  equipment_asset: belfry_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, belfry]
+
+heavy_legs_belfry:
+  name: 종탑 수호자의 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_leggings
+  equipment_asset: belfry_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, belfry]
+
+heavy_boots_belfry:
+  name: 종탑 수호자의 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_boots
+  equipment_asset: belfry_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, belfry]
+
+heavy_helmet_resonant:
+  name: 공명강철 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_helmet
+  equipment_asset: resonant_heavy
+  sell_value: 7
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, resonant]
+
+heavy_chest_resonant:
+  name: 공명강철 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_chestplate
+  equipment_asset: resonant_heavy
+  sell_value: 10
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, resonant]
+
+heavy_legs_resonant:
+  name: 공명강철 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_leggings
+  equipment_asset: resonant_heavy
+  sell_value: 9
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, resonant]
+
+heavy_boots_resonant:
+  name: 공명강철 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_boots
+  equipment_asset: resonant_heavy
+  sell_value: 6
+  implicits: [implicit_heavy]
+  random_drop: true
+  tags: [armor, resonant]

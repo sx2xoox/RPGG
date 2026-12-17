@@ -1,0 +1,183 @@
+# RESONA - item module strings. Colors only via <c:palette>. Game UI tone.
+item:
+  rarity:
+    common: 일반
+    uncommon: 고급
+    rare: 희귀
+    epic: 영웅
+    legendary: 전설
+    mythic: 신화
+    set: 세트
+  category:
+    weapon: 무기
+    armor: 방어구
+    accessory: 장신구
+    relic: 유물
+    material: 재료
+    consumable: 소모품
+    quest: 퀘스트 물품
+    gem: 보석
+    scroll: 주문서
+    token: 증표
+  slot:
+    main_hand: 무기
+    helmet: 투구
+    chest: 갑옷
+    legs: 각반
+    boots: 장화
+    ring: 반지
+    amulet: 목걸이
+    relic: 유물
+  weapon_type:
+    greatsword: 대검
+    bow: 활
+    staff: 지팡이
+    bellhammer: 종망치
+  armor_type:
+    heavy: 중갑
+    light: 경갑
+    robe: 로브
+  class:
+    vanguard: 선봉
+    seeker: 추적자
+    arcanist: 비전학자
+    cantor: 울림사제
+  quality:
+    q0: "<c:dim>조악함</c:dim>"
+    q1: "<c:muted>평범함</c:muted>"
+    q2: "<c:text>견고함</c:text>"
+    q3: "<c:success>정교함</c:success>"
+    q4: "<c:primary>걸작</c:primary>"
+
+  tooltip:
+    affixed_name: "<adj> <base>"
+    name_enhanced: "<c:primary>+<enhance></c:primary> <name>"
+    header: "<rarity> <type> <c:dim>· 아이템 레벨</c:dim> <c:muted><ilvl></c:muted>"
+    header_plain: "<c:muted><type></c:muted>"
+    header_stack: "<rarity> <type>"
+    armor_type_slot: "<type> <slot>"
+    damage: "<icon><c:text><min> - <max></c:text> <c:muted>무기 피해</c:muted><bonus>"
+    armor: "<icon><c:text><value></c:text> <c:muted>방어</c:muted><bonus>"
+    enhance_bonus: " <c:primary>(강화 +<percent>)</c:primary>"
+    affix: "<icon><c:secondary><value> <stat></c:secondary> <tier>"
+    affix_implicit: "<icon><c:text><value> <stat></c:text>"
+    affix_unique: "<icon><c:legendary><value> <stat></c:legendary>"
+    tier: "<c:dim>T<tier></c:dim>"
+    tier_top: "<c:primary>T<tier></c:primary>"
+    socket_filled: "<icon><gem> <c:muted><stats></c:muted>"
+    socket_empty: "<icon><c:dim>빈 홈</c:dim>"
+    socket_unknown: "<c:dim>알 수 없는 보석</c:dim>"
+    set_header: "<c:set><name></c:set> <c:muted>(<count>/<total>)</c:muted>"
+    set_header_generic: "<c:set><name></c:set> <c:muted>(<total>부위)</c:muted>"
+    set_piece_on: "  <c:set>◆ <name></c:set>"
+    set_piece_off: "  <c:dim>◇ <name></c:dim>"
+    set_bonus_on: "<c:set>(<pieces>) <value> <stat></c:set>"
+    set_bonus_on_cont: "<c:set>    <value> <stat></c:set>"
+    set_bonus_off: "<c:dim>(<pieces>) <value> <stat></c:dim>"
+    set_bonus_off_cont: "<c:dim>    <value> <stat></c:dim>"
+    set_bonus_generic: "<c:muted>(<pieces>) <value> <stat></c:muted>"
+    set_bonus_generic_cont: "<c:muted>    <value> <stat></c:muted>"
+    consume_health: "<c:hp>생명력</c:hp> <c:text><amount></c:text> <c:muted>회복</c:muted>"
+    consume_mana: "<c:mp>공명력</c:mp> <c:text><amount></c:text> <c:muted>회복</c:muted>"
+    consume_cooldown: "<c:muted>재사용 대기시간</c:muted> <c:text><seconds>초</c:text>"
+    consume_hint: "<c:dim>우클릭으로 사용</c:dim>"
+    restore_both: "<flat> + <percent>"
+    restore_flat: "<flat>"
+    restore_percent: "<percent>"
+    gem_effect: "<c:muted>장착 시</c:muted> <c:secondary><stats></c:secondary>"
+    description: "<c:muted><text></c:muted>"
+    quest_item: "<c:warning>퀘스트 물품</c:warning>"
+    requirements: "<c:dim>요구</c:dim> <parts>"
+    req_level: "<c:muted>레벨 <level></c:muted>"
+    req_level_met: "<c:muted>레벨 <level></c:muted>"
+    req_level_unmet: "<c:error>레벨 <level></c:error>"
+    req_separator: "<c:dim> · </c:dim>"
+    req_class_separator: "<c:dim>, </c:dim>"
+    req_class: "<c:muted><classes></c:muted>"
+    req_class_met: "<c:muted><classes></c:muted>"
+    req_class_unmet: "<c:error><classes></c:error>"
+    flavor: "<c:dim><i><text></i></c:dim>"
+    quality: "<c:dim>품질</c:dim> <quality>"
+    crafter: "<c:dim>제작자</c:dim> <c:muted><name></c:muted>"
+    bound: "<c:muted>귀속됨</c:muted>"
+    bound_other: "<c:error>다른 모험가에게 귀속됨</c:error>"
+    bind_on_equip: "<c:dim>장착 시 귀속</c:dim>"
+    bind_on_pickup: "<c:dim>획득 시 귀속</c:dim>"
+    sell: "<c:dim>판매가</c:dim> <icon><c:gold><value></c:gold>"
+    sell_unit: "<c:dim>판매가 (개당)</c:dim> <icon><c:gold><value></c:gold>"
+    unsellable: "<c:dim>판매 불가</c:dim>"
+    icon_fallback: "<c:dim>▪</c:dim> "
+
+  msg:
+    deny_ok: ""
+    deny_no_character: "<prefix><c:error>캐릭터를 선택한 뒤 이용할 수 있습니다.</c:error>"
+    deny_not_gear: "<prefix><c:error>장착할 수 없는 아이템입니다.</c:error>"
+    deny_bound_other: "<prefix><c:error>다른 모험가에게 귀속된 아이템입니다.</c:error>"
+    deny_class: "<prefix><c:error>현재 직업으로는 장착할 수 없습니다.</c:error>"
+    deny_level: "<prefix><c:error>레벨 <level> 이상부터 사용할 수 있습니다.</c:error>"
+    armor_in_inventory: "<prefix><c:warning>방어구는 인벤토리의 방어구 칸에서 직접 교체합니다.</c:warning>"
+    slot_corrupt: "<prefix><c:error>장비 칸 정보를 읽을 수 없습니다. 관리자에게 문의하십시오.</c:error>"
+    inventory_full: "<prefix><c:warning>인벤토리에 빈 칸이 없습니다.</c:warning>"
+    bound: "<prefix><c:muted><name></c:muted> <c:text>귀속되었습니다.</c:text>"
+    overflow_mailed: "<prefix><c:warning>인벤토리가 가득 차 아이템 <count>개를 우편함으로 보냈습니다.</c:warning>"
+    overflow_dropped: "<prefix><c:warning>인벤토리가 가득 차 아이템 <count>개를 발밑에 떨어뜨렸습니다.</c:warning>"
+    pickup_owned: "<prefix><c:muted>다른 모험가의 전리품입니다.</c:muted>"
+    pickup_bound: "<prefix><c:muted>다른 모험가에게 귀속된 아이템입니다.</c:muted>"
+    potion_cooldown: "<prefix><c:warning>재사용 대기 중 · <seconds>초</c:warning>"
+    potion_full_health: "<prefix><c:muted>생명력이 이미 가득 찼습니다.</c:muted>"
+    potion_full_mana: "<prefix><c:muted>공명력이 이미 가득 찼습니다.</c:muted>"
+
+  drop:
+    currency_name: "<c:gold><amount> <currency></c:gold>"
+
+  menu:
+    equipment:
+      title: "장비"
+      help_name: "<c:primary>장비 안내</c:primary>"
+      help_lore:
+        - "<c:muted>인벤토리의 장신구를 클릭해 장착합니다.</c:muted>"
+        - "<c:muted>장착한 장신구를 클릭하면 해제됩니다.</c:muted>"
+        - "<c:muted>방어구와 무기는 바닐라 칸을 그대로 사용합니다.</c:muted>"
+        - ""
+        - "<c:dim>반지는 두 개까지 장착할 수 있습니다.</c:dim>"
+      hint_armor: "<c:dim>방어구 칸에서 교체</c:dim>"
+      hint_weapon: "<c:dim>손에 든 무기가 적용됩니다</c:dim>"
+      hint_unequip: "<c:primary>클릭</c:primary> <c:muted>장착 해제</c:muted>"
+      empty_armor: "<c:dim>인벤토리의 방어구 칸에 착용합니다.</c:dim>"
+      empty_weapon: "<c:dim>무기를 손에 들면 적용됩니다.</c:dim>"
+      empty_accessory: "<c:dim>인벤토리에서 장신구를 클릭해 장착합니다.</c:dim>"
+      empty_name: "<c:muted><slot></c:muted> <c:dim>· 비어 있음</c:dim>"
+      locked_name: "<c:dim>잠긴 칸</c:dim>"
+      locked_lore:
+        - "<c:dim>캐릭터를 선택하면 사용할 수 있습니다.</c:dim>"
+      summary_name: "<c:primary>장비 능력치</c:primary>"
+      summary_damage: "<c:muted>무기 피해</c:muted> <c:text><min> - <max></c:text>"
+      summary_armor: "<c:muted>방어</c:muted> <c:text><value></c:text>"
+      summary_stat: "<c:secondary><value></c:secondary> <c:muted><stat></c:muted>"
+      summary_set: "<c:set><name></c:set> <c:muted>(<count>/<total>)</c:muted>"
+      summary_empty:
+        - "<c:dim>장착한 장비가 없습니다.</c:dim>"
+
+  cmd:
+    unknown_item: "<prefix><c:error>알 수 없는 아이템: <id></c:error>"
+    unknown_rarity: "<prefix><c:error>알 수 없는 등급: <rarity></c:error>"
+    unknown_class: "<prefix><c:error>알 수 없는 직업: <class></c:error>"
+    unknown_table: "<prefix><c:error>알 수 없는 전리품 테이블: <table></c:error>"
+    no_base: "<prefix><c:error>아이템 레벨 <ilvl>에 맞는 장비가 없습니다.</c:error>"
+    given: "<prefix><c:success><player></c:success> <c:text>에게 <item> ×<amount> 지급</c:text>"
+    generated: "<prefix><c:success><player></c:success> <c:text>에게 <item> 생성 지급</c:text> <c:muted>(아이템 레벨 <ilvl>)</c:muted>"
+    looted: "<prefix><c:text><table></c:text> <c:muted>레벨 <level> ×<count> 드롭 완료</c:muted>"
+    sim_header: "<prefix><c:primary><table></c:primary> <c:muted>레벨 <level> · <count>회 시뮬레이션</c:muted>"
+    sim_currency: "<c:muted>  <currency></c:muted> <c:gold>평균 <avg></c:gold>"
+    sim_gear: "<c:muted>  장비</c:muted> <c:text>회당 <per></c:text> <c:dim>(<breakdown>)</c:dim>"
+    sim_item: "<c:muted>  <item></c:muted> <c:text>회당 <per></c:text>"
+    player_only: "<prefix><c:error>플레이어만 사용할 수 있습니다.</c:error>"
+    not_custom: "<prefix><c:error>손에 든 아이템이 RESONA 아이템이 아닙니다.</c:error>"
+    inspect_header: "<prefix><c:primary><item></c:primary> <c:dim>(<id>)</c:dim>"
+    inspect_gear: "<c:muted>  UID <uid> · 아이템 레벨 <ilvl> · <rarity> · 강화 +<enhance> · 홈 <sockets> · 귀속 <bound></c:muted>"
+    inspect_raw: "<c:dim>  <key>:</c:dim> <c:muted><value></c:muted>"
+    locate_none: "<prefix><c:muted>UID <uid> 아이템을 찾지 못했습니다.</c:muted>"
+    locate_entry: "<c:muted>  · <place></c:muted>"
+    verify_ok: "<prefix><c:success>검증 완료</c:success> <c:muted>정의 <defs>종 · 생성 <built>개 · 실패 0</c:muted>"
+    verify_fail: "<prefix><c:error>검증 실패</c:error> <c:muted>정의 <defs>종 · 생성 <built>개 ·</c:muted> <c:error>실패 <failed></c:error>"
+    verify_entry: "<c:error>  · <entry></c:error>"

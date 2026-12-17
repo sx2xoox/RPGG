@@ -1,0 +1,138 @@
+# 상태이상 정의. 이름/설명: lang combat.effect.<id>.name / .desc, 아이콘 글리프: icon.status.<id>
+# duration/max-duration: 초, tick-interval: 틱, magnitude 의미는 mechanic 별로 다르다(docs/modules/combat.md).
+
+burn:
+  mechanic: burn
+  element: fire
+  max-stacks: 3
+  duration: 4
+  max-duration: 8
+  tick-interval: 10
+  refresh: refresh
+  magnitude: 0.20
+  particle: flame
+
+chill:
+  mechanic: chill
+  element: frost
+  max-stacks: 3
+  duration: 4
+  max-duration: 6
+  tick-interval: 10
+  refresh: refresh
+  magnitude: 0.15
+  particle: snowflake
+  convert:
+    at: 3
+    into: freeze
+    duration: 1.5
+
+freeze:
+  mechanic: freeze
+  element: frost
+  duration: 1.5
+  max-duration: 3
+  tick-interval: 5
+  refresh: keep
+  particle: snowflake
+
+shock:
+  mechanic: shock
+  element: lightning
+  max-stacks: 3
+  duration: 5
+  max-duration: 8
+  tick-interval: 10
+  refresh: refresh
+  magnitude: 0.08
+  particle: electric_spark
+
+bleed:
+  mechanic: bleed
+  element: physical
+  max-stacks: 5
+  duration: 6
+  max-duration: 10
+  tick-interval: 10
+  refresh: refresh
+  magnitude: 0.30
+  particle: damage_indicator
+
+stun:
+  mechanic: stun
+  duration: 1
+  max-duration: 3
+  tick-interval: 5
+  refresh: keep
+  particle: wax_off
+
+weaken:
+  mechanic: weaken
+  duration: 6
+  max-duration: 12
+  refresh: refresh
+  magnitude: 0.15
+  tick-interval: 20
+
+silence:
+  mechanic: silence
+  duration: 3
+  max-duration: 6
+  refresh: refresh
+  tick-interval: 10
+  particle: smoke
+
+haste:
+  mechanic: haste
+  max-stacks: 2
+  duration: 8
+  max-duration: 16
+  refresh: refresh
+  magnitude: 0.15
+  tick-interval: 20
+
+shield:
+  mechanic: shield
+  duration: 10
+  max-duration: 20
+  refresh: refresh
+  tick-interval: 20
+  # 별도 수치 없이 부여되면 최대 생명력의 20% 를 흡수한다.
+  magnitude: 0.20
+
+regen:
+  mechanic: regen
+  duration: 8
+  max-duration: 16
+  tick-interval: 20
+  refresh: refresh
+  magnitude: 0.02
+  particle: heart
+
+empower:
+  mechanic: empower
+  duration: 10
+  max-duration: 20
+  refresh: refresh
+  magnitude: 0.15
+  tick-interval: 20
+
+fortify:
+  mechanic: fortify
+  duration: 10
+  max-duration: 20
+  refresh: refresh
+  magnitude: 0.25
+  tick-interval: 20
+
+# 사망 후 30초: 피해 -20%. 재접속해도 유지되며 해제 불가.
+disrupted_echo:
+  mechanic: weaken
+  harmful: true
+  duration: 30
+  max-duration: 30
+  refresh: refresh
+  magnitude: 0.20
+  cleansable: false
+  persist: true
+  tick-interval: 20

@@ -1,0 +1,34 @@
+# RESONA item content. Format: docs/modules/item.md
+# 세트 효과 (2/4세트).
+
+bellwarden_oath:
+  name: 종지기의 맹세
+  flavor: [침묵의 설원에서 끝까지 종을 지킨 기사들의 갑주.]
+  pieces: [bellwarden_oath_helmet, bellwarden_oath_chest, bellwarden_oath_legs, bellwarden_oath_boots, bellwarden_oath_weapon]
+  bonuses:
+    '2': {health_percent: 0.1, damage_reduction: 0.05}
+    '4': {physical_damage_percent: 0.2, skill_damage_percent: 0.1}
+
+windrunner:
+  name: 바람달리기
+  flavor: [유리 사구를 맨발로 건넌 추적자들의 장비.]
+  pieces: [windrunner_helmet, windrunner_chest, windrunner_legs, windrunner_boots, windrunner_weapon]
+  bonuses:
+    '2': {move_speed_percent: 0.08, dodge_chance: 0.04}
+    '4': {crit_chance: 0.06, attack_speed_percent: 0.12}
+
+prism_sage:
+  name: 프리즘 현자
+  flavor: [공허 심연의 빛을 일곱 갈래로 나누어 기록한 현자들의 의복.]
+  pieces: [prism_sage_helmet, prism_sage_chest, prism_sage_legs, prism_sage_boots, prism_sage_weapon]
+  bonuses:
+    '2': {cooldown_reduction: 0.06, mana_regen: 3.0}
+    '4': {magic_damage_percent: 0.2, skill_damage_percent: 0.12}
+
+ashen_choir:
+  name: 잿빛 성가대
+  flavor: [잿빛 늪에서 꺼지지 않는 성가를 부르던 사제들의 갑주.]
+  pieces: [ashen_choir_helmet, ashen_choir_chest, ashen_choir_legs, ashen_choir_boots, ashen_choir_weapon]
+  bonuses:
+    '2': {healing_percent: 0.15, health_regen: 25.0}
+    '4': {holy_damage_percent: 0.2, cooldown_reduction: 0.08}

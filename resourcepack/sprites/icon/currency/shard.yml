@@ -1,0 +1,17 @@
+# icon.currency.shard - 8x8 resonance shard: a hexagonal crystal, left facets lit (top-left light),
+# right facets in hue-shifted shadow.
+keys:
+  o: ink.1
+  w: cyan.5
+  l: cyan.4
+  m: cyan.3
+  d: cyan.2
+pixels: |
+  ...oo...
+  ..owlo..
+  .owllmo.
+  .owlmdo.
+  .olmmdo.
+  .olmddo.
+  ..omdo..
+  ...oo...

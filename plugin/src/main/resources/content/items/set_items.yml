@@ -1,0 +1,310 @@
+# RESONA item content. Format: docs/modules/item.md
+# 세트 아이템 4세트 x 5부위.
+
+bellwarden_oath_helmet:
+  name: 종지기의 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  classes: [vanguard]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_helmet
+  equipment_asset: set_bellwarden_oath
+  sell_value: 14
+  set: bellwarden_oath
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+bellwarden_oath_chest:
+  name: 종지기의 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  classes: [vanguard]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_chestplate
+  equipment_asset: set_bellwarden_oath
+  sell_value: 20
+  set: bellwarden_oath
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+bellwarden_oath_legs:
+  name: 종지기의 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  classes: [vanguard]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_leggings
+  equipment_asset: set_bellwarden_oath
+  sell_value: 18
+  set: bellwarden_oath
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+bellwarden_oath_boots:
+  name: 종지기의 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  classes: [vanguard]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_boots
+  equipment_asset: set_bellwarden_oath
+  sell_value: 12
+  set: bellwarden_oath
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+bellwarden_oath_weapon:
+  name: 종지기의 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_sword
+  sell_value: 24
+  set: bellwarden_oath
+  implicits: [implicit_greatsword]
+  bind: on_equip
+  tags: [weapon, set]
+
+windrunner_helmet:
+  name: 바람달리기 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  classes: [seeker]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_helmet
+  equipment_asset: set_windrunner
+  sell_value: 14
+  set: windrunner
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+windrunner_chest:
+  name: 바람달리기 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  classes: [seeker]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_chestplate
+  equipment_asset: set_windrunner
+  sell_value: 20
+  set: windrunner
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+windrunner_legs:
+  name: 바람달리기 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  classes: [seeker]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_leggings
+  equipment_asset: set_windrunner
+  sell_value: 18
+  set: windrunner
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+windrunner_boots:
+  name: 바람달리기 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  classes: [seeker]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_boots
+  equipment_asset: set_windrunner
+  sell_value: 12
+  set: windrunner
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+windrunner_weapon:
+  name: 바람달리기 장궁
+  category: weapon
+  weapon_type: bow
+  item_level: [25, 150]
+  rarity: legendary
+  material: bow
+  sell_value: 24
+  set: windrunner
+  implicits: [implicit_bow]
+  bind: on_equip
+  tags: [weapon, set]
+
+prism_sage_helmet:
+  name: 프리즘 현자의 고깔
+  category: armor
+  slot: helmet
+  armor_type: robe
+  classes: [arcanist]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_helmet
+  equipment_asset: set_prism_sage
+  sell_value: 14
+  set: prism_sage
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+prism_sage_chest:
+  name: 프리즘 현자의 로브
+  category: armor
+  slot: chest
+  armor_type: robe
+  classes: [arcanist]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_chestplate
+  equipment_asset: set_prism_sage
+  sell_value: 20
+  set: prism_sage
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+prism_sage_legs:
+  name: 프리즘 현자의 하의
+  category: armor
+  slot: legs
+  armor_type: robe
+  classes: [arcanist]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_leggings
+  equipment_asset: set_prism_sage
+  sell_value: 18
+  set: prism_sage
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+prism_sage_boots:
+  name: 프리즘 현자의 신발
+  category: armor
+  slot: boots
+  armor_type: robe
+  classes: [arcanist]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_boots
+  equipment_asset: set_prism_sage
+  sell_value: 12
+  set: prism_sage
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+prism_sage_weapon:
+  name: 프리즘 현자의 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [25, 150]
+  rarity: legendary
+  material: breeze_rod
+  sell_value: 24
+  set: prism_sage
+  implicits: [implicit_staff]
+  bind: on_equip
+  tags: [weapon, set]
+
+ashen_choir_helmet:
+  name: 잿빛 성가대 투구
+  category: armor
+  slot: helmet
+  armor_type: heavy
+  classes: [cantor]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_helmet
+  equipment_asset: set_ashen_choir
+  sell_value: 14
+  set: ashen_choir
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+ashen_choir_chest:
+  name: 잿빛 성가대 흉갑
+  category: armor
+  slot: chest
+  armor_type: heavy
+  classes: [cantor]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_chestplate
+  equipment_asset: set_ashen_choir
+  sell_value: 20
+  set: ashen_choir
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+ashen_choir_legs:
+  name: 잿빛 성가대 다리갑옷
+  category: armor
+  slot: legs
+  armor_type: heavy
+  classes: [cantor]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_leggings
+  equipment_asset: set_ashen_choir
+  sell_value: 18
+  set: ashen_choir
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+ashen_choir_boots:
+  name: 잿빛 성가대 철장화
+  category: armor
+  slot: boots
+  armor_type: heavy
+  classes: [cantor]
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_boots
+  equipment_asset: set_ashen_choir
+  sell_value: 12
+  set: ashen_choir
+  implicits: [implicit_heavy]
+  bind: on_equip
+  tags: [armor, set]
+
+ashen_choir_weapon:
+  name: 잿빛 성가대 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [25, 150]
+  rarity: legendary
+  material: netherite_axe
+  sell_value: 24
+  set: ashen_choir
+  implicits: [implicit_bellhammer]
+  bind: on_equip
+  tags: [weapon, set]

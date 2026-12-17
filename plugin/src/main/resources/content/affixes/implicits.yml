@@ -1,0 +1,112 @@
+# RESONA item content. Format: docs/modules/item.md
+# 고정(내재) 접사: 무기 종류/방어구 종류/장신구별.
+
+implicit_greatsword:
+  kind: implicit
+  stat: physical_damage_percent
+  group: implicit_greatsword
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.051, max: 0.06}
+  - {ilvl: 50, min: 0.068, max: 0.08}
+  - {ilvl: 75, min: 0.085, max: 0.1}
+  - {ilvl: 100, min: 0.102, max: 0.12}
+
+implicit_bow:
+  kind: implicit
+  stat: crit_chance
+  group: implicit_bow
+  tiers:
+  - {ilvl: 1, min: 0.017, max: 0.02}
+  - {ilvl: 25, min: 0.021, max: 0.025}
+  - {ilvl: 50, min: 0.025, max: 0.03}
+  - {ilvl: 75, min: 0.034, max: 0.04}
+  - {ilvl: 100, min: 0.043, max: 0.05}
+
+implicit_staff:
+  kind: implicit
+  stat: magic_damage_percent
+  group: implicit_staff
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.051, max: 0.06}
+  - {ilvl: 50, min: 0.068, max: 0.08}
+  - {ilvl: 75, min: 0.085, max: 0.1}
+  - {ilvl: 100, min: 0.102, max: 0.12}
+
+implicit_bellhammer:
+  kind: implicit
+  stat: holy_damage_percent
+  group: implicit_bellhammer
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.051, max: 0.06}
+  - {ilvl: 50, min: 0.068, max: 0.08}
+  - {ilvl: 75, min: 0.085, max: 0.1}
+  - {ilvl: 100, min: 0.102, max: 0.12}
+
+implicit_heavy:
+  kind: implicit
+  stat: max_health
+  group: implicit_heavy
+  tiers:
+  - {ilvl: 1, min: 20, max: 24}
+  - {ilvl: 25, min: 102, max: 120}
+  - {ilvl: 50, min: 255, max: 300}
+  - {ilvl: 75, min: 442, max: 520}
+  - {ilvl: 100, min: 646, max: 760}
+
+implicit_light:
+  kind: implicit
+  stat: dodge_chance
+  group: implicit_light
+  tiers:
+  - {ilvl: 1, min: 0.009, max: 0.01}
+  - {ilvl: 25, min: 0.013, max: 0.015}
+  - {ilvl: 50, min: 0.017, max: 0.02}
+  - {ilvl: 75, min: 0.021, max: 0.025}
+  - {ilvl: 100, min: 0.025, max: 0.03}
+
+implicit_robe:
+  kind: implicit
+  stat: max_mana
+  group: implicit_robe
+  tiers:
+  - {ilvl: 1, min: 8, max: 10}
+  - {ilvl: 25, min: 26, max: 30}
+  - {ilvl: 50, min: 51, max: 60}
+  - {ilvl: 75, min: 76, max: 90}
+  - {ilvl: 100, min: 102, max: 120}
+
+implicit_ring:
+  kind: implicit
+  stat: crit_damage
+  group: implicit_ring
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.051, max: 0.06}
+  - {ilvl: 50, min: 0.068, max: 0.08}
+  - {ilvl: 75, min: 0.085, max: 0.1}
+  - {ilvl: 100, min: 0.102, max: 0.12}
+
+implicit_amulet:
+  kind: implicit
+  stat: max_health
+  group: implicit_amulet
+  tiers:
+  - {ilvl: 1, min: 26, max: 30}
+  - {ilvl: 25, min: 128, max: 150}
+  - {ilvl: 50, min: 306, max: 360}
+  - {ilvl: 75, min: 510, max: 600}
+  - {ilvl: 100, min: 765, max: 900}
+
+implicit_relic:
+  kind: implicit
+  stat: skill_damage_percent
+  group: implicit_relic
+  tiers:
+  - {ilvl: 1, min: 0.025, max: 0.03}
+  - {ilvl: 25, min: 0.043, max: 0.05}
+  - {ilvl: 50, min: 0.051, max: 0.06}
+  - {ilvl: 75, min: 0.068, max: 0.08}
+  - {ilvl: 100, min: 0.085, max: 0.1}

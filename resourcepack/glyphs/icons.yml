@@ -1,0 +1,7 @@
+# Inline icons for chat, lore and menu text (font resona:icons).
+# 8 px icons sit on the text baseline like a capital letter: ascent 7, height 8.
+font: icons
+defaults: {ascent: 7}
+glyphs:
+  icon.currency.gold: {sprite: icon/currency/gold}
+  icon.currency.shard: {sprite: icon/currency/shard}

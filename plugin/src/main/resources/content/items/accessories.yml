@@ -1,0 +1,314 @@
+# RESONA item content. Format: docs/modules/item.md
+# 반지/목걸이/유물: 구간별.
+
+ring_fields:
+  name: 들판의 구리 반지
+  category: accessory
+  slot: ring
+  item_level: [1, 11]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, fields]
+
+amulet_fields:
+  name: 바람 부적
+  category: accessory
+  slot: amulet
+  item_level: [1, 11]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, fields]
+
+relic_fields:
+  name: 노래하는 조개껍데기
+  category: relic
+  item_level: [1, 11]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 귀에 대면 들판의 바람 소리가 들린다.
+  tags: [relic, fields]
+
+ring_rustwood:
+  name: 톱니 반지
+  category: accessory
+  slot: ring
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, rustwood]
+
+amulet_rustwood:
+  name: 녹철 펜던트
+  category: accessory
+  slot: amulet
+  item_level: [12, 24]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, rustwood]
+
+relic_rustwood:
+  name: 녹슨 태엽
+  category: relic
+  item_level: [12, 24]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 아직도 아주 느리게 돌아간다.
+  tags: [relic, rustwood]
+
+ring_dunes:
+  name: 프리즘 반지
+  category: accessory
+  slot: ring
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, dunes]
+
+amulet_dunes:
+  name: 모래시계 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [25, 39]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, dunes]
+
+relic_dunes:
+  name: 프리즘 렌즈
+  category: relic
+  item_level: [25, 39]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 들여다보면 같은 풍경이 일곱 번 보인다.
+  tags: [relic, dunes]
+
+ring_tundra:
+  name: 서리꽃 반지
+  category: accessory
+  slot: ring
+  item_level: [40, 54]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, tundra]
+
+amulet_tundra:
+  name: 얼음 눈물 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [40, 54]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, tundra]
+
+relic_tundra:
+  name: 얼어붙은 음표
+  category: relic
+  item_level: [40, 54]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 얼음 속에 한 음이 갇혀 있다.
+  tags: [relic, tundra]
+
+ring_mire:
+  name: 잿불 반지
+  category: accessory
+  slot: ring
+  item_level: [55, 69]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, mire]
+
+amulet_mire:
+  name: 잿빛 성물함
+  category: accessory
+  slot: amulet
+  item_level: [55, 69]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, mire]
+
+relic_mire:
+  name: 그을린 종추
+  category: relic
+  item_level: [55, 69]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 늪에 가라앉은 종에서 떨어져 나왔다.
+  tags: [relic, mire]
+
+ring_deep:
+  name: 심연의 반지
+  category: accessory
+  slot: ring
+  item_level: [70, 84]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, deep]
+
+amulet_deep:
+  name: 심연의 눈 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [70, 84]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, deep]
+
+relic_deep:
+  name: 공허의 파편
+  category: relic
+  item_level: [70, 84]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 손에 쥐면 주변의 소리가 사라진다.
+  tags: [relic, deep]
+
+ring_belfry:
+  name: 종탑 인장 반지
+  category: accessory
+  slot: ring
+  item_level: [85, 99]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, belfry]
+
+amulet_belfry:
+  name: 종의 심장 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [85, 99]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, belfry]
+
+relic_belfry:
+  name: 침묵교단 성유물
+  category: relic
+  item_level: [85, 99]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 교단의 문양이 손끝에서 미지근하게 떨린다.
+  tags: [relic, belfry]
+
+ring_resonant:
+  name: 공명의 고리
+  category: accessory
+  slot: ring
+  item_level: [100, 150]
+  rarity: rolled
+  material: iron_nugget
+  sell_value: 15
+  implicits: [implicit_ring]
+  random_drop: true
+  drop_weight: 6
+  tags: [accessory, resonant]
+
+amulet_resonant:
+  name: 공명의 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [100, 150]
+  rarity: rolled
+  material: amethyst_shard
+  sell_value: 18
+  implicits: [implicit_amulet]
+  random_drop: true
+  drop_weight: 4
+  tags: [accessory, resonant]
+
+relic_resonant:
+  name: 공명의 핵
+  category: relic
+  item_level: [100, 150]
+  rarity: rolled
+  material: echo_shard
+  sell_value: 18
+  implicits: [implicit_relic]
+  random_drop: true
+  drop_weight: 3
+  flavor: 세계의 박동과 같은 속도로 맥동한다.
+  tags: [relic, resonant]

@@ -1,0 +1,18 @@
+# icon.currency.gold - 8x8 inline coin. Light from the top-left; a vertical sheen line sells the
+# metal at 1x. Outline ink.1 all round (icons sit on arbitrary chat/lore backgrounds).
+keys:
+  o: ink.1
+  "5": gold.5
+  "4": gold.4
+  "3": gold.3
+  "2": gold.2
+  "1": gold.1
+pixels: |
+  ..oooo..
+  .o4553o.
+  o453332o
+  o453321o
+  o453321o
+  o432221o
+  .o3221o.
+  ..oooo..

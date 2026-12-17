@@ -1,0 +1,41 @@
+# RESONA master palette. Single source of truth for every authored pixel.
+# Ramps run dark -> light (index 0 = darkest). Reference a color as "<ramp>.<index>"
+# (e.g. ink.1) in sprites and generators. See docs/ART.md for usage rules.
+# Values marked "= Palette.X" must stay identical to gg.resona.core.text.Palette.
+
+core:
+  ink:      ["#0d0a09", "#1b1512", "#241d19", "#2e2520", "#3b3029", "#4d4037", "#64564a"]   # ink.1 = universal outline
+  parch:    ["#5c4433", "#866649", "#ad8d66", "#cfb68b", "#e6d6b0", "#f6eedb"]
+  gold:     ["#3d2412", "#6e3f1a", "#a2682a", "#d09a42", "#f2c46d", "#fde9a8"]              # gold.4 = Palette.PRIMARY
+  cyan:     ["#0c2433", "#164a5e", "#237c92", "#47b2c8", "#7fd6e8", "#c9f6ff"]              # cyan.4 = Palette.SECONDARY
+  vio:      ["#1a0d2b", "#36195a", "#5d3490", "#8f5fd0", "#c89bff", "#eadaff"]              # vio.4  = Palette.ACCENT
+  ui:       ["#2b2722", "#5e594f", "#9a9384", "#ede6d6"]                                    # DARK, DIM, MUTED, TEXT
+  feedback: ["#f0605a", "#f5a84b", "#8be07a", "#7fb8f0"]                                    # ERROR, WARNING, SUCCESS, INFO
+  hp:       ["#5e0f1c", "#a3222f", "#e5484d", "#ff9e8f"]                                    # hp.2 = Palette.HP
+  mp:       ["#12305e", "#2563b0", "#4aa3f0", "#b0e0ff"]                                    # mp.2 = Palette.MP
+  xp:       ["#173f33", "#3f8a43", "#9be15d", "#e6f7a3"]                                    # xp.2 = Palette.XP
+  currency: ["#ffd15c", "#9ee7f5"]                                                          # Palette.GOLD, Palette.SHARD (text colors)
+
+rarity:
+  common:    ["#3f3b35", "#857f73", "#d9d4c7", "#f7f4ec"]
+  uncommon:  ["#173f22", "#36873c", "#6ed36a", "#c4f2aa"]
+  rare:      ["#11295a", "#285fb5", "#4fa3ff", "#b8deff"]
+  epic:      ["#2a104f", "#6831ad", "#b46cff", "#e6ccff"]
+  legendary: ["#542006", "#b0540c", "#ff9a2e", "#ffdc8f"]
+  mythic:    ["#520c26", "#ad214c", "#ff4f7a", "#ffb8c6"]
+  set:       ["#0a4238", "#1d9176", "#3ee0b0", "#b8fbe6"]
+
+element:
+  physical:  ["#9c9384", "#e8e1d3", "#fffaf0"]
+  fire:      ["#a3341a", "#ff7a3d", "#ffc47c"]
+  frost:     ["#3b82b5", "#8fdcff", "#e3f8ff"]
+  lightning: ["#b0820f", "#ffe45c", "#fff8c6"]
+  void:      ["#5731a3", "#a978ff", "#ddcaff"]
+  holy:      ["#c49c45", "#fff2b0", "#fffdf2"]
+
+material:
+  steel:   ["#262b31", "#525c66", "#8b95a0", "#d0d7dd"]
+  bronze:  ["#3a2112", "#774824", "#b57a3c", "#e6b979"]
+  wood:    ["#2b1b11", "#583821", "#895d37", "#b98a58"]
+  leather: ["#2e1913", "#5c3323", "#8e593b", "#c08b63"]
+  cloth:   ["#361a22", "#6b323e", "#a5525b", "#d98f8a"]

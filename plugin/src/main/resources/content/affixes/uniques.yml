@@ -1,0 +1,301 @@
+# RESONA item content. Format: docs/modules/item.md
+# 고유 접사: 전설 무기 전용 + 신화 추가 접사 풀(weights 보유).
+
+mythic_resonance:
+  kind: unique
+  stat: skill_damage_percent
+  name: 공명 증폭
+  group: mythic_resonance
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.075, max: 0.09}
+  - {ilvl: 70, min: 0.09, max: 0.105}
+  - {ilvl: 80, min: 0.105, max: 0.12}
+  - {ilvl: 90, min: 0.12, max: 0.135}
+  - {ilvl: 100, min: 0.135, max: 0.15}
+
+mythic_echo:
+  kind: unique
+  stat: crit_damage
+  name: 메아리 일격
+  group: mythic_echo
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.2, max: 0.24}
+  - {ilvl: 70, min: 0.24, max: 0.28}
+  - {ilvl: 80, min: 0.28, max: 0.32}
+  - {ilvl: 90, min: 0.32, max: 0.36}
+  - {ilvl: 100, min: 0.36, max: 0.4}
+
+mythic_bulwark:
+  kind: unique
+  stat: damage_reduction
+  name: 불굴
+  group: mythic_bulwark
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.05, max: 0.06}
+  - {ilvl: 70, min: 0.06, max: 0.07}
+  - {ilvl: 80, min: 0.07, max: 0.08}
+  - {ilvl: 90, min: 0.08, max: 0.09}
+  - {ilvl: 100, min: 0.09, max: 0.1}
+
+mythic_vigor:
+  kind: unique
+  stat: health_percent
+  name: 생명의 울림
+  group: mythic_vigor
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.075, max: 0.09}
+  - {ilvl: 70, min: 0.09, max: 0.105}
+  - {ilvl: 80, min: 0.105, max: 0.12}
+  - {ilvl: 90, min: 0.12, max: 0.135}
+  - {ilvl: 100, min: 0.135, max: 0.15}
+
+mythic_haste:
+  kind: unique
+  stat: cooldown_reduction
+  name: 시간 왜곡
+  group: mythic_haste
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.05, max: 0.06}
+  - {ilvl: 70, min: 0.06, max: 0.07}
+  - {ilvl: 80, min: 0.07, max: 0.08}
+  - {ilvl: 90, min: 0.08, max: 0.09}
+  - {ilvl: 100, min: 0.09, max: 0.1}
+
+mythic_fortune:
+  kind: unique
+  stat: item_find
+  name: 행운의 종소리
+  group: mythic_fortune
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.15, max: 0.18}
+  - {ilvl: 70, min: 0.18, max: 0.21}
+  - {ilvl: 80, min: 0.21, max: 0.24}
+  - {ilvl: 90, min: 0.24, max: 0.27}
+  - {ilvl: 100, min: 0.27, max: 0.3}
+
+mythic_ruin:
+  kind: unique
+  stat: damage_percent
+  name: 파멸의 화음
+  group: mythic_ruin
+  weights: {any: 10}
+  tiers:
+  - {ilvl: 60, min: 0.075, max: 0.09}
+  - {ilvl: 70, min: 0.09, max: 0.105}
+  - {ilvl: 80, min: 0.105, max: 0.12}
+  - {ilvl: 90, min: 0.12, max: 0.135}
+  - {ilvl: 100, min: 0.135, max: 0.15}
+
+unique_first_toll_1:
+  kind: unique
+  stat: physical_damage_percent
+  group: physical_damage_percent
+  tiers:
+  - {ilvl: 25, min: 0.178, max: 0.21}
+  - {ilvl: 70, min: 0.217, max: 0.255}
+  - {ilvl: 100, min: 0.255, max: 0.3}
+
+unique_first_toll_2:
+  kind: unique
+  stat: crit_damage
+  group: crit_damage
+  tiers:
+  - {ilvl: 25, min: 0.268, max: 0.315}
+  - {ilvl: 70, min: 0.325, max: 0.383}
+  - {ilvl: 100, min: 0.383, max: 0.45}
+
+unique_frozen_vow_1:
+  kind: unique
+  stat: frost_damage_percent
+  group: frost_damage_percent
+  tiers:
+  - {ilvl: 40, min: 0.208, max: 0.245}
+  - {ilvl: 70, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_frozen_vow_2:
+  kind: unique
+  stat: damage_reduction
+  group: damage_reduction
+  tiers:
+  - {ilvl: 40, min: 0.048, max: 0.056}
+  - {ilvl: 70, min: 0.058, max: 0.068}
+  - {ilvl: 100, min: 0.068, max: 0.08}
+
+unique_bellsplitter_1:
+  kind: unique
+  stat: damage_percent
+  group: damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.181, max: 0.212}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_bellsplitter_2:
+  kind: unique
+  stat: elite_damage_percent
+  group: elite_damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_whisper_of_wind_1:
+  kind: unique
+  stat: attack_speed_percent
+  group: attack_speed_percent
+  tiers:
+  - {ilvl: 25, min: 0.119, max: 0.14}
+  - {ilvl: 70, min: 0.145, max: 0.17}
+  - {ilvl: 100, min: 0.17, max: 0.2}
+
+unique_whisper_of_wind_2:
+  kind: unique
+  stat: move_speed_percent
+  group: move_speed_percent
+  tiers:
+  - {ilvl: 25, min: 0.059, max: 0.07}
+  - {ilvl: 70, min: 0.072, max: 0.085}
+  - {ilvl: 100, min: 0.085, max: 0.1}
+
+unique_glass_tear_1:
+  kind: unique
+  stat: crit_chance
+  group: crit_chance
+  tiers:
+  - {ilvl: 55, min: 0.059, max: 0.07}
+  - {ilvl: 70, min: 0.072, max: 0.085}
+  - {ilvl: 100, min: 0.085, max: 0.1}
+
+unique_glass_tear_2:
+  kind: unique
+  stat: lightning_damage_percent
+  group: lightning_damage_percent
+  tiers:
+  - {ilvl: 55, min: 0.208, max: 0.245}
+  - {ilvl: 70, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_silent_volley_1:
+  kind: unique
+  stat: skill_damage_percent
+  group: skill_damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.181, max: 0.212}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_silent_volley_2:
+  kind: unique
+  stat: armor_penetration
+  group: armor_penetration
+  tiers:
+  - {ilvl: 85, min: 0.145, max: 0.17}
+  - {ilvl: 100, min: 0.17, max: 0.2}
+
+unique_prism_heart_1:
+  kind: unique
+  stat: magic_damage_percent
+  group: magic_damage_percent
+  tiers:
+  - {ilvl: 25, min: 0.178, max: 0.21}
+  - {ilvl: 70, min: 0.217, max: 0.255}
+  - {ilvl: 100, min: 0.255, max: 0.3}
+
+unique_prism_heart_2:
+  kind: unique
+  stat: cooldown_reduction
+  group: cooldown_reduction
+  tiers:
+  - {ilvl: 25, min: 0.048, max: 0.056}
+  - {ilvl: 70, min: 0.058, max: 0.068}
+  - {ilvl: 100, min: 0.068, max: 0.08}
+
+unique_ashen_hymn_1:
+  kind: unique
+  stat: fire_damage_percent
+  group: fire_damage_percent
+  tiers:
+  - {ilvl: 55, min: 0.208, max: 0.245}
+  - {ilvl: 70, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_ashen_hymn_2:
+  kind: unique
+  stat: max_mana
+  group: max_mana
+  tiers:
+  - {ilvl: 55, min: 131, max: 154}
+  - {ilvl: 70, min: 159, max: 187}
+  - {ilvl: 100, min: 187, max: 220}
+
+unique_eye_of_hollow_1:
+  kind: unique
+  stat: void_damage_percent
+  group: void_damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.289, max: 0.34}
+  - {ilvl: 100, min: 0.34, max: 0.4}
+
+unique_eye_of_hollow_2:
+  kind: unique
+  stat: crit_damage
+  group: crit_damage
+  tiers:
+  - {ilvl: 85, min: 0.361, max: 0.425}
+  - {ilvl: 100, min: 0.425, max: 0.5}
+
+unique_dawn_bell_1:
+  kind: unique
+  stat: holy_damage_percent
+  group: holy_damage_percent
+  tiers:
+  - {ilvl: 25, min: 0.178, max: 0.21}
+  - {ilvl: 70, min: 0.217, max: 0.255}
+  - {ilvl: 100, min: 0.255, max: 0.3}
+
+unique_dawn_bell_2:
+  kind: unique
+  stat: healing_percent
+  group: healing_percent
+  tiers:
+  - {ilvl: 25, min: 0.149, max: 0.175}
+  - {ilvl: 70, min: 0.181, max: 0.212}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_mire_requiem_1:
+  kind: unique
+  stat: damage_percent
+  group: damage_percent
+  tiers:
+  - {ilvl: 55, min: 0.119, max: 0.14}
+  - {ilvl: 70, min: 0.145, max: 0.17}
+  - {ilvl: 100, min: 0.17, max: 0.2}
+
+unique_mire_requiem_2:
+  kind: unique
+  stat: life_steal
+  group: life_steal
+  tiers:
+  - {ilvl: 55, min: 0.036, max: 0.042}
+  - {ilvl: 70, min: 0.043, max: 0.051}
+  - {ilvl: 100, min: 0.051, max: 0.06}
+
+unique_last_toll_1:
+  kind: unique
+  stat: skill_damage_percent
+  group: skill_damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.181, max: 0.212}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_last_toll_2:
+  kind: unique
+  stat: cooldown_reduction
+  group: cooldown_reduction
+  tiers:
+  - {ilvl: 85, min: 0.072, max: 0.085}
+  - {ilvl: 100, min: 0.085, max: 0.1}

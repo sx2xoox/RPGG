@@ -1,0 +1,118 @@
+package gg.resona.item.render;
+
+import gg.resona.item.model.ArmorType;
+import gg.resona.item.model.ConsumeSpec;
+import gg.resona.item.model.EquipSlot;
+import gg.resona.item.model.ItemDef;
+import gg.resona.item.model.Rarity;
+import io.papermc.paper.datacomponent.DataComponentType;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Consumable;
+import io.papermc.paper.datacomponent.item.Equippable;
+import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
+import io.papermc.paper.datacomponent.item.ItemLore;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
+import io.papermc.paper.datacomponent.item.UseCooldown;
+import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+import java.util.Set;
+
+/** Applies the data components of a custom item. Vanilla attributes, durability and tooltip noise are removed. */
+public final class ItemStacks {
+    private ItemStacks() {
+    }
+
+    private static final Set<DataComponentType> HIDDEN = Set.of(
+            DataComponentTypes.ATTRIBUTE_MODIFIERS, DataComponentTypes.ENCHANTMENTS, DataComponentTypes.STORED_ENCHANTMENTS,
+            DataComponentTypes.UNBREAKABLE, DataComponentTypes.DYED_COLOR, DataComponentTypes.TRIM,
+            DataComponentTypes.POTION_CONTENTS, DataComponentTypes.BANNER_PATTERNS, DataComponentTypes.BASE_COLOR,
+            DataComponentTypes.CAN_BREAK, DataComponentTypes.CAN_PLACE_ON);
+
+    public static Material material(ItemDef def) {
+        Material m = Material.matchMaterial(def.material());
+        return m == null ? Material.PAPER : m;
+    }
+
+    public static ItemStack base(ItemDef def, int amount) {
+        return ItemStack.of(material(def), Math.clamp(amount, 1, def.stackSize()));
+    }
+
+    public static void apply(ItemStack s, ItemDef def, Rarity rarity, int enhance, Component name, List<Component> lore) {
+        s.unsetData(DataComponentTypes.CUSTOM_NAME);
+        s.setData(DataComponentTypes.ITEM_NAME, name);
+        s.setData(DataComponentTypes.LORE, ItemLore.lore(lore));
+        s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", def.model()));
+        s.setData(DataComponentTypes.TOOLTIP_STYLE, Key.key("resona", def.setId() != null ? "set" : rarity.id()));
+        s.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().hiddenComponents(HIDDEN).build());
+        s.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.itemAttributes().build());
+        s.setData(DataComponentTypes.MAX_STACK_SIZE, def.stackSize());
+        s.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, def.glint() || rarity == Rarity.MYTHIC || enhance >= 10);
+        s.unsetData(DataComponentTypes.ENCHANTMENTS);
+        s.unsetData(DataComponentTypes.ENCHANTABLE);
+        s.unsetData(DataComponentTypes.REPAIRABLE);
+        s.unsetData(DataComponentTypes.TOOL);
+        s.unsetData(DataComponentTypes.MAX_DAMAGE);
+        s.unsetData(DataComponentTypes.DAMAGE);
+        s.unsetData(DataComponentTypes.FOOD);
+        s.unsetData(DataComponentTypes.USE_REMAINDER);
+        s.unsetData(DataComponentTypes.POTION_CONTENTS);
+        s.unsetData(DataComponentTypes.DEATH_PROTECTION);
+        s.unsetData(DataComponentTypes.GLIDER);
+
+        if (def.slot() != null && def.slot().isArmor() && def.equipmentAsset() != null) {
+            s.setData(DataComponentTypes.EQUIPPABLE, Equippable.equippable(bukkitSlot(def.slot()))
+                    .assetId(Key.key("resona", def.equipmentAsset()))
+                    .equipSound(equipSound(def.armorType()))
+                    .dispensable(false)
+                    .damageOnHurt(false)
+                    .swappable(true)
+                    .build());
+        } else {
+            s.unsetData(DataComponentTypes.EQUIPPABLE);
+        }
+
+        ConsumeSpec c = def.consume();
+        if (c != null) {
+            s.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                    .consumeSeconds((float) c.useSeconds())
+                    .animation(ItemUseAnimation.DRINK)
+                    .sound(Sound.ENTITY_GENERIC_DRINK)
+                    .hasConsumeParticles(false)
+                    .build());
+            s.setData(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown((float) c.cooldownSeconds())
+                    .cooldownGroup(cooldownGroup(c)).build());
+        } else {
+            s.unsetData(DataComponentTypes.CONSUMABLE);
+            s.unsetData(DataComponentTypes.USE_COOLDOWN);
+        }
+    }
+
+    public static Key cooldownGroup(ConsumeSpec c) {
+        return Key.key("resona", "cooldown/" + c.group());
+    }
+
+    public static org.bukkit.inventory.EquipmentSlot bukkitSlot(EquipSlot slot) {
+        return switch (slot) {
+            case HELMET -> org.bukkit.inventory.EquipmentSlot.HEAD;
+            case CHEST -> org.bukkit.inventory.EquipmentSlot.CHEST;
+            case LEGS -> org.bukkit.inventory.EquipmentSlot.LEGS;
+            case BOOTS -> org.bukkit.inventory.EquipmentSlot.FEET;
+            default -> org.bukkit.inventory.EquipmentSlot.HAND;
+        };
+    }
+
+    private static Sound equipSound(ArmorType type) {
+        if (type == null) return Sound.ITEM_ARMOR_EQUIP_GENERIC;
+        return switch (type) {
+            case HEAVY -> Sound.ITEM_ARMOR_EQUIP_IRON;
+            case LIGHT -> Sound.ITEM_ARMOR_EQUIP_LEATHER;
+            case ROBE -> Sound.ITEM_ARMOR_EQUIP_GENERIC;
+        };
+    }
+}

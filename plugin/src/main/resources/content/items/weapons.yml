@@ -1,0 +1,418 @@
+# RESONA item content. Format: docs/modules/item.md
+# 무기: 4직업 x 8구간 (아이템 레벨 1/12/25/40/55/70/85/100).
+
+greatsword_fields:
+  name: 개척민의 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [1, 11]
+  rarity: rolled
+  material: stone_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 들판 개척민들이 들쥐 떼를 베어 내던 투박한 날.
+  tags: [weapon, fields]
+
+greatsword_rustwood:
+  name: 녹철 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 녹이 슬어도 무게만큼은 정직하다.
+  tags: [weapon, rustwood]
+
+greatsword_dunes:
+  name: 유리날 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 모래가 녹아 굳은 칼날에 햇빛이 갈라진다.
+  tags: [weapon, dunes]
+
+greatsword_tundra:
+  name: 서리강철 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 휘두를 때마다 소리가 얼어붙는다.
+  tags: [weapon, tundra]
+
+greatsword_mire:
+  name: 잿빛 처형검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 늪에 가라앉은 종의 쇳물로 벼렸다고 한다.
+  tags: [weapon, mire]
+
+greatsword_deep:
+  name: 공허강철 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 칼날 너머로 아무것도 비치지 않는다.
+  tags: [weapon, deep]
+
+greatsword_belfry:
+  name: 종탑 수호자의 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 종탑을 지키던 자들은 마지막 순간까지 이 검을 놓지 않았다.
+  tags: [weapon, belfry]
+
+greatsword_resonant:
+  name: 공명의 대검
+  category: weapon
+  weapon_type: greatsword
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_greatsword]
+  random_drop: true
+  flavor: 검신이 공명할 때, 세계의 박동이 손끝에 닿는다.
+  tags: [weapon, resonant]
+
+bow_fields:
+  name: 들판 사냥꾼의 단궁
+  category: weapon
+  weapon_type: bow
+  item_level: [1, 11]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 바람결을 읽는 법부터 가르쳐 주는 활.
+  tags: [weapon, fields]
+
+bow_rustwood:
+  name: 덩굴나무 장궁
+  category: weapon
+  weapon_type: bow
+  item_level: [12, 24]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 금속으로 변한 덩굴이 여전히 휘어진다.
+  tags: [weapon, rustwood]
+
+bow_dunes:
+  name: 사구 반곡궁
+  category: weapon
+  weapon_type: bow
+  item_level: [25, 39]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 시위를 당기면 유리 모래가 노래한다.
+  tags: [weapon, dunes]
+
+bow_tundra:
+  name: 설원 사냥궁
+  category: weapon
+  weapon_type: bow
+  item_level: [40, 54]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 눈보라 속에서도 화살 소리는 들리지 않는다.
+  tags: [weapon, tundra]
+
+bow_mire:
+  name: 늪지기의 장궁
+  category: weapon
+  weapon_type: bow
+  item_level: [55, 69]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 재가 섞인 늪 바람이 화살을 밀어 준다.
+  tags: [weapon, mire]
+
+bow_deep:
+  name: 심연 촉수궁
+  category: weapon
+  weapon_type: bow
+  item_level: [70, 84]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 심연에서 건진 촉수를 시위로 삼았다.
+  tags: [weapon, deep]
+
+bow_belfry:
+  name: 종탑 저격궁
+  category: weapon
+  weapon_type: bow
+  item_level: [85, 99]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 종탑 꼭대기에서 하늘섬 너머를 겨누던 활.
+  tags: [weapon, belfry]
+
+bow_resonant:
+  name: 공명의 장궁
+  category: weapon
+  weapon_type: bow
+  item_level: [100, 150]
+  rarity: rolled
+  material: bow
+  sell_value: 12
+  implicits: [implicit_bow]
+  random_drop: true
+  flavor: 화살이 떠나는 순간, 공명이 길을 연다.
+  tags: [weapon, resonant]
+
+staff_fields:
+  name: 견습생의 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [1, 11]
+  rarity: rolled
+  material: stick
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 초심자의 손에서도 불씨 하나쯤은 피운다.
+  tags: [weapon, fields]
+
+staff_rustwood:
+  name: 톱니가지 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [12, 24]
+  rarity: rolled
+  material: stick
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 톱니 모양 가지 끝에서 작은 불꽃이 튄다.
+  tags: [weapon, rustwood]
+
+staff_dunes:
+  name: 프리즘 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [25, 39]
+  rarity: rolled
+  material: blaze_rod
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 빛을 일곱 갈래로 나누는 프리즘이 박혀 있다.
+  tags: [weapon, dunes]
+
+staff_tundra:
+  name: 무음 수정 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [40, 54]
+  rarity: rolled
+  material: blaze_rod
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 수정 속에 갇힌 소리가 가끔 속삭인다.
+  tags: [weapon, tundra]
+
+staff_mire:
+  name: 재불꽃 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [55, 69]
+  rarity: rolled
+  material: blaze_rod
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 꺼지지 않는 재불꽃이 지팡이 끝에서 일렁인다.
+  tags: [weapon, mire]
+
+staff_deep:
+  name: 심연 사제의 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [70, 84]
+  rarity: rolled
+  material: breeze_rod
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 심연 사제들은 이것으로 별빛을 지웠다.
+  tags: [weapon, deep]
+
+staff_belfry:
+  name: 침묵교단 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [85, 99]
+  rarity: rolled
+  material: breeze_rod
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 침묵교단의 주문은 소리 없이 완성된다.
+  tags: [weapon, belfry]
+
+staff_resonant:
+  name: 공명의 지팡이
+  category: weapon
+  weapon_type: staff
+  item_level: [100, 150]
+  rarity: rolled
+  material: breeze_rod
+  sell_value: 12
+  implicits: [implicit_staff]
+  random_drop: true
+  flavor: 공명의 흐름을 그대로 움켜쥔 지팡이.
+  tags: [weapon, resonant]
+
+bellhammer_fields:
+  name: 수련사제의 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [1, 11]
+  rarity: rolled
+  material: stone_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 수련사제는 이 망치로 첫 종을 친다.
+  tags: [weapon, fields]
+
+bellhammer_rustwood:
+  name: 녹철 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 녹슨 종소리라도 상처는 아문다.
+  tags: [weapon, rustwood]
+
+bellhammer_dunes:
+  name: 모래유리 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 모래유리 종이 울리면 사구의 망령이 물러선다.
+  tags: [weapon, dunes]
+
+bellhammer_tundra:
+  name: 서리종 망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 얼어붙은 종은 단 한 번, 맑게 운다.
+  tags: [weapon, tundra]
+
+bellhammer_mire:
+  name: 그을린 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 타 버린 종소리가 아직 망치 속에 남아 있다.
+  tags: [weapon, mire]
+
+bellhammer_deep:
+  name: 공허울림 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 울림이 심연의 바닥까지 닿는다.
+  tags: [weapon, deep]
+
+bellhammer_belfry:
+  name: 종탑 심판 망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 종탑의 심판은 언제나 한 번의 종소리로 끝났다.
+  tags: [weapon, belfry]
+
+bellhammer_resonant:
+  name: 공명의 종망치
+  category: weapon
+  weapon_type: bellhammer
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_axe
+  sell_value: 12
+  implicits: [implicit_bellhammer]
+  random_drop: true
+  flavor: 망치가 닿는 곳마다 공명이 피어난다.
+  tags: [weapon, resonant]

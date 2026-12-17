@@ -1,0 +1,46 @@
+# Harness self-test: joins, waits for terrain, captures HUD, F3 stats, player inventory,
+# a chest GUI and a Korean chat line (unicode key injection).
+name: smoke
+client: {size: 1280x720, gui_scale: 2, install_pack: auto, render_distance: 4}
+server:
+  op: true
+steps:
+  - wait_join: 300
+  - server:
+      - time set noon
+      - weather clear
+      - gamemode survival {player}
+      - clear {player}
+      - give {player} iron_sword
+      - give {player} bread 12
+      - give {player} torch 32
+      - execute as {player} at @s align xyz run tp @s ~0.5 ~ ~0.5 0 10
+  - wait_world: 180
+  - clear_chat
+  - screenshot: hud
+  - f3_snapshot: debug
+  - key: e
+  - wait: 2
+  - move: [8, 8]              # park the cursor so no tooltip covers the GUI
+  - wait: 1
+  - screenshot: inventory
+  - key: Escape
+  - wait: 1
+  - server:
+      - execute at {player} run setblock ~ ~ ~2 chest[facing=north]
+      - execute at {player} run item replace block ~ ~ ~2 container.0 with diamond 5
+      - execute at {player} run item replace block ~ ~ ~2 container.13 with golden_apple 2
+  - look: [0, 29]
+  - wait: 3
+  - clear_chat
+  - click: right
+  - wait: 2
+  - move: [8, 8]
+  - wait: 1
+  - screenshot: chest
+  - key: Escape
+  - wait: 1
+  - chat: "울림의 세계 QA 123"
+  - wait: 2
+  - screenshot: {name: chat_korean, crop: [0, 520, 700, 720]}
+  - server: execute at {player} run setblock ~ ~ ~2 air   # leave the shared test world as found

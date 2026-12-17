@@ -1,0 +1,15 @@
+# Menu backgrounds (font resona:menu). Each glyph covers the whole chest GUI (176 x 18*rows+113).
+# ascent 13: glyph top = title y (6) + 7 - 13 = GUI top (docs/ART.md §9). Drawn by tools/pack/gen/menus.py;
+# slot maps for the specialised layouts are in docs/ART.md "메뉴 레이아웃".
+font: menu
+defaults: {ascent: 13}
+glyphs:
+  menu.bg.generic_1: {gen: menu/generic_1}
+  menu.bg.generic_2: {gen: menu/generic_2}
+  menu.bg.generic_3: {gen: menu/generic_3}
+  menu.bg.generic_4: {gen: menu/generic_4}
+  menu.bg.generic_5: {gen: menu/generic_5}
+  menu.bg.generic_6: {gen: menu/generic_6}
+  menu.bg.confirm: {gen: menu/confirm}
+  menu.bg.equipment: {gen: menu/equipment}
+  menu.bg.main: {gen: menu/main}

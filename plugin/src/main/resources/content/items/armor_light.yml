@@ -1,0 +1,450 @@
+# RESONA item content. Format: docs/modules/item.md
+# 방어구 (light): 4부위 x 8구간.
+
+light_helmet_fields:
+  name: 들판 사냥꾼의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: fields_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, fields]
+
+light_chest_fields:
+  name: 들판 사냥꾼의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: fields_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, fields]
+
+light_legs_fields:
+  name: 들판 사냥꾼의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: fields_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, fields]
+
+light_boots_fields:
+  name: 들판 사냥꾼의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: fields_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, fields]
+
+light_helmet_rustwood:
+  name: 녹나무 껍질 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: rustwood_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, rustwood]
+
+light_chest_rustwood:
+  name: 녹나무 껍질 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: rustwood_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, rustwood]
+
+light_legs_rustwood:
+  name: 녹나무 껍질 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: rustwood_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, rustwood]
+
+light_boots_rustwood:
+  name: 녹나무 껍질 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: rustwood_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, rustwood]
+
+light_helmet_dunes:
+  name: 사구 유랑자의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: dunes_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, dunes]
+
+light_chest_dunes:
+  name: 사구 유랑자의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: dunes_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, dunes]
+
+light_legs_dunes:
+  name: 사구 유랑자의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: dunes_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, dunes]
+
+light_boots_dunes:
+  name: 사구 유랑자의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: dunes_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, dunes]
+
+light_helmet_tundra:
+  name: 설원 추적자의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: tundra_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, tundra]
+
+light_chest_tundra:
+  name: 설원 추적자의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: tundra_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, tundra]
+
+light_legs_tundra:
+  name: 설원 추적자의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: tundra_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, tundra]
+
+light_boots_tundra:
+  name: 설원 추적자의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: tundra_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, tundra]
+
+light_helmet_mire:
+  name: 늪지기의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: mire_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, mire]
+
+light_chest_mire:
+  name: 늪지기의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: mire_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, mire]
+
+light_legs_mire:
+  name: 늪지기의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: mire_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, mire]
+
+light_boots_mire:
+  name: 늪지기의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: mire_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, mire]
+
+light_helmet_deep:
+  name: 심연 잠행자의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: deep_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, deep]
+
+light_chest_deep:
+  name: 심연 잠행자의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: deep_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, deep]
+
+light_legs_deep:
+  name: 심연 잠행자의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: deep_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, deep]
+
+light_boots_deep:
+  name: 심연 잠행자의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: deep_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, deep]
+
+light_helmet_belfry:
+  name: 종탑 저격수의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: belfry_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, belfry]
+
+light_chest_belfry:
+  name: 종탑 저격수의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: belfry_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, belfry]
+
+light_legs_belfry:
+  name: 종탑 저격수의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: belfry_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, belfry]
+
+light_boots_belfry:
+  name: 종탑 저격수의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: belfry_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, belfry]
+
+light_helmet_resonant:
+  name: 공명 사냥꾼의 두건
+  category: armor
+  slot: helmet
+  armor_type: light
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_helmet
+  equipment_asset: resonant_light
+  sell_value: 7
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, resonant]
+
+light_chest_resonant:
+  name: 공명 사냥꾼의 가죽 조끼
+  category: armor
+  slot: chest
+  armor_type: light
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_chestplate
+  equipment_asset: resonant_light
+  sell_value: 10
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, resonant]
+
+light_legs_resonant:
+  name: 공명 사냥꾼의 가죽 바지
+  category: armor
+  slot: legs
+  armor_type: light
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_leggings
+  equipment_asset: resonant_light
+  sell_value: 9
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, resonant]
+
+light_boots_resonant:
+  name: 공명 사냥꾼의 가죽 장화
+  category: armor
+  slot: boots
+  armor_type: light
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather_boots
+  equipment_asset: resonant_light
+  sell_value: 6
+  implicits: [implicit_light]
+  random_drop: true
+  tags: [armor, resonant]

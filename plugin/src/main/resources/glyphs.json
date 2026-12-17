@@ -1,1 +1,578 @@
-{"glyphs":{}}
+{
+  "glyphs": {
+    "font.digits.0": {
+      "font": "resona:digits",
+      "char": "\ue000",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.0@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue000",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.0@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue000",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.0@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue000",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.1": {
+      "font": "resona:digits",
+      "char": "\ue001",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.1@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue001",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.1@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue001",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.1@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue001",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.2": {
+      "font": "resona:digits",
+      "char": "\ue002",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.2@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue002",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.2@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue002",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.2@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue002",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.3": {
+      "font": "resona:digits",
+      "char": "\ue003",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.3@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue003",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.3@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue003",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.3@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue003",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.4": {
+      "font": "resona:digits",
+      "char": "\ue004",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.4@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue004",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.4@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue004",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.4@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue004",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.5": {
+      "font": "resona:digits",
+      "char": "\ue005",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.5@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue005",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.5@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue005",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.5@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue005",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.6": {
+      "font": "resona:digits",
+      "char": "\ue006",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.6@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue006",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.6@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue006",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.6@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue006",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.7": {
+      "font": "resona:digits",
+      "char": "\ue007",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.7@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue007",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.7@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue007",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.7@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue007",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.8": {
+      "font": "resona:digits",
+      "char": "\ue008",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.8@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue008",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.8@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue008",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.8@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue008",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.9": {
+      "font": "resona:digits",
+      "char": "\ue009",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.9@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue009",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.9@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue009",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.9@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue009",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.colon": {
+      "font": "resona:digits",
+      "char": "\ue00a",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.colon@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue00a",
+      "width": 4,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.colon@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue00a",
+      "width": 4,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.colon@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue00a",
+      "width": 4,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.comma": {
+      "font": "resona:digits",
+      "char": "\ue00b",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.comma@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue00b",
+      "width": 4,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.comma@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue00b",
+      "width": 4,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.comma@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue00b",
+      "width": 4,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.dot": {
+      "font": "resona:digits",
+      "char": "\ue00c",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.dot@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue00c",
+      "width": 4,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.dot@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue00c",
+      "width": 4,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.dot@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue00c",
+      "width": 4,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.k": {
+      "font": "resona:digits",
+      "char": "\ue00d",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.k@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue00d",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.k@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue00d",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.k@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue00d",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.m": {
+      "font": "resona:digits",
+      "char": "\ue00e",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.m@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue00e",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.m@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue00e",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.m@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue00e",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.minus": {
+      "font": "resona:digits",
+      "char": "\ue00f",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.minus@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue00f",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.minus@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue00f",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.minus@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue00f",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.percent": {
+      "font": "resona:digits",
+      "char": "\ue010",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.percent@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue010",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.percent@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue010",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.percent@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue010",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.plus": {
+      "font": "resona:digits",
+      "char": "\ue011",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.plus@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue011",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.plus@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue011",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.plus@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue011",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.slash": {
+      "font": "resona:digits",
+      "char": "\ue012",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.slash@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue012",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.slash@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue012",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.slash@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue012",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "font.digits.x": {
+      "font": "resona:digits",
+      "char": "\ue013",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "font.digits.x@down12": {
+      "font": "resona:digits_down12",
+      "char": "\ue013",
+      "width": 6,
+      "height": 7,
+      "ascent": -6
+    },
+    "font.digits.x@up12": {
+      "font": "resona:digits_up12",
+      "char": "\ue013",
+      "width": 6,
+      "height": 7,
+      "ascent": 18
+    },
+    "font.digits.x@up24": {
+      "font": "resona:digits_up24",
+      "char": "\ue013",
+      "width": 6,
+      "height": 7,
+      "ascent": 30
+    },
+    "icon.currency.gold": {
+      "font": "resona:icons",
+      "char": "\ue000",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.currency.shard": {
+      "font": "resona:icons",
+      "char": "\ue001",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    }
+  }
+}

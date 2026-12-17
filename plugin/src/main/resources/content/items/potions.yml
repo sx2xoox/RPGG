@@ -1,0 +1,194 @@
+# RESONA item content. Format: docs/modules/item.md
+# 생명력/공명력 물약: 구간별.
+
+health_potion_fields:
+  name: 미약한 생명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/health_potion_1
+  stack: 16
+  required_level: 1
+  sell_value: 3
+  consume: {health_flat: 60, health_percent: 0.1, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_fields:
+  name: 미약한 공명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/mana_potion_1
+  stack: 16
+  required_level: 1
+  sell_value: 3
+  consume: {mana_flat: 30, mana_percent: 0.1, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_rustwood:
+  name: 작은 생명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/health_potion_2
+  stack: 16
+  required_level: 12
+  sell_value: 7
+  consume: {health_flat: 200, health_percent: 0.12, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_rustwood:
+  name: 작은 공명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/mana_potion_2
+  stack: 16
+  required_level: 12
+  sell_value: 7
+  consume: {mana_flat: 60, mana_percent: 0.12, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_dunes:
+  name: 평범한 생명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/health_potion_3
+  stack: 16
+  required_level: 25
+  sell_value: 11
+  consume: {health_flat: 380, health_percent: 0.14, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_dunes:
+  name: 평범한 공명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/mana_potion_3
+  stack: 16
+  required_level: 25
+  sell_value: 11
+  consume: {mana_flat: 90, mana_percent: 0.14, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_tundra:
+  name: 진한 생명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/health_potion_4
+  stack: 16
+  required_level: 40
+  sell_value: 15
+  consume: {health_flat: 600, health_percent: 0.16, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_tundra:
+  name: 진한 공명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/mana_potion_4
+  stack: 16
+  required_level: 40
+  sell_value: 15
+  consume: {mana_flat: 130, mana_percent: 0.16, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_mire:
+  name: 강력한 생명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/health_potion_5
+  stack: 16
+  required_level: 55
+  sell_value: 19
+  consume: {health_flat: 800, health_percent: 0.18, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_mire:
+  name: 강력한 공명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/mana_potion_5
+  stack: 16
+  required_level: 55
+  sell_value: 19
+  consume: {mana_flat: 170, mana_percent: 0.18, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_deep:
+  name: 고농축 생명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/health_potion_6
+  stack: 16
+  required_level: 70
+  sell_value: 23
+  consume: {health_flat: 1000, health_percent: 0.2, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_deep:
+  name: 고농축 공명력 물약
+  category: consumable
+  rarity: common
+  material: potion
+  model: consumable/mana_potion_6
+  stack: 16
+  required_level: 70
+  sell_value: 23
+  consume: {mana_flat: 210, mana_percent: 0.2, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_belfry:
+  name: 종탑의 생명력 물약
+  category: consumable
+  rarity: uncommon
+  material: potion
+  model: consumable/health_potion_7
+  stack: 16
+  required_level: 85
+  sell_value: 27
+  consume: {health_flat: 1200, health_percent: 0.22, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_belfry:
+  name: 종탑의 공명력 물약
+  category: consumable
+  rarity: uncommon
+  material: potion
+  model: consumable/mana_potion_7
+  stack: 16
+  required_level: 85
+  sell_value: 27
+  consume: {mana_flat: 250, mana_percent: 0.22, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]
+
+health_potion_resonant:
+  name: 공명의 생명력 물약
+  category: consumable
+  rarity: uncommon
+  material: potion
+  model: consumable/health_potion_8
+  stack: 16
+  required_level: 100
+  sell_value: 31
+  consume: {health_flat: 1400, health_percent: 0.25, cooldown: 12, group: health_potion, use_time: 0.8}
+  tags: [potion, health]
+
+mana_potion_resonant:
+  name: 공명의 공명력 물약
+  category: consumable
+  rarity: uncommon
+  material: potion
+  model: consumable/mana_potion_8
+  stack: 16
+  required_level: 100
+  sell_value: 31
+  consume: {mana_flat: 300, mana_percent: 0.25, cooldown: 12, group: mana_potion, use_time: 0.8}
+  tags: [potion, mana]

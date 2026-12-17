@@ -22,6 +22,7 @@ import java.util.logging.Level;
 public final class StatService {
 
     private static final org.bukkit.NamespacedKey SPEED_KEY = gg.resona.core.util.Keys.of("stat_move_speed");
+    private static final org.bukkit.NamespacedKey ATTACK_SPEED_KEY = gg.resona.core.util.Keys.of("stat_attack_speed");
 
     private final ResonaPlugin plugin;
     private final SessionRegistry sessions;
@@ -124,6 +125,16 @@ public final class StatService {
             double v = s.stats().get(Stat.MOVE_SPEED_PERCENT);
             if (v != 0) {
                 speed.addTransientModifier(new AttributeModifier(SPEED_KEY, v,
+                        AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.ANY));
+            }
+        }
+        // Attack speed drives the vanilla attack charge, which scales melee damage in the combat module.
+        AttributeInstance attack = p.getAttribute(Attribute.ATTACK_SPEED);
+        if (attack != null) {
+            attack.removeModifier(ATTACK_SPEED_KEY);
+            double v = Math.clamp(s.stats().get(Stat.ATTACK_SPEED_PERCENT), -0.5, 1.0);
+            if (v != 0) {
+                attack.addTransientModifier(new AttributeModifier(ATTACK_SPEED_KEY, v,
                         AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.ANY));
             }
         }
