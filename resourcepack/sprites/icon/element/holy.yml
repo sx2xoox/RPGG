@@ -1,0 +1,18 @@
+# icon.element.holy - radiant sun: round disc, cardinal and diagonal rays.
+# 9x9 inline icon (ascent 8: the 7 px body spans the cap height of the text). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": holy.2
+  "2": holy.1
+  "1": holy.0
+  g: gold.3
+pixels: |
+  .o..o..o.
+  o3oo3oo2o
+  .oo333oo.
+  .o33322o.
+  o3332221o
+  .o3222go.
+  .oo22goo.
+  o2oo2oogo
+  .o..o..o.

@@ -1,0 +1,18 @@
+# icon.currency.rift_crystal - violet rift crystal cluster (dissonant).
+# 8x8 inline icon (ascent 7, sits on the baseline like a capital). ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": vio.5
+  "2": vio.4
+  "1": vio.3
+  "0": vio.2
+  d: vio.1
+pixels: |
+  ....o...
+  .o.o3o..
+  o3oo32o.
+  o32o321o
+  o321321o
+  o321d21o
+  .o1dd0o.
+  ..oooo..

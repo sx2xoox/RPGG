@@ -1,0 +1,17 @@
+# icon.stat.thorns - thorned vine: green stem with sharp pale thorns.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "2": xp.2
+  "1": xp.1
+  t: parch.4
+pixels: |
+  ......o..
+  .o...o2o.
+  oto.o21to
+  .oto21oo.
+  ..o21to..
+  .ot21o...
+  .o21oto..
+  o21o.o...
+  .oo......

@@ -1,0 +1,21 @@
+# icon.class.seeker - longbow with a nocked steel-tipped arrow.
+# 9x9 inline icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": wood.3
+  "2": wood.2
+  "1": wood.1
+  s: parch.4
+  a: wood.3
+  h: steel.3
+  f: xp.2
+pixels: |
+  ...oo....
+  ..o32o...
+  .o2oso...
+  o2oosooo.
+  o1ooffaho
+  o2oosooo.
+  .o2oso...
+  ..o21o...
+  ...oo....

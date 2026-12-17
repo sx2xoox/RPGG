@@ -1,0 +1,19 @@
+# icon.stat.damage_reduction - round bronze buckler with concentric bands.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": bronze.3
+  "2": bronze.2
+  "1": bronze.1
+  "0": bronze.0
+  g: gold.4
+pixels: |
+  ...ooo...
+  ..o332o..
+  .o32221o.
+  o3210121o
+  o321g121o
+  o3210121o
+  .o22110o.
+  ..o110o..
+  ...ooo...

@@ -1,0 +1,19 @@
+# icon.stat.gold_bonus - two stacks of gold coins.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": gold.5
+  "2": gold.4
+  "1": gold.3
+  "0": gold.2
+  d: gold.1
+pixels: |
+  .oooo....
+  o3321o...
+  od100ooo.
+  o3321332o
+  od100d00o
+  o3321332o
+  od100d00o
+  .ooooooo.
+  .........

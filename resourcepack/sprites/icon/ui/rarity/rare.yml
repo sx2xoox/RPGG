@@ -1,0 +1,15 @@
+# icon.ui.rarity.rare - faceted rare gem marker (7x7).
+keys:
+  o: ink.1
+  w: rare.3
+  "3": rare.2
+  "2": rare.1
+  "1": rare.0
+pixels: |
+  ...o...
+  ..o3o..
+  .ow32o.
+  o3w322o
+  .o321o.
+  ..o1o..
+  ...o...

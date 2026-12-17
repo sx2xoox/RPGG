@@ -1,0 +1,19 @@
+# icon.ui.npc_rift - violet rift tear with a pale core.
+# 9x9 inline icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": vio.5
+  "2": vio.4
+  "1": vio.3
+  "0": vio.2
+  d: vio.1
+pixels: |
+  ....o....
+  ...o3o...
+  ..o321o..
+  ..o3d1o..
+  .o32d10o.
+  ..o3d1o..
+  ..o210o..
+  ...o0o...
+  ....o....

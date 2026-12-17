@@ -1,0 +1,15 @@
+# RESONA item content. Format: docs/modules/item.md
+# 탄약: 공명 활은 화살을 소모하지 않는다. 화살통이 있으면 시위를 당길 수 있다.
+
+resonant_quiver:
+  name: 공명 화살통
+  category: ammo
+  item_level: 1
+  material: arrow
+  model: ammo/resonant_quiver
+  stack: 1
+  sell_value: 0
+  description:
+    - 공명 활의 화살을 대신한다. 쏘아도 줄지 않는다.
+  flavor: 들여다보면 텅 비었다. 시위를 당길 때만 깃 달린 울림 한 줄기가 손끝에 걸린다.
+  tags: [ammo, bow_ammo]

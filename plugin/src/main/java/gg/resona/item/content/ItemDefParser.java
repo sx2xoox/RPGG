@@ -114,6 +114,9 @@ public final class ItemDefParser implements ContentParser<ItemDef> {
         if (weaponType == WeaponType.BOW && !"minecraft:bow".equals(material)) {
             ctx.error(s, "material", "bows must use minecraft:bow so they can shoot");
         }
+        if (category == ItemCategory.AMMO && !"minecraft:arrow".equals(material)) {
+            ctx.error(s, "material", "ammo must use minecraft:arrow so bows can draw it");
+        }
 
         String model = ctx.string(s, "model", category.id() + "/" + id);
         if (model.contains(":")) model = model.substring(model.indexOf(':') + 1);

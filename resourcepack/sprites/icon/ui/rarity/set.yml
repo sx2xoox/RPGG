@@ -1,0 +1,15 @@
+# icon.ui.rarity.set - faceted set gem marker (7x7).
+keys:
+  o: ink.1
+  w: set.3
+  "3": set.2
+  "2": set.1
+  "1": set.0
+pixels: |
+  ...o...
+  ..o3o..
+  .ow32o.
+  o3w322o
+  .o321o.
+  ..o1o..
+  ...o...

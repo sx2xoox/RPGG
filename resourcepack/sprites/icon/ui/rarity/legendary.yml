@@ -1,0 +1,15 @@
+# icon.ui.rarity.legendary - faceted legendary gem marker (7x7).
+keys:
+  o: ink.1
+  w: legendary.3
+  "3": legendary.2
+  "2": legendary.1
+  "1": legendary.0
+pixels: |
+  ...o...
+  ..o3o..
+  .ow32o.
+  o3w322o
+  .o321o.
+  ..o1o..
+  ...o...

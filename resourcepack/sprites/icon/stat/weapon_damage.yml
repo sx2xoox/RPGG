@@ -1,0 +1,19 @@
+# icon.stat.weapon_damage - steel sword, gold guard.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": steel.3
+  "2": steel.2
+  g: gold.3
+  h: gold.1
+  w: wood.2
+pixels: |
+  ......oo.
+  .....o33o
+  ....o332o
+  .o.o332o.
+  ogo332o..
+  .og32o...
+  .owgo....
+  owooho...
+  .o..o....

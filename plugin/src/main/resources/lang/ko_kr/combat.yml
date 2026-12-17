@@ -58,7 +58,7 @@ combat:
 
   death:
     killed_by: "<c:dim>☠</c:dim> <c:text><victim></c:text><c:muted>, </c:muted><c:hp><killer></c:hp><c:muted>에게 쓰러짐</c:muted>"
-    screen: "<message><newline><c:muted>경험치 <c:error>-<xp></c:error> · 공명 신전에서 다시 울린다</c:muted>"
+    screen: "<message> <c:dim>·</c:dim> <c:muted>경험치 <c:error>-<xp></c:error></c:muted>"
     penalty: "<prefix><c:muted>쓰러진 대가로 경험치 <c:error>-<xp></c:error> <c:dim>(현재 레벨의 <percent>)</c:dim></c:muted>"
     cause:
       generic: "<c:dim>☠</c:dim> <c:text><victim></c:text><c:muted>, 쓰러짐</c:muted>"

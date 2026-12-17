@@ -1,0 +1,16 @@
+# icon.ui.check - green check mark.
+# 8x8 inline icon (ascent 7, sits on the baseline like a capital). ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": xp.3
+  "2": xp.2
+  "1": xp.1
+pixels: |
+  ......o.
+  .....o3o
+  .o..o32o
+  o3oo32o.
+  o2232o..
+  .o221o..
+  ..o1o...
+  ...o....

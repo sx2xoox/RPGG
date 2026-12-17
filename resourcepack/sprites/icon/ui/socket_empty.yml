@@ -1,0 +1,15 @@
+# icon.ui.socket_empty - empty gem socket: dark steel ring (7x7).
+keys:
+  o: ink.1
+  "3": steel.3
+  "2": steel.2
+  "1": steel.1
+  d: ink.2
+pixels: |
+  ..ooo..
+  .o332o.
+  o3ddd1o
+  o2ddd1o
+  o2ddd1o
+  .o211o.
+  ..ooo..

@@ -4,7 +4,6 @@
 implicit_greatsword:
   kind: implicit
   stat: physical_damage_percent
-  group: implicit_greatsword
   tiers:
   - {ilvl: 1, min: 0.034, max: 0.04}
   - {ilvl: 25, min: 0.051, max: 0.06}
@@ -15,7 +14,6 @@ implicit_greatsword:
 implicit_bow:
   kind: implicit
   stat: crit_chance
-  group: implicit_bow
   tiers:
   - {ilvl: 1, min: 0.017, max: 0.02}
   - {ilvl: 25, min: 0.021, max: 0.025}
@@ -26,7 +24,6 @@ implicit_bow:
 implicit_staff:
   kind: implicit
   stat: magic_damage_percent
-  group: implicit_staff
   tiers:
   - {ilvl: 1, min: 0.034, max: 0.04}
   - {ilvl: 25, min: 0.051, max: 0.06}
@@ -37,7 +34,6 @@ implicit_staff:
 implicit_bellhammer:
   kind: implicit
   stat: holy_damage_percent
-  group: implicit_bellhammer
   tiers:
   - {ilvl: 1, min: 0.034, max: 0.04}
   - {ilvl: 25, min: 0.051, max: 0.06}
@@ -48,7 +44,6 @@ implicit_bellhammer:
 implicit_heavy:
   kind: implicit
   stat: max_health
-  group: implicit_heavy
   tiers:
   - {ilvl: 1, min: 20, max: 24}
   - {ilvl: 25, min: 102, max: 120}
@@ -59,7 +54,6 @@ implicit_heavy:
 implicit_light:
   kind: implicit
   stat: dodge_chance
-  group: implicit_light
   tiers:
   - {ilvl: 1, min: 0.009, max: 0.01}
   - {ilvl: 25, min: 0.013, max: 0.015}
@@ -70,7 +64,6 @@ implicit_light:
 implicit_robe:
   kind: implicit
   stat: max_mana
-  group: implicit_robe
   tiers:
   - {ilvl: 1, min: 8, max: 10}
   - {ilvl: 25, min: 26, max: 30}
@@ -81,7 +74,6 @@ implicit_robe:
 implicit_ring:
   kind: implicit
   stat: crit_damage
-  group: implicit_ring
   tiers:
   - {ilvl: 1, min: 0.034, max: 0.04}
   - {ilvl: 25, min: 0.051, max: 0.06}
@@ -92,7 +84,6 @@ implicit_ring:
 implicit_amulet:
   kind: implicit
   stat: max_health
-  group: implicit_amulet
   tiers:
   - {ilvl: 1, min: 26, max: 30}
   - {ilvl: 25, min: 128, max: 150}
@@ -103,10 +94,50 @@ implicit_amulet:
 implicit_relic:
   kind: implicit
   stat: skill_damage_percent
-  group: implicit_relic
   tiers:
   - {ilvl: 1, min: 0.025, max: 0.03}
   - {ilvl: 25, min: 0.043, max: 0.05}
   - {ilvl: 50, min: 0.051, max: 0.06}
   - {ilvl: 75, min: 0.068, max: 0.08}
   - {ilvl: 100, min: 0.085, max: 0.1}
+
+# 보조 무기 계열(GDD 0.2): 기본 피해가 낮은 대신 다른 정체성을 준다.
+implicit_sword_shield:
+  kind: implicit
+  stat: damage_reduction
+  tiers:
+  - {ilvl: 1, min: 0.017, max: 0.02}
+  - {ilvl: 25, min: 0.026, max: 0.03}
+  - {ilvl: 50, min: 0.034, max: 0.04}
+  - {ilvl: 75, min: 0.043, max: 0.05}
+  - {ilvl: 100, min: 0.051, max: 0.06}
+
+implicit_daggers:
+  kind: implicit
+  stat: attack_speed_percent
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.043, max: 0.05}
+  - {ilvl: 50, min: 0.051, max: 0.06}
+  - {ilvl: 75, min: 0.068, max: 0.08}
+  - {ilvl: 100, min: 0.085, max: 0.1}
+
+implicit_tome:
+  kind: implicit
+  stat: skill_damage_percent
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.051, max: 0.06}
+  - {ilvl: 50, min: 0.068, max: 0.08}
+  - {ilvl: 75, min: 0.085, max: 0.1}
+  - {ilvl: 100, min: 0.102, max: 0.12}
+
+implicit_bellstaff:
+  kind: implicit
+  stat: healing_percent
+  tiers:
+  - {ilvl: 1, min: 0.034, max: 0.04}
+  - {ilvl: 25, min: 0.051, max: 0.06}
+  - {ilvl: 50, min: 0.068, max: 0.08}
+  - {ilvl: 75, min: 0.085, max: 0.1}
+  - {ilvl: 100, min: 0.102, max: 0.12}

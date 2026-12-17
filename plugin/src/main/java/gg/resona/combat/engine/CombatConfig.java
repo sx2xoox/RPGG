@@ -35,7 +35,8 @@ public record CombatConfig(
         int dummyDefaultLevel,
         int dummyWindowSeconds,
         int dummyIdleSeconds,
-        long contributionIdleMillis) {
+        long contributionIdleMillis,
+        double shieldBlockReduction) {
 
     public static CombatConfig load(ConfigurationSection c) {
         return new CombatConfig(
@@ -70,6 +71,7 @@ public record CombatConfig(
                 Math.clamp(c.getInt("dummy.default-level", 1), 1, 200),
                 Math.clamp(c.getInt("dummy.window-seconds", 10), 1, 120),
                 Math.clamp(c.getInt("dummy.idle-seconds", 3), 1, 60),
-                Math.round(Math.clamp(c.getDouble("contribution-idle-seconds", 120), 10, 3600) * 1000));
+                Math.round(Math.clamp(c.getDouble("contribution-idle-seconds", 120), 10, 3600) * 1000),
+                Math.clamp(c.getDouble("shield.block-reduction", 0.5), 0, 1));
     }
 }

@@ -1,0 +1,20 @@
+# icon.stat.life_steal - ivory fang dripping a blood droplet.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": hp.3
+  "2": hp.2
+  "1": hp.1
+  w: parch.5
+  v: parch.4
+  u: parch.3
+pixels: |
+  .oooo....
+  owwwvo...
+  .owvuo...
+  .ovuoo...
+  ..ouo3o..
+  ...o322o.
+  ...o221o.
+  ....o1o..
+  .....o...

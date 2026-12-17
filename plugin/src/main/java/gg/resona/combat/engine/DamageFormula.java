@@ -130,6 +130,17 @@ public final class DamageFormula {
         return Math.max(0.1, f * f);
     }
 
+    /**
+     * Distance/cover falloff of an entity explosion: the vanilla damage of this hit relative to the
+     * vanilla point-blank maximum {@code 14 × radius + 1}. Clamped to [0.05, 1] (hard difficulty can
+     * exceed the maximum).
+     */
+    public static double explosionFalloff(double vanillaDamage, double radius) {
+        if (!(radius > 0) || !Double.isFinite(vanillaDamage)) return 1.0;
+        double max = 14.0 * radius + 1.0;
+        return Math.clamp(vanillaDamage / max, 0.05, 1.0);
+    }
+
     private static double clamp(double v) {
         if (!Double.isFinite(v) || v < 0) return 0;
         return Math.min(v, MAX_DAMAGE);

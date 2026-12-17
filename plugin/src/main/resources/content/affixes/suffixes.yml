@@ -4,8 +4,8 @@
 suffix_vitality:
   kind: suffix
   stat: vitality
-  name: 곰의
-  weights: {greatsword: 6, bow: 6, staff: 6, bellhammer: 6, heavy: 20, light: 20, robe: 20, ring: 10, amulet: 12, relic: 8}
+  name: 튼튼한
+  weights: {greatsword: 6, sword_shield: 6, bow: 6, daggers: 6, staff: 6, tome: 6, bellhammer: 6, bellstaff: 6, heavy: 20, light: 20, robe: 20, ring: 10, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 3, max: 6}
   - {ilvl: 12, min: 10, max: 16}
@@ -16,8 +16,8 @@ suffix_vitality:
 suffix_max_health:
   kind: suffix
   stat: max_health
-  name: 거인의
-  weights: {greatsword: 4, bow: 4, staff: 4, bellhammer: 4, heavy: 20, light: 20, robe: 20, ring: 10, amulet: 12, relic: 8}
+  name: 거대한
+  weights: {greatsword: 4, sword_shield: 4, bow: 4, daggers: 4, staff: 4, tome: 4, bellhammer: 4, bellstaff: 4, heavy: 20, light: 20, robe: 20, ring: 10, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 32, max: 64}
   - {ilvl: 12, min: 96, max: 160}
@@ -28,7 +28,7 @@ suffix_max_health:
 suffix_health_percent:
   kind: suffix
   stat: health_percent
-  name: 생명의
+  name: 활기찬
   weights: {heavy: 10, light: 10, robe: 10, ring: 4, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.022, max: 0.037}
@@ -40,8 +40,8 @@ suffix_health_percent:
 suffix_health_regen:
   kind: suffix
   stat: health_regen
-  name: 재생의
-  weights: {greatsword: 4, bow: 4, staff: 4, bellhammer: 6, heavy: 12, light: 12, robe: 12, ring: 8, amulet: 8, relic: 4}
+  name: 되살아나는
+  weights: {greatsword: 4, sword_shield: 4, bow: 4, daggers: 4, staff: 4, tome: 4, bellhammer: 6, bellstaff: 6, heavy: 12, light: 12, robe: 12, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 1.6, max: 3.2}
   - {ilvl: 12, min: 4.8, max: 8.0}
@@ -52,8 +52,8 @@ suffix_health_regen:
 suffix_mana_regen:
   kind: suffix
   stat: mana_regen
-  name: 샘물의
-  weights: {staff: 6, bellhammer: 6, heavy: 6, light: 6, robe: 12, ring: 8, amulet: 8, relic: 6}
+  name: 샘솟는
+  weights: {staff: 6, tome: 6, bellhammer: 6, bellstaff: 10, heavy: 6, light: 6, robe: 12, ring: 8, amulet: 8, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.2, max: 0.5}
   - {ilvl: 12, min: 0.7, max: 1.2}
@@ -64,8 +64,8 @@ suffix_mana_regen:
 suffix_armor:
   kind: suffix
   stat: armor
-  name: 성채의
-  weights: {heavy: 16, light: 12, robe: 8, ring: 4, amulet: 4, relic: 2}
+  name: 견고한
+  weights: {sword_shield: 6, heavy: 16, light: 12, robe: 8, ring: 4, amulet: 4, relic: 2}
   tiers:
   - {ilvl: 1, min: 32, max: 64}
   - {ilvl: 12, min: 96, max: 160}
@@ -76,7 +76,7 @@ suffix_armor:
 suffix_fire_resistance:
   kind: suffix
   stat: fire_resistance
-  name: 화로의
+  name: 불막이
   weights: {heavy: 10, light: 10, robe: 10, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 24, max: 48}
@@ -88,7 +88,7 @@ suffix_fire_resistance:
 suffix_frost_resistance:
   kind: suffix
   stat: frost_resistance
-  name: 설원의
+  name: 서리막이
   weights: {heavy: 10, light: 10, robe: 10, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 24, max: 48}
@@ -100,7 +100,7 @@ suffix_frost_resistance:
 suffix_lightning_resistance:
   kind: suffix
   stat: lightning_resistance
-  name: 폭풍의
+  name: 벼락막이
   weights: {heavy: 10, light: 10, robe: 10, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 24, max: 48}
@@ -112,7 +112,7 @@ suffix_lightning_resistance:
 suffix_void_resistance:
   kind: suffix
   stat: void_resistance
-  name: 심연의
+  name: 공허막이
   weights: {heavy: 10, light: 10, robe: 10, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 24, max: 48}
@@ -124,7 +124,7 @@ suffix_void_resistance:
 suffix_holy_resistance:
   kind: suffix
   stat: holy_resistance
-  name: 새벽의
+  name: 빛막이
   weights: {heavy: 10, light: 10, robe: 10, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 24, max: 48}
@@ -136,7 +136,7 @@ suffix_holy_resistance:
 suffix_damage_reduction:
   kind: suffix
   stat: damage_reduction
-  name: 수호자의
+  name: 굳건한
   weights: {heavy: 8, light: 6, robe: 6, ring: 3, amulet: 4, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.012, max: 0.02}
@@ -148,7 +148,7 @@ suffix_damage_reduction:
 suffix_dodge_chance:
   kind: suffix
   stat: dodge_chance
-  name: 바람의
+  name: 바람결
   weights: {heavy: 4, light: 10, robe: 6, ring: 6, amulet: 6, relic: 2}
   tiers:
   - {ilvl: 1, min: 0.012, max: 0.02}
@@ -160,8 +160,8 @@ suffix_dodge_chance:
 suffix_thorns:
   kind: suffix
   stat: thorns
-  name: 가시덤불의
-  weights: {greatsword: 4, bellhammer: 4, heavy: 10, light: 2, ring: 2, amulet: 2, relic: 2}
+  name: 가시 돋친
+  weights: {greatsword: 4, sword_shield: 8, bellhammer: 4, bellstaff: 4, heavy: 10, light: 2, ring: 2, amulet: 2, relic: 2}
   tiers:
   - {ilvl: 1, min: 12, max: 24}
   - {ilvl: 12, min: 36, max: 60}
@@ -172,7 +172,7 @@ suffix_thorns:
 suffix_move_speed_percent:
   kind: suffix
   stat: move_speed_percent
-  name: 질주의
+  name: 질주하는
   weights: {boots: 14, ring: 3, amulet: 3}
   tiers:
   - {ilvl: 1, min: 0.018, max: 0.03}
@@ -184,8 +184,8 @@ suffix_move_speed_percent:
 suffix_cooldown_reduction:
   kind: suffix
   stat: cooldown_reduction
-  name: 시간의
-  weights: {greatsword: 4, bow: 4, staff: 4, bellhammer: 4, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 8, relic: 10}
+  name: 순환하는
+  weights: {greatsword: 4, sword_shield: 4, bow: 4, daggers: 4, staff: 4, tome: 10, bellhammer: 4, bellstaff: 4, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 8, relic: 10}
   tiers:
   - {ilvl: 1, min: 0.015, max: 0.025}
   - {ilvl: 12, min: 0.027, max: 0.04}
@@ -196,8 +196,8 @@ suffix_cooldown_reduction:
 suffix_healing_percent:
   kind: suffix
   stat: healing_percent
-  name: 치유사의
-  weights: {staff: 4, bellhammer: 12, heavy: 6, robe: 6, ring: 4, amulet: 6, relic: 6}
+  name: 치유하는
+  weights: {staff: 4, tome: 4, bellhammer: 12, bellstaff: 12, heavy: 6, robe: 6, ring: 4, amulet: 6, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
   - {ilvl: 12, min: 0.068, max: 0.1}
@@ -208,8 +208,8 @@ suffix_healing_percent:
 suffix_xp_bonus:
   kind: suffix
   stat: xp_bonus
-  name: 현자의
-  weights: {greatsword: 2, bow: 2, staff: 2, bellhammer: 2, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 6, relic: 4}
+  name: 깨우친
+  weights: {greatsword: 2, sword_shield: 2, bow: 2, daggers: 2, staff: 2, tome: 2, bellhammer: 2, bellstaff: 2, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 6, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.03, max: 0.05}
   - {ilvl: 12, min: 0.054, max: 0.08}
@@ -220,8 +220,8 @@ suffix_xp_bonus:
 suffix_gold_bonus:
   kind: suffix
   stat: gold_bonus
-  name: 상인의
-  weights: {greatsword: 2, bow: 2, staff: 2, bellhammer: 2, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 6, relic: 4}
+  name: 황금빛
+  weights: {greatsword: 2, sword_shield: 2, bow: 2, daggers: 2, staff: 2, tome: 2, bellhammer: 2, bellstaff: 2, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 6, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.06, max: 0.1}
   - {ilvl: 12, min: 0.108, max: 0.16}
@@ -232,8 +232,8 @@ suffix_gold_bonus:
 suffix_item_find:
   kind: suffix
   stat: item_find
-  name: 보물사냥꾼의
-  weights: {greatsword: 2, bow: 2, staff: 2, bellhammer: 2, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 6, relic: 4}
+  name: 운 좋은
+  weights: {greatsword: 2, sword_shield: 2, bow: 2, daggers: 2, staff: 2, tome: 2, bellhammer: 2, bellstaff: 2, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 6, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
   - {ilvl: 12, min: 0.081, max: 0.12}

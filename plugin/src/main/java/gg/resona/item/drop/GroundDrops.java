@@ -230,10 +230,11 @@ public final class GroundDrops implements Listener {
     private void spawnCurrency(Location at, Currency currency, long amount, UUID owner) {
         if (amount <= 0) return;
         String size = amount < 50 ? "small" : amount < 1000 ? "medium" : "large";
+        Component label = Messages.item("item.drop.currency_name", Text.ph("amount", Formats.integer(amount)),
+                Text.ph("currency", Messages.get("currency." + currency.id())));
         ItemStack pile = ItemBuilder.of(currency == Currency.GOLD ? Material.GOLD_NUGGET : Material.PRISMARINE_CRYSTALS)
                 .model("currency/" + currency.id() + "_" + size)
-                .name(Messages.item("item.drop.currency_name", Text.ph("amount", Formats.integer(amount)),
-                        Text.ph("currency", Messages.get("currency." + currency.id()))))
+                .name(label)
                 .pdc(NONCE, PersistentDataType.STRING, UUID.randomUUID().toString())
                 .menuItem()
                 .build();
@@ -242,7 +243,7 @@ public final class GroundDrops implements Listener {
             setupLootEntity(e, owner, now + ownerSeconds * 1000L, false);
             e.getPersistentDataContainer().set(CURRENCY, PersistentDataType.STRING, currency.id());
             e.getPersistentDataContainer().set(AMOUNT, PersistentDataType.LONG, amount);
-            e.customName(pile.getData(DataComponentTypes.ITEM_NAME));
+            e.customName(label);
             e.setCustomNameVisible(true);
             e.setVelocity(popVelocity());
         });
@@ -349,17 +350,21 @@ public final class GroundDrops implements Listener {
         String currency = pdc.get(CURRENCY, PersistentDataType.STRING);
         if (currency != null) {
             e.setCancelled(true);
+            // Never pick up money before it can be credited: no wallet or no character keeps the pile on the ground.
+            WalletService wallet = plugin.services().find(WalletService.class).orElse(null);
+            if (wallet == null || !s.hasCharacter()) return;
             Long amount = pdc.get(AMOUNT, PersistentDataType.LONG);
-            item.remove();
-            if (amount == null || amount <= 0) return;
             Currency c;
             try {
                 c = Currency.parse(currency);
             } catch (IllegalArgumentException ex) {
+                item.remove();
                 return;
             }
+            item.remove();
+            if (amount == null || amount <= 0) return;
             long total = c == Currency.GOLD ? Math.round(amount * (1 + Math.max(0, s.stat(Stat.GOLD_BONUS)))) : amount;
-            plugin.services().get(WalletService.class).deposit(s, c, total, "loot");
+            wallet.deposit(s, c, total, "loot");
             p.playSound(Sound.sound(org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.PLAYER, 0.35f, 1.7f));
             return;
         }
@@ -374,6 +379,11 @@ public final class GroundDrops implements Listener {
     public void onPickupDone(EntityPickupItemEvent e) {
         if (!(e.getEntity() instanceof Player p)) return;
         Item item = e.getItem();
+        if (e.getRemaining() == 0) {
+            // Fully picked up: remove the floating label now instead of letting it hover until the next upkeep tick.
+            Tracked t = tracked.remove(item.getUniqueId());
+            if (t != null) cleanup(t);
+        }
         if (!item.getPersistentDataContainer().has(LOOT)) return;
         ItemStack stack = item.getItemStack();
         Optional<String> def = items.defId(stack);

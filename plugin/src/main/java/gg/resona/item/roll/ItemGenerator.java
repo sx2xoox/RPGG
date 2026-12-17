@@ -45,8 +45,9 @@ public final class ItemGenerator {
         d.created = now;
         double roll = ItemBalance.BASE_ROLL_MIN + rng.nextDouble() * (ItemBalance.BASE_ROLL_MAX - ItemBalance.BASE_ROLL_MIN);
         if (def.weaponType() != null) {
-            d.dmgMin = ItemBalance.weaponMin(ilvl, rarity, roll);
-            d.dmgMax = ItemBalance.weaponMax(ilvl, rarity, roll);
+            double familyRoll = roll * def.weaponType().damageFactor();
+            d.dmgMin = ItemBalance.weaponMin(ilvl, rarity, familyRoll);
+            d.dmgMax = ItemBalance.weaponMax(ilvl, rarity, familyRoll);
         }
         if (def.slot() != null && def.slot().isArmor()) {
             d.armor = ItemBalance.armor(ilvl, def.slot(), rarity, roll);

@@ -533,6 +533,7 @@ public final class EquipmentManager implements StatProvider, Listener {
         ItemStack candidate = null;
         if (e.getSlotType() == InventoryType.SlotType.ARMOR) {
             if (e.getClick() == ClickType.NUMBER_KEY) candidate = p.getInventory().getItem(e.getHotbarButton());
+            else if (e.getClick() == ClickType.SWAP_OFFHAND) candidate = p.getInventory().getItemInOffHand();
             else candidate = e.getCursor();
         } else if (e.isShiftClick()) {
             ItemStack cur = e.getCurrentItem();

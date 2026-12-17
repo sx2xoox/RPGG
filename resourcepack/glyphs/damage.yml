@@ -1,0 +1,24 @@
+# World damage-number font (font.damage.*), used by the combat module's floating combat text
+# (gg.resona.combat.display.IndicatorText). Bold 5x7 bodies with a baked 1 px ink outline -> 7x9 bitmaps
+# (sprites/font/damage/). The renderer draws them with -1 px kerning so neighbouring outlines merge.
+# Ascent 8: the outline's bottom row sits 1 px below the baseline, like the HUD digits.
+font: damage
+defaults: {ascent: 8}
+glyphs:
+  font.damage.0: {sprite: font/damage/0, preview_group: font.damage}
+  font.damage.1: {sprite: font/damage/1, preview_group: font.damage}
+  font.damage.2: {sprite: font/damage/2, preview_group: font.damage}
+  font.damage.3: {sprite: font/damage/3, preview_group: font.damage}
+  font.damage.4: {sprite: font/damage/4, preview_group: font.damage}
+  font.damage.5: {sprite: font/damage/5, preview_group: font.damage}
+  font.damage.6: {sprite: font/damage/6, preview_group: font.damage}
+  font.damage.7: {sprite: font/damage/7, preview_group: font.damage}
+  font.damage.8: {sprite: font/damage/8, preview_group: font.damage}
+  font.damage.9: {sprite: font/damage/9, preview_group: font.damage}
+  font.damage.comma: {sprite: font/damage/comma, preview_group: font.damage}
+  font.damage.dot: {sprite: font/damage/dot, preview_group: font.damage}
+  font.damage.k: {sprite: font/damage/k, preview_group: font.damage}
+  font.damage.m: {sprite: font/damage/m, preview_group: font.damage}
+  font.damage.b: {sprite: font/damage/b, preview_group: font.damage}
+  font.damage.plus: {sprite: font/damage/plus, preview_group: font.damage}
+  font.damage.minus: {sprite: font/damage/minus, preview_group: font.damage}

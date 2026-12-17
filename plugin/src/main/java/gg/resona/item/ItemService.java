@@ -77,6 +77,7 @@ public final class ItemService {
     private final Set<String> warned = new HashSet<>();
     private volatile ItemGenerator generator = new ItemGenerator(Map.of());
     private volatile List<ItemDef> randomBases = List.of();
+    private volatile ItemDef bowAmmo;
     private long renderEpoch;
     private ItemOverflowHandler overflowHandler;
     private LootOwnershipHook ownershipHook;
@@ -107,6 +108,8 @@ public final class ItemService {
         List<ItemDef> bases = new ArrayList<>();
         for (ItemDef d : items.all()) if (d.isGear() && d.randomDrop()) bases.add(d);
         randomBases = List.copyOf(bases);
+        bowAmmo = items.all().stream().filter(d -> d.category() == ItemCategory.AMMO && d.hasTag("bow_ammo"))
+                .min(java.util.Comparator.comparing(ItemDef::id)).orElse(null);
         cache.clear();
         warned.clear();
         renderEpoch = computeEpoch();
@@ -154,6 +157,11 @@ public final class ItemService {
 
     public Collection<String> lootTableIds() {
         return tables.asMap().keySet();
+    }
+
+    /** The never-consumed ammunition custom bows draw (first {@code ammo} item tagged {@code bow_ammo}). */
+    public Optional<ItemDef> bowAmmo() {
+        return Optional.ofNullable(bowAmmo);
     }
 
     ItemDef itemDef(String id) {
@@ -420,6 +428,7 @@ public final class ItemService {
             render(copy, ctx, false);
             overflow.addAll(player.getInventory().addItem(copy).values());
         }
+        refresher.queue(player);  // applies bind-on-pickup and the holder's tooltip context
         if (overflow.isEmpty()) return;
         if (overflowHandler != null) {
             try {

@@ -1,0 +1,49 @@
+# Stat icons (font resona:icons): every gg.resona.stat.Stat id + weapon_damage (tooltip line).
+# 9x9, ascent 8: the 7 px body spans the text cap height, outline rows sit one pixel above/below.
+# Element damage bonuses reuse the element icon (same concept, same picture).
+font: icons
+defaults: {ascent: 8}
+glyphs:
+  icon.stat.strength: {sprite: icon/stat/strength, preview_group: icon.stat}
+  icon.stat.dexterity: {sprite: icon/stat/dexterity, preview_group: icon.stat}
+  icon.stat.intelligence: {sprite: icon/stat/intelligence, preview_group: icon.stat}
+  icon.stat.vitality: {sprite: icon/stat/vitality, preview_group: icon.stat}
+  icon.stat.spirit: {sprite: icon/stat/spirit, preview_group: icon.stat}
+  icon.stat.max_health: {sprite: icon/stat/max_health, preview_group: icon.stat}
+  icon.stat.health_percent: {sprite: icon/stat/health_percent, preview_group: icon.stat}
+  icon.stat.health_regen: {sprite: icon/stat/health_regen, preview_group: icon.stat}
+  icon.stat.max_mana: {sprite: icon/stat/max_mana, preview_group: icon.stat}
+  icon.stat.mana_regen: {sprite: icon/stat/mana_regen, preview_group: icon.stat}
+  icon.stat.weapon_damage_min: {sprite: icon/stat/weapon_damage_min, preview_group: icon.stat}
+  icon.stat.weapon_damage_max: {sprite: icon/stat/weapon_damage_max, preview_group: icon.stat}
+  icon.stat.damage_percent: {sprite: icon/stat/damage_percent, preview_group: icon.stat}
+  icon.stat.physical_damage_percent: {sprite: icon/element/physical, preview_group: icon.stat}
+  icon.stat.magic_damage_percent: {sprite: icon/stat/magic_damage_percent, preview_group: icon.stat}
+  icon.stat.fire_damage_percent: {sprite: icon/element/fire, preview_group: icon.stat}
+  icon.stat.frost_damage_percent: {sprite: icon/element/frost, preview_group: icon.stat}
+  icon.stat.lightning_damage_percent: {sprite: icon/element/lightning, preview_group: icon.stat}
+  icon.stat.void_damage_percent: {sprite: icon/element/void, preview_group: icon.stat}
+  icon.stat.holy_damage_percent: {sprite: icon/element/holy, preview_group: icon.stat}
+  icon.stat.skill_damage_percent: {sprite: icon/stat/skill_damage_percent, preview_group: icon.stat}
+  icon.stat.elite_damage_percent: {sprite: icon/stat/elite_damage_percent, preview_group: icon.stat}
+  icon.stat.crit_chance: {sprite: icon/stat/crit_chance, preview_group: icon.stat}
+  icon.stat.crit_damage: {sprite: icon/stat/crit_damage, preview_group: icon.stat}
+  icon.stat.attack_speed_percent: {sprite: icon/stat/attack_speed_percent, preview_group: icon.stat}
+  icon.stat.armor_penetration: {sprite: icon/stat/armor_penetration, preview_group: icon.stat}
+  icon.stat.life_steal: {sprite: icon/stat/life_steal, preview_group: icon.stat}
+  icon.stat.armor: {sprite: icon/stat/armor, preview_group: icon.stat}
+  icon.stat.fire_resistance: {sprite: icon/stat/fire_resistance, preview_group: icon.stat}
+  icon.stat.frost_resistance: {sprite: icon/stat/frost_resistance, preview_group: icon.stat}
+  icon.stat.lightning_resistance: {sprite: icon/stat/lightning_resistance, preview_group: icon.stat}
+  icon.stat.void_resistance: {sprite: icon/stat/void_resistance, preview_group: icon.stat}
+  icon.stat.holy_resistance: {sprite: icon/stat/holy_resistance, preview_group: icon.stat}
+  icon.stat.damage_reduction: {sprite: icon/stat/damage_reduction, preview_group: icon.stat}
+  icon.stat.dodge_chance: {sprite: icon/stat/dodge_chance, preview_group: icon.stat}
+  icon.stat.thorns: {sprite: icon/stat/thorns, preview_group: icon.stat}
+  icon.stat.move_speed_percent: {sprite: icon/stat/move_speed_percent, preview_group: icon.stat}
+  icon.stat.cooldown_reduction: {sprite: icon/stat/cooldown_reduction, preview_group: icon.stat}
+  icon.stat.healing_percent: {sprite: icon/stat/healing_percent, preview_group: icon.stat}
+  icon.stat.xp_bonus: {sprite: icon/stat/xp_bonus, preview_group: icon.stat}
+  icon.stat.gold_bonus: {sprite: icon/stat/gold_bonus, preview_group: icon.stat}
+  icon.stat.item_find: {sprite: icon/stat/item_find, preview_group: icon.stat}
+  icon.stat.weapon_damage: {sprite: icon/stat/weapon_damage, preview_group: icon.stat}

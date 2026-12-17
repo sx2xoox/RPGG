@@ -13,3 +13,27 @@ glyphs:
   menu.bg.confirm: {gen: menu/confirm}
   menu.bg.equipment: {gen: menu/equipment}
   menu.bg.main: {gen: menu/main}
+  menu.bg.character_select: {gen: menu/character_select}
+  menu.bg.character: {gen: menu/character}
+  menu.bg.skills: {gen: menu/skills}
+  menu.bg.talents: {gen: menu/talents}
+  menu.bg.shop: {gen: menu/shop}
+  menu.bg.forge_enhance: {gen: menu/forge_enhance}
+  menu.bg.forge_gems: {gen: menu/forge_gems}
+  menu.bg.forge_reforge: {gen: menu/forge_reforge}
+  menu.bg.forge_salvage: {gen: menu/forge_salvage}
+  menu.bg.crafting: {gen: menu/crafting}
+  menu.bg.bank: {gen: menu/bank}
+  menu.bg.mail: {gen: menu/mail}
+  menu.bg.market: {gen: menu/market}
+  menu.bg.journal: {gen: menu/journal}
+  menu.bg.codex: {gen: menu/codex}
+  menu.bg.achievements: {gen: menu/achievements}
+  menu.bg.constellation: {gen: menu/constellation}
+  menu.bg.reputation: {gen: menu/reputation}
+  menu.bg.season: {gen: menu/season}
+  menu.bg.party: {gen: menu/party}
+  menu.bg.guild: {gen: menu/guild}
+  menu.bg.waystones: {gen: menu/waystones}
+  menu.bg.settings: {gen: menu/settings}
+  menu.bg.trade: {gen: menu/trade}

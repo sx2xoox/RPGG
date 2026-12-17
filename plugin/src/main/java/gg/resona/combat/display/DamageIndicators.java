@@ -16,7 +16,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
-import org.bukkit.World;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -24,6 +23,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Transformation;
+import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -48,6 +48,10 @@ public final class DamageIndicators {
     public static final NamespacedKey INDICATOR = Keys.of("combat_indicator");
     private static final Quaternionf IDENTITY = new Quaternionf();
     private static final Color CLEAR = Color.fromARGB(0, 0, 0, 0);
+    private static final Vector UP = new Vector(0, 1, 0);
+    /** Distance in front of the victim's eyes for their own incoming numbers. */
+    private static final double SELF_DISTANCE = 2.2;
+    private static final float SELF_SCALE = 0.75f;
 
     private enum Style {
         NORMAL(0.85f), CRIT(1.25f), DOT(0.6f), HEAL(0.8f), TEXT(0.75f), INCOMING(0.85f);
@@ -182,18 +186,42 @@ public final class DamageIndicators {
         int onTarget = perTarget.getOrDefault(te.getUniqueId(), 0);
         if (onTarget >= cfg.indicatorPerTargetCap() && !crit) return;
         List<Player> shown = new ArrayList<>(viewers.size());
+        Player self = null;
         for (Player v : viewers) {
             if (!v.getWorld().equals(te.getWorld())) continue;
             if (v.getLocation().distanceSquared(te.getLocation()) > 48 * 48) continue;
             if (perViewer.getOrDefault(v.getUniqueId(), 0) >= cfg.indicatorPerViewerCap()) continue;
-            shown.add(v);
+            if (v.getUniqueId().equals(te.getUniqueId())) self = v;
+            else shown.add(v);
         }
-        if (shown.isEmpty()) return;
-        World w = te.getWorld();
-        Location loc = te.getLocation().add(random.nextDouble(-0.35, 0.35), te.getHeight() + 0.15 + random.nextDouble(0, 0.25),
-                random.nextDouble(-0.35, 0.35));
-        float start = style.scale * (crit ? 1.7f : 1.25f);
-        TextDisplay d = w.spawn(loc, TextDisplay.class, td -> {
+        if (!shown.isEmpty()) {
+            Location loc = te.getLocation().add(random.nextDouble(-0.35, 0.35), te.getHeight() + 0.15 + random.nextDouble(0, 0.25),
+                    random.nextDouble(-0.35, 0.35));
+            spawnDisplay(loc, te.getUniqueId(), shown, text, style.scale, crit);
+        }
+        if (self != null) {
+            // The victim's own numbers would sit inside their camera; show them in front of the view, low-left of
+            // the crosshair (away from the held item), slightly smaller because they are closer than any target.
+            spawnDisplay(selfAnchor(self), te.getUniqueId(), List.of(self), text, style.scale * SELF_SCALE, crit);
+        }
+    }
+
+    private Location selfAnchor(Player p) {
+        Location eye = p.getEyeLocation();
+        Vector dir = eye.getDirection();
+        Vector right = dir.clone().crossProduct(UP);
+        if (right.lengthSquared() < 1e-6) right = new Vector(1, 0, 0);
+        right.normalize();
+        Vector up = right.clone().crossProduct(dir).normalize();
+        Vector offset = dir.clone().multiply(SELF_DISTANCE)
+                .add(right.multiply(-0.55 + random.nextDouble(-0.15, 0.15)))
+                .add(up.multiply(-0.45 + random.nextDouble(-0.08, 0.12)));
+        return eye.add(offset);
+    }
+
+    private void spawnDisplay(Location loc, UUID target, List<Player> shown, Component text, float scale, boolean crit) {
+        float start = scale * (crit ? 1.7f : 1.25f);
+        TextDisplay d = loc.getWorld().spawn(loc, TextDisplay.class, td -> {
             td.setPersistent(false);
             td.setVisibleByDefault(false);
             td.text(text);
@@ -217,8 +245,8 @@ public final class DamageIndicators {
             ids.add(v.getUniqueId());
             perViewer.merge(v.getUniqueId(), 1, Integer::sum);
         }
-        perTarget.merge(te.getUniqueId(), 1, Integer::sum);
-        live.add(new Live(d, te.getUniqueId(), ids, style.scale, crit));
+        perTarget.merge(target, 1, Integer::sum);
+        live.add(new Live(d, target, ids, scale, crit));
     }
 
     private static Transformation transform(float rise, float scale) {

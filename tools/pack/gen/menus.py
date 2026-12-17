@@ -12,7 +12,7 @@ import math
 
 import numpy as np
 
-from .menu_kit import W, Painter, height, slot_xy  # noqa: F401  (re-exported for previews)
+from .menu_kit import BODY_LIT, W, Painter, height, slot_xy  # noqa: F401  (re-exported for previews)
 
 
 def srect(i0: int, i1: int) -> tuple[int, int, int, int]:
@@ -331,6 +331,8 @@ def medallion(p: Painter, i: int, symbol, gem):
 
 BANNER_CLOTH = {"hp": ("hp.0", "hp.1", "hp.2"), "cyan": ("cyan.0", "cyan.1", "cyan.2"),
                 "xp": ("xp.0", "xp.1", "xp.2"), "mp": ("mp.0", "mp.1", "mp.2")}
+BANNER_DARK = {"hp": ("ink.1", "hp.0", "hp.1"), "cyan": ("ink.1", "cyan.0", "cyan.1"),
+               "xp": ("ink.1", "xp.0", "xp.1"), "mp": ("ink.1", "mp.0", "mp.1")}
 
 BELL = [
     "...##...",
@@ -344,10 +346,10 @@ BELL = [
 ]
 
 
-def bell_emblem(p: Painter, cx: int, cy: int):
+def bell_emblem(p: Painter, cx: int, cy: int, arcs=True):
     """Small gold bell with two cyan resonance arcs on each side (header/centre motif)."""
     p.glyph(BELL, cx - 4, cy - 4, mode="inlay")
-    for side in (-1, 1):
+    for side in ((-1, 1) if arcs else ()):
         for r, col in ((7, "cyan.3"), (10, "cyan.2")):
             for dy in range(-2, 3):
                 x = cx - 1 + side * int(round(math.sqrt(max(0, r * r - dy * dy * 4))))
@@ -369,11 +371,11 @@ def _main(p: Painter):
     p.nav_bar({45: "seat", 53: "seat"})
     for c, (sym, gem) in MAIN_PILLARS.items():
         x, y = slot_xy(c)
-        p.banner(x - 2, x + 19, y + 1, 17 + 18 * 5 + 5, BANNER_CLOTH[gem], notch=6)
+        p.banner(x - 2, x + 19, y + 1, 17 + 18 * 5 + 5, BANNER_DARK[gem], notch=6, embroider=False)
         medallion(p, c, sym, gem)
         for r in range(1, 5):
             p.seat_slot(c + 9 * r)
-    bell_emblem(p, 88, 26)
+    bell_emblem(p, 88, 26, arcs=False)
     p.ornate(49)
 
 
@@ -444,22 +446,22 @@ def _character_select(p: Painter):
     for n, c in enumerate(ALCOVES):
         x, y = slot_xy(c)
         # arch niche: dark recess with a round top inside row 0, cyan glow at the floor of the niche
-        for j in range(0, 18 * 4 - 2):
+        for j in range(0, 18 * 3 - 3):
             for i in range(1, 17):
                 yy = y + 3 + j
                 if j < 8:
                     dx = i - 8.5
                     if dx * dx + (j - 8) ** 2 > 7.6 ** 2:
                         continue
-                p.px(x + i, yy, "ink.1" if j < 60 else "cyan.0")
+                p.px(x + i, yy, "ink.1")
         for i in range(1, 17):
             for j in range(0, 9):
                 dx = i - 8.5
                 d = math.hypot(dx, j - 8)
                 if 7.6 < d <= 8.7 and j < 9:
                     p.px(x + i, y + 3 + j, "gold.3" if dx < 0 else "gold.2")
-        p.vline(x + 1, y + 11, y + 3 + 18 * 4 - 3, "gold.3")
-        p.vline(x + 16, y + 11, y + 3 + 18 * 4 - 3, "gold.1")
+        p.vline(x + 1, y + 11, y + 18 * 3 - 1, "gold.3")
+        p.vline(x + 16, y + 11, y + 18 * 3 - 1, "gold.1")
         p.slot(9 + c)
         p.round_slot(18 + c)
         # plinth with the character slot numeral
@@ -471,8 +473,8 @@ def _character_select(p: Painter):
     # central pillar with the bell
     x, y = slot_xy(4)
     p.plate(x + 1, y - 1, x + 16, 17 + 18 * 4 + 6)
-    bell_emblem(p, x + 9, y + 27)
-    p.diamond(x + 9, y + 50, 2, "gold", "cyan", 1)
+    bell_emblem(p, x + 9, y + 27, arcs=False)
+    p.diamond(x + 9, y + 45, 2, "gold", "cyan", 1)
     p.nav_bar({45: "seat", 49: "active", 53: "seat"})
 
 
@@ -648,12 +650,13 @@ FORGE_SLOTS = {19: "item", 25: "item", 38: "item", 40: "button:gui/confirm", 42:
                52: "button:gui/feature/forge_salvage", 53: "button:gui/info"}
 
 ANVIL = [
-    "#########..",
-    ".##########",
-    "..#######..",
-    "....###....",
-    "...#####...",
-    "..#######..",
+    "############...",
+    ".##############",
+    "..##########...",
+    "....######.....",
+    ".....####......",
+    "....######.....",
+    "..##########...",
 ]
 
 
@@ -671,7 +674,7 @@ def _forge_gems(p: Painter):
     forge(p, "gems")
     for i in (21, 22, 23):
         p.round_slot(i)
-    p.diamond(center(13)[0], center(13)[1] + 2, 4, "gold", "vio", 2)
+    p.diamond(center(13)[0], center(13)[1] + 2, 4, "gold", "cyan", 2)
     p.seat_slot(31)
 
 
@@ -832,7 +835,7 @@ def _achievements(p: Painter):
 
 # ========================================================================================= journal
 @layout("journal", 6, {4: "button:gui/feature/journal", 13: "item", 22: "item", 31: "item", 40: "item",
-                       0: "item", 1: "item", 2: "item", 9: "item", 10: "item",
+                       1: "item", 2: "item", 3: "item", 10: "item", 11: "item",
                        15: "item", 32: "item", 33: "item", 42: "button:gui/confirm", 44: "button:gui/cancel",
                        45: "button:gui/back", 48: "button:gui/arrow_prev", 49: "item",
                        50: "button:gui/arrow_next", 53: "button:gui/info"}, "Journal")
@@ -842,22 +845,45 @@ def _journal(p: Painter):
     # leather cover behind both pages
     p.rect(4, ly0 - 1, W - 5, ly1 + 3, "leather.1")
     p.bevel_rect(4, ly0 - 1, W - 5, ly1 + 3, "leather.2", "leather.0")
-    p.parchment(lx0 - 1, ly0, lx1 + 1, ly1 + 1)
-    p.parchment(rx0 - 1, ly0, rx1 + 1, ly1 + 1)
-    # page rulings
-    for x0, x1 in ((lx0 + 3, lx1 - 3), (rx0 + 3, rx1 - 3)):
-        for r in range(5):
-            y = slot_xy(9 * r)[1] + 17
-            if r < 4:
-                p.hline(x0, x1, y, "parch.2")
-    p.well_tray([r * 9 + c for r in range(5) for c in range(4)])
+    p.hline(5, W - 6, ly1 + 3, "ink.1")
+    p.parchment(5, ly0, lx1 + 2, ly1 + 1)
+    p.parchment(rx0 - 2, ly0, W - 6, ly1 + 1)
+    # ribbon bookmark on the left page margin
+    x = 12
+    rb = ly0 + 46
+    for y in range(ly0, rb - 2):
+        p.px(x - 2, y, "ink.1")
+        p.px(x - 1, y, "hp.2")
+        p.px(x, y, "hp.1")
+        p.px(x + 1, y, "hp.1")
+        p.px(x + 2, y, "hp.0")
+        p.px(x + 3, y, "ink.1")
+    for k in range(3):
+        for dx in range(-1, 3):
+            if (dx < 0.5 and dx >= -1 + k) or (dx > 0.5 and dx <= 2 - k):
+                p.px(x + dx, rb - 2 + k, "hp.1" if dx < 2 else "hp.0")
+        p.px(x - 1 + k, rb - 2 + k, "ink.1") if k else None
+    for y in range(rb - 2, rb + 1):
+        p.px(x, y, "parch.3")
+        p.px(x + 1, y, "parch.3")
+    p.px(x, rb - 2, "ink.1")
+    p.px(x + 1, rb - 2, "ink.1")
+    p.well_tray([r * 9 + c for r in range(5) for c in range(1, 4)])
     # spine with tab seats
+    sx = slot_xy(4)[0]
+    p.rect(sx - 1, ly0 - 1, sx + 18, ly1 + 3, "leather.0")
+    p.vline(sx - 1, ly0 - 1, ly1 + 3, "ink.1")
+    p.vline(sx + 18, ly0 - 1, ly1 + 3, "ink.1")
     for r in range(5):
         p.seat_slot(4 + 9 * r)
+    # right page: selected quest, ruled lines, rewards, actions
     p.ornate(15)
-    p.gold_h(rx0 + 4, rx1 - 4, center(24)[1])
-    p.diamond((rx0 + rx1) // 2, center(24)[1], 2, "gold", "cyan", 1)
-    p.well_tray([32, 33, 34, 35])
+    for k, yy in enumerate((center(15)[1] - 6, center(15)[1], center(15)[1] + 6)):
+        p.hline(rx0 + 2, slot_xy(15)[0] - 6, yy, "parch.2")
+        p.hline(slot_xy(15)[0] + 24, rx1 - 2, yy, "parch.2")
+    p.gold_h(rx0 + 2, rx1 - 2, slot_xy(24)[1] + 12)
+    p.diamond((rx0 + rx1) // 2, slot_xy(24)[1] + 12, 2, "gold", "cyan", 1)
+    p.well_tray([32, 33, 34, 35], metal="gold")
     p.seat_slot(42)
     p.seat_slot(44)
     p.nav_bar(NAV6)
@@ -914,8 +940,8 @@ def _constellation(p: Painter):
 
 
 # ====================================================================================== reputation
-FACTIONS = {1: ("cloth.0", "cloth.1", "cloth.2"), 4: ("cyan.0", "cyan.1", "cyan.2"),
-            7: ("xp.0", "xp.1", "xp.2")}
+FACTIONS = {1: ("ink.1", "cloth.0", "cloth.1"), 4: ("ink.1", "cyan.0", "cyan.1"),
+            7: ("ink.1", "xp.0", "xp.1")}
 
 
 @layout("reputation", 6, {1: "item", 4: "item", 7: "item", 10: "item", 13: "item", 16: "item", 19: "item",
@@ -923,7 +949,7 @@ FACTIONS = {1: ("cloth.0", "cloth.1", "cloth.2"), 4: ("cyan.0", "cyan.1", "cyan.
 def _reputation(p: Painter):
     for c, cloth in FACTIONS.items():
         x, y = slot_xy(c)
-        p.banner(x - 16, x + 33, y - 1, 17 + 18 * 5 + 1, cloth, notch=7)
+        p.banner(x - 14, x + 31, y + 2, 17 + 18 * 5 + 3, cloth, notch=7)
         p.ornate(c)
         x0, y0 = slot_xy(c + 9)
         p.trim_tray(x0 - 1, y0 - 1, x0 + 18, y0 + 18 * 4, "gold")
@@ -1019,11 +1045,11 @@ WAYSTONES = {  # slot -> region
 @layout("waystones", 6, {2: "item", 13: "item", 40: "item", 41: "item", 30: "item", 7: "item",
                          45: "button:gui/back", 49: "item", 53: "button:gui/info"}, "Waystones")
 def _waystones(p: Painter):
-    from .worldmap import draw_map
+    from .worldmap import draw_map, lens_socket
     x0, y0, x1, y1 = srect(0, 44)
     draw_map(p, x0 - 3, y0 - 2, x1 + 3, y1 + 2)
     for i in WAYSTONES:
-        p.round_socket(*slot_xy(i), gem_ring="gold")
+        lens_socket(p, *slot_xy(i), p.pal)
     p.nav_bar({45: "seat", 49: "seat", 53: "seat"})
 
 

@@ -32,7 +32,8 @@ public final class VanillaGuard implements Listener {
 
     private static final Set<InventoryType> BLOCKED_CONTAINERS = EnumSet.of(InventoryType.FURNACE, InventoryType.BLAST_FURNACE,
             InventoryType.SMOKER, InventoryType.BREWING, InventoryType.BEACON, InventoryType.LOOM, InventoryType.CARTOGRAPHY,
-            InventoryType.STONECUTTER, InventoryType.COMPOSTER);
+            InventoryType.STONECUTTER, InventoryType.COMPOSTER, InventoryType.DISPENSER, InventoryType.DROPPER,
+            InventoryType.CRAFTER);
 
     private final ItemService items;
 
@@ -131,6 +132,12 @@ public final class VanillaGuard implements Listener {
             moving = e.getCurrentItem();
         }
         if (items.isCustom(moving)) e.setCancelled(true);
+    }
+
+    /** Hoppers must not feed custom items into blocked containers either (e.g. a dispenser firing ammo). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onMove(org.bukkit.event.inventory.InventoryMoveItemEvent e) {
+        if (BLOCKED_CONTAINERS.contains(e.getDestination().getType()) && items.isCustom(e.getItem())) e.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

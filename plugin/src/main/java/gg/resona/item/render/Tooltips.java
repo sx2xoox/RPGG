@@ -74,12 +74,16 @@ public final class Tooltips {
         return Text.noItalic(name);
     }
 
+    /** Name of the first prefix (the natural adjective position), else of the first named affix. */
     private String firstAffixName(ItemData data) {
+        String fallback = null;
         for (ItemData.Affix a : data.affixes) {
             AffixDef d = affixes.apply(a.id);
-            if (d != null && d.name() != null && !d.name().isBlank()) return d.name();
+            if (d == null || d.name() == null || d.name().isBlank()) continue;
+            if (d.kind() == gg.resona.item.model.AffixKind.PREFIX) return d.name();
+            if (fallback == null) fallback = d.name();
         }
-        return null;
+        return fallback;
     }
 
     // ------------------------------------------------------------------ lore
@@ -153,8 +157,8 @@ public final class Tooltips {
     private List<Component> affixLines(ItemData data) {
         List<Component> out = new ArrayList<>();
         for (ItemData.Affix a : data.implicits) addAffix(out, a, "item.tooltip.affix_implicit");
-        for (ItemData.Affix a : data.affixes) addAffix(out, a, "item.tooltip.affix");
         for (ItemData.Affix a : data.uniques) addAffix(out, a, "item.tooltip.affix_unique");
+        for (ItemData.Affix a : data.affixes) addAffix(out, a, "item.tooltip.affix");
         return out;
     }
 
@@ -330,8 +334,9 @@ public final class Tooltips {
 
     /** Glyph followed by a 1px gap, or the lang fallback bullet when the glyph is not in the pack. */
     public static Component icon(String glyph) {
-        Glyphs.Glyph g = Glyphs.get(glyph);
-        if (g.width() > 0) return Component.empty().append(g.component()).append(Space.of(1));
+        // has() first: icons arrive with the resource pack; until then the bullet fallback is expected, not a warning
+        Glyphs.Glyph g = Glyphs.has(glyph) ? Glyphs.get(glyph) : null;
+        if (g != null && g.width() > 0) return Component.empty().append(g.component()).append(Space.of(1));
         return Messages.item("item.tooltip.icon_fallback");
     }
 

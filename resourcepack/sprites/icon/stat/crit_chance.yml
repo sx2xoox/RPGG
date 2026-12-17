@@ -1,0 +1,20 @@
+# icon.stat.crit_chance - red aiming ring on a dark lens, cut by ivory crosshair ticks, centre dot.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  r: hp.2
+  q: hp.1
+  p: hp.0
+  n: ink.3
+  w: parch.5
+  v: parch.4
+pixels: |
+  ...ooo...
+  ..orwqo..
+  .ornwnqo.
+  ornnnnnqo
+  owwnwnvvo
+  oqnnnnnpo
+  .oqnvnpo.
+  ..oqvpo..
+  ...ooo...

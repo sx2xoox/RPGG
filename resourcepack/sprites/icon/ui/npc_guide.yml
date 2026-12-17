@@ -1,0 +1,20 @@
+# icon.ui.npc_guide - lit lantern (the lighthouse keepers' sign).
+# 9x9 inline icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": gold.4
+  "2": gold.3
+  "1": gold.2
+  "0": gold.1
+  c: parch.5
+  y: lightning.1
+pixels: |
+  ...o3o...
+  ..o3o1o..
+  .o32210o.
+  .o3cy10o.
+  .o3yy10o.
+  .o3yy10o.
+  .o22110o.
+  ..o110o..
+  ...ooo...

@@ -1,5 +1,124 @@
 {
   "glyphs": {
+    "font.damage.0": {
+      "font": "resona:damage",
+      "char": "\ue000",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.1": {
+      "font": "resona:damage",
+      "char": "\ue001",
+      "width": 6,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.2": {
+      "font": "resona:damage",
+      "char": "\ue002",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.3": {
+      "font": "resona:damage",
+      "char": "\ue003",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.4": {
+      "font": "resona:damage",
+      "char": "\ue004",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.5": {
+      "font": "resona:damage",
+      "char": "\ue005",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.6": {
+      "font": "resona:damage",
+      "char": "\ue006",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.7": {
+      "font": "resona:damage",
+      "char": "\ue007",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.8": {
+      "font": "resona:damage",
+      "char": "\ue008",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.9": {
+      "font": "resona:damage",
+      "char": "\ue009",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.b": {
+      "font": "resona:damage",
+      "char": "\ue00a",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.comma": {
+      "font": "resona:damage",
+      "char": "\ue00b",
+      "width": 5,
+      "height": 10,
+      "ascent": 8
+    },
+    "font.damage.dot": {
+      "font": "resona:damage",
+      "char": "\ue00c",
+      "width": 5,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.k": {
+      "font": "resona:damage",
+      "char": "\ue00d",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.m": {
+      "font": "resona:damage",
+      "char": "\ue00e",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.minus": {
+      "font": "resona:damage",
+      "char": "\ue00f",
+      "width": 7,
+      "height": 9,
+      "ascent": 8
+    },
+    "font.damage.plus": {
+      "font": "resona:damage",
+      "char": "\ue010",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
     "font.digits.0": {
       "font": "resona:digits",
       "char": "\ue000",
@@ -560,19 +679,3876 @@
       "height": 7,
       "ascent": 30
     },
-    "icon.currency.gold": {
+    "hud.bar.trail_1": {
+      "font": "resona:hud",
+      "char": "\ue000",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.bar.trail_16": {
+      "font": "resona:hud",
+      "char": "\ue001",
+      "width": 17,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.bar.trail_2": {
+      "font": "resona:hud",
+      "char": "\ue002",
+      "width": 3,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.bar.trail_32": {
+      "font": "resona:hud",
+      "char": "\ue003",
+      "width": 33,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.bar.trail_4": {
+      "font": "resona:hud",
+      "char": "\ue004",
+      "width": 5,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.bar.trail_64": {
+      "font": "resona:hud",
+      "char": "\ue005",
+      "width": 65,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.bar.trail_8": {
+      "font": "resona:hud",
+      "char": "\ue006",
+      "width": 9,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.boss.edge": {
+      "font": "resona:hud",
+      "char": "\ue007",
+      "width": 2,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_1": {
+      "font": "resona:hud",
+      "char": "\ue008",
+      "width": 2,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_128": {
+      "font": "resona:hud",
+      "char": "\ue009",
+      "width": 129,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_16": {
+      "font": "resona:hud",
+      "char": "\ue00a",
+      "width": 17,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_2": {
+      "font": "resona:hud",
+      "char": "\ue00b",
+      "width": 3,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_32": {
+      "font": "resona:hud",
+      "char": "\ue00c",
+      "width": 33,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_4": {
+      "font": "resona:hud",
+      "char": "\ue00d",
+      "width": 5,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_64": {
+      "font": "resona:hud",
+      "char": "\ue00e",
+      "width": 65,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_8": {
+      "font": "resona:hud",
+      "char": "\ue00f",
+      "width": 9,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.enrage_edge": {
+      "font": "resona:hud",
+      "char": "\ue010",
+      "width": 2,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_1": {
+      "font": "resona:hud",
+      "char": "\ue011",
+      "width": 2,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_128": {
+      "font": "resona:hud",
+      "char": "\ue012",
+      "width": 129,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_16": {
+      "font": "resona:hud",
+      "char": "\ue013",
+      "width": 17,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_2": {
+      "font": "resona:hud",
+      "char": "\ue014",
+      "width": 3,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_32": {
+      "font": "resona:hud",
+      "char": "\ue015",
+      "width": 33,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_4": {
+      "font": "resona:hud",
+      "char": "\ue016",
+      "width": 5,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_64": {
+      "font": "resona:hud",
+      "char": "\ue017",
+      "width": 65,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.fill_8": {
+      "font": "resona:hud",
+      "char": "\ue018",
+      "width": 9,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.frame": {
+      "font": "resona:hud",
+      "char": "\ue019",
+      "width": 191,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.frame_enrage": {
+      "font": "resona:hud",
+      "char": "\ue01a",
+      "width": 191,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.pip": {
+      "font": "resona:hud",
+      "char": "\ue01b",
+      "width": 8,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.pip_spent": {
+      "font": "resona:hud",
+      "char": "\ue01c",
+      "width": 8,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_1": {
+      "font": "resona:hud",
+      "char": "\ue01d",
+      "width": 2,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_128": {
+      "font": "resona:hud",
+      "char": "\ue01e",
+      "width": 129,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_16": {
+      "font": "resona:hud",
+      "char": "\ue01f",
+      "width": 17,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_2": {
+      "font": "resona:hud",
+      "char": "\ue020",
+      "width": 3,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_32": {
+      "font": "resona:hud",
+      "char": "\ue021",
+      "width": 33,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_4": {
+      "font": "resona:hud",
+      "char": "\ue022",
+      "width": 5,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_64": {
+      "font": "resona:hud",
+      "char": "\ue023",
+      "width": 65,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.shield_8": {
+      "font": "resona:hud",
+      "char": "\ue024",
+      "width": 9,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_1": {
+      "font": "resona:hud",
+      "char": "\ue025",
+      "width": 2,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_128": {
+      "font": "resona:hud",
+      "char": "\ue026",
+      "width": 129,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_16": {
+      "font": "resona:hud",
+      "char": "\ue027",
+      "width": 17,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_2": {
+      "font": "resona:hud",
+      "char": "\ue028",
+      "width": 3,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_32": {
+      "font": "resona:hud",
+      "char": "\ue029",
+      "width": 33,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_4": {
+      "font": "resona:hud",
+      "char": "\ue02a",
+      "width": 5,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_64": {
+      "font": "resona:hud",
+      "char": "\ue02b",
+      "width": 65,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.boss.trail_8": {
+      "font": "resona:hud",
+      "char": "\ue02c",
+      "width": 9,
+      "height": 15,
+      "ascent": -5
+    },
+    "hud.compass.above": {
+      "font": "resona:hud",
+      "char": "\ue02d",
+      "width": 6,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.below": {
+      "font": "resona:hud",
+      "char": "\ue02e",
+      "width": 6,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.danger": {
+      "font": "resona:hud",
+      "char": "\ue02f",
+      "width": 8,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.e": {
+      "font": "resona:hud",
+      "char": "\ue030",
+      "width": 7,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.edge_left": {
+      "font": "resona:hud",
+      "char": "\ue031",
+      "width": 6,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.edge_right": {
+      "font": "resona:hud",
+      "char": "\ue032",
+      "width": 6,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.frame": {
+      "font": "resona:hud",
+      "char": "\ue033",
+      "width": 162,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.n": {
+      "font": "resona:hud",
+      "char": "\ue034",
+      "width": 7,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.needle": {
+      "font": "resona:hud",
+      "char": "\ue035",
+      "width": 6,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.party": {
+      "font": "resona:hud",
+      "char": "\ue036",
+      "width": 6,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.quest": {
+      "font": "resona:hud",
+      "char": "\ue037",
+      "width": 10,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.s": {
+      "font": "resona:hud",
+      "char": "\ue038",
+      "width": 7,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.tick": {
+      "font": "resona:hud",
+      "char": "\ue039",
+      "width": 2,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.tick_major": {
+      "font": "resona:hud",
+      "char": "\ue03a",
+      "width": 4,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.w": {
+      "font": "resona:hud",
+      "char": "\ue03b",
+      "width": 8,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.compass.waypoint": {
+      "font": "resona:hud",
+      "char": "\ue03c",
+      "width": 8,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.font.0": {
+      "font": "resona:hud",
+      "char": "\ue03d",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.0@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue03d",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.0@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue03d",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.0@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue03d",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.0@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue03d",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.1": {
+      "font": "resona:hud",
+      "char": "\ue03e",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.1@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue03e",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.1@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue03e",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.1@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue03e",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.1@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue03e",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.2": {
+      "font": "resona:hud",
+      "char": "\ue03f",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.2@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue03f",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.2@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue03f",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.2@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue03f",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.2@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue03f",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.3": {
+      "font": "resona:hud",
+      "char": "\ue040",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.3@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue040",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.3@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue040",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.3@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue040",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.3@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue040",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.4": {
+      "font": "resona:hud",
+      "char": "\ue041",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.4@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue041",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.4@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue041",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.4@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue041",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.4@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue041",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.5": {
+      "font": "resona:hud",
+      "char": "\ue042",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.5@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue042",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.5@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue042",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.5@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue042",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.5@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue042",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.6": {
+      "font": "resona:hud",
+      "char": "\ue043",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.6@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue043",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.6@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue043",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.6@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue043",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.6@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue043",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.7": {
+      "font": "resona:hud",
+      "char": "\ue044",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.7@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue044",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.7@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue044",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.7@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue044",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.7@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue044",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.8": {
+      "font": "resona:hud",
+      "char": "\ue045",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.8@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue045",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.8@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue045",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.8@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue045",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.8@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue045",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.9": {
+      "font": "resona:hud",
+      "char": "\ue046",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.9@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue046",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.9@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue046",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.9@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue046",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.9@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue046",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.b": {
+      "font": "resona:hud",
+      "char": "\ue047",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.b@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue047",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.b@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue047",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.b@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue047",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.b@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue047",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.colon": {
+      "font": "resona:hud",
+      "char": "\ue048",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.colon@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue048",
+      "width": 4,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.colon@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue048",
+      "width": 4,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.colon@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue048",
+      "width": 4,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.colon@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue048",
+      "width": 4,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.comma": {
+      "font": "resona:hud",
+      "char": "\ue049",
+      "width": 5,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.comma@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue049",
+      "width": 5,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.comma@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue049",
+      "width": 5,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.comma@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue049",
+      "width": 5,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.comma@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue049",
+      "width": 5,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.dot": {
+      "font": "resona:hud",
+      "char": "\ue04a",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.dot@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue04a",
+      "width": 4,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.dot@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue04a",
+      "width": 4,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.dot@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue04a",
+      "width": 4,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.dot@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue04a",
+      "width": 4,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.k": {
+      "font": "resona:hud",
+      "char": "\ue04b",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.k@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue04b",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.k@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue04b",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.k@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue04b",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.k@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue04b",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.m": {
+      "font": "resona:hud",
+      "char": "\ue04c",
+      "width": 8,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.m@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue04c",
+      "width": 8,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.m@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue04c",
+      "width": 8,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.m@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue04c",
+      "width": 8,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.m@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue04c",
+      "width": 8,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.minus": {
+      "font": "resona:hud",
+      "char": "\ue04d",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.minus@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue04d",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.minus@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue04d",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.minus@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue04d",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.minus@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue04d",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.percent": {
+      "font": "resona:hud",
+      "char": "\ue04e",
+      "width": 8,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.percent@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue04e",
+      "width": 8,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.percent@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue04e",
+      "width": 8,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.percent@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue04e",
+      "width": 8,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.percent@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue04e",
+      "width": 8,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.plus": {
+      "font": "resona:hud",
+      "char": "\ue04f",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.plus@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue04f",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.plus@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue04f",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.plus@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue04f",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.plus@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue04f",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.s": {
+      "font": "resona:hud",
+      "char": "\ue050",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.s@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue050",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.s@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue050",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.s@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue050",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.s@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue050",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.slash": {
+      "font": "resona:hud",
+      "char": "\ue051",
+      "width": 7,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.slash@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue051",
+      "width": 7,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.slash@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue051",
+      "width": 7,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.slash@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue051",
+      "width": 7,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.slash@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue051",
+      "width": 7,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.font.x": {
+      "font": "resona:hud",
+      "char": "\ue052",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.font.x@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue052",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.font.x@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue052",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.font.x@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue052",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.font.x@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue052",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.hp.edge": {
+      "font": "resona:hud",
+      "char": "\ue053",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_1": {
+      "font": "resona:hud",
+      "char": "\ue054",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_16": {
+      "font": "resona:hud",
+      "char": "\ue055",
+      "width": 17,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_2": {
+      "font": "resona:hud",
+      "char": "\ue056",
+      "width": 3,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_32": {
+      "font": "resona:hud",
+      "char": "\ue057",
+      "width": 33,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_4": {
+      "font": "resona:hud",
+      "char": "\ue058",
+      "width": 5,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_64": {
+      "font": "resona:hud",
+      "char": "\ue059",
+      "width": 65,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.fill_8": {
+      "font": "resona:hud",
+      "char": "\ue05a",
+      "width": 9,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.frame": {
+      "font": "resona:hud",
+      "char": "\ue05b",
+      "width": 82,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.frame_low": {
+      "font": "resona:hud",
+      "char": "\ue05c",
+      "width": 82,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_1": {
+      "font": "resona:hud",
+      "char": "\ue05d",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_16": {
+      "font": "resona:hud",
+      "char": "\ue05e",
+      "width": 17,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_2": {
+      "font": "resona:hud",
+      "char": "\ue05f",
+      "width": 3,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_32": {
+      "font": "resona:hud",
+      "char": "\ue060",
+      "width": 33,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_4": {
+      "font": "resona:hud",
+      "char": "\ue061",
+      "width": 5,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_64": {
+      "font": "resona:hud",
+      "char": "\ue062",
+      "width": 65,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.low_8": {
+      "font": "resona:hud",
+      "char": "\ue063",
+      "width": 9,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_1": {
+      "font": "resona:hud",
+      "char": "\ue064",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_16": {
+      "font": "resona:hud",
+      "char": "\ue065",
+      "width": 17,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_2": {
+      "font": "resona:hud",
+      "char": "\ue066",
+      "width": 3,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_32": {
+      "font": "resona:hud",
+      "char": "\ue067",
+      "width": 33,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_4": {
+      "font": "resona:hud",
+      "char": "\ue068",
+      "width": 5,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_64": {
+      "font": "resona:hud",
+      "char": "\ue069",
+      "width": 65,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_8": {
+      "font": "resona:hud",
+      "char": "\ue06a",
+      "width": 9,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.hp.shield_edge": {
+      "font": "resona:hud",
+      "char": "\ue06b",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mob.ally_1": {
+      "font": "resona:hud",
+      "char": "\ue06c",
+      "width": 2,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.ally_16": {
+      "font": "resona:hud",
+      "char": "\ue06d",
+      "width": 17,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.ally_2": {
+      "font": "resona:hud",
+      "char": "\ue06e",
+      "width": 3,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.ally_32": {
+      "font": "resona:hud",
+      "char": "\ue06f",
+      "width": 33,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.ally_4": {
+      "font": "resona:hud",
+      "char": "\ue070",
+      "width": 5,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.ally_8": {
+      "font": "resona:hud",
+      "char": "\ue071",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.frame": {
+      "font": "resona:hud",
+      "char": "\ue072",
+      "width": 47,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.frame_elite": {
+      "font": "resona:hud",
+      "char": "\ue073",
+      "width": 47,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.frame_rare": {
+      "font": "resona:hud",
+      "char": "\ue074",
+      "width": 47,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.hostile_1": {
+      "font": "resona:hud",
+      "char": "\ue075",
+      "width": 2,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.hostile_16": {
+      "font": "resona:hud",
+      "char": "\ue076",
+      "width": 17,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.hostile_2": {
+      "font": "resona:hud",
+      "char": "\ue077",
+      "width": 3,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.hostile_32": {
+      "font": "resona:hud",
+      "char": "\ue078",
+      "width": 33,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.hostile_4": {
+      "font": "resona:hud",
+      "char": "\ue079",
+      "width": 5,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.hostile_8": {
+      "font": "resona:hud",
+      "char": "\ue07a",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.shield_1": {
+      "font": "resona:hud",
+      "char": "\ue07b",
+      "width": 2,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.shield_16": {
+      "font": "resona:hud",
+      "char": "\ue07c",
+      "width": 17,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.shield_2": {
+      "font": "resona:hud",
+      "char": "\ue07d",
+      "width": 3,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.shield_32": {
+      "font": "resona:hud",
+      "char": "\ue07e",
+      "width": 33,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.shield_4": {
+      "font": "resona:hud",
+      "char": "\ue07f",
+      "width": 5,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.shield_8": {
+      "font": "resona:hud",
+      "char": "\ue080",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.trail_1": {
+      "font": "resona:hud",
+      "char": "\ue081",
+      "width": 2,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.trail_16": {
+      "font": "resona:hud",
+      "char": "\ue082",
+      "width": 17,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.trail_2": {
+      "font": "resona:hud",
+      "char": "\ue083",
+      "width": 3,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.trail_32": {
+      "font": "resona:hud",
+      "char": "\ue084",
+      "width": 33,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.trail_4": {
+      "font": "resona:hud",
+      "char": "\ue085",
+      "width": 5,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mob.trail_8": {
+      "font": "resona:hud",
+      "char": "\ue086",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "hud.mp.edge": {
+      "font": "resona:hud",
+      "char": "\ue087",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_1": {
+      "font": "resona:hud",
+      "char": "\ue088",
+      "width": 2,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_16": {
+      "font": "resona:hud",
+      "char": "\ue089",
+      "width": 17,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_2": {
+      "font": "resona:hud",
+      "char": "\ue08a",
+      "width": 3,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_32": {
+      "font": "resona:hud",
+      "char": "\ue08b",
+      "width": 33,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_4": {
+      "font": "resona:hud",
+      "char": "\ue08c",
+      "width": 5,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_64": {
+      "font": "resona:hud",
+      "char": "\ue08d",
+      "width": 65,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.fill_8": {
+      "font": "resona:hud",
+      "char": "\ue08e",
+      "width": 9,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.frame": {
+      "font": "resona:hud",
+      "char": "\ue08f",
+      "width": 82,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.mp.frame_low": {
+      "font": "resona:hud",
+      "char": "\ue090",
+      "width": 82,
+      "height": 13,
+      "ascent": -22
+    },
+    "hud.plate.left": {
+      "font": "resona:hud",
+      "char": "\ue091",
+      "width": 14,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_1": {
+      "font": "resona:hud",
+      "char": "\ue092",
+      "width": 2,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_128": {
+      "font": "resona:hud",
+      "char": "\ue093",
+      "width": 129,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_16": {
+      "font": "resona:hud",
+      "char": "\ue094",
+      "width": 17,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_2": {
+      "font": "resona:hud",
+      "char": "\ue095",
+      "width": 3,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_32": {
+      "font": "resona:hud",
+      "char": "\ue096",
+      "width": 33,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_4": {
+      "font": "resona:hud",
+      "char": "\ue097",
+      "width": 5,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_64": {
+      "font": "resona:hud",
+      "char": "\ue098",
+      "width": 65,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.mid_8": {
+      "font": "resona:hud",
+      "char": "\ue099",
+      "width": 9,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate.right": {
+      "font": "resona:hud",
+      "char": "\ue09a",
+      "width": 14,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.left": {
+      "font": "resona:hud",
+      "char": "\ue09b",
+      "width": 14,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_1": {
+      "font": "resona:hud",
+      "char": "\ue09c",
+      "width": 2,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_128": {
+      "font": "resona:hud",
+      "char": "\ue09d",
+      "width": 129,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_16": {
+      "font": "resona:hud",
+      "char": "\ue09e",
+      "width": 17,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_2": {
+      "font": "resona:hud",
+      "char": "\ue09f",
+      "width": 3,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_32": {
+      "font": "resona:hud",
+      "char": "\ue0a0",
+      "width": 33,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_4": {
+      "font": "resona:hud",
+      "char": "\ue0a1",
+      "width": 5,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_64": {
+      "font": "resona:hud",
+      "char": "\ue0a2",
+      "width": 65,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.mid_8": {
+      "font": "resona:hud",
+      "char": "\ue0a3",
+      "width": 9,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.plate_hostile.right": {
+      "font": "resona:hud",
+      "char": "\ue0a4",
+      "width": 14,
+      "height": 14,
+      "ascent": 10
+    },
+    "hud.skill.cooldown_1": {
+      "font": "resona:hud",
+      "char": "\ue0a5",
+      "width": 12,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_2": {
+      "font": "resona:hud",
+      "char": "\ue0a6",
+      "width": 12,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_3": {
+      "font": "resona:hud",
+      "char": "\ue0a7",
+      "width": 12,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_4": {
+      "font": "resona:hud",
+      "char": "\ue0a8",
+      "width": 12,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_5": {
+      "font": "resona:hud",
+      "char": "\ue0a9",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_6": {
+      "font": "resona:hud",
+      "char": "\ue0aa",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_7": {
+      "font": "resona:hud",
+      "char": "\ue0ab",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.cooldown_8": {
+      "font": "resona:hud",
+      "char": "\ue0ac",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.glow_ready": {
+      "font": "resona:hud",
+      "char": "\ue0ad",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.key_1": {
+      "font": "resona:hud",
+      "char": "\ue0ae",
+      "width": 14,
+      "height": 23,
+      "ascent": 1
+    },
+    "hud.skill.key_2": {
+      "font": "resona:hud",
+      "char": "\ue0af",
+      "width": 14,
+      "height": 23,
+      "ascent": 1
+    },
+    "hud.skill.key_3": {
+      "font": "resona:hud",
+      "char": "\ue0b0",
+      "width": 14,
+      "height": 23,
+      "ascent": 1
+    },
+    "hud.skill.key_4": {
+      "font": "resona:hud",
+      "char": "\ue0b1",
+      "width": 14,
+      "height": 23,
+      "ascent": 1
+    },
+    "hud.skill.key_5": {
+      "font": "resona:hud",
+      "char": "\ue0b2",
+      "width": 14,
+      "height": 23,
+      "ascent": 1
+    },
+    "hud.skill.key_6": {
+      "font": "resona:hud",
+      "char": "\ue0b3",
+      "width": 14,
+      "height": 23,
+      "ascent": 1
+    },
+    "hud.skill.no_mana": {
+      "font": "resona:hud",
+      "char": "\ue0b4",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.silenced": {
+      "font": "resona:hud",
+      "char": "\ue0b5",
+      "width": 19,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.slot": {
+      "font": "resona:hud",
+      "char": "\ue0b6",
+      "width": 21,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.slot_active": {
+      "font": "resona:hud",
+      "char": "\ue0b7",
+      "width": 21,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.slot_empty": {
+      "font": "resona:hud",
+      "char": "\ue0b8",
+      "width": 21,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.skill.slot_ready": {
+      "font": "resona:hud",
+      "char": "\ue0b9",
+      "width": 21,
+      "height": 20,
+      "ascent": 1
+    },
+    "hud.small.0": {
+      "font": "resona:hud",
+      "char": "\ue0ba",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.0@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0ba",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.0@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0ba",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.0@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0ba",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.0@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0ba",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.1": {
+      "font": "resona:hud",
+      "char": "\ue0bb",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.1@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0bb",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.1@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0bb",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.1@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0bb",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.1@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0bb",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.2": {
+      "font": "resona:hud",
+      "char": "\ue0bc",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.2@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0bc",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.2@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0bc",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.2@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0bc",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.2@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0bc",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.3": {
+      "font": "resona:hud",
+      "char": "\ue0bd",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.3@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0bd",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.3@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0bd",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.3@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0bd",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.3@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0bd",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.4": {
+      "font": "resona:hud",
+      "char": "\ue0be",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.4@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0be",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.4@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0be",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.4@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0be",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.4@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0be",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.5": {
+      "font": "resona:hud",
+      "char": "\ue0bf",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.5@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0bf",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.5@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0bf",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.5@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0bf",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.5@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0bf",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.6": {
+      "font": "resona:hud",
+      "char": "\ue0c0",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.6@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c0",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.6@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c0",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.6@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c0",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.6@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c0",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.7": {
+      "font": "resona:hud",
+      "char": "\ue0c1",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.7@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c1",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.7@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c1",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.7@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c1",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.7@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c1",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.8": {
+      "font": "resona:hud",
+      "char": "\ue0c2",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.8@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c2",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.8@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c2",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.8@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c2",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.8@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c2",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.9": {
+      "font": "resona:hud",
+      "char": "\ue0c3",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.9@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c3",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.9@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c3",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.9@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c3",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.9@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c3",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.b": {
+      "font": "resona:hud",
+      "char": "\ue0c4",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.b@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c4",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.b@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c4",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.b@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c4",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.b@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c4",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.colon": {
+      "font": "resona:hud",
+      "char": "\ue0c5",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.colon@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c5",
+      "width": 4,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.colon@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c5",
+      "width": 4,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.colon@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c5",
+      "width": 4,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.colon@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c5",
+      "width": 4,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.comma": {
+      "font": "resona:hud",
+      "char": "\ue0c6",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.comma@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c6",
+      "width": 4,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.comma@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c6",
+      "width": 4,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.comma@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c6",
+      "width": 4,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.comma@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c6",
+      "width": 4,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.dot": {
+      "font": "resona:hud",
+      "char": "\ue0c7",
+      "width": 4,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.dot@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c7",
+      "width": 4,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.dot@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c7",
+      "width": 4,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.dot@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c7",
+      "width": 4,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.dot@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c7",
+      "width": 4,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.k": {
+      "font": "resona:hud",
+      "char": "\ue0c8",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.k@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c8",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.k@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c8",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.k@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c8",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.k@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c8",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.m": {
+      "font": "resona:hud",
+      "char": "\ue0c9",
+      "width": 8,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.m@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0c9",
+      "width": 8,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.m@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0c9",
+      "width": 8,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.m@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0c9",
+      "width": 8,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.m@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0c9",
+      "width": 8,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.minus": {
+      "font": "resona:hud",
+      "char": "\ue0ca",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.minus@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0ca",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.minus@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0ca",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.minus@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0ca",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.minus@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0ca",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.percent": {
+      "font": "resona:hud",
+      "char": "\ue0cb",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.percent@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0cb",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.percent@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0cb",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.percent@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0cb",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.percent@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0cb",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.plus": {
+      "font": "resona:hud",
+      "char": "\ue0cc",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.plus@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0cc",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.plus@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0cc",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.plus@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0cc",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.plus@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0cc",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.slash": {
+      "font": "resona:hud",
+      "char": "\ue0cd",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.slash@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0cd",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.slash@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0cd",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.slash@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0cd",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.slash@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0cd",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.small.x": {
+      "font": "resona:hud",
+      "char": "\ue0ce",
+      "width": 6,
+      "height": 7,
+      "ascent": 6
+    },
+    "hud.small.x@bar": {
+      "font": "resona:hud_bar",
+      "char": "\ue0ce",
+      "width": 6,
+      "height": 7,
+      "ascent": -25
+    },
+    "hud.small.x@boss": {
+      "font": "resona:hud_boss",
+      "char": "\ue0ce",
+      "width": 6,
+      "height": 7,
+      "ascent": -9
+    },
+    "hud.small.x@skill": {
+      "font": "resona:hud_skill",
+      "char": "\ue0ce",
+      "width": 6,
+      "height": 7,
+      "ascent": -5
+    },
+    "hud.small.x@stack": {
+      "font": "resona:hud_stack",
+      "char": "\ue0ce",
+      "width": 6,
+      "height": 7,
+      "ascent": 8
+    },
+    "hud.status.frame_buff": {
+      "font": "resona:hud",
+      "char": "\ue0cf",
+      "width": 11,
+      "height": 10,
+      "ascent": 13
+    },
+    "hud.status.frame_buff_flash": {
+      "font": "resona:hud",
+      "char": "\ue0d0",
+      "width": 11,
+      "height": 10,
+      "ascent": 13
+    },
+    "hud.status.frame_debuff": {
+      "font": "resona:hud",
+      "char": "\ue0d1",
+      "width": 11,
+      "height": 10,
+      "ascent": 13
+    },
+    "hud.status.frame_debuff_flash": {
+      "font": "resona:hud",
+      "char": "\ue0d2",
+      "width": 11,
+      "height": 10,
+      "ascent": 13
+    },
+    "hud.toast.left_achieve": {
+      "font": "resona:hud",
+      "char": "\ue0d3",
+      "width": 15,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.left_info": {
+      "font": "resona:hud",
+      "char": "\ue0d4",
+      "width": 15,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.left_level": {
+      "font": "resona:hud",
+      "char": "\ue0d5",
+      "width": 15,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.left_loot": {
+      "font": "resona:hud",
+      "char": "\ue0d6",
+      "width": 15,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.left_quest": {
+      "font": "resona:hud",
+      "char": "\ue0d7",
+      "width": 15,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.left_warn": {
+      "font": "resona:hud",
+      "char": "\ue0d8",
+      "width": 15,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_1": {
+      "font": "resona:hud",
+      "char": "\ue0d9",
+      "width": 2,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_128": {
+      "font": "resona:hud",
+      "char": "\ue0da",
+      "width": 129,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_16": {
+      "font": "resona:hud",
+      "char": "\ue0db",
+      "width": 17,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_2": {
+      "font": "resona:hud",
+      "char": "\ue0dc",
+      "width": 3,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_32": {
+      "font": "resona:hud",
+      "char": "\ue0dd",
+      "width": 33,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_4": {
+      "font": "resona:hud",
+      "char": "\ue0de",
+      "width": 5,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_64": {
+      "font": "resona:hud",
+      "char": "\ue0df",
+      "width": 65,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.mid_8": {
+      "font": "resona:hud",
+      "char": "\ue0e0",
+      "width": 9,
+      "height": 15,
+      "ascent": 10
+    },
+    "hud.toast.right": {
+      "font": "resona:hud",
+      "char": "\ue0e1",
+      "width": 7,
+      "height": 15,
+      "ascent": 10
+    },
+    "icon.class.arcanist": {
       "font": "resona:icons",
       "char": "\ue000",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.class.arcanist.emblem": {
+      "font": "resona:icons",
+      "char": "\ue001",
+      "width": 17,
+      "height": 16,
+      "ascent": 11
+    },
+    "icon.class.cantor": {
+      "font": "resona:icons",
+      "char": "\ue002",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.class.cantor.emblem": {
+      "font": "resona:icons",
+      "char": "\ue003",
+      "width": 17,
+      "height": 16,
+      "ascent": 11
+    },
+    "icon.class.seeker": {
+      "font": "resona:icons",
+      "char": "\ue004",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.class.seeker.emblem": {
+      "font": "resona:icons",
+      "char": "\ue005",
+      "width": 17,
+      "height": 16,
+      "ascent": 11
+    },
+    "icon.class.vanguard": {
+      "font": "resona:icons",
+      "char": "\ue006",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.class.vanguard.emblem": {
+      "font": "resona:icons",
+      "char": "\ue007",
+      "width": 17,
+      "height": 16,
+      "ascent": 11
+    },
+    "icon.currency.bounty_token": {
+      "font": "resona:icons",
+      "char": "\ue008",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.currency.gold": {
+      "font": "resona:icons",
+      "char": "\ue009",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.currency.rift_crystal": {
+      "font": "resona:icons",
+      "char": "\ue00a",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.currency.shard": {
       "font": "resona:icons",
-      "char": "\ue001",
+      "char": "\ue00b",
       "width": 8,
       "height": 8,
       "ascent": 7
+    },
+    "icon.element.fire": {
+      "font": "resona:icons",
+      "char": "\ue00c",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.element.frost": {
+      "font": "resona:icons",
+      "char": "\ue00d",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.element.holy": {
+      "font": "resona:icons",
+      "char": "\ue00e",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.element.lightning": {
+      "font": "resona:icons",
+      "char": "\ue00f",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.element.physical": {
+      "font": "resona:icons",
+      "char": "\ue010",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.element.void": {
+      "font": "resona:icons",
+      "char": "\ue011",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.armor": {
+      "font": "resona:icons",
+      "char": "\ue012",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.armor_penetration": {
+      "font": "resona:icons",
+      "char": "\ue013",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.attack_speed_percent": {
+      "font": "resona:icons",
+      "char": "\ue014",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.cooldown_reduction": {
+      "font": "resona:icons",
+      "char": "\ue015",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.crit_chance": {
+      "font": "resona:icons",
+      "char": "\ue016",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.crit_damage": {
+      "font": "resona:icons",
+      "char": "\ue017",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue018",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.damage_reduction": {
+      "font": "resona:icons",
+      "char": "\ue019",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.dexterity": {
+      "font": "resona:icons",
+      "char": "\ue01a",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.dodge_chance": {
+      "font": "resona:icons",
+      "char": "\ue01b",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.elite_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue01c",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.fire_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue01d",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.fire_resistance": {
+      "font": "resona:icons",
+      "char": "\ue01e",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.frost_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue01f",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.frost_resistance": {
+      "font": "resona:icons",
+      "char": "\ue020",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.gold_bonus": {
+      "font": "resona:icons",
+      "char": "\ue021",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.healing_percent": {
+      "font": "resona:icons",
+      "char": "\ue022",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.health_percent": {
+      "font": "resona:icons",
+      "char": "\ue023",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.health_regen": {
+      "font": "resona:icons",
+      "char": "\ue024",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.holy_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue025",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.holy_resistance": {
+      "font": "resona:icons",
+      "char": "\ue026",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.intelligence": {
+      "font": "resona:icons",
+      "char": "\ue027",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.item_find": {
+      "font": "resona:icons",
+      "char": "\ue028",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.life_steal": {
+      "font": "resona:icons",
+      "char": "\ue029",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.lightning_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue02a",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.lightning_resistance": {
+      "font": "resona:icons",
+      "char": "\ue02b",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.magic_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue02c",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.mana_regen": {
+      "font": "resona:icons",
+      "char": "\ue02d",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.max_health": {
+      "font": "resona:icons",
+      "char": "\ue02e",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.max_mana": {
+      "font": "resona:icons",
+      "char": "\ue02f",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.move_speed_percent": {
+      "font": "resona:icons",
+      "char": "\ue030",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.physical_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue031",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.skill_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue032",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.spirit": {
+      "font": "resona:icons",
+      "char": "\ue033",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.strength": {
+      "font": "resona:icons",
+      "char": "\ue034",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.thorns": {
+      "font": "resona:icons",
+      "char": "\ue035",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.vitality": {
+      "font": "resona:icons",
+      "char": "\ue036",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.void_damage_percent": {
+      "font": "resona:icons",
+      "char": "\ue037",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.void_resistance": {
+      "font": "resona:icons",
+      "char": "\ue038",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.weapon_damage": {
+      "font": "resona:icons",
+      "char": "\ue039",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.weapon_damage_max": {
+      "font": "resona:icons",
+      "char": "\ue03a",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.weapon_damage_min": {
+      "font": "resona:icons",
+      "char": "\ue03b",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.stat.xp_bonus": {
+      "font": "resona:icons",
+      "char": "\ue03c",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.status.bleed": {
+      "font": "resona:icons",
+      "char": "\ue03d",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.bleed@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue03d",
+      "width": 8,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.burn": {
+      "font": "resona:icons",
+      "char": "\ue03e",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.burn@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue03e",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.chill": {
+      "font": "resona:icons",
+      "char": "\ue03f",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.chill@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue03f",
+      "width": 8,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.disrupted_echo": {
+      "font": "resona:icons",
+      "char": "\ue040",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.disrupted_echo@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue040",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.empower": {
+      "font": "resona:icons",
+      "char": "\ue041",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.empower@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue041",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.fortify": {
+      "font": "resona:icons",
+      "char": "\ue042",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.fortify@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue042",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.freeze": {
+      "font": "resona:icons",
+      "char": "\ue043",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.freeze@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue043",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.haste": {
+      "font": "resona:icons",
+      "char": "\ue044",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.haste@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue044",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.regen": {
+      "font": "resona:icons",
+      "char": "\ue045",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.regen@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue045",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.shield": {
+      "font": "resona:icons",
+      "char": "\ue046",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.shield@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue046",
+      "width": 8,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.shock": {
+      "font": "resona:icons",
+      "char": "\ue047",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.shock@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue047",
+      "width": 8,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.silence": {
+      "font": "resona:icons",
+      "char": "\ue048",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.silence@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue048",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.stun": {
+      "font": "resona:icons",
+      "char": "\ue049",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.stun@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue049",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.weaken": {
+      "font": "resona:icons",
+      "char": "\ue04a",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.weaken@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue04a",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.ui.arrow_down": {
+      "font": "resona:icons",
+      "char": "\ue04b",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.arrow_left": {
+      "font": "resona:icons",
+      "char": "\ue04c",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.arrow_right": {
+      "font": "resona:icons",
+      "char": "\ue04d",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.arrow_up": {
+      "font": "resona:icons",
+      "char": "\ue04e",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.check": {
+      "font": "resona:icons",
+      "char": "\ue04f",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.crit": {
+      "font": "resona:icons",
+      "char": "\ue050",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.cross": {
+      "font": "resona:icons",
+      "char": "\ue051",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.lock": {
+      "font": "resona:icons",
+      "char": "\ue052",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.npc_banker": {
+      "font": "resona:icons",
+      "char": "\ue053",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_blacksmith": {
+      "font": "resona:icons",
+      "char": "\ue054",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_guide": {
+      "font": "resona:icons",
+      "char": "\ue055",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_guild": {
+      "font": "resona:icons",
+      "char": "\ue056",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_market": {
+      "font": "resona:icons",
+      "char": "\ue057",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_merchant": {
+      "font": "resona:icons",
+      "char": "\ue058",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_rift": {
+      "font": "resona:icons",
+      "char": "\ue059",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_trainer": {
+      "font": "resona:icons",
+      "char": "\ue05a",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.quest_available": {
+      "font": "resona:icons",
+      "char": "\ue05b",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.quest_in_progress": {
+      "font": "resona:icons",
+      "char": "\ue05c",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.quest_repeatable": {
+      "font": "resona:icons",
+      "char": "\ue05d",
+      "width": 8,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.quest_turnin": {
+      "font": "resona:icons",
+      "char": "\ue05e",
+      "width": 9,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.rarity.common": {
+      "font": "resona:icons",
+      "char": "\ue05f",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.rarity.epic": {
+      "font": "resona:icons",
+      "char": "\ue060",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.rarity.legendary": {
+      "font": "resona:icons",
+      "char": "\ue061",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.rarity.mythic": {
+      "font": "resona:icons",
+      "char": "\ue062",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.rarity.rare": {
+      "font": "resona:icons",
+      "char": "\ue063",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.rarity.set": {
+      "font": "resona:icons",
+      "char": "\ue064",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.rarity.uncommon": {
+      "font": "resona:icons",
+      "char": "\ue065",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.socket_empty": {
+      "font": "resona:icons",
+      "char": "\ue066",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.socket_filled": {
+      "font": "resona:icons",
+      "char": "\ue067",
+      "width": 8,
+      "height": 7,
+      "ascent": 7
+    },
+    "icon.ui.star": {
+      "font": "resona:icons",
+      "char": "\ue068",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.star_empty": {
+      "font": "resona:icons",
+      "char": "\ue069",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.ui.tier_dot": {
+      "font": "resona:icons",
+      "char": "\ue06a",
+      "width": 6,
+      "height": 5,
+      "ascent": 6
+    },
+    "icon.ui.tier_dot_empty": {
+      "font": "resona:icons",
+      "char": "\ue06b",
+      "width": 6,
+      "height": 5,
+      "ascent": 6
+    },
+    "menu.bg.achievements": {
+      "font": "resona:menu",
+      "char": "\ue000",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.bank": {
+      "font": "resona:menu",
+      "char": "\ue001",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.character": {
+      "font": "resona:menu",
+      "char": "\ue002",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.character_select": {
+      "font": "resona:menu",
+      "char": "\ue003",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.codex": {
+      "font": "resona:menu",
+      "char": "\ue004",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.confirm": {
+      "font": "resona:menu",
+      "char": "\ue005",
+      "width": 177,
+      "height": 167,
+      "ascent": 13
+    },
+    "menu.bg.constellation": {
+      "font": "resona:menu",
+      "char": "\ue006",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.crafting": {
+      "font": "resona:menu",
+      "char": "\ue007",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.equipment": {
+      "font": "resona:menu",
+      "char": "\ue008",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.forge_enhance": {
+      "font": "resona:menu",
+      "char": "\ue009",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.forge_gems": {
+      "font": "resona:menu",
+      "char": "\ue00a",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.forge_reforge": {
+      "font": "resona:menu",
+      "char": "\ue00b",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.forge_salvage": {
+      "font": "resona:menu",
+      "char": "\ue00c",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.generic_1": {
+      "font": "resona:menu",
+      "char": "\ue00d",
+      "width": 177,
+      "height": 131,
+      "ascent": 13
+    },
+    "menu.bg.generic_2": {
+      "font": "resona:menu",
+      "char": "\ue00e",
+      "width": 177,
+      "height": 149,
+      "ascent": 13
+    },
+    "menu.bg.generic_3": {
+      "font": "resona:menu",
+      "char": "\ue00f",
+      "width": 177,
+      "height": 167,
+      "ascent": 13
+    },
+    "menu.bg.generic_4": {
+      "font": "resona:menu",
+      "char": "\ue010",
+      "width": 177,
+      "height": 185,
+      "ascent": 13
+    },
+    "menu.bg.generic_5": {
+      "font": "resona:menu",
+      "char": "\ue011",
+      "width": 177,
+      "height": 203,
+      "ascent": 13
+    },
+    "menu.bg.generic_6": {
+      "font": "resona:menu",
+      "char": "\ue012",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.guild": {
+      "font": "resona:menu",
+      "char": "\ue013",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.journal": {
+      "font": "resona:menu",
+      "char": "\ue014",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.mail": {
+      "font": "resona:menu",
+      "char": "\ue015",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.main": {
+      "font": "resona:menu",
+      "char": "\ue016",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.market": {
+      "font": "resona:menu",
+      "char": "\ue017",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.party": {
+      "font": "resona:menu",
+      "char": "\ue018",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.reputation": {
+      "font": "resona:menu",
+      "char": "\ue019",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.season": {
+      "font": "resona:menu",
+      "char": "\ue01a",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.settings": {
+      "font": "resona:menu",
+      "char": "\ue01b",
+      "width": 177,
+      "height": 203,
+      "ascent": 13
+    },
+    "menu.bg.shop": {
+      "font": "resona:menu",
+      "char": "\ue01c",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.skills": {
+      "font": "resona:menu",
+      "char": "\ue01d",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.talents": {
+      "font": "resona:menu",
+      "char": "\ue01e",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.trade": {
+      "font": "resona:menu",
+      "char": "\ue01f",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.waystones": {
+      "font": "resona:menu",
+      "char": "\ue020",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
     }
   }
 }

@@ -1,0 +1,22 @@
+# icon.stat.skill_damage_percent - gold-framed skill tile with a cyan resonance burst (same tile language as the HUD skill slots).
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  G: gold.5
+  g: gold.4
+  d: gold.3
+  D: gold.2
+  n: ink.3
+  C: cyan.5
+  b: cyan.4
+  e: cyan.2
+pixels: |
+  .ooooooo.
+  oGgggggdo
+  ognnennDo
+  ognnbnnDo
+  ogebCbeDo
+  ognnbnnDo
+  ognnennDo
+  odDDDDDDo
+  .ooooooo.

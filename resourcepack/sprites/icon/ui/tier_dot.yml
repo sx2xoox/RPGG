@@ -1,0 +1,11 @@
+# icon.ui.tier_dot - filled gold tier pip (5x5).
+keys:
+  o: ink.1
+  "3": gold.5
+  "2": gold.3
+pixels: |
+  ..o..
+  .o3o.
+  o332o
+  .o2o.
+  ..o..

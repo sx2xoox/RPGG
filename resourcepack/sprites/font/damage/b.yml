@@ -1,0 +1,18 @@
+# font.damage.b - world damage number glyph (billions suffix).
+# Bold 2 px strokes on a 7 px body with a baked ink.1 outline (8-connected) so the number reads on sky,
+# snow, lava and night without a text shadow. Near-white top-lit fill: the server tints it per element.
+keys:
+  o: ink.1
+  a: parch.5
+  b: ui.3
+  c: ui.2
+pixels: |
+  oooooo.
+  oaaaaoo
+  oaaoaao
+  obbobbo
+  obbbboo
+  obbobbo
+  obbobbo
+  occccoo
+  oooooo.

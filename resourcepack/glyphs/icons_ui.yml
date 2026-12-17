@@ -1,0 +1,57 @@
+# Inline UI icons (font resona:icons). Sizes and baselines:
+#   9x9  ascent 8  element, class, quest markers, NPC roles, crit  (body = text cap height)
+#   8x8  ascent 7  currency, lock/check/cross/arrows/stars          (like a capital letter)
+#   7x7  ascent 7  rarity gem markers, sockets                      (rows = cap height)
+#   5x5  ascent 6  affix tier pips                                  (centred on the x-height)
+#   16x16 ascent 11 class emblems for menu titles (icon.class.<id>.emblem)
+font: icons
+glyphs:
+  icon.element.physical: {sprite: icon/element/physical, ascent: 8}
+  icon.element.fire: {sprite: icon/element/fire, ascent: 8}
+  icon.element.frost: {sprite: icon/element/frost, ascent: 8}
+  icon.element.lightning: {sprite: icon/element/lightning, ascent: 8}
+  icon.element.void: {sprite: icon/element/void, ascent: 8}
+  icon.element.holy: {sprite: icon/element/holy, ascent: 8}
+  icon.currency.bounty_token: {sprite: icon/currency/bounty_token, ascent: 7}
+  icon.currency.rift_crystal: {sprite: icon/currency/rift_crystal, ascent: 7}
+  icon.class.vanguard: {sprite: icon/class/vanguard, ascent: 8}
+  icon.class.seeker: {sprite: icon/class/seeker, ascent: 8}
+  icon.class.arcanist: {sprite: icon/class/arcanist, ascent: 8}
+  icon.class.cantor: {sprite: icon/class/cantor, ascent: 8}
+  icon.class.vanguard.emblem: {gen: gui/class/vanguard, ascent: 11, preview_group: icon.class}
+  icon.class.seeker.emblem: {gen: gui/class/seeker, ascent: 11, preview_group: icon.class}
+  icon.class.arcanist.emblem: {gen: gui/class/arcanist, ascent: 11, preview_group: icon.class}
+  icon.class.cantor.emblem: {gen: gui/class/cantor, ascent: 11, preview_group: icon.class}
+  icon.ui.quest_available: {sprite: icon/ui/quest_available, ascent: 8}
+  icon.ui.quest_repeatable: {sprite: icon/ui/quest_repeatable, ascent: 8}
+  icon.ui.quest_turnin: {sprite: icon/ui/quest_turnin, ascent: 8}
+  icon.ui.quest_in_progress: {sprite: icon/ui/quest_in_progress, ascent: 8}
+  icon.ui.npc_merchant: {sprite: icon/ui/npc_merchant, ascent: 8}
+  icon.ui.npc_blacksmith: {sprite: icon/ui/npc_blacksmith, ascent: 8}
+  icon.ui.npc_banker: {sprite: icon/ui/npc_banker, ascent: 8}
+  icon.ui.npc_trainer: {sprite: icon/ui/npc_trainer, ascent: 8}
+  icon.ui.npc_guide: {sprite: icon/ui/npc_guide, ascent: 8}
+  icon.ui.npc_guild: {sprite: icon/ui/npc_guild, ascent: 8}
+  icon.ui.npc_rift: {sprite: icon/ui/npc_rift, ascent: 8}
+  icon.ui.npc_market: {sprite: icon/ui/npc_market, ascent: 8}
+  icon.ui.crit: {sprite: icon/ui/crit, ascent: 8}
+  icon.ui.lock: {sprite: icon/ui/lock, ascent: 7}
+  icon.ui.check: {sprite: icon/ui/check, ascent: 7}
+  icon.ui.cross: {sprite: icon/ui/cross, ascent: 7}
+  icon.ui.arrow_left: {sprite: icon/ui/arrow_left, ascent: 7}
+  icon.ui.arrow_right: {sprite: icon/ui/arrow_right, ascent: 7}
+  icon.ui.arrow_up: {sprite: icon/ui/arrow_up, ascent: 7}
+  icon.ui.arrow_down: {sprite: icon/ui/arrow_down, ascent: 7}
+  icon.ui.star: {sprite: icon/ui/star, ascent: 7}
+  icon.ui.star_empty: {sprite: icon/ui/star_empty, ascent: 7}
+  icon.ui.socket_empty: {sprite: icon/ui/socket_empty, ascent: 7}
+  icon.ui.socket_filled: {sprite: icon/ui/socket_filled, ascent: 7}
+  icon.ui.rarity.common: {sprite: icon/ui/rarity/common, ascent: 7}
+  icon.ui.rarity.uncommon: {sprite: icon/ui/rarity/uncommon, ascent: 7}
+  icon.ui.rarity.rare: {sprite: icon/ui/rarity/rare, ascent: 7}
+  icon.ui.rarity.epic: {sprite: icon/ui/rarity/epic, ascent: 7}
+  icon.ui.rarity.legendary: {sprite: icon/ui/rarity/legendary, ascent: 7}
+  icon.ui.rarity.mythic: {sprite: icon/ui/rarity/mythic, ascent: 7}
+  icon.ui.rarity.set: {sprite: icon/ui/rarity/set, ascent: 7}
+  icon.ui.tier_dot: {sprite: icon/ui/tier_dot, ascent: 6}
+  icon.ui.tier_dot_empty: {sprite: icon/ui/tier_dot_empty, ascent: 6}

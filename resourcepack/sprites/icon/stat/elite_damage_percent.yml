@@ -1,0 +1,20 @@
+# icon.stat.elite_damage_percent - horned skull with violet eyes (dissonant elites).
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": parch.5
+  "2": parch.3
+  "1": parch.2
+  v: vio.4
+  h: gold.2
+  k: gold.1
+pixels: |
+  .o.....o.
+  ohoooooho
+  ok32222ko
+  .o3v2v1o.
+  .o32221o.
+  ..o2o1o..
+  ..o212o..
+  ...ooo...
+  .........

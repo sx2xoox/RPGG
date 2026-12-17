@@ -36,7 +36,7 @@ from rpack.items import build_equipment, build_items  # noqa: E402
 from rpack.palette import Palette  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
-GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.digits", "gen.menus"]
+GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons"]
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 

@@ -1,0 +1,15 @@
+# icon.ui.rarity.epic - faceted epic gem marker (7x7).
+keys:
+  o: ink.1
+  w: epic.3
+  "3": epic.2
+  "2": epic.1
+  "1": epic.0
+pixels: |
+  ...o...
+  ..o3o..
+  .ow32o.
+  o3w322o
+  .o321o.
+  ..o1o..
+  ...o...

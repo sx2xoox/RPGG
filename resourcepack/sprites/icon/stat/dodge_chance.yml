@@ -1,0 +1,17 @@
+# icon.stat.dodge_chance - pale wind swirl.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": physical.2
+  "2": physical.1
+  "1": physical.0
+pixels: |
+  ...oooo..
+  ..o3332o.
+  .o3ooo21o
+  o3oo32o1o
+  o3o3oo21o
+  o2o21ooo.
+  .o2ooo1o.
+  ..o2211o.
+  ...oooo..

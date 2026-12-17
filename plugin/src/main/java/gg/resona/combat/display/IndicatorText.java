@@ -11,7 +11,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 /**
  * Renders damage numbers. Preference order:
  * <ol>
- *   <li>the dedicated damage font ({@code font.damage.*}, large outlined digits),</li>
+ *   <li>the dedicated damage font ({@code font.damage.*}, bold outlined digits, −1 px kerning),</li>
  *   <li>the HUD digit font ({@code font.digits.*}, drawn with −1 px kerning so outlines overlap),</li>
  *   <li>bold vanilla text, so the server stays readable before the pack is built.</li>
  * </ol>
@@ -57,7 +57,7 @@ public final class IndicatorText {
 
     /** Number component in the best available pixel font, or bold fallback text. */
     public static Component number(String s, TextColor color) {
-        if (drawable(DAMAGE, s)) return glyphs(DAMAGE, s, color, 0);
+        if (drawable(DAMAGE, s)) return glyphs(DAMAGE, s, color, -1);
         if (drawable(DIGITS, s)) return glyphs(DIGITS, s, color, -1);
         return Component.text(s, color).decorate(TextDecoration.BOLD);
     }

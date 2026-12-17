@@ -1,0 +1,22 @@
+# icon.stat.armor_penetration - arrow driven clean through a steel plate.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": steel.3
+  "2": steel.2
+  "1": steel.1
+  "0": steel.0
+  a: wood.3
+  F: hp.2
+  W: parch.5
+  w: parch.4
+pixels: |
+  ..oooo...
+  .o3332o..
+  .o3221o..
+  .oooooWo.
+  oFaaaoWwo
+  .ooooowo.
+  .o2211o..
+  .o2110o..
+  ..oooo...

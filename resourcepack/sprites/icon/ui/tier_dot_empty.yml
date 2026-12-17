@@ -1,0 +1,12 @@
+# icon.ui.tier_dot_empty - empty tier pip (5x5): hollow muted ring, readable on the dark tooltip ground.
+keys:
+  o: ink.1
+  "6": ui.2
+  "5": ui.1
+  n: ink.1
+pixels: |
+  ..o..
+  .o6o.
+  o6n5o
+  .o5o.
+  ..o..

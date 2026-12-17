@@ -1,0 +1,420 @@
+# RESONA item content. Format: docs/modules/item.md
+# 보조 무기 계열(GDD 0.2 무기 자유도): 직업마다 두 번째 무기 계열 x 8구간.
+# 선봉 검과 방패(피해 85%, 피해 감소) / 추적자 쌍단검(90%, 공격 속도) /
+# 비전학자 마도서(90%, 스킬 피해) / 울림사제 성종 지팡이(85%, 치유량). 피해 배율은 WeaponType.damageFactor.
+
+sword_shield_fields:
+  name: 파수꾼의 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [1, 11]
+  rarity: rolled
+  material: stone_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 들판 마을의 파수꾼은 방패 뒤에서 한 걸음도 물러서지 않았다.
+  tags: [weapon, fields]
+
+sword_shield_rustwood:
+  name: 녹철 기사의 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 녹슨 방패에 남은 톱니 자국이 지난 싸움을 증언한다.
+  tags: [weapon, rustwood]
+
+sword_shield_dunes:
+  name: 거울유리 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 방패에 비친 햇빛이 적의 눈을 먼저 벤다.
+  tags: [weapon, dunes]
+
+sword_shield_tundra:
+  name: 서리맹세 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 방패를 두드리면 맹세의 구절이 얼음처럼 울린다.
+  tags: [weapon, tundra]
+
+sword_shield_mire:
+  name: 잿빛 수호자의 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 타버린 종루를 끝까지 지킨 수호자의 유품.
+  tags: [weapon, mire]
+
+sword_shield_deep:
+  name: 공허강철 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 방패에 닿은 공격은 소리 없이 심연으로 가라앉는다.
+  tags: [weapon, deep]
+
+sword_shield_belfry:
+  name: 종탑 근위대의 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 방패 한가운데 새긴 종 문장이 일격마다 낮게 운다.
+  tags: [weapon, belfry]
+
+sword_shield_resonant:
+  name: 공명의 검과 방패
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_sword_shield]
+  random_drop: true
+  flavor: 검이 노래하면 방패가 화음을 받친다.
+  tags: [weapon, resonant]
+
+daggers_fields:
+  name: 들쥐잡이 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [1, 11]
+  rarity: rolled
+  material: stone_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 풀숲을 기어 다니는 메아리 들쥐를 잡던 짧은 날 한 쌍.
+  tags: [weapon, fields]
+
+daggers_rustwood:
+  name: 톱니 거미 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 톱니 거미의 다리를 갈아 만든 날은 쉽게 이가 빠지지 않는다.
+  tags: [weapon, rustwood]
+
+daggers_dunes:
+  name: 전갈침 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 프리즘 전갈의 독침을 손잡이 끝까지 깎아 냈다.
+  tags: [weapon, dunes]
+
+daggers_tundra:
+  name: 서리송곳니 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 서리 늑대의 송곳니처럼, 두 번 물면 놓지 않는다.
+  tags: [weapon, tundra]
+
+daggers_mire:
+  name: 역병 두꺼비 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 늪의 독을 머금은 날이 상처를 오래 울게 한다.
+  tags: [weapon, mire]
+
+daggers_deep:
+  name: 촉수 그림자 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 심연의 그림자가 칼끝을 따라 길게 늘어진다.
+  tags: [weapon, deep]
+
+daggers_belfry:
+  name: 침묵 처단자의 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 침묵교단 처단자는 비명조차 남기지 않았다.
+  tags: [weapon, belfry]
+
+daggers_resonant:
+  name: 공명의 쌍단검
+  category: weapon
+  weapon_type: daggers
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_sword
+  sell_value: 12
+  implicits: [implicit_daggers]
+  random_drop: true
+  flavor: 두 날이 엇갈릴 때마다 짧은 화음이 터진다.
+  tags: [weapon, resonant]
+
+tome_fields:
+  name: 견습생의 마도서
+  category: weapon
+  weapon_type: tome
+  item_level: [1, 11]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 첫 장에는 불씨를 부르는 가장 짧은 노래가 적혀 있다.
+  tags: [weapon, fields]
+
+tome_rustwood:
+  name: 녹슨 걸쇠 마도서
+  category: weapon
+  weapon_type: tome
+  item_level: [12, 24]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 걸쇠가 녹슬어도 안에 갇힌 주문은 녹슬지 않는다.
+  tags: [weapon, rustwood]
+
+tome_dunes:
+  name: 프리즘 마도서
+  category: weapon
+  weapon_type: tome
+  item_level: [25, 39]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 책장을 넘길 때마다 빛이 일곱 갈래로 흩어진다.
+  tags: [weapon, dunes]
+
+tome_tundra:
+  name: 얼어붙은 악보
+  category: weapon
+  weapon_type: tome
+  item_level: [40, 54]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 설원의 성가대가 남긴 악보. 음표가 서리처럼 반짝인다.
+  tags: [weapon, tundra]
+
+tome_mire:
+  name: 잿빛 장송서
+  category: weapon
+  weapon_type: tome
+  item_level: [55, 69]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 타버린 종을 위한 장송곡이 끝없이 이어진다.
+  tags: [weapon, mire]
+
+tome_deep:
+  name: 심연의 금서
+  category: weapon
+  weapon_type: tome
+  item_level: [70, 84]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 읽는 자보다 책이 먼저 상대를 들여다본다.
+  tags: [weapon, deep]
+
+tome_belfry:
+  name: 침묵교단 경전
+  category: weapon
+  weapon_type: tome
+  item_level: [85, 99]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 소리 없는 기도문. 그래서 더 빨리 완성된다.
+  tags: [weapon, belfry]
+
+tome_resonant:
+  name: 공명의 마도서
+  category: weapon
+  weapon_type: tome
+  item_level: [100, 150]
+  rarity: rolled
+  material: book
+  sell_value: 12
+  implicits: [implicit_tome]
+  random_drop: true
+  flavor: 책장마다 세계의 첫 노래가 한 줄씩 남아 있다.
+  tags: [weapon, resonant]
+
+bellstaff_fields:
+  name: 수련사제의 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [1, 11]
+  rarity: rolled
+  material: stick
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 지팡이 끝 작은 종이 상처 난 이에게 먼저 울린다.
+  tags: [weapon, fields]
+
+bellstaff_rustwood:
+  name: 녹철 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [12, 24]
+  rarity: rolled
+  material: stick
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 녹슨 종소리라도 숲속 길 잃은 이를 불러 모은다.
+  tags: [weapon, rustwood]
+
+bellstaff_dunes:
+  name: 모래유리 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [25, 39]
+  rarity: rolled
+  material: blaze_rod
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 유리 종이 울리면 사구의 열기가 잠시 가라앉는다.
+  tags: [weapon, dunes]
+
+bellstaff_tundra:
+  name: 서리방울 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [40, 54]
+  rarity: rolled
+  material: blaze_rod
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 얼음 방울이 부딪치는 소리에 언 손끝이 녹는다.
+  tags: [weapon, tundra]
+
+bellstaff_mire:
+  name: 잿빛 성가 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [55, 69]
+  rarity: rolled
+  material: blaze_rod
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 재 속에서 건져 낸 종이 아직 성가를 기억한다.
+  tags: [weapon, mire]
+
+bellstaff_deep:
+  name: 심연 등불 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [70, 84]
+  rarity: rolled
+  material: breeze_rod
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 공허 속에서도 이 종소리를 따라가면 길을 잃지 않는다.
+  tags: [weapon, deep]
+
+bellstaff_belfry:
+  name: 종탑 대사제의 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [85, 99]
+  rarity: rolled
+  material: breeze_rod
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 무너진 종탑의 대사제가 마지막까지 놓지 않은 지팡이.
+  tags: [weapon, belfry]
+
+bellstaff_resonant:
+  name: 공명의 성종 지팡이
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [100, 150]
+  rarity: rolled
+  material: breeze_rod
+  sell_value: 12
+  implicits: [implicit_bellstaff]
+  random_drop: true
+  flavor: 종이 울릴 때마다 주변의 모든 상처가 화음에 맞춰 아문다.
+  tags: [weapon, resonant]

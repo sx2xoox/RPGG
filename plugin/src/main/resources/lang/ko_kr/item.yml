@@ -19,6 +19,7 @@ item:
     gem: 보석
     scroll: 주문서
     token: 증표
+    ammo: 탄약
   slot:
     main_hand: 무기
     helmet: 투구
@@ -30,9 +31,13 @@ item:
     relic: 유물
   weapon_type:
     greatsword: 대검
+    sword_shield: 검과 방패
     bow: 활
+    daggers: 쌍단검
     staff: 지팡이
+    tome: 마도서
     bellhammer: 종망치
+    bellstaff: 성종 지팡이
   armor_type:
     heavy: 중갑
     light: 경갑
@@ -126,6 +131,8 @@ item:
     potion_cooldown: "<prefix><c:warning>재사용 대기 중 · <seconds>초</c:warning>"
     potion_full_health: "<prefix><c:muted>생명력이 이미 가득 찼습니다.</c:muted>"
     potion_full_mana: "<prefix><c:muted>공명력이 이미 가득 찼습니다.</c:muted>"
+    quiver_given: "<prefix><c:text><name></c:text> <c:muted>지급 · 활은 화살을 소모하지 않습니다.</c:muted>"
+    quiver_missing: "<prefix><c:warning>화살통이 없어 시위를 당길 수 없습니다. 인벤토리 빈 칸을 확보하십시오.</c:warning>"
 
   drop:
     currency_name: "<c:gold><amount> <currency></c:gold>"
@@ -140,6 +147,7 @@ item:
         - "<c:muted>방어구와 무기는 바닐라 칸을 그대로 사용합니다.</c:muted>"
         - ""
         - "<c:dim>반지는 두 개까지 장착할 수 있습니다.</c:dim>"
+        - "<c:dim>쉬프트 또는 우클릭: 두 번째 반지 칸</c:dim>"
       hint_armor: "<c:dim>방어구 칸에서 교체</c:dim>"
       hint_weapon: "<c:dim>손에 든 무기가 적용됩니다</c:dim>"
       hint_unequip: "<c:primary>클릭</c:primary> <c:muted>장착 해제</c:muted>"
@@ -181,3 +189,4 @@ item:
     verify_ok: "<prefix><c:success>검증 완료</c:success> <c:muted>정의 <defs>종 · 생성 <built>개 · 실패 0</c:muted>"
     verify_fail: "<prefix><c:error>검증 실패</c:error> <c:muted>정의 <defs>종 · 생성 <built>개 ·</c:muted> <c:error>실패 <failed></c:error>"
     verify_entry: "<c:error>  · <entry></c:error>"
+    dropped: "<prefix><c:text><table></c:text> <c:muted>레벨 <level> · 드롭 <count>개 생성</c:muted>"

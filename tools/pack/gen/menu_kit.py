@@ -233,8 +233,8 @@ class Painter(Canvas):
     def seat_slot(self, i, **kw):
         self.seat(*slot_xy(i), **kw)
 
-    def round_socket(self, x, y, gem_ring="gold"):
-        """Circular socket for talent nodes, gems and stars."""
+    def round_socket(self, x, y, gem_ring="gold", floor=("ink.1", "ink.2", "ink.0", "ink.1")):
+        """Circular socket for talent nodes, gems and stars. ``floor`` = (shadow, base, inner rim, outline)."""
         cx = cy = 8.5
         ramp = METAL[gem_ring]
         for j in range(18):
@@ -244,17 +244,17 @@ class Painter(Canvas):
                 if d > 9.2:
                     continue
                 if d > 8.2:
-                    self.px(X, Y, "ink.1")
+                    self.px(X, Y, floor[3])
                 elif d > 7.1:
                     ang = math.atan2(j - cy, i - cx)
                     lit = math.cos(ang + math.radians(135))
                     self.px(X, Y, ramp[3] if lit > 0.55 else ramp[2] if lit > -0.2 else ramp[1] if lit > -0.75 else ramp[0])
                 elif d > 6.2:
-                    self.px(X, Y, "ink.0")
+                    self.px(X, Y, floor[2])
                 else:
                     ang = math.atan2(j - cy, i - cx)
                     lit = math.cos(ang + math.radians(135))
-                    self.px(X, Y, "ink.1" if (lit > 0.3 and d > 4.5) else "ink.2")
+                    self.px(X, Y, floor[0] if (lit > 0.3 and d > 4.5) else floor[1])
 
     def round_slot(self, i, **kw):
         self.round_socket(*slot_xy(i), **kw)
@@ -335,40 +335,51 @@ class Painter(Canvas):
                 err += dx
                 y0 += sy
 
-    def banner(self, x0, x1, y0, y1, cloth, notch=5):
-        """Hanging cloth banner: gold rod at y0, vertical fold shading, swallow-tail bottom."""
+    def banner(self, x0, x1, y0, y1, cloth, notch=5, embroider=True):
+        """Hanging cloth banner: gold rod at y0, gold-trimmed edges, embroidered diamond chain in the
+        side strips, swallow-tail bottom. ``cloth`` = (shade, base, lit) palette refs."""
         lo, mid, hi = cloth
         w = x1 - x0 + 1
         cx = (x0 + x1) / 2
+        mask = np.zeros((self.h, self.w), dtype=bool)
         for y in range(y0 + 2, y1 + 1):
             depth = y1 - y
             for x in range(x0, x1 + 1):
-                # swallow tail: cut a V of height ``notch`` into the bottom edge
                 if depth < notch and abs(x + 0.5 - (cx + 0.5)) < (notch - depth) * (w / 2) / notch:
                     continue
-                t = (x - x0) / max(1, w - 1)
-                col = hi if t < 0.18 else (mid if t < 0.7 else lo)
-                self.px(x, y, col)
-        # outline the cloth
-        cloth_mask = np.zeros((self.h, self.w), dtype=bool)
-        for y in range(y0 + 2, y1 + 1):
-            for x in range(x0, x1 + 1):
-                depth = y1 - y
-                if depth < notch and abs(x + 0.5 - (cx + 0.5)) < (notch - depth) * (w / 2) / notch:
-                    continue
-                cloth_mask[y, x] = True
-        pad = np.pad(cloth_mask, 1)
-        near = (pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:]) & ~cloth_mask
+                mask[y, x] = True
+        tone = bevel_tones(mask)
+        ys, xs = np.nonzero(mask)
+        for y, x in zip(ys, xs):
+            self.px(x, y, hi if tone[y, x] == 3 else (lo if tone[y, x] <= 1 else mid))
+        # gold trim one pixel inside each vertical edge, following the tail
+        for y in range(y0 + 3, y1 + 1):
+            row = np.nonzero(mask[y, x0:x1 + 1])[0]
+            if len(row) == 0:
+                continue
+            left, right = x0 + row[0] + 1, x0 + row[-1] - 1
+            if y1 - y < notch:
+                continue
+            self.px(left + 1, y, "gold.2")
+            self.px(right - 1, y, "gold.1")
+        if embroider:
+            for y in range(y0 + 8, y1 - notch - 2, 9):
+                for xx in (x0 + 5, x1 - 5):
+                    for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+                        self.px(xx + dx, y + dy, hi)
+                    self.px(xx, y, "gold.3")
+        pad = np.pad(mask, 1)
+        near = (pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:]) & ~mask
         ys, xs = np.nonzero(near)
         for y, x in zip(ys, xs):
             if y >= y0 + 2:
                 self.px(x, y, "ink.1")
         # gold rod with finials
-        self.hline(x0 - 3, x1 + 3, y0, "ink.1")
-        self.hline(x0 - 3, x1 + 3, y0 + 1, "gold.3")
-        self.hline(x0 - 3, x1 + 3, y0 + 2, "gold.1")
-        self.hline(x0 - 3, x1 + 3, y0 + 3, "ink.1")
-        for fx in (x0 - 4, x1 + 4):
+        self.hline(x0 - 2, x1 + 2, y0, "ink.1")
+        self.hline(x0 - 2, x1 + 2, y0 + 1, "gold.3")
+        self.hline(x0 - 2, x1 + 2, y0 + 2, "gold.1")
+        self.hline(x0 - 2, x1 + 2, y0 + 3, "ink.1")
+        for fx in (x0 - 3, x1 + 3):
             self.diamond(fx, y0 + 1, 1, "gold")
 
     # ------------------------------------------------------------------ frame

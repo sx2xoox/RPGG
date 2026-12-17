@@ -1,0 +1,16 @@
+# icon.ui.arrow_left - pale arrow: triangular head on a 2 px shaft, lit along the top-left.
+# 8x8 inline icon (ascent 7, sits on the baseline like a capital). ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": parch.5
+  "2": ui.3
+  "1": ui.2
+pixels: |
+  ...o....
+  ..o3o...
+  .o32ooo.
+  o333333o
+  o222211o
+  .o21ooo.
+  ..o1o...
+  ...o....

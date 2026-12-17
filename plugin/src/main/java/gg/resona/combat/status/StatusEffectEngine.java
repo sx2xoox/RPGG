@@ -1,5 +1,6 @@
 package gg.resona.combat.status;
 
+import com.destroystokyo.paper.ParticleBuilder;
 import gg.resona.combat.Combatant;
 import gg.resona.combat.DamageRequest;
 import gg.resona.combat.DamageType;
@@ -71,6 +72,7 @@ public final class StatusEffectEngine {
     private static final NamespacedKey ATTACK_KEY = Keys.of("combat_status_attack");
     public static final NamespacedKey UNAWARE_MARK = Keys.of("combat_stun_unaware");
     private static final int MIN_CONTROL_TICKS = 4;
+    private static final int PARTICLE_RANGE = 32;
 
     private static final class Holder {
         final LivingEntity entity;
@@ -398,7 +400,18 @@ public final class StatusEffectEngine {
         double seconds = d.tickInterval() / 20.0;
         if (d.particle() != null) {
             Location l = e.getLocation().add(0, d.control() ? e.getHeight() + 0.3 : e.getHeight() * 0.5, 0);
-            e.getWorld().spawnParticle(d.particle(), l, d.control() ? 3 : 4, 0.25, d.control() ? 0.05 : 0.3, 0.25, 0.01);
+            ParticleBuilder pb = d.particle().builder().location(l).count(d.control() ? 3 : 4)
+                    .offset(0.25, d.control() ? 0.05 : 0.3, 0.25).speed(0.01).receivers(PARTICLE_RANGE, true);
+            if (e instanceof Player self) {
+                // In first person the particles would sit right in front of the camera; the HUD shows the effect instead.
+                List<Player> receivers = pb.receivers();
+                if (receivers != null && receivers.contains(self)) {
+                    List<Player> others = new ArrayList<>(receivers);
+                    others.remove(self);
+                    pb.receivers(others);
+                }
+            }
+            pb.spawn();
         }
         switch (d.mechanic()) {
             case BURN -> dot(e, a, seconds);

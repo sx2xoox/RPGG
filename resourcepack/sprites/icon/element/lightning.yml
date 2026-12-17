@@ -1,0 +1,17 @@
+# icon.element.lightning - zig-zag bolt.
+# 9x9 inline icon (ascent 8: the 7 px body spans the cap height of the text). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": lightning.2
+  "2": lightning.1
+  "1": lightning.0
+pixels: |
+  .....oo..
+  ....o33o.
+  ...o32o..
+  ..o32oo..
+  .o33222o.
+  ..oo22o..
+  ..o22o...
+  .o21o....
+  ..oo.....

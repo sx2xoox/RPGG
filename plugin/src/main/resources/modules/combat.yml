@@ -14,6 +14,10 @@ mob:
   # 다수 플레이어 타격이 모두 들어가도록 몬스터의 바닐라 무적 시간을 초기화한다.
   reset-invulnerability: true
 
+shield:
+  # 바닐라 방패(막기 아이템)로 정면 공격을 막았을 때 RPG 피해 감소율. 1.0 이면 완전 방어.
+  block-reduction: 0.5
+
 # 몬스터 약점 원소 피해 증가
 weakness-bonus: 0.25
 

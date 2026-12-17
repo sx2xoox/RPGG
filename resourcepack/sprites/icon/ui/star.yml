@@ -1,0 +1,16 @@
+# icon.ui.star - filled gold star (ratings, favourites, tiers).
+# 8x8 inline icon (ascent 7, sits on the baseline like a capital). ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": gold.5
+  "2": gold.4
+  "1": gold.3
+pixels: |
+  ...o....
+  ..o3o...
+  .oo32oo.
+  o333221o
+  .o3221o.
+  .o2o11o.
+  o2o.oo1o
+  .o....o.

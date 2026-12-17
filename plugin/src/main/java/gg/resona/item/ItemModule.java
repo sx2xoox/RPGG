@@ -81,6 +81,7 @@ public final class ItemModule implements RpgModule, Listener {
         pm.registerEvents(drops, plugin);
         pm.registerEvents(new ConsumableListener(plugin, service), plugin);
         pm.registerEvents(new VanillaGuard(service), plugin);
+        pm.registerEvents(new gg.resona.item.guard.BowAmmo(plugin, service), plugin);
         pm.registerEvents(this, plugin);
 
         drops.start();

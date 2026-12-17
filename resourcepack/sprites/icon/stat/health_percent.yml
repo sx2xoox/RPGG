@@ -1,0 +1,21 @@
+# icon.stat.health_percent - red heart with a gold up-pointing marker (percent increase).
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": hp.3
+  "2": hp.2
+  "1": hp.1
+  "0": hp.0
+  G: gold.5
+  g: gold.4
+  d: gold.3
+pixels: |
+  .oo...oo.
+  o32ooo21o
+  o3322221o
+  o3222211o
+  o32221o0o
+  .o221oGo.
+  ..o2oGgdo
+  ...o0ooo.
+  ....o....

@@ -1,0 +1,20 @@
+# icon.stat.cooldown_reduction - gold hourglass with cyan resonance sand.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": gold.4
+  "2": gold.3
+  "1": gold.2
+  c: cyan.4
+  d: cyan.2
+  g: ink.3
+pixels: |
+  .ooooooo.
+  o3333321o
+  .ogccdoo.
+  ..ocdo...
+  ..ogdo...
+  .ogcddoo.
+  o3332221o
+  .ooooooo.
+  .........

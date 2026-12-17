@@ -323,8 +323,8 @@ x = 프레임 x + 6), `@boss` −9(보스 채움 중앙). 기본 ascent 6 = 일�
 | `season` | 6 | 4 시즌 문장(장식), 무료 보상 9–17, 진행 레일 18–26(`gui/season_progress[_empty]`), 프리미엄 보상 27–35(수정 트레이), 도전 37–43. NAV6 |
 | `party` | 6 | 파티원 9,11,13,15,17(장식, 9 = 파티장 금 보석), 클래스 18,20,22,24,26, 행동 받침 29,31,33·38,40,42. 45/53 |
 | `guild` | 6 | 4 길드 문장(장식), 길드원 10–16·19–25·28–34, 기능 받침 37,38,39,41,42,43. NAV6 |
-| `waystones` | 6 | 세계 지도 위 순간이동석 16칸(둥근 소켓): 2·3 툰드라, 7·16 종탑, 13·22 깊은 골, 19·28 녹슨 숲, 24·33 사구, 30·31 평원, 36·37 늪, 40·41 항구. 45/49/53 |
-| `settings` | 5 | 설정 5줄 × 2열: 아이콘 홈 r·9+1 / r·9+5, 토글 받침 r·9+3 / r·9+7(`gui/toggle_on/off`). 36 뒤로, 39 이전·40 중앙·41 다음, 44 도움말 |
+| `waystones` | 6 | 세계 지도 위 순간이동석 16칸(유리 렌즈 소켓: 금 링 안쪽은 지도가 램프 2단 어둡게 비침 — `worldmap.lens_socket`). 지역 기호는 소켓 사이 빈 칸에만 그린다: 2·3 툰드라, 7·16 종탑, 13·22 깊은 골, 19·28 녹슨 숲, 24·33 사구, 30·31 평원, 36·37 늪, 40·41 항구. 45/49/53 |
+| `settings` | 5 | 설정 4줄(r = 0…3) × 2열: 아이콘 홈 r·9+1 / r·9+5, 토글 받침 r·9+3 / r·9+7(`gui/toggle_on/off`). 36 뒤로, 39 이전·40 중앙·41 다음, 44 도움말 |
 | `trade` | 6 | 내 제안 0–3·9–12·18–21·27–30(금 트레이), 상대 5–8·14–17·23–26·32–35(강철 트레이), 4·13… 열 = 교환 새김. 36 내 골드, 38 내 확인, 40 중앙 상태, 42 상대 확인, 44 상대 골드. 45 취소, 49 확정(활성), 53 |
 
 NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 슬롯을 쓰려면 배경 레이아웃을 먼저 고친다(`menus.py` 의 해당 `@layout`).
@@ -336,7 +336,7 @@ NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 
 | `icon.element.<physical/fire/frost/lightning/void/holy>` | 9×9 / 8 | 원소 램프 색 |
 | `icon.currency.gold` / `shard` | 8×8 / 7 | 기존 `icons.yml` |
 | `icon.currency.bounty_token` / `rift_crystal` | 8×8 / 7 | 현상금 증표(금 방패 메달), 균열 수정(보라) |
-| `icon.class.<vanguard/seeker/arcanist/cantor>` | 9×9 / 8 | 인라인. `.emblem` = 16×16 / 11 (`gui/class/<id>` 텍스처 공유) |
+| `icon.class.<vanguard/seeker/arcanist/cantor>` | 9×9 / 8 | 인라인. `.emblem` = 16×16 / 11 (`gui/class/<id>` 텍스처 공유). 문장 모티프: 선봉 = 대검(빨강 법랑), 추적자 = 교차한 화살(초록), 비전학자 = 금 갈퀴에 물린 공명 수정 지팡이(파랑), 울림사제 = 울림 호 사이의 금 간 종(청록). 인라인 9×9 도 같은 모티프(추적자 인라인은 활) |
 | `icon.ui.quest_available/repeatable/turnin/in_progress` | 9×9 / 8 | 주황 ! / 청록 ! / 금 ? / 회색 ? |
 | `icon.ui.npc_merchant/blacksmith/banker/trainer/guide/guild/rift/market` | 9×9 / 8 | NPC 역할 표지 |
 | `icon.ui.crit` | 9×9 / 8 | 치명타 피해 숫자 앞 |
@@ -349,4 +349,4 @@ NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 
   영웅(빨강) 승천(청록) 세계(연두) 동료(파랑) 시스템(강철) 대장간(구리) 확인(초록) 위험(빨강) 정보(파랑).
 - `gui/feature/<character|equipment|skills|talents|constellation|season|achievements|reputation|journal|codex|waystones|market|party|guild|mail|bank|settings|character_select|forge_enhance|forge_gems|forge_reforge|forge_salvage>`
 - `gui/close`, `cancel`, `confirm`, `back`, `arrow_next`, `arrow_prev`, `arrow_up`, `arrow_down`, `info`, `sort`, `slot_locked`, `equipment_stats`, `toggle_on`, `toggle_off`, `season_progress`, `season_progress_empty`
-- `gui/class/<id>`(클래스 문장), `gui/slot_<EquipSlot id>`(빈 장비칸 유령 실루엣: main_hand helmet chest legs boots ring amulet relic), `gui/rarity/<등급>`(등급 필터 보석)
+- `gui/class/<id>`(클래스 문장: 상감 마스크가 아니라 재질 색으로 직접 칠한 문양 — `gui_icons.PAINTED`, 외곽선 자동), `gui/slot_<EquipSlot id>`(빈 장비칸 유령 실루엣: main_hand helmet chest legs boots ring amulet relic), `gui/rarity/<등급>`(등급 필터 보석)

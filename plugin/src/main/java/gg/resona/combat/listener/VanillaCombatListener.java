@@ -16,6 +16,7 @@ import gg.resona.combat.engine.CombatState;
 import gg.resona.combat.engine.DamageFormula;
 import gg.resona.combat.engine.DeathManager;
 import gg.resona.combat.engine.EnvironmentRules;
+import gg.resona.combat.engine.HurtCooldown;
 import gg.resona.combat.engine.SnapshotCombatant;
 import gg.resona.combat.status.StatusEffectEngine;
 import gg.resona.profile.PlayerSession;
@@ -24,6 +25,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.AnimalTamer;
+import org.bukkit.entity.AreaEffectCloud;
+import org.bukkit.entity.Creeper;
 import org.bukkit.entity.DragonFireball;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Fireball;
@@ -31,21 +35,29 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.ShulkerBullet;
+import org.bukkit.entity.Tameable;
+import org.bukkit.entity.ThrownPotion;
 import org.bukkit.entity.WitherSkull;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.EntityRemoveEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.projectiles.ProjectileSource;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 
@@ -64,6 +76,14 @@ public final class VanillaCombatListener implements Listener {
     private final ProjectileTracker projectiles;
     private final EnvironmentRules environment;
     private final List<LivingEntity> resetInvulnerability = new ArrayList<>();
+    private final HurtCooldown<java.util.UUID> environmentFrames = new HurtCooldown<>();
+    private final HurtCooldown<HitPair> attackFrames = new HurtCooldown<>();
+
+    private record HitPair(java.util.UUID victim, java.util.UUID attacker) {
+    }
+
+    /** Volley de-duplication for player projectiles (multishot): shorter than any real fire rate. */
+    private static final int PLAYER_PROJECTILE_FRAMES = 5;
 
     public VanillaCombatListener(ResonaPlugin plugin, CombatService service, DeathManager deaths,
                                  ProjectileTracker projectiles, EnvironmentRules environment) {
@@ -92,7 +112,15 @@ public final class VanillaCombatListener implements Listener {
         DamageSource src = e.getDamageSource();
         Entity causing = src.getCausingEntity();
         Entity direct = src.getDirectEntity();
-        if (causing instanceof Player cp && victim instanceof Player vp && !cp.equals(vp) && !service.isPvpAllowed(cp, vp)) {
+        if (victim instanceof Player vp && causing != null && causing != vp) {
+            // Players and their tamed pets are both "the player" for PvP rules: a wolf must not bypass a safe zone.
+            if ((causing instanceof Player || isOwnedPet(causing)) && !mayHarm(responsiblePlayer(causing), vp)) {
+                e.setCancelled(true);
+                return;
+            }
+        }
+        if (causing == victim && cause == DamageCause.PROJECTILE) {
+            // Own arrow falling back down: vanilla allows it, but at % max-HP scale it is pure punishment.
             e.setCancelled(true);
             return;
         }
@@ -188,6 +216,21 @@ public final class VanillaCombatListener implements Listener {
             handleEnvironment(e, target, cause, attackerEntity);
             return;
         }
+        if (cause == DamageCause.ENTITY_EXPLOSION && attackerEntity instanceof Creeper creeper) {
+            // Vanilla explosion damage falls off with distance and cover; keep that shape.
+            double radius = creeper.getExplosionRadius() * (creeper.isPowered() ? 2.0 : 1.0);
+            coefficient *= DamageFormula.explosionFalloff(e.getDamage(), radius);
+        }
+        if (!(type == DamageType.MELEE && attackerEntity instanceof Player)) {
+            // Player melee is gated above (charge + per-target interval); everything else gets vanilla-like frames.
+            int window = attackerEntity instanceof Player ? PLAYER_PROJECTILE_FRAMES : Math.max(1, victim.getMaximumNoDamageTicks() / 2);
+            if (!attackFrames.ready(new HitPair(victim.getUniqueId(), attackerEntity.getUniqueId()), Bukkit.getCurrentTick(), window)) {
+                e.setCancelled(true);
+                return;
+            }
+        }
+        boolean blocked = victim instanceof Player && blockedByShield(e);
+        if (blocked) coefficient *= 1 - cfg.shieldBlockReduction();
         e.setDamage(0);
         DamageResult res = service.deal(DamageRequest.builder(attacker, target).type(type).element(element)
                 .coefficient(coefficient).aoe(aoe).fromVanilla(true).build());
@@ -197,6 +240,32 @@ public final class VanillaCombatListener implements Listener {
             }
             default -> e.setCancelled(true);
         }
+    }
+
+    /** Vanilla shield/blocking item stopped (part of) this hit: the BLOCKING modifier is negative. */
+    @SuppressWarnings("deprecation")
+    private static boolean blockedByShield(EntityDamageEvent e) {
+        EntityDamageEvent.DamageModifier mod = EntityDamageEvent.DamageModifier.BLOCKING;
+        return e.isApplicable(mod) && e.getDamage(mod) < 0;
+    }
+
+    /** The player answerable for {@code e}: the player itself or the online owner of a tamed pet. */
+    private static Player responsiblePlayer(Entity e) {
+        if (e instanceof Player p) return p;
+        if (e instanceof Tameable t && t.isTamed()) {
+            AnimalTamer owner = t.getOwner();
+            if (owner != null) return Bukkit.getPlayer(owner.getUniqueId());
+        }
+        return null;
+    }
+
+    /** An offline pet owner (null) can never satisfy PvP rules. */
+    private boolean mayHarm(Player responsible, Player victim) {
+        return responsible != null && (responsible.equals(victim) || service.isPvpAllowed(responsible, victim));
+    }
+
+    private static boolean isOwnedPet(Entity e) {
+        return e instanceof Tameable t && t.isTamed() && t.getOwnerUniqueId() != null;
     }
 
     private static Element projectileElement(Entity projectile) {
@@ -212,14 +281,21 @@ public final class VanillaCombatListener implements Listener {
             e.setDamage(0);
             return;
         }
-        EnvironmentRules.Result r = environment.convert(cause, e.getDamage(), target.maxHealth(), target.isPlayer(), target.rank());
         String causeId = cause.name().toLowerCase(Locale.ROOT);
-        if (r.kill()) {
+        if (environment.rule(cause).mode() == EnvironmentRules.Mode.KILL) {
             e.setDamage(0);
             service.deal(DamageRequest.builder(null, target).type(DamageType.TRUE).flat(DamageFormula.MAX_DAMAGE)
                     .silent(true).environmentCause(causeId).fromVanilla(true).build());
             return;
         }
+        LivingEntity victim = target.entity();
+        double vanilla = environmentFrames.admit(victim.getUniqueId(), e.getDamage(), Bukkit.getCurrentTick(),
+                Math.max(1, victim.getMaximumNoDamageTicks() / 2));
+        if (vanilla <= 0) {
+            e.setCancelled(true);
+            return;
+        }
+        EnvironmentRules.Result r = environment.convert(cause, vanilla, target.maxHealth(), target.isPlayer(), target.rank());
         double amount = r.amount();
         if (r.nonLethal()) amount = Math.min(amount, Math.max(0, target.health() - 1));
         if (amount <= 0) {
@@ -305,11 +381,42 @@ public final class VanillaCombatListener implements Listener {
                 new SnapshotCombatant(c, service.effects().dealtMultiplier(p)), 1.0, Bukkit.getCurrentTick()));
     }
 
+    // ------------------------------------------------------------------ harmful potions vs PvP rules
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPotionSplash(PotionSplashEvent e) {
+        ThrownPotion potion = e.getPotion();
+        Player thrower = potion.getShooter() instanceof Player p ? p : null;
+        if (thrower == null || !harmful(potion.getEffects())) return;
+        for (LivingEntity le : e.getAffectedEntities()) {
+            if (le instanceof Player vp && !vp.equals(thrower) && !service.isPvpAllowed(thrower, vp)) e.setIntensity(le, 0);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCloudApply(AreaEffectCloudApplyEvent e) {
+        AreaEffectCloud cloud = e.getEntity();
+        ProjectileSource src = cloud.getSource();
+        if (!(src instanceof Player thrower)) return;
+        List<PotionEffect> effects = new ArrayList<>(cloud.getCustomEffects());
+        if (cloud.getBasePotionType() != null) effects.addAll(cloud.getBasePotionType().getPotionEffects());
+        if (!harmful(effects)) return;
+        e.getAffectedEntities().removeIf(le -> le instanceof Player vp && !vp.equals(thrower) && !service.isPvpAllowed(thrower, vp));
+    }
+
+    private static boolean harmful(Collection<PotionEffect> effects) {
+        for (PotionEffect pe : effects) {
+            if (pe.getType().getEffectCategory() == PotionEffectType.Category.HARMFUL) return true;
+        }
+        return false;
+    }
+
     // ------------------------------------------------------------------ lifecycle
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onRemove(EntityRemoveEvent e) {
         Entity en = e.getEntity();
+        environmentFrames.forget(en.getUniqueId());
         if (en instanceof Projectile) {
             projectiles.remove(en.getUniqueId());
             return;
@@ -345,6 +452,10 @@ public final class VanillaCombatListener implements Listener {
     @EventHandler
     public void onTickEnd(ServerTickEndEvent e) {
         deaths.flushKills();
+        if (e.getTickNumber() % 200 == 0) {
+            environmentFrames.sweep(Bukkit.getCurrentTick(), 40);
+            attackFrames.sweep(Bukkit.getCurrentTick(), 40);
+        }
         if (resetInvulnerability.isEmpty()) return;
         for (LivingEntity le : resetInvulnerability) {
             if (le.isValid()) le.setNoDamageTicks(0);

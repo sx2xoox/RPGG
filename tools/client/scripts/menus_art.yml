@@ -1,0 +1,178 @@
+# Art QA: real-client captures of menu backgrounds (exact Menu.title composition in a double chest,
+# every button slot filled with its gui/<name> item model) and inline icon chat lines.
+# Regenerate: python3 tools/client/scripts/gen_menus_art.py <layout>...
+name: menus_art
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: auto
+  render_distance: 4
+server:
+  op: true
+steps:
+- wait_join: 300
+- server:
+  - time set noon
+  - weather clear
+  - gamemode creative {player}
+  - clear {player}
+  - execute as {player} at @s align xyz run tp @s ~0.5 ~ ~0.5 0 10
+- wait_world: 180
+- clear_chat
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~1 ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 chest[facing=north,type=left]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Resona",color:"white"}]}
+  - execute at {player} run setblock ~1 ~ ~2 chest[facing=north,type=right]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Resona",color:"white"}]}
+  - execute at {player} run item replace block ~1 ~ ~2 container.10 with paper[item_model="resona:gui/feature/character"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.19 with paper[item_model="resona:gui/feature/equipment"]
+  - execute at {player} run item replace block ~ ~ ~2 container.1 with paper[item_model="resona:gui/feature/skills"]
+  - execute at {player} run item replace block ~ ~ ~2 container.10 with paper[item_model="resona:gui/feature/talents"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.12 with paper[item_model="resona:gui/feature/constellation"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.21 with paper[item_model="resona:gui/feature/season"]
+  - execute at {player} run item replace block ~ ~ ~2 container.3 with paper[item_model="resona:gui/feature/achievements"]
+  - execute at {player} run item replace block ~ ~ ~2 container.12 with paper[item_model="resona:gui/feature/reputation"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.14 with paper[item_model="resona:gui/feature/journal"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.23 with paper[item_model="resona:gui/feature/codex"]
+  - execute at {player} run item replace block ~ ~ ~2 container.5 with paper[item_model="resona:gui/feature/waystones"]
+  - execute at {player} run item replace block ~ ~ ~2 container.14 with paper[item_model="resona:gui/feature/market"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.16 with paper[item_model="resona:gui/feature/party"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.25 with paper[item_model="resona:gui/feature/guild"]
+  - execute at {player} run item replace block ~ ~ ~2 container.7 with paper[item_model="resona:gui/feature/mail"]
+  - execute at {player} run item replace block ~ ~ ~2 container.16 with paper[item_model="resona:gui/feature/bank"]
+  - execute at {player} run item replace block ~ ~ ~2 container.18 with paper[item_model="resona:gui/feature/character_select"]
+  - execute at {player} run item replace block ~ ~ ~2 container.22 with golden_apple
+  - execute at {player} run item replace block ~ ~ ~2 container.26 with paper[item_model="resona:gui/feature/settings"]
+- look:
+  - 0
+  - 29
+- wait: 2
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: menu_main
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~1 ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 chest[facing=north,type=left]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Choose your Resonant",color:"white"}]}
+  - execute at {player} run setblock ~1 ~ ~2 chest[facing=north,type=right]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Choose your Resonant",color:"white"}]}
+  - execute at {player} run item replace block ~1 ~ ~2 container.10 with iron_sword
+  - execute at {player} run item replace block ~1 ~ ~2 container.11 with bow
+  - execute at {player} run item replace block ~1 ~ ~2 container.12 with emerald
+  - execute at {player} run item replace block ~1 ~ ~2 container.14 with amethyst_shard
+  - execute at {player} run item replace block ~1 ~ ~2 container.19 with paper[item_model="resona:gui/class/vanguard"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.20 with paper[item_model="resona:gui/class/seeker"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.21 with paper[item_model="resona:gui/class/arcanist"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.23 with paper[item_model="resona:gui/class/cantor"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.15 with paper[item_model="resona:gui/slot_locked"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.16 with paper[item_model="resona:gui/slot_locked"]
+  - execute at {player} run item replace block ~ ~ ~2 container.18 with paper[item_model="resona:gui/back"]
+  - execute at {player} run item replace block ~ ~ ~2 container.22 with paper[item_model="resona:gui/confirm"]
+  - execute at {player} run item replace block ~ ~ ~2 container.26 with paper[item_model="resona:gui/cancel"]
+- look:
+  - 0
+  - 29
+- wait: 2
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: menu_character_select
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~1 ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 chest[facing=north,type=left]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Journal",color:"white"}]}
+  - execute at {player} run setblock ~1 ~ ~2 chest[facing=north,type=right]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Journal",color:"white"}]}
+  - execute at {player} run item replace block ~1 ~ ~2 container.4 with paper[item_model="resona:gui/feature/journal"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.13 with book
+  - execute at {player} run item replace block ~1 ~ ~2 container.22 with amethyst_shard
+  - execute at {player} run item replace block ~ ~ ~2 container.4 with bread
+  - execute at {player} run item replace block ~ ~ ~2 container.13 with diamond
+  - execute at {player} run item replace block ~1 ~ ~2 container.1 with golden_apple
+  - execute at {player} run item replace block ~1 ~ ~2 container.2 with iron_sword
+  - execute at {player} run item replace block ~1 ~ ~2 container.3 with bow
+  - execute at {player} run item replace block ~1 ~ ~2 container.10 with iron_sword
+  - execute at {player} run item replace block ~1 ~ ~2 container.11 with bow
+  - execute at {player} run item replace block ~1 ~ ~2 container.15 with bread
+  - execute at {player} run item replace block ~ ~ ~2 container.5 with diamond
+  - execute at {player} run item replace block ~ ~ ~2 container.6 with golden_apple
+  - execute at {player} run item replace block ~ ~ ~2 container.15 with paper[item_model="resona:gui/confirm"]
+  - execute at {player} run item replace block ~ ~ ~2 container.17 with paper[item_model="resona:gui/cancel"]
+  - execute at {player} run item replace block ~ ~ ~2 container.18 with paper[item_model="resona:gui/back"]
+  - execute at {player} run item replace block ~ ~ ~2 container.21 with paper[item_model="resona:gui/arrow_prev"]
+  - execute at {player} run item replace block ~ ~ ~2 container.22 with golden_apple
+  - execute at {player} run item replace block ~ ~ ~2 container.23 with paper[item_model="resona:gui/arrow_next"]
+  - execute at {player} run item replace block ~ ~ ~2 container.26 with paper[item_model="resona:gui/info"]
+- look:
+  - 0
+  - 29
+- wait: 2
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: menu_journal
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~1 ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 chest[facing=north,type=left]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Forge - Salvage",color:"white"}]}
+  - execute at {player} run setblock ~1 ~ ~2 chest[facing=north,type=right]{CustomName:[{text:""},{text:"",font:"resona:space"},{text:"",font:"resona:menu",color:"white",shadow_color:0},{text:"",font:"resona:space"},{text:"Forge - Salvage",color:"white"}]}
+  - execute at {player} run item replace block ~1 ~ ~2 container.19 with paper[item_model="resona:gui/rarity/uncommon"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.25 with golden_apple
+  - execute at {player} run item replace block ~ ~ ~2 container.11 with amethyst_shard
+  - execute at {player} run item replace block ~ ~ ~2 container.13 with paper[item_model="resona:gui/confirm"]
+  - execute at {player} run item replace block ~ ~ ~2 container.15 with iron_sword
+  - execute at {player} run item replace block ~ ~ ~2 container.18 with paper[item_model="resona:gui/back"]
+  - execute at {player} run item replace block ~ ~ ~2 container.19 with paper[item_model="resona:gui/feature/forge_enhance"]
+  - execute at {player} run item replace block ~ ~ ~2 container.20 with paper[item_model="resona:gui/feature/forge_gems"]
+  - execute at {player} run item replace block ~ ~ ~2 container.22 with paper[item_model="resona:gui/info"]
+  - execute at {player} run item replace block ~ ~ ~2 container.24 with paper[item_model="resona:gui/feature/forge_reforge"]
+  - execute at {player} run item replace block ~ ~ ~2 container.25 with paper[item_model="resona:gui/feature/forge_salvage"]
+  - execute at {player} run item replace block ~ ~ ~2 container.26 with paper[item_model="resona:gui/info"]
+  - execute at {player} run item replace block ~1 ~ ~2 container.12 with emerald
+  - execute at {player} run item replace block ~1 ~ ~2 container.13 with book
+  - execute at {player} run item replace block ~1 ~ ~2 container.21 with book
+  - execute at {player} run item replace block ~1 ~ ~2 container.10 with paper[item_model="resona:gui/rarity/common"]
+  - execute at {player} run item replace block ~ ~ ~2 container.1 with paper[item_model="resona:gui/rarity/rare"]
+- look:
+  - 0
+  - 29
+- wait: 2
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: menu_forge_salvage
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~1 ~ ~2 air
+- clear_chat
+- server:
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "stats A", "color": "#ede6d6"}]'
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "stats B", "color": "#ede6d6"}]'
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "element / currency", "color": "#ede6d6"}]'
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "Vanguard Seeker Arcanist Cantor", "color": "#ede6d6"}]'
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "class emblems (16px)", "color": "#ede6d6"}]'
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "ui A", "color": "#ede6d6"}]'
+  - 'tellraw {player} [{"text": ""}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "", "font": "resona:icons", "color": "white", "shadow_color": 0}, {"text": " "}, {"text": "ui B", "color": "#ede6d6"}]'
+- key: t
+- wait: 1
+- screenshot: chat_icons
+- key: Escape

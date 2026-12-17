@@ -5,7 +5,7 @@ prefix_strength:
   kind: prefix
   stat: strength
   name: 강인한
-  weights: {greatsword: 30, bellhammer: 12, heavy: 25, ring: 12, amulet: 12, relic: 8}
+  weights: {greatsword: 30, sword_shield: 30, bellhammer: 12, bellstaff: 12, heavy: 25, ring: 12, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 3, max: 6}
   - {ilvl: 12, min: 10, max: 16}
@@ -17,7 +17,7 @@ prefix_dexterity:
   kind: prefix
   stat: dexterity
   name: 날렵한
-  weights: {bow: 30, light: 25, ring: 12, amulet: 12, relic: 8}
+  weights: {bow: 30, daggers: 30, light: 25, ring: 12, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 3, max: 6}
   - {ilvl: 12, min: 10, max: 16}
@@ -29,7 +29,7 @@ prefix_intelligence:
   kind: prefix
   stat: intelligence
   name: 명석한
-  weights: {staff: 30, robe: 25, ring: 12, amulet: 12, relic: 8}
+  weights: {staff: 30, tome: 30, robe: 25, ring: 12, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 3, max: 6}
   - {ilvl: 12, min: 10, max: 16}
@@ -41,7 +41,7 @@ prefix_spirit:
   kind: prefix
   stat: spirit
   name: 경건한
-  weights: {staff: 6, bellhammer: 30, heavy: 18, robe: 6, ring: 12, amulet: 12, relic: 8}
+  weights: {staff: 6, tome: 6, bellhammer: 30, bellstaff: 30, heavy: 18, robe: 6, ring: 12, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 3, max: 6}
   - {ilvl: 12, min: 10, max: 16}
@@ -52,8 +52,8 @@ prefix_spirit:
 prefix_damage_percent:
   kind: prefix
   stat: damage_percent
-  name: 파괴의
-  weights: {greatsword: 12, bow: 12, staff: 12, bellhammer: 12, ring: 6, amulet: 8, relic: 10}
+  name: 파괴적인
+  weights: {greatsword: 12, sword_shield: 12, bow: 12, daggers: 12, staff: 12, tome: 12, bellhammer: 12, bellstaff: 12, ring: 6, amulet: 8, relic: 10}
   tiers:
   - {ilvl: 1, min: 0.03, max: 0.05}
   - {ilvl: 12, min: 0.054, max: 0.08}
@@ -65,7 +65,7 @@ prefix_physical_damage_percent:
   kind: prefix
   stat: physical_damage_percent
   name: 잔혹한
-  weights: {greatsword: 14, bow: 14, bellhammer: 8, ring: 6, amulet: 6, relic: 6}
+  weights: {greatsword: 14, sword_shield: 14, bow: 14, daggers: 14, bellhammer: 8, bellstaff: 8, ring: 6, amulet: 6, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
   - {ilvl: 12, min: 0.068, max: 0.1}
@@ -77,7 +77,7 @@ prefix_magic_damage_percent:
   kind: prefix
   stat: magic_damage_percent
   name: 신비로운
-  weights: {staff: 14, bellhammer: 8, ring: 6, amulet: 6, relic: 6}
+  weights: {staff: 14, tome: 14, bellhammer: 8, bellstaff: 8, ring: 6, amulet: 6, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
   - {ilvl: 12, min: 0.068, max: 0.1}
@@ -89,7 +89,7 @@ prefix_fire_damage_percent:
   kind: prefix
   stat: fire_damage_percent
   name: 불타는
-  weights: {greatsword: 6, bow: 6, staff: 12, bellhammer: 4, ring: 5, amulet: 5, relic: 6}
+  weights: {greatsword: 6, sword_shield: 6, bow: 6, daggers: 6, staff: 12, tome: 12, bellhammer: 4, bellstaff: 4, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
   - {ilvl: 12, min: 0.081, max: 0.12}
@@ -101,7 +101,7 @@ prefix_frost_damage_percent:
   kind: prefix
   stat: frost_damage_percent
   name: 얼어붙은
-  weights: {greatsword: 6, bow: 6, staff: 12, bellhammer: 4, ring: 5, amulet: 5, relic: 6}
+  weights: {greatsword: 6, sword_shield: 6, bow: 6, daggers: 6, staff: 12, tome: 12, bellhammer: 4, bellstaff: 4, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
   - {ilvl: 12, min: 0.081, max: 0.12}
@@ -113,7 +113,7 @@ prefix_lightning_damage_percent:
   kind: prefix
   stat: lightning_damage_percent
   name: 번뜩이는
-  weights: {greatsword: 6, bow: 6, staff: 12, bellhammer: 4, ring: 5, amulet: 5, relic: 6}
+  weights: {greatsword: 6, sword_shield: 6, bow: 6, daggers: 6, staff: 12, tome: 12, bellhammer: 4, bellstaff: 4, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
   - {ilvl: 12, min: 0.081, max: 0.12}
@@ -125,7 +125,7 @@ prefix_void_damage_percent:
   kind: prefix
   stat: void_damage_percent
   name: 공허한
-  weights: {greatsword: 6, bow: 6, staff: 12, bellhammer: 4, ring: 5, amulet: 5, relic: 6}
+  weights: {greatsword: 6, sword_shield: 6, bow: 6, daggers: 6, staff: 12, tome: 12, bellhammer: 4, bellstaff: 4, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
   - {ilvl: 12, min: 0.081, max: 0.12}
@@ -137,7 +137,7 @@ prefix_holy_damage_percent:
   kind: prefix
   stat: holy_damage_percent
   name: 성스러운
-  weights: {greatsword: 6, bow: 4, staff: 4, bellhammer: 14, ring: 5, amulet: 5, relic: 6}
+  weights: {greatsword: 6, sword_shield: 6, bow: 4, daggers: 4, staff: 4, tome: 4, bellhammer: 14, bellstaff: 14, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
   - {ilvl: 12, min: 0.081, max: 0.12}
@@ -149,7 +149,7 @@ prefix_skill_damage_percent:
   kind: prefix
   stat: skill_damage_percent
   name: 공명하는
-  weights: {greatsword: 8, bow: 8, staff: 8, bellhammer: 8, heavy: 2, light: 2, robe: 2, ring: 4, amulet: 6, relic: 14}
+  weights: {greatsword: 8, sword_shield: 8, bow: 8, daggers: 8, staff: 8, tome: 8, bellhammer: 8, bellstaff: 8, heavy: 2, light: 2, robe: 2, ring: 4, amulet: 6, relic: 14}
   tiers:
   - {ilvl: 1, min: 0.03, max: 0.05}
   - {ilvl: 12, min: 0.054, max: 0.08}
@@ -160,8 +160,8 @@ prefix_skill_damage_percent:
 prefix_elite_damage_percent:
   kind: prefix
   stat: elite_damage_percent
-  name: 사냥꾼의
-  weights: {greatsword: 8, bow: 8, staff: 8, bellhammer: 8, ring: 6, amulet: 6, relic: 10}
+  name: 사냥하는
+  weights: {greatsword: 8, sword_shield: 8, bow: 8, daggers: 8, staff: 8, tome: 8, bellhammer: 8, bellstaff: 8, ring: 6, amulet: 6, relic: 10}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
   - {ilvl: 12, min: 0.068, max: 0.1}
@@ -173,7 +173,7 @@ prefix_crit_chance:
   kind: prefix
   stat: crit_chance
   name: 예리한
-  weights: {greatsword: 10, bow: 12, staff: 10, bellhammer: 8, heavy: 3, light: 6, robe: 3, ring: 12, amulet: 12, relic: 6}
+  weights: {greatsword: 10, sword_shield: 10, bow: 12, daggers: 14, staff: 10, tome: 10, bellhammer: 8, bellstaff: 8, heavy: 3, light: 6, robe: 3, ring: 12, amulet: 12, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.012, max: 0.02}
   - {ilvl: 12, min: 0.022, max: 0.032}
@@ -185,7 +185,7 @@ prefix_crit_damage:
   kind: prefix
   stat: crit_damage
   name: 치명적인
-  weights: {greatsword: 10, bow: 12, staff: 10, bellhammer: 8, ring: 12, amulet: 12, relic: 6}
+  weights: {greatsword: 10, sword_shield: 10, bow: 12, daggers: 12, staff: 10, tome: 10, bellhammer: 8, bellstaff: 8, ring: 12, amulet: 12, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.075, max: 0.125}
   - {ilvl: 12, min: 0.135, max: 0.2}
@@ -197,7 +197,7 @@ prefix_attack_speed_percent:
   kind: prefix
   stat: attack_speed_percent
   name: 재빠른
-  weights: {greatsword: 10, bow: 12, staff: 10, bellhammer: 10, ring: 10, amulet: 6, relic: 4}
+  weights: {greatsword: 10, sword_shield: 10, bow: 12, daggers: 12, staff: 10, tome: 10, bellhammer: 10, bellstaff: 10, ring: 10, amulet: 6, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.022, max: 0.037}
   - {ilvl: 12, min: 0.041, max: 0.06}
@@ -209,7 +209,7 @@ prefix_armor_penetration:
   kind: prefix
   stat: armor_penetration
   name: 꿰뚫는
-  weights: {greatsword: 10, bow: 10, staff: 6, bellhammer: 8, ring: 6, amulet: 6, relic: 4}
+  weights: {greatsword: 10, sword_shield: 10, bow: 10, daggers: 10, staff: 6, tome: 6, bellhammer: 8, bellstaff: 8, ring: 6, amulet: 6, relic: 4}
   tiers:
   - {ilvl: 1, min: 0.022, max: 0.037}
   - {ilvl: 12, min: 0.041, max: 0.06}
@@ -221,7 +221,7 @@ prefix_life_steal:
   kind: prefix
   stat: life_steal
   name: 피에 굶주린
-  weights: {greatsword: 8, bow: 8, staff: 4, bellhammer: 6, ring: 8, amulet: 6, relic: 2}
+  weights: {greatsword: 8, sword_shield: 8, bow: 8, daggers: 8, staff: 4, tome: 4, bellhammer: 6, bellstaff: 6, ring: 8, amulet: 6, relic: 2}
   tiers:
   - {ilvl: 1, min: 0.007, max: 0.013}
   - {ilvl: 12, min: 0.014, max: 0.02}
@@ -233,7 +233,7 @@ prefix_max_mana:
   kind: prefix
   stat: max_mana
   name: 충만한
-  weights: {staff: 10, bellhammer: 8, robe: 10, ring: 6, amulet: 8, relic: 8}
+  weights: {staff: 10, tome: 12, bellhammer: 8, bellstaff: 8, robe: 10, ring: 6, amulet: 8, relic: 8}
   tiers:
   - {ilvl: 1, min: 6, max: 12}
   - {ilvl: 12, min: 18, max: 30}

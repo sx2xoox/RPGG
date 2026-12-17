@@ -1,0 +1,19 @@
+# icon.stat.armor - steel heater shield with a gold boss.
+# 9x9 inline stat icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  "3": steel.3
+  "2": steel.2
+  "1": steel.1
+  e: steel.2
+  a: gold.3
+pixels: |
+  .ooooooo.
+  o3333221o
+  o3eeee21o
+  o3eaae21o
+  o3eaae21o
+  .o3ee21o.
+  ..o321o..
+  ...o1o...
+  ....o....

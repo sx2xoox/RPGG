@@ -106,6 +106,10 @@ public final class ItemCommand {
                                         .then(Commands.argument("count", IntegerArgumentType.integer(1, 100_000))
                                                 .executes(ctx -> simulate(ctx, IntegerArgumentType.getInteger(ctx, "count")))))))
                 .then(Commands.literal("verify").executes(this::verify))
+                .then(Commands.literal("drop")
+                        .then(Commands.argument("table", StringArgumentType.word()).suggests(tableIds)
+                                .then(Commands.argument("level", IntegerArgumentType.integer(1, ItemDef.MAX_ITEM_LEVEL))
+                                        .executes(this::dropAt))))
                 .then(Commands.literal("inspect").executes(this::inspect))
                 .then(Commands.literal("locate")
                         .then(Commands.argument("uid", StringArgumentType.word()).executes(this::locate)))
@@ -244,6 +248,28 @@ public final class ItemCommand {
         itemCounts.entrySet().stream().sorted(Map.Entry.<String, Long>comparingByValue().reversed()).limit(12).forEach(e ->
                 send(sender, "item.cmd.sim_item", Text.ph("item", items.def(e.getKey()).map(ItemDef::name).orElse(e.getKey())),
                         Text.ph("per", Formats.decimal2((double) e.getValue() / count))));
+        return 1;
+    }
+
+    /** Rolls a table and spawns unowned ground drops at the executor's location (world spawn from console). */
+    private int dropAt(CommandContext<CommandSourceStack> ctx) {
+        CommandSender sender = ctx.getSource().getSender();
+        String table = StringArgumentType.getString(ctx, "table");
+        if (!items.hasLootTable(table)) {
+            send(sender, "item.cmd.unknown_table", Text.ph("table", table));
+            return 0;
+        }
+        int level = IntegerArgumentType.getInteger(ctx, "level");
+        org.bukkit.Location at = ctx.getSource().getLocation();
+        if (!(ctx.getSource().getExecutor() instanceof Player)) {
+            org.bukkit.World w = org.bukkit.Bukkit.getWorlds().getFirst();
+            at = w.getSpawnLocation().add(0.5, 1, 0.5);
+        }
+        at.getChunk().load();
+        var result = items.roll(table, new gg.resona.item.loot.LootContext(level, 0, null,
+                java.util.concurrent.ThreadLocalRandom.current()));
+        items.dropLoot(null, at, result);
+        send(sender, "item.cmd.dropped", Text.ph("table", table), Text.ph("level", level), Text.ph("count", result.size()));
         return 1;
     }
 

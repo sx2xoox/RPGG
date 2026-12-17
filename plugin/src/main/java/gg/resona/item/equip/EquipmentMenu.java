@@ -1,6 +1,7 @@
 package gg.resona.item.equip;
 
 import gg.resona.core.text.Messages;
+import gg.resona.core.text.Palette;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
 import gg.resona.core.util.ItemBuilder;
@@ -60,9 +61,13 @@ final class EquipmentMenu extends Menu {
         this.items = items;
     }
 
+    private static final String BACKGROUND = "menu.bg.equipment";
+
     @Override
     protected Component title() {
-        return Menu.title("menu.bg.equipment", Messages.get("item.menu.equipment.title"));
+        Component text = Messages.get("item.menu.equipment.title");
+        // Without the pack background the vanilla container title is used (no missing-glyph warning).
+        return gg.resona.core.text.Glyphs.has(BACKGROUND) ? Menu.title(BACKGROUND, text) : text.colorIfAbsent(Palette.DARK);
     }
 
     @Override
@@ -119,13 +124,24 @@ final class EquipmentMenu extends Menu {
             return;
         }
         set(slot, Button.of(display(it, "item.menu.equipment.hint_unequip"), ctx -> {
-            if (equipment.unequip(ctx.player(), which)) refresh();
+            if (plainClick(ctx.click()) && equipment.unequip(ctx.player(), which)) refresh();
         }));
+    }
+
+    /**
+     * Only deliberate mouse clicks act. Number keys, offhand swap (F), drop (Q), double-click and creative
+     * middle-click are already cancelled by the menu guard and must not equip or unequip either.
+     */
+    static boolean plainClick(org.bukkit.event.inventory.ClickType click) {
+        return switch (click) {
+            case LEFT, RIGHT, SHIFT_LEFT, SHIFT_RIGHT -> true;
+            default -> false;
+        };
     }
 
     @Override
     protected void onPlayerInventoryClick(ClickContext ctx, int playerSlot, ItemStack item) {
-        if (item == null || item.isEmpty() || !items.isCustom(item)) return;
+        if (!plainClick(ctx.click()) || item == null || item.isEmpty() || !items.isCustom(item)) return;
         if (equipment.equipFromInventory(ctx.player(), playerSlot, item, ctx.right() || ctx.shift())) refresh();
     }
 
