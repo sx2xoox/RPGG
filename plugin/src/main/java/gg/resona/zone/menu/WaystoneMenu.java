@@ -212,7 +212,8 @@ public final class WaystoneMenu extends Menu {
         } else {
             Location dest = waystones.arrival(d.id()).orElse(null);
             long cost = waystones.travelCost(from, viewer.getLocation(), d.id());
-            b.lore(Messages.item("zone.menu.waystone.cost", Text.ph("icon", goldIcon()), Text.ph("cost", Formats.integer(cost))));
+            b.lore(cost > 0 ? Messages.item("zone.menu.waystone.cost", Text.ph("icon", goldIcon()), Text.ph("cost", Formats.integer(cost)))
+                    : Messages.item("zone.menu.waystone.free"));
             if (dest != null && dest.getWorld() == viewer.getWorld()) {
                 Compass.Reading r = zones.bearing(viewer, dest);
                 b.lore(Messages.item("zone.menu.waystone.distance", Text.ph("distance", Formats.integer(r.distance())),

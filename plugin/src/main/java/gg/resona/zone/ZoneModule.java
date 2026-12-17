@@ -9,7 +9,7 @@ import gg.resona.core.module.RpgModule;
 import gg.resona.mob.MobService;
 import gg.resona.mob.hook.ZoneArea;
 import gg.resona.mob.hook.ZoneLookup;
-import gg.resona.zone.build.BuildQueue;
+import gg.resona.zone.worldgen.BuildQueue;
 import gg.resona.zone.content.PoiParser;
 import gg.resona.zone.content.WaystoneParser;
 import gg.resona.zone.content.ZoneParser;

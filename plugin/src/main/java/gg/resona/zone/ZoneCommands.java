@@ -215,7 +215,7 @@ final class ZoneCommands {
             send(p, "zone.cmd.setwaystone.no_zone");
             return 0;
         }
-        WaystoneDef.Facing facing = switch (gg.resona.zone.build.Dir.of(-Math.sin(Math.toRadians(loc.getYaw())),
+        WaystoneDef.Facing facing = switch (gg.resona.zone.worldgen.Dir.of(-Math.sin(Math.toRadians(loc.getYaw())),
                 Math.cos(Math.toRadians(loc.getYaw())))) {
             case NORTH -> WaystoneDef.Facing.NORTH;
             case EAST -> WaystoneDef.Facing.EAST;

@@ -52,6 +52,7 @@ zone:
     moved: "<c:warning>움직여서 공명이 끊어졌습니다</c:warning>"
     channel: "<c:secondary>공명 중</c:secondary> <c:dim>→</c:dim> <c:text><waystone></c:text>  <bar>"
     arrived: "<c:secondary><waystone></c:secondary> <c:muted>도착 ·</c:muted> <c:gold>-<cost> 골드</c:gold>"
+    arrived_free: "<c:secondary><waystone></c:secondary> <c:muted>도착</c:muted>"
 
   # ---------------------------------------------------------------- 공명 신전 메뉴
   menu:
@@ -82,6 +83,7 @@ zone:
       here: "<c:primary>현재 위치</c:primary>"
       locked: "<c:dim>미공명 · 직접 방문해 활성화</c:dim>"
       cost: "<c:muted>이동 비용</c:muted> <icon><c:gold><cost></c:gold>"
+      free: "<c:muted>이동 비용</c:muted> <c:success>무료</c:success>"
       distance: "<c:muted>거리</c:muted> <c:text><distance>m</c:text> <c:dim>·</c:dim> <c:text><direction></c:text>"
       click: "<c:primary>클릭 · 공명 이동</c:primary>"
       cooldown: "<c:warning>재사용 대기 · <seconds>초</c:warning>"

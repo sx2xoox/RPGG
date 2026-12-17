@@ -121,6 +121,13 @@ public final class ForgeActions {
         return true;
     }
 
+    /** A stack as {@link ItemService#give} would insert it (rendered for the holder), for space checks. */
+    private ItemStack probe(Player p, String defId, int amount) {
+        ItemStack s = items.create(defId, amount);
+        items.render(s, p);
+        return s;
+    }
+
     private void refuse(Player p, List<Component> blockers) {
         Component why = blockers.isEmpty() ? reason("unknown") : blockers.getFirst();
         Messages.send(p, "item.forge.msg.refused", Text.ph("reason", why));
@@ -207,15 +214,21 @@ public final class ForgeActions {
         PlayerSession s = session(p);
         EnhanceRules.Quote q = plan.quote();
         PlayerInventory inv = p.getInventory();
-        if (!pay(s, q.gold(), q.shards(), "forge:enhance")) {
+        EnhanceRules.Outcome out = EnhanceRules.resolve(q, ThreadLocalRandom.current().nextDouble());
+        ItemStack updated = plan.target().stack(); // a copy: nothing is visible until writeBack
+        if (!items.edit(updated, p, m -> m.enhance(out.level()))) {
+            refuse(p, List.of(reason("item_changed")));
+            return null;
+        }
+        boolean protTaken = q.protectionApplies() && InventoryOps.remove(inv, items, cat().protection(), 1);
+        boolean blessTaken = q.blessingApplies() && InventoryOps.remove(inv, items, cat().blessing(), 1);
+        if (q.protectionApplies() != protTaken || q.blessingApplies() != blessTaken
+                || !pay(s, q.gold(), q.shards(), "forge:enhance")) {
+            if (protTaken) items.give(p, items.create(cat().protection(), 1));
+            if (blessTaken) items.give(p, items.create(cat().blessing(), 1));
             refuse(p, List.of(reason("unknown")));
             return null;
         }
-        if (q.protectionApplies()) InventoryOps.remove(inv, items, cat().protection(), 1);
-        if (q.blessingApplies()) InventoryOps.remove(inv, items, cat().blessing(), 1);
-        EnhanceRules.Outcome out = EnhanceRules.resolve(q, ThreadLocalRandom.current().nextDouble());
-        ItemStack updated = plan.target().stack();
-        items.edit(updated, p, m -> m.enhance(out.level()));
         Selection after = writeBack(p, sel, updated);
         RpgItemView v = plan.target().view();
         if (out.level() >= 10 || out.result() == EnhanceRules.Result.FAIL_DROP) {
@@ -265,14 +278,21 @@ public final class ForgeActions {
             return null;
         }
         PlayerSession s = session(p);
+        ItemStack updated = plan.target().stack();
+        int next = plan.target().view().sockets() + 1;
+        if (!items.edit(updated, p, m -> m.sockets(next))) {
+            refuse(p, List.of(reason("item_changed")));
+            return null;
+        }
+        if (!InventoryOps.remove(p.getInventory(), items, cat().drill(), 1)) {
+            refuse(p, plan.blockers().isEmpty() ? List.of(reason("unknown")) : plan.blockers());
+            return null;
+        }
         if (!pay(s, plan.gold(), plan.shards(), "forge:socket")) {
+            items.give(p, items.create(cat().drill(), 1));
             refuse(p, List.of(reason("unknown")));
             return null;
         }
-        InventoryOps.remove(p.getInventory(), items, cat().drill(), 1);
-        ItemStack updated = plan.target().stack();
-        int next = plan.target().view().sockets() + 1;
-        items.edit(updated, p, m -> m.sockets(next));
         Messages.send(p, "item.forge.msg.socket_opened", Text.ph("name", plan.target().view().def().name()), Text.ph("count", next));
         ForgeFx.done(p);
         return writeBack(p, sel, updated);
@@ -344,7 +364,7 @@ public final class ForgeActions {
         int rank = Math.max(1, cat().rankOf(gemId));
         long gold = GemRules.removeGold(cfg().gems(), rank);
         costCheck(s, Currency.GOLD, gold, blockers);
-        if (items.def(gemId).isPresent() && !InventoryOps.fits(p.getInventory(), List.of(items.create(gemId, 1)))) {
+        if (items.def(gemId).isPresent() && !InventoryOps.fits(p.getInventory(), List.of(probe(p, gemId, 1)))) {
             blockers.add(reason("inventory_full"));
         }
         return new RemovePlan(t, index, gemId, gold, List.copyOf(blockers));
@@ -357,12 +377,16 @@ public final class ForgeActions {
             return null;
         }
         PlayerSession s = session(p);
+        ItemStack updated = plan.target().stack();
+        boolean[] removed = {false};
+        if (!items.edit(updated, p, m -> removed[0] = m.removeGem(index).isPresent()) || !removed[0]) {
+            refuse(p, List.of(reason("item_changed")));
+            return null;
+        }
         if (!pay(s, plan.gold(), 0, "forge:unsocket")) {
             refuse(p, List.of(reason("unknown")));
             return null;
         }
-        ItemStack updated = plan.target().stack();
-        items.edit(updated, p, m -> m.removeGem(index));
         Selection after = writeBack(p, sel, updated);
         if (items.def(plan.gemId()).isPresent()) items.give(p, items.create(plan.gemId(), 1));
         String gemName = items.def(plan.gemId()).map(ItemDef::name).orElse(plan.gemId());
@@ -395,8 +419,9 @@ public final class ForgeActions {
             itemCheck(gemId, GemRules.COMBINE_INPUT, have, blockers);
             costCheck(s, Currency.GOLD, q.gold(), blockers);
             String out = fam.item(q.toRank());
-            if (out != null && items.def(out).isPresent()
-                    && !InventoryOps.fits(p.getInventory(), List.of(items.create(out, 1)))) {
+            if (out == null || items.def(out).isEmpty()) {
+                blockers.add(reason("feature_unavailable")); // never consume gems for a result that cannot be made
+            } else if (!InventoryOps.fits(p.getInventory(), List.of(probe(p, out, 1)))) {
                 blockers.add(reason("inventory_full"));
             }
         }
@@ -496,16 +521,16 @@ public final class ForgeActions {
             return null;
         }
         PlayerSession s = session(p);
-        if (!pay(s, plan.gold(), 0, "forge:reforge")) {
-            refuse(p, List.of(reason("unknown")));
+        boolean[] marked = {false};
+        if (!items.edit(stack, p, m -> marked[0] = m.markReforged(index)) || !marked[0]) {
+            refuse(p, List.of(reason("item_changed"))); // the copy is discarded: nothing was paid
             return null;
         }
-        InventoryOps.remove(p.getInventory(), items, plan.stoneId(), plan.stonesNeed());
-        boolean[] marked = {false};
-        items.edit(stack, p, m -> marked[0] = m.markReforged(index));
-        if (!marked[0]) {
-            // planReforge validated the slot; reaching this means content changed underneath. Undo the payment.
-            wallet.deposit(s, Currency.GOLD, plan.gold(), "forge:reforge:refund");
+        if (!InventoryOps.remove(p.getInventory(), items, plan.stoneId(), plan.stonesNeed())) {
+            refuse(p, plan.blockers().isEmpty() ? List.of(reason("unknown")) : plan.blockers());
+            return null;
+        }
+        if (!pay(s, plan.gold(), 0, "forge:reforge")) {
             items.give(p, items.create(plan.stoneId(), plan.stonesNeed()));
             refuse(p, List.of(reason("unknown")));
             return null;
@@ -521,6 +546,12 @@ public final class ForgeActions {
         Target t = target(p, session(p), roll.selection(), blockers);
         if (!blockers.isEmpty()) {
             refuse(p, blockers);
+            return null;
+        }
+        List<AffixRoll> current = t.view().affixes();
+        if (roll.index() < 0 || roll.index() >= current.size() || !current.get(roll.index()).equals(roll.previous())
+                || t.view().reforgeIndex() != roll.index()) {
+            refuse(p, List.of(reason("item_changed")));
             return null;
         }
         ItemStack stack = t.stack();

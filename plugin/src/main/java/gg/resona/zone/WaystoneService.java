@@ -15,9 +15,9 @@ import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
 import gg.resona.profile.PlayerSession;
-import gg.resona.zone.build.BuildQueue;
-import gg.resona.zone.build.BuiltState;
-import gg.resona.zone.build.ShrinePlanner;
+import gg.resona.zone.worldgen.BuildQueue;
+import gg.resona.zone.worldgen.BuiltState;
+import gg.resona.zone.worldgen.ShrinePlanner;
 import gg.resona.zone.content.WaystoneParser;
 import gg.resona.zone.data.ZoneCharacterData;
 import gg.resona.zone.menu.WaystoneMenu;
@@ -70,11 +70,13 @@ import java.util.concurrent.CompletableFuture;
 public final class WaystoneService implements Listener {
 
     /** Bump when the shrine plan changes so existing shrines are rebuilt in place. */
-    public static final int SHRINE_VERSION = 1;
+    public static final int SHRINE_VERSION = 2;
 
     private static final Key ACTIVATE_SOUND = Key.key("minecraft:block.beacon.activate");
     private static final Key CHANNEL_SOUND = Key.key("minecraft:block.beacon.ambient");
     private static final Key ARRIVE_SOUND = Key.key("minecraft:block.amethyst_block.resonate");
+    private static final Particle.DustOptions CHANNEL_TEAL = new Particle.DustOptions(Color.fromRGB(0x7FE3E0), 0.9f);
+    private static final Particle.DustOptions CHANNEL_VIOLET = new Particle.DustOptions(Color.fromRGB(0xB58CF0), 0.9f);
     private static final Key FAIL_SOUND = Key.key("minecraft:block.note_block.bass");
 
     /** A waystone with its resolved floor position ({@code floorY} is null until the ground is measured). */
@@ -555,12 +557,12 @@ public final class WaystoneService implements Listener {
                         Text.ph("bar", bar(tick / (double) total))));
             }
             double a = tick * 0.45;
-            double r = 0.9;
+            double r = 1.25;
             Location base = now.clone().add(0, 0.1 + 2.0 * tick / total, 0);
             for (int i = 0; i < 2; i++) {
                 double ang = a + i * Math.PI;
-                player.getWorld().spawnParticle(Particle.END_ROD, base.clone().add(Math.cos(ang) * r, 0, Math.sin(ang) * r),
-                        1, 0, 0, 0, 0);
+                player.getWorld().spawnParticle(Particle.DUST, base.clone().add(Math.cos(ang) * r, 0, Math.sin(ang) * r),
+                        1, 0, 0, 0, 0, i == 0 ? CHANNEL_TEAL : CHANNEL_VIOLET);
             }
             if (tick >= total) complete();
         }
@@ -585,9 +587,11 @@ public final class WaystoneService implements Listener {
             player.teleportAsync(dest).thenAccept(ok -> {
                 if (!ok) return;
                 Component name = waystone(to).map(d -> Text.mm(d.name())).orElse(Component.empty());
-                player.sendActionBar(Messages.get("zone.travel.arrived", Text.ph("waystone", name), Text.ph("cost", Formats.integer(cost))));
+                player.sendActionBar(Messages.get(cost > 0 ? "zone.travel.arrived" : "zone.travel.arrived_free", Text.ph("waystone", name),
+                        Text.ph("cost", Formats.integer(cost))));
                 player.playSound(Sound.sound(ARRIVE_SOUND, Sound.Source.MASTER, 1f, 1.1f));
-                dest.getWorld().spawnParticle(Particle.END_ROD, dest.clone().add(0, 1, 0), 30, 0.4, 0.9, 0.4, 0.04);
+                dest.getWorld().spawnParticle(Particle.END_ROD, dest.clone().add(0, 0.3, 0), 16, 0.8, 0.2, 0.8, 0.02);
+                dest.getWorld().spawnParticle(Particle.DUST, dest.clone().add(0, 0.8, 0), 24, 0.9, 0.6, 0.9, 0, CHANNEL_TEAL);
             });
         }
 

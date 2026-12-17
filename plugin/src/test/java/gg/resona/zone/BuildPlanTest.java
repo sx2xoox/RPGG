@@ -1,12 +1,12 @@
 package gg.resona.zone;
 
-import gg.resona.zone.build.BlockPlan;
-import gg.resona.zone.build.BlockSpec;
-import gg.resona.zone.build.Canvas;
-import gg.resona.zone.build.Dir;
-import gg.resona.zone.build.HubPlanner;
-import gg.resona.zone.build.ShrinePlanner;
-import gg.resona.zone.build.States;
+import gg.resona.zone.worldgen.BlockPlan;
+import gg.resona.zone.worldgen.BlockSpec;
+import gg.resona.zone.worldgen.Canvas;
+import gg.resona.zone.worldgen.Dir;
+import gg.resona.zone.worldgen.HubPlanner;
+import gg.resona.zone.worldgen.ShrinePlanner;
+import gg.resona.zone.worldgen.States;
 import gg.resona.zone.model.ShrinePalette;
 import org.bukkit.Material;
 import org.junit.jupiter.api.Test;

@@ -271,7 +271,7 @@ abstract class ForgeMenu extends Menu implements ForgeMenus.Marker {
         boolean locked = v.isLocked();
         set(SEAT, Button.of(Ui.button(locked ? "gui/toggle_on" : "gui/toggle_off", locked ? Material.LIME_DYE : Material.GRAY_DYE,
                 Ui.line(locked ? "item.forge.lock.on" : "item.forge.lock.off"), Ui.lines("item.forge.lock.lore")), ctx -> {
-            if (!forge.gate(viewer)) return;
+            if (!plainClick(ctx.click()) || !forge.gate(viewer)) return;
             Selection after = actions.toggleLock(viewer, selection);
             if (after != null) selection = after;
             refresh();
@@ -292,6 +292,8 @@ abstract class ForgeMenu extends Menu implements ForgeMenus.Marker {
                                  boolean gated, Consumer<ClickContext> onClick) {
         if (blockers.isEmpty()) {
             set(EXECUTE, Button.of(Ui.button("gui/confirm", Material.LIME_STAINED_GLASS_PANE, name, lore, glint), ctx -> {
+                // only deliberate mouse clicks commit: number keys, Q, F, double-click and middle-click over the button do nothing
+                if (!plainClick(ctx.click())) return;
                 if (!gated || forge.gate(viewer)) onClick.accept(ctx);
             }));
             return;

@@ -2,10 +2,10 @@ package gg.resona.zone.runtime;
 
 import gg.resona.ResonaPlugin;
 import gg.resona.zone.ZoneConfig;
-import gg.resona.zone.build.BlockPlan;
-import gg.resona.zone.build.BuildQueue;
-import gg.resona.zone.build.BuiltState;
-import gg.resona.zone.build.HubPlanner;
+import gg.resona.zone.worldgen.BlockPlan;
+import gg.resona.zone.worldgen.BuildQueue;
+import gg.resona.zone.worldgen.BuiltState;
+import gg.resona.zone.worldgen.HubPlanner;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -29,7 +29,7 @@ import java.util.logging.Logger;
 public final class HubManager {
 
     /** Bump when the hub plan changes in a way existing worlds should receive (rebuilt in place on next start). */
-    public static final int VERSION = 1;
+    public static final int VERSION = 4;
 
     private final ResonaPlugin plugin;
     private final BuildQueue queue;
@@ -96,6 +96,11 @@ public final class HubManager {
             h.version = VERSION;
             h.builtAt = 0;
             s.hub = h;
+            // The hub terrain pass resets every column it covers, so shrines standing on it must be placed again.
+            double reach = HubPlanner.RADIUS + 1.0;
+            for (BuiltState.Shrine r : s.shrines.values()) {
+                if (Math.hypot(r.x - cx, r.z - cz) <= reach) r.signature = null;
+            }
             s.save(w);
             return plan;
         }).thenAccept(plan -> {

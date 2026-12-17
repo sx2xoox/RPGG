@@ -1,5 +1,7 @@
 # Screen framework QA (gg.resona.ui.screen): character creation/deletion in the real client.
-# Generated from the GUI geometry (chest 176x222, anvil 176x166); account ScreenQA (3 slots).
+# Generated from the GUI geometry (chest 176x222, anvil 176x166). Accounts must be new (no character)
+# except D, which reuses A's account. 'qaselect <player>' (back to character selection) is a QA-only
+# console helper until the game has an entry point for ClassService.returnToCharacterSelect.
 name: screen/a_1280_g2
 client:
   size: 1280x720

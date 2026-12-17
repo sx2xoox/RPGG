@@ -1,12 +1,14 @@
 # Screen framework QA (gg.resona.ui.screen): character creation/deletion in the real client.
-# Generated from the GUI geometry (chest 176x222, anvil 176x166); account ScreenQA (3 slots).
+# Generated from the GUI geometry (chest 176x222, anvil 176x166). Accounts must be new (no character)
+# except D, which reuses A's account. 'qaselect <player>' (back to character selection) is a QA-only
+# console helper until the game has an entry point for ClassService.returnToCharacterSelect.
 name: screen/c_1920_g2
 client:
   size: 1920x1080
   gui_scale: 2
   install_pack: 'yes'
   render_distance: 4
-  username: ScreenQA
+  username: ScreenQC
 server:
   op: true
 steps:
@@ -19,7 +21,7 @@ steps:
 - screenshot: select
 - click:
     button: left
-    x: 925
+    x: 853
     y: 407
 - wait: 3
 - move:
@@ -94,3 +96,88 @@ steps:
     required: false
 - wait: 10
 - screenshot: c_world
+- server: qaselect ScreenQC
+- wait: 6
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_select_again
+- click:
+    button: left
+    x: 1105
+    y: 551
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_delete_confirm
+- click:
+    button: left
+    x: 1033
+    y: 551
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_delete_cancel_to_select
+- click:
+    button: left
+    x: 1105
+    y: 551
+- wait: 3
+- click:
+    button: left
+    x: 889
+    y: 551
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_input
+- type: 비
+- wait: 1
+- type: 전
+- wait: 1
+- type: 학
+- wait: 1
+- type: 자
+- wait: 1
+- type: 아
+- wait: 1
+- type: 님
+- wait: 1
+- wait: 1
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_input_typed_wrong
+- click:
+    button: left
+    x: 1068
+    y: 484
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_input_wrong_name
+- move:
+  - 1068
+  - 484
+- wait: 1
+- screenshot: c_input_wrong_tooltip
+- click:
+    button: left
+    x: 952
+    y: 484
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: c_input_cancel_to_select

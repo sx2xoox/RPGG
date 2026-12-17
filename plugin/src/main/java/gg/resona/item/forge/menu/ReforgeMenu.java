@@ -213,6 +213,7 @@ final class ReforgeMenu extends ForgeMenu {
         set(SEAT, Button.of(Ui.button("gui/cancel", Material.BARRIER, Ui.line("item.forge.reforge.keep"),
                 List.of(Ui.line("item.forge.reforge.pending_old", Text.ph("affix", prev == null ? Component.empty() : prev)),
                         Ui.line("item.forge.reforge.keep_lore"))), ctx -> {
+            if (!plainClick(ctx.click())) return; // never discard a paid roll on a stray key press
             roll = null;
             Messages.send(viewer, "item.forge.msg.reforge_kept");
             ForgeFx.toggle(viewer);
