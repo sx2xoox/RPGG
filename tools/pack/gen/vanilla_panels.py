@@ -489,7 +489,7 @@ def page_widget_arrow(pal, forward, hover) -> Image.Image:
 def adv_window(pal) -> Image.Image:
     p = Sheet(252, 140, pal)
     p.frame()
-    p.label(5, 5, 44, rule_to=236)                   # "발전 과제" at (8, 6)
+    p.label(5, 5, 60, rule_to=236)                   # selected tab title at (8, 6), up to "마인크래프트"
     # viewport (9,18)-(242,130): gold hairline and ink.0 shadow around it, then cut it out
     p.bevel_rect(6, 15, 245, 133, "ink.1", "ink.1")
     p.bevel_rect(7, 16, 244, 132, GOLD_DIM, GOLD_LIT, corner=GOLD_MID)

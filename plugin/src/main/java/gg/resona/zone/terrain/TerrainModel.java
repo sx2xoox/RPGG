@@ -29,7 +29,7 @@ import static gg.resona.zone.terrain.Geo.smoothstep;
 public final class TerrainModel {
 
     /** Bump when generated terrain changes for the same layout (existing worlds then need migrate or a new world). */
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     public static final int NONE = Integer.MIN_VALUE;
     public static final int HUB_Y = 66;
@@ -487,8 +487,14 @@ public final class TerrainModel {
             Lake lk = layout.lakes.get(i);
             double ex = (x - lk.x()) / lk.rx(), ez = (z - lk.z()) / lk.rz();
             double e0 = ex * ex + ez * ez;
-            if (e0 > 2.2) continue;
-            double e = Math.sqrt(e0) * (1 + 0.12 * nDetail.fbm(x, z, 50, 2));
+            if (e0 > 3.4) continue;
+            // a natural shoreline, not an ellipse: bays and points at the lake's own scale (warp ~ a quarter of
+            // its radius) plus small coves
+            double rm = Math.max(lk.rx(), lk.rz());
+            double lwx = 0.26 * nWarp.fbm(x + i * 311, z, rm * 0.85, 2) + 0.07 * nDetail.fbm(x, z + i * 97, 22, 2);
+            double lwz = 0.26 * nWarp2.fbm(x, z - i * 211, rm * 0.85, 2) + 0.07 * nDetail.fbm(x - i * 53, z, 22, 2);
+            double wex = ex + lwx, wez = ez + lwz;
+            double e = Math.sqrt(wex * wex + wez * wez) * (1 + 0.08 * nDetail.fbm(x, z, 50, 2));
             if (e >= 1.35) continue;
             double bed = lk.waterY() - 2 - 5 * (1 - clamp(e, 0, 1));
             double shore = lerp(bed, Math.max(H, lk.waterY() + 1), smoothstep(0.85, 1.35, e));
@@ -623,11 +629,62 @@ public final class TerrainModel {
 
     // ------------------------------------------------------------------ stage 2: rivers
 
+    /**
+     * Natural meanders on a smoothed river line: a lateral offset of two noise octaves along the arc (bends of
+     * ~150 and ~55 blocks), scaled with the river width, faded to zero at source and mouth and where the river enters a
+     * lake, and reduced in gorge segments (a canyon winds less than a meadow river). The control points stay the
+     * authored course; only the line between them wanders (WORLD.md §1.7).
+     */
+    private double[] meander(River def, double[] pts, double maxW) {
+        int n = pts.length / 2;
+        if (n < 3) return pts;
+        double[] acc = new double[n];
+        for (int i = 1; i < n; i++) acc[i] = acc[i - 1] + Math.hypot(pts[i * 2] - pts[i * 2 - 2], pts[i * 2 + 1] - pts[i * 2 - 1]);
+        double total = acc[n - 1];
+        double[] orig = def.points();
+        java.util.Set<Integer> gorge = new java.util.HashSet<>();
+        for (int g : def.gorge()) gorge.add(g);
+        double amp = clamp(maxW * 2.4, 14, 32);
+        double seedOff = (def.id().hashCode() & 0xffff) * 0.37;
+        double[] off = new double[n];
+        for (int i = 0; i < n; i++) {
+            double s = acc[i];
+            double taper = smoothstep(0, 90, s) * smoothstep(0, 90, total - s);
+            double x = pts[i * 2], z = pts[i * 2 + 1];
+            for (Lake lk : layout.lakes) {
+                double ex = (x - lk.x()) / (lk.rx() + 40), ez = (z - lk.z()) / (lk.rz() + 40);
+                taper *= smoothstep(0.9, 1.6, Math.sqrt(ex * ex + ez * ez));
+            }
+            // gorge segment: nearest authored segment index
+            int seg = 0;
+            double bd = Double.MAX_VALUE;
+            for (int k = 0; k + 3 < orig.length; k += 2) {
+                double ax = orig[k], az = orig[k + 1], dx = orig[k + 2] - ax, dz = orig[k + 3] - az, l2 = dx * dx + dz * dz;
+                double t = l2 == 0 ? 0 : clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1);
+                double qx = ax + t * dx - x, qz = az + t * dz - z, dd = qx * qx + qz * qz;
+                if (dd < bd) {
+                    bd = dd;
+                    seg = k / 2;
+                }
+            }
+            double g = gorge.contains(seg) ? 0.75 : 1;
+            off[i] = amp * g * taper * (0.8 * nVar.noise(s / 150.0, seedOff) / 0.7 + 0.3 * nVar.noise(s / 55.0, seedOff + 50) / 0.7);
+        }
+        double[] out = new double[n * 2];
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
+            double tx = pts[b * 2] - pts[a * 2], tz = pts[b * 2 + 1] - pts[a * 2 + 1], tl = Math.max(1e-6, Math.hypot(tx, tz));
+            out[i * 2] = pts[i * 2] - tz / tl * off[i];
+            out[i * 2 + 1] = pts[i * 2 + 1] + tx / tl * off[i];
+        }
+        return out;
+    }
+
     private RiverData buildRiver(River def) {
         RiverData d = new RiverData();
         d.def = def;
-        double[] pts = Geo.catmull(def.points(), 10);
         double maxW = Math.max(def.width0(), def.width1());
+        double[] pts = meander(def, Geo.catmull(def.points(), 6), maxW);
         d.reachBank = maxW / 2 + 14 + maxW + 4;
         d.line = new Polyline(pts, d.reachBank);
         d.total = d.line.length;

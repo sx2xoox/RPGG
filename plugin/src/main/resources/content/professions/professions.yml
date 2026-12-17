@@ -101,7 +101,7 @@ smithing:
       - {id: smith_scrap, name: "자투리 쇠", effect: material_save, value: 0.1, description: ["남은 쇳조각도 녹여 다시 쓴다."]}
       - {id: smith_temper, name: "담금질 감", effect: quality_bonus, value: 0.05, description: ["물에 넣을 때를 눈이 아니라 소리로 안다."]}
     75:
-      - {id: smith_spare, name: "덤으로 한 자루", effect: bonus_output, value: 0.15, description: ["주괴를 부을 때 한 덩이 더 나온다. 장비에는 붙지 않는다."]}
+      - {id: smith_spare, name: "덤으로 한 덩이", effect: bonus_output, value: 0.15, description: ["주괴를 부을 때 한 덩이 더 나온다. 장비에는 붙지 않는다."]}
       - {id: smith_masterpiece, name: "이름 새기기", effect: masterwork, value: 0.03, description: ["자루에 이름을 새길 만한 물건이 더 자주 나온다."]}
     100:
       - {id: smith_forge_master, name: "대장간 주인", effect: masterwork, value: 0.05, description: ["손님이 이름을 대고 찾아오는 대장장이."]}

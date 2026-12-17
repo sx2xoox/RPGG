@@ -64,7 +64,7 @@ public final class CraftController implements Listener {
     public record Station(Location location, Profession profession) {
     }
 
-    public enum Refusal { OK, LEVEL, MISSING, QUEUE_FULL, OTHER_STATION, NO_CHARACTER, QUANTITY, IN_COMBAT }
+    public enum Refusal { OK, LEVEL, MISSING, QUEUE_FULL, OTHER_STATION, NO_CHARACTER, QUANTITY, IN_COMBAT, NO_OUTPUT }
 
     /** A queue line: {@code remaining} of {@code total} units still to make. */
     public static final class Job {
@@ -179,6 +179,8 @@ public final class CraftController implements Listener {
         ProfessionConfig.Craft c = config.get().craft();
         if (amount < 1 || amount > c.maxQuantity()) return Refusal.QUANTITY;
         if (progress.level(s, recipe.profession()) < recipe.level()) return Refusal.LEVEL;
+        String out = outputId(recipe, s);
+        if (out == null || items.def(out).isEmpty()) return Refusal.NO_OUTPUT;
         if (s.inCombat()) return Refusal.IN_COMBAT;
         Queue q = queues.get(p.getUniqueId());
         if (q != null && (q.station.profession() != station.profession()
@@ -323,6 +325,13 @@ public final class CraftController implements Listener {
     private boolean craftOne(Player p, PlayerSession s, RecipeDef r, Queue q) {
         if (progress.level(s, r.profession()) < r.level()) {
             cancel(q, "profession.craft.cancel.level");
+            return false;
+        }
+        String outId = outputId(r, s);
+        if (outId == null || items.def(outId).isEmpty()) {
+            // never take ingredients for an output that cannot be made (unknown class family, removed item)
+            plugin.getLogger().warning("Profession: recipe " + r.id() + " has no output for " + p.getName() + " (" + outId + ")");
+            cancel(q, "profession.craft.cancel.no_output");
             return false;
         }
         for (Ingredient i : r.ingredients()) {

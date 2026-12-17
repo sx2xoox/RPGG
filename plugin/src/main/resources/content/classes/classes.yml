@@ -498,7 +498,7 @@ lasher:
   specs:
     binder:
       name: 결박자
-      role: 제어 · 결박 · 끌어오기
+      role: 결박 · 끌어오기
       archetype: area
       description:
         - 덫을 깔고 기다리지 않는다. 직접 걸어서 끌어오고 한데 모은다.
@@ -507,8 +507,8 @@ lasher:
       passive:
         name: 사슬 매듭
         description:
-          - 휘감기·낚아채기 재사용 대기 -15%.
           - 낚아채기·가두리 피해 +10%.
+          - 휘감기·낚아채기 재사용 대기 -15%.
         effects:
           - type: cooldown
             skills: [binding_lash, hook_and_reel]
@@ -518,7 +518,7 @@ lasher:
             per_rank: 0.10
     thunderlash:
       name: 벽력수
-      role: 단일 폭딜 · 치명 · 번개
+      role: 벼락 · 치명
       archetype: single
       description:
         - 채찍 끝에 벼락을 실어 한 대상을 쪼갠다.
@@ -557,7 +557,7 @@ dancer:
     war_fan:
       kit_item: war_fan_fields
       basic: swing
-      summary: 넓게 쳐 내고 세 번째마다 바람날. 막고 되받는 근접 춤.
+      summary: 넓게 쳐 내고 세 번째마다 바람날. 막고 되받는 춤.
       swing:
         shape: cone
         reach: 3.8
@@ -625,8 +625,8 @@ dancer:
       passive:
         name: 되받는 칼날
         description:
-          - 가림새·바람날·대무 피해 +12%.
           - 가림새 재사용 대기 -10%.
+          - 가림새·바람날·대무 피해 +12%.
         effects:
           - type: skill_power
             skills: [deflect, wind_blade, grand_finale]
@@ -636,7 +636,7 @@ dancer:
             per_rank: 0.10
     rhythmist:
       name: 장단사
-      role: 박자 공유 · 신속 · 공명력 지원
+      role: 박자 · 신속 · 공명력
       archetype: support
       description:
         - 자신의 박자를 파티 전체에 나눠 준다.
@@ -645,8 +645,8 @@ dancer:
       passive:
         name: 이어지는 장단
         description:
+          - 대무 보호막·피해 +10%.
           - 순풍가·장단 마당 재사용 대기 -15%.
-          - 대무 보호막과 피해 +10%.
         effects:
           - type: cooldown
             skills: [gale_verse, rhythm_circle]

@@ -156,14 +156,14 @@ lasher:
   specs:
     binder:
       name: 결박자
-      role: 제어 · 결박 · 끌어오기
+      role: 결박 · 끌어오기
       icon: spec/binder
       description:
         - 덫을 깔고 기다리지 않는다. 직접 걸어서 끌어오고 한데 모은다.
         - 적의 시전을 끊고 무리를 아군 광역기 앞으로 데려다 놓는다.
     thunderlash:
       name: 벽력수
-      role: 단일 폭딜 · 치명 · 번개
+      role: 벼락 · 치명
       icon: spec/thunderlash
       description:
         - 채찍 끝에 벼락을 실어 한 대상을 쪼갠다.
@@ -189,7 +189,7 @@ dancer:
     war_fan:
       kit_item: war_fan_fields
       basic: swing                     # [E1]
-      summary: 넓게 쳐 내고 세 번째마다 바람날. 막고 되받는 근접 춤.
+      summary: 넓게 쳐 내고 세 번째마다 바람날. 막고 되받는 춤.
       swing: {...}                     # §3.3
     twin_fans:
       kit_item: twin_fans_fields
@@ -217,7 +217,7 @@ dancer:
         - 쌓인 박자를 한꺼번에 피해로 바꾼다.
     rhythmist:
       name: 장단사
-      role: 박자 공유 · 신속 · 공명력 지원
+      role: 박자 · 신속 · 공명력
       icon: spec/rhythmist
       description:
         - 자신의 박자를 파티 전체에 나눠 준다.

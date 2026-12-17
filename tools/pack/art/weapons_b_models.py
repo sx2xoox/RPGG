@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Weapons batch B - 3D legendary / set weapons (Blockbench Java models + palette-indexed atlases).
+"""Weapons batch B - FIRST-PASS 3D legendary / set weapons (16 px/block flat-ramp boxes). SUPERSEDED.
 
-    python3 tools/pack/art/weapons_b_models.py            # write models + atlases + previews
-    python3 tools/pack/art/weapons_b_models.py --preview  # previews only
-    python3 tools/pack/art/weapons_b_models.py prism_heart ...   # only these
+The shipped models are built by tools/pack/art/legendary_b.py (hero-weapon standard, 32 px/block). This
+script is kept for its display constants (STAFF_DISPLAY etc., read by hero_display) and as history; it only
+writes models when asked explicitly, so a plain run can no longer overwrite the hero-standard models:
+
+    python3 tools/pack/art/weapons_b_models.py                 # previews only (build/previews/weapons_b/3d_*)
+    python3 tools/pack/art/weapons_b_models.py --legacy-write  # old behaviour: overwrite models + atlases
 
 Outputs
     resourcepack/models/weapon_b/<id>.json         Blockbench JSON (elements, display, 16 px/block)
@@ -451,7 +454,7 @@ MODELS = {"prism_heart": prism_heart, "ashen_hymn": ashen_hymn, "eye_of_hollow":
 def main(argv):
     pal = load_palette()
     only = [a for a in argv if not a.startswith("-")]
-    write = "--preview" not in argv
+    write = "--legacy-write" in argv
     from PIL import Image
     for ident, fn in MODELS.items():
         if only and ident not in only:

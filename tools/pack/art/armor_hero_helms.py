@@ -285,23 +285,24 @@ def heavy_cantor():
           faces={"north": drawn("BC\nC_", k),
                  "south": drawn("CD\n_D", k), "up": drawn("BC", k), "east": drawn("C\nD", k),
                  "west": drawn("C\nD", k), "down": "skip"})
-    # the mouth: a 9x1x9 ring 0.5 proud, then a 10x1x10 lip 1 proud - the bell's flare
+    # the mouth: a 9x1x9 ring 0.5 proud, then a thin 10x0.5x10 lip 1 proud - the bell's flare
     m.add((3.5, 4.5, 3.5), (12.5, 5.5, 12.5), name="sound_bow",
           faces={"north": drawn("DCCCBCCCD", k), "south": drawn("DCCCCCCCD", k), "east": drawn("DCCCCCCBD", k),
                  "west": drawn("DBCCCCCCD", k), "down": "skip", "up": drawn("""
-                    CBBBBBBBC
-                    B.......B
-                    B.......B
-                    B.......B
-                    B.......B
-                    B.......B
-                    B.......B
-                    B.......B
-                    CBBBBBBBC
+                    BCCCCCCCB
+                    C.......C
+                    C.......C
+                    C.......C
+                    C.......C
+                    C.......C
+                    C.......C
+                    C.......C
+                    BCCCCCCCB
                  """.replace(".", "_"), k)})
-    m.add((3, 3.5, 3), (13, 4.5, 13), name="lip",
-          faces={"north": drawn("EDCCBCCCDE", k), "south": drawn("EDDDDDDDDE", k), "east": drawn("EDCCCCCBDE", k),
-                 "west": drawn("EDBCCCCCDE", k), "down": drawn("""
+    # lip: a thin dark rim (half a unit), so the flare reads as the bell's mouth, not a tray on the shoulders
+    m.add((3, 4, 3), (13, 4.5, 13), name="lip",
+          faces={"north": drawn("EDDDCDDDDE", k), "south": drawn("EEDDDDDDEE", k), "east": drawn("EDDDDDDCDE", k),
+                 "west": drawn("EDCDDDDDDE", k), "down": drawn("""
                     EEEEEEEEEE
                     E........E
                     E........E
@@ -313,16 +314,16 @@ def heavy_cantor():
                     E........E
                     EEEEEEEEEE
                  """.replace(".", "_"), k), "up": drawn("""
-                    CBBBBBBBBC
-                    B........B
-                    B........B
-                    B........B
-                    B........B
-                    B........B
-                    B........B
-                    B........B
-                    B........B
-                    CBBBBBBBBC
+                    DCCCCCCCCD
+                    C........C
+                    C........C
+                    C........C
+                    C........C
+                    C........C
+                    C........C
+                    C........C
+                    C........C
+                    DCCCCCCCCD
                  """.replace(".", "_"), k)})
     m.display = HEAD_DISPLAY
     return m, ("Bell helm (cantor class variant of the tundra heavy helm): straight steel waist, shoulder stepping in "
@@ -391,7 +392,7 @@ def light_hood():
                     MNNNNM
                  """, k), "down": "skip"})
     # fur frame around the opening, a full unit proud: a thick brow roll, uneven sides (the wearer's right
-    # runs lower than the left) and clumps that fall over the brow and the cheek. An even ring of one
+    # runs lower than the left) and two clumps that fall over the brow. An even ring of one
     # thickness read as a picture frame round the face in the first in-game review.
     m.add((4.5, 10, 3), (11.5, 11, 4), name="fur_brow",
           faces={"north": drawn("pqppqpq", k), "up": drawn("ppqpppq", k), "down": drawn("srrsrrs", k),
@@ -402,7 +403,8 @@ def light_hood():
     m.add((4.5, 6, 3), (5.5, 10, 4), name="fur_l",            # wearer's left: shorter, ends at the cheek
           faces={"north": drawn("q\np\nq\nr", k), "east": drawn("r\ns\nr\ns", k),
                  "west": drawn("q\nr\nq\nr", k), "down": drawn("r", k), "south": "skip", "up": "skip"})
-    for (x0, y0), nm in (((6.5, 9), "clump_brow1"), ((8.5, 9), "clump_brow2"), ((9.5, 6), "clump_cheek")):
+    # (a clump on the cheek was tried and read as a box stuck to the face in game: brow clumps only)
+    for (x0, y0), nm in (((6.5, 9), "clump_brow1"), ((8.5, 9), "clump_brow2")):
         m.add((x0, y0, 3.25), (x0 + 1, y0 + 1, 4), name=nm,
               faces={"north": drawn("q" if nm != "clump_brow2" else "r", k), "east": drawn("r", k),
                      "west": drawn("r", k), "down": drawn("s", k), "up": drawn("p", k), "south": "skip"})

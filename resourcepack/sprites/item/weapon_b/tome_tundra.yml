@@ -10,7 +10,6 @@ keys:
   K: steel.1
   b: steel.3
   c: steel.1
-  i: frost.1
   k: steel.3
   l: frost.0
   n: ink.3
@@ -19,18 +18,18 @@ keys:
   w: parch.5
 pixels: |
   ..oooooooooo....
-  .oww111111kKo...
+  .owwwww111kKo...
   .ow22222222Kpo..
   .o1222222223pqo.
-  .o122n222223pq4o
-  .o1llnllll23pq4o
-  .o12nn22n2b3pq4o
-  .o1lllllnlBcccco
-  .o12222nn2B3pq4o
-  .o1lllllll23pq4o
+  .o1222nn2223pq4o
+  .o1lllnlnll3pq4o
+  .o1222n222b3pq4o
+  .o1lllnllllcccco
+  .o122nn222B3pq4o
+  .o1llnnllll3pq4o
   .o1222222223pq4o
   .o1222222223pq4o
   .ok2222222K3pq4o
   .okK333333KKq4o.
-  ..o4i4444i4444o.
-  ...oiooooooooo..
+  ..o44444444444o.
+  ...ooooooooooo..

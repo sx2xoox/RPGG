@@ -5,18 +5,20 @@ keys:
   1: rust.3
   2: rust.2
   3: rust.1
-  4: rust.0
+  4: steel.1
+  G: bronze.2
   Y: gold.5
-  a: rust.3
-  b: rust.2
-  c: rust.1
-  h: rust.0
+  a: rust.2
+  b: steel.2
+  c: steel.1
+  g: bronze.3
+  h: steel.1
   k: ash.1
 pixels: |
-  .........o.o....
-  ........oaoaoo..
-  .......oaaYbbco.
-  ........obcoho..
+  ........oo......
+  .......ogGoooo..
+  ......ogYGbbbco.
+  .......oGGooho..
   ........oboooo..
   ........ooo123o.
   .......obc12223o

@@ -100,11 +100,11 @@ CONFIGURED = {
 
 PLACED = {
     # trees: clumped groves via noise_based_count (count = ceil((noise + offset) * ratio)), plus lone trees
-    "field_groves": ("resona:field_trees", surface(noise=(2, 70.0, -0.35))),
-    "field_lone_tree": ("resona:field_trees", surface(rarity=9)),
+    "field_groves": ("resona:field_trees", surface(noise=(5, 80.0, -0.12))),
+    "field_lone_tree": ("resona:field_trees", surface(rarity=4)),
     "coast_trees": ("resona:coast_trees", surface(rarity=5)),
     "bank_trees": ("resona:bank_trees", surface(rarity=3)),
-    "downs_lone_tree": ("resona:field_trees", surface(rarity=14)),
+    "downs_lone_tree": ("resona:field_trees", surface(rarity=7)),
     "ridge_trees": ("resona:crag_trees", surface(rarity=7)),
     "rust_trees": ("resona:rust_trees", surface(count=6, noise=(4, 60.0, 0.1))),
     "cog_trees": ("resona:cog_trees", surface(count=11)),

@@ -176,6 +176,7 @@ public final class GatherController implements Listener {
         Action a = e.getAction();
         if (a != Action.RIGHT_CLICK_BLOCK && a != Action.LEFT_CLICK_BLOCK) return;
         Player p = e.getPlayer();
+        if (builder(p, e.getItem())) return;
         PlayerSession s = plugin.sessions().active(p);
         if (s == null) return;
         long character = s.character().id();
@@ -194,6 +195,15 @@ public final class GatherController implements Listener {
         Long last = lastClick.put(p.getUniqueId(), now);
         if (last != null && now - last < config.get().gather().clickCooldownMs()) return;
         start(p, s, b, def);
+    }
+
+    /**
+     * World builders (creative + {@code resona.zone.bypass}) keep vanilla clicks while sneaking or holding a block,
+     * so placing against logs, grass and stone in the fields is not turned into gathering (same rule as stations).
+     */
+    private static boolean builder(Player p, ItemStack held) {
+        if (p.getGameMode() != org.bukkit.GameMode.CREATIVE || !p.hasPermission("resona.zone.bypass")) return false;
+        return p.isSneaking() || (held != null && held.getType().isBlock() && !held.getType().isAir());
     }
 
     private void start(Player p, PlayerSession s, Block b, NodeDef def) {

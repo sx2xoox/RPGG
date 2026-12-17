@@ -57,27 +57,30 @@ def diag(r):          # standard rod position: bottom-left (1,13) -> top-right
 
 # ---------------------------------------------------------------------------- STAFF (handheld_rod)
 def staff_fields():
+    # apprentice's staff: an ash branch that forks into two prongs (one up, one out) cupping a small
+    # ember in the crotch; a leaf pair still sprouts from the living wood; twine grip, iron ferrule
     g = canvas()
-    rod(g, range(6, 13), diag, lambda r: "tu" if r in (9, 10, 11) else "bc")
+    rod(g, range(7, 13), diag, lambda r: "tu" if r in (9, 10, 11) else "bc")
     rod(g, [13], diag, lambda r: "sS")
-    paste(g, 8, 0, [
-        "   y   ",
-        "  yfr  ",
-        "  fYr  ",
-        " lrrc  ",
-        "Lmabcc ",
-        " abbcc ",
-        "bc     ",
+    paste(g, 5, 0, [
+        "           ",
+        "    a      ",
+        " Ll ab  y  ",
+        "  lmab fYr ",
+        "    ab rfr ",
+        "    abbbbbc",
+        "   abbbcccc",
     ])
     g[10][4] = "u"  # twine binding: dark turn in the middle of the grip
     return rows_of(g)
 
 
 def staff_rustwood():
+    # dark iron rod with rust saw-teeth on its lit edge, crowned by a corroded cog with a spark hub
     g = canvas()
-    rod(g, range(7, 14), diag, lambda r: "bc")
+    rod(g, range(7, 14), diag, lambda r: "ij")
     for r in (8, 10, 12):          # saw teeth on the lit edge
-        g[r][diag(r) - 1] = "a"
+        g[r][diag(r) - 1] = "b"
     paste(g, 6, 0, [
         "           ",
         "    a b    ",
@@ -136,16 +139,20 @@ def staff_mire():
 
 
 def staff_deep():
+    # abyss priest's staff: a jagged shard of the Hollow (glowing void seam) wedged in the rod's split
+    # top, held by two void tentacles that curl out from the binding - shard + tentacles, no eye
+    # (the eye belongs to the legendary Eye of Hollow)
     g = canvas()
     rod(g, range(7, 14), diag, lambda r: "ae" if r in (10,) else "de")
-    paste(g, 7, 0, [
-        "  a   c  ",
-        "   bbc   ",
-        "  b000c c",
-        " ab0R0cc ",
-        "  b0Rvc  ",
-        "  bbccc  ",
-        "  de  c  ",
+    paste(g, 5, 0, [
+        "           ",
+        "         W ",
+        "        lWc",
+        "  t    llbc",
+        " t    lVbc ",
+        " t   lVbcT ",
+        "  tt aVc  T",
+        "    tKkTTT ",
     ])
     return rows_of(g)
 
@@ -187,7 +194,8 @@ STAFF = {
                       "l": "xp.2", "L": "xp.1", "m": "wood.2"},
                      staff_fields),
     "staff_rustwood": ("Sawtooth-branch staff - corroded iron branch with saw teeth, rusted cog head, spark at the hub.",
-                       {"a": "rust.3", "b": "rust.2", "c": "rust.1", "d": "rust.0", "Y": "gold.5"},
+                       {"a": "rust.3", "b": "rust.2", "c": "rust.1", "d": "rust.0", "Y": "gold.5", "i": "steel.2",
+                        "j": "steel.1"},
                        staff_rustwood),
     "staff_dunes": ("Prism staff - brass rod with sand-cloth grip, gold claw holding a long glass prism that splits light.",
                     {"b": "bronze.2", "c": "bronze.1", "t": "parch.3", "u": "parch.2", "g": "gold.4", "h": "gold.2",
@@ -202,9 +210,9 @@ STAFF = {
                     "h": "ash.3", "i": "ash.1", "a": "ash.3", "r": "fire.0",
                     "j": "ash.2"},
                    staff_mire),
-    "staff_deep": ("Abyss priest's staff - void-steel rod, thorned hollow ring (a pocket of the Deep) with a void glint inside.",
-                   {"a": "vio.3", "b": "vio.2", "c": "vio.1", "v": "vio.2", "0": "vio.0", "R": "void.2", "d": "vio.1",
-                   "e": "vio.0"},
+    "staff_deep": ("Abyss priest's staff - void-steel rod split around a jagged shard of the Hollow (glowing seam), gripped by two curling void tentacles.",
+                   {"a": "vio.3", "b": "vio.2", "c": "vio.1", "d": "vio.1", "e": "vio.0", "l": "vio.4",
+                    "W": "void.2", "V": "void.1", "t": "vio.3", "T": "vio.2", "k": "steel.1", "K": "steel.2"},
                    staff_deep),
     "staff_belfry": ("Order of Hush staff - black iron rod with gold bands, gold diamond sceptre around a violet hush gem.",
                      {"b": "ink.5", "c": "ink.3", "g": "gold.3", "h": "gold.1", "G": "gold.4", "H": "gold.2",
@@ -243,15 +251,17 @@ def bellstaff_fields():
 
 
 def bellstaff_rustwood():
+    # dark iron branch with rust saw-teeth, a bronze cog at the bend (spark at the hub), iron
+    # hanger, squat rust bell with an iron rim - iron vs rust so the bell separates from the staff
     g = canvas()
     rod(g, range(6, 14), diag, lambda r: "bc")
     for r in (8, 11):
         g[r][diag(r) - 1] = "a"
-    paste(g, 8, 1, [
-        " a a   ",
-        "aaYbbc ",
-        " bc h  ",
-        " b     ",
+    paste(g, 7, 1, [
+        " gG     ",
+        "gYGbbbc ",
+        " GG  h  ",
+        "  b     ",
     ])
     paste(g, 10, 5, [
         " 123 ",
@@ -376,8 +386,8 @@ BELLSTAFF = {
                           "1": "bronze.3", "2": "bronze.2", "3": "bronze.1", "4": "bronze.0", "k": "steel.1"},
                          bellstaff_fields),
     "bellstaff_rustwood": ("Rust-iron bellstaff - toothed iron branch, cog joint with a spark, squat corroded bell.",
-                           {"a": "rust.3", "b": "rust.2", "c": "rust.1", "Y": "gold.5", "h": "rust.0",
-                            "1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "rust.0", "k": "ash.1"},
+                           {"a": "rust.2", "b": "steel.2", "c": "steel.1", "Y": "gold.5", "h": "steel.1", "g": "bronze.3",
+                            "G": "bronze.2", "1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "steel.1", "k": "ash.1"},
                            bellstaff_rustwood),
     "bellstaff_dunes": ("Sandglass bellstaff - brass rod and hanger with a sand-cloth tassel, sky-glazed glass bell on a brass lip.",
                         {"a": "gold.4", "b": "bronze.2", "c": "bronze.1", "t": "parch.3", "u": "parch.1", "h": "gold.3",
@@ -388,8 +398,8 @@ BELLSTAFF = {
                           "1": "frost.2", "2": "frost.1", "3": "frost.0", "4": "cyan.1"},
                          bellstaff_tundra),
     "bellstaff_mire": ("Ashen hymn bellstaff - charred staff with ember cracks, soot-black bell with a glowing crack that kept its gold lip.",
-                       {"a": "ash.3", "b": "ash.2", "c": "ash.1", "e": "fire.0", "h": "ash.1",
-                        "1": "ash.3", "2": "ash.2", "3": "ash.1", "4": "gold.2", "k": "ash.0"},
+                       {"a": "ash.4", "b": "ash.3", "c": "ash.2", "e": "fire.1", "h": "ash.2",
+                        "1": "ash.4", "2": "ash.3", "3": "ash.2", "4": "gold.3", "k": "ash.1"},
                        bellstaff_mire),
     "bellstaff_deep": ("Deep-lantern bellstaff - void-steel crook, dark bell whose mouth spills a guiding cyan light.",
                        {"a": "vio.2", "b": "vio.1", "c": "vio.0", "d": "vio.1", "e": "vio.0", "h": "vio.2",
@@ -433,11 +443,27 @@ def hammer_base(spec=lambda r: "hH"):
 
 
 def bellhammer_fields():
-    g = hammer_base(lambda r: "tu" if r in (10, 11) else "hH")
+    # plain bronze bell lashed with twine: twine knot on the crown, riveted iron band round the
+    # shoulder (honest materials, visible fixings), twine wraps on the ash haft
+    g = canvas()
+    paste(g, 0, 1, [
+        "          tu    ",
+        "         1223   ",
+        "        112223  ",
+        "        AaAaAc  ",
+        "        122233  ",
+        "        122233  ",
+        "       11222334 ",
+        "      h55554444 ",
+        "           x    ",
+    ])
+    rod(g, range(9, 14), lambda r: 14 - r, lambda r: "tu" if r in (10, 12) else "hH")
+    g[14][1] = "s"
     return rows_of(g)
 
 
 def bellhammer_rustwood():
+    # band sprite kept as the particle texture of the hero model (hero/bellhammer_rustwood)
     g = hammer_base()
     for y, x in ((5, 12), (6, 12), (7, 13), (3, 9)):
         g[y][x] = "r"
@@ -445,36 +471,82 @@ def bellhammer_rustwood():
 
 
 def bellhammer_dunes():
-    g = hammer_base(lambda r: "tu" if r in (11, 12) else "hH")
-    g[3][9] = "z"
-    g[4][9] = "z"
+    # sand-glass bell: brass cap and lip framing a glass hourglass body - sand still in the upper
+    # bulb, a trickle through the brass waist ring, amber sand heaped in the flared mouth
+    g = canvas()
+    paste(g, 0, 1, [
+        "        gGGGh   ",
+        "        wppqq   ",
+        "        pyyYq   ",
+        "         pyq    ",
+        "         GyH    ",
+        "        wpypq   ",
+        "       wpyYYZq  ",
+        "      h55GGGHH  ",
+        "           x    ",
+    ])
+    rod(g, range(9, 14), lambda r: 14 - r, lambda r: "tu" if r in (11, 12) else "hH")
+    g[14][1] = "s"
     return rows_of(g)
 
 
 def bellhammer_tundra():
-    g = hammer_base()
-    paste(g, 9, 1, [" ww ", "wwww"])
-    g[3][8] = "w"
-    g[10][13] = "i"
-    g[10][8] = "i"
+    # ice bell with snow settled on the crown and shoulder; two icicles hang from the frost-steel rim
+    g = canvas()
+    paste(g, 0, 1, [
+        "          wW    ",
+        "         wwwW   ",
+        "        w1W223  ",
+        "        122223  ",
+        "        122233  ",
+        "        122233  ",
+        "       11222334 ",
+        "      h55554444 ",
+        "         i x  i ",
+        "         j    j ",
+    ])
+    rod(g, range(9, 14), lambda r: 14 - r, lambda r: "hH")
+    g[14][1] = "s"
     return rows_of(g)
 
 
 def bellhammer_mire():
-    g = hammer_base(lambda r: "he" if r == 11 else "hH")
-    g[4][11] = "e"
-    g[5][11] = "e"
-    g[6][12] = "e"
-    g[8][13] = "."
-    g[8][14] = "."
-    g[7][14] = "."
+    # soot bell split crown-to-lip by a glowing ember crack, its gold rim chipped away on the right
+    g = canvas()
+    paste(g, 0, 1, [
+        "          kk    ",
+        "         1e23   ",
+        "        11E223  ",
+        "        122e23  ",
+        "        122E33  ",
+        "        1222e3  ",
+        "       11222E3  ",
+        "      h5555 44  ",
+        "           x    ",
+    ])
+    rod(g, range(9, 14), lambda r: 14 - r, lambda r: "he" if r == 11 else "hH")
+    g[14][1] = "s"
     return rows_of(g)
 
 
 def bellhammer_deep():
-    g = hammer_base()
-    paste(g, 9, 9, ["vvvv"])
-    g[9][11] = "V"
+    # violet bell with two void-steel barbs hooking up off its shoulders (deep = hooks and barbs);
+    # void light pools out of the mouth (unoutlined)
+    g = canvas()
+    paste(g, 0, 1, [
+        "          kk    ",
+        "       k 1223 k ",
+        "       kk12223k ",
+        "        122223  ",
+        "        122233  ",
+        "        122233  ",
+        "       11222334 ",
+        "      h55554444 ",
+        "        vVVVv   ",
+        "         vvv    ",
+    ])
+    rod(g, range(9, 14), lambda r: 14 - r, lambda r: "hH")
+    g[14][1] = "s"
     return rows_of(g)
 
 
@@ -516,30 +588,35 @@ def _bh_keys(bell, haft, extra=None):
 
 
 BELLHAMMER = {
-    "bellhammer_fields": ("Novice cantor's bellhammer - ash-wood haft with a twine wrap, plain bronze bell head.",
-                          _bh_keys(["bronze.1", "bronze.3", "bronze.2", "bronze.1", "bronze.0", "gold.4", "ink.0", "steel.1"],
-                                   ["wood.2", "wood.1", "steel.2"], {"t": "parch.3", "u": "parch.1"}),
+    "bellhammer_fields": ("Novice cantor's bellhammer - ash-wood haft lashed with twine, bronze bell with a twine knot on the crown and a riveted iron band.",
+                          _bh_keys(["bronze.1", "bronze.3", "bronze.2", "bronze.1", "bronze.0", "bronze.3", "ink.0", "steel.1"],
+                                   ["wood.3", "wood.2", "steel.2"],
+                                   {"t": "parch.3", "u": "parch.1", "a": "steel.2", "A": "steel.3", "c": "steel.1"}),
                           bellhammer_fields),
     "bellhammer_rustwood": ("Rust-iron bellhammer - iron haft, corroded bell streaked with rust runs.",
                             _bh_keys(["steel.1", "rust.3", "rust.2", "rust.1", "rust.0", "rust.3", "ink.0", "ash.2"],
                                      ["steel.1", "steel.0", "rust.1"], {"a": "steel.2", "r": "rust.0"}),
                             bellhammer_rustwood),
-    "bellhammer_dunes": ("Sandglass bellhammer - brass haft with sand cloth, amber sand-glass bell with a white glint and a brass lip.",
-                         _bh_keys(["gold.3", "parch.4", "parch.3", "gold.3", "bronze.1", "gold.4", "ink.0", "gold.2"],
-                                  ["bronze.2", "bronze.1", "gold.3"], {"t": "parch.3", "u": "parch.2", "z": "frost.2"}),
+    "bellhammer_dunes": ("Sandglass bellhammer - brass haft with sand cloth, an hourglass-waisted glass bell (brass cap, waist ring and lip) with amber sand running down into its mouth.",
+                         _bh_keys(["gold.3", "parch.4", "parch.3", "gold.3", "gold.2", "gold.4", "ink.0", "gold.2"],
+                                  ["bronze.2", "bronze.1", "gold.3"],
+                                  {"t": "parch.3", "u": "parch.2", "g": "gold.4", "G": "gold.3", "H": "gold.2",
+                                   "w": "holy.2", "p": "frost.2", "q": "steel.3", "y": "gold.4", "Y": "gold.3",
+                                   "Z": "gold.2"}),
                          bellhammer_dunes),
-    "bellhammer_tundra": ("Frostbell hammer - frost-steel haft, ice-blue bell under a snow cap with icicles off the rim.",
-                          _bh_keys(["steel.2", "frost.2", "frost.1", "frost.0", "cyan.1", "frost.2", "cyan.0", "frost.1"],
-                                   ["steel.2", "steel.1", "frost.1"], {"i": "frost.1", "w": "frost.2"}),
+    "bellhammer_tundra": ("Frostbell hammer - frost-steel haft, ice-blue bell with snow on its crown and shoulder, two icicles off the frost-steel rim.",
+                          _bh_keys(["steel.2", "frost.2", "frost.1", "frost.0", "steel.1", "steel.3", "cyan.0", "frost.1"],
+                                   ["steel.2", "steel.1", "frost.1"],
+                                   {"i": "frost.2", "j": "frost.1", "w": "physical.2", "W": "physical.1"}),
                           bellhammer_tundra),
-    "bellhammer_mire": ("Scorched bellhammer - charred haft, soot-black bell with an ember crack and a chipped gold rim.",
-                        _bh_keys(["ash.1", "ash.3", "ash.2", "ash.1", "ash.0", "gold.2", "ink.0", "fire.0"],
-                                 ["ash.2", "ash.1", "ash.3"], {"e": "fire.1"}),
+    "bellhammer_mire": ("Scorched bellhammer - charred haft, soot bell split crown to lip by a glowing ember crack, its gold rim chipped away.",
+                        _bh_keys(["ash.1", "ash.3", "ash.2", "ash.1", "gold.1", "gold.3", "ink.0", "fire.0"],
+                                 ["ash.3", "ash.2", "ash.3"], {"e": "fire.1", "E": "fire.2"}),
                         bellhammer_mire),
-    "bellhammer_deep": ("Void-echo bellhammer - void-steel haft, violet bell whose mouth spills a band of void light.",
-                        _bh_keys(["vio.1", "vio.3", "vio.2", "vio.1", "vio.0", "vio.4", "void.1", "void.1"],
-                                 ["vio.1", "vio.0", "vio.2"], {"v": "void.1", "V": "void.2"}),
-                        bellhammer_deep),
+    "bellhammer_deep": ("Void-echo bellhammer - void-steel haft, violet bell with two void-steel barbs on its shoulders, void light pooling out of its mouth.",
+                        _bh_keys(["steel.2", "vio.3", "vio.2", "vio.1", "vio.0", "vio.4", "void.1", "void.1"],
+                                 ["vio.2", "vio.1", "vio.3"], {"v": "void.0", "V": "void.1"}),
+                        bellhammer_deep, "vV"),
     "bellhammer_belfry": ("Belfry judgment hammer - black iron haft with gold bands, gilded bell with an engraved band and steel crown spike.",
                           _bh_keys(["gold.2", "gold.5", "gold.4", "gold.2", "gold.1", "gold.5", "ink.0", "gold.3"],
                                    ["ink.5", "ink.3", "gold.3"], {"g": "gold.2", "G": "gold.1", "S": "steel.3"}),
@@ -603,16 +680,15 @@ def tome_dunes():
 
 
 def tome_tundra():
+    # frozen score: a stave ruled across the frost cover with one eighth note on it, snow lying
+    # along the top edge and rime on the corner fittings
     g = tome_base()
     for y in (5, 7, 9):
-        for x in range(3, 10):
+        for x in range(3, 11):
             g[y][x] = "l"
-    paste(g, 4, 4, [" n", " n", "nn"])
-    paste(g, 7, 6, [" n", " n", "nn"])
-    paste(g, 2, 1, ["ww", "w"])
-    g[14][4] = "i"
-    g[14][9] = "i"
-    g[15][4] = "i"
+    paste(g, 5, 4, [" nn ", " n n", " n  ", " n  ", "nn  ", "nn  "])
+    paste(g, 2, 1, ["wwwww"])
+    g[2][2] = "w"
     return rows_of(g)
 
 
@@ -679,8 +755,8 @@ TOMES = {
                       _tome_keys(["rust.3", "rust.2", "rust.1"], "rust.0", ["steel.2", "steel.1"],
                                  ["rust.3", "rust.0"], "rust.1", {"e": "steel.1", "Y": "gold.5"}),
                       tome_rustwood),
-    "tome_dunes": ("Prism tome - sand vellum cover, gold corners, an inset prism that throws a small spectrum.",
-                   _tome_keys(["parch.4", "parch.3", "parch.2"], "parch.1", ["gold.4", "gold.2"],
+    "tome_dunes": ("Prism tome - sun-browned sand vellum cover, gold corners, an inset prism that throws a small spectrum.",
+                   _tome_keys(["parch.3", "parch.2", "parch.1"], "parch.0", ["gold.4", "gold.2"],
                               ["gold.4", "gold.2"], "gold.2",
                               {"w": "frost.2", "i": "frost.1", "n": "cyan.3", "m": "fire.1"}),
                    tome_dunes),

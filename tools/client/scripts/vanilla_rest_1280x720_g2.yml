@@ -12,7 +12,17 @@ server:
   op: true
 steps:
 - wait_join: 300
-- wait: 8
+- server:
+  - forceload add 3280 3280 3320 3320
+  - fill 3298 100 3298 3302 100 3302 smooth_stone
+  - tp {player} 3300.5 101 3300.5 0 20
+  - effect give {player} resistance infinite 255 true
+- wait: 6
+- click:
+    button: left
+    x: 641
+    y: 345
+- wait: 3
 - click:
     button: left
     x: 533
@@ -35,12 +45,6 @@ steps:
 - wait: 3
 - wait: 6
 - screenshot: character_ready
-- wait: 3
-- click:
-    button: left
-    x: 641
-    y: 345
-- wait: 3
 - server:
   - gamerule spawn_mobs false
   - weather clear
@@ -523,7 +527,7 @@ steps:
 - click:
     button: left
     x: 483
-    y: 337
+    y: 251
 - wait: 2
 - move:
   - 8
@@ -589,5 +593,5 @@ steps:
   - kill @e[type=item,distance=..60]
   - gamerule spawn_mobs true
   - time set noon
-  - execute in minecraft:overworld run tp {player} 0.5 -60 0.5
+  - execute in minecraft:overworld run spreadplayers 0 0 0 1 false {player}
   - forceload remove 3280 3280 3320 3320

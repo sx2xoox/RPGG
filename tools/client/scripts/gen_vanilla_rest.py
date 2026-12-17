@@ -99,7 +99,13 @@ def build(cfg: Cfg):
     W, H, S = cfg.w, cfg.h, cfg.s
     name = f"vanilla_rest/{W}x{H}_g{S}"
     gw, gh = cfg.gw, cfg.gh
-    steps = [{"wait_join": 300}, {"wait": 8}]
+    # move the character onto the platform at once (an earlier session may have logged it out somewhere unsafe),
+    # then press "Respawn" in case it is dead (DeathScreen button at gw/2-100, gh/4+72)
+    steps = [{"wait_join": 300},
+             {"server": [FL, f"fill {PX - 2} {PY} {PZ - 2} {PX + 2} {PY} {PZ + 2} smooth_stone",
+                         f"tp {{player}} {PX}.5 {PY + 1} {PZ}.5 0 20",
+                         "effect give {player} resistance infinite 255 true"]},
+             {"wait": 6}, {"click": cfg.px(gw // 2, gh // 4 + 82)}, {"wait": 3}]
     if (W, H, S) == (1280, 720, 2):
         # a character-less account is parked in the character-select menu: create a 선봉 in slot I
         # (click points of the select / class / confirm screens at GUI 640x360, layout of 2026-12-17).
@@ -107,9 +113,7 @@ def build(cfg: Cfg):
         for x, y in ((533, 227), (533, 191), (641, 371), (569, 371)):
             steps += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
         steps += [{"wait": 6}, {"screenshot": "character_ready"}]
-    steps += [{"wait": 3},
-             # press "Respawn" if the QA character was left dead (DeathScreen button at gw/2-100, gh/4+72)
-             {"click": cfg.px(gw // 2, gh // 4 + 82)}, {"wait": 3},
+    steps += [
              {"server": ["gamerule spawn_mobs false", "weather clear", "time set noon", FL,
                          f"fill {PX - 12} {PY} {PZ - 12} {PX + 12} {PY} {PZ + 12} smooth_stone",
                          f"fill {PX - 12} {PY + 1} {PZ - 12} {PX + 12} {PY + 6} {PZ + 12} air",
@@ -223,8 +227,9 @@ def build(cfg: Cfg):
               {"screenshot": "advancements_hover"}]
     steps += [{"key": "Escape"}, {"wait": 1.5}, {"click": cfg.px(gw // 2 - 53, gh // 4 + 90)}, {"wait": 2}]
     steps += shot("options")
+    # options grid (2 x 5 buttons of 150x20, cells 158x24) sits 30 px under the 61 px header (measured in game)
     gx = (gw - 316) // 2
-    gy = 61 + ((gh - 33 - 61) - 120) // 2
+    gy = 61 + 30
     steps += [{"click": cfg.px(gx + 4 + 75, gy + 24 + 10)}, {"wait": 2}] + shot("options_video")
     steps += [{"key": "Escape"}, {"wait": 1}, {"key": "Escape"}, {"wait": 1}, {"key": "Escape"}, {"wait": 1}]
 
@@ -244,7 +249,7 @@ def build(cfg: Cfg):
                           "xp set {player} 0 levels", "xp set {player} 0 points",
                           "kill @e[type=item,distance=..60]",
                           "gamerule spawn_mobs true", "time set noon",
-                          "execute in minecraft:overworld run tp {player} 0.5 -60 0.5", FL_RM]}]
+                          "execute in minecraft:overworld run spreadplayers 0 0 0 1 false {player}", FL_RM]}]
     return name, {"name": name,
                   "client": {"size": f"{W}x{H}", "gui_scale": S, "install_pack": "yes", "render_distance": 4,
                              "lang": "ko_kr", "username": QA_PLAYER},

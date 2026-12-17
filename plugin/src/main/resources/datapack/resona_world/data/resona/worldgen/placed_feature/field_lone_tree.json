@@ -2,7 +2,7 @@
   "feature": "resona:field_trees",
   "placement": [
     {
-      "chance": 9,
+      "chance": 4,
       "type": "minecraft:rarity_filter"
     },
     {

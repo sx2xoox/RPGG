@@ -126,6 +126,7 @@ profession:
       book: "<c:warning>작업대에서만 만들 수 있습니다.</c:warning>"
       level: "<c:error>숙련도가 부족합니다.</c:error>"
       missing: "<c:error>재료가 부족합니다.</c:error>"
+      no_output: "<c:error>이 직업으로는 만들 수 없습니다.</c:error>"
       ready: "<c:text><count>개</c:text> <c:dim>· 총 <time></c:dim>"
     refuse:
       ok: "<prefix><c:success>제작 대기열에 추가했습니다.</c:success>"
@@ -136,6 +137,7 @@ profession:
       no_character: "<prefix><c:error>캐릭터를 선택한 뒤 사용할 수 있습니다.</c:error>"
       quantity: "<prefix><c:error>제작 수량이 올바르지 않습니다.</c:error>"
       in_combat: "<prefix><c:warning>전투 중에는 제작할 수 없습니다.</c:warning>"
+      no_output: "<prefix><c:error>이 직업으로는 만들 수 없는 물건입니다.</c:error>"
     queue:
       name: "<c:primary>제작 대기열</c:primary>"
       name_idle: "<c:muted>제작 대기열</c:muted>"
@@ -164,6 +166,7 @@ profession:
       damage: "<c:warning>공격받아 제작 중단</c:warning>"
       level: "<c:warning>숙련도가 부족해 제작 중단</c:warning>"
       missing: "<c:warning>재료가 떨어져 제작 중단</c:warning>"
+      no_output: "<c:warning>이 직업으로는 만들 수 없는 물건이라 제작 중단</c:warning>"
 
   # ------------------------------------------------------------------ buffs
   buff:

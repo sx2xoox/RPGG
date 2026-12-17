@@ -373,7 +373,7 @@ class Session:
                          (self.server.log_path if self.server else None, "server.log")):
             if src and Path(src).exists():
                 lines = Path(src).read_text(errors="replace").splitlines()
-                (self.out / dst).write_text("\n".join(lines[-400:]) + "\n")
+                (self.out / dst).write_text("\n".join(lines[-max(1, self.args.log_lines):]) + "\n")
         log(f"{status}: {len([e for e in self.events if e['step'] == 'screenshot'])} screenshots in {self.out}")
         return 0 if status == "ok" else 1
 
@@ -408,6 +408,7 @@ def main():
     ap.add_argument("--lock-timeout", type=float, default=900)
     ap.add_argument("--deploy-plugin", action="store_true",
                     help="copy plugin/build/libs/Resona-*.jar into the server first (does not build)")
+    ap.add_argument("--log-lines", type=int, default=400, help="lines of client/server log kept in the output folder")
     ap.add_argument("--keep-open", action="store_true", help="leave everything running after the script")
     a = ap.parse_args()
     script_path = Path(a.script)

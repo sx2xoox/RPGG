@@ -1,11 +1,11 @@
-# weapon/tome_dunes - Prism tome - sand vellum cover, gold corners, an inset prism that throws a small spectrum.
+# weapon/tome_dunes - Prism tome - sun-browned sand vellum cover, gold corners, an inset prism that throws a small spectrum.
 # 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
 keys:
   o: ink.1
-  1: parch.4
-  2: parch.3
-  3: parch.2
-  4: parch.1
+  1: parch.3
+  2: parch.2
+  3: parch.1
+  4: parch.0
   B: gold.2
   K: gold.2
   b: gold.4

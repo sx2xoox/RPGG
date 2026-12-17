@@ -226,6 +226,7 @@ public final class CraftingMenu extends Menu {
         String state;
         if (station == null) state = "profession.craft.button.book";
         else if (level < r.level()) state = "profession.craft.button.level";
+        else if (def == null) state = "profession.craft.button.no_output";
         else if (units <= 0) state = "profession.craft.button.missing";
         else state = "profession.craft.button.ready";
         boolean ready = state.endsWith("ready");
