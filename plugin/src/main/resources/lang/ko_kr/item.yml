@@ -38,6 +38,10 @@ item:
     tome: 마도서
     bellhammer: 종망치
     bellstaff: 성종 지팡이
+    whip: 채찍
+    chain_sickle: 사슬낫
+    war_fan: 철선
+    twin_fans: 쌍선
   armor_type:
     heavy: 중갑
     light: 경갑
@@ -47,6 +51,8 @@ item:
     seeker: 추적자
     arcanist: 비전학자
     cantor: 울림사제
+    lasher: 파공자
+    dancer: 선무사
   quality:
     q0: "<c:dim>조악함</c:dim>"
     q1: "<c:muted>평범함</c:muted>"

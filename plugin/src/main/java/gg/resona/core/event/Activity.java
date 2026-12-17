@@ -51,5 +51,9 @@ public enum Activity {
     /** key = gem id; amount = resulting rank. */
     GEM_COMBINE,
     /** key = item definition id. */
-    SALVAGE
+    SALVAGE,
+    /** key = specialization id; amount = 1. context: "class", "change" (true when replacing an earlier choice). */
+    SPEC_CHOOSE,
+    /** key = talent id; amount = 1. context: "class", "rank" (new rank), "tree" (class or the spec id). */
+    TALENT_LEARN
 }

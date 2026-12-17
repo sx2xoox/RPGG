@@ -1,0 +1,86 @@
+# Weapons batch C (lasher / dancer): whip, chain sickle, war fan, twin fans x 8 bands, six 3D legendaries,
+# and the dancer FX displays.
+# Flat sprites: resourcepack/sprites/item/weapon_c/ (authored with tools/pack/art/weapons_c.py).
+# 3D: resourcepack/models/weapon_c/ + atlases resourcepack/sprites/item/weapon_c/3d/ (tools/pack/art/weapons_c_models.py).
+# Whips use the vanilla rod pose (handheld_rod: thong reaching forward); chain sickles and fans use handheld.
+# Fans have no open/closed state in the combat engine, so they are always drawn open.
+defaults: {type: handheld}
+items:
+  weapon/whip_fields: {texture: {sprite: item/weapon_c/whip_fields}, type: handheld_rod}
+  weapon/whip_rustwood: {texture: {sprite: item/weapon_c/whip_rustwood}, type: handheld_rod}
+  weapon/whip_dunes: {texture: {sprite: item/weapon_c/whip_dunes}, type: handheld_rod}
+  weapon/whip_tundra: {texture: {sprite: item/weapon_c/whip_tundra}, type: handheld_rod}
+  weapon/whip_mire: {texture: {sprite: item/weapon_c/whip_mire}, type: handheld_rod}
+  weapon/whip_deep: {texture: {sprite: item/weapon_c/whip_deep}, type: handheld_rod}
+  weapon/whip_belfry: {texture: {sprite: item/weapon_c/whip_belfry}, type: handheld_rod}
+  weapon/whip_resonant: {texture: {sprite: item/weapon_c/whip_resonant}, type: handheld_rod}
+  weapon/chain_sickle_fields: {texture: {sprite: item/weapon_c/chain_sickle_fields}}
+  weapon/chain_sickle_rustwood: {texture: {sprite: item/weapon_c/chain_sickle_rustwood}}
+  weapon/chain_sickle_dunes: {texture: {sprite: item/weapon_c/chain_sickle_dunes}}
+  weapon/chain_sickle_tundra: {texture: {sprite: item/weapon_c/chain_sickle_tundra}}
+  weapon/chain_sickle_mire: {texture: {sprite: item/weapon_c/chain_sickle_mire}}
+  weapon/chain_sickle_deep: {texture: {sprite: item/weapon_c/chain_sickle_deep}}
+  weapon/chain_sickle_belfry: {texture: {sprite: item/weapon_c/chain_sickle_belfry}}
+  weapon/chain_sickle_resonant: {texture: {sprite: item/weapon_c/chain_sickle_resonant}}
+  weapon/war_fan_fields: {texture: {sprite: item/weapon_c/war_fan_fields}}
+  weapon/war_fan_rustwood: {texture: {sprite: item/weapon_c/war_fan_rustwood}}
+  weapon/war_fan_dunes: {texture: {sprite: item/weapon_c/war_fan_dunes}}
+  weapon/war_fan_tundra: {texture: {sprite: item/weapon_c/war_fan_tundra}}
+  weapon/war_fan_mire: {texture: {sprite: item/weapon_c/war_fan_mire}}
+  weapon/war_fan_deep: {texture: {sprite: item/weapon_c/war_fan_deep}}
+  weapon/war_fan_belfry: {texture: {sprite: item/weapon_c/war_fan_belfry}}
+  weapon/war_fan_resonant: {texture: {sprite: item/weapon_c/war_fan_resonant}}
+  weapon/twin_fans_fields: {texture: {sprite: item/weapon_c/twin_fans_fields}}
+  weapon/twin_fans_rustwood: {texture: {sprite: item/weapon_c/twin_fans_rustwood}}
+  weapon/twin_fans_dunes: {texture: {sprite: item/weapon_c/twin_fans_dunes}}
+  weapon/twin_fans_tundra: {texture: {sprite: item/weapon_c/twin_fans_tundra}}
+  weapon/twin_fans_mire: {texture: {sprite: item/weapon_c/twin_fans_mire}}
+  weapon/twin_fans_deep: {texture: {sprite: item/weapon_c/twin_fans_deep}}
+  weapon/twin_fans_belfry: {texture: {sprite: item/weapon_c/twin_fans_belfry}}
+  weapon/twin_fans_resonant: {texture: {sprite: item/weapon_c/twin_fans_resonant}}
+  weapon/dune_thunder:
+    type: model
+    model: weapon_c/dune_thunder
+    textures: {"0": {sprite: item/weapon_c/3d/dune_thunder}}
+    icon: {sprite: item/weapon_c/icon/dune_thunder}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/breaking_note:
+    type: model
+    model: weapon_c/breaking_note
+    textures: {"0": {sprite: item/weapon_c/3d/breaking_note}}
+    icon: {sprite: item/weapon_c/icon/breaking_note}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/mire_reaper:
+    type: model
+    model: weapon_c/mire_reaper
+    textures: {"0": {sprite: item/weapon_c/3d/mire_reaper}}
+    icon: {sprite: item/weapon_c/icon/mire_reaper}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/pilgrims_breeze:
+    type: model
+    model: weapon_c/pilgrims_breeze
+    textures: {"0": {sprite: item/weapon_c/3d/pilgrims_breeze}}
+    icon: {sprite: item/weapon_c/icon/pilgrims_breeze}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/snowfall_duet:
+    type: model
+    model: weapon_c/snowfall_duet
+    textures: {"0": {sprite: item/weapon_c/3d/snowfall_duet}}
+    icon: {sprite: item/weapon_c/icon/snowfall_duet}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/last_dance:
+    type: model
+    model: weapon_c/last_dance
+    textures: {"0": {sprite: item/weapon_c/3d/last_dance}}
+    icon: {sprite: item/weapon_c/icon/last_dance}
+    icon_contexts: [gui, fixed, on_shelf]
+  # FX displays (FxPlayer ItemDisplay, FIXED transform; spin rotates about Y).
+  fx/twin_fan:
+    type: model
+    model: fx/twin_fan
+    textures: {"0": {sprite: item/fx/twin_fan}}
+  fx/tornado:
+    type: model
+    model: fx/tornado
+    textures: {"0": {sprite: item/fx/tornado}}
+  fx/wind_crescent: {texture: {sprite: item/fx/wind_crescent}, type: generated}

@@ -6,8 +6,8 @@ import java.util.Set;
 /** Armor weight classes and the classes allowed to wear them. */
 public enum ArmorType {
     HEAVY(Set.of("vanguard", "cantor")),
-    LIGHT(Set.of("seeker")),
-    ROBE(Set.of("arcanist"));
+    LIGHT(Set.of("seeker", "lasher")),
+    ROBE(Set.of("arcanist", "dancer"));
 
     private final Set<String> classes;
     private final String id = name().toLowerCase(Locale.ROOT);

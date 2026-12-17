@@ -1,0 +1,545 @@
+# 울림사제 특성. 형식: docs/modules/clazz.md § 특성
+# 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
+# 특성 포인트: 10레벨부터 레벨마다 1점. n단 특성은 같은 트리의 아래 단에 정해진 점수를 먼저 써야 열린다.
+
+cnt_holy_toll:
+  class: cantor
+  name: 신성한 울림
+  flavor: 종소리에 신성한 힘을 실어 울린다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      per_rank: 0.02
+
+cnt_faith_armor:
+  class: cantor
+  name: 신앙의 갑옷
+  flavor: 믿음이 갑옷보다 단단하다.
+  category: defense
+  tier: 1
+  column: 2
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.03
+
+cnt_quiet_prayer:
+  class: cantor
+  name: 고요한 기도
+  flavor: 짧은 기도로 공명을 되찾는다.
+  category: utility
+  tier: 1
+  column: 4
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: mana_regen
+      per_rank: 0.4
+
+cnt_judgment_lore:
+  class: cantor
+  name: 심판 숙련
+  flavor: 심판의 기술이 더 무겁게 내리친다.
+  category: offense
+  tier: 2
+  column: 1
+  max_rank: 3
+  requires: {cnt_holy_toll: 2}
+  effects:
+    - type: skill_power
+      skills: [holy_smite, bell_of_judgment, echo_wave]
+      per_rank: 0.06
+
+cnt_blessing_lore:
+  class: cantor
+  name: 축복 숙련
+  flavor: 치유와 보호의 기술이 더 깊이 스민다.
+  category: utility
+  tier: 2
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [healing_chant, resonance_hymn, warding_toll]
+      per_rank: 0.06
+
+cnt_bell_resonance:
+  class: cantor
+  name: 종의 공명
+  flavor: 기절한 적은 종소리에 더 크게 흔들린다.
+  category: mastery
+  tier: 3
+  column: 0
+  max_rank: 3
+  requires: {cnt_judgment_lore: 1}
+  effects:
+    - type: damage
+      when: {target_status: stun}
+      per_rank: 0.05
+
+cnt_divine_strike:
+  class: cantor
+  name: 신성한 일격
+  flavor: 치명타에 신성한 빛이 터진다.
+  category: offense
+  tier: 3
+  column: 2
+  max_rank: 5
+  effects:
+    - type: crit_damage
+      per_rank: 0.08
+
+cnt_guardian_prayer:
+  class: cantor
+  name: 수호의 기도
+  flavor: 기도가 몸을 감싸 충격을 줄인다.
+  category: defense
+  tier: 3
+  column: 4
+  max_rank: 3
+  requires: {cnt_faith_armor: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+cnt_echo:
+  class: cantor
+  name: 메아리
+  flavor: 기술이 적중할 때 울림 일부가 공명으로 돌아온다.
+  category: utility
+  tier: 4
+  column: 1
+  max_rank: 3
+  effects:
+    - type: trigger
+      event: hit
+      kinds: [skill]
+      chance: 0.25
+      cooldown: 1
+      outcome: {type: mana, per_rank: 2}
+
+cnt_cleansing_touch:
+  class: cantor
+  name: 정화의 손길
+  flavor: 정화를 더 자주 쓴다.
+  category: utility
+  tier: 4
+  column: 3
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [purify]
+      per_rank: 0.1
+
+cnt_retribution:
+  class: cantor
+  name: 응보
+  flavor: 약화된 적에게 정의가 더 무겁게 내린다.
+  category: offense
+  tier: 5
+  column: 0
+  max_rank: 3
+  requires: {cnt_bell_resonance: 2}
+  effects:
+    - type: damage
+      when: {target_status: weaken}
+      per_rank: 0.04
+
+cnt_ringing_hammer:
+  class: cantor
+  name: 울리는 망치
+  flavor: 기본 공격이 적에게 울림을 남겨 감전시킨다.
+  category: keystone
+  tier: 5
+  column: 2
+  max_rank: 1
+  requires: {cnt_echo: 2}
+  effects:
+    - type: trigger
+      event: hit
+      kinds: [basic]
+      chance: 0.25
+      cooldown: 2
+      outcome: {type: apply, effect: shock, duration: 4}
+
+cnt_temperance:
+  class: cantor
+  name: 절제
+  flavor: 필요한 만큼만 공명을 쓴다.
+  category: utility
+  tier: 5
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+cnt_hammering:
+  class: cantor
+  name: 망치질
+  flavor: 종망치의 한 방 한 방이 무거워진다.
+  category: offense
+  tier: 6
+  column: 1
+  max_rank: 5
+  requires: {cnt_echo: 1}
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.05
+
+cnt_holy_mail:
+  class: cantor
+  name: 신성 갑주
+  flavor: 갑옷의 이음새마다 축복을 새긴다.
+  category: defense
+  tier: 6
+  column: 3
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: armor
+      per_rank: 25
+
+cnt_chain_judgment:
+  class: cantor
+  name: 연쇄 심판
+  flavor: 적을 쓰러뜨리면 심판의 종이 곧바로 다시 준비된다.
+  category: mastery
+  tier: 7
+  column: 0
+  max_rank: 2
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: refund, skills: [bell_of_judgment], per_rank: 2}
+
+cnt_spreading_toll:
+  class: cantor
+  name: 퍼지는 울림
+  flavor: 광역 울림이 더 멀리 퍼진다.
+  category: offense
+  tier: 7
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+cnt_life_bell:
+  class: cantor
+  name: 생명의 종
+  flavor: 적을 쓰러뜨리면 종소리가 상처를 아물게 한다.
+  category: defense
+  tier: 7
+  column: 4
+  max_rank: 2
+  requires: {cnt_holy_mail: 2}
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: heal, per_rank: 0.04}
+
+cnt_holy_power:
+  class: cantor
+  name: 신성력
+  flavor: 신성한 피해가 한층 강해진다.
+  category: offense
+  tier: 8
+  column: 1
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: holy_damage_percent
+      per_rank: 0.03
+
+cnt_great_bell:
+  class: cantor
+  name: 대종 숙련
+  flavor: 대종의 울림이 더 멀리 퍼진다.
+  category: mastery
+  tier: 8
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [grand_toll]
+      per_rank: 0.08
+    - type: cooldown
+      skills: [grand_toll]
+      per_rank: 0.05
+
+cnt_eye_of_judgment:
+  class: cantor
+  name: 심판의 눈
+  flavor: 기술의 치명타가 죄를 정확히 꿰뚫는다.
+  category: offense
+  tier: 9
+  column: 0
+  max_rank: 3
+  requires: {cnt_holy_power: 2}
+  effects:
+    - type: crit_damage
+      kinds: [skill]
+      per_rank: 0.1
+
+cnt_eternal_hymn:
+  class: cantor
+  name: 영원한 찬가
+  flavor: 찬가 사이의 간격이 좁아진다.
+  category: utility
+  tier: 9
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cooldown
+      per_rank: 0.03
+
+cnt_martyr:
+  class: cantor
+  name: 순교자
+  flavor: 상처 입을수록 신성한 분노가 타오른다.
+  category: keystone
+  tier: 10
+  column: 1
+  max_rank: 1
+  requires: {cnt_eye_of_judgment: 1}
+  effects:
+    - type: damage
+      when: {self_health_below: 0.5}
+      per_rank: 0.15
+
+cnt_holy_wrath:
+  class: cantor
+  name: 성스러운 분노
+  flavor: 신성한 공명을 완전히 다룬다.
+  category: keystone
+  tier: 10
+  column: 3
+  max_rank: 1
+  effects:
+    - type: damage
+      elements: [holy]
+      per_rank: 0.1
+
+hym_hymn_lore:
+  class: cantor
+  spec: hymnist
+  name: 찬가 숙련
+  flavor: 찬가자의 기술이 더 강해진다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [hymn]
+      per_rank: 0.06
+
+hym_overflowing_grace:
+  class: cantor
+  spec: hymnist
+  name: 넘치는 은총
+  flavor: 치유가 더 깊이 스민다.
+  category: defense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: healing_percent
+      per_rank: 0.04
+
+hym_endless_hymn:
+  class: cantor
+  spec: hymnist
+  name: 끝없는 찬가
+  flavor: 찬가를 더 자주 부른다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      tags: [hymn]
+      per_rank: 0.06
+
+hym_grace_resonance:
+  class: cantor
+  spec: hymnist
+  name: 은총의 공명
+  flavor: 찬가에 드는 공명이 줄어든다.
+  category: utility
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+hym_song_of_life:
+  class: cantor
+  spec: hymnist
+  name: 생명의 노래
+  flavor: 빛의 합창이 적에게 닿으면 자신에게 재생이 깃든다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {hym_hymn_lore: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [choir_of_light]
+      cooldown: 4
+      outcome: {type: apply, effect: regen, duration: 6, self: true}
+
+hym_guarding_hymn:
+  class: cantor
+  spec: hymnist
+  name: 수호의 찬가
+  flavor: 찬가가 자신을 감싸 받는 피해를 줄인다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {hym_overflowing_grace: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.1
+
+jud_judgment_lore:
+  class: cantor
+  spec: judicator
+  name: 판결 숙련
+  flavor: 심판관의 기술이 더 무겁게 내리친다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [judgment]
+      per_rank: 0.06
+
+jud_holy_hammer:
+  class: cantor
+  spec: judicator
+  name: 신성한 망치
+  flavor: 기본 공격에 심판의 무게를 싣는다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.03
+
+jud_swift_verdict:
+  class: cantor
+  spec: judicator
+  name: 신속한 판결
+  flavor: 판결을 더 자주 내린다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [verdict]
+      per_rank: 0.06
+
+jud_weight_of_sin:
+  class: cantor
+  spec: judicator
+  name: 죄의 무게
+  flavor: 감전된 적에게 심판이 더 무겁다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      when: {target_status: shock}
+      per_rank: 0.03
+
+jud_repeated_verdict:
+  class: cantor
+  spec: judicator
+  name: 연속 판결
+  flavor: 기본 공격의 치명타가 판결을 앞당긴다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {jud_swift_verdict: 2}
+  effects:
+    - type: trigger
+      event: crit
+      kinds: [basic]
+      cooldown: 1
+      outcome: {type: refund, skills: [verdict], per_rank: 1}
+
+jud_last_judgment:
+  class: cantor
+  spec: judicator
+  name: 최후의 심판
+  flavor: 약화된 적에게 최후 선고가 훨씬 무겁게 떨어진다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {jud_weight_of_sin: 1}
+  effects:
+    - type: damage
+      skills: [final_sentence]
+      when: {target_status: weaken}
+      per_rank: 0.3
+
+syn_cnt_bell_smite:
+  class: cantor
+  synergy: true
+  name: 종과 망치
+  flavor: 심판의 종에 기절한 적을 성스러운 일격으로 내리친다.
+  category: synergy
+  tier: 1
+  column: 0
+  skills: [bell_of_judgment, holy_smite]
+  effects:
+    - type: damage
+      skills: [holy_smite]
+      when: {target_status: stun}
+      per_rank: 0.3
+
+syn_cnt_echo_hymn:
+  class: cantor
+  synergy: true
+  name: 메아리 찬가
+  flavor: 공명 찬가의 여운이 메아리 파동을 키운다.
+  category: synergy
+  tier: 1
+  column: 2
+  skills: [resonance_hymn, echo_wave]
+  effects:
+    - type: skill_power
+      skills: [echo_wave]
+      per_rank: 0.15
+
+syn_cnt_guardian_bell:
+  class: cantor
+  synergy: true
+  name: 수호의 종
+  flavor: 수호 토템과 보호의 종이 함께 울리면 몸이 단단해진다.
+  category: synergy
+  tier: 1
+  column: 4
+  skills: [guardian_totem, warding_toll]
+  effects:
+    - type: damage_taken
+      per_rank: 0.06

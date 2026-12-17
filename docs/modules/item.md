@@ -319,6 +319,8 @@ zone_tundra_boss:
 | 대장간 재료 | 6 | 보호 주문서, 축복 주문서, 공명 송곳, 재련석 3종(ilvl 1–50 / 51–100 / 101–150) |
 | 분해 규칙 | 6 | 희귀도별(`content/salvage/salvage.yml`) |
 
+신규 직업(설계 확정·구현 전, `docs/modules/clazz_new_classes.md` §6): 무기 계열 +4(`whip`, `chain_sickle`, `war_fan`, `twin_fans`) × 8구간 = 베이스 +32, 전설 +6, 고정 접사 +4, 고유 접사 +12.
+
 ---
 
 ## 6. 명령어 · 권한

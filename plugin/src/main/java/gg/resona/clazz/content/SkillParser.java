@@ -9,12 +9,15 @@ import gg.resona.clazz.skill.SkillDef;
 import gg.resona.combat.Element;
 import gg.resona.core.content.ContentContext;
 import gg.resona.core.content.ContentParser;
+import gg.resona.item.model.WeaponType;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -49,24 +52,90 @@ public final class SkillParser implements ContentParser<SkillDef> {
         if (!cooldown.nonIncreasing()) ctx.warn(s, "cooldown", "cooldown should not increase with rank");
         double castSlow = FxParser.nonNegative(ctx, s, "cast_slow", 0.5, 0.9);
         SkillDef.Aim aim = ctx.enumValue(s, "aim", SkillDef.Aim.class, SkillDef.Aim.DIRECTION);
-        double range = FxParser.nonNegative(ctx, s, "range", aim == SkillDef.Aim.DIRECTION || aim == SkillDef.Aim.SELF ? 0 : 20, 64);
+        double range = range(ctx, s, aim, 0);
+        Delivery delivery = deliveryWithExtras(ctx, s, aim, null);
+        List<SkillAction> onCast = actions(ctx, s, "on_cast", 0, 0);
+        List<SkillAction> actions = actions(ctx, s, "actions", 0, 0);
+        checkActions(ctx, s, delivery, actions);
+        Set<String> tags = new LinkedHashSet<>();
+        for (String t : ctx.strings(s, "tags")) tags.add(lower(t));
+        SkillDef base = new SkillDef(id, classId, spec, name, description, icon, material, level, rankStep, cost, cooldown,
+                castTime, castSlow, aim, range, delivery, onCast, actions, Set.copyOf(tags));
+        Map<WeaponType, SkillDef> variants = variants(ctx, s, base);
+        if (variants.isEmpty()) return base;
+        return new SkillDef(id, classId, spec, name, description, icon, material, level, rankStep, cost, cooldown,
+                castTime, castSlow, aim, range, delivery, onCast, actions, Set.copyOf(tags), Map.copyOf(variants));
+    }
+
+    private static double range(ContentContext ctx, ConfigurationSection s, SkillDef.Aim aim, double inherited) {
+        double def = inherited > 0 ? inherited : aim == SkillDef.Aim.DIRECTION || aim == SkillDef.Aim.SELF ? 0 : 20;
+        double range = FxParser.nonNegative(ctx, s, "range", def, 64);
         if ((aim == SkillDef.Aim.ENEMY || aim == SkillDef.Aim.ALLY || aim == SkillDef.Aim.GROUND) && range <= 0) {
             ctx.error(s, "range", "aim " + aim.name().toLowerCase(Locale.ROOT) + " needs a positive range");
         }
-        Delivery delivery = delivery(ctx, ctx.section(s, "delivery"), aim);
+        return range;
+    }
+
+    /** Delivery of a skill or variant, with skill-level {@code detonate_actions} attached to projectiles. */
+    private Delivery deliveryWithExtras(ContentContext ctx, ConfigurationSection s, SkillDef.Aim aim, Delivery inherited) {
+        Delivery delivery = s.contains("delivery") || inherited == null ? delivery(ctx, ctx.section(s, "delivery"), aim) : inherited;
+        if (s.contains("detonate_actions")) {
+            List<SkillAction> det = actions(ctx, s, "detonate_actions", 0, 0);
+            if (delivery instanceof Delivery.Projectile pr) delivery = pr.withDetonateActions(det);
+            else ctx.error(s, "detonate_actions", "detonate_actions needs a projectile delivery");
+        }
         if (delivery instanceof Delivery.Leap && aim != SkillDef.Aim.GROUND) {
             ctx.error(s, "aim", "leap delivery needs aim: ground");
         }
-        List<SkillAction> onCast = actions(ctx, s, "on_cast", 0, 0);
-        List<SkillAction> actions = actions(ctx, s, "actions", 0, 0);
+        if (delivery instanceof Delivery.Dash d && d.toTarget() && aim != SkillDef.Aim.ENEMY) {
+            ctx.error(s, "delivery", "dash to_target needs aim: enemy");
+        }
+        return delivery;
+    }
+
+    private static void checkActions(ContentContext ctx, ConfigurationSection s, Delivery delivery, List<SkillAction> actions) {
         if (actions.isEmpty() && !(delivery instanceof Delivery.Dash d && !d.pathActions().isEmpty())
                 && !(delivery instanceof Delivery.Blink b && !b.departActions().isEmpty())) {
             ctx.error(s, "actions", "skill has no actions");
         }
-        Set<String> tags = new LinkedHashSet<>();
-        for (String t : ctx.strings(s, "tags")) tags.add(lower(t));
-        return new SkillDef(id, classId, spec, name, description, icon, material, level, rankStep, cost, cooldown,
-                castTime, castSlow, aim, range, delivery, onCast, actions, Set.copyOf(tags));
+    }
+
+    /**
+     * {@code by_weapon.<family>}: overrides of description, aim, range, cost, cooldown, cast_time, delivery,
+     * on_cast, actions (and detonate_actions). Unset keys inherit the base skill.
+     */
+    private Map<WeaponType, SkillDef> variants(ContentContext ctx, ConfigurationSection s, SkillDef base) {
+        ConfigurationSection bw = ctx.section(s, "by_weapon");
+        Map<WeaponType, SkillDef> out = new LinkedHashMap<>();
+        if (bw == null) return out;
+        for (String key : bw.getKeys(false)) {
+            WeaponType type;
+            try {
+                type = WeaponType.valueOf(key.trim().toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException ex) {
+                ctx.error(bw, key, "unknown weapon type '" + key + "'");
+                continue;
+            }
+            ConfigurationSection v = ctx.section(bw, key);
+            if (v == null) {
+                ctx.error(bw, key, "expected a section of overrides");
+                continue;
+            }
+            List<String> description = v.contains("description") ? ctx.strings(v, "description") : base.description();
+            SkillDef.Aim aim = v.contains("aim") ? ctx.enumValue(v, "aim", SkillDef.Aim.class, base.aim()) : base.aim();
+            double range = v.contains("range") || aim != base.aim() ? range(ctx, v, aim, base.range()) : base.range();
+            Scaled cost = v.contains("cost") ? scaled(ctx, v, "cost", 0, 0, 1000) : base.cost();
+            Scaled cooldown = v.contains("cooldown") ? scaled(ctx, v, "cooldown", 0, 0, 600) : base.cooldown();
+            Scaled castTime = v.contains("cast_time") ? scaled(ctx, v, "cast_time", 0, 0, 10) : base.castTime();
+            Delivery delivery = deliveryWithExtras(ctx, v, aim, base.delivery());
+            List<SkillAction> onCast = v.contains("on_cast") ? actions(ctx, v, "on_cast", 0, 0) : base.onCast();
+            List<SkillAction> actions = v.contains("actions") ? actions(ctx, v, "actions", 0, 0) : base.actions();
+            checkActions(ctx, v, delivery, actions);
+            out.put(type, new SkillDef(base.id(), base.classId(), base.spec(), base.name(), description, base.icon(),
+                    base.material(), base.level(), base.rankStep(), cost, cooldown, castTime, base.castSlow(), aim, range,
+                    delivery, onCast, actions, base.tags()));
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ scaled values
@@ -129,7 +198,9 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     FxParser.intIn(ctx, d, "volley_interval", 4, 1, 40),
                     ctx.bool(d, "detonate", false),
                     fx.particle(ctx, ctx.section(d, "trail")),
-                    fx.display(ctx, ctx.section(d, "display")));
+                    fx.display(ctx, ctx.section(d, "display")),
+                    ctx.bool(d, "return", false),
+                    actions(ctx, d, "detonate_actions", 1, 0));
             case "channel" -> new Delivery.Channel(
                     scaled(ctx, d, "duration", 2, 0.25, 10),
                     FxParser.intIn(ctx, d, "interval", 10, 1, 40),
@@ -141,7 +212,9 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     FxParser.nonNegative(ctx, d, "lift", 0.1, 1.5),
                     FxParser.nonNegative(ctx, d, "hit_radius", 1.2, 4),
                     actions(ctx, d, "path", 1, 0),
-                    fx.particle(ctx, ctx.section(d, "trail")));
+                    fx.particle(ctx, ctx.section(d, "trail")),
+                    ctx.bool(d, "to_target", false),
+                    FxParser.nonNegative(ctx, d, "stop_short", 1.5, 6));
             case "leap" -> new Delivery.Leap(
                     FxParser.intIn(ctx, d, "ticks", 14, 6, 40),
                     fx.particle(ctx, ctx.section(d, "trail")));
@@ -179,6 +252,60 @@ public final class SkillParser implements ContentParser<SkillDef> {
     }
 
     private SkillAction action(ContentContext ctx, ConfigurationSection a, int depth, double zoneRadius) {
+        SkillAction act = plainAction(ctx, a, depth, zoneRadius);
+        if (act == null) return null;
+        ConfigurationSection sbs = ctx.section(a, "scale_by_stacks");
+        if (sbs != null) {
+            if (!(act instanceof SkillAction.Damage || act instanceof SkillAction.Heal || act instanceof SkillAction.Shield)) {
+                ctx.error(a, "scale_by_stacks", "only damage, heal and shield scale by stacks");
+            } else {
+                act = new SkillAction.ScaleByStacks(lower(ctx.requireString(sbs, "status")), ofCaster(ctx, sbs, true),
+                        FxParser.nonNegative(ctx, sbs, "per_stack", 0.1, 5), FxParser.intIn(ctx, sbs, "max", 5, 1, 100), act);
+            }
+        }
+        if (a.contains("when")) {
+            SkillAction.Condition c = condition(ctx, a);
+            if (c != null) act = new SkillAction.When(c, act);
+        }
+        return act;
+    }
+
+    /** {@code of: caster | target} (YAML key {@code on} would read as boolean true, so it is not used). */
+    private static boolean ofCaster(ContentContext ctx, ConfigurationSection s, boolean def) {
+        if (!s.contains("of")) return def;
+        String of = lower(s.getString("of"));
+        if ("caster".equals(of) || "self".equals(of)) return true;
+        if ("target".equals(of) || "primary".equals(of)) return false;
+        ctx.error(s, "of", "expected caster or target");
+        return def;
+    }
+
+    private static SkillAction.Condition condition(ContentContext ctx, ConfigurationSection a) {
+        ConfigurationSection w = ctx.section(a, "when");
+        if (w == null) {
+            ctx.error(a, "when", "expected {status, of, min_stacks}, {previous_skill} or {caster_within}");
+            return null;
+        }
+        if (w.contains("status")) {
+            return new SkillAction.Condition.HasStatus(lower(w.getString("status")), ofCaster(ctx, w, false),
+                    FxParser.intIn(ctx, w, "min_stacks", 1, 1, 100));
+        }
+        if (w.contains("previous_skill")) {
+            String v = lower(w.getString("previous_skill"));
+            if (!"same".equals(v) && !"different".equals(v)) {
+                ctx.error(w, "previous_skill", "expected same or different");
+                return null;
+            }
+            return new SkillAction.Condition.PreviousSkill("same".equals(v));
+        }
+        if (w.contains("caster_within")) {
+            return new SkillAction.Condition.CasterWithin(positive(ctx, w, "caster_within", 4, 64));
+        }
+        ctx.error(a, "when", "expected status, previous_skill or caster_within");
+        return null;
+    }
+
+    private SkillAction plainAction(ContentContext ctx, ConfigurationSection a, int depth, double zoneRadius) {
         String type = lower(ctx.requireString(a, "type"));
         return switch (type) {
             case "damage" -> new SkillAction.Damage(
@@ -213,10 +340,24 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     selector(ctx, a, Selector.Who.ENEMIES, zoneRadius),
                     FxParser.nonNegative(ctx, a, "strength", 1.0, 4),
                     FxParser.nonNegative(ctx, a, "vertical", 0.3, 2),
-                    type.equals("pull") || ctx.bool(a, "pull", false));
+                    type.equals("pull") || ctx.bool(a, "pull", false),
+                    displaceFromCaster(ctx, a, type.equals("pull") ? "toward" : "from"),
+                    ctx.bool(a, "players", true));
+            case "remove_status" -> new SkillAction.RemoveStatus(
+                    selector(ctx, a, Selector.Who.ALL, zoneRadius),
+                    lower(ctx.requireString(a, "effect")),
+                    FxParser.intIn(ctx, a, "stacks", 0, 0, 100));
+            case "guard" -> {
+                List<SkillAction> counter = actions(ctx, a, "counter", depth + 1, 0);
+                yield new SkillAction.Guard(scaled(ctx, a, "duration", 1.2, 0.2, 10),
+                        FxParser.nonNegative(ctx, a, "reduction", 0.5, 1),
+                        FxParser.nonNegative(ctx, a, "counter_range", 6, 32),
+                        FxParser.intIn(ctx, a, "max_counters", counter.isEmpty() ? 0 : 1, 0, 10), counter);
+            }
             case "taunt" -> new SkillAction.Taunt(selector(ctx, a, Selector.Who.ENEMIES, zoneRadius),
                     scaled(ctx, a, "duration", 4, 0.5, 30));
-            case "mana" -> new SkillAction.RestoreMana(scaled(ctx, a, "flat", 0, 0, 10000), scaled(ctx, a, "percent", 0, 0, 1));
+            case "mana" -> new SkillAction.RestoreMana(scaled(ctx, a, "flat", 0, 0, 10000), scaled(ctx, a, "percent", 0, 0, 1),
+                    a.contains("target") || a.contains("area") ? selector(ctx, a, Selector.Who.ALLIES, zoneRadius) : null);
             case "zone" -> zone(ctx, a, depth);
             case "delay" -> {
                 int ticks = FxParser.intIn(ctx, a, "ticks", 20, 1, 200);
@@ -234,6 +375,19 @@ public final class SkillParser implements ContentParser<SkillDef> {
                 Fx.Particle p = fx.particle(ctx, a);
                 yield p == null ? null : new SkillAction.Particles(p);
             }
+            case "show" -> {
+                Fx.Display d = fx.display(ctx, ctx.section(a, "display"));
+                if (d == null) {
+                    ctx.error(a, "display", "show needs a display");
+                    yield null;
+                }
+                yield new SkillAction.Show(d, ctx.enumValue(a, "at", Fx.At.class, Fx.At.ORIGIN),
+                        FxParser.intIn(ctx, a, "ticks", 30, 6, 200),
+                        (float) FxParser.nonNegative(ctx, a, "end_scale", d.scale(), 12),
+                        ctx.number(a, "rise", 0), (float) ctx.number(a, "spin", 0),
+                        FxParser.intIn(ctx, a, "count", 1, 1, 12),
+                        FxParser.nonNegative(ctx, a, "radius", 0, 12));
+            }
             case "sound" -> {
                 Fx.Sound snd = fx.sound(ctx, a);
                 yield snd == null ? null : new SkillAction.Sound(snd);
@@ -243,6 +397,18 @@ public final class SkillParser implements ContentParser<SkillDef> {
                 yield null;
             }
         };
+    }
+
+    /** {@code from}/{@code toward}: origin (default) or caster. */
+    private static boolean displaceFromCaster(ContentContext ctx, ConfigurationSection a, String key) {
+        String other = key.equals("from") ? "toward" : "from";
+        String k = a.contains(key) ? key : a.contains(other) ? other : null;
+        if (k == null) return false;
+        String v = lower(a.getString(k));
+        if ("caster".equals(v)) return true;
+        if ("origin".equals(v)) return false;
+        ctx.error(a, k, "expected origin or caster");
+        return false;
     }
 
     private SkillAction zone(ContentContext ctx, ConfigurationSection a, int depth) {
@@ -288,7 +454,16 @@ public final class SkillParser implements ContentParser<SkillDef> {
                 boolean includeSelf = ctx.bool(s, "include_self", true);
                 boolean los = ctx.bool(s, "los", true);
                 if (shape != Selector.Shape.LINE && radius <= 0) ctx.error(s, "radius", "area radius must be positive");
-                return new Selector(Selector.Target.AREA, who, shape, radius, angle, length, width, anchor, max, includeSelf, los);
+                double offset = ctx.number(s, "offset", 0);
+                if (offset != 0 && shape != Selector.Shape.CIRCLE) {
+                    ctx.warn(s, "offset", "offset only applies to circles");
+                    offset = 0;
+                } else if (Math.abs(offset) > 32) {
+                    ctx.error(s, "offset", "offset outside [-32, 32]");
+                    offset = Math.clamp(offset, -32, 32);
+                }
+                return new Selector(Selector.Target.AREA, who, shape, radius, angle, length, width, anchor, max, includeSelf, los,
+                        offset);
             }
             default -> {
                 ctx.error(a, "target", "unknown target '" + target + "' (primary, self, area)");

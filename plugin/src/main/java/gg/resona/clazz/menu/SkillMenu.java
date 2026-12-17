@@ -79,6 +79,19 @@ public final class SkillMenu extends Menu {
         }));
         set(49, Button.of(summary(), this::clickSummary));
         set(53, Button.of(settingsIcon(), this::clickSettings));
+        set(50, Button.of(talentsIcon(), ctx -> {
+            if (alive()) classes.openTalentMenu(viewer, this::reopen);
+        }));
+    }
+
+    private ItemStack talentsIcon() {
+        String model = PackModels.pick("gui/feature/talents", null);
+        ItemBuilder b = ItemBuilder.of(model != null ? Material.PAPER : Material.ENCHANTED_BOOK).model(model)
+                .name(Messages.item("clazz.menu.talents.name"));
+        gg.resona.clazz.talent.TalentService t = classes.talents();
+        if (t != null) b.lore(Messages.item("clazz.menu.talents.points", Text.ph("points", t.available(session))));
+        b.lore(Messages.item("clazz.menu.talents.hint"));
+        return b.hideVanillaTooltip().menuItem().build();
     }
 
     // ------------------------------------------------------------------ icons

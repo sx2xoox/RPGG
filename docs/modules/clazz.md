@@ -1,11 +1,13 @@
 # 직업·스킬 모듈 (`clazz`)
 
-패키지 `gg.resona.clazz`. 캐릭터 선택·생성·삭제, 4직업 정의, 데이터 기반 스킬 엔진, 공명 자세(Resonance Stance),
-스킬 창, 관리자 명령을 담당한다. 의존: `combat`, `item`. 콘텐츠 디렉터리: `content/classes`, `content/skills`.
+패키지 `gg.resona.clazz`. 캐릭터 선택·생성·삭제, 6직업 정의(파공자·선무사 설계·엔진 확장은 `docs/modules/clazz_new_classes.md`), 데이터 기반 스킬 엔진, 공명 자세(Resonance Stance),
+스킬 창, 전직(레벨 30)·전직 스킬·패시브, 특성 트리, 궁극기(레벨 50), 밸런스 시뮬레이터, 관리자 명령을 담당한다.
+의존: `combat`, `item`. 콘텐츠 디렉터리: `content/classes`, `content/skills`, `content/talents`.
 
 ```java
 ClassService classes = plugin.services().require(ClassService.class);
 SkillService skills = plugin.services().require(SkillService.class);
+TalentService talents = plugin.services().require(TalentService.class);   // gg.resona.clazz.talent
 ```
 
 ## 1. 흐름
@@ -28,11 +30,18 @@ Dialog 는 Esc 로 닫히지 않고 모든 화면에 명시적인 뒤로 버튼�
 ### `ClassService`
 | 메서드 | 설명 |
 |---|---|
-| `find(id)`, `playable()` | 직업 정의 조회. `playable()` 은 필수 4직업을 생성 화면 순서대로. |
+| `find(id)`, `playable()` | 직업 정의 조회. `playable()` 은 필수 6직업을 생성 화면 순서대로. |
 | `mainStat(classId)` | 주 능력치(combat `MainStatResolver` 로 등록됨). |
 | `classOf(session)`, `characterData(session)` | 세션의 직업 정의 / 직업 캐릭터 데이터(`clazz.character`). |
 | `chosenWeapon(session)`, `family(session, stack)`, `heldFamily(session)` | 무기 계열 판정. |
-| `specialization(session)`, `setSpecialization(session, specId)` | 전직(레벨 30 이상, 데이터만). |
+| `specialization(session)` | 현재 전직 id(없으면 null). |
+| `chooseSpecialization(session, specId)` | 플레이어 전직 선택·변경 → `SpecResult OK/UNKNOWN/LEVEL/SAME/IN_COMBAT/NOT_ENOUGH_GOLD/NO_CHARACTER`. 첫 선택 무료, 이후 `specChangeCost` 골드(`WalletService`, 사유 `spec_change`). 전투 중 거부. 이전 전직 스킬 포인트·특성 포인트 전부 환급. |
+| `specChangeCost(session)` | 지금 바꿀 때 드는 골드(첫 선택 0). |
+| `setSpecialization(session, specId)` | 관리자용: 비용·전투 검사 없이 설정(null = 해제). 스킬·특성 정리, 능력치 갱신. |
+| `openSpecSelect(player)` | 첫 전직 비교 화면(레벨 30 이상, 미전직). 이미 전직했다면 직업 교관 안내. |
+| `openSpecChange(player)` | **NPC 모듈용**: 전직 변경 모드로 비교 화면(첫 선택도 가능, 변경은 유료). |
+| `openTalentMenu(player, back)` | 특성 창. `back` 이 있으면 45번 칸이 뒤로 가기. |
+| `talents()` | `TalentService`. |
 | `setClass(session, classId)` | 관리자용: 스킬 초기화 후 시작 스킬 지급. |
 | `inCharacterSelect(player)`, `returnToCharacterSelect(player)` | 대기 상태 확인 / 선택 화면으로 복귀. |
 
@@ -55,6 +64,20 @@ Dialog 는 Esc 로 닫히지 않고 모든 화면에 명시적인 뒤로 버튼�
 | `settings(session)`, `saveSettings` | 계정 설정(`clazz.settings`): 우클릭 즉시 시전, 자세 자동 해제. |
 | `openSkillMenu(player, back)` | 스킬 창. `back` 이 있으면 45번 칸이 뒤로 가기. |
 
+### `TalentService` (`gg.resona.clazz.talent`)
+| 메서드 | 설명 |
+|---|---|
+| `find(id)`, `all()`, `classTree(classId)`, `specTree(classId, spec)`, `synergies(classId)` | 특성 노드 조회(트리는 단·열 순서). |
+| `rank`, `earned`, `spent`, `available`, `spentIn(session, spec)` | 순위·포인트. 획득 = `max(0, 레벨 − start-level + 1) × points-per-level` + 보너스. |
+| `check(session, node)`, `rankUp(session, node)` | `TalentGraph.Check OK/MAX_RANK/NO_POINTS/TIER/PREREQUISITE/SPEC/LEVEL/SYNERGY/WRONG_CLASS` 반환(`key()` = 실패 안내 lang 키). 성공 시 `TALENT_LEARN` 활동 이벤트. |
+| `grantPoints(session, n)` | 보너스 특성 포인트(음수 가능, 보너스 합계는 0 미만이 되지 않음). 초과 순위는 `ensureValid` 로 환급. |
+| `resetCost`, `reset(session, charge)` | 초기화 `ResetResult OK/NOTHING_TO_RESET/NOT_ENOUGH_GOLD`(골드 사유 `talent_reset`). 첫 회 무료. |
+| `ensureValid(session)` | 다른 전직·없어진 노드의 순위를 지우고 최대 순위를 넘는 값을 깎는다. 그래도 규칙(레벨·포인트·단·선행)을 어기면 전부 환급하고 안내한다. 로드·리로드·전직 변경·레벨 설정 때 자동 호출. |
+| `modifiers(session)`, `synergyActive(session, node)` | 컴파일된 수정치(캐시, 버전 기반 무효화). |
+| `skillModifiers()` | `SkillEngine` 에 연결되는 `SkillModifiers`(스킬 위력·재사용·비용, 적중 트리거). |
+| `contribute(session, acc)` | `StatProvider` — `stat` 특성·전직 패시브 능력치. |
+| `marks()` | `MarkTracker`(`marked_by` 조건용 표식, 200틱마다 만료 정리). |
+
 ### `SkillBarState`
 `stance, canCast, slots[5], cast, gcdRemaining, gcdTotal, feedbackKey, feedbackUntil`.
 `Slot(index, skillId, icon, name, rank, cooldownRemaining, cooldownTotal, manaCost, enoughMana, levelLocked, active)`,
@@ -63,12 +86,15 @@ Dialog 는 Esc 로 닫히지 않고 모든 화면에 명시적인 뒤로 버튼�
 ### 이벤트
 - 소비: `AccountReadyEvent`, `CharacterLoadEvent`, `CharacterUnloadEvent`, `LevelUpEvent`.
 - 발생: `RpgActivityEvent(SKILL_CAST, skillId, 1, {class, rank, slot})` — 시전(지불) 시점마다.
+- 발생: `RpgActivityEvent(SPEC_CHOOSE, specId, 1, {class, change})` — 전직 선택·변경(`change` = "true"/"false").
+- 발생: `RpgActivityEvent(TALENT_LEARN, nodeId, 1, {class, rank, tree})` — 특성 순위 상승(`tree` = `class` 또는 전직 id).
 
 ### 데이터 키
 | 키 | 범위 | 내용 |
 |---|---|---|
 | `clazz.skills` | 캐릭터 | 순위, 무료(시작) 스킬, 스킬 칸, 보너스 포인트, 초기화 횟수, 저장된 재사용 대기 |
-| `clazz.character` | 캐릭터 | 시작 장비 지급 여부, 선택 무기 계열, 전직 |
+| `clazz.character` | 캐릭터 | 시작 장비 지급 여부, 선택 무기 계열, 전직, 전직 시각 |
+| `clazz.talents` | 캐릭터 | 특성 순위, 보너스 특성 포인트, 초기화 횟수, 전직 변경 횟수 |
 | `clazz.settings` | 계정 | 우클릭 즉시 시전, 자세 자동 해제 |
 
 재사용 대기는 접속 종료 시 저장되며 오프라인 시간도 흐른다.
@@ -124,9 +150,23 @@ vanguard:
   kit: [heavy_helmet_fields, {item: health_potion_fields, amount: 5}]
   skills: [기본 스킬 8개, 해금 순서]
   starting_skills: [레벨 1 스킬, 최대 5개]
+  ultimate: titans_fall                # 레벨 50 궁극기(태그 ultimate, 스킬 칸에 장착)
   specs:
-    breaker: {name: 파쇄자, role: 광역 강타, description: [..], icon: spec/breaker, skills: [], passives: []}
+    breaker:
+      name: 파쇄자
+      role: 광역 강타
+      archetype: area                  # single | area | tank | support (비교 화면·밸런스 테스트 기준)
+      description: [..]
+      icon: gui/spec/breaker           # 기본값 gui/spec/<id>
+      skills: [shatter_strike, quake, cataclysm]   # 정확히 3개, 레벨 30/45/60 스킬(spec: breaker)
+      passive:
+        name: 부서지는 대지
+        description: [평서형 줄]       # 비교 화면 요약. 정확한 수치는 effects 가 자동으로 그린다
+        effects: [특성 효과 목록]      # §4.3 효과 형식, 순위 1 로 적용
 ```
+근접 무기 계열은 `swing`(초, 0.25–3)으로 완충 공격 간격을 정한다(대검·종망치 1.0, 검과 방패·쌍단검 0.8).
+아이템 모듈이 바닐라 공격 속도 속성을 지우므로 `SwingController` 가 무기를 든 동안 임시 기본 수정치를 건다
+(공격 속도 능력치·가속은 그 위에 곱해짐, 5틱마다·핫바 변경 시 점검, 값이 바뀔 때만 적용).
 
 ### 4.2 스킬 (`content/skills/*.yml`)
 값 표기 `Scaled`: 숫자(`12`), 순위별 목록(`[5, 5, 4.5, 4.5, 4]`, 짧으면 마지막 값 반복), 선형(`{base: 1.6, per_rank: 0.15}`).
@@ -173,6 +213,7 @@ vanguard:
 | `chain` | `jumps`(Scaled), `range`, `falloff`, `jump_delay`, `actions`, `link` |
 | `particles` | 파티클 사양(아래) |
 | `sound` | `sound`, `volume`, `pitch`(0.5–2), `at` |
+| `show` | `display`(필수), `at`, `ticks`(6–200), `end_scale`, `rise`(블록, 음수 = 내려옴), `spin`(도), `count`, `radius` — 비영속 ItemDisplay 를 보간 애니메이션(크기·높이·회전)으로 보여 주고 지운다. 궁극기 연출용. `count` > 1 이면 `radius` 원 위에 배치 |
 
 대상 선택(동작 공통): `target: primary | self | area`(기본: `area` 가 있거나 장판 안이면 area, 아니면 primary), `who: enemies | allies | all`,
 `area: {shape: circle | cone | line, radius, angle, length, width, at: origin | caster | primary, max, include_self, los}`.
@@ -183,8 +224,65 @@ vanguard:
 `shape: point | burst | ring | arc | line | spiral | sphere`, `at`, `radius`, `angle`, `length`, `height`, `turns`, `points`, `count`, `spread`, `speed`, `y`.
 `display: {model, material, scale, height, spin}` — 투사체·장판 ItemDisplay (비영속, 서버 재시작 시 자동 정리).
 
-검증(`ClassContentValidator`): 필수 4직업, 직업당 기본 스킬 8개(경고), 스킬·직업·전직 상호 참조, 시작 스킬 레벨 1,
+검증(`ClassContentValidator`): 필수 6직업, `by_weapon` 계열이 그 직업 계열인지, 직업당 기본 스킬 8개(경고), 스킬·직업·전직 상호 참조, 시작 스킬 레벨 1,
 시작 무기가 해당 계열 WEAPON 인지, 시작 장비 존재·착용 가능·장비 1개, 상태이상 id, 재질·사운드(서버 레지스트리) 존재.
+
+### 4.3 특성 (`content/talents/*.yml`)
+```yaml
+van_earth_fury:
+  class: vanguard
+  spec: breaker            # 생략 = 직업 트리. 있으면 그 전직 트리(전직해야 배움)
+  synergy: false           # true = 구매하지 않음. skills 를 모두 배우면 자동 활성(순위 1, 최대 순위 1)
+  skills: []               # 시너지 조건 스킬(기본 스킬 또는 궁극기만, 전직 스킬 불가)
+  name: 대지의 분노
+  flavor: 한 줄 평서형
+  category: offense        # offense | defense | utility | mastery | keystone | synergy → 아이콘 gui/talent_<category>
+  tier: 2                  # 직업 1–10, 전직 1–3
+  column: 1                # 직업·시너지 0–4, 전직 0–1
+  max_rank: 3              # 1–5
+  requires: {van_steel_muscle: 2}   # 같은 트리의 낮은 단 노드와 최소 순위
+  effects: [..]
+```
+단 해금: 같은 트리에 이미 쓴 포인트 ≥ `class-tier-points[tier-1]`(직업) / `spec-tier-points[tier-1]`(전직).
+기본값 직업 `[0,2,5,8,12,16,21,26,32,38]`, 전직 `[0,3,6]`. 레벨 100 획득 포인트 91.
+그래프 검증(`TalentGraph.validate`): 단·열 범위, 칸 중복, 선행 노드 존재·같은 트리·더 낮은 단·순위 범위, 순환 없음,
+직업·전직·스킬 소속, 시너지 규칙(능력치 효과 금지, 전직 스킬 금지), 상태이상 id. 직업 트리 24개·전직 트리 6개·시너지 2개 이상이 아니면 경고
+(전직 스킬·궁극기·특성이 하나도 없는 직업은 아직 작성 전으로 보고 경고하지 않음).
+
+효과(`type`, 값은 모두 순위당 `per_rank`):
+
+| 종류 | 키 | 적용 |
+|---|---|---|
+| `stat` | `stat`(Stat id) | `StatProvider` 기여 |
+| `skill_power` | 필터 | 스킬 위력(피해·치유·보호막) 배율 + |
+| `cooldown` | 필터 | 재사용 대기 −(합계 상한 0.5) |
+| `cost` | 필터 | 공명력 비용 −(합계 상한 0.6) |
+| `damage` | 필터, `when` | `RpgDamageEvent` 에서 주는 피해 +(음수 가능) |
+| `crit_damage` | 필터, `when` | 치명타일 때 치명타 배율 + |
+| `damage_taken` | `when` | 받는 피해 −(합계 상한 0.5) |
+| `trigger` | `event: hit/crit/kill`, 필터, `when`, `chance`, `chance_per_rank`, `cooldown`(초, 내부 대기), `outcome` | 아래 결과 |
+
+YAML 1.1 은 따옴표 없는 `on` 키를 true 로 읽으므로 트리거 키는 `event` 다(`on` 을 쓰면 오류).
+결과(`outcome.type`): `mana`(공명력 + per_rank), `heal`(최대 생명력 비율), `refund`(`skills` 재사용 대기 per_rank 초 감소),
+`apply`(`effect`, `duration`, `stacks`, `self` — 대상 또는 자신에게 상태이상), `consume`(`effect` — 대상의 상태이상 제거).
+
+필터: `skills`, `tags`(스킬 태그), `kinds`(basic/skill/dot), `elements`, `area`(true/false). 비우면 모든 적중.
+조건 `when`: `target_status`, `target_stacks`, `target_missing`, `target_health_below/above`, `target_elite`,
+`marked_by`(스킬 id) + `mark_seconds`, `min_distance`, `max_distance`, `self_status`, `self_health_below/above`.
+
+툴팁(`TalentDescriber`)은 효과를 정확한 수치로 그린다(현재 순위 → 다음 순위, 조건·필터·내부 대기 포함).
+
+### 4.4 특성 창 (`menu.bg.talents`, 6줄 상자)
+쪽: 기본(직업 1–5단) → 심화(6–10단) → 전직(두 전직 트리를 0·2열과 6·8열에 나란히, 3줄 양 끝 패시브, 4줄 가운데 전직 선택/변경) → 시너지.
+노드 칸: 단 = 줄, 열 × 2 = 칸(0,2,4,6,8). 우클릭 = 순위 올리기(성공·실패 소리와 안내), 다른 클릭은 툴팁만.
+하단: 45 뒤로, 48·50 쪽 넘기기, 49 포인트 요약(Shift+클릭 = 초기화 확인 화면 `ConfirmScreen`), 53 규칙 안내.
+아이콘 상태: 배움(`gui/talent_<category>`, 반짝임 없음), 배울 수 있음(`_available`, 반짝임), 잠김(`_locked`, 회색 염료 대체).
+툴팁: 이름·분류·순위, 설명, 현재/다음 순위 수치, 선행 조건·단 해금 점수·레벨, 실패 사유.
+
+### 4.5 전직 흐름
+레벨 30 도달 시 안내(`clazz.spec.unlocked`) → `/전직` 또는 특성 창 전직 칸 → 비교 화면(`SpecSelectScreen`, 자체 Screen 프레임):
+두 전직의 이름·역할·설명·패시브, 4줄에 전직 스킬 3개와 패시브 아이콘(툴팁에 정확한 수치), 5줄 선택 버튼 → `ConfirmScreen`(변경 시 비용 표시) → `chooseSpecialization`.
+이미 전직한 플레이어는 직업 교관 NPC(`openSpecChange`)에서만 바꾼다. 레벨이 30 미만으로 내려가면(관리자) 전직이 해제된다.
 
 ## 5. 번들 콘텐츠
 
@@ -195,10 +293,49 @@ vanguard:
 | 비전학자 | 지팡이(화염 마력탄), 마도서(번개 마력탄) | 화염구(1), 서리 창(1), 연쇄 번개(3), 점멸(6), 마력 폭발(10), 시간 왜곡장(14), 운석 낙하(18), 공명 광선(24) |
 | 울림사제 | 종망치(근접), 성종 지팡이(신성 마력탄) | 신성 강타(1), 성가 치유(1), 심판의 종(3), 보호의 울림(6), 정화(10), 공명 찬가(14), 울림 파동(18), 수호 종탑(24) |
 
-전직(레벨 30, 데이터만): 선봉 파쇄자/수호자, 추적자 저격수/덫사냥꾼, 비전학자 원소술사/시간술사, 울림사제 찬가자/심판관.
+전직(레벨 30) — 스킬은 레벨 30/45/60, 순위 상승 간격 8레벨:
+
+| 전직(유형) | 스킬 | 패시브 |
+|---|---|---|
+| 파쇄자(area) | 파쇄 강타, 지진, 대붕괴 | 부서지는 대지: 광역 +20%, 기절 대상 +15%, 단일 스킬 −10%, 기본 공격 적중 시 공명력 +4(0.4초) |
+| 수호자(tank) | 방벽 강타, 수호의 벽, 응징 | 흔들리지 않는 방벽: 받는 피해 −12%, 방어도 +60, 강인 중 +10%, 기본 공격 적중 시 공명력 +4(0.4초) |
+| 저격수(single) | 필중 사격, 힘줄 끊기, 처형 사격 | 매의 눈: 8블록 이상 스킬 +20%, 스킬 치명타 피해 +10%, 기본 공격 적중 시 공명력 +3(0.4초) |
+| 덫사냥꾼(area) | 마름쇠, 독안개, 폭발 덫 | 사냥터의 주인: 지속 +15%, 광역 +10%, 단일 스킬 −15%, 기본 공격 적중 시 공명력 +3(0.4초) |
+| 원소술사(area) | 화염 파도, 빙하 창, 폭풍 소환 | 원소 공명: 광역 원소 +15%, 감전 대상 +8%, 단일 스킬 −15% |
+| 시간술사(single) | 시간의 창, 가속, 시간 붕괴 | 늘어나는 순간: 재사용 대기 −12%, 지속 +10%, 냉기 대상 +8% |
+| 찬가자(support) | 용기의 찬가, 성역, 빛의 합창 | 끊이지 않는 찬가: 치유 +15%, 비용 −15%, 주는 피해 −5% |
+| 심판관(single) | 판결, 심판의 사슬, 최후 선고 | 심판의 무게: 신성 +8%, 기본 공격 +8%, 약화 대상 +8% |
+
+궁극기(레벨 50, 재사용 90→78초 / 100→84초, 공명력 약 50, Display 연출 + 소리): 선봉 거신 강림(도약 내려찍기·기절·넉백),
+추적자 천궁 폭풍(5초 화살 폭풍·감전), 비전학자 특이점(끌어당김 후 2초 뒤 붕괴), 울림사제 대종의 울림(신성 피해·기절·아군 치유).
+
+특성: 직업마다 직업 트리 24개(10단) + 전직 트리 6개씩(3단) + 시너지 3개 = 39개, 4직업 156개.
+시너지: 선봉 돌진과 도약(돌진 베기+도약 강타)·회전 대지(회전 참격+대지 가르기)·수호의 결의(울림 방패+종지기의 결의),
+추적자 표식과 관통·독 묻은 덫·불타는 화살비, 비전학자 열충격·전도체·느린 종말, 울림사제 종과 망치·메아리 찬가·수호의 종.
+
+특성 포인트: 레벨 10부터 레벨당 1점(레벨 100 = 91점). 초기화 = `150 × 레벨 × min(10, 유료 초기화 횟수)` 골드, 첫 회 무료.
+전직 변경 = `300 × 레벨 × min(5, 변경 횟수 + 1)` 골드.
+
+| 파공자 | 채찍(휘두르기 직선, 끝 타격), 사슬낫(휘두르기 원뿔, 3타 끌기) | 파공(1), 휘감기(1), 되감기(3), 난타(6), 벽력(10), 낚아채기(14), 파열음(18), 음벽(24) |
+| 선무사 | 철선(휘두르기 원뿔, 3타 바람날), 쌍선(관통·귀환 마력탄) | 바람날(1), 선보(1), 가림새(3), 꽃잎 회오리(6), 순풍가(10), 삭풍(14), 장단 마당(18), 대무(24) |
+
+파공자 전직 결박자/벽력수, 선무사 전직 검무사/장단사(전직 스킬·특성은 아직 없음). 상세 설계·엔진 확장 키(`basic: swing`, `by_weapon`,
+`return`·`detonate_actions`, `when`, `scale_by_stacks`, `remove_status`, `guard`, area `offset`, `dash.to_target`, knockback `from`/`players`)는
+`docs/modules/clazz_new_classes.md` §3·§9.
 
 밸런스 기준: 단일 대상 주력기 계수 1.5–2.4, 광역 0.8–2.0, 지속 피해 주기당 0.2–0.4, 비용 10–35(레벨 1 최대 공명력 ≈ 100, 재생 2/s),
 재사용 대기 3–45초. 순위 1→5 계수 약 +40%, 공명력 비용 약 −18%(`cost` 순위별 목록, 콘텐츠 테스트가 감소를 검증). 순위 비용 1/1/2/2/3 → 기본 스킬 8개 전부 최대 순위 = 70 포인트(레벨 100 획득 99).
+
+### 5.1 밸런스 시뮬레이션 (`clazz.balance`)
+`DpsSimulator`(순수, 서버 불필요)는 0.05초 틱으로 180초 전투를 돌린다: 공용 대기 0.4초, 시전 시간, 공명력·재생, 기대값 치명타,
+상태이상(화상·출혈 지속 피해, 감전 받는 피해, 냉기→빙결, 강화·가속), 지연·장판·정신 집중·투사체 비행·연쇄, 특성 트리거(내부 대기·결정적 확률),
+표식, 시간에 따라 선형으로 줄어드는 대상 생명력, 몬스터 방어도 `Balance.mobArmor(L, 1)`.
+장비: 레벨에 맞는 희귀 무기 평균 피해, 주 능력치 접두사 최고 단계 중앙값 × 8부위. 스킬 바: 기대 가치 상위 5개(포인트 한도 내).
+`TalentPlanner` 는 포인트마다 45초 시험 전투에서 DPS 가 가장 오르는 노드를 고른다(탐욕).
+`BalanceSimulationTest`: 레벨 10/30/60/100 에서 직업별 최고 단일 대상 DPS 가 평균의 ±15% 안(현재 최대 편차 약 11%),
+광역 전직은 단일 대상 형제 전직보다 광역은 높고 단일은 낮으며, 탱커·지원 형제보다 광역이 5% 이상 높다. 레벨이 오르면 피해도 오른다.
+표는 `plugin/build/reports/clazz-balance.txt`. 게임 안에서는 `/rpgclass simulate <class> <spec|none> <level>`.
+아직 궁극기·특성이 없는 직업(파공자·선무사)은 표에만 나오고 밴드 검사에서는 빠진다.
 
 ## 6. 명령어 · 권한
 
@@ -211,6 +348,13 @@ vanguard:
 | `/rpgclass givepoints <player> <-1000..1000>` | `resona.admin` | 보너스 스킬 포인트 |
 | `/rpgclass cooldowns <player>` | `resona.admin` | 재사용 대기 초기화 |
 | `/rpgclass info <player>` | `resona.admin` | 직업·무기·전직·스킬 순위·장착 칸 |
+| `/특성` (별칭 `/talents`) | — | 특성 창 |
+| `/전직` (별칭 `/spec`) | — | 첫 전직 비교 화면(레벨 30, 미전직) |
+| `/rpgclass setspec <player> <spec\|none>` | `resona.admin` | 비용 없이 전직 설정/해제(레벨 30 미만 거부) |
+| `/rpgclass resettalents <player>` | `resona.admin` | 무료 특성 초기화(초기화 횟수 미증가) |
+| `/rpgclass givetalentpoints <player> <-1000..1000>` | `resona.admin` | 보너스 특성 포인트 |
+| `/rpgclass simulate <class> <spec\|none> <level>` | `resona.admin` | 계획된 특성·자동 스킬 바로 단일/5마리 DPS 와 상위 피해원 6개 |
+| `/rpgclass castskill <player> <skill>` | `resona.admin` | QA: 그 직업 스킬을 1번 칸에 올리고(미습득이면 1순위) 마력·재사용 초기화 후 시전 |
 
 ## 7. 설정 (`modules/clazz.yml`)
 
@@ -228,6 +372,11 @@ vanguard:
 | `skills.rank-level-step` | 8 | 순위당 추가 레벨 |
 | `skills.reset.gold-per-level`, `skills.reset.max-multiplier` | 200, 10 | 초기화 비용(첫 회 무료) |
 | `select.limbo-radius` | 6 | 대기 위치 이동 반경 |
+| `talents.start-level`, `talents.points-per-level` | 10, 1 | 특성 포인트 시작 레벨·레벨당 포인트(0–5) |
+| `talents.class-tier-points` | [0,2,5,8,12,16,21,26,32,38] | 직업 트리 단 해금 점수(길이 10, 감소 불가, 어기면 경고 후 기본값) |
+| `talents.spec-tier-points` | [0,3,6] | 전직 트리 단 해금 점수(길이 3) |
+| `talents.reset.gold-per-level`, `talents.reset.max-multiplier` | 150, 10 | 특성 초기화 비용(첫 회 무료) |
+| `spec.change.gold-per-level`, `spec.change.max-multiplier` | 300, 5 | 전직 변경 비용(첫 선택 무료) |
 
 ## 8. Art requirements (아트 요구 사항)
 
@@ -240,8 +389,39 @@ vanguard:
 | `gui/character_create` | 16×16 | 빈 캐릭터 슬롯. 금 테두리 빈 초상 액자 안의 `+` (없으면 `gui/feature/character` 사용) |
 | `gui/slot_skill` | 16×16 | 스킬 창 하단 빈 스킬 칸. 어두운 홈(well) + 옅은 공명 고리 (없으면 회색 유리판) |
 
-기존 모델 사용: `gui/back`, `gui/confirm`, `gui/cancel`, `gui/info`, `gui/slot_locked`, `gui/class/<id>`, `gui/feature/skills`.
-메뉴 배경: `menu.bg.character_select`, `menu.bg.skills`, `menu.bg.confirm` (ART §14.2 배치 그대로 사용).
+기존 모델 사용: `gui/back`, `gui/confirm`, `gui/cancel`, `gui/info`, `gui/slot_locked`, `gui/class/<id>`, `gui/feature/skills`,
+`gui/feature/talents`(스킬 창 50번 칸, 특성 창 49번 요약, 전직 전 전직 칸), `gui/arrow_prev`, `gui/arrow_next`.
+메뉴 배경: `menu.bg.character_select`, `menu.bg.skills`, `menu.bg.talents`(ART §14.2 `talents` 배치: 노드 칸 열 0,2,4,6,8 × 줄 0–4), `menu.bg.confirm`.
+전직 비교 화면·확인 화면은 `ui.screen` 공용 아트(`Art.well`, `Art.button`, `Art.seat`)만 쓰므로 새 글리프가 없다.
+
+#### 특성 노드 (`resona:gui/talent_<category>[_<state>]`, 16×16, 18개)
+분류 6종 × 상태 3종. 바깥 2px 는 둥근 소켓 테두리(특성 창 배경의 원형 홈 18×18 안에 1px 여백으로 들어감), 안쪽 12×12 에 분류 문양.
+상태: 접미사 없음 = 배움(테두리 밝은 금 `gold`, 문양 완전 채색, 바깥 1px 은은한 발광),
+`_available` = 배울 수 있음(테두리 `accent`, 문양 채색 70%, 반짝임은 코드가 인챈트 광택으로 더함),
+`_locked` = 잠김(테두리·문양 모두 `dim` 회색조, 명도 40%, 작은 자물쇠 없이 채도만 뺌).
+
+| 분류 | 문양(12×12) | 주 색 |
+|---|---|---|
+| `offense` | 위로 교차한 두 칼날 | `hp` 붉은색 |
+| `defense` | 정면 방패, 가운데 세로 줄 | `info` 청색 |
+| `utility` | 원 안의 공명 파동 세 줄 | `mp` 하늘색 |
+| `mastery` | 다이아몬드 안의 별 | `rare` 보라 |
+| `keystone` | 큰 팔각 보석(트리 꼭대기용, 테두리 2px 더 두껍게 보이게) | `legendary` 주황 |
+| `synergy` | 서로 맞물린 두 고리 | `set` 청록 |
+
+#### 전직 문장 (`resona:gui/spec/<id>`, 16×16, 8개)
+특성 창 전직 쪽 3줄 패시브 칸, 전직 후 4줄 가운데 칸에 쓴다. 직업 색 테두리 1px(선봉 `hp`, 추적자 `uncommon`, 비전학자 `rare`, 울림사제 `set`), 어두운 바탕 위 금속 문장.
+
+| 모델 | 설명 |
+|---|---|
+| `gui/spec/breaker` | 금이 간 바위를 내려치는 대형 망치, 파편 3개 |
+| `gui/spec/guardian` | 정면 큰 탑 방패, 가운데 공명 고리 |
+| `gui/spec/sniper` | 조준경 십자선 안의 화살촉 |
+| `gui/spec/trapper` | 벌어진 쇠덫과 옆의 초록 독병 |
+| `gui/spec/elementalist` | 삼각형으로 놓인 불꽃·얼음 결정·번개 세 점 |
+| `gui/spec/chronomancer` | 기운 모래시계, 아래로 흐르는 보라 모래 |
+| `gui/spec/hymnist` | 펼친 악보 위의 작은 금 종 |
+| `gui/spec/judicator` | 저울 위에 가로놓인 종망치 |
 
 ### 8.2 스킬 아이콘 (`resona:skill/<id>`, 16×16, 스킬 창·HUD 공용)
 HUD 스킬 바용 글리프 `icon.skill.<id>` (16×16, ascent −1, ART §13) 도 같은 그림으로 필요하다. 직업 색 테두리: 선봉 `hp`, 추적자 `uncommon`, 비전학자 `rare`, 울림사제 `set`.
@@ -281,10 +461,40 @@ HUD 스킬 바용 글리프 `icon.skill.<id>` (16×16, ascent −1, ART §13) �
 | `skill/echo_wave` | 종에서 앞으로 퍼지는 세 겹 호 |
 | `skill/guardian_totem` | 작은 종탑 실루엣 |
 
-### 8.3 전직 아이콘 (`resona:spec/<id>`, 16×16)
-`spec/breaker`(갈라진 망치), `spec/guardian`(큰 방패), `spec/sniper`(조준경 과녁), `spec/trapper`(덫과 독병),
-`spec/elementalist`(불·얼음·번개 세 점), `spec/chronomancer`(모래시계), `spec/hymnist`(악보와 종), `spec/judicator`(저울과 종망치).
-현재 코드는 전직 아이콘을 그리지 않는다(전직 UI 는 후속 과제). 콘텐츠에 경로만 정해 둔다.
+### 8.3 전직·궁극기 스킬 아이콘 (`resona:skill/<id>`, 16×16, 28개)
+8.2 와 같은 규칙(직업 색 테두리, HUD 글리프 `icon.skill.<id>` 16×16 ascent −1 도 같은 그림). 궁극기 4개는 테두리를 금색 `gold` 2px 로 하고 모서리에 작은 별을 넣어 구분한다.
+모델이 없으면 스킬의 `material`(괄호)로 대체된다.
+
+| 모델 | 설명 |
+|---|---|
+| `skill/shatter_strike` | 망치 머리가 바위를 쪼개며 사방으로 튀는 파편 (mace) |
+| `skill/quake` | 동심원으로 갈라지는 지면과 솟는 돌기둥 (cracked_deepslate_bricks) |
+| `skill/cataclysm` | 거대한 균열에서 치솟는 붉은 용암 기둥 (tnt) |
+| `skill/bulwark_bash` | 방패 모서리로 들이받는 충격선 (shield) |
+| `skill/aegis_wall` | 반투명 청록 방벽 세 장이 겹친 벽 (netherite_chestplate) |
+| `skill/retribution` | 방패 뒤에서 앞으로 터지는 금빛 반격 파동 (netherite_sword) |
+| `skill/titans_fall` | 하늘에서 수직으로 내려꽂히는 거대한 대검, 아래 붉은 충격 고리 (netherite_sword) |
+| `skill/deadeye_shot` | 눈 모양 조준경 중심을 관통하는 밝은 화살 (spectral_arrow) |
+| `skill/crippling_shot` | 다리 힘줄에 꽂힌 화살과 아래로 처지는 사슬 문양 (tipped_arrow) |
+| `skill/killshot` | 붉은 해골 과녁 정중앙의 화살 (arrow) |
+| `skill/caltrops` | 바닥에 흩어진 네 갈래 쇠가시 다섯 개 (iron_nugget) |
+| `skill/poison_cloud` | 부풀어 오른 초록 독구름과 해골 기포 (fermented_spider_eye) |
+| `skill/blast_trap` | 화약통이 달린 압력판과 불꽃 심지 (tnt_minecart) |
+| `skill/storm_of_arrows` | 하늘의 활 아래로 쏟아지는 화살 다발, 노란 번개 한 줄 (crossbow) |
+| `skill/flame_wave` | 앞으로 휘몰아치는 부채꼴 불길 (blaze_powder) |
+| `skill/glacial_spike` | 지면에서 비스듬히 솟은 하늘색 빙하 가시 (packed_ice) |
+| `skill/storm_call` | 먹구름에서 떨어지는 세 줄기 번개 (lightning_rod) |
+| `skill/temporal_lance` | 시계 바늘 모양 보라 창 (amethyst_shard) |
+| `skill/accelerate` | 앞으로 기운 시계판과 속도선 세 줄 (clock) |
+| `skill/time_collapse` | 안쪽으로 접혀 무너지는 시계판, 보라 균열 (ender_eye) |
+| `skill/singularity` | 검은 구체를 감싸는 보라 강착 원반, 빨려 드는 입자 (ender_pearl) |
+| `skill/hymn_of_valor` | 음표와 그 뒤의 붉은 검 (goat_horn) |
+| `skill/sanctuary` | 바닥의 금빛 원과 위로 오르는 빛기둥 (beacon) |
+| `skill/choir_of_light` | 원을 이룬 작은 종 다섯 개와 흰 빛 (glowstone) |
+| `skill/verdict` | 내려치는 종망치와 금빛 십자 문양 (golden_axe) |
+| `skill/chains_of_judgment` | 금빛 사슬 두 줄이 엇갈려 묶은 원 (iron_chain) |
+| `skill/final_sentence` | 갈라진 종과 위에서 떨어지는 금빛 칼날 (bell) |
+| `skill/grand_toll` | 하늘의 거대한 종과 아래로 퍼지는 금빛 음파 세 겹 (bell) |
 
 ### 8.4 스킬 효과 디스플레이 (`resona:fx/<name>`, ItemDisplay)
 | 모델 | 크기 | 설명 | 대체 |
@@ -294,10 +504,29 @@ HUD 스킬 바용 글리프 `icon.skill.<id>` (16×16, ascent −1, ART §13) �
 | `fx/snare_trap` | 3D 권장(바닥에 눕는 덫) | 열린 쇠덫 | `tripwire_hook` |
 | `fx/time_warp` | 16×16 평면, 회전 | 보라 시계 문양 | `clock` |
 | `fx/guardian_totem` | 3D 권장(높이 약 1.5블록) | 돌 받침 위의 작은 종탑, 청록 문양 | `bell` |
+| `fx/blast_trap` | 3D(16×4×16 픽셀, 바닥에 눕힘, 표시 배율 0.7) | 쇠 압력판 위 붉은 화약통 2개와 심지, 가장자리 경고 줄무늬 | `tnt_minecart` |
+
+#### 궁극기 연출 (`resona:fx/ult/<name>`, ItemDisplay, `show` 동작)
+모두 비영속이며 `show` 가 크기·높이·회전을 보간한다(시작 배율 → `end_scale`, `ticks` 동안). 모델은 원점 중심, +Y 위, 블록 1칸 = 16픽셀 기준으로 만들고
+아래 "표시 배율"로 커진다. 발광(밝기 15) 고정. 모델이 없으면 괄호 안 바닐라 아이템이 같은 애니메이션으로 나온다.
+
+| 모델 | 형태·크기 | 연출(코드) | 설명 | 대체 |
+|---|---|---|---|---|
+| `fx/ult/titan_blade` | 3D, 길이 32px(2블록) 칼끝이 −Y | 배율 3.5→5.0, 높이 4에서 3.2 하강, 26틱 | 날 폭 6px 의 거대한 흑철 대검, 날에 붉은 공명 균열 무늬, 손잡이에 금 테 | `netherite_sword` |
+| `fx/ult/titan_crater` | 평면 32×32(바닥, 두께 0) | 배율 1→6, 40틱 | 방사형 균열 8갈래와 가장자리 붉은 빛, 가운데 검게 꺼진 땅 | `cracked_deepslate_tiles` |
+| `fx/ult/sky_bow` | 3D, 높이 32px, 정면 −Z | 배율 3→4, 높이 7, 180° 회전, 100틱 | 반투명 연두 공명의 활, 시위에 빛 화살 3개 | `bow` |
+| `fx/ult/arrow_sigil` | 평면 32×32(바닥) | 배율 1→7, 90° 회전, 100틱 | 원형 과녁 문양, 안쪽에 화살 표식 8개가 방사형, `uncommon` 녹색 | `target` |
+| `fx/ult/singularity_core` | 3D 구 16px | 배율 0.6→3.2, 720° 회전, 44틱 | 검은 핵과 보라 강착 원반(기울기 20°), 원반 바깥이 밝음 | `ender_eye` |
+| `fx/ult/singularity_ring` | 3D 고리 16px, 두께 2px | 3개를 반경 2.5에 배치, 배율 1→0.4, −540° 회전, 40틱 | 보라·흰 입자 띠가 감긴 얇은 고리(안쪽으로 빨려 드는 느낌) | `end_crystal` |
+| `fx/ult/grand_bell` | 3D, 높이 24px | 배율 2.5→4, 높이 6에서 3 하강, 45° 회전, 50틱 | 금색 대종, 표면에 RESONA 공명 고리 각인, 안쪽 추가 보임 | `bell` |
+| `fx/ult/toll_wave` | 평면 32×32(바닥) | 배율 1→8, 34틱 | 금빛 동심원 음파 세 겹, 바깥으로 갈수록 투명 | `gold_block` |
 
 ## 9. 한계
 - 공명 교차(60레벨 다른 직업 스킬 1개, 스킬 창 43번 칸)와 공명 각인(스킬 변형)은 아직 없다. 43번 칸은 비워 둔다.
-- 전직은 데이터와 `setSpecialization` 까지만 있고 전직 전용 스킬·패시브·전직 NPC 흐름은 없다.
-- 독(poison) 상태이상이 전투 모듈에 없어 독화살은 지속 피해 장판 + 약화로 표현한다.
+- 전직 변경 NPC(직업 교관)는 NPC 모듈이 `ClassService.openSpecChange(player)` 를 호출해야 한다. 그 전까지 이미 전직한 플레이어는 관리자 `setspec` 으로만 바꾼다.
+- 독(poison) 상태이상이 전투 모듈에 없어 독화살·독안개는 지속 피해 장판 + 약화로 표현한다.
 - 스킬 바 HUD 는 HUD 모듈 몫이다. 그 전까지 액션 바 대체 표시를 쓴다.
-- `growth` 는 직업 정체성용 소량 자동 상승이며 분배 포인트와 합산된다. 밸런스 시뮬레이션은 전직·패시브가 들어온 뒤 다시 맞춘다.
+- 밸런스는 시뮬레이션 기준이다: 대상은 한 마리 대표 상태(5마리 시나리오도 같은 상태 공유), 이동·회피·사거리 이탈 없음, 근접 거리 3·원거리 12 고정,
+  출혈 가동률 0.5, 확률은 결정적으로 분배, 아군 버프·치유·보호막 가치는 DPS 에 넣지 않는다(찬가자·수호자 DPS 가 낮은 이유). 궁극기는 자동 스킬 바에 잘 들지 않아 표 수치에 거의 없다.
+- 힘·민첩 직업은 주 능력치가 공명력을 늘리지 않아 중간 레벨에서 공명력이 모자란다. 선봉·추적자 전직 패시브의 "기본 공격 적중 시 공명력" 이 이를 메운다(능력치 체계 자체는 손대지 않음).
+- 파공자·선무사는 전직 스킬·궁극기·특성이 아직 없다. 검증기는 이런 직업을 경고하지 않고, 밸런스 테스트 밴드에서도 뺀다(표에는 "not tuned" 로 표시).

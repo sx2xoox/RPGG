@@ -1,0 +1,305 @@
+# 선무사 기본 스킬 8종. 기본값은 철선 기준, by_weapon.twin_fans 는 쌍선을 들었을 때 덮어쓴다.
+# 박자(tempo): 직전 스킬과 다른 스킬을 쓰면 1중첩, 같은 스킬이면 전부 끊김.
+
+wind_blade:
+  class: dancer
+  name: 바람날
+  description:
+    - 철선을 활짝 펴며 앞쪽을 넓게 쳐 낸다.
+    - 맞은 적은 조금 밀려난다.
+  material: feather
+  level: 1
+  cost: [10, 10, 9, 9, 8]
+  cooldown: [4, 4, 3.5, 3.5, 3]
+  aim: direction
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: item.armor.equip_elytra, volume: 0.8, pitch: 1.6, at: caster}
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 4.5, angle: 140}
+      coefficient: {base: 1.3, per_rank: 0.13}
+      hit: {particle: sweep_attack, count: 1}
+    - {type: knockback, area: {shape: cone, radius: 4.5, angle: 140}, strength: 0.35, vertical: 0.1}
+    - {type: particles, particle: dust, color: mythic, size: 1.2, shape: arc, radius: 3.8, angle: 140, points: 24, y: 1.0}
+    - {type: particles, particle: small_gust, shape: arc, radius: 3.0, angle: 140, points: 5, y: 1.0}
+  by_weapon:
+    twin_fans:
+      description:
+        - 부채 두 장을 던진다. 부채는 적을 꿰뚫고 끝에서 되돌아온다.
+        - 돌아오는 길에도 적을 벤다.
+      delivery:
+        type: projectile
+        speed: 1.6
+        pierce: -1
+        hit_radius: 0.7
+        max_distance: 12
+        count: 2
+        spread: 14
+        return: true                                 # [E3]
+        trail: {particle: cherry_leaves, count: 1, spread: 0.1}
+        display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
+      actions:                                       # 두 장 × 왕복 = 한 대상 최대 4타. 0.6 이면 2.4/3초로 다른 직업 주력기의 두 배
+        - type: damage
+          target: primary
+          coefficient: {base: 0.4, per_rank: 0.04}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.5, pitch: 1.8}
+
+fan_step:
+  class: dancer
+  name: 선보
+  description:
+    - 부채를 접고 앞으로 미끄러지듯 나아간다.
+    - 지나친 적은 피해를 입고 느려진다. 도착하면 잠시 빨라진다.
+  material: phantom_membrane
+  level: 1
+  cost: [12, 11, 11, 10, 10]
+  cooldown: [8, 7.5, 7, 6.5, 6]
+  aim: direction
+  delivery:
+    type: dash
+    distance: 6
+    ticks: 5
+    lift: 0.05
+    hit_radius: 1.4
+    trail: {particle: cherry_leaves, count: 2, spread: 0.2, y: 0.6}
+    path:
+      - type: damage
+        target: primary
+        coefficient: {base: 0.9, per_rank: 0.09}
+        hit: {particle: sweep_attack, count: 1}
+      - {type: status, target: primary, effect: chill, duration: 2}
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: entity.breeze.slide, volume: 0.9, pitch: 1.4, at: caster}
+  actions:
+    - {type: status, target: self, effect: haste, duration: 2.5}
+    - {type: particles, particle: small_gust, shape: burst, count: 6, spread: 0.6, y: 0.5}
+
+deflect:
+  class: dancer
+  name: 가림새
+  description:
+    - 철선을 접어 앞을 가린다. 잠시 받는 피해가 크게 줄어든다.
+    - 그동안 처음 맞은 공격은 되받아 친다. 반격한 적은 약해지고 잠깐 기절한다.
+  material: iron_trapdoor
+  level: 3
+  cost: [12, 12, 11, 11, 10]
+  cooldown: [10, 9.5, 9, 8.5, 8]
+  aim: self
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: item.shield.block, volume: 0.6, pitch: 1.8, at: caster}
+  actions:
+    - type: guard                                    # [E11]
+      duration: [1.2, 1.2, 1.3, 1.3, 1.4]
+      reduction: 0.8
+      counter_range: 6
+      max_counters: 1
+      counter:                                       # origin = 시전자, direction = 가해자 쪽
+        - type: damage
+          area: {shape: cone, radius: 4, angle: 120}
+          coefficient: {base: 1.7, per_rank: 0.17}
+          hit: {particle: sweep_attack, count: 2}
+        - {type: status, area: {shape: cone, radius: 4, angle: 120}, effect: weaken, duration: 3}
+        - {type: status, area: {shape: cone, radius: 4, angle: 120}, effect: stun, duration: 0.5}
+        - {type: status, target: self, effect: tempo}                     # 반격 성공 = 박자 +1
+        - {type: particles, particle: dust, color: mythic, size: 1.4, shape: arc, radius: 3.4, angle: 120, points: 22, y: 1.0}
+        - {type: sound, sound: entity.breeze.deflect, volume: 1.0, pitch: 1.2}
+    - {type: particles, particle: dust, color: physical, size: 1.0, shape: arc, radius: 1.0, angle: 140, points: 12, y: 1.2}
+  by_weapon:
+    twin_fans:
+      description:
+        - 부채 두 장으로 바람을 일으켜 주변 아군에게 보호막을 씌운다.
+        - 가까운 적은 바람에 밀려난다.
+      # 10초마다 0.8 + 5% 면 울림사제 보호의 울림(18초→14초)보다 초당 보호막이 많다. 재사용을 늘리고 양을 줄였다.
+      cooldown: [14, 13.5, 13, 12.5, 12]
+      actions:
+        - type: shield
+          area: {radius: 6}
+          coefficient: {base: 0.6, per_rank: 0.06}
+          percent: {base: 0.04, per_rank: 0.005}
+          duration: 4
+          hit: {particle: small_gust, count: 2}
+        - {type: knockback, area: {radius: 3, at: caster}, strength: 0.7, vertical: 0.2}
+        - {type: particles, particle: gust, shape: ring, radius: 2.5, points: 6, y: 0.8}
+        - {type: sound, sound: entity.wind_charge.wind_burst, volume: 0.7, pitch: 1.3}
+
+whirling_petals:
+  class: dancer
+  name: 꽃잎 회오리
+  description:
+    - 부채를 한 번 크게 돌려 꽃잎 섞인 바람을 몸에 두른다.
+    - 바람은 4초 동안 따라다니며 주변의 적을 베고, 곁의 아군을 빠르게 한다.
+  # 집중형 제자리 회전은 선봉 소용돌이와 같은 기술이다. 선무사는 회오리를 두른 채 다른 동작을 이어 가야
+  # 박자가 쌓이므로, 시전자를 묶지 않는 따라다니는 장판으로 바꿨다.
+  material: pink_petals
+  level: 6
+  cost: [18, 17, 16, 15, 15]
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: self
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+  actions:
+    - type: zone
+      radius: 3.5
+      duration: 4
+      interval: 10
+      follow: true
+      limit: 1
+      ring: {particle: cherry_leaves, size: 1.0, y: 0.6}
+      actions:
+        - type: damage
+          coefficient: {base: 0.25, per_rank: 0.03}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: status, who: allies, effect: haste, duration: 1}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 2.8, points: 10, y: 1.0}
+        - {type: sound, sound: entity.breeze.whirl, volume: 0.4, pitch: 1.6}
+
+gale_verse:
+  class: dancer
+  name: 순풍가
+  description:
+    - 짧은 노래와 함께 부채질해 아군 하나와 자신에게 순풍을 보낸다.
+    - 둘 다 빨라지고, 아군은 공명력을 조금 되찾는다. 박자가 셋 이상이면 아군이 주는 피해도 늘어난다.
+  material: sugar
+  level: 10
+  cost: [20, 19, 18, 17, 16]
+  cooldown: [20, 19, 18, 17, 16]
+  aim: ally
+  range: 20
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+  actions:
+    - {type: status, target: primary, effect: haste, duration: [5, 5, 6, 6, 7]}
+    - {type: status, target: self, effect: haste, duration: [5, 5, 6, 6, 7]}
+    - {type: mana, target: primary, percent: {base: 0.08, per_rank: 0.005}}       # 기존 직업에 없는 지원 축
+    - {type: status, target: primary, effect: empower, duration: [5, 5, 6, 6, 7], when: {status: tempo, of: caster, min_stacks: 3}}
+    # 치유(재생)는 뺐다: 울림사제의 몫. 자신 강화도 뺐다: 박자(+15%)와 겹쳐 선무사 혼자 +30% 가 상시가 된다.
+    - {type: particles, particle: cherry_leaves, shape: spiral, radius: 0.8, height: 2.2, turns: 2, points: 24, at: primary, y: 0}
+    - {type: sound, sound: block.note_block.flute, volume: 1.0, pitch: 1.4, at: primary}
+
+north_wind:
+  class: dancer
+  name: 삭풍
+  description:
+    - 철선을 크게 휘둘러 앞으로 찬바람을 몰아친다.
+    - 맞은 적은 냉기 피해를 입고 얼어붙기 시작하며 멀리 밀려난다.
+  material: blue_ice
+  level: 14
+  cost: [22, 21, 20, 19, 18]
+  cooldown: [14, 13.5, 13, 12.5, 12]
+  aim: direction
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 8, angle: 70}
+      coefficient: {base: 1.3, per_rank: 0.13}
+      element: frost
+      hit: {particle: snowflake, count: 8}
+    - {type: status, area: {shape: cone, radius: 8, angle: 70}, effect: chill, duration: 4, stacks: 2}
+    - {type: knockback, area: {shape: cone, radius: 8, angle: 70}, strength: 0.5, vertical: 0.2}   # 철선은 근접 계열: 멀리 밀면 반격·바람날이 닿지 않는다
+    - {type: particles, particle: snowflake, shape: arc, radius: 6, angle: 70, points: 30, speed: 0.1, y: 1.0}
+    - {type: sound, sound: entity.breeze.wind_burst, volume: 0.9, pitch: 0.8}
+  by_weapon:
+    twin_fans:
+      description:
+        - 부채 두 장을 맞부딪쳐 천천히 나아가는 찬 회오리를 보낸다.
+        - 회오리에 닿은 적은 냉기 피해를 입고, 끝에서 회오리가 흩어지며 주변을 얼린다.
+      delivery:
+        type: projectile
+        speed: 0.7
+        pierce: -1
+        hit_radius: 1.6
+        max_distance: 14
+        detonate: true
+        trail: {particle: snowflake, count: 4, spread: 0.6}
+        display: {model: fx/tornado, material: white_wool, scale: 1.2, spin: true}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 0.9, per_rank: 0.09}
+          element: frost
+          hit: {particle: snowflake, count: 6}
+        - {type: status, target: primary, effect: chill, duration: 3}
+      # detonate 지점(끝·벽) 전용 추가 동작 — [E3] detonate_actions
+      detonate_actions:
+        - type: damage
+          area: {radius: 3}
+          coefficient: {base: 0.5, per_rank: 0.05}
+          element: frost
+          hit: {particle: snowflake, count: 4}
+        - {type: status, area: {radius: 3}, effect: chill, duration: 3}
+        - {type: particles, particle: gust, shape: burst, count: 3, spread: 1.0, y: 0.8}
+
+rhythm_circle:
+  class: dancer
+  name: 장단 마당
+  description:
+    - 지정한 곳에 장단을 깐다. 하나만 유지된다.
+    - 안의 아군은 발걸음이 빨라지고, 적은 매초 피해를 입고 약해진다.
+    - 시전자가 마당 안에 있으면 매초 박자가 쌓인다.
+  material: note_block
+  level: 18
+  cost: [28, 27, 26, 25, 24]
+  cooldown: [28, 27, 26, 25, 24]
+  aim: ground
+  range: 12
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: block.note_block.bell, volume: 0.9, pitch: 1.2, at: origin}
+  actions:
+    - type: zone
+      radius: 6
+      duration: [8, 8, 9, 9, 10]
+      interval: 20
+      limit: 1
+      ring: {particle: dust, color: mythic, size: 1.2, y: 0.15}
+      actions:
+        # 치유 + 강화 장판은 울림사제 공명 찬가(반경 6, 8→10초, 치유 + 강화 2초)와 같은 스킬이라 뺐다.
+        - {type: status, who: allies, effect: haste, duration: 2}
+        - {type: damage, coefficient: {base: 0.25, per_rank: 0.03}, hit: {particle: sweep_attack, count: 1}}
+        - {type: status, effect: weaken, duration: 2}
+        - {type: status, target: self, effect: tempo, when: {caster_within: 6}}     # [E6]
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 5, points: 16, y: 0.4}
+        - {type: sound, sound: block.note_block.hat, volume: 0.5, pitch: 1.4}
+
+grand_finale:
+  class: dancer
+  name: 대무
+  description:
+    - 쌓인 박자를 모두 풀어 크게 한 번 춤춘다.
+    - 주변의 적에게 큰 피해를 주고, 아군에게 보호막을 씌운다. 박자가 많을수록 강하다.
+  material: firework_star
+  level: 24
+  cost: [26, 25, 24, 23, 22]
+  cooldown: [24, 23, 22, 21, 20]
+  aim: self
+  on_cast:
+    - {type: sound, sound: block.note_block.chime, volume: 1.0, pitch: 0.8, at: caster}
+  actions:
+    - type: damage
+      area: {radius: 5, at: caster}
+      coefficient: {base: 1.4, per_rank: 0.14}
+      scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}    # [E7]
+      hit: {particle: sweep_attack, count: 2}
+    - type: shield
+      area: {radius: 8}
+      coefficient: {base: 0.6, per_rank: 0.06}
+      percent: 0.04
+      duration: 6
+      scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+      hit: {particle: cherry_leaves, count: 4}
+    - {type: remove_status, target: self, effect: tempo}                     # [E7] 마지막에 소모
+    - {type: particles, particle: cherry_leaves, shape: sphere, radius: 4, points: 60, speed: 0.05, y: 1.0}
+    - {type: particles, particle: dust, color: mythic, size: 1.8, shape: ring, radius: 5, points: 30, y: 0.2}
+    - {type: sound, sound: entity.breeze.wind_burst, volume: 1.0, pitch: 1.2}

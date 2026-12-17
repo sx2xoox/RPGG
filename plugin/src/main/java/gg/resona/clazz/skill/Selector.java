@@ -14,9 +14,15 @@ package gg.resona.clazz.skill;
  * @param max     maximum entities affected (nearest first)
  * @param includeSelf allies selections include the caster
  * @param lineOfSight require an unobstructed line from the area centre to the target
+ * @param offset  CIRCLE only: centre moved this many blocks forward along the horizontal aim (a whip tip)
  */
 public record Selector(Target target, Who who, Shape shape, double radius, double angle, double length, double width,
-                       Anchor anchor, int max, boolean includeSelf, boolean lineOfSight) {
+                       Anchor anchor, int max, boolean includeSelf, boolean lineOfSight, double offset) {
+
+    public Selector(Target target, Who who, Shape shape, double radius, double angle, double length, double width,
+                    Anchor anchor, int max, boolean includeSelf, boolean lineOfSight) {
+        this(target, who, shape, radius, angle, length, width, anchor, max, includeSelf, lineOfSight, 0);
+    }
 
     public enum Target { PRIMARY, SELF, AREA }
 
@@ -37,7 +43,7 @@ public record Selector(Target target, Who who, Shape shape, double radius, doubl
     }
 
     public Selector withWho(Who w) {
-        return new Selector(target, w, shape, radius, angle, length, width, anchor, max, includeSelf, lineOfSight);
+        return new Selector(target, w, shape, radius, angle, length, width, anchor, max, includeSelf, lineOfSight, offset);
     }
 
     public boolean isArea() {
@@ -47,7 +53,8 @@ public record Selector(Target target, Who who, Shape shape, double radius, doubl
     /** Horizontal reach used to size the spatial query. */
     public double reach() {
         return switch (shape) {
-            case CIRCLE, CONE -> radius;
+            case CIRCLE -> radius + Math.abs(offset);
+            case CONE -> radius;
             case LINE -> length;
         };
     }

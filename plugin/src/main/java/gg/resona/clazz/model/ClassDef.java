@@ -22,6 +22,7 @@ import java.util.Map;
  * @param skills         base skills in unlock order
  * @param startingSkills skills granted at rank 1 for free and equipped on creation
  * @param specs          specializations unlocked at {@link #SPEC_LEVEL}
+ * @param ultimate       class ultimate skill id (level {@link #ULTIMATE_LEVEL}), null when the class has none
  */
 public record ClassDef(
         String id,
@@ -39,9 +40,11 @@ public record ClassDef(
         List<KitEntry> kit,
         List<String> skills,
         List<String> startingSkills,
-        Map<String, SpecDef> specs
+        Map<String, SpecDef> specs,
+        String ultimate
 ) {
     public static final int SPEC_LEVEL = 30;
+    public static final int ULTIMATE_LEVEL = 50;
 
     /** Inline emblem glyph (9×9). */
     public String inlineIcon() {

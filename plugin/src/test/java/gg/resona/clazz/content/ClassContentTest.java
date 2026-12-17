@@ -13,7 +13,6 @@ import gg.resona.core.content.ContentIssues;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -44,7 +43,21 @@ class ClassContentTest {
             assertFalse(def.weapons().isEmpty(), def.id());
             for (String id : def.startingSkills()) assertEquals(1, c.skills.get(id).level(), id);
         }
-        assertEquals(32, c.skills.size());
+        long base = c.skills.values().stream().filter(s -> s.isBase() && !s.tags().contains(ClassContentValidator.ULTIMATE_TAG)).count();
+        assertEquals((long) ClassContentValidator.BASE_SKILLS_PER_CLASS * c.classes.size(), base);
+        for (String id : BundledClassContent.ADVANCED_CLASSES) {
+            ClassDef def = c.classes.get(id);
+            assertNotNull(def.ultimate(), def.id());
+            for (var sp : def.specs().values()) {
+                assertEquals(3, sp.skills().size(), sp.id());
+                for (int i = 0; i < 3; i++) {
+                    SkillDef sk = c.skills.get(sp.skills().get(i));
+                    assertEquals(gg.resona.clazz.model.SpecDef.SKILL_LEVELS.get(i), sk.level(), sk.id());
+                    assertEquals(sp.id(), sk.spec(), sk.id());
+                }
+                assertFalse(sp.passive().isEmpty(), sp.id());
+            }
+        }
     }
 
     @Test
@@ -67,7 +80,10 @@ class ClassContentTest {
             }
             assertTrue(s.cost().nonIncreasing(), s.id());
             assertTrue(s.cooldown().nonIncreasing(), s.id());
-            assertTrue(s.isBase(), s.id());
+            if (s.spec() != null) {
+                ClassDef owner = c.classes.get(s.classId());
+                assertTrue(owner.specs().containsKey(s.spec()), s.id());
+            }
         }
     }
 
@@ -128,30 +144,9 @@ class ClassContentTest {
         assertTrue(dot.dot());
     }
 
+    /** Every action including nested, wrapped, delivery and weapon-variant ones (the validator's walk). */
     static List<SkillAction> allActions(SkillDef s) {
-        List<SkillAction> out = new ArrayList<>();
-        walk(s.onCast(), out);
-        walk(s.actions(), out);
-        switch (s.delivery()) {
-            case Delivery.Dash d -> walk(d.pathActions(), out);
-            case Delivery.Blink b -> walk(b.departActions(), out);
-            default -> {
-            }
-        }
-        return out;
-    }
-
-    private static void walk(List<SkillAction> actions, List<SkillAction> out) {
-        for (SkillAction a : actions) {
-            out.add(a);
-            switch (a) {
-                case SkillAction.Zone z -> walk(z.actions(), out);
-                case SkillAction.Delay d -> walk(d.actions(), out);
-                case SkillAction.Chain ch -> walk(ch.actions(), out);
-                default -> {
-                }
-            }
-        }
+        return ClassContentValidator.flatten(s);
     }
 
     @Test

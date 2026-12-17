@@ -23,7 +23,7 @@ import java.util.function.Predicate;
 /** Parses {@code content/items/*.yml}. See docs/modules/item.md for the format. */
 public final class ItemDefParser implements ContentParser<ItemDef> {
 
-    private static final Set<String> CLASSES = Set.of("vanguard", "seeker", "arcanist", "cantor");
+    private static final Set<String> CLASSES = Set.of("vanguard", "seeker", "arcanist", "cantor", "lasher", "dancer");
 
     private final Predicate<String> materialExists;
 

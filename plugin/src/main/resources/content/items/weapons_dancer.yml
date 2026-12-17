@@ -1,0 +1,212 @@
+# RESONA item content. Format: docs/modules/item.md
+# 선무사 무기 2계열 x 8구간. 설계: docs/modules/clazz_new_classes.md §6.
+# 철선(피해 100%, 물리 피해 %) / 쌍선(90%, 재사용 대기 감소). 피해 배율은 WeaponType.damageFactor.
+# 운반체는 모델이 없을 때만 보인다. 우클릭 동작이 없거나(가죽·깃털·종이) 막혀 있는(괭이) 재질만 쓴다.
+
+war_fan_fields:
+  name: 수련생의 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [1, 11]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 부채살 다섯 개 중 두 개는 나무다. 돈이 모자랐던 모양이다.
+  tags: [weapon, fields]
+
+war_fan_rustwood:
+  name: 녹철살 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [12, 24]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 녹슨 톱니바퀴 살을 펴서 만들었다. 접을 때마다 끼익 소리가 난다.
+  tags: [weapon, rustwood]
+
+war_fan_dunes:
+  name: 사구 놋쇠 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [25, 39]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 사구 상인들이 햇볕 가리개로 팔던 놋쇠 부채. 칼을 막는 데 더 많이 쓰였다.
+  tags: [weapon, dunes]
+
+war_fan_tundra:
+  name: 서리깃 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [40, 54]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 살 끝에 서리 깃을 달았다. 부치면 입김이 하얗게 보인다.
+  tags: [weapon, tundra]
+
+war_fan_mire:
+  name: 잿빛 장례 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [55, 69]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 늪 장례 행렬 맨 앞에서 재를 쫓던 부채. 아직도 그을음 냄새가 난다.
+  tags: [weapon, mire]
+
+war_fan_deep:
+  name: 공허강철 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [70, 84]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 펴면 안쪽 면이 아무것도 비추지 않는다. 그래서 막아 낸 칼날도 보이지 않는다.
+  tags: [weapon, deep]
+
+war_fan_belfry:
+  name: 종지기 의장 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [85, 99]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 기사단 의장대 부채잡이의 것. 살마다 타종 순서가 새겨져 있다.
+  tags: [weapon, belfry]
+
+war_fan_resonant:
+  name: 공명의 철선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [100, 150]
+  rarity: rolled
+  material: feather
+  sell_value: 12
+  implicits: [implicit_war_fan]
+  random_drop: true
+  flavor: 접힌 채로 받아 내고, 받아 낸 다음에 편다. 살 사이에 박힌 공명편이 그때마다 한 음씩 낸다. 음은 매번 다르다.
+  tags: [weapon, resonant]
+
+twin_fans_fields:
+  name: 들꽃 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [1, 11]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 들판 축제 때 아이들이 들고 돌던 부채. 한 장은 언니 것이었다.
+  tags: [weapon, fields]
+
+twin_fans_rustwood:
+  name: 톱니살 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [12, 24]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 부채살 대신 얇은 톱니를 끼웠다. 던지면 돌면서 운다.
+  tags: [weapon, rustwood]
+
+twin_fans_dunes:
+  name: 모래비단 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [25, 39]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 모래비단은 유리 가루를 섞어 짠다. 해가 들면 부채가 먼저 반짝인다.
+  tags: [weapon, dunes]
+
+twin_fans_tundra:
+  name: 눈꽃 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [40, 54]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 눈꽃 무늬를 오려 냈다. 그 구멍으로 바람이 휘파람을 분다.
+  tags: [weapon, tundra]
+
+twin_fans_mire:
+  name: 불씨 비단 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [55, 69]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 불씨를 머금은 비단. 던질 때 꼬리처럼 재가 날린다.
+  tags: [weapon, mire]
+
+twin_fans_deep:
+  name: 심연 비늘 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [70, 84]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 심연 물고기 비늘을 이어 붙였다. 돌아올 때 미끄러운 소리가 난다.
+  tags: [weapon, deep]
+
+twin_fans_belfry:
+  name: 종탑 무희의 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [85, 99]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 종탑 축일 무희들이 쓰던 쌍선. 교단이 축일을 없앤 뒤 몇 벌만 남았다.
+  tags: [weapon, belfry]
+
+twin_fans_resonant:
+  name: 공명의 쌍선
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [100, 150]
+  rarity: rolled
+  material: paper
+  sell_value: 12
+  implicits: [implicit_twin_fans]
+  random_drop: true
+  flavor: 두 장이 서로를 부르며 돌아온다. 한 장만 던지면 다른 한 장이 손에서 떤다.
+  tags: [weapon, resonant]

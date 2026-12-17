@@ -2,6 +2,9 @@ package gg.resona.clazz.content;
 
 import gg.resona.clazz.model.ClassDef;
 import gg.resona.clazz.skill.SkillDef;
+import gg.resona.clazz.talent.TalentGraph;
+import gg.resona.clazz.talent.TalentNode;
+import gg.resona.clazz.talent.TalentParser;
 import gg.resona.combat.status.StatusEffectDef;
 import gg.resona.core.content.ContentContext;
 import gg.resona.core.content.ContentIssues;
@@ -26,19 +29,23 @@ import java.util.stream.Stream;
  * item and status-effect content for cross references. Sounds are not checked here (no server registry);
  * the test server run covers them.
  */
-final class BundledClassContent {
+public final class BundledClassContent {
 
     static final Path ROOT = Path.of("src/main/resources/content");
 
-    final ContentIssues issues = new ContentIssues();
-    final Map<String, ItemDef> items;
-    final Map<String, StatusEffectDef> effects;
-    final Map<String, ClassDef> classes;
-    final Map<String, SkillDef> skills;
+    /** Classes with authored level-30+ content (spec skills, passives, ultimate, talents). */
+    public static final java.util.List<String> ADVANCED_CLASSES = java.util.List.of("vanguard", "seeker", "arcanist", "cantor");
+
+    public final ContentIssues issues = new ContentIssues();
+    public final Map<String, ItemDef> items;
+    public final Map<String, StatusEffectDef> effects;
+    public final Map<String, ClassDef> classes;
+    public final Map<String, SkillDef> skills;
+    public final Map<String, TalentNode> talents;
 
     private static BundledClassContent cached;
 
-    static synchronized BundledClassContent get() {
+    public static synchronized BundledClassContent get() {
         if (cached == null) cached = new BundledClassContent();
         return cached;
     }
@@ -53,7 +60,9 @@ final class BundledClassContent {
         FxParser fx = new FxParser(key -> true);
         classes = load("classes", new ClassParser(fx), ctx, issues);
         skills = load("skills", new SkillParser(fx), ctx, issues);
+        talents = load("talents", new TalentParser(), ctx, issues);
         ClassContentValidator.validate(classes, skills, items::get, effects::containsKey, BundledClassContent::materialOk, issues);
+        ClassContentValidator.validateTalents(classes, skills, talents.values(), effects::containsKey, TalentGraph.Rules.DEFAULT, issues);
     }
 
     /** Unit tests have no server registries, so {@code Material#isItem} is unavailable; the server run checks it. */

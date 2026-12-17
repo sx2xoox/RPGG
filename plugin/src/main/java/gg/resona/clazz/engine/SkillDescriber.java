@@ -32,12 +32,20 @@ public final class SkillDescriber {
 
     /** Cost / cooldown / cast-time line values. {@code rank} 0 previews rank 1. */
     public static List<Component> header(SkillDef s, int rank, boolean showNext, long cooldownMillis, long nextCooldownMillis) {
+        return header(s, rank, showNext, cooldownMillis, nextCooldownMillis, 1);
+    }
+
+    /** As {@link #header(SkillDef, int, boolean, long, long)} with the character's mana cost factor (talents). */
+    public static List<Component> header(SkillDef s, int rank, boolean showNext, long cooldownMillis, long nextCooldownMillis,
+                                         double costFactor) {
         int r = Math.max(1, rank);
         int n = Math.min(Scaled.MAX_RANK, r + 1);
         boolean next = showNext && rank >= 1 && rank < Scaled.MAX_RANK;
         List<Component> out = new ArrayList<>();
-        double cost = s.cost().at(r);
-        out.add(line("clazz.desc.cost", pair(cost, s.cost().at(n), NUM, next && cost != s.cost().at(n))));
+        double f = Math.clamp(costFactor, 0, 1);
+        double cost = s.cost().at(r) * f;
+        double nextCost = s.cost().at(n) * f;
+        out.add(line("clazz.desc.cost", pair(cost, nextCost, NUM, next && cost != nextCost)));
         out.add(line("clazz.desc.cooldown", pair(cooldownMillis / 1000.0, nextCooldownMillis / 1000.0, SEC, next && cooldownMillis != nextCooldownMillis)));
         if (s.delivery() instanceof Delivery.Channel ch) {
             out.add(line("clazz.desc.channel", pair(ch.duration().at(r), ch.duration().at(n), SEC, next && changes(ch.duration(), r, n)),
@@ -65,9 +73,11 @@ public final class SkillDescriber {
                 if (p.count() * p.volleys() > 1) add(out, seen, line("clazz.desc.projectiles", Component.text(p.count() * p.volleys())));
                 if (p.pierce() < 0) add(out, seen, Messages.item("clazz.desc.pierce_all"));
                 else if (p.pierce() > 0) add(out, seen, line("clazz.desc.pierce", Component.text(p.pierce())));
+                if (p.returns()) add(out, seen, Messages.item("clazz.desc.returns"));
             }
             case Delivery.Dash d -> {
-                add(out, seen, line(d.backward() ? "clazz.desc.dash_back" : "clazz.desc.dash", Component.text(Formats.decimal(d.distance()))));
+                String key = d.toTarget() ? "clazz.desc.dash_target" : d.backward() ? "clazz.desc.dash_back" : "clazz.desc.dash";
+                add(out, seen, line(key, Component.text(Formats.decimal(d.distance()))));
                 describe(d.pathActions(), r, n, next, out, seen, names, 0);
             }
             case Delivery.Leap l -> add(out, seen, Messages.item("clazz.desc.leap"));
@@ -79,6 +89,10 @@ public final class SkillDescriber {
             }
         }
         describe(s.actions(), r, n, next, out, seen, names, 0);
+        if (s.delivery() instanceof Delivery.Projectile p && !p.detonateActions().isEmpty()) {
+            add(out, seen, Messages.item("clazz.desc.detonate"));
+            describe(p.detonateActions(), r, n, next, out, seen, names, 1);
+        }
         return out;
     }
 
@@ -137,9 +151,51 @@ public final class SkillDescriber {
                 }
                 case SkillAction.Particles p -> null;
                 case SkillAction.Sound so -> null;
+                case SkillAction.Show sh -> null;
+                case SkillAction.RemoveStatus rs -> line("clazz.desc.remove_status", Component.text(names.name(rs.effect())));
+                case SkillAction.When w -> {
+                    Component cond = condition(w.condition(), names);
+                    for (Component inner : single(w.action(), r, n, next, names)) {
+                        add(out, seen, indent(indent, cond == null ? inner : Text.noItalic(cond.append(inner))));
+                    }
+                    yield null;
+                }
+                case SkillAction.ScaleByStacks sb -> {
+                    Component suffix = Messages.get("clazz.desc.scale_by_stacks", Text.ph("effect", names.name(sb.effect())),
+                            Text.ph("per", PCT.apply(sb.perStack())), Text.ph("max", sb.max()));
+                    for (Component inner : single(sb.action(), r, n, next, names)) add(out, seen, indent(indent, inner.append(suffix)));
+                    yield null;
+                }
+                case SkillAction.Guard g -> {
+                    add(out, seen, indent(indent, line("clazz.desc.guard",
+                            pair(g.duration().at(r), g.duration().at(n), SEC, next && changes(g.duration(), r, n)),
+                            Text.ph("reduction", PCT.apply(g.reduction())))));
+                    if (!g.counter().isEmpty() && g.maxCounters() > 0) {
+                        add(out, seen, indent(indent, line("clazz.desc.guard_counter", Component.text(g.maxCounters()),
+                                Text.ph("range", Formats.decimal(g.counterRange())))));
+                        describe(g.counter(), r, n, next, out, seen, names, depth + 1);
+                    }
+                    yield null;
+                }
             };
             if (c != null) add(out, seen, indent(indent, c));
         }
+    }
+
+    /** Lines of one wrapped action (no dedupe against the outer list). */
+    private static List<Component> single(SkillAction a, int r, int n, boolean next, EffectNames names) {
+        List<Component> tmp = new ArrayList<>();
+        describe(List.of(a), r, n, next, tmp, new LinkedHashSet<>(), names, 0);
+        return tmp;
+    }
+
+    private static Component condition(SkillAction.Condition c, EffectNames names) {
+        return switch (c) {
+            case SkillAction.Condition.HasStatus hs -> Messages.get(hs.ofCaster() ? "clazz.desc.when.caster_status" : "clazz.desc.when.status",
+                    Text.ph("effect", names.name(hs.effect())), Text.ph("n", hs.minStacks()));
+            case SkillAction.Condition.PreviousSkill ps -> Messages.get(ps.same() ? "clazz.desc.when.same" : "clazz.desc.when.different");
+            case SkillAction.Condition.CasterWithin cw -> Messages.get("clazz.desc.when.caster_within");
+        };
     }
 
     private static Component support(String key, Scaled coef, Scaled pct, int r, int n, boolean next) {

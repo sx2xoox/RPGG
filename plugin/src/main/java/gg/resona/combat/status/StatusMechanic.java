@@ -13,7 +13,7 @@ package gg.resona.combat.status;
  *   <li>FORTIFY: armor and resistance increase per stack.</li>
  *   <li>REGEN: fraction of max health healed per second per stack (when no potency is given).</li>
  *   <li>SHIELD: absorb amount as a fraction of the target's max health per stack, used when no explicit potency is given.</li>
- *   <li>STUN, FREEZE, SILENCE: unused.</li>
+ *   <li>STUN, FREEZE, SILENCE, ROOT: unused.</li>
  * </ul>
  */
 public enum StatusMechanic {
@@ -29,7 +29,9 @@ public enum StatusMechanic {
     SHIELD(false, false),
     REGEN(false, false),
     EMPOWER(false, false),
-    FORTIFY(false, false);
+    FORTIFY(false, false),
+    /** Cannot move or jump; may still attack and cast. Shares diminishing returns with stun/freeze. */
+    ROOT(true, false);
 
     private final boolean harmful;
     private final boolean damageOverTime;
@@ -52,8 +54,13 @@ public enum StatusMechanic {
         return this == STUN || this == FREEZE;
     }
 
+    /** Subject to diminishing returns and control resistance (control effects and root). */
+    public boolean diminished() {
+        return control() || this == ROOT;
+    }
+
     /** Changes vanilla movement/jump/attack-speed attributes. */
     public boolean affectsAttributes() {
-        return this == CHILL || this == STUN || this == FREEZE || this == HASTE;
+        return this == CHILL || this == STUN || this == FREEZE || this == HASTE || this == ROOT;
     }
 }

@@ -18,21 +18,31 @@ glyphs:
   screen.title.flourish_short.r: {gen: screen/title/flourish_short_r, ascent: 9}
   screen.speaker: {gen: screen/speaker, ascent: 11}                    # x -60, y 2 (dialogue name plate)
   screen.portrait.frame: {gen: screen/portrait_frame, ascent: -6}       # x -60, y 19
+  screen.wing: {gen: screen/wing, ascent: -6}                           # 52x105 side panel, x -57 / 182, y 19 (list screens)
   screen.portrait.unknown: {gen: screen/portrait_unknown, ascent: -10}  # x -56, y 23
   screen.banner.hp: {gen: screen/banner/hp, ascent: -5}                 # x -58, y 18
   screen.banner.rare: {gen: screen/banner/rare, ascent: -5}
   screen.banner.set: {gen: screen/banner/set, ascent: -5}
   screen.banner.uncommon: {gen: screen/banner/uncommon, ascent: -5}
+  screen.banner.legendary: {gen: screen/banner/legendary, ascent: -5}
+  screen.banner.mythic: {gen: screen/banner/mythic, ascent: -5}
   screen.emblem.arcanist: {gen: screen/emblem/arcanist, ascent: -27}    # banner x + 20, y 40 (16 px emblem)
   screen.emblem.cantor: {gen: screen/emblem/cantor, ascent: -27}
   screen.emblem.seeker: {gen: screen/emblem/seeker, ascent: -27}
   screen.emblem.vanguard: {gen: screen/emblem/vanguard, ascent: -27}
+  screen.emblem.lasher: {gen: screen/emblem/lasher, ascent: -27}
+  screen.emblem.dancer: {gen: screen/emblem/dancer, ascent: -27}
   # 32x32 class crests: base = card row 0 (y 19), @card2 = card rows 2-3 (y 55), @banner = on the
   # banner (x -46, y 32), @medal = inside the medallion (x 72, y 25)
   screen.crest.arcanist: {gen: screen/crest/arcanist, ascent: -6, variants: &crest {card2: {ascent: -42}, banner: {ascent: -19}, medal: {ascent: -12}}}
   screen.crest.cantor: {gen: screen/crest/cantor, ascent: -6, variants: *crest}
   screen.crest.seeker: {gen: screen/crest/seeker, ascent: -6, variants: *crest}
   screen.crest.vanguard: {gen: screen/crest/vanguard, ascent: -6, variants: *crest}
+  screen.crest.lasher: {gen: screen/crest/lasher, ascent: -6, variants: *crest}
+  screen.crest.dancer: {gen: screen/crest/dancer, ascent: -6, variants: *crest}
+  # character slots without a class (select screen cards): empty = new character, locked = slot not unlocked
+  screen.crest.empty: {gen: screen/crest/empty, ascent: -6, variants: *crest}
+  screen.crest.locked: {gen: screen/crest/locked, ascent: -6, variants: *crest}
   screen.medallion: {gen: screen/medallion, ascent: -5}                 # 46x46 at x 65, y 18
   screen.medallion.danger: {gen: screen/medallion_danger, ascent: -5}
   screen.facts: {gen: screen/facts, ascent: -19}                        # 228x37 at x 2, y 32 (lines 34, 46, 58)

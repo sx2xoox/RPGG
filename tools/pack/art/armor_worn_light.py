@@ -36,21 +36,21 @@ pppppppp
 pppppppp pppppppp pppppppp
 qqqqqqqq qqqqqqqq qqqqqqqq
 qqrqqqqq qqqqqqqq qqqqqqqq
-qqqrqqqq qq....qq qqqrrqqq
-qqqqrqqq q......q qqqrrqqq
+qqqrqqqq qq....qq qqqqqqqq
+qqqqrqqq q......q qqqqqqqq
 rqqqqrqq q......q qqqqqqqq
 rrqqqqrq r......r rrqqqqrr
 rrrrrrrr r......r rrrrrrrr
 """,
         hat="""
-.w...... ........ ......w.
-.ww..... ........ .....ww.
-..vww... ........ ...wwv..
-....vw.. ........ ..wv....
-......v. ........ .v......
-........ ........ ........
-........ ........ ........
-........ ........ ........
+.w...... ........ ........ ........
+.ww..... ........ ........ ........
+..vww... ........ ........ ........
+....vw.. ........ ........ ........
+......v. ........ ........ ........
+........ ........ ........ ........
+........ ........ ........ ........
+........ ........ ........ ........
 """)
     w.body(
         top="""
@@ -62,9 +62,9 @@ rrrrrrrr r......r rrrrrrrr
         sides="""
 1111 11qqqq11 11111111
 2222 122qq221 22222222
-2222 12243221 22222222
-2222 12224221 22222222
-2222 12243221 22222222
+2222 12211221 22222222
+2222 122qq221 22222222
+2222 12211221 22222222
 2222 12222221 22222222
 2222 22222222 22222222
 3333 33333333 33333333
@@ -85,14 +85,14 @@ pppp
 pppp pppp qqqq pppp
 qqqq qqqq qqqq qqqq
 qqqq qqqq rrrr qqqq
-qqrq qqqq rrrr qrqq
-qqrq qqqq rrrr qrqq
+qqqq qqqq rrrr qqqq
+qqqq qqqq rrrr qqqq
 qqqq qqqq rrrr qqqq
 qqqq qqqq rrrr qqqq
 rrrr rrrr rrrr rrrr
 1111 1111 2222 1111
-2222 2442 3333 2222
-2222 2422 3333 2222
+3333 3333 4444 3333
+2222 2222 3333 2222
 3333 3333 4444 3333
 """)
     w.boots(
@@ -112,7 +112,7 @@ rrrr rrrr rrrr rrrr
 .... .... .... ....
 1111 1111 1111 1111
 3333 3333 3333 3333
-2222 2442 3333 2222
+2222 2222 3333 2222
 2222 2222 3333 2222
 4444 4444 4444 4444
 """)
@@ -129,7 +129,7 @@ bbbb bbbacbbb bbbbbbbb
 2222 22222222 22222222
 2222 22222222 22222222
 2222 22222222 22222222
-3333 33433433 33333333
+3333 33333333 33333333
 """)
     w.legs(
         top="""
@@ -145,7 +145,7 @@ bbbb bbbacbbb bbbbbbbb
 2222 2222 3333 2222
 2222 2222 3333 2222
 pppp pppp qqqq pppp
-qqqq qrqq rrrr qqqq
+qqqq qqqq rrrr qqqq
 2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
@@ -302,16 +302,16 @@ HHHH HHHH HHHH HHHH
 
 # ============================================================================================= dunes
 def dunes(W):
+    from armor_worn import wraps
     k = {"p": "parch.4", "q": "parch.3", "r": "parch.2", "s": "parch.1",
          "1": "leather.3", "2": "leather.2", "3": "leather.1", "4": "leather.0",
          "a": "gold.4", "b": "gold.3", "c": "gold.2",
          "x": "cyan.4", "y": "cyan.2", "e": "parch.5"}
-    from armor_worn import diag
     w = W("dunes_light", k,
           "Sand wraps: parch cloth wound in diagonal turns over the head, body, sleeves and shins, a face veil\n"
           "over nose and mouth, a chain of gold coins with a glass bead hanging across the brow (hat shell),\n"
           "brown leather baldric and bracers, coin belt with glass beads.",
-          patterns={"W": diag(4, "p", "e", shade="q")})
+          patterns={"W": wraps("e", "p", "q")})
     w.head(
         top="""
 WWWWWWWW
@@ -337,7 +337,7 @@ rrrrrrrr rrsrrsrr rrrrrrrr
 ........ ........ ........
 ........ ........ ........
 ........ a.b.b.a. ........
-.......a .c.xy.c. a.......
+.......a .c.xy.c. ........
 ........ ...cc... ........
 ........ ........ ........
 ........ ........ ........
@@ -471,19 +471,19 @@ def tundra(W):
 22222222 22222222 22222222
 22222222 2......2 22222222
 22222222 2......2 22222222
-22232222 3......3 22222222
-22223222 3......3 22222222
+22222222 3......3 22222222
+22222222 3......3 22222222
 ppqppqpp p......p ppqppqpp
 qqrqqrqq q......q qqrqqrqq
 """,
         hat="""
 ........ ........ ........
-......pq ppqppqpp qp......
-......qr q......q rq......
-......p. p......p .p......
-......q. q......q .q......
-......p. p......p .p......
-......q. qr....rq .q......
+......pq ppqppqpp ........
+......qr q......q ........
+......p. p......p ........
+......q. q......q ........
+......p. p......p ........
+......q. qr....rq ........
 ........ ........ ........
 """)
     w.body(
@@ -519,7 +519,7 @@ r.rr r.rr.rr. r.rr.rr.
 2222 2222 2222 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
-2232 2222 3333 2322
+2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
@@ -595,8 +595,8 @@ def mire(W):
          "x": "fire.2", "y": "fire.0", "z": "fire.1"}
     w = W("mire_light", k,
           "Mire stalker: soot-black leather hood whose shadowed face shows two ember eyes, tattered moss-green\n"
-          "scarf and hem wraps (xp ramp, ragged edges), soot leather with glowing ember running stitches along\n"
-          "every seam (fire ramp), moss shin wraps.")
+          "scarf and hem wraps (xp ramp, ragged edges), soot leather laced up the front with a glowing ember\n"
+          "cord and an ember-lit belt (fire ramp), moss cuff and shin wraps.")
     w.head(
         top="""
 22222222
@@ -611,8 +611,8 @@ def mire(W):
         sides="""
 11111111 11111111 11111111
 22222222 22222222 22222222
-22222222 2kkkkkk2 22232222
-22222222 2kkkkkk2 22232222
+22222222 2kkkkkk2 22222222
+22222222 2kkkkkk2 22222222
 22222222 3kxkkxk3 22222222
 22222222 3kkkkkk3 22222222
 pqppqppq pqpppqpp pqppqppq
@@ -630,11 +630,11 @@ pqppqppq
 pqpp pqpppqpp pqpppqpp
 qrqq qrqqqrqq qrqqqrqq
 r22r .r2yy2r. .r2222r.
-2222 222y2222 222y2222
-2222 2222y222 2222y222
-2222 222y2222 222y2222
-2222 2222y222 2222y222
-3333 333y3333 333y3333
+2222 222y2222 22222222
+2222 2222y222 22222222
+2222 222y2222 22222222
+2222 2222y222 22222222
+3333 333y3333 33333333
 4444 44zyyz44 44444444
 2222 22222222 22222222
 qpqq qpqqqpqq qpqqqpqq
@@ -650,11 +650,11 @@ r.rq .rq.r.rq r.rq.rq.
         sides="""
 1111 1111 2222 1111
 2222 2222 3333 2222
-2y22 2222 3333 22y2
 2222 2222 3333 2222
-2y22 2222 3333 22y2
 2222 2222 3333 2222
-2y22 2222 3333 22y2
+2222 2222 3333 2222
+2222 2222 3333 2222
+2222 2222 3333 2222
 3333 3333 3333 3333
 pqpp pqpp qqqq pqpp
 qrqq qrqq rrrr qrqq
@@ -678,7 +678,7 @@ qr.q .rqr r.rr qr.q
 .... .... .... ....
 pqpp pqpp qqqq pqpp
 qrqq qrqq rrrr qrqq
-2y22 2222 3333 22y2
+2222 2222 3333 2222
 3333 2112 3333 3333
 4444 4444 4444 4444
 """)
@@ -707,13 +707,13 @@ qrqq qrqq rrrr qrqq
         sides="""
 1111 1111 2222 1111
 2222 2222 3333 2222
-2y22 2222 3333 22y2
 2222 2222 3333 2222
-2y22 2222 3333 22y2
+2222 2222 3333 2222
+2222 2222 3333 2222
 2222 2112 3333 2222
-2y22 3223 3333 22y2
+2222 3223 3333 2222
 2222 2222 3333 2222
-2y22 2222 3333 22y2
+2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
 4444 4444 4444 4444
@@ -723,15 +723,15 @@ qrqq qrqq rrrr qrqq
 
 # ============================================================================================== deep
 def deep(W):
+    from armor_worn import wraps
     k = {"1": "vio.3", "2": "vio.2", "3": "vio.1", "4": "vio.0",
-         "p": "ink.4", "q": "ink.3", "r": "ink.2", "s": "ink.1",
+         "t": "ink.5", "p": "ink.4", "q": "ink.3", "r": "ink.2", "s": "ink.1",
          "x": "void.2", "y": "void.1"}
-    from armor_worn import diag
     w = W("deep_light", k,
           "Abyss skulker: violet leather hood with a shadowed face and two glowing void eyes, ink-black wraps\n"
           "wound in diagonal turns over the mouth, forearms and shins (ink ramp), rows of glowing void studs\n"
           "along the jerkin seams.",
-          patterns={"W": diag(4, "q", "p", shade="r")})
+          patterns={"W": wraps("t", "p", "r")})
     w.head(
         top="""
 22222222
@@ -784,9 +784,9 @@ WWWW WWWWWWWW WWWWWWWW
         sides="""
 1111 1111 2222 1111
 2222 2222 3333 2222
-2y22 2222 3333 22y2
 2222 2222 3333 2222
-2y22 2222 3333 22y2
+2222 2222 3333 2222
+2222 2222 3333 2222
 3333 3333 3333 3333
 WWWW WWWW qqqq WWWW
 WWWW WWWW qqqq WWWW
@@ -841,9 +841,9 @@ WWWW WWWWWWWW WWWWWWWW
         sides="""
 1111 1111 2222 1111
 2222 2222 3333 2222
-2y22 2222 3333 22y2
 2222 2222 3333 2222
-2y22 2xy2 3333 22y2
+2222 2222 3333 2222
+2222 2xy2 3333 2222
 2222 2yy2 3333 2222
 2222 2222 3333 2222
 WWWW WWWW qqqq WWWW

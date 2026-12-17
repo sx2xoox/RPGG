@@ -17,7 +17,11 @@ public enum WeaponType {
     STAFF("arcanist", 1.0),
     TOME("arcanist", 0.9),
     BELLHAMMER("cantor", 1.0),
-    BELLSTAFF("cantor", 0.85);
+    BELLSTAFF("cantor", 0.85),
+    WHIP("lasher", 1.0),
+    CHAIN_SICKLE("lasher", 0.9),
+    WAR_FAN("dancer", 1.0),
+    TWIN_FANS("dancer", 0.9);
 
     private final String classId;
     private final double damageFactor;

@@ -40,6 +40,8 @@ items:
   gui/class/seeker: {texture: {gen: gui/class/seeker}}
   gui/class/arcanist: {texture: {gen: gui/class/arcanist}}
   gui/class/cantor: {texture: {gen: gui/class/cantor}}
+  gui/class/lasher: {texture: {gen: gui/class/lasher}}
+  gui/class/dancer: {texture: {gen: gui/class/dancer}}
   gui/slot_helmet: {texture: {gen: gui/slot_helmet}}
   gui/slot_chest: {texture: {gen: gui/slot_chest}}
   gui/slot_legs: {texture: {gen: gui/slot_legs}}

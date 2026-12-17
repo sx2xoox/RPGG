@@ -93,7 +93,7 @@ public final class TextInputScreen {
             this.viewer = viewer;
         }
 
-        /** true (default) = panel covers the player inventory (limbo); false = inventory stays visible. */
+        /** true (default) = panel covers the player inventory (limbo); false = inventory stays visible. A viewer carrying items always gets the inventory variant. */
         public Builder coverInventory(boolean cover) {
             this.full = cover;
             return this;
@@ -156,6 +156,8 @@ public final class TextInputScreen {
 
         public TextInputScreen build() {
             Objects.requireNonNull(onSubmit, "onSubmit");
+            // the covering panel only works over an empty inventory: carried items would draw on top of its text
+            if (full && !inventoryEmpty(viewer)) full = false;
             if (confirmLabel == null) confirmLabel = Messages.get("ui.screen.confirm");
             if (cancelLabel == null) cancelLabel = Messages.get("ui.screen.cancel");
             return new TextInputScreen(this);
@@ -164,6 +166,11 @@ public final class TextInputScreen {
 
     public Player viewer() {
         return viewer;
+    }
+
+    private static boolean inventoryEmpty(Player p) {
+        for (ItemStack it : p.getInventory().getStorageContents()) if (it != null && !it.isEmpty()) return false;
+        return true;
     }
 
     InventoryView view() {
@@ -237,7 +244,8 @@ public final class TextInputScreen {
     private ItemStack subjectItem() {
         ItemStack base = b.subject != null ? b.subject.clone() : ItemStack.of(Material.PAPER);
         ItemBuilder ib = ItemBuilder.of(base);
-        if (b.subject == null) ib.model(Art.BLANK_MODEL);
+        // without a subject the inventory variant shows an info plate (hover = prompt) instead of an empty frame
+        if (b.subject == null) ib.model(b.full || b.prompt == null ? Art.BLANK_MODEL : "gui/info");
         ItemStack s = ib.hideVanillaTooltip().menuItem().build();
         // the rename field starts with the item's hover name: the typed text (or nothing)
         s.setData(DataComponentTypes.CUSTOM_NAME, Component.text(text));

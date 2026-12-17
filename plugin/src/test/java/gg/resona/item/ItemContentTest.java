@@ -82,7 +82,7 @@ class ItemContentTest {
     void legendariesSetsAndMaterials() {
         long named = c.items.values().stream().filter(d -> d.rarity() == Rarity.LEGENDARY && d.setId() == null
                 && d.weaponType() != null && !d.uniqueAffixes().isEmpty()).count();
-        assertEquals(12, named);
+        assertEquals(18, named);
         c.items.values().stream().filter(d -> d.hasTag("named")).forEach(d -> assertFalse(d.flavor().isEmpty(), d.id()));
         assertEquals(4, c.sets.size());
         c.sets.values().forEach(s -> {

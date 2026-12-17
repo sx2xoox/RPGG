@@ -71,6 +71,11 @@ public final class Art {
 
     public static final int OPTION_X = 6;
 
+    /** Engraved side panel (52x105, y 19..123) for the empty wings of list screens; same image both sides. */
+    public static final String WING = "screen.wing";
+    public static final int WING_LEFT_X = -57;
+    public static final int WING_RIGHT_X = 182;
+
     /** Portrait frame (56x56) in the left wing, draw at x = {@link #PORTRAIT_X}; portrait art 48x48 inside. */
     public static final String PORTRAIT_FRAME = "screen.portrait.frame";
     public static final int PORTRAIT_X = -60;

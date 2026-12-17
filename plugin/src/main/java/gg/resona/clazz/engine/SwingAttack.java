@@ -1,0 +1,237 @@
+package gg.resona.clazz.engine;
+
+import gg.resona.clazz.model.ClassDef;
+import gg.resona.clazz.model.WeaponFamily;
+import gg.resona.clazz.skill.Delivery;
+import gg.resona.clazz.skill.Fx;
+import gg.resona.clazz.skill.Scaled;
+import gg.resona.clazz.skill.Selector;
+import gg.resona.clazz.skill.SkillAction;
+import gg.resona.clazz.skill.SkillDef;
+import gg.resona.combat.CombatService;
+import gg.resona.combat.Combatant;
+import gg.resona.combat.DamageRequest;
+import gg.resona.combat.DamageResult;
+import gg.resona.combat.DamageType;
+import gg.resona.combat.Element;
+import gg.resona.profile.PlayerSession;
+import gg.resona.stat.Stat;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Server-side swing basic attack ({@code basic: swing}: whips, sickles, war fans). Hits resolve instantly:
+ * a line from the eyes (first bodies along the ray, stopped by walls) or a horizontal cone, each target
+ * checked for line of sight. Shares the basic-attack timer with the bolt. Main thread only.
+ */
+final class SwingAttack {
+
+    /** One resolved hit: target and its distance from the caster (ray entry for lines, horizontal for cones). */
+    record Hit(LivingEntity target, double distance) {
+    }
+
+    private final CombatService combat;
+    private final ActionExecutor exec;
+    private final SkillRuntime runtime;
+    private final Map<WeaponFamily, SkillDef> defs = new HashMap<>();
+
+    SwingAttack(CombatService combat, ActionExecutor exec, SkillRuntime runtime) {
+        this.combat = combat;
+        this.exec = exec;
+        this.runtime = runtime;
+    }
+
+    void contentReloaded() {
+        defs.clear();
+    }
+
+    /** Swings once. Returns false when the basic attack is not ready or the caster cannot act. */
+    boolean swing(PlayerSession s, CasterState st, ClassDef cls, WeaponFamily fam, double minSeconds) {
+        WeaponFamily.Swing sw = fam.swingAttack();
+        if (sw == null) return false;
+        Player p = s.player();
+        long now = System.currentTimeMillis();
+        if (now < st.boltReadyAt) return false;
+        if (p.isDead() || s.isDead() || combat.isDying(p) || !combat.canAct(p)) return false;
+        if ((st.cast != null && !st.cast.channel) || st.motion != null) return false;
+        Combatant me = combat.player(p);
+        if (me == null) return false;
+        st.boltReadyAt = now + Cooldowns.attackIntervalMillis(sw.cooldown(), s.stat(Stat.ATTACK_SPEED_PERCENT), minSeconds);
+
+        Location eye = p.getEyeLocation();
+        Vector look = eye.getDirection();
+        Vector flat = Geometry.flatten(look);
+        if (flat.lengthSquared() < 1e-6) flat = Geometry.horizontal(p.getLocation().getYaw());
+        List<Hit> hits = sw.shape() == WeaponFamily.Swing.Shape.LINE ? lineHits(p, sw, look) : coneHits(p, sw, flat);
+
+        for (Fx.Sound snd : sw.sounds()) exec.fx().sound(snd, p.getLocation());
+        drawTrail(p, sw, look, flat, hits);
+        if (hits.isEmpty()) return true;
+
+        boolean comboHit = false;
+        WeaponFamily.Swing.Combo combo = sw.combo();
+        if (combo != null) {
+            int count = nextCombo(st.comboCount, st.lastSwingAt, now, combo.window());
+            comboHit = count >= combo.every();
+            st.comboCount = comboHit ? 0 : count;
+        }
+        st.lastSwingAt = now;
+        SkillDef def = defs.computeIfAbsent(fam, f -> basicDef(cls, f));
+        boolean tipSounded = false;
+        for (int i = 0; i < hits.size(); i++) {
+            Hit h = hits.get(i);
+            Combatant target = combat.resolve(h.target());
+            if (target == null) continue;
+            double coef = hitCoefficient(sw, h.distance(), i, comboHit);
+            boolean tip = sw.isTip(h.distance());
+            DamageRequest req = DamageRequest.builder(me, target)
+                    .type(DamageType.MELEE)
+                    .element(Element.PHYSICAL)
+                    .coefficient(coef)
+                    .critBonus(sw.critBonusAt(h.distance()))
+                    .aoe(hits.size() > 1)
+                    .build();
+            DamageResult r = combat.deal(req);
+            if (!r.applied()) continue;
+            exec.fx().hit(tip && sw.tipHit() != null ? sw.tipHit() : sw.hit(), h.target());
+            if (tip && !tipSounded) {
+                tipSounded = true;
+                for (Fx.Sound snd : sw.tipSounds()) exec.fx().sound(snd, TargetFinder.center(h.target()));
+            }
+            if (comboHit && !combo.actions().isEmpty()) {
+                SkillContext ctx = new SkillContext(p, me, def, 1, TargetFinder.center(h.target()), flat.clone(), h.target(), 1.0);
+                exec.run(combo.actions(), ctx);
+            }
+        }
+        if (comboHit) {
+            for (Fx.Sound snd : sw.comboSounds()) exec.fx().sound(snd, p.getLocation());
+            if (combo.bolt() != null) fireComboBolt(p, me, cls, fam, combo.bolt(), look);
+        }
+        s.tagCombat(combat.config().combatTagMillis());
+        return true;
+    }
+
+    // ------------------------------------------------------------------ pure rules (unit tested)
+
+    /**
+     * Combo counter after a landed swing: +1 when within {@code windowSeconds} of the previous landed swing,
+     * else this swing starts a new chain (1).
+     */
+    static int nextCombo(int count, long lastAt, long now, double windowSeconds) {
+        boolean chained = lastAt > 0 && now - lastAt <= Math.round(windowSeconds * 1000);
+        return chained ? count + 1 : 1;
+    }
+
+    /** Coefficient of the {@code index}-th nearest target hit at {@code distance}. */
+    static double hitCoefficient(WeaponFamily.Swing sw, double distance, int index, boolean combo) {
+        double c = sw.coefficientAt(distance);
+        if (combo && sw.combo() != null && !Double.isNaN(sw.combo().coefficient())) c = sw.combo().coefficient();
+        if (index > 0) c *= sw.secondaryFactor();
+        return c;
+    }
+
+    // ------------------------------------------------------------------ hit detection
+
+    /** Bodies the eye ray passes within {@code width/2} of, nearest first, cut at the first wall. */
+    private List<Hit> lineHits(Player p, WeaponFamily.Swing sw, Vector look) {
+        World w = p.getWorld();
+        Location eye = p.getEyeLocation();
+        Vector origin = eye.toVector();
+        double reach = sw.reach();
+        RayTraceResult wall = w.rayTraceBlocks(eye, look, reach, FluidCollisionMode.NEVER, true);
+        if (wall != null) reach = wall.getHitPosition().distance(origin);
+        double pad = sw.width() / 2;
+        List<Hit> out = new ArrayList<>();
+        double r = reach + 1;
+        for (LivingEntity e : w.getNearbyLivingEntities(eye.clone().add(look.clone().multiply(reach / 2)), r, r, r)) {
+            if (e == p || !exec.targets().isEnemy(p, e)) continue;
+            BoundingBox box = e.getBoundingBox().clone().expand(pad);
+            double d;
+            if (box.contains(origin)) {
+                d = 0;
+            } else {
+                RayTraceResult hit = box.rayTrace(origin, look, reach);
+                if (hit == null) continue;
+                d = hit.getHitPosition().distance(origin);
+            }
+            out.add(new Hit(e, d));
+        }
+        out.sort(Comparator.comparingDouble(Hit::distance));
+        return out.size() > sw.maxTargets() ? List.copyOf(out.subList(0, sw.maxTargets())) : out;
+    }
+
+    /** Bodies in the horizontal cone with an unobstructed line from the eyes, nearest first. */
+    private List<Hit> coneHits(Player p, WeaponFamily.Swing sw, Vector flat) {
+        World w = p.getWorld();
+        Location feet = p.getLocation();
+        Vector apex = feet.toVector();
+        Vector eye = p.getEyeLocation().toVector();
+        List<Hit> out = new ArrayList<>();
+        double r = sw.reach() + 1.5;
+        for (LivingEntity e : w.getNearbyLivingEntities(feet, r, r, r)) {
+            if (e == p || !exec.targets().isEnemy(p, e)) continue;
+            BoundingBox box = e.getBoundingBox();
+            double pad = Math.max(box.getWidthX(), box.getWidthZ()) / 2.0;
+            Vector point = new Vector(box.getCenterX(), Math.clamp(apex.getY(), box.getMinY(), box.getMaxY()), box.getCenterZ());
+            if (!Geometry.inCone(apex, flat, point, sw.reach(), sw.angle(), 2.5, pad)) continue;
+            if (!TargetFinder.clearPath(w, eye, box.getCenter())) continue;
+            double dx = box.getCenterX() - apex.getX(), dz = box.getCenterZ() - apex.getZ();
+            out.add(new Hit(e, Math.max(0, Math.sqrt(dx * dx + dz * dz) - pad)));
+        }
+        out.sort(Comparator.comparingDouble(Hit::distance));
+        return out.size() > sw.maxTargets() ? List.copyOf(out.subList(0, sw.maxTargets())) : out;
+    }
+
+    // ------------------------------------------------------------------ fx & combo bolt
+
+    private void drawTrail(Player p, WeaponFamily.Swing sw, Vector look, Vector flat, List<Hit> hits) {
+        if (sw.trail() == null) return;
+        Location eye = p.getEyeLocation().subtract(0, 0.3, 0);
+        if (sw.shape() == WeaponFamily.Swing.Shape.LINE) {
+            double len = hits.isEmpty() ? sw.reach() : Math.max(1, hits.getLast().distance());
+            RayTraceResult wall = p.getWorld().rayTraceBlocks(p.getEyeLocation(), look, len, FluidCollisionMode.NEVER, true);
+            if (wall != null) len = wall.getHitPosition().distance(p.getEyeLocation().toVector());
+            exec.fx().link(sw.trail(), eye, eye.clone().add(look.clone().multiply(len)));
+            return;
+        }
+        double half = sw.angle() / 2;
+        double radius = sw.reach() * 0.8;
+        int points = Math.max(5, (int) Math.round(sw.angle() / 12));
+        for (int i = 0; i < points; i++) {
+            double a = -half + sw.angle() * i / (points - 1);
+            Vector d = Geometry.rotateY(flat, a).multiply(radius);
+            exec.fx().trail(sw.trail(), eye.clone().add(d));
+        }
+    }
+
+    private void fireComboBolt(Player p, Combatant me, ClassDef cls, WeaponFamily fam, WeaponFamily.Bolt b, Vector look) {
+        Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, b.pierce(), b.hitRadius(), b.range(), 1, 0, 1, 1, false,
+                b.trail(), b.display(), b.returns(), List.of());
+        SkillAction dmg = new SkillAction.Damage(Selector.primary(Selector.Who.ENEMIES), Scaled.constant(b.coefficient()),
+                b.element(), false, true, false, true, b.hit());
+        SkillDef def = defs.computeIfAbsent(fam, f -> basicDef(cls, f));
+        SkillContext ctx = new SkillContext(p, me, def, 1, p.getEyeLocation(), look.clone(), null, 1.0);
+        for (Fx.Sound snd : b.sounds()) exec.fx().sound(snd, p.getLocation());
+        runtime.fire(pr, ctx, List.of(dmg));
+    }
+
+    /** Synthetic definition so combo actions and bolts have a skill context (basic attack, no attribution). */
+    private static SkillDef basicDef(ClassDef cls, WeaponFamily f) {
+        return new SkillDef("basic_" + f.type().id(), cls.id(), null, f.type().id(), List.of(), "", "stick", 1, 0,
+                Scaled.ZERO, Scaled.ZERO, Scaled.ZERO, 0, SkillDef.Aim.DIRECTION, f.swingAttack().reach(),
+                new Delivery.Instant(), List.of(), List.of(), Set.of("basic"));
+    }
+}

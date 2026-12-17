@@ -22,6 +22,8 @@ ScreenService screens = plugin.services().require(ScreenService.class);   // Men
 | `Grid` | 좌표 상수(패널, 슬롯, 텍스트 줄 위치) |
 | `Art` | 아트 에셋 이름과 GUI 전용 아이템(`icon`, `blank`, `display`) |
 | `text.FontMetrics` / `TextLayout` / `Span` | 폭 표, 줄바꿈, 말줄임, 쪽 나눔 |
+| `text.Josa` | 받침에 따른 조사(을/를, 이/가, 은/는, 으로/로): 화면 문구에 "을(를)" 같은 병기를 쓰지 않는다 |
+| `ScreenPreview` | 관리자 명령 `/rpgscreen <종류> [플레이어]`(별칭 `rscreen`, 권한 `resona.admin`): 모든 화면 종류를 견본 내용으로 연다(§7) |
 
 ## 2. 사용법
 
@@ -43,8 +45,10 @@ ConfirmScreen.builder(player)
 ### 목록
 ```java
 new ChoiceScreen(player, Screen.Frame.INVENTORY, title, intro, List.of(
-        new ChoiceScreen.Option(icon, label, valueRightAligned, tooltipLines, p -> pick(p))), p -> back(p)).show();
+        new ChoiceScreen.Option(icon, label, valueRightAligned, tooltipLines, p -> pick(p))), p -> back(p)).page(0).show();
 ```
+- 양 날개(x -57 / 182)에 `screen.wing` 판. 5줄: 홈 막대 위 0열 뒤로(이전 화면이 없으면 닫기 아이콘과 "닫기") + 라벨(1–5열), 쪽이 둘 이상이면 6열 이전 · 7열 쪽 번호(`ui.screen.page_short` "1/2", 18 px 칸) · 8열 다음.
+  화살표 받침은 갈 곳이 있을 때만 그린다(첫 쪽에 빈 받침 없음). 쪽 번호는 머리줄이 아니라 화살표 사이에 쓴다.
 
 ### 대화 화면 (npc 모듈)
 ```java
@@ -59,7 +63,8 @@ DialogueScreen.builder(player)
         .build().show();
 ```
 - 본문은 x 2..230, 첫 줄 위 22, 줄 간격 12. 7줄이 한 쪽. 마지막 쪽은 응답 수만큼 줄이 줄어든다(0–1개 7줄, 2개 5줄, 3개 4줄, 4개 2줄).
-  긴 글은 앞쪽을 꽉 채우고 마지막 쪽에 응답과 남은 줄을 둔다. 쪽 사이 이동은 맨 아래 줄 "계속 ▸".
+  긴 글은 앞쪽부터 채우되, 쪽의 마지막 4–7줄 안에 문장 끝(. ? ! … 따옴표)이 있으면 그 줄에서 쪽을 끊어 문장이 두 쪽에 걸치지 않게 한다.
+  빈 줄로 쪽을 시작하지 않는다. 마지막 쪽에 응답과 남은 줄을 둔다. 쪽 사이 이동은 맨 아래 줄 "계속 ▸".
 - 응답은 아래 줄부터 위로 쌓이는 선택지 판(`screen.option`, 줄 전체가 클릭 영역). 라벨은 x 28..165(한글 약 13자).
 - 초상은 48×48 글리프 `screen.portrait.<id>`(위 23, x -56)로 `resourcepack/glyphs/` 에 선언하면 자동으로 쓰인다.
 
@@ -73,6 +78,8 @@ TextInputScreen.builder(player)
         .coverInventory(true)              // 기본 true: 인벤토리 자리까지 패널(대기 상태 전용)
         .build().show();
 ```
+- `coverInventory(true)` 라도 플레이어가 아이템을 들고 있으면 `build()` 가 인벤토리 변형으로 바꾼다(들고 있는 아이템이 패널 글자 위에 그려지기 때문).
+- 인벤토리 변형에서 안내문(prompt)은 0번 칸 툴팁에 들어간다. `subject` 를 주지 않으면 0번 칸에 `gui/info` 판을 보여 준다(빈 틀 대신, 마우스를 올리면 안내문).
 모루 칸: 0 = 대상(이름 칸을 켜는 GUI 전용 아이템), 1 = 취소, 2 = 확인. 입력 중에는 2번 칸이 검증 결과를 보여 주고(통과 시
 확인 아이콘, 실패 시 잠금 아이콘 + 이유), 실패한 확인 클릭은 저음과 함께 이유를 패널에 띄우고 입력한 글자는 그대로 둔다.
 최대 50자, 경험치 비용 0.
@@ -124,7 +131,7 @@ final class MyScreen extends Screen {
 | 본문 줄(위쪽 패널) | 위 22 + 12k (22..118) — `Grid.bodyTop(k)` |
 | 슬롯 줄 가운데 | 위 22 + 18r (22, 40, 58, 76, 94, 112) — `Grid.rowTop(r)` |
 | 아래 패널(FULL) | 위 142..202, 6줄. 텍스트 x -54..230 |
-| 레일(FULL) | y 125..138: 바닐라 인벤토리 라벨(#404040, (8,128), 바꿀 수 없음)은 ART 규칙대로 놋쇠 이름판 위에 보인다 |
+| 레일(FULL) | y 125..138. 바닐라 인벤토리 라벨("Inventory"/"인벤토리", (8,128))은 클라이언트가 ARGB `0xFF404040`, 그림자 없이 그린다. 인벤토리를 덮는 패널에서는 가리킬 것이 없으므로 왼쪽 **점판암 명판**(얼굴색이 정확히 `#404040` = 팔레트 `label.0`, x 5..60 + 뾰족 끝 4 px, 글자 줄 129..136 평면)이 라벨을 삼킨다: 어느 언어로든 글자가 보이지 않는다. 오른쪽 명판은 대칭 장식. 인벤토리가 보이는 패널(`INVENTORY`, `input_inventory`)은 ART 규칙대로 놋쇠 이름판 위에 라벨이 보인다 |
 | 모루 | 이름 칸 (59..168, 20..35) 투명 구멍, 칸 (27, 76, 134 × 47), 아래 패널 줄 위 94..142, 레일 y 70..81 |
 
 **텍스트 글꼴**: OFL 픽셀 글꼴 Galmuri(npm `galmuri` 2.40.3, 원본 그대로) — 본문 Galmuri9(10 px, 한글 9×9, 전진 10),
@@ -145,9 +152,9 @@ final class MyScreen extends Screen {
 
 | 글리프 | 크기 | 위치 | 설명 |
 |---|---|---|---|
-| `screen.frame.full.l` / `.r` | 152×222 ×2 | x -64 / 88, y 0 | 인벤토리까지 덮는 패널: 금테 + 모서리 보석·금사 장식, 머리줄 바닥(y 4..15, 금 실선 16), 위 판, 가운데 마름모 메달이 있는 레일(놋쇠 라벨 판), 아래 판 |
+| `screen.frame.full.l` / `.r` | 152×222 ×2 | x -64 / 88, y 0 | 인벤토리까지 덮는 패널: 금테 + 모서리 보석·금사 장식, 머리줄 바닥(y 4..15, 금 실선 16), 위 판, 레일(가운데 마름모 메달 + 좌우 대칭 점판암 명판 두 개, 금사), 아래 판 |
 | `screen.frame.inventory.l` / `.r` | 152×222 ×2 | 〃 | 위 넓은 패널 + 기본 인벤토리(라벨 판, 칸) |
-| `screen.frame.input.l` / `.r` | 152×166 ×2 | 〃 (모루) | 모루 전체 패널, 이름 칸 구멍, 칸 3개, 레일, 아래 패널 |
+| `screen.frame.input.l` / `.r` | 152×166 ×2 | 〃 (모루) | 모루 전체 패널, 이름 칸 구멍, 칸 3개, 레일(점판암 명판 두 개 + 메달), 아래 패널 |
 | `screen.frame.input_inventory.l` / `.r` | 152×166 ×2 | 〃 | 모루 + 기본 인벤토리 |
 | `screen.title.flourish.l` / `.r` | 46×12 | 제목 양옆(간격 4) | 제목 장식: 글자 쪽 보석 마름모 + 가늘어지는 금사 + 끝 보석. `Screen.drawHeader` 가 자리를 재서 놓는다 |
 | `screen.title.flourish_short.l` / `.r` | 16×12 | 〃 | 제목이 길어 46 px 가 안 들어갈 때 |
@@ -160,6 +167,8 @@ final class MyScreen extends Screen {
 | `screen.choice` / `screen.choice.selected` | 82×18 | 첫 칸 slotX (4칸 + 10 px) | 고르기 판(시작 무기 등): 0..17 아이콘 칸, 라벨 x +21 폭 57, 오른쪽 위 테 보석(선택 = 청록 + 밑줄) |
 | `screen.navbar` | 164×18 | x 6 | 버튼 줄 뒤 홈 막대(`Art.navbar(row)`) |
 | `screen.card.l` / `screen.card.r` | 145×36 | x -58 / 90 | 직업 카드(두 슬롯 줄). 안쪽 끝에 문장 자리(어두운 홈 + 금 입술), y 18 새김선 |
+| `screen.card.l.selected` / `.r.selected` | 145×36 | 〃 | 고른 캐릭터 카드: 판 가장자리 안쪽 금테, 청록 새김선 + 청록 보석(선택 화면) |
+| `screen.crest.empty` / `screen.crest.locked` (+ 변형) | 32×32 | 직업 문장과 같음 | 빈 슬롯(속 빈 방패 + 금 십자) / 잠긴 슬롯(강철 테 방패 + 자물쇠) |
 | `screen.card.accent` | 2×24 | 카드 바깥 끝, 카드 위 + 6 | 직업 색 막대(tint, 지금은 안 씀) |
 | `screen.crest.<class>` (+`@card2`, `@banner`, `@medal`) | 30×32 | 카드 0줄 y 19 / 카드 2줄 y 55 / 깃발 x -46 y 32 / 메달 x 72 y 25 | 직업 문장 방패(`gen/screen_crests.py`): 금테, 직업색 바탕, 위 청록 보석, 선봉 대검 · 추적자 엇갈린 화살 · 비전학자 수정 지팡이 · 울림사제 금 간 종과 울림 호. `Art.crest(id, CrestAt)` |
 | `screen.medallion` / `.danger` | 46×46 | x 65, y 18 | 확인 창 가운데 메달(금 고리, 징 8개). danger = 보라 징 + 붉은 안쪽 고리(삭제). 안에 문장 |
@@ -167,6 +176,7 @@ final class MyScreen extends Screen {
 | `screen.table.l` / `.r` | 142×61 ×2 | x -54 / 88, y 140 | 아래 패널 비교 표: 머리줄 위 142 + 금선, 줄무늬 줄 154..190 |
 | `screen.divider@y<top>` | 252×5 | x -38 (`Art.DIVIDER_X`) | 본문 줄 자리의 장식 구분선 |
 | `screen.portrait.frame` | 56×60 | x -60, y 19 | 초상 틀(모서리 보석, 쐐기돌) |
+| `screen.wing` | 52×105 | x -57 / 182, y 19 | 목록 화면의 빈 날개 판(한 단 낮은 홈, 흐린 금 안쪽 선, 금 척추 + 마름모 + 보석 메달). 좌우 같은 그림 |
 | `screen.portrait.unknown` / `screen.portrait.<id>` | 48×48 | x -56, y 23 | 초상(기본: 두건 실루엣) |
 | `screen.banner.<ramp>` | 56×104 | x -58 또는 178, y 18 | 직업 색 깃발(금실 테두리, 수놓은 마름모 3개, 술, 보석 끝 막대). hp, uncommon, rare, set |
 | `screen.emblem.<class>` | 16×16 | 깃발 x + 20, y 40 | 작은 직업 문장(`gui/class/<id>` 사본, 예전 배치용) |
@@ -182,11 +192,19 @@ confirm, cancel, close, slot_locked) 를 쓴다. 바닐라 재스킨: `container
 
 ### 캐릭터 생성 · 삭제 화면 배치 (`clazz.select`)
 
+- 관리자 명령 `/rpgselect [플레이어]`(별칭 `rselect`, 권한 `resona.admin`): 접속 중인 플레이어를 캐릭터 선택(대기 상태)으로 보낸다(검증용).
 - **직업 목록**(`ClassListScreen`, FULL): 0–1줄 / 2–3줄에 나비 모양 카드 두 쌍(왼쪽 x -58, 오른쪽 x 90, 가운데 x 88 대칭).
   문장은 카드 안쪽 끝, 이름(제목 글꼴, 직업색)·별칭(본문)은 바깥쪽. 클릭 영역 0–3열 / 5–8열(4열은 틈). 4줄 안내 문장,
   5줄 navbar + 뒤로(0열, 라벨 1열부터) + 쪽 화살표(6/8열, 쪽 수 7열, 쪽이 둘 이상일 때). 아래 패널은 비교 표(직업·역할·주 능력치·난이도)와 각주.
 - **직업 상세**(`ClassDetailScreen`): 왼쪽 날개 깃발 + 문장, 별칭(위 22), 사실 판(역할 | 난이도, 주 능력치 | 방어구, 전직 — 값 x 62, 둘째 열 라벨 x 162 · 값 x 196),
   "◆ 시작 무기"(위 70), 4줄 고르기 판 두 개(0열, 5열), 5줄 뒤로 · 이전 · "이 직업으로"(5칸 primary) · 다음. 아래 패널은 설명 + 고른 무기 요약(청록).
+- **캐릭터 선택**(`CharacterSelectScreen`, FULL, 대기 상태): 직업 목록과 같은 나비 카드 4장이 한 쪽(0–1줄 / 2–3줄). 문장 자리는
+  캐릭터의 직업 문장, 빈 슬롯 `screen.crest.empty`(금 십자), 잠긴 슬롯 `screen.crest.locked`(자물쇠). 카드 이름(제목 글꼴, 위 21/57)과
+  정보 줄(본문, 위 40/76: "Lv.1 · 3분 38초", "슬롯 Ⅱ · 비어 있음", "슬롯 확장 필요"). 고른 캐릭터는 `screen.card.*.selected`.
+  4줄: 안내 문장, 열린 슬롯이 넷을 넘으면 0/8열 쪽 화살표. 5줄: 0열 나가기(접속 종료) · 2–6열 "게임 시작"(5칸 primary, 고른 캐릭터가 없으면
+  disabled "캐릭터 미선택") · 8열 삭제(고른 캐릭터가 있을 때). 아래 패널: 고른 캐릭터 표(직업 Lv · 별칭 / 레벨 | 공명 레벨 / 플레이 시간 | 마지막 접속 /
+  역할 / 주 능력치 | 방어구) + 각주, 고른 캐릭터가 없으면 가운데 환영 문장. 고르지 않은 카드 클릭 = 고르기(제자리 갱신),
+  고른 카드 다시 클릭 = 시작, 빈 슬롯 = 직업 목록, 잠긴 슬롯 = 표시만. Escape · 끊김은 2틱 뒤 다시 연다(대기 상태 유지).
 - **생성 확인 / 삭제 확인**(`ConfirmScreen` + 메달): 가운데 메달 속 문장, 아래 줄 위 70부터 이름·요약, 아래 패널 안내는 세로 가운데.
   삭제는 danger 메달과 danger 버튼, 이어서 모루 입력 화면(직업 이름 입력).
 
@@ -204,6 +222,11 @@ confirm, cancel, close, slot_locked) 를 쓴다. 바닐라 재스킨: `container
 
 ## 7. 검증
 
-- 단위 테스트: `plugin/src/test/java/gg/resona/ui/screen/TextLayoutTest.java` (폭 표, 줄바꿈, 말줄임, 쪽 나눔).
-- 실제 클라이언트: `tools/client/scripts/screen_*.yml` (계정 ScreenQA — 캐릭터 생성 4직업, 취소 경로, 잘못된 이름 삭제).
+- 미리보기: `/rpgscreen <종류> [플레이어]` — `dialogue`(3쪽 긴 대화 + 초상 + 응답 4개: 1 짧은 대화, 2 목록, 3 글자 입력, 4 선택 알림),
+  `dialogue_short`, `dialogue_end`, `choice`(7곳 2쪽, 고르면 이동 확인 → 취소 시 같은 쪽으로), `confirm`, `danger`, `input`, `input_full`(아이템을 들고 있으면 인벤토리 변형으로 열린다).
+  입력한 글자는 `Placeholder.unparsed` 로만 채팅에 넣는다(MiniMessage 태그 주입 불가).
+- 단위 테스트: `plugin/src/test/java/gg/resona/ui/screen/TextLayoutTest.java` (폭 표, 줄바꿈, 말줄임, 쪽 나눔, 문장 끝 쪽 나눔),
+  `.../text/JosaTest.java` (을/를, 으로/로).
+- 실제 클라이언트: `tools/client/scripts/screen_{a..e}_*.yml` (1280×720 GUI 2·3, 1920×1080 GUI 2·3·4, 계정 ScreenQAA..E — 새 계정이어야 한다).
+  선택 → 목록 → 상세(더블 클릭, 무기, 툴팁, 넘기기) → 생성 확인(Escape, 뒤로, 더블 클릭) → 월드 → `/rpgscreen` 미리보기 전부 → `/rpgselect` → 삭제(잘못된 이름, 바른 이름).
   `python3 tools/client/session.py --script tools/client/scripts/screen_a_1280_g2.yml --deploy-plugin`

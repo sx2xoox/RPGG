@@ -1,0 +1,407 @@
+# 선봉 전문화 스킬(30·45·60레벨)과 궁극기(50레벨). 형식: docs/modules/clazz.md
+# 전문화 스킬은 해당 전문화를 고른 캐릭터만 배운다. 궁극기는 tags: [ultimate] 를 단다.
+
+# ---------------------------------------------------------------- 파쇄자 (breaker)
+
+shatter_strike:
+  class: vanguard
+  spec: breaker
+  name: 파쇄 강타
+  description:
+    - 무기를 땅에 내리꽂아 주변의 적을 모두 부수고 잠시 기절시킨다.
+  material: mace
+  level: 30
+  cost: [22, 21, 20, 19, 18]
+  cooldown: [9, 9, 8.5, 8.5, 8]
+  aim: self
+  tags: [slam]
+  on_cast:
+    - type: sound
+      sound: item.mace.smash_air
+      volume: 0.8
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: damage
+      area: {radius: 4.2, at: caster}
+      coefficient: {base: 2.5, per_rank: 0.23}
+      hit: {particle: crit, count: 10}
+    - type: status
+      area: {radius: 4.2, at: caster}
+      effect: stun
+      duration: 0.6
+    - type: particles
+      particle: explosion
+      shape: burst
+      count: 2
+      spread: 0.6
+      y: 0.3
+    - type: particles
+      particle: dust
+      color: physical
+      size: 1.8
+      shape: ring
+      radius: 4.0
+      points: 40
+      y: 0.15
+    - type: particles
+      particle: crit
+      shape: ring
+      radius: 2.2
+      points: 18
+      speed: 0.3
+      y: 0.2
+    - type: sound
+      sound: item.mace.smash_ground_heavy
+      volume: 1.0
+      pitch: 0.8
+
+quake:
+  class: vanguard
+  spec: breaker
+  name: 지진
+  description:
+    - 발밑의 땅을 울려 3초 동안 주변을 연속으로 뒤흔든다.
+    - 흔들림에 맞은 적은 둔화된다.
+  material: cracked_deepslate_bricks
+  level: 45
+  cost: [30, 29, 28, 27, 26]
+  cooldown: [15, 14.5, 14, 13.5, 13]
+  aim: self
+  tags: [slam]
+  on_cast:
+    - type: sound
+      sound: block.deepslate.break
+      volume: 1.2
+      pitch: 0.5
+      at: caster
+  actions:
+    - type: zone
+      radius: 5.5
+      duration: [3, 3, 3.5, 3.5, 4]
+      interval: 10
+      follow: true
+      at: caster
+      ring: {particle: dust, color: physical, size: 1.4, y: 0.1}
+      actions:
+        - type: damage
+          coefficient: {base: 0.65, per_rank: 0.06}
+          hit: {particle: crit, count: 3}
+        - type: status
+          effect: chill
+          duration: 2
+          chance: 0.35
+        - type: particles
+          particle: poof
+          shape: ring
+          radius: 4.6
+          points: 22
+          speed: 0.03
+          y: 0.2
+        - type: particles
+          particle: crit
+          shape: burst
+          count: 18
+          spread: 2.8
+          y: 0.2
+        - type: sound
+          sound: block.deepslate.fall
+          volume: 1.0
+          pitch: 0.6
+
+cataclysm:
+  class: vanguard
+  spec: breaker
+  name: 대붕괴
+  description:
+    - 공명을 모아 지정한 곳의 대지를 무너뜨린다.
+    - 잠시 뒤 넓은 범위가 붕괴하며 적을 띄워 올린다.
+  material: tnt
+  level: 60
+  cost: [38, 37, 36, 35, 34]
+  cooldown: [22, 21, 20, 19, 18]
+  cast_time: 0.4
+  aim: ground
+  range: 14
+  tags: [slam]
+  on_cast:
+    - type: sound
+      sound: entity.ravager.roar
+      volume: 0.8
+      pitch: 1.2
+      at: caster
+  actions:
+    - type: delay
+      ticks: 14
+      telegraph_radius: 6
+      telegraph: {particle: dust, color: hp, size: 1.6, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 6}
+          coefficient: {base: 4.0, per_rank: 0.35}
+          hit: {particle: crit, count: 12}
+        - type: knockback
+          area: {radius: 6}
+          strength: 0.6
+          vertical: 0.7
+        - type: particles
+          particle: explosion_emitter
+          shape: point
+          count: 1
+          y: 0.4
+        - type: particles
+          particle: campfire_cosy_smoke
+          shape: ring
+          radius: 5
+          points: 30
+          speed: 0.04
+          y: 0.2
+        - type: particles
+          particle: dust
+          color: hp
+          size: 2.0
+          shape: ring
+          radius: 5.8
+          points: 48
+          y: 0.2
+        - type: sound
+          sound: entity.generic.explode
+          volume: 1.3
+          pitch: 0.6
+        - type: sound
+          sound: item.mace.smash_ground_heavy
+          volume: 1.2
+          pitch: 0.6
+
+# ---------------------------------------------------------------- 수호자 (guardian)
+
+bulwark_bash:
+  class: vanguard
+  spec: guardian
+  name: 방벽 강타
+  description:
+    - 방패로 대상을 후려쳐 기절시키고 자신을 강인 상태로 만든다.
+  material: shield
+  level: 30
+  cost: [18, 17, 16, 15, 15]
+  cooldown: [8, 8, 7.5, 7.5, 7]
+  aim: enemy
+  range: 4.5
+  tags: [shield]
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 2.7, per_rank: 0.25}
+      hit: {particle: crit, count: 14}
+    - type: status
+      target: primary
+      effect: stun
+      duration: 1
+    - type: status
+      target: self
+      effect: fortify
+      duration: 6
+    - type: particles
+      particle: dust
+      color: accent
+      size: 1.5
+      shape: burst
+      count: 16
+      spread: 0.5
+      at: primary
+      y: 1.0
+    - type: sound
+      sound: item.shield.block
+      volume: 1.0
+      pitch: 0.7
+    - type: sound
+      sound: entity.iron_golem.attack
+      volume: 0.8
+      pitch: 1.1
+
+aegis_wall:
+  class: vanguard
+  spec: guardian
+  name: 수호의 벽
+  description:
+    - 공명의 벽을 세워 주변 아군에게 큰 보호막을 두르고, 적을 모두 도발한다.
+  material: netherite_chestplate
+  level: 45
+  cost: [30, 29, 28, 27, 26]
+  cooldown: [24, 23, 22, 21, 20]
+  aim: self
+  tags: [shield]
+  actions:
+    - type: shield
+      area: {radius: 7, at: caster}
+      coefficient: {base: 1.6, per_rank: 0.15}
+      percent: {base: 0.10, per_rank: 0.015}
+      duration: 8
+      hit: {particle: end_rod, count: 8}
+    - type: taunt
+      area: {radius: 8, at: caster}
+      duration: 4
+    - type: status
+      target: self
+      effect: fortify
+      duration: 8
+    - type: particles
+      particle: dust
+      color: accent
+      size: 1.8
+      shape: sphere
+      radius: 2.2
+      points: 60
+      y: 1.0
+    - type: particles
+      particle: end_rod
+      shape: ring
+      radius: 7
+      points: 48
+      speed: 0.02
+      y: 0.2
+    - type: sound
+      sound: block.beacon.activate
+      volume: 1.0
+      pitch: 1.4
+    - type: sound
+      sound: entity.iron_golem.repair
+      volume: 0.8
+      pitch: 0.8
+
+retribution:
+  class: vanguard
+  spec: guardian
+  name: 응징
+  description:
+    - 막아 낸 충격을 되돌려 앞쪽의 적을 베고 약화시킨다.
+  material: netherite_sword
+  level: 60
+  cost: [26, 25, 24, 23, 22]
+  cooldown: [11, 11, 10.5, 10, 9.5]
+  aim: direction
+  tags: [shield]
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 5, angle: 100}
+      coefficient: {base: 3.4, per_rank: 0.31}
+      hit: {particle: sweep_attack, count: 1}
+    - type: status
+      area: {shape: cone, radius: 5, angle: 100}
+      effect: weaken
+      duration: 6
+    - type: particles
+      particle: dust
+      color: accent
+      size: 1.6
+      shape: arc
+      radius: 4.2
+      angle: 100
+      points: 26
+      y: 1.0
+    - type: particles
+      particle: sweep_attack
+      shape: arc
+      radius: 3.0
+      angle: 100
+      points: 6
+      y: 1.0
+    - type: sound
+      sound: entity.player.attack.strong
+      volume: 1.0
+      pitch: 0.6
+    - type: sound
+      sound: block.anvil.land
+      volume: 0.5
+      pitch: 1.6
+
+# ---------------------------------------------------------------- 궁극기
+
+titans_fall:
+  class: vanguard
+  name: 거신 강림
+  description:
+    - 하늘 높이 도약해 거신의 대검을 소환하며 내려찍는다.
+    - 착지 지점의 모든 적이 큰 피해를 입고 기절하며 밀려난다.
+  material: netherite_sword
+  level: 50
+  cost: [50, 48, 47, 45, 44]
+  cooldown: [90, 87, 84, 81, 78]
+  aim: ground
+  range: 16
+  tags: [ultimate, slam]
+  delivery:
+    type: leap
+    ticks: 18
+    trail: {particle: dust, color: primary, size: 1.4, y: 0.5}
+  on_cast:
+    - type: sound
+      sound: entity.ender_dragon.flap
+      volume: 1.0
+      pitch: 0.6
+      at: caster
+    - type: sound
+      sound: entity.warden.sonic_charge
+      volume: 0.9
+      pitch: 1.2
+      at: caster
+  actions:
+    - type: show
+      display: {model: fx/ult/titan_blade, material: netherite_sword, scale: 3.5, height: 4.0}
+      ticks: 26
+      end_scale: 5.0
+      rise: -3.2
+    - type: show
+      display: {model: fx/ult/titan_crater, material: cracked_deepslate_tiles, scale: 1.0, height: 0.05}
+      ticks: 40
+      end_scale: 6.0
+    - type: damage
+      area: {radius: 7}
+      coefficient: {base: 7.5, per_rank: 0.6}
+      hit: {particle: crit, count: 16}
+    - type: status
+      area: {radius: 7}
+      effect: stun
+      duration: 1.5
+    - type: knockback
+      area: {radius: 7}
+      strength: 0.9
+      vertical: 0.5
+    - type: particles
+      particle: explosion_emitter
+      shape: point
+      y: 0.5
+    - type: particles
+      particle: dust
+      color: primary
+      size: 2.2
+      shape: ring
+      radius: 6.8
+      points: 64
+      y: 0.2
+    - type: particles
+      particle: gust
+      shape: ring
+      radius: 4.5
+      points: 12
+      y: 0.4
+    - type: particles
+      particle: crit
+      shape: spiral
+      radius: 3
+      height: 4
+      turns: 3
+      points: 48
+      y: 0.1
+    - type: sound
+      sound: item.mace.smash_ground_heavy
+      volume: 1.6
+      pitch: 0.5
+    - type: sound
+      sound: entity.generic.explode
+      volume: 1.2
+      pitch: 0.7
+    - type: sound
+      sound: entity.warden.sonic_boom
+      volume: 0.8
+      pitch: 0.8

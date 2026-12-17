@@ -160,14 +160,14 @@ public final class StanceController implements Listener {
         if (s == null || s.isLoading()) return;
         if (a == Action.LEFT_CLICK_AIR || a == Action.LEFT_CLICK_BLOCK) {
             WeaponFamily f = classes.heldFamily(s);
-            if (f == null || f.basic() != WeaponFamily.BasicAttack.BOLT) return;
+            if (f == null || (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING)) return;
             CasterState st = engine.state(s);
             // dropping an item also swings the arm; ignore that swing
             if (Bukkit.getCurrentTick() - st.lastDrop() <= 2) return;
             ClassDef c = classes.classOf(s).orElse(null);
             if (c == null) return;
             if (a == Action.LEFT_CLICK_BLOCK) e.setCancelled(true);
-            engine.bolt(s, c, f);
+            basicAttack(s, c, f);
             return;
         }
         if (a != Action.RIGHT_CLICK_AIR && a != Action.RIGHT_CLICK_BLOCK) return;
@@ -193,10 +193,16 @@ public final class StanceController implements Listener {
         PlayerSession s = plugin.sessions().active(e.getPlayer());
         if (s == null) return;
         WeaponFamily f = classes.heldFamily(s);
-        if (f == null || f.basic() != WeaponFamily.BasicAttack.BOLT) return;
+        if (f == null || (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING)) return;
         e.setCancelled(true);
         ClassDef c = classes.classOf(s).orElse(null);
-        if (c != null) engine.bolt(s, c, f);
+        if (c != null) basicAttack(s, c, f);
+    }
+
+    /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */
+    private void basicAttack(PlayerSession s, ClassDef c, WeaponFamily f) {
+        if (f.basic() == WeaponFamily.BasicAttack.SWING) engine.swing(s, c, f);
+        else engine.bolt(s, c, f);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

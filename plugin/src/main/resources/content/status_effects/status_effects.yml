@@ -136,3 +136,25 @@ disrupted_echo:
   cleansable: false
   persist: true
   tick-interval: 20
+
+# 파공자 휘감기. 이동·점프 불가, 공격·시전은 가능. 기절·빙결과 점감을 나눈다. 플레이어 대상은 최대 1초.
+bind:
+  mechanic: root
+  duration: 1.5
+  max-duration: 3
+  refresh: keep
+  tick-interval: 5
+  particle: crit
+
+# 선무사 박자. 직전과 다른 스킬을 쓰면 1중첩, 같은 스킬이면 전부 끊긴다(스킬 내용이 정한다).
+tempo:
+  mechanic: empower
+  harmful: false
+  icon: icon.status.tempo
+  max-stacks: 5
+  duration: 6
+  max-duration: 6
+  refresh: refresh
+  magnitude: 0.03
+  cleansable: false
+  tick-interval: 20

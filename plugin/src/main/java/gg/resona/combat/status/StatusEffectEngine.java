@@ -72,6 +72,8 @@ public final class StatusEffectEngine {
     private static final NamespacedKey ATTACK_KEY = Keys.of("combat_status_attack");
     public static final NamespacedKey UNAWARE_MARK = Keys.of("combat_stun_unaware");
     private static final int MIN_CONTROL_TICKS = 4;
+    /** Root on players lasts at most 1 s (PvP: movement lock is the strongest control a player can suffer). */
+    private static final int PLAYER_ROOT_MAX_TICKS = 20;
     private static final int PARTICLE_RANGE = 32;
 
     private static final class Holder {
@@ -137,7 +139,10 @@ public final class StatusEffectEngine {
 
         int duration = durationTicks > 0 ? durationTicks : def.durationTicks();
         duration = Math.min(duration, def.maxDurationTicks());
-        if (def.control()) {
+        if (def.mechanic() == StatusMechanic.ROOT && target instanceof Player) {
+            duration = Math.min(duration, PLAYER_ROOT_MAX_TICKS);
+        }
+        if (def.mechanic().diminished()) {
             DiminishingReturns dr = diminishing.computeIfAbsent(target.getUniqueId(), k -> new DiminishingReturns());
             double scale = dr.factor(now) * (1 - Math.clamp(victim.controlResistance(), 0, 1));
             duration = (int) Math.floor(duration * scale);
@@ -196,6 +201,23 @@ public final class StatusEffectEngine {
         if (removed.def().mechanic().affectsAttributes()) h.attributesDirty = true;
         flushAttributes(h);
         dropIfEmpty(h);
+        return true;
+    }
+
+    /**
+     * Removes {@code count} stacks of an effect (the whole effect when {@code count <= 0} or no more stacks
+     * would remain). Returns false when the effect was not active.
+     */
+    public boolean removeStacks(LivingEntity target, String effectId, int count) {
+        Holder h = holders.get(target.getUniqueId());
+        ActiveEffect a = h == null ? null : h.effects.get(effectId);
+        if (a == null) return false;
+        if (count <= 0 || a.stacks() <= count) return remove(target, effectId);
+        a.stacks(a.stacks() - count);
+        if (a.def().mechanic().affectsAttributes()) {
+            h.attributesDirty = true;
+            flushAttributes(h);
+        }
         return true;
     }
 
@@ -349,7 +371,7 @@ public final class StatusEffectEngine {
         StatusEffectDef d = v.def();
         String value = switch (d.mechanic()) {
             case SHIELD -> Formats.integer(v.potency());
-            case STUN, FREEZE, SILENCE -> "";
+            case STUN, FREEZE, SILENCE, ROOT -> "";
             default -> Formats.percent(d.magnitude() * v.stacks());
         };
         return Messages.get(d.descKey(), Text.ph("value", value), Text.ph("stacks", v.stacks()),
@@ -464,20 +486,22 @@ public final class StatusEffectEngine {
         if (!h.attributesDirty) return;
         h.attributesDirty = false;
         LivingEntity e = h.entity;
-        boolean controlled = false;
+        boolean controlled = false, rooted = false;
         double slow = 0, haste = 0;
         for (ActiveEffect a : h.effects.values()) {
             switch (a.def().mechanic()) {
                 case STUN, FREEZE -> controlled = true;
+                case ROOT -> rooted = true;
                 case CHILL -> slow += a.strength();
                 case HASTE -> haste += a.strength();
                 default -> {
                 }
             }
         }
-        double move = controlled ? -1 : Math.clamp(haste - Math.min(0.9, slow), -0.9, 1.0);
+        boolean immobile = controlled || rooted;
+        double move = immobile ? -1 : Math.clamp(haste - Math.min(0.9, slow), -0.9, 1.0);
         setModifier(e, Attribute.MOVEMENT_SPEED, MOVE_KEY, move);
-        setModifier(e, Attribute.JUMP_STRENGTH, JUMP_KEY, controlled ? -1 : 0);
+        setModifier(e, Attribute.JUMP_STRENGTH, JUMP_KEY, immobile ? -1 : 0);
         if (e instanceof Player) setModifier(e, Attribute.ATTACK_SPEED, ATTACK_KEY, Math.min(1.0, haste));
         if (e instanceof Mob mob) {
             if (controlled && !h.madeUnaware) {

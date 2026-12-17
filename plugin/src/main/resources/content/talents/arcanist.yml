@@ -1,0 +1,550 @@
+# 비전학자 특성. 형식: docs/modules/clazz.md § 특성
+# 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
+# 특성 포인트: 10레벨부터 레벨마다 1점. n단 특성은 같은 트리의 아래 단에 정해진 점수를 먼저 써야 열린다.
+
+arc_amplify:
+  class: arcanist
+  name: 공명 증폭
+  flavor: 모든 주문에 공명을 한 겹 더 입힌다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      per_rank: 0.03
+
+arc_mana_skin:
+  class: arcanist
+  name: 마력 피막
+  flavor: 피부 위에 얇은 마력의 막을 두른다.
+  category: defense
+  tier: 1
+  column: 2
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.03
+
+arc_meditation:
+  class: arcanist
+  name: 명상
+  flavor: 흐트러진 공명을 빠르게 모은다.
+  category: utility
+  tier: 1
+  column: 4
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: mana_regen
+      per_rank: 0.5
+
+arc_pyromancy:
+  class: arcanist
+  name: 화염 숙련
+  flavor: 화염구와 운석이 더 뜨겁게 타오른다.
+  category: offense
+  tier: 2
+  column: 1
+  max_rank: 3
+  requires: {arc_amplify: 2}
+  effects:
+    - type: skill_power
+      skills: [fireball, meteor]
+      per_rank: 0.07
+
+arc_quick_blink:
+  class: arcanist
+  name: 빠른 점멸
+  flavor: 점멸을 더 자주 쓴다.
+  category: utility
+  tier: 2
+  column: 3
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [blink]
+      per_rank: 0.1
+
+arc_embers:
+  class: arcanist
+  name: 잔불
+  flavor: 불타는 적은 주문에 더 약하다.
+  category: mastery
+  tier: 3
+  column: 0
+  max_rank: 3
+  requires: {arc_pyromancy: 1}
+  effects:
+    - type: damage
+      when: {target_status: burn}
+      per_rank: 0.05
+
+arc_static:
+  class: arcanist
+  name: 정전기
+  flavor: 감전된 적에게 주문이 더 깊이 파고든다.
+  category: mastery
+  tier: 3
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: shock}
+      per_rank: 0.04
+
+arc_ward:
+  class: arcanist
+  name: 마력 장벽
+  flavor: 몸을 감싼 장벽이 충격을 흡수한다.
+  category: defense
+  tier: 3
+  column: 4
+  max_rank: 3
+  requires: {arc_mana_skin: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+arc_frostbite:
+  class: arcanist
+  name: 동상
+  flavor: 둔화된 적은 주문을 피하지 못한다.
+  category: mastery
+  tier: 4
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: chill}
+      per_rank: 0.06
+
+arc_mana_cycle:
+  class: arcanist
+  name: 마력 순환
+  flavor: 주문이 적중할 때 공명 일부가 되돌아온다.
+  category: utility
+  tier: 4
+  column: 3
+  max_rank: 3
+  effects:
+    - type: trigger
+      event: hit
+      kinds: [skill]
+      chance: 0.25
+      cooldown: 1
+      outcome: {type: mana, per_rank: 2}
+
+arc_storm_lore:
+  class: arcanist
+  name: 번개 숙련
+  flavor: 번개와 공명 광선이 더 강해진다.
+  category: offense
+  tier: 5
+  column: 0
+  max_rank: 3
+  requires: {arc_static: 2}
+  effects:
+    - type: skill_power
+      skills: [chain_lightning, resonance_beam]
+      per_rank: 0.06
+
+arc_shatter:
+  class: arcanist
+  name: 산산조각
+  flavor: 얼어붙은 적을 주문으로 부순다.
+  category: keystone
+  tier: 5
+  column: 2
+  max_rank: 1
+  requires: {arc_frostbite: 2}
+  effects:
+    - type: damage
+      kinds: [skill]
+      when: {target_status: freeze}
+      per_rank: 0.3
+
+arc_efficiency:
+  class: arcanist
+  name: 효율
+  flavor: 같은 주문을 더 적은 공명으로 엮는다.
+  category: utility
+  tier: 5
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+arc_arcane_burst:
+  class: arcanist
+  name: 비전 폭발
+  flavor: 비전 폭발과 공명 광선이 더 멀리 울린다.
+  category: offense
+  tier: 6
+  column: 1
+  max_rank: 3
+  requires: {arc_mana_cycle: 1}
+  effects:
+    - type: skill_power
+      skills: [arcane_burst, resonance_beam]
+      per_rank: 0.08
+
+arc_resonant_mail:
+  class: arcanist
+  name: 공명 갑주
+  flavor: 로브 안쪽에 공명 갑주를 엮는다.
+  category: defense
+  tier: 6
+  column: 3
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: armor
+      per_rank: 20
+
+arc_recharge:
+  class: arcanist
+  name: 재충전
+  flavor: 적을 쓰러뜨리면 점멸이 곧바로 돌아온다.
+  category: mastery
+  tier: 7
+  column: 0
+  max_rank: 2
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: refund, skills: [blink], per_rank: 2}
+
+arc_wide_spell:
+  class: arcanist
+  name: 광역 증폭
+  flavor: 광역 주문이 더 넓게 퍼진다.
+  category: offense
+  tier: 7
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+arc_soul_drain:
+  class: arcanist
+  name: 영혼 흡수
+  flavor: 적을 쓰러뜨리면 그 공명을 흡수해 상처를 메운다.
+  category: defense
+  tier: 7
+  column: 4
+  max_rank: 2
+  requires: {arc_resonant_mail: 2}
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: heal, per_rank: 0.03}
+
+arc_spellpower:
+  class: arcanist
+  name: 주문력
+  flavor: 기술에 담긴 공명이 한층 짙어진다.
+  category: offense
+  tier: 8
+  column: 1
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: skill_damage_percent
+      per_rank: 0.03
+
+arc_event_horizon:
+  class: arcanist
+  name: 사건의 지평선
+  flavor: 특이점이 더 무겁게 붕괴한다.
+  category: mastery
+  tier: 8
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [singularity]
+      per_rank: 0.08
+    - type: cooldown
+      skills: [singularity]
+      per_rank: 0.05
+
+arc_critical_spell:
+  class: arcanist
+  name: 치명 주문
+  flavor: 주문의 치명타가 더 크게 터진다.
+  category: offense
+  tier: 9
+  column: 0
+  max_rank: 3
+  requires: {arc_spellpower: 2}
+  effects:
+    - type: crit_damage
+      kinds: [skill]
+      per_rank: 0.1
+
+arc_time_fold:
+  class: arcanist
+  name: 시간 압축
+  flavor: 주문 사이의 간격을 좁힌다.
+  category: utility
+  tier: 9
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cooldown
+      per_rank: 0.03
+
+arc_combustion:
+  class: arcanist
+  name: 연소
+  flavor: 화염 주문의 치명타가 적에게 불을 붙인다.
+  category: keystone
+  tier: 10
+  column: 1
+  max_rank: 1
+  requires: {arc_critical_spell: 1}
+  effects:
+    - type: trigger
+      event: crit
+      elements: [fire]
+      kinds: [skill]
+      outcome: {type: apply, effect: burn, duration: 4}
+
+arc_elemental_mastery:
+  class: arcanist
+  name: 원소 지배
+  flavor: 화염·냉기·번개의 공명을 완전히 다룬다.
+  category: keystone
+  tier: 10
+  column: 3
+  max_rank: 1
+  effects:
+    - type: damage
+      elements: [fire, frost, lightning]
+      per_rank: 0.1
+
+ele_elemental_lore:
+  class: arcanist
+  spec: elementalist
+  name: 원소 지식
+  flavor: 원소술사의 주문이 더 강해진다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [flame_wave, glacial_spike, storm_call]
+      per_rank: 0.06
+
+ele_amplified_area:
+  class: arcanist
+  spec: elementalist
+  name: 원소 확산
+  flavor: 광역 원소 피해가 더 넓게 번진다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      elements: [fire, frost, lightning]
+      per_rank: 0.03
+
+ele_cooling:
+  class: arcanist
+  spec: elementalist
+  name: 냉각
+  flavor: 빙하 창과 폭풍 소환을 더 자주 쓴다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [glacial_spike, storm_call]
+      per_rank: 0.06
+
+ele_overload:
+  class: arcanist
+  spec: elementalist
+  name: 과부하
+  flavor: 감전이 두 겹 이상 쌓인 적에게 주문이 폭주한다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      when: {target_status: shock, target_stacks: 2}
+      per_rank: 0.05
+
+ele_firestorm:
+  class: arcanist
+  spec: elementalist
+  name: 화염 폭풍
+  flavor: 광역 화염 주문의 치명타가 불길을 번지게 한다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {ele_elemental_lore: 2}
+  effects:
+    - type: trigger
+      event: crit
+      elements: [fire]
+      area: true
+      outcome: {type: apply, effect: burn, duration: 4}
+
+ele_absolute_zero:
+  class: arcanist
+  spec: elementalist
+  name: 절대 영도
+  flavor: 둔화된 적에게 냉기 주문이 훨씬 강해진다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {ele_overload: 1}
+  effects:
+    - type: damage
+      elements: [frost]
+      when: {target_status: chill}
+      per_rank: 0.15
+
+chr_time_lore:
+  class: arcanist
+  spec: chronomancer
+  name: 시간 지식
+  flavor: 시간 주문이 더 강해진다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [time]
+      per_rank: 0.06
+
+chr_delay:
+  class: arcanist
+  spec: chronomancer
+  name: 지연
+  flavor: 지속 피해가 더 오래 남는다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      kinds: [dot]
+      per_rank: 0.04
+
+chr_haste_time:
+  class: arcanist
+  spec: chronomancer
+  name: 시간 가속
+  flavor: 시간 붕괴를 더 자주 쓴다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [time_collapse]
+      per_rank: 0.08
+
+chr_slow_crush:
+  class: arcanist
+  spec: chronomancer
+  name: 둔화 강화
+  flavor: 둔화된 적의 시간을 짓누른다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      when: {target_status: chill}
+      per_rank: 0.05
+
+chr_rewind:
+  class: arcanist
+  spec: chronomancer
+  name: 되감기
+  flavor: 시간의 창이 적중하면 시간 붕괴의 대기시간을 되감는다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {chr_haste_time: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [temporal_lance]
+      outcome: {type: refund, skills: [time_collapse], per_rank: 1.5}
+
+chr_frozen_moment:
+  class: arcanist
+  spec: chronomancer
+  name: 정지된 순간
+  flavor: 멈춘 시간 속의 적은 모든 주문을 그대로 맞는다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {chr_slow_crush: 1}
+  effects:
+    - type: damage
+      when: {target_status: stun}
+      per_rank: 0.2
+
+syn_arc_thermal_shock:
+  class: arcanist
+  synergy: true
+  name: 열충격
+  flavor: 얼어 가는 적에게 화염구가 터지면 충격이 배가된다.
+  category: synergy
+  tier: 1
+  column: 0
+  skills: [frost_lance, fireball]
+  effects:
+    - type: damage
+      skills: [fireball]
+      when: {target_status: chill}
+      per_rank: 0.25
+
+syn_arc_conductor:
+  class: arcanist
+  synergy: true
+  name: 전도체
+  flavor: 연쇄 번개가 남긴 감전을 따라 공명 광선이 흐른다.
+  category: synergy
+  tier: 1
+  column: 2
+  skills: [chain_lightning, resonance_beam]
+  effects:
+    - type: damage
+      skills: [resonance_beam]
+      when: {target_status: shock}
+      per_rank: 0.2
+
+syn_arc_slow_doom:
+  class: arcanist
+  synergy: true
+  name: 느린 종말
+  flavor: 시간 왜곡에 붙잡힌 적 위로 운석이 더 자주 떨어진다.
+  category: synergy
+  tier: 1
+  column: 4
+  skills: [time_warp, meteor]
+  effects:
+    - type: cooldown
+      skills: [meteor]
+      per_rank: 0.15

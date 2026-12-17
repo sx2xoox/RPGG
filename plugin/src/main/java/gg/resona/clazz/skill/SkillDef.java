@@ -20,6 +20,7 @@ import java.util.Set;
  * @param range       targeting range for ENEMY/ALLY/GROUND aims (blocks)
  * @param onCast      actions run at the caster when the skill fires (sounds, flourish)
  * @param actions     actions run at the delivery's impact
+ * @param variants    {@code by_weapon} overrides per weapon family (variants themselves have none)
  */
 public record SkillDef(
         String id,
@@ -40,8 +41,31 @@ public record SkillDef(
         Delivery delivery,
         List<SkillAction> onCast,
         List<SkillAction> actions,
-        Set<String> tags
+        Set<String> tags,
+        java.util.Map<gg.resona.item.model.WeaponType, SkillDef> variants
 ) {
+
+    public SkillDef(String id, String classId, String spec, String name, List<String> description, String icon,
+                    String material, int level, int rankStep, Scaled cost, Scaled cooldown, Scaled castTime,
+                    double castSlow, Aim aim, double range, Delivery delivery, List<SkillAction> onCast,
+                    List<SkillAction> actions, Set<String> tags) {
+        this(id, classId, spec, name, description, icon, material, level, rankStep, cost, cooldown, castTime, castSlow,
+                aim, range, delivery, onCast, actions, tags, java.util.Map.of());
+    }
+
+    /**
+     * The definition used while wielding {@code family}: its {@code by_weapon} variant (same id, name,
+     * level and tags), or this definition when there is none. Cooldowns are tracked per skill id.
+     */
+    public SkillDef forFamily(gg.resona.item.model.WeaponType family) {
+        if (family == null || variants == null || variants.isEmpty()) return this;
+        SkillDef v = variants.get(family);
+        return v == null ? this : v;
+    }
+
+    public boolean hasVariants() {
+        return variants != null && !variants.isEmpty();
+    }
 
     /** Target acquisition. */
     public enum Aim {

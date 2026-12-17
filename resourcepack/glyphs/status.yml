@@ -20,3 +20,5 @@ glyphs:
   icon.status.empower: {sprite: icon/status/empower, preview_group: icon.status}
   icon.status.fortify: {sprite: icon/status/fortify, preview_group: icon.status}
   icon.status.disrupted_echo: {sprite: icon/status/disrupted_echo, preview_group: icon.status}
+  icon.status.bind: {sprite: icon/status/bind, preview_group: icon.status}
+  icon.status.tempo: {sprite: icon/status/tempo, preview_group: icon.status}

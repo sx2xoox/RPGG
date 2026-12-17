@@ -1,0 +1,21 @@
+# Skill icons of the lasher / dancer classes (tools/pack/art/skill_icons_c.py).
+# icon.skill.<id>: 16x16 HUD skill-bar icon, ascent -1 (drawn at slot x + 2, ART.md 13.1).
+font: icons
+defaults: {ascent: -1}
+glyphs:
+  icon.skill.air_crack: {sprite: item/skill/air_crack, preview_group: icon.skill}
+  icon.skill.binding_lash: {sprite: item/skill/binding_lash, preview_group: icon.skill}
+  icon.skill.snapback: {sprite: item/skill/snapback, preview_group: icon.skill}
+  icon.skill.lash_flurry: {sprite: item/skill/lash_flurry, preview_group: icon.skill}
+  icon.skill.thunderclap: {sprite: item/skill/thunderclap, preview_group: icon.skill}
+  icon.skill.hook_and_reel: {sprite: item/skill/hook_and_reel, preview_group: icon.skill}
+  icon.skill.shatter_echo: {sprite: item/skill/shatter_echo, preview_group: icon.skill}
+  icon.skill.sonic_cage: {sprite: item/skill/sonic_cage, preview_group: icon.skill}
+  icon.skill.wind_blade: {sprite: item/skill/wind_blade, preview_group: icon.skill}
+  icon.skill.fan_step: {sprite: item/skill/fan_step, preview_group: icon.skill}
+  icon.skill.deflect: {sprite: item/skill/deflect, preview_group: icon.skill}
+  icon.skill.whirling_petals: {sprite: item/skill/whirling_petals, preview_group: icon.skill}
+  icon.skill.gale_verse: {sprite: item/skill/gale_verse, preview_group: icon.skill}
+  icon.skill.north_wind: {sprite: item/skill/north_wind, preview_group: icon.skill}
+  icon.skill.rhythm_circle: {sprite: item/skill/rhythm_circle, preview_group: icon.skill}
+  icon.skill.grand_finale: {sprite: item/skill/grand_finale, preview_group: icon.skill}

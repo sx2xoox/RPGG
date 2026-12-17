@@ -35,16 +35,70 @@ public sealed interface SkillAction {
     record Cleanse(Selector selector, Fx.Hit hit) implements SkillAction {
     }
 
-    /** Knockback away from (or pull toward) the action origin. */
-    record Knockback(Selector selector, double strength, double vertical, boolean pull) implements SkillAction {
+    /**
+     * Knockback away from (or pull toward) the action origin, or the caster when {@code fromCaster}.
+     * {@code players = false} skips player targets. Players are displaced at a reduced strength (PvP).
+     */
+    record Knockback(Selector selector, double strength, double vertical, boolean pull, boolean fromCaster,
+                     boolean players) implements SkillAction {
+
+        public Knockback(Selector selector, double strength, double vertical, boolean pull) {
+            this(selector, strength, vertical, pull, false, true);
+        }
+    }
+
+    /** Removes {@code stacks} stacks of an effect (0 = the whole effect) from the selected entities. */
+    record RemoveStatus(Selector selector, String effect, int stacks) implements SkillAction {
+    }
+
+    /**
+     * Runs {@code action} only when {@code condition} holds. Status conditions on the target are checked per
+     * selected entity, so an area action affects only the entities that pass.
+     */
+    record When(Condition condition, SkillAction action) implements SkillAction {
+    }
+
+    /** Runs {@code action} with power × (1 + perStack × min(stacks of {@code effect}, max)). */
+    record ScaleByStacks(String effect, boolean ofCaster, double perStack, int max, SkillAction action) implements SkillAction {
+    }
+
+    /**
+     * Guard stance on the caster for {@code duration} seconds: damage taken (except DoT, environment, true)
+     * × (1 − reduction). The first {@code maxCounters} attackers within {@code counterRange} trigger
+     * {@code counter} next tick, from the caster toward the attacker.
+     */
+    record Guard(Scaled duration, double reduction, double counterRange, int maxCounters, List<SkillAction> counter)
+            implements SkillAction {
+    }
+
+    /** Condition of a {@link When}. */
+    sealed interface Condition {
+        /** The target (per entity) or the caster has the effect with at least {@code minStacks} stacks. */
+        record HasStatus(String effect, boolean ofCaster, int minStacks) implements Condition {
+        }
+
+        /** The previously completed skill of the caster is the same as / different from this one. */
+        record PreviousSkill(boolean same) implements Condition {
+        }
+
+        /** The caster stands within {@code radius} blocks (horizontal) of the action origin. */
+        record CasterWithin(double radius) implements Condition {
+        }
     }
 
     /** Forces monsters to target the caster for a duration (seconds). Players are unaffected. */
     record Taunt(Selector selector, Scaled duration) implements SkillAction {
     }
 
-    /** Restores the caster's mana: flat + percent of max. */
-    record RestoreMana(Scaled flat, Scaled percent) implements SkillAction {
+    /**
+     * Restores mana: flat + percent of max. {@code selector} null = the caster; otherwise the selected
+     * players (allies by default).
+     */
+    record RestoreMana(Scaled flat, Scaled percent, Selector selector) implements SkillAction {
+
+        public RestoreMana(Scaled flat, Scaled percent) {
+            this(flat, percent, null);
+        }
     }
 
     /**
@@ -75,6 +129,15 @@ public sealed interface SkillAction {
 
     /** Pure visual. */
     record Particles(Fx.Particle spec) implements SkillAction {
+    }
+
+    /**
+     * Animated display model (ultimates): {@code count} displays (in a ring of {@code radius} when more than
+     * one) appear at the anchor with the display's scale, then grow to {@code endScale}, rise by
+     * {@code rise} blocks and turn {@code spin} degrees over {@code ticks}, shrink away and are removed.
+     */
+    record Show(Fx.Display display, Fx.At at, int ticks, float endScale, double rise, float spin, int count,
+                double radius) implements SkillAction {
     }
 
     /** Pure audio. */

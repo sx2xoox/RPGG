@@ -79,8 +79,12 @@ public final class SkillEngine {
     private final List<CastRule> castRules = new CopyOnWriteArrayList<>();
     private final Set<UUID> busy = new HashSet<>();
     private final Map<WeaponFamily, SkillDef> boltDefs = new HashMap<>();
+    private final SwingAttack swingAttack;
     private Config config;
     private boolean hudShowsFeedback;
+    private SkillModifiers modifiers = SkillModifiers.NONE;
+    /** Weapon family whose {@code by_weapon} variant a character casts (held family, else chosen). */
+    private Function<PlayerSession, gg.resona.item.model.WeaponType> familyResolver = s -> null;
 
     public SkillEngine(CombatService combat, SessionRegistry sessions, SkillRuntime runtime, ActionExecutor exec,
                        Function<String, SkillDef> skills, Function<String, ClassDef> classes, Config config) {
@@ -91,6 +95,7 @@ public final class SkillEngine {
         this.skills = skills;
         this.classes = classes;
         this.config = config;
+        this.swingAttack = new SwingAttack(combat, exec, runtime);
     }
 
     public void configure(Config config) {
@@ -104,6 +109,33 @@ public final class SkillEngine {
     /** Content reloaded: drop derived definitions. */
     public void contentReloaded() {
         boltDefs.clear();
+        swingAttack.contentReloaded();
+    }
+
+    /** Installs the talent hook (null = none). Also shared with the action executor. */
+    public void modifiers(SkillModifiers m) {
+        this.modifiers = m == null ? SkillModifiers.NONE : m;
+        exec.modifiers(this.modifiers);
+    }
+
+    public SkillModifiers modifiers() {
+        return modifiers;
+    }
+
+    public void familyResolver(Function<PlayerSession, gg.resona.item.model.WeaponType> f) {
+        this.familyResolver = f == null ? s -> null : f;
+    }
+
+    /** The definition a character casts right now: the {@code by_weapon} variant of its weapon family. */
+    public SkillDef resolve(PlayerSession s, SkillDef skill) {
+        if (skill == null || !skill.hasVariants()) return skill;
+        gg.resona.item.model.WeaponType t;
+        try {
+            t = familyResolver.apply(s);
+        } catch (RuntimeException ex) {
+            t = null;
+        }
+        return skill.forFamily(t);
     }
 
     public void hudShowsFeedback(boolean v) {
@@ -129,11 +161,31 @@ public final class SkillEngine {
     // ------------------------------------------------------------------ cooldown math
 
     public long cooldownMillis(PlayerSession s, SkillDef skill, int rank) {
-        return Cooldowns.effectiveMillis(skill.cooldown().at(rank), s.stat(Stat.COOLDOWN_REDUCTION), config.cdrCap());
+        double base = skill.cooldown().at(rank) * Math.clamp(modifiers.cooldownFactor(s, skill), 0, 1);
+        return Cooldowns.effectiveMillis(base, s.stat(Stat.COOLDOWN_REDUCTION), config.cdrCap());
     }
 
+    /** Content mana cost at a rank (no character modifiers). */
     public static double manaCost(SkillDef skill, int rank) {
         return Math.max(0, skill.cost().at(rank));
+    }
+
+    /** Mana a character pays for the skill at a rank (talent cost reductions applied). */
+    public double manaCost(PlayerSession s, SkillDef skill, int rank) {
+        return manaCost(skill, rank) * Math.clamp(modifiers.costFactor(s, skill), 0, 1);
+    }
+
+    /**
+     * Shortens the remaining cooldown of a skill (talent refunds). The global cooldown is not affected.
+     * Returns true when the skill was cooling down.
+     */
+    public boolean reduceCooldown(PlayerSession s, String skill, long millis) {
+        CasterState st = state(s);
+        long now = System.currentTimeMillis();
+        long ready = st.readyAt(skill);
+        if (ready <= now || millis <= 0) return false;
+        st.readyAt.put(skill, Math.max(now, ready - millis));
+        return true;
     }
 
     // ------------------------------------------------------------------ casting
@@ -151,7 +203,7 @@ public final class SkillEngine {
         List<String> bar = data.loadout;
         String id = slot >= 0 && slot < bar.size() ? bar.get(slot) : "";
         if (id == null || id.isEmpty()) return fail(s, st, Fail.EMPTY_SLOT);
-        SkillDef skill = skills.apply(id);
+        SkillDef skill = resolve(s, skills.apply(id));
         int rank = data.rank(id);
         if (skill == null || rank < 1 || !skill.classId().equals(s.classId())) return fail(s, st, Fail.NOT_LEARNED);
 
@@ -178,7 +230,7 @@ public final class SkillEngine {
         }
         long now = System.currentTimeMillis();
         if (now < st.gcdUntil || now < st.readyAt(id)) return fail(s, st, Fail.COOLDOWN);
-        double cost = manaCost(skill, rank);
+        double cost = manaCost(s, skill, rank);
         if (s.mana() + 1e-6 < cost) return fail(s, st, Fail.NO_MANA);
 
         Aim aim = aim(s, skill);
@@ -237,7 +289,7 @@ public final class SkillEngine {
             fail(s, st, Fail.SILENCED);
             return;
         }
-        double cost = manaCost(c.skill, c.rank);
+        double cost = manaCost(s, c.skill, c.rank);
         if (s.mana() + 1e-6 < cost) {
             fail(s, st, Fail.NO_MANA);
             return;
@@ -281,12 +333,13 @@ public final class SkillEngine {
         Player p = s.player();
         Combatant me = combat.player(p);
         if (me == null) return;
-        s.setMana(s.mana() - manaCost(skill, rank));
+        s.setMana(s.mana() - manaCost(s, skill, rank));
         long now = System.currentTimeMillis();
         st.startCooldown(skill.id(), now, cooldownMillis(s, skill, rank));
         st.gcdUntil = now + config.gcdMillis();
         st.gcdTotal = config.gcdMillis();
         st.lastStanceActivity = now;
+        st.recordSkill(skill.id());
 
         Location origin = switch (skill.aim()) {
             case ENEMY -> aim.point.clone();
@@ -312,7 +365,7 @@ public final class SkillEngine {
                 busy.add(s.uuid());
                 tickChannel(s, st, c);
             }
-            case Delivery.Dash d -> startDash(s, st, skill, rank, d);
+            case Delivery.Dash d -> startDash(s, st, skill, rank, d, aim.primary);
             case Delivery.Leap l -> startLeap(s, st, skill, rank, l, aim.point);
             case Delivery.Blink b -> blink(p, ctx, skill, b);
         }
@@ -359,14 +412,23 @@ public final class SkillEngine {
         exec.run(c.skill.actions(), ctx);
     }
 
-    private void startDash(PlayerSession s, CasterState st, SkillDef skill, int rank, Delivery.Dash d) {
+    private void startDash(PlayerSession s, CasterState st, SkillDef skill, int rank, Delivery.Dash d, LivingEntity target) {
         Player p = s.player();
         Vector dir = Geometry.flatten(p.getEyeLocation().getDirection());
-        if (d.backward()) dir.multiply(-1);
-        double dist = clearDistance(p, dir, d.distance());
+        double want = d.distance();
+        if (d.toTarget() && target != null && target.isValid()) {
+            Vector to = target.getLocation().toVector().subtract(p.getLocation().toVector());
+            to.setY(0);
+            if (to.lengthSquared() > 1e-6) dir = to.clone().normalize();
+            want = dashToTargetDistance(to.length(), d.distance(), d.stopShort());
+        } else if (d.backward()) {
+            dir.multiply(-1);
+        }
+        double dist = clearDistance(p, dir, want);
         Vector start = p.getLocation().toVector();
         Vector end = start.clone().add(dir.clone().multiply(dist));
         st.motion = new CasterState.Motion(skill, rank, runtime.tick(), d.ticks(), start, end, dir, false, d.lift());
+        if (d.toTarget()) st.motion.target = target;
         busy.add(s.uuid());
         Vector v = dir.clone().multiply(dist / d.ticks());
         v.setY(d.lift());
@@ -431,11 +493,21 @@ public final class SkillEngine {
             st.motion = null;
             p.setVelocity(m.dir.clone().multiply(m.leap ? 0.05 : 0.15));
             p.setFallDistance(0);
-            SkillContext ctx = new SkillContext(p, me, m.skill, m.rank, p.getLocation(), m.dir, null, 1.0);
+            LivingEntity arrivalTarget = m.target != null && m.target.isValid() && !m.target.isDead() ? m.target : null;
+            // after a backward dash the caster still faces the enemy: arrival actions follow the look direction
+            Vector arriveDir = !m.leap && ((Delivery.Dash) m.skill.delivery()).backward()
+                    ? p.getEyeLocation().getDirection() : m.dir;
+            SkillContext ctx = new SkillContext(p, me, m.skill, m.rank,
+                    arrivalTarget != null ? TargetFinder.center(arrivalTarget) : p.getLocation(), arriveDir, arrivalTarget, 1.0);
             exec.run(m.skill.actions(), ctx);
             return;
         }
         steer(p, m, (int) k + 1);
+    }
+
+    /** Dash length toward a target: up to {@code max}, stopping {@code stopShort} blocks before it. */
+    static double dashToTargetDistance(double toTarget, double max, double stopShort) {
+        return Math.clamp(toTarget - stopShort, 0, max);
     }
 
     /** Distance the player can travel along {@code dir} before hitting a wall (feet and head rays). */
@@ -617,9 +689,15 @@ public final class SkillEngine {
         return true;
     }
 
+    /** Swing basic attack of {@code basic: swing} families. Returns false when not ready or unable to act. */
+    public boolean swing(PlayerSession s, ClassDef cls, WeaponFamily fam) {
+        return swingAttack.swing(s, state(s), cls, fam, config.boltMinSeconds());
+    }
+
     private static SkillDef boltDef(ClassDef cls, WeaponFamily f) {
         WeaponFamily.Bolt b = f.bolt();
-        Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, 0, b.hitRadius(), b.range(), 1, 0, 1, 1, false, b.trail(), null);
+        Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, b.pierce(), b.hitRadius(), b.range(), 1, 0, 1, 1, false,
+                b.trail(), b.display(), b.returns(), List.of());
         SkillAction dmg = new SkillAction.Damage(Selector.primary(Selector.Who.ENEMIES), Scaled.constant(b.coefficient()), b.element(),
                 false, true, false, true, b.hit());
         return new SkillDef("basic_" + f.type().id(), cls.id(), null, f.type().id(), List.of(), "", "stick", 1, 0, Scaled.ZERO,
@@ -658,7 +736,7 @@ public final class SkillEngine {
         List<String> bar = Loadout.sanitize(data.loadout, id -> data.rank(id) > 0 && skills.apply(id) != null);
         for (int i = 0; i < Loadout.SLOTS; i++) {
             String id = bar.get(i);
-            SkillDef def = id.isEmpty() ? null : skills.apply(id);
+            SkillDef def = id.isEmpty() ? null : resolve(s, skills.apply(id));
             if (def == null) {
                 slots.add(new SkillBarState.Slot(i, null, null, null, 0, 0, 0, 0, true, false, false));
                 continue;
@@ -670,7 +748,7 @@ public final class SkillEngine {
                 left = gcdLeft;
                 total = st.gcdTotal;
             }
-            double cost = manaCost(def, rank);
+            double cost = manaCost(s, def, rank);
             boolean active = st.cast != null && st.cast.skill.id().equals(id);
             slots.add(new SkillBarState.Slot(i, id, def.icon(), Text.plain(Text.mm(def.name())),
                     rank, left, left > 0 ? total : 0, cost, s.mana() + 1e-6 >= cost, s.level() < def.level(), active));

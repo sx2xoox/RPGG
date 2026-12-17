@@ -33,7 +33,7 @@ class WeaponFamilyTest {
             if (w.damageFactor() == 1.0) primary.merge(w.classId(), 1, Integer::sum);
             assertTrue(w.damageFactor() > 0.7 && w.damageFactor() <= 1.0, w.name());
         }
-        for (String cls : new String[]{"vanguard", "seeker", "arcanist", "cantor"}) {
+        for (String cls : new String[]{"vanguard", "seeker", "arcanist", "cantor", "lasher", "dancer"}) {
             assertEquals(2, perClass.get(cls), cls);
             assertEquals(1, primary.get(cls), cls);
         }

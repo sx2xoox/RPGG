@@ -21,10 +21,25 @@ public sealed interface Delivery {
      * @param count       projectiles per volley, spread evenly over {@code spread} degrees
      * @param volleys     volleys fired, {@code volleyInterval} ticks apart
      * @param detonate    also run the actions where the projectile hits a block or expires
+     * @param returns     at max distance or a wall, fly back to the caster's current position at the same speed,
+     *                    hitting each enemy once more (pierce refilled); removed within 1 block of the caster
+     * @param detonateActions run only where the projectile hits a block or expires (outbound end of a returning one)
      */
     record Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
                       double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
-                      Fx.Display display) implements Delivery {
+                      Fx.Display display, boolean returns, java.util.List<SkillAction> detonateActions) implements Delivery {
+
+        public Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
+                          double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
+                          Fx.Display display) {
+            this(speed, gravity, pierce, hitRadius, maxDistance, count, spread, volleys, volleyInterval, detonate, trail,
+                    display, false, java.util.List.of());
+        }
+
+        public Projectile withDetonateActions(java.util.List<SkillAction> actions) {
+            return new Projectile(speed, gravity, pierce, hitRadius, maxDistance, count, spread, volleys, volleyInterval,
+                    detonate, trail, display, returns, java.util.List.copyOf(actions));
+        }
     }
 
     /**
@@ -36,10 +51,17 @@ public sealed interface Delivery {
 
     /**
      * Ground dash over {@code distance} blocks in {@code ticks}. {@code backward} dashes away from the aim.
-     * {@code pathActions} run once on every enemy passed within {@code hitRadius}.
+     * {@code pathActions} run once on every enemy passed within {@code hitRadius}. {@code toTarget} (with
+     * {@code aim: enemy}) dashes toward the locked target and stops {@code stopShort} blocks before it; the
+     * arrival actions then have that target as primary.
      */
     record Dash(double distance, int ticks, boolean backward, double lift, double hitRadius,
-                java.util.List<SkillAction> pathActions, Fx.Particle trail) implements Delivery {
+                java.util.List<SkillAction> pathActions, Fx.Particle trail, boolean toTarget, double stopShort) implements Delivery {
+
+        public Dash(double distance, int ticks, boolean backward, double lift, double hitRadius,
+                    java.util.List<SkillAction> pathActions, Fx.Particle trail) {
+            this(distance, ticks, backward, lift, hitRadius, pathActions, trail, false, 0);
+        }
     }
 
     /** Ballistic leap to the aimed ground point (skill range); actions run on landing. */

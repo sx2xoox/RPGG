@@ -224,10 +224,10 @@ aaaa aaaabaaa aaaaaaaa
 2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
-pqq2 pqqr 3333 2pqq
-2pqq 2pqq 3333 pqq2
-r2pq qr2p 3333 qrr2
-2222 2222 3333 2222
+pppp pppp qqqq pppp
+qqqq qqqq rrrr qqqq
+2qr2 2222 3333 2222
+22r2 2222 3333 2222
 3333 3333 3333 3333
 """)
     w.boots(
@@ -245,9 +245,9 @@ r2pq qr2p 3333 qrr2
 .... .... .... ....
 .... .... .... ....
 .... .... .... ....
-pqqp pqqp qrrq pqqp
-rqqr 2qr2 rssr rqqr
-2222 2pq2 3333 2222
+pppp pppp qqqq pppp
+qqqq qqqq rrrr qqqq
+2222 2222 3333 2222
 2222 2222 3333 2222
 4444 4444 4444 4444
 """)
@@ -278,10 +278,10 @@ aaaa aaaabaaa aaaaaaaa
 2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
-pqqp pqqp qrrq pqqp
-rq2r 2qr2 rssr rqqr
-2qr2 2r22 3333 2222
-2r22 2222 3333 2222
+pppp pppp qqqq pppp
+qqqq qqqq rrrr qqqq
+2222 2qr2 3333 2222
+2222 2r22 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
@@ -315,9 +315,9 @@ bbbbbbbb c......c bbbbbbbb
 """,
         hat_top=R.pyramid("1", "2", "3", "3", "x", "y"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1112.. ..3333..
-.222222. .111122. .333333.
+........ ...11... ........
+........ ..1112.. ........
+........ .111122. ........
 bbbbbbbb bbbxybbb bbbbbbbb
 ........ ........ ........
 ........ ........ ........
@@ -338,7 +338,7 @@ bbbbbbbb bbbxybbb bbbbbbbb
 2222 2b2pqrs2 2b2222b2
 2222 2b22pqrs 2b2222b2
 2222 2b222pqr 2b2222b2
-3222 2b2222pq 3b2222b3
+2222 2b2222pq 2b2222b2
 3333 3b33333p 3b3333b3
 bbbb bbbbbbbb bbbbbbbb
 2222 2b2222b2 2b2222b2
@@ -416,7 +416,7 @@ bbbb bbbbbbbb bbbbbbbb
 2222 222b 3333 2222
 2222 222b 3333 2222
 2222 222b 3333 2222
-3222 222b 3333 2223
+2222 222b 3333 2222
 2222 222b 3333 2222
 3333 333b 3333 3333
 bbbb bbbb cccc bbbb

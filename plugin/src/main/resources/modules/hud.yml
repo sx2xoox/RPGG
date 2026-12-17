@@ -1,0 +1,106 @@
+# RESONA hud 모듈 설정 (하단 HUD·나침반·알림·퀘스트 추적기). 화면 배치·폰트·ascent 는 docs/modules/hud.md 참고.
+
+render:
+  # auto: 리소스팩 적용 여부(PlayerResourcePackStatusEvent)에 따라 그래픽/텍스트 HUD 선택.
+  # glyph: 항상 그래픽 HUD. text: 항상 텍스트 HUD.
+  mode: auto
+  # 팩 상태 응답을 받기 전(또는 서버가 팩을 보내지 않을 때) 그래픽 HUD를 쓸지 여부.
+  # 거절·다운로드 실패 응답을 받으면 그 플레이어는 텍스트 HUD로 전환.
+  assume-pack-loaded: true
+  # true: 위치 이동용 공백 문자를 HUD 폰트 안에서 바로 사용(팩의 HUD 폰트에 space provider가 있어야 함).
+  # 팩에 없으면 false 유지 (resona:space 폰트 사용).
+  spaces-in-glyph-fonts: false
+
+timing:
+  # HUD 갱신 주기(틱). 변경이 없으면 패킷을 보내지 않음.
+  frame-ticks: 2
+  # 액션바 유지 재전송 간격(ms). 클라이언트는 약 3초 뒤 액션바를 지움.
+  keepalive-ms: 1500
+  # 알림 표시 시간(ms).
+  toast-ms: 3000
+  # 생명력 부족 시 테두리 점멸 주기(ms).
+  low-pulse-ms: 500
+  # 재사용 대기가 끝난 스킬 슬롯 강조 시간(ms).
+  ready-flash-ms: 500
+  # 피해를 받은 뒤 잔상 막대가 머무는 시간과 줄어드는 시간(ms).
+  trail-hold-ms: 350
+  trail-decay-ms: 550
+  # 간결 모드: 지역 진입 후 지역 이름판을 보여 주는 시간(ms).
+  compact-plate-ms: 6000
+  # 남은 시간이 이 값 이하인 상태 효과 아이콘 점멸(ms).
+  status-flash-ms: 3000
+  # 전투 태세 밖에서 스킬 실패 안내를 확인하는 간격(틱).
+  skill-poll-ticks: 10
+
+thresholds:
+  # 생명력 비율이 이 값 이하이면 경고 연출.
+  low-health: 0.25
+  # 공명력 비율이 이 값 이하이면 테두리 경고.
+  low-mana: 0.15
+
+toasts:
+  # 알림 위치. bottom: 액션바, 스킬 바 위에 쌓음(팩에 hud.toast.*@toast0..2 와 아래 줄 폰트가 있을 때. 없으면 top).
+  # top: 상단 알림 줄(나침반·지역 이름판 아래).
+  position: bottom
+  # bottom 알림 줄의 글자 폰트 top 값(resona:screen/body_<top>, 아래 줄부터). docs/modules/hud.md §2.
+  bottom-text-tops: [-15, -32, -49]
+  # 동시에 보이는 알림 수 (bottom: 최대 3줄 / top: 상단 알림 줄 2~5, 보스전 중에는 한 줄 적게).
+  max-visible: 3
+  max-visible-compact: 2
+  # 대기열 길이와 대기 중 폐기까지의 시간(ms).
+  max-queued: 12
+  max-queue-age-ms: 8000
+  # 알림 문구 최대 폭(px). 넘으면 말줄임.
+  max-text-width: 220
+  # 같은 아이템·재화 획득 알림을 하나로 합치는 시간(ms).
+  loot-merge-ms: 4000
+  loot: true
+  currency: true
+  # 스킬 사용 실패(공명력 부족·재사용 대기 등) 안내를 알림으로 표시.
+  skill-feedback: true
+
+compass:
+  # 1도당 픽셀 (0.75 → 나침반 폭 139px 에 약 185도).
+  px-per-degree: 0.75
+  # 눈금 간격(도). 0·90·180·270 은 방위 글자, 45도 배수는 큰 눈금.
+  tick-step: 15
+  # 나침반 틀 안쪽 여백(px).
+  inset: 11
+  # 표식이 이 높이(블록) 이상 위/아래에 있으면 화살표 표시.
+  vertical-threshold: 6
+  # 동시에 그리는 표식 수.
+  max-markers: 8
+  # 나침반 오른쪽 낮·밤 표시 (오버월드만).
+  time-of-day: true
+
+text-font:
+  # 이름판·알림 문구용 픽셀 폰트 (화면 프레임워크의 resona:screen/<face>_<top>).
+  face: body
+  top: 6
+
+tracker:
+  # 사이드바 퀘스트 추적기 최대 줄 수.
+  max-lines: 5
+  # 개인 스코어보드에 메인 스코어보드 팀(아이템 발광 색 등)을 동기화하는 간격(틱).
+  team-sync-ticks: 20
+
+# 아트 키트(ART.md §13) 치수. 팩을 다시 그릴 때만 조정.
+layout:
+  hotbar-half-width: 91
+  bar-inset-outer: 13
+  bar-inset-inner: 3
+  skill-gap: 2
+  skill-icon-offset: 2
+  status-gap: 1
+  status-group-gap: 3
+  status-icon-offset: 1
+  status-max: 10
+  boss-inset: 15
+  plate-text-margin: 4
+  toast-text-margin: 3
+  number-kern: -2
+  spaced-slash: false
+
+xp-bar:
+  # 바닐라 경험치 막대를 RPG 레벨·경험치 진행도로 사용 (바닐라 경험치 획득은 막음).
+  drive: true

@@ -7,9 +7,12 @@ Role letters (shared by every robe band; the band's key map decides the colours)
     x y z     accent (gems, bells, embers, eyes, beads; x bright ... z dark)
     k         inner shadow (sleeve mouths, face opening edge)
 Construction: the head box is the cowl, the hat shell (+1.5) is the peaked hat - a faceted pyramid seen
-from above (lit right-hand facet, darker back/left facets, ornament at the peak) with clipped top corners so
-the hat narrows against the cowl; the hat band sits on row 2. Wide sleeves end in a trim band and a dark
-sleeve mouth; the leggings layer carries the robe skirt down to the ankle with the front panel continuing
+from above (lit right-hand facet, darker back/left facets, ornament at the peak) and a triangle on the front
+face with clipped top corners so the hat narrows against the dark cowl top; the hat band sits on row 3. The
+shell's side and back faces are transparent above the band: a cut-out triangle there shows as a thin
+floating spike at grazing angles, and a solid strip rises 0.5 px above the cowl as dark "ears" (both seen
+in game); the cowl behind the triangle's clipped corners keeps the hood shade (3).
+Wide sleeves end in a trim band and a dark sleeve mouth; the leggings layer carries the robe skirt down to the ankle with the front panel continuing
 on the inner edge of each leg (the mirrored left leg completes the panel).
 """
 
@@ -70,9 +73,9 @@ aaaaaaaa b......b aaaaaaaa
 """,
         hat_top=pyramid("1", "2", "3", "3", "3", "4"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1112.. ..3333..
-.222222. .111122. .333333.
+........ ...11... ........
+........ ..1112.. ........
+........ .111122. ........
 aaaaaaaa aaaaaaaa aaaaaaaa
 ........ ........ ........
 ........ ........ ........
@@ -93,7 +96,7 @@ aaaaaaaa aaaaaaaa aaaaaaaa
 2222 222ab222 22222222
 2222 222ab222 22222222
 2222 222ab222 22222222
-3222 222ab223 32222223
+2222 222ab222 22222222
 3333 333ab333 33333333
 bbbb bbbbaabb bbbbbbbb
 2222 cc22ab22 22222222
@@ -171,7 +174,7 @@ bbbb bbbbbbbb bbbbbbbb
 2222 222a 3333 2222
 2222 222a 3333 2222
 2222 222a 3333 2222
-3222 222a 3333 2223
+2222 222a 3333 2222
 2222 222a 3333 2222
 2222 222a 3333 2222
 3333 333b 3333 3333
@@ -189,8 +192,8 @@ def rustwood(W):
          "x": "bronze.3", "y": "bronze.2", "z": "bronze.1"}
     w = W("rustwood_robe", k,
           "Rust hermit: rust-dyed robe and hat (rust ramp, dark) patched with sewn-on bark squares (wood ramp,\n"
-          "linen stitches), rope belt with a bronze cog pendant hanging at the front, frayed ragged hems with\n"
-          "gaps, a bark patch on the hat and a bent, fraying peak.")
+          "lit top-left), rope belt with a bronze cog pendant hanging at the front, frayed ragged hems with\n"
+          "gaps, a fraying peak.")
     w.head(
         top="""
 33333333
@@ -214,9 +217,9 @@ def rustwood(W):
 """,
         hat_top=pyramid("1", "2", "3", "3", "q", "r"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1111.. ..3333..
-.2apqa2. .111122. .333333.
+........ ...11... ........
+........ ..1111.. ........
+........ .111122. ........
 bbbbbbbb bbbbbbbb bbbbbbbb
 ........ ........ ........
 ........ ........ ........
@@ -232,11 +235,11 @@ bbbbbbbb bbbbbbbb bbbbbbbb
 """,
         sides="""
 1111 11111111 11111111
-2222 2222apqa 2apqa222
-2222 2222pqrq 2pqrq222
-2222 2222apqa 2apqa222
+2222 2222pppq 2pppq222
+2222 2222pqqr 2pqqr222
+2222 2222qqrr 2qqrr222
 2222 22222222 22222222
-3222 22222223 32222223
+2222 22222222 22222222
 3333 33333333 33333333
 3333 33333333 33333333
 bbbb bbbabbbb bbbbbbbb
@@ -254,9 +257,9 @@ bbbb bbbabbbb bbbbbbbb
         sides="""
 1111 1111 2222 1111
 2222 2222 2222 2222
-2apa 2222 3333 apa2
-2pqp 2222 3333 pqp2
-2apa 2222 3333 apa2
+2ppq 2222 3333 ppq2
+2pqr 2222 3333 pqr2
+2qrr 2222 3333 qrr2
 2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
@@ -312,10 +315,10 @@ bbbb bbbabbbb bbbbbbbb
 2222 2222 2222 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
-2222 apqa 3333 2222
-2222 pqrq 3333 2222
-2222 apqa 3333 2222
-3222 2222 3333 2223
+2222 pppq 3333 2222
+2222 pqqr 3333 2222
+2222 qqrr 3333 2222
+2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
@@ -358,9 +361,9 @@ bbbbbbbb c......c bbbbbbbb
 """,
         hat_top=pyramid("1", "2", "3", "3", "a", "b"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1112.. ..3333..
-.222222. .111122. .333333.
+........ ...11... ........
+........ ..1112.. ........
+........ .111122. ........
 bbbbbbbb bpqbbrsb bbbbbbbb
 ........ ........ ........
 ........ ........ ........
@@ -381,7 +384,7 @@ bbbbbbbb bpqbbrsb bbbbbbbb
 2222 2q2222b2 2b2222b2
 2222 2r2222b2 2b2222b2
 2222 2s2222b2 2b2222b2
-3222 2b2222b3 3b2222b3
+2222 2b2222b2 2b2222b2
 3333 3b3333b3 3b3333b3
 aaaa aaabbaaa aaaaaaaa
 bbbb bbcddcbb bbbbbbbb
@@ -459,7 +462,7 @@ aaaa aaaaaaaa aaaaaaaa
 2222 222b 3333 2222
 2222 222b 3333 2222
 2222 222b 3333 2222
-3222 222b 3333 2223
+2222 222b 3333 2222
 2222 222b 3333 2222
 3333 333b 3333 3333
 aaaa aaaa bbbb aaaa
@@ -502,10 +505,10 @@ def tundra(W):
 """,
         hat_top=pyramid("1", "2", "3", "3", "x", "y"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1112.. ..3333..
-.222222. .111122. .333333.
-.222222. .111122. .333333.
+........ ...11... ........
+........ ..1112.. ........
+........ .111122. ........
+........ .111122. ........
 ........ ........ ........
 ........ ........ ........
 ........ ........ ........
@@ -525,7 +528,7 @@ def tundra(W):
 2222 22ypqy22 22222222
 2222 222xy222 22222222
 2222 22222222 22222222
-3222 22222223 32222223
+2222 22222222 22222222
 3333 33333333 33333333
 aaaa aaaaaaaa aaaaaaaa
 bbbb bbbbbbab bbbbbbbb
@@ -603,7 +606,7 @@ aaaa aaaaaaaa aaaaaaaa
 2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
-3222 2222 3333 2223
+2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
@@ -645,9 +648,9 @@ def mire(W):
 """,
         hat_top=pyramid("1", "2", "3", "3", "a", "b"),
         hat="""
-...22... ...ab... ...33...
-..2222.. ..1cc1.. ..3333..
-.222222. .111122. .333333.
+........ ...ab... ........
+........ ..1cc1.. ........
+........ .111122. ........
 44444444 44444444 44444444
 ........ ........ ........
 ........ ........ ........
@@ -668,7 +671,7 @@ def mire(W):
 2222 22422422 22222222
 2222 22422422 22222222
 2222 22422422 22222222
-3222 2ab22ab3 32222223
+2222 2ab22ab2 22222222
 3333 3cc33cc3 33333333
 4444 44444444 44444444
 3333 33333333 33333333
@@ -713,9 +716,9 @@ def mire(W):
 .... .... .... ....
 .... .... .... ....
 .... .... .... ....
-3333 3333 3333 3333
-3333 3333 4444 3333
 4444 4444 4444 4444
+zyyz zyyz 4444 zyyz
+4.44 44.4 4444 4.44
 """)
     w.waist(
         sides="""
@@ -746,12 +749,12 @@ def mire(W):
 2222 2222 3333 2222
 2222 2222 3333 2222
 2222 2222 3333 2222
-3222 2222 3333 2223
+2222 2222 3333 2222
 2222 2222 3333 2222
 3333 3333 3333 3333
-4z44 444z 4444 44z4
-zy4y y4zy 4444 y4yz
-y.x. .x.y 4.44 .x.y
+3333 3333 3333 3333
+4444 4444 4444 4444
+4444 4444 4444 4444
 """)
     return w
 
@@ -789,9 +792,9 @@ def deep(W):
 """,
         hat_top=pyramid("1", "2", "3", "3", "x", "y"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..qrrq.. ..3333..
-.222222. .qrppqr. .333333.
+........ ...11... ........
+........ ..qrrq.. ........
+........ .qrppqr. ........
 bbbbbbbb bbbbbbbb bbbbbbbb
 ........ ........ ........
 ........ ........ ........
@@ -812,7 +815,7 @@ bbbbbbbb bbbbbbbb bbbbbbbb
 2222 2qrppqr2 22222222
 2222 2arrrra2 22222222
 2222 2a2222a2 22222222
-3222 2a2222a3 32222223
+2222 2a2222a2 22222222
 3333 3a3333a3 33333333
 bbbb bbbbbbbb bbbbbbbb
 3333 3b33b3b3 3b3b33b3
@@ -890,7 +893,7 @@ bbbb bbbbbbbb bbbbbbbb
 2222 222a 3333 2222
 2222 222a 3333 2222
 2222 222a 3333 2222
-3222 222a 3333 2223
+2222 222a 3333 2222
 2222 222a 3333 2222
 3333 333a 3333 3333
 3333 333a 3333 3333
@@ -932,9 +935,9 @@ def belfry(W):
 """,
         hat_top=pyramid("1", "2", "3", "3", "3", "4"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1112.. ..3333..
-.222222. .111122. .333333.
+........ ...11... ........
+........ ..1112.. ........
+........ .111122. ........
 qqqqqqqq qqqcbqqq qqqqqqqq
 ........ ........ ........
 ........ ........ ........
@@ -955,7 +958,7 @@ qqqqqqqq qqqcbqqq qqqqqqqq
 2222 2pbccbp2 2pq22qp2
 2222 2pacdbp2 2pq22qp2
 2222 2pbdcbp2 2pq22qp2
-3222 2pq22qp3 3pq22qp3
+2222 2pq22qp2 2pq22qp2
 3333 3pq33qp3 3pq33qp3
 4444 4pq44qp4 4pq44qp4
 2222 2pq22qp2 2pq22qp2
@@ -1033,7 +1036,7 @@ qqqq qqqq rrrr qqqq
 2222 2pq2 3333 2222
 2222 2pq2 3333 2222
 2222 2pq2 3333 2222
-3222 2pq2 3333 2223
+2222 2pq2 3333 2222
 2222 2pq2 3333 2222
 2222 2pq2 3333 2222
 3333 3pq3 3333 3333
@@ -1076,9 +1079,9 @@ bbbbbbbb c......c bbbbbbbb
 """,
         hat_top=pyramid("1", "2", "3", "3", "x", "y"),
         hat="""
-...22... ...11... ...33...
-..2222.. ..1112.. ..3333..
-.222222. .111122. .333333.
+........ ...11... ........
+........ ..1112.. ........
+........ .111122. ........
 bbbbbbbb bbbxybbb bbbbbbbb
 ........ ........ ........
 ........ ........ ........
@@ -1099,7 +1102,7 @@ bbbbbbbb bbbxybbb bbbbbbbb
 2222 22xyyz22 22222222
 2222 22byzb22 22222222
 2222 22bqqb22 22222222
-3222 22bqqb23 32222223
+2222 22bqqb22 22222222
 3333 33bqqb33 33333333
 bbbb bbbbbbbb bbbbbbbb
 2222 22bqqb22 22222222
@@ -1177,7 +1180,7 @@ bbbb bbbbbbbb bbbbbbbb
 2222 22bq 3333 2222
 2222 22bq 3333 2222
 2222 22bq 3333 2222
-3222 22bq 3333 2223
+2222 22bq 3333 2222
 2222 22bq 3333 2222
 2222 22bq 3333 2222
 3333 33br 3333 3333

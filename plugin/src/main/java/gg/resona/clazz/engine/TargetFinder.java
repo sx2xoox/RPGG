@@ -124,14 +124,17 @@ public final class TargetFinder {
         };
         World world = center.getWorld();
         if (world == null || !world.equals(caster.getWorld())) return List.of();
-        Vector c = center.toVector();
-        double reach = sel.reach() + 2;
-        double height = Math.max(2.5, sel.radius() * 0.6);
         Vector dir = ctx.direction();
         // looking straight up or down leaves no horizontal facing: use the caster's body yaw instead
         if (dir == null || dir.getX() * dir.getX() + dir.getZ() * dir.getZ() < 1e-6) {
             dir = Geometry.horizontal(caster.getLocation().getYaw());
         }
+        if (sel.shape() == Selector.Shape.CIRCLE && sel.offset() != 0) {
+            center = offsetCenter(world, center, Geometry.flatten(dir), sel.offset());
+        }
+        Vector c = center.toVector();
+        double reach = sel.reach() + 2;
+        double height = Math.max(2.5, sel.radius() * 0.6);
         Vector lineStart = sel.anchor() == Selector.Anchor.CASTER ? caster.getLocation().add(0, 1.0, 0).toVector() : c.clone().add(new Vector(0, 0.5, 0));
         List<LivingEntity> out = new ArrayList<>();
         for (LivingEntity e : world.getNearbyLivingEntities(center, reach, reach, reach)) {
@@ -155,6 +158,19 @@ public final class TargetFinder {
         Vector ref = sel.shape() == Selector.Shape.LINE ? lineStart : c;
         out.sort(Comparator.comparingDouble(e -> e.getBoundingBox().getCenter().distanceSquared(ref)));
         return out.size() > sel.max() ? List.copyOf(out.subList(0, sel.max())) : out;
+    }
+
+    /**
+     * Circle centre moved {@code offset} blocks along the flat direction, stopped short of the first wall
+     * (checked at waist height) so a forward zone never lands behind a wall.
+     */
+    static Location offsetCenter(World world, Location center, Vector flatDir, double offset) {
+        Vector dir = offset < 0 ? flatDir.clone().multiply(-1) : flatDir.clone();
+        double dist = Math.abs(offset);
+        Location from = center.clone().add(0, 1.0, 0);
+        RayTraceResult r = world.rayTraceBlocks(from, dir, dist, FluidCollisionMode.NEVER, true);
+        if (r != null) dist = Math.max(0, r.getHitPosition().distance(from.toVector()) - 0.3);
+        return center.clone().add(dir.multiply(dist));
     }
 
     /** No solid block between two points. */

@@ -1,14 +1,17 @@
-# Screen framework QA (gg.resona.ui.screen): character creation/deletion in the real client.
-# Generated from the GUI geometry (chest 176x222, anvil 176x166). Accounts must be new (no character)
-# except D, which reuses A's account. 'qaselect <player>' (back to character selection) is a QA-only
-# console helper until the game has an entry point for ClassService.returnToCharacterSelect.
-name: screen/b_1280_g3
+# Screen framework QA round 1 (gg.resona.ui.screen + clazz.select): every self-made screen in the real client.
+# Character select -> class list (tooltip, Escape) -> class detail (double click, weapon B, tooltips, next x3,
+# double-click next, Escape, back) -> create confirm (tooltip, Escape, back, double-click create) -> world;
+# then /rpgscreen previews (3-page dialogue + portrait + 4 responses, choice paging, travel confirm, short and
+# end dialogue, confirm, danger, text input with invalid/valid input, covering input) and /rpgselect for
+# deletion (confirm, Escape, wrong typed name, correct name). Generated from the GUI geometry (chest 176x222,
+# anvil 176x166); the account must be new (no character).
+name: screen/1280x720_g3
 client:
   size: 1280x720
   gui_scale: 3
   install_pack: 'yes'
   render_distance: 4
-  username: ScreenQB
+  username: ScreenQAB
 server:
   op: true
 steps:
@@ -18,7 +21,7 @@ steps:
   - 4
   - 4
 - wait: 1
-- screenshot: select
+- screenshot: 01_select
 - click:
     button: left
     x: 478
@@ -28,47 +31,260 @@ steps:
   - 4
   - 4
 - wait: 1
-- screenshot: b_list
+- screenshot: 02_list
 - move:
-  - 802
+  - 478
   - 106
+- wait: 1.5
+- screenshot: 03_list_tooltip
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
 - wait: 1
-- screenshot: b_list_tooltip
+- screenshot: 04_list_esc_select
+- click:
+    button: left
+    x: 478
+    y: 160
+- wait: 3
 - click:
     button: left
     x: 802
+    y: 106
+    hold: 0.04
+- click:
+    button: left
+    x: 802
+    y: 106
+    hold: 0.04
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 05_detail_seeker_dblclick
+- click:
+    button: left
+    x: 694
+    y: 322
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 06_detail_weapon_b
+- move:
+  - 748
+  - 322
+- wait: 1.5
+- screenshot: 07_detail_weapon_tooltip
+- move:
+  - 640
+  - 376
+- wait: 1.5
+- screenshot: 08_detail_choose_tooltip
+- click:
+    button: left
+    x: 802
+    y: 376
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 09_detail_arcanist
+- click:
+    button: left
+    x: 802
+    y: 376
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 10_detail_cantor
+- click:
+    button: left
+    x: 802
+    y: 376
+    hold: 0.04
+- click:
+    button: left
+    x: 802
+    y: 376
+    hold: 0.04
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 11_detail_vanguard_after_dbl_next
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 12_detail_esc_list
+- click:
+    button: left
+    x: 532
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 13_list_back_select
+- click:
+    button: left
+    x: 478
+    y: 160
+- wait: 3
+- click:
+    button: left
+    x: 478
+    y: 106
+- wait: 3
+- click:
+    button: left
+    x: 640
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 14_confirm
+- move:
+  - 640
+  - 160
+- wait: 1.5
+- screenshot: 15_confirm_medal_tooltip
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 16_confirm_esc_detail
+- click:
+    button: left
+    x: 640
+    y: 376
+- wait: 3
+- click:
+    button: left
+    x: 748
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 17_confirm_back_detail
+- click:
+    button: left
+    x: 640
+    y: 376
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 376
+    hold: 0.04
+- click:
+    button: left
+    x: 532
+    y: 376
+    hold: 0.04
+- wait: 3
+- wait_log:
+    source: server
+    pattern: joined|loaded|Character
+    timeout: 15
+    required: false
+- wait: 10
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 18_world
+- server: rpgscreen dialogue {player}
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 20_dialogue_p1
+- click:
+    button: left
+    x: 640
+    y: 376
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 21_dialogue_p2
+- click:
+    button: left
+    x: 640
+    y: 376
+    hold: 0.04
+- click:
+    button: left
+    x: 640
+    y: 376
+    hold: 0.04
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 22_dialogue_p3_after_dbl
+- move:
+  - 586
+  - 214
+- wait: 1.5
+- screenshot: 23_dialogue_response_tooltip
+- click:
+    button: left
+    x: 640
+    y: 268
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 24_choice_p1
+- move:
+  - 640
+  - 160
+- wait: 1.5
+- screenshot: 25_choice_hover
+- click:
+    button: left
+    x: 856
+    y: 376
+- wait: 2.5
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 26_choice_p2
+- click:
+    button: left
+    x: 640
     y: 106
 - wait: 3
 - move:
   - 4
   - 4
 - wait: 1
-- screenshot: b_detail
-- click:
-    button: left
-    x: 694
-    y: 322
-- wait: 2
-- move:
-  - 4
-  - 4
-- wait: 1
-- screenshot: b_detail_weapon_b
-- click:
-    button: left
-    x: 424
-    y: 322
-- wait: 2
-- click:
-    button: left
-    x: 640
-    y: 376
-- wait: 3
-- move:
-  - 4
-  - 4
-- wait: 1
-- screenshot: b_confirm
+- screenshot: 27_travel_confirm
 - click:
     button: left
     x: 748
@@ -78,82 +294,87 @@ steps:
   - 4
   - 4
 - wait: 1
-- screenshot: b_confirm_back
+- screenshot: 28_travel_back_choice_p2
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 29_choice_esc_world
+- server: rpgscreen dialogue_short {player}
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 30_dialogue_short
+- server: rpgscreen choice {player}
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 31_replaced_by_choice
+- key: Escape
+- wait: 3
+- server: rpgscreen dialogue_end {player}
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 32_dialogue_end
 - click:
     button: left
     x: 640
     y: 376
 - wait: 3
-- click:
-    button: left
-    x: 532
-    y: 376
-- wait: 3
-- wait_log:
-    source: server
-    pattern: Character|캐릭터|loaded|selected
-    timeout: 20
-    required: false
-- wait: 10
-- screenshot: b_world
-- server: qaselect ScreenQB
-- wait: 6
 - move:
   - 4
   - 4
 - wait: 1
-- screenshot: b_select_again
-- click:
-    button: left
-    x: 856
-    y: 376
+- screenshot: 33_dialogue_end_closed
+- server: rpgscreen confirm {player}
 - wait: 3
 - move:
   - 4
   - 4
 - wait: 1
-- screenshot: b_delete_confirm
+- screenshot: 34_confirm_preview
+- move:
+  - 532
+  - 376
+- wait: 1.5
+- screenshot: 35_confirm_preview_hover
+- key: Escape
+- wait: 3
+- server: rpgscreen danger {player}
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 36_danger_preview
 - click:
     button: left
     x: 748
     y: 376
 - wait: 3
-- move:
-  - 4
-  - 4
-- wait: 1
-- screenshot: b_delete_cancel_to_select
-- click:
-    button: left
-    x: 856
-    y: 376
-- wait: 3
-- click:
-    button: left
-    x: 532
-    y: 376
+- server: rpgscreen input {player}
 - wait: 3
 - move:
   - 4
   - 4
 - wait: 1
-- screenshot: b_input
-- type: 추
-- wait: 1
-- type: 적
-- wait: 1
-- type: 자
-- wait: 1
-- type: 아
-- wait: 1
-- type: 님
-- wait: 1
-- wait: 1
+- screenshot: 37_input
+- type: a
+- wait: 0.8
 - move:
   - 4
   - 4
 - wait: 1
-- screenshot: b_input_typed_wrong
+- screenshot: 38_input_typed_a
 - click:
     button: left
     x: 801
@@ -163,19 +384,181 @@ steps:
   - 4
   - 4
 - wait: 1
-- screenshot: b_input_wrong_name
+- screenshot: 39_input_invalid_click
 - move:
   - 801
   - 276
+- wait: 1.5
+- screenshot: 40_input_invalid_tooltip
+- key: BackSpace
 - wait: 1
-- screenshot: b_input_wrong_tooltip
+- type: 브
+- wait: 0.8
+- type: 론
+- wait: 0.8
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 41_input_typed_ok
+- move:
+  - 801
+  - 276
+- wait: 1.5
+- screenshot: 42_input_ok_tooltip
 - click:
     button: left
-    x: 627
+    x: 801
+    y: 276
+    hold: 0.04
+- click:
+    button: left
+    x: 801
+    y: 276
+    hold: 0.04
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 43_input_submitted
+- server: rpgscreen input_full {player}
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 44_input_full
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 45_input_full_esc
+- server: rpgselect {player}
+- wait: 6
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 50_select_with_character
+- move:
+  - 478
+  - 106
+- wait: 1.5
+- screenshot: 50b_select_card_tooltip
+- click:
+    button: left
+    x: 802
+    y: 106
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 50c_slot2_list
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 50d_list_esc_select
+- click:
+    button: left
+    x: 856
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 51_delete_confirm
+- move:
+  - 532
+  - 376
+- wait: 1.5
+- screenshot: 52_delete_confirm_hover
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 53_delete_esc_select
+- click:
+    button: left
+    x: 856
+    y: 376
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 376
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 54_delete_input
+- type: 선
+- wait: 0.8
+- type: 봉
+- wait: 0.8
+- type: 아
+- wait: 0.8
+- type: 님
+- wait: 0.8
+- click:
+    button: left
+    x: 801
     y: 276
 - wait: 3
 - move:
   - 4
   - 4
 - wait: 1
-- screenshot: b_input_cancel_to_select
+- screenshot: 55_delete_wrong
+- move:
+  - 801
+  - 276
+- wait: 1.5
+- screenshot: 56_delete_wrong_tooltip
+- key: Escape
+- wait: 3
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 57_delete_input_esc_select
+- click:
+    button: left
+    x: 856
+    y: 376
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 376
+- wait: 3
+- type: 선
+- wait: 0.8
+- type: 봉
+- wait: 0.8
+- wait: 1
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 58_delete_typed_right
+- click:
+    button: left
+    x: 801
+    y: 276
+- wait: 6
+- move:
+  - 4
+  - 4
+- wait: 1
+- screenshot: 59_deleted_select

@@ -33,7 +33,7 @@ A drawing is given per face, in UV-net order, as rows of whitespace-separated to
 '.' is transparent. Letters are palette keys from the asset's key map (shared role letters per weight class,
 see the band modules). Upper-case pattern letters expand to a 2-tone 1 px checker by absolute texel position
 (mail rings): the asset's ``patterns`` maps a letter to (key_even, key_odd), or to a function
-(x, y) -> key for other regular fabrics (diagonal wraps, bark grain; see ``diag`` / ``grain``).
+(x, y) -> key for other regular fabrics (wound wraps, bark grain; see ``wraps`` / ``grain``).
 
 The written sprite YAML (resourcepack/sprites/equipment/<id>.yml, <id>_legs.yml) is the shipped source.
 """
@@ -100,16 +100,14 @@ def parse_block(text, widths, where):
     return faces
 
 
-def diag(period, base, line, slope=1, shade=None):
-    """Diagonal wrap fabric: a 1 px overlap line every `period` texels (x + slope*y), optional shade
-    pixel directly below each line (the strip's lower edge)."""
+def wraps(lit, base, shade):
+    """Wound cloth / bandage turns: 4 px turns sloping 1 down per 2 across ((x // 2 + y) % 4), each lit on its
+    upper edge, two texels of body, and a shaded lower edge where it tucks under the next turn. A 45-degree
+    1 px line breaks into gravel on 4 px wide limb faces; this shallower slope reads as wrapping in game."""
+    seq = (lit, base, base, shade)
+
     def f(x, y):
-        t = (x + slope * y) % period
-        if t == 0:
-            return line
-        if shade and t == (period - slope) % period:
-            return shade
-        return base
+        return seq[(x // 2 + y) % 4]
     return f
 
 

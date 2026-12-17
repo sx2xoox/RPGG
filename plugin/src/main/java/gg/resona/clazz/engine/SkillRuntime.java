@@ -43,6 +43,10 @@ public final class SkillRuntime {
     private final List<ZoneRun> zones = new ArrayList<>();
     private final List<Pending> pending = new ArrayList<>();
     private final Map<UUID, Taunt> taunts = new HashMap<>();
+    private final List<ShowRun> shows = new ArrayList<>();
+
+    /** Hard cap on animated displays alive at once (ultimates spawn a handful each). */
+    public static final int MAX_SHOWS = 240;
 
     public void bind(ActionExecutor exec) {
         this.exec = exec;
@@ -83,6 +87,72 @@ public final class SkillRuntime {
         });
     }
 
+    // ------------------------------------------------------------------ animated displays
+
+    private static final class ShowRun {
+        final UUID owner;
+        final ItemDisplay display;
+        final long shrinkAt;
+        final long removeAt;
+        final float endScale;
+        final double rise;
+        final float spin;
+        boolean shrinking;
+        boolean animated;
+
+        ShowRun(UUID owner, ItemDisplay display, long shrinkAt, long removeAt, float endScale, double rise, float spin) {
+            this.owner = owner;
+            this.display = display;
+            this.shrinkAt = shrinkAt;
+            this.removeAt = removeAt;
+            this.endScale = endScale;
+            this.rise = rise;
+            this.spin = spin;
+        }
+    }
+
+    /** Spawns the displays of a {@link SkillAction.Show}; they animate and are removed by {@link #tickAll()}. */
+    void show(SkillAction.Show s, SkillContext ctx) {
+        if (shows.size() >= MAX_SHOWS) return;
+        Location base = FxPlayer.anchor(s.at(), ctx);
+        if (base.getWorld() == null) return;
+        Vector facing = Geometry.flatten(ctx.direction());
+        for (int i = 0; i < s.count() && shows.size() < MAX_SHOWS; i++) {
+            Location at = base.clone();
+            if (s.count() > 1 && s.radius() > 0) {
+                double a = Math.PI * 2 * i / s.count();
+                at.add(Math.cos(a) * s.radius(), 0, Math.sin(a) * s.radius());
+            }
+            if (facing.lengthSquared() > 1e-6) at.setDirection(facing);
+            ItemDisplay d = exec.fx().display(s.display(), at);
+            if (d == null) continue;
+            d.setBillboard(org.bukkit.entity.Display.Billboard.FIXED);
+            long shrink = tick + Math.max(2, s.ticks() - SHOW_FADE_TICKS);
+            shows.add(new ShowRun(ctx.caster().getUniqueId(), d, shrink, tick + s.ticks(), s.endScale(), s.rise(), s.spin()));
+        }
+    }
+
+    private static final int SHOW_FADE_TICKS = 5;
+
+    private void tickShows() {
+        for (Iterator<ShowRun> it = shows.iterator(); it.hasNext(); ) {
+            ShowRun r = it.next();
+            if (!r.display.isValid() || tick >= r.removeAt) {
+                if (r.display.isValid()) r.display.remove();
+                it.remove();
+                continue;
+            }
+            if (!r.animated) {
+                // one tick after spawning, so the client interpolates from the spawn transformation
+                r.animated = true;
+                FxPlayer.animate(r.display, (int) Math.max(1, r.shrinkAt - tick), r.endScale, r.rise, r.spin);
+            } else if (!r.shrinking && tick >= r.shrinkAt) {
+                r.shrinking = true;
+                FxPlayer.animate(r.display, SHOW_FADE_TICKS, 0.01f, r.rise, r.spin);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ taunts
 
     private record Taunt(UUID caster, long until) {
@@ -107,6 +177,9 @@ public final class SkillRuntime {
         int hits;
         long age;
         boolean done;
+        /** Flying back to the caster (returning projectiles). */
+        boolean returning;
+        long returnAge;
 
         ProjectileRun(SkillContext ctx, Delivery.Projectile spec, Location pos, Vector vel, ItemDisplay display,
                       List<SkillAction> actions) {
@@ -165,6 +238,37 @@ public final class SkillRuntime {
         projectiles.add(new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions));
     }
 
+    /** Safety limit on the way back (ticks); the projectile is dropped if it cannot reach the caster. */
+    private static final int MAX_RETURN_TICKS = 80;
+
+    /**
+     * End of the outbound flight (wall or max distance): detonation actions, then either the turn back
+     * toward the caster (returning projectiles) or removal.
+     */
+    private void endpoint(ProjectileRun p, Location at) {
+        if (p.spec.detonate()) exec.run(p.actions, p.ctx.withOrigin(at).withPrimary(null));
+        if (!p.spec.detonateActions().isEmpty()) exec.run(p.spec.detonateActions(), p.ctx.withOrigin(at).withPrimary(null));
+        if (p.spec.returns() && !p.returning) {
+            p.returning = true;
+            p.pos.setX(at.getX());
+            p.pos.setY(at.getY());
+            p.pos.setZ(at.getZ());
+            p.hit.clear();
+            p.hits = 0;
+            p.travelled = 0;
+            return;
+        }
+        p.done = true;
+    }
+
+    /** Velocity of a returning projectile: straight at the caster's chest at the outbound speed. */
+    static Vector homing(Vector pos, Vector target, double speed) {
+        Vector d = target.clone().subtract(pos);
+        double len = d.length();
+        if (len < 1e-6) return new Vector();
+        return d.multiply(Math.min(speed, len) / len);
+    }
+
     private void tickProjectile(ProjectileRun p) {
         p.age++;
         World w = p.pos.getWorld();
@@ -172,7 +276,19 @@ public final class SkillRuntime {
             p.done = true;
             return;
         }
-        p.vel.setY(p.vel.getY() - p.spec.gravity());
+        if (p.returning) {
+            Vector chest = p.ctx.caster().getLocation().toVector().add(new Vector(0, 1.1, 0));
+            if (++p.returnAge > MAX_RETURN_TICKS || chest.distanceSquared(p.pos.toVector()) <= 1.0) {
+                p.done = true;
+                return;
+            }
+            Vector v = homing(p.pos.toVector(), chest, p.spec.speed());
+            p.vel.setX(v.getX());
+            p.vel.setY(v.getY());
+            p.vel.setZ(v.getZ());
+        } else {
+            p.vel.setY(p.vel.getY() - p.spec.gravity());
+        }
         double speed = p.vel.length();
         int steps = Math.max(1, (int) Math.ceil(speed / SUBSTEP));
         Vector step = p.vel.clone().multiply(1.0 / steps);
@@ -198,7 +314,8 @@ public final class SkillRuntime {
                 Location at = TargetFinder.center(e);
                 exec.run(actions, p.ctx.withOrigin(at).withPrimary(e).withDirection(step.clone().normalize()));
                 if (p.spec.pierce() >= 0 && p.hits > p.spec.pierce()) {
-                    p.done = true;
+                    if (p.spec.returns() && !p.returning) endpoint(p, p.pos.clone());
+                    else p.done = true;
                     break;
                 }
             }
@@ -206,17 +323,20 @@ public final class SkillRuntime {
             RayTraceResult block = w.rayTraceBlocks(p.pos, step.clone().normalize(), stepLen, FluidCollisionMode.NEVER, true);
             if (block != null) {
                 Location at = block.getHitPosition().toLocation(w).subtract(step.clone().normalize().multiply(0.15));
-                if (p.spec.detonate()) exec.run(actions, p.ctx.withOrigin(at).withPrimary(null));
                 exec.fx().trail(p.spec.trail(), at);
-                p.done = true;
+                if (p.returning) {
+                    p.done = true;
+                } else {
+                    endpoint(p, at);
+                }
                 break;
             }
             p.pos.add(step);
             p.travelled += stepLen;
             if (p.spec.trail() != null && (i % 2 == 0 || steps == 1)) exec.fx().trail(p.spec.trail(), p.pos);
-            if (p.travelled >= p.spec.maxDistance()) {
-                if (p.spec.detonate()) exec.run(actions, p.ctx.withOrigin(p.pos.clone()).withPrimary(null));
-                p.done = true;
+            if (!p.returning && p.travelled >= p.spec.maxDistance()) {
+                endpoint(p, p.pos.clone());
+                break;
             }
         }
         if (!p.done && p.display != null) FxPlayer.moveDisplay(p.display, p.pos, p.spec.display(), p.age, p.vel);
@@ -402,6 +522,7 @@ public final class SkillRuntime {
             }
             zones.removeIf(z -> z.done);
         }
+        if (!shows.isEmpty()) tickShows();
         if (!taunts.isEmpty() && tick % 10 == 0) tickTaunts();
     }
 
@@ -435,6 +556,11 @@ public final class SkillRuntime {
             if (z.ctx.caster().getUniqueId().equals(owner)) end(z);
         }
         taunts.values().removeIf(t -> t.caster.equals(owner));
+        shows.removeIf(r -> {
+            if (!r.owner.equals(owner)) return false;
+            if (r.display.isValid()) r.display.remove();
+            return true;
+        });
     }
 
     public void clear() {
@@ -446,6 +572,8 @@ public final class SkillRuntime {
         for (ZoneRun z : zones) end(z);
         zones.clear();
         taunts.clear();
+        for (ShowRun r : shows) if (r.display.isValid()) r.display.remove();
+        shows.clear();
     }
 
     private static void failed(String what, RuntimeException ex) {

@@ -1,0 +1,30 @@
+# Skill and spec icons of the lasher / dancer classes (sprites: tools/pack/art/skill_icons_c.py).
+# skill/<id>: skill window + hotbar skill items (SkillParser default icon). gui/spec/<id>: spec choice
+# buttons (ClassParser default icon); spec/<id> = same medallion under the id clazz_new_classes.md 11.4 uses.
+# Same pictures as the HUD glyphs icon.skill.<id>.
+defaults: {type: generated}
+items:
+  skill/air_crack: {texture: {sprite: item/skill/air_crack}}
+  skill/binding_lash: {texture: {sprite: item/skill/binding_lash}}
+  skill/snapback: {texture: {sprite: item/skill/snapback}}
+  skill/lash_flurry: {texture: {sprite: item/skill/lash_flurry}}
+  skill/thunderclap: {texture: {sprite: item/skill/thunderclap}}
+  skill/hook_and_reel: {texture: {sprite: item/skill/hook_and_reel}}
+  skill/shatter_echo: {texture: {sprite: item/skill/shatter_echo}}
+  skill/sonic_cage: {texture: {sprite: item/skill/sonic_cage}}
+  skill/wind_blade: {texture: {sprite: item/skill/wind_blade}}
+  skill/fan_step: {texture: {sprite: item/skill/fan_step}}
+  skill/deflect: {texture: {sprite: item/skill/deflect}}
+  skill/whirling_petals: {texture: {sprite: item/skill/whirling_petals}}
+  skill/gale_verse: {texture: {sprite: item/skill/gale_verse}}
+  skill/north_wind: {texture: {sprite: item/skill/north_wind}}
+  skill/rhythm_circle: {texture: {sprite: item/skill/rhythm_circle}}
+  skill/grand_finale: {texture: {sprite: item/skill/grand_finale}}
+  gui/spec/binder: {texture: {sprite: item/spec/binder}}
+  gui/spec/thunderlash: {texture: {sprite: item/spec/thunderlash}}
+  gui/spec/bladedancer: {texture: {sprite: item/spec/bladedancer}}
+  gui/spec/rhythmist: {texture: {sprite: item/spec/rhythmist}}
+  spec/binder: {texture: {sprite: item/spec/binder}}
+  spec/thunderlash: {texture: {sprite: item/spec/thunderlash}}
+  spec/bladedancer: {texture: {sprite: item/spec/bladedancer}}
+  spec/rhythmist: {texture: {sprite: item/spec/rhythmist}}

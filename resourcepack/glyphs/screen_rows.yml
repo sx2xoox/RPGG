@@ -22,4 +22,6 @@ glyphs:
   screen.navbar: {gen: screen/navbar, ascent: -4}             # 164x18 footer rail at x 6
   screen.card.l: {gen: screen/card_l, ascent: -4}             # 145x36 at x -58 (crest bay at the inner end)
   screen.card.r: {gen: screen/card_r, ascent: -4}             # 145x36 at x 90
+  screen.card.l.selected: {gen: screen/card_l_selected, ascent: -4}   # selected character (select screen)
+  screen.card.r.selected: {gen: screen/card_r_selected, ascent: -4}
   screen.card.accent: {gen: screen/card_accent, ascent: -10}  # 2x24 tinted bar, card top + 6

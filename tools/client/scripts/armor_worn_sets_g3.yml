@@ -130,7 +130,10 @@ steps:
   - item replace entity {player} armor.chest with minecraft:leather_chestplate[minecraft:equippable={slot:"chest",asset_id:"resona:set_bellwarden_oath"}]
   - item replace entity {player} armor.legs with minecraft:leather_leggings[minecraft:equippable={slot:"legs",asset_id:"resona:set_bellwarden_oath"}]
   - item replace entity {player} armor.feet with minecraft:leather_boots[minecraft:equippable={slot:"feet",asset_id:"resona:set_bellwarden_oath"}]
+  - gamemode survival {player}
+  - effect give {player} resistance 9999 4 true
 - wait: 1
+- clear_chat
 - key: e
 - wait: 2
 - move:
@@ -156,6 +159,7 @@ steps:
 - key: F1
 - wait: 1
 - server:
+  - tp @e[type=mannequin,tag=aw_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=aw_qa]
   - summon mannequin 6105.95 100 6112.5 {Tags:["aw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_bellwarden_oath"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_bellwarden_oath"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_bellwarden_oath"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_bellwarden_oath"}}}}}
   - summon mannequin 6107.65 100 6112.5 {Tags:["aw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_windrunner"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_windrunner"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_windrunner"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_windrunner"}}}}}
@@ -174,6 +178,7 @@ steps:
 - wait: 1.5
 - screenshot: row_front_set_prism_sage
 - server:
+  - tp @e[type=mannequin,tag=aw_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=aw_qa]
   - summon mannequin 6105.95 100 6112.5 {Tags:["aw_qa"],Rotation:[145f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_bellwarden_oath"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_bellwarden_oath"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_bellwarden_oath"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_bellwarden_oath"}}}}}
   - summon mannequin 6107.65 100 6112.5 {Tags:["aw_qa"],Rotation:[145f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_windrunner"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_windrunner"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_windrunner"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_windrunner"}}}}}
@@ -192,6 +197,7 @@ steps:
 - wait: 1.5
 - screenshot: row_q_front_set_prism_sage
 - server:
+  - tp @e[type=mannequin,tag=aw_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=aw_qa]
   - summon mannequin 6105.95 100 6112.5 {Tags:["aw_qa"],Rotation:[90f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_bellwarden_oath"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_bellwarden_oath"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_bellwarden_oath"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_bellwarden_oath"}}}}}
   - summon mannequin 6107.65 100 6112.5 {Tags:["aw_qa"],Rotation:[90f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_windrunner"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_windrunner"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_windrunner"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_windrunner"}}}}}
@@ -202,6 +208,7 @@ steps:
 - wait: 2.5
 - screenshot: row_right
 - server:
+  - tp @e[type=mannequin,tag=aw_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=aw_qa]
   - summon mannequin 6105.95 100 6112.5 {Tags:["aw_qa"],Rotation:[270f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_bellwarden_oath"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_bellwarden_oath"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_bellwarden_oath"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_bellwarden_oath"}}}}}
   - summon mannequin 6107.65 100 6112.5 {Tags:["aw_qa"],Rotation:[270f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_windrunner"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_windrunner"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_windrunner"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_windrunner"}}}}}
@@ -212,6 +219,7 @@ steps:
 - wait: 2.5
 - screenshot: row_left
 - server:
+  - tp @e[type=mannequin,tag=aw_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=aw_qa]
   - summon mannequin 6105.95 100 6112.5 {Tags:["aw_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_bellwarden_oath"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_bellwarden_oath"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_bellwarden_oath"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_bellwarden_oath"}}}}}
   - summon mannequin 6107.65 100 6112.5 {Tags:["aw_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_windrunner"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_windrunner"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_windrunner"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_windrunner"}}}}}
@@ -230,6 +238,7 @@ steps:
 - wait: 1.5
 - screenshot: row_back_set_prism_sage
 - server:
+  - tp @e[type=mannequin,tag=aw_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=aw_qa]
   - summon mannequin 6105.95 100 6112.5 {Tags:["aw_qa"],Rotation:[35f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_bellwarden_oath"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_bellwarden_oath"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_bellwarden_oath"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_bellwarden_oath"}}}}}
   - summon mannequin 6107.65 100 6112.5 {Tags:["aw_qa"],Rotation:[35f,0f],immovable:1b,hide_description:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:equippable":{slot:"head",asset_id:"resona:set_windrunner"}}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:set_windrunner"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:set_windrunner"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:set_windrunner"}}}}}

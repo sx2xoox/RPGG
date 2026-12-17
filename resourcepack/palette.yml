@@ -15,6 +15,7 @@ core:
   mp:       ["#12305e", "#2563b0", "#4aa3f0", "#b0e0ff"]                                    # mp.2 = Palette.MP
   xp:       ["#173f33", "#3f8a43", "#9be15d", "#e6f7a3"]                                    # xp.2 = Palette.XP
   currency: ["#ffd15c", "#9ee7f5"]                                                          # Palette.GOLD, Palette.SHARD (text colors)
+  label:    ["#404040"]                                                                     # vanilla container label ink (0xFF404040): only for screen rail inlays that hide it
 
 rarity:
   common:    ["#3f3b35", "#857f73", "#d9d4c7", "#f7f4ec"]

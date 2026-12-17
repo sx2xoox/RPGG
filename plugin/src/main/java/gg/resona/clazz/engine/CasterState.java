@@ -64,6 +64,42 @@ public final class CasterState {
     Cast cast;
     /** Dash or leap in progress; casting is blocked meanwhile. */
     Motion motion;
+    /** Last skill that completed its cast, and the one before it (for {@code when: previous_skill}). */
+    String lastSkill;
+    String previousSkill;
+    /** Swing basic attack combo: swings landed in a row and the time of the last one (ms). */
+    int comboCount;
+    long lastSwingAt;
+    /** Active guard stance, or null. */
+    GuardState guard;
+
+    /** Records a completed cast: the former last skill becomes the previous one. */
+    void recordSkill(String id) {
+        previousSkill = lastSkill;
+        lastSkill = id;
+    }
+
+    public String lastSkill() {
+        return lastSkill;
+    }
+
+    public String previousSkill() {
+        return previousSkill;
+    }
+
+    /** Guard stance started by a {@code guard} action. */
+    static final class GuardState {
+        final gg.resona.clazz.skill.SkillAction.Guard spec;
+        final SkillContext ctx;
+        final long untilTick;
+        int counters;
+
+        GuardState(gg.resona.clazz.skill.SkillAction.Guard spec, SkillContext ctx, long untilTick) {
+            this.spec = spec;
+            this.ctx = ctx;
+            this.untilTick = untilTick;
+        }
+    }
 
     public boolean inStance() {
         return stance;
@@ -151,6 +187,8 @@ public final class CasterState {
         final boolean leap;
         final double arcHeight;
         final java.util.Set<java.util.UUID> passed = new java.util.HashSet<>();
+        /** Dash {@code to_target}: the locked target (primary of the arrival actions), or null. */
+        LivingEntity target;
 
         Motion(SkillDef skill, int rank, long startTick, int ticks, Vector start, Vector end, Vector dir, boolean leap,
                double arcHeight) {

@@ -18,10 +18,18 @@ import gg.resona.clazz.engine.TargetFinder;
 import gg.resona.clazz.model.ClassDef;
 import gg.resona.clazz.model.WeaponFamily;
 import gg.resona.clazz.select.SelectController;
+import gg.resona.clazz.spec.SpecFlow;
+import gg.resona.clazz.stance.SwingController;
+import gg.resona.clazz.talent.TalentCombatListener;
+import gg.resona.clazz.talent.TalentGraph;
+import gg.resona.clazz.talent.TalentNode;
+import gg.resona.clazz.talent.TalentParser;
+import gg.resona.clazz.talent.TalentService;
 import gg.resona.clazz.skill.Scaled;
 import gg.resona.clazz.skill.SkillDef;
 import gg.resona.clazz.stance.StanceController;
 import gg.resona.combat.CombatService;
+import gg.resona.core.balance.Balance;
 import gg.resona.core.content.ContentRegistry;
 import gg.resona.core.event.CharacterLoadEvent;
 import gg.resona.core.event.CharacterUnloadEvent;
@@ -75,7 +83,12 @@ public final class ClassModule implements RpgModule, Listener {
     private SkillRuntime runtime;
     private SelectController select;
     private StanceController stance;
+    private ContentRegistry<TalentNode> talentReg;
+    private TalentService talents;
+    private TalentCombatListener talentListener;
+    private SwingController swing;
     private BukkitTask task;
+    private long ticks;
     private final java.util.Set<String> warnedClasses = new java.util.HashSet<>();
 
     @Override
@@ -104,6 +117,7 @@ public final class ClassModule implements RpgModule, Listener {
         });
         classReg = plugin.content().register("classes", new ClassParser(fx));
         skillReg = plugin.content().register("skills", new SkillParser(fx));
+        talentReg = plugin.content().register("talents", new TalentParser());
 
         runtime = new SkillRuntime();
         TargetFinder targets = new TargetFinder(combat);
@@ -117,6 +131,12 @@ public final class ClassModule implements RpgModule, Listener {
         select = new SelectController(plugin, classes, Math.max(2, cfg.getDouble("select.limbo-radius", 6)));
         classes.wire(engine, select, skills);
         stance = new StanceController(plugin, classes, skills, engine, stanceConfig(cfg));
+        talents = new TalentService(plugin, talentReg, classes, engine, talentRules(cfg), talentPricing(cfg));
+        engine.modifiers(talents.skillModifiers());
+        SpecFlow specFlow = new SpecFlow(plugin, classes, skills);
+        classes.wireTalents(talents, specPricing(cfg), specFlow::open);
+        talentListener = new TalentCombatListener(talents, plugin.sessions(), combat, engine, id -> skillReg.find(id).orElse(null));
+        swing = new SwingController(plugin, classes, plugin.sessions());
 
         plugin.content().validator(issues -> {
             ClassContentValidator.validate(classReg.asMap(), skillReg.asMap(), id -> items.def(id).orElse(null),
@@ -125,10 +145,18 @@ public final class ClassModule implements RpgModule, Listener {
                         Material mat = Material.matchMaterial(m);
                         return mat != null && mat.isItem();
                     }, issues);
+            ClassContentValidator.validateTalents(classReg.asMap(), skillReg.asMap(), talentReg.all(),
+                    id -> combat.effects().registry() != null && combat.effects().registry().contains(id),
+                    talents.rules(), issues);
             engine.contentReloaded();
+            talents.contentReloaded();
             warnedClasses.clear();
             for (PlayerSession s : plugin.sessions().all()) {
-                if (s.hasCharacter() && !s.isLoading()) skills.ensureValid(s);
+                if (s.hasCharacter() && !s.isLoading()) {
+                    skills.ensureValid(s);
+                    talents.ensureValid(s);
+                    plugin.stats().markDirty(s);
+                }
             }
         });
 
@@ -138,18 +166,27 @@ public final class ClassModule implements RpgModule, Listener {
             if (c == null) return;
             for (Map.Entry<Stat, Double> e : c.growth().entrySet()) acc.add(e.getKey(), e.getValue() * s.level());
         });
+        plugin.stats().register(talents::contribute);
 
         var pm = Bukkit.getPluginManager();
         pm.registerEvents(this, plugin);
         pm.registerEvents(select, plugin);
         pm.registerEvents(stance, plugin);
+        pm.registerEvents(talentListener, plugin);
+        pm.registerEvents(swing, plugin);
+        pm.registerEvents(new gg.resona.clazz.engine.GuardListener(plugin.sessions(), engine.executor()), plugin);
 
-        ClassCommand cmd = new ClassCommand(plugin, classes, skills);
+        ClassCommand cmd = new ClassCommand(plugin, classes, skills, talents, this::simulator,
+                (c, level) -> gg.resona.clazz.balance.DpsSimulator.Gear.rare(level,
+                        items.affix("prefix_" + c.mainStat().id()).orElse(null)));
         plugin.commands().register(cmd.admin(), "RESONA 직업·스킬 관리", "rclass");
         plugin.commands().register(cmd.skillsCommand(), "스킬 창 열기", "skills");
+        plugin.commands().register(cmd.talentsCommand(), "특성 창 열기", "talents");
+        plugin.commands().register(cmd.specCommand(), "전직 선택 창 열기", "spec");
 
         plugin.services().register(ClassService.class, classes);
         plugin.services().register(SkillService.class, skills);
+        plugin.services().register(TalentService.class, talents);
 
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
 
@@ -169,6 +206,8 @@ public final class ClassModule implements RpgModule, Listener {
         try {
             engine.tick();
             stance.tick();
+            swing.tick();
+            if (++ticks % 200 == 0) talents.marks().sweep(System.currentTimeMillis());
         } catch (RuntimeException ex) {
             plugin.getLogger().log(Level.SEVERE, "Skill tick failed", ex);
         }
@@ -207,6 +246,51 @@ public final class ClassModule implements RpgModule, Listener {
         return new SkillProgression(costs, Math.clamp(cfg.getInt("skills.rank-level-step", 8), 0, 30));
     }
 
+    /** Talent point rules ({@code talents.*}); malformed tier lists fall back to the defaults with a warning. */
+    private TalentGraph.Rules talentRules(YamlConfiguration cfg) {
+        TalentGraph.Rules d = TalentGraph.Rules.DEFAULT;
+        int[] classTiers = tierList(cfg, "talents.class-tier-points", d.classTierPoints());
+        int[] specTiers = tierList(cfg, "talents.spec-tier-points", d.specTierPoints());
+        return new TalentGraph.Rules(Math.clamp(cfg.getInt("talents.start-level", d.startLevel()), 1, Balance.MAX_LEVEL),
+                Math.clamp(cfg.getInt("talents.points-per-level", d.pointsPerLevel()), 0, 5), classTiers, specTiers);
+    }
+
+    private int[] tierList(YamlConfiguration cfg, String path, int[] fallback) {
+        java.util.List<Integer> raw = cfg.getIntegerList(path);
+        if (raw.isEmpty()) return fallback;
+        boolean ok = raw.size() == fallback.length;
+        for (int i = 0; ok && i < raw.size(); i++) {
+            if (raw.get(i) < 0 || (i > 0 && raw.get(i) < raw.get(i - 1))) ok = false;
+        }
+        if (!ok) {
+            plugin.getLogger().warning("modules/clazz.yml " + path + " needs " + fallback.length
+                    + " non-decreasing values; using defaults");
+            return fallback;
+        }
+        int[] out = new int[raw.size()];
+        for (int i = 0; i < out.length; i++) out[i] = raw.get(i);
+        return out;
+    }
+
+    private static TalentService.ResetPricing talentPricing(YamlConfiguration cfg) {
+        return new TalentService.ResetPricing(Math.max(0, cfg.getLong("talents.reset.gold-per-level", 150)),
+                Math.clamp(cfg.getInt("talents.reset.max-multiplier", 10), 1, 100));
+    }
+
+    private static ClassService.SpecPricing specPricing(YamlConfiguration cfg) {
+        return new ClassService.SpecPricing(Math.max(0, cfg.getLong("spec.change.gold-per-level", 300)),
+                Math.clamp(cfg.getInt("spec.change.max-multiplier", 5), 1, 100));
+    }
+
+    /** Balance simulator over the live content (admin command). */
+    private gg.resona.clazz.balance.DpsSimulator simulator() {
+        Map<String, gg.resona.combat.status.StatusEffectDef> statuses = new java.util.HashMap<>();
+        if (combat.effects().registry() != null) statuses.putAll(combat.effects().registry().asMap());
+        Map<String, TalentNode> nodes = new java.util.HashMap<>();
+        for (TalentNode n : talentReg.all()) nodes.put(n.id(), n);
+        return new gg.resona.clazz.balance.DpsSimulator(skillReg.asMap(), nodes, statuses);
+    }
+
     private static SkillService.ResetPricing pricing(YamlConfiguration cfg) {
         return new SkillService.ResetPricing(Math.max(0, cfg.getLong("skills.reset.gold-per-level", 200)),
                 Math.clamp(cfg.getInt("skills.reset.max-multiplier", 10), 1, 100));
@@ -219,18 +303,27 @@ public final class ClassModule implements RpgModule, Listener {
         stance.configure(stanceConfig(cfg));
         skills.configure(progression(cfg), pricing(cfg));
         select.configure(Math.max(2, cfg.getDouble("select.limbo-radius", 6)));
+        talents.configure(talentRules(cfg), talentPricing(cfg));
+        classes.configureSpec(specPricing(cfg));
+        for (PlayerSession s : plugin.sessions().all()) {
+            if (s.hasCharacter() && !s.isLoading()) talents.ensureValid(s);
+        }
     }
 
     @Override
     public void disable(ResonaPlugin plugin) {
         if (task != null) task.cancel();
         if (stance != null) stance.clear();
+        if (swing != null) swing.clear();
+        if (talents != null) talents.marks().clear();
         if (runtime != null) runtime.clear();
         if (select != null) select.shutdown();
         for (Player p : Bukkit.getOnlinePlayers()) SkillEngine.unslow(p);
         HandlerList.unregisterAll(this);
         if (select != null) HandlerList.unregisterAll(select);
         if (stance != null) HandlerList.unregisterAll(stance);
+        if (talentListener != null) HandlerList.unregisterAll(talentListener);
+        if (swing != null) HandlerList.unregisterAll(swing);
         PackModels.clear();
     }
 
@@ -259,6 +352,7 @@ public final class ClassModule implements RpgModule, Listener {
         }
         engine.restoreCooldowns(s);
         skills.ensureValid(s);
+        talents.ensureValid(s);
         plugin.stats().markDirty(s);
     }
 
@@ -306,6 +400,7 @@ public final class ClassModule implements RpgModule, Listener {
         if (!s.hasCharacter()) return;
         engine.saveCooldowns(s);
         engine.unload(s);
+        talents.unload(s);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -316,6 +411,20 @@ public final class ClassModule implements RpgModule, Listener {
         if (gained > 0) {
             Messages.send(s.player(), "clazz.skills.points_gained", Text.ph("points", gained),
                     Text.ph("available", skills.availablePoints(s)));
+        }
+        TalentGraph.Rules rules = talents.rules();
+        int talentGained = TalentGraph.earned(rules, e.newLevel(), 0) - TalentGraph.earned(rules, e.oldLevel(), 0);
+        if (talentGained > 0) {
+            Messages.send(s.player(), "clazz.talents.points_gained", Text.ph("points", talentGained),
+                    Text.ph("available", talents.available(s)));
+        }
+        if (e.oldLevel() < ClassDef.SPEC_LEVEL && e.newLevel() >= ClassDef.SPEC_LEVEL && classes.specialization(s) == null) {
+            Messages.send(s.player(), "clazz.spec.unlocked");
+        }
+        ClassDef c = classes.classOf(s).orElse(null);
+        if (c != null && c.ultimate() != null && e.oldLevel() < ClassDef.ULTIMATE_LEVEL && e.newLevel() >= ClassDef.ULTIMATE_LEVEL) {
+            skillReg.find(c.ultimate()).ifPresent(u -> Messages.send(s.player(), "clazz.skills.ultimate_unlocked",
+                    Text.ph("skill", Text.mm(u.name()))));
         }
         plugin.stats().markDirty(s);
     }
@@ -333,5 +442,9 @@ public final class ClassModule implements RpgModule, Listener {
 
     public SkillService skills() {
         return skills;
+    }
+
+    public TalentService talents() {
+        return talents;
     }
 }

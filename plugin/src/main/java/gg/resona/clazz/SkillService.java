@@ -85,6 +85,7 @@ public final class SkillService {
         if (c == null) return List.of();
         List<SkillDef> out = new ArrayList<>();
         for (String id : c.skills()) registry.find(id).ifPresent(out::add);
+        if (c.ultimate() != null) registry.find(c.ultimate()).ifPresent(out::add);
         String spec = classes.specialization(s);
         if (spec != null && c.specs().containsKey(spec)) {
             for (String id : c.specs().get(spec).skills()) registry.find(id).ifPresent(out::add);
@@ -94,7 +95,9 @@ public final class SkillService {
 
     public boolean canLearn(PlayerSession s, SkillDef def) {
         if (!s.hasCharacter() || !def.classId().equals(s.classId())) return false;
-        if (def.isBase()) return classes.find(s.classId()).map(c -> c.skills().contains(def.id())).orElse(false);
+        if (def.isBase()) {
+            return classes.find(s.classId()).map(c -> c.skills().contains(def.id()) || def.id().equals(c.ultimate())).orElse(false);
+        }
         return def.spec().equals(classes.specialization(s));
     }
 
@@ -239,6 +242,23 @@ public final class SkillService {
         }
     }
 
+    /**
+     * Forgets every skill of a specialization (spec change): ranks are refunded and the skills leave the
+     * bar. Returns the number of skills removed.
+     */
+    public int forgetSpecSkills(PlayerSession s, String spec) {
+        if (spec == null || !s.hasCharacter()) return 0;
+        SkillData d = SkillEngine.data(s);
+        var st = engine.state(s);
+        if (st.cast() != null && spec.equals(st.cast().skill.spec())) engine.endCast(s, st, false);
+        int before = d.ranks.size();
+        d.ranks.keySet().removeIf(id -> registry.find(id).map(def -> spec.equals(def.spec())).orElse(false));
+        int removed = before - d.ranks.size();
+        d.loadout = sanitized(s, d);
+        s.character().data().markDirty();
+        return removed;
+    }
+
     /** Grants a class's starting skills at rank 1 for free and equips them in order. */
     public void grantStartingSkills(PlayerSession s, ClassDef c) {
         SkillData d = SkillEngine.data(s);
@@ -330,7 +350,8 @@ public final class SkillService {
     public List<Component> describe(PlayerSession s, SkillDef def, int rank, boolean showNext) {
         int r = Math.max(1, rank);
         List<Component> out = new ArrayList<>(SkillDescriber.header(def, rank, showNext, engine.cooldownMillis(s, def, r),
-                engine.cooldownMillis(s, def, Math.min(5, r + 1))));
+                engine.cooldownMillis(s, def, Math.min(5, r + 1)),
+                engine.modifiers().costFactor(s, def)));
         out.addAll(SkillDescriber.effects(def, rank, showNext, id -> Messages.raw("combat.effect." + id + ".name")));
         return out;
     }

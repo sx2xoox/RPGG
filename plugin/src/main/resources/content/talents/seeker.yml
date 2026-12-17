@@ -1,0 +1,548 @@
+# 추적자 특성. 형식: docs/modules/clazz.md § 특성
+# 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
+# 특성 포인트: 10레벨부터 레벨마다 1점. n단 특성은 같은 트리의 아래 단에 정해진 점수를 먼저 써야 열린다.
+
+skr_keen_sight:
+  class: seeker
+  name: 예리한 시선
+  flavor: 바람의 흐름까지 읽는 눈이 빈틈을 찾는다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      per_rank: 0.015
+
+skr_tough_hide:
+  class: seeker
+  name: 질긴 가죽
+  flavor: 가벼운 가죽 갑옷에 몸을 맞춰 단련한다.
+  category: defense
+  tier: 1
+  column: 2
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.03
+
+skr_calm_breath:
+  class: seeker
+  name: 고요한 호흡
+  flavor: 숨을 고를수록 공명이 빨리 차오른다.
+  category: utility
+  tier: 1
+  column: 4
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: mana_regen
+      per_rank: 0.4
+
+skr_marksman:
+  class: seeker
+  name: 명사수
+  flavor: 화살 기술이 더 깊이 박힌다.
+  category: offense
+  tier: 2
+  column: 1
+  max_rank: 3
+  requires: {skr_keen_sight: 2}
+  effects:
+    - type: skill_power
+      skills: [piercing_shot, rapid_volley, explosive_arrow]
+      per_rank: 0.05
+
+skr_shadow_step:
+  class: seeker
+  name: 그림자 걸음
+  flavor: 그림자 도약을 더 자주 쓴다.
+  category: utility
+  tier: 2
+  column: 3
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [shadow_leap]
+      per_rank: 0.1
+
+skr_exposed:
+  class: seeker
+  name: 약점 노출
+  flavor: 감전된 적은 급소를 드러낸다.
+  category: mastery
+  tier: 3
+  column: 0
+  max_rank: 3
+  requires: {skr_marksman: 1}
+  effects:
+    - type: damage
+      when: {target_status: shock}
+      per_rank: 0.04
+
+skr_venom:
+  class: seeker
+  name: 맹독
+  flavor: 독과 상처가 더 빨리 퍼진다.
+  category: offense
+  tier: 3
+  column: 2
+  max_rank: 5
+  effects:
+    - type: damage
+      kinds: [dot]
+      per_rank: 0.04
+
+skr_evasion:
+  class: seeker
+  name: 회피 본능
+  flavor: 몸이 먼저 위험을 피한다.
+  category: defense
+  tier: 3
+  column: 4
+  max_rank: 3
+  requires: {skr_tough_hide: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+skr_hunters_focus:
+  class: seeker
+  name: 사냥꾼의 집중
+  flavor: 표식을 새긴 사냥감에게 모든 공격을 집중한다.
+  category: mastery
+  tier: 4
+  column: 1
+  max_rank: 3
+  requires: {skr_exposed: 1}
+  effects:
+    - type: damage
+      when: {marked_by: hunters_mark, mark_seconds: 8}
+      per_rank: 0.04
+
+skr_instinct:
+  class: seeker
+  name: 사냥 본능
+  flavor: 치명적인 사격마다 공명이 되돌아온다.
+  category: utility
+  tier: 4
+  column: 3
+  max_rank: 3
+  effects:
+    - type: trigger
+      event: crit
+      kinds: [basic]
+      cooldown: 0.5
+      outcome: {type: mana, per_rank: 1.5}
+
+skr_long_range:
+  class: seeker
+  name: 원거리 사격
+  flavor: 멀리 떨어진 적일수록 정확히 꿰뚫는다.
+  category: offense
+  tier: 5
+  column: 0
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {min_distance: 10}
+      per_rank: 0.04
+
+skr_chain_fire:
+  class: seeker
+  name: 연쇄 사격
+  flavor: 관통 사격의 치명타가 연속 사격을 다시 장전한다.
+  category: keystone
+  tier: 5
+  column: 2
+  max_rank: 1
+  requires: {skr_hunters_focus: 2}
+  effects:
+    - type: trigger
+      event: crit
+      skills: [piercing_shot]
+      outcome: {type: refund, skills: [rapid_volley], per_rank: 1.5}
+
+skr_thrift:
+  class: seeker
+  name: 절약
+  flavor: 화살 한 발의 공명도 아껴 쓴다.
+  category: utility
+  tier: 5
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+skr_quick_hands:
+  class: seeker
+  name: 빠른 손
+  flavor: 시위를 당기는 손이 점점 빨라진다.
+  category: offense
+  tier: 6
+  column: 1
+  max_rank: 3
+  requires: {skr_instinct: 1}
+  effects:
+    - type: stat
+      stat: attack_speed_percent
+      per_rank: 0.03
+
+skr_light_feet:
+  class: seeker
+  name: 가벼운 발
+  flavor: 가벼운 발놀림으로 공격을 흘린다.
+  category: defense
+  tier: 6
+  column: 3
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: dodge_chance
+      per_rank: 0.02
+
+skr_finisher:
+  class: seeker
+  name: 마무리
+  flavor: 사냥감이 쓰러지면 곧바로 다음 표식을 새긴다.
+  category: mastery
+  tier: 7
+  column: 0
+  max_rank: 2
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: refund, skills: [hunters_mark], per_rank: 2}
+
+skr_scatter:
+  class: seeker
+  name: 산탄
+  flavor: 광역 사격이 더 넓게 흩어진다.
+  category: offense
+  tier: 7
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+skr_harvest:
+  class: seeker
+  name: 피의 수확
+  flavor: 사냥감이 쓰러지면 기운을 되찾는다.
+  category: defense
+  tier: 7
+  column: 4
+  max_rank: 2
+  requires: {skr_light_feet: 2}
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: heal, per_rank: 0.03}
+
+skr_lethal_precision:
+  class: seeker
+  name: 치명적 정밀
+  flavor: 기술의 치명타가 더 깊이 박힌다.
+  category: offense
+  tier: 8
+  column: 1
+  max_rank: 5
+  effects:
+    - type: crit_damage
+      kinds: [skill]
+      per_rank: 0.03
+
+skr_sky_archer:
+  class: seeker
+  name: 하늘의 사수
+  flavor: 천궁 폭풍이 더 거세게 쏟아진다.
+  category: mastery
+  tier: 8
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [storm_of_arrows]
+      per_rank: 0.08
+    - type: cooldown
+      skills: [storm_of_arrows]
+      per_rank: 0.05
+
+skr_weak_prey:
+  class: seeker
+  name: 약한 사냥감
+  flavor: 쓰러지기 직전의 사냥감을 놓치지 않는다.
+  category: offense
+  tier: 9
+  column: 0
+  max_rank: 3
+  requires: {skr_lethal_precision: 2}
+  effects:
+    - type: damage
+      when: {target_health_below: 0.3}
+      per_rank: 0.05
+
+skr_rhythm:
+  class: seeker
+  name: 사냥의 리듬
+  flavor: 사냥의 리듬을 타면 기술이 빨리 돌아온다.
+  category: utility
+  tier: 9
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cooldown
+      per_rank: 0.03
+
+skr_wind_arrow:
+  class: seeker
+  name: 바람의 화살
+  flavor: 평범한 화살에도 바람의 공명을 싣는다.
+  category: keystone
+  tier: 10
+  column: 1
+  max_rank: 1
+  requires: {skr_weak_prey: 1}
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.08
+
+skr_survivor:
+  class: seeker
+  name: 생존가
+  flavor: 궁지에 몰릴수록 침착해진다.
+  category: keystone
+  tier: 10
+  column: 3
+  max_rank: 1
+  effects:
+    - type: damage_taken
+      when: {self_health_below: 0.4}
+      per_rank: 0.2
+
+snp_dead_aim:
+  class: seeker
+  spec: sniper
+  name: 정조준
+  flavor: 필중 사격과 처형 사격이 더 강해진다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [deadeye_shot, killshot]
+      per_rank: 0.06
+
+snp_far_sight:
+  class: seeker
+  spec: sniper
+  name: 먼 시야
+  flavor: 먼 거리의 적을 더 정확히 노린다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {min_distance: 12}
+      per_rank: 0.03
+
+snp_executioner:
+  class: seeker
+  spec: sniper
+  name: 처형자
+  flavor: 생명력 35% 이하의 적에게 처형 사격이 훨씬 강해진다.
+  category: mastery
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: damage
+      skills: [killshot]
+      when: {target_health_below: 0.35}
+      per_rank: 0.25
+
+snp_composure:
+  class: seeker
+  spec: sniper
+  name: 냉정
+  flavor: 필중 사격을 더 자주 쏜다.
+  category: utility
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: cooldown
+      skills: [deadeye_shot]
+      per_rank: 0.08
+
+snp_one_shot:
+  class: seeker
+  spec: sniper
+  name: 일격필살
+  flavor: 필중 사격과 처형 사격의 치명타 피해가 크게 오른다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {snp_dead_aim: 2}
+  effects:
+    - type: crit_damage
+      skills: [deadeye_shot, killshot]
+      per_rank: 0.3
+
+snp_open_season:
+  class: seeker
+  spec: sniper
+  name: 사냥 개시
+  flavor: 힘줄 끊기에 맞은 적을 향해 필중 사격을 곧바로 준비한다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {snp_composure: 1}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [crippling_shot]
+      cooldown: 1
+      outcome: {type: refund, skills: [deadeye_shot], per_rank: 3}
+
+trp_trap_mastery:
+  class: seeker
+  spec: trapper
+  name: 덫 숙련
+  flavor: 덫이 더 깊은 상처를 남긴다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [trap]
+      per_rank: 0.06
+
+trp_toxin:
+  class: seeker
+  spec: trapper
+  name: 독 숙련
+  flavor: 지속 피해가 더 빨리 퍼진다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      kinds: [dot]
+      per_rank: 0.04
+
+trp_recovery:
+  class: seeker
+  spec: trapper
+  name: 덫 회수
+  flavor: 설치한 덫을 더 빨리 다시 준비한다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      tags: [trap]
+      per_rank: 0.06
+
+trp_lacerate:
+  class: seeker
+  spec: trapper
+  name: 출혈 강화
+  flavor: 피 흘리는 적에게 덫이 더 치명적이다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      when: {target_status: bleed}
+      per_rank: 0.05
+
+trp_chain_blast:
+  class: seeker
+  spec: trapper
+  name: 연쇄 폭발
+  flavor: 폭발 덫이 터지면 마름쇠를 곧바로 다시 뿌린다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {trp_recovery: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [blast_trap]
+      cooldown: 1
+      outcome: {type: refund, skills: [caltrops], per_rank: 2}
+
+trp_killing_field:
+  class: seeker
+  spec: trapper
+  name: 사냥터
+  flavor: 무리 지은 사냥감일수록 덫에 더 쉽게 걸린다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {trp_toxin: 2}
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.08
+
+syn_skr_mark_pierce:
+  class: seeker
+  synergy: true
+  name: 표식과 관통
+  flavor: 표식을 새긴 사냥감은 관통 사격을 피할 수 없다.
+  category: synergy
+  tier: 1
+  column: 0
+  skills: [hunters_mark, piercing_shot]
+  effects:
+    - type: damage
+      skills: [piercing_shot]
+      when: {marked_by: hunters_mark, mark_seconds: 8}
+      per_rank: 0.25
+
+syn_skr_snare_venom:
+  class: seeker
+  synergy: true
+  name: 독 묻은 덫
+  flavor: 덫에 묶인 사냥감에게 독화살이 깊이 스민다.
+  category: synergy
+  tier: 1
+  column: 2
+  skills: [snare_trap, venom_arrow]
+  effects:
+    - type: damage
+      skills: [venom_arrow]
+      when: {target_status: stun}
+      per_rank: 0.3
+
+syn_skr_fire_rain:
+  class: seeker
+  synergy: true
+  name: 불타는 화살비
+  flavor: 불붙은 적 위로 내리는 화살비가 더 아프다.
+  category: synergy
+  tier: 1
+  column: 4
+  skills: [explosive_arrow, arrow_rain]
+  effects:
+    - type: damage
+      skills: [arrow_rain]
+      when: {target_status: burn}
+      per_rank: 0.25

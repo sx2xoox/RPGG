@@ -35,6 +35,15 @@ public final class ClassService {
     private SkillEngine engine;
     private SelectController select;
     private SkillService skills;
+    private gg.resona.clazz.talent.TalentService talents;
+    private SpecPricing specPricing = new SpecPricing(300, 5);
+
+    /** Result of choosing or changing a specialization. */
+    public enum SpecResult { OK, UNKNOWN, LEVEL, SAME, IN_COMBAT, NOT_ENOUGH_GOLD, NO_CHARACTER }
+
+    /** Spec change pricing from {@code modules/clazz.yml} → {@code spec.change}. The first choice is free. */
+    public record SpecPricing(long goldPerLevel, int maxMultiplier) {
+    }
 
     public ClassService(ResonaPlugin plugin, ContentRegistry<ClassDef> registry, ItemService items) {
         this.plugin = plugin;
@@ -47,7 +56,25 @@ public final class ClassService {
         this.engine = engine;
         this.select = select;
         this.skills = skills;
+        engine.familyResolver(s -> {
+            WeaponFamily f = heldFamily(s);
+            return f != null ? f.type() : chosenWeapon(s);
+        });
     }
+
+    /** Wiring of the talent system (after {@link #wire}). */
+    public void wireTalents(gg.resona.clazz.talent.TalentService talents, SpecPricing pricing,
+                            java.util.function.BiConsumer<Player, Boolean> specScreen) {
+        this.talents = talents;
+        this.specPricing = pricing;
+        this.specScreen = specScreen;
+    }
+
+    public void configureSpec(SpecPricing pricing) {
+        this.specPricing = pricing;
+    }
+
+    private java.util.function.BiConsumer<Player, Boolean> specScreen;
 
     // ------------------------------------------------------------------ definitions
 
@@ -113,18 +140,108 @@ public final class ClassService {
     }
 
     /**
-     * Sets the specialization (used by the specialization system once the level-30 trial is done).
-     * Returns false when the class has no such spec or the level is too low.
+     * Sets the specialization without cost or checks beyond class and level (admin tool, quests). The old
+     * specialization's skills and talent ranks are refunded. Returns false when the class has no such spec
+     * or the level is too low.
      */
     public boolean setSpecialization(PlayerSession s, String specId) {
         ClassDef c = classOf(s).orElse(null);
         if (c == null || (specId != null && !c.specs().containsKey(specId))) return false;
         if (specId != null && s.level() < ClassDef.SPEC_LEVEL) return false;
         ClassCharacterData d = characterData(s);
+        String old = d.spec;
+        if (old != null && !old.equals(specId)) skills.forgetSpecSkills(s, old);
         d.spec = specId;
         d.specChosenAt = specId == null ? 0 : System.currentTimeMillis();
         s.character().data().markDirty();
         skills.ensureValid(s);
+        if (talents != null) talents.ensureValid(s);
+        plugin.stats().markDirty(s);
+        return true;
+    }
+
+    /** Gold the character pays to change specialization now (0 for the first choice). */
+    public long specChangeCost(PlayerSession s) {
+        if (specialization(s) == null) return 0;
+        int changes = gg.resona.clazz.talent.TalentService.data(s).specChanges;
+        return Math.max(0, specPricing.goldPerLevel()) * Math.max(1, s.level())
+                * Math.min(Math.max(1, specPricing.maxMultiplier()), changes + 1);
+    }
+
+    /**
+     * Player-facing specialization choice: free the first time, then paid in gold ({@link #specChangeCost}).
+     * Refused in combat. The old specialization's skills and talent points are refunded.
+     */
+    public SpecResult chooseSpecialization(PlayerSession s, String specId) {
+        if (s == null || !s.hasCharacter() || s.isLoading()) return SpecResult.NO_CHARACTER;
+        ClassDef c = classOf(s).orElse(null);
+        if (c == null || specId == null || !c.specs().containsKey(specId)) return SpecResult.UNKNOWN;
+        if (s.level() < ClassDef.SPEC_LEVEL) return SpecResult.LEVEL;
+        String old = specialization(s);
+        if (specId.equals(old)) return SpecResult.SAME;
+        if (s.inCombat()) return SpecResult.IN_COMBAT;
+        long cost = specChangeCost(s);
+        if (cost > 0) {
+            gg.resona.core.economy.WalletService wallet = plugin.services().find(gg.resona.core.economy.WalletService.class).orElse(null);
+            if (wallet == null || !wallet.withdraw(s, gg.resona.core.economy.Currency.GOLD, cost, "spec_change")) {
+                return SpecResult.NOT_ENOUGH_GOLD;
+            }
+        }
+        if (old != null) {
+            gg.resona.clazz.talent.TalentService.data(s).specChanges++;
+            s.character().data().markDirty();
+        }
+        setSpecialization(s, specId);
+        gg.resona.core.event.RpgActivityEvent.fire(s.player(), gg.resona.core.event.Activity.SPEC_CHOOSE, specId, 1,
+                java.util.Map.of("class", c.id(), "change", Boolean.toString(old != null)));
+        return SpecResult.OK;
+    }
+
+    /** Opens the talent tree of the active character. Returns false without a character. */
+    public boolean openTalentMenu(Player p, Runnable back) {
+        PlayerSession s = plugin.sessions().active(p);
+        if (s == null || talents == null || skills == null) return false;
+        if (classOf(s).isEmpty()) return false;
+        new gg.resona.clazz.menu.TalentMenu(p, s, talents, this, skills, back, null).open();
+        return true;
+    }
+
+    /** Talent system, null until the module wired it. */
+    public gg.resona.clazz.talent.TalentService talents() {
+        return talents;
+    }
+
+    /**
+     * Opens the specialization comparison screen for a first choice (level 30+, no spec yet). Players who
+     * already chose are told to visit a class trainer. Returns true when the screen opened.
+     */
+    public boolean openSpecSelect(Player p) {
+        PlayerSession s = plugin.sessions().active(p);
+        if (s == null || specScreen == null) return false;
+        if (s.level() < ClassDef.SPEC_LEVEL) {
+            Messages.send(p, "clazz.spec.need_level", gg.resona.core.text.Text.ph("level", ClassDef.SPEC_LEVEL));
+            return false;
+        }
+        if (specialization(s) != null) {
+            Messages.send(p, "clazz.spec.visit_trainer");
+            return false;
+        }
+        specScreen.accept(p, false);
+        return true;
+    }
+
+    /**
+     * Opens the specialization screen in change mode (class trainer NPCs call this). Works for the first
+     * choice too; changes cost gold. Returns true when the screen opened.
+     */
+    public boolean openSpecChange(Player p) {
+        PlayerSession s = plugin.sessions().active(p);
+        if (s == null || specScreen == null) return false;
+        if (s.level() < ClassDef.SPEC_LEVEL) {
+            Messages.send(p, "clazz.spec.need_level", gg.resona.core.text.Text.ph("level", ClassDef.SPEC_LEVEL));
+            return false;
+        }
+        specScreen.accept(p, true);
         return true;
     }
 
@@ -142,6 +259,7 @@ public final class ClassService {
         d.spec = null;
         d.specChosenAt = 0;
         skills.wipe(s);
+        if (talents != null) talents.wipe(s);
         skills.grantStartingSkills(s, c);
         s.character().data().markDirty();
         plugin.stats().markDirty(s);

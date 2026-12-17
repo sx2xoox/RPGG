@@ -1,0 +1,212 @@
+# RESONA item content. Format: docs/modules/item.md
+# 파공자 무기 2계열 x 8구간. 설계: docs/modules/clazz_new_classes.md §6.
+# 채찍(피해 100%, 방어 관통) / 사슬낫(90%, 흡혈). 피해 배율은 WeaponType.damageFactor.
+# 운반체는 모델이 없을 때만 보인다. 우클릭 동작이 없거나(가죽·깃털·종이) 막혀 있는(괭이) 재질만 쓴다.
+
+whip_fields:
+  name: 소몰이 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [1, 11]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 들판 목동이 쓰던 것. 손잡이에 소 이름이 세 개나 새겨져 있다.
+  tags: [weapon, fields]
+
+whip_rustwood:
+  name: 녹철사 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [12, 24]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 녹슨 숲 울타리 철사를 꼬아 만들었다. 휘두르면 비 맞은 쇠 냄새가 난다.
+  tags: [weapon, rustwood]
+
+whip_dunes:
+  name: 상단 호위 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [25, 39]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 유리 상회 호위대 지급품. 끝의 유리 구슬이 터질 때마다 모래 짐승이 먼저 놀란다.
+  tags: [weapon, dunes]
+
+whip_tundra:
+  name: 서리가죽 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [40, 54]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 서리 늑대 가죽은 얼어도 갈라지지 않는다. 소리는 두 배로 멀리 간다.
+  tags: [weapon, tundra]
+
+whip_mire:
+  name: 잿빛 가시 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [55, 69]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 늪지기들이 두꺼비를 몰던 가시 채찍. 가시 사이에 낀 재는 씻어도 안 빠진다.
+  tags: [weapon, mire]
+
+whip_deep:
+  name: 심연 촉수 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [70, 84]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 잘라 낸 촉수가 아직도 손목을 감으려 든다. 장갑을 끼고 쥘 것.
+  tags: [weapon, deep]
+
+whip_belfry:
+  name: 종탑 형리의 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [85, 99]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 교단 형리는 채찍을 소리 없이 휘두르는 법을 익혔다. 이건 반대로 쓰려고 빼앗아 온 것이다.
+  tags: [weapon, belfry]
+
+whip_resonant:
+  name: 공명의 채찍
+  category: weapon
+  weapon_type: whip
+  item_level: [100, 150]
+  rarity: rolled
+  material: leather
+  sell_value: 12
+  implicits: [implicit_whip]
+  random_drop: true
+  flavor: 끝이 공기를 찢을 때마다 공명편이 짧게 따라 운다.
+  tags: [weapon, resonant]
+
+chain_sickle_fields:
+  name: 꼴베기 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [1, 11]
+  rarity: rolled
+  material: stone_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 원래는 도랑 건너 풀을 베던 연장이다. 들쥐가 풀보다 많아진 뒤로 쓰임이 바뀌었다.
+  tags: [weapon, fields]
+
+chain_sickle_rustwood:
+  name: 벌목꾼의 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [12, 24]
+  rarity: rolled
+  material: iron_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 쇠로 굳은 덩굴은 가까이서 베면 튕겨 나온다. 그래서 벌목꾼은 사슬부터 던진다.
+  tags: [weapon, rustwood]
+
+chain_sickle_dunes:
+  name: 전갈꼬리 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [25, 39]
+  rarity: rolled
+  material: iron_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 프리즘 전갈 꼬리 마디를 사슬로 이었다. 독은 다 뺐다고 상인이 맹세했다. 두 번.
+  tags: [weapon, dunes]
+
+chain_sickle_tundra:
+  name: 서리발톱 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [40, 54]
+  rarity: rolled
+  material: diamond_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 서리 늑대 발톱을 날로 갈았다. 사슬에 서리가 앉으면 감는 소리가 달라진다.
+  tags: [weapon, tundra]
+
+chain_sickle_mire:
+  name: 잿빛 수확 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [55, 69]
+  rarity: rolled
+  material: diamond_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 늪 사람들은 이걸로 갈대를 벤다고 했다. 갈대에 왜 피가 묻었는지는 말하지 않았다.
+  tags: [weapon, mire]
+
+chain_sickle_deep:
+  name: 공허 갈고리 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [70, 84]
+  rarity: rolled
+  material: netherite_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 갈고리가 걸린 것을 놓지 않는다. 가끔은 쥔 사람도.
+  tags: [weapon, deep]
+
+chain_sickle_belfry:
+  name: 침묵교단 처형 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [85, 99]
+  rarity: rolled
+  material: netherite_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 교단 처형인의 사슬낫. 사슬 마디마다 지워진 이름이 하나씩 있다.
+  tags: [weapon, belfry]
+
+chain_sickle_resonant:
+  name: 공명의 사슬낫
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [100, 150]
+  rarity: rolled
+  material: netherite_hoe
+  sell_value: 12
+  implicits: [implicit_chain_sickle]
+  random_drop: true
+  flavor: 사슬을 감을 때 들리는 소리가 종을 감아올리던 도르래 소리와 같다.
+  tags: [weapon, resonant]

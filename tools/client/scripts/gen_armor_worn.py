@@ -60,7 +60,8 @@ def row_x(n):
 
 
 def summon_row(assets, yaw):
-    cmds = ["kill @e[type=mannequin,tag=aw_qa]"]
+    # the previous row is dropped into the void first: killing in place leaves death poofs in the next capture
+    cmds = ["tp @e[type=mannequin,tag=aw_qa] ~ -200 ~", "kill @e[type=mannequin,tag=aw_qa]"]
     for x, a in zip(row_x(len(assets)), assets):
         eq = ",".join(f"{slot}:{piece_nbt(a, slot, carrier)}" for slot, _, carrier in SLOTS)
         cmds.append(f"summon mannequin {x:.2f} {PY} {ROW_Z} {{Tags:[\"aw_qa\"],Rotation:[{yaw}f,0f],immovable:1b,"
@@ -104,7 +105,8 @@ def script(group, assets, g):
     # inventory model, first asset of the group worn
     left, top = (W / g - 176) / 2, (H / g - 166) / 2
     cy = int((top + 30) * g)
-    steps += [{"server": wear(assets[0])}, {"wait": 1}, {"key": "e"}, {"wait": 2}]
+    survival = ["gamemode survival {player}", "effect give {player} resistance 9999 4 true"]
+    steps += [{"server": wear(assets[0]) + survival}, {"wait": 1}, "clear_chat", {"key": "e"}, {"wait": 2}]
     for label, x in (("left", left - 60), ("center", left + 51), ("right", left + 176 + 60)):
         steps += [{"move": [int(x * g), cy]}, {"wait": 1}, {"screenshot": f"inventory_{assets[0]}_{label}"}]
     steps += [{"key": "Escape"}, {"wait": 1}, {"server": ["clear {player}", "gamemode spectator {player}"]},

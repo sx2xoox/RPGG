@@ -1,0 +1,547 @@
+# 선봉 특성. 형식: docs/modules/clazz.md § 특성
+# 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
+# 특성 포인트: 10레벨부터 레벨마다 1점. n단 특성은 같은 트리의 아래 단에 정해진 점수를 먼저 써야 열린다.
+
+van_steel_muscle:
+  class: vanguard
+  name: 강철 근육
+  flavor: 단련된 근육이 모든 일격에 무게를 싣는다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      per_rank: 0.03
+
+van_hardened_frame:
+  class: vanguard
+  name: 단련된 체구
+  flavor: 수없이 맞아 온 몸은 쉽게 쓰러지지 않는다.
+  category: defense
+  tier: 1
+  column: 2
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.03
+
+van_battle_breath:
+  class: vanguard
+  name: 전투 호흡
+  flavor: 숨을 고르는 짧은 순간에도 공명이 차오른다.
+  category: utility
+  tier: 1
+  column: 4
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: mana_regen
+      per_rank: 0.4
+
+van_earth_fury:
+  class: vanguard
+  name: 대지의 분노
+  flavor: 땅을 가르는 기술이 더 깊이 파고든다.
+  category: offense
+  tier: 2
+  column: 1
+  max_rank: 3
+  requires: {van_steel_muscle: 2}
+  effects:
+    - type: skill_power
+      skills: [earth_cleave, fissure]
+      per_rank: 0.06
+
+van_vanguard_charge:
+  class: vanguard
+  name: 돌격 대장
+  flavor: 누구보다 먼저 적진에 닿는다.
+  category: utility
+  tier: 2
+  column: 3
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [charge_slash, leap_slam]
+      per_rank: 0.06
+
+van_executioner:
+  class: vanguard
+  name: 처형인의 일격
+  flavor: 급소를 읽는 눈이 날카로워져 일격이 뼈까지 울린다.
+  category: offense
+  tier: 3
+  column: 0
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: crit_chance
+      per_rank: 0.04
+
+van_scent_of_blood:
+  class: vanguard
+  name: 피의 냄새
+  flavor: 피 흘리는 적을 보면 칼끝이 날카로워진다.
+  category: mastery
+  tier: 3
+  column: 2
+  max_rank: 3
+  requires: {van_earth_fury: 1}
+  effects:
+    - type: damage
+      when: {target_status: bleed}
+      per_rank: 0.04
+
+van_steady_stance:
+  class: vanguard
+  name: 굳건한 자세
+  flavor: 발을 단단히 딛고 충격을 흘려 낸다.
+  category: defense
+  tier: 3
+  column: 4
+  max_rank: 3
+  requires: {van_hardened_frame: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+van_war_cry:
+  class: vanguard
+  name: 투지
+  flavor: 무기가 적을 벨 때마다 공명이 되돌아온다.
+  category: utility
+  tier: 4
+  column: 1
+  max_rank: 3
+  effects:
+    - type: trigger
+      event: hit
+      kinds: [basic]
+      cooldown: 0.5
+      outcome: {type: mana, per_rank: 1.5}
+
+van_whirling_blades:
+  class: vanguard
+  name: 회오리 칼날
+  flavor: 회전이 빨라질수록 칼날이 무거워진다.
+  category: offense
+  tier: 4
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [whirlwind]
+      per_rank: 0.08
+
+van_merciless:
+  class: vanguard
+  name: 무자비
+  flavor: 쓰러지기 직전의 적에게 자비는 없다.
+  category: offense
+  tier: 5
+  column: 0
+  max_rank: 3
+  requires: {van_executioner: 3}
+  effects:
+    - type: damage
+      when: {target_health_below: 0.35}
+      per_rank: 0.05
+
+van_crimson_edge:
+  class: vanguard
+  name: 핏빛 칼날
+  flavor: 스킬 치명타가 깊은 상처를 남긴다.
+  category: keystone
+  tier: 5
+  column: 2
+  max_rank: 1
+  requires: {van_scent_of_blood: 2}
+  effects:
+    - type: trigger
+      event: crit
+      kinds: [skill]
+      chance: 0.5
+      outcome: {type: apply, effect: bleed, duration: 4}
+
+van_restraint:
+  class: vanguard
+  name: 절제
+  flavor: 필요한 만큼만 공명을 쓴다.
+  category: utility
+  tier: 5
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+van_heavy_blows:
+  class: vanguard
+  name: 무거운 일격
+  flavor: 평범한 베기에도 체중을 싣는다.
+  category: offense
+  tier: 6
+  column: 1
+  max_rank: 5
+  requires: {van_war_cry: 1}
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.06
+
+van_iron_wall:
+  class: vanguard
+  name: 철벽
+  flavor: 갑옷의 이음새마다 공명을 채운다.
+  category: defense
+  tier: 6
+  column: 3
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: armor
+      per_rank: 25
+
+van_relentless:
+  class: vanguard
+  name: 연속 돌격
+  flavor: 적을 쓰러뜨리면 곧바로 다음 적에게 달려든다.
+  category: mastery
+  tier: 7
+  column: 0
+  max_rank: 2
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: refund, skills: [charge_slash], per_rank: 2}
+
+van_shockwave:
+  class: vanguard
+  name: 지진파
+  flavor: 광역 공격의 여파가 멀리 퍼진다.
+  category: offense
+  tier: 7
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+van_victors_breath:
+  class: vanguard
+  name: 승리의 숨결
+  flavor: 적을 쓰러뜨리면 상처가 아문다.
+  category: defense
+  tier: 7
+  column: 4
+  max_rank: 2
+  requires: {van_iron_wall: 2}
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: heal, per_rank: 0.03}
+
+van_resonant_blade:
+  class: vanguard
+  name: 공명 칼날
+  flavor: 기술에 담긴 공명이 한층 짙어진다.
+  category: offense
+  tier: 8
+  column: 1
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: skill_damage_percent
+      per_rank: 0.06
+
+van_titan_might:
+  class: vanguard
+  name: 거신의 힘
+  flavor: 거신의 대검이 더 깊이 박힌다.
+  category: mastery
+  tier: 8
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [titans_fall]
+      per_rank: 0.08
+    - type: cooldown
+      skills: [titans_fall]
+      per_rank: 0.05
+
+van_vital_point:
+  class: vanguard
+  name: 급소 파악
+  flavor: 기술의 치명타가 정확히 급소를 꿰뚫는다.
+  category: offense
+  tier: 9
+  column: 0
+  max_rank: 3
+  requires: {van_resonant_blade: 2}
+  effects:
+    - type: crit_damage
+      kinds: [skill]
+      per_rank: 0.1
+
+van_battle_flow:
+  class: vanguard
+  name: 전장의 흐름
+  flavor: 싸움의 흐름을 타면 기술이 빨리 돌아온다.
+  category: utility
+  tier: 9
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cooldown
+      per_rank: 0.03
+
+van_unyielding:
+  class: vanguard
+  name: 불굴
+  flavor: 쓰러지기 직전에야 진짜 힘이 나온다.
+  category: keystone
+  tier: 10
+  column: 1
+  max_rank: 1
+  effects:
+    - type: damage_taken
+      when: {self_health_below: 0.35}
+      per_rank: 0.2
+
+van_doom_blade:
+  class: vanguard
+  name: 파멸의 칼날
+  flavor: 움직이지 못하는 적은 칼날을 피할 수 없다.
+  category: keystone
+  tier: 10
+  column: 3
+  max_rank: 1
+  requires: {van_vital_point: 1}
+  effects:
+    - type: damage
+      when: {target_status: stun}
+      per_rank: 0.15
+
+brk_landslide:
+  class: vanguard
+  spec: breaker
+  name: 산사태
+  flavor: 파쇄 기술이 더 넓게 무너뜨린다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [slam]
+      per_rank: 0.06
+
+brk_wide_swing:
+  class: vanguard
+  spec: breaker
+  name: 넓은 타격
+  flavor: 한 번의 휘두름에 더 많은 적을 담는다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+brk_aftershock:
+  class: vanguard
+  spec: breaker
+  name: 여진
+  flavor: 지진이 끝나기도 전에 다음 지진이 준비된다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [quake, cataclysm]
+      per_rank: 0.08
+
+brk_concussion:
+  class: vanguard
+  spec: breaker
+  name: 뇌진탕
+  flavor: 기절한 적은 더 큰 충격을 받는다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      when: {target_status: stun}
+      per_rank: 0.04
+
+brk_tectonic:
+  class: vanguard
+  spec: breaker
+  name: 지각 변동
+  flavor: 파쇄 강타가 대붕괴를 앞당긴다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {brk_aftershock: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [shatter_strike]
+      cooldown: 1
+      outcome: {type: refund, skills: [cataclysm], per_rank: 2}
+
+brk_destroyer:
+  class: vanguard
+  spec: breaker
+  name: 파괴자
+  flavor: 무리 속에서 가장 강해진다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {brk_wide_swing: 2}
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.08
+
+grd_shield_mastery:
+  class: vanguard
+  spec: guardian
+  name: 방패 숙련
+  flavor: 방패 기술이 더 묵직해진다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [shield]
+      per_rank: 0.06
+
+grd_steel_will:
+  class: vanguard
+  spec: guardian
+  name: 강철 의지
+  flavor: 흔들리지 않는 마음이 몸을 지킨다.
+  category: defense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+grd_reprisal:
+  class: vanguard
+  spec: guardian
+  name: 보복
+  flavor: 약해진 적에게 되갚아 준다.
+  category: offense
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: weaken}
+      per_rank: 0.05
+
+grd_bulwark:
+  class: vanguard
+  spec: guardian
+  name: 굳건함
+  flavor: 더 많은 상처를 견딘다.
+  category: defense
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.04
+
+grd_counter_shield:
+  class: vanguard
+  spec: guardian
+  name: 반격의 방패
+  flavor: 방벽 강타가 응징을 곧바로 준비시킨다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {grd_shield_mastery: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [bulwark_bash]
+      cooldown: 1
+      outcome: {type: refund, skills: [retribution], per_rank: 3}
+
+grd_undying:
+  class: vanguard
+  spec: guardian
+  name: 불멸의 수호자
+  flavor: 강인할 때 어떤 공격도 버텨 낸다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {grd_steel_will: 2}
+  effects:
+    - type: damage_taken
+      when: {self_status: fortify}
+      per_rank: 0.15
+
+syn_van_charge_leap:
+  class: vanguard
+  synergy: true
+  name: 돌진과 도약
+  flavor: 돌진 베기로 남긴 상처 위로 내려찍는다.
+  category: synergy
+  tier: 1
+  column: 0
+  skills: [charge_slash, leap_slam]
+  effects:
+    - type: damage
+      skills: [leap_slam]
+      when: {target_status: bleed}
+      per_rank: 0.25
+
+syn_van_whirl_cleave:
+  class: vanguard
+  synergy: true
+  name: 회전 대지
+  flavor: 회전 참격의 마지막 원이 대지 가르기를 다시 깨운다.
+  category: synergy
+  tier: 1
+  column: 2
+  skills: [whirlwind, earth_cleave]
+  effects:
+    - type: trigger
+      event: hit
+      skills: [whirlwind]
+      cooldown: 0.5
+      outcome: {type: refund, skills: [earth_cleave], per_rank: 0.5}
+
+syn_van_guard_resolve:
+  class: vanguard
+  synergy: true
+  name: 수호의 결의
+  flavor: 방패와 결의가 겹치면 몸이 강철이 된다.
+  category: synergy
+  tier: 1
+  column: 4
+  skills: [resonant_guard, wardens_resolve]
+  effects:
+    - type: damage_taken
+      when: {self_status: fortify}
+      per_rank: 0.1

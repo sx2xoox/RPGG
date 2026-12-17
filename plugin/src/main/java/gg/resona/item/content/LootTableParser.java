@@ -20,7 +20,7 @@ import java.util.Set;
 /** Parses {@code content/loot_tables/*.yml}. */
 public final class LootTableParser implements ContentParser<LootTable> {
 
-    private static final Set<String> CLASSES = Set.of("vanguard", "seeker", "arcanist", "cantor");
+    private static final Set<String> CLASSES = Set.of("vanguard", "seeker", "arcanist", "cantor", "lasher", "dancer");
 
     @Override
     public LootTable parse(String id, ConfigurationSection s, ContentContext ctx) {

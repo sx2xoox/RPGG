@@ -13,13 +13,13 @@ resonance arcs; the rail medallion is the second):
 
 * ``frame.full``             chest 6 rows, covers the player inventory (limbo screens: inventories are
                              empty). Header lintel y 4..15 + gold hairline 16, content tray 17..124,
-                             ornamental rail 125..138 with the brass plate behind the vanilla
-                             "Inventory" label (#404040 at (8, 128)), lower text tray 139..217.
+                             ornamental rail 125..138 whose left slate inlay swallows the vanilla
+                             "Inventory" label (#404040 at (8, 128), see LABEL_INK), lower text tray 139..217.
 * ``frame.inventory``        wide upper panel (y 0..130) over a standard 176 px inventory section with
                              the brass label plate; for screens shown in the world.
 * ``frame.input``            anvil (176x166) covering its inventory: transparent hole where the anvil's
                              name field is drawn (59..168, 20..35), wells for its three slots, rail at
-                             y 70..81 with the label plate (label at (8, 72)), lower text tray.
+                             y 70..81 swallowing the label (at (8, 72)), lower text tray.
 * ``frame.input_inventory``  anvil with the player inventory visible.
 
 The anvil's name field sprite (``container/anvil/text_field[_disabled]``) is re-skinned in ink so the
@@ -178,30 +178,78 @@ def wire(p: Painter, x0, x1, y, lit=True):
     p.hline(x0, x1, y + 1, "gold.1")
 
 
+# The vanilla container label "Inventory" is drawn by the client at a fixed spot with ARGB 0xFF404040 and no
+# shadow (AbstractContainerScreen.extractLabels). On panels that cover the player inventory it labels nothing,
+# so the rail swallows it: the label lands on a slate inlay whose face is exactly that colour, which makes
+# the text invisible in every client language (no lang override needed, other GUIs keep their label).
+LABEL_INK = "label.0"          # #404040, palette.yml core.label
+SLATE_SHADE = "ash.1"
+SLATE_LIT = "ash.2"
+LABEL_ROOM = 56              # slate face from chest x 5 to 60 (+ 4 px point): en "Inventory" ends at 57
+
+
+def cartouche_mask(w, h=10, point_right=True):
+    """Face of a pointed cartouche: w px body plus a 4 px point (same outline as the brass name plate)."""
+    m = np.zeros((h, w + 5), dtype=bool)
+    m[:, :w] = True
+    for j in range(h):
+        n = int((h - 1) / 2 - abs(j - (h - 1) / 2))      # 0..4 extra pixels on this row
+        m[j, w:w + n] = True
+    return m if point_right else m[:, ::-1]
+
+
+def slate(p: Painter, x, y, w, point_right=True):
+    """Slate cartouche in a gold rim: body w px from x (rows y..y+9) plus a 4 px point toward the centre.
+    The face is flat LABEL_INK so the vanilla label vanishes into it; the rim is lit top/left."""
+    m = cartouche_mask(w, 10, point_right)
+    h, mw = m.shape
+    x0 = x if point_right else x - (mw - w)
+    pm = np.pad(m, 1)
+    grown = pm.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            grown |= np.roll(np.roll(pm, dy, 0), dx, 1)
+    ring = grown & ~pm
+    face_below = np.roll(pm, -1, 0)          # face pixel directly below
+    face_right = np.roll(pm, -1, 1)          # face pixel directly right
+    for j, i in zip(*np.nonzero(ring)):
+        p.px(x0 - 1 + i, y - 1 + j, "gold.3" if (face_below[j, i] or face_right[j, i]) else "gold.1")
+    for j, i in zip(*np.nonzero(pm)):
+        # face rows y+1..y+8 carry the label glyphs and stay flat; the first row is in shade, the last lit
+        tone = SLATE_SHADE if j == 1 else SLATE_LIT if j == h else LABEL_INK
+        if i == 1 or (j > 1 and not pm[j, i - 1]):
+            tone = SLATE_SHADE if j < h else tone
+        p.px(x0 - 1 + i, y - 1 + j, tone)
+
+
 def rail(p: Painter, x0, x1, y0, y1, label_y, medallion=True):
-    """Ornamental band between the upper panel and the lower one. The brass plate carries the fixed
-    #404040 vanilla inventory label (text rows label_y..label_y+7; docs/ART.md: the label always sits
-    on a brass plate)."""
+    """Ornamental band between the upper panel and the lower one, on panels that hide the player
+    inventory: two slate inlays (the left one swallows the vanilla label, text rows label_y..label_y+8,
+    see LABEL_INK) joined by gold wire, centre medallion, end studs."""
     p.rect(x0, y0, x1, y1, "ink.3")
     p.hline(x0, x1, y0, "ink.0")
     p.hline(x0, x1, y0 + 1, BODY_LIT)
     p.hline(x0, x1, y1 - 1, "ink.2")
     p.hline(x0, x1, y1, "ink.0")
     mid = (y0 + y1) // 2
-    plate_x = OX + 5
-    plate_end = plate_x + 60 + 6
-    # wires from the plate to the right end, interrupted by the centre medallion
     cx = PW // 2
+    sy = label_y - 1
+    lx0 = OX + 5                                        # chest x 5..60, point to 64
+    lx1 = lx0 + LABEL_ROOM + 4
+    rx1 = PW - 1 - lx0                                  # mirrored, pointing left
+    rx0 = PW - 1 - lx1
+    slate(p, lx0, sy, LABEL_ROOM, True)
+    slate(p, rx1 - LABEL_ROOM + 1, sy, LABEL_ROOM, False)
+    wire(p, x0 + 9, lx0 - 4, mid)
+    wire(p, rx1 + 4, x1 - 9, mid)
     if medallion:
-        wire(p, plate_end, cx - 9, mid)
-        wire(p, cx + 8, x1 - 9, mid)
+        wire(p, lx1 + 3, cx - 8, mid)
+        wire(p, cx + 7, rx0 - 3, mid)
         p.diamond(cx, mid, 4, "gold", "cyan", 2)
     else:
-        wire(p, plate_end, x1 - 9, mid)
-    wire(p, x0 + 9, plate_x - 3, mid)
+        wire(p, lx1 + 3, rx0 - 3, mid)
     for ex in (x0 + 5, x1 - 5):
         p.diamond(ex, mid, 2, "gold", "cyan", 0)
-    p.name_plate(plate_x, label_y - 1, 60)
 
 
 def wells_inventory(p: Painter, y):
@@ -486,11 +534,19 @@ CARD_H = 36
 CREST_BAY = 35               # crest bay (incl. its separator) at the card's inner end
 
 
-def card(pal, side):
+def card(pal, side, selected=False):
     """Class card over two slot rows. Left card: text toward the outer (left) end, crest bay at the inner
-    end (crest at chest x 52..83); the right card mirrors it (crest at 93..124)."""
+    end (crest at chest x 52..83); the right card mirrors it (crest at 93..124). ``selected`` (character
+    select): gold rim inside the plate edge and a cyan rule with a cyan gem (cyan = the player's pick)."""
     p = mk(CARD_W, CARD_H, pal)
     raised_plate(p, 0, 0, CARD_W, CARD_H, BODY_LIT, "ink.4", "ink.1", "ink.3", "ink.4", cut=3)
+    if selected:
+        m = plate_mask(CARD_W, CARD_H, 3)
+        inner = erode(m)
+        ring = inner & ~erode(inner)
+        for y, x in zip(*np.nonzero(ring)):
+            up = not inner[y - 1, x] or not inner[y, x - 1]
+            p.px(x, y, "gold.3" if up else "gold.1")
     if side == "l":
         bx0, bx1 = CARD_W - CREST_BAY + 1, CARD_W - 3
         sep = bx0 - 1
@@ -506,16 +562,17 @@ def card(pal, side):
     p.px(sep + (-1 if side == "l" else 1), CARD_H - 4, "gold.0")
     # engraved rule between name and epithet (text block side)
     ry = 18
+    rule, rule_lit = ("cyan.2", "cyan.4") if selected else ("ink.2", BODY_LIT)
     if side == "l":
         rx0, rx1 = 30, sep - 8
-        p.hline(rx0, rx1, ry, "ink.2")
-        p.hline(rx0, rx1, ry + 1, BODY_LIT)
-        p.diamond(rx1 + 3, ry, 1, "gold")
+        p.hline(rx0, rx1, ry, rule)
+        p.hline(rx0, rx1, ry + 1, rule_lit if not selected else "cyan.1")
+        p.diamond(rx1 + 3, ry, 1, "gold", "cyan" if selected else None, 0)
     else:
         rx0, rx1 = sep + 8, CARD_W - 31
-        p.hline(rx0, rx1, ry, "ink.2")
-        p.hline(rx0, rx1, ry + 1, BODY_LIT)
-        p.diamond(rx0 - 3, ry, 1, "gold")
+        p.hline(rx0, rx1, ry, rule)
+        p.hline(rx0, rx1, ry + 1, rule_lit if not selected else "cyan.1")
+        p.diamond(rx0 - 3, ry, 1, "gold", "cyan" if selected else None, 0)
     return p.image()
 
 
@@ -542,6 +599,46 @@ def divider(pal):
     p.px(c + 4, 2, "cyan.2")
     p.diamond(3, 2, 1, "gold")
     p.diamond(DIVIDER_W - 4, 2, 1, "gold")
+    return p.image()
+
+
+WING_W, WING_H = 52, 105
+
+
+def wing(pal):
+    """Engraved side panel for the wings of list screens (52x105, chest x -57 / 182, y 19..123): a recess
+    one tone below the tray with a dim gold inner line, a gold spine with lozenges and a gem medallion at
+    its middle, and small corner brackets. Symmetric, so one image serves both wings."""
+    w, h = WING_W, WING_H
+    p = mk(w, h, pal)
+    tray(p, 0, 0, w - 1, h - 1, floor="ink.1")
+    # dim inner line (engraved, not inlaid): keeps the wing quieter than the option bars
+    p.hline(4, w - 5, 4, "gold.1")
+    p.hline(4, w - 5, h - 5, "gold.0")
+    p.vline(4, 4, h - 5, "gold.1")
+    p.vline(w - 5, 4, h - 5, "gold.0")
+    cx, cy = w // 2 - 1, h // 2
+    # spine: two wire runs broken by the medallion and the lozenges
+    for y0, y1 in ((12, cy - 26), (cy - 20, cy - 10), (cy + 10, cy + 20), (cy + 26, h - 13)):
+        p.gold_v(cx, y0, y1)
+    for y in (cy - 23, cy + 23):
+        p.diamond(cx, y, 3, "gold", "cyan", 0)
+    p.diamond(cx, 9, 2, "gold")
+    p.diamond(cx, h - 10, 2, "gold")
+    # medallion: double ring of gold around a cyan gem, with short side arms
+    p.diamond(cx, cy, 9, "gold")
+    p.diamond(cx, cy, 6, "gold", "cyan", 4)
+    for sx in (-1, 1):
+        x0, x1 = sorted((cx + sx * 11, cx + sx * 17))
+        p.gold_h(x0, x1, cy)
+        p.diamond(cx + sx * 19, cy, 1, "gold")
+    # corner brackets on the inner line
+    for x, y, fx, fy in ((4, 4, 0, 0), (w - 5, 4, 1, 0), (4, h - 5, 0, 1), (w - 5, h - 5, 1, 1)):
+        sx, sy = (-1 if fx else 1), (-1 if fy else 1)
+        for t in range(0, 7):
+            p.px(x + sx * t, y, "gold.3" if not fy else "gold.2")
+            p.px(x, y + sy * t, "gold.3" if not fx else "gold.2")
+        p.px(x + sx, y + sy, "gold.2")
     return p.image()
 
 
@@ -828,6 +925,8 @@ def generate(ctx):
     g["screen/choice_selected"] = choice(pal, True)
     g["screen/card_l"] = card(pal, "l")
     g["screen/card_r"] = card(pal, "r")
+    g["screen/card_l_selected"] = card(pal, "l", True)
+    g["screen/card_r_selected"] = card(pal, "r", True)
     g["screen/card_accent"] = card_accent(pal)
     g["screen/divider"] = divider(pal)
     g["screen/navbar"] = navbar(pal)
@@ -836,6 +935,7 @@ def generate(ctx):
     g["screen/table_l"] = tl
     g["screen/table_r"] = tr
     g["screen/portrait_frame"] = portrait_frame(pal)
+    g["screen/wing"] = wing(pal)
     g["screen/portrait_unknown"] = portrait_unknown(pal)
     g["screen/speaker"] = speaker_plate(pal)
     g["screen/medallion"] = medallion(pal, False)
@@ -848,6 +948,8 @@ def generate(ctx):
         if crest is not None:
             g[f"screen/emblem/{cid}"] = crest
         g[f"screen/crest/{cid}"] = screen_crests.crest(pal, cid, ramp)
+    g["screen/crest/empty"] = screen_crests.crest_empty(pal)
+    g["screen/crest/locked"] = screen_crests.crest_locked(pal)
     g["screen/item/blank"] = blank(pal)
     g["screen/item/option"] = option_bullet(pal)
     for name, img in g.items():

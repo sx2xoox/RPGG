@@ -273,7 +273,58 @@ def cantor(cv, field):
         cv.px(x, y, ref)
 
 
-MOTIFS = {"vanguard": vanguard, "seeker": seeker, "arcanist": arcanist, "cantor": cantor}
+def lasher(cv, field):
+    """Whip lash: wrapped gold handle lower left, a dark leather thong curling up to a white crack star."""
+    paint = {}
+    for (x, y) in _diag(8, 25, 11, 22):
+        paint[(x, y)] = "gold.4"
+        paint[(x + 1, y)] = "gold.2"
+        paint[(x + 1, y + 1)] = "gold.1"
+    # the thong: an S-curve, 2 px thick, dark leather that reads on the amber field
+    curve = [(12, 21), (13, 20), (14, 20), (15, 20), (16, 20), (17, 21), (18, 21), (19, 21), (20, 20), (21, 19),
+             (22, 18), (22, 17), (22, 16), (21, 15), (20, 14), (19, 13), (19, 12), (20, 11), (21, 10)]
+    for i, (x, y) in enumerate(curve):
+        paint[(x, y)] = "leather.2"
+        if i < 14:
+            paint.setdefault((x, y + 1), "leather.0")
+    star = ["..W..",
+            ".WWW.",
+            "WWpWW",
+            ".WWW.",
+            "..W.."]
+    paint.update(grid_paint(star, {"W": "parch.5", "p": "gold.5"}, ox=20, oy=5))
+    outline_motif(cv, paint, field)
+
+
+def dancer(cv, field):
+    """Open fan: parchment leaves with rose stripes radiating from a gold rivet."""
+    import math
+    paint = {}
+    cx, cy = 16, 24
+    for y in range(8, 26):
+        for x in range(4, 29):
+            dx, dy = x - cx, cy - y
+            r = math.hypot(dx, dy)
+            if r < 3.5 or r > 13.5 or dy < 0:
+                continue
+            ang = math.degrees(math.atan2(dx, dy))  # 0 = straight up
+            if abs(ang) > 62:
+                continue
+            seg = int((ang + 62) // 15.5)  # 8 leaves
+            edge = abs(((ang + 62) % 15.5)) < 1.6
+            if r > 12.5:
+                paint[(x, y)] = "mythic.0"
+            elif edge:
+                paint[(x, y)] = "mythic.1"
+            else:
+                paint[(x, y)] = "parch.5" if seg % 2 == 0 else "mythic.3"
+    for (x, y), ref in (((15, 24), "gold.4"), ((16, 24), "gold.3"), ((15, 25), "gold.3"), ((16, 25), "gold.1"),
+                        ((17, 24), "gold.2"), ((16, 23), "gold.4")):
+        paint[(x, y)] = ref
+    outline_motif(cv, paint, field)
+
+
+MOTIFS = {"vanguard": vanguard, "seeker": seeker, "arcanist": arcanist, "cantor": cantor, "lasher": lasher, "dancer": dancer}
 
 
 def crest(pal, cid: str, ramp: str):
@@ -282,4 +333,65 @@ def crest(pal, cid: str, ramp: str):
     fn = MOTIFS.get(cid)
     if fn:
         fn(cv, field)
+    return cv.image()
+
+
+# ------------------------------------------------------------------------------------------ slot crests
+def _hollow_shield(cv: Canvas, rim: tuple[str, str, str], field: str):
+    """Shield silhouette for character slots without a class: ink outline, a thin rim in ``rim``
+    (lit, dim, mid), an ink inner line and a flat dark field. Returns the field mask."""
+    m = shield_mask()
+    lv = _rings(m, 3)
+    ring = lambda k: lv[k] & ~lv[k + 1]
+    _paint_ring(cv, lv[0], ring(0), "ink.1", "ink.1", "ink.1")
+    _paint_ring(cv, lv[1], ring(1), *rim)
+    _paint_ring(cv, lv[2], ring(2), "ink.1", "ink.1", "ink.1")
+    ys, xs = np.nonzero(lv[3])
+    for y, x in zip(ys, xs):
+        cv.px(x, y, field)
+    # lit inner edge top/left of the field (recess)
+    for y, x in zip(ys, xs):
+        if not lv[3][y - 1, x] or not lv[3][y, x - 1]:
+            cv.px(x, y, "ink.1")
+    return lv[3]
+
+
+def crest_empty(pal):
+    """Empty character slot: hollow shield with a raised gold plus (new character)."""
+    cv = Canvas(S, S, pal)
+    field = _hollow_shield(cv, ("gold.2", "gold.0", "gold.1"), "ink.2")
+    k = {"G": "gold.4", "g": "gold.3", "d": "gold.2", "D": "gold.1"}
+    rows = ["....GGg.....",
+            "....Ggd.....",
+            "....Ggd.....",
+            "....Ggd.....",
+            "GGGGGggggggd",
+            "Gggggggddddd",
+            "gddddgdddddD",
+            "....gdD.....",
+            "....gdD.....",
+            "....gdD.....",
+            "....dDD....."]
+    outline_motif(cv, grid_paint(rows, k, 10, 8), field)
+    return cv.image()
+
+
+def crest_locked(pal):
+    """Locked character slot: steel-rimmed hollow shield with a padlock."""
+    cv = Canvas(S, S, pal)
+    field = _hollow_shield(cv, ("steel.2", "steel.0", "steel.1"), "ink.2")
+    k = {"W": "steel.3", "S": "steel.2", "s": "steel.1", "k": "ink.1", "y": "gold.2"}
+    rows = ["...SSSSS...",
+            "..SW...Ss..",
+            "..S.....s..",
+            "..S.....s..",
+            "WWWWWWWWWWS",
+            "WSSSSSSSSSs",
+            "WSSSSkSSSSs",
+            "WSSSkykSSSs",
+            "WSSSSkSSSSs",
+            "WSSSSkSSSSs",
+            "WSSSSSSSSSs",
+            "Sssssssssss"]
+    outline_motif(cv, grid_paint(rows, k, 10, 8), field)
     return cv.image()

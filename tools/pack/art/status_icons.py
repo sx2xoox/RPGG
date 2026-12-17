@@ -185,6 +185,30 @@ ICONS = {
                           "........",
                           "........",
                       ]),
+    "bind": ("Bind (root) - amber cord wound twice round an ankle above a leather boot.",
+             {"A": "legendary.3", "a": "legendary.1", "p": "parch.3", "q": "parch.2", "h": "leather.2"},
+             [
+                 "........",
+                 "...pq...",
+                 "..AAAa..",
+                 "...pq...",
+                 "..AAAa..",
+                 "...pqh..",
+                 "...hhhh.",
+                 "........",
+             ]),
+    "tempo": ("Tempo (dancer beat stacks) - rose eighth note with two beat dots beside it.",
+              {"M": "mythic.3", "m": "mythic.2", "n": "mythic.1"},
+              [
+                  "........",
+                  "...Mm...",
+                  "...M.m..",
+                  "...M....",
+                  ".MMm..M.",
+                  ".Mmn....",
+                  "......M.",
+                  "........",
+              ]),
 }
 
 

@@ -41,7 +41,7 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public final class ItemCommand {
 
-    private static final List<String> CLASSES = List.of("vanguard", "seeker", "arcanist", "cantor");
+    private static final List<String> CLASSES = List.of("vanguard", "seeker", "arcanist", "cantor", "lasher", "dancer");
 
     private final ItemService items;
     private final SessionRegistry sessions;

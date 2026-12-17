@@ -65,6 +65,7 @@ public final class SelectController implements Listener {
         this.classes = classes;
         this.radius = radius;
         this.screens = new CharacterScreens(this);
+        plugin.commands().register(SelectCommand.node(classes), "RESONA 캐릭터 선택으로 보내기 (관리자)", "rselect");
     }
 
     public void configure(double radius) {
@@ -136,7 +137,6 @@ public final class SelectController implements Listener {
         if (f != null) f.token++;
         p.setInvisible(false);
         p.setCollidable(true);
-        if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof CharacterSelectMenu) p.closeInventory();
         screens.close(p);
     }
 
@@ -156,7 +156,7 @@ public final class SelectController implements Listener {
         Flow f = flow(p);
         f.screen = Screen.MENU;
         f.token++;
-        new CharacterSelectMenu(p, this, f).open();
+        new CharacterSelectScreen(p, this, f).show();
     }
 
     /** Re-reads the character list, then reopens the menu. */
@@ -171,13 +171,16 @@ public final class SelectController implements Listener {
         });
     }
 
-    /** The menu closed: put it back unless a screen or loading took over. */
-    void menuClosed(Player p) {
+    /**
+     * The selection screen was closed by the player (Escape) or by the server (teleport...): there is
+     * nothing behind it, so it comes back unless a creation/deletion screen or loading took over.
+     */
+    void selectClosed(Player p) {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!p.isOnline() || !inLimbo(p.getUniqueId())) return;
             Flow f = flow(p);
             if (f.screen != Screen.MENU) return;
-            if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof CharacterSelectMenu) return;
+            if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof CharacterSelectScreen) return;
             openMenu(p);
         }, 2L);
     }
@@ -195,7 +198,7 @@ public final class SelectController implements Listener {
         if (s == null || s.isLoading()) return;
         Flow f = flow(p);
         f.screen = Screen.LOADING;
-        p.closeInventory();
+        screens.close(p);
         Messages.send(p, "clazz.select.loading");
         plugin.profiles().selectCharacter(p, slot, ok -> {
             if (!ok && p.isOnline()) {
@@ -288,7 +291,6 @@ public final class SelectController implements Listener {
         for (UUID id : Set.copyOf(limbo)) {
             Player p = Bukkit.getPlayer(id);
             if (p == null) continue;
-            if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof CharacterSelectMenu) p.closeInventory();
             screens.close(p);
             p.setInvisible(false);
             p.setCollidable(true);

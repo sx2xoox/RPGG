@@ -18,10 +18,14 @@ glyphs:
   icon.class.seeker: {sprite: icon/class/seeker, ascent: 8}
   icon.class.arcanist: {sprite: icon/class/arcanist, ascent: 8}
   icon.class.cantor: {sprite: icon/class/cantor, ascent: 8}
+  icon.class.lasher: {sprite: icon/class/lasher, ascent: 8}
+  icon.class.dancer: {sprite: icon/class/dancer, ascent: 8}
   icon.class.vanguard.emblem: {gen: gui/class/vanguard, ascent: 11, preview_group: icon.class}
   icon.class.seeker.emblem: {gen: gui/class/seeker, ascent: 11, preview_group: icon.class}
   icon.class.arcanist.emblem: {gen: gui/class/arcanist, ascent: 11, preview_group: icon.class}
   icon.class.cantor.emblem: {gen: gui/class/cantor, ascent: 11, preview_group: icon.class}
+  icon.class.lasher.emblem: {gen: gui/class/lasher, ascent: 11, preview_group: icon.class}
+  icon.class.dancer.emblem: {gen: gui/class/dancer, ascent: 11, preview_group: icon.class}
   icon.ui.quest_available: {sprite: icon/ui/quest_available, ascent: 8}
   icon.ui.quest_repeatable: {sprite: icon/ui/quest_repeatable, ascent: 8}
   icon.ui.quest_turnin: {sprite: icon/ui/quest_turnin, ascent: 8}

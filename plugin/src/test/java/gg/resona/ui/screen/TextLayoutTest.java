@@ -139,4 +139,14 @@ class TextLayoutTest {
         assertTrue(pages.getLast().size() <= cap && !pages.getLast().isEmpty());
         assertEquals(10, pages.stream().mapToInt(List::size).sum());
     }
+
+    @Test
+    void dialoguePagesBreakAtSentenceEnds() {
+        // 9 lines, sentence ends after lines 5 and 9: the first page stops after the full stop on line 5
+        List<TextLayout.Line> lines = TextLayout.wrap(s("가\n나\n다\n라\n마.\n바\n사\n아\n자."), BODY, 100);
+        var pages = DialogueScreen.paginate(lines, 0);
+        assertEquals(5, pages.getFirst().size());
+        assertEquals("마.", pages.getFirst().getLast().plain());
+        assertEquals(9, pages.stream().mapToInt(List::size).sum());
+    }
 }

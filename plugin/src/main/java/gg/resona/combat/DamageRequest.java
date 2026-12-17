@@ -28,6 +28,7 @@ public final class DamageRequest {
     private final boolean fromVanilla;
     private final String sourceSkill;
     private final String environmentCause;
+    private final double critBonus;
 
     private DamageRequest(Builder b) {
         this.attacker = b.attacker;
@@ -45,6 +46,12 @@ public final class DamageRequest {
         this.fromVanilla = b.fromVanilla;
         this.sourceSkill = b.sourceSkill;
         this.environmentCause = b.environmentCause;
+        this.critBonus = b.critBonus;
+    }
+
+    /** Extra crit chance (0..1, added to the attacker's stat) for this hit only, e.g. a whip tip strike. */
+    public double critBonus() {
+        return critBonus;
     }
 
     public static Builder builder(Combatant attacker, Combatant target) {
@@ -128,6 +135,7 @@ public final class DamageRequest {
         b.flatBase = flatBase;
         b.canCrit = canCrit;
         b.fromVanilla = fromVanilla;
+        b.critBonus = critBonus;
         return b;
     }
 
@@ -147,6 +155,7 @@ public final class DamageRequest {
         private boolean fromVanilla;
         private String sourceSkill;
         private String environmentCause;
+        private double critBonus;
 
         private Builder(Combatant attacker, Combatant target) {
             this.attacker = attacker;
@@ -175,6 +184,11 @@ public final class DamageRequest {
         }
 
         /** Overrides the default crit eligibility (MELEE/PROJECTILE/SKILL can crit). */
+        public Builder critBonus(double bonus) {
+            this.critBonus = Math.max(0, bonus);
+            return this;
+        }
+
         public Builder canCrit(boolean c) {
             this.canCrit = c;
             return this;

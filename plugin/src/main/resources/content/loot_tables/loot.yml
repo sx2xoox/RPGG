@@ -38,6 +38,12 @@ legendary_named:
     - {type: item, id: silent_volley, weight: 1, min_level: 85}
     - {type: item, id: eye_of_hollow, weight: 1, min_level: 85}
     - {type: item, id: last_toll, weight: 1, min_level: 85}
+    - {type: item, id: dune_thunder, weight: 1, min_level: 25}
+    - {type: item, id: mire_reaper, weight: 1, min_level: 55}
+    - {type: item, id: breaking_note, weight: 1, min_level: 85}
+    - {type: item, id: pilgrims_breeze, weight: 1, min_level: 25}
+    - {type: item, id: snowfall_duet, weight: 1, min_level: 55}
+    - {type: item, id: last_dance, weight: 1, min_level: 85}
 
 set_bellwarden_oath:
   pools:

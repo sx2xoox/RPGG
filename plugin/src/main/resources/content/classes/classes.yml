@@ -22,10 +22,12 @@ vanguard:
     greatsword:
       kit_item: greatsword_fields
       basic: melee
+      swing: 1.0
       summary: 느리지만 묵직한 양손 베기. 광역 스킬의 기본기.
     sword_shield:
       kit_item: sword_shield_fields
       basic: melee
+      swing: 0.8
       summary: 빠른 한손 베기와 방패. 받는 피해를 줄여 버티는 운용.
   kit:
     - heavy_helmet_fields
@@ -38,19 +40,64 @@ vanguard:
       amount: 3
   skills: [earth_cleave, charge_slash, resonant_guard, whirlwind, taunting_roar, leap_slam, fissure, wardens_resolve]
   starting_skills: [earth_cleave, charge_slash]
+  ultimate: titans_fall
   specs:
     breaker:
       name: 파쇄자
       role: 광역 강타
+      archetype: area
       description:
         - 대지를 부수는 일격으로 무리를 한 번에 쓸어 낸다.
         - 기절과 넉백으로 전장의 흐름을 끊는다.
+      skills: [shatter_strike, quake, cataclysm]
+      passive:
+        name: 부서지는 대지
+        description:
+          - 광역 피해 +20%, 기절한 적에게 주는 피해 +15%.
+          - 단일 대상 스킬 피해 -10%. 기본 공격이 적중하면 공명력 +4(0.4초에 한 번).
+        effects:
+          - type: trigger
+            event: hit
+            kinds: [basic]
+            cooldown: 0.4
+            outcome: {type: mana, per_rank: 4}
+          - type: damage
+            area: true
+            per_rank: 0.20
+          - type: damage
+            when: {target_status: stun}
+            per_rank: 0.15
+          - type: damage
+            kinds: [skill]
+            area: false
+            per_rank: -0.10
     guardian:
       name: 수호자
       role: 방패 · 도발 · 보호막
+      archetype: tank
       description:
         - 울림 방패로 아군 전체를 감싸고 적의 시선을 끈다.
         - 파티의 최전선을 맡는 방어 전문가.
+      skills: [bulwark_bash, aegis_wall, retribution]
+      passive:
+        name: 흔들리지 않는 방벽
+        description:
+          - 받는 피해 -12%, 방어도 +60.
+          - 강인 상태에서 주는 피해 +10%. 기본 공격이 적중하면 공명력 +4(0.4초에 한 번).
+        effects:
+          - type: trigger
+            event: hit
+            kinds: [basic]
+            cooldown: 0.4
+            outcome: {type: mana, per_rank: 4}
+          - type: damage_taken
+            per_rank: 0.12
+          - type: stat
+            stat: armor
+            per_rank: 60
+          - type: damage
+            when: {self_status: fortify}
+            per_rank: 0.10
 
 seeker:
   name: 추적자
@@ -77,6 +124,7 @@ seeker:
     daggers:
       kit_item: daggers_fields
       basic: melee
+      swing: 0.8
       summary: 빠른 연속 찌르기. 가까이 붙어 약점을 노린다.
   kit:
     - light_helmet_fields
@@ -89,19 +137,63 @@ seeker:
       amount: 3
   skills: [piercing_shot, rapid_volley, shadow_leap, venom_arrow, arrow_rain, snare_trap, hunters_mark, explosive_arrow]
   starting_skills: [piercing_shot, rapid_volley]
+  ultimate: storm_of_arrows
   specs:
     sniper:
       name: 저격수
       role: 단일 고피해
+      archetype: single
       description:
         - 한 발에 모든 것을 거는 정밀 사격.
         - 먼 거리일수록 치명적인 일격을 꽂는다.
+      skills: [deadeye_shot, crippling_shot, killshot]
+      passive:
+        name: 매의 눈
+        description:
+          - 8블록 이상 떨어진 적에게 주는 스킬 피해 +20%.
+          - 스킬 치명타 피해 +10%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
+        effects:
+          - type: trigger
+            event: hit
+            kinds: [basic]
+            cooldown: 0.4
+            outcome: {type: mana, per_rank: 3}
+          - type: damage
+            kinds: [skill]
+            when: {min_distance: 8}
+            per_rank: 0.20
+          - type: crit_damage
+            kinds: [skill]
+            per_rank: 0.10
     trapper:
       name: 덫사냥꾼
       role: 덫 · 독 · 제어
+      archetype: area
       description:
         - 덫과 독안개로 사냥터 전체를 함정으로 바꾼다.
         - 묶고, 늦추고, 서서히 무너뜨린다.
+      skills: [caltrops, poison_cloud, blast_trap]
+      passive:
+        name: 사냥터의 주인
+        description:
+          - 지속 피해 +15%, 광역 피해 +10%.
+          - 단일 대상 스킬 피해 -15%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
+        effects:
+          - type: trigger
+            event: hit
+            kinds: [basic]
+            cooldown: 0.4
+            outcome: {type: mana, per_rank: 3}
+          - type: damage
+            kinds: [dot]
+            per_rank: 0.15
+          - type: damage
+            area: true
+            per_rank: 0.10
+          - type: damage
+            kinds: [skill]
+            area: false
+            per_rank: -0.15
 
 arcanist:
   name: 비전학자
@@ -177,19 +269,55 @@ arcanist:
       amount: 5
   skills: [fireball, frost_lance, chain_lightning, blink, arcane_burst, time_warp, meteor, resonance_beam]
   starting_skills: [fireball, frost_lance]
+  ultimate: singularity
   specs:
     elementalist:
       name: 원소술사
       role: 화염 · 냉기 · 번개
+      archetype: area
       description:
         - 세 원소를 엮어 연쇄 반응을 일으킨다.
         - 화상과 빙결, 감전을 겹쳐 폭발적인 피해를 만든다.
+      skills: [flame_wave, glacial_spike, storm_call]
+      passive:
+        name: 원소 공명
+        description:
+          - 광역 원소 피해 +15%, 감전된 적에게 주는 피해 +8%.
+          - 단일 대상 스킬 피해 -15%.
+        effects:
+          - type: damage
+            area: true
+            elements: [fire, frost, lightning]
+            per_rank: 0.15
+          - type: damage
+            when: {target_status: shock}
+            per_rank: 0.08
+          - type: damage
+            kinds: [skill]
+            area: false
+            per_rank: -0.15
     chronomancer:
       name: 시간술사
       role: 가속 · 감속 · 지속 피해
+      archetype: single
       description:
         - 공명의 흐름을 비틀어 적을 늦추고 아군을 앞당긴다.
         - 시간이 흐를수록 강해지는 지속 피해의 달인.
+      skills: [temporal_lance, accelerate, time_collapse]
+      passive:
+        name: 늘어나는 순간
+        description:
+          - 모든 스킬 재사용 대기시간 -12%, 지속 피해 +10%.
+          - 둔화된 적에게 주는 피해 +8%.
+        effects:
+          - type: cooldown
+            per_rank: 0.12
+          - type: damage
+            kinds: [dot]
+            per_rank: 0.10
+          - type: damage
+            when: {target_status: chill}
+            per_rank: 0.08
 
 cantor:
   name: 울림사제
@@ -211,6 +339,7 @@ cantor:
     bellhammer:
       kit_item: bellhammer_fields
       basic: melee
+      swing: 1.0
       summary: 종을 매단 망치로 내려치는 근접 공격. 앞에서 싸우는 사제.
     bellstaff:
       kit_item: bellstaff_fields
@@ -246,16 +375,282 @@ cantor:
       amount: 4
   skills: [holy_smite, healing_chant, bell_of_judgment, warding_toll, purify, resonance_hymn, echo_wave, guardian_totem]
   starting_skills: [holy_smite, healing_chant]
+  ultimate: grand_toll
   specs:
     hymnist:
       name: 찬가자
       role: 치유 · 버프
+      archetype: support
       description:
         - 끊이지 않는 찬가로 아군을 치유하고 북돋운다.
         - 파티의 생명줄이자 공명의 지휘자.
+      skills: [hymn_of_valor, sanctuary, choir_of_light]
+      passive:
+        name: 끊이지 않는 찬가
+        description:
+          - 치유 효과 +15%, 모든 스킬 공명력 소모 -15%.
+          - 주는 피해 -5%.
+        effects:
+          - type: stat
+            stat: healing_percent
+            per_rank: 0.15
+          - type: cost
+            per_rank: 0.15
+          - type: damage
+            per_rank: -0.05
     judicator:
       name: 심판관
       role: 신성 근접
+      archetype: single
       description:
         - 종망치에 신성한 심판을 실어 적을 내리친다.
         - 치유를 내려놓고 최전선에서 악을 벌한다.
+      skills: [verdict, chains_of_judgment, final_sentence]
+      passive:
+        name: 심판의 무게
+        description:
+          - 신성 피해 +8%, 기본 공격 피해 +8%.
+          - 약화된 적에게 주는 피해 +8%.
+        effects:
+          - type: stat
+            stat: holy_damage_percent
+            per_rank: 0.08
+          - type: damage
+            kinds: [basic]
+            per_rank: 0.08
+          - type: damage
+            when: {target_status: weaken}
+            per_rank: 0.08
+
+lasher:
+  name: 파공자
+  epithet: 공기를 찢는 채찍
+  description:
+    - 채찍과 사슬낫으로 사거리 끝을 노리는 중거리 전사.
+    - 적을 휘감아 묶거나 끌어오고, 채찍 터지는 소리로 시전을 끊는다.
+  role: 중거리 · 제어 · 연계
+  difficulty: 2
+  color: legendary
+  main_stat: dexterity
+  secondary_stat: strength
+  growth:
+    dexterity: 1.0
+    strength: 0.4
+    vitality: 0.4
+  armor: light
+  weapons:
+    whip:
+      kit_item: whip_fields
+      basic: swing
+      summary: 6칸 끝을 맞히면 균열음. 거리를 재며 싸운다.
+      swing:
+        shape: line
+        reach: 6.5
+        width: 0.9
+        max_targets: 1
+        coefficient: 0.7
+        cooldown: 0.6
+        tip: {from: 4.5, coefficient: 1.0, crit_bonus: 0.10}
+        close: {within: 2.0, factor: 0.6}
+        trail: {particle: dust, color: legendary, size: 0.7}
+        hit: {particle: crit, count: 5}
+        tip_hit: {particle: sweep_attack, count: 1}
+        sounds:
+          - {sound: entity.fishing_bobber.throw, volume: 0.6, pitch: 1.7, at: caster}
+        tip_sounds:
+          - {sound: entity.player.attack.crit, volume: 0.8, pitch: 1.9}
+          - {sound: block.note_block.snare, volume: 0.7, pitch: 1.6}
+    chain_sickle:
+      kit_item: chain_sickle_fields
+      basic: swing
+      summary: 넓게 베고 세 번째마다 걸어 끌어온다. 붙여서 싸운다.
+      swing:
+        shape: cone
+        reach: 4.5
+        angle: 100
+        max_targets: 3
+        secondary_factor: 0.5
+        coefficient: 0.75
+        cooldown: 0.5
+        combo:
+          every: 3
+          window: 2.0
+          coefficient: 1.0
+          actions:
+            - {type: pull, toward: caster, strength: 0.45, vertical: 0.1, players: false}
+        trail: {particle: dust, color: physical, size: 0.8}
+        hit: {particle: sweep_attack, count: 1}
+        sounds:
+          - {sound: block.chain.hit, volume: 0.7, pitch: 1.4, at: caster}
+        combo_sounds:
+          - {sound: entity.fishing_bobber.retrieve, volume: 0.9, pitch: 0.8}
+  kit:
+    - light_helmet_fields
+    - light_chest_fields
+    - light_legs_fields
+    - light_boots_fields
+    - item: health_potion_fields
+      amount: 5
+    - item: mana_potion_fields
+      amount: 3
+  skills: [air_crack, binding_lash, snapback, lash_flurry, thunderclap, hook_and_reel, shatter_echo, sonic_cage]
+  starting_skills: [air_crack, binding_lash]
+  specs:
+    binder:
+      name: 결박자
+      role: 제어 · 결박 · 끌어오기
+      archetype: area
+      description:
+        - 덫을 깔고 기다리지 않는다. 직접 걸어서 끌어오고 한데 모은다.
+        - 적의 시전을 끊고 무리를 아군 광역기 앞으로 데려다 놓는다.
+      skills: []
+      passive:
+        name: 사슬 매듭
+        description:
+          - 휘감기·낚아채기 재사용 대기 -15%.
+          - 낚아채기·음벽 피해 +10%.
+        effects:
+          - type: cooldown
+            skills: [binding_lash, hook_and_reel]
+            per_rank: 0.15
+          - type: skill_power
+            skills: [hook_and_reel, sonic_cage]
+            per_rank: 0.10
+    thunderlash:
+      name: 벽력수
+      role: 단일 폭딜 · 치명 · 번개
+      archetype: single
+      description:
+        - 채찍 끝에 벼락을 실어 한 대상을 쪼갠다.
+        - 묶인 적에게 꽂는 균열음이 치명적이다.
+      skills: []
+      passive:
+        name: 벼락 끝
+        description:
+          - 번개 피해 +12%.
+          - 스킬 치명타 피해 +15%.
+        effects:
+          - type: stat
+            stat: lightning_damage_percent
+            per_rank: 0.12
+          - type: crit_damage
+            kinds: [skill]
+            per_rank: 0.15
+
+dancer:
+  name: 선무사
+  epithet: 바람을 접는 춤꾼
+  description:
+    - 철선과 쌍선으로 바람 칼날을 날리는 춤꾼.
+    - 동작을 바꿀 때마다 박자가 쌓이고, 그 박자로 아군을 북돋운다.
+  role: 하이브리드 · 강화 · 반격
+  difficulty: 3
+  color: mythic
+  main_stat: spirit
+  secondary_stat: dexterity
+  growth:
+    spirit: 1.0
+    dexterity: 0.5
+    vitality: 0.3
+  armor: robe
+  weapons:
+    war_fan:
+      kit_item: war_fan_fields
+      basic: swing
+      summary: 넓게 쳐 내고 세 번째마다 바람날. 막고 되받는 근접 춤.
+      swing:
+        shape: cone
+        reach: 3.8
+        angle: 110
+        max_targets: 4
+        secondary_factor: 0.6
+        coefficient: 0.85
+        cooldown: 0.45
+        combo:
+          every: 3
+          window: 2.0
+          bolt:
+            coefficient: 0.6
+            element: physical
+            speed: 2.2
+            range: 10
+            hit_radius: 0.6
+            pierce: 2
+            trail: {particle: small_gust, count: 1}
+            hit: {particle: sweep_attack, count: 1}
+        trail: {particle: dust, color: mythic, size: 0.7}
+        hit: {particle: crit, count: 4}
+        sounds:
+          - {sound: item.armor.equip_elytra, volume: 0.5, pitch: 1.8, at: caster}
+        combo_sounds:
+          - {sound: entity.breeze.shoot, volume: 0.6, pitch: 1.5}
+    twin_fans:
+      kit_item: twin_fans_fields
+      basic: bolt
+      summary: 던진 부채가 꿰뚫고 돌아온다. 떨어져서 아군을 돕는다.
+      bolt:
+        coefficient: 0.4
+        element: physical
+        cooldown: 0.7
+        speed: 1.8
+        range: 12
+        hit_radius: 0.6
+        pierce: -1
+        return: true
+        display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
+        trail: {particle: cherry_leaves, count: 1, spread: 0.1}
+        sounds:
+          - {sound: entity.wind_charge.throw, volume: 0.5, pitch: 1.6, at: caster}
+        hit: {particle: sweep_attack, count: 1}
+  kit:
+    - robe_helmet_fields
+    - robe_chest_fields
+    - robe_legs_fields
+    - robe_boots_fields
+    - item: health_potion_fields
+      amount: 4
+    - item: mana_potion_fields
+      amount: 5
+  skills: [wind_blade, fan_step, deflect, whirling_petals, gale_verse, north_wind, rhythm_circle, grand_finale]
+  starting_skills: [wind_blade, fan_step]
+  specs:
+    bladedancer:
+      name: 검무사
+      role: 근접 반격 · 바람 칼날
+      archetype: single
+      description:
+        - 막아 낸 공격을 그대로 되돌려 벤다.
+        - 쌓인 박자를 모두 피해로 바꾸는 근접 춤꾼.
+      skills: []
+      passive:
+        name: 되받는 칼날
+        description:
+          - 가림새·바람날·대무 피해 +12%.
+          - 가림새 재사용 대기 -10%.
+        effects:
+          - type: skill_power
+            skills: [deflect, wind_blade, grand_finale]
+            per_rank: 0.12
+          - type: cooldown
+            skills: [deflect]
+            per_rank: 0.10
+    rhythmist:
+      name: 장단사
+      role: 박자 공유 · 신속 · 공명력 지원
+      archetype: support
+      description:
+        - 자신의 박자를 파티 전체에 나눠 준다.
+        - 치유 대신 발걸음과 공명력으로 파티를 받쳐 싸움을 빨리 끝낸다.
+      skills: []
+      passive:
+        name: 이어지는 장단
+        description:
+          - 순풍가·장단 마당 재사용 대기 -15%.
+          - 대무 보호막과 피해 +10%.
+        effects:
+          - type: cooldown
+            skills: [gale_verse, rhythm_circle]
+            per_rank: 0.15
+          - type: skill_power
+            skills: [grand_finale]
+            per_rank: 0.10

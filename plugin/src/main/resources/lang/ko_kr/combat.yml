@@ -52,6 +52,12 @@ combat:
     fortify:
       name: 견고
       desc: "<c:muted>방어·저항 <c:success>+<value></c:success></c:muted>"
+    bind:
+      name: 결박
+      desc: "<c:muted>이동할 수 없다.</c:muted>"
+    tempo:
+      name: 박자
+      desc: "<c:muted>주는 피해 <c:success>+<value></c:success> <c:dim>(<stacks>/<max>)</c:dim></c:muted>"
     disrupted_echo:
       name: 흐트러진 울림
       desc: "<c:muted>쓰러진 여파로 공명이 흔들림. 주는 피해 <c:error>-<value></c:error></c:muted>"

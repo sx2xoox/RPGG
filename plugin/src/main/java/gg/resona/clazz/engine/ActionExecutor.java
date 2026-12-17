@@ -35,6 +35,7 @@ public final class ActionExecutor {
     private final FxPlayer fx;
     private final SkillRuntime runtime;
     private final SplittableRandom random = new SplittableRandom();
+    private SkillModifiers modifiers = SkillModifiers.NONE;
 
     public ActionExecutor(CombatService combat, SessionRegistry sessions, TargetFinder targets, FxPlayer fx, SkillRuntime runtime) {
         this.combat = combat;
@@ -42,6 +43,17 @@ public final class ActionExecutor {
         this.targets = targets;
         this.fx = fx;
         this.runtime = runtime;
+    }
+
+    void modifiers(SkillModifiers m) {
+        this.modifiers = m;
+    }
+
+    /** Talent power of the context's skill for its caster (1 for basic attacks). */
+    private double talentPower(SkillContext ctx, boolean basic) {
+        if (basic) return 1;
+        PlayerSession s = sessions.active(ctx.caster());
+        return s == null ? 1 : Math.max(0, modifiers.power(s, ctx.skill()));
     }
 
     public TargetFinder targets() {
@@ -67,7 +79,7 @@ public final class ActionExecutor {
             case SkillAction.Shield s -> shield(s, ctx);
             case SkillAction.Status s -> status(s, ctx);
             case SkillAction.Cleanse c -> {
-                for (LivingEntity e : targets.select(withDefault(c.selector(), Selector.Who.ALLIES), ctx)) {
+                for (LivingEntity e : select(withDefault(c.selector(), Selector.Who.ALLIES), ctx)) {
                     if (combat.effects().cleanse(e) > 0 || c.hit() != null) fx.hit(c.hit(), e);
                 }
             }
@@ -75,7 +87,7 @@ public final class ActionExecutor {
             case SkillAction.Taunt t -> {
                 int ticks = (int) Math.round(t.duration().at(ctx.rank()) * 20);
                 boolean taunted = false;
-                for (LivingEntity e : targets.select(withDefault(t.selector(), Selector.Who.ENEMIES), ctx)) {
+                for (LivingEntity e : select(withDefault(t.selector(), Selector.Who.ENEMIES), ctx)) {
                     if (e instanceof Mob m && targets.isEnemy(ctx.caster(), m)) {
                         runtime.taunt(m, ctx.caster(), ticks);
                         taunted = true;
@@ -84,16 +96,130 @@ public final class ActionExecutor {
                 if (taunted) tagCaster(ctx);
             }
             case SkillAction.RestoreMana m -> {
-                PlayerSession s = sessions.active(ctx.caster());
-                if (s != null) s.setMana(s.mana() + m.flat().at(ctx.rank()) + s.maxMana() * m.percent().at(ctx.rank()));
+                if (m.selector() == null) {
+                    restoreMana(sessions.active(ctx.caster()), m, ctx);
+                } else {
+                    for (LivingEntity e : select(withDefault(m.selector(), Selector.Who.ALLIES), ctx)) {
+                        if (e instanceof Player pl && targets.isAlly(ctx.caster(), pl)) restoreMana(sessions.active(pl), m, ctx);
+                    }
+                }
             }
             case SkillAction.Zone z -> runtime.zone(z, ctx);
             case SkillAction.Delay d -> runtime.delay(d, ctx);
             case SkillAction.Chain c -> chain(c, ctx);
             case SkillAction.Particles p -> fx.particles(p.spec(), ctx);
             case SkillAction.Sound s -> fx.sound(s.spec(), ctx);
+            case SkillAction.Show s -> runtime.show(s, ctx);
+            case SkillAction.RemoveStatus r -> {
+                for (LivingEntity e : select(r.selector(), ctx)) combat.effects().removeStacks(e, r.effect(), r.stacks());
+            }
+            case SkillAction.When w -> when(w, ctx);
+            case SkillAction.ScaleByStacks sb -> {
+                LivingEntity holder = sb.ofCaster() ? ctx.caster() : ctx.primary();
+                int stacks = holder == null ? 0 : combat.effects().stacks(holder, sb.effect());
+                run(sb.action(), ctx.withPower(ctx.power() * stackScale(stacks, sb.perStack(), sb.max())));
+            }
+            case SkillAction.Guard g -> guard(g, ctx);
         }
     }
+
+    private static void restoreMana(PlayerSession s, SkillAction.RestoreMana m, SkillContext ctx) {
+        if (s != null) s.setMana(s.mana() + m.flat().at(ctx.rank()) + s.maxMana() * m.percent().at(ctx.rank()));
+    }
+
+    /** Power multiplier of {@code scale_by_stacks}: 1 + perStack × min(stacks, max). */
+    static double stackScale(int stacks, double perStack, int max) {
+        return 1 + perStack * Math.clamp(stacks, 0, Math.max(0, max));
+    }
+
+    /** Extra filter on selected entities while a per-target {@code when} runs (main thread, nested safely). */
+    private java.util.function.Predicate<LivingEntity> filter;
+
+    private List<LivingEntity> select(Selector sel, SkillContext ctx) {
+        List<LivingEntity> all = targets.select(sel, ctx);
+        if (filter == null || all.isEmpty()) return all;
+        List<LivingEntity> out = new java.util.ArrayList<>(all.size());
+        for (LivingEntity e : all) if (filter.test(e)) out.add(e);
+        return out;
+    }
+
+    private void when(SkillAction.When w, SkillContext ctx) {
+        switch (w.condition()) {
+            case SkillAction.Condition.HasStatus hs when hs.ofCaster() -> {
+                if (combat.effects().stacks(ctx.caster(), hs.effect()) >= hs.minStacks()) run(w.action(), ctx);
+            }
+            case SkillAction.Condition.HasStatus hs -> {
+                java.util.function.Predicate<LivingEntity> prev = filter;
+                java.util.function.Predicate<LivingEntity> test = e -> combat.effects().stacks(e, hs.effect()) >= hs.minStacks();
+                filter = prev == null ? test : prev.and(test);
+                try {
+                    run(w.action(), ctx);
+                } finally {
+                    filter = prev;
+                }
+            }
+            case SkillAction.Condition.PreviousSkill ps -> {
+                PlayerSession s = sessions.active(ctx.caster());
+                CasterState st = s == null ? null : s.attachment(CasterState.KEY);
+                if (previousMatches(st == null ? null : st.previousSkill, ctx.skill().id(), ps.same())) run(w.action(), ctx);
+            }
+            case SkillAction.Condition.CasterWithin cw -> {
+                Location c = ctx.caster().getLocation();
+                Location o = ctx.origin();
+                if (o.getWorld() != null && o.getWorld().equals(c.getWorld())) {
+                    double dx = c.getX() - o.getX(), dz = c.getZ() - o.getZ();
+                    if (dx * dx + dz * dz <= cw.radius() * cw.radius() && Math.abs(c.getY() - o.getY()) <= 3) run(w.action(), ctx);
+                }
+            }
+        }
+    }
+
+    /** {@code previous_skill}: no previous skill counts as different. */
+    static boolean previousMatches(String previous, String current, boolean wantSame) {
+        boolean same = previous != null && previous.equals(current);
+        return same == wantSame;
+    }
+
+    private void guard(SkillAction.Guard g, SkillContext ctx) {
+        PlayerSession s = sessions.active(ctx.caster());
+        if (s == null) return;
+        CasterState st = s.attachment(CasterState.KEY, CasterState::new);
+        long ticks = Math.max(1, Math.round(g.duration().at(ctx.rank()) * 20));
+        st.guard = new CasterState.GuardState(g, ctx, runtime.tick() + ticks);
+    }
+
+    /**
+     * Applies an active guard to damage the caster is about to take: returns the reduced amount and
+     * schedules the counter (next tick, from the caster toward the attacker) for the first attackers in range.
+     */
+    public double guarded(PlayerSession s, LivingEntity attacker, double amount) {
+        CasterState st = s.attachment(CasterState.KEY);
+        if (st == null || st.guard == null) return amount;
+        CasterState.GuardState gs = st.guard;
+        if (runtime.tick() > gs.untilTick || !gs.ctx.valid()) {
+            st.guard = null;
+            return amount;
+        }
+        Player p = s.player();
+        double reduced = amount * (1 - Math.clamp(gs.spec.reduction(), 0, 1));
+        fx.sound(GUARD_SOUND, p.getLocation());
+        if (attacker != null && attacker != p && gs.counters < gs.spec.maxCounters() && !gs.spec.counter().isEmpty()
+                && attacker.getWorld().equals(p.getWorld())
+                && attacker.getLocation().distanceSquared(p.getLocation()) <= gs.spec.counterRange() * gs.spec.counterRange()) {
+            gs.counters++;
+            runtime.later(p.getUniqueId(), 1, () -> {
+                if (!p.isOnline() || p.isDead() || !attacker.isValid()) return;
+                Vector dir = attacker.getLocation().toVector().subtract(p.getLocation().toVector());
+                dir.setY(0);
+                Vector aim = dir.lengthSquared() < 1e-6 ? Geometry.horizontal(p.getLocation().getYaw()) : dir.normalize();
+                SkillContext c = gs.ctx.withOrigin(p.getLocation()).withDirection(aim).withPrimary(attacker);
+                run(gs.spec.counter(), c);
+            });
+        }
+        return reduced;
+    }
+
+    private static final Fx.Sound GUARD_SOUND = new Fx.Sound("minecraft:item.shield.block", 0.8f, 1.5f, Fx.At.CASTER);
 
     private static Selector withDefault(Selector s, Selector.Who who) {
         return s.who() == null ? s.withWho(who) : s;
@@ -103,9 +229,9 @@ public final class ActionExecutor {
 
     private void damage(SkillAction.Damage d, SkillContext ctx) {
         Selector sel = withDefault(d.selector(), Selector.Who.ENEMIES);
-        double coefficient = d.coefficient().at(ctx.rank()) * ctx.power();
+        double coefficient = d.coefficient().at(ctx.rank()) * ctx.power() * talentPower(ctx, d.basic());
         if (coefficient <= 0) return;
-        for (LivingEntity e : targets.select(sel, ctx)) {
+        for (LivingEntity e : select(sel, ctx)) {
             if (e == ctx.caster()) continue;
             if (!targets.isEnemy(ctx.caster(), e)) continue;
             Combatant target = combat.resolve(e);
@@ -120,7 +246,10 @@ public final class ActionExecutor {
                     .skill(d.basic() ? null : ctx.skill().id())
                     .build();
             DamageResult r = combat.deal(req);
-            if (r.applied()) fx.hit(d.hit(), e);
+            if (r.applied()) {
+                fx.hit(d.hit(), e);
+                if (!d.basic()) modifiers.skillHit(ctx.caster(), ctx.skill(), e);
+            }
         }
     }
 
@@ -129,13 +258,13 @@ public final class ActionExecutor {
         Combatant src = ctx.combatant();
         double weapon = (src.stats().get(Stat.WEAPON_DAMAGE_MIN) + src.stats().get(Stat.WEAPON_DAMAGE_MAX)) / 2.0;
         double base = weapon * coefficient * Balance.mainStatMultiplier(src.mainStatValue());
-        return (base + target.maxHealth() * percent) * ctx.power();
+        return (base + target.maxHealth() * percent) * ctx.power() * talentPower(ctx, false);
     }
 
     private void heal(SkillAction.Heal h, SkillContext ctx) {
         double coef = h.coefficient().at(ctx.rank());
         double pct = h.percent().at(ctx.rank());
-        for (LivingEntity e : targets.select(withDefault(h.selector(), Selector.Who.ALLIES), ctx)) {
+        for (LivingEntity e : select(withDefault(h.selector(), Selector.Who.ALLIES), ctx)) {
             if (!targets.isAlly(ctx.caster(), e)) continue;
             Combatant t = combat.resolve(e);
             if (t == null) continue;
@@ -151,7 +280,7 @@ public final class ActionExecutor {
         double pct = s.percent().at(ctx.rank());
         int ticks = (int) Math.round(s.duration().at(ctx.rank()) * 20);
         double healing = 1 + Math.max(-0.9, ctx.combatant().stats().get(Stat.HEALING_PERCENT));
-        for (LivingEntity e : targets.select(withDefault(s.selector(), Selector.Who.ALLIES), ctx)) {
+        for (LivingEntity e : select(withDefault(s.selector(), Selector.Who.ALLIES), ctx)) {
             if (!targets.isAlly(ctx.caster(), e)) continue;
             Combatant t = combat.resolve(e);
             if (t == null) continue;
@@ -169,7 +298,7 @@ public final class ActionExecutor {
         double chance = s.chance().at(ctx.rank());
         int ticks = (int) Math.round(s.duration().at(ctx.rank()) * 20);
         boolean hitEnemy = false;
-        for (LivingEntity e : targets.select(sel, ctx)) {
+        for (LivingEntity e : select(sel, ctx)) {
             if (def.harmful() && (e == ctx.caster() || !targets.isEnemy(ctx.caster(), e))) continue;
             if (chance < 1 && random.nextDouble() >= chance) continue;
             StatusEffectEngine.ApplyResult r = combat.applyEffect(e, s.effect(), ctx.combatant(), ticks, s.stacks(), 0, ctx.skill().id());
@@ -179,16 +308,21 @@ public final class ActionExecutor {
             if (def.harmful() && r != StatusEffectEngine.ApplyResult.BLOCKED && r != StatusEffectEngine.ApplyResult.INVALID_TARGET) {
                 hitEnemy = true;
                 hostile(e, ctx);
+                modifiers.skillHit(ctx.caster(), ctx.skill(), e);
             }
         }
         if (hitEnemy) tagCaster(ctx);
     }
 
+    /** Knockback/pull strength on player targets (PvP: displacement chains would make escape impossible). */
+    static final double PVP_DISPLACEMENT_FACTOR = 0.5;
+
     private void knockback(SkillAction.Knockback k, SkillContext ctx) {
-        Location o = ctx.origin();
+        Location o = k.fromCaster() ? ctx.caster().getLocation() : ctx.origin();
         boolean moved = false;
-        for (LivingEntity e : targets.select(withDefault(k.selector(), Selector.Who.ENEMIES), ctx)) {
+        for (LivingEntity e : select(withDefault(k.selector(), Selector.Who.ENEMIES), ctx)) {
             if (e == ctx.caster() || !targets.isEnemy(ctx.caster(), e)) continue;
+            if (!k.players() && e instanceof Player) continue;
             Combatant c = combat.resolve(e);
             double resist = c == null ? 0 : Math.clamp(c.controlResistance(), 0, 1);
             if (resist >= 1) continue;
@@ -205,6 +339,7 @@ public final class ActionExecutor {
             }
             v.setY(k.vertical());
             v.multiply(1 - resist);
+            if (e instanceof Player) v.multiply(PVP_DISPLACEMENT_FACTOR);
             e.setVelocity(v);
             hostile(e, ctx);
             moved = true;

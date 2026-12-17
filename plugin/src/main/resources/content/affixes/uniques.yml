@@ -268,3 +268,97 @@ unique_last_toll_2:
   tiers:
   - {ilvl: 85, min: 0.072, max: 0.085}
   - {ilvl: 100, min: 0.085, max: 0.1}
+
+# 신규 직업 전설 무기 고유 접사 (docs/modules/clazz_new_classes.md §6.4)
+
+unique_dune_thunder_1:
+  kind: unique
+  stat: dexterity
+  tiers:
+  - {ilvl: 25, min: 71, max: 84}
+  - {ilvl: 70, min: 87, max: 102}
+  - {ilvl: 100, min: 102, max: 120}
+
+unique_dune_thunder_2:
+  kind: unique
+  stat: crit_damage
+  tiers:
+  - {ilvl: 25, min: 0.268, max: 0.315}
+  - {ilvl: 70, min: 0.325, max: 0.383}
+  - {ilvl: 100, min: 0.383, max: 0.45}
+
+unique_mire_reaper_1:
+  kind: unique
+  stat: physical_damage_percent
+  tiers:
+  - {ilvl: 55, min: 0.208, max: 0.245}
+  - {ilvl: 70, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_mire_reaper_2:
+  kind: unique
+  stat: attack_speed_percent
+  tiers:
+  - {ilvl: 55, min: 0.131, max: 0.154}
+  - {ilvl: 70, min: 0.145, max: 0.17}
+  - {ilvl: 100, min: 0.17, max: 0.2}
+
+unique_breaking_note_1:
+  kind: unique
+  stat: crit_damage
+  tiers:
+  - {ilvl: 85, min: 0.361, max: 0.425}
+  - {ilvl: 100, min: 0.425, max: 0.5}
+
+unique_breaking_note_2:
+  kind: unique
+  stat: elite_damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_pilgrims_breeze_1:
+  kind: unique
+  stat: spirit
+  tiers:
+  - {ilvl: 25, min: 71, max: 84}
+  - {ilvl: 70, min: 87, max: 102}
+  - {ilvl: 100, min: 102, max: 120}
+
+unique_pilgrims_breeze_2:
+  kind: unique
+  stat: dodge_chance
+  tiers:
+  - {ilvl: 25, min: 0.048, max: 0.056}
+  - {ilvl: 70, min: 0.058, max: 0.068}
+  - {ilvl: 100, min: 0.068, max: 0.08}
+
+unique_snowfall_duet_1:
+  kind: unique
+  stat: frost_damage_percent
+  tiers:
+  - {ilvl: 55, min: 0.208, max: 0.245}
+  - {ilvl: 70, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}
+
+unique_snowfall_duet_2:
+  kind: unique
+  stat: move_speed_percent
+  tiers:
+  - {ilvl: 55, min: 0.066, max: 0.078}
+  - {ilvl: 70, min: 0.072, max: 0.085}
+  - {ilvl: 100, min: 0.085, max: 0.1}
+
+unique_last_dance_1:
+  kind: unique
+  stat: skill_damage_percent
+  tiers:
+  - {ilvl: 85, min: 0.181, max: 0.212}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_last_dance_2:
+  kind: unique
+  stat: healing_percent
+  tiers:
+  - {ilvl: 85, min: 0.181, max: 0.212}
+  - {ilvl: 100, min: 0.212, max: 0.25}

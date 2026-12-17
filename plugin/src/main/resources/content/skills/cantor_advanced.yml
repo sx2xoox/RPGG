@@ -1,0 +1,377 @@
+# 울림사제 전문화 스킬(30·45·60레벨)과 궁극기(50레벨). 형식: docs/modules/clazz.md
+
+# ---------------------------------------------------------------- 찬가자 (hymnist)
+
+hymn_of_valor:
+  class: cantor
+  spec: hymnist
+  name: 용기의 찬가
+  description:
+    - 힘찬 찬가로 주변 아군 모두를 강화하고 가속시킨다.
+  material: goat_horn
+  level: 30
+  cost: [26, 25, 24, 23, 22]
+  cooldown: [26, 25, 24, 23, 22]
+  aim: self
+  tags: [hymn]
+  actions:
+    - type: status
+      area: {radius: 10, at: caster}
+      who: allies
+      effect: empower
+      duration: [8, 8, 9, 9, 10]
+    - type: status
+      area: {radius: 10, at: caster}
+      who: allies
+      effect: haste
+      duration: [8, 8, 9, 9, 10]
+    - type: particles
+      particle: note
+      shape: ring
+      radius: 2.2
+      points: 14
+      at: caster
+      y: 2.0
+    - type: particles
+      particle: dust
+      color: set
+      size: 1.6
+      shape: ring
+      radius: 9.5
+      points: 64
+      at: caster
+      y: 0.2
+    - type: sound
+      sound: item.goat_horn.sound.0
+      volume: 1.0
+      pitch: 1.2
+      at: caster
+
+sanctuary:
+  class: cantor
+  spec: hymnist
+  name: 성역
+  description:
+    - 발밑에 성역을 펼친다. 6초 동안 안의 아군은 매초 치유되고 적은 신성 피해를 입는다.
+  material: beacon
+  level: 45
+  cost: [34, 33, 32, 31, 30]
+  cooldown: [22, 21, 20, 19, 18]
+  aim: self
+  tags: [hymn]
+  actions:
+    - type: zone
+      radius: 6
+      duration: [6, 6, 6.5, 6.5, 7]
+      interval: 20
+      at: caster
+      limit: 1
+      ring: {particle: dust, color: holy, size: 1.4, y: 0.15}
+      actions:
+        - type: heal
+          who: allies
+          coefficient: {base: 0.45, per_rank: 0.04}
+          percent: {base: 0.02, per_rank: 0.004}
+          hit: {particle: happy_villager, count: 4}
+        - type: damage
+          coefficient: {base: 0.5, per_rank: 0.05}
+          element: holy
+          hit: {particle: end_rod, count: 3}
+        - type: particles
+          particle: end_rod
+          shape: burst
+          count: 16
+          spread: 3.0
+          speed: 0.02
+          y: 0.6
+        - type: sound
+          sound: block.bell.resonate
+          volume: 0.4
+          pitch: 1.6
+    - type: sound
+      sound: block.beacon.activate
+      volume: 1.0
+      pitch: 1.2
+      at: caster
+
+choir_of_light:
+  class: cantor
+  spec: hymnist
+  name: 빛의 합창
+  description:
+    - 빛의 합창을 터뜨려 주변 아군을 크게 치유하고 주변 적에게 신성 피해를 준다.
+  material: glowstone
+  level: 60
+  cost: [36, 35, 34, 33, 32]
+  cooldown: [16, 15.5, 15, 14.5, 14]
+  cast_time: 0.6
+  aim: self
+  tags: [hymn]
+  actions:
+    - type: heal
+      area: {radius: 8, at: caster}
+      who: allies
+      coefficient: {base: 2.2, per_rank: 0.2}
+      percent: {base: 0.10, per_rank: 0.015}
+      hit: {particle: totem_of_undying, count: 8}
+    - type: damage
+      area: {radius: 6, at: caster}
+      coefficient: {base: 2.0, per_rank: 0.18}
+      element: holy
+      hit: {particle: end_rod, count: 8}
+    - type: particles
+      particle: end_rod
+      shape: sphere
+      radius: 3
+      points: 60
+      speed: 0.1
+      at: caster
+      y: 1.2
+    - type: particles
+      particle: dust
+      color: holy
+      size: 2.0
+      shape: ring
+      radius: 7.5
+      points: 56
+      at: caster
+      y: 0.2
+    - type: sound
+      sound: block.amethyst_block.resonate
+      volume: 1.2
+      pitch: 1.4
+      at: caster
+    - type: sound
+      sound: block.bell.use
+      volume: 1.0
+      pitch: 1.6
+      at: caster
+
+# ---------------------------------------------------------------- 심판관 (judicator)
+
+verdict:
+  class: cantor
+  spec: judicator
+  name: 판결
+  description:
+    - 종망치에 신성한 판결을 실어 대상을 내리치고 감전시킨다.
+  material: golden_axe
+  level: 30
+  cost: [18, 17, 16, 15, 15]
+  cooldown: [7, 7, 6.5, 6.5, 6]
+  aim: enemy
+  range: 5
+  tags: [judgment]
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 2.0, per_rank: 0.16}
+      element: holy
+      hit: {particle: end_rod, count: 14}
+    - type: status
+      target: primary
+      effect: shock
+      duration: 5
+    - type: particles
+      particle: dust
+      color: holy
+      size: 1.8
+      shape: line
+      length: 3
+      points: 12
+      at: primary
+      y: 3.0
+    - type: sound
+      sound: block.bell.use
+      volume: 1.0
+      pitch: 0.8
+    - type: sound
+      sound: entity.player.attack.strong
+      volume: 0.8
+      pitch: 0.9
+
+chains_of_judgment:
+  class: cantor
+  spec: judicator
+  name: 심판의 사슬
+  description:
+    - 신성한 사슬을 던져 적 여럿을 차례로 묶는다. 묶인 적은 약화된다.
+  material: iron_chain
+  level: 45
+  cost: [24, 23, 22, 21, 20]
+  cooldown: [10, 10, 9.5, 9.5, 9]
+  aim: enemy
+  range: 16
+  tags: [judgment]
+  on_cast:
+    - type: sound
+      sound: block.chain.break
+      volume: 1.0
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: chain
+      jumps: [3, 3, 4, 4, 4]
+      range: 6
+      falloff: 0.8
+      jump_delay: 3
+      link: {particle: dust, color: holy, size: 1.0}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 1.8, per_rank: 0.16}
+          element: holy
+          hit: {particle: end_rod, count: 8}
+        - type: status
+          target: primary
+          effect: weaken
+          duration: 6
+        - type: sound
+          sound: block.chain.place
+          volume: 0.8
+          pitch: 1.2
+
+final_sentence:
+  class: cantor
+  spec: judicator
+  name: 최후 선고
+  description:
+    - 대상 머리 위에 심판의 종을 매단다. 1초 뒤 종이 떨어져 큰 신성 피해를 주고 기절시킨다.
+    - 약화된 적에게는 더 큰 피해를 준다.
+  material: bell
+  level: 60
+  cost: [30, 29, 28, 27, 26]
+  cooldown: [14, 13.5, 13, 12.5, 12]
+  aim: enemy
+  range: 14
+  tags: [judgment]
+  actions:
+    - type: delay
+      ticks: 20
+      telegraph_radius: 1.5
+      telegraph: {particle: dust, color: holy, size: 1.2, y: 3.0}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 3.4, per_rank: 0.3}
+          element: holy
+          hit: {particle: end_rod, count: 20}
+        - type: status
+          target: primary
+          effect: stun
+          duration: 1
+        - type: particles
+          particle: flash
+          shape: point
+          color: holy
+          at: primary
+          y: 1.2
+        - type: particles
+          particle: dust
+          color: holy
+          size: 2.0
+          shape: ring
+          radius: 1.6
+          points: 24
+          at: primary
+          y: 0.2
+        - type: sound
+          sound: block.bell.use
+          volume: 1.4
+          pitch: 0.5
+        - type: sound
+          sound: block.anvil.land
+          volume: 0.6
+          pitch: 0.8
+    - type: sound
+      sound: block.bell.resonate
+      volume: 0.8
+      pitch: 1.0
+
+# ---------------------------------------------------------------- 궁극기
+
+grand_toll:
+  class: cantor
+  name: 대종의 울림
+  description:
+    - 하늘에서 거대한 공명의 종을 내려 울린다.
+    - 주변의 적은 큰 신성 피해를 입고 기절하며, 주변 아군은 크게 치유된다.
+  material: bell
+  level: 50
+  cost: [50, 48, 47, 45, 44]
+  cooldown: [100, 96, 92, 88, 84]
+  cast_time: 0.6
+  aim: self
+  tags: [ultimate]
+  on_cast:
+    - type: sound
+      sound: block.beacon.power_select
+      volume: 1.0
+      pitch: 0.6
+      at: caster
+  actions:
+    - type: show
+      display: {model: fx/ult/grand_bell, material: bell, scale: 2.5, height: 6.0}
+      ticks: 50
+      end_scale: 4.0
+      rise: -3.0
+      spin: 45
+    - type: show
+      display: {model: fx/ult/toll_wave, material: gold_block, scale: 1.0, height: 0.1}
+      ticks: 34
+      end_scale: 8.0
+    - type: delay
+      ticks: 10
+      telegraph_radius: 8
+      telegraph: {particle: dust, color: holy, size: 1.6, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 8, at: caster}
+          coefficient: {base: 6.8, per_rank: 0.55}
+          element: holy
+          hit: {particle: end_rod, count: 16}
+        - type: status
+          area: {radius: 8, at: caster}
+          effect: stun
+          duration: 1.2
+        - type: heal
+          area: {radius: 10, at: caster}
+          who: allies
+          coefficient: {base: 3.0, per_rank: 0.25}
+          percent: {base: 0.15, per_rank: 0.02}
+          hit: {particle: totem_of_undying, count: 10}
+        - type: particles
+          particle: dust
+          color: holy
+          size: 2.4
+          shape: ring
+          radius: 8
+          points: 72
+          at: caster
+          y: 0.2
+        - type: particles
+          particle: end_rod
+          shape: sphere
+          radius: 5
+          points: 90
+          speed: 0.15
+          at: caster
+          y: 2.0
+        - type: particles
+          particle: flash
+          shape: point
+          color: holy
+          at: caster
+          y: 3.0
+        - type: sound
+          sound: block.bell.use
+          volume: 2.0
+          pitch: 0.5
+        - type: sound
+          sound: block.bell.resonate
+          volume: 1.5
+          pitch: 0.6
+        - type: sound
+          sound: item.totem.use
+          volume: 0.6
+          pitch: 1.4

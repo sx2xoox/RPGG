@@ -1,0 +1,399 @@
+# 비전학자 전문화 스킬(30·45·60레벨)과 궁극기(50레벨). 형식: docs/modules/clazz.md
+
+# ---------------------------------------------------------------- 원소술사 (elementalist)
+
+flame_wave:
+  class: arcanist
+  spec: elementalist
+  name: 화염 파도
+  description:
+    - 앞으로 불길의 파도를 밀어 보내 일직선상의 적을 태운다.
+  material: blaze_powder
+  level: 30
+  cost: [22, 21, 20, 19, 18]
+  cooldown: [8, 8, 7.5, 7.5, 7]
+  aim: direction
+  tags: [fire]
+  on_cast:
+    - type: sound
+      sound: item.firecharge.use
+      volume: 1.0
+      pitch: 0.7
+      at: caster
+  actions:
+    - type: damage
+      area: {shape: line, length: 11, width: 3}
+      coefficient: {base: 2.3, per_rank: 0.12}
+      element: fire
+      hit: {particle: flame, count: 8}
+    - type: status
+      area: {shape: line, length: 11, width: 3}
+      effect: burn
+      duration: 4
+    - type: particles
+      particle: flame
+      shape: line
+      length: 11
+      points: 44
+      spread: 0.6
+      speed: 0.03
+      y: 0.8
+    - type: particles
+      particle: dust
+      color: fire
+      size: 1.6
+      shape: line
+      length: 11
+      points: 30
+      spread: 0.9
+      y: 0.4
+    - type: sound
+      sound: entity.blaze.shoot
+      volume: 1.0
+      pitch: 0.6
+
+glacial_spike:
+  class: arcanist
+  spec: elementalist
+  name: 빙하 창
+  description:
+    - 지정한 곳의 땅에서 거대한 얼음 창을 솟구치게 한다.
+    - 맞은 적은 크게 둔화되고, 이미 둔화된 적은 얼어붙는다.
+  material: packed_ice
+  level: 45
+  cost: [28, 27, 26, 25, 24]
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: ground
+  range: 20
+  tags: [frost]
+  on_cast:
+    - type: sound
+      sound: block.glass.break
+      volume: 0.8
+      pitch: 0.6
+      at: caster
+  actions:
+    - type: delay
+      ticks: 12
+      telegraph_radius: 3.8
+      telegraph: {particle: snowflake, y: 0.1}
+      actions:
+        - type: damage
+          area: {radius: 3.8}
+          coefficient: {base: 2.8, per_rank: 0.26}
+          element: frost
+          hit: {particle: snowflake, count: 12}
+        - type: status
+          area: {radius: 3.8}
+          effect: chill
+          duration: 4
+          stacks: 2
+        - type: particles
+          particle: snowflake
+          shape: spiral
+          radius: 1.4
+          height: 3.5
+          turns: 2
+          points: 40
+          y: 0.1
+        - type: particles
+          particle: dust
+          color: frost
+          size: 1.8
+          shape: ring
+          radius: 3.6
+          points: 36
+          y: 0.2
+        - type: sound
+          sound: block.glass.break
+          volume: 1.2
+          pitch: 0.8
+        - type: sound
+          sound: entity.player.hurt_freeze
+          volume: 0.8
+          pitch: 0.7
+
+storm_call:
+  class: arcanist
+  spec: elementalist
+  name: 폭풍 소환
+  description:
+    - 지정한 곳 위에 뇌운을 불러 4초 동안 번개를 내리친다.
+    - 번개에 맞은 적은 감전될 수 있다.
+  material: lightning_rod
+  level: 60
+  cost: [36, 35, 34, 33, 32]
+  cooldown: [18, 17.5, 17, 16.5, 16]
+  cast_time: 0.5
+  aim: ground
+  range: 22
+  tags: [lightning]
+  on_cast:
+    - type: sound
+      sound: entity.lightning_bolt.thunder
+      volume: 0.7
+      pitch: 1.2
+      at: caster
+  actions:
+    - type: zone
+      radius: 5.5
+      duration: [4, 4, 4.5, 4.5, 5]
+      interval: 10
+      limit: 1
+      ring: {particle: dust, color: lightning, size: 1.4, y: 0.15}
+      actions:
+        - type: damage
+          coefficient: {base: 0.5, per_rank: 0.045}
+          element: lightning
+          hit: {particle: electric_spark, count: 10}
+        - type: status
+          effect: shock
+          duration: 4
+          chance: 0.4
+        - type: particles
+          particle: electric_spark
+          shape: burst
+          count: 40
+          spread: 3.2
+          speed: 0.2
+          y: 4.0
+        - type: particles
+          particle: end_rod
+          shape: line
+          length: 5
+          points: 14
+          y: 0.2
+        - type: sound
+          sound: entity.lightning_bolt.impact
+          volume: 0.8
+          pitch: 1.3
+
+# ---------------------------------------------------------------- 시간술사 (chronomancer)
+
+temporal_lance:
+  class: arcanist
+  spec: chronomancer
+  name: 시간의 창
+  description:
+    - 뒤틀린 시간을 응축한 창을 던진다. 맞은 적은 둔화된다.
+  material: amethyst_shard
+  level: 30
+  cost: [16, 15, 15, 14, 14]
+  cooldown: [5, 5, 4.5, 4.5, 4]
+  aim: direction
+  tags: [time]
+  delivery:
+    type: projectile
+    speed: 2.8
+    hit_radius: 0.5
+    max_distance: 32
+    trail: {particle: reverse_portal, count: 3, spread: 0.05}
+  on_cast:
+    - type: sound
+      sound: entity.illusioner.cast_spell
+      volume: 0.8
+      pitch: 1.4
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 3.8, per_rank: 0.2}
+      element: void
+      hit: {particle: reverse_portal, count: 20}
+    - type: status
+      target: primary
+      effect: chill
+      duration: 3
+    - type: sound
+      sound: block.amethyst_block.resonate
+      volume: 1.0
+      pitch: 0.7
+
+accelerate:
+  class: arcanist
+  spec: chronomancer
+  name: 가속
+  description:
+    - 자신의 시간을 앞당겨 가속과 강화를 얻고 공명력을 되찾는다.
+  material: clock
+  level: 45
+  cost: [12, 11, 11, 10, 10]
+  cooldown: [28, 27, 26, 25, 24]
+  aim: self
+  tags: [time]
+  actions:
+    - type: status
+      target: self
+      effect: haste
+      duration: 8
+      stacks: 2
+    - type: status
+      target: self
+      effect: empower
+      duration: 8
+    - type: mana
+      percent: {base: 0.15, per_rank: 0.02}
+    - type: particles
+      particle: reverse_portal
+      shape: spiral
+      radius: 1.0
+      height: 2.4
+      turns: 3
+      points: 40
+      at: caster
+      y: 0.1
+    - type: particles
+      particle: dust
+      color: void
+      size: 1.4
+      shape: ring
+      radius: 1.4
+      points: 24
+      at: caster
+      y: 0.1
+    - type: sound
+      sound: block.beacon.power_select
+      volume: 0.8
+      pitch: 1.8
+      at: caster
+
+time_collapse:
+  class: arcanist
+  spec: chronomancer
+  name: 시간 붕괴
+  description:
+    - 대상의 시간을 한 점으로 접는다. 1.5초 뒤 접힌 시간이 붕괴하며 큰 피해를 주고 기절시킨다.
+  material: ender_eye
+  level: 60
+  cost: [30, 29, 28, 27, 26]
+  cooldown: [14, 13.5, 13, 12.5, 12]
+  aim: enemy
+  range: 20
+  tags: [time]
+  on_cast:
+    - type: sound
+      sound: block.respawn_anchor.charge
+      volume: 0.9
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: delay
+      ticks: 30
+      telegraph_radius: 1.5
+      telegraph: {particle: reverse_portal, y: 1.0}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 4.4, per_rank: 0.5}
+          element: void
+          hit: {particle: reverse_portal, count: 30}
+        - type: status
+          target: primary
+          effect: stun
+          duration: 1
+        - type: particles
+          particle: dust
+          color: void
+          size: 2.0
+          shape: sphere
+          radius: 1.5
+          points: 50
+          at: primary
+          y: 1.0
+        - type: sound
+          sound: block.end_portal.spawn
+          volume: 0.5
+          pitch: 1.6
+
+# ---------------------------------------------------------------- 궁극기
+
+singularity:
+  class: arcanist
+  name: 특이점
+  description:
+    - 지정한 곳에 공명의 특이점을 연다. 특이점은 주변의 적을 끌어당긴다.
+    - 2초 뒤 특이점이 붕괴하며 넓은 범위에 막대한 피해를 준다.
+  material: ender_pearl
+  level: 50
+  cost: [55, 53, 52, 50, 49]
+  cooldown: [100, 96, 92, 88, 84]
+  cast_time: 0.8
+  aim: ground
+  range: 22
+  tags: [ultimate]
+  on_cast:
+    - type: sound
+      sound: block.end_portal.spawn
+      volume: 0.7
+      pitch: 1.2
+      at: caster
+  actions:
+    - type: show
+      display: {model: fx/ult/singularity_core, material: ender_eye, scale: 0.6, height: 1.6, spin: true}
+      ticks: 44
+      end_scale: 3.2
+      spin: 720
+    - type: show
+      display: {model: fx/ult/singularity_ring, material: end_crystal, scale: 1.0, height: 1.6, spin: true}
+      count: 3
+      radius: 2.5
+      ticks: 40
+      end_scale: 0.4
+      spin: -540
+    - type: zone
+      radius: 7
+      duration: 2
+      interval: 10
+      ring: {particle: dust, color: void, size: 1.6, y: 0.15}
+      actions:
+        - type: pull
+          strength: 0.5
+          vertical: 0.1
+        - type: particles
+          particle: reverse_portal
+          shape: sphere
+          radius: 4
+          points: 60
+          speed: 0.2
+          y: 1.6
+    - type: delay
+      ticks: 40
+      telegraph_radius: 7
+      telegraph: {particle: dust, color: void, size: 1.8, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 7}
+          coefficient: {base: 8.0, per_rank: 0.65}
+          element: void
+          hit: {particle: reverse_portal, count: 24}
+        - type: status
+          area: {radius: 7}
+          effect: stun
+          duration: 1
+        - type: particles
+          particle: explosion_emitter
+          shape: point
+          y: 1.0
+        - type: particles
+          particle: dust
+          color: void
+          size: 2.4
+          shape: sphere
+          radius: 6
+          points: 90
+          y: 1.0
+        - type: particles
+          particle: end_rod
+          shape: burst
+          count: 60
+          spread: 2.0
+          speed: 0.5
+          y: 1.6
+        - type: sound
+          sound: entity.warden.sonic_boom
+          volume: 1.2
+          pitch: 0.6
+        - type: sound
+          sound: entity.generic.explode
+          volume: 1.2
+          pitch: 0.5

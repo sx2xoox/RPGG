@@ -1,0 +1,342 @@
+# 파공자 기본 스킬 8종. 형식: docs/modules/clazz.md §4.2 + docs/modules/clazz_new_classes.md §9
+# 기본값은 채찍 기준. by_weapon.chain_sickle 은 사슬낫을 들었을 때 덮어쓰는 키.
+
+air_crack:
+  class: lasher
+  name: 파공
+  description:
+    - 채찍을 앞으로 내뻗어 공기를 찢는다.
+    - 끝에 걸린 적은 균열음을 맞아 추가 피해를 입고 감전된다.
+  material: lead
+  level: 1
+  cost: [10, 10, 9, 9, 8]
+  cooldown: [4, 4, 3.5, 3.5, 3]
+  aim: direction
+  on_cast:
+    - {type: sound, sound: entity.fishing_bobber.throw, volume: 0.8, pitch: 1.5, at: caster}
+  actions:
+    - type: damage
+      area: {shape: line, length: 7, width: 1.4, max: 3}
+      coefficient: {base: 0.9, per_rank: 0.09}
+      hit: {particle: crit, count: 6}
+    - type: damage                                   # 끝 구간(균열음)
+      area: {shape: circle, radius: 1.4, offset: 6, max: 2}      # offset [E8]
+      coefficient: {base: 0.8, per_rank: 0.08}
+      hit: {particle: sweep_attack, count: 1}
+    - type: status                                   # 2.5초 < 재사용 3초: 파공만으로는 1중첩을 넘지 않는다
+      area: {shape: circle, radius: 1.4, offset: 6, max: 2}
+      effect: shock
+      duration: 2.5
+    - {type: particles, particle: dust, color: legendary, size: 1.0, shape: line, length: 7, points: 20, y: 1.2}
+    - {type: particles, particle: electric_spark, shape: burst, count: 10, spread: 0.4, y: 1.2}
+    - {type: sound, sound: block.note_block.snare, volume: 1.0, pitch: 1.4}
+  by_weapon:                                         # [E4]
+    chain_sickle:
+      description:
+        - 사슬낫을 크게 돌려 앞쪽 부채꼴을 벤다.
+        - 베인 적은 출혈한다.
+      actions:
+        - type: damage
+          area: {shape: cone, radius: 4.5, angle: 110}
+          coefficient: {base: 1.2, per_rank: 0.12}
+          hit: {particle: sweep_attack, count: 1}
+        - type: status
+          area: {shape: cone, radius: 4.5, angle: 110}
+          effect: bleed
+          duration: 4
+        - {type: particles, particle: dust, color: physical, size: 1.2, shape: arc, radius: 3.8, angle: 110, points: 20, y: 1.0}
+        - {type: sound, sound: block.chain.hit, volume: 1.0, pitch: 0.9}
+
+binding_lash:
+  class: lasher
+  name: 휘감기
+  description:
+    - 채찍으로 적 하나를 휘감아 그 자리에 묶는다.
+    - 묶인 적은 움직이지 못하지만 공격은 할 수 있다.
+  material: string
+  level: 1
+  cost: [14, 13, 13, 12, 11]
+  cooldown: [9, 8.5, 8, 7.5, 7]
+  aim: enemy
+  range: 8
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 0.8, per_rank: 0.08}
+      hit: {particle: crit, count: 6}
+    - type: status
+      target: primary
+      effect: bind                                   # [E5]
+      duration: [1.5, 1.5, 1.75, 1.75, 2]
+    - {type: particles, particle: dust, color: legendary, size: 1.0, shape: spiral, radius: 0.6, height: 1.8, turns: 3, points: 24, at: primary, y: 0}
+    - {type: sound, sound: block.chain.place, volume: 0.9, pitch: 1.3, at: primary}
+  by_weapon:
+    chain_sickle:
+      description:
+        - 사슬낫을 던져 적 하나를 걸고 앞으로 끌어온다.
+        - 끌려온 적은 출혈하고 느려진다.
+      range: 9
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 0.8, per_rank: 0.08}
+          hit: {particle: crit, count: 6}
+        - {type: pull, target: primary, toward: caster, strength: 1.4, vertical: 0.2}   # toward [E9]
+        - {type: status, target: primary, effect: bleed, duration: 4}
+        - {type: status, target: primary, effect: chill, duration: 2}
+        - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.0, pitch: 0.7, at: primary}
+
+snapback:
+  class: lasher
+  name: 되감기
+  description:
+    - 발밑을 채찍으로 내리친 반동으로 뒤로 물러나고, 착지하자마자 앞으로 후려친다.
+    - 따라붙던 적은 채찍 끝에 걸려 더 큰 피해를 입는다.
+  # 추적자 그림자 도약(뒤로 7칸 + 출발 자리 광역 + 신속)과 겹치지 않게, 출발 자리 광역·신속을 빼고
+  # "물러나서 끝으로 맞힌다"는 채찍 거리 규칙에 묶었다. 붙은 적을 끝 구간(4.5~6.5칸)으로 되돌리는 기술이다.
+  material: rabbit_foot
+  level: 3
+  cost: [12, 11, 11, 10, 10]
+  cooldown: [12, 11, 10.5, 10, 9]
+  aim: direction
+  delivery:
+    type: dash
+    distance: 5
+    ticks: 5
+    backward: true
+    lift: 0.3
+    trail: {particle: dust, color: legendary, size: 0.8, count: 2, spread: 0.1, y: 0.5}
+  on_cast:
+    - {type: sound, sound: block.note_block.snare, volume: 1.0, pitch: 1.0, at: caster}
+  actions:                                           # 도착 지점, 시선 방향(뒤로 물러났으니 적 쪽)
+    - type: damage
+      area: {shape: line, length: 7, width: 1.4, max: 2}
+      coefficient: {base: 0.6, per_rank: 0.06}
+      hit: {particle: crit, count: 6}
+    - type: damage                                   # 끝 구간
+      area: {shape: circle, radius: 1.4, offset: 5.5, max: 2}   # [E8]
+      coefficient: {base: 0.7, per_rank: 0.07}
+      hit: {particle: sweep_attack, count: 1}
+    - {type: particles, particle: dust, color: legendary, size: 1.0, shape: line, length: 7, points: 20, y: 1.2}
+    - {type: sound, sound: entity.player.attack.crit, volume: 0.9, pitch: 1.8}
+  by_weapon:
+    chain_sickle:
+      description:
+        - 사슬낫을 적에게 박고 사슬을 감아 그 앞까지 날아간다.
+        - 도착하면 낫으로 베어 출혈시키고 잠시 보호막을 두른다.
+      aim: enemy
+      range: 10
+      delivery:
+        type: dash
+        to_target: true                              # [E10]
+        stop_short: 1.5
+        distance: 10
+        ticks: 6
+        lift: 0.2
+        trail: {particle: dust, color: physical, size: 0.8, count: 2, spread: 0.1, y: 0.8}
+      on_cast:
+        - {type: sound, sound: block.chain.place, volume: 1.0, pitch: 1.6, at: caster}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 1.2, per_rank: 0.12}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: status, target: primary, effect: bleed, duration: 4}
+        - {type: shield, target: self, percent: {base: 0.06, per_rank: 0.01}, duration: 3}
+
+lash_flurry:
+  class: lasher
+  name: 난타
+  description:
+    - 채찍을 쉬지 않고 휘둘러 앞쪽 직선을 연달아 때린다.
+    - 묶인 적은 더 큰 피해를 입는다. 다시 누르면 멈춘다.
+  material: leather
+  level: 6
+  cost: [20, 19, 18, 17, 16]
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: direction
+  delivery:
+    type: channel
+    duration: [2, 2, 2.25, 2.25, 2.5]
+    interval: 5
+    move_factor: 0.4
+  actions:
+    - type: damage
+      area: {shape: line, length: 6.5, width: 1.8, max: 4}
+      coefficient: {base: 0.3, per_rank: 0.03}
+      hit: {particle: crit, count: 3}
+    - type: damage                                   # 결박 대상 +50%
+      area: {shape: line, length: 6.5, width: 1.8, max: 4}
+      when: {status: bind, of: target}               # [E6]
+      coefficient: {base: 0.15, per_rank: 0.015}
+      hit: {particle: sweep_attack, count: 1}
+    - {type: particles, particle: dust, color: legendary, size: 0.8, shape: line, length: 6.5, points: 14, spread: 0.3, y: 1.1}
+    - {type: sound, sound: entity.player.attack.sweep, volume: 0.5, pitch: 1.9}
+  by_weapon:
+    chain_sickle:
+      # 제자리 회전은 선봉 소용돌이(집중 2→2.5초, 반경 회전)와 같은 기술이라 뺐다.
+      # 사슬낫은 "걸고, 당기고, 끊고" 세 박자로 앞쪽을 끌어온다(도르카 수련 대사와 같은 리듬).
+      description:
+        - 사슬낫을 앞으로 세 번 던져 걸고 당긴다.
+        - 앞쪽 부채꼴의 적은 맞을 때마다 앞으로 끌려온다. 다시 누르면 멈춘다.
+      delivery:
+        type: channel
+        duration: 1.5
+        interval: 10                                 # 0.5초마다 1박, 3박
+        move_factor: 0.3
+      actions:
+        - type: damage
+          area: {shape: cone, radius: 4.5, angle: 100, max: 4}
+          coefficient: {base: 0.75, per_rank: 0.08}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: pull, area: {shape: cone, radius: 4.5, angle: 100, max: 4}, toward: caster, strength: 0.35, vertical: 0}
+        - {type: particles, particle: dust, color: physical, size: 1.1, shape: arc, radius: 3.8, angle: 100, points: 16, y: 1.1}
+        - {type: sound, sound: block.chain.hit, volume: 0.8, pitch: 1.2}
+
+thunderclap:
+  class: lasher
+  name: 벽력
+  description:
+    - 머리 위에서 채찍을 터뜨려 앞으로 벼락 같은 소리를 보낸다.
+    - 맞은 적은 번개 피해를 입고 밀려나며 잠시 스킬을 쓰지 못한다.
+  material: lightning_rod
+  level: 10
+  cost: [22, 21, 20, 19, 18]
+  cooldown: [16, 15, 14.5, 14, 13]
+  aim: direction
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 8, angle: 60}
+      coefficient: {base: 1.4, per_rank: 0.14}
+      element: lightning
+      hit: {particle: electric_spark, count: 10}
+    - {type: status, area: {shape: cone, radius: 8, angle: 60}, effect: silence, duration: 1.5}   # 침묵은 점감이 없다. 짧게 둔다
+    - {type: status, area: {shape: cone, radius: 8, angle: 60}, effect: shock, duration: 4}
+    - {type: knockback, area: {shape: cone, radius: 8, angle: 60}, strength: 0.5, vertical: 0.2}
+    - {type: particles, particle: sonic_boom, shape: line, length: 7, points: 3, y: 1.4}
+    - {type: particles, particle: electric_spark, shape: arc, radius: 6, angle: 60, points: 24, y: 1.2}
+    - {type: sound, sound: entity.lightning_bolt.thunder, volume: 0.5, pitch: 1.8}
+    - {type: sound, sound: block.note_block.snare, volume: 1.0, pitch: 0.7}
+
+hook_and_reel:
+  class: lasher
+  name: 낚아채기
+  description:
+    - 지정한 곳으로 채찍을 던져 그 둘레의 적을 한가운데로 낚아챈다.
+    - 한데 몰린 적은 느려진다.
+  # 채찍은 적이 2칸 안에 붙으면 약해진다. 그래서 채찍 판은 시전자 쪽이 아니라 던진 자리(기준점 origin, 현재 엔진)로 모은다.
+  # 사슬낫 판만 시전자 앞으로 끌어온다([E9]).
+  material: fishing_rod
+  level: 14
+  cost: [24, 23, 22, 21, 20]
+  cooldown: [18, 17, 16, 15, 14]
+  aim: ground
+  range: 11
+  on_cast:
+    - {type: sound, sound: entity.fishing_bobber.throw, volume: 1.0, pitch: 0.9, at: caster}
+  actions:
+    - type: delay
+      ticks: 6
+      telegraph_radius: 3.5
+      telegraph: {particle: dust, color: legendary, size: 1.2, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 3.5}
+          coefficient: {base: 1.0, per_rank: 0.1}
+          hit: {particle: crit, count: 8}
+        - {type: pull, area: {radius: 3.5}, strength: 0.8, vertical: 0.15}     # 기준점 = 던진 자리
+        - {type: status, area: {radius: 3.5}, effect: chill, duration: 3}
+        - {type: particles, particle: dust, color: legendary, size: 1.4, shape: ring, radius: 3.2, points: 24, y: 0.3}
+        - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.2, pitch: 0.6}
+  by_weapon:
+    chain_sickle:
+      description:
+        - 지정한 곳으로 사슬낫을 던져 그 둘레의 적을 시전자 앞까지 끌어온다.
+        - 끌려온 적은 느려진다.
+      actions:
+        - type: delay
+          ticks: 6
+          telegraph_radius: 3.5
+          telegraph: {particle: dust, color: physical, size: 1.2, y: 0.15}
+          actions:
+            - type: damage
+              area: {radius: 3.5}
+              coefficient: {base: 1.0, per_rank: 0.1}
+              hit: {particle: crit, count: 8}
+            - {type: pull, area: {radius: 3.5}, toward: caster, strength: 1.6, vertical: 0.25}   # [E9]
+            - {type: status, area: {radius: 3.5}, effect: chill, duration: 3}
+            - {type: particles, particle: dust, color: physical, size: 1.4, shape: ring, radius: 3.2, points: 24, y: 0.3}
+            - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.2, pitch: 0.6}
+
+shatter_echo:
+  class: lasher
+  name: 파열음
+  description:
+    - 적 하나를 세게 후려치고, 잠시 뒤 그 소리가 되돌아와 주변을 때린다.
+    - 묶인 적은 결박이 깨지며 추가 피해를 입고 뒤로 튕겨 나간다.
+  material: echo_shard
+  level: 18
+  cost: [20, 19, 18, 17, 16]
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: enemy
+  range: 9
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 1.6, per_rank: 0.16}
+      hit: {particle: crit, count: 10}
+    - type: damage                                   # 결박 연계
+      target: primary
+      when: {status: bind, of: target}               # [E6]
+      coefficient: {base: 0.6, per_rank: 0.06}
+      hit: {particle: sweep_attack, count: 2}
+    - type: knockback                                # 기절 대신 밀어내기: 결박과 점감을 나누지 않고, 대상을 채찍 끝 거리로 되돌린다
+      target: primary
+      when: {status: bind, of: target}
+      from: caster                                   # [E9] 대상 지정 스킬은 origin = 대상이라 기준점을 시전자로
+      strength: 0.9
+      vertical: 0.2
+    - {type: remove_status, target: primary, effect: bind}      # [E7] 판정 뒤에 둔다
+    - {type: sound, sound: block.note_block.snare, volume: 1.2, pitch: 1.2, at: primary}
+    - type: delay
+      ticks: 16
+      telegraph_radius: 3
+      telegraph: {particle: dust, color: legendary, size: 1.0, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 3, at: primary}
+          coefficient: {base: 0.8, per_rank: 0.08}
+          hit: {particle: sonic_boom, count: 1}
+        - {type: particles, particle: dust, color: legendary, size: 1.6, shape: ring, radius: 2.8, points: 22, at: primary, y: 1.0}
+        - {type: sound, sound: block.bell.resonate, volume: 0.6, pitch: 1.9, at: primary}
+
+sonic_cage:
+  class: lasher
+  name: 음벽
+  description:
+    - 지정한 곳 둘레를 채찍 소리로 가둔다. 하나만 유지된다.
+    - 안에 든 적은 매초 피해를 입고 가운데로 끌려간다.
+  # 감전(매초 2초 부여 → 장판 안 전원 3중첩, 파티 전체 받는 피해 +24% 상시)과 자신 강인(선봉의 몫)은 뺐다.
+  # 당김 0.5/초는 걸어서 빠져나올 수 있는 세기다. 가두는 것이 아니라 "모여 있게" 하는 장판.
+  material: note_block
+  level: 24
+  cost: [32, 31, 30, 28, 27]
+  cooldown: [30, 29, 28, 27, 26]
+  aim: ground
+  range: 12
+  on_cast:
+    - {type: sound, sound: entity.warden.sonic_boom, volume: 0.4, pitch: 1.9, at: origin}
+  actions:
+    - type: zone
+      radius: 5
+      duration: [6, 6, 6.5, 6.5, 7]
+      interval: 20
+      limit: 1
+      ring: {particle: dust, color: legendary, size: 1.3, y: 0.2}
+      actions:
+        - type: damage
+          coefficient: {base: 0.45, per_rank: 0.05}
+          hit: {particle: crit, count: 3}
+        - {type: pull, strength: 0.5, vertical: 0}           # 기본 기준점 = 장판 중심(현재 엔진)
+        - {type: particles, particle: dust, color: legendary, size: 1.0, shape: ring, radius: 4.6, points: 28, y: 1.6}
+        - {type: sound, sound: block.note_block.snare, volume: 0.6, pitch: 1.8}

@@ -1,0 +1,19 @@
+# icon.class.dancer - a half-open rose fan, pivot low left, a wind arc lifting above it.
+# 9x9 inline icon (ascent 8). Light from the top-left; ink.1 outline all round.
+keys:
+  o: ink.1
+  w: frost.2
+  p: parch.5
+  m: mythic.2
+  n: mythic.1
+  g: gold.3
+pixels: |
+  .oo......
+  owwo.....
+  .oowo....
+  .onnoo...
+  .opmnno..
+  .opmmpno.
+  .opmppmno
+  .ogmmmmno
+  ..oooooo.

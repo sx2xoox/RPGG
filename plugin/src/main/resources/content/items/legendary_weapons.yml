@@ -168,3 +168,89 @@ last_toll:
   bind: on_equip
   flavor: 세계가 침묵하기 전, 무너진 종탑에서 울린 마지막 종소리를 담았다. 그 소리는 아직 끝나지 않았다.
   tags: [weapon, legendary, named]
+
+# 신규 직업 전설 무기 6종(파공자 채찍 2·사슬낫 1, 선무사 철선 2·쌍선 1). docs/modules/clazz_new_classes.md §6.4
+
+dune_thunder:
+  name: 사구의 천둥
+  category: weapon
+  weapon_type: whip
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather
+  sell_value: 40
+  implicits: [implicit_whip]
+  unique_affixes: [unique_dune_thunder_1, unique_dune_thunder_2]
+  bind: on_equip
+  flavor: 유리 상회 첫 대상단주의 채찍. 이 소리가 나면 도적들이 짐을 버리고 달아났다고 한다. 달아난 쪽이 상회였다는 말도 있다.
+  tags: [weapon, legendary, named]
+
+mire_reaper:
+  name: 늪의 수확자
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [55, 150]
+  rarity: legendary
+  material: diamond_hoe
+  sell_value: 40
+  implicits: [implicit_chain_sickle]
+  unique_affixes: [unique_mire_reaper_1, unique_mire_reaper_2]
+  bind: on_equip
+  flavor: 늪 수확철에 쓰던 낫이라고 했다. 늪에서 무엇을 수확하는지는 아무도 묻지 않는다.
+  tags: [weapon, legendary, named]
+
+breaking_note:
+  name: 깨지는 음
+  category: weapon
+  weapon_type: whip
+  item_level: [85, 150]
+  rarity: legendary
+  material: leather
+  sell_value: 40
+  implicits: [implicit_whip]
+  unique_affixes: [unique_breaking_note_1, unique_breaking_note_2]
+  bind: on_equip
+  flavor: 침묵의 날 종이 갈라질 때 난 소리를 엮었다는 채찍. 쳐 보면 안다. 귀보다 이가 먼저 아프다.
+  tags: [weapon, legendary, named]
+
+pilgrims_breeze:
+  name: 순례자의 미풍
+  category: weapon
+  weapon_type: war_fan
+  item_level: [25, 150]
+  rarity: legendary
+  material: feather
+  sell_value: 40
+  implicits: [implicit_war_fan]
+  unique_affixes: [unique_pilgrims_breeze_1, unique_pilgrims_breeze_2]
+  bind: on_equip
+  flavor: 순례단 첫 춤꾼이 들판 끝에서 주웠다는 부채. 펼 때마다 어디선가 풀 냄새가 난다.
+  tags: [weapon, legendary, named]
+
+snowfall_duet:
+  name: 눈꽃 이중주
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [55, 150]
+  rarity: legendary
+  material: paper
+  sell_value: 40
+  implicits: [implicit_twin_fans]
+  unique_affixes: [unique_snowfall_duet_1, unique_snowfall_duet_2]
+  bind: on_equip
+  flavor: 설원 마을 두 자매가 한 장씩 나눠 들던 쌍선. 한 장은 돌아오지 않았다가, 봄에 돌아왔다.
+  tags: [weapon, legendary, named]
+
+last_dance:
+  name: 마지막 춤
+  category: weapon
+  weapon_type: war_fan
+  item_level: [85, 150]
+  rarity: legendary
+  material: feather
+  sell_value: 40
+  implicits: [implicit_war_fan]
+  unique_affixes: [unique_last_dance_1, unique_last_dance_2]
+  bind: on_equip
+  flavor: 종탑 축일의 마지막 무희가 교단 앞에서 끝까지 접지 않았다는 철선.
+  tags: [weapon, legendary, named]

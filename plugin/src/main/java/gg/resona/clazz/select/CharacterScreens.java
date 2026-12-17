@@ -14,6 +14,7 @@ import gg.resona.ui.screen.ConfirmScreen;
 import gg.resona.ui.screen.Screen;
 import gg.resona.ui.screen.ScreenService;
 import gg.resona.ui.screen.TextInputScreen;
+import gg.resona.ui.screen.text.Josa;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import org.bukkit.entity.Player;
@@ -170,7 +171,7 @@ final class CharacterScreens {
         }
         String expected = plainName(c);
         Component prompt = Component.join(JoinConfiguration.newlines(),
-                Messages.get("clazz.delete.type_prompt", Text.ph("class", name(c))),
+                Messages.get("clazz.delete.type_prompt", Text.ph("class", name(c)), Text.ph("eul", Josa.object(expected))),
                 Component.empty(),
                 Messages.get("clazz.delete.type_target", Text.ph("class", name(c)), Text.ph("level", ch.level())));
         TextInputScreen.builder(p)

@@ -136,14 +136,36 @@ public final class DialogueScreen extends Screen {
         return Grid.linesBetween(Grid.BODY_FIRST, lastTop);
     }
 
-    /** Splits lines into pages: full pages first, the last page leaves room for the responses. */
+    /** Fewest lines a page that is not the last one keeps when it breaks early at a sentence end. */
+    private static final int MIN_BREAK = 4;
+    private static final String SENTENCE_END = ".?!…~\"”’)」』";
+
+    /** True when the line ends a sentence (a page may end there without cutting one in two). */
+    static boolean endsSentence(TextLayout.Line l) {
+        String t = l.plain().strip();
+        return !t.isEmpty() && SENTENCE_END.indexOf(t.charAt(t.length() - 1)) >= 0;
+    }
+
+    /**
+     * Splits lines into pages: pages of up to {@link #FULL_PAGE} lines that end at a sentence end when one
+     * falls in their last lines, then the last page, which leaves room for the responses. Blank lines never
+     * start a page.
+     */
     static List<List<TextLayout.Line>> paginate(List<TextLayout.Line> lines, int responses) {
         int cap = finalCapacity(responses);
         List<List<TextLayout.Line>> out = new ArrayList<>();
         int i = 0;
-        while (lines.size() - i > cap) {
+        while (true) {
+            while (i < lines.size() - 1 && lines.get(i).isEmpty()) i++;
             int rem = lines.size() - i;
+            if (rem <= cap) break;
             int take = Math.min(FULL_PAGE, rem - 1);
+            for (int n = take; n >= MIN_BREAK; n--) {
+                if (endsSentence(lines.get(i + n - 1)) && rem - n >= 1) {
+                    take = n;
+                    break;
+                }
+            }
             out.add(List.copyOf(lines.subList(i, i + take)));
             i += take;
         }

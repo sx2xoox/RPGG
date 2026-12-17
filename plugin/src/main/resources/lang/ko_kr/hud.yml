@@ -1,0 +1,133 @@
+# RESONA - hud module strings (하단·상단 HUD, 알림, 퀘스트 추적기, 화면 설정). Colors only via <c:palette>. Game UI tone.
+hud:
+  # ---------------------------------------------------------------- 상단 이름판 (리소스팩 픽셀 폰트로 그려짐)
+  plate:
+    zone: "<zone>"
+    zone_level: "<zone>  <level>"
+    # 색은 코드에서 위험도(DangerLevel)로 덮어씀.
+    level: "Lv.<min>–<max>"
+    boss: "<name>  <c:error>Lv.<level></c:error>"
+
+  # 나침반 오른쪽 낮·밤 표시 (아이콘이 없을 때의 글자)
+  time:
+    dawn: "<c:warning>새벽</c:warning>"
+    day: "<c:legendary>낮</c:legendary>"
+    dusk: "<c:accent>황혼</c:accent>"
+    night: "<c:info>밤</c:info>"
+
+  # 텍스트 HUD 방위
+  compass:
+    n: "<c:error>북</c:error>"
+    ne: "<c:text>북동</c:text>"
+    e: "<c:text>동</c:text>"
+    se: "<c:text>남동</c:text>"
+    s: "<c:text>남</c:text>"
+    sw: "<c:text>남서</c:text>"
+    w: "<c:text>서</c:text>"
+    nw: "<c:text>북서</c:text>"
+
+  # ---------------------------------------------------------------- 알림
+  toast:
+    loot_gear: "<c:text>+</c:text> <rarity> <name>"
+    loot: "<c:text>+</c:text> <name>"
+    loot_stack: "<c:text>+</c:text> <name> <c:muted>×<amount></c:muted>"
+    currency: "<c:gold>+<amount></c:gold> <c:muted><currency></c:muted>"
+
+  tracker:
+    title: "<icon><c:primary>진행 중인 퀘스트</c:primary>"
+
+  # ---------------------------------------------------------------- 텍스트 HUD (리소스팩 미적용)
+  text:
+    separator: "  <c:dim>│</c:dim>  "
+    hp: "<c:hp>생명력</c:hp> <c:text><value></c:text><shield>"
+    hp_low: "<c:error>생명력 <value></c:error><shield>"
+    shield: " <c:info>+<value> 보호막</c:info>"
+    mp: "<c:mp>공명력</c:mp> <c:text><value></c:text>"
+    slot_separator: " "
+    slot:
+      empty: "<c:dark>[<key>]</c:dark>"
+      ready: "<c:muted>[<key>]</c:muted><c:text><name></c:text>"
+      active: "<c:primary>[<key>]<name></c:primary>"
+      cooldown: "<c:dim>[<key>]<time></c:dim>"
+      gcd: "<c:dim>[<key>]<name></c:dim>"
+      no_mana: "<c:mp>[<key>]</c:mp><c:dim><name></c:dim>"
+      locked: "<c:error>[<key>]</c:error><c:dim><name></c:dim>"
+    buff: "<c:success><name></c:success><c:muted><stacks></c:muted>"
+    debuff: "<c:error><name></c:error><c:muted><stacks></c:muted>"
+    info: "<wind>  <c:dim>·</c:dim>  <zone><marker>  <c:dim>·</c:dim>  <time>"
+    no_zone: "<c:muted>미지의 땅</c:muted>"
+    dir:
+      ahead: "앞"
+      left: "왼쪽"
+      right: "오른쪽"
+    marker:
+      quest: "  <c:dim>·</c:dim>  <c:legendary>목표</c:legendary> <c:text><dir> <distance>m</c:text>"
+      danger: "  <c:dim>·</c:dim>  <c:epic>위험</c:epic> <c:text><dir> <distance>m</c:text>"
+      waypoint: "  <c:dim>·</c:dim>  <c:info>지점</c:info> <c:text><dir> <distance>m</c:text>"
+      party: "  <c:dim>·</c:dim>  <c:success>동료</c:success> <c:text><dir> <distance>m</c:text>"
+    boss: "<name> <c:muted>Lv.<level></c:muted>  <c:text><percent>%</c:text>  <c:dim><phase>/<phases> 단계</c:dim>"
+    boss_enraged: "<name> <c:muted>Lv.<level></c:muted>  <c:error><percent>% · 격노</c:error>  <c:dim><phase>/<phases> 단계</c:dim>"
+    boss_invulnerable: "<name> <c:muted>Lv.<level></c:muted>  <c:info><percent>% · 무적</c:info>  <c:dim><phase>/<phases> 단계</c:dim>"
+    toast:
+      info: "<c:info>◆</c:info> <text>"
+      quest: "<c:warning>!</c:warning> <text>"
+      loot: "<c:epic>✦</c:epic> <text>"
+      level: "<c:success>▲</c:success> <text>"
+      warn: "<c:error>×</c:error> <text>"
+      achieve: "<c:legendary>♛</c:legendary> <text>"
+
+  # ---------------------------------------------------------------- /화면설정
+  setting:
+    compact:
+      name: "간결 모드"
+      desc: "지역 이름판은 진입 직후에만, 알림은 2줄까지"
+    tracker:
+      name: "퀘스트 추적기"
+      desc: "화면 오른쪽 진행 중인 퀘스트 목록"
+    damage:
+      name: "피해 숫자"
+      desc: "적에게 준 피해량 표시"
+    scale:
+      name: "숫자 크기"
+      desc: "생명력·공명력·재사용 대기 숫자"
+    text:
+      name: "텍스트 HUD"
+      desc: "그래픽 대신 글자로 표시"
+  cmd:
+    players_only: "<prefix><c:error>플레이어만 사용할 수 있는 명령</c:error>"
+    header: "<prefix><c:primary>화면 설정</c:primary> <c:dim>· 항목을 눌러 전환</c:dim>"
+    row: "  <state> <c:text><name></c:text> <c:dim>· <desc></c:dim>"
+    footer: "  <c:muted>[기본값으로 되돌리기]</c:muted>"
+    toggle_hover: "<c:muted>눌러서 전환</c:muted>"
+    reset_hover: "<c:muted>모든 화면 설정을 기본값으로</c:muted>"
+    "on": "<c:success>[켜짐]</c:success>"
+    "off": "<c:dim>[꺼짐]</c:dim>"
+    scale_normal: "<c:info>[보통]</c:info>"
+    scale_small: "<c:info>[작게]</c:info>"
+    changed: "<prefix><c:text><name></c:text> <state>"
+    reset: "<prefix><c:text>화면 설정 초기화</c:text>"
+    damage_unavailable: "<prefix><c:warning>피해 숫자 설정을 지금은 바꿀 수 없습니다</c:warning>"
+
+  # ---------------------------------------------------------------- /rpghud (관리자)
+  admin:
+    toast_sent: "<prefix><c:text>알림 전송</c:text> <c:muted>· <count>명</c:muted>"
+    tracker_set: "<prefix><c:text>추적기 설정</c:text> <c:muted>· <count>명</c:muted>"
+    tracker_cleared: "<prefix><c:text>추적기 비움</c:text> <c:muted>· <count>명</c:muted>"
+    marker_set: "<prefix><c:text>표식 설정</c:text> <c:muted>· <count>명</c:muted>"
+    markers_cleared: "<prefix><c:text>표식 모두 제거</c:text> <c:muted>· <count>명</c:muted>"
+    demo: "<prefix><c:text>HUD 예시 표시</c:text> <c:muted>· <count>명</c:muted>"
+    unknown_kind: "<prefix><c:error>알 수 없는 알림 종류: <kind></c:error> <c:muted>(<kinds>)</c:muted>"
+    unknown_marker: "<prefix><c:error>알 수 없는 표식 종류: <kind></c:error> <c:muted>(<kinds>)</c:muted>"
+    info_header: "<prefix><c:primary>HUD 상태</c:primary> <c:muted>· <player></c:muted>"
+    info_line: "<c:muted>  <text></c:muted>"
+    glyphs: "<prefix><c:primary>HUD 아트</c:primary> <c:muted>· 누락 <missing>개 · 개별 아이콘 누락 <icons>개 · 글자 폰트 <font></c:muted>"
+    stats: "<prefix><c:primary>HUD 통계</c:primary> <c:muted>· 플레이어 <players> · 프레임 <frames> · 평균 <avg>µs · 최대 <max>µs · 액션바 <actionbars> · 상단 줄 <titles> · 추적기 <trackers> · 보스 표시 <bosses></c:muted>"
+
+  # /rpghud demo 예시 문구
+  demo:
+    quest: "<c:warning>퀘스트 갱신</c:warning> <c:text>메아리 들쥐 처치 5/8</c:text>"
+    loot: "<c:text>+</c:text> <c:legendary>전설</c:legendary> <c:legendary>첫 새벽의 울림</c:legendary>"
+    level: "<c:success>레벨 상승</c:success> <c:text>Lv.12</c:text>"
+    tracker_1: "<c:legendary>메아리 들쥐 소탕</c:legendary>"
+    tracker_2: "<c:muted> · 메아리 들쥐 처치</c:muted> <c:text>5/8</c:text>"
+    tracker_3: "<c:muted> · 촌장에게 보고</c:muted>"

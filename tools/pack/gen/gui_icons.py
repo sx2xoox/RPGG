@@ -34,6 +34,8 @@ ENAMEL = {  # (deep, base, lit, rim-lit, rim-dim)
     "seeker": ("xp.0", "xp.1", "xp.2", "gold.4", "gold.2"),
     "arcanist": ("mp.0", "mp.1", "mp.2", "gold.4", "gold.2"),
     "cantor": ("cyan.0", "cyan.1", "cyan.2", "gold.4", "gold.2"),
+    "lasher": ("legendary.0", "legendary.1", "legendary.2", "gold.4", "gold.2"),
+    "dancer": ("mythic.0", "mythic.1", "mythic.2", "gold.4", "gold.2"),
 }
 INLAY = {
     "ivory": ["parch.2", "parch.3", "parch.4", "parch.5"],
@@ -402,6 +404,8 @@ PAINT_KEYS = {
     "a": "wood.3", "w": "wood.3", "v": "wood.2", "V": "wood.1",
     "f": "xp.3", "F": "xp.2",
     "C": "cyan.5", "b": "cyan.4", "B": "cyan.3", "e": "cyan.2", "c": "cyan.4",
+    "h": "leather.2", "H": "leather.1", "P": "parch.5", "p": "parch.4",
+    "M": "mythic.3", "m": "mythic.2", "n": "mythic.1", "X": "frost.2", "x": "frost.1",
 }
 PAINTED = {
     # greatsword, point up-right: lit edge / body / shaded edge per row, gold guard with a cyan
@@ -455,6 +459,32 @@ PAINTED = {
         ".GgggdddD.",
         "....kk....",
     ],
+    # lasher: a leather thong curling up from a gold grip and bursting into a white crack star
+    "lasher": [
+        "........P.",
+        ".......PPP",
+        "......h.P.",
+        ".....h....",
+        "..hh.h....",
+        ".h..hH....",
+        ".h........",
+        "..d.......",
+        ".gd.......",
+        "gd........",
+    ],
+    # dancer: a half-open fan of cream and rose pleats (pivot low left, rose rim), a wind arc lifting over it
+    "dancer": [
+        "XXXX......",
+        "....XX....",
+        "..nn..XX..",
+        "..PPnn..x.",
+        "..PPmmn...",
+        "..PmmPPn..",
+        "..PmPPPn..",
+        "..mPPPmmn.",
+        "..gPmmmmn.",
+        "...g......",
+    ],
 }
 
 # name -> (style, enamel, symbol, inlay, accent)
@@ -497,6 +527,8 @@ BADGES = {
     "class/seeker": ("seeker", "seeker", "ivory", None),
     "class/arcanist": ("arcanist", "arcanist", "ivory", None),
     "class/cantor": ("cantor", "cantor", "gold", None),
+    "class/lasher": ("lasher", "lasher", "gold", None),
+    "class/dancer": ("dancer", "dancer", "gold", None),
 }
 
 # empty equipment-slot ghosts (14x14 silhouettes)
@@ -578,14 +610,16 @@ GHOSTS = {
         ".....#.....",
         "....###....",
         "...#####...",
-        "..##.#.##..",
-        ".##..#..##.",
-        "###########",
-        ".##..#..##.",
-        "..##.#.##..",
         "...#####...",
-        "....###....",
+        "..#######..",
+        "..#######..",
+        "...#####...",
+        "#...###...#",
+        ".#.......#.",
+        "..#######..",
+        "...#####...",
         ".....#.....",
+        "...#####...",
     ],
     "main_hand": [
         "..........###",

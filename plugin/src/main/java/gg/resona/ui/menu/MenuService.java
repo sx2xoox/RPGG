@@ -40,6 +40,7 @@ public final class MenuService implements Listener {
         this.screens = new gg.resona.ui.screen.ScreenService(plugin);
         plugin.getServer().getPluginManager().registerEvents(screens, plugin);
         plugin.services().register(gg.resona.ui.screen.ScreenService.class, screens);
+        plugin.commands().register(gg.resona.ui.screen.ScreenPreview.command(), "RESONA 화면 미리보기 (관리자)", "rscreen");
     }
 
     /** The screen framework ({@code gg.resona.ui.screen}). */

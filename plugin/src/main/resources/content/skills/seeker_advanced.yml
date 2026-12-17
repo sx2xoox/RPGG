@@ -1,0 +1,378 @@
+# 추적자 전문화 스킬(30·45·60레벨)과 궁극기(50레벨). 형식: docs/modules/clazz.md
+
+# ---------------------------------------------------------------- 저격수 (sniper)
+
+deadeye_shot:
+  class: seeker
+  spec: sniper
+  name: 필중 사격
+  description:
+    - 숨을 고르고 시위를 끝까지 당겨 한 발의 강력한 화살을 쏜다.
+  material: spectral_arrow
+  level: 30
+  cost: [22, 21, 20, 19, 18]
+  cooldown: [10, 9.5, 9, 8.5, 8]
+  cast_time: [0.8, 0.8, 0.7, 0.7, 0.6]
+  cast_slow: 0.6
+  aim: direction
+  tags: [shot]
+  delivery:
+    type: projectile
+    speed: 4.5
+    hit_radius: 0.4
+    max_distance: 48
+    trail: {particle: end_rod, count: 1, spread: 0.0}
+  on_cast:
+    - type: sound
+      sound: item.crossbow.shoot
+      volume: 1.0
+      pitch: 0.7
+      at: caster
+    - type: sound
+      sound: entity.warden.sonic_charge
+      volume: 0.4
+      pitch: 2.0
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 4.6, per_rank: 0.22}
+      hit: {particle: enchanted_hit, count: 18}
+    - type: particles
+      particle: flash
+      shape: point
+      color: uncommon
+      at: primary
+      y: 1.0
+    - type: sound
+      sound: entity.arrow.hit_player
+      volume: 1.0
+      pitch: 0.6
+
+crippling_shot:
+  class: seeker
+  spec: sniper
+  name: 힘줄 끊기
+  description:
+    - 다리를 노린 화살로 대상을 크게 둔화시키고 감전시킨다.
+  material: tipped_arrow
+  level: 45
+  cost: [18, 17, 16, 15, 15]
+  cooldown: [8, 8, 7.5, 7.5, 7]
+  aim: direction
+  tags: [shot]
+  delivery:
+    type: projectile
+    speed: 3.6
+    hit_radius: 0.45
+    max_distance: 36
+    trail: {particle: electric_spark, count: 2, spread: 0.03}
+  on_cast:
+    - type: sound
+      sound: entity.arrow.shoot
+      volume: 1.0
+      pitch: 1.4
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 5.0, per_rank: 0.05}
+      hit: {particle: electric_spark, count: 14}
+    - type: status
+      target: primary
+      effect: chill
+      duration: 4
+      stacks: 2
+    - type: status
+      target: primary
+      effect: shock
+      duration: 5
+      stacks: 2
+    - type: sound
+      sound: block.chain.place
+      volume: 0.9
+      pitch: 1.6
+
+killshot:
+  class: seeker
+  spec: sniper
+  name: 처형 사격
+  description:
+    - 약해진 사냥감의 급소를 꿰뚫는다.
+    - 저격수 특성 「처형자」를 배우면 생명력 35% 이하인 적에게 피해가 크게 늘어난다.
+  material: arrow
+  level: 60
+  cost: [26, 25, 24, 23, 22]
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: direction
+  tags: [shot, execute]
+  delivery:
+    type: projectile
+    speed: 4.0
+    hit_radius: 0.45
+    max_distance: 40
+    trail: {particle: dust, color: hp, size: 1.0, count: 1}
+  on_cast:
+    - type: sound
+      sound: item.crossbow.shoot
+      volume: 1.0
+      pitch: 0.5
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 6.0, per_rank: 0.05}
+      hit: {particle: damage_indicator, count: 6}
+    - type: particles
+      particle: dust
+      color: hp
+      size: 1.6
+      shape: burst
+      count: 20
+      spread: 0.4
+      at: primary
+      y: 1.0
+    - type: sound
+      sound: entity.arrow.hit_player
+      volume: 1.0
+      pitch: 0.5
+
+# ---------------------------------------------------------------- 덫사냥꾼 (trapper)
+
+caltrops:
+  class: seeker
+  spec: trapper
+  name: 마름쇠
+  description:
+    - 지정한 곳에 마름쇠를 흩뿌린다. 밟은 적은 매초 피해를 입고 출혈한다.
+  material: iron_nugget
+  level: 30
+  cost: [20, 19, 18, 17, 16]
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: ground
+  range: 18
+  tags: [trap]
+  on_cast:
+    - type: sound
+      sound: block.chain.fall
+      volume: 1.0
+      pitch: 1.2
+      at: caster
+  actions:
+    - type: zone
+      radius: 4
+      duration: [6, 6, 6.5, 6.5, 7]
+      interval: 20
+      limit: 2
+      ring: {particle: dust, color: muted, size: 1.1, y: 0.1}
+      actions:
+        - type: damage
+          coefficient: {base: 0.42, per_rank: 0.04}
+          hit: {particle: crit, count: 3}
+        - type: status
+          effect: bleed
+          duration: 4
+        - type: particles
+          particle: crit
+          shape: burst
+          count: 14
+          spread: 2.2
+          y: 0.1
+        - type: sound
+          sound: block.chain.step
+          volume: 0.8
+          pitch: 1.4
+
+poison_cloud:
+  class: seeker
+  spec: trapper
+  name: 독안개
+  description:
+    - 독이 든 화살을 터뜨려 넓은 곳에 독안개를 퍼뜨린다.
+    - 안개 속의 적은 지속 피해를 입고 둔화된다.
+  material: fermented_spider_eye
+  level: 45
+  cost: [26, 25, 24, 23, 22]
+  cooldown: [16, 15.5, 15, 14.5, 14]
+  aim: ground
+  range: 20
+  tags: [trap, poison]
+  on_cast:
+    - type: sound
+      sound: entity.arrow.shoot
+      volume: 0.9
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: zone
+      radius: 5
+      duration: [6, 6, 6.5, 6.5, 7]
+      interval: 10
+      limit: 1
+      ring: {particle: dust, color: uncommon, size: 1.3, y: 0.15}
+      actions:
+        - type: damage
+          coefficient: {base: 0.3, per_rank: 0.03}
+          dot: true
+        - type: status
+          effect: chill
+          duration: 2
+          chance: 0.25
+        - type: particles
+          particle: witch
+          shape: burst
+          count: 10
+          spread: 2.6
+          y: 0.6
+        - type: particles
+          particle: dust
+          color: uncommon
+          size: 1.8
+          shape: burst
+          count: 16
+          spread: 2.8
+          y: 0.5
+    - type: sound
+      sound: block.respawn_anchor.deplete
+      volume: 0.8
+      pitch: 1.6
+
+blast_trap:
+  class: seeker
+  spec: trapper
+  name: 폭발 덫
+  description:
+    - 밟으면 터지는 폭약 덫을 설치한다. 폭발은 넓게 퍼지고 불을 붙인다.
+    - 덫은 한 번에 두 개까지 설치된다.
+  material: tnt_minecart
+  level: 60
+  cost: [28, 27, 26, 25, 24]
+  cooldown: [10, 10, 9.5, 9.5, 9]
+  aim: ground
+  range: 16
+  tags: [trap]
+  on_cast:
+    - type: sound
+      sound: block.tripwire.attach
+      volume: 1.0
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: zone
+      radius: 1.6
+      duration: 20
+      interval: 4
+      trigger: enter
+      arm_ticks: 10
+      max_triggers: 1
+      limit: 2
+      ring: {particle: dust, color: fire, size: 0.9, y: 0.1}
+      display: {model: fx/blast_trap, material: tnt_minecart, scale: 0.7, height: 0.1}
+      actions:
+        - type: damage
+          area: {radius: 4.5}
+          coefficient: {base: 3.6, per_rank: 0.32}
+          element: fire
+          hit: {particle: lava, count: 4}
+        - type: status
+          area: {radius: 4.5}
+          effect: burn
+          duration: 4
+          stacks: 2
+        - type: particles
+          particle: explosion
+          shape: burst
+          count: 3
+          spread: 1.0
+          y: 0.5
+        - type: particles
+          particle: flame
+          shape: ring
+          radius: 4
+          points: 30
+          speed: 0.05
+          y: 0.2
+        - type: sound
+          sound: entity.generic.explode
+          volume: 1.1
+          pitch: 1.1
+
+# ---------------------------------------------------------------- 궁극기
+
+storm_of_arrows:
+  class: seeker
+  name: 천궁 폭풍
+  description:
+    - 하늘에 공명의 활을 펼쳐 5초 동안 지정한 곳에 화살 폭풍을 쏟아붓는다.
+    - 폭풍 속의 적은 연속으로 꿰뚫리고 감전된다.
+  material: crossbow
+  level: 50
+  cost: [50, 48, 47, 45, 44]
+  cooldown: [90, 87, 84, 81, 78]
+  cast_time: 0.5
+  aim: ground
+  range: 24
+  tags: [ultimate]
+  on_cast:
+    - type: sound
+      sound: item.crossbow.loading_end
+      volume: 1.0
+      pitch: 0.6
+      at: caster
+    - type: sound
+      sound: entity.lightning_bolt.thunder
+      volume: 0.6
+      pitch: 1.6
+      at: caster
+  actions:
+    - type: show
+      display: {model: fx/ult/sky_bow, material: bow, scale: 3.0, height: 7.0}
+      ticks: 100
+      end_scale: 4.0
+      spin: 180
+    - type: show
+      display: {model: fx/ult/arrow_sigil, material: target, scale: 1.0, height: 0.05}
+      ticks: 100
+      end_scale: 7.0
+      spin: 90
+    - type: zone
+      radius: 7
+      duration: 5
+      interval: 5
+      ring: {particle: dust, color: uncommon, size: 1.6, y: 0.15}
+      actions:
+        - type: damage
+          coefficient: {base: 0.42, per_rank: 0.035}
+          hit: {particle: crit, count: 3}
+        - type: status
+          effect: shock
+          duration: 3
+          chance: 0.2
+        - type: particles
+          particle: crit
+          shape: burst
+          count: 40
+          spread: 3.6
+          speed: 0.1
+          y: 5.0
+        - type: particles
+          particle: enchanted_hit
+          shape: burst
+          count: 16
+          spread: 3.4
+          y: 0.3
+        - type: sound
+          sound: entity.arrow.hit
+          volume: 0.7
+          pitch: 1.2
+    - type: particles
+      particle: end_rod
+      shape: ring
+      radius: 3
+      points: 32
+      speed: 0.05
+      y: 7.0
+    - type: sound
+      sound: entity.arrow.shoot
+      volume: 1.4
+      pitch: 0.5

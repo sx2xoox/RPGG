@@ -190,6 +190,16 @@ public final class FxPlayer {
         }
     }
 
+    /** Interpolates a display to a scale, height offset and Y rotation (degrees) over {@code ticks}. */
+    public static void animate(ItemDisplay d, int ticks, float scale, double rise, float spinDegrees) {
+        if (d == null || !d.isValid()) return;
+        d.setInterpolationDelay(0);
+        d.setInterpolationDuration(Math.max(1, ticks));
+        d.setTransformation(new Transformation(new Vector3f(0, (float) rise, 0),
+                new AxisAngle4f((float) Math.toRadians(spinDegrees), 0, 1, 0), new Vector3f(Math.max(0.01f, scale)),
+                new AxisAngle4f()));
+    }
+
     public static boolean isSkillDisplay(Entity e) {
         return e instanceof ItemDisplay && e.getPersistentDataContainer().has(DISPLAY_KEY, PersistentDataType.BYTE);
     }
