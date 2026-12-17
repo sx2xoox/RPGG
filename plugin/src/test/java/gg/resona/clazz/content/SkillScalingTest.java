@@ -82,7 +82,7 @@ class SkillScalingTest {
     void manaCostFollowsRank() {
         SkillDef fireball = BundledClassContent.get().skills.get("fireball");
         assertEquals(14, SkillEngine.manaCost(fireball, 1));
-        assertEquals(14, SkillEngine.manaCost(fireball, 5));
+        assertEquals(11, SkillEngine.manaCost(fireball, 5));
         YamlConfiguration y = new YamlConfiguration();
         y.set("s.class", "arcanist");
         y.set("s.name", "x");
@@ -97,6 +97,14 @@ class SkillScalingTest {
         assertEquals(26, SkillEngine.manaCost(s, 3));
         assertEquals(20, SkillEngine.manaCost(s, 5));
         assertEquals(20, SkillEngine.manaCost(s, 8));
+    }
+
+    @Test
+    void bundledCostsFallWithRank() {
+        for (SkillDef s : BundledClassContent.get().skills.values()) {
+            assertTrue(s.cost().nonIncreasing(), s.id() + " cost must not rise with rank");
+            assertTrue(s.cost().at(5) < s.cost().at(1), s.id() + " rank 5 should be cheaper than rank 1");
+        }
     }
 
     @Test

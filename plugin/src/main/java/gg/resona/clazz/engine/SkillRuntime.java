@@ -359,14 +359,27 @@ public final class SkillRuntime {
                     it.remove();
                 }
             }
-            for (Pending p : due) p.task.run();
+            for (Pending p : due) {
+                try {
+                    p.task.run();
+                } catch (RuntimeException ex) {
+                    failed("delayed skill action", ex);
+                }
+            }
         }
         if (!projectiles.isEmpty()) {
             // index loop: actions may fire new projectiles (appended, ticked next tick)
             int n = projectiles.size();
             for (int i = 0; i < n; i++) {
                 ProjectileRun p = projectiles.get(i);
-                if (!p.done) tickProjectile(p);
+                if (p.done) continue;
+                try {
+                    tickProjectile(p);
+                } catch (RuntimeException ex) {
+                    // drop the broken projectile instead of failing (and logging) on every tick
+                    p.done = true;
+                    failed("projectile of " + p.ctx.skill().id(), ex);
+                }
             }
             for (Iterator<ProjectileRun> it = projectiles.iterator(); it.hasNext(); ) {
                 ProjectileRun p = it.next();
@@ -378,7 +391,15 @@ public final class SkillRuntime {
         }
         if (!zones.isEmpty()) {
             int n = zones.size();
-            for (int i = 0; i < n; i++) tickZone(zones.get(i));
+            for (int i = 0; i < n; i++) {
+                ZoneRun z = zones.get(i);
+                try {
+                    tickZone(z);
+                } catch (RuntimeException ex) {
+                    end(z);
+                    failed("zone of " + z.ctx.skill().id(), ex);
+                }
+            }
             zones.removeIf(z -> z.done);
         }
         if (!taunts.isEmpty() && tick % 10 == 0) tickTaunts();
@@ -425,6 +446,10 @@ public final class SkillRuntime {
         for (ZoneRun z : zones) end(z);
         zones.clear();
         taunts.clear();
+    }
+
+    private static void failed(String what, RuntimeException ex) {
+        org.bukkit.Bukkit.getLogger().log(java.util.logging.Level.SEVERE, "[Resona] Skill runtime: " + what + " failed", ex);
     }
 
     public int activeProjectiles() {

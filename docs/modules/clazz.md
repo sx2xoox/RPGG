@@ -176,6 +176,7 @@ vanguard:
 
 대상 선택(동작 공통): `target: primary | self | area`(기본: `area` 가 있거나 장판 안이면 area, 아니면 primary), `who: enemies | allies | all`,
 `area: {shape: circle | cone | line, radius, angle, length, width, at: origin | caster | primary, max, include_self, los}`.
+원뿔·직선은 수평 기준이다(시선의 위아래 각도 무시, 위아래 허용 폭 2.5칸 이상). 직선 파티클(`shape: line`)도 수평으로 그린다.
 장판 안의 area 반경 기본값은 장판 반경. 원뿔 기본 기준점은 시전자.
 
 파티클 사양: `particle`(Bukkit 이름, 데이터가 필요한 것은 `dust`·`entity_effect` 류만), `color`(팔레트, dust 류 필수), `size`,
@@ -197,13 +198,13 @@ vanguard:
 전직(레벨 30, 데이터만): 선봉 파쇄자/수호자, 추적자 저격수/덫사냥꾼, 비전학자 원소술사/시간술사, 울림사제 찬가자/심판관.
 
 밸런스 기준: 단일 대상 주력기 계수 1.5–2.4, 광역 0.8–2.0, 지속 피해 주기당 0.2–0.4, 비용 10–35(레벨 1 최대 공명력 ≈ 100, 재생 2/s),
-재사용 대기 3–45초. 순위 1→5 계수 약 +40%. 순위 비용 1/1/2/2/3 → 기본 스킬 8개 전부 최대 순위 = 70 포인트(레벨 100 획득 99).
+재사용 대기 3–45초. 순위 1→5 계수 약 +40%, 공명력 비용 약 −18%(`cost` 순위별 목록, 콘텐츠 테스트가 감소를 검증). 순위 비용 1/1/2/2/3 → 기본 스킬 8개 전부 최대 순위 = 70 포인트(레벨 100 획득 99).
 
 ## 6. 명령어 · 권한
 
 | 명령 | 권한 | 설명 |
 |---|---|---|
-| `/skills` | — | 스킬 창 |
+| `/스킬` (별칭 `/skills`) | — | 스킬 창 |
 | `/rpgclass setclass <player> <class>` (별칭 `/rclass`) | `resona.admin` | 직업 변경(스킬 초기화, 시작 스킬 지급) |
 | `/rpgclass setlevel <player> <1..100>` | `resona.admin` | 레벨 설정 |
 | `/rpgclass resetskills <player>` | `resona.admin` | 무료 스킬 초기화(초기화 횟수 미증가) |
@@ -220,7 +221,7 @@ vanguard:
 | `casting.bolt-min-interval` | 0.3 | 마력탄 최소 간격(초) |
 | `casting.range-tolerance` | 3 | 집중·시전 중 사거리 여유 |
 | `casting.feedback-repeat-ticks` | 12 | 같은 실패 알림 반복 간격 |
-| `stance.anchor-slot` | 8 | 자세 무기 칸(6–9) |
+| `stance.anchor-slot` | 8 | 자세 무기 칸(7 또는 8. 6·9 는 휠 한 칸이 스킬 칸에 닿아 오발) |
 | `stance.auto-exit-seconds` | 6 | 0 = 끔 |
 | `stance.action-bar`, `stance.action-bar-interval` | true, 4 | 액션 바 대체 스킬 바 |
 | `skills.rank-costs` | [1,1,2,2,3] | 순위별 포인트 |

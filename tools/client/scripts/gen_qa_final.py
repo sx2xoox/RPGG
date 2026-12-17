@@ -206,7 +206,11 @@ def menu_mock(name, cfg, hover_slot=None):
 def build(cfg, full=True):
     W, H, S = cfg
     name = f"qa_final/{W}x{H}_g{S}"
-    steps = [{"wait_join": 300},
+    gw0, gh0 = gui_size(W, H, S)
+    # if the QA character was left dead by an earlier session, press "Respawn" (DeathScreen: 200x20 at
+    # gw/2-100, gh/4+72); while alive the click only swings at air
+    steps = [{"wait_join": 300}, {"wait": 3},
+             {"click": {"button": "left", "x": (gw0 // 2) * S, "y": (gh0 // 4 + 82) * S}}, {"wait": 3},
              {"server": ["gamerule spawn_mobs false", "weather clear", "time set noon", FL,
                          f"fill {PX - 30} {PY} {PZ - 30} {PX + 30} {PY} {PZ + 30} sand",
                          f"fill {PX - 30} {PY - 1} {PZ - 30} {PX + 30} {PY - 1} {PZ + 30} sandstone",

@@ -522,7 +522,7 @@ public final class SkillEngine {
                 continue;
             }
             Player p = s.player();
-            if (p.isDead() || !p.isOnline()) {
+            if (p.isDead() || !p.isOnline() || s.isDead() || combat.isDying(p)) {
                 st.cast = null;
                 st.motion = null;
                 unslow(p);
@@ -603,7 +603,8 @@ public final class SkillEngine {
         CasterState st = state(s);
         long now = System.currentTimeMillis();
         if (now < st.boltReadyAt) return false;
-        if (!combat.canAct(p) || (st.cast != null && !st.cast.channel) || st.motion != null) return false;
+        if (p.isDead() || s.isDead() || combat.isDying(p) || !combat.canAct(p)) return false;
+        if ((st.cast != null && !st.cast.channel) || st.motion != null) return false;
         Combatant me = combat.player(p);
         if (me == null) return false;
         WeaponFamily.Bolt b = fam.bolt();

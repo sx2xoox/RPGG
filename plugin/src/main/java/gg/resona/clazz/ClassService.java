@@ -161,7 +161,7 @@ public final class ClassService {
      */
     public boolean returnToCharacterSelect(Player p) {
         PlayerSession s = plugin.sessions().active(p);
-        if (s == null) return false;
+        if (s == null || s.isLoading()) return false;
         if (s.inCombat()) {
             Messages.send(p, "clazz.select.return_in_combat");
             return false;

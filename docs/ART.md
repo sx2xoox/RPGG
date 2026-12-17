@@ -381,3 +381,6 @@ NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 
 
 실제 클라이언트 검수: `python3 tools/client/scripts/gen_qa_final.py` → `tools/client/scripts/qa_final_<W>x<H>_g<S>.yml` 5종
 (1280×720·1920×1080 × GUI 2·3·4). `session.py --script …` 결과는 `resourcepack/build/screens/qa_final/<W>x<H>_g<S>/`.
+검수 계정은 `ResonaArtQA` 이다. 플러그인이 캐릭터 없는 플레이어를 캐릭터 선택 메뉴(림보)에 가두므로, 새 서버에서는 먼저
+`session.py --script tools/client/scripts/qa_art_character.yml` 로 캐릭터를 한 번 만든다(1280×720 GUI 2 클릭 좌표 — 생성 대화창
+배치가 바뀌면 좌표를 다시 잡는다). 스크립트는 시작 시 "리스폰" 자리를 한 번 눌러 이전 세션에서 죽은 상태를 풀어 준다.

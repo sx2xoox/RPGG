@@ -69,8 +69,9 @@ public final class ClassCommand {
                 .build();
     }
 
+    /** {@code /스킬} (alias {@code /skills}): opens the skill menu. */
     public LiteralCommandNode<CommandSourceStack> skillsCommand() {
-        return Commands.literal("skills")
+        return Commands.literal("스킬")
                 .requires(src -> src.getSender() instanceof Player)
                 .executes(ctx -> {
                     Player p = (Player) ctx.getSource().getSender();

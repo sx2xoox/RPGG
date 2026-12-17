@@ -103,6 +103,8 @@ public final class ActiveMob implements Combatant {
 
     // ---------------------------------------------------------------- display
     public TextDisplay plate;
+    /** Health bar fill layer, a second display just in front of {@link #plate} (null without bar glyphs). */
+    public TextDisplay plateFill;
     /** Extra plate height (blocks) when another mob rides this one, so the two plates stack instead of overlapping. */
     public float plateLift;
     public boolean plateDirty = true;

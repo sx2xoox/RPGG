@@ -8,6 +8,7 @@ import gg.resona.core.text.Messages;
 import gg.resona.core.text.Space;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Keys;
+import gg.resona.mob.logic.BarLayout;
 import gg.resona.mob.logic.GlyphLine;
 import gg.resona.mob.model.MobAffixDef;
 import gg.resona.mob.runtime.ActiveMob;
@@ -38,7 +39,6 @@ public final class Nameplates {
     public static final NamespacedKey PLATE = Keys.of("mob_plate");
     private static final int BAR_X0 = 3;
     private static final int BAR_W = 40;
-    private static final int[] RUNS = {32, 16, 8, 4, 2, 1};
     private static final int MAX_STATUS_ICONS = 6;
 
     private final MobRuntime rt;
@@ -51,12 +51,30 @@ public final class Nameplates {
         return e instanceof TextDisplay && e.getPersistentDataContainer().has(PLATE, PersistentDataType.BYTE);
     }
 
-    /** Spawns the plate and mounts it on the mob. */
+    /**
+     * Distance (blocks) the fill layer sits in front of the frame layer, toward the camera. Overlapping glyphs inside
+     * one text display are coplanar and z-fight (the opaque frame interior randomly hides the fill), so the bar is
+     * drawn as two billboarded displays: frame and text behind, fill runs in front.
+     */
+    static final float FILL_DEPTH = 0.015f;
+
+    /** Spawns the plate (and its fill layer) and mounts them on the mob. */
     public void create(ActiveMob m) {
         if (!m.def.nameplate()) return;
+        float height = rt.config.nameplateHeight() + m.plateLift;
+        TextDisplay d = spawnLayer(m, height, 0, true);
+        if (d == null) return;
+        m.plate = d;
+        if (Glyphs.has(frameGlyph(m.rank)) && Glyphs.has("hud.mob.hostile_1")) {
+            m.plateFill = spawnLayer(m, height, FILL_DEPTH, false);
+        }
+        m.plateDirty = true;
+        m.plateSig = "";
+    }
+
+    private TextDisplay spawnLayer(ActiveMob m, float height, float depth, boolean shadow) {
         Location at = m.entity.getLocation();
         float range = (float) (rt.config.nameplateRange() / 64.0);
-        float height = rt.config.nameplateHeight() + m.plateLift;
         TextDisplay d = at.getWorld().spawn(at, TextDisplay.class, t -> {
             t.setPersistent(false);
             t.getPersistentDataContainer().set(PLATE, PersistentDataType.BYTE, (byte) 1);
@@ -65,22 +83,20 @@ public final class Nameplates {
             t.setAlignment(TextDisplay.TextAlignment.CENTER);
             t.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
             t.setDefaultBackground(false);
-            t.setShadowed(true);
+            t.setShadowed(shadow);
             t.setSeeThrough(false);
             t.setLineWidth(240);
             t.setViewRange(range);
             t.setBrightness(new Display.Brightness(15, 15));
-            t.setTransformation(new Transformation(new Vector3f(0, height, 0), new AxisAngle4f(),
+            t.setTransformation(new Transformation(new Vector3f(0, height, depth), new AxisAngle4f(),
                     new Vector3f(1, 1, 1), new AxisAngle4f()));
             t.text(Component.empty());
         });
         if (!m.entity.addPassenger(d)) {
             d.remove();
-            return;
+            return null;
         }
-        m.plate = d;
-        m.plateDirty = true;
-        m.plateSig = "";
+        return d;
     }
 
     /**
@@ -90,17 +106,22 @@ public final class Nameplates {
      */
     public static void stackUnder(ActiveMob m, ActiveMob rider, float baseHeight) {
         m.plateLift = (float) rider.entity.getHeight() + 1.1f;
-        TextDisplay d = m.plate;
-        if (d == null || !d.isValid()) return;
-        Transformation t = d.getTransformation();
-        d.setTransformation(new Transformation(new Vector3f(0, baseHeight + m.plateLift, 0), t.getLeftRotation(),
-                t.getScale(), t.getRightRotation()));
+        for (TextDisplay d : new TextDisplay[]{m.plate, m.plateFill}) {
+            if (d == null || !d.isValid()) continue;
+            Transformation t = d.getTransformation();
+            d.setTransformation(new Transformation(new Vector3f(0, baseHeight + m.plateLift, t.getTranslation().z()),
+                    t.getLeftRotation(), t.getScale(), t.getRightRotation()));
+        }
     }
 
     public void remove(ActiveMob m) {
         if (m.plate != null) {
             if (m.plate.isValid()) m.plate.remove();
             m.plate = null;
+        }
+        if (m.plateFill != null) {
+            if (m.plateFill.isValid()) m.plateFill.remove();
+            m.plateFill = null;
         }
     }
 
@@ -151,11 +172,20 @@ public final class Nameplates {
         m.plateSig = sig;
 
         List<Component> lines = new ArrayList<>(4);
+        TextDisplay fill = m.plateFill != null && m.plateFill.isValid() ? m.plateFill : null;
         if (!m.affixes.isEmpty()) lines.add(affixLine(m));
         lines.add(nameLine(m, enraged));
-        lines.add(barLine(m, frac, hpPx, trailPx, shieldPx, invuln));
+        int barIndex = lines.size();
+        lines.add(fill != null ? frameLine(m.rank) : textBar(frac, invuln));
         if (!shown.isEmpty()) lines.add(statusLine(shown));
         d.text(Component.join(net.kyori.adventure.text.JoinConfiguration.newlines(), lines));
+        if (fill != null) {
+            // Same line count as the frame layer (invisible spacers) so the bar row lines up whichever way the
+            // client anchors multi-line text.
+            List<Component> fl = new ArrayList<>(lines.size());
+            for (int i = 0; i < lines.size(); i++) fl.add(i == barIndex ? fillLine(m.rank, hpPx, trailPx, shieldPx, invuln) : Space.of(1));
+            fill.text(Component.join(net.kyori.adventure.text.JoinConfiguration.newlines(), fl));
+        }
     }
 
     private static Component affixLine(ActiveMob m) {
@@ -194,20 +224,17 @@ public final class Nameplates {
         };
     }
 
-    private Component barLine(ActiveMob m, double frac, int hpPx, int trailPx, int shieldPx, boolean invuln) {
-        String frame = frameGlyph(m.rank);
-        if (!Glyphs.has(frame) || !Glyphs.has("hud.mob.hostile_1")) return textBar(frac, invuln);
-        GlyphLine line = new GlyphLine(n -> Glyphs.get(n).width());
-        line.place(0, frame);
-        int total = Glyphs.get(frame).width();
-        if (trailPx > hpPx && Glyphs.has("hud.mob.trail_1")) line.runs(BAR_X0, trailPx, "hud.mob.trail_", RUNS);
-        line.runs(BAR_X0, hpPx, "hud.mob.hostile_", RUNS);
-        if (Glyphs.has("hud.mob.shield_1")) {
-            if (invuln) line.runs(BAR_X0, BAR_W, "hud.mob.shield_", RUNS);
-            else if (shieldPx > 0) line.runs(BAR_X0 + hpPx, shieldPx, "hud.mob.shield_", RUNS);
-        }
+    /** Frame layer of the bar: the frame glyph alone. */
+    private static Component frameLine(MobRank rank) {
+        return Glyphs.of(frameGlyph(rank));
+    }
+
+    /** Fill layer of the bar: non-overlapping health, shield and trail runs over the frame's interior. */
+    private static Component fillLine(MobRank rank, int hpPx, int trailPx, int shieldPx, boolean invuln) {
+        int total = Glyphs.get(frameGlyph(rank)).width();
         TextComponent.Builder b = Component.text();
-        for (GlyphLine.Op op : line.finish(total)) {
+        for (GlyphLine.Op op : BarLayout.fill(n -> Glyphs.get(n).width(), total, BAR_X0, BAR_W, hpPx, trailPx, shieldPx,
+                invuln, Glyphs.has("hud.mob.trail_1"), Glyphs.has("hud.mob.shield_1"))) {
             b.append(op.glyph() == null ? Space.of(op.shift()) : Glyphs.of(op.glyph()));
         }
         return b.build();

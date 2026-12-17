@@ -61,6 +61,23 @@ public final class Geometry {
         return cx * cx + cy * cy + cz * cz <= half * half;
     }
 
+    /**
+     * Horizontal strip of {@code length} from {@code start} along {@code dir} (y ignored), full width
+     * {@code width}, accepting targets within {@code height} above or below {@code start}. Skill lines
+     * (ground cracks, waves, beams) use this so looking down or up does not bend the strip into the
+     * floor or the sky.
+     */
+    public static boolean inFlatLine(Vector start, Vector dir, Vector point, double length, double width, double height, double pad) {
+        if (Math.abs(point.getY() - start.getY()) > height) return false;
+        Vector f = flatten(dir);
+        double px = point.getX() - start.getX(), pz = point.getZ() - start.getZ();
+        double t = px * f.getX() + pz * f.getZ();
+        if (t < -pad || t > length + pad) return false;
+        double cx = px - f.getX() * t, cz = pz - f.getZ() * t;
+        double half = width / 2.0 + pad;
+        return cx * cx + cz * cz <= half * half;
+    }
+
     /** Unit horizontal direction from yaw (degrees, Minecraft convention). */
     public static Vector horizontal(float yawDeg) {
         double yaw = Math.toRadians(yawDeg);

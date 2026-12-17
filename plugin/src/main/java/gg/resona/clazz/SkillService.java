@@ -258,10 +258,17 @@ public final class SkillService {
         s.character().data().markDirty();
     }
 
-    /** Wipes all skill data (class change). */
+    /**
+     * Wipes learned skills, the bar and cooldowns (class change). Bonus points (quest and event rewards)
+     * and the paid-reset counter belong to the character, not the class, and are kept.
+     */
     public void wipe(PlayerSession s) {
         engine.endCast(s, engine.state(s), false);
-        s.character().data().set(ClassKeys.SKILLS, new SkillData());
+        SkillData old = SkillEngine.data(s);
+        SkillData fresh = new SkillData();
+        fresh.bonusPoints = old.bonusPoints;
+        fresh.resets = old.resets;
+        s.character().data().set(ClassKeys.SKILLS, fresh);
         engine.resetCooldowns(s);
     }
 

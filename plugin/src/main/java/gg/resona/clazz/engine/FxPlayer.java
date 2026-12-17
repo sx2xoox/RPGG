@@ -50,7 +50,11 @@ public final class FxPlayer {
     public void particles(Fx.Particle spec, SkillContext ctx) {
         if (spec == null) return;
         Location base = anchor(spec.at(), ctx);
-        draw(spec, base, ctx.direction());
+        Vector facing = ctx.direction();
+        if (facing == null || facing.getX() * facing.getX() + facing.getZ() * facing.getZ() < 1e-6) {
+            facing = Geometry.horizontal(ctx.caster().getLocation().getYaw());
+        }
+        draw(spec, base, facing);
     }
 
     /** Draws a particle spec centred on {@code base} (plus the spec's y offset) facing {@code facing}. */
@@ -68,7 +72,7 @@ public final class FxPlayer {
             case BURST -> w.spawnParticle(type, at, Math.min(count, MAX_PARTICLES_PER_DRAW), spread, spread, spread, spec.speed(), data, false);
             case RING -> points(w, type, data, at, ShapePoints.ring(spec.radius(), spec.points()), spec);
             case ARC -> points(w, type, data, at, ShapePoints.arc(spec.radius(), spec.angle(), spec.points(), Geometry.flatten(facing)), spec);
-            case LINE -> points(w, type, data, at, ShapePoints.line(spec.length(), spec.points(), facing), spec);
+            case LINE -> points(w, type, data, at, ShapePoints.line(spec.length(), spec.points(), Geometry.flatten(facing)), spec);
             case SPIRAL -> points(w, type, data, at, ShapePoints.spiral(spec.radius(), spec.height(), spec.turns(), spec.points()), spec);
             case SPHERE -> points(w, type, data, at, ShapePoints.sphere(spec.radius(), spec.points()), spec);
         }

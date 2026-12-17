@@ -7,7 +7,7 @@ fireball:
     - 불덩이를 날린다. 명중하면 폭발해 주변의 적을 태운다.
   material: fire_charge
   level: 1
-  cost: 14
+  cost: [14, 13, 13, 12, 11]
   cooldown: [4, 4, 3.5, 3.5, 3]
   aim: direction
   delivery:
@@ -61,7 +61,7 @@ frost_lance:
     - 냉기가 세 번 쌓인 적은 얼어붙는다.
   material: prismarine_shard
   level: 1
-  cost: 14
+  cost: [14, 13, 13, 12, 11]
   cooldown: [6, 5.5, 5.5, 5, 5]
   aim: direction
   delivery:
@@ -101,7 +101,7 @@ chain_lightning:
     - 옮겨 갈 때마다 피해가 조금씩 줄어든다.
   material: lightning_rod
   level: 3
-  cost: 20
+  cost: [20, 19, 18, 17, 16]
   cooldown: [8, 7.5, 7, 6.5, 6]
   aim: enemy
   range: 18
@@ -142,7 +142,7 @@ blink:
     - 떠난 자리의 적은 냉기에 휩싸인다.
   material: ender_pearl
   level: 6
-  cost: 15
+  cost: [15, 14, 14, 13, 12]
   cooldown: [14, 13, 12, 11, 10]
   aim: direction
   delivery:
@@ -194,7 +194,7 @@ arcane_burst:
     - 몸에 모은 공명을 한꺼번에 터뜨려 주변의 적을 밀어낸다.
   material: amethyst_cluster
   level: 10
-  cost: 22
+  cost: [22, 21, 20, 19, 18]
   cooldown: [12, 11, 10.5, 10, 9]
   aim: self
   actions:
@@ -244,7 +244,7 @@ time_warp:
     - 안의 적은 느려지며 서서히 피해를 입고, 아군은 빨라진다.
   material: clock
   level: 14
-  cost: 28
+  cost: [28, 27, 25, 24, 23]
   cooldown: [22, 21, 20, 19, 18]
   aim: ground
   range: 18
@@ -296,7 +296,7 @@ meteor:
     - 충돌 지점의 적은 기절하고, 땅은 한동안 불탄다.
   material: magma_block
   level: 18
-  cost: 35
+  cost: [35, 33, 32, 30, 29]
   cooldown: [20, 19, 18, 17, 16]
   cast_time: [1, 1, 0.9, 0.9, 0.8]
   aim: ground
@@ -373,7 +373,7 @@ resonance_beam:
     - 광선을 쏘는 동안 크게 느려진다. 다시 누르면 멈춘다.
   material: end_rod
   level: 24
-  cost: 30
+  cost: [30, 29, 27, 26, 25]
   cooldown: [14, 13, 12.5, 12, 11]
   aim: direction
   delivery:

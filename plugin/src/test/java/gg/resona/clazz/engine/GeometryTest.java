@@ -64,6 +64,23 @@ class GeometryTest {
     }
 
     @Test
+    void flatLineIgnoresPitchAndUsesHeightBand() {
+        // looking 40 degrees down: the strip still runs level along the ground
+        Vector down = new Vector(0, -Math.sin(Math.toRadians(40)), -Math.cos(Math.toRadians(40)));
+        assertTrue(Geometry.inFlatLine(O, down, at(0, 0, -9), 10, 2.5, 2.5, 0));
+        assertFalse(Geometry.inLine(O, down, at(0, 0, -9), 10, 2.5, 0), "a 3D segment would dive into the floor");
+        assertTrue(Geometry.inFlatLine(O, NORTH, at(1.2, 0, -5), 10, 2.5, 2.5, 0));
+        assertFalse(Geometry.inFlatLine(O, NORTH, at(1.4, 0, -5), 10, 2.5, 2.5, 0));
+        assertTrue(Geometry.inFlatLine(O, NORTH, at(1.4, 0, -5), 10, 2.5, 2.5, 0.3));
+        assertFalse(Geometry.inFlatLine(O, NORTH, at(0, 0, -10.5), 10, 2.5, 2.5, 0));
+        assertFalse(Geometry.inFlatLine(O, NORTH, at(0, 0, 1), 10, 2.5, 2.5, 0));
+        assertTrue(Geometry.inFlatLine(O, NORTH, at(0, 2.4, -4), 10, 2.5, 2.5, 0));
+        assertFalse(Geometry.inFlatLine(O, NORTH, at(0, 2.6, -4), 10, 2.5, 2.5, 0));
+        // straight down still has a usable facing (falls back to +Z)
+        assertTrue(Geometry.inFlatLine(O, new Vector(0, -1, 0), at(0, 0, 3), 10, 2.5, 2.5, 0));
+    }
+
+    @Test
     void directionHelpers() {
         Vector south = Geometry.horizontal(0);
         assertEquals(0, south.getX(), 1e-9);

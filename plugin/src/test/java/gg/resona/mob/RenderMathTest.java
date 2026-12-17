@@ -1,5 +1,6 @@
 package gg.resona.mob;
 
+import gg.resona.mob.logic.BarLayout;
 import gg.resona.mob.logic.Geometry;
 import gg.resona.mob.logic.GlyphLine;
 import gg.resona.mob.logic.LeapArc;
@@ -40,6 +41,46 @@ class RenderMathTest {
             assertFalse(ops.get(i).glyph() == null && ops.get(i - 1).glyph() == null);
         }
         assertTrue(ops.stream().noneMatch(o -> o.glyph() == null && o.shift() == 0));
+    }
+
+    /** Opaque pixel columns covered by each glyph of a fill line (run n paints columns [x, x + n)). */
+    private static java.util.Map<Integer, String> painted(List<GlyphLine.Op> ops) {
+        java.util.Map<Integer, String> cols = new java.util.HashMap<>();
+        int x = 0;
+        for (GlyphLine.Op op : ops) {
+            if (op.glyph() == null) {
+                x += op.shift();
+                continue;
+            }
+            int n = width(op.glyph()) - 1;
+            for (int c = x; c < x + n; c++) {
+                String prev = cols.put(c, op.glyph());
+                assertTrue(prev == null, "column " + c + " painted by " + prev + " and " + op.glyph());
+            }
+            x += width(op.glyph());
+        }
+        return cols;
+    }
+
+    @Test
+    void barFillLayerNeverOverlaps() {
+        // Overlapping glyphs inside one text display z-fight, so the fill layer must paint each column at most once.
+        for (int hp = 0; hp <= 40; hp += 3) {
+            for (int trail : new int[]{0, hp, Math.min(40, hp + 7), 40}) {
+                for (int shield : new int[]{0, 5, 40 - hp}) {
+                    List<GlyphLine.Op> ops = BarLayout.fill(RenderMathTest::width, 47, 3, 40, hp, trail, shield,
+                            false, true, true);
+                    assertEquals(47, advance(ops), "fill line centers like the frame");
+                    java.util.Map<Integer, String> cols = painted(ops);
+                    assertTrue(cols.keySet().stream().allMatch(c -> c >= 3 && c < 43), "inside the frame interior");
+                    long hpCols = cols.values().stream().filter(g -> g.startsWith("hud.mob.hostile_")).count();
+                    assertEquals(hp, hpCols);
+                }
+            }
+        }
+        List<GlyphLine.Op> inv = BarLayout.fill(RenderMathTest::width, 47, 3, 40, 12, 30, 0, true, true, true);
+        assertTrue(painted(inv).values().stream().allMatch(g -> g.startsWith("hud.mob.shield_")));
+        assertEquals(40, painted(inv).size());
     }
 
     @Test

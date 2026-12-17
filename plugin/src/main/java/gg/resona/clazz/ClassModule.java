@@ -146,7 +146,7 @@ public final class ClassModule implements RpgModule, Listener {
 
         ClassCommand cmd = new ClassCommand(plugin, classes, skills);
         plugin.commands().register(cmd.admin(), "RESONA 직업·스킬 관리", "rclass");
-        plugin.commands().register(cmd.skillsCommand(), "스킬 창 열기");
+        plugin.commands().register(cmd.skillsCommand(), "스킬 창 열기", "skills");
 
         plugin.services().register(ClassService.class, classes);
         plugin.services().register(SkillService.class, skills);
@@ -187,7 +187,9 @@ public final class ClassModule implements RpgModule, Listener {
 
     private static StanceController.Config stanceConfig(YamlConfiguration cfg) {
         return new StanceController.Config(
-                Math.clamp(cfg.getInt("stance.anchor-slot", 8), 6, 9) - 1,
+                // 7 or 8 only: the scroll wheel moves one slot (and 9 wraps to 1), so any other anchor
+                // would let scrolling land on keys 1–5 and fire a skill
+                Math.clamp(cfg.getInt("stance.anchor-slot", 8), 7, 8) - 1,
                 Math.max(0, Math.round(cfg.getDouble("stance.auto-exit-seconds", 6) * 1000)),
                 cfg.getBoolean("stance.action-bar", true),
                 Math.clamp(cfg.getInt("stance.action-bar-interval", 4), 1, 20));

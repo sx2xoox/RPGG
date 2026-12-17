@@ -128,6 +128,10 @@ public final class TargetFinder {
         double reach = sel.reach() + 2;
         double height = Math.max(2.5, sel.radius() * 0.6);
         Vector dir = ctx.direction();
+        // looking straight up or down leaves no horizontal facing: use the caster's body yaw instead
+        if (dir == null || dir.getX() * dir.getX() + dir.getZ() * dir.getZ() < 1e-6) {
+            dir = Geometry.horizontal(caster.getLocation().getYaw());
+        }
         Vector lineStart = sel.anchor() == Selector.Anchor.CASTER ? caster.getLocation().add(0, 1.0, 0).toVector() : c.clone().add(new Vector(0, 0.5, 0));
         List<LivingEntity> out = new ArrayList<>();
         for (LivingEntity e : world.getNearbyLivingEntities(center, reach, reach, reach)) {
@@ -138,7 +142,9 @@ public final class TargetFinder {
             boolean inside = switch (sel.shape()) {
                 case CIRCLE -> Geometry.inCircle(c, closestY, sel.radius(), height, pad);
                 case CONE -> Geometry.inCone(c, Geometry.flatten(dir), closestY, sel.radius(), sel.angle(), height, pad);
-                case LINE -> Geometry.inLine(lineStart, dir, box.getCenter(), sel.length(), sel.width(), pad);
+                case LINE -> Geometry.inFlatLine(lineStart,
+                        dir, new Vector(box.getCenterX(), Math.clamp(lineStart.getY(), box.getMinY(), box.getMaxY()), box.getCenterZ()),
+                        sel.length(), sel.width(), height, pad);
             };
             if (!inside) continue;
             if (sel.lineOfSight() && e != caster && !clearPath(world, sel.shape() == Selector.Shape.LINE ? lineStart : c.clone().add(new Vector(0, 0.8, 0)), box.getCenter())) {

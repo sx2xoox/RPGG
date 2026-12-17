@@ -9,7 +9,7 @@ holy_smite:
     - 내리칠 때마다 자신의 생명력을 조금 회복한다.
   material: golden_axe
   level: 1
-  cost: 10
+  cost: [10, 10, 9, 9, 8]
   cooldown: [5, 5, 4.5, 4.5, 4]
   aim: direction
   on_cast:
@@ -57,7 +57,7 @@ healing_chant:
     - 바라보는 아군이 없으면 자신을 치유한다.
   material: glistering_melon_slice
   level: 1
-  cost: 18
+  cost: [18, 17, 16, 15, 15]
   cooldown: 3
   cast_time: [1, 1, 0.9, 0.9, 0.8]
   aim: ally
@@ -109,7 +109,7 @@ bell_of_judgment:
     - 잠시 뒤 종소리가 내리쳐 적에게 신성 피해를 주고 기절시킨다.
   material: bell
   level: 3
-  cost: 20
+  cost: [20, 19, 18, 17, 16]
   cooldown: [10, 9.5, 9, 8.5, 8]
   aim: ground
   range: 16
@@ -173,7 +173,7 @@ warding_toll:
     - 맑은 종소리로 주변의 아군 모두에게 보호막을 씌운다.
   material: golden_chestplate
   level: 6
-  cost: 24
+  cost: [24, 23, 22, 21, 20]
   cooldown: [18, 17, 16, 15, 14]
   aim: self
   actions:
@@ -221,7 +221,7 @@ purify:
     - 바라보는 아군이 없으면 자신을 정화한다.
   material: milk_bucket
   level: 10
-  cost: 15
+  cost: [15, 14, 14, 13, 12]
   cooldown: [12, 11, 10.5, 10, 9]
   aim: ally
   range: 20
@@ -262,7 +262,7 @@ resonance_hymn:
     - 찬가의 울림은 시전자를 따라다닌다.
   material: jukebox
   level: 14
-  cost: 30
+  cost: [30, 29, 27, 26, 25]
   cooldown: [30, 28, 27, 25, 24]
   aim: self
   on_cast:
@@ -307,7 +307,7 @@ echo_wave:
     - 파동에 닿은 적은 밀려나고, 아군은 치유된다.
   material: echo_shard
   level: 18
-  cost: 22
+  cost: [22, 21, 20, 19, 18]
   cooldown: [12, 11, 10.5, 10, 9]
   aim: direction
   actions:
@@ -356,7 +356,7 @@ guardian_totem:
     - 종탑은 매초 주변 아군을 치유하고 단단하게 하며, 적에게 신성 피해를 준다.
   material: lightning_rod
   level: 24
-  cost: 35
+  cost: [35, 33, 32, 30, 29]
   cooldown: [35, 33, 31, 30, 28]
   aim: ground
   range: 10

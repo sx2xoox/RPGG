@@ -74,9 +74,14 @@ public final class ActionExecutor {
             case SkillAction.Knockback k -> knockback(k, ctx);
             case SkillAction.Taunt t -> {
                 int ticks = (int) Math.round(t.duration().at(ctx.rank()) * 20);
+                boolean taunted = false;
                 for (LivingEntity e : targets.select(withDefault(t.selector(), Selector.Who.ENEMIES), ctx)) {
-                    if (e instanceof Mob m) runtime.taunt(m, ctx.caster(), ticks);
+                    if (e instanceof Mob m && targets.isEnemy(ctx.caster(), m)) {
+                        runtime.taunt(m, ctx.caster(), ticks);
+                        taunted = true;
+                    }
                 }
+                if (taunted) tagCaster(ctx);
             }
             case SkillAction.RestoreMana m -> {
                 PlayerSession s = sessions.active(ctx.caster());
@@ -173,7 +178,7 @@ public final class ActionExecutor {
             if (landed) fx.hit(s.hit(), e);
             if (def.harmful() && r != StatusEffectEngine.ApplyResult.BLOCKED && r != StatusEffectEngine.ApplyResult.INVALID_TARGET) {
                 hitEnemy = true;
-                provoke(e, ctx.caster());
+                hostile(e, ctx);
             }
         }
         if (hitEnemy) tagCaster(ctx);
@@ -181,6 +186,7 @@ public final class ActionExecutor {
 
     private void knockback(SkillAction.Knockback k, SkillContext ctx) {
         Location o = ctx.origin();
+        boolean moved = false;
         for (LivingEntity e : targets.select(withDefault(k.selector(), Selector.Who.ENEMIES), ctx)) {
             if (e == ctx.caster() || !targets.isEnemy(ctx.caster(), e)) continue;
             Combatant c = combat.resolve(e);
@@ -200,8 +206,10 @@ public final class ActionExecutor {
             v.setY(k.vertical());
             v.multiply(1 - resist);
             e.setVelocity(v);
-            provoke(e, ctx.caster());
+            hostile(e, ctx);
+            moved = true;
         }
+        if (moved) tagCaster(ctx);
     }
 
     private void chain(SkillAction.Chain c, SkillContext ctx) {
@@ -254,6 +262,15 @@ public final class ActionExecutor {
     private void tagCaster(SkillContext ctx) {
         PlayerSession s = sessions.active(ctx.caster());
         if (s != null) s.tagCombat(combat.config().combatTagMillis());
+    }
+
+    /** A harmful non-damage hit: provokes mobs and puts a player victim in combat. */
+    private void hostile(LivingEntity e, SkillContext ctx) {
+        provoke(e, ctx.caster());
+        if (e instanceof Player victim) {
+            PlayerSession vs = sessions.active(victim);
+            if (vs != null) vs.tagCombat(combat.config().combatTagMillis());
+        }
     }
 
     private static void provoke(LivingEntity e, Player caster) {

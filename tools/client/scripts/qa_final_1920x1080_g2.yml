@@ -12,6 +12,12 @@ server:
   op: true
 steps:
 - wait_join: 300
+- wait: 3
+- click:
+    button: left
+    x: 960
+    y: 434
+- wait: 3
 - server:
   - gamerule spawn_mobs false
   - weather clear
