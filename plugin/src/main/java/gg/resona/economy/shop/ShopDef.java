@@ -12,6 +12,12 @@ public record ShopDef(String id, String name, String greeting, boolean buys, dou
     /** Most tabs the shop frame has seats for (46, 47, 51). */
     public static final int MAX_CATEGORIES = 3;
 
+    /** Index of a category id, or -1. */
+    public int categoryIndex(String categoryId) {
+        for (int i = 0; i < categories.size(); i++) if (categories.get(i).id().equals(categoryId)) return i;
+        return -1;
+    }
+
     public Optional<ShopEntry> entry(String entryId) {
         for (ShopCategory c : categories) for (ShopEntry e : c.entries()) if (e.id().equals(entryId)) return Optional.of(e);
         return Optional.empty();

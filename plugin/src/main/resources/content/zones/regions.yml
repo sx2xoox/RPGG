@@ -31,8 +31,8 @@ lumen_harbor:
     cap: CHISELED_STONE_BRICKS
     beam: SMOOTH_STONE_SLAB
   description:
-    - 깨진 종이 광장 위에 떠 있다. 아무도 내리지 못했다.
-    - 공명자들이 처음 배를 내리는 곳.
+    - 깨진 종이 광장 위에 떠 있다. 밧줄을 걸어 당겨 봐도 꿈쩍하지 않는다.
+    - 공명자들이 처음 배에서 내리는 곳.
 
 lumen_training_yard:
   name: 훈련장
@@ -169,7 +169,7 @@ glass_dunes:
 
 hushed_tundra:
   name: 침묵의 설원
-  subtitle: 소리마저 얼어붙은 설원
+  subtitle: 소리마저 얼어붙은 땅
   type: field
   level: [40, 55]
   shape:
@@ -234,7 +234,7 @@ ashen_mire:
 
 hollow_deep:
   name: 공허 심연
-  subtitle: 대지가 꺼져 내린 거대한 구멍
+  subtitle: 바닥이 보이지 않는 구멍
   type: field
   level: [70, 85]
   shape:

@@ -346,7 +346,7 @@ wardens_resolve:
   class: vanguard
   name: 종지기의 결의
   description:
-    - 옛 종지기의 맹세를 떠올려 몸을 정화하고 각성한다.
+    - 종지기 기사단이 외던 옛 맹세를 되뇌며 이를 악문다. 해로운 효과를 모두 털어 낸다.
     - 잠시 공격력과 방어력이 오르고 생명력이 회복된다.
   material: bell
   level: 24

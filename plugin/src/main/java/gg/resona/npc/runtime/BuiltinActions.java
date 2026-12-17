@@ -4,15 +4,12 @@ import gg.resona.ResonaPlugin;
 import gg.resona.clazz.ClassService;
 import gg.resona.clazz.SkillService;
 import gg.resona.clazz.model.ClassDef;
+import gg.resona.core.action.ActionRegistry;
 import gg.resona.core.economy.Currency;
 import gg.resona.core.economy.WalletService;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
-import gg.resona.economy.BankService;
-import gg.resona.economy.MailService;
-import gg.resona.economy.MarketService;
-import gg.resona.economy.ShopService;
 import gg.resona.item.ItemService;
 import gg.resona.item.forge.ForgeService;
 import gg.resona.item.forge.ForgeTab;
@@ -57,63 +54,11 @@ public final class BuiltinActions {
             });
             hooks.builtinAction("skill_reset", new SkillReset(plugin, skills));
         }
-        economy(plugin, hooks);
+        hooks.registry(ActionRegistry.of(plugin.services()));
         if (items != null) {
             hooks.builtinAction("equipment", (p, ctx, args, back) -> {
                 if (plugin.sessions().active(p) == null) return false;
                 items.openEquipment(p);
-                return true;
-            });
-        }
-    }
-
-    /**
-     * Bridges to the economy module's menus ({@code shop id:<shop>}, {@code bank [shared: true]}, {@code market},
-     * {@code mail}). Replaced as soon as the economy module registers its own hook under the same name.
-     */
-    private static void economy(ResonaPlugin plugin, Hooks hooks) {
-        ShopService shops = plugin.services().find(ShopService.class).orElse(null);
-        BankService bank = plugin.services().find(BankService.class).orElse(null);
-        MarketService market = plugin.services().find(MarketService.class).orElse(null);
-        MailService mail = plugin.services().find(MailService.class).orElse(null);
-        if (shops != null) {
-            hooks.fallbackAction("shop", new ActionHook() {
-                @Override
-                public boolean open(Player p, NpcContext ctx, Map<String, String> args, Runnable back) {
-                    String id = args.get("id");
-                    return id != null && shops.open(p, id);
-                }
-
-                @Override
-                public String validate(Map<String, String> args) {
-                    return args.get("id") == null ? "shop needs id: <shop id>" : null;
-                }
-
-                @Override
-                public Component unavailable(Player p, Map<String, String> args) {
-                    String id = args.get("id");
-                    return id == null || shops.shop(id).isEmpty() ? Messages.item("npc.req.unavailable") : null;
-                }
-            });
-        }
-        if (bank != null) {
-            hooks.fallbackAction("bank", (p, ctx, args, back) -> {
-                if (plugin.sessions().active(p) == null) return false;
-                bank.open(p, Boolean.parseBoolean(args.getOrDefault("shared", "false")));
-                return true;
-            });
-        }
-        if (market != null) {
-            hooks.fallbackAction("market", (p, ctx, args, back) -> {
-                if (plugin.sessions().active(p) == null) return false;
-                market.open(p);
-                return true;
-            });
-        }
-        if (mail != null) {
-            hooks.fallbackAction("mail", (p, ctx, args, back) -> {
-                if (plugin.sessions().active(p) == null) return false;
-                mail.open(p);
                 return true;
             });
         }
@@ -182,7 +127,7 @@ public final class BuiltinActions {
                     .icon(Art.icon("gui/feature/skills", Messages.item("npc.trainer.reset_title"), List.of()))
                     .heading(Messages.get("npc.trainer.reset_heading", Text.ph("points", skills.spentPoints(s))))
                     .body(Messages.get(affordable ? "npc.trainer.reset_body" : "npc.trainer.reset_body_short",
-                            Text.ph("cost", Formats.integer(cost)), Text.ph("gold", Formats.integer(gold))))
+                            Text.ph("cost", Formats.integer(cost)), Text.ph("balance", Formats.integer(gold))))
                     .note(Messages.get("npc.trainer.reset_note"))
                     .confirm(Messages.get("npc.trainer.reset_confirm"), affordable ? Art.Style.DANGER : Art.Style.DISABLED, pl -> {
                         PlayerSession cur = plugin.sessions().active(pl);

@@ -3,230 +3,258 @@
 # the zone raster (content/zones shape type `layout`) and tools/world/worldmap.py (docs/world/*.png).
 # Design and rationale: docs/WORLD.md. Coordinates: x east, z south (north = -z). Heights are absolute Y.
 # Changing anything here changes generated terrain: bump `version` and follow docs/WORLD.md §10 (rebuild).
+# Geography follows the waystone menu chart (docs/ART.md §14.2, tools/pack/gen/worldmap.py): tundra north,
+# Fallen Belfry north-east, Hollow Deep centre, Rustwood west, Glass Dunes east, Fields south-centre,
+# Ashen Mire south-west, Lumen Harbor on the south coast.
 
 version: 1
 seed: 52017              # layout noise seed (independent of the world seed: the map is authored, not random)
 sea_level: 63
-bounds: {min: [-2000, -2950], max: [2450, 520]}   # pre-generation and zone raster extent; outside = uncharted fog sea
+bounds: {min: [-1700, -2480], max: [1960, 400]}   # pre-generation and zone raster extent; outside = uncharted fog sea
 
 # ------------------------------------------------------------------ coast
 # Continent outline, clockwise from the south-west. Warped by noise (amplitude in blocks) so no edge is straight.
 coast:
-  warp: {amplitude: 46, scale: 340, detail_amplitude: 11, detail_scale: 64}
+  warp: {amplitude: 64, scale: 460, detail_amplitude: 12, detail_scale: 56}
   points:
-    - [-1560, 250]     # SW cape (Ashen Mire)
-    - [-1230, 330]
-    - [-860, 300]      # 재늪 만 (Ashbog Bay)
-    - [-560, 230]
-    - [-330, 150]
-    - [-170, 120]      # 등불곶 (Lantern Point) — the hub statue stands on a sea stack off this cape
-    - [-70, 64]        # Lumen Harbor quay / sea gate (hub planner owns r <= 62)
-    - [70, 66]
-    - [210, 110]
-    - [420, 150]
-    - [700, 230]
-    - [1000, 250]      # 유리 해변 (Glass Strand)
-    - [1320, 190]
-    - [1600, 40]
-    - [1790, -300]
-    - [1840, -760]
-    - [1760, -1220]
-    - [1640, -1600]
-    - [1430, -1930]
-    - [1290, -2330]
-    - [1020, -2640]
-    - [520, -2760]
-    - [-150, -2790]
-    - [-760, -2700]
-    - [-1240, -2520]
-    - [-1600, -2210]
-    - [-1790, -1760]
-    - [-1830, -1160]
-    - [-1880, -560]
-    - [-1790, -60]
-  islands:             # extra land masses (warped ellipses): [x, z, radius_x, radius_z, base_y]
-    - {id: lantern_stack, at: [-205, 168], radius: [16, 13], base_y: 68, style: sea_stack}
-    - {id: belfry_isle, at: [1930, -2290], radius: [230, 170], base_y: 70, style: rocky}
-    - {id: gull_rocks, at: [380, 300], radius: [26, 18], base_y: 66, style: rocky}
+    - [-1500, 170]     # 재늪 곶 (Ashbog Cape)
+    - [-1390, 330]     # 재 모래톱 (Ash Spit)
+    - [-1270, 300]
+    - [-1120, 250]
+    - [-830, 285]      # 재늪 만 (Ashbog Bay)
+    - [-560, 205]
+    - [-360, 150]
+    - [-200, 118]      # 등불곶 (Lantern Point)
+    - [-130, 80]
+    - [-80, 66]        # Lumen Harbor sea gate (the hub planner owns r <= 62 around (0, 0))
+    - [80, 68]
+    - [150, 90]
+    - [215, 150]       # 갈매기곶 (Gull Head)
+    - [300, 130]
+    - [450, 165]
+    - [690, 230]
+    - [960, 240]       # 유리 해변 (Glass Strand)
+    - [1190, 170]
+    - [1370, 40]
+    - [1400, -120]     # 거울 만 (Mirror Bay)
+    - [1330, -260]
+    - [1470, -420]
+    - [1510, -720]
+    - [1460, -1100]
+    - [1390, -1430]
+    - [1300, -1640]
+    - [1200, -1700]    # 녹은 물 협만 (Meltwater Fjord)
+    - [1250, -1800]
+    - [1110, -2060]
+    - [860, -2260]
+    - [720, -2200]     # 북녘 협만 (Northreach Fjord)
+    - [640, -2320]
+    - [380, -2340]
+    - [120, -2280]     # 고요 만 (Hush Bay)
+    - [-180, -2350]
+    - [-470, -2300]
+    - [-560, -2230]    # 서리 협만 (Rime Fjord)
+    - [-690, -2310]
+    - [-1060, -2150]
+    - [-1360, -1900]
+    - [-1520, -1560]
+    - [-1570, -1100]
+    - [-1520, -930]    # 익사한 만 (Drowned Bay)
+    - [-1610, -760]
+    - [-1600, -560]
+    - [-1540, -80]
+  islands:             # extra land: warped ellipses
+    - {id: lantern_stack, at: [-120, 128], radius: [15, 12], base_y: 70, style: sea_stack}
+    - {id: belfry_isle, at: [1660, -1990], radius: [180, 130], base_y: 72, style: rocky}
+    - {id: gull_rocks, at: [380, 250], radius: [22, 15], base_y: 66, style: rocky}
 
 # ------------------------------------------------------------------ the crater (Hollow Deep)
 crater:
-  center: [150, -1250]
-  warp: {amplitude: 26, scale: 220}
-  floor_radius: 270      # flat-ish abyss floor
+  center: [150, -1180]
+  warp: {amplitude: 24, scale: 220}
+  floor_radius: 270      # abyss floor
   wall_radius: 395       # steep terraced wall from floor to here
-  crest_radius: 440      # rim crest; the Hollow Deep zone ends here
-  outer_radius: 640      # outer rim slope blends into the neighbouring region
+  crest_radius: 430      # rim crest; the Hollow Deep zone ends here
+  outer_radius: 620      # outer rim slope blends into the neighbouring region
   floor_y: -38
   crest_y: 150
-  ledges: [6, 38, 74, 110]   # Y of walkable wall ledges (switchbacks and camps)
-  low_side: {angle: 215, width: 50, crest_y: 108}   # SW notch where the Ash Gorge spills in (degrees, 0 = east, 90 = south)
+  ledges: [6, 40, 74, 108]   # Y of walkable wall ledges (switchbacks and camps)
+  low_side: {angle: 135, width: 40, crest_y: 104}   # SW notch where the Ash Gorge meets the rim (0 = east, 90 = south)
 
 # ------------------------------------------------------------------ regions
-# Each region owns the land nearest to its seeds (power diagram: distance minus weight), with domain warp.
+# Each region owns the land nearest to its seeds/spines (power diagram: distance minus weight), with domain warp.
 # belt = transition width (blocks) used for terrain/biome blending with the neighbour.
 regions:
   lumen_harbor:
-    seeds: [[0, 10, 30]]
-    max_radius: 110          # clipped: the hub never spreads beyond this from its seed
-    belt: 40
+    seeds: [[0, 10, 34], [-120, 128, 16]]
+    max_radius: 96           # clipped per seed: the hub never spreads beyond this
+    belt: 36
   whispering_fields:
-    seeds: [[0, -230, 0], [-260, -170, 0], [260, -210, 0], [120, -520, 0], [-180, -520, -20], [420, -420, -30], [-420, 0, -40]]
+    seeds: [[0, -220, 0], [-200, -150, 0], [230, -190, 0], [110, -470, 0], [-150, -440, -20], [370, -380, -40], [20, -640, -40], [-440, -330, -30]]
     belt: 80
-    level: {from: [0, -40], to: [180, -760]}
+    level: {from: [0, -40], to: [170, -700]}
   rustwood:
-    seeds: [[-800, -620, 0], [-900, -1060, 0], [-640, -1430, -10], [-560, -820, -40], [-1060, -380, -60]]
+    seeds: [[-820, -700, 0], [-900, -1060, 0], [-700, -1380, -10], [-1040, -520, -60], [-460, -1000, -60]]
     belt: 80
-    level: {from: [-470, -330], to: [-760, -1600]}
+    level: {from: [-760, -480], to: [-640, -1560]}
   ashen_mire:
-    seeds: [[-960, -40, 0], [-1320, -160, 0], [-1560, -760, 0], [-1590, -1360, -20], [-1520, -1880, -60], [-520, -560, -80]]
-    belt: 70
-    level: {from: [-1560, -1980], to: [-300, -880]}
+    seeds: [[-950, -60, 0], [-1270, -140, 0], [-1380, -700, 0], [-1400, -1250, -20], [-1330, -1680, -60]]
+    spines:                  # the Ash Gorge: a narrow canyon tail from the lagoon up to the crater notch
+      - {points: [[-960, -250], [-780, -420], [-580, -600], [-380, -760], [-190, -860]], weight: -400, claim: 46,
+         carve: {floor: [64, 102], half_width: 30, wall: 16}}
+    belt: 60
+    level: {from: [-1420, -1800], to: [-200, -860]}
   glass_dunes:
-    seeds: [[960, -180, 0], [1340, -460, 0], [1120, -980, 0], [1450, -1260, 0], [760, -700, -30]]
+    seeds: [[850, -150, 0], [1150, -420, 0], [1000, -860, 0], [1200, -1150, -20], [660, -620, -40]]
     belt: 90
-    level: {from: [640, -260], to: [1360, -1560]}
+    level: {from: [640, -220], to: [1300, -1400]}
   hushed_tundra:
-    seeds: [[-860, -2200, 0], [-60, -2280, 0], [700, -2180, 0], [1050, -2420, 0], [-1240, -2000, -40], [320, -1900, -30]]
+    seeds: [[-760, -2000, 0], [-100, -2080, 0], [560, -2000, 0], [860, -2080, 0], [-1120, -1800, -40], [300, -1780, -40]]
     belt: 90
-    level: {from: [1280, -1820], to: [-1300, -2150]}
+    level: {from: [900, -1800], to: [-1150, -1900]}
   hollow_deep:
     crater: true             # owns crater r <= crest_radius (overrides seeds)
-    level: {radial: true, from: 440, to: 0}
+    level: {radial: true, from: 430, to: 0}
   fallen_belfry:
-    sky: true                # 3D zone above the sky-island floor, see sky_islands
-    level: {from: [420, -1380], to: [1930, -2300]}
+    sky: true                # 3D zone above sky_islands.min_y, see sky_islands
+    level: {from: [300, -1300], to: [1690, -2120]}
 
 # ------------------------------------------------------------------ sky islands (Fallen Belfry)
 sky_islands:
   min_y: 165                 # zone floor; ground below stays in the region underneath
-  islands:                   # [x, z, radius, top_y, thickness, role]
-    - {id: clapper_landing,  at: [300, -1390], radius: 34, top_y: 182, depth: 30, role: arrival}
-    - {id: rubble_a,         at: [420, -1500], radius: 18, top_y: 190, depth: 18}
-    - {id: last_landing,     at: [560, -1610], radius: 58, top_y: 196, depth: 44, role: camp}
-    - {id: chain_steps,      at: [700, -1700], radius: 16, top_y: 204, depth: 14}
-    - {id: broken_choir,     at: [860, -1790], radius: 52, top_y: 210, depth: 40, role: landmark}
-    - {id: crown_shard,      at: [1010, -1720], radius: 30, top_y: 222, depth: 26, role: landmark}
-    - {id: bellmetal_reef,   at: [1050, -1940], radius: 40, top_y: 214, depth: 34, role: gather}
-    - {id: forward_watch,    at: [1240, -2010], radius: 34, top_y: 226, depth: 28, role: waystone}
-    - {id: rubble_b,         at: [1390, -1890], radius: 14, top_y: 236, depth: 12}
-    - {id: cathedral,        at: [1560, -2150], radius: 96, top_y: 236, depth: 70, role: citadel}
-    - {id: velkar_spire,     at: [1760, -2330], radius: 44, top_y: 258, depth: 52, role: boss}
-    - {id: grave_isle,       at: [1300, -2280], radius: 20, top_y: 246, depth: 16, role: hidden}
+  islands:                   # top_y = walkable top, depth = underside length (tapered, dripping)
+    - {id: clapper_landing,  at: [215, -1250], radius: 30, top_y: 180, depth: 28, role: arrival}
+    - {id: rubble_a,         at: [360, -1370], radius: 16, top_y: 186, depth: 16}
+    - {id: last_landing,     at: [520, -1490], radius: 56, top_y: 192, depth: 44, role: camp}
+    - {id: chain_steps,      at: [660, -1580], radius: 15, top_y: 198, depth: 14}
+    - {id: broken_choir,     at: [800, -1660], radius: 50, top_y: 205, depth: 40, role: landmark}
+    - {id: crown_shard,      at: [950, -1590], radius: 30, top_y: 214, depth: 26, role: landmark}
+    - {id: bellmetal_reef,   at: [990, -1810], radius: 40, top_y: 210, depth: 32, role: gather}
+    - {id: forward_watch,    at: [1150, -1880], radius: 32, top_y: 220, depth: 28}
+    - {id: rubble_b,         at: [1290, -1780], radius: 13, top_y: 228, depth: 12}
+    - {id: cathedral,        at: [1440, -1940], radius: 92, top_y: 230, depth: 70, role: citadel}
+    - {id: velkar_spire,     at: [1640, -2080], radius: 42, top_y: 252, depth: 52, role: boss}
+    - {id: grave_isle,       at: [1230, -2060], radius: 18, top_y: 240, depth: 14, role: hidden}
 
 # ------------------------------------------------------------------ water
-rivers:                      # polyline from source to mouth; width grows source → mouth; falls = indices with a drop
-  - {id: songwater, name: 노랫물, points: [[90, -760], [40, -610], [-40, -470], [-120, -330], [-150, -190], [-240, -60], [-300, 60], [-330, 160]], width: [5, 14], falls: [1]}
-  - {id: rustwater, name: 녹물 강, points: [[-620, -1560], [-700, -1280], [-860, -1050], [-1010, -820], [-1150, -620], [-1290, -360], [-1340, -120], [-1310, 120], [-1280, 300]], width: [6, 18], gorge: [1, 5], falls: [2]}
-  - {id: meltwater, name: 녹은 물길, points: [[700, -2420], [820, -2200], [980, -1990], [1180, -1760], [1380, -1640], [1640, -1560]], width: [6, 16], falls: [1, 3]}
-lakes:                       # [x, z, radius_x, radius_z, water_y]
-  - {id: mill_pond, at: [-60, -430], radius: [42, 30], water_y: 70}
-  - {id: rust_tarn, at: [-940, -900], radius: [60, 44], water_y: 66}
-  - {id: dry_oasis, at: [1060, -760], radius: [52, 38], water_y: 72}
-  - {id: soundless_lake, at: [-260, -2260], radius: [150, 100], water_y: 98, frozen: true}
-  - {id: ember_lagoon, at: [-1060, -260], radius: [120, 90], water_y: 63}
-  - {id: abyss_pool, at: [40, -1170], radius: [40, 32], water_y: -36}
+rivers:                      # polyline from source to mouth; width grows source → mouth
+  - {id: songwater, name: 노랫물, points: [[100, -690], [40, -560], [-40, -440], [-110, -300], [-160, -170], [-230, -50], [-280, 60], [-300, 170]], width: [5, 13], falls: [0]}
+  - {id: rustwater, name: 녹물 강, points: [[-640, -1460], [-740, -1220], [-880, -1000], [-980, -780], [-1040, -540], [-1030, -330], [-1000, -230]], width: [6, 16], gorge: [1, 3], falls: [1]}
+  - {id: meltwater, name: 녹은 물길, points: [[700, -2150], [850, -1950], [1000, -1760], [1150, -1560], [1340, -1450], [1560, -1380]], width: [5, 14], falls: [0, 2]}
+lakes:                       # [x, z] centre, [rx, rz], water surface Y
+  - {id: mill_pond, at: [-60, -430], radius: [40, 28], water_y: 70}
+  - {id: rust_tarn, at: [-930, -880], radius: [56, 40], water_y: 68}
+  - {id: dry_oasis, at: [990, -330], radius: [46, 34], water_y: 70}
+  - {id: soundless_lake, at: [-250, -2090], radius: [130, 80], water_y: 98, frozen: true}
+  - {id: ember_lagoon, at: [-1000, -230], radius: [130, 95], water_y: 63}
+  - {id: abyss_pool, at: [60, -1120], radius: [40, 30], water_y: -36}
 
 # ------------------------------------------------------------------ roads
-# Road class: highway (5 wide, paved by region palette), road (3), trail (1-2, worn), bridge auto-detected over water/gorges.
+# class: highway (5 wide, paved in the region palette), road (3), trail (1-2, worn). Bridges are auto-detected
+# where the smoothed road crosses water or a drop deeper than 6.
 roads:
-  - {id: pilgrim_north, class: highway, points: [[0, -60], [10, -170], [50, -300], [80, -380], [150, -480], [190, -600], [170, -700]]}       # hub N gate → 갈대피리 → 종 능선 전망대
-  - {id: west_road, class: highway, points: [[-60, 0], [-170, -40], [-300, -120], [-430, -230], [-560, -330], [-720, -420], [-820, -470]]}     # hub W gate → 톱니골
-  - {id: east_road, class: highway, points: [[60, 0], [190, -40], [340, -110], [500, -180], [640, -250], [800, -300], [930, -330]]}           # hub E gate → 모래시계 대상관
-  - {id: rim_road, class: road, points: [[-520, -900], [-380, -840], [-200, -790], [0, -770], [180, -760], [360, -800], [560, -880], [700, -960]]}   # crater south rim, Rustwood ↔ Dunes high road
-  - {id: rust_north, class: road, points: [[-820, -470], [-860, -700], [-900, -960], [-800, -1250], [-660, -1450], [-560, -1680], [-500, -1900]]}
-  - {id: dunes_north, class: road, points: [[930, -330], [1050, -600], [1120, -880], [1260, -1150], [1380, -1420], [1300, -1700], [1100, -1900]]}
-  - {id: tundra_crossing, class: road, points: [[1100, -1900], [900, -2050], [620, -2120], [300, -2160], [-60, -2220], [-420, -2180], [-760, -2120], [-1060, -2000]]}
-  - {id: thaw_descent, class: road, points: [[-1060, -2000], [-1300, -1840], [-1470, -1600], [-1540, -1250], [-1500, -900], [-1380, -560], [-1200, -330], [-1020, -250]]}
-  - {id: gorge_road, class: road, points: [[-1020, -250], [-820, -360], [-620, -560], [-460, -720], [-330, -850], [-250, -920]]}   # Ember Ferry → Ash Gorge → Priests' Stair head
-  - {id: fields_west_trail, class: trail, points: [[-170, -40], [-200, 60], [-170, 120]]}          # to Lantern Point
-  - {id: mill_trail, class: trail, points: [[50, -300], [-60, -400], [-120, -500], [-200, -560]]}  # ram knoll
-  - {id: scarecrow_trail, class: trail, points: [[190, -40], [260, -160], [300, -260]]}
+  - {id: pilgrim_north, class: highway, points: [[0, -60], [10, -170], [60, -330], [120, -450], [170, -560], [170, -680]]}       # hub N gate → 갈대피리 마을 → 종 능선
+  - {id: west_road, class: highway, points: [[-60, 0], [-180, -40], [-330, -110], [-480, -210], [-620, -320], [-740, -440], [-800, -560]]}   # hub W gate → 잿빛 협곡 다리 → 톱니골
+  - {id: east_road, class: highway, points: [[60, 0], [200, -40], [360, -100], [520, -170], [680, -240], [860, -300], [960, -320]]}           # hub E gate → 오아시스 대상관
+  - {id: rim_road, class: road, points: [[-640, -980], [-430, -930], [-260, -830], [-60, -740], [150, -700], [340, -740], [520, -860], [640, -1000]]}   # crater south rim
+  - {id: rust_north, class: road, points: [[-800, -560], [-860, -760], [-900, -980], [-800, -1220], [-700, -1400], [-640, -1580], [-620, -1760]]}
+  - {id: dunes_north, class: road, points: [[960, -320], [1000, -560], [1060, -820], [1150, -1050], [1250, -1250], [1150, -1480], [1000, -1650], [860, -1800]]}
+  - {id: tundra_crossing, class: road, points: [[860, -1800], [640, -1930], [300, -1980], [-60, -1990], [-420, -1990], [-760, -1960], [-1060, -1860]]}
+  - {id: thaw_descent, class: road, points: [[-1060, -1860], [-1240, -1700], [-1330, -1450], [-1370, -1100], [-1350, -750], [-1280, -450], [-1160, -250], [-1050, -150]]}
+  - {id: gorge_road, class: road, points: [[-1050, -150], [-960, -280], [-780, -440], [-580, -620], [-380, -770], [-200, -860]]}   # Ember Ferry → Ash Gorge → Priests' Stair head
+  - {id: deep_path, class: trail, points: [[-200, -860], [-120, -930], [-60, -1000], [-20, -1060], [80, -1140], [150, -1180]]}      # stair switchbacks (built), village ledge, floor
+  - {id: lantern_trail, class: trail, points: [[-180, -40], [-200, 40], [-160, 100]]}
+  - {id: mill_trail, class: trail, points: [[60, -330], [-40, -420], [-150, -470], [-210, -500]]}
+  - {id: scarecrow_trail, class: trail, points: [[200, -40], [280, -150], [320, -250]]}
+  - {id: well_trail, class: trail, points: [[960, -320], [1180, -420], [1340, -560]]}
 
 # ------------------------------------------------------------------ sites
-# Every structure the build planner places. kind: town | statue | landmark | arena | rift | camp | shrine_site | overlook
-# radius = plateau / footprint radius; plateau: auto (median terrain), fixed Y, or none (follow terrain).
-# The layout tool asserts each site sits on land inside its region and that waystones are road-connected.
+# Every structure the build planner places. kind: town | statue | landmark | arena | rift | overlook | bridge
+# radius = plateau / footprint radius. plateau: auto (median terrain), fixed (y), none (follow terrain),
+# knoll/spur/crag/spire (raise a natural rock base), water (built on piles), island (sky island top), ledge (crater wall).
 sites:
   # --- Lumen Harbor
-  - {id: listening_pilgrim, kind: statue, region: lumen_harbor, at: [-205, 168], radius: 16, plateau: none, facing: 45}
+  # statue facing: degrees, 0 = east, 90 = south (same as crater low_side); points at the thing the statue addresses
+  - {id: listening_pilgrim, kind: statue, region: lumen_harbor, at: [-120, 128], radius: 14, plateau: none, facing: 313}
   # --- Whispering Fields
-  - {id: reedpipe_village, kind: town, region: whispering_fields, at: [70, -350], radius: 58, plateau: auto}
-  - {id: ram_knoll, kind: statue, region: whispering_fields, at: [-240, -560], radius: 22, plateau: knoll, facing: 160}
-  - {id: singing_stones, kind: landmark, region: whispering_fields, at: [-280, -300], radius: 16, poi: singing_stones}
-  - {id: scarecrow_hill, kind: landmark, region: whispering_fields, at: [300, -270], radius: 16, poi: scarecrow_hill}
-  - {id: old_mill_race, kind: landmark, region: whispering_fields, at: [-210, -100], radius: 14, poi: old_mill_race}
-  - {id: first_shardfall, kind: landmark, region: whispering_fields, at: [380, -560], radius: 18, poi: first_shardfall}
-  - {id: toll_ridge_overlook, kind: overlook, region: whispering_fields, at: [175, -740], radius: 12, poi: toll_ridge_overlook}
-  - {id: brans_quarry, kind: arena, region: whispering_fields, at: [-380, -690], radius: 30, boss: bandit_king_bran}
-  - {id: fields_rift_scar, kind: rift, region: whispering_fields, at: [430, -350], radius: 10}
+  - {id: reedpipe_village, kind: town, region: whispering_fields, at: [60, -330], radius: 58, plateau: auto}
+  - {id: ram_knoll, kind: statue, region: whispering_fields, at: [-210, -500], radius: 22, plateau: knoll, facing: 32}
+  - {id: singing_stones, kind: landmark, region: whispering_fields, at: [-250, -260], radius: 16, poi: singing_stones}
+  - {id: scarecrow_hill, kind: landmark, region: whispering_fields, at: [320, -260], radius: 16, poi: scarecrow_hill}
+  - {id: old_mill_race, kind: landmark, region: whispering_fields, at: [-90, -410], radius: 18, poi: old_mill_race}
+  - {id: first_shardfall, kind: landmark, region: whispering_fields, at: [340, -530], radius: 18, poi: first_shardfall}
+  - {id: toll_ridge_overlook, kind: overlook, region: whispering_fields, at: [170, -690], radius: 12, poi: toll_ridge_overlook}
+  - {id: brans_quarry, kind: arena, region: whispering_fields, at: [-30, -600], radius: 30, boss: bandit_king_bran}
+  - {id: fields_rift_scar, kind: rift, region: whispering_fields, at: [420, -330], radius: 10}
+  - {id: ashgorge_bridge, kind: bridge, region: ashen_mire, at: [-690, -510], radius: 40, water_ok: true}
   # --- Rustwood
-  - {id: cogvale, kind: town, region: rustwood, at: [-860, -520], radius: 62, plateau: auto}
-  - {id: stag_rock, kind: statue, region: rustwood, at: [-980, -1030], radius: 20, plateau: spur, facing: 120}
-  - {id: iron_oak, kind: landmark, region: rustwood, at: [-700, -780], radius: 18, poi: iron_oak}
-  - {id: stopped_clockwork, kind: landmark, region: rustwood, at: [-560, -1180], radius: 18, poi: stopped_clockwork}
-  - {id: rustfall, kind: landmark, region: rustwood, at: [-860, -1050], radius: 14, poi: rustfall}
-  - {id: colossus_grave, kind: landmark, region: rustwood, at: [-1120, -760], radius: 20, poi: colossus_grave}
-  - {id: clocara_nest, kind: arena, region: rustwood, at: [-700, -1480], radius: 32, boss: cog_queen_clocara}
-  - {id: rustwood_rift_scar, kind: rift, region: rustwood, at: [-1000, -1300], radius: 10}
+  - {id: cogvale, kind: town, region: rustwood, at: [-830, -600], radius: 62, plateau: auto}
+  - {id: stag_rock, kind: statue, region: rustwood, at: [-960, -1010], radius: 20, plateau: spur, facing: 72}
+  - {id: iron_oak, kind: landmark, region: rustwood, at: [-660, -800], radius: 18, poi: iron_oak}
+  - {id: stopped_clockwork, kind: landmark, region: rustwood, at: [-660, -1250], radius: 18, poi: stopped_clockwork}
+  - {id: rustfall, kind: landmark, region: rustwood, at: [-810, -1110], radius: 14, poi: rustfall, water_ok: true}
+  - {id: colossus_grave, kind: landmark, region: rustwood, at: [-1080, -760], radius: 20, poi: colossus_grave}
+  - {id: clocara_nest, kind: arena, region: rustwood, at: [-760, -1440], radius: 32, boss: cog_queen_clocara}
+  - {id: rustwood_rift_scar, kind: rift, region: rustwood, at: [-1000, -1280], radius: 10}
   # --- Glass Dunes
-  - {id: hourglass_caravanserai, kind: town, region: glass_dunes, at: [1000, -400], radius: 64, plateau: auto}
-  - {id: sundial_scorpion, kind: statue, region: glass_dunes, at: [1260, -1020], radius: 26, plateau: fixed, y: 76, facing: 200}
-  - {id: consortium_well, kind: landmark, region: glass_dunes, at: [1060, -760], radius: 14, poi: consortium_well}
-  - {id: glass_lake, kind: landmark, region: glass_dunes, at: [1300, -1060], radius: 120, poi: glass_lake}
-  - {id: prism_spires, kind: landmark, region: glass_dunes, at: [1500, -620], radius: 24, poi: prism_spires}
-  - {id: buried_caravan, kind: landmark, region: glass_dunes, at: [820, -900], radius: 16, poi: buried_caravan}
-  - {id: shattered_mirror_palace, kind: arena, region: glass_dunes, at: [1500, -1380], radius: 36, boss: mirror_queen_isera}
-  - {id: dunes_rift_scar, kind: rift, region: glass_dunes, at: [1350, -200], radius: 10}
+  - {id: oasis_caravanserai, kind: town, region: glass_dunes, at: [960, -400], radius: 62, plateau: auto}
+  - {id: sundial_scorpion, kind: statue, region: glass_dunes, at: [1190, -1000], radius: 26, plateau: fixed, y: 74, facing: 111}
+  - {id: consortium_well, kind: landmark, region: glass_dunes, at: [1000, -290], radius: 12, poi: consortium_well}
+  - {id: glass_lake, kind: landmark, region: glass_dunes, at: [1210, -1010], radius: 115, plateau: fixed, y: 74, poi: glass_lake}
+  - {id: prism_spires, kind: landmark, region: glass_dunes, at: [1340, -560], radius: 24, poi: prism_spires}
+  - {id: buried_caravan, kind: landmark, region: glass_dunes, at: [720, -800], radius: 16, poi: buried_caravan}
+  - {id: shattered_mirror_palace, kind: arena, region: glass_dunes, at: [1320, -1360], radius: 36, boss: mirror_queen_isera}
+  - {id: dunes_rift_scar, kind: rift, region: glass_dunes, at: [1250, -170], radius: 10}
   # --- Hushed Tundra
-  - {id: bellwarden_camp, kind: town, region: hushed_tundra, at: [640, -2140], radius: 56, plateau: auto}
-  - {id: last_howl, kind: statue, region: hushed_tundra, at: [-480, -2120], radius: 20, plateau: crag, facing: 200}
-  - {id: frozen_bell_post, kind: landmark, region: hushed_tundra, at: [260, -1930], radius: 14, poi: frozen_bell_post}
-  - {id: wolf_pass, kind: landmark, region: hushed_tundra, at: [-460, -2190], radius: 18, poi: wolf_pass}
-  - {id: frozen_choir, kind: landmark, region: hushed_tundra, at: [-900, -2330], radius: 20, poi: frozen_choir}
-  - {id: soundless_lake, kind: landmark, region: hushed_tundra, at: [-260, -2260], radius: 100, poi: soundless_lake}
-  - {id: orvins_ice_throne, kind: arena, region: hushed_tundra, at: [120, -2480], radius: 34, boss: silent_king_orvin}
-  - {id: tundra_rift_scar, kind: rift, region: hushed_tundra, at: [980, -2330], radius: 10}
+  - {id: bellwarden_camp, kind: town, region: hushed_tundra, at: [620, -1965], radius: 56, plateau: auto}
+  - {id: last_howl, kind: statue, region: hushed_tundra, at: [-430, -2100], radius: 20, plateau: crag, facing: 90}
+  - {id: frozen_bell_post, kind: landmark, region: hushed_tundra, at: [200, -1800], radius: 14, poi: frozen_bell_post}
+  - {id: wolf_pass, kind: landmark, region: hushed_tundra, at: [-440, -2010], radius: 18, poi: wolf_pass}
+  - {id: frozen_choir, kind: landmark, region: hushed_tundra, at: [-820, -2060], radius: 20, poi: frozen_choir}
+  - {id: soundless_lake, kind: landmark, region: hushed_tundra, at: [-250, -2090], radius: 90, poi: soundless_lake, water_ok: true}
+  - {id: orvins_ice_throne, kind: arena, region: hushed_tundra, at: [120, -2200], radius: 34, boss: silent_king_orvin}
+  - {id: tundra_rift_scar, kind: rift, region: hushed_tundra, at: [860, -2100], radius: 10}
   # --- Ashen Mire
-  - {id: ember_ferry, kind: town, region: ashen_mire, at: [-1060, -150], radius: 60, plateau: water}
-  - {id: bellringer_heron, kind: statue, region: ashen_mire, at: [-1090, -330], radius: 18, plateau: water, facing: 75}
-  - {id: drowned_chapel, kind: landmark, region: ashen_mire, at: [-1420, -620], radius: 16, poi: drowned_chapel}
-  - {id: sunken_belltower, kind: landmark, region: ashen_mire, at: [-1530, -1150], radius: 16, poi: sunken_belltower}
-  - {id: ash_heap, kind: landmark, region: ashen_mire, at: [-1380, -1700], radius: 18, poi: ash_heap}
-  - {id: burnt_abbey, kind: landmark, region: ashen_mire, at: [-520, -620], radius: 22, poi: burnt_abbey}
-  - {id: hessas_brood, kind: arena, region: ashen_mire, at: [-1570, -380], radius: 32, boss: bog_matron_hessa}
-  - {id: mire_rift_scar, kind: rift, region: ashen_mire, at: [-1500, -1500], radius: 10}
+  - {id: ember_ferry, kind: town, region: ashen_mire, at: [-1060, -120], radius: 58, plateau: water}
+  - {id: bellringer_heron, kind: statue, region: ashen_mire, at: [-990, -255], radius: 16, plateau: water, facing: 321}
+  - {id: drowned_chapel, kind: landmark, region: ashen_mire, at: [-1360, -520], radius: 16, poi: drowned_chapel}
+  - {id: sunken_belltower, kind: landmark, region: ashen_mire, at: [-1470, -1040], radius: 16, poi: sunken_belltower}
+  - {id: ash_heap, kind: landmark, region: ashen_mire, at: [-1340, -1560], radius: 18, poi: ash_heap}
+  - {id: burnt_abbey, kind: landmark, region: ashen_mire, at: [-580, -602], radius: 22, poi: burnt_abbey}
+  - {id: hessas_brood, kind: arena, region: ashen_mire, at: [-1300, 60], radius: 32, boss: bog_matron_hessa}
+  - {id: mire_rift_scar, kind: rift, region: ashen_mire, at: [-1420, -1340], radius: 10}
   # --- Hollow Deep
-  - {id: hanging_village, kind: town, region: hollow_deep, at: [-130, -1010], radius: 34, plateau: ledge, y: 74}
-  - {id: priests_stair, kind: landmark, region: hollow_deep, at: [-200, -960], radius: 20, poi: priests_stair}
-  - {id: lantern_moth, kind: statue, region: hollow_deep, at: [-10, -1150], radius: 20, plateau: spire, facing: 225}
-  - {id: edge_of_quiet, kind: landmark, region: hollow_deep, at: [260, -1500], radius: 18, poi: edge_of_quiet}
-  - {id: entranced_mine, kind: landmark, region: hollow_deep, at: [420, -1150], radius: 16, poi: entranced_mine}
-  - {id: the_clapper, kind: arena, region: hollow_deep, at: [150, -1250], radius: 40, boss: devourer_amur}
-  - {id: deep_rift_scar, kind: rift, region: hollow_deep, at: [-40, -1420], radius: 10}
+  - {id: hanging_village, kind: town, region: hollow_deep, at: [-100, -930], radius: 30, plateau: ledge, y: 74}
+  - {id: priests_stair, kind: landmark, region: hollow_deep, at: [-128, -902], radius: 20, poi: priests_stair}
+  - {id: lantern_moth, kind: statue, region: hollow_deep, at: [10, -1040], radius: 18, plateau: spire, facing: 135}
+  - {id: edge_of_quiet, kind: landmark, region: hollow_deep, at: [330, -1350], radius: 18, poi: edge_of_quiet}
+  - {id: entranced_mine, kind: landmark, region: hollow_deep, at: [410, -1080], radius: 16, poi: entranced_mine}
+  - {id: the_clapper, kind: arena, region: hollow_deep, at: [150, -1180], radius: 40, boss: devourer_amur}
+  - {id: deep_rift_scar, kind: rift, region: hollow_deep, at: [-30, -1300], radius: 10}
   # --- Fallen Belfry (sky)
-  - {id: last_landing, kind: town, region: fallen_belfry, at: [560, -1610], radius: 40, plateau: island}
-  - {id: hushing_gargoyle, kind: statue, region: fallen_belfry, at: [1500, -2090], radius: 14, plateau: island, facing: 225}
-  - {id: broken_choir, kind: landmark, region: fallen_belfry, at: [860, -1790], radius: 24, poi: broken_choir}
-  - {id: crown_debris, kind: landmark, region: fallen_belfry, at: [1010, -1720], radius: 20, poi: crown_debris}
-  - {id: last_bellwarden_grave, kind: landmark, region: fallen_belfry, at: [1300, -2280], radius: 8, poi: last_bellwarden_grave}
-  - {id: serbans_cathedral, kind: arena, region: fallen_belfry, at: [1590, -2180], radius: 40, boss: archbishop_serban}
-  - {id: velkar_spire, kind: landmark, region: fallen_belfry, at: [1760, -2330], radius: 30, poi: velkar_spire}
+  - {id: last_landing, kind: town, region: fallen_belfry, at: [520, -1490], radius: 40, plateau: island}
+  - {id: hushing_gargoyle, kind: statue, region: fallen_belfry, at: [1400, -1910], radius: 14, plateau: island, facing: 141}
+  - {id: broken_choir, kind: landmark, region: fallen_belfry, at: [800, -1660], radius: 24, poi: broken_choir}
+  - {id: crown_debris, kind: landmark, region: fallen_belfry, at: [950, -1590], radius: 20, poi: crown_debris}
+  - {id: last_bellwarden_grave, kind: landmark, region: fallen_belfry, at: [1230, -2060], radius: 8, poi: last_bellwarden_grave}
+  - {id: serbans_cathedral, kind: arena, region: fallen_belfry, at: [1460, -1960], radius: 40, boss: archbishop_serban}
+  - {id: velkar_spire, kind: landmark, region: fallen_belfry, at: [1640, -2080], radius: 30, poi: velkar_spire}
 
-# ------------------------------------------------------------------ waystones (2 per region + hub; map_slot from the menu map)
+# ------------------------------------------------------------------ waystones (ids kept: NPCs are placed relative to them)
+# map_slot follows the chart: north socket of a region = the northern waystone.
 waystones:
   - {id: lumen_plaza, region: lumen_harbor, at: [16, 16], facing: north, map_slot: 40, starter: true}
-  - {id: fields_wayside, region: whispering_fields, at: [96, -318], facing: west, map_slot: 30, site: reedpipe_village}
-  - {id: fields_toll_ridge, region: whispering_fields, at: [190, -700], facing: south, map_slot: 31}
-  - {id: rustwood_gate, region: rustwood, at: [-826, -548], facing: east, map_slot: 28, site: cogvale}
-  - {id: rustwood_cog_hollow, region: rustwood, at: [-790, -1290], facing: south, map_slot: 19}
-  - {id: dunes_hourglass, region: glass_dunes, at: [1036, -376], facing: west, map_slot: 33, site: hourglass_caravanserai}
-  - {id: dunes_mirror_flats, region: glass_dunes, at: [1360, -1440], facing: south, map_slot: 24}
-  - {id: tundra_bellward_camp, region: hushed_tundra, at: [612, -2112], facing: south, map_slot: 3, site: bellwarden_camp}
-  - {id: tundra_frozen_choir, region: hushed_tundra, at: [-820, -2110], facing: east, map_slot: 2}
-  - {id: mire_ember_ferry, region: ashen_mire, at: [-1030, -120], facing: east, map_slot: 37, site: ember_ferry}
-  - {id: mire_sunken_belltower, region: ashen_mire, at: [-1500, -1120], facing: east, map_slot: 36}
-  - {id: deep_rim, region: hollow_deep, at: [-230, -930], facing: south, map_slot: 22}
-  - {id: deep_descent, region: hollow_deep, at: [-60, -1110], facing: east, map_slot: 13}
-  - {id: belfry_last_landing, region: fallen_belfry, at: [560, -1610], facing: west, map_slot: 16, site: last_landing}
-  - {id: belfry_broken_choir, region: fallen_belfry, at: [1240, -2010], facing: south, map_slot: 7}
+  - {id: fields_wayside, region: whispering_fields, at: [84, -312], facing: west, map_slot: 31, site: reedpipe_village}
+  - {id: fields_old_mill, region: whispering_fields, at: [-70, -392], facing: east, map_slot: 30, site: old_mill_race}
+  - {id: rustwood_gate, region: rustwood, at: [-800, -580], facing: east, map_slot: 28, site: cogvale}
+  - {id: rustwood_cog_hollow, region: rustwood, at: [-718, -1262], facing: east, map_slot: 19, site: stopped_clockwork}
+  - {id: dunes_oasis, region: glass_dunes, at: [930, -380], facing: east, map_slot: 33, site: oasis_caravanserai}
+  - {id: dunes_mirror_flats, region: glass_dunes, at: [1250, -1250], facing: west, map_slot: 24}
+  - {id: tundra_bellward_camp, region: hushed_tundra, at: [600, -1935], facing: south, map_slot: 3, site: bellwarden_camp}
+  - {id: tundra_frozen_choir, region: hushed_tundra, at: [-790, -1975], facing: north, map_slot: 2, site: frozen_choir}
+  - {id: mire_ember_ferry, region: ashen_mire, at: [-1040, -100], facing: south, map_slot: 37, site: ember_ferry}
+  - {id: mire_sunken_belltower, region: ashen_mire, at: [-1420, -1060], facing: west, map_slot: 36, site: sunken_belltower}
+  - {id: deep_rim, region: hollow_deep, at: [-120, -912], facing: south, map_slot: 22, site: priests_stair}
+  - {id: deep_descent, region: hollow_deep, at: [-30, -1070], facing: east, map_slot: 13, site: lantern_moth}
+  - {id: belfry_last_landing, region: fallen_belfry, at: [520, -1490], facing: west, map_slot: 16, site: last_landing}
+  - {id: belfry_broken_choir, region: fallen_belfry, at: [800, -1660], facing: south, map_slot: 7, site: broken_choir}

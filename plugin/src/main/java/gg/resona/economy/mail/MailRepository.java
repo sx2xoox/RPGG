@@ -227,18 +227,23 @@ public final class MailRepository {
         return bytes;
     }
 
-    /** Claims the currency of a mail; {currency ordinal, amount} or null. */
+    /**
+     * Claims the currency of a mail; {currency ordinal, amount, earned} or null. {@code earned} is 0 for
+     * {@link Kind#RETURNED} mail (the sender's own gold coming back), 1 otherwise.
+     */
     public long[] claimCurrency(Connection c, UUID recipient, long mailId, long now) throws SQLException {
         if (!claimable(c, recipient, mailId, now)) return null;
         String cur;
         long amount;
+        boolean returned;
         try (PreparedStatement ps = c.prepareStatement(
-                "SELECT currency, amount FROM resona_eco_mail WHERE id = ? AND currency_claimed = 0 AND amount > 0 AND currency IS NOT NULL")) {
+                "SELECT currency, amount, kind FROM resona_eco_mail WHERE id = ? AND currency_claimed = 0 AND amount > 0 AND currency IS NOT NULL")) {
             ps.setLong(1, mailId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) return null;
                 cur = rs.getString(1);
                 amount = rs.getLong(2);
+                returned = Kind.RETURNED.name().equals(rs.getString(3));
             }
         }
         Currency currency;
@@ -252,7 +257,7 @@ public final class MailRepository {
             if (ps.executeUpdate() != 1) return null;
         }
         markRead(c, recipient, mailId, now);
-        return new long[]{currency.ordinal(), amount};
+        return new long[]{currency.ordinal(), amount, returned ? 0 : 1};
     }
 
     /** Deletes a mail that has nothing left to claim. */

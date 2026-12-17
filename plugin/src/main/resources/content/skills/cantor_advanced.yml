@@ -5,9 +5,9 @@
 hymn_of_valor:
   class: cantor
   spec: hymnist
-  name: 용기의 찬가
+  name: 출정가
   description:
-    - 힘찬 찬가로 주변 아군 모두를 강화하고 가속시킨다.
+    - 싸우러 나설 때 부르던 노래로 주변 아군 모두를 강화하고 가속시킨다.
   material: goat_horn
   level: 30
   cost: [26, 25, 24, 23, 22]
@@ -97,9 +97,9 @@ sanctuary:
 choir_of_light:
   class: cantor
   spec: hymnist
-  name: 빛의 합창
+  name: 대합창
   description:
-    - 빛의 합창을 터뜨려 주변 아군을 크게 치유하고 주변 적에게 신성 피해를 준다.
+    - 목청껏 합창을 터뜨려 주변 아군을 크게 치유하고 주변 적에게 신성 피해를 준다.
   material: glowstone
   level: 60
   cost: [36, 35, 34, 33, 32]
@@ -154,7 +154,7 @@ verdict:
   spec: judicator
   name: 판결
   description:
-    - 종망치에 신성한 판결을 실어 대상을 내리치고 감전시킨다.
+    - 죄를 묻듯 종망치로 대상을 내리쳐 감전시킨다.
   material: golden_axe
   level: 30
   cost: [18, 17, 16, 15, 15]
@@ -193,7 +193,7 @@ verdict:
 chains_of_judgment:
   class: cantor
   spec: judicator
-  name: 심판의 사슬
+  name: 포박 사슬
   description:
     - 신성한 사슬을 던져 적 여럿을 차례로 묶는다. 묶인 적은 약화된다.
   material: iron_chain
@@ -292,9 +292,9 @@ final_sentence:
 
 grand_toll:
   class: cantor
-  name: 대종의 울림
+  name: 하늘 종
   description:
-    - 하늘에서 거대한 공명의 종을 내려 울린다.
+    - 하늘에서 커다란 종을 불러 내려 울린다. 침묵의 날 전 하늘에 걸려 있던 종을 본떴다고 한다.
     - 주변의 적은 큰 신성 피해를 입고 기절하며, 주변 아군은 크게 치유된다.
   material: bell
   level: 50

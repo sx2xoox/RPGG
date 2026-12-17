@@ -128,7 +128,7 @@ public final class EconomyModule implements RpgModule, Listener {
 
     private void registerActions(ResonaPlugin plugin, ContentRegistry<ShopDef> shopDefs) {
         ActionRegistry actions = ActionRegistry.of(plugin.services());
-        actions.register("shop", (p, arg) -> shops.open(p, arg), shopDefs::contains, "상점 열기 (shop:<상점 id>)");
+        actions.register("shop", (p, arg) -> shops.open(p, arg), shops::validTarget, "상점 열기 (shop:<상점 id>[/<분류 id>])");
         actions.register("bank", (p, arg) -> {
             if (plugin.sessions().active(p) == null) return false;
             bank.open(p, "shared".equals(arg));

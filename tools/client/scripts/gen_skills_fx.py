@@ -24,6 +24,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 W, H, G = 1280, 720, 2
+K = 1.0          # pointer scale: coordinates below are for 1280x720 at GUI 2 (GUI space 640x360)
 PX, PY, PZ = 6008, 100, 6004
 LIST = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
 BAR = [37, 38, 39, 40, 41]
@@ -63,6 +64,12 @@ FX_ULT = [
     ("fx/ult/singularity_ring", "fixed", 0.8, 1.5, 6, 1.8, 30),
     ("fx/ult/grand_bell", "fixed", 1.4, 5.0, 7, 2.2, 0),
 ]
+
+
+# training dummies are persistent mannequins; "dummy remove" takes the nearest one within 5 blocks of the
+# player, so stand on the dummy spot (PZ + 8) and repeat (also clears leftovers of interrupted runs)
+DUMMY_CLEANUP = ([f"tp {{player}} {PX} {PY} {PZ + 8} 180 0"]
+                 + ["execute as {player} run rpgcombat dummy remove"] * 6)
 
 
 def slot_xy(slot):
@@ -108,12 +115,13 @@ def glyph_steps():
     cp = lambda i: chr(int(glyphs[f"icon.skill.{i}"]["codepoint"][2:], 16))
     lines = []
     for cls in ("vanguard", "seeker", "arcanist", "cantor"):
-        lines.append([cp(i) for i in si.ORDER[cls]])
+        ids = [cp(i) for i in si.ORDER[cls]]
+        lines += [ids[:8], ids[8:]]            # 8 + 7 per line: one class row never wraps in the chat box
     specs = list(si.ORDER["spec"])
     cmds = ["clear {player}", "gamemode survival {player}"]
     cmds += [f'give {{player}} paper[item_model="resona:gui/spec/{s}"]' for s in specs]
     # one component per glyph (font resona:icons) + a default-font space: the icons font has no space glyph
-    tell = ["tellraw {player} [" + ",".join(f'{{text:"{g}",font:"resona:icons"}},{{text:" "}}' for g in l) + "]"
+    tell = ["tellraw {player} [{text:\"\"}," + ",".join(f'{{text:"{g}",font:"resona:icons"}},{{text:" ",font:"minecraft:default"}}' for g in l) + "]"
             for l in lines]
     return [{"server": cmds}, {"wait": 2}, "clear_chat", {"server": tell}, {"wait": 1}, {"screenshot": "glyphs_chat"},
             {"key": "e"}, {"wait": 2}, {"move": [8, 8]}, {"screenshot": "spec_icons_inventory"}, {"key": "Escape"},
@@ -125,8 +133,7 @@ def class_steps(cls):
     from_dummy = f"tp {{player}} {PX} {PY} {PZ - 1} 0 8"
     steps = [{"server": [f"rpgclass setclass {{player}} {cls}", f"rpgclass setlevel {{player}} 90",
                          f"rpgclass setspec {{player}} {spec}", "clear {player}", "kill @e[tag=sfx_qa]",
-                         "execute as {player} run rpgcombat dummy remove",
-                         f"tp {{player}} {PX} {PY} {PZ + 8} 180 0"]},
+                         f"tp {{player}} {PX} {PY} {PZ + 8} 180 0"] + DUMMY_CLEANUP},
              {"wait": 1.5},
              {"server": ["execute as {player} run rpgcombat dummy spawn 90", from_dummy, "gamemode survival {player}",
                          f"rpgitem give {{player}} {weapon} 90", "effect give {player} resistance 9999 4 true",
@@ -208,12 +215,19 @@ def script(user, classes=None, fx=True, glyphs=True):
         if classes and cls not in classes:
             continue
         steps += class_steps(cls)
-    steps += [{"server": ["kill @e[tag=sfx_qa]", "execute as {player} run rpgcombat dummy remove",
+    steps += [{"server": ["kill @e[tag=sfx_qa]"] + DUMMY_CLEANUP + [
                           "gamemode creative {player}", "clear {player}", "fill 5976 99 5976 6040 99 6040 air",
                           "gamerule advance_time true", "gamerule fall_damage true",
                           "forceload remove 5976 5976 6040 6040"]}]
+    if K != 1:     # same 640x360 GUI space (e.g. 1920x1080 at GUI 3): scale pointer coordinates
+        for st in steps:
+            if isinstance(st, dict) and isinstance(st.get("click"), dict):
+                st["click"]["x"], st["click"]["y"] = round(st["click"]["x"] * K), round(st["click"]["y"] * K)
+            if isinstance(st, dict) and "move" in st:
+                st["move"] = [round(v * K) for v in st["move"]]
+    tag = f"g{G}" if (W, H) == (1280, 720) else f"{W}x{H}_g{G}"
     return {
-        "name": "skills_fx/g2" if not classes else "skills_fx/adhoc_g2",
+        "name": f"skills_fx/{tag}" if not classes else f"skills_fx/adhoc_{tag}",
         "client": {"size": f"{W}x{H}", "gui_scale": G, "install_pack": "yes", "render_distance": 4,
                    "lang": "ko_kr", "username": user},
         "server": {"op": True},
@@ -226,11 +240,19 @@ def main(argv=None):
     import random
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default=f"SkillsFx{random.randint(10000, 99999)}")
+    ap.add_argument("--size", default="1280x720", help="client size; with --gui it must give a 640x360 GUI space")
+    ap.add_argument("--gui", type=int, default=2)
     ap.add_argument("--classes", nargs="*", help="only these classes (writes skills_fx_adhoc_g2.yml)")
     ap.add_argument("--no-fx", action="store_true")
     ap.add_argument("--no-glyphs", action="store_true")
     a = ap.parse_args(argv)
-    path = HERE / ("skills_fx_adhoc_g2.yml" if a.classes is not None else "skills_fx_g2.yml")
+    global W, H, G, K
+    W, H = (int(v) for v in a.size.split("x"))
+    G = a.gui
+    assert W // G == 640 and H // G == 360, "pointer coordinates are authored for a 640x360 GUI space"
+    K = G / 2
+    tag = f"g{G}" if (W, H) == (1280, 720) else f"{W}x{H}_g{G}"
+    path = HERE / (f"skills_fx_adhoc_{tag}.yml" if a.classes is not None else f"skills_fx_{tag}.yml")
     head = ("# GENERATED by tools/client/scripts/gen_skills_fx.py - skills-fx batch in-game QA "
             "(fx displays, skill glyphs, skill menu, stance HUD, casts). Do not edit by hand.\n")
     body = script(a.user, a.classes, not a.no_fx, not a.no_glyphs)

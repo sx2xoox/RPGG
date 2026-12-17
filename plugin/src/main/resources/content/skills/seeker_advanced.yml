@@ -5,9 +5,9 @@
 deadeye_shot:
   class: seeker
   spec: sniper
-  name: 필중 사격
+  name: 저격
   description:
-    - 숨을 고르고 시위를 끝까지 당겨 한 발의 강력한 화살을 쏜다.
+    - 숨을 고르고 시위를 끝까지 당겨 묵직한 한 발을 쏜다.
   material: spectral_arrow
   level: 30
   cost: [22, 21, 20, 19, 18]
@@ -301,10 +301,10 @@ blast_trap:
 
 storm_of_arrows:
   class: seeker
-  name: 천궁 폭풍
+  name: 장대비
   description:
-    - 하늘에 공명의 활을 펼쳐 5초 동안 지정한 곳에 화살 폭풍을 쏟아붓는다.
-    - 폭풍 속의 적은 연속으로 꿰뚫리고 감전된다.
+    - 하늘에 커다란 활을 띄워 5초 동안 지정한 곳에 화살을 장대비처럼 퍼붓는다.
+    - 그 아래의 적은 연속으로 꿰뚫리고 감전된다.
   material: crossbow
   level: 50
   cost: [50, 48, 47, 45, 44]

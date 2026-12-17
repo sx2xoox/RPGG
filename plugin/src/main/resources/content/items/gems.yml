@@ -11,7 +11,7 @@ gem_ruby_1:
   sell_value: 5
   socket_stats: {strength: 4, fire_damage_percent: 0.01}
   description: [1등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_2:
@@ -24,7 +24,7 @@ gem_ruby_2:
   sell_value: 15
   socket_stats: {strength: 7, fire_damage_percent: 0.015}
   description: [2등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_3:
@@ -37,7 +37,7 @@ gem_ruby_3:
   sell_value: 45
   socket_stats: {strength: 11, fire_damage_percent: 0.02}
   description: [3등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_4:
@@ -50,7 +50,7 @@ gem_ruby_4:
   sell_value: 135
   socket_stats: {strength: 15, fire_damage_percent: 0.025}
   description: [4등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_5:
@@ -63,11 +63,11 @@ gem_ruby_5:
   sell_value: 405
   socket_stats: {strength: 20, fire_damage_percent: 0.03}
   description: [5등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_6:
-  name: 정제된 루비
+  name: 다듬은 루비
   category: gem
   rarity: rare
   material: redstone
@@ -76,7 +76,7 @@ gem_ruby_6:
   sell_value: 1215
   socket_stats: {strength: 26, fire_damage_percent: 0.035}
   description: [6등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_7:
@@ -89,7 +89,7 @@ gem_ruby_7:
   sell_value: 3645
   socket_stats: {strength: 32, fire_damage_percent: 0.045}
   description: [7등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_8:
@@ -102,7 +102,7 @@ gem_ruby_8:
   sell_value: 10935
   socket_stats: {strength: 39, fire_damage_percent: 0.055}
   description: [8등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_9:
@@ -115,7 +115,7 @@ gem_ruby_9:
   sell_value: 32805
   socket_stats: {strength: 47, fire_damage_percent: 0.065}
   description: [9등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_ruby_10:
@@ -128,7 +128,7 @@ gem_ruby_10:
   sell_value: 98415
   socket_stats: {strength: 56, fire_damage_percent: 0.08}
   description: [10등급 루비. 더 이상 합성할 수 없는 최고 등급.]
-  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  flavor: 불탄 자리 흙에서 캐는 붉은 보석. 쥐고 있으면 손바닥에 땀이 찬다.
   tags: [gem, gem_ruby]
 
 gem_sapphire_1:
@@ -141,7 +141,7 @@ gem_sapphire_1:
   sell_value: 5
   socket_stats: {intelligence: 4, frost_damage_percent: 0.01}
   description: [1등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_2:
@@ -154,7 +154,7 @@ gem_sapphire_2:
   sell_value: 15
   socket_stats: {intelligence: 7, frost_damage_percent: 0.015}
   description: [2등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_3:
@@ -167,7 +167,7 @@ gem_sapphire_3:
   sell_value: 45
   socket_stats: {intelligence: 11, frost_damage_percent: 0.02}
   description: [3등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_4:
@@ -180,7 +180,7 @@ gem_sapphire_4:
   sell_value: 135
   socket_stats: {intelligence: 15, frost_damage_percent: 0.025}
   description: [4등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_5:
@@ -193,11 +193,11 @@ gem_sapphire_5:
   sell_value: 405
   socket_stats: {intelligence: 20, frost_damage_percent: 0.03}
   description: [5등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_6:
-  name: 정제된 사파이어
+  name: 다듬은 사파이어
   category: gem
   rarity: rare
   material: prismarine_crystals
@@ -206,7 +206,7 @@ gem_sapphire_6:
   sell_value: 1215
   socket_stats: {intelligence: 26, frost_damage_percent: 0.035}
   description: [6등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_7:
@@ -219,7 +219,7 @@ gem_sapphire_7:
   sell_value: 3645
   socket_stats: {intelligence: 32, frost_damage_percent: 0.045}
   description: [7등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_8:
@@ -232,7 +232,7 @@ gem_sapphire_8:
   sell_value: 10935
   socket_stats: {intelligence: 39, frost_damage_percent: 0.055}
   description: [8등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_9:
@@ -245,7 +245,7 @@ gem_sapphire_9:
   sell_value: 32805
   socket_stats: {intelligence: 47, frost_damage_percent: 0.065}
   description: [9등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_sapphire_10:
@@ -258,7 +258,7 @@ gem_sapphire_10:
   sell_value: 98415
   socket_stats: {intelligence: 56, frost_damage_percent: 0.08}
   description: [10등급 사파이어. 더 이상 합성할 수 없는 최고 등급.]
-  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  flavor: 설원 얼음 밑에서 캐는 푸른 보석. 한여름에도 차갑다.
   tags: [gem, gem_sapphire]
 
 gem_topaz_1:
@@ -271,7 +271,7 @@ gem_topaz_1:
   sell_value: 5
   socket_stats: {dexterity: 4, lightning_damage_percent: 0.01}
   description: [1등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_2:
@@ -284,7 +284,7 @@ gem_topaz_2:
   sell_value: 15
   socket_stats: {dexterity: 7, lightning_damage_percent: 0.015}
   description: [2등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_3:
@@ -297,7 +297,7 @@ gem_topaz_3:
   sell_value: 45
   socket_stats: {dexterity: 11, lightning_damage_percent: 0.02}
   description: [3등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_4:
@@ -310,7 +310,7 @@ gem_topaz_4:
   sell_value: 135
   socket_stats: {dexterity: 15, lightning_damage_percent: 0.025}
   description: [4등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_5:
@@ -323,11 +323,11 @@ gem_topaz_5:
   sell_value: 405
   socket_stats: {dexterity: 20, lightning_damage_percent: 0.03}
   description: [5등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_6:
-  name: 정제된 토파즈
+  name: 다듬은 토파즈
   category: gem
   rarity: rare
   material: glowstone_dust
@@ -336,7 +336,7 @@ gem_topaz_6:
   sell_value: 1215
   socket_stats: {dexterity: 26, lightning_damage_percent: 0.035}
   description: [6등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_7:
@@ -349,7 +349,7 @@ gem_topaz_7:
   sell_value: 3645
   socket_stats: {dexterity: 32, lightning_damage_percent: 0.045}
   description: [7등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_8:
@@ -362,7 +362,7 @@ gem_topaz_8:
   sell_value: 10935
   socket_stats: {dexterity: 39, lightning_damage_percent: 0.055}
   description: [8등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_9:
@@ -375,7 +375,7 @@ gem_topaz_9:
   sell_value: 32805
   socket_stats: {dexterity: 47, lightning_damage_percent: 0.065}
   description: [9등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_topaz_10:
@@ -388,7 +388,7 @@ gem_topaz_10:
   sell_value: 98415
   socket_stats: {dexterity: 56, lightning_damage_percent: 0.08}
   description: [10등급 토파즈. 더 이상 합성할 수 없는 최고 등급.]
-  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  flavor: 벼락 맞은 바위틈에서 나는 노란 보석. 만지면 손끝이 찌릿하다.
   tags: [gem, gem_topaz]
 
 gem_emerald_1:
@@ -457,7 +457,7 @@ gem_emerald_5:
   tags: [gem, gem_emerald]
 
 gem_emerald_6:
-  name: 정제된 에메랄드
+  name: 다듬은 에메랄드
   category: gem
   rarity: rare
   material: emerald
@@ -587,7 +587,7 @@ gem_amethyst_5:
   tags: [gem, gem_amethyst]
 
 gem_amethyst_6:
-  name: 정제된 자수정
+  name: 다듬은 자수정
   category: gem
   rarity: rare
   material: amethyst_shard
@@ -661,7 +661,7 @@ gem_diamond_1:
   sell_value: 5
   socket_stats: {fire_resistance: 12, frost_resistance: 12, lightning_resistance: 12, void_resistance: 12, holy_resistance: 12, holy_damage_percent: 0.01}
   description: [1등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_2:
@@ -674,7 +674,7 @@ gem_diamond_2:
   sell_value: 15
   socket_stats: {fire_resistance: 24, frost_resistance: 24, lightning_resistance: 24, void_resistance: 24, holy_resistance: 24, holy_damage_percent: 0.015}
   description: [2등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_3:
@@ -687,7 +687,7 @@ gem_diamond_3:
   sell_value: 45
   socket_stats: {fire_resistance: 40, frost_resistance: 40, lightning_resistance: 40, void_resistance: 40, holy_resistance: 40, holy_damage_percent: 0.02}
   description: [3등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_4:
@@ -700,7 +700,7 @@ gem_diamond_4:
   sell_value: 135
   socket_stats: {fire_resistance: 60, frost_resistance: 60, lightning_resistance: 60, void_resistance: 60, holy_resistance: 60, holy_damage_percent: 0.025}
   description: [4등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_5:
@@ -713,11 +713,11 @@ gem_diamond_5:
   sell_value: 405
   socket_stats: {fire_resistance: 85, frost_resistance: 85, lightning_resistance: 85, void_resistance: 85, holy_resistance: 85, holy_damage_percent: 0.03}
   description: [5등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_6:
-  name: 정제된 다이아몬드
+  name: 다듬은 다이아몬드
   category: gem
   rarity: rare
   material: diamond
@@ -726,7 +726,7 @@ gem_diamond_6:
   sell_value: 1215
   socket_stats: {fire_resistance: 115, frost_resistance: 115, lightning_resistance: 115, void_resistance: 115, holy_resistance: 115, holy_damage_percent: 0.035}
   description: [6등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_7:
@@ -739,7 +739,7 @@ gem_diamond_7:
   sell_value: 3645
   socket_stats: {fire_resistance: 150, frost_resistance: 150, lightning_resistance: 150, void_resistance: 150, holy_resistance: 150, holy_damage_percent: 0.045}
   description: [7등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_8:
@@ -752,7 +752,7 @@ gem_diamond_8:
   sell_value: 10935
   socket_stats: {fire_resistance: 190, frost_resistance: 190, lightning_resistance: 190, void_resistance: 190, holy_resistance: 190, holy_damage_percent: 0.055}
   description: [8등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_9:
@@ -765,7 +765,7 @@ gem_diamond_9:
   sell_value: 32805
   socket_stats: {fire_resistance: 235, frost_resistance: 235, lightning_resistance: 235, void_resistance: 235, holy_resistance: 235, holy_damage_percent: 0.065}
   description: [9등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]
 
 gem_diamond_10:
@@ -778,5 +778,5 @@ gem_diamond_10:
   sell_value: 98415
   socket_stats: {fire_resistance: 285, frost_resistance: 285, lightning_resistance: 285, void_resistance: 285, holy_resistance: 285, holy_damage_percent: 0.08}
   description: [10등급 다이아몬드. 더 이상 합성할 수 없는 최고 등급.]
-  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  flavor: 티 없이 맑은 보석. 옆에 둔 보석의 색을 따라 비친다.
   tags: [gem, gem_diamond]

@@ -91,7 +91,7 @@ zone:
       combat: "<c:error>전투 중 이동 불가</c:error>"
       unavailable: "<c:error>지금은 이동 불가</c:error>"
     summary:
-      name: "<c:primary>공명 신전 네트워크</c:primary>"
+      name: "<c:primary>공명 신전 현황</c:primary>"
       count: "<c:muted>공명한 신전</c:muted> <c:text><open></c:text><c:dim>/<total></c:dim>"
       respawn: "<c:muted>부활 지점</c:muted> <c:info><waystone></c:info>"
       gold: "<c:muted>보유 골드</c:muted> <icon><c:gold><amount></c:gold>"

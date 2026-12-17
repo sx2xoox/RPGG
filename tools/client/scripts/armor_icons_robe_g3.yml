@@ -69,12 +69,12 @@ steps:
   - item replace entity {player} hotbar.5 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/robe_chest_rustwood",minecraft:item_name="녹슨 숲 은자의 로브",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} hotbar.6 with minecraft:leather_leggings[minecraft:item_model="resona:armor/robe_legs_rustwood",minecraft:item_name="녹슨 숲 은자의 하의",minecraft:tooltip_style="resona:uncommon"]
   - item replace entity {player} hotbar.7 with minecraft:leather_boots[minecraft:item_model="resona:armor/robe_boots_rustwood",minecraft:item_name="녹슨 숲 은자의 신발",minecraft:tooltip_style="resona:uncommon"]
-  - item replace entity {player} hotbar.8 with minecraft:leather_helmet[minecraft:item_model="resona:armor/robe_helmet_dunes",minecraft:item_name="프리즘 학자의 고깔",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.0 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/robe_chest_dunes",minecraft:item_name="프리즘 학자의 로브",minecraft:tooltip_style="resona:rare"]
+  - item replace entity {player} hotbar.8 with minecraft:leather_helmet[minecraft:item_model="resona:armor/robe_helmet_dunes",minecraft:item_name="점술가의 고깔",minecraft:tooltip_style="resona:rare"]
+  - item replace entity {player} inventory.0 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/robe_chest_dunes",minecraft:item_name="점술가의 로브",minecraft:tooltip_style="resona:rare"]
 - wait: 1
 - server:
-  - item replace entity {player} inventory.1 with minecraft:leather_leggings[minecraft:item_model="resona:armor/robe_legs_dunes",minecraft:item_name="프리즘 학자의 하의",minecraft:tooltip_style="resona:rare"]
-  - item replace entity {player} inventory.2 with minecraft:leather_boots[minecraft:item_model="resona:armor/robe_boots_dunes",minecraft:item_name="프리즘 학자의 신발",minecraft:tooltip_style="resona:rare"]
+  - item replace entity {player} inventory.1 with minecraft:leather_leggings[minecraft:item_model="resona:armor/robe_legs_dunes",minecraft:item_name="점술가의 하의",minecraft:tooltip_style="resona:rare"]
+  - item replace entity {player} inventory.2 with minecraft:leather_boots[minecraft:item_model="resona:armor/robe_boots_dunes",minecraft:item_name="점술가의 신발",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.3 with minecraft:leather_helmet[minecraft:item_model="resona:armor/robe_helmet_tundra",minecraft:item_name="무음 수도사의 고깔",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.4 with minecraft:leather_chestplate[minecraft:item_model="resona:armor/robe_chest_tundra",minecraft:item_name="무음 수도사의 로브",minecraft:tooltip_style="resona:rare"]
   - item replace entity {player} inventory.5 with minecraft:leather_leggings[minecraft:item_model="resona:armor/robe_legs_tundra",minecraft:item_name="무음 수도사의 하의",minecraft:tooltip_style="resona:rare"]

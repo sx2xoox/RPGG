@@ -2,7 +2,7 @@
 # radius 안으로 들어오면 발견. 발견 시 REACH "poi:<id>" 와 경험치. codex 는 도감 전승 항목 id.
 
 first_toll_shard:
-  name: 시원의 종 파편
+  name: 약속 파편
   zone: lumen_harbor
   location: [0, 0]
   radius: 7
@@ -67,7 +67,7 @@ iron_oak:
     - 숲에서 제일 먼저 녹이 슨 나무. 나이테 대신 톱니 자국이 있다.
 
 stopped_clockwork:
-  name: 멈춘 태엽 숲터
+  name: 태엽 멈춘 빈터
   zone: rustwood
   location: [450, 560]
   radius: 14
@@ -118,7 +118,7 @@ drowned_chapel:
     - 지붕만 물 위에 나와 있다. 안에서 누가 의자를 끄는 소리가 난다.
 
 ash_heap:
-  name: 재의 언덕
+  name: 잿더미 언덕
   zone: ashen_mire
   location: [1850, -200]
   radius: 14
@@ -142,7 +142,7 @@ priests_stair:
   discovery_xp: 21000
 
 crown_debris:
-  name: 종관 파편
+  name: 종고리 파편
   zone: fallen_belfry
   location: [2650, -300]
   radius: 16

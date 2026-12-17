@@ -137,7 +137,7 @@ hush_vanguard:
     - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
 
 grand_cantor:
-  name: 교단 성가대장
+  name: 성가대장
   entity: illusioner
   rank: elite
   level: [95, 100]
@@ -202,4 +202,4 @@ archbishop_serban:
           - {id: final_hush, type: aoe_pulse, element: void, cooldown: 12, cast: 1.6, radius: 7, coefficient: 2.0, knockback: 1.1}
           - {id: zeal_unbound, type: enrage, damage_bonus: 0.35, speed_bonus: 0.15}
   lore:
-    - "종지기 기사단 군종 사제 출신이라는 소문이 있다. 기사단은 소문을 부정하지도 인정하지도 않는다."
+    - "종지기 기사단 군종 사제 출신이라는 소문이 있다. 기사단 쪽에 물어보면 다들 말을 돌린다."

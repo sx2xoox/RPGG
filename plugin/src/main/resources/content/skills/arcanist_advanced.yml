@@ -55,9 +55,9 @@ flame_wave:
 glacial_spike:
   class: arcanist
   spec: elementalist
-  name: 빙하 창
+  name: 얼음 송곳
   description:
-    - 지정한 곳의 땅에서 거대한 얼음 창을 솟구치게 한다.
+    - 지정한 곳의 땅에서 커다란 얼음 송곳을 솟구치게 한다.
     - 맞은 적은 크게 둔화되고, 이미 둔화된 적은 얼어붙는다.
   material: packed_ice
   level: 45
@@ -173,9 +173,9 @@ storm_call:
 temporal_lance:
   class: arcanist
   spec: chronomancer
-  name: 시간의 창
+  name: 시곗바늘
   description:
-    - 뒤틀린 시간을 응축한 창을 던진다. 맞은 적은 둔화된다.
+    - 시간을 비틀어 벼린 바늘을 던진다. 맞은 적은 둔화된다.
   material: amethyst_shard
   level: 30
   cost: [16, 15, 15, 14, 14]

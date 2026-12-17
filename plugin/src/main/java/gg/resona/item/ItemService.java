@@ -120,6 +120,7 @@ public final class ItemService {
         for (ItemDef d : items.all()) {
             crc.update(d.toString().getBytes(StandardCharsets.UTF_8));
             crc.update(gg.resona.item.render.ItemModels.usable(d.model()) ? 1 : 0); // re-render when the pack gains a model
+            crc.update(gg.resona.item.render.ItemModels.isHeadModel(d.model()) ? 1 : 0); // or a 3D head model
         }
         for (AffixDef a : affixes.all()) crc.update(a.toString().getBytes(StandardCharsets.UTF_8));
         for (ItemSetDef s : sets.all()) crc.update(s.toString().getBytes(StandardCharsets.UTF_8));
@@ -362,7 +363,7 @@ public final class ItemService {
     private void renderStack(ItemStack s, ItemDef def, ItemData data, String json, TooltipContext ctx) {
         Tooltips.Rendered r = tooltips.render(def, data, ctx);
         Rarity rarity = data != null ? data.rarityEnum() : (def.rarity() == null ? Rarity.COMMON : def.rarity());
-        ItemStacks.apply(s, def, rarity, data == null ? 0 : data.enhance, r.name(), r.lore());
+        ItemStacks.apply(s, def, rarity, data == null ? 0 : data.enhance, r.name(), r.lore(), ctx.classId());
         int sig = signature(def, data, json, ctx);
         s.editPersistentDataContainer(pdc -> pdc.set(RENDER_SIG, PersistentDataType.INTEGER, sig));
     }
@@ -372,6 +373,11 @@ public final class ItemService {
         if (data == null) return h;
         h = 31 * h + json.hashCode();
         if (!ctx.known()) return 31 * h + 7;
+        if (def.slot() != null && def.slot().isArmor()) {
+            // class variants of the model / equipment asset (pack lookups; unchanged for most items)
+            h = 31 * h + java.util.Objects.hash(ItemStacks.model(def, ctx.classId()),
+                    ItemStacks.equipmentAsset(def, ctx.classId()));
+        }
         h = 31 * h + (ctx.level() >= def.requiredLevel(data.ilvl) ? 1 : 2);
         h = 31 * h + (def.allowsClass(ctx.classId()) ? 1 : 2);
         h = 31 * h + (Tooltips.boundToOther(data, ctx.account()) ? 1 : 2);

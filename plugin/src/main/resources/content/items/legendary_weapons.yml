@@ -124,7 +124,7 @@ eye_of_hollow:
   implicits: [implicit_staff]
   unique_affixes: [unique_eye_of_hollow_1, unique_eye_of_hollow_2]
   bind: on_equip
-  flavor: 심연의 바닥을 들여다본 사제는 눈을 잃고 이 지팡이를 얻었다. 공허는 이제 그를 대신해 본다.
+  flavor: 심연 바닥을 너무 오래 들여다보다 눈이 먼 사제의 지팡이. 그 뒤로 그는 이걸 짚고 다니며 눈 뜬 사람들보다 길을 더 잘 찾았다.
   tags: [weapon, legendary, named]
 
 dawn_bell:
@@ -138,11 +138,11 @@ dawn_bell:
   implicits: [implicit_bellhammer]
   unique_affixes: [unique_dawn_bell_1, unique_dawn_bell_2]
   bind: on_equip
-  flavor: 속삭이는 들판에 첫 새벽을 알리던 작은 종. 한 번 울리면 밤의 짐승들이 물러선다.
+  flavor: 들판 첫 마을 어귀에서 새벽마다 치던 작은 종. 마을에 큰 종을 새로 단 날, 누가 여기에 자루를 박아 들고 나갔다.
   tags: [weapon, legendary, named]
 
 mire_requiem:
-  name: 늪의 장송곡
+  name: 상엿소리
   category: weapon
   weapon_type: bellhammer
   item_level: [55, 150]
@@ -152,7 +152,7 @@ mire_requiem:
   implicits: [implicit_bellhammer]
   unique_affixes: [unique_mire_requiem_1, unique_mire_requiem_2]
   bind: on_equip
-  flavor: 잿빛 늪에 가라앉은 종들을 위해 울리는 장송곡. 망치가 닿을 때마다 죽은 종이 함께 운다.
+  flavor: 늪 마을은 종이 다 가라앉은 뒤로 이 망치로 쇠판을 두드려 상여를 보낸다. 그 소리를 다들 상엿소리라 부른다.
   tags: [weapon, legendary, named]
 
 last_toll:
@@ -186,7 +186,7 @@ dune_thunder:
   tags: [weapon, legendary, named]
 
 mire_reaper:
-  name: 늪의 수확자
+  name: 늦은 추수
   category: weapon
   weapon_type: chain_sickle
   item_level: [55, 150]
@@ -196,7 +196,7 @@ mire_reaper:
   implicits: [implicit_chain_sickle]
   unique_affixes: [unique_mire_reaper_1, unique_mire_reaper_2]
   bind: on_equip
-  flavor: 늪 수확철에 쓰던 낫이라고 했다. 늪에서 무엇을 수확하는지는 아무도 묻지 않는다.
+  flavor: 늪 마을은 추수가 늦다. 다른 데가 다 거둔 초겨울에야 이 낫을 들고 나간다. 무엇을 거두는지는 아무도 묻지 않는다.
   tags: [weapon, legendary, named]
 
 breaking_note:
@@ -214,7 +214,7 @@ breaking_note:
   tags: [weapon, legendary, named]
 
 pilgrims_breeze:
-  name: 순례자의 미풍
+  name: 첫 춤
   category: weapon
   weapon_type: war_fan
   item_level: [25, 150]
@@ -228,7 +228,7 @@ pilgrims_breeze:
   tags: [weapon, legendary, named]
 
 snowfall_duet:
-  name: 눈꽃 이중주
+  name: 자매 부채
   category: weapon
   weapon_type: twin_fans
   item_level: [55, 150]

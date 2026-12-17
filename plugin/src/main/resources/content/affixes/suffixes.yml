@@ -16,7 +16,7 @@ suffix_vitality:
 suffix_max_health:
   kind: suffix
   stat: max_health
-  name: 거대한
+  name: 든든한
   weights: {greatsword: 4, sword_shield: 4, bow: 4, whip: 4, daggers: 4, chain_sickle: 4, staff: 4, tome: 4, bellhammer: 4, war_fan: 4, bellstaff: 4, twin_fans: 4, heavy: 20, light: 20, robe: 20, ring: 10, amulet: 12, relic: 8}
   tiers:
   - {ilvl: 1, min: 32, max: 64}
@@ -40,7 +40,7 @@ suffix_health_percent:
 suffix_health_regen:
   kind: suffix
   stat: health_regen
-  name: 되살아나는
+  name: 상처 아무는
   weights: {greatsword: 4, sword_shield: 4, bow: 4, whip: 4, daggers: 4, chain_sickle: 4, staff: 4, tome: 4, bellhammer: 6, war_fan: 6, bellstaff: 6, twin_fans: 6, heavy: 12, light: 12, robe: 12, ring: 8, amulet: 8, relic: 4}
   tiers:
   - {ilvl: 1, min: 1.6, max: 3.2}
@@ -172,7 +172,7 @@ suffix_thorns:
 suffix_move_speed_percent:
   kind: suffix
   stat: move_speed_percent
-  name: 질주하는
+  name: 발 가벼운
   weights: {boots: 14, ring: 3, amulet: 3}
   tiers:
   - {ilvl: 1, min: 0.018, max: 0.03}
@@ -184,7 +184,7 @@ suffix_move_speed_percent:
 suffix_cooldown_reduction:
   kind: suffix
   stat: cooldown_reduction
-  name: 순환하는
+  name: 손 빠른
   weights: {greatsword: 4, sword_shield: 4, bow: 4, whip: 4, daggers: 4, chain_sickle: 4, staff: 4, tome: 10, bellhammer: 4, war_fan: 4, bellstaff: 4, twin_fans: 4, heavy: 4, light: 4, robe: 4, ring: 6, amulet: 8, relic: 10}
   tiers:
   - {ilvl: 1, min: 0.015, max: 0.025}
@@ -196,7 +196,7 @@ suffix_cooldown_reduction:
 suffix_healing_percent:
   kind: suffix
   stat: healing_percent
-  name: 치유하는
+  name: 약손
   weights: {staff: 4, tome: 4, bellhammer: 12, war_fan: 8, bellstaff: 12, twin_fans: 12, heavy: 6, robe: 6, ring: 4, amulet: 6, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}

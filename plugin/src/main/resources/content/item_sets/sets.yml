@@ -27,7 +27,7 @@ prism_sage:
 
 ashen_choir:
   name: 잿빛 성가대
-  flavor: [잿빛 늪에서 꺼지지 않는 성가를 부르던 사제들의 갑주.]
+  flavor: [잿빛 늪 예배당 성가대가 입던 갑주. 성가대가 왜 갑주까지 입었는지는 늪에 살아 보면 안다.]
   pieces: [ashen_choir_helmet, ashen_choir_chest, ashen_choir_legs, ashen_choir_boots, ashen_choir_weapon]
   bonuses:
     '2': {healing_percent: 0.15, health_regen: 25.0}

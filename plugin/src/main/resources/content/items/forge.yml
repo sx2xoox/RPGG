@@ -61,7 +61,7 @@ reforge_stone_2:
   stack: 64
   sell_value: 70
   description: [아이템 레벨 51–100 장비의 접사 하나를 다시 새긴다.]
-  flavor: 잿빛 늪 바닥에서 건진, 울림을 머금은 검은 돌.
+  flavor: 잿빛 늪 바닥에서 건진 검은 돌. 귀에 대면 아직 낮게 웅웅거린다.
   tags: [material, forge_reforge]
 
 reforge_stone_3:

@@ -1,0 +1,27 @@
+# Hero twin fans (resonant): two cyan silk fans opened from one pivot, gold rims, crystal rib tips, cord-bound grips - 16x16 inventory icon (tools/pack/art/hero_icons.py)
+keys:
+  o: ink.1
+  C: cyan.4
+  G: gold.4
+  W: cyan.5
+  b: cyan.2
+  c: cyan.3
+  g: gold.3
+  h: gold.2
+pixels: |
+  ..o.o......o.o..
+  .oWoWo....oWoWo.
+  oGGGGGoo.oGGGGGo
+  oGCcCcGGoGGcCcCo
+  oGcCcCcGoGcCcCGo
+  .oGcCcCcGcCcCGo.
+  oWGCcCcCGCcCcGWo
+  .oGGcCcbgbcCcGo.
+  ..ooGGcbgbcGGoo.
+  ....ooGgWgGoo...
+  ......ohghoo....
+  ......ohWho.....
+  ......ohghoWo...
+  .......ohoo.o...
+  ........o.oWo...
+  ...........o....

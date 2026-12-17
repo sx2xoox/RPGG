@@ -12,7 +12,7 @@ class JosaTest {
         assertEquals("를", Josa.object("추적자"));
         assertEquals("를", Josa.object("비전학자"));
         assertEquals("를", Josa.object("울림사제"));
-        assertEquals("을", Josa.object("공명의 장검 "));
+        assertEquals("을", Josa.object("녹철 대검 "));
     }
 
     @Test

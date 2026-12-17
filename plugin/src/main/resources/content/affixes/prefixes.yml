@@ -52,7 +52,7 @@ prefix_spirit:
 prefix_damage_percent:
   kind: prefix
   stat: damage_percent
-  name: 파괴적인
+  name: 매서운
   weights: {greatsword: 12, sword_shield: 12, bow: 12, whip: 12, daggers: 12, chain_sickle: 12, staff: 12, tome: 12, bellhammer: 12, war_fan: 12, bellstaff: 12, twin_fans: 12, ring: 6, amulet: 8, relic: 10}
   tiers:
   - {ilvl: 1, min: 0.03, max: 0.05}
@@ -76,7 +76,7 @@ prefix_physical_damage_percent:
 prefix_magic_damage_percent:
   kind: prefix
   stat: magic_damage_percent
-  name: 신비로운
+  name: 마력 도는
   weights: {staff: 14, tome: 14, bellhammer: 8, war_fan: 8, bellstaff: 8, twin_fans: 8, ring: 6, amulet: 6, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
@@ -124,7 +124,7 @@ prefix_lightning_damage_percent:
 prefix_void_damage_percent:
   kind: prefix
   stat: void_damage_percent
-  name: 공허한
+  name: 검게 물든
   weights: {greatsword: 6, sword_shield: 6, bow: 6, whip: 6, daggers: 6, chain_sickle: 6, staff: 12, tome: 12, bellhammer: 4, war_fan: 4, bellstaff: 4, twin_fans: 4, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
@@ -136,7 +136,7 @@ prefix_void_damage_percent:
 prefix_holy_damage_percent:
   kind: prefix
   stat: holy_damage_percent
-  name: 성스러운
+  name: 축성된
   weights: {greatsword: 6, sword_shield: 6, bow: 4, whip: 4, daggers: 4, chain_sickle: 4, staff: 4, tome: 4, bellhammer: 14, war_fan: 4, bellstaff: 14, twin_fans: 4, ring: 5, amulet: 5, relic: 6}
   tiers:
   - {ilvl: 1, min: 0.045, max: 0.075}
@@ -148,7 +148,7 @@ prefix_holy_damage_percent:
 prefix_skill_damage_percent:
   kind: prefix
   stat: skill_damage_percent
-  name: 공명하는
+  name: 숙련된
   weights: {greatsword: 8, sword_shield: 8, bow: 8, whip: 8, daggers: 8, chain_sickle: 8, staff: 8, tome: 8, bellhammer: 8, war_fan: 8, bellstaff: 8, twin_fans: 8, heavy: 2, light: 2, robe: 2, ring: 4, amulet: 6, relic: 14}
   tiers:
   - {ilvl: 1, min: 0.03, max: 0.05}
@@ -160,7 +160,7 @@ prefix_skill_damage_percent:
 prefix_elite_damage_percent:
   kind: prefix
   stat: elite_damage_percent
-  name: 사냥하는
+  name: 거물 잡는
   weights: {greatsword: 8, sword_shield: 8, bow: 8, whip: 8, daggers: 8, chain_sickle: 8, staff: 8, tome: 8, bellhammer: 8, war_fan: 8, bellstaff: 8, twin_fans: 8, ring: 6, amulet: 6, relic: 10}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
@@ -220,7 +220,7 @@ prefix_armor_penetration:
 prefix_life_steal:
   kind: prefix
   stat: life_steal
-  name: 피에 굶주린
+  name: 피 먹은
   weights: {greatsword: 8, sword_shield: 8, bow: 8, whip: 8, daggers: 8, chain_sickle: 8, staff: 4, tome: 4, bellhammer: 6, war_fan: 6, bellstaff: 6, twin_fans: 6, ring: 8, amulet: 6, relic: 2}
   tiers:
   - {ilvl: 1, min: 0.007, max: 0.013}
@@ -232,7 +232,7 @@ prefix_life_steal:
 prefix_max_mana:
   kind: prefix
   stat: max_mana
-  name: 충만한
+  name: 넉넉한
   weights: {staff: 10, tome: 12, bellhammer: 8, war_fan: 8, bellstaff: 8, twin_fans: 8, robe: 10, ring: 6, amulet: 8, relic: 8}
   tiers:
   - {ilvl: 1, min: 6, max: 12}

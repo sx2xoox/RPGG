@@ -4,8 +4,8 @@
 
 arc_amplify:
   class: arcanist
-  name: 공명 증폭
-  flavor: 모든 주문에 공명을 한 겹 더 입힌다.
+  name: 주문 다듬기
+  flavor: 외던 주문도 다듬을수록 세게 나간다.
   category: offense
   tier: 1
   column: 0
@@ -30,7 +30,7 @@ arc_mana_skin:
 arc_meditation:
   class: arcanist
   name: 명상
-  flavor: 흐트러진 공명을 빠르게 모은다.
+  flavor: 잠깐 눈을 감아도 공명력이 금세 다시 찬다.
   category: utility
   tier: 1
   column: 4
@@ -96,8 +96,8 @@ arc_static:
 
 arc_ward:
   class: arcanist
-  name: 마력 장벽
-  flavor: 몸을 감싼 장벽이 충격을 흡수한다.
+  name: 덧댄 막
+  flavor: 피막 위에 한 겹을 더 덧대 충격을 받아 낸다.
   category: defense
   tier: 3
   column: 4
@@ -139,7 +139,7 @@ arc_mana_cycle:
 arc_storm_lore:
   class: arcanist
   name: 번개 숙련
-  flavor: 번개와 공명 광선이 더 강해진다.
+  flavor: 연쇄 번개와 공명 광선이 더 강해진다.
   category: offense
   tier: 5
   column: 0
@@ -179,8 +179,8 @@ arc_efficiency:
 
 arc_arcane_burst:
   class: arcanist
-  name: 비전 폭발
-  flavor: 비전 폭발과 공명 광선이 더 멀리 울린다.
+  name: 넓은 폭발
+  flavor: 마력 폭발과 공명 광선이 더 멀리 닿는다.
   category: offense
   tier: 6
   column: 1
@@ -193,8 +193,8 @@ arc_arcane_burst:
 
 arc_resonant_mail:
   class: arcanist
-  name: 공명 갑주
-  flavor: 로브 안쪽에 공명 갑주를 엮는다.
+  name: 누빈 로브
+  flavor: 로브 안감에 마력을 한 땀씩 누벼 넣는다.
   category: defense
   tier: 6
   column: 3
@@ -232,8 +232,8 @@ arc_wide_spell:
 
 arc_soul_drain:
   class: arcanist
-  name: 영혼 흡수
-  flavor: 적을 쓰러뜨리면 그 공명을 흡수해 상처를 메운다.
+  name: 기운 거두기
+  flavor: 쓰러진 적에게서 흩어지는 기운을 거둬 상처를 메운다.
   category: defense
   tier: 7
   column: 4
@@ -246,8 +246,8 @@ arc_soul_drain:
 
 arc_spellpower:
   class: arcanist
-  name: 주문력
-  flavor: 기술에 담긴 공명이 한층 짙어진다.
+  name: 또렷한 영창
+  flavor: 주문을 외는 목소리에 힘이 붙는다.
   category: offense
   tier: 8
   column: 1
@@ -259,8 +259,8 @@ arc_spellpower:
 
 arc_event_horizon:
   class: arcanist
-  name: 사건의 지평선
-  flavor: 특이점이 더 무겁게 붕괴한다.
+  name: 무거운 특이점
+  flavor: 특이점이 무너질 때 더 많은 것을 끌고 들어간다.
   category: mastery
   tier: 8
   column: 3
@@ -318,7 +318,7 @@ arc_combustion:
 arc_elemental_mastery:
   class: arcanist
   name: 원소 지배
-  flavor: 화염·냉기·번개의 공명을 완전히 다룬다.
+  flavor: 화염·냉기·번개 가릴 것 없이 손에 익었다.
   category: keystone
   tier: 10
   column: 3
@@ -361,7 +361,7 @@ ele_cooling:
   class: arcanist
   spec: elementalist
   name: 냉각
-  flavor: 빙하 창과 폭풍 소환을 더 자주 쓴다.
+  flavor: 얼음 송곳과 폭풍 소환을 더 자주 쓴다.
   category: utility
   tier: 2
   column: 0
@@ -478,7 +478,7 @@ chr_rewind:
   class: arcanist
   spec: chronomancer
   name: 되감기
-  flavor: 시간의 창이 적중하면 시간 붕괴의 대기시간을 되감는다.
+  flavor: 시곗바늘이 적중하면 시간 붕괴의 대기시간을 되감는다.
   category: keystone
   tier: 3
   column: 0
@@ -538,8 +538,8 @@ syn_arc_conductor:
 syn_arc_slow_doom:
   class: arcanist
   synergy: true
-  name: 느린 종말
-  flavor: 시간 왜곡에 붙잡힌 적 위로 운석이 더 자주 떨어진다.
+  name: 느린 과녁
+  flavor: 시간 왜곡장에 붙잡힌 적 위로 운석이 더 자주 떨어진다.
   category: synergy
   tier: 1
   column: 4

@@ -9,6 +9,7 @@ import gg.resona.core.event.RpgActivityEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
+import gg.resona.economy.common.Funds;
 import gg.resona.economy.common.InventorySpace;
 import gg.resona.economy.common.ItemCodec;
 import gg.resona.economy.common.Ui;
@@ -140,13 +141,32 @@ public final class ShopService {
         return reputation;
     }
 
-    /** Opens a vendor. False for an unknown shop or a player without a character. */
-    public boolean open(Player player, String shopId) {
+    /**
+     * Opens a vendor. {@code target} is a shop id, optionally with the tab to show first: {@code outfitter/armor}.
+     * False for an unknown shop or tab, or a player without a character.
+     */
+    public boolean open(Player player, String target) {
         PlayerSession s = plugin.sessions().active(player);
-        ShopDef def = shops.find(shopId).orElse(null);
+        String[] parts = splitTarget(target);
+        ShopDef def = shops.find(parts[0]).orElse(null);
         if (s == null || def == null) return false;
-        new ShopMenu(player, this, def, ShopMenu.State.initial()).open();
+        int category = parts[1].isEmpty() ? 0 : def.categoryIndex(parts[1]);
+        if (category < 0) return false;
+        new ShopMenu(player, this, def, new ShopMenu.State(category, 0, false)).open();
         return true;
+    }
+
+    /** Whether {@code target} ({@code <shop>} or {@code <shop>/<category>}) names an existing shop (and tab). */
+    public boolean validTarget(String target) {
+        String[] parts = splitTarget(target);
+        ShopDef def = shops.find(parts[0]).orElse(null);
+        return def != null && (parts[1].isEmpty() || def.categoryIndex(parts[1]) >= 0);
+    }
+
+    static String[] splitTarget(String target) {
+        String t = target == null ? "" : target.trim().toLowerCase(java.util.Locale.ROOT);
+        int i = t.indexOf('/');
+        return i < 0 ? new String[]{t, ""} : new String[]{t.substring(0, i), t.substring(i + 1)};
     }
 
     // ------------------------------------------------------------------ queries
@@ -310,7 +330,7 @@ public final class ShopService {
         Map<Currency, Long> taken = new EnumMap<>(Currency.class);
         for (Map.Entry<Currency, Long> e : p.amounts().entrySet()) {
             if (!wallet.withdraw(s, e.getKey(), e.getValue(), reason)) {
-                taken.forEach((c, v) -> wallet.deposit(s, c, v, reason + ":refund"));
+                taken.forEach((c, v) -> Funds.restore(s, c, v));
                 return false;
             }
             taken.put(e.getKey(), e.getValue());
@@ -394,11 +414,12 @@ public final class ShopService {
         sold.setAmount(amount);
         if (cur.getAmount() == amount) inv.setItem(slot, null);
         else cur.setAmount(cur.getAmount() - amount);
-        wallet.deposit(s, Currency.GOLD, gold, "vendor_sell:" + shop.id());
+        boolean resale = consumeRebought(s, sold);
+        payout(s, shop, gold, resale, "vendor_sell:" + shop.id());
         pushBuyback(s, sold, gold);
         items.inventoryChanged(player);
         String defId = items.defId(sold).orElse("vanilla");
-        RpgActivityEvent.fire(player, Activity.SHOP_SELL, defId, amount, Map.of("shop", shop.id(), "gold", String.valueOf(gold)));
+        if (!resale) RpgActivityEvent.fire(player, Activity.SHOP_SELL, defId, amount, Map.of("shop", shop.id(), "gold", String.valueOf(gold)));
         Messages.send(player, "economy.shop.sold", Text.ph("item", Ui.name(sold)), Text.ph("count", amount),
                 Text.ph("gold", Ui.amount(Currency.GOLD, gold)));
         player.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.MASTER, 0.6f, 1.4f));
@@ -436,21 +457,29 @@ public final class ShopService {
         List<JunkItem> list = junk(player, shop, common, uncommon);
         PlayerInventory inv = player.getInventory();
         long total = 0;
+        long earned = 0;
+        int sold = 0;
         for (JunkItem j : list) {
             ItemStack cur = inv.getItem(j.slot());
-            if (cur == null || !cur.isSimilar(j.snapshot())) continue;
+            if (cur == null || !cur.isSimilar(j.snapshot()) || cur.getAmount() != j.snapshot().getAmount()) continue;
             inv.setItem(j.slot(), null);
+            sold++;
             total += j.gold();
             pushBuyback(s, j.snapshot(), j.gold());
+            if (consumeRebought(s, j.snapshot())) {
+                payout(s, shop, j.gold(), true, null);
+                continue;
+            }
+            earned += j.gold();
             RpgActivityEvent.fire(player, Activity.SHOP_SELL, items.defId(j.snapshot()).orElse("vanilla"), j.snapshot().getAmount(),
                     Map.of("shop", shop.id(), "gold", String.valueOf(j.gold())));
         }
         if (total > 0) {
-            wallet.deposit(s, Currency.GOLD, total, "vendor_junk:" + shop.id());
+            payout(s, shop, earned, false, "vendor_junk:" + shop.id());
             items.inventoryChanged(player);
             player.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.MASTER, 0.6f, 1.2f));
         }
-        return new long[]{list.size(), total};
+        return new long[]{sold, total};
     }
 
     // ------------------------------------------------------------------ buyback
@@ -466,6 +495,44 @@ public final class ShopService {
         e.token = UUID.randomUUID().toString();
         b.items.addFirst(e);
         while (b.items.size() > size) b.items.removeLast();
+    }
+
+    /** Pays a vendor sale: a normal earning, or (resale of a bought-back stack) gold without an earn event. */
+    private void payout(PlayerSession s, ShopDef shop, long gold, boolean resale, String reason) {
+        if (gold <= 0) return;
+        if (!resale) {
+            wallet.deposit(s, Currency.GOLD, gold, reason);
+            return;
+        }
+        long added = gold - Funds.restore(s, Currency.GOLD, gold);
+        Funds.reearn(s, Currency.GOLD, added);
+    }
+
+    /** Recently bought-back stacks count as resales for a day. */
+    private static final long REBOUGHT_WINDOW = 24L * 3600 * 1000;
+
+    /**
+     * True (and the record is used up) when {@code sold} is a stack the character bought back recently; such a sale
+     * already counted once and must not count again.
+     */
+    private boolean consumeRebought(PlayerSession s, ItemStack sold) {
+        EconomyData.Buyback b = s.character().peek(EconomyData.BUYBACK);
+        if (b.rebought == null || b.rebought.isEmpty()) return false;
+        long now = System.currentTimeMillis();
+        EconomyData.Buyback data = s.character().get(EconomyData.BUYBACK);
+        data.rebought.removeIf(r -> r == null || now - r.soldAt > REBOUGHT_WINDOW);
+        for (EconomyData.Sold r : data.rebought) {
+            ItemStack it = ItemCodec.fromBase64(r.item, "rebought");
+            if (it == null || !it.isSimilar(sold) || sold.getAmount() > it.getAmount()) continue;
+            if (sold.getAmount() == it.getAmount()) {
+                data.rebought.remove(r);
+            } else {
+                it.setAmount(it.getAmount() - sold.getAmount());
+                r.item = ItemCodec.toBase64(it);
+            }
+            return true;
+        }
+        return false;
     }
 
     /** Buyback list (newest first). Entries with unreadable items are dropped. */
@@ -487,8 +554,19 @@ public final class ShopService {
         }
         if (!wallet.has(s, Currency.GOLD, e.gold)) return Result.no("funds");
         if (!InventorySpace.fits(player.getInventory(), List.of(stack))) return Result.no("space");
-        if (!wallet.withdraw(s, Currency.GOLD, e.gold, "vendor_buyback")) return Result.no("funds");
-        s.character().get(EconomyData.BUYBACK).items.remove(e);
+        // a buyback reverses the sale: the gold leaves without counting as spending and the sale's earning is undone
+        if (!Funds.take(s, Currency.GOLD, e.gold)) return Result.no("funds");
+        Funds.unearn(s, Currency.GOLD, e.gold);
+        EconomyData.Buyback data = s.character().get(EconomyData.BUYBACK);
+        data.items.remove(e);
+        EconomyData.Sold back = new EconomyData.Sold();
+        back.item = e.item;
+        back.gold = e.gold;
+        back.soldAt = System.currentTimeMillis();
+        back.token = e.token;
+        if (data.rebought == null) data.rebought = new ArrayList<>();
+        data.rebought.addFirst(back);
+        while (data.rebought.size() > Math.max(1, config.shop().buybackSize())) data.rebought.removeLast();
         items.give(player, stack);
         Messages.send(player, "economy.shop.bought_back", Text.ph("item", Ui.name(stack)), Text.ph("gold", Ui.amount(Currency.GOLD, e.gold)));
         player.playSound(Sound.sound(org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.MASTER, 0.5f, 1.0f));

@@ -1,0 +1,619 @@
+# Hero weapons (tools/pack/art/hero_weapons.py). TEMP calibration/draft entries.
+items:
+  hero/calib_axes:
+    type: model
+    model: hero/calib_axes
+    textures:
+      '0':
+        sprite: item/hero/3d/calib_axes
+    display:
+      thirdperson_righthand:
+        rotation:
+        - 0
+        - 90
+        - 10
+        translation:
+        - 0
+        - 4
+        - 1.5
+        scale:
+        - 0.85
+        - 0.85
+        - 0.85
+      thirdperson_lefthand:
+        rotation:
+        - 0
+        - -90
+        - -10
+        translation:
+        - 0
+        - 4
+        - 1.5
+        scale:
+        - 0.85
+        - 0.85
+        - 0.85
+      firstperson_righthand:
+        rotation:
+        - 0
+        - 90
+        - -20
+        translation:
+        - 0
+        - 1
+        - 0
+        scale:
+        - 0.42
+        - 0.42
+        - 0.42
+      firstperson_lefthand:
+        rotation:
+        - 0
+        - -90
+        - 20
+        translation:
+        - 0
+        - 1
+        - 0
+        scale:
+        - 0.42
+        - 0.42
+        - 0.42
+      ground:
+        rotation:
+        - 0
+        - 0
+        - 90
+        translation:
+        - 0
+        - 2
+        - 0
+        scale:
+        - 0.45
+        - 0.45
+        - 0.45
+      gui:
+        rotation:
+        - 0
+        - 90
+        - -45
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.42
+        - 0.42
+        - 0.42
+      fixed:
+        rotation:
+        - 0
+        - 90
+        - -45
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.6
+        - 0.6
+        - 0.6
+      head:
+        rotation:
+        - 0
+        - 90
+        - 0
+        translation:
+        - 0
+        - 4
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+  hero/calib_ft0:
+    type: model
+    model: weapon/first_toll
+    textures:
+      '0':
+        sprite: item/weapon/first_toll_3d
+      particle:
+        sprite: item/weapon/first_toll
+    display:
+      thirdperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      thirdperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      firstperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 25
+        translation:
+        - 1.13
+        - 2.562
+        - 0.898
+        scale:
+        - 0.56
+        - 0.56
+        - 0.56
+      firstperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -25
+        translation:
+        - 1.13
+        - 2.562
+        - 0.898
+        scale:
+        - 0.56
+        - 0.56
+        - 0.56
+      ground:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 2
+        - 0
+        scale:
+        - 0.4
+        - 0.4
+        - 0.4
+      gui:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      head:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 13
+        - 7
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      fixed:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+  hero/calib_ft1:
+    type: model
+    model: weapon/first_toll
+    textures:
+      '0':
+        sprite: item/weapon/first_toll_3d
+      particle:
+        sprite: item/weapon/first_toll
+    display:
+      thirdperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      thirdperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      firstperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 25
+        translation:
+        - 1.13
+        - 2.03
+        - 0.705
+        scale:
+        - 0.46
+        - 0.46
+        - 0.46
+      firstperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -25
+        translation:
+        - 1.13
+        - 2.03
+        - 0.705
+        scale:
+        - 0.46
+        - 0.46
+        - 0.46
+      ground:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 2
+        - 0
+        scale:
+        - 0.4
+        - 0.4
+        - 0.4
+      gui:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      head:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 13
+        - 7
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      fixed:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+  hero/calib_ft2:
+    type: model
+    model: weapon/first_toll
+    textures:
+      '0':
+        sprite: item/weapon/first_toll_3d
+      particle:
+        sprite: item/weapon/first_toll
+    display:
+      thirdperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      thirdperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      firstperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 35
+        translation:
+        - 1.13
+        - 1.782
+        - 0.76
+        scale:
+        - 0.42
+        - 0.42
+        - 0.42
+      firstperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -25
+        translation:
+        - 1.13
+        - 1.782
+        - 0.76
+        scale:
+        - 0.42
+        - 0.42
+        - 0.42
+      ground:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 2
+        - 0
+        scale:
+        - 0.4
+        - 0.4
+        - 0.4
+      gui:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      head:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 13
+        - 7
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      fixed:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+  hero/calib_ft3:
+    type: model
+    model: weapon/first_toll
+    textures:
+      '0':
+        sprite: item/weapon/first_toll_3d
+      particle:
+        sprite: item/weapon/first_toll
+    display:
+      thirdperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      thirdperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -55
+        translation:
+        - 0.0
+        - 3.276
+        - 0.628
+        scale:
+        - 0.72
+        - 0.72
+        - 0.72
+      firstperson_righthand:
+        rotation:
+        - 0
+        - -90
+        - 30
+        translation:
+        - 1.13
+        - 1.578
+        - 0.634
+        scale:
+        - 0.38
+        - 0.38
+        - 0.38
+      firstperson_lefthand:
+        rotation:
+        - 0
+        - 90
+        - -25
+        translation:
+        - 1.13
+        - 1.578
+        - 0.634
+        scale:
+        - 0.38
+        - 0.38
+        - 0.38
+      ground:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 2
+        - 0
+        scale:
+        - 0.4
+        - 0.4
+        - 0.4
+      gui:
+        rotation:
+        - 0
+        - 0
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      head:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 13
+        - 7
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+      fixed:
+        rotation:
+        - 0
+        - 180
+        - 0
+        translation:
+        - 0
+        - 0
+        - 0
+        scale:
+        - 0.8
+        - 0.8
+        - 0.8
+  hero/greatsword_belfry:
+    type: model
+    model: hero/greatsword_belfry
+    textures:
+      '0':
+        sprite: item/hero/3d/greatsword_belfry
+  hero/staff_resonant:
+    type: model
+    model: hero/staff_resonant
+    textures:
+      '0':
+        sprite: item/hero/3d/staff_resonant
+  hero/tome_deep:
+    type: model
+    model: hero/tome_deep
+    textures:
+      '0':
+        sprite: item/hero/3d/tome_deep
+  hero/bellhammer_rustwood:
+    type: model
+    model: hero/bellhammer_rustwood
+    textures:
+      '0':
+        sprite: item/hero/3d/bellhammer_rustwood
+  hero/bellstaff_fields:
+    type: model
+    model: hero/bellstaff_fields
+    textures:
+      '0':
+        sprite: item/hero/3d/bellstaff_fields
+  hero/whip_belfry:
+    type: model
+    model: hero/whip_belfry
+    textures:
+      '0':
+        sprite: item/hero/3d/whip_belfry
+  hero/chain_sickle_deep:
+    type: model
+    model: hero/chain_sickle_deep
+    textures:
+      '0':
+        sprite: item/hero/3d/chain_sickle_deep
+  hero/war_fan_rustwood:
+    type: model
+    model: hero/war_fan_rustwood
+    textures:
+      '0':
+        sprite: item/hero/3d/war_fan_rustwood
+  hero/twin_fans_resonant:
+    type: model
+    model: hero/twin_fans_resonant
+    textures:
+      '0':
+        sprite: item/hero/3d/twin_fans_resonant

@@ -35,7 +35,7 @@ plague_toad:
     - "등에 난 혹이 터지면 녹색 김이 오른다. 늪 아이들은 그 김을 맡으면 말을 더듬게 된다고 겁준다."
 
 ember_ooze:
-  name: 잿물 점액
+  name: 기름 점액
   entity: magma_cube
   size: 3
   level: [56, 66]
@@ -49,7 +49,7 @@ ember_ooze:
     - "타다 남은 종 기름이 엉긴 덩어리. 밟고 지나간 자리에서 한참 연기가 난다."
 
 mire_witch:
-  name: 늪 마녀
+  name: 오두막 마녀
   entity: witch
   level: [58, 68]
   hp: 0.9
@@ -83,7 +83,7 @@ ash_bellringer:
     - "손에 쥔 건 종의 추다. 종은 녹아 없어졌는데 추만 남았다."
 
 ash_crow:
-  name: 잿빛 까마귀
+  name: 검댕 까마귀
   entity: parrot
   level: [57, 67]
   hp: 0.65
@@ -98,7 +98,7 @@ ash_crow:
     - "깃털이 재로 되어 있어서 날갯짓마다 흩날린다. 그런데도 줄지를 않는다."
 
 bog_leech:
-  name: 늪 거머리
+  name: 말거머리
   entity: silverfish
   level: [55, 62]
   hp: 0.8

@@ -190,7 +190,7 @@ tobi:
         - text: "들판까지 태워 줘."
           if: {level: [1, 12]}
           locked: true
-          tooltip: ["<c:muted>속삭이는 들판 길가 신전 앞까지</c:muted>"]
+          tooltip: ["<c:muted>속삭이는 들판 길섶 신전 앞까지</c:muted>"]
           actions: [{teleport: {waystone: fields_wayside}}]
         - text: "들판 소문 있어?"
           goto: rumor
@@ -238,7 +238,7 @@ kasim:
       text: "너무 붙지 마. 두 칸 안에선 채찍이 죽어. 물러서서 끝 거리 재. 그게 다야."
       next: greet
     lasher:
-      text: "뭐? …아, 파공자. 공기를 찢는다고 그렇게 불러. 종이 쩍 하고 깨졌대. 그 소리가 무섭대, 불협체 놈들이."
+      text: "뭐? …아, 파공자. 공기를 찢는다고 그렇게 불러. 종이 깨질 때 쩍 소리가 났대. 불협체 놈들은 그 소리만 들으면 멈칫해."
       next: lasher2
     lasher2:
       text: "난 몰라. 통하니까 쓰는 거지. 묶는 놈이 될지, 벼락 치는 놈이 될지는 서른 넘어서 교관한테 물어."

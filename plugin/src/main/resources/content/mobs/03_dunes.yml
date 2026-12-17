@@ -51,7 +51,7 @@ dune_ghoul:
     - "물통을 쥔 채로 걷는다. 비어 있는 걸 알면서도 놓지 않는다."
 
 sand_breeze:
-  name: 모래바람 정령
+  name: 웃는 회오리
   entity: breeze
   level: [28, 38]
   hp: 0.75
@@ -68,7 +68,7 @@ sand_breeze:
     - "모래 회오리 한가운데 뭔가 웃고 있다. 대상들은 그 웃음이 들리면 낙타를 묶어 둔다."
 
 glass_jackal:
-  name: 유리모래 들개
+  name: 가시털 자칼
   entity: wolf
   level: [26, 34]
   hp: 0.75
@@ -195,4 +195,4 @@ mirror_queen_isera:
           - {id: sunpool, type: ground_zone, element: holy, cooldown: 10, cast: 1.2, radius: 4, duration: 8, interval: 0.5, coefficient: 0.4}
           - {id: shatter, type: enrage, damage_bonus: 0.35, speed_bonus: 0.1}
   lore:
-    - "유리 상회 문서고에는 사구가 굳기 전 이 일대 영주 딸의 이름이 이세라였다는 기록이 있다. 상회는 그 쪽을 불태웠다."
+    - "유리 상회 문서고에 사구가 굳기 전 이 일대 영주 딸 이름이 이세라였다는 기록이 있었다. 지금은 그 장만 찢겨 나가고 없다."

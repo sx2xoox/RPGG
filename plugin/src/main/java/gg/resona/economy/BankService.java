@@ -413,7 +413,9 @@ public final class BankService {
         PlayerSession s = plugin.sessions().active(player);
         if (s == null || amount <= 0) return;
         if (!guard.begin(player.getUniqueId())) return;
-        if (!wallet.withdraw(s, Currency.GOLD, amount, "vault_deposit")) {
+        // moving gold into the account's own vault is not spending: no CURRENCY_SPEND (a deposit / withdraw loop
+        // would farm spend counters otherwise); the vault audit table records the move instead
+        if (!Funds.take(s, Currency.GOLD, amount)) {
             guard.end(player.getUniqueId());
             refuse(player, "funds");
             return;

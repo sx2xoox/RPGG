@@ -8,7 +8,7 @@ wind_feather:
   material: feather
   stack: 64
   sell_value: 2
-  description: [들판의 바람이 머물다 간 깃털., 속삭이는 들판에서 얻는 재료.]
+  description: [바람 센 날 들판에 많이 떨어진다. 화살 깃으로 쓴다., 속삭이는 들판에서 얻는 재료.]
   tags: [material, fields]
 
 echo_rat_pelt:
@@ -118,7 +118,7 @@ silent_ice_core:
   material: quartz
   stack: 64
   sell_value: 24
-  description: [깨뜨려도 아무 소리가 안 난다. 갇힌 소리는 끝내 새어 나오지 않는다., 침묵의 설원에서 얻는 재료.]
+  description: [깨뜨려도 아무 소리가 안 난다. 다 녹으면 그제야 툭 하고 터지는 소리가 난다., 침묵의 설원에서 얻는 재료.]
   tags: [material, tundra]
 
 ash_bell_shard:
@@ -148,7 +148,7 @@ mire_peat:
   material: charcoal
   stack: 64
   sell_value: 22
-  description: [불을 붙이면 낮은 종소리처럼 탄다., 잿빛 늪에서 얻는 재료.]
+  description: [불을 붙이면 연기가 낮게 깔리며 오래 탄다., 잿빛 늪에서 얻는 재료.]
   tags: [material, mire]
 
 void_tendril:
@@ -168,7 +168,7 @@ hollow_dust:
   material: glowstone_dust
   stack: 64
   sell_value: 26
-  description: [어둠 속에서 희미하게 빛을 빨아들인다., 공허 심연에서 얻는 재료.]
+  description: [등불 옆에 뿌리면 불빛이 눈에 띄게 어두워진다., 공허 심연에서 얻는 재료.]
   tags: [material, deep]
 
 abyss_pearl:
@@ -208,5 +208,5 @@ belfry_oil:
   material: honey_bottle
   stack: 64
   sell_value: 60
-  description: [종을 닦던 성유. 아직도 은은한 울림이 배어 있다., 무너진 종탑에서 얻는 재료.]
+  description: [종을 닦던 기름. 손에 묻으면 하루 종일 쇠 냄새가 난다., 무너진 종탑에서 얻는 재료.]
   tags: [material, belfry]

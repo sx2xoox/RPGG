@@ -15,7 +15,7 @@ import java.util.Map;
  * - add_flag: key            (by: N, default 1)
  * - clear_flag: key
  * - give_item: item_id       amount: N   once: flag_key (required)
- * - open: shop               id: weapons (any further keys are passed to the hook)
+ * - open: shop               id: outfitter (any further keys are passed to the hook)
  * - quest_accept: quest_id
  * - quest_turnin: quest_id
  * - teleport: {anchor: lighthouse} | {waystone: fields_wayside}

@@ -6,7 +6,6 @@ items:
   armor/heavy_helmet_fields: {texture: {sprite: item/armor/heavy_helmet_fields}}
   armor/heavy_helmet_rustwood: {texture: {sprite: item/armor/heavy_helmet_rustwood}}
   armor/heavy_helmet_dunes: {texture: {sprite: item/armor/heavy_helmet_dunes}}
-  armor/heavy_helmet_tundra: {texture: {sprite: item/armor/heavy_helmet_tundra}}
   armor/heavy_helmet_mire: {texture: {sprite: item/armor/heavy_helmet_mire}}
   armor/heavy_helmet_deep: {texture: {sprite: item/armor/heavy_helmet_deep}}
   armor/heavy_helmet_belfry: {texture: {sprite: item/armor/heavy_helmet_belfry}}
@@ -66,11 +65,9 @@ items:
   armor/light_boots_deep: {texture: {sprite: item/armor/light_boots_deep}}
   armor/light_boots_belfry: {texture: {sprite: item/armor/light_boots_belfry}}
   armor/light_boots_resonant: {texture: {sprite: item/armor/light_boots_resonant}}
-  armor/light_helmet_tundra: {texture: {sprite: item/armor/light_helmet_tundra}}
   armor/robe_helmet_fields: {texture: {sprite: item/armor/robe_helmet_fields}}
   armor/robe_helmet_rustwood: {texture: {sprite: item/armor/robe_helmet_rustwood}}
   armor/robe_helmet_dunes: {texture: {sprite: item/armor/robe_helmet_dunes}}
-  armor/robe_helmet_tundra: {texture: {sprite: item/armor/robe_helmet_tundra}}
   armor/robe_helmet_mire: {texture: {sprite: item/armor/robe_helmet_mire}}
   armor/robe_helmet_deep: {texture: {sprite: item/armor/robe_helmet_deep}}
   armor/robe_helmet_belfry: {texture: {sprite: item/armor/robe_helmet_belfry}}

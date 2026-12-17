@@ -4,8 +4,8 @@
 
 cnt_holy_toll:
   class: cantor
-  name: 신성한 울림
-  flavor: 종소리에 신성한 힘을 실어 울린다.
+  name: 맑은 종소리
+  flavor: 종을 칠 때마다 소리가 더 맑고 멀리 간다.
   category: offense
   tier: 1
   column: 0
@@ -69,7 +69,7 @@ cnt_blessing_lore:
 
 cnt_bell_resonance:
   class: cantor
-  name: 종의 공명
+  name: 귀울림
   flavor: 기절한 적은 종소리에 더 크게 흔들린다.
   category: mastery
   tier: 3
@@ -84,7 +84,7 @@ cnt_bell_resonance:
 cnt_divine_strike:
   class: cantor
   name: 신성한 일격
-  flavor: 치명타에 신성한 빛이 터진다.
+  flavor: 치명타가 터질 때 빛이 함께 번쩍인다.
   category: offense
   tier: 3
   column: 2
@@ -108,8 +108,8 @@ cnt_guardian_prayer:
 
 cnt_echo:
   class: cantor
-  name: 메아리
-  flavor: 기술이 적중할 때 울림 일부가 공명으로 돌아온다.
+  name: 본전 찾기
+  flavor: 기술이 맞을 때마다 쓴 공명력 일부를 돌려받는다.
   category: utility
   tier: 4
   column: 1
@@ -169,7 +169,7 @@ cnt_ringing_hammer:
 cnt_temperance:
   class: cantor
   name: 절제
-  flavor: 필요한 만큼만 공명을 쓴다.
+  flavor: 종은 세게 친다고 멀리 가지 않는다.
   category: utility
   tier: 5
   column: 4
@@ -194,7 +194,7 @@ cnt_hammering:
 
 cnt_holy_mail:
   class: cantor
-  name: 신성 갑주
+  name: 축문 갑옷
   flavor: 갑옷의 이음새마다 축복을 새긴다.
   category: defense
   tier: 6
@@ -220,7 +220,7 @@ cnt_chain_judgment:
 
 cnt_spreading_toll:
   class: cantor
-  name: 퍼지는 울림
+  name: 번지는 소리
   flavor: 광역 울림이 더 멀리 퍼진다.
   category: offense
   tier: 7
@@ -233,7 +233,7 @@ cnt_spreading_toll:
 
 cnt_life_bell:
   class: cantor
-  name: 생명의 종
+  name: 명줄 잇기
   flavor: 적을 쓰러뜨리면 종소리가 상처를 아물게 한다.
   category: defense
   tier: 7
@@ -260,8 +260,8 @@ cnt_holy_power:
 
 cnt_great_bell:
   class: cantor
-  name: 대종 숙련
-  flavor: 대종의 울림이 더 멀리 퍼진다.
+  name: 종줄 당기기
+  flavor: 하늘 종 소리가 더 멀리 퍼진다.
   category: mastery
   tier: 8
   column: 3
@@ -276,7 +276,7 @@ cnt_great_bell:
 
 cnt_eye_of_judgment:
   class: cantor
-  name: 심판의 눈
+  name: 매서운 눈
   flavor: 기술의 치명타가 죄를 정확히 꿰뚫는다.
   category: offense
   tier: 9
@@ -290,7 +290,7 @@ cnt_eye_of_judgment:
 
 cnt_eternal_hymn:
   class: cantor
-  name: 영원한 찬가
+  name: 짧은 쉼표
   flavor: 찬가 사이의 간격이 좁아진다.
   category: utility
   tier: 9
@@ -303,7 +303,7 @@ cnt_eternal_hymn:
 cnt_martyr:
   class: cantor
   name: 순교자
-  flavor: 상처 입을수록 신성한 분노가 타오른다.
+  flavor: 다칠수록 독기가 오른다.
   category: keystone
   tier: 10
   column: 1
@@ -316,8 +316,8 @@ cnt_martyr:
 
 cnt_holy_wrath:
   class: cantor
-  name: 성스러운 분노
-  flavor: 신성한 공명을 완전히 다룬다.
+  name: 의로운 분노
+  flavor: 오래 참아 온 화가 종망치 끝에서 터진다.
   category: keystone
   tier: 10
   column: 3
@@ -345,7 +345,7 @@ hym_overflowing_grace:
   class: cantor
   spec: hymnist
   name: 넘치는 은총
-  flavor: 치유가 더 깊이 스민다.
+  flavor: 한 번의 치유로 더 많이 아문다.
   category: defense
   tier: 1
   column: 1
@@ -358,7 +358,7 @@ hym_overflowing_grace:
 hym_endless_hymn:
   class: cantor
   spec: hymnist
-  name: 끝없는 찬가
+  name: 한 곡 더
   flavor: 찬가를 더 자주 부른다.
   category: utility
   tier: 2
@@ -372,7 +372,7 @@ hym_endless_hymn:
 hym_grace_resonance:
   class: cantor
   spec: hymnist
-  name: 은총의 공명
+  name: 목 아끼기
   flavor: 찬가에 드는 공명이 줄어든다.
   category: utility
   tier: 2
@@ -386,7 +386,7 @@ hym_song_of_life:
   class: cantor
   spec: hymnist
   name: 생명의 노래
-  flavor: 빛의 합창이 적에게 닿으면 자신에게 재생이 깃든다.
+  flavor: 대합창이 적에게 닿을 때마다 내 상처도 조금씩 아문다.
   category: keystone
   tier: 3
   column: 0
@@ -402,7 +402,7 @@ hym_song_of_life:
 hym_guarding_hymn:
   class: cantor
   spec: hymnist
-  name: 수호의 찬가
+  name: 버티는 노래
   flavor: 찬가가 자신을 감싸 받는 피해를 줄인다.
   category: keystone
   tier: 3
@@ -430,7 +430,7 @@ jud_judgment_lore:
 jud_holy_hammer:
   class: cantor
   spec: judicator
-  name: 신성한 망치
+  name: 판사봉
   flavor: 기본 공격에 심판의 무게를 싣는다.
   category: offense
   tier: 1
@@ -472,7 +472,7 @@ jud_weight_of_sin:
 jud_repeated_verdict:
   class: cantor
   spec: judicator
-  name: 연속 판결
+  name: 즉결 처분
   flavor: 기본 공격의 치명타가 판결을 앞당긴다.
   category: keystone
   tier: 3
@@ -506,7 +506,7 @@ syn_cnt_bell_smite:
   class: cantor
   synergy: true
   name: 종과 망치
-  flavor: 심판의 종에 기절한 적을 성스러운 일격으로 내리친다.
+  flavor: 심판의 종에 기절한 적을 신성 강타로 내리친다.
   category: synergy
   tier: 1
   column: 0
@@ -520,8 +520,8 @@ syn_cnt_bell_smite:
 syn_cnt_echo_hymn:
   class: cantor
   synergy: true
-  name: 메아리 찬가
-  flavor: 공명 찬가로 끓어오른 울림이 메아리 파동에 실린다.
+  name: 찬가와 파동
+  flavor: 공명 찬가로 달아오른 목청이 울림 파동에 그대로 실린다.
   category: synergy
   tier: 1
   column: 2
@@ -535,8 +535,8 @@ syn_cnt_echo_hymn:
 syn_cnt_guardian_bell:
   class: cantor
   synergy: true
-  name: 수호의 종
-  flavor: 보호의 울림이 감싼 몸은 수호 토템의 울림을 받아 더 단단해진다.
+  name: 가호와 종탑
+  flavor: 가호를 두른 채 수호 종탑 곁에 서면 몸이 더 단단해진다.
   category: synergy
   tier: 1
   column: 4

@@ -2,8 +2,8 @@
 # A level-12 requirement keeps rustwood gear away from characters who could not equip it.
 
 outfitter:
-  name: 무구상 하브론
-  greeting: 쓸 만한 것부터 고르게. 좋은 건 들판이 알아서 내줄 테니.
+  # 무기상 가론(shop:outfitter)과 방어구상 에미(shop:outfitter/armor)가 함께 쓰는 진열대. 인사말은 각자 대화에 있다.
+  name: 항구 시장 무구점
   sell_rate: 1.0
   categories:
     weapons:

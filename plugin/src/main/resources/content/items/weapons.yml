@@ -76,7 +76,7 @@ greatsword_deep:
   sell_value: 12
   implicits: [implicit_greatsword]
   random_drop: true
-  flavor: 칼날 너머로 아무것도 비치지 않는다.
+  flavor: 심연 바닥에서 캐 온 쇠로 벼렸다. 아무리 갈아도 광이 안 난다.
   tags: [weapon, deep]
 
 greatsword_belfry:
@@ -245,7 +245,7 @@ staff_dunes:
   sell_value: 12
   implicits: [implicit_staff]
   random_drop: true
-  flavor: 빛을 일곱 갈래로 나누는 프리즘이 박혀 있다.
+  flavor: 유리 장인들이 깎다가 흠이 나서 버린 프리즘을 주워 박았다. 그래서 값이 싸다.
   tags: [weapon, dunes]
 
 staff_tundra:
@@ -258,7 +258,7 @@ staff_tundra:
   sell_value: 12
   implicits: [implicit_staff]
   random_drop: true
-  flavor: 수정 속에 갇힌 소리가 가끔 속삭인다.
+  flavor: 수정 속에 갇혀 있던 소리가 가끔 혼자 새어 나온다. 대개는 누가 기침하는 소리다.
   tags: [weapon, tundra]
 
 staff_mire:
@@ -271,7 +271,7 @@ staff_mire:
   sell_value: 12
   implicits: [implicit_staff]
   random_drop: true
-  flavor: 꺼지지 않는 재불꽃이 지팡이 끝에서 일렁인다.
+  flavor: 끝에 늪 이탄 덩이를 박아 태운다. 반나절마다 갈아 끼워야 하고, 옷에 냄새가 밴다.
   tags: [weapon, mire]
 
 staff_deep:
@@ -375,7 +375,7 @@ bellhammer_mire:
   sell_value: 12
   implicits: [implicit_bellhammer]
   random_drop: true
-  flavor: 타 버린 종소리가 아직 망치 속에 남아 있다.
+  flavor: 불탄 종루에서 주운 종 머리에 자루만 새로 박았다. 치면 쉰 소리가 난다.
   tags: [weapon, mire]
 
 bellhammer_deep:
@@ -392,7 +392,7 @@ bellhammer_deep:
   tags: [weapon, deep]
 
 bellhammer_belfry:
-  name: 종탑 심판 망치
+  name: 판관 망치
   category: weapon
   weapon_type: bellhammer
   item_level: [85, 99]
@@ -401,7 +401,7 @@ bellhammer_belfry:
   sell_value: 12
   implicits: [implicit_bellhammer]
   random_drop: true
-  flavor: 종탑의 심판은 언제나 한 번의 종소리로 끝났다.
+  flavor: 종탑 재판에서 판결을 내릴 때 치던 망치. 한 번이면 방면, 두 번이면 교수대였다.
   tags: [weapon, belfry]
 
 bellhammer_resonant:

@@ -239,7 +239,7 @@ item:
       gems:
         - "<c:muted>장비 선택 후 보석 클릭: 빈 홈에 장착 준비</c:muted>"
         - "<c:muted>장착된 보석 클릭: 회수 준비 (골드 소모, 보석 보존)</c:muted>"
-        - "<c:muted>송곳 클릭: 홈 개방 준비 (공명 송곳·골드·공명편)</c:muted>"
+        - "<c:muted>송곳 클릭: 홈 개방 준비 (송곳·골드·공명편)</c:muted>"
         - "<c:muted>준비한 작업은 가운데 실행 버튼으로 확정한다.</c:muted>"
         - ""
         - "<c:muted>장비 없이 보석 클릭: 같은 보석 3개를 다음 등급으로 합성</c:muted>"
@@ -355,7 +355,7 @@ item:
         - "<c:dim>인벤토리의 보석을 클릭해 장착 준비</c:dim>"
       socket_closed: "<c:muted><index>번 홈</c:muted> <c:dim>· 미개방</c:dim>"
       socket_closed_lore:
-        - "<c:dim>공명 송곳으로 개방 가능</c:dim>"
+        - "<c:dim>송곳으로 개방 가능</c:dim>"
       socket_unavailable: "<c:dim>사용할 수 없는 홈</c:dim>"
       socket_cap: "<c:dim>이 장비의 최대 홈 <cap>개</c:dim>"
       open_title: "<c:muted>홈</c:muted> <c:text><count>/<cap></c:text>"
@@ -376,7 +376,7 @@ item:
         - "<c:muted>보석을 빼서 인벤토리로 돌려받음</c:muted>"
       open: "<c:primary>홈 개방</c:primary>"
       open_lore:
-        - "<c:muted>공명 송곳 1개로 새 홈 개방</c:muted>"
+        - "<c:muted>송곳 1개로 새 홈 개방</c:muted>"
       combine_input: "<c:muted>합성 재료</c:muted> <c:dim>· 3개</c:dim>"
       combine_missing: "<c:dim>재료 부족</c:dim>"
       combine: "<c:secondary>보석 합성</c:secondary>"

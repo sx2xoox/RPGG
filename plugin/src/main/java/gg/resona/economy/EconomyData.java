@@ -39,6 +39,12 @@ public final class EconomyData {
 
     public static final class Buyback {
         public List<Sold> items = new ArrayList<>();
+        /**
+         * Stacks recently bought back (newest first; {@link Sold#soldAt} = buyback time). Selling one of them again pays
+         * the gold but does not count as an earning or a vendor sale, so a sell / buy back loop cannot farm
+         * {@code CURRENCY_EARN} / {@code SHOP_SELL} progress.
+         */
+        public List<Sold> rebought = new ArrayList<>();
     }
 
     public static final class Sold {

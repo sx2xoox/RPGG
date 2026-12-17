@@ -115,7 +115,7 @@ relic_dunes:
   implicits: [implicit_relic]
   random_drop: true
   drop_weight: 3
-  flavor: 들여다보면 같은 풍경이 일곱 번 보인다.
+  flavor: 들여다보면 풍경이 여러 겹으로 보인다. 오래 보면 멀미가 난다.
   tags: [relic, dunes]
 
 ring_tundra:

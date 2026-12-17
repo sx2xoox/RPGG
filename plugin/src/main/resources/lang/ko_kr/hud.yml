@@ -126,7 +126,7 @@ hud:
   # /rpghud demo 예시 문구
   demo:
     quest: "<c:warning>퀘스트 갱신</c:warning> <c:text>메아리 들쥐 처치 5/8</c:text>"
-    loot: "<c:text>+</c:text> <c:legendary>전설</c:legendary> <c:legendary>첫 새벽의 울림</c:legendary>"
+    loot: "<c:text>+</c:text> <c:legendary>전설</c:legendary> <c:legendary>새벽 종</c:legendary>"
     level: "<c:success>레벨 상승</c:success> <c:text>Lv.12</c:text>"
     tracker_1: "<c:legendary>메아리 들쥐 소탕</c:legendary>"
     tracker_2: "<c:muted> · 메아리 들쥐 처치</c:muted> <c:text>5/8</c:text>"

@@ -1,5 +1,5 @@
 # RESONA - 루멘 항구 시장 NPC 대화. 형식: docs/modules/npc.md §3.2
-# 상점: open: shop, id: <상점 id> (economy 모듈). 대사 한 마디는 1~3문장, 말투는 npcs/*.yml voice 카드.
+# 상점: open: shop, id: <content/shops 상점 id> (economy 모듈). 대사 한 마디는 1~3문장, 말투는 npcs/*.yml voice 카드.
 
 # ---------------------------------------------------------------- 무기상 가론 (퉁명 반말)
 garon:
@@ -16,7 +16,7 @@ garon:
       extensions: true
       choices:
         - text: "무기 좀 보여 줘."
-          actions: [{open: shop, id: weapons}]
+          actions: [{open: shop, id: outfitter}]
         - text: "요즘 쓸 만한 건?"
           goto: advice
         - text: "<c:muted>구경만 할게.</c:muted>"
@@ -66,7 +66,7 @@ emi:
       extensions: true
       choices:
         - text: "갑옷 보여 줘."
-          actions: [{open: shop, id: armor}]
+          actions: [{open: shop, id: outfitter}]
         - text: "갑옷은 뭘 골라야 해?"
           goto: advice
         - text: "<c:muted>다음에 올게.</c:muted>"
@@ -97,14 +97,14 @@ pio:
     - greet
   nodes:
     first:
-      text: "아, 손님이다. 어서 와요. 회복약은 왼쪽, 마나 물약은 오른쪽이에요. 가운데 건 실험 중이니까 만지지 말고요."
+      text: "아, 손님이다. 어서 와요. 회복약은 왼쪽, 공명력 물약은 오른쪽이에요. 가운데 건 실험 중이니까 만지지 말고요."
       next: greet
     greet:
       text: "오늘 회복약은 쓴맛을 3할 줄였어요. 스승님 거보다요. 아, 스승님은 이 얘기 모르셔야 해요."
       extensions: true
       choices:
         - text: "물약 보여 줘."
-          actions: [{open: shop, id: potions}]
+          actions: [{open: shop, id: apothecary}]
         - text: "왜 순례단에서 나왔어?"
           goto: exiled
         - text: "<c:muted>또 올게.</c:muted>"
@@ -117,7 +117,7 @@ pio:
         - text: "그 가루 아직 있어?"
           goto: powder
         - text: "물약이나 보여 줘."
-          actions: [{open: shop, id: potions}]
+          actions: [{open: shop, id: apothecary}]
     powder:
       text: "있으면 팔았겠죠. 상회에서 공명편은 장부에 다 달아 놔요. 몰래 쓰다 걸리면 저 이번엔 항구에서도 쫓겨나요."
       next: greet
@@ -133,11 +133,11 @@ ben:
       text: "어이, 이 친구야. 처음 보는 얼굴인데 나침반 하나 안 필요해? 북쪽만 가리키는 아주 성실한 놈이야."
       next: greet
     greet:
-      text: "밧줄, 횃불, 도시락통. 바다에서 쓰던 건 땅에서도 다 쓸모 있어. 땅이 덜 흔들릴 뿐이지."
+      text: "밧줄, 횃불, 숫돌. 대장간 가는 손님들 때문에 주문서랑 원석도 떼다 놨어. 바다에서 쓰던 건 땅에서도 다 쓸모 있어. 땅이 덜 흔들릴 뿐이지."
       extensions: true
       choices:
         - text: "물건 좀 보자."
-          actions: [{open: shop, id: general}]
+          actions: [{open: shop, id: forge_supplier}]
         - text: "나침반은 왜 그렇게 많아?"
           goto: compass
         - text: "<c:muted>됐어, 다음에.</c:muted>"
@@ -147,8 +147,8 @@ ben:
     compass2:
       text: "근데 웃긴 게 뭔지 알아? 무너진 종탑 쪽으로 들고 가면 바늘이 빙빙 돈대. 북쪽이 어딘지 모르겠다는 거지. 나도 들은 얘기야."
       choices:
-        - text: "하나 살게."
-          actions: [{open: shop, id: general}]
+        - text: "나침반 말고 딴 거나 보자."
+          actions: [{open: shop, id: forge_supplier}]
         - text: "<c:muted>사모님한테 안부 전해.</c:muted>"
 
 # ---------------------------------------------------------------- 거래소 관리인 라힘 (유리 상회, 능청 반말)
@@ -219,10 +219,17 @@ masa:
       extensions: true
       choices:
         - text: "먹을 것 좀 보여 줘."
-          actions: [{open: shop, id: provisions}]
+          goto: food
         - text: "들판 친정은 괜찮아?"
           goto: family
         - text: "<c:muted>잘 먹고 다닐게.</c:muted>"
+    food:
+      text: "도시락은 새벽 배 손님들이 다 쓸어 갔슈. 약초 달인 건 좀 남았는디, 그거라도 볼라유?"
+      choices:
+        - text: "그거라도 보여 줘."
+          actions: [{open: shop, id: apothecary}]
+        - text: "<c:muted>내일 다시 올게.</c:muted>"
+          goto: greet
     family:
       text: "작년엔 들쥐 떼가 밀을 다 갉아먹었슈. 올해는 오빠가 허수아비를 열셋이나 세웠는디, 그게 아침마다 바다 쪽을 보고 있대유."
       next: family2

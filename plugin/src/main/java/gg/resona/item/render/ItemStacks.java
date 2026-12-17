@@ -44,10 +44,37 @@ public final class ItemStacks {
     }
 
     public static void apply(ItemStack s, ItemDef def, Rarity rarity, int enhance, Component name, List<Component> lore) {
+        apply(s, def, rarity, enhance, name, lore, null);
+    }
+
+    /**
+     * Item model of a stack rendered for a holder of class {@code classId} (null = generic): armor uses the
+     * pack's {@code <model>__<class>} variant when there is one.
+     */
+    public static String model(ItemDef def, String classId) {
+        if (def.slot() == null || !def.slot().isArmor()) return def.model();
+        return ItemModels.classModel(def.model(), classId);
+    }
+
+    /**
+     * Equipment asset of an armor stack rendered for a holder of class {@code classId}: the pack's
+     * {@code <asset>__<class>} variant when there is one; null for a 3D head item (no asset: the client then
+     * draws the helmet's item model on the head instead of an armor texture).
+     */
+    public static String equipmentAsset(ItemDef def, String classId) {
+        if (def.equipmentAsset() == null) return null;
+        if (def.slot() == EquipSlot.HELMET && ItemModels.isHeadModel(model(def, classId))) return null;
+        return ItemModels.classAsset(def.equipmentAsset(), classId);
+    }
+
+    /** As {@link #apply(ItemStack, ItemDef, Rarity, int, Component, List)}; {@code holderClass} picks class variants. */
+    public static void apply(ItemStack s, ItemDef def, Rarity rarity, int enhance, Component name, List<Component> lore,
+                             String holderClass) {
         s.unsetData(DataComponentTypes.CUSTOM_NAME);
         s.setData(DataComponentTypes.ITEM_NAME, name);
         s.setData(DataComponentTypes.LORE, ItemLore.lore(lore));
-        if (ItemModels.usable(def.model())) s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", def.model()));
+        String model = model(def, holderClass);
+        if (ItemModels.usable(model)) s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", model));
         else s.resetData(DataComponentTypes.ITEM_MODEL); // carrier's vanilla model until the pack ships one (unset would leave no model at all)
         s.setData(DataComponentTypes.TOOLTIP_STYLE, Key.key("resona", def.setId() != null ? "set" : rarity.id()));
         s.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().hiddenComponents(HIDDEN).build());
@@ -67,8 +94,10 @@ public final class ItemStacks {
         s.unsetData(DataComponentTypes.GLIDER);
 
         if (def.slot() != null && def.slot().isArmor() && def.equipmentAsset() != null) {
-            s.setData(DataComponentTypes.EQUIPPABLE, Equippable.equippable(bukkitSlot(def.slot()))
-                    .assetId(Key.key("resona", def.equipmentAsset()))
+            String asset = equipmentAsset(def, holderClass);
+            Equippable.Builder eq = Equippable.equippable(bukkitSlot(def.slot()));
+            if (asset != null) eq.assetId(Key.key("resona", asset));
+            s.setData(DataComponentTypes.EQUIPPABLE, eq
                     .equipSound(equipSound(def.armorType()))
                     .dispensable(false)
                     .damageOnHurt(false)

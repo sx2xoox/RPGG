@@ -169,11 +169,11 @@ twin_fans_mire:
   sell_value: 12
   implicits: [implicit_twin_fans]
   random_drop: true
-  flavor: 불씨를 머금은 비단. 던질 때 꼬리처럼 재가 날린다.
+  flavor: 늪 사람들은 장례 때 불씨를 비단에 싸서 옮긴다. 그 비단으로 만든 부채라 던지면 재가 꼬리처럼 날린다.
   tags: [weapon, mire]
 
 twin_fans_deep:
-  name: 눈먼고기 비늘 쌍선
+  name: 눈먼 고기 비늘 쌍선
   category: weapon
   weapon_type: twin_fans
   item_level: [70, 84]

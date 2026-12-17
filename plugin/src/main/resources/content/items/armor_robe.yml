@@ -114,7 +114,7 @@ robe_boots_rustwood:
   tags: [armor, rustwood]
 
 robe_helmet_dunes:
-  name: 프리즘 학자의 고깔
+  name: 점술가의 고깔
   category: armor
   slot: helmet
   armor_type: robe
@@ -128,7 +128,7 @@ robe_helmet_dunes:
   tags: [armor, dunes]
 
 robe_chest_dunes:
-  name: 프리즘 학자의 로브
+  name: 점술가의 로브
   category: armor
   slot: chest
   armor_type: robe
@@ -142,7 +142,7 @@ robe_chest_dunes:
   tags: [armor, dunes]
 
 robe_legs_dunes:
-  name: 프리즘 학자의 하의
+  name: 점술가의 하의
   category: armor
   slot: legs
   armor_type: robe
@@ -156,7 +156,7 @@ robe_legs_dunes:
   tags: [armor, dunes]
 
 robe_boots_dunes:
-  name: 프리즘 학자의 신발
+  name: 점술가의 신발
   category: armor
   slot: boots
   armor_type: robe

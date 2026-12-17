@@ -4,7 +4,7 @@
 mythic_resonance:
   kind: unique
   stat: skill_damage_percent
-  name: 공명 증폭
+  name: 갈고닦은 솜씨
   weights: {any: 10}
   tiers:
   - {ilvl: 60, min: 0.075, max: 0.09}
@@ -16,7 +16,7 @@ mythic_resonance:
 mythic_echo:
   kind: unique
   stat: crit_damage
-  name: 메아리 일격
+  name: 급소 노림
   weights: {any: 10}
   tiers:
   - {ilvl: 60, min: 0.2, max: 0.24}
@@ -40,7 +40,7 @@ mythic_bulwark:
 mythic_vigor:
   kind: unique
   stat: health_percent
-  name: 생명의 울림
+  name: 질긴 목숨
   weights: {any: 10}
   tiers:
   - {ilvl: 60, min: 0.075, max: 0.09}
@@ -52,7 +52,7 @@ mythic_vigor:
 mythic_haste:
   kind: unique
   stat: cooldown_reduction
-  name: 시간 왜곡
+  name: 바쁜 손
   weights: {any: 10}
   tiers:
   - {ilvl: 60, min: 0.05, max: 0.06}
@@ -64,7 +64,7 @@ mythic_haste:
 mythic_fortune:
   kind: unique
   stat: item_find
-  name: 행운의 종소리
+  name: 굴러온 복
   weights: {any: 10}
   tiers:
   - {ilvl: 60, min: 0.15, max: 0.18}
@@ -76,7 +76,7 @@ mythic_fortune:
 mythic_ruin:
   kind: unique
   stat: damage_percent
-  name: 파멸의 화음
+  name: 무지막지
   weights: {any: 10}
   tiers:
   - {ilvl: 60, min: 0.075, max: 0.09}

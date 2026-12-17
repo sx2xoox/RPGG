@@ -456,7 +456,7 @@ STATES = {
         status_split="none",
         markers=[(350, "hud.compass.quest")],
         boss=("적막왕 벨카르", 0.21, [(0.75, False), (0.5, False), (0.25, False)], True),
-        toast=("loot", "전설 획득: 첫 새벽의 울림"),
+        toast=("loot", "전설 획득: 새벽 종"),
         mob=("Lv 88  심연 사제", 0.85, "rare"),
     ),
 }

@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: SkillsFx86910
+  username: SkillsFx74392
 server:
   op: true
 steps:
@@ -110,22 +110,30 @@ steps:
 - wait: 2
 - clear_chat
 - server:
-  - tellraw {player} [{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "}]
-  - tellraw {player} [{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "}]
-  - tellraw {player} [{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "}]
-  - tellraw {player} [{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:" "},{text:"",font:"resona:icons"},{text:"
-    "}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
+  - tellraw {player} [{text:""},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:"
+    ",font:"minecraft:default"},{text:"",font:"resona:icons"},{text:" ",font:"minecraft:default"}]
 - wait: 1
 - screenshot: glyphs_chat
 - key: e
@@ -145,8 +153,14 @@ steps:
   - rpgclass setspec {player} breaker
   - clear {player}
   - kill @e[tag=sfx_qa]
-  - execute as {player} run rpgcombat dummy remove
   - tp {player} 6008 100 6012 180 0
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
 - wait: 1.5
 - server:
   - execute as {player} run rpgcombat dummy spawn 90
@@ -314,8 +328,14 @@ steps:
   - rpgclass setspec {player} trapper
   - clear {player}
   - kill @e[tag=sfx_qa]
-  - execute as {player} run rpgcombat dummy remove
   - tp {player} 6008 100 6012 180 0
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
 - wait: 1.5
 - server:
   - execute as {player} run rpgcombat dummy spawn 90
@@ -494,8 +514,14 @@ steps:
   - rpgclass setspec {player} chronomancer
   - clear {player}
   - kill @e[tag=sfx_qa]
-  - execute as {player} run rpgcombat dummy remove
   - tp {player} 6008 100 6012 180 0
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
 - wait: 1.5
 - server:
   - execute as {player} run rpgcombat dummy spawn 90
@@ -683,8 +709,14 @@ steps:
   - rpgclass setspec {player} judicator
   - clear {player}
   - kill @e[tag=sfx_qa]
-  - execute as {player} run rpgcombat dummy remove
   - tp {player} 6008 100 6012 180 0
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
 - wait: 1.5
 - server:
   - execute as {player} run rpgcombat dummy spawn 90
@@ -853,6 +885,12 @@ steps:
 - wait: 1
 - server:
   - kill @e[tag=sfx_qa]
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
   - execute as {player} run rpgcombat dummy remove
   - gamemode creative {player}
   - clear {player}

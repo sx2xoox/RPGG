@@ -80,6 +80,10 @@ equipment:
   tundra_heavy:
     humanoid: {sprite: equipment/tundra_heavy}
     humanoid_leggings: {sprite: equipment/tundra_heavy_legs}
+  tundra_heavy__cantor:
+    humanoid: {sprite: equipment/tundra_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/tundra_heavy__cantor_legs}
+    wings: {sprite: equipment/tundra_heavy__cantor_wings}
   tundra_light:
     humanoid: {sprite: equipment/tundra_light}
     humanoid_leggings: {sprite: equipment/tundra_light_legs}

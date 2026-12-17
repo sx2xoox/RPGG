@@ -96,7 +96,7 @@ hollow_boar:
     - "심연 가장자리에서 떨어진 짐승이 다시 기어 올라온 것. 그 사이 뭘 먹었는지는 모른다."
 
 abyss_archer:
-  name: 심연 궁수
+  name: 갱도 궁수
   entity: skeleton
   level: [76, 85]
   hp: 0.85

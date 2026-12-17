@@ -447,7 +447,7 @@ forge: {...}   # §10.6
 | `gui/slot_locked` | 1 | 자물쇠(캐릭터 미선택) |
 | `gui/equipment_stats` | 1 | 능력치 요약 버튼(두루마리 + 저울) |
 | `gui/info` | 1 | 안내 버튼(금 테두리 `?`) |
-| `gem/<ruby\|sapphire\|topaz\|emerald\|amethyst\|diamond>_<1..10>` | 60 | 보석. 계열 색: 루비 `fire` 적색, 사파이어 `frost` 청색, 토파즈 `lightning` 황색, 에메랄드 `uncommon` 녹색, 자수정 `void` 보라, 다이아몬드 `holy` 백금. 등급 진행: 1 깨진 조각(무광, 금 간 모서리) → 2 금 간 원석 → 3 흐린 원석 → 4 작은 컷 → 5 표준 컷 → 6 정제된 다면 컷 → 7 빛나는(하이라이트 2점) → 8 무결점(큰 다면 + 반짝임) → 9 왕실(금 물림 받침) → 10 노래하는(금 받침 + 청록 울림 고리 + 은은한 빛). 운반체: redstone, prismarine_crystals, glowstone_dust, emerald, amethyst_shard, diamond |
+| `gem/<ruby\|sapphire\|topaz\|emerald\|amethyst\|diamond>_<1..10>` | 60 | 보석. 계열 색: 루비 `fire` 적색, 사파이어 `frost` 청색, 토파즈 `lightning` 황색, 에메랄드 `uncommon` 녹색, 자수정 `void` 보라, 다이아몬드 `holy` 백금. 등급 진행: 1 깨진 조각(무광, 금 간 모서리) → 2 금 간 원석 → 3 흐린 원석 → 4 작은 컷 → 5 표준 컷 → 6 다듬은 다면 컷 → 7 빛나는(하이라이트 2점) → 8 무결점(큰 다면 + 반짝임) → 9 왕실(금 물림 받침) → 10 노래하는(금 받침 + 청록 울림 고리 + 은은한 빛). 운반체: redstone, prismarine_crystals, glowstone_dust, emerald, amethyst_shard, diamond |
 | `scroll/protection` | 1 | 보호 주문서: 말린 양피지 + `steel` 방패 밀랍 인장 |
 | `scroll/blessing` | 1 | 축복 주문서: 말린 양피지 + `gold` 종 인장 + `holy` 빛 |
 | `material/resonant_drill` | 1 | 공명 송곳: 놋쇠 손잡이 송곳, 끝에 `cyan` 공명 결정 |

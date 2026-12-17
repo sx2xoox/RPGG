@@ -298,6 +298,11 @@ public final class NpcValidator {
     }
 
     /** Plain text of a MiniMessage string with placeholders filled by sample values. */
+    /** {@link #plain} for tests outside this package. */
+    public static String plainForTest(String mm) {
+        return plain(mm);
+    }
+
     static String plain(String mm) {
         if (mm == null) return "";
         String s = mm.replace("<player>", SAMPLE_NAME).replace("<newline>", "\n");

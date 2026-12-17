@@ -1,0 +1,28 @@
+# Hero armor 3D helmets (tools/pack/art/armor_hero.py, docs/ART.md "방어구 디자인 언어"). Each helmet is
+# the flat 16x16 inventory icon everywhere except the 'head' display context, where it is a 3D model
+# (resourcepack/models/armor_hero/). The plugin drops the equippable asset_id for these helmets.
+items:
+  armor/heavy_helmet_tundra:
+    type: model
+    model: armor_hero/heavy_helmet_tundra
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_tundra}}
+    icon: {sprite: item/armor/heavy_helmet_tundra}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_tundra__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_tundra__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_tundra__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_tundra__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_tundra:
+    type: model
+    model: armor_hero/light_helmet_tundra
+    textures: {"0": {sprite: item/armor_hero/light_helmet_tundra}}
+    icon: {sprite: item/armor/light_helmet_tundra}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_tundra:
+    type: model
+    model: armor_hero/robe_helmet_tundra
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_tundra}}
+    icon: {sprite: item/armor/robe_helmet_tundra}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]

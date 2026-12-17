@@ -10,7 +10,7 @@ lumen_plaza:
   map_slot: 40
   starter: true
   description:
-    - 처음 공명시키는 신전. 귀환 지점의 기본값.
+    - 처음 공명시키는 신전. 따로 정하지 않으면 쓰러졌을 때 여기서 깨어난다.
 
 fields_wayside:
   name: 길섶 신전
@@ -36,7 +36,7 @@ rustwood_gate:
   map_slot: 19
 
 rustwood_cog_hollow:
-  name: 톱니 우묵지 신전
+  name: 톱니 구렁 신전
   zone: rustwood
   location: [520, 330]
   facing: west
@@ -85,7 +85,7 @@ mire_ember_ferry:
   map_slot: 37
 
 deep_rim:
-  name: 심연 가장자리 신전
+  name: 광산촌 신전
   zone: hollow_deep
   location: [-1460, -1470]
   facing: east
@@ -99,7 +99,7 @@ deep_descent:
   map_slot: 22
 
 belfry_last_landing:
-  name: 마지막 선착장 신전
+  name: 기사단 선착장 신전
   zone: fallen_belfry
   location: [2480, 200]
   facing: west

@@ -191,18 +191,26 @@ class World:
         wx = X + 70 * self.n_warp.fbm(X + 900, Z - 400, 420, 3) + 18 * self.n_warp(X / 90, Z / 90) / 0.7
         wz = Z + 70 * self.n_warp2.fbm(X - 300, Z + 700, 420, 3) + 18 * self.n_warp2(X / 90, Z / 90) / 0.7
         dists = []
+        base_d = []
         for rid in self.order:
             r = self.L["regions"][rid]
             if not r.get("seeds"):
                 dists.append(np.full(X.shape, 1e9))
+                base_d.append(np.full(X.shape, 1e9))
                 continue
             d = np.full(X.shape, 1e18)
             for sx, sz, sw in r["seeds"]:
                 d = np.minimum(d, np.hypot(wx - sx, wz - sz) - sw)
+            base_d.append(d.copy())
+            for sp in r.get("spines", []):
+                pd, _, _ = polyline_dist(wx, wz, sp["points"])
+                d = np.minimum(d, pd - sp["weight"])
             if "max_radius" in r:
-                sx, sz, _ = r["seeds"][0]
-                far = np.hypot(X - sx, Z - sz) > r["max_radius"]
-                d = np.where(far, 1e9, d)
+                near = np.zeros(X.shape, dtype=bool)
+                for sx, sz, _ in r["seeds"]:
+                    near |= np.hypot(X - sx, Z - sz) <= r["max_radius"]
+                d = np.where(near, d, 1e9)
+                base_d[-1] = np.where(near, base_d[-1], 1e9)
             dists.append(d)
         D = np.stack(dists)
         idx = np.argsort(D, axis=0)
@@ -210,9 +218,16 @@ class World:
         d1 = np.take_along_axis(D, first[None], 0)[0]
         d2 = np.take_along_axis(D, second[None], 0)[0]
         self.reg_dist = D
+        self.blend_dist = np.stack(base_d)  # heights blend without spines: canyons are carved, not blended
         self.region = first.copy()
         self.region2 = second
         self.border = d2 - d1  # 0 on the border, grows inward
+        # spines with `claim` own a fixed half-width corridor outright (canyons, river valleys)
+        for i, rid in enumerate(self.order):
+            for sp in self.L["regions"][rid].get("spines", []):
+                if "claim" in sp:  # unwarped: the claim must match the carved canyon exactly
+                    pd, _, _ = polyline_dist(X, Z, sp["points"])
+                    self.region = np.where(pd < sp["claim"], i, self.region)
         # crater override
         cr = self.L["crater"]
         cx, cz = cr["center"]
@@ -259,19 +274,28 @@ class World:
         H = np.zeros(X.shape)
         W = np.zeros(X.shape)
         # soft blend over belts: weight = exp(-(d - dmin) / tau)
-        dmin = self.reg_dist.min(axis=0)
+        dmin = self.blend_dist.min(axis=0)
         for i, rid in enumerate(self.order):
             r = self.L["regions"][rid]
             if not r.get("seeds"):
                 continue
             tau = r.get("belt", 70) / 3.0
-            w = np.exp(-(self.reg_dist[i] - dmin) / tau)
+            w = np.exp(-(self.blend_dist[i] - dmin) / tau)
             w = np.where(w < 1e-4, 0, w)
             if w.max() == 0:
                 continue
             H += w * self.region_height(rid)
             W += w
         H /= np.maximum(W, 1e-9)
+        self.blend_w = None
+        cols = np.zeros(X.shape + (3,))
+        for i, rid in enumerate(self.order):
+            r = self.L["regions"][rid]
+            if not r.get("seeds"):
+                continue
+            w = np.exp(-(self.blend_dist[i] - dmin) / (r.get("belt", 70) / 3.0))
+            cols += w[..., None] * np.array(REGION_COLORS.get(rid, (150, 150, 150)), dtype=float)
+        self.soft_rgb = cols / np.maximum(W, 1e-9)[..., None]
         # crater
         cr = self.L["crater"]
         rr = self.crater_r
@@ -293,6 +317,17 @@ class World:
         prof = np.where(rr < kr, prof, outer)
         H = np.where(rr < orr, np.where(rr < kr, prof, np.maximum(H, outer) * 0.5 + outer * 0.5), H)
         self.crater_mask = rr < kr
+        # spine canyons (Ash Gorge): floor rises along the spine, walls are steep
+        for rid in self.order:
+            for sp in self.L["regions"][rid].get("spines", []):
+                c = sp.get("carve")
+                if not c:
+                    continue
+                pd, pos, total = polyline_dist(X, Z, sp["points"])
+                hw = c["half_width"] * (1 + 0.25 * self.n_detail.fbm(X, Z, 80, 2))
+                fl = lerp(c["floor"][0], c["floor"][1], pos / total) + 1.5 * self.n_detail.fbm(X, Z, 30, 2)
+                wall = fl + (np.maximum(H, fl) - fl) * smoothstep(hw, hw + c["wall"], pd)
+                H = np.where(pd < hw + c["wall"], np.minimum(H, wall), H)
         # coast
         s = self.coast_sdf
         sea = self.sea
@@ -308,6 +343,7 @@ class World:
             H = np.where(e < 1.35, np.minimum(H, lerp(bed, np.maximum(H, lk["water_y"] + 1), smoothstep(0.85, 1.35, e))), H)
         # rivers (carved valleys, surface monotonic toward the mouth)
         self.river_mask = np.zeros(X.shape, dtype=bool)
+        self.river_surf = np.full(X.shape, -1e9)
         for rv in self.L.get("rivers", []):
             pts = catmull(rv["points"], 10)
             d, pos, total = polyline_dist(X, Z, pts)
@@ -322,7 +358,9 @@ class World:
             carved = lerp(surf - 2.5, np.maximum(H, surf + 1), smoothstep(width / 2, width / 2 + bank, d))
             near = d < width / 2 + bank
             H = np.where(near, np.minimum(H, carved), H)
-            self.river_mask |= d < width / 2
+            inside = d < width / 2
+            self.river_surf = np.where(inside, np.maximum(self.river_surf, surf), self.river_surf)
+            self.river_mask |= inside
         # sites: plateaus
         for st in self.L["sites"]:
             mode = st.get("plateau", "auto")
@@ -331,10 +369,19 @@ class World:
             sx, sz = st["at"]
             r = st["radius"]
             y = st.get("y") if mode == "fixed" else float(np.median(H[np.hypot(X - sx, Z - sz) < r]))
-            d = np.hypot(X - sx, Z - sz)
-            H = np.where(d < r + 24, lerp(y, H, smoothstep(r, r + 24, d)), H)
+            # organic plateau: radius wobbles with noise, edge blends over 24 blocks
+            d = np.hypot(X - sx, Z - sz) * (1 + 0.22 * self.n_detail.fbm(X + sx, Z + sz, max(18, r * 0.7), 2))
+            H = np.where(d < r + 24, lerp(y, H, smoothstep(r * 0.8, r + 24, d)), H)
             st["_y"] = y
         self.H = H
+        WL = np.where(self.crater_mask, -1e9, float(sea))
+        for lk in self.L.get("lakes", []):
+            (lx, lz), (rx, rz) = lk["at"], lk["radius"]
+            e = np.sqrt(((X - lx) / rx) ** 2 + ((Z - lz) / rz) ** 2) * (1 + 0.12 * self.n_detail.fbm(X, Z, 50, 2))
+            WL = np.where(e < 1.0, lk["water_y"], WL)
+        WL = np.where(self.river_mask, np.maximum(WL, self.river_surf), WL)
+        self.WL = WL
+        self.wet = H < WL
         return H
 
     def sample(self, A, x, z):
@@ -401,29 +448,35 @@ def hillshade(H, res, az=315, alt=40, z=2.2):
 def render(w: World, out_dir: str):
     H = w.H
     sea = w.sea
-    land = H > sea
+    land = ~w.wet
     shade = hillshade(H, w.res)
-    rgb = np.zeros(H.shape + (3,))
     reg = w.region
-    for i, rid in enumerate(w.order):
-        col = np.array(REGION_COLORS.get(rid, (150, 150, 150)), dtype=float)
-        rgb[reg == i] = col
+    rgb = w.soft_rgb.copy()
+    for i, rid in enumerate(w.order):  # hard-owned areas (crater, canyon) keep their own colour
+        if rid in ("hollow_deep",) or w.L["regions"][rid].get("spines"):
+            m = (reg == i) & (w.crater_mask if rid == "hollow_deep" else (reg == i))
+            if rid != "hollow_deep":
+                m &= w.blend_dist[i] > w.reg_dist[i] + 1
+            rgb[m] = np.array(REGION_COLORS[rid], dtype=float)
     # height tint
     alt = np.clip((H - sea) / 160, 0, 1)[..., None]
     rgb = rgb * (0.82 + 0.35 * alt)
     # snow on tundra peaks
     snow = (H > 170)[..., None]
     rgb = np.where(snow, rgb * 0.3 + 0.7 * 255, rgb)
-    # sea
-    depth = np.clip((sea - H) / 34, 0, 1)[..., None]
+    # crater darkness (before shading)
+    cm = w.crater_mask
+    rgb[cm] = rgb[cm] * np.clip((H[cm] + 60) / 210, 0.22, 1)[..., None]
+    # water
+    depth = np.clip((w.WL - H) / 34, 0, 1)[..., None]
     sea_col = np.array([86, 140, 186]) * (1 - depth) + np.array([28, 52, 96]) * depth
     rgb = np.where(land[..., None], rgb * (0.45 + 0.75 * shade[..., None]), sea_col)
-    # rivers & lakes (water above terrain inside carved channels)
-    water_inland = (~land) & (w.coast_sdf > 0)
-    rgb[water_inland] = [70, 130, 190]
-    # crater darkness
-    cm = w.crater_mask & land
-    rgb[cm] = rgb[cm] * np.clip((H[cm] + 40) / 200, 0.25, 1)[..., None] * 1.0
+    frozen = np.zeros(H.shape, dtype=bool)
+    for lk in w.L.get("lakes", []):
+        if lk.get("frozen"):
+            (lx, lz), (rx, rz) = lk["at"], lk["radius"]
+            frozen |= (np.sqrt(((w.X - lx) / rx) ** 2 + ((w.Z - lz) / rz) ** 2) < 1.0) & w.wet
+    rgb[frozen] = [190, 214, 236]
     relief = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
     relief.save(os.path.join(out_dir, "world_relief.png"))
 
@@ -488,19 +541,18 @@ def render(w: World, out_dir: str):
         x, z = w.px(*ws["at"])
         d.polygon([(x, z - 6), (x + 4, z + 4), (x - 4, z + 4)], fill=(80, 230, 230), outline=(10, 40, 50))
     # region labels at centroid of each region (land part)
+    LABEL_AT = {"ashen_mire": (-1230, -420), "whispering_fields": (170, -170), "rustwood": (-830, -1330),
+                "glass_dunes": (1080, -640), "hushed_tundra": (-80, -1830), "hollow_deep": (150, -1330),
+                "fallen_belfry": (1080, -2230), "lumen_harbor": (40, 30)}
     for i, rid in enumerate(w.order):
         m = (reg == i) & land
-        if rid == "fallen_belfry":
-            cx, cz = w.px(1150, -1900)
+        if rid in LABEL_AT:
+            cx, cz = w.px(*LABEL_AT[rid])
         elif not m.any():
             continue
         else:
             ys, xs = np.nonzero(m)
             cx, cz = xs.mean(), ys.mean()
-            if rid == "lumen_harbor":
-                cx, cz = cx + 30, cz + 12
-            if rid == "hollow_deep":
-                cz += 40
         d.text((cx, cz), REGION_LABEL[rid], font=f_big if rid != "lumen_harbor" else f_med, fill=(250, 245, 235),
                stroke_width=3, stroke_fill=(30, 20, 15), anchor="mm")
     # grid + scale + compass + legend
@@ -547,13 +599,15 @@ def render(w: World, out_dir: str):
 
 def checks(w: World):
     problems = []
-    land = w.H > w.sea
+    land = ~w.wet
+    sky = w.L["sky_islands"]["islands"]
     for st in w.L["sites"]:
         x, z = st["at"]
         rid = w.order[int(w.sample(w.region, x, z))]
-        on_land = bool(w.sample(land, x, z)) or st.get("plateau") in ("water", "island")
+        on_land = bool(w.sample(land, x, z)) or st.get("plateau") in ("water",) or st.get("water_ok")
         if st["region"] == "fallen_belfry":
             rid = "fallen_belfry"
+            on_land = any(math.hypot(x - i["at"][0], z - i["at"][1]) < i["radius"] * 0.8 for i in sky)
         if rid != st["region"]:
             problems.append(f"site {st['id']}: in {rid}, expected {st['region']}")
         if not on_land:
@@ -582,6 +636,41 @@ def checks(w: World):
         wet = sum(1 for h in hs if h <= w.sea)
         steep = max(abs(a - b) for a, b in zip(hs[:-1], hs[1:]))
         print(f"  {rd['id']:18s} len {sum(math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(pts[:-1], pts[1:])):6.0f}  max dY/8 {steep:5.1f}  water samples {wet}")
+    # reachability: 4-connected walk over land where |dY| per cell <= 1 block/block (+1 for a jump), roads always walk
+    road = np.zeros(w.H.shape, dtype=bool)
+    for rd in w.L["roads"]:
+        dd, _, _ = polyline_dist(w.X, w.Z, catmull(rd["points"], 8))
+        road |= dd < 4
+    walk = land | road
+    lim = 1.25 * w.res
+    H = w.H
+    seen = np.zeros(H.shape, dtype=bool)
+    sy, sx = int((0 - w.z0) / w.res), int((0 - w.x0) / w.res)
+    from collections import deque
+    q = deque([(sy, sx)])
+    seen[sy, sx] = True
+    while q:
+        y, x = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < H.shape[0] and 0 <= nx < H.shape[1] and not seen[ny, nx] and walk[ny, nx]:
+                if road[ny, nx] and road[y, x] or abs(H[ny, nx] - H[y, x]) <= lim:
+                    seen[ny, nx] = True
+                    q.append((ny, nx))
+    print("== reachable on foot from the hub (share of each region's land)")
+    for i, rid in enumerate(w.order):
+        m = (w.region == i) & land
+        if m.any():
+            print(f"  {rid:18s} {100 * (seen & m).sum() / m.sum():5.1f} %")
+    for ws in w.L["waystones"]:
+        if ws["region"] == "fallen_belfry" or ws["region"] == "lumen_harbor":
+            continue
+        x, z = ws["at"]
+        i, j = int((z - w.z0) / w.res), int((x - w.x0) / w.res)
+        ok = seen[max(i - 2, 0):i + 3, max(j - 2, 0):j + 3].any()
+        if not ok:
+            problems.append(f"waystone {ws['id']}: not reachable on foot from the hub")
+    w.reach = seen
     print("== problems" if problems else "== no layout problems")
     for p in problems:
         print("  " + p)

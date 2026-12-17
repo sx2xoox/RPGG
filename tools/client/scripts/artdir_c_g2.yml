@@ -1,0 +1,732 @@
+# Art-director pass for lasher/dancer (scratch; generated from gen_skills_fx + gen_weapons_c).
+name: artdir_c/g2
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 4
+  lang: ko_kr
+  username: ArtDir4242
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 784
+    y: 370
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 3
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 6
+- server:
+  - fill -4 -63 -4 4 -63 4 grass_block keep
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 106 6040 air
+  - fill 5976 107 5976 6040 113 6040 air
+  - spawnpoint {player} 6008 100 6004
+  - tp {player} 6008 100 6004 0 10
+  - gamemode creative {player}
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+  - effect give {player} resistance 9999 4 true
+- wait: 4
+- wait_world: 150
+- server:
+  - rpgclass setlevel {player} 90
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6000 99 6000 6016 99 6016 grass_block
+  - tp {player} 6008 100 6008 0 10
+- wait: 1
+- server:
+  - rpgitem give {player} twin_fans_fields 5
+  - rpgitem give {player} twin_fans_rustwood 18
+  - rpgitem give {player} twin_fans_dunes 30
+  - rpgitem give {player} twin_fans_tundra 45
+  - rpgitem give {player} twin_fans_mire 60
+  - rpgitem give {player} twin_fans_deep 75
+  - rpgitem give {player} twin_fans_belfry 90
+  - rpgitem give {player} twin_fans_resonant 100
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: twin_fans_fp_1_twin_fans_fields
+- key: '2'
+- wait: 1.5
+- screenshot: twin_fans_fp_2_twin_fans_rustwood
+- key: '3'
+- wait: 1.5
+- screenshot: twin_fans_fp_3_twin_fans_dunes
+- key: '4'
+- wait: 1.5
+- screenshot: twin_fans_fp_4_twin_fans_tundra
+- key: '5'
+- wait: 1.5
+- screenshot: twin_fans_fp_5_twin_fans_mire
+- key: '6'
+- wait: 1.5
+- screenshot: twin_fans_fp_6_twin_fans_deep
+- key: '7'
+- wait: 1.5
+- screenshot: twin_fans_fp_7_twin_fans_belfry
+- key: '8'
+- wait: 1.5
+- screenshot: twin_fans_fp_8_twin_fans_resonant
+- key: '9'
+- server:
+  - fill 6000 99 6000 6016 99 6016 grass_block
+  - summon mannequin 6004.12 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}}
+  - summon mannequin 6005.38 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_rustwood"}}}}
+  - summon mannequin 6006.62 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_dunes"}}}}
+  - summon mannequin 6007.88 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}}
+  - summon mannequin 6009.12 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_mire"}}}}
+  - summon mannequin 6010.38 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_deep"}}}}
+  - summon mannequin 6011.62 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}}
+  - summon mannequin 6012.88 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_resonant"}}}}
+- server:
+  - tp {player} 6008 100 6008 0 12
+- wait: 3
+- screenshot: twin_fans_tp_front
+- server:
+  - execute as @e[tag=wc_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: twin_fans_tp_side
+- server:
+  - execute as @e[tag=wc_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: twin_fans_tp_side_left
+- server:
+  - kill @e[tag=wc_qa]
+- server:
+  - fill 6000 99 6000 6016 99 6016 grass_block
+  - tp {player} 6008 100 6008 0 10
+  - fill 6002 100 6013 6014 103 6013 stone
+  - summon item 6004.12 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}
+  - summon item_frame 6004 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}
+  - summon item 6005.38 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_rustwood"}}}
+  - summon item_frame 6005 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_rustwood"}}}
+  - summon item 6006.62 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_dunes"}}}
+  - summon item_frame 6006 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_dunes"}}}
+  - summon item 6007.88 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}
+  - summon item_frame 6007 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}
+  - summon item 6009.12 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_mire"}}}
+  - summon item_frame 6009 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_mire"}}}
+  - summon item 6010.38 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_deep"}}}
+  - summon item_frame 6010 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_deep"}}}
+  - summon item 6011.62 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}
+  - summon item_frame 6011 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}
+  - summon item 6012.88 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_resonant"}}}
+  - summon item_frame 6012 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_resonant"}}}
+- server:
+  - tp {player} 6008 100 6008 0 35
+- wait: 3
+- screenshot: twin_fans_ground_frames
+- server:
+  - kill @e[tag=wc_qa]
+  - fill 6002 100 6013 6014 103 6013 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: twin_fans_inventory
+- move:
+  - 496
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_1_twin_fans_fields
+- move:
+  - 532
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_2_twin_fans_rustwood
+- move:
+  - 568
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_3_twin_fans_dunes
+- move:
+  - 604
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_4_twin_fans_tundra
+- move:
+  - 640
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_5_twin_fans_mire
+- move:
+  - 676
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_6_twin_fans_deep
+- move:
+  - 712
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_7_twin_fans_belfry
+- move:
+  - 748
+  - 494
+- wait: 1
+- screenshot: twin_fans_tooltip_8_twin_fans_resonant
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6000 99 6000 6016 99 6016 grass_block
+  - tp {player} 6008 100 6008 0 10
+- wait: 1
+- server:
+  - rpgitem give {player} dune_thunder 30
+  - rpgitem give {player} breaking_note 90
+  - rpgitem give {player} mire_reaper 60
+  - rpgitem give {player} pilgrims_breeze 30
+  - rpgitem give {player} snowfall_duet 60
+  - rpgitem give {player} last_dance 90
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: legendary_fp_1_dune_thunder
+- key: '2'
+- wait: 1.5
+- screenshot: legendary_fp_2_breaking_note
+- key: '3'
+- wait: 1.5
+- screenshot: legendary_fp_3_mire_reaper
+- key: '4'
+- wait: 1.5
+- screenshot: legendary_fp_4_pilgrims_breeze
+- key: '5'
+- wait: 1.5
+- screenshot: legendary_fp_5_snowfall_duet
+- key: '6'
+- wait: 1.5
+- screenshot: legendary_fp_6_last_dance
+- key: '9'
+- server:
+  - fill 6000 99 6000 6016 99 6016 grass_block
+  - summon mannequin 6005.38 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}}
+  - summon mannequin 6006.62 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}}
+  - summon mannequin 6007.88 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:diamond_hoe",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}}
+  - summon mannequin 6009.12 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:feather",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}}
+  - summon mannequin 6010.38 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}}
+  - summon mannequin 6011.62 100 6012.2 {Tags:["wc_qa"],Rotation:[180f,0f],equipment:{mainhand:{id:"minecraft:feather",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}}
+- server:
+  - tp {player} 6008 100 6008 0 12
+- wait: 3
+- screenshot: legendary_tp_front
+- server:
+  - execute as @e[tag=wc_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: legendary_tp_side
+- server:
+  - execute as @e[tag=wc_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: legendary_tp_side_left
+- server:
+  - kill @e[tag=wc_qa]
+- server:
+  - fill 6000 99 6000 6016 99 6016 grass_block
+  - tp {player} 6008 100 6008 0 10
+  - fill 6002 100 6013 6014 103 6013 stone
+  - summon item 6005.38 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}
+  - summon item_frame 6005 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}
+  - summon item 6006.62 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}
+  - summon item_frame 6006 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}
+  - summon item 6007.88 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:diamond_hoe",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}
+  - summon item_frame 6007 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:diamond_hoe",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}
+  - summon item 6009.12 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:feather",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}
+  - summon item_frame 6009 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:feather",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}
+  - summon item 6010.38 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}
+  - summon item_frame 6010 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}
+  - summon item 6011.62 100 6010.2 {Tags:["wc_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:feather",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}
+  - summon item_frame 6011 101 6012 {Tags:["wc_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:feather",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}
+- server:
+  - tp {player} 6008 100 6008 0 35
+- wait: 3
+- screenshot: legendary_ground_frames
+- server:
+  - kill @e[tag=wc_qa]
+  - fill 6002 100 6013 6014 103 6013 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: legendary_inventory
+- move:
+  - 496
+  - 494
+- wait: 1
+- screenshot: legendary_tooltip_1_dune_thunder
+- move:
+  - 532
+  - 494
+- wait: 1
+- screenshot: legendary_tooltip_2_breaking_note
+- move:
+  - 568
+  - 494
+- wait: 1
+- screenshot: legendary_tooltip_3_mire_reaper
+- move:
+  - 604
+  - 494
+- wait: 1
+- screenshot: legendary_tooltip_4_pilgrims_breeze
+- move:
+  - 640
+  - 494
+- wait: 1
+- screenshot: legendary_tooltip_5_snowfall_duet
+- move:
+  - 676
+  - 494
+- wait: 1
+- screenshot: legendary_tooltip_6_last_dance
+- key: Escape
+- wait: 1
+- server:
+  - tp {player} 6008 100 6008 0 15
+  - gamemode creative {player}
+  - summon item_display 6006.5 101.2 6011.5 {Tags:["wc_qa"],billboard:"fixed",item_display:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]},item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:fx/twin_fan"}}}
+  - summon item_display 6008.5 101.2 6011.5 {Tags:["wc_qa"],billboard:"fixed",item_display:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]},item:{id:"minecraft:white_wool",count:1,components:{"minecraft:item_model":"resona:fx/tornado"}}}
+  - summon item_display 6010.5 101.2 6011.5 {Tags:["wc_qa"],billboard:"center",item_display:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.0f,1.0f,1.0f]},item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:fx/wind_crescent"}}}
+- wait: 3
+- screenshot: fx_displays
+- server:
+  - execute as @e[tag=wc_qa,type=item_display] run data merge entity @s {transformation:{left_rotation:[0f,0.3827f,0f,0.9239f]}}
+- wait: 2
+- screenshot: fx_displays_turned
+- server:
+  - tp {player} 6008 103 6008 0 40
+- wait: 2
+- screenshot: fx_displays_above
+- server:
+  - kill @e[tag=wc_qa]
+- server:
+  - clear {player}
+  - gamemode survival {player}
+  - give {player} paper[item_model="resona:skill/air_crack"]
+  - give {player} paper[item_model="resona:skill/binding_lash"]
+  - give {player} paper[item_model="resona:skill/snapback"]
+  - give {player} paper[item_model="resona:skill/lash_flurry"]
+  - give {player} paper[item_model="resona:skill/thunderclap"]
+  - give {player} paper[item_model="resona:skill/hook_and_reel"]
+  - give {player} paper[item_model="resona:skill/shatter_echo"]
+  - give {player} paper[item_model="resona:skill/sonic_cage"]
+  - give {player} paper[item_model="resona:skill/wind_blade"]
+  - give {player} paper[item_model="resona:skill/fan_step"]
+  - give {player} paper[item_model="resona:skill/deflect"]
+  - give {player} paper[item_model="resona:skill/whirling_petals"]
+  - give {player} paper[item_model="resona:skill/gale_verse"]
+  - give {player} paper[item_model="resona:skill/north_wind"]
+  - give {player} paper[item_model="resona:skill/rhythm_circle"]
+  - give {player} paper[item_model="resona:skill/grand_finale"]
+  - give {player} paper[item_model="resona:gui/spec/binder"]
+  - give {player} paper[item_model="resona:gui/spec/thunderlash"]
+  - give {player} paper[item_model="resona:gui/spec/bladedancer"]
+  - give {player} paper[item_model="resona:gui/spec/rhythmist"]
+- wait: 2
+- clear_chat
+- server:
+  - tellraw {player} {text:"        ",font:"resona:icons"}
+  - tellraw {player} {text:"        ",font:"resona:icons"}
+- wait: 1
+- screenshot: icons_chat
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: icons_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - kill @e[type=item_frame,x=6008,y=100,z=6008,distance=..40]
+  - kill @e[tag=wc_qa]
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 113 6040 air
+- wait: 1
+- server:
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 90
+  - rpgclass setspec {player} binder
+  - clear {player}
+  - kill @e[tag=sfx_qa]
+  - execute as {player} run rpgcombat dummy remove
+  - tp {player} 6008 100 6012 180 0
+- wait: 1.5
+- server:
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6003 0 8
+  - gamemode survival {player}
+  - rpgitem give {player} whip_fields 90
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.5
+- clear_chat
+- chat: /skills
+- wait: 2.5
+- move:
+  - 1180
+  - 80
+- wait: 0.5
+- screenshot: lasher_menu_unlearned
+- click:
+    button: right
+    x: 532
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 568
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 676
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 748
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 532
+    y: 226
+- wait: 0.6
+- move:
+  - 1180
+  - 80
+- wait: 0.6
+- screenshot: lasher_menu
+- move:
+  - 532
+  - 190
+- wait: 1
+- screenshot: lasher_menu_tooltip_skill
+- move:
+  - 568
+  - 226
+- wait: 1
+- screenshot: lasher_menu_tooltip_ult
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 532
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 568
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 568
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 676
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 604
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 748
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 640
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 532
+    y: 226
+- wait: 0.6
+- click:
+    button: left
+    x: 676
+    y: 334
+- wait: 0.6
+- move:
+  - 1180
+  - 80
+- wait: 0.8
+- screenshot: lasher_menu_equipped
+- key: Escape
+- wait: 1
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 1.5
+- screenshot: lasher_stance_hud
+- key: '1'
+- wait: 0.4
+- screenshot: lasher_cast_air_crack
+- wait: 1.4
+- key: F5
+- wait: 0.8
+- key: '5'
+- wait: 0.9
+- screenshot: lasher_cast_sonic_cage
+- wait: 1.4
+- key: F5
+- key: F5
+- wait: 0.5
+- wait: 1
+- screenshot: lasher_stance_hud_cooldowns
+- key: F5
+- wait: 0.5
+- server:
+  - rpgclass castskill {player} thunderclap
+- wait: 0.7
+- screenshot: lasher_cmd_thunderclap
+- wait: 2.2
+- key: F5
+- key: F5
+- wait: 0.5
+- key: f
+- wait: 0.5
+- server:
+  - rpgclass setspec {player} thunderlash
+- wait: 1
+- chat: /skills
+- wait: 2.5
+- move:
+  - 1180
+  - 80
+- wait: 0.5
+- screenshot: lasher_menu_thunderlash
+- key: Escape
+- wait: 1
+- server:
+  - rpgclass setclass {player} dancer
+  - rpgclass setlevel {player} 90
+  - rpgclass setspec {player} rhythmist
+  - clear {player}
+  - kill @e[tag=sfx_qa]
+  - execute as {player} run rpgcombat dummy remove
+  - tp {player} 6008 100 6012 180 0
+- wait: 1.5
+- server:
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6003 0 8
+  - gamemode survival {player}
+  - rpgitem give {player} twin_fans_fields 90
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.5
+- clear_chat
+- chat: /skills
+- wait: 2.5
+- move:
+  - 1180
+  - 80
+- wait: 0.5
+- screenshot: dancer_menu_unlearned
+- click:
+    button: right
+    x: 532
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 640
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 712
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 748
+    y: 190
+- wait: 0.6
+- click:
+    button: right
+    x: 532
+    y: 226
+- wait: 0.6
+- move:
+  - 1180
+  - 80
+- wait: 0.6
+- screenshot: dancer_menu
+- move:
+  - 532
+  - 190
+- wait: 1
+- screenshot: dancer_menu_tooltip_skill
+- move:
+  - 568
+  - 226
+- wait: 1
+- screenshot: dancer_menu_tooltip_ult
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 532
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 640
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 568
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 712
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 604
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 748
+    y: 190
+- wait: 0.6
+- click:
+    button: left
+    x: 640
+    y: 334
+- wait: 0.6
+- click:
+    button: left
+    x: 532
+    y: 226
+- wait: 0.6
+- click:
+    button: left
+    x: 676
+    y: 334
+- wait: 0.6
+- move:
+  - 1180
+  - 80
+- wait: 0.8
+- screenshot: dancer_menu_equipped
+- key: Escape
+- wait: 1
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 1.5
+- screenshot: dancer_stance_hud
+- key: '1'
+- wait: 0.3
+- screenshot: dancer_cast_wind_blade
+- wait: 1.4
+- key: F5
+- wait: 0.8
+- key: '3'
+- wait: 0.5
+- screenshot: dancer_cast_north_wind
+- wait: 1.4
+- key: F5
+- key: F5
+- wait: 0.5
+- wait: 1
+- screenshot: dancer_stance_hud_cooldowns
+- key: F5
+- wait: 0.5
+- server:
+  - rpgclass castskill {player} wind_blade
+- wait: 0.7
+- screenshot: dancer_cmd_wind_blade
+- wait: 2.2
+- server:
+  - rpgclass castskill {player} north_wind
+- wait: 0.7
+- screenshot: dancer_cmd_north_wind
+- wait: 2.2
+- key: F5
+- key: F5
+- wait: 0.5
+- key: f
+- wait: 0.5
+- server:
+  - rpgclass setspec {player} bladedancer
+- wait: 1
+- chat: /skills
+- wait: 2.5
+- move:
+  - 1180
+  - 80
+- wait: 0.5
+- screenshot: dancer_menu_bladedancer
+- key: Escape
+- wait: 1
+- server:
+  - kill @e[tag=sfx_qa]
+  - execute as {player} run rpgcombat dummy remove
+  - gamemode creative {player}
+  - clear {player}
+  - fill 5976 99 5976 6040 99 6040 air
+  - gamerule advance_time true
+  - gamerule fall_damage true
+  - forceload remove 5976 5976 6040 6040

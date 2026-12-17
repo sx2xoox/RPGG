@@ -30,7 +30,7 @@ skr_tough_hide:
 skr_calm_breath:
   class: seeker
   name: 고요한 호흡
-  flavor: 숨을 고를수록 공명이 빨리 차오른다.
+  flavor: 숨을 길게 내쉴수록 공명력이 빨리 고인다.
   category: utility
   tier: 1
   column: 4
@@ -56,8 +56,8 @@ skr_marksman:
 
 skr_shadow_step:
   class: seeker
-  name: 그림자 걸음
-  flavor: 그림자 도약을 더 자주 쓴다.
+  name: 잦은 도약
+  flavor: 후퇴 도약을 더 자주 쓴다.
   category: utility
   tier: 2
   column: 3
@@ -123,8 +123,8 @@ skr_hunters_focus:
 
 skr_instinct:
   class: seeker
-  name: 사냥 본능
-  flavor: 치명적인 사격마다 공명이 되돌아온다.
+  name: 손맛
+  flavor: 급소에 꽂히는 손맛이 올 때마다 공명이 돌아온다.
   category: utility
   tier: 4
   column: 3
@@ -138,7 +138,7 @@ skr_instinct:
 
 skr_long_range:
   class: seeker
-  name: 원거리 사격
+  name: 먼 과녁
   flavor: 멀리 떨어진 적일수록 정확히 꿰뚫는다.
   category: offense
   tier: 5
@@ -152,7 +152,7 @@ skr_long_range:
 skr_chain_fire:
   class: seeker
   name: 연쇄 사격
-  flavor: 관통 사격의 치명타가 연속 사격을 다시 장전한다.
+  flavor: 관통 사격의 치명타가 속사를 다시 장전한다.
   category: keystone
   tier: 5
   column: 2
@@ -232,7 +232,7 @@ skr_scatter:
 
 skr_harvest:
   class: seeker
-  name: 피의 수확
+  name: 기운 차리기
   flavor: 사냥감이 쓰러지면 기운을 되찾는다.
   category: defense
   tier: 7
@@ -246,8 +246,8 @@ skr_harvest:
 
 skr_lethal_precision:
   class: seeker
-  name: 치명적 정밀
-  flavor: 기술의 치명타가 더 깊이 박힌다.
+  name: 정밀 사격
+  flavor: 급소에 꽂힌 기술 한 발이 훨씬 아프다.
   category: offense
   tier: 8
   column: 1
@@ -260,7 +260,7 @@ skr_lethal_precision:
 skr_sky_archer:
   class: seeker
   name: 하늘의 사수
-  flavor: 천궁 폭풍이 더 거세게 쏟아진다.
+  flavor: 장대비가 더 거세게 쏟아진다.
   category: mastery
   tier: 8
   column: 3
@@ -275,7 +275,7 @@ skr_sky_archer:
 
 skr_weak_prey:
   class: seeker
-  name: 약한 사냥감
+  name: 지친 사냥감
   flavor: 쓰러지기 직전의 사냥감을 놓치지 않는다.
   category: offense
   tier: 9
@@ -289,8 +289,8 @@ skr_weak_prey:
 
 skr_rhythm:
   class: seeker
-  name: 사냥의 리듬
-  flavor: 사냥의 리듬을 타면 기술이 빨리 돌아온다.
+  name: 숨 쉬듯 쏘기
+  flavor: 숨 쉬듯 시위를 당기다 보면 기술이 빨리 돌아온다.
   category: utility
   tier: 9
   column: 4
@@ -302,7 +302,7 @@ skr_rhythm:
 skr_wind_arrow:
   class: seeker
   name: 바람의 화살
-  flavor: 평범한 화살에도 바람의 공명을 싣는다.
+  flavor: 평범한 화살도 바람을 타면 매섭게 꽂힌다.
   category: keystone
   tier: 10
   column: 1
@@ -315,7 +315,7 @@ skr_wind_arrow:
 
 skr_survivor:
   class: seeker
-  name: 생존가
+  name: 벼랑 끝
   flavor: 궁지에 몰릴수록 침착해진다.
   category: keystone
   tier: 10
@@ -330,7 +330,7 @@ snp_dead_aim:
   class: seeker
   spec: sniper
   name: 정조준
-  flavor: 필중 사격과 처형 사격이 더 강해진다.
+  flavor: 저격과 처형 사격이 더 강해진다.
   category: offense
   tier: 1
   column: 0
@@ -373,7 +373,7 @@ snp_composure:
   class: seeker
   spec: sniper
   name: 냉정
-  flavor: 필중 사격을 더 자주 쏜다.
+  flavor: 저격을 더 자주 쏜다.
   category: utility
   tier: 2
   column: 1
@@ -387,7 +387,7 @@ snp_one_shot:
   class: seeker
   spec: sniper
   name: 일격필살
-  flavor: 필중 사격과 처형 사격의 치명타 피해가 크게 오른다.
+  flavor: 저격과 처형 사격의 치명타 피해가 크게 오른다.
   category: keystone
   tier: 3
   column: 0
@@ -402,7 +402,7 @@ snp_open_season:
   class: seeker
   spec: sniper
   name: 사냥 개시
-  flavor: 힘줄 끊기에 맞은 적을 향해 필중 사격을 곧바로 준비한다.
+  flavor: 힘줄 끊기에 맞은 적을 향해 저격을 곧바로 준비한다.
   category: keystone
   tier: 3
   column: 1
@@ -432,8 +432,8 @@ trp_trap_mastery:
 trp_toxin:
   class: seeker
   spec: trapper
-  name: 독 숙련
-  flavor: 지속 피해가 더 빨리 퍼진다.
+  name: 진한 독
+  flavor: 덫에 바르는 독을 더 진하게 탄다.
   category: offense
   tier: 1
   column: 1

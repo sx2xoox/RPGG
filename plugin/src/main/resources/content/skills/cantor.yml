@@ -51,7 +51,7 @@ holy_smite:
 
 healing_chant:
   class: cantor
-  name: 성가 치유
+  name: 치유 성가
   description:
     - 짧은 성가로 아군 하나를 치유하고 재생 효과를 건다.
     - 바라보는 아군이 없으면 자신을 치유한다.
@@ -168,7 +168,7 @@ bell_of_judgment:
 
 warding_toll:
   class: cantor
-  name: 보호의 울림
+  name: 가호
   description:
     - 맑은 종소리로 주변의 아군 모두에게 보호막을 씌운다.
   material: golden_chestplate
@@ -259,7 +259,7 @@ resonance_hymn:
   name: 공명 찬가
   description:
     - 찬가를 부르며 주변의 아군을 매초 치유하고 공격력을 높인다.
-    - 찬가의 울림은 시전자를 따라다닌다.
+    - 찬가가 닿는 범위는 시전자를 따라 움직인다.
   material: jukebox
   level: 14
   cost: [30, 29, 27, 26, 25]

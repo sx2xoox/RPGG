@@ -7,6 +7,7 @@ import gg.resona.core.event.CharacterLoadEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.data.Database;
+import gg.resona.economy.common.Funds;
 import gg.resona.economy.common.InventorySpace;
 import gg.resona.economy.common.ItemCodec;
 import gg.resona.economy.common.OpGuard;
@@ -403,7 +404,16 @@ public final class MailService implements ItemOverflowHandler, Listener {
             return;
         }
         if (!stacks.isEmpty()) items.give(player, stacks.toArray(ItemStack[]::new));
-        for (long[] c : res.currencies()) wallet.deposit(s, Currency.values()[(int) c[0]], c[1], "mail");
+        for (long[] c : res.currencies()) {
+            Currency cur = Currency.values()[(int) c[0]];
+            if (c.length > 2 && c[2] == 0) {
+                // returned player mail: the sender's own gold, not an earning
+                long left = Funds.restore(s, cur, c[1]);
+                if (left > 0) restore(account, List.of(), List.<long[]>of(new long[]{c[0], left, 0}));
+            } else {
+                wallet.deposit(s, cur, c[1], "mail");
+            }
+        }
         profiles.saveNow(s);
         if (!stacks.isEmpty() || !res.currencies().isEmpty()) {
             List<Component> parts = new ArrayList<>();
@@ -549,8 +559,10 @@ public final class MailService implements ItemOverflowHandler, Listener {
     private void refund(Player player, UUID account, List<ItemStack> taken, long gold) {
         PlayerSession now = plugin.sessions().active(player);
         if (now != null && player.isOnline()) {
-            wallet.deposit(now, Currency.GOLD, gold, "mail_send:refund");
+            long left = Funds.restore(now, Currency.GOLD, gold);
             items.give(player, taken.toArray(ItemStack[]::new));
+            if (left > 0) send(account, Kind.SYSTEM, Messages.get("economy.mail.sender.system"), Messages.get("economy.mail.restored.subject"),
+                    Messages.get("economy.mail.restored.body"), List.of(), Currency.GOLD, left);
             profiles.saveNow(now);
             Messages.send(player, "economy.mail.compose.failed");
         } else {

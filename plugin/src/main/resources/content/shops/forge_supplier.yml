@@ -1,8 +1,9 @@
 # Forge consumables. Scrolls are rationed per day so gold alone cannot buy unlimited enhancement safety.
 
 forge_supplier:
-  name: 대장간 보급관 토르바
-  greeting: 강화는 운이 아니라 준비야. 재료부터 갖추고 오라고.
+  # 잡화상 벤(능청 반말, 은퇴한 갑판장)의 가게.
+  name: 벤의 잡화점
+  greeting: 이 원석들 말이지, 침몰선에서 건진 거야. …농담이고, 상회 창고에서 떼 왔어. 값은 농담 아니야, 이 친구야.
   sell_rate: 1.0
   categories:
     scrolls:

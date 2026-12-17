@@ -114,7 +114,11 @@ def all_icons():
     icons = []
     for mod in (armor_icons_heavy, armor_icons_light, armor_icons_robe, armor_icons_sets):
         icons += mod.icons(Icon)
-    return icons
+    # hero sets (armor_hero_icons.py) replace the band icon of the same id and add class variants
+    import armor_hero_icons
+    hero = armor_hero_icons.icons(Icon)
+    ids = {h.id for h in hero}
+    return [i for i in icons if i.id not in ids] + hero
 
 
 def expected_ids():
@@ -134,7 +138,11 @@ def write(icons):
         "defaults: {type: generated}",
         "items:",
     ]
+    import armor_hero
+    head_items = armor_hero.head_model_ids()      # 3D head items: declared by resourcepack/items/armor_hero.yml
     for ic in icons:
+        if f"armor/{ic.id}" in head_items:
+            continue
         lines.append(f"  armor/{ic.id}: {{texture: {{sprite: item/armor/{ic.id}}}}}")
     ITEMS.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

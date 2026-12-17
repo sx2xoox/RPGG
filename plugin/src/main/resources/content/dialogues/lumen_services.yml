@@ -125,10 +125,20 @@ nuri:
       extensions: true
       choices:
         - text: "게시판 보여 줘."
-          actions: [{open: bounty_board}]
+          goto: board
         - text: "요즘 무슨 의뢰가 많아?"
           goto: rumor
         - text: "<c:muted>다음에.</c:muted>"
+    board:
+      text: "의뢰는 여기 붙은 거 고르시면 되고요, 증표 바꾸는 건 옆 창구 세라인 언니가 해요. 증표 위조는 바로 티 나요."
+      choices:
+        - text: "의뢰 볼게."
+          actions: [{open: bounty_board}]
+        - text: "증표 바꿀게."
+          tooltip: ["<c:muted>의뢰 증표로 보급품 · 보석 · 장비 교환</c:muted>"]
+          actions: [{open: shop, id: quartermaster}]
+        - text: "<c:muted>됐어.</c:muted>"
+          goto: greet
     rumor:
       branch:
         - {if: {level: [1, 11]}, node: rumor_fields}
@@ -156,7 +166,7 @@ nuri:
       text: "그 정도 실력이면 게시판보다 균열 쪽이 맞을걸요. 자하 언니한테 가 봐요. 아, 언니라고 부르면 싫어해요."
       next: greet
 
-# ---------------------------------------------------------------- 클래스 교관 이반 (하십시오체)
+# ---------------------------------------------------------------- 직업 교관 이반 (하십시오체)
 ivan:
   npc: ivan
   start:
@@ -235,11 +245,21 @@ zaha:
       text: "몇 단계까지 갈 건데."
       extensions: true
       choices:
-        - text: "균열에 들어갈게."
-          actions: [{open: rift}]
+        - text: "균열에 볼일 있어."
+          goto: gate
         - text: "균열이 뭐야?"
           goto: what
         - text: "<c:muted>아직은 아니야.</c:muted>"
+    gate:
+      text: "들어갈 거면 이름부터 적어. 결정 바꿀 거면 노아한테 가고. 저 녀석, 장막 옆에 천막 쳤어. 나는 말렸고."
+      choices:
+        - text: "들어갈게."
+          actions: [{open: rift}]
+        - text: "결정 바꿀게."
+          tooltip: ["<c:muted>균열 결정으로 장신구 · 강화 재료 교환</c:muted>"]
+          actions: [{open: shop, id: rift_trader}]
+        - text: "<c:muted>아직은 아니야.</c:muted>"
+          goto: greet
     what:
       text: "공명편 근처 땅이 찢어진 거. 들어갈 때마다 안이 달라. 방이 바뀌고 길이 바뀌어. 단계가 올라갈수록 놈들이 질겨지고."
       next: what2

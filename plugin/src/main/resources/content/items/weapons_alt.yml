@@ -169,7 +169,7 @@ daggers_mire:
   sell_value: 12
   implicits: [implicit_daggers]
   random_drop: true
-  flavor: 늪의 독을 머금은 날이 상처를 오래 울게 한다.
+  flavor: 역병 두꺼비 분비샘을 날에 발라 둔다. 냄새 때문에 같이 다니려는 사람이 없다.
   tags: [weapon, mire]
 
 daggers_deep:
@@ -247,11 +247,11 @@ tome_dunes:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 책장이 얇은 유리판이다. 넘길 때마다 빛이 일곱 갈래로 흩어지고, 가끔 손가락을 벤다.
+  flavor: 책장이 얇은 유리판이다. 넘길 때마다 빛이 흩어지고, 가끔 손가락을 벤다.
   tags: [weapon, dunes]
 
 tome_tundra:
-  name: 얼어붙은 악보
+  name: 설원 성가대 악보
   category: weapon
   weapon_type: tome
   item_level: [40, 54]
@@ -260,11 +260,11 @@ tome_tundra:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 설원의 성가대가 남긴 악보. 음표가 서리처럼 반짝인다.
+  flavor: 설원 성가대가 겨울마다 부르던 악보. 얼었다 녹기를 거듭해서 음표 몇 개는 번졌다.
   tags: [weapon, tundra]
 
 tome_mire:
-  name: 젖은 장송서
+  name: 젖은 장례 기도서
   category: weapon
   weapon_type: tome
   item_level: [55, 69]
@@ -299,7 +299,7 @@ tome_belfry:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 소리 없는 기도문. 그래서 더 빨리 완성된다.
+  flavor: 교단 사제들은 이 기도문을 입술만 움직여 왼다. 책장 귀퉁이가 손때로 새카맣다.
   tags: [weapon, belfry]
 
 tome_resonant:
@@ -377,7 +377,7 @@ bellstaff_mire:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 재 속에서 건져 낸 종이 아직 성가를 기억한다.
+  flavor: 불탄 예배당 재 속에서 건진 종에 새 자루를 달았다. 소리가 반음쯤 낮아졌다.
   tags: [weapon, mire]
 
 bellstaff_deep:
@@ -390,7 +390,7 @@ bellstaff_deep:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 공허 속에서도 이 종소리를 따라가면 길을 잃지 않는다.
+  flavor: 탐사대가 줄 끝에 매달아 내리던 등불에 종을 달았다. 아래에서 종소리가 끊기면 위에서 줄을 당긴다.
   tags: [weapon, deep]
 
 bellstaff_belfry:

@@ -1,0 +1,29 @@
+# Hero daggers (mire): twin wavy krises linked pommel to pommel, venom-green grooves, toad-head pommels - 16x16 inventory icon (tools/pack/art/hero_icons.py)
+keys:
+  o: ink.1
+  A: steel.2
+  D: ink.3
+  P: xp.1
+  W: cloth.0
+  b: bronze.2
+  p: xp.2
+  q: xp.0
+  u: bronze.1
+  w: cloth.1
+pixels: |
+  ..o..........o..
+  .oAo........oAo.
+  .oDAo......oADo.
+  .oDpo......opDo.
+  ..oPAo....oAPo..
+  ...oDAo..oADo...
+  ...oDoo..opDo...
+  ....oboooAPo....
+  ....obbADqPo....
+  ....owuuoooo....
+  ..ooWWouooWWoo..
+  .obbWo.oo.oWbbo.
+  ..ouuo....ouuo..
+  ...oo......oo...
+  ................
+  ................

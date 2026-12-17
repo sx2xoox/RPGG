@@ -12,8 +12,9 @@
 | `MailService` | `send(account, Kind, sender, subject, body, items, currency, amount)` → `CompletableFuture<Long>`, `open(Player)`, `claim/claimMail/delete(...)`, `sendPlayerMail(...)`, `ItemOverflowHandler` 구현 |
 | `MarketService` | `open(Player)`, `browse(MarketFilter)`, `mine(charId)`, `list/buy/cancel(...)`, `purge(...)`, `median(key)` |
 
-- **NPC 행동** (`core.action.ActionRegistry`, 대화 선택지의 `action`): `shop:<상점 id>`, `bank`, `bank:shared`, `mail`, `market`.
-  인자 검증기가 등록되어 있어 NPC 모듈이 콘텐츠 검증 때 잘못된 상점 id 를 오류로 잡을 수 있다.
+- **NPC 행동** (`core.action.ActionRegistry`, 대화 선택지의 `action`): `shop:<상점 id>`, `shop:<상점 id>/<분류 id>`(그 탭부터 열기,
+  예: 방어구상 에미 `{open: shop, id: outfitter/armor}`), `bank`, `bank:shared`, `mail`, `market`.
+  인자 검증기가 등록되어 있어 NPC 모듈이 콘텐츠 검증 때 잘못된 상점·분류 id 를 오류로 잡는다.
 - **평판 훅**: 진척 모듈이 `ShopService.setReputationHook(hook)` 으로 `meets(session, faction, rank)` 와 세력 이름을 제공한다.
   훅이 없으면 평판 조건이 있는 상품은 "평판 정보를 확인할 수 없음"으로 잠긴다(구매 불가, 툴팁 표시).
 - **인벤토리 초과**: `ItemService.give` 로 들어오지 못한 아이템은 `MailService.deliver` 가 계정 우편함(`OVERFLOW`)으로 보낸다.
@@ -31,7 +32,8 @@
 - 거래소 상태 변경은 `UPDATE ... WHERE state = 'ACTIVE' [AND price = ?]` 한 번으로 결정되어 구매·취소·만료 중 하나만 성공한다.
   구매자는 본 가격과 다른 가격으로 살 수 없다.
 - 보관함 행은 `(owner, page, slot)` 유일 인덱스와 `version` 으로 보호되어 같은 칸 이중 기록·오래된 화면의 덮어쓰기가 없다.
-- 환불·금고 출금은 `Funds.restore` 로 넣어 `CURRENCY_EARN` 과 누적 획득량에 잡히지 않는다(입출금 반복으로 업적 농사 불가).
+- 환불·금고 출금·반송 우편(`RETURNED`) 골드는 `Funds.restore` 로 넣어 `CURRENCY_EARN` 과 누적 획득량에 잡히지 않고, 금고 입금은
+  `Funds.take` 로 빼 `CURRENCY_SPEND` 에 잡히지 않는다(입출금 반복으로 획득·지출 업적 농사 불가).
 - 모든 금고 변동은 `resona_eco_vault_audit` 에 기록되고, 큰 거래는 `[audit]` 로그로 남는다.
 
 ## 3. 상점 콘텐츠 (`content/shops/*.yml`)
@@ -62,12 +64,17 @@
 - 초기화 시각: `reset.timezone`/`daily-hour`/`weekly-day` (기본 서울 06:00, 월요일). 구매 기록은 캐릭터 데이터 `economy.purchases`.
 - 매입: 판매가 = 아이템 판매가(장비는 기본값 × (1 + 0.06·아이템 레벨) × (1 + 0.5·등급)) × 수량 × `sell_rate`.
   잠긴 장비, 착용 중인 방어구, 손에 든 장비, 퀘스트·판매가 0 물품은 팔 수 없다. 귀하거나 강화·보석·귀속 장비, 일정 금액 이상은 확인 창.
-- 되사기: 캐릭터별 최근 판매 12개(`economy.buyback`)를 판 가격 그대로 되산다.
+- 되사기: 캐릭터별 최근 판매 12개(`economy.buyback`)를 판 가격 그대로 되산다. 되사기는 판매를 되돌리는 것이라 지출(`CURRENCY_SPEND`)로
+  치지 않고 누적 획득량에서 그 판매액을 뺀다. 되산 물건을 하루 안에 다시 팔면 골드는 주지만 `CURRENCY_EARN`·`SHOP_SELL` 은
+  다시 알리지 않는다(팔기·되사기 반복으로 퀘스트·업적 진행을 쌓을 수 없음).
 - 잡동사니 일괄 판매: 일반·고급 장비 토글(계정 설정 `economy.prefs`). 잠금·귀속·강화·보석·제작·세트 장비와 손에 든 장비는 제외.
 
-번들: `apothecary`(물약 16종), `forge_supplier`(주문서·재련석·드릴·원석, 일/주 한도), `outfitter`(12무기·방어구 24·장신구 6, 구매자 레벨),
-`quartermaster`(의뢰 증표, 일부 기사단 평판 조건, 매입 안 함), `rift_trader`(균열 결정, 주간 한도 희귀 장신구). 모든 판매가는 같은
-물품의 매입가보다 높다.
+번들(루멘 항구): `outfitter` 항구 시장 무구점(무기상 가론·방어구상 에미, 무기·방어구·장신구, 구매자 레벨), `apothecary` 항구 시장
+물약(물약상 피오·식료품상 마사, 물약 16종), `forge_supplier` 벤의 잡화점(주문서·재련석·드릴·원석, 일/주 한도), `quartermaster`
+의뢰 보급관 세라인(의뢰 증표, 일부 기사단 평판 조건, 매입 안 함), `rift_trader` 균열 상인 노아(균열 결정, 주간 한도 희귀 장신구).
+여러 NPC 가 함께 쓰는 상점은 인사말을 두지 않는다(인사는 NPC 대화가 맡는다).
+- 차익 검증: 골드로만 사는 상품의 가격은 어느 상점이 사 주는 값(판매가 × 가장 높은 `sell_rate`)보다 높아야 한다. 장비는 생성될 수 있는
+  아이템 레벨 범위 양 끝에서 검사하며, 어기면 콘텐츠 오류다.
 
 ## 4. 보관함
 
@@ -156,7 +163,6 @@
 ## 11. 한계
 
 - 평판 조건은 진척 모듈의 `ReputationHook` 가 등록되기 전까지 항상 미충족으로 표시된다.
-- NPC 모듈이 아직 행동을 실행하지 않으므로 상점은 지금 `/rpgeco shop` 과 행동 레지스트리를 통해서만 열린다.
 - 거래소 목록은 서버 메모리에 있으며 서버 한 대 기준이다(여러 서버가 같은 DB 를 쓰면 다른 서버의 등록은 재시작 전까지 보이지 않는다.
   상태 변경 자체는 DB 조건부 갱신이라 안전하다).
 - 우편 도착 지연(`player-delay-minutes`)을 쓰면 도착 시점 알림은 없고, 다음 접속·우편함 열기 때 보인다.

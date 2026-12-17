@@ -40,7 +40,7 @@ piercing_shot:
 
 rapid_volley:
   class: seeker
-  name: 연속 사격
+  name: 속사
   description:
     - 눈 깜짝할 사이에 화살 네 발을 연달아 쏜다.
   material: arrow
@@ -74,7 +74,7 @@ rapid_volley:
 
 shadow_leap:
   class: seeker
-  name: 그림자 도약
+  name: 후퇴 도약
   description:
     - 뒤로 재빨리 물러나며 서 있던 자리의 적을 둔화시킨다.
     - 착지 후 잠시 이동 속도가 오른다.
@@ -336,7 +336,7 @@ hunters_mark:
 
 explosive_arrow:
   class: seeker
-  name: 폭렬 화살
+  name: 화약 화살
   description:
     - 화약을 매단 화살을 쏜다. 명중하면 폭발해 주변의 적을 태운다.
   material: firework_rocket

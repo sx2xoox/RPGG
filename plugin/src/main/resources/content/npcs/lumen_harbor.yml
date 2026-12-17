@@ -206,7 +206,7 @@ nuri:
 
 ivan:
   name: 이반
-  role: 클래스 교관
+  role: 직업 교관
   icon: trainer
   zone: lumen_harbor
   place: 훈련장
@@ -297,7 +297,7 @@ esa:
     origin: 루멘 항구 어부 딸, 누리의 언니
     register: 무심한 반말
     tics: [찌에서 눈을 안 뗌, "쉿", 대답이 한 박자 늦음]
-    wants: 전설의 은빛 숭어
+    wants: 할아버지 얘기에 나오는 은빛 숭어
     fears: 물고기가 소리를 듣고 도망가는 것
     avoid: 큰 소리, 수다
 

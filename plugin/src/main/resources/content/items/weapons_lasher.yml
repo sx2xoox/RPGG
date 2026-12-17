@@ -147,7 +147,7 @@ chain_sickle_dunes:
   tags: [weapon, dunes]
 
 chain_sickle_tundra:
-  name: 서리발톱 사슬낫
+  name: 얼음낚시 사슬낫
   category: weapon
   weapon_type: chain_sickle
   item_level: [40, 54]
@@ -156,7 +156,7 @@ chain_sickle_tundra:
   sell_value: 12
   implicits: [implicit_chain_sickle]
   random_drop: true
-  flavor: 서리 늑대 발톱을 날로 갈았다. 사슬에 서리가 앉으면 감는 소리가 달라진다.
+  flavor: 얼음 구멍에 던져 넣고 큰 고기를 끌어올리던 갈고리에 낫날을 달았다. 사슬에 성에가 앉으면 감는 소리가 달라진다.
   tags: [weapon, tundra]
 
 chain_sickle_mire:

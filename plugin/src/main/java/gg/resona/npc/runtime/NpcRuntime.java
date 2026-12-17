@@ -198,7 +198,7 @@ public final class NpcRuntime implements Listener {
                 Location a = zones.anchor(p.ref()).orElse(null);
                 if (a == null || a.getWorld() == null) return null;
                 if (p.groundSnap()) {
-                    Location g = ground(h, a.getWorld(), a.getX(), a.getZ(), p);
+                    Location g = ground(h, a.getWorld(), a.getX(), a.getZ(), a.getBlockY(), p);
                     if (g != null && !p.hasYaw()) g.setYaw(a.getYaw());
                     return g;
                 }
@@ -214,13 +214,13 @@ public final class NpcRuntime implements Listener {
                 WaystoneService.Site site = ws.site(p.ref()).orElse(null);
                 if (w == null || site == null) return null;
                 World world = plugin.getServer().getWorld(site.world());
-                return ground(h, world, w.x() + 0.5, w.z() + 0.5, p);
+                return ground(h, world, w.x() + 0.5, w.z() + 0.5, site.floorY() == null ? null : site.floorY() + 1, p);
             }
             case POI -> {
                 if (zones == null) return null;
                 PoiDef poi = zones.poi(p.ref()).orElse(null);
                 if (poi == null) return null;
-                return ground(h, zones.world(poi), poi.x(), poi.z(), p);
+                return ground(h, zones.world(poi), poi.x(), poi.z(), null, p);
             }
             case COORDS -> {
                 World world = p.world() == null ? plugin.mainWorld() : plugin.getServer().getWorld(p.world());
@@ -229,14 +229,17 @@ public final class NpcRuntime implements Listener {
                     Location l = new Location(world, p.x(), p.y(), p.z(), p.hasYaw() ? p.yaw() : 0, 0);
                     return l;
                 }
-                return ground(h, world, p.x(), p.z(), p);
+                return ground(h, world, p.x(), p.z(), null, p);
             }
         }
         return null;
     }
 
-    /** Ground spot near (refX + dx, refZ + dz), facing the reference point unless a yaw is given. */
-    private Location ground(NpcHandle h, World world, double refX, double refZ, Placement p) {
+    /**
+     * Ground spot near (refX + dx, refZ + dz), facing the reference point unless a yaw is given. {@code refY} (feet
+     * height of the reference) keeps the search near the reference's level; null = topmost surface.
+     */
+    private Location ground(NpcHandle h, World world, double refX, double refZ, Integer refY, Placement p) {
         if (world == null) return null;
         double tx = p.kind() == Placement.Kind.COORDS ? p.x() : refX + p.x();
         double tz = p.kind() == Placement.Kind.COORDS ? p.z() : refZ + p.z();
@@ -263,7 +266,7 @@ public final class NpcRuntime implements Listener {
                 Block b = world.getBlockAt(x, y, z);
                 return b.isPassable() && !b.isLiquid();
             }
-        }, bx, bz);
+        }, bx, bz, refY);
         if (spot == null) {
             if (!h.warnedUnresolved) {
                 h.warnedUnresolved = true;

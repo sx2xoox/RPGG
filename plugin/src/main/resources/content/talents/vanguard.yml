@@ -5,7 +5,7 @@
 van_steel_muscle:
   class: vanguard
   name: 강철 근육
-  flavor: 단련된 근육이 모든 일격에 무게를 싣는다.
+  flavor: 근육이 붙을수록 휘두르는 손에 힘이 실린다.
   category: offense
   tier: 1
   column: 0
@@ -42,7 +42,7 @@ van_battle_breath:
 
 van_earth_fury:
   class: vanguard
-  name: 대지의 분노
+  name: 땅 가르는 요령
   flavor: 땅을 가르는 기술이 더 깊이 파고든다.
   category: offense
   tier: 2
@@ -194,7 +194,7 @@ van_heavy_blows:
 van_iron_wall:
   class: vanguard
   name: 철벽
-  flavor: 갑옷의 이음새마다 공명을 채운다.
+  flavor: 갑옷 틈새를 메워 어디를 맞아도 막아 낸다.
   category: defense
   tier: 6
   column: 3
@@ -232,7 +232,7 @@ van_shockwave:
 
 van_victors_breath:
   class: vanguard
-  name: 승리의 숨결
+  name: 한숨 돌리기
   flavor: 적을 쓰러뜨리면 상처가 아문다.
   category: defense
   tier: 7
@@ -246,8 +246,8 @@ van_victors_breath:
 
 van_resonant_blade:
   class: vanguard
-  name: 공명 칼날
-  flavor: 기술에 담긴 공명이 한층 짙어진다.
+  name: 손에 익은 기술
+  flavor: 수천 번 휘둘러 본 기술은 더 깊게 들어간다.
   category: offense
   tier: 8
   column: 1
@@ -259,8 +259,8 @@ van_resonant_blade:
 
 van_titan_might:
   class: vanguard
-  name: 거신의 힘
-  flavor: 거신의 대검이 더 깊이 박힌다.
+  name: 거인의 힘
+  flavor: 거인의 대검이 더 묵직하게 떨어지고 더 빨리 돌아온다.
   category: mastery
   tier: 8
   column: 3
@@ -314,7 +314,7 @@ van_unyielding:
 
 van_doom_blade:
   class: vanguard
-  name: 파멸의 칼날
+  name: 독 안에 든 쥐
   flavor: 움직이지 못하는 적은 칼날을 피할 수 없다.
   category: keystone
   tier: 10
@@ -344,7 +344,7 @@ brk_wide_swing:
   class: vanguard
   spec: breaker
   name: 넓은 타격
-  flavor: 한 번의 휘두름에 더 많은 적을 담는다.
+  flavor: 한 번 휘두를 때 더 많은 적이 걸려든다.
   category: offense
   tier: 1
   column: 1
@@ -386,7 +386,7 @@ brk_tectonic:
   class: vanguard
   spec: breaker
   name: 지각 변동
-  flavor: 파쇄 강타가 대붕괴를 앞당긴다.
+  flavor: 파쇄 강타가 땅 뒤집기를 앞당긴다.
   category: keystone
   tier: 3
   column: 0
@@ -402,7 +402,7 @@ brk_tectonic:
 brk_destroyer:
   class: vanguard
   spec: breaker
-  name: 파괴자
+  name: 싹쓸이
   flavor: 무리 속에서 가장 강해진다.
   category: keystone
   tier: 3
@@ -458,8 +458,8 @@ grd_reprisal:
 grd_bulwark:
   class: vanguard
   spec: guardian
-  name: 굳건함
-  flavor: 더 많은 상처를 견딘다.
+  name: 맷집
+  flavor: 웬만큼 맞아서는 끄떡없다.
   category: defense
   tier: 2
   column: 1
@@ -473,7 +473,7 @@ grd_counter_shield:
   class: vanguard
   spec: guardian
   name: 반격의 방패
-  flavor: 방벽 강타가 응징을 곧바로 준비시킨다.
+  flavor: 방패 후려치기가 응징을 곧바로 준비시킨다.
   category: keystone
   tier: 3
   column: 0
@@ -489,8 +489,8 @@ grd_counter_shield:
 grd_undying:
   class: vanguard
   spec: guardian
-  name: 불멸의 수호자
-  flavor: 강인할 때 어떤 공격도 버텨 낸다.
+  name: 꿈쩍 않는 벽
+  flavor: 견고해진 몸은 어떤 공격도 버텨 낸다.
   category: keystone
   tier: 3
   column: 1
@@ -519,7 +519,7 @@ syn_van_charge_leap:
 syn_van_whirl_cleave:
   class: vanguard
   synergy: true
-  name: 회전 대지
+  name: 돌고 가르기
   flavor: 회전 참격의 마지막 원이 대지 가르기를 다시 깨운다.
   category: synergy
   tier: 1

@@ -6,9 +6,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 
 /**
- * Opens a feature from a dialogue choice ({@code open: <name>}, e.g. {@code open: shop, id: weapons}).
- * Registered with {@code DialogueService.registerAction(name, hook)} by the module that owns the feature
- * (economy: {@code shop}, {@code bank}, {@code market}; dungeon: {@code rift}; social: {@code guild} ...).
+ * Opens a feature from a dialogue choice ({@code open: <name>}, e.g. {@code open: shop, id: outfitter}).
+ * Registered with {@code DialogueService.registerAction(name, hook)} by the module that owns the feature (or, without
+ * a hook, run through the core {@code ActionRegistry} prefix of the same name, as economy does for {@code shop}).
  * Runs on the main thread after the dialogue screen was closed for the player.
  */
 public interface ActionHook {

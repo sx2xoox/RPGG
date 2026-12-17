@@ -58,13 +58,13 @@ npc:
     combat: "<prefix><c:error>전투 중에는 이동 불가</c:error>"
     unavailable: "<prefix><c:warning>목적지가 아직 준비되지 않음 · 잠시 후 다시 시도</c:warning>"
 
-  # ---------------------------------------------------------------- 클래스 교관: 스킬 초기화
+  # ---------------------------------------------------------------- 직업 교관: 스킬 초기화
   trainer:
     reset_title: "스킬 초기화"
     reset_heading: "<c:text>투자한 스킬 포인트 <points></c:text>"
-    reset_body: "<c:text>모든 스킬 랭크를 되돌리고 포인트를 돌려받음.</c:text><newline><c:muted>비용</c:muted> <c:gold><cost> 골드</c:gold> <c:dim>· 보유 <gold></c:dim>"
-    reset_body_short: "<c:text>모든 스킬 랭크를 되돌리고 포인트를 돌려받음.</c:text><newline><c:muted>비용</c:muted> <c:gold><cost> 골드</c:gold> <c:error>· 보유 <gold></c:error>"
-    reset_note: "<c:muted>스킬 바 배치도 함께 비워짐</c:muted>"
+    reset_body: "<c:text>모든 스킬 랭크를 되돌리고 포인트를 돌려받음.</c:text><newline><c:muted>비용</c:muted> <c:gold><cost> 골드</c:gold> <c:dim>· 보유 <balance></c:dim>"
+    reset_body_short: "<c:text>모든 스킬 랭크를 되돌리고 포인트를 돌려받음.</c:text><newline><c:muted>비용</c:muted> <c:gold><cost> 골드</c:gold> <c:error>· 보유 <balance></c:error>"
+    reset_note: "<c:muted>기본 스킬만 1랭크로 남고, 나머지는 스킬 바에서 빠짐</c:muted>"
     reset_confirm: "<c:text>초기화</c:text>"
     reset_done: "<prefix><c:text>스킬 초기화 완료</c:text> <c:dim>·</c:dim> <c:gold>-<cost> 골드</c:gold>"
     reset_gold: "<prefix><c:warning>골드 부족 · <c:gold><cost></c:gold> 필요</c:warning>"

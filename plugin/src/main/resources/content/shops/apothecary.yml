@@ -2,8 +2,8 @@
 # Prices are always above the vendor sell value of the same item, so buying and selling back never profits.
 
 apothecary:
-  name: 약초상 미렐
-  greeting: 물약은 넉넉히 챙겨 가요. 들판은 생각보다 길거든요.
+  # 물약상 피오와 식료품상 마사가 함께 쓰는 진열대. 인사말은 각자 대화에 있다.
+  name: 항구 시장 물약
   sell_rate: 1.0
   categories:
     health:

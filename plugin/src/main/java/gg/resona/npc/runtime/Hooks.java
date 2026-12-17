@@ -1,5 +1,6 @@
 package gg.resona.npc.runtime;
 
+import gg.resona.core.action.ActionRegistry;
 import gg.resona.npc.hook.ActionHook;
 import gg.resona.npc.hook.ConditionProvider;
 import gg.resona.npc.hook.DialogueExtension;
@@ -28,8 +29,8 @@ public final class Hooks {
 
     private final Map<String, ConditionProvider> conditions = new ConcurrentHashMap<>();
     private final Map<String, ActionHook> actions = new ConcurrentHashMap<>();
-    /** Bridges to other modules' menus used until that module registers its own hook under the same name. */
-    private final Map<String, ActionHook> fallbacks = new ConcurrentHashMap<>();
+    /** Shared core action registry ({@code shop:<id>}, {@code bank} ...), consulted for names without a hook. */
+    private volatile ActionRegistry registry;
     private final List<DialogueExtension> extensions = new CopyOnWriteArrayList<>();
     private volatile QuestActionHook quest;
 
@@ -46,8 +47,8 @@ public final class Hooks {
         actions.put(name, hook);
     }
 
-    void fallbackAction(String name, ActionHook hook) {
-        fallbacks.put(name, hook);
+    void registry(ActionRegistry r) {
+        this.registry = r;
     }
 
     public void removeAction(String name) {
@@ -74,10 +75,12 @@ public final class Hooks {
         return conditions.get(type);
     }
 
-    /** The registered hook, else the module's own bridge, else null. */
+    /** The registered hook, else an adapter onto a core {@link ActionRegistry} prefix of that name, else null. */
     public ActionHook action(String name) {
         ActionHook h = actions.get(name);
-        return h != null ? h : fallbacks.get(name);
+        if (h != null) return h;
+        ActionRegistry r = registry;
+        return r != null && r.hasPrefix(name) ? new RegistryAction(r, name) : null;
     }
 
     public QuestActionHook quest() {

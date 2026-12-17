@@ -475,13 +475,20 @@ TW_BACK = dict(px=6.0, py=12.0, R=9.0, rin=3.0, a0=60, a1=150, n=5)
 TW_FRONT = dict(px=5.2, py=14.4, R=9.4, rin=3.2, a0=-4, a1=66, n=5)
 
 
-def one_fan(keys, geo, pleat=None, rim=None, extra=None):
+def one_fan(keys, geo, pleat=None, rim=None, extra=None, notch=True):
     c = cv(keys)
     px, py, R, rin, a0, a1, n = (geo[k] for k in ("px", "py", "R", "rin", "a0", "a1", "n"))
     mid = (a0 + a1) / 2
     fan_leaf(c, px, py, R, rin, a0, a1, n,
              tone=lambda k, r, a: (pleat(k, r, a) if pleat else None) or ("a" if k % 2 else "b"),
              rim=lambda k, a: (rim(k, a) if rim else None) or ("R" if a >= mid else "r"))
+    # scallops: a notch at the rim where every pleat folds, so each fan shows a pleated edge at 1x
+    if notch:
+        for i in range(1, n):
+            ang = math.radians(a0 + (a1 - a0) * i / n)
+            x, y = int(math.floor(px + (R - 0.4) * math.cos(ang))), int(math.floor(py - (R - 0.4) * math.sin(ang)))
+            if 0 <= x < 16 and 0 <= y < 16:
+                c.px[y][x] = None
     for y in range(16):
         for x in range(16):
             dx, dy = x + 0.5 - px, py - (y + 0.5)
