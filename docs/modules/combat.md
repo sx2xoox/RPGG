@@ -57,6 +57,14 @@ base  *= coefficient
 - 플레이어 투사체는 발사 시점 스냅샷(`ProjectileTracker`)으로 계산한다. 활/석궁/삼지창 외 투사체(눈덩이 등)는 피해 0.
 - 환경 피해(`EnvironmentRules`): `바닐라 피해 / 20 × factor` = 최대 생명력 대비 비율. 원인별 모드 `percent | non_lethal | kill | ignore`.
   기본값: 낙하 0.8, 화염 0.6, 용암 0.5, 익사 0.5, 독 비치명 0.6, 공허 즉사, 허기/가시 무시. 등급 계수: 일반 1, 정예 0.5, 챔피언 0.25, 보스 0.
+- **무적 시간 복원(`engine/HurtCooldown`)**: 바닐라는 이벤트 후 피해(항상 0)를 `lastHurt` 로 저장하므로, 그대로 두면 무적 시간 중
+  용암·불·선인장·마그마·압착이 매 틱 들어가고 슬라임 접촉·다중 발사 석궁이 중복 타격한다. 그래서 환경 피해는 대상별로,
+  공격은 (대상, 공격자) 쌍별로 바닐라와 같은 창(최대 무적 틱의 절반 = 10틱, 플레이어 투사체는 5틱) 안의 중복 타격을 막는다.
+  환경 피해는 창 안에서 더 강한 타격이면 차이만 적용한다(바닐라 규칙). 플레이어 근접은 기존 충전량·대상별 4틱 간격 규칙을 따른다.
+- 방패(막기 아이템)로 정면 공격을 막으면 바닐라 BLOCKING 보정이 감지되어 RPG 피해가 `shield.block-reduction`(기본 50%) 감소한다.
+- 크리퍼 폭발은 바닐라 거리·엄폐 감쇠 비율(`바닐라 피해 / (14 × 반경 + 1)`, 0.05~1)을 계수에 곱한다.
+- PvP 판정은 길들인 동물에게도 적용된다: 주인이 있는 펫의 공격은 주인의 공격으로 보고 PvP 규칙을 확인하며, 주인이 오프라인이면 막는다.
+  플레이어가 던진 해로운 투척/잔류 물약도 PvP 가 허용되지 않은 플레이어에게는 적용되지 않는다. 자기 화살이 자신에게 떨어지는 피해는 무시한다.
 - 체력 회복(`EntityRegainHealthEvent`)은 취소된다. 포션 회복/재생은 `potions.*` 계수로 풀 회복으로 변환하고, 포만감 회복은 무시한다(자원 틱이 담당).
 - 기절/빙결 상태의 플레이어는 공격, 활 당기기가 취소된다.
 
@@ -150,6 +158,8 @@ burn:
 ## 6. 표시
 
 - 피해 숫자: 비영속 `TextDisplay`, 공격자와 피해자(플레이어)에게만 보이며 48블록 이내. 1틱 팝 → 4틱 상승 → 페이드, 수명 16틱.
+  피해자 자신이 받는 숫자는 1인칭 카메라 안에 묻히지 않도록 시야 2.2블록 앞, 조준점 왼쪽 아래(손에 든 아이템 반대편)에 75% 크기로 따로 띄운다.
+- 상태이상 파티클은 해당 플레이어 본인에게는 보내지 않는다(1인칭 시야 가림 방지). 본인은 HUD 아이콘으로 확인한다.
   시청자당 24개, 대상당 6개(치명타 예외), DoT 는 10틱 간격으로 제한. 회피 "회피", 흡수 "흡수", 회복 "+N".
   숫자 글꼴 우선순위: `font.damage.*` → `font.digits.*` (−1px 자간) → 굵은 텍스트.
 - 저체력 연출: 생명력 25% 이하에서 플레이어 전용 가상 월드보더로 화면 가장자리 붉은 틴트(0.35 → 0.8), 심장 박동음(10% 이하에서 빨라짐).
@@ -170,7 +180,7 @@ burn:
 ## 8. 설정 (`modules/combat.yml`)
 
 `combat-tag-seconds`, `contribution-idle-seconds`, `melee.*`, `mob.*`, `weakness-bonus`, `life-steal.*`, `potions.*`,
-`death.*`, `status.control-dr-window-seconds`, `indicators.*`, `low-health.*`, `dummy.*`, `environment.*`.
+`death.*`, `status.control-dr-window-seconds`, `indicators.*`, `low-health.*`, `dummy.*`, `environment.*`, `shield.block-reduction`.
 각 키 설명은 파일 주석 참고. `/resona reload` 시 다시 읽는다.
 
 ## 9. 저장 데이터
@@ -196,7 +206,7 @@ burn:
 
 | 글리프 | 규격 | 용도 / 대체 |
 |---|---|---|
-| `font.damage.0` … `font.damage.9`, `comma`, `dot`, `k`, `m`, `b`, `plus`, `minus` | 높이 약 10~12px, 1px 어두운 외곽선, 흰색 기반(색 틴트 가능), 굵은 픽셀 숫자 | 월드 피해 숫자. 없으면 `font.digits.*` 사용 |
+| `font.damage.0` … `font.damage.9`, `comma`, `dot`, `k`, `m`, `b`, `plus`, `minus` | **완료.** 5×7 굵은 본체 + `ink.1` 외곽선 = 7×9(쉼표 7×10), 밝은 2톤 채움(틴트), 렌더러 −1px 자간. 소스 `resourcepack/sprites/font/damage/*.yml`, 선언 `resourcepack/glyphs/damage.yml` | 월드 피해 숫자. 없으면 `font.digits.*` 사용 |
 | `font.digits.b` | 기존 `font.digits.*` 와 동일 규격 | 10억 단위 축약. 없으면 해당 숫자만 텍스트 대체 |
 | `icon.ui.crit` | 약 9×9, 방사형 별/파열, 밝은 금색 | 치명타 숫자 앞 표식. 없으면 생략 |
 | `icon.element.fire`, `frost`, `lightning`, `void`, `holy`, `physical` | 8~9px, 원소 팔레트 색 | 마법 원소 피해 숫자 앞 표식. 없으면 생략 |

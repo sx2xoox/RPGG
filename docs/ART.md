@@ -48,6 +48,8 @@
   차가운 재질(강철, 공명편)은 그림자에서 남청 쪽으로, 하이라이트에서 흰색 쪽으로. 팔레트 램프가 이미 이렇게 구성되어 있다.
 - **금지:** 필로우 셰이딩(외곽에서 중심으로 동심원 밝아짐), 단일 픽셀 노이즈, 무작위 텍스처, 그라데이션 띠(banding: 같은 두께의 계단이 평행하게 반복).
 - **디더링:** 넓은 면(48px 이상)의 두 톤 경계에서 1px 체커 한 줄까지만. 아이콘·아이템에는 사용하지 않는다.
+- **보석 베젤(소켓 링):** 마름모 소켓의 2px 금속 링은 `bevel_tones` 로 칠하지 않는다(대각 계단에서 밝음/어둠이 한 픽셀씩 번갈아 지글거림).
+  면 방향으로 칠한다: 좌상단 면 밝음, 우상단·좌하단 면 기본, 우하단 면 그림자 — 두 겹 모두 같은 면 톤(`gen/hud.py: bezel_tones`).
 - **볼륨 읽기:** 원통·구형 물체는 밝은 면 → 기본 → 코어 그림자 → 반사광(1px, 주변색 또는 `cyan.2`) 순서. 반사광은 그림자보다 밝되 기본색보다 어둡게.
 
 ## 4. 외곽선
@@ -67,11 +69,11 @@
 | 아이템(쇼케이스) | 32×32 | 전설·신화 무기 세트 단위로만. 한 세트·한 등급 안에서 16/32 혼용 금지. 가능하면 3D 모델 우선. |
 | 3D 아이템 모델 | Blockbench, 텍스처 16 또는 32 px/블록 | 한 모델 안에서 텍셀 밀도 통일. 요소 좌표 −16…32, 회전 ±45°. |
 | 방어구 장비 텍스처 | 64×32 (`humanoid`, `humanoid_leggings`) | 바닐라 레이아웃. 2:1 배수만 허용. |
-| 인라인 아이콘 | 8×8 | 채팅·로어·메뉴 텍스트 안: `icon.stat/element/currency/ui`. ascent 7. |
-| 상태/표시 아이콘 | 9×9 | 바닐라 하트 크기: `icon.status.*`, HUD 표시기. |
-| 클래스 문장 | 16×16 (메뉴), 9×9 (인라인) | `icon.class.*` |
-| HUD 자원 바 | 81×9 프레임 | 바닐라 하트/허기 줄 위치를 대체(핫바 좌/우 절반). |
-| 스킬 슬롯 | 20×20, 재사용 대기 오버레이 18×18 × 9프레임 | `hud.skill.slot`, `hud.skill.cooldown_<0-8>` |
+| 인라인 아이콘 | 9×9 / 8×8 / 7×7 / 5×5 | 채팅·로어·메뉴 텍스트 안. 스탯·원소·클래스·퀘스트·NPC 역할·치명 = 9×9 ascent 8, 화폐·자물쇠·체크·X·화살표·별 = 8×8 ascent 7, 등급 보석·소켓 = 7×7 ascent 7, 티어 점 = 5×5 ascent 6 (§14.3). |
+| 상태 아이콘 | 8×8 (+ 10×10 프레임) | `icon.status.*` 인라인 ascent 7, HUD 는 `@hud` 변형 + `hud.status.frame_*` (§13). |
+| 클래스 문장 | 16×16 (메뉴), 9×9 (인라인) | 인라인 `icon.class.<id>` (ascent 8), 큰 문장 `icon.class.<id>.emblem` (ascent 11), 버튼 `gui/class/<id>` |
+| HUD 자원 바 | 81×13 캔버스(몸체 11, 보석 소켓 13) | 핫바 좌/우 절반, 채움 65×7 (§13). |
+| 스킬 슬롯 | 20×20 (아이콘 16×16 at 2,2), 재사용 대기 8단계 원형 | `hud.skill.slot`, `hud.skill.cooldown_<1-8>` (§13) |
 | 경험치/보스 바 | 182×5 | 바닐라 스프라이트 대체(아래 §8). |
 | 툴팁 | 40×40 나인슬라이스, 테두리 16 | §7 |
 | 메뉴 배경 | 176 폭 × 컨테이너 높이 | `menu.bg.*`, ascent 13 (§9) |
@@ -206,3 +208,145 @@ python3 tools/pack/selftest.py       # 파이프라인 자체 테스트(임시 �
 5. 밝은 배경(눈·하늘)과 어두운 배경(밤·동굴) 모두에서 읽히는가 — `preview.py` 의 dark/mid 시트로 확인.
 6. 같은 계열 에셋과 나란히 놓았을 때 픽셀 밀도·채도·명도 단계가 맞는가.
 7. 미리보기 시트를 직접 보고 승인하기 전에는 완료로 표시하지 않는다.
+
+## 13. HUD 키트 A (구현 완료)
+
+원본: `tools/pack/gen/hud.py`(모든 HUD 조각, `GROUPS`/`FONT_VARIANTS` 가 위치의 단일 기준),
+상태 아이콘 `resourcepack/sprites/icon/status/*.yml`(작화 도구 `tools/pack/art/status_icons.py`).
+글리프 선언 `resourcepack/glyphs/hud.yml`, `status.yml` 은 **생성 파일** — `python3 tools/pack/hud_catalog.py` 로 다시 쓴다
+(`--check` 로 동기화 검사). 조합 목업: `python3 tools/pack/hud_preview.py` → `resourcepack/build/previews/hud_mock_<fields|snow|cave>[_bottom_x8|_top_x8].png`.
+`hud_preview.py` 의 `compose()` 는 HUD 모듈이 그대로 옮길 수 있는 참조 구현이다.
+
+### 13.1 배치 규칙 (클라이언트 26.4 에서 확인)
+- 액션바 줄: 텍스트 윗변 y = H − 72 (`Hud.extractOverlayMessage`: H−68 이동 후 y −4), 가로 x0 = W/2 − 폭/2.
+  HUD 는 **폭 0 인 컴포넌트**(끝에 펜을 원점으로 되돌리는 공백)로 만든다 → 펜 좌표 = 화면 중앙 기준 상대 x.
+- 보스바 제목 줄: 윗변 y = 3 + 19·i (`BossHealthOverlay`: 12 시작, 제목 −9, 간격 19). 1번 줄 = 나침반, 2번 줄 = 지역/보스 이름판 + 보스 HP.
+  HUD 용 보스바는 WHITE(투명, §8)·PROGRESS 오버레이만 사용. 실제 바닐라 보스바는 3번 줄(y 41)부터 겹치므로 쓰지 않는다.
+- 글리프 윗변 = 줄 윗변 + 7 − ascent, 전진폭 = `glyphs.json` width(= 오른쪽 불투명 열 + 2). 같은 그룹 조각은 캔버스 높이·ascent 가 같아
+  가로 위치만 관리하면 된다. 그리기 순서 = 문자열 순서(뒤가 위).
+- 채움: 폭 1·2·4·8·16·32·64(보스 128) 런 글리프의 합으로 그린다(최대 7–8개). 런 n 의 전진폭은 n+1 이므로 **다음 런 x = 이전 x + n**
+  (공백 −1). 끝 열 `*.edge` 를 마지막 픽셀 위치에 덧그린다(폭 ≥ 2 일 때).
+
+| 그룹 | ascent | 캔버스 높이 | 화면 위치(GUI px) |
+|---|---|---|---|
+| `bar` (HP/MP) | −22 | 13 | 캔버스 H−43, 몸체 H−42…H−32, 채움 H−40…H−34. HP 왼쪽 끝 x = −91, MP 왼쪽 끝 x = +10 |
+| `skill` | 1 | 20 (키 탭 23) | 슬롯 H−66…H−47, 아이콘 영역 (2,2)–(17,17) = H−64…H−49, 키 탭이 H−44 까지 내려옴. 5칸 x = −54 + 22·i |
+| `status` | 13 | 10 | 프레임 H−78…H−69, 11px 간격(버프 → 3px 간격 → 디버프), 아이콘 `icon.status.<id>@hud`(ascent 12) 은 프레임 x+1 |
+| `compass` | 10 | 15 | 1번 제목 줄: 캔버스 y 0…14, 리본 y 2…12. 프레임 x = −80, 표식 영역 상대 x −69…+69 |
+| `plate` / `toast` | 10 | 14 / 15 | 해당 제목 줄의 텍스트가 판 안쪽 행 3…10 에 들어간다. 텍스트 좌우 여백 4/3px |
+| `boss` | −5 | 15 | 이름판 줄의 12px 아래: 프레임 x = −95, 채움 x0 = −80, 폭 160, 단계 보석 x = x0 + 160·t − 3 |
+| `mob` | 7 | 8 | TextDisplay 이름 아래 줄. 프레임 46 폭, 채움 x0 = 3, 폭 40 |
+| 스킬 아이콘(아이콘 담당) | −1 | 16 | 슬롯 x + 2. `icon.skill.*` 를 만들 때 이 ascent 를 쓸 것 |
+
+숫자: `hud.font.*`(4×5 굵은 표 숫자 + 외곽선, 셀 6×7) 와 `hud.small.*`(3×5, 셀 5×7). 문자: `0-9 comma slash k m b dot percent plus minus colon x`
+(+ `hud.font.s`). 외곽선 겹침 간격 = 글리프마다 **공백 −2**(본문 사이 1px). 틴트는 밝은 램프 끝(`hp.3`, `mp.3`, `gold.4` …)만.
+변형(폰트 `resona:hud_<변형>`): `@bar` −25(자원 바 채움 행 1–5), `@skill` −5(아이콘 중앙, 재사용 대기 초), `@stack` 8(상태 프레임 오른쪽 아래,
+x = 프레임 x + 6), `@boss` −9(보스 채움 중앙). 기본 ascent 6 = 일반 텍스트 기준선(TextDisplay·채팅).
+권장: 자원 바는 `hud.small@bar`, 99,999 초과 값은 `12.3K` 형식.
+
+### 13.2 글리프 카탈로그
+| 이름 | 크기 | 내용 |
+|---|---|---|
+| `hud.hp.frame` / `hud.mp.frame` | 81×13 | 금 트림 잉크 홈 + 바깥쪽 보석 소켓(HP 빨강, MP 파랑; MP 는 좌우 반전, 셰이딩은 좌상단 유지) + 안쪽 금 끝막이 + 4분할 새김 |
+| `hud.hp.frame_low` / `hud.mp.frame_low` | 81×13 | 위험 맥동 프레임: 트림 빨강/파랑 + 홈 안쪽 글로우. 0.5초 간격으로 기본 프레임과 교대 |
+| `hud.hp.fill_<n>` `hud.hp.low_<n>` `hud.hp.edge` | n×13 | HP 채움(7행), 맥동 교대용 밝은 채움, 1px 선단 |
+| `hud.hp.shield_<n>` `hud.hp.shield_edge` | n×13 | 보호막: HP 끝에서 이어 그림(넘치면 잘라냄) |
+| `hud.mp.fill_<n>` `hud.mp.edge` | n×13 | MP 채움(소켓 쪽=오른쪽에서 왼쪽으로 자람, 선단은 왼쪽 끝) |
+| `hud.bar.trail_<n>` | n×13 | 최근 잃은 양(양피지색). 채움보다 먼저 그리고 0.5–0.8초에 걸쳐 줄인다 |
+| `hud.skill.slot` / `_active` / `_ready` / `_empty` | 20×20 | 기본(금), 선택·시전 중(밝은 금 + 모서리 보석), 막 준비됨(청록), 미습득(무쇠 + 새김 종 문양) |
+| `hud.skill.glow_ready` | 20×20 | 아이콘 위 안쪽 청록 글로우(준비 순간 ~0.5초) |
+| `hud.skill.cooldown_<1-8>` | 20×20 | 원형 스윕, 남은 8분의 k 를 덮음(ink.0@168) + 청록 바늘. 남은 비율 r → k = ceil(8r) |
+| `hud.skill.no_mana` / `hud.skill.silenced` | 20×20 | MP 부족 파랑 틴트 / 침묵 보라 틴트 |
+| `hud.skill.key_<1-6>` | 20×23 | 슬롯 아래로 걸리는 키 탭(금 숫자). 6 = 공명 교차 슬롯 |
+| `hud.status.frame_buff` / `_flash` | 10×10 | 이로운 효과: 금 링, 둥근 모서리. `_flash` = 만료 3초 전 깜빡임 |
+| `hud.status.frame_debuff` / `_flash` | 10×10 | 해로운 효과: 빨강 링, 각진 모서리(색 + 형태로 구분) |
+| `icon.status.<id>` | 8×8 | burn chill freeze shock bleed stun weaken silence haste shield regen empower fortify disrupted_echo(흐트러진 울림) |
+| `hud.compass.frame` | 161×15 | 반투명 잉크 리본 + 금 트림 + 청록 보석 소켓, 중앙 새김 |
+| `hud.compass.n/e/s/w` | 6–7×15 | 방위 글자(N 은 빨강). 각도 → x = round(상대각 × 0.75) |
+| `hud.compass.tick` / `tick_major` / `needle` | | 15° 눈금, 45° 금 마름모, 고정 중앙 바늘(위·아래) |
+| `hud.compass.quest` / `waypoint` / `danger` / `party` | 9/7/7/5 폭 | 퀘스트(주황 큰 보석), 경유지(청록), 위험·보스(보라), 파티원(연두 둥근 구슬 — 마름모 목표 표식과 형태로 구분) |
+| `hud.compass.above` / `below` | 5×15 | 대상이 위/아래에 있을 때: 리본 외곽선 위/아래에 얹힌 금 화살촉(x = 표식 중심 − 2) |
+| `hud.compass.edge_left` / `edge_right` | 5×15 | 리본 밖 대상: 표식 영역 양 끝(상대 x −69 / +65) |
+| `hud.plate.left` `right` `mid_<n>` | 13/13/n ×14 | 지역 이름판: 쉐브론 끝 + 보석 징 + 바깥 울림 호 2겹(청록) |
+| `hud.plate_hostile.*` | | 보스·적대 지역 이름판(보라 트림, 무쇠, 보라 울림 호) |
+| `hud.toast.left_<kind>` `right` `mid_<n>` | 14/6/n ×15 | 알림 띠. kind = info(청록, i) quest(주황, !) loot(보라, 반짝임) level(연두, ^) warn(빨강, ×) achieve(장미, 왕관) — 보석에 새긴 문양으로 색 없이도 구분 |
+| `hud.boss.frame` / `frame_enrage` | 190×15 | 무쇠 소켓 + 보라 보석 / 격노: 고금 소켓 + 빨강 트림. 10% 새김 |
+| `hud.boss.fill_<n>` `enrage_<n>` `trail_<n>` `shield_<n>` `edge` `enrage_edge` | n×15 | n = 1…128 |
+| `hud.boss.pip` / `pip_spent` | 7×15 | 단계 경계 보석(앞으로 남은 단계 = 주황, 지난 단계 = 꺼진 무쇠) + 홈을 가로지르는 1px 새김 눈금. 채움 **뒤에** 그린다 |
+| `hud.mob.frame` / `frame_elite` / `frame_rare` | 46×8 | 일반(강철), 정예(금 + 주황 보석), 희귀 변종(보라 트림 + 보라 보석) |
+| `hud.mob.hostile_<n>` `ally_<n>` `trail_<n>` `shield_<n>` | n×8 | n = 1…32. ally = 호위 대상·NPC |
+
+## 14. 메뉴 레이아웃 · 아이콘 세트 (UI 키트 B, 구현 완료)
+
+원본: 메뉴 배경 `tools/pack/gen/menus.py`(레이아웃 등록부 `LAYOUTS`) + 부품 `tools/pack/gen/menu_kit.py`(틀·홈·트레이·버튼 받침·배너·이름판)
++ 세계 지도 `tools/pack/gen/worldmap.py`. GUI 버튼 텍스처 `tools/pack/gen/gui_icons.py`, 아이템 선언 `resourcepack/items/gui.yml`.
+글리프 선언 `resourcepack/glyphs/menu.yml`, `icons_stat.yml`, `icons_ui.yml`(기존 `icons.yml` 의 gold/shard 유지). 인라인 아이콘 스프라이트
+`resourcepack/sprites/icon/{stat,element,currency,class,ui}/`.
+미리보기: `python3 tools/pack/preview_menus.py` → `resourcepack/build/previews/menus/<layout>.png`(×3, 바닐라 generic_54 위 합성 = 가림 검증),
+`sheet_all.png`, `screen_gui1.png`/`screen_gui2.png`(1280×720, GUI 배율 1·2). 아이콘: `python3 tools/pack/preview_icons.py icon/stat` 등
+(또는 `gen:gui/feature`) → `resourcepack/build/previews/icons/<tag>.png`, `<tag>_inline.png`(텍스트 줄 안 기준선 확인).
+
+### 14.1 배치 규칙 (클라이언트 26.4 `ContainerScreen`/`ChestMenu` 에서 확인)
+- 제목 = `Space(-8) + menu.bg.<name> + Space(-폭+8) + 제목`. 글리프 폭 176, 높이 = 18·rows + 113 (바닐라가 그리는 높이와 동일), ascent 13 → 윗변이 GUI 윗변.
+- 컨테이너 슬롯 i 의 홈(18×18) 왼쪽 위 = (7 + 18·(i%9), 17 + 18·(i/9)). 플레이어 인벤토리 홈 윗변 = 18·rows + 30, 핫바 = 18·rows + 88.
+- 바닐라 모서리는 3px 만 투명 → 배경 글리프도 같은 픽셀을 깎아 회색이 비치지 않는다. 제목(흰색 권장, 헤더 띠 y 4…14 안)과
+  "Inventory" 라벨(바닐라 #404040, 바꿀 수 없음)은 어두운 잉크 위에서 안 읽히므로 라벨 자리 (5, 18·rows + 19) 에 **놋쇠 이름판**(60px + 뾰족 끝)을 깐다.
+  라벨 번역문은 ≤ 56px 이어야 판 안에 들어간다.
+- 버튼은 모두 `gui/<name>` 아이템 모델(16×16 평면). 배경의 "받침(seat)" = 볼록한 버튼 자리, "홈(well)" = 아이템이 놓이는 오목 칸,
+  "장식 틀(ornate)" = 중요한 단일 슬롯(금 테 + 모서리 보석), "둥근 소켓" = 노드·보석·클래스 자리. 활성 탭 받침은 아래에 청록 밑줄.
+- **내비게이션 줄 규약(6줄 메뉴 = 45…53)**: 45 뒤로(`gui/back`), 48 이전 쪽(`gui/arrow_prev`), 49 중앙(요약·현재 쪽·주 동작), 50 다음 쪽(`gui/arrow_next`),
+  53 도움말(`gui/info`). 46·47·51·52 는 메뉴별 탭/필터. 레이아웃에 받침이 없는 자리는 빈 칸으로 둔다(배경에 그려진 홈/받침과 맞출 것).
+
+### 14.2 레이아웃별 슬롯 맵
+| 글리프 `menu.bg.` | 줄 | 기능 영역(슬롯 번호) |
+|---|---|---|
+| `generic_1`…`generic_6` | 1–6 | 전 칸 홈. 범용 보관함·목록 |
+| `confirm` | 3 | 11 확인 받침, 13 대상(장식 틀), 15 취소 받침 |
+| `equipment` | 6 | `EquipmentMenu` 와 일치: 1 투구, 10 갑옷, 19 다리, 28 신발 / 7 목걸이, 16 반지1, 25 반지2, 34 유물 / 40 무기(장식 틀) / 49 능력치 요약, 53 도움말. 2…6 줄 중앙은 청록 실루엣(클릭 없음) |
+| `main` | 6 | 기능 타일 16개: 열 1 영웅(10 캐릭터, 19 장비, 28 스킬, 37 특성), 열 3 승천(12 별자리, 21 시즌, 30 업적, 39 평판), 열 5 세계(14 일지, 23 도감, 32 순간이동석, 41 거래소), 열 7 동료(16 파티, 25 길드, 34 우편, 43 은행). 4 = 종 문장(장식), 45 캐릭터 선택, 49 프로필(장식 틀), 53 설정 |
+| `character_select` | 6 | 캐릭터 6칸(열 1,2,3,5,6,7): 초상 10–12·14–16, 클래스 소켓 19–21·23–25, 3줄 = 로마 숫자 받침대. 45 뒤로, 49 시작(활성), 53 삭제 |
+| `character` | 6 | 10 초상(장식 틀), 28 클래스, 37 홈. 1차 능력치 4,13,22,31,40 + 분배 받침 5,14,23,32,41. 2차 능력치 홈 7,16,25,34,43(열 8 = 분류 문양). 45/49/53 |
+| `skills` | 6 | 스킬 목록 1–7·10–16·19–25(3줄×7), 장착 1–5 = 37–41(숫자 새김), 43 공명 교차 슬롯(수정 테). NAV6 = 45,48,49,50,53 |
+| `talents` | 6 | 둥근 노드 = 열 0,2,4,6,8 × 줄 0–4 (슬롯 r·9 + c), 노드 사이 연결선, 줄마다 티어 홈. NAV6 |
+| `shop` | 6 | 상품 1–7·10–16·19–25·28–34, 되사기 37–41, 43 판매 받침. NAV6 |
+| `forge_enhance` | 6 | 공통: 19 입력(장식), 25 결과(장식), 38·42 비용 홈, 40 실행(활성), 탭 46 강화·47 보석·51 재련·52 분해(현재 탭 활성), 45/49/53. 강화: 13 재료 받침, 22 촉매 소켓, 31 = 모루 새김 |
+| `forge_gems` | 6 | 공통 + 21·22·23 보석 소켓, 13 청록 표식, 31 받침 |
+| `forge_reforge` | 6 | 공통 + 4·13·22·31 접사 홈(세로 열) |
+| `forge_salvage` | 6 | 입력 3×3 = 12–14·21–23·30–32, 등급 필터 받침 10·19·28, 25 결과, 공통 하단 |
+| `crafting` | 6 | 레시피 목록 0–3·9–12·18–21·27–30·36–39, 재료 5,6,7,14,15,16, 33 결과(장식), 32/34 수량 −/+ 받침, 42 제작(활성). NAV6 |
+| `bank` | 6 | 보관 0–44 (45칸, 강철 트레이), 45 뒤로, 46 개인(활성), 47 길드, 48/50 쪽, 49 쪽 번호, 51 정렬, 52 잠긴 탭, 53 |
+| `mail` | 6 | 편지 5줄(r = 0…4): r·9 밀랍 봉인, r·9+1 편지, r·9+2 화살표 새김, r·9+3…+7 첨부, r·9+8 받기 받침. 45, 47 모두 받기, 48/49/50, 53 |
+| `market` / `codex` / `achievements` | 6 | 분류 탭 0,9,18,27,36(열 0), 열 1 = 문양 + 금 구분선, 목록 7×5 = 열 2–8 × 줄 0–4. NAV6 (+ 거래소 46 내 등록, 47 판매, 51 정렬) |
+| `journal` | 6 | 가죽 표지 + 양피지 두 쪽. 퀘스트 목록 1–3·10–12·19–21·28–30·37–39, 책등 탭 4,13,22,31,40, 15 선택 퀘스트(장식), 보상 32–35, 42 추적 받침, 44 포기 받침. NAV6 |
+| `constellation` | 6 | 밤하늘 노드 4,12,14,20,22,24,28,31,34,36,38,40,42,44 (종 모양 연결선, 수정 소켓). 별자리판 탭 46,47,48,50,51,52, 45/49/53 |
+| `reputation` | 6 | 세력 3개 = 열 1·4·7: 문장(장식) 1·4·7, 단계 보상 홈 = 같은 열 줄 1–4 (10,19,28,37 / 13,22,31,40 / 16,25,34,43). 45/53 |
+| `season` | 6 | 4 시즌 문장(장식), 무료 보상 9–17, 진행 레일 18–26(`gui/season_progress[_empty]`), 프리미엄 보상 27–35(수정 트레이), 도전 37–43. NAV6 |
+| `party` | 6 | 파티원 9,11,13,15,17(장식, 9 = 파티장 금 보석), 클래스 18,20,22,24,26, 행동 받침 29,31,33·38,40,42. 45/53 |
+| `guild` | 6 | 4 길드 문장(장식), 길드원 10–16·19–25·28–34, 기능 받침 37,38,39,41,42,43. NAV6 |
+| `waystones` | 6 | 세계 지도 위 순간이동석 16칸(둥근 소켓): 2·3 툰드라, 7·16 종탑, 13·22 깊은 골, 19·28 녹슨 숲, 24·33 사구, 30·31 평원, 36·37 늪, 40·41 항구. 45/49/53 |
+| `settings` | 5 | 설정 5줄 × 2열: 아이콘 홈 r·9+1 / r·9+5, 토글 받침 r·9+3 / r·9+7(`gui/toggle_on/off`). 36 뒤로, 39 이전·40 중앙·41 다음, 44 도움말 |
+| `trade` | 6 | 내 제안 0–3·9–12·18–21·27–30(금 트레이), 상대 5–8·14–17·23–26·32–35(강철 트레이), 4·13… 열 = 교환 새김. 36 내 골드, 38 내 확인, 40 중앙 상태, 42 상대 확인, 44 상대 골드. 45 취소, 49 확정(활성), 53 |
+
+NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 슬롯을 쓰려면 배경 레이아웃을 먼저 고친다(`menus.py` 의 해당 `@layout`).
+
+### 14.3 아이콘 세트
+| 글리프 | 크기 / ascent | 내용 |
+|---|---|---|
+| `icon.stat.<Stat id>` (42 + `weapon_damage`) | 9×9 / 8 | `Stat.java` 의 모든 id. 원소 피해 % 는 원소 아이콘 재사용, 원소 저항은 원소색 방패 |
+| `icon.element.<physical/fire/frost/lightning/void/holy>` | 9×9 / 8 | 원소 램프 색 |
+| `icon.currency.gold` / `shard` | 8×8 / 7 | 기존 `icons.yml` |
+| `icon.currency.bounty_token` / `rift_crystal` | 8×8 / 7 | 현상금 증표(금 방패 메달), 균열 수정(보라) |
+| `icon.class.<vanguard/seeker/arcanist/cantor>` | 9×9 / 8 | 인라인. `.emblem` = 16×16 / 11 (`gui/class/<id>` 텍스처 공유) |
+| `icon.ui.quest_available/repeatable/turnin/in_progress` | 9×9 / 8 | 주황 ! / 청록 ! / 금 ? / 회색 ? |
+| `icon.ui.npc_merchant/blacksmith/banker/trainer/guide/guild/rift/market` | 9×9 / 8 | NPC 역할 표지 |
+| `icon.ui.crit` | 9×9 / 8 | 치명타 피해 숫자 앞 |
+| `icon.ui.lock/check/cross/arrow_left/right/up/down/star/star_empty` | 8×8 / 7 | |
+| `icon.ui.socket_empty/socket_filled`, `icon.ui.rarity.<7 등급>` | 7×7 / 7 | 등급 보석 = 등급 램프 |
+| `icon.ui.tier_dot` / `tier_dot_empty` | 5×5 / 6 | 강화 단계 점 |
+
+### 14.4 GUI 버튼 (`item_model resona:gui/<name>`, 16×16)
+- 배지 계열: 모서리 깎은 법랑판 + 테 + 좌상단 광택 + 외곽선 있는 상감 문양. 법랑 색이 분류를 말한다 —
+  영웅(빨강) 승천(청록) 세계(연두) 동료(파랑) 시스템(강철) 대장간(구리) 확인(초록) 위험(빨강) 정보(파랑).
+- `gui/feature/<character|equipment|skills|talents|constellation|season|achievements|reputation|journal|codex|waystones|market|party|guild|mail|bank|settings|character_select|forge_enhance|forge_gems|forge_reforge|forge_salvage>`
+- `gui/close`, `cancel`, `confirm`, `back`, `arrow_next`, `arrow_prev`, `arrow_up`, `arrow_down`, `info`, `sort`, `slot_locked`, `equipment_stats`, `toggle_on`, `toggle_off`, `season_progress`, `season_progress_empty`
+- `gui/class/<id>`(클래스 문장), `gui/slot_<EquipSlot id>`(빈 장비칸 유령 실루엣: main_hand helmet chest legs boots ring amulet relic), `gui/rarity/<등급>`(등급 필터 보석)
