@@ -519,6 +519,7 @@ NNNN NNNN NNNN NNNN
 3223 3223 3333 3223
 4334 4334 4444 4334
 """)
+    cantor_emblem(w, band)
     if band == "fields":
         _fields_boots(w)
     else:
@@ -1104,13 +1105,13 @@ _____AG_
 ______AG
 """, 0, 0)
         w.paint("body", "back", """
-______GA
-_____GA_
-____GA__
-___GA___
-__GA____
-_GA_____
-GA______
+_____GHH
+____GHH_
+___GHH__
+__GHH___
+_GHH____
+GHH_____
+HH______
 """, 0, 0)
     elif band == "mire":
         # scorched hem: burnt through at the edge, the ember line above it, on the skirt and the sleeves
@@ -1143,6 +1144,21 @@ __HHHH__
         for face in ("right", "front", "left", "back"):
             w.paint("leg", face, "xywz", 0, 9)
 
+
+
+def cantor_emblem(w, band):
+    """The tabard's chest emblem: the cantor's bronze bell in fields (the plain settler choir), the band's motif
+    elsewhere, so a cantor of one band is not the other's recolour (critique: 8 identical tabards)."""
+    art = {
+        "rustwood": "aBCa\nBCEC\nCEDD\naDDa",       # bronze cog boss
+        "dunes": "aBCa\nBxxD\nCxyD\naDDa",          # glass-and-brass sun disc
+        "mire": "aaxa\naxaa\naaya\nazaa",           # the ember crack running down the cloth
+        "deep": "abba\nbxyb\nabba\naaaa",           # the void eye
+        "belfry": "_BC_\nBCED\nBECD\nCxyD",         # the bell with a ruby at its mouth
+        "resonant": "aBCa\nBx1C\nC12D\naDDa",       # a resonance crystal in a gold setting
+    }.get(band)
+    if art:
+        w.paint("body", "front", art, 2, 3)
 
 def knee_motif(w, band):
     """Plate legs (armor_hero_worn._heavy_boots): one band fitting on the poleyn / greave front."""

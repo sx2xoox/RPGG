@@ -227,7 +227,11 @@ class Session:
         for old in (SERVER_DIR / "plugins").glob("Resona-*.jar"):
             old.unlink()
         shutil.copy2(jars[-1], SERVER_DIR / "plugins" / jars[-1].name)
-        self.record("deploy_plugin", jar=jars[-1].name)
+        # ContentManager.copyDefaults() never overwrites plugins/Resona/content/, so without this the
+        # server keeps running whatever content was extracted the last time the folder was created.
+        # The folder is only a copy of the jar's content/ (DB, zone and module configs are kept).
+        shutil.rmtree(SERVER_DIR / "plugins" / "Resona" / "content", ignore_errors=True)
+        self.record("deploy_plugin", jar=jars[-1].name, content="refreshed from jar")
 
     # ---- steps
     def shot(self, label: str, crop=None):

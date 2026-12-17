@@ -25,6 +25,8 @@ flock 9
 JAR=$(ls "$ROOT"/plugin/build/libs/Resona-*.jar | head -1)
 rm -f "$SERVER"/plugins/Resona-*.jar
 cp "$JAR" "$SERVER/plugins/"
+# copyDefaults() never overwrites plugins/Resona/content, so drop the stale copy (DB and configs stay)
+rm -rf "$SERVER/plugins/Resona/content"
 [[ $FRESH == 1 ]] && rm -rf "$SERVER/plugins/Resona"
 LOG="$SERVER/test-run.log"
 FIFO=$(mktemp -u); mkfifo "$FIFO"

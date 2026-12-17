@@ -19,7 +19,8 @@ Cache layout (outside the repo): `/home/user/mcclient/{libraries,assets_store}`;
 python3 tools/client/session.py --script tools/client/scripts/smoke.yml
 python3 tools/client/session.py --script tools/client/scripts/hud_1080p.yml
 # options: --size 1920x1080  --gui-scale 3  --install-pack yes|no|auto  --pack path.zip
-#          --deploy-plugin (copy plugin/build/libs/Resona-*.jar into the server; it does NOT build)
+#          --deploy-plugin (copy plugin/build/libs/Resona-*.jar into the server and drop plugins/Resona/content so it
+#            is re-extracted from that jar; it does NOT build)
 #          --keep-open (leave client+server running after the script; Ctrl+C to stop)
 #          --log-lines N (lines of client.log/server.log kept in the output folder, default 400)
 #          --lock-timeout S (seconds to wait for the shared server lock, default 900)

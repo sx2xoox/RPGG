@@ -242,8 +242,8 @@ def ashen_hymn():
 @design("eye_of_hollow", "staff")
 def eye_of_hollow():
     """Eye of Hollow (deep): a twisted void-steel shaft (offset segments + violet spiral inlay), four two-knuckle
-    claws, and the floating eye of the Hollow between them - a pale lavender eyeball whose glowing irises and
-    slit pupils look out in all four directions."""
+    claws, and the floating eye of the Hollow between them - a pale lavender eyeball with one glowing iris and
+    slit pupil on each of its two edge faces (west = toward the holder's view, east = outward), never two at once."""
     m = HModel("eye_of_hollow")
     staff_foot(m, VOIDSTEEL)
     # twisted shaft: offset straight segments; a violet inlay line spirals round each one (one texel, no dots)
@@ -273,13 +273,15 @@ def eye_of_hollow():
     for sgn, nm in ((1, "e"), (-1, "w")):
         claw(m, [(8 + sgn * 1.4, 20.6), (8 + sgn * 3.2, 21.8), (8 + sgn * 3.5, 24.6)], 0.9, metal(VOIDSTEEL, 3),
              "xy", f"claw_{nm}")
-    # the eye: octagonal sphere; irises + slit pupils on the four axis faces of the middle band
+    # the eye: octagonal sphere; iris + slit pupil on the west and east faces of the middle band only
     cy = 25.4
 
     def iris(t):
         if t.d in ("up", "down"):
             return "vio.4" if t.d == "up" else "vio.2"
-        a = t.z if t.d in ("east", "west") else t.x
+        if t.d in ("north", "south"):                      # broad faces: bare sclera (two irises seen at
+            return "holy.2" if (t.r == 0 or t.c == 0) else "vio.5"   # once from a 3/4 view read as a face)
+        a = t.z
         r = math.hypot(a - 8.0, t.y - cy)
         if abs(a - 8.0) < 0.3 and abs(t.y - cy) < 1.05:
             return "ink.0"                                 # slit pupil
@@ -299,7 +301,7 @@ def eye_of_hollow():
     m.add((8 - k, cy - 1.5, 8 - k), (8 + k, cy + 1.5, 8 + k), sclera, rot=("y", 45, (8, cy, 8)), name="eye_band45",
           emission=6)
     m.hold = (8.0, 1.5, 8.0)
-    return m, "Eye of Hollow (legendary staff): twisted void-steel shaft, four knuckled claws, floating four-way eye"
+    return m, "Eye of Hollow (legendary staff): twisted void-steel shaft, four knuckled claws, floating slit-pupil eye"
 
 
 @design("prism_sage_weapon", "staff")
