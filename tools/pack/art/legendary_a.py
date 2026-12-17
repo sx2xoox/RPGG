@@ -260,10 +260,21 @@ def bellsplitter():
         return None
 
     def rings(t):
+        # incised bell rings: dark groove with verdigris pooled in it, a lit lower rim
         for y in (7.0, 8.0, 18.0, 19.0):
             if abs(t.y - y) < 0.26:
-                return "bronze.0"
+                return "set.0" if abs(t.z - 8.0) < 2.0 else "set.1"
             if abs(t.y - (y + 0.5)) < 0.26:
+                return "bronze.3"
+        return None
+
+    def gleam(t):
+        # polished-metal reflection: two diagonal sheen bands across the flat (reads as metal, not wood)
+        for c in (10.5, 22.0):
+            u = t.y + (t.z - 8.0) * 0.9 - c
+            if abs(u) < 0.3:
+                return "gold.4"
+            if abs(u) < 1.1:
                 return "bronze.3"
         return None
 
@@ -271,6 +282,10 @@ def bellsplitter():
         c = crack(t) or rings(t)
         if c:
             return c
+        if 4.0 < t.z <= 11.5:
+            g = gleam(t)
+            if g:
+                return g
         if t.z > 11.5:
             return "bronze.1"          # shadow line under the rolled lip
         if t.z < zl_at(t.y) + 0.5:

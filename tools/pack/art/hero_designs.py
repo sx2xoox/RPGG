@@ -281,7 +281,11 @@ def rusted_iron(spots=(), seed=0):
             if abs(t.y - (py - 0.5)) < 0.26 and abs(a - pa) < 0.26:
                 return "rust.3"
         if t.d == "up":
-            return "rust.2" if (t.c * 7 + t.r * 3 + seed) % 5 < 2 else "steel.1"
+            # ledge: worn bright rim on the outer texel ring, rust pooled against the wall above it
+            # (structured, no dot noise - docs/ART.md "녹 = 흘러내림, 점 노이즈 금지")
+            if t.c == 0 or t.r == 0 or t.c == t.w - 1 or t.r == t.h - 1:
+                return "steel.1"
+            return "rust.1"
         if t.d == "down":
             return "ink.2"
         h = (t.c * 7 + seed * 5) % 10

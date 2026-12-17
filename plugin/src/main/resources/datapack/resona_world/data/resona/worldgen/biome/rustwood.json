@@ -65,7 +65,7 @@
     },
     "minecraft:visual/fog_color": "#d4b08a",
     "minecraft:visual/sky_color": "#9db0d8",
-    "minecraft:visual/water_fog_color": "#5a3a20",
+    "minecraft:visual/water_fog_color": "#22463e",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.8,
       "modifier": "multiply"
@@ -77,7 +77,7 @@
     "dry_foliage_color": "#8a3a12",
     "foliage_color": "#c4642c",
     "grass_color": "#a38a4d",
-    "water_color": "#b0703a"
+    "water_color": "#4f9a86"
   },
   "features": [
     [],

@@ -34,7 +34,7 @@ public record ProfessionConfig(Gather gather, Scan scan, Fishing fishing, Craft 
      * @param rods      item id → bite wait reduction (crafted rods)
      * @param waitMin   vanilla wait range in ticks before perks
      */
-    public record Fishing(Map<String, Double> rods, int waitMin, int waitMax, double characterXp, boolean vanillaOutsideRpg) {
+    public record Fishing(Map<String, Double> rods, int waitMin, int waitMax, double characterXp) {
     }
 
     /**
@@ -74,8 +74,7 @@ public record ProfessionConfig(Gather gather, Scan scan, Fishing fishing, Craft 
         if (rs != null) for (String k : rs.getKeys(false)) rods.put(k, clamp(rs.getDouble(k), 0, 0.8));
         int wMin = Math.max(1, y.getInt("fishing.wait-min-ticks", 100));
         int wMax = Math.max(wMin, y.getInt("fishing.wait-max-ticks", 600));
-        Fishing fishing = new Fishing(Map.copyOf(rods), wMin, wMax, clamp(y.getDouble("fishing.character-xp", 0.35), 0, 5),
-                y.getBoolean("fishing.vanilla-outside-rpg", true));
+        Fishing fishing = new Fishing(Map.copyOf(rods), wMin, wMax, clamp(y.getDouble("fishing.character-xp", 0.35), 0, 5));
 
         Set<ZoneType> types = EnumSet.noneOf(ZoneType.class);
         for (String raw : y.getStringList("craft.zone-types")) {

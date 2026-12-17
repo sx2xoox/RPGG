@@ -158,6 +158,12 @@ class XInput:
         _xtst.XTestFakeButtonEvent(self.dpy, int(b), 0, 0)
         self._flush()
 
+    def button(self, button: str | int = "left", down: bool = True):
+        """Press (down=True) or release one mouse button; pair with a later call to release it."""
+        b = BUTTONS.get(button, button) if isinstance(button, str) else button
+        _xtst.XTestFakeButtonEvent(self.dpy, int(b), 1 if down else 0, 0)
+        self._flush()
+
     def screenshot(self, path: str, crop=None):
         img = ImageGrab.grab(xdisplay=self.display_name)
         if crop:

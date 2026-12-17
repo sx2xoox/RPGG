@@ -14,15 +14,16 @@ keys:
   "N": steel.0
   "o": ink.1
   "q": holy.0
+  "v": set.1
   "W": ink.3
   "w": ink.4
 pixels: |
   ...........oobo.
   ..........oaboco
-  .........oalbco.
-  ........oabqcijo
+  .........oalvco.
+  ........oabqvijo
   ........ollcijo.
-  ....o..oaqcijo..
+  ....o..oaqvijo..
   ...omoollijjo...
   ...ohmaqijoo....
   ....oMMijo......

@@ -952,7 +952,7 @@ def ic_bellsplitter():
     lower edge, a white-gold crack leaking light, blackened iron guard, gold clapper pommel."""
     c = Canvas(dict(a="bronze.3", b="bronze.2", c="bronze.1", d="bronze.0", i="gold.4", j="gold.2",
                     l="holy.2", q="holy.0", m="steel.2", M="steel.1", N="steel.0", g="gold.5", h="gold.4",
-                    w="ink.4", W="ink.3"))
+                    w="ink.4", W="ink.3", v="set.1"))
 
     def sh(d, t):
         hi = 16 + (1 if d >= 5 else 0)
@@ -967,6 +967,8 @@ def ic_bellsplitter():
             return "i"                                # rolled lip
         if t == lo:
             return "a"
+        if d in (4, 5, 9, 10) and t <= hi - 2:
+            return "v"                                # verdigris in the incised bell rings
         return "b" if t <= 14 else "c"
     c.diag(-1, 13, 11, 17, sh)
     for x, y in ((6, 8), (7, 6), (8, 6), (9, 4), (10, 4), (11, 2)):   # the crack

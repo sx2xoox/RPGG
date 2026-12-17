@@ -192,6 +192,7 @@ quest:
       active: "<c:primary>좌클릭</c:primary> <c:muted>선택</c:muted> <c:dim>·</c:dim> <c:primary>우클릭</c:primary> <c:muted>추적</c:muted> <c:dim>·</c:dim> <c:primary>쉬프트</c:primary> <c:muted>자세히</c:muted>"
       other: "<c:primary>좌클릭</c:primary> <c:muted>선택</c:muted> <c:dim>·</c:dim> <c:primary>쉬프트</c:primary> <c:muted>자세히</c:muted>"
       read: "<c:primary>클릭</c:primary> <c:muted>전체 내용 보기</c:muted>"
+      claim: "<c:primary>클릭</c:primary> <c:muted>보상 수령</c:muted>"
     track: "<c:primary>추적하기</c:primary>"
     untrack: "<c:muted>추적 해제</c:muted>"
     track_lore:

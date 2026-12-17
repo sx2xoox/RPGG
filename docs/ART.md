@@ -451,10 +451,11 @@ ashen_choir_weapon = 종망치), 탄약 `ammo/resonant_quiver`. 선언은 `resou
 |---|---|
 | `tools/pack/art/weapons_a.py` | 16×16 평면 스프라이트 원본(대각 좌표 d = x−y 칼날 방향, t = x+y 가로 방향 + 손으로 찍은 행 블록). 실행하면 `resourcepack/sprites/item/weapon/*.yml` 을 다시 쓴다. 밴드 재료 키(`MAT`)는 모든 계열이 공유 |
 | `tools/pack/art/wpn_canvas.py` | 캔버스(대각 채우기, 선, 스탬프, 4-이웃 ink.1 외곽선, `_` 금지 / `*` 강제) |
-| `tools/pack/art/weapons_legendary.py` | 전설 무기 3D 디자인(대검 40×40, 활 36×36 픽셀, 32 px/블록)과 부위별 두께 |
-| `tools/pack/art/weapons_a_3d.py` + `voxel.py` | 디자인을 부피 있는 복셀로 돌출 → `resourcepack/models/weapon/<id>.json`(+ `_pulling_0..2`) 과 텍스처 `sprites/item/weapon/<id>_3d.yml`(활은 상태 4개를 가로로 붙인 아틀라스) |
+| `tools/pack/art/legendary_a.py` | 전설 무기 6종의 진짜 3D 모델(영웅 무기 키트 `hero_kit.py` 로 부위를 하나씩 쌓는다: 금속·감개·보석 재질, 2 텍셀/단위). 실행하면 `resourcepack/models/weapon/<id>.json`(+ 활 `_pulling_0..2`, 아틀라스 공유), 텍스처 `sprites/item/weapon/<id>_3d.yml`, 미리보기 `resourcepack/build/previews/legendary_a/<id>.png`(정면·뒤·¾·옆·위) 를 쓴다. 손 변형은 `hero_display` 의 대검/활 값 |
+| `tools/pack/art/weapons_legendary.py`, `weapons_a_3d.py` + `voxel.py` | (옛 방식) 16 px 디자인 복셀 돌출. `weapons_a_3d.py` 는 이제 `--voxel` 을 줄 때만 쓴다 — 기본 실행은 아무것도 덮어쓰지 않는다(`BOW_DISPLAY`·`rescaled` 는 `hero_display` 가 계속 쓴다) |
 | `tools/pack/preview_weapons.py` | `python3 tools/pack/preview_weapons.py greatsword_ --tag gs` → `resourcepack/build/previews/weapons/<tag>.png` (×8 어두운/중간 배경 + 슬롯 ×1·×2·×3) |
 | `tools/pack/preview_3d.py` | `python3 tools/pack/preview_3d.py weapon/first_toll weapon/glass_tear_pulling_2 …` → `previews/weapons/3d_<id>.png` (모델 JSON 에서 복셀을 다시 세워 정면·왼쪽 위 ¾·동쪽 옆면으로 그린다 — 두께·부위 돌출 확인용) |
+| `tools/client/scripts/gen_weapons_a_review.py` | 아트 디렉터 검수용 한 세션 스크립트 `weapons_a_review_g{2,3}.yml`: 새 계정 생성 → 계열마다 핫바 8칸 1인칭, 활은 `toggleUse` 로 실제 당김 3순간 + F5 자기 시점(쉼/당김), 마네킹 3블록(정면·좌우·뒤·¾)·10블록, 바닥·액자, 생존 인벤토리, 마지막에 `rpgitem give` 툴팁. 계열 시작마다 `time set noon`, 화면마다 채팅 지움. 끝나면 `options.txt` 의 `toggleUse` 를 false 로 되돌린다(헤더 명령) |
 | `tools/client/scripts/gen_weapons_a.py` | 실제 클라이언트 검수 스크립트 생성: `weapons_a_<greatsword|sword_shield|daggers|bow|legendary>_g{2,3}.yml` (1인칭, 마네킹 3인칭 정면·측면·왼손, 바닥 아이템·액자, 생존 인벤토리, 칸마다 툴팁). 결과 `resourcepack/build/screens/weapons_a/<group>_g<S>/` |
 
 ### 쥐는 자세와 파이프라인
@@ -467,7 +468,7 @@ ashen_choir_weapon = 종망치), 탄약 `ammo/resonant_quiver`. 선언은 `resou
 - 3D 전설: `type: model` + `pulling: [weapon/<id>_pulling_0..2]`(활) + `icon:` → 빌드가
   `select(display_context: gui → <id>_icon, 나머지 → 3D)` 로 감싼다. 인벤토리·핫바는 16×16 아이콘, 손·바닥·액자·머리는 3D.
   `validate.py` 는 정의 트리 안의 모든 모델 참조를 검사한다.
-- 복셀 돌출(`voxel.py`): 디자인 픽셀 하나 = 0.5 단위 기둥, 두께는 부위별(칼날 가장자리 0.25, 면 0.5, 등줄기 0.75, 가드·폼멜
+- (옛 방식, 지금은 쓰지 않음) 복셀 돌출(`voxel.py`): 디자인 픽셀 하나 = 0.5 단위 기둥, 두께는 부위별(칼날 가장자리 0.25, 면 0.5, 등줄기 0.75, 가드·폼멜
   1.25–1.75, 보석 1.5, 시위 0.15). 같은 두께가 이어지는 가로 구간은 한 요소로 합치고, 남쪽 면 = 그림, 북쪽 면 = 좌우 반전,
   옆면 = 1 px 띠, 가려진 옆면은 생략, 회전 없음. 외곽선 픽셀은 이웃 중 가장 두꺼운 부위의 두께를 받아 테두리가 부피를 감싼다.
 - 손 크기: 대검 손잡이는 모델 (4,4), 활 손잡이는 (4,11.5)(바닐라와 같은 자리). 1인칭/3인칭 크기를 줄일 때
@@ -491,7 +492,7 @@ ashen_choir_weapon = 종망치), 탄약 `ammo/resonant_quiver`. 선언은 `resou
 |---|---|---|
 | first_toll | 넓은 강철 대검, 금으로 꿰맨 청록 균열(첫 종소리), 입이 손 쪽인 금 종 가드(금 간 자국), 청록 보석 금 폼멜 | 청록 균열 + 금 꺾쇠 + 금 종 가드 |
 | frozen_vow | 차가운 강철 + 얼음 홈, 양날에서 돋는 얼음 결정, 고드름 달린 서리 가드, 마름모 봉인 결정 폼멜 | 양날 얼음 가시 + 서리 가드 |
-| bellsplitter | 종 청동 쪼가리로 만든 클리버: 위로 넓어지며 깨진 끝, 아래 날에 말린 종 입술(금), 새김 고리 2쌍, 흰 금빛 지그재그 균열, 검은 철 가드 + 금 리벳, 종추 폼멜 | 청동 클리버 + 흰 균열 + 금 입술 |
+| bellsplitter | 종 청동 쪼가리로 만든 클리버: 위로 넓어지며 계단처럼 깨진 끝(이빨 3개), 등에 말린 종 입술(금), 새김 고리 2쌍(홈에 청록 녹청), 면을 가로지르는 금속 광택 사선 2줄, 흰 금빛 지그재그 균열, 검은 철 가드 + 금 리벳, 종추 폼멜 | 청동 클리버 + 녹청 고리 + 흰 균열 + 금 입술 |
 | whisper_of_wind | 피리처럼 금 테 구멍이 뚫린 상아 몸체, 금 덮개, 돌풍처럼 말린 금 끝 + 흰 깃털, 손잡이에 묶여 날리는 초록 리본 | 상아 활 + 금 끝 말림 + 초록 리본 |
 | glass_tear | 번개 맞은 유리(풀구라이트) 몸체 + 가운데 번갯빛 맥(갈래 2개), 모래 소매, 두 갈래 결정 끝, 금줄에 매달린 눈물 결정 | 유리 활 + 번개 반짝임 + 눈물 |
 | silent_volley | 무광 검은 옻칠 + 보라 상감, 강철 묶음 손잡이, 감은 눈 인장 2개(금 눈꺼풀·보라 속눈썹), 강철 칼날 끝, 보라 깃 화살 | 검은 활 + 보라 상감 + 강철 끝 |
@@ -503,7 +504,7 @@ ashen_choir_weapon = 종망치), 탄약 `ammo/resonant_quiver`. 선언은 `resou
 검수: `python3 tools/pack/build.py --strict` → `python3 tools/client/scripts/gen_weapons_a.py` →
 `python3 tools/client/session.py --script tools/client/scripts/weapons_a_<group>_g2.yml`(g2 스크립트는 캐릭터가 없으면 생성
 클릭을 한다; g3 전에는 g2 나 `qa_art_character.yml` 을 먼저 돌린다). 스크립트는 스폰 바닥의 구멍을 메우고(`fill … keep`)
-y 100 의 검수 발판으로 이동한다. 하네스 클릭은 블로킹이라 활을 당긴 상태의 실제 화면은 찍지 못한다 — 당김 단계는
+y 100 의 검수 발판으로 이동한다. (옛 기록) 하네스 클릭은 블로킹이라 활을 당긴 상태의 실제 화면은 찍지 못한다 — 아래 "아트 디렉터 검수" 의 `toggleUse` 방식으로 해결. 당김 단계는
 아이템 정의(JSON)와 아틀라스로 검증했다.
 
 손 자세 보정(26.4 클라이언트에서 변형 9종을 한 세션에 들고 비교해 고름): 3D 지팡이는 높이 ≈46 텍셀(−14…32)이라 16 px 아이템
@@ -516,6 +517,36 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 검수 스크립트는 매번 새 계정(`ResonaWB<난수>`)으로 캐릭터를 만든다(헤더의 sed 한 줄). 공용 QA 계정은 다른 세션이 공허 위
 위치를 저장해 접속 즉시 "심연으로 추락" 하는 일이 반복됐다. 스크립트는 생성 직후 관전 모드 + `spreadplayers 24 24` 를 여러 번
 보내 땅 위에 세운 뒤 창작 모드로 바꾼다. 바닥 검수는 `q` 대신 `summon item …{PickupDelay:32767}` 로 발 앞 고정 위치에 놓는다.
+
+### 아트 디렉터 검수 (weapons-a critique)
+스크립트 `tools/client/scripts/gen_weapons_a_review.py --gui {2,3}` → `weapons_a_review_g{2,3}.yml` →
+`python3 tools/client/session.py --display <N> --script tools/client/scripts/weapons_a_review_g2.yml` 한 번에 40종 전부(156장).
+결과 `resourcepack/build/screens/weapons_a/review_g{2,3}/`. 활 당김은 클라이언트 옵션 `toggleUse: true` 로 잡는다(오른쪽 클릭 한 번 =
+당기기 시작, 다음 클릭 = 발사) — 당김 0.25 / 0.75 / 1.5 초 3장 + F5 자기 시점(쉼/당김). 세션 뒤 `options.txt` 의 `toggleUse` 를
+false 로 되돌린다(다른 세션이 영향받지 않게).
+
+이름: 플러그인 참조 40개(밴드 32 + 전설 6 + 세트 2) 모두 `manifest.json` 에 있음, 자홍(누락) 텍스처 없음.
+
+고친 결함:
+- 전설 6종이 "외곽선 두른 평면 스프라이트를 밀어낸" 복셀이라 영웅 무기 기준에 못 미쳤다(검은 테두리 판, 옆면 1 px 띠) →
+  `legendary_a.py` 로 부위를 쌓은 진짜 3D 로 다시 만듦(20–53 상자, 대검 128 / 활 64 아틀라스, 활 당김 3단은 아틀라스 공유).
+  first_toll 의 종 가드는 피라미드처럼 읽혀 입술·소리테·허리·어깨·정수리 단으로 다시 깎았고, 균열은 굵은 체크무늬로 보여
+  한 텍셀 폭 청록 선 + 금 꺾쇠 3개로 줄였다. whisper_of_wind 리본은 막대 인형처럼 보여 제비꼬리 하나로 바꿈.
+  bellsplitter 는 해 질 녘 손에서 "나무 판자" 로 읽혀 새김 고리 홈에 녹청(`set.0/1`)과 면을 가로지르는 금속 광택 사선 2줄을
+  넣었다(16 px 아이콘에도 녹청 고리 2줄).
+- 심연(deep) 밴드 4계열이 보라 점 노이즈로 형태가 안 읽혔다 → 대검(한 줄 균열 + 공허빛 마디 2개, 미늘 2개, 촉수 가드, 공허
+  구슬 폼멜), 쌍단검(빨판 달린 촉수 칼날), 검과 방패(어두운 방패의 보라 눈 하나 — 검과 겹치지 않게), 활(고른 촉수 몸체 + 안쪽
+  빨판 2쌍) 을 다시 그림.
+- 재(mire) 밴드가 거의 검정이라 배경에 묻혔다 → 대검 가드·방패 테/면·활 몸체를 `ink` 에서 `ash.1–4` 로 올림.
+- greatsword_tundra 의 얼음 조각이 칼날에서 떨어져 떠 있었다 → 칼날에 붙은 서리 돌기 2개 + 얼음 끝 가드 + 얼음 마름모 폼멜.
+- glass_tear 아이콘 시위가 번개 노랑(`lightning.0`)이라 3D(서리빛 시위)와 달랐다 → `frost.1`.
+- 검수 스크립트: 세션이 길어 밤이 되어 전설 화면이 어두웠다 → 계열마다 `time set noon`. 채팅 스팸이 왼쪽 아래를 가려 화면마다
+  `clear_chat`.
+
+확인만 하고 그대로 둔 것: 평면 대검·검과 방패·쌍단검은 바닐라 `handheld` 크기(검과 방패는 16 px 를 꽉 채워 1인칭에서 오른쪽
+아래를 크게 차지하지만 바닐라 검과 같은 자세라 그대로 둠). fields 와 rustwood 검과 방패는 둘 다 갈색이지만 방패 모양(판자
+버클러 / 톱니 히터)이 달라 구별된다. 영웅 무기(greatsword_belfry, sword_shield_tundra, daggers_mire, bow_dunes)는 영웅 무기
+담당 소유라 손대지 않음.
 
 ## 방어구 아이콘 배치 (armor-icons, 구현 완료)
 
@@ -923,11 +954,11 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 |---|---|
 | `tools/pack/art/hero_kit.py` | 모델 키트: 1 단위 = 2 텍셀(32 px/블록). 면마다 재질 함수가 텍셀 하나하나를 칠한다(모델 좌표를 알아서 이웃 상자와 무늬가 맞는다). `seg`/`seg_xy`(두 점 잇는 기운 막대), `diamond`(45° 사각), `fan`(부채 살), `catmull`, `share_atlas`(상태 모델 아틀라스 공유). 같은 면은 아틀라스 칸 하나를 같이 쓴다 |
 | `tools/pack/art/hero_designs.py` | 12 설계(부품별 함수) + 재질 램프. 각 설계는 `m.hold` = 쥐는 점 |
-| `tools/pack/art/hero_icons.py` | 인벤토리 아이콘 16×16 `sprites/item/hero/icon/<id>`. 3D 와 실루엣이 같은 밴드 스프라이트는 그대로, 3D 에서 더한 표지(종 · 사슬 · 녹)는 덧칠, 형태가 달라진 것(지팡이 후광, 철선, 쌍선)은 새로 그림 |
+| `tools/pack/art/hero_icons.py` | 인벤토리 아이콘 16×16 `sprites/item/hero/icon/<id>`. 3D 와 실루엣이 같은 밴드 스프라이트는 그대로, 3D 에서 더한 표지(종 · 사슬 · 녹 · 대검 금 홈)는 덧칠, 형태가 달라진 것(지팡이 후광, 철선 + 톱니 문장, 쌍선, 종망치)은 새로 그림. 종망치는 r5 에서 다시 그렸다: 밴드 그림은 머리가 한쪽으로만 벌어져 도끼로 읽혔다 → 좌우 대칭 종(왕관 가시 + 톱니, 녹 흘러내림 두 열, 왼쪽이 밝은 녹 입술, 어두운 입 속으로 자루가 들어감) |
 | `tools/pack/art/hero_display.py` | 계열별 손 · 바닥 · 액자 변환(`PRESETS`). 쥐는 점이 배치 B/C 기준점 (8,4,8) 에 오도록 `place()` 가 이동량을 더한다. 활은 배치 A `BOW_DISPLAY` 를 쥐는 점 (4,11.5) 기준으로 축소 |
 | `tools/pack/art/hero_weapons.py` | 생성기: `models/hero/<id>.json`, 아틀라스 `sprites/item/hero/3d/<id>.yml`, 아이콘, 미리보기 `build/previews/hero/<id>.png`(옆 · 뒤 · ¾ · ¾뒤 · 옆날 · 위 + 아이콘 5배경 1·2·3배) |
 | `resourcepack/items/weapons_{a,b,c}.yml` | 해당 밴드 id 를 `type: model` + `hero/<id>` + 아이콘(gui · fixed · on_shelf) + 파티클 = 옛 밴드 스프라이트로 바꿈 |
-| `tools/client/scripts/gen_hero_weapons.py` | 실제 클라이언트 검수(1인칭, 마네킹 3 · 10 · 25 블록 정면 + 3 블록 좌우 · 뒤, 바닥, 액자, 인벤토리). 결과 `build/screens/hero/<run>/` |
+| `tools/client/scripts/gen_hero_weapons.py` | 실제 클라이언트 검수(1인칭, 마네킹 3 · 10 · 25 블록 정면 + 3 블록 좌우 · 뒤, 바닥, 액자, 인벤토리). 결과 `build/screens/hero/<run>/`. 4개씩 묶음(`h1`–`h3`, `legend`: 3 블록 화면에 네 마네킹이 다 들어간다), `--extended` = 휘두르기 프레임 + 왼손(1인칭 · 마네킹 보조손 3방향), `--bow` = 실제 활 당기기(1인칭 + 자기 몸 3인칭, `mouse` 단계), `--inventory` = 아이콘 15종 생존 인벤토리, `--size 1920x1080 --gui 3` = GUI 3(선택 화면 클릭 ×1.5) |
 
 ### 계열 디자인 언어 (전파 단계에서 지킬 것)
 - **무게가 형태를 정한다.** 무거운 것(대검 · 종망치 · 철선): 넓고 무딘 90° 끝, 무게가 가드/머리에 몰림, 두 손 손잡이는 가운데 고리로
@@ -938,7 +969,8 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 - **비대칭 장식 하나.** 계열마다 실루엣을 깨는 장식을 꼭 하나 둔다(대검 왼쪽 가드의 작은 종, 철선 칼받이, 마도서 늘어진 사슬,
   쌍단검의 매달린 두 번째 날, 종지팡이 교수대 팔). 같은 계열의 다른 밴드는 이 자리를 유지하고 밴드 모티프로 바꾼다.
 - **원소/능력은 형태로.** 서리 = 얼음 결정 끝 · 폼멜, 공허 = 눈 · 균열, 공명 = 떠 있는 결정 · 후광, 독 = 물결 날의 홈, 녹 = 흘러내림
-  (점 노이즈 금지, 정해진 열에만). 발광 값: 결정 12–13, 눈 11, 균열 10, 독 4–7. 발광은 작은 면적에만.
+  (점 노이즈 금지, 정해진 열에만 — 층진 머리의 윗면(턱)도 마찬가지: 바깥 테 한 줄은 닳은 밝은 쇠, 안쪽은 고인 녹. r5 전에는 윗면이
+  해시 점무늬라 ¾ 에서 바둑판으로 보였다). 발광 값: 결정 12–13, 눈 11, 균열 10, 독 4–7. 발광은 작은 면적에만.
 - **1인칭 시야.** 1인칭 크기는 계열 기준표(아래)를 넘기지 않는다. 화면 아래 오른쪽 1/4 안에 무기 전체가 들어가고, 칼끝이 십자선
   근처까지 오지 않게 한다. 큰 장식(방패, 매달린 날)은 손 아래/뒤(−Y, +X)에 둔다.
 - **아이콘은 3D 의 실루엣.** 3D 에서 형태가 바뀌면 아이콘도 새로 그린다(16×16, 외곽선 ink.1, 1배에서 읽혀야 함).
@@ -957,8 +989,13 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 - 손에 들면 카메라는 모델의 **−X(서)면**을 본다. +X 는 플레이어 앞쪽(방패 앞면은 마주 선 사람에게 보인다), +Y 는 날 방향이고
   z 회전이 "정면(0) → 똑바로 위(90)" 사이의 들어 올린 각이다. 그래서 방패 · 매단 날 같은 큰 부품은 +X(뒤) · −Y(손 아래)에 둔다.
 - 기준 크기(모델 길이 L 단위): 1인칭은 무기 전체가 화면 오른쪽 아래 1/4 안 — 대검 · 종망치 · 채찍 · 철선 · 쌍선 0.3, 검과 방패 0.36,
-  지팡이 · 종지팡이 0.36, 사슬낫 0.38, 마도서 0.36(r4 에서 화면 아래로 잘려 4.5 올림 — 클라이언트 재확인 전), 활 0.42, 쌍단검 0.5. 3인칭은 긴 무기가 1.2–1.6 블록(0.55–0.6), 마도서는 똑바로
+  지팡이 · 종지팡이 0.36, 사슬낫 0.38, 마도서 0.32 · 이동 y 6(r4 는 0.36 · y 4.5 로 화면 아래가 잘렸다 — r5 에서 사슬 고리까지 화면 안 확인), 활 0.42, 쌍단검 0.5. 3인칭은 긴 무기가 1.2–1.6 블록(0.55–0.6), 마도서는 똑바로
   세워(z 90) 0.5. 바닥은 긴 변이 약 1 블록(대검 0.36, 지팡이 0.34, 그 밖 0.4–0.5). 인벤토리 · 액자 · 선반은 16×16 아이콘.
+- 채찍 3인칭: 땋은 S 가 한 평면에만 휘어 (0, 90, 20) 이면 옆에서 막대처럼 보였다(r5). 회전 (20, 45, 0) = 같은 자세를 끈 축으로
+  −45° 돌린 것(Ry(90) Rz(20) Ry(−45) 를 XYZ 로 분해) — 앞에서도 옆에서도 곡선이 읽힌다. 한 평면에만 휜 부품(채찍 · 사슬)은 3인칭에서
+  축 돌림을 먼저 본다.
+- 1인칭 크기 미리 재기: 바닐라 손 변환(오른손 기준점 (0.56, −0.52, −0.72), 손 시야 70°)으로 모델 상자 꼭짓점을 화면에 투영하면
+  실제 화면과 몇 px 안에서 맞는다(r4 대검 · 지팡이로 확인). 마도서 값은 이렇게 고른 뒤 r5 에서 확인했다.
 - 활: 배치 A `BOW_DISPLAY`(XY 판, 쥐는 점 (4, 11.5)) 를 1인칭 0.42 · 3인칭 0.8 로 줄임. 당김 3단은 `hero/bow_dunes_pulling_N`.
 - **전설 대검 1인칭 수정**: `first_toll` · `frozen_vow` · `bellsplitter` 는 1인칭이 0.56, z 25 라 화면 오른쪽 1/3 을 덮었다.
   `weapons_legendary.GREATSWORD_FP` = 회전 (0, −90, 35), 이동 (1.13, 1.782, 0.76), 크기 0.42 — 날 끝까지 화면 안, 십자선과 멀리

@@ -58,7 +58,7 @@ def stack(it):
 
 def group_steps(g, items, W, H, gui):
     plat = f"fill {PX - 12} {PY - 1} {PZ - 6} {PX + 12} {PY - 1} {PZ + 24} grass_block"
-    s = [{"server": ["gamemode creative {player}", "clear {player}", plat, f"tp {{player}} {PX + 0.5} {PY} {PZ + 0.5} 0 8"]},
+    s = [{"server": ["gamemode creative {player}", "time set noon", "clear {player}", plat, f"tp {{player}} {PX + 0.5} {PY} {PZ + 0.5} 0 8"]},
          {"wait": 1},
          {"server": [f'item replace entity {{player}} hotbar.{i} with {mat(it)}[item_model="resona:weapon/{it}"]'
                      for i, it in enumerate(items)]},
@@ -149,6 +149,13 @@ def script(user, groups, gui, size):
                           "clear {player}",
                           f"fill {PX - 12} {PY - 1} {PZ - 6} {PX + 12} {PY - 1} {PZ + 24} air",
                           f"forceload remove {PX - 16} {PZ - 16} {PX + 16} {PZ + 32}"]}]
+    # console commands echo into chat for ops: clear it right before every in-world capture
+    out = []
+    for st in steps:
+        if "screenshot" in st and not any(k in str(st["screenshot"]) for k in ("inventory", "tooltip", "select")):
+            out.append({"clear_chat": None})
+        out.append(st)
+    steps = out
     return {"name": f"weapons_a/review_g{gui}",
             "client": {"size": size, "gui_scale": gui, "install_pack": "yes", "render_distance": 4,
                        "lang": "ko_kr", "username": user, "options": {"toggleUse": "true"}},

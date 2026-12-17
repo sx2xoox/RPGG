@@ -351,8 +351,10 @@ public final class CraftController implements Listener {
         items.inventoryChanged(p);
 
         long xp = progress.award(s, r.profession(), r.xp(), r.level());
-        long charXp = Math.round(Balance.mobXp(Math.max(1, r.level()), Balance.MobRank.NORMAL) * config.get().craft().characterXp()
-                * Balance.levelDiffXpFactor(Math.max(1, r.level()), s.level()));
+        // character XP is capped at the character's own level: a high crafting level never power-levels a fresh character
+        int ref = Math.max(1, Math.min(r.level(), s.level()));
+        long charXp = Math.round(Balance.mobXp(ref, Balance.MobRank.NORMAL) * config.get().craft().characterXp()
+                * Balance.levelDiffXpFactor(ref, s.level()));
         if (charXp > 0) plugin.levels().grant(s, charXp, LevelService.Source.PROFESSION);
 
         boolean gear = !out.isEmpty() && items.read(out.getFirst()).map(v -> v.isGear()).orElse(false);

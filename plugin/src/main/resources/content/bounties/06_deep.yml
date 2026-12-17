@@ -41,7 +41,7 @@ bounty_deep_tendrils:
 
 bounty_deep_crawlers:
   kind: daily
-  title: 벽거미
+  title: 승강 줄 지키기
   summary: "벽거미가 승강 줄을 또 갉음. 광부 그렌"
   zone: hollow_deep
   levels: [70, 85]

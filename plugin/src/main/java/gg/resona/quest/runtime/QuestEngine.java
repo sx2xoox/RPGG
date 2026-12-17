@@ -622,6 +622,16 @@ public final class QuestEngine {
     // ------------------------------------------------------------------ turn-in
 
     public TurnInResult turnIn(PlayerSession s, String id, @Nullable String npc, @Nullable RewardItem choice) {
+        return turnIn(s, id, npc, choice, null);
+    }
+
+    /**
+     * Hands a quest in. {@code stance} is the hand-in scene choice the player picked (its flags and reputation are
+     * applied only when the turn-in succeeds, so backing out of the reward choice and picking again pays nothing
+     * twice).
+     */
+    public TurnInResult turnIn(PlayerSession s, String id, @Nullable String npc, @Nullable RewardItem choice,
+                               gg.resona.quest.model.@Nullable SceneChoice stance) {
         if (s == null || !s.hasCharacter()) return TurnInResult.NO_CHARACTER;
         QuestDef d = def(id).orElse(null);
         if (d == null) return TurnInResult.UNKNOWN;
@@ -640,6 +650,10 @@ public final class QuestEngine {
         }
         int level = payoutLevel(d, a);
         RewardPlan.Payout payout = RewardPlan.payout(d.rewards(), level, Balance::xpToNext);
+        // rolled before COMMIT bumps the completion count, so the stacks are the ones the journal previewed
+        List<ItemStack> fixed = new ArrayList<>();
+        for (RewardItem r : d.rewards().items()) fixed.addAll(rewardStacks(s, d, r, level));
+        List<ItemStack> picked = choice == null ? List.of() : rewardStacks(s, d, choice, level);
         List<ItemStack> given = new ArrayList<>();
         Player p = s.player();
         for (RewardPlan.Step step : RewardPlan.steps(d.rewards(), consumes(last))) {
@@ -656,18 +670,12 @@ public final class QuestEngine {
                     case GOLD -> deposit(s, Currency.GOLD, payout.gold(), d);
                     case TOKENS -> deposit(s, Currency.BOUNTY_TOKEN, payout.tokens(), d);
                     case ITEMS -> {
-                        for (RewardItem r : d.rewards().items()) {
-                            ItemStack it = reward(s, d, r, level);
-                            if (it != null) given.add(it);
-                        }
-                        give(p, given);
+                        given.addAll(fixed);
+                        give(p, fixed);
                     }
                     case CHOICE -> {
-                        ItemStack it = reward(s, d, choice, level);
-                        if (it != null) {
-                            given.add(it);
-                            give(p, List.of(it));
-                        }
+                        given.addAll(picked);
+                        give(p, picked);
                     }
                     case XP -> plugin.levels().grant(s, payout.xp(), LevelService.Source.QUEST);
                     case REPUTATION -> {
@@ -681,8 +689,14 @@ public final class QuestEngine {
                     case FLAGS -> {
                         for (Map.Entry<String, Integer> e : d.rewards().flags().entrySet()) setFlag(s, e.getKey(), e.getValue());
                     }
-                    case EVENT -> RpgActivityEvent.fire(p, Activity.QUEST_COMPLETE, d.id(), 1,
-                            Map.of("type", d.type().id(), "chapter", Integer.toString(d.chapter())));
+                    case EVENT -> {
+                        if (stance != null) {
+                            for (Map.Entry<String, Integer> e : stance.flags().entrySet()) setFlag(s, e.getKey(), e.getValue());
+                            sceneReputation(s, stance.reputation(), "quest:" + d.id());
+                        }
+                        RpgActivityEvent.fire(p, Activity.QUEST_COMPLETE, d.id(), 1,
+                                Map.of("type", d.type().id(), "chapter", Integer.toString(d.chapter())));
+                    }
                 }
             } catch (RuntimeException ex) {
                 // a failing payout step must not leave the quest half turned in; the rest is still paid
@@ -771,6 +785,24 @@ public final class QuestEngine {
         int round = c == null ? 0 : c.count;
         long seed = s.character().id() * 0x9E3779B97F4A7C15L ^ (d.id() + "/" + r.item()).hashCode() * 31L ^ round;
         return items.generate(r.item(), ilvl, r.rarity(), new SplittableRandom(seed));
+    }
+
+    /** The stacks a reward entry pays: gear as one rolled item, anything else split into full stacks. */
+    private List<ItemStack> rewardStacks(PlayerSession s, QuestDef d, RewardItem r, int level) {
+        ItemService items = deps.items();
+        ItemDef def = items == null || r == null ? null : items.def(r.item()).orElse(null);
+        if (def == null) return List.of();
+        if (def.isGear()) {
+            ItemStack it = reward(s, d, r, level);
+            return it == null ? List.of() : List.of(it);
+        }
+        List<ItemStack> out = new ArrayList<>();
+        int max = Math.max(1, def.stackSize());
+        for (int left = Math.max(1, r.amount()); left > 0; left -= max) {
+            ItemStack it = items.create(r.item(), Math.min(left, max));
+            if (it != null) out.add(it);
+        }
+        return out;
     }
 
     /** Choice rewards the character's class can use (all of them when none fits). */

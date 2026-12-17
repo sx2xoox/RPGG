@@ -49,6 +49,7 @@ steps:
   - key: e                          # key name or chord: Escape, Return, F3, "F3+d", "shift+e", 1..9
   - type: "text"
   - click: right                    # or {button: left, x: 640, y: 360}
+  - mouse: {button: right, state: down}   # press only (e.g. hold to draw a bow while screenshots run); later state: up
   - move: [8, 8]                    # absolute pointer move; use only while a GUI is open
   - look: [yaw, pitch]              # deterministic camera via server teleport
   - clear_chat                      # F3+D

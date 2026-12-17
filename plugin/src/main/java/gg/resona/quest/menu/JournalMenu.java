@@ -39,7 +39,8 @@ import java.util.function.Consumer;
  * 4 main · 13 side · 22 bounty · 31 completed · 40 available, 15 selected quest (click: read in full), rewards
  * 32–35, 42 track, 44 abandon, NAV6 (45 back/close, 48/50 pages, 49 summary, 53 help).
  *
- * <p>List clicks: left = select, right = track / untrack, shift = read in full.
+ * <p>List clicks: left = select, right = track / untrack, shift = read in full. The selected quest's icon hands in
+ * a finished quest that has no turn-in NPC (otherwise it opens the full text).
  */
 public final class JournalMenu extends Menu {
 
@@ -267,11 +268,16 @@ public final class JournalMenu extends Menu {
             lore.add(Component.empty());
             lore.addAll(QuestText.wrapLore(d.description(), "quest.lore.story", LORE_WIDTH));
         }
-        lore.add(Component.empty());
-        lore.add(Messages.get("quest.journal.hint.read"));
-        set(SELECTED, Button.of(QuestUi.questIcon(d, text.name(d), lore, false), ctx -> openDetail(d)));
-        renderRewards(s, d);
         ActiveQuest a = engine.active(s, d.id());
+        // quests without a turn-in NPC are handed in here (the tracker and toasts point the player to the journal)
+        boolean claim = a != null && d.turnIn() == null && Progression.ready(d, a);
+        lore.add(Component.empty());
+        lore.add(Messages.get(claim ? "quest.journal.hint.claim" : "quest.journal.hint.read"));
+        set(SELECTED, Button.of(QuestUi.questIcon(d, text.name(d), lore, claim), ctx -> {
+            if (claim) claim(d);
+            else openDetail(d);
+        }));
+        renderRewards(s, d);
         if (a == null) return;
         boolean tracked = engine.tracked(s, d.id());
         Component trackName = Messages.get(tracked ? "quest.journal.untrack" : "quest.journal.track");
@@ -326,6 +332,21 @@ public final class JournalMenu extends Menu {
         List<Component> rest = names.subList(room - 1, names.size());
         set(REWARDS[slot], Button.display(QuestUi.icon(QuestUi.REWARDS, Material.CHEST,
                 Messages.get("quest.journal.reward_more", Text.ph("count", rest.size())), rest)));
+    }
+
+    private void claim(QuestDef d) {
+        PlayerSession s = engine.session(viewer);
+        if (s == null) return;
+        if (!engine.ready(s, d.id())) {
+            refresh();
+            return;
+        }
+        if (!d.rewards().choice().isEmpty()) {
+            scenes.chooseReward(viewer, d, null);
+            return;
+        }
+        scenes.claim(viewer, d, null);
+        refresh();
     }
 
     private void confirmAbandon(QuestDef d) {

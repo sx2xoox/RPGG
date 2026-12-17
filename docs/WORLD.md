@@ -339,7 +339,7 @@
 |---|---|
 | 분위기 | 쇠로 변해 가는 가을 숲. 호박색 안개 사이로 붉은·주황 잎, 삐걱이는 쇳소리, 톱니 자국. 따뜻한 색인데 어딘가 불편하다 |
 | 팔레트 | 짙은 참나무·포플러 통나무, 다진 진흙·뿌리흙·포드졸, 화강암, 진사(cinnabar, 붉은 광맥)·진사 벽돌, 구리 원석 블록, 밀랍칠 구리 4단(구리 → 노출 → 풍화 → 산화), 철 블록·철창·쇠사슬, 붉은·주황·노란 포플러 잎, 붉은 덤불, 선반 버섯, 낙엽 더미 |
-| 바이옴 | `rustwood` 풀 `#a38a4d`, 잎 `#c4642c`, 마른 잎 `#8a3a12`, 하늘 `#9db0d8`, 안개 `#d4b08a`(호박 안개), 물 `#b0703a`(녹물), 물속 안개 `#5a3a20` / `cog_hollow`(깊은 숲) 잎 `#a8481e`, 안개 `#b88a6a` / `iron_crags`(능선 쪽 바위) 풀 `#9a8a5a` / `rustwater_gorge` 이끼 협곡 |
+| 바이옴 | `rustwood` 풀 `#a38a4d`, 잎 `#c4642c`, 마른 잎 `#8a3a12`, 하늘 `#9db0d8`, 안개 `#d4b08a`(호박 안개), 물 `#4f9a86`(구리 녹물 — 처음 값 `#b0703a` 는 흙처럼 보여 호수가 말라 보였다, §16.5), 물속 안개 `#22463e` / `cog_hollow`(깊은 숲) 잎 `#a8481e`, 안개 `#b88a6a` / `iron_crags`(능선 쪽 바위) 풀 `#9a8a5a` / `rustwater_gorge` 이끼 협곡 |
 | 지형 | 기본 Y 74 + 구릉(진폭 15, 파장 220) + 능선 잡음(진폭 20, 파장 380). 녹물 강이 가파른 협곡(벽 25–35)을 판다. 동쪽은 심연 테두리 바위산(철 바위) |
 | 식생 | 바닐라: `trees_dappled_forest`(붉은·주황·노란 포플러), `fallen_poplar_tree`, `orange_poplar_leaf_litter`·`red_poplar_leaf_litter`, `patch_red_shrub`, 짙은 참나무 / 사용자: **쇠나무**(벗긴 짙은 참나무 줄기 + 구리 격자 마디 + 쇠사슬·피뢰침 가지 + 포플러 잎 뭉치), 구리 바위 노두, 진사 광맥 바위, 톱니 잔해(깎은 구리 원판 반쯤 묻힘) |
 | 입자·소리·음악 | 입자 `minecraft:falling_dust`(구리 원석 블록 상태, 확률 0.003 — 녹 가루) 검증 후 채택, 대안 없음. 추가 소리 `block.chain.step`(확률 0.008), 분위기 소리 `ambient.crimson_forest.mood`(낮게). 음악 `music.overworld.forest`·`old_growth_taiga` |
@@ -384,7 +384,7 @@
 | 분위기 | 눈부심, 열기, 아지랑이, 대상의 방울 소리. 넓은 빈 공간(음성 공간)이 주인공. 한낮의 거울 평원은 갈라진 유리와 얕은 물웅덩이가 하늘색을 띤다 |
 | 팔레트 | 모래·사암 4종(사암 → 깎은 → 매끈한 → 조각한), 붉은 모래·붉은 사암(그림자·지층), 주황·노랑 테라코타 띠, 유황 벽돌(노란 포인트), 방해석, 금 블록·금 원석(상회의 부), 색유리(흰·하늘·청록 — 공명이 녹인 유리), 죽은 덤불·마른 풀·선인장 꽃, 양털 차양(흰·주황·하늘) |
 | 바이옴 | `glass_dunes` 풀 `#c9b46c`, 잎 `#b5a65a`, 하늘 `#9ec4f0`(옅은 열기), 안개 `#f2dfb8`, 물 `#3fc2c4`(청록) / `mirror_flats` 하늘 `#b8d4f6`, 안개 `#f6ecd6` / `prism_mesa`(북쪽 지층 메사) / `oasis` 풀 `#7fbf4a`, 물 `#35c9c0` / `dry_downs`(들판 전이대) / `glass_strand`(해변) |
-| 지형 | 기본 Y 72 + 사구(바람 WSW, 마루가 NNW–SSE로 달림, 파장 64, 높이 13, 바람 쪽 완만·바람 반대쪽 급경사 72:28) + 북쪽 메사(지층 9블록 계단, 높이 +26–56). **거울 평원**: 반지름 115, 기준 Y 74. 평평한 판이 아니라 **갈라진 유리 소금밭**이다 — 보로노이 조각(폭 6–14) 마다 재질 하나: 모래 위 흰 색유리, 방해석 위 하늘색 색유리, 윤기 낸 섬록암, 매끈한 사암, 깊이 1의 얕은 물웅덩이(청록 물색 — 바닐라엔 반사가 없으므로 하늘빛은 물 색과 색유리 푸른 기로 낸다). 조각 사이 이음매는 한 칸 낮은 매끈한 사암 반블록·모래. 높이는 반블록 단위로 ±1(파장 40) 일렁임. 바람 쪽(서) 가장자리는 사구가 평원을 덮어 오고, 반대쪽은 유리가 깨져 파편 무리로 끝난다 |
+| 지형 | 기본 Y 72 + 사구(바람 WSW, 마루가 NNW–SSE로 달림, 파장 64, 높이 13, 바람 쪽 완만·바람 반대쪽 급경사 72:28) + 북쪽 메사(지층 9블록 계단, 높이 +26–56). **거울 평원**: 반지름 115, 기준 Y 74. 평평한 판이 아니라 **갈라진 유리 소금밭**이다 — 보로노이 조각(폭 6–14) 마다 재질 하나 — 한 계열의 옅은 색으로, 중심은 유리 위주(흰·투명·하늘색 색유리, 바닥은 방해석)와 드문 얕은 물웅덩이(물색 `#a6d3ee` 옅은 하늘빛 — 바닐라엔 반사가 없으므로 하늘빛은 물 색과 색유리로 낸다), 가장자리로 갈수록 소금 껍질(방해석) → 매끈한 사암(구현 검수 후 섬록암·청록 물을 뺐다, §16.5). 조각 사이 이음매는 한 칸 낮은 매끈한 사암 반블록·모래. 높이는 반블록 단위로 ±1(파장 40) 일렁임. 바람 쪽(서) 가장자리는 사구가 평원을 덮어 오고, 반대쪽은 유리가 깨져 파편 무리로 끝난다 |
 | 식생 | 바닐라: `patch_dry_grass_desert`, `patch_dead_bush_2`, `patch_cactus_desert`(꽃 핀 선인장) / 사용자: 모래에서 솟은 **유리 파편 무리**(색유리 판·유리 블록 1–5칸, 기울어진 결정 — 블록 디스플레이 없이 계단형), 바람에 깎인 버섯바위, 오아시스 야자(벗긴 정글 줄기 휘어짐 + 정글 잎 + 코코아 없음) |
 | 입자·소리·음악 | 입자 `minecraft:white_ash`(0.003, 날리는 모래). 추가 소리 `block.amethyst_block.chime`(0.004 — 유리 우는 소리, 26.4 서버 jar 에서 id 확인). 음악 `music.overworld.desert`·`badlands` |
 | 생물 | 토끼(사막), 낙타는 자연 생성 없음 — 대상관에 묶어 둔 낙타(NPC 모듈 장식) |
@@ -666,7 +666,7 @@ Y 는 프로토타입 지형 기준 추정값(실제 생성 후 기록 값이 �
 
 ### 5.1 월드 만들기
 - 전용 월드 `resona`(설정 `modules/zone.yml terrain.world`)를 zone 모듈 소유 클래스 `gg.resona.zone.terrain.WorldBootstrap` 이
-  `WorldCreator("resona").generator(ResonaChunkGenerator).biomeProvider(ResonaBiomeProvider).generateStructures(false)` 로 만든다/불러온다.
+  `WorldCreator("resona").generator(ResonaChunkGenerator).biomeProvider(ResonaBiomeProvider).generateStructures(false)` 로 만든다/불러온다. 실제로는 `.type(WorldType.FLAT)` 이 꼭 필요하다(Paper 26.4 위임 문제, §16.2).
 - 플러그인은 `load: POSTWORLD` 라 서버 기본 월드(`level-name`)에는 생성기를 붙일 수 없다(Bukkit 은 활성화된 플러그인만 bukkit.yml 생성기로 허용).
   그래서 전용 월드를 쓰고, `ResonaPlugin.onEnable` 에서 **모듈 생성 전에** `WorldBootstrap.ensure(plugin)` 한 줄을 호출해
   `world.main` 을 그 월드로 덮어쓴다(설정 파일은 바꾸지 않는 메모리 값, `terrain.make-main: true`). 다른 모듈의 `plugin.mainWorld()` 는 그대로 동작.
@@ -766,7 +766,7 @@ StructureService (§8)  마을·석상·명소·다리·계단·신전 패드: B
   플레이어 시야가 범위 밖을 불러와도 싸다. `FloraPopulator` 는 `LimitedRegion.getBuffer()` 안에서만 쓰고, 한 장식의 가로 반경은 7칸 이하(더 큰 것은 부지로 짓는다).
   부지 청크에서 바닐라 장식을 끄더라도 이웃 청크 나무가 넘어올 수 있으므로, 구조물 계획의 지형 정리 단계가 bbox 안 식생을 지운다.
 
-### 6.2 성능 목표 (구현 단계에서 측정해 §13 표를 채운다)
+### 6.2 성능 목표 (측정값: §16.4)
 | 항목 | 목표 |
 |---|---|
 | `HeightField.height` 1회 | ≤ 1.5 µs (래스터 쌍선형 + 잡음 3–6 옥타브) |
@@ -990,3 +990,80 @@ StructureService (§8)  마을·석상·명소·다리·계단·신전 패드: B
 
 `layout.yml` 에 같은 변경을 넣었고 `tools/world/worldmap.py` 는 `claim_radius` 를 읽는다. 검사 결과 문제 0(§12.3), 지도 다시 그림.
 
+
+---
+
+## 16. 구현 기록 — 1단계 지형 (§12.1 의 1)
+
+설계(§5–6)와 실제 구현이 다른 곳과 측정값. 코드: `gg.resona.zone.terrain`, 데이터팩: `plugin/src/main/resources/datapack/resona_world`.
+
+### 16.1 클래스 (§12 이름과의 대응)
+| 설계 이름 | 구현 | 비고 |
+|---|---|---|
+| `WorldLayout` | `WorldLayout` | layout.yml → 불변 레코드, 검증, 레이아웃 해시 |
+| `HeightField` + `SkyIslands` | `TerrainModel` | `sample(x, z, Column)` 순수 함수(스레드 안전, 할당 없음): 지역 → 충돌구 → 척추 협곡 → 해안·섬 → 호수 → 강 → 부지 → 길 → 하늘섬. `VERSION` 은 같은 레이아웃에서 지형이 바뀌면 올린다 |
+| `MacroFields` | `TerrainRaster` | 4블록 셀 바이옴·하늘섬 래스터(4.1 MB). `plugins/Resona/terrain/raster.bin`(gzip, 키 = VERSION:레이아웃 해시:바이옴 수) 에 캐시 |
+| `SurfaceRules` | `Surface` | 열마다 표면·흙·물밑 재질, 길 포장(#minecraft:dirt 태그 블록 금지 — 바닐라 나무가 길에 뿌리내리지 않게), 유리 소금밭 조각 |
+| `ResonaChunkGenerator` / `ResonaBiomeProvider` / `FloraPopulator` / `WorldBootstrap` / `Pregen` | 같음 | + `TerrainService`(`/rpgworld`), `BiomeKey`(35개, 추가만), `BiomeRules`, `Noise`, `Geo` |
+| `LayoutRaster` / `LayoutShape` / `LayoutArea` | **아직 없음** | 2단계(지역 모양·콘텐츠 이동·몹 생성 셀) |
+
+### 16.2 Paper 26.4 에서 확인한 것 (설계와 다른 점)
+- **생성기 위임 문제**: Paper 26.4 의 `NoiseBasedChunkGenerator.buildTerrain` 패치는 위임 생성기가 노이즈 생성기면 사용자 `generateNoise` 를 부르지 않는다
+  (바닐라 지형이 나오고 생성기는 0청크). 그래서 `WorldCreator.type(WorldType.FLAT)` 으로 만든다 — 위임이 평지가 되어 `shouldGenerateNoise() = false` 경로로
+  `generateNoise`·`generateSurface`·장식이 모두 우리 것만 돈다. 부작용: 위임 평지의 해수면(−63) 때문에 바닐라 오징어·대구 자연 생성이 거의 없다(§16.6).
+- 26.x 월드 저장 위치는 `world/dimensions/minecraft/resona/`, 차원 키 `minecraft:resona`(콘솔: `execute in minecraft:resona run ...`).
+  `time`·`gamerule` 도 월드마다 따로라 검수 스크립트는 `execute in minecraft:resona run time set ...` 으로 건다.
+- 바이옴 JSON: `falling_dust` 입자의 `block_state` 는 문자열(`"minecraft:raw_copper_block"`)이어야 한다(객체면 레지스트리 적재 실패).
+  설정 지형지물은 `config` 키 없이 평평한 형식(`weighted_random_selector` → `features[{data, weight}]`). `feature_order.json` 은 단계 순서를 지키는 목록 형식.
+- 바닐라 `tickPrecipitation` 은 무작위 틱 속도와 상관없이 추운 바이옴 물을 얼린다 → `freeze-world` 가 `BlockFormEvent`(얼음·눈, 개체가 만든 것 제외)·`BlockFadeEvent`·
+  불 번짐·잎 부패를 막는다. 피오르 바이옴은 온도 0.3(얼지 않음).
+- `make-main: auto` = 서버 기본 월드가 평지가 아니면 `resona` 를 메인 월드로 쓴다. 공유 테스트 서버(`/home/user/server`, 평지)는 그대로이고 `resona` 를 만들지도 않는다
+  (`always-load: true` 또는 폴더가 있으면 불러오기만). 운영 서버는 `level-type` 이 평지가 아니거나 `make-main: true`.
+
+### 16.3 관리자 명령 (구현된 것)
+`/rpgworld`(별칭 `rworld`, `resona.admin`): `info`(위치의 지역·바이옴·높이·물·부지·길) · `pregen start all|land|region <id>|radius <블록>` ·
+`pregen status|pause|resume|cancel` · `tp hub|<지역>|<부지>|<신전>|<하늘섬>` · `tp <x> <z>`.
+사전 생성: 32×32 청크 구역 순서, 틱당 2ms 안에서 `getChunkAtAsync` 요청, 동시 요청 수를 MSPT 로 조절(>45 감소, <30 증가, 상한 `pregen.max-inflight`),
+이미 생성된 청크는 건너뜀, 5초마다 로그 + 관리자 액션 바, 10초마다 `plugins/Resona/terrain/pregen.yml` 에 진행 저장 → 재시작 후 `resume`.
+`land` = 마른 땅 셀에서 3청크 안의 청크(30,730개). `build`·`view`·`terrain migrate` 는 다음 단계.
+
+### 16.4 측정 (4 vCPU 컨테이너, 다른 서버 2대·클라이언트 2개와 공유, 부하 평균 8.8–10)
+| 항목 | 목표(§6.2) | 실제 |
+|---|---|---|
+| `TerrainModel.sample` 1회 | ≤ 1.5 µs | 3.2 µs (청크당 18×18 = 324회 ≈ 1 ms) |
+| 청크 생성(지형 + 바이옴) | ≤ 4 ms | 평균 3.1–3.4 ms (데움 직후 4.9 ms) |
+| 사전 생성 `land` | ≥ 120 청크/초 | 30,730청크 199초 = 154 청크/초(첫 측정 135), MSPT 2–4.3, 플레이어 0명 |
+| 시작 비용 | < 1 s | 모델 0.6 s + 래스터 4–5.5 s(첫 시작), 캐시 적재 46 ms |
+| 메모리 | ≤ 12 MB | 래스터 4.1 MB |
+| 디스크 | 6–9 KB/청크 | `land` 전체 197 MB = 6.4 KB/청크 |
+틱마다 도는 작업 없음(사전 생성 중에만 틱당 ≤ 2ms 요청 발행).
+
+### 16.5 실제 클라이언트 검수 (tools/client, 시야 12, 1280×720)
+스크린숏: `resourcepack/build/screens/terrain_v1/`(첫 판, 시간이 기본 월드에만 걸려 절반이 밤 — 무효), `terrain_v2/`(32장, 한낮·황금시간·밤),
+`terrain_v3/`(고친 뒤 다시). 시점 목록은 `ViewpointScript`(대상 좌표·거리·방위 → 카메라 위치·각도 계산) 로 만든다.
+v2 에서 보고 고친 것:
+- 해변: 자갈 얼룩 → 모래만. 모래가 바다 앞에서 4칸 벽으로 끝남 → 물가까지 내려가는 해변 + 얕은 여울 선반(설원은 얼음 절벽 유지).
+- 바다: 해초가 얕은 바다 전체를 덮음 → 잡음으로 띄엄띄엄 난 해초밭(`resona:seagrass_patchy`).
+- 바다 기둥(순례자 석상 자리): 원통 → 들쭉날쭉한 윤곽·위가 계단처럼 무너진 가장자리·반쯤 잠긴 바위 선반.
+- 들판: 3블록 경사마다 회색 돌 점 → 풀(돌은 노두·절벽만). 마을 부지(갈대피리)·허브 가장자리의 돌 얼룩 → 부지는 흙(부지 안 `rock` 를 0으로).
+- 녹슨 숲: 분홍 뿌리흙 얼룩 줄임. 호숫가 등은 좋음.
+- 잿빛 협곡 바닥: 둥근 위장 무늬 얼룩 → 협곡 방향으로 길게 늘인 재 더미(자갈 → 응회암 가장자리, 움푹한 곳 영혼 흙).
+- 사구: 넓은 평지(가면 잡음이 대부분 0) → 거의 어디서나 사구, 높이만 오르내림. 붉은 모래 점 → 바람 반대쪽 급경사에 높이를 따르는 얇은 붉은 줄.
+  길 가장자리 붉은 모래 점선 → 사암 바큇자국. 오아시스 잔디·모래 얼룩 → 물을 둘러싼 초록 고리가 가장자리에서 들쭉날쭉 모래로.
+- 유리 파편: 떠 있는 유리 상자 계단 → 판유리 장 → (창틀처럼 보여) 반투명 색유리 몸통 + 판유리 끝의 쐐기.
+- 거울 평원: 11가지 재질 조각보 → 중심(유리 위주, 하늘 웅덩이 몇 개) → 가장자리(소금 껍질 방해석 → 사암) 한 계열 그라데이션.
+- 설원: 마을 부지·평지가 회녹색 풀 → 눈(바람에 쓸린 곳만 풀). 계단 옆면 눈·흙 줄무늬 → 눈 아래 2칸도 다진 눈. 고요 호수 압력 능선이 지렁이 같은 곡선 →
+  보로노이 다각형 금(곧은 능선, 일부 끊김, 높이 들쭉날쭉).
+- 심연: 매달린 마을 선반이 65칸 수직 원통 → 선반 아래 거친 버팀 바위(1칸에 3칸씩 내려감). 바닥 석순 숲 → 청크당 0–2개.
+- 늪: 물밑 점토 얼룩 줄임.
+- 녹슨 숲 물색: `#b0703a`(녹물) 는 위에서 보면 흙과 구별이 안 돼 호수(`rust_tarn`)가 말라 보였다 → 구리 녹물 청록 `#4f9a86`(주황·빨강 잎과 보색).
+  거울 평원 물웅덩이도 청록 → 옅은 하늘빛, 수가 절반.
+- 설원 바위 비탈: 돌 계단 사이로 흙이 비침 → 바위 윗면 아래는 돌.
+
+### 16.6 남은 일 (1단계 범위 밖이거나 미완)
+- 콘텐츠 좌표(§11): `content/zones/regions.yml` 은 아직 링, `content/waystones`·`points_of_interest` 는 옛 좌표라 RPG 월드에서 신전이 바다 기둥 위 등 엉뚱한 곳에 지어진다.
+  2단계에서 `LayoutRaster` 지역 모양과 함께 layout 좌표로 옮긴다(공유 평지 서버 테스트가 링을 쓰므로 함께 바꿔야 함).
+- 마을·석상(사용자 요청: 지역마다 대표 석상/마스코트)·명소·다리·계단: 3–4단계(`gg.resona.zone.build`). 지금 부지는 평평한 빈 땅이다.
+- 바닷물고기·오징어 자연 생성(FLAT 위임 부작용) — 필요하면 mob 모듈이나 작은 생성 훅으로.
+- `sample` 1회 비용이 목표의 2배 — 청크 시간 목표는 맞추므로 미룸.
+- 밤 장면은 빛이 없어 거의 검다(마을·석상의 빛은 건설 단계).

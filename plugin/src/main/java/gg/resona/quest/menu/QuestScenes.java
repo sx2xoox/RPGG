@@ -216,33 +216,45 @@ public final class QuestScenes {
         return Messages.get(d.rewards().choice().isEmpty() ? "quest.scene.claim" : "quest.scene.choose");
     }
 
+    /**
+     * The player answered the hand-in scene. The stance's flags and reputation ride along with the turn-in and are
+     * applied only when it succeeds: backing out of the reward choice (or failing the hand-in) and answering again
+     * must not pay the stance twice.
+     */
     private void stanceThenClaim(Player p, QuestDef d, String npcId, SceneChoice c) {
         PlayerSession s = session(p);
         if (s == null || !engine.ready(s, d.id())) return;
-        engine.applyStance(s, d, c);
         if (c.reply().isEmpty()) {
-            claim(p, d, npcId);
+            claim(p, d, npcId, c);
             return;
         }
         DialogueScreen.Builder b = screen(p, d.complete().npc(), npcId).text(body(p, s, c.reply(), List.of()));
-        b.response(response(claimLabel(d), text.rewards(s, d, engine.active(s, d.id()), true), pl -> claim(pl, d, npcId)));
+        b.response(response(claimLabel(d), text.rewards(s, d, engine.active(s, d.id()), true), pl -> claim(pl, d, npcId, c)));
         b.build().show();
     }
 
     /** Hands the quest in, asking for the reward first when it offers a choice. */
     public void claim(Player p, QuestDef d, @Nullable String npcId) {
+        claim(p, d, npcId, null);
+    }
+
+    private void claim(Player p, QuestDef d, @Nullable String npcId, @Nullable SceneChoice stance) {
         PlayerSession s = session(p);
         if (s == null) return;
         if (!d.rewards().choice().isEmpty()) {
-            chooseReward(p, d, npcId);
+            chooseReward(p, d, npcId, stance);
             return;
         }
-        QuestEngine.TurnInResult r = engine.turnIn(s, d.id(), npcId, null);
+        QuestEngine.TurnInResult r = engine.turnIn(s, d.id(), npcId, null, stance);
         if (!r.ok()) p.sendMessage(text.turnIn(r, d));
     }
 
     /** Reward choice: only gear the character's class can use, each shown as the exact item it would get. */
     public void chooseReward(Player p, QuestDef d, @Nullable String npcId) {
+        chooseReward(p, d, npcId, null);
+    }
+
+    private void chooseReward(Player p, QuestDef d, @Nullable String npcId, @Nullable SceneChoice stance) {
         PlayerSession s = session(p);
         if (s == null) return;
         ActiveQuest a = engine.active(s, d.id());
@@ -262,7 +274,7 @@ public final class QuestScenes {
             opts.add(new ChoiceScreen.Option(icon, label, null, List.of(Messages.get("quest.choice.pick_hint")), pl -> {
                 PlayerSession ps = session(pl);
                 if (ps == null) return;
-                QuestEngine.TurnInResult res = engine.turnIn(ps, d.id(), npcId, r);
+                QuestEngine.TurnInResult res = engine.turnIn(ps, d.id(), npcId, r, stance);
                 if (!res.ok()) pl.sendMessage(text.turnIn(res, d));
             }));
         }

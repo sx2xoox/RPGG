@@ -181,6 +181,8 @@ public final class QuestParsing {
             }
             case TALK -> {
                 if (keys.size() != 1) ctx.error(s, "npc", "talk objectives name exactly one NPC");
+                // a scene is seen once: its stance (flags, reputation) must not be paid again by a higher count
+                if (scene != null) count = 1;
             }
             case REACH -> {
                 if (keys.isEmpty()) ctx.error(s, "zone", "reach objectives name a zone or a poi");

@@ -283,7 +283,10 @@ public final class Surface {
             }
             case SNOW -> {
                 // packed snow under a snow top, so step faces read white instead of snow-dirt-snow stripes
-                if (depth <= 2 && top(c, c.top) == Material.SNOW_BLOCK) return Material.SNOW_BLOCK;
+                Material t = top(c, c.top);
+                if (t == Material.SNOW_BLOCK) return depth <= 2 ? Material.SNOW_BLOCK : Material.STONE;
+                // rock faces stay rock all the way down (no dirt showing between stone steps)
+                if (t != Material.GRASS_BLOCK && t != Material.PODZOL && t != Material.COARSE_DIRT && t != Material.SAND) return Material.STONE;
                 return Material.DIRT;
             }
             default -> {
@@ -500,7 +503,7 @@ public final class Surface {
         double u = hash01(c.tile, 0, 41), v = hash01(c.tile, 0, 42);
         double glass = 0.78 - 0.62 * c.tileR;
         if (u < glass) return v < 0.45 ? Material.WHITE_STAINED_GLASS : v < 0.8 ? Material.GLASS : Material.LIGHT_BLUE_STAINED_GLASS;
-        if (u < glass + 0.07 && c.tileR < 0.7) return Material.WATER;
+        if (u < glass + 0.035 && c.tileR < 0.6) return Material.WATER;
         return v < 1.1 - c.tileR ? Material.CALCITE : Material.SMOOTH_SANDSTONE;
     }
 

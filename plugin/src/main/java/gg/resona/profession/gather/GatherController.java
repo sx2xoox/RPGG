@@ -109,7 +109,7 @@ public final class GatherController implements Listener {
     public void start() {
         scanner.start();
         scanner.rescanAll();
-        ticker = Bukkit.getScheduler().runTaskTimer(plugin, this::second, 20L, 1L);
+        ticker = Bukkit.getScheduler().runTaskTimer(plugin, this::onTick, 20L, 1L);
     }
 
     public void stop() {
@@ -160,9 +160,9 @@ public final class GatherController implements Listener {
             return b.getRelative(dx, dy, dz).getType().isOccluding();
         });
         if (def == null) return null;
-        if (def.promoted() || def.sparkle()) {
+        if (def.promoted()) {
             NodeIndex.ChunkNodes c = index.get(NodeIndex.ChunkKey.of(b.getWorld().getUID(), b.getX(), b.getZ()));
-            if (def.promoted() && (c == null || c.at(b.getX(), b.getY(), b.getZ()) != def)) return null;
+            if (c == null || c.at(b.getX(), b.getY(), b.getZ()) != def) return null;
         }
         return def;
     }
@@ -326,7 +326,7 @@ public final class GatherController implements Listener {
 
     // ------------------------------------------------------------------ ticker (expiry + sparkles)
 
-    private void second() {
+    private void onTick() {
         tick++;
         for (Channel c : new ArrayList<>(channels.values())) c.step();
         ProfessionConfig.Gather g = config.get().gather();
@@ -497,9 +497,9 @@ public final class GatherController implements Listener {
             int left = e.getValue();
             while (left > 0) {
                 ItemStack st = items.create(e.getKey(), left);
+                if (st.getAmount() <= 0) break;
                 left -= st.getAmount();
                 stacks.add(st);
-                if (st.getAmount() <= 0) break;
             }
             parts.add(Messages.get("profession.gather.loot_part", Text.ph("item", Ui.itemName(items, e.getKey())), Text.ph("count", e.getValue())));
         }

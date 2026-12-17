@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: ResonaWA82966
+  username: ResonaWA34459
   options:
     toggleUse: 'true'
 server:
@@ -57,6 +57,7 @@ steps:
 - wait_world: 150
 - server:
   - gamemode creative {player}
+  - time set noon
   - clear {player}
   - fill 6498 99 6499 6522 99 6529 grass_block
   - tp {player} 6510.5 100 6505.5 0 8
@@ -73,27 +74,35 @@ steps:
 - wait: 2
 - key: '1'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_1_greatsword_fields
 - key: '2'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_2_greatsword_rustwood
 - key: '3'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_3_greatsword_dunes
 - key: '4'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_4_greatsword_tundra
 - key: '5'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_5_greatsword_mire
 - key: '6'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_6_greatsword_deep
 - key: '7'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_7_greatsword_belfry
 - key: '8'
 - wait: 1.5
+- clear_chat: null
 - screenshot: gs_fp_8_greatsword_resonant
 - key: '9'
 - server:
@@ -109,23 +118,28 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 12
 - wait: 3
+- clear_chat: null
 - screenshot: gs_tp3_front
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: gs_tp3_side_r
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[0f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: gs_tp3_back
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[-90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: gs_tp3_side_l
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[150f,0f]}
   - tp {player} 6508.5 100 6506.2 -25 18
 - wait: 2
+- clear_chat: null
 - screenshot: gs_tp3_quarter
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -140,6 +154,7 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 4
 - wait: 3
+- clear_chat: null
 - screenshot: gs_tp10_front
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -164,10 +179,12 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 35
 - wait: 3
+- clear_chat: null
 - screenshot: gs_ground_frames
 - server:
   - tp {player} 6510.5 100.6 6505.6 0 62
 - wait: 2
+- clear_chat: null
 - screenshot: gs_ground_close
 - server:
   - kill @e[tag=wa_rev]
@@ -185,6 +202,7 @@ steps:
 - wait: 1
 - server:
   - gamemode creative {player}
+  - time set noon
   - clear {player}
   - fill 6498 99 6499 6522 99 6529 grass_block
   - tp {player} 6510.5 100 6505.5 0 8
@@ -201,27 +219,35 @@ steps:
 - wait: 2
 - key: '1'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_1_sword_shield_fields
 - key: '2'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_2_sword_shield_rustwood
 - key: '3'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_3_sword_shield_dunes
 - key: '4'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_4_sword_shield_tundra
 - key: '5'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_5_sword_shield_mire
 - key: '6'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_6_sword_shield_deep
 - key: '7'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_7_sword_shield_belfry
 - key: '8'
 - wait: 1.5
+- clear_chat: null
 - screenshot: ss_fp_8_sword_shield_resonant
 - key: '9'
 - server:
@@ -237,23 +263,28 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 12
 - wait: 3
+- clear_chat: null
 - screenshot: ss_tp3_front
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: ss_tp3_side_r
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[0f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: ss_tp3_back
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[-90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: ss_tp3_side_l
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[150f,0f]}
   - tp {player} 6508.5 100 6506.2 -25 18
 - wait: 2
+- clear_chat: null
 - screenshot: ss_tp3_quarter
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -268,6 +299,7 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 4
 - wait: 3
+- clear_chat: null
 - screenshot: ss_tp10_front
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -292,10 +324,12 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 35
 - wait: 3
+- clear_chat: null
 - screenshot: ss_ground_frames
 - server:
   - tp {player} 6510.5 100.6 6505.6 0 62
 - wait: 2
+- clear_chat: null
 - screenshot: ss_ground_close
 - server:
   - kill @e[tag=wa_rev]
@@ -313,6 +347,7 @@ steps:
 - wait: 1
 - server:
   - gamemode creative {player}
+  - time set noon
   - clear {player}
   - fill 6498 99 6499 6522 99 6529 grass_block
   - tp {player} 6510.5 100 6505.5 0 8
@@ -329,27 +364,35 @@ steps:
 - wait: 2
 - key: '1'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_1_daggers_fields
 - key: '2'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_2_daggers_rustwood
 - key: '3'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_3_daggers_dunes
 - key: '4'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_4_daggers_tundra
 - key: '5'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_5_daggers_mire
 - key: '6'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_6_daggers_deep
 - key: '7'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_7_daggers_belfry
 - key: '8'
 - wait: 1.5
+- clear_chat: null
 - screenshot: dg_fp_8_daggers_resonant
 - key: '9'
 - server:
@@ -365,23 +408,28 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 12
 - wait: 3
+- clear_chat: null
 - screenshot: dg_tp3_front
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: dg_tp3_side_r
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[0f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: dg_tp3_back
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[-90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: dg_tp3_side_l
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[150f,0f]}
   - tp {player} 6508.5 100 6506.2 -25 18
 - wait: 2
+- clear_chat: null
 - screenshot: dg_tp3_quarter
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -396,6 +444,7 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 4
 - wait: 3
+- clear_chat: null
 - screenshot: dg_tp10_front
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -420,10 +469,12 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 35
 - wait: 3
+- clear_chat: null
 - screenshot: dg_ground_frames
 - server:
   - tp {player} 6510.5 100.6 6505.6 0 62
 - wait: 2
+- clear_chat: null
 - screenshot: dg_ground_close
 - server:
   - kill @e[tag=wa_rev]
@@ -441,6 +492,7 @@ steps:
 - wait: 1
 - server:
   - gamemode creative {player}
+  - time set noon
   - clear {player}
   - fill 6498 99 6499 6522 99 6529 grass_block
   - tp {player} 6510.5 100 6505.5 0 8
@@ -457,22 +509,28 @@ steps:
 - wait: 2
 - key: '1'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_1_bow_fields
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_1_bow_fields_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_1_bow_fields_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_1_bow_fields_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_1_bow_fields_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_1_bow_fields_drawn
 - click: right
 - wait: 0.5
@@ -482,22 +540,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '2'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_2_bow_rustwood
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_2_bow_rustwood_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_2_bow_rustwood_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_2_bow_rustwood_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_2_bow_rustwood_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_2_bow_rustwood_drawn
 - click: right
 - wait: 0.5
@@ -507,22 +571,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '3'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_3_bow_dunes
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_3_bow_dunes_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_3_bow_dunes_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_3_bow_dunes_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_3_bow_dunes_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_3_bow_dunes_drawn
 - click: right
 - wait: 0.5
@@ -532,22 +602,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '4'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_4_bow_tundra
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_4_bow_tundra_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_4_bow_tundra_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_4_bow_tundra_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_4_bow_tundra_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_4_bow_tundra_drawn
 - click: right
 - wait: 0.5
@@ -557,22 +633,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '5'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_5_bow_mire
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_5_bow_mire_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_5_bow_mire_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_5_bow_mire_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_5_bow_mire_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_5_bow_mire_drawn
 - click: right
 - wait: 0.5
@@ -582,22 +664,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '6'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_6_bow_deep
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_6_bow_deep_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_6_bow_deep_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_6_bow_deep_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_6_bow_deep_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_6_bow_deep_drawn
 - click: right
 - wait: 0.5
@@ -607,22 +695,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '7'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_7_bow_belfry
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_7_bow_belfry_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_7_bow_belfry_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_7_bow_belfry_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_7_bow_belfry_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_7_bow_belfry_drawn
 - click: right
 - wait: 0.5
@@ -632,22 +726,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '8'
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_fp_8_bow_resonant
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: bow_fp_8_bow_resonant_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: bow_fp_8_bow_resonant_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: bow_fp_8_bow_resonant_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: bow_self_8_bow_resonant_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: bow_self_8_bow_resonant_drawn
 - click: right
 - wait: 0.5
@@ -669,23 +769,28 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 12
 - wait: 3
+- clear_chat: null
 - screenshot: bow_tp3_front
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: bow_tp3_side_r
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[0f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: bow_tp3_back
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[-90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: bow_tp3_side_l
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[150f,0f]}
   - tp {player} 6508.5 100 6506.2 -25 18
 - wait: 2
+- clear_chat: null
 - screenshot: bow_tp3_quarter
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -700,6 +805,7 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 4
 - wait: 3
+- clear_chat: null
 - screenshot: bow_tp10_front
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -724,10 +830,12 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 35
 - wait: 3
+- clear_chat: null
 - screenshot: bow_ground_frames
 - server:
   - tp {player} 6510.5 100.6 6505.6 0 62
 - wait: 2
+- clear_chat: null
 - screenshot: bow_ground_close
 - server:
   - kill @e[tag=wa_rev]
@@ -745,6 +853,7 @@ steps:
 - wait: 1
 - server:
   - gamemode creative {player}
+  - time set noon
   - clear {player}
   - fill 6498 99 6499 6522 99 6529 grass_block
   - tp {player} 6510.5 100 6505.5 0 8
@@ -761,34 +870,44 @@ steps:
 - wait: 2
 - key: '1'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_1_first_toll
 - key: '2'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_2_frozen_vow
 - key: '3'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_3_bellsplitter
 - key: '4'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_4_bellwarden_oath_weapon
 - key: '5'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_5_whisper_of_wind
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: leg_fp_5_whisper_of_wind_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: leg_fp_5_whisper_of_wind_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: leg_fp_5_whisper_of_wind_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: leg_self_5_whisper_of_wind_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_self_5_whisper_of_wind_drawn
 - click: right
 - wait: 0.5
@@ -798,22 +917,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '6'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_6_glass_tear
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: leg_fp_6_glass_tear_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: leg_fp_6_glass_tear_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: leg_fp_6_glass_tear_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: leg_self_6_glass_tear_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_self_6_glass_tear_drawn
 - click: right
 - wait: 0.5
@@ -823,22 +948,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '7'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_7_silent_volley
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: leg_fp_7_silent_volley_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: leg_fp_7_silent_volley_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: leg_fp_7_silent_volley_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: leg_self_7_silent_volley_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_self_7_silent_volley_drawn
 - click: right
 - wait: 0.5
@@ -848,22 +979,28 @@ steps:
   - kill @e[type=arrow,distance=..80]
 - key: '8'
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_fp_8_windrunner_weapon
 - click: right
 - wait: 0.25
+- clear_chat: null
 - screenshot: leg_fp_8_windrunner_weapon_draw_a
 - wait: 0.5
+- clear_chat: null
 - screenshot: leg_fp_8_windrunner_weapon_draw_b
 - wait: 1.0
+- clear_chat: null
 - screenshot: leg_fp_8_windrunner_weapon_draw_c
 - click: right
 - wait: 0.8
 - key: F5
 - key: F5
 - wait: 1.2
+- clear_chat: null
 - screenshot: leg_self_8_windrunner_weapon_rest
 - click: right
 - wait: 1.5
+- clear_chat: null
 - screenshot: leg_self_8_windrunner_weapon_drawn
 - click: right
 - wait: 0.5
@@ -885,23 +1022,28 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 12
 - wait: 3
+- clear_chat: null
 - screenshot: leg_tp3_front
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: leg_tp3_side_r
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[0f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: leg_tp3_back
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[-90f,0f]}
 - wait: 2
+- clear_chat: null
 - screenshot: leg_tp3_side_l
 - server:
   - execute as @e[type=mannequin,tag=wa_rev] run data merge entity @s {Rotation:[150f,0f]}
   - tp {player} 6508.5 100 6506.2 -25 18
 - wait: 2
+- clear_chat: null
 - screenshot: leg_tp3_quarter
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -916,6 +1058,7 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 4
 - wait: 3
+- clear_chat: null
 - screenshot: leg_tp10_front
 - server:
   - kill @e[type=mannequin,tag=wa_rev]
@@ -940,10 +1083,12 @@ steps:
 - server:
   - tp {player} 6510.5 100 6505 0 35
 - wait: 3
+- clear_chat: null
 - screenshot: leg_ground_frames
 - server:
   - tp {player} 6510.5 100.6 6505.6 0 62
 - wait: 2
+- clear_chat: null
 - screenshot: leg_ground_close
 - server:
   - kill @e[tag=wa_rev]

@@ -294,6 +294,11 @@ class Session:
             self.record("click", spec=val)
         elif kind == "move":
             self.xi.move(int(val[0]), int(val[1]))
+        elif kind == "mouse":
+            # press or release a button without the other half, e.g. hold right to draw a bow while screenshots
+            # are taken: {mouse: {button: right, state: down}} ... {mouse: {button: right, state: up}}
+            self.xi.button(val.get("button", "left"), str(val.get("state", "down")) == "down")
+            self.record("mouse", spec=val)
         elif kind == "wait_log":
             src = self.server.tail if val.get("source", "server") == "server" else self.client_tail
             ok = src.wait_for(val["pattern"], float(val.get("timeout", 30)))

@@ -61,7 +61,7 @@ def edit(rows, changes):
 def _greatsword():
     rows, keys = load_band("weapon/greatsword_belfry")
     # small gold bell hanging from the upper-left quillon tip (the 3D model's asymmetry)
-    rows = edit(rows, {(2, 6): "j", (1, 7): "o", (2, 7): "h", (0, 8): "o", (1, 8): "h", (2, 8): "g", (3, 8): "j",
+    rows = edit(rows, {(12, 3): "h", (2, 6): "j", (1, 7): "o", (2, 7): "h", (0, 8): "o", (1, 8): "h", (2, 8): "g", (3, 8): "j",
                        (1, 9): "o", (2, 9): "o", (3, 9): "o"})
     return raw("greatsword_belfry", keys, rows)
 
@@ -102,12 +102,31 @@ def _tome():
 
 
 def _bellhammer_icon():
-    rows, keys = load_band("weapon_b/bellhammer_rustwood")
-    # same silhouette as the band sprite; the hero bell is dark iron with rust drips and a rusted lip
-    keys = dict(keys, **{"1": "steel.2", "2": "steel.1", "3": "steel.0", "4": "ink.4", "5": "rust.2", "r": "rust.1",
-                         "d": "rust.2"})
-    rows = edit(rows, {(10, 3): "d", (10, 4): "r", (12, 4): "d", (9, 6): "d", (12, 5): "r"})
-    return raw("bellhammer_rustwood", keys, rows)
+    """Redrawn (the band sprite read as an axe): the hero head is a symmetric dark-iron bell standing mouth-down
+    on the haft - crown spike + cog, rust drips in two fixed columns, flared rust lip lit from the left, dark
+    mouth with the haft entering it; steel tube haft with a rust band, leather grip, rust cog pommel."""
+    keys = {"W": "steel.3", "c": "steel.2", "I": "steel.1", "i": "steel.0", "k": "ink.4", "R": "rust.2",
+            "r": "rust.1", "T": "rust.3", "K": "ink.2", "h": "steel.2", "H": "steel.1", "L": "leather.2",
+            "l": "leather.1"}
+    rows = [
+        "..........W.....",
+        ".........cWc....",
+        "........IIiik...",
+        ".......IIRiiRk..",
+        ".......IiRiiRk..",
+        ".......IiiiiRk..",
+        "......IIiiiikkk.",
+        "......TRRRRrrrr.",
+        ".......KKhHKKK..",
+        "........hH......",
+        ".......rr.......",
+        "......hH........",
+        ".....Ll.........",
+        "....lL..........",
+        "...Ll...........",
+        "..Rr............",
+    ]
+    return raw("bellhammer_rustwood", keys, outline(rows))
 
 
 def _copy(ident, sid):
@@ -152,6 +171,10 @@ def _war_fan():
         x, y = int(px + math.sin(ang) * (R + 0.6)), int(py - math.cos(ang) * (R + 0.6))
         if 0 <= x < 16 and 0 <= y < 16:
             g[y][x] = "W"
+    # cog emblem painted across the middle leaves (3D: painted bronze cog), then the pivot cog and grip
+    for (x, y), k in {(8, 7): "K", (7, 7): "B", (9, 7): "B", (8, 6): "B", (8, 8): "B",
+                      (7, 6): "b", (9, 6): "b", (7, 8): "b", (9, 8): "b"}.items():
+        g[y][x] = k
     # cog at the pivot, grip down-left
     for (x, y), k in {(3, 12): "B", (2, 12): "b", (3, 13): "b", (2, 13): "B", (1, 14): "L", (0, 15): "l"}.items():
         g[y][x] = k

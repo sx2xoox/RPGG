@@ -277,3 +277,35 @@ mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회�
 - 허브 하위 지역 좌표는 허브 중심 `(0, 0)` 가정(§5).
 - 신전 아이콘·지역 아이콘 모델(§10.2)이 아직 없어 바닐라 아이템으로 표시된다.
 - 블록 상태는 서버 없이 이름 규칙으로만 테스트한다 — 실제 상태 검증은 건설 시(잘못된 상태는 블록당 1회 경고 후 기본 상태).
+
+## 14. RPG 대륙 지형 (`gg.resona.zone.terrain`)
+설계·측정·검수 기록은 `docs/WORLD.md` §5–6, §16. 요약:
+- **월드**: `WorldBootstrap.ensure(plugin)` 이 모듈 생성 전에 `resona` 월드를 만든다/불러온다(`ResonaChunkGenerator` + `ResonaBiomeProvider`,
+  `WorldType.FLAT` 위임 — Paper 26.4 에서 사용자 지형 생성을 켜는 방법). `make-main` 이면 `plugin.mainWorld()` 가 이 월드를 돌려준다(설정 파일은 바꾸지 않음).
+- **바이옴**: 플러그인 jar 의 데이터팩 `datapack/resona_world`(바이옴 35·배치 지형지물 32·설정 지형지물 15)를 부트스트래퍼(`gg.resona.ResonaBootstrap`,
+  `paper-plugin.yml bootstrapper`)가 `DATAPACK_DISCOVERY` 에서 등록한다. 바이옴이 레지스트리에 없으면 월드를 만들지 않는다. JSON 은 `python3 tools/world/biomes.py` 로 다시 만든다(손으로 고치지 않음).
+- **지형 함수**: `TerrainModel.sample(x, z)` — layout.yml(`world/layout.yml`)만으로 정해지는 순수 함수. 구조물 계획·몹 생성 셀이 같은 함수를 쓴다(청크 불필요).
+- **월드 유지**(`freeze-world`): 날씨 고정·무작위 틱 0·눈 쌓임 0, 날씨로 인한 얼음·눈 생성/녹음, 불 번짐, 잎 부패를 `resona` 월드에서만 막는다.
+
+설정 `modules/zone.yml terrain`:
+| 키 | 기본 | 설명 |
+|---|---|---|
+| `enabled` | true | 끄면 아무 것도 하지 않음 |
+| `world` | resona | 월드 이름 |
+| `make-main` | auto | auto: 기본 월드가 평지가 아니면 메인으로(공유 평지 테스트 서버는 영향 없음). true/false |
+| `always-load` | false | 메인이 아니어도 만들기/불러오기 |
+| `freeze-world` | true | 위 월드 유지 규칙 |
+| `view-distance` / `simulation-distance` | 12 / 6 | 월드에 거는 값 |
+| `allow-missing-biomes` | false | 데이터팩 바이옴 없이도 만들기(시험용 — 대체 바이옴이 청크에 저장됨) |
+| `pregen.max-inflight` | 48 | 사전 생성 동시 요청 상한 |
+
+명령 `/rpgworld`(별칭 `/rworld`, `resona.admin`): `info`, `pregen start all|land|region <id>|radius <블록>`, `pregen status|pause|resume|cancel`,
+`tp hub|<지역>|<부지>|<신전>|<하늘섬>|<x> <z>`. 사전 생성 진행은 `plugins/Resona/terrain/pregen.yml` 에 저장되어 재시작 후 `resume` 된다.
+
+시험 서버에서 RPG 월드를 보려면: 서버 복사본의 `plugins/Resona/modules/zone.yml` 에 `terrain.make-main: true` → 시작 → `/rpgworld pregen start land`
+(약 3–4분, 약 200 MB). 다 쓴 월드는 `world/dimensions/minecraft/resona/` 와 `plugins/Resona/terrain/` 를 지운다.
+
+테스트(`src/test/java/gg/resona/zone/terrain/`): `TerrainModelTest`(레이아웃 검증·해시, 지역 판정, 허브 Y 66 평지, 경계가 직선이 아님, 해안 부호·해저,
+충돌구 단면, 강이 아래로 흐름, 마을 부지 평탄, 하늘섬 윗면, 높이 범위, 신전이 마른 평지, 길 경사, 1회 비용, 잡음 결정성), `BiomeDatapackTest`(팩 형식, 바이옴마다 11단계,
+동굴 없음·적대 몹 없음, 지형지물 순서 일관, 벌집·동굴 지형지물 없음, 길 재질이 흙 태그 아님). 개발 도구(환경 변수가 없으면 건너뜀):
+`TerrainMapRender`(`RESONA_RENDER` → 지도 PNG), `ProbeTest`(`RESONA_PROBE="x,z;..."`), `ViewpointScript`(`RESONA_VIEWS` → 클라이언트 검수 스크립트).

@@ -89,7 +89,7 @@ bounty_rust_hounds:
 
 bounty_rust_loggers:
   kind: daily
-  title: 녹슨 벌목꾼
+  title: 벌목장 도끼 소리
   summary: "벌목장 쪽에서 도끼 소리가 남. 우리 사람은 아님. 벌목장 도르카"
   zone: rustwood
   levels: [12, 25]
