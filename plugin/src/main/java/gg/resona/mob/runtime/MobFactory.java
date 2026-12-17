@@ -210,6 +210,7 @@ public final class MobFactory {
         ActiveMob mount = spawnCompanion(md, rider, level, opt);
         if (mount == null) return;
         mount.entity.addPassenger(rider.entity);
+        gg.resona.mob.display.Nameplates.stackUnder(mount, rider, rt.config.nameplateHeight());
     }
 
     private void passenger(ActiveMob carrier, String id, int level, SpawnOptions opt) {
@@ -218,6 +219,7 @@ public final class MobFactory {
         ActiveMob p = spawnCompanion(pd, carrier, level, opt);
         if (p == null) return;
         carrier.entity.addPassenger(p.entity);
+        gg.resona.mob.display.Nameplates.stackUnder(carrier, p, rt.config.nameplateHeight());
     }
 
     private ActiveMob spawnCompanion(MobDef def, ActiveMob owner, int level, SpawnOptions opt) {

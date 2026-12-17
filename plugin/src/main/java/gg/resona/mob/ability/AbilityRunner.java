@@ -86,18 +86,30 @@ public final class AbilityRunner {
 
     // ------------------------------------------------------------------ ability lists
 
-    /** Rebuilds the mob's ability list: base abilities plus the current boss phase's set. */
+    /** Rebuilds the mob's ability list from scratch: base abilities plus the current boss phase's (cumulative) set. */
     public void rebuild(ActiveMob m, long now) {
+        rebuild(m, now, false);
+    }
+
+    /**
+     * Rebuilds the ability list. With {@code keepTimers} (phase change mid-fight) abilities that were already
+     * available keep their cooldowns and only the newly added ones get their initial delay.
+     */
+    public void rebuild(ActiveMob m, long now, boolean keepTimers) {
         List<AbilityDef> list = new ArrayList<>(m.def.abilities());
-        if (m.boss != null && !m.boss.spec.phases().isEmpty()) {
-            int idx = Math.clamp(m.boss.phase(), 0, m.boss.spec.phases().size() - 1);
-            list.addAll(m.boss.spec.phases().get(idx).abilities());
-        }
+        if (m.boss != null && !m.boss.spec.phases().isEmpty()) list.addAll(m.boss.spec.abilitiesThrough(m.boss.phase()));
         if (m.options.minion()) list.removeIf(a -> a.type() == AbilityType.SUMMON || a.type() == AbilityType.SHIELD_PHASE);
+        java.util.Map<String, Long> kept = new java.util.HashMap<>();
+        if (keepTimers) {
+            for (int i = 0; i < m.abilities.size(); i++) kept.put(m.abilities.get(i).id(), now + m.cooldowns.remaining(i, now));
+        }
         m.abilities = List.copyOf(list);
         m.cooldowns.resize(m.abilities.size());
         m.cooldowns.reset();
-        for (int i = 0; i < m.abilities.size(); i++) m.cooldowns.delay(i, now + m.abilities.get(i).initialCooldown());
+        for (int i = 0; i < m.abilities.size(); i++) {
+            Long until = kept.get(m.abilities.get(i).id());
+            m.cooldowns.delay(i, until != null ? until : now + m.abilities.get(i).initialCooldown());
+        }
     }
 
     /** Copies of the caster (splits, echo summons) have no abilities. */

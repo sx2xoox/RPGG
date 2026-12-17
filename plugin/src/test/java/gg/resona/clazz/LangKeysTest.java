@@ -42,7 +42,7 @@ class LangKeysTest {
             }
         }
         for (SkillEngine.Fail f : SkillEngine.Fail.values()) used.add(f.key());
-        for (String state : List.of("empty", "silenced", "locked", "active", "cooldown", "no_mana", "ready")) {
+        for (String state : List.of("empty", "silenced", "locked", "active", "cooldown", "gcd", "no_mana", "ready")) {
             used.add("clazz.bar.slot." + state);
         }
         for (String kind : List.of("heal", "shield")) {

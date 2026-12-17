@@ -36,6 +36,7 @@ mob:
 
   boss:
     say: "<name><c:dim>:</c:dim> <c:text><line></c:text>"
+    narrate: "<c:muted><i><line></i></c:muted>"
     reset: "<prefix><name> <c:muted>전투 해제 · 생명력 회복</c:muted>"
     enraged: "<prefix><name> <c:error>격노 · 주는 피해 대폭 증가</c:error>"
     shield_broken: "<prefix><name> <c:shard>보호막 붕괴</c:shard>"
@@ -74,8 +75,8 @@ mob:
     state_idle: "<c:success>대기</c:success>"
     info_affixes: "  <c:muted>접사</c:muted> <c:text><affixes></c:text>"
     info_boss: "  <c:muted>단계</c:muted> <c:text><phase>/<phases></c:text> <c:muted>· 격노</c:muted> <enraged>"
-    yes: "<c:error>예</c:error>"
-    no: "<c:muted>아니요</c:muted>"
+    flag_yes: "<c:error>예</c:error>"
+    flag_no: "<c:muted>아니요</c:muted>"
     info_ability: "  <c:dim>-</c:dim> <c:text><id></c:text> <c:muted><type> · 대기 <ready>초</c:muted>"
     not_boss: "<prefix><c:error>우두머리가 아닌 몬스터: <id></c:error>"
     boss_busy: "<prefix><c:warning>이미 출현 중인 월드 보스: <id></c:warning>"

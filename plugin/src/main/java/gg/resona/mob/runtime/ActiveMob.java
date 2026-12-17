@@ -103,6 +103,8 @@ public final class ActiveMob implements Combatant {
 
     // ---------------------------------------------------------------- display
     public TextDisplay plate;
+    /** Extra plate height (blocks) when another mob rides this one, so the two plates stack instead of overlapping. */
+    public float plateLift;
     public boolean plateDirty = true;
     public String plateSig = "";
     public double trailFraction;

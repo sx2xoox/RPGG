@@ -1,0 +1,22 @@
+# One-time setup for the art QA account (see gen_qa_final.py): creates a 선봉 character in slot I so later QA
+# sessions skip the character-select limbo. Click points are for 1280x720 GUI 2 and the dialog layout of 2026-12-17.
+name: qa_final/_character
+client: {size: 1280x720, gui_scale: 2, install_pack: auto, render_distance: 4, username: ResonaArtQA}
+server:
+  op: true
+steps:
+  - wait_join: 300
+  - wait: 8
+  - screenshot: select_menu
+  - click: {button: left, x: 532, y: 226}   # empty alcove I
+  - wait: 3
+  - screenshot: class_list
+  - click: {button: left, x: 486, y: 488}   # 선봉
+  - wait: 3
+  - screenshot: class_detail
+  - click: {button: left, x: 639, y: 548}   # 이 직업으로
+  - wait: 3
+  - screenshot: confirm
+  - click: {button: left, x: 481, y: 688}   # 생성
+  - wait: 10
+  - screenshot: in_world

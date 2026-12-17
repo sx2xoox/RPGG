@@ -39,6 +39,10 @@ from rpack.palette import Palette  # noqa: E402
 G = json.load(open(REPO / "plugin/src/main/resources/glyphs.json"))["glyphs"]
 PAL = Palette(REPO / "resourcepack/palette.yml")
 OUT = REPO / "tools/client/scripts"
+# Dedicated QA account. The plugin parks character-less players in the character-select menu (limbo), so this
+# account needs one character, created once with tools/client/scripts/qa_art_character.yml (clicks through the
+# creation dialogs at 1280x720 GUI 2; re-check the click points if the dialogs change).
+QA_PLAYER = "ResonaArtQA"
 
 PX, PY, PZ = 3000, 100, 3000          # sand platform (floor y = PY)
 CX, CY, CZ = 3100, 90, 3100           # cave box
@@ -264,6 +268,15 @@ def build(cfg, full=True):
                           "execute at {player} run item replace block ~ ~ ~2 container.0 with raw_iron 16",
                           "execute at {player} run item replace block ~ ~ ~2 container.1 with coal 8"]},
               {"wait": 4}] + open_chest("furnace_burning")
+    if full:
+        # ---- the other retextured vanilla containers (shulker box, hopper, dispenser, blast furnace)
+        for blk, label in [("shulker_box[facing=up]", "shulker_box"), ("hopper", "hopper"),
+                           ("dispenser[facing=up]", "dispenser"), ("blast_furnace[facing=north]", "blast_furnace")]:
+            steps += [{"server": ["execute at {player} run setblock ~ ~ ~2 air",
+                                  f"execute at {{player}} run setblock ~ ~ ~2 {blk}",
+                                  "execute at {player} run item replace block ~ ~ ~2 container.0 with diamond 5",
+                                  "execute at {player} run item replace block ~ ~ ~2 container.2 with golden_apple 2"]},
+                      {"wait": 1}] + open_chest(label)
     # ---- pause menu (vanilla widgets) and an advancement toast
     steps += [{"server": ["execute at {player} run setblock ~ ~ ~2 air", "advancement revoke {player} only minecraft:story/mine_stone"]},
               "clear_chat", {"key": "Escape"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 1}, {"screenshot": "pause_menu"}]
@@ -289,7 +302,7 @@ def build(cfg, full=True):
                           FL_RM] + HUD_CLEAR}]
     return name, {"name": name,
                   "client": {"size": f"{W}x{H}", "gui_scale": S, "install_pack": "yes", "render_distance": 4,
-                             "lang": "ko_kr"},
+                             "lang": "ko_kr", "username": QA_PLAYER},
                   "server": {"op": True}, "steps": steps}
 
 

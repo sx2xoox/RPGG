@@ -77,12 +77,22 @@ final class CharacterDialogs {
         return b.build();
     }
 
+    /** Navigation dialogs: the client waits for the next screen the server sends. */
     private static DialogBase base(Component title, List<DialogBody> body, List<DialogInput> inputs) {
+        return base(title, body, inputs, DialogBase.DialogAfterAction.WAIT_FOR_RESPONSE);
+    }
+
+    /**
+     * {@code CLOSE} for dialogs whose main button leaves the dialogs for the world: the client's
+     * "waiting for server" screen is not closed by a clear-dialog packet, only replaced by a new screen.
+     */
+    private static DialogBase base(Component title, List<DialogBody> body, List<DialogInput> inputs,
+                                   DialogBase.DialogAfterAction after) {
         return DialogBase.builder(title)
                 .externalTitle(title)
                 .canCloseWithEscape(false)
                 .pause(false)
-                .afterAction(DialogBase.DialogAfterAction.WAIT_FOR_RESPONSE)
+                .afterAction(after)
                 .body(body)
                 .inputs(inputs)
                 .build();
@@ -130,9 +140,16 @@ final class CharacterDialogs {
                     .action(act(p, token, (pl, v) -> classDetail(pl, slot, index, null))).build());
         }
         ActionButton back = button("clazz.dialog.back_to_select", 200, act(p, token, (pl, v) -> ctl.openMenu(pl)), null);
-        DialogBase base = base(Messages.get("clazz.create.list.title"),
-                List.of(DialogBody.plainMessage(Messages.get("clazz.create.list.intro", Text.ph("n", slot + 1)), BODY_WIDTH)),
-                List.of());
+        List<DialogBody> body = new ArrayList<>();
+        body.add(DialogBody.plainMessage(Messages.get("clazz.create.list.intro", Text.ph("n", slot + 1)), BODY_WIDTH));
+        for (ClassDef c : classes) {
+            body.add(DialogBody.item(emblem(c)).showDecorations(false).showTooltip(false)
+                    .description(DialogBody.plainMessage(Messages.get("clazz.create.list.entry",
+                            Text.ph("class", name(c)), Text.ph("epithet", Text.mm(c.epithet())), Text.ph("role", Text.mm(c.role())),
+                            Text.ph("difficulty", stars(c.difficulty())), Text.ph("stat", Messages.get("stat." + c.mainStat().id()))),
+                            260)).build());
+        }
+        DialogBase base = base(Messages.get("clazz.create.list.title"), body, List.of());
         show(p, base, DialogType.multiAction(buttons).exitAction(back).columns(2).build());
     }
 
@@ -215,7 +232,7 @@ final class CharacterDialogs {
                                         Text.ph("class", name(c)), Text.ph("weapon", Messages.get(weapon.langKey()))), 260)).build(),
                         DialogBody.plainMessage(Messages.get("clazz.create.confirm.note",
                                 Text.ph("summary", fam == null ? Component.empty() : Text.mm(fam.summary()))), BODY_WIDTH)),
-                List.of());
+                List.of(), DialogBase.DialogAfterAction.CLOSE);
         ActionButton yes = button("clazz.create.confirm.accept", 150, act(p, token, (pl, v) -> ctl.create(pl, slot, c.id(), weapon)), null);
         ActionButton no = button("clazz.create.confirm.back", 150, act(p, token, (pl, v) -> classDetail(pl, slot, index, weapon)), null);
         show(p, base, DialogType.confirmation(yes, no));

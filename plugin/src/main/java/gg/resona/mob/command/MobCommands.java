@@ -109,7 +109,10 @@ public final class MobCommands {
             }
             return p.getLocation().add(p.getLocation().getDirection().setY(0).normalize().multiply(3));
         }
-        return rt.plugin.spawnLocation();
+        // Console: the world spawn. Nothing keeps that chunk loaded without players, so load it for this spawn.
+        Location spawn = rt.plugin.spawnLocation();
+        spawn.getChunk().load();
+        return spawn;
     }
 
     private int spawn(CommandContext<CommandSourceStack> ctx, int level, String rankName) {
@@ -178,7 +181,7 @@ public final class MobCommands {
         if (m.boss != null) {
             Messages.send(sender, "mob.cmd.info_boss", Text.ph("phase", m.boss.phase() + 1),
                     Text.ph("phases", Math.max(1, m.boss.spec.phases().size())),
-                    Text.ph("enraged", Messages.get(m.boss.hardEnraged ? "mob.cmd.yes" : "mob.cmd.no")));
+                    Text.ph("enraged", Messages.get(m.boss.hardEnraged ? "mob.cmd.flag_yes" : "mob.cmd.flag_no")));
         }
         for (int i = 0; i < m.abilities.size(); i++) {
             AbilityDef a = m.abilities.get(i);

@@ -69,7 +69,9 @@ public final class KillRewards implements Listener {
     private void reward(ActiveMob m, Player killer, Contributions c, Location at) {
         MobDef def = m.def;
         List<Player> credited = new ArrayList<>();
-        for (UUID id : RewardMath.credited(c, killer == null ? null : killer.getUniqueId(), rt.config.creditShare())) {
+        // Bosses credit everyone at or above their loot share (5%) so each of them gets a personal roll.
+        double minShare = m.boss != null ? Math.min(rt.config.creditShare(), m.boss.spec.lootShare()) : rt.config.creditShare();
+        for (UUID id : RewardMath.credited(c, killer == null ? null : killer.getUniqueId(), minShare)) {
             Player p = Bukkit.getPlayer(id);
             if (p != null && p.isOnline() && sessions.active(p) != null) credited.add(p);
         }

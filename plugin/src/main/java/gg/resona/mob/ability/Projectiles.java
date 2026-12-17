@@ -159,7 +159,8 @@ public final class Projectiles {
             double best = Double.MAX_VALUE;
             Location mid = o.pos.clone().add(dir.clone().multiply(travel / 2));
             for (Player p : w.getNearbyPlayers(mid, travel / 2 + 1.5)) {
-                if (p.isDead()) continue;
+                if (p.isDead() || p.getGameMode() == org.bukkit.GameMode.SPECTATOR
+                        || p.getGameMode() == org.bukkit.GameMode.CREATIVE) continue;
                 BoundingBox box = p.getBoundingBox().expand(0.25);
                 RayTraceResult r = box.rayTrace(o.pos.toVector(), dir, travel);
                 if (r == null) continue;

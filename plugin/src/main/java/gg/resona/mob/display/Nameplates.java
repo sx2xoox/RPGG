@@ -56,7 +56,7 @@ public final class Nameplates {
         if (!m.def.nameplate()) return;
         Location at = m.entity.getLocation();
         float range = (float) (rt.config.nameplateRange() / 64.0);
-        float height = rt.config.nameplateHeight();
+        float height = rt.config.nameplateHeight() + m.plateLift;
         TextDisplay d = at.getWorld().spawn(at, TextDisplay.class, t -> {
             t.setPersistent(false);
             t.getPersistentDataContainer().set(PLATE, PersistentDataType.BYTE, (byte) 1);
@@ -81,6 +81,20 @@ public final class Nameplates {
         m.plate = d;
         m.plateDirty = true;
         m.plateSig = "";
+    }
+
+    /**
+     * Another mob now rides {@code m}: lifts m's plate above the rider's (text grows upward from the anchor, a full
+     * plate is at most four lines ≈ 1 block). The plate stays the first passenger, so vanilla never hands control
+     * of the carrier to the rider: both keep their own brains.
+     */
+    public static void stackUnder(ActiveMob m, ActiveMob rider, float baseHeight) {
+        m.plateLift = (float) rider.entity.getHeight() + 1.1f;
+        TextDisplay d = m.plate;
+        if (d == null || !d.isValid()) return;
+        Transformation t = d.getTransformation();
+        d.setTransformation(new Transformation(new Vector3f(0, baseHeight + m.plateLift, 0), t.getLeftRotation(),
+                t.getScale(), t.getRightRotation()));
     }
 
     public void remove(ActiveMob m) {

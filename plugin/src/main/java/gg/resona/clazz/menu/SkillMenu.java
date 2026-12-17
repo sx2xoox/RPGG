@@ -99,8 +99,7 @@ public final class SkillMenu extends Menu {
             classes.classOf(session).map(c -> c.specs().get(def.spec())).ifPresent(sp ->
                     b.lore(Messages.item("clazz.menu.skill.spec", Text.ph("spec", Text.mm(sp.name())))));
         }
-        b.lore(Messages.item(learned ? "clazz.menu.skill.rank" : "clazz.menu.skill.unlearned",
-                Text.ph("rank", rank), Text.ph("max", Scaled.MAX_RANK)));
+        if (!learned) b.lore(Messages.item("clazz.menu.skill.unlearned"));
         b.blankLine();
         for (String line : def.description()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
         b.blankLine();

@@ -7,6 +7,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
+  username: ResonaArtQA
 server:
   op: true
 steps:
@@ -242,6 +243,86 @@ steps:
   - 8
 - wait: 1
 - screenshot: furnace_burning
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 shulker_box[facing=up]
+  - execute at {player} run item replace block ~ ~ ~2 container.0 with diamond 5
+  - execute at {player} run item replace block ~ ~ ~2 container.2 with golden_apple 2
+- wait: 1
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: shulker_box
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 hopper
+  - execute at {player} run item replace block ~ ~ ~2 container.0 with diamond 5
+  - execute at {player} run item replace block ~ ~ ~2 container.2 with golden_apple 2
+- wait: 1
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: hopper
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 dispenser[facing=up]
+  - execute at {player} run item replace block ~ ~ ~2 container.0 with diamond 5
+  - execute at {player} run item replace block ~ ~ ~2 container.2 with golden_apple 2
+- wait: 1
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: dispenser
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 blast_furnace[facing=north]
+  - execute at {player} run item replace block ~ ~ ~2 container.0 with diamond 5
+  - execute at {player} run item replace block ~ ~ ~2 container.2 with golden_apple 2
+- wait: 1
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: blast_furnace
 - key: Escape
 - wait: 1
 - server:

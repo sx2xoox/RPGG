@@ -29,7 +29,7 @@ herald_of_silence:
     enrage_damage: 2.0
     loot_share: 0.03
     bar: {color: purple, overlay: notched_20}
-    intro: "깨진 종 껍데기를 두른 거인이 고개를 든다. 몸 안에서 울리지 않는 종이 흔들린다."
+    intro: "종을 울린 게 너희냐. 왕께서 얼굴을 기억해 두라 하셨다."
     phases:
       - at: 1.0
         abilities:

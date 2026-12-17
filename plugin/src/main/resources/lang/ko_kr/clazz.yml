@@ -20,15 +20,16 @@ clazz:
   bar:
     casting: "<c:text><name></c:text> <c:accent><bar></c:accent>"
     channel: "<c:text><name></c:text> <c:secondary><bar></c:secondary>"
-    separator: "<c:dark> │ </c:dark>"
+    separator: "<c:dark>  ·  </c:dark>"
     slot:
-      empty: "<c:dark><key> ·</c:dark>"
+      empty: "<c:dark><key></c:dark>"
       silenced: "<c:dark><key></c:dark> <c:error><name></c:error>"
       locked: "<c:dark><key></c:dark> <c:dim><name></c:dim>"
       active: "<c:primary><key></c:primary> <c:accent><name></c:accent>"
       cooldown: "<c:dark><key></c:dark> <c:muted><name></c:muted> <c:dim><time></c:dim>"
       no_mana: "<c:dark><key></c:dark> <c:mp><name></c:mp>"
       ready: "<c:primary><key></c:primary> <c:text><name></c:text>"
+      gcd: "<c:dark><key></c:dark> <c:muted><name></c:muted>"
 
   # ---------------------------------------------------------------- 스킬 툴팁 수치
   desc:
@@ -48,8 +49,8 @@ clazz:
     dash_back: "<c:muted>뒤로</c:muted> <c:text><value>칸</c:text> <c:muted>도약</c:muted>"
     leap: "<c:muted>지정 지점으로 도약</c:muted>"
     blink: "<c:muted>최대</c:muted> <c:text><value>칸</c:text> <c:muted>순간 이동</c:muted>"
-    damage: "<element> <c:muted>피해</c:muted> <c:muted>무기 피해의</c:muted> <value>"
-    damage_dot: "<element> <c:muted>지속 피해</c:muted> <c:muted>무기 피해의</c:muted> <value>"
+    damage: "<element> <c:muted>피해 · 무기 피해의</c:muted> <value>"
+    damage_dot: "<element> <c:muted>지속 피해 · 무기 피해의</c:muted> <value>"
     heal:
       both: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon> <c:muted>+ 최대 생명력의</c:muted> <health>"
       weapon: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon>"
@@ -124,7 +125,8 @@ clazz:
   create:
     list:
       title: "직업 선택"
-      intro: "<c:muted>슬롯 <n> · 함께할 직업을 고르세요. 버튼에 마우스를 올리면 요약이 보입니다.</c:muted>"
+      intro: "<c:muted>슬롯 <n> · 함께할 직업을 고르세요.</c:muted>"
+      entry: "<class> <c:muted><epithet></c:muted><newline><c:dim><role> · 난이도</c:dim> <c:gold><difficulty></c:gold> <c:dim>· <stat></c:dim>"
       button: "<class>"
       tooltip: "<c:muted><epithet></c:muted><newline><c:muted>역할</c:muted> <c:text><role></c:text><newline><c:muted>난이도</c:muted> <c:gold><difficulty></c:gold><newline><c:muted>주 능력치</c:muted> <c:text><stat></c:text>"
     detail:
@@ -168,7 +170,6 @@ clazz:
       name: "<c:text><name></c:text> <c:accent><rank>/<max></c:accent>"
       name_unlearned: "<c:muted><name></c:muted> <c:dim><rank>/<max></c:dim>"
       spec: "<c:secondary>전직 · <spec></c:secondary>"
-      rank: "<c:muted>순위</c:muted> <c:accent><rank></c:accent><c:dim>/<max></c:dim>"
       unlearned: "<c:dim>미습득</c:dim>"
       can_learn: "<c:success>우클릭 · 습득</c:success> <c:dim>(스킬 포인트 <cost>)</c:dim>"
       can_rank: "<c:success>우클릭 · 순위 <rank> 강화</c:success> <c:dim>(스킬 포인트 <cost>)</c:dim>"

@@ -43,6 +43,9 @@ public record Strike(ActiveMob source, DamageType type, Element element, double 
      */
     public DamageResult apply(MobRuntime rt, Player p, Location origin) {
         if (source.removed || !source.entity.isValid()) return null;
+        // Zones, orbs and auras do not ask the brain: creative/spectator players are never hit.
+        org.bukkit.GameMode gm = p.getGameMode();
+        if (p.isDead() || (gm != org.bukkit.GameMode.SURVIVAL && gm != org.bukkit.GameMode.ADVENTURE)) return null;
         Combatant target = rt.combat.resolve(p);
         if (target == null || target.health() <= 0) return null;
         DamageRequest.Builder b = DamageRequest.builder(source, target).type(type)

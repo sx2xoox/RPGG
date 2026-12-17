@@ -7,6 +7,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
+  username: ResonaArtQA
 server:
   op: true
 steps:

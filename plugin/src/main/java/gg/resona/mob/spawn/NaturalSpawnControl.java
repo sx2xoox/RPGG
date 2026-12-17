@@ -74,8 +74,8 @@ public final class NaturalSpawnControl implements Listener {
             e.setCancelled(true);
             return;
         }
-        if (!rt.config.allowPassiveAnimals() && (e.getSpawnReason() == CreatureSpawnEvent.SpawnReason.NATURAL
-                || e.getSpawnReason() == CreatureSpawnEvent.SpawnReason.CHUNK_GEN)) {
+        // World generation animals do not pass through this event (CHUNK_GEN is no longer fired); spawn_mobs covers them.
+        if (!rt.config.allowPassiveAnimals() && e.getSpawnReason() == CreatureSpawnEvent.SpawnReason.NATURAL) {
             e.setCancelled(true);
         }
     }

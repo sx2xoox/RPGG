@@ -172,19 +172,19 @@ cog_queen_clocara:
     reset: 12
     enrage: 270
     bar: {color: yellow, overlay: notched_6}
-    intro: "쇠나무 꼭대기에서 태엽 감기는 소리가 길게 이어진다."
+    intro: "*쇠나무 꼭대기에서 태엽 감기는 소리가 길게 이어진다."
     phases:
       - at: 1.0
         abilities:
           - {id: crushing_drop, type: leap_slam, cooldown: 11, cast: 1.2, radius: 4, coefficient: 1.8, knockback: 0.9, range: [4, 18]}
           - {id: web_volley, type: projectile_volley, projectile: snowball, count: 4, spread: 40, speed: 1.1, cooldown: 9, cast: 0.8, coefficient: 0.8, effect: {id: chill, seconds: 3}}
       - at: 0.6
-        say: "몸통의 톱니가 거꾸로 돌기 시작한다."
+        say: "*몸통의 톱니가 거꾸로 돌기 시작한다."
         abilities:
           - {id: brood, type: summon, summon: cog_spider, count: 3, max_summons: 4, cooldown: 25, cast: 1.5}
           - {id: rust_web, type: ground_zone, cooldown: 13, cast: 1.2, radius: 3.5, duration: 7, interval: 0.5, coefficient: 0.3, effect: {id: weaken, seconds: 3}}
       - at: 0.25
-        say: "다리 여덟 개가 한꺼번에 땅을 긁는다. 쇳가루가 비처럼 쏟아진다."
+        say: "*다리 여덟 개가 한꺼번에 땅을 긁는다. 쇳가루가 비처럼 쏟아진다."
         speed_bonus: 0.15
         abilities:
           - {id: frenzy, type: enrage, damage_bonus: 0.45, speed_bonus: 0.15}

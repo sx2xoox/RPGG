@@ -24,4 +24,15 @@ public record BossSpec(double arenaRadius, int resetSeconds, int enrageSeconds, 
         phases = List.copyOf(phases);
         intro = intro == null ? "" : intro;
     }
+
+    /**
+     * Abilities active in phase {@code phase}: every phase's set up to and including it. Phases are cumulative, so a
+     * later phase adds to the earlier ones (ability ids are unique across phases).
+     */
+    public List<AbilityDef> abilitiesThrough(int phase) {
+        java.util.List<AbilityDef> out = new java.util.ArrayList<>();
+        int last = Math.min(phase, phases.size() - 1);
+        for (int i = 0; i <= last; i++) out.addAll(phases.get(i).abilities());
+        return out;
+    }
 }

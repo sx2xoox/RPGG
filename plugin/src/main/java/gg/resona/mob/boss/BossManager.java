@@ -89,7 +89,7 @@ public final class BossManager {
         BossState b = m.boss;
         BossPhase phase = b.spec.phases().get(idx);
         engine.abilities.cancel(m, false);
-        engine.abilities.rebuild(m, now);
+        engine.abilities.rebuild(m, now, true);
         m.invulnerableUntil = Math.max(m.invulnerableUntil, now + phase.transition());
         if (phase.damageBonus() != 0) m.dealtBonus.put("phase", phase.damageBonus());
         else m.dealtBonus.remove("phase");
@@ -110,7 +110,12 @@ public final class BossManager {
         }
     }
 
+    /** A boss line: speech by default, narration (no speaker) when the content line starts with {@code *}. */
     private static void say(Player p, ActiveMob m, String line) {
+        if (line.startsWith("*")) {
+            Messages.send(p, "mob.boss.narrate", Text.ph("name", m.displayName()), Text.ph("line", line.substring(1).strip()));
+            return;
+        }
         Messages.send(p, "mob.boss.say", Text.ph("name", m.displayName()), Text.ph("line", line));
     }
 

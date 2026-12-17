@@ -98,6 +98,7 @@ public final class MobEngine implements CombatantResolver {
         projectiles.clear();
         hazards.clear();
         bosses.clear();
+        worldBosses.clear();
         rt.registry.clear();
     }
 

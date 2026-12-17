@@ -17,6 +17,7 @@ import gg.resona.combat.Combatant;
 import gg.resona.core.event.Activity;
 import gg.resona.core.event.RpgActivityEvent;
 import gg.resona.core.text.Messages;
+import gg.resona.core.text.Text;
 import gg.resona.core.util.Keys;
 import gg.resona.profile.PlayerSession;
 import gg.resona.profile.SessionRegistry;
@@ -670,13 +671,13 @@ public final class SkillEngine {
             }
             double cost = manaCost(def, rank);
             boolean active = st.cast != null && st.cast.skill.id().equals(id);
-            slots.add(new SkillBarState.Slot(i, id, def.icon(), gg.resona.core.text.Text.plain(gg.resona.core.text.Text.mm(def.name())),
+            slots.add(new SkillBarState.Slot(i, id, def.icon(), Text.plain(Text.mm(def.name())),
                     rank, left, left > 0 ? total : 0, cost, s.mana() + 1e-6 >= cost, s.level() < def.level(), active));
         }
         SkillBarState.CastBar bar0 = null;
         if (st.cast != null) {
             double prog = st.cast.progress(runtime.tick());
-            bar0 = new SkillBarState.CastBar(st.cast.skill.id(), gg.resona.core.text.Text.plain(gg.resona.core.text.Text.mm(st.cast.skill.name())),
+            bar0 = new SkillBarState.CastBar(st.cast.skill.id(), Text.plain(Text.mm(st.cast.skill.name())),
                     st.cast.channel ? 1 - prog : prog, st.cast.channel);
         }
         long fbUntil = st.lastFeedbackKey == null ? 0 : st.lastFeedbackAt + config.feedbackTicks() * 50L + 1000;

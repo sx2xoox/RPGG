@@ -363,6 +363,9 @@ NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 
 | 상자·통·엔더 상자 | `container/generic_54.png` | 두 조각 블릿(위 rows·18+17 px, 아래 v=126 부터 96 px)에 맞춰 1–6줄 모두 이음매 없음. 제목·"보관함" 라벨 뒤 놋쇠 이름판(86 / 60 px) |
 | 제작대 | `container/crafting_table.png` | 3×3 홈(29,16), 26×26 결과 상자(119,30), 새김 화살표(90,35), 라벨 판(29,6)·(8,72) |
 | 화로·훈연기·용광로 | `container/{furnace,smoker,blast_furnace}.png` + `sprites/container/<종류>/{lit,burn}_progress` | 제목은 가운데 정렬 → 이름판도 가운데(58…118). 불꽃 14×14·화살표 24×16 은 새김 홈 + 같은 실루엣의 점등 스프라이트(불 램프 / 금) |
+| 셜커 상자 | `container/shulker_box.png` | 176×167, 3×9 홈(7,17), 제목판(5,5)·"보관함" 판(5,72) |
+| 깔때기 | `container/hopper.png` | 176×133, 5칸 홈(43,19), 라벨 판(5,5)·(5,38) |
+| 발사기·공급기 | `container/dispenser.png` | 제목 가운데 → 이름판 가운데(58…114), 3×3 홈(61,16) |
 | 핫바 | `sprites/hud/hotbar*.png` | 잉크 홈 9칸(바닥 알파 220), 금 테. 선택 테두리 = 밝은 금 링 + 위쪽 청록 보석 홈 |
 | 슬롯 강조 | `sprites/container/slot_highlight_{back,front}` | 뒤 = 금빛 46 알파 채움, 앞 = 금 모서리 괄호 |
 | 빈 방어구 칸 | `sprites/container/slot/{helmet,chestplate,leggings,boots,shield}` | `gui_icons.ghost` 와 같은 새김 실루엣 |

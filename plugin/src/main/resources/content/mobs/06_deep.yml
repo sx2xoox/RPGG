@@ -178,19 +178,19 @@ devourer_amur:
     reset: 12
     enrage: 300
     bar: {color: purple, overlay: notched_10}
-    intro: "심연 쪽에서 땅이 숨을 들이켜는 소리가 난다."
+    intro: "*심연 쪽에서 땅이 숨을 들이켜는 소리가 난다."
     phases:
       - at: 1.0
         abilities:
           - {id: maw_charge, type: charge, cooldown: 9, cast: 1.0, coefficient: 1.9, length: 16, speed: 1.2, knockback: 1.4, range: [4, 18]}
           - {id: crater, type: leap_slam, element: void, cooldown: 12, cast: 1.3, radius: 5, coefficient: 2.0, knockback: 1.0, range: [4, 18]}
       - at: 0.6
-        say: "아무르의 등에서 검은 김이 솟는다. 주변 소리가 한 겹씩 꺼진다."
+        say: "*아무르의 등에서 검은 김이 솟는다. 주변 소리가 한 겹씩 꺼진다."
         abilities:
           - {id: hollow_ground, type: ground_zone, element: void, cooldown: 11, cast: 1.2, radius: 5, duration: 8, interval: 0.5, coefficient: 0.45, effect: {id: silence, seconds: 1.5}}
           - {id: void_spit, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.8, cooldown: 8, cast: 1.0, coefficient: 0.85}
       - at: 0.3
-        say: "심연 바닥에서 촉수들이 기어 올라와 아무르를 감싼다."
+        say: "*심연 바닥에서 촉수들이 기어 올라와 아무르를 감싼다."
         transition: 2.0
         abilities:
           - {id: tendril_cocoon, type: shield_phase, summon: hollow_tendril, count: 3, duration: 25, cast: 1.5}

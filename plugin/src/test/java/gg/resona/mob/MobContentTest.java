@@ -1,0 +1,196 @@
+package gg.resona.mob;
+
+import gg.resona.core.balance.Balance.MobRank;
+import gg.resona.core.content.ContentIssues;
+import gg.resona.mob.logic.RingLayout;
+import gg.resona.mob.model.AffixMechanic;
+import gg.resona.mob.model.MobAffixDef;
+import gg.resona.mob.model.MobDef;
+import gg.resona.mob.model.SpawnGroupDef;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.junit.jupiter.api.Test;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class MobContentTest {
+
+    /** Zone id → level band of docs/GDD.md. */
+    static final String[] ZONES = {"fields", "rustwood", "dunes", "tundra", "mire", "deep", "belfry"};
+    static final int[][] BANDS = {{1, 12}, {12, 25}, {25, 40}, {40, 55}, {55, 70}, {70, 85}, {85, 100}};
+
+    private final BundledMobContent c = BundledMobContent.get();
+
+    @Test
+    void bundledContentLoadsWithoutIssues() {
+        List<ContentIssues.Issue> all = c.issues.all();
+        assertTrue(all.isEmpty(), () -> all.stream().map(Object::toString).collect(Collectors.joining("\n")));
+    }
+
+    @Test
+    void everyZoneHasItsRoster() {
+        for (String zone : ZONES) {
+            Set<MobDef> roster = new HashSet<>();
+            for (SpawnGroupDef g : c.groups.values()) {
+                if (zone.equals(g.zone())) g.mobs().keySet().forEach(id -> roster.add(c.mobs.get(id)));
+            }
+            long normals = roster.stream().filter(d -> d.rank() == MobRank.NORMAL).count();
+            long elites = roster.stream().filter(d -> d.rank() == MobRank.ELITE).count();
+            List<MobDef> bosses = roster.stream().filter(d -> d.rank() == MobRank.BOSS).toList();
+            assertTrue(normals >= 6, zone + " normals " + normals);
+            assertTrue(elites >= 2, zone + " elites " + elites);
+            assertEquals(1, bosses.size(), zone + " bosses");
+            int phases = bosses.getFirst().boss().phases().size();
+            assertTrue(phases >= 2 && phases <= 3, zone + " boss phases " + phases);
+        }
+        List<MobDef> world = c.mobs.values().stream().filter(d -> d.rank() == MobRank.WORLD_BOSS).toList();
+        assertEquals(1, world.size());
+        assertNotNull(world.getFirst().boss());
+    }
+
+    @Test
+    void everyRegularMobHasASpawnGroupInItsZone() {
+        RingLayout rings = rings();
+        Set<String> spawned = new HashSet<>();
+        for (SpawnGroupDef g : c.groups.values()) {
+            assertNotNull(rings.ring(g.zone()), g.id() + " zone");
+            spawned.addAll(g.mobs().keySet());
+            for (SpawnGroupDef.Anchor a : g.anchors()) {
+                assertEquals(g.zone(), rings.zoneAt(a.x(), a.z()), g.id() + " anchor outside its ring");
+            }
+            int band = List.of(ZONES).indexOf(g.zone());
+            for (String id : g.mobs().keySet()) {
+                MobDef d = c.mobs.get(id);
+                assertTrue(d.level().min() >= BANDS[band][0] && d.level().max() <= BANDS[band][1],
+                        id + " level outside " + g.zone());
+            }
+        }
+        for (MobDef d : c.mobs.values()) {
+            if (d.rank() == MobRank.WORLD_BOSS) continue;
+            assertTrue(spawned.contains(d.id()), d.id() + " is never spawned");
+        }
+    }
+
+    @Test
+    void bossesSpawnAtAnnouncedArenas() {
+        for (SpawnGroupDef g : c.groups.values()) {
+            boolean boss = g.mobs().keySet().stream().anyMatch(id -> c.mobs.get(id).isBoss());
+            if (!boss) continue;
+            assertFalse(g.anchors().isEmpty(), g.id());
+            assertTrue(g.announce(), g.id());
+            assertEquals(1, g.maxAlive(), g.id());
+        }
+    }
+
+    private static final Set<gg.resona.mob.model.AbilityType> DAMAGING = EnumSet.of(
+            gg.resona.mob.model.AbilityType.CHARGE, gg.resona.mob.model.AbilityType.LEAP_SLAM,
+            gg.resona.mob.model.AbilityType.PROJECTILE_VOLLEY, gg.resona.mob.model.AbilityType.AOE_PULSE,
+            gg.resona.mob.model.AbilityType.BEAM, gg.resona.mob.model.AbilityType.GROUND_ZONE,
+            gg.resona.mob.model.AbilityType.TELEPORT_BEHIND);
+
+    @Test
+    void bossPhasesAreCumulativeAndEveryPhaseCanHurt() {
+        for (MobDef d : c.mobs.values()) {
+            if (d.boss() == null) continue;
+            var phases = d.boss().phases();
+            assertTrue(phases.size() >= 2 && phases.size() <= 3, d.id() + " phases");
+            int prev = 0;
+            for (int i = 0; i < phases.size(); i++) {
+                var through = d.boss().abilitiesThrough(i);
+                assertEquals(prev + phases.get(i).abilities().size(), through.size(), d.id() + " phase " + i);
+                prev = through.size();
+                // From the first phase on every boss has at least one damaging ability in its active set.
+                assertTrue(through.stream().anyMatch(a -> a.coefficient() > 0 && DAMAGING.contains(a.type())), d.id() + " phase " + i + " deals no ability damage");
+            }
+            assertEquals(prev, d.boss().abilitiesThrough(99).size());
+        }
+    }
+
+    @Test
+    void everyAffixMechanicIsBundledOnce() {
+        Set<AffixMechanic> seen = EnumSet.noneOf(AffixMechanic.class);
+        for (MobAffixDef a : c.affixes.values()) assertTrue(seen.add(a.mechanic()), "duplicate " + a.mechanic());
+        assertEquals(EnumSet.allOf(AffixMechanic.class), seen);
+    }
+
+    @Test
+    void ringLayoutMatchesTheDocumentedBands() {
+        RingLayout rings = rings();
+        double[][] expected = {{80, 400}, {400, 800}, {800, 1200}, {1200, 1600}, {1600, 2000}, {2000, 2400}, {2400, 2800}};
+        for (int i = 0; i < ZONES.length; i++) {
+            RingLayout.Ring r = rings.ring(ZONES[i]);
+            assertEquals(expected[i][0], r.inner(), ZONES[i]);
+            assertEquals(expected[i][1], r.outer(), ZONES[i]);
+        }
+        assertEquals(null, rings.zoneAt(10, 10));
+        assertEquals("tundra", rings.zoneAt(0, 1400));
+    }
+
+    private RingLayout rings() {
+        ConfigurationSection s = c.config.getConfigurationSection("zones.rings");
+        List<RingLayout.Ring> list = new ArrayList<>();
+        for (String k : s.getKeys(false)) {
+            List<?> l = s.getList(k);
+            list.add(new RingLayout.Ring(k, ((Number) l.get(0)).doubleValue(), ((Number) l.get(1)).doubleValue()));
+        }
+        return new RingLayout(0, 0, list);
+    }
+
+    // ------------------------------------------------------------------ language file
+
+    private static final Path SOURCES = Path.of("src/main/java/gg/resona/mob");
+    private static final Path LANG = Path.of("src/main/resources/lang/ko_kr/mob.yml");
+    private static final Pattern LITERAL = Pattern.compile("\"(mob\\.[a-z_]+\\.[a-z_.]*[a-z_])\"");
+
+    @Test
+    void everyUsedMessageKeyExists() throws Exception {
+        YamlConfiguration lang = lang();
+        Set<String> used = new TreeSet<>();
+        try (Stream<Path> files = Files.walk(SOURCES)) {
+            for (Path f : files.filter(p -> p.toString().endsWith(".java")).toList()) {
+                Matcher m = LITERAL.matcher(Files.readString(f, StandardCharsets.UTF_8));
+                while (m.find()) used.add(m.group(1));
+            }
+        }
+        for (MobRank r : MobRank.values()) used.add("mob.rank." + r.name().toLowerCase());
+        for (String z : ZONES) used.add("mob.zone." + z);
+        for (MobDef d : c.mobs.values()) used.add("mob.codex." + d.codex());
+        List<String> missing = new ArrayList<>();
+        for (String key : used) if (!lang.isString(key)) missing.add(key);
+        assertEquals(List.of(), missing);
+    }
+
+    @Test
+    void langHasNoYamlBooleanKeysOrPoliteEndings() throws Exception {
+        String raw = Files.readString(LANG, StandardCharsets.UTF_8);
+        for (String line : raw.split("\n")) {
+            String t = line.strip();
+            assertFalse(t.matches("(?i)(yes|no|on|off|true|false|y|n):.*"), "YAML boolean key: " + t);
+            assertFalse(t.contains("해요") || t.contains("세요"), "UI tone: " + t);
+        }
+        assertFalse(lang().getKeys(true).isEmpty());
+    }
+
+    private static YamlConfiguration lang() throws Exception {
+        YamlConfiguration lang = new YamlConfiguration();
+        lang.loadFromString(Files.readString(LANG, StandardCharsets.UTF_8));
+        return lang;
+    }
+}

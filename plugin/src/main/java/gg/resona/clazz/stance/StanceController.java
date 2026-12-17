@@ -280,7 +280,8 @@ public final class StanceController implements Listener {
             else if (!b.canCast()) state = "silenced";
             else if (slot.levelLocked()) state = "locked";
             else if (slot.active()) state = "active";
-            else if (slot.cooldownRemaining() > 0) state = "cooldown";
+            else if (slot.cooldownRemaining() > b.gcdRemaining()) state = "cooldown";
+            else if (slot.cooldownRemaining() > 0) state = "gcd";
             else if (!slot.enoughMana()) state = "no_mana";
             else state = "ready";
             String name = slot.empty() ? "" : shortName(slot.name());
