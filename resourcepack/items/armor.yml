@@ -13,14 +13,12 @@ items:
   armor/heavy_chest_fields: {texture: {sprite: item/armor/heavy_chest_fields}}
   armor/heavy_chest_rustwood: {texture: {sprite: item/armor/heavy_chest_rustwood}}
   armor/heavy_chest_dunes: {texture: {sprite: item/armor/heavy_chest_dunes}}
-  armor/heavy_chest_tundra: {texture: {sprite: item/armor/heavy_chest_tundra}}
   armor/heavy_chest_mire: {texture: {sprite: item/armor/heavy_chest_mire}}
   armor/heavy_chest_deep: {texture: {sprite: item/armor/heavy_chest_deep}}
   armor/heavy_chest_belfry: {texture: {sprite: item/armor/heavy_chest_belfry}}
   armor/heavy_chest_resonant: {texture: {sprite: item/armor/heavy_chest_resonant}}
   armor/heavy_legs_rustwood: {texture: {sprite: item/armor/heavy_legs_rustwood}}
   armor/heavy_legs_dunes: {texture: {sprite: item/armor/heavy_legs_dunes}}
-  armor/heavy_legs_tundra: {texture: {sprite: item/armor/heavy_legs_tundra}}
   armor/heavy_legs_mire: {texture: {sprite: item/armor/heavy_legs_mire}}
   armor/heavy_legs_deep: {texture: {sprite: item/armor/heavy_legs_deep}}
   armor/heavy_legs_belfry: {texture: {sprite: item/armor/heavy_legs_belfry}}
@@ -28,7 +26,6 @@ items:
   armor/heavy_boots_fields: {texture: {sprite: item/armor/heavy_boots_fields}}
   armor/heavy_boots_rustwood: {texture: {sprite: item/armor/heavy_boots_rustwood}}
   armor/heavy_boots_dunes: {texture: {sprite: item/armor/heavy_boots_dunes}}
-  armor/heavy_boots_tundra: {texture: {sprite: item/armor/heavy_boots_tundra}}
   armor/heavy_boots_mire: {texture: {sprite: item/armor/heavy_boots_mire}}
   armor/heavy_boots_deep: {texture: {sprite: item/armor/heavy_boots_deep}}
   armor/heavy_boots_belfry: {texture: {sprite: item/armor/heavy_boots_belfry}}
@@ -44,7 +41,6 @@ items:
   armor/light_chest_fields: {texture: {sprite: item/armor/light_chest_fields}}
   armor/light_chest_rustwood: {texture: {sprite: item/armor/light_chest_rustwood}}
   armor/light_chest_dunes: {texture: {sprite: item/armor/light_chest_dunes}}
-  armor/light_chest_tundra: {texture: {sprite: item/armor/light_chest_tundra}}
   armor/light_chest_mire: {texture: {sprite: item/armor/light_chest_mire}}
   armor/light_chest_deep: {texture: {sprite: item/armor/light_chest_deep}}
   armor/light_chest_belfry: {texture: {sprite: item/armor/light_chest_belfry}}
@@ -52,7 +48,6 @@ items:
   armor/light_legs_fields: {texture: {sprite: item/armor/light_legs_fields}}
   armor/light_legs_rustwood: {texture: {sprite: item/armor/light_legs_rustwood}}
   armor/light_legs_dunes: {texture: {sprite: item/armor/light_legs_dunes}}
-  armor/light_legs_tundra: {texture: {sprite: item/armor/light_legs_tundra}}
   armor/light_legs_mire: {texture: {sprite: item/armor/light_legs_mire}}
   armor/light_legs_deep: {texture: {sprite: item/armor/light_legs_deep}}
   armor/light_legs_belfry: {texture: {sprite: item/armor/light_legs_belfry}}
@@ -60,7 +55,6 @@ items:
   armor/light_boots_fields: {texture: {sprite: item/armor/light_boots_fields}}
   armor/light_boots_rustwood: {texture: {sprite: item/armor/light_boots_rustwood}}
   armor/light_boots_dunes: {texture: {sprite: item/armor/light_boots_dunes}}
-  armor/light_boots_tundra: {texture: {sprite: item/armor/light_boots_tundra}}
   armor/light_boots_mire: {texture: {sprite: item/armor/light_boots_mire}}
   armor/light_boots_deep: {texture: {sprite: item/armor/light_boots_deep}}
   armor/light_boots_belfry: {texture: {sprite: item/armor/light_boots_belfry}}
@@ -75,7 +69,6 @@ items:
   armor/robe_chest_fields: {texture: {sprite: item/armor/robe_chest_fields}}
   armor/robe_chest_rustwood: {texture: {sprite: item/armor/robe_chest_rustwood}}
   armor/robe_chest_dunes: {texture: {sprite: item/armor/robe_chest_dunes}}
-  armor/robe_chest_tundra: {texture: {sprite: item/armor/robe_chest_tundra}}
   armor/robe_chest_mire: {texture: {sprite: item/armor/robe_chest_mire}}
   armor/robe_chest_deep: {texture: {sprite: item/armor/robe_chest_deep}}
   armor/robe_chest_belfry: {texture: {sprite: item/armor/robe_chest_belfry}}
@@ -83,7 +76,6 @@ items:
   armor/robe_legs_fields: {texture: {sprite: item/armor/robe_legs_fields}}
   armor/robe_legs_rustwood: {texture: {sprite: item/armor/robe_legs_rustwood}}
   armor/robe_legs_dunes: {texture: {sprite: item/armor/robe_legs_dunes}}
-  armor/robe_legs_tundra: {texture: {sprite: item/armor/robe_legs_tundra}}
   armor/robe_legs_mire: {texture: {sprite: item/armor/robe_legs_mire}}
   armor/robe_legs_deep: {texture: {sprite: item/armor/robe_legs_deep}}
   armor/robe_legs_belfry: {texture: {sprite: item/armor/robe_legs_belfry}}
@@ -91,7 +83,6 @@ items:
   armor/robe_boots_fields: {texture: {sprite: item/armor/robe_boots_fields}}
   armor/robe_boots_rustwood: {texture: {sprite: item/armor/robe_boots_rustwood}}
   armor/robe_boots_dunes: {texture: {sprite: item/armor/robe_boots_dunes}}
-  armor/robe_boots_tundra: {texture: {sprite: item/armor/robe_boots_tundra}}
   armor/robe_boots_mire: {texture: {sprite: item/armor/robe_boots_mire}}
   armor/robe_boots_deep: {texture: {sprite: item/armor/robe_boots_deep}}
   armor/robe_boots_belfry: {texture: {sprite: item/armor/robe_boots_belfry}}
@@ -112,3 +103,13 @@ items:
   armor/ashen_choir_chest: {texture: {sprite: item/armor/ashen_choir_chest}}
   armor/ashen_choir_legs: {texture: {sprite: item/armor/ashen_choir_legs}}
   armor/ashen_choir_boots: {texture: {sprite: item/armor/ashen_choir_boots}}
+  armor/heavy_chest_tundra: {texture: {sprite: item/armor/heavy_chest_tundra}}
+  armor/heavy_legs_tundra: {texture: {sprite: item/armor/heavy_legs_tundra}}
+  armor/heavy_boots_tundra: {texture: {sprite: item/armor/heavy_boots_tundra}}
+  armor/heavy_chest_tundra__cantor: {texture: {sprite: item/armor/heavy_chest_tundra__cantor}}
+  armor/light_chest_tundra: {texture: {sprite: item/armor/light_chest_tundra}}
+  armor/light_legs_tundra: {texture: {sprite: item/armor/light_legs_tundra}}
+  armor/light_boots_tundra: {texture: {sprite: item/armor/light_boots_tundra}}
+  armor/robe_chest_tundra: {texture: {sprite: item/armor/robe_chest_tundra}}
+  armor/robe_legs_tundra: {texture: {sprite: item/armor/robe_legs_tundra}}
+  armor/robe_boots_tundra: {texture: {sprite: item/armor/robe_boots_tundra}}

@@ -197,4 +197,38 @@ class DialogueGraphTest {
         assertTrue(e.stream().anyMatch(s -> s.contains("'nowhere'")), e.toString());
         assertTrue(e.stream().anyMatch(s -> s.contains("unconditional")), e.toString());
     }
+
+    @Test
+    void branchOnlyLoopsAreErrors() {
+        DialogueDef d = parse("""
+                start: [a]
+                nodes:
+                  a:
+                    branch:
+                      - {if: {level: 10}, node: shown}
+                      - b
+                  b:
+                    branch:
+                      - {if: {level: 5}, node: a}
+                      - shown
+                  shown:
+                    text: hi
+                    next: a
+                """);
+        List<String> e = errors(d);
+        assertTrue(e.stream().anyMatch(s -> s.contains("loop")), e.toString());
+        // a loop through a node that shows text is a normal conversation cycle
+        DialogueDef ok = parse("""
+                start: [a]
+                nodes:
+                  a:
+                    branch:
+                      - {if: {level: 10}, node: shown}
+                      - shown
+                  shown:
+                    text: hi
+                    next: a
+                """);
+        assertEquals(List.of(), errors(ok));
+    }
 }

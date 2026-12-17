@@ -310,5 +310,5 @@ relic_resonant:
   implicits: [implicit_relic]
   random_drop: true
   drop_weight: 3
-  flavor: 바늘 대신 공명편이 고리 안에서 돈다. 가리키는 쪽엔 늘 균열이 있다. 그게 쓸모 있는지는 아직 아무도 모른다.
+  flavor: 바늘 대신 공명편이 고리 안에서 돈다. 가리키는 쪽엔 늘 균열이 있다. 길 찾는 데는 하나도 도움이 안 된다.
   tags: [relic, resonant]

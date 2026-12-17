@@ -167,7 +167,7 @@ van_crimson_edge:
 
 van_restraint:
   class: vanguard
-  name: 절제
+  name: 힘 아끼기
   flavor: 필요한 만큼만 공명을 쓴다.
   category: utility
   tier: 5
@@ -301,8 +301,8 @@ van_battle_flow:
 
 van_unyielding:
   class: vanguard
-  name: 불굴
-  flavor: 쓰러지기 직전에야 진짜 힘이 나온다.
+  name: 악바리
+  flavor: 피가 바닥을 보일 때부터 이를 악문다.
   category: keystone
   tier: 10
   column: 1
@@ -431,7 +431,7 @@ grd_shield_mastery:
 grd_steel_will:
   class: vanguard
   spec: guardian
-  name: 강철 의지
+  name: 배짱
   flavor: 흔들리지 않는 마음이 몸을 지킨다.
   category: defense
   tier: 1

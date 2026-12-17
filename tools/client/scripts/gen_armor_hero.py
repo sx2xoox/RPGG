@@ -14,7 +14,8 @@ So the check needs only the built pack. Stages:
 2. survival inventory with the set worn and all 16 pieces in the inventory (icons at this GUI scale, paper doll),
    a tooltip-free capture and one per hotbar piece held in first person;
 3. a row of Mannequins (vanguard, cantor, light, robe) turned front / 3-4 front / side / back / 3-4 back, seen
-   from 3, 10 and 25 blocks, plus a crouching cantor (cloak) and the pieces lying on the ground.
+   from 3, 10 and 25 blocks, plus a crouching cantor (cloak) and the pieces lying on the ground;
+4. the plugin path: /rpgitem give pieces worn by a cantor, then by a vanguard after a class change.
 Captures: resourcepack/build/screens/armor_hero/g<scale>/. Platform x/z 6100..6140, y 99, removed at the end.
 """
 from __future__ import annotations
@@ -168,6 +169,23 @@ def script(g):
                           f"Motion:[0d,0d,0d],Tags:[\"ah_qa\"]}}")
     steps += [{"server": ground}, cam(PX + 0.5, PY + 1.6, z - 3.4, 0, 38), {"wait": 2.5},
               {"screenshot": "ground_items"}]
+    # 4) the plugin path: real items from /rpgitem give, worn by a cantor, then the same pieces after a class
+    #    change (ItemStacks picks the __cantor model / asset and leaves the 3D helmets without an asset id)
+    pieces = ["heavy_helmet_tundra", "heavy_chest_tundra", "heavy_legs_tundra", "heavy_boots_tundra"]
+    dest = ["armor.head", "armor.chest", "armor.legs", "armor.feet"]
+    steps += [{"server": ["kill @e[type=item,tag=ah_qa]", "kill @e[type=mannequin,tag=ah_qa]", "clear {player}",
+                          "gamemode creative {player}", "rpgclass setclass {player} cantor",
+                          "rpgclass setlevel {player} 50"] + [f"rpgitem give {{player}} {it}" for it in pieces]},
+              {"wait": 3},
+              {"server": [f"item replace entity {{player}} {d} from entity {{player}} hotbar.{i}"
+                          for i, d in enumerate(dest)] + [f"item replace entity {{player}} hotbar.{i} with air"
+                                                          for i in range(4)]
+                         + [f"tp {{player}} {PX + 0.5} {PY} {PZ + 0.5} 200 12"]},
+              {"wait": 3}, "clear_chat", {"key": "F5"}, {"wait": 2}, {"screenshot": "plugin_cantor_back"},
+              {"key": "F5"}, {"wait": 2}, {"screenshot": "plugin_cantor_front"},
+              {"server": ["rpgclass setclass {player} vanguard", "rpgclass setlevel {player} 49",
+                          "rpgclass setlevel {player} 50"]},
+              {"wait": 3}, "clear_chat", {"screenshot": "plugin_vanguard_front"}, {"key": "F5"}, {"wait": 1}]
     steps += [{"key": "F1"},
               {"server": ["kill @e[type=item,tag=ah_qa]", "kill @e[type=mannequin,tag=ah_qa]", "clear {player}",
                           f"fill {PX - 8} {PY - 1} {PZ - 8} {PX + 8} {PY - 1} {PZ + 40} air",

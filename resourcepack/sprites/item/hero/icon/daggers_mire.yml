@@ -4,12 +4,14 @@ keys:
   A: steel.2
   D: ink.3
   P: xp.1
-  W: cloth.0
+  W: uncommon.0
   b: bronze.2
+  c: ink.3
+  k: leather.1
   p: xp.2
   q: xp.0
   u: bronze.1
-  w: cloth.1
+  w: leather.1
 pixels: |
   ..o..........o..
   .oAo........oAo.
@@ -24,6 +26,6 @@ pixels: |
   ..ooWWouooWWoo..
   .obbWo.oo.oWbbo.
   ..ouuo....ouuo..
-  ...oo......oo...
-  ................
-  ................
+  ...oco....oco...
+  ....occkkcco....
+  .....oooooo.....

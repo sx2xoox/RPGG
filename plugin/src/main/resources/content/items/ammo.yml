@@ -10,6 +10,6 @@ resonant_quiver:
   stack: 1
   sell_value: 0
   description:
-    - 공명 활의 화살을 대신한다. 쏘아도 줄지 않는다.
+    - 활에 걸어 두면 화살 대신 쓰인다. 쏘아도 줄지 않는다.
   flavor: 들여다보면 텅 비었다. 그런데 시위를 당기면 손끝에 깃이 걸린다.
   tags: [ammo, bow_ammo]

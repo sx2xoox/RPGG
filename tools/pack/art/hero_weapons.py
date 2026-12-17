@@ -95,14 +95,24 @@ def write(m, icon_rows, icon_keys, comment, pal, preview_only=False):
         m.display = HDISP.bow_display(m.hold)
     if not m.display and family(m.ident) in HDISP.PRESETS:
         m.display = HDISP.display_for(family(m.ident), m.hold)
-    m.build(pal)
+    states = []
+    if m.ident.startswith("bow_"):
+        # draw states share the rest model's atlas (one texture set per item definition)
+        for k in range(3):
+            sm, _ = HD.DESIGNS[f"{m.ident}_pulling_{k}"]()
+            sm.display = HDISP.bow_display(sm.hold)
+            states.append(sm)
+        m.share_atlas(states, pal)
+    else:
+        m.build(pal)
     PREVIEW.mkdir(parents=True, exist_ok=True)
     sheet(m, pal, icon_rows, icon_keys).save(PREVIEW / f"{m.ident}.png")
     if preview_only:
         return
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    (MODEL_DIR / f"{m.ident}.json").write_text(json.dumps(m.to_json(f"resona:item/hero/{m.ident}", CREDIT), indent=1) + "\n",
-                                                encoding="utf-8")
+    for mm in [m] + states:
+        (MODEL_DIR / f"{mm.ident}.json").write_text(json.dumps(mm.to_json(f"resona:item/hero/{m.ident}", CREDIT), indent=1)
+                                                    + "\n", encoding="utf-8")
     p = SPRITES / TEX_DIR / f"{m.ident}.yml"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(m.sprite_text(comment), encoding="utf-8")
@@ -119,6 +129,8 @@ def main(argv=None):
     if not a.preview and not a.ids:
         HI.build_all()
     for ident, fn in HD.DESIGNS.items():
+        if "_pulling_" in ident:
+            continue                                  # written with their rest model (shared atlas)
         if a.ids and ident not in a.ids:
             continue
         m, comment = fn()

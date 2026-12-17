@@ -109,7 +109,7 @@ skr_evasion:
 
 skr_hunters_focus:
   class: seeker
-  name: 사냥꾼의 집중
+  name: 한 놈만 노리기
   flavor: 표식을 새긴 사냥감에게 모든 공격을 집중한다.
   category: mastery
   tier: 4
@@ -179,7 +179,7 @@ skr_thrift:
 
 skr_quick_hands:
   class: seeker
-  name: 빠른 손
+  name: 손놀림
   flavor: 시위를 당기는 손이 점점 빨라진다.
   category: offense
   tier: 6
@@ -193,8 +193,8 @@ skr_quick_hands:
 
 skr_light_feet:
   class: seeker
-  name: 가벼운 발
-  flavor: 가벼운 발놀림으로 공격을 흘린다.
+  name: 발놀림
+  flavor: 발을 가볍게 놀려 공격을 흘린다.
   category: defense
   tier: 6
   column: 3
@@ -491,7 +491,7 @@ trp_chain_blast:
 trp_killing_field:
   class: seeker
   spec: trapper
-  name: 사냥터
+  name: 몰이
   flavor: 무리 지은 사냥감일수록 덫에 더 쉽게 걸린다.
   category: keystone
   tier: 3

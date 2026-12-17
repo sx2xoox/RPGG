@@ -443,6 +443,45 @@ steps:
   - tp {player} 6108.50 101.60 6110.10 0 38
 - wait: 2.5
 - screenshot: ground_items
+- server:
+  - kill @e[type=item,tag=ah_qa]
+  - kill @e[type=mannequin,tag=ah_qa]
+  - clear {player}
+  - gamemode creative {player}
+  - rpgclass setclass {player} cantor
+  - rpgclass setlevel {player} 50
+  - rpgitem give {player} heavy_helmet_tundra
+  - rpgitem give {player} heavy_chest_tundra
+  - rpgitem give {player} heavy_legs_tundra
+  - rpgitem give {player} heavy_boots_tundra
+- wait: 3
+- server:
+  - item replace entity {player} armor.head from entity {player} hotbar.0
+  - item replace entity {player} armor.chest from entity {player} hotbar.1
+  - item replace entity {player} armor.legs from entity {player} hotbar.2
+  - item replace entity {player} armor.feet from entity {player} hotbar.3
+  - item replace entity {player} hotbar.0 with air
+  - item replace entity {player} hotbar.1 with air
+  - item replace entity {player} hotbar.2 with air
+  - item replace entity {player} hotbar.3 with air
+  - tp {player} 6108.5 100 6108.5 200 12
+- wait: 3
+- clear_chat
+- key: F5
+- wait: 2
+- screenshot: plugin_cantor_back
+- key: F5
+- wait: 2
+- screenshot: plugin_cantor_front
+- server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 49
+  - rpgclass setlevel {player} 50
+- wait: 3
+- clear_chat
+- screenshot: plugin_vanguard_front
+- key: F5
+- wait: 1
 - key: F1
 - server:
   - kill @e[type=item,tag=ah_qa]

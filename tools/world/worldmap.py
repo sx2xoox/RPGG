@@ -235,7 +235,7 @@ class World:
         rr = np.hypot(X - cx + cw["amplitude"] * self.n_warp.fbm(X, Z, cw["scale"], 2), Z - cz + cw["amplitude"] * self.n_warp2.fbm(X, Z, cw["scale"], 2))
         self.crater_r = rr
         deep = self.order.index("hollow_deep")
-        self.region = np.where(rr <= cr["crest_radius"], deep, self.region)
+        self.region = np.where(rr <= cr.get("claim_radius", cr["crest_radius"]), deep, self.region)
         return self.region
 
     # --- heights

@@ -429,6 +429,11 @@ public final class NpcRuntime implements Listener {
         for (NpcHandle h : handles.values()) {
             if (!h.spawned()) continue;
             Mannequin m = h.entity;
+            if (h.nodUntil != 0 && tick >= h.nodUntil) {
+                // end the nod even when the talker left right away (teleport): others may still see the NPC
+                h.nodUntil = 0;
+                if (h.def.pose().equals("standing")) m.setPose(Pose.STANDING, false);
+            }
             if (!m.isTicking()) continue;
             Location at = m.getLocation();
             Player nearest = null;
@@ -454,10 +459,6 @@ public final class NpcRuntime implements Listener {
 
     private void animate(NpcHandle h, Mannequin m, Location at, Player target) {
         boolean fixedPose = !h.def.pose().equals("standing");
-        if (h.nodUntil != 0 && tick >= h.nodUntil) {
-            h.nodUntil = 0;
-            if (!fixedPose) m.setPose(Pose.STANDING, false);
-        }
         float wantYaw = h.homeYaw();
         float wantPitch = 0;
         if (target != null && h.def.lookAt() && !fixedPose) {

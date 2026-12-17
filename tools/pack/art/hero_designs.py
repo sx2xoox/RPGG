@@ -384,24 +384,24 @@ def tome_deep():
     for yy, nm in ((Y0 - 0.1, "low"), (Y1 - 1.75, "high")):
         m.add((5.6, yy, Z1 - 1.75), (10.4, yy + 1.85, Z1 + 0.15), metal(VSTEEL, 3), name=f"cap_{nm}")
     # lidded void eye (raised almond boss on the front board)
-    m.add((10.25, 5.5, 6.0), (10.65, 9.5, 10.0), metal(VSTEEL, 3), name="eye_plate")
+    diamond(m, 7.5, 8.0, 2.9, 0.4, metal(VSTEEL, 3, rim=False), x=10.45, name="eye_plate")
 
     def eye(t):
-        if t.d != "east":
+        if t.d not in ("east", "west"):
             return "steel.1"
         u = (t.c + 0.5) / t.w * 2 - 1
         v = (t.r + 0.5) / t.h * 2 - 1
-        e = u * u + (v * 1.9) ** 2
+        e = u * u + (v * 1.15) ** 2 + 0.35 * abs(u) * (1 - abs(u))   # almond (pointed corners)
         if e > 1.0:
-            return "steel.1" if t.r < t.h / 2 else "ink.3"
-        if e > 0.62:
-            return "vio.1"
-        if abs(u) < 0.16:
-            return "ink.0"
-        if u * u + v * v < 0.33:
+            return None
+        if e > 0.72:
+            return "ink.1" if v > 0 else "vio.1"      # heavy upper lid line, dark lower lid
+        if abs(u) < 0.12:
+            return "ink.0"                             # slit pupil
+        if u * u + v * v < 0.30:
             return "vio.4" if (u < 0 and v < 0) else "vio.3"
-        return "vio.5"
-    m.add((10.65, 6.0, 6.25), (10.95, 9.0, 9.75), eye, emission=11, name="eye")
+        return "vio.2"
+    m.add((10.65, 6.25, 5.75), (10.95, 8.75, 10.25), eye, emission=11, name="eye")
     # chain belt around the book at y = 3 (links alternate face-on / edge-on)
     def link_face(t):
         if t.c in (0, t.w - 1) or t.r in (0, t.h - 1):
@@ -416,6 +416,11 @@ def tome_deep():
             m.add((10.3, 2.8, z - 0.2), (10.55, 3.2, z + 1.6), metal(["steel.0", "steel.1", "steel.2"], 1), name=f"chain_f{i}")
         z += 1.2
         i += 1
+    # the eye and the belt show on both boards (the book is seen from either side in hand)
+    for b in [b for b in m.boxes if b.name in ("eye_plate", "eye") or b.name.startswith("chain_f")]:
+        rot = (b.rot[0], b.rot[1], (16 - b.rot[2][0], b.rot[2][1], b.rot[2][2])) if b.rot else None
+        m.add((16 - b.to[0], b.frm[1], b.frm[2]), (16 - b.frm[0], b.to[1], b.to[2]), b.mat, rot=rot,
+              emission=b.emission, name=b.name + "_w")
     m.add((5.6, 2.65, 3.2), (10.4, 3.35, 3.5), metal(["steel.0", "steel.1", "steel.2"], 1), name="chain_spine")
     m.add((6.0, 2.65, Z1 + 0.0), (10.25, 3.35, Z1 + 0.35), metal(["steel.0", "steel.1", "steel.2"], 1), name="chain_edge")
     # loose end: hangs from the lower fore corner, five links and a hook
@@ -865,7 +870,7 @@ def kite_shield(m, cz, top, H, xs, name="shield"):
             if a <= v < b:
                 return hw
         return 0.0
-    sy = top - 5.75                         # snowflake / boss centre
+    sy = top - 5.5                          # snowflake / boss centre (on a texel boundary)
 
     def snow(t):
         a = (t.z - cz) * 2                  # texel-centre coordinates (half integers)
@@ -873,10 +878,10 @@ def kite_shield(m, cz, top, H, xs, name="shield"):
         aa, bb = abs(a), abs(b)
         arm = (aa < 1 and bb <= 7.5) or (bb < 1 and aa <= 7.5)
         tip = arm and max(aa, bb) > 6.5
-        diag = aa == bb and aa <= 4.5
-        branch = (aa < 1 and bb > 1) and False
+        diag = aa == bb and 2.5 <= aa <= 3.5
+        branch = False
         for p, q in ((aa, bb), (bb, aa)):        # V branches on the four axis arms
-            if (p, q) in ((1.5, 4.5), (2.5, 5.5), (1.5, 5.5)):
+            if (p, q) in ((1.5, 4.5), (2.5, 5.5)):
                 branch = True
         if tip:
             return "frost.1"
@@ -965,7 +970,7 @@ def sword_shield_tundra():
 
     def fuller(t):
         if t.d in ("east", "west"):
-            return "frost.0" if t.y < Y1 - 3 else "steel.2"
+            return "frost.1" if t.y < Y1 - 3 else "steel.3"
         return "steel.3"
     m.add((7.6, Y0, 7.5), (8.4, Y1 - 1.0, 8.5), fuller, name="blade_fuller")
     for i, hw in enumerate((1.0, 0.5)):

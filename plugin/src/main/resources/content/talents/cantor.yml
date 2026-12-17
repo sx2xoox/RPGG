@@ -42,7 +42,7 @@ cnt_quiet_prayer:
 
 cnt_judgment_lore:
   class: cantor
-  name: 심판 숙련
+  name: 힘껏 치기
   flavor: 심판의 기술이 더 무겁게 내리친다.
   category: offense
   tier: 2
@@ -56,7 +56,7 @@ cnt_judgment_lore:
 
 cnt_blessing_lore:
   class: cantor
-  name: 축복 숙련
+  name: 정성
   flavor: 치유와 보호의 기술이 더 깊이 스민다.
   category: utility
   tier: 2

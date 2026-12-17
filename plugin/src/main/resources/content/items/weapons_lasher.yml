@@ -91,7 +91,7 @@ whip_belfry:
   sell_value: 12
   implicits: [implicit_whip]
   random_drop: true
-  flavor: 교단 형리는 채찍을 소리 없이 휘두르는 법을 익혔다. 이건 반대로 쓰려고 빼앗아 온 것이다.
+  flavor: 교단 형리는 채찍을 소리 없이 휘두르는 법을 익혔다. 이건 반대로 쓰려고 빼앗아 온 물건이다.
   tags: [weapon, belfry]
 
 whip_resonant:

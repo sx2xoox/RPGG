@@ -472,6 +472,15 @@ forge: {...}   # §10.6
 | `set_prism_sage` | 프리즘 무늬 로브(`cloth` + 무지갯빛 결정은 `cyan`/`epic` 램프로) |
 | `set_ashen_choir` | 잿빛 성가대 중갑(`steel` 어두운 톤 + `holy`) |
 
+**직업 변형과 3D 투구** (`ItemModels` 색인 + `ItemStacks.apply(…, holderClass)`, 디자인은 `docs/ART.md` "방어구 디자인 언어"):
+
+- 팩에 `assets/resona/items/<model>__<직업>.json` 이 있으면 그 직업 소지자의 방어구는 그 모델을, `assets/resona/equipment/<asset>__<직업>.json`
+  이 있으면 그 장비 에셋을 쓴다(예: `heavy_chest_tundra__cantor`, `tundra_heavy__cantor` — 성가자의 망토). 없으면 기본값. 고르는 기준은
+  `TooltipContext.classId()`(렌더 시점 소지자)이고 렌더 서명에 선택한 모델·에셋이 들어가므로 직업이 바뀌면 다음 갱신에서 다시 그린다.
+- 투구의 아이템 정의 최상위 모델이 `minecraft:select` on `minecraft:display_context` 이면 3D 투구로 본다: `equippable` 에 `asset_id` 를
+  넣지 않는다 → 클라이언트 `CustomHeadLayer` 가 아이템 모델의 `head` 표시로 머리에 그린다(인벤토리·손·바닥은 같은 정의의 평면 아이콘).
+- 팩을 읽을 수 없으면(단위 테스트, 팩 없는 jar) 변형도 3D 투구도 없다 — 기존 동작 그대로. 조회는 로드 때 만든 집합에서만 한다.
+
 ---
 
 ## 9. 한계

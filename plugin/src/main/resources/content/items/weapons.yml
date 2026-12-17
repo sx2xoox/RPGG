@@ -50,7 +50,7 @@ greatsword_tundra:
   sell_value: 12
   implicits: [implicit_greatsword]
   random_drop: true
-  flavor: 휘두를 때마다 소리가 얼어붙는다.
+  flavor: 날에 늘 성에가 껴 있다. 칼집에 넣기 전에 입김으로 녹여야 한다.
   tags: [weapon, tundra]
 
 greatsword_mire:
@@ -375,7 +375,7 @@ bellhammer_mire:
   sell_value: 12
   implicits: [implicit_bellhammer]
   random_drop: true
-  flavor: 불탄 종루에서 주운 종 머리에 자루만 새로 박았다. 치면 쉰 소리가 난다.
+  flavor: 늪 대장장이가 그을린 종 쇠를 녹여 다시 부었다. 재가 섞여 들어가서 치면 쉰 소리가 난다.
   tags: [weapon, mire]
 
 bellhammer_deep:

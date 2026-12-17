@@ -110,7 +110,7 @@ ashen_hymn:
   implicits: [implicit_staff]
   unique_affixes: [unique_ashen_hymn_1, unique_ashen_hymn_2]
   bind: on_equip
-  flavor: 늪 예배당 성가대장이 쓰던 지팡이. 예배당이 불탄 날 재 속에서 혼자 멀쩡히 나왔다. 불을 붙이면 아직 음이 맞는다.
+  flavor: 늪 수도원 성가대장이 쓰던 지팡이. 수도원이 불탄 날 재 속에서 혼자 멀쩡히 나왔다. 불을 붙이면 아직 음이 맞는다.
   tags: [weapon, legendary, named]
 
 eye_of_hollow:

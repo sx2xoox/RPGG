@@ -31,7 +31,7 @@ lumen_harbor:
     cap: CHISELED_STONE_BRICKS
     beam: SMOOTH_STONE_SLAB
   description:
-    - 깨진 종이 광장 위에 떠 있다. 밧줄을 걸어 당겨 봐도 꿈쩍하지 않는다.
+    - 깨진 종 조각 하나가 광장 위에 떠 있다. 밧줄을 걸어 당겨 봐도 꿈쩍하지 않는다.
     - 공명자들이 처음 배에서 내리는 곳.
 
 lumen_training_yard:

@@ -156,7 +156,16 @@ class HModel:
                 g = self._paint(b, d)
                 if g is not None:
                     faces.append((bi, d, g))
-        order = sorted(range(len(faces)), key=lambda i: (-len(faces[i][2]), -len(faces[i][2][0])))
+        # identical faces share one atlas cell (draw states of a bow, mirrored parts)
+        first, alias = {}, {}
+        for i, (bi, d, g) in enumerate(faces):
+            k = tuple(tuple(r) for r in g)
+            if k in first:
+                alias[i] = first[k]
+            else:
+                first[k] = i
+        uniq = [i for i in range(len(faces)) if i not in alias]
+        order = sorted(uniq, key=lambda i: (-len(faces[i][2]), -len(faces[i][2][0])))
         for size in (32, 64, 128, 256):
             pos, x, y, shelf, ok = {}, 0, 0, 0, True
             for i in order:
@@ -178,7 +187,7 @@ class HModel:
         uv = {}
         s = 16.0 / size
         for i, (bi, d, g) in enumerate(faces):
-            x0, y0 = pos[i]
+            x0, y0 = pos[alias.get(i, i)]
             for yy, row in enumerate(g):
                 for xx, ref in enumerate(row):
                     tex[y0 + yy][x0 + xx] = ref
@@ -191,6 +200,21 @@ class HModel:
                     img.putpixel((xx, yy), pal.rgba(tex[yy][xx]))
         self.image = img
         return img
+
+    def share_atlas(self, others, pal):
+        """Build one atlas for this model and ``others`` (e.g. bow draw states, which the item definition
+        renders with one texture set); every model gets the shared atlas and its own UVs."""
+        n0 = len(self.boxes)
+        allm = HModel(self.ident)
+        allm.boxes = list(self.boxes) + [b for o in others for b in o.boxes]
+        allm.build(pal)
+        off = 0
+        for m in [self] + list(others):
+            n = len(m.boxes)
+            m.size, m.tex, m.image = allm.size, allm.tex, allm.image
+            m.uv = {(bi - off, d): v for (bi, d), v in allm.uv.items() if off <= bi < off + n}
+            off += n
+        return allm.image
 
     def to_json(self, tex_ref, credit):
         els = []

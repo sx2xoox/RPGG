@@ -74,7 +74,9 @@ crater:
   warp: {amplitude: 24, scale: 220}
   floor_radius: 270      # abyss floor
   wall_radius: 395       # steep terraced wall from floor to here
-  crest_radius: 430      # rim crest; the Hollow Deep zone ends here
+  crest_radius: 430      # rim crest top (walkable ring, Y crest_y)
+  claim_radius: 400      # Hollow Deep zone = r <= this: the crest ring belongs to the region outside, so rim overlooks
+                         # sit in the low-level region that looks in (docs/WORLD.md §1.4); the deep starts at the lip
   outer_radius: 620      # outer rim slope blends into the neighbouring region
   floor_y: -38
   crest_y: 150
@@ -103,7 +105,8 @@ regions:
       - {points: [[-960, -250], [-780, -420], [-580, -600], [-380, -760], [-190, -860]], weight: -400, claim: 46,
          carve: {floor: [64, 102], half_width: 30, wall: 16}}
     belt: 60
-    level: {from: [-1420, -1800], to: [-200, -860]}
+    # path gradient (x, z, level): entry from the tundra in the north, Ember Ferry mid-band, the gorge climbs to the deep
+    level: {path: [[-1420, -1800, 55], [-1400, -1050, 58], [-1100, -200, 62], [-960, -250, 63], [-580, -600, 66], [-200, -860, 70]]}
   glass_dunes:
     seeds: [[850, -150, 0], [1150, -420, 0], [1000, -860, 0], [1200, -1150, -20], [660, -620, -40]]
     belt: 90
@@ -113,8 +116,8 @@ regions:
     belt: 90
     level: {from: [900, -1800], to: [-1150, -1900]}
   hollow_deep:
-    crater: true             # owns crater r <= crest_radius (overrides seeds)
-    level: {radial: true, from: 430, to: 0}
+    crater: true             # owns crater r <= claim_radius (overrides seeds)
+    level: {radial: true, from: 400, to: 0}
   fallen_belfry:
     sky: true                # 3D zone above sky_islands.min_y, see sky_islands
     level: {from: [300, -1300], to: [1690, -2120]}
@@ -124,8 +127,8 @@ sky_islands:
   min_y: 165                 # zone floor; ground below stays in the region underneath
   islands:                   # top_y = walkable top, depth = underside length (tapered, dripping)
     - {id: clapper_landing,  at: [215, -1250], radius: 30, top_y: 180, depth: 28, role: arrival}
-    - {id: rubble_a,         at: [360, -1370], radius: 16, top_y: 186, depth: 16}
-    - {id: last_landing,     at: [520, -1490], radius: 56, top_y: 192, depth: 44, role: camp}
+    - {id: rubble_a,         at: [360, -1370], radius: 16, top_y: 182, depth: 16}
+    - {id: last_landing,     at: [520, -1490], radius: 56, top_y: 184, depth: 44, role: camp}   # below the cloud layer (Y 192.33-196.33)
     - {id: chain_steps,      at: [660, -1580], radius: 15, top_y: 198, depth: 14}
     - {id: broken_choir,     at: [800, -1660], radius: 50, top_y: 205, depth: 40, role: landmark}
     - {id: crown_shard,      at: [950, -1590], radius: 30, top_y: 214, depth: 26, role: landmark}
@@ -135,6 +138,20 @@ sky_islands:
     - {id: cathedral,        at: [1440, -1940], radius: 92, top_y: 230, depth: 70, role: citadel}
     - {id: velkar_spire,     at: [1640, -2080], radius: 42, top_y: 252, depth: 52, role: boss}
     - {id: grave_isle,       at: [1230, -2060], radius: 18, top_y: 240, depth: 14, role: hidden}
+  # walkable links in travel order. chain = hanging chain bridge, stone = broken stone bridge, steps = floating stepping
+  # stones (hidden route). Spans longer than 48 blocks get generated debris islets (radius 4-8) so no span is longer.
+  links:
+    - [clapper_landing, rubble_a, chain]
+    - [rubble_a, last_landing, stone]
+    - [last_landing, chain_steps, chain]      # climbs through the cloud layer
+    - [chain_steps, broken_choir, stone]
+    - [broken_choir, crown_shard, stone]
+    - [crown_shard, bellmetal_reef, chain]
+    - [bellmetal_reef, forward_watch, stone]
+    - [forward_watch, rubble_b, chain]
+    - [rubble_b, cathedral, chain]
+    - [cathedral, velkar_spire, chain]
+    - [forward_watch, grave_isle, steps]
 
 # ------------------------------------------------------------------ water
 rivers:                      # polyline from source to mouth; width grows source → mouth
@@ -153,7 +170,7 @@ lakes:                       # [x, z] centre, [rx, rz], water surface Y
 # class: highway (5 wide, paved in the region palette), road (3), trail (1-2, worn). Bridges are auto-detected
 # where the smoothed road crosses water or a drop deeper than 6.
 roads:
-  - {id: pilgrim_north, class: highway, points: [[0, -60], [10, -170], [60, -330], [120, -450], [170, -560], [170, -680]]}       # hub N gate → 갈대피리 마을 → 종 능선
+  - {id: pilgrim_north, class: highway, points: [[0, -60], [10, -170], [60, -330], [120, -450], [170, -560], [170, -680], [170, -760]]}       # hub N gate → 갈대피리 마을 → 종 능선 전망대(능선 정상)
   - {id: west_road, class: highway, points: [[-60, 0], [-180, -40], [-330, -110], [-480, -210], [-620, -320], [-740, -440], [-800, -560]]}   # hub W gate → 잿빛 협곡 다리 → 톱니골
   - {id: east_road, class: highway, points: [[60, 0], [200, -40], [360, -100], [520, -170], [680, -240], [860, -300], [960, -320]]}           # hub E gate → 오아시스 대상관
   - {id: rim_road, class: road, points: [[-640, -980], [-430, -930], [-260, -830], [-60, -740], [150, -700], [340, -740], [520, -860], [640, -1000]]}   # crater south rim
@@ -162,11 +179,12 @@ roads:
   - {id: tundra_crossing, class: road, points: [[860, -1800], [640, -1930], [300, -1980], [-60, -1990], [-420, -1990], [-760, -1960], [-1060, -1860]]}
   - {id: thaw_descent, class: road, points: [[-1060, -1860], [-1240, -1700], [-1330, -1450], [-1370, -1100], [-1350, -750], [-1280, -450], [-1160, -250], [-1050, -150]]}
   - {id: gorge_road, class: road, points: [[-1050, -150], [-960, -280], [-780, -440], [-580, -620], [-380, -770], [-200, -860]]}   # Ember Ferry → Ash Gorge → Priests' Stair head
-  - {id: deep_path, class: trail, points: [[-200, -860], [-120, -930], [-60, -1000], [-20, -1060], [80, -1140], [150, -1180]]}      # stair switchbacks (built), village ledge, floor
+  - {id: deep_path, class: trail, points: [[-200, -860], [-120, -930], [-60, -1000], [-20, -1060], [80, -1140], [150, -1180], [195, -1228]]}      # stair switchbacks (built), village ledge, floor, clapper, chainside stair
   - {id: lantern_trail, class: trail, points: [[-180, -40], [-200, 40], [-160, 100]]}
   - {id: mill_trail, class: trail, points: [[60, -330], [-40, -420], [-150, -470], [-210, -500]]}
   - {id: scarecrow_trail, class: trail, points: [[200, -40], [280, -150], [320, -250]]}
   - {id: well_trail, class: trail, points: [[960, -320], [1180, -420], [1340, -560]]}
+  - {id: rim_spur_east, class: trail, points: [[520, -860], [462, -910]]}   # rim road → crest overlook (first look into the deep from the dunes side)
 
 # ------------------------------------------------------------------ sites
 # Every structure the build planner places. kind: town | statue | landmark | arena | rift | overlook | bridge
@@ -183,7 +201,7 @@ sites:
   - {id: scarecrow_hill, kind: landmark, region: whispering_fields, at: [320, -260], radius: 16, poi: scarecrow_hill}
   - {id: old_mill_race, kind: landmark, region: whispering_fields, at: [-90, -410], radius: 18, poi: old_mill_race}
   - {id: first_shardfall, kind: landmark, region: whispering_fields, at: [340, -530], radius: 18, poi: first_shardfall}
-  - {id: toll_ridge_overlook, kind: overlook, region: whispering_fields, at: [170, -690], radius: 12, poi: toll_ridge_overlook}
+  - {id: toll_ridge_overlook, kind: overlook, region: whispering_fields, at: [170, -768], radius: 12, poi: toll_ridge_overlook}   # on the crest (r 412)
   - {id: brans_quarry, kind: arena, region: whispering_fields, at: [-30, -600], radius: 30, boss: bandit_king_bran}
   - {id: fields_rift_scar, kind: rift, region: whispering_fields, at: [420, -330], radius: 10}
   - {id: ashgorge_bridge, kind: bridge, region: ashen_mire, at: [-690, -510], radius: 40, water_ok: true}
@@ -216,7 +234,7 @@ sites:
   - {id: tundra_rift_scar, kind: rift, region: hushed_tundra, at: [860, -2100], radius: 10}
   # --- Ashen Mire
   - {id: ember_ferry, kind: town, region: ashen_mire, at: [-1060, -120], radius: 58, plateau: water}
-  - {id: bellringer_heron, kind: statue, region: ashen_mire, at: [-990, -255], radius: 16, plateau: water, facing: 321}
+  - {id: bellringer_heron, kind: statue, region: ashen_mire, at: [-990, -255], radius: 16, plateau: water, facing: 216}   # looks at the drowned chapel; profile from the ferry jetty
   - {id: drowned_chapel, kind: landmark, region: ashen_mire, at: [-1360, -520], radius: 16, poi: drowned_chapel}
   - {id: sunken_belltower, kind: landmark, region: ashen_mire, at: [-1470, -1040], radius: 16, poi: sunken_belltower}
   - {id: ash_heap, kind: landmark, region: ashen_mire, at: [-1340, -1560], radius: 18, poi: ash_heap}
@@ -225,11 +243,13 @@ sites:
   - {id: mire_rift_scar, kind: rift, region: ashen_mire, at: [-1420, -1340], radius: 10}
   # --- Hollow Deep
   - {id: hanging_village, kind: town, region: hollow_deep, at: [-100, -930], radius: 30, plateau: ledge, y: 74}
-  - {id: priests_stair, kind: landmark, region: hollow_deep, at: [-128, -902], radius: 20, poi: priests_stair}
+  - {id: priests_stair, kind: landmark, region: hollow_deep, at: [-110, -920], radius: 20, poi: priests_stair}
   - {id: lantern_moth, kind: statue, region: hollow_deep, at: [10, -1040], radius: 18, plateau: spire, facing: 135}
   - {id: edge_of_quiet, kind: landmark, region: hollow_deep, at: [330, -1350], radius: 18, poi: edge_of_quiet}
   - {id: entranced_mine, kind: landmark, region: hollow_deep, at: [410, -1080], radius: 16, poi: entranced_mine}
   - {id: the_clapper, kind: arena, region: hollow_deep, at: [150, -1180], radius: 40, boss: devourer_amur}
+  - {id: chainside_stair, kind: landmark, region: hollow_deep, at: [195, -1228], radius: 10, plateau: none}   # spiral stair tower floor → clapper_landing rim (Y 180)
+  - {id: sand_rim_overlook, kind: overlook, region: glass_dunes, at: [462, -910], radius: 8}   # crest overlook, no POI
   - {id: deep_rift_scar, kind: rift, region: hollow_deep, at: [-30, -1300], radius: 10}
   # --- Fallen Belfry (sky)
   - {id: last_landing, kind: town, region: fallen_belfry, at: [520, -1490], radius: 40, plateau: island}

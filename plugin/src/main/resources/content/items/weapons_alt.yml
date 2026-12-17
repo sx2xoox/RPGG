@@ -56,7 +56,7 @@ sword_shield_tundra:
   tags: [weapon, tundra]
 
 sword_shield_mire:
-  name: 종루 수호자의 검과 방패
+  name: 종루지기의 검과 방패
   category: weapon
   weapon_type: sword_shield
   item_level: [55, 69]
@@ -65,7 +65,7 @@ sword_shield_mire:
   sell_value: 12
   implicits: [implicit_sword_shield]
   random_drop: true
-  flavor: 타버린 종루를 끝까지 지킨 수호자의 유품.
+  flavor: 타 버린 종루를 끝까지 지킨 종루지기의 유품.
   tags: [weapon, mire]
 
 sword_shield_deep:
@@ -195,7 +195,7 @@ daggers_belfry:
   sell_value: 12
   implicits: [implicit_daggers]
   random_drop: true
-  flavor: 침묵교단 자객들은 일을 끝낸 뒤에도 숨소리를 죽였다. 이건 그중 하나가 떨어뜨리고 간 것이다.
+  flavor: 침묵교단 자객들은 일을 끝낸 뒤에도 숨소리를 죽였다. 이건 그중 하나가 떨어뜨리고 간 물건이다.
   tags: [weapon, belfry]
 
 daggers_resonant:
@@ -351,7 +351,7 @@ bellstaff_dunes:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 유리 종이 울리면 사구의 열기가 잠시 가라앉는다.
+  flavor: 상회 대상이 밤길에 맨 뒤 낙타에 매달던 유리 종. 소리가 끊기면 누가 처졌다는 뜻이다.
   tags: [weapon, dunes]
 
 bellstaff_tundra:
@@ -377,7 +377,7 @@ bellstaff_mire:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 불탄 예배당 재 속에서 건진 종에 새 자루를 달았다. 소리가 반음쯤 낮아졌다.
+  flavor: 불탄 수도원 재 속에서 건진 종에 새 자루를 달았다. 소리가 반음쯤 낮아졌다.
   tags: [weapon, mire]
 
 bellstaff_deep:
@@ -403,7 +403,7 @@ bellstaff_belfry:
   sell_value: 12
   implicits: [implicit_bellstaff]
   random_drop: true
-  flavor: 무너진 종탑 대사제의 지팡이. 교단은 대사제를 끌고 가면서 이것만은 두고 갔다. 왜인지는 아무도 모른다.
+  flavor: 무너진 종탑 대사제의 지팡이. 교단은 대사제를 끌고 가면서 이것만은 두고 갔다. 소리 나는 물건엔 손도 안 대는 놈들이다.
   tags: [weapon, belfry]
 
 bellstaff_resonant:

@@ -85,6 +85,10 @@ public final class DialogueGraph {
                 if (leaving > 1) out.add(new Problem(true, cw + ".actions", "at most one open/teleport action per choice"));
             }
         }
+        String loop = branchLoop(d);
+        if (loop != null) {
+            out.add(new Problem(true, base + ".nodes." + loop + ".branch", "branch nodes lead to each other in a loop without showing anything"));
+        }
         for (String id : unreachable(d)) {
             out.add(new Problem(false, base + ".nodes." + id, "unreachable from the start entries"));
         }
@@ -106,6 +110,30 @@ public final class DialogueGraph {
             }
         }
         if (!fallback) out.add(new Problem(true, where, "last entry must be unconditional (fallback)"));
+    }
+
+    /** A branch node on a cycle made only of branch nodes (the conversation would hop forever), or null. */
+    public static String branchLoop(DialogueDef d) {
+        Set<String> done = new LinkedHashSet<>();
+        for (DialogueNode n : d.nodes().values()) {
+            if (!n.router() || done.contains(n.id())) continue;
+            String hit = loopFrom(d, n.id(), new LinkedHashSet<>(), done);
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
+    private static String loopFrom(DialogueDef d, String id, Set<String> path, Set<String> done) {
+        DialogueNode n = d.nodes().get(id);
+        if (n == null || !n.router() || done.contains(id)) return null;
+        if (!path.add(id)) return id;
+        for (DialogueDef.Entry e : n.branch()) {
+            String hit = loopFrom(d, e.node(), path, done);
+            if (hit != null) return hit;
+        }
+        path.remove(id);
+        done.add(id);
+        return null;
     }
 
     /** Node ids not reachable from any start entry (in file order). */

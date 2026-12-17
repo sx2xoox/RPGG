@@ -144,7 +144,7 @@ norman:
   role: 퇴역 부채잡이
   icon: trainer
   zone: hushed_tundra
-  place: 기사단 전초
+  place: 종지기 야영지
   location: {waystone: tundra_bellward_camp, offset: [6, 8]}
   skin: {model: wide, fallback: steve}
   equipment:

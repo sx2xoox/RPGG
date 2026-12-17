@@ -180,9 +180,14 @@ public final class DialogueRunner {
         sessions.remove(ses.player, ses);
     }
 
-    /** True while the player is in a conversation (also while a menu opened from it is up). */
+    /**
+     * True while the player is in a conversation (also while a menu opened from it with a way back is up). A
+     * conversation whose menu was closed without going back no longer counts once no inventory view is open.
+     */
     public boolean talking(Player p) {
-        return sessions.containsKey(p.getUniqueId());
+        Session ses = sessions.get(p.getUniqueId());
+        return ses != null && !ses.ended
+                && p.getOpenInventory().getType() != org.bukkit.event.inventory.InventoryType.CRAFTING;
     }
 
     // ------------------------------------------------------------------ nodes
@@ -554,6 +559,8 @@ public final class DialogueRunner {
                     return;
                 }
                 if (!opened) rerender(p, ses);
+                // registry targets (shop, bank, mail, market) have no way back: the conversation is over
+                else if (h instanceof RegistryAction) end(ses);
             }
             case Action.Teleport t -> {
                 if (s.inCombat()) {

@@ -345,7 +345,7 @@ ele_elemental_lore:
 ele_amplified_area:
   class: arcanist
   spec: elementalist
-  name: 원소 확산
+  name: 번지는 주문
   flavor: 광역 원소 피해가 더 넓게 번진다.
   category: offense
   tier: 1
@@ -421,7 +421,7 @@ ele_absolute_zero:
 chr_time_lore:
   class: arcanist
   spec: chronomancer
-  name: 시간 지식
+  name: 초침 세기
   flavor: 시간 주문이 더 강해진다.
   category: offense
   tier: 1
@@ -449,7 +449,7 @@ chr_delay:
 chr_haste_time:
   class: arcanist
   spec: chronomancer
-  name: 시간 가속
+  name: 붕괴 앞당기기
   flavor: 시간 붕괴를 더 자주 쓴다.
   category: utility
   tier: 2
@@ -477,7 +477,7 @@ chr_slow_crush:
 chr_rewind:
   class: arcanist
   spec: chronomancer
-  name: 되감기
+  name: 바늘 되돌리기
   flavor: 시곗바늘이 적중하면 시간 붕괴의 대기시간을 되감는다.
   category: keystone
   tier: 3

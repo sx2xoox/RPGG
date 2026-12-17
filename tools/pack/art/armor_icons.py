@@ -116,9 +116,9 @@ def all_icons():
         icons += mod.icons(Icon)
     # hero sets (armor_hero_icons.py) replace the band icon of the same id and add class variants
     import armor_hero_icons
-    hero = armor_hero_icons.icons(Icon)
-    ids = {h.id for h in hero}
-    return [i for i in icons if i.id not in ids] + hero
+    hero = {h.id: h for h in armor_hero_icons.icons(Icon)}
+    out = [hero.pop(i.id, i) for i in icons]
+    return out + list(hero.values())
 
 
 def expected_ids():

@@ -12,8 +12,20 @@ items:
   weapon/staff_mire: {texture: {sprite: item/weapon_b/staff_mire}, type: handheld_rod}
   weapon/staff_deep: {texture: {sprite: item/weapon_b/staff_deep}, type: handheld_rod}
   weapon/staff_belfry: {texture: {sprite: item/weapon_b/staff_belfry}, type: handheld_rod}
-  weapon/staff_resonant: {texture: {sprite: item/weapon_b/staff_resonant}, type: handheld_rod}
-  weapon/bellstaff_fields: {texture: {sprite: item/weapon_b/bellstaff_fields}, type: handheld_rod}
+  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
+  weapon/staff_resonant:
+    type: model
+    model: hero/staff_resonant
+    textures: {"0": {sprite: item/hero/3d/staff_resonant}, particle: {sprite: item/weapon_b/staff_resonant}}
+    icon: {sprite: item/hero/icon/staff_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
+  weapon/bellstaff_fields:
+    type: model
+    model: hero/bellstaff_fields
+    textures: {"0": {sprite: item/hero/3d/bellstaff_fields}, particle: {sprite: item/weapon_b/bellstaff_fields}}
+    icon: {sprite: item/hero/icon/bellstaff_fields}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bellstaff_rustwood: {texture: {sprite: item/weapon_b/bellstaff_rustwood}, type: handheld_rod}
   weapon/bellstaff_dunes: {texture: {sprite: item/weapon_b/bellstaff_dunes}, type: handheld_rod}
   weapon/bellstaff_tundra: {texture: {sprite: item/weapon_b/bellstaff_tundra}, type: handheld_rod}
@@ -22,7 +34,13 @@ items:
   weapon/bellstaff_belfry: {texture: {sprite: item/weapon_b/bellstaff_belfry}, type: handheld_rod}
   weapon/bellstaff_resonant: {texture: {sprite: item/weapon_b/bellstaff_resonant}, type: handheld_rod}
   weapon/bellhammer_fields: {texture: {sprite: item/weapon_b/bellhammer_fields}}
-  weapon/bellhammer_rustwood: {texture: {sprite: item/weapon_b/bellhammer_rustwood}}
+  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
+  weapon/bellhammer_rustwood:
+    type: model
+    model: hero/bellhammer_rustwood
+    textures: {"0": {sprite: item/hero/3d/bellhammer_rustwood}, particle: {sprite: item/weapon_b/bellhammer_rustwood}}
+    icon: {sprite: item/hero/icon/bellhammer_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bellhammer_dunes: {texture: {sprite: item/weapon_b/bellhammer_dunes}}
   weapon/bellhammer_tundra: {texture: {sprite: item/weapon_b/bellhammer_tundra}}
   weapon/bellhammer_mire: {texture: {sprite: item/weapon_b/bellhammer_mire}}
@@ -34,7 +52,13 @@ items:
   weapon/tome_dunes: {type: generated, texture: {sprite: item/weapon_b/tome_dunes}}
   weapon/tome_tundra: {type: generated, texture: {sprite: item/weapon_b/tome_tundra}}
   weapon/tome_mire: {type: generated, texture: {sprite: item/weapon_b/tome_mire}}
-  weapon/tome_deep: {type: generated, texture: {sprite: item/weapon_b/tome_deep}}
+  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
+  weapon/tome_deep:
+    type: model
+    model: hero/tome_deep
+    textures: {"0": {sprite: item/hero/3d/tome_deep}, particle: {sprite: item/weapon_b/tome_deep}}
+    icon: {sprite: item/hero/icon/tome_deep}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/tome_belfry: {type: generated, texture: {sprite: item/weapon_b/tome_belfry}}
   weapon/tome_resonant: {type: generated, texture: {sprite: item/weapon_b/tome_resonant}}
   ammo/resonant_quiver: {type: generated, texture: {sprite: item/weapon_b/resonant_quiver}}

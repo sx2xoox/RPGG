@@ -233,6 +233,15 @@ def _twin_fans():
     return raw("twin_fans_resonant", keys, rows)
 
 
+def _daggers():
+    """Band V of krises, grips recoloured to the hero's green-leather wrap, and the cord that joins the
+    pommels in 3D drawn as a knotted loop under them."""
+    rows, keys = load_band("weapon/daggers_mire")
+    keys.update({"W": "uncommon.0", "w": "leather.1", "c": "ink.3", "k": "leather.1"})
+    rows = rows[:13] + ["...oco....oco...", "....occkkcco....", ".....oooooo....."]
+    return raw("daggers_mire", keys, rows)
+
+
 ICON_BUILDERS = [
     _greatsword, _staff, _tome, _war_fan, _twin_fans,
     _bellhammer_icon,
@@ -241,7 +250,7 @@ ICON_BUILDERS = [
     lambda: _copy("chain_sickle_deep", "weapon_c/chain_sickle_deep"),
     lambda: _copy("bow_dunes", "weapon/bow_dunes"),
     lambda: _copy("sword_shield_tundra", "weapon/sword_shield_tundra"),
-    lambda: _copy("daggers_mire", "weapon/daggers_mire"),
+    _daggers,
 ]
 
 

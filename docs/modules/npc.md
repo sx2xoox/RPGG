@@ -70,7 +70,7 @@ Collection<NpcDef> npcs();  Optional<NpcDef> npc(String id);  List<NpcDef> inZon
 @Nullable String npcId(Entity e);  boolean isNpc(Entity e);
 void setQuestMarkerProvider(@Nullable QuestMarkerProvider p);   // quest 모듈
 void refreshMarkers(Player p);  void refreshMarkers();          // 퀘스트 상태가 바뀌었을 때
-boolean talking(Player p);
+boolean talking(Player p);   // 대화 화면 또는 대화에서 연 메뉴(되돌아갈 수 있는 것)가 열려 있을 때
 ```
 `QuestMarkerProvider.marker(PlayerSession, npcId)` → `QuestMarker.NONE / IN_PROGRESS / REPEATABLE / AVAILABLE / TURN_IN`. 1초마다 `markers.range` 안
 NPC에 대해 묻고, 바뀐 것만 다시 보낸다. 여러 퀘스트가 걸리면 `QuestMarker.max(a, b)`(우선순위 높은 쪽)를 돌려주면 된다.
@@ -102,7 +102,7 @@ static DataKey<NpcCharacterData> DATA;
 |---|---|---|
 | `forge` | `tab: enhance \| gems \| reforge \| salvage` | item 모듈 `ForgeService.open`. 강화는 손에 든 장비를 미리 고름. 뒤로 = 대화. |
 | `spec_change` | | class 모듈 전직 비교 화면(변경 모드). 30레벨 미만이면 잠김 사유 표시. |
-| `skills` / `talents` | | 스킬 메뉴 / 재능 메뉴. 뒤로 = 대화. |
+| `skills` / `talents` | | 스킬 메뉴 / 특성 메뉴. 뒤로 = 대화. |
 | `skill_reset` | | `ConfirmScreen`(투자 포인트, 비용, 보유 골드) → `SkillService.reset(s, true)`. |
 | `equipment` | | 장비 화면. |
 
@@ -110,7 +110,7 @@ static DataKey<NpcCharacterData> DATA;
 `open: <이름>` 에 등록된 훅이 없으면 같은 이름의 `ActionRegistry` 접두어로 실행한다. economy 모듈이 `shop`, `bank`, `mail`, `market` 을
 거기에 등록한다. 인자 변환: `{open: shop, id: outfitter}` → `shop:outfitter`, `{open: bank, shared: true}` → `bank:shared`,
 `{open: x, arg: y}` → `x:y`, 인자 없음 → `x`. 인자 둘 이상(arg 제외)은 콘텐츠 오류. 검증은 레지스트리의 인자 검증기를 쓰므로
-없는 상점 id 는 부팅 때 오류로 잡힌다. 메뉴의 "뒤로" 는 레지스트리 행동에는 없다(대화가 끝난다).
+없는 상점 id 는 부팅 때 오류로 잡힌다. 메뉴의 "뒤로" 는 레지스트리 행동에는 없다(메뉴가 열리면 대화가 끝난다).
 
 예약 이름 `shop, bank, market, mail, guild, rift, bounty_board, reputation_shop, profession, codex, wardrobe, tutorial` 은
 담당 모듈이 없어도 콘텐츠 오류가 아니고, 선택지는 잠긴 채 "아직 열리지 않은 기능" 으로 보인다. 예약 조건 타입:
@@ -212,7 +212,7 @@ garon:
 
 ### 3.5 검증 (`NpcValidator`, 부팅·`/rpgadmin reload` 때)
 오류: 모르는 대화·NPC·지역·신전·명소·허브 앵커(앵커는 허브 공개 후)·아이템·직업·전직·사운드·열기 대상, 시작 기본값 없음, 끊긴 `next/goto/branch`,
-선택지 수 초과, 선택지+next 동시, 노드 진입 시 떠나는 행동, 떠나는 행동+goto, 떠나는 행동 2개, 음성 카드 없음, 화이트리스트 밖 명령, `give_item` 에 `once` 없음.
+갈래 노드끼리만 도는 순환, 선택지 수 초과, 선택지+next 동시, 노드 진입 시 떠나는 행동, 떠나는 행동+goto, 떠나는 행동 2개, 음성 카드 없음, 화이트리스트 밖 명령, `give_item` 에 `once` 없음.
 경고: 도달 불가 노드, 앞선 기본값이 뒤를 가림, 어디서도 쓰지 않는 대화, 대화가 쓰지 않는 플래그를 조건에서 씀(점 들어간 이름은 다른 모듈 소유로 보고 제외),
 없는 역할 글리프, 이름 104px·장소 120px·응답 137px 초과, 화면 폰트가 못 그리는 글자(`?` 로 나옴).
 
@@ -317,7 +317,7 @@ garon:
 - 전승: 세력(종지기 기사단, 유리 상회, 들꽃 순례단, 침묵교단), 시원의 종·침묵의 날, 벨카르, 지역 보스·명소 소문을 각자 아는 만큼만, 틀린 말과 섞어서.
 
 ## 9. 테스트 (`src/test/java/gg/resona/npc`)
-- `content/DialogueGraphTest` — 끊긴 링크, 도달 불가, 기본값, 선택지 한도, 확장 줄, 떠나는 행동, 갈래 노드.
+- `content/DialogueGraphTest` — 끊긴 링크, 도달 불가, 기본값, 선택지 한도, 확장 줄, 떠나는 행동, 갈래 노드, 갈래끼리의 순환.
 - `content/ParserTest` — 조건·행동·선택지·자리·NPC 기본값과 오류.
 - `ConditionsTest`, `FlagsTest` — 조건 평가(범위, 전직 none, 퀘스트·custom 훅 없음), 잠긴 사유, 플래그 자르기·일회성.
 - `LogicTest` — 명령 화이트리스트, 시선 계산, 격자, 땅 찾기.
@@ -328,5 +328,5 @@ garon:
 - 팩에 NPC 스킨·초상이 아직 없어 바닐라 기본 스킨과 `screen.portrait.unknown` 으로 보인다(§7 목록).
 - 필드 NPC는 실제 지형 위 땅을 찾는다. 오프셋 반경 4칸 안에 디딜 땅이 없으면 "no ground to stand on" 경고를 한 번 남기고 서지 않는다.
 - `guild, rift, bounty_board, reputation_shop` 선택지는 담당 모듈이 훅을 등록하기 전까지 잠겨 보인다.
-- 상점 창 제목은 상점 콘텐츠 이름(예: "무구상 하브론")이라 말을 건 NPC 이름(가론)과 다르다. 상점 이름을 NPC에 맞추는 것은 economy 콘텐츠 쪽 일.
+- 상점 창 제목은 상점 콘텐츠 이름(예: "항구 시장 무구점")이라 말을 건 NPC 이름(가론)과 다르다. 상점 이름을 NPC에 맞추는 것은 economy 콘텐츠 쪽 일.
 - 퀘스트 표식·퀘스트 선택지는 quest 모듈이 `setQuestMarkerProvider` / `setQuestHook` / `addExtension` 을 등록해야 나타난다.

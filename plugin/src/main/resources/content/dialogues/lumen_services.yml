@@ -190,11 +190,11 @@ ivan:
           goto: tips
         - text: "<c:muted>물러갈게.</c:muted>"
     training:
-      text: "스킬 배우기, 재능 찍기, 전부 되돌리기. 되돌리는 건 돈이 듭니다. 자주 되돌릴수록 비싸집니다."
+      text: "스킬 배우기, 특성 찍기, 전부 되돌리기. 되돌리는 건 돈이 듭니다. 자주 되돌릴수록 비싸집니다."
       choices:
         - text: "스킬 배우기."
           actions: [{open: skills}]
-        - text: "재능 찍기."
+        - text: "특성 찍기."
           actions: [{open: talents}]
         - text: "스킬 초기화."
           actions: [{open: skill_reset}]

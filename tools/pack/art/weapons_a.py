@@ -656,6 +656,7 @@ SWORD_SHIELDS = {
 # limb is placed and the left limb is its transpose (a top-lit pixel transposes to a left-lit one).
 import math  # noqa: E402
 
+HERO_BOWS = {"bow_dunes"}                  # bands replaced by a hero 3D model (docs/ART.md 영웅 무기)
 NOCKS = [(9, 9), (10, 10), (11, 11)]     # string nock per draw state pulling_0..2
 ARROW_LEN = 8
 
@@ -1109,6 +1110,8 @@ def main():
     for band, (fn, comment) in BOWS.items():
         states = fn()
         write_raw(f"bow_{band}", states[0], comment)
+        if f"bow_{band}" in HERO_BOWS:
+            continue        # hero 3D bow (hero_weapons.py) draws its own states; the 2D rest sprite stays as icon source
         for n in range(3):
             write_raw(f"bow_{band}_pulling_{n}", states[n + 1], comment + f" Draw state {n}.")
     print(f"wrote sprites to {OUT.relative_to(ROOT)}")
