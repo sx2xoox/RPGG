@@ -1,0 +1,32 @@
+# Band twin fans (belfry): black and crimson lacquer, engraved gold rims, gold sticks, ruby tassels - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  C: ink.3
+  D: hp.1
+  G: gold.3
+  K: gold.4
+  P: hp.3
+  T: hp.1
+  W: gold.5
+  b: gold.2
+  c: ink.2
+  d: hp.0
+  g: gold.4
+  h: ink.3
+pixels: |
+  ..o.o......o.o..
+  .oWoWo....oWoWo.
+  oGGGGGoo.oGGGGGo
+  oGCcCcGGoGGdDdDo
+  oGcCcCcGoGdDdDGo
+  .oGcCcCcGdDdDGo.
+  oWGCcCcCGDdDdGWo
+  .oGGcCcbgbdDdGo.
+  ..ooGGcbgbdGGoo.
+  ....ooGgPgGoo...
+  ......ohghoo....
+  ......ohKho.....
+  .....TohghoTo...
+  ....oo.ohoo.o...
+  ....oTo.o.oTo...
+  .....o.....o....

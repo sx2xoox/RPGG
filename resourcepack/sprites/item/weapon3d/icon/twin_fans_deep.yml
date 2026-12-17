@@ -1,0 +1,33 @@
+# Band twin fans (deep): violet fish-scale silk, black rims, violet hooks, glowing void eye - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  C: vio.1
+  D: vio.1
+  G: ink.3
+  K: vio.2
+  P: vio.4
+  T: vio.2
+  W: vio.3
+  b: vio.3
+  c: vio.0
+  d: vio.0
+  g: ink.4
+  h: vio.1
+  s: vio.3
+pixels: |
+  ..o.o......o.o..
+  .oWoWo....oWoWo.
+  oGGGGGoo.oGGGGGo
+  oGCcCcGGoGGdDdDo
+  oGcCcCcGoGdDdDGo
+  .oGcscCcGdDsDGo.
+  oWGCcCcCGDdDdGWo
+  .oGGcCcbgbdDdGo.
+  ..ooGGcbgbdGGoo.
+  ....ooGgPgGoo...
+  ......ohghoo....
+  ......ohKho.....
+  ......ohghoTo...
+  .......ohoo.o...
+  ........o.oTo...
+  ...........o....

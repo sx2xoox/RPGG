@@ -3,13 +3,6 @@
 # vanilla item/generated display (armor is worn, not wielded: the hand/ground poses of a flat icon are right).
 defaults: {type: generated}
 items:
-  armor/heavy_helmet_fields: {texture: {sprite: item/armor/heavy_helmet_fields}}
-  armor/heavy_helmet_rustwood: {texture: {sprite: item/armor/heavy_helmet_rustwood}}
-  armor/heavy_helmet_dunes: {texture: {sprite: item/armor/heavy_helmet_dunes}}
-  armor/heavy_helmet_mire: {texture: {sprite: item/armor/heavy_helmet_mire}}
-  armor/heavy_helmet_deep: {texture: {sprite: item/armor/heavy_helmet_deep}}
-  armor/heavy_helmet_belfry: {texture: {sprite: item/armor/heavy_helmet_belfry}}
-  armor/heavy_helmet_resonant: {texture: {sprite: item/armor/heavy_helmet_resonant}}
   armor/heavy_chest_fields: {texture: {sprite: item/armor/heavy_chest_fields}}
   armor/heavy_chest_rustwood: {texture: {sprite: item/armor/heavy_chest_rustwood}}
   armor/heavy_chest_dunes: {texture: {sprite: item/armor/heavy_chest_dunes}}
@@ -31,13 +24,6 @@ items:
   armor/heavy_boots_belfry: {texture: {sprite: item/armor/heavy_boots_belfry}}
   armor/heavy_boots_resonant: {texture: {sprite: item/armor/heavy_boots_resonant}}
   armor/heavy_legs_fields: {texture: {sprite: item/armor/heavy_legs_fields}}
-  armor/light_helmet_fields: {texture: {sprite: item/armor/light_helmet_fields}}
-  armor/light_helmet_rustwood: {texture: {sprite: item/armor/light_helmet_rustwood}}
-  armor/light_helmet_dunes: {texture: {sprite: item/armor/light_helmet_dunes}}
-  armor/light_helmet_mire: {texture: {sprite: item/armor/light_helmet_mire}}
-  armor/light_helmet_deep: {texture: {sprite: item/armor/light_helmet_deep}}
-  armor/light_helmet_belfry: {texture: {sprite: item/armor/light_helmet_belfry}}
-  armor/light_helmet_resonant: {texture: {sprite: item/armor/light_helmet_resonant}}
   armor/light_chest_fields: {texture: {sprite: item/armor/light_chest_fields}}
   armor/light_chest_rustwood: {texture: {sprite: item/armor/light_chest_rustwood}}
   armor/light_chest_dunes: {texture: {sprite: item/armor/light_chest_dunes}}
@@ -59,13 +45,6 @@ items:
   armor/light_boots_deep: {texture: {sprite: item/armor/light_boots_deep}}
   armor/light_boots_belfry: {texture: {sprite: item/armor/light_boots_belfry}}
   armor/light_boots_resonant: {texture: {sprite: item/armor/light_boots_resonant}}
-  armor/robe_helmet_fields: {texture: {sprite: item/armor/robe_helmet_fields}}
-  armor/robe_helmet_rustwood: {texture: {sprite: item/armor/robe_helmet_rustwood}}
-  armor/robe_helmet_dunes: {texture: {sprite: item/armor/robe_helmet_dunes}}
-  armor/robe_helmet_mire: {texture: {sprite: item/armor/robe_helmet_mire}}
-  armor/robe_helmet_deep: {texture: {sprite: item/armor/robe_helmet_deep}}
-  armor/robe_helmet_belfry: {texture: {sprite: item/armor/robe_helmet_belfry}}
-  armor/robe_helmet_resonant: {texture: {sprite: item/armor/robe_helmet_resonant}}
   armor/robe_chest_fields: {texture: {sprite: item/armor/robe_chest_fields}}
   armor/robe_chest_rustwood: {texture: {sprite: item/armor/robe_chest_rustwood}}
   armor/robe_chest_dunes: {texture: {sprite: item/armor/robe_chest_dunes}}
@@ -87,19 +66,15 @@ items:
   armor/robe_boots_deep: {texture: {sprite: item/armor/robe_boots_deep}}
   armor/robe_boots_belfry: {texture: {sprite: item/armor/robe_boots_belfry}}
   armor/robe_boots_resonant: {texture: {sprite: item/armor/robe_boots_resonant}}
-  armor/bellwarden_oath_helmet: {texture: {sprite: item/armor/bellwarden_oath_helmet}}
   armor/bellwarden_oath_chest: {texture: {sprite: item/armor/bellwarden_oath_chest}}
   armor/bellwarden_oath_legs: {texture: {sprite: item/armor/bellwarden_oath_legs}}
   armor/bellwarden_oath_boots: {texture: {sprite: item/armor/bellwarden_oath_boots}}
-  armor/windrunner_helmet: {texture: {sprite: item/armor/windrunner_helmet}}
   armor/windrunner_chest: {texture: {sprite: item/armor/windrunner_chest}}
   armor/windrunner_legs: {texture: {sprite: item/armor/windrunner_legs}}
   armor/windrunner_boots: {texture: {sprite: item/armor/windrunner_boots}}
-  armor/prism_sage_helmet: {texture: {sprite: item/armor/prism_sage_helmet}}
   armor/prism_sage_chest: {texture: {sprite: item/armor/prism_sage_chest}}
   armor/prism_sage_legs: {texture: {sprite: item/armor/prism_sage_legs}}
   armor/prism_sage_boots: {texture: {sprite: item/armor/prism_sage_boots}}
-  armor/ashen_choir_helmet: {texture: {sprite: item/armor/ashen_choir_helmet}}
   armor/ashen_choir_chest: {texture: {sprite: item/armor/ashen_choir_chest}}
   armor/ashen_choir_legs: {texture: {sprite: item/armor/ashen_choir_legs}}
   armor/ashen_choir_boots: {texture: {sprite: item/armor/ashen_choir_boots}}
@@ -113,3 +88,10 @@ items:
   armor/robe_chest_tundra: {texture: {sprite: item/armor/robe_chest_tundra}}
   armor/robe_legs_tundra: {texture: {sprite: item/armor/robe_legs_tundra}}
   armor/robe_boots_tundra: {texture: {sprite: item/armor/robe_boots_tundra}}
+  armor/heavy_chest_fields__cantor: {texture: {sprite: item/armor/heavy_chest_fields__cantor}}
+  armor/heavy_chest_rustwood__cantor: {texture: {sprite: item/armor/heavy_chest_rustwood__cantor}}
+  armor/heavy_chest_dunes__cantor: {texture: {sprite: item/armor/heavy_chest_dunes__cantor}}
+  armor/heavy_chest_mire__cantor: {texture: {sprite: item/armor/heavy_chest_mire__cantor}}
+  armor/heavy_chest_deep__cantor: {texture: {sprite: item/armor/heavy_chest_deep__cantor}}
+  armor/heavy_chest_belfry__cantor: {texture: {sprite: item/armor/heavy_chest_belfry__cantor}}
+  armor/heavy_chest_resonant__cantor: {texture: {sprite: item/armor/heavy_chest_resonant__cantor}}

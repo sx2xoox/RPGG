@@ -449,7 +449,7 @@ lasher:
         width: 0.9
         max_targets: 1
         coefficient: 0.7
-        cooldown: 0.6
+        cooldown: 0.9
         tip: {from: 4.5, coefficient: 1.0, crit_bonus: 0.10}
         close: {within: 2.0, factor: 0.6}
         trail: {particle: dust, color: legendary, size: 0.7}
@@ -471,7 +471,7 @@ lasher:
         max_targets: 3
         secondary_factor: 0.5
         coefficient: 0.75
-        cooldown: 0.5
+        cooldown: 0.8
         combo:
           every: 3
           window: 2.0
@@ -562,10 +562,10 @@ dancer:
         shape: cone
         reach: 3.8
         angle: 110
-        max_targets: 4
+        max_targets: 3
         secondary_factor: 0.6
-        coefficient: 0.85
-        cooldown: 0.45
+        coefficient: 0.45
+        cooldown: 0.65
         combo:
           every: 3
           window: 2.0

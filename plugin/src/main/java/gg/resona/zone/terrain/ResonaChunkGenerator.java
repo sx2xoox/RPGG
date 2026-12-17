@@ -37,6 +37,7 @@ public final class ResonaChunkGenerator extends ChunkGenerator {
         final TerrainModel.Column[] cols = new TerrainModel.Column[18 * 18];
         final int[] top = new int[18 * 18];
         final int[] water = new int[18 * 18];
+        final boolean[] sill = new boolean[18 * 18];
         final Surface.Ctx ctx = new Surface.Ctx();
 
         Scratch() {
@@ -96,6 +97,8 @@ public final class ResonaChunkGenerator extends ChunkGenerator {
         Scratch s = SCRATCH.get();
         TerrainModel.Column[] cols = s.cols;
         int[] top = s.top, water = s.water;
+        boolean[] sill = s.sill;
+        java.util.Arrays.fill(sill, false);
         for (int dz = -1; dz <= 16; dz++) {
             for (int dx = -1; dx <= 16; dx++) {
                 int k = (dz + 1) * 18 + (dx + 1);
@@ -126,6 +129,14 @@ public final class ResonaChunkGenerator extends ChunkGenerator {
                 }
             }
         }
+        // dry ground inside a river channel is the lip where the water steps down a block: a riffle
+        for (int dz = 0; dz < 16; dz++) {
+            for (int dx = 0; dx < 16; dx++) {
+                int k = (dz + 1) * 18 + (dx + 1);
+                TerrainModel.Column sc = cols[k];
+                sill[k] = water[k] == TerrainModel.NONE && sc.river >= 0 && sc.riverD < sc.riverHalf && sc.lake < 0;
+            }
+        }
         // bulk fill below the lowest column (one call), then the columns
         int lowest = Integer.MAX_VALUE;
         for (int dz = 0; dz < 16; dz++) for (int dx = 0; dx < 16; dx++) lowest = Math.min(lowest, top[(dz + 1) * 18 + dx + 1]);
@@ -148,6 +159,7 @@ public final class ResonaChunkGenerator extends ChunkGenerator {
                 slope = Math.max(slope, Math.abs(t - top[k + 18]));
                 slope = Math.max(slope, Math.abs(t - top[k - 18]));
                 fillCtx(ctx, c, bx + dx, bz + dz, t, water[k], slope);
+                ctx.sill = sill[k];
                 int soil = surface.soilDepth(ctx);
                 for (int y = bulkTop; y <= t; y++) {
                     Material mtl = surface.block(ctx, y, t - y, soil);

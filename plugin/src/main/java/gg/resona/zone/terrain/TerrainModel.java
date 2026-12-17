@@ -29,7 +29,7 @@ import static gg.resona.zone.terrain.Geo.smoothstep;
 public final class TerrainModel {
 
     /** Bump when generated terrain changes for the same layout (existing worlds then need migrate or a new world). */
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
 
     public static final int NONE = Integer.MIN_VALUE;
     public static final int HUB_Y = 66;
@@ -391,7 +391,11 @@ public final class TerrainModel {
                 H = craterInner(x, z, rr, ang, crest, notch);
                 if (rr > cr.floorR() && rr < cr.wallR()) rock = Math.max(rock, 0.85);
             } else {
-                double outer = lerp(crest, H, smoothstep(cr.crestR(), cr.outerR(), rr));
+                double ot = smoothstep(cr.crestR(), cr.outerR(), rr);
+                // spurs and gullies on the outer flank (a clean radial ramp drew evenly spaced concentric steps)
+                double flank = 4 * Geo.clamp(1 - Math.abs(2 * ot - 1), 0, 1) * (1.2 * nTerrain.fbm(x - 222, z + 515, 55, 3)
+                        + 0.6 * nTerrain.ridged(x + 90, z, 120, 2));
+                double outer = lerp(crest, H, ot) + flank;
                 H = Math.max(H, outer) * 0.5 + outer * 0.5;
                 rock = Math.max(rock, 0.35 * (1 - smoothstep(cr.crestR(), cr.crestR() + 60, rr)));
             }
@@ -497,6 +501,12 @@ public final class TerrainModel {
             double e = Math.sqrt(wex * wex + wez * wez) * (1 + 0.08 * nDetail.fbm(x, z, 50, 2));
             if (e >= 1.35) continue;
             double bed = lk.waterY() - 2 - 5 * (1 - clamp(e, 0, 1));
+            if (rm >= 90 && !lk.frozen() && e < 0.9) {
+                // a wide open lake is one flat plane from any height: reed islets and mud bars break it up
+                double isl = nTerrain.fbm(x + i * 431, z - 77, 26, 3) + 0.3 * nDetail.fbm(x, z, 9, 2);
+                double k = smoothstep(0.32, 0.5, isl) * smoothstep(0.9, 0.6, e);
+                bed = lerp(bed, lk.waterY() + 0.6 + 1.5 * smoothstep(0.5, 0.75, isl), k);
+            }
             double shore = lerp(bed, Math.max(H, lk.waterY() + 1), smoothstep(0.85, 1.35, e));
             if (shore < H) H = shore;
             if (e < 1.0) c.lake = i;
@@ -533,7 +543,9 @@ public final class TerrainModel {
                 + 1.0 * nRock.noise(Math.cos(a) * 140, Math.sin(a) * 140) / 0.7;
         double rise = span - ledges * ledgeW;
         double totalDh = lv[n - 1] - lv[0];
-        double u = rr - fr + flute;
+        // flutes alone depend only on the angle (straight vertical grooves on a perfect cylinder): add buttresses,
+        // bays and rockfall scallops in world space so the wall line wanders
+        double u = rr - fr + flute + 7 * nTerrain.fbm(x + 313, z - 171, 70, 3) + 2.5 * nDetail.fbm(x, z + 59, 14, 2);
         if (u < 0) return lv[0];
         double pos = 0;
         for (int i = 0; i < n - 1; i++) {
@@ -575,8 +587,13 @@ public final class TerrainModel {
         if (r == rFields) {
             double swell = 9 * nTerrain.fbm(x, z, 300, 4)
                     + 4 * Math.sin((x * 0.62 + z * 0.78) / 70 + 2.2 * nTerrain.fbm(x, z, 260, 2));
-            double north = smoothstep(-300, -760, z) * 26;
-            double tor = 5 * Math.pow(smoothstep(0.62, 0.95, nRock.ridged(x + 777, z - 333, 140, 3)), 2);
+            // the climb toward the Bell Ridge: warped so the contour lines wander instead of running in parallel E-W stripes
+            double north = smoothstep(-300, -760, z + 70 * nWarp.fbm(x - 640, z + 210, 240, 2)) * 26;
+            // tors: rock knuckles that stand out of the grass (a 5-block dome only read as a grey stain from the air)
+            // (blob noise, not ridged: ridged lines drew winding grey ribbons that read as paths)
+            double rg = torNoise(x, z);
+            double tor = 10 * Math.pow(smoothstep(0.36, 0.74, rg), 1.6)
+                    + smoothstep(0.5, 0.62, rg) * Math.max(0, 3.0 * nRock.fbm(x, z, 6, 2));
             return 71 + swell + north + tor + 1.2 * nDetail.fbm(x, z, 24, 2);
         }
         if (r == rRust) {
@@ -616,9 +633,13 @@ public final class TerrainModel {
         return 70;
     }
 
+    private double torNoise(double x, double z) {
+        return nRock.fbm(x + 777, z - 333, 85, 3) + 0.25 * nRock.fbm(x - 41, z + 18, 22, 2);
+    }
+
     /** Rock exposure by region shape (tors in the fields, crags in the tundra peaks, mesa faces). */
     double regionRock(int r, double x, double z) {
-        if (r == rFields) return smoothstep(0.72, 0.95, nRock.ridged(x + 777, z - 333, 140, 3));
+        if (r == rFields) return smoothstep(0.5, 0.62, torNoise(x, z));
         if (r == rTundra) {
             double m = nTerrain.ridged(x - 1000, z + 800, 520, 5);
             return smoothstep(0.55, 0.9, m) * smoothstep(-1700, -2150, z);
@@ -685,7 +706,7 @@ public final class TerrainModel {
         d.def = def;
         double maxW = Math.max(def.width0(), def.width1());
         double[] pts = meander(def, Geo.catmull(def.points(), 6), maxW);
-        d.reachBank = maxW / 2 + 14 + maxW + 4;
+        d.reachBank = maxW / 2 + (14 + maxW) * 1.5 + 4;
         d.line = new Polyline(pts, d.reachBank);
         d.total = d.line.length;
         // gorge segments (indices of the original polyline) → arc ranges
@@ -764,13 +785,18 @@ public final class TerrainModel {
             double hw = lerp(d.def.width0(), d.def.width1(), t) / 2 * (1 + 0.15 * nDetail.fbm(x, z, 40, 2));
             int k = (int) Math.min(d.level.length - 1, Math.max(0, Math.round(c.hit.pos / 2)));
             boolean gorge = d.gorgeSeg[k];
-            double bank = (14 + hw * 2) * (gorge ? 0.45 : 1);
+            // the valley side varies: a tight cut bank in one reach, a wide gentle meadow slope in the next (a constant
+            // width drew long parallel contour stripes beside the water)
+            double bankVar = 0.55 + 0.9 * (0.5 + 0.5 * nVar.fbm(x + 1700, z - 900, 130, 2));
+            double bank = (14 + hw * 2) * (gorge ? 0.45 : bankVar);
             double dist = c.hit.dist;
             if (dist > hw + bank) continue;
             int L = d.level[k];
             double bed = L - 1.2 - 2.4 * Math.max(0, 1 - (dist / hw) * (dist / hw));
             double s = smoothstep(hw * 0.85, hw + bank, dist);
-            double carved = lerp(Math.min(bed, L - 1), Math.max(H, L + 1.2), gorge ? s * s : s);
+            // spurs and gullies down the valley side so contours do not run parallel to the water
+            double sj = gorge ? s : clamp(s + 0.24 * nTerrain.fbm(x - 411, z + 87, 30, 3) * 4 * s * (1 - s), 0, 1);
+            double carved = lerp(Math.min(bed, L - 1), Math.max(H, L + 1.2), gorge ? s * s : sj);
             if (carved < H) {
                 if (gorge && s > 0.15 && s < 0.95) c.rock = Math.max(c.rock, 0.95);
                 H = carved;

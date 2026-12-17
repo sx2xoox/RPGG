@@ -59,7 +59,9 @@ def outline(rows, noline=""):
         line = []
         for x in range(w):
             ch = rows[y][x]
-            if ch == "*":
+            if ch == "*" or (ch not in "._o" and (x in (0, w - 1) or y in (0, h - 1))):
+                # canvas border: a filled pixel there would have no outline on its outer side (it reads as cut
+                # off in a slot, art critique) -> it becomes the outline itself
                 line.append("o")
             elif ch == "_":
                 line.append(".")
@@ -116,7 +118,8 @@ def all_icons():
         icons += mod.icons(Icon)
     # hero sets (armor_hero_icons.py) replace the band icon of the same id and add class variants
     import armor_hero_icons
-    hero = {h.id: h for h in armor_hero_icons.icons(Icon)}
+    import armor_band_icons     # the other bands and the sets in the same language (docs/ART.md 밴드 전개)
+    hero = {h.id: h for h in armor_hero_icons.icons(Icon) + armor_band_icons.icons(Icon)}
     out = [hero.pop(i.id, i) for i in icons]
     return out + list(hero.values())
 

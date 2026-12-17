@@ -227,6 +227,7 @@ public final class CraftingMenu extends Menu {
         if (station == null) state = "profession.craft.button.book";
         else if (level < r.level()) state = "profession.craft.button.level";
         else if (def == null) state = "profession.craft.button.no_output";
+        else if (units <= 0 && units(r, have) > 0) state = "profession.craft.button.reserved";
         else if (units <= 0) state = "profession.craft.button.missing";
         else state = "profession.craft.button.ready";
         boolean ready = state.endsWith("ready");
@@ -275,8 +276,23 @@ public final class CraftingMenu extends Menu {
             lore.add(Component.empty());
             lore.addAll(Ui.lines("profession.craft.queue.cancel_hint"));
         }
-        ItemStack icon = Ui.icon("gui/arrow_next", Material.CLOCK, Ui.line(q == null ? "profession.craft.queue.name_idle" : "profession.craft.queue.name"),
+        // idle: a clock (an arrow here would read as "next page"); running: the item being made, stack = units left
+        String model = null;
+        Material fallback = Material.CLOCK;
+        int left = 1;
+        if (q != null && !q.jobs().isEmpty()) {
+            CraftController.Job cur = q.jobs().getFirst();
+            String outId = ctx.craft().outputId(cur.recipe(), session());
+            ItemDef d = outId == null ? null : ctx.items().def(outId).orElse(null);
+            if (d != null) {
+                model = d.model();
+                fallback = matchOr(d.material(), Material.CLOCK);
+            }
+            left = cur.remaining();
+        }
+        ItemStack icon = Ui.icon(model, fallback, Ui.line(q == null ? "profession.craft.queue.name_idle" : "profession.craft.queue.name"),
                 lore, q != null);
+        icon.setAmount(Math.max(1, Math.min(64, left)));
         set(QUEUE, Button.of(icon, c -> {
             if (q == null) return;
             if (c.shift()) {

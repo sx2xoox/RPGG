@@ -287,7 +287,8 @@ def hero_assets():
     """Hero sets (armor_hero_worn.py): they replace the band drawing of the same id; class variants
     (<asset>__<class>) are extra assets the plugin picks for wearers of that class."""
     import armor_hero_worn
-    return armor_hero_worn.assets(Worn)
+    import armor_band_worn      # the other bands and the sets in the same language (docs/ART.md 밴드 전개)
+    return armor_hero_worn.assets(Worn) + armor_band_worn.assets(Worn)
 
 
 def all_assets():

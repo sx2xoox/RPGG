@@ -21,7 +21,7 @@ K = {
                "a": "mp.2", "b": "mp.1", "c": "mp.0",
                "x": "frost.2", "y": "frost.1"},
     # ashen cleric: ash-grey vestments singed at the hem, embers, small gold bell
-    "mire": {"1": "ash.4", "2": "ash.3", "3": "ash.2", "4": "ash.1", "5": "ash.0",
+    "mire": {"1": "ash.3", "2": "ash.2", "3": "ash.1", "4": "ash.0", "5": "ink.3",
              "a": "gold.4", "b": "gold.3", "c": "gold.2",
              "x": "fire.2", "y": "fire.1", "z": "fire.0"},
     # abyss priest: violet vestments, void eye sigil, ink fringe, tendril tassels
@@ -43,6 +43,7 @@ D = {}
 
 # ============================================================================ cowls (pointed)
 D["helmet_fields"] = ("""
+................
 ........1.......
 .......12.......
 .......123......
@@ -57,7 +58,6 @@ D["helmet_fields"] = ("""
 ..12bkiiiik c34.
 .1122bkiikc33344
 .11222bccd333344
-................
 ................
 """.replace(" ","c"), "Apprentice's cowl: tall pointed maroon wool cowl, undyed linen edging around the face.")
 
@@ -81,6 +81,7 @@ D["helmet_rustwood"] = ("""
 """, "Rustwood hermit's cowl: rust-dyed wool with the tip drooping, a bark-brown patch, rope tie at the throat.")
 
 D["helmet_dunes"] = ("""
+................
 .......bc.......
 .......12.......
 ......1223......
@@ -96,12 +97,12 @@ D["helmet_dunes"] = ("""
 .112kkiiiikk445.
 .11223333344445.
 ................
-................
 """, "Prism scholar's tall hat: cream silk cone with gold bands and finial, a prism band splitting light on the brim.")
 
 # helmet_tundra: hero set, drawn in armor_hero_icons.py (robe_helmet_tundra).
 
 D["helmet_mire"] = ("""
+................
 .......a........
 ......abc.......
 ......bcc.......
@@ -117,10 +118,10 @@ D["helmet_mire"] = ("""
 .11223333334445.
 .1z4y.3z4.5y.45.
 ................
-................
 """, "Ashen cleric's cowl: ash-grey wool with a small gold bell at the tip, hem singed black with smouldering embers.")
 
 D["helmet_deep"] = ("""
+................
 ........1.......
 .......12.......
 .......123......
@@ -136,7 +137,6 @@ D["helmet_deep"] = ("""
 .1122kiiiik3344.
 .1p2qr2qr3qr3r4.
 .p..q..r...r..r.
-................
 """, "Abyss priest's cowl: tall violet cowl bearing a glowing void eye sigil, ink-dark tendril tassels.")
 
 D["helmet_belfry"] = ("""
@@ -159,6 +159,7 @@ D["helmet_belfry"] = ("""
 """, "Order of Hush cowl: black habit cowl edged in violet, the mouth sealed behind a violet veil, gold lock clasp at the throat.")
 
 D["helmet_resonant"] = ("""
+................
 .......1........
 ......12........
 ......123.......
@@ -173,7 +174,6 @@ D["helmet_resonant"] = ("""
 ..12pkiiiikq34..
 .112pkkiikkr344.
 .1122pqqqqr33445
-................
 ................
 """, "Resonance sage's cowl: teal silk with a cream lining, gold circlet holding a cyan crystal.")
 
@@ -206,8 +206,8 @@ D["chest_rustwood"] = ("""
 ..1pq22ab33344..
 .1qr2.2ab3.3344.
 .1222.bxyb.3344.
-.1222.2yz3.3qr4.
-11222.2ab3.3rs44
+.1222.2yz3.3344.
+11222.2ab3.33444
 1222..2ab3..3344
 ....122ab334....
 ....12qq3334....
@@ -344,17 +344,17 @@ D["legs_fields"] = ("""
 D["legs_rustwood"] = ("""
 ................
 ...aabbxbbbbc...
-..1222yz233344..
-..12q22z233344..
-..1qr22.233344..
-..12232..2r3344.
-..12232..rs3344.
-..1223...233344.
-.112232..2333444
-.12qq32..23qr444
-.12qr32..23rs444
-.122232..2333444
-.12.2.2..23.3.4.
+...1222yz23334..
+...12222z23344..
+..112322233344..
+..122322233344..
+..12232..23344..
+..1223....3344..
+.112232..233344.
+.1pqq32..233344.
+.1qrr32..233344.
+.122232..233344.
+.12.232..23.344.
 ................
 ................
 ................

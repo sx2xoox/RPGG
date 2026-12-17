@@ -5,13 +5,48 @@
 # upright in front of the hand like a book (generated); the quiver is generated.
 defaults: {type: handheld}
 items:
-  weapon/staff_fields: {texture: {sprite: item/weapon_b/staff_fields}, type: handheld_rod}
-  weapon/staff_rustwood: {texture: {sprite: item/weapon_b/staff_rustwood}, type: handheld_rod}
-  weapon/staff_dunes: {texture: {sprite: item/weapon_b/staff_dunes}, type: handheld_rod}
-  weapon/staff_tundra: {texture: {sprite: item/weapon_b/staff_tundra}, type: handheld_rod}
-  weapon/staff_mire: {texture: {sprite: item/weapon_b/staff_mire}, type: handheld_rod}
-  weapon/staff_deep: {texture: {sprite: item/weapon_b/staff_deep}, type: handheld_rod}
-  weapon/staff_belfry: {texture: {sprite: item/weapon_b/staff_belfry}, type: handheld_rod}
+  weapon/staff_fields:
+    type: model
+    model: weapon3d/staff_fields
+    textures: {"0": {sprite: item/weapon3d/staff_fields}, particle: {sprite: item/weapon_b/staff_fields}}
+    icon: {sprite: item/weapon_b/staff_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/staff_rustwood:
+    type: model
+    model: weapon3d/staff_rustwood
+    textures: {"0": {sprite: item/weapon3d/staff_rustwood}, particle: {sprite: item/weapon_b/staff_rustwood}}
+    icon: {sprite: item/weapon_b/staff_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/staff_dunes:
+    type: model
+    model: weapon3d/staff_dunes
+    textures: {"0": {sprite: item/weapon3d/staff_dunes}, particle: {sprite: item/weapon_b/staff_dunes}}
+    icon: {sprite: item/weapon_b/staff_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/staff_tundra:
+    type: model
+    model: weapon3d/staff_tundra
+    textures: {"0": {sprite: item/weapon3d/staff_tundra}, particle: {sprite: item/weapon_b/staff_tundra}}
+    icon: {sprite: item/weapon_b/staff_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/staff_mire:
+    type: model
+    model: weapon3d/staff_mire
+    textures: {"0": {sprite: item/weapon3d/staff_mire}, particle: {sprite: item/weapon_b/staff_mire}}
+    icon: {sprite: item/weapon_b/staff_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/staff_deep:
+    type: model
+    model: weapon3d/staff_deep
+    textures: {"0": {sprite: item/weapon3d/staff_deep}, particle: {sprite: item/weapon_b/staff_deep}}
+    icon: {sprite: item/weapon_b/staff_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/staff_belfry:
+    type: model
+    model: weapon3d/staff_belfry
+    textures: {"0": {sprite: item/weapon3d/staff_belfry}, particle: {sprite: item/weapon_b/staff_belfry}}
+    icon: {sprite: item/weapon_b/staff_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/staff_resonant:
     type: model
@@ -26,14 +61,54 @@ items:
     textures: {"0": {sprite: item/hero/3d/bellstaff_fields}, particle: {sprite: item/weapon_b/bellstaff_fields}}
     icon: {sprite: item/hero/icon/bellstaff_fields}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/bellstaff_rustwood: {texture: {sprite: item/weapon_b/bellstaff_rustwood}, type: handheld_rod}
-  weapon/bellstaff_dunes: {texture: {sprite: item/weapon_b/bellstaff_dunes}, type: handheld_rod}
-  weapon/bellstaff_tundra: {texture: {sprite: item/weapon_b/bellstaff_tundra}, type: handheld_rod}
-  weapon/bellstaff_mire: {texture: {sprite: item/weapon_b/bellstaff_mire}, type: handheld_rod}
-  weapon/bellstaff_deep: {texture: {sprite: item/weapon_b/bellstaff_deep}, type: handheld_rod}
-  weapon/bellstaff_belfry: {texture: {sprite: item/weapon_b/bellstaff_belfry}, type: handheld_rod}
-  weapon/bellstaff_resonant: {texture: {sprite: item/weapon_b/bellstaff_resonant}, type: handheld_rod}
-  weapon/bellhammer_fields: {texture: {sprite: item/weapon_b/bellhammer_fields}}
+  weapon/bellstaff_rustwood:
+    type: model
+    model: weapon3d/bellstaff_rustwood
+    textures: {"0": {sprite: item/weapon3d/bellstaff_rustwood}, particle: {sprite: item/weapon_b/bellstaff_rustwood}}
+    icon: {sprite: item/weapon_b/bellstaff_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellstaff_dunes:
+    type: model
+    model: weapon3d/bellstaff_dunes
+    textures: {"0": {sprite: item/weapon3d/bellstaff_dunes}, particle: {sprite: item/weapon_b/bellstaff_dunes}}
+    icon: {sprite: item/weapon_b/bellstaff_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellstaff_tundra:
+    type: model
+    model: weapon3d/bellstaff_tundra
+    textures: {"0": {sprite: item/weapon3d/bellstaff_tundra}, particle: {sprite: item/weapon_b/bellstaff_tundra}}
+    icon: {sprite: item/weapon_b/bellstaff_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellstaff_mire:
+    type: model
+    model: weapon3d/bellstaff_mire
+    textures: {"0": {sprite: item/weapon3d/bellstaff_mire}, particle: {sprite: item/weapon_b/bellstaff_mire}}
+    icon: {sprite: item/weapon_b/bellstaff_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellstaff_deep:
+    type: model
+    model: weapon3d/bellstaff_deep
+    textures: {"0": {sprite: item/weapon3d/bellstaff_deep}, particle: {sprite: item/weapon_b/bellstaff_deep}}
+    icon: {sprite: item/weapon_b/bellstaff_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellstaff_belfry:
+    type: model
+    model: weapon3d/bellstaff_belfry
+    textures: {"0": {sprite: item/weapon3d/bellstaff_belfry}, particle: {sprite: item/weapon_b/bellstaff_belfry}}
+    icon: {sprite: item/weapon_b/bellstaff_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellstaff_resonant:
+    type: model
+    model: weapon3d/bellstaff_resonant
+    textures: {"0": {sprite: item/weapon3d/bellstaff_resonant}, particle: {sprite: item/weapon_b/bellstaff_resonant}}
+    icon: {sprite: item/weapon_b/bellstaff_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellhammer_fields:
+    type: model
+    model: weapon3d/bellhammer_fields
+    textures: {"0": {sprite: item/weapon3d/bellhammer_fields}, particle: {sprite: item/weapon_b/bellhammer_fields}}
+    icon: {sprite: item/weapon_b/bellhammer_fields}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/bellhammer_rustwood:
     type: model
@@ -41,23 +116,75 @@ items:
     textures: {"0": {sprite: item/hero/3d/bellhammer_rustwood}, particle: {sprite: item/weapon_b/bellhammer_rustwood}}
     icon: {sprite: item/hero/icon/bellhammer_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/bellhammer_dunes: {texture: {sprite: item/weapon_b/bellhammer_dunes}}
-  weapon/bellhammer_tundra: {texture: {sprite: item/weapon_b/bellhammer_tundra}}
-  weapon/bellhammer_mire: {texture: {sprite: item/weapon_b/bellhammer_mire}}
-  weapon/bellhammer_deep: {texture: {sprite: item/weapon_b/bellhammer_deep}}
-  weapon/bellhammer_belfry: {texture: {sprite: item/weapon_b/bellhammer_belfry}}
-  weapon/bellhammer_resonant: {texture: {sprite: item/weapon_b/bellhammer_resonant}}
+  weapon/bellhammer_dunes:
+    type: model
+    model: weapon3d/bellhammer_dunes
+    textures: {"0": {sprite: item/weapon3d/bellhammer_dunes}, particle: {sprite: item/weapon_b/bellhammer_dunes}}
+    icon: {sprite: item/weapon_b/bellhammer_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellhammer_tundra:
+    type: model
+    model: weapon3d/bellhammer_tundra
+    textures: {"0": {sprite: item/weapon3d/bellhammer_tundra}, particle: {sprite: item/weapon_b/bellhammer_tundra}}
+    icon: {sprite: item/weapon_b/bellhammer_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellhammer_mire:
+    type: model
+    model: weapon3d/bellhammer_mire
+    textures: {"0": {sprite: item/weapon3d/bellhammer_mire}, particle: {sprite: item/weapon_b/bellhammer_mire}}
+    icon: {sprite: item/weapon_b/bellhammer_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellhammer_deep:
+    type: model
+    model: weapon3d/bellhammer_deep
+    textures: {"0": {sprite: item/weapon3d/bellhammer_deep}, particle: {sprite: item/weapon_b/bellhammer_deep}}
+    icon: {sprite: item/weapon_b/bellhammer_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellhammer_belfry:
+    type: model
+    model: weapon3d/bellhammer_belfry
+    textures: {"0": {sprite: item/weapon3d/bellhammer_belfry}, particle: {sprite: item/weapon_b/bellhammer_belfry}}
+    icon: {sprite: item/weapon_b/bellhammer_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/bellhammer_resonant:
+    type: model
+    model: weapon3d/bellhammer_resonant
+    textures: {"0": {sprite: item/weapon3d/bellhammer_resonant}, particle: {sprite: item/weapon_b/bellhammer_resonant}}
+    icon: {sprite: item/weapon_b/bellhammer_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
   # flat tomes are held like the hero tome (hero/tome_deep, hero_display PRESETS["tome"]): upright, the
   # front cover toward the holder, small in first person. Rotation = the hero pose composed with Ry(-90),
   # because a flat sprite faces +Z where the hero book faces -X; ground / gui / frame stay vanilla generated.
   weapon/tome_fields:
-    type: generated
-    texture: {sprite: item/weapon_b/tome_fields}
-    display: &tome_hold {thirdperson_righthand: {rotation: [90, 0, 0], translation: [0, 2, 0.5], scale: [0.5, 0.5, 0.5]}, thirdperson_lefthand: {rotation: [90, 0, 0], translation: [0, 2, 0.5], scale: [0.5, 0.5, 0.5]}, firstperson_righthand: {rotation: [-15, 0, 0], translation: [0, 5.69, 0.08], scale: [0.32, 0.32, 0.32]}, firstperson_lefthand: {rotation: [-15, 0, 0], translation: [0, 5.69, 0.08], scale: [0.32, 0.32, 0.32]}}
-  weapon/tome_rustwood: {type: generated, texture: {sprite: item/weapon_b/tome_rustwood}, display: *tome_hold}
-  weapon/tome_dunes: {type: generated, texture: {sprite: item/weapon_b/tome_dunes}, display: *tome_hold}
-  weapon/tome_tundra: {type: generated, texture: {sprite: item/weapon_b/tome_tundra}, display: *tome_hold}
-  weapon/tome_mire: {type: generated, texture: {sprite: item/weapon_b/tome_mire}, display: *tome_hold}
+    type: model
+    model: weapon3d/tome_fields
+    textures: {"0": {sprite: item/weapon3d/tome_fields}, particle: {sprite: item/weapon_b/tome_fields}}
+    icon: {sprite: item/weapon_b/tome_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/tome_rustwood:
+    type: model
+    model: weapon3d/tome_rustwood
+    textures: {"0": {sprite: item/weapon3d/tome_rustwood}, particle: {sprite: item/weapon_b/tome_rustwood}}
+    icon: {sprite: item/weapon_b/tome_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/tome_dunes:
+    type: model
+    model: weapon3d/tome_dunes
+    textures: {"0": {sprite: item/weapon3d/tome_dunes}, particle: {sprite: item/weapon_b/tome_dunes}}
+    icon: {sprite: item/weapon_b/tome_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/tome_tundra:
+    type: model
+    model: weapon3d/tome_tundra
+    textures: {"0": {sprite: item/weapon3d/tome_tundra}, particle: {sprite: item/weapon_b/tome_tundra}}
+    icon: {sprite: item/weapon_b/tome_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/tome_mire:
+    type: model
+    model: weapon3d/tome_mire
+    textures: {"0": {sprite: item/weapon3d/tome_mire}, particle: {sprite: item/weapon_b/tome_mire}}
+    icon: {sprite: item/weapon_b/tome_mire}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/tome_deep:
     type: model
@@ -65,8 +192,18 @@ items:
     textures: {"0": {sprite: item/hero/3d/tome_deep}, particle: {sprite: item/weapon_b/tome_deep}}
     icon: {sprite: item/hero/icon/tome_deep}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/tome_belfry: {type: generated, texture: {sprite: item/weapon_b/tome_belfry}, display: *tome_hold}
-  weapon/tome_resonant: {type: generated, texture: {sprite: item/weapon_b/tome_resonant}, display: *tome_hold}
+  weapon/tome_belfry:
+    type: model
+    model: weapon3d/tome_belfry
+    textures: {"0": {sprite: item/weapon3d/tome_belfry}, particle: {sprite: item/weapon_b/tome_belfry}}
+    icon: {sprite: item/weapon_b/tome_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/tome_resonant:
+    type: model
+    model: weapon3d/tome_resonant
+    textures: {"0": {sprite: item/weapon3d/tome_resonant}, particle: {sprite: item/weapon_b/tome_resonant}}
+    icon: {sprite: item/weapon_b/tome_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
   ammo/resonant_quiver: {type: generated, texture: {sprite: item/weapon_b/resonant_quiver}}
   weapon/prism_heart:
     type: model

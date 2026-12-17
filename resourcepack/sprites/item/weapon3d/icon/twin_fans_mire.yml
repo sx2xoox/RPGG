@@ -1,0 +1,32 @@
+# Band twin fans (mire): fire-eaten ash silk with a glowing ember edge, soot-iron sticks - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  C: ash.2
+  D: ash.2
+  G: fire.1
+  K: ash.2
+  P: fire.1
+  T: ink.3
+  W: fire.1
+  b: ash.3
+  c: ash.1
+  d: ash.1
+  g: ash.3
+  h: ash.1
+pixels: |
+  ....o......o....
+  .o.oWo....oWo.o.
+  oGGGGGoo.oGGGGGo
+  oGCcCcGGoGGdDdDo
+  oGcCcCcGoGdDdDGo
+  .oGcCcCcGdDdDGo.
+  oWGCcCcCGDdDdGWo
+  .oGGcCcbgbdDdGo.
+  ..ooGGcbgbdGGoo.
+  ....ooGgPgGoo...
+  ......ohghoo....
+  ......ohKho.....
+  ......ohghoTo...
+  .......ohoo.o...
+  ........o.oTo...
+  ...........o....

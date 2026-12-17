@@ -1,0 +1,34 @@
+# Band twin fans (dunes): sand-gold silk with a spectral shimmer band, glass beads on the rib tips - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  C: gold.3
+  D: gold.3
+  G: gold.3
+  K: parch.2
+  P: cyan.4
+  T: gold.4
+  W: cyan.4
+  b: frost.1
+  c: parch.3
+  d: parch.3
+  g: gold.4
+  h: bronze.2
+  r: cloth.3
+  s: frost.1
+pixels: |
+  ..o.o......o.o..
+  .oWoWo....oWoWo.
+  oGGGGGoo.oGGGGGo
+  oGCcCcGGoGGdDdDo
+  oGcCcCcGoGdDdDGo
+  .oGsCcCcGdDdsGo.
+  oWGCrCcCGDdrdGWo
+  .oGGcCcbgbdDdGo.
+  ..ooGGcbgbdGGoo.
+  ....ooGgPgGoo...
+  ......ohghoo....
+  ......ohKho.....
+  ......ohghoTo...
+  .......ohoo.o...
+  ........o.oTo...
+  ...........o....

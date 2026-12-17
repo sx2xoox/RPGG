@@ -35,6 +35,8 @@ public final class Surface {
         public double tileR;
         /** Fresh-water shore: within a block or two above a lake or river level. */
         public boolean shore;
+        /** River sill: the dry lip where a river steps down one block (set by the generator's seal pass). */
+        public boolean sill;
 
         boolean coastNearSea() {
             return coast > 0 && coast < 60;
@@ -82,6 +84,9 @@ public final class Surface {
             if (c.tile >= 0) return glassTile(c);
         }
         if (depth > soil) return rock(c, y);
+        // the sill where a river steps down one block is the top of a riffle: stones in the stream (or ice on a
+        // frozen one), not a pale sand or snow bar drawn across the water
+        if (c.sill && depth == 0) return riffle(c);
         if (wet) return underwater(c, depth);
         return depth == 0 ? top(c, y) : soil(c, y, depth);
     }
@@ -214,7 +219,9 @@ public final class Surface {
                 if (b == BiomeKey.FROZEN_PEAKS || y > 170) return Material.SNOW_BLOCK;
                 // snow lies on the flats; frost-grey grass only shows where the wind scours it (low patch values)
                 if (b == BiomeKey.RIME_TAIGA) return c.patch > 0.6 ? Material.PODZOL : c.patch < -0.35 ? Material.GRASS_BLOCK : Material.SNOW_BLOCK;
-                return c.patch < -0.4 && c.slope <= 1 ? Material.GRASS_BLOCK : Material.SNOW_BLOCK;
+                // wind-scoured spots: bare grey gravel and stone (the teal frost grass read as dark stains on the snow)
+                if (c.patch < -0.5 && c.slope <= 1) return c.patch2 > 0.1 ? Material.GRAVEL : Material.STONE;
+                return Material.SNOW_BLOCK;
             }
             case MIRE -> {
                 if (b == BiomeKey.ASH_GORGE) {
@@ -222,11 +229,13 @@ public final class Surface {
                     // ash lies in long drifts down the gorge (it runs NE–SW), not in round blobs: stretched noise
                     // along the gorge axis, a tuff rim where a drift thins out, soot-dark soul soil in the hollows
                     double u = (c.x * 0.77 - c.z * 0.64) / 34.0, v = (c.x * 0.64 + c.z * 0.77) / 7.0;
+                    // mostly grey ash (gravel), with scorched-earth streaks; brown coarse dirt as the base made the
+                    // gorge read as a dirt wash, not ash, from the air
                     double ash = n.noise(u + 120, v - 40) / 0.7 + 0.25 * c.patch2;
-                    if (ash > 0.32) return Material.GRAVEL;
-                    if (ash > 0.18) return Material.TUFF;
-                    if (ash < -0.62) return Material.SOUL_SOIL;
-                    return Material.COARSE_DIRT;
+                    if (ash > 0.38) return Material.TUFF;
+                    if (ash > -0.28) return Material.GRAVEL;
+                    if (ash > -0.6) return Material.COARSE_DIRT;
+                    return Material.SOUL_SOIL;
                 }
                 if (b == BiomeKey.THAW_PEATLAND) {
                     if (c.slope >= 3) return rockTop(c, y);
@@ -245,13 +254,19 @@ public final class Surface {
             case DEEP -> {
                 if (c.biome == BiomeKey.ABYSS_FLOOR) {
                     if (c.slope >= 3 || c.rock > 0.9) return deepBand(y, c);
-                    if (c.patch > 0.45) return Material.SCULK;
-                    if (c.patch < -0.5) return Material.MOSS_BLOCK;
-                    if (c.patch2 > 0.5) return Material.TUFF;
-                    return h < 0.5 ? Material.DEEPSLATE : Material.COBBLED_DEEPSLATE;
+                    // dark floor (WORLD 3.7: never a bright grey basin by day): deepslate, basalt and sculk, little cobble
+                    if (c.patch > 0.35) return Material.SCULK;
+                    if (c.patch < -0.55) return Material.MOSS_BLOCK;
+                    if (c.patch2 > 0.55) return Material.SMOOTH_BASALT;
+                    if (c.patch2 < -0.6) return Material.TUFF;
+                    return h < 0.7 ? Material.DEEPSLATE : h < 0.85 ? Material.POLISHED_DEEPSLATE : Material.COBBLED_DEEPSLATE;
                 }
                 if (c.slope <= 1 && c.rock < 0.95) {
-                    return c.patch > 0.35 ? Material.COARSE_DIRT : c.patch < -0.4 ? Material.TUFF : Material.GRAVEL;
+                    // ledges and the inner rim: scree in fine grain, not big camouflage blots
+                    if (c.patch2 > 0.45) return Material.TUFF;
+                    if (c.patch2 < -0.5) return Material.COBBLED_DEEPSLATE;
+                    if (c.patch > 0.65) return Material.COARSE_DIRT;
+                    return h < 0.6 ? Material.GRAVEL : Material.TUFF;
                 }
                 return deepBand(y, c);
             }
@@ -295,6 +310,19 @@ public final class Surface {
                 return Material.DIRT;
             }
         }
+    }
+
+    private Material riffle(Ctx c) {
+        double h = hash01(c.x, c.z, 57);
+        return switch (group(c.biome)) {
+            case MIRE -> h < 0.6 ? Material.MUD : Material.PACKED_MUD;
+            // frozen rivers: a frozen cascade (snow never settles on ice); thawed water (steppe, fjord): stones
+            case SNOW -> c.biome.snowy() ? (h < 0.8 ? Material.ICE : Material.PACKED_ICE) : h < 0.6 ? Material.GRAVEL : Material.STONE;
+            case SAND -> h < 0.6 ? Material.SANDSTONE : Material.SAND;
+            case DEEP -> h < 0.6 ? Material.TUFF : Material.COBBLED_DEEPSLATE;
+            case RUST -> h < 0.4 ? Material.GRAVEL : h < 0.7 ? Material.MOSSY_COBBLESTONE : Material.TUFF;
+            default -> h < 0.45 ? Material.MOSSY_COBBLESTONE : h < 0.8 ? Material.GRAVEL : Material.COBBLESTONE;
+        };
     }
 
     private Material underwater(Ctx c, int depth) {
@@ -372,13 +400,15 @@ public final class Surface {
                         default -> Material.ANDESITE;
                     };
                 }
+                // iron-stained grey rock with a single warm granite band: granite in most bands read as pink skin
+                // on every slope from the air
                 int band = band(yy, 6);
                 return switch (band % 7) {
-                    case 0, 2 -> Material.GRANITE;
-                    case 1 -> Material.STONE;
-                    case 3 -> c.patch2 > 0.3 ? Material.CINNABAR : Material.GRANITE;
-                    case 4 -> Material.ANDESITE;
-                    case 5 -> c.patch > 0.6 ? Material.RAW_COPPER_BLOCK : Material.STONE;
+                    case 0, 4 -> Material.STONE;
+                    case 1 -> Material.ANDESITE;
+                    case 2 -> Material.GRANITE;
+                    case 3 -> c.patch2 > 0.3 ? Material.CINNABAR : Material.TUFF;
+                    case 5 -> c.patch > 0.6 ? Material.RAW_COPPER_BLOCK : Material.ANDESITE;
                     default -> Material.TUFF;
                 };
             }
@@ -392,14 +422,15 @@ public final class Surface {
                 };
             }
             case SNOW -> {
-                int band = band(yy, 6);
-                return switch (band % 7) {
-                    case 0, 3 -> Material.STONE;
-                    case 1 -> Material.DIORITE;
-                    case 2 -> Material.CALCITE;
-                    case 4 -> y > 120 && c.patch > 0.2 ? Material.PACKED_ICE : Material.ANDESITE;
-                    case 5 -> Material.TUFF;
-                    default -> Material.STONE;
+                // grey rock with one thin pale band: white diorite/calcite in every other band striped whole mountain
+                // faces like a layer cake from a distance
+                int band = band(yy + 4 * n.noise(c.x / 90.0, c.z / 90.0) / 0.7, 7);
+                return switch (band % 8) {
+                    case 0, 3, 6 -> Material.STONE;
+                    case 1, 5 -> Material.ANDESITE;
+                    case 2 -> Material.TUFF;
+                    case 4 -> y > 120 && c.patch > 0.2 ? Material.PACKED_ICE : Material.STONE;
+                    default -> c.patch2 > 0.2 ? Material.DIORITE : Material.ANDESITE;
                 };
             }
             case MIRE -> {
@@ -469,7 +500,8 @@ public final class Surface {
     }
 
     private Material deepBand(int y, Ctx c) {
-        double yy = y + 3 * n.noise(c.x / 30.0, c.z / 30.0) / 0.7;
+        // strata tilt and warp across the wall so bands do not run as level rings
+        double yy = y + 3 * n.noise(c.x / 30.0, c.z / 30.0) / 0.7 + 6 * n.noise(c.x / 200.0 + 51, c.z / 200.0 - 17) / 0.7;
         int k = Math.floorMod((int) Math.floor(yy / 4), 9);
         if (y > 60) {
             return switch (k) {

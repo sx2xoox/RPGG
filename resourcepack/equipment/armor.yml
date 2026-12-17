@@ -5,6 +5,10 @@ equipment:
   belfry_heavy:
     humanoid: {sprite: equipment/belfry_heavy}
     humanoid_leggings: {sprite: equipment/belfry_heavy_legs}
+  belfry_heavy__cantor:
+    humanoid: {sprite: equipment/belfry_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/belfry_heavy__cantor_legs}
+    wings: {sprite: equipment/belfry_heavy__cantor_wings}
   belfry_light:
     humanoid: {sprite: equipment/belfry_light}
     humanoid_leggings: {sprite: equipment/belfry_light_legs}
@@ -14,6 +18,10 @@ equipment:
   deep_heavy:
     humanoid: {sprite: equipment/deep_heavy}
     humanoid_leggings: {sprite: equipment/deep_heavy_legs}
+  deep_heavy__cantor:
+    humanoid: {sprite: equipment/deep_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/deep_heavy__cantor_legs}
+    wings: {sprite: equipment/deep_heavy__cantor_wings}
   deep_light:
     humanoid: {sprite: equipment/deep_light}
     humanoid_leggings: {sprite: equipment/deep_light_legs}
@@ -23,6 +31,10 @@ equipment:
   dunes_heavy:
     humanoid: {sprite: equipment/dunes_heavy}
     humanoid_leggings: {sprite: equipment/dunes_heavy_legs}
+  dunes_heavy__cantor:
+    humanoid: {sprite: equipment/dunes_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/dunes_heavy__cantor_legs}
+    wings: {sprite: equipment/dunes_heavy__cantor_wings}
   dunes_light:
     humanoid: {sprite: equipment/dunes_light}
     humanoid_leggings: {sprite: equipment/dunes_light_legs}
@@ -32,6 +44,10 @@ equipment:
   fields_heavy:
     humanoid: {sprite: equipment/fields_heavy}
     humanoid_leggings: {sprite: equipment/fields_heavy_legs}
+  fields_heavy__cantor:
+    humanoid: {sprite: equipment/fields_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/fields_heavy__cantor_legs}
+    wings: {sprite: equipment/fields_heavy__cantor_wings}
   fields_light:
     humanoid: {sprite: equipment/fields_light}
     humanoid_leggings: {sprite: equipment/fields_light_legs}
@@ -41,6 +57,10 @@ equipment:
   mire_heavy:
     humanoid: {sprite: equipment/mire_heavy}
     humanoid_leggings: {sprite: equipment/mire_heavy_legs}
+  mire_heavy__cantor:
+    humanoid: {sprite: equipment/mire_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/mire_heavy__cantor_legs}
+    wings: {sprite: equipment/mire_heavy__cantor_wings}
   mire_light:
     humanoid: {sprite: equipment/mire_light}
     humanoid_leggings: {sprite: equipment/mire_light_legs}
@@ -50,6 +70,10 @@ equipment:
   resonant_heavy:
     humanoid: {sprite: equipment/resonant_heavy}
     humanoid_leggings: {sprite: equipment/resonant_heavy_legs}
+  resonant_heavy__cantor:
+    humanoid: {sprite: equipment/resonant_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/resonant_heavy__cantor_legs}
+    wings: {sprite: equipment/resonant_heavy__cantor_wings}
   resonant_light:
     humanoid: {sprite: equipment/resonant_light}
     humanoid_leggings: {sprite: equipment/resonant_light_legs}
@@ -59,6 +83,10 @@ equipment:
   rustwood_heavy:
     humanoid: {sprite: equipment/rustwood_heavy}
     humanoid_leggings: {sprite: equipment/rustwood_heavy_legs}
+  rustwood_heavy__cantor:
+    humanoid: {sprite: equipment/rustwood_heavy__cantor}
+    humanoid_leggings: {sprite: equipment/rustwood_heavy__cantor_legs}
+    wings: {sprite: equipment/rustwood_heavy__cantor_wings}
   rustwood_light:
     humanoid: {sprite: equipment/rustwood_light}
     humanoid_leggings: {sprite: equipment/rustwood_light_legs}

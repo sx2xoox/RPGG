@@ -2,7 +2,7 @@
   "feature": "minecraft:ice_spike",
   "placement": [
     {
-      "chance": 9,
+      "chance": 28,
       "type": "minecraft:rarity_filter"
     },
     {

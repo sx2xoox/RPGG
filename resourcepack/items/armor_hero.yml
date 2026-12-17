@@ -26,3 +26,195 @@ items:
     textures: {"0": {sprite: item/armor_hero/robe_helmet_tundra}}
     icon: {sprite: item/armor/robe_helmet_tundra}
     icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_fields:
+    type: model
+    model: armor_hero/heavy_helmet_fields
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_fields}}
+    icon: {sprite: item/armor/heavy_helmet_fields}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_fields__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_fields__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_fields__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_fields__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_fields:
+    type: model
+    model: armor_hero/light_helmet_fields
+    textures: {"0": {sprite: item/armor_hero/light_helmet_fields}}
+    icon: {sprite: item/armor/light_helmet_fields}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_fields:
+    type: model
+    model: armor_hero/robe_helmet_fields
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_fields}}
+    icon: {sprite: item/armor/robe_helmet_fields}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_rustwood:
+    type: model
+    model: armor_hero/heavy_helmet_rustwood
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_rustwood}}
+    icon: {sprite: item/armor/heavy_helmet_rustwood}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_rustwood__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_rustwood__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_rustwood__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_rustwood__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_rustwood:
+    type: model
+    model: armor_hero/light_helmet_rustwood
+    textures: {"0": {sprite: item/armor_hero/light_helmet_rustwood}}
+    icon: {sprite: item/armor/light_helmet_rustwood}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_rustwood:
+    type: model
+    model: armor_hero/robe_helmet_rustwood
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_rustwood}}
+    icon: {sprite: item/armor/robe_helmet_rustwood}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_dunes:
+    type: model
+    model: armor_hero/heavy_helmet_dunes
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_dunes}}
+    icon: {sprite: item/armor/heavy_helmet_dunes}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_dunes__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_dunes__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_dunes__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_dunes__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_dunes:
+    type: model
+    model: armor_hero/light_helmet_dunes
+    textures: {"0": {sprite: item/armor_hero/light_helmet_dunes}}
+    icon: {sprite: item/armor/light_helmet_dunes}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_dunes:
+    type: model
+    model: armor_hero/robe_helmet_dunes
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_dunes}}
+    icon: {sprite: item/armor/robe_helmet_dunes}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_mire:
+    type: model
+    model: armor_hero/heavy_helmet_mire
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_mire}}
+    icon: {sprite: item/armor/heavy_helmet_mire}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_mire__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_mire__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_mire__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_mire__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_mire:
+    type: model
+    model: armor_hero/light_helmet_mire
+    textures: {"0": {sprite: item/armor_hero/light_helmet_mire}}
+    icon: {sprite: item/armor/light_helmet_mire}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_mire:
+    type: model
+    model: armor_hero/robe_helmet_mire
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_mire}}
+    icon: {sprite: item/armor/robe_helmet_mire}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_deep:
+    type: model
+    model: armor_hero/heavy_helmet_deep
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_deep}}
+    icon: {sprite: item/armor/heavy_helmet_deep}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_deep__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_deep__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_deep__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_deep__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_deep:
+    type: model
+    model: armor_hero/light_helmet_deep
+    textures: {"0": {sprite: item/armor_hero/light_helmet_deep}}
+    icon: {sprite: item/armor/light_helmet_deep}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_deep:
+    type: model
+    model: armor_hero/robe_helmet_deep
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_deep}}
+    icon: {sprite: item/armor/robe_helmet_deep}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_belfry:
+    type: model
+    model: armor_hero/heavy_helmet_belfry
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_belfry}}
+    icon: {sprite: item/armor/heavy_helmet_belfry}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_belfry__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_belfry__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_belfry__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_belfry__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_belfry:
+    type: model
+    model: armor_hero/light_helmet_belfry
+    textures: {"0": {sprite: item/armor_hero/light_helmet_belfry}}
+    icon: {sprite: item/armor/light_helmet_belfry}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_belfry:
+    type: model
+    model: armor_hero/robe_helmet_belfry
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_belfry}}
+    icon: {sprite: item/armor/robe_helmet_belfry}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_resonant:
+    type: model
+    model: armor_hero/heavy_helmet_resonant
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_resonant}}
+    icon: {sprite: item/armor/heavy_helmet_resonant}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/heavy_helmet_resonant__cantor:
+    type: model
+    model: armor_hero/heavy_helmet_resonant__cantor
+    textures: {"0": {sprite: item/armor_hero/heavy_helmet_resonant__cantor}}
+    icon: {sprite: item/armor/heavy_helmet_resonant__cantor}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/light_helmet_resonant:
+    type: model
+    model: armor_hero/light_helmet_resonant
+    textures: {"0": {sprite: item/armor_hero/light_helmet_resonant}}
+    icon: {sprite: item/armor/light_helmet_resonant}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/robe_helmet_resonant:
+    type: model
+    model: armor_hero/robe_helmet_resonant
+    textures: {"0": {sprite: item/armor_hero/robe_helmet_resonant}}
+    icon: {sprite: item/armor/robe_helmet_resonant}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/bellwarden_oath_helmet:
+    type: model
+    model: armor_hero/bellwarden_oath_helmet
+    textures: {"0": {sprite: item/armor_hero/bellwarden_oath_helmet}}
+    icon: {sprite: item/armor/bellwarden_oath_helmet}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/ashen_choir_helmet:
+    type: model
+    model: armor_hero/ashen_choir_helmet
+    textures: {"0": {sprite: item/armor_hero/ashen_choir_helmet}}
+    icon: {sprite: item/armor/ashen_choir_helmet}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/windrunner_helmet:
+    type: model
+    model: armor_hero/windrunner_helmet
+    textures: {"0": {sprite: item/armor_hero/windrunner_helmet}}
+    icon: {sprite: item/armor/windrunner_helmet}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/prism_sage_helmet:
+    type: model
+    model: armor_hero/prism_sage_helmet
+    textures: {"0": {sprite: item/armor_hero/prism_sage_helmet}}
+    icon: {sprite: item/armor/prism_sage_helmet}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]

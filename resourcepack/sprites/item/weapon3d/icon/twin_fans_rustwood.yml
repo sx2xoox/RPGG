@@ -1,0 +1,32 @@
+# Band twin fans (rustwood): rust silk on iron sticks, saw-tooth rib tips, cog pivot, wire-bound grips - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  C: rust.2
+  D: rust.3
+  G: steel.1
+  K: steel.2
+  P: steel.3
+  T: leather.2
+  W: steel.3
+  b: rust.0
+  c: rust.1
+  d: rust.2
+  g: steel.2
+  h: leather.1
+pixels: |
+  ..o.o......o.o..
+  .oWoWo....oWoWo.
+  oGGGGGoo.oGGGGGo
+  oGCcCcGGoGGdDdDo
+  oGcCcCcGoGdDdDGo
+  .oGcCcCcGdDdDGo.
+  oWGCcCcCGDdDdGWo
+  .oGGcCcbgbdDdGo.
+  ..ooGGcbgbdGGoo.
+  ....ooGgPgGoo...
+  ......ohghoo....
+  ......ohKho.....
+  ......ohghoTo...
+  .......ohoo.o...
+  ........o.oTo...
+  ...........o....

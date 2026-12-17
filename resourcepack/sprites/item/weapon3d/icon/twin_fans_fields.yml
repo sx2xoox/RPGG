@@ -1,0 +1,35 @@
+# Band twin fans (fields): wildflower cotton fan and rose-dyed fan on ash sticks, twine binding - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  C: parch.5
+  D: cloth.3
+  G: wood.2
+  K: parch.2
+  P: steel.2
+  T: parch.3
+  W: parch.4
+  b: wood.3
+  c: parch.4
+  d: cloth.2
+  f: mythic.2
+  g: wood.3
+  h: wood.1
+  u: uncommon.1
+  y: lightning.1
+pixels: |
+  ..o.o......o.o..
+  .oWoWo....oWoWo.
+  oGGGGGoo.oGGGGGo
+  oGCcCyGGoGGdDdDo
+  oGcfcCuGoGdDdDGo
+  .oGcucCcGdDdDGo.
+  oGGCcCcCGDdDdGGo
+  .oGGcCcbgbdDdGo.
+  ..ooGGcbgbdGGoo.
+  ....ooGgPgGoo...
+  ......ohghoo....
+  ......ohKho.....
+  ......ohghoTo...
+  .......ohoo.o...
+  ........o.oTo...
+  ...........o....

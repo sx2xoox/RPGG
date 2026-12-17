@@ -677,7 +677,9 @@ SWORD_SHIELDS = {
 # limb is placed and the left limb is its transpose (a top-lit pixel transposes to a left-lit one).
 import math  # noqa: E402
 
-HERO_BOWS = {"bow_dunes"}                  # bands replaced by a hero 3D model (docs/ART.md 영웅 무기)
+# bands whose draw states are 3D models (hero_weapons.py: bow_dunes; band_weapons.py: every other band + windrunner,
+# docs/ART.md 무기 3D 전파): only the 2D rest sprite is still written, as the inventory icon
+HERO_BOWS = {f"bow_{b}" for b in ("fields", "rustwood", "dunes", "tundra", "mire", "deep", "belfry", "resonant")}
 NOCKS = [(9, 9), (10, 10), (11, 11)]     # string nock per draw state pulling_0..2
 ARROW_LEN = 8
 
@@ -1131,9 +1133,7 @@ def main():
           "Bellwarden's oath greatsword (set bellwarden_oath): teal enamel oath fuller, bronze bell-shoulder guard.")
     states = bw_windrunner()
     comment = "Windrunner longbow (set windrunner): dark yew in teal leather, teal wind-streamers under the tips."
-    write_raw("windrunner_weapon", states[0], comment)
-    for n in range(3):
-        write_raw(f"windrunner_weapon_pulling_{n}", states[n + 1], comment + f" Draw state {n}.")
+    write_raw("windrunner_weapon", states[0], comment)      # draw states: 3D (band_weapons.py)
     for band, (fn, comment) in BOWS.items():
         states = fn()
         write_raw(f"bow_{band}", states[0], comment)

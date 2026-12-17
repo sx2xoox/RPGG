@@ -84,6 +84,8 @@ CONFIGURED = {
     "cog_trees": wsel(("minecraft:red_poplar_leaf_litter", 300), ("minecraft:orange_poplar_leaf_litter", 120),
                       ("minecraft:dark_oak_leaf_litter", 60), ("minecraft:fallen_poplar_tree", 60)),
     "crag_trees": wsel(("minecraft:spruce_checked", 60), ("minecraft:orange_poplar", 30), ("minecraft:red_poplar", 20)),
+    # Toll Ridge (fields side of the Bell Ridge): wind-bent spruce and birch, no rust-coloured poplars in the green
+    "ridge_trees": wsel(("minecraft:spruce_checked", 55), ("minecraft:birch_leaf_litter", 30), ("minecraft:oak_leaf_litter", 15)),
     "verge_trees": wsel(("minecraft:birch_leaf_litter", 120), ("minecraft:orange_poplar_leaf_litter", 90),
                         ("minecraft:oak_leaf_litter", 40), ("minecraft:fallen_birch_tree", 10)),
     # Hushed Tundra: spruce and pine on snow; the Rime Taiga adds pale oaks (no creaking hearts)
@@ -105,7 +107,7 @@ PLACED = {
     "coast_trees": ("resona:coast_trees", surface(rarity=5)),
     "bank_trees": ("resona:bank_trees", surface(rarity=3)),
     "downs_lone_tree": ("resona:field_trees", surface(rarity=7)),
-    "ridge_trees": ("resona:crag_trees", surface(rarity=7)),
+    "ridge_trees": ("resona:ridge_trees", surface(rarity=7)),
     "rust_trees": ("resona:rust_trees", surface(count=6, noise=(4, 60.0, 0.1))),
     "cog_trees": ("resona:cog_trees", surface(count=11)),
     "crag_trees": ("resona:crag_trees", surface(rarity=2)),
@@ -129,7 +131,7 @@ PLACED = {
     "dead_bush_rare": ("minecraft:dead_bush", patch(4, rarity=6)),
     "cactus_rare": ("minecraft:cactus", patch(6, rarity=5, spread=5)),
     "rocks_rare": ("minecraft:forest_rock", surface(rarity=10, heightmap="MOTION_BLOCKING")),
-    "ice_spike_rare": ("minecraft:ice_spike", surface(rarity=9, heightmap="MOTION_BLOCKING", water_depth=None)),
+    "ice_spike_rare": ("minecraft:ice_spike", surface(rarity=28, heightmap="MOTION_BLOCKING", water_depth=None)),
     "large_fern": ("minecraft:large_fern", patch(24, rarity=3)),
     "leaf_litter": ("minecraft:leaf_litter", patch(24, count=1)),
     # seagrass in drifting meadows with bare sand between (vanilla seagrass_normal carpets every shallow)

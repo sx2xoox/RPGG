@@ -90,7 +90,12 @@ final class FloraPopulator extends BlockPopulator {
                 if (rnd.nextInt(2) == 0) attempt(r, bx, bz, rnd, Kind.COPPER);
             }
             case GLASS_DUNES -> {
-                if (rnd.nextInt(3) == 0) attempt(r, bx, bz, rnd, Kind.SHARD);
+                // shard fields where the bell glass fell, open sand between (an even sprinkle read as litter)
+                double f = model.varNoise().fbm(bx + 8 + 4100, bz + 8 - 2300, 260, 2);
+                if (f > 0.22) {
+                    int n = rnd.nextInt(3) == 0 ? 2 : 1;
+                    for (int i = 0; i < n; i++) attempt(r, bx, bz, rnd, Kind.SHARD);
+                } else if (rnd.nextInt(14) == 0) attempt(r, bx, bz, rnd, Kind.SHARD);
             }
             case MIRROR_FLATS -> {
                 if (rnd.nextInt(5) == 0) attempt(r, bx, bz, rnd, Kind.SHARD);
@@ -255,9 +260,11 @@ final class FloraPopulator extends BlockPopulator {
                 sy = c.top();
             }
             boolean ax = s == 0 ? alongX : rnd.nextInt(3) == 0 ? !alongX : alongX;
-            int h = (s == 0 ? 5 : 3) + rnd.nextInt(s == 0 ? 6 : 3);
-            int w = s == 0 ? 3 + rnd.nextInt(2) : 2 + rnd.nextInt(2);
+            int h = (s == 0 ? 4 : 3) + rnd.nextInt(s == 0 ? 5 : 3);
+            int w = s == 0 ? 2 + rnd.nextInt(2) : 1 + rnd.nextInt(2);
             double lean = (rnd.nextDouble() - 0.5) * 1.4;   // sideways slant within the sheet, blocks per block
+            // and a tilt out of the sheet's plane: driven into the sand at an angle, not standing like a wall
+            double tilt = (rnd.nextBoolean() ? 1 : -1) * (0.2 + rnd.nextDouble() * 0.25);
             boolean tint = Geo.hash01(sx, sy, sz, 5) < 0.55;
             for (int i = 0; i < h; i++) {
                 double f = (double) i / h;
@@ -268,8 +275,9 @@ final class FloraPopulator extends BlockPopulator {
                 Material m = tip ? (f > 0.8 ? Material.WHITE_STAINED_GLASS_PANE : Material.LIGHT_BLUE_STAINED_GLASS_PANE)
                         : tint || f < 0.25 ? Material.LIGHT_BLUE_STAINED_GLASS
                         : Geo.hash01(sx, sy + i, sz, 6) < 0.5 ? Material.WHITE_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS;
+                int po = (int) Math.round(tilt * i);
                 for (int k = 0; k < rowW; k++) {
-                    int px = ax ? sx + off + k : sx, pz = ax ? sz : sz + off + k;
+                    int px = ax ? sx + off + k : sx + po, pz = ax ? sz + po : sz + off + k;
                     if (!free(r, px, sy + 1 + i, pz)) continue;
                     BlockData d = m.createBlockData();
                     if (d instanceof org.bukkit.block.data.MultipleFacing mf) {
@@ -333,6 +341,8 @@ final class FloraPopulator extends BlockPopulator {
         int h = 4 + rnd.nextInt(6);
         int px = x, pz = z;
         double ang = rnd.nextDouble() * Math.PI * 2;
+        int lastBranch = -10, lastDir = -1;
+        BlockData upLog = Material.DARK_OAK_LOG.createBlockData("[axis=y]");
         for (int i = 1; i <= h; i++) {
             if (i > h / 2 && rnd.nextInt(4) == 0) {
                 px += (int) Math.round(Math.cos(ang));
@@ -340,15 +350,27 @@ final class FloraPopulator extends BlockPopulator {
             }
             if (!free(r, px, y + i, pz)) return;
             set(r, px, y + i, pz, i <= h / 3 ? Material.DARK_OAK_WOOD : i == h ? Material.STRIPPED_DARK_OAK_LOG : Material.DARK_OAK_LOG);
-            if (i > h / 2 && i < h && rnd.nextInt(3) == 0) {
-                double ba = rnd.nextDouble() * Math.PI * 2;
-                boolean bxAxis = Math.abs(Math.cos(ba)) > Math.abs(Math.sin(ba));
-                int sx = (int) Math.signum(Math.round(Math.cos(ba))), sz = (int) Math.signum(Math.round(Math.sin(ba)));
-                if (bxAxis) sz = 0;
-                else sx = 0;
-                int bl = 1 + rnd.nextInt(2);
-                BlockData branch = Material.DARK_OAK_LOG.createBlockData("[axis=" + (bxAxis ? "x" : "z") + "]");
-                for (int j = 1; j <= bl; j++) if (free(r, px + sx * j, y + i, pz + sz * j)) set(r, px + sx * j, y + i, pz + sz * j, branch);
+            // snag branches: one at a time (never a pair at one height — that read as a cross), each reaching out a
+            // block and then up, like a dead limb, on alternating sides
+            if (i > h / 3 && i < h - 1 && i - lastBranch >= 2 && rnd.nextInt(2) == 0) {
+                int dir = rnd.nextInt(4);
+                if (dir == lastDir) dir = (dir + 1 + rnd.nextInt(3)) % 4;
+                int sx = dir == 0 ? 1 : dir == 1 ? -1 : 0, sz = dir == 2 ? 1 : dir == 3 ? -1 : 0;
+                BlockData branch = Material.DARK_OAK_LOG.createBlockData("[axis=" + (sx != 0 ? "x" : "z") + "]");
+                int bx = px + sx, bz = pz + sz;
+                if (free(r, bx, y + i, bz)) {
+                    set(r, bx, y + i, bz, branch);
+                    int rise = 1 + rnd.nextInt(2);
+                    for (int j = 1; j <= rise; j++) {
+                        int ox = j == 2 && rnd.nextBoolean() ? sx : 0, oz = ox != 0 ? sz : 0;
+                        if (!free(r, bx + ox, y + i + j, bz + oz)) break;
+                        set(r, bx + ox, y + i + j, bz + oz, j == rise ? Material.STRIPPED_DARK_OAK_LOG.createBlockData() : upLog);
+                        bx += ox;
+                        bz += oz;
+                    }
+                }
+                lastBranch = i;
+                lastDir = dir;
             }
         }
         // ash ring at the foot

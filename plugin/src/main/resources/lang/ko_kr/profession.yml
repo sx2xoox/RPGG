@@ -127,6 +127,7 @@ profession:
       level: "<c:error>숙련도가 부족합니다.</c:error>"
       missing: "<c:error>재료가 부족합니다.</c:error>"
       no_output: "<c:error>이 직업으로는 만들 수 없습니다.</c:error>"
+      reserved: "<c:warning>남은 재료는 대기열 작업에 쓰입니다.</c:warning>"
       ready: "<c:text><count>개</c:text> <c:dim>· 총 <time></c:dim>"
     refuse:
       ok: "<prefix><c:success>제작 대기열에 추가했습니다.</c:success>"

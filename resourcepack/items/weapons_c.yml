@@ -6,12 +6,42 @@
 # Fans have no open/closed state in the combat engine, so they are always drawn open.
 defaults: {type: handheld}
 items:
-  weapon/whip_fields: {texture: {sprite: item/weapon_c/whip_fields}, type: handheld_rod}
-  weapon/whip_rustwood: {texture: {sprite: item/weapon_c/whip_rustwood}, type: handheld_rod}
-  weapon/whip_dunes: {texture: {sprite: item/weapon_c/whip_dunes}, type: handheld_rod}
-  weapon/whip_tundra: {texture: {sprite: item/weapon_c/whip_tundra}, type: handheld_rod}
-  weapon/whip_mire: {texture: {sprite: item/weapon_c/whip_mire}, type: handheld_rod}
-  weapon/whip_deep: {texture: {sprite: item/weapon_c/whip_deep}, type: handheld_rod}
+  weapon/whip_fields:
+    type: model
+    model: weapon3d/whip_fields
+    textures: {"0": {sprite: item/weapon3d/whip_fields}, particle: {sprite: item/weapon_c/whip_fields}}
+    icon: {sprite: item/weapon_c/whip_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/whip_rustwood:
+    type: model
+    model: weapon3d/whip_rustwood
+    textures: {"0": {sprite: item/weapon3d/whip_rustwood}, particle: {sprite: item/weapon_c/whip_rustwood}}
+    icon: {sprite: item/weapon_c/whip_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/whip_dunes:
+    type: model
+    model: weapon3d/whip_dunes
+    textures: {"0": {sprite: item/weapon3d/whip_dunes}, particle: {sprite: item/weapon_c/whip_dunes}}
+    icon: {sprite: item/weapon_c/whip_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/whip_tundra:
+    type: model
+    model: weapon3d/whip_tundra
+    textures: {"0": {sprite: item/weapon3d/whip_tundra}, particle: {sprite: item/weapon_c/whip_tundra}}
+    icon: {sprite: item/weapon_c/whip_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/whip_mire:
+    type: model
+    model: weapon3d/whip_mire
+    textures: {"0": {sprite: item/weapon3d/whip_mire}, particle: {sprite: item/weapon_c/whip_mire}}
+    icon: {sprite: item/weapon_c/whip_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/whip_deep:
+    type: model
+    model: weapon3d/whip_deep
+    textures: {"0": {sprite: item/weapon3d/whip_deep}, particle: {sprite: item/weapon_c/whip_deep}}
+    icon: {sprite: item/weapon_c/whip_deep}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/whip_belfry:
     type: model
@@ -19,12 +49,42 @@ items:
     textures: {"0": {sprite: item/hero/3d/whip_belfry}, particle: {sprite: item/weapon_c/whip_belfry}}
     icon: {sprite: item/hero/icon/whip_belfry}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/whip_resonant: {texture: {sprite: item/weapon_c/whip_resonant}, type: handheld_rod}
-  weapon/chain_sickle_fields: {texture: {sprite: item/weapon_c/chain_sickle_fields}}
-  weapon/chain_sickle_rustwood: {texture: {sprite: item/weapon_c/chain_sickle_rustwood}}
-  weapon/chain_sickle_dunes: {texture: {sprite: item/weapon_c/chain_sickle_dunes}}
-  weapon/chain_sickle_tundra: {texture: {sprite: item/weapon_c/chain_sickle_tundra}}
-  weapon/chain_sickle_mire: {texture: {sprite: item/weapon_c/chain_sickle_mire}}
+  weapon/whip_resonant:
+    type: model
+    model: weapon3d/whip_resonant
+    textures: {"0": {sprite: item/weapon3d/whip_resonant}, particle: {sprite: item/weapon_c/whip_resonant}}
+    icon: {sprite: item/weapon_c/whip_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/chain_sickle_fields:
+    type: model
+    model: weapon3d/chain_sickle_fields
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_fields}, particle: {sprite: item/weapon_c/chain_sickle_fields}}
+    icon: {sprite: item/weapon_c/chain_sickle_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/chain_sickle_rustwood:
+    type: model
+    model: weapon3d/chain_sickle_rustwood
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_rustwood}, particle: {sprite: item/weapon_c/chain_sickle_rustwood}}
+    icon: {sprite: item/weapon_c/chain_sickle_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/chain_sickle_dunes:
+    type: model
+    model: weapon3d/chain_sickle_dunes
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_dunes}, particle: {sprite: item/weapon_c/chain_sickle_dunes}}
+    icon: {sprite: item/weapon_c/chain_sickle_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/chain_sickle_tundra:
+    type: model
+    model: weapon3d/chain_sickle_tundra
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_tundra}, particle: {sprite: item/weapon_c/chain_sickle_tundra}}
+    icon: {sprite: item/weapon_c/chain_sickle_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/chain_sickle_mire:
+    type: model
+    model: weapon3d/chain_sickle_mire
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_mire}, particle: {sprite: item/weapon_c/chain_sickle_mire}}
+    icon: {sprite: item/weapon_c/chain_sickle_mire}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/chain_sickle_deep:
     type: model
@@ -32,9 +92,24 @@ items:
     textures: {"0": {sprite: item/hero/3d/chain_sickle_deep}, particle: {sprite: item/weapon_c/chain_sickle_deep}}
     icon: {sprite: item/hero/icon/chain_sickle_deep}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/chain_sickle_belfry: {texture: {sprite: item/weapon_c/chain_sickle_belfry}}
-  weapon/chain_sickle_resonant: {texture: {sprite: item/weapon_c/chain_sickle_resonant}}
-  weapon/war_fan_fields: {texture: {sprite: item/weapon_c/war_fan_fields}}
+  weapon/chain_sickle_belfry:
+    type: model
+    model: weapon3d/chain_sickle_belfry
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_belfry}, particle: {sprite: item/weapon_c/chain_sickle_belfry}}
+    icon: {sprite: item/weapon_c/chain_sickle_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/chain_sickle_resonant:
+    type: model
+    model: weapon3d/chain_sickle_resonant
+    textures: {"0": {sprite: item/weapon3d/chain_sickle_resonant}, particle: {sprite: item/weapon_c/chain_sickle_resonant}}
+    icon: {sprite: item/weapon_c/chain_sickle_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/war_fan_fields:
+    type: model
+    model: weapon3d/war_fan_fields
+    textures: {"0": {sprite: item/weapon3d/war_fan_fields}, particle: {sprite: item/weapon_c/war_fan_fields}}
+    icon: {sprite: item/weapon_c/war_fan_fields}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/war_fan_rustwood:
     type: model
@@ -42,19 +117,84 @@ items:
     textures: {"0": {sprite: item/hero/3d/war_fan_rustwood}, particle: {sprite: item/weapon_c/war_fan_rustwood}}
     icon: {sprite: item/hero/icon/war_fan_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/war_fan_dunes: {texture: {sprite: item/weapon_c/war_fan_dunes}}
-  weapon/war_fan_tundra: {texture: {sprite: item/weapon_c/war_fan_tundra}}
-  weapon/war_fan_mire: {texture: {sprite: item/weapon_c/war_fan_mire}}
-  weapon/war_fan_deep: {texture: {sprite: item/weapon_c/war_fan_deep}}
-  weapon/war_fan_belfry: {texture: {sprite: item/weapon_c/war_fan_belfry}}
-  weapon/war_fan_resonant: {texture: {sprite: item/weapon_c/war_fan_resonant}}
-  weapon/twin_fans_fields: {texture: {sprite: item/weapon_c/twin_fans_fields}}
-  weapon/twin_fans_rustwood: {texture: {sprite: item/weapon_c/twin_fans_rustwood}}
-  weapon/twin_fans_dunes: {texture: {sprite: item/weapon_c/twin_fans_dunes}}
-  weapon/twin_fans_tundra: {texture: {sprite: item/weapon_c/twin_fans_tundra}}
-  weapon/twin_fans_mire: {texture: {sprite: item/weapon_c/twin_fans_mire}}
-  weapon/twin_fans_deep: {texture: {sprite: item/weapon_c/twin_fans_deep}}
-  weapon/twin_fans_belfry: {texture: {sprite: item/weapon_c/twin_fans_belfry}}
+  weapon/war_fan_dunes:
+    type: model
+    model: weapon3d/war_fan_dunes
+    textures: {"0": {sprite: item/weapon3d/war_fan_dunes}, particle: {sprite: item/weapon_c/war_fan_dunes}}
+    icon: {sprite: item/weapon_c/war_fan_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/war_fan_tundra:
+    type: model
+    model: weapon3d/war_fan_tundra
+    textures: {"0": {sprite: item/weapon3d/war_fan_tundra}, particle: {sprite: item/weapon_c/war_fan_tundra}}
+    icon: {sprite: item/weapon_c/war_fan_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/war_fan_mire:
+    type: model
+    model: weapon3d/war_fan_mire
+    textures: {"0": {sprite: item/weapon3d/war_fan_mire}, particle: {sprite: item/weapon_c/war_fan_mire}}
+    icon: {sprite: item/weapon_c/war_fan_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/war_fan_deep:
+    type: model
+    model: weapon3d/war_fan_deep
+    textures: {"0": {sprite: item/weapon3d/war_fan_deep}, particle: {sprite: item/weapon_c/war_fan_deep}}
+    icon: {sprite: item/weapon_c/war_fan_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/war_fan_belfry:
+    type: model
+    model: weapon3d/war_fan_belfry
+    textures: {"0": {sprite: item/weapon3d/war_fan_belfry}, particle: {sprite: item/weapon_c/war_fan_belfry}}
+    icon: {sprite: item/weapon_c/war_fan_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/war_fan_resonant:
+    type: model
+    model: weapon3d/war_fan_resonant
+    textures: {"0": {sprite: item/weapon3d/war_fan_resonant}, particle: {sprite: item/weapon_c/war_fan_resonant}}
+    icon: {sprite: item/weapon_c/war_fan_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_fields:
+    type: model
+    model: weapon3d/twin_fans_fields
+    textures: {"0": {sprite: item/weapon3d/twin_fans_fields}, particle: {sprite: item/weapon_c/twin_fans_fields}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_rustwood:
+    type: model
+    model: weapon3d/twin_fans_rustwood
+    textures: {"0": {sprite: item/weapon3d/twin_fans_rustwood}, particle: {sprite: item/weapon_c/twin_fans_rustwood}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_dunes:
+    type: model
+    model: weapon3d/twin_fans_dunes
+    textures: {"0": {sprite: item/weapon3d/twin_fans_dunes}, particle: {sprite: item/weapon_c/twin_fans_dunes}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_tundra:
+    type: model
+    model: weapon3d/twin_fans_tundra
+    textures: {"0": {sprite: item/weapon3d/twin_fans_tundra}, particle: {sprite: item/weapon_c/twin_fans_tundra}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_mire:
+    type: model
+    model: weapon3d/twin_fans_mire
+    textures: {"0": {sprite: item/weapon3d/twin_fans_mire}, particle: {sprite: item/weapon_c/twin_fans_mire}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_deep:
+    type: model
+    model: weapon3d/twin_fans_deep
+    textures: {"0": {sprite: item/weapon3d/twin_fans_deep}, particle: {sprite: item/weapon_c/twin_fans_deep}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/twin_fans_belfry:
+    type: model
+    model: weapon3d/twin_fans_belfry
+    textures: {"0": {sprite: item/weapon3d/twin_fans_belfry}, particle: {sprite: item/weapon_c/twin_fans_belfry}}
+    icon: {sprite: item/weapon3d/icon/twin_fans_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/twin_fans_resonant:
     type: model
@@ -64,38 +204,38 @@ items:
     icon_contexts: [gui, fixed, on_shelf]
   weapon/dune_thunder:
     type: model
-    model: weapon_c/dune_thunder
-    textures: {"0": {sprite: item/weapon_c/3d/dune_thunder}}
+    model: weapon3d/dune_thunder
+    textures: {"0": {sprite: item/weapon3d/dune_thunder}, particle: {sprite: item/weapon_c/icon/dune_thunder}}
     icon: {sprite: item/weapon_c/icon/dune_thunder}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/breaking_note:
     type: model
-    model: weapon_c/breaking_note
-    textures: {"0": {sprite: item/weapon_c/3d/breaking_note}}
+    model: weapon3d/breaking_note
+    textures: {"0": {sprite: item/weapon3d/breaking_note}, particle: {sprite: item/weapon_c/icon/breaking_note}}
     icon: {sprite: item/weapon_c/icon/breaking_note}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/mire_reaper:
     type: model
-    model: weapon_c/mire_reaper
-    textures: {"0": {sprite: item/weapon_c/3d/mire_reaper}}
+    model: weapon3d/mire_reaper
+    textures: {"0": {sprite: item/weapon3d/mire_reaper}, particle: {sprite: item/weapon_c/icon/mire_reaper}}
     icon: {sprite: item/weapon_c/icon/mire_reaper}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/pilgrims_breeze:
     type: model
-    model: weapon_c/pilgrims_breeze
-    textures: {"0": {sprite: item/weapon_c/3d/pilgrims_breeze}}
+    model: weapon3d/pilgrims_breeze
+    textures: {"0": {sprite: item/weapon3d/pilgrims_breeze}, particle: {sprite: item/weapon_c/icon/pilgrims_breeze}}
     icon: {sprite: item/weapon_c/icon/pilgrims_breeze}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/snowfall_duet:
     type: model
-    model: weapon_c/snowfall_duet
-    textures: {"0": {sprite: item/weapon_c/3d/snowfall_duet}}
-    icon: {sprite: item/weapon_c/icon/snowfall_duet}
+    model: weapon3d/snowfall_duet
+    textures: {"0": {sprite: item/weapon3d/snowfall_duet}, particle: {sprite: item/weapon_c/icon/snowfall_duet}}
+    icon: {sprite: item/weapon3d/icon/snowfall_duet}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/last_dance:
     type: model
-    model: weapon_c/last_dance
-    textures: {"0": {sprite: item/weapon_c/3d/last_dance}}
+    model: weapon3d/last_dance
+    textures: {"0": {sprite: item/weapon3d/last_dance}, particle: {sprite: item/weapon_c/icon/last_dance}}
     icon: {sprite: item/weapon_c/icon/last_dance}
     icon_contexts: [gui, fixed, on_shelf]
   # FX displays (FxPlayer ItemDisplay, FIXED transform; spin rotates about Y).

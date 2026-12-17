@@ -629,8 +629,11 @@ def fx_tornado():
     return m, "fx/tornado - a white and pale-sky wind funnel, about 1.5 blocks tall."
 
 
-MODELS = {"dune_thunder": dune_thunder, "breaking_note": breaking_note, "mire_reaper": mire_reaper,
+# The six legendaries are rebuilt with the hero kit in band_c.py (band_weapons.py -> models/weapon3d/); the
+# functions below are kept for reference only and no longer written. Only the FX models are generated here.
+MODELS_OLD = {"dune_thunder": dune_thunder, "breaking_note": breaking_note, "mire_reaper": mire_reaper,
           "pilgrims_breeze": pilgrims_breeze, "snowfall_duet": snowfall_duet, "last_dance": last_dance}
+MODELS: dict = {}
 FX = {"twin_fan": fx_twin_fan, "tornado": fx_tornado}
 
 

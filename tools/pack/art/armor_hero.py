@@ -35,6 +35,12 @@ sys.path.insert(0, str(HERE.parents[1]))
 from wb_common import ROOT, SPRITES, load_palette  # noqa: E402
 from wb_model import render, write_model  # noqa: E402
 import armor_hero_helms  # noqa: E402
+import armor_band_helms  # noqa: E402  (the other bands and the sets, docs/ART.md 밴드 전개)
+
+
+def all_helms():
+    """Every 3D helmet: the tundra hero helmets and the band / set helmets (armor_band_helms.HELMS)."""
+    return {**armor_hero_helms.HELMS, **armor_band_helms.HELMS}
 
 MODEL_DIR = ROOT / "resourcepack" / "models" / "armor_hero"
 TEX_DIR = "item/armor_hero"
@@ -46,7 +52,7 @@ NOT_HEAD = ["gui", "ground", "fixed", "on_shelf", "firstperson_righthand", "firs
 
 def head_model_ids():
     """Item model ids (without the namespace) that are 3D head items - armor_icons.py leaves them out."""
-    return set(armor_hero_helms.HELMS)
+    return set(all_helms())
 
 
 def main(argv=None):
@@ -61,7 +67,8 @@ def main(argv=None):
     from PIL import Image
     PREVIEW.mkdir(parents=True, exist_ok=True)
     sheets = []
-    for mid, fn in armor_hero_helms.HELMS.items():
+    helms = all_helms()
+    for mid, fn in helms.items():
         m, note = fn()
         m.build(pal)
         name = mid.split("/", 1)[1]
@@ -92,7 +99,7 @@ def main(argv=None):
     sheet.save(PREVIEW / "helms_3d.png")
     if not preview_only:
         DECL.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(f"wrote {len(armor_hero_helms.HELMS)} helmets -> {MODEL_DIR.relative_to(ROOT)}, "
+        print(f"wrote {len(helms)} helmets -> {MODEL_DIR.relative_to(ROOT)}, "
               f"{DECL.relative_to(ROOT)}")
     print(f"preview {(PREVIEW / 'helms_3d.png').relative_to(ROOT)}")
     return 0

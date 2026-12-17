@@ -3,12 +3,42 @@
 # Bows parent minecraft:item/bow (vanilla hand poses) and animate pulling_0..2 from the item definition.
 defaults: {type: handheld}
 items:
-  weapon/greatsword_fields: {texture: {sprite: item/weapon/greatsword_fields}}
-  weapon/greatsword_rustwood: {texture: {sprite: item/weapon/greatsword_rustwood}}
-  weapon/greatsword_dunes: {texture: {sprite: item/weapon/greatsword_dunes}}
-  weapon/greatsword_tundra: {texture: {sprite: item/weapon/greatsword_tundra}}
-  weapon/greatsword_mire: {texture: {sprite: item/weapon/greatsword_mire}}
-  weapon/greatsword_deep: {texture: {sprite: item/weapon/greatsword_deep}}
+  weapon/greatsword_fields:
+    type: model
+    model: weapon3d/greatsword_fields
+    textures: {"0": {sprite: item/weapon3d/greatsword_fields}, particle: {sprite: item/weapon/greatsword_fields}}
+    icon: {sprite: item/weapon/greatsword_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/greatsword_rustwood:
+    type: model
+    model: weapon3d/greatsword_rustwood
+    textures: {"0": {sprite: item/weapon3d/greatsword_rustwood}, particle: {sprite: item/weapon/greatsword_rustwood}}
+    icon: {sprite: item/weapon/greatsword_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/greatsword_dunes:
+    type: model
+    model: weapon3d/greatsword_dunes
+    textures: {"0": {sprite: item/weapon3d/greatsword_dunes}, particle: {sprite: item/weapon/greatsword_dunes}}
+    icon: {sprite: item/weapon/greatsword_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/greatsword_tundra:
+    type: model
+    model: weapon3d/greatsword_tundra
+    textures: {"0": {sprite: item/weapon3d/greatsword_tundra}, particle: {sprite: item/weapon/greatsword_tundra}}
+    icon: {sprite: item/weapon/greatsword_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/greatsword_mire:
+    type: model
+    model: weapon3d/greatsword_mire
+    textures: {"0": {sprite: item/weapon3d/greatsword_mire}, particle: {sprite: item/weapon/greatsword_mire}}
+    icon: {sprite: item/weapon/greatsword_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/greatsword_deep:
+    type: model
+    model: weapon3d/greatsword_deep
+    textures: {"0": {sprite: item/weapon3d/greatsword_deep}, particle: {sprite: item/weapon/greatsword_deep}}
+    icon: {sprite: item/weapon/greatsword_deep}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/greatsword_belfry:
     type: model
@@ -16,10 +46,30 @@ items:
     textures: {"0": {sprite: item/hero/3d/greatsword_belfry}, particle: {sprite: item/weapon/greatsword_belfry}}
     icon: {sprite: item/hero/icon/greatsword_belfry}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/greatsword_resonant: {texture: {sprite: item/weapon/greatsword_resonant}}
-  weapon/sword_shield_fields: {texture: {sprite: item/weapon/sword_shield_fields}}
-  weapon/sword_shield_rustwood: {texture: {sprite: item/weapon/sword_shield_rustwood}}
-  weapon/sword_shield_dunes: {texture: {sprite: item/weapon/sword_shield_dunes}}
+  weapon/greatsword_resonant:
+    type: model
+    model: weapon3d/greatsword_resonant
+    textures: {"0": {sprite: item/weapon3d/greatsword_resonant}, particle: {sprite: item/weapon/greatsword_resonant}}
+    icon: {sprite: item/weapon/greatsword_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/sword_shield_fields:
+    type: model
+    model: weapon3d/sword_shield_fields
+    textures: {"0": {sprite: item/weapon3d/sword_shield_fields}, particle: {sprite: item/weapon/sword_shield_fields}}
+    icon: {sprite: item/weapon/sword_shield_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/sword_shield_rustwood:
+    type: model
+    model: weapon3d/sword_shield_rustwood
+    textures: {"0": {sprite: item/weapon3d/sword_shield_rustwood}, particle: {sprite: item/weapon/sword_shield_rustwood}}
+    icon: {sprite: item/weapon/sword_shield_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/sword_shield_dunes:
+    type: model
+    model: weapon3d/sword_shield_dunes
+    textures: {"0": {sprite: item/weapon3d/sword_shield_dunes}, particle: {sprite: item/weapon/sword_shield_dunes}}
+    icon: {sprite: item/weapon/sword_shield_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/sword_shield_tundra:
     type: model
@@ -27,14 +77,54 @@ items:
     textures: {"0": {sprite: item/hero/3d/sword_shield_tundra}, particle: {sprite: item/weapon/sword_shield_tundra}}
     icon: {sprite: item/hero/icon/sword_shield_tundra}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/sword_shield_mire: {texture: {sprite: item/weapon/sword_shield_mire}}
-  weapon/sword_shield_deep: {texture: {sprite: item/weapon/sword_shield_deep}}
-  weapon/sword_shield_belfry: {texture: {sprite: item/weapon/sword_shield_belfry}}
-  weapon/sword_shield_resonant: {texture: {sprite: item/weapon/sword_shield_resonant}}
-  weapon/daggers_fields: {texture: {sprite: item/weapon/daggers_fields}}
-  weapon/daggers_rustwood: {texture: {sprite: item/weapon/daggers_rustwood}}
-  weapon/daggers_dunes: {texture: {sprite: item/weapon/daggers_dunes}}
-  weapon/daggers_tundra: {texture: {sprite: item/weapon/daggers_tundra}}
+  weapon/sword_shield_mire:
+    type: model
+    model: weapon3d/sword_shield_mire
+    textures: {"0": {sprite: item/weapon3d/sword_shield_mire}, particle: {sprite: item/weapon/sword_shield_mire}}
+    icon: {sprite: item/weapon/sword_shield_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/sword_shield_deep:
+    type: model
+    model: weapon3d/sword_shield_deep
+    textures: {"0": {sprite: item/weapon3d/sword_shield_deep}, particle: {sprite: item/weapon/sword_shield_deep}}
+    icon: {sprite: item/weapon/sword_shield_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/sword_shield_belfry:
+    type: model
+    model: weapon3d/sword_shield_belfry
+    textures: {"0": {sprite: item/weapon3d/sword_shield_belfry}, particle: {sprite: item/weapon/sword_shield_belfry}}
+    icon: {sprite: item/weapon/sword_shield_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/sword_shield_resonant:
+    type: model
+    model: weapon3d/sword_shield_resonant
+    textures: {"0": {sprite: item/weapon3d/sword_shield_resonant}, particle: {sprite: item/weapon/sword_shield_resonant}}
+    icon: {sprite: item/weapon/sword_shield_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/daggers_fields:
+    type: model
+    model: weapon3d/daggers_fields
+    textures: {"0": {sprite: item/weapon3d/daggers_fields}, particle: {sprite: item/weapon/daggers_fields}}
+    icon: {sprite: item/weapon/daggers_fields}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/daggers_rustwood:
+    type: model
+    model: weapon3d/daggers_rustwood
+    textures: {"0": {sprite: item/weapon3d/daggers_rustwood}, particle: {sprite: item/weapon/daggers_rustwood}}
+    icon: {sprite: item/weapon/daggers_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/daggers_dunes:
+    type: model
+    model: weapon3d/daggers_dunes
+    textures: {"0": {sprite: item/weapon3d/daggers_dunes}, particle: {sprite: item/weapon/daggers_dunes}}
+    icon: {sprite: item/weapon/daggers_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/daggers_tundra:
+    type: model
+    model: weapon3d/daggers_tundra
+    textures: {"0": {sprite: item/weapon3d/daggers_tundra}, particle: {sprite: item/weapon/daggers_tundra}}
+    icon: {sprite: item/weapon/daggers_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/daggers_mire:
     type: model
@@ -42,17 +132,38 @@ items:
     textures: {"0": {sprite: item/hero/3d/daggers_mire}, particle: {sprite: item/weapon/daggers_mire}}
     icon: {sprite: item/hero/icon/daggers_mire}
     icon_contexts: [gui, fixed, on_shelf]
-  weapon/daggers_deep: {texture: {sprite: item/weapon/daggers_deep}}
-  weapon/daggers_belfry: {texture: {sprite: item/weapon/daggers_belfry}}
-  weapon/daggers_resonant: {texture: {sprite: item/weapon/daggers_resonant}}
+  weapon/daggers_deep:
+    type: model
+    model: weapon3d/daggers_deep
+    textures: {"0": {sprite: item/weapon3d/daggers_deep}, particle: {sprite: item/weapon/daggers_deep}}
+    icon: {sprite: item/weapon/daggers_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/daggers_belfry:
+    type: model
+    model: weapon3d/daggers_belfry
+    textures: {"0": {sprite: item/weapon3d/daggers_belfry}, particle: {sprite: item/weapon/daggers_belfry}}
+    icon: {sprite: item/weapon/daggers_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
+  weapon/daggers_resonant:
+    type: model
+    model: weapon3d/daggers_resonant
+    textures: {"0": {sprite: item/weapon3d/daggers_resonant}, particle: {sprite: item/weapon/daggers_resonant}}
+    icon: {sprite: item/weapon/daggers_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_fields:
-    type: bow
-    texture: {sprite: item/weapon/bow_fields}
-    pulling: [{sprite: item/weapon/bow_fields_pulling_0}, {sprite: item/weapon/bow_fields_pulling_1}, {sprite: item/weapon/bow_fields_pulling_2}]
+    type: model
+    model: weapon3d/bow_fields
+    textures: {"0": {sprite: item/weapon3d/bow_fields}, particle: {sprite: item/weapon/bow_fields}}
+    pulling: [weapon3d/bow_fields_pulling_0, weapon3d/bow_fields_pulling_1, weapon3d/bow_fields_pulling_2]
+    icon: {sprite: item/weapon/bow_fields}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_rustwood:
-    type: bow
-    texture: {sprite: item/weapon/bow_rustwood}
-    pulling: [{sprite: item/weapon/bow_rustwood_pulling_0}, {sprite: item/weapon/bow_rustwood_pulling_1}, {sprite: item/weapon/bow_rustwood_pulling_2}]
+    type: model
+    model: weapon3d/bow_rustwood
+    textures: {"0": {sprite: item/weapon3d/bow_rustwood}, particle: {sprite: item/weapon/bow_rustwood}}
+    pulling: [weapon3d/bow_rustwood_pulling_0, weapon3d/bow_rustwood_pulling_1, weapon3d/bow_rustwood_pulling_2]
+    icon: {sprite: item/weapon/bow_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/bow_dunes:
     type: model
@@ -62,31 +173,54 @@ items:
     icon: {sprite: item/hero/icon/bow_dunes}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_tundra:
-    type: bow
-    texture: {sprite: item/weapon/bow_tundra}
-    pulling: [{sprite: item/weapon/bow_tundra_pulling_0}, {sprite: item/weapon/bow_tundra_pulling_1}, {sprite: item/weapon/bow_tundra_pulling_2}]
+    type: model
+    model: weapon3d/bow_tundra
+    textures: {"0": {sprite: item/weapon3d/bow_tundra}, particle: {sprite: item/weapon/bow_tundra}}
+    pulling: [weapon3d/bow_tundra_pulling_0, weapon3d/bow_tundra_pulling_1, weapon3d/bow_tundra_pulling_2]
+    icon: {sprite: item/weapon/bow_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_mire:
-    type: bow
-    texture: {sprite: item/weapon/bow_mire}
-    pulling: [{sprite: item/weapon/bow_mire_pulling_0}, {sprite: item/weapon/bow_mire_pulling_1}, {sprite: item/weapon/bow_mire_pulling_2}]
+    type: model
+    model: weapon3d/bow_mire
+    textures: {"0": {sprite: item/weapon3d/bow_mire}, particle: {sprite: item/weapon/bow_mire}}
+    pulling: [weapon3d/bow_mire_pulling_0, weapon3d/bow_mire_pulling_1, weapon3d/bow_mire_pulling_2]
+    icon: {sprite: item/weapon/bow_mire}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_deep:
-    type: bow
-    texture: {sprite: item/weapon/bow_deep}
-    pulling: [{sprite: item/weapon/bow_deep_pulling_0}, {sprite: item/weapon/bow_deep_pulling_1}, {sprite: item/weapon/bow_deep_pulling_2}]
+    type: model
+    model: weapon3d/bow_deep
+    textures: {"0": {sprite: item/weapon3d/bow_deep}, particle: {sprite: item/weapon/bow_deep}}
+    pulling: [weapon3d/bow_deep_pulling_0, weapon3d/bow_deep_pulling_1, weapon3d/bow_deep_pulling_2]
+    icon: {sprite: item/weapon/bow_deep}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_belfry:
-    type: bow
-    texture: {sprite: item/weapon/bow_belfry}
-    pulling: [{sprite: item/weapon/bow_belfry_pulling_0}, {sprite: item/weapon/bow_belfry_pulling_1}, {sprite: item/weapon/bow_belfry_pulling_2}]
+    type: model
+    model: weapon3d/bow_belfry
+    textures: {"0": {sprite: item/weapon3d/bow_belfry}, particle: {sprite: item/weapon/bow_belfry}}
+    pulling: [weapon3d/bow_belfry_pulling_0, weapon3d/bow_belfry_pulling_1, weapon3d/bow_belfry_pulling_2]
+    icon: {sprite: item/weapon/bow_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_resonant:
-    type: bow
-    texture: {sprite: item/weapon/bow_resonant}
-    pulling: [{sprite: item/weapon/bow_resonant_pulling_0}, {sprite: item/weapon/bow_resonant_pulling_1}, {sprite: item/weapon/bow_resonant_pulling_2}]
+    type: model
+    model: weapon3d/bow_resonant
+    textures: {"0": {sprite: item/weapon3d/bow_resonant}, particle: {sprite: item/weapon/bow_resonant}}
+    pulling: [weapon3d/bow_resonant_pulling_0, weapon3d/bow_resonant_pulling_1, weapon3d/bow_resonant_pulling_2]
+    icon: {sprite: item/weapon/bow_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
   # set weapons (flat)
-  weapon/bellwarden_oath_weapon: {texture: {sprite: item/weapon/bellwarden_oath_weapon}}
+  weapon/bellwarden_oath_weapon:
+    type: model
+    model: weapon3d/bellwarden_oath_weapon
+    textures: {"0": {sprite: item/weapon3d/bellwarden_oath_weapon}, particle: {sprite: item/weapon/bellwarden_oath_weapon}}
+    icon: {sprite: item/weapon/bellwarden_oath_weapon}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/windrunner_weapon:
-    type: bow
-    texture: {sprite: item/weapon/windrunner_weapon}
-    pulling: [{sprite: item/weapon/windrunner_weapon_pulling_0}, {sprite: item/weapon/windrunner_weapon_pulling_1}, {sprite: item/weapon/windrunner_weapon_pulling_2}]
+    type: model
+    model: weapon3d/windrunner_weapon
+    textures: {"0": {sprite: item/weapon3d/windrunner_weapon}, particle: {sprite: item/weapon/windrunner_weapon}}
+    pulling: [weapon3d/windrunner_weapon_pulling_0, weapon3d/windrunner_weapon_pulling_1, weapon3d/windrunner_weapon_pulling_2]
+    icon: {sprite: item/weapon/windrunner_weapon}
+    icon_contexts: [gui, fixed, on_shelf]
   # legendaries: part-built 3D models (tools/pack/art/legendary_a.py) + flat 16x16 icons in GUIs / frames / shelves
   weapon/first_toll:
     type: model
