@@ -1,0 +1,394 @@
+# 선봉 기본 스킬 8종. 형식: docs/modules/clazz.md
+# 계수는 무기 피해 배율. cost = 공명력, cooldown/cast_time/duration = 초. 순위(1~5)별 값은 목록 또는 {base, per_rank}.
+
+earth_cleave:
+  class: vanguard
+  name: 대지 가르기
+  description:
+    - 무기를 크게 휘둘러 앞쪽 부채꼴의 적을 벤다.
+  material: iron_sword
+  level: 1
+  cost: 12
+  cooldown: [5, 5, 4.5, 4.5, 4]
+  aim: direction
+  on_cast:
+    - type: sound
+      sound: entity.player.attack.sweep
+      volume: 1.0
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 4.5, angle: 120}
+      coefficient: {base: 1.6, per_rank: 0.15}
+      hit: {particle: crit, count: 10}
+    - type: particles
+      particle: sweep_attack
+      shape: arc
+      radius: 2.8
+      angle: 120
+      points: 7
+      y: 1.0
+    - type: particles
+      particle: dust
+      color: hp
+      size: 1.4
+      shape: arc
+      radius: 3.6
+      angle: 120
+      points: 22
+      y: 0.9
+    - type: sound
+      sound: entity.player.attack.strong
+      volume: 0.8
+      pitch: 0.7
+
+charge_slash:
+  class: vanguard
+  name: 돌진 베기
+  description:
+    - 앞으로 돌진하며 지나가는 모든 적을 베고 출혈을 남긴다.
+  material: iron_boots
+  level: 1
+  cost: 15
+  cooldown: [9, 8.5, 8, 7.5, 7]
+  aim: direction
+  delivery:
+    type: dash
+    distance: 7
+    ticks: 6
+    lift: 0.1
+    hit_radius: 1.4
+    trail: {particle: cloud, count: 2, spread: 0.15, y: 0.3}
+    path:
+      - type: damage
+        target: primary
+        coefficient: {base: 1.3, per_rank: 0.12}
+        hit: {particle: sweep_attack, count: 1}
+      - type: status
+        target: primary
+        effect: bleed
+        duration: 4
+  on_cast:
+    - type: sound
+      sound: entity.ender_dragon.flap
+      volume: 0.6
+      pitch: 1.6
+      at: caster
+  actions:
+    - type: particles
+      particle: poof
+      shape: burst
+      count: 14
+      spread: 0.4
+      speed: 0.05
+      y: 0.4
+    - type: sound
+      sound: entity.player.attack.sweep
+      volume: 0.9
+      pitch: 1.2
+
+resonant_guard:
+  class: vanguard
+  name: 울림 방패
+  description:
+    - 갑옷에 공명을 실어 자신과 주변 아군에게 보호막을 두른다.
+    - 시전자는 잠시 강인해진다.
+  material: shield
+  level: 3
+  cost: 18
+  cooldown: [16, 15, 14, 13, 12]
+  aim: self
+  actions:
+    - type: shield
+      area: {radius: 5}
+      coefficient: {base: 1.0, per_rank: 0.1}
+      percent: {base: 0.08, per_rank: 0.015}
+      duration: 6
+      hit: {particle: end_rod, count: 6}
+    - type: status
+      target: self
+      effect: fortify
+      duration: 4
+    - type: particles
+      particle: dust
+      color: accent
+      size: 1.6
+      shape: ring
+      radius: 1.3
+      points: 20
+      y: 0.2
+    - type: particles
+      particle: dust
+      color: accent
+      size: 1.2
+      shape: sphere
+      radius: 1.5
+      points: 40
+      y: 1.0
+    - type: sound
+      sound: item.shield.block
+      volume: 0.9
+      pitch: 0.8
+    - type: sound
+      sound: block.amethyst_block.chime
+      volume: 1.0
+      pitch: 0.7
+
+whirlwind:
+  class: vanguard
+  name: 회전 참격
+  description:
+    - 무기를 휘두르며 회전해 주변의 적을 연속으로 벤다.
+    - 회전하는 동안 이동할 수 있다. 다시 누르면 멈춘다.
+  material: golden_sword
+  level: 6
+  cost: 20
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: direction
+  delivery:
+    type: channel
+    duration: [2, 2, 2.25, 2.25, 2.5]
+    interval: 5
+    move_factor: 0.7
+  on_cast:
+    - type: sound
+      sound: item.trident.riptide_1
+      volume: 0.7
+      pitch: 1.3
+      at: caster
+  actions:
+    - type: damage
+      area: {radius: 3.2, at: caster}
+      coefficient: {base: 0.45, per_rank: 0.05}
+      hit: {particle: crit, count: 4}
+    - type: particles
+      particle: sweep_attack
+      shape: ring
+      radius: 2.4
+      points: 6
+      y: 1.0
+    - type: particles
+      particle: dust
+      color: hp
+      size: 1.1
+      shape: ring
+      radius: 3.0
+      points: 18
+      y: 0.6
+    - type: sound
+      sound: entity.player.attack.sweep
+      volume: 0.6
+      pitch: 1.4
+
+taunting_roar:
+  class: vanguard
+  name: 도발의 함성
+  description:
+    - 우렁찬 함성으로 주변 적의 시선을 끌고 약화시킨다.
+    - 시전자는 잠시 강인해진다.
+  material: goat_horn
+  level: 10
+  cost: 15
+  cooldown: [20, 19, 18, 17, 16]
+  aim: self
+  actions:
+    - type: taunt
+      area: {radius: 7}
+      duration: [3, 3.5, 4, 4.5, 5]
+    - type: status
+      area: {radius: 7}
+      effect: weaken
+      duration: 4
+    - type: status
+      target: self
+      effect: fortify
+      duration: 6
+    - type: particles
+      particle: dust
+      color: hp
+      size: 1.8
+      shape: ring
+      radius: 3.5
+      y: 0.3
+    - type: particles
+      particle: dust
+      color: warning
+      size: 1.4
+      shape: ring
+      radius: 6.5
+      y: 0.3
+    - type: particles
+      particle: angry_villager
+      shape: burst
+      count: 6
+      spread: 0.5
+      y: 2.2
+    - type: sound
+      sound: entity.ravager.roar
+      volume: 0.9
+      pitch: 1.2
+
+leap_slam:
+  class: vanguard
+  name: 도약 강타
+  description:
+    - 지정한 곳으로 뛰어올라 내려찍는다.
+    - 착지 지점의 적에게 피해를 주고 기절시킨다.
+  material: anvil
+  level: 14
+  cost: 22
+  cooldown: [14, 13.5, 13, 12, 11]
+  aim: ground
+  range: 12
+  delivery:
+    type: leap
+    ticks: 14
+    trail: {particle: cloud, count: 1, spread: 0.1}
+  on_cast:
+    - type: sound
+      sound: entity.ender_dragon.flap
+      volume: 0.7
+      pitch: 1.1
+      at: caster
+  actions:
+    - type: damage
+      area: {radius: 4}
+      coefficient: {base: 2.0, per_rank: 0.2}
+      hit: {particle: crit, count: 12}
+    - type: status
+      area: {radius: 4}
+      effect: stun
+      duration: [1, 1, 1.25, 1.25, 1.5]
+    - type: knockback
+      area: {radius: 4}
+      strength: 0.8
+      vertical: 0.35
+    - type: particles
+      particle: explosion
+      shape: point
+      y: 0.3
+    - type: particles
+      particle: cloud
+      shape: ring
+      radius: 3.5
+      points: 28
+      speed: 0.04
+      y: 0.2
+    - type: particles
+      particle: dust
+      color: physical
+      size: 2.0
+      shape: ring
+      radius: 4
+      y: 0.15
+    - type: sound
+      sound: item.mace.smash_ground_heavy
+      volume: 1.0
+      pitch: 0.9
+
+fissure:
+  class: vanguard
+  name: 균열 내리찍기
+  description:
+    - 땅을 내리찍어 앞으로 뻗는 균열을 일으킨다.
+    - 균열 위의 적은 피해를 입고 공중으로 떠오른다.
+  material: cracked_stone_bricks
+  level: 18
+  cost: 20
+  cooldown: [10, 9.5, 9, 8.5, 8]
+  aim: direction
+  actions:
+    - type: damage
+      area: {shape: line, length: 10, width: 2.5}
+      coefficient: {base: 2.4, per_rank: 0.25}
+      hit: {particle: crit, count: 10}
+    - type: knockback
+      area: {shape: line, length: 10, width: 2.5}
+      strength: 0.15
+      vertical: 0.75
+    - type: particles
+      particle: large_smoke
+      shape: line
+      length: 10
+      points: 20
+      spread: 0.2
+      speed: 0.02
+      y: 0.2
+    - type: particles
+      particle: dust
+      color: physical
+      size: 2.0
+      shape: line
+      length: 10
+      points: 30
+      spread: 0.25
+      y: 0.1
+    - type: delay
+      ticks: 4
+      actions:
+        - type: particles
+          particle: explosion
+          shape: line
+          length: 9
+          points: 4
+          y: 0.5
+    - type: sound
+      sound: item.mace.smash_ground
+      volume: 1.0
+      pitch: 0.7
+    - type: sound
+      sound: entity.zombie.attack_iron_door
+      volume: 0.6
+      pitch: 0.6
+
+wardens_resolve:
+  class: vanguard
+  name: 종지기의 결의
+  description:
+    - 옛 종지기의 맹세를 떠올려 몸을 정화하고 각성한다.
+    - 잠시 공격력과 방어력이 오르고 생명력이 회복된다.
+  material: bell
+  level: 24
+  cost: 25
+  cooldown: [45, 42, 40, 37, 35]
+  aim: self
+  actions:
+    - type: cleanse
+      target: self
+    - type: status
+      target: self
+      effect: empower
+      duration: [8, 8, 9, 9, 10]
+    - type: status
+      target: self
+      effect: fortify
+      duration: [8, 8, 9, 9, 10]
+    - type: status
+      target: self
+      effect: regen
+      duration: 8
+    - type: particles
+      particle: end_rod
+      shape: spiral
+      radius: 1.1
+      height: 2.6
+      turns: 3
+      points: 40
+      speed: 0.01
+      y: 0
+    - type: particles
+      particle: dust
+      color: gold
+      size: 1.5
+      shape: ring
+      radius: 1.6
+      y: 0.1
+    - type: sound
+      sound: block.bell.resonate
+      volume: 0.8
+      pitch: 1.0
+    - type: sound
+      sound: block.beacon.power_select
+      volume: 0.7
+      pitch: 1.3

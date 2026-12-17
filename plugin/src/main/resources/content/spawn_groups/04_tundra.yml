@@ -1,0 +1,52 @@
+tundra_wilds:
+  zone: tundra
+  mobs:
+    frost_wolf: 5
+    hushed_knight: 4
+    snow_stalker: 3
+    frozen_chorister: 3
+    frosthorn_goat: 4
+    frostbitten_pilgrim: 5
+  max_alive: 56
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.025
+  champion_chance: 0.004
+
+# 서리 날개는 밤하늘에서만 내려온다.
+tundra_night:
+  zone: tundra
+  time: night
+  mobs:
+    rime_wing: 4
+    frost_wolf: 2
+  max_alive: 14
+  per_player: 2
+  respawn: 40
+  elite_chance: 0.03
+
+tundra_elites:
+  zone: tundra
+  mobs:
+    hushed_captain: 3
+    pack_alpha: 2
+  max_alive: 4
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+tundra_boss:
+  zone: tundra
+  anchors:
+    - [0, 1400]
+  radius: 3
+  mobs:
+    silent_king_orvin: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

@@ -1,0 +1,391 @@
+# 추적자 기본 스킬 8종. 형식: docs/modules/clazz.md
+
+piercing_shot:
+  class: seeker
+  name: 관통 사격
+  description:
+    - 공명을 실은 화살로 일직선상의 모든 적을 꿰뚫는다.
+  material: spectral_arrow
+  level: 1
+  cost: 12
+  cooldown: [6, 5.5, 5, 5, 4.5]
+  aim: direction
+  delivery:
+    type: projectile
+    speed: 3.2
+    pierce: -1
+    hit_radius: 0.45
+    max_distance: 32
+    trail: {particle: crit, count: 2, spread: 0.02}
+  on_cast:
+    - type: sound
+      sound: item.crossbow.shoot
+      volume: 0.9
+      pitch: 1.2
+      at: caster
+    - type: sound
+      sound: block.amethyst_block.resonate
+      volume: 0.5
+      pitch: 1.8
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 1.8, per_rank: 0.18}
+      hit: {particle: enchanted_hit, count: 10}
+    - type: sound
+      sound: entity.arrow.hit
+      volume: 0.7
+      pitch: 1.1
+
+rapid_volley:
+  class: seeker
+  name: 연속 사격
+  description:
+    - 눈 깜짝할 사이에 화살 네 발을 연달아 쏜다.
+  material: arrow
+  level: 1
+  cost: 14
+  cooldown: [7, 6.5, 6, 6, 5.5]
+  aim: direction
+  delivery:
+    type: projectile
+    speed: 2.8
+    hit_radius: 0.4
+    max_distance: 26
+    volleys: 4
+    volley_interval: 3
+    trail: {particle: crit, count: 1}
+  on_cast:
+    - type: sound
+      sound: entity.arrow.shoot
+      volume: 0.9
+      pitch: 1.4
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 0.55, per_rank: 0.06}
+      hit: {particle: crit, count: 5}
+    - type: sound
+      sound: entity.arrow.hit
+      volume: 0.5
+      pitch: 1.3
+
+shadow_leap:
+  class: seeker
+  name: 그림자 도약
+  description:
+    - 뒤로 재빨리 물러나며 서 있던 자리의 적을 둔화시킨다.
+    - 착지 후 잠시 이동 속도가 오른다.
+  material: phantom_membrane
+  level: 3
+  cost: 10
+  cooldown: [12, 11, 10.5, 10, 9]
+  aim: direction
+  delivery:
+    type: dash
+    distance: 7
+    ticks: 5
+    backward: true
+    lift: 0.35
+    trail: {particle: large_smoke, count: 2, spread: 0.15, y: 0.6}
+  on_cast:
+    - type: damage
+      area: {radius: 3, at: caster}
+      coefficient: {base: 0.8, per_rank: 0.08}
+      hit: {particle: smoke, count: 8}
+    - type: status
+      area: {radius: 3, at: caster}
+      effect: chill
+      duration: 2
+    - type: particles
+      particle: large_smoke
+      shape: burst
+      count: 24
+      spread: 0.6
+      speed: 0.02
+      y: 0.8
+    - type: sound
+      sound: entity.illusioner.mirror_move
+      volume: 0.8
+      pitch: 1.4
+  actions:
+    - type: status
+      target: self
+      effect: haste
+      duration: 3
+    - type: particles
+      particle: dust
+      color: uncommon
+      size: 1.0
+      shape: ring
+      radius: 0.8
+      points: 12
+      y: 0.1
+
+venom_arrow:
+  class: seeker
+  name: 독화살
+  description:
+    - 맹독을 바른 화살을 쏜다. 명중한 자리에 독안개가 퍼진다.
+    - 독안개 속의 적은 지속 피해를 입고 약해진다.
+  material: tipped_arrow
+  level: 6
+  cost: 18
+  cooldown: [12, 11.5, 11, 10.5, 10]
+  aim: direction
+  delivery:
+    type: projectile
+    speed: 2.4
+    hit_radius: 0.45
+    max_distance: 26
+    detonate: true
+    trail: {particle: dust, color: uncommon, size: 0.9, count: 2, spread: 0.04}
+  on_cast:
+    - type: sound
+      sound: entity.arrow.shoot
+      volume: 0.9
+      pitch: 0.9
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 0.9, per_rank: 0.09}
+      hit: {particle: crit, count: 6}
+    - type: zone
+      radius: 3.5
+      duration: [5, 5, 5.5, 5.5, 6]
+      interval: 10
+      ring: {particle: dust, color: uncommon, size: 1.2, y: 0.15}
+      actions:
+        - type: damage
+          coefficient: {base: 0.18, per_rank: 0.03}
+          dot: true
+          hit: {particle: dust, color: uncommon, count: 4}
+        - type: status
+          effect: weaken
+          duration: 2
+        - type: particles
+          particle: dust
+          color: uncommon
+          size: 1.8
+          shape: burst
+          count: 18
+          spread: 1.4
+          y: 0.5
+    - type: sound
+      sound: entity.splash_potion.break
+      volume: 0.8
+      pitch: 0.8
+
+arrow_rain:
+  class: seeker
+  name: 화살비
+  description:
+    - 하늘로 화살을 쏘아 올려 지정한 곳에 화살비를 내린다.
+  material: dispenser
+  level: 10
+  cost: 25
+  cooldown: [16, 15, 14.5, 14, 13]
+  aim: ground
+  range: 22
+  on_cast:
+    - type: sound
+      sound: entity.arrow.shoot
+      volume: 1.0
+      pitch: 0.6
+      at: caster
+    - type: particles
+      particle: crit
+      shape: burst
+      count: 12
+      spread: 0.2
+      speed: 0.4
+      at: caster
+      y: 2.0
+  actions:
+    - type: zone
+      radius: 4.5
+      duration: [3, 3, 3.5, 3.5, 4]
+      interval: 6
+      arm_ticks: 8
+      ring: {particle: dust, color: uncommon, size: 1.3, y: 0.15}
+      actions:
+        - type: damage
+          coefficient: {base: 0.35, per_rank: 0.04}
+          hit: {particle: crit, count: 3}
+        - type: particles
+          particle: crit
+          shape: burst
+          count: 30
+          spread: 2.2
+          y: 3.0
+        - type: particles
+          particle: enchanted_hit
+          shape: burst
+          count: 10
+          spread: 2.2
+          y: 0.3
+        - type: sound
+          sound: entity.arrow.hit
+          volume: 0.6
+          pitch: 1.0
+
+snare_trap:
+  class: seeker
+  name: 덫
+  description:
+    - 지정한 곳에 덫을 놓는다. 최대 두 개까지 설치할 수 있다.
+    - 덫을 밟은 적은 피해를 입고 기절하며 출혈한다.
+  material: tripwire_hook
+  level: 14
+  cost: 15
+  cooldown: [8, 7.5, 7, 6.5, 6]
+  aim: ground
+  range: 10
+  on_cast:
+    - type: sound
+      sound: block.tripwire.attach
+      volume: 0.9
+      pitch: 0.9
+      at: origin
+  actions:
+    - type: zone
+      radius: 1.8
+      duration: 20
+      interval: 4
+      trigger: enter
+      arm_ticks: 20
+      max_triggers: 1
+      limit: 2
+      ring: {particle: dust, color: dim, size: 0.9, y: 0.08}
+      display: {model: fx/snare_trap, material: tripwire_hook, scale: 0.9, height: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 2.2}
+          coefficient: {base: 1.2, per_rank: 0.12}
+          hit: {particle: crit, count: 8}
+        - type: status
+          area: {radius: 2.2}
+          effect: stun
+          duration: [1.5, 1.5, 1.75, 1.75, 2]
+        - type: status
+          area: {radius: 2.2}
+          effect: bleed
+          duration: 4
+        - type: particles
+          particle: dust
+          color: uncommon
+          size: 1.6
+          shape: ring
+          radius: 1.8
+          points: 18
+          y: 0.2
+        - type: sound
+          sound: block.tripwire.click_on
+          volume: 1.0
+          pitch: 0.7
+        - type: sound
+          sound: entity.player.attack.crit
+          volume: 0.8
+          pitch: 0.8
+
+hunters_mark:
+  class: seeker
+  name: 약점 표식
+  description:
+    - 대상에게 사냥꾼의 표식을 새긴다.
+    - 표식이 새겨진 적은 받는 피해가 늘어난다.
+  material: ender_eye
+  level: 18
+  cost: 10
+  cooldown: [10, 9.5, 9, 8.5, 8]
+  aim: enemy
+  range: 30
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 0.6, per_rank: 0.06}
+    - type: status
+      target: primary
+      effect: shock
+      duration: [5, 5.5, 6, 6.5, 7]
+      stacks: 2
+    - type: particles
+      particle: dust
+      color: warning
+      size: 1.2
+      shape: ring
+      radius: 0.7
+      points: 14
+      at: primary
+      y: 2.3
+    - type: particles
+      particle: glow
+      shape: burst
+      count: 8
+      spread: 0.3
+      at: primary
+      y: 1.2
+    - type: sound
+      sound: block.amethyst_block.chime
+      volume: 1.0
+      pitch: 1.6
+      at: caster
+
+explosive_arrow:
+  class: seeker
+  name: 폭렬 화살
+  description:
+    - 화약을 매단 화살을 쏜다. 명중하면 폭발해 주변의 적을 태운다.
+  material: firework_rocket
+  level: 24
+  cost: 26
+  cooldown: [14, 13, 12.5, 12, 11]
+  aim: direction
+  delivery:
+    type: projectile
+    speed: 2.4
+    gravity: 0.03
+    hit_radius: 0.5
+    max_distance: 28
+    detonate: true
+    trail: {particle: smoke, count: 2, spread: 0.03}
+  on_cast:
+    - type: sound
+      sound: item.crossbow.shoot
+      volume: 1.0
+      pitch: 0.8
+      at: caster
+  actions:
+    - type: damage
+      area: {radius: 4}
+      coefficient: {base: 2.4, per_rank: 0.25}
+      element: fire
+      hit: {particle: flame, count: 8}
+    - type: status
+      area: {radius: 4}
+      effect: burn
+      duration: 3
+    - type: knockback
+      area: {radius: 4}
+      strength: 0.6
+      vertical: 0.3
+    - type: particles
+      particle: explosion
+      shape: burst
+      count: 3
+      spread: 0.8
+      y: 0.5
+    - type: particles
+      particle: flame
+      shape: sphere
+      radius: 2.5
+      points: 40
+      speed: 0.02
+      y: 0.6
+    - type: sound
+      sound: entity.generic.explode
+      volume: 0.9
+      pitch: 1.2

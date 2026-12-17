@@ -1,0 +1,239 @@
+# RESONA - clazz module strings (직업·스킬·캐릭터 선택). Colors only via <c:palette>. Game UI tone (명사형/평서형).
+clazz:
+  # ---------------------------------------------------------------- 시전 실패 (액션 바)
+  cast:
+    empty_slot: "<c:muted>비어 있는 스킬 칸</c:muted>"
+    not_learned: "<c:warning>배우지 않은 스킬</c:warning>"
+    level: "<c:warning>레벨이 부족합니다</c:warning>"
+    busy: "<c:warning>다른 동작 중</c:warning>"
+    moving: "<c:warning>이동 중에는 시전할 수 없습니다</c:warning>"
+    silenced: "<c:error>침묵 상태 · 스킬 봉인</c:error>"
+    cooldown: "<c:warning>재사용 대기 중</c:warning>"
+    no_mana: "<c:mp>공명력이 부족합니다</c:mp>"
+    no_target: "<c:warning>대상 없음</c:warning>"
+    out_of_range: "<c:warning>사거리 밖</c:warning>"
+    denied: "<c:warning>지금은 사용할 수 없습니다</c:warning>"
+    dead: "<c:error>사망 상태</c:error>"
+    interrupted: "<c:error>시전 중단</c:error>"
+
+  # ---------------------------------------------------------------- 액션 바 스킬 바 (HUD 대체)
+  bar:
+    casting: "<c:text><name></c:text> <c:accent><bar></c:accent>"
+    channel: "<c:text><name></c:text> <c:secondary><bar></c:secondary>"
+    separator: "<c:dark> │ </c:dark>"
+    slot:
+      empty: "<c:dark><key> ·</c:dark>"
+      silenced: "<c:dark><key></c:dark> <c:error><name></c:error>"
+      locked: "<c:dark><key></c:dark> <c:dim><name></c:dim>"
+      active: "<c:primary><key></c:primary> <c:accent><name></c:accent>"
+      cooldown: "<c:dark><key></c:dark> <c:muted><name></c:muted> <c:dim><time></c:dim>"
+      no_mana: "<c:dark><key></c:dark> <c:mp><name></c:mp>"
+      ready: "<c:primary><key></c:primary> <c:text><name></c:text>"
+
+  # ---------------------------------------------------------------- 스킬 툴팁 수치
+  desc:
+    value: "<c:text><v></c:text>"
+    value_next: "<c:text><v></c:text> <c:dim>→</c:dim> <c:success><n></c:success>"
+    nested: "<c:dark>└ </c:dark>"
+    cost: "<c:muted>공명력</c:muted> <value>"
+    cooldown: "<c:muted>재사용 대기</c:muted> <value>"
+    channel: "<c:muted>정신 집중</c:muted> <value> <c:dim>(<interval>초마다)</c:dim>"
+    cast_time: "<c:muted>시전 시간</c:muted> <value>"
+    instant: "<c:muted>즉시 시전</c:muted>"
+    range: "<c:muted>사거리</c:muted> <value><c:muted>칸</c:muted>"
+    projectiles: "<c:muted>투사체</c:muted> <c:text><value>발</c:text>"
+    pierce_all: "<c:muted>모든 적 관통</c:muted>"
+    pierce: "<c:muted>관통</c:muted> <c:text><value>명</c:text>"
+    dash: "<c:muted>앞으로</c:muted> <c:text><value>칸</c:text> <c:muted>돌진</c:muted>"
+    dash_back: "<c:muted>뒤로</c:muted> <c:text><value>칸</c:text> <c:muted>도약</c:muted>"
+    leap: "<c:muted>지정 지점으로 도약</c:muted>"
+    blink: "<c:muted>최대</c:muted> <c:text><value>칸</c:text> <c:muted>순간 이동</c:muted>"
+    damage: "<element> <c:muted>피해</c:muted> <c:muted>무기 피해의</c:muted> <value>"
+    damage_dot: "<element> <c:muted>지속 피해</c:muted> <c:muted>무기 피해의</c:muted> <value>"
+    heal:
+      both: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon> <c:muted>+ 최대 생명력의</c:muted> <health>"
+      weapon: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon>"
+      health: "<c:hp>치유</c:hp> <c:muted>최대 생명력의</c:muted> <health>"
+    shield:
+      both: "<c:accent>보호막</c:accent> <c:muted>무기 피해의</c:muted> <weapon> <c:muted>+ 최대 생명력의</c:muted> <health>"
+      weapon: "<c:accent>보호막</c:accent> <c:muted>무기 피해의</c:muted> <weapon>"
+      health: "<c:accent>보호막</c:accent> <c:muted>최대 생명력의</c:muted> <health>"
+    shield_line: "<value> <c:dim>·</c:dim> <duration>"
+    status: "<c:secondary><effect></c:secondary><stacks> <value>"
+    status_chance: "<c:secondary><effect></c:secondary><stacks> <value> <c:dim>(확률</c:dim> <chance><c:dim>)</c:dim>"
+    stacks: "<c:muted> ×<n></c:muted>"
+    default_duration: "<c:muted>기본 지속</c:muted>"
+    cleanse: "<c:secondary>해로운 효과 해제</c:secondary>"
+    knockback: "<c:muted>밀쳐 내기</c:muted>"
+    pull: "<c:muted>끌어당기기</c:muted>"
+    taunt: "<c:warning>도발</c:warning> <value>"
+    mana: "<c:mp>공명력 회복</c:mp> <c:text><value></c:text>"
+    zone: "<c:muted>범위</c:muted> <c:text><radius>칸</c:text> <c:muted>장판</c:muted> <value> <c:dim>(<interval>초마다)</c:dim>"
+    trap: "<c:muted>덫 설치 · 범위</c:muted> <c:text><radius>칸</c:text> <c:muted>유지</c:muted> <value>"
+    delay: "<c:text><value>초</c:text> <c:muted>뒤 발동</c:muted>"
+    chain: "<c:muted>연쇄</c:muted> <value><c:muted>회 · 연쇄마다 위력</c:muted> <c:text><falloff></c:text>"
+
+  # ---------------------------------------------------------------- 캐릭터 선택
+  select:
+    title: "캐릭터 선택"
+    loading: "<prefix><c:muted>캐릭터 불러오는 중…</c:muted>"
+    load_failed: "<prefix><c:error>캐릭터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</c:error>"
+    creating: "<prefix><c:muted>캐릭터 생성 중…</c:muted>"
+    create_failed: "<prefix><c:error>캐릭터를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.</c:error>"
+    no_chat: "<prefix><c:muted>캐릭터를 고른 뒤 대화할 수 있습니다.</c:muted>"
+    return_in_combat: "<prefix><c:warning>전투 중에는 캐릭터 선택으로 돌아갈 수 없습니다.</c:warning>"
+    welcome: "<prefix><c:text><class></c:text><c:muted>의 첫걸음. </c:muted><c:primary>F</c:primary><c:muted> 키로 공명 자세, </c:muted><c:primary>/skills</c:primary><c:muted> 로 스킬 창.</c:muted>"
+    locked:
+      name: "<c:dim>잠긴 슬롯</c:dim>"
+      lore: "<c:dark>캐릭터 슬롯 확장 필요</c:dark>"
+    empty:
+      name: "<c:primary>새 캐릭터</c:primary> <c:dim>· 슬롯 <n></c:dim>"
+      lore: "<c:muted>클릭 · 캐릭터 생성</c:muted>"
+    character:
+      name: "<class> <c:muted>Lv.<level></c:muted>"
+      level: "<c:muted>레벨</c:muted> <c:text><level></c:text>"
+      paragon: "<c:muted>공명 레벨</c:muted> <c:secondary><paragon></c:secondary>"
+      playtime: "<c:muted>플레이 시간</c:muted> <c:text><time></c:text>"
+      last_played: "<c:muted>마지막 접속</c:muted> <c:text><date></c:text>"
+      epithet: "<c:dim><epithet></c:dim>"
+      hint_play: "<c:success>클릭 · 게임 시작</c:success>"
+      hint_select: "<c:muted>클릭 · 선택</c:muted>"
+    socket:
+      name: "<class>"
+      role: "<c:muted>역할</c:muted> <c:text><role></c:text>"
+      stat: "<c:muted>주 능력치</c:muted> <c:text><stat></c:text>"
+    quit:
+      name: "<c:muted>접속 종료</c:muted>"
+      lore: "<c:dim>클릭 · 서버에서 나가기</c:dim>"
+      kick: "<c:muted>접속 종료</c:muted>"
+    play:
+      name: "<c:success>게임 시작</c:success>"
+      lore: "<class> <c:muted>Lv.<level></c:muted>"
+    delete:
+      name: "<c:error>캐릭터 삭제</c:error>"
+      lore: "<class> <c:muted>Lv.<level></c:muted>"
+    none:
+      name: "<c:muted>캐릭터 미선택</c:muted>"
+      lore: "<c:dim>위에서 캐릭터를 고르거나 새로 만드세요.</c:dim>"
+
+  dialog:
+    back_to_select: "캐릭터 선택으로"
+    back_to_list: "직업 목록으로"
+
+  # ---------------------------------------------------------------- 캐릭터 생성 (Dialog)
+  create:
+    list:
+      title: "직업 선택"
+      intro: "<c:muted>슬롯 <n> · 함께할 직업을 고르세요. 버튼에 마우스를 올리면 요약이 보입니다.</c:muted>"
+      button: "<class>"
+      tooltip: "<c:muted><epithet></c:muted><newline><c:muted>역할</c:muted> <c:text><role></c:text><newline><c:muted>난이도</c:muted> <c:gold><difficulty></c:gold><newline><c:muted>주 능력치</c:muted> <c:text><stat></c:text>"
+    detail:
+      title: "<class>"
+      heading: "<class><newline><c:muted><epithet></c:muted>"
+      facts: "<c:muted>역할</c:muted> <c:text><role></c:text>   <c:muted>난이도</c:muted> <c:gold><difficulty></c:gold><newline><c:muted>주 능력치</c:muted> <c:text><main></c:text>   <c:muted>보조</c:muted> <c:text><secondary></c:text>   <c:muted>방어구</c:muted> <c:text><armor></c:text>"
+      weapon: "<c:accent><weapon></c:accent> <c:muted>· <summary></c:muted>"
+      specs: "<c:muted>전직 (Lv.<level>)</c:muted> <list>"
+      spec: "<c:text><spec></c:text> <c:dim>(<role>)</c:dim>"
+      spec_sep: "<c:dark> / </c:dark>"
+      weapon_label: "시작 무기"
+      prev: "◀ <class>"
+      next: "<class> ▶"
+      choose: "<c:success>이 직업으로</c:success>"
+    confirm:
+      title: "캐릭터 생성"
+      body: "<class> <c:muted>·</c:muted> <c:accent><weapon></c:accent>"
+      note: "<c:muted><summary></c:muted><newline><newline><c:dim>직업은 생성 후 바꿀 수 없습니다. 시작 무기는 나중에 다른 계열로 바꿔 들 수 있습니다.</c:dim>"
+      accept: "<c:success>생성</c:success>"
+      back: "이전으로"
+
+  # ---------------------------------------------------------------- 캐릭터 삭제 (Dialog)
+  delete:
+    title: "캐릭터 삭제"
+    summary: "<class> <c:muted>Lv.<level> · 플레이 시간 <time></c:muted>"
+    warning: "<c:error>삭제한 캐릭터는 되돌릴 수 없습니다.</c:error><newline><c:muted>장비, 인벤토리, 진행 상황이 모두 사라집니다.</c:muted>"
+    continue: "<c:error>계속</c:error>"
+    cancel: "취소"
+    type_prompt: "<c:muted>확인을 위해 직업 이름</c:muted> <class><c:muted>을(를) 정확히 입력하세요.</c:muted><newline><c:dim>대상 · Lv.<level></c:dim>"
+    type_mismatch: "<c:error>입력한 이름이 직업 이름과 다릅니다.</c:error>"
+    type_label: "<class> 입력"
+    final: "<c:error>영구 삭제</c:error>"
+    done: "<prefix><c:muted>캐릭터 삭제 완료 ·</c:muted> <class> <c:muted>Lv.<level></c:muted>"
+    failed: "<prefix><c:error>캐릭터를 삭제하지 못했습니다 ·</c:error> <class> <c:muted>Lv.<level></c:muted>"
+
+  # ---------------------------------------------------------------- 스킬 창
+  menu:
+    title: "스킬 · <class>"
+    back: "<c:muted>닫기</c:muted>"
+    skill:
+      name: "<c:text><name></c:text> <c:accent><rank>/<max></c:accent>"
+      name_unlearned: "<c:muted><name></c:muted> <c:dim><rank>/<max></c:dim>"
+      spec: "<c:secondary>전직 · <spec></c:secondary>"
+      rank: "<c:muted>순위</c:muted> <c:accent><rank></c:accent><c:dim>/<max></c:dim>"
+      unlearned: "<c:dim>미습득</c:dim>"
+      can_learn: "<c:success>우클릭 · 습득</c:success> <c:dim>(스킬 포인트 <cost>)</c:dim>"
+      can_rank: "<c:success>우클릭 · 순위 <rank> 강화</c:success> <c:dim>(스킬 포인트 <cost>)</c:dim>"
+      max_rank: "<c:gold>최고 순위</c:gold>"
+      need_level: "<c:warning>순위 <rank> · 레벨 <level> 필요</c:warning>"
+      need_points: "<c:warning>순위 <rank> · 스킬 포인트 <cost> 필요</c:warning>"
+      hint_pick: "<c:muted>좌클릭 · 들어 올리기 → 아래 스킬 칸 클릭</c:muted>"
+      picked: "<c:accent>선택됨 · 아래 스킬 칸을 클릭해 장착</c:accent>"
+    bar:
+      empty: "<c:dim>스킬 칸 <key> · 비어 있음</c:dim>"
+      name: "<c:primary><key></c:primary> <c:text><name></c:text> <c:accent><rank></c:accent>"
+      hint_empty: "<c:muted>위에서 스킬을 골라 장착</c:muted>"
+      hint_place: "<c:success>클릭 · 이 칸에 장착</c:success>"
+      hint_filled: "<c:muted>좌클릭 · 들어 올리기 / 우클릭 · 비우기</c:muted>"
+      hint_swap: "<c:success>클릭 · 이 칸과 교체</c:success>"
+    summary:
+      name: "<c:primary>스킬 포인트</c:primary>"
+      points: "<c:muted>남은 포인트</c:muted> <c:success><points></c:success>"
+      spent: "<c:muted>사용</c:muted> <c:text><spent></c:text><c:dim> / 획득 <earned></c:dim>"
+      controls: "<c:muted>F · 공명 자세 · 1~5 · 시전</c:muted>"
+      reset_free: "<c:muted>Shift+클릭 · 초기화</c:muted> <c:success>무료</c:success>"
+      reset_cost: "<c:muted>Shift+클릭 · 초기화</c:muted> <c:gold><cost> 골드</c:gold>"
+    settings:
+      name: "<c:primary>시전 설정</c:primary>"
+      stance: "<c:dim>공명 자세에서 단축키 1~5로 스킬 시전</c:dim>"
+      quick_on: "<c:muted>우클릭 즉시 시전 (1번 칸)</c:muted> <c:success>켜짐</c:success>"
+      quick_off: "<c:muted>우클릭 즉시 시전 (1번 칸)</c:muted> <c:dim>꺼짐</c:dim>"
+      auto_on: "<c:muted>입력이 없으면 자세 자동 해제</c:muted> <c:success>켜짐</c:success>"
+      auto_off: "<c:muted>입력이 없으면 자세 자동 해제</c:muted> <c:dim>꺼짐</c:dim>"
+      hint: "<c:dim>좌클릭 · 즉시 시전 전환 / 우클릭 · 자동 해제 전환</c:dim>"
+    reset:
+      title: "스킬 초기화"
+      name: "<c:warning>스킬 초기화</c:warning>"
+      free: "<c:muted>비용</c:muted> <c:success>무료</c:success>"
+      cost: "<c:muted>비용</c:muted> <c:gold><cost> 골드</c:gold>"
+      note: "<c:dim>배운 스킬과 스킬 칸을 모두 비우고 포인트를 돌려받습니다.</c:dim>"
+    confirm:
+      accept: "<c:success>확인</c:success>"
+      cancel: "<c:muted>취소</c:muted>"
+
+  # ---------------------------------------------------------------- 스킬 알림
+  skills:
+    learned: "<prefix><c:success>스킬 습득 ·</c:success> <c:text><name></c:text>"
+    ranked: "<prefix><c:success>스킬 강화 ·</c:success> <c:text><name></c:text> <c:accent>순위 <rank></c:accent>"
+    max_rank: "<prefix><c:warning>이미 최고 순위입니다.</c:warning>"
+    need_level: "<prefix><c:warning>레벨이 부족합니다.</c:warning>"
+    need_points: "<prefix><c:warning>스킬 포인트가 부족합니다.</c:warning>"
+    not_learned: "<prefix><c:warning>먼저 스킬을 배워야 합니다.</c:warning>"
+    points_gained: "<prefix><c:muted>스킬 포인트</c:muted> <c:success>+<points></c:success> <c:dim>(보유 <available>)</c:dim> <c:muted>· /skills</c:muted>"
+    refunded: "<prefix><c:warning>스킬 구성이 현재 규칙과 맞지 않아 포인트를 모두 돌려받았습니다. /skills 에서 다시 배우세요.</c:warning>"
+    reset_done: "<prefix><c:success>스킬 초기화 완료</c:success>"
+    reset_nothing: "<prefix><c:muted>초기화할 스킬이 없습니다.</c:muted>"
+    reset_no_gold: "<prefix><c:error>골드가 부족합니다</c:error> <c:dim>(필요 <cost>)</c:dim>"
+
+  # ---------------------------------------------------------------- 관리자 명령
+  cmd:
+    no_character_self: "<prefix><c:warning>캐릭터를 고른 뒤 사용할 수 있습니다.</c:warning>"
+    no_character: "<prefix><c:warning><player> · 선택한 캐릭터 없음</c:warning>"
+    unknown_class: "<prefix><c:error>알 수 없는 직업 · <class></c:error>"
+    setclass_done: "<prefix><c:success><player> · 직업 변경</c:success> <class>"
+    setclass_notice: "<prefix><c:warning>관리자가 직업을 바꿨습니다 ·</c:warning> <class>"
+    setlevel_done: "<prefix><c:success><player> · 레벨 <level></c:success>"
+    reset_done: "<prefix><c:success><player> · 스킬 초기화</c:success> <c:dim>(포인트 <points>)</c:dim>"
+    reset_nothing: "<prefix><c:muted><player> · 초기화할 스킬 없음</c:muted> <c:dim>(포인트 <points>)</c:dim>"
+    points_done: "<prefix><c:success><player> · 스킬 포인트 <amount></c:success> <c:dim>(보유 <points>)</c:dim>"
+    cooldowns_done: "<prefix><c:success><player> · 재사용 대기 초기화</c:success>"
+    info_head: "<prefix><c:text><player></c:text> <class> <c:muted>Lv.<level> · <weapon> · 전직 <spec> · 포인트 <points>/<earned></c:muted>"
+    info_skill: "<c:dim> - </c:dim><c:text><name></c:text> <c:dim>(<id>)</c:dim> <c:accent>순위 <rank></c:accent> <c:muted>칸 <slot></c:muted>"

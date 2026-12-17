@@ -1,0 +1,205 @@
+# 무너진 종탑 (Lv 85–100)
+
+hush_zealot:
+  name: 침묵교단 광신도
+  entity: vindicator
+  level: [85, 93]
+  hp: 1.1
+  damage: 1.15
+  silent: true
+  codex: cultist
+  equipment:
+    main_hand: {material: iron_axe, model: mob/hush_axe}
+  weakness: holy
+  loot: zone_belfry_normal
+  abilities:
+    - {id: zeal, type: charge, cooldown: 10, cast: 0.8, coefficient: 1.5, length: 10, speed: 1.1, range: [4, 12], effect: {id: silence, seconds: 1.5, chance: 0.5}}
+  lore:
+    - "말을 걸면 손가락을 입술에 댄다. 두 번 걸면 도끼를 든다."
+
+hush_cantor:
+  name: 침묵교단 독창자
+  entity: illusioner
+  level: [86, 96]
+  hp: 0.95
+  damage: 1.2
+  attack: {style: caster, element: void, range: 13, interval: 1.9, model: mob/orb_void}
+  codex: cultist
+  resist: {void: 0.6}
+  weakness: holy
+  loot: zone_belfry_normal
+  abilities:
+    - {id: hymn_of_hush, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 3, spread: 30, speed: 0.8, cooldown: 11, cast: 1.0, coefficient: 0.8, effect: {id: silence, seconds: 1.5, chance: 0.4}}
+  lore:
+    - "입은 크게 벌리는데 노래가 들리지 않는다. 대신 귀가 먹먹해진다."
+
+bell_ember:
+  name: 종불 파편
+  entity: blaze
+  level: [88, 98]
+  hp: 0.85
+  damage: 1.2
+  attack: {style: caster, element: fire, range: 12, interval: 2.0, model: mob/orb_fire}
+  codex: elemental
+  resist: {fire: 0.3}
+  weakness: frost
+  loot: zone_belfry_normal
+  lore:
+    - "부서진 종 조각이 아직 식지 않았다. 이백 년째."
+
+hush_executioner:
+  name: 교단 집행자
+  entity: piglin_brute
+  level: [88, 97]
+  hp: 1.3
+  damage: 1.2
+  scale: 1.15
+  silent: true
+  codex: cultist
+  equipment:
+    main_hand: {material: golden_axe, model: mob/executioner_axe}
+  weakness: holy
+  loot: zone_belfry_normal
+  abilities:
+    - {id: verdict, type: leap_slam, cooldown: 13, cast: 1.2, radius: 3.5, coefficient: 1.8, knockback: 0.8, range: [4, 14]}
+  lore:
+    - "형을 집행하기 전에 기도 대신 침묵을 1분 지킨다. 그 1분이 기회다."
+
+belfry_gargoyle:
+  name: 종탑 가고일
+  entity: phantom
+  level: [85, 95]
+  hp: 0.9
+  damage: 1.15
+  scale: 1.6
+  aggro: 20
+  codex: construct
+  resist: {physical: 0.85}
+  loot: zone_belfry_normal
+  lore:
+    - "종탑 처마에 앉아 있을 땐 조각상이다. 종이 울리던 시절엔 정말 조각상이었다."
+
+hush_crossbowman:
+  name: 교단 석궁병
+  entity: pillager
+  level: [90, 100]
+  hp: 0.9
+  damage: 1.2
+  attack: ranged
+  silent: true
+  codex: cultist
+  equipment:
+    main_hand: crossbow
+  loot: zone_belfry_normal
+  abilities:
+    - {id: bolt_rain, type: projectile_volley, projectile: arrow, count: 4, spread: 30, speed: 1.6, cooldown: 11, cast: 1.0, coefficient: 0.8, range: [6, 24]}
+  lore:
+    - "볼트마다 작은 종이쪽이 감겨 있다. 펼쳐 보면 아무것도 적혀 있지 않다."
+
+hush_echo:
+  name: 적막의 메아리
+  entity: vex
+  level: [90, 100]
+  hp: 0.7
+  damage: 1.15
+  scale: 1.2
+  aggro: 16
+  codex: spirit
+  resist: {void: 0.5}
+  weakness: holy
+  aura: {particle: soul, count: 1, spread: 0.3, speed: 0.01}
+  loot: zone_belfry_normal
+  lore:
+    - "누군가의 마지막 말이 굳어서 날아다닌다. 무슨 말이었는지는 본인도 잊었다."
+
+# ---------------------------------------------------------------- 정예
+
+hush_vanguard:
+  name: 침묵교단 정예 기사
+  entity: piglin_brute
+  rank: elite
+  level: [95, 100]
+  hp: 1.2
+  damage: 1.2
+  scale: 1.35
+  silent: true
+  codex: cultist
+  equipment:
+    main_hand: {material: netherite_axe, model: mob/hush_halberd}
+    head: netherite_helmet
+  weakness: holy
+  loot: zone_belfry_elite
+  gold: [90, 150]
+  abilities:
+    - {id: vanguard_charge, type: charge, cooldown: 9, cast: 0.9, coefficient: 1.8, length: 13, speed: 1.2, knockback: 1.0, range: [4, 15]}
+    - {id: oath_of_hush, type: aoe_pulse, element: void, cooldown: 13, cast: 1.3, radius: 5, coefficient: 1.6, effect: {id: silence, seconds: 2.5}}
+  lore:
+    - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
+
+grand_cantor:
+  name: 침묵교단 대독창자
+  entity: illusioner
+  rank: elite
+  level: [95, 100]
+  hp: 1.1
+  damage: 1.25
+  scale: 1.25
+  attack: {style: caster, element: void, range: 14, interval: 1.7, model: mob/orb_void}
+  codex: cultist
+  resist: {void: 0.5}
+  weakness: holy
+  loot: zone_belfry_elite
+  gold: [90, 150]
+  abilities:
+    - {id: silent_aria, type: beam, element: void, cooldown: 11, cast: 1.5, length: 20, width: 0.9, coefficient: 2.3, effect: {id: silence, seconds: 2}}
+    - {id: choir_call, type: summon, summon: hush_zealot, count: 2, max_summons: 2, cooldown: 30, cast: 1.5}
+    - {id: fade, type: teleport_behind, cooldown: 14, cast: 0.6, coefficient: 1.2, range: [6, 20]}
+  lore:
+    - "교단 성가를 지휘한다. 지휘봉을 내리면 그 자리의 모든 소리가 사라진다."
+
+# ---------------------------------------------------------------- 지역 보스
+
+archbishop_serban:
+  name: 침묵교단 대주교 세르반
+  entity: evoker
+  rank: boss
+  level: [100, 100]
+  hp: 1.0
+  damage: 1.0
+  scale: 1.6
+  attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
+  codex: cultist
+  color: legendary
+  resist: {void: 0.4}
+  weakness: holy
+  loot: zone_belfry_boss
+  gold: [450, 700]
+  sounds:
+    death: {sound: block.bell.resonate, pitch: 0.5, volume: 2.0}
+  spawn_particles: {particle: soul, count: 60, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 34
+    reset: 12
+    enrage: 330
+    bar: {color: purple, overlay: notched_12}
+    intro: "쉿. 들리나? 아무것도. 그게 평화다."
+    phases:
+      - at: 1.0
+        abilities:
+          - {id: litany, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.85, cooldown: 8, cast: 1.0, coefficient: 0.85, effect: {id: silence, seconds: 1, chance: 0.3}}
+          - {id: absolution, type: teleport_behind, cooldown: 12, cast: 0.6, coefficient: 1.4, range: [6, 24]}
+      - at: 0.6
+        say: "너희가 모으는 파편 하나하나가 비명이다. 그걸 다시 붙이겠다고?"
+        transition: 2.0
+        abilities:
+          - {id: vigil_of_silence, type: shield_phase, summon: hush_zealot, count: 3, duration: 25, cast: 1.5}
+          - {id: hush_lance, type: beam, element: void, cooldown: 10, cast: 1.5, length: 24, width: 1.0, coefficient: 2.4, duration: 1.5, interval: 0.25}
+      - at: 0.3
+        say: "괜찮다. 곧 조용해질 거다. 다들 그렇게 된다."
+        damage_bonus: 0.25
+        abilities:
+          - {id: still_ground, type: ground_zone, element: void, cooldown: 10, cast: 1.2, radius: 5, duration: 8, interval: 0.5, coefficient: 0.5, effect: {id: silence, seconds: 1.5}}
+          - {id: final_hush, type: aoe_pulse, element: void, cooldown: 12, cast: 1.6, radius: 7, coefficient: 2.0, knockback: 1.1}
+          - {id: zeal_unbound, type: enrage, damage_bonus: 0.35, speed_bonus: 0.15}
+  lore:
+    - "종지기 기사단 군종 사제 출신이라는 소문이 있다. 기사단은 소문을 부정하지도 인정하지도 않는다."

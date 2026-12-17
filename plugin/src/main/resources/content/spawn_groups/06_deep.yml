@@ -1,0 +1,41 @@
+deep_wilds:
+  zone: deep
+  mobs:
+    hollow_tendril: 3
+    abyss_priest: 3
+    hollow_crawler: 5
+    null_ooze: 4
+    entranced_miner: 5
+    hollow_boar: 3
+    abyss_archer: 3
+  max_alive: 56
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.03
+  champion_chance: 0.005
+
+deep_elites:
+  zone: deep
+  mobs:
+    abyss_hierarch: 2
+    tendril_mass: 2
+  max_alive: 4
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+deep_boss:
+  zone: deep
+  anchors:
+    - [-1550, -1550]
+  radius: 4
+  mobs:
+    devourer_amur: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

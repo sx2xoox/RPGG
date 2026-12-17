@@ -1,0 +1,222 @@
+# 침묵의 설원 (Lv 40–55)
+
+frost_wolf:
+  name: 서리 늑대
+  entity: wolf
+  level: [40, 48]
+  hp: 0.9
+  damage: 1.05
+  speed: 1.15
+  scale: 1.1
+  aggro: 14
+  attack: {style: melee, element: frost}
+  codex: beast
+  resist: {frost: 0.6}
+  weakness: fire
+  loot: zone_tundra_normal
+  abilities:
+    - {id: frost_bite, type: charge, element: frost, cooldown: 10, cast: 0.8, coefficient: 1.2, length: 9, speed: 1.0, range: [4, 10], effect: {id: chill, seconds: 3}}
+  lore:
+    - "울지 않는 늑대다. 설원에선 소리가 얼어서라고들 하는데, 사냥꾼 오렌은 놈들이 일부러 참는 거라고 했다."
+
+hushed_knight:
+  name: 무음 기사
+  entity: skeleton
+  level: [42, 52]
+  hp: 1.2
+  damage: 1.1
+  defense: 1.3
+  silent: true
+  codex: undead
+  equipment:
+    main_hand: {material: iron_sword, model: mob/hushed_blade}
+    head: iron_helmet
+    chest: iron_chestplate
+    legs: iron_leggings
+  resist: {frost: 0.7}
+  weakness: holy
+  loot: zone_tundra_normal
+  abilities:
+    - {id: hush_strike, type: charge, cooldown: 12, cast: 1.0, coefficient: 1.4, length: 8, speed: 0.9, range: [4, 9], effect: {id: silence, seconds: 2}}
+  lore:
+    - "갑옷이 부딪혀도 아무 소리가 안 난다. 기사단 문장은 긁어서 지웠다."
+
+snow_stalker:
+  name: 설원 추적자
+  entity: polar_bear
+  level: [43, 52]
+  hp: 1.4
+  damage: 1.15
+  speed: 0.95
+  aggro: 10
+  codex: beast
+  resist: {frost: 0.5}
+  weakness: fire
+  loot: zone_tundra_normal
+  abilities:
+    - {id: maul, type: leap_slam, cooldown: 13, cast: 1.2, radius: 3, coefficient: 1.6, knockback: 0.8, range: [3, 10]}
+  lore:
+    - "발자국이 두 줄이다. 한 줄은 앞으로, 한 줄은 뒤로 찍혀 있다. 어느 쪽으로 갔는지 아무도 모른다."
+
+frozen_chorister:
+  name: 얼어붙은 성가대원
+  entity: zombie_villager
+  level: [44, 54]
+  hp: 0.85
+  damage: 1.1
+  attack: {style: caster, element: frost, range: 11, interval: 2.2, model: mob/orb_frost}
+  codex: undead
+  resist: {frost: 0.5}
+  weakness: fire
+  aura: {particle: snowflake, count: 1, spread: 0.4, speed: 0.01}
+  loot: zone_tundra_normal
+  lore:
+    - "입을 벌린 채 얼었다. 마지막 음이 목에 걸린 것처럼 가끔 떨린다."
+
+frosthorn_goat:
+  name: 서리뿔 산양
+  entity: goat
+  level: [40, 50]
+  hp: 1.0
+  damage: 1.05
+  scale: 1.3
+  aggro: 9
+  codex: beast
+  resist: {frost: 0.6}
+  loot: zone_tundra_normal
+  abilities:
+    - {id: horn_slam, type: charge, cooldown: 10, cast: 1.0, coefficient: 1.4, length: 11, speed: 1.1, knockback: 1.6, range: [5, 13]}
+  lore:
+    - "뿔에 고드름이 맺혀 있다. 받히면 멍보다 동상이 먼저 든다."
+
+rime_wing:
+  name: 서리날개 망령
+  entity: phantom
+  level: [46, 55]
+  hp: 0.8
+  damage: 1.1
+  scale: 1.2
+  aggro: 18
+  codex: spirit
+  resist: {frost: 0.5}
+  aura: {particle: snowflake, count: 1, spread: 0.6, speed: 0.01}
+  loot: zone_tundra_normal
+  lore:
+    - "눈보라 속에서 날개 그림자만 보인다. 바람이 멎는 순간 내려온다."
+
+frostbitten_pilgrim:
+  name: 동상 입은 순례자
+  entity: zombie
+  level: [40, 47]
+  hp: 1.0
+  damage: 1.0
+  speed: 0.9
+  codex: undead
+  equipment:
+    chest: {material: leather_chestplate, dye: "#9fb7c9"}
+    head: {material: leather_helmet, dye: "#d6e4ee"}
+  weakness: fire
+  loot: zone_tundra_normal
+  lore:
+    - "들꽃 순례단 표식이 목에 걸려 있다. 순례단은 설원 쪽 명부에서 이름을 지우지 않았다."
+
+# ---------------------------------------------------------------- 정예
+
+hushed_captain:
+  name: 무음 기사 단장
+  entity: skeleton
+  rank: elite
+  level: [50, 55]
+  hp: 1.15
+  damage: 1.15
+  defense: 1.4
+  scale: 1.25
+  silent: true
+  codex: undead
+  equipment:
+    main_hand: {material: diamond_sword, model: mob/hushed_greatsword}
+    head: diamond_helmet
+    chest: iron_chestplate
+    legs: iron_leggings
+    feet: iron_boots
+  weakness: holy
+  loot: zone_tundra_elite
+  gold: [30, 50]
+  abilities:
+    - {id: silent_charge, type: charge, cooldown: 10, cast: 0.9, coefficient: 1.7, length: 12, speed: 1.1, knockback: 0.8, range: [4, 14]}
+    - {id: hush_wave, type: aoe_pulse, element: frost, cooldown: 14, cast: 1.3, radius: 5, coefficient: 1.4, effect: {id: silence, seconds: 2.5}}
+  lore:
+    - "기사단 마지막 순찰 기록에 이름이 있다. 귀환 표시는 없다."
+
+pack_alpha:
+  name: 서리 늑대 우두머리
+  entity: wolf
+  rank: elite
+  level: [48, 55]
+  hp: 1.2
+  damage: 1.15
+  scale: 1.6
+  speed: 1.1
+  attack: {style: melee, element: frost}
+  codex: beast
+  resist: {frost: 0.5}
+  weakness: fire
+  loot: zone_tundra_elite
+  gold: [28, 46]
+  abilities:
+    - {id: call_pack, type: summon, summon: frost_wolf, count: 2, max_summons: 3, cooldown: 22, cast: 1.2}
+    - {id: frost_pounce, type: leap_slam, element: frost, cooldown: 12, cast: 1.1, radius: 3.5, coefficient: 1.7, range: [4, 14], effect: {id: chill, seconds: 4, stacks: 2}}
+  lore:
+    - "한쪽 귀가 없다. 덫을 물어뜯고 나온 자국이라고 오렌이 술자리마다 말한다."
+
+# ---------------------------------------------------------------- 지역 보스
+
+silent_king_orvin:
+  name: 무음의 기사왕 오르빈
+  entity: skeleton
+  rank: boss
+  level: [55, 55]
+  hp: 1.0
+  damage: 1.0
+  defense: 1.2
+  scale: 1.9
+  codex: undead
+  color: legendary
+  equipment:
+    main_hand: {material: netherite_sword, model: mob/orvin_blade}
+    head: netherite_helmet
+    chest: netherite_chestplate
+    legs: iron_leggings
+    feet: iron_boots
+  weakness: holy
+  resist: {frost: 0.6}
+  loot: zone_tundra_boss
+  gold: [160, 260]
+  sounds:
+    hurt: {sound: entity.skeleton.hurt, pitch: 0.6}
+    death: {sound: block.bell.resonate, pitch: 0.6, volume: 2.0}
+  spawn_particles: {particle: snowflake, count: 60, spread: 1.6, speed: 0.04}
+  boss:
+    arena: 32
+    reset: 12
+    enrage: 300
+    bar: {color: blue, overlay: notched_10}
+    intro: "물러나라. 여긴 기사단이 버린 땅이다."
+    phases:
+      - at: 1.0
+        abilities:
+          - {id: kings_charge, type: charge, cooldown: 9, cast: 0.9, coefficient: 1.8, length: 14, speed: 1.2, knockback: 1.0, range: [4, 16]}
+          - {id: frozen_oath, type: aoe_pulse, element: frost, cooldown: 13, cast: 1.4, radius: 5.5, coefficient: 1.5, effect: {id: silence, seconds: 2}}
+      - at: 0.55
+        say: "종이 깨진 날 나는 들었다. 그 뒤로 아무것도 듣지 않기로 했다."
+        abilities:
+          - {id: rime_field, type: ground_zone, element: frost, cooldown: 12, cast: 1.2, radius: 4.5, duration: 8, interval: 0.5, coefficient: 0.35, effect: {id: chill, seconds: 2}}
+          - {id: rise_knights, type: summon, summon: hushed_knight, count: 2, max_summons: 3, cooldown: 30, cast: 1.6}
+      - at: 0.25
+        say: "조용히. 조용히 끝내자."
+        damage_bonus: 0.25
+        abilities:
+          - {id: glacier_line, type: beam, element: frost, cooldown: 10, cast: 1.5, length: 20, width: 1.0, coefficient: 2.4, effect: {id: chill, seconds: 3, stacks: 2}}
+          - {id: last_vigil, type: enrage, damage_bonus: 0.35, speed_bonus: 0.15}
+  lore:
+    - "기사단 연대기에 오르빈의 이름은 '실종'으로 적혀 있다. 설원 사람들은 그 단어를 비웃는다."

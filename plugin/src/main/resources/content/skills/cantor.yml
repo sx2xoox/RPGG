@@ -1,0 +1,400 @@
+# 울림사제 기본 스킬 8종. 형식: docs/modules/clazz.md
+# 치유량 = 평균 무기 피해 × coefficient × 주능력치 배율 + 대상 최대 생명력 × percent (치유량 % 적용).
+
+holy_smite:
+  class: cantor
+  name: 신성 강타
+  description:
+    - 종망치에 신성한 울림을 실어 앞쪽의 적을 내리친다.
+    - 내리칠 때마다 자신의 생명력을 조금 회복한다.
+  material: golden_axe
+  level: 1
+  cost: 10
+  cooldown: [5, 5, 4.5, 4.5, 4]
+  aim: direction
+  on_cast:
+    - type: sound
+      sound: entity.player.attack.strong
+      volume: 0.8
+      pitch: 0.9
+      at: caster
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 4, angle: 90}
+      coefficient: {base: 1.6, per_rank: 0.16}
+      element: holy
+      hit: {particle: end_rod, count: 6}
+    - type: heal
+      target: self
+      percent: {base: 0.03, per_rank: 0.005}
+    - type: particles
+      particle: dust
+      color: holy
+      size: 1.5
+      shape: arc
+      radius: 3.2
+      angle: 90
+      points: 18
+      y: 1.0
+    - type: particles
+      particle: end_rod
+      shape: arc
+      radius: 2.4
+      angle: 90
+      points: 9
+      speed: 0.02
+      y: 1.1
+    - type: sound
+      sound: block.bell.use
+      volume: 0.7
+      pitch: 1.4
+
+healing_chant:
+  class: cantor
+  name: 성가 치유
+  description:
+    - 짧은 성가로 아군 하나를 치유하고 재생 효과를 건다.
+    - 바라보는 아군이 없으면 자신을 치유한다.
+  material: glistering_melon_slice
+  level: 1
+  cost: 18
+  cooldown: 3
+  cast_time: [1, 1, 0.9, 0.9, 0.8]
+  aim: ally
+  range: 20
+  actions:
+    - type: heal
+      target: primary
+      coefficient: {base: 1.2, per_rank: 0.12}
+      percent: {base: 0.06, per_rank: 0.01}
+      hit: {particle: happy_villager, count: 10}
+    - type: status
+      target: primary
+      effect: regen
+      duration: 4
+    - type: particles
+      particle: end_rod
+      shape: spiral
+      radius: 0.8
+      height: 2.2
+      turns: 2
+      points: 26
+      at: primary
+      y: 0
+    - type: particles
+      particle: dust
+      color: set
+      size: 1.2
+      shape: ring
+      radius: 1.0
+      points: 14
+      at: primary
+      y: 0.1
+    - type: sound
+      sound: block.amethyst_block.chime
+      volume: 1.0
+      pitch: 1.2
+      at: primary
+    - type: sound
+      sound: block.note_block.chime
+      volume: 0.6
+      pitch: 1.5
+      at: primary
+
+bell_of_judgment:
+  class: cantor
+  name: 심판의 종
+  description:
+    - 지정한 곳 위로 심판의 종을 울린다.
+    - 잠시 뒤 종소리가 내리쳐 적에게 신성 피해를 주고 기절시킨다.
+  material: bell
+  level: 3
+  cost: 20
+  cooldown: [10, 9.5, 9, 8.5, 8]
+  aim: ground
+  range: 16
+  on_cast:
+    - type: sound
+      sound: block.bell.resonate
+      volume: 0.7
+      pitch: 1.2
+      at: origin
+  actions:
+    - type: delay
+      ticks: 16
+      telegraph_radius: 3.5
+      telegraph: {particle: dust, color: holy, size: 1.4, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 3.5}
+          coefficient: {base: 2.2, per_rank: 0.22}
+          element: holy
+          hit: {particle: end_rod, count: 8}
+        - type: status
+          area: {radius: 3.5}
+          effect: stun
+          duration: [1, 1, 1.25, 1.25, 1.5]
+        - type: particles
+          particle: end_rod
+          shape: spiral
+          radius: 0.6
+          height: 4
+          turns: 2.5
+          points: 30
+          y: 0
+        - type: particles
+          particle: firework
+          shape: ring
+          radius: 3.2
+          points: 28
+          speed: 0.05
+          y: 0.3
+        - type: particles
+          particle: dust
+          color: gold
+          size: 2.0
+          shape: burst
+          count: 30
+          spread: 1.2
+          y: 1.2
+        - type: sound
+          sound: block.bell.use
+          volume: 1.2
+          pitch: 0.6
+        - type: sound
+          sound: entity.lightning_bolt.impact
+          volume: 0.5
+          pitch: 1.4
+
+warding_toll:
+  class: cantor
+  name: 보호의 울림
+  description:
+    - 맑은 종소리로 주변의 아군 모두에게 보호막을 씌운다.
+  material: golden_chestplate
+  level: 6
+  cost: 24
+  cooldown: [18, 17, 16, 15, 14]
+  aim: self
+  actions:
+    - type: shield
+      area: {radius: 8}
+      coefficient: {base: 1.5, per_rank: 0.15}
+      percent: {base: 0.06, per_rank: 0.01}
+      duration: 8
+      hit: {particle: end_rod, count: 6}
+    - type: particles
+      particle: dust
+      color: set
+      size: 1.6
+      shape: ring
+      radius: 2.5
+      y: 0.3
+    - type: particles
+      particle: dust
+      color: set
+      size: 1.3
+      shape: ring
+      radius: 5
+      y: 0.3
+    - type: particles
+      particle: dust
+      color: set
+      size: 1.0
+      shape: ring
+      radius: 7.5
+      y: 0.3
+    - type: sound
+      sound: block.bell.resonate
+      volume: 1.0
+      pitch: 1.5
+    - type: sound
+      sound: block.amethyst_block.chime
+      volume: 1.0
+      pitch: 0.9
+
+purify:
+  class: cantor
+  name: 정화
+  description:
+    - 아군 하나의 해로운 효과를 모두 걷어 내고 생명력을 회복시킨다.
+    - 바라보는 아군이 없으면 자신을 정화한다.
+  material: milk_bucket
+  level: 10
+  cost: 15
+  cooldown: [12, 11, 10.5, 10, 9]
+  aim: ally
+  range: 20
+  actions:
+    - type: cleanse
+      target: primary
+    - type: heal
+      target: primary
+      coefficient: {base: 0.6, per_rank: 0.06}
+      percent: 0.03
+      hit: {particle: end_rod, count: 10}
+    - type: particles
+      particle: totem_of_undying
+      shape: burst
+      count: 20
+      spread: 0.4
+      speed: 0.2
+      at: primary
+      y: 1.0
+    - type: particles
+      particle: wax_off
+      shape: sphere
+      radius: 1.0
+      points: 20
+      at: primary
+      y: 1.0
+    - type: sound
+      sound: block.beacon.power_select
+      volume: 0.7
+      pitch: 1.6
+      at: primary
+
+resonance_hymn:
+  class: cantor
+  name: 공명 찬가
+  description:
+    - 찬가를 부르며 주변의 아군을 매초 치유하고 공격력을 높인다.
+    - 찬가의 울림은 시전자를 따라다닌다.
+  material: jukebox
+  level: 14
+  cost: 30
+  cooldown: [30, 28, 27, 25, 24]
+  aim: self
+  on_cast:
+    - type: sound
+      sound: block.beacon.activate
+      volume: 0.8
+      pitch: 1.5
+      at: caster
+  actions:
+    - type: zone
+      radius: 6
+      duration: [8, 8, 9, 9, 10]
+      interval: 20
+      follow: true
+      limit: 1
+      ring: {particle: dust, color: set, size: 1.2, y: 0.2}
+      actions:
+        - type: heal
+          coefficient: {base: 0.25, per_rank: 0.03}
+          percent: 0.01
+          hit: {particle: heart, count: 1}
+        - type: status
+          who: allies
+          effect: empower
+          duration: 2
+        - type: particles
+          particle: note
+          shape: ring
+          radius: 2.5
+          points: 8
+          y: 2.0
+        - type: sound
+          sound: block.note_block.chime
+          volume: 0.5
+          pitch: 1.2
+
+echo_wave:
+  class: cantor
+  name: 울림 파동
+  description:
+    - 종을 세게 울려 앞으로 뻗는 파동을 일으킨다.
+    - 파동에 닿은 적은 밀려나고, 아군은 치유된다.
+  material: echo_shard
+  level: 18
+  cost: 22
+  cooldown: [12, 11, 10.5, 10, 9]
+  aim: direction
+  actions:
+    - type: damage
+      area: {shape: line, length: 12, width: 3, at: caster}
+      coefficient: {base: 1.8, per_rank: 0.18}
+      element: holy
+      hit: {particle: end_rod, count: 6}
+    - type: knockback
+      area: {shape: line, length: 12, width: 3, at: caster}
+      strength: 0.9
+      vertical: 0.25
+    - type: heal
+      area: {shape: line, length: 12, width: 3, at: caster, include_self: false}
+      coefficient: {base: 0.5, per_rank: 0.05}
+      hit: {particle: happy_villager, count: 6}
+    - type: particles
+      particle: sonic_boom
+      shape: line
+      length: 11
+      points: 5
+      y: 1.1
+    - type: particles
+      particle: dust
+      color: set
+      size: 1.4
+      shape: line
+      length: 12
+      points: 36
+      spread: 0.3
+      y: 1.0
+    - type: sound
+      sound: entity.warden.sonic_boom
+      volume: 0.4
+      pitch: 1.8
+    - type: sound
+      sound: block.bell.use
+      volume: 0.8
+      pitch: 1.0
+
+guardian_totem:
+  class: cantor
+  name: 수호 종탑
+  description:
+    - 지정한 곳에 작은 종탑을 세운다. 하나만 유지된다.
+    - 종탑은 매초 주변 아군을 치유하고 단단하게 하며, 적에게 신성 피해를 준다.
+  material: lightning_rod
+  level: 24
+  cost: 35
+  cooldown: [35, 33, 31, 30, 28]
+  aim: ground
+  range: 10
+  on_cast:
+    - type: sound
+      sound: block.anvil.land
+      volume: 0.5
+      pitch: 1.4
+      at: origin
+  actions:
+    - type: zone
+      radius: 6
+      duration: [10, 10, 11, 11, 12]
+      interval: 20
+      limit: 1
+      ring: {particle: dust, color: set, size: 1.3, y: 0.15}
+      display: {model: fx/guardian_totem, material: bell, scale: 1.2, height: 0.6}
+      actions:
+        - type: heal
+          coefficient: {base: 0.35, per_rank: 0.04}
+          percent: 0.015
+          hit: {particle: happy_villager, count: 3}
+        - type: status
+          who: allies
+          effect: fortify
+          duration: 2
+        - type: damage
+          coefficient: {base: 0.4, per_rank: 0.05}
+          element: holy
+          hit: {particle: end_rod, count: 3}
+        - type: particles
+          particle: end_rod
+          shape: ring
+          radius: 1.0
+          points: 10
+          speed: 0.03
+          y: 1.6
+        - type: sound
+          sound: block.bell.use
+          volume: 0.4
+          pitch: 1.8

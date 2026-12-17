@@ -1,0 +1,168 @@
+package gg.resona.clazz.engine;
+
+import gg.resona.clazz.skill.SkillDef;
+import gg.resona.profile.PlayerSession;
+import org.bukkit.Location;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.util.Vector;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Runtime casting state of one character (session attachment, cleared on character switch).
+ * Main thread only.
+ */
+public final class CasterState {
+
+    public static final PlayerSession.Attachment<CasterState> KEY = new PlayerSession.Attachment<>("clazz.caster", CasterState.class);
+
+    /** A cast in progress (cast time) or an active channel. */
+    public static final class Cast {
+        public final SkillDef skill;
+        public final int rank;
+        public final int slot;
+        public final long startedTick;
+        public final long endTick;
+        public final boolean channel;
+        public LivingEntity primary;
+        public Location point;
+        public Vector direction;
+        public long nextPulseTick;
+
+        Cast(SkillDef skill, int rank, int slot, long startedTick, long endTick, boolean channel) {
+            this.skill = skill;
+            this.rank = rank;
+            this.slot = slot;
+            this.startedTick = startedTick;
+            this.endTick = endTick;
+            this.channel = channel;
+        }
+
+        public double progress(long now) {
+            long total = Math.max(1, endTick - startedTick);
+            return Math.clamp((double) (now - startedTick) / total, 0, 1);
+        }
+    }
+
+    /** Skill id → wall-clock time the skill is ready again (ms). */
+    final Map<String, Long> readyAt = new HashMap<>();
+    /** Skill id → full length of its current cooldown (ms), for sweep fractions. */
+    final Map<String, Long> totalMs = new HashMap<>();
+
+    boolean stance;
+    long stanceSince;
+    long lastStanceActivity;
+    long gcdUntil;
+    long gcdTotal;
+    long boltReadyAt;
+    long lastDropTick = -100;
+    long lastQuickCastTick = -100;
+    long lastFeedbackTick = -100;
+    String lastFeedbackKey;
+    long lastFeedbackAt;
+    Cast cast;
+    /** Dash or leap in progress; casting is blocked meanwhile. */
+    Motion motion;
+
+    public boolean inStance() {
+        return stance;
+    }
+
+    public void stance(boolean on) {
+        stance = on;
+        if (on) {
+            stanceSince = System.currentTimeMillis();
+            lastStanceActivity = stanceSince;
+        }
+    }
+
+    public void markActivity() {
+        lastStanceActivity = System.currentTimeMillis();
+    }
+
+    public long lastActivity() {
+        return lastStanceActivity;
+    }
+
+    public void markDrop(long serverTick) {
+        lastDropTick = serverTick;
+    }
+
+    public long lastDrop() {
+        return lastDropTick;
+    }
+
+    public void markQuickCast(long serverTick) {
+        lastQuickCastTick = serverTick;
+    }
+
+    public long lastQuickCast() {
+        return lastQuickCastTick;
+    }
+
+    public Cast cast() {
+        return cast;
+    }
+
+    public boolean moving() {
+        return motion != null;
+    }
+
+    public long readyAt(String skill) {
+        return readyAt.getOrDefault(skill, 0L);
+    }
+
+    public long cooldownTotal(String skill) {
+        return totalMs.getOrDefault(skill, 0L);
+    }
+
+    void startCooldown(String skill, long now, long millis) {
+        if (millis <= 0) {
+            readyAt.remove(skill);
+            totalMs.remove(skill);
+            return;
+        }
+        readyAt.put(skill, now + millis);
+        totalMs.put(skill, millis);
+    }
+
+    void clearCooldowns() {
+        readyAt.clear();
+        totalMs.clear();
+        gcdUntil = 0;
+        boltReadyAt = 0;
+    }
+
+    Cast beginCast(SkillDef skill, int rank, int slot, long now, long end, boolean channel) {
+        cast = new Cast(skill, rank, slot, now, end, channel);
+        return cast;
+    }
+
+    /** Movement skill in flight. */
+    static final class Motion {
+        final SkillDef skill;
+        final int rank;
+        final long startTick;
+        final int ticks;
+        final Vector start;
+        final Vector end;
+        final Vector dir;
+        final boolean leap;
+        final double arcHeight;
+        final java.util.Set<java.util.UUID> passed = new java.util.HashSet<>();
+
+        Motion(SkillDef skill, int rank, long startTick, int ticks, Vector start, Vector end, Vector dir, boolean leap,
+               double arcHeight) {
+            this.skill = skill;
+            this.rank = rank;
+            this.startTick = startTick;
+            this.ticks = ticks;
+            this.start = start;
+            this.end = end;
+            this.dir = dir;
+            this.leap = leap;
+            this.arcHeight = arcHeight;
+        }
+    }
+}

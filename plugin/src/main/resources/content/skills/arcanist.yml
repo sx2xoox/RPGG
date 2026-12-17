@@ -1,0 +1,414 @@
+# 비전학자 기본 스킬 8종. 형식: docs/modules/clazz.md
+
+fireball:
+  class: arcanist
+  name: 화염구
+  description:
+    - 불덩이를 날린다. 명중하면 폭발해 주변의 적을 태운다.
+  material: fire_charge
+  level: 1
+  cost: 14
+  cooldown: [4, 4, 3.5, 3.5, 3]
+  aim: direction
+  delivery:
+    type: projectile
+    speed: 1.6
+    hit_radius: 0.6
+    max_distance: 26
+    detonate: true
+    trail: {particle: flame, count: 3, spread: 0.08}
+    display: {model: fx/fireball, material: fire_charge, scale: 0.8}
+  on_cast:
+    - type: sound
+      sound: entity.blaze.shoot
+      volume: 0.8
+      pitch: 1.0
+      at: caster
+  actions:
+    - type: damage
+      area: {radius: 2.5}
+      coefficient: {base: 1.7, per_rank: 0.17}
+      element: fire
+      hit: {particle: flame, count: 8}
+    - type: status
+      area: {radius: 2.5}
+      effect: burn
+      duration: 3
+      chance: {base: 0.5, per_rank: 0.1}
+    - type: particles
+      particle: lava
+      shape: burst
+      count: 8
+      spread: 0.6
+      y: 0.4
+    - type: particles
+      particle: flame
+      shape: sphere
+      radius: 1.6
+      points: 30
+      speed: 0.03
+      y: 0.5
+    - type: sound
+      sound: entity.generic.explode
+      volume: 0.6
+      pitch: 1.5
+
+frost_lance:
+  class: arcanist
+  name: 서리 창
+  description:
+    - 얼음 창을 던져 적 세 명까지 꿰뚫고 냉기를 남긴다.
+    - 냉기가 세 번 쌓인 적은 얼어붙는다.
+  material: prismarine_shard
+  level: 1
+  cost: 14
+  cooldown: [6, 5.5, 5.5, 5, 5]
+  aim: direction
+  delivery:
+    type: projectile
+    speed: 2.6
+    pierce: 2
+    hit_radius: 0.45
+    max_distance: 28
+    trail: {particle: snowflake, count: 2, spread: 0.05}
+    display: {model: fx/frost_lance, material: prismarine_shard, scale: 0.9, spin: true}
+  on_cast:
+    - type: sound
+      sound: entity.player.hurt_freeze
+      volume: 0.7
+      pitch: 1.5
+      at: caster
+  actions:
+    - type: damage
+      target: primary
+      coefficient: {base: 1.5, per_rank: 0.15}
+      element: frost
+      hit: {particle: snowflake, count: 12}
+    - type: status
+      target: primary
+      effect: chill
+      duration: 3
+    - type: sound
+      sound: block.glass.break
+      volume: 0.6
+      pitch: 1.6
+
+chain_lightning:
+  class: arcanist
+  name: 연쇄 번개
+  description:
+    - 대상에게 번개를 내리꽂는다. 번개는 주변의 적에게 옮겨 간다.
+    - 옮겨 갈 때마다 피해가 조금씩 줄어든다.
+  material: lightning_rod
+  level: 3
+  cost: 20
+  cooldown: [8, 7.5, 7, 6.5, 6]
+  aim: enemy
+  range: 18
+  on_cast:
+    - type: sound
+      sound: entity.lightning_bolt.impact
+      volume: 0.6
+      pitch: 1.6
+      at: caster
+  actions:
+    - type: chain
+      jumps: [3, 3, 4, 4, 5]
+      range: 7
+      falloff: 0.85
+      jump_delay: 3
+      link: {particle: electric_spark, spread: 0.35}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 1.3, per_rank: 0.13}
+          element: lightning
+          hit: {particle: electric_spark, count: 14}
+        - type: status
+          target: primary
+          effect: shock
+          duration: 4
+          chance: 0.3
+        - type: sound
+          sound: block.amethyst_block.hit
+          volume: 0.8
+          pitch: 1.8
+
+blink:
+  class: arcanist
+  name: 점멸
+  description:
+    - 바라보는 방향으로 순간 이동한다.
+    - 떠난 자리의 적은 냉기에 휩싸인다.
+  material: ender_pearl
+  level: 6
+  cost: 15
+  cooldown: [14, 13, 12, 11, 10]
+  aim: direction
+  delivery:
+    type: blink
+    distance: 9
+    depart:
+      - type: status
+        area: {radius: 3}
+        effect: chill
+        duration: 2
+      - type: particles
+        particle: reverse_portal
+        shape: burst
+        count: 40
+        spread: 0.4
+        speed: 0.05
+        y: 1.0
+      - type: particles
+        particle: snowflake
+        shape: ring
+        radius: 2.5
+        points: 18
+        y: 0.3
+  actions:
+    - type: particles
+      particle: portal
+      shape: burst
+      count: 40
+      spread: 0.4
+      speed: 0.4
+      y: 1.0
+    - type: particles
+      particle: dust
+      color: rare
+      size: 1.2
+      shape: ring
+      radius: 1.0
+      points: 14
+      y: 0.1
+    - type: sound
+      sound: entity.enderman.teleport
+      volume: 0.8
+      pitch: 1.4
+
+arcane_burst:
+  class: arcanist
+  name: 마력 폭발
+  description:
+    - 몸에 모은 공명을 한꺼번에 터뜨려 주변의 적을 밀어낸다.
+  material: amethyst_cluster
+  level: 10
+  cost: 22
+  cooldown: [12, 11, 10.5, 10, 9]
+  aim: self
+  actions:
+    - type: damage
+      area: {radius: 5}
+      coefficient: {base: 1.8, per_rank: 0.2}
+      element: void
+      hit: {particle: witch, count: 10}
+    - type: knockback
+      area: {radius: 5}
+      strength: 1.2
+      vertical: 0.35
+    - type: particles
+      particle: witch
+      shape: sphere
+      radius: 2.5
+      points: 50
+      y: 1.0
+    - type: particles
+      particle: dust
+      color: void
+      size: 2.0
+      shape: ring
+      radius: 4.5
+      y: 0.2
+    - type: particles
+      particle: reverse_portal
+      shape: burst
+      count: 40
+      spread: 0.3
+      speed: 0.3
+      y: 1.0
+    - type: sound
+      sound: entity.evoker.cast_spell
+      volume: 0.9
+      pitch: 1.2
+    - type: sound
+      sound: entity.breeze.wind_burst
+      volume: 0.8
+      pitch: 0.9
+
+time_warp:
+  class: arcanist
+  name: 시간 왜곡장
+  description:
+    - 지정한 곳의 시간을 비튼다.
+    - 안의 적은 느려지며 서서히 피해를 입고, 아군은 빨라진다.
+  material: clock
+  level: 14
+  cost: 28
+  cooldown: [22, 21, 20, 19, 18]
+  aim: ground
+  range: 18
+  on_cast:
+    - type: sound
+      sound: block.beacon.activate
+      volume: 0.7
+      pitch: 1.7
+      at: origin
+  actions:
+    - type: zone
+      radius: 5
+      duration: [6, 6, 6.5, 7, 7.5]
+      interval: 20
+      ring: {particle: dust, color: void, size: 1.4, y: 0.15}
+      display: {model: fx/time_warp, material: clock, scale: 1.4, height: 0.4, spin: true}
+      actions:
+        - type: status
+          effect: chill
+          duration: 1.5
+        - type: damage
+          coefficient: {base: 0.22, per_rank: 0.03}
+          element: void
+          dot: true
+          hit: {particle: witch, count: 3}
+        - type: status
+          who: allies
+          effect: haste
+          duration: 2
+        - type: particles
+          particle: enchant
+          shape: spiral
+          radius: 4
+          height: 1.5
+          turns: 1.5
+          points: 36
+          speed: 0.2
+          y: 0.1
+        - type: sound
+          sound: block.amethyst_block.resonate
+          volume: 0.5
+          pitch: 0.6
+
+meteor:
+  class: arcanist
+  name: 운석 낙하
+  description:
+    - 잠시 집중한 뒤 지정한 곳에 운석을 떨어뜨린다.
+    - 충돌 지점의 적은 기절하고, 땅은 한동안 불탄다.
+  material: magma_block
+  level: 18
+  cost: 35
+  cooldown: [20, 19, 18, 17, 16]
+  cast_time: [1, 1, 0.9, 0.9, 0.8]
+  aim: ground
+  range: 24
+  actions:
+    - type: delay
+      ticks: 24
+      telegraph_radius: 4.5
+      telegraph: {particle: dust, color: fire, size: 1.6, y: 0.15}
+      actions:
+        - type: damage
+          area: {radius: 4.5}
+          coefficient: {base: 3.2, per_rank: 0.3}
+          element: fire
+          hit: {particle: lava, count: 4}
+        - type: status
+          area: {radius: 4.5}
+          effect: stun
+          duration: 0.75
+        - type: status
+          area: {radius: 4.5}
+          effect: burn
+          duration: 4
+        - type: particles
+          particle: explosion
+          shape: burst
+          count: 4
+          spread: 1.2
+          y: 0.6
+        - type: particles
+          particle: flame
+          shape: ring
+          radius: 4
+          points: 36
+          speed: 0.06
+          y: 0.2
+        - type: particles
+          particle: lava
+          shape: burst
+          count: 20
+          spread: 1.5
+          y: 0.5
+        - type: sound
+          sound: entity.generic.explode
+          volume: 1.2
+          pitch: 0.7
+        - type: zone
+          radius: 3.5
+          duration: 3
+          interval: 10
+          ring: {particle: flame, y: 0.1}
+          actions:
+            - type: damage
+              coefficient: {base: 0.25, per_rank: 0.03}
+              element: fire
+              dot: true
+            - type: particles
+              particle: small_flame
+              shape: burst
+              count: 16
+              spread: 1.6
+              y: 0.2
+    - type: sound
+      sound: entity.blaze.shoot
+      volume: 0.8
+      pitch: 0.5
+      at: caster
+
+resonance_beam:
+  class: arcanist
+  name: 공명 광선
+  description:
+    - 지팡이 끝에서 공명 광선을 뿜어 일직선상의 적을 계속 태운다.
+    - 광선을 쏘는 동안 크게 느려진다. 다시 누르면 멈춘다.
+  material: end_rod
+  level: 24
+  cost: 30
+  cooldown: [14, 13, 12.5, 12, 11]
+  aim: direction
+  delivery:
+    type: channel
+    duration: [2.5, 2.5, 2.75, 2.75, 3]
+    interval: 5
+    move_factor: 0.3
+  on_cast:
+    - type: sound
+      sound: block.beacon.power_select
+      volume: 0.8
+      pitch: 1.8
+      at: caster
+  actions:
+    - type: damage
+      area: {shape: line, length: 16, width: 1.6, at: caster}
+      coefficient: {base: 0.4, per_rank: 0.05}
+      element: void
+      hit: {particle: end_rod, count: 3}
+    - type: particles
+      particle: end_rod
+      shape: line
+      length: 16
+      points: 40
+      y: 1.3
+    - type: particles
+      particle: dust
+      color: rare
+      size: 1.3
+      shape: line
+      length: 16
+      points: 32
+      spread: 0.08
+      y: 1.3
+    - type: sound
+      sound: block.amethyst_block.resonate
+      volume: 0.4
+      pitch: 1.9

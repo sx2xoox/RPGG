@@ -262,13 +262,13 @@ def vanilla_bottom(dst, ctx, k):
         return tex(f"gui/sprites/{rel}")
     def put(img, x, y):
         dst.alpha_composite(img.resize((img.width * k, img.height * k), Image.NEAREST), (x * k, y * k))
-    put(spr("hud/hotbar", False), x0, HGT - 22)
+    put(spr("hud/hotbar"), x0, HGT - 22)
     items = ["item/iron_sword", "item/bow", "item/golden_apple", "item/bread", "item/cooked_beef", None, "item/compass_00",
              None, "item/map"]
     for i, it in enumerate(items):
         if it:
             put(tex(it), x0 + 3 + i * 20, HGT - 19)
-    put(spr("hud/hotbar_selection", False), x0 - 1, HGT - 23)
+    put(spr("hud/hotbar_selection"), x0 - 1, HGT - 23)
     bg = spr("hud/experience_bar_background")
     fg = spr("hud/experience_bar_progress")
     put(bg, x0, HGT - 29)

@@ -1,0 +1,200 @@
+# 공허 심연 (Lv 70–85)
+
+hollow_tendril:
+  name: 공허 촉수
+  entity: enderman
+  level: [70, 78]
+  hp: 1.1
+  damage: 1.15
+  aggro: 12
+  codex: aberration
+  resist: {void: 0.5}
+  weakness: holy
+  aura: {particle: reverse_portal, count: 2, spread: 0.5, speed: 0.02}
+  loot: zone_deep_normal
+  abilities:
+    - {id: lash, type: teleport_behind, cooldown: 11, cast: 0.6, coefficient: 1.3, element: void, range: [5, 18]}
+  lore:
+    - "멀리서 보면 사람 같다. 팔이 땅까지 닿는 걸 보기 전까지는."
+
+abyss_priest:
+  name: 심연 사제
+  entity: evoker
+  level: [72, 82]
+  hp: 0.95
+  damage: 1.15
+  attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
+  codex: cultist
+  resist: {void: 0.6}
+  weakness: holy
+  loot: zone_deep_normal
+  abilities:
+    - {id: dark_mending, type: heal_allies, cooldown: 16, cast: 1.5, radius: 10, heal: 0.12}
+  lore:
+    - "침묵교단 사제복에 은실로 구멍 무늬를 수놓았다. 구멍 안을 오래 보면 기도문이 들린다나."
+
+hollow_crawler:
+  name: 공허 갑각충
+  entity: spider
+  level: [70, 80]
+  hp: 1.0
+  damage: 1.1
+  scale: 1.3
+  attack: {style: melee, element: void}
+  codex: aberration
+  resist: {void: 0.6}
+  weakness: holy
+  loot: zone_deep_normal
+  abilities:
+    - {id: void_leap, type: leap_slam, element: void, cooldown: 12, cast: 1.0, radius: 3, coefficient: 1.5, range: [4, 12]}
+  lore:
+    - "벽을 타고 내려오는 소리가 없다. 다리 끝이 돌에 닿지 않는 것 같다."
+
+null_ooze:
+  name: 공허 점액
+  entity: slime
+  size: 3
+  level: [72, 80]
+  hp: 1.1
+  damage: 1.0
+  codex: aberration
+  resist: {void: 0.5, physical: 0.85}
+  weakness: holy
+  aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
+  loot: zone_deep_normal
+  lore:
+    - "속이 비쳐야 할 자리에 아무것도 비치지 않는다. 던진 돌이 들어가서 안 나온다."
+
+entranced_miner:
+  name: 홀린 광부
+  entity: zombie
+  level: [70, 79]
+  hp: 1.15
+  damage: 1.1
+  codex: undead
+  equipment:
+    main_hand: iron_pickaxe
+    head: {material: leather_helmet, dye: "#3a3346"}
+    chest: {material: leather_chestplate, dye: "#4c4459"}
+  weakness: holy
+  loot: zone_deep_normal
+  lore:
+    - "조금만 더 파면 종소리가 들린다고 했다. 동료들은 그 말 듣고 먼저 올라갔다."
+
+hollow_boar:
+  name: 공허 멧돼지
+  entity: zoglin
+  level: [74, 84]
+  hp: 1.3
+  damage: 1.15
+  codex: beast
+  resist: {void: 0.7}
+  loot: zone_deep_normal
+  abilities:
+    - {id: abyss_gore, type: charge, cooldown: 10, cast: 1.0, coefficient: 1.6, length: 12, speed: 1.1, knockback: 1.3, range: [4, 14]}
+  lore:
+    - "심연 가장자리에서 떨어진 짐승이 다시 기어 올라온 것. 그 사이 뭘 먹었는지는 모른다."
+
+abyss_archer:
+  name: 심연 궁수
+  entity: skeleton
+  level: [76, 85]
+  hp: 0.85
+  damage: 1.15
+  attack: {style: ranged, element: void, range: 16, interval: 1.8}
+  codex: undead
+  equipment:
+    main_hand: bow
+    head: {material: leather_helmet, dye: "#2b2238"}
+  weakness: holy
+  loot: zone_deep_normal
+  lore:
+    - "화살이 땅에 박히면 구멍이 생긴다. 구멍은 화살보다 깊다."
+
+# ---------------------------------------------------------------- 정예
+
+abyss_hierarch:
+  name: 심연 대사제
+  entity: evoker
+  rank: elite
+  level: [80, 85]
+  hp: 1.1
+  damage: 1.2
+  scale: 1.3
+  attack: {style: caster, element: void, range: 13, interval: 1.8, model: mob/orb_void}
+  codex: cultist
+  resist: {void: 0.5}
+  weakness: holy
+  loot: zone_deep_elite
+  gold: [60, 100]
+  abilities:
+    - {id: void_lance, type: beam, element: void, cooldown: 11, cast: 1.4, length: 18, width: 0.8, coefficient: 2.2}
+    - {id: acolytes, type: summon, summon: abyss_priest, count: 2, max_summons: 2, cooldown: 30, cast: 1.5}
+  lore:
+    - "교단에서 심연 쪽 기도를 맡은 자. 설교 도중에 웃는 버릇이 있다."
+
+tendril_mass:
+  name: 공허 촉수 군체
+  entity: enderman
+  rank: elite
+  level: [80, 85]
+  hp: 1.25
+  damage: 1.2
+  scale: 1.6
+  codex: aberration
+  resist: {void: 0.4}
+  weakness: holy
+  aura: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.02}
+  loot: zone_deep_elite
+  gold: [60, 100]
+  abilities:
+    - {id: grasp, type: teleport_behind, element: void, cooldown: 10, cast: 0.6, coefficient: 1.6, range: [5, 20]}
+    - {id: hollow_spread, type: ground_zone, element: void, cooldown: 13, cast: 1.2, radius: 4, duration: 7, interval: 0.5, coefficient: 0.4, effect: {id: silence, seconds: 1.5}}
+  lore:
+    - "촉수 몇 개가 한 몸처럼 움직인다. 각자 다른 쪽을 보고 있다."
+
+# ---------------------------------------------------------------- 지역 보스
+
+devourer_amur:
+  name: 심연 포식자 아무르
+  entity: ravager
+  rank: boss
+  level: [85, 85]
+  hp: 1.0
+  damage: 1.0
+  scale: 1.5
+  codex: aberration
+  resist: {void: 0.5}
+  weakness: holy
+  loot: zone_deep_boss
+  gold: [300, 480]
+  sounds:
+    ambient: {sound: entity.ravager.ambient, pitch: 0.6, volume: 1.6}
+    hurt: {sound: entity.ravager.hurt, pitch: 0.6}
+    death: {sound: entity.ravager.death, pitch: 0.5, volume: 2.0}
+  spawn_particles: {particle: reverse_portal, count: 80, spread: 2.0, speed: 0.1}
+  boss:
+    arena: 34
+    reset: 12
+    enrage: 300
+    bar: {color: purple, overlay: notched_10}
+    intro: "심연 쪽에서 땅이 숨을 들이켜는 소리가 난다."
+    phases:
+      - at: 1.0
+        abilities:
+          - {id: maw_charge, type: charge, cooldown: 9, cast: 1.0, coefficient: 1.9, length: 16, speed: 1.2, knockback: 1.4, range: [4, 18]}
+          - {id: crater, type: leap_slam, element: void, cooldown: 12, cast: 1.3, radius: 5, coefficient: 2.0, knockback: 1.0, range: [4, 18]}
+      - at: 0.6
+        say: "아무르의 등에서 검은 김이 솟는다. 주변 소리가 한 겹씩 꺼진다."
+        abilities:
+          - {id: hollow_ground, type: ground_zone, element: void, cooldown: 11, cast: 1.2, radius: 5, duration: 8, interval: 0.5, coefficient: 0.45, effect: {id: silence, seconds: 1.5}}
+          - {id: void_spit, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.8, cooldown: 8, cast: 1.0, coefficient: 0.85}
+      - at: 0.3
+        say: "심연 바닥에서 촉수들이 기어 올라와 아무르를 감싼다."
+        transition: 2.0
+        abilities:
+          - {id: tendril_cocoon, type: shield_phase, summon: hollow_tendril, count: 3, duration: 25, cast: 1.5}
+          - {id: abyss_roar, type: aoe_pulse, element: void, cooldown: 10, cast: 1.5, radius: 7, coefficient: 1.9, knockback: 1.2}
+          - {id: starving, type: enrage, damage_bonus: 0.4, speed_bonus: 0.2, hp_below: 0.2}
+  lore:
+    - "광부들은 심연 바닥이 가끔 움직인다고 했다. 바닥이 아니라 이 녀석 등이었다."

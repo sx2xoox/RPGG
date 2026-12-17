@@ -1,0 +1,53 @@
+# 월드 보스. 출현 일정은 modules/mob.yml의 world-boss.bosses.
+
+herald_of_silence:
+  name: 적막의 전령
+  entity: iron_golem
+  rank: world_boss
+  level: [60, 60]
+  hp: 1.0
+  damage: 1.0
+  defense: 1.2
+  scale: 2.8
+  speed: 0.9
+  codex: construct
+  color: mythic
+  resist: {void: 0.5}
+  weakness: holy
+  loot: world_boss
+  gold: [500, 900]
+  aura: {particle: soul, count: 3, spread: 1.4, speed: 0.02}
+  sounds:
+    ambient: {sound: block.bell.resonate, pitch: 0.5, volume: 2.0}
+    hurt: {sound: entity.iron_golem.hurt, pitch: 0.5}
+    death: {sound: block.bell.use, pitch: 0.5, volume: 3.0}
+  spawn_particles: {particle: sonic_boom, count: 3, spread: 1.0, speed: 0.0}
+  boss:
+    arena: 48
+    reset: 20
+    enrage: 600
+    enrage_damage: 2.0
+    loot_share: 0.03
+    bar: {color: purple, overlay: notched_20}
+    intro: "깨진 종 껍데기를 두른 거인이 고개를 든다. 몸 안에서 울리지 않는 종이 흔들린다."
+    phases:
+      - at: 1.0
+        abilities:
+          - {id: toll_fall, type: leap_slam, element: void, cooldown: 12, cast: 1.5, radius: 6, coefficient: 2.0, knockback: 1.2, range: [5, 24]}
+          - {id: dead_peal, type: aoe_pulse, element: void, cooldown: 14, cast: 1.6, radius: 8, coefficient: 1.6, knockback: 0.8, effect: {id: silence, seconds: 1.5}}
+      - at: 0.66
+        say: "왕께서 전하신다. 더는 울리지 마라."
+        transition: 2.0
+        abilities:
+          - {id: hush_beam, type: beam, element: void, cooldown: 11, cast: 1.6, length: 28, width: 1.2, coefficient: 2.4, duration: 2.0, interval: 0.25}
+          - {id: echo_swarm, type: summon, summon: hush_echo, count: 4, max_summons: 6, cooldown: 26, cast: 1.5}
+      - at: 0.33
+        say: "들리지 않으면 아프지도 않다. 왕께서 그러셨다."
+        transition: 2.5
+        damage_bonus: 0.2
+        abilities:
+          - {id: silent_shell, type: shield_phase, summon: hush_echo, count: 4, duration: 30, cast: 1.5}
+          - {id: grave_of_sound, type: ground_zone, element: void, cooldown: 9, cast: 1.3, radius: 6, duration: 10, interval: 0.5, coefficient: 0.5, effect: {id: silence, seconds: 1.5}}
+          - {id: last_toll, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15, hp_below: 0.15}
+  lore:
+    - "벨카르가 부서진 종 조각을 모아 만든 전령. 몸 안의 종은 추가 없어서 아무리 흔들려도 소리가 나지 않는다."

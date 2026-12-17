@@ -1,0 +1,42 @@
+rustwood_wilds:
+  zone: rustwood
+  mobs:
+    rust_golem: 3
+    cog_spider: 5
+    rust_ooze: 4
+    rusted_logger: 5
+    clockwork_beetle: 4
+    cog_hound: 4
+    rust_sentry: 3
+  max_alive: 56
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.025
+  champion_chance: 0.004
+
+rustwood_elites:
+  zone: rustwood
+  mobs:
+    scrap_colossus: 2
+    logger_foreman: 3
+  max_alive: 4
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+# 녹슨 숲 한가운데, 멈춘 시계탑 아래 둥지.
+rustwood_boss:
+  zone: rustwood
+  anchors:
+    - [420, 420]
+  radius: 3
+  mobs:
+    cog_queen_clocara: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

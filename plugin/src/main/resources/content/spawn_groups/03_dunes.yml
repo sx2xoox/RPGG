@@ -1,0 +1,52 @@
+dunes_wilds:
+  zone: dunes
+  mobs:
+    prism_scorpion: 5
+    dune_ghoul: 5
+    sand_breeze: 3
+    glass_jackal: 4
+    dune_sniper: 3
+    sand_burrower: 4
+  max_alive: 56
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.025
+  champion_chance: 0.004
+
+# 유리 망령은 달빛이 있어야 모래 위로 떠오른다.
+dunes_night:
+  zone: dunes
+  time: night
+  mobs:
+    glass_wraith: 5
+    dune_ghoul: 2
+  max_alive: 16
+  per_player: 2
+  respawn: 40
+  elite_chance: 0.03
+
+dunes_elites:
+  zone: dunes
+  mobs:
+    prism_matriarch: 3
+    wraith_lord: 2
+  max_alive: 4
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+dunes_boss:
+  zone: dunes
+  anchors:
+    - [-1000, 0]
+  radius: 3
+  mobs:
+    mirror_queen_isera: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

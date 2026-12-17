@@ -1,0 +1,79 @@
+# RESONA 몬스터 모듈 설정. /rpgadmin reload 로 다시 읽는다(살아 있는 몬스터는 유지).
+
+# 커스텀 몬스터가 자연 생성되고 바닐라 몬스터 생성이 꺼지는 RPG 월드. 비우면 메인 월드만.
+worlds: []
+
+natural-spawning:
+  # RPG 월드의 바닐라 생성 게임 규칙(spawn_monsters, spawn_patrols, spawn_phantoms, spawn_wardens,
+  # spawn_wandering_traders, spawner_blocks_work)을 끄고, 그래도 생긴 바닐라 적대 몹은 취소한다.
+  manage-gamerules: true
+  # 소·양 같은 수동 동물의 자연 생성 허용(spawn_mobs 규칙).
+  allow-passive-animals: true
+
+spawner:
+  enabled: true
+  # 생성 주기(틱)와 주기당 최대 생성 수(서버 전체).
+  interval-ticks: 20
+  max-spawns-per-cycle: 24
+  # 이 거리 안에 플레이어가 있어야 생성 그룹이 깨어난다.
+  activation-range: 48
+  # 플레이어와 최소 거리. 이보다 가까이엔 절대 생성하지 않는다.
+  min-player-distance: 24
+  # 시야 안이라도 이 거리보다 멀면 생성 허용.
+  view-distance: 36
+  # 시야각 절반(도). 이 원뿔 안쪽은 시야로 본다.
+  view-half-angle: 70
+  attempts: 6
+  global-cap: 1500
+  chunk-cap: 8
+
+despawn:
+  # 이 거리 안에 플레이어가 없는 상태로 after-seconds가 지나면 제거(전투 중인 몹은 제외).
+  range: 64
+  after-seconds: 60
+  boss-after-seconds: 300
+
+nameplate:
+  # 이름표가 보이는 거리(블록)와 머리 위 높이.
+  view-distance: 24
+  height: 0.3
+
+rewards:
+  # 처치 보상(경험치·골드·전리품)을 받는 최소 피해 기여도. 마지막 일격은 항상 인정.
+  credit-share: 0.10
+  # 소환물·분열체 처치 경험치 배율.
+  minion-xp: 0.25
+
+ai:
+  # 한 마리가 전투를 시작하면 이 반경 안의 같은 그룹 몬스터도 함께 덤빈다.
+  group-aggro-radius: 6
+
+# 지역 모듈이 없을 때 쓰는 동심원 지역 배치(중심 기준 반경, 블록). 지역 모듈이 ZoneLookup을 등록하면 그쪽이 우선.
+zones:
+  center: [0, 0]
+  rings:
+    fields: [80, 400]
+    rustwood: [400, 800]
+    dunes: [800, 1200]
+    tundra: [1200, 1600]
+    mire: [1600, 2000]
+    deep: [2000, 2400]
+    belfry: [2400, 2800]
+
+world-boss:
+  timezone: Asia/Seoul
+  # 참가자 1명 추가마다 생명력 +25%, 최대 8배.
+  health-per-extra-player: 0.25
+  max-health-scale: 8
+  # 출현 몇 초 전에 전체 공지할지.
+  announce-seconds: [300, 60]
+  leaderboard-size: 10
+  # 출현 후 이 시간이 지나도 처치되지 않으면 사라진다.
+  lifetime-minutes: 30
+  # 이 반경 안의 플레이어를 참가자로 센다(체력 배율, 보스 바).
+  participation-radius: 64
+  bosses:
+    - mob: herald_of_silence
+      times: ["13:00", "20:30"]
+      zone: tundra
+      level: 60

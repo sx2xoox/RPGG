@@ -1,0 +1,261 @@
+# RESONA 직업 정의. 형식: docs/modules/clazz.md
+# growth: 레벨당 자동 상승 능력치(레벨 × 값). 분배 포인트(레벨당 3)와 별개.
+# weapons.<무기 계열>.kit_item: 캐릭터 생성 시 지급하는 무기(일반 등급, 아이템 레벨 1).
+
+vanguard:
+  name: 선봉
+  epithet: 무너지지 않는 최전선
+  description:
+    - 대검과 방패로 적의 한가운데를 가르는 근접 전사.
+    - 돌진과 도약으로 거리를 좁히고, 함성과 울림 방패로 아군의 앞을 지킨다.
+  role: 근접 · 광역 · 방어
+  difficulty: 1
+  color: hp
+  main_stat: strength
+  secondary_stat: vitality
+  growth:
+    strength: 1.0
+    vitality: 0.6
+    dexterity: 0.2
+  armor: heavy
+  weapons:
+    greatsword:
+      kit_item: greatsword_fields
+      basic: melee
+      summary: 느리지만 묵직한 양손 베기. 광역 스킬의 기본기.
+    sword_shield:
+      kit_item: sword_shield_fields
+      basic: melee
+      summary: 빠른 한손 베기와 방패. 받는 피해를 줄여 버티는 운용.
+  kit:
+    - heavy_helmet_fields
+    - heavy_chest_fields
+    - heavy_legs_fields
+    - heavy_boots_fields
+    - item: health_potion_fields
+      amount: 5
+    - item: mana_potion_fields
+      amount: 3
+  skills: [earth_cleave, charge_slash, resonant_guard, whirlwind, taunting_roar, leap_slam, fissure, wardens_resolve]
+  starting_skills: [earth_cleave, charge_slash]
+  specs:
+    breaker:
+      name: 파쇄자
+      role: 광역 강타
+      description:
+        - 대지를 부수는 일격으로 무리를 한 번에 쓸어 낸다.
+        - 기절과 넉백으로 전장의 흐름을 끊는다.
+    guardian:
+      name: 수호자
+      role: 방패 · 도발 · 보호막
+      description:
+        - 울림 방패로 아군 전체를 감싸고 적의 시선을 끈다.
+        - 파티의 최전선을 맡는 방어 전문가.
+
+seeker:
+  name: 추적자
+  epithet: 바람을 읽는 사냥꾼
+  description:
+    - 활과 쌍단검으로 먼 거리에서 약점을 꿰뚫는 사냥꾼.
+    - 덫과 독으로 길목을 막고, 그림자 도약으로 거리를 유지한다.
+  role: 원거리 · 단일 · 제어
+  difficulty: 2
+  color: uncommon
+  main_stat: dexterity
+  secondary_stat: spirit
+  growth:
+    dexterity: 1.0
+    spirit: 0.4
+    vitality: 0.4
+  armor: light
+  weapons:
+    bow:
+      kit_item: bow_fields
+      basic: bow
+      quick_cast: false
+      summary: 시위를 당겨 쏘는 정통 사격. 거리 유지가 핵심.
+    daggers:
+      kit_item: daggers_fields
+      basic: melee
+      summary: 빠른 연속 찌르기. 가까이 붙어 약점을 노린다.
+  kit:
+    - light_helmet_fields
+    - light_chest_fields
+    - light_legs_fields
+    - light_boots_fields
+    - item: health_potion_fields
+      amount: 5
+    - item: mana_potion_fields
+      amount: 3
+  skills: [piercing_shot, rapid_volley, shadow_leap, venom_arrow, arrow_rain, snare_trap, hunters_mark, explosive_arrow]
+  starting_skills: [piercing_shot, rapid_volley]
+  specs:
+    sniper:
+      name: 저격수
+      role: 단일 고피해
+      description:
+        - 한 발에 모든 것을 거는 정밀 사격.
+        - 먼 거리일수록 치명적인 일격을 꽂는다.
+    trapper:
+      name: 덫사냥꾼
+      role: 덫 · 독 · 제어
+      description:
+        - 덫과 독안개로 사냥터 전체를 함정으로 바꾼다.
+        - 묶고, 늦추고, 서서히 무너뜨린다.
+
+arcanist:
+  name: 비전학자
+  epithet: 공명을 해석하는 자
+  description:
+    - 지팡이와 마도서로 화염·냉기·번개의 공명을 다루는 마법사.
+    - 강력한 광역 주문을 쏟아 내지만 몸은 약하다. 점멸로 위기를 벗어난다.
+  role: 원거리 · 광역 · 원소
+  difficulty: 2
+  color: rare
+  main_stat: intelligence
+  secondary_stat: spirit
+  growth:
+    intelligence: 1.0
+    spirit: 0.5
+    vitality: 0.3
+  armor: robe
+  weapons:
+    staff:
+      kit_item: staff_fields
+      basic: bolt
+      summary: 좌클릭으로 화염 마력탄 발사. 공명력을 쓰지 않는다.
+      bolt:
+        coefficient: 0.7
+        element: fire
+        cooldown: 0.8
+        speed: 1.8
+        range: 22
+        hit_radius: 0.45
+        trail:
+          particle: flame
+          count: 2
+          spread: 0.03
+        sounds:
+          - sound: entity.blaze.shoot
+            volume: 0.5
+            pitch: 1.6
+            at: caster
+        hit:
+          particle: flame
+          count: 10
+    tome:
+      kit_item: tome_fields
+      basic: bolt
+      summary: 좌클릭으로 번개 마력탄 연사. 빠르지만 한 발이 가볍다.
+      bolt:
+        coefficient: 0.55
+        element: lightning
+        cooldown: 0.6
+        speed: 2.4
+        range: 22
+        hit_radius: 0.4
+        trail:
+          particle: electric_spark
+          count: 3
+          spread: 0.05
+        sounds:
+          - sound: block.amethyst_block.hit
+            volume: 0.7
+            pitch: 1.8
+            at: caster
+        hit:
+          particle: electric_spark
+          count: 12
+  kit:
+    - robe_helmet_fields
+    - robe_chest_fields
+    - robe_legs_fields
+    - robe_boots_fields
+    - item: health_potion_fields
+      amount: 4
+    - item: mana_potion_fields
+      amount: 5
+  skills: [fireball, frost_lance, chain_lightning, blink, arcane_burst, time_warp, meteor, resonance_beam]
+  starting_skills: [fireball, frost_lance]
+  specs:
+    elementalist:
+      name: 원소술사
+      role: 화염 · 냉기 · 번개
+      description:
+        - 세 원소를 엮어 연쇄 반응을 일으킨다.
+        - 화상과 빙결, 감전을 겹쳐 폭발적인 피해를 만든다.
+    chronomancer:
+      name: 시간술사
+      role: 가속 · 감속 · 지속 피해
+      description:
+        - 공명의 흐름을 비틀어 적을 늦추고 아군을 앞당긴다.
+        - 시간이 흐를수록 강해지는 지속 피해의 달인.
+
+cantor:
+  name: 울림사제
+  epithet: 종소리로 싸우는 사제
+  description:
+    - 종망치와 성종 지팡이로 신성한 울림을 퍼뜨리는 사제.
+    - 아군을 치유하고 보호막을 씌우며, 심판의 종으로 적을 내리친다.
+  role: 지원 · 치유 · 신성
+  difficulty: 3
+  color: set
+  main_stat: spirit
+  secondary_stat: vitality
+  growth:
+    spirit: 1.0
+    vitality: 0.5
+    strength: 0.3
+  armor: heavy
+  weapons:
+    bellhammer:
+      kit_item: bellhammer_fields
+      basic: melee
+      summary: 종을 매단 망치로 내려치는 근접 공격. 앞에서 싸우는 사제.
+    bellstaff:
+      kit_item: bellstaff_fields
+      basic: bolt
+      summary: 좌클릭으로 신성 울림탄 발사. 뒤에서 치유에 집중한다.
+      bolt:
+        coefficient: 0.6
+        element: holy
+        cooldown: 0.8
+        speed: 1.6
+        range: 20
+        hit_radius: 0.5
+        trail:
+          particle: end_rod
+          count: 1
+          spread: 0.02
+        sounds:
+          - sound: block.note_block.bell
+            volume: 0.5
+            pitch: 1.4
+            at: caster
+        hit:
+          particle: end_rod
+          count: 8
+  kit:
+    - heavy_helmet_fields
+    - heavy_chest_fields
+    - heavy_legs_fields
+    - heavy_boots_fields
+    - item: health_potion_fields
+      amount: 5
+    - item: mana_potion_fields
+      amount: 4
+  skills: [holy_smite, healing_chant, bell_of_judgment, warding_toll, purify, resonance_hymn, echo_wave, guardian_totem]
+  starting_skills: [holy_smite, healing_chant]
+  specs:
+    hymnist:
+      name: 찬가자
+      role: 치유 · 버프
+      description:
+        - 끊이지 않는 찬가로 아군을 치유하고 북돋운다.
+        - 파티의 생명줄이자 공명의 지휘자.
+    judicator:
+      name: 심판관
+      role: 신성 근접
+      description:
+        - 종망치에 신성한 심판을 실어 적을 내리친다.
+        - 치유를 내려놓고 최전선에서 악을 벌한다.

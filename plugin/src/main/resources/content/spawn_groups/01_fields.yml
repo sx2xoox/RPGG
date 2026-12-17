@@ -1,0 +1,58 @@
+# 생성 그룹. zone(지역 모듈 또는 modules/mob.yml의 동심원 배치), region, anchors 중 하나로 위치를 정한다.
+# mobs: {몬스터 id: 가중치}. level을 생략하면 각 몬스터 정의의 레벨 범위를 쓴다.
+# respawn은 초 단위: 죽거나 사라진 자리가 다시 열리기까지의 시간.
+# 형식 전체는 docs/modules/mob.md 참고.
+
+fields_wilds:
+  zone: fields
+  mobs:
+    echo_rat: 6
+    field_bandit: 5
+    field_bandit_archer: 4
+    breeze_hawk: 2
+    song_boar: 3
+    reed_wisp: 2
+  max_alive: 48
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.02
+  champion_chance: 0.003
+
+# 해가 지면 허수아비가 밭에서 일어난다.
+fields_night:
+  zone: fields
+  time: night
+  mobs:
+    scarecrow_sentinel: 4
+    echo_rat: 2
+  max_alive: 14
+  per_player: 2
+  respawn: 40
+  elite_chance: 0.03
+
+fields_elites:
+  zone: fields
+  mobs:
+    bandit_captain: 3
+    old_ram: 2
+  max_alive: 3
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+# 도적 왕 브란의 야영지. 고정 위치에만 나타나고 출현을 알린다.
+fields_boss:
+  zone: fields
+  anchors:
+    - [0, -260]
+  radius: 3
+  mobs:
+    bandit_king_bran: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

@@ -1,0 +1,37 @@
+# RESONA 직업·스킬 모듈 설정. 설명: docs/modules/clazz.md
+
+casting:
+  # 스킬 사이 공용 대기 시간(밀리초). 단축키 연타로 여러 스킬이 한 틱에 나가는 것을 막는다.
+  global-cooldown-ms: 400
+  # 재사용 대기 감소(COOLDOWN_REDUCTION) 상한. Balance 의 40% 와 맞춘다.
+  cooldown-reduction-cap: 0.40
+  # 마력탄(지팡이·마도서·성종 지팡이 좌클릭) 최소 간격(초). 공격 속도가 아무리 높아도 이보다 빠르지 않다.
+  bolt-min-interval: 0.3
+  # 정신 집중·시전 중 대상이 사거리 밖으로 벗어나도 유지되는 여유 거리(칸).
+  range-tolerance: 3
+  # 같은 실패 알림(공명력 부족 등)을 다시 띄우기까지 최소 틱.
+  feedback-repeat-ticks: 12
+
+stance:
+  # 공명 자세에 들어갈 때 무기를 옮겨 두는 핫바 칸(1~9 중 6~9). 1~5 는 스킬 단축키로 쓴다.
+  anchor-slot: 8
+  # 입력이 없을 때 자세를 자동으로 푸는 시간(초). 0 이면 끈다. 플레이어가 스킬 창에서 개별로 끌 수 있다.
+  auto-exit-seconds: 6
+  # HUD 모듈이 스킬 바를 그리지 않을 때 액션 바에 간단한 스킬 바를 표시한다.
+  action-bar: true
+  # 액션 바 갱신 간격(틱).
+  action-bar-interval: 4
+
+skills:
+  # 순위 1~5 로 올릴 때 드는 스킬 포인트(레벨당 1 포인트 획득). 시작 스킬의 순위 1 은 무료.
+  rank-costs: [1, 1, 2, 2, 3]
+  # 순위가 하나 오를 때마다 필요한 추가 레벨(스킬별 rank_step 으로 덮어쓸 수 있다).
+  rank-level-step: 8
+  reset:
+    # 초기화 비용 = 골드 × 레벨 × min(최대 배율, 지금까지 유료 초기화 횟수). 첫 초기화는 무료.
+    gold-per-level: 200
+    max-multiplier: 10
+
+select:
+  # 캐릭터 선택 중 대기 위치에서 벗어날 수 있는 반경(칸).
+  limbo-radius: 6

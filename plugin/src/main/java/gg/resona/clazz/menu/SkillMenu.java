@@ -1,0 +1,260 @@
+package gg.resona.clazz.menu;
+
+import gg.resona.clazz.engine.PackModels;
+import gg.resona.clazz.ClassService;
+import gg.resona.clazz.SkillService;
+import gg.resona.clazz.data.ClassSettings;
+import gg.resona.clazz.engine.SkillProgression;
+import gg.resona.clazz.skill.Scaled;
+import gg.resona.clazz.skill.SkillDef;
+import gg.resona.core.text.Messages;
+import gg.resona.core.text.Text;
+import gg.resona.core.util.Formats;
+import gg.resona.core.util.ItemBuilder;
+import gg.resona.profile.PlayerSession;
+import gg.resona.ui.menu.Button;
+import gg.resona.ui.menu.ClickContext;
+import gg.resona.ui.menu.Menu;
+import net.kyori.adventure.sound.Sound;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+
+/**
+ * Skill menu ({@code menu.bg.skills}): learnable skills in 1–7·10–16·19–25, the bar in 37–41.
+ * Left-click a skill to pick it, then click a bar slot to equip; right-click a skill to learn or rank
+ * it up. Right-click a bar slot to empty it. 49 shows points and resets, 53 holds casting settings.
+ */
+public final class SkillMenu extends Menu {
+
+    private static final int[] LIST = {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
+    private static final int[] BAR = {37, 38, 39, 40, 41};
+
+    private final PlayerSession session;
+    private final SkillService skills;
+    private final ClassService classes;
+    private final Runnable back;
+    private String picked;
+
+    public SkillMenu(Player viewer, PlayerSession session, SkillService skills, ClassService classes, Runnable back) {
+        super(viewer, 6);
+        this.session = session;
+        this.skills = skills;
+        this.classes = classes;
+        this.back = back;
+    }
+
+    @Override
+    protected Component title() {
+        Component cls = classes.classOf(session).map(c -> Text.mm(c.name()).color(Text.color(c.color()))).orElse(Component.empty());
+        return Menu.title("menu.bg.skills", Messages.get("clazz.menu.title", Text.ph("class", cls)));
+    }
+
+    private boolean alive() {
+        return session.hasCharacter() && viewer.isOnline() && session.player() == viewer;
+    }
+
+    @Override
+    protected void render() {
+        if (!alive()) return;
+        List<SkillDef> list = skills.learnable(session);
+        for (int i = 0; i < LIST.length && i < list.size(); i++) {
+            SkillDef def = list.get(i);
+            set(LIST[i], Button.of(skillIcon(def), ctx -> clickSkill(ctx, def)));
+        }
+        List<String> bar = skills.loadout(session);
+        for (int i = 0; i < BAR.length; i++) {
+            int slot = i;
+            String id = bar.get(i);
+            SkillDef def = id.isEmpty() ? null : skills.skill(id).orElse(null);
+            set(BAR[i], Button.of(barIcon(slot, def), ctx -> clickBar(ctx, slot, def)));
+        }
+        set(45, Button.of(ItemBuilder.of(Material.PAPER).model("gui/back").name(Messages.item("clazz.menu.back"))
+                .hideVanillaTooltip().menuItem().build(), ctx -> {
+            viewer.closeInventory();
+            if (back != null) back.run();
+        }));
+        set(49, Button.of(summary(), this::clickSummary));
+        set(53, Button.of(settingsIcon(), this::clickSettings));
+    }
+
+    // ------------------------------------------------------------------ icons
+
+    private Component skillName(SkillDef def) {
+        return Text.mm(def.name());
+    }
+
+    private ItemStack skillIcon(SkillDef def) {
+        int rank = skills.rank(session, def.id());
+        boolean learned = rank > 0;
+        boolean isPicked = def.id().equals(picked);
+        Material mat = Material.matchMaterial(def.material());
+        ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(def.icon(), null));
+        String nameKey = learned ? "clazz.menu.skill.name" : "clazz.menu.skill.name_unlearned";
+        b.name(Messages.item(nameKey, Text.ph("name", skillName(def)), Text.ph("rank", rank), Text.ph("max", Scaled.MAX_RANK)));
+        if (def.spec() != null) {
+            classes.classOf(session).map(c -> c.specs().get(def.spec())).ifPresent(sp ->
+                    b.lore(Messages.item("clazz.menu.skill.spec", Text.ph("spec", Text.mm(sp.name())))));
+        }
+        b.lore(Messages.item(learned ? "clazz.menu.skill.rank" : "clazz.menu.skill.unlearned",
+                Text.ph("rank", rank), Text.ph("max", Scaled.MAX_RANK)));
+        b.blankLine();
+        for (String line : def.description()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
+        b.blankLine();
+        b.lore(skills.describe(session, def, rank, true));
+        b.blankLine();
+        SkillProgression.RankUp r = skills.canRankUp(session, def);
+        int nextRank = rank + 1;
+        switch (r) {
+            case OK -> b.lore(Messages.item(learned ? "clazz.menu.skill.can_rank" : "clazz.menu.skill.can_learn",
+                    Text.ph("cost", skills.progression().costOf(nextRank)), Text.ph("rank", nextRank)));
+            case MAX_RANK -> b.lore(Messages.item("clazz.menu.skill.max_rank"));
+            case LEVEL -> b.lore(Messages.item("clazz.menu.skill.need_level", Text.ph("level", skills.requiredLevel(def, nextRank)),
+                    Text.ph("rank", nextRank)));
+            case POINTS -> b.lore(Messages.item("clazz.menu.skill.need_points", Text.ph("cost", skills.progression().costOf(nextRank)),
+                    Text.ph("rank", nextRank)));
+        }
+        if (learned) b.lore(Messages.item(isPicked ? "clazz.menu.skill.picked" : "clazz.menu.skill.hint_pick"));
+        return b.glint(isPicked).hideVanillaTooltip().menuItem().build();
+    }
+
+    private ItemStack barIcon(int slot, SkillDef def) {
+        if (def == null) {
+            ItemBuilder b = ItemBuilder.of(PackModels.has("gui/slot_skill") ? Material.PAPER : Material.LIGHT_GRAY_STAINED_GLASS_PANE)
+                    .model(PackModels.pick("gui/slot_skill", null))
+                    .name(Messages.item("clazz.menu.bar.empty", Text.ph("key", slot + 1)));
+            b.lore(Messages.item(picked != null ? "clazz.menu.bar.hint_place" : "clazz.menu.bar.hint_empty"));
+            return b.hideVanillaTooltip().menuItem().build();
+        }
+        int rank = skills.rank(session, def.id());
+        Material mat = Material.matchMaterial(def.material());
+        ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(def.icon(), null))
+                .name(Messages.item("clazz.menu.bar.name", Text.ph("key", slot + 1), Text.ph("name", skillName(def)), Text.ph("rank", rank)));
+        b.lore(skills.describe(session, def, rank, false));
+        b.blankLine();
+        b.lore(Messages.item(picked != null ? "clazz.menu.bar.hint_swap" : "clazz.menu.bar.hint_filled"));
+        return b.glint(def.id().equals(picked)).hideVanillaTooltip().menuItem().build();
+    }
+
+    private ItemStack summary() {
+        int avail = skills.availablePoints(session);
+        long cost = skills.resetCost(session);
+        ItemBuilder b = ItemBuilder.of(Material.PAPER).model("gui/feature/skills")
+                .name(Messages.item("clazz.menu.summary.name"))
+                .lore(Messages.item("clazz.menu.summary.points", Text.ph("points", avail)))
+                .lore(Messages.item("clazz.menu.summary.spent", Text.ph("spent", skills.spentPoints(session)),
+                        Text.ph("earned", skills.earnedPoints(session))))
+                .blankLine()
+                .lore(Messages.item("clazz.menu.summary.controls"))
+                .blankLine()
+                .lore(Messages.item(cost <= 0 ? "clazz.menu.summary.reset_free" : "clazz.menu.summary.reset_cost",
+                        Text.ph("cost", Formats.integer(cost))));
+        return b.glint(avail > 0).hideVanillaTooltip().menuItem().build();
+    }
+
+    private ItemStack settingsIcon() {
+        ClassSettings st = skills.settings(session);
+        return ItemBuilder.of(Material.PAPER).model("gui/info")
+                .name(Messages.item("clazz.menu.settings.name"))
+                .lore(Messages.item("clazz.menu.settings.stance"))
+                .blankLine()
+                .lore(Messages.item(st.quickCast ? "clazz.menu.settings.quick_on" : "clazz.menu.settings.quick_off"))
+                .lore(Messages.item(st.autoExitStance ? "clazz.menu.settings.auto_on" : "clazz.menu.settings.auto_off"))
+                .blankLine()
+                .lore(Messages.item("clazz.menu.settings.hint"))
+                .hideVanillaTooltip().menuItem().build();
+    }
+
+    // ------------------------------------------------------------------ clicks
+
+    private void clickSkill(ClickContext ctx, SkillDef def) {
+        if (!alive()) return;
+        if (ctx.right()) {
+            SkillProgression.RankUp r = skills.rankUp(session, def);
+            switch (r) {
+                case OK -> {
+                    int rank = skills.rank(session, def.id());
+                    viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.PLAYER, 1f, 0.9f + rank * 0.12f));
+                    Messages.send(viewer, rank == 1 ? "clazz.skills.learned" : "clazz.skills.ranked",
+                            Text.ph("name", skillName(def)), Text.ph("rank", rank));
+                }
+                case MAX_RANK -> deny("clazz.skills.max_rank");
+                case LEVEL -> deny("clazz.skills.need_level");
+                case POINTS -> deny("clazz.skills.need_points");
+            }
+            refresh();
+            return;
+        }
+        if (skills.rank(session, def.id()) < 1) {
+            deny("clazz.skills.not_learned");
+            return;
+        }
+        picked = def.id().equals(picked) ? null : def.id();
+        refresh();
+    }
+
+    private void clickBar(ClickContext ctx, int slot, SkillDef current) {
+        if (!alive()) return;
+        if (picked != null) {
+            if (skills.equip(session, slot, picked)) {
+                viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_CLUSTER_PLACE, Sound.Source.PLAYER, 1f, 1.2f));
+            }
+            picked = null;
+            refresh();
+            return;
+        }
+        if (current == null) return;
+        if (ctx.right()) {
+            skills.unequip(session, slot);
+            viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_CLUSTER_BREAK, Sound.Source.PLAYER, 0.7f, 1.2f));
+        } else {
+            picked = current.id();
+        }
+        refresh();
+    }
+
+    private void clickSummary(ClickContext ctx) {
+        if (!alive() || !ctx.shift()) return;
+        long cost = skills.resetCost(session);
+        new ConfirmMenu(viewer, Messages.get("clazz.menu.reset.title"),
+                ItemBuilder.of(Material.PAPER).model("gui/feature/skills")
+                        .name(Messages.item("clazz.menu.reset.name"))
+                        .lore(Messages.item(cost <= 0 ? "clazz.menu.reset.free" : "clazz.menu.reset.cost", Text.ph("cost", Formats.integer(cost))))
+                        .lore(Messages.item("clazz.menu.reset.note"))
+                        .hideVanillaTooltip().menuItem().build(),
+                () -> {
+                    if (!alive()) return;
+                    switch (skills.reset(session, true)) {
+                        case OK -> {
+                            viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_BREAK, Sound.Source.PLAYER, 1f, 0.8f));
+                            Messages.send(viewer, "clazz.skills.reset_done");
+                        }
+                        case NOTHING_TO_RESET -> Messages.send(viewer, "clazz.skills.reset_nothing");
+                        case NOT_ENOUGH_GOLD -> Messages.send(viewer, "clazz.skills.reset_no_gold", Text.ph("cost", Formats.integer(cost)));
+                    }
+                    reopen();
+                },
+                this::reopen).open();
+    }
+
+    private void reopen() {
+        if (alive()) new SkillMenu(viewer, session, skills, classes, back).open();
+    }
+
+    private void clickSettings(ClickContext ctx) {
+        if (!alive()) return;
+        ClassSettings st = skills.settings(session);
+        if (ctx.right()) st.autoExitStance = !st.autoExitStance;
+        else st.quickCast = !st.quickCast;
+        skills.saveSettings(session);
+        refresh();
+    }
+
+    private void deny(String key) {
+        viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, Sound.Source.PLAYER, 0.6f, 0.6f));
+        Messages.send(viewer, key);
+    }
+}

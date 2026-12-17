@@ -1,0 +1,688 @@
+package gg.resona.mob.ability;
+
+import gg.resona.combat.Element;
+import gg.resona.core.util.Keys;
+import gg.resona.mob.logic.AbilityConditions;
+import gg.resona.mob.logic.Geometry;
+import gg.resona.mob.logic.LeapArc;
+import gg.resona.mob.model.AbilityDef;
+import gg.resona.mob.model.AbilityType;
+import gg.resona.mob.runtime.ActiveMob;
+import gg.resona.mob.runtime.MobEngine;
+import gg.resona.mob.runtime.MobRuntime;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Mob;
+import org.bukkit.entity.Player;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.random.RandomGenerator;
+
+/**
+ * Ability scheduler. Only engaged mobs (those with a target) are visited: casts progress every tick, idle mobs
+ * evaluate their ready abilities every 5 ticks (staggered by entity id). A cast has a wind-up (telegraph, the mob
+ * is rooted unless the ability is mobile) and, for charges, leaps and channelled beams, an active stage.
+ */
+public final class AbilityRunner {
+
+    /** Shared delay between two abilities of the same mob. */
+    public static final int GLOBAL_COOLDOWN = 30;
+    private static final NamespacedKey ROOT = Keys.of("mob_cast_root");
+    private static final NamespacedKey ENRAGE_SPEED = Keys.of("mob_enrage_speed");
+
+    private final MobEngine engine;
+    private final MobRuntime rt;
+    private final Set<ActiveMob> engaged = new LinkedHashSet<>();
+
+    enum Stage {WINDUP, ACTIVE}
+
+    static final class Cast {
+        final AbilityDef a;
+        final int index;
+        final long start;
+        final long windupEnd;
+        Player target;
+        Location point;
+        Vector dir;
+        Stage stage = Stage.WINDUP;
+        long activeEnd;
+        long nextPulse;
+        final Set<UUID> hit = new HashSet<>();
+        Location origin;
+        double travelled;
+
+        Cast(AbilityDef a, int index, long start) {
+            this.a = a;
+            this.index = index;
+            this.start = start;
+            this.windupEnd = start + a.cast();
+        }
+
+        double progress(long now) {
+            return a.cast() <= 0 ? 1 : Math.clamp((now - start) / (double) a.cast(), 0, 1);
+        }
+    }
+
+    public AbilityRunner(MobEngine engine) {
+        this.engine = engine;
+        this.rt = engine.rt;
+    }
+
+    // ------------------------------------------------------------------ ability lists
+
+    /** Rebuilds the mob's ability list: base abilities plus the current boss phase's set. */
+    public void rebuild(ActiveMob m, long now) {
+        List<AbilityDef> list = new ArrayList<>(m.def.abilities());
+        if (m.boss != null && !m.boss.spec.phases().isEmpty()) {
+            int idx = Math.clamp(m.boss.phase(), 0, m.boss.spec.phases().size() - 1);
+            list.addAll(m.boss.spec.phases().get(idx).abilities());
+        }
+        if (m.options.minion()) list.removeIf(a -> a.type() == AbilityType.SUMMON || a.type() == AbilityType.SHIELD_PHASE);
+        m.abilities = List.copyOf(list);
+        m.cooldowns.resize(m.abilities.size());
+        m.cooldowns.reset();
+        for (int i = 0; i < m.abilities.size(); i++) m.cooldowns.delay(i, now + m.abilities.get(i).initialCooldown());
+    }
+
+    /** Copies of the caster (splits, echo summons) have no abilities. */
+    public void strip(ActiveMob m) {
+        cancel(m, false);
+        m.abilities = List.of();
+        m.cooldowns.resize(0);
+    }
+
+    // ------------------------------------------------------------------ engagement
+
+    public void engage(ActiveMob m, long now) {
+        if (engaged.add(m)) {
+            m.cooldowns.reset();
+            for (int i = 0; i < m.abilities.size(); i++) m.cooldowns.delay(i, now + m.abilities.get(i).initialCooldown());
+        }
+    }
+
+    public void disengage(ActiveMob m) {
+        engaged.remove(m);
+        cancel(m, false);
+    }
+
+    /** Leash/boss reset: cooldowns, once-flags and enrage are cleared. */
+    public void reset(ActiveMob m) {
+        disengage(m);
+        m.usedOnce.clear();
+        m.cooldowns.reset();
+        clearEnrage(m);
+    }
+
+    public void forget(ActiveMob m) {
+        engaged.remove(m);
+        unroot(m);
+        m.cast = null;
+    }
+
+    /** Whether the mob is busy with an ability (the brain does not move or attack meanwhile). */
+    public boolean isBusy(ActiveMob m) {
+        return m.cast instanceof Cast c && (c.stage == Stage.ACTIVE || !c.a.mobile());
+    }
+
+    public int engagedCount() {
+        return engaged.size();
+    }
+
+    // ------------------------------------------------------------------ tick
+
+    public void tick(long now) {
+        if (engaged.isEmpty()) return;
+        RandomGenerator rng = ThreadLocalRandom.current();
+        for (ActiveMob m : engaged.toArray(new ActiveMob[0])) {
+            if (!m.isAlive() || m.evading) {
+                if (m.removed || !m.entity.isValid()) engaged.remove(m);
+                cancel(m, false);
+                continue;
+            }
+            if (m.enrageUntil != 0 && now >= m.enrageUntil) clearEnrage(m);
+            if (m.cast instanceof Cast c) {
+                progress(m, c, now);
+            } else if (!m.abilities.isEmpty() && ((now + m.uuid.hashCode()) & 3) == 0) {
+                choose(m, now, rng);
+            }
+        }
+    }
+
+    private void choose(ActiveMob m, long now, RandomGenerator rng) {
+        Mob e = m.entity;
+        if (!rt.combat.canAct(e) || !rt.combat.canCast(e)) return;
+        Player target = m.target != null && m.target.isValid() && m.target.getWorld() == e.getWorld() ? m.target : null;
+        double dist = target == null ? Double.NaN : target.getLocation().distance(e.getLocation());
+        double hp = m.hpFraction();
+        int bestPriority = Integer.MIN_VALUE;
+        List<Integer> pool = new ArrayList<>(4);
+        for (int i = 0; i < m.abilities.size(); i++) {
+            if (!m.cooldowns.ready(i, now)) continue;
+            AbilityDef a = m.abilities.get(i);
+            if (a.priority() < bestPriority) continue;
+            int near = a.minPlayers() > 0 ? countPlayers(e.getLocation(), a.radius() > 0 ? a.radius() : 8) : 0;
+            int wounded = a.type() == AbilityType.HEAL_ALLIES ? woundedAllies(m, a.radius()) : 0;
+            AbilityConditions.Snapshot s = new AbilityConditions.Snapshot(hp, dist, near, m.summonCount(a.id()),
+                    wounded, m.usedOnce.contains(a.id()), rng.nextDouble());
+            if (!AbilityConditions.usable(a, s)) continue;
+            if (a.type().needsTarget() && target != null && a.type() != AbilityType.TELEPORT_BEHIND
+                    && a.type() != AbilityType.LEAP_SLAM && !e.hasLineOfSight(target)) continue;
+            if (a.priority() > bestPriority) {
+                bestPriority = a.priority();
+                pool.clear();
+            }
+            pool.add(i);
+        }
+        if (pool.isEmpty()) return;
+        double total = 0;
+        for (int i : pool) total += m.abilities.get(i).weight();
+        double r = rng.nextDouble() * total;
+        int pick = pool.getLast();
+        for (int i : pool) {
+            r -= m.abilities.get(i).weight();
+            if (r <= 0) {
+                pick = i;
+                break;
+            }
+        }
+        start(m, pick, target, now);
+    }
+
+    private int countPlayers(Location at, double radius) {
+        int n = 0;
+        for (Player p : at.getWorld().getNearbyPlayers(at, radius)) if (engine.validTarget(p)) n++;
+        return n;
+    }
+
+    private int woundedAllies(ActiveMob m, double radius) {
+        int n = 0;
+        for (ActiveMob o : rt.registry.near(m.entity.getLocation(), radius)) {
+            if (o != m && o.isAlive() && o.hpFraction() < 0.7) n++;
+        }
+        return n;
+    }
+
+    /** Starts an ability immediately (admin/debug and phase scripts use it too). */
+    public void start(ActiveMob m, int index, Player target, long now) {
+        AbilityDef a = m.abilities.get(index);
+        m.cooldowns.trigger(index, now, a.cooldown(), GLOBAL_COOLDOWN);
+        if (a.once()) m.usedOnce.add(a.id());
+        Cast c = new Cast(a, index, now);
+        c.target = target;
+        c.origin = m.entity.getLocation();
+        if (target != null) {
+            c.point = target.getLocation();
+            c.dir = horizontal(target.getLocation().toVector().subtract(m.entity.getLocation().toVector()));
+        } else {
+            c.point = m.entity.getLocation();
+            c.dir = m.entity.getLocation().getDirection().setY(0);
+        }
+        m.cast = c;
+        if (!a.mobile()) root(m);
+        cue(m, a, true);
+        if (a.cast() <= 0) release(m, c, now);
+    }
+
+    private void progress(ActiveMob m, Cast c, long now) {
+        Mob e = m.entity;
+        if (!rt.combat.canAct(e) || (c.stage == Stage.WINDUP && !rt.combat.canCast(e))) {
+            interrupt(m);
+            return;
+        }
+        if (c.stage == Stage.WINDUP) {
+            double p = c.progress(now);
+            track(m, c, p);
+            if (!c.a.mobile()) e.getPathfinder().stopPathfinding();
+            if (c.target != null && c.target.isValid()) e.lookAt(c.target);
+            if (((now - c.start) & 1) == 0) telegraph(m, c, p);
+            if (now >= c.windupEnd) release(m, c, now);
+            return;
+        }
+        active(m, c, now);
+    }
+
+    /** Ground and lane targets follow the target for the first part of the cast, then lock. */
+    private static void track(ActiveMob m, Cast c, double progress) {
+        if (c.target == null || !c.target.isValid() || c.target.getWorld() != m.entity.getWorld()) return;
+        double lockAt = switch (c.a.type()) {
+            case CHARGE -> 0.6;
+            case BEAM -> 0.7;
+            case LEAP_SLAM, GROUND_ZONE -> 0.5;
+            default -> 1.0;
+        };
+        if (progress > lockAt) return;
+        c.point = c.target.getLocation();
+        Vector d = horizontal(c.target.getLocation().toVector().subtract(m.entity.getLocation().toVector()));
+        if (d.lengthSquared() > 1e-4) c.dir = d;
+    }
+
+    private void telegraph(ActiveMob m, Cast c, double p) {
+        Location at = m.entity.getLocation();
+        AbilityDef a = c.a;
+        switch (a.type()) {
+            case CHARGE -> Telegraphs.lane(at, c.dir.getX(), 0, c.dir.getZ(), clip(at, c.dir, a.length()), a.width(), p, a.element());
+            case LEAP_SLAM -> Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
+            case AOE_PULSE -> Telegraphs.circle(at, a.radius(), p, a.element());
+            case GROUND_ZONE -> Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
+            case BEAM -> {
+                Location eye = m.entity.getEyeLocation();
+                Vector dir = beamDir(m, c);
+                Telegraphs.lane(eye.clone().subtract(0, 0.4, 0), dir.getX(), dir.getY(), dir.getZ(),
+                        clip(eye, dir, a.length()), Math.max(0.3, a.width()), p, a.element());
+            }
+            case TELEPORT_BEHIND -> Telegraphs.puff(Particle.PORTAL, at.clone().add(0, 1, 0), 6, 0.4, 0.2);
+            default -> Telegraphs.charge(at, m.entity.getHeight(), p, a.element());
+        }
+    }
+
+    // ------------------------------------------------------------------ release
+
+    private void release(ActiveMob m, Cast c, long now) {
+        AbilityDef a = c.a;
+        Mob e = m.entity;
+        Location at = e.getLocation();
+        cue(m, a, false);
+        switch (a.type()) {
+            case CHARGE -> {
+                c.stage = Stage.ACTIVE;
+                c.origin = at.clone();
+                int ticks = (int) Math.ceil(a.length() / Math.max(0.2, a.speed()));
+                c.activeEnd = now + Math.clamp(ticks, 2, 60);
+                unroot(m);
+                return;
+            }
+            case LEAP_SLAM -> {
+                Location dest = ground(c.point);
+                double dx = dest.getX() - at.getX(), dz = dest.getZ() - at.getZ();
+                double d = Math.sqrt(dx * dx + dz * dz);
+                int ticks = (int) Math.clamp(Math.round(8 + d * 0.9), 10, 28);
+                double h = LeapArc.horizontalSpeed(d, ticks);
+                double vy = LeapArc.verticalSpeed(dest.getY() - at.getY(), ticks);
+                Vector v = d < 1e-3 ? new Vector(0, 0.6, 0) : new Vector(dx / d * h, Math.max(0.42, vy), dz / d * h);
+                unroot(m);
+                e.getPathfinder().stopPathfinding();
+                e.setVelocity(v);
+                c.stage = Stage.ACTIVE;
+                c.point = dest;
+                c.activeEnd = now + ticks + 20;
+                c.nextPulse = now + 4;
+                return;
+            }
+            case PROJECTILE_VOLLEY -> volley(m, c);
+            case AOE_PULSE -> {
+                Strike s = Strike.of(m, a, true);
+                for (Player p : playersInRadius(at, a.radius(), 3)) s.apply(rt, p, at);
+                Telegraphs.burst(at, a.radius(), a.element());
+            }
+            case SUMMON -> summon(m, a, c.target, false);
+            case HEAL_ALLIES -> heal(m, a);
+            case ENRAGE -> enrage(m, a, now);
+            case TELEPORT_BEHIND -> teleportBehind(m, c);
+            case BEAM -> {
+                c.dir = beamDir(m, c);
+                if (a.duration() <= 0) {
+                    beamPulse(m, c, true);
+                } else {
+                    c.stage = Stage.ACTIVE;
+                    c.activeEnd = now + a.duration();
+                    c.nextPulse = now;
+                    return;
+                }
+            }
+            case GROUND_ZONE -> {
+                Location center = ground(c.point);
+                engine.hazards.place(Strike.of(m, a, true), center,
+                        new Hazards.Spec(a.radius(), 2.5, a.duration(), a.interval(), zoneFlavor(a.element())), now);
+                Telegraphs.burst(center, a.radius() * 0.6, a.element());
+            }
+            case SHIELD_PHASE -> shieldPhase(m, a, c.target, now);
+        }
+        finish(m);
+    }
+
+    private void active(ActiveMob m, Cast c, long now) {
+        AbilityDef a = c.a;
+        Mob e = m.entity;
+        switch (a.type()) {
+            case CHARGE -> {
+                Vector v = c.dir.clone().normalize().multiply(a.speed());
+                e.setVelocity(new Vector(v.getX(), Math.min(e.getVelocity().getY(), 0.1), v.getZ()));
+                e.setFallDistance(0);
+                c.travelled += a.speed();
+                Location at = e.getLocation();
+                Strike s = Strike.of(m, a, false);
+                double reach = a.width() + e.getWidth() / 2;
+                for (Player p : at.getWorld().getNearbyPlayers(at, reach + 1, 2.5)) {
+                    if (c.hit.contains(p.getUniqueId()) || !engine.validTarget(p)) continue;
+                    if (Geometry.distSqXZ(p.getX(), p.getZ(), at.getX(), at.getZ()) > (reach + 0.3) * (reach + 0.3)) continue;
+                    c.hit.add(p.getUniqueId());
+                    s.apply(rt, p, at);
+                }
+                Telegraphs.puff(Particle.CLOUD, at.clone().add(0, 0.2, 0), 2, 0.2, 0.02);
+                boolean blocked = blockedAhead(e, c.dir);
+                if (now >= c.activeEnd || c.travelled >= a.length() || blocked) {
+                    e.setVelocity(new Vector(0, e.getVelocity().getY(), 0));
+                    if (blocked) at.getWorld().playSound(at, Sound.ENTITY_IRON_GOLEM_DAMAGE, 0.8f, 0.7f);
+                    finish(m);
+                }
+            }
+            case LEAP_SLAM -> {
+                e.setFallDistance(0);
+                if ((now >= c.nextPulse && e.isOnGround()) || now >= c.activeEnd) {
+                    Location at = e.getLocation();
+                    Strike s = Strike.of(m, a, true);
+                    for (Player p : playersInRadius(at, a.radius(), 3)) s.apply(rt, p, at);
+                    Telegraphs.burst(at, a.radius(), a.element());
+                    at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.9f, 0.7f);
+                    finish(m);
+                }
+            }
+            case BEAM -> {
+                if (!rt.combat.canAct(e)) {
+                    interrupt(m);
+                    return;
+                }
+                e.getPathfinder().stopPathfinding();
+                if (now >= c.nextPulse) {
+                    c.nextPulse = now + a.interval();
+                    beamPulse(m, c, false);
+                } else {
+                    drawBeam(m, c);
+                }
+                if (now >= c.activeEnd) finish(m);
+            }
+            default -> finish(m);
+        }
+    }
+
+    // ------------------------------------------------------------------ effects
+
+    private void volley(ActiveMob m, Cast c) {
+        AbilityDef a = c.a;
+        Mob e = m.entity;
+        Player t = c.target != null && c.target.isValid() ? c.target : null;
+        Location eye = e.getEyeLocation();
+        Vector aim = t == null ? eye.getDirection()
+                : t.getLocation().add(0, t.getHeight() * 0.55, 0).toVector().subtract(eye.toVector());
+        double dist = aim.length();
+        if (dist < 1e-3) return;
+        aim.normalize();
+        if (a.projectile() != gg.resona.mob.model.ProjectileKind.ORB) aim.setY(aim.getY() + Math.min(0.25, dist * 0.012));
+        Strike s = Strike.of(m, a, false);
+        int n = Math.max(1, a.count());
+        for (int i = 0; i < n; i++) {
+            double ang = n == 1 ? 0 : -a.spread() / 2 + a.spread() * i / (n - 1);
+            double[] r = Geometry.rotateXZ(aim.getX(), aim.getZ(), ang);
+            engine.projectiles.fire(m, a.projectile(), new Vector(r[0], aim.getY(), r[1]), a.speed(), s, a.model());
+        }
+    }
+
+    /** Spawns summons; returns how many appeared. */
+    private int summon(ActiveMob m, AbilityDef a, Player target, boolean shield) {
+        int room = Math.max(0, a.maxSummons() - m.summonCount(a.id()));
+        int n = Math.min(Math.max(1, a.count()), room);
+        int spawned = 0;
+        Location at = m.entity.getLocation();
+        RandomGenerator rng = ThreadLocalRandom.current();
+        for (int i = 0; i < n; i++) {
+            double ang = Math.PI * 2 * (i + rng.nextDouble() * 0.5) / n;
+            double r = Math.max(1.5, a.radius()) * (0.6 + rng.nextDouble() * 0.4);
+            Location spot = engine.safeSpot(at, at.getX() + Math.cos(ang) * r, at.getZ() + Math.sin(ang) * r);
+            if (spot == null) spot = at.clone();
+            ActiveMob s = engine.spawnMinion(m, a.summon(), spot, a.id());
+            if (s == null) continue;
+            spawned++;
+            if (shield) m.shieldAdds.add(s.uuid);
+            Telegraphs.puff(Particle.PORTAL, spot.clone().add(0, 1, 0), 24, 0.4, 0.4);
+            if (target != null) engine.brain.engage(s, target);
+        }
+        if (spawned > 0) at.getWorld().playSound(at, Sound.ENTITY_EVOKER_PREPARE_SUMMON, 0.9f, 0.9f);
+        return spawned;
+    }
+
+    private void heal(ActiveMob m, AbilityDef a) {
+        Location at = m.entity.getLocation();
+        for (ActiveMob o : rt.registry.near(at, Math.max(1, a.radius()))) {
+            if (!o.isAlive() || o.evading) continue;
+            double amount = o.maxHealth() * a.heal();
+            rt.combat.heal(m, o, amount, false);
+            Telegraphs.puff(Particle.HAPPY_VILLAGER, o.entity.getLocation().add(0, o.entity.getHeight() + 0.3, 0), 6, 0.3, 0);
+        }
+        at.getWorld().playSound(at, Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1f, 1.3f);
+    }
+
+    private void enrage(ActiveMob m, AbilityDef a, long now) {
+        m.dealtBonus.put("enrage", a.damageBonus());
+        AttributeInstance speed = m.entity.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (speed != null && a.speedBonus() > 0) {
+            speed.removeModifier(ENRAGE_SPEED);
+            speed.addTransientModifier(new AttributeModifier(ENRAGE_SPEED, a.speedBonus(), AttributeModifier.Operation.ADD_SCALAR));
+        }
+        m.enraged = true;
+        m.enrageUntil = a.duration() > 0 ? now + a.duration() : 0;
+        m.plateDirty = true;
+        Location at = m.entity.getLocation().add(0, m.entity.getHeight(), 0);
+        Telegraphs.puff(Particle.ANGRY_VILLAGER, at, 6, 0.4, 0);
+        at.getWorld().playSound(at, Sound.ENTITY_RAVAGER_ROAR, 1f, 1.1f);
+    }
+
+    public void clearEnrage(ActiveMob m) {
+        m.dealtBonus.remove("enrage");
+        AttributeInstance speed = m.entity.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (speed != null) speed.removeModifier(ENRAGE_SPEED);
+        if (m.enraged) m.plateDirty = true;
+        m.enraged = false;
+        m.enrageUntil = 0;
+    }
+
+    private void teleportBehind(ActiveMob m, Cast c) {
+        Player t = c.target;
+        if (t == null || !t.isValid() || t.getWorld() != m.entity.getWorld()) return;
+        Location tl = t.getLocation();
+        Vector back = tl.getDirection().setY(0);
+        if (back.lengthSquared() < 1e-4) back = new Vector(0, 0, 1);
+        back.normalize().multiply(-1);
+        Location dest = null;
+        for (double d : new double[]{2.2, 1.6, 2.8}) {
+            for (double side : new double[]{0, 35, -35}) {
+                double[] r = Geometry.rotateXZ(back.getX(), back.getZ(), side);
+                Location cand = engine.safeSpot(tl, tl.getX() + r[0] * d, tl.getZ() + r[1] * d);
+                if (cand != null && Math.abs(cand.getY() - tl.getY()) <= 2.5) {
+                    dest = cand;
+                    break;
+                }
+            }
+            if (dest != null) break;
+        }
+        if (dest == null) return;
+        Location from = m.entity.getLocation();
+        dest.setDirection(tl.toVector().subtract(dest.toVector()));
+        Telegraphs.puff(Particle.PORTAL, from.clone().add(0, 1, 0), 30, 0.4, 0.5);
+        engine.teleport(m, dest);
+        Telegraphs.puff(Particle.REVERSE_PORTAL, dest.clone().add(0, 1, 0), 30, 0.4, 0.1);
+        dest.getWorld().playSound(dest, Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.2f);
+        if (c.a.coefficient() > 0) {
+            m.entity.swingMainHand();
+            Strike.of(m, c.a, false).apply(rt, t, dest);
+        }
+    }
+
+    private void shieldPhase(ActiveMob m, AbilityDef a, Player target, long now) {
+        int n = summon(m, a, target, true);
+        if (n <= 0) return;
+        m.shieldPhaseUntil = now + a.duration();
+        m.plateDirty = true;
+        engine.bosses.shieldChanged(m);
+        Location at = m.entity.getLocation().add(0, m.entity.getHeight() / 2, 0);
+        at.getWorld().playSound(at, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.4f);
+    }
+
+    private Vector beamDir(ActiveMob m, Cast c) {
+        Location eye = m.entity.getEyeLocation();
+        if (c.stage == Stage.WINDUP && c.target != null && c.target.isValid() && c.progress(MobRuntime.now()) <= 0.7) {
+            Vector v = c.target.getLocation().add(0, c.target.getHeight() * 0.5, 0).toVector().subtract(eye.toVector());
+            if (v.lengthSquared() > 1e-4) c.dir = v.normalize();
+        }
+        Vector d = c.dir.clone();
+        return d.lengthSquared() < 1e-6 ? eye.getDirection() : d.normalize();
+    }
+
+    private void beamPulse(ActiveMob m, Cast c, boolean single) {
+        Location eye = m.entity.getEyeLocation();
+        Vector dir = c.dir.clone().normalize();
+        double len = clip(eye, dir, c.a.length());
+        double w = Math.max(0.3, c.a.width()) + 0.4;
+        Strike s = Strike.of(m, c.a, true);
+        Vector end = eye.toVector().add(dir.clone().multiply(len));
+        Location mid = eye.clone().add(dir.clone().multiply(len / 2));
+        for (Player p : eye.getWorld().getNearbyPlayers(mid, len / 2 + w + 1)) {
+            if (!engine.validTarget(p)) continue;
+            Location pl = p.getLocation().add(0, p.getHeight() / 2, 0);
+            double dsq = Geometry.distSqToSegment(pl.getX(), pl.getY(), pl.getZ(), eye.getX(), eye.getY(), eye.getZ(),
+                    end.getX(), end.getY(), end.getZ());
+            if (dsq <= w * w) s.apply(rt, p, single ? eye : null);
+        }
+        drawBeam(m, c);
+        if (single) eye.getWorld().playSound(eye, Sound.ENTITY_GUARDIAN_ATTACK, 1f, 1.4f);
+    }
+
+    private void drawBeam(ActiveMob m, Cast c) {
+        Location eye = m.entity.getEyeLocation();
+        Vector dir = c.dir.clone().normalize();
+        double len = clip(eye, dir, c.a.length());
+        World w = eye.getWorld();
+        var color = Telegraphs.color(c.a.element());
+        for (double t = 0.6; t <= len; t += 0.35) {
+            Particle.DUST.builder().location(w, eye.getX() + dir.getX() * t, eye.getY() + dir.getY() * t,
+                    eye.getZ() + dir.getZ() * t).count(1).color(color, 1.6f).receivers(64).spawn();
+        }
+    }
+
+    // ------------------------------------------------------------------ lifecycle helpers
+
+    private void finish(ActiveMob m) {
+        unroot(m);
+        m.cast = null;
+    }
+
+    /** Interrupted by a stun/silence: the cooldown stays spent. */
+    private void interrupt(ActiveMob m) {
+        Location at = m.entity.getLocation().add(0, m.entity.getHeight(), 0);
+        Telegraphs.puff(Particle.SMOKE, at, 8, 0.3, 0.02);
+        at.getWorld().playSound(at, Sound.BLOCK_FIRE_EXTINGUISH, 0.6f, 1.4f);
+        finish(m);
+    }
+
+    public void cancel(ActiveMob m, boolean visual) {
+        if (m.cast == null) return;
+        if (visual) interrupt(m);
+        else finish(m);
+    }
+
+    private static void root(ActiveMob m) {
+        AttributeInstance a = m.entity.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (a == null) return;
+        a.removeModifier(ROOT);
+        a.addTransientModifier(new AttributeModifier(ROOT, -1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        m.entity.getPathfinder().stopPathfinding();
+    }
+
+    private static void unroot(ActiveMob m) {
+        AttributeInstance a = m.entity.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (a != null) a.removeModifier(ROOT);
+    }
+
+    private void cue(ActiveMob m, AbilityDef a, boolean windup) {
+        Location at = m.entity.getLocation();
+        World w = at.getWorld();
+        if (windup) {
+            Sound s = switch (a.type()) {
+                case CHARGE -> Sound.ENTITY_RAVAGER_STEP;
+                case LEAP_SLAM -> Sound.ENTITY_WARDEN_ATTACK_IMPACT;
+                case PROJECTILE_VOLLEY -> Sound.ITEM_CROSSBOW_LOADING_START;
+                case AOE_PULSE, GROUND_ZONE -> Sound.BLOCK_RESPAWN_ANCHOR_CHARGE;
+                case SUMMON, SHIELD_PHASE -> Sound.ENTITY_EVOKER_PREPARE_SUMMON;
+                case HEAL_ALLIES -> Sound.BLOCK_AMETHYST_BLOCK_CHIME;
+                case ENRAGE -> Sound.ENTITY_RAVAGER_STUNNED;
+                case TELEPORT_BEHIND -> Sound.ENTITY_ENDERMAN_AMBIENT;
+                case BEAM -> Sound.ENTITY_GUARDIAN_ATTACK;
+            };
+            if (a.cast() > 0) w.playSound(at, s, 0.9f, a.type() == AbilityType.BEAM ? 0.6f : 1f);
+        } else if (a.type() == AbilityType.AOE_PULSE) {
+            w.playSound(at, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.7f, 1.4f);
+        } else if (a.type() == AbilityType.PROJECTILE_VOLLEY && a.projectile() != gg.resona.mob.model.ProjectileKind.ORB) {
+            w.playSound(at, Sound.ENTITY_SKELETON_SHOOT, 1f, 0.9f);
+        } else if (a.type() == AbilityType.CHARGE) {
+            w.playSound(at, Sound.ENTITY_HOGLIN_ATTACK, 1f, 0.8f);
+        }
+    }
+
+    private static Particle zoneFlavor(Element e) {
+        return switch (e == null ? Element.PHYSICAL : e) {
+            case FIRE -> Particle.FLAME;
+            case FROST -> Particle.SNOWFLAKE;
+            case LIGHTNING -> Particle.ELECTRIC_SPARK;
+            case VOID -> Particle.REVERSE_PORTAL;
+            case HOLY -> Particle.END_ROD;
+            case PHYSICAL -> Particle.CRIT;
+        };
+    }
+
+    private List<Player> playersInRadius(Location at, double radius, double height) {
+        List<Player> out = new ArrayList<>();
+        for (Player p : at.getWorld().getNearbyPlayers(at, radius + 1, height + 1)) {
+            if (!engine.validTarget(p)) continue;
+            Location l = p.getLocation();
+            if (Geometry.inCylinder(l.getX(), l.getY(), l.getZ(), at.getX(), at.getY() - 1, at.getZ(), radius + 0.4, height + 1)) out.add(p);
+        }
+        return out;
+    }
+
+    private static Vector horizontal(Vector v) {
+        v.setY(0);
+        return v.lengthSquared() < 1e-6 ? new Vector(0, 0, 1) : v.normalize();
+    }
+
+    /** Distance along {@code dir} until the first solid block, capped at {@code max}. */
+    private static double clip(Location from, Vector dir, double max) {
+        if (dir.lengthSquared() < 1e-6) return max;
+        RayTraceResult r = from.getWorld().rayTraceBlocks(from.clone().add(0, 0.5, 0), dir.clone().normalize(), max,
+                FluidCollisionMode.NEVER, true);
+        return r == null ? max : Math.max(0.5, r.getHitPosition().distance(from.toVector().add(new Vector(0, 0.5, 0))));
+    }
+
+    private static boolean blockedAhead(Mob e, Vector dir) {
+        Location at = e.getLocation();
+        Vector d = dir.clone().normalize().multiply(e.getWidth() / 2 + 0.6);
+        Block feet = at.clone().add(d).add(0, 0.5, 0).getBlock();
+        Block head = at.clone().add(d).add(0, Math.min(1.5, e.getHeight() - 0.2), 0).getBlock();
+        return feet.isSolid() && head.isSolid() || feet.isSolid() && feet.getRelative(0, 1, 0).isSolid();
+    }
+
+    /** Snaps a point to the ground below it (within 6 blocks), for telegraph and zone placement. */
+    private static Location ground(Location p) {
+        Location l = p.clone();
+        Block b = l.getBlock();
+        for (int i = 0; i < 6 && !b.getRelative(0, -1, 0).isSolid() && b.getY() > l.getWorld().getMinHeight(); i++) {
+            b = b.getRelative(0, -1, 0);
+        }
+        l.setY(b.getY());
+        return l;
+    }
+}

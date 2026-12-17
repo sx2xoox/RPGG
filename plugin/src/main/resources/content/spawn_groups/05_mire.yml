@@ -1,0 +1,41 @@
+mire_wilds:
+  zone: mire
+  mobs:
+    ash_bogkeeper: 5
+    plague_toad: 4
+    ember_ooze: 4
+    mire_witch: 3
+    ash_bellringer: 3
+    ash_crow: 3
+    bog_leech: 5
+  max_alive: 56
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.025
+  champion_chance: 0.004
+
+mire_elites:
+  zone: mire
+  mobs:
+    toad_mother: 2
+    mire_hunter: 3
+  max_alive: 4
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+mire_boss:
+  zone: mire
+  anchors:
+    - [1270, -1270]
+  radius: 3
+  mobs:
+    bog_matron_hessa: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

@@ -1,0 +1,442 @@
+package gg.resona.clazz.engine;
+
+import gg.resona.clazz.skill.Delivery;
+import gg.resona.clazz.skill.Fx;
+import gg.resona.clazz.skill.Selector;
+import gg.resona.clazz.skill.SkillAction;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
+import org.bukkit.entity.Player;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Everything a skill leaves running after the cast: simulated projectiles, zones, delayed actions and
+ * taunts. Ticked every server tick; entries are dropped when their caster unloads. Main thread only.
+ */
+public final class SkillRuntime {
+
+    /** Hard caps so a misbehaving client or content file cannot flood the server. */
+    public static final int MAX_PROJECTILES = 600;
+    public static final int MAX_PROJECTILES_PER_CASTER = 24;
+    public static final int MAX_ZONES_PER_CASTER = 12;
+    private static final double SUBSTEP = 0.5;
+
+    private ActionExecutor exec;
+    private long tick;
+
+    private final List<ProjectileRun> projectiles = new ArrayList<>();
+    private final List<ZoneRun> zones = new ArrayList<>();
+    private final List<Pending> pending = new ArrayList<>();
+    private final Map<UUID, Taunt> taunts = new HashMap<>();
+
+    public void bind(ActionExecutor exec) {
+        this.exec = exec;
+    }
+
+    public long tick() {
+        return tick;
+    }
+
+    // ------------------------------------------------------------------ scheduling
+
+    private record Pending(UUID owner, long at, Runnable task) {
+    }
+
+    /** Runs {@code task} after {@code delayTicks} unless the owner unloads first. */
+    public void later(UUID owner, int delayTicks, Runnable task) {
+        pending.add(new Pending(owner, tick + Math.max(1, delayTicks), task));
+    }
+
+    void delay(SkillAction.Delay d, SkillContext ctx) {
+        UUID owner = ctx.caster().getUniqueId();
+        Location at = ctx.origin().clone();
+        if (d.telegraph() != null && d.telegraphRadius() > 0) {
+            for (int t = 0; t < d.ticks(); t += 5) {
+                int step = t;
+                Runnable draw = () -> {
+                    // the ring closes in as the impact approaches
+                    double r = d.telegraphRadius() * (1 - 0.35 * step / Math.max(1.0, d.ticks()));
+                    exec.fx().ring(d.telegraph(), at, d.telegraphRadius());
+                    if (step > 0) exec.fx().ring(d.telegraph(), at, r);
+                };
+                if (t == 0) draw.run();
+                else later(owner, t, draw);
+            }
+        }
+        later(owner, d.ticks(), () -> {
+            if (ctx.valid()) exec.run(d.actions(), ctx);
+        });
+    }
+
+    // ------------------------------------------------------------------ taunts
+
+    private record Taunt(UUID caster, long until) {
+    }
+
+    void taunt(Mob mob, Player caster, int ticks) {
+        taunts.put(mob.getUniqueId(), new Taunt(caster.getUniqueId(), tick + ticks));
+        mob.setTarget(caster);
+    }
+
+    // ------------------------------------------------------------------ projectiles
+
+    private static final class ProjectileRun {
+        final SkillContext ctx;
+        final Delivery.Projectile spec;
+        final Location pos;
+        final Vector vel;
+        final Set<UUID> hit = new HashSet<>();
+        final ItemDisplay display;
+        final List<SkillAction> actions;
+        double travelled;
+        int hits;
+        long age;
+        boolean done;
+
+        ProjectileRun(SkillContext ctx, Delivery.Projectile spec, Location pos, Vector vel, ItemDisplay display,
+                      List<SkillAction> actions) {
+            this.ctx = ctx;
+            this.actions = actions;
+            this.spec = spec;
+            this.pos = pos;
+            this.vel = vel;
+            this.display = display;
+        }
+    }
+
+    public int projectileCount(UUID owner) {
+        int n = 0;
+        for (ProjectileRun p : projectiles) if (p.ctx.caster().getUniqueId().equals(owner)) n++;
+        return n;
+    }
+
+    /**
+     * Fires the projectile volleys of a skill. {@code ctx.direction()} is the aim; actions run with the
+     * hit entity as primary.
+     */
+    public void fire(Delivery.Projectile spec, SkillContext ctx, List<SkillAction> actions) {
+        Runnable volley = () -> {
+            if (!ctx.valid()) return;
+            Player p = ctx.caster();
+            Location eye = p.getEyeLocation();
+            // free-aimed volleys follow the crosshair; locked shots keep the cast-time direction
+            Vector aim;
+            if (ctx.primary() != null && ctx.primary().isValid() && ctx.primary().getWorld().equals(p.getWorld())) {
+                aim = TargetFinder.center(ctx.primary()).toVector().subtract(eye.toVector()).normalize();
+            } else if (ctx.skill().aim() == gg.resona.clazz.skill.SkillDef.Aim.DIRECTION || volleyFollowsEye(ctx)) {
+                aim = eye.getDirection();
+            } else {
+                aim = ctx.direction().clone();
+            }
+            int n = spec.count();
+            for (int i = 0; i < n; i++) {
+                double offset = n == 1 ? 0 : -spec.spread() / 2 + spec.spread() * i / (n - 1);
+                Vector dir = Geometry.rotateY(aim, offset).normalize();
+                spawn(spec, ctx.withDirection(dir), eye.clone().add(dir.clone().multiply(0.6)).subtract(0, 0.15, 0), dir, actions);
+            }
+        };
+        volley.run();
+        for (int v = 1; v < spec.volleys(); v++) later(ctx.caster().getUniqueId(), v * spec.volleyInterval(), volley);
+    }
+
+    private static boolean volleyFollowsEye(SkillContext ctx) {
+        return ctx.direction() == null || ctx.direction().lengthSquared() < 1e-6;
+    }
+
+    private void spawn(Delivery.Projectile spec, SkillContext ctx, Location start, Vector dir, List<SkillAction> actions) {
+        if (projectiles.size() >= MAX_PROJECTILES) return;
+        if (projectileCount(ctx.caster().getUniqueId()) >= MAX_PROJECTILES_PER_CASTER) return;
+        ItemDisplay d = spec.display() == null ? null : exec.fx().display(spec.display(), start);
+        projectiles.add(new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions));
+    }
+
+    private void tickProjectile(ProjectileRun p) {
+        p.age++;
+        World w = p.pos.getWorld();
+        if (!p.ctx.valid() || w == null) {
+            p.done = true;
+            return;
+        }
+        p.vel.setY(p.vel.getY() - p.spec.gravity());
+        double speed = p.vel.length();
+        int steps = Math.max(1, (int) Math.ceil(speed / SUBSTEP));
+        Vector step = p.vel.clone().multiply(1.0 / steps);
+        double stepLen = step.length();
+        Player caster = p.ctx.caster();
+        List<SkillAction> actions = p.actions;
+        for (int i = 0; i < steps && !p.done; i++) {
+            if (!w.isChunkLoaded(p.pos.getBlockX() >> 4, p.pos.getBlockZ() >> 4)) {
+                p.done = true;
+                return;
+            }
+            // entity hits along this sub-step
+            Location mid = p.pos.clone().add(step.clone().multiply(0.5));
+            double r = stepLen / 2 + p.spec.hitRadius() + 1.5;
+            List<LivingEntity> candidates = new ArrayList<>(w.getNearbyLivingEntities(mid, r, r, r));
+            candidates.sort((a, b) -> Double.compare(a.getLocation().distanceSquared(p.pos), b.getLocation().distanceSquared(p.pos)));
+            for (LivingEntity e : candidates) {
+                if (p.hit.contains(e.getUniqueId()) || !exec.targets().isEnemy(caster, e)) continue;
+                BoundingBox box = e.getBoundingBox().clone().expand(p.spec.hitRadius());
+                if (box.rayTrace(p.pos.toVector(), step, stepLen) == null && !box.contains(p.pos.toVector())) continue;
+                p.hit.add(e.getUniqueId());
+                p.hits++;
+                Location at = TargetFinder.center(e);
+                exec.run(actions, p.ctx.withOrigin(at).withPrimary(e).withDirection(step.clone().normalize()));
+                if (p.spec.pierce() >= 0 && p.hits > p.spec.pierce()) {
+                    p.done = true;
+                    break;
+                }
+            }
+            if (p.done) break;
+            RayTraceResult block = w.rayTraceBlocks(p.pos, step.clone().normalize(), stepLen, FluidCollisionMode.NEVER, true);
+            if (block != null) {
+                Location at = block.getHitPosition().toLocation(w).subtract(step.clone().normalize().multiply(0.15));
+                if (p.spec.detonate()) exec.run(actions, p.ctx.withOrigin(at).withPrimary(null));
+                exec.fx().trail(p.spec.trail(), at);
+                p.done = true;
+                break;
+            }
+            p.pos.add(step);
+            p.travelled += stepLen;
+            if (p.spec.trail() != null && (i % 2 == 0 || steps == 1)) exec.fx().trail(p.spec.trail(), p.pos);
+            if (p.travelled >= p.spec.maxDistance()) {
+                if (p.spec.detonate()) exec.run(actions, p.ctx.withOrigin(p.pos.clone()).withPrimary(null));
+                p.done = true;
+            }
+        }
+        if (!p.done && p.display != null) FxPlayer.moveDisplay(p.display, p.pos, p.spec.display(), p.age, p.vel);
+    }
+
+    // ------------------------------------------------------------------ zones
+
+    private static final class ZoneRun {
+        final SkillAction.Zone spec;
+        final SkillContext ctx;
+        final Location center;
+        final LivingEntity follow;
+        final long start;
+        final long end;
+        final long armed;
+        final ItemDisplay display;
+        final Set<UUID> inside = new HashSet<>();
+        long nextPulse;
+        int triggers;
+        boolean done;
+
+        ZoneRun(SkillAction.Zone spec, SkillContext ctx, Location center, LivingEntity follow, long start, long end, long armed,
+                ItemDisplay display, long firstPulse) {
+            this.spec = spec;
+            this.start = start;
+            this.ctx = ctx;
+            this.center = center;
+            this.follow = follow;
+            this.end = end;
+            this.armed = armed;
+            this.display = display;
+            this.nextPulse = firstPulse;
+        }
+    }
+
+    void zone(SkillAction.Zone z, SkillContext ctx) {
+        Location center = switch (z.at()) {
+            case CASTER -> ctx.caster().getLocation();
+            case PRIMARY -> ctx.primary() != null && ctx.primary().isValid() ? ctx.primary().getLocation() : ctx.origin().clone();
+            case ORIGIN -> ctx.origin().clone();
+        };
+        LivingEntity follow = null;
+        if (z.follow()) follow = z.at() == Selector.Anchor.PRIMARY && ctx.primary() != null ? ctx.primary() : ctx.caster();
+        UUID owner = ctx.caster().getUniqueId();
+        // per-skill limit (oldest first) and a global per-caster cap
+        List<ZoneRun> mine = new ArrayList<>();
+        int all = 0;
+        for (ZoneRun r : zones) {
+            if (r.done || !r.ctx.caster().getUniqueId().equals(owner)) continue;
+            all++;
+            if (r.spec == z) mine.add(r);
+        }
+        if (z.limit() > 0) {
+            for (int i = 0; i <= mine.size() - z.limit(); i++) end(mine.get(i));
+        }
+        if (all >= MAX_ZONES_PER_CASTER) {
+            for (ZoneRun r : zones) {
+                if (!r.done && r.ctx.caster().getUniqueId().equals(owner)) {
+                    end(r);
+                    break;
+                }
+            }
+        }
+        long duration = Math.round(z.duration().at(ctx.rank()) * 20);
+        ItemDisplay d = z.display() == null ? null : exec.fx().display(z.display(), center);
+        long first = z.trigger() == SkillAction.Zone.Trigger.PULSE ? tick : tick + z.armTicks();
+        zones.add(new ZoneRun(z, ctx.withOrigin(center), center, follow, tick, tick + duration, tick + z.armTicks(), d, first));
+    }
+
+    private void end(ZoneRun r) {
+        r.done = true;
+        if (r.display != null && r.display.isValid()) r.display.remove();
+    }
+
+    private void tickZone(ZoneRun z) {
+        if (z.done) return;
+        if (tick >= z.end || !z.ctx.valid()) {
+            end(z);
+            return;
+        }
+        if (z.follow != null) {
+            if (!z.follow.isValid() || z.follow.isDead()) {
+                end(z);
+                return;
+            }
+            Location l = z.follow.getLocation();
+            if (!l.getWorld().equals(z.center.getWorld())) {
+                end(z);
+                return;
+            }
+            z.center.setX(l.getX());
+            z.center.setY(l.getY());
+            z.center.setZ(l.getZ());
+        }
+        long age = tick - z.start;
+        if (z.spec.ring() != null && age % 10 == 0) exec.fx().ring(z.spec.ring(), z.center, z.spec.radius());
+        if (z.display != null && (z.follow != null || z.spec.display().spin())) {
+            FxPlayer.moveDisplay(z.display, z.center, z.spec.display(), age, null);
+        }
+        SkillContext here = z.ctx.withOrigin(z.center);
+        if (z.spec.trigger() == SkillAction.Zone.Trigger.PULSE) {
+            if (tick >= z.nextPulse) {
+                z.nextPulse = tick + z.spec.interval();
+                exec.run(z.spec.actions(), here);
+            }
+            return;
+        }
+        // ENTER: fire when an enemy steps in (re-arms once it leaves)
+        if (tick < z.armed || tick % 2 != 0) return;
+        double r = z.spec.radius();
+        Set<UUID> now = new HashSet<>();
+        for (LivingEntity e : z.center.getWorld().getNearbyLivingEntities(z.center, r + 1, 2.5, r + 1)) {
+            if (!exec.targets().isEnemy(z.ctx.caster(), e)) continue;
+            BoundingBox box = e.getBoundingBox();
+            Vector p = new Vector(box.getCenterX(), Math.clamp(z.center.getY(), box.getMinY(), box.getMaxY()), box.getCenterZ());
+            if (!Geometry.inCircle(z.center.toVector(), p, r, 1.5, 0)) continue;
+            now.add(e.getUniqueId());
+            if (z.inside.contains(e.getUniqueId())) continue;
+            z.triggers++;
+            exec.run(z.spec.actions(), here.withPrimary(e));
+            if (z.spec.maxTriggers() > 0 && z.triggers >= z.spec.maxTriggers()) {
+                end(z);
+                return;
+            }
+        }
+        z.inside.clear();
+        z.inside.addAll(now);
+    }
+
+    // ------------------------------------------------------------------ tick & cleanup
+
+    public void tickAll() {
+        tick++;
+        if (!pending.isEmpty()) {
+            List<Pending> due = new ArrayList<>();
+            for (Iterator<Pending> it = pending.iterator(); it.hasNext(); ) {
+                Pending p = it.next();
+                if (p.at <= tick) {
+                    due.add(p);
+                    it.remove();
+                }
+            }
+            for (Pending p : due) p.task.run();
+        }
+        if (!projectiles.isEmpty()) {
+            // index loop: actions may fire new projectiles (appended, ticked next tick)
+            int n = projectiles.size();
+            for (int i = 0; i < n; i++) {
+                ProjectileRun p = projectiles.get(i);
+                if (!p.done) tickProjectile(p);
+            }
+            for (Iterator<ProjectileRun> it = projectiles.iterator(); it.hasNext(); ) {
+                ProjectileRun p = it.next();
+                if (p.done) {
+                    if (p.display != null && p.display.isValid()) p.display.remove();
+                    it.remove();
+                }
+            }
+        }
+        if (!zones.isEmpty()) {
+            int n = zones.size();
+            for (int i = 0; i < n; i++) tickZone(zones.get(i));
+            zones.removeIf(z -> z.done);
+        }
+        if (!taunts.isEmpty() && tick % 10 == 0) tickTaunts();
+    }
+
+    private void tickTaunts() {
+        for (Iterator<Map.Entry<UUID, Taunt>> it = taunts.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<UUID, Taunt> e = it.next();
+            if (tick >= e.getValue().until) {
+                it.remove();
+                continue;
+            }
+            if (!(org.bukkit.Bukkit.getEntity(e.getKey()) instanceof Mob mob) || !mob.isValid()) {
+                it.remove();
+                continue;
+            }
+            Player caster = org.bukkit.Bukkit.getPlayer(e.getValue().caster);
+            if (caster == null || caster.isDead() || !caster.getWorld().equals(mob.getWorld())) {
+                it.remove();
+                continue;
+            }
+            if (mob.getTarget() != caster) mob.setTarget(caster);
+        }
+    }
+
+    /** Drops everything a caster left running (unload, death in instance, disable). */
+    public void removeOwner(UUID owner) {
+        pending.removeIf(p -> p.owner.equals(owner));
+        for (ProjectileRun p : projectiles) {
+            if (p.ctx.caster().getUniqueId().equals(owner)) p.done = true;
+        }
+        for (ZoneRun z : zones) {
+            if (z.ctx.caster().getUniqueId().equals(owner)) end(z);
+        }
+        taunts.values().removeIf(t -> t.caster.equals(owner));
+    }
+
+    public void clear() {
+        pending.clear();
+        for (ProjectileRun p : projectiles) {
+            if (p.display != null && p.display.isValid()) p.display.remove();
+        }
+        projectiles.clear();
+        for (ZoneRun z : zones) end(z);
+        zones.clear();
+        taunts.clear();
+    }
+
+    public int activeProjectiles() {
+        return projectiles.size();
+    }
+
+    public int activeZones() {
+        return zones.size();
+    }
+
+    /** Draws a particle spec at a location (deliveries). */
+    void draw(Fx.Particle spec, Location at, Vector facing) {
+        exec.fx().draw(spec, at, facing);
+    }
+}

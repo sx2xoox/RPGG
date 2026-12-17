@@ -1,0 +1,52 @@
+belfry_wilds:
+  zone: belfry
+  mobs:
+    hush_zealot: 5
+    hush_cantor: 3
+    bell_ember: 3
+    hush_executioner: 3
+    belfry_gargoyle: 3
+    hush_crossbowman: 4
+  max_alive: 56
+  per_player: 6
+  respawn: 25
+  elite_chance: 0.03
+  champion_chance: 0.005
+
+# 종이 울리지 않는 밤에는 메아리가 대신 돌아다닌다.
+belfry_night:
+  zone: belfry
+  time: night
+  mobs:
+    hush_echo: 5
+    hush_zealot: 2
+  max_alive: 16
+  per_player: 2
+  respawn: 40
+  elite_chance: 0.03
+
+belfry_elites:
+  zone: belfry
+  mobs:
+    hush_vanguard: 3
+    grand_cantor: 2
+  max_alive: 4
+  per_player: 1
+  respawn: 240
+  elite_chance: 0
+  champion_chance: 0
+
+belfry_boss:
+  zone: belfry
+  anchors:
+    - [2600, 0]
+  radius: 3
+  mobs:
+    archbishop_serban: 1
+  max_alive: 1
+  per_player: 1
+  respawn: 600
+  elite_chance: 0
+  champion_chance: 0
+  max_block_light: -1
+  announce: true

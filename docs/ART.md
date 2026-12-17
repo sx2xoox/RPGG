@@ -350,3 +350,31 @@ NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 
 - `gui/feature/<character|equipment|skills|talents|constellation|season|achievements|reputation|journal|codex|waystones|market|party|guild|mail|bank|settings|character_select|forge_enhance|forge_gems|forge_reforge|forge_salvage>`
 - `gui/close`, `cancel`, `confirm`, `back`, `arrow_next`, `arrow_prev`, `arrow_up`, `arrow_down`, `info`, `sort`, `slot_locked`, `equipment_stats`, `toggle_on`, `toggle_off`, `season_progress`, `season_progress_empty`
 - `gui/class/<id>`(클래스 문장: 상감 마스크가 아니라 재질 색으로 직접 칠한 문양 — `gui_icons.PAINTED`, 외곽선 자동), `gui/slot_<EquipSlot id>`(빈 장비칸 유령 실루엣: main_hand helmet chest legs boots ring amulet relic), `gui/rarity/<등급>`(등급 필터 보석)
+
+## 15. 바닐라 GUI 리스킨 (UI 키트 C, 구현 완료)
+
+원본: `tools/pack/gen/vanilla_gui.py`(컨테이너·핫바·슬롯·툴팁 기본값), `tools/pack/gen/vanilla_widgets.py`(버튼·슬라이더·체크박스·탭·
+입력칸·스크롤바·토스트). 모두 `menu_kit` 의 잉크 패널 어휘(§6)를 그대로 쓴다. 미리보기: `python3 tools/pack/preview_vanilla_gui.py`
+→ `resourcepack/build/previews/vanilla_gui/`(인벤토리·상자 1/3/6줄·제작대·화로·핫바·위젯 목업).
+
+| 대상 | 경로(assets/minecraft/textures/gui/…) | 내용 |
+|---|---|---|
+| 생존 인벤토리 | `container/inventory.png` | 방어구 홈 열, 아치형 초상 벽감(키스톤 청록 보석, 금 아치선, 바닥 체커 1줄) + 금 테 받침대와 청록 울림 고리(모델 발밑), 왼손 홈, 놋쇠 이름판 위 "제작" 라벨, 2×2 제작 홈, 새김 화살표, 금 고리 결과 홈, 종 문장 + 울림 호 |
+| 상자·통·엔더 상자 | `container/generic_54.png` | 두 조각 블릿(위 rows·18+17 px, 아래 v=126 부터 96 px)에 맞춰 1–6줄 모두 이음매 없음. 제목·"보관함" 라벨 뒤 놋쇠 이름판(86 / 60 px) |
+| 제작대 | `container/crafting_table.png` | 3×3 홈(29,16), 26×26 결과 상자(119,30), 새김 화살표(90,35), 라벨 판(29,6)·(8,72) |
+| 화로·훈연기·용광로 | `container/{furnace,smoker,blast_furnace}.png` + `sprites/container/<종류>/{lit,burn}_progress` | 제목은 가운데 정렬 → 이름판도 가운데(58…118). 불꽃 14×14·화살표 24×16 은 새김 홈 + 같은 실루엣의 점등 스프라이트(불 램프 / 금) |
+| 핫바 | `sprites/hud/hotbar*.png` | 잉크 홈 9칸(바닥 알파 220), 금 테. 선택 테두리 = 밝은 금 링 + 위쪽 청록 보석 홈 |
+| 슬롯 강조 | `sprites/container/slot_highlight_{back,front}` | 뒤 = 금빛 46 알파 채움, 앞 = 금 모서리 괄호 |
+| 빈 방어구 칸 | `sprites/container/slot/{helmet,chestplate,leggings,boots,shield}` | `gui_icons.ghost` 와 같은 새김 실루엣 |
+| 레시피 책 버튼 | `sprites/recipe_book/button[_highlighted]` | 금 테 잉크 버튼 + 가죽 장정 책(청록 보석) |
+| 상태효과 배경 | `sprites/{container/inventory,hud}/effect_background[_ambient]` | 잉크 판 + 금 테(신호기 효과 = 강철 테) |
+| 기본 툴팁 | `sprites/tooltip/{background,frame}` | `common` 스타일과 동일(희귀도 없는 아이템·위젯 툴팁) |
+| 위젯 | `sprites/widget/{button,slider,slider_handle,checkbox,scroller,tab,text_field}*` | 버튼: 잉크 판 + 금 테(호버: 밝은 금 + 청록 밑줄, 비활성: 무쇠 테). 나인슬라이스 테두리는 우리 값(버튼 4)으로 mcmeta 를 함께 쓴다 |
+| 토스트 | `sprites/toast/{advancement,recipe,tutorial,now_playing,system}` | 잉크 판 + 금 테. 업적·레시피 토스트는 아이콘(8,8) 자리에 금 고리 홈 + 세로 새김선(x 28) |
+
+배치 규칙(26.4 클라이언트 확인): `InventoryScreen` 제목 (97,6), 레시피 버튼 (104, 61), 모델 시저 (26,8)–(75,78);
+`CraftingScreen` 제목 x 29, 버튼 (5, 34); `AbstractFurnaceScreen` 제목 가운데, 불꽃 (56,36) 아래에서 위로, 화살표 (79,34) 왼쪽에서 오른쪽,
+버튼 (20, 34); 모든 컨테이너 "보관함" 라벨 (8, 이미지 높이 − 94). 라벨 색 #404040 은 바꿀 수 없으므로 라벨 자리는 반드시 놋쇠/양피지 판 위에 둔다.
+
+실제 클라이언트 검수: `python3 tools/client/scripts/gen_qa_final.py` → `tools/client/scripts/qa_final_<W>x<H>_g<S>.yml` 5종
+(1280×720·1920×1080 × GUI 2·3·4). `session.py --script …` 결과는 `resourcepack/build/screens/qa_final/<W>x<H>_g<S>/`.
