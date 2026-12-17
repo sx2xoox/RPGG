@@ -13,7 +13,7 @@ tundra_wilds:
   elite_chance: 0.025
   champion_chance: 0.004
 
-# 서리 날개는 밤하늘에서만 내려온다.
+# 눈보라 망령은 밤하늘에서만 내려온다.
 tundra_night:
   zone: tundra
   time: night

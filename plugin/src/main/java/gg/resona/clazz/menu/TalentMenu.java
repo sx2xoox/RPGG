@@ -194,7 +194,8 @@ public final class TalentMenu extends Menu {
             case NO_POINTS -> Messages.item("clazz.talents.node.no_points");
             case TIER -> Messages.item("clazz.talents.node.tier_locked");
             case PREREQUISITE -> Messages.item("clazz.talents.node.prereq_locked");
-            case SPEC -> Messages.item("clazz.talents.node.other_spec");
+            case SPEC -> Messages.item(classes.specialization(session) == null ? "clazz.talents.node.choose_spec"
+                    : "clazz.talents.node.other_spec");
             case LEVEL -> Messages.item("clazz.talents.node.need_level", Text.ph("level",
                     n.isSpecNode() ? Math.max(ClassDef.SPEC_LEVEL, talents.rules().startLevel()) : talents.rules().startLevel()));
             case SYNERGY, WRONG_CLASS -> Component.empty();
@@ -306,7 +307,8 @@ public final class TalentMenu extends Menu {
                     Text.ph("rank", rank));
         } else {
             viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, Sound.Source.PLAYER, 0.6f, 0.6f));
-            Messages.send(viewer, r.key());
+            Messages.send(viewer, r == TalentGraph.Check.SPEC && classes.specialization(session) == null
+                    ? "clazz.talents.check.no_spec" : r.key());
         }
         refresh();
     }
@@ -329,7 +331,8 @@ public final class TalentMenu extends Menu {
                             Messages.send(viewer, "clazz.talents.reset_done");
                         }
                         case NOTHING_TO_RESET -> Messages.send(viewer, "clazz.talents.reset_nothing");
-                        case NOT_ENOUGH_GOLD -> Messages.send(viewer, "clazz.talents.reset_no_gold", Text.ph("cost", Formats.integer(cost)));
+                        case NOT_ENOUGH_GOLD -> Messages.send(viewer, "clazz.talents.reset_no_gold",
+                                Text.ph("cost", Formats.integer(talents.resetCost(session))));
                     }
                     open(page);
                 })

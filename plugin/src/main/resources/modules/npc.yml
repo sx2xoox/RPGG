@@ -1,0 +1,42 @@
+# RESONA npc 모듈 설정 (NPC 엔티티·대화)
+
+interaction:
+  # 같은 플레이어의 NPC 우클릭 최소 간격(ms).
+  cooldown-ms: 600
+  # 대화 중 선택지를 고를 때 NPC와 떨어질 수 있는 최대 거리(블록). 넘으면 대화가 끝난다.
+  max-distance: 8.0
+
+look:
+  # 플레이어 쪽으로 고개를 돌리는 거리(블록).
+  range: 7.0
+  # 고개 갱신 간격(틱). 4 = 초당 5회.
+  interval-ticks: 4
+  # 한 번 갱신에 돌릴 수 있는 최대 각도.
+  max-step-degrees: 28
+  # 위아래로 볼 수 있는 최대 각도.
+  pitch-limit: 30
+  # 손짓·주위 둘러보기를 하는 거리(블록). 이보다 멀면 NPC는 아무것도 하지 않는다(패킷 절약).
+  idle-range: 24.0
+
+nameplate:
+  # 이름표가 보이는 거리(블록).
+  view-range: 28
+  # 머리 위 높이(블록).
+  height: 0.22
+
+markers:
+  # 퀘스트 표식을 계산하는 거리(블록).
+  range: 48
+  # 표식 크기 배율.
+  scale: 2.4
+  # 위아래로 천천히 떠다니는 연출.
+  bob: true
+
+respawn:
+  # 사라진 NPC를 확인·복구하는 간격(틱).
+  check-interval-ticks: 20
+
+commands:
+  # 대화 command 동작이 콘솔로 실행할 수 있는 명령(앞 단어 일치). <player> 만 치환된다.
+  whitelist:
+    - "rpgzone unlock"

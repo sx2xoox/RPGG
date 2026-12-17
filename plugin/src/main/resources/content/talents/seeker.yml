@@ -162,6 +162,7 @@ skr_chain_fire:
     - type: trigger
       event: crit
       skills: [piercing_shot]
+      cooldown: 1
       outcome: {type: refund, skills: [rapid_volley], per_rank: 1.5}
 
 skr_thrift:

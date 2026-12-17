@@ -259,7 +259,7 @@ van_earth_fury:
 | `cost` | 필터 | 공명력 비용 −(합계 상한 0.6) |
 | `damage` | 필터, `when` | `RpgDamageEvent` 에서 주는 피해 +(음수 가능) |
 | `crit_damage` | 필터, `when` | 치명타일 때 치명타 배율 + |
-| `damage_taken` | `when` | 받는 피해 −(합계 상한 0.5) |
+| `damage_taken` | `when` | 받는 피해 −(합계 상한 0.5). 근접·투사체·스킬·지속 피해 전부(출처 스킬이 없는 몬스터 폭발·마법 포함), 가시·환경·고정 피해 제외 |
 | `trigger` | `event: hit/crit/kill`, 필터, `when`, `chance`, `chance_per_rank`, `cooldown`(초, 내부 대기), `outcome` | 아래 결과 |
 
 YAML 1.1 은 따옴표 없는 `on` 키를 true 로 읽으므로 트리거 키는 `event` 다(`on` 을 쓰면 오류).

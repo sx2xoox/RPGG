@@ -521,25 +521,27 @@ syn_cnt_echo_hymn:
   class: cantor
   synergy: true
   name: 메아리 찬가
-  flavor: 공명 찬가의 여운이 메아리 파동을 키운다.
+  flavor: 공명 찬가로 끓어오른 울림이 메아리 파동에 실린다.
   category: synergy
   tier: 1
   column: 2
   skills: [resonance_hymn, echo_wave]
   effects:
-    - type: skill_power
+    - type: damage
       skills: [echo_wave]
-      per_rank: 0.15
+      when: {self_status: empower}
+      per_rank: 0.2
 
 syn_cnt_guardian_bell:
   class: cantor
   synergy: true
   name: 수호의 종
-  flavor: 수호 토템과 보호의 종이 함께 울리면 몸이 단단해진다.
+  flavor: 보호의 울림이 감싼 몸은 수호 토템의 울림을 받아 더 단단해진다.
   category: synergy
   tier: 1
   column: 4
   skills: [guardian_totem, warding_toll]
   effects:
     - type: damage_taken
-      per_rank: 0.06
+      when: {self_status: shield}
+      per_rank: 0.12

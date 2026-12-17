@@ -5,17 +5,16 @@
     python3 tools/pack/art/skill_icons_c.py --preview   # + resourcepack/build/previews/skill_icons_c.png
 
 Outputs (palette-indexed sprites; the build turns them into item models and glyphs):
-    resourcepack/sprites/item/skill/<skill id>.yml   16x16  item model resona:skill/<id> (skill window)
-                                                            + glyph icon.skill.<id> (HUD skill bar, ascent -1)
-    resourcepack/sprites/item/spec/<spec id>.yml     16x16  item model resona:gui/spec/<id> (spec choice)
+    resourcepack/sprites/item/skills/<lasher|dancer>/<skill id>.yml   16x16  item model resona:skill/<id>
+                                                    (skill window) + glyph icon.skill.<id> (HUD skill bar, ascent -1)
+    resourcepack/sprites/item/specs/<spec id>.yml   16x16  item model resona:gui/spec/<id> (spec choice)
+    Declarations: resourcepack/items/skill_icons_c.yml, resourcepack/glyphs/skill_icons_c.yml.
 
-Skill icon convention (docs/modules/clazz.md 8.2): a square plate with clipped corners, ink.1 outline,
-a one-texel rim in the class colour (lit top/left, shaded bottom/right) and a flat ink.2 field; the
-motif is drawn inside the 12x12 field without its own outline so it stays legible at 1x in the HUD slot.
-Rim colour = class colour: lasher `legendary`, dancer `mythic`.
-
-Spec icon convention: a round gold-rimmed medallion with an enamel field in the class colour's darkest
-tone, so a spec is never mistaken for a skill (square) or a class badge (shield).
+Plate, spec medallion and motif outlining are the ones of the four core classes (tools/pack/art/skill_icons.py:
+clipped-corner square, ink.1 outline, class-colour rim lit .2 / shaded .1 / glint .3, sunken ink.2 field with
+an ink.1 cast-shadow row, every motif pixel outlined in ink.1 inside the field; specs = round medallion with
+the class-colour rim). Rim colour = class colour (docs/modules/clazz_new_classes.md 11.3): lasher `legendary`,
+dancer `mythic`.
 """
 from __future__ import annotations
 
@@ -43,69 +42,16 @@ KEYS = {
     "D": "wood.2", "E": "wood.3", "e": "parch.4", "i": "parch.3",
     "k": "ink.4",
 }
-FIELD = "ink.2"
-RIM = {"lasher": ("legendary.2", "legendary.1", "legendary.0"), "dancer": ("mythic.2", "mythic.1", "mythic.0")}   # glint, lit, shade
+
+import skill_icons as core  # noqa: E402  (plate / medallion / compose shared with the core classes)
+
+core.CLASS_RIM.setdefault("lasher", ("legendary.3", "legendary.2", "legendary.1"))
+core.CLASS_RIM.setdefault("dancer", ("mythic.3", "mythic.2", "mythic.1"))
 
 
-def plate(cls):
-    """16x16 skill plate: returns (rows, keys) with the 12x12 field at (2, 2)."""
-    hi, mid, lo = RIM[cls]
-    rows = []
-    for y in range(16):
-        r = []
-        for x in range(16):
-            edge = x in (0, 15) or y in (0, 15)
-            corner = (x in (0, 15) and y in (0, 15))
-            if corner:
-                r.append(".")
-            elif edge or (x in (1, 14) and y in (1, 14)):
-                r.append("o")
-            elif (x, y) in ((2, 1), (1, 2), (3, 1), (1, 3)):
-                r.append("1")                      # glint on the lit corner
-            elif x == 1 or y == 1:
-                r.append("2")
-            elif x == 14 or y == 14:
-                r.append("3")
-            else:
-                r.append("_")
-        rows.append(r)
-    # rim: light on top/left, shaded bottom/right, mid tone where they meet
-    return rows, {"1": hi, "2": mid, "3": lo, "_": FIELD}
-
-
-def medallion(cls):
-    """16x16 round spec medallion: gold rim, enamel field in the class colour's darkest tone."""
-    lo = RIM[cls][2]
-    mask = [
-        "....oooooooo....",
-        "..ooGGGGGGGGoo..",
-        ".oGGJ______JQQo.",
-        ".oGJ________JQo.",
-        "oGJ__________JQo",
-        "oG____________Qo",
-        "oG____________Qo",
-        "oG____________Qo",
-        "oG____________Qo",
-        "oG____________Qo",
-        "oG____________Qo",
-        "oGJ__________JQo",
-        ".oQJ________JQo.",
-        ".oQQJ______JQQo.",
-        "..ooQQQQQQQQoo..",
-        "....oooooooo....",
-    ]
-    return [list(r) for r in mask], {"G": "gold.4", "J": "gold.3", "Q": "gold.2", "_": lo}
-
-
-def compose(base, keys, motif, x0=2, y0=2):
-    rows = [r[:] for r in base]
-    for y, line in enumerate(motif):
-        for x, ch in enumerate(line):
-            if ch != ".":
-                rows[y0 + y][x0 + x] = ch
-    k = dict(KEYS)
-    k.update(keys)
-    return ["".join(r) for r in rows], k
+def build(kind, cls, motif, noline=""):
+    base, bk = core.medallion(cls) if kind == "spec" else core.plate(cls)
+    return core.compose(base, bk, motif, KEYS, noline)
 
 
 def fliph(m):
@@ -117,16 +63,16 @@ SKILLS = {}
 SPECS = {}
 
 
-def skill(cls, sid, comment):
+def skill(cls, sid, comment, noline=""):
     def deco(fn):
-        SKILLS[sid] = (cls, comment, fn)
+        SKILLS[sid] = (cls, comment, fn, noline)
         return fn
     return deco
 
 
-def spec(cls, sid, comment):
+def spec(cls, sid, comment, noline=""):
     def deco(fn):
-        SPECS[sid] = (cls, comment, fn)
+        SPECS[sid] = (cls, comment, fn, noline)
         return fn
     return deco
 
@@ -493,21 +439,37 @@ def _():
     ]
 
 
+def sprite_rel(kind, cls, sid):
+    return f"item/specs/{sid}" if kind == "spec" else f"item/skills/{cls}/{sid}"
+
+
 def build_all():
     out = {}
-    for sid, (cls, comment, fn) in SKILLS.items():
-        motif = fn()
-        assert len(motif) == 12 and all(len(r) == 12 for r in motif), (sid, [len(r) for r in motif])
-        base, k = plate(cls)
-        px, keys = compose(base, k, motif)
-        out[f"item/skill/{sid}"] = (comment + f" Skill icon ({cls}).", keys, px)
-    for sid, (cls, comment, fn) in SPECS.items():
-        motif = fn()
-        assert len(motif) == 12 and all(len(r) == 12 for r in motif), (sid, [len(r) for r in motif])
-        base, k = medallion(cls)
-        px, keys = compose(base, k, motif)
-        out[f"item/spec/{sid}"] = (comment + f" Spec medallion ({cls}).", keys, px)
+    for kind, table in (("skill", SKILLS), ("spec", SPECS)):
+        for sid, (cls, comment, fn, noline) in table.items():
+            motif = fn()
+            assert len(motif) == 12 and all(len(r) == 12 for r in motif), (sid, [len(r) for r in motif])
+            px, keys = build(kind, cls, motif, noline)
+            label = "Skill icon" if kind == "skill" else "Spec crest"
+            out[sprite_rel(kind, cls, sid)] = (f"{comment} {label} ({cls}).", keys, px)
     return out
+
+
+def declarations():
+    items = ["# GENERATED by tools/pack/art/skill_icons_c.py - skill icons (skill/<id>, SkillParser default icon) and",
+             "# spec crests (gui/spec/<id>, ClassParser default icon; spec/<id> = the same crest under the id",
+             "# clazz_new_classes.md 11.4 uses) of lasher / dancer. Same pictures as the HUD glyphs icon.skill.<id>.",
+             "defaults: {type: generated}", "items:"]
+    items += [f"  skill/{sid}: {{texture: {{sprite: {sprite_rel('skill', v[0], sid)}}}}}" for sid, v in SKILLS.items()]
+    items += [f"  gui/spec/{sid}: {{texture: {{sprite: {sprite_rel('spec', v[0], sid)}}}}}" for sid, v in SPECS.items()]
+    items += [f"  spec/{sid}: {{texture: {{sprite: {sprite_rel('spec', v[0], sid)}}}}}" for sid, v in SPECS.items()]
+    (ROOT / "resourcepack" / "items" / "skill_icons_c.yml").write_text("\n".join(items) + "\n", encoding="utf-8")
+    gl = ["# GENERATED by tools/pack/art/skill_icons_c.py - HUD skill-bar icons icon.skill.<id> of lasher / dancer",
+          "# (16x16, ascent -1: drawn at slot x + 2, ART.md 13.1). Same sprites as the skill/<id> item models.",
+          "font: icons", "defaults: {ascent: -1}", "glyphs:"]
+    gl += [f"  icon.skill.{sid}: {{sprite: {sprite_rel('skill', v[0], sid)}, preview_group: icon.skill}}"
+           for sid, v in SKILLS.items()]
+    (ROOT / "resourcepack" / "glyphs" / "skill_icons_c.yml").write_text("\n".join(gl) + "\n", encoding="utf-8")
 
 
 def main(argv):
@@ -526,7 +488,8 @@ def main(argv):
             imgs.append((rel.split("/")[-1], to_image(px, k, pal)))
         p = sheet(imgs, PREVIEW / "skill_icons_c.png", title="lasher / dancer skill + spec icons", cols=5)
         print(p)
-    print(f"wrote {len(icons)} sprites")
+    declarations()
+    print(f"wrote {len(icons)} sprites + items/skill_icons_c.yml + glyphs/skill_icons_c.yml")
 
 
 if __name__ == "__main__":

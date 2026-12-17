@@ -59,9 +59,10 @@ public final class TalentCombatListener implements Listener {
     public void onDamage(RpgDamageEvent e) {
         DamageRequest req = e.request();
         HitFilter.Kind kind = kind(req);
-        if (kind == null) return;
+        boolean mitigated = mitigated(req);
+        if (kind == null && !mitigated) return;
         double amount = e.amount();
-        PlayerSession atk = session(req.attacker());
+        PlayerSession atk = kind == null ? null : session(req.attacker());
         if (atk != null) {
             TalentModifiers mods = talents.modifiers(atk);
             if (mods.hasDamageHooks()) {
@@ -77,7 +78,9 @@ public final class TalentCombatListener implements Listener {
                 }
             }
         }
-        PlayerSession victim = session(req.target());
+        // damage taken talents cover every hit that goes through mitigation, including unattributed skill
+        // damage (creeper blasts, sonic booms, witch magic) that offensive talents ignore
+        PlayerSession victim = mitigated ? session(req.target()) : null;
         if (victim != null) {
             TalentModifiers mods = talents.modifiers(victim);
             if (mods.hasTakenHooks()) amount *= 1 - mods.takenReduction(new View(victim, req.attacker()));
@@ -166,6 +169,14 @@ public final class TalentCombatListener implements Listener {
             case DOT -> HitFilter.Kind.DOT;
             case MELEE, PROJECTILE -> HitFilter.Kind.BASIC;
             default -> null;
+        };
+    }
+
+    /** Damage that goes through the full mitigation pipeline (not thorns, environment or true damage). */
+    static boolean mitigated(DamageRequest req) {
+        return switch (req.type()) {
+            case MELEE, PROJECTILE, SKILL, DOT -> true;
+            default -> false;
         };
     }
 

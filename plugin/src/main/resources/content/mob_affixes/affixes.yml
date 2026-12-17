@@ -26,7 +26,7 @@ splitting:
   params: {count: 2, hp: 0.30, scale: 0.65}
 
 frost_aura:
-  name: 냉기 오라
+  name: 냉기 두른
   mechanic: frost_aura
   color: frost
   weight: 9

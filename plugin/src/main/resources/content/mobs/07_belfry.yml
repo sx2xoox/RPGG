@@ -18,7 +18,7 @@ hush_zealot:
     - "말을 걸면 손가락을 입술에 댄다. 두 번 걸면 도끼를 든다."
 
 hush_cantor:
-  name: 침묵교단 독창자
+  name: 교단 독창자
   entity: illusioner
   level: [86, 96]
   hp: 0.95
@@ -34,7 +34,7 @@ hush_cantor:
     - "입은 크게 벌리는데 노래가 들리지 않는다. 대신 귀가 먹먹해진다."
 
 bell_ember:
-  name: 종불 파편
+  name: 식지 않은 종 조각
   entity: blaze
   level: [88, 98]
   hp: 0.85
@@ -45,10 +45,10 @@ bell_ember:
   weakness: frost
   loot: zone_belfry_normal
   lore:
-    - "부서진 종 조각이 아직 식지 않았다. 이백 년째."
+    - "종이 깨진 날 떨어진 조각이다. 이백 년이 지났는데 아직 맨손으로 못 만진다."
 
 hush_executioner:
-  name: 교단 집행자
+  name: 망나니
   entity: piglin_brute
   level: [88, 97]
   hp: 1.3
@@ -80,7 +80,7 @@ belfry_gargoyle:
     - "종탑 처마에 앉아 있을 땐 조각상이다. 종이 울리던 시절엔 정말 조각상이었다."
 
 hush_crossbowman:
-  name: 교단 석궁병
+  name: 종탑 석궁병
   entity: pillager
   level: [90, 100]
   hp: 0.9
@@ -97,7 +97,7 @@ hush_crossbowman:
     - "볼트마다 작은 종이쪽이 감겨 있다. 펼쳐 보면 아무것도 적혀 있지 않다."
 
 hush_echo:
-  name: 적막의 메아리
+  name: 떠도는 유언
   entity: vex
   level: [90, 100]
   hp: 0.7
@@ -115,7 +115,7 @@ hush_echo:
 # ---------------------------------------------------------------- 정예
 
 hush_vanguard:
-  name: 침묵교단 정예 기사
+  name: 변절 기사
   entity: piglin_brute
   rank: elite
   level: [95, 100]
@@ -137,7 +137,7 @@ hush_vanguard:
     - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
 
 grand_cantor:
-  name: 침묵교단 대독창자
+  name: 교단 성가대장
   entity: illusioner
   rank: elite
   level: [95, 100]
@@ -160,7 +160,7 @@ grand_cantor:
 # ---------------------------------------------------------------- 지역 보스
 
 archbishop_serban:
-  name: 침묵교단 대주교 세르반
+  name: 대주교 세르반
   entity: evoker
   rank: boss
   level: [100, 100]

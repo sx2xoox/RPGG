@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: WeaponsC67028
+  username: WeaponsC24277
 server:
   op: true
 steps:
@@ -218,8 +218,8 @@ steps:
 - wait: 2
 - clear_chat
 - server:
-  - tellraw {player} {text:"        ",font:"resona:icons"}
-  - tellraw {player} {text:"        ",font:"resona:icons"}
+  - tellraw {player} {text:"        ",font:"resona:icons"}
+  - tellraw {player} {text:"        ",font:"resona:icons"}
 - wait: 1
 - screenshot: icons_chat
 - key: e

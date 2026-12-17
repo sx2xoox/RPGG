@@ -701,7 +701,7 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 |---|---|
 | `tools/pack/art/weapons_c.py` | 평면 스프라이트 원본(계열마다 뼈대 하나 + 밴드 덧칠). `resourcepack/sprites/item/weapon_c/<id>.yml`, 전설 아이콘 `.../weapon_c/icon/<id>.yml`. `--preview` → `build/previews/weapons_c/<계열>.png` |
 | `tools/pack/art/weapons_c_models.py` | 3D 전설 + 효과 모델. `resourcepack/models/weapon_c/<id>.json`, `models/fx/<id>.json`, 아틀라스 `sprites/item/weapon_c/3d/`, `sprites/item/fx/`. 미리보기 `3d_<id>.png`(옆모습·뒷모습·¾·옆날·위) |
-| `tools/pack/art/skill_icons_c.py` | 스킬 아이콘 `sprites/item/skill/<id>` + 전직 메달 `sprites/item/spec/<id>`. 선언 `items/skill_icons_c.yml`(`skill/<id>`, `gui/spec/<id>`), `glyphs/skill_icons_c.yml`(`icon.skill.<id>`, ascent −1) |
+| `tools/pack/art/skill_icons_c.py` | 스킬 아이콘 `sprites/item/skills/<lasher\|dancer>/<id>` + 전직 메달 `sprites/item/specs/<id>`. 판·메달·합성은 `skill_icons.py` 것을 그대로 쓰고 직업색만 더한다. 선언 `items/skill_icons_c.yml`(`skill/<id>`, `gui/spec/<id>`, `spec/<id>`), `glyphs/skill_icons_c.yml`(`icon.skill.<id>`, ascent −1). `--preview` → `build/previews/skill_icons_c.png` |
 | `resourcepack/items/weapons_c.yml` | 무기 38종 + `fx/*` 선언 |
 | `tools/client/scripts/gen_weapons_c.py` | 실제 클라이언트 검수 스크립트 생성(1·3인칭, 바닥, 액자, 인벤토리 툴팁, 효과 디스플레이). 결과 `build/screens/weapons_c/g2/` |
 
@@ -730,7 +730,9 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 - 부채 잎은 실제 쥘부채처럼 **살을 X 로 0.2 텍셀씩 포개 쌓은** 판이다. 판마다 잎 전체 그림을 월드 좌표로 샘플해 칠하므로
   주름(살마다 명암 교대)·테·그림(last_dance 종탑)이 살을 가로질러 이어진다. 잎·날 판은 `shade: false`(옆면 0.6 음영 없이 비단 색 유지).
 - 아이콘: GUI·액자·선반은 16×16 아이콘(`icon_contexts: [gui, fixed, on_shelf]`), 손·바닥·머리는 3D.
-- 크기: 채찍 ~40 텍셀 높이 → 1인칭 0.42, 3인칭 0.6. 사슬낫 1인칭 0.5. 부채 1인칭 0.45.
+- 크기(클라이언트에서 맞춤): 채찍 1인칭 0.36 · 3인칭 0.6 · 바닥 0.3, 사슬낫 0.38 · 0.7 · 0.32, 부채 0.3 · 0.45 · 0.3.
+- 부채 3인칭은 Z 로 90° 더 돌린다(오른손 `[0, 90, 90]`, 왼손 `[0, -90, -90]`). `[0, 90, 0]` 은 잎이 팔을 따라 눕고,
+  `[0, 90, -90]` 은 잎이 주먹 아래로 거꾸로 선다.
 
 | id | 모델 |
 |---|---|
@@ -742,15 +744,67 @@ prism_sage_weapon 의 아스트롤라베 고리도 같은 이유로 YZ 평면에
 | last_dance | 검은 옻칠 13폭 + 금 의장 테·안쪽 금선, 펼친 면을 가로지르는 금 종탑 실루엣, 루비 리벳 |
 
 ### 스킬 · 전직 · 문장 · 상태 · 효과
-- 스킬 아이콘(16×16): 모서리 깎은 판 + ink.1 외곽 + 직업색 1px 테(왼쪽 위 밝음, 오른쪽 아래 어둠, 왼쪽 위 모서리 반짝임 3px) +
-  ink.2 평면 바탕. 그림은 안쪽 12×12 에 외곽선 없이(HUD 1× 가독). 테: 파공자 `legendary`, 선무사 `mythic`. 같은 스프라이트가
-  아이템 모델 `skill/<id>` 와 HUD 글리프 `icon.skill.<id>` 를 함께 만든다.
-- 전직 메달(16×16): 금 테 원형 + 직업색 가장 어두운 단(`legendary.0`/`mythic.0`) 바탕 — 사각(스킬)·방패(직업 문장)와 형태로 구분.
-  `gui/spec/<id>`(ClassParser 기본 아이콘 id).
+- 스킬 아이콘(16×16): 아래 skills-fx 배치의 판 규약을 그대로 따른다(`skill_icons.plate`·`compose`, 그림 둘레 ink.1 자동 외곽선).
+  직업색 테 `.3/.2/.1`: 파공자 `legendary`, 선무사 `mythic`. 같은 스프라이트가 아이템 모델 `skill/<id>` 와 HUD 글리프
+  `icon.skill.<id>` 를 함께 만든다.
+- 전직 메달(16×16): `skill_icons.medallion` 원형(직업색 테 + 어두운 바탕). binder 사슬로 묶인 표식 둘 · thunderlash 번개 감긴 끈 끝 ·
+  bladedancer 접은 철선과 엇갈린 칼날 · rhythmist 음표 고리 안의 북채. `gui/spec/<id>`(ClassParser 기본)와 `spec/<id>`(설계 문서) 둘 다 선언.
 - 직업 문장 `gui/class/lasher|dancer`(gui_icons `ENAMEL`·`PAINTED`·`BADGES`): 호박 법랑 + 금 손잡이에서 휘어 오르는 가죽 끈과 흰 균열 별 /
   장미 법랑 + 사북이 왼쪽 아래인 반쯤 편 부채(크림·장미 주름, 장미 테) + 바람 호. 인라인 `icon.class.<id>` 9×9 도 같은 모티프.
   화면 문장(`screen.crest.*`)과 깃발(`screen.banner.legendary|mythic`)은 선택 화면 작업분(`screen_crests.py`, `screens.py`).
 - 상태: `icon.status.bind`(발목을 두 번 감은 호박 끈 + 가죽 장화), `icon.status.tempo`(장미 8분음표 + 박 점 둘).
 - 효과: `fx/twin_fan` 은 XZ 평면에 누운 300° 부채(12폭) — FxPlayer 가 Y 축으로 돌려 어느 각도에서도 도는 원반으로 읽힌다.
+  디스플레이 `fixed` 에서 X 로 35° 기울여, 눈높이에서 봐도 가장자리 한 줄이 아니라 원반으로 보인다.
   `fx/tornado` 는 위로 갈수록 넓어지고 22.5° 씩 비틀린 흰·하늘 사각 고리 11단(모델 높이 1.5블록, 콘텐츠 scale 1.2; 벽 하나씩 비워 소용돌이 줄무늬).
   `fx/wind_crescent` 는 빌보드용 16×16 평면 초승달(외곽선 없음).
+
+## 스킬 · 전직 · 효과 배치 — 선봉 · 추적자 · 비전술사 · 성가자 (skills-fx)
+
+범위: `docs/modules/clazz.md` §8 — 네 직업의 스킬 아이콘 60(직업마다 기본 8 + 전직 2×3 + 궁극기 1), 전직 메달 8, 스킬이 쓰는
+효과 디스플레이 14(`fx/*`, `fx/ult/*`). 파공자·선무사 아이콘과 `fx/twin_fan`·`fx/tornado`·`fx/wind_crescent` 는 weapons-c 배치 몫.
+
+| 위치 | 내용 |
+|---|---|
+| `tools/pack/art/skill_icons.py` | 판(plate)·메달 생성 + 합성 + 미리보기. 그림은 직업별 모듈 `skill_icons_{vanguard,seeker,arcanist,cantor,specs}.py`(12×12 격자, 등록 `skill_icons_reg.py`). 출력 `sprites/item/skills/<직업>/<id>.yml`, `sprites/item/specs/<id>.yml`, 선언 `items/skills.yml`(`skill/<id>`, `gui/spec/<id>`), `glyphs/skills.yml`(`icon.skill.<id>`, 글꼴 `icons`, ascent −1). `--zoom a,b` 확대, `--dry` 미리보기만 |
+| `tools/pack/art/skill_fx.py` | 효과 모델 14. `models/fx_skills/<id>.json`, `models/fx_skills/ult/<id>.json`, 아틀라스 `sprites/item/fx_skills/`, 선언 `items/fx_skills.yml`(id 는 콘텐츠 그대로 `fx/<id>`, `fx/ult/<id>`). 미리보기 `build/previews/skills/fx_<id>.png`(앞·옆·¾·위·뒤 + 아틀라스) |
+| `tools/client/scripts/gen_skills_fx.py` | 실제 클라이언트 검수: 효과 디스플레이 진열, 글리프 채팅, 직업마다 `/skills` 메뉴·툴팁·칸 장착·자세 HUD·시전. 결과 `build/screens/skills_fx/g2/` |
+
+### 스킬 아이콘 규약
+- 판: 모서리 깎은 ink.1 외곽 + 직업색 1px 테(왼쪽 위 `.3/.2` 밝음, 오른쪽 아래 `.1` 어둠, 왼쪽 위 반짝임) + ink.2 바탕,
+  바탕 위·왼쪽 첫 줄은 ink.1 그림자(테가 떠 보이게). 직업색: 선봉 `hp`, 추적자 `uncommon`, 비전술사 `rare`, 성가자 `set`.
+- 그림: 안쪽 12×12. 바탕 위에만 4방향 ink.1 외곽선을 자동으로 두르고(`_` 금지, `*` 강제, `noline` 키 제외), 테와 같은 색의
+  그림(선봉의 빨강)은 테에서 1px 띄우고 끝을 흰색으로 밝힌다. 디더링·잡음 없음, 왼쪽 위 빛.
+- 궁극기: 금 테 + 안쪽 금 고리 + 네 모서리 별(흰 심 + 금 팔). 직업은 그림의 색으로 읽힌다.
+- 같은 직업 안 구분: 실루엣이 먼저 다르게(가로 화살 셋 / 꿰뚫린 마름모 / 세로 촉), 색은 둘째. 비슷하던 쌍은 그림을 바꿨다:
+  frost_lance(창날 + 대각) ↔ resonance_beam(가로 빛줄기 + 결정), time_warp(시계 눈금 소용돌이) ↔ time_collapse(안으로 무너지는 시계판),
+  holy_smite(빛살 철퇴) ↔ verdict(철퇴 + 따로 선 십자), bell_of_judgment(빛기둥 위 종) ↔ final_sentence(떨어지는 흰 칼날 + 갈라진 종).
+- 전직 메달: 원형(스킬 = 사각, 직업 문장 = 방패), 직업색 테 + 어두운 바탕 + 금속 문장(breaker 갈라진 망치, guardian 방패,
+  sniper 조준경, trapper 덫, elementalist 세 원소, chronomancer 모래시계, hymnist 악보, judicator 저울).
+- HUD: 20×20 `hud.skill.slot` 안 x+2 에 16×16, 1× 에서 읽히는지 `hud_<직업>_x3.png`(실제 빌드 zip 의 칸 그림 위)로 본다.
+
+### 효과 디스플레이 (FxPlayer 동작에 맞춘 형태)
+- ItemDisplay, 표시 맥락 `fixed`(= 모델 `display.fixed`), 밝기 15 고정. 모델 중심 (8,8,8) = 엔티티 위치(콘텐츠 `height` 가 높이).
+- `spin: false` → 빌보드 CENTER: 남(+Z)면이 늘 카메라를 본다. 그래서 덫(`snare_trap` −50°, `blast_trap` −35°)은 `display.fixed` 에서
+  X 로 미리 눕혀 윗면이 보이는 "임포스터"로, 토템은 서 있는 모습으로 만든다. `fireball` 은 16×16 평면(외곽선 없는 흰 심 불덩이).
+- `spin` · `show` → 빌보드 FIXED, 요(yaw) = 시전 방향, 렌더러가 180° 돌리므로 모델 북(−Z) = 앞. 회전은 엔티티 위 축.
+  `frost_lance` 는 −Z 로 향한 팔각 창(앞에서 보면 십자 지느러미), 비행 중 Y 회전에도 앞뒤가 비슷해 보이게 했다.
+- 바닥 문양(`time_warp`, `titan_crater`, `arrow_sigil`, `toll_wave`)은 두께 0 수평면 하나(위면만, 32×32, 알파 그라데이션).
+- 원·종 같은 둥근 단면은 **팔각 기둥** = 2r × 2r·tan22.5° 판 넷(축 정렬 둘 + ±45° 둘)의 합집합(정팔각형과 정확히 같다).
+  속 빈 종 치마는 팔각 벽 판 8장. 활 팔다리는 점 사이를 잇는 막대(Z 축 회전, ±45° 넘으면 세로 상자로 바꿔 기울임).
+
+| id | 모델 |
+|---|---|
+| fx/fireball | 평면 불덩이: 흰 심 → 노랑 → 불꽃 → 반투명 불씨 가장자리 |
+| fx/frost_lance | 팔각 얼음 창날 3단 + 십자 지느러미 깃 + 띠 두른 얼음 자루 + 꼬리 결정 |
+| fx/snare_trap | 강철 턱 고리(팔각) + 안쪽 이빨 16 + 좌우 판 스프링 + 가운데 발판 + 사슬 |
+| fx/blast_trap | 경고 줄무늬 테 강철 발판 + 금 테 붉은 화약통 둘 + 불붙은 심지(발광) |
+| fx/guardian_totem | 청록 룬 석판 받침 + 기둥 넷 + 금 종 + 녹 지붕 2단 + 금 첨탑 |
+| fx/time_warp | 보라 시계판 문양: 금 눈금 12(3시마다 밝게) + 휘어 감기는 바늘 두 줄 |
+| fx/ult/titan_blade | 길이 32 검은 쇠 대검(끝 −Y), 붉은 공명 균열, 금 테 손잡이 + 루비 |
+| fx/ult/titan_crater | 그을린 중심 + 붉은 균열 8줄 + 붉게 빛나는 가장자리 |
+| fx/ult/sky_bow | 반투명 초록 하늘 활(32 폭) — 당긴 시위, 금 손잡이, 아래로 부채꼴 빛 화살 셋 |
+| fx/ult/arrow_sigil | 초록 과녁 고리 + 가운데를 향한 화살 8 |
+| fx/ult/singularity_core | 검은 구(팔각 기둥 셋 교차) + 흰 안쪽 테 + 22.5° 기운 보라 강착 원반 |
+| fx/ult/singularity_ring | 보라 팔각 고리 + 흰 입자 줄 |
+| fx/ult/grand_bell | 높이 24 금 종: 팔각 어깨·허리(청록 공명 고리 각인)·속 빈 치마·입술 + 강철 추 |
+| fx/ult/toll_wave | 금 소리 고리 셋, 밖으로 갈수록 옅어짐 |

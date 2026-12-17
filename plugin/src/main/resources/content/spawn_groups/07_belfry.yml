@@ -13,7 +13,7 @@ belfry_wilds:
   elite_chance: 0.03
   champion_chance: 0.005
 
-# 종이 울리지 않는 밤에는 메아리가 대신 돌아다닌다.
+# 종이 울리지 않는 밤에는 떠도는 유언이 대신 돌아다닌다.
 belfry_night:
   zone: belfry
   time: night

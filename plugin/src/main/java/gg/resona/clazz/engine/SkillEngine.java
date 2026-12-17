@@ -489,9 +489,13 @@ public final class SkillEngine {
         }
         boolean landedEarly = m.leap && k > m.ticks / 2 && p.getVelocity().getY() <= 0
                 && !p.getLocation().subtract(0, 0.1, 0).getBlock().isPassable();
-        if (k >= m.ticks || landedEarly) {
+        // dash to a target: stop as soon as the caster is stop_short away (client lag makes the steer overshoot)
+        boolean reached = !m.leap && m.target != null && m.target.isValid()
+                && flatDistance(p.getLocation(), m.target.getLocation()) <= ((Delivery.Dash) m.skill.delivery()).stopShort();
+        if (k >= m.ticks || landedEarly || reached) {
             st.motion = null;
-            p.setVelocity(m.dir.clone().multiply(m.leap ? 0.05 : 0.15));
+            p.setVelocity(m.target != null ? new Vector(0, Math.min(0, p.getVelocity().getY()), 0)
+                    : m.dir.clone().multiply(m.leap ? 0.05 : 0.15));
             p.setFallDistance(0);
             LivingEntity arrivalTarget = m.target != null && m.target.isValid() && !m.target.isDead() ? m.target : null;
             // after a backward dash the caster still faces the enemy: arrival actions follow the look direction
@@ -503,6 +507,11 @@ public final class SkillEngine {
             return;
         }
         steer(p, m, (int) k + 1);
+    }
+
+    private static double flatDistance(Location a, Location b) {
+        double dx = a.getX() - b.getX(), dz = a.getZ() - b.getZ();
+        return Math.sqrt(dx * dx + dz * dz);
     }
 
     /** Dash length toward a target: up to {@code max}, stopping {@code stopShort} blocks before it. */

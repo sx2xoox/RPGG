@@ -129,7 +129,7 @@ bandit_captain:
     - "휘파람 한 번이면 풀숲에서 셋이 일어난다. 두 번이면 도망치는 게 낫다."
 
 old_ram:
-  name: 늙은 울음 숫양
+  name: 금간뿔 숫양
   entity: goat
   rank: elite
   level: [9, 12]

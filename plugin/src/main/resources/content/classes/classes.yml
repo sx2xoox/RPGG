@@ -543,7 +543,7 @@ dancer:
   description:
     - 철선과 쌍선으로 바람 칼날을 날리는 춤꾼.
     - 동작을 바꿀 때마다 박자가 쌓이고, 그 박자로 아군을 북돋운다.
-  role: 하이브리드 · 강화 · 반격
+  role: 근접 · 강화 · 반격
   difficulty: 3
   color: mythic
   main_stat: spirit

@@ -48,6 +48,11 @@ class BalanceSimulationTest {
                         .findFirst().orElseThrow();
                 assertTrue(r.area() > sibling.area(), String.format("level %d: %s area %.1f should beat %s %.1f",
                         level, r.spec(), r.area(), sibling.spec(), sibling.area()));
+                // whatever the sibling is, the area spec leans further towards groups: a larger share of its
+                // damage comes from hitting several targets
+                assertTrue(r.area() / r.single() > sibling.area() / sibling.single(), String.format(
+                        "level %d: %s area/single %.2f should exceed %s %.2f", level, r.spec(), r.area() / r.single(),
+                        sibling.spec(), sibling.area() / sibling.single()));
                 // against a single-target sibling the area spec pays in single-target damage; a tank or support
                 // sibling pays in damage for its defensive or healing kit instead, so only the area gap is required
                 if (sibling.archetype() == SpecDef.Archetype.SINGLE) {

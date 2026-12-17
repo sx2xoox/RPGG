@@ -203,12 +203,12 @@ SICKLE_DISPLAY = {
     "fixed": {"rotation": [0, 90, -30], "translation": [0, 0, 0], "scale": [0.65, 0.65, 0.65]},
     "head": {"rotation": [0, 90, 0], "translation": [0, 4, 0], "scale": [0.8, 0.8, 0.8]},
 }
-# Fans: third person needs an extra -90 about Z (applied first, in model space) so the leaf stands up with
-# its face to the front instead of lying flat along the arm (seen in the client: [0, 90, 0] put model Y
-# along the arm and the leaf plane horizontal).
+# Fans: third person needs an extra 90 about Z (applied first, in model space) so the leaf stands up above
+# the fist with its face to the front (seen in the client: [0, 90, 0] laid the leaf flat along the arm and
+# [0, 90, -90] stood it upside down, below the hand).
 FAN_DISPLAY = {
-    "thirdperson_righthand": {"rotation": [0, 90, -90], "translation": [0, 2, 1], "scale": [0.45, 0.45, 0.45]},
-    "thirdperson_lefthand": {"rotation": [0, -90, 90], "translation": [0, 2, 1], "scale": [0.45, 0.45, 0.45]},
+    "thirdperson_righthand": {"rotation": [0, 90, 90], "translation": [0, 2, 1], "scale": [0.45, 0.45, 0.45]},
+    "thirdperson_lefthand": {"rotation": [0, -90, -90], "translation": [0, 2, 1], "scale": [0.45, 0.45, 0.45]},
     "firstperson_righthand": {"rotation": [0, 90, -10], "translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
     "firstperson_lefthand": {"rotation": [0, -90, 10], "translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
     "ground": {"rotation": [0, 0, 90], "translation": [0, 2, 0], "scale": [0.3, 0.3, 0.3]},

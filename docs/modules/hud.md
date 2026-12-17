@@ -28,7 +28,8 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 | 상단 2–5번 줄 | 보스바 제목 | 대체 알림 위치: 팩에 액션바 알림 줄(§11 `@toast<r>`)이 없거나 `toasts.position: top` 일 때만. 보스가 보이면 3번 줄부터 |
 | 화면 오른쪽 | 개인 스코어보드 사이드바 | 퀘스트 추적기: 제목 글리프 + 최대 5줄, 점수 숫자 숨김(`NumberFormat.blank()`) |
 
-그래픽 HUD 는 보스바 6개를 항상 띄워 둔다(전부 투명). 바닐라·다른 플러그인의 실제 보스바는 7번째 줄(y 117)부터 그려진다.
+그래픽 HUD 는 투명 보스바를 항상 띄워 둔다: 알림이 액션바에 있으면 3개(나침반, 이름판·보스, 보스 막대가 걸리는 빈 줄) — 바닐라·다른
+플러그인의 실제 보스바는 4번째 줄(y 60)부터, 알림이 상단에 있으면 6개 — 7번째 줄(y 117)부터 그려진다.
 
 ## 2. 배치 규칙 (클라이언트 26.4, ART.md §13.1)
 
@@ -208,7 +209,7 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 
 | 글리프 | 규격 | 없을 때 |
 |---|---|---|
-| `icon.skill.<skill id>` (스킬 32종 전부) | 16×16, 폰트 `resona:hud` 계열, ascent −1(슬롯 x + 2 에 그림), 바닐라 아이템 `skill/<id>` 아이콘과 같은 그림 | 슬롯 틀·키·쿨다운만 보이고 아이콘 칸이 빈다(텍스트 HUD 는 이름 표시) |
+| `icon.skill.<skill id>` (스킬 76종 중 60종 — 파공자·선무사 16종만 있음, 시작 로그·`/rpghud glyphs` 에 개수) | 16×16, 폰트 `resona:hud` 계열, ascent −1(슬롯 x + 2 에 그림), 바닐라 아이템 `skill/<id>` 아이콘과 같은 그림 | 슬롯 틀·키·쿨다운만 보이고 아이콘 칸이 빈다(텍스트 HUD 는 이름 표시) |
 | `hud.time.dawn`, `day`, `dusk`, `night` | 나침반 그룹(ascent 10, 높이 15), 폭 13 안팎, 나침반 틀 오른쪽 +2px | Galmuri 글자 `새벽/낮/황혼/밤` |
 | 액션바 알림 줄: `hud.toast.left_<6종>`, `hud.toast.right`, `hud.toast.mid_<1..128>` 의 변형 `@toast0`, `@toast1`, `@toast2` | 같은 그림, ascent 31 / 48 / 65 (`hud_catalog.py` 의 toast 그룹에 `variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}`) | 알림이 상단 2–5번 줄에 그려짐 |
 | 액션바 알림 문구 폰트 `resona:screen/body_-15`, `body_-32`, `body_-49` | `resourcepack/fonts/screen/fonts.yml` body `tops` 에 −15, −32, −49 추가(TTF provider 3개, shift −19/−36/−53). `screen_fonts.json` 에 반영 | 위와 같음(줄마다 아트와 폰트가 모두 있어야 함) |
@@ -223,7 +224,7 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
   상단 제목 줄 2–5 에 그린다. 알림이 액션바에 있으면 화면 왼쪽 아래 최근 채팅(최대 10줄, H−40 위)과 좁은 화면에서 일부 겹칠 수 있다.
 - 상단 줄은 클라이언트가 화면 높이의 1/3 아래 보스바를 그리지 않으므로, 높이가 작은 창·큰 GUI 배율에서는 아래쪽 알림 줄이 잘릴 수 있다
   (720p·배율 3: 0–3번 줄만 보임 → 알림 2개).
-- 바닐라·다른 플러그인 보스바는 7번째 줄부터 보인다. HUD 를 거치지 않는 보스바(습격·위더)는 상단 HUD 와 겹치지 않는 대신 아래로 밀린다.
+- 바닐라·다른 플러그인 보스바는 4번째 줄(알림이 상단이면 7번째 줄)부터 보인다. HUD 를 거치지 않는 보스바(습격·위더)는 상단 HUD 와 겹치지 않는 대신 아래로 밀린다.
 - 추적기 개인 스코어보드는 메인 보드의 팀만 복사한다(목표·점수는 복사하지 않음).
 - 표식·추적기·알림은 캐릭터 단위다(캐릭터 전환 시 지워지며 소유 모듈이 다시 설정).
 

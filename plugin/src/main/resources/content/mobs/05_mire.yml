@@ -131,7 +131,7 @@ toad_mother:
     - "울음주머니가 사람 머리만 하다. 늪 북쪽 마을이 비어 있는 이유를 묻지 마라."
 
 mire_hunter:
-  name: 재 늪 사냥꾼
+  name: 늪지기 사냥꾼
   entity: drowned
   rank: elite
   level: [62, 70]

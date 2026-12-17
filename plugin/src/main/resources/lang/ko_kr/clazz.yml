@@ -367,6 +367,7 @@ clazz:
       tier: "<prefix><c:warning>같은 트리의 아래 단에 포인트를 더 써야 합니다.</c:warning>"
       prerequisite: "<prefix><c:warning>선행 특성을 먼저 배워야 합니다.</c:warning>"
       spec: "<prefix><c:warning>다른 전직의 특성입니다.</c:warning>"
+      no_spec: "<prefix><c:warning>먼저 전직을 고르세요.</c:warning> <c:muted>/전직</c:muted>"
       level: "<prefix><c:warning>레벨이 부족합니다.</c:warning>"
       synergy: "<prefix><c:muted>시너지는 조합 스킬을 모두 배우면 자동으로 활성됩니다.</c:muted>"
       wrong_class: "<prefix><c:warning>다른 직업의 특성입니다.</c:warning>"
@@ -381,6 +382,7 @@ clazz:
       tier_locked: "<c:warning>아래 단 투자 부족</c:warning>"
       prereq_locked: "<c:warning>선행 특성 필요</c:warning>"
       other_spec: "<c:dim>다른 전직의 특성</c:dim>"
+      choose_spec: "<c:warning>전직을 고르면 배울 수 있음</c:warning>"
       need_level: "<c:warning>Lv.<level> 필요</c:warning>"
       tier_met: "<c:dim><tier>단 · 아래 단 투자 <have>/<need></c:dim>"
       tier_unmet: "<c:warning><tier>단 · 아래 단 투자 <have>/<need></c:warning>"
@@ -476,6 +478,7 @@ clazz:
       ultimate: "궁극기"
     or: "<c:dim>/</c:dim>"
     list_sep: "<c:dim>, </c:dim>"
+    seconds: "<s>초"
     when:
       target_status: "<effect> 상태인 적"
       target_stacks: "<effect> <n>중첩 이상인 적"

@@ -82,7 +82,7 @@ glass_jackal:
     - "털 끝에 유리 가루가 맺혀 있다. 쓰다듬으려던 상회 견습생 손이 아직 성치 않다. 서넛이 함께 다닌다."
 
 dune_sniper:
-  name: 사구 저격수
+  name: 사구 매복꾼
   entity: skeleton
   level: [30, 40]
   hp: 0.8
@@ -99,7 +99,7 @@ dune_sniper:
     - "사구 꼭대기에 누워 있다가 일어난다. 그 자리 모래만 유리가 아니라 그냥 모래다."
 
 sand_burrower:
-  name: 사구 굴착충
+  name: 모래벌레
   entity: silverfish
   level: [32, 40]
   hp: 0.9
@@ -158,7 +158,7 @@ wraith_lord:
 # ---------------------------------------------------------------- 지역 보스
 
 mirror_queen_isera:
-  name: 깨진 거울의 여왕 이세라
+  name: 거울 여왕 이세라
   entity: evoker
   rank: boss
   level: [40, 40]

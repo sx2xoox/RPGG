@@ -55,5 +55,11 @@ public enum Activity {
     /** key = specialization id; amount = 1. context: "class", "change" (true when replacing an earlier choice). */
     SPEC_CHOOSE,
     /** key = talent id; amount = 1. context: "class", "rank" (new rank), "tree" (class or the spec id). */
-    TALENT_LEARN
+    TALENT_LEARN,
+    /** key = item definition id; amount = items bought from a vendor. context: "shop", "currency", "price". */
+    SHOP_BUY,
+    /** key = item definition id (or "vanilla"); amount = items sold to a vendor. context: "shop", "gold". */
+    SHOP_SELL,
+    /** key = item definition id; amount = stack size bought on the market. context: "price". */
+    MARKET_BUY
 }

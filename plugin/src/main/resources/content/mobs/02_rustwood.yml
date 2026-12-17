@@ -75,7 +75,7 @@ clockwork_beetle:
     - "등껍질 안에서 딸깍딸깍 소리가 난다. 고물상들은 껍질만 따로 사 간다."
 
 cog_hound:
-  name: 톱니 사냥개
+  name: 벌목장 들개
   entity: wolf
   level: [16, 24]
   hp: 0.95
@@ -90,7 +90,7 @@ cog_hound:
     - "벌목장 개들이 숲에 버려진 뒤로 이빨이 톱날처럼 갈렸다. 무리로 다닌다."
 
 rust_sentry:
-  name: 녹슨 파수병
+  name: 망루지기
   entity: skeleton
   level: [18, 25]
   hp: 0.8
@@ -127,7 +127,7 @@ scrap_colossus:
     - "쓰러진 골렘 셋이 엉겨 붙어 하나가 됐다. 어느 쪽 팔이 진짜인지는 녀석도 헷갈려 한다."
 
 logger_foreman:
-  name: 녹슨 벌목대장
+  name: 벌목 조장
   entity: zombie
   rank: elite
   level: [18, 25]

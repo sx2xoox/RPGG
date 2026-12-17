@@ -1,0 +1,80 @@
+# RESONA 경제 모듈 설정 (상점·은행·우편·거래소). /resona reload 로 다시 읽는다(테이블 구조는 바뀌지 않음).
+# 화폐 id: gold, shard, bounty_token, rift_crystal
+
+access:
+  # 플레이어 명령 /은행 /우편 /거래소 등록 여부(재시작 시 적용). false = NPC·메인 메뉴로만 연다.
+  bank-command: true
+  mail-command: true
+  market-command: true
+  # true = /은행 /거래소 는 안전 지대(마을·허브) 안에서만 열린다. 우편은 어디서나 열린다.
+  town-only: true
+
+# 상점 구매 한도의 초기화 기준.
+reset:
+  timezone: Asia/Seoul
+  # 일일 초기화 시각(0–23시).
+  daily-hour: 6
+  # 주간 초기화 요일(monday … sunday), 시각은 daily-hour.
+  weekly-day: monday
+
+shop:
+  # 한 번 구매 가격이 이 골드 이상이면 확인 창을 띄운다.
+  confirm-gold: 5000
+  # 골드 외 화폐를 이만큼 이상 쓰는 구매도 확인 창을 띄운다.
+  confirm-other: 1
+  # 이 등급 이상 장비, 또는 판매가가 confirm-sell-gold 이상인 판매는 확인 창을 띄운다.
+  confirm-sell-rarity: epic
+  confirm-sell-gold: 2000
+  # 되사기 목록 크기(캐릭터당, 최근 판매 순).
+  buyback-size: 12
+  # 수량 입력으로 한 번에 살 수 있는 최대 수.
+  max-quantity: 640
+
+bank:
+  character:
+    # 처음부터 열린 쪽 수(쪽당 45칸)와 최대 쪽 수.
+    base-pages: 1
+    max-pages: 6
+    # 2쪽, 3쪽 … 을 여는 골드 가격(max-pages - base-pages 개).
+    page-prices: [5000, 25000, 80000, 200000, 500000]
+  shared:
+    base-pages: 1
+    max-pages: 4
+    page-prices: [20000, 100000, 400000]
+  # 계정 금고(캐릭터 사이 골드 이동)의 최대 보관액.
+  vault-max: 100000000000
+  # 금고 기록 보관 일수.
+  vault-audit-days: 180
+
+mail:
+  # 받은 편지 보관 기간(일). 지나면 사라진다(플레이어 편지의 남은 첨부물은 보낸 사람에게 반송).
+  expire-days: 30
+  # 플레이어 편지 우편 요금(골드) = postage + postage-per-attachment × 첨부 아이템 수.
+  postage: 30
+  postage-per-attachment: 10
+  # 편지 하나의 최대 첨부 아이템 수(1–5, 화면의 첨부 칸 수).
+  max-attachments: 5
+  # 플레이어 편지 배달 지연(분). 0 = 즉시.
+  player-delay-minutes: 0
+  # 한 번에 불러오는 우편 수(최신 순).
+  list-limit: 200
+  # 만료 처리 주기(분).
+  cleanup-minutes: 10
+
+market:
+  # 등록 수수료(가격 비율, 환불 없음)와 판매 수수료(정산 시 차감, 소각).
+  listing-fee: 0.01
+  sale-tax: 0.07
+  # 등록 기간(시간).
+  duration-hours: 48
+  # 캐릭터당 동시 등록 수.
+  max-listings: 20
+  min-price: 1
+  max-price: 100000000000
+  # 시세: 같은 아이템(장비는 같은 등급)의 최근 판매 N건의 중앙값.
+  history-size: 20
+  history-days: 60
+  # 만료 검사 주기(초).
+  expire-check-seconds: 30
+  # 종료된 등록 기록 보관 일수.
+  retention-days: 30

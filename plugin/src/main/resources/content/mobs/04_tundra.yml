@@ -42,7 +42,7 @@ hushed_knight:
     - "갑옷이 부딪혀도 아무 소리가 안 난다. 기사단 문장은 긁어서 지웠다."
 
 snow_stalker:
-  name: 설원 추적자
+  name: 뒷걸음 곰
   entity: polar_bear
   level: [43, 52]
   hp: 1.4
@@ -74,7 +74,7 @@ frozen_chorister:
     - "입을 벌린 채 얼었다. 마지막 음이 목에 걸린 것처럼 가끔 떨린다."
 
 frosthorn_goat:
-  name: 서리뿔 산양
+  name: 고드름뿔 산양
   entity: goat
   level: [40, 50]
   hp: 1.0
@@ -90,7 +90,7 @@ frosthorn_goat:
     - "뿔에 고드름이 맺혀 있다. 받히면 멍보다 동상이 먼저 든다."
 
 rime_wing:
-  name: 서리날개 망령
+  name: 눈보라 망령
   entity: phantom
   level: [46, 55]
   hp: 0.8
@@ -172,7 +172,7 @@ pack_alpha:
 # ---------------------------------------------------------------- 지역 보스
 
 silent_king_orvin:
-  name: 무음의 기사왕 오르빈
+  name: 무음 기사왕 오르빈
   entity: skeleton
   rank: boss
   level: [55, 55]

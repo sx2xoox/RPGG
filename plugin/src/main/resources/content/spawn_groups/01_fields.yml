@@ -41,7 +41,7 @@ fields_elites:
   elite_chance: 0
   champion_chance: 0
 
-# 도적 왕 브란의 야영지. 고정 위치에만 나타나고 출현을 알린다.
+# 도적왕 브란의 야영지. 고정 위치에만 나타나고 출현을 알린다.
 fields_boss:
   zone: fields
   anchors:

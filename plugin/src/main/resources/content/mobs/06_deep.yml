@@ -34,7 +34,7 @@ abyss_priest:
     - "침묵교단 사제복에 은실로 구멍 무늬를 수놓았다. 구멍 안을 오래 보면 기도문이 들린다나."
 
 hollow_crawler:
-  name: 공허 갑각충
+  name: 벽거미
   entity: spider
   level: [70, 80]
   hp: 1.0
@@ -51,7 +51,7 @@ hollow_crawler:
     - "벽을 타고 내려오는 소리가 없다. 다리 끝이 돌에 닿지 않는 것 같다."
 
 null_ooze:
-  name: 공허 점액
+  name: 돌 삼키는 점액
   entity: slime
   size: 3
   level: [72, 80]
@@ -82,7 +82,7 @@ entranced_miner:
     - "조금만 더 파면 종소리가 들린다고 했다. 동료들은 그 말 듣고 먼저 올라갔다."
 
 hollow_boar:
-  name: 공허 멧돼지
+  name: 벼랑 멧돼지
   entity: zoglin
   level: [74, 84]
   hp: 1.3
@@ -156,7 +156,7 @@ tendril_mass:
 # ---------------------------------------------------------------- 지역 보스
 
 devourer_amur:
-  name: 심연 포식자 아무르
+  name: 구덩이 주인 아무르
   entity: ravager
   rank: boss
   level: [85, 85]

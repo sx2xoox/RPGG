@@ -174,9 +174,10 @@ public final class TalentDescriber {
     }
 
     private static Component seconds(double perRank, int r, int n) {
-        String cur = Formats.decimal(perRank * r) + "초";
+        Component cur = Messages.get("clazz.talents.seconds", Text.ph("s", Formats.decimal(perRank * r)));
         if (n <= 0) return Messages.get("clazz.desc.value", Text.ph("v", cur));
-        return Messages.get("clazz.desc.value_next", Text.ph("v", cur), Text.ph("n", Formats.decimal(perRank * n) + "초"));
+        return Messages.get("clazz.desc.value_next", Text.ph("v", cur),
+                Text.ph("n", Messages.get("clazz.talents.seconds", Text.ph("s", Formats.decimal(perRank * n)))));
     }
 
     private static String number(double v, boolean percent, boolean plus, boolean minus) {

@@ -63,6 +63,11 @@ public final class HudRuntime {
 
     /** Glyph mode: compass, plate/boss, then four notification lines. */
     static final int GLYPH_BARS = 6;
+    /**
+     * Glyph mode with notifications in the action bar: compass, plate/boss and one empty spacer line (the boss
+     * health bar hangs 12 px below line 1), so other boss bars (raids, other plugins) start at line 3 instead of 6.
+     */
+    static final int GLYPH_BARS_COMPACT = 3;
     /** First notification line without / with a boss bar on line 1. */
     static final int TOAST_LINE = 2;
     static final int TOAST_LINE_BOSS = 3;
@@ -106,6 +111,7 @@ public final class HudRuntime {
         this.font = font;
         bottomR.configure(art, cfg, font);
         topR.configure(art, cfg, font);
+        if (in.bound) auditSkillIcons();
         for (PlayerHud h : players.values()) {
             applyToastLimits(h);
             h.hpTrail.reset();
@@ -140,6 +146,21 @@ public final class HudRuntime {
         in.bind(plugin);
         if (in.skills != null) in.skills.setHudProvidesSkillBar(true);
         if (in.mobs != null) in.mobs.bossBarHook(bossHook);
+        auditSkillIcons();
+    }
+
+    /** Resolves every skill's HUD icon once so {@code /rpghud glyphs} and the log list the art still missing. */
+    private void auditSkillIcons() {
+        if (in.skills == null) return;
+        int total = 0, missing = 0;
+        for (gg.resona.clazz.skill.SkillDef d : in.skills.all()) {
+            total++;
+            if (art.skillIcon(d.id()) == null) missing++;
+        }
+        if (missing > 0) {
+            plugin.getLogger().info("HUD: " + missing + "/" + total + " skills have no HUD icon (icon.skill.<id>); their slots show"
+                    + " frame, key and cooldown only (/rpghud glyphs)");
+        }
     }
 
     public void unbind() {
@@ -438,6 +459,8 @@ public final class HudRuntime {
         if (bottomToasts != h.bottomToasts) {
             h.bottomToasts = bottomToasts;
             applyToastLimits(h);
+            // the glyph top HUD needs fewer title lines without notifications: rebuild the bar set
+            if (h.mode == PlayerHud.Mode.GLYPH) setMode(h, PlayerHud.Mode.NONE);
             java.util.Arrays.fill(h.barSig, Long.MIN_VALUE);
         }
         gatherBottom(h, s, show, now);
@@ -800,7 +823,7 @@ public final class HudRuntime {
         // lines 2..5: notifications (empty while they are drawn in the action bar)
         int start = boss != null ? TOAST_LINE_BOSS : TOAST_LINE;
         List<ToastStack.Entry<Toast>> visible = h.bottomToasts ? List.of() : h.toasts.visible();
-        for (int line = TOAST_LINE; line < GLYPH_BARS; line++) {
+        for (int line = TOAST_LINE; line < h.bars.size(); line++) {
             int idx = line - start;
             ToastStack.Entry<Toast> e = idx >= 0 && idx < visible.size() ? visible.get(idx) : null;
             long ts = e == null ? 0 : toastId(e);
@@ -904,7 +927,7 @@ public final class HudRuntime {
         h.mode = mode;
         int n = switch (mode) {
             case NONE -> 0;
-            case GLYPH -> GLYPH_BARS;
+            case GLYPH -> h.bottomToasts ? GLYPH_BARS_COMPACT : GLYPH_BARS;
             case TEXT -> TEXT_BARS;
         };
         h.barSig = new long[n];
