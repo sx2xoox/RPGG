@@ -47,7 +47,8 @@ public final class ItemStacks {
         s.unsetData(DataComponentTypes.CUSTOM_NAME);
         s.setData(DataComponentTypes.ITEM_NAME, name);
         s.setData(DataComponentTypes.LORE, ItemLore.lore(lore));
-        s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", def.model()));
+        if (ItemModels.usable(def.model())) s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", def.model()));
+        else s.resetData(DataComponentTypes.ITEM_MODEL); // carrier's vanilla model until the pack ships one (unset would leave no model at all)
         s.setData(DataComponentTypes.TOOLTIP_STYLE, Key.key("resona", def.setId() != null ? "set" : rarity.id()));
         s.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().hiddenComponents(HIDDEN).build());
         s.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.itemAttributes().build());

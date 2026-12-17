@@ -27,3 +27,69 @@ anti-dupe:
 tooltips:
   # 콘텐츠 리로드/레벨 변화 후 틱당 툴팁을 다시 그리는 플레이어 수.
   refresh-players-per-tick: 8
+
+# 대장간: 강화·보석·재련·분해·잠금. 재료 아이템은 content/items/forge.yml, 보석은 content/items/gems.yml +
+# content/gems/, 분해 수익은 content/salvage/. 비용 공식은 docs/modules/item.md §10 참고.
+forge:
+  # /강화 /보석 /재련 /분해 /대장간 플레이어 명령 등록(false = NPC·메뉴로만 열기). /잠금 은 항상 등록. 재시작 시 적용.
+  player-commands: true
+  # 같은 플레이어의 대장간 작업(실행·잠금) 최소 간격(ms). 클릭 연타 방지.
+  action-cooldown-ms: 300
+
+  enhance:
+    # 골드 = gold-base × (1 + gold-per-ilvl × iLvl) × gold-growth^(목표 단계 - 1) × (1 + rarity-step × 등급 순서)
+    gold-base: 25
+    gold-per-ilvl: 0.10
+    gold-growth: 1.25
+    rarity-step: 0.15
+    # 공명편 = ceil((1 + shard-per-ilvl × iLvl) × (목표 단계 - shard-start + 1)^shard-exponent), shard-start 미만은 0
+    shard-start: 4
+    shard-per-ilvl: 0.03
+    shard-exponent: 1.3
+    # 축복 주문서의 성공 확률 가산(실패 가능한 단계에서만 소모).
+    blessing-bonus: 0.10
+    # 이 목표 단계부터 실패 시 한 단계 하락(보호 주문서로 방지).
+    drop-from: 10
+    # 망치질 연출 길이(틱). 0 = 즉시 결과.
+    animation-ticks: 32
+
+  gems:
+    # 등급별 최대 홈 수(장비 정의의 max_sockets 와 3 중 작은 값까지).
+    rarity-socket-cap:
+      common: 1
+      uncommon: 1
+      rare: 2
+      epic: 2
+      legendary: 3
+      mythic: 3
+    # 합성 1회 비용(골드)과 성공 확률: n번째 값 = n등급 3개 → n+1등급.
+    combine-gold: [60, 150, 360, 850, 2000, 4500, 10000, 22000, 48000]
+    combine-chance: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.7, 0.7]
+    # 합성 실패 시 사라지는 재료 수(나머지는 보존).
+    combine-fail-lose: 1
+    # 보석 회수 비용(골드): n번째 값 = n등급 보석.
+    remove-gold: [25, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800]
+    # 홈 개방 비용: n번째 값 = n번째 홈. 실제 비용 = 값 × (1 + socket-ilvl-scale × iLvl). 공명 송곳 1개 별도.
+    socket-gold: [300, 1200, 4000]
+    socket-shards: [6, 15, 40]
+    socket-ilvl-scale: 0.02
+
+  reforge:
+    # 골드 = gold-base × (1 + gold-per-ilvl × iLvl) × (1 + rarity-step × 등급 순서) × min(escalation-cap, 1 + escalation × 재련 횟수)
+    gold-base: 80
+    gold-per-ilvl: 0.12
+    rarity-step: 0.25
+    escalation: 0.10
+    escalation-cap: 3
+    # 1회당 재련석 수(아이템 레벨 구간에 맞는 재련석).
+    stones: 1
+
+  salvage:
+    # 한 번에 분해할 수 있는 장비 수(1..9, 분해 창 3×3).
+    max-batch: 9
+    # 강화에 들어간 공명편 명목량 중 돌려주는 비율.
+    enhance-refund: 0.3
+    # 이 등급 이상(또는 귀속·+7 이상·보석 장착)이 섞이면 두 번 눌러 확정.
+    confirm-min-rarity: epic
+    # 두 번째 클릭 허용 시간(ms).
+    confirm-window-ms: 5000

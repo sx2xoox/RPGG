@@ -1,0 +1,62 @@
+# RESONA 분해 수확표. 형식: docs/modules/item.md §10.3.
+# 아이템마다: 공명편 floor(shards × (1 + ilvl_scale × 아이템 레벨)) + 강화에 쓴 공명편의 일부(forge.salvage.enhance-refund).
+# extras 는 아이템마다 따로 굴린다(item_level 구간 안의 장비만). 박힌 보석은 그대로 돌려준다.
+
+salvage_common:
+  rarity: common
+  shards: 1
+  ilvl_scale: 0.02
+
+salvage_uncommon:
+  rarity: uncommon
+  shards: 2
+  ilvl_scale: 0.02
+  extras:
+  - {item: reforge_stone_1, chance: 0.04, item_level: [1, 50]}
+  - {item: reforge_stone_2, chance: 0.04, item_level: [51, 100]}
+  - {item: reforge_stone_3, chance: 0.04, item_level: [101, 150]}
+
+salvage_rare:
+  rarity: rare
+  shards: 4
+  ilvl_scale: 0.02
+  extras:
+  - {item: reforge_stone_1, chance: 0.12, item_level: [1, 50]}
+  - {item: reforge_stone_2, chance: 0.12, item_level: [51, 100]}
+  - {item: reforge_stone_3, chance: 0.12, item_level: [101, 150]}
+  - {item: resonant_drill, chance: 0.02}
+
+salvage_epic:
+  rarity: epic
+  shards: 8
+  ilvl_scale: 0.02
+  extras:
+  - {item: reforge_stone_1, chance: 0.3, item_level: [1, 50]}
+  - {item: reforge_stone_2, chance: 0.3, item_level: [51, 100]}
+  - {item: reforge_stone_3, chance: 0.3, item_level: [101, 150]}
+  - {item: resonant_drill, chance: 0.06}
+  - {item: scroll_protection, chance: 0.03}
+
+salvage_legendary:
+  rarity: legendary
+  shards: 16
+  ilvl_scale: 0.02
+  extras:
+  - {item: reforge_stone_1, chance: 0.6, amount: [1, 2], item_level: [1, 50]}
+  - {item: reforge_stone_2, chance: 0.6, amount: [1, 2], item_level: [51, 100]}
+  - {item: reforge_stone_3, chance: 0.6, amount: [1, 2], item_level: [101, 150]}
+  - {item: resonant_drill, chance: 0.15}
+  - {item: scroll_protection, chance: 0.08}
+  - {item: scroll_blessing, chance: 0.05}
+
+salvage_mythic:
+  rarity: mythic
+  shards: 24
+  ilvl_scale: 0.02
+  extras:
+  - {item: reforge_stone_1, chance: 1.0, amount: [2, 3], item_level: [1, 50]}
+  - {item: reforge_stone_2, chance: 1.0, amount: [2, 3], item_level: [51, 100]}
+  - {item: reforge_stone_3, chance: 1.0, amount: [2, 3], item_level: [101, 150]}
+  - {item: resonant_drill, chance: 0.3}
+  - {item: scroll_protection, chance: 0.15}
+  - {item: scroll_blessing, chance: 0.1}

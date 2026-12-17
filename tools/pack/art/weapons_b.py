@@ -886,9 +886,9 @@ ICONS = {
                          icon_prism_heart),
     "icon/ashen_hymn": ("Ashen Hymn (legendary staff) - charred rod with ember seams, soot-iron censer under a lancet "
                         "arch, grey-tipped hymn flame.",
-                        {"b": "ash.2", "c": "ash.1", "e": "fire.0", "t": "cloth.1", "u": "cloth.0", "s": "ink.5",
-                         "k": "gold.4", "I": "ink.5", "i": "ink.3", "A": "ash.4", "f": "fire.1", "y": "fire.2",
-                         "g": "gold.4", "G": "gold.2", "j": "ink.5", "J": "ink.3"},
+                        {"b": "ash.3", "c": "ash.2", "e": "fire.0", "t": "cloth.2", "u": "cloth.1", "s": "ash.3",
+                         "k": "gold.4", "I": "ash.3", "i": "ash.2", "A": "ash.4", "f": "fire.1", "y": "fire.2",
+                         "g": "gold.4", "G": "gold.2", "j": "ash.3", "J": "ash.2"},
                         icon_ashen_hymn),
     "icon/eye_of_hollow": ("Eye of Hollow (legendary staff) - twisted void-steel rod, violet claws holding a glowing eye.",
                            {"a": "vio.3", "b": "vio.2", "c": "vio.1", "d": "vio.0", "t": "ink.4", "u": "ink.2",

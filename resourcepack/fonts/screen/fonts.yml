@@ -1,0 +1,25 @@
+# Line fonts for the screen framework (gg.resona.ui.screen, docs/modules/screen.md).
+# Galmuri by Lee Minseo (https://galmuri.quiple.dev), SIL Open Font License 1.1, shipped unmodified
+# (npm galmuri 2.40.3) with its license text. Pixel fonts: at `size` px/em every outline sits on the
+# pixel grid, so with oversample 1 the client renders them crisp at any GUI scale.
+#
+# `tops` = GUI y of the top of a Hangul syllable for each line font (resona:screen/<face>_<top>).
+# Body grid: 22 + 12k (k = 0..15) plus the slot-row centres 40, 76, 112 (rows 1, 3, 5) and the header
+# line 6. Every font is a separate TTF provider in the client (one copy of the file each), so add tops
+# only when a layout needs them.
+id: screen
+origin_y: 6
+license: galmuri_ofl.txt
+faces:
+  body:
+    file: galmuri9.ttf
+    size: 10
+    cap: 9
+    line_height: 12
+    tops: [6, 22, 34, 40, 46, 58, 70, 76, 82, 94, 106, 112, 118, 130, 142, 154, 166, 178, 190, 202]
+  heading:
+    file: galmuri11.ttf
+    size: 12
+    cap: 11
+    line_height: 14
+    tops: [5, 21]

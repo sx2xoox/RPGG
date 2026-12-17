@@ -158,18 +158,29 @@ public final class Tooltips {
         List<Component> out = new ArrayList<>();
         for (ItemData.Affix a : data.implicits) addAffix(out, a, "item.tooltip.affix_implicit");
         for (ItemData.Affix a : data.uniques) addAffix(out, a, "item.tooltip.affix_unique");
-        for (ItemData.Affix a : data.affixes) addAffix(out, a, "item.tooltip.affix");
+        for (int i = 0; i < data.affixes.size(); i++) {
+            addAffix(out, data.affixes.get(i), i == data.reforgeIndex ? "item.tooltip.affix_reforged" : "item.tooltip.affix");
+        }
         return out;
     }
 
     private void addAffix(List<Component> out, ItemData.Affix a, String key) {
-        AffixDef def = affixes.apply(a.id);
-        if (def == null) return;
-        AffixRoll roll = a.toRoll();
-        out.add(Messages.item(key, Text.ph("icon", icon("icon.stat." + def.stat().id())),
+        Component line = affixLine(a.toRoll(), key);
+        if (line != null) out.add(line);
+    }
+
+    /** One random-affix line exactly as the tooltip shows it (null for an unknown affix). Used by the forge menus. */
+    public Component affixLine(AffixRoll roll, boolean reforged) {
+        return affixLine(roll, reforged ? "item.tooltip.affix_reforged" : "item.tooltip.affix");
+    }
+
+    private Component affixLine(AffixRoll roll, String key) {
+        AffixDef def = affixes.apply(roll.affixId());
+        if (def == null) return null;
+        return Messages.item(key, Text.ph("icon", icon("icon.stat." + def.stat().id())),
                 Text.ph("value", formatValue(def.stat(), roll.value())),
                 Text.ph("stat", Messages.get(def.stat().langKey())),
-                Text.ph("tier", tierMark(roll.tier(), def.tiers().size()))));
+                Text.ph("tier", tierMark(roll.tier(), def.tiers().size())));
     }
 
     private Component tierMark(int tier, int maxTier) {
@@ -300,6 +311,7 @@ public final class Tooltips {
 
     private List<Component> footerLines(ItemDef def, ItemData data, TooltipContext ctx) {
         List<Component> out = new ArrayList<>();
+        if (data != null && data.locked) out.add(Messages.item("item.tooltip.locked", Text.ph("icon", icon("icon.ui.lock"))));
         if (data != null && data.quality >= 0) {
             out.add(Messages.item("item.tooltip.quality", Text.ph("quality", Messages.item("item.quality.q" + data.quality))));
         }

@@ -1,22 +1,30 @@
 # Weapons batch B - band families (staff, bellstaff, bellhammer, tome) + resonant_quiver: held poses, inventory, tooltip.
+# Run with a fresh account each time (the script creates its character):
+#   sed "s/ResonaWBQA/ResonaWB$RANDOM/" <this file> > /tmp/x.yml && python3 tools/client/session.py --script /tmp/x.yml
 name: weapons_b/family
-client: {size: 1280x720, gui_scale: 2, install_pack: yes, render_distance: 4, username: ResonaArtQA}
+client: {size: 1280x720, gui_scale: 2, install_pack: yes, render_distance: 4, username: ResonaWBQA}
 server:
   op: true
-  setup: ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear"]
+  setup: ["gamemode spectator {player}", "spawnpoint {player} 0 -60 0", "clear {player}", "time set noon", "weather clear"]
 steps:
   - wait_join: 300
-  - wait: 6
-  - click: {button: left, x: 640, y: 344}   # respawn if dead
-  - wait: 2
-  - click: {button: left, x: 532, y: 226}   # character I
-  - wait: 2
-  - click: {button: left, x: 640, y: 370}   # start
-  - wait: 6
-  - server: ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
-  - wait_world: 180
-  - click: {button: left, x: 640, y: 344}   # respawn if the saved position was in the void
+  - wait: 8
+  - click: {button: left, x: 532, y: 226}   # empty alcove I (fresh account, see header)
   - wait: 3
+  - click: {button: left, x: 486, y: 488}   # class: 선봉
+  - wait: 3
+  - click: {button: left, x: 639, y: 548}   # 이 직업으로
+  - wait: 3
+  - click: {button: left, x: 481, y: 688}   # 생성 -> enters the world
+  - wait: 1
+  - server: ["gamemode spectator {player}", "spreadplayers 0 0 0 1 false {player}"]   # start point may be over the void:
+  - wait: 1                                                                          # stay spectator until grounded
+  - server: ["spreadplayers 0 0 0 1 false {player}"]
+  - wait: 2
+  - server: ["spreadplayers 0 0 0 1 false {player}"]
+  - wait: 3
+  - server: ["spreadplayers 0 0 0 1 false {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
+  - wait_world: 180
   - server: ["spreadplayers 0 0 0 1 false {player}", "gamemode creative {player}"]
   - wait: 4
   - server: ["rpgitem give {player} staff_fields", "rpgitem give {player} bellstaff_fields", "rpgitem give {player} bellhammer_fields", "rpgitem give {player} tome_fields", "rpgitem give {player} staff_deep", "rpgitem give {player} bellstaff_resonant", "rpgitem give {player} bellhammer_belfry", "rpgitem give {player} tome_resonant", "rpgitem give {player} resonant_quiver"]
@@ -91,15 +99,8 @@ steps:
   - key: Escape
   - wait: 1
   - server: ["gamemode creative {player}"]
-  - look: [0, 60]
-  - key: "1"
-  - key: q
-  - key: "2"
-  - key: q
-  - key: "3"
-  - key: q
-  - key: "4"
-  - key: q
+  - server: ["tp {player} ~ ~ ~ 0 50"]
+  - server: ["execute at {player} run summon item ~-1.2 ~ ~1.6 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/staff_tundra\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~0 ~ ~1.6 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/bellstaff_deep\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~1.2 ~ ~1.6 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/bellhammer_resonant\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~-0.6 ~ ~2.8 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:weapon/tome_belfry\"}},PickupDelay:32767,Age:-32768}", "execute at {player} run summon item ~0.6 ~ ~2.8 {Item:{id:\"minecraft:stick\",count:1,components:{\"minecraft:item_model\":\"resona:ammo/resonant_quiver\"}},PickupDelay:32767,Age:-32768}"]
   - wait: 3
   - screenshot: ground
-  - server: ["clear {player}", "kill @e[type=item]", "gamemode creative {player}", "effect clear {player}"]
+  - server: ["clear {player}", "execute at {player} run kill @e[type=item,distance=..8]", "gamemode creative {player}", "effect clear {player}"]

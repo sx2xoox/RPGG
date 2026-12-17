@@ -54,12 +54,29 @@ def script(group, items, g):
     name = f"weapons_a/{group}_g{g}"
     steps = [
         {"wait_join": 300},
-        {"wait": 6},
-        {"click": {"button": "left", "x": W // 2, "y": 344}},     # respawn if the last session died
-        {"wait": 2},
-        {"server": ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear",
+        {"server": ["fill -4 -63 -4 4 -63 4 grass_block keep",          # world spawn floor (void kills the QA player)
                     "gamerule spawn_mobs false", "forceload add 6000 6000 6016 6016",
                     "fill 6000 99 6000 6016 99 6016 grass_block", "fill 6000 100 6000 6016 106 6016 air",
+                    f"spawnpoint {{player}} {PX} {PY} {PZ}", f"tp {{player}} {PX} {PY} {PZ} 0 10",
+                    "gamemode creative {player}"]},
+        {"wait": 8},
+    ]
+    if g == 2:
+        # the QA account loses its character whenever the test server is reset: create one (clicks for
+        # 1280x720 GUI 2, see qa_art_character.yml). Harmless in-world clicks when a character exists.
+        steps += [{"click": {"button": "left", "x": 532, "y": 226}}, {"wait": 3},
+                  {"click": {"button": "left", "x": 486, "y": 488}}, {"wait": 3},
+                  {"click": {"button": "left", "x": 639, "y": 548}}, {"wait": 3},
+                  {"click": {"button": "left", "x": 481, "y": 688}}, {"wait": 6}]
+    steps += [
+        {"wait": 14},                                               # character load may move the player
+        {"click": {"button": "left", "x": W // 2, "y": 344}},     # respawn (lands on the platform spawnpoint)
+        {"wait": 4},
+        {"server": [f"tp {{player}} {PX} {PY} {PZ} 0 10"]},
+        {"wait": 6},
+        {"click": {"button": "left", "x": W // 2, "y": 344}},
+        {"wait": 3},
+        {"server": ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear",
                     f"tp {{player}} {PX} {PY} {PZ} 0 10"]},
         {"wait": 4},
         {"wait_world": 120},
@@ -72,12 +89,12 @@ def script(group, items, g):
     steps += [{"key": "9"}]
     # mannequins: a row facing the camera, 2.6 blocks away
     n = len(items)
-    xs = [PX + 0.5 + (i - (n - 1) / 2) * 1.15 for i in range(n)]
+    xs = [PX + 0.5 + (i - (n - 1) / 2) * 1.25 for i in range(n)]
     cmds = []
     for x, it in zip(xs, items):
-        cmds.append(f"summon mannequin {x:.2f} {PY} {PZ + 3.1} {{Tags:[\"wa_qa\"],Rotation:[180f,0f],"
+        cmds.append(f"summon mannequin {x:.2f} {PY} {PZ + 4.2} {{Tags:[\"wa_qa\"],Rotation:[180f,0f],"
                     f"equipment:{{mainhand:{stack(it)}}}}}")
-    steps += [{"server": cmds}, {"look": [0, 18]}, {"wait": 3}, {"screenshot": "tp_front"}]
+    steps += [{"server": cmds}, {"look": [0, 12]}, {"wait": 3}, {"screenshot": "tp_front"}]
     steps += [{"server": ["execute as @e[tag=wa_qa] run data merge entity @s {Rotation:[90f,0f]}"]},
               {"wait": 2}, {"screenshot": "tp_side"}]
     steps += [{"server": ["execute as @e[tag=wa_qa] run data merge entity @s {Rotation:[-90f,0f]}"]},

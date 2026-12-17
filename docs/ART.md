@@ -384,3 +384,56 @@ NAV6 = 45 뒤로, 48 이전, 49 중앙, 50 다음, 53 도움말. 위 맵 외의 
 검수 계정은 `ResonaArtQA` 이다. 플러그인이 캐릭터 없는 플레이어를 캐릭터 선택 메뉴(림보)에 가두므로, 새 서버에서는 먼저
 `session.py --script tools/client/scripts/qa_art_character.yml` 로 캐릭터를 한 번 만든다(1280×720 GUI 2 클릭 좌표 — 생성 대화창
 배치가 바뀌면 좌표를 다시 잡는다). 스크립트는 시작 시 "리스폰" 자리를 한 번 눌러 이전 세션에서 죽은 상태를 풀어 준다.
+
+## 무기 배치 B — 지팡이 · 마도서 · 종망치 · 종지팡이 (weapons-b, 구현 완료)
+
+범위: `docs/modules/item.md` §8.3 의 staff · tome · bellhammer · bellstaff × 8 밴드(32종), 전설 무기 6종
+(prism_heart, ashen_hymn, eye_of_hollow, dawn_bell, mire_requiem, last_toll), 세트 무기 2종(prism_sage_weapon = 지팡이,
+ashen_choir_weapon = 종망치), 탄약 `ammo/resonant_quiver`. 선언은 `resourcepack/items/weapons_b.yml` 하나.
+
+| 위치 | 내용 |
+|---|---|
+| `tools/pack/art/weapons_b.py` | 평면 스프라이트 원본(행 문자열 + 템플릿). `python3 tools/pack/art/weapons_b.py` 로 `resourcepack/sprites/item/weapon_b/*.yml` 을 다시 쓴다. `--preview` 는 시트만 |
+| `tools/pack/art/weapons_b_models.py` + `wb_model.py` | 3D 모델 원본(박스 + 램프 칠). 실행하면 `resourcepack/models/weapon_b/<id>.json`(Blockbench 형식, `credit`·`texture_size`·`light_emission`) 과 아틀라스 `resourcepack/sprites/item/weapon_b/3d/<id>.yml` 를 쓴다 |
+| `tools/pack/art/wb_common.py` | 외곽선(4-이웃 ink.1, `*` 강제 / `_` 금지), 시트 렌더(×8 + 하늘·풀·어두운·중간 배경 ×1/×2) |
+| `resourcepack/build/previews/weapons_b/` | `staff/bellstaff/bellhammer/tome/ammo/icons.png` 시트, `3d_<id>.png`(정면·측면·¾·역광·GUI 각 + 아틀라스) |
+| `tools/client/scripts/weapons_b_{legend,family,inv_g3}.yml` | 실제 클라이언트 검수(1·3인칭, 인벤토리, 툴팁, 바닥). 결과 `resourcepack/build/screens/weapons_b/<name>/` |
+
+새 팔레트 램프(§2 표에 반영): `material.rust`(부식 철 4단 — 녹슨나무 밴드·장송 종), `material.ash`(그을린 나무·그을음·재 5단 —
+잿빛 수렁 밴드·잿빛 성가대). 둘 다 색상 이동 램프(어두운 쪽은 붉은/보랏빛 쪽으로).
+
+### 쥐는 자세
+- 지팡이·종지팡이: `handheld_rod`(바닐라 낚싯대 자세). 막대는 왼쪽 아래 (1,13) → 오른쪽 위 45°, 머리는 오른쪽 위 7×7 안.
+- 종망치: `handheld`. 머리는 "종 철퇴" — 종을 똑바로 세운 실루엣(입이 아래)으로 그려 1× 에서도 종으로 읽힌다. 자루는 (5,9)→(1,13).
+- 마도서: `generated`(책처럼 손 앞에 세워 든다 — 45° 칼 자세로 들면 책이 기울어 어색했다).
+- 화살통: `generated`, 운반체 화살(ammo.yml 의 `model: ammo/resonant_quiver`).
+
+### 밴드별 디자인 (같은 밴드 = 같은 재료 언어, 같은 계열 = 같은 실루엣 뼈대)
+| 밴드 | 재료 언어 | 지팡이 | 종지팡이 | 종망치 | 마도서 |
+|---|---|---|---|---|---|
+| fields | 물푸레나무·노끈·청동 | 갈래 가지에 작은 불씨 + 잎 | 나무 Γ 걸이 + 청동 종 | 청동 종 + 노끈 | 가죽 표지 + 불씨 문장 |
+| rustwood | 부식 철(`rust`)·톱니 | 톱니 막대 + 톱니바퀴 머리, 불꽃 축 | 녹 Γ + 톱니 관절, 검붉은 종 | 녹 종 + 강철 관 + 부식 구멍 | 녹 철판 표지 + 톱니 + 녹 걸쇠 |
+| dunes | 놋쇠·모래천·유리 | 금 갈퀴가 긴 프리즘을 쥠(분광 픽셀) | 놋쇠 Γ + 모래 술 + 유리 종 | 호박빛 모래유리 종 + 흰 반짝임 | 양피지 + 금 + 프리즘 |
+| tundra | 서리 강철·얼음 | 면 친 얼음 조각 셋 | 강철 막대 + 고드름 + 둥근 방울 | 서리색 종 + 눈 모자 + 고드름 | 서리 표지 + 오선 3줄 + 음표 |
+| mire | 그을음(`ash`)·불씨 | 그을린 막대(불씨 금) + 화로 + 재 끝 불꽃 | 그을음 종 + 불씨 금 + 금 입술 | 그을음 종 + 불씨 금 + 깨진 금 테 | 재 천 + 탄 모서리 + 금 종 문장 |
+| deep | 공허 강철(`vio`)·공허빛 | 가시 고리(심연 주머니) + 공허 반짝임 | 공허 갈고리 + 등불 종 + 청록 빛 | 보라 종 + 입 아래 공허빛 띠 | 보라 가죽 + 사슬 띠 + 공허 눈 |
+| belfry | 검은 철·금(침묵 교단) | 금 마름모 홀 + 보라 침묵 보석 | 금 지붕 덮개 + 금 종 | 금 종 + 새김 띠 + 강철 첨탑 | 검정 + 금 테 + 보라 자물쇠 |
+| resonant | 금·청록 결정(공명) | 금 U 받침 + 청록 결정 | 금 초승달 걸이 + 결정 꼭지 + 청록 종 | 면 친 청록 결정 종 + 금 띠 | 크림 + 금 틀 + 청록 결정 |
+
+색 규칙: 보라 = 불협·적(침묵 교단, 심연), 청록 = 공명·플레이어. belfry 의 보라 보석/자물쇠와 resonant 의 청록 결정은 이 규칙을 따른다.
+
+### 3D 전설·세트 무기
+모두 16 px = 1 블록 균일 텍셀(박스 크기 = 텍셀 수), 회전은 22.5°/45° 만, 요소는 −16..32 안. 빛나는 부분만 `light_emission`
+(결정 12–13, 불꽃 8–14, 균열 15). 아틀라스는 64×64 하나. GUI·액자·선반(`icon_contexts: [gui, fixed, on_shelf]`)에서는 같은
+실루엣의 16×16 아이콘(`sprites/item/weapon_b/icon/<id>`)을 쓰고, 손·바닥·머리에서는 3D 모델을 쓴다.
+
+| id | 모델 | 아이콘 |
+|---|---|---|
+| prism_heart | 놋쇠 자루, 모래천 손잡이, 금 갈퀴 4개가 45° 돌린 프리즘 결정(분광 면, 발광 12)을 쥠 | 금 갈퀴 + 세로 결정, 오른쪽 면에 분광 띠 |
+| ashen_hymn | 그을린 자루 + 불씨 솔기(발광), 무쇠 향로 컵 위 첨두 아치(금 쐐기돌), 회색 끝 불꽃 | 첨두 아치 안 불꽃 |
+| eye_of_hollow | 비틀린 공허 강철 자루, 보라 갈퀴 3개(두 마디), 네 방향을 보는 눈알(홍채 발광 13) | 갈퀴 속 눈 |
+| prism_sage_weapon | 흰 금 자루 + 세트 천, 금 아스트롤라베 고리 안 떠 있는 프리즘 + 분광 구슬 3개 | 금 고리 + 프리즘 + 스펙트럼 |
+| dawn_bell | 옅은 물푸레 자루, 금 종 머리(입 +X), 관 쪽에 새벽 햇살 8줄기(발광) | 종 철퇴 + 외곽선 없는 햇살 픽셀 |
+| mire_requiem | 검은 철 자루 + 녹 띠, 녹슨 장송 종, 사슬에 매달린 작은 죽은 종 둘 | 녹 종 + 사슬에 매달린 작은 종 |
+| last_toll | 검은 철·금 자루, 커다란 금 종(1.25배)을 가로지르는 청록 균열(발광 15) | 더 큰 종 실루엣 + 청록 균열 |
+| ashen_choir_weapon | 그을음 강철 종 + 흰 금 허리띠·입술, 관 쪽 성화(발광) | 그을음 종 + 흰 금 띠 + 위쪽 성화 |

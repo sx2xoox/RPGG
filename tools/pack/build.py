@@ -11,6 +11,7 @@ Outputs (normal build):
     resourcepack/build/resona-pack.sha1
     resourcepack/build/manifest.json            glyph names, item model ids, fonts, tooltip styles, sha1
     plugin/src/main/resources/glyphs.json       consumed by gg.resona.core.text.Glyphs
+    plugin/src/main/resources/<set>_fonts.json  line fonts + advance tables (resourcepack/fonts/<set>/fonts.yml)
     plugin/src/main/resources/pack/resona-pack.zip
 """
 from __future__ import annotations
@@ -34,6 +35,7 @@ from rpack.ctx import BuildContext, json_bytes  # noqa: E402
 from rpack.fonts import build_glyph_fonts, build_space_font, glyphs_json  # noqa: E402
 from rpack.items import build_equipment, build_items  # noqa: E402
 from rpack.palette import Palette  # noqa: E402
+from rpack.ttf import build_ttf_fonts  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
 GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons"]
@@ -91,6 +93,7 @@ def run(check: bool = False) -> BuildContext:
     copy_static(ctx)
     run_generators(ctx)
     build_space_font(ctx)
+    build_ttf_fonts(ctx)
     build_glyph_fonts(ctx)
     build_items(ctx)
     build_equipment(ctx)
@@ -112,6 +115,9 @@ def write_outputs(ctx: BuildContext):
     (out / "manifest.json").write_bytes(json_bytes(manifest))
     res = ctx.root / "plugin" / "src" / "main" / "resources"
     (res / "glyphs.json").write_bytes(json_bytes(glyphs_json(ctx)))
+    for sid, data in sorted(getattr(ctx, "ttf_sets", {}).items()):
+        # compact: the advance tables are long lists of small arrays
+        (res / f"{sid}_fonts.json").write_text(json.dumps(data, separators=(",", ":"), sort_keys=True) + "\n")
     (res / "pack").mkdir(parents=True, exist_ok=True)
     (res / "pack" / "resona-pack.zip").write_bytes(data)
     return sha1, len(data)

@@ -1,0 +1,50 @@
+# RESONA zone 모듈 설정 (지역·월드 규칙·공명 신전·허브)
+
+world-rules:
+  enabled: true
+  # 규칙을 적용할 추가 월드. 메인 월드와 인스턴스 월드(world.instance-prefix)는 자동 포함.
+  worlds: []
+  # 건축 허용 구역(rules.build)이 아니면 어드벤처 모드로 전환. resona.zone.bypass 권한은 제외.
+  adventure-mode: true
+  # 몹 그리핑·습격·불 번짐·차원문 등 게임 규칙을 RPG 월드에 맞게 고정.
+  gamerules: true
+
+tracking:
+  # 같은 플레이어의 지역 판정 최소 간격(ms). 경계 근처 청크는 매 블록 판정.
+  move-throttle-ms: 200
+  # 청크 단위 지역 후보 캐시 크기(월드별).
+  cache-chunks: 65536
+
+presentation:
+  # 같은 지역에 다시 들어올 때 제목을 생략하는 시간(초).
+  repeat-cooldown-seconds: 60
+
+border:
+  message-cooldown-seconds: 3
+
+hub:
+  # 월드에 허브가 없으면 루멘 항구를 자동 생성. 실제 맵을 쓰면 false 후 hub_anchors.yml 편집.
+  generate: true
+  world: ""          # 비우면 메인 월드
+  center: [0, 0]
+  # 허브 앵커로 config.yml world.spawn / world.limbo 기록.
+  manage-spawn: true
+  build-millis-per-tick: 12
+
+waystones:
+  # 신전이 없으면 지역 팔레트로 생성.
+  build: true
+  channel-seconds: 3
+  cooldown-seconds: 30
+  # 시전 중 이 거리(블록) 이상 움직이면 취소.
+  move-tolerance: 0.6
+  # 신전 밖에서 이동 메뉴 열기(WaystoneService.openTravelMenu(player, null)) 허용. 비용 × remote-multiplier.
+  remote-travel: false
+  label-range: 40
+  cost:
+    base: 20
+    per-block: 0.08
+    min: 10
+    max: 2000
+    cross-world: 500
+    remote-multiplier: 2.0

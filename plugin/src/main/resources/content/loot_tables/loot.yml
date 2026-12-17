@@ -115,6 +115,12 @@ zone_fields_normal:
 
 zone_fields_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -135,6 +141,12 @@ zone_fields_elite:
 
 zone_fields_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -178,6 +190,12 @@ zone_rustwood_normal:
 
 zone_rustwood_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -198,6 +216,12 @@ zone_rustwood_elite:
 
 zone_rustwood_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -241,6 +265,12 @@ zone_dunes_normal:
 
 zone_dunes_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -261,6 +291,12 @@ zone_dunes_elite:
 
 zone_dunes_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -310,6 +346,12 @@ zone_tundra_normal:
 
 zone_tundra_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -330,6 +372,12 @@ zone_tundra_elite:
 
 zone_tundra_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -379,6 +427,12 @@ zone_mire_normal:
 
 zone_mire_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -399,6 +453,12 @@ zone_mire_elite:
 
 zone_mire_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -444,6 +504,12 @@ zone_deep_normal:
 
 zone_deep_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -464,6 +530,12 @@ zone_deep_elite:
 
 zone_deep_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -508,6 +580,12 @@ zone_belfry_normal:
 
 zone_belfry_elite:
   pools:
+  - chance: 0.05
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.02
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 8, max: 18, level_scale: 0.12, weight: 1}
   - chance: 0.4
@@ -525,6 +603,12 @@ zone_belfry_elite:
 
 zone_belfry_boss:
   pools:
+  - chance: 0.35
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.25
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 60, max: 120, level_scale: 0.15, weight: 1}
   - rolls: [2, 3]
@@ -564,6 +648,12 @@ rift_normal:
 
 rift_elite:
   pools:
+  - chance: 0.08
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.04
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 12, max: 24, level_scale: 0.14, weight: 1}
   - chance: 0.55
@@ -578,6 +668,12 @@ rift_elite:
 
 rift_guardian:
   pools:
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 150, max: 260, level_scale: 0.15, weight: 1}
   - rolls: [3, 4]
@@ -598,6 +694,12 @@ rift_guardian:
 
 world_boss:
   pools:
+  - rolls: [1, 2]
+    entries:
+    - {type: table, id: forge_gems}
+  - rolls: 1
+    entries:
+    - {type: table, id: forge_materials}
   - entries:
     - {type: gold, min: 400, max: 800, level_scale: 0.2, weight: 1}
   - rolls: [3, 4]

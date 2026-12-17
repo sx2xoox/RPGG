@@ -117,7 +117,10 @@ public final class ItemService {
 
     private long computeEpoch() {
         CRC32 crc = new CRC32();
-        for (ItemDef d : items.all()) crc.update(d.toString().getBytes(StandardCharsets.UTF_8));
+        for (ItemDef d : items.all()) {
+            crc.update(d.toString().getBytes(StandardCharsets.UTF_8));
+            crc.update(gg.resona.item.render.ItemModels.usable(d.model()) ? 1 : 0); // re-render when the pack gains a model
+        }
         for (AffixDef a : affixes.all()) crc.update(a.toString().getBytes(StandardCharsets.UTF_8));
         for (ItemSetDef s : sets.all()) crc.update(s.toString().getBytes(StandardCharsets.UTF_8));
         try (var in = plugin.getResource("lang/ko_kr/item.yml")) {
@@ -471,11 +474,54 @@ public final class ItemService {
         return equipment.check(s, view);
     }
 
-    /** Bound and quest items cannot be traded, mailed to others or listed on the market. */
+    /** Bound, locked and quest items cannot be traded, mailed to others or listed on the market. */
     public boolean isTradeable(ItemStack stack) {
         Optional<RpgItemView> v = read(stack);
         if (v.isEmpty()) return !isCustom(stack);
-        return !v.get().isBound() && v.get().def().category() != ItemCategory.QUEST;
+        return !v.get().isBound() && !v.get().isLocked() && v.get().def().category() != ItemCategory.QUEST;
+    }
+
+    /** Whether a vendor may buy the stack: it has a sell value and is not player-locked. */
+    public boolean isSellable(ItemStack stack) {
+        Optional<RpgItemView> v = read(stack);
+        return v.isPresent() && !v.get().isLocked() && v.get().sellValue() > 0;
+    }
+
+    /** Player lock of a gear stack (locked items cannot be salvaged, sold, dropped or traded). */
+    public boolean isLocked(ItemStack stack) {
+        return read(stack).map(RpgItemView::isLocked).orElse(false);
+    }
+
+    /** Sets the player lock of a gear stack in place. Returns false for non-gear or unreadable stacks. */
+    public boolean setLocked(ItemStack stack, Player holder, boolean locked) {
+        return edit(stack, holder, m -> m.locked(locked));
+    }
+
+    /**
+     * Notifies the item module that a player's inventory changed outside of a vanilla inventory event (forge
+     * edits, scripted rewards): re-evaluates the held weapon for stats/binding and re-renders tooltips.
+     */
+    public void inventoryChanged(Player player) {
+        equipment.handChanged(player);
+        refresher.queue(player);
+    }
+
+    /**
+     * Rolls a reforge candidate for the random affix at {@code index} without changing the stack: a different
+     * affix of the same kind from the item-level pool whose exclusivity group is free on the item. Empty when
+     * the stack is not gear, the index is not a random affix, another slot is already fixed as the reforge slot
+     * or no alternative exists.
+     */
+    public Optional<gg.resona.item.model.AffixRoll> reforgeCandidate(ItemStack stack, int index, RandomGenerator rng) {
+        Optional<RpgItemView> v = read(stack);
+        if (v.isEmpty() || v.get().data() == null) return Optional.empty();
+        return Optional.ofNullable(gg.resona.item.forge.ReforgeRules.candidate(v.get().def(), v.get().data(), generator,
+                this::affixDef, index, rng));
+    }
+
+    /** A random-affix tooltip line (forge menus); null when the affix is unknown. */
+    public net.kyori.adventure.text.Component affixLine(gg.resona.item.model.AffixRoll roll, boolean reforged) {
+        return tooltips.affixLine(roll, reforged);
     }
 
     /** Unit sell price (0 = cannot be sold to vendors). */

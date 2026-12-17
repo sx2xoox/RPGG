@@ -326,6 +326,22 @@ def prism_sage_weapon():
     return m, "Prism Sage staff (set) - white-gold staff with set cloth, gold astrolabe ring holding a floating spectral prism."
 
 
+def swap_xz(m, start=0):
+    """Mirror boxes[start:] across the x=z diagonal (bell axis X -> Z). Used for the bellhammer heads so
+    that the bell shows its profile (not its mouth) in the held poses: in the hand transforms the model's
+    +X points along the view direction, +Z across it."""
+    fmap = {"east": "south", "south": "east", "west": "north", "north": "west", "up": "up", "down": "down"}
+    for b in m.boxes[start:]:
+        b.frm = (b.frm[2], b.frm[1], b.frm[0])
+        b.to = (b.to[2], b.to[1], b.to[0])
+        tr = lambda g: ["".join(r[i] for r in g) for i in range(len(g[0]))] if isinstance(g, list) else g
+        b.faces = {fmap[d]: (tr(v) if d in ("up", "down") else v) for d, v in b.faces.items()}
+        b.tone = {fmap[d]: v for d, v in b.tone.items()}
+        if b.rot:
+            axis, ang, o = b.rot
+            b.rot = ({"x": "z", "z": "x", "y": "y"}[axis], -ang, (o[2], o[1], o[0]))
+
+
 # ---------------------------------------------------------------------------- bellhammers
 def hammer_haft(m, ramp, grip, y_top=21, bands_ramp=None, wrap_cols=None, pommel=None):
     m.add((7, -8, 7), (9, y_top, 9), ramp, name="haft")
@@ -351,6 +367,7 @@ def dawn_bell():
     # sunrise: rays fanning around the crown end
     rays(m, 2.5, 24, 8, 2.0, 2.5, holy, axis="x", n=8, name="ray", emission=12)
     m.add((1, 23, 7), (2, 25, 9), gold, name="crown_cap")
+    swap_xz(m)
     m.display = HAMMER_DISPLAY
     return m, "Dawn Bell - pale ash haft with gold fittings, small gilded bell head ringed by dawn rays at the crown."
 
@@ -371,6 +388,7 @@ def mire_requiem():
         m.add((x - 1.5, yb - 2.5, 6.5), (x + 1.5, yb - 2, 9.5), iron, name=f"small_lip_{i}")
     # rust spike on the crown side
     m.add((0, 23.5, 7.5), (1, 24.5, 8.5), iron, name="crown_spike")
+    swap_xz(m)
     m.display = HAMMER_DISPLAY
     return m, "Mire Requiem - black iron haft, rusted funeral bell head with two dead bells swinging beneath on chains."
 
@@ -395,6 +413,7 @@ def last_toll():
           emission=15, name="crack_up")
     m.add((-1.5, 24, 7), (0, 26, 9), gold, name="crown_spike")
     m.add((-3, 24.5, 7.5), (-1.5, 25.5, 8.5), gold, name="crown_point")
+    swap_xz(m)
     m.display = HAMMER_DISPLAY
     return m, "Last Toll - black iron and gold haft, great gilded bell head split by a glowing resonance crack."
 
@@ -413,6 +432,7 @@ def ashen_choir_weapon():
     m.add((0.5, 23, 7), (2, 25, 9), None, emission=13,
           faces=sides(bands(["holy.2", "holy.1"]), up=solid("holy.2"), down=solid("holy.0")), name="flame_core")
     m.add((-1, 23.5, 7.5), (0.5, 24.5, 8.5), None, emission=11, faces=all_faces(solid("holy.1")), name="flame_tip")
+    swap_xz(m)
     m.display = HAMMER_DISPLAY
     return m, "Ashen Choir bellhammer (set) - soot-steel haft and bell, white-gold bands, a holy flame at the crown."
 

@@ -361,6 +361,11 @@ public final class EquipmentManager implements StatProvider, Listener {
         pendingHand.add(p.getUniqueId());
     }
 
+    /** Re-evaluates the held weapon next tick (stats, bind on equip) after a programmatic inventory edit. */
+    public void handChanged(Player p) {
+        queueHand(p);
+    }
+
     private String handKey(ItemStack hand) {
         if (hand == null || hand.isEmpty()) return "";
         var pdc = hand.getPersistentDataContainer();

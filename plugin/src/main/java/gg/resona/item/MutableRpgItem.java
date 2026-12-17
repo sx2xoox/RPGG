@@ -154,6 +154,69 @@ public final class MutableRpgItem {
         return true;
     }
 
+    // ------------------------------------------------------------------ forge
+
+    public boolean locked() {
+        return data.locked;
+    }
+
+    /** Player lock (blocks salvage, selling, dropping and trading). */
+    public void locked(boolean locked) {
+        data.locked = locked;
+    }
+
+    /** Index of the random affix fixed as this item's reforge slot, or -1 when none was chosen yet. */
+    public int reforgeIndex() {
+        return data.reforgeIndex;
+    }
+
+    public int reforges() {
+        return data.reforges;
+    }
+
+    /**
+     * Records a reforge of the random affix at {@code index}: fixes it as the item's reforge slot and counts the
+     * reforge (cost escalation). Returns false when the index is not a random affix or another slot is fixed.
+     */
+    public boolean markReforged(int index) {
+        if (index < 0 || index >= data.affixes.size()) return false;
+        if (data.reforgeIndex >= 0 && data.reforgeIndex != index) return false;
+        AffixDef current = affixes.apply(data.affixes.get(index).id);
+        if (current == null || !current.kind().isRandom()) return false;
+        data.reforgeIndex = index;
+        data.reforges++;
+        return true;
+    }
+
+    /**
+     * Replaces the random affix at {@code index} (the item's reforge slot, or any random affix when none is fixed)
+     * with {@code roll}. The roll is validated against the content: same kind as the replaced affix, a positive
+     * weight for this item, a tier available at the item level, a value inside the tier range (ascended scaling
+     * and display rounding included) and an exclusivity group no other affix on the item uses. Returns false and
+     * changes nothing when any check fails.
+     */
+    public boolean replaceAffix(int index, AffixRoll roll) {
+        if (index < 0 || index >= data.affixes.size() || roll == null) return false;
+        if (data.reforgeIndex >= 0 && data.reforgeIndex != index) return false;
+        AffixDef current = affixes.apply(data.affixes.get(index).id);
+        AffixDef next = affixes.apply(roll.affixId());
+        if (current == null || next == null || next.kind() != current.kind() || !next.kind().isRandom()) return false;
+        if (next.weightFor(def) <= 0) return false;
+        var tier = next.tier(roll.tier());
+        if (tier == null || tier.minItemLevel() > data.ilvl) return false;
+        double scale = ItemBalance.ascendedScale(data.ilvl);
+        double lo = Math.min(tier.min(), tier.max()) * scale, hi = Math.max(tier.min(), tier.max()) * scale;
+        double eps = switch (next.stat().format()) { // rounding to display precision (ItemBalance.roundStat)
+            case FLAT -> 0.5 + 1e-9;
+            case DECIMAL -> 0.05 + 1e-9;
+            case PERCENT -> 0.0005 + 1e-9;
+        };
+        if (roll.value() < lo - eps || roll.value() > hi + eps) return false;
+        if (generator.groupsExcept(data, index).contains(next.group())) return false;
+        data.affixes.set(index, ItemData.Affix.of(roll));
+        return true;
+    }
+
     ItemData data() {
         return data;
     }

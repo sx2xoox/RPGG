@@ -38,6 +38,12 @@ public final class ItemData {
     public int quality = -1;
     public String crafter;
     public long created;
+    /** Player lock: a locked item cannot be salvaged, sold, dropped or traded. */
+    public boolean locked;
+    /** Index into {@link #affixes} fixed as the item's reforge slot (only it may be reforged), or -1. */
+    public int reforgeIndex = -1;
+    /** Number of reforges performed (cost escalation). */
+    public int reforges;
 
     public static final class Affix {
         public String id;
@@ -105,5 +111,7 @@ public final class ItemData {
         sockets = Math.clamp(sockets, 0, 3);
         while (gems.size() > sockets) gems.removeLast();
         quality = Math.clamp(quality, -1, 4);
+        if (reforgeIndex < -1 || reforgeIndex >= affixes.size()) reforgeIndex = -1;
+        reforges = Math.max(0, reforges);
     }
 }

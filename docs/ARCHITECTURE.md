@@ -42,7 +42,7 @@
 6. **이벤트 허브**: 퀘스트·업적·도감·의뢰·시즌·평판이 추적하는 행동은 반드시 `RpgActivityEvent.fire(...)` 로 알린다(`Activity` enum 참고). 소비자는 이 이벤트만 구독한다.
 7. **스탯**: 스탯에 기여하는 모듈은 `StatProvider` 를 등록하고 변경 시 `StatService.markDirty`.
 8. **HP/MP**: 진짜 체력은 `PlayerSession.health()`. 바닐라 체력은 표시용(`ResourceTicker`). 바닐라 피해를 그대로 적용하지 않는다.
-9. **GUI**: `ui.menu.Menu` 상속. 실제 아이템을 메뉴 인벤토리에 넣지 않는다. 배경은 `Menu.title(glyph, text)`.
+9. **GUI**: `ui.menu.Menu` 상속. 실제 아이템을 메뉴 인벤토리에 넣지 않는다. 배경은 `Menu.title(glyph, text)`. **Paper Dialog API(`showDialog`, `io.papermc.paper.dialog`)는 플레이어용 UI에 사용 금지** — 바닐라 대화창 틀과 서버 경고 아이콘이 그대로 노출된다. 여러 줄 본문·초상화·선택지가 필요한 화면(NPC 대화, 확인창, 캐릭터 생성 등)은 자체 화면 프레임워크 `gg.resona.ui.screen`(문서: `docs/modules/screen.md`), 텍스트 입력은 같은 프레임워크의 모루 기반 입력 화면을 쓴다.
 10. **명령어**: Brigadier + `CommandRegistry.register`. 플레이어 명령은 한국어 리터럴 + 영어 별칭. 관리자 명령은 `resona.admin` 권한.
 11. **악용 방지**: 화폐/아이템 변경은 서버 검증 후 적용, 재사용 대기·속도 제한, 모든 GUI 클릭 차단 후 화이트리스트.
 12. **성능**: 틱마다 도는 작업은 플레이어 수에 선형 이하. 엔티티 스캔 대신 인덱스/캐시. 표시 엔티티는 수명 관리(`Keys.TRANSIENT` 태그, 시작 시 정리).

@@ -1,0 +1,60 @@
+# RESONA 대장간 재료·보석 전리품. 정예·보스·균열·월드 보스 테이블이 중첩 테이블로 참조한다.
+# 보석은 레벨 구간별 등급(1–7)만 떨어지고 8–10등급은 합성으로만 얻는다.
+
+forge_gems:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: gem_ruby_1, weight: 1, min_level: 1, max_level: 24}
+    - {type: item, id: gem_sapphire_1, weight: 1, min_level: 1, max_level: 24}
+    - {type: item, id: gem_topaz_1, weight: 1, min_level: 1, max_level: 24}
+    - {type: item, id: gem_emerald_1, weight: 1, min_level: 1, max_level: 24}
+    - {type: item, id: gem_amethyst_1, weight: 1, min_level: 1, max_level: 24}
+    - {type: item, id: gem_diamond_1, weight: 1, min_level: 1, max_level: 24}
+    - {type: item, id: gem_ruby_2, weight: 1, min_level: 15, max_level: 44}
+    - {type: item, id: gem_sapphire_2, weight: 1, min_level: 15, max_level: 44}
+    - {type: item, id: gem_topaz_2, weight: 1, min_level: 15, max_level: 44}
+    - {type: item, id: gem_emerald_2, weight: 1, min_level: 15, max_level: 44}
+    - {type: item, id: gem_amethyst_2, weight: 1, min_level: 15, max_level: 44}
+    - {type: item, id: gem_diamond_2, weight: 1, min_level: 15, max_level: 44}
+    - {type: item, id: gem_ruby_3, weight: 1, min_level: 35, max_level: 64}
+    - {type: item, id: gem_sapphire_3, weight: 1, min_level: 35, max_level: 64}
+    - {type: item, id: gem_topaz_3, weight: 1, min_level: 35, max_level: 64}
+    - {type: item, id: gem_emerald_3, weight: 1, min_level: 35, max_level: 64}
+    - {type: item, id: gem_amethyst_3, weight: 1, min_level: 35, max_level: 64}
+    - {type: item, id: gem_diamond_3, weight: 1, min_level: 35, max_level: 64}
+    - {type: item, id: gem_ruby_4, weight: 1, min_level: 55, max_level: 84}
+    - {type: item, id: gem_sapphire_4, weight: 1, min_level: 55, max_level: 84}
+    - {type: item, id: gem_topaz_4, weight: 1, min_level: 55, max_level: 84}
+    - {type: item, id: gem_emerald_4, weight: 1, min_level: 55, max_level: 84}
+    - {type: item, id: gem_amethyst_4, weight: 1, min_level: 55, max_level: 84}
+    - {type: item, id: gem_diamond_4, weight: 1, min_level: 55, max_level: 84}
+    - {type: item, id: gem_ruby_5, weight: 1, min_level: 75, max_level: 104}
+    - {type: item, id: gem_sapphire_5, weight: 1, min_level: 75, max_level: 104}
+    - {type: item, id: gem_topaz_5, weight: 1, min_level: 75, max_level: 104}
+    - {type: item, id: gem_emerald_5, weight: 1, min_level: 75, max_level: 104}
+    - {type: item, id: gem_amethyst_5, weight: 1, min_level: 75, max_level: 104}
+    - {type: item, id: gem_diamond_5, weight: 1, min_level: 75, max_level: 104}
+    - {type: item, id: gem_ruby_6, weight: 1, min_level: 95, max_level: 150}
+    - {type: item, id: gem_sapphire_6, weight: 1, min_level: 95, max_level: 150}
+    - {type: item, id: gem_topaz_6, weight: 1, min_level: 95, max_level: 150}
+    - {type: item, id: gem_emerald_6, weight: 1, min_level: 95, max_level: 150}
+    - {type: item, id: gem_amethyst_6, weight: 1, min_level: 95, max_level: 150}
+    - {type: item, id: gem_diamond_6, weight: 1, min_level: 95, max_level: 150}
+    - {type: item, id: gem_ruby_7, weight: 1, min_level: 115, max_level: 150}
+    - {type: item, id: gem_sapphire_7, weight: 1, min_level: 115, max_level: 150}
+    - {type: item, id: gem_topaz_7, weight: 1, min_level: 115, max_level: 150}
+    - {type: item, id: gem_emerald_7, weight: 1, min_level: 115, max_level: 150}
+    - {type: item, id: gem_amethyst_7, weight: 1, min_level: 115, max_level: 150}
+    - {type: item, id: gem_diamond_7, weight: 1, min_level: 115, max_level: 150}
+
+forge_materials:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: reforge_stone_1, weight: 5, max_level: 50}
+    - {type: item, id: reforge_stone_2, weight: 5, min_level: 51, max_level: 100}
+    - {type: item, id: reforge_stone_3, weight: 5, min_level: 101}
+    - {type: item, id: resonant_drill, weight: 3}
+    - {type: item, id: scroll_protection, weight: 2, min_level: 10}
+    - {type: item, id: scroll_blessing, weight: 1, min_level: 20}

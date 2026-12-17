@@ -1,0 +1,782 @@
+# RESONA 보석(공명석). 형식: docs/modules/item.md §3.1, 계열·합성: content/gems.
+# 6계열 × 10등급. 같은 계열·등급 3개 → 다음 등급(대장간 보석 탭).
+
+gem_ruby_1:
+  name: 깨진 루비
+  category: gem
+  rarity: common
+  material: redstone
+  model: gem/ruby_1
+  stack: 64
+  sell_value: 5
+  socket_stats: {strength: 4, fire_damage_percent: 0.01}
+  description: [1등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_2:
+  name: 금 간 루비
+  category: gem
+  rarity: common
+  material: redstone
+  model: gem/ruby_2
+  stack: 64
+  sell_value: 15
+  socket_stats: {strength: 7, fire_damage_percent: 0.015}
+  description: [2등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_3:
+  name: 흐린 루비
+  category: gem
+  rarity: uncommon
+  material: redstone
+  model: gem/ruby_3
+  stack: 64
+  sell_value: 45
+  socket_stats: {strength: 11, fire_damage_percent: 0.02}
+  description: [3등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_4:
+  name: 작은 루비
+  category: gem
+  rarity: uncommon
+  material: redstone
+  model: gem/ruby_4
+  stack: 64
+  sell_value: 135
+  socket_stats: {strength: 15, fire_damage_percent: 0.025}
+  description: [4등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_5:
+  name: 루비
+  category: gem
+  rarity: rare
+  material: redstone
+  model: gem/ruby_5
+  stack: 64
+  sell_value: 405
+  socket_stats: {strength: 20, fire_damage_percent: 0.03}
+  description: [5등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_6:
+  name: 정제된 루비
+  category: gem
+  rarity: rare
+  material: redstone
+  model: gem/ruby_6
+  stack: 64
+  sell_value: 1215
+  socket_stats: {strength: 26, fire_damage_percent: 0.035}
+  description: [6등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_7:
+  name: 빛나는 루비
+  category: gem
+  rarity: epic
+  material: redstone
+  model: gem/ruby_7
+  stack: 64
+  sell_value: 3645
+  socket_stats: {strength: 32, fire_damage_percent: 0.045}
+  description: [7등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_8:
+  name: 찬란한 루비
+  category: gem
+  rarity: epic
+  material: redstone
+  model: gem/ruby_8
+  stack: 64
+  sell_value: 10935
+  socket_stats: {strength: 39, fire_damage_percent: 0.055}
+  description: [8등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_9:
+  name: 왕실 루비
+  category: gem
+  rarity: legendary
+  material: redstone
+  model: gem/ruby_9
+  stack: 64
+  sell_value: 32805
+  socket_stats: {strength: 47, fire_damage_percent: 0.065}
+  description: [9등급 루비. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_ruby_10:
+  name: 공명하는 루비
+  category: gem
+  rarity: mythic
+  material: redstone
+  model: gem/ruby_10
+  stack: 64
+  sell_value: 98415
+  socket_stats: {strength: 56, fire_damage_percent: 0.08}
+  description: [10등급 루비. 더 이상 합성할 수 없는 최고 등급.]
+  flavor: 불꽃의 울림이 굳어 생긴 붉은 보석.
+  tags: [gem, gem_ruby]
+
+gem_sapphire_1:
+  name: 깨진 사파이어
+  category: gem
+  rarity: common
+  material: prismarine_crystals
+  model: gem/sapphire_1
+  stack: 64
+  sell_value: 5
+  socket_stats: {intelligence: 4, frost_damage_percent: 0.01}
+  description: [1등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_2:
+  name: 금 간 사파이어
+  category: gem
+  rarity: common
+  material: prismarine_crystals
+  model: gem/sapphire_2
+  stack: 64
+  sell_value: 15
+  socket_stats: {intelligence: 7, frost_damage_percent: 0.015}
+  description: [2등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_3:
+  name: 흐린 사파이어
+  category: gem
+  rarity: uncommon
+  material: prismarine_crystals
+  model: gem/sapphire_3
+  stack: 64
+  sell_value: 45
+  socket_stats: {intelligence: 11, frost_damage_percent: 0.02}
+  description: [3등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_4:
+  name: 작은 사파이어
+  category: gem
+  rarity: uncommon
+  material: prismarine_crystals
+  model: gem/sapphire_4
+  stack: 64
+  sell_value: 135
+  socket_stats: {intelligence: 15, frost_damage_percent: 0.025}
+  description: [4등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_5:
+  name: 사파이어
+  category: gem
+  rarity: rare
+  material: prismarine_crystals
+  model: gem/sapphire_5
+  stack: 64
+  sell_value: 405
+  socket_stats: {intelligence: 20, frost_damage_percent: 0.03}
+  description: [5등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_6:
+  name: 정제된 사파이어
+  category: gem
+  rarity: rare
+  material: prismarine_crystals
+  model: gem/sapphire_6
+  stack: 64
+  sell_value: 1215
+  socket_stats: {intelligence: 26, frost_damage_percent: 0.035}
+  description: [6등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_7:
+  name: 빛나는 사파이어
+  category: gem
+  rarity: epic
+  material: prismarine_crystals
+  model: gem/sapphire_7
+  stack: 64
+  sell_value: 3645
+  socket_stats: {intelligence: 32, frost_damage_percent: 0.045}
+  description: [7등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_8:
+  name: 찬란한 사파이어
+  category: gem
+  rarity: epic
+  material: prismarine_crystals
+  model: gem/sapphire_8
+  stack: 64
+  sell_value: 10935
+  socket_stats: {intelligence: 39, frost_damage_percent: 0.055}
+  description: [8등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_9:
+  name: 왕실 사파이어
+  category: gem
+  rarity: legendary
+  material: prismarine_crystals
+  model: gem/sapphire_9
+  stack: 64
+  sell_value: 32805
+  socket_stats: {intelligence: 47, frost_damage_percent: 0.065}
+  description: [9등급 사파이어. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_sapphire_10:
+  name: 공명하는 사파이어
+  category: gem
+  rarity: mythic
+  material: prismarine_crystals
+  model: gem/sapphire_10
+  stack: 64
+  sell_value: 98415
+  socket_stats: {intelligence: 56, frost_damage_percent: 0.08}
+  description: [10등급 사파이어. 더 이상 합성할 수 없는 최고 등급.]
+  flavor: 얼어붙은 종소리가 갇힌 푸른 보석.
+  tags: [gem, gem_sapphire]
+
+gem_topaz_1:
+  name: 깨진 토파즈
+  category: gem
+  rarity: common
+  material: glowstone_dust
+  model: gem/topaz_1
+  stack: 64
+  sell_value: 5
+  socket_stats: {dexterity: 4, lightning_damage_percent: 0.01}
+  description: [1등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_2:
+  name: 금 간 토파즈
+  category: gem
+  rarity: common
+  material: glowstone_dust
+  model: gem/topaz_2
+  stack: 64
+  sell_value: 15
+  socket_stats: {dexterity: 7, lightning_damage_percent: 0.015}
+  description: [2등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_3:
+  name: 흐린 토파즈
+  category: gem
+  rarity: uncommon
+  material: glowstone_dust
+  model: gem/topaz_3
+  stack: 64
+  sell_value: 45
+  socket_stats: {dexterity: 11, lightning_damage_percent: 0.02}
+  description: [3등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_4:
+  name: 작은 토파즈
+  category: gem
+  rarity: uncommon
+  material: glowstone_dust
+  model: gem/topaz_4
+  stack: 64
+  sell_value: 135
+  socket_stats: {dexterity: 15, lightning_damage_percent: 0.025}
+  description: [4등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_5:
+  name: 토파즈
+  category: gem
+  rarity: rare
+  material: glowstone_dust
+  model: gem/topaz_5
+  stack: 64
+  sell_value: 405
+  socket_stats: {dexterity: 20, lightning_damage_percent: 0.03}
+  description: [5등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_6:
+  name: 정제된 토파즈
+  category: gem
+  rarity: rare
+  material: glowstone_dust
+  model: gem/topaz_6
+  stack: 64
+  sell_value: 1215
+  socket_stats: {dexterity: 26, lightning_damage_percent: 0.035}
+  description: [6등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_7:
+  name: 빛나는 토파즈
+  category: gem
+  rarity: epic
+  material: glowstone_dust
+  model: gem/topaz_7
+  stack: 64
+  sell_value: 3645
+  socket_stats: {dexterity: 32, lightning_damage_percent: 0.045}
+  description: [7등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_8:
+  name: 찬란한 토파즈
+  category: gem
+  rarity: epic
+  material: glowstone_dust
+  model: gem/topaz_8
+  stack: 64
+  sell_value: 10935
+  socket_stats: {dexterity: 39, lightning_damage_percent: 0.055}
+  description: [8등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_9:
+  name: 왕실 토파즈
+  category: gem
+  rarity: legendary
+  material: glowstone_dust
+  model: gem/topaz_9
+  stack: 64
+  sell_value: 32805
+  socket_stats: {dexterity: 47, lightning_damage_percent: 0.065}
+  description: [9등급 토파즈. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_topaz_10:
+  name: 공명하는 토파즈
+  category: gem
+  rarity: mythic
+  material: glowstone_dust
+  model: gem/topaz_10
+  stack: 64
+  sell_value: 98415
+  socket_stats: {dexterity: 56, lightning_damage_percent: 0.08}
+  description: [10등급 토파즈. 더 이상 합성할 수 없는 최고 등급.]
+  flavor: 벼락이 남긴 떨림을 품은 노란 보석.
+  tags: [gem, gem_topaz]
+
+gem_emerald_1:
+  name: 깨진 에메랄드
+  category: gem
+  rarity: common
+  material: emerald
+  model: gem/emerald_1
+  stack: 64
+  sell_value: 5
+  socket_stats: {vitality: 4, max_health: 25}
+  description: [1등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_2:
+  name: 금 간 에메랄드
+  category: gem
+  rarity: common
+  material: emerald
+  model: gem/emerald_2
+  stack: 64
+  sell_value: 15
+  socket_stats: {vitality: 7, max_health: 50}
+  description: [2등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_3:
+  name: 흐린 에메랄드
+  category: gem
+  rarity: uncommon
+  material: emerald
+  model: gem/emerald_3
+  stack: 64
+  sell_value: 45
+  socket_stats: {vitality: 11, max_health: 80}
+  description: [3등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_4:
+  name: 작은 에메랄드
+  category: gem
+  rarity: uncommon
+  material: emerald
+  model: gem/emerald_4
+  stack: 64
+  sell_value: 135
+  socket_stats: {vitality: 15, max_health: 120}
+  description: [4등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_5:
+  name: 에메랄드
+  category: gem
+  rarity: rare
+  material: emerald
+  model: gem/emerald_5
+  stack: 64
+  sell_value: 405
+  socket_stats: {vitality: 20, max_health: 165}
+  description: [5등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_6:
+  name: 정제된 에메랄드
+  category: gem
+  rarity: rare
+  material: emerald
+  model: gem/emerald_6
+  stack: 64
+  sell_value: 1215
+  socket_stats: {vitality: 26, max_health: 215}
+  description: [6등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_7:
+  name: 빛나는 에메랄드
+  category: gem
+  rarity: epic
+  material: emerald
+  model: gem/emerald_7
+  stack: 64
+  sell_value: 3645
+  socket_stats: {vitality: 32, max_health: 270}
+  description: [7등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_8:
+  name: 찬란한 에메랄드
+  category: gem
+  rarity: epic
+  material: emerald
+  model: gem/emerald_8
+  stack: 64
+  sell_value: 10935
+  socket_stats: {vitality: 39, max_health: 330}
+  description: [8등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_9:
+  name: 왕실 에메랄드
+  category: gem
+  rarity: legendary
+  material: emerald
+  model: gem/emerald_9
+  stack: 64
+  sell_value: 32805
+  socket_stats: {vitality: 47, max_health: 400}
+  description: [9등급 에메랄드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_emerald_10:
+  name: 공명하는 에메랄드
+  category: gem
+  rarity: mythic
+  material: emerald
+  model: gem/emerald_10
+  stack: 64
+  sell_value: 98415
+  socket_stats: {vitality: 56, max_health: 480}
+  description: [10등급 에메랄드. 더 이상 합성할 수 없는 최고 등급.]
+  flavor: 들판의 숨결처럼 고요히 맥박치는 초록 보석.
+  tags: [gem, gem_emerald]
+
+gem_amethyst_1:
+  name: 깨진 자수정
+  category: gem
+  rarity: common
+  material: amethyst_shard
+  model: gem/amethyst_1
+  stack: 64
+  sell_value: 5
+  socket_stats: {spirit: 4, void_resistance: 20}
+  description: [1등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_2:
+  name: 금 간 자수정
+  category: gem
+  rarity: common
+  material: amethyst_shard
+  model: gem/amethyst_2
+  stack: 64
+  sell_value: 15
+  socket_stats: {spirit: 7, void_resistance: 40}
+  description: [2등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_3:
+  name: 흐린 자수정
+  category: gem
+  rarity: uncommon
+  material: amethyst_shard
+  model: gem/amethyst_3
+  stack: 64
+  sell_value: 45
+  socket_stats: {spirit: 11, void_resistance: 70}
+  description: [3등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_4:
+  name: 작은 자수정
+  category: gem
+  rarity: uncommon
+  material: amethyst_shard
+  model: gem/amethyst_4
+  stack: 64
+  sell_value: 135
+  socket_stats: {spirit: 15, void_resistance: 110}
+  description: [4등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_5:
+  name: 자수정
+  category: gem
+  rarity: rare
+  material: amethyst_shard
+  model: gem/amethyst_5
+  stack: 64
+  sell_value: 405
+  socket_stats: {spirit: 20, void_resistance: 160}
+  description: [5등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_6:
+  name: 정제된 자수정
+  category: gem
+  rarity: rare
+  material: amethyst_shard
+  model: gem/amethyst_6
+  stack: 64
+  sell_value: 1215
+  socket_stats: {spirit: 26, void_resistance: 220}
+  description: [6등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_7:
+  name: 빛나는 자수정
+  category: gem
+  rarity: epic
+  material: amethyst_shard
+  model: gem/amethyst_7
+  stack: 64
+  sell_value: 3645
+  socket_stats: {spirit: 32, void_resistance: 290}
+  description: [7등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_8:
+  name: 찬란한 자수정
+  category: gem
+  rarity: epic
+  material: amethyst_shard
+  model: gem/amethyst_8
+  stack: 64
+  sell_value: 10935
+  socket_stats: {spirit: 39, void_resistance: 370}
+  description: [8등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_9:
+  name: 왕실 자수정
+  category: gem
+  rarity: legendary
+  material: amethyst_shard
+  model: gem/amethyst_9
+  stack: 64
+  sell_value: 32805
+  socket_stats: {spirit: 47, void_resistance: 460}
+  description: [9등급 자수정. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_amethyst_10:
+  name: 공명하는 자수정
+  category: gem
+  rarity: mythic
+  material: amethyst_shard
+  model: gem/amethyst_10
+  stack: 64
+  sell_value: 98415
+  socket_stats: {spirit: 56, void_resistance: 560}
+  description: [10등급 자수정. 더 이상 합성할 수 없는 최고 등급.]
+  flavor: 침묵을 머금어 공허의 소리를 삼키는 보랏빛 보석.
+  tags: [gem, gem_amethyst]
+
+gem_diamond_1:
+  name: 깨진 다이아몬드
+  category: gem
+  rarity: common
+  material: diamond
+  model: gem/diamond_1
+  stack: 64
+  sell_value: 5
+  socket_stats: {fire_resistance: 12, frost_resistance: 12, lightning_resistance: 12, void_resistance: 12, holy_resistance: 12, holy_damage_percent: 0.01}
+  description: [1등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_2:
+  name: 금 간 다이아몬드
+  category: gem
+  rarity: common
+  material: diamond
+  model: gem/diamond_2
+  stack: 64
+  sell_value: 15
+  socket_stats: {fire_resistance: 24, frost_resistance: 24, lightning_resistance: 24, void_resistance: 24, holy_resistance: 24, holy_damage_percent: 0.015}
+  description: [2등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_3:
+  name: 흐린 다이아몬드
+  category: gem
+  rarity: uncommon
+  material: diamond
+  model: gem/diamond_3
+  stack: 64
+  sell_value: 45
+  socket_stats: {fire_resistance: 40, frost_resistance: 40, lightning_resistance: 40, void_resistance: 40, holy_resistance: 40, holy_damage_percent: 0.02}
+  description: [3등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_4:
+  name: 작은 다이아몬드
+  category: gem
+  rarity: uncommon
+  material: diamond
+  model: gem/diamond_4
+  stack: 64
+  sell_value: 135
+  socket_stats: {fire_resistance: 60, frost_resistance: 60, lightning_resistance: 60, void_resistance: 60, holy_resistance: 60, holy_damage_percent: 0.025}
+  description: [4등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_5:
+  name: 다이아몬드
+  category: gem
+  rarity: rare
+  material: diamond
+  model: gem/diamond_5
+  stack: 64
+  sell_value: 405
+  socket_stats: {fire_resistance: 85, frost_resistance: 85, lightning_resistance: 85, void_resistance: 85, holy_resistance: 85, holy_damage_percent: 0.03}
+  description: [5등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_6:
+  name: 정제된 다이아몬드
+  category: gem
+  rarity: rare
+  material: diamond
+  model: gem/diamond_6
+  stack: 64
+  sell_value: 1215
+  socket_stats: {fire_resistance: 115, frost_resistance: 115, lightning_resistance: 115, void_resistance: 115, holy_resistance: 115, holy_damage_percent: 0.035}
+  description: [6등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_7:
+  name: 빛나는 다이아몬드
+  category: gem
+  rarity: epic
+  material: diamond
+  model: gem/diamond_7
+  stack: 64
+  sell_value: 3645
+  socket_stats: {fire_resistance: 150, frost_resistance: 150, lightning_resistance: 150, void_resistance: 150, holy_resistance: 150, holy_damage_percent: 0.045}
+  description: [7등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_8:
+  name: 찬란한 다이아몬드
+  category: gem
+  rarity: epic
+  material: diamond
+  model: gem/diamond_8
+  stack: 64
+  sell_value: 10935
+  socket_stats: {fire_resistance: 190, frost_resistance: 190, lightning_resistance: 190, void_resistance: 190, holy_resistance: 190, holy_damage_percent: 0.055}
+  description: [8등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_9:
+  name: 왕실 다이아몬드
+  category: gem
+  rarity: legendary
+  material: diamond
+  model: gem/diamond_9
+  stack: 64
+  sell_value: 32805
+  socket_stats: {fire_resistance: 235, frost_resistance: 235, lightning_resistance: 235, void_resistance: 235, holy_resistance: 235, holy_damage_percent: 0.065}
+  description: [9등급 다이아몬드. 같은 등급 3개를 합성하면 다음 등급이 된다.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]
+
+gem_diamond_10:
+  name: 공명하는 다이아몬드
+  category: gem
+  rarity: mythic
+  material: diamond
+  model: gem/diamond_10
+  stack: 64
+  sell_value: 98415
+  socket_stats: {fire_resistance: 285, frost_resistance: 285, lightning_resistance: 285, void_resistance: 285, holy_resistance: 285, holy_damage_percent: 0.08}
+  description: [10등급 다이아몬드. 더 이상 합성할 수 없는 최고 등급.]
+  flavor: 모든 울림을 고르게 되비추는 투명한 보석.
+  tags: [gem, gem_diamond]

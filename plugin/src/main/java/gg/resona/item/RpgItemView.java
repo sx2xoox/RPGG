@@ -126,6 +126,21 @@ public final class RpgItemView {
         }
     }
 
+    /** Player lock (blocks salvage, selling, dropping and trading). */
+    public boolean isLocked() {
+        return data != null && data.locked;
+    }
+
+    /** Index of the random affix fixed as reforge slot, or -1. */
+    public int reforgeIndex() {
+        return data == null ? -1 : data.reforgeIndex;
+    }
+
+    /** Reforges performed on this instance. */
+    public int reforges() {
+        return data == null ? 0 : data.reforges;
+    }
+
     public boolean isBound() {
         return data != null && data.bound != null;
     }

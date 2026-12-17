@@ -1,0 +1,78 @@
+# RESONA 대장간 재료. 형식: docs/modules/item.md §3.1. 역할은 태그로 지정한다(docs/modules/item.md §10.3).
+#   forge_protection 보호 주문서 · forge_blessing 축복 주문서 · forge_drill 홈 뚫기 도구
+#   forge_reforge 재련석(item_level = 재련할 수 있는 장비의 아이템 레벨 구간, 1–150 을 빈틈없이 덮어야 한다)
+
+scroll_protection:
+  name: 보호 주문서
+  category: scroll
+  rarity: rare
+  material: paper
+  model: scroll/protection
+  stack: 64
+  sell_value: 120
+  description: [+10 이상 강화에 실패해도 단계가 내려가지 않는다., 강화 창의 재료 칸에서 사용 여부를 정한다.]
+  flavor: 종지기들이 종탑의 대들보에 새기던 맹세문을 옮겨 적은 양피지.
+  tags: [scroll, forge_protection]
+
+scroll_blessing:
+  name: 축복 주문서
+  category: scroll
+  rarity: epic
+  material: paper
+  model: scroll/blessing
+  stack: 64
+  sell_value: 200
+  description: [강화 성공 확률 +10%p., 실패할 수 있는 강화에만 소모된다.]
+  flavor: 들꽃 순례단이 첫 울림의 새벽마다 한 장씩 축성한다.
+  tags: [scroll, forge_blessing]
+
+resonant_drill:
+  name: 공명 송곳
+  category: material
+  rarity: rare
+  material: flint
+  model: material/resonant_drill
+  stack: 64
+  sell_value: 90
+  description: [장비에 보석 홈을 하나 뚫는다., 대장간 보석 탭에서 사용한다.]
+  flavor: 끝에 박힌 공명편이 금속의 결을 따라 노래하며 파고든다.
+  tags: [material, forge_drill]
+
+reforge_stone_1:
+  name: 재련석
+  category: material
+  rarity: uncommon
+  item_level: [1, 50]
+  material: prismarine_shard
+  model: material/reforge_stone_1
+  stack: 64
+  sell_value: 25
+  description: [아이템 레벨 1–50 장비의 접사 하나를 다시 새긴다.]
+  flavor: 두드리면 한 번 들은 소리를 잊어버리는 돌.
+  tags: [material, forge_reforge]
+
+reforge_stone_2:
+  name: 상급 재련석
+  category: material
+  rarity: rare
+  item_level: [51, 100]
+  material: prismarine_shard
+  model: material/reforge_stone_2
+  stack: 64
+  sell_value: 70
+  description: [아이템 레벨 51–100 장비의 접사 하나를 다시 새긴다.]
+  flavor: 잿빛 늪 바닥에서 건진, 울림을 머금은 검은 돌.
+  tags: [material, forge_reforge]
+
+reforge_stone_3:
+  name: 승천 재련석
+  category: material
+  rarity: epic
+  item_level: [101, 150]
+  material: prismarine_shard
+  model: material/reforge_stone_3
+  stack: 64
+  sell_value: 160
+  description: [아이템 레벨 101–150 승천 장비의 접사 하나를 다시 새긴다.]
+  flavor: 균열 깊은 곳에서만 굳는, 시간이 멈춘 돌.
+  tags: [material, forge_reforge]

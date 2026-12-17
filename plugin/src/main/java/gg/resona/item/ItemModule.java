@@ -4,7 +4,21 @@ import gg.resona.ResonaPlugin;
 import gg.resona.core.content.ContentManager;
 import gg.resona.core.content.ContentRegistry;
 import gg.resona.core.module.RpgModule;
+import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.resona.core.economy.WalletService;
+import gg.resona.item.command.ForgeCommands;
 import gg.resona.item.command.ItemCommand;
+import gg.resona.item.forge.ForgeConfig;
+import gg.resona.item.forge.ForgeService;
+import gg.resona.item.forge.ForgeTab;
+import gg.resona.item.forge.GemFamily;
+import gg.resona.item.forge.SalvageRule;
+import gg.resona.item.forge.content.ForgeContentValidator;
+import gg.resona.item.forge.content.GemFamilyParser;
+import gg.resona.item.forge.content.SalvageRuleParser;
+import gg.resona.item.forge.menu.ForgeMenus;
+import gg.resona.item.render.ItemModels;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import gg.resona.item.content.AffixParser;
 import gg.resona.item.content.ItemContentValidator;
 import gg.resona.item.content.ItemDefParser;
@@ -30,9 +44,13 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.io.IOException;
+import java.io.InputStream;
+
 /**
  * Custom items: definitions, affixes, sets, loot tables, rolled gear, tooltips, equipment (armor + accessory
- * slots), item stats, consumables, owned ground loot and anti-dupe auditing. Publishes {@link ItemService}.
+ * slots), item stats, consumables, owned ground loot and anti-dupe auditing, and the forge (enhancement, sockets and
+ * gems, reforging, salvage, item lock). Publishes {@link ItemService} and {@link ForgeService}.
  */
 public final class ItemModule implements RpgModule, Listener {
 
@@ -42,6 +60,7 @@ public final class ItemModule implements RpgModule, Listener {
     private TooltipRefresher refresher;
     private AntiDupeScanner dupes;
     private BukkitTask ticker;
+    private ForgeService forge;
 
     @Override
     public String id() {
@@ -56,6 +75,8 @@ public final class ItemModule implements RpgModule, Listener {
         ContentRegistry<AffixDef> affixes = cm.register("affixes", new AffixParser());
         ContentRegistry<ItemSetDef> sets = cm.register("item_sets", new ItemSetParser());
         ContentRegistry<LootTable> tables = cm.register("loot_tables", new LootTableParser());
+        ContentRegistry<GemFamily> gems = cm.register("gems", new GemFamilyParser());
+        ContentRegistry<SalvageRule> salvage = cm.register("salvage", new SalvageRuleParser());
 
         service = new ItemService(plugin, items, affixes, sets, tables);
         drops = new GroundDrops(plugin, service);
@@ -67,13 +88,26 @@ public final class ItemModule implements RpgModule, Listener {
         dupes = new AntiDupeScanner(plugin, service, equipment);
         dupes.configure(cfg.getConfigurationSection("anti-dupe"));
 
+        forge = new ForgeService(plugin, service, plugin.services().get(WalletService.class), items, gems, salvage);
+        configureForge(plugin, cfg);
+        try (InputStream pack = plugin.getResource("pack/resona-pack.zip")) {
+            ItemModels.load(pack, plugin.getLogger());
+        } catch (IOException e) {
+            plugin.getLogger().warning("Cannot read the bundled resource pack for forge models: " + e);
+        }
+
         cm.validator(issues -> {
             ItemContentValidator.validate(items.asMap(), affixes.asMap(), sets.asMap(), tables.asMap(), issues);
+            ForgeContentValidator.validate(items.asMap(), gems.asMap(), salvage.asMap(),
+                    forge.config().gems().combineGold().size(), issues);
             service.onContentLoaded();
+            forge.onContentLoaded();
             for (Player p : Bukkit.getOnlinePlayers()) refresher.queue(p);
+            forge.forEachOpen(ForgeMenus.Marker::refreshView);
         });
 
         plugin.services().register(ItemService.class, service);
+        plugin.services().register(ForgeService.class, forge);
         plugin.stats().register(equipment);
 
         PluginManager pm = Bukkit.getPluginManager();
@@ -82,6 +116,7 @@ public final class ItemModule implements RpgModule, Listener {
         pm.registerEvents(new ConsumableListener(plugin, service), plugin);
         pm.registerEvents(new VanillaGuard(service), plugin);
         pm.registerEvents(new gg.resona.item.guard.BowAmmo(plugin, service), plugin);
+        pm.registerEvents(forge, plugin);
         pm.registerEvents(this, plugin);
 
         drops.start();
@@ -91,7 +126,18 @@ public final class ItemModule implements RpgModule, Listener {
             dupes.tick();
         }, 1L, 1L);
 
-        plugin.commands().register(new ItemCommand(service, plugin.sessions(), dupes).build(), "RESONA 아이템 관리", "ritem");
+        ForgeCommands forgeCommands = new ForgeCommands(forge);
+        LiteralCommandNode<CommandSourceStack> admin = new ItemCommand(service, plugin.sessions(), dupes).build();
+        admin.addChild(forgeCommands.admin());
+        plugin.commands().register(admin, "RESONA 아이템 관리", "ritem");
+        plugin.commands().register(forgeCommands.lock(), "손에 든 장비 잠금 전환", "itemlock");
+        if (forge.config().playerCommands()) {
+            plugin.commands().register(forgeCommands.station("대장간", ForgeTab.ENHANCE), "대장간 열기", "forge");
+            plugin.commands().register(forgeCommands.station("강화", ForgeTab.ENHANCE), "강화 열기", "enhance");
+            plugin.commands().register(forgeCommands.station("보석", ForgeTab.GEMS), "보석 세공 열기", "gems");
+            plugin.commands().register(forgeCommands.station("재련", ForgeTab.REFORGE), "재련 열기", "reforge");
+            plugin.commands().register(forgeCommands.station("분해", ForgeTab.SALVAGE), "분해 열기", "salvage");
+        }
     }
 
     @Override
@@ -99,12 +145,20 @@ public final class ItemModule implements RpgModule, Listener {
         YamlConfiguration cfg = plugin.moduleConfig(id());
         drops.configure(cfg.getConfigurationSection("drops"));
         dupes.configure(cfg.getConfigurationSection("anti-dupe"));
+        configureForge(plugin, cfg);
+        forge.forEachOpen(ForgeMenus.Marker::refreshView);
+    }
+
+    private void configureForge(ResonaPlugin plugin, YamlConfiguration cfg) {
+        forge.configure(ForgeConfig.parse(cfg.getConfigurationSection("forge"),
+                msg -> plugin.getLogger().warning("modules/item.yml forge: " + msg)));
     }
 
     @Override
     public void disable(ResonaPlugin plugin) {
         if (ticker != null) ticker.cancel();
         if (drops != null) drops.shutdown();
+        if (forge != null) forge.shutdown();
     }
 
     @EventHandler

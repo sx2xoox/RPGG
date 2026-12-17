@@ -9,6 +9,12 @@ import gg.resona.item.content.ItemContentValidator;
 import gg.resona.item.content.ItemDefParser;
 import gg.resona.item.content.ItemSetParser;
 import gg.resona.item.content.LootTableParser;
+import gg.resona.item.forge.ForgeConfig;
+import gg.resona.item.forge.GemFamily;
+import gg.resona.item.forge.SalvageRule;
+import gg.resona.item.forge.content.ForgeContentValidator;
+import gg.resona.item.forge.content.GemFamilyParser;
+import gg.resona.item.forge.content.SalvageRuleParser;
 import gg.resona.item.loot.LootTable;
 import gg.resona.item.model.AffixDef;
 import gg.resona.item.model.ItemDef;
@@ -35,6 +41,8 @@ final class BundledContent {
     final Map<String, AffixDef> affixes;
     final Map<String, ItemSetDef> sets;
     final Map<String, LootTable> tables;
+    final Map<String, GemFamily> gems;
+    final Map<String, SalvageRule> salvage;
 
     private static BundledContent cached;
 
@@ -49,7 +57,10 @@ final class BundledContent {
         affixes = load("affixes", new AffixParser(), ctx);
         sets = load("item_sets", new ItemSetParser(), ctx);
         tables = load("loot_tables", new LootTableParser(), ctx);
+        gems = load("gems", new GemFamilyParser(), ctx);
+        salvage = load("salvage", new SalvageRuleParser(), ctx);
         ItemContentValidator.validate(items, affixes, sets, tables, issues);
+        ForgeContentValidator.validate(items, gems, salvage, ForgeConfig.defaults().gems().combineGold().size(), issues);
     }
 
     static boolean materialExists(String id) {

@@ -1,14 +1,15 @@
 # 아이템 모듈 (`item`)
 
 패키지 `gg.resona.item`. 아이템 정의·인스턴스 생성(희귀도·접사·홈), PDC 인스턴스 데이터, 툴팁 렌더링, 장비(바닐라 방어구 +
-장신구 4칸), 장비 스탯 기여·세트 효과, 전리품 테이블, 소유권 있는 바닥 드롭, 물약, 복제 탐지, 관리자 명령어를 담당한다.
-다른 모듈은 `ItemService` 만 사용한다.
+장신구 4칸), 장비 스탯 기여·세트 효과, 전리품 테이블, 소유권 있는 바닥 드롭, 물약, 복제 탐지, 대장간(강화·보석·재련·분해·잠금,
+§10), 관리자 명령어를 담당한다. 다른 모듈은 `ItemService` 와 `ForgeService` 만 사용한다.
 
 ```java
-ItemService items = plugin.services().require(ItemService.class);
+ItemService items = plugin.services().get(ItemService.class);
+ForgeService forge = plugin.services().get(ForgeService.class);
 ```
 
-콘텐츠 디렉터리: `content/items`, `content/affixes`, `content/item_sets`, `content/loot_tables`.
+콘텐츠 디렉터리: `content/items`, `content/affixes`, `content/item_sets`, `content/loot_tables`, `content/gems`, `content/salvage`.
 번들 콘텐츠는 서버 데이터 폴더에 없을 때만 복사된다(운영자 수정 보존). 번들 변경을 반영하려면 해당 파일을 지우거나 `tools/test-server.sh --fresh`.
 설정: `modules/item.yml`. 문자열: `lang/ko_kr/item.yml`.
 
@@ -41,21 +42,25 @@ ItemService items = plugin.services().require(ItemService.class);
 {"v":1,"def":"greatsword_tundra","ilvl":47,"rarity":"epic","dmgMin":512.3,"dmgMax":651.7,"armor":0.0,
  "implicits":[{"id":"implicit_greatsword","tier":2,"value":0.059}],
  "affixes":[{"id":"prefix_strength","tier":3,"value":31.0}, ...],
- "uniques":[],"enhance":0,"sockets":1,"gems":[],"bound":null,"quality":-1,"crafter":null,"created":1765958400000}
+ "uniques":[],"enhance":0,"sockets":1,"gems":[],"bound":null,"quality":-1,"crafter":null,"created":1765958400000,
+ "locked":false,"reforgeIndex":-1,"reforges":0}
 ```
 
 알 수 없는 필드는 무시, 누락 목록은 빈 목록, 홈 수를 넘는 보석은 버린다. 읽을 수 없는 JSON 은 `read()` 가 비어 있음을 돌려준다.
+`locked`(플레이어 잠금), `reforgeIndex`(재련 고정 칸, -1 = 없음, 범위 밖이면 -1 로 정규화), `reforges`(재련 횟수, 비용 증가용)는
+대장간이 쓴다. 필드가 없는 기존 데이터는 각각 `false / -1 / 0` 으로 읽힌다.
 
 ### 렌더링 규칙
 
 - `item_name`(희귀도 색, 고급·희귀는 첫 접사 이름이 앞에 붙음: "강인한 서리강철 대검"), `lore`(툴팁 본문), `item_model`
-  (`resona:<model>`), `tooltip_style`(`resona:<희귀도>` / `resona:set`), 빈 `attribute_modifiers`, `tooltip_display` 로 바닐라
+  (`resona:<model>` — 번들 팩 `pack/resona-pack.zip` 에 그 모델이 있을 때만. 없으면 바닐라 운반체가 보이고, 팩에 모델이 생기면
+  렌더 epoch 가 바뀌어 다음 렌더에서 붙는다. 팩이 번들되지 않은 환경에서는 항상 붙인다), `tooltip_style`(`resona:<희귀도>` / `resona:set`), 빈 `attribute_modifiers`, `tooltip_display` 로 바닐라
   줄(속성·인챈트·내구도·염료 등) 숨김. 내구도·도구·음식·사용 잔여물·물약 내용 컴포넌트는 제거한다.
 - 방어구는 `equippable`(asset `resona:<equipment_asset>`, 해당 부위, 디스펜서 장착·피격 내구 감소 없음).
 - 소모품은 `consumable`(마시기, `use_time`) + `use_cooldown`(그룹 `resona:cooldown/<group>`).
 - 툴팁 순서: 헤더(희귀도·종류·아이템 레벨) → 기본 피해/방어(강화 보너스) → 고정 접사 → 고유 접사 → 무작위 접사(티어 표시,
-  T5 는 금색) → 홈 → 세트(부위 장착 여부, 보너스 활성/비활성) → 설명·소모 효과 → 요구 사항(레벨·직업, 미충족은 붉게) →
-  설명 문구(168px 자동 줄바꿈) → 품질·제작자·귀속·판매가.
+  T5 는 금색, 재련 고정 칸은 보라색 `◈ 재련`) → 홈 → 세트(부위 장착 여부, 보너스 활성/비활성) → 설명·소모 효과 → 요구 사항(레벨·직업, 미충족은 붉게) →
+  설명 문구(168px 자동 줄바꿈) → 잠금(`icon.ui.lock` + "잠김") → 품질·제작자·귀속·판매가.
 - 툴팁은 보는 사람 기준(레벨·직업·세트 장착 수)으로 다시 그려진다: 인벤토리 클릭/획득/장착 변경/레벨업/콘텐츠 리로드 시
   `TooltipRefresher` 가 틱당 예산 안에서 처리한다.
 
@@ -76,7 +81,11 @@ ItemService items = plugin.services().require(ItemService.class);
 | `contributeStats(view, acc)`, `contributeSetBonuses(counts, acc)` | 스탯 기여(장비 모듈 내부에서도 사용) |
 | `give(player, stacks...)` | 지급. 넘친 아이템은 `ItemOverflowHandler`(우편) → 없으면 발밑에 소유권 600초 드롭 |
 | `openEquipment(player)`, `equipped(player)`, `accessory(player, AccessorySlot)`, `setPieces(player, setId)`, `canUse(player, view)` | 장비 |
-| `isTradeable(stack)`, `sellValue(stack)` | 거래/상점용(귀속 아이템은 거래 불가) |
+| `isTradeable(stack)`, `isSellable(stack)`, `sellValue(stack)` | 거래/상점용. 귀속·잠긴 아이템은 거래 불가, 잠긴 아이템·판매가 0 은 판매 불가(상점·거래 모듈은 반드시 이 둘로 확인) |
+| `isLocked(stack)`, `setLocked(stack, holder, locked)` | 플레이어 잠금(분해·판매·버리기·거래 차단). 잠긴 장비는 Q·드롭 클릭으로 버릴 수 없다 |
+| `inventoryChanged(player)` | 스택을 직접 고친 뒤 호출: 손에 든 무기 재평가(스탯·귀속) + 툴팁 재렌더 대기열 |
+| `reforgeCandidate(stack, index, rng)` | 재련 후보 접사(스택은 바꾸지 않음). 대장간 밖의 재련 연출용 |
+| `affixLine(roll, reforged)` | 툴팁과 같은 접사 한 줄(메뉴용) |
 | `roll(tableId, LootContext)`, `lootContext(player, level)`, `rollAndDrop(tableId, looter, where, level)`, `dropLoot(looter, where, drops)`, `rollOutcomes(...)` | 전리품 |
 | `setOverflowHandler(h)`, `setLootOwnershipHook(h)` | 경제(우편)·소셜(파티 공유) 모듈 연동 |
 
@@ -304,7 +313,11 @@ zone_tundra_boss:
 | 지역 재료 | 21 | 7지역 × 3 |
 | 물약 | 16 | 생명력/공명력 × 8구간 |
 | 접사 | 85 | 접두 20, 접미 20, 고정 14, 고유 31(전설 24 + 신화 풀 7) |
-| 전리품 테이블 | 32 | 위 표 |
+| 전리품 테이블 | 34 | 위 표 + `forge_gems`, `forge_materials` |
+| 보석 | 60 | 6계열 × 10등급(§10.3) |
+| 보석 계열 | 6 | `content/gems/gems.yml` |
+| 대장간 재료 | 6 | 보호 주문서, 축복 주문서, 공명 송곳, 재련석 3종(ilvl 1–50 / 51–100 / 101–150) |
+| 분해 규칙 | 6 | 희귀도별(`content/salvage/salvage.yml`) |
 
 ---
 
@@ -323,6 +336,12 @@ zone_tundra_boss:
 | `inspect` | 손에 든 아이템의 정의·UID·데이터 |
 | `locate <uid>` | 접속 플레이어 중 UID 위치 검색 |
 | `equipment <player>` | 장비 창 열기(플레이어용 진입점은 UI 모듈이 `openEquipment` 로 제공) |
+| `forge open <player> <enhance\|gems\|reforge\|salvage>` | 대장간 작업대 열기(손에 든 장비를 미리 선택) |
+| `forge sim <ilvl> <rarity> [from to [protect [bless]]]` | 강화 비용 몬테카를로(20,000회): 평균 시도·골드·공명편·주문서. 기본 +0→+15, 보호 사용 |
+
+플레이어 명령(권한 없음, 캐릭터 필요): `/대장간`(`/forge`) · `/강화`(`/enhance`) · `/보석`(`/gems`) · `/재련`(`/reforge`) ·
+`/분해`(`/salvage`) — `forge.player-commands: false` 면 등록하지 않는다(NPC·메뉴 전용 서버). `/잠금`(`/itemlock`) 은 항상 등록:
+손에 든 장비 잠금 전환.
 
 ---
 
@@ -333,6 +352,7 @@ drops: {owner-seconds: 60, lifetime-seconds: 300, overflow-owner-seconds: 600, m
         glow-min-rarity: uncommon, label-min-rarity: rare, beam-min-rarity: legendary}
 anti-dupe: {enabled: true, interval-seconds: 120, players-per-tick: 2, budget-ms: 1.5, confiscate: false}
 tooltips: {refresh-players-per-tick: 8}
+forge: {...}   # §10.6
 ```
 
 ---
@@ -390,6 +410,10 @@ tooltips: {refresh-players-per-tick: 8}
 | `icon.currency.gold` | 8×8 | 금화(이미 있음) — 판매가 줄 |
 | `icon.ui.socket_empty` | 8×8 | 빈 홈: 마름모 홈(`ink.0` 바닥 + `ink.3` 턱) |
 | `icon.ui.socket_filled` | 8×8 | 채운 홈: 같은 테두리 + `cyan` 보석 |
+| `icon.ui.lock` | 8×8 | 자물쇠 — `steel` 몸통 + `gold` 고리. 툴팁 "잠김" 줄(이미 있음) |
+| `icon.ui.tier_dot` / `icon.ui.tier_dot_empty` | 5×5 (ascent 6) | 강화 단계 점: 채운 원(흰색 — 코드가 `primary`/`accent` 로 물들임) / 빈 원 테두리. 강화 미리보기 15칸 줄(이미 있음) |
+| `icon.currency.shard` | 8×8 | 공명편(이미 있음) — 대장간 비용·분해 수익 줄 |
+| `menu.bg.forge_enhance` · `forge_gems` · `forge_reforge` · `forge_salvage` | 176×222 (6줄), `resona:menu` | 대장간 4작업대 배경(이미 있음, `docs/ART.md §14.2` 슬롯 맵 그대로 사용) |
 | `menu.bg.equipment` | 176×222 (6줄), `resona:menu`, ascent 13 | 장비 창 배경: 잉크 패널. 왼쪽 열(칸 1,10,19,28 = 투구·갑옷·각반·장화), 오른쪽 열(칸 7,16,25,34 = 목걸이·반지·반지·유물), 가운데 칸 40 = 무기, 하단 칸 49 = 능력치 요약, 53 = 안내. 가운데(칸 3–5, 12–14, 21–23, 30–32) 영역에 캐릭터 실루엣(종 모티프 프레임) — 칸 자리는 18×18 홈, 나머지 칸은 배경과 같은 색(칸 테두리 없음) |
 
 ### 8.2 툴팁 스타일
@@ -421,6 +445,18 @@ tooltips: {refresh-players-per-tick: 8}
 | `gui/slot_locked` | 1 | 자물쇠(캐릭터 미선택) |
 | `gui/equipment_stats` | 1 | 능력치 요약 버튼(두루마리 + 저울) |
 | `gui/info` | 1 | 안내 버튼(금 테두리 `?`) |
+| `gem/<ruby\|sapphire\|topaz\|emerald\|amethyst\|diamond>_<1..10>` | 60 | 보석. 계열 색: 루비 `fire` 적색, 사파이어 `frost` 청색, 토파즈 `lightning` 황색, 에메랄드 `uncommon` 녹색, 자수정 `void` 보라, 다이아몬드 `holy` 백금. 등급 진행: 1 깨진 조각(무광, 금 간 모서리) → 2 금 간 원석 → 3 흐린 원석 → 4 작은 컷 → 5 표준 컷 → 6 정제된 다면 컷 → 7 빛나는(하이라이트 2점) → 8 찬란한(큰 다면 + 반짝임) → 9 왕실(금 물림 받침) → 10 공명하는(금 받침 + 청록 울림 고리 + 은은한 빛). 운반체: redstone, prismarine_crystals, glowstone_dust, emerald, amethyst_shard, diamond |
+| `scroll/protection` | 1 | 보호 주문서: 말린 양피지 + `steel` 방패 밀랍 인장 |
+| `scroll/blessing` | 1 | 축복 주문서: 말린 양피지 + `gold` 종 인장 + `holy` 빛 |
+| `material/resonant_drill` | 1 | 공명 송곳: 놋쇠 손잡이 송곳, 끝에 `cyan` 공명 결정 |
+| `material/reforge_stone_1` · `_2` · `_3` | 3 | 재련석: 숫돌 모양 돌 + 결정 맥. 1 회색 돌·`uncommon` 녹색 맥, 2 청회색·`rare` 청색 맥, 3 흑요석·`epic` 보라 맥 + 빛 |
+| `currency/gold_large`, `currency/shard_large` | (위 화폐 더미와 공유) | 대장간 비용 칸 아이콘(없으면 금괴·프리즘 결정 운반체) |
+| `gui/socket_empty` (선택) | 1 | 열린 빈 보석 홈 덮개(16×16, 가운데 투명 — 배경의 홈 그림을 살림). 없으면 배경 그림만 보인다(배경 글리프도 없으면 회색 유리판) |
+
+대장간 메뉴가 쓰는 기존 GUI 모델: `gui/back`, `gui/close`, `gui/info`, `gui/confirm`(실행), `gui/cancel`(실행 불가·유지),
+`gui/toggle_on` / `gui/toggle_off`(잠금 칸), `gui/slot_locked`(미개방 홈·고정 칸·닫힌 칸), `gui/slot_main_hand`(빈 입력 칸),
+`gui/rarity/<희귀도>`(재련 접사 홈, 분해 등급 일괄 선택), `gui/feature/forge_<enhance|gems|reforge|salvage>`(탭, 분해 결과).
+모델이 팩에 없으면 바닐라 대체 아이템(모루·자수정·대장장이 작업대·숫돌·색 유리판 등)으로 그린다.
 
 ### 8.4 장비(방어구) 에셋 (`resona:<asset>`, 64×32 `humanoid` + `humanoid_leggings`)
 
@@ -439,5 +475,167 @@ tooltips: {refresh-players-per-tick: 8}
 ## 9. 한계
 
 - 고유 접사는 스탯 기반이다(전투 효과를 바꾸는 특수 능력은 전투/스킬 모듈의 훅이 생기면 확장).
-- 보석 정의(`category: gem`)와 홈 장착 UI 는 제작 모듈 몫이다(데이터·툴팁·스탯 기여는 구현됨).
 - 장신구는 장비 창으로만 장착한다(핫바 우클릭 장착 없음).
+- 대장간 작업대는 플레이어 인벤토리(보관 27칸 + 핫바 9칸)의 장비만 다룬다. 착용 중 방어구·장신구 칸은 대상이 아니다(벗은 뒤 작업).
+- 강화 대상은 기본 피해 또는 방어가 있는 장비(무기·방어구)뿐이다. 장신구·유물은 강화 대신 보석·재련으로 키운다.
+- 분해는 한 번에 9개(3×3 칸)까지. 바닐라 인벤토리 칸을 서버에서 강조 표시할 방법이 없어 선택한 장비는 작업대 격자에 보인다.
+- 강화·보석·재련·분해 거래는 서버 로그 `[forge]`(+10 이상·하락, 전설 이상 분해)와 지갑 사유(`forge:*`)로 남는다. 별도 DB 감사 테이블은 없다.
+
+---
+
+## 10. 대장간 (`gg.resona.item.forge`)
+
+강화·보석(홈 개방·장착·회수·합성)·재련·분해·잠금. 네 작업대는 한 프레임(6줄, `menu.bg.forge_*`)을 공유하고 탭 46/47/51/52 로 오간다.
+
+### 10.1 공개 API (`ForgeService`)
+
+| 메서드 | 설명 |
+|---|---|
+| `open(player, ForgeTab, back)` / `open(player, tab, back, Selection)` | 작업대 열기. `back` = 45번 칸 동작(null 이면 닫기). `Selection` 으로 장비 미리 선택(분해 탭은 무시). 캐릭터 없으면 안내 |
+| `heldSelection(player)` | 손에 든 장비의 `Selection`(장비가 아니면 null) — NPC 대장장이가 `open(p, ENHANCE, back, heldSelection(p))` 로 사용 |
+| `toggleHeldLock(player)` | `/잠금` 과 같음 |
+| `config()`, `catalog()` | 현재 설정(`ForgeConfig`), 역할·보석·분해 색인(`ForgeCatalog`: 보호·축복 주문서, 송곳, 재련석, 보석 계열) |
+| `gemFamilies()`, `gemFamily(gemId)`, `gemRank(gemId)` | 보석 계열 조회(등급 1–10, 없으면 0) |
+| `actions()` | `ForgeActions` — UI 없이 쓰는 계획/확정 API: `planEnhance/commitEnhance`, `planSocket/commitSocket`, `planInsert/commitInsert`, `planRemove/commitRemove`, `planCombine/commitCombine`, `planReforge/commitReforgeRoll/commitReforgeAccept`, `planSalvage/commitSalvage`, `salvageRefusal`, `toggleLock`. `plan*` 은 아무것도 바꾸지 않고 비용·보유량·막는 이유(`blockers`, 번역된 문구)를 돌려준다 |
+| `busy(player)`, `gate(player)` | 강화 연출 중 여부 / 작업 1회 허용(연출 중·`action-cooldown-ms` 이내면 거부음과 함께 false) |
+
+활동 이벤트(`RpgActivityEvent`): `ENHANCE`(key = 장비 정의 id, amount = 결과 단계, context `success`, `result`
+= success/fail_keep/fail_protected/fail_drop, `from`), `GEM_COMBINE`(key = 결과 보석 id, amount = 결과 등급, context `count`),
+`SALVAGE`(장비마다, context `rarity`, `item_level`), `COLLECT`(합성으로 얻은 보석·분해 추가 재료, context `source`; 돌려받은 보석은 제외).
+지갑 사유: `forge:enhance`, `forge:socket`, `forge:unsocket`, `forge:gem_combine`, `forge:reforge`, `forge:salvage`(+ `:refund`).
+
+### 10.2 안전 설계
+
+- **장비는 인벤토리에 그대로 둔다.** 작업대는 `Selection`(칸 번호 + UID + `ItemData` JSON 스냅숏)만 기억하고, 모든 확정
+  단계에서 같은 칸에 같은 UID·같은 데이터의 1개 스택이 있는지 다시 확인한다. 다르면 아무것도 바꾸지 않고 "장비가 옮겨지거나
+  바뀜"으로 거부한다. 작업대가 아이템을 맡아 두지 않으므로 창 닫기·접속 종료·캐릭터 전환·서버 중단 어느 시점에도 분실·복제가
+  없다. 작업대가 열려 있는 동안 플레이어 인벤토리의 모든 클릭은 메뉴 서비스가 취소한다(숫자키·Q·더블클릭·드래그 포함).
+- 미리보기와 확정 사이에 장비가 바뀌면(다른 작업대의 결과 등) 화면은 UID 로 장비를 다시 찾아 새 상태로 다시 그린다. 확정은
+  항상 플레이어가 마지막으로 본 스냅숏 기준이다.
+- **지불은 전부 또는 전무.** 골드·공명편을 모두 확인한 뒤 차감하고, 두 번째 차감이 실패하면 첫 번째를 돌려준다. 재료(주문서·
+  송곳·재련석·보석)는 보유량을 확인한 뒤 뒤쪽 칸부터 정확한 수만큼 뺀다(장비 스택은 세지 않음).
+- **강화**: 확률 굴림과 지불은 연출(기본 32틱, 망치질 4번)이 끝나는 순간에만 일어난다. 연출 중 창을 닫거나 나가거나 캐릭터를
+  바꾸면 비용 없이 취소된다. 연출 중에는 다른 대장간 작업·탭 이동이 막힌다.
+- **클릭 연타**: 메뉴 120ms 스로틀 + 플레이어별 `action-cooldown-ms`(기본 300ms). 같은 확정이 두 번 실행돼도 두 번째는 바뀐
+  스냅숏 때문에 거부된다.
+- **인벤토리 가득**: 보석 회수·합성은 빈 칸이 없으면 시작하지 않는다. 분해 결과·연속 합성 결과는 `give`(넘치면 우편 → 소유권
+  있는 바닥 드롭).
+- **잠금**: 잠긴 장비는 분해 목록에 들어가지 않고(`salvageRefusal`), `isTradeable`/`isSellable` 이 false, Q·드롭 클릭으로 버릴
+  수 없다. 손에 든 장비·다른 계정 귀속 장비도 분해할 수 없다. 착용 중 방어구 칸(36–39)은 작업대가 받지 않는다.
+- 로그: `[forge]` — +10 이상 결과·단계 하락, 전설 이상 분해(플레이어·정의·UID).
+
+### 10.3 콘텐츠
+
+**보석 계열** (`content/gems/*.yml`):
+
+```yaml
+ruby:
+  name: 루비
+  color: fire               # 팔레트 태그(메뉴 이름 색)
+  ranks: [gem_ruby_1, gem_ruby_2, ..., gem_ruby_10]   # 2–10개, 1등급부터. 각 항목은 category: gem + socket_stats 인 아이템
+```
+
+| 계열 | 주 스탯(1→10등급) | 보조 스탯(1→10등급) | 운반체 |
+|---|---|---|---|
+| 루비 | 힘 4 → 56 | 화염 피해 1% → 8% | redstone |
+| 사파이어 | 지능 4 → 56 | 냉기 피해 1% → 8% | prismarine_crystals |
+| 토파즈 | 민첩 4 → 56 | 번개 피해 1% → 8% | glowstone_dust |
+| 에메랄드 | 활력 4 → 56 | 최대 생명력 25 → 480 | emerald |
+| 자수정 | 정신 4 → 56 | 공허 저항 20 → 560 | amethyst_shard |
+| 다이아몬드 | 화염·냉기·번개·공허·신성 저항 각 12 → 285 | 신성 피해 1% → 8% | diamond |
+
+주 스탯 등급별: 4, 7, 11, 15, 20, 26, 32, 39, 47, 56. 희귀도: 일반 ×2, 고급 ×2, 희귀 ×2, 영웅 ×2, 전설, 신화. 판매가 `5 × 3^(등급−1)`.
+드롭은 1–7등급(레벨 구간별, `forge_gems` 테이블), 8–10등급은 합성으로만.
+
+**대장간 역할 아이템** — 태그로 지정(`content/items/forge.yml`):
+
+| 태그 | 요구 | 번들 |
+|---|---|---|
+| `forge_protection` | `category: scroll` | `scroll_protection` 보호 주문서(희귀) |
+| `forge_blessing` | `category: scroll` | `scroll_blessing` 축복 주문서(영웅) |
+| `forge_drill` | 일반 아이템 | `resonant_drill` 공명 송곳(희귀) |
+| `forge_reforge` | 일반 아이템, `item_level` 구간이 1–150 을 겹침·빈틈 없이 덮음 | `reforge_stone_1` [1,50] · `_2` [51,100] · `_3` [101,150] |
+
+같은 태그가 여럿이면 id 순 첫 번째를 쓴다. 역할이 비면 해당 기능은 "이 서버에서 사용할 수 없는 기능"으로 막힌다(검증 경고).
+
+**분해 규칙** (`content/salvage/*.yml`, 희귀도마다 정확히 하나):
+
+```yaml
+salvage_rare:
+  rarity: rare
+  shards: 4                 # 장비 1개당 floor(shards × (1 + ilvl_scale × 아이템 레벨)) + 강화 환급
+  ilvl_scale: 0.02
+  extras:                   # 장비마다 독립 굴림. item_level 구간 밖이면 굴리지 않음
+  - {item: reforge_stone_1, chance: 0.12, item_level: [1, 50]}
+  - {item: resonant_drill, chance: 0.02, amount: 1}          # amount: 정수 또는 [min, max] (1..64)
+```
+
+번들 공명편: 일반 1 · 고급 2 · 희귀 4 · 영웅 8 · 전설 16 · 신화 24 (ilvl 50 에서 ×2, 100 에서 ×3). 강화 환급 = 그 단계까지
+명목 공명편의 30%. 박힌 보석은 모두 돌려준다.
+
+**검증**(`ForgeContentValidator`): 계열의 등급 아이템 존재·`category: gem`·`socket_stats`·한 계열에만 소속, 계열 등급 수 ≤
+`combine-gold` 길이 + 1, 계열 없는 보석 경고, 분해 희귀도 중복·누락, 추가 재료 존재·장비 아님·스택 한도, 역할 태그 카테고리,
+재련석 구간 연속성.
+
+### 10.4 규칙과 비용 (기본 설정)
+
+**강화** (+0 → +15, 확률 `Balance.enhanceSuccess`): +1~+6 100%, +7 90%, +8 80%, +9 70%, +10 60%, +11 50%, +12 40%,
++13 30%, +14 20%, +15 10%. 실패: 목표 +7~+9 는 유지, +10 이상은 한 단계 하락(보호 주문서 사용 시 유지). 축복 주문서 +10%p
+(실패할 수 있는 시도에서만 소모), 보호 주문서는 하락할 수 있는 시도에서만 소모. 대상: 기본 피해 또는 방어가 있는 장비.
+
+| 목표 | 일반 ilvl 10 (골드 / 공명편) | 희귀 ilvl 50 | 전설 ilvl 100 |
+|---|---|---|---|
+| +1 | 50 / 0 | 195 / 0 | 440 / 0 |
+| +4 | 98 / 2 | 381 / 3 | 859 / 4 |
+| +7 | 191 / 8 | 744 / 16 | 1,678 / 25 |
+| +10 | 373 / 17 | 1,453 / 32 | 3,278 / 51 |
+| +13 | 728 / 26 | 2,838 / 50 | 6,403 / 80 |
+| +15 | 1,137 / 33 | 4,434 / 64 | 10,004 / 102 |
+
+시뮬레이션(`/rpgitem forge sim`): 전설 ilvl 100 +0→+15 보호 사용 시 평균 시도 34회·골드 약 20만·공명편 약 2,300·보호 주문서 24.5장.
+
+**보석**: 홈 최대치 = min(정의 `max_sockets`, 3, 희귀도 상한 1/1/2/2/3/3). 개방 = 공명 송곳 1 + 골드 300/1,200/4,000 +
+공명편 6/15/40(n번째 홈), 각각 × (1 + 0.02·ilvl). 장착은 무료(보석 1개 소모). 회수 = 골드 25 × 2^(등급−1), 보석은 돌려받는다.
+합성 = 같은 보석 3개 + 골드(60, 150, 360, 850, 2,000, 4,500, 10,000, 22,000, 48,000 — 1→2 … 9→10). 1–7등급 100%, 8→9·9→10 70%,
+실패 시 재료 1개만 사라지고 2개는 남는다. 쉬프트 클릭 = 재료·골드가 허락하는 만큼 최대 64회 연속.
+
+**재련**: 무작위 접사(접두·접미) 하나를 고르면 같은 종류·같은 아이템 레벨 풀에서 새 접사를 굴린다. 현재 접사의 그룹과 장비의
+다른 모든 접사(고정·고유 포함) 그룹은 제외 → 배타 규칙 유지. 첫 재련한 칸이 고정 칸(`reforgeIndex`)이 되고 이후 그 칸만 재련
+가능. 비용은 굴릴 때 지불(재련석 1 + 골드 80 × (1+0.12·ilvl) × (1+0.25·희귀도 순번) × min(3, 1+0.1·재련 횟수)), 결과를 보고
+"새 접사 적용" 또는 "기존 접사 유지"(창을 닫아도 유지). 후보는 서버에만 있고 적용 시 콘텐츠로 다시 검증(`replaceAffix`: 종류·가중치·
+티어·값 범위·그룹).
+
+**분해**: 9개 묶음. 영웅 이상(`confirm-min-rarity`)·귀속·+7 이상·보석 장착 장비가 섞이면 실행 버튼이 경고를 보이고 5초 안에
+두 번 눌러야 확정된다(묶음이 바뀌면 다시 처음부터).
+
+### 10.5 작업대 화면 (`docs/ART.md §14.2` 슬롯 맵)
+
+공통: 19 입력(선택 장비, 클릭 = 해제), 25 결과 미리보기, 38·42 비용(통화 아이콘·보유량, 부족하면 붉게), 40 실행(가능 =
+`gui/confirm`, 불가 = `gui/cancel` + 막는 이유 목록, 클릭하면 첫 이유를 채팅으로), 45 뒤로/닫기, 탭 46 강화 · 47 보석 · 51 재련 ·
+52 분해(현재 탭 반짝임), 49 잠금 토글(`gui/toggle_on/off`), 53 안내. 인벤토리에서 쉬프트+우클릭 = 그 장비 잠금 전환(모든 탭).
+
+| 탭 | 칸 |
+|---|---|
+| 강화 | 13 보호 주문서 사용 토글(보유 수·이번 시도에 쓰이는지), 22 축복 주문서 토글, 25 = +1 단계 적용 결과(실제 툴팁) + 단계 점 15개·피해/방어 변화·성공 확률·실패 결과, 연출 중 진행 막대 |
+| 보석 | 21–23 홈(보석 클릭 = 회수 선택, 미개방·불가 칸 표시), 31 공명 송곳(홈 개방 선택), 13 장착 대기 보석(인벤토리 보석 클릭), 25 작업 후 결과. 장비 없이 보석 클릭 = 합성 모드(19 재료, 21–23 재료 3개, 25 다음 등급·확률, 42 재료 수) |
+| 재련 | 4·13·22·31 접사 홈(`gui/rarity/<희귀도>`, 고정 칸 외에는 잠김), 25 대상/새 접사 적용 결과, 결과 대기 중 40 = 새 접사 적용, 49 = 기존 유지(대기 중엔 탭 이동·다른 장비 선택 불가) |
+| 분해 | 12–14·21–23·30–32 분해 목록(클릭 = 제외), 10·19·28 = 일반·고급·희귀 일괄 추가(우클릭 일괄 제외), 25 결과(확정 공명편·반환 보석·확률 재료), 38 공명편, 42 추가 획득, 49 목록 비우기 |
+
+### 10.6 설정 (`modules/item.yml` → `forge`)
+
+```yaml
+forge:
+  player-commands: true        # /대장간 /강화 /보석 /재련 /분해 등록(재시작 시 적용). /잠금 은 항상
+  action-cooldown-ms: 300
+  enhance: {gold-base: 25, gold-per-ilvl: 0.10, gold-growth: 1.25, rarity-step: 0.15, shard-start: 4,
+            shard-per-ilvl: 0.03, shard-exponent: 1.3, blessing-bonus: 0.10, drop-from: 10, animation-ticks: 32}
+  gems: {rarity-socket-cap: {common: 1, uncommon: 1, rare: 2, epic: 2, legendary: 3, mythic: 3},
+         combine-gold: [60, 150, 360, 850, 2000, 4500, 10000, 22000, 48000],
+         combine-chance: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.7, 0.7], combine-fail-lose: 1,
+         remove-gold: [25, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800],
+         socket-gold: [300, 1200, 4000], socket-shards: [6, 15, 40], socket-ilvl-scale: 0.02}
+  reforge: {gold-base: 80, gold-per-ilvl: 0.12, rarity-step: 0.25, escalation: 0.10, escalation-cap: 3, stones: 1}
+  salvage: {max-batch: 9, enhance-refund: 0.3, confirm-min-rarity: epic, confirm-window-ms: 5000}
+```
+
+범위를 벗어난 값·길이가 다른 목록은 경고와 함께 기본값을 쓴다. 플러그인 전체 리로드(`ResonaPlugin.reloadAll` → 모듈 `reload`) 때 다시 읽고 열린 작업대를 갱신한다(`player-commands` 제외).
