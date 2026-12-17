@@ -1,0 +1,34 @@
+# weapon/bellhammer_resonant - Resonance bellhammer - gold haft with a cyan inlay, faceted cyan crystal bell (pointed crown) with a gold band and lip.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: cyan.5
+  2: cyan.4
+  3: cyan.2
+  4: gold.1
+  5: gold.4
+  C: cyan.3
+  G: gold.4
+  H: gold.1
+  W: cyan.5
+  c: cyan.3
+  h: gold.3
+  s: gold.4
+  x: cyan.5
+pixels: |
+  .........oWo....
+  ........oWC3o...
+  .......o1WC23o..
+  .......o1W223o..
+  .......oGGGGG4o.
+  .......o122233o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...ohHo....o....
+  ..ocHo..........
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

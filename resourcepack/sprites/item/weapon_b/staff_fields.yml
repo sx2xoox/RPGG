@@ -1,0 +1,35 @@
+# weapon/staff_fields - Apprentice's staff - forked ash-wood branch cupping a small ember, twine grip, iron ferrule.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  L: xp.1
+  S: steel.1
+  Y: gold.5
+  a: wood.3
+  b: wood.2
+  c: wood.1
+  f: fire.1
+  l: xp.2
+  m: wood.2
+  r: fire.0
+  s: steel.2
+  t: parch.3
+  u: parch.1
+  y: fire.2
+pixels: |
+  ..........oyo...
+  .........oyfro..
+  .........ofYro..
+  ........olrrco..
+  .......oLmabcco.
+  ........oabbcco.
+  .......obcoooo..
+  ......obco......
+  .....obco.......
+  ....otuo........
+  ...ouuo.........
+  ..otuo..........
+  .obco...........
+  osSo............
+  .oo.............
+  ................

@@ -1,0 +1,37 @@
+# weapon/tome_resonant - Resonance tome - cream cover framed in gold, a cyan crystal between two resonance arcs.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: parch.5
+  2: parch.4
+  3: parch.3
+  4: parch.2
+  B: gold.2
+  C: cyan.4
+  K: gold.2
+  W: cyan.5
+  a: cyan.3
+  b: gold.4
+  c: gold.2
+  g: gold.3
+  j: cyan.2
+  k: gold.4
+  p: parch.4
+  q: parch.2
+pixels: |
+  ..oooooooooo....
+  .okk111111kKo...
+  .ok22222222Kpo..
+  .o1g22222223pqo.
+  .o1ga222a223pq4o
+  .o1g22W22a23pq4o
+  .o1g2WCj2ab3pq4o
+  .o1g22j22aBcccco
+  .o1ga222a2B3pq4o
+  .o1g22222223pq4o
+  .o1g22222223pq4o
+  .o1ggggggg23pq4o
+  .ok2222222K3pq4o
+  .okK333333KKq4o.
+  ..o44444444444o.
+  ...ooooooooooo..

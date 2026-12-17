@@ -1,0 +1,36 @@
+# weapon/tome_tundra - Frozen score - frost-blue cover ruled with a stave and two notes, rime on the corner, icicles below.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: frost.2
+  2: frost.1
+  3: frost.0
+  4: cyan.1
+  B: steel.1
+  K: steel.1
+  b: steel.3
+  c: steel.1
+  i: frost.1
+  k: steel.3
+  l: frost.0
+  n: ink.3
+  p: parch.4
+  q: parch.2
+  w: parch.5
+pixels: |
+  ..oooooooooo....
+  .oww111111kKo...
+  .ow22222222Kpo..
+  .o1222222223pqo.
+  .o122n222223pq4o
+  .o1llnllll23pq4o
+  .o12nn22n2b3pq4o
+  .o1lllllnlBcccco
+  .o12222nn2B3pq4o
+  .o1lllllll23pq4o
+  .o1222222223pq4o
+  .o1222222223pq4o
+  .ok2222222K3pq4o
+  .okK333333KKq4o.
+  ..o4i4444i4444o.
+  ...oiooooooooo..

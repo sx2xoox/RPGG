@@ -1,0 +1,33 @@
+# weapon/staff_mire - Ashflame staff - charred rod with glowing cracks, soot-iron brazier, grey ash flame with an orange heart.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  A: ash.4
+  Y: gold.5
+  a: ash.3
+  b: ash.2
+  c: ash.1
+  e: fire.0
+  f: fire.1
+  h: ash.3
+  i: ash.1
+  j: ash.2
+  r: fire.0
+  y: fire.2
+pixels: |
+  ..........oAo...
+  ..........oAao..
+  .........oAaro..
+  .........oarfro.
+  ........orfyYro.
+  .......ohjjjjjio
+  .......oobjjiio.
+  ......obcooooo..
+  .....obco.......
+  ....obeo........
+  ...obco.........
+  ..obco..........
+  .obeo...........
+  obco............
+  .oo.............
+  ................

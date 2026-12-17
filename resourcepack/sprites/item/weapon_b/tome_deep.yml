@@ -1,0 +1,37 @@
+# weapon/tome_deep - Forbidden abyssal tome - violet hide chained shut, a void eye open on the cover.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  0: ink.0
+  1: vio.2
+  2: vio.1
+  3: vio.0
+  4: ink.2
+  B: steel.1
+  C: steel.1
+  K: steel.0
+  b: steel.3
+  c: steel.2
+  k: steel.2
+  l: vio.3
+  p: parch.4
+  q: parch.2
+  v: void.2
+  w: vio.4
+pixels: |
+  ..oooooooooo....
+  .okk111111kKo...
+  .ok22222222Kpo..
+  .o1222222223pqo.
+  .o12lll22223pq4o
+  .o1lwvwl2223pq4o
+  .o1wv0vw2bb3pq4o
+  .o1lwvwl2bBcCcCo
+  .o12lll22BB3pq4o
+  .o1222222223pq4o
+  .o1222222223pq4o
+  .o1222222223pq4o
+  .ok2222222K3pq4o
+  .okK333333KKq4o.
+  ..o44444444444o.
+  ...ooooooooooo..

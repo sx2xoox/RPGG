@@ -1,0 +1,33 @@
+# weapon/bellstaff_deep - Deep-lantern bellstaff - void-steel crook, dark bell whose mouth spills a guiding cyan light.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: vio.4
+  2: vio.3
+  3: vio.2
+  4: vio.1
+  G: cyan.5
+  a: vio.2
+  b: vio.1
+  c: vio.0
+  d: vio.1
+  e: vio.0
+  g: cyan.3
+  h: vio.2
+pixels: |
+  ...........ooo..
+  ..........obbco.
+  .........oboooco
+  ........obo..oco
+  ........oboooho.
+  ........ooo123o.
+  .......ode11223o
+  ......odeo44444o
+  .....odeo.ogGgo.
+  ....odeo...ogo..
+  ...oaeo.....o...
+  ..odeo..........
+  .odeo...........
+  odeo............
+  .oo.............
+  ................

@@ -1,0 +1,37 @@
+# weapon/tome_mire - Ashen requiem - grey cloth cover with a burnt-away corner, dull gold bell split by an ember crack, mourning ribbon.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: ash.3
+  2: ash.2
+  3: ash.1
+  4: ash.0
+  B: ash.1
+  G: gold.1
+  K: ash.1
+  b: ash.4
+  c: ash.1
+  e: fire.0
+  g: gold.3
+  k: ash.4
+  p: parch.4
+  q: parch.2
+  x: cloth.1
+  z: fire.0
+pixels: |
+  ..oooooooo......
+  .okk11111eooo...
+  .ok22222222epo..
+  .o1222222223pqo.
+  .o1222gG2223pq4o
+  .o122ggGG223pq4o
+  .o122gzgG2b3pq4o
+  .o122ggzGbBcccco
+  .o12gggGzGB3pq4o
+  .o1222222223pq4o
+  .o1222222223pq4o
+  .o1222222223pq4o
+  .ok2222222K3pq4o
+  .okK333333KKq4o.
+  ..o444x4444444o.
+  ...oooxooooooo..

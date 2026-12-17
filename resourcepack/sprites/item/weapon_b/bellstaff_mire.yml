@@ -1,0 +1,31 @@
+# weapon/bellstaff_mire - Ashen hymn bellstaff - charred staff with ember cracks, soot-black bell with a glowing crack that kept its gold lip.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: ash.3
+  2: ash.2
+  3: ash.1
+  4: gold.2
+  a: ash.3
+  b: ash.2
+  c: ash.1
+  e: fire.0
+  h: ash.1
+  k: ash.0
+pixels: |
+  ................
+  ................
+  .........ooooo..
+  ........oabbbco.
+  ........obooho..
+  ........obo1e3o.
+  .......obco12eo.
+  ......obco12233o
+  .....obcoo44444o
+  ....obeo..ookoo.
+  ...obco.....o...
+  ..obco..........
+  .obeo...........
+  obco............
+  .oo.............
+  ................

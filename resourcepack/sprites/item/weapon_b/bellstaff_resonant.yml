@@ -1,0 +1,34 @@
+# weapon/bellstaff_resonant - Resonance bellstaff - gold rod with a cyan inlay, gold crescent hanger crowned by a crystal, cyan crystal bell.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: cyan.4
+  2: cyan.3
+  3: cyan.2
+  4: gold.2
+  5: cyan.5
+  C: cyan.3
+  G: gold.4
+  W: cyan.5
+  b: gold.3
+  c: gold.1
+  h: gold.2
+  k: cyan.2
+  y: gold.2
+pixels: |
+  ...........oWo..
+  ..........oGCho.
+  .........oGoooho
+  ........oGooyooh
+  ........oboooooh
+  ........ooo523oo
+  .......obco123o.
+  ......obco11223o
+  .....obcoo44444o
+  ....obco..ookoo.
+  ...okco.....o...
+  ..obco..........
+  .obco...........
+  obco............
+  .oo.............
+  ................

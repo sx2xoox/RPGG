@@ -18,6 +18,21 @@ Item declaration file::
         display: {...}                   # optional: overrides the model's display block
         oversized_in_gui: false          # optional item-definition flags
         hand_animation_on_swap: true
+      weapon/bow_fields:
+        type: bow                        # flat, parent minecraft:item/bow (vanilla bow hand poses)
+        texture: {sprite: item/weapon/bow_fields}
+        pulling:                         # optional draw states -> <id>_pulling_0..2, driven by the item
+          - {sprite: item/weapon/bow_fields_pulling_0}   # definition (using_item -> use_duration x0.05,
+          - {sprite: item/weapon/bow_fields_pulling_1}   # thresholds 0.65 / 0.9 like vanilla; override
+          - {sprite: item/weapon/bow_fields_pulling_2}   # with pulling_thresholds: [a, b])
+      weapon/glass_tear:
+        type: model
+        model: weapon/glass_tear
+        textures: {"0": {sprite: item/weapon/glass_tear_3d}}
+        pulling: [weapon/glass_tear_pulling_0, weapon/glass_tear_pulling_1, weapon/glass_tear_pulling_2]
+                                         # for type model: Blockbench sources sharing the same textures
+        icon: {sprite: item/weapon/glass_tear}   # optional flat 16x16 icon used in icon_contexts
+        icon_contexts: [gui]             # default [gui]; 3D model everywhere else (hand, ground, frame)
 
 Content references the id (``model: weapon/rustwood_blade``); the plugin sets
 ``item_model = resona:<id>``.
@@ -45,7 +60,9 @@ PARENTS = {
     "generated": "minecraft:item/generated",
     "handheld": "minecraft:item/handheld",
     "handheld_rod": "minecraft:item/handheld_rod",
+    "bow": "minecraft:item/bow",
 }
+PULL_THRESHOLDS = (0.65, 0.9)
 DEF_FLAGS = ("oversized_in_gui", "hand_animation_on_swap", "swap_animation_scale")
 EQUIP_LAYERS = {
     "humanoid": "humanoid",
@@ -95,6 +112,17 @@ def build_items(ctx: BuildContext):
                 model["display"] = d["display"]
             ctx.put_json(model_path, model)
             ctx.add_preview("items", ident, img, type=typ)
+            states = []
+            for n, spec in enumerate(d.get("pulling") or []):
+                simg = ctx.resolve_image(spec, f"{where} pulling {n}")
+                if simg is None:
+                    continue
+                sid = f"{ident}_pulling_{n}"
+                ctx.put_png(ctx.texture_path(NS, f"item/{sid}"), simg)
+                ctx.put_json(f"assets/{NS}/models/item/{sid}.json",
+                             {"parent": f"{NS}:item/{ident}", "textures": {"layer0": f"{NS}:item/{sid}"}})
+                ctx.add_preview("items", sid, simg, type=typ)
+                states.append(f"{NS}:item/{sid}")
         elif typ == "model":
             src_id = d.get("model") or ident
             src = ctx.rp / "models" / f"{src_id}.json"
@@ -107,6 +135,7 @@ def build_items(ctx: BuildContext):
                 ctx.error(f"{where}: {src.name}: invalid JSON: {e}")
                 continue
             model = {k: v for k, v in model.items() if k not in STRIP_MODEL_KEYS}
+            states = []
             tex_map = {}
             for key, spec in (d.get("textures") or {}).items():
                 img = ctx.resolve_image(spec, f"{where} texture '{key}'")
@@ -125,10 +154,64 @@ def build_items(ctx: BuildContext):
                 model["display"] = d["display"]
             _validate_elements(ctx, where, model)
             ctx.put_json(model_path, model)
+            for n, state_src in enumerate(d.get("pulling") or []):
+                sp = ctx.rp / "models" / f"{state_src}.json"
+                if not sp.exists():
+                    ctx.error(f"{where}: missing 3D model resourcepack/models/{state_src}.json (pulling {n})")
+                    continue
+                try:
+                    smodel = json.loads(sp.read_text(encoding="utf-8"))
+                except json.JSONDecodeError as e:
+                    ctx.error(f"{where}: {sp.name}: invalid JSON: {e}")
+                    continue
+                smodel = {k: v for k, v in smodel.items() if k not in STRIP_MODEL_KEYS}
+                smodel["textures"] = dict(tex_map)
+                if d.get("display"):
+                    smodel["display"] = d["display"]
+                _validate_elements(ctx, f"{where} pulling {n}", smodel)
+                sid = f"{ident}_pulling_{n}"
+                ctx.put_json(f"assets/{NS}/models/item/{sid}.json", smodel)
+                states.append(f"{NS}:item/{sid}")
         else:
-            ctx.error(f"{where}: unknown type '{typ}' (generated, handheld, handheld_rod, model)")
+            ctx.error(f"{where}: unknown type '{typ}' (generated, handheld, handheld_rod, bow, model)")
             continue
-        definition = {"model": {"type": "minecraft:model", "model": f"{NS}:item/{ident}"}}
+        root = {"type": "minecraft:model", "model": f"{NS}:item/{ident}"}
+        if d.get("pulling"):
+            if len(states) != 3:
+                ctx.error(f"{where}: pulling needs exactly 3 states (got {len(states)})")
+            else:
+                th = list(d.get("pulling_thresholds") or PULL_THRESHOLDS)
+                root = {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": root,
+                    "on_true": {
+                        "type": "minecraft:range_dispatch",
+                        "property": "minecraft:use_duration",
+                        "scale": 0.05,
+                        "entries": [
+                            {"threshold": th[0], "model": {"type": "minecraft:model", "model": states[1]}},
+                            {"threshold": th[1], "model": {"type": "minecraft:model", "model": states[2]}},
+                        ],
+                        "fallback": {"type": "minecraft:model", "model": states[0]},
+                    },
+                }
+        if d.get("icon"):
+            iimg = ctx.resolve_image(d["icon"], f"{where} icon")
+            if iimg is not None:
+                iid = f"{ident}_icon"
+                ctx.put_png(ctx.texture_path(NS, f"item/{iid}"), iimg)
+                ctx.put_json(f"assets/{NS}/models/item/{iid}.json",
+                             {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{iid}"}})
+                ctx.add_preview("items", iid, iimg, type="icon")
+                root = {
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [{"when": list(d.get("icon_contexts") or ["gui"]),
+                               "model": {"type": "minecraft:model", "model": f"{NS}:item/{iid}"}}],
+                    "fallback": root,
+                }
+        definition = {"model": root}
         for flag in DEF_FLAGS:
             if flag in d:
                 definition[flag] = d[flag]

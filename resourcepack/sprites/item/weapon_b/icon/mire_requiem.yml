@@ -1,0 +1,37 @@
+# weapon/icon/mire_requiem - Mire Requiem (legendary bellhammer) - black iron haft, rusted funeral bell with a small dead bell hanging on a chain.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: rust.3
+  2: rust.2
+  3: rust.1
+  4: ink.3
+  5: ash.3
+  H: ink.3
+  R: rust.1
+  d: rust.2
+  h: ink.5
+  k: ink.4
+  n: ink.4
+  r: rust.0
+  s: rust.2
+  t: leather.1
+  u: leather.0
+  x: ink.5
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o112223o.
+  .......o122223o.
+  .......o122233o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxoono
+  ...otuo....o.ono
+  ..otuo......o1d3
+  .orRo.......o444
+  ohHo.........ooo
+  oso.............
+  .o..............

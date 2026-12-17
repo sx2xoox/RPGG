@@ -1,0 +1,32 @@
+# weapon/bellstaff_belfry - High priest's bellstaff - black iron rod with gold bands, gold belfry roof sheltering a gold bell.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: gold.5
+  2: gold.4
+  3: gold.2
+  4: gold.1
+  G: gold.4
+  H: gold.2
+  b: ink.5
+  c: ink.3
+  g: gold.3
+  h: gold.1
+  k: gold.1
+pixels: |
+  ...........oGo..
+  ..........oGgHo.
+  .........oGgohHo
+  ........oGooHooH
+  ........oboooo.o
+  ........ooo123o.
+  .......obco123o.
+  ......obco11223o
+  .....obcoo44444o
+  ....ogho..ookoo.
+  ...obco.....o...
+  ..obco..........
+  .ogho...........
+  obco............
+  .oo.............
+  ................

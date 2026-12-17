@@ -1,0 +1,34 @@
+# weapon/bellhammer_belfry - Belfry judgment hammer - black iron haft with gold bands, gilded bell with an engraved band and steel crown spike.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: gold.5
+  2: gold.4
+  3: gold.2
+  4: gold.1
+  5: gold.5
+  G: gold.1
+  H: ink.3
+  S: steel.3
+  g: gold.2
+  h: ink.5
+  k: gold.2
+  s: gold.3
+  x: gold.3
+pixels: |
+  .........oSko...
+  .........oSSo...
+  ........o1223o..
+  .......o112223o.
+  .......o122223o.
+  .......oggggG3o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...ogGo....o....
+  ..ohHo..........
+  .ogGo...........
+  ohHo............
+  oso.............
+  .o..............

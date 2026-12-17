@@ -1,0 +1,32 @@
+# weapon/bellhammer_mire - Scorched bellhammer - charred haft, soot-black bell with an ember crack and a chipped gold rim.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: ash.3
+  2: ash.2
+  3: ash.1
+  4: ash.0
+  5: gold.2
+  H: ash.1
+  e: fire.1
+  h: ash.2
+  k: ash.1
+  s: ash.3
+  x: fire.0
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o112223o.
+  .......o122e23o.
+  .......o122e33o.
+  .......o1222e3o.
+  ......o1122233o.
+  .....oh555544o..
+  ....ohHooooxo...
+  ...ohHo....o....
+  ..oheo..........
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

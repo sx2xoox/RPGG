@@ -1,0 +1,34 @@
+# weapon/bellhammer_dunes - Sandglass bellhammer - brass haft with sand cloth, amber sand-glass bell with a white glint and a brass lip.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: parch.4
+  2: parch.3
+  3: gold.3
+  4: bronze.1
+  5: gold.4
+  H: bronze.1
+  h: bronze.2
+  k: gold.3
+  s: gold.3
+  t: parch.3
+  u: parch.2
+  x: gold.2
+  z: frost.2
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o1z2223o.
+  .......o1z2223o.
+  .......o122233o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...ohHo....o....
+  ..otuo..........
+  .otuo...........
+  ohHo............
+  oso.............
+  .o..............

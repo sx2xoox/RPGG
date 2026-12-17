@@ -1,0 +1,31 @@
+# weapon/bellstaff_rustwood - Rust-iron bellstaff - toothed iron branch, cog joint with a spark, squat corroded bell.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: rust.3
+  2: rust.2
+  3: rust.1
+  4: rust.0
+  Y: gold.5
+  a: rust.3
+  b: rust.2
+  c: rust.1
+  h: rust.0
+  k: ash.1
+pixels: |
+  .........o.o....
+  ........oaoaoo..
+  .......oaaYbbco.
+  ........obcoho..
+  ........oboooo..
+  ........ooo123o.
+  .......obc12223o
+  .....oobco12233o
+  ....oabcoo44444o
+  ....obco..ookoo.
+  ..oobco.....o...
+  .oabco..........
+  .obco...........
+  obco............
+  .oo.............
+  ................

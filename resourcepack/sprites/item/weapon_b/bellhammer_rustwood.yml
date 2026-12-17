@@ -1,0 +1,32 @@
+# weapon/bellhammer_rustwood - Rust-iron bellhammer - iron haft, corroded bell streaked with rust runs.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: rust.3
+  2: rust.2
+  3: rust.1
+  4: rust.0
+  5: rust.3
+  H: steel.0
+  h: steel.1
+  k: steel.1
+  r: rust.0
+  s: rust.1
+  x: ash.2
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o1r2223o.
+  .......o122223o.
+  .......o1222r3o.
+  .......o1222r3o.
+  ......o112223r4o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...ohHo....o....
+  ..ohHo..........
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

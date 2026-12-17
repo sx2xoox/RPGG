@@ -1,0 +1,33 @@
+# weapon/staff_dunes - Prism staff - brass rod with sand-cloth grip, gold claw holding a long glass prism that splits light.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  W: frost.2
+  b: bronze.2
+  c: bronze.1
+  d: gold.3
+  g: gold.4
+  h: gold.2
+  k: cyan.3
+  m: lightning.1
+  n: fire.1
+  t: parch.3
+  u: parch.2
+  w: frost.1
+pixels: |
+  .............o..
+  ............oWo.
+  ...........oWwko
+  ..........oWwkmo
+  .........oWwkmno
+  ........ogwkmno.
+  .......oghgdoo..
+  ......obcooo....
+  .....obco.......
+  ....obco........
+  ...otuo.........
+  ..otuo..........
+  .obco...........
+  obco............
+  .oo.............
+  ................

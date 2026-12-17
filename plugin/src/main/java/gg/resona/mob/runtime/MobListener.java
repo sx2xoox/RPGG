@@ -89,7 +89,16 @@ public final class MobListener implements Listener {
         if (m == null) return;
         LivingEntity target = e.getTarget();
         if (e.getReason() == EntityTargetEvent.TargetReason.CUSTOM) {
-            if (target != null && !(target instanceof Player)) e.setCancelled(true);
+            if (target != null && (!(target instanceof Player) || m.evading)) {
+                e.setCancelled(true); // never re-aimed mid leash reset (it walks home invulnerable)
+                return;
+            }
+            // Plugin-forced target (class taunt, scripts): the brain must follow it, otherwise its next think re-aims
+            // the mob at its old target (and non-vanilla attackers never look at the vanilla target at all). The
+            // brain's own setTarget calls already point m.target at the player, so this never re-enters.
+            if (target instanceof Player p && m.target != p && !m.evading && engine.validTarget(p)) {
+                engine.brain.engage(m, p, MobRuntime.now(), false);
+            }
             return;
         }
         if (target == null) {

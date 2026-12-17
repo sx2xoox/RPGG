@@ -1,0 +1,29 @@
+# weapon/staff_belfry - Order of Hush staff - black iron rod with gold bands, gold diamond sceptre around a violet hush gem.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  G: gold.4
+  H: gold.2
+  V: vio.4
+  b: ink.5
+  c: ink.3
+  g: gold.3
+  h: gold.1
+  v: vio.3
+pixels: |
+  ...........oGo..
+  ..........oGgHo.
+  .........oGvVhHo
+  ........oGgVvVhH
+  .........ogvVhHo
+  ........obbgHho.
+  .......ooobcHo..
+  ......obcoooo...
+  .....obco.......
+  ....ogho........
+  ...obco.........
+  ..obco..........
+  .ogho...........
+  obco............
+  .oo.............
+  ................

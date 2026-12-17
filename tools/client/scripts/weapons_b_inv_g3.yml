@@ -1,0 +1,56 @@
+# Weapons batch B - inventory icons at GUI scale 3 (all 33 flat icons + 8 legendary icons across two fills).
+name: weapons_b/inv_g3
+client: {size: 1280x720, gui_scale: 3, install_pack: yes, render_distance: 4, username: ResonaArtQA}
+server:
+  op: true
+  setup: ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear"]
+steps:
+  - wait_join: 300
+  - wait: 6
+  - click: {button: left, x: 640, y: 344}   # respawn if dead
+  - wait: 2
+  - click: {button: left, x: 532, y: 226}   # character I
+  - wait: 2
+  - click: {button: left, x: 640, y: 370}   # start
+  - wait: 6
+  - server: ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
+  - wait_world: 180
+  - click: {button: left, x: 640, y: 344}   # respawn if the saved position was in the void
+  - wait: 3
+  - server: ["spreadplayers 0 0 0 1 false {player}", "gamemode creative {player}"]
+  - wait: 4
+  - server: ["rpgitem give {player} staff_fields", "rpgitem give {player} bellstaff_fields", "rpgitem give {player} bellhammer_fields", "rpgitem give {player} tome_fields", "rpgitem give {player} staff_deep", "rpgitem give {player} bellstaff_resonant", "rpgitem give {player} bellhammer_belfry", "rpgitem give {player} tome_resonant", "rpgitem give {player} resonant_quiver"]
+  - wait: 2
+  - server: ["rpgitem give {player} staff_rustwood", "rpgitem give {player} staff_dunes", "rpgitem give {player} staff_tundra", "rpgitem give {player} staff_mire", "rpgitem give {player} staff_belfry", "rpgitem give {player} staff_resonant", "rpgitem give {player} bellstaff_rustwood", "rpgitem give {player} bellstaff_dunes", "rpgitem give {player} bellstaff_tundra", "rpgitem give {player} bellstaff_mire", "rpgitem give {player} bellstaff_deep", "rpgitem give {player} bellstaff_belfry"]
+  - wait: 2
+  - server: ["rpgitem give {player} bellhammer_rustwood", "rpgitem give {player} bellhammer_dunes", "rpgitem give {player} bellhammer_tundra", "rpgitem give {player} bellhammer_mire", "rpgitem give {player} bellhammer_deep", "rpgitem give {player} bellhammer_resonant", "rpgitem give {player} tome_rustwood", "rpgitem give {player} tome_dunes", "rpgitem give {player} tome_tundra", "rpgitem give {player} tome_mire", "rpgitem give {player} tome_deep", "rpgitem give {player} tome_belfry"]
+  - wait: 2
+  - server: ["gamemode survival {player}", "effect give {player} resistance 9999 4 true", "effect give {player} regeneration 9999 4 true"]
+  - wait: 2
+  - key: e
+  - wait: 2
+  - move: [8, 8]
+  - screenshot: inventory_family_g3
+  - move: [423, 561]
+  - wait: 1
+  - screenshot: tooltip_family_g3
+  - key: Escape
+  - wait: 1
+  - server: ["gamemode creative {player}"]
+  - server: ["clear {player}"]
+  - wait: 1
+  - server: ["rpgitem give {player} prism_heart", "rpgitem give {player} ashen_hymn", "rpgitem give {player} eye_of_hollow", "rpgitem give {player} prism_sage_weapon", "rpgitem give {player} dawn_bell", "rpgitem give {player} mire_requiem", "rpgitem give {player} last_toll", "rpgitem give {player} ashen_choir_weapon"]
+  - wait: 2
+  - server: ["gamemode survival {player}", "effect give {player} resistance 9999 4 true", "effect give {player} regeneration 9999 4 true"]
+  - wait: 2
+  - key: e
+  - wait: 2
+  - move: [8, 8]
+  - screenshot: inventory_legend_g3
+  - move: [423, 561]
+  - wait: 1
+  - screenshot: tooltip_legend_g3
+  - key: Escape
+  - wait: 1
+  - server: ["gamemode creative {player}"]
+  - server: ["clear {player}", "gamemode creative {player}", "effect clear {player}"]

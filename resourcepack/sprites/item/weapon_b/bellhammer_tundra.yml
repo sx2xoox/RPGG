@@ -1,0 +1,32 @@
+# weapon/bellhammer_tundra - Frostbell hammer - frost-steel haft, ice-blue bell under a snow cap with icicles off the rim.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: frost.2
+  2: frost.1
+  3: frost.0
+  4: cyan.1
+  5: frost.2
+  H: steel.1
+  h: steel.2
+  i: frost.1
+  s: frost.1
+  w: frost.2
+  x: frost.1
+pixels: |
+  ..........oo....
+  .........owwo...
+  ........owwwwo..
+  .......ow12223o.
+  .......o122223o.
+  .......o122233o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...ohHooio.ooio.
+  ..ohHo..o....o..
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

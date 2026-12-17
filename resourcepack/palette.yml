@@ -39,3 +39,5 @@ material:
   wood:    ["#2b1b11", "#583821", "#895d37", "#b98a58"]
   leather: ["#2e1913", "#5c3323", "#8e593b", "#c08b63"]
   cloth:   ["#361a22", "#6b323e", "#a5525b", "#d98f8a"]
+  rust:    ["#33170e", "#6e2d12", "#ad5220", "#e08a45"]                                    # corroded iron (Rustwood, mire bells)
+  ash:     ["#1c1719", "#383032", "#5d5452", "#8c827b", "#c2b8ad"]                         # charred wood / soot / ash (Ashen Mire)

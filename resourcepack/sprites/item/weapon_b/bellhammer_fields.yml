@@ -1,0 +1,33 @@
+# weapon/bellhammer_fields - Novice cantor's bellhammer - ash-wood haft with a twine wrap, plain bronze bell head.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: bronze.3
+  2: bronze.2
+  3: bronze.1
+  4: bronze.0
+  5: gold.4
+  H: wood.1
+  h: wood.2
+  k: bronze.1
+  s: steel.2
+  t: parch.3
+  u: parch.1
+  x: steel.1
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o112223o.
+  .......o122223o.
+  .......o122233o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...otuo....o....
+  ..otuo..........
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

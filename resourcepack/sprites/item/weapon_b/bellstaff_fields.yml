@@ -1,0 +1,32 @@
+# weapon/bellstaff_fields - Novice cantor's bellstaff - ash-wood staff bent into a hanger, twine grip, small bronze bell.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: bronze.3
+  2: bronze.2
+  3: bronze.1
+  4: bronze.0
+  a: wood.3
+  b: wood.2
+  c: wood.1
+  h: steel.2
+  k: steel.1
+  t: parch.3
+  u: parch.1
+pixels: |
+  ................
+  ...........o....
+  .........ooaoo..
+  ........oabbbco.
+  ........oboohoco
+  ........obo123o.
+  .......obco123o.
+  ......obco11223o
+  .....obcoo44444o
+  ....obco..ookoo.
+  ...otuo.....o...
+  ..otuo..........
+  .obco...........
+  obco............
+  .oo.............
+  ................

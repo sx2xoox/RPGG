@@ -1,0 +1,35 @@
+# weapon/icon/last_toll - Last Toll (legendary bellhammer) - black iron and gold haft, great gilded bell split by a glowing resonance crack.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: gold.5
+  2: gold.4
+  3: gold.2
+  4: gold.1
+  5: gold.5
+  C: cyan.5
+  G: gold.2
+  H: ink.3
+  c: cyan.4
+  g: gold.4
+  h: ink.5
+  k: gold.3
+  s: gold.4
+  x: ink.5
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o11C223o.
+  ......o112C2233o
+  ......o11C22233o
+  ......o1C222233o
+  ......o1c222233o
+  .....o11c2222334
+  ....oh5555544444
+  ...ohHooooxooooo
+  ..ohHo....o.....
+  .ogGo...........
+  ohHo............
+  oso.............
+  .o..............

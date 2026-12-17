@@ -1,0 +1,32 @@
+# weapon/bellhammer_deep - Void-echo bellhammer - void-steel haft, violet bell whose mouth spills a band of void light.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: vio.3
+  2: vio.2
+  3: vio.1
+  4: vio.0
+  5: vio.4
+  H: vio.0
+  V: void.2
+  h: vio.1
+  k: vio.1
+  s: vio.2
+  v: void.1
+pixels: |
+  ..........oo....
+  .........okko...
+  ........o1223o..
+  .......o112223o.
+  .......o122223o.
+  .......o122233o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHoovvVvoo.
+  ...ohHo..oooo...
+  ..ohHo..........
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

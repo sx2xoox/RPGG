@@ -1,0 +1,105 @@
+# Weapons batch B - band families (staff, bellstaff, bellhammer, tome) + resonant_quiver: held poses, inventory, tooltip.
+name: weapons_b/family
+client: {size: 1280x720, gui_scale: 2, install_pack: yes, render_distance: 4, username: ResonaArtQA}
+server:
+  op: true
+  setup: ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear"]
+steps:
+  - wait_join: 300
+  - wait: 6
+  - click: {button: left, x: 640, y: 344}   # respawn if dead
+  - wait: 2
+  - click: {button: left, x: 532, y: 226}   # character I
+  - wait: 2
+  - click: {button: left, x: 640, y: 370}   # start
+  - wait: 6
+  - server: ["gamemode creative {player}", "clear {player}", "time set noon", "weather clear", "effect give {player} night_vision 9999 0 true"]
+  - wait_world: 180
+  - click: {button: left, x: 640, y: 344}   # respawn if the saved position was in the void
+  - wait: 3
+  - server: ["spreadplayers 0 0 0 1 false {player}", "gamemode creative {player}"]
+  - wait: 4
+  - server: ["rpgitem give {player} staff_fields", "rpgitem give {player} bellstaff_fields", "rpgitem give {player} bellhammer_fields", "rpgitem give {player} tome_fields", "rpgitem give {player} staff_deep", "rpgitem give {player} bellstaff_resonant", "rpgitem give {player} bellhammer_belfry", "rpgitem give {player} tome_resonant", "rpgitem give {player} resonant_quiver"]
+  - wait: 2
+  - server: ["rpgitem give {player} staff_rustwood", "rpgitem give {player} staff_dunes", "rpgitem give {player} staff_tundra", "rpgitem give {player} staff_mire", "rpgitem give {player} staff_belfry", "rpgitem give {player} staff_resonant", "rpgitem give {player} bellstaff_rustwood", "rpgitem give {player} bellstaff_dunes", "rpgitem give {player} bellstaff_tundra", "rpgitem give {player} bellstaff_mire", "rpgitem give {player} bellstaff_deep", "rpgitem give {player} bellstaff_belfry"]
+  - wait: 2
+  - server: ["rpgitem give {player} bellhammer_rustwood", "rpgitem give {player} bellhammer_dunes", "rpgitem give {player} bellhammer_tundra", "rpgitem give {player} bellhammer_mire", "rpgitem give {player} bellhammer_deep", "rpgitem give {player} bellhammer_resonant", "rpgitem give {player} tome_rustwood", "rpgitem give {player} tome_dunes", "rpgitem give {player} tome_tundra", "rpgitem give {player} tome_mire", "rpgitem give {player} tome_deep", "rpgitem give {player} tome_belfry"]
+  - wait: 2
+  - look: [0, 10]
+  - key: "1"
+  - wait: 2
+  - screenshot: fp_staff_fields
+  - key: "2"
+  - wait: 2
+  - screenshot: fp_bellstaff_fields
+  - key: "3"
+  - wait: 2
+  - screenshot: fp_bellhammer_fields
+  - key: "4"
+  - wait: 2
+  - screenshot: fp_tome_fields
+  - key: "5"
+  - wait: 2
+  - screenshot: fp_staff_deep
+  - key: "6"
+  - wait: 2
+  - screenshot: fp_bellstaff_resonant
+  - key: "7"
+  - wait: 2
+  - screenshot: fp_bellhammer_belfry
+  - key: "8"
+  - wait: 2
+  - screenshot: fp_tome_resonant
+  - key: F5
+  - key: F5
+  - wait: 1
+  - key: "1"
+  - wait: 2
+  - screenshot: tpf_staff_fields
+  - key: "2"
+  - wait: 2
+  - screenshot: tpf_bellstaff_fields
+  - key: "3"
+  - wait: 2
+  - screenshot: tpf_bellhammer_fields
+  - key: "4"
+  - wait: 2
+  - screenshot: tpf_tome_fields
+  - key: "5"
+  - wait: 2
+  - screenshot: tpf_staff_deep
+  - key: "6"
+  - wait: 2
+  - screenshot: tpf_bellstaff_resonant
+  - key: "7"
+  - wait: 2
+  - screenshot: tpf_bellhammer_belfry
+  - key: "8"
+  - wait: 2
+  - screenshot: tpf_tome_resonant
+  - key: F5
+  - wait: 1
+  - server: ["gamemode survival {player}", "effect give {player} resistance 9999 4 true", "effect give {player} regeneration 9999 4 true"]
+  - wait: 2
+  - key: e
+  - wait: 2
+  - move: [8, 8]
+  - screenshot: inventory_family
+  - move: [496, 494]
+  - wait: 1
+  - screenshot: tooltip_family
+  - key: Escape
+  - wait: 1
+  - server: ["gamemode creative {player}"]
+  - look: [0, 60]
+  - key: "1"
+  - key: q
+  - key: "2"
+  - key: q
+  - key: "3"
+  - key: q
+  - key: "4"
+  - key: q
+  - wait: 3
+  - screenshot: ground
+  - server: ["clear {player}", "kill @e[type=item]", "gamemode creative {player}", "effect clear {player}"]

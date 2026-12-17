@@ -32,7 +32,7 @@
 | core | `currency` 2색 = `Palette.GOLD`, `Palette.SHARD` | 화폐 텍스트 색(아이콘은 `gold`/`cyan` 램프로 그린다) |
 | rarity | `common…mythic`, `set` 4단 (`.2` = `Palette.<RARITY>`) | 희귀도: 툴팁 테두리, 아이템 이름, 보석, 드롭 연출 |
 | element | `physical, fire, frost, lightning, void, holy` 3단 (`.1` = `Palette.<ELEMENT>`) | 원소 아이콘·피해 숫자·이펙트 |
-| material | `steel, bronze, wood, leather, cloth` 4단 (+ `crystal` = `cyan` 별칭) | 아이템·방어구 재질 |
+| material | `steel, bronze, wood, leather, cloth, rust` 4단, `ash` 5단 (+ `crystal` = `cyan` 별칭) | 아이템·방어구 재질. `rust` = 부식 철(녹슨 숲·늪의 종), `ash` = 그을린 나무·그을음·재(잿빛 늪) |
 
 규칙
 - 스프라이트와 생성기는 팔레트 색만 쓴다. 빌드가 팔레트 밖 색을 경고한다(알파는 자유).

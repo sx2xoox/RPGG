@@ -1,0 +1,29 @@
+# weapon/staff_deep - Abyss priest's staff - void-steel rod, thorned hollow ring (a pocket of the Deep) with a void glint inside.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  0: vio.0
+  R: void.2
+  a: vio.3
+  b: vio.2
+  c: vio.1
+  d: vio.1
+  e: vio.0
+  v: vio.2
+pixels: |
+  ........oaoooco.
+  .........obbco.o
+  ........ob000coc
+  .......oab0R0cco
+  ........ob0Rvco.
+  ........obbccco.
+  .......oodeooco.
+  ......odeoo..o..
+  .....odeo.......
+  ....odeo........
+  ...oaeo.........
+  ..odeo..........
+  .odeo...........
+  odeo............
+  .oo.............
+  ................

@@ -33,6 +33,19 @@ def _model_exists(ctx: BuildContext, ref: str) -> bool:
     return ns == "minecraft"
 
 
+def _definition_models(node):
+    """Every model reference inside an item-definition tree (model / condition / select / range_dispatch)."""
+    if isinstance(node, dict):
+        if node.get("type") in ("minecraft:model", "model") and isinstance(node.get("model"), str):
+            yield node["model"]
+        for k, v in node.items():
+            if k != "model" or not isinstance(v, str):
+                yield from _definition_models(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _definition_models(v)
+
+
 def validate(ctx: BuildContext):
     # 1. every JSON output parses; collect parsed objects
     parsed = {}
@@ -68,9 +81,9 @@ def validate(ctx: BuildContext):
     # 4. item definitions -> models -> textures
     for path, obj in parsed.items():
         if re.match(rf"^assets/{NS}/items/.+\.json$", path):
-            ref = obj.get("model", {}).get("model")
-            if ref and not _model_exists(ctx, ref):
-                ctx.error(f"{path}: model '{ref}' missing")
+            for ref in _definition_models(obj.get("model", {})):
+                if not _model_exists(ctx, ref):
+                    ctx.error(f"{path}: model '{ref}' missing")
         if re.match(r"^assets/[^/]+/models/.+\.json$", path):
             parent = obj.get("parent")
             if parent and not parent.startswith("builtin/") and not _model_exists(ctx, parent):

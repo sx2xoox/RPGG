@@ -1,0 +1,36 @@
+# weapon/icon/ashen_choir_weapon - Ashen Choir bellhammer (set) - soot-steel bell with a white-gold band and a holy flame at the crown.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: ash.3
+  2: ash.2
+  3: ash.1
+  4: gold.2
+  5: holy.1
+  G: holy.1
+  H: ash.1
+  Y: holy.2
+  h: ash.2
+  k: ash.1
+  s: ash.3
+  t: parch.4
+  u: parch.2
+  x: gold.3
+  y: holy.1
+pixels: |
+  .........oyo....
+  ........oyYyo...
+  .........okko...
+  ........o1223o..
+  .......o122223o.
+  .......oGGGGG4o.
+  .......o122233o.
+  ......o11222334o
+  .....oh55554444o
+  ....ohHooooxooo.
+  ...otuo....o....
+  ..otuo..........
+  .ohHo...........
+  ohHo............
+  oso.............
+  .o..............

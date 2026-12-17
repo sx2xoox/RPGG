@@ -1,0 +1,33 @@
+# weapon/bellstaff_dunes - Sandglass bellstaff - brass rod and hanger with a sand-cloth tassel, sky-glazed glass bell on a brass lip.
+# 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
+keys:
+  o: ink.1
+  1: frost.2
+  2: frost.1
+  3: frost.0
+  4: gold.3
+  5: parch.5
+  a: gold.4
+  b: bronze.2
+  c: bronze.1
+  h: gold.3
+  k: gold.2
+  t: parch.3
+  u: parch.1
+pixels: |
+  ................
+  ...........o....
+  .........ooaooo.
+  ........oabbbcto
+  ........oboohouo
+  ........obo523to
+  .......obco123o.
+  ......obco11223o
+  .....obcoo44444o
+  ....obco..ookoo.
+  ...otuo.....o...
+  ..otuo..........
+  .obco...........
+  obco............
+  .oo.............
+  ................
