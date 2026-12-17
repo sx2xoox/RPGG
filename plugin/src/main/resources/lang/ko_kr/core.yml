@@ -49,3 +49,8 @@ stat:
   xp_bonus: 경험치 보너스
   gold_bonus: 골드 보너스
   item_find: 아이템 발견
+currency:
+  gold: 골드
+  shard: 공명편
+  bounty_token: 의뢰 증표
+  rift_crystal: 균열 결정

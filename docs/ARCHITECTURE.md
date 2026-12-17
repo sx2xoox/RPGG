@@ -12,7 +12,7 @@
 
 | 모듈 | 공개 서비스(예정) |
 |---|---|
-| core (`core`, `data`, `profile`, `stat`, `ui.menu`) | `Database`, `ContentManager`, `SessionRegistry`, `ProfileService`, `StatService`, `LevelService`, `AttributeService`, `MenuService`, `CommandRegistry` |
+| core (`core`, `data`, `profile`, `stat`, `ui.menu`) | `Database`, `ContentManager`, `SessionRegistry`, `ProfileService`, `StatService`, `LevelService`, `AttributeService`, `MenuService`, `CommandRegistry`, `WalletService`(화폐, `core.economy`) |
 | pack | `PackService` |
 | hud | `HudService` |
 | item | `ItemService` |
@@ -20,7 +20,7 @@
 | mob | `MobService` |
 | zone | `ZoneService`, `WaystoneService` |
 | clazz | `ClassService`, `SkillService` |
-| economy | `WalletService`, `ShopService`, `BankService`, `MailService`, `MarketService` |
+| economy | `ShopService`, `BankService`, `MailService`, `MarketService` |
 | npc | `NpcService`, `DialogueService` |
 | quest | `QuestService` |
 | profession | `ProfessionService` |

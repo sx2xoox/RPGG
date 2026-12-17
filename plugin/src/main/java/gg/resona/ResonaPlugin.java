@@ -86,6 +86,7 @@ public final class ResonaPlugin extends JavaPlugin {
         services.register(ProfileService.class, profiles);
         services.register(MenuService.class, menus);
         services.register(CommandRegistry.class, commands);
+        services.register(gg.resona.core.economy.WalletService.class, new gg.resona.core.economy.WalletService(getLogger()));
 
         try {
             profiles.start();
