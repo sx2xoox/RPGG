@@ -23,6 +23,8 @@ public final class Surface {
         public int roadClass;
         public double roadD, roadHalf;
         public boolean roadSpan;
+        /** Inside a lake outline (islets and bars included). */
+        public boolean inLake;
         public int region;
         public double coast;
         public double craterR;
@@ -94,7 +96,8 @@ public final class Surface {
     // ------------------------------------------------------------------ roads
 
     private Material road(Ctx c) {
-        if (c.roadClass == 0 || c.roadSpan || c.water != TerrainModel.NONE) return null;
+        // no road paint on lake islets (a road that runs into a lake ends at a ferry; its line showed as gravel scraps)
+        if (c.roadClass == 0 || c.roadSpan || c.inLake || c.water != TerrainModel.NONE) return null;
         double d = c.roadD, hw = c.roadHalf;
         if (d > hw + 0.5) return null;
         // only materials outside #minecraft:dirt, so vanilla trees and grass patches never root on the road

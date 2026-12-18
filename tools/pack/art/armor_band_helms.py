@@ -47,7 +47,7 @@ P = {
         "B": "bronze.3", "C": "bronze.2", "D": "bronze.1", "E": "bronze.0",
         "a": "xp.1", "b": "xp.0", "c": "ink.3",
         "x": "bronze.3", "y": "bronze.2", "z": "bronze.1",
-        "L": "wood.3", "M": "wood.2", "N": "wood.1", "O": "wood.0",
+        "L": "wood.2", "M": "wood.1", "N": "wood.0", "O": "ink.2",
         "p": "xp.1", "q": "xp.0", "r": "ink.4", "s": "ink.3",
         "5": "rust.2", "6": "rust.1", "7": "cloth.0", "8": "rust.0", "9": "ink.2",
         "A": "wood.3", "G": "wood.2", "H": "wood.1", "J": "wood.0",
@@ -62,7 +62,8 @@ P = {
         "p": "leather.2", "q": "leather.1", "r": "leather.0", "s": "ink.3",
         "5": "parch.5", "6": "parch.4", "7": "parch.3", "8": "parch.2", "9": "parch.1",
         "A": "gold.4", "G": "gold.3", "H": "gold.2", "J": "gold.1",
-        "F": "cyan.4", "T": "cyan.3", "U": "cyan.2"}),
+        "F": "cyan.4", "T": "cyan.3", "U": "cyan.2",
+        "V": "cyan.2", "X": "cyan.1", "Y": "cyan.0"}),      # V X Y: the indigo-teal face veil (light hood)
     # ash mire: soot steel, ember light in every crack, charred maroon cloth, small gold bells
     "mire": K(INK, {
         "w": "ash.4", "1": "ash.3", "2": "ash.2", "3": "ash.1", "4": "ash.0",
@@ -443,9 +444,9 @@ def heavy_mire():
         32222223
         3zyxxyz3
         33322333
-        3k3k2333
-        33k32333
-        3k3k2333
+        3kk32333
+        33332333
+        3kk32333
         43333334
     """, k)
     side = drawn("""
@@ -892,7 +893,7 @@ def hood(band, k=None, ident=None, feature=None, fur=None):
     whose loose end falls over the wearer's right shoulder instead (an even cloth ring reads as a frame).
         fields     green wool hood, tan leather collar, a white feather tucked on the left
         rustwood   bark-leather hood, moss scarf, a bronze clasp at the throat
-        dunes      sand-cloth hood, a brown face veil to the eyes, a gold coin band on the brow
+        dunes      sand-cloth hood, an indigo-teal face veil to the nose, a gold coin band on the brow
         mire       soot hood, ragged moss frame and ruff (cut hem)
         deep       violet hood, ink wrap collar, the tail split into two tentacles with void-lit tips
         belfry     black leather hood, a crimson scarf
@@ -1019,8 +1020,9 @@ def hood(band, k=None, ident=None, feature=None, fur=None):
     elif feat == "clasp":
         box(m, k, (7, 3.5, 3), (9, 5, 3.5), "clasp", north="xy\nyz", up="xy", down="zz", east="y\nz", west="x\ny")
     elif feat == "veil":
-        # brown face veil up to the nose, gold coin band across the brow (one continuous strip)
-        box(m, k, (5, 4, 3.5), (11, 7, 3.75), "veil", north="qrqqrq\nrqrrqr\nrrrrrr", up="qqqqqq", down="rrrrrr")
+        # indigo-teal face veil up to the nose (the glass colour), gold coin band across the brow (one continuous
+        # strip). A brown veil on the sand hood read as a beard, its lighter checks as whiskers (critique).
+        box(m, k, (5, 4, 3.5), (11, 7, 3.75), "veil", north="VVVXVV\nXXVXXX\nYYXYYY", up="VVVVVV", down="YYYYYY")
         box(m, k, (4.5, 10.5, 3), (11.5, 11, 3.25), "coins", north="BCBCBCB", up="BBBBBBB", down="DDDDDDD")
     elif feat == "crystal":
         box(m, k, (7.25, 3.25, 3), (8.75, 5, 3.5), "crystal", north="Tx\nxy", up="Tx", down="yy", east="x\ny",
@@ -1091,7 +1093,9 @@ def cowl(band, k=None, ident=None, opts=None):
                  "up": drawn("66666666\n55555555", k), "down": drawn("kkkkkkkk\niiiiiiii", k),
                  "east": drawn("56", k), "west": drawn("65", k)})
     for x0, nm in ((4, "jamb_r"), (11, "jamb_l")):
-        inner = "i6\ni6\ni7\ni7\ni7\ni8" if nm == "jamb_r" else "6i\n6i\n7i\n7i\n7i\n8i"
+        # the inner wall in the cloth's own shadow tone (ink read as a hard black bar beside the face on the
+        # pale dunes / prism cowls; critique)
+        inner = "96\n96\n97\n97\n97\n98" if nm == "jamb_r" else "69\n69\n79\n79\n79\n89"
         outer = "66\n66\n77\n77\n77\n88"
         m.add((x0, 4, 2.5), (x0 + 1, 10, 4), name=nm,
               faces={"north": drawn("6\n6\n7\n7\n7\n8", k), "east": drawn(inner if nm == "jamb_r" else outer, k),
@@ -1175,7 +1179,7 @@ def cowl(band, k=None, ident=None, opts=None):
 # ============================================================================ sets
 def set_bellwarden():
     """Bellwarden's oath (heavy set): a bright-steel great helm with the set's teal enamel brow band, the
-    cracked gold bell in relief on the face (the set's mark on every piece), and a small gold bell hanging
+    gold bell in relief on the brow band (the set's mark on every piece), and a small gold bell hanging
     in a gold yoke on top. The cantor's helm IS a bell; this one carries one."""
     k = PS["bellwarden_oath"]
     m = Model("armor/bellwarden_oath_helmet")
@@ -1212,8 +1216,9 @@ def set_bellwarden():
         2222222
     """, back="2222222")
     # the cracked bell in relief on the face
-    box(m, k, (6.5, 4.5, 3.5), (9.5, 7.5, 4), "bell", north="_C_\nBkD\nCkE", up="_C_", down="DEE",
-        east="C\nD\nE", west="C\nC\nD")
+    # (on the face, under the slit, the bell with its dark crack read as a keyhole: art-director critique)
+    box(m, k, (6.5, 9.5, 3.5), (9.5, 12.5, 4), "bell", north="_B_\nBCD\nDEE", up="_B_", down="DEE",
+        east="B\nC\nE", west="B\nC\nD")
     # gorget: teal enamel ring with a gold edge
     m.add((3.5, 3, 3.5), (12.5, 4.5, 12.5), name="gorget",
           faces={"north": drawn("DCCCBCCCD\nbbbabbbbb", k), "south": drawn("DCCCCCCCD\nbbbbbbbbb", k),
@@ -1226,30 +1231,32 @@ def set_bellwarden():
         up="BC\nCD")
     box(m, k, (7.5, 15, 7.75), (8.5, 15.75, 8.25), "fbell_canon", north="B", south="D", east="C", west="B", up="B")
     m.display = HEAD_DISPLAY
-    return m, ("Bellwarden's oath helm (set): bright steel great helm, teal enamel brow band and gorget, the cracked "
-               "gold bell in relief on the face, a small gold bell hanging in a yoke on the crown.")
+    return m, ("Bellwarden's oath helm (set): bright steel great helm, teal enamel brow band and gorget, the gold bell "
+               "in relief on the brow band, a small gold bell hanging in a yoke on the crown.")
 
 
 def set_ashen_choir():
-    """Ashen choir (heavy set): soot steel with the choir's white gold. The visor is a rank of organ pipes
-    standing proud of a black grille, tallest in the middle (each pipe lit at the top with a dark mouth near
-    its foot), and a sacred flame burns on the crown (white gold, light-emitting so it reads at night)."""
+    """Ashen choir (heavy set): soot steel with the choir's white gold. A closed great helm with one sight slit
+    and a plain face; the choir's mark stands on the crown: a transverse rank of five gilt organ pipes on a gold
+    rail, tallest in the middle (a pipe-organ front seen from ahead, a thin fin from the side), and the sacred
+    flame burns out of the centre pipe (light-emitting so it reads at night). The first version put the pipes
+    over the face on a black grille: from the front that read as a row of teeth (art-director critique)."""
     k = PS["ashen_choir"]
     m = Model("armor/ashen_choir_helmet")
     front = drawn("""
         21111112
         32222223
-        34444443
-        34444443
-        34444443
-        34444443
+        3kkkkkk3
+        32222223
+        32222223
+        33222233
         33333333
         43333334
     """, k)
     side = drawn("""
         21111112
         32222222
-        32222222
+        3k222222
         32222223
         33222223
         33322233
@@ -1268,29 +1275,26 @@ def set_ashen_choir():
         1222221
         2222222
     """, back="2222222")
-    # organ pipes standing on a rail, tallest in the middle, gold bodies lit at the top, a dark mouth near the
-    # foot. They run up over the eyes so the face reads as an organ front (short white bars under a dark band
-    # read as teeth).
-    for i, (x0, top) in enumerate(((5, 9), (6.25, 10), (7.5, 11.5), (8.75, 10), (10, 9))):
-        n = int(-(-(top - 5) // 1))
-        rows = ["C"] + ["D"] * (n - 3) + ["k", "E"]
-        box(m, k, (x0, 5, 3.25), (x0 + 1, top, 3.75), f"pipe{i}", north="\n".join(rows), up="B",
-            east="\n".join(["D"] * n), west="\n".join(["D"] * n), down="E")
-    box(m, k, (4.5, 4.5, 3.25), (11.5, 5, 3.75), "pipe_rail", north="DDDDDDD", up="CCCCCCC", down="EEEEEEE")
-    # sacred flame on the crown
-    m.add((7, 13, 7), (9, 14, 9), name="flame_cup",
-          faces={"north": drawn("CD", k), "south": drawn("DE", k), "east": drawn("CD", k), "west": drawn("CD", k),
-                 "up": drawn("yz\nzz", k)})
-    for i, (a, b2, y0, y1, faces) in enumerate((
-            (7.25, 8.75, 14, 15.5, ("yz\nyz", "y")), (7.5, 8.5, 15.5, 16.5, ("x", "x")),
-            (7.75, 8.25, 16.5, 17.5, ("x", "x")))):
-        nt, up = faces
+    # white-gold brow line over the slit: the choir metal on the face, one continuous strip
+    box(m, k, (4, 10.5, 3.75), (12, 11, 4), "brow", north="DDDDDDDD", up="CCCCCCCC", down="EEEEEEEE")
+    # the organ front: a gold rail across the crown and five pipes standing on it
+    box(m, k, (4.5, 13, 7.25), (11.5, 13.5, 8.75), "pipe_rail", north="DDDDDDD", south="EEEEEEE",
+        east="DE", west="DE", up="CCCCCCC\nDDDDDDD", down="EEEEEEE\nEEEEEEE")
+    for i, (x0, top) in enumerate(((4.75, 15), (6.125, 16.5), (7.5, 18), (8.875, 16.5), (10.25, 15))):
+        n = int(-(-(top - 13.5) // 1))
+        # gilt bodies, no bright cap (white tops read as candle flames); the open pipe end is dark from above
+        body = ["D"] * (n - 1) + ["E"]
+        box(m, k, (x0, 13.5, 7.5), (x0 + 1, top, 8.5), f"pipe{i}", north="\n".join(body),
+            south="\n".join(["D"] * (n - 1) + ["E"]), east="\n".join(["D"] * (n - 1) + ["E"]),
+            west="\n".join(["C"] + ["D"] * (n - 1)), up="E" if i != 2 else "y", down="E")
+    # the sacred flame rises out of the centre pipe
+    for i, (a, b2, y0, y1, nt, up) in enumerate(((7.625, 8.375, 18, 19, "y", "x"), (7.75, 8.25, 19, 20, "x", "x"))):
         m.add((a, y0, a), (b2, y1, b2), name=f"flame{i}", emission=12,
               faces={"north": drawn(nt, k), "south": drawn(nt, k), "east": drawn(nt, k), "west": drawn(nt, k),
-                     "up": drawn("\n".join([up * len(nt.split(chr(10))[0])] * len(nt.split(chr(10))[0])), k)})
+                     "up": drawn(up, k)})
     m.display = HEAD_DISPLAY
-    return m, ("Ashen choir helm (set): soot steel great helm, a visor of white-gold organ pipes over a black grille, "
-               "a light-emitting sacred flame on the crown.")
+    return m, ("Ashen choir helm (set): soot steel great helm with a white-gold brow line over the slit, a rank of "
+               "five gilt organ pipes standing across the crown, the sacred flame rising out of the centre pipe.")
 
 
 def set_windrunner():

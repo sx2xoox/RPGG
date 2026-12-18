@@ -198,6 +198,7 @@ public final class ResonaChunkGenerator extends ChunkGenerator {
         ctx.roadD = c.roadD;
         ctx.roadHalf = c.roadHalf;
         ctx.roadSpan = c.roadSpan;
+        ctx.inLake = c.lake >= 0;
         ctx.region = c.region;
         ctx.coast = c.coast;
         ctx.craterR = c.craterR;
