@@ -1,0 +1,26 @@
+# RESONA admin 모듈 설정 (/rpgadmin, 시작 점검, 성능 감시). 자세한 설명: docs/modules/admin.md
+
+validate:
+  # /rpgadmin validate 한 쪽에 보여 줄 줄 수 (3~30).
+  page-size: 10
+
+startup:
+  # 서버 시작 직후 콘솔에 모듈 · 콘텐츠 · 언어 · 글리프 · 팩 · DB 요약을 남긴다.
+  self-check: true
+  # 플러그인 jar의 클래스 · 언어 · 콘텐츠에서 글리프와 아이템 모델 이름을 찾아 누락을 점검한다(비동기).
+  reference-scan: true
+
+watchdog:
+  enabled: true
+  # 이 시간(ms)보다 긴 틱을 느린 틱으로 기록 (10~1000).
+  tick-budget-ms: 50
+  # 틱이 이 시간(ms)을 넘기면 메인 스레드 스택 표본 수집 시작 (5~1000).
+  sample-after-ms: 25
+  # 표본 간격(ms, 1~100).
+  sample-interval-ms: 5
+  # 느린 틱 요약 로그 최소 간격(초, 5~3600).
+  log-interval-seconds: 30
+  # 서버 시작 후 이 시간(초) 동안은 느린 틱을 기록하지 않음 (월드 로딩).
+  startup-grace-seconds: 60
+  # /rpgadmin perf 에 보관할 최근 느린 틱 수 (1~200).
+  history: 20

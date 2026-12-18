@@ -104,3 +104,42 @@ layout:
 xp-bar:
   # 바닐라 경험치 막대를 RPG 레벨·경험치 진행도로 사용 (바닐라 경험치 획득은 막음).
   drive: true
+
+# HUD 대화창 (docs/modules/hud_dialogue.md): NPC 대화를 상자 화면 대신 게임 화면 위 상자로 그린다.
+# 팩에 대화창 그림·줄 폰트가 없으면 시작 로그에 "hud dialogue disabled" 를 남기고 상자 화면으로 연다.
+dialogue:
+  enabled: true
+  # 타자 효과 기본 속도(초당 글자, 공백 제외). 계정 설정 느림 20 · 빠름 60 · 즉시.
+  text-cps: 35
+  # 타자 중 다시 보내는 간격(틱). 동시에 타자 중인 사람이 많아 부하가 크면 2.
+  type-interval-ticks: 1
+  # 입력이 없으면 닫는 시간(초).
+  idle-timeout-s: 180
+  # 대기 칸 후보(5–7 만, 앞에서부터 빈 칸). 숫자 1–4 와 휠을 구별하려면 이 셋 중 하나여야 한다.
+  park-slots: [6, 5, 7]
+  # 이동 잠금: walk(걸음 속도 0, 화면 확대 없음) · attr(속성 수정자, 화면이 확대됨) · none.
+  lock: walk
+  # 열 때 NPC 몸통을 보게 돌림. 이미 이 각도 안이면 돌리지 않는다.
+  face-npc: true
+  face-threshold-deg: 25
+  # 보는 점을 NPC 오른쪽(플레이어 기준)으로 옮기는 거리(블록). 선택지 상자가 얼굴을 가리면 0.6 정도.
+  face-offset: 0
+  # 입력 간격(틱): 같은 입력 반복, 좌클릭 반복, 연 직후 Shift 무시, 선택지가 뜬 직후 확인 무시.
+  input-gap-ticks: 4
+  click-gap-ticks: 8
+  sneak-grace-ticks: 10
+  confirm-guard-ticks: 6
+  # 대화창 유지 재전송(틱). 다른 코드의 액션바가 끼어도 이 시간 안에 돌아온다.
+  keepalive-ticks: 5
+  # 대화 중 모아 두는 다른 사람 채팅 최대 줄 수(0 = 모으지 않음).
+  chat-hold-max: 50
+  # NPC 와 이 거리(블록)보다 멀어지면 대화가 끝난다.
+  max-distance: 8
+  # 대화가 끝난 뒤 같은 NPC 를 다시 열지 않는 시간(틱).
+  reopen-cooldown-ticks: 20
+  # 타자 소리(빈 값 = 끔). 팩에 ui.dialogue.tick 이 들어오면 resona:ui.dialogue.tick 으로 바꾼다.
+  tick-sound: "minecraft:ui.button.click"
+  tick-volume: 0.15
+  tick-pitch: 1.8
+  # 열기·닫기(이유)·거절을 서버 로그에 남김.
+  debug: false

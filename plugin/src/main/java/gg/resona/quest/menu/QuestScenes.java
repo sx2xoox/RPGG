@@ -23,8 +23,10 @@ import gg.resona.quest.model.SceneChoice;
 import gg.resona.quest.model.Stage;
 import gg.resona.quest.runtime.QuestEngine;
 import gg.resona.quest.runtime.QuestText;
+import gg.resona.hud.dialogue.HudDialogues;
+import gg.resona.quest.logic.RewardPlan;
+import gg.resona.quest.model.QuestType;
 import gg.resona.ui.screen.ChoiceScreen;
-import gg.resona.ui.screen.DialogueScreen;
 import gg.resona.ui.screen.Screen;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -38,7 +40,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * Quest conversations on the dialogue screen: offering a quest, talking while it runs, the scenes of talk
+ * Quest conversations in the HUD dialogue box (the chest dialogue screen where the box cannot draw): offering a quest, talking while it runs, the scenes of talk
  * objectives (with stances), handing it in and picking a reward. Every click re-checks the quest state, so a screen
  * left open from before a change can never accept twice or pay twice.
  */
@@ -54,19 +56,68 @@ public final class QuestScenes {
 
     // ------------------------------------------------------------------ building blocks
 
-    private DialogueScreen.Builder screen(Player p, @Nullable String speakerId, String fallbackNpc) {
+    /**
+     * A scene spoken by the NPC (or the narrator). Inside an NPC conversation the box keeps that conversation's
+     * anchor; opened on its own it follows the NPC entity without turning the camera.
+     */
+    private gg.resona.hud.dialogue.Scene.Builder screen(Player p, @Nullable String speakerId, String fallbackNpc) {
         String id = speakerId != null ? speakerId : fallbackNpc;
         NpcService npcs = engine.deps().npcs();
         NpcDef npc = npcs == null || id == null ? null : npcs.npc(id).orElse(null);
-        DialogueScreen.Builder b = DialogueScreen.builder(p).frame(Screen.Frame.INVENTORY);
+        gg.resona.hud.dialogue.Scene.Builder b = gg.resona.hud.dialogue.Scene.builder();
         if (npc != null) {
-            b.speaker(Text.mm(npc.name())).portrait(gg.resona.npc.runtime.NpcPortraits.resolve(npc, null));
+            b.speaker(Text.mm(npc.name())).portrait(npc, null);
             String place = !npc.place().isBlank() ? npc.place() : npc.role();
-            if (!place.isBlank()) b.role(Messages.get("quest.scene.place", Text.ph("place", Text.mm(place))));
+            if (!place.isBlank()) b.place(Messages.get("quest.scene.place", Text.ph("place", Text.mm(place))));
         } else {
             b.speaker(Messages.get("quest.scene.narrator")).portrait(gg.resona.npc.runtime.NpcPortraits.NARRATOR);
         }
+        if (!HudDialogues.talking(p) && npcs != null && fallbackNpc != null) {
+            org.bukkit.entity.Entity e = npcs.entity(fallbackNpc);
+            if (e != null && e.isValid()) b.anchor(e, false);
+        }
         return b;
+    }
+
+    private static void show(Player p, gg.resona.hud.dialogue.Scene.Builder b) {
+        HudDialogues.present(p, b.build());
+    }
+
+    /** The quest card page after the lines (§6.6 of hud_dialogue.md): kind and title, first objective, reward sum. */
+    private gg.resona.hud.dialogue.Scene.Card card(PlayerSession s, QuestDef d, @Nullable ActiveQuest a, boolean objective) {
+        Component obj = null;
+        if (objective) {
+            List<Component> all = text.objectives(d, a);
+            if (!all.isEmpty()) {
+                obj = all.getFirst();
+                if (all.size() > 1) obj = obj.append(Messages.get("hud.dialogue.card.more", Text.ph("count", all.size() - 1)));
+            }
+        }
+        return new gg.resona.hud.dialogue.Scene.Card(cardKind(d.type()), text.plainTitle(d), obj, rewardSum(s, d, a));
+    }
+
+    private static String cardKind(QuestType t) {
+        return switch (t) {
+            case MAIN, TUTORIAL -> "main";
+            case SIDE -> "side";
+            case DAILY_BOUNTY -> "daily";
+            case WEEKLY_BOUNTY -> "bounty";
+        };
+    }
+
+    /** "경험치 120 · 80 골드 · 물건 2개" in one line (item rewards counted, not listed). */
+    private @Nullable Component rewardSum(PlayerSession s, QuestDef d, @Nullable ActiveQuest a) {
+        RewardPlan.Payout pay = RewardPlan.payout(d.rewards(), engine.payoutLevel(d, a), gg.resona.core.balance.Balance::xpToNext);
+        List<Component> parts = new ArrayList<>();
+        if (pay.xp() > 0) parts.add(Messages.get("hud.dialogue.card.xp", Text.ph("amount", gg.resona.core.util.Formats.integer(pay.xp()))));
+        if (pay.gold() > 0) parts.add(Messages.get("hud.dialogue.card.gold", Text.ph("amount", gg.resona.core.util.Formats.integer(pay.gold()))));
+        if (pay.tokens() > 0) parts.add(Messages.get("hud.dialogue.card.tokens", Text.ph("amount", gg.resona.core.util.Formats.integer(pay.tokens()))));
+        int items = d.rewards().items().size() + (d.rewards().choice().isEmpty() ? 0 : 1);
+        if (items > 0) parts.add(Messages.get("hud.dialogue.card.items", Text.ph("count", items)));
+        if (parts.isEmpty()) return null;
+        Component out = parts.getFirst();
+        for (int i = 1; i < parts.size(); i++) out = out.append(Messages.get("hud.dialogue.card.sep")).append(parts.get(i));
+        return out;
     }
 
     private TagResolver[] placeholders(Player p, PlayerSession s) {
@@ -94,8 +145,8 @@ public final class QuestScenes {
         return out;
     }
 
-    private static DialogueScreen.Response response(Component label, List<Component> tip, Consumer<Player> onPick) {
-        return new DialogueScreen.Response(label, tip, null, onPick);
+    private static gg.resona.hud.dialogue.Scene.Choice response(Component label, List<Component> tip, Consumer<Player> onPick) {
+        return gg.resona.hud.dialogue.Scene.Choice.of(label, tip, onPick);
     }
 
     private void backToNpc(Player p, String npcId) {
@@ -123,17 +174,15 @@ public final class QuestScenes {
         }
         if (d.timeLimit() > 0) tip.add(Messages.get("quest.scene.time_limit", Text.ph("time", gg.resona.core.util.Formats.duration(d.timeLimit()))));
         List<String> lines = d.offer().isEmpty() ? List.of(d.summary()) : d.offer().lines();
-        DialogueScreen.Builder b = screen(p, d.offer().npc(), npcId).text(body(p, s, lines, List.of()));
-        b.response(response(Messages.get("quest.scene.accept"), tip, pl -> {
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, d.offer().npc(), npcId).text(body(p, s, lines, List.of())).card(card(s, d, null, true));
+        b.choice(response(Messages.get("quest.scene.accept"), tip, pl -> {
             PlayerSession ps = session(pl);
             if (ps == null) return;
             QuestEngine.AcceptResult r = engine.accept(ps, d, false);
             if (!r.ok()) pl.sendMessage(text.accept(r, d));
         }));
-        b.response(response(Messages.get("quest.scene.later"), List.of(), pl -> backToNpc(pl, npcId)));
-        b.onClose(pl -> {
-        });
-        b.build().show();
+        b.choice(response(Messages.get("quest.scene.later"), List.of(), pl -> backToNpc(pl, npcId)));
+        show(p, b);
     }
 
     // ------------------------------------------------------------------ progress
@@ -146,9 +195,9 @@ public final class QuestScenes {
         List<String> lines = d.progress().isEmpty() ? List.of() : d.progress().lines();
         List<Component> obj = a == null ? List.of() : text.objectives(d, a);
         if (lines.isEmpty() && obj.isEmpty()) return;
-        DialogueScreen.Builder b = screen(p, d.progress().npc(), npcId).text(body(p, s, lines, obj));
-        b.response(response(Messages.get("quest.scene.ok"), List.of(), pl -> backToNpc(pl, npcId)));
-        b.build().show();
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, d.progress().npc(), npcId).text(body(p, s, lines, obj));
+        b.choice(response(Messages.get("quest.scene.ok"), List.of(), pl -> backToNpc(pl, npcId)));
+        show(p, b);
     }
 
     // ------------------------------------------------------------------ talk objectives
@@ -159,16 +208,16 @@ public final class QuestScenes {
         Scene scene = o.scene();
         if (s == null || scene == null) return;
         String npcId = o.npc();
-        DialogueScreen.Builder b = screen(p, scene.npc(), npcId).text(body(p, s, scene.lines(), List.of()));
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, scene.npc(), npcId).text(body(p, s, scene.lines(), List.of()));
         if (scene.choices().isEmpty()) {
-            b.response(response(Messages.get("quest.scene.done"), List.of(), pl -> finishTalk(pl, d, o, null)));
+            b.choice(response(Messages.get("quest.scene.done"), List.of(), pl -> finishTalk(pl, d, o, null)));
         } else {
             for (SceneChoice c : scene.choices()) {
                 List<Component> tip = c.tooltip().isBlank() ? List.of() : List.of(Text.mm(c.tooltip()));
-                b.response(response(Text.mm(c.label()), tip, pl -> finishTalk(pl, d, o, c)));
+                b.choice(response(Text.mm(c.label()), tip, pl -> finishTalk(pl, d, o, c)));
             }
         }
-        b.build().show();
+        show(p, b);
     }
 
     private boolean talkOpen(PlayerSession s, QuestDef d, Objective o) {
@@ -185,8 +234,7 @@ public final class QuestScenes {
         if (c != null) engine.applyStance(s, d, c);
         RpgActivityEvent.fire(p, Activity.TALK, o.npc(), 1, Map.of(ObjectiveMatcher.SCENE_CONTEXT, d.id() + "/" + o.id(), "dialogue", "quest"));
         if (c != null && !c.reply().isEmpty()) {
-            DialogueScreen.Builder b = screen(p, o.scene() == null ? null : o.scene().npc(), o.npc()).text(body(p, s, c.reply(), List.of()));
-            b.build().show();
+            show(p, screen(p, o.scene() == null ? null : o.scene().npc(), o.npc()).text(body(p, s, c.reply(), List.of())));
         }
     }
 
@@ -198,18 +246,19 @@ public final class QuestScenes {
         if (s == null) return;
         Scene scene = d.complete();
         List<String> lines = scene.isEmpty() ? List.of(Messages.raw("quest.scene.complete_default")) : scene.lines();
-        DialogueScreen.Builder b = screen(p, scene.npc(), npcId).text(body(p, s, lines, List.of()));
-        List<Component> tip = text.rewards(s, d, engine.active(s, d.id()), true);
+        ActiveQuest active = engine.active(s, d.id());
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, scene.npc(), npcId).text(body(p, s, lines, List.of())).card(card(s, d, active, false));
+        List<Component> tip = text.rewards(s, d, active, true);
         if (!scene.choices().isEmpty()) {
             for (SceneChoice c : scene.choices()) {
                 List<Component> t = new ArrayList<>();
                 if (!c.tooltip().isBlank()) t.add(Text.mm(c.tooltip()));
-                b.response(response(Text.mm(c.label()), t, pl -> stanceThenClaim(pl, d, npcId, c)));
+                b.choice(response(Text.mm(c.label()), t, pl -> stanceThenClaim(pl, d, npcId, c)));
             }
         } else {
-            b.response(response(claimLabel(d), tip, pl -> claim(pl, d, npcId)));
+            b.choice(response(claimLabel(d), tip, pl -> claim(pl, d, npcId)));
         }
-        b.build().show();
+        show(p, b);
     }
 
     private Component claimLabel(QuestDef d) {
@@ -228,9 +277,9 @@ public final class QuestScenes {
             claim(p, d, npcId, c);
             return;
         }
-        DialogueScreen.Builder b = screen(p, d.complete().npc(), npcId).text(body(p, s, c.reply(), List.of()));
-        b.response(response(claimLabel(d), text.rewards(s, d, engine.active(s, d.id()), true), pl -> claim(pl, d, npcId, c)));
-        b.build().show();
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, d.complete().npc(), npcId).text(body(p, s, c.reply(), List.of()));
+        b.choice(response(claimLabel(d), text.rewards(s, d, engine.active(s, d.id()), true), pl -> claim(pl, d, npcId, c)));
+        show(p, b);
     }
 
     /** Hands the quest in, asking for the reward first when it offers a choice. */
@@ -283,6 +332,7 @@ public final class QuestScenes {
             return;
         }
         Consumer<Player> back = npcId == null ? null : pl -> complete(pl, d, npcId);
+        HudDialogues.close(p, "picked"); // item choice is a chest screen; back reopens the hand-in scene in the box
         new ChoiceScreen(p, Screen.Frame.INVENTORY, Messages.get("quest.choice.title"),
                 Messages.get("quest.choice.intro", Text.ph("title", text.plainTitle(d))), opts, back).page(0).show();
     }

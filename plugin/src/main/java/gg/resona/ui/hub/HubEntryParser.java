@@ -28,8 +28,15 @@ public final class HubEntryParser implements ContentParser<HubEntry> {
 
     public static final int ROWS = 6;
     private final Supplier<Set<Integer>> reserved;
+    private final java.util.function.Predicate<Material> itemMaterial;
 
     public HubEntryParser(Supplier<Set<Integer>> reserved) {
+        this(reserved, m -> m.isItem() && !m.isAir());
+    }
+
+    /** @param itemMaterial whether a material can be shown as a menu icon (injected so tests run without a server) */
+    public HubEntryParser(Supplier<Set<Integer>> reserved, java.util.function.Predicate<Material> itemMaterial) {
+        this.itemMaterial = itemMaterial;
         this.reserved = reserved;
     }
 
@@ -49,7 +56,7 @@ public final class HubEntryParser implements ContentParser<HubEntry> {
         String rawFallback = s.getString("fallback");
         if (rawFallback != null) {
             Material m = Material.matchMaterial(rawFallback.trim().toUpperCase(Locale.ROOT));
-            if (m == null || !m.isItem() || m.isAir()) ctx.error(s, "fallback", "unknown item material '" + rawFallback + "'");
+            if (m == null || !itemMaterial.test(m)) ctx.error(s, "fallback", "unknown item material '" + rawFallback + "'");
             else fallback = m;
         }
         String rawOpen = ctx.requireString(s, "open");

@@ -104,6 +104,23 @@ reedpipe_village:
   description:
     - 집집마다 처마에 갈대 피리를 매단다. 바람이 바뀌면 마을이 먼저 안다.
 
+# 톱니골(RPG 대륙 월드 전용, docs/WORLD.md §3.3, §19). 녹슨 숲 전체 모양은 아직 링(§16.6).
+cogvale:
+  name: 톱니골
+  subtitle: 수로가 지붕 위를 건너는 벌목 마을
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [-830, -600]
+    radius: 70
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 물레바퀴 소리가 멎으면 반장 도르카가 먼저 수로에 올라간다. 대장장이는 그다음이다.
+
 whispering_fields:
   name: 속삭이는 들판
   subtitle: 바람에 노래가 실린 초원

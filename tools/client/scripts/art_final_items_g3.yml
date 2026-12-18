@@ -27,6 +27,12 @@ steps:
   - effect give {player} resistance infinite 255 true
 - wait: 2
 - server:
+  - forceload add 7576 7588 7624 7624
+  - tp @e[type=mannequin,tag=af_qa] ~ -200 ~
+  - kill @e[tag=af_qa]
+  - rpgmob killall
+- wait: 1
+- server:
   - gamemode creative {player}
   - gamerule spawn_mobs false
   - gamerule advance_time false
@@ -1086,12 +1092,18 @@ steps:
   - tp {player} 7600.5 100 7600.5 0 10
 - wait: 1
 - server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 100
+- wait: 2
+- server:
   - execute at {player} run kill @e[type=item,distance=..30]
   - clear {player}
   - rpgitem give {player} heavy_helmet_belfry 92 legendary
   - rpgitem give {player} heavy_chest_belfry 92 legendary
   - rpgitem give {player} heavy_legs_belfry 92 legendary
   - rpgitem give {player} heavy_boots_belfry 92 legendary
+- wait: 1.2
+- server:
   - item replace entity {player} armor.head from entity {player} hotbar.0
   - item replace entity {player} armor.chest from entity {player} hotbar.1
   - item replace entity {player} armor.legs from entity {player} hotbar.2
@@ -1100,6 +1112,8 @@ steps:
   - item replace entity {player} hotbar.1 with air
   - item replace entity {player} hotbar.2 with air
   - item replace entity {player} hotbar.3 with air
+- wait: 0.8
+- server:
   - rpgitem give {player} greatsword_belfry 92 legendary
 - wait: 1
 - key: '1'
@@ -1128,12 +1142,18 @@ steps:
 - key: Escape
 - wait: 1
 - server:
+  - rpgclass setclass {player} seeker
+  - rpgclass setlevel {player} 100
+- wait: 2
+- server:
   - execute at {player} run kill @e[type=item,distance=..30]
   - clear {player}
   - rpgitem give {player} light_helmet_dunes 32 rare
   - rpgitem give {player} light_chest_dunes 32 rare
   - rpgitem give {player} light_legs_dunes 32 rare
   - rpgitem give {player} light_boots_dunes 32 rare
+- wait: 1.2
+- server:
   - item replace entity {player} armor.head from entity {player} hotbar.0
   - item replace entity {player} armor.chest from entity {player} hotbar.1
   - item replace entity {player} armor.legs from entity {player} hotbar.2
@@ -1142,6 +1162,8 @@ steps:
   - item replace entity {player} hotbar.1 with air
   - item replace entity {player} hotbar.2 with air
   - item replace entity {player} hotbar.3 with air
+- wait: 0.8
+- server:
   - rpgitem give {player} daggers_dunes 32 rare
 - wait: 1
 - key: '1'
@@ -1170,12 +1192,18 @@ steps:
 - key: Escape
 - wait: 1
 - server:
+  - rpgclass setclass {player} arcanist
+  - rpgclass setlevel {player} 100
+- wait: 2
+- server:
   - execute at {player} run kill @e[type=item,distance=..30]
   - clear {player}
   - rpgitem give {player} robe_helmet_deep 78 epic
   - rpgitem give {player} robe_chest_deep 78 epic
   - rpgitem give {player} robe_legs_deep 78 epic
   - rpgitem give {player} robe_boots_deep 78 epic
+- wait: 1.2
+- server:
   - item replace entity {player} armor.head from entity {player} hotbar.0
   - item replace entity {player} armor.chest from entity {player} hotbar.1
   - item replace entity {player} armor.legs from entity {player} hotbar.2
@@ -1184,6 +1212,8 @@ steps:
   - item replace entity {player} hotbar.1 with air
   - item replace entity {player} hotbar.2 with air
   - item replace entity {player} hotbar.3 with air
+- wait: 0.8
+- server:
   - rpgitem give {player} staff_deep 78 epic
 - wait: 1
 - key: '1'
@@ -1212,12 +1242,18 @@ steps:
 - key: Escape
 - wait: 1
 - server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 100
+- wait: 2
+- server:
   - execute at {player} run kill @e[type=item,distance=..30]
   - clear {player}
   - rpgitem give {player} bellwarden_oath_helmet
   - rpgitem give {player} bellwarden_oath_chest
   - rpgitem give {player} bellwarden_oath_legs
   - rpgitem give {player} bellwarden_oath_boots
+- wait: 1.2
+- server:
   - item replace entity {player} armor.head from entity {player} hotbar.0
   - item replace entity {player} armor.chest from entity {player} hotbar.1
   - item replace entity {player} armor.legs from entity {player} hotbar.2
@@ -1226,6 +1262,8 @@ steps:
   - item replace entity {player} hotbar.1 with air
   - item replace entity {player} hotbar.2 with air
   - item replace entity {player} hotbar.3 with air
+- wait: 0.8
+- server:
   - rpgitem give {player} bellwarden_oath_weapon
 - wait: 1
 - key: '1'
@@ -1254,12 +1292,18 @@ steps:
 - key: Escape
 - wait: 1
 - server:
+  - rpgclass setclass {player} arcanist
+  - rpgclass setlevel {player} 100
+- wait: 2
+- server:
   - execute at {player} run kill @e[type=item,distance=..30]
   - clear {player}
   - rpgitem give {player} prism_sage_helmet
   - rpgitem give {player} prism_sage_chest
   - rpgitem give {player} prism_sage_legs
   - rpgitem give {player} prism_sage_boots
+- wait: 1.2
+- server:
   - item replace entity {player} armor.head from entity {player} hotbar.0
   - item replace entity {player} armor.chest from entity {player} hotbar.1
   - item replace entity {player} armor.legs from entity {player} hotbar.2
@@ -1268,6 +1312,8 @@ steps:
   - item replace entity {player} hotbar.1 with air
   - item replace entity {player} hotbar.2 with air
   - item replace entity {player} hotbar.3 with air
+- wait: 0.8
+- server:
   - rpgitem give {player} prism_sage_weapon
 - wait: 1
 - key: '1'
@@ -1296,6 +1342,10 @@ steps:
 - key: Escape
 - wait: 1
 - server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 60
+- wait: 2
+- server:
   - gamemode creative {player}
   - tp {player} 7600.5 100 7594.5 0 0
   - summon mannequin 7590.75 100 7606.5 {Tags:["af_qa","af_qa_0"],Rotation:[180f,0f],immovable:1b,hide_description:1b}
@@ -1321,6 +1371,8 @@ steps:
   - rpgitem give {player} heavy_chest_fields 6 common
   - rpgitem give {player} heavy_legs_fields 6 common
   - rpgitem give {player} heavy_boots_fields 6 common
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_0,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_0,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_0,limit=1] armor.legs from entity {player} hotbar.2
@@ -1332,6 +1384,8 @@ steps:
   - rpgitem give {player} heavy_chest_tundra 46 rare
   - rpgitem give {player} heavy_legs_tundra 46 rare
   - rpgitem give {player} heavy_boots_tundra 46 rare
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_1,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_1,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_1,limit=1] armor.legs from entity {player} hotbar.2
@@ -1343,6 +1397,8 @@ steps:
   - rpgitem give {player} heavy_chest_belfry 92 legendary
   - rpgitem give {player} heavy_legs_belfry 92 legendary
   - rpgitem give {player} heavy_boots_belfry 92 legendary
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_2,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_2,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_2,limit=1] armor.legs from entity {player} hotbar.2
@@ -1354,6 +1410,8 @@ steps:
   - rpgitem give {player} heavy_chest_resonant 105 mythic
   - rpgitem give {player} heavy_legs_resonant 105 mythic
   - rpgitem give {player} heavy_boots_resonant 105 mythic
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_3,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_3,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_3,limit=1] armor.legs from entity {player} hotbar.2
@@ -1365,6 +1423,8 @@ steps:
   - rpgitem give {player} light_chest_rustwood 18 uncommon
   - rpgitem give {player} light_legs_rustwood 18 uncommon
   - rpgitem give {player} light_boots_rustwood 18 uncommon
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_4,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_4,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_4,limit=1] armor.legs from entity {player} hotbar.2
@@ -1376,6 +1436,8 @@ steps:
   - rpgitem give {player} light_chest_dunes 32 rare
   - rpgitem give {player} light_legs_dunes 32 rare
   - rpgitem give {player} light_boots_dunes 32 rare
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_5,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_5,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_5,limit=1] armor.legs from entity {player} hotbar.2
@@ -1387,6 +1449,8 @@ steps:
   - rpgitem give {player} light_chest_deep 78 epic
   - rpgitem give {player} light_legs_deep 78 epic
   - rpgitem give {player} light_boots_deep 78 epic
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_6,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_6,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_6,limit=1] armor.legs from entity {player} hotbar.2
@@ -1398,6 +1462,8 @@ steps:
   - rpgitem give {player} robe_chest_fields 6 common
   - rpgitem give {player} robe_legs_fields 6 common
   - rpgitem give {player} robe_boots_fields 6 common
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_7,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_7,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_7,limit=1] armor.legs from entity {player} hotbar.2
@@ -1409,6 +1475,8 @@ steps:
   - rpgitem give {player} robe_chest_mire 62 epic
   - rpgitem give {player} robe_legs_mire 62 epic
   - rpgitem give {player} robe_boots_mire 62 epic
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_8,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_8,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_8,limit=1] armor.legs from entity {player} hotbar.2
@@ -1420,6 +1488,8 @@ steps:
   - rpgitem give {player} robe_chest_belfry 92 legendary
   - rpgitem give {player} robe_legs_belfry 92 legendary
   - rpgitem give {player} robe_boots_belfry 92 legendary
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_9,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_9,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_9,limit=1] armor.legs from entity {player} hotbar.2
@@ -1431,6 +1501,8 @@ steps:
   - rpgitem give {player} bellwarden_oath_chest
   - rpgitem give {player} bellwarden_oath_legs
   - rpgitem give {player} bellwarden_oath_boots
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_10,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_10,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_10,limit=1] armor.legs from entity {player} hotbar.2
@@ -1442,6 +1514,8 @@ steps:
   - rpgitem give {player} windrunner_chest
   - rpgitem give {player} windrunner_legs
   - rpgitem give {player} windrunner_boots
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_11,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_11,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_11,limit=1] armor.legs from entity {player} hotbar.2
@@ -1453,6 +1527,8 @@ steps:
   - rpgitem give {player} prism_sage_chest
   - rpgitem give {player} prism_sage_legs
   - rpgitem give {player} prism_sage_boots
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_12,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_12,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_12,limit=1] armor.legs from entity {player} hotbar.2
@@ -1464,6 +1540,8 @@ steps:
   - rpgitem give {player} ashen_choir_chest
   - rpgitem give {player} ashen_choir_legs
   - rpgitem give {player} ashen_choir_boots
+- wait: 1.0
+- server:
   - item replace entity @e[type=mannequin,tag=af_qa_13,limit=1] armor.head from entity {player} hotbar.0
   - item replace entity @e[type=mannequin,tag=af_qa_13,limit=1] armor.chest from entity {player} hotbar.1
   - item replace entity @e[type=mannequin,tag=af_qa_13,limit=1] armor.legs from entity {player} hotbar.2

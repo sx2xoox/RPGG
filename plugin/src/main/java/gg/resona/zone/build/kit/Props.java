@@ -61,8 +61,13 @@ public final class Props {
 
     /** Wall lantern: a fence bracket out of a wall at (x, y, z) toward {@code out}, lantern hanging below it. */
     public static void wallLantern(BlockPlan plan, int x, int y, int z, Dir out, String wood) {
+        wallLantern(plan, x, y, z, out, wood, "LANTERN");
+    }
+
+    /** {@link #wallLantern} with another hanging light ({@code COPPER_LANTERN} variants, {@code SOUL_LANTERN}). */
+    public static void wallLantern(BlockPlan plan, int x, int y, int z, Dir out, String wood, String lantern) {
         plan.set(x + out.dx, y, z + out.dz, BlockSpec.of(wood + "_FENCE"));
-        plan.set(x + out.dx, y - 1, z + out.dz, BlockSpec.of("LANTERN", "hanging=true"));
+        plan.set(x + out.dx, y - 1, z + out.dz, BlockSpec.of(lantern, "hanging=true"));
     }
 
     public static void barrel(BlockPlan plan, int x, int y, int z, boolean upright, Dir side) {

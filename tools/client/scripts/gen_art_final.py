@@ -118,7 +118,10 @@ def head(gs):
 
 def staging():
     x0, x1, z0, z1 = PX - 24, PX + 24, PZ - 12, PZ + 24
-    return [{"server": ["gamemode creative {player}", "gamerule spawn_mobs false", "gamerule advance_time false", "weather clear",
+    # leftovers of a run that crashed before unstage() (mannequins, mobs) would stand in every later shot
+    return [{"server": [f"forceload add {x0} {z0} {x1} {z1}", f"tp @e[type=mannequin,tag={TAG}] ~ -200 ~",
+                        f"kill @e[tag={TAG}]", "rpgmob killall"]}, {"wait": 1},
+            {"server": ["gamemode creative {player}", "gamerule spawn_mobs false", "gamerule advance_time false", "weather clear",
                         f"forceload add {x0} {z0} {x1} {z1}",
                         f"fill {x0} {PY - 1} {z0} {x1} {PY - 1} {z1} grass_block",
                         f"fill {x0} {PY} {z0} {x1} {PY + 10} {z1} air",
@@ -300,6 +303,14 @@ def items(gs):
     steps += [{"look": [0, 45]}, {"wait": 3}, "clear_chat", {"screenshot": "ground_drops_hotbar"}]
     steps += [{"server": ["time set 18000"]}, {"wait": 2.5}, {"screenshot": "ground_drops_night"},
               {"server": ["time set 6000", "execute at {player} run kill @e[type=item,distance=..30]"]}, {"wait": 1}]
+    steps += worn(gs)
+    steps += unstage()
+    return steps
+
+
+def worn(gs):
+    """Armour on bodies: the player in five sets (front / back / inventory doll), then a mannequin line."""
+    steps = []
     # ---- armour worn by the player (third person front + back)
     wears = [("heavy_belfry", [f"heavy_{s}_belfry 92 legendary" for s in ("helmet", "chest", "legs", "boots")]),
              ("light_dunes", [f"light_{s}_dunes 32 rare" for s in ("helmet", "chest", "legs", "boots")]),
@@ -309,10 +320,17 @@ def items(gs):
     dest = ["armor.head", "armor.chest", "armor.legs", "armor.feet"]
     steps += [{"server": [f"tp {{player}} {PX}.5 {PY} {PZ}.5 0 10"]}, {"wait": 1}]
     for label, specs in wears:
-        cmds = ["execute at {player} run kill @e[type=item,distance=..30]", "clear {player}"] + give(specs) + \
-            [f"item replace entity {{player}} {d} from entity {{player}} hotbar.{i}" for i, d in enumerate(dest)] + \
-            [f"item replace entity {{player}} hotbar.{i} with air" for i in range(4)] + \
-            give([{"heavy_belfry": "greatsword_belfry 92 legendary", "light_dunes": "daggers_dunes 32 rare",
+        # the plugin takes off armour the class may not wear (light / robe on a vanguard): switch class first.
+        # armour above the wearer level is also taken off (EquipmentManager LEVEL check): max level for the shots
+        # rpgitem give lands a tick later: give, wait, then move the pieces from the hotbar onto the body
+        cls = {"heavy_belfry": "vanguard", "light_dunes": "seeker", "robe_deep": "arcanist",
+               "set_bellwarden": "vanguard", "set_prism_sage": "arcanist"}[label]
+        steps += [{"server": [f"rpgclass setclass {{player}} {cls}", "rpgclass setlevel {player} 100"]}, {"wait": 2}]
+        steps += [{"server": ["execute at {player} run kill @e[type=item,distance=..30]", "clear {player}"] + give(specs)},
+                  {"wait": 1.2},
+                  {"server": [f"item replace entity {{player}} {d} from entity {{player}} hotbar.{i}" for i, d in enumerate(dest)]
+                   + [f"item replace entity {{player}} hotbar.{i} with air" for i in range(4)]}, {"wait": 0.8}]
+        cmds = give([{"heavy_belfry": "greatsword_belfry 92 legendary", "light_dunes": "daggers_dunes 32 rare",
                    "robe_deep": "staff_deep 78 epic", "set_bellwarden": "bellwarden_oath_weapon",
                    "set_prism_sage": "prism_sage_weapon"}[label]])
         steps += [{"server": cmds}, {"wait": 1}, {"key": "1"}, {"key": "F5"}, {"wait": 0.5}, {"key": "F5"},
@@ -320,6 +338,7 @@ def items(gs):
                   {"key": "F5"}, {"wait": 0.5}, {"key": "F5"}, {"wait": 1.5},
                   {"screenshot": f"worn_{label}_back"}, {"key": "F5"}, {"wait": 0.5}, {"key": "F5"}, {"wait": 0.5}]
         steps += [{"key": "e"}, {"wait": 2}] + shot(f"worn_{label}_doll") + [{"key": "Escape"}, {"wait": 1}]
+    steps += [{"server": ["rpgclass setclass {player} vanguard", "rpgclass setlevel {player} 60"]}, {"wait": 2}]
     # ---- mannequin line: every band x weight + the four sets, real plugin items copied onto the bodies
     lineup = [(f"heavy_{b}", [f"heavy_{s}_{b} {ILVL[b]} {RARITY_BY_BAND[b]}" for s in ("helmet", "chest", "legs", "boots")])
               for b in ("fields", "tundra", "belfry", "resonant")]
@@ -337,10 +356,9 @@ def items(gs):
                     f'immovable:1b,hide_description:1b}}')
     steps += batched(cmds, 10, 0.4)
     for i, (label, specs) in enumerate(lineup):
-        cmds = ["clear {player}"] + give(specs) + \
-            [f"item replace entity @e[type=mannequin,tag={TAG}_{i},limit=1] {d} from entity {{player}} hotbar.{j}"
-             for j, d in enumerate(dest)]
-        steps += [{"server": cmds}, {"wait": 0.4}]
+        steps += [{"server": ["clear {player}"] + give(specs)}, {"wait": 1.0},
+                  {"server": [f"item replace entity @e[type=mannequin,tag={TAG}_{i},limit=1] {d} from entity {{player}} hotbar.{j}"
+                              for j, d in enumerate(dest)]}, {"wait": 0.4}]
     steps += [{"server": ["clear {player}", f"tp {{player}} {PX}.5 {PY} {PZ - 7}.5 0 3"]}, {"wait": 3}, {"key": "F1"},
               {"wait": 0.5}, {"screenshot": "mannequins_wide"}]
     for part in range(4):
@@ -351,7 +369,6 @@ def items(gs):
               {"screenshot": "mannequins_back_wide"},
               {"server": ["time set 18000", f"tp {{player}} {PX}.5 {PY} {PZ - 7}.5 0 3"]}, {"wait": 2.5},
               {"screenshot": "mannequins_night"}, {"key": "F1"}]
-    steps += unstage()
     return steps
 
 
@@ -452,7 +469,7 @@ def prog(gs):
 
 
 def main():
-    for part, fn in (("world", world), ("worldb", lambda gs: world(gs, zones=ZONES[-3:])), ("items", items),
+    for part, fn in (("world", world), ("worldb", lambda gs: world(gs, zones=ZONES[-3:])), ("bestiary", lambda gs: world(gs, zones=[], hub=False)), ("items", items), ("worn", lambda gs: common_start(gs) + staging() + worn(gs) + unstage()),
                      ("menus", menus), ("prog", prog)):
         for gs in (2, 3):
             doc = {"name": f"art_final/{part}_g{gs}", "client": head(gs), "server": {"op": True}, "steps": fn(gs)}

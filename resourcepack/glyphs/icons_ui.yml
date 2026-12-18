@@ -12,8 +12,8 @@ glyphs:
   icon.element.lightning: {sprite: icon/element/lightning, ascent: 8}
   icon.element.void: {sprite: icon/element/void, ascent: 8}
   icon.element.holy: {sprite: icon/element/holy, ascent: 8}
-  icon.currency.bounty_token: {sprite: icon/currency/bounty_token, ascent: 7}
-  icon.currency.rift_crystal: {sprite: icon/currency/rift_crystal, ascent: 7}
+  icon.currency.bounty_token: {sprite: icon/currency/bounty_token, ascent: 7, variants: {dlg3: {ascent: 9}}}
+  icon.currency.rift_crystal: {sprite: icon/currency/rift_crystal, ascent: 7, variants: {dlg3: {ascent: 9}}}
   icon.class.vanguard: {sprite: icon/class/vanguard, ascent: 8}
   icon.class.seeker: {sprite: icon/class/seeker, ascent: 8}
   icon.class.arcanist: {sprite: icon/class/arcanist, ascent: 8}

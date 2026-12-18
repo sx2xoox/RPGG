@@ -23,6 +23,9 @@ public final class PackConfig {
     public enum Phase { CONFIGURATION, JOIN }
 
     public static final String EMBEDDED_RESOURCE = "pack/resona-pack.zip";
+    public static final int AUTO_PORT = -1;
+    /** Offset of the automatic pack port from the game port. */
+    public static final int AUTO_PORT_OFFSET = 1000;
 
     public final SourceMode sourceMode;
     public final String sourceFile;
@@ -31,6 +34,7 @@ public final class PackConfig {
 
     public final boolean hostEnabled;
     public final String hostBind;
+    /** Fixed port, or {@link #AUTO_PORT} for {@link #autoPort(int)}. */
     public final int hostPort;
     public final String hostPublicUrl;
     public final String hostPath;
@@ -76,7 +80,12 @@ public final class PackConfig {
 
         hostEnabled = r.bool("host.enabled", true);
         hostBind = r.string("host.bind", "0.0.0.0").trim();
-        hostPort = r.integer("host.port", 8163, 0, 65535);
+        Object port = y.get("host.port");
+        if (port instanceof String ps && ps.trim().equalsIgnoreCase("auto")) {
+            hostPort = AUTO_PORT;
+        } else {
+            hostPort = r.integer("host.port", AUTO_PORT, 1, 65535);
+        }
         String pub = r.string("host.public-url", "").trim();
         if (!pub.isEmpty() && !UrlResolver.validHttpUrl(pub)) {
             warn.accept("host.public-url: '" + pub + "' is not an http(s) URL; using the connection address");
@@ -125,6 +134,20 @@ public final class PackConfig {
     /** Whether the embedded HTTP server is needed for this configuration. */
     public boolean hosting() {
         return hostEnabled && sourceMode != SourceMode.URL;
+    }
+
+    /**
+     * Port of the embedded server for a game port: game port + 1000 (25565 → 26565), so several servers on one host
+     * get distinct pack ports without configuration; game ports above 64535 go 1000 down instead.
+     */
+    public static int autoPort(int gamePort) {
+        int p = gamePort + AUTO_PORT_OFFSET;
+        return p <= 65535 ? p : gamePort - AUTO_PORT_OFFSET;
+    }
+
+    /** The port to bind for this configuration. */
+    public int port(int gamePort) {
+        return hostPort == AUTO_PORT ? autoPort(gamePort) : hostPort;
     }
 
     public boolean isExempt(String name, java.util.UUID uuid) {

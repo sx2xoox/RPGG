@@ -608,7 +608,7 @@ def sheet(m, pal):
 def write(ident, pal, preview_only=False):
     fn, fam = DESIGNS[ident]
     m, comment = fn()
-    m.display = HDISP.display_for(fam, m.hold)
+    m.display = HDISP.display_for(fam, m.hold, HDISP.grip_top_of(m))
     m.build(pal)
     PREVIEW.mkdir(parents=True, exist_ok=True)
     sheet(m, pal).save(PREVIEW / f"{ident}.png")

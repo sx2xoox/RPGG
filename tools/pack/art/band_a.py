@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 
 from band_reg import *  # noqa: F401,F403
-from band_reg import reg
+from band_reg import reg, ICONS
 
 # ============================================================================ shared greatsword parts
 GS_HOLD = (8.0, -4.0, 8.0)
@@ -671,16 +671,20 @@ def sword_shield_mire():
 # ---------------------------------------------------------------------------- sword_shield_deep
 @reg("sword_shield_deep", "sword_shield", "a")
 def sword_shield_deep():
-    """Abyss watch: a void-steel sword whose fuller is a violet crack, with a dark round shield of overlapping
-    void-steel scales round one lidded violet eye (glowing iris, slit pupil) set high so the sword never covers it."""
+    """Abyss watch: a void-steel sword whose fuller is a violet crack, with a tall almond shield of overlapping
+    void-steel scales - pointed at both ends like the lidded violet eye (glowing iris, slit pupil) it carries
+    high up, so the sword never covers it. The lower point runs longer than the upper (r11: the old round
+    shield behind the hilt read as a frying pan with the grip as its handle)."""
     m = HModel("sword_shield_deep")
-    cz, top, r = 8.0, 5.0, 6.0
-    cy = top - r
+    cz, top, H = 8.0, 7.5, 17.0
+
+    def almond(v):
+        k = v / H
+        peak = 0.4
+        q = k / peak if k < peak else 1 - (k - peak) / (1 - peak)
+        return 4.75 * math.sin(math.pi / 2 * max(0.0, q)) ** 0.8
 
     def face(t, v, u, hw):
-        d = math.hypot(t.z - cz, t.y - cy)
-        if d > r - 1.0:
-            return "vio.1" if t.y > cy else "vio.0"
         row = int((top - t.y) // 1.5)
         k = ((t.z - cz) + (0.75 if row % 2 else 0)) % 1.5
         if k < 0.5:
@@ -689,8 +693,8 @@ def sword_shield_deep():
 
     def back(t, v, u, hw):
         return "ink.3" if int(t.z * 2) % 4 else "vio.0"
-    shield(m, cz, top, 2 * r, shape_round(r), face, back=back, rim=("vio.2", "vio.1"))
-    ey, ez = cy + 1.4, cz + 1.2
+    shield(m, cz, top, H, almond, face, back=back, rim=("vio.2", "vio.1"))
+    ey, ez = 2.6, cz + 0.6
 
     def eye(t):
         if t.d != "east":
@@ -707,7 +711,7 @@ def sword_shield_deep():
         return "vio.4" if uu * uu + vv * vv < 0.3 else "vio.3"
     m.add((SX + 1.0, ey - 1.3, ez - 2.2), (SX + 1.3, ey + 1.3, ez + 2.2), eye, emission=11, name="eye")
     m.add((SX + 1.0, ey + 1.2, ez - 1.8), (SX + 1.5, ey + 1.6, ez + 1.8), metal(VSTEEL, 3), name="lid")
-    straps(m, cz, (cy + 1.5, cy - 2.5), ramp=VLEATHER, buckle=["ink.1", "vio.0", "steel.0", "steel.1"])
+    straps(m, cz, (1.0, -3.5), ramp=VLEATHER, buckle=["ink.1", "vio.0", "steel.0", "steel.1"])
 
     def core(t):
         if t.d in ("east", "west"):
@@ -723,7 +727,29 @@ def sword_shield_deep():
     octo(m, (7.0, -8.25, 7.0), (9.0, -6.25, 9.0), metal(VSTEEL, 2), "x", name="pommel_orb")
     m.add((6.9, -7.45, 7.6), (9.1, -7.05, 8.4), flat("vio.4"), emission=10, name="pommel_slit")
     m.hold = SS_HOLD
-    return m, "Band sword and shield (deep): void sword with a crack fuller, scaled round shield with a lidded violet eye"
+    return m, "Band sword and shield (deep): void sword with a crack fuller, tall scaled almond shield with a lidded violet eye"
+
+
+# icon redrawn to the r11 almond shield (same sword, outline and colours as the reviewed band icon; the round
+# shield became the pointed almond with the lidded eye high up, matching the 3D)
+ICONS["sword_shield_deep"] = ([
+    "...owwo.........",
+    "..owSSyo....oo..",
+    ".owSsSSyo..oABo.",
+    ".owSMMMSyooABo..",
+    "owSvVxVvSoAEDo..",
+    "owSSvxvSoAeDo...",
+    "owSsooSoAEDo....",
+    "owSSggoAEDo.....",
+    "owSsSghBDyo.....",
+    ".owSoohhyo......",
+    ".owSsWWjjo......",
+    ".oweeWSyjo......",
+    "..owEESyo.......",
+    "..owSSyo........",
+    "...owyo.........",
+    "....oo..........",
+], {"o": "ink.1", "w": "vio.2", "y": "vio.1", "S": "ink.3", "s": "ink.4", "M": "steel.1", "v": "vio.3", "V": "vio.4", "x": "ink.0", "A": "steel.2", "B": "steel.1", "D": "vio.1", "E": "vio.3", "e": "void.2", "g": "steel.2", "h": "steel.1", "j": "steel.0", "W": "vio.1"})
 
 
 # ---------------------------------------------------------------------------- sword_shield_belfry

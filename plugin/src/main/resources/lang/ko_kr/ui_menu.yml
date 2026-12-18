@@ -116,7 +116,7 @@ ui:
       class: "<class>"
       level: "<c:xp><bar></c:xp> <c:muted><pct></c:muted>"
       paragon: "<c:muted>공명</c:muted> <c:info><paragon></c:info> <c:xp><bar></c:xp> <c:muted><pct></c:muted>"
-      gold: "<glyph:icon.currency.gold> <c:gold><gold></c:gold>"
+      gold: "<glyph:icon.currency.gold> <c:gold><amount></c:gold>"
       playtime: "<c:muted>플레이 시간 <c:text><time></c:text></c:muted>"
       keybind: "<c:dim>웅크리고 F: 메뉴 열기</c:dim>"
       click: "<c:accent>클릭</c:accent><c:muted>: 캐릭터 정보</c:muted>"
@@ -227,7 +227,7 @@ ui:
       lore:
         - "<c:muted>분배한 포인트를 모두 돌려받음</c:muted>"
       free: "<c:success>첫 초기화 무료</c:success>"
-      cost: "<c:muted>비용</c:muted> <glyph:icon.currency.gold> <c:gold><gold></c:gold>"
+      cost: "<c:muted>비용</c:muted> <glyph:icon.currency.gold> <c:gold><amount></c:gold>"
       nothing_lore: "<c:dim>분배한 포인트 없음</c:dim>"
       nothing: "<prefix><c:warning>초기화할 능력치 포인트가 없습니다.</c:warning>"
       in_combat: "<prefix><c:warning>전투 중에는 초기화할 수 없습니다.</c:warning>"
@@ -235,10 +235,10 @@ ui:
       heading: "능력치 초기화"
       body: "분배한 포인트 <points>개를 모두 돌려받습니다."
       note_free: "첫 초기화는 무료입니다."
-      note_cost: "비용: 골드 <gold>"
+      note_cost: "비용: 골드 <amount>"
       ok: "초기화"
-      changed: "<prefix><c:warning>정보가 바뀌어 초기화를 취소했습니다. 다시 시도해 주세요.</c:warning>"
-      no_gold: "<prefix><c:error>골드가 부족합니다. (필요: <gold>)</c:error>"
+      changed: "<prefix><c:warning>정보가 바뀌어 초기화를 취소했습니다.</c:warning>"
+      no_gold: "<prefix><c:error>골드가 부족합니다. (필요: <amount>)</c:error>"
       done: "<prefix><c:success>능력치를 초기화했습니다.</c:success> <c:muted>미분배 포인트 <points></c:muted>"
 
   settings:
@@ -246,8 +246,8 @@ ui:
     current: "<c:muted>현재</c:muted> <value>"
     value_name: "<c:text><name></c:text> <c:dim>·</c:dim> <value>"
     value:
-      on: "<c:success>켜짐</c:success>"
-      off: "<c:error>꺼짐</c:error>"
+      "on": "<c:success>켜짐</c:success>"
+      "off": "<c:error>꺼짐</c:error>"
       open: "<c:accent>열기</c:accent>"
       volume: "<c:primary><value>%</c:primary>"
       scale:

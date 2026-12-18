@@ -40,7 +40,8 @@ class PackConfigTest {
         assertTrue(c.deliveryEnabled);
         assertEquals(PackConfig.Phase.CONFIGURATION, c.phase);
         assertTrue(c.enforce);
-        assertEquals(8163, c.hostPort);
+        assertEquals(PackConfig.AUTO_PORT, c.hostPort);
+        assertEquals(26565, c.port(25565));
         assertEquals("resona-pack", c.hostPath);
         assertEquals("", c.hostPublicUrl);
         assertEquals(30, c.rateRequests);
@@ -63,7 +64,7 @@ class PackConfigTest {
                   enforce: maybe
                   timeout-seconds: 1.5
                 """, w);
-        assertEquals(8163, c.hostPort);
+        assertEquals(PackConfig.AUTO_PORT, c.hostPort);
         assertEquals("resona-pack", c.hostPath);
         assertEquals("", c.hostPublicUrl);
         assertEquals(4, c.hostThreads);
@@ -96,6 +97,15 @@ class PackConfigTest {
         assertTrue(c.isExempt("Someone", id));
         assertFalse(c.isExempt("Someone", UUID.randomUUID()));
         assertFalse(load("", new ArrayList<>()).isExempt("ResonaBot", id));
+    }
+
+    @Test
+    void portIsFixedOrFollowsTheGamePort() throws Exception {
+        assertEquals(8163, load("host: {port: 8163}", new ArrayList<>()).port(25565));
+        assertEquals(26565, PackConfig.autoPort(25565));
+        assertEquals(26597, PackConfig.autoPort(25597));
+        assertEquals(64535, PackConfig.autoPort(65535));
+        assertEquals(PackConfig.AUTO_PORT, load("host: {port: AUTO}", new ArrayList<>()).hostPort);
     }
 
     @Test

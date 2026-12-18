@@ -129,7 +129,7 @@ public final class PackCommands {
         if (service.hosting()) {
             PackHttpServer.Stats st = service.httpStats();
             Messages.send(s, "pack.cmd.status.http", Text.ph("bind", cfg.hostBind.isBlank() ? "*" : cfg.hostBind),
-                    Text.ph("port", cfg.hostPort), Text.ph("served", Formats.integer(st.served())),
+                    Text.ph("port", service.httpPort()), Text.ph("served", Formats.integer(st.served())),
                     Text.ph("bytes", PackSources.bytes(st.bytesSent())), Text.ph("limited", Formats.integer(st.rateLimited())),
                     Text.ph("busy", Formats.integer(st.busy())), Text.ph("missing", Formats.integer(st.notFound())));
         }

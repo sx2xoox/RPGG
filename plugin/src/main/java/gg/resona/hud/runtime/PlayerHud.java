@@ -77,6 +77,13 @@ final class PlayerHud {
     final LinkedHashMap<UUID, BossView> bosses = new LinkedHashMap<>();
     final Map<UUID, Trail> bossTrails = new HashMap<>();
     final Set<String> suppressed = new HashSet<>();
+    /** Reasons the HUD is blanked (HUD dialogue): bars kept with empty titles, no action bar, toast clocks stopped. */
+    final Set<String> blanked = new HashSet<>();
+    /** The blank was applied to the bars (titles emptied, tracker hidden). */
+    boolean blankApplied;
+    /** Wall time the current blank started, and the total blanked time the toast clock skips. */
+    long blankedAt;
+    long toastClockOffset;
     String zoneId;
     long zoneChangedAt;
     List<Component> trackerLines = List.of();

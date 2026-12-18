@@ -1106,6 +1106,321 @@
       "height": 15,
       "ascent": 10
     },
+    "hud.dialogue.box.l": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue000",
+      "width": 159,
+      "height": 74,
+      "ascent": 47
+    },
+    "hud.dialogue.box.r": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue001",
+      "width": 159,
+      "height": 74,
+      "ascent": 47
+    },
+    "hud.dialogue.card.bounty": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue002",
+      "width": 10,
+      "height": 9,
+      "ascent": 36
+    },
+    "hud.dialogue.card.daily": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue003",
+      "width": 10,
+      "height": 9,
+      "ascent": 36
+    },
+    "hud.dialogue.card.main": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue004",
+      "width": 10,
+      "height": 9,
+      "ascent": 36
+    },
+    "hud.dialogue.card.objective": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue005",
+      "width": 10,
+      "height": 9,
+      "ascent": 23
+    },
+    "hud.dialogue.card.reward": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue006",
+      "width": 10,
+      "height": 9,
+      "ascent": 10
+    },
+    "hud.dialogue.card.side": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue007",
+      "width": 10,
+      "height": 9,
+      "ascent": 36
+    },
+    "hud.dialogue.choices.bottom": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue008",
+      "width": 159,
+      "height": 5,
+      "ascent": 61
+    },
+    "hud.dialogue.choices.row_0": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue009",
+      "width": 159,
+      "height": 14,
+      "ascent": 75
+    },
+    "hud.dialogue.choices.row_0.locked": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue00a",
+      "width": 159,
+      "height": 14,
+      "ascent": 75
+    },
+    "hud.dialogue.choices.row_0.selected": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue00b",
+      "width": 159,
+      "height": 14,
+      "ascent": 75
+    },
+    "hud.dialogue.choices.row_1": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue00c",
+      "width": 159,
+      "height": 14,
+      "ascent": 89
+    },
+    "hud.dialogue.choices.row_1.locked": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue00d",
+      "width": 159,
+      "height": 14,
+      "ascent": 89
+    },
+    "hud.dialogue.choices.row_1.selected": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue00e",
+      "width": 159,
+      "height": 14,
+      "ascent": 89
+    },
+    "hud.dialogue.choices.row_2": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue00f",
+      "width": 159,
+      "height": 14,
+      "ascent": 103
+    },
+    "hud.dialogue.choices.row_2.locked": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue010",
+      "width": 159,
+      "height": 14,
+      "ascent": 103
+    },
+    "hud.dialogue.choices.row_2.selected": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue011",
+      "width": 159,
+      "height": 14,
+      "ascent": 103
+    },
+    "hud.dialogue.choices.row_3": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue012",
+      "width": 159,
+      "height": 14,
+      "ascent": 117
+    },
+    "hud.dialogue.choices.row_3.locked": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue013",
+      "width": 159,
+      "height": 14,
+      "ascent": 117
+    },
+    "hud.dialogue.choices.row_3.selected": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue014",
+      "width": 159,
+      "height": 14,
+      "ascent": 117
+    },
+    "hud.dialogue.choices.top_1": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue015",
+      "width": 159,
+      "height": 5,
+      "ascent": 80
+    },
+    "hud.dialogue.choices.top_2": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue016",
+      "width": 159,
+      "height": 5,
+      "ascent": 94
+    },
+    "hud.dialogue.choices.top_3": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue017",
+      "width": 159,
+      "height": 5,
+      "ascent": 108
+    },
+    "hud.dialogue.choices.top_4": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue018",
+      "width": 159,
+      "height": 5,
+      "ascent": 122
+    },
+    "hud.dialogue.end": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue019",
+      "width": 10,
+      "height": 7,
+      "ascent": -1
+    },
+    "hud.dialogue.key.1_4": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue01a",
+      "width": 19,
+      "height": 11,
+      "ascent": -10
+    },
+    "hud.dialogue.key.f": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue01b",
+      "width": 12,
+      "height": 11,
+      "ascent": -10
+    },
+    "hud.dialogue.key.lmb": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue01c",
+      "width": 10,
+      "height": 11,
+      "ascent": -10
+    },
+    "hud.dialogue.key.rmb": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue01d",
+      "width": 10,
+      "height": 11,
+      "ascent": -10
+    },
+    "hud.dialogue.key.shift": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue01e",
+      "width": 27,
+      "height": 11,
+      "ascent": -10
+    },
+    "hud.dialogue.key.wheel": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue01f",
+      "width": 10,
+      "height": 11,
+      "ascent": -10
+    },
+    "hud.dialogue.next_0": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue020",
+      "width": 10,
+      "height": 7,
+      "ascent": -1
+    },
+    "hud.dialogue.next_1": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue021",
+      "width": 10,
+      "height": 7,
+      "ascent": -2
+    },
+    "hud.dialogue.portrait_frame": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue022",
+      "width": 57,
+      "height": 56,
+      "ascent": 40
+    },
+    "hud.dialogue.tab.left": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue023",
+      "width": 9,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_1": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue024",
+      "width": 2,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_128": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue025",
+      "width": 129,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_16": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue026",
+      "width": 17,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_2": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue027",
+      "width": 3,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_32": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue028",
+      "width": 33,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_4": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue029",
+      "width": 5,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_64": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue02a",
+      "width": 65,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.mid_8": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue02b",
+      "width": 9,
+      "height": 16,
+      "ascent": 55
+    },
+    "hud.dialogue.tab.right": {
+      "font": "resona:hud_dialogue",
+      "char": "\ue02c",
+      "width": 15,
+      "height": 16,
+      "ascent": 55
+    },
     "hud.font.0": {
       "font": "resona:hud",
       "char": "\ue03d",
@@ -3556,12 +3871,26 @@
       "height": 8,
       "ascent": 7
     },
+    "icon.currency.bounty_token@dlg3": {
+      "font": "resona:icons_dlg3",
+      "char": "\ue00c",
+      "width": 9,
+      "height": 8,
+      "ascent": 9
+    },
     "icon.currency.gold": {
       "font": "resona:icons",
       "char": "\ue00d",
       "width": 9,
       "height": 8,
       "ascent": 7
+    },
+    "icon.currency.gold@dlg3": {
+      "font": "resona:icons_dlg3",
+      "char": "\ue00d",
+      "width": 9,
+      "height": 8,
+      "ascent": 9
     },
     "icon.currency.rift_crystal": {
       "font": "resona:icons",
@@ -3570,12 +3899,26 @@
       "height": 8,
       "ascent": 7
     },
+    "icon.currency.rift_crystal@dlg3": {
+      "font": "resona:icons_dlg3",
+      "char": "\ue00e",
+      "width": 9,
+      "height": 8,
+      "ascent": 9
+    },
     "icon.currency.shard": {
       "font": "resona:icons",
       "char": "\ue00f",
       "width": 8,
       "height": 8,
       "ascent": 7
+    },
+    "icon.currency.shard@dlg3": {
+      "font": "resona:icons_dlg3",
+      "char": "\ue00f",
+      "width": 8,
+      "height": 8,
+      "ascent": 9
     },
     "icon.element.fire": {
       "font": "resona:icons",

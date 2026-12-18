@@ -14,15 +14,12 @@ import java.util.function.Consumer;
 final class Tracker {
 
     final UUID player;
-    volatile String name;
     volatile PackState state = PackState.NONE;
-    /** Id/hash of the offer whose answers count; answers about other ids are ignored. */
+    /** Id of the offer whose answers count (derived from the pack hash); answers about other ids are ignored. */
     volatile UUID offerId;
-    volatile String offerSha1;
     volatile long sentAt;
     /** The current offer was made in game (timeouts are enforced by the main-thread sweep). */
     volatile boolean inGame;
-    volatile ResourcePackStatus lastStatus;
     /** Final answer given during the configuration phase, re-announced as a Bukkit event after join. */
     volatile ResourcePackStatus configOutcome;
     /** Soft-mode notice to show once the player is in the world ({@code pack.notice.<reason>}). */
@@ -36,17 +33,14 @@ final class Tracker {
     volatile boolean sendScheduled;
     final List<Consumer<PackState>> waiters = new ArrayList<>();
 
-    Tracker(UUID player, String name) {
+    Tracker(UUID player) {
         this.player = player;
-        this.name = name;
     }
 
-    void offered(UUID id, String sha1, boolean inGame, long now) {
+    void offered(UUID id, boolean inGame, long now) {
         this.offerId = id;
-        this.offerSha1 = sha1;
         this.inGame = inGame;
         this.sentAt = now;
-        this.lastStatus = null;
         this.state = PackState.PENDING;
     }
 }

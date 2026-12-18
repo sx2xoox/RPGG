@@ -42,7 +42,7 @@ def npc_view(npc, right, up, back, label, face_up=0.6, wait=3):
 def build(name, fov, part, size, gui):
     w, h = size
     k = w / 1280
-    steps = [{"wait_join": 300}, {"wait": 8}, {"screenshot": "select"}]
+    steps = [{"wait_join": 300}, {"wait": 15}, {"screenshot": "select"}]
     for x, y in CREATE:
         steps += [{"click": {"button": "left", "x": round(x * k), "y": round(y * k)}}, {"wait": 3}]
     steps += [{"wait": 4}, {"key": "Escape"}, {"wait": 2}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},

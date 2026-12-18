@@ -171,6 +171,7 @@ public final class GatherController implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void onInteract(PlayerInteractEvent e) {
+        if (gg.resona.hud.dialogue.HudDialogues.talking(e.getPlayer())) return; // the HUD dialogue box takes clicks
         Block b = e.getClickedBlock();
         if (b == null) return;
         Action a = e.getAction();

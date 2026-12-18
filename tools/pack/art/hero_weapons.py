@@ -112,7 +112,7 @@ def write(m, icon_rows, icon_keys, comment, pal, preview_only=False):
     if not m.display and m.ident.startswith("bow_"):
         m.display = HDISP.bow_display(m.hold)
     if not m.display and family(m.ident) in HDISP.PRESETS:
-        m.display = HDISP.display_for(family(m.ident), m.hold)
+        m.display = HDISP.display_for(family(m.ident), m.hold, HDISP.grip_top_of(m))
     states = []
     if m.ident.startswith("bow_"):
         # draw states share the rest model's atlas (one texture set per item definition)

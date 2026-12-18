@@ -33,6 +33,14 @@ public final class Cover {
     public static final Style KNOLL = new Style(0.70, 0.55, 0.03,
             new String[]{"OXEYE_DAISY", "CORNFLOWER"}, new String[]{"OXEYE_DAISY"});
 
+    /**
+     * Rustwood forest floor (docs/WORLD.md §3.3): sparse olive grass under drifts of fallen poplar leaves, ferns and
+     * red shrubs, a few mushrooms.
+     */
+    public static final Style RUST = new Style(0.36, 0.12, 0.22,
+            new String[]{"LEAF_LITTER", "LEAF_LITTER", "LEAF_LITTER", "FERN", "RED_SHRUB", "BUSH"},
+            new String[]{"RED_MUSHROOM", "BROWN_MUSHROOM", "FERN", "RED_SHRUB"});
+
     /** Whether the generator leaves this chunk without vanilla decoration (must match ResonaChunkGenerator). */
     public static boolean decorFree(WorldLayout layout, int chunkX, int chunkZ) {
         double cx = (chunkX << 4) + 8, cz = (chunkZ << 4) + 8;
@@ -117,6 +125,11 @@ public final class Cover {
     }
 
     private static BlockSpec flower(String sp, long salt, int x, int z) {
+        if (sp.equals("LEAF_LITTER")) {
+            String[] f = {"north", "east", "south", "west"};
+            int amount = 1 + (int) (Rand.u(salt + 8, x, z) * 4);
+            return BlockSpec.of(sp, "facing=" + f[(int) (Rand.u(salt + 9, x, z) * 4)] + ",segment_amount=" + amount);
+        }
         if (sp.equals("PINK_PETALS") || sp.equals("WILDFLOWERS")) {
             String[] f = {"north", "east", "south", "west"};
             int amount = 1 + (int) (Rand.u(salt + 8, x, z) * 4);

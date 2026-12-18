@@ -1,0 +1,51 @@
+# HUD dialogue box (docs/modules/hud_dialogue.md §4, §16), font resona:hud_dialogue, drawn on the action-bar line.
+# WRITTEN by `python3 tools/pack/gen/hud_dialogue.py --write-decl` - do not edit by hand (art: tools/pack/gen/hud_dialogue.py).
+# ascent = b - 65 where b = distance of the glyph's top row from the screen bottom (§3). Names, sizes and ascents are
+# the contract with gg.resona.hud.dialogue (§16): change the spec table first.
+font: hud_dialogue
+glyphs:
+  hud.dialogue.box.l: {gen: hud_dialogue/box/l, ascent: 47, preview_group: hud.dialogue}
+  hud.dialogue.box.r: {gen: hud_dialogue/box/r, ascent: 47, preview_group: hud.dialogue}
+  hud.dialogue.card.bounty: {gen: hud_dialogue/card/bounty, ascent: 36, preview_group: hud.dialogue}
+  hud.dialogue.card.daily: {gen: hud_dialogue/card/daily, ascent: 36, preview_group: hud.dialogue}
+  hud.dialogue.card.main: {gen: hud_dialogue/card/main, ascent: 36, preview_group: hud.dialogue}
+  hud.dialogue.card.objective: {gen: hud_dialogue/card/objective, ascent: 23, preview_group: hud.dialogue}
+  hud.dialogue.card.reward: {gen: hud_dialogue/card/reward, ascent: 10, preview_group: hud.dialogue}
+  hud.dialogue.card.side: {gen: hud_dialogue/card/side, ascent: 36, preview_group: hud.dialogue}
+  hud.dialogue.choices.bottom: {gen: hud_dialogue/choices/bottom, ascent: 61, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_0: {gen: hud_dialogue/choices/row_0, ascent: 75, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_0.locked: {gen: hud_dialogue/choices/row_0/locked, ascent: 75, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_0.selected: {gen: hud_dialogue/choices/row_0/selected, ascent: 75, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_1: {gen: hud_dialogue/choices/row_1, ascent: 89, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_1.locked: {gen: hud_dialogue/choices/row_1/locked, ascent: 89, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_1.selected: {gen: hud_dialogue/choices/row_1/selected, ascent: 89, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_2: {gen: hud_dialogue/choices/row_2, ascent: 103, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_2.locked: {gen: hud_dialogue/choices/row_2/locked, ascent: 103, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_2.selected: {gen: hud_dialogue/choices/row_2/selected, ascent: 103, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_3: {gen: hud_dialogue/choices/row_3, ascent: 117, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_3.locked: {gen: hud_dialogue/choices/row_3/locked, ascent: 117, preview_group: hud.dialogue}
+  hud.dialogue.choices.row_3.selected: {gen: hud_dialogue/choices/row_3/selected, ascent: 117, preview_group: hud.dialogue}
+  hud.dialogue.choices.top_1: {gen: hud_dialogue/choices/top_1, ascent: 80, preview_group: hud.dialogue}
+  hud.dialogue.choices.top_2: {gen: hud_dialogue/choices/top_2, ascent: 94, preview_group: hud.dialogue}
+  hud.dialogue.choices.top_3: {gen: hud_dialogue/choices/top_3, ascent: 108, preview_group: hud.dialogue}
+  hud.dialogue.choices.top_4: {gen: hud_dialogue/choices/top_4, ascent: 122, preview_group: hud.dialogue}
+  hud.dialogue.end: {gen: hud_dialogue/end, ascent: -1, preview_group: hud.dialogue}
+  hud.dialogue.key.1_4: {gen: hud_dialogue/key/1_4, ascent: -10, preview_group: hud.dialogue}
+  hud.dialogue.key.f: {gen: hud_dialogue/key/f, ascent: -10, preview_group: hud.dialogue}
+  hud.dialogue.key.lmb: {gen: hud_dialogue/key/lmb, ascent: -10, preview_group: hud.dialogue}
+  hud.dialogue.key.rmb: {gen: hud_dialogue/key/rmb, ascent: -10, preview_group: hud.dialogue}
+  hud.dialogue.key.shift: {gen: hud_dialogue/key/shift, ascent: -10, preview_group: hud.dialogue}
+  hud.dialogue.key.wheel: {gen: hud_dialogue/key/wheel, ascent: -10, preview_group: hud.dialogue}
+  hud.dialogue.next_0: {gen: hud_dialogue/next_0, ascent: -1, preview_group: hud.dialogue}
+  hud.dialogue.next_1: {gen: hud_dialogue/next_1, ascent: -2, preview_group: hud.dialogue}
+  hud.dialogue.portrait_frame: {gen: hud_dialogue/portrait_frame, ascent: 40, preview_group: hud.dialogue}
+  hud.dialogue.tab.left: {gen: hud_dialogue/tab/left, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_1: {gen: hud_dialogue/tab/mid_1, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_128: {gen: hud_dialogue/tab/mid_128, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_16: {gen: hud_dialogue/tab/mid_16, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_2: {gen: hud_dialogue/tab/mid_2, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_32: {gen: hud_dialogue/tab/mid_32, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_4: {gen: hud_dialogue/tab/mid_4, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_64: {gen: hud_dialogue/tab/mid_64, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.mid_8: {gen: hud_dialogue/tab/mid_8, ascent: 55, preview_group: hud.dialogue}
+  hud.dialogue.tab.right: {gen: hud_dialogue/tab/right, ascent: 55, preview_group: hud.dialogue}

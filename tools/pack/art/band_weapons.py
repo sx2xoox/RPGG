@@ -63,7 +63,7 @@ def icon_of(ident):
 def display(m, fam):
     if fam == "bow":
         return HDISP.bow_display(m.hold)
-    return HDISP.display_for(fam, m.hold)
+    return HDISP.display_for(fam, m.hold, HDISP.grip_top_of(m))
 
 
 def build(ident, pal):

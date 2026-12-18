@@ -153,6 +153,7 @@ public final class StanceController implements Listener {
     @EventHandler(priority = EventPriority.LOW)
     @SuppressWarnings("deprecation") // Material#isInteractable: good enough to keep doors and chests usable
     public void onInteract(PlayerInteractEvent e) {
+        if (gg.resona.hud.dialogue.HudDialogues.talking(e.getPlayer())) return; // the HUD dialogue box takes clicks
         if (e.getHand() != EquipmentSlot.HAND) return;
         Action a = e.getAction();
         Player p = e.getPlayer();

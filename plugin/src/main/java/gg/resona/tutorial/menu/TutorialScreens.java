@@ -89,24 +89,26 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
         PlayerSession s = session(p);
         if (s == null) return;
         boolean veteran = rt.settings(s).veteran;
-        DialogueScreen.builder(p).frame(FRAME)
+        // HUD dialogue box over the deck (no NPC entity: anchored where the player stands, camera stays); the chest
+        // dialogue screen where the box cannot draw
+        gg.resona.hud.dialogue.HudDialogues.present(p, gg.resona.hud.dialogue.Scene.builder()
                 .speaker(Messages.get("tutorial.voice.offer.speaker"))
-                .role(Messages.get("tutorial.voice.offer.role"))
+                .place(Messages.get("tutorial.voice.offer.role"))
                 .portrait("deckhand")
                 .text(Messages.get(veteran ? "tutorial.voice.offer.text_veteran" : "tutorial.voice.offer.text"))
-                .response(new DialogueScreen.Response(Messages.get("tutorial.offer.watch"), tip("tutorial.offer.watch_tip"), null, pl -> {
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.offer.watch"), tip("tutorial.offer.watch_tip"), pl -> {
                     close(pl);
                     rt.begin(pl, true);
                 }))
-                .response(new DialogueScreen.Response(Messages.get("tutorial.offer.quick"), tip("tutorial.offer.quick_tip"), null, pl -> {
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.offer.quick"), tip("tutorial.offer.quick_tip"), pl -> {
                     close(pl);
                     rt.begin(pl, false);
                 }))
-                .response(new DialogueScreen.Response(Messages.get("tutorial.offer.skip"), tip("tutorial.offer.skip_tip"), null,
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.offer.skip"), tip("tutorial.offer.skip_tip"),
                         pl -> skipConfirm(pl, () -> offer(pl))))
                 .onClose(pl -> pl.sendMessage(Messages.get("tutorial.chat.postponed",
                         Text.ph("button", Buttons.of("tutorial.button.menu", "tutorial.button.menu_hover", Buttons.COMMAND)))))
-                .build().show();
+                .build());
     }
 
     /** Skip confirmation; {@code back} = the screen to return to (null closes). */
@@ -114,21 +116,32 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
         PlayerSession s = session(p);
         if (s == null) return;
         boolean rewards = !rt.config().rewards().onSkip().isEmpty();
-        ConfirmScreen.builder(p).frame(FRAME)
+        Consumer<Player> confirm = pl -> {
+            close(pl);
+            rt.skip(pl);
+        };
+        Consumer<Player> cancel = pl -> {
+            if (back != null) back.run();
+            else close(pl);
+        };
+        // HUD yes/no (cancel preselected); the chest confirm screen where the box cannot draw
+        gg.resona.hud.dialogue.HudDialogues.present(p, gg.resona.hud.dialogue.Scene.builder()
+                .speaker(Messages.get("tutorial.skip.title"))
+                .text(Messages.get("tutorial.skip.heading").append(Component.newline())
+                        .append(Messages.get(rewards ? "tutorial.skip.body" : "tutorial.skip.body_no_rewards"))
+                        .append(Component.newline()).append(Messages.get("tutorial.skip.note")))
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.skip.confirm"), confirm).withDanger(true))
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.skip.cancel"), cancel))
+                .initial(1)
+                .build(), () -> ConfirmScreen.builder(p).frame(FRAME)
                 .title(Messages.get("tutorial.skip.title"))
                 .icon(TutorialArt.icon(Material.BARRIER, Messages.get("tutorial.skip.title"), List.of(), "gui/tutorial/skip", "gui/cancel"))
                 .heading(Messages.get("tutorial.skip.heading"))
                 .body(Messages.get(rewards ? "tutorial.skip.body" : "tutorial.skip.body_no_rewards"))
                 .note(Messages.get("tutorial.skip.note"))
-                .confirm(Messages.get("tutorial.skip.confirm"), Art.Style.DANGER, pl -> {
-                    close(pl);
-                    rt.skip(pl);
-                })
-                .cancel(Messages.get("tutorial.skip.cancel"), pl -> {
-                    if (back != null) back.run();
-                    else close(pl);
-                })
-                .build().show();
+                .confirm(Messages.get("tutorial.skip.confirm"), Art.Style.DANGER, confirm)
+                .cancel(Messages.get("tutorial.skip.cancel"), cancel)
+                .build().show());
     }
 
     // ------------------------------------------------------------------ class welcome
@@ -474,13 +487,18 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
         if (d.status() != Status.ACTIVE || d.step == null) return;
         var npcs = rt.hooks().npcs();
         var def = npcs == null ? null : npcs.npc(rt.config().guideNpc()).orElse(null);
-        DialogueScreen.builder(p).frame(FRAME)
+        gg.resona.hud.dialogue.Scene.Builder b = gg.resona.hud.dialogue.Scene.builder()
                 .speaker(def == null ? Messages.get("tutorial.voice.guide.speaker") : Text.mm(Text.escape(def.name())))
-                .role(def == null ? null : Text.mm(Text.escape(def.role())))
+                .place(def == null ? null : Text.mm(Text.escape(def.role())))
                 .portrait(def == null || def.portrait() == null ? rt.config().guideNpc() : def.portrait())
                 .text(Messages.get("tutorial.voice.guide." + d.step.id()))
-                .response(DialogueScreen.Response.of(Messages.get("tutorial.voice.guide.ok"), this::close))
-                .response(DialogueScreen.Response.of(Messages.get("tutorial.voice.guide.detail"), this::stepDetail))
-                .build().show();
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.voice.guide.ok"), this::close))
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.voice.guide.detail"), this::stepDetail));
+        // inside the guide's conversation the box keeps its anchor; opened on its own it follows the guide
+        if (!gg.resona.hud.dialogue.HudDialogues.talking(p) && npcs != null) {
+            var e = npcs.entity(rt.config().guideNpc());
+            if (e != null && e.isValid()) b.anchor(e, false);
+        }
+        gg.resona.hud.dialogue.HudDialogues.present(p, b.build());
     }
 }

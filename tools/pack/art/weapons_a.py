@@ -925,19 +925,13 @@ def ic_first_toll():
 
 
 def ic_frozen_vow():
-    """Frozen Vow icon: cold steel blade with an ice fuller, ice crystals erupting from both edges,
-    frost-steel guard with icicles, blue grip, seal-crystal pommel."""
+    """Frozen Vow icon (r11, the 3D re-made as a sword left in a snowfield): cold steel blade with an ice fuller,
+    a lumpy ice crust on the lit edge by the guard (no evenly spaced spikes), frost on the blade root, a snow cap on
+    the iced quillon, icicles under the guard, blue grip, seal-crystal pommel."""
     c = Canvas(dict(A="steel.3", B="steel.2", C="steel.1", D="steel.0", f="frost.2", F="frost.1",
-                    G="frost.0", m="steel.3", M="steel.2", n="steel.1", w="mp.1", W="mp.0"))
+                    G="frost.0", m="steel.3", M="steel.2", n="steel.1", w="mp.1", W="mp.0", S="holy.2"))
     c.diag(-1, 13, 13, 16, tipcut(13, lambda d, t: "A" if t <= 13 else ("B" if t == 14 else
                                                        ("F" if (t == 15 and 0 <= d <= 9) else ("C" if t == 15 else "D")))))
-    # ice crystals growing straight out of both edges (perpendicular spikes)
-    for ax, ay in ((11, 2), (8, 5)):                  # lit edge: spike up-left
-        c.pts([(ax - 1, ay), (ax - 1, ay - 1)], "F")
-        c.set(ax - 2, ay - 1, "f")
-    for dx, dy in ((12, 4), (9, 7)):                  # shadow edge: spike down-right
-        c.pts([(dx + 1, dy), (dx + 1, dy + 1)], "F")
-        c.set(dx + 2, dy + 1, "G")
     c.diag(-3, -2, 9, 20, lambda d, t: "m" if t <= 12 else ("M" if t <= 16 else "n"))
     c.pts([(2, 6), (2, 7), (3, 7)], "f")              # icicles hanging off the guard ends
     c.pts([(8, 12), (9, 12)], "F")
@@ -946,6 +940,21 @@ def ic_frozen_vow():
     c.paint([".f.",
              "fFG",
              ".G."], 0, 12)
+    # ice crust on the lit edge, heaviest at the guard, thinning a third of the way up
+    c.paint(["....F",
+             "..Ff.",
+             "FFf..",
+             "fF..."], 5, 3)
+    c.set(10, 2, "F")
+    # frost creeping up the blade root
+    c.pts([(6, 7), (7, 6)], "f")
+    c.pts([(7, 7), (8, 6), (8, 5)], "F")
+    c.set(8, 8, "G")
+    # rime on the other edge, low
+    c.set(10, 7, "F")
+    # snow on the iced quillon and a thin line on the other one
+    c.pts([(3, 5), (4, 5), (2, 5)], "S")
+    c.set(9, 10, "S")
     return c
 
 

@@ -77,6 +77,7 @@ Gradle 작업 (`cd plugin`):
 - 다운로드 주소: `host.public-url`(리버스 프록시·TLS·다른 호스트명) → 비어 있으면 **플레이어가 접속에 쓴 주소**(핸드셰이크 호스트명,
   Forge `\0` 접미사 제거·DNS 이름/IP 형식만 허용) + `host.port` → 그것도 없으면 `server-ip`. 프록시(Velocity 등) 뒤라면 `public-url`
   을 지정한다.
+- 포트를 열 수 없으면(이미 사용 중 등) SEVERE 로그와 함께 배포를 끄며 아무도 쫓아내지 않는다. 방화벽에서 이 포트를 열어야 한다.
 
 ## 4. 전송과 응답
 
@@ -140,7 +141,7 @@ id 가 버전마다 달라서 지난 버전에 대한 늦은 응답은 무시된
 | 키 | 기본 | 설명 |
 |---|---|---|
 | `source.mode` / `file` / `url` / `sha1` | `embedded` / `pack/resona-pack.zip` / "" / "" | §3 |
-| `host.enabled` / `bind` / `port` | `true` / `0.0.0.0` / `8163` | 내장 HTTP 서버 |
+| `host.enabled` / `bind` / `port` | `true` / `0.0.0.0` / `auto` | 내장 HTTP 서버. `auto` = 게임 포트 + 1000(25565 → 26565, 한 호스트의 여러 서버가 겹치지 않음), 숫자로 고정 가능 |
 | `host.public-url` | "" | 클라이언트용 기본 주소. 비우면 접속 주소 |
 | `host.path` | `resona-pack` | 경로 한 단계 `[a-z0-9_-]` |
 | `host.threads` / `max-concurrent` | 4 / 64 | 작업 스레드, 동시 전송 |

@@ -31,14 +31,14 @@ import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Deque;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -74,6 +74,10 @@ public final class PackService {
     public record ReloadResult(boolean ok, boolean changed, String oldSha1, String newSha1, String error, int pushed) {
     }
 
+    /** A loaded, validated pack and its manifest, ready to be put in service. */
+    private record Prepared(PackArtifact artifact, PackManifest manifest, boolean manifestFromEmbedded) {
+    }
+
     /** One offer: the pack id is derived from the hash, so a new version is a new pack to the client. */
     record Offer(UUID id, URI uri, String sha1, long size) {
     }
@@ -85,7 +89,8 @@ public final class PackService {
     private final PackHttpServer http;
     private final ConcurrentHashMap<UUID, Tracker> trackers = new ConcurrentHashMap<>();
     private final Map<String, Supplier<? extends Collection<PackReference>>> sources = new LinkedHashMap<>();
-    private final Deque<UUID> pushQueue = new ArrayDeque<>();
+    /** Players waiting for an updated pack after a reload, in order (main thread). */
+    private final Set<UUID> pushQueue = new LinkedHashSet<>();
 
     private volatile PackConfig config;
     private volatile PackArtifact artifact;
@@ -111,7 +116,7 @@ public final class PackService {
         PackConfig cfg = loadConfig();
         config = cfg;
         try {
-            install(cfg, loadArtifact(cfg));
+            install(cfg, prepare(cfg));
         } catch (IOException | RuntimeException e) {
             problem = e.getMessage();
             log.severe("Pack unavailable, players will not receive it: " + e.getMessage());
@@ -138,9 +143,9 @@ public final class PackService {
     public ReloadResult reload() {
         PackConfig cfg = loadConfig();
         String old = artifact == null ? null : artifact.sha1();
-        PackArtifact next;
+        Prepared next;
         try {
-            next = loadArtifact(cfg);
+            next = prepare(cfg);
         } catch (IOException | RuntimeException e) {
             log.severe("Pack reload failed, keeping the current pack: " + e.getMessage());
             return new ReloadResult(false, false, old, old, e.getMessage(), 0);
@@ -151,54 +156,46 @@ public final class PackService {
         } catch (IOException e) {
             problem = e.getMessage();
             log.severe("Pack reload: " + e.getMessage());
-            return new ReloadResult(false, false, old, next.sha1(), e.getMessage(), 0);
+            return new ReloadResult(false, false, old, next.artifact().sha1(), e.getMessage(), 0);
         }
-        boolean changed = old == null || !old.equals(next.sha1());
+        String sha1 = next.artifact().sha1();
+        boolean changed = old == null || !old.equals(sha1);
         int queued = 0;
         if (changed && problem == null && cfg.deliveryEnabled) {
             for (Player p : Bukkit.getOnlinePlayers()) {
-                if (!pushQueue.contains(p.getUniqueId())) pushQueue.add(p.getUniqueId());
+                pushQueue.add(p.getUniqueId());
                 queued++;
             }
         }
         logSummary();
-        return new ReloadResult(true, changed, old, next.sha1(), null, queued);
+        return new ReloadResult(true, changed, old, sha1, null, queued);
     }
 
     private PackConfig loadConfig() {
         return PackConfig.load(plugin.moduleConfig("pack"), msg -> log.warning("modules/pack.yml: " + msg));
     }
 
-    private PackArtifact loadArtifact(PackConfig cfg) throws IOException {
+    /** Loads and validates the configured pack without touching the one in service. */
+    private Prepared prepare(PackConfig cfg) throws IOException {
         PackArtifact a = PackSources.load(cfg, plugin::getResource, plugin.getDataFolder().toPath());
         if (a.hosted()) {
             PackManifest m = PackManifest.read(a.data());
             if (!m.hasMcmeta()) throw new IOException(a.location() + " is not a resource pack (no pack.mcmeta at the root)");
+            return new Prepared(a, m, false);
         }
-        return a;
+        byte[] copy = PackSources.embeddedOrNull(plugin::getResource);
+        return new Prepared(a, copy == null ? PackManifest.EMPTY : PackManifest.read(copy), copy != null);
     }
 
-    /** Makes {@code a} the served pack: manifest, HTTP server, router. */
-    private void install(PackConfig cfg, PackArtifact a) throws IOException {
-        PackManifest m;
-        boolean fromEmbedded = false;
-        if (a.hosted()) {
-            m = PackManifest.read(a.data());
-        } else {
-            byte[] copy = PackSources.embeddedOrNull(plugin::getResource);
-            m = copy == null ? PackManifest.EMPTY : PackManifest.read(copy);
-            fromEmbedded = copy != null;
-        }
+    /** Makes the prepared pack the one in service: manifest, HTTP server, router. */
+    private void install(PackConfig cfg, Prepared prepared) throws IOException {
+        PackArtifact a = prepared.artifact();
         artifact = a;
-        manifest = m;
-        manifestFromEmbedded = fromEmbedded;
+        manifest = prepared.manifest();
+        manifestFromEmbedded = prepared.manifestFromEmbedded();
         warnedNoHost = false;
         problem = null;
-        if (!cfg.deliveryEnabled) {
-            stopHosting();
-            return;
-        }
-        if (!a.hosted()) {
+        if (!cfg.deliveryEnabled || !a.hosted()) {
             stopHosting();
             return;
         }
@@ -209,7 +206,8 @@ public final class PackService {
             log.severe("Pack: " + problem);
             return;
         }
-        PackHttpServer.Settings s = new PackHttpServer.Settings(cfg.hostBind, cfg.hostPort, cfg.hostThreads,
+        int port = cfg.port(Bukkit.getPort());
+        PackHttpServer.Settings s = new PackHttpServer.Settings(cfg.hostBind, port, cfg.hostThreads,
                 cfg.hostMaxConcurrent, cfg.rateRequests, cfg.rateWindowSeconds * 1000L);
         if (!http.running() || !s.equals(httpSettings)) {
             try {
@@ -218,7 +216,8 @@ public final class PackService {
             } catch (IOException e) {
                 httpSettings = null;
                 router.clear();
-                throw new IOException("cannot listen on " + cfg.hostBind + ":" + cfg.hostPort + " (" + e.getMessage() + ")", e);
+                throw new IOException("cannot listen on " + cfg.hostBind + ":" + port + " (" + e.getMessage()
+                        + "); set host.port in modules/pack.yml to a free port", e);
             }
         }
         router.publish(new PackRouter.Served(PackRouter.pathFor(cfg.hostPath, a.sha1()), a.sha1(), a.data()),
@@ -243,8 +242,10 @@ public final class PackService {
         String serving;
         if (!cfg.deliveryEnabled) serving = "delivery off";
         else if (problem != null) serving = "unavailable";
-        else if (a.hosted()) serving = "http://" + (cfg.hostBind.isBlank() ? "*" : cfg.hostBind) + ":" + http.port()
-                + PackRouter.pathFor(cfg.hostPath, a.sha1()) + (cfg.hostPublicUrl.isEmpty() ? " (client host name)" : " as " + cfg.hostPublicUrl);
+        else if (a.hosted()) serving = (cfg.hostPublicUrl.isEmpty()
+                ? "http://<connect host>:" + http.port() + PackRouter.pathFor(cfg.hostPath, a.sha1())
+                : UrlResolver.resolve(cfg.hostPublicUrl, null, "", http.port(), PackRouter.pathFor(cfg.hostPath, a.sha1())).toString())
+                + " (listening on " + (cfg.hostBind.isBlank() ? "*" : cfg.hostBind) + ":" + http.port() + ")";
         else serving = "CDN";
         log.info(String.format("Pack: %s, %s, sha1 %s, %s; %s, %s enforcement; %d item models, %d glyphs",
                 where, PackSources.bytes(a.size()), a.sha1(), serving,
@@ -323,13 +324,13 @@ public final class PackService {
 
     /** Download URL a given player receives, if the pack can be offered. */
     public Optional<URI> url(Player p) {
-        Offer o = offer(virtualHost(p));
+        Offer o = offer(virtualHost(p), false);
         return o == null ? Optional.empty() : Optional.of(o.uri());
     }
 
-    /** Download URL for a host name (for admin display). */
+    /** Download URL a client connecting through {@code host} would get; never logs. */
     public Optional<URI> url(String host) {
-        Offer o = offer(host);
+        Offer o = offer(host, false);
         return o == null ? Optional.empty() : Optional.of(o.uri());
     }
 
@@ -339,6 +340,11 @@ public final class PackService {
 
     public boolean hosting() {
         return http.running();
+    }
+
+    /** Port the embedded server listens on, -1 when it is not running. */
+    public int httpPort() {
+        return http.port();
     }
 
     /** Players per state (online only). */
@@ -355,9 +361,9 @@ public final class PackService {
     public boolean send(Player p) {
         Offer o = offer(virtualHost(p));
         if (o == null) return false;
-        Tracker t = trackers.computeIfAbsent(p.getUniqueId(), id -> new Tracker(id, p.getName()));
+        Tracker t = trackers.computeIfAbsent(p.getUniqueId(), id -> new Tracker(id));
         t.joined = true;
-        t.offered(o.id(), o.sha1(), true, clock.millis());
+        t.offered(o.id(), true, clock.millis());
         mirror(p, t);
         boolean required = enforce(p.getName(), p.getUniqueId());
         p.sendResourcePacks(request(o, required, ResourcePackCallback.noOp()));
@@ -370,7 +376,7 @@ public final class PackService {
      * @return seconds to wait, 0 when sent, -1 when the pack cannot be offered
      */
     public long resendFor(Player p) {
-        Tracker t = trackers.computeIfAbsent(p.getUniqueId(), id -> new Tracker(id, p.getName()));
+        Tracker t = trackers.computeIfAbsent(p.getUniqueId(), id -> new Tracker(id));
         long now = clock.millis();
         long wait = t.lastSelfResend + config.resendCooldownSeconds * 1000L - now;
         if (wait > 0) return (wait + 999) / 1000;
@@ -408,6 +414,11 @@ public final class PackService {
     }
 
     private Offer offer(String virtualHost) {
+        return offer(virtualHost, true);
+    }
+
+    /** @param warn log once when no host name is known (only for real deliveries, not admin queries) */
+    private Offer offer(String virtualHost, boolean warn) {
         PackConfig cfg = config;
         PackArtifact a = artifact;
         if (cfg == null || a == null || !cfg.deliveryEnabled || problem != null) return null;
@@ -416,7 +427,7 @@ public final class PackService {
         if (served == null || !http.running()) return null;
         URI uri = UrlResolver.resolve(cfg.hostPublicUrl, virtualHost, Bukkit.getIp(), http.port(), served.path());
         if (uri == null) {
-            if (!warnedNoHost) {
+            if (warn && !warnedNoHost) {
                 warnedNoHost = true;
                 log.warning("Pack: no host name for the download URL (client sent none, server-ip empty); set host.public-url");
             }
@@ -462,15 +473,13 @@ public final class PackService {
         InetSocketAddress vh = c.getVirtualHost();
         Offer o = offer(vh == null ? null : vh.getHostString());
         if (o == null) return;
-        Tracker t = trackers.computeIfAbsent(uuid, id -> new Tracker(id, name));
-        // reconfiguration of a player who already has this exact version
-        if (t.state == PackState.LOADED && o.sha1().equals(t.offerSha1)) return;
+        // always offered, also on reconfiguration: a client that already has this version answers from its cache
+        Tracker t = trackers.computeIfAbsent(uuid, id -> new Tracker(id));
         boolean required = enforce(name, uuid);
         CompletableFuture<ResourcePackStatus> done = new CompletableFuture<>();
-        t.offered(o.id(), o.sha1(), false, clock.millis());
+        t.offered(o.id(), false, clock.millis());
         c.getAudience().sendResourcePacks(request(o, required, (id, status, audience) -> {
             if (!o.id().equals(id)) return;
-            t.lastStatus = status;
             if (status == ResourcePackStatus.ACCEPTED) t.state = PackState.ACCEPTED;
             else if (status == ResourcePackStatus.DOWNLOADED) t.state = PackState.DOWNLOADED;
             else done.complete(status);
@@ -519,8 +528,7 @@ public final class PackService {
     // ------------------------------------------------------------------ main-thread events
 
     void join(Player p) {
-        Tracker t = trackers.computeIfAbsent(p.getUniqueId(), id -> new Tracker(id, p.getName()));
-        t.name = p.getName();
+        Tracker t = trackers.computeIfAbsent(p.getUniqueId(), id -> new Tracker(id));
         t.joined = true;
         mirror(p, t);
         ResourcePackStatus outcome = t.configOutcome;
@@ -571,7 +579,6 @@ public final class PackService {
         Tracker t = trackers.get(p.getUniqueId());
         if (t == null || !id.equals(t.offerId) || !t.inGame) return;
         ResourcePackStatus s = DeliveryPolicy.fromBukkit(status);
-        t.lastStatus = s;
         apply(p, t, DeliveryPolicy.decide(s, enforce(p.getName(), p.getUniqueId())));
     }
 
@@ -635,10 +642,11 @@ public final class PackService {
             Player p = Bukkit.getPlayer(t.player);
             if (p != null) apply(p, t, DeliveryPolicy.timeout(enforce(p.getName(), p.getUniqueId())));
         }
-        for (int i = 0; i < cfg.reloadPushPerSecond && !pushQueue.isEmpty(); i++) {
-            Player p = Bukkit.getPlayer(pushQueue.poll());
-            if (p == null) continue;
-            if (send(p)) Messages.send(p, "pack.notice.updated");
+        var it = pushQueue.iterator();
+        for (int i = 0; i < cfg.reloadPushPerSecond && it.hasNext(); i++) {
+            Player p = Bukkit.getPlayer(it.next());
+            it.remove();
+            if (p != null && send(p)) Messages.send(p, "pack.notice.updated");
         }
     }
 

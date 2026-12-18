@@ -121,26 +121,43 @@ public final class BuiltinActions {
             WalletService wallet = plugin.services().find(WalletService.class).orElse(null);
             long gold = wallet == null ? 0 : wallet.balance(s, Currency.GOLD);
             boolean affordable = gold >= cost;
-            ConfirmScreen.builder(p)
+            java.util.function.Consumer<Player> confirm = pl -> {
+                PlayerSession cur = plugin.sessions().active(pl);
+                if (cur == null || cur.character().id() != s.character().id()) return;
+                switch (skills.reset(cur, true)) {
+                    case OK -> Messages.send(pl, "npc.trainer.reset_done", Text.ph("cost", Formats.integer(cost)));
+                    case NOT_ENOUGH_GOLD -> Messages.send(pl, "npc.trainer.reset_gold", Text.ph("cost", Formats.integer(cost)));
+                    case NOTHING_TO_RESET -> Messages.send(pl, "npc.trainer.reset_nothing");
+                }
+                back.run();
+            };
+            Component body = Messages.get(affordable ? "npc.trainer.reset_body" : "npc.trainer.reset_body_short",
+                    Text.ph("cost", Formats.integer(cost)), Text.ph("balance", Formats.integer(gold)));
+            // HUD box: the trainer asks, cancel is preselected; the chest confirm screen where the box cannot draw
+            gg.resona.npc.NpcService npcs = plugin.services().find(gg.resona.npc.NpcService.class).orElse(null);
+            gg.resona.npc.model.NpcDef npc = npcs == null ? null : npcs.npc(ctx.npcId()).orElse(null);
+            gg.resona.hud.dialogue.Scene.Builder scene = gg.resona.hud.dialogue.Scene.builder()
+                    .speaker(npc != null ? Text.mm(npc.name()) : Messages.get("npc.trainer.reset_title"))
+                    .place(npc != null ? Messages.get("npc.trainer.reset_title") : null)
+                    .portrait(npc, null)
+                    .text(Messages.get("npc.trainer.reset_heading", Text.ph("points", skills.spentPoints(s)))
+                            .append(Component.newline()).append(body)
+                            .append(Component.newline()).append(Messages.get("npc.trainer.reset_note")))
+                    .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("npc.trainer.reset_confirm"), confirm)
+                            .withDanger(true).withLocked(!affordable))
+                    .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("ui.screen.cancel"), pl -> back.run()))
+                    .initial(1);
+            if (npcs != null && npcs.entity(ctx.npcId()) != null) scene.anchor(npcs.entity(ctx.npcId()), false);
+            gg.resona.hud.dialogue.HudDialogues.present(p, scene.build(), () -> ConfirmScreen.builder(p)
                     .frame(Screen.Frame.INVENTORY)
                     .title(Messages.get("npc.trainer.reset_title"))
                     .icon(Art.icon("gui/feature/skills", Messages.item("npc.trainer.reset_title"), List.of()))
                     .heading(Messages.get("npc.trainer.reset_heading", Text.ph("points", skills.spentPoints(s))))
-                    .body(Messages.get(affordable ? "npc.trainer.reset_body" : "npc.trainer.reset_body_short",
-                            Text.ph("cost", Formats.integer(cost)), Text.ph("balance", Formats.integer(gold))))
+                    .body(body)
                     .note(Messages.get("npc.trainer.reset_note"))
-                    .confirm(Messages.get("npc.trainer.reset_confirm"), affordable ? Art.Style.DANGER : Art.Style.DISABLED, pl -> {
-                        PlayerSession cur = plugin.sessions().active(pl);
-                        if (cur == null || cur.character().id() != s.character().id()) return;
-                        switch (skills.reset(cur, true)) {
-                            case OK -> Messages.send(pl, "npc.trainer.reset_done", Text.ph("cost", Formats.integer(cost)));
-                            case NOT_ENOUGH_GOLD -> Messages.send(pl, "npc.trainer.reset_gold", Text.ph("cost", Formats.integer(cost)));
-                            case NOTHING_TO_RESET -> Messages.send(pl, "npc.trainer.reset_nothing");
-                        }
-                        back.run();
-                    })
+                    .confirm(Messages.get("npc.trainer.reset_confirm"), affordable ? Art.Style.DANGER : Art.Style.DISABLED, confirm)
                     .cancel(Messages.get("ui.screen.cancel"), pl -> back.run())
-                    .build().show();
+                    .build().show());
             return true;
         }
     }

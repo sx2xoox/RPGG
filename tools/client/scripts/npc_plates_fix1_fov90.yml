@@ -7,12 +7,12 @@ client:
   render_distance: 6
   lang: ko_kr
   fov: 90
-  username: PlFix35989
+  username: PlFix25168
 server:
   op: true
 steps:
 - wait_join: 300
-- wait: 8
+- wait: 15
 - screenshot: select
 - click:
     button: left

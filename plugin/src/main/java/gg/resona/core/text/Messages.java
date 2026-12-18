@@ -119,6 +119,11 @@ public final class Messages {
         to.sendMessage(get(key, resolvers));
     }
 
+    /** Number of loaded lang keys (status and self-check output). */
+    public static int size() {
+        return strings.size();
+    }
+
     public static Set<String> missing() {
         return Set.copyOf(missing);
     }

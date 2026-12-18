@@ -8,6 +8,9 @@
 # line 6. Heading: header 5, content heading 21, second card row 57 (class cards, rows 2-3).
 # Every font is a separate TTF provider in the client (one copy of the file each), so add tops
 # only when a layout needs them.
+# HUD dialogue box (docs/modules/hud_dialogue.md §5.1): the same fonts drawn on the action-bar line, where a top t puts
+# the Hangul top at H - (78 - t). Body -102/-88/-74/-60 = choice rows 3..0, -38 = role/place in the name tab,
+# -23/-10/3 = body lines 1..3, 24 = hint line; heading -40 = speaker name.
 id: screen
 origin_y: 6
 license: galmuri_ofl.txt
@@ -17,10 +20,11 @@ faces:
     size: 10
     cap: 9
     line_height: 12
-    tops: [6, 22, 34, 40, 46, 58, 70, 76, 82, 94, 106, 112, 118, 130, 142, 154, 166, 178, 190, 202]
+    tops: [6, 22, 34, 40, 46, 58, 70, 76, 82, 94, 106, 112, 118, 130, 142, 154, 166, 178, 190, 202,
+           -102, -88, -74, -60, -38, -23, -10, 3, 24]
   heading:
     file: galmuri11.ttf
     size: 12
     cap: 11
     line_height: 14
-    tops: [5, 21, 57]
+    tops: [5, 21, 57, -40]

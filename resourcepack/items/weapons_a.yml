@@ -104,7 +104,7 @@ items:
     type: model
     model: weapon3d/sword_shield_deep
     textures: {"0": {sprite: item/weapon3d/sword_shield_deep}, particle: {sprite: item/weapon/sword_shield_deep}}
-    icon: {sprite: item/weapon/sword_shield_deep}
+    icon: {sprite: item/weapon3d/icon/sword_shield_deep}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
       - {when: [thirdperson_righthand], model: weapon3d/sword_shield_deep_tp_r}

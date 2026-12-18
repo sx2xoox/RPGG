@@ -302,7 +302,7 @@ public final class HudRuntime {
         PlayerHud h = players.get(p.getUniqueId());
         if (h == null) return false;
         long ms = t.millis() > 0 ? t.millis() : cfg.toastMs;
-        return h.toasts.push(t.key(), t, t.priority().ordinal(), ms, System.currentTimeMillis());
+        return h.toasts.push(t.key(), t, t.priority().ordinal(), ms, toastClock(h, System.currentTimeMillis()));
     }
 
     /** Adds to a running tally ("+120 골드" → "+170 골드"); returns the new total. */
@@ -387,6 +387,29 @@ public final class HudRuntime {
         }
     }
 
+    /** Blanks (or restores) the HUD for a reason, see {@link gg.resona.hud.HudService#blank}. */
+    public void blank(Player p, String reason, boolean blank) {
+        PlayerHud h = players.get(p.getUniqueId());
+        if (h == null) return;
+        boolean wasBlank = !h.blanked.isEmpty();
+        boolean changed = blank ? h.blanked.add(reason) : h.blanked.remove(reason);
+        if (!changed) return;
+        long now = System.currentTimeMillis();
+        boolean isBlank = !h.blanked.isEmpty();
+        if (isBlank && !wasBlank) h.blankedAt = now;
+        if (!isBlank && wasBlank) {
+            h.toastClockOffset += Math.max(0, now - h.blankedAt);
+            h.blankApplied = false;
+            h.trackerDirty = true;
+            h.invalidate();
+        }
+    }
+
+    /** Notification time: wall time minus the time spent blanked (stands still while blanked). */
+    private static long toastClock(PlayerHud h, long now) {
+        return (h.blanked.isEmpty() ? now : h.blankedAt) - h.toastClockOffset;
+    }
+
     public void refresh(Player p) {
         PlayerHud h = players.get(p.getUniqueId());
         if (h != null) {
@@ -454,7 +477,12 @@ public final class HudRuntime {
         }
         HudSettings.Scale scale = st.scaleOrDefault();
         xp(p, s);
-        h.toasts.tick(now);
+        if (!h.blanked.isEmpty()) {
+            frameBlank(h, show, glyph);
+            return;
+        }
+        long toastNow = toastClock(h, now);
+        h.toasts.tick(toastNow);
         // ---- bottom line (with the notifications when their action-bar art exists)
         boolean bottomGlyph = glyph && bottomR.glyphReady();
         boolean bottomToasts = show && bottomGlyph && bottomR.toastRows() > 0;
@@ -489,6 +517,26 @@ public final class HudRuntime {
         else if (mode == PlayerHud.Mode.TEXT) topText(h, s, st, now);
         // ---- sidebar
         if (h.trackerDirty) applyTracker(h, show, glyph);
+    }
+
+    /**
+     * Blanked frame (HUD dialogue): nothing goes to the action bar, the bars keep their place in the client's list with
+     * empty titles, the tracker hides; everything is rebuilt once the blank ends.
+     */
+    private void frameBlank(PlayerHud h, boolean show, boolean glyph) {
+        if (!h.blankApplied) {
+            h.blankApplied = true;
+            for (BossBar b : h.bars) b.name(Component.empty());
+            if (h.mode == PlayerHud.Mode.TEXT && h.bossBarShown) {
+                h.player.hideBossBar(h.bars.get(1));
+                h.bossBarShown = false;
+            }
+            h.bottomNonEmpty = false;
+            h.trackerDirty = true;
+        }
+        h.lastBottomSig = Long.MIN_VALUE;
+        java.util.Arrays.fill(h.barSig, Long.MIN_VALUE);
+        if (h.trackerDirty) applyTracker(h, false, glyph);
     }
 
     private boolean glyphAllowed(PlayerHud h) {
@@ -657,7 +705,7 @@ public final class HudRuntime {
         long ms = Math.max(600, Math.min(cfg.toastMs, st.feedbackUntil() - now));
         Toast t = Toast.of(Toast.Kind.WARN, Messages.get(key)).withKey("skill_feedback").withMillis(ms)
                 .withPriority(Toast.Priority.HIGH);
-        h.toasts.push(t.key(), t, t.priority().ordinal(), ms, now);
+        h.toasts.push(t.key(), t, t.priority().ordinal(), ms, toastClock(h, now));
     }
 
     // ------------------------------------------------------------------ top gather (shared)
@@ -844,7 +892,7 @@ public final class HudRuntime {
         BossBar info = h.bars.get(0);
         if (newest != null) {
             Toast t = newest.payload();
-            long left = Math.max(0, newest.expiresAt() - now);
+            long left = Math.max(0, newest.expiresAt() - toastClock(h, now));
             long total = t.millis() > 0 ? t.millis() : cfg.toastMs;
             int q = (int) Math.round(20.0 * Math.clamp((double) left / Math.max(1, total), 0, 1));
             long ts = (System.identityHashCode(t) * 1_000_003L + newest.seq()) * 31 + q;
@@ -1052,7 +1100,7 @@ public final class HudRuntime {
         PlayerHud h = players.get(p.getUniqueId());
         if (h == null) return List.of("no HUD state");
         List<String> out = new ArrayList<>();
-        out.add("pack=" + h.pack + " mode=" + h.mode + " glyph=" + glyphAllowed(h) + " suppressed=" + h.suppressed
+        out.add("pack=" + h.pack + " mode=" + h.mode + " glyph=" + glyphAllowed(h) + " suppressed=" + h.suppressed + " blanked=" + h.blanked
                 + " toasts=" + (h.bottomToasts ? "action-bar" : "top"));
         HudSettings st = settings(h);
         out.add("settings compact=" + st.compact + " hideTracker=" + st.hideTracker + " scale=" + st.scaleOrDefault()

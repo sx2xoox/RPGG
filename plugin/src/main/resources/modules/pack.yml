@@ -14,7 +14,8 @@ host:
   # 내장 HTTP 서버 (embedded/file 모드). 팩 경로 하나만 응답한다.
   enabled: true
   bind: 0.0.0.0
-  port: 8163
+  # auto: 게임 포트 + 1000 (25565 → 26565). 한 호스트에 서버가 여럿이어도 겹치지 않는다. 숫자로 고정 가능
+  port: auto
   # 클라이언트가 받을 기본 주소. 예: https://pack.example.com 또는 http://play.example.com:8163
   # 비우면 플레이어가 접속에 쓴 주소(서버 목록의 주소) + port 를 쓴다. 프록시/방화벽 뒤라면 반드시 지정.
   public-url: ""

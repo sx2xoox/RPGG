@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: AdvArt70261
+  username: AdvArt72225
 server:
   op: true
 steps:
@@ -71,7 +71,7 @@ steps:
 - wait: 2
 - screenshot: fx_side
 - server:
-  - tp {player} 6008 106 6003 0 45
+  - tp {player} 6008.5 105 6008 0 90
 - wait: 2
 - screenshot: fx_above
 - server:
@@ -227,51 +227,53 @@ steps:
 - key: F5
 - wait: 0.8
 - server:
-  - execute as {player} run tp @s 6008 100 6009 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6009 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
-- key: '1'
-- wait: 0.25
-- screenshot: binder_cast_lashing_snare_0
 - wait: 0.8
-- screenshot: binder_cast_lashing_snare_1
-- wait: 2.0
-- server:
-  - execute as {player} run tp @s 6008 100 6007 facing 6008 101 6013
-  - rpgclass cooldowns {player}
-  - rpgcombat heal {player}
-- wait: 1.2
-- key: '2'
+- key: '1'
+- wait: 0.15
+- screenshot: binder_cast_lashing_snare_0
 - wait: 0.4
-- screenshot: binder_cast_tether_0
-- wait: 2.0
-- screenshot: binder_cast_tether_1
-- wait: 2.0
+- screenshot: binder_cast_lashing_snare_1
+- wait: 0.6
 - server:
   - execute as {player} run tp @s 6008 100 6007 facing 6008 101 6013
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
+- key: '2'
+- wait: 0.3
+- screenshot: binder_cast_tether_0
+- wait: 1.5
+- screenshot: binder_cast_tether_1
+- wait: 0.6
+- server:
+  - execute as {player} run tp @s 6008 100 6007 facing 6008 100 6013
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 0.8
 - key: '3'
 - wait: 0.3
 - screenshot: binder_cast_cinch_0
-- wait: 0.6
+- wait: 0.5
 - screenshot: binder_cast_cinch_1
-- wait: 2.0
+- wait: 0.5
+- screenshot: binder_cast_cinch_2
+- wait: 0.6
 - server:
-  - execute as {player} run tp @s 6008 100 6007 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6007 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '4'
-- wait: 0.6
+- wait: 0.55
 - screenshot: binder_cast_first_crack_0
-- wait: 0.6
+- wait: 0.3
 - screenshot: binder_cast_first_crack_1
-- wait: 0.6
+- wait: 0.5
 - screenshot: binder_cast_first_crack_2
-- wait: 2.0
+- wait: 0.6
 - key: F5
 - key: F5
 - wait: 0.5
@@ -430,38 +432,38 @@ steps:
 - key: F5
 - wait: 0.8
 - server:
-  - execute as {player} run tp @s 6008 100 6006 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6006 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '1'
-- wait: 0.25
+- wait: 0.15
 - screenshot: thunderlash_cast_lightning_lash_0
-- wait: 0.7
+- wait: 0.4
 - screenshot: thunderlash_cast_lightning_lash_1
-- wait: 2.0
+- wait: 0.6
 - server:
   - execute as {player} run tp @s 6008 100 6007 facing 6008 101 6013
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '2'
-- wait: 0.25
+- wait: 0.15
 - screenshot: thunderlash_cast_shock_burst_0
-- wait: 0.7
+- wait: 0.4
 - screenshot: thunderlash_cast_shock_burst_1
-- wait: 2.0
+- wait: 0.6
 - server:
-  - execute as {player} run tp @s 6008 100 6007 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6007 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '3'
-- wait: 0.25
+- wait: 0.15
 - screenshot: thunderlash_cast_finisher_0
-- wait: 0.7
+- wait: 0.4
 - screenshot: thunderlash_cast_finisher_1
-- wait: 2.0
+- wait: 0.6
 - key: F5
 - key: F5
 - wait: 0.5
@@ -620,51 +622,51 @@ steps:
 - key: F5
 - wait: 0.8
 - server:
-  - execute as {player} run tp @s 6008 100 6009 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6009 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '1'
-- wait: 0.2
+- wait: 0.15
 - screenshot: bladedancer_cast_gust_cut_0
-- wait: 0.6
+- wait: 0.4
 - screenshot: bladedancer_cast_gust_cut_1
-- wait: 2.0
+- wait: 0.6
 - server:
-  - execute as {player} run tp @s 6008 100 6010 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6010 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '2'
 - wait: 0.3
 - screenshot: bladedancer_cast_counter_dance_0
-- wait: 1.2
+- wait: 1.0
 - screenshot: bladedancer_cast_counter_dance_1
-- wait: 2.0
-- server:
-  - execute as {player} run tp @s 6008 100 6010 facing 6008 101 6013
-  - rpgclass cooldowns {player}
-  - rpgcombat heal {player}
-- wait: 1.2
-- key: '3'
-- wait: 0.25
-- screenshot: bladedancer_cast_gale_flurry_0
 - wait: 0.6
-- screenshot: bladedancer_cast_gale_flurry_1
-- wait: 2.0
 - server:
   - execute as {player} run tp @s 6008 100 6010 facing 6008 101 6013
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
-- key: '4'
 - wait: 0.8
+- key: '3'
+- wait: 0.2
+- screenshot: bladedancer_cast_gale_flurry_0
+- wait: 0.5
+- screenshot: bladedancer_cast_gale_flurry_1
+- wait: 0.6
+- server:
+  - execute as {player} run tp @s 6008 100 6010 0 25
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 0.8
+- key: '4'
+- wait: 0.6
 - screenshot: bladedancer_cast_twelve_fans_0
-- wait: 1.2
+- wait: 0.8
 - screenshot: bladedancer_cast_twelve_fans_1
-- wait: 1.5
+- wait: 1.2
 - screenshot: bladedancer_cast_twelve_fans_2
-- wait: 2.0
+- wait: 0.6
 - key: F5
 - key: F5
 - wait: 0.5
@@ -823,38 +825,38 @@ steps:
 - key: F5
 - wait: 0.8
 - server:
-  - execute as {player} run tp @s 6008 100 6009 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6009 0 25
   - rpgclass cooldowns {player}
   - rpgcombat heal {player}
-- wait: 1.2
+- wait: 0.8
 - key: '1'
-- wait: 0.25
+- wait: 0.2
 - screenshot: rhythmist_cast_keep_time_0
-- wait: 0.7
-- screenshot: rhythmist_cast_keep_time_1
-- wait: 2.0
-- server:
-  - execute as {player} run tp @s 6008 100 6009 facing 6008 101 6013
-  - rpgclass cooldowns {player}
-  - rpgcombat heal {player}
-- wait: 1.2
-- key: '2'
-- wait: 0.25
-- screenshot: rhythmist_cast_rhythm_cheer_0
-- wait: 0.7
-- screenshot: rhythmist_cast_rhythm_cheer_1
-- wait: 2.0
-- server:
-  - execute as {player} run tp @s 6008 100 6004 facing 6008 101 6013
-  - rpgclass cooldowns {player}
-  - rpgcombat heal {player}
-- wait: 1.2
-- key: '3'
-- wait: 0.5
-- screenshot: rhythmist_cast_onrush_0
 - wait: 0.6
+- screenshot: rhythmist_cast_keep_time_1
+- wait: 0.6
+- server:
+  - execute as {player} run tp @s 6008 100 6009 0 25
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 0.8
+- key: '2'
+- wait: 0.2
+- screenshot: rhythmist_cast_rhythm_cheer_0
+- wait: 0.6
+- screenshot: rhythmist_cast_rhythm_cheer_1
+- wait: 0.6
+- server:
+  - execute as {player} run tp @s 6008 100 6004 facing 6008 100 6013
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 0.8
+- key: '3'
+- wait: 0.35
+- screenshot: rhythmist_cast_onrush_0
+- wait: 0.5
 - screenshot: rhythmist_cast_onrush_1
-- wait: 2.0
+- wait: 0.6
 - key: F5
 - key: F5
 - wait: 0.5
@@ -878,7 +880,7 @@ steps:
   - rpgclass setspec {player} binder
   - clear {player}
   - rpgitem give {player} chain_sickle_fields 90
-  - execute as {player} run tp @s 6008 100 6009 facing 6008 101 6013
+  - execute as {player} run tp @s 6008 100 6009 0 25
   - rpgcombat heal {player}
 - wait: 1
 - key: '1'

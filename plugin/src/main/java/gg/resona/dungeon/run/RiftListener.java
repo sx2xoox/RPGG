@@ -163,6 +163,7 @@ public final class RiftListener implements Listener {
     /** Levers, chests and the exit stone inside the instance; the gate veil in the hub. Runs before WorldRules' denial. */
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent e) {
+        if (gg.resona.hud.dialogue.HudDialogues.talking(e.getPlayer())) return; // the HUD dialogue box takes clicks
         if (e.getHand() != EquipmentSlot.HAND || e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block b = e.getClickedBlock();
         if (b == null) return;

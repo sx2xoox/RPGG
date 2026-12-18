@@ -26,10 +26,9 @@ import gg.resona.npc.model.DialogueNode;
 import gg.resona.npc.model.NpcDef;
 import gg.resona.profile.DataKey;
 import gg.resona.profile.PlayerSession;
+import gg.resona.hud.dialogue.HudDialogues;
+import gg.resona.hud.dialogue.Scene;
 import gg.resona.ui.screen.Art;
-import gg.resona.ui.screen.ChoiceScreen;
-import gg.resona.ui.screen.DialogueScreen;
-import gg.resona.ui.screen.Screen;
 import gg.resona.zone.WaystoneService;
 import gg.resona.zone.ZoneService;
 import net.kyori.adventure.key.Key;
@@ -51,7 +50,8 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 
 /**
- * Runs conversations: picks the start node, renders nodes on the {@link DialogueScreen}, re-validates every click
+ * Runs conversations: picks the start node, shows nodes as {@link Scene}s (HUD dialogue box, or the chest dialogue
+ * screen when the HUD cannot draw, see {@link HudDialogues#present}), re-validates every click
  * against the live session (same conversation, same node object, same character, still near the NPC, condition
  * still true), runs actions and moves through the graph. Main thread only.
  */
@@ -172,19 +172,31 @@ public final class DialogueRunner {
     /** Ends the player's conversation (quit, character switch, screen closed). */
     public void end(UUID player) {
         Session s = sessions.remove(player);
-        if (s != null) s.ended = true;
+        if (s != null) {
+            s.ended = true;
+            closeBox(s);
+        }
     }
 
     private void end(Session ses) {
         ses.ended = true;
         sessions.remove(ses.player, ses);
+        closeBox(ses);
+    }
+
+    /** The HUD box showing this conversation goes with it (a scene of another owner stays). */
+    private void closeBox(Session ses) {
+        Player p = plugin.getServer().getPlayer(ses.player);
+        if (p != null) HudDialogues.closeOwned(p, ses, "end");
     }
 
     /**
-     * True while the player is in a conversation (also while a menu opened from it with a way back is up). A
-     * conversation whose menu was closed without going back no longer counts once no inventory view is open.
+     * True while the player is in a conversation: a HUD dialogue box is open (it has no inventory view), or a chest
+     * dialogue / a menu opened from it with a way back is up. A conversation whose menu was closed without going back
+     * no longer counts once no inventory view is open.
      */
     public boolean talking(Player p) {
+        if (HudDialogues.talking(p)) return true;
         Session ses = sessions.get(p.getUniqueId());
         return ses != null && !ses.ended
                 && p.getOpenInventory().getType() != org.bukkit.event.inventory.InventoryType.CRAFTING;
@@ -259,28 +271,45 @@ public final class DialogueRunner {
             return;
         }
         TagResolver[] ph = placeholders(p, s, speaker);
-        DialogueScreen.Builder b = DialogueScreen.builder(p)
-                .frame(Screen.Frame.INVENTORY)
+        Scene.Builder b = Scene.builder()
                 .speaker(Text.mm(speaker.name()))
-                .portrait(NpcPortraits.resolve(speaker, node.mood()))
-                .text(Text.mm(node.text(), ph));
+                .portrait(speaker, node.mood())
+                .text(Text.mm(node.text(), ph))
+                .owner(ses)
+                .onClose(pl -> end(ses))
+                .onRefuse(pl -> end(ses))
+                .onResume(pl -> {
+                    if (valid(pl, ses) != null) rerender(pl, ses);
+                });
         Component right = header(speaker);
-        if (right != null) b.role(right);
+        if (right != null) b.place(right);
+        anchor(b, ses);
 
         RuntimeFacts f = facts(s, ses);
-        List<DialogueScreen.Response> responses = new ArrayList<>();
+        List<Scene.Choice> choices = new ArrayList<>();
         for (int i = 0; i < node.choices().size(); i++) {
-            DialogueScreen.Response r = response(p, ses, d, node, i, f, ph);
-            if (r != null) responses.add(r);
+            Scene.Choice c = choice(p, ses, d, node, i, f, ph);
+            if (c != null) choices.add(c);
         }
+        if (node.extensions()) extensions(p, s, ses, d, node, choices);
         if (node.choices().isEmpty() && node.next() != null) {
             String next = node.next();
-            responses.add(DialogueScreen.Response.of(Messages.get("npc.dialogue.next"), pl -> advance(pl, ses, node, next)));
+            if (choices.isEmpty()) b.onNext(pl -> advance(pl, ses, node, next));
+            else choices.addFirst(Scene.Choice.of(Messages.get("npc.dialogue.next"), pl -> advance(pl, ses, node, next)));
         }
-        if (node.extensions()) extensions(p, s, ses, d, node, responses);
-        for (DialogueScreen.Response r : responses.subList(0, Math.min(responses.size(), DialogueScreen.MAX_RESPONSES))) b.response(r);
-        b.onClose(pl -> end(ses));
-        b.build().show();
+        b.choices(choices);
+        HudDialogues.present(p, b.build());
+    }
+
+    /** Distance checks and the camera turn follow the clicked NPC; a conversation opened by code follows the NPC entity. */
+    private void anchor(Scene.Builder b, Session ses) {
+        Entity clicked = ses.entity == null ? null : plugin.getServer().getEntity(ses.entity);
+        if (clicked != null && clicked.isValid()) {
+            b.anchor(clicked, true);
+            return;
+        }
+        Entity e = runtime.entity(ses.npc);
+        if (e != null && e.isValid()) b.anchor(e, false);
     }
 
     private static Component header(NpcDef npc) {
@@ -295,8 +324,8 @@ public final class DialogueRunner {
         return new TagResolver[]{Text.ph("player", p.getName()), Text.ph("class", cls), Text.ph("npc", Text.mm(speaker.name()))};
     }
 
-    private DialogueScreen.Response response(Player p, Session ses, DialogueDef d, DialogueNode node, int index, RuntimeFacts f,
-                                             TagResolver[] ph) {
+    private Scene.Choice choice(Player p, Session ses, DialogueDef d, DialogueNode node, int index, RuntimeFacts f,
+                                TagResolver[] ph) {
         Choice c = node.choices().get(index);
         boolean ok = Conditions.test(c.condition(), f);
         if (!ok && !c.showLocked()) return null;
@@ -305,14 +334,14 @@ public final class DialogueRunner {
         for (String t : c.tooltip()) tip.add(Text.item(t, ph));
         Component blocked = ok ? unavailable(p, c) : null;
         if (ok && blocked == null) {
-            return new DialogueScreen.Response(label, tip, null, pl -> pick(pl, ses, node, index));
+            return Scene.Choice.of(label, tip, pl -> pick(pl, ses, node, index));
         }
+        List<Component> why = blocked != null ? List.of(blocked) : requirements.lines(Conditions.unmet(c.condition(), f));
         List<Component> reasons = new ArrayList<>(tip);
-        if (blocked != null) reasons.add(blocked);
-        else reasons.addAll(requirements.lines(Conditions.unmet(c.condition(), f)));
+        reasons.addAll(why);
         Component lockedLabel = Messages.get("npc.dialogue.locked", Text.ph("label", Text.plain(label)));
         ItemStack icon = Art.icon("gui/slot_locked", lockedLabel, reasons);
-        return new DialogueScreen.Response(lockedLabel, reasons, icon, pl -> {
+        return new Scene.Choice(lockedLabel, reasons, why.isEmpty() ? null : why.getFirst(), true, false, icon, pl -> {
             pl.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, Sound.Source.MASTER, 0.5f, 0.8f));
             rerender(pl, ses);
         });
@@ -333,8 +362,12 @@ public final class DialogueRunner {
         return null;
     }
 
+    /**
+     * Extra choices of other modules (quests). All of them are listed: the HUD box pages past four rows ("다른 용건"),
+     * the chest screen moves the rest to a choice screen.
+     */
     private void extensions(Player p, PlayerSession s, Session ses, DialogueDef d, DialogueNode node,
-                            List<DialogueScreen.Response> responses) {
+                            List<Scene.Choice> choices) {
         List<DialogueExtension.Choice> extra = new ArrayList<>();
         NpcContext ctx = new NpcContext(ses.npc, d.id(), node.id());
         for (DialogueExtension e : hooks.extensions()) {
@@ -344,31 +377,9 @@ public final class DialogueRunner {
                 plugin.getLogger().log(Level.SEVERE, "[npc] dialogue extension failed", ex);
             }
         }
-        if (extra.isEmpty()) return;
-        int room = DialogueScreen.MAX_RESPONSES - responses.size();
-        if (extra.size() <= room) {
-            for (DialogueExtension.Choice c : extra) {
-                responses.add(new DialogueScreen.Response(c.label(), c.tooltip(), c.icon(), pl -> runExtra(pl, ses, node, c)));
-            }
-            return;
-        }
-        Component label = Messages.get("npc.dialogue.more", Text.ph("count", extra.size()));
-        DialogueScreen.Response more = DialogueScreen.Response.of(label, pl -> openMore(pl, ses, node, extra));
-        if (room > 0) responses.add(more);
-        else responses.set(DialogueScreen.MAX_RESPONSES - 1, more);
-    }
-
-    private void openMore(Player p, Session ses, DialogueNode node, List<DialogueExtension.Choice> extra) {
-        if (!clickValid(p, ses, node)) return;
-        NpcDef npc = npcs.find(ses.npc).orElse(null);
-        List<ChoiceScreen.Option> opts = new ArrayList<>();
         for (DialogueExtension.Choice c : extra) {
-            ItemStack icon = c.icon() != null ? c.icon() : Art.icon(Art.OPTION_MODEL, c.label(), c.tooltip());
-            opts.add(new ChoiceScreen.Option(icon, c.label(), null, c.tooltip(), pl -> runExtra(pl, ses, node, c)));
+            choices.add(Scene.Choice.of(c.label(), c.tooltip(), pl -> runExtra(pl, ses, node, c)).withIcon(c.icon()));
         }
-        Component title = npc == null ? Messages.get("npc.dialogue.more_title") : Text.mm(npc.name());
-        new ChoiceScreen(p, Screen.Frame.INVENTORY, title, Messages.get("npc.dialogue.more_intro"), opts, pl -> rerender(pl, ses))
-                .page(0).show();
     }
 
     private void runExtra(Player p, Session ses, DialogueNode node, DialogueExtension.Choice c) {
@@ -549,6 +560,9 @@ public final class DialogueRunner {
                 Runnable back = () -> plugin.sync(() -> {
                     if (valid(p, ses) != null) rerender(p, ses);
                 });
+                // the HUD box waits (lock and held slot released) while the feature screen is up; back resumes it,
+                // a registry target ends the conversation below and the box goes with it
+                HudDialogues.pause(p);
                 boolean opened;
                 try {
                     opened = h.open(p, ctx, o.args(), back);

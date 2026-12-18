@@ -3,5 +3,5 @@
 font: icons
 defaults: {ascent: 7}
 glyphs:
-  icon.currency.gold: {sprite: icon/currency/gold}
-  icon.currency.shard: {sprite: icon/currency/shard}
+  icon.currency.gold: {sprite: icon/currency/gold, variants: {dlg3: {ascent: 9}}}   # @dlg3: HUD dialogue body line 3 (hud_dialogue.md §5.4)
+  icon.currency.shard: {sprite: icon/currency/shard, variants: {dlg3: {ascent: 9}}}

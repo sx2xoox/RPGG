@@ -26,19 +26,33 @@ public final class House {
      * the door and back sides. {@code chimney}: -1 none, 0 left gable, 1 right gable.
      */
     public record Spec(int x0, int z0, int w, int d, int ground, int stories, Dir door, Roofs.Cover roof, Mat plaster,
-                       String post, String beam, String floor, boolean jetty, int chimney, Fit fit, long salt) {
+                       String post, String beam, String floor, boolean jetty, int chimney, Fit fit, long salt, Trim trim) {
+        /** Whispering Fields defaults (spruce joinery, cobble plinth). */
+        public Spec(int x0, int z0, int w, int d, int ground, int stories, Dir door, Roofs.Cover roof, Mat plaster,
+                    String post, String beam, String floor, boolean jetty, int chimney, Fit fit, long salt) {
+            this(x0, z0, w, d, ground, stories, door, roof, plaster, post, beam, floor, jetty, chimney, fit, salt, Trim.FIELDS);
+        }
+    }
+
+    /**
+     * Regional joinery: {@code wood} family for doors, shutters, corbels and furniture, {@code plinth} stones dark → light
+     * picked by a weathering patch, {@code footing} below the floor, {@code lantern} hanging indoors and by the door,
+     * {@code chimney} stack palette (foot, stack, crown) and {@code boxes} potted flowers in the window boxes.
+     */
+    public record Trim(String wood, String[] plinth, String footing, String lantern, String[] chimney, String[] boxes) {
+        public static final Trim FIELDS = new Trim("SPRUCE",
+                new String[]{"MOSSY_COBBLESTONE", "COBBLESTONE", "COBBLESTONE", "ANDESITE", "STONE_BRICKS"}, "COBBLESTONE", "LANTERN",
+                null, new String[]{"POTTED_RED_TULIP", "POTTED_CORNFLOWER", "POTTED_AZURE_BLUET", "POTTED_DANDELION", "POTTED_ALLIUM"});
     }
 
     /** Where things ended up. */
     public record Built(int doorX, int doorZ, int frontX, int frontZ, int floorY, int plateY, int ridgeY, int[] inner) {
     }
 
-    private static final String[] PLINTH = {"MOSSY_COBBLESTONE", "COBBLESTONE", "COBBLESTONE", "ANDESITE", "STONE_BRICKS"};
-
     /** Plinth stone by a soft weathering patch (clusters of moss and repair, never a per-block checker). */
-    private static String plinth(long salt, int x, int y, int z) {
+    private static String plinth(String[] pal, long salt, int x, int y, int z) {
         double p = 0.5 + 0.5 * Rand.patch(salt, x, y, z, 2.4);
-        return PLINTH[Math.max(0, Math.min(PLINTH.length - 1, (int) (p * PLINTH.length)))];
+        return pal[Math.max(0, Math.min(pal.length - 1, (int) (p * pal.length)))];
     }
 
     public static Built build(BlockPlan plan, Spec s) {
@@ -50,9 +64,9 @@ public final class House {
         for (int x = s.x0(); x <= x1; x++) {
             for (int z = s.z0(); z <= z1; z++) {
                 boolean edge = x == s.x0() || x == x1 || z == s.z0() || z == z1;
-                plan.set(x, G, z, edge ? BlockSpec.of(plinth(salt, x, G, z)) : BlockSpec.of(s.floor()));
-                plan.set(x, G - 1, z, BlockSpec.of("COBBLESTONE"));
-                plan.set(x, G - 2, z, BlockSpec.of("COBBLESTONE"));
+                plan.set(x, G, z, edge ? BlockSpec.of(plinth(s.trim().plinth(), salt, x, G, z)) : BlockSpec.of(s.floor()));
+                plan.set(x, G - 1, z, BlockSpec.of(s.trim().footing()));
+                plan.set(x, G - 2, z, BlockSpec.of(s.trim().footing()));
                 for (int y = G + 1; y <= G + 4 * s.stories() + 1; y++) plan.setIfAbsent(x, y, z, BlockSpec.AIR);
             }
         }
@@ -93,14 +107,15 @@ public final class House {
         if (s.chimney() >= 0) {
             int off = alongX ? (s.chimney() == 0 ? box[0] - 1 : box[2] + 1) : (s.chimney() == 0 ? box[1] - 1 : box[3] + 1);
             int cx = alongX ? off : midA + 1, cz = alongX ? midA + 1 : off;
-            Roofs.chimney(plan, cx, cz, G, r.ridgeY() + 1, salt + 5);
+            if (s.trim().chimney() == null) Roofs.chimney(plan, cx, cz, G, r.ridgeY() + 1, salt + 5);
+            else Roofs.chimney(plan, cx, cz, G, r.ridgeY() + 1, salt + 5, s.trim().chimney());
         }
         // door, step, lantern and hood
         int dx = doorOnZ ? (s.x0() + x1) / 2 : (s.door() == Dir.WEST ? s.x0() : x1);
         int dz = doorOnZ ? (s.door() == Dir.NORTH ? s.z0() : z1) : (s.z0() + z1) / 2;
         door(plan, s, dx, G + 1, dz);
         Dir along = s.door().cw(1);
-        Props.wallLantern(plan, dx + along.dx, G + 3, dz + along.dz, s.door(), "SPRUCE");
+        Props.wallLantern(plan, dx + along.dx, G + 3, dz + along.dz, s.door(), s.trim().wood(), s.trim().lantern());
         int fx = dx + s.door().dx, fz = dz + s.door().dz;
         plan.set(fx, G + 4, fz, Mat.of(s.beam().replace("STRIPPED_", "").replace("_LOG", "_PLANKS")).slab(true));
         interior(plan, s, G, s.stories() == 2 ? G + 4 : -1, doorOnZ, dx, dz);
@@ -135,7 +150,7 @@ public final class House {
                     } else if (h == 3) {
                         spec = BlockSpec.of(s.beam(), "axis=" + axisAlong);
                     } else if (h == 0 && st == 0) {
-                        spec = BlockSpec.of(plinth(salt, x, y, z));
+                        spec = BlockSpec.of(plinth(s.trim().plinth(), salt, x, y, z));
                     } else if (h == 1 && window(post, i, len)) {
                         spec = BlockSpec.of("GLASS_PANE");
                     } else {
@@ -150,15 +165,15 @@ public final class House {
                     Dir along = out.cw(1);
                     if (leftEdge && Rand.u(salt + 7, x, z) < 0.75) {
                         plan.setIfAbsent(ox - along.dx, base + 1, oz - along.dz,
-                                BlockSpec.of("SPRUCE_TRAPDOOR", "facing=" + out.id() + ",half=bottom,open=true"));
+                                BlockSpec.of(s.trim().wood() + "_TRAPDOOR", "facing=" + out.id() + ",half=bottom,open=true"));
                     }
                     if (rightEdge && Rand.u(salt + 8, x, z) < 0.75) {
                         plan.setIfAbsent(ox + along.dx, base + 1, oz + along.dz,
-                                BlockSpec.of("SPRUCE_TRAPDOOR", "facing=" + out.id() + ",half=bottom,open=true"));
+                                BlockSpec.of(s.trim().wood() + "_TRAPDOOR", "facing=" + out.id() + ",half=bottom,open=true"));
                     }
                     if (Rand.u(salt + 9, x / 3, z / 3) < 0.5) {
-                        plan.setIfAbsent(ox, base, oz, BlockSpec.of("SPRUCE_TRAPDOOR", "facing=" + out.id() + ",half=top,open=false"));
-                        String[] fl = {"POTTED_RED_TULIP", "POTTED_CORNFLOWER", "POTTED_AZURE_BLUET", "POTTED_DANDELION", "POTTED_ALLIUM"};
+                        plan.setIfAbsent(ox, base, oz, BlockSpec.of(s.trim().wood() + "_TRAPDOOR", "facing=" + out.id() + ",half=top,open=false"));
+                        String[] fl = s.trim().boxes();
                         plan.setIfAbsent(ox, base + 1, oz, BlockSpec.of(fl[(int) (Rand.u(salt + 10, x, z) * fl.length)]));
                     }
                 }
@@ -203,7 +218,7 @@ public final class House {
                 // corbels under the overhang at every other block
                 Dir o = doorOnZ ? (z < in[1] ? Dir.NORTH : Dir.SOUTH) : (x < in[0] ? Dir.WEST : Dir.EAST);
                 if (((doorOnZ ? x : z) & 1) == 0) {
-                    plan.set(x, y - 1, z, BlockSpec.of("SPRUCE_STAIRS", "facing=" + o.opposite().id() + ",half=top,shape=straight"));
+                    plan.set(x, y - 1, z, BlockSpec.of(s.trim().wood() + "_STAIRS", "facing=" + o.opposite().id() + ",half=top,shape=straight"));
                 }
             }
         }
@@ -212,8 +227,8 @@ public final class House {
     private static void door(BlockPlan plan, Spec s, int x, int y, int z) {
         Dir face = s.door();
         String hinge = Rand.u(s.salt() + 11, x, z) < 0.5 ? "left" : "right";
-        plan.set(x, y, z, BlockSpec.of("SPRUCE_DOOR", "facing=" + face.opposite().id() + ",half=lower,hinge=" + hinge + ",open=false"));
-        plan.set(x, y + 1, z, BlockSpec.of("SPRUCE_DOOR", "facing=" + face.opposite().id() + ",half=upper,hinge=" + hinge + ",open=false"));
+        plan.set(x, y, z, BlockSpec.of(s.trim().wood() + "_DOOR", "facing=" + face.opposite().id() + ",half=lower,hinge=" + hinge + ",open=false"));
+        plan.set(x, y + 1, z, BlockSpec.of(s.trim().wood() + "_DOOR", "facing=" + face.opposite().id() + ",half=upper,hinge=" + hinge + ",open=false"));
         plan.set(x, y + 2, z, BlockSpec.of(s.beam(), "axis=" + (face == Dir.NORTH || face == Dir.SOUTH ? "x" : "z")));
         // clear a step outside
         plan.setIfAbsent(x + face.dx, y, z + face.dz, BlockSpec.AIR);
@@ -239,13 +254,13 @@ public final class House {
         for (int x = cx - 1; x <= cx + 1; x++) for (int z = cz - 1; z <= cz + 1; z++) if (free.test(x, z)) plan.set(x, y, z, BlockSpec.of(rug));
         // hanging lantern from the ceiling
         int ceil = upper > 0 ? upper - 1 : G + 3;
-        plan.set(cx, ceil, cz, BlockSpec.of("LANTERN", "hanging=true"));
+        plan.set(cx, ceil, cz, BlockSpec.of(s.trim().lantern(), "hanging=true"));
         if (upper < 0) {
             // tie beam carrying the lantern in a single-storey house
             for (int x = ix0; x <= ix1 && doorOnZ; x++) plan.set(x, G + 4, cz, BlockSpec.of(s.beam(), "axis=x"));
             for (int z = iz0; z <= iz1 && !doorOnZ; z++) plan.set(cx, G + 4, z, BlockSpec.of(s.beam(), "axis=z"));
             plan.set(cx, G + 3, cz, BlockSpec.of("IRON_CHAIN", "axis=y"));
-            plan.set(cx, G + 2, cz, BlockSpec.of("LANTERN", "hanging=true"));
+            plan.set(cx, G + 2, cz, BlockSpec.of(s.trim().lantern(), "hanging=true"));
         }
         // furniture along the walls (cells next to walls, away from the door)
         java.util.List<int[]> wallCells = new java.util.ArrayList<>();
@@ -283,7 +298,7 @@ public final class House {
                     plan.set(fx, y, fz, BlockSpec.of(col, "facing=" + inward.opposite().id() + ",part=foot,occupied=false"));
                     bed = true;
                 }
-                case "SHELF" -> plan.set(c[0], y + 1, c[1], BlockSpec.of("SPRUCE_SHELF", "facing=" + inward.id()));
+                case "SHELF" -> plan.set(c[0], y + 1, c[1], BlockSpec.of(s.trim().wood() + "_SHELF", "facing=" + inward.id()));
                 case "POT" -> plan.set(c[0], y, c[1], BlockSpec.of("DECORATED_POT", "facing=" + inward.id()));
                 case "BARREL" -> plan.set(c[0], y, c[1], BlockSpec.of("BARREL", "facing=up,open=false"));
                 case "CHEST" -> plan.set(c[0], y, c[1], BlockSpec.of("CHEST", "facing=" + inward.id() + ",type=single"));
@@ -297,11 +312,11 @@ public final class House {
         // table and two stools by the window side
         int tx = cx + (doorOnZ ? 2 : 0), tz = cz + (doorOnZ ? 0 : 2);
         if (tx <= ix1 - 1 && tz <= iz1 - 1 && free.test(tx, tz)) {
-            plan.set(tx, y, tz, BlockSpec.of("SPRUCE_FENCE"));
-            plan.set(tx, y + 1, tz, BlockSpec.of("SPRUCE_PRESSURE_PLATE"));
+            plan.set(tx, y, tz, BlockSpec.of(s.trim().wood() + "_FENCE"));
+            plan.set(tx, y + 1, tz, BlockSpec.of(s.trim().wood() + "_PRESSURE_PLATE"));
             Dir a = doorOnZ ? Dir.NORTH : Dir.WEST;
-            if (free.test(tx + a.dx, tz + a.dz)) plan.set(tx + a.dx, y, tz + a.dz, BlockSpec.of("SPRUCE_STAIRS", "facing=" + a.id() + ",half=bottom,shape=straight"));
-            if (free.test(tx - a.dx, tz - a.dz)) plan.set(tx - a.dx, y, tz - a.dz, BlockSpec.of("SPRUCE_STAIRS", "facing=" + a.opposite().id() + ",half=bottom,shape=straight"));
+            if (free.test(tx + a.dx, tz + a.dz)) plan.set(tx + a.dx, y, tz + a.dz, BlockSpec.of(s.trim().wood() + "_STAIRS", "facing=" + a.id() + ",half=bottom,shape=straight"));
+            if (free.test(tx - a.dx, tz - a.dz)) plan.set(tx - a.dx, y, tz - a.dz, BlockSpec.of(s.trim().wood() + "_STAIRS", "facing=" + a.opposite().id() + ",half=bottom,shape=straight"));
         }
         // upper storey: ladder in a corner, a bed and a lantern
         if (upper > 0) {

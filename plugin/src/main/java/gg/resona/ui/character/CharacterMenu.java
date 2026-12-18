@@ -271,7 +271,7 @@ public final class CharacterMenu extends Menu {
         List<Component> lore = new ArrayList<>(UiKit.lines("ui.character.reset.lore"));
         lore.add(Component.empty());
         lore.add(cost == 0 ? UiKit.line("ui.character.reset.free")
-                : UiKit.line("ui.character.reset.cost", Text.ph("gold", Formats.integer(cost))));
+                : UiKit.line("ui.character.reset.cost", Text.ph("amount", Formats.integer(cost))));
         boolean nothing = ap.allocated() == 0;
         if (nothing) lore.add(UiKit.line("ui.character.reset.nothing_lore"));
         ItemStack icon = UiKit.icon("gui/cancel", Material.GRINDSTONE, Messages.item("ui.character.reset.name"), lore, false, nothing);
@@ -299,7 +299,7 @@ public final class CharacterMenu extends Menu {
                 .heading(Messages.get("ui.character.reset.heading"))
                 .body(Messages.get("ui.character.reset.body", Text.ph("points", ap.allocated())))
                 .note(cost == 0 ? Messages.get("ui.character.reset.note_free")
-                        : Messages.get("ui.character.reset.note_cost", Text.ph("gold", Formats.integer(cost))))
+                        : Messages.get("ui.character.reset.note_cost", Text.ph("amount", Formats.integer(cost))))
                 .confirm(Messages.get("ui.character.reset.ok"), Art.Style.DANGER, p -> doReset(cost))
                 .cancel(Messages.get("ui.common.cancel"), p -> reopen())
                 .build().show();
@@ -324,7 +324,7 @@ public final class CharacterMenu extends Menu {
         if (cost > 0) {
             WalletService wallet = service.plugin().services().find(WalletService.class).orElse(null);
             if (wallet == null || !wallet.withdraw(s, Currency.GOLD, cost, "attribute_reset")) {
-                Messages.send(viewer, "ui.character.reset.no_gold", Text.ph("gold", Formats.integer(cost)));
+                Messages.send(viewer, "ui.character.reset.no_gold", Text.ph("amount", Formats.integer(cost)));
                 UiKit.cue(viewer, UiKit.Cue.DENY);
                 reopen();
                 return;

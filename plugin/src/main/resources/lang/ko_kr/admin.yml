@@ -1,0 +1,98 @@
+# RESONA - admin module strings (/rpgadmin). Colors only via <c:palette>. 명사형/평서형.
+admin:
+  help:
+    - "<c:primary>RESONA 관리</c:primary> <c:dim>/rpgadmin (radmin)</c:dim>"
+    - "<c:text>reload</c:text> <c:muted>설정 · 언어 · 글리프 · 콘텐츠 다시 불러오기</c:muted>"
+    - "<c:text>validate</c:text> <c:dim>[all|content|glyphs|models|lang] [쪽]</c:dim> <c:muted>콘텐츠 · 리소스 점검</c:muted>"
+    - "<c:text>status</c:text> <c:muted>TPS · 틱 시간 · 세션 · 인스턴스 · 몬스터 · DB</c:muted>"
+    - "<c:text>profile</c:text> <c:dim><플레이어></c:dim> <c:muted>계정 · 캐릭터 정보</c:muted>"
+    - "<c:text>save-all</c:text> <c:muted>접속 중인 모든 캐릭터 · 계정 즉시 저장</c:muted>"
+    - "<c:text>debug</c:text> <c:dim>[플래그]</c:dim> <c:muted>디버그 출력 켜기 / 끄기</c:muted>"
+    - "<c:text>perf</c:text> <c:dim>[reset]</c:dim> <c:muted>작업 시간 · 최근 느린 틱</c:muted>"
+    - "<c:text>selfcheck</c:text> <c:muted>시작 점검 다시 실행</c:muted>"
+
+  page:
+    nav: "<prev> <c:muted><page> / <pages>쪽 · <total>건</c:muted> <next>"
+    prev: "<c:accent>[◀ 이전]</c:accent>"
+    next: "<c:accent>[다음 ▶]</c:accent>"
+    prev_off: "<c:dim>[◀ 이전]</c:dim>"
+    next_off: "<c:dim>[다음 ▶]</c:dim>"
+
+  reload:
+    start: "<prefix><c:muted>다시 불러오는 중...</c:muted>"
+    done: "<prefix><c:success>다시 불러오기 완료</c:success> <c:muted><ms>ms · 콘텐츠 <entries>개 (<types>종) · 오류 <errors> · 경고 <warnings></c:muted>"
+    done_errors: "<prefix><c:error>다시 불러오기 완료 (오류 있음)</c:error> <c:muted><ms>ms · 콘텐츠 <entries>개 (<types>종) · 오류 <errors> · 경고 <warnings></c:muted>"
+    hint: "<c:dim>자세한 내용: /rpgadmin validate content</c:dim>"
+
+  validate:
+    header: "<c:primary>━ 점검</c:primary> <c:muted><category></c:muted>"
+    summary: "<c:muted>콘텐츠 오류</c:muted> <c:text><errors></c:text> <c:muted>· 경고</c:muted> <c:text><warnings></c:text> <c:muted>· 글리프 누락</c:muted> <c:text><glyphs></c:text> <c:muted>· 모델 누락</c:muted> <c:text><models></c:text> <c:muted>· 언어 키 누락</c:muted> <c:text><lang></c:text>"
+    scan_running: "<c:dim>참조 검사 진행 중 · 글리프 · 모델 누락은 검사 완료 후 표시</c:dim>"
+    clean: "<c:success>문제 없음</c:success>"
+    unknown_category: "<prefix><c:error>알 수 없는 분류: <category></c:error> <c:dim>(all, content, glyphs, models, lang)</c:dim>"
+    line:
+      error: "<c:error>✖</c:error> <c:text><where></c:text> <c:muted><message></c:muted>"
+      warning: "<c:warning>▲</c:warning> <c:text><where></c:text> <c:muted><message></c:muted>"
+      glyph: "<c:warning>◇</c:warning> <c:muted>글리프</c:muted> <c:text><name></c:text> <c:dim><source></c:dim>"
+      model: "<c:warning>◇</c:warning> <c:muted>모델</c:muted> <c:text><name></c:text> <c:dim><source></c:dim>"
+      lang: "<c:warning>◇</c:warning> <c:muted>언어 키</c:muted> <c:text><key></c:text>"
+
+  status:
+    header: "<c:primary>━ 서버 상태</c:primary>"
+    tps: "<c:muted>TPS</c:muted> <t1> <c:dim>/</c:dim> <t5> <c:dim>/</c:dim> <t15> <c:dim>(1·5·15분)</c:dim>  <c:muted>틱 평균</c:muted> <mspt><c:dim>ms</c:dim>"
+    sessions: "<c:muted>세션</c:muted> <c:text><online></c:text> <c:dim>(캐릭터 <active> · 불러오는 중 <loading> · 전투 중 <combat>)</c:dim>"
+    instances: "<c:muted>균열 인스턴스</c:muted> <c:text><count></c:text> <c:dim>(참가자 <players>)</c:dim>"
+    mobs: "<c:muted>몬스터</c:muted> <c:text><count></c:text> <c:dim><groups></c:dim>"
+    world: "<c:muted>월드</c:muted> <c:text><worlds></c:text> <c:dim>· 청크 <chunks> · 엔티티 <entities></c:dim>"
+    db: "<c:muted>DB</c:muted> <c:text><dialect></c:text> <c:dim>· 대기 작업 <queue></c:dim>"
+    memory: "<c:muted>메모리</c:muted> <c:text><used></c:text><c:dim> / <max> MB</c:dim>"
+    task: "<c:muted>작업</c:muted> <c:text><task></c:text> <c:dim>평균 <avg>µs · 최대 <max>µs · 예산 <budget>µs · 초과 <over>회</c:dim>"
+    slow: "<c:warning>최근 느린 틱 <count>회</c:warning> <c:dim>(최근 <ms>ms · 주 원인 <top>)</c:dim>"
+    slow_none: "<c:success>최근 느린 틱 없음</c:success>"
+
+  perf:
+    header: "<c:primary>━ 성능</c:primary>"
+    no_tasks: "<c:dim>측정 중인 작업 없음</c:dim>"
+    slow: "<c:warning>틱 <tick></c:warning> <c:text><ms>ms</c:text> <c:dim><samples> · <ago> 전</c:dim>"
+    reset: "<prefix><c:success>성능 기록을 초기화했습니다.</c:success>"
+
+  profile:
+    looking_up: "<prefix><c:muted><name> 정보를 조회하는 중...</c:muted>"
+    not_found: "<prefix><c:error>플레이어를 찾을 수 없습니다: <name></c:error>"
+    failed: "<prefix><c:error>조회 실패: <error></c:error>"
+    header: "<c:primary>━ <name></c:primary> <state>"
+    online: "<c:success>접속 중</c:success>"
+    offline: "<c:muted>오프라인</c:muted>"
+    account: "<c:muted>계정</c:muted> <c:text><uuid></c:text> <c:dim>· 생성 <created> · 슬롯 <slots> · 마지막 슬롯 <active></c:dim>"
+    connection: "<c:muted>접속</c:muted> <c:dim>핑 <ping>ms · <world> <pos> · 접속 시간 <session></c:dim>"
+    last_login: "<c:muted>마지막 접속</c:muted> <c:text><date></c:text>"
+    loading: "<c:warning>캐릭터 불러오는 중</c:warning>"
+    no_character: "<c:muted>캐릭터 선택 화면</c:muted>"
+    no_characters: "<c:muted>캐릭터 없음</c:muted>"
+    character: "<c:muted>캐릭터</c:muted> <c:text>#<id></c:text> <c:dim>슬롯 <slot> ·</c:dim> <c:text><class></c:text> <c:dim>· Lv.<level> · 공명 <paragon> · 경험치 <xp>/<need> · 플레이 <playtime></c:dim>"
+    summary: "<c:muted>슬롯 <slot></c:muted> <c:text>#<id> <class></c:text> <c:dim>Lv.<level> · 공명 <paragon> · 플레이 <playtime> · 최근 <last></c:dim>"
+    wallet: "<c:muted>지갑</c:muted> <c:text><balances></c:text>"
+    attributes: "<c:muted>능력치 분배</c:muted> <c:text>힘 <str> · 민첩 <dex> · 지능 <int> · 활력 <vit> · 정신 <spi></c:text> <c:dim>· 미분배 <unspent> · 초기화 <resets>회</c:dim>"
+    stats: "<c:muted>상태</c:muted> <c:text>생명력 <hp> · 마나 <mp> · 방어도 <armor> · 치명타 <crit></c:text> <c:dim>· 전투 중 <combat></c:dim>"
+    sections: "<c:muted>데이터 (<kind>)</c:muted> <c:dim><ids></c:dim>"
+    "yes": "예"
+    "no": "아니오"
+
+  save:
+    start: "<prefix><c:muted>접속 중인 <count>명 저장 중...</c:muted>"
+    done: "<prefix><c:success><count>명 저장 완료</c:success> <c:muted>(<ms>ms)</c:muted>"
+    failed: "<prefix><c:error>저장 실패: <error></c:error>"
+
+  debug:
+    header: "<c:primary>━ 디버그 플래그</c:primary> <c:muted><count>개 · 클릭해서 전환</c:muted>"
+    flag_on: "<c:success>● <flag></c:success> <c:muted><description></c:muted> <c:dim>(구독 <subscribers>)</c:dim>"
+    flag_off: "<c:dim>○</c:dim> <c:text><flag></c:text> <c:muted><description></c:muted> <c:dim>(구독 <subscribers>)</c:dim>"
+    unknown: "<prefix><c:error>알 수 없는 디버그 플래그: <flag></c:error>"
+    enabled: "<prefix><c:success>디버그 켜짐: <flag></c:success>"
+    disabled: "<prefix><c:muted>디버그 꺼짐: <flag></c:muted>"
+    activity: "<c:dim>[activity]</c:dim> <c:text><player></c:text> <c:secondary><activity></c:secondary> <c:text><key></c:text> <c:dim>×<amount> <context></c:dim>"
+    perf_tick: "<c:dim>[perf]</c:dim> <c:warning>틱 <tick> <ms>ms</c:warning> <c:muted>주 원인 <top></c:muted> <c:dim><samples></c:dim>"
+
+  selfcheck:
+    header: "<c:primary>━ 시작 점검</c:primary>"
+    line: "<c:muted>·</c:muted> <c:text><line></c:text>"

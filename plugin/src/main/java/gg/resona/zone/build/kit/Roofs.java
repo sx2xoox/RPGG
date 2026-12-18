@@ -19,7 +19,33 @@ public final class Roofs {
      * Roof covering: {@code slope} stair/slab family, {@code ridge} cap block (full) and {@code eave} edge block (null =
      * slope stairs), {@code gable} infill for the triangles, {@code thatch} = thick hay eaves and ridge.
      */
-    public record Cover(Mat slope, BlockSpec ridge, BlockSpec eave, Mat gable, boolean thatch) {
+    public record Cover(Mat slope, BlockSpec ridge, BlockSpec eave, Mat gable, boolean thatch, Mat[] ramp, long rampSalt) {
+        public Cover(Mat slope, BlockSpec ridge, BlockSpec eave, Mat gable, boolean thatch) {
+            this(slope, ridge, eave, gable, thatch, null, 0);
+        }
+
+        /**
+         * Slope family at a roof cell {@code e} rows above the eave of a roof whose ridge row is {@code top}: the
+         * {@link #ramp} (eave → ridge, e.g. oxidized → exposed copper, where rain runs longest the metal is greenest)
+         * shifted by a broad weathering patch so the bands bleed into each other; {@link #slope} when there is no ramp.
+         */
+        public Mat slopeAt(int x, int y, int z, int e, int top) {
+            if (ramp == null) return slope;
+            double t = top <= 0 ? 1 : e / (double) top;
+            t += 0.32 * Rand.patch(rampSalt, x, y * 0.5, z, 3.2) + 0.10 * Rand.patch(rampSalt + 1, x, y, z, 1.3);
+            int i = (int) Math.floor(Math.max(0, Math.min(0.999, t)) * ramp.length);
+            return ramp[i];
+        }
+    }
+
+    /**
+     * Waxed copper sheet roof weathered from the eaves up (oxidized green at the drip edge, weathered, exposed copper
+     * at the ridge) with a cut-copper ridge cap; a gradient by height and patches, never a per-block mix.
+     */
+    public static Cover copper(Mat gable, long salt) {
+        Mat[] ramp = {Mat.of("WAXED_OXIDIZED_CUT_COPPER"), Mat.of("WAXED_WEATHERED_CUT_COPPER"), Mat.of("WAXED_WEATHERED_CUT_COPPER"),
+                Mat.of("WAXED_EXPOSED_CUT_COPPER")};
+        return new Cover(ramp[1], BlockSpec.of("WAXED_EXPOSED_CUT_COPPER"), null, gable, false, ramp, salt);
     }
 
     public static Cover thatch(Mat gable) {
@@ -60,23 +86,24 @@ public final class Roofs {
                 int x = alongX ? a : cross, z = alongX ? cross : a;
                 boolean center = span % 2 == 1 && e == span / 2;
                 Dir up = alongX ? (i < span / 2 ? Dir.SOUTH : Dir.NORTH) : (i < span / 2 ? Dir.EAST : Dir.WEST);
+                Mat sl = c.slopeAt(x, y, z, e, span / 2);
                 if (center) {
                     plan.set(x, y, z, c.ridge());
                     if (c.thatch()) plan.set(x, y + 1, z, c.slope().slab(false));
                 } else if (e == 0 && c.eave() != null) {
                     plan.set(x, y, z, c.eave());
-                    plan.set(x, y + 1, z, c.slope().stairs(up, false));
+                    plan.set(x, y + 1, z, sl.stairs(up, false));
                 } else {
-                    plan.set(x, y, z, c.slope().stairs(up, false));
+                    plan.set(x, y, z, sl.stairs(up, false));
                     if (c.thatch() && e > 0) {
                         // thatch thickness: a second course under the surface reads as a thick, soft roof edge
                         plan.setIfAbsent(x, y - 1, z, verge ? c.slope().stairs(up.opposite(), true) : BlockSpec.of("HAY_BLOCK", "axis=y"));
                     }
-                    if (!c.thatch() && verge && e > 0) plan.setIfAbsent(x, y - 1, z, c.slope().stairs(up.opposite(), true));
+                    if (!c.thatch() && verge && e > 0) plan.setIfAbsent(x, y - 1, z, sl.stairs(up.opposite(), true));
                 }
                 // even spans: a cap over the two ridge stairs
                 if (span % 2 == 0 && e == span / 2 - 1) {
-                    plan.set(x, y + 1, z, c.thatch() ? c.slope().slab(false) : c.slope().slab(false));
+                    plan.set(x, y + 1, z, c.ramp() != null ? c.ramp()[c.ramp().length - 1].slab(false) : c.slope().slab(false));
                     ridgeY = Math.max(ridgeY, y + 1);
                 }
                 // gable triangles (inside the wall line, on the end walls)
@@ -131,15 +158,20 @@ public final class Roofs {
      * under 20), the rest wear a brick cap.
      */
     public static void chimney(BlockPlan plan, int x, int z, int y0, int y1, long salt) {
+        chimney(plan, x, z, y0, y1, salt, new String[]{"MOSSY_COBBLESTONE", "COBBLESTONE", "STONE_BRICKS"});
+    }
+
+    /** {@link #chimney} in another stone: {@code pal} = damp foot, stack, dressed crown (the crown's slab caps it). */
+    public static void chimney(BlockPlan plan, int x, int z, int y0, int y1, long salt, String[] pal) {
         int h = Math.max(1, y1 - y0);
         for (int y = y0; y <= y1; y++) {
             double t = (y - y0) / (double) h + 0.18 * Rand.patch(salt, x, y, z, 1.6);
-            plan.set(x, y, z, BlockSpec.of(t < 0.22 ? "MOSSY_COBBLESTONE" : t < 0.84 ? "COBBLESTONE" : "STONE_BRICKS"));
+            plan.set(x, y, z, BlockSpec.of(t < 0.22 ? pal[0] : t < 0.84 ? pal[1] : pal[2]));
         }
         if (Rand.u(salt + 1, x, z) < 0.5) {
             plan.set(x, y1 + 1, z, BlockSpec.of("CAMPFIRE", "lit=true,signal_fire=false,facing=north"));
         } else {
-            plan.set(x, y1 + 1, z, BlockSpec.of("STONE_BRICK_SLAB", "type=bottom"));
+            plan.set(x, y1 + 1, z, Mat.of(pal[2]).slab(false));
         }
         plan.set(x, y1 + 2, z, BlockSpec.AIR);
     }

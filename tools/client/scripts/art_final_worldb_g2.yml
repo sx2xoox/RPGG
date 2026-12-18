@@ -182,6 +182,12 @@ steps:
 - key: Escape
 - wait: 1.5
 - server:
+  - forceload add 7576 7588 7624 7624
+  - tp @e[type=mannequin,tag=af_qa] ~ -200 ~
+  - kill @e[tag=af_qa]
+  - rpgmob killall
+- wait: 1
+- server:
   - gamemode creative {player}
   - gamerule spawn_mobs false
   - gamerule advance_time false

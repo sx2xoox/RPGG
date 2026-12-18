@@ -46,6 +46,7 @@ public final class NpcListener implements Listener {
         if (!NpcEntities.isNpcEntity(target)) return;
         e.setCancelled(true);
         if (e.getHand() != EquipmentSlot.HAND) return;
+        if (gg.resona.hud.dialogue.HudDialogues.talking(e.getPlayer())) return; // the HUD box takes the click
         String id = NpcEntities.npcId(target);
         if (id == null) return;
         Player p = e.getPlayer();

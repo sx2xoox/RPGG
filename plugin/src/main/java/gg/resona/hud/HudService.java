@@ -132,6 +132,15 @@ public final class HudService {
         plugin.sync(() -> runtime.suppress(player, reason, hidden));
     }
 
+    /**
+     * Blanks the HUD for a reason without tearing it down (the HUD dialogue box owns the action bar): the action bar
+     * is not sent, the HUD's boss-bar lines stay shown with empty titles (so other boss bars keep their order), the
+     * tracker sidebar hides and notifications wait with their clocks stopped. Reasons are independent.
+     */
+    public void blank(Player player, String reason, boolean blank) {
+        plugin.sync(() -> runtime.blank(player, reason, blank));
+    }
+
     /** Forces every HUD line of the player to be rebuilt and resent on the next frame. */
     public void refresh(Player player) {
         plugin.sync(() -> runtime.refresh(player));

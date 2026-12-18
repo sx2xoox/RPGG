@@ -177,9 +177,12 @@ def first_toll():
 
 @design("frozen_vow")
 def frozen_vow():
-    """Frozen Vow: cold steel greatsword with an ice-filled fuller; ice crystals grow out of both edges at
-    uneven heights (more on the leading edge), a frost-steel guard drips icicles toward the hand, blue wrap,
-    and a diamond seal crystal locked in a steel cage as the pommel - the vow frozen in place."""
+    """Frozen Vow: a cold steel greatsword left standing in a snowfield. The ice grew where the snow lay: a lumpy
+    crust swallows the guard end of the leading (-Z) edge and thins out a third of the way up, two blunt shards
+    pushing out of it, a little rime on the other edge; frost creeps up both flats from the guard, highest on the
+    iced side; a snow crust sits on the crossguard, deepest over the iced quillon. Kept from the first design:
+    the ice-filled blue fuller, icicles under the guard, the diamond seal crystal caged as the pommel.
+    (r11: the old five edge crystals at even heights, mirrored left / right, read as a spiked sword.)"""
     m = HModel("frozen_vow")
     FS = metal(COLDSTEEL, 2)
     # pommel: seal crystal in a four-bar steel cage
@@ -192,14 +195,32 @@ def frozen_vow():
     m.add((7.1, -10.4, 7.1), (8.9, -2.0, 8.9), wrap(["ink.2", "mp.0", "mp.1", "mp.2"], 2, pitch=1.0, lean=0.5),
           name="grip")
     ring(m, -6.3, -5.6, 1.1, FS, name="grip_ring")
-    # guard: frost-steel bar with up-turned ice-capped ends, icicles hanging under it
+    # guard: frost-steel bar, ice-capped ends (the iced side's cap larger), icicles hanging under it
     m.add((6.9, -2.0, 6.5), (9.1, 0.5, 9.5), FS, name="guard_block")
     m.add((7.2, -1.5, 2.0), (8.8, 0.0, 14.0), FS, name="guard_bar")
-    for zc, nm in ((2.0, "l"), (14.0, "r")):
-        diamond(m, 0.3, zc, 1.4, 1.8, gem(ICE, "holy.2"), name=f"guard_ice_{nm}")
+    for zc, hz, hx, nm in ((2.0, 1.6, 2.0, "l"), (14.0, 1.2, 1.5, "r")):
+        diamond(m, 0.3, zc, hz, hx, gem(ICE, "holy.2"), name=f"guard_ice_{nm}")
     for zc, ln in ((3.5, 2.4), (5.0, 1.4), (11.2, 1.8), (12.7, 2.8)):
         m.add((7.6, -1.5 - ln, zc - 0.35), (8.4, -1.5, zc + 0.35), gem(ICE), name=f"icicle_{zc:g}")
         m.add((7.75, -1.5 - ln - 0.6, zc - 0.15), (8.25, -1.5 - ln, zc + 0.15), flat("frost.2"), name=f"icicle_tip_{zc:g}")
+
+    # frost line on the flats: height above the guard per z, highest on the iced (-Z) edge, a few smooth tongues
+    def frost_h(z):
+        u = min(1.0, max(0.0, (z - 4.5) / 7.0))
+        h = 0.5 + 9.0 * (1 - u) ** 1.5 + 2.2 * abs(math.sin((z - 4.5) * 1.7)) * (1 - u) ** 0.7
+        return max(h, 1.6 + 0.8 * abs(math.sin(z * 2.3)))
+
+    def frosted(mat):
+        def f(t):
+            if t.d in ("east", "west"):
+                h = frost_h(t.z)
+                if t.y < h - 1.5:
+                    return "frost.2"
+                if t.y < h:
+                    return "frost.1"
+            return mat(t)
+        return f
+
     # blade: cold steel, ice fuller in the spine
     def flat_face(t):
         if t.c in (0, t.w - 1):
@@ -212,16 +233,55 @@ def frozen_vow():
         if t.c in (0, t.w - 1):
             return "steel.3"
         return "frost.2" if t.c == 1 else ("frost.1" if t.c < t.w - 2 else "frost.0")
+    n0 = len(m.boxes)
     blade_layers(m, 0.5, 26.5, 4.5, 11.5, COLDSTEEL, broad(flat_face), broad(spine_face, ns="frost.1"),
                  spine_w=2.5, spine_top=22.0, name="blade")
-    # ice crystals growing out of the edges (lean toward the tip), uneven: 3 on the -Z edge, 2 on +Z
-    for zc, yc, ln, sgn in ((4.5, 6.0, 2.6, -1), (4.5, 12.5, 3.2, -1), (4.5, 19.0, 2.2, -1),
-                            (11.5, 9.0, 2.4, 1), (11.5, 16.0, 3.0, 1)):
-        tip = (zc + sgn * ln * 0.75, yc + ln * 0.7)
-        seg(m, (zc - sgn * 0.3, yc - 0.4), tip, 1.1, gem(ICE, "holy.2"), xt=1.0, over=0.1, name=f"crystal_{yc:g}")
-        seg(m, tip, (tip[0] + sgn * 0.5, tip[1] + 0.6), 0.5, flat("frost.2"), xt=0.6, over=0.1, name=f"crystal_tip_{yc:g}")
+    for bx in m.boxes[n0:]:
+        if bx.name in ("blade_edge", "blade_flat", "blade_spine"):
+            bx.mat = frosted(bx.mat)
+
+    # ice crust on the leading edge: overlapping lumps, biggest at the guard, wrapping onto both flats
+    def ice(t):
+        if t.d == "up":
+            return "frost.2"
+        if t.d == "down":
+            return "frost.0"
+        if t.r == 0:
+            return "frost.2"
+        if t.r >= t.h - 1:
+            return "frost.0"
+        return "frost.1"
+    # (lumps overlap at uneven heights and bulge out again on the way up, so the crust never steps like stairs)
+    for k, (y0, y1, z0, z1, hx) in enumerate(((0.5, 3.0, 2.2, 5.8, 1.15), (1.8, 4.6, 2.9, 5.3, 1.0),
+                                               (4.0, 5.7, 2.6, 4.9, 0.9), (5.2, 7.6, 3.4, 5.4, 0.84),
+                                               (7.0, 8.3, 3.0, 4.8, 0.7), (7.8, 9.9, 3.9, 5.25, 0.62),
+                                               (9.6, 10.7, 3.6, 4.75, 0.5), (10.4, 12.1, 4.2, 5.0, 0.42),
+                                               (0.5, 2.0, 10.5, 11.8, 0.7), (1.6, 2.7, 10.9, 11.6, 0.5))):
+        m.add((8 - hx, y0, z0), (8 + hx, y1, z1), ice, name=f"ice_lump{k}")
+    # tilted chunks break the box outline of the crust
+    seg(m, (3.0, 0.9), (2.1, 3.7), 1.7, ice, xt=2.1, over=0.0, name="ice_chunk0")
+    seg(m, (4.3, 5.9), (3.1, 7.3), 1.1, ice, xt=1.5, over=0.0, name="ice_chunk1")
+    # two blunt shards pushing out of the crust (out and up), one small one in the other edge's rime
+    for k, (a, b, th, xt) in enumerate((((3.1, 2.4), (0.9, 4.6), 1.4, 1.3), ((3.6, 6.6), (2.5, 9.0), 0.9, 0.9),
+                                        ((11.4, 1.3), (12.4, 2.4), 0.7, 0.7))):
+        seg(m, a, b, th, gem(ICE, "holy.2"), xt=xt, over=0.1, name=f"shard{k}")
+        tip = (b[0] + (b[0] - a[0]) * 0.18, b[1] + (b[1] - a[1]) * 0.18)
+        seg(m, b, tip, th * 0.45, flat("frost.2"), xt=xt * 0.55, over=0.1, name=f"shard{k}_tip")
+
+    # snow crust on the crossguard: soft mounds on top of the bar, bulging past both faces, deepest over the iced
+    # quillon and thinning toward the other end
+    def snow(t):
+        if t.d == "up":
+            return "holy.2"
+        if t.d == "down":
+            return "frost.1"
+        return "frost.2" if t.r >= t.h - 1 else "physical.2"
+    for k, (y0, y1, z0, z1, x0, x1) in enumerate(((0.0, 0.9, 1.2, 4.3, 6.8, 9.2), (0.0, 1.3, 2.0, 3.6, 7.0, 9.0),
+                                                   (0.0, 0.6, 4.2, 6.5, 6.95, 9.05), (0.5, 0.95, 6.4, 7.4, 6.85, 9.15),
+                                                   (0.0, 0.42, 9.5, 11.1, 7.1, 8.9), (0.0, 0.25, 11.0, 12.6, 7.2, 8.8))):
+        m.add((x0, y0, z0), (x1, y1, z1), snow, name=f"snow{k}")
     m.hold = (8.0, -4.0, 8.0)
-    return m, "Frozen Vow (legendary greatsword): ice-fullered cold steel, edge crystals, icicle guard, caged seal"
+    return m, "Frozen Vow (legendary greatsword): snowfield-frozen cold steel, ice crust on one edge, frost from the guard, snow on the guard"
 
 
 @design("bellsplitter")
@@ -603,7 +663,7 @@ def write(ident, pal, preview_only=False):
             states.append(sm)
         m.share_atlas(states, pal)
     else:
-        m.display = HDISP.display_for("greatsword", m.hold)
+        m.display = HDISP.display_for("greatsword", m.hold, HDISP.grip_top_of(m))
         m.build(pal)
     PREVIEW.mkdir(parents=True, exist_ok=True)
     sheet([m] + ([states[2]] if bow else []), pal, bow).save(PREVIEW / f"{ident}.png")
