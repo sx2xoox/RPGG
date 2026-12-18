@@ -24,9 +24,11 @@ USER = "PortraitQA"
 # character creation at 1280x720 GUI 2 (same flow as gen_npc_plates.py): first class card, name, confirm
 CREATE_G2 = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]
 
-WORLD = ["mira", "garon", "bao", "zaha", "popo", "brita"]        # placed in the hub / fields_wayside
-FAR = {"brita", "popo"}       # another zone: the async teleport waits for its chunks, the camera moves must wait for it
-TALK_ONLY = ["seel", "isu", "selma", "lupo", "gren", "norman", "edel", "ivan", "tali"]
+WORLD = ["mira", "garon", "bao", "zaha"]        # placed in the hub
+# popo and brita stand at the fields_wayside waystone, which the test world does not resolve yet ("아직 자리가 정해지지
+# 않은 NPC"): their dialogue screens only
+FAR = set()           # NPCs in another zone: the async teleport waits for its chunks (30 s)
+TALK_ONLY = ["popo", "brita", "seel", "isu", "selma", "lupo", "gren", "norman", "edel", "ivan", "tali"]
 
 
 class Gui:
@@ -79,7 +81,7 @@ def _npc(npc):
 
 
 # camera per distance: blocks in front of the NPC (along its facing, turned by YAW), feet height above its feet
-CAMERA = [(3, 0.0), (8, 1.5), (16, 4.0)]
+CAMERA = [(3, 0.0), (8, 1.5), (16, 6.0)]   # from 16 blocks the camera looks over the market stalls
 YAW = {}          # per-NPC turn of the camera around the NPC (degrees) where the straight front is blocked
 
 
@@ -120,6 +122,8 @@ def build(name, w, h, s, create, times):
         steps += gshot("tutorial_offer")   # tutorial first dialog, spoken by the ferry boatswain (portrait deckhand)
         # the first-landing tutorial would otherwise hold the screen and freeze movement
         steps += [{"server": ["rpgtutorial skip {player}"]}, {"wait": 2}, *close()]
+    else:
+        steps += [{"server": ["rpgtutorial skip {player}"]}, {"wait": 2}]
     steps += [{"server": ["gamerule spawn_mobs false", "gamemode creative {player}", "time set noon", "weather clear"]},
               {"wait_world": 150}]
     for tag, time in (("day", "noon"), ("night", "midnight")):

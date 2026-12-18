@@ -923,17 +923,9 @@ def _constellation(p: Painter):
         else:
             p.px(X, Y, "cyan.2" if (sx * sy) % 2 else "parch.4")
 
-    def in_node(x, y):
-        for i in CONST_NODES:
-            cx, cy = center(i)
-            if math.hypot(x - cx + 0.5, y - cy + 0.5) < 10:
-                return True
-        return False
-    for a, b in CONST_EDGES:
-        (ax, ay), (bx, by) = center(a), center(b)
-        p.line(ax, ay, bx, by, "cyan.2", skip=in_node)
-    for i in CONST_NODES:
-        p.round_socket(*slot_xy(i), gem_ring="crystal")
+    # No fixed sockets or edges: boards are data-driven and the menu scrolls a 9x5 view over them, so the
+    # node icons (resona:gui/constellation/<kind>_<state>) carry their own dark rims
+    # (docs/modules/progression.md 7.2). CONST_NODES / CONST_EDGES are kept only as the old layout record.
     used = {45: "seat", 49: "seat", 53: "seat"}
     for k, i in enumerate((46, 47, 48, 50, 51, 52)):
         used[i] = "active" if k == 0 else "seat"

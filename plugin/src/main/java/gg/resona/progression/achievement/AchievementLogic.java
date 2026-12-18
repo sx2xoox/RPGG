@@ -127,6 +127,28 @@ public final class AchievementLogic {
         return p;
     }
 
+    /** Cosmetic tokens of every unlocked tier (definitions removed from content no longer count). */
+    public int tokensEarned(AchievementData data) {
+        int n = 0;
+        for (AchievementDef d : all) {
+            int t = Math.min(data.tiers.getOrDefault(d.id(), 0), d.tiers().size());
+            for (int i = 0; i < t; i++) n += d.tiers().get(i).tokens();
+        }
+        return n;
+    }
+
+    /** Unspent cosmetic tokens (never negative, e.g. after an admin reset lowered the earned total). */
+    public int tokens(AchievementData data) {
+        return Math.max(0, tokensEarned(data) - Math.max(0, data.tokensSpent));
+    }
+
+    /** Spends {@code amount} tokens when the balance allows it. Pure; false (nothing changed) otherwise. */
+    public boolean spendTokens(AchievementData data, int amount) {
+        if (amount <= 0 || tokens(data) < amount) return false;
+        data.tokensSpent = Math.max(0, data.tokensSpent) + amount;
+        return true;
+    }
+
     /** Unlocked tiers, optionally of one category. */
     public int unlockedTiers(AchievementData data, AchievementCategory category) {
         int n = 0;

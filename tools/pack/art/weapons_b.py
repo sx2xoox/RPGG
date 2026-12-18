@@ -923,20 +923,28 @@ def icon_mire_requiem():
 
 
 def icon_last_toll():
+    # the biggest, darkest bell of the family: antique-gold bell (one value step below dawn_bell) under a gold
+    # spire, split from shoulder to lip by a glowing cyan zigzag crack with a dark-gold far wall, so at 1x it
+    # reads as "the cracked bell" next to dawn_bell's sunrise and mire_requiem's rust
     g = canvas()
     paste(g, 0, 0, [
-        "                ",
+        "           p    ",
         "          kk    ",
         "         1223   ",
-        "        11C223  ",
-        "       112C2233 ",
-        "       11C22233 ",
-        "       1C222233 ",
-        "       1c222233 ",
-        "      11c2222334",
-        "     h5555544444",
+        "        112233  ",
+        "       11222334 ",
+        "       11222334 ",
+        "       12222334 ",
+        "       12222334 ",
+        "      112222334 ",
+        "     h5555554444",
         "          x     ",
     ])
+    for x, y in ((11, 2), (11, 3), (10, 4), (10, 5), (11, 6), (12, 7), (11, 8), (11, 9)):
+        g[y][x] = "C"
+        if g[y][x + 1] not in (".", " "):
+            g[y][x + 1] = "e"
+    g[2][11], g[9][11] = "c", "c"
     rod(g, range(10, 14), lambda r: 14 - r, lambda r: "gG" if r == 12 else "hH")
     g[14][0] = "."
     g[14][1] = "s"
@@ -996,9 +1004,10 @@ ICONS = {
                           icon_mire_requiem),
     "icon/last_toll": ("Last Toll (legendary bellhammer) - black iron and gold haft, great gilded bell split by a "
                        "glowing resonance crack.",
-                       _bh_keys(["gold.3", "gold.5", "gold.4", "gold.2", "gold.1", "gold.5", "ink.0", "ink.5"],
+                       _bh_keys(["gold.3", "gold.4", "gold.3", "gold.2", "gold.1", "gold.4", "ink.0", "ink.5"],
                                 ["ink.5", "ink.3", "gold.4"],
-                                {"C": "cyan.5", "c": "cyan.4", "g": "gold.4", "G": "gold.2"}),
+                                {"C": "cyan.5", "c": "cyan.3", "e": "gold.0", "p": "gold.4", "g": "gold.4",
+                                 "G": "gold.2"}),
                        icon_last_toll),
     "icon/ashen_choir_weapon": ("Ashen Choir bellhammer (set) - soot-steel bell with a white-gold band and a holy flame "
                                 "at the crown.",

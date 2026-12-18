@@ -49,7 +49,7 @@
   긴 글은 화면 프레임워크의 `DialogueScreen` 으로 넘겨 쪽 나누기를 맡긴다(Paper Dialog API 사용 안 함).
 
 ### 1.3 업적 (계정 공용)
-- 126개, 296단계. 분류: 전투, 탐험, 성장, 생활 기술, 경제, 교류, 균열, 수집, 비밀.
+- 126개, 297단계. 분류: 전투, 탐험, 성장, 생활 기술, 경제, 교류, 균열, 수집, 비밀.
 - 단계는 1~3개, 동장/은장/금장. 기본 점수 5/10/20(콘텐츠 `points` 로 바꿈). 금장과 `broadcast: true` 단계는 전체 채팅에 알린다(`achievements.broadcast`).
 - 기준(`criterion`):
   - `count`: 맞는 이벤트 수(`sum: true` 면 amount 합. 음수는 0)
@@ -58,7 +58,8 @@
   - `state`: 현재 값(`StateMetric`): level, paragon, constellation_points, keystones, achievement_points, achievements[분류], titles, reputation_rank[세력], reputation_maxed, codex_monsters, codex_monster_tiers[분류], codex_monsters_complete, codex_items[분류], codex_zones, codex_pois, codex_lore, gold, guild, party_size, friends, season_tier
 - 상태형은 접속 때, 성장 데이터가 바뀐 틱 끝(한 틱에 한 번으로 묶음), 레벨·재화 이벤트 뒤, 그리고 `state-sweep-seconds` 주기로 다시 읽는다.
 - 달성하면 토스트 + 소리 + 채팅, 단계마다 `ACHIEVEMENT` 활동 이벤트(key = 업적 id, amount = 단계, context medal·category)를 다시 쏜다(퀘스트·시즌·메타 업적이 쓸 수 있음, 중첩 4단까지).
-- 보상: 점수, 칭호(단계의 `title`), 캐릭터 슬롯. 업적 점수가 `slot-thresholds`(기본 300/900/1800)에 닿을 때마다 `Account.unlockedSlots` +1(서버 `characters.max-slots` 까지). 최대라서 못 준 슬롯은 나중에 서버 최대치가 오르면 지급된다.
+- 보상: 점수, 칭호(단계의 `title`), 꾸밈 증표, 캐릭터 슬롯.
+- **꾸밈 증표**(계정 공용): 단계마다 메달 기본값(동 0 · 은 1 · 금 3, 콘텐츠 `tokens` 로 바꿈). 번 양은 저장하지 않고 달성 단계에서 계산하며 쓴 양(`tokensSpent`)만 저장한다. 칭호 창에서 `cost` 가 있는 칭호와 바꾼다(`AchievementService.exchangeTitle`, 증표를 먼저 빼고 칭호를 준다). 능력치·재화로는 못 바꾼다. 외형 옷장 모듈이 생기면 같은 `spendTokens` 를 쓴다. 업적 점수가 `slot-thresholds`(기본 300/900/1800)에 닿을 때마다 `Account.unlockedSlots` +1(서버 `characters.max-slots` 까지). 최대라서 못 준 슬롯은 나중에 서버 최대치가 오르면 지급된다.
 - 비밀 업적(`secret: true`, 비밀 분류 기본값)은 달성 전까지 "숨은 업적"으로만 보인다.
 - 콘텐츠에서 목표가 낮아지면 접속 때 이미 쌓인 카운터로 단계를 맞춘다(`reconcile`).
 
@@ -66,7 +67,7 @@
 - **꾸밈 전용이다. 능력치·드롭·상점 할인 등 어떤 게임 효과도 없다.** 칭호 창과 콘텐츠 파일에도 그렇게 적혀 있다.
 - 보유는 계정, 장착은 캐릭터마다 하나. 채팅 이름 앞(`ChatService.setTitleSource`)과 머리 위 이름표 앞(메인 스코어보드 팀 `rprog_t<n>` 접두사, HUD 의 개인 스코어보드가 복사함, `titles.nameplate`)에 붙는다.
   다른 기능이 플레이어를 다른 팀에 넣어 두었으면 이름표는 건드리지 않는다(채팅에는 붙음).
-- 출처: 업적 단계, 평판 단계(최고 도달 단계 기준이라 평판이 떨어져도 남음), 시즌(보상 단계·완주), 퀘스트(`QuestService.setTitleHook`), 도감, 특별.
+- 출처: 업적 단계, 평판 단계(최고 도달 단계 기준이라 평판이 떨어져도 남음), 시즌(보상 단계·완주), 퀘스트(`QuestService.setTitleHook`), 도감, 특별, 꾸밈 증표 교환(`source: token`, `cost`).
 - 균열 순위 칭호는 없다(§13). 대신 균열 업적이 균열 칭호를 준다.
 
 ### 1.5 평판
@@ -90,7 +91,7 @@
 |---|---|
 | `ParagonService` | `boards()`, `board(id)`, `paragon(s)`, `spent(s)`, `points(s)`, `unlocked(s, board)`, `rank(s, board, node)`, `allocation(s, board)`, `keystones(s)`, `totals(s)`, `refundCost(s)`, `resetCost(s, board)`, `allocate/refund/reset(s, …) → Result`, `clearAll(s)`, `sanitize(s)` |
 | `CodexService` | `kills(s, mob)`, `tier(s, mobDef)`, `milestones(mobDef)`, `monsters()`, `note(mob)`, `monstersSeen/monstersComplete/monsterTiers(s, …)`, `bonuses(s)`, `items(category)`, `itemsFound(s, cat)`, `itemsTotal(cat)`, `discoverItem/discoverZone/discoverPoi(s, …)`, `loreUnlocked(s, id)`, `unlockLore(s, id, notify)`, `reset(s)` |
-| `AchievementService` | `all()`, `def(id)`, `tier(s, def)`, `value(s, def)`, `points(s)`, `unlockedTiers(s, cat)`, `recent(s)`, `requestStates(s)`, `evaluateStates(s, notify)`, `grant(s, def, tiers)`, `reset(s, def)`, `resetAll(s)` |
+| `AchievementService` | `all()`, `def(id)`, `tier(s, def)`, `value(s, def)`, `points(s)`, `unlockedTiers(s, cat)`, `recent(s)`, `tokens(s)`, `tokensEarned(s)`, `spendTokens(s, n, reason)`, `exchangeTitle(s, title) → Exchange`, `requestStates(s)`, `evaluateStates(s, notify)`, `grant(s, def, tiers)`, `reset(s, def)`, `resetAll(s)` |
 | `TitleService` | `all()`, `def(id)`, `owns(s, id)`, `equipped(s)`, `display(player)`, `grant(s, id)`, `revoke(s, id)`, `equip(s, id/null)` |
 | `ReputationService` | `factions()`, `faction(id)`, `value(s, f)`, `rank(s, f/id)`, `best(s, f)`, `add(s, faction, amount, reason, notify)`, `set(s, f, value)`, `claim(s, f, rank)`, `killRoomToday(s, f)` |
 | `SeasonService` | `active()`, `next()`, `week(def)`, `points(s)`, `tier(s)`, `objectives(s)`, `archive(s)`, `sync(s)`, `addPoints(s, def, n)`, `setPoints(s, n)` |
@@ -163,23 +164,25 @@ combat_kill_ledger:
   tiers: [100, 1000, 10000]             # 동/은/금, 2개면 동/은, 1개면 동(또는 medal: 키)
   title: t_ten_thousand                 # 마지막 단계에 주는 칭호
   points: 25                            # 마지막 단계 점수(선택)
+  tokens: 5                             # 마지막 단계 꾸밈 증표(선택, 기본 동 0 · 은 1 · 금 3)
   broadcast: true                       # 마지막 단계 전체 알림(금장은 기본 true)
-# 단계를 직접 쓸 때: tiers: [{goal: 5, medal: gold, points: 30, title: x, broadcast: true}]
+# 단계를 직접 쓸 때: tiers: [{goal: 5, medal: gold, points: 30, title: x, broadcast: true, tokens: 3}]
 ```
 `criterion` 키: `type`(count|max|distinct|state), `activity`, `key`, `where`, `sum`, `metric`, `param`.
 값 비교(`key`, `where` 값, 목록은 OR): `x` 같음, `x*` 시작, `*x` 끝, `!x`/`!x*`/`!*x` 아님(부정은 모두 AND), `>=n`, `>n`, `<=n`, `<n`.
-검사: 단계 목표 오름차순, 3단계 이하, 칭호 존재, 상태 지표 매개변수(분류·세력), 활동별 키 존재(몬스터·퀘스트·NPC·물품·지역·균열 테마·전문 기술).
+검사: 단계 목표 오름차순, 3단계 이하, 증표 0~50, 칭호 존재, 상태 지표 매개변수(분류·세력), 활동별 키 존재(몬스터·퀘스트·NPC·물품·지역·균열 테마·전문 기술).
 
 ### 3.4 `content/titles/*.yml`
 ```yaml
 t_ten_thousand:
   name: "<c:gold>만 번째 사냥꾼"   # 팔레트 태그만, 태그 빼고 12자 이내
   description: 업적 「사냥 장부」 금장
-  source: achievement            # achievement | reputation | season | quest | rift | codex | special
+  source: achievement            # achievement | reputation | season | quest | rift | codex | special | token
   order: 100
   hidden: false                  # true: 얻기 전에는 목록에 없음
+  cost: 0                        # >0: 꾸밈 증표로 교환 가능(token 출처는 필수, hidden 과 함께 못 씀)
 ```
-검사: 아무도 주지 않는 칭호는 경고(quest·special 출처는 제외).
+검사: 아무도 주지 않는 칭호는 경고(quest·special 출처와 교환 칭호는 제외), 교환 칭호 값이 업적이 주는 증표 총량보다 크면 경고.
 
 ### 3.5 `content/factions/*.yml`
 ```yaml
@@ -226,6 +229,7 @@ s1_first_frost:
 | `/시즌` | `season` | 없음 | 시즌 기록 창 |
 | `/rpgprog info <player>` | `rprog` | `resona.admin` | 성장 요약 |
 | `/rpgprog open <player> <menu>` | | `resona.admin` | 대상에게 창 열기 |
+| `/rpgprog paragon <player> <n>` | | `resona.admin` | 공명 레벨 n 올리기(최고 레벨 필요, LevelService 로 경험치를 줘 실제 레벨업 경로를 탐) |
 | `/rpgprog constellation clear <player>` | | `resona.admin` | 모든 성좌 무료 초기화 |
 | `/rpgprog codex reset <player>` · `codex lore <player> <id>` | | `resona.admin` | 도감 초기화 · 이야기 해금 |
 | `/rpgprog achievement grant <player> <id> [tier]` · `reset <player> <id\|all>` | | `resona.admin` | 업적 지급 · 초기화(칭호·슬롯은 남음) |
@@ -281,7 +285,7 @@ s1_first_frost:
 | `menu.bg.constellation` | 0~4줄 밤하늘을 9×5 칸 뷰포트로 쓴다. 5줄: 45 뒤로, 46·52 보드 넘김, 47·48·50·51 방향, 49 보드 정보, 53 초기화. **교체 필요**: 지금 배경에는 고정된 소켓 14개와 연결선이 그려져 있다. 보드는 데이터로 정하고 화면을 움직이므로, 이 소켓과 선이 실제 노드 자리와 맞지 않는다. 소켓·선이 없는 별 하늘(성운 띠와 별만)로 다시 그려야 한다. 노드 테두리는 §7.3 아이콘이 직접 그린다 |
 | `menu.bg.codex` (카탈로그) | 0열 0·9·18·27 탭, 36 분류 필터(물건·이야기 탭에서만). 1번 칸은 그려진 메달 자리라 비워 둔다. 2~8열 × 0~4줄 = 35칸 목록. 45 뒤로, 48·50 쪽 넘김, 49 쪽 번호, 53 요약 |
 | `menu.bg.achievements` (카탈로그) | 0열 분류 탭 5칸(분류 9개를 5개씩 두 묶음으로 나눔. 46 은 다음 묶음). 35칸 목록. 45 뒤로, 47 칭호 창, 48·50 쪽, 49 쪽 번호, 51 보기 필터, 53 요약 |
-| (칭호 창, 같은 배경) | 0열 탭: 전체/업적/평판/시즌/그 밖. 35칸 목록. 47 칭호 해제, 49 쪽 번호, 53 현재 칭호와 꾸밈 전용 안내 |
+| (칭호 창, 같은 배경) | 0열 탭: 전체/업적/평판/시즌/그 밖(교환 칭호 포함). 35칸 목록(교환 칭호는 클릭 → 확인 화면). 47 칭호 해제, 49 쪽 번호, 53 현재 칭호·보유 증표·꾸밈 전용 안내 |
 | `menu.bg.reputation` | 깃발 세 개(1·4·7열). 0줄은 세력 문장. 그 열의 1~4줄은 1~4단계, 오른쪽 열의 1~4줄은 5~8단계. 46·49·52 는 각 세력 상점(있을 때). 47·51 은 세력이 셋보다 많을 때 쪽 넘김, 53 도움말 |
 | `menu.bg.season` | 4 시즌 문장. 1줄 주간 목표. 2줄 단계 레일(한 쪽에 9단계). 3줄은 바로 위 단계의 보상. 4줄(37~43)은 시즌 목표. 48·50 레일 넘김, 49 레일 범위, 53 지난 시즌 |
 
@@ -327,6 +331,7 @@ state: `lit` 켜짐, `open` 고를 수 있음, `dim` 아직 못 감. 모두 투�
 | `gui/title/worn` | 리본 달린 이름표, 금빛 테두리 (금 투구) |
 | `gui/title/owned` | 이름표 (이름표) |
 | `gui/title/locked` | 빈 이름표 윤곽 (회색 염료) |
+| `gui/title/exchange` | 이름표에 작은 금빛 증표 동전이 매달린 그림 — 꾸밈 증표로 바꿀 수 있는 칭호 (증표가 넉넉하면 금 조각, 모자라면 회색 염료) |
 | `gui/title/tab_all` / `tab_achievement` / `tab_reputation` / `tab_season` / `tab_other` | 칭호 창 탭: 이름표 묶음 / 메달 / 깃발 / 모래시계 / 책 (이름표, 금 투구, 흰 깃발, 시계, 책) |
 | `gui/season/reward_gold` / `reward_bounty_token` / `reward_item` / `reward_title` | 시즌 보상 칸: 금화 더미 / 현상 증표 / 리본 묶은 꾸러미 / 이름표 (금 조각, 에메랄드, 그 아이템의 재질, 이름표) |
 | `gui/reputation/bellwardens` | 종지기 기사단 문장: 금 간 종 위 교차한 종망치 (흰 깃발) |
@@ -337,8 +342,8 @@ state: `lit` 켜짐, `open` 고를 수 있음, `dim` 아직 못 감. 모두 투�
 ## 8. 번들 콘텐츠
 - 성좌 6개(노드 합계 238), 핵심 별 6종 각 1회.
 - 도감 97항목: 이야기 26(명소 11 + 대화 깃발·퀘스트·대화·처치), 사냥 메모 71(모든 몬스터).
-- 업적 126개 / 296단계(전투 / 탐험 / 성장 / 생활 기술 / 경제 / 교류 / 균열 / 수집 / 비밀).
-- 칭호 56개(업적·평판·시즌·퀘스트·균열·도감).
+- 업적 126개 / 297단계(전투 / 탐험 / 성장 / 생활 기술 / 경제 / 교류 / 균열 / 수집 / 비밀).
+- 칭호 67개(업적·평판·시즌·퀘스트·균열·도감 56 + 꾸밈 증표 교환 11, 증표 값 합계 270 / 업적이 주는 증표 342).
 - 세력 3개, 각 8단계 + 0단계, 칭호 2·보상 5.
 - 시즌 2개: `s1_first_frost`(2026-11-30 ~ 2027-03-01), `s2_thaw`(2027-03-01 ~ 2027-06-07). 주간 풀 16, 주당 5, 시즌 목표 6, 50단계.
 
@@ -348,14 +353,14 @@ state: `lit` 켜짐, `open` 고를 수 있음, `dim` 아직 못 감. 모두 투�
 | `BoardGraphTest` | 인접 연결, 할당·되돌리기 규칙, 끊김 판정, 정리(sanitize), 도달 불가 칸 |
 | `KeystoneMathTest` | 핵심 별 배수 경계값 |
 | `CodexMathTest` | 단계 계산, 다음 목표, 진행률, 보너스 상한, 완성도 % |
-| `AchievementLogicTest` | count/sum/max/distinct/state 카운터, 단계 해금 순서, reconcile, 점수·슬롯, 값 비교 문법 |
+| `AchievementLogicTest` | count/sum/max/distinct/state 카운터, 단계 해금 순서, reconcile, 점수·슬롯, 꾸밈 증표(메달 기본값·덮어쓰기·초과 사용 거부·음수 방지), 값 비교 문법 |
 | `RankTableTest` | 임계값·0단계·하한·상한·진행률 |
 | `SeasonClockTest` | 주 번호, 주간 교체(반복 없음, 결정적), 단계 계산, 날짜 경계 |
 
 ## 10. 한계
 - 성좌 소켓 노드(보석 끼우기)는 없다.
 - 균열 순위표 칭호는 없다. `RiftService` 에 공개 순위 API 가 없어 균열 단계 업적 칭호로 대신한다.
-- 꾸밈 토큰(옷장 화폐) 보상은 없다. 옷장 모듈이 없어서 업적 보상은 점수·칭호·슬롯뿐이다.
+- 꾸밈 증표는 지금 교환 칭호에만 쓴다. 외형 옷장 모듈이 없어서 옷·염료 교환은 없다(`AchievementService.spendTokens` 가 그 연결점).
 - 상회·순례단은 상점 콘텐츠가 없다(상점은 economy 모듈 소유). 단계 칭호·보상과 대화 조건은 동작한다.
 - `MARKET_SELL` 활동은 선언만 되어 있고 아무 모듈도 쏘지 않아, 그 활동을 쓰는 목표는 넣지 않았다.
 - 사냥 흐름(`hunt_flow`) 중첩 수는 HUD 에 표시하지 않는다.

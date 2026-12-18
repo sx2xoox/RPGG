@@ -3,6 +3,10 @@
 
     python3 tools/pack/art/skill_icons_c.py             # write sprites
     python3 tools/pack/art/skill_icons_c.py --preview   # + resourcepack/build/previews/skill_icons_c.png
+    python3 tools/pack/art/skill_icons_c.py --followup  # advanced-kit review sheets only (build/previews/followup/advanced_art/)
+
+The advanced kit (spec skills + the two ultimates) is drawn in skill_icons_c_adv.py; ultimates use the gold
+ultimate plate of the core classes (skill_icons.ult_plate).
 
 Outputs (palette-indexed sprites; the build turns them into item models and glyphs):
     resourcepack/sprites/item/skills/<lasher|dancer>/<skill id>.yml   16x16  item model resona:skill/<id>
@@ -41,6 +45,8 @@ KEYS = {
     "p": "ash.4", "q": "ash.3",
     "D": "wood.2", "E": "wood.3", "e": "parch.4", "i": "parch.3",
     "k": "ink.4",
+    # advanced kit (spec skills + ultimates): mana blue, stone ground
+    "1": "mp.3", "2": "mp.2", "3": "mp.1", "4": "ash.2", "5": "ash.1",
 }
 
 import skill_icons as core  # noqa: E402  (plate / medallion / compose shared with the core classes)
@@ -50,7 +56,12 @@ core.CLASS_RIM.setdefault("dancer", ("mythic.3", "mythic.2", "mythic.1"))
 
 
 def build(kind, cls, motif, noline=""):
-    base, bk = core.medallion(cls) if kind == "spec" else core.plate(cls)
+    if kind == "spec":
+        base, bk = core.medallion(cls)
+    elif kind == "ult":
+        base, bk = core.ult_plate()
+    else:
+        base, bk = core.plate(cls)
     return core.compose(base, bk, motif, KEYS, noline)
 
 
@@ -63,11 +74,19 @@ SKILLS = {}
 SPECS = {}
 
 
+ULTS = set()     # skill ids drawn on the gold ultimate plate (skill_icons.ult_plate)
+
+
 def skill(cls, sid, comment, noline=""):
     def deco(fn):
         SKILLS[sid] = (cls, comment, fn, noline)
         return fn
     return deco
+
+
+def ult(cls, sid, comment, noline=""):
+    ULTS.add(sid)
+    return skill(cls, sid, comment, noline)
 
 
 def spec(cls, sid, comment, noline=""):
@@ -366,6 +385,13 @@ def _():
     ]
 
 
+# ================================================================ advanced kit (spec skills + ultimates)
+import skill_icons_c_adv  # noqa: E402
+
+for _kind, _cls, _sid, _comment, _noline, _rows in skill_icons_c_adv.MOTIFS:
+    (ult if _kind == "ult" else skill)(_cls, _sid, _comment, _noline)(lambda rows=_rows: rows)
+
+
 # ================================================================ specs (12x12 inside the medallion at 2,2)
 @spec("lasher", "binder", "Binder - an iron cuff chained to a heavy ball.")
 def _():
@@ -449,8 +475,9 @@ def build_all():
         for sid, (cls, comment, fn, noline) in table.items():
             motif = fn()
             assert len(motif) == 12 and all(len(r) == 12 for r in motif), (sid, [len(r) for r in motif])
-            px, keys = build(kind, cls, motif, noline)
-            label = "Skill icon" if kind == "skill" else "Spec crest"
+            k = "ult" if sid in ULTS else kind
+            px, keys = build(k, cls, motif, noline)
+            label = {"skill": "Skill icon", "ult": "Ultimate skill icon", "spec": "Spec crest"}[k]
             out[sprite_rel(kind, cls, sid)] = (f"{comment} {label} ({cls}).", keys, px)
     return out
 
@@ -472,7 +499,101 @@ def declarations():
     (ROOT / "resourcepack" / "glyphs" / "skill_icons_c.yml").write_text("\n".join(gl) + "\n", encoding="utf-8")
 
 
+def followup_previews():
+    """Review sheets of the advanced kit (resourcepack/build/previews/followup/advanced_art/):
+    icons_review.png   the 14 advanced icons x7 + x1 / x2 strips on grass, sky and dark
+    icons_lineup.png   every lasher / dancer icon (base kit, advanced kit, spec crests) x4, one row per spec
+    icons_hud_x3.png   each spec's bar as the player sees it (icons inside the built hud.skill.slot), x3"""
+    from PIL import Image, ImageDraw
+    from wb_common import load_palette, to_image
+    import io
+    import zipfile
+    out_dir = PREVIEW / "followup" / "advanced_art"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pal = load_palette()
+    imgs = {}
+    for rel, (comment, keys, px) in build_all().items():
+        k = dict(keys)
+        k["o"] = "ink.1"
+        imgs[rel.split("/")[-1]] = to_image(px, k, pal)
+    adv = [m[2] for m in skill_icons_c_adv.MOTIFS]
+    paths = []
+    # review
+    scale, cols = 7, 7
+    cw, ch = 16 * scale + 12, 16 * scale + 22
+    rows = (len(adv) + cols - 1) // cols
+    W = cols * cw + 10
+    sh = Image.new("RGBA", (W, rows * ch + 120), (32, 30, 34, 255))
+    d = ImageDraw.Draw(sh)
+    for i, sid in enumerate(adv):
+        x, y = 6 + (i % cols) * cw, 4 + (i // cols) * ch
+        sh.alpha_composite(imgs[sid].resize((16 * scale, 16 * scale), Image.NEAREST), (x, y))
+        d.text((x, y + 16 * scale + 4), sid, fill=(237, 230, 214, 255))
+    y0 = rows * ch + 8
+    for k, bg in enumerate([(91, 135, 58, 255), (150, 190, 240, 255), (20, 18, 20, 255)]):
+        d.rectangle([0, y0 + k * 36, W, y0 + k * 36 + 35], fill=bg)
+        for i, sid in enumerate(adv):
+            sh.alpha_composite(imgs[sid], (6 + i * 18, y0 + k * 36 + 10))
+            sh.alpha_composite(imgs[sid].resize((32, 32), Image.NEAREST), (6 + len(adv) * 18 + 8 + i * 34, y0 + k * 36 + 2))
+    p = out_dir / "icons_review.png"
+    sh.save(p)
+    paths.append(p)
+    # lineup: base kit + each spec's three + ultimate + crest
+    base = {"lasher": [s for s, v in SKILLS.items() if v[0] == "lasher" and s not in adv],
+            "dancer": [s for s, v in SKILLS.items() if v[0] == "dancer" and s not in adv]}
+    groups = [("lasher base", base["lasher"]), ("binder", ["binder", "lashing_snare", "tether", "cinch", "first_crack"]),
+              ("thunderlash", ["thunderlash", "lightning_lash", "shock_burst", "finisher", "first_crack"]),
+              ("dancer base", base["dancer"]), ("bladedancer", ["bladedancer", "gust_cut", "counter_dance", "gale_flurry",
+                                                                 "twelve_fans"]),
+              ("rhythmist", ["rhythmist", "keep_time", "rhythm_cheer", "onrush", "twelve_fans"])]
+    S4 = 64
+    sh = Image.new("RGBA", (130 + 8 * (S4 + 8), len(groups) * (S4 + 22) + 8), (32, 30, 34, 255))
+    d = ImageDraw.Draw(sh)
+    for r, (name, ids) in enumerate(groups):
+        y = 6 + r * (S4 + 22)
+        d.text((6, y + S4 // 2 - 6), name, fill=(237, 230, 214, 255))
+        for i, sid in enumerate(ids):
+            x = 130 + i * (S4 + 8)
+            sh.alpha_composite(imgs[sid].resize((S4, S4), Image.NEAREST), (x, y))
+            d.text((x, y + S4 + 3), sid[:11], fill=(170, 160, 150, 255))
+    p = out_dir / "icons_lineup.png"
+    sh.save(p)
+    paths.append(p)
+    # HUD bar mock in the built slot frame
+    slot = None
+    try:
+        z = zipfile.ZipFile(ROOT / "resourcepack" / "build" / "resona-pack.zip")
+        slot = Image.open(io.BytesIO(z.read("assets/resona/textures/font/hud/hud/skill/slot.png"))).convert("RGBA")
+    except Exception:
+        pass
+    bars = [("binder", ["lashing_snare", "tether", "cinch", "first_crack", "air_crack"]),
+            ("thunderlash", ["lightning_lash", "shock_burst", "finisher", "first_crack", "thunderclap"]),
+            ("bladedancer", ["gust_cut", "counter_dance", "gale_flurry", "twelve_fans", "wind_blade"]),
+            ("rhythmist", ["keep_time", "rhythm_cheer", "onrush", "twelve_fans", "gale_verse"])]
+    bgs = [(91, 135, 58, 255), (150, 190, 240, 255), (30, 28, 32, 255)]
+    small = Image.new("RGBA", (4 + 22 * 5 + 4, len(bars) * len(bgs) * 24 + 8), (0, 0, 0, 255))
+    dr = ImageDraw.Draw(small)
+    y = 4
+    for name, ids in bars:
+        for bg in bgs:
+            dr.rectangle([0, y - 2, small.width, y + 21], fill=bg)
+            for i, sid in enumerate(ids):
+                x = 4 + 22 * i
+                if slot is not None:
+                    small.alpha_composite(slot, (x, y))
+                small.alpha_composite(imgs[sid], (x + 2, y + 2))
+            y += 24
+    p = out_dir / "icons_hud_x3.png"
+    small.resize((small.width * 3, small.height * 3), Image.NEAREST).save(p)
+    paths.append(p)
+    return paths
+
+
 def main(argv):
+    if "--followup" in argv:
+        for p in followup_previews():
+            print(p)
+        return
     icons = build_all()
     for rel, (comment, keys, px) in icons.items():
         used = set("".join(px)) - {".", "o"}

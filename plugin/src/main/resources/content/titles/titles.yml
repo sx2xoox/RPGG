@@ -310,3 +310,72 @@ s2_finisher:
   description: 해빙 시즌 50단계
   source: season
   order: 511
+
+# ── 꾸밈 증표 교환 ─────────────────────────────────
+# 업적 은장 1개·금장 3개씩 모이는 꾸밈 증표(계정 공용)로 칭호 창에서 바꾼다. cost = 증표 수.
+tk_quiet_hands:
+  name: "<c:muted>조용한 손"
+  description: 말없이 거들고 말없이 떠나는 사람.
+  source: token
+  cost: 10
+  order: 600
+tk_bell_polisher:
+  name: "<c:text>종 닦는 사람"
+  description: 울리지 않는 종도 누군가는 닦아 둔다.
+  source: token
+  cost: 10
+  order: 601
+tk_kind_stranger:
+  name: "<c:text>친절한 낯선 이"
+  description: 이름은 몰라도 길은 알려 주던 그 사람.
+  source: token
+  cost: 15
+  order: 602
+tk_wandering_singer:
+  name: "<c:secondary>떠돌이 가객"
+  description: 주막마다 노래 한 자락씩 두고 간다.
+  source: token
+  cost: 15
+  order: 603
+tk_tea_after_rain:
+  name: "<c:success>비 갠 뒤 차 한 잔"
+  description: 급할 것 없다. 처마 끝 물방울이 다 떨어질 때까지.
+  source: token
+  cost: 20
+  order: 604
+tk_dawn_angler:
+  name: "<c:frost>새벽 낚시꾼"
+  description: 물안개가 걷히기 전에 이미 한 바구니.
+  source: token
+  cost: 20
+  order: 605
+tk_lamplighter:
+  name: "<c:gold>등불 켜는 이"
+  description: 루멘 골목에 해 질 녘마다 불을 붙이던 손.
+  source: token
+  cost: 25
+  order: 606
+tk_reed_piper:
+  name: "<c:accent>갈대피리 부는 이"
+  description: 여덟째 구멍을 막는 법을 아는 사람.
+  source: token
+  cost: 25
+  order: 607
+tk_night_mapper:
+  name: "<c:info>밤길 지도꾼"
+  description: 별자리를 보고 지도의 빈칸을 메운다.
+  source: token
+  cost: 30
+  order: 608
+tk_echo_keeper:
+  name: "<c:void>메아리 수집가"
+  description: 깨진 종이 남긴 소리를 병에 담아 다닌다고.
+  source: token
+  cost: 40
+  order: 609
+tk_starlit_wayfarer:
+  name: "<c:legendary>별빛 나그네"
+  description: 여섯 성좌를 다 지나온 발걸음.
+  source: token
+  cost: 60
+  order: 610

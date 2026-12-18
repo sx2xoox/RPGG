@@ -15,6 +15,7 @@ steps:
 - server:
   - gamemode creative {player}
   - rpgclass setlevel {player} 60
+  - gamerule advance_time false
   - effect give {player} resistance infinite 255 true
 - wait: 2
 - server:

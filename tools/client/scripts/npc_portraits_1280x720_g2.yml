@@ -60,7 +60,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
     rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -75,7 +75,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
     rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -89,8 +89,8 @@ steps:
 - screenshot: day_mira_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -123,7 +123,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
     rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -138,7 +138,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
     rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -152,8 +152,8 @@ steps:
 - screenshot: day_garon_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -186,7 +186,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
     rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -201,7 +201,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
     rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -215,8 +215,8 @@ steps:
 - screenshot: day_bao_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -248,8 +248,8 @@ steps:
 - wait: 4
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~50 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -263,8 +263,8 @@ steps:
 - screenshot: day_zaha_03
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~50 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -278,8 +278,8 @@ steps:
 - screenshot: day_zaha_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~50 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -305,59 +305,6 @@ steps:
 - screenshot: day_zaha_talk
 - key: Escape
 - wait: 2
-- server:
-  - gamemode spectator {player}
-- chat: /rpgnpc tp popo
-- wait: 15
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: day_popo_03
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: day_popo_08
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: day_popo_16
-- server:
-  - gamemode creative {player}
-- chat: /rpgnpc tp popo
-- wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk popo
 - wait: 3
@@ -367,59 +314,6 @@ steps:
 - wait: 1
 - screenshot: day_popo_talk
 - key: Escape
-- wait: 2
-- server:
-  - gamemode spectator {player}
-- chat: /rpgnpc tp brita
-- wait: 15
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: day_brita_03
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: day_brita_08
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: day_brita_16
-- server:
-  - gamemode creative {player}
-- chat: /rpgnpc tp brita
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk brita
@@ -617,7 +511,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
     rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -632,7 +526,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
     rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -646,8 +540,8 @@ steps:
 - screenshot: night_mira_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -680,7 +574,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
     rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -695,7 +589,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
     rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -709,8 +603,8 @@ steps:
 - screenshot: night_garon_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -743,7 +637,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
     rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -758,7 +652,7 @@ steps:
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
     rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -772,8 +666,8 @@ steps:
 - screenshot: night_bao_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -805,8 +699,8 @@ steps:
 - wait: 4
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~50 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -820,8 +714,8 @@ steps:
 - screenshot: night_zaha_03
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~50 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -835,8 +729,8 @@ steps:
 - screenshot: night_zaha_08
 - server:
   - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~50 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
+    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~6.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
+    feet
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
     @s ~ ~1 ~
   - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
@@ -860,132 +754,6 @@ steps:
   - 8
 - wait: 1
 - screenshot: night_zaha_talk
-- key: Escape
-- wait: 2
-- server:
-  - gamemode spectator {player}
-- chat: /rpgnpc tp popo
-- wait: 15
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: night_popo_03
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: night_popo_08
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"popo"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: night_popo_16
-- server:
-  - gamemode creative {player}
-- chat: /rpgnpc tp popo
-- wait: 2
-- clear_chat: null
-- chat: /rpgnpc talk popo
-- wait: 3
-- move:
-  - 8
-  - 8
-- wait: 1
-- screenshot: night_popo_talk
-- key: Escape
-- wait: 2
-- server:
-  - gamemode spectator {player}
-- chat: /rpgnpc tp brita
-- wait: 15
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    rotated ~0 0 positioned ^ ^ ^3 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: night_brita_03
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    rotated ~0 0 positioned ^ ^ ^8 run tp @s ~ ~1.5 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: night_brita_08
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    rotated ~0 0 positioned ^ ^ ^16 run tp @s ~ ~4.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"brita"}}]
-    eyes
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp
-    @s ~ ~1 ~
-- wait: 3
-- clear_chat: null
-- screenshot: night_brita_16
-- server:
-  - gamemode creative {player}
-- chat: /rpgnpc tp brita
-- wait: 2
-- clear_chat: null
-- chat: /rpgnpc talk brita
-- wait: 3
-- move:
-  - 8
-  - 8
-- wait: 1
-- screenshot: night_brita_talk
 - key: Escape
 - wait: 2
 - server:

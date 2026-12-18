@@ -158,6 +158,7 @@ public final class AchievementMenu extends ProgressionMenu {
         int points = a.points(s);
         lore.add(Messages.item("progression.achievement.menu.points", Text.ph("points", Formats.integer(points))));
         lore.add(Messages.item("progression.achievement.menu.tiers", Text.ph("have", a.unlockedTiers(s, null)), Text.ph("total", a.totalTiers(null))));
+        lore.add(Messages.item("progression.achievement.menu.tokens", Text.ph("tokens", a.tokens(s))));
         int[] th = pg.ctx().config().slotThresholds();
         if (th.length > 0) {
             lore.add(Component.empty());
@@ -199,7 +200,8 @@ public final class AchievementMenu extends ProgressionMenu {
             TitleDef td = title == null ? null : pg.titles().def(title);
             lore.add(Messages.item(i < tier ? "progression.achievement.tier_done" : "progression.achievement.tier_todo",
                     Text.ph("medal", Messages.get("progression.medal." + t.medal().id())),
-                    Text.ph("goal", Formats.integer(t.goal())), Text.ph("points", t.points())));
+                    Text.ph("goal", Formats.integer(t.goal())), Text.ph("points", t.points()),
+                    Text.ph("tokens", t.tokens() > 0 ? Messages.get("progression.achievement.tier_tokens", Text.ph("tokens", t.tokens())) : Component.empty())));
             if (td != null) lore.add(Messages.item("progression.achievement.tier_title", Text.ph("title", pg.titles().name(td))));
         }
         lore.add(Component.empty());

@@ -97,18 +97,49 @@ public final class SkillRuntime {
         final float endScale;
         final double rise;
         final float spin;
+        final float startScale;
         boolean shrinking;
         boolean animated;
+        /** Grow phase in segments (see {@link #spinSegments}): segments sent so far, tick the phase began. */
+        int segmentsSent;
+        int segments;
+        long growFrom;
+        long growTicks;
 
-        ShowRun(UUID owner, ItemDisplay display, long shrinkAt, long removeAt, float endScale, double rise, float spin) {
+        ShowRun(UUID owner, ItemDisplay display, long shrinkAt, long removeAt, float startScale, float endScale, double rise,
+                float spin) {
             this.owner = owner;
             this.display = display;
             this.shrinkAt = shrinkAt;
             this.removeAt = removeAt;
+            this.startScale = startScale;
             this.endScale = endScale;
             this.rise = rise;
             this.spin = spin;
         }
+
+        /** Sends grow segment {@code k} (0-based): interpolates to the values at the end of that segment. */
+        void sendSegment(int k) {
+            float f = (k + 1) / (float) segments;
+            long from = growFrom + growTicks * k / segments;
+            long to = growFrom + growTicks * (k + 1) / segments;
+            FxPlayer.animate(display, (int) Math.max(1, to - from), startScale + (endScale - startScale) * f, rise * f,
+                    spin * f);
+            segmentsSent = k + 1;
+        }
+
+        long nextSegmentAt() {
+            return growFrom + growTicks * segmentsSent / segments;
+        }
+    }
+
+    /**
+     * Number of interpolation steps for a turn of {@code spin} degrees. The client interpolates a display rotation
+     * along the shortest path, so a single step of 180 degrees or more turns the wrong way or not at all (720 and
+     * 1080 are the identity); steps of at most 90 degrees keep the direction and the full number of turns.
+     */
+    static int spinSegments(float spin) {
+        return Math.max(1, (int) Math.ceil(Math.abs(spin) / 90f));
     }
 
     /** Spawns the displays of a {@link SkillAction.Show}; they animate and are removed by {@link #tickAll()}. */
@@ -128,7 +159,8 @@ public final class SkillRuntime {
             if (d == null) continue;
             d.setBillboard(org.bukkit.entity.Display.Billboard.FIXED);
             long shrink = tick + Math.max(2, s.ticks() - SHOW_FADE_TICKS);
-            shows.add(new ShowRun(ctx.caster().getUniqueId(), d, shrink, tick + s.ticks(), s.endScale(), s.rise(), s.spin()));
+            shows.add(new ShowRun(ctx.caster().getUniqueId(), d, shrink, tick + s.ticks(), s.display().scale(), s.endScale(),
+                    s.rise(), s.spin()));
         }
     }
 
@@ -145,7 +177,12 @@ public final class SkillRuntime {
             if (!r.animated) {
                 // one tick after spawning, so the client interpolates from the spawn transformation
                 r.animated = true;
-                FxPlayer.animate(r.display, (int) Math.max(1, r.shrinkAt - tick), r.endScale, r.rise, r.spin);
+                r.growFrom = tick;
+                r.growTicks = Math.max(1, r.shrinkAt - tick);
+                r.segments = (int) Math.min(spinSegments(r.spin), r.growTicks);
+                r.sendSegment(0);
+            } else if (!r.shrinking && r.segmentsSent < r.segments && tick < r.shrinkAt && tick >= r.nextSegmentAt()) {
+                r.sendSegment(r.segmentsSent);
             } else if (!r.shrinking && tick >= r.shrinkAt) {
                 r.shrinking = true;
                 FxPlayer.animate(r.display, SHOW_FADE_TICKS, 0.01f, r.rise, r.spin);

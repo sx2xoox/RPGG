@@ -118,7 +118,7 @@ def head(gs):
 
 def staging():
     x0, x1, z0, z1 = PX - 24, PX + 24, PZ - 12, PZ + 24
-    return [{"server": ["gamemode creative {player}", "gamerule spawn_mobs false", "weather clear",
+    return [{"server": ["gamemode creative {player}", "gamerule spawn_mobs false", "gamerule advance_time false", "weather clear",
                         f"forceload add {x0} {z0} {x1} {z1}",
                         f"fill {x0} {PY - 1} {z0} {x1} {PY - 1} {z1} grass_block",
                         f"fill {x0} {PY} {z0} {x1} {PY + 10} {z1} air",
@@ -131,17 +131,17 @@ def staging():
 
 def unstage():
     x0, x1, z0, z1 = PX - 24, PX + 24, PZ - 12, PZ + 24
-    return [{"server": ["rpgmob killall", f"kill @e[tag={TAG}]", "kill @e[type=item,distance=..80]",
+    return [{"server": ["rpgmob killall", f"kill @e[tag={TAG}]", "execute at {player} run kill @e[type=item,distance=..80]",
                         f"tp @e[type=mannequin,tag={TAG}] ~ -200 ~",
                         f"fill {x0} {PY - 2} {z0} {x1} {PY + 10} {z1} air",
                         f"forceload remove {x0} {z0} {x1} {z1}", "clear {player}",
-                        "rpgclass setlevel {player} 1", "time set 6000", "gamemode creative {player}"]},
+                        "rpgclass setlevel {player} 1", "time set 6000", "gamerule advance_time true", "gamemode creative {player}"]},
             {"wait": 2}]
 
 
 def common_start():
     return [{"wait_join": 300}, {"wait": 8},
-            {"server": ["gamemode creative {player}", "rpgclass setlevel {player} 60",
+            {"server": ["gamemode creative {player}", "rpgclass setlevel {player} 60", "gamerule advance_time false",
                         "effect give {player} resistance infinite 255 true"]}, {"wait": 2}]
 
 
@@ -191,13 +191,13 @@ def world(gs):
                      f"execute as {{player}} run rpgmob spawn {mid} {lvl}"]
         cmds += [f"tp {{player}} {PX}.5 {PY} {PZ - 4.5} 0 4"]
         steps += batched(cmds, 10, 0.4)
-        steps += [{"server": [f"effect give @e[type=!player,distance=..40] slowness 120 255 true"]}, {"wait": 3},
+        steps += [{"server": ["execute at {player} run effect give @e[type=!player,distance=..40] slowness 120 255 true"]}, {"wait": 3},
                   "clear_chat", {"key": "F1"}, {"wait": 0.5}, {"screenshot": f"bestiary_{g}_wide"}, {"key": "F1"}]
         # close halves with nameplates
         for half, dx in (("left", -7), ("right", 7)):
             steps += [{"server": [f"tp {{player}} {PX + 0.5 + dx:.1f} {PY} {PZ + 2.5} 0 2"]}, {"wait": 2.5},
                       "clear_chat", {"screenshot": f"bestiary_{g}_{half}"}]
-        steps += [{"server": ["rpgmob killall", "kill @e[type=arrow,distance=..60]"]}, {"wait": 1.5}]
+        steps += [{"server": ["rpgmob killall", "execute at {player} run kill @e[type=arrow,distance=..60]"]}, {"wait": 1.5}]
     steps += unstage()
     return steps
 
@@ -239,10 +239,13 @@ PAGES = {
     "weapons_a": [weapon_row(b, FAMILIES_A) for b in ("fields", "dunes", "mire", "belfry")],
     "weapons_b": [weapon_row(b, FAMILIES_A) for b in ("rustwood", "tundra", "deep", "resonant")],
     "weapons_c": [weapon_row(b, FAMILIES_B) for b in ("fields", "tundra", "deep", "resonant")],
-    "legendary": [LEGENDARY[0:9], LEGENDARY[9:18],
+    "legendary": [LEGENDARY[9:18],
                   [f"{s}_weapon" for s in SETS] + [f"{s}_helmet" for s in SETS] + ["resonant_quiver"],
                   [f"{s}_{p}" for s in SETS[:2] for p in ("chest", "legs")] + [f"{s}_chest" for s in SETS[2:]]
-                  + ["prism_sage_boots", "ashen_choir_boots", "windrunner_boots"]],
+                  + ["prism_sage_boots", "ashen_choir_boots", "windrunner_boots"],
+                  LEGENDARY[0:9]],
+    # second hand pass: the other nine legendaries in the hotbar
+    "legendary2": [[], [], [], LEGENDARY[9:18]],
     "armor_a": [armor_row(b) for b in ("fields", "dunes", "mire", "belfry")],
     "armor_b": [armor_row(b) for b in ("rustwood", "tundra", "deep", "resonant")],
     "misc": [
@@ -257,7 +260,7 @@ PAGES = {
 }
 # tooltips to hover per page (inventory slot numbers: 0-8 hotbar, 9-35 main)
 HOVER = {"mixed": [0, 1, 4, 7, 8, 9, 12, 13, 17, 19, 23, 27], "weapons_a": [4, 31], "weapons_b": [8, 26],
-         "weapons_c": [0, 2], "legendary": [9, 18, 27, 0], "armor_a": [0, 6, 35], "misc": [9, 18, 0, 3]}
+         "weapons_c": [0, 2], "legendary": [0, 9, 11, 18, 27], "armor_a": [0, 6, 35], "misc": [9, 18, 0, 3]}
 
 
 def items(gs):
@@ -265,18 +268,22 @@ def items(gs):
     steps += [{"server": ["gamemode survival {player}"]}, {"wait": 1}]
     for name, rows in PAGES.items():
         steps += [{"server": ["clear {player}"]}, {"wait": 0.5}] + batched(page_rows(rows), 9, 0.5)
-        steps += [{"wait": 1}, {"key": "e"}, {"wait": 2}] + shot(f"inv_{name}")
+        if name != "legendary2":
+            steps += [{"wait": 1}, {"key": "e"}, {"wait": 2}] + shot(f"inv_{name}")
+        else:
+            steps += [{"wait": 1}, {"key": "e"}, {"wait": 2}]
         for n in HOVER.get(name, []):
             steps += [mv(gs, *inv_slot(n)), {"wait": 1.2}, {"screenshot": f"inv_{name}_tip{n}"}]
         steps += [{"key": "Escape"}, {"wait": 1}]
-        if name in ("weapons_a", "weapons_c", "legendary"):
+        if name in ("weapons_a", "weapons_c", "legendary", "legendary2"):
             # first person for each hotbar slot, third person front for a few
             for k in range(1, 10):
                 steps += [{"key": str(k)}, {"wait": 1.3}, "clear_chat", {"screenshot": f"fp_{name}_{k}"}]
             steps += [{"key": "F5"}, {"wait": 0.6}, {"key": "F5"}, {"wait": 1}]
             for k in range(1, 10):
                 steps += [{"key": str(k)}, {"wait": 1.3}, {"screenshot": f"tp_front_{name}_{k}"}]
-            steps += [{"key": "F5"}, {"wait": 0.6}, {"key": "F5"}, {"wait": 0.6}, {"key": "1"}, {"wait": 1}]
+            # F5 cycles first -> back -> front -> first: one press from the front view returns to first person
+            steps += [{"key": "F5"}, {"wait": 0.8}, {"key": "1"}, {"wait": 1}]
     # ---- ground drops: drop one of each hotbar stack of the mixed page in front of the player
     steps += [{"server": ["clear {player}"]}, {"wait": 0.5}] + batched(page_rows(PAGES["mixed"]), 9, 0.5)
     steps += [{"look": [0, 30]}, {"wait": 1}]
@@ -285,7 +292,7 @@ def items(gs):
                   {"server": [f"execute as {{player}} at @s run tp @s ~ ~ ~ {(k - 5) * 9} 30"]}, {"wait": 0.3}]
     steps += [{"look": [0, 45]}, {"wait": 3}, "clear_chat", {"screenshot": "ground_drops_hotbar"}]
     steps += [{"server": ["time set 18000"]}, {"wait": 2.5}, {"screenshot": "ground_drops_night"},
-              {"server": ["time set 6000", "kill @e[type=item,distance=..30]"]}, {"wait": 1}]
+              {"server": ["time set 6000", "execute at {player} run kill @e[type=item,distance=..30]"]}, {"wait": 1}]
     # ---- armour worn by the player (third person front + back)
     wears = [("heavy_belfry", [f"heavy_{s}_belfry 92 legendary" for s in ("helmet", "chest", "legs", "boots")]),
              ("light_dunes", [f"light_{s}_dunes 32 rare" for s in ("helmet", "chest", "legs", "boots")]),
@@ -295,7 +302,7 @@ def items(gs):
     dest = ["armor.head", "armor.chest", "armor.legs", "armor.feet"]
     steps += [{"server": [f"tp {{player}} {PX}.5 {PY} {PZ}.5 0 10"]}, {"wait": 1}]
     for label, specs in wears:
-        cmds = ["clear {player}"] + give(specs) + \
+        cmds = ["execute at {player} run kill @e[type=item,distance=..30]", "clear {player}"] + give(specs) + \
             [f"item replace entity {{player}} {d} from entity {{player}} hotbar.{i}" for i, d in enumerate(dest)] + \
             [f"item replace entity {{player}} hotbar.{i} with air" for i in range(4)] + \
             give([{"heavy_belfry": "greatsword_belfry 92 legendary", "light_dunes": "daggers_dunes 32 rare",
@@ -303,7 +310,7 @@ def items(gs):
                    "set_prism_sage": "prism_sage_weapon"}[label]])
         steps += [{"server": cmds}, {"wait": 1}, {"key": "1"}, {"key": "F5"}, {"wait": 0.5}, {"key": "F5"},
                   {"wait": 1.5}, "clear_chat", {"screenshot": f"worn_{label}_front"},
-                  {"key": "F5"}, {"wait": 0.5}, {"key": "F5"}, {"wait": 0.5}, {"key": "F5"}, {"wait": 1.5},
+                  {"key": "F5"}, {"wait": 0.5}, {"key": "F5"}, {"wait": 1.5},
                   {"screenshot": f"worn_{label}_back"}, {"key": "F5"}, {"wait": 0.5}, {"key": "F5"}, {"wait": 0.5}]
         steps += [{"key": "e"}, {"wait": 2}] + shot(f"worn_{label}_doll") + [{"key": "Escape"}, {"wait": 1}]
     # ---- mannequin line: every band x weight + the four sets, real plugin items copied onto the bodies
@@ -386,8 +393,59 @@ def menus(gs):
     return steps
 
 
+# ------------------------------------------------------------------------------------------ progression
+PROG_SETUP = [
+    "rpgprog paragon {player} 8",
+    "rpgprog achievement grant {player} combat_first_hunt", "rpgprog achievement grant {player} combat_kill_ledger 2",
+    "rpgprog achievement grant {player} combat_big_bones 1", "rpgprog achievement grant {player} combat_boss_hunt 3",
+    "rpgprog achievement grant {player} explore_ground 3", "rpgprog achievement grant {player} explore_sights 1",
+    "rpgprog achievement grant {player} econ_earned 2", "rpgprog achievement grant {player} social_party",
+    "rpgprog achievement grant {player} rift_cleared 1",
+    "rpgprog codex lore {player} lore_first_toll", "rpgprog codex lore {player} lore_lumen_lighthouse",
+    "rpgprog codex lore {player} lore_iron_oak", "rpgprog title grant {player} t_ten_thousand",
+    "rpgprog title grant {player} t_big_game", "rpgprog reputation set {player} bellwardens 2600",
+    "rpgprog reputation set {player} glass_consortium 700", "rpgprog season points {player} 1400",
+]
+
+
+def prog(gs):
+    """Progression menus with real progress: constellation nodes, codex tabs, achievements, titles,
+    reputation and season rails (docs/modules/progression.md 7)."""
+    steps = common_start()
+    steps += [{"server": ["clear {player}", "gamemode adventure {player}", "time set 6000"]},
+              {"chat": "/rpgnpc tp cecil"}, {"wait": 6}, {"wait_world": 90}]
+    steps += batched(PROG_SETUP, n=6, wait=1.0) + [{"wait": 2}, "clear_chat"]
+
+    def tip(label, slots):
+        out = []
+        for n in slots:
+            out += [mv(gs, *chest_slot(n)), {"wait": 1.0}, {"screenshot": f"{label}_tip{n}"}]
+        return out
+
+    def click(n):
+        return [{"click": px(gs, *chest_slot(n))}, {"wait": 1.6}]
+
+    steps += [{"chat": "/constellation"}, {"wait": 2.5}] + shot("constellation") + tip("constellation", (22, 13, 31, 49))
+    steps += [{"key": "Escape"}, {"wait": 1.2}, "clear_chat"]
+    steps += [{"chat": "/codex"}, {"wait": 2.5}] + shot("codex_monsters") + tip("codex_monsters", (2, 0))
+    for n, name in ((9, "items"), (18, "places"), (27, "lore")):
+        steps += click(n) + shot(f"codex_{name}") + tip(f"codex_{name}", (2,))
+    steps += [{"key": "Escape"}, {"wait": 1.2}, "clear_chat"]
+    steps += [{"chat": "/achievements"}, {"wait": 2.5}] + shot("ach_combat") + tip("ach_combat", (2, 3, 4))
+    for n, name in ((9, "tab2"), (18, "tab3"), (46, "next_group")):
+        steps += click(n) + shot(f"ach_{name}")
+    steps += click(47) + shot("titles") + tip("titles", (2, 3, 0))
+    steps += [{"key": "Escape"}, {"wait": 1.2}, "clear_chat"]
+    steps += [{"chat": "/reputation"}, {"wait": 2.5}] + shot("reputation") + tip("reputation", (1, 10, 11, 19))
+    steps += [{"key": "Escape"}, {"wait": 1.2}, "clear_chat"]
+    steps += [{"chat": "/season"}, {"wait": 2.5}] + shot("season") + tip("season", (4, 9, 19, 28, 37))
+    steps += [{"key": "Escape"}, {"wait": 1.2}]
+    steps += [{"server": ["clear {player}", "rpgclass setlevel {player} 1", "gamemode creative {player}"]}, {"wait": 1}]
+    return steps
+
+
 def main():
-    for part, fn in (("world", world), ("items", items), ("menus", menus)):
+    for part, fn in (("world", world), ("items", items), ("menus", menus), ("prog", prog)):
         for gs in (2, 3):
             doc = {"name": f"art_final/{part}_g{gs}", "client": head(gs), "server": {"op": True}, "steps": fn(gs)}
             path = HERE / f"art_final_{part}_g{gs}.yml"

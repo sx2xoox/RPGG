@@ -19,6 +19,20 @@ items:
   skill/north_wind: {texture: {sprite: item/skills/dancer/north_wind}}
   skill/rhythm_circle: {texture: {sprite: item/skills/dancer/rhythm_circle}}
   skill/grand_finale: {texture: {sprite: item/skills/dancer/grand_finale}}
+  skill/lashing_snare: {texture: {sprite: item/skills/lasher/lashing_snare}}
+  skill/tether: {texture: {sprite: item/skills/lasher/tether}}
+  skill/cinch: {texture: {sprite: item/skills/lasher/cinch}}
+  skill/lightning_lash: {texture: {sprite: item/skills/lasher/lightning_lash}}
+  skill/shock_burst: {texture: {sprite: item/skills/lasher/shock_burst}}
+  skill/finisher: {texture: {sprite: item/skills/lasher/finisher}}
+  skill/first_crack: {texture: {sprite: item/skills/lasher/first_crack}}
+  skill/gust_cut: {texture: {sprite: item/skills/dancer/gust_cut}}
+  skill/counter_dance: {texture: {sprite: item/skills/dancer/counter_dance}}
+  skill/gale_flurry: {texture: {sprite: item/skills/dancer/gale_flurry}}
+  skill/keep_time: {texture: {sprite: item/skills/dancer/keep_time}}
+  skill/rhythm_cheer: {texture: {sprite: item/skills/dancer/rhythm_cheer}}
+  skill/onrush: {texture: {sprite: item/skills/dancer/onrush}}
+  skill/twelve_fans: {texture: {sprite: item/skills/dancer/twelve_fans}}
   gui/spec/binder: {texture: {sprite: item/specs/binder}}
   gui/spec/thunderlash: {texture: {sprite: item/specs/thunderlash}}
   gui/spec/bladedancer: {texture: {sprite: item/specs/bladedancer}}

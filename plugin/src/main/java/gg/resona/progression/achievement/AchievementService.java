@@ -119,6 +119,47 @@ public final class AchievementService {
         return out;
     }
 
+    /** Unspent cosmetic tokens (꾸밈 증표) of the account. */
+    public int tokens(PlayerSession s) {
+        return logic().tokens(read(s));
+    }
+
+    /** Cosmetic tokens earned by every unlocked tier of the account (spent or not). */
+    public int tokensEarned(PlayerSession s) {
+        return logic().tokensEarned(read(s));
+    }
+
+    /**
+     * Spends cosmetic tokens for a cosmetic purchase (token titles here; a wardrobe module may use the same API).
+     * False, with nothing spent, when the balance is short.
+     */
+    public boolean spendTokens(PlayerSession s, int amount, String reason) {
+        if (!logic().spendTokens(s.account().get(DATA), amount)) return false;
+        ctx.plugin.getLogger().fine(() -> "Achievement tokens -" + amount + " for " + s.player().getName() + " (" + reason + ")");
+        onChange.accept(s);
+        return true;
+    }
+
+    /** Outcome of a token title exchange. Lang {@code progression.title.exchange.<id>}. */
+    public enum Exchange {
+        OK, UNKNOWN, NOT_FOR_SALE, OWNED, NO_TOKENS;
+
+        public String id() {
+            return name().toLowerCase(java.util.Locale.ROOT);
+        }
+    }
+
+    /** Exchanges cosmetic tokens for a title with a {@code cost}. The title is granted only after the tokens are spent. */
+    public Exchange exchangeTitle(PlayerSession s, String titleId) {
+        gg.resona.progression.title.TitleDef t = titles.def(titleId);
+        if (t == null) return Exchange.UNKNOWN;
+        if (!t.exchangeable()) return Exchange.NOT_FOR_SALE;
+        if (titles.owns(s, titleId)) return Exchange.OWNED;
+        if (!spendTokens(s, t.cost(), "title:" + titleId)) return Exchange.NO_TOKENS;
+        titles.grant(s, titleId);
+        return Exchange.OK;
+    }
+
     /** Character slots of the account earned through achievement points (paid or not). */
     public int earnedSlots(PlayerSession s) {
         return AchievementLogic.earnedSlots(points(s), ctx.config().slotThresholds());
@@ -221,6 +262,7 @@ public final class AchievementService {
                     .withPriority(t.broadcast() ? Toast.Priority.HIGH : Toast.Priority.NORMAL).withMillis(5000));
         }
         Messages.send(p, "progression.achievement.chat", Text.ph("name", name), Text.ph("medal", medal), Text.ph("points", t.points()));
+        if (t.tokens() > 0) Messages.send(p, "progression.achievement.tokens_gained", Text.ph("tokens", t.tokens()));
         p.playSound(p.getLocation(), t.broadcast() ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_PLAYER_LEVELUP,
                 0.7f, t.broadcast() ? 1.0f : 1.5f);
         if (t.broadcast() && ctx.config().broadcast()) {
@@ -289,6 +331,7 @@ public final class AchievementService {
         AchievementData data = s.account().get(DATA);
         AchievementData fresh = new AchievementData();
         fresh.slotRewards.addAll(data.slotRewards);
+        fresh.tokensSpent = data.tokensSpent; // titles bought with them stay, like slots
         s.account().data().set(DATA, fresh);
         s.account().data().markDirty();
         onChange.accept(s);

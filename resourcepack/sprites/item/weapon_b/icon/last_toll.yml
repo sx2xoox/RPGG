@@ -2,31 +2,33 @@
 # 16x16, light from the top-left, ink.1 outline (tools/pack/art/weapons_b.py).
 keys:
   o: ink.1
-  1: gold.5
-  2: gold.4
+  1: gold.4
+  2: gold.3
   3: gold.2
   4: gold.1
-  5: gold.5
+  5: gold.4
   C: cyan.5
   G: gold.2
   H: ink.3
-  c: cyan.4
+  c: cyan.3
+  e: gold.0
   g: gold.4
   h: ink.5
   k: gold.3
+  p: gold.4
   s: gold.4
   x: ink.5
 pixels: |
-  ..........oo....
+  ..........opo...
   .........okko...
-  ........o1223o..
-  .......o11C223o.
-  ......o112C2233o
-  ......o11C22233o
-  ......o1C222233o
-  ......o1c222233o
-  .....o11c2222334
-  ....oh5555544444
+  ........o12ceo..
+  .......o112Ce3o.
+  ......o112Ce334o
+  ......o112Ce334o
+  ......o1222Ce34o
+  ......o12222Ce4o
+  .....o11222Ce34o
+  ....oh55555ce444
   ...ohHooooxooooo
   ..ohHo....o.....
   .ogGo...........

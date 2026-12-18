@@ -109,6 +109,33 @@ class AchievementLogicTest {
     }
 
     @Test
+    void cosmeticTokensFollowUnlockedTiersAndSpendingIsBounded() {
+        assertEquals(0, Medal.BRONZE.defaultTokens());
+        assertEquals(1, Medal.SILVER.defaultTokens());
+        assertEquals(3, Medal.GOLD.defaultTokens());
+        AchievementDef kills = def("kills", count(Activity.KILL, null, Map.of(), false), 1, 2, 3);
+        AchievementDef custom = new AchievementDef("custom", "custom", "", AchievementCategory.SECRET, 0, "gui/x", true,
+                count(Activity.TALK, null, Map.of(), false), List.of(new AchievementDef.Tier(1, Medal.SILVER, 10, null, false, 7)));
+        assertEquals(4, kills.maxTokens(), "bronze 0 + silver 1 + gold 3");
+        AchievementLogic logic = new AchievementLogic(List.of(kills, custom));
+        AchievementData data = new AchievementData();
+        logic.onActivity(data, Activity.KILL, "x", 1, Map.of(), Map.of());
+        assertEquals(0, logic.tokens(data), "bronze pays no token");
+        logic.onActivity(data, Activity.KILL, "x", 1, Map.of(), Map.of());
+        logic.onActivity(data, Activity.TALK, "npc", 1, Map.of(), Map.of());
+        assertEquals(8, logic.tokensEarned(data), "silver 1 + content override 7");
+        assertFalse(logic.spendTokens(data, 9), "cannot overspend");
+        assertFalse(logic.spendTokens(data, 0));
+        assertFalse(logic.spendTokens(data, -3), "negative spends are refused, not refunds");
+        assertTrue(logic.spendTokens(data, 5));
+        assertEquals(3, logic.tokens(data));
+        logic.onActivity(data, Activity.KILL, "x", 1, Map.of(), Map.of());
+        assertEquals(6, logic.tokens(data), "gold tier adds 3 after spending");
+        data.tiers.clear();
+        assertEquals(0, logic.tokens(data), "balance never goes negative after a reset");
+    }
+
+    @Test
     void slotsAndRecent() {
         assertEquals(0, AchievementLogic.earnedSlots(100, new int[]{250, 750, 1500}));
         assertEquals(2, AchievementLogic.earnedSlots(800, new int[]{250, 750, 1500}));

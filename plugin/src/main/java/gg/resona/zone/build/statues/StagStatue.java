@@ -481,12 +481,9 @@ public final class StagStatue implements SitePlanner {
                     plan.set(front[0], front[1], front[2], BlockSpec.of("OCHRE_FROGLIGHT", "axis=z"));
                     int[] cap = cell(f, u, v, side * 4);
                     plan.set(cap[0], cap[1], cap[2], BlockSpec.of("WAXED_COPPER_BULB", "lit=true,powered=false"));
-                } else if (rho < 2.6) {
-                    // copper spokes over the orange glow of the disc
-                    plan.set(front[0], front[1], front[2], spoke ? BlockSpec.of("WAXED_CUT_COPPER") : BlockSpec.of("SHROOMLIGHT"));
                 } else if (rho < 3.5) {
-                    // the gear's copper rim, continuous with its teeth
-                    plan.set(front[0], front[1], front[2], BlockSpec.of("WAXED_COPPER_BLOCK"));
+                    // eight copper spokes from the hub to the toothed rim, the windows between them glowing orange
+                    plan.set(front[0], front[1], front[2], spoke ? BlockSpec.of("WAXED_CUT_COPPER") : BlockSpec.of("SHROOMLIGHT"));
                 } else {
                     // teeth ring over dark iron
                     if (vox.solid(back[0], back[1], back[2]) || plan.get(back[0], back[1], back[2]) != null) {

@@ -104,6 +104,8 @@ public final class ProgressionCommand {
                         .then(Commands.argument("menu", StringArgumentType.word())
                                 .suggests(suggest(() -> java.util.List.of("constellation", "codex", "achievements", "titles", "reputation", "season")))
                                 .executes(this::open))))
+                .then(Commands.literal("paragon").then(target().then(Commands.argument("levels", IntegerArgumentType.integer(1, 1000))
+                        .executes(this::paragon))))
                 .then(Commands.literal("constellation").then(Commands.literal("clear").then(target().executes(ctx -> {
                     PlayerSession s = session(ctx);
                     if (s == null) return 0;
@@ -218,7 +220,8 @@ public final class ProgressionCommand {
         send(to, "progression.admin.info.achievements", Text.ph("points", Formats.integer(pg.achievements().points(s))),
                 Text.ph("tiers", pg.achievements().unlockedTiers(s, null)), Text.ph("slots", s.account().unlockedSlots()));
         String eq = pg.titles().equipped(s);
-        send(to, "progression.admin.info.titles", Text.ph("owned", pg.titles().ownedCount(s)), Text.ph("equipped", eq == null ? "-" : eq));
+        send(to, "progression.admin.info.titles", Text.ph("owned", pg.titles().ownedCount(s)), Text.ph("equipped", eq == null ? "-" : eq),
+                Text.ph("tokens", pg.achievements().tokens(s)));
         for (FactionDef f : pg.reputation().factions()) {
             send(to, "progression.admin.info.reputation", Text.ph("faction", f.name()), Text.ph("value", pg.reputation().value(s, f)),
                     Text.ph("rank", pg.reputation().rank(s, f)), Text.ph("best", pg.reputation().best(s, f)));
@@ -234,6 +237,28 @@ public final class ProgressionCommand {
         if (s == null) return 0;
         String menu = StringArgumentType.getString(ctx, "menu").toLowerCase(Locale.ROOT);
         if (!hooks.open(s.player(), menu, null, null)) return unknown(ctx, menu);
+        return 1;
+    }
+
+    /**
+     * Grants exactly enough XP (admin source, through {@code LevelService}) for {@code levels} more paragon levels, so the
+     * real level-up path runs: {@code LevelUpEvent}, {@code PARAGON_UP}, board unlock notices and state achievements.
+     */
+    private int paragon(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        PlayerSession s = session(ctx);
+        if (s == null) return 0;
+        CommandSender to = ctx.getSource().getSender();
+        if (s.level() < gg.resona.core.balance.Balance.MAX_LEVEL) {
+            send(to, "progression.admin.paragon_need_max", Text.ph("level", gg.resona.core.balance.Balance.MAX_LEVEL));
+            return 0;
+        }
+        int levels = IntegerArgumentType.getInteger(ctx, "levels");
+        int p = s.character().paragon();
+        long need = -s.character().paragonXp();
+        for (int i = 0; i < levels; i++) need += gg.resona.core.balance.Balance.paragonXpToNext(p + i);
+        if (need > 0) pg.ctx().plugin.levels().grant(s, need, gg.resona.profile.LevelService.Source.ADMIN);
+        send(to, "progression.admin.paragon", Text.ph("player", s.player().getName()), Text.ph("paragon", pg.paragon().paragon(s)),
+                Text.ph("points", pg.paragon().points(s)));
         return 1;
     }
 

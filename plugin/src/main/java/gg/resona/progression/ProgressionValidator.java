@@ -180,7 +180,15 @@ public final class ProgressionValidator {
                 issues.warn(where, "about " + total + " points available but the track needs " + needed + ": the last tiers cannot be reached");
             }
         }
+        int tokenSupply = 0;
+        for (AchievementDef a : achievements.values()) tokenSupply += a.maxTokens();
         for (TitleDef t : titles.values()) {
+            if (t.exchangeable()) {
+                if (t.cost() > tokenSupply) {
+                    issues.warn("titles:" + t.id(), "costs " + t.cost() + " tokens but achievements pay only " + tokenSupply + " in total");
+                }
+                continue;
+            }
             if (t.source() != TitleDef.Source.QUEST && t.source() != TitleDef.Source.SPECIAL && !earnable.contains(t.id())) {
                 issues.warn("titles:" + t.id(), "no achievement, faction or season grants this title");
             }

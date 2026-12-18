@@ -21,5 +21,10 @@ public final class AchievementData {
     public List<String> recent = new ArrayList<>();
     /** Achievement point milestones whose character-slot reward was paid. */
     public Set<Integer> slotRewards = new HashSet<>();
+    /**
+     * Cosmetic tokens spent (on token titles). Tokens earned are not stored: they are the sum over unlocked tiers, so
+     * content changes and older accounts need no migration.
+     */
+    public int tokensSpent;
     public int version = 1;
 }

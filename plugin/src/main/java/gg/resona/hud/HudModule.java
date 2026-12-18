@@ -27,6 +27,8 @@ public final class HudModule implements RpgModule {
     private HudService service;
     private HudListener listener;
     private LootToasts loot;
+    /** Throwaway HUD dialogue prototype (docs/modules/hud_dialogue.md §2); removed by the RUNTIME track. */
+    private gg.resona.hud.dialogue.DialogueProbe dialogueProbe;
     private BukkitTask task;
     private BukkitTask bindTask;
 
@@ -49,6 +51,8 @@ public final class HudModule implements RpgModule {
         Bukkit.getPluginManager().registerEvents(listener, plugin);
         Bukkit.getPluginManager().registerEvents(loot, plugin);
         new HudCommands(service, runtime).register(plugin.commands());
+        dialogueProbe = new gg.resona.hud.dialogue.DialogueProbe(plugin);
+        dialogueProbe.register(plugin.commands());
         for (Player p : Bukkit.getOnlinePlayers()) runtime.join(p);
         startTask(plugin, cfg);
         // the HUD enables before the modules it reads: bind once every module is up
@@ -79,6 +83,8 @@ public final class HudModule implements RpgModule {
         if (task != null) task.cancel();
         task = null;
         if (listener != null) HandlerList.unregisterAll(listener);
+        if (dialogueProbe != null) dialogueProbe.shutdown();
+        dialogueProbe = null;
         if (loot != null) HandlerList.unregisterAll(loot);
         if (runtime != null) {
             runtime.unbind();

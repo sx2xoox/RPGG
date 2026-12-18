@@ -19,3 +19,17 @@ glyphs:
   icon.skill.north_wind: {sprite: item/skills/dancer/north_wind, preview_group: icon.skill}
   icon.skill.rhythm_circle: {sprite: item/skills/dancer/rhythm_circle, preview_group: icon.skill}
   icon.skill.grand_finale: {sprite: item/skills/dancer/grand_finale, preview_group: icon.skill}
+  icon.skill.lashing_snare: {sprite: item/skills/lasher/lashing_snare, preview_group: icon.skill}
+  icon.skill.tether: {sprite: item/skills/lasher/tether, preview_group: icon.skill}
+  icon.skill.cinch: {sprite: item/skills/lasher/cinch, preview_group: icon.skill}
+  icon.skill.lightning_lash: {sprite: item/skills/lasher/lightning_lash, preview_group: icon.skill}
+  icon.skill.shock_burst: {sprite: item/skills/lasher/shock_burst, preview_group: icon.skill}
+  icon.skill.finisher: {sprite: item/skills/lasher/finisher, preview_group: icon.skill}
+  icon.skill.first_crack: {sprite: item/skills/lasher/first_crack, preview_group: icon.skill}
+  icon.skill.gust_cut: {sprite: item/skills/dancer/gust_cut, preview_group: icon.skill}
+  icon.skill.counter_dance: {sprite: item/skills/dancer/counter_dance, preview_group: icon.skill}
+  icon.skill.gale_flurry: {sprite: item/skills/dancer/gale_flurry, preview_group: icon.skill}
+  icon.skill.keep_time: {sprite: item/skills/dancer/keep_time, preview_group: icon.skill}
+  icon.skill.rhythm_cheer: {sprite: item/skills/dancer/rhythm_cheer, preview_group: icon.skill}
+  icon.skill.onrush: {sprite: item/skills/dancer/onrush, preview_group: icon.skill}
+  icon.skill.twelve_fans: {sprite: item/skills/dancer/twelve_fans, preview_group: icon.skill}

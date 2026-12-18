@@ -618,6 +618,11 @@ def apply_mood(skin: Image.Image, mood: str, ramps: Ramps) -> Image.Image:
             put(x, 3, brow)
         for x in (2, 5):
             put(x, 2, brow)
+        if any(covered(x, 2) or not is_skin(orig[(x, 2)]) for x in (2, 5)):
+            # hair or a hat hides the raised brows: shadowed lower lids carry the worry instead
+            for x in (1, 2, 5, 6):
+                if is_skin(orig[(x, 5)]):
+                    put(x, 5, S[1])
         if has_mouth:            # a small mouth pulled down at one corner
             for c in mouth_cells:
                 put(*c, plain)

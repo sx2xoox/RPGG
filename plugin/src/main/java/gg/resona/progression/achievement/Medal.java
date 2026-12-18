@@ -4,15 +4,22 @@ import java.util.Locale;
 
 /** Tier medal. Lang {@code progression.medal.<id>}, icon {@code gui/achievement/<id>}. */
 public enum Medal {
-    BRONZE("warning", 5), SILVER("text", 10), GOLD("gold", 20);
+    BRONZE("warning", 5, 0), SILVER("text", 10, 1), GOLD("gold", 20, 3);
 
     private final String palette;
     private final int defaultPoints;
+    private final int defaultTokens;
     private final String id = name().toLowerCase(Locale.ROOT);
 
-    Medal(String palette, int defaultPoints) {
+    Medal(String palette, int defaultPoints, int defaultTokens) {
         this.palette = palette;
         this.defaultPoints = defaultPoints;
+        this.defaultTokens = defaultTokens;
+    }
+
+    /** Cosmetic tokens (꾸밈 증표) of a tier with this medal unless content sets {@code tokens}. */
+    public int defaultTokens() {
+        return defaultTokens;
     }
 
     /** Achievement points of a tier with this medal unless content sets {@code points}. */

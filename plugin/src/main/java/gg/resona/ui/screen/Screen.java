@@ -59,6 +59,8 @@ public abstract class Screen extends Menu {
     protected final Frame frame;
     private long generation;
     private boolean consumed;
+    /** Set by {@link #sound} while a button handler runs, so the generic click is skipped. */
+    private boolean sounded;
     private boolean reopening;
 
     protected Screen(Player viewer, Frame frame) {
@@ -159,19 +161,33 @@ public abstract class Screen extends Menu {
      * handler opened no other screen, this one closes afterwards.
      */
     protected final Button action(ItemStack icon, Consumer<ClickContext> handler) {
-        return Button.of(icon, ctx -> {
+        return Button.silent(icon, ctx -> {
             if (!pass(ctx)) return;
             consumed = true;
+            sounded = false;
             handler.accept(ctx);
+            clickIfSilent();
             if (isCurrent()) closeQuietly();
         });
     }
 
     /** A button that changes this screen in place (selection, page); may run again after the cooldown. */
     protected final Button toggle(ItemStack icon, Consumer<ClickContext> handler) {
-        return Button.of(icon, ctx -> {
-            if (pass(ctx)) handler.accept(ctx);
+        return Button.silent(icon, ctx -> {
+            if (!pass(ctx)) return;
+            sounded = false;
+            handler.accept(ctx);
+            clickIfSilent();
         });
+    }
+
+    /**
+     * One sound per click: screen buttons are silent in {@code MenuService}; a handler that calls
+     * {@link #sound} (confirm chime, page turn, deny note) replaces the generic click instead of stacking on it.
+     */
+    private void clickIfSilent() {
+        if (!sounded) viewer.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.35f, 1.4f));
+        sounded = false;
     }
 
     /**
@@ -224,6 +240,7 @@ public abstract class Screen extends Menu {
     }
 
     protected final void sound(org.bukkit.Sound s, float pitch) {
+        sounded = true;
         viewer.playSound(Sound.sound(s, Sound.Source.MASTER, 0.4f, pitch));
     }
 

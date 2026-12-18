@@ -4,9 +4,13 @@ import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.profile.PlayerSession;
 import gg.resona.progression.Progression;
+import gg.resona.progression.achievement.AchievementService;
 import gg.resona.progression.title.TitleDef;
 import gg.resona.progression.title.TitleService;
 import gg.resona.ui.menu.Button;
+import gg.resona.ui.screen.Art;
+import gg.resona.ui.screen.ConfirmScreen;
+import gg.resona.ui.screen.Screen;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -17,7 +21,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Titles (칭호): owned ones first; click to wear one. Cosmetic only. */
+/** Titles (칭호): owned ones first; click to wear one, or to exchange cosmetic tokens for a token title. Cosmetic only. */
 public final class TitleMenu extends ProgressionMenu {
 
     private static final int PER_PAGE = GRID.length;
@@ -83,6 +87,7 @@ public final class TitleMenu extends ProgressionMenu {
         List<Component> curLore = new ArrayList<>();
         curLore.add(cur == null ? Messages.item("progression.title.menu.none") : Messages.item("progression.title.menu.current", Text.ph("title", t.name(cur))));
         curLore.add(Messages.item("progression.title.menu.owned", Text.ph("have", t.ownedCount(s)), Text.ph("total", t.all().size())));
+        curLore.add(Messages.item("progression.title.menu.tokens", Text.ph("tokens", pg.achievements().tokens(s))));
         curLore.add(Component.empty());
         curLore.addAll(Ui.lines("progression.title.menu.cosmetic"));
         set(49, Button.display(Ui.icon("gui/info", Material.BOOK, Messages.item("progression.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)), List.of())));
@@ -111,6 +116,37 @@ public final class TitleMenu extends ProgressionMenu {
         }
     }
 
+    /** Asks before spending cosmetic tokens on a title; the exchange itself is checked again on confirm. */
+    private void confirmExchange(TitleDef d) {
+        PlayerSession s = pg.ctx().session(viewer);
+        if (s == null) return;
+        int have = pg.achievements().tokens(s);
+        if (have < d.cost()) {
+            deny();
+            Messages.send(viewer, "progression.title.exchange.no_tokens", Text.ph("cost", d.cost()), Text.ph("tokens", have));
+            return;
+        }
+        click();
+        Runnable reopen = reopen();
+        ConfirmScreen.builder(viewer)
+                .frame(Screen.Frame.INVENTORY)
+                .title(Messages.get("progression.title.exchange.title"))
+                .heading(pg.titles().name(d))
+                .body(Messages.get("progression.title.exchange.body", Text.ph("cost", d.cost()), Text.ph("tokens", have)))
+                .confirm(Messages.get("progression.title.exchange.confirm"), Art.Style.PRIMARY, p -> {
+                    PlayerSession now = pg.ctx().session(p);
+                    if (now != null) {
+                        AchievementService.Exchange r = pg.achievements().exchangeTitle(now, d.id());
+                        if (r == AchievementService.Exchange.OK) p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.6f, 1.3f);
+                        else Messages.send(p, "progression.title.exchange." + r.id(), Text.ph("cost", d.cost()),
+                                Text.ph("tokens", pg.achievements().tokens(now)));
+                    }
+                    reopen.run();
+                })
+                .cancel(Messages.get("progression.ui.cancel"), p -> reopen.run())
+                .build().show();
+    }
+
     private static boolean matches(TitleDef d, int tab) {
         return switch (tab) {
             case 1 -> d.source() == TitleDef.Source.ACHIEVEMENT;
@@ -133,11 +169,21 @@ public final class TitleMenu extends ProgressionMenu {
             lore.addAll(Ui.content(List.of(d.description()), "muted"));
         }
         lore.add(Component.empty());
-        lore.add(Messages.item(worn ? "progression.title.menu.worn" : owned ? "progression.title.menu.equip_hint" : "progression.title.menu.not_owned"));
+        boolean buyable = !owned && d.exchangeable();
+        if (buyable) {
+            int have = pg.achievements().tokens(s);
+            lore.add(Messages.item("progression.title.menu.cost", Text.ph("cost", d.cost()), Text.ph("tokens", have)));
+            lore.add(Messages.item(have >= d.cost() ? "progression.title.menu.exchange_hint" : "progression.title.menu.exchange_short"));
+        } else {
+            lore.add(Messages.item(worn ? "progression.title.menu.worn" : owned ? "progression.title.menu.equip_hint" : "progression.title.menu.not_owned"));
+        }
         Component name = owned ? Text.noItalic(t.name(d)) : Messages.item("progression.title.menu.locked_name", Text.ph("title", Text.plain(t.name(d))));
         if (owned && t.isFresh(s, d.id())) name = Messages.item("progression.title.menu.fresh", Text.ph("title", t.name(d)));
-        String model = worn ? "gui/title/worn" : owned ? "gui/title/owned" : "gui/title/locked";
-        var icon = Ui.icon(model, worn ? Material.GOLDEN_HELMET : owned ? Material.NAME_TAG : Material.GRAY_DYE, name, lore, worn);
+        String model = worn ? "gui/title/worn" : owned ? "gui/title/owned" : buyable ? "gui/title/exchange" : "gui/title/locked";
+        Material fallback = worn ? Material.GOLDEN_HELMET : owned ? Material.NAME_TAG
+                : buyable && pg.achievements().tokens(s) >= d.cost() ? Material.GOLD_NUGGET : Material.GRAY_DYE;
+        var icon = Ui.icon(model, fallback, name, lore, worn);
+        if (buyable) return Button.silent(icon, ctx -> confirmExchange(d));
         if (!owned) return Button.display(icon);
         return Button.silent(icon, ctx -> {
             PlayerSession now = pg.ctx().session(viewer);

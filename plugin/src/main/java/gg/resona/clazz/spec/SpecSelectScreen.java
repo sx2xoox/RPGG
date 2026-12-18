@@ -132,6 +132,12 @@ final class SpecSelectScreen extends Screen {
             boolean disabled = change && sp.id().equals(current);
             List<Component> tip = new ArrayList<>();
             tip.add(Messages.get("clazz.spec.screen.choose_tip", Text.ph("spec", Text.mm(sp.name()))));
+            // The panel clips the description to two lines and the passive name to one: the full text lives here.
+            for (String line : sp.description()) tip.add(Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))));
+            if (sp.passiveName() != null) {
+                tip.add(Messages.get("clazz.spec.screen.passive", Text.ph("passive", Text.mm(sp.passiveName()))));
+                for (String line : sp.passiveDescription()) tip.add(Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))));
+            }
             if (disabled) {
                 tip.add(Messages.get("clazz.spec.screen.current_tip"));
                 spanRow(disabled(Art.blank(Messages.get("clazz.spec.screen.current"), tip)),

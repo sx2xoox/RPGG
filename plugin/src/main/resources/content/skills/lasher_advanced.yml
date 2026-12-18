@@ -378,7 +378,7 @@ first_crack:
       display: {model: fx/ult/great_whip, material: lead, scale: 3.0, height: 3.2}
       ticks: 24
       end_scale: 4.5
-      spin: 160
+      rise: -0.8                                     # 앞으로 뻗으며 내리친다(돌리면 줄과 어긋난다)
     - type: damage
       area: {shape: line, length: 16, width: 3, max: 12}
       coefficient: {base: 3.0, per_rank: 0.25}

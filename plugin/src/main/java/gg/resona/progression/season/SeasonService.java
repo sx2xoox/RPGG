@@ -18,6 +18,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
@@ -27,6 +29,9 @@ import java.util.function.Consumer;
  */
 public final class SeasonService {
 
+    /** Audit reason prefix of currency paid by the reward track. */
+    static final String REWARD_REASON = "progression:season_tier_";
+
     public static final DataKey<SeasonData> DATA = DataKey.character("progression.season", SeasonData.class, SeasonData::new);
 
     /** One objective with the character's progress. */
@@ -35,6 +40,8 @@ public final class SeasonService {
 
     private final Ctx ctx;
     private final TitleService titles;
+    /** Characters whose tier rewards are being paid right now: deposits fire activity events that re-enter sync(). */
+    private final Set<UUID> paying = new HashSet<>();
     private Consumer<PlayerSession> onChange = s -> {
     };
 
@@ -171,6 +178,9 @@ public final class SeasonService {
                            Map<String, String> attributes) {
         SeasonDef d = active();
         if (d == null) return;
+        // Currency paid by the journey itself must not count towards its own objectives.
+        String reason = context == null ? null : context.get("reason");
+        if (reason != null && reason.startsWith(REWARD_REASON)) return;
         sync(s);
         boolean any = false;
         for (SeasonDef.Objective o : d.weekObjectives(week(d))) any |= apply(s, d, o, true, activity, key, amount, context, attributes);
@@ -222,22 +232,35 @@ public final class SeasonService {
         SeasonData peek = s.character().peek(DATA);
         int tier = SeasonClock.tier(peek.points, d.pointsPerTier(), d.maxTier());
         if (tier <= peek.rewarded) return;
-        SeasonData w = s.character().get(DATA);
-        Player p = s.player();
-        for (int t = w.rewarded + 1; t <= tier; t++) {
-            for (SeasonDef.Reward r : d.rewardsAt(t)) pay(s, r);
-            w.rewarded = t;
-            if (ctx.hud != null) {
-                ctx.hud.notify(p, Toast.of(Toast.Kind.LEVEL, Messages.get("progression.season.toast.tier", Text.ph("tier", t)))
-                        .withPriority(Toast.Priority.HIGH).withKey("season:tier"));
+        UUID id = s.player().getUniqueId();
+        // Paying deposits currency, which fires an activity event that comes back through onActivity -> sync ->
+        // payRewards. Without the guard the nested call pays the same tiers again (duplicated gold, then a stack overflow).
+        if (!paying.add(id)) return;
+        try {
+            SeasonData w = s.character().get(DATA);
+            Player p = s.player();
+            boolean paid = false;
+            // Re-read the bound each round: an objective completed by a reward may have raised the tier meanwhile.
+            while (w.rewarded < SeasonClock.tier(w.points, d.pointsPerTier(), d.maxTier())) {
+                int t = w.rewarded + 1;
+                w.rewarded = t; // mark first, so a failure while paying never pays the tier twice
+                for (SeasonDef.Reward r : d.rewardsAt(t)) pay(s, r);
+                paid = true;
+                if (ctx.hud != null) {
+                    ctx.hud.notify(p, Toast.of(Toast.Kind.LEVEL, Messages.get("progression.season.toast.tier", Text.ph("tier", t)))
+                            .withPriority(Toast.Priority.HIGH).withKey("season:tier"));
+                }
             }
+            if (!paid) return;
+            p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.5f, 1.6f);
+            if (w.rewarded >= d.maxTier() && d.finishTitle() != null) titles.grant(s, d.finishTitle());
+        } finally {
+            paying.remove(id);
         }
-        p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.5f, 1.6f);
-        if (tier >= d.maxTier() && d.finishTitle() != null) titles.grant(s, d.finishTitle());
     }
 
     private void pay(PlayerSession s, SeasonDef.Reward r) {
-        String reason = "progression:season_tier_" + r.tier();
+        String reason = REWARD_REASON + r.tier();
         switch (r.kind()) {
             case GOLD -> {
                 if (ctx.wallet != null) ctx.wallet.deposit(s, Currency.GOLD, r.amount(), reason);

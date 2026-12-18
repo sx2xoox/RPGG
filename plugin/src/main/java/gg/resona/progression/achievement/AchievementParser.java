@@ -21,15 +21,16 @@ import java.util.Set;
  *   tiers: [100, 1000, 10000]        # bronze / silver / gold (two tiers: bronze / silver) with default points
  *   title: hunter                     # optional, granted with the last tier
  * </pre>
- * Tiers may also be full sections: {@code - {goal: 5, medal: gold, points: 30, title: x, broadcast: true}}.
+ * Tiers may also be full sections: {@code - {goal: 5, medal: gold, points: 30, title: x, broadcast: true, tokens: 5}}.
+ * {@code tokens} (cosmetic tokens, default by medal: bronze 0, silver 1, gold 3) at the top level applies to the last tier.
  */
 public final class AchievementParser implements ContentParser<AchievementDef> {
 
     public static final int MAX_TIERS = 3;
     private static final Set<String> KEYS = Set.of("name", "description", "category", "order", "icon", "secret",
-            "criterion", "tiers", "title", "broadcast", "medal", "points");
+            "criterion", "tiers", "title", "broadcast", "medal", "points", "tokens");
     private static final Set<String> CRITERION_KEYS = Set.of("type", "activity", "key", "where", "sum", "metric", "param");
-    private static final Set<String> TIER_KEYS = Set.of("goal", "medal", "points", "title", "broadcast");
+    private static final Set<String> TIER_KEYS = Set.of("goal", "medal", "points", "title", "broadcast", "tokens");
 
     @Override
     public AchievementDef parse(String id, ConfigurationSection s, ContentContext ctx) {
@@ -106,11 +107,12 @@ public final class AchievementParser implements ContentParser<AchievementDef> {
                 boolean last = i == raw.size() - 1;
                 int points = last && s.contains("points") ? ctx.integer(s, "points", medal.defaultPoints()) : medal.defaultPoints();
                 boolean broadcast = last ? ctx.bool(s, "broadcast", medal == Medal.GOLD) : false;
-                out.add(new AchievementDef.Tier(goal, medal, points, last ? lastTitle : null, broadcast));
+                int tokens = last && s.contains("tokens") ? ctx.integer(s, "tokens", medal.defaultTokens()) : medal.defaultTokens();
+                out.add(new AchievementDef.Tier(goal, medal, points, last ? lastTitle : null, broadcast, tokens));
             }
         } else {
-            if (s.contains("medal") || s.contains("points") || s.contains("broadcast")) {
-                ctx.error(s, "tiers", "medal/points/broadcast go into the tier sections when tiers are sections");
+            if (s.contains("medal") || s.contains("points") || s.contains("broadcast") || s.contains("tokens")) {
+                ctx.error(s, "tiers", "medal/points/broadcast/tokens go into the tier sections when tiers are sections");
             }
             List<ConfigurationSection> secs = ctx.sectionList(s, "tiers");
             if (secs.size() != raw.size()) {
@@ -130,7 +132,8 @@ public final class AchievementParser implements ContentParser<AchievementDef> {
                 String title = Parse.id(t, "title", ctx);
                 if (title == null && i == secs.size() - 1) title = lastTitle;
                 boolean broadcast = ctx.bool(t, "broadcast", medal == Medal.GOLD);
-                out.add(new AchievementDef.Tier(goal, medal, points, title, broadcast));
+                int tokens = ctx.integer(t, "tokens", medal.defaultTokens());
+                out.add(new AchievementDef.Tier(goal, medal, points, title, broadcast, tokens));
             }
         }
         for (int i = 0; i < out.size(); i++) {
@@ -138,6 +141,7 @@ public final class AchievementParser implements ContentParser<AchievementDef> {
             if (t.goal() < 1) ctx.error(s, "tiers", "tier goal must be at least 1");
             if (i > 0 && t.goal() <= out.get(i - 1).goal()) ctx.error(s, "tiers", "tier goals must ascend");
             if (t.points() < 0 || t.points() > 1000) ctx.error(s, "tiers", "points must be 0..1000");
+            if (t.tokens() < 0 || t.tokens() > 50) ctx.error(s, "tiers", "tokens must be 0..50");
         }
         return out;
     }
