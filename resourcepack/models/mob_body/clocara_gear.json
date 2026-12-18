@@ -1,0 +1,826 @@
+{
+ "credit": "RESONA - authored with tools/pack/art/mob_bodies_*.py",
+ "texture_size": [
+  64,
+  64
+ ],
+ "textures": {
+  "0": "resona:item/mob_body/clocara_gear",
+  "particle": "resona:item/mob_body/clocara_gear"
+ },
+ "elements": [
+  {
+   "name": "tooth0",
+   "from": [
+    12.0,
+    6,
+    7.0
+   ],
+   "to": [
+    14.0,
+    10,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth1",
+   "from": [
+    10.5355,
+    6,
+    10.5355
+   ],
+   "to": [
+    12.5355,
+    8.5,
+    12.5355
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0,
+      0.0,
+      3.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      3.5,
+      0.0,
+      4.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      4.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      5.0,
+      0.0,
+      5.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      5.5,
+      0.0,
+      6.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth2",
+   "from": [
+    7.0,
+    6,
+    12.0
+   ],
+   "to": [
+    9.0,
+    10,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth3",
+   "from": [
+    3.4645,
+    6,
+    10.5355
+   ],
+   "to": [
+    5.4645,
+    8.5,
+    12.5355
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0,
+      0.0,
+      3.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      3.5,
+      0.0,
+      4.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      4.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      5.0,
+      0.0,
+      5.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      5.5,
+      0.0,
+      6.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth4",
+   "from": [
+    2.0,
+    6,
+    7.0
+   ],
+   "to": [
+    4.0,
+    10,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth5",
+   "from": [
+    3.4645,
+    6,
+    3.4645
+   ],
+   "to": [
+    5.4645,
+    8.5,
+    5.4645
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0,
+      0.0,
+      3.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      3.5,
+      0.0,
+      4.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      4.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      5.0,
+      0.0,
+      5.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      5.5,
+      0.0,
+      6.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth6",
+   "from": [
+    7.0,
+    6,
+    2.0
+   ],
+   "to": [
+    9.0,
+    10,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "tooth7",
+   "from": [
+    10.5355,
+    6,
+    3.4645
+   ],
+   "to": [
+    12.5355,
+    8.5,
+    5.4645
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0,
+      0.0,
+      3.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      3.5,
+      0.0,
+      4.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      4.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      5.0,
+      0.0,
+      5.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      5.5,
+      0.0,
+      6.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "name": "ring",
+   "from": [
+    3,
+    5,
+    3
+   ],
+   "to": [
+    13,
+    6,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      0.0,
+      8.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      8.5,
+      0.0,
+      11.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      11.0,
+      0.0,
+      13.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      13.5,
+      0.0,
+      16.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      1.0,
+      2.5,
+      3.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.5,
+      1.0,
+      5.0,
+      3.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    25,
+    225,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.566,
+    0.264
+   ],
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.583,
+    0.0
+   ],
+   "scale": [
+    1.1667,
+    1.1667,
+    1.1667
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    -1.708,
+    0.0
+   ],
+   "scale": [
+    0.5833,
+    0.5833,
+    0.5833
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.0,
+    6.417,
+    0.0
+   ],
+   "scale": [
+    0.8333,
+    0.8333,
+    0.8333
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    0.0,
+    1.292,
+    1.0
+   ],
+   "scale": [
+    0.5833,
+    0.5833,
+    0.5833
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    0.0,
+    1.292,
+    1.0
+   ],
+   "scale": [
+    0.5833,
+    0.5833,
+    0.5833
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "translation": [
+    1.0,
+    2.333,
+    0.0
+   ],
+   "scale": [
+    0.6667,
+    0.6667,
+    0.6667
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "translation": [
+    1.0,
+    2.333,
+    0.0
+   ],
+   "scale": [
+    0.6667,
+    0.6667,
+    0.6667
+   ]
+  }
+ }
+}

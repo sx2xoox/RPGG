@@ -124,8 +124,7 @@ weekly_record_hunt:
   kind: fish
   cadence: weekly
   profession: fishing
-  keys: [mackerel, horse_mackerel, crucian_carp, pale_chub, catfish, mandarin_fish, sand_gudgeon, carp, smelt, lenok, snakehead, eel,
-         blind_cavefish, lamprey, trout, masu_salmon, golden_carp]
+  keys: [mackerel, catfish, mandarin_fish, carp, lenok, snakehead, eel, lamprey, trout, masu_salmon, golden_carp]
   min_length: 40
   count: 6
   levels: [10, 100]

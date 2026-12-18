@@ -963,6 +963,22 @@ def perk_pips(pal, chosen, ready):
     cv.px(8, 8, "bronze.1")
     return cv.image()
 
+# activities (docs/modules/diversity_activities.md §12): a festival pennant on a pole, red stripe through it
+S["activities"] = [
+    "##........",
+    "#####.....",
+    "#++######.",
+    "#++++#####",
+    "#++######.",
+    "#####.....",
+    "##........",
+    "#.........",
+    "#.........",
+    "##........",
+]
+BADGES["feature/activities"] = ("world", "activities", "gold", "hp.2")
+
+
 def generate(ctx):
     pal = ctx.palette
     out = {}

@@ -189,6 +189,32 @@ def sec_g(w, h, s):
     return st
 
 
+def offer_to_card(tag):
+    """Quest offer opened: 3 text pages (typing, F turns), then the card page with accept / decline."""
+    st = [{"wait": 0.6}] + shot(f"{tag}_typing") + [{"wait": 3}]
+    for i in range(2, 5):
+        st += key("f", 0.5) + [{"wait": 3}]
+    return st + shot(f"{tag}_card")
+
+
+def sec_q2(w, h, s):
+    """Quest offer with Mira already met: decline (back to her greet), accept, the second offer, Orban's talk scene."""
+    st = to_npc("mira") + [{"wait_world": 60}, {"clear_chat": None}] + talk(3) + shot("v1_mira_greet_choices")
+    st += pick(4, 1.2) + shot("v2_more_page") + pick(1, 0) + offer_to_card("v3_letter_offer")
+    st += [{"key": "2"}, {"wait": 0.6}] + shot("v4_decline_highlight") + [{"key": "2"}, {"wait": 1.5}]
+    st += shot("v5_after_decline") + [{"wait": 2.5}] + shot("v5b_after_decline_full") + probe("V_declined")
+    st += pick(4, 1.2) + pick(1, 0) + offer_to_card("v6_letter_offer_again")
+    st += pick(1, 1.5) + shot("v7_after_accept") + [{"server": ["rpgquest list {player}"]}] + probe("V_accepted")
+    st += [{"wait": 1.5}] + shift(1.5) + talk(3) + shot("v8_mira_greet_after_accept")
+    st += pick(4, 0) + offer_to_card("v9_tut_offer") + pick(1, 1.5) + shot("v10_tut_accepted")
+    st += [{"server": ["rpgquest list {player}"]}, {"wait": 1}] + shift(1.5)
+    st += to_npc("orban") + [{"wait": 1.5}] + talk(3) + shot("v11_orban_with_quest_talk")
+    st += pick(4, 0.8) + shot("v12_quest_talk_typing") + [{"wait": 3}] + shot("v13_quest_talk_p1")
+    st += key("f", 0.5) + [{"wait": 3}] + shot("v14_quest_talk_p2") + key("f", 1.5) + shot("v15_quest_talk_closed")
+    st += probe("V_talk_done")
+    return st
+
+
 def sec_l(w, h, s):
     return lighting(w, h, s)
 
@@ -197,7 +223,7 @@ def sec_r(w, h, s):
     return rejoin(w, h, s)
 
 
-SECTIONS = {"a": sec_a, "b": sec_b, "c": sec_c, "q": sec_q, "p": sec_p, "g": sec_g, "l": sec_l, "r": sec_r}
+SECTIONS = {"v": sec_q2, "a": sec_a, "b": sec_b, "c": sec_c, "q": sec_q, "p": sec_p, "g": sec_g, "l": sec_l, "r": sec_r}
 
 
 def existing_prelude(w, h, s):
@@ -302,7 +328,8 @@ def main():
     write(main_run(), "hud_dialogue_int_main.yml")
     # resumed passes on the private server with the character DlgIn28816 created by main2 (runs were OOM-killed)
     write(main_run("pgq", "DlgIn28816", True, "main2_pgq_1280x720_g2"), "hud_dialogue_int_main2_pgq.yml")
-    write(main_run("lr", "DlgIn28816", True, "main2_lr_1280x720_g2"), "hud_dialogue_int_main2_lr.yml")
+    write(main_run("v", "DlgIn28816", True, "main3_v_1280x720_g2"), "hud_dialogue_int_main3_v.yml")
+    write(main_run("lr", "DlgIn28816", True, "main4_lr_1280x720_g2"), "hud_dialogue_int_main4_lr.yml")
     for w, h, s in ((1280, 720, 3), (1920, 1080, 2), (1920, 1080, 3), (1920, 1080, 4), (1280, 960, 4)):
         write(size_run(w, h, s), f"hud_dialogue_int_{w}x{h}_g{s}.yml")
 

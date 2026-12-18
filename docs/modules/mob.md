@@ -123,6 +123,10 @@ bandit_captain:
   weakness: frost              # 약점 원소(전투 모듈 규칙)
   equipment:
     main_hand: {material: iron_axe, model: mob/bandit_cleaver}   # 또는 {item: <item id>} / {material, dye: "#rrggbb"}
+    chest: {material: leather_chestplate, asset: mob_rusted_logger}  # asset: 장비 에셋 resona:mob_<id> 층(chest·legs·feet·body만)
+    head: {material: leather_helmet, model: mob_body/rusted_logger_head}  # 머리 model = 3D 머리(머리 슬롯 아이템 모델)
+    body: {material: wolf_armor, asset: mob_cog_hound}   # body 슬롯(늑대 wolf_body 층 등). asset 필수
+  body: {...}                  # 원본 몸체(디스플레이 리그). docs/modules/mob_bodies.md §4.1
   abilities: [...]             # 3.2
   affixes: [berserk]           # 정예 이상 고정 접사(없으면 굴림)
   affix_count: -1              # -1 = 등급 기본(정예 1~2, 용사 3), 0~4 고정

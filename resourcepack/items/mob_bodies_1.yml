@@ -37,9 +37,312 @@ items:
     model: mob_body/old_ram_horns
     textures: {"0": {png: item/mob_body/old_ram_horns.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_a:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat_a
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_b:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat_b
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_atk:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat_atk
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white_a:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white_a
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white_b:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white_b
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white_atk:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white_atk
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/breeze_hawk:            # breeze hawk: straw back, cream belly, slotted primaries, fan tail
+    type: model
+    model: mob_body/breeze_hawk
+    textures: {"0": {png: item/mob_body/breeze_hawk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/breeze_hawk_up:            # breeze hawk: straw back, cream belly, slotted primaries, fan tail
+    type: model
+    model: mob_body/breeze_hawk_up
+    textures: {"0": {png: item/mob_body/breeze_hawk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/breeze_hawk_down:            # breeze hawk: straw back, cream belly, slotted primaries, fan tail
+    type: model
+    model: mob_body/breeze_hawk_down
+    textures: {"0": {png: item/mob_body/breeze_hawk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/breeze_hawk_dive:            # breeze hawk: straw back, cream belly, slotted primaries, fan tail
+    type: model
+    model: mob_body/breeze_hawk_dive
+    textures: {"0": {png: item/mob_body/breeze_hawk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar:            # song_boar: low long field boar, reed bundle in the mane, pipe tusks
+    type: model
+    model: mob_body/song_boar
+    textures: {"0": {png: item/mob_body/song_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_a:            # song_boar: low long field boar, reed bundle in the mane, pipe tusks
+    type: model
+    model: mob_body/song_boar_a
+    textures: {"0": {png: item/mob_body/song_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_b:            # song_boar: low long field boar, reed bundle in the mane, pipe tusks
+    type: model
+    model: mob_body/song_boar_b
+    textures: {"0": {png: item/mob_body/song_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_atk:            # song_boar: low long field boar, reed bundle in the mane, pipe tusks
+    type: model
+    model: mob_body/song_boar_atk
+    textures: {"0": {png: item/mob_body/song_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_gilded:            # gilded song boar: sunset-wheat mane, gold-rimmed tusks
+    type: model
+    model: mob_body/song_boar_gilded
+    textures: {"0": {png: item/mob_body/song_boar_gilded.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_gilded_a:            # gilded song boar: sunset-wheat mane, gold-rimmed tusks
+    type: model
+    model: mob_body/song_boar_gilded_a
+    textures: {"0": {png: item/mob_body/song_boar_gilded.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_gilded_b:            # gilded song boar: sunset-wheat mane, gold-rimmed tusks
+    type: model
+    model: mob_body/song_boar_gilded_b
+    textures: {"0": {png: item/mob_body/song_boar_gilded.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/song_boar_gilded_atk:            # gilded song boar: sunset-wheat mane, gold-rimmed tusks
+    type: model
+    model: mob_body/song_boar_gilded_atk
+    textures: {"0": {png: item/mob_body/song_boar_gilded.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_king:            # rare reed king: a reed bed growing on the back, white bristle face, violet tusk cord
+    type: model
+    model: mob_body/reed_king
+    textures: {"0": {png: item/mob_body/reed_king.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_king_a:            # rare reed king: a reed bed growing on the back, white bristle face, violet tusk cord
+    type: model
+    model: mob_body/reed_king_a
+    textures: {"0": {png: item/mob_body/reed_king.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_king_b:            # rare reed king: a reed bed growing on the back, white bristle face, violet tusk cord
+    type: model
+    model: mob_body/reed_king_b
+    textures: {"0": {png: item/mob_body/reed_king.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_king_atk:            # rare reed king: a reed bed growing on the back, white bristle face, violet tusk cord
+    type: model
+    model: mob_body/reed_king_atk
+    textures: {"0": {png: item/mob_body/reed_king.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_wisp:            # reed wisp: five floating bound reed pipes, glowing finger holes, two leaf tails
+    type: model
+    model: mob_body/reed_wisp
+    textures: {"0": {png: item/mob_body/reed_wisp.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_wisp_b:            # reed wisp: five floating bound reed pipes, glowing finger holes, two leaf tails
+    type: model
+    model: mob_body/reed_wisp_b
+    textures: {"0": {png: item/mob_body/reed_wisp.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/reed_wisp_cast:            # reed wisp: five floating bound reed pipes, glowing finger holes, two leaf tails
+    type: model
+    model: mob_body/reed_wisp_cast
+    textures: {"0": {png: item/mob_body/reed_wisp.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider:            # cog spider: copper clock case body, two back gears, thin iron legs, four amber eyes
+    type: model
+    model: mob_body/cog_spider
+    textures: {"0": {png: item/mob_body/cog_spider.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_a:            # cog spider: copper clock case body, two back gears, thin iron legs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_a
+    textures: {"0": {png: item/mob_body/cog_spider.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_b:            # cog spider: copper clock case body, two back gears, thin iron legs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_b
+    textures: {"0": {png: item/mob_body/cog_spider.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_atk:            # cog spider: copper clock case body, two back gears, thin iron legs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_atk
+    textures: {"0": {png: item/mob_body/cog_spider.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/saw_mother:            # rare saw mother: every leg a felling-saw blade, three baby cog spiders riding the back, violet trim
+    type: model
+    model: mob_body/saw_mother
+    textures: {"0": {png: item/mob_body/saw_mother.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/saw_mother_a:            # rare saw mother: every leg a felling-saw blade, three baby cog spiders riding the back, violet trim
+    type: model
+    model: mob_body/saw_mother_a
+    textures: {"0": {png: item/mob_body/saw_mother.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/saw_mother_b:            # rare saw mother: every leg a felling-saw blade, three baby cog spiders riding the back, violet trim
+    type: model
+    model: mob_body/saw_mother_b
+    textures: {"0": {png: item/mob_body/saw_mother.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/saw_mother_atk:            # rare saw mother: every leg a felling-saw blade, three baby cog spiders riding the back, violet trim
+    type: model
+    model: mob_body/saw_mother_atk
+    textures: {"0": {png: item/mob_body/saw_mother.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_ooze:            # rust ooze: translucent rust water blob, nails, bolt and gear floating inside
+    type: model
+    model: mob_body/rust_ooze
+    textures: {"0": {png: item/mob_body/rust_ooze.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_ooze_verdigris:            # verdigris ooze: translucent green-blue copper water, copper coins inside
+    type: model
+    model: mob_body/rust_ooze_verdigris
+    textures: {"0": {png: item/mob_body/rust_ooze_verdigris.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle:            # clockwork beetle: angular rusted copper wing cases, iron legs, ember eyes
+    type: model
+    model: mob_body/clockwork_beetle
+    textures: {"0": {png: item/mob_body/clockwork_beetle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_a:            # clockwork beetle: angular rusted copper wing cases, iron legs, ember eyes
+    type: model
+    model: mob_body/clockwork_beetle_a
+    textures: {"0": {png: item/mob_body/clockwork_beetle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_b:            # clockwork beetle: angular rusted copper wing cases, iron legs, ember eyes
+    type: model
+    model: mob_body/clockwork_beetle_b
+    textures: {"0": {png: item/mob_body/clockwork_beetle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_key:            # clockwork beetle wind-up key: iron stem, two-lobed bow
+    type: model
+    model: mob_body/clockwork_key
+    textures: {"0": {png: item/mob_body/clockwork_key.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus:            # scrap colossus: lopsided fused golems, oak arm / claw arm, chest face, shoulder wreck
+    type: model
+    model: mob_body/scrap_colossus
+    textures: {"0": {png: item/mob_body/scrap_colossus.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_a:            # scrap colossus: lopsided fused golems, oak arm / claw arm, chest face, shoulder wreck
+    type: model
+    model: mob_body/scrap_colossus_a
+    textures: {"0": {png: item/mob_body/scrap_colossus.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_b:            # scrap colossus: lopsided fused golems, oak arm / claw arm, chest face, shoulder wreck
+    type: model
+    model: mob_body/scrap_colossus_b
+    textures: {"0": {png: item/mob_body/scrap_colossus.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_atk:            # scrap colossus: lopsided fused golems, oak arm / claw arm, chest face, shoulder wreck
+    type: model
+    model: mob_body/scrap_colossus_atk
+    textures: {"0": {png: item/mob_body/scrap_colossus.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clocara:            # cog queen clocara: broad copper clock body, saw-tipped legs
+    type: model
+    model: mob_body/clocara
+    textures: {"0": {png: item/mob_body/clocara.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clocara_a:            # cog queen clocara: broad copper clock body, saw-tipped legs
+    type: model
+    model: mob_body/clocara_a
+    textures: {"0": {png: item/mob_body/clocara.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clocara_b:            # cog queen clocara: broad copper clock body, saw-tipped legs
+    type: model
+    model: mob_body/clocara_b
+    textures: {"0": {png: item/mob_body/clocara.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clocara_atk:            # cog queen clocara: broad copper clock body, saw-tipped legs
+    type: model
+    model: mob_body/clocara_atk
+    textures: {"0": {png: item/mob_body/clocara.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clocara_sac:            # clocara egg basket: copper lattice around six glowing gear eggs
+    type: model
+    model: mob_body/clocara_sac
+    textures: {"0": {png: item/mob_body/clocara_sac.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clocara_gear:            # clocara crown: ring of upright gear teeth, gold rim, spins slowly
+    type: model
+    model: mob_body/clocara_gear
+    textures: {"0": {png: item/mob_body/clocara_gear.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scarecrow_pole:            # scarecrow pole: spruce pole across the shoulders, straw bundles at both ends
+    type: model
+    model: mob_body/scarecrow_pole
+    textures: {"0": {png: item/mob_body/scarecrow_pole.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bandit_quiver:            # bandit quiver: leather bolt tube with a cloth cover, strap
+    type: model
+    model: mob_body/bandit_quiver
+    textures: {"0": {png: item/mob_body/bandit_quiver.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bandit_cape:            # bandit cape: leather shoulder mantle, faded red scarf, two tails down the back
+    type: model
+    model: mob_body/bandit_cape
+    textures: {"0": {png: item/mob_body/bandit_cape.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/rusted_logger_head:            # rusted logger head: plaid earflap cap, half face iron bark, amber eye
     type: model
     model: mob_body/rusted_logger_head
     textures: {"0": {png: item/mob_body/rusted_logger_head.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_veteran_head:            # veteran logger head: face fully barked, verdigris
+    type: model
+    model: mob_body/logger_veteran_head
+    textures: {"0": {png: item/mob_body/logger_veteran_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scarecrow_head:            # scarecrow head: burlap sack face, X button eyes, drooping wide straw hat, crow feather
+    type: model
+    model: mob_body/scarecrow_head
+    textures: {"0": {png: item/mob_body/scarecrow_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_foreman_head:            # logger foreman head: wide hard hat, copper lamp (amber), gold band, bearded
+    type: model
+    model: mob_body/logger_foreman_head
+    textures: {"0": {png: item/mob_body/logger_foreman_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_cog_helm:            # rust cog helm: iron cap with a gear-ring brim (8 teeth), back pennant
+    type: model
+    model: mob_body/rust_cog_helm
+    textures: {"0": {png: item/mob_body/rust_cog_helm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bandit_archer_hat:            # bandit archer hat: wide straw hat, red band
+    type: model
+    model: mob_body/bandit_archer_hat
+    textures: {"0": {png: item/mob_body/bandit_archer_hat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob/rust_felling_axe: {type: handheld, texture: {sprite: item/mob/rust_felling_axe}}
+  mob/scarecrow_pitchfork: {type: handheld, texture: {sprite: item/mob/scarecrow_pitchfork}}
+  mob/rust_longbow:
+    type: bow
+    texture: {sprite: item/mob/rust_longbow}
+    pulling:
+      - {sprite: item/mob/rust_longbow_pulling_0}
+      - {sprite: item/mob/rust_longbow_pulling_1}
+      - {sprite: item/mob/rust_longbow_pulling_2}

@@ -163,7 +163,7 @@ rust_golem:
     pitch: false             # 비행형: 부품이 기반 피치를 따른다(매·가고일·까마귀)
     squash: false            # 점액: 점프·착지 때 0.85/1.15 찌그러짐
     bob: 0.0                 # 떠 있는 몸: 위아래 흔들림 폭(블록)
-    hurt: flash              # flash = 3틱 밝기 15 고정(숨긴 몸은 붉은 피격 색이 없다) | none
+    hurt: tint               # tint(기본) = 5틱 붉은 틴트(아이템 custom_model_data 색 0xFF7070, 모든 면 tintindex 0 — 숨긴 몸은 바닐라 붉은 피격 색이 없다) | none
     death: topple            # topple = 10틱 옆으로 쓰러짐 후 제거 | fade | none
     parts:
       - model: mob_body/rust_golem
@@ -172,6 +172,7 @@ rust_golem:
         walk: [mob_body/rust_golem_a, mob_body/rust_golem_b]   # 움직이는 동안 4틱마다 교대
         attack: mob_body/rust_golem_atk                        # 공격·능력 시전 6틱
         spin: 0              # 별 부품 지속 회전(도/초, 고리·파편)
+        neck: [0, 0.625, 0]  # (선택) 머리 회전축 [오른쪽, 높이, 앞]: 부품이 기반의 머리 yaw·pitch 로 이 점을 돌아간다(바닐라 머리 위 뿔·관). 없으면 몸만 따른다
 old_ram:
   body: {hide_base: false, vanilla_horns: false, parts: [{model: mob_body/old_ram_horns, at: [0, 1.2, 0.55]}]}
 plague_toad:
@@ -412,6 +413,41 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 2. 배치 2–4: 1의 공용 도우미가 들어오면 바로 아트 시작(오프라인), API 가 들어오면 콘텐츠 연결·검수.
 3. 몬스터마다 완료 = (a) x8 미리보기 시트에서 정면·측면·후면·3/4, (b) 실제 클라이언트 3블록·16블록, 낮·밤(심연·늪은 안개 속), (c) 걷기·공격·피격·사망 각 한 컷(리그),
    (d) 같은 지역 다른 몹·다른 지역 같은 바닐라 몸과 나란히 한 장(§5.8 구분 확인), (e) `build.py --strict` 경고 0 + jar 짝 빌드, (f) 콘솔 경고 0.
+
+### 6.4 배치 2 진행 (2026-12-18)
+생성기 `tools/pack/art/mob_bodies_2.py`(그림 모듈 `mob_bodies_2_{heads,hands,skins,wolves,parts}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/2/`
+(`heads.png`·`hands.png`·`skins.png`·`coats.png`·`parts.png`), 실제 클라이언트 검수 `tools/client/scripts/gen_mob_bodies_2.py` → `mob_bodies_2_g2.yml`,
+결과 `resourcepack/build/screens/polish/mobs2/impl/`.
+
+| 몬스터 | 들어간 것 | 남은 것 |
+|---|---|---|
+| `dune_ghoul` | S `mob_dune_ghoul` + 3D 머리 `sand_wrap_hood` + 왼손 `mob/empty_waterskin` | — |
+| `dune_ghoul_waterbearer` (09) | S `mob_dune_ghoul`(공유) + `sand_wrap_hood` + P `waterbearer_yoke` | — |
+| `rare_salt_widow` (10) | S `mob_salt_widow` + 3D 머리 `salt_widow_veil` | — |
+| `dune_sniper` | S `mob_dune_sniper` + 3D 머리 `dune_sniper_head`(활 `mob/glass_bow` 그대로) | — |
+| `glass_jackal` · `glass_jackal_spotted` (09) | W `mob_glass_jackal` · `mob_glass_jackal_spotted` | — |
+| `hushed_knight` | S `mob_hushed_knight` + 3D 머리 `hushed_knight_helm` | — |
+| `hushed_captain` | S `mob_hushed_captain`(+ `wings` 남색 털 망토) + 3D 머리 `hushed_captain_helm` | — |
+| `silent_king_orvin` | S `mob_orvin`(+ `wings` 찢긴 보라 망토) + 3D 머리 `orvin_helm` + P `orvin_ice`(오른 어깨) | — |
+| `frozen_chorister` | S `mob_frozen_chorister` + 3D 머리 `chorister_head` + 왼손 `mob/frozen_hymnal` | — |
+| `frostbitten_pilgrim` | S `mob_frostbitten_pilgrim` + 3D 머리 `frost_pilgrim_hood` + 오른손 `mob/pilgrim_staff` | — |
+| `frost_wolf` · `frost_wolf_black` (09) | W `mob_frost_wolf` · `mob_frost_wolf_black` | — |
+| `pack_alpha` | W `mob_pack_alpha`(찢긴 오른 귀) + P `pack_alpha_collar` | 찢긴 귀 덮개 부품(머리를 따라 도는 `neck` 부품)은 없음 — 귀는 층에서 찢었다 |
+| R 8종: `prism_scorpion` `prism_scorpion_dusk` `prism_matriarch` `glass_wraith` `wraith_lord` `sand_breeze` `sand_burrower` · `rime_wing` | — | **미착수** (숨긴 몸 리그 + 걸음·공격 프레임) |
+| `snow_stalker` · `snow_stalker_elder` (09) | P `snow_stalker_mask`(엉덩이의 두 번째 얼굴 — 나무껍질 곰 얼굴 가면) + `snow_stalker_mane` · 정예는 `snow_stalker_mane_elder`(더 길고 흰 갈기) | 정예 주둥이 센털 덮개 `stalker_elder_muzzle`(머리를 따라 도는 `neck` 부품) 없음. 곰이 일어설 때 부품은 몸 방향만 따른다 |
+| `frosthorn_goat` · `frosthorn_goat_screamer` (09) | P `frosthorn_horns` · `frosthorn_horns_screamer`(얼음 뿔 3단 + 얼음 수염, 정예는 + 부푼 목 주머니), `neck` 피벗 + `vanilla_horns: false` | — |
+| `rare_old_horn` (10) | P `old_horn_horn`(한쪽 휜 돌 뿔 + 부러진 밑동 + 흰 수염, `neck`) + `old_horn_banner`(등의 찢긴 기사단 깃발, 보라 테) | — |
+| `mirror_queen_isera` | — | **미착수** — swap(§4.5) 결정 대기, 대안 H+P 도 아직 |
+
+메모:
+- 3D 머리는 배치 1 의 `Body(kind="head")`(머리 배율 1.6) 가 아니라 `wb_model.Model`(머리 배율 2.0, 1단위 = 1.25 피부 텍셀, 머리 상자 4.8..11.2)로 그렸다 — 갑옷 껍질(+1 텍셀) 위로
+  덮이는 크기. 피격 붉은 색(tintindex)은 없다: 보이는 바닐라 몸의 머리 슬롯이라 바닐라 갑옷처럼 붉어지지 않는다.
+- 사람형 껍질은 `armor_worn.Worn` 문법(면별 글자 그림)으로 그리고 `mob_bodies_common.Shell` 로 바꿔 공용 `write_shells` 로 쓴다. 늑대 털은 `Shell` 로 바로 그린다 — 얼굴 눈 두 텍셀만 비워
+  바닐라 눈(화난 눈 포함)이 비친다. 털이 몸 전체를 덮으므로 서버가 고르는 바닐라 늑대 변종과 상관없이 같은 색이다.
+- 새 손 모델 스프라이트는 `resourcepack/sprites/item/mob_body/<이름>.yml`(아이템 id 는 `mob/<이름>`) — `mob_visuals.py` 가 실행 때마다 `sprites/item/mob/` 를 지우기 때문이다.
+  배치 1 의 `rust_felling_axe` 는 `sprites/item/mob/` 에 있어 `mob_visuals.py` 를 다시 돌리면 사라진다(본 세션 확인 필요).
+- 콘텐츠: 기존 운반체·염색은 그대로 두고 `asset:`·`model:` 을 덧붙였다(팩에 없으면 예전 모습). 늑대는 배치 1 과 같이 `body: {material: wolf_armor, asset: …}`
+  (몹 피해는 `setHealth` 로 들어가 늑대 갑옷 흡수와 상관없다).
 
 ## 7. 위험 · 미해결
 - **약탈자 계열 swap 은 결정이 필요하다**(§4.5). 거부되면 15종이 H+P 로 가고, 바닐라 약탈자 얼굴·손·팔 일부가 남는다 — "바닐라 몸 0" 목표는 swap 없이 닿지 않는다.

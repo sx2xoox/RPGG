@@ -443,8 +443,8 @@ public final class ActivityMenu extends Menu {
             lore.add(Messages.item("activity.menu.race.shape", Text.ph("count", r.checkpoints().size()), Text.ph("laps", r.laps())));
             for (String l : r.description()) lore.add(Text.item("<c:muted>" + l));
             lore.add(Component.empty());
-            lore.add(Messages.item("activity.menu.race.medals", Text.ph("gold", RaceCheck.format(r.medals()[0])),
-                    Text.ph("silver", RaceCheck.format(r.medals()[1])), Text.ph("bronze", RaceCheck.format(r.medals()[2]))));
+            lore.add(Messages.item("activity.menu.race.medals", Text.ph("t_gold", RaceCheck.format(r.medals()[0])),
+                    Text.ph("t_silver", RaceCheck.format(r.medals()[1])), Text.ph("t_bronze", RaceCheck.format(r.medals()[2]))));
             if (rec != null && rec.best > 0) lore.add(Messages.item("activity.menu.race.best", Text.ph("time", RaceCheck.format(rec.best)),
                     Text.ph("medal", Messages.get("activity.race.medal." + rec.medal))));
             if (rec != null && rec.bestOpen > 0) lore.add(Messages.item("activity.menu.race.best_open", Text.ph("time", RaceCheck.format(rec.bestOpen))));

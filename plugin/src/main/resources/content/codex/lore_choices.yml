@@ -127,6 +127,44 @@ lore_choice_heart_broken:
   unlocks:
     - {flag: quest.ch2.heart, eq: 3}
 
+# ── 3장: 거울 평원 길잡이 (quest.ch3.tali_*) ──────────────────────
+lore_choice_tali_promise:
+  type: lore
+  title: 앞에서 걷는 아이
+  category: people
+  source: 사막 길잡이 탈리
+  portrait: tali
+  order: 166
+  text:
+    - "증표 얘기를 해 준다고 한 사람은 처음이야. 다들 값만 물어봐. 그래서 그날은 앞에서 걸었어. 원래는 뒤에서 걸어. 뒤가 더 안전하거든."
+    - "할머니한테는 아직 말 안 했어. 증표 받으면 말할 거야. 못 받으면 원래 안 받으려고 했다고 할 거고."
+  unlocks:
+    - {flag: quest.ch3.tali_promise, eq: 1}
+lore_choice_tali_paid:
+  type: lore
+  title: 돈 먼저 내는 손님
+  category: rumors
+  source: 사막 길잡이 탈리
+  portrait: tali
+  order: 167
+  text:
+    - "할머니 말로는 돈 먼저 내는 손님이 제일 오래 산대. 이유를 물어봤더니 길잡이가 그 손님을 제일 열심히 지키니까래. 맞는 말이지?"
+    - "그날 받은 돈으로 물동이 새로 샀어. 머리 비춰 보는 거. 금 안 간 걸로."
+  unlocks:
+    - {flag: quest.ch3.tali_paid, eq: 1}
+lore_choice_tali_alone:
+  type: lore
+  title: 거울 속 내가 먼저
+  category: places
+  source: 상회 측량사 이브라의 측량 일지
+  portrait: ibra
+  order: 168
+  text:
+    - "길잡이 없이 거울 평원을 건넌 공명자 기록 하나. 발자국이 두 번 겹쳤다가 다시 갈라짐. 같은 사람 발자국인데 방향이 반대."
+    - "본인은 길을 잃지 않았다고 함. 거울 속 자기가 먼저 움직였느냐고 물으니 대답을 안 함. 기록은 '길 잃음 없음'으로 함."
+  unlocks:
+    - {flag: quest.ch3.tali_alone, eq: 1}
+
 # ── 3장: 망령 군주의 장부 (quest.ch3.selma) ──────────────────────
 lore_choice_ledger_audit:
   type: lore

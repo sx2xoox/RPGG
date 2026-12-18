@@ -15,6 +15,10 @@ echo_rat_white:
   speed: 1.26
   aggro: 9
   codex: beast
+  body:
+    shadow: 0.2
+    parts:
+      - {model: mob_body/echo_rat_white, at: [0, 0.294, 0], scale: 0.588, walk: [mob_body/echo_rat_white_a, mob_body/echo_rat_white_b], attack: mob_body/echo_rat_white_atk}
   loot: variant_echo_rat_white
   gold: [4, 16]
   affix_count: 0
@@ -32,6 +36,10 @@ song_boar_gilded:
   speed: 0.95
   aggro: 8
   codex: beast
+  body:
+    shadow: 0.7
+    parts:
+      - {model: mob_body/song_boar_gilded, at: [0, 0.5, 0], scale: 1, walk: [mob_body/song_boar_gilded_a, mob_body/song_boar_gilded_b], attack: mob_body/song_boar_gilded_atk}
   loot: variant_song_boar_gilded
   gold: [4, 16]
   affix_count: 0
@@ -89,6 +97,8 @@ cog_hound_soot:
   speed: 1.21
   aggro: 14
   codex: beast
+  equipment:
+    body: {material: wolf_armor, asset: mob_cog_hound_soot}
   loot: variant_cog_hound_soot
   gold: [10, 22]
   affix_count: 0
@@ -117,6 +127,11 @@ rust_ooze_verdigris:
   resist: {physical: 0.8, fire: 1.3}
   size: 3
   codex: aberration
+  body:
+    shadow: 0.3
+    squash: true
+    parts:
+      - {model: mob_body/rust_ooze_verdigris, at: [0, 0.185, 0], scale: 0.37}
   loot: variant_rust_ooze_verdigris
   gold: [10, 22]
   affix_count: 0
@@ -133,9 +148,15 @@ logger_veteran:
   scale: 1.1
   speed: 1.0
   equipment:
-    main_hand: iron_axe
-    chest: {material: leather_chestplate, dye: '#7a4b2a'}
-    head: {material: leather_helmet, dye: '#5d3a1f'}
+    main_hand: {material: iron_axe, model: mob/rust_felling_axe}
+    chest: {material: leather_chestplate, dye: '#7a4b2a', asset: mob_logger_veteran}
+    legs: {material: leather_leggings, asset: mob_logger_veteran}
+    feet: {material: leather_boots, asset: mob_logger_veteran}
+    head: {material: leather_helmet, dye: '#5d3a1f', model: mob_body/logger_veteran_head}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
   codex: undead
   loot: variant_logger_veteran
   gold: [10, 22]
@@ -157,6 +178,8 @@ glass_jackal_spotted:
   speed: 1.44
   aggro: 12
   codex: beast
+  equipment:
+    body: {material: wolf_armor, asset: mob_glass_jackal_spotted}
   loot: variant_glass_jackal_spotted
   gold: [16, 30]
   affix_count: 0
@@ -203,9 +226,13 @@ dune_ghoul_waterbearer:
   speed: 1.0
   resist: {fire: 0.8}
   equipment:
-    chest: {material: leather_chestplate, dye: '#d8c08a'}
-    legs: {material: leather_leggings, dye: '#c2a66b'}
-    head: {material: leather_helmet, dye: '#e5d3a1'}
+    chest: {material: leather_chestplate, dye: '#d8c08a', asset: mob_dune_ghoul}
+    legs: {material: leather_leggings, dye: '#c2a66b', asset: mob_dune_ghoul}
+    head: {material: leather_helmet, dye: '#e5d3a1', model: mob_body/sand_wrap_hood}
+  body:
+    hide_base: false
+    parts:
+    - {model: mob_body/waterbearer_yoke, at: [0.0, 1.03, 0.06], scale: 1.0}
   codex: undead
   loot: variant_dune_ghoul_waterbearer
   gold: [16, 30]
@@ -230,6 +257,8 @@ frost_wolf_black:
   resist: {frost: 0.6}
   weakness: fire
   codex: beast
+  equipment:
+    body: {material: wolf_armor, asset: mob_frost_wolf_black}
   loot: variant_frost_wolf_black
   gold: [24, 37]
   affix_count: 0
@@ -259,6 +288,11 @@ frosthorn_goat_screamer:
   aggro: 9
   resist: {frost: 0.6}
   codex: beast
+  body:
+    hide_base: false
+    vanilla_horns: false
+    parts:
+    - {model: mob_body/frosthorn_horns_screamer, at: [-0.03, 1.5625, 0.56], neck: [0, 0.625, 0]}
   loot: variant_frosthorn_goat_screamer
   gold: [24, 37]
   affix_count: 0
@@ -288,6 +322,11 @@ snow_stalker_elder:
   resist: {frost: 0.5}
   weakness: fire
   codex: beast
+  body:
+    hide_base: false
+    parts:
+    - {model: mob_body/snow_stalker_mask, at: [0.0, 0.84, -0.81], scale: 1.0}
+    - {model: mob_body/snow_stalker_mane_elder, at: [0.0, 1.19, -0.06], scale: 1.0}
   loot: variant_snow_stalker_elder
   gold: [24, 37]
   affix_count: 1

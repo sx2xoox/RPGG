@@ -98,6 +98,10 @@ KILL 이벤트의 ctx `zone`은 스폰 그룹에 적힌 문자열이라 별칭(`
 - 장면은 대화 화면(`gg.resona.ui.screen` 의 DialogueScreen)으로 그린다. Paper Dialog API 는 쓰지 않는다(ARCHITECTURE 규칙 9).
 - 장면 선택지(`choices`, 최대 4)는 응답 버튼으로 나오고, 고르면 `reply` 를 보여 주고 `flags`, `reputation` 을 적용한다.
   보고 장면(`complete`)의 선택지는 보고가 성공할 때 보상과 함께 적용한다(보상 선택 화면에서 물러나 다시 골라도 두 번 받지 않는다).
+- 선택지에 `rewards: {xp, xp_share, gold, gold_per_level, items, titles}` 를 붙이면 그 선택을 고를 때만 준다(고르기 보상 `choice` 는 쓸 수 없음).
+- 단계 조건 `stages[].when: {flags: {quest.x: 2}, no_flags: [quest.y]}`: 그 단계에 들어설 때 조건이 맞지 않으면 목표를 채운 채 조용히
+  건너뛴다. 조건이 다른 단계 둘을 나란히 두면 갈림길이 된다. 첫 단계에는 쓸 수 없고, 검증기는 어떤 퀘스트도 세우지 않는 값을 경고한다.
+  자세한 설계와 번들 분기 목록: `docs/modules/diversity_activities.md` §1, §13.
 - 등록하는 대화 조건: `quest_available`, `quest_active`, `quest_complete` (인자 = 퀘스트 id). npc 모듈의 내장
   `quest: {id, state}` 조건도 같은 상태를 읽는다(번들 대화는 내장 조건을 쓴다).
 - 등록하는 행동: `bounty_board` (게시판 열기), 코어 `ActionRegistry` 의 `journal` (일지 열기, 메인 메뉴 버튼용).

@@ -10,6 +10,10 @@ echo_rat:
   scale: 1.7
   aggro: 9
   codex: beast
+  body:
+    shadow: 0.2
+    parts:
+      - {model: mob_body/echo_rat, at: [0, 0.294, 0], scale: 0.588, walk: [mob_body/echo_rat_a, mob_body/echo_rat_b], attack: mob_body/echo_rat_atk}
   loot: zone_fields_normal
   lore:
     - "창고 밀을 갉을 때마다 찍찍 소리가 두 번씩 들린다. 한 번은 쥐가, 한 번은 바람이 낸다고들 한다."
@@ -39,6 +43,12 @@ field_bandit_archer:
   codex: humanoid
   equipment:
     main_hand: crossbow
+    head: {material: leather_helmet, dye: "#cfb68b", model: mob_body/bandit_archer_hat}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
+      - {model: mob_body/bandit_quiver, at: [0.05, 1.1, -0.28], scale: 1}
   loot: zone_fields_normal
   lore:
     - "볼트를 아끼느라 두 번 쏠 걸 한 번만 쏜다. 그 한 번이 꽤 아프다."
@@ -52,6 +62,11 @@ breeze_hawk:
   scale: 0.7
   aggro: 16
   codex: beast
+  body:
+    shadow: 0.3
+    pitch: true
+    parts:
+      - {model: mob_body/breeze_hawk, at: [0, 0.714, 0], scale: 1.43, walk: [mob_body/breeze_hawk, mob_body/breeze_hawk_up, mob_body/breeze_hawk, mob_body/breeze_hawk_down], attack: mob_body/breeze_hawk_dive}
   loot: zone_fields_normal
   lore:
     - "날개를 펴면 휘파람 소리가 난다. 그 소리가 들리면 이미 늦은 거다."
@@ -65,6 +80,10 @@ song_boar:
   speed: 0.95
   aggro: 8
   codex: beast
+  body:
+    shadow: 0.7
+    parts:
+      - {model: mob_body/song_boar, at: [0, 0.5, 0], scale: 1, walk: [mob_body/song_boar_a, mob_body/song_boar_b], attack: mob_body/song_boar_atk}
   loot: zone_fields_normal
   abilities:
     - {id: gore_rush, type: charge, cooldown: 10, cast: 1.0, coefficient: 1.5, length: 10, speed: 1.0, knockback: 1.0, range: [4, 12]}
@@ -81,6 +100,11 @@ reed_wisp:
   attack: {style: caster, element: lightning, range: 10, interval: 2.2, model: mob/orb_lightning}
   aggro: 14
   codex: spirit
+  body:
+    shadow: 0.2
+    bob: 0.08
+    parts:
+      - {model: mob_body/reed_wisp, at: [0, 0.417, 0], scale: 0.833, walk: [mob_body/reed_wisp, mob_body/reed_wisp_b], attack: mob_body/reed_wisp_cast}
   weakness: void
   aura: {particle: electric_spark, count: 1, spread: 0.3, speed: 0.01}
   loot: zone_fields_normal
@@ -96,10 +120,14 @@ scarecrow_sentinel:
   speed: 0.85
   codex: construct
   equipment:
-    head: carved_pumpkin
-    chest: {material: leather_chestplate, dye: "#8a6a3b"}
-    legs: {material: leather_leggings, dye: "#5b4a2f"}
-    main_hand: wooden_hoe
+    head: {material: leather_helmet, dye: "#8a6a3b", model: mob_body/scarecrow_head}
+    chest: {material: leather_chestplate, dye: "#8a6a3b", asset: mob_scarecrow}
+    legs: {material: leather_leggings, dye: "#5b4a2f", asset: mob_scarecrow}
+    main_hand: {material: wooden_hoe, model: mob/scarecrow_pitchfork}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/scarecrow_pole, at: [0, 1.42, -0.18], scale: 1}
   resist: {fire: 1.4}
   loot: zone_fields_normal
   abilities:
@@ -138,6 +166,12 @@ old_ram:
   scale: 1.4
   aggro: 10
   codex: beast
+  body:
+    hide_base: false
+    vanilla_horns: false
+    parts:
+      - {model: mob_body/old_ram_fleece, at: [0, 1.25, 0.03]}
+      - {model: mob_body/old_ram_horns, at: [0, 1.16, 0.56], neck: [0, 0.625, 0]}
   loot: zone_fields_elite
   gold: [5, 10]
   abilities:

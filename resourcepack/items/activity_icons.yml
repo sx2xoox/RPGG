@@ -1,0 +1,54 @@
+# Activity icons (docs/modules/diversity_activities.md §12). Sprites: resourcepack/sprites/item/activity/
+# (authored with tools/pack/art/activity_icons.py; do not edit by hand). 3D displays: activity_models.yml.
+defaults: {type: generated}
+items:
+  gui/activity/tab_commissions: {texture: {sprite: item/activity/gui/tab_commissions}}
+  gui/activity/tab_commissions_on: {texture: {sprite: item/activity/gui/tab_commissions_on}}
+  gui/activity/tab_fishing: {texture: {sprite: item/activity/gui/tab_fishing}}
+  gui/activity/tab_fishing_on: {texture: {sprite: item/activity/gui/tab_fishing_on}}
+  gui/activity/tab_races: {texture: {sprite: item/activity/gui/tab_races}}
+  gui/activity/tab_races_on: {texture: {sprite: item/activity/gui/tab_races_on}}
+  gui/activity/tab_arena: {texture: {sprite: item/activity/gui/tab_arena}}
+  gui/activity/tab_arena_on: {texture: {sprite: item/activity/gui/tab_arena_on}}
+  gui/activity/tab_explore: {texture: {sprite: item/activity/gui/tab_explore}}
+  gui/activity/tab_explore_on: {texture: {sprite: item/activity/gui/tab_explore_on}}
+  gui/activity/commission_craft: {texture: {sprite: item/activity/gui/commission_craft}}
+  gui/activity/commission_craft_weekly: {texture: {sprite: item/activity/gui/commission_craft_weekly}}
+  gui/activity/commission_gather: {texture: {sprite: item/activity/gui/commission_gather}}
+  gui/activity/commission_gather_weekly: {texture: {sprite: item/activity/gui/commission_gather_weekly}}
+  gui/activity/commission_fish: {texture: {sprite: item/activity/gui/commission_fish}}
+  gui/activity/commission_fish_weekly: {texture: {sprite: item/activity/gui/commission_fish_weekly}}
+  gui/activity/commission_done: {texture: {sprite: item/activity/gui/commission_done}}
+  gui/activity/commission_header: {texture: {sprite: item/activity/gui/commission_header}}
+  gui/activity/commission_header_weekly: {texture: {sprite: item/activity/gui/commission_header_weekly}}
+  gui/activity/commission_clock: {texture: {sprite: item/activity/gui/commission_clock}}
+  gui/activity/ledger: {texture: {sprite: item/activity/gui/ledger}}
+  gui/activity/tournament: {texture: {sprite: item/activity/gui/tournament}}
+  gui/activity/tournament_live: {texture: {sprite: item/activity/gui/tournament_live}}
+  gui/activity/fish_unknown: {texture: {sprite: item/activity/gui/fish_unknown}}
+  gui/activity/medal_gold: {texture: {sprite: item/activity/gui/medal_gold}}
+  gui/activity/medal_silver: {texture: {sprite: item/activity/gui/medal_silver}}
+  gui/activity/medal_bronze: {texture: {sprite: item/activity/gui/medal_bronze}}
+  gui/activity/race_foot: {texture: {sprite: item/activity/gui/race_foot}}
+  gui/activity/race_mount: {texture: {sprite: item/activity/gui/race_mount}}
+  gui/activity/race_any: {texture: {sprite: item/activity/gui/race_any}}
+  gui/activity/arena_1v1: {texture: {sprite: item/activity/gui/arena_1v1}}
+  gui/activity/arena_1v1_on: {texture: {sprite: item/activity/gui/arena_1v1_on}}
+  gui/activity/arena_2v2: {texture: {sprite: item/activity/gui/arena_2v2}}
+  gui/activity/arena_2v2_on: {texture: {sprite: item/activity/gui/arena_2v2_on}}
+  gui/activity/arena_rules: {texture: {sprite: item/activity/gui/arena_rules}}
+  gui/activity/arena_board: {texture: {sprite: item/activity/gui/arena_board}}
+  gui/activity/arena_forfeit: {texture: {sprite: item/activity/gui/arena_forfeit}}
+  gui/activity/rank_0: {texture: {sprite: item/activity/gui/rank_0}}
+  gui/activity/rank_1: {texture: {sprite: item/activity/gui/rank_1}}
+  gui/activity/rank_2: {texture: {sprite: item/activity/gui/rank_2}}
+  gui/activity/rank_3: {texture: {sprite: item/activity/gui/rank_3}}
+  gui/activity/explore_pois: {texture: {sprite: item/activity/gui/explore_pois}}
+  gui/activity/explore_zones: {texture: {sprite: item/activity/gui/explore_zones}}
+  gui/activity/explore_lore: {texture: {sprite: item/activity/gui/explore_lore}}
+  gui/activity/explore_done: {texture: {sprite: item/activity/gui/explore_done}}
+  gui/activity/explore_bonus: {texture: {sprite: item/activity/gui/explore_bonus}}
+  currency/artisan_seal_small: {texture: {sprite: item/activity/currency/artisan_seal_small}}
+  currency/artisan_seal_medium: {texture: {sprite: item/activity/currency/artisan_seal_medium}}
+  currency/artisan_seal_large: {texture: {sprite: item/activity/currency/artisan_seal_large}}
+  activity/festival_fishing_rod: {texture: {sprite: item/activity/festival_fishing_rod}, type: handheld_rod}

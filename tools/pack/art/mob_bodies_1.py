@@ -70,9 +70,10 @@ def rings(base_dark, base_mid, base_lit):
 
 
 # ============================================================================================ rusted_logger (S + P)
-def rusted_logger_shell():
-    s = Shell("rusted_logger", "Rusted logger (Rustwood, zombie): rust-stained canvas work coat, iron-bark scabs\n"
-              "creeping over both shoulders, leather gloves and belt, patched canvas trousers, hobnail boots.")
+def rusted_logger_shell(ident="rusted_logger", veteran=False):
+    s = Shell(ident, "Rusted logger (Rustwood, zombie): rust-stained canvas work coat, iron-bark scabs\n"
+              "creeping over both shoulders, leather gloves and belt, patched canvas trousers, hobnail boots."
+              + ("\nVeteran: verdigris blooming through the rust, a brass name plate on the chest (twenty years)." if veteran else ""))
     C = ["parch.1", "parch.2", "parch.3"]         # canvas dark / base / lit
     stain = lambda x, y: "rust.1" if (x * 2 + y) % 7 == 0 and y > 2 else None  # noqa: E731
 
@@ -192,6 +193,19 @@ def rusted_logger_shell():
     for face in ("right", "front", "left", "back"):
         s.face("humanoid_leggings", "leg", face, trouser(face))
     s.face("humanoid_leggings", "leg", "top", lambda x, y, w, h: "dye_ochre.1")
+    if veteran:
+        for layer, g in s.grid.items():
+            for row in g:
+                for i, r in enumerate(row):
+                    if r == "rust.1":
+                        row[i] = "cyan.1"                               # verdigris bloom
+                    elif r == "rust.2":
+                        row[i] = "cyan.2"
+        # brass name plate over the chest pocket (body front starts at u 20, v 20)
+        g = s.grid["humanoid"]
+        for x in (25, 26):
+            g[23][x] = "bronze.3"
+            g[24][x] = "bronze.1"
     return s
 
 
@@ -246,9 +260,6 @@ def logger_head(ident="rusted_logger_head", veteran=False):
         if f == "down":
             return None
         if f == "up":
-            ring = min(x, y, w - 1 - x, h - 1 - y)
-            if veteran and ring >= 3:
-                return "bronze.3" if (x + y) % 2 == 0 else "bronze.2"
             a, c = x % 3 == 1, y % 3 == 1
             return "ink.2" if a and c else ("rust.0" if a or c else ("rust.2" if (x // 3 + y // 3) % 2 else "rust.1"))
         if y == h - 1:
@@ -423,7 +434,7 @@ def rust_golem():
                   rot=("z", ang, (x0 + 1.5, 24, 7.5)), name=f"branch{side}", key="branch")
         # root arms: hanging from the shoulders to the ground, splayed root fingers
         for side, x0 in enumerate((-1.5, 13.5)):
-            a = arms if arms is not None else -45
+            a = arms if arms is not None else 45                     # +x rotation swings a hanging arm forward
             if arms is not None and side == 1:
                 a = -arms
             piv = (x0 + 2, 25, 8)
@@ -486,7 +497,7 @@ def old_ram_horns():
             return "parch.3" if (x + y) % 2 == 0 and y % 2 == 1 else "parch.2" if y % 2 == 1 else "parch.3"
         return f
 
-    # left horn (wearer's left = model +x after the display flip? the part is symmetric except the crack side)
+    # segments of the right horn (model +X = the body's right: item displays turn the model 180 degrees), mirrored
     segs = [  # (from, to): root -> sweep back/out -> down -> forward -> tip
         ((9.0, 8.5, 6.5), (12.0, 12.0, 10.0)),
         ((11.0, 9.5, 9.0), (14.5, 13.0, 13.0)),
@@ -497,13 +508,13 @@ def old_ram_horns():
     ]
     for side in (0, 1):
         for i, (fr, to) in enumerate(segs):
-            paint = horn(cracked=side == 0 and i in (1, 2))
+            paint = horn(cracked=side == 1 and i in (1, 2))          # side 1 = model -X = the ram's left
             if side == 1:                                            # mirror across x = 8
                 fr, to = (16 - to[0], fr[1], fr[2]), (16 - fr[0], to[1], to[2])
             b.box(fr, to, paint, name=f"horn{side}_{i}", key=f"horn{side}_{i}")
     # the chime caught in the cracked horn: a short cord and a small gold bell below the curl
-    b.box((13.5, 1.0, 11.25), (14.0, 2.5, 11.75), flat("ink.2"), name="cord")
-    b.box((12.75, -1.0, 10.5), (14.75, 1.0, 12.5), over(shade(["gold.2", "gold.3", "gold.4"]), {
+    b.box((2.0, 1.0, 11.25), (2.5, 2.5, 11.75), flat("ink.2"), name="cord")
+    b.box((1.25, -1.0, 10.5), (3.25, 1.0, 12.5), over(shade(["gold.2", "gold.3", "gold.4"]), {
         "north": pts({(0, 1): "gold.1", (1, 1): "gold.1"})}), name="bell")
     return b
 
@@ -536,9 +547,14 @@ WEAPONS = {
 }
 
 
+def all_weapons():
+    import mob_bodies_1_shells as sh
+    return {**WEAPONS, "scarecrow_pitchfork": sh.pitchfork_rows(), **sh.longbow_frames()}
+
+
 def write_weapons():
     WEAPON_SPRITES.mkdir(parents=True, exist_ok=True)
-    for name, (note, keys, rows) in WEAPONS.items():
+    for name, (note, keys, rows) in all_weapons().items():
         used = sorted({c for r in rows for c in r if c != "."})
         lines = [f"# mob/{name} - " + note.splitlines()[0], *[f"# {l}" for l in note.splitlines()[1:]],
                  "# Generated by tools/pack/art/mob_bodies_1.py (hand-drawn rows); edit there and re-run.", "keys:"]
@@ -550,15 +566,21 @@ def write_weapons():
 
 # ============================================================================================ main
 def bodies():
-    return [rusted_logger_bark(), rust_golem(), old_ram_fleece(), old_ram_horns()]
+    import mob_bodies_1_rigs as rigs
+    import mob_bodies_1_shells as sh
+    return [rusted_logger_bark(), rust_golem(), old_ram_fleece(), old_ram_horns()] + rigs.rigs() + sh.parts()
 
 
 def heads():
-    return {"rusted_logger": logger_head()}
+    import mob_bodies_1_shells as sh
+    return {"rusted_logger": logger_head(), "logger_veteran": logger_head("logger_veteran_head", veteran=True),
+            **sh.heads()}
 
 
 def shells():
-    return [rusted_logger_shell(), cog_hound_coat()]
+    import mob_bodies_1_shells as sh
+    return [rusted_logger_shell(), rusted_logger_shell("logger_veteran", veteran=True), cog_hound_coat(),
+            cog_hound_coat("cog_hound_soot", soot=True)] + sh.shells()
 
 
 HEADER = """Mob bodies batch 1 (docs/modules/mob_bodies.md §5.1-5.2): 3D rig parts, 3D heads and new hand models.
@@ -586,15 +608,22 @@ def main(argv=None):
     # hand models: flat handheld sprites appended to the same declaration
     write_weapons()
     with ITEMS.open("a", encoding="utf-8") as f:
-        for name in WEAPONS:
+        for name in all_weapons():
+            if name.startswith("rust_longbow"):
+                continue
             f.write(f"  mob/{name}: {{type: handheld, texture: {{sprite: item/mob/{name}}}}}\n")
+        f.write("  mob/rust_longbow:\n    type: bow\n    texture: {sprite: item/mob/rust_longbow}\n    pulling:\n"
+                + "".join(f"      - {{sprite: item/mob/rust_longbow_pulling_{i}}}\n" for i in range(3)))
     mb.write_shells(ss, EQUIP, EQUIP_HEADER)
     if not a.no_preview:
-        mb.body_sheet(bs, PREV / "bodies.png")
+        for old in PREV.glob("bodies*.png"):
+            old.unlink()
+        for i in range(0, len(bs), 4):
+            mb.body_sheet(bs[i:i + 4], PREV / f"bodies_{i // 4 + 1}.png")
         mb.body_sheet(list(hs.values()), PREV / "heads.png", scale=14, size=(200, 200))
         mb.humanoid_sheet([s for s in ss if "humanoid" in s.grid], pal, hs, PREV / "shells.png")
         mb.wolf_sheet([s for s in ss if "wolf_body" in s.grid], pal, PREV / "coats.png")
-    print(f"wrote {len(all_bodies)} models, {len(ss)} shells, {len(WEAPONS)} hand models")
+    print(f"wrote {len(all_bodies)} models, {len(ss)} shells, {len(all_weapons())} hand sprites")
     return 0
 
 

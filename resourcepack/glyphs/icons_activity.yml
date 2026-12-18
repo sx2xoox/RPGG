@@ -1,0 +1,5 @@
+# Activity module inline icons (font resona:icons, same sizes as glyphs/icons_ui.yml).
+# Sprite drawn by tools/pack/art/activity_icons.py.
+font: icons
+glyphs:
+  icon.currency.artisan_seal: {sprite: icon/currency/artisan_seal, ascent: 7, variants: {dlg3: {ascent: 9}}}

@@ -4,5 +4,18 @@ equipment:
   mob_rusted_logger:
     humanoid: {sprite: equipment/mob_rusted_logger}
     humanoid_leggings: {sprite: equipment/mob_rusted_logger_legs}
+  mob_logger_veteran:
+    humanoid: {sprite: equipment/mob_logger_veteran}
+    humanoid_leggings: {sprite: equipment/mob_logger_veteran_legs}
   mob_cog_hound:
     wolf_body: {sprite: equipment/mob_cog_hound_wolf}
+  mob_cog_hound_soot:
+    wolf_body: {sprite: equipment/mob_cog_hound_soot_wolf}
+  mob_scarecrow:
+    humanoid: {sprite: equipment/mob_scarecrow}
+    humanoid_leggings: {sprite: equipment/mob_scarecrow_legs}
+  mob_logger_foreman:
+    humanoid: {sprite: equipment/mob_logger_foreman}
+    humanoid_leggings: {sprite: equipment/mob_logger_foreman_legs}
+  mob_rust_sentry:
+    humanoid: {sprite: equipment/mob_rust_sentry}

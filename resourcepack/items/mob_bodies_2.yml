@@ -1,0 +1,90 @@
+# Mob bodies batch 2 (docs/modules/mob_bodies.md §5.3-5.4). Written by tools/pack/art/mob_bodies_2.py: edit there.
+# P parts (mob_bodies_2_parts.py) carry tintindex 0 + the custom_model_data tint (rig hurt tint). 3D heads (mob_bodies_2_heads.py)
+# are worn in the mob head slot: content equipment {head: {material: <carrier>, model: mob_body/<name>}}. Hand models
+# mob/<name> (mob_bodies_2_hands.py) use the vanilla handheld pose like items/mob.yml.
+items:
+  mob_body/orvin_ice:            # Silent King Orvin: asymmetric ice cluster grown from the right shoulder
+    type: model
+    model: mob_body/orvin_ice
+    textures: {"0": {png: item/mob_body/orvin_ice.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pack_alpha_collar:            # pack alpha: trap-chain collar with one gold ring
+    type: model
+    model: mob_body/pack_alpha_collar
+    textures: {"0": {png: item/mob_body/pack_alpha_collar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/waterbearer_yoke:            # dune ghoul waterbearer: shoulder yoke with two leaking buckets
+    type: model
+    model: mob_body/waterbearer_yoke
+    textures: {"0": {png: item/mob_body/waterbearer_yoke.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_mask:            # snow stalker: bark mask tied on the rump, looking backwards
+    type: model
+    model: mob_body/snow_stalker_mask
+    textures: {"0": {png: item/mob_body/snow_stalker_mask.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_mane:            # snow stalker: long grey mane down the back
+    type: model
+    model: mob_body/snow_stalker_mane
+    textures: {"0": {png: item/mob_body/snow_stalker_mane.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_mane_elder:            # snow stalker: long grey mane down the back (elder, paler)
+    type: model
+    model: mob_body/snow_stalker_mane_elder
+    textures: {"0": {png: item/mob_body/snow_stalker_mane_elder.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_horns:            # frosthorn goat: straight ice horns, ice goatee
+    type: model
+    model: mob_body/frosthorn_horns
+    textures: {"0": {png: item/mob_body/frosthorn_horns.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_horns_screamer:            # frosthorn goat: straight ice horns, ice goatee, swollen throat sac (screamer)
+    type: model
+    model: mob_body/frosthorn_horns_screamer
+    textures: {"0": {png: item/mob_body/frosthorn_horns_screamer.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/old_horn_horn:            # rare old horn: one huge curled stone horn, broken stump, long white beard
+    type: model
+    model: mob_body/old_horn_horn
+    textures: {"0": {png: item/mob_body/old_horn_horn.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/old_horn_banner:            # rare old horn: torn Bellwarden banner tied to the back
+    type: model
+    model: mob_body/old_horn_banner
+    textures: {"0": {png: item/mob_body/old_horn_banner.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_wrap_hood:
+    type: model
+    model: mob_body/sand_wrap_hood
+    textures: {"0": {sprite: item/mob_body/sand_wrap_hood}}
+  mob_body/dune_sniper_head:
+    type: model
+    model: mob_body/dune_sniper_head
+    textures: {"0": {sprite: item/mob_body/dune_sniper_head}}
+  mob_body/salt_widow_veil:
+    type: model
+    model: mob_body/salt_widow_veil
+    textures: {"0": {sprite: item/mob_body/salt_widow_veil}}
+  mob_body/hushed_knight_helm:
+    type: model
+    model: mob_body/hushed_knight_helm
+    textures: {"0": {sprite: item/mob_body/hushed_knight_helm}}
+  mob_body/hushed_captain_helm:
+    type: model
+    model: mob_body/hushed_captain_helm
+    textures: {"0": {sprite: item/mob_body/hushed_captain_helm}}
+  mob_body/orvin_helm:
+    type: model
+    model: mob_body/orvin_helm
+    textures: {"0": {sprite: item/mob_body/orvin_helm}}
+  mob_body/chorister_head:
+    type: model
+    model: mob_body/chorister_head
+    textures: {"0": {sprite: item/mob_body/chorister_head}}
+  mob_body/frost_pilgrim_hood:
+    type: model
+    model: mob_body/frost_pilgrim_hood
+    textures: {"0": {sprite: item/mob_body/frost_pilgrim_hood}}
+  mob/empty_waterskin: {type: handheld, texture: {sprite: item/mob_body/empty_waterskin}}
+  mob/frozen_hymnal: {type: handheld, texture: {sprite: item/mob_body/frozen_hymnal}}
+  mob/pilgrim_staff: {type: handheld, texture: {sprite: item/mob_body/pilgrim_staff}}

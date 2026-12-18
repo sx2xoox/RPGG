@@ -1447,6 +1447,18 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 팩에서 바꾸면 모든 지역의 같은 몸체가 한꺼번에 바뀌므로 해법이 아니다. 지역 구분을 더 내려면 콘텐츠 `equipment.head` / `main_hand` 에 지역 모델
 (예: `mob/rust_cog_helm`, `mob/sand_wrap_hood`, `mob/frost_pilgrim_hood`, `mob/soot_bell_hood`, `mob/miner_lamp_helm`)을 지정하고 아트가 그 이름으로 그린다.
 
+### 원본 몬스터 몸체 — 공용 도구와 규칙 (mob_bodies 배치 1, 전체 계획 `docs/modules/mob_bodies.md`)
+| 위치 | 내용 |
+|---|---|
+| `tools/pack/art/mob_bodies_common.py` | `Body`(3D 리그 부품·3D 머리·손, `cosmetic_models.Creature` 문법: 발 y=0, 앞 −Z, x 중심 8), `Shell`(64×32 장비 층 `humanoid`·`humanoid_leggings`·`wings`·`wolf_body`), 쓰기(`write_bodies`·`write_shells`), 미리보기(`body_sheet`·`humanoid_sheet`·`wolf_sheet`). 배치 생성기는 import 만 한다 |
+| `tools/pack/art/mob_bodies_1.py` (+ `_rigs.py`, `_shells.py`) | 들판·녹슨 숲. 실행하면 `models/mob_body/*`, `textures/item/mob_body/*`, `sprites/equipment/mob_*`, `sprites/item/mob/*`(새 손 모델), `items/mob_bodies_1.yml`, `equipment/mob_bodies_1.yml`, 미리보기 `resourcepack/build/previews/mob_bodies/1/` |
+
+- **피격 틴트.** 숨긴 몸(R)은 바닐라 붉은 피격 색이 없다. `Body` 는 모든 면에 `tintindex 0`, 아이템 선언에 `custom_model_data` 색 틴트(기본 흰색)를 붙이고, 리그가 5틱 동안 `0xFF7070` 을 준다. 그래서 리그 부품 텍스처는 흰 틴트 = 원래 색으로 칠한다(따로 밝게 보정하지 않는다).
+- **방향.** 아이템 디스플레이는 모델을 180° 돌려 그린다: 모델 −Z = 몸 앞, 모델 **+X = 몸 오른쪽**. 비대칭(오른팔·왼뿔)은 이 기준으로 놓는다.
+- **크기.** 리그 몸은 게임 속 최종 크기로 그린다(16단위 = 1블록, 바닐라 몹과 같은 텍셀 밀도). 콘텐츠 부품 `scale` = 1 / 콘텐츠 `scale`, `at` 높이 = (8 − 발 y) × scale / 16. 변종(09)은 원본과 같은 `scale` 을 써서 콘텐츠 크기 차이만큼 커진다. 좌표 범위(−16..32)를 넘는 큰 몸(거상)은 발을 y = −8 에 둔다.
+- **머리 따라 도는 부품.** 바닐라 머리 위 부품(뿔·관)은 `neck: [오른쪽, 높이, 앞]` 을 준다 — 기반의 머리 yaw·pitch 로 그 점을 돌아간다(숫양 뿔: 염소 머리 축 `[0, 0.625, 0]`).
+- **반투명 몸.** 점액처럼 속이 비치는 몸은 팔레트 알파(`rust.3@140`)로 껍질을 칠하고 불투명 심을 안에 둔다(아이템은 반투명 시트로 그려진다).
+
 ## 16. 바닐라 GUI 리스킨 — 나머지 화면 (vanilla-rest, 구현 완료)
 
 원본: `tools/pack/gen/vanilla_stations.py`(작업대 10종 + 부속 스프라이트), `tools/pack/gen/vanilla_panels.py`(창작 인벤토리·
@@ -1671,8 +1683,11 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 
 ### 17.9 아트 디렉터 재검수 (uiux critique 2)
 새 실제 클라이언트 캡처: `resourcepack/build/screens/uiux_ad2/b_1280_g2/`(89장, 메뉴 26종 + 자체 화면 + 진행도 6종),
-`cs_1280_g2/`·`cs_1280_g3/`(`/rpgselect` 로 캐릭터 선택 → 직업 목록 2쪽 → 상세 → 생성 확인, 그리고 고친 메뉴 재확인), `b_1920_g3/`(1920×1080 GUI 3).
-새 계정은 이제 접속하자마자 연락선 도착 대화(HUD 대화)로 들어가므로, 직업 선택 화면은 `/rpgselect` 로 다시 연다(검수 스크립트 주의).
+`cs_1280_g3/`(24장, 1280×720 GUI 3 — `/rpgselect` 로 캐릭터 선택 → 직업 목록 2쪽 → 상세 → 생성 확인, 그리고 고친 메뉴 재확인),
+`cs2_1280_g2/01_select.png`(GUI 2 캐릭터 선택), `s_1920_g3/`(1920×1080 GUI 3, 전직 · 일지 · 상점까지 — 이후 클라이언트가 메모리 부족으로 죽음).
+검수 스크립트 주의: 새 계정은 접속하자마자 연락선 도착 대화(HUD 대화)로 들어가므로 직업 선택 화면은 `/rpgselect` 로 다시 연다.
+캐릭터 선택의 빈 슬롯 카드는 오른쪽(열 5–8) — 왼쪽 카드(열 0–3)를 두 번 누르면 그 캐릭터로 바로 들어간다. 테스트 계정이 예전 스폰
+자리(허브 재생성 뒤 허공)에서 떨어져 죽은 채 접속할 수 있으니, 시작할 때 "Respawn" 을 누르고 `spreadplayers 16 12 0 48 false <이름>` 으로 땅에 세운다.
 
 | 결함 | 고친 것 |
 |---|---|

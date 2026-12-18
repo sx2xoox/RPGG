@@ -61,14 +61,16 @@ def goto(x, z):
 
 NEAR_MOB = "@e[type=!player,type=!item_display,type=!interaction,type=!text_display,type=!block_display,type=!mannequin,distance=..40,sort=nearest,limit=1]"
 NEAR_HIT = "@e[type=interaction,distance=..40,sort=nearest,limit=1]"
+NEAR_HIT_CLOSE = "@e[type=interaction,distance=..4,sort=nearest,limit=1]"
 NEAR_DISPLAY = "@e[type=item_display,distance=..40,sort=nearest,limit=1]"
 
 
-def hit_mob(times=4):
+def hit_mob(times=4, sel=NEAR_MOB):
     steps = [{"server": [me("effect give @e[type=!player,distance=..40] slowness 20 6 true")]}]
     for _ in range(times):
-        steps += [{"server": [f"execute as {{player}} at @s as {NEAR_MOB} at @s run tp {{player}} ^ ^ ^2.2",
-                              aim(NEAR_MOB, "eyes")]},
+        # `rotated ~ 0`: a mob looking down would put the player into the ground with ^ ^ ^
+        steps += [{"server": [f"execute as {{player}} at @s as {sel} at @s rotated ~ 0 run tp {{player}} ^ ^ ^2.2",
+                              aim(sel, "eyes")]},
                   {"wait": 0.5}, {"click": "left"}, {"wait": 0.9}]
     return steps
 
@@ -156,8 +158,10 @@ def treasure():
          {"server": [me("tp @s ~ ~ ~6.5 0 60")]}, {"wait": 2.5}, *shot("map_near_site", clear=False),
          {"keystate": {"key": "shift", "state": "down"}}, {"wait": 0.4}, {"click": "right"}, {"wait": 1.2},
          *shot("map_digging", clear=False), {"wait": 2.4}, {"keystate": {"key": "shift", "state": "up"}},
-         {"wait": 1.5}, {"look": [0, 30]}, *shot("map_chest", clear=False), {"wait": 2},
-         *shot("map_chest_loot", clear=False), *chat_shot("map_dig_chat"),
+         {"wait": 1.5}, {"look": [0, 30]}, *shot("map_chest", clear=False), {"wait": 1},
+         # the chest opens on a right-click on its hitbox: loot drops, the claim line goes to chat
+         {"server": [aim("@e[type=interaction,distance=..7,sort=nearest,limit=1]", "eyes")]}, {"wait": 0.8},
+         {"click": "right"}, {"wait": 1.5}, *shot("map_chest_loot", clear=False), *chat_shot("map_dig_chat"),
          {"server": [me("rpgmob killall 30"), "clear {player}", "rpgitem give {player} whip_fields 8"]}]
     return s
 
@@ -172,14 +176,18 @@ def puzzles(skip=()):
           {"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 4},
           {"server": [me("tp @s ~ ~3 ~4 facing ~ ~1 ~-10")]}, {"wait": 1.5}, *shot("bells_overview"),
           {"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 1.5},
-          {"server": [me("tp @s ~ ~ ~-2.2 facing ~ ~0.7 ~-4")]}, {"wait": 1}, {"click": "right"}, {"wait": 1.5},
+          {"server": [me("tp @s ~ ~ ~-2.2")]}, {"wait": 0.6}, {"server": [aim(NEAR_HIT_CLOSE, "eyes")]},
+          {"wait": 0.8}, {"click": "right"}, {"wait": 1.5},
           {"server": [me("tp @s ~ ~2 ~3 facing ~ ~-1 ~-12")]}, {"wait": 0.8}, *shot("bells_song_playing", clear=False),
           {"wait": 6}]
     for i, b in enumerate(order):
         bx, bz = bells[b]
         s += [{"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 1.3},
-              {"server": [me(f"tp @s ~{bx * 0.8:.2f} ~ ~{bz * 0.8 - 6:.2f} facing ~{bx:.2f} ~1.6 ~{bz - 6:.2f}")]},
-              {"wait": 1}, {"click": "right"}, {"wait": 1.2}]
+              {"server": [me(f"tp @s ~{bx * 0.8:.2f} ~ ~{bz * 0.8 - 6:.2f}")]}, {"wait": 0.6},
+              {"server": [aim(NEAR_HIT_CLOSE, "eyes")]}, {"wait": 0.8}]
+        if i == 0:
+            s += shot("bells_aim", clear=False)
+        s += [{"click": "right"}, {"wait": 1.2}]
         if i == 1:
             s += shot("bells_struck", clear=False)
     s += [{"wait": 1.5}, {"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 1},
@@ -217,8 +225,11 @@ def puzzles(skip=()):
           {"server": [me("tp @s ~ ~7 ~4 facing ~ ~-1 ~-8")]}, {"wait": 1.5}, *shot("beam_overview")]
     for i, (mx, mz) in enumerate(mirrors):
         s += [{"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 1.3},
-              {"server": [me(f"tp @s ~{mx + 1.6:.1f} ~ ~{mz - 6 + 1.6:.1f} facing ~{mx:.1f} ~0.8 ~{mz - 6:.1f}")]},
-              {"wait": 1}, {"click": "right"}, {"wait": 1.2}]
+              {"server": [me(f"tp @s ~{mx + 1.6:.1f} ~ ~{mz - 6 + 1.6:.1f}")]}, {"wait": 0.6},
+              {"server": [aim(NEAR_HIT_CLOSE, "eyes")]}, {"wait": 0.8}]
+        if i == 0:
+            s += shot("beam_aim", clear=False)
+        s += [{"click": "right"}, {"wait": 1.2}]
         if i == 0:
             s += [{"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 1.2},
                   {"server": [me("tp @s ~ ~7 ~4 facing ~ ~-1 ~-8")]}, {"wait": 1.2}, *shot("beam_one_flip")]
@@ -226,6 +237,21 @@ def puzzles(skip=()):
           {"server": [me("tp @s ~ ~7 ~4 facing ~ ~-1 ~-8")]}, {"wait": 1}, *shot("beam_solved", clear=False),
           *chat_shot("beam_solved_chat"), {"server": ["gamemode survival {player}"]}]
     return s
+
+
+WHITE_VARIANT = "@e[team=resona_adv_white,distance=..40,sort=nearest,limit=1]"
+
+
+def variant_kill():
+    """Kill the white echo rat: real whip hits (it glows, so it is on the resona_adv_white team), then the rest of
+    its health as player damage so the kill is the player's (14 whip hits did not finish a level-30 rat)."""
+    return [{"server": [me("rpgmob killall 30"), "rpgclass setlevel {player} 30", "clear {player}",
+                        "rpgitem give {player} whip_fields 30"]}, {"key": "1"},
+            {"chat": "/rpgadv variant spawn echo_rat_white"}, {"wait": 0.8}, *hit_mob(4, WHITE_VARIANT),
+            *shot("variant_kill_hit", clear=False),
+            {"server": [f"damage {WHITE_VARIANT} 100000 minecraft:player_attack by {{player}}"]}, {"wait": 1.5},
+            {"look": [0, 40]}, *shot("variant_kill_drop", clear=False), *chat_shot("variant_kill_chat"),
+            {"server": [me("rpgmob killall 30")]}]
 
 
 def variants():
@@ -247,9 +273,7 @@ def variants():
          {"server": [me("rpgmob killall 30")]}, {"wait": 0.5},
          # kill a colour variant for the codex / journal / drop
          {"server": ["rpgclass setlevel {player} 30", "clear {player}", "rpgitem give {player} whip_fields 30"]},
-         {"chat": "/rpgadv variant spawn echo_rat_white"}, {"wait": 0.5}, *hit_mob(14), {"wait": 1.5},
-         *shot("variant_kill_drop", clear=False), *chat_shot("variant_kill_chat"),
-         {"server": [me("rpgmob killall 30")]}]
+         *variant_kill()]
     # rustwood: soot hound (black wolf) and verdigris ooze
     s += [goto(*RUSTWOOD), {"wait": 3}, {"wait_world": 60}, {"look": [0, 15]},
           {"server": [me("rpgmob spawn cog_hound 16")]}, {"wait": 0.3}, {"server": [me("tp @s ~ ~ ~ ~45 12")]},
@@ -280,6 +304,10 @@ def journal(tag):
 
 def build(name, part, join):
     steps = setup()
+    if part == "retest3":
+        # fourth pass: chest opening, bells and mirrors aimed at their hitboxes from the eyes
+        steps += treasure() + puzzles(skip=("plates",)) + [goto(FIELDS[0] + 20, FIELDS[1] - 40), {"wait": 3},
+                                                         {"wait_world": 60}, *variant_kill()] + journal("after")
     if part == "retest2":
         # third pass: the shard fall passed in retest; the client was OOM-killed during the invasion
         steps += events(skip=("shard", "caravan", "merchant")) + treasure() + puzzles(skip=("plates",)) + variants() + journal("after")

@@ -22,6 +22,7 @@ items:
   gui/feature/character_select: {texture: {gen: gui/feature/character_select}}
   gui/feature/collection: {texture: {gen: gui/feature/collection}}
   gui/feature/wardrobe: {texture: {gen: gui/feature/wardrobe}}
+  gui/feature/activities: {texture: {gen: gui/feature/activities}}
   gui/feature/forge_enhance: {texture: {gen: gui/feature/forge_enhance}}
   gui/feature/forge_gems: {texture: {gen: gui/feature/forge_gems}}
   gui/feature/forge_reforge: {texture: {gen: gui/feature/forge_reforge}}

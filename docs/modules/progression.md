@@ -44,7 +44,7 @@
   분류마다 단계 하나에 작은 계정 공용 보너스(`codex.bonuses`, 분류 합계 상한 cap). `StatProvider`.
 - **물건**: 처음 손에 넣을 때 기록(COLLECT, SHOP_BUY, MARKET_BUY 와 접속·도감 열 때 소지품 검사). `codex.item-categories` 분류만 센다. 분류별 완성도(%, 내림).
 - **장소**: 지역(REACH zone)·명소(REACH `poi:<id>`). 접속 때 zone 모듈이 기억하는 발견 기록도 가져온다. 숨은 명소는 찾기 전까지 목록에 없다.
-- **이야기**: `type: lore` 항목. 해금 경로 `unlocks`: `poi`, `zone`, `flag`(대화 깃발 값 ≥ min), `quest`(완료), `item`(획득), `kill`(처치 ≥ min), `talk`(대화). 명소 콘텐츠의 `codex:` 가 이야기 id 를 가리키면 그 명소 발견으로도 열린다.
+- **이야기**: `type: lore` 항목. 해금 경로 `unlocks`: `poi`, `zone`, `flag`(대화 깃발 값 ≥ min, `eq` 를 주면 값이 정확히 같을 때만 — 퀘스트 선택값마다 한 편: `codex/lore_choices.yml`), `quest`(완료), `item`(획득), `kill`(처치 ≥ min), `talk`(대화). 명소 콘텐츠의 `codex:` 가 이야기 id 를 가리키면 그 명소 발견으로도 열린다.
   깃발은 대화 중이거나 대화를 끝낸 지 20초 안 된 플레이어만 `flag-check-ticks` 마다 확인한다(그리고 접속 때 한 번).
   긴 글은 화면 프레임워크의 `DialogueScreen` 으로 넘겨 쪽 나누기를 맡긴다(Paper Dialog API 사용 안 함).
 

@@ -1,0 +1,7 @@
+# Activity menu background (font resona:menu_activity, whole 6-row chest GUI, ascent 13 like menu.yml).
+# Drawn by tools/pack/gen/activity.py; slot positions follow gg.resona.activity.menu.ActivityMenu.
+# A separate font keeps the code points of the shared menu font unchanged.
+font: menu_activity
+defaults: {ascent: 13}
+glyphs:
+  menu.bg.activity: {gen: menu/activity}

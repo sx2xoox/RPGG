@@ -42,9 +42,10 @@ dune_ghoul:
   damage: 1.0
   codex: undead
   equipment:
-    chest: {material: leather_chestplate, dye: "#d8c08a"}
-    legs: {material: leather_leggings, dye: "#c2a66b"}
-    head: {material: leather_helmet, dye: "#e5d3a1"}
+    chest: {material: leather_chestplate, dye: "#d8c08a", asset: mob_dune_ghoul}
+    legs: {material: leather_leggings, dye: "#c2a66b", asset: mob_dune_ghoul}
+    head: {material: leather_helmet, dye: "#e5d3a1", model: mob_body/sand_wrap_hood}
+    off_hand: {material: leather, model: mob/empty_waterskin}
   resist: {fire: 0.8}
   loot: zone_dunes_normal
   lore:
@@ -77,6 +78,8 @@ glass_jackal:
   speed: 1.25
   aggro: 12
   codex: beast
+  equipment:
+    body: {material: wolf_armor, asset: mob_glass_jackal}
   loot: zone_dunes_normal
   lore:
     - "털 끝에 유리 가루가 맺혀 있다. 쓰다듬으려던 상회 견습생 손이 아직 성치 않다. 서넛이 함께 다닌다."
@@ -91,7 +94,9 @@ dune_sniper:
   codex: undead
   equipment:
     main_hand: {material: bow, model: mob/glass_bow}
-    head: {material: leather_helmet, dye: "#d8c08a"}
+    head: {material: leather_helmet, dye: "#d8c08a", model: mob_body/dune_sniper_head}
+    chest: {material: leather_chestplate, dye: "#d8c08a", asset: mob_dune_sniper}
+    legs: {material: leather_leggings, dye: "#c2a66b", asset: mob_dune_sniper}
   loot: zone_dunes_normal
   abilities:
     - {id: triple_shot, type: projectile_volley, projectile: arrow, count: 3, spread: 18, speed: 1.6, cooldown: 10, cast: 1.0, coefficient: 0.8, range: [6, 24]}

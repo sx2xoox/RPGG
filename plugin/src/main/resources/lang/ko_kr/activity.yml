@@ -228,7 +228,7 @@ activity:
     race:
       zone: "<c:muted><zone> · <mode></c:muted>"
       shape: "<c:muted>관문 <count>개 · <laps>바퀴</c:muted>"
-      medals: "<c:gold>금 <gold></c:gold> <c:dim>·</c:dim> <c:secondary>은 <silver></c:secondary> <c:dim>·</c:dim> <c:warning>동 <bronze></c:warning>"
+      medals: "<c:gold>금 <t_gold></c:gold> <c:dim>·</c:dim> <c:secondary>은 <t_silver></c:secondary> <c:dim>·</c:dim> <c:warning>동 <t_bronze></c:warning>"
       best: "<c:muted>내 기록</c:muted> <c:text><time></c:text> <medal>"
       best_open: "<c:muted>자유 기록</c:muted> <c:text><time></c:text>"
       never: "<c:dim>아직 달린 적이 없다</c:dim>"

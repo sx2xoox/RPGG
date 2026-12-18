@@ -20,6 +20,23 @@ sys.path.insert(0, str(HERE))
 from armor_worn import Worn, wraps  # noqa: E402
 
 
+def folds(top, keys, hem, length=20):
+    """Cloak back face (10 x 20): `top` rows as drawn, then hanging folds - every fold a lit column, two body
+    columns and a shade column, darkening down the cloak (keys = (lit, base, shade, deep)), then the `hem` rows."""
+    lit, base, shade, deep = keys
+    body = length - len(top) - len(hem)
+    out = list(top)
+    for y in range(body):
+        dark = y >= body * 2 // 3
+        row = ""
+        for x in range(10):
+            c = (x + (1 if y >= body // 2 else 0)) % 4
+            row += {0: base if dark else lit, 1: shade if dark else base, 2: shade if dark else base,
+                    3: deep if dark else shade}[c]
+        out.append(row)
+    return "\n".join(out + list(hem))
+
+
 def rows4(*cols):
     """Join four per-face column lists (12 strings each) into Worn 'outer front inner back' rows."""
     return "\n".join(" ".join(t) for t in zip(*cols))
@@ -95,8 +112,8 @@ mmjm jmjmmmpq mmjm jmmjmmjm
 mmmm mmmmmmmm mmmm mmmmmmmm
 jmjm mjmjmjmj jmjm mjmjmjmj
 """)
-    outer = ["lnnl", "lnnn", "nnnn", "nnnn", "nmnm", "pWnm", "qpmm", "mmmm", "mmmm", "mmjm", "pWqp", "qpqq"]
-    front = ["lnnl", "nnnn", "nnnn", "nnnn", "nmnm", "nWpm", "mqpm", "mmmm", "mmmm", "mjmm", "Wpqp", "pqqq"]
+    outer = ["lnnl", "lnnn", "nnnn", "nnnn", "nmnm", "nmnm", "mmmm", "mmmm", "mmmm", "mmjm", "pWqp", "qpqq"]
+    front = ["lnnl", "nnnn", "nnnn", "nnnn", "nmnm", "nmnm", "mmmm", "mmmm", "mmmm", "mjmm", "Wpqp", "pqqq"]
     inner = ["nnnn", "nnnn", "nmnm", "nmnm", "mmmm", "mmmm", "mmmm", "mmmm", "jmjm", "mjmj", "qpqp", "qqqq"]
     back = ["lnnl", "nnnn", "nnnn", "nmnn", "nmnm", "mmnm", "mmmm", "mmmm", "mmmm", "mjmm", "pqpW", "qqpq"]
     w.arm(top="llll\nlnnl\nlnnl\nnnnn", bottom="mjjm\njmmj\njmmj\nmjjm", sides=rows4(outer, front, inner, back))
@@ -243,28 +260,8 @@ def hushed_captain():
     _knight_body(w, ["1GG2", "2GH2", "GHHE", "GHHE", "2EE2", "2E22"])
     _knight_arm(w)
     _knight_legs(w, sabatons=True)
-    w.wings(back="""
-pqpqpqpqpq
-qrqrqrqrqr
-abaabaabab
-abaabaabab
-babbabbaba
-abaabaabab
-bbcbbcbbcb
-abaabaabab
-bcbbcbbcbb
-bbcbbcbbcb
-bcbcbcbcbc
-cbccbccbcc
-bcbcbcbcbc
-cbccbccbcc
-cccdccdccd
-cdccdccdcc
-dcddcddcdd
-cdzdcdzdcd
-zxzzxzzxzz
-x.x.zx.x.z
-""")
+    w.wings(back=folds(["pqpqpqpqpq", "qrqrqrqrqr"], ("a", "b", "c", "d"),
+                       ["cdzdcdzdcd", "zxzzxzzxzz", "x.x.zx.x.z"]))
     return w
 
 
@@ -290,28 +287,8 @@ xzxz zxzzxzzx zxzx zxzzxzzx
 """)
     _knight_arm(w, trim="G")
     _knight_legs(w, sabatons=True)
-    w.wings(back="""
-GHGHGHGHGH
-vuvvuvvuvu
-vuvvuvvuvu
-uvuuvuuvuu
-vuvvuvvuvu
-uuvuuvuuvu
-vutvutvutv
-uuuuuuuuuu
-utuutuutuu
-uutuutuutu
-tututututu
-tuttuttutt
-tutttuttut
-ttsttsttst
-tstt.ttstt
-stst.tsts.
-zxz..zxzx.
-x.x..x.x..
-x....x....
-..........
-""")
+    w.wings(back=folds(["GHGHGHGHGH"], ("v", "u", "t", "s"),
+                       ["tstt.ttstt", "stst.tsts.", "zxz..zxzx.", "x.x..x.x..", "x....x....", ".........."]))
     return w
 
 
@@ -377,16 +354,16 @@ pPpP PpPqPpPp PpPp PpPpPpPp
 7887 78877887 7887 78877887
 8888 88888888 8888 88888888
 """)
-    o = ["wWww", "6w66", "6666", "7667", "6666", "6766", "6766", "7777", "7877", "ghgh", "hjhj", "jhjh"]
-    f = ["wwWw", "66w6", "6666", "7667", "6666", "6676", "6676", "7777", "7787", "hghg", "jhjh", "hjhj"]
+    o = ["wWww", "6w66", "6666", "7667", "6666", "6766", "6766", "7777", "7877", "gggg", "hhgh", "jhhj"]
+    f = ["wwWw", "66w6", "6666", "7667", "6666", "6676", "6676", "7777", "7787", "gggg", "hghh", "jhhj"]
     i = ["6666", "6666", "7777", "7777", "7777", "7777", "7777", "7887", "8888", "hhhh", "jjjj", "jjjj"]
-    b = ["wWww", "6w66", "6666", "7667", "6666", "6766", "6766", "7777", "7877", "ghgh", "hjhj", "jhjh"]
+    b = ["wWww", "6w66", "6666", "7667", "6666", "6766", "6766", "7777", "7877", "gggg", "hhhh", "jjjj"]
     w.arm(top="wWww\nwwWw\nWwww\nwwwW", bottom="jhhj\nhjjh\nhjjh\njhhj", sides=rows4(o, f, i, b))
     w.waist(sides="\n".join(["7777 77777777 7777 77777777"] * 12))
-    lo = ["7777", "7677", "7777", "7767", "7777", "7877", "8787", "LMLM", "pPpP", "MLML", "PpPp", "NMNM"]
-    lf = ["7777", "7767", "7777", "7677", "7777", "7787", "7878", "MLML", "PpPp", "LMLM", "pPpP", "MNMN"]
-    li = ["8787", "8787", "8888", "8888", "8888", "8888", "8888", "MMMM", "PPPP", "MMMM", "PPPP", "NNNN"]
-    lb = ["7777", "7677", "7777", "7767", "7777", "7877", "8787", "LMLM", "pPpP", "MLML", "PpPp", "NMNM"]
+    lo = ["7777", "7677", "7777", "7767", "7777", "7877", "8787", "LLLM", "MMMM", "pPPp", "LLML", "NNNN"]
+    lf = ["7777", "7767", "7777", "7677", "7777", "7787", "7878", "LLLL", "MMML", "pPPp", "LMLL", "NNNN"]
+    li = ["8787", "8787", "8888", "8888", "8888", "8888", "8888", "MMMM", "MMMM", "PPPP", "MMMM", "NNNN"]
+    lb = ["7777", "7677", "7777", "7767", "7777", "7877", "8787", "MLLL", "MMMM", "pPPp", "LMLL", "NNNN"]
     w.legs(top="7777\n7777\n7777\n7777", sides=rows4(lo, lf, li, lb))
     return w
 

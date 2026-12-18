@@ -81,7 +81,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
   - `normalized`(기본, 정규전): 장비·레벨 무관. 플레이어 사이 피해 = `원래 피해 ÷ 공격자 공격력 × 0.07 × 대상 최대 생명력`
     (공격 계수 100% 한 방 = 대상 체력 7%). 스킬 계수·치명·제어·연계가 실력을 가른다.
   - `bracketed`(동급전): 레벨 구간 1–29 / 30–59 / 60–89 / 90–100 끼리만 매칭, 피해 × 0.4.
-- 경기장: 버려도 되는 빈 월드 `resona_arena`(부팅마다 새로 생성, 저장 안 함)에 코드로 짓는 경기장 4면. 지역 `arena`(종류 pvp)가 그 월드 전체.
+- 경기장: 버려도 되는 빈 월드 `resona_instance_arena`(인스턴스 접두사라 영속 월드가 아님, 부팅마다 새로 생성, 저장 안 함)에 코드로 짓는 경기장 4면. 지역 `arena`(종류 pvp)가 그 월드 전체.
 - 흐름: 매칭 → 경기장 이동(돌아올 자리 저장) → 10초 준비(가운데 장벽) → 180초 경기 → 결과 5초 → 원래 자리.
   치명타를 맞으면 죽지 않고 **쓰러짐**(관전 모드, 사망 패널티·장비 손실 없음). 한쪽이 모두 쓰러지면 끝. 시간이 다 되면 남은 체력 비율 합.
   나가기 `/활동 투기장 포기` = 패배. 접속 끊김 = 패배, 다시 들어오면 저장된 자리로.
@@ -129,7 +129,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 - 캐릭터 `activity.progress`: 의뢰(날짜·주 키, 굴린 id, 진행, 지급, 교체), 경주 최고 기록·메달·오늘 보상 횟수, 투기장 오늘 판수·반복 상대 기록·
   돌아올 자리, 대회 통산(참가·입상·우승), 탐험 지급 기록.
 - 계정 `activity.account`: 물고기 기록, 탐험 칭호·보너스 단계.
-- 서버: 테이블 `activity_leaderboard(board, holder, name, score, at)`, `activity_arena(holder, season, mode, rating, wins, losses)`.
+- 서버: 테이블 `activity_leaderboard(board, holder, name, score, at)` 하나. 투기장 평점·전적은 캐릭터 `activity.progress` 에 시즌별로 두고, 순위판에는 시즌 평점을 `arena:<시즌>:<1v1|2v2>` 로 덮어 쓴다.
 - 재시작: 경주·경기·대회는 넘기지 않는다. 경기 중 정지 → 무승부 처리, 모두 원래 자리로. 경기장에 남은 채 접속한 사람은 저장된 자리로.
 
 ## 11. 명령
@@ -137,26 +137,56 @@ ActivityService act = plugin.services().require(ActivityService.class);
 | 명령 | 권한 | 설명 |
 |---|---|---|
 | `/활동` (`/activities`) [의뢰\|낚시\|경주\|투기장\|탐험] | 모두 | 활동 수첩 |
-| `/활동 투기장 1대1\|2대2\|취소\|포기` | 모두 | 큐 |
-| `/rpgact tournament start <id>\|stop\|status` | `resona.admin` | 대회 |
-| `/rpgact commission reroll\|complete <slot>\|reset [player]` | 〃 | 의뢰 |
-| `/rpgact race start <id>\|tp <id>\|reset [player]` | 〃 | 경주 |
-| `/rpgact arena status\|match <p1> <p2>\|end` | 〃 | 투기장 |
-| `/rpgact fish roll <item>` · `/rpgact pacing` | 〃 | 크기 굴림 시험 · 경로별 만렙 시간 |
+| `/활동 투기장 [1대1\|2대2\|취소\|포기]` · `/활동 경주 [그만]` | 모두 | 큐 · 경주 그만두기 |
+| `/rpgact status` · `/rpgact pacing` | `resona.admin` | 콘텐츠 수·진행 상태 · 경로별 만렙 시간(실제 설정으로 계산) |
+| `/rpgact tournament start <id> [분]\|stop <id> [void]` | 〃 | 대회 |
+| `/rpgact commission complete <slot>\|reroll <slot>\|reset\|board` | 〃 | 의뢰(board = 게시판 모델 다시 세우기) |
+| `/rpgact race start <id>\|tp <id>\|reset` | 〃 | 경주 |
+| `/rpgact arena duel <player>\|end\|tp` | 〃 | 투기장 |
+| `/rpgact fish <item>` · `/rpgact explore check\|reset` | 〃 | 크기 굴림 시험 · 탐험 재검사 |
 
 ## 12. 아트
 
 | 이름 | 종류 |
 |---|---|
-| `menu.bg.activity` | 활동 수첩 배경(카탈로그 틀, 낚싯바늘·깃발 메달) |
-| `gui/activity/tab_*`(+`_on`) | 탭 5종 |
-| `gui/activity/commission_*` | 의뢰 카드(제작·요리·채집·낚시, 주간 금테) |
-| `gui/activity/trophy_*` | 물고기 트로피 3등급(큰 놈·대물·기록급), 대회 메달 3종 |
-| `gui/activity/race_*`, `gui/activity/medal_*` | 경주 방식(맨발·탈것), 메달 금·은·동·없음 |
-| `gui/activity/arena_*`, `gui/activity/rank_*` | 투기장 1:1·2:2·포기, 계급 휘장 4단계 |
-| `gui/activity/explore_*` | 탐험 지역 진행·완주 |
-| `gui/quest/choice_*` | 선택 결과 도감 기록 아이콘 |
-| `activity/commission_board`, `activity/race_ring`, `activity/race_arch` | 3D 표시 모델 |
+| `menu.bg.activity` (글꼴 `menu_activity`) | 활동 수첩 배경: 0열 탭 자리 5개, 1열 구분선의 깃발 메달, 2–8열 금테 7×5 칸, 아래 줄 45·48·49·50·53 |
+| `gui/activity/tab_*`(+`_on`) | 탭 5종: 코르크 게시판, 낚싯대, 체크 깃발, 방패와 교차한 칼, 나침반. `_on` = 한 톤 밝게 + 빈 모서리 금빛 반짝임 |
+| `gui/activity/commission_{craft,gather,fish}`(+`_weekly`), `commission_done` | 핀 꽂힌 공고문에 도장(망치와 모루·새싹·물고기). 주간 = 금띠 + 보라 밀랍 봉인, 끝 = 초록 체크 |
+| `gui/activity/commission_header`(+`_weekly`), `commission_clock`, `ledger` | 펼친 두루마리(해 도장 / 봉인 리본), 모래시계, 활동 장부 |
+| `gui/activity/tournament`(+`_live`), `fish_unknown` | 물고기 상장 장미 리본(진행 중 = 붉은 금 + 찌 물보라), 못 낚은 물고기 돌 실루엣 + 물음표 |
+| `gui/activity/medal_{gold,silver,bronze}`, `race_{foot,mount,any}` | 별 메달 3종, 날개 장화·말 머리·초시계 |
+| `gui/activity/arena_{1v1,2v2}`(+`_on`), `arena_rules`, `arena_board`, `arena_forfeit`, `rank_0..3` | 교차한 칼·두 방패, 규칙서, 순위 명판, 흰 깃발, 방패 휘장(갈매기표 1–3개, 4단계 왕관) |
+| `gui/activity/explore_{pois,zones,lore}`, `explore_done`, `explore_bonus` | 지도 핀, 접은 지도 경로, 깃펜 원고, 체크 지도, 금빛 나침반 별 |
+| `currency/artisan_seal_{small,medium,large}`, `icon.currency.artisan_seal` | 장인 인장: 보라 밀랍에 금 모루 자국(1·2·3개), 8×8 글자 아이콘(`glyphs/icons_activity.yml`) |
+| `activity/festival_fishing_rod` | 대회 우승 낚싯대(금 낚싯대, 파란 천 손잡이, 붉은 상 리본, `handheld_rod`) |
+| `gui/feature/activities` | 메인 메뉴 타일: 초록 법랑 배지에 금 깃발(붉은 줄), `gen/gui_icons.py` |
+| `activity/commission_board` | 3D: 이끼 낀 돌 위 기둥 두 개, 너와 지붕, 앞뒤 모두 공고문이 붙은 코르크 판(주간 공고 봉인), 왼쪽 기둥 등불 |
+| `activity/race_arch` | 3D: 청동 띠 기둥과 하늘색 수정 꼭지, 체크 현판, 매단 체크 깃발, 빨강·파랑·금 삼각기. 앞뒤 같음 |
+| `activity/race_ring`, `activity/race_ring_final` | 3D: 금 팔각 고리 + 빛나는 하늘색 안쪽 띠 / 체크 팔각 고리 + 금테 + 붉은 빛 띠 + 체크 깃발 두 개 |
 
-생성기: `tools/pack/art/activity_icons.py`, `tools/pack/art/activity_models.py`, `tools/pack/gen/activity.py`.
-미리보기: `resourcepack/build/previews/diversity_activities.png`.
+생성기: `tools/pack/art/activity_icons.py`(아이콘·인장·낚싯대), `tools/pack/art/activity_models.py`(3D 4종, `--sheet` 로 미리보기),
+`tools/pack/gen/activity.py`(메뉴 배경). 미리보기: `resourcepack/build/previews/diversity_activities.png`(모델·아이콘·메뉴·타일 한 장),
+`resourcepack/build/previews/activity/`(아이콘 시트, 모델 4방향). 실제 클라이언트 검수: `tools/client/scripts/gen_activity_impl.py`.
+
+## 13. 구현 현황 (코드 지도)
+
+| 부분 | 위치 |
+|---|---|
+| 모듈·서비스 | `gg.resona.activity.ActivityModule`, `ActivityService`, `Act`(공용 지급 경로·데이터 키), `ActivityConfig` |
+| 순수 규칙 | `activity.logic.*` — `FishSize`, `TournamentScore`, `CommissionRoller`, `ArenaMath`, `RaceCheck`, `Days`, `PathPacing` |
+| 낚시 | `fishing.FishingRecords`(크기·기록), `fishing.TournamentDirector`(일정·점수·정산) |
+| 의뢰 | `commission.Commissions`(굴림·진행·지급), `commission.CommissionBoard`(항구 게시판 표시 모델) |
+| 탐험 | `explore.ExploreService`(마일스톤 검사·계정 경험치 보너스 `Stat.XP_BONUS`) |
+| 경주 | `race.RaceService`(아치·링·검사·기록) |
+| 투기장 | `arena.ArenaWorld`(빈 월드와 경기장 4면), `arena.ArenaService`(큐·경기·평점·PvP 규칙) |
+| 메뉴·명령 | `menu.ActivityMenu`(탭 5개), `command.ActivityCommands` |
+| 콘텐츠 | `content/fish_records`(17), `tournaments`(8), `commissions`(일일 53·주간 10), `explore_milestones`(15), `races`(7), `titles/activities.yml`(22), `shops/artisan_seals.yml`, `zones/arena.yml` |
+| 퀘스트 분기 | 메인 4개 장(1장 선돌·브란, 2장 명찰·심장 태엽, 3장 길잡이·장부)과 사이드 5개(`fields_old_ram`, `rust_colossus_core`, `mire_witch_recipe`, `deep_three_names`, `belfry_crown_shard`). 갈림 단계 7개(`ch1_07`, `ch2_06`, `ch3_06`). 선택값마다 도감 한 편(`codex/lore_choices.yml`, 30편). 뒷대사 NPC 10명(브리타·고드·오나·포포·도르카·피핀·셀마·보리·그렌·세엘) |
+| 대화 연결 | 누리(`의뢰 게시판 관리인`): 장인 의뢰 → `commission_board`, 장인 인장 상점 `shop:artisan_seals`, 투기장 신청 → `arena_desk`. 메인 메뉴 아래 줄 50번 칸 `활동` |
+| 시험 | `ActivityLogicTest`, `CommissionMatchTest`, `BundledActivityContentTest`(검증기 0건·분량·만렙 시간), `ActivityLangTest`, `QuestBranchingTest` |
+
+성장 속도 시뮬레이션(`BundledActivityContentTest`, 기본 설정): 사냥 36.2시간, 낚시 61.2, 채집 63.2, 제작 60.3, 투기장 63.0. 모든 경로가
+사냥의 1.0–2.0배 안에 든다. 이를 맞추려고 `modules/profession.yml` 의 캐릭터 경험치 비율을 채집 1.0, 낚시 1.6, 제작 0.5 로 올렸다.
+
+알려진 한계: 대회가 끝날 때 접속해 있지 않은 참가자는 보상을 받지 못한다. 퀘스트 일지의 단계 수는 고르지 않은 갈림 단계까지 센다.
+탐험 `zones` 마일스톤은 투기장 지역도 센다.

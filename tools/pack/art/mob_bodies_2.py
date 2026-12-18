@@ -13,11 +13,13 @@ What it writes (file ownership: mob_bodies.md §6.2, batch 2 only):
   S skins       resourcepack/sprites/equipment/mob_<id>{,_legs,_wings}.yml (mob_bodies_2_skins.py, the
                 armor_worn.Worn drawing grammar) -> equipment assets resona:mob_<id>
   W wolf layers resourcepack/sprites/equipment/mob_<id>_wolf.yml (mob_bodies_2_wolves.py) -> wolf_body layer
+  P parts       resourcepack/models/mob_body/<name>.json + resourcepack/textures/item/mob_body/<name>.png
+                (mob_bodies_2_parts.py, mob_bodies_common.Body / write_bodies) -> content body: {hide_base: false, parts}
   declarations  resourcepack/items/mob_bodies_2.yml, resourcepack/equipment/mob_bodies_2.yml
 
 Skins and wolf coats are written through batch 1's shared helpers (mob_bodies_common.Shell / write_shells), so the
-sprite and declaration format matches batch 1. The R/P display-rig parts of this batch are not drawn here yet (see the
-doc's batch 2 status table).
+sprite and declaration format matches batch 1. The R rigs (hidden-base bodies) of this batch are not drawn yet (see the doc's
+batch 2 status, §6.4).
 """
 from __future__ import annotations
 
@@ -61,10 +63,11 @@ def write(pal, hs, hd, sk, wf):
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     SPRITE_DIR.mkdir(parents=True, exist_ok=True)
     EQUIP_SPRITES.mkdir(parents=True, exist_ok=True)
-    lines = ["# Mob bodies batch 2 (docs/modules/mob_bodies.md §5.3-5.4). Written by tools/pack/art/mob_bodies_2.py: edit there.",
-             "# 3D heads worn in the mob head slot: content/mobs equipment {head: {material: paper, model: mob_body/<name>}}.",
-             "# Hand models (mob/<name>) use the vanilla handheld pose like items/mob.yml.",
-             "items:"]
+    import mob_bodies_2_parts as parts
+    # P parts through the shared writer (models, atlases, tint); it writes the declaration header, heads and hands
+    # are appended below
+    mb.write_bodies(parts.all_parts(), ITEMS, ITEMS_HEADER)
+    lines = []
     for m, note in hs:
         name = m.ident.split("/")[-1]
         write_model(m, MODEL_DIR / f"{name}.json", f"resona:item/mob_body/{name}")
@@ -76,10 +79,16 @@ def write(pal, hs, hd, sk, wf):
     for d in hd:
         (SPRITE_DIR / f"{d.name}.yml").write_text(d.yaml(), encoding="utf-8")
         lines += [f"  mob/{d.name}: {{type: handheld, texture: {{sprite: item/mob_body/{d.name}}}}}"]
-    ITEMS.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with ITEMS.open("a", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
     mb.write_shells(shells(sk, wf), EQUIP, EQUIP_HEADER)
 
+
+ITEMS_HEADER = """Mob bodies batch 2 (docs/modules/mob_bodies.md §5.3-5.4). Written by tools/pack/art/mob_bodies_2.py: edit there.
+P parts (mob_bodies_2_parts.py) carry tintindex 0 + the custom_model_data tint (rig hurt tint). 3D heads (mob_bodies_2_heads.py)
+are worn in the mob head slot: content equipment {head: {material: <carrier>, model: mob_body/<name>}}. Hand models
+mob/<name> (mob_bodies_2_hands.py) use the vanilla handheld pose like items/mob.yml."""
 
 EQUIP_HEADER = """Mob shells batch 2 (docs/modules/mob_bodies.md §2.2, §5.3-5.4): equipment assets resona:mob_<id> worn by content
 mobs (equipment.<slot>.asset). S = humanoid skin (chest = body + arms, feet = lower legs, legs = waist + legs; the head
@@ -129,6 +138,8 @@ def previews(pal, hs, hd, sk, wf):
     hands.sheet(pal, hd).save(PREVIEW / "hands.png")
     mb.humanoid_sheet([as_shell(w) for w in sk], pal, {}, PREVIEW / "skins.png")
     mb.wolf_sheet(list(wf), pal, PREVIEW / "coats.png")
+    import mob_bodies_2_parts as parts
+    mb.body_sheet(parts.all_parts(), PREVIEW / "parts.png")
     print(f"previews -> {PREVIEW.relative_to(ROOT)}")
 
 

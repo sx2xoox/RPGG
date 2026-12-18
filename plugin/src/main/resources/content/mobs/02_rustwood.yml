@@ -13,6 +13,10 @@ rust_golem:
   codex: construct
   weakness: lightning
   resist: {physical: 0.85}
+  body:
+    shadow: 0.7
+    parts:
+      - {model: mob_body/rust_golem, at: [0, 0.667, 0], scale: 1.333, walk: [mob_body/rust_golem_a, mob_body/rust_golem_b], attack: mob_body/rust_golem_atk}
   loot: zone_rustwood_normal
   lore:
     - "쇠나무 사이에 서 있으면 그냥 고목처럼 보인다. 나무꾼들이 도끼를 대 보고 나서야 안다."
@@ -25,6 +29,10 @@ cog_spider:
   damage: 1.0
   speed: 1.05
   codex: construct
+  body:
+    shadow: 0.6
+    parts:
+      - {model: mob_body/cog_spider, at: [0, 0.5, 0], scale: 1, walk: [mob_body/cog_spider_a, mob_body/cog_spider_b], attack: mob_body/cog_spider_atk}
   weakness: lightning
   loot: zone_rustwood_normal
   abilities:
@@ -40,6 +48,11 @@ rust_ooze:
   hp: 1.0
   damage: 0.9
   codex: aberration
+  body:
+    shadow: 0.3
+    squash: true
+    parts:
+      - {model: mob_body/rust_ooze, at: [0, 0.185, 0], scale: 0.37}
   resist: {physical: 0.8, fire: 1.3}
   loot: zone_rustwood_normal
   lore:
@@ -53,9 +66,15 @@ rusted_logger:
   damage: 1.1
   codex: undead
   equipment:
-    main_hand: iron_axe
-    chest: {material: leather_chestplate, dye: "#7a4b2a"}
-    head: {material: leather_helmet, dye: "#5d3a1f"}
+    main_hand: {material: iron_axe, model: mob/rust_felling_axe}
+    chest: {material: leather_chestplate, dye: "#7a4b2a", asset: mob_rusted_logger}
+    legs: {material: leather_leggings, asset: mob_rusted_logger}
+    feet: {material: leather_boots, asset: mob_rusted_logger}
+    head: {material: leather_helmet, dye: "#5d3a1f", model: mob_body/rusted_logger_head}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
   loot: zone_rustwood_normal
   lore:
     - "숲이 쇠로 변하던 해에 일하던 벌목 조. 도끼 날만큼은 아직 반짝인다."
@@ -69,6 +88,11 @@ clockwork_beetle:
   scale: 2.6
   speed: 1.2
   codex: construct
+  body:
+    shadow: 0.2
+    parts:
+      - {model: mob_body/clockwork_beetle, at: [0, 0.192, 0], scale: 0.385, walk: [mob_body/clockwork_beetle_a, mob_body/clockwork_beetle_b]}
+      - {model: mob_body/clockwork_key, at: [0, 0.373, -0.024], scale: 0.385, spin: 90}
   weakness: lightning
   loot: zone_rustwood_normal
   lore:
@@ -83,6 +107,8 @@ cog_hound:
   speed: 1.1
   codex: beast
   aggro: 14
+  equipment:
+    body: {material: wolf_armor, asset: mob_cog_hound}
   loot: zone_rustwood_normal
   abilities:
     - {id: bite_rush, type: charge, cooldown: 9, cast: 0.7, coefficient: 1.2, length: 8, speed: 1.0, range: [4, 9], effect: {id: bleed, seconds: 4, chance: 0.6}}
@@ -98,8 +124,9 @@ rust_sentry:
   attack: ranged
   codex: undead
   equipment:
-    main_hand: bow
-    head: {material: chainmail_helmet}
+    main_hand: {material: bow, model: mob/rust_longbow}
+    head: {material: chainmail_helmet, model: mob_body/rust_cog_helm}
+    chest: {material: chainmail_chestplate, asset: mob_rust_sentry}
   loot: zone_rustwood_normal
   lore:
     - "벌목장 망루를 아직도 지킨다. 누구를 위해서인지는 본인도 모르는 눈치다."
@@ -117,6 +144,10 @@ scrap_colossus:
   scale: 1.25
   speed: 0.8
   codex: construct
+  body:
+    shadow: 1.0
+    parts:
+      - {model: mob_body/scrap_colossus, at: [0, 1.056, 0], scale: 1.056, walk: [mob_body/scrap_colossus_a, mob_body/scrap_colossus_b], attack: mob_body/scrap_colossus_atk}
   weakness: lightning
   loot: zone_rustwood_elite
   gold: [12, 22]
@@ -137,8 +168,10 @@ logger_foreman:
   codex: undead
   equipment:
     main_hand: {material: iron_axe, model: mob/rust_greataxe}
-    chest: {material: iron_chestplate}
-    head: {material: leather_helmet, dye: "#3f2a18"}
+    chest: {material: iron_chestplate, asset: mob_logger_foreman}
+    legs: {material: leather_leggings, asset: mob_logger_foreman}
+    feet: {material: leather_boots, asset: mob_logger_foreman}
+    head: {material: leather_helmet, dye: "#3f2a18", model: mob_body/logger_foreman_head}
   loot: zone_rustwood_elite
   gold: [12, 20]
   abilities:
@@ -159,6 +192,12 @@ cog_queen_clocara:
   scale: 3.0
   speed: 0.95
   codex: construct
+  body:
+    shadow: 0.7
+    parts:
+      - {model: mob_body/clocara, at: [0, 0.295, 0], scale: 0.59, walk: [mob_body/clocara_a, mob_body/clocara_b], attack: mob_body/clocara_atk}
+      - {model: mob_body/clocara_sac, at: [0, 0.7375, -0.406], scale: 0.59}
+      - {model: mob_body/clocara_gear, at: [0, 0.57, 0.332], scale: 0.59, spin: 30}
   weakness: lightning
   loot: zone_rustwood_boss
   gold: [80, 130]

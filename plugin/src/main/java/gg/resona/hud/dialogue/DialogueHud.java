@@ -70,7 +70,9 @@ final class DialogueHud {
                     Scene.Choice c = sc.choices().get(e);
                     Component label = c.locked() ? Messages.get("hud.dialogue.locked", Text.ph("label", Text.plain(c.label()))) : c.label();
                     rows.add(new DialogueRenderer.Row(Span.of(label, Palette.TEXT), sel, c.locked(), c.danger()));
-                    if (sel && c.description() != null) {
+                    // on the quest card page the card already shows the objective and the rewards: an open choice's
+                    // tip (the same objective) would only repeat it and hide the key hints; a lock reason still shows
+                    if (sel && c.description() != null && !(s.onCard() && !c.locked())) {
                         description = Span.of(c.description(), Palette.MUTED);
                         descLocked = c.locked();
                     }

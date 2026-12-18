@@ -300,6 +300,18 @@ smith_bell_metal:
   rewards: {xp: 34, gold: [360, 460], seals: 5}
 
 # ── 보석 세공 ─────────────────────────────────────────
+jewel_first_cuts:
+  name: "<c:text>감정용 표본"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_gem_ruby_1, jewel_gem_sapphire_1, jewel_gem_topaz_1, jewel_gem_emerald_1, jewel_gem_amethyst_1, jewel_gem_diamond_1]
+  count: 3
+  levels: [1, 14]
+  requester: "<c:accent>세실</c:accent> · 은행원"
+  text:
+    - 담보로 들어오는 원석을 감정하려면 비교할 표본이 있어야 합니다. 세공한 것으로 세 개.
+    - 종류는 상관없습니다. 0.1캐럿까지 장부에 적을 테니 깎은 면은 고르게 부탁합니다.
+  rewards: {xp: 24, gold: [30, 50], seals: 3}
 jewel_fields_rings:
   name: "<c:text>잔칫날 반지"
   kind: craft
