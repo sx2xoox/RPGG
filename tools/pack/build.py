@@ -35,10 +35,11 @@ from rpack.ctx import BuildContext, json_bytes  # noqa: E402
 from rpack.fonts import build_glyph_fonts, build_space_font, glyphs_json  # noqa: E402
 from rpack.items import build_equipment, build_items  # noqa: E402
 from rpack.palette import Palette  # noqa: E402
+from rpack.skins import build_npc_skins  # noqa: E402
 from rpack.ttf import build_ttf_fonts  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
-GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels"]
+GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates"]
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
@@ -97,6 +98,7 @@ def run(check: bool = False) -> BuildContext:
     build_glyph_fonts(ctx)
     build_items(ctx)
     build_equipment(ctx)
+    build_npc_skins(ctx)
     validate(ctx)
     return ctx
 

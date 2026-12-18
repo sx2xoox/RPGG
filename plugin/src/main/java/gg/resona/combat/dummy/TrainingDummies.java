@@ -1,5 +1,6 @@
 package gg.resona.combat.dummy;
 
+import gg.resona.ResonaPlugin;
 import gg.resona.combat.CombatService;
 import gg.resona.combat.CombatStats;
 import gg.resona.combat.Combatant;
@@ -7,15 +8,27 @@ import gg.resona.combat.CombatantResolver;
 import gg.resona.combat.DamageResult;
 import gg.resona.combat.event.RpgPostDamageEvent;
 import gg.resona.core.balance.Balance.MobRank;
+import gg.resona.core.text.Glyphs;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
 import gg.resona.core.util.Keys;
+import gg.resona.npc.model.SkinSpec;
+import gg.resona.npc.runtime.PackTextures;
 import gg.resona.stat.Stat;
 import gg.resona.stat.StatSheet;
+import gg.resona.ui.screen.text.FontMetrics;
+import gg.resona.ui.screen.text.Span;
+import gg.resona.ui.world.PlateBands;
+import gg.resona.ui.world.PlateLayout;
+import gg.resona.ui.world.PlateStyle;
+import gg.resona.ui.world.WorldPlate;
+import io.papermc.paper.datacomponent.item.ResolvableProfile;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -24,9 +37,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.profile.PlayerTextures;
 
+import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -51,6 +70,8 @@ public final class TrainingDummies implements CombatantResolver, Listener {
         UUID lastAttacker;
         long lastUpdate;
         String lastLine = "";
+        /** Head plates per band (A, B two rows, C name only); empty until attached. */
+        WorldPlate[] plates = new WorldPlate[0];
 
         Dummy(Mannequin entity, int level) {
             this.entity = entity;
@@ -130,6 +151,135 @@ public final class TrainingDummies implements CombatantResolver, Listener {
         this.service = service;
     }
 
+    // ------------------------------------------------------------------ head plate (docs/modules/npc_presentation.md §5)
+
+    /** Same bands and scales as NPC name plates A-C; the live DPS row only in A and B. */
+    private static final double[] PLATE_EDGES = {0, 4, 8, 16};
+    private static final float[] PLATE_SCALES = {0.37f, 0.74f, 1.47f};
+    private static final float PLATE_HEIGHT = 0.22f;
+    private static final String SKIN = "resona:entity/npc/training_dummy";
+    /** Widest live row the plate is sized for, so the plate never resizes while the numbers change. */
+    private static final String WIDEST_DPS = "999,999";
+
+    private boolean scanned;
+    private Boolean packSkin;
+
+    private static ResonaPlugin plugin() {
+        return JavaPlugin.getPlugin(ResonaPlugin.class);
+    }
+
+    private static String bandKey(Mannequin m) {
+        return "dummy:" + m.getUniqueId();
+    }
+
+    /** The dummy skin when the bundled pack has it (else the mannequin keeps its default look). */
+    private void applySkin(Mannequin m) {
+        if (packSkin == null) {
+            PackTextures t = new PackTextures();
+            try (InputStream in = plugin().getResource("pack/resona-pack.zip")) {
+                t.load(in, plugin().getLogger());
+            } catch (java.io.IOException ignored) {
+                // no pack: default look
+            }
+            packSkin = t.has(SkinSpec.packPath(SKIN));
+        }
+        if (!packSkin) return;
+        m.setProfile(ResolvableProfile.resolvableProfile()
+                .skinPatch(pp -> pp.body(Key.key(SKIN)).model(PlayerTextures.SkinModel.CLASSIC)).build());
+    }
+
+    private static List<Span> nameSpans(int level) {
+        List<Span> out = new ArrayList<>(Span.of(Messages.get("combat.dummy.plate.name"), PlateStyle.UI_TEXT));
+        out.add(Span.of(" ", PlateStyle.UI_TEXT));
+        out.addAll(Span.of(Messages.get("combat.dummy.plate.level", Text.ph("level", level)), PlateStyle.GOLD_5));
+        return out;
+    }
+
+    private static PlateLayout.Spec spec(int level, List<Span> live, boolean twoRows, FontMetrics fm) {
+        PlateLayout.Row name = PlateLayout.Row.name(fm, nameSpans(level), null);
+        if (!twoRows) return new PlateLayout.Spec(PlateStyle.Size.SHORT, name, null, PlateStyle.GEM_DUMMY, 0);
+        int widest = Math.max(fm.body().width(Span.plain(Span.of(Messages.get("combat.dummy.plate.idle"), PlateStyle.UI_MUTED))),
+                fm.body().width(Span.plain(Span.of(Messages.get("combat.dummy.plate.dps", Text.ph("dps", WIDEST_DPS)), PlateStyle.UI_TEXT))));
+        return new PlateLayout.Spec(PlateStyle.Size.TALL, name, PlateLayout.Row.second(fm, live, null), PlateStyle.GEM_DUMMY, widest);
+    }
+
+    private static List<Span> idleSpans() {
+        return Span.of(Messages.get("combat.dummy.plate.idle"), PlateStyle.UI_MUTED);
+    }
+
+    /** Hides the vanilla name tag and description line and mounts the glyph plates (once per loaded mannequin). */
+    private void attach(Dummy d) {
+        Mannequin m = d.entity;
+        if (!m.isValid() || (d.plates.length > 0 && allValid(d.plates))) return;
+        detach(d);
+        m.setCustomNameVisible(false);
+        m.customName(null);
+        m.setDescription(null);
+        if (!WorldPlate.available()) return;
+        FontMetrics fm = FontMetrics.bundled();
+        WorldPlate[] plates = new WorldPlate[PLATE_SCALES.length];
+        for (int i = 0; i < plates.length; i++) {
+            PlateLayout.Result r = PlateLayout.layout(spec(d.level, idleSpans(), i < 2, fm), n -> Glyphs.get(n).width());
+            plates[i] = WorldPlate.spawn(m.getLocation(), m, bandKey(m), r,
+                    WorldPlate.Placement.billboard(PLATE_SCALES[i], PLATE_HEIGHT, 0, (float) PLATE_EDGES[i + 1] + 2, false), null);
+            if (plates[i] == null) {
+                for (WorldPlate p : plates) if (p != null) p.remove();
+                return;
+            }
+        }
+        d.plates = plates;
+        PlateBands.shared(plugin()).register(new PlateBands.Entry(bandKey(m), m.getLocation(), PLATE_EDGES, 0.5, plates, null));
+    }
+
+    private void detach(Dummy d) {
+        if (d.plates.length == 0) return;
+        PlateBands.shared(plugin()).unregister(bandKey(d.entity));
+        for (WorldPlate p : d.plates) if (p != null) p.remove();
+        d.plates = new WorldPlate[0];
+    }
+
+    private static boolean allValid(WorldPlate[] plates) {
+        for (WorldPlate p : plates) if (p == null || !p.valid()) return false;
+        return true;
+    }
+
+    /** Rewrites the live row of the two-row plates (front layer only; the plate keeps its width). */
+    private void live(Dummy d, List<Span> row) {
+        if (d.plates.length < 2) return;
+        FontMetrics fm = FontMetrics.bundled();
+        for (int i = 0; i < 2; i++) {
+            WorldPlate p = d.plates[i];
+            if (p == null || !p.valid()) continue;
+            p.front(PlateLayout.layout(spec(d.level, row, true, fm), p.layout().width(), n -> Glyphs.get(n).width()));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onEntitiesLoad(EntitiesLoadEvent e) {
+        List<Mannequin> found = new ArrayList<>();
+        for (Entity en : e.getEntities()) {
+            if (en instanceof Mannequin m && m.getPersistentDataContainer().has(DUMMY)) found.add(m);
+        }
+        if (found.isEmpty()) return;
+        // plate leftovers of the same chunk are removed on this event too; attach on the next tick
+        Bukkit.getScheduler().runTask(plugin(), () -> {
+            for (Mannequin m : found) {
+                if (!m.isValid() || !(resolve(m) instanceof Dummy d)) continue;
+                attach(d);
+            }
+        });
+    }
+
+    /** Dummies already loaded when the plugin starts. */
+    private void scanLoaded() {
+        scanned = true;
+        for (World w : Bukkit.getWorlds()) {
+            for (Mannequin m : w.getEntitiesByClass(Mannequin.class)) {
+                if (m.getPersistentDataContainer().has(DUMMY) && resolve(m) instanceof Dummy d) attach(d);
+            }
+        }
+    }
+
     @Override
     public int priority() {
         return 1000;
@@ -149,7 +299,8 @@ public final class TrainingDummies implements CombatantResolver, Listener {
 
     @Override
     public void onRemove(LivingEntity entity) {
-        dummies.remove(entity.getUniqueId());
+        Dummy d = dummies.remove(entity.getUniqueId());
+        if (d != null) detach(d);
     }
 
     /** Spawns a persistent dummy of the given level at {@code loc}. */
@@ -160,11 +311,11 @@ public final class TrainingDummies implements CombatantResolver, Listener {
             e.setImmovable(true);
             e.setPersistent(true);
             e.setSilent(false);
-            e.customName(Messages.get("combat.dummy.name", Text.ph("level", lvl)));
-            e.setCustomNameVisible(true);
-            e.setDescription(Messages.get("combat.dummy.idle"));
+            e.setCustomNameVisible(false);
+            e.setDescription(null);
+            applySkin(e);
         });
-        resolve(m);
+        if (resolve(m) instanceof Dummy d) attach(d);
         return m;
     }
 
@@ -181,7 +332,8 @@ public final class TrainingDummies implements CombatantResolver, Listener {
             }
         }
         if (best == null) return false;
-        dummies.remove(best.getUniqueId());
+        Dummy d = dummies.remove(best.getUniqueId());
+        if (d != null) detach(d);
         best.remove();
         return true;
     }
@@ -203,19 +355,22 @@ public final class TrainingDummies implements CombatantResolver, Listener {
         if (d.lastAttacker == null) return;
         DpsMeter.Summary s = d.meter.current(d.lastAttacker, now);
         if (s == null) return;
-        Player p = Bukkit.getPlayer(d.lastAttacker);
         String line = Formats.integer(s.windowDps());
         if (line.equals(d.lastLine)) return;
         d.lastLine = line;
-        d.entity.setDescription(Messages.get("combat.dummy.live",
-                Text.ph("player", p == null ? "?" : p.getName()), Text.ph("dps", line), Text.ph("total", Formats.compact(s.total()))));
+        live(d, Span.of(Messages.get("combat.dummy.plate.dps", Text.ph("dps", line)), PlateStyle.UI_TEXT));
     }
 
     /** Refreshes nameplates and posts summaries; called every 10 ticks. */
     public void tick() {
+        if (!scanned) scanLoaded();
         if (dummies.isEmpty()) return;
         long now = System.currentTimeMillis();
-        dummies.values().removeIf(d -> !d.entity.isValid());
+        dummies.values().removeIf(d -> {
+            if (d.entity.isValid()) return false;
+            detach(d);
+            return true;
+        });
         for (Dummy d : dummies.values()) {
             if (d.meter.isEmpty()) continue;
             updateLine(d, now);
@@ -233,12 +388,13 @@ public final class TrainingDummies implements CombatantResolver, Listener {
             }
             if (d.meter.isEmpty()) {
                 d.lastLine = "";
-                d.entity.setDescription(Messages.get("combat.dummy.idle"));
+                live(d, idleSpans());
             }
         }
     }
 
     public void clear() {
+        for (Dummy d : dummies.values()) detach(d);
         dummies.clear();
     }
 }

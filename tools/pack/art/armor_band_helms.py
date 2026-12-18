@@ -892,6 +892,8 @@ def hood(band, k=None, ident=None, feature=None, fur=None):
     """The tracker's hood (armor_hero_helms.light_hood) in the band's leather (L M N O) and trim (p q r s).
     Fur frames (tundra, mire's matted moss) keep the hero's uneven clumps; cloth and leather frames are a wrap
     whose loose end falls over the wearer's right shoulder instead (an even cloth ring reads as a frame).
+    The cloth opening is a shadowed arch (low brow roll, cloth top corners, the face-side column in the hood's
+    darkest tone) - flush hood-coloured sides read as dyed hair (critique 2).
         fields     green wool hood, tan leather collar, a white feather tucked on the left
         rustwood   bark-leather hood, moss scarf, a bronze clasp at the throat
         dunes      sand-cloth hood, an indigo-teal face veil to the nose, a gold coin band on the brow
@@ -978,15 +980,22 @@ def hood(band, k=None, ident=None, feature=None, fur=None):
 
         def C(t):
             return drawn(t.translate(co), k)
-        m.add((4.5, 10, 3.25), (11.5, 11, 4), name="wrap_brow",
-              faces={"north": F("pqqpqqp"), "up": F("ppppppp"), "down": F("rrrrrrr"),
-                     "east": F("q"), "west": F("q"), "south": "skip"})
-        m.add((10.25, 4.5, 3), (11.5, 10, 4), name="wrap_r",
-              faces={"north": F("pq\nqq\npq\nqr\nqr\nrr"), "east": F("q\nq\nr\nr\nr\ns"),
-                     "west": F("r\nr\nr\ns\ns\ns"), "down": F("ss"), "south": "skip", "up": "skip"})
-        m.add((4.5, 5.5, 3.25), (5.25, 10, 4), name="wrap_l",
-              faces={"north": F("q\nq\nr\nr\nr"), "east": F("r\nr\ns\ns\ns"),
-                     "west": F("q\nq\nr\nr\nr"), "down": F("s"), "south": "skip", "up": "skip"})
+        # The front edge is a rolled fold standing well proud of the face: lit on top, a dark lip on the face
+        # side (the shadow inside the opening) and a dark underside. Flush sides in the hood colour and a flat
+        # top read as dyed hair (a bob cut) at 3-10 m on every cloth hood (armor-bands critique 2).
+        m.add((4.5, 9.5, 3.25), (11.5, 11.25, 4), name="wrap_brow",
+              faces={"north": F("qpppppq\nrqqrqqr"), "up": F("ppppppp"), "down": F("sssssss"),
+                     "east": F("p\nq"), "west": F("p\nq"), "south": "skip"})
+        m.add((10.25, 4.5, 3), (11.5, 9.5, 4), name="wrap_r",
+              faces={"north": F("qs\nqs\nrs\nrs\nrr"), "east": F("q\nq\nr\nr\ns"),
+                     "west": F("s\ns\ns\ns\ns"), "down": F("ss"), "south": "skip", "up": "skip"})
+        m.add((4.5, 5.5, 3), (5.75, 9.5, 4), name="wrap_l",
+              faces={"north": F("sq\nsq\nsr\nsr"), "east": F("s\ns\ns\ns"),
+                     "west": F("q\nq\nr\nr"), "down": F("ss"), "south": "skip", "up": "skip"})
+        # arch: the opening's top corners are cloth, so the hood curves round the brow instead of a square fringe
+        for x0, nm in ((5.75, "arch_l"), (9.5, "arch_r")):
+            m.add((x0, 8.75, 3.25), (x0 + 0.75, 9.5, 4), name=nm,
+                  faces={"north": F("s"), "down": F("s"), "east": F("s"), "west": F("s"), "up": "skip", "south": "skip"})
         m.add((3.5, 3, 3.5), (12.5, 5, 12.5), name="collar",
               faces={"north": C("pqqpqqpqq\nqrrqrrqrr"), "south": C("qqpqqpqqp\nrrqrrqrrq"),
                      "east": C("pqqpqqpqq\nqrrqrrqrr"), "west": C("qqpqqpqqp\nrrqrrqrrq"),

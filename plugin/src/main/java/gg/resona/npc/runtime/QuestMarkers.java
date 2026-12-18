@@ -20,15 +20,18 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 
 /**
- * Per-player quest markers ("!", "?", "…") above NPCs. Each NPC has at most one hidden display per marker state;
- * each player is shown the one matching their quest state (Player#showEntity), so hundreds of players share a
- * handful of entities. A sweep once a second recomputes markers for NPCs within range of each player and only
+ * Per-player quest markers ("!", "?", "…") above NPCs. Each NPC has at most one hidden display per marker state and
+ * distance band (docs/modules/npc_presentation.md §4.4); each player is shown the one matching their quest state and
+ * their name plate band (Player#showEntity), so hundreds of players share a handful of entities. A sweep once a second recomputes markers for NPCs within range of each player and only
  * sends show/hide when the state changed.
  */
 public final class QuestMarkers {
 
-    /** What a player is shown for one NPC; {@code stale} = recompute on the next sweep. */
-    private record Seen(QuestMarker marker, int generation, boolean stale) {
+    /** What a player is shown for one NPC (marker of {@code band}); {@code stale} = recompute on the next sweep. */
+    private record Seen(QuestMarker marker, int band, int generation, boolean stale) {
+        Seen markStale() {
+            return new Seen(marker, band, generation, true);
+        }
     }
 
     private final ResonaPlugin plugin;
@@ -43,6 +46,7 @@ public final class QuestMarkers {
         this.plugin = plugin;
         this.runtime = runtime;
         this.config = config;
+        runtime.bandListener(this::onBand);
     }
 
     public void provider(QuestMarkerProvider p) {
@@ -67,11 +71,11 @@ public final class QuestMarkers {
     /** Recomputes the player's markers on the next sweep (quest accepted, completed ...). */
     public void invalidate(Player p) {
         Map<String, Seen> m = shown.get(p.getUniqueId());
-        if (m != null) m.replaceAll((k, v) -> new Seen(v.marker(), v.generation(), true));
+        if (m != null) m.replaceAll((k, v) -> v.markStale());
     }
 
     public void invalidateAll() {
-        for (Map<String, Seen> m : shown.values()) m.replaceAll((k, v) -> new Seen(v.marker(), v.generation(), true));
+        for (Map<String, Seen> m : shown.values()) m.replaceAll((k, v) -> v.markStale());
     }
 
     /** Character switch / quit: hide everything this player was shown and forget them. */
@@ -81,8 +85,8 @@ public final class QuestMarkers {
         for (Map.Entry<String, Seen> e : m.entrySet()) {
             NpcHandle h = runtime.handle(e.getKey());
             if (h == null) continue;
-            TextDisplay t = h.markers.get(e.getValue().marker());
-            if (t != null && t.isValid()) p.hideEntity(plugin, t);
+            TextDisplay t = runtime.existingMarker(h, e.getValue().marker(), e.getValue().band());
+            if (t != null) p.hideEntity(plugin, t);
         }
     }
 
@@ -111,24 +115,42 @@ public final class QuestMarkers {
             if (!h.spawned()) continue;
             QuestMarker want = prov.marker(s, h.id());
             if (want == null) want = QuestMarker.NONE;
+            int band = runtime.band(p, h);
             Seen was = mine.get(h.id());
             boolean sameEntities = was != null && was.generation() == h.generation;
-            if (sameEntities && !was.stale() && was.marker() == want) {
-                if (want != QuestMarker.NONE) visible.add(h);
+            if (sameEntities && !was.stale() && was.marker() == want && was.band() == band) {
+                if (want != QuestMarker.NONE && band >= 0) visible.add(h);
                 continue;
             }
-            if (sameEntities && was.marker() != QuestMarker.NONE && was.marker() != want) {
-                TextDisplay old = h.markers.get(was.marker());
-                if (old != null && old.isValid()) p.hideEntity(plugin, old);
-            }
-            if (want != QuestMarker.NONE) {
-                TextDisplay t = runtime.marker(h, want);
-                if (t != null) {
-                    p.showEntity(plugin, t);
-                    visible.add(h);
-                }
-            }
-            mine.put(h.id(), new Seen(want, h.generation, false));
+            if (sameEntities) hide(p, h, was);
+            Seen now = new Seen(want, band, h.generation, false);
+            if (show(p, h, now)) visible.add(h);
+            mine.put(h.id(), now);
         }
+    }
+
+    /** The player moved to another distance band of an NPC: swap the marker display for that band's. */
+    private void onBand(Player p, NpcHandle h, int from, int to) {
+        Map<String, Seen> mine = shown.get(p.getUniqueId());
+        Seen was = mine == null ? null : mine.get(h.id());
+        if (was == null || was.generation() != h.generation || was.band() == to) return;
+        hide(p, h, was);
+        Seen now = new Seen(was.marker(), to, was.generation(), was.stale());
+        show(p, h, now);
+        mine.put(h.id(), now);
+    }
+
+    private void hide(Player p, NpcHandle h, Seen s) {
+        if (s.marker() == QuestMarker.NONE || s.band() < 0) return;
+        TextDisplay t = runtime.existingMarker(h, s.marker(), s.band());
+        if (t != null) p.hideEntity(plugin, t);
+    }
+
+    private boolean show(Player p, NpcHandle h, Seen s) {
+        if (s.marker() == QuestMarker.NONE || s.band() < 0) return false;
+        TextDisplay t = runtime.marker(h, s.marker(), s.band());
+        if (t == null) return false;
+        p.showEntity(plugin, t);
+        return true;
     }
 }

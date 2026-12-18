@@ -90,6 +90,24 @@ def family(ident):
     return ident.rsplit("_", 1)[0]
 
 
+def write_tp_variants(model_dir, ident, fam):
+    """Third-person-only variants (items.py context_models): sword_shield straps the shield to the forearm."""
+    if fam != "sword_shield":
+        return
+    base = json.loads((model_dir / f"{ident}.json").read_text(encoding="utf-8"))
+    for hand in "rl":
+        v = HDISP.forearm_shield(base, fam, hand)
+        (model_dir / f"{ident}_tp_{hand}.json").write_text(json.dumps(v, indent=1) + "\n", encoding="utf-8")
+
+
+def tp_variant_yml(model_sub, ident, fam):
+    if fam != "sword_shield":
+        return []
+    return ["    context_models:",
+            f"      - {{when: [thirdperson_righthand], model: {model_sub}/{ident}_tp_r}}",
+            f"      - {{when: [thirdperson_lefthand], model: {model_sub}/{ident}_tp_l}}"]
+
+
 def write(m, icon_rows, icon_keys, comment, pal, preview_only=False):
     if not m.display and m.ident.startswith("bow_"):
         m.display = HDISP.bow_display(m.hold)
@@ -113,6 +131,7 @@ def write(m, icon_rows, icon_keys, comment, pal, preview_only=False):
     for mm in [m] + states:
         (MODEL_DIR / f"{mm.ident}.json").write_text(json.dumps(mm.to_json(f"resona:item/hero/{m.ident}", CREDIT), indent=1)
                                                     + "\n", encoding="utf-8")
+    write_tp_variants(MODEL_DIR, m.ident, family(m.ident))
     p = SPRITES / TEX_DIR / f"{m.ident}.yml"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(m.sprite_text(comment), encoding="utf-8")

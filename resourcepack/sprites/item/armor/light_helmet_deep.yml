@@ -7,7 +7,7 @@ keys:
   "q": ink.5
   "r": ink.4
   "s": ink.3
-  "w": bronze.2
+  "x": void.2
   "1": vio.2
   "2": vio.1
   "3": vio.0
@@ -19,13 +19,13 @@ pixels: |
   ...o12223334o...
   ..o1223333344o..
   ..o2223333344o..
-  ..o12kkkkkk34o..
+  ..o122kkkk334o..
   ..o12kkkkkk34o..
   ..o12kkkkkk34o..
   ..o12kkkkkk34o..
   .opqpqqpqqrrrso.
   .oqpqqpqqqrrsso.
   ..oo34oooo43oo..
-  ...owo....owo...
+  ...oxo....oxo...
   ....o......o....
   ................

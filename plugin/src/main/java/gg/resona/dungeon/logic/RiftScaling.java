@@ -41,6 +41,14 @@ public final class RiftScaling {
         return Math.min(Balance.MAX_LEVEL, Math.max(1, level) + Math.min(5, (t - 1) / 3));
     }
 
+    /**
+     * Extra item find of rift loot (rarer drops at higher tiers, GDD §11): +3% per tier above the first, at most +75%.
+     * Added to the looter's own item find; the item module caps the total.
+     */
+    public static double itemFindBonus(int tier) {
+        return Math.min(0.75, 0.03 * (Math.max(1, tier) - 1));
+    }
+
     /** Time limit: a base plus a share per fighting room. */
     public static int timeLimitSeconds(int base, int perRoom, int fightRooms) {
         return Math.max(60, base + perRoom * Math.max(0, fightRooms));

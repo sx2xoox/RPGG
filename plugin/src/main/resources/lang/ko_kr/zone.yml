@@ -35,7 +35,10 @@ zone:
   waystone:
     activated: "<prefix><c:text>공명 신전 활성화</c:text> <c:dim>·</c:dim> <c:secondary><waystone></c:secondary> <c:muted>· 부활 지점으로 지정됨</c:muted>"
     respawn_set: "<c:secondary><waystone></c:secondary> <c:muted>· 부활 지점으로 지정됨</c:muted>"
-    label: "<c:secondary><waystone></c:secondary>\n<c:dim><zone></c:dim>"
+    # 신전 위 이름판. 색은 판 양식이 정한다(신전 이름 청록, 지역 이름 양피지).
+    label:
+      name: "<waystone>"
+      zone: "<zone>"
 
   travel:
     remote_disabled: "<prefix><c:warning>공명 신전 앞에서만 이동할 수 있습니다</c:warning>"

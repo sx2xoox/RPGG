@@ -140,25 +140,30 @@ def thrown_knife():
 
 # ---------------------------------------------------------------------------------------------- rustwood
 def rust_greataxe():
-    keys = {"s": "steel.3", "S": "steel.2", "b": "rust.3", "B": "rust.2", "C": "rust.1", "D": "rust.0", "E": "ink.2",
-            "w": "wood.2", "W": "wood.1", "X": "wood.0", "q": "bronze.2", "Q": "bronze.1"}
-    # bearded felling head of corroded iron; a two-tone honed bevel whose edge is a saw (teeth alternate x 3 / 4)
+    keys = {"s": "steel.3", "S": "steel.2", "C": "steel.1", "K": "steel.0", "b": "rust.3", "B": "rust.2",
+            "D": "rust.1", "d": "rust.0", "w": "wood.2", "W": "wood.1", "X": "wood.0", "q": "bronze.3",
+            "Q": "bronze.2", "R": "bronze.1"}
+    # Two-handed felling axe. Silhouette first: a long straight top edge square to the haft, a deep beard that
+    # hangs down the haft and is cut free of it by a notch (y 9-10), so the head never reads as a round blob.
+    # Material: corroded iron (steel.1 / steel.0 cheek) with orange rust blooms spreading from the eye, a honed
+    # two-tone steel edge filed into saw teeth (edge x alternates 2 / 3 every row), bronze collar under the head.
+    # (Round 1 filled the whole cheek with rust.2 / rust.3 and read as a drumstick - art-director critique.)
     return keys, [
         "................",
-        ".....sSb........",
-        "....sSbbBC......",
-        "...sSbbBBCDEwWX.",
-        "....sSbBBCDqWX..",
-        "...sSBBBCDEwX...",
-        "....sSBCDEwX....",
-        "...sSCCDEwX.....",
-        "....sSDEwX......",
-        ".....swWX.......",
+        "......sS........",
+        ".....sSCCb......",
+        "....sSCKbBK.wWX.",
+        "...sSCKbBDKwWX..",
+        "..sSCCbBDdqWX...",
+        "...sSCKBDKQX....",
+        "..sSCKDdKwX.....",
+        "...sSCdKwX......",
+        "..sSC..wWX......",
+        "..sS..wWX.......",
         ".....wWX........",
-        "....qqQ.........",
+        "....qQR.........",
         "...wWX..........",
         "..wWX...........",
-        ".wWX............",
         "................",
     ]
 
@@ -290,25 +295,29 @@ def orvin_blade():
 # ---------------------------------------------------------------------------------------------- mire
 def bell_clapper():
     keys = {"a": "ash.4", "A": "ash.3", "B": "ash.2", "C": "ash.1", "D": "ash.0", "e": "fire.2", "E": "fire.1",
-            "S": "steel.2", "T": "steel.1", "h": "wood.1", "H": "wood.0", "r": "parch.3", "R": "parch.1"}
-    # a sooty iron bell clapper (teardrop, hang ring on top, ember crack) bolted onto a charred shaft, rope grip
+            "S": "steel.2", "T": "steel.1", "U": "steel.3", "h": "wood.2", "H": "wood.1", "X": "wood.0",
+            "r": "parch.3", "R": "parch.1"}
+    # A sooty iron bell clapper - a heavy 6 px pear-shaped weight, lit top-left and sinking into soot at the
+    # lower-right, its hang loop still on top and an ember crack glowing down its face - bolted onto a charred
+    # club with a bright iron band at the joint, rope grip, wooden butt. (Round 1's 5 px oval on a thin stick read
+    # as a racket in a zombie's hand.)
     return keys, [
         "................",
-        "............S...",
-        "...........S.T..",
-        "..........aAAT..",
-        ".........aAABBC.",
-        ".........AABeBC.",
-        ".........ABBEBD.",
-        ".........BBeCCD.",
-        ".........CCCDD..",
-        "........TTDD....",
-        ".......hHT......",
-        "......hH........",
-        ".....hH.........",
+        "...........U....",
+        "..........T.T...",
+        ".........aAAB...",
+        "........aAABBC..",
+        "........AABeBC..",
+        "........ABBECD..",
+        "........BCECDD..",
+        ".......TUCDD....",
+        "......hHT.......",
+        ".....hHX........",
         "....rR..........",
         "...Rr...........",
-        "..hH............",
+        "..rR............",
+        "..hX............",
+        "................",
     ]
 
 
@@ -343,19 +352,21 @@ HUSH = {"A": "steel.2", "B": "steel.1", "C": "steel.0", "D": "ink.2", "e": "stee
 
 def hush_axe():
     keys = dict(HUSH)
-    # Order of Hush battle axe: bearded black-iron head, polished edge, engraved gold bell, back spike,
-    # slim black haft with gold ferrules
+    # Order of Hush battle axe: bearded black-iron head - straight top edge square to the haft, polished steel
+    # edge to the light, the face darkening to black iron at the eye, a beard cut free of the haft by a notch -
+    # an engraved gold bell (knob, body, lip) set at the eye, a short back spike, slim black haft with gold
+    # ferrules. (Round 1 drew an oval head with the bell in its centre and read as a paddle / round shield.)
     return keys, [
         "................",
-        ".....eAA........",
-        "....eABBC....wX.",
-        "...eABgBCD..wX..",
-        "...eAgGhCDDwX...",
-        "...eAhhHCDwXBC..",
-        "....eABCDwX.....",
-        "....eACDwX......",
-        ".....eDwX.......",
-        "......wX........",
+        "......eA........",
+        ".....eABCD...wX.",
+        "....eABBgCDDwX..",
+        "...eABBgGhDwX...",
+        "...eABBhHDwXBC..",
+        "..eABBCDDwX.....",
+        "..eABCD.wX......",
+        "...eAD.wX.......",
+        "...eD.wX........",
         ".....GH.........",
         "....wX..........",
         "...wX...........",
@@ -421,8 +432,9 @@ def hush_halberd():
 # ---------------------------------------------------------------------------------------------- projectiles
 def orb_lightning():
     keys = {"W": "common.3", "w": "lightning.2", "y": "lightning.1", "Y": "lightning.0",
-            "h": "lightning.1@150"}
-    # crackling ball: white-hot heart, pale -> yellow plasma with a soft translucent fringe (no hard rim, so it
+            "h": "lightning.1@150", "H": "lightning.0@170"}
+    # crackling ball: small white-hot heart, saturated yellow plasma (round 1's wide pale core washed out against
+    # day sky in game) with a soft translucent fringe that turns dark gold on the shadow side (no hard rim, so it
     # never reads as a coin), four forked zigzag bolts leaping off the surface (NE, E, SW, W), each bolt one
     # connected 8-neighbour line with a dark-gold kink so it holds on bright sky
     g = [["." for _ in range(16)] for _ in range(16)]
@@ -432,9 +444,9 @@ def orb_lightning():
             r = ((x - cx + 0.6) ** 2 + (y - cy + 0.6) ** 2) ** 0.5      # heart offset toward the light
             q = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
             if q <= 3.4:
-                g[y][x] = "W" if r <= 1.0 else "w" if r <= 2.2 else "Y" if q > 2.6 and x + y >= 17 else "y"
+                g[y][x] = "W" if r <= 0.8 else "w" if r <= 1.7 else "Y" if q > 2.4 and x + y >= 16 else "y"
             elif q <= 4.1:
-                g[y][x] = "h"
+                g[y][x] = "H" if x + y >= 17 else "h"      # fringe darkens on the shadow side
     bolts = {
         "y": [(11, 4), (12, 3), (12, 2), (13, 1),          # NE: up and out, forked at the elbow
               (12, 8), (13, 8), (14, 7),                   # E
@@ -556,8 +568,8 @@ NOTES = {
                     "spine, hanging hole), black bolster + gold rivets, leather grip, red rag. Carrier iron_axe.",
     "thrown_knife": "Throwing knife (Bran's knife fan): leaf blade + cloth grip + ring pommel, one clean diagonal\n"
                     "that reads billboarded at 0.6 block.",
-    "rust_greataxe": "Logger foreman's rusted felling axe: flared bearded head of corroded iron, sharpened steel\n"
-                     "saw-tooth edge, bronze collars on a dark haft. Carrier iron_axe.",
+    "rust_greataxe": "Logger foreman's rusted felling axe: long bearded head of corroded iron with orange rust blooms\n"
+                     "from the eye, honed steel saw-tooth edge, bronze collar, ash haft. Carrier iron_axe.",
     "glass_bow": "Dune sniper's sea-glass recurve: frost-glass limbs with white glints, brass grip, pale string.\n"
                  "Carrier bow (skeleton); draw states _pulling_0..2 carry a wood arrow.",
     "hushed_blade": "Hushed knight's slim longsword (2 px blade): dark cold steel with hoarfrost creeping up the lit\n"
@@ -566,12 +578,12 @@ NOTES = {
                          "fuller, long cross guard with an inlaid frost bell, two-hand navy grip. Carrier diamond_sword.",
     "orvin_blade": "Silent King Orvin's blade: dark king's steel with ice crystals growing from the spine, gold\n"
                    "crown guard, violet grip, gold pommel with an ice drop. Carrier netherite_sword.",
-    "bell_clapper": "Ash bellringer's club: charred shaft with iron bands, a sooty bell clapper bolted on the end\n"
-                    "(hang loop on top, ember crack), rope grip. Carrier iron_shovel.",
+    "bell_clapper": "Ash bellringer's club: a heavy sooty bell clapper (hang loop on top, ember crack) bolted onto a\n"
+                    "charred club with an iron band, rope grip. Carrier iron_shovel.",
     "ash_harpoon": "Mire hunter's harpoon: ash-grey shaft, barbed steel head with two back-swept hooks, rope\n"
                    "lashing and a loose coil. Carrier iron_sword.",
-    "hush_axe": "Order of Hush battle axe: black iron bearded head with polished edge and engraved gold bell,\n"
-                "back spike, black haft with gold ferrules. Carrier iron_axe (hush_zealot).",
+    "hush_axe": "Order of Hush battle axe: bearded black-iron head (straight top, notched beard), polished edge,\n"
+                "engraved gold bell at the eye, back spike, black haft with gold ferrules. Carrier iron_axe (hush_zealot).",
     "executioner_axe": "Hush executioner's half-moon axe: one broad D-shaped black-iron blade (polished rim, ink back\n"
                        "plate, two gold rivets) on a dark wooden haft, black cloth knotted below. Carrier golden_axe.",
     "hush_halberd": "Hush vanguard's halberd: black pole with two gold rings and a gold cap, steel top spike, flared\n"
@@ -580,7 +592,8 @@ NOTES = {
                      "soft fringe, four forked zigzag bolts. Billboard ItemDisplay 0.6x (reed_wisp, sand_breeze).",
     "orb_prism": "Prism orb: an octahedral crystal split frost-blue (lit) / violet (shade) with a white ridge.\n"
                  "Billboard (mirror_queen_isera, prism_matriarch).",
-    "orb_frost": "Frost orb: six-armed snowflake star with a white hollow core. Billboard (frozen_chorister).",
+    "orb_frost": "Frost orb: eight-armed snowflake (long orthogonal arms with V branches, short diagonals) around a\n"
+                "white diamond heart. Billboard (frozen_chorister).",
     "orb_fire": "Fire orb: yellow-white core, orange body, dark-red base and flame tongues licking upward.\n"
                 "Billboard (bell_ember, bog_matron_hessa).",
     "orb_void": "Void orb: lit violet shell around a sunken black core, one lavender fracture, soft halo ring.\n"

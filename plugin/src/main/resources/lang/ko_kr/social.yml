@@ -16,7 +16,7 @@ social:
     cancel: "취소"
     confirm: "확인"
     prev: "이전 페이지"
-    next: "다음"
+    next: "다음 페이지"
     page: "<c:text><page></c:text><c:dim> / <pages> 쪽</c:dim>"
     no_class: "<c:dim>직업 없음</c:dim>"
     err:
@@ -127,7 +127,7 @@ social:
       listing_on: "<c:success>게시 중</c:success> <c:dim>·</c:dim> <goal>"
       listing_off: "<c:dim>게시하지 않음</c:dim>"
       listing_lore: "<c:primary>클릭</c:primary> <c:muted>모집 목적 선택</c:muted>"
-      listing_need_party: "<c:dim>파티원을 한 명 이상 초대한 뒤 게시 가능</c:dim>"
+      listing_solo: "<c:dim>게시하지 않음 · 파티가 없어도 혼자 모집을 올릴 수 있음</c:dim>"
       listing_leader_only: "<c:dim>파티장만 게시 가능</c:dim>"
       listing_current: "<c:success>게시 중</c:success>"
       listing_intro: "<c:muted>파티 찾기 게시판에 올릴 모집 목적</c:muted>"
@@ -199,6 +199,7 @@ social:
         - "<c:muted>파티장이 올린 모집 글 목록</c:muted>"
         - "<c:muted>클릭하면 파티장에게 가입 신청이 감</c:muted>"
         - "<c:muted>파티장이 수락하면 바로 합류</c:muted>"
+        - "<c:muted>파티가 없어도 파티 창에서 혼자 모집을 올릴 수 있음</c:muted>"
         - ""
         - "<c:dim>인원이 차면 모집 글은 자동으로 내려감</c:dim>"
 
@@ -476,8 +477,9 @@ social:
       help: "<c:primary>길드 창고 안내</c:primary>"
       help_lore:
         - "<c:muted>길드원이 함께 쓰는 보관함 · 탭당 45칸</c:muted>"
-        - "<c:muted>인벤토리 물품 클릭: 넣기</c:muted>"
-        - "<c:muted>창고 물품 클릭: 꺼내기 (직급별 하루 한도)</c:muted>"
+        - "<c:muted>인벤토리 물품 좌클릭: 묶음째 넣기 · 우클릭: 1개</c:muted>"
+        - "<c:muted>창고 물품 좌클릭: 묶음째 꺼내기 · 우클릭: 1개</c:muted>"
+        - "<c:muted>꺼내기는 직급별 하루 한도(개수) 안에서</c:muted>"
         - ""
         - "<c:dim>귀속 · 퀘스트 물품은 넣을 수 없음</c:dim>"
         - "<c:dim>모든 입출고는 길드 기록에 남음</c:dim>"

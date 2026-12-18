@@ -58,6 +58,14 @@ class LogicTest {
     }
 
     @Test
+    void lootRarityRisesWithTier() {
+        assertEquals(0, RiftScaling.itemFindBonus(1), 1e-9);
+        assertEquals(0.27, RiftScaling.itemFindBonus(10), 1e-9);
+        assertEquals(0.75, RiftScaling.itemFindBonus(500), 1e-9, "capped");
+        for (int t = 1; t < 26; t++) assertTrue(RiftScaling.itemFindBonus(t + 1) > RiftScaling.itemFindBonus(t));
+    }
+
+    @Test
     void currenciesAndTime() {
         assertEquals(20, RiftScaling.crystals(1, 20, 4, true));
         assertEquals(56, RiftScaling.crystals(10, 20, 4, true));

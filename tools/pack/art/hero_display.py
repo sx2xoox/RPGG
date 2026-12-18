@@ -90,7 +90,9 @@ FIST = (0.0, -2.0, 1.5)
 THIRD_PERSON = {
     # heavy two-hander: upright (world ~63 deg), upper hand right under the guard, longer read at 10+ blocks
     "greatsword": ("edge", 45, 6, 0.6),
-    "sword_shield": ("edge", 35, 0, 0.6),
+    # the shield is strapped to the forearm in third person (tp variant models, forearm_shield below) and the
+    # left hand spins the item 180 deg about the blade so the shield stays on the outer side
+    "sword_shield": ("edge", 35, 0, 0.6, "spin"),
     # the knotted second kris hangs from the pommel: at 30 deg it trails back-down from the fist
     "daggers": ("edge", 30, 0, 0.6),
     # haft forward, hook rising in the vertical plane with the barbed inner edge toward the holder (pull cut),
@@ -137,20 +139,74 @@ def _land(rot, s, hold):
     return [round(FIST[i] - sum(R[i][j] * v[j] for j in range(3)), 3) for i in range(3)]
 
 
-def third_person(spec, hold, hands_preset):
+def _tp_rot(spec, hands_preset):
     if spec[0] == "edge":
-        _, elev, lean, s = spec
+        _, elev, lean, s = spec[:4]
         R = _axis_rot((1.0, 0.0, 0.0), elev)                       # model +Y -> (0, cos e, sin e), +X stays +X
         if lean:
             R = _mul(_axis_rot((0.0, 1.0, 0.0), lean), R)          # roll about forward: tip outward (+X)
-        rot = _euler_xyz(R)
+        return R, s
+    return _mat(*hands_preset[0]), hands_preset[2]
+
+
+def _spun(spec):
+    return spec[0] == "edge" and len(spec) > 4 and spec[4] == "spin"
+
+
+def third_person(spec, hold, hands_preset):
+    R, s = _tp_rot(spec, hands_preset)
+    rot = _euler_xyz(R)
+    right = pose(rot, _land(rot, s, hold), s)
+    # Left hand (r8, build/screens/weapon3d/hold_r8 off-hand shots): ItemTransform applies the lefthand entry as
+    # S*T*S (S = x mirror: y/z rotation and x translation negated) in the left arm's item space, where +X points
+    # INTO the body. The old entry (y/z pre-negated) therefore gave the right hand's rotation unmirrored: the
+    # greatsword tips crossed over the head, the bellstaff gallows and whip curls swung inward. The same entry as
+    # the right hand gives the mirrored pose (model X-asymmetry inward, Z-asymmetry outward: right for every
+    # family whose ornament slot is +-Z). "spin" families carry their asymmetry on +X (sword_shield: the shield),
+    # so the left hand also spins the item 180 deg about the blade: model +X faces outward again.
+    if _spun(spec):
+        lrot = _euler_xyz(_mul(R, _mat(0, 180, 0)))
+        left = pose(lrot, _land(lrot, s, hold), s)
     else:
-        rot, s = list(hands_preset[0]), hands_preset[2]
-    left = [rot[0], -rot[1], -rot[2]]
-    # the left hand is the mirror (ItemTransform negates y/z rotation and x translation again): landing the
-    # mirrored rotation on the x-symmetric FIST gives the mirrored pose
-    return {"thirdperson_righthand": pose(rot, _land(rot, s, hold), s),
-            "thirdperson_lefthand": pose(left, _land(left, s, hold), s)}
+        left = dict(right)
+    return {"thirdperson_righthand": right, "thirdperson_lefthand": left}
+
+
+# sword_shield third person: the fist holds the sword grip and the shield is strapped to the forearm, so the
+# shield parts (model x >= 9 plus straps/buckles) move outward and up the arm in a third-person-only variant
+# model (items.py context_models). Item-space delta per hand, px: outward 1.5, up the arm 3.
+SHIELD_FOREARM = (1.5, 3.0)
+
+
+def _is_shield(e):
+    nm = e.get("name", "")
+    return e["from"][0] >= 9.0 or "strap" in nm or "buckle" in nm
+
+
+def forearm_shield(model_json, family, hand):
+    """Copy of a built model json with the shield moved to the forearm for ``hand`` ('r' or 'l')."""
+    import copy
+    spec = THIRD_PERSON[family]
+    R, s = _tp_rot(spec, PRESETS[family]["hands"])
+    out_px, up_px = SHIELD_FOREARM
+    if hand == "l" and _spun(spec):
+        R = _mul(R, _mat(0, 180, 0))
+    # model delta = R^T d / s. The left entry is applied as S*R*S in the left arm's space, where outward is -X:
+    # (S R S)^T (-out, 0, up) = S R^T (out, 0, up), i.e. the right-hand formula with model x negated
+    d = (out_px, 0.0, up_px)
+    v = [sum(R[j][i] * d[j] for j in range(3)) / s for i in range(3)]
+    if hand == "l":
+        v[0] = -v[0]
+    m = copy.deepcopy(model_json)
+    for e in m["elements"]:
+        if not _is_shield(e):
+            continue
+        e["from"] = [round(e["from"][i] + v[i], 4) for i in range(3)]
+        e["to"] = [round(e["to"][i] + v[i], 4) for i in range(3)]
+        if e.get("rotation"):
+            o = e["rotation"]["origin"]
+            e["rotation"]["origin"] = [round(o[i] + v[i], 4) for i in range(3)]
+    return m
 
 
 # family -> hands(tp_rot, tp_tr, tp_s, fp_rot, fp_tr, fp_s), rest(ground_s, gui_rot, gui_s, fixed_s)

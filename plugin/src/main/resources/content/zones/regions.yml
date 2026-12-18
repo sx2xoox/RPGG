@@ -69,6 +69,24 @@ lumen_rift_court:
   description:
     - 균열 관문이 서 있는 검은 돌 광장.
 
+# 등불곶과 바다 기둥(RPG 대륙 월드 전용, docs/WORLD.md §3.1): 루멘 항구 서쪽 곶 끝, 징검돌 길, 귀 기울인 순례자 석상.
+lumen_lantern_point:
+  name: 등불곶
+  subtitle: 순례자가 무릎 꿇은 바다 기둥
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: polygon
+    points: [[-202, 80], [-150, 70], [-98, 104], [-94, 152], [-132, 156], [-184, 120]]
+  rules:
+    weather: clear
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 징검돌 사이가 한 걸음이라 아이들도 건넌다. 돌아올 때는 다들 한 번씩 뒤를 본다.
+
 whispering_fields:
   name: 속삭이는 들판
   subtitle: 바람에 노래가 실린 초원

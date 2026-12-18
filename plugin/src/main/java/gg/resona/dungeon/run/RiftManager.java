@@ -70,8 +70,11 @@ public final class RiftManager {
 
     public static final DataKey<RiftProgress> PROGRESS = DataKey.character("dungeon.progress", RiftProgress.class, RiftProgress::new);
 
-    /** A tracked enemy: which run and room it belongs to and what it is worth. */
-    record MobRef(RiftRun run, int room, WavePlanner.SpawnEntry entry) {
+    /**
+     * A tracked enemy: which run and room it belongs to and what it is worth. {@code loot} is false for guardian phase
+     * adds, which come back every time the guardian is pulled again and must not be farmable.
+     */
+    record MobRef(RiftRun run, int room, WavePlanner.SpawnEntry entry, boolean loot) {
     }
 
     /** Outcome of an open attempt for the gate menu. */
@@ -355,7 +358,10 @@ public final class RiftManager {
         boolean rollover = lastSeason >= 0;
         lastSeason = s.index();
         weeklySeason = -1;
-        repo.ensureSeason(s.index(), s.startMillis(), s.endMillis(), String.join(",", weeklyModifiers()));
+        repo.ensureSeason(s.index(), s.startMillis(), s.endMillis(), String.join(",", weeklyModifiers()))
+                .whenComplete((v, err) -> {
+                    if (err != null) plugin.getLogger().log(java.util.logging.Level.WARNING, "Could not store rift season " + s.index(), err);
+                });
         if (rollover) {
             Component mods = Component.empty();
             List<ModifierDef> defs = weeklyModifierDefs();
@@ -757,6 +763,34 @@ public final class RiftManager {
         return run.respawnPoint(m.index);
     }
 
+    /**
+     * HUD listener: the HUD just (re)showed its own boss-bar lines (respawn, mode change), so the rift timer bar is
+     * shown again to stay below them.
+     */
+    public void reshowBar(Player p) {
+        RiftRun run = runOf(p);
+        if (run == null || run.bar == null || run.state == RiftRun.State.PREPARING || run.state == RiftRun.State.CLOSED) return;
+        RunMember m = run.members.get(p.getUniqueId());
+        if (m == null || !m.present || !m.online || p.getWorld() != run.world) return;
+        p.hideBossBar(run.bar);
+        p.showBossBar(run.bar);
+    }
+
+    /**
+     * A player arrived in the instance world. Members (entering, rejoining, admin room hops) stay; anyone else without
+     * the admin permission is sent to the spawn, since an instance belongs to its party alone.
+     */
+    public void arrivedInInstance(Player p) {
+        RiftRun run = runOf(p);
+        if (run != null) return;
+        if (p.hasPermission("resona.admin")) return;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!p.isOnline() || p.getWorld() != instance.world() || runOf(p) != null) return;
+            Messages.send(p, "dungeon.run.not_member");
+            p.teleportAsync(plugin.spawnLocation());
+        });
+    }
+
     void statsDirty(Player p) {
         PlayerSession s = plugin.sessions().active(p);
         if (s != null) plugin.stats().markDirty(s);
@@ -788,10 +822,17 @@ public final class RiftManager {
         if (h != null) h.removeMarkers(p, "rift.");
     }
 
-    void dropLoot(String table, Player p, Location at, int itemLevel) {
+    /** Personal ground loot owned by {@code p}; higher tiers roll rarer gear. */
+    void dropLoot(String table, Player p, Location at, int itemLevel, int tier) {
         ItemService items = items();
         if (items == null || !items.hasLootTable(table)) return;
-        items.rollAndDrop(table, p, at, itemLevel);
+        items.dropLoot(p, at, items.roll(table, lootContext(items, p, itemLevel, tier)));
+    }
+
+    static gg.resona.item.loot.LootContext lootContext(ItemService items, Player p, int itemLevel, int tier) {
+        gg.resona.item.loot.LootContext base = items.lootContext(p, itemLevel);
+        return new gg.resona.item.loot.LootContext(itemLevel, base.itemFind() + RiftScaling.itemFindBonus(tier), base.classId(),
+                base.rng());
     }
 
     /** Fire-zone damage: a share of max health as fire, mitigated by fire resistance. */

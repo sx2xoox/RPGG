@@ -3261,8 +3261,8 @@
   "thirdperson_lefthand": {
    "rotation": [
     30.0,
-    -0.0,
-    0.0
+    0.0,
+    -0.0
    ],
    "translation": [
     0.0,

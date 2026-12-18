@@ -2,7 +2,7 @@
 letter in front of "Lv.12"), full ink.1 outline (added automatically), light from the top-left.
 
     icon.mob.rank_elite        8x8  small gold heater shield + one orange (legendary) gem
-    icon.mob.rank_champion     8x8  gold shield over two crossed blade tips, two gems
+    icon.mob.rank_champion     8x8  the elite shield crossed corner to corner by two blades, two orange pommel gems
     icon.mob.rank_boss         9x8  three-pointed crown, violet band + violet gem (vio + gold)
     icon.mob.rank_world_boss   9x8  cracked gold bell (Fallen Belfry motif) with a red rim (gold + hp)
     icon.mob.enraged           8x8  red horned skull with bright orange eyes
@@ -28,16 +28,16 @@ def drawings(Drawing):
         "Elite badge: small gold heater shield, dark field, one orange gem.", size=(8, 8), kind="icon", line=False))
     d.append(Drawing("icon.mob.rank_champion", [
         ".oooooo.",
-        "oL5444lo",
+        "oA5444co",
         "o4AkkB2o",
         "o4kABk2o",
-        "o3hkkh2o",
-        ".o3kk2o.",
+        "o3kBAk2o",
+        ".oLkkLo.",
         "..o21o..",
         "...oo...",
-    ], {**GOLD, "k": "ink.3", "A": "steel.3", "B": "steel.2", "h": "bronze.3", "L": "legendary.2",
-        "l": "legendary.1"},
-        "Champion badge: the elite shield with two crossed blades on its field and two orange gems on the rim.",
+    ], {**GOLD, "k": "ink.3", "A": "steel.3", "B": "steel.2", "c": "steel.1", "L": "legendary.2"},
+        "Champion badge: the elite shield crossed corner to corner by two blades (tips on the rim, orange gem\n"
+        "pommels at the foot) - a full X, not a 2 px cross that read as a mask.",
         size=(8, 8), kind="icon", line=False))
     d.append(Drawing("icon.mob.rank_boss", [
         ".o..o..o.",

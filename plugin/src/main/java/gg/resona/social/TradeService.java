@@ -196,6 +196,7 @@ public final class TradeService {
         TradeMenu m = new TradeMenu(p, this, t, side);
         t.menu(side, m);
         t.input(side, false);
+        t.inputSince(side, 0);
         t.detachedSince(side, 0);
         m.open();
     }
@@ -251,6 +252,7 @@ public final class TradeService {
         if (s == null) return;
         long balance = Funds.balance(s);
         t.input(side, true);
+        t.inputSince(side, ctx.now());
         long current = t.state().gold(side);
         TextInputScreen.builder(p)
                 .coverInventory(false)
@@ -391,6 +393,10 @@ public final class TradeService {
                 cancel(t, "social.trade.cancelled_closed", null);
                 continue;
             }
+            // a gold input left open too long goes back to the trade window (trade.input-timeout-seconds)
+            for (int side = 0; side < 2; side++) {
+                if (t.input(side) && t.inputSince(side) > 0 && now - t.inputSince(side) > ctx.config().trade().inputTimeoutMs()) showMenu(t, side);
+            }
             if (t.state().due(now)) {
                 swap(t, a, b);
             } else if (t.state().phase() == TradeState.Phase.COUNTDOWN || t.state().lockRemaining(now) > 0) {
@@ -399,11 +405,15 @@ public final class TradeService {
         }
     }
 
-    /** A side that left the window for something other than the gold input for more than 2 s. */
+    /**
+     * A side that left the window for something other than the gold input for more than 2 s. The gold input only
+     * counts while an anvil view is actually open (a closed input that never called back must not hold the trade).
+     */
     private boolean detached(Trade t, int side, Player p, long now) {
         TradeMenu m = t.menu(side);
         boolean showing = m != null && p.getOpenInventory().getTopInventory().getHolder(false) == m;
-        if (showing || t.input(side)) {
+        boolean inInput = t.input(side) && p.getOpenInventory() instanceof org.bukkit.inventory.view.AnvilView;
+        if (showing || inInput) {
             t.detachedSince(side, 0);
             return false;
         }

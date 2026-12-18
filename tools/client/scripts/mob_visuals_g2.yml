@@ -228,14 +228,17 @@ steps:
   - kill @e[tag=mv_qa]
 - wait: 2
 - server:
+  - fill 6590 100 6503 6610 104 6503 barrier
+- wait: 1
+- server:
   - gamemode creative {player}
-  - tp {player} 6597.5 100 6509.5 0 90
+  - tp {player} 6596.0 100 6509.5 0 90
   - execute as {player} run rpgmob spawn field_bandit 6
-  - tp {player} 6599.5 100 6510.5 0 90
+  - tp {player} 6599.0 100 6510.5 0 90
   - execute as {player} run rpgmob spawn bandit_captain 8
-  - tp {player} 6601.5 100 6511.5 0 90
+  - tp {player} 6602.0 100 6511.5 0 90
   - execute as {player} run rpgmob spawn bandit_king_bran 10
-  - tp {player} 6603.5 100 6509.5 0 90
+  - tp {player} 6605.0 100 6509.5 0 90
   - execute as {player} run rpgmob spawn field_bandit_archer 6
 - wait: 1
 - server:
@@ -246,7 +249,7 @@ steps:
   - gamemode survival {player}
   - effect give {player} instant_health 1 4 true
   - effect give {player} resistance 30 4 true
-- wait: 2.0
+- wait: 1.5
 - screenshot: live_fields_aggro
 - wait: 1.5
 - screenshot: live_fields_aggro2
@@ -257,13 +260,13 @@ steps:
 - wait: 2
 - server:
   - gamemode creative {player}
-  - tp {player} 6597.5 100 6509.5 0 90
+  - tp {player} 6596.0 100 6509.5 0 90
   - execute as {player} run rpgmob spawn hush_zealot 4
-  - tp {player} 6599.5 100 6510.5 0 90
+  - tp {player} 6599.0 100 6510.5 0 90
   - execute as {player} run rpgmob spawn hush_executioner 5
-  - tp {player} 6601.5 100 6510.5 0 90
+  - tp {player} 6602.0 100 6510.5 0 90
   - execute as {player} run rpgmob spawn hush_vanguard 5
-  - tp {player} 6603.5 100 6509.5 0 90
+  - tp {player} 6605.0 100 6509.5 0 90
   - execute as {player} run rpgmob spawn hush_crossbowman 4
 - wait: 1
 - server:
@@ -274,7 +277,7 @@ steps:
   - gamemode survival {player}
   - effect give {player} instant_health 1 4 true
   - effect give {player} resistance 30 4 true
-- wait: 2.0
+- wait: 1.5
 - screenshot: live_belfry_aggro
 - wait: 1.5
 - screenshot: live_belfry_aggro2
@@ -285,13 +288,13 @@ steps:
 - wait: 2
 - server:
   - gamemode creative {player}
-  - tp {player} 6596.5 100 6511.5 0 90
+  - tp {player} 6594.5 100 6511.5 0 90
   - execute as {player} run rpgmob spawn reed_wisp 4
-  - tp {player} 6599.5 100 6512.5 0 90
+  - tp {player} 6599.0 100 6512.5 0 90
   - execute as {player} run rpgmob spawn frozen_chorister 5
-  - tp {player} 6602.5 100 6512.5 0 90
+  - tp {player} 6603.5 100 6512.5 0 90
   - execute as {player} run rpgmob spawn mire_witch 5
-  - tp {player} 6604.5 100 6511.5 0 90
+  - tp {player} 6606.5 100 6511.5 0 90
   - execute as {player} run rpgmob spawn bell_ember 5
 - wait: 1
 - server:
@@ -302,7 +305,7 @@ steps:
   - gamemode survival {player}
   - effect give {player} instant_health 1 4 true
   - effect give {player} resistance 30 4 true
-- wait: 2.0
+- wait: 1.5
 - screenshot: live_casters_aggro
 - wait: 1.5
 - screenshot: live_casters_aggro2
@@ -313,9 +316,149 @@ steps:
 - wait: 2
 - server:
   - gamemode creative {player}
-  - tp {player} 6597.5 100 6510.5 0 90
+  - tp {player} 6596.0 100 6509.5 0 90
+  - execute as {player} run rpgmob spawn rusted_logger 4
+  - tp {player} 6599.0 100 6510.5 0 90
+  - execute as {player} run rpgmob spawn logger_foreman 5
+  - tp {player} 6602.0 100 6510.5 0 90
+  - execute as {player} run rpgmob spawn rust_sentry 4
+  - tp {player} 6605.0 100 6511.5 0 90
+  - execute as {player} run rpgmob spawn scrap_colossus 5
+- wait: 1
+- server:
+  - tp {player} 6600.5 100 6498.5 0 6
+- wait: 3
+- screenshot: live_rustwood_idle
+- server:
+  - gamemode survival {player}
+  - effect give {player} instant_health 1 4 true
+  - effect give {player} resistance 30 4 true
+- wait: 1.5
+- screenshot: live_rustwood_aggro
+- wait: 1.5
+- screenshot: live_rustwood_aggro2
+- server:
+  - gamemode creative {player}
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - tp {player} 6596.0 100 6509.5 0 90
+  - execute as {player} run rpgmob spawn dune_ghoul 4
+  - tp {player} 6599.0 100 6510.5 0 90
+  - execute as {player} run rpgmob spawn dune_sniper 4
+  - tp {player} 6602.0 100 6511.5 0 90
+  - execute as {player} run rpgmob spawn sand_breeze 4
+  - tp {player} 6605.0 100 6513.5 0 90
+  - execute as {player} run rpgmob spawn mirror_queen_isera 6
+- wait: 1
+- server:
+  - tp {player} 6600.5 100 6498.5 0 6
+- wait: 3
+- screenshot: live_dunes_idle
+- server:
+  - gamemode survival {player}
+  - effect give {player} instant_health 1 4 true
+  - effect give {player} resistance 30 4 true
+- wait: 1.5
+- screenshot: live_dunes_aggro
+- wait: 1.5
+- screenshot: live_dunes_aggro2
+- server:
+  - gamemode creative {player}
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - tp {player} 6596.0 100 6509.5 0 90
+  - execute as {player} run rpgmob spawn hushed_knight 4
+  - tp {player} 6599.0 100 6510.5 0 90
+  - execute as {player} run rpgmob spawn hushed_captain 5
+  - tp {player} 6602.0 100 6509.5 0 90
+  - execute as {player} run rpgmob spawn frostbitten_pilgrim 4
+  - tp {player} 6605.0 100 6513.5 0 90
+  - execute as {player} run rpgmob spawn silent_king_orvin 6
+- wait: 1
+- server:
+  - tp {player} 6600.5 100 6498.5 0 6
+- wait: 3
+- screenshot: live_tundra_idle
+- server:
+  - gamemode survival {player}
+  - effect give {player} instant_health 1 4 true
+  - effect give {player} resistance 30 4 true
+- wait: 1.5
+- screenshot: live_tundra_aggro
+- wait: 1.5
+- screenshot: live_tundra_aggro2
+- server:
+  - gamemode creative {player}
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - tp {player} 6596.0 100 6509.5 0 90
+  - execute as {player} run rpgmob spawn ash_bellringer 4
+  - tp {player} 6599.0 100 6510.5 0 90
+  - execute as {player} run rpgmob spawn mire_hunter 5
+  - tp {player} 6602.0 100 6511.5 0 90
+  - execute as {player} run rpgmob spawn mire_witch 4
+  - tp {player} 6605.0 100 6513.5 0 90
+  - execute as {player} run rpgmob spawn bog_matron_hessa 6
+- wait: 1
+- server:
+  - tp {player} 6600.5 100 6498.5 0 6
+- wait: 3
+- screenshot: live_mire_idle
+- server:
+  - gamemode survival {player}
+  - effect give {player} instant_health 1 4 true
+  - effect give {player} resistance 30 4 true
+- wait: 1.5
+- screenshot: live_mire_aggro
+- wait: 1.5
+- screenshot: live_mire_aggro2
+- server:
+  - gamemode creative {player}
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - tp {player} 6596.0 100 6509.5 0 90
+  - execute as {player} run rpgmob spawn entranced_miner 4
+  - tp {player} 6599.0 100 6510.5 0 90
+  - execute as {player} run rpgmob spawn abyss_archer 4
+  - tp {player} 6602.0 100 6511.5 0 90
+  - execute as {player} run rpgmob spawn abyss_priest 4
+  - tp {player} 6605.0 100 6512.5 0 90
+  - execute as {player} run rpgmob spawn abyss_hierarch 5
+- wait: 1
+- server:
+  - tp {player} 6600.5 100 6498.5 0 6
+- wait: 3
+- screenshot: live_deep_idle
+- server:
+  - gamemode survival {player}
+  - effect give {player} instant_health 1 4 true
+  - effect give {player} resistance 30 4 true
+- wait: 1.5
+- screenshot: live_deep_aggro
+- wait: 1.5
+- screenshot: live_deep_aggro2
+- server:
+  - gamemode creative {player}
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - tp {player} 6596.0 100 6510.5 0 90
   - execute as {player} run rpgmob spawn rust_golem 6 champion
-  - tp {player} 6602.5 100 6513.5 0 90
+  - tp {player} 6603.5 100 6513.5 0 90
   - execute as {player} run rpgmob spawn herald_of_silence 8
 - wait: 1
 - server:
@@ -326,7 +469,7 @@ steps:
   - gamemode survival {player}
   - effect give {player} instant_health 1 4 true
   - effect give {player} resistance 30 4 true
-- wait: 2.0
+- wait: 1.5
 - screenshot: live_ranks_aggro
 - wait: 1.5
 - screenshot: live_ranks_aggro2

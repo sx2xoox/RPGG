@@ -5,6 +5,7 @@ import gg.resona.core.economy.Currency;
 import gg.resona.core.economy.WalletService;
 import gg.resona.core.event.Activity;
 import gg.resona.core.event.RpgActivityEvent;
+import gg.resona.core.text.Glyphs;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
@@ -17,6 +18,11 @@ import gg.resona.item.loot.LootDrop;
 import gg.resona.item.model.Rarity;
 import gg.resona.profile.PlayerSession;
 import gg.resona.stat.Stat;
+import gg.resona.ui.screen.text.FontMetrics;
+import gg.resona.ui.screen.text.Span;
+import gg.resona.ui.world.PlateLayout;
+import gg.resona.ui.world.PlateStyle;
+import gg.resona.ui.world.WorldPlate;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
@@ -28,10 +34,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -43,10 +47,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
-import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
-import org.joml.AxisAngle4f;
-import org.joml.Vector3f;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -74,7 +75,7 @@ public final class GroundDrops implements Listener {
     public static final NamespacedKey AMOUNT = Keys.of("drop_amount");
     private static final NamespacedKey NONCE = Keys.of("drop_nonce");
 
-    private record Tracked(Item item, TextDisplay label, Rarity rarity, boolean beam, long expiresAt) {
+    private record Tracked(Item item, WorldPlate label, Rarity rarity, boolean beam, long expiresAt) {
     }
 
     private final ResonaPlugin plugin;
@@ -127,7 +128,7 @@ public final class GroundDrops implements Listener {
 
     public void shutdown() {
         for (Tracked t : tracked.values()) {
-            if (t.label() != null && t.label().isValid()) t.label().remove();
+            if (t.label() != null) t.label().remove();
             if (t.item().isValid()) t.item().remove();
             Team team = teams.get(t.rarity());
             if (team != null) team.removeEntry(t.item().getUniqueId().toString());
@@ -166,8 +167,8 @@ public final class GroundDrops implements Listener {
             item.setGlowing(true);
             teams.get(rarity).addEntry(item.getUniqueId().toString());
         }
-        TextDisplay label = null;
-        if (gear && rarity.atLeast(labelMin)) label = spawnLabel(item, stack);
+        WorldPlate label = null;
+        if (gear && rarity.atLeast(labelMin)) label = spawnLabel(item, stack, rarity);
         boolean beam = gear && rarity.atLeast(beamMin);
         if (beam) dropCue(at, rarity);
         else if (gear && rarity.atLeast(Rarity.RARE)) {
@@ -198,24 +199,20 @@ public final class GroundDrops implements Listener {
         return new Vector(Math.cos(angle) * speed, 0.22 + r.nextDouble(0.08), Math.sin(angle) * speed);
     }
 
-    private TextDisplay spawnLabel(Item item, ItemStack stack) {
+    /**
+     * Name plate over a dropped item (docs/modules/npc_presentation.md §5): one short glyph plate with rarity gems and the
+     * item name in the body font and its rarity colour, 0.75x, visible within 16 blocks.
+     */
+    private WorldPlate spawnLabel(Item item, ItemStack stack, Rarity rarity) {
         Component name = stack.getData(DataComponentTypes.ITEM_NAME);
-        if (name == null) return null;
-        TextDisplay td = item.getWorld().spawn(item.getLocation(), TextDisplay.class, d -> {
-            d.text(name);
-            d.setBillboard(Display.Billboard.CENTER);
-            d.setShadowed(true);
-            d.setSeeThrough(false);
-            d.setDefaultBackground(false);
-            d.setBackgroundColor(Color.fromARGB(110, 12, 10, 8));
-            d.setViewRange(0.35f);
-            d.setPersistent(false);
-            d.setTransformation(new Transformation(new Vector3f(0, 0.55f, 0), new AxisAngle4f(),
-                    new Vector3f(0.75f, 0.75f, 0.75f), new AxisAngle4f()));
-            d.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
-        });
-        item.addPassenger(td);
-        return td;
+        if (name == null || !WorldPlate.available()) return null;
+        FontMetrics fm = FontMetrics.bundled();
+        String gem = PlateStyle.rarityGem(rarity.id());
+        PlateLayout.Spec spec = new PlateLayout.Spec(PlateStyle.Size.SHORT,
+                PlateLayout.Row.body(fm, Span.of(name, rarity.color())), null, Glyphs.has(gem) ? gem : null, 0);
+        PlateLayout.Result r = PlateLayout.layout(spec, n -> Glyphs.get(n).width());
+        return WorldPlate.spawn(item.getLocation(), item, "drop", r,
+                WorldPlate.Placement.billboard(0.75f, 0.55f, 0f, 16f, true), null);
     }
 
     private void dropCue(Location at, Rarity rarity) {
@@ -298,7 +295,7 @@ public final class GroundDrops implements Listener {
     }
 
     private void cleanup(Tracked t) {
-        if (t.label() != null && t.label().isValid()) t.label().remove();
+        if (t.label() != null) t.label().remove();
         Team team = teams.get(t.rarity());
         if (team != null) team.removeEntry(t.item().getUniqueId().toString());
     }

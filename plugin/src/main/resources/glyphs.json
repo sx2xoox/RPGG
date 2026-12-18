@@ -4781,163 +4781,170 @@
       "height": 9,
       "ascent": 8
     },
-    "icon.ui.npc_guide": {
+    "icon.ui.npc_guard": {
       "font": "resona:icons",
       "char": "\ue0ac",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_guide": {
+      "font": "resona:icons",
+      "char": "\ue0ad",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_guild": {
       "font": "resona:icons",
-      "char": "\ue0ad",
+      "char": "\ue0ae",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_market": {
       "font": "resona:icons",
-      "char": "\ue0ae",
+      "char": "\ue0af",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_merchant": {
       "font": "resona:icons",
-      "char": "\ue0af",
+      "char": "\ue0b0",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_rift": {
       "font": "resona:icons",
-      "char": "\ue0b0",
+      "char": "\ue0b1",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_trainer": {
       "font": "resona:icons",
-      "char": "\ue0b1",
+      "char": "\ue0b2",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_available": {
       "font": "resona:icons",
-      "char": "\ue0b2",
+      "char": "\ue0b3",
       "width": 8,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_in_progress": {
       "font": "resona:icons",
-      "char": "\ue0b3",
+      "char": "\ue0b4",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_repeatable": {
       "font": "resona:icons",
-      "char": "\ue0b4",
+      "char": "\ue0b5",
       "width": 8,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_turnin": {
       "font": "resona:icons",
-      "char": "\ue0b5",
+      "char": "\ue0b6",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.rarity.common": {
       "font": "resona:icons",
-      "char": "\ue0b6",
+      "char": "\ue0b7",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.epic": {
       "font": "resona:icons",
-      "char": "\ue0b7",
+      "char": "\ue0b8",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.legendary": {
       "font": "resona:icons",
-      "char": "\ue0b8",
+      "char": "\ue0b9",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.mythic": {
       "font": "resona:icons",
-      "char": "\ue0b9",
+      "char": "\ue0ba",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.rare": {
       "font": "resona:icons",
-      "char": "\ue0ba",
+      "char": "\ue0bb",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.set": {
       "font": "resona:icons",
-      "char": "\ue0bb",
+      "char": "\ue0bc",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.uncommon": {
       "font": "resona:icons",
-      "char": "\ue0bc",
+      "char": "\ue0bd",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.socket_empty": {
       "font": "resona:icons",
-      "char": "\ue0bd",
+      "char": "\ue0be",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.socket_filled": {
       "font": "resona:icons",
-      "char": "\ue0be",
+      "char": "\ue0bf",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.star": {
       "font": "resona:icons",
-      "char": "\ue0bf",
+      "char": "\ue0c0",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.star_empty": {
       "font": "resona:icons",
-      "char": "\ue0c0",
+      "char": "\ue0c1",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.tier_dot": {
       "font": "resona:icons",
-      "char": "\ue0c1",
+      "char": "\ue0c2",
       "width": 6,
       "height": 5,
       "ascent": 6
     },
     "icon.ui.tier_dot_empty": {
       "font": "resona:icons",
-      "char": "\ue0c2",
+      "char": "\ue0c3",
       "width": 6,
       "height": 5,
       "ascent": 6
@@ -5172,6 +5179,384 @@
       "width": 177,
       "height": 221,
       "ascent": 13
+    },
+    "plate.gem.facility": {
+      "font": "resona:plate",
+      "char": "\ue000",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.guard": {
+      "font": "resona:plate",
+      "char": "\ue001",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.merchant": {
+      "font": "resona:plate",
+      "char": "\ue002",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_common": {
+      "font": "resona:plate",
+      "char": "\ue003",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_epic": {
+      "font": "resona:plate",
+      "char": "\ue004",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_legendary": {
+      "font": "resona:plate",
+      "char": "\ue005",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_mythic": {
+      "font": "resona:plate",
+      "char": "\ue006",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_rare": {
+      "font": "resona:plate",
+      "char": "\ue007",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_set": {
+      "font": "resona:plate",
+      "char": "\ue008",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rarity_uncommon": {
+      "font": "resona:plate",
+      "char": "\ue009",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.resident": {
+      "font": "resona:plate",
+      "char": "\ue00a",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.rift": {
+      "font": "resona:plate",
+      "char": "\ue00b",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.shrine": {
+      "font": "resona:plate",
+      "char": "\ue00c",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.shrine_idle": {
+      "font": "resona:plate",
+      "char": "\ue00d",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.statue": {
+      "font": "resona:plate",
+      "char": "\ue00e",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.gem.trainer": {
+      "font": "resona:plate",
+      "char": "\ue00f",
+      "width": 8,
+      "height": 7,
+      "ascent": 15
+    },
+    "plate.icon.banker": {
+      "font": "resona:plate",
+      "char": "\ue010",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.banker@role": {
+      "font": "resona:plate_role",
+      "char": "\ue010",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.blacksmith": {
+      "font": "resona:plate",
+      "char": "\ue011",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.blacksmith@role": {
+      "font": "resona:plate_role",
+      "char": "\ue011",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.guard": {
+      "font": "resona:plate",
+      "char": "\ue012",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.guard@role": {
+      "font": "resona:plate_role",
+      "char": "\ue012",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.guide": {
+      "font": "resona:plate",
+      "char": "\ue013",
+      "width": 9,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.guide@role": {
+      "font": "resona:plate_role",
+      "char": "\ue013",
+      "width": 9,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.guild": {
+      "font": "resona:plate",
+      "char": "\ue014",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.guild@role": {
+      "font": "resona:plate_role",
+      "char": "\ue014",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.market": {
+      "font": "resona:plate",
+      "char": "\ue015",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.market@role": {
+      "font": "resona:plate_role",
+      "char": "\ue015",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.merchant": {
+      "font": "resona:plate",
+      "char": "\ue016",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.merchant@role": {
+      "font": "resona:plate_role",
+      "char": "\ue016",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.rift": {
+      "font": "resona:plate",
+      "char": "\ue017",
+      "width": 9,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.rift@role": {
+      "font": "resona:plate_role",
+      "char": "\ue017",
+      "width": 9,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.icon.trainer": {
+      "font": "resona:plate",
+      "char": "\ue018",
+      "width": 10,
+      "height": 9,
+      "ascent": 7
+    },
+    "plate.icon.trainer@role": {
+      "font": "resona:plate_role",
+      "char": "\ue018",
+      "width": 10,
+      "height": 9,
+      "ascent": -9
+    },
+    "plate.short.left": {
+      "font": "resona:plate",
+      "char": "\ue019",
+      "width": 4,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.right": {
+      "font": "resona:plate",
+      "char": "\ue01a",
+      "width": 4,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_1": {
+      "font": "resona:plate",
+      "char": "\ue01b",
+      "width": 2,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_128": {
+      "font": "resona:plate",
+      "char": "\ue01c",
+      "width": 129,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_16": {
+      "font": "resona:plate",
+      "char": "\ue01d",
+      "width": 17,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_2": {
+      "font": "resona:plate",
+      "char": "\ue01e",
+      "width": 3,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_32": {
+      "font": "resona:plate",
+      "char": "\ue01f",
+      "width": 33,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_4": {
+      "font": "resona:plate",
+      "char": "\ue020",
+      "width": 5,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_64": {
+      "font": "resona:plate",
+      "char": "\ue021",
+      "width": 65,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.short.run_8": {
+      "font": "resona:plate",
+      "char": "\ue022",
+      "width": 9,
+      "height": 18,
+      "ascent": 12
+    },
+    "plate.tall.left": {
+      "font": "resona:plate",
+      "char": "\ue023",
+      "width": 4,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.right": {
+      "font": "resona:plate",
+      "char": "\ue024",
+      "width": 4,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_1": {
+      "font": "resona:plate",
+      "char": "\ue025",
+      "width": 2,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_128": {
+      "font": "resona:plate",
+      "char": "\ue026",
+      "width": 129,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_16": {
+      "font": "resona:plate",
+      "char": "\ue027",
+      "width": 17,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_2": {
+      "font": "resona:plate",
+      "char": "\ue028",
+      "width": 3,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_32": {
+      "font": "resona:plate",
+      "char": "\ue029",
+      "width": 33,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_4": {
+      "font": "resona:plate",
+      "char": "\ue02a",
+      "width": 5,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_64": {
+      "font": "resona:plate",
+      "char": "\ue02b",
+      "width": 65,
+      "height": 33,
+      "ascent": 12
+    },
+    "plate.tall.run_8": {
+      "font": "resona:plate",
+      "char": "\ue02c",
+      "width": 9,
+      "height": 33,
+      "ascent": 12
     },
     "screen.banner.hp": {
       "font": "resona:screen",

@@ -201,58 +201,131 @@ def whip_resonant():
 
 
 # ---------------------------------------------------------------------------- legendary whips
+# Legendaries keep the family frame (stock, S thong, hold) but change the thong's STRUCTURE, not its colour:
+# dune_thunder's outer half is fused lightning glass with forked spurs, breaking_note's thong is a column of
+# bell-metal shards held apart by light, the last ones already floating free (art-director pass r8).
+def _normal(pts, k):
+    (za, ya), (zb, yb) = pts[k], pts[min(k + 1, len(pts) - 1)]
+    L = math.hypot(zb - za, yb - ya) or 1.0
+    return (-(yb - ya) / L, (zb - za) / L), ((zb - za) / L, (yb - ya) / L)
+
+
+def fulgurite(t):
+    """Lightning glass: hot white core column, pale yellow body, amber shadow on the lower edge."""
+    if t.d == "down" or t.edge_bottom:
+        return "lightning.0"
+    if t.d == "up" or t.edge_top:
+        return "holy.2"
+    return "lightning.1" if (t.c + 2 * t.r) % 5 else "lightning.2"
+
+
 @reg("dune_thunder", "whip", "c", icon="item/weapon_c/icon/dune_thunder")
 def dune_thunder():
     """Dune Thunder (legendary): an engraved brass handle wound with sand leather between gold rings, a sand
-    thong ringed in gold at every few plaits, and a cracker that splits three ways, each fork ending in a bead
-    of lightning glass (fulgurite) that glows."""
+    plaited thong ringed in gold - and from the middle on the thong is no longer leather but fused lightning
+    glass (fulgurite): a glowing pale-yellow glass rope with forked spurs breaking off it on alternate sides,
+    ending in a three-way cracker of glass bolts. The silhouette mark is the jagged, forking outer half."""
     m = HModel("dune_thunder")
     BR = ["bronze.1", "gold.2", "gold.3", "gold.4"]
     stock(m, engraved(BR, 2), lambda m: (m.add((6.9, -8.8, 6.9), (9.1, -6.5, 9.1), engraved(GOLD, 2), name="knob"),
-                                         m.add((7.5, -9.6, 7.5), (8.5, -8.8, 8.5), metal(GOLD, 3), name="knob_cap")),
+                                         m.add((7.5, -9.6, 7.5), (8.5, -8.8, 8.5), metal(GOLD, 3), name="knob_cap"),
+                                         m.add((6.6, -8.2, 7.5), (9.4, -7.1, 8.5), gem(["legendary.1", "lightning.1",
+                                               "lightning.2", "holy.2"], "holy.2"), name="knob_glass", emission=10)),
           engraved(GOLD, 2))
     m.add((7.05, -5.0, 7.05), (8.95, 2.0, 8.95), wrap(SAND, 1, pitch=0.75, lean=0.6), name="grip")
     for yy in (-5.4, 2.0):
         ring(m, yy, yy + 0.5, 1.05, metal(GOLD, 3), name=f"ring{yy}")
-    pts = thong(m, plaited(SAND, 1, 2))
-    for k in range(3, len(pts) - 2, 4):
+    pts = catmull(THONG, step=1.6)
+    n = len(pts) - 1
+    cut = int(n * 0.45)                                    # leather -> glass
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        th = thick_at(pts, i)
+        if i < cut:
+            seg(m, a, b, th, wrap(SAND, 2 if i % 2 else 1, pitch=0.75, lean=1.0), xt=th, over=0.3, name=f"thong{i}")
+        else:
+            seg(m, a, b, th + 0.15, fulgurite, xt=th + 0.15, over=0.3, name=f"glass{i}", emission=11)
+    for k in range(2, cut, 3):
         (za, ya), (zb, yb) = pts[k], pts[k + 1]
         th = thick_at(pts, k) + 0.35
         seg(m, (za, ya), ((za + zb) / 2, (ya + yb) / 2), th, metal(GOLD, 3), xt=th, over=0.0, name=f"gring{k}")
+    # the strike scar where leather turns to glass: a scorched collar
+    (za, ya) = pts[cut]
+    ring_t = thick_at(pts, cut) + 0.5
+    seg(m, pts[cut - 1], (za, ya), ring_t, metal(["ink.2", "ash.1", "legendary.0", "legendary.1"], 2), xt=ring_t, over=0.0,
+        name="scorch")
+    # forked spurs on alternate sides of the glass: two kinked strokes each, shorter toward the tip
+    side = 1
+    for k in range(cut + 1, n - 1, 2):
+        (nz, ny), (dz, dy) = _normal(pts, k)
+        base = pts[k]
+        ln = 2.6 - 0.25 * (k - cut)
+        mid = (base[0] + (nz * side * 0.8 + dz * 0.4) * ln, base[1] + (ny * side * 0.8 + dy * 0.4) * ln)
+        tip = (mid[0] + (nz * side * 0.3 + dz * 0.7) * ln * 0.7, mid[1] + (ny * side * 0.3 + dy * 0.7) * ln * 0.7)
+        seg(m, base, mid, 0.5, fulgurite, xt=0.5, over=0.15, name=f"spur{k}a", emission=12)
+        seg(m, mid, tip, 0.35, flat("lightning.2"), xt=0.35, over=0.1, name=f"spur{k}b", emission=12)
+        side = -side
     p, d = end_dir(pts)
     for k, ang in enumerate((-38, 0, 38)):
         a = math.radians(ang)
         dd = (d[0] * math.cos(a) - d[1] * math.sin(a), d[0] * math.sin(a) + d[1] * math.cos(a))
         q = along(p, dd, 2.0)
-        seg(m, p, q, 0.4, flat("parch.3"), xt=0.4, over=0.05, name=f"fork{k}")
-        diamond(m, q[1], q[0], 0.75, 0.9, lambda t: "lightning.2" if t.c + t.r < 2 else "lightning.1", name=f"bolt{k}", emission=12)
+        seg(m, p, q, 0.45, fulgurite, xt=0.45, over=0.05, name=f"fork{k}", emission=12)
+        diamond(m, q[1], q[0], 0.8, 0.9, lambda t: "holy.2" if t.c + t.r < 2 else "lightning.2", name=f"bolt{k}", emission=14)
     m.hold = WHIP_HOLD
-    return m, "Dune Thunder: brass handle, gold-ringed sand thong, three-way cracker tipped with glowing lightning glass"
+    return m, "Dune Thunder: brass handle, gold-ringed sand thong that turns into forked lightning glass, glass-bolt cracker"
+
+
+def bell_shard(t):
+    """White-gold bell metal: lit rim on top, engraved dark seam on the lower edge, pale body."""
+    if t.d == "up" or t.edge_top:
+        return "holy.2"
+    if t.d == "down" or t.edge_bottom:
+        return "gold.3"
+    return "gold.5" if t.c % 3 else "gold.4"
 
 
 @reg("breaking_note", "whip", "c", icon="item/weapon_c/icon/breaking_note")
 def breaking_note():
-    """Breaking Note (legendary): a white-gold handle with an engraved collar, a pale thong cracked open at every
-    joint where cyan light shows through (thin glowing bands), ending in the split lip of a bell - two halves
-    parted by a glowing cyan seam."""
+    """Breaking Note (legendary): woven, the story says, from the sound of the silence-day bell cracking. The
+    thong is a column of white-gold bell shards strung on a cyan thread of light: each shard is a thick
+    bevelled plate, the gaps between them glow, the gaps widen toward the tip and the last shards float free
+    of the thread. A cracked bell is the pommel; the tip is the split lip of the bell, parted by a glowing seam."""
     m = HModel("breaking_note")
     stock(m, engraved(WGOLD, 2), lambda m: (bell(m, 8.0, -8.9, 8.0, 2.4, 2.2, metal(WGOLD, 3), name="knob")), engraved(WGOLD, 2))
+    # the pommel bell's crack: a glowing line down one face of the bell
+    m.add((6.75, -11.0, 8.3), (9.25, -9.2, 8.7), flat("cyan.5"), name="knob_crack", emission=14)
     m.add((7.05, -5.0, 7.05), (8.95, 2.0, 8.95), wrap(CREAM, 1, pitch=0.75, lean=0.5), name="grip")
-    pts = thong(m, lambda i, n: wrap(IVORY, 2 if i % 2 else 1, pitch=0.75, lean=1.0))
-    for k in range(2, len(pts) - 2, 3):
-        (za, ya), (zb, yb) = pts[k], pts[k + 1]
-        th = thick_at(pts, k) + 0.1
-        q = (za + (zb - za) * 0.3, ya + (yb - ya) * 0.3)
-        seg(m, (za, ya), q, th, flat("cyan.5"), xt=th, over=0.0, name=f"crack{k}", emission=15)
+    pts = catmull(THONG, step=1.6)
+    n = len(pts) - 1
+    free = n - 3                                           # the last shards float free of the thread
+    # thread of light (shows in every gap)
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        if i >= free:
+            break
+        th = 0.8 - 0.25 * i / n
+        seg(m, a, b, th, flat("cyan.5"), xt=th, over=0.2, name=f"thread{i}", emission=15)
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        th = thick_at(pts, i, 1.55, 0.8) * (1.0 if i % 2 else 0.86)      # uneven shards, not a uniform plait
+        gap = 0.3 + 0.25 * i / n                           # fraction of the segment left open
+        if i >= free:
+            # drift: the shard sits further out along the curve and turned a little off the thread
+            (dz, dy) = (b[0] - a[0], b[1] - a[1])
+            shift = 0.35 * (i - free + 1)
+            a = (a[0] + dz * shift, a[1] + dy * shift)
+            b = (b[0] + dz * shift, b[1] + dy * shift)
+            gap = 0.45
+        q = (a[0] + (b[0] - a[0]) * (1 - gap), a[1] + (b[1] - a[1]) * (1 - gap))
+        seg(m, a, q, th, bell_shard, xt=th * 1.15, over=0.0, name=f"shard{i}")
     p, d = end_dir(pts)
+    p = (p[0] + d[0] * 1.2, p[1] + d[1] * 1.2)
     nz, ny = -d[1], d[0]
     for sg in (1, -1):
         c = (p[0] + nz * sg * 0.9 + d[0] * 0.9, p[1] + ny * sg * 0.9 + d[1] * 0.9)
-        seg(m, (c[0] - d[0] * 0.8, c[1] - d[1] * 0.8), (c[0] + d[0] * 0.8 + nz * sg * 0.5, c[1] + d[1] * 0.8 + ny * sg * 0.5), 1.1,
-            metal(WGOLD, 3), xt=1.4, over=0.0, name=f"lip{sg}")
-    seg(m, p, along(p, d, 1.9), 0.3, flat("cyan.5"), xt=1.5, over=0.0, name="seam", emission=15)
+        seg(m, (c[0] - d[0] * 0.8, c[1] - d[1] * 0.8), (c[0] + d[0] * 0.8 + nz * sg * 0.6, c[1] + d[1] * 0.8 + ny * sg * 0.6), 1.2,
+            metal(WGOLD, 3), xt=1.5, over=0.0, name=f"lip{sg}")
+    seg(m, p, along(p, d, 2.0), 0.35, flat("cyan.5"), xt=1.6, over=0.0, name="seam", emission=15)
     m.hold = WHIP_HOLD
-    return m, "Breaking Note: white-gold handle, thong cracked with cyan light at every joint, split bell-lip tip"
+    return m, "Breaking Note: white-gold bell shards strung on a glowing thread, the last ones floating free, split bell-lip tip"
 
 
 # ============================================================================ chain sickle
@@ -755,13 +828,24 @@ def war_fan_resonant():
 
 @reg("pilgrims_breeze", "war_fan", "c", icon="item/weapon_c/icon/pilgrims_breeze")
 def pilgrims_breeze():
-    """Pilgrim's Breeze (legendary): thirteen pale ash slats under cream silk painted with wildflowers (pink,
-    yellow and blue heads on green stalks, fixed positions), a carved ash guard pair, and two green ribbons
-    tied at the pivot streaming down past the grip - one long, one short."""
+    """Pilgrim's Breeze / 첫 춤 (legendary): the first dancer's fan, picked up at the edge of the fields. Thirteen
+    pale ash slats under cream silk painted with a meadow that runs across the folds - a band of green grass
+    blades rising from the inner rim, wildflowers on tall stalks above it - and the meadow does not stop at the
+    rim: five slats run on past the silk as grass stems and seed heads (a ragged, living top edge), and three
+    seed tufts drift away on the breeze above the leaf. Carved ash guards, bronze pivot, two green ribbons."""
     m = HModel("pilgrims_breeze")
     R, rin = 14.4, 4.2
-    flowers = ((-44, 10.6, "mythic.2"), (-22, 8.2, "lightning.1"), (-4, 11.6, "rare.2"), (18, 9.0, "mythic.3"),
-               (36, 11.2, "lightning.1"), (50, 8.4, "rare.2"), (-34, 12.6, "mythic.3"), (4, 7.4, "lightning.2"))
+    blades = [(-61 + 7.6 * k, 2.6 + 2.2 * abs(math.sin(k * 1.9)) + (1.2 if k % 3 == 0 else 0.0)) for k in range(17)]
+    flowers = ((-46, 11.4, "mythic.2"), (-27, 12.6, "lightning.1"), (-8, 11.0, "rare.2"), (12, 12.8, "mythic.3"),
+               (31, 11.2, "lightning.1"), (49, 12.4, "rare.2"))
+
+    def grass(p, r):
+        for pa, hgt in blades:
+            off = abs(p - pa) * math.radians(1) * r                # arc distance from the blade's centre line
+            top = rin + 0.6 + hgt
+            if r < top and off < 1.1 * (1 - (r - rin) / (top - rin + 0.01)) + 0.2:
+                return True
+        return False
 
     def leaf(i, r, p, z, y, t):
         f = fold(t)
@@ -770,21 +854,64 @@ def pilgrims_breeze():
         if r > R - 0.6:
             return "parch.2"
         for (pa, ra, c) in flowers:
-            d = math.hypot((p - pa) * math.radians(1) * r, r - ra)
-            if d < 0.55:
-                return c
-            if abs((p - pa) * math.radians(1) * r) < 0.22 and ra - 3.0 < r < ra - 0.5:
+            arc = (p - pa) * math.radians(1) * r
+            if math.hypot(arc, r - ra) < 0.8:
+                return c if math.hypot(arc, r - ra) > 0.3 else "lightning.2"
+            if abs(arc) < 0.25 and rin + 3.0 < r < ra - 0.6:
                 return "uncommon.1"
+        if grass(p, r):
+            return "uncommon.2" if f else ("uncommon.1" if i % 2 else "xp.1")
         return "parch.5" if f else ("parch.4" if i % 2 else "holy.2")
     war_fan(m, leaf, n=13, a0=-64, a1=64, R=R, dx=0.17, edge="parch.3", guard=grain(ASHWOOD, 2, seed=1), guard_xt=0.7,
             grip=wrap(ASHWOOD, 2, pitch=1.0, lean=0.6), cap=metal(BRONZE, 2), pivot=pin_pivot(metal(BRONZE, 3), flat("uncommon.2")))
+    # grass stems running on past the rim on five slats, each ending in a seed head (wheat ear / reed plume)
+    for i, ang, (tz, ty) in rib_points(13, R, -64, 64, extra=-0.2):
+        if i not in (2, 4, 7, 9, 11):
+            continue
+        x = 7.0 + 0.17 * i
+        ln = (3.4, 2.2, 4.2, 2.8, 3.6)[(2, 4, 7, 9, 11).index(i)]
+        a = math.radians(ang + (4 if i % 2 else -4))            # stems lean a little, like grass in wind
+        top = (tz + math.sin(a) * ln, ty + math.cos(a) * ln)
+        seg(m, (tz, ty), top, 0.35, flat("uncommon.1"), x=x, xt=0.3, over=0.1, name=f"stem{i}")
+        hz, hy = top[0] + math.sin(a) * 0.9, top[1] + math.cos(a) * 0.9
+        seg(m, top, (hz, hy), 0.8, lambda t: "gold.4" if t.r % 2 else "parch.4", x=x, xt=0.6, over=0.25, name=f"seed{i}")
+    # three seed tufts drifting off the leaf, smaller as they go (the breeze)
+    for k, (ang, rr, s) in enumerate(((-18, R + 4.0, 0.75), (-30, R + 6.0, 0.6), (-40, R + 7.6, 0.45))):
+        cz, cy = WPZ + math.sin(math.radians(ang)) * rr, WPY + math.cos(math.radians(ang)) * rr
+        diamond(m, cy, cz, s, s, flat("holy.2"), x=8.0, name=f"tuft{k}")
+        m.add((8.0 - s * 0.9, cy - 0.12, cz - 0.12), (8.0 + s * 0.9, cy + 0.12, cz + 0.12), flat("parch.5"), name=f"tuft{k}_x")
+        seg(m, (cz, cy - s * 0.6), (cz + 0.25, cy - s * 0.6 - 0.9), 0.2, flat("parch.3"), xt=0.2, over=0.0, name=f"tuft{k}_seed")
     for k, (pts, x) in enumerate((([(8.6, 5.6), (10.0, 2.6), (9.6, -1.0), (10.8, -4.4), (10.2, -7.4)], 9.95),
                                   ([(7.4, 5.6), (6.4, 3.0), (6.8, 0.0), (5.8, -2.2)], 6.05))):
         cp = catmull(pts, step=1.0)
         for i, (a, b) in enumerate(zip(cp, cp[1:])):
             seg(m, a, b, 0.9 - 0.04 * i, flat("uncommon.2" if (i + k) % 2 else "uncommon.1"), x=x, xt=0.15, over=0.2, name=f"ribbon{k}_{i}")
     m.hold = WF_HOLD
-    return m, "Pilgrim's Breeze: thirteen ash slats under wildflower silk, carved ash guards, two green ribbons from the pivot"
+    return m, "Pilgrim's Breeze: meadow-painted silk whose grass runs on past the rim as seed heads, seed tufts drifting off"
+
+
+# icon redrawn to the r8 3D: the meadow band, flowers at the grass line, two seed-head stems and a seed tuft
+# leaving the rim at the top right (from the reviewed batch C icon: same fan outline, hub and ribbon)
+ICONS["pilgrims_breeze"] = ([
+    "..oooo.....h....",
+    ".oRRRRoo..t...w.",
+    ".oaaabRRoo...h..",
+    ".oaabbbaRRo.t...",
+    ".oaabaaaabRo....",
+    ".ofabbaaabbro...",
+    ".ogabaaybbaaro..",
+    ".oGgagabbaubro..",
+    ".oGGGgabaaabbro.",
+    ".osSsGgbbbfbaro.",
+    ".osSsSGGgbaaaaro",
+    ".ossSSSGgaaaabro",
+    ".osSSssGgbbbbbro",
+    "ogvSSSSGGgbbbbro",
+    "ogGoooooooooooo.",
+    ".oGGGo..........",
+], {"R": "wood.3", "r": "wood.1", "a": "parch.5", "b": "parch.3", "G": "uncommon.1", "g": "uncommon.2", "f": "mythic.2",
+    "y": "lightning.1", "u": "rare.2", "s": "wood.3", "S": "wood.1", "h": "gold.4", "w": "holy.2", "t": "uncommon.1",
+    "v": "gold.4"})
 
 
 @reg("last_dance", "war_fan", "c", icon="item/weapon_c/icon/last_dance")

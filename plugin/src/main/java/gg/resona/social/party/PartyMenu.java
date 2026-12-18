@@ -78,14 +78,16 @@ public final class PartyMenu extends Menu {
             if (canInvite) inviteInput();
         }));
         // 31 listing
-        if (party != null && leader) {
-            Component state = party.listed() ? Messages.item("social.party.menu.listing_on", Text.ph("goal", goalName(party.goal())))
-                    : Messages.item("social.party.menu.listing_off");
+        if (leader) {
+            // without a party, listing creates a party of one (PartyService.listOnBoard)
+            boolean listed = party != null && party.listed();
+            Component state = listed ? Messages.item("social.party.menu.listing_on", Text.ph("goal", goalName(party.goal())))
+                    : Messages.item(party == null ? "social.party.menu.listing_solo" : "social.party.menu.listing_off");
             set(31, Button.of(Icons.icon("gui/info", Material.OAK_SIGN, Messages.item("social.party.menu.listing"),
-                    List.of(state, Messages.item("social.party.menu.listing_lore")), party.listed()), c -> listingChoice(party)));
+                    List.of(state, Messages.item("social.party.menu.listing_lore")), listed), c -> listingChoice(party)));
         } else {
             set(31, Button.display(Icons.icon("gui/info", Material.OAK_SIGN, Messages.item("social.party.menu.listing"),
-                    List.of(Messages.item(party == null ? "social.party.menu.listing_need_party" : "social.party.menu.listing_leader_only")))));
+                    List.of(Messages.item("social.party.menu.listing_leader_only")))));
         }
         // 33 board
         set(33, Button.of(Icons.icon("gui/feature/journal", Material.MAP, Messages.item("social.party.menu.board"),
@@ -241,7 +243,7 @@ public final class PartyMenu extends Menu {
     private void listingChoice(Party party) {
         List<ChoiceScreen.Option> opts = new ArrayList<>();
         for (String g : social.ctx().config().party().goals()) {
-            boolean cur = g.equals(party.goal());
+            boolean cur = party != null && g.equals(party.goal());
             opts.add(new ChoiceScreen.Option(null, Messages.get("social.party.goal." + g),
                     cur ? Messages.get("social.party.menu.listing_current") : Component.empty(),
                     List.of(Messages.item("social.party.goal_desc." + g)), p -> {
@@ -249,7 +251,7 @@ public final class PartyMenu extends Menu {
                 new PartyMenu(p, social, back).open();
             }));
         }
-        if (party.listed()) {
+        if (party != null && party.listed()) {
             opts.add(new ChoiceScreen.Option(Art.icon("gui/cancel", Messages.item("social.party.menu.unlist"), List.of()),
                     Messages.get("social.party.menu.unlist"), Component.empty(), List.of(), p -> {
                 social.parties().listOnBoard(p, null);

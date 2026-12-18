@@ -208,7 +208,8 @@ RPG 월드(`isRpgWorld`)에서, `resona.zone.bypass` 권한·창작 모드는 �
    이동(텔레포트)이 거부되면 골드(사유 `waystone_refund:<id>`)와 대기를 되돌린다.
 4. 비용: `base + per-block × 수평 거리`, `[min, max]` 로 제한, 다른 월드는 `cross-world`, 원격은 × `remote-multiplier`.
    기본값으로 허브 → 가장 먼 신전 약 222 골드.
-5. 신전 이름표: 플레이어가 `label-range` 안에 있을 때만 비영속 TextDisplay(`Keys.TRANSIENT`, 1.6배, 지붕 머릿돌 위 `floor + 6.45`).
+5. 신전 이름표: 플레이어가 `label-range`(최소 48) 안에 있을 때만 만드는 글리프 판(`gg.resona.ui.world`, `docs/modules/npc_presentation.md` §5).
+   0–14블록 1.4배 두 줄(신전 이름 청록, 지역 이름), 14–48블록 3.0배 신전 이름만. 판 아래 끝은 머릿돌 윗면보다 1.0 위(`floor + 7.0`, `ShrinePlanner.LABEL_DY`).
 
 ## 7. 명령어 · 권한
 | 명령 | 설명 |

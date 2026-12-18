@@ -93,7 +93,8 @@ public final class KillRewards implements Listener {
                 double factor = share.xpFactor() * (m.options.minion() ? rt.config.minionXp() : 1);
                 long xp = RewardMath.xp(m.level, m.rank, s.level(), def.xp(), factor);
                 if (xp > 0) levels.grant(s, xp, LevelService.Source.MOB);
-                if (loot && wallet != null && def.gold() != null) {
+                // gold is part of the loot: XP-only shares (party members nearby who did not fight) get none
+                if (loot && share.loot() && wallet != null && def.gold() != null) {
                     long gold = RewardMath.gold(def.gold().roll(rng), s.stat(Stat.GOLD_BONUS));
                     if (gold > 0) wallet.deposit(s, Currency.GOLD, gold, "mob:" + def.id());
                 }

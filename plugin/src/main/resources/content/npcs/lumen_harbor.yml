@@ -152,7 +152,6 @@ orban:
   skin: {model: wide, fallback: steve}
   equipment:
     main_hand: {item: bellhammer_fields}
-    chest: {material: LEATHER_CHESTPLATE}
   gestures: {swing: [40, 90]}
   dialogue: orban
   voice:
@@ -214,7 +213,6 @@ ivan:
   skin: {model: wide, fallback: kai}
   equipment:
     main_hand: {item: sword_shield_fields}
-    chest: {material: IRON_CHESTPLATE}
   gestures: {swing: [60, 140]}
   dialogue: ivan
   voice:
@@ -234,7 +232,7 @@ zaha:
   location: {anchor: rift_gate}
   skin: {model: slim, fallback: zuri}
   equipment:
-    main_hand: {material: AMETHYST_SHARD}
+    main_hand: {material: LANTERN}
   dialogue: zaha
   voice:
     age: 30대
@@ -255,7 +253,7 @@ mira:
   location: {anchor: guide}
   skin: {model: slim, fallback: alex}
   equipment:
-    main_hand: {material: LANTERN}
+    main_hand: {material: SPYGLASS}
   dialogue: mira
   voice:
     age: 50대
@@ -272,6 +270,8 @@ bao:
   zone: lumen_harbor
   location: {anchor: harbor, offset: [9, 0]}
   skin: {model: wide, fallback: steve}
+  equipment:
+    head: {model: npc/sailor_cap}
   dialogue: bao
   voice:
     age: 70대
@@ -290,6 +290,7 @@ esa:
   skin: {model: slim, fallback: sunny}
   equipment:
     main_hand: {material: FISHING_ROD}
+    head: {model: npc/straw_hat_indigo}
   gestures: {glance: false}
   dialogue: esa
   voice:
@@ -326,6 +327,8 @@ tobi:
   zone: lumen_harbor
   location: {anchor: gate_north, offset: [4, 3]}
   skin: {model: wide, fallback: makena}
+  equipment:
+    main_hand: {material: LEAD}
   gestures: {swing: [200, 400]}
   dialogue: tobi
   voice:

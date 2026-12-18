@@ -98,6 +98,12 @@ combat:
     idle: "<c:dim>공격해 DPS 측정</c:dim>"
     live: "<c:text><player></c:text> <c:dim>·</c:dim> <c:primary><dps></c:primary> <c:muted>DPS</c:muted> <c:dim>·</c:dim> <c:muted>누적 <total></c:muted>"
     summary: "<prefix><c:text>측정 종료</c:text> <c:dim>·</c:dim> <c:primary><dps></c:primary><c:muted> DPS</c:muted> <c:dim>·</c:dim> <c:muted>총 피해 <c:text><total></c:text> · 타격 <c:text><hits></c:text>회 · 최고 <c:text><max></c:text> · <seconds>초</c:muted>"
+    # 머리 위 이름판(docs/modules/npc_presentation.md §5). 색은 판 양식이 정한다(이름 글자색, 레벨 금, 쉼 안내 회색).
+    plate:
+      name: "훈련용 허수아비"
+      level: "Lv.<level>"
+      idle: "공격해 DPS 측정"
+      dps: "DPS <dps>"
 
   cmd:
     players_only: "<prefix><c:error>플레이어만 사용할 수 있는 명령입니다.</c:error>"

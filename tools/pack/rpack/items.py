@@ -33,6 +33,9 @@ Item declaration file::
                                          # for type model: Blockbench sources sharing the same textures
         icon: {sprite: item/weapon/glass_tear}   # optional flat 16x16 icon used in icon_contexts
         icon_contexts: [gui]             # default [gui]; 3D model everywhere else (hand, ground, frame)
+        context_models:                  # optional per-display-context variants of a type model item, sharing
+          - {when: [thirdperson_righthand], model: weapon3d/sword_shield_fields_tp_r}   # its textures and
+                                         # display (-> <id>_ctx_<n>); the icon select still wins in its contexts
 
 Content references the id (``model: weapon/rustwood_blade``); the plugin sets
 ``item_model = resona:<id>``.
@@ -175,7 +178,32 @@ def build_items(ctx: BuildContext):
         else:
             ctx.error(f"{where}: unknown type '{typ}' (generated, handheld, handheld_rod, bow, model)")
             continue
+        ctx_cases = []
+        for n, cm in enumerate(d.get("context_models") or []):
+            if typ != "model":
+                ctx.error(f"{where}: context_models needs type model")
+                break
+            cp = ctx.rp / "models" / f"{cm.get('model')}.json"
+            if not cm.get("when") or not cp.exists():
+                ctx.error(f"{where}: context_models {n}: needs when: [...] and resourcepack/models/{cm.get('model')}.json")
+                continue
+            try:
+                cmodel = json.loads(cp.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as e:
+                ctx.error(f"{where}: {cp.name}: invalid JSON: {e}")
+                continue
+            cmodel = {k: v for k, v in cmodel.items() if k not in STRIP_MODEL_KEYS}
+            cmodel["textures"] = dict(tex_map)
+            if d.get("display"):
+                cmodel["display"] = d["display"]
+            _validate_elements(ctx, f"{where} context_models {n}", cmodel)
+            cid = f"{ident}_ctx_{n}"
+            ctx.put_json(f"assets/{NS}/models/item/{cid}.json", cmodel)
+            ctx_cases.append({"when": list(cm["when"]), "model": {"type": "minecraft:model", "model": f"{NS}:item/{cid}"}})
         root = {"type": "minecraft:model", "model": f"{NS}:item/{ident}"}
+        if ctx_cases:
+            root = {"type": "minecraft:select", "property": "minecraft:display_context",
+                    "cases": ctx_cases, "fallback": root}
         if d.get("pulling"):
             if len(states) != 3:
                 ctx.error(f"{where}: pulling needs exactly 3 states (got {len(states)})")

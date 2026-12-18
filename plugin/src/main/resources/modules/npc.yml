@@ -19,16 +19,28 @@ look:
   idle-range: 24.0
 
 nameplate:
-  # 이름표가 보이는 거리(블록).
-  view-range: 28
-  # 머리 위 높이(블록).
+  # 머리 위 높이(블록). 이름표 판의 아래 끝이 이 높이에 온다.
   height: 0.22
+  # 단계 경계에서 표시가 깜박이지 않도록 경계를 양쪽으로 넓히는 거리(블록).
+  hysteresis: 0.5
+  # 거리 단계(docs/modules/npc_presentation.md §4.3, §4.4). to = 단계가 끝나는 거리, scale = 판 배율(0 = 판 없음),
+  # marker = 퀘스트 표식 배율, gap = 판 위 끝(판이 없으면 높이 기준)과 표식 사이 간격.
+  # A·B 이름 + 역할, C 아이콘 + 이름, D 이름, E 표식만.
+  bands:
+    - {name: A, to: 4, scale: 0.37, marker: 0.6, gap: 0.06}
+    - {name: B, to: 8, scale: 0.74, marker: 1.2, gap: 0.06}
+    - {name: C, to: 16, scale: 1.47, marker: 2.4, gap: 0.08}
+    - {name: D, to: 32, scale: 2.95, marker: 4.7, gap: 0.10}
+    - {name: E, to: 48, scale: 0, marker: 7.0, gap: 0.10}
+  # NPC별 덮어쓰기(§4.5). forward = 판을 카메라 쪽으로 당기는 거리(블록), bands = 판을 보일 단계.
+  # 월드 쪽에서 랜턴·처마를 옮기기 전까지 쓰는 임시 수단.
+  npc:
+    garon: {forward: 0.6}
+    nuri: {bands: [A, B, C]}
 
 markers:
-  # 퀘스트 표식을 계산하는 거리(블록).
+  # 퀘스트 표식을 계산하는 거리(블록). 마지막 단계(E)의 끝과 같게 둔다.
   range: 48
-  # 표식 크기 배율.
-  scale: 2.4
   # 위아래로 천천히 떠다니는 연출.
   bob: true
 

@@ -140,7 +140,7 @@ public final class PartyService {
             fail(from, "social.party.err.full", Text.ph("max", maxSize()));
             return;
         }
-        if (byMember.containsKey(to.getUniqueId())) {
+        if (byMember.containsKey(to.getUniqueId()) && !solo(to.getUniqueId())) {
             fail(from, "social.party.err.target_in_party", Text.ph("player", to.getName()));
             return;
         }
@@ -174,7 +174,7 @@ public final class PartyService {
         InviteBook.Invite<UUID, Long> inv = pick(invites, to, from, now);
         if (inv == null) return;
         invites.take(inv.from(), inv.to(), now);
-        if (byMember.containsKey(to.getUniqueId())) {
+        if (byMember.containsKey(to.getUniqueId()) && !solo(to.getUniqueId())) {
             fail(to, "social.party.err.already_in_party");
             return;
         }
@@ -205,6 +205,8 @@ public final class PartyService {
             fail(to, "social.party.err.full", Text.ph("max", maxSize()));
             return;
         }
+        if (party.contains(to.getUniqueId())) return;
+        dissolveSolo(to.getUniqueId());
         join(party, to);
     }
 
@@ -236,27 +238,52 @@ public final class PartyService {
 
     // ------------------------------------------------------------------ finder
 
+    /**
+     * Lists the leader's party on the finder board ({@code goal} null = take the listing down). A player without a
+     * party can list too: a party of one is created for the listing, and taking that listing down while still alone
+     * dissolves it again.
+     */
     public void listOnBoard(Player leader, String goal) {
-        Party p = leaderParty(leader);
-        if (p == null) return;
         if (goal != null && !ctx.config().party().goals().contains(goal)) {
             fail(leader, "social.party.err.unknown_goal");
             return;
         }
+        if (goal != null && !byMember.containsKey(leader.getUniqueId())) {
+            if (!ready(leader)) return;
+            create(leader, ctx.now());
+        }
+        Party p = leaderParty(leader);
+        if (p == null) return;
         p.list(goal, ctx.now());
         if (goal == null) broadcast(p, "social.party.unlisted");
         else broadcast(p, "social.party.listed", Text.ph("goal", Messages.get("social.party.goal." + goal)));
+        if (goal == null && p.size() <= 1) {
+            disband(p, null);
+            return;
+        }
         fire(p);
+    }
+
+    /** A party of one (a solo finder listing) gives way when its member joins another party. */
+    private boolean solo(UUID u) {
+        Party p = byMember.get(u);
+        return p != null && p.size() <= 1;
+    }
+
+    private void dissolveSolo(UUID u) {
+        Party p = byMember.get(u);
+        if (p != null && p.size() <= 1) disband(p, null);
     }
 
     public void requestJoin(Player requester, long partyId) {
         long now = ctx.now();
         if (!ready(requester)) return;
-        if (byMember.containsKey(requester.getUniqueId())) {
+        if (byMember.containsKey(requester.getUniqueId()) && !solo(requester.getUniqueId())) {
             fail(requester, "social.party.err.already_in_party");
             return;
         }
         Party p = parties.get(partyId);
+        if (p != null && p.contains(requester.getUniqueId())) return;
         if (p == null || !p.listed()) {
             fail(requester, "social.party.err.listing_gone");
             return;
@@ -300,7 +327,7 @@ public final class PartyService {
             fail(leader, "social.party.err.no_request");
             return;
         }
-        if (byMember.containsKey(requester.getUniqueId()) || ctx.active(requester) == null) {
+        if ((byMember.containsKey(requester.getUniqueId()) && !solo(requester.getUniqueId())) || ctx.active(requester) == null) {
             fail(leader, "social.party.err.request_gone");
             return;
         }
@@ -308,6 +335,7 @@ public final class PartyService {
             fail(leader, "social.party.err.full", Text.ph("max", maxSize()));
             return;
         }
+        dissolveSolo(requester.getUniqueId());
         join(p, requester);
     }
 

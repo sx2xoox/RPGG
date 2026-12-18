@@ -108,6 +108,8 @@ public final class RiftRun {
     boolean bossOpen;
     UUID guardian;
     int guardianAdds;
+    /** Time warnings already announced: 0 none, 1 half left, 2 quarter left, 3 last minute, 4 overtime. */
+    int timeWarned;
     final int mobLevel;
     final double hpMult, dmgMult, takenMult, speedBonus, healingMult;
     final List<ModifierEffect.MobAffix> affixes = new ArrayList<>();
@@ -307,7 +309,10 @@ public final class RiftRun {
                 return;
             }
             if (tickCount % 2 == 0) updateBar();
-            if (tickCount % 4 == 0) ambient();
+            if (tickCount % 4 == 0) {
+                ambient();
+                timeWarnings(elapsed);
+            }
         } else if (state == State.COMPLETE || state == State.FAILED) {
             if (tickCount % 4 == 0) {
                 long left = Math.max(0, closeAt - now);
@@ -520,6 +525,10 @@ public final class RiftRun {
     }
 
     private void spawn(RoomRuntime r, WavePlanner.SpawnEntry e, Location at, SplittableRandom rng) {
+        spawn(r, e, at, rng, true);
+    }
+
+    private void spawn(RoomRuntime r, WavePlanner.SpawnEntry e, Location at, SplittableRandom rng, boolean loot) {
         int n = activeMembers().size();
         SpawnOptions.Builder b = SpawnOptions.builder()
                 .hpScale(RiftScaling.health(tier, n, cfg().healthPerMember(), hpMult))
@@ -535,7 +544,7 @@ public final class RiftRun {
         if (v == null) return;
         haste(v.entity());
         r.alive.add(v.entity().getUniqueId());
-        mgr.trackMob(v.entity().getUniqueId(), new RiftManager.MobRef(this, r.room.index(), e));
+        mgr.trackMob(v.entity().getUniqueId(), new RiftManager.MobRef(this, r.room.index(), e, loot));
     }
 
     void haste(LivingEntity e) {
@@ -604,7 +613,7 @@ public final class RiftRun {
         List<int[]> pts = r.features.spawns;
         for (int i = 0; i < count && !pts.isEmpty(); i++) {
             String id = theme.normals().get(rng.nextInt(theme.normals().size()));
-            spawn(r, new WavePlanner.SpawnEntry(id, MobRank.NORMAL), loc(pts.get((i * 3 + due) % pts.size())), rng);
+            spawn(r, new WavePlanner.SpawnEntry(id, MobRank.NORMAL), loc(pts.get((i * 3 + due) % pts.size())), rng, false);
         }
         broadcast("dungeon.boss.adds");
     }
@@ -692,6 +701,7 @@ public final class RiftRun {
         RoomRuntime r = rooms[ref.room()];
         r.alive.remove(uuid);
         addMeter(WavePlanner.points(ref.entry().rank()));
+        if (!ref.loot()) return;
         String table = ref.entry().rank() == MobRank.NORMAL ? cfg().normalTable() : cfg().eliteTable();
         long now = System.currentTimeMillis();
         for (RunMember m : members.values()) {
@@ -700,7 +710,7 @@ public final class RiftRun {
             if (p == null || p.isDead() || p.getWorld() != world) continue;
             boolean active = contributors.contains(m.uuid) || now - m.lastActiveAt <= cfg().activityWindowMillis();
             if (!active || p.getLocation().distanceSquared(where) > 40 * 40) continue;
-            mgr.dropLoot(table, p, where, rewardItemLevel(m));
+            mgr.dropLoot(table, p, where, rewardItemLevel(m), tier);
         }
     }
 
@@ -718,6 +728,8 @@ public final class RiftRun {
         if (r.solved || state != State.RUNNING) return true;
         int[] order = r.features.leverOrder;
         int[] pos = r.features.levers.get(index);
+        // a lever already pulled in this attempt (held right click, double click) is not a wrong guess
+        for (int i = 0; i < r.puzzleStep; i++) if (order[i] == index) return true;
         if (order[r.puzzleStep] == index) {
             r.puzzleStep++;
             world.getBlockAt(ox + pos[0], oy + pos[1], oz + pos[2]).setBlockData(
@@ -754,14 +766,21 @@ public final class RiftRun {
     boolean chest(Player p, RoomRuntime r) {
         if (r.room.type() == RoomType.PUZZLE && !r.solved) return false;
         RunMember m = members.get(p.getUniqueId());
-        if (m == null || !m.present) return true;
+        if (m == null || !m.present || state != State.RUNNING && state != State.COMPLETE) return true;
+        // the vault opens once the room guarding it (the elite room) is cleared
+        int guard = r.room.parent();
+        if (r.room.type() == RoomType.TREASURE && guard >= 0 && rooms[guard].room.type().combat
+                && rooms[guard].phase != RoomRuntime.Phase.CLEARED) {
+            p.sendActionBar(Messages.get("dungeon.chest.locked"));
+            return true;
+        }
         if (!r.chestOpened.add(p.getUniqueId())) {
             p.sendActionBar(Messages.get("dungeon.chest.taken"));
             return true;
         }
         String table = r.room.type() == RoomType.TREASURE ? cfg().treasureTable() : cfg().puzzleTable();
         Location at = loc(r.features.chest).add(0, 1, 0);
-        mgr.dropLoot(table, p, at, rewardItemLevel(m));
+        mgr.dropLoot(table, p, at, rewardItemLevel(m), tier);
         p.playSound(at, Sound.BLOCK_CHEST_OPEN, 0.8f, 1.1f);
         world.spawnParticle(Particle.WAX_ON, at, 12, 0.3, 0.2, 0.3, 0.05);
         return true;
@@ -848,6 +867,7 @@ public final class RiftRun {
             bar.name(Messages.get("dungeon.bar.complete", Text.ph("theme", themeName()), Text.ph("tier", tier),
                     Text.ph("time", clock(elapsed(finishedAt)))));
         }
+        for (Player p : online()) mgr.statsDirty(p);
         mgr.rewards().complete(this);
     }
 
@@ -860,9 +880,11 @@ public final class RiftRun {
         if (hazards != null) hazards.stop();
         mgr.mobs().despawnTagged(tag);
         if (timeout) {
+            // an opener who already left (forfeit, grace expired) paid for it then
             RunMember op = members.get(opener);
-            if (op != null) depleteOpener(op);
+            if (op != null && op.present) depleteOpener(op);
         }
+        if (wasRunning) for (Player p : online()) mgr.statsDirty(p);
         if (bar != null) {
             bar.color(BossBar.Color.RED);
             bar.name(Messages.get("dungeon.bar.failed", Text.ph("theme", themeName()), Text.ph("tier", tier)));
@@ -938,6 +960,31 @@ public final class RiftRun {
                     Text.ph("tier", tier), Text.ph("time", clock(limitMillis - el)), Text.ph("meter", meterPercent())));
         }
         bar.progress((float) meterFraction());
+    }
+
+    /**
+     * Clock milestones as HUD notifications: half and a quarter of the limit left, the last minute, overtime. The boss
+     * bar carries the live clock, but the HUD can push it out of view on small screens, so these never depend on it.
+     */
+    private void timeWarnings(long elapsed) {
+        long left = limitMillis - elapsed;
+        int due = left <= 0 ? 4 : left <= 60_000 ? 3 : left <= limitMillis / 4 ? 2 : left <= limitMillis / 2 ? 1 : 0;
+        if (due <= timeWarned) return;
+        timeWarned = due;
+        if (due == 4) {
+            broadcast("dungeon.time.overtime_chat", Text.ph("cap", clock(cfg().overtimeCap() * 1000L)));
+            for (Player p : online()) {
+                mgr.toast(p, Toast.Kind.WARN, Messages.get("dungeon.time.overtime"), "rift.time");
+                p.playSound(p.getLocation(), Sound.BLOCK_BELL_RESONATE, 0.7f, 0.6f);
+            }
+            return;
+        }
+        Component text = Messages.get(due == 3 ? "dungeon.time.last_minute" : "dungeon.time.left",
+                Text.ph("time", clock(left)), Text.ph("meter", meterPercent()));
+        for (Player p : online()) {
+            mgr.toast(p, due == 3 ? Toast.Kind.WARN : Toast.Kind.INFO, text, "rift.time");
+            if (due == 3) p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.7f, 0.8f);
+        }
     }
 
     private void ambient() {

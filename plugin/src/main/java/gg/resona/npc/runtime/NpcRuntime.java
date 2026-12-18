@@ -10,6 +10,8 @@ import gg.resona.npc.logic.LookMath;
 import gg.resona.npc.logic.NpcGrid;
 import gg.resona.npc.model.NpcDef;
 import gg.resona.npc.model.Placement;
+import gg.resona.ui.world.PlateBands;
+import gg.resona.ui.world.WorldPlate;
 import gg.resona.zone.WaystoneService;
 import gg.resona.zone.ZoneService;
 import gg.resona.zone.model.PoiDef;
@@ -84,7 +86,10 @@ public final class NpcRuntime implements Listener {
 
     public void config(NpcConfig c) {
         boolean restartTasks = c.lookInterval() != config.lookInterval() || c.respawnInterval() != config.respawnInterval();
+        boolean replate = !c.bands().equals(config.bands()) || !c.plateOverrides().equals(config.plateOverrides())
+                || c.plateHeight() != config.plateHeight() || c.plateHysteresis() != config.plateHysteresis();
         this.config = c;
+        if (replate && !handles.isEmpty()) respawn(null);
         if (restartTasks && !tasks.isEmpty()) {
             stopTasks();
             start();
@@ -305,7 +310,7 @@ public final class NpcRuntime implements Listener {
                     continue;
                 }
                 if (!h.spawned()) spawn(h);
-                else if (h.plate == null || !h.plate.isValid()) mountPlate(h);
+                else if (!h.platesValid()) mountPlate(h);
             } catch (RuntimeException ex) {
                 plugin.getLogger().log(Level.SEVERE, "[npc] " + h.id() + " maintenance failed", ex);
             }
@@ -327,19 +332,57 @@ public final class NpcRuntime implements Listener {
     }
 
     private void mountPlate(NpcHandle h) {
-        if (h.plate != null && h.plate.isValid()) h.plate.remove();
-        h.plate = entities.plate(h);
+        for (WorldPlate p : h.plates) if (p != null) p.remove();
+        h.plates = entities.plates(h);
+        PlateBands b = bands();
+        if (b.has(h.bandKey())) {
+            b.replace(h.bandKey(), h.plates);
+        } else {
+            b.register(new PlateBands.Entry(h.bandKey(), h.entity.getLocation(), config.bandEdges(), config.plateHysteresis(),
+                    h.plates, (p, from, to) -> bandListener.changed(p, h, from, to)));
+        }
     }
 
-    /** Spawns (or returns) the marker display of one state. */
-    TextDisplay marker(NpcHandle h, QuestMarker q) {
-        TextDisplay t = h.markers.get(q);
+    /** Distance-band changes of a player for an NPC (quest markers follow the plate band). */
+    interface NpcBandListener {
+        void changed(org.bukkit.entity.Player p, NpcHandle h, int from, int to);
+    }
+
+    private NpcBandListener bandListener = (p, h, from, to) -> {
+    };
+
+    void bandListener(NpcBandListener l) {
+        this.bandListener = l;
+    }
+
+    PlateBands bands() {
+        return PlateBands.shared(plugin);
+    }
+
+    /** The player's current distance band for an NPC, or -1. */
+    int band(org.bukkit.entity.Player p, NpcHandle h) {
+        return bands().band(p, h.bandKey());
+    }
+
+    /** Spawns (or returns) the marker display of one state in one distance band. */
+    TextDisplay marker(NpcHandle h, QuestMarker q, int band) {
+        if (band < 0 || band >= config.bands().size()) return null;
+        TextDisplay[] arr = h.markers.computeIfAbsent(q, k -> new TextDisplay[config.bands().size()]);
+        if (band >= arr.length) return null;
+        TextDisplay t = arr[band];
         if (t != null && t.isValid()) return t;
         if (!h.spawned()) return null;
-        t = entities.marker(h, q);
-        h.markerBase = t.getTransformation().getTranslation().y();
-        h.markers.put(q, t);
+        t = entities.marker(h, q, band);
+        arr[band] = t;
         return t;
+    }
+
+    /** The marker display of one state and band if it exists. */
+    TextDisplay existingMarker(NpcHandle h, QuestMarker q, int band) {
+        TextDisplay[] arr = h.markers.get(q);
+        if (arr == null || band < 0 || band >= arr.length) return null;
+        TextDisplay t = arr[band];
+        return t != null && t.isValid() ? t : null;
     }
 
     /** Drops references to entities that are gone (chunk unloaded: non-persistent entities were discarded). */
@@ -355,10 +398,11 @@ public final class NpcRuntime implements Listener {
         if (had) onDespawn.accept(h);
     }
 
-    private static void removeEntities(NpcHandle h) {
-        if (h.plate != null && h.plate.isValid()) h.plate.remove();
-        h.plate = null;
-        for (TextDisplay t : h.markers.values()) if (t != null && t.isValid()) t.remove();
+    private void removeEntities(NpcHandle h) {
+        if (h.plates.length > 0) bands().unregister(h.bandKey());
+        for (WorldPlate p : h.plates) if (p != null) p.remove();
+        h.plates = new WorldPlate[0];
+        for (TextDisplay[] arr : h.markers.values()) for (TextDisplay t : arr) if (t != null && t.isValid()) t.remove();
         h.markers.clear();
         if (h.entity != null && h.entity.isValid()) h.entity.remove();
         h.entity = null;
@@ -401,9 +445,7 @@ public final class NpcRuntime implements Listener {
         NpcHandle h = id == null ? null : handles.get(id);
         if (h == null) return true;
         if (en instanceof Mannequin) return h.entity == null || !h.entity.getUniqueId().equals(en.getUniqueId());
-        if (h.plate != null && h.plate.getUniqueId().equals(en.getUniqueId())) return false;
-        for (TextDisplay t : h.markers.values()) if (t != null && t.getUniqueId().equals(en.getUniqueId())) return false;
-        return true;
+        return !h.ownsDisplay(en.getUniqueId());
     }
 
     private void removeOrphans() {
@@ -516,16 +558,22 @@ public final class NpcRuntime implements Listener {
     void bob(Iterable<NpcHandle> visible) {
         for (NpcHandle h : visible) {
             h.bobUp = !h.bobUp;
-            float y = h.markerBase + (h.bobUp ? BOB : 0f);
-            for (TextDisplay t : h.markers.values()) {
-                if (t == null || !t.isValid()) continue;
-                Transformation tr = t.getTransformation();
-                t.setInterpolationDelay(0);
-                t.setTransformation(new Transformation(new Vector3f(0, y, 0), tr.getLeftRotation(), tr.getScale(), tr.getRightRotation()));
+            for (TextDisplay[] arr : h.markers.values()) {
+                for (int band = 0; band < arr.length; band++) {
+                    TextDisplay t = arr[band];
+                    if (t == null || !t.isValid()) continue;
+                    float scale = config.bands().get(band).markerScale();
+                    float y = entities.markerY(h, band) + (h.bobUp ? BOB * scale / 2.4f : 0f);
+                    Transformation tr = t.getTransformation();
+                    t.setInterpolationDelay(0);
+                    t.setTransformation(new Transformation(new Vector3f(0, y, tr.getTranslation().z()), tr.getLeftRotation(),
+                            tr.getScale(), tr.getRightRotation()));
+                }
             }
         }
     }
 
+    /** Bob amplitude at marker scale 2.4 (blocks); scales with the marker. */
     private static final float BOB = 0.1f;
 
     /** Location the NPC stands at, if resolved. */

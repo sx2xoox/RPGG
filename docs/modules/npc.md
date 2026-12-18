@@ -28,9 +28,12 @@
 - 스킨: 팩에 `assets/<ns>/textures/<path>.png`(기본 `resona:entity/npc/<id>`)가 있으면 `ResolvableProfile.skinPatch(body, model)`,
   없으면 바닐라 기본 스킨(`minecraft:entity/player/{wide|slim}/<fallback>`). 서버는 시작할 때 플러그인 jar 안의 팩 zip을 읽어 텍스처 목록을 만든다.
   `/rpgnpc reload-skins` 는 목록을 다시 읽고 살아 있는 NPC의 프로필을 다시 입힌다.
-- 이름표: 마네킹에 탑승한 `TextDisplay` 두 줄(`npc.plate.name` / 역할 아이콘 글리프 `icon.ui.npc_<role>` + 역할). 빌보드, 그림자, 투명 배경,
-  최대 밝기, `nameplate.view-range` 블록에서 사라짐.
-- 표식: `visibleByDefault=false` `TextDisplay`, 퀘스트 표식 종류마다 하나씩 필요할 때 만든다. 보여 줄 플레이어에게만 `showEntity`.
+- 이름표: `gg.resona.ui.world` 의 글리프 판(`docs/modules/npc_presentation.md` §4). 거리 단계(A 0–4, B 4–8, C 8–16, D 16–32, `nameplate.bands`)마다
+  뒤 판 + 앞 글자 디스플레이 한 쌍이 마네킹에 탑승하고, `PlateBands` 가 10틱마다 플레이어의 단계에 맞는 쌍만 `showEntity` 로 보인다.
+  A·B 이름(Galmuri 11) + 아이콘·역할(Galmuri 9, 종류 색), C 아이콘 + 이름, D 이름. 종류(`NpcKind`, 역할 아이콘으로 정함)는 양 끝 보석 색과 역할 글자 색.
+  NPC별 덮어쓰기 `nameplate.npc.<id>`: `forward`(카메라 쪽으로 당김), `bands`(보일 단계).
+- 표식: `visibleByDefault=false` `TextDisplay`, 퀘스트 표식 상태 × 거리 단계(A–E)마다 하나씩 필요할 때 만든다. 플레이어에게는 자기 상태와 자기 이름표 단계의 것만
+  `showEntity`. 단계마다 배율이 다르고(0.6 … 7.0) 그 단계 판 위에 놓인다. E(32–48)는 판 없이 표식만.
   글리프 `icon.ui.quest_available / quest_turnin / quest_in_progress / quest_repeatable`, 없으면 `npc.marker.*` 글자. 1초마다 위아래로 살짝 흔들림(보간 20틱).
 - 고아 정리: 청크 엔티티가 로드될 때(`EntitiesLoadEvent`) 이 모듈 PDC를 단 엔티티 중 지금 관리 중이 아닌 것은 지운다(크래시로 남은 것 포함).
 
@@ -231,7 +234,7 @@ garon:
 
 ## 5. 설정 (`modules/npc.yml`)
 `interaction.cooldown-ms`(600), `interaction.max-distance`(8), `look.range`(7), `look.interval-ticks`(4), `look.max-step-degrees`(28),
-`look.pitch-limit`(30), `look.idle-range`(24), `nameplate.view-range`(28), `nameplate.height`(0.22), `markers.range`(48), `markers.scale`(2.4),
+`look.pitch-limit`(30), `look.idle-range`(24), `nameplate.height`(0.22), `nameplate.hysteresis`(0.5), `nameplate.bands`(A–E 배율), `nameplate.npc`(덮어쓰기), `markers.range`(48),
 `markers.bob`(true), `respawn.check-interval-ticks`(20), `commands.whitelist`(["rpgzone unlock"]). `/rpgadmin reload` 로 다시 읽음.
 
 ## 6. 성능
@@ -252,7 +255,7 @@ garon:
 | `icon.ui.npc_guide` | 9×9 | 등대지기 미라, 의뢰 게시판 관리인 누리 |
 | `icon.ui.npc_trainer` | 10×9 | 직업 교관 이반, 직업 안내 카심·하늬·도르카·노르만 |
 | `icon.ui.npc_rift` | 9×9 | 균열 관리인 |
-| `icon.ui.quest_available` / `quest_repeatable` | 8×9 | 머리 위 표식(× `markers.scale` 2.4) |
+| `icon.ui.quest_available` / `quest_repeatable` | 8×9 | 머리 위 표식(× 단계 배율 `nameplate.bands[].marker`) |
 | `icon.ui.quest_in_progress` / `quest_turnin` | 9×9 | 머리 위 표식 |
 | (아이콘 없음) | — | 그 밖의 주민·필드 NPC: 이름표 둘째 줄은 역할 글자만 |
 | `screen.portrait.frame` | 57×60 | 대화 화면 초상 틀 |

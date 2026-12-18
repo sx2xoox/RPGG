@@ -38,6 +38,7 @@ glyphs:
   icon.ui.npc_guild: {sprite: icon/ui/npc_guild, ascent: 8}
   icon.ui.npc_rift: {sprite: icon/ui/npc_rift, ascent: 8}
   icon.ui.npc_market: {sprite: icon/ui/npc_market, ascent: 8}
+  icon.ui.npc_guard: {sprite: icon/ui/npc_guard, ascent: 8}
   icon.ui.crit: {sprite: icon/ui/crit, ascent: 8}
   icon.ui.lock: {sprite: icon/ui/lock, ascent: 7}
   icon.ui.check: {sprite: icon/ui/check, ascent: 7}

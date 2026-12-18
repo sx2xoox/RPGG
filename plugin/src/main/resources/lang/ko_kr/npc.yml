@@ -1,12 +1,12 @@
 # RESONA - npc module strings (NPC 이름표, 대화 화면, 요구 조건, 관리 명령).
 # Colors only via <c:palette>. Game UI tone (명사형/평서형). NPC 대사 자체는 content/dialogues/*.yml 에 있음.
 npc:
-  # ---------------------------------------------------------------- 머리 위 이름표 (TextDisplay 두 줄)
+  # ---------------------------------------------------------------- 머리 위 이름표 (글리프 판, docs/modules/npc_presentation.md §4)
+  # 색 태그만 둔다. 판, 보석, 역할 아이콘 자리와 가운데 맞춤은 판 배치 코드가 맡는다. 괄호나 점을 넣지 않는다.
   plate:
     name: "<c:text><name></c:text>"
-    # 역할 줄 앞 아이콘. 아이콘 글리프가 없으면 비워 둠.
-    icon: "<icon> "
-    role: "<icon><c:muted><role></c:muted>"
+    # 색 태그가 없으면 NPC 종류 색(상인 금, 시설 파랑, 교관 빨강, 균열 보라, 경비 강철, 주민 양피지)으로 쓴다.
+    role: "<role>"
 
   # 퀘스트 표식 글리프(icon.ui.quest_*)가 팩에 없을 때 쓰는 글자
   marker:

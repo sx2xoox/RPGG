@@ -10,7 +10,13 @@ import gg.resona.npc.NpcConfig;
 import gg.resona.npc.hook.QuestMarker;
 import gg.resona.npc.model.Equipment;
 import gg.resona.npc.model.NpcDef;
+import gg.resona.npc.model.NpcKind;
 import gg.resona.npc.model.SkinSpec;
+import gg.resona.ui.screen.text.FontMetrics;
+import gg.resona.ui.screen.text.Span;
+import gg.resona.ui.world.PlateLayout;
+import gg.resona.ui.world.PlateStyle;
+import gg.resona.ui.world.WorldPlate;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -35,18 +41,16 @@ import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
 
-/** Spawns and dresses the entities of an NPC: the mannequin, its name plate and its quest markers. */
+/** Spawns and dresses the entities of an NPC: the mannequin, its name plates and its quest markers. */
 final class NpcEntities {
 
     /** Marks the name plate and quest marker displays (value = NPC id). */
     static final NamespacedKey PLATE = Keys.of("npc_plate");
-    /** Text display line spacing at scale 1 (blocks per line), used to stack the marker above the plate. */
-    private static final float LINE = 0.25f;
-
     private final Supplier<NpcConfig> config;
     private final PackTextures textures;
     private final Supplier<ItemService> items;
@@ -160,40 +164,86 @@ final class NpcEntities {
 
     // ------------------------------------------------------------------ name plate
 
-    /** Name + role line, riding the mannequin. */
-    TextDisplay plate(NpcHandle h) {
+    /**
+     * Spawns the name plate of every distance band (docs/modules/npc_presentation.md §4.3): two-layer glyph plates
+     * riding the mannequin, hidden by default and shown per player by {@link gg.resona.ui.world.PlateBands}.
+     * Index = band; null where the band has no plate (marker-only band, or an override hides it).
+     */
+    WorldPlate[] plates(NpcHandle h) {
         NpcConfig c = config.get();
-        TextDisplay t = display(h, (float) c.plateHeight(), 1f, true);
-        t.text(plateText(h.def));
-        t.setVisibleByDefault(true);
-        return t;
-    }
-
-    static Component plateText(NpcDef d) {
-        Component name = Messages.get("npc.plate.name", Text.ph("name", Text.mm(d.name())));
-        if (d.role().isBlank()) return name;
-        Component icon = d.roleIcon() != null && Glyphs.has(d.roleIcon())
-                ? Messages.get("npc.plate.icon", Text.ph("icon", Glyphs.of(d.roleIcon()))) : Component.empty();
-        return name.append(Component.newline())
-                .append(Messages.get("npc.plate.role", Text.ph("icon", icon), Text.ph("role", Text.mm(d.role()))));
-    }
-
-    /** Quest marker for one state: hidden by default, shown per player. */
-    TextDisplay marker(NpcHandle h, QuestMarker q) {
-        NpcConfig c = config.get();
-        int lines = h.def.role().isBlank() ? 1 : 2;
-        float y = (float) c.plateHeight() + lines * LINE + 0.08f;
-        TextDisplay t = display(h, y, c.markerScale(), false);
-        t.setVisibleByDefault(false);
-        t.text(Glyphs.has(q.glyph()) ? Glyphs.of(q.glyph()) : Messages.get("npc.marker." + q.name().toLowerCase(Locale.ROOT)));
-        t.setInterpolationDuration(20);
-        return t;
-    }
-
-    private TextDisplay display(NpcHandle h, float height, float scale, boolean shadow) {
+        NpcConfig.PlateOverride o = c.plateOverride(h.id());
+        List<NpcConfig.Band> bands = c.bands();
+        WorldPlate[] out = new WorldPlate[bands.size()];
+        if (!WorldPlate.available()) return out;
+        FontMetrics fm = FontMetrics.bundled();
         Location at = h.entity.getLocation();
+        for (int i = 0; i < bands.size(); i++) {
+            NpcConfig.Band b = bands.get(i);
+            if (b.plateScale() <= 0 || !o.shows(b.name())) continue;
+            PlateLayout.Result r = PlateLayout.layout(plateSpec(h.def, b.name(), fm), NpcEntities::glyphWidth);
+            WorldPlate.Placement pl = WorldPlate.Placement.billboard(b.plateScale(), (float) c.plateHeight(), o.forward(),
+                    (float) b.to() + 2, false);
+            WorldPlate wp = WorldPlate.spawn(at, h.entity, h.bandKey(), r, pl, t -> t.getPersistentDataContainer()
+                    .set(PLATE, PersistentDataType.STRING, h.id()));
+            if (wp == null) {
+                for (WorldPlate x : out) if (x != null) x.remove();
+                throw new IllegalStateException("cannot mount plate on npc " + h.id());
+            }
+            out[i] = wp;
+        }
+        return out;
+    }
+
+    static int glyphWidth(String name) {
+        return Glyphs.get(name).width();
+    }
+
+    /**
+     * What the plate shows in a band: A/B name over icon + role (name only without a role), C icon + name,
+     * further bands the name alone; the gems carry the kind colour everywhere.
+     */
+    static PlateLayout.Spec plateSpec(NpcDef d, String band, FontMetrics fm) {
+        NpcKind kind = NpcKind.of(d);
+        List<Span> name = Span.of(Messages.get("npc.plate.name", Text.ph("name", Text.mm(d.name()))), PlateStyle.UI_TEXT);
+        String gem = Glyphs.has(PlateStyle.gem(kind)) ? PlateStyle.gem(kind) : null;
+        boolean full = band.equals("A") || band.equals("B");
+        if (full && !d.role().isBlank()) {
+            List<Span> role = Span.of(Messages.get("npc.plate.role", Text.ph("role", Text.mm(d.role()))), PlateStyle.roleColor(kind));
+            return new PlateLayout.Spec(PlateStyle.Size.TALL, PlateLayout.Row.name(fm, name, null),
+                    PlateLayout.Row.second(fm, role, icon(d, true)), gem, 0);
+        }
+        String icon = band.equals("C") ? icon(d, false) : null;
+        return new PlateLayout.Spec(PlateStyle.Size.SHORT, PlateLayout.Row.name(fm, name, icon), null, gem, 0);
+    }
+
+    private static String icon(NpcDef d, boolean roleRow) {
+        String g = PlateStyle.plateIcon(d.roleIcon(), roleRow);
+        return g != null && Glyphs.has(g) ? g : null;
+    }
+
+    /** Height of the plate shown in a band (blocks, including the gems above it), 0 when there is none. */
+    static float plateTop(NpcHandle h, int band) {
+        if (band >= h.plates.length || h.plates[band] == null) return 0;
+        WorldPlate p = h.plates[band];
+        float s = p.placement().scale();
+        return WorldPlate.height(p.layout().size(), s) + PlateStyle.GEM_RISE * PlateStyle.PX * s;
+    }
+
+    /** Base height (no bob) of the marker of one band: above that band's plate, or just above the head. */
+    float markerY(NpcHandle h, int band) {
         NpcConfig c = config.get();
-        float range = (float) (c.plateViewRange() / 64.0);
+        NpcConfig.Band b = c.bands().get(band);
+        float bottom = (float) c.plateHeight() + plateTop(h, band) + b.markerGap();
+        // the marker glyph's bottom row sits 1 px above the display origin
+        return bottom - PlateStyle.PX * b.markerScale();
+    }
+
+    /** Quest marker for one state and band: hidden by default, shown per player. */
+    TextDisplay marker(NpcHandle h, QuestMarker q, int band) {
+        NpcConfig c = config.get();
+        NpcConfig.Band b = c.bands().get(band);
+        float forward = c.plateOverride(h.id()).forward();
+        Location at = h.entity.getLocation();
         TextDisplay d = at.getWorld().spawn(at, TextDisplay.class, t -> {
             t.setPersistent(false);
             t.getPersistentDataContainer().set(PLATE, PersistentDataType.STRING, h.id());
@@ -202,12 +252,15 @@ final class NpcEntities {
             t.setAlignment(TextDisplay.TextAlignment.CENTER);
             t.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
             t.setDefaultBackground(false);
-            t.setShadowed(shadow);
+            t.setShadowed(false);
             t.setSeeThrough(false);
             t.setLineWidth(200);
-            t.setViewRange(range);
+            t.setViewRange((float) (b.to() + 2) / 64f);
             t.setBrightness(new Display.Brightness(15, 15));
-            t.setTransformation(transform(height, scale));
+            t.setVisibleByDefault(false);
+            t.setTransformation(transform(markerY(h, band), b.markerScale(), forward + PlateStyle.FRONT_DEPTH * 2));
+            t.text(Glyphs.has(q.glyph()) ? Glyphs.of(q.glyph()) : Messages.get("npc.marker." + q.name().toLowerCase(Locale.ROOT)));
+            t.setInterpolationDuration(20);
         });
         if (!h.entity.addPassenger(d)) {
             d.remove();
@@ -216,7 +269,7 @@ final class NpcEntities {
         return d;
     }
 
-    static Transformation transform(float height, float scale) {
-        return new Transformation(new Vector3f(0, height, 0), new AxisAngle4f(), new Vector3f(scale, scale, scale), new AxisAngle4f());
+    static Transformation transform(float height, float scale, float forward) {
+        return new Transformation(new Vector3f(0, height, forward), new AxisAngle4f(), new Vector3f(scale, scale, scale), new AxisAngle4f());
     }
 }

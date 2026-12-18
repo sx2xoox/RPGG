@@ -1,0 +1,31 @@
+# NPC hats (docs/modules/npc_presentation.md §3.6). Written by tools/pack/art/npc_hats.py: edit there.
+# Worn by mannequins in the head slot: content/npcs equipment {head: {model: npc/<hat>}}.
+items:
+  npc/straw_hat:            # wide plaited brim, low crown, cloth band
+    type: model
+    model: npc/straw_hat
+    textures: {"0": {png: item/npc/straw_hat.png}}
+  npc/straw_hat_indigo:            # wide plaited brim, low crown, cloth band
+    type: model
+    model: npc/straw_hat_indigo
+    textures: {"0": {png: item/npc/straw_hat_indigo.png}}
+  npc/reed_hat:            # stepped conical reed hat
+    type: model
+    model: npc/reed_hat
+    textures: {"0": {png: item/npc/reed_hat.png}}
+  npc/reed_hat_ribbon:            # stepped conical reed hat
+    type: model
+    model: npc/reed_hat_ribbon
+    textures: {"0": {png: item/npc/reed_hat_ribbon.png}}
+  npc/sailor_cap:            # indigo wool cap, leather visor, gold cord
+    type: model
+    model: npc/sailor_cap
+    textures: {"0": {png: item/npc/sailor_cap.png}}
+  npc/fur_cap:            # tall dark-brown fur cap with ear flaps, slate cloth crown
+    type: model
+    model: npc/fur_cap
+    textures: {"0": {png: item/npc/fur_cap.png}}
+  npc/miner_helmet:            # leather miner's cap with bronze rim and a crystal lamp (cyan.4)
+    type: model
+    model: npc/miner_helmet
+    textures: {"0": {png: item/npc/miner_helmet.png}}

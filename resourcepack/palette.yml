@@ -42,3 +42,20 @@ material:
   cloth:   ["#361a22", "#6b323e", "#a5525b", "#d98f8a"]
   rust:    ["#33170e", "#6e2d12", "#ad5220", "#e08a45"]                                    # corroded iron (Rustwood, mire bells)
   ash:     ["#1c1719", "#383032", "#5d5452", "#8c827b", "#c2b8ad"]                         # charred wood / soot / ash (Ashen Mire)
+
+character:   # NPC skins (docs/modules/npc_presentation.md §3.2): skin tones light -> dark, hair, dyed cloth
+  skin_a:      ["#6b4a3e", "#a8786a", "#d9a894", "#f2d3c1"]
+  skin_b:      ["#5e3b2c", "#9a6347", "#cf9670", "#ecc3a0"]
+  skin_c:      ["#4a2e20", "#7f4f33", "#b07a52", "#d6a57a"]
+  skin_d:      ["#3a2217", "#66402a", "#94623f", "#bf8a5f"]
+  skin_e:      ["#24140e", "#43281b", "#6a442e", "#8f6447"]
+  hair_dark:   ["#141012", "#2a2124", "#3f3335", "#5a4b4b"]
+  hair_brown:  ["#23150e", "#44291a", "#6b4429", "#94653d"]
+  hair_auburn: ["#2e120c", "#5e2616", "#93421f", "#c26a35"]
+  hair_blond:  ["#5a4020", "#957037", "#cfa75a", "#f0d590"]
+  hair_grey:   ["#3c3a3a", "#6c6966", "#a19d97", "#d8d4cc"]
+  dye_indigo:  ["#151a33", "#283660", "#415a92", "#7a90c0"]
+  dye_moss:    ["#1c2614", "#35482a", "#587245", "#8aa06e"]
+  dye_ochre:   ["#3d2a0e", "#6e4c1b", "#a8792e", "#d6aa5c"]
+  dye_slate:   ["#1f2429", "#3c454e", "#63707b", "#97a2aa"]
+  dye_linen:   ["#6e6553", "#a39a84", "#d3cbb4", "#f0ead8"]

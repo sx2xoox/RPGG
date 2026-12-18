@@ -86,7 +86,7 @@ final class RiftRewards {
             int gear = 0;
             if (items != null && items.hasLootTable(table)) {
                 List<ItemStack> stacks = new ArrayList<>();
-                for (LootDrop d : items.roll(table, items.lootContext(p, ilvl))) {
+                for (LootDrop d : items.roll(table, RiftManager.lootContext(items, p, ilvl, run.tier))) {
                     switch (d) {
                         case LootDrop.ItemDrop i -> stacks.add(i.stack());
                         case LootDrop.CurrencyDrop cd -> {

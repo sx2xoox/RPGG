@@ -40,6 +40,7 @@ public final class DungeonModule implements RpgModule {
     private BukkitTask ticker;
     private RespawnPointProvider previousRespawn;
     private RespawnPointProvider respawn;
+    private java.util.function.Consumer<org.bukkit.entity.Player> barsListener;
     private static volatile RiftManager statTarget;
     private static volatile boolean statRegistered;
 
@@ -72,6 +73,10 @@ public final class DungeonModule implements RpgModule {
 
         hookRespawn();
         hookStats();
+        plugin.services().find(gg.resona.hud.HudService.class).ifPresent(h -> {
+            barsListener = mgr::reshowBar;
+            h.onBarsShown(barsListener);
+        });
         ActionRegistry.of(plugin.services()).register("rift", (p, arg) -> {
             mgr.openGate(p);
             return true;
@@ -139,6 +144,8 @@ public final class DungeonModule implements RpgModule {
         if (mgr != null) mgr.shutdown();
         statTarget = null;
         if (listener != null) HandlerList.unregisterAll(listener);
+        if (barsListener != null) plugin.services().find(gg.resona.hud.HudService.class).ifPresent(h -> h.removeBarsListener(barsListener));
+        barsListener = null;
         ActionRegistry.of(plugin.services()).unregister("rift");
         CombatService combat = plugin.services().find(CombatService.class).orElse(null);
         if (combat != null && respawn != null && combat.respawnPointProvider() == respawn) combat.respawnPointProvider(previousRespawn);

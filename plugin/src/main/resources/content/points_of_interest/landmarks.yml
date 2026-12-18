@@ -21,6 +21,18 @@ lumen_lighthouse:
   description:
     - 등대지기 미라가 이백 년 동안 한 번도 불을 끄지 않았다고 우긴다. 미라는 쉰 살이다.
 
+# 등불곶 앞 바다 기둥(RPG 대륙 월드 전용, docs/WORLD.md §3.1).
+listening_pilgrim:
+  name: 귀 기울인 순례자
+  zone: lumen_lantern_point
+  world: resona
+  location: [-120, 128]
+  radius: 14
+  codex: lore_listening_pilgrim
+  discovery_xp: 40
+  description:
+    - 어부들은 저 석상이 귀를 막고 있다고 한다. 순례자들은 듣는 중이라고 한다. 손 모양을 보면 순례자 쪽이 맞다.
+
 rift_veil:
   name: 보랏빛 장막
   zone: lumen_rift_court

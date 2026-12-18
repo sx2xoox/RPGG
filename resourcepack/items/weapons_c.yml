@@ -226,7 +226,7 @@ items:
     type: model
     model: weapon3d/pilgrims_breeze
     textures: {"0": {sprite: item/weapon3d/pilgrims_breeze}, particle: {sprite: item/weapon_c/icon/pilgrims_breeze}}
-    icon: {sprite: item/weapon_c/icon/pilgrims_breeze}
+    icon: {sprite: item/weapon3d/icon/pilgrims_breeze}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/snowfall_duet:
     type: model

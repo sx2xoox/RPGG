@@ -97,6 +97,16 @@ LIVE = {
                ("hush_vanguard", 5, None, 1, 1), ("hush_crossbowman", 4, None, 3, 0)],
     "casters": [("reed_wisp", 4, None, -4, 2), ("frozen_chorister", 5, None, -1, 3),
                 ("mire_witch", 5, None, 2, 3), ("bell_ember", 5, None, 4, 2)],
+    "rustwood": [("rusted_logger", 4, None, -3, 0), ("logger_foreman", 5, None, -1, 1),
+                 ("rust_sentry", 4, None, 1, 1), ("scrap_colossus", 5, None, 3, 2)],
+    "dunes": [("dune_ghoul", 4, None, -3, 0), ("dune_sniper", 4, None, -1, 1),
+              ("sand_breeze", 4, None, 1, 2), ("mirror_queen_isera", 6, None, 3, 4)],
+    "tundra": [("hushed_knight", 4, None, -3, 0), ("hushed_captain", 5, None, -1, 1),
+               ("frostbitten_pilgrim", 4, None, 1, 0), ("silent_king_orvin", 6, None, 3, 4)],
+    "mire": [("ash_bellringer", 4, None, -3, 0), ("mire_hunter", 5, None, -1, 1),
+             ("mire_witch", 4, None, 1, 2), ("bog_matron_hessa", 6, None, 3, 4)],
+    "deep": [("entranced_miner", 4, None, -3, 0), ("abyss_archer", 4, None, -1, 1),
+             ("abyss_priest", 4, None, 1, 2), ("abyss_hierarch", 5, None, 3, 3)],
     "ranks": [("rust_golem", 6, "champion", -3, 1), ("herald_of_silence", 8, None, 2, 4)],
 }
 
@@ -215,11 +225,15 @@ def script(gs):
               {"server": [f"tp {{player}} {PX + 0.5} {PY + 1} {PZ + 0.5} 0 -12"]}, {"wait": 2.5},
               {"screenshot": "badges_plate"}, {"key": "F1"},
               {"server": ["kill @e[tag=mv_qa]"]}, {"wait": 2}]
-    # ---- live spawns (real nameplates, weapons raised, orbs in flight)
+    # ---- live spawns (real nameplates, weapons raised, orbs in flight). An invisible barrier wall 4.5 blocks in
+    # front of the camera stops the melee rush at portrait distance (round 1 had every aggro shot filled by one
+    # face); casters keep their range and their orbs fizzle on the wall in view. Mobs stand 3 blocks apart so the
+    # nameplates do not overlap.
+    steps += [{"server": [f"fill {PX - 10} {PY} {PZ + 3} {PX + 10} {PY + 4} {PZ + 3} barrier"]}, {"wait": 1}]
     for group, mobs in LIVE.items():
         cmds = []
         for mid, lvl, rank, dx, dz in mobs:
-            x, z = PX + dx + 0.5, PZ + 9 + dz + 0.5
+            x, z = PX + dx * 1.5 + 0.5, PZ + 9 + dz + 0.5
             cmds.append(f"tp {{player}} {x} {PY} {z} 0 90")
             cmds.append(f"execute as {{player}} run rpgmob spawn {mid} {lvl}" + (f" {rank}" if rank else ""))
         steps += [{"server": ["gamemode creative {player}"] + cmds}, {"wait": 1},
@@ -227,7 +241,7 @@ def script(gs):
                   {"screenshot": f"live_{group}_idle"},
                   {"server": ["gamemode survival {player}", "effect give {player} instant_health 1 4 true",
                               "effect give {player} resistance 30 4 true"]},
-                  {"wait": 2.0}, {"screenshot": f"live_{group}_aggro"}, {"wait": 1.5},
+                  {"wait": 1.5}, {"screenshot": f"live_{group}_aggro"}, {"wait": 1.5},
                   {"screenshot": f"live_{group}_aggro2"},
                   {"server": ["gamemode creative {player}", "rpgmob killall", "kill @e[type=arrow]"]}, {"wait": 2}]
     steps += [{"server": ["gamemode creative {player}", "rpgmob killall", "kill @e[tag=mv_qa]",

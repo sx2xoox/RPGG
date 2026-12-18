@@ -1,0 +1,53 @@
+# World name plates (font resona:plate). Images: tools/pack/gen/plates.py; layout: gg.resona.ui.world.PlateLayout.
+# docs/modules/npc_presentation.md §4-§5. Every piece lines up on one TextDisplay text line:
+#   plate.<tall|short>.*  ascent 12  plate top 5 px above the line top (tall 33 px, short 18 px)
+#   plate.gem.*           ascent 15  7x7 gem, centre on the plate's brass trim (plate row 0)
+#   plate.icon.*          ascent  7  NPC role icon centred on the name row (heading_5 glyph tops at line top - 1)
+#   plate.icon.*@role     ascent -9  same icon on the role row (body_22 glyph tops at line top + 16)
+font: plate
+glyphs:
+  plate.tall.left: {gen: plate/tall_left, ascent: 12, preview_group: plate.tall}
+  plate.tall.right: {gen: plate/tall_right, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_1: {gen: plate/tall_run_1, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_2: {gen: plate/tall_run_2, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_4: {gen: plate/tall_run_4, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_8: {gen: plate/tall_run_8, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_16: {gen: plate/tall_run_16, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_32: {gen: plate/tall_run_32, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_64: {gen: plate/tall_run_64, ascent: 12, preview_group: plate.tall}
+  plate.tall.run_128: {gen: plate/tall_run_128, ascent: 12, preview_group: plate.tall}
+  plate.short.left: {gen: plate/short_left, ascent: 12, preview_group: plate.short}
+  plate.short.right: {gen: plate/short_right, ascent: 12, preview_group: plate.short}
+  plate.short.run_1: {gen: plate/short_run_1, ascent: 12, preview_group: plate.short}
+  plate.short.run_2: {gen: plate/short_run_2, ascent: 12, preview_group: plate.short}
+  plate.short.run_4: {gen: plate/short_run_4, ascent: 12, preview_group: plate.short}
+  plate.short.run_8: {gen: plate/short_run_8, ascent: 12, preview_group: plate.short}
+  plate.short.run_16: {gen: plate/short_run_16, ascent: 12, preview_group: plate.short}
+  plate.short.run_32: {gen: plate/short_run_32, ascent: 12, preview_group: plate.short}
+  plate.short.run_64: {gen: plate/short_run_64, ascent: 12, preview_group: plate.short}
+  plate.short.run_128: {gen: plate/short_run_128, ascent: 12, preview_group: plate.short}
+  plate.gem.merchant: {gen: plate/gem_merchant, ascent: 15, preview_group: plate.gem}
+  plate.gem.facility: {gen: plate/gem_facility, ascent: 15, preview_group: plate.gem}
+  plate.gem.trainer: {gen: plate/gem_trainer, ascent: 15, preview_group: plate.gem}
+  plate.gem.rift: {gen: plate/gem_rift, ascent: 15, preview_group: plate.gem}
+  plate.gem.guard: {gen: plate/gem_guard, ascent: 15, preview_group: plate.gem}
+  plate.gem.resident: {gen: plate/gem_resident, ascent: 15, preview_group: plate.gem}
+  plate.gem.shrine: {gen: plate/gem_shrine, ascent: 15, preview_group: plate.gem}
+  plate.gem.shrine_idle: {gen: plate/gem_shrine_idle, ascent: 15, preview_group: plate.gem}
+  plate.gem.statue: {gen: plate/gem_statue, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_common: {gen: plate/gem_rarity_common, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_uncommon: {gen: plate/gem_rarity_uncommon, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_rare: {gen: plate/gem_rarity_rare, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_epic: {gen: plate/gem_rarity_epic, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_legendary: {gen: plate/gem_rarity_legendary, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_mythic: {gen: plate/gem_rarity_mythic, ascent: 15, preview_group: plate.gem}
+  plate.gem.rarity_set: {gen: plate/gem_rarity_set, ascent: 15, preview_group: plate.gem}
+  plate.icon.merchant: {sprite: icon/ui/npc_merchant, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.market: {sprite: icon/ui/npc_market, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.blacksmith: {sprite: icon/ui/npc_blacksmith, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.banker: {sprite: icon/ui/npc_banker, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.guild: {sprite: icon/ui/npc_guild, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.guide: {sprite: icon/ui/npc_guide, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.trainer: {sprite: icon/ui/npc_trainer, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.rift: {sprite: icon/ui/npc_rift, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.icon.guard: {sprite: icon/ui/npc_guard, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}

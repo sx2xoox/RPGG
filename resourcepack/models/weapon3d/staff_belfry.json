@@ -1716,12 +1716,12 @@
  "display": {
   "thirdperson_righthand": {
    "rotation": [
-    0,
-    90,
-    45
+    45.0,
+    90.0,
+    0.0
    ],
    "translation": [
-    -0.0,
+    0.0,
     0.528,
     4.028
    ],
@@ -1733,9 +1733,9 @@
   },
   "thirdperson_lefthand": {
    "rotation": [
-    0,
-    -90,
-    -45
+    45.0,
+    90.0,
+    0.0
    ],
    "translation": [
     0.0,

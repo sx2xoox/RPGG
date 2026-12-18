@@ -102,8 +102,11 @@ class BuildPlanTest {
             BlockSpec above = plan.get(16, y, 16);
             assertTrue(above == null || above.isAir(), "label space clear at y " + y + ": " + above);
         }
-        BlockSpec under = plan.get(16, labelBlock - 1, 16);
-        assertTrue(under != null && !under.isAir(), "label sits right above the keystone");
+        // the plate's bottom edge is 1.0 above the top face of the keystone (docs/modules/npc_presentation.md §5)
+        BlockSpec gap = plan.get(16, labelBlock - 1, 16);
+        assertTrue(gap == null || gap.isAir(), "one clear block between keystone and plate");
+        BlockSpec under = plan.get(16, labelBlock - 2, 16);
+        assertTrue(under != null && !under.isAir(), "label sits one block above the keystone");
     }
 
     @Test

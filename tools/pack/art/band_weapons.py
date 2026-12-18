@@ -100,6 +100,7 @@ def write(ident, m, states, comment, pal, preview_only):
     for mm in [m] + states:
         (MODEL_DIR / f"{mm.ident}.json").write_text(json.dumps(mm.to_json(f"resona:{TEX_DIR}/{ident}", CREDIT), indent=1)
                                                     + "\n", encoding="utf-8")
+    HW.write_tp_variants(MODEL_DIR, ident, R.DESIGNS[ident]["family"])
     p = SPRITES / TEX_DIR / f"{ident}.yml"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(m.sprite_text(comment).replace("tools/pack/art/hero_weapons.py", "tools/pack/art/band_weapons.py"),
@@ -151,6 +152,7 @@ def yml_entry(ident):
     if d["family"] == "bow":
         lines.append(f"    pulling: [weapon3d/{ident}_pulling_0, weapon3d/{ident}_pulling_1, weapon3d/{ident}_pulling_2]")
     lines += [f"    icon: {{sprite: {sid}}}", "    icon_contexts: [gui, fixed, on_shelf]"]
+    lines += HW.tp_variant_yml("weapon3d", ident, d["family"])
     return lines
 
 

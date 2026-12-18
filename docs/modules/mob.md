@@ -323,7 +323,7 @@ fields_wilds:
 - **경험치.** `Balance.mobXp(level, rank) × levelDiffXpFactor(플레이어 − 몬스터)`, 하수인 ×0.25. 정의 `xp` 고정값 가능.
 - **수혜자.** 막타 + 피해 기여 10% 이상(`rewards.credit-share`) 플레이어 각자 전액. 보스는 `min(credit-share, loot_share)`
   (기본 5%) 이상이면 수혜자다. `RewardPolicy` 로 교체 가능.
-- **골드.** 정의 `gold` 범위 × (1 + `GOLD_BONUS`), `WalletService` 입금. (일반 골드는 전리품 테이블의 골드 더미)
+- **골드.** 정의 `gold` 범위 × (1 + `GOLD_BONUS`), `WalletService` 입금. `RewardPolicy.Share.loot()` 가 false 인 몫(파티 경험치만 받는 곁의 파티원)은 받지 않는다. (일반 골드는 전리품 테이블의 골드 더미)
 - **전리품.** 수혜자마다 개인 굴림(`ItemService` 전리품 테이블, 소유권 있는 바닥 드롭). 보스는 기여 `loot_share`(5%) 이상만.
 - **활동 이벤트.** `RpgActivityEvent(KILL, mobId, 1, {rank, zone, tag})`, 월드 보스는 추가로 `WORLD_BOSS`(amount = 순위).
 - **월드 보스.** `world-boss.bosses[].times`(Asia/Seoul) 또는 `interval` 마다 출현, 5분·1분 전 전체 공지, 출현 공지,

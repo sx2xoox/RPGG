@@ -144,6 +144,10 @@ public final class RiftListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onChangedWorld(PlayerChangedWorldEvent e) {
         Player p = e.getPlayer();
+        if (p.getWorld() == mgr.world()) {
+            mgr.arrivedInInstance(p);
+            return;
+        }
         if (e.getFrom() != mgr.world()) return;
         RiftRun run = mgr.runOf(p);
         if (run == null) return;

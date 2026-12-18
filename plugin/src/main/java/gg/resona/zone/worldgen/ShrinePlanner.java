@@ -19,10 +19,10 @@ public final class ShrinePlanner {
     public static final int[] INTERACTIVE_DY = {1, 2, 3};
 
     /**
-     * Height of the floating name label above the floor block: clear of the keystone light (y+5..y+6) so the text is not
-     * buried inside it.
+     * Height of the name plate's bottom edge above the floor block: 1.0 above the top of the highest block (the keystone
+     * light at y+5, top face y+6), so the plate never touches the roof from any approach (docs/modules/npc_presentation.md §5).
      */
-    public static final double LABEL_DY = 6.45;
+    public static final double LABEL_DY = 7.0;
 
     private ShrinePlanner() {
     }

@@ -11,6 +11,7 @@ popo:
   scale: 0.75
   equipment:
     main_hand: {material: STICK}
+    head: {model: npc/straw_hat}
   gestures: {swing: [80, 160]}
   dialogue: popo
   voice:
@@ -49,6 +50,7 @@ ona:
   skin: {model: slim, fallback: makena}
   equipment:
     main_hand: {material: POPPY}
+    head: {model: npc/reed_hat}
   dialogue: ona
   voice:
     age: 60대
@@ -149,6 +151,7 @@ norman:
   skin: {model: wide, fallback: steve}
   equipment:
     main_hand: {item: war_fan_tundra}
+    head: {model: npc/fur_cap}
   gestures: {swing: [200, 400]}
   dialogue: norman
   voice:
@@ -163,11 +166,14 @@ norman:
 isu:
   name: 이수
   role: 기사단 척후병
+  icon: guard
   zone: hushed_tundra
   location: {waystone: tundra_frozen_choir, offset: [-8, -4]}
   skin: {model: slim, fallback: alex}
   equipment:
     main_hand: {item: bow_tundra}
+    head: {item: light_helmet_tundra}
+    chest: {item: light_chest_tundra}
   dialogue: isu
   voice:
     age: 20대
@@ -224,6 +230,7 @@ gren:
   skin: {model: wide, fallback: steve}
   equipment:
     main_hand: {material: IRON_PICKAXE}
+    head: {model: npc/miner_helmet}
   dialogue: gren
   voice:
     age: 60대
@@ -255,12 +262,16 @@ edel:
 seel:
   name: 세엘
   role: 종지기 기사
+  icon: guard
   zone: fallen_belfry
   location: {waystone: belfry_last_landing, offset: [5, 2]}
   skin: {model: slim, fallback: alex}
   equipment:
     main_hand: {item: sword_shield_belfry}
-    chest: {material: IRON_CHESTPLATE}
+    head: {item: heavy_helmet_belfry}
+    chest: {item: heavy_chest_belfry}
+    legs: {item: heavy_legs_belfry}
+    feet: {item: heavy_boots_belfry}
   gestures: {glance: false}
   dialogue: seel
   voice:

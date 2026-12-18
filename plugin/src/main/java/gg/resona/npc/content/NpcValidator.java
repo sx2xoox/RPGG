@@ -30,6 +30,8 @@ public final class NpcValidator {
     public static final int LABEL_WIDTH = 137;
     /** Speaker plate room (heading font px). */
     public static final int SPEAKER_WIDTH = 104;
+    /** Longest role line the head name plate is laid out for (Hangul syllables, spaces not counted). */
+    static final int ROLE_PLATE_CHARS = 10;
     /** Header right text room (body font px), role and place together. */
     public static final int ROLE_WIDTH = 120;
     /** Sample player name for measuring texts with {@code <player>}. */
@@ -102,6 +104,11 @@ public final class NpcValidator {
                 }
             }
             if (n.roleIcon() != null && !look.glyph(n.roleIcon())) issues.warn(w + ".icon", "glyph '" + n.roleIcon() + "' not in the resource pack");
+            int roleLen = plain(n.role()).replace(" ", "").codePointCount(0, plain(n.role()).replace(" ", "").length());
+            if (roleLen > ROLE_PLATE_CHARS) {
+                issues.warn(w + ".role", "role is " + roleLen + " characters, the name plate expects at most " + ROLE_PLATE_CHARS
+                        + " (docs/modules/npc_presentation.md §4.1)");
+            }
             FontMetrics f = look.fonts();
             if (f != null) {
                 int nw = f.heading().width(plain(n.name()));

@@ -1,0 +1,196 @@
+# NPC skins (docs/modules/npc_presentation.md §3.7). Written by tools/pack/art/npc_skins.py; edit the
+# drawings there, not this file. Built by tools/pack/rpack/skins.py into
+# assets/resona/textures/entity/npc/<id>.png (64x64, player format). hat = head item model the NPC wears.
+skins:
+  garon:
+    model: wide
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/garon.png
+  emi:
+    model: slim
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/emi.png
+  pio:
+    model: wide
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/pio.png
+  ben:
+    model: wide
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/ben.png
+  rahim:
+    model: wide
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/rahim.png
+  masa:
+    model: slim
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/masa.png
+  cecil:
+    model: slim
+    region: lumen_harbor
+    kind: facility
+    src: entity/npc/cecil.png
+  orban:
+    model: wide
+    region: lumen_harbor
+    kind: merchant
+    src: entity/npc/orban.png
+  felix:
+    model: wide
+    region: lumen_harbor
+    kind: facility
+    src: entity/npc/felix.png
+  nuri:
+    model: slim
+    region: lumen_harbor
+    kind: facility
+    src: entity/npc/nuri.png
+  ivan:
+    model: wide
+    region: lumen_harbor
+    kind: trainer
+    src: entity/npc/ivan.png
+  zaha:
+    model: slim
+    region: lumen_harbor
+    kind: rift
+    src: entity/npc/zaha.png
+  mira:
+    model: slim
+    region: lumen_harbor
+    kind: facility
+    src: entity/npc/mira.png
+  bao:
+    model: wide
+    region: lumen_harbor
+    kind: villager
+    src: entity/npc/bao.png
+    hat: npc/sailor_cap
+  esa:
+    model: slim
+    region: lumen_harbor
+    kind: villager
+    src: entity/npc/esa.png
+    hat: npc/straw_hat_indigo
+  lu:
+    model: slim
+    region: lumen_harbor
+    kind: villager
+    src: entity/npc/lu.png
+  tobi:
+    model: wide
+    region: lumen_harbor
+    kind: villager
+    src: entity/npc/tobi.png
+  kasim:
+    model: wide
+    region: lumen_harbor
+    kind: trainer
+    src: entity/npc/kasim.png
+  haneui:
+    model: slim
+    region: lumen_harbor
+    kind: trainer
+    src: entity/npc/haneui.png
+  popo:
+    model: slim
+    region: whispering_fields
+    kind: villager
+    src: entity/npc/popo.png
+    hat: npc/straw_hat
+  gord:
+    model: wide
+    region: whispering_fields
+    kind: villager
+    src: entity/npc/gord.png
+  ona:
+    model: slim
+    region: whispering_fields
+    kind: villager
+    src: entity/npc/ona.png
+    hat: npc/reed_hat
+  brita:
+    model: slim
+    region: whispering_fields
+    kind: villager
+    src: entity/npc/brita.png
+    hat: npc/reed_hat_ribbon
+  dorka:
+    model: slim
+    region: rustwood
+    kind: trainer
+    src: entity/npc/dorka.png
+  pippin:
+    model: wide
+    region: rustwood
+    kind: villager
+    src: entity/npc/pippin.png
+  ibra:
+    model: slim
+    region: glass_dunes
+    kind: villager
+    src: entity/npc/ibra.png
+  tali:
+    model: wide
+    region: glass_dunes
+    kind: villager
+    src: entity/npc/tali.png
+  selma:
+    model: slim
+    region: glass_dunes
+    kind: villager
+    src: entity/npc/selma.png
+  norman:
+    model: wide
+    region: hushed_tundra
+    kind: trainer
+    src: entity/npc/norman.png
+    hat: npc/fur_cap
+  isu:
+    model: slim
+    region: hushed_tundra
+    kind: guard
+    src: entity/npc/isu.png
+  mor:
+    model: wide
+    region: ashen_mire
+    kind: villager
+    src: entity/npc/mor.png
+  bori:
+    model: slim
+    region: ashen_mire
+    kind: villager
+    src: entity/npc/bori.png
+  gren:
+    model: wide
+    region: hollow_deep
+    kind: villager
+    src: entity/npc/gren.png
+    hat: npc/miner_helmet
+  edel:
+    model: slim
+    region: hollow_deep
+    kind: villager
+    src: entity/npc/edel.png
+  seel:
+    model: slim
+    region: fallen_belfry
+    kind: guard
+    src: entity/npc/seel.png
+  lupo:
+    model: wide
+    region: fallen_belfry
+    kind: villager
+    src: entity/npc/lupo.png
+  training_dummy:
+    model: wide
+    region: training
+    kind: prop
+    src: entity/npc/training_dummy.png

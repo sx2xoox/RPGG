@@ -1,0 +1,35 @@
+# Pilgrim's Breeze: meadow-painted silk whose grass runs on past the rim as seed heads, seed tufts drifting off - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  G: uncommon.1
+  R: wood.3
+  S: wood.1
+  a: parch.5
+  b: parch.3
+  f: mythic.2
+  g: uncommon.2
+  h: gold.4
+  r: wood.1
+  s: wood.3
+  t: uncommon.1
+  u: rare.2
+  v: gold.4
+  w: holy.2
+  y: lightning.1
+pixels: |
+  ..oooo.....h....
+  .oRRRRoo..t...w.
+  .oaaabRRoo...h..
+  .oaabbbaRRo.t...
+  .oaabaaaabRo....
+  .ofabbaaabbro...
+  .ogabaaybbaaro..
+  .oGgagabbaubro..
+  .oGGGgabaaabbro.
+  .osSsGgbbbfbaro.
+  .osSsSGGgbaaaaro
+  .ossSSSGgaaaabro
+  .osSSssGgbbbbbro
+  ogvSSSSGGgbbbbro
+  ogGoooooooooooo.
+  .oGGGo..........

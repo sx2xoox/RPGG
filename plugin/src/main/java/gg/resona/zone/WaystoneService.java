@@ -14,8 +14,14 @@ import gg.resona.core.event.RpgActivityEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
-import gg.resona.core.util.Keys;
+import gg.resona.core.text.Glyphs;
 import gg.resona.profile.PlayerSession;
+import gg.resona.ui.screen.text.FontMetrics;
+import gg.resona.ui.screen.text.Span;
+import gg.resona.ui.world.PlateBands;
+import gg.resona.ui.world.PlateLayout;
+import gg.resona.ui.world.PlateStyle;
+import gg.resona.ui.world.WorldPlate;
 import gg.resona.zone.worldgen.BuildQueue;
 import gg.resona.zone.worldgen.BuiltState;
 import gg.resona.zone.worldgen.ShrinePlanner;
@@ -36,10 +42,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Display;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -48,10 +51,6 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.util.Transformation;
-import org.joml.AxisAngle4f;
-import org.joml.Vector3f;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
 
@@ -82,7 +81,10 @@ public final class WaystoneService implements Listener {
     private static final Key ARRIVE_SOUND = Key.key("minecraft:block.amethyst_block.resonate");
     private static final Particle.DustOptions CHANNEL_TEAL = new Particle.DustOptions(Color.fromRGB(0x7FE3E0), 0.9f);
     private static final Particle.DustOptions CHANNEL_VIOLET = new Particle.DustOptions(Color.fromRGB(0xB58CF0), 0.9f);
-    private static final float LABEL_SCALE = 1.6f;
+    /** Shrine name plates (docs/modules/npc_presentation.md §5): near band two rows, far band the name alone. */
+    private static final float LABEL_SCALE_NEAR = 1.4f;
+    private static final float LABEL_SCALE_FAR = 3.0f;
+    private static final double[] LABEL_EDGES = {0, 14, 48};
     private static final Key FAIL_SOUND = Key.key("minecraft:block.note_block.bass");
 
     /** A waystone with its resolved floor position ({@code floorY} is null until the ground is measured). */
@@ -99,7 +101,7 @@ public final class WaystoneService implements Listener {
     private final File runtimeFile;
     private final Map<UUID, Channel> channels = new HashMap<>();
     private final Map<UUID, Long> lastClick = new HashMap<>();
-    private final Map<String, UUID> labels = new HashMap<>();
+    private final Map<String, WorldPlate[]> labels = new HashMap<>();
     private volatile Map<String, WaystoneDef> defs = Map.of();
     private volatile Map<String, Site> sites = Map.of();
     private volatile Map<BlockPos, String> blockIndex = Map.of();
@@ -629,43 +631,52 @@ public final class WaystoneService implements Listener {
     // ------------------------------------------------------------------ labels
 
     private void tickLabels() {
-        int range = zones.config().labelRange();
+        int range = Math.max(zones.config().labelRange(), (int) LABEL_EDGES[LABEL_EDGES.length - 1]);
+        PlateBands bands = PlateBands.shared(plugin);
         for (Site s : sites.values()) {
             if (!s.resolved()) continue;
             World w = plugin.getServer().getWorld(s.world());
-            UUID existing = labels.get(s.def().id());
-            Entity label = existing == null ? null : plugin.getServer().getEntity(existing);
+            String key = "waystone:" + s.def().id();
+            WorldPlate[] label = labels.get(s.def().id());
             boolean wanted = w != null && w.isChunkLoaded(s.def().x() >> 4, s.def().z() >> 4)
                     && !w.getNearbyPlayers(new Location(w, s.def().x() + 0.5, s.floorY(), s.def().z() + 0.5), range).isEmpty();
             if (!wanted) {
-                if (label != null) label.remove();
+                if (label != null) removeLabel(key, label);
                 labels.remove(s.def().id());
                 continue;
             }
-            if (label != null && label.isValid()) continue;
+            if (label != null && label[0].valid() && label[1].valid()) continue;
+            if (label != null) removeLabel(key, label);
+            if (!WorldPlate.available()) continue;
             Location at = new Location(w, s.def().x() + 0.5, s.floorY() + ShrinePlanner.LABEL_DY, s.def().z() + 0.5);
-            Component zoneName = zones.zone(s.def().zone()).map(zones::displayName).orElse(Component.empty());
-            TextDisplay d = w.spawn(at, TextDisplay.class, t -> {
-                t.setPersistent(false);
-                t.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
-                t.text(Messages.get("zone.waystone.label", Text.ph("waystone", Text.mm(s.def().name())), Text.ph("zone", zoneName)));
-                t.setBillboard(Display.Billboard.CENTER);
-                t.setShadowed(true);
-                t.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
-                t.setViewRange(0.5f);
-                // Readable from the approach path (default text is tiny beyond a few blocks).
-                t.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(LABEL_SCALE),
-                        new AxisAngle4f()));
-            });
-            labels.put(s.def().id(), d.getUniqueId());
+            String zoneName = zones.zone(s.def().zone()).map(z -> Text.plain(zones.displayName(z))).orElse("");
+            FontMetrics fm = FontMetrics.bundled();
+            List<Span> name = Span.of(Messages.get("zone.waystone.label.name", Text.ph("waystone", Text.mm(s.def().name()))),
+                    PlateStyle.CYAN_5);
+            List<Span> zone = Span.of(Messages.get("zone.waystone.label.zone", Text.ph("zone", zoneName)), PlateStyle.PARCH_4);
+            String gem = Glyphs.has(PlateStyle.GEM_SHRINE) ? PlateStyle.GEM_SHRINE : null;
+            PlateLayout.Spec near = zoneName.isBlank()
+                    ? new PlateLayout.Spec(PlateStyle.Size.SHORT, PlateLayout.Row.name(fm, name, null), null, gem, 0)
+                    : new PlateLayout.Spec(PlateStyle.Size.TALL, PlateLayout.Row.name(fm, name, null),
+                    PlateLayout.Row.second(fm, zone, null), gem, 0);
+            PlateLayout.Spec far = new PlateLayout.Spec(PlateStyle.Size.SHORT, PlateLayout.Row.name(fm, name, null), null, gem, 0);
+            WorldPlate[] plates = {
+                    WorldPlate.spawn(at, null, key, PlateLayout.layout(near, n -> Glyphs.get(n).width()),
+                            WorldPlate.Placement.billboard(LABEL_SCALE_NEAR, 0, 0, (float) LABEL_EDGES[1] + 2, false), null),
+                    WorldPlate.spawn(at, null, key, PlateLayout.layout(far, n -> Glyphs.get(n).width()),
+                            WorldPlate.Placement.billboard(LABEL_SCALE_FAR, 0, 0, (float) LABEL_EDGES[2] + 2, false), null)};
+            labels.put(s.def().id(), plates);
+            bands.register(new PlateBands.Entry(key, at, LABEL_EDGES, 0.5, plates, null));
         }
     }
 
+    private void removeLabel(String key, WorldPlate[] label) {
+        PlateBands.shared(plugin).unregister(key);
+        for (WorldPlate p : label) if (p != null) p.remove();
+    }
+
     private void removeLabels() {
-        for (UUID id : labels.values()) {
-            Entity e = plugin.getServer().getEntity(id);
-            if (e != null) e.remove();
-        }
+        for (Map.Entry<String, WorldPlate[]> e : labels.entrySet()) removeLabel("waystone:" + e.getKey(), e.getValue());
         labels.clear();
     }
 

@@ -12,6 +12,7 @@ brita:
   skin: {model: slim, fallback: makena}
   equipment:
     main_hand: {material: STRING}
+    head: {model: npc/reed_hat_ribbon}
   gestures: {swing: [160, 320]}
   dialogue: brita
   voice:

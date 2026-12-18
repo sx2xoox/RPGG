@@ -22,6 +22,7 @@ public final class Trade {
     private final TradeState<Offer> state;
     private final TradeMenu[] menus = new TradeMenu[2];
     private final boolean[] input = new boolean[2];
+    private final long[] inputSince = {0, 0};
     private final long[] detachedSince = {0, 0};
     private long lastActivity;
 
@@ -74,6 +75,15 @@ public final class Trade {
 
     public void input(int side, boolean on) {
         input[side] = on;
+    }
+
+    /** When the side opened the gold input (0 = not open). */
+    public long inputSince(int side) {
+        return inputSince[side];
+    }
+
+    public void inputSince(int side, long at) {
+        inputSince[side] = at;
     }
 
     public long detachedSince(int side) {

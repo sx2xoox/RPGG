@@ -46,6 +46,13 @@ dungeon:
 
   chest:
     taken: "<c:muted>이미 몫을 챙긴 보관함</c:muted>"
+    locked: "<c:warning>지키는 정예를 먼저 쓰러뜨려야 열림</c:warning>"
+
+  time:
+    left: "<c:muted>균열 남은 시간</c:muted> <c:text><time></c:text> <c:dim>·</c:dim> <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
+    last_minute: "<c:warning>균열 남은 시간 1분</c:warning> <c:dim>·</c:dim> <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
+    overtime: "<c:error>제한 시간 초과</c:error> <c:dim>· 보상 감소</c:dim>"
+    overtime_chat: "<prefix><c:error>제한 시간 초과</c:error> <c:muted>· 정화해도 보상 절반 · 열쇠 상승 없음</c:muted> <c:dim>· <cap> 뒤 붕괴</c:dim>"
 
   bar:
     running: "<theme> <c:accent>+<tier></c:accent>  <c:text><time></c:text>  <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
@@ -63,6 +70,7 @@ dungeon:
     rejoined_party: "<prefix><c:muted><name> · 균열 복귀</c:muted>"
     timeout: "<prefix><c:error>균열이 더는 버티지 못하고 무너집니다</c:error>"
     ended_by_admin: "<prefix><c:warning>관리자가 균열을 닫았습니다</c:warning>"
+    not_member: "<prefix><c:warning>다른 일행의 균열 · 관문 광장으로 돌아감</c:warning>"
     exit_in: "<c:muted>귀환까지</c:muted> <c:text><seconds>초</c:text> <c:dim>· 시작 방 귀환석으로 즉시 귀환</c:dim>"
 
   # ---------------------------------------------------------------- 보상
