@@ -1,4 +1,6 @@
 # Weapons batch A: greatsword, sword_shield, daggers, bow x 8 bands (+ set weapons, legendaries).
+# Band + set weapons (and batch C legendaries): part-built 3D models/weapon3d/ written by tools/pack/art/band_weapons.py --yml
+# (docs/ART.md 무기 3D 전파); the band sprite stays as the inventory icon and particle.
 # Sprites: resourcepack/sprites/item/weapon/ (authored with tools/pack/art/weapons_a.py), 3D: resourcepack/models/weapon/.
 # Bows parent minecraft:item/bow (vanilla hand poses) and animate pulling_0..2 from the item definition.
 defaults: {type: handheld}

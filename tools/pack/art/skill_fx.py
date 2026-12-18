@@ -178,22 +178,22 @@ def decal(m, size, painter, y=8.0, name="decal", emission=15):
 
 
 # ---------------------------------------------------------------------------- fx/fireball (flat sprite)
-FIREBALL = [
+FIREBALL = [   # white-hot core low and left of centre (top-left light), flame tongues licking upward
     "................",
-    "......f...f.....",
-    "....f..fF.......",
-    "...f.FFFFFf.f...",
-    "....FFYYYYFF....",
-    "..fFYYLLLLYYFf..",
-    "..FYYLLHHLLYYF..",
-    ".fFYLLHHHHLLYFf.",
-    "..FYLHHHHHHLYF..",
-    ".fFYLLHHHHLLYFf.",
-    "..FYYLLHHLLYYF..",
-    "..fFYYLLLLYYFf..",
-    "...fFFYYYYFFf...",
-    "....ffFFFFff....",
-    ".....f.ff.f.....",
+    "........f.......",
+    ".......fF...f...",
+    "....f..FY..fF...",
+    "...fF.FYF.fYF...",
+    "...FYFFYYFFYFf..",
+    "..fFYYYLLYYYYF..",
+    "..FYYLLLLLLYYF..",
+    ".fFYLLHHHLLLYFf.",
+    ".FYLLHHHHHLLYYF.",
+    ".FYLHHHHHHLLYYF.",
+    ".fYLLHHHHLLLYFf.",
+    "..FYLLLLLLLYYF..",
+    "..fFYYYYYYYYFf..",
+    "...ffFFFFFFff...",
     "................",
 ]
 FIREBALL_KEYS = {"H": "holy.2", "L": "lightning.2", "Y": "fire.2", "F": "fire.1", "f": "fire.0@200"}
@@ -271,7 +271,9 @@ def snare_trap():
     # chain to a stake
     for i, (x, z) in enumerate(((18.5, 8), (20, 8), (21.5, 8))):
         m.add((x, y0 - 0.2, z - 0.5), (x + 1.5, y0 + 0.6, z + 0.5), ["steel.0", "steel.1", "steel.2"], name="link")
-    m.display = disp(fixed_rot=(-50, 0, 0), fixed_tr=(0, -1, 0), gui_rot=(-50, 0, 0), gui_scale=0.5)
+    # lifted 4 px: tilted -50 deg about the model centre the front jaw bar drops 5.9 px, and the content places the
+    # display only 0.15 above the ground at scale 0.9 - at -1 the whole front half of the ring sank into the grass
+    m.display = disp(fixed_rot=(-50, 0, 0), fixed_tr=(0, 4, 0), gui_rot=(-50, 0, 0), gui_scale=0.5)
     return m, "Snare Trap zone - steel jaw ring with teeth, leaf springs, centre pan, chain; tilted to face the camera."
 
 
@@ -398,7 +400,9 @@ def blast_trap():
           faces=faces(side=solid("fire.2"), up=solid("lightning.2"), down=solid("fire.1")), name="spark")
     m.add((10.4, 16.4, 7.6), (11, 17.4, 8.4), None, emission=15, shade=False,
           faces=faces(side=solid("lightning.2"), up=solid("holy.2")), name="spark_tip")
-    m.display = disp(fixed_rot=(-35, 0, 0), gui_rot=(30, 225, 0), gui_scale=0.6)
+    # lifted 6 px: tilted -35 deg the plate's front edge drops 7.9 px and the content places the display 0.1 above
+    # the ground at scale 0.7 - unlifted, the hazard-striped plate was buried and only the kegs showed
+    m.display = disp(fixed_rot=(-35, 0, 0), fixed_tr=(0, 6, 0), gui_rot=(30, 225, 0), gui_scale=0.6)
     return m, "Blast Trap zone - steel pressure plate with hazard edge, two red powder kegs, lit fuse (tilted to viewer)."
 
 

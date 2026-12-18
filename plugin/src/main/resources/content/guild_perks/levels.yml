@@ -1,0 +1,141 @@
+# RESONA - 길드 레벨 특전. 형식: docs/modules/social.md §길드 특전
+# 길드 레벨이 level 에 닿으면 해금되고 이후 계속 유지된다. 특전끼리는 더해진다.
+# stats 는 길드원 모두의 능력치(비율 능력치는 0.01 = 1%), bank-tabs 는 창고 탭(기본 1, 최대 6),
+# member-slots 는 길드 인원(기본 20)에 더해진다. 합계: 경험치 +6% · 골드 +8% · 아이템 발견 +4% · 탭 6 · 인원 50.
+
+bond_1:
+  name: 결속 I
+  description: 길드원 경험치 보너스 +1%
+  icon: gui/talent_utility
+  level: 2
+  stats: {xp_bonus: 0.01}
+
+vault_1:
+  name: 창고 확장 I
+  description: 길드 창고 탭 +1
+  icon: gui/feature/bank
+  level: 3
+  bank-tabs: 1
+
+fortune_1:
+  name: 번영 I
+  description: 길드원 골드 보너스 +2%
+  icon: gui/feature/market
+  level: 4
+  stats: {gold_bonus: 0.02}
+
+hall_1:
+  name: 넓어진 회관 I
+  description: 길드 인원 +5
+  icon: gui/feature/guild
+  level: 5
+  member-slots: 5
+
+bond_2:
+  name: 결속 II
+  description: 길드원 경험치 보너스 +1%
+  icon: gui/talent_utility
+  level: 7
+  stats: {xp_bonus: 0.01}
+
+vault_2:
+  name: 창고 확장 II
+  description: 길드 창고 탭 +1
+  icon: gui/feature/bank
+  level: 8
+  bank-tabs: 1
+
+hall_2:
+  name: 넓어진 회관 II
+  description: 길드 인원 +5 · 골드 보너스 +2%
+  icon: gui/feature/guild
+  level: 10
+  member-slots: 5
+  stats: {gold_bonus: 0.02}
+
+bond_3:
+  name: 결속 III
+  description: 길드원 경험치 보너스 +1%
+  icon: gui/talent_utility
+  level: 12
+  stats: {xp_bonus: 0.01}
+
+vault_3:
+  name: 창고 확장 III
+  description: 길드 창고 탭 +1
+  icon: gui/feature/bank
+  level: 13
+  bank-tabs: 1
+
+hall_3:
+  name: 넓어진 회관 III
+  description: 길드 인원 +5
+  icon: gui/feature/guild
+  level: 15
+  member-slots: 5
+
+keen_eye_1:
+  name: 날카로운 눈 I
+  description: 길드원 아이템 발견 +2%
+  icon: gui/talent_mastery
+  level: 16
+  stats: {item_find: 0.02}
+
+vault_4:
+  name: 창고 확장 IV
+  description: 길드 창고 탭 +1
+  icon: gui/feature/bank
+  level: 18
+  bank-tabs: 1
+
+hall_4:
+  name: 넓어진 회관 IV
+  description: 길드 인원 +5 · 경험치 보너스 +1%
+  icon: gui/feature/guild
+  level: 20
+  member-slots: 5
+  stats: {xp_bonus: 0.01}
+
+fortune_2:
+  name: 번영 II
+  description: 길드원 골드 보너스 +2%
+  icon: gui/feature/market
+  level: 22
+  stats: {gold_bonus: 0.02}
+
+vault_5:
+  name: 창고 확장 V
+  description: 길드 창고 탭 +1
+  icon: gui/feature/bank
+  level: 23
+  bank-tabs: 1
+
+hall_5:
+  name: 넓어진 회관 V
+  description: 길드 인원 +5 · 아이템 발견 +2%
+  icon: gui/feature/guild
+  level: 25
+  member-slots: 5
+  stats: {item_find: 0.02}
+
+bond_4:
+  name: 결속 IV
+  description: 길드원 경험치 보너스 +1%
+  icon: gui/talent_utility
+  level: 27
+  stats: {xp_bonus: 0.01}
+
+fortune_3:
+  name: 번영 III
+  description: 길드원 골드 보너스 +2%
+  icon: gui/feature/market
+  level: 28
+  stats: {gold_bonus: 0.02}
+
+legend:
+  name: 이름난 길드
+  description: 길드 인원 +5 · 경험치 보너스 +1%
+  icon: gui/talent_keystone
+  level: 30
+  member-slots: 5
+  stats: {xp_bonus: 0.01}

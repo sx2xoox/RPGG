@@ -112,9 +112,12 @@ public final class SkillDescriber {
                             pair(d.coefficient().at(r), d.coefficient().at(n), PCT, next && changes(d.coefficient(), r, n)),
                             Text.ph("element", Messages.get("combat.element." + d.element().name().toLowerCase(Locale.ROOT))
                                     .color(Text.color(d.element().name().toLowerCase(Locale.ROOT)))));
-                    // a second hit centred ahead of the caster (whip tip) would otherwise read as a duplicate line
+                    // a second hit centred ahead of the caster (whip tip) would otherwise read as a duplicate line;
+                    // its own header line, because a suffix pushed the damage line past the tooltip width
                     if (d.selector() != null && d.selector().offset() > 0) {
-                        dl = dl.append(Messages.get("clazz.desc.offset", Text.ph("n", Formats.decimal(d.selector().offset()))));
+                        add(out, seen, indent(indent, Messages.item("clazz.desc.offset", Text.ph("n", Formats.decimal(d.selector().offset())))));
+                        add(out, seen, indent(indent + "  ", dl));
+                        yield null;
                     }
                     yield dl;
                 }

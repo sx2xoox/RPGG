@@ -1,0 +1,244 @@
+# RESONA - dungeon module strings (균열). Colors only via <c:palette>. Game UI tone (명사형/평서형).
+dungeon:
+  # ---------------------------------------------------------------- 관문 · 출발
+  gate:
+    no_character: "<prefix><c:error>캐릭터를 고른 뒤 이용할 수 있습니다</c:error>"
+    busy: "<prefix><c:warning>이미 균열에 들어가 있거나 출발 대기 중</c:warning>"
+    unavailable: "<prefix><c:error>균열 세계가 준비되지 않았습니다 · 잠시 후 다시 시도</c:error>"
+    tier_locked: "<prefix><c:warning>열 수 있는 최고 단계는 <c:accent>+<keystone></c:accent></c:warning>"
+    not_leader: "<prefix><c:warning>파티장만 균열을 열 수 있습니다</c:warning>"
+    no_theme: "<prefix><c:error>열 수 있는 균열이 없습니다</c:error>"
+    too_many: "<prefix><c:warning>균열은 최대 5명까지 입장</c:warning>"
+    member_unready: "<prefix><c:warning><c:text><name></c:text> · 입장 준비가 되지 않았습니다</c:warning>"
+    member_busy: "<prefix><c:warning><c:text><name></c:text> · 이미 다른 균열에 속해 있습니다</c:warning>"
+    member_far: "<prefix><c:warning><c:text><name></c:text> · 관문에서 너무 멂 <c:dim>(<radius>m 이내 필요)</c:dim></c:warning>"
+    full: "<prefix><c:warning>모든 균열이 사용 중 · 잠시 후 다시 시도</c:warning>"
+    opened: "<prefix><c:text><name></c:text><c:muted>의 균열 개방</c:muted> <c:dim>·</c:dim> <theme> <c:accent>+<tier></c:accent> <c:dim>· <seconds>초 뒤 출발 · 관문 곁에서 대기</c:dim>"
+    countdown_title: "<c:accent><seconds></c:accent>"
+    countdown_sub: "<theme> <c:accent>+<tier></c:accent> <c:dim>· 관문 곁에 머물 것</c:dim>"
+    forming: "<c:muted>균열이 형태를 갖추는 중…</c:muted>"
+    dropped: "<prefix><c:warning>관문에서 멀어져 균열 일행에서 빠졌습니다</c:warning>"
+    member_dropped: "<prefix><c:muted><name> · 관문에서 멀어져 일행에서 빠짐</c:muted>"
+    cancel_opener: "<prefix><c:warning>균열을 연 사람이 관문을 떠나 출발 취소</c:warning>"
+    build_failed: "<prefix><c:error>균열을 만들지 못했습니다 · 열쇠는 그대로 유지</c:error>"
+
+  # ---------------------------------------------------------------- 입장 · 진행
+  enter:
+    subtitle: "<c:accent>+<tier></c:accent> <c:dim>·</c:dim> <modifiers>"
+    chat: "<prefix><theme> <c:accent>+<tier></c:accent> <c:muted>진입 · 제한 시간</c:muted> <c:text><time></c:text> <c:dim>·</c:dim> <modifiers>"
+
+  room:
+    wave: "<c:secondary>공세 <wave></c:secondary><c:dim>/<waves></c:dim>"
+    cleared: "<c:success>방 정리</c:success> <c:dim>·</c:dim> <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
+    reset: "<prefix><c:muted>비워 둔 방의 적이 물러남 · 다시 들어가면 남은 적과 재전투</c:muted>"
+
+  boss:
+    awaken: "<prefix><c:legendary>수호자가 깨어납니다</c:legendary> <c:dim>·</c:dim> <theme>"
+    title: "<c:legendary><name></c:legendary>"
+    subtitle: "<c:muted>균열의 수호자</c:muted>"
+    adds: "<prefix><c:warning>수호자가 하수인을 불러냅니다</c:warning>"
+    door_open: "<c:legendary>수호자의 문 개방</c:legendary>"
+    door_open_chat: "<prefix><c:legendary>공명 충전 완료</c:legendary> <c:muted>· 수호자의 문이 열렸습니다</c:muted>"
+
+  puzzle:
+    wrong: "<c:error>순서가 틀림 · 장치 초기화</c:error>"
+    solved: "<c:success>장치 해제 · 보관함 출현</c:success> <c:dim>·</c:dim> <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
+
+  chest:
+    taken: "<c:muted>이미 몫을 챙긴 보관함</c:muted>"
+
+  bar:
+    running: "<theme> <c:accent>+<tier></c:accent>  <c:text><time></c:text>  <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
+    guardian: "<theme> <c:accent>+<tier></c:accent>  <c:text><time></c:text>  <c:legendary>수호자의 문 개방</c:legendary>"
+    overtime: "<theme> <c:accent>+<tier></c:accent>  <c:error>초과 +<over></c:error>  <c:muted>공명</c:muted> <c:accent><meter>%</c:accent>"
+    complete: "<theme> <c:accent>+<tier></c:accent>  <c:success>정화 완료</c:success>  <c:text><time></c:text>"
+    failed: "<theme> <c:accent>+<tier></c:accent>  <c:error>균열 붕괴</c:error>"
+
+  run:
+    death: "<prefix><c:error><name> 쓰러짐</c:error> <c:dim>· 시작 방에서 부활 · +<seconds>초</c:dim>"
+    left: "<prefix><c:muted><name> · 균열 이탈</c:muted>"
+    disconnected: "<prefix><c:muted><name> · 연결 끊김 · <seconds>초 안에 돌아오면 복귀</c:muted>"
+    disconnect_expired: "<prefix><c:muted><name> · 복귀 시간 초과로 이탈 처리</c:muted>"
+    rejoined: "<prefix><c:success>균열 복귀</c:success> <c:dim>· 시작 방에서 재개</c:dim>"
+    rejoined_party: "<prefix><c:muted><name> · 균열 복귀</c:muted>"
+    timeout: "<prefix><c:error>균열이 더는 버티지 못하고 무너집니다</c:error>"
+    ended_by_admin: "<prefix><c:warning>관리자가 균열을 닫았습니다</c:warning>"
+    exit_in: "<c:muted>귀환까지</c:muted> <c:text><seconds>초</c:text> <c:dim>· 시작 방 귀환석으로 즉시 귀환</c:dim>"
+
+  # ---------------------------------------------------------------- 보상
+  reward:
+    title_timed: "<c:success>균열 정화</c:success>"
+    subtitle_timed: "<c:text><time></c:text> <c:dim>·</c:dim> <c:accent>열쇠 +<upgrade></c:accent>"
+    title_overtime: "<c:warning>균열 정화 · 시간 초과</c:warning>"
+    subtitle_overtime: "<c:text><time></c:text> <c:dim>· 보상 감소</c:dim>"
+    summary: "<prefix><theme> <c:accent>+<tier></c:accent> <c:muted>정화</c:muted> <c:text><time></c:text><c:dim>/<limit></c:dim>\n<c:dim>  ·</c:dim> <c:epic>균열 결정 <crystals></c:epic> <c:dim>·</c:dim> <c:shard>공명 파편 <shards></c:shard> <c:dim>·</c:dim> <c:xp><xp> XP</c:xp> <c:dim>·</c:dim> <c:text>장비 <items>개</c:text> <c:dim>(아이템 레벨 <ilvl>)</c:dim>"
+    afk: "<prefix><c:warning>전투 기여가 없어 보상 없음</c:warning> <c:dim>· 피해·피격·기술 사용 기록 없음</c:dim>"
+
+  keystone:
+    raised: "<prefix><c:success>균열 열쇠 상승</c:success> <c:dim>+<from> →</c:dim> <c:accent>+<to></c:accent>"
+    lowered: "<prefix><c:warning>균열 열쇠 하락</c:warning> <c:dim>+<from> →</c:dim> <c:accent>+<to></c:accent>"
+
+  board:
+    personal: "<prefix><c:muted>이번 시즌</c:muted> <c:text><class></c:text> <c:muted>순위</c:muted> <c:accent><rank>위</c:accent>"
+    broadcast_party: "<prefix><c:gold><rank>위 기록</c:gold> <c:dim>·</c:dim> <c:text><names></c:text> <c:dim>(<party>인)</c:dim> <theme> <c:accent>+<tier></c:accent> <c:text><time></c:text>"
+    broadcast_class: "<prefix><c:gold><class> <rank>위 기록</c:gold> <c:dim>·</c:dim> <c:text><name></c:text> <theme> <c:accent>+<tier></c:accent> <c:text><time></c:text>"
+
+  season:
+    new: "<prefix><c:primary>균열 시즌 <season> 개막</c:primary> <c:dim>·</c:dim> <c:muted>이번 주 변형</c:muted> <modifiers>"
+
+  modifier:
+    none: "<c:dim>변형 없음</c:dim>"
+    separator: "<c:dim> · </c:dim>"
+
+  # ---------------------------------------------------------------- 귀환 확인 화면
+  exit:
+    title: "균열 귀환"
+    heading: "<c:warning>균열 이탈</c:warning>"
+    heading_done: "<c:success>관문으로 귀환</c:success>"
+    body: "<c:text>떠나면 다시 들어올 수 없고 보상도 받지 못함</c:text>"
+    body_opener: "<c:text>떠나면 보상이 없고</c:text> <c:error>균열 열쇠가 1단계 하락</c:error>"
+    body_done: "<c:text>정화가 끝난 균열 · 관문으로 돌아감</c:text>"
+    note: "<c:dim>시작 방의 귀환석 · /균열 포기</c:dim>"
+    confirm: "<c:text>귀환</c:text>"
+    cancel: "<c:text>머무르기</c:text>"
+
+  # ---------------------------------------------------------------- 메뉴
+  menu:
+    close: "<c:text>닫기</c:text>"
+    back: "<c:text>뒤로</c:text>"
+    crystal_fallback: "<c:epic>◆</c:epic> "
+    gate:
+      title: "균열 관문"
+      no_modifiers: "<c:muted>이번 주 변형 없음</c:muted>"
+      theme_page: "<c:text>다른 균열 보기</c:text> <c:dim><page>/<pages></c:dim>"
+      modifier:
+        name: "<name>"
+        weekly: "<c:dim>이번 주 모든 균열에 적용</c:dim>"
+      season:
+        name: "<c:primary>균열 시즌 <season></c:primary>"
+        reset: "<c:muted>주간 초기화까지</c:muted> <c:text><time></c:text>"
+        lore: "<c:dim>초기화 때 변형 교체 · 순위는 시즌별 보관</c:dim>"
+      tier:
+        name: "<c:accent>균열 단계 +<tier></c:accent>"
+        keystone: "<c:muted>열 수 있는 최고 단계</c:muted> <c:accent>+<keystone></c:accent>"
+        health: "<c:muted>적 체력</c:muted> <c:hp><value></c:hp>"
+        damage: "<c:muted>적 공격력</c:muted> <c:fire><value></c:fire>"
+        ilvl: "<c:muted>보상 아이템 레벨</c:muted> <c:text><ilvl></c:text>"
+        ilvl_ascended: "<c:muted>보상 아이템 레벨</c:muted> <c:legendary><ilvl> · 초월</c:legendary>"
+        crystals: "<c:muted>정화 보상</c:muted> <icon><c:epic><amount></c:epic>"
+        ascend_hint: "<c:dim>+<tier> 이상 정화 시 레벨 100 초과 장비</c:dim>"
+        hint: "<c:dim>제한 시간 안에 정화하면 열쇠 상승 · 여유가 클수록 최대 +3</c:dim>"
+      tier_up: "<c:success>단계 +<delta></c:success> <c:dim>→ +<tier></c:dim>"
+      tier_down: "<c:error>단계 -<delta></c:error> <c:dim>→ +<tier></c:dim>"
+      tier_max: "<c:dim>최고 단계</c:dim>"
+      tier_min: "<c:dim>최저 단계</c:dim>"
+      random:
+        name: "<c:text>무작위 균열</c:text>"
+        name_on: "<c:primary>무작위 균열</c:primary>"
+        short: "<c:text>무작위</c:text>"
+        lore: "<c:muted>모든 지역 균열 중 하나를 무작위로</c:muted>"
+      theme:
+        name: "<theme>"
+        name_on: "<c:primary>▸</c:primary> <theme>"
+        guardians: "<c:muted>등장 수호자</c:muted> <c:text><count>종</c:text>"
+        click: "<c:primary>클릭 · 선택</c:primary>"
+        selected: "<c:success>선택됨</c:success>"
+      member:
+        name: "<c:text><name></c:text>"
+        info: "<c:muted>Lv.<level></c:muted> <c:text><class></c:text>"
+        keystone: "<c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent>"
+        ready: "<c:success>입장 가능</c:success>"
+        far: "<c:warning>관문에서 멂 · <radius>m 이내 필요</c:warning>"
+        busy: "<c:error>다른 균열에 속해 있음</c:error>"
+      record:
+        name: "<c:text>나의 균열 기록</c:text>"
+        keystone: "<c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent>"
+        clears: "<c:muted>정화</c:muted> <c:text><clears>회</c:text> <c:dim>· 시간 내 <timed>회</c:dim>"
+        best: "<c:muted>최고 기록</c:muted> <c:accent>+<tier></c:accent> <c:text><time></c:text>"
+        season: "<c:muted>이번 시즌</c:muted> <c:accent>+<tier></c:accent> <c:text><time></c:text>"
+        season_none: "<c:muted>이번 시즌</c:muted> <c:dim>기록 없음</c:dim>"
+      board:
+        name: "<c:gold>시즌 순위</c:gold>"
+        lore: "<c:muted>직업별 · 인원별 최고 기록</c:muted>"
+      start:
+        name: "<c:primary>균열 열기</c:primary>"
+        theme: "<c:muted>균열</c:muted> <theme>"
+        tier: "<c:muted>단계</c:muted> <c:accent>+<tier></c:accent>"
+        party: "<c:muted>인원</c:muted> <c:text><count>명</c:text>"
+        limit: "<c:muted>제한 시간</c:muted> <c:text><time></c:text>"
+        click: "<c:primary>클릭 · 카운트다운 시작</c:primary>"
+        leader_only: "<c:warning>파티장만 열 수 있음</c:warning>"
+      guide:
+        name: "<c:text>균열 안내</c:text>"
+        l1: "<c:muted>방에 들어서면 문이 봉인되고 적의 공세 시작</c:muted>"
+        l2: "<c:muted>처치할수록 공명 충전 · 100%에 수호자의 문 개방</c:muted>"
+        l3: "<c:muted>쓰러지면 시작 방에서 부활 · 시간 +<seconds>초</c:muted>"
+        l4: "<c:muted>중간에 떠나면 보상 없음 · 연 사람은 열쇠 하락</c:muted>"
+        l5: "<c:muted>연결이 끊겨도 <minutes>분 안에 돌아오면 복귀</c:muted>"
+        l6: "<c:dim>기여 없이 머문 일행은 보상 제외</c:dim>"
+    board:
+      title: "균열 순위 · 시즌 <season>"
+      loading: "<c:muted>순위 불러오는 중…</c:muted>"
+      failed: "<c:error>순위를 불러오지 못했습니다</c:error>"
+      empty: "<c:muted>아직 기록 없음</c:muted>"
+      class_tab: "<c:text><class></c:text>"
+      class_tab_on: "<c:primary><class></c:primary>"
+      party_tab: "<c:text><size>인 파티</c:text>"
+      party_tab_on: "<c:primary><size>인 파티</c:primary>"
+      mode_class: "<c:text>직업별 순위</c:text>"
+      mode_class_on: "<c:primary>직업별 순위</c:primary>"
+      mode_class_lore: "<c:dim>캐릭터마다 최고 기록 하나</c:dim>"
+      mode_party: "<c:text>인원별 순위</c:text>"
+      mode_party_on: "<c:primary>인원별 순위</c:primary>"
+      mode_party_lore: "<c:dim>같은 인원으로 정화한 기록</c:dim>"
+      prev_season: "<c:text>시즌 <season></c:text>"
+      next_season: "<c:text>시즌 <season></c:text>"
+      entry:
+        name: "<c:gold><rank>위</c:gold> <c:text><name></c:text>"
+        name_me: "<c:gold><rank>위</c:gold> <c:primary><name></c:primary>"
+        tier: "<c:accent>+<tier></c:accent> <c:text><time></c:text>"
+        theme: "<c:muted>균열</c:muted> <theme>"
+        party: "<c:muted>인원</c:muted> <c:text><party>명</c:text>"
+        classes: "<c:muted>직업</c:muted> <c:text><classes></c:text>"
+        date: "<c:dim><date></c:dim>"
+      mine:
+        name: "<c:text>나의 시즌 기록</c:text>"
+        best: "<c:muted>최고</c:muted> <c:accent>+<tier></c:accent> <c:text><time></c:text>"
+        none: "<c:dim>이 시즌 기록 없음</c:dim>"
+        rank: "<c:muted>현재 순위</c:muted> <c:gold><rank>위</c:gold>"
+        keystone: "<c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent>"
+      guide:
+        name: "<c:text>순위 안내</c:text>"
+        l1: "<c:muted>제한 시간 안에 정화한 기록만 등록</c:muted>"
+        l2: "<c:muted>높은 단계 우선 · 같은 단계는 빠른 기록 우선</c:muted>"
+        l3: "<c:dim>상위 <top>위 진입 시 서버 전체 알림</c:dim>"
+
+  # ---------------------------------------------------------------- 명령 (/균열, /rpgrift)
+  cmd:
+    players_only: "<c:error>플레이어만 사용할 수 있는 명령</c:error>"
+    not_in_rift: "<prefix><c:muted>균열 안이 아님</c:muted>"
+    too_far: "<prefix><c:warning>균열 관문 근처에서만 열 수 있습니다</c:warning> <c:dim>· 루멘 항구 균열 광장</c:dim>"
+    status: "<prefix><theme> <c:accent>+<tier></c:accent> <c:text><time></c:text><c:dim>/<limit></c:dim> <c:muted>· 공명</c:muted> <c:accent><meter>%</c:accent> <c:muted>· 일행 <members>명</c:muted>\n<c:dim>  ·</c:dim> <modifiers>"
+    info:
+      header: "<prefix><c:primary>균열 시즌 <season></c:primary>"
+      keystone: "<c:dim>  ·</c:dim> <c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent> <c:dim>· 정화 <clears>회 · 시간 내 <timed>회</c:dim>"
+      reset: "<c:dim>  ·</c:dim> <c:muted>주간 초기화까지</c:muted> <c:text><time></c:text>"
+      modifier: "<c:dim>  ·</c:dim> <name> <c:dim>—</c:dim> <desc>"
+      no_modifiers: "<c:dim>  · 이번 주 변형 없음</c:dim>"
+    admin:
+      list_header: "<prefix><c:text>균열 인스턴스</c:text> <c:dim>· 진행 <active> · 정리 <cleaning> · 최대 <capacity></c:dim>"
+      list_empty: "<c:dim>  진행 중인 균열 없음</c:dim>"
+      list_line: "<c:dim>  ·</c:dim> <c:text><line></c:text>"
+      ended: "<prefix><c:text>균열 #<id> 종료</c:text>"
+      no_run: "<c:error>균열 #<id> 없음</c:error>"
+      no_theme: "<c:error>알 수 없는 균열 테마 · <theme></c:error>"
+      no_character: "<c:error>캐릭터가 불러와진 대상 없음</c:error>"
+      keystone_set: "<prefix><c:text><name></c:text> <c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent>"
+      season: "<prefix><c:text>시즌 <season></c:text> <c:dim>· 초기화까지 <time></c:dim>"
+      modifiers_weekly: "<prefix><c:text>이번 주 변형</c:text> <c:dim><ids></c:dim>"
+      modifier_line: "<c:dim>  · <id></c:dim> <name> <c:dim>가중치 <weight> · 배제 <excludes></c:dim>"
+      test_ok: "<c:success>  ✔ <theme></c:success> <c:dim>방 <rooms> · 블록 <blocks> · 종류 <palette> · <width>×<depth> · 예비 배치 <fallback></c:dim>"
+      test_bad: "<c:error>  ✘ <theme></c:error> <c:dim>방 <rooms> · 블록 <blocks></c:dim> <c:error>잘못된 블록 <invalid></c:error>"
+      test_error: "<c:error>  ✘ <theme> · <error></c:error>"
+      test_done: "<prefix><c:success>균열 <count>종 생성 검사 통과</c:success>"
+      test_failed: "<prefix><c:error>균열 <count>종 중 <bad>종 실패</c:error>"

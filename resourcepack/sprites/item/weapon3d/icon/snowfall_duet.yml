@@ -1,4 +1,4 @@
-# Snowfall Duet: white and pale-sky silk fans with snowflake lace rims, frost crystals, silver tassel - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+# Snowfall Duet: white and pale-sky silk fans with embroidered snowflake lace rims, frost crystals, silver tassel - 16x16 inventory icon (tools/pack/art/band_weapons.py)
 keys:
   o: ink.1
   C: holy.2
@@ -8,7 +8,7 @@ keys:
   P: frost.2
   T: steel.3
   W: frost.2
-  _: ink.2
+  _: frost.0
   b: steel.2
   c: parch.5
   d: frost.1

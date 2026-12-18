@@ -134,19 +134,19 @@ def _():
     ]
 
 
-@spec(K, "judicator", "Judicator - a bellhammer laid across a pair of scales.")
+@spec(K, "judicator", "Judicator - a pair of scales whose post is an upright bellhammer, its head the fulcrum.")
 def _():
     return [
-        "............",
-        ".....G......",
-        "..GGgQ.....8",
-        ".GGggQQ..8..",
-        ".qQQQqq8....",
-        ".....8G.....",
-        "GgggggGgggQ.",
-        "G....G....Q.",
-        "Gg...G...gQ.",
-        "GGg..G..gGQ.",
-        ".qq..G..qq..",
-        "...GGGGQ....",
+        "....UGGg....",
+        "....GggQ....",
+        ".GggggQQqqQ.",
+        "..q..89..q..",
+        ".q.q.89.q.q.",
+        "q...q89q...q",
+        "GgggQ89GgggQ",
+        ".qqq.89.qqq.",
+        ".....89.....",
+        ".....89.....",
+        "...GGggQQ...",
+        "..qqqqqqqq..",
     ]

@@ -169,21 +169,21 @@ def _():
     ]
 
 
-@icon(C, "quake", "Quake - concentric cracks spreading round stone pillars thrust up.")
+@icon(C, "quake", "Quake - stone pillars thrust up through ground split by two concentric red cracks.")
 def _():
     return [
         "............",
         ".....1......",
         "....1A5.....",
-        "....Aa5.....",
         ".1..Aa5..1..",
         ".A5.Aa5.1A5.",
         ".a5.Aa5.Aa5.",
-        "..pPPPPPPp..",
-        "P..........P",
-        "Pp........pP",
-        ".dpPPPPPPpd.",
-        "............",
+        ".a5.Aa5.Aa5.",
+        "..aa5aa5aa..",
+        ".a5pPRRPp5a.",
+        "a5P5a55a5P5a",
+        "a5ppPPPPpp56",
+        ".5566556665.",
     ]
 
 
@@ -223,21 +223,21 @@ def _():
     ]
 
 
-@icon(C, "aegis_wall", "Aegis Wall - three translucent cyan barrier panes standing in overlap.")
+@icon(C, "aegis_wall", "Aegis Wall - three translucent cyan barrier panes standing one behind another.")
 def _():
     return [
-        "....CCCc....",
-        "...CbbbCc...",
-        ".bb*CbbCc*b.",
-        "bnn*CbCbc*nb",
-        "bnN*CCbbc*Nb",
-        "bnN*Cbbbc*Nb",
-        "bnN*Cbbbc*Nb",
-        "bnN*CbbCc*Nb",
-        "bnN*CbCbc*Nb",
-        "bnn*CCbbc*nb",
-        ".bb*Cbbbc*b.",
-        "....cccc....",
+        "nnnnn.......",
+        "nNNNN.......",
+        "nNNbbbbb....",
+        "nNNbnNnN....",
+        "nNNbnNCCCCCC",
+        "nNNbnNCCbbbn",
+        "nNNbnNCbCbbn",
+        "nNNbnnCbbbbn",
+        "...bnnCbbbbn",
+        "...bNNCbbbcn",
+        "......Cbbbbn",
+        "......Cnnnnn",
     ]
 
 

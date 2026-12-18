@@ -44,21 +44,22 @@ def _():
     ]
 
 
-@icon(C, "bell_of_judgment", "Bell of Judgment - a golden bell in the sky, light pouring down from it.", noline="Hh")
+@icon(C, "bell_of_judgment", "Bell of Judgment - a golden bell high in the sky, three shafts of light striking the ground below.",
+      noline="Hh")
 def _():
     return [
         ".....GG.....",
         "....GGGg....",
         "...GGggQ....",
-        "..GGgggQq...",
-        "..qQQQQqq...",
-        "....hHHh....",
-        "....hHHh....",
-        "...hHHHHh...",
-        "...hHHHHh...",
-        "..hHHHHHHh..",
-        ".hhHHHHHHhh.",
-        "..hhhhhhhh..",
+        "...GgggQq...",
+        "..qQQQQQqq..",
+        ".....qq.....",
+        "..h..H..h...",
+        "..H..H..H...",
+        "..h..H..h...",
+        "..H..h..H...",
+        ".hWh.H.hWh..",
+        "..h.hWh.h...",
     ]
 
 
@@ -80,21 +81,22 @@ def _():
     ]
 
 
-@icon(C, "purify", "Purify - a clear droplet shaking off blots of black taint.", keys={"D": "ink.3"}, noline="")
+@icon(C, "purify", "Purify - a clear droplet shaking off blots of violet taint, flecks of light where they were.",
+      keys={"B": "vio.3", "D": "vio.2", "S": "vio.1"}, noline="")
 def _():
     return [
         ".....W......",
         ".....I......",
-        "....IIi.....",
-        "...IWIii..r.",
+        "....IIi...BD",
+        "...IWIii..DS",
         "..IWIiiij...",
-        "r.IIiiiij...",
-        "..IiiiijjD..",
-        "..iiiijjj...",
-        "...ijjjj....",
-        ".D..jjj..r..",
-        "........D...",
-        "...r........",
+        "BD.IiiiijW..",
+        "DS.iiiijj...",
+        "...iiijjj...",
+        "....jjjj....",
+        "..W.......BD",
+        "BD........DS",
+        "DS..........",
     ]
 
 
@@ -206,21 +208,21 @@ def _():
     ]
 
 
-@icon(C, "verdict", "Verdict - a bellhammer striking down on a golden cross sigil.", noline="Hh")
+@icon(C, "verdict", "Verdict - a bellhammer coming down on a golden cross sigil, light flaring at the blow.", noline="Hh")
 def _():
     return [
-        "..........8.",
-        ".........8..",
-        "..UGg...8...",
-        ".GGggQ.8....",
-        ".GggQQ8.....",
-        "GGgQQqq.....",
-        ".qQQqq..H...",
-        "...q...h.G..",
-        ".......HGU..",
-        "....GGGGUGGg",
-        ".........gQ.",
-        ".........gQ.",
+        "..........98",
+        ".........89.",
+        "..UGgQ..89..",
+        ".UGggQq89...",
+        ".GggQQq9....",
+        "..qQQqq.....",
+        ".h..HH..h...",
+        "....UG......",
+        ".UUUUGGGgg..",
+        ".gGGGGgggQ..",
+        "....Gg......",
+        "....gQ......",
     ]
 
 

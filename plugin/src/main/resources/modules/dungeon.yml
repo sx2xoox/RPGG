@@ -1,0 +1,104 @@
+# RESONA - dungeon (공명 균열) settings. See docs/modules/dungeon.md.
+
+world:
+  # Instance world name: <config world.instance-prefix>_<suffix> (default resona_instance_rift). Recreated empty on start.
+  suffix: rift
+  # Instances sit on a grid of this spacing (blocks) starting one spacing from 0,0.
+  spacing: 1024
+  per-row: 16
+  # Floor height of every room.
+  base-y: 64
+  # Concurrent rifts. A slot is reused once its blocks are cleared.
+  max-instances: 12
+  # Block budgets per tick for building and clearing (all instances share them).
+  build-blocks-per-tick: 6000
+  clear-blocks-per-tick: 8000
+  view-distance: 8
+
+gate:
+  # Party members must stand this close to the opener when the rift opens and during the countdown.
+  radius: 12
+  countdown: 5
+  # Right-clicking the violet veil this close to the gate opens the rift menu; /균열 works this close.
+  veil-radius: 9
+  command-radius: 14
+
+run:
+  # Time limit = time-base + time-per-room × fighting rooms (seconds).
+  time-base: 540
+  time-per-room: 70
+  # Past the limit the run may go on this long before it fails.
+  overtime-cap: 900
+  exit-countdown: 45
+  # Seconds added to the clock per death.
+  death-penalty: 10
+  # Reconnect window after a disconnect (seconds). After it the member forfeits.
+  disconnect-grace: 180
+  # A fighting room with no living member inside for this long resets (seconds).
+  room-reset: 8
+  # Share of all planned enemy points needed to open the guardian door.
+  meter-fraction: 0.8
+  # Meter bonus (share of the target) for solving the lever room.
+  puzzle-bonus: 0.1
+  layout:
+    combat-rooms: 4
+    corridors: 2
+    elite: true
+    treasure: true
+    puzzle: true
+    gap: 6
+
+scaling:
+  # Enemy health +35% per extra member; the guardian gets another +50% per extra member.
+  health-per-member: 0.35
+  boss-health-per-member: 0.5
+
+waves:
+  base: 4
+  per-member: 1.5
+  count: 2
+  extra-wave-tier: 8
+  champion-tier: 4
+  max: 14
+
+keystone:
+  cap: 200
+  # At level 100, tiers above this drop ascended gear (item level 100 + 2 per tier past it, up to max-item-level).
+  ascend-threshold: 10
+  max-item-level: 150
+
+rewards:
+  crystals-base: 6
+  crystals-per-tier: 1.5
+  shards-base: 3
+  shards-per-tier: 0.8
+  # Clear XP = guardian kill XP × (1 + this × (tier - 1)); halved on overtime.
+  clear-xp-per-tier: 0.06
+  guardian-table: rift_guardian
+  overtime-table: rift_elite
+  normal-table: rift_normal
+  elite-table: rift_elite
+  treasure-table: rift_elite
+  puzzle-table: rift_normal
+  # Rewards need at least this share of the party's damage, or taking damage, or this many skill casts.
+  afk-damage-share: 0.05
+  afk-skill-casts: 3
+  # Trash loot goes to members active (dealt/took damage, cast) within this many seconds.
+  activity-window: 30
+
+modifiers:
+  count: 2
+  # Changing the salt reshuffles every week's rotation.
+  salt: 7919
+  # Modifier ids forced this week (admins, events). Empty = weekly roll.
+  force: []
+
+season:
+  zone: Asia/Seoul
+  day: MONDAY
+  time: "06:00"
+
+leaderboard:
+  size: 28
+  broadcast-top: 3
+  cache-seconds: 20

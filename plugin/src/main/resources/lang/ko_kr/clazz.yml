@@ -51,7 +51,7 @@ clazz:
     blink: "<c:muted>최대</c:muted> <c:text><value>칸</c:text> <c:muted>순간 이동</c:muted>"
     damage: "<element> <c:muted>피해 · 무기 피해의</c:muted> <value>"
     damage_dot: "<element> <c:muted>지속 피해 · 무기 피해의</c:muted> <value>"
-    offset: "<c:dim> · </c:dim><c:muted><n>칸 앞</c:muted>"
+    offset: "<c:muted><n>칸 앞에서</c:muted>"
     heal:
       both: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon> <c:muted>+ 최대 생명력의</c:muted> <health>"
       weapon: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon>"

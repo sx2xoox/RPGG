@@ -112,8 +112,14 @@ def all_icons():
     import misc_gems
     import misc_gui
     import misc_materials
+    import misc_menu_buttons
+    import misc_prof_fish
+    import misc_prof_food
+    import misc_prof_metals
+    import misc_prof_nature
     icons = []
-    for mod in (misc_accessories, misc_materials, misc_consumables, misc_currency, misc_gems, misc_gui):
+    for mod in (misc_accessories, misc_materials, misc_consumables, misc_currency, misc_gems, misc_gui,
+                misc_prof_metals, misc_prof_nature, misc_prof_fish, misc_prof_food, misc_menu_buttons):
         icons += mod.icons(Icon)
     return icons
 
@@ -125,6 +131,31 @@ MATERIALS = ["wind_feather", "echo_rat_pelt", "song_grass", "rust_bark", "cog_sp
              "bell_fragment", "silent_vow_seal", "belfry_oil"]
 GEMS = ["ruby", "sapphire", "topaz", "emerald", "amethyst", "diamond"]
 CURRENCIES = ["gold", "shard", "bounty_token", "rift_crystal"]
+PROF_METALS = ["copper_ore", "copper_ingot", "iron_ore", "wrought_iron_ingot", "gold_ore", "gilt_bronze_ingot",
+               "silver_ore", "silver_ingot", "bog_iron_ore", "steel_ingot", "black_iron_ore", "black_iron_ingot",
+               "bell_metal_lump", "bell_metal_ingot", "meteoric_iron", "meteoric_iron_ingot"] + \
+              [f"rough_{g}" for g in ("ruby", "sapphire", "topaz", "emerald", "amethyst", "diamond")]
+PROF_NATURE = ["young_log", "rust_stained_log", "dry_log", "frozen_log", "bog_log", "dark_log", "hard_log",
+               "lightning_log", "pine_resin", "amber_chip", "cornflower_herb", "parasol_mushroom", "cactus_bloom",
+               "lily_of_valley", "marsh_orchid", "lantern_mushroom", "windflower", "wild_ginseng",
+               "four_leaf_clover"]
+PROF_FISH = ["mackerel", "horse_mackerel", "crucian_carp", "pale_chub", "catfish", "mandarin_fish", "sand_gudgeon",
+             "carp", "smelt", "lenok", "snakehead", "eel", "blind_cavefish", "lamprey", "trout", "masu_salmon",
+             "golden_carp", "old_boot", "tangled_line", "soggy_branch", "oak_fishing_rod", "steel_fishing_rod"]
+PROF_FOOD = ["grilled_mackerel", "steamed_crucian", "catfish_stew", "mandarin_fish_steam", "carp_skewer",
+             "fried_gudgeon", "fried_smelt", "lenok_soup", "glazed_eel", "snakehead_broth", "smoked_cavefish",
+             "lamprey_hotpot", "grilled_trout", "braised_masu", "golden_carp_sashimi", "ginseng_carp_steam",
+             "harbor_grill_platter", "mushroom_hotpot"]
+TONICS = ["ox", "swallow", "owl", "crane", "bear"]
+PROFESSIONS = ["mining", "woodcutting", "herbalism", "fishing", "smithing", "alchemy", "cooking", "jewelcrafting"]
+MENU_BUTTONS = ["quest/main", "quest/side", "quest/tutorial", "quest/daily", "quest/weekly", "quest/ready",
+                "quest/completed", "quest/available", "quest/turnin", "quest/progress", "quest/reroll",
+                "quest/rewards", "journal/tab_main", "journal/tab_side", "journal/tab_bounty",
+                "journal/tab_completed", "journal/tab_available", "shop/buyback", "shop/sell_junk", "mail/seal",
+                "mail/seal_open", "mail/letter", "mail/letter_open", "mail/claim", "mail/claim_all",
+                "mail/discard", "mail/compose", "bank/shared", "market/tab_all", "market/tab_weapon",
+                "market/tab_armor", "market/tab_accessory", "market/tab_other", "market/my_listings",
+                "market/sell", "market/filter"]
 ZONES = ["lumen_harbor", "whispering_fields", "rustwood", "glass_dunes", "hushed_tundra", "ashen_mire",
          "hollow_deep", "fallen_belfry"]
 
@@ -140,6 +171,11 @@ def expected_ids():
     ids += [f"gem/{g}_{i}" for g in GEMS for i in range(1, 11)]
     ids += ["gui/character_create", "gui/slot_skill", "gui/socket_empty", "gui/waystone", "gui/waystone_current",
             "gui/waystone_locked"] + [f"gui/zone/{z}" for z in ZONES]
+    ids += [f"material/{m}" for m in PROF_METALS + PROF_NATURE + PROF_FISH + PROF_FOOD]
+    ids += [f"material/{t}_tonic_{i}" for t in TONICS for i in range(1, 5)]
+    ids += [f"gui/{b}" for b in MENU_BUTTONS]
+    ids += [f"gui/talent_{c}{s}" for c in ("offense", "defense", "utility", "mastery", "keystone", "synergy")
+            for s in ("", "_available", "_locked")]   # profession/<id> emblems are badges in gen/gui_icons.py
     return ids
 
 
@@ -186,7 +222,16 @@ GROUPS = [
     ("currency", lambda i: i.startswith("currency/")),
     ("gems_a", lambda i: i.startswith("gem/") and i.split("/")[1].rsplit("_", 1)[0] in GEMS[:3]),
     ("gems_b", lambda i: i.startswith("gem/") and i.split("/")[1].rsplit("_", 1)[0] in GEMS[3:]),
-    ("gui", lambda i: i.startswith("gui/")),
+    ("gui", lambda i: i.startswith("gui/") and i[4:] not in MENU_BUTTONS and not i.startswith("gui/talent_")),
+    ("prof_metals", lambda i: i[9:] in PROF_METALS),
+    ("prof_nature", lambda i: i[9:] in PROF_NATURE),
+    ("prof_fish", lambda i: i[9:] in PROF_FISH),
+    ("prof_food", lambda i: i[9:] in PROF_FOOD),
+    ("prof_tonics", lambda i: "_tonic_" in i),
+    ("professions", lambda i: i.startswith("profession/")),
+    ("menu_quest", lambda i: i[4:] in MENU_BUTTONS and i[4:].split("/")[0] in ("quest", "journal")),
+    ("talents", lambda i: i.startswith("gui/talent_")),
+    ("menu_economy", lambda i: i[4:] in MENU_BUTTONS and i[4:].split("/")[0] not in ("quest", "journal")),
 ]
 
 

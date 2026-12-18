@@ -1,0 +1,164 @@
+# RESONA - 길드 주간 목표. 형식: docs/modules/social.md §길드 목표
+# 매주(modules/social.yml reset) 길드마다 guild.weekly-goals 개를 weight 비율로 뽑는다(min-level 이하 길드만 대상).
+# 길드원 누구의 활동이든 같은 목표에 쌓이며, 달성 시 길드 경험치와 금고 골드를 한 번 준다.
+# 목표치는 주 3~4일 활동하는 길드원 10~15명 기준. 금고 보상은 금고 최대치를 넘지 않는다.
+
+hunt_field:
+  name: 필드 소탕
+  description: 길드원 모두의 몬스터 처치 수
+  icon: gui/quest/weekly
+  activity: kill
+  target: 2000
+  reward: {xp: 3000, treasury: 8000}
+  weight: 14
+
+hunt_elite:
+  name: 정예 사냥
+  description: 정예 몬스터 처치
+  icon: gui/rarity/rare
+  activity: kill
+  context: {rank: elite}
+  target: 150
+  reward: {xp: 4000, treasury: 12000}
+  weight: 10
+
+hunt_champion:
+  name: 투사 토벌
+  description: 투사 몬스터 처치
+  icon: gui/rarity/epic
+  activity: kill
+  context: {rank: champion}
+  target: 40
+  reward: {xp: 5000, treasury: 15000}
+  weight: 8
+  min-level: 5
+
+hunt_boss:
+  name: 우두머리 사냥
+  description: 지역 우두머리 처치
+  icon: gui/rarity/legendary
+  activity: kill
+  context: {rank: boss}
+  target: 12
+  reward: {xp: 6000, treasury: 20000}
+  weight: 6
+  min-level: 8
+
+bounty_daily:
+  name: 게시판 단골
+  description: 일일 의뢰 완료
+  icon: gui/quest/daily
+  activity: quest_complete
+  context: {type: daily_bounty}
+  target: 60
+  reward: {xp: 3500, treasury: 10000}
+  weight: 12
+
+bounty_weekly:
+  name: 큰 의뢰 해결
+  description: 주간 의뢰 완료
+  icon: gui/quest/weekly
+  activity: quest_complete
+  context: {type: weekly_bounty}
+  target: 15
+  reward: {xp: 4500, treasury: 14000}
+  weight: 8
+  min-level: 3
+
+side_stories:
+  name: 마을의 부탁
+  description: 부가 퀘스트 완료
+  icon: gui/quest/side
+  activity: quest_complete
+  context: {type: side}
+  target: 30
+  reward: {xp: 3000, treasury: 8000}
+  weight: 8
+
+rift_runs:
+  name: 균열 정찰
+  description: 균열 공략 완료 (참가자마다 1회)
+  icon: gui/feature/constellation
+  activity: dungeon_clear
+  target: 25
+  reward: {xp: 5500, treasury: 18000}
+  weight: 9
+  min-level: 3
+
+world_boss:
+  name: 거대한 그림자
+  description: 월드 보스 토벌 참여
+  icon: gui/feature/achievements
+  activity: world_boss
+  target: 10
+  reward: {xp: 6000, treasury: 20000}
+  weight: 5
+  min-level: 10
+
+gather_ore:
+  name: 광맥 채굴
+  description: 광석 채굴
+  icon: gui/feature/forge_enhance
+  activity: gather
+  context: {profession: mining}
+  target: 400
+  reward: {xp: 2500, treasury: 7000}
+  weight: 7
+
+gather_wood:
+  name: 목재 비축
+  description: 나무 벌목
+  icon: gui/zone/rustwood
+  activity: gather
+  context: {profession: woodcutting}
+  target: 400
+  reward: {xp: 2500, treasury: 7000}
+  weight: 7
+
+gather_herb:
+  name: 약초 채집
+  description: 약초 채집
+  icon: gui/zone/whispering_fields
+  activity: gather
+  context: {profession: herbalism}
+  target: 400
+  reward: {xp: 2500, treasury: 7000}
+  weight: 7
+
+gather_fish:
+  name: 항구의 어획
+  description: 낚시로 낚은 횟수
+  icon: gui/zone/lumen_harbor
+  activity: gather
+  context: {profession: fishing}
+  target: 200
+  reward: {xp: 2500, treasury: 7000}
+  weight: 6
+
+craft_goods:
+  name: 공방 가동
+  description: 제작 완료 (모든 제작 직업)
+  icon: gui/feature/forge_reforge
+  activity: craft
+  target: 150
+  reward: {xp: 3000, treasury: 9000}
+  weight: 8
+
+forge_enhance:
+  name: 담금질
+  description: 장비 강화 시도
+  icon: gui/feature/forge_enhance
+  activity: enhance
+  target: 60
+  reward: {xp: 3000, treasury: 9000}
+  weight: 6
+  min-level: 5
+
+forge_salvage:
+  name: 고철 정리
+  description: 장비 분해
+  icon: gui/feature/forge_salvage
+  activity: salvage
+  target: 150
+  reward: {xp: 2000, treasury: 6000}
+  weight: 5

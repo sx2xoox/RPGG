@@ -44,21 +44,21 @@ def _():
     ]
 
 
-@icon(C, "chain_lightning", "Chain Lightning - a zigzag bolt leaping between three marks.", noline="")
+@icon(C, "chain_lightning", "Chain Lightning - a forked bolt leaping between three struck marks.", noline="")
 def _():
     return [
         "............",
-        "....WW......",
-        "....WL......",
-        "...l..l.....",
-        "...l...l....",
-        "..l....l....",
-        "..l.....l.WW",
-        ".l......LlLW",
-        ".l..........",
-        "WW..........",
-        "LW..........",
-        "............",
+        ".....L......",
+        "....LWL.....",
+        "....lLLl....",
+        "...ll..ll...",
+        "...l....ll..",
+        "...ll..lL.L.",
+        "..ll.....LWL",
+        "..l.......L.",
+        ".L..........",
+        "LWL.........",
+        ".L..........",
     ]
 
 
@@ -206,21 +206,22 @@ def _():
     ]
 
 
-@icon(C, "temporal_lance", "Temporal Lance - a violet lance shaped like an ornate clock hand.", noline="")
+@icon(C, "temporal_lance", "Temporal Lance - a violet lance forged as an ornate clock hand: pierced moon ring, spade tip, gold pivot.",
+      noline="")
 def _():
     return [
-        "..........V.",
         ".........VV.",
-        "........VvV.",
-        ".......Vvx..",
-        "......Vvx...",
-        ".....GGx....",
-        "....GxzG....",
-        "....GzxG....",
-        "...vGGG.....",
-        "..vx........",
-        ".vx.........",
-        "Vx..........",
+        "........VVvV",
+        ".......Vv.vx",
+        "........vvx.",
+        ".......vx...",
+        "......vx....",
+        ".....vx.....",
+        "....vx......",
+        "..GGx.......",
+        ".GgzG.......",
+        ".GzqG.......",
+        "x.GG........",
     ]
 
 

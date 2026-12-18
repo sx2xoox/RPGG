@@ -61,3 +61,11 @@ items:
   gui/season_progress_empty: {texture: {gen: gui/season_progress_empty}}
   gui/toggle_on: {texture: {gen: gui/toggle_on}}
   gui/toggle_off: {texture: {gen: gui/toggle_off}}
+  profession/mining: {texture: {gen: gui/profession/mining}}
+  profession/woodcutting: {texture: {gen: gui/profession/woodcutting}}
+  profession/herbalism: {texture: {gen: gui/profession/herbalism}}
+  profession/fishing: {texture: {gen: gui/profession/fishing}}
+  profession/smithing: {texture: {gen: gui/profession/smithing}}
+  profession/alchemy: {texture: {gen: gui/profession/alchemy}}
+  profession/cooking: {texture: {gen: gui/profession/cooking}}
+  profession/jewelcrafting: {texture: {gen: gui/profession/jewelcrafting}}

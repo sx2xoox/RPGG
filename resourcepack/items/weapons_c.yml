@@ -1,5 +1,7 @@
 # Weapons batch C (lasher / dancer): whip, chain sickle, war fan, twin fans x 8 bands, six 3D legendaries,
 # and the dancer FX displays.
+# Band + set weapons (and batch C legendaries): part-built 3D models/weapon3d/ written by tools/pack/art/band_weapons.py --yml
+# (docs/ART.md 무기 3D 전파); the band sprite stays as the inventory icon and particle.
 # Flat sprites: resourcepack/sprites/item/weapon_c/ (authored with tools/pack/art/weapons_c.py).
 # 3D: resourcepack/models/weapon_c/ + atlases resourcepack/sprites/item/weapon_c/3d/ (tools/pack/art/weapons_c_models.py).
 # Whips use the vanilla rod pose (handheld_rod: thong reaching forward); chain sickles and fans use handheld.

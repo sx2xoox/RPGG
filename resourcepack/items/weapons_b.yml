@@ -1,4 +1,6 @@
 # Weapons batch B: staff, tome, bellhammer, bellstaff x 8 bands, 3D legendary + set weapons, resonant quiver.
+# Band + set weapons (and batch C legendaries): part-built 3D models/weapon3d/ written by tools/pack/art/band_weapons.py --yml
+# (docs/ART.md 무기 3D 전파); the band sprite stays as the inventory icon and particle.
 # Flat sprites: resourcepack/sprites/item/weapon_b/ (authored with tools/pack/art/weapons_b.py).
 # 3D: resourcepack/models/weapon_b/ + atlases resourcepack/sprites/item/weapon_b/3d/ (tools/pack/art/weapons_b_models.py).
 # Staffs and bellstaffs use the vanilla rod pose (handheld_rod); bellhammers use handheld; tomes are held

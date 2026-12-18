@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """In-game review script for the band weapons in 3D (tools/pack/art/band_weapons.py, docs/ART.md "무기 3D 전파").
 
-    python3 tools/client/scripts/gen_band_weapons.py --part a      # 1280x720 GUI 2: families 1-8 + bow draw
-    python3 tools/client/scripts/gen_band_weapons.py --part b      # 1920x1080 GUI 3: families 9-12 + legendaries
+    python3 tools/client/scripts/gen_band_weapons.py --part a      # 1280x720 GUI 2: every group + bow draws + icons
+    python3 tools/client/scripts/gen_band_weapons.py --part g3     # 1920x1080 GUI 3: icons only
     python3 tools/client/session.py --script tools/client/scripts/band_weapons_a.yml --lock-timeout 6000
 
 Reuses the step builders of gen_hero_weapons.py (first person per item, mannequins at 3 / 10 / 25 blocks
@@ -41,12 +41,13 @@ GROUPS = {
     "legend_2": W("bellsplitter", "whisper_of_wind", "glass_tear", "silent_volley"),
     "legend_3": W("prism_heart", "ashen_hymn", "eye_of_hollow", "dawn_bell"),
     "legend_4": W("mire_requiem", "last_toll", "prism_sage_weapon", "ashen_choir_weapon"),
+    # r2: re-check of the fixes made after the r1 GUI 2 run
+    "fix": W("twin_fans_tundra", "snowfall_duet", "bellstaff_tundra", "twin_fans_deep"),
 }
 PARTS = {
-    "a": (["greatsword", "sword_shield", "daggers", "bow", "staff", "bellstaff", "bellhammer", "tome"],
-          ["weapon/bow_belfry", "weapon/windrunner_weapon"], "1280x720", 2),
-    "b": (["whip", "chain_sickle", "war_fan", "twin_fans", "legend_1", "legend_2", "legend_3", "legend_4"],
-          ["weapon/bow_resonant"], "1920x1080", 3),
+    # one long GUI 2 session (every group + bow draws + icons), then a short GUI 3 session (icons only)
+    "a": (list(GROUPS), ["weapon/bow_belfry", "weapon/windrunner_weapon", "weapon/bow_resonant"], "1280x720", 2),
+    "g3": (["fix"], ["weapon/windrunner_weapon"], "1920x1080", 3),
 }
 FAMS = ["greatsword", "sword_shield", "daggers", "bow", "staff", "bellstaff", "bellhammer", "tome", "whip",
         "chain_sickle", "war_fan", "twin_fans"]
@@ -74,7 +75,8 @@ def inventory_pages(tag):
             cmds.append(f'item replace entity {{player}} {slot} with {mat}[item_model="resona:{it}"]')
         n = page // 36 + 1
         steps += [{"server": cmds}, {"wait": 1.5}, {"key": "1"}, {"wait": 1}, {"key": "e"}, {"wait": 2},
-                  {"move": [8, 8]}, {"screenshot": f"icons_{tag}_page{n}"}, {"key": "Escape"}, {"wait": 1}]
+                  {"move": [8, 8]}, {"wait": 0.5}, {"move": [4, 4]}, {"wait": 0.5},
+                  {"screenshot": f"icons_{tag}_page{n}"}, {"key": "Escape"}, {"wait": 1}]
     steps += [{"server": ["clear {player}", "gamemode creative {player}"]}]
     return steps
 

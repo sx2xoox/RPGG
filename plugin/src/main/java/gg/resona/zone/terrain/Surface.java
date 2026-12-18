@@ -218,7 +218,9 @@ public final class Surface {
                 if (c.rock > 0.62 || c.slope >= 4) return rockTop(c, y);
                 if (b == BiomeKey.FROZEN_PEAKS || y > 170) return Material.SNOW_BLOCK;
                 // snow lies on the flats; frost-grey grass only shows where the wind scours it (low patch values)
-                if (b == BiomeKey.RIME_TAIGA) return c.patch > 0.6 ? Material.PODZOL : c.patch < -0.35 ? Material.GRASS_BLOCK : Material.SNOW_BLOCK;
+                // (the frost-tinted grass and podzol blots read as teal and orange stains on the snow from the air: keep
+                // them small and rare, needles only)
+                if (b == BiomeKey.RIME_TAIGA) return c.patch > 0.78 && c.patch2 > 0 ? Material.PODZOL : Material.SNOW_BLOCK;
                 // wind-scoured spots: bare grey gravel and stone (the teal frost grass read as dark stains on the snow)
                 if (c.patch < -0.5 && c.slope <= 1) return c.patch2 > 0.1 ? Material.GRAVEL : Material.STONE;
                 return Material.SNOW_BLOCK;
@@ -257,9 +259,10 @@ public final class Surface {
                     // dark floor (WORLD 3.7: never a bright grey basin by day): deepslate, basalt and sculk, little cobble
                     if (c.patch > 0.35) return Material.SCULK;
                     if (c.patch < -0.55) return Material.MOSS_BLOCK;
-                    if (c.patch2 > 0.55) return Material.SMOOTH_BASALT;
-                    if (c.patch2 < -0.6) return Material.TUFF;
-                    return h < 0.7 ? Material.DEEPSLATE : h < 0.85 ? Material.POLISHED_DEEPSLATE : Material.COBBLED_DEEPSLATE;
+                    if (c.patch2 > 0.25) return h < 0.8 ? Material.SMOOTH_BASALT : Material.DEEPSLATE;
+                    if (c.patch2 < -0.7) return Material.TUFF;
+                    if (c.patch2 < -0.3) return h < 0.75 ? Material.BLACKSTONE : Material.DEEPSLATE;
+                    return h < 0.85 ? Material.DEEPSLATE : Material.COBBLED_DEEPSLATE;
                 }
                 if (c.slope <= 1 && c.rock < 0.95) {
                     // ledges and the inner rim: scree in fine grain, not big camouflage blots

@@ -44,38 +44,40 @@ def _():
     ]
 
 
-@icon(C, "shadow_leap", "Shadow Leap - a hooded figure springing backwards out of a smoke burst.", noline="aA")
+@icon(C, "shadow_leap", "Shadow Leap - a cloaked figure vaulting backwards out of a smoke burst, motion arc overhead.",
+      keys={"D": "steel.1", "S": "steel.2", "B": "ash.4"}, noline="w")
 def _():
     return [
-        "............",
-        "...56.......",
-        "..5aa6.aaa..",
-        "..5r76......",
-        ".55a566.aa..",
-        ".5a55566....",
-        "55a555566...",
-        ".5a55556....",
-        "..5556...a..",
-        "..56.6..aAa.",
-        ".......aAa5a",
-        "......a5a.a.",
+        "....wwwww...",
+        "..ww.....w..",
+        ".w..SS....w.",
+        "w..SDDS.....",
+        "....DD......",
+        "..SDDDDDS2..",
+        ".eeDD3......",
+        "eue.DD..B...",
+        "u..DD.DD.BB.",
+        "..DD..BaBaaB",
+        ".....BaaaaaA",
+        "......a5555a",
     ]
 
 
-@icon(C, "venom_arrow", "Venom Arrow - a broad arrowhead beaded with green venom.", noline="")
+@icon(C, "venom_arrow", "Venom Arrow - a steel broadhead flying up-right, beaded and dripping with green venom.",
+      keys={"B": "xp.3"}, noline="")
 def _():
     return [
-        "............",
-        ".....12.....",
-        "....1E22....",
-        "...1E1223...",
-        "..1E12.E23..",
-        "..E..88..E..",
-        "..E..89..u..",
-        "..u..89.....",
-        ".....89..E..",
-        "....W89W.u..",
-        "....W..W....",
+        "........111W",
+        ".........E11",
+        "........E.E2",
+        ".......9...2",
+        "......9..E..",
+        ".....9...u..",
+        "....9.......",
+        "...9...E....",
+        "..9....u....",
+        "WW..........",
+        ".WW.........",
         "............",
     ]
 
@@ -260,19 +262,20 @@ def _():
     ]
 
 
-@ult(C, "storm_of_arrows", "Storm of Arrows - a sky bow raining arrows, one yellow lightning stroke.", noline="L")
+@ult(C, "storm_of_arrows", "Storm of Arrows - a green sky bow loosing arrows straight down, one yellow lightning stroke.",
+     noline="")
 def _():
     return [
         "...EEEEEE...",
         ".EEe....eEE.",
-        "E..WWWWWW..E",
+        "u.WWWWWWWW.u",
+        ".w.w........",
+        "..9.....w.w.",
+        "..9..L...9..",
+        "..9...L..9..",
+        ".121.L...9..",
+        "..2.L...121.",
+        ".....L...2..",
+        "....L.......",
         "............",
-        ".w...w..L.w.",
-        ".8...8.L..8.",
-        "121.121LL121",
-        ".2...2..L.2.",
-        "...w...L..w.",
-        "...8..L...8.",
-        "..121.L..121",
-        "...2.L....2.",
     ]

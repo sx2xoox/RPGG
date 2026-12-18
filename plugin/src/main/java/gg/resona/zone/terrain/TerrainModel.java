@@ -29,7 +29,7 @@ import static gg.resona.zone.terrain.Geo.smoothstep;
 public final class TerrainModel {
 
     /** Bump when generated terrain changes for the same layout (existing worlds then need migrate or a new world). */
-    public static final int VERSION = 3;
+    public static final int VERSION = 4;
 
     public static final int NONE = Integer.MIN_VALUE;
     public static final int HUB_Y = 66;
@@ -706,7 +706,7 @@ public final class TerrainModel {
         d.def = def;
         double maxW = Math.max(def.width0(), def.width1());
         double[] pts = meander(def, Geo.catmull(def.points(), 6), maxW);
-        d.reachBank = maxW / 2 + (14 + maxW) * 1.5 + 4;
+        d.reachBank = maxW * 0.6 + (14 + maxW) * 1.9 + 4; // >= hw (x1.15 noise) + bank (bankVar <= 1.85)
         d.line = new Polyline(pts, d.reachBank);
         d.total = d.line.length;
         // gorge segments (indices of the original polyline) → arc ranges
@@ -770,8 +770,16 @@ public final class TerrainModel {
                 p = sm;
             }
         }
+        // step pools: hold the surface and drop 2-3 blocks at once, so a steep reach reads as a few rock weirs with
+        // pools between them (a 1-block drop every few blocks left a checkerboard of dry sills across the channel)
         d.level = new int[n];
-        for (int k = 0; k < n; k++) d.level[k] = Math.max(sea, (int) Math.floor(p[k] + 0.5));
+        int cur = Integer.MAX_VALUE;
+        for (int k = 0; k < n; k++) {
+            int ideal = Math.max(sea, (int) Math.floor(p[k] + 0.5));
+            boolean free = lakeAt[k] >= 0 || k == n - 1 || ideal <= sea || ideal >= cur;
+            if (free || cur - ideal >= (d.gorgeSeg[k] ? 2 : 3)) cur = ideal;
+            d.level[k] = cur;
+        }
         return d;
     }
 
@@ -787,7 +795,7 @@ public final class TerrainModel {
             boolean gorge = d.gorgeSeg[k];
             // the valley side varies: a tight cut bank in one reach, a wide gentle meadow slope in the next (a constant
             // width drew long parallel contour stripes beside the water)
-            double bankVar = 0.55 + 0.9 * (0.5 + 0.5 * nVar.fbm(x + 1700, z - 900, 130, 2));
+            double bankVar = 0.45 + 1.4 * (0.5 + 0.5 * nVar.fbm(x + 1700, z - 900, 75, 2));
             double bank = (14 + hw * 2) * (gorge ? 0.45 : bankVar);
             double dist = c.hit.dist;
             if (dist > hw + bank) continue;
@@ -795,8 +803,11 @@ public final class TerrainModel {
             double bed = L - 1.2 - 2.4 * Math.max(0, 1 - (dist / hw) * (dist / hw));
             double s = smoothstep(hw * 0.85, hw + bank, dist);
             // spurs and gullies down the valley side so contours do not run parallel to the water
-            double sj = gorge ? s : clamp(s + 0.24 * nTerrain.fbm(x - 411, z + 87, 30, 3) * 4 * s * (1 - s), 0, 1);
+            double mid = 4 * s * (1 - s);
+            double sj = gorge ? s : clamp(s + 0.5 * nTerrain.fbm(x - 411, z + 87, 34, 3) * mid, 0, 1);
             double carved = lerp(Math.min(bed, L - 1), Math.max(H, L + 1.2), gorge ? s * s : sj);
+            // gullies: shallow side valleys cut into the slope (only above the water line)
+            if (!gorge) carved -= 6 * mid * s * Math.max(0, nRock.ridged(x + 900, z - 1300, 40, 2) - 0.35) / 0.65;
             if (carved < H) {
                 if (gorge && s > 0.15 && s < 0.95) c.rock = Math.max(c.rock, 0.95);
                 H = carved;

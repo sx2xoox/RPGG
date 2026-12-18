@@ -1030,7 +1030,7 @@ def flake(a, b, s=1.0):
 
 @reg("twin_fans_tundra", "twin_fans", "c")
 def twin_fans_tundra():
-    """Frost twin fans: white silk shading to pale blue at the rim, three snowflakes cut clean through each
+    """Frost twin fans: white silk shading to pale blue at the rim, three blue snowflakes embroidered on each
     leaf, frost-steel sticks, an ice shard on every other rib tip, a blue cord with a frost-steel bead."""
     m = HModel("twin_fans_tundra")
     R, rin = 11.0, 3.2
@@ -1045,7 +1045,7 @@ def twin_fans_tundra():
                 return "steel.3"
             for pc, rc in flakes[k]:
                 if flake(*local(p, r, pc, rc), s=1.25):
-                    return None
+                    return "mp.1"                             # embroidered (a cut-out showed the grass through it - r1)
             if r > R - 2.4:
                 return "frost.2" if f else "mp.2"
             return "holy.2" if f else ("parch.5" if i % 2 else "holy.2")
@@ -1059,9 +1059,9 @@ def twin_fans_tundra():
          tassel=cord_tassel("mp.1", metal(FROSTSTEEL, 3, rim=False), flat("frost.1")))
     tf_icon("twin_fans_tundra", {"c": "parch.5", "C": "holy.2", "d": "parch.5", "D": "holy.2", "W": "frost.2",
                                  "G": "frost.1", "g": "steel.3", "h": "steel.2", "b": "mp.2", "P": "frost.2",
-                                 "K": "mp.1", "T": "frost.1", "_": "ink.2"},
+                                 "K": "mp.1", "T": "frost.1", "_": "mp.1"},
             {(4, 4): "_", (11, 4): "_", (3, 6): "_", (12, 6): "_"})
-    return m, "Band twin fans (tundra): white silk with snowflake cut-outs, frost-steel sticks, ice-shard rib tips"
+    return m, "Band twin fans (tundra): white silk with embroidered blue snowflakes, frost-steel sticks, ice-shard rib tips"
 
 
 @reg("twin_fans_mire", "twin_fans", "c")
@@ -1199,7 +1199,7 @@ def twin_fans_belfry():
 @reg("snowfall_duet", "twin_fans", "c", icon="item/weapon_c/icon/snowfall_duet")
 def snowfall_duet():
     """Snowfall Duet (legendary): one white and one pale-sky silk fan on silver sticks, a lace row of
-    snowflake cut-outs along each rim, a falling-snow scatter of silver flakes painted on the silk, a frost
+    embroidered snowflakes along each rim, a falling-snow scatter of silver flakes painted on the silk, a frost
     crystal on every rib tip, a white frost cord and a long silver tassel."""
     m = HModel("snowfall_duet")
     R, rin = 11.4, 3.2
@@ -1216,7 +1216,7 @@ def snowfall_duet():
             step = (n1 - n0) / 6
             pc = n0 + round((p - n0) / step) * step
             if flake(*local(p, r, pc, R - 2.0), s=0.95):
-                return None
+                return "frost.0" if k == 0 else "mp.1"       # embroidered lace (cut-outs read as green blots over grass)
             if abs(r - (R - 3.4)) < 0.2:
                 return "steel.3"
             if (i * 7 + int(r * 2)) % 11 == 0 and 5.0 < r < R - 4.0 and not f:
@@ -1234,6 +1234,6 @@ def snowfall_duet():
                            seg(m, (9.9, -6.6), (10.0, -8.6), 0.55, flat("frost.2"), x=10.0, xt=0.4, name="tassel_end")))
     tf_icon("snowfall_duet", {"c": "parch.5", "C": "holy.2", "d": "frost.1", "D": "frost.2", "W": "frost.2",
                               "G": "steel.3", "g": "steel.3", "h": "steel.1", "b": "steel.2", "P": "frost.2",
-                              "K": "holy.2", "T": "steel.3", "_": "ink.2"},
+                              "K": "holy.2", "T": "steel.3", "_": "frost.0"},
             {(3, 3): "_", (5, 3): "_", (10, 3): "_", (12, 3): "_", (2, 5): "_", (13, 5): "_"})
-    return m, "Snowfall Duet: white and pale-sky silk fans with snowflake lace rims, frost crystals, silver tassel"
+    return m, "Snowfall Duet: white and pale-sky silk fans with embroidered snowflake lace rims, frost crystals, silver tassel"

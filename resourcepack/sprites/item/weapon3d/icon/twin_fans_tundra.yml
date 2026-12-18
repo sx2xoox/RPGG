@@ -1,4 +1,4 @@
-# Band twin fans (tundra): white silk with snowflake cut-outs, frost-steel sticks, ice-shard rib tips - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+# Band twin fans (tundra): white silk with embroidered blue snowflakes, frost-steel sticks, ice-shard rib tips - 16x16 inventory icon (tools/pack/art/band_weapons.py)
 keys:
   o: ink.1
   C: holy.2
@@ -8,7 +8,7 @@ keys:
   P: frost.2
   T: frost.1
   W: frost.2
-  _: ink.2
+  _: mp.1
   b: mp.2
   c: parch.5
   d: parch.5

@@ -330,12 +330,17 @@ def bellstaff_tundra():
             m.add((8 - r, 25.8 - dy - 0.7, zz - r), (8 + r, 25.8 - dy, zz + r), ice, name=f"icicle{zz}_{i}")
     m.add((7.8, 21.8, BZ - 0.2), (8.2, 25.8, BZ + 0.2), flat("mp.1"), name="cord")
     by = 19.4
-    for i, (y0, y1, r) in enumerate(((-2.2, -1.4, 1.4), (-1.4, 1.4, 2.2), (1.4, 2.2, 1.4))):
+    # five octagonal layers so the ball reads round in hand (three read as a box in game - r1)
+    layers = ((-2.2, -1.6, 1.0), (-1.6, -0.9, 1.8), (-0.9, 0.9, 2.2), (0.9, 1.6, 1.8), (1.6, 2.2, 1.0))
+    for i, (y0, y1, r) in enumerate(layers):
         octo(m, (8 - r, by + y0, BZ - r), (8 + r, by + y1, BZ + r),
-             metal(FROSTSTEEL, 1) if i == 0 else metal(FROSTSTEEL, 2), "y", name=f"crotal{i}")
-    m.add((8 - 2.25, by - 0.3, BZ - 0.3), (8 + 2.25, by + 0.3, BZ + 0.3), flat("ink.2"), name="crotal_slot")
-    m.add((8 - 0.3, by - 0.3, BZ - 2.25), (8 + 0.3, by + 0.3, BZ + 2.25), flat("ink.2"), name="crotal_slot2")
-    m.add((8 - 2.3, by + 0.6, BZ - 0.5), (8 + 2.3, by + 1.1, BZ + 0.5), flat("frost.2"), name="crotal_glint")
+             metal(FROSTSTEEL, 1) if i < 2 else metal(FROSTSTEEL, 2), "y", name=f"crotal{i}")
+    # the slot: a dark slit across the lower half, both ways, and the round sound hole under it
+    m.add((8 - 2.25, by - 0.75, BZ - 0.25), (8 + 2.25, by - 0.35, BZ + 0.25), flat("ink.2"), name="crotal_slot")
+    m.add((8 - 0.25, by - 0.75, BZ - 2.25), (8 + 0.25, by - 0.35, BZ + 2.25), flat("ink.2"), name="crotal_slot2")
+    m.add((7.5, by - 2.25, BZ - 0.5), (8.5, by - 2.15, BZ + 0.5), flat("ink.2"), name="crotal_hole")
+    # one small glint on the shoulder facing the holder
+    m.add((8 - 1.88, by + 1.0, BZ - 1.0), (8 - 1.7, by + 1.45, BZ - 0.4), flat("frost.2"), name="crotal_glint")
     m.add((7.6, by + 2.2, BZ - 0.4), (8.4, by + 2.6, BZ + 0.4), metal(FROSTSTEEL, 2), name="crotal_eye")
     m.hold = BS_HOLD
     return m, "Band bellstaff (tundra): frost-steel rod, snow-laden arm with icicles, round frost-steel sleigh bell"

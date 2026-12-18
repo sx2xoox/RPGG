@@ -1,0 +1,185 @@
+# RESONA 소셜 모듈 설정 (파티·길드·거래·채팅·친구). /resona reload 로 다시 읽는다.
+# 테이블 구조와 명령 등록은 바뀌지 않으며, 길드 목표·특전 콘텐츠는 content/guild_goals, content/guild_perks 에 있다.
+
+# 길드 일일 한도(XP 상한·창고·금고 출금)와 주간 목표의 초기화 기준.
+reset:
+  timezone: Asia/Seoul
+  # 일일 초기화 시각(0–23시).
+  daily-hour: 6
+  # 주간 초기화 요일(monday … sunday), 시각은 daily-hour.
+  weekly-day: monday
+
+party:
+  # 최대 인원(2–10).
+  max-size: 5
+  # 초대 유효 시간(초).
+  invite-seconds: 60
+  # 접속이 끊긴 파티원이 자리를 유지하는 시간(초). 파티장이 이 시간 안에 돌아오지 않으면 파티가 해산된다.
+  offline-grace-seconds: 300
+  xp:
+    # 처치에 기여한 파티원에게서 이 거리(블록, 같은 월드) 안에 있는 파티원도 경험치를 나눠 받는다.
+    radius: 40
+    # 받는 사람 1명마다 몫 +10%. 기여한 사람 수만큼의 몫에 (1 + 0.10 × (받는 인원 − 1))을 곱해 균등 분배:
+    # 5명 모두 싸우면 각자 140%, 1명만 싸우고 4명이 곁에 있으면 140%를 5명이 28%씩.
+    bonus-per-member: 0.10
+    # 받는 사람 중 최고 레벨보다 이만큼 넘게 낮은 파티원은 직접 기여하지 않으면 빠진다(-1 = 제한 없음).
+    max-level-gap: 10
+  loot:
+    # 개인 전리품: 다른 파티원 몫으로 떨어진 전리품은 주인이 이 거리(블록) 밖으로 떠나거나, 쓰러지거나,
+    # 다른 월드로 가거나, 접속을 끊으면 파티원이 주울 수 있다.
+    release-distance: 48
+  hud:
+    # 파티원 보스바(이름·레벨·생명력)와 나침반 표식.
+    enabled: true
+    # 보스바 갱신 주기(틱).
+    update-ticks: 10
+    # 나침반에 파티원 위치 표식.
+    markers: true
+  # true = 파티원끼리 피해를 줄 수 있다.
+  friendly-fire: false
+  finder:
+    # 파티 찾기 게시판의 모집 목적. 새 id 를 넣으면 lang 의 social.party.goal.<id>, goal_desc.<id> 도 추가한다.
+    goals: [hunting, quest, rift, boss, gathering, social]
+    # 가입 신청 유효 시간(초).
+    request-seconds: 60
+
+guild:
+  # 창설 비용(골드)과 최소 레벨.
+  create-cost: 10000
+  create-min-level: 10
+  name:
+    # 길드 이름 길이(한글·영문·숫자·띄어쓰기 한 칸).
+    min: 2
+    max: 12
+  tag:
+    # 채팅에 붙는 약칭 길이(한글·영문·숫자, 띄어쓰기 없음).
+    min: 2
+    max: 4
+  # 이름·약칭·공지에 쓸 수 없는 단어(대소문자·띄어쓰기·특수문자 무시, 포함되면 거절).
+  banned-words: [시발, 씨발, 병신, 좆, 개새, 새끼, 지랄, 염병, 엿먹, 느금, 니미, fuck, shit, bitch, cunt, nigger, nigga, faggot, retard, porn]
+  # 이름·약칭에 들어갈 수 없는 단어(운영·사칭 방지, 비교 방식은 banned-words 와 같다).
+  reserved-words: [admin, 운영자, 관리자, 운영진, 운영팀, 공식, staff, moderator, resona, 레소나, 시스템, system, server, 서버, 개발자, developer]
+  # 기본 인원(특전으로 늘어난다).
+  base-members: 20
+  # 기본 창고 탭 수와 최대(한 탭 45칸, 특전으로 늘어난다).
+  base-bank-tabs: 1
+  max-bank-tabs: 6
+  # 길드 초대 유효 시간(초).
+  invite-seconds: 120
+  # 공지 최대 글자 수. 메뉴 입력 창은 50자까지 받는다.
+  motd-max: 50
+  # true = 같은 길드원끼리 피해를 줄 수 있다. 둘 중 하나라도 보호하면(파티 또는 길드) 피해가 막힌다.
+  friendly-fire: false
+  # true = 길드원도 아군 대상 스킬(치유·보호막)의 대상이 된다.
+  skill-allies: true
+  # 기여도·경험치를 DB에 모아 쓰는 주기(초). 종료 시에도 기록한다.
+  flush-seconds: 30
+  # 길드 레벨 곡선: 다음 레벨까지 base · L^exponent + linear · L (L = 현재 레벨).
+  max-level: 30
+  xp-curve:
+    base: 900
+    exponent: 1.5
+    linear: 600
+  # 길드원 활동이 주는 길드 경험치(기여도도 같은 양만큼 오른다).
+  activity:
+    # 몬스터 등급별 처치 1회.
+    kill:
+      normal: 1
+      elite: 4
+      champion: 10
+      boss: 40
+      world_boss: 0
+    # 의뢰(일일·주간) 완료 1회, 그 밖의 퀘스트 완료 1회.
+    bounty: 40
+    quest: 15
+    # 균열 완료: base + per-tier · 단계.
+    dungeon:
+      base: 50
+      per-tier: 10
+    # 월드 보스 참여 1회.
+    world-boss: 80
+  # 길드원 1명이 하루에 범주별로 올릴 수 있는 길드 경험치 상한(0 = 무제한).
+  daily-cap:
+    kill: 300
+    bounty: 200
+    quest: 150
+    dungeon: 400
+    world-boss: 240
+  # 매주 뽑는 길드 목표 수(0–9, 화면에는 7개까지).
+  weekly-goals: 3
+  # 길드 기록 보관 기간(일).
+  log-days: 30
+  # 길드 금고 최대 잔액(골드).
+  treasury-max: 100000000000
+  # 새 길드의 직급별 기본 권한과 일일 한도. 길드장은 길드 창에서 바꿀 수 있다.
+  # 권한: invite, kick, promote, demote, edit_motd, bank_view, bank_deposit, bank_withdraw,
+  #       treasury_deposit, treasury_withdraw, view_logs, guild_chat
+  # bank-items-per-day: 하루 창고 출고 개수(-1 = 무제한), treasury-per-day: 하루 금고 출금 골드(-1 = 무제한).
+  default-ranks:
+    officer:
+      perms: [invite, kick, promote, demote, edit_motd, bank_view, bank_deposit, bank_withdraw, treasury_deposit, treasury_withdraw, view_logs, guild_chat]
+      bank-items-per-day: 64
+      treasury-per-day: 50000
+    member:
+      perms: [invite, bank_view, bank_deposit, bank_withdraw, treasury_deposit, view_logs, guild_chat]
+      bank-items-per-day: 16
+      treasury-per-day: 0
+    recruit:
+      perms: [bank_view, bank_deposit, treasury_deposit, guild_chat]
+      bank-items-per-day: 0
+      treasury-per-day: 0
+
+trade:
+  # 거래 요청 유효 시간(초).
+  request-seconds: 30
+  # 거래를 시작하고 유지할 수 있는 거리(블록, 같은 월드).
+  max-distance: 10
+  # 양쪽이 확인한 뒤 교환까지의 대기(ms). 그 사이 어느 쪽이든 내용을 바꾸면 확인이 풀린다.
+  countdown-ms: 3000
+  # 상대가 제안을 바꾼 직후 확인 버튼이 잠기는 시간(ms). 바꿔치기 방지.
+  change-lock-ms: 1000
+  # 한쪽이 올릴 수 있는 물품 칸 수(1–16).
+  max-items: 16
+  # 아무 조작이 없으면 거래를 닫는 시간(초).
+  idle-timeout-seconds: 180
+  # 골드 입력 창을 띄워 둘 수 있는 시간(초).
+  input-timeout-seconds: 60
+
+chat:
+  # 기본 채널: global, local, trade.
+  default-channel: local
+  # 지역 채널이 들리는 거리(블록, 같은 월드).
+  local-radius: 100
+  # 메시지 앞에 붙여 한 번만 다른 채널로 보내는 기호(1–2글자).
+  shortcuts:
+    global: "!"
+    party: "@"
+    guild: "#"
+    trade: "$"
+  # 한 메시지 최대 글자 수.
+  max-length: 256
+  rate:
+    # 연속으로 보낼 수 있는 메시지 수와, 1개가 다시 채워지는 시간(ms).
+    burst: 4
+    refill-ms: 1500
+  # 채널별 최소 간격(ms). 전체·거래 채널은 서버 전체에 보이므로 길게 둔다.
+  cooldown-ms:
+    global: 4000
+    trade: 10000
+  repeat:
+    # 최근 메시지 몇 개와 같은(대소문자·공백·반복 문자 무시) 내용을 이 시간 안에 다시 보내면 막는다.
+    history: 3
+    window-ms: 30000
+  strikes:
+    # 이 시간 안에 막힌 횟수가 count 에 이르면 자동으로 채팅을 금지한다(0 = 끔).
+    count: 6
+    window-ms: 30000
+    mute-seconds: 120
+  # 콘솔에 채팅을 남긴다(귓속말 제외).
+  console-log: true
+
+friends:
+  # 친구 최대 수(차단 목록은 200명).
+  max: 100
+  # 친구 요청 유효 시간(초).
+  request-seconds: 120

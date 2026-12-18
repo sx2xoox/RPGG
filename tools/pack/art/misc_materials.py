@@ -76,22 +76,22 @@ def materials(Icon):
     ], k, "Song-grass: a sheaf of long blades fanning out above a twine tie, the outer blades curling at their\n"
           "tips like notes."))
 
-    k = {"1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "rust.0", "a": "rust.1", "w": "wood.3", "x": "wood.2"}
+    k = {"1": "rust.3", "2": "rust.2", "3": "rust.1", "4": "rust.0", "a": "rust.0", "w": "wood.3", "x": "wood.2"}
     out.append(Icon("material/rust_bark", [
         "................",
         "...........1....",
-        ".........11a2...",
-        "........12a2w...",
-        ".......1a22aw...",
-        "......12a2a2x...",
-        ".....1a22a22x...",
-        "....12a2a22ax...",
-        "...1a22a22a3x...",
-        "...12a22a2a3x...",
-        "..1a22a22a3x....",
-        "..1a2a22a33x....",
-        "..2a2a2a333x....",
-        "..33a3a344x.....",
+        ".........1a22...",
+        "........1a22w...",
+        ".......1a223w...",
+        "......1a223ax...",
+        ".....1a223a2x...",
+        "....1a223a22x...",
+        "...1a223a223x...",
+        "...1223a223ax...",
+        "..1223a223ax....",
+        "..123a223a2x....",
+        "..23a223a22x....",
+        "..33333344x.....",
         "...3444444......",
         "................",
     ], k, "Rust-iron bark: a curved slab of metal-tree bark, long rust ridges split by lengthwise fissures, the pale\n"
@@ -400,23 +400,23 @@ def materials(Icon):
     k = {"1": "gold.5", "2": "gold.4", "3": "gold.3", "4": "gold.2", "5": "gold.1", "6": "gold.0"}
     out.append(Icon("material/bell_fragment", [
         "................",
-        "......12........",
-        ".....1..2.......",
-        "......123.......",
-        ".....12223......",
-        "....122223......",
-        "....122233......",
-        "....4444443.....",
-        "....122233......",
-        "...1222233.3....",
-        "...122223333....",
-        "...5555555......",
-        "..12222233334...",
-        ".12222233333....",
-        ".23333344444....",
         "................",
-    ], k, "Great-bell fragment: the left half of a gold bell split top to bottom - crown loop, two engraved bands,\n"
-          "flared lip - with the jagged break down its right side."))
+        ".........1......",
+        "......1.122.....",
+        "....11212223....",
+        "....1222222233..",
+        "...12222222233..",
+        "...14444444443..",
+        "...12222222233..",
+        "..122222222333..",
+        "..144444444443..",
+        "..122222223333..",
+        ".12222222333334.",
+        ".55555555555555.",
+        "..666666666666..",
+        "................",
+    ], k, "Great-bell fragment: a curved shard broken out of the great bell's wall - jagged broken top, two\n"
+          "engraved bands, the thick flared lip along the bottom; lit on the left, turning into shade on the right."))
 
     k = {"1": "vio.4", "2": "vio.3", "3": "vio.2", "4": "vio.1", "5": "vio.1", "r": "ink.3", "s": "ink.2"}
     out.append(Icon("material/silent_vow_seal", [

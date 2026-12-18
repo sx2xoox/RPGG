@@ -1,0 +1,307 @@
+# RESONA - 공명 균열 테마. 지역마다 하나. 형식은 docs/modules/dungeon.md "콘텐츠 형식" 참고.
+# style: 블록 역할 → 블록 문자열 목록("블록:가중치"). stairs/slab/light_wall/seal/boss_seal/chest 는 방향을 코드가 붙이므로
+# 상태 없이 적는다. beam_axis: true 이면 들보에 axis 상태를 붙인다(통나무류).
+
+meadow_ruins:
+  name: "들녘 폐허"
+  zone: whispering_fields
+  color: success
+  weight: 10
+  ambient: firefly
+  description:
+    - "<c:muted>밀밭 밑에 묻혀 있던 옛 곡물 신전</c:muted>"
+    - "<c:muted>이끼 낀 돌과 들보 사이로 반딧불이 떠다닌다</c:muted>"
+  mobs:
+    normal: [echo_rat, field_bandit, field_bandit_archer, song_boar, reed_wisp, scarecrow_sentinel]
+    elite: [bandit_captain, old_ram]
+    guardians: {bandit_king_bran: 3, cog_queen_clocara: 1}
+  style:
+    beam_axis: true
+    floor: ["stone_bricks:6", "mossy_stone_bricks:3", "cracked_stone_bricks:1"]
+    floor_alt: ["polished_andesite:5", "andesite:1"]
+    floor_accent: ["smooth_stone"]
+    floor_inlay: ["chiseled_stone_bricks"]
+    wall: ["stone_bricks:6", "mossy_stone_bricks:3", "cracked_stone_bricks:2"]
+    wall_base: ["mossy_cobblestone:3", "cobblestone:1"]
+    wall_trim: ["stripped_oak_wood"]
+    wall_panel: ["yellow_stained_glass"]
+    panel_light: ["ochre_froglight"]
+    pillar: ["stripped_oak_log"]
+    pillar_base: ["mossy_cobblestone"]
+    pillar_cap: ["chiseled_stone_bricks"]
+    stairs: ["stone_brick_stairs"]
+    slab: ["stone_brick_slab"]
+    ceiling: ["spruce_planks:4", "oak_planks:1"]
+    beam: ["stripped_spruce_log"]
+    light_hanging: ["lantern[hanging=true]"]
+    light_chain: ["iron_chain"]
+    light_wall: ["wall_torch"]
+    light_block: ["ochre_froglight"]
+    brazier: ["campfire[lit=true,signal_fire=false]"]
+    seal: ["iron_bars"]
+    boss_seal: ["lime_stained_glass_pane"]
+    door_frame: ["chiseled_stone_bricks"]
+    deco_corner: ["hay_block:3", "barrel[facing=up]:2", "composter:1", "moss_block:2"]
+    deco_floor: ["moss_carpet:4", "leaf_litter[segment_amount=3]:3", "potted_poppy:1", "potted_dandelion:1", "candle[candles=2,lit=true]:1"]
+    deco_ceiling: ["cobweb:1", "iron_chain:2"]
+    rug: ["yellow_carpet"]
+
+rusted_grove:
+  name: "녹슨 제재소"
+  zone: rustwood
+  color: warning
+  weight: 10
+  ambient: electric_spark
+  description:
+    - "<c:muted>숲을 베어 먹던 태엽 제재소의 지하층</c:muted>"
+    - "<c:muted>멈춘 톱니 사이로 아직 불꽃이 튄다</c:muted>"
+  mobs:
+    normal: [rust_golem, cog_spider, rust_ooze, rusted_logger, clockwork_beetle, cog_hound, rust_sentry]
+    elite: [scrap_colossus, logger_foreman]
+    guardians: {cog_queen_clocara: 3, bandit_king_bran: 1}
+  style:
+    beam_axis: true
+    floor: ["dark_oak_planks:5", "spruce_planks:2"]
+    floor_alt: ["weathered_cut_copper:3", "exposed_cut_copper:1"]
+    floor_accent: ["oxidized_cut_copper"]
+    floor_inlay: ["weathered_chiseled_copper"]
+    wall: ["stripped_spruce_wood:4", "spruce_planks:2", "stripped_dark_oak_wood:1"]
+    wall_base: ["mud_bricks"]
+    wall_trim: ["weathered_cut_copper"]
+    wall_panel: ["weathered_copper_grate"]
+    panel_light: ["weathered_copper_bulb[lit=true]"]
+    pillar: ["dark_oak_log"]
+    pillar_base: ["weathered_copper"]
+    pillar_cap: ["weathered_chiseled_copper"]
+    stairs: ["dark_oak_stairs"]
+    slab: ["dark_oak_slab"]
+    ceiling: ["dark_oak_planks"]
+    beam: ["stripped_dark_oak_log"]
+    light_hanging: ["weathered_copper_lantern[hanging=true]"]
+    light_chain: ["weathered_copper_chain"]
+    light_wall: ["copper_wall_torch"]
+    light_block: ["weathered_copper_bulb[lit=true]"]
+    brazier: ["campfire[lit=true,signal_fire=false]"]
+    seal: ["weathered_copper_bars"]
+    boss_seal: ["orange_stained_glass_pane"]
+    door_frame: ["weathered_chiseled_copper"]
+    deco_corner: ["barrel[facing=up]:3", "chipped_anvil:1", "weathered_copper_grate:2", "stripped_dark_oak_wood:1"]
+    deco_floor: ["leaf_litter[segment_amount=4]:3", "weathered_copper_trapdoor[half=bottom]:2", "iron_chain[axis=x]:1", "iron_chain[axis=z]:1"]
+    deco_ceiling: ["weathered_copper_chain:3", "cobweb:1"]
+    rug: ["brown_carpet"]
+
+glass_halls:
+  name: "유리 회랑"
+  zone: glass_dunes
+  color: info
+  weight: 10
+  ambient: end_rod
+  description:
+    - "<c:muted>사구 밑에서 녹아 붙은 모래가 만든 회랑</c:muted>"
+    - "<c:muted>등 뒤의 빛이 유리창마다 걸러져 들어온다</c:muted>"
+  mobs:
+    normal: [prism_scorpion, dune_ghoul, sand_breeze, glass_jackal, dune_sniper, sand_burrower]
+    elite: [prism_matriarch]
+    guardians: {mirror_queen_isera: 3, silent_king_orvin: 1}
+  style:
+    floor: ["smooth_sandstone:5", "sandstone:1"]
+    floor_alt: ["cut_sandstone"]
+    floor_accent: ["cut_red_sandstone"]
+    floor_inlay: ["chiseled_red_sandstone"]
+    wall: ["cut_sandstone:4", "smooth_sandstone:2"]
+    wall_base: ["smooth_red_sandstone"]
+    wall_trim: ["chiseled_sandstone"]
+    wall_panel: ["light_blue_stained_glass"]
+    panel_light: ["sea_lantern"]
+    pillar: ["quartz_pillar"]
+    pillar_base: ["smooth_quartz"]
+    pillar_cap: ["chiseled_quartz_block"]
+    stairs: ["smooth_sandstone_stairs"]
+    slab: ["smooth_sandstone_slab"]
+    ceiling: ["cut_sandstone:3", "smooth_sandstone:1"]
+    beam: ["smooth_quartz"]
+    light_hanging: ["lantern[hanging=true]"]
+    light_chain: ["iron_chain"]
+    light_wall: ["wall_torch"]
+    light_block: ["pearlescent_froglight"]
+    brazier: ["campfire[lit=true,signal_fire=false]"]
+    seal: ["iron_bars"]
+    boss_seal: ["light_blue_stained_glass_pane"]
+    door_frame: ["chiseled_sandstone"]
+    deco_corner: ["decorated_pot:3", "amethyst_cluster[facing=up]:2", "chiseled_sandstone:1"]
+    deco_floor: ["small_amethyst_bud[facing=up]:2", "candle[candles=3,lit=true]:2", "decorated_pot:1"]
+    deco_ceiling: ["iron_chain:1"]
+    rug: ["light_blue_carpet"]
+
+frozen_crypt:
+  name: "얼음 묘실"
+  zone: hushed_tundra
+  color: frost
+  weight: 10
+  ambient: snowflake
+  description:
+    - "<c:muted>설원 기사단이 동료를 묻던 지하 묘실</c:muted>"
+    - "<c:muted>숨소리마저 얼어 바닥에 떨어진다</c:muted>"
+  mobs:
+    normal: [frost_wolf, hushed_knight, snow_stalker, frozen_chorister, frosthorn_goat, frostbitten_pilgrim]
+    elite: [hushed_captain, pack_alpha]
+    guardians: {silent_king_orvin: 3, mirror_queen_isera: 1}
+  style:
+    floor: ["polished_diorite:4", "calcite:2"]
+    floor_alt: ["smooth_quartz:3", "diorite:1"]
+    floor_accent: ["polished_deepslate"]
+    floor_inlay: ["chiseled_deepslate"]
+    wall: ["deepslate_bricks:5", "cracked_deepslate_bricks:1"]
+    wall_base: ["polished_deepslate"]
+    wall_trim: ["packed_ice"]
+    wall_panel: ["light_blue_stained_glass"]
+    panel_light: ["sea_lantern"]
+    pillar: ["packed_ice"]
+    pillar_base: ["polished_deepslate"]
+    pillar_cap: ["chiseled_deepslate"]
+    stairs: ["polished_deepslate_stairs"]
+    slab: ["polished_deepslate_slab"]
+    ceiling: ["deepslate_tiles:4", "cracked_deepslate_tiles:1"]
+    beam: ["polished_deepslate"]
+    light_hanging: ["soul_lantern[hanging=true]"]
+    light_chain: ["iron_chain"]
+    light_wall: ["soul_wall_torch"]
+    light_block: ["sea_lantern"]
+    brazier: ["soul_campfire[lit=true,signal_fire=false]"]
+    seal: ["iron_bars"]
+    boss_seal: ["white_stained_glass_pane"]
+    door_frame: ["chiseled_deepslate"]
+    deco_corner: ["packed_ice:2", "snow_block:2", "skeleton_skull:1"]
+    deco_floor: ["snow[layers=1]:4", "snow[layers=2]:2", "skeleton_skull[rotation=3]:1", "candle[candles=1,lit=true]:1"]
+    deco_ceiling: ["iron_chain:2", "cobweb:1"]
+    rug: ["light_gray_carpet"]
+
+ash_marsh:
+  name: "가라앉은 수문"
+  zone: ashen_mire
+  color: secondary
+  weight: 10
+  ambient: ash
+  description:
+    - "<c:muted>늪에 잠긴 옛 수문 관리소</c:muted>"
+    - "<c:muted>맹그로브 뿌리가 벽돌 틈을 비집고 내려온다</c:muted>"
+  mobs:
+    normal: [ash_bogkeeper, plague_toad, ember_ooze, mire_witch, ash_bellringer, ash_crow, bog_leech]
+    elite: [toad_mother, mire_hunter]
+    guardians: {bog_matron_hessa: 3, devourer_amur: 1}
+  style:
+    beam_axis: true
+    floor: ["packed_mud:3", "mud_bricks:4"]
+    floor_alt: ["tuff_bricks"]
+    floor_accent: ["polished_tuff"]
+    floor_inlay: ["chiseled_tuff_bricks"]
+    wall: ["tuff_bricks:4", "mud_bricks:2", "tuff:1"]
+    wall_base: ["polished_tuff"]
+    wall_trim: ["chiseled_tuff"]
+    pillar: ["mangrove_log"]
+    pillar_base: ["mud_bricks"]
+    pillar_cap: ["chiseled_tuff_bricks"]
+    stairs: ["tuff_brick_stairs"]
+    slab: ["tuff_brick_slab"]
+    ceiling: ["mangrove_planks"]
+    beam: ["stripped_mangrove_log"]
+    light_hanging: ["lantern[hanging=true]"]
+    light_chain: ["iron_chain"]
+    light_wall: ["wall_torch"]
+    light_block: ["verdant_froglight"]
+    brazier: ["campfire[lit=true,signal_fire=false]"]
+    seal: ["iron_bars"]
+    boss_seal: ["lime_stained_glass_pane"]
+    door_frame: ["chiseled_tuff"]
+    deco_corner: ["muddy_mangrove_roots:2", "mangrove_roots:2", "moss_block:1", "decorated_pot:1"]
+    deco_floor: ["moss_carpet:4", "leaf_litter[segment_amount=2]:2", "brown_mushroom:1", "candle[candles=2,lit=true]:1"]
+    deco_ceiling: ["hanging_roots:3", "cobweb:1"]
+    rug: ["green_carpet"]
+
+void_cathedral:
+  name: "공허 성당"
+  zone: hollow_deep
+  color: void
+  weight: 10
+  ambient: reverse_portal
+  description:
+    - "<c:muted>심연을 섬기던 자들이 지하에 세운 성당</c:muted>"
+    - "<c:muted>보랏빛 창 너머로는 아무것도 없다</c:muted>"
+  mobs:
+    normal: [abyss_priest, hollow_crawler, null_ooze, entranced_miner, hollow_boar, abyss_archer]
+    elite: [abyss_hierarch]
+    guardians: {devourer_amur: 3, archbishop_serban: 1}
+  style:
+    beam_axis: true
+    floor: ["polished_blackstone_bricks:5", "cracked_polished_blackstone_bricks:1"]
+    floor_alt: ["polished_blackstone"]
+    floor_accent: ["obsidian"]
+    floor_inlay: ["crying_obsidian"]
+    wall: ["polished_blackstone_bricks:5", "cracked_polished_blackstone_bricks:1"]
+    wall_base: ["polished_blackstone"]
+    wall_trim: ["chiseled_polished_blackstone"]
+    wall_panel: ["purple_stained_glass"]
+    panel_light: ["sea_lantern"]
+    pillar: ["polished_basalt"]
+    pillar_base: ["polished_blackstone"]
+    pillar_cap: ["chiseled_polished_blackstone"]
+    stairs: ["polished_blackstone_brick_stairs"]
+    slab: ["polished_blackstone_brick_slab"]
+    ceiling: ["blackstone:3", "polished_blackstone:1"]
+    beam: ["polished_basalt"]
+    light_hanging: ["soul_lantern[hanging=true]"]
+    light_chain: ["iron_chain"]
+    light_wall: ["soul_wall_torch"]
+    light_block: ["crying_obsidian"]
+    brazier: ["soul_campfire[lit=true,signal_fire=false]"]
+    seal: ["iron_bars"]
+    boss_seal: ["purple_stained_glass_pane"]
+    door_frame: ["chiseled_polished_blackstone"]
+    deco_corner: ["amethyst_cluster[facing=up]:2", "obsidian:1", "amethyst_block:1"]
+    deco_floor: ["purple_candle[candles=3,lit=true]:3", "candle[candles=4,lit=true]:1", "large_amethyst_bud[facing=up]:2"]
+    deco_ceiling: ["iron_chain:2"]
+    rug: ["purple_carpet"]
+
+belfry:
+  name: "종루 지하"
+  zone: fallen_belfry
+  color: accent
+  weight: 10
+  ambient: white_ash
+  description:
+    - "<c:muted>무너진 종탑 아래, 종을 주조하던 지하층</c:muted>"
+    - "<c:muted>천장에 매달린 종들이 바람 없이 흔들린다</c:muted>"
+  mobs:
+    normal: [hush_zealot, hush_cantor, bell_ember, hush_executioner, hush_crossbowman]
+    elite: [hush_vanguard, grand_cantor]
+    guardians: {archbishop_serban: 3, bog_matron_hessa: 1}
+  style:
+    beam_axis: true
+    floor: ["dark_oak_planks:4", "stripped_dark_oak_wood:1"]
+    floor_alt: ["polished_andesite"]
+    floor_accent: ["resin_bricks"]
+    floor_inlay: ["chiseled_resin_bricks"]
+    wall: ["polished_andesite:4", "andesite:1", "stone_bricks:1"]
+    wall_base: ["stone_bricks"]
+    wall_trim: ["resin_bricks"]
+    wall_panel: ["orange_stained_glass"]
+    panel_light: ["shroomlight"]
+    pillar: ["dark_oak_log"]
+    pillar_base: ["polished_andesite"]
+    pillar_cap: ["chiseled_resin_bricks"]
+    stairs: ["dark_oak_stairs"]
+    slab: ["dark_oak_slab"]
+    ceiling: ["dark_oak_planks"]
+    beam: ["stripped_dark_oak_log"]
+    light_hanging: ["lantern[hanging=true]"]
+    light_chain: ["iron_chain"]
+    light_wall: ["wall_torch"]
+    light_block: ["shroomlight"]
+    brazier: ["campfire[lit=true,signal_fire=false]"]
+    seal: ["iron_bars"]
+    boss_seal: ["red_stained_glass_pane"]
+    door_frame: ["chiseled_resin_bricks"]
+    deco_corner: ["bell[attachment=floor]:2", "barrel[facing=up]:2", "decorated_pot:1"]
+    deco_floor: ["candle[candles=3,lit=true]:2", "red_candle[candles=2,lit=true]:2", "cobweb:1"]
+    deco_ceiling: ["bell[attachment=ceiling]:2", "iron_chain:2", "cobweb:1"]
+    rug: ["red_carpet"]

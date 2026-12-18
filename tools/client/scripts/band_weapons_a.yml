@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: BandQA67257
+  username: BandQA99044
 server:
   op: true
 steps:
@@ -1024,6 +1024,798 @@ steps:
 - server:
   - gamemode creative {player}
   - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/whip_fields"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/whip_mire"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/whip_resonant"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/dune_thunder"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: whip_fp_1_whip_fields
+- key: '2'
+- wait: 1.5
+- screenshot: whip_fp_2_whip_mire
+- key: '3'
+- wait: 1.5
+- screenshot: whip_fp_3_whip_resonant
+- key: '4'
+- wait: 1.5
+- screenshot: whip_fp_4_dune_thunder
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_fields"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_mire"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_resonant"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: whip_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: whip_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: whip_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: whip_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_fields"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_mire"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_resonant"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: whip_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_fields"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_mire"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_resonant"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: whip_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_fields"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_fields"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_mire"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_mire"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_resonant"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whip_resonant"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dune_thunder"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: whip_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: whip_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/chain_sickle_rustwood"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/chain_sickle_tundra"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/chain_sickle_resonant"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/mire_reaper"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: chain_sickle_fp_1_chain_sickle_rustwood
+- key: '2'
+- wait: 1.5
+- screenshot: chain_sickle_fp_2_chain_sickle_tundra
+- key: '3'
+- wait: 1.5
+- screenshot: chain_sickle_fp_3_chain_sickle_resonant
+- key: '4'
+- wait: 1.5
+- screenshot: chain_sickle_fp_4_mire_reaper
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_tundra"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_resonant"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: chain_sickle_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: chain_sickle_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: chain_sickle_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: chain_sickle_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_tundra"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_resonant"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: chain_sickle_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_tundra"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_resonant"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: chain_sickle_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_tundra"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_tundra"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_resonant"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_resonant"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_reaper"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: chain_sickle_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: chain_sickle_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/war_fan_fields"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/war_fan_deep"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/war_fan_belfry"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/last_dance"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: war_fan_fp_1_war_fan_fields
+- key: '2'
+- wait: 1.5
+- screenshot: war_fan_fp_2_war_fan_deep
+- key: '3'
+- wait: 1.5
+- screenshot: war_fan_fp_3_war_fan_belfry
+- key: '4'
+- wait: 1.5
+- screenshot: war_fan_fp_4_last_dance
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_fields"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_deep"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_belfry"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: war_fan_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: war_fan_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: war_fan_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: war_fan_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_fields"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_deep"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_belfry"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: war_fan_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_fields"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_deep"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_belfry"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: war_fan_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_fields"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_fields"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_deep"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_deep"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_belfry"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_belfry"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_dance"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: war_fan_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: war_fan_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/twin_fans_fields"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/twin_fans_tundra"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/twin_fans_belfry"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/snowfall_duet"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: twin_fans_fp_1_twin_fans_fields
+- key: '2'
+- wait: 1.5
+- screenshot: twin_fans_fp_2_twin_fans_tundra
+- key: '3'
+- wait: 1.5
+- screenshot: twin_fans_fp_3_twin_fans_belfry
+- key: '4'
+- wait: 1.5
+- screenshot: twin_fans_fp_4_snowfall_duet
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: twin_fans_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: twin_fans_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: twin_fans_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: twin_fans_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: twin_fans_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: twin_fans_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_tundra"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_belfry"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/snowfall_duet"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: twin_fans_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: twin_fans_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/breaking_note"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/pilgrims_breeze"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/first_toll"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/frozen_vow"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: legend_1_fp_1_breaking_note
+- key: '2'
+- wait: 1.5
+- screenshot: legend_1_fp_2_pilgrims_breeze
+- key: '3'
+- wait: 1.5
+- screenshot: legend_1_fp_3_first_toll
+- key: '4'
+- wait: 1.5
+- screenshot: legend_1_fp_4_frozen_vow
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/first_toll"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/frozen_vow"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: legend_1_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: legend_1_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: legend_1_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: legend_1_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/first_toll"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/frozen_vow"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_1_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/first_toll"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/frozen_vow"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_1_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/breaking_note"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/pilgrims_breeze"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/first_toll"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/first_toll"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/frozen_vow"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/frozen_vow"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: legend_1_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: legend_1_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/bellsplitter"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/whisper_of_wind"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/glass_tear"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/silent_volley"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: legend_2_fp_1_bellsplitter
+- key: '2'
+- wait: 1.5
+- screenshot: legend_2_fp_2_whisper_of_wind
+- key: '3'
+- wait: 1.5
+- screenshot: legend_2_fp_3_glass_tear
+- key: '4'
+- wait: 1.5
+- screenshot: legend_2_fp_4_silent_volley
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/bellsplitter"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whisper_of_wind"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/glass_tear"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/silent_volley"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: legend_2_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: legend_2_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: legend_2_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: legend_2_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/bellsplitter"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whisper_of_wind"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/glass_tear"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/silent_volley"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_2_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/bellsplitter"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whisper_of_wind"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/glass_tear"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/silent_volley"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_2_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/bellsplitter"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/bellsplitter"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whisper_of_wind"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/whisper_of_wind"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/glass_tear"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/glass_tear"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/silent_volley"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/silent_volley"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: legend_2_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: legend_2_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/prism_heart"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/ashen_hymn"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/eye_of_hollow"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/dawn_bell"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: legend_3_fp_1_prism_heart
+- key: '2'
+- wait: 1.5
+- screenshot: legend_3_fp_2_ashen_hymn
+- key: '3'
+- wait: 1.5
+- screenshot: legend_3_fp_3_eye_of_hollow
+- key: '4'
+- wait: 1.5
+- screenshot: legend_3_fp_4_dawn_bell
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_heart"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_hymn"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/eye_of_hollow"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dawn_bell"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: legend_3_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: legend_3_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: legend_3_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: legend_3_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_heart"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_hymn"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/eye_of_hollow"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dawn_bell"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_3_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_heart"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_hymn"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/eye_of_hollow"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dawn_bell"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_3_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_heart"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_heart"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_hymn"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_hymn"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/eye_of_hollow"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/eye_of_hollow"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dawn_bell"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/dawn_bell"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: legend_3_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: legend_3_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - fill 6308 99 6304 6332 99 6340 grass_block
+  - tp {player} 6320 100 6310 0 8
+- wait: 1
+- server:
+  - item replace entity {player} hotbar.0 with iron_sword[item_model="resona:weapon/mire_requiem"]
+  - item replace entity {player} hotbar.1 with iron_sword[item_model="resona:weapon/last_toll"]
+  - item replace entity {player} hotbar.2 with iron_sword[item_model="resona:weapon/prism_sage_weapon"]
+  - item replace entity {player} hotbar.3 with iron_sword[item_model="resona:weapon/ashen_choir_weapon"]
+- wait: 2
+- key: '1'
+- wait: 1.5
+- screenshot: legend_4_fp_1_mire_requiem
+- key: '2'
+- wait: 1.5
+- screenshot: legend_4_fp_2_last_toll
+- key: '3'
+- wait: 1.5
+- screenshot: legend_4_fp_3_prism_sage_weapon
+- key: '4'
+- wait: 1.5
+- screenshot: legend_4_fp_4_ashen_choir_weapon
+- key: '9'
+- server:
+  - item replace entity {player} hotbar.8 with air
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.85 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_requiem"}}}}
+  - summon mannequin 6319.95 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_toll"}}}}
+  - summon mannequin 6321.05 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_sage_weapon"}}}}
+  - summon mannequin 6322.15 100 6313 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_choir_weapon"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 12
+- wait: 3
+- screenshot: legend_4_tp3_front
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[90f,0f]}
+- wait: 2
+- screenshot: legend_4_tp3_side_r
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[0f,0f]}
+- wait: 2
+- screenshot: legend_4_tp3_back
+- server:
+  - execute as @e[type=mannequin,tag=hw_qa] run data merge entity @s {Rotation:[-90f,0f]}
+- wait: 2
+- screenshot: legend_4_tp3_side_l
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_requiem"}}}}
+  - summon mannequin 6319.85 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_toll"}}}}
+  - summon mannequin 6321.15 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_sage_weapon"}}}}
+  - summon mannequin 6322.45 100 6320 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_choir_weapon"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_4_tp10_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+  - summon mannequin 6318.55 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_requiem"}}}}
+  - summon mannequin 6319.85 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_toll"}}}}
+  - summon mannequin 6321.15 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_sage_weapon"}}}}
+  - summon mannequin 6322.45 100 6335 {Tags:["hw_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_choir_weapon"}}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 4
+- wait: 3
+- screenshot: legend_4_tp25_front
+- server:
+  - kill @e[type=mannequin,tag=hw_qa]
+- server:
+  - fill 6314 100 6315 6326 103 6315 stone
+  - summon item 6318.62 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_requiem"}}}
+  - summon item_frame 6318 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/mire_requiem"}}}
+  - summon item 6319.88 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_toll"}}}
+  - summon item_frame 6319 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/last_toll"}}}
+  - summon item 6321.12 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_sage_weapon"}}}
+  - summon item_frame 6321 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/prism_sage_weapon"}}}
+  - summon item 6322.38 100 6312.2 {Tags:["hw_qa"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_choir_weapon"}}}
+  - summon item_frame 6322 101 6314 {Tags:["hw_qa"],Facing:2b,Fixed:1b,Item:{id:"minecraft:iron_sword",count:1,components:{"minecraft:item_model":"resona:weapon/ashen_choir_weapon"}}}
+- server:
+  - tp {player} 6320.5 100 6310 0 35
+- wait: 3
+- screenshot: legend_4_ground_frames
+- server:
+  - kill @e[tag=hw_qa]
+  - fill 6314 100 6315 6326 103 6315 air
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: e
+- wait: 2
+- move:
+  - 8
+  - 8
+- screenshot: legend_4_inventory
+- key: Escape
+- wait: 1
+- server:
+  - gamemode creative {player}
+  - clear {player}
   - item replace entity {player} hotbar.0 with bow[item_model="resona:weapon/bow_belfry"]
   - item replace entity {player} inventory.0 with arrow 16
   - tp {player} 6320 100 6310 0 8
@@ -1070,6 +1862,34 @@ steps:
 - key: F5
 - wait: 1.0
 - screenshot: windrunner_weapon_draw_tp_front
+- key: F5
+- mouse:
+    button: right
+    state: up
+- wait: 1.0
+- server:
+  - clear {player}
+- server:
+  - gamemode creative {player}
+  - clear {player}
+  - item replace entity {player} hotbar.0 with bow[item_model="resona:weapon/bow_resonant"]
+  - item replace entity {player} inventory.0 with arrow 16
+  - tp {player} 6320 100 6310 0 8
+- key: '1'
+- wait: 1.5
+- mouse:
+    button: right
+    state: down
+- wait: 0.35
+- screenshot: bow_resonant_draw_fp_early
+- wait: 1.4
+- screenshot: bow_resonant_draw_fp_full
+- key: F5
+- wait: 1.0
+- screenshot: bow_resonant_draw_tp_back
+- key: F5
+- wait: 1.0
+- screenshot: bow_resonant_draw_tp_front
 - key: F5
 - mouse:
     button: right

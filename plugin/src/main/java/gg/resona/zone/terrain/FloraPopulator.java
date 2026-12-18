@@ -80,7 +80,14 @@ final class FloraPopulator extends BlockPopulator {
         if (raster.sky(bx + 8, bz + 8) || raster.sky(bx, bz) || raster.sky(bx + 15, bz + 15)) skyUndersides(r, bx, bz, rnd);
         switch (b) {
             case WHISPERING_MEADOW, GOLDEN_DOWNS, TOLL_RIDGE, DRY_DOWNS -> {
-                int n = b == BiomeKey.TOLL_RIDGE ? 2 : rnd.nextInt(5) == 0 ? 1 : 0;
+                // the ridge's boulders lie in scree fields, not two per chunk everywhere (an even grey rash from above)
+                int n;
+                if (b == BiomeKey.TOLL_RIDGE) {
+                    double f = model.varNoise().fbm(bx + 8 - 3100, bz + 8 + 1900, 180, 2);
+                    n = f > 0.2 ? 1 + rnd.nextInt(3) : rnd.nextInt(6) == 0 ? 1 : 0;
+                } else {
+                    n = rnd.nextInt(5) == 0 ? 1 : 0;
+                }
                 for (int i = 0; i < n; i++) attempt(r, bx, bz, rnd, Kind.MOSSY_BOULDER);
             }
             case RUSTWOOD, COPPERBIRCH_VERGE -> {
