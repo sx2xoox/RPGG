@@ -147,6 +147,25 @@ class DialogueFlowTest {
         assertEquals(Kind.REDRAW, f.confirm(Source.KEY, 156).kind(), "F is not held back by the mouse");
     }
 
+    /**
+     * Seen in the real client (flow_1280x720_g2, Garon): a held right button whose repeats arrived unevenly picked the
+     * first choice. A late repeat may still skip text, but a pick needs a quiet gap of twice the click gap.
+     */
+    @Test
+    void unevenHeldRepeatsNeverPick() {
+        DialogueFlow f = flow(pages("가"), 2, false);
+        f.start(0, true);
+        long t = 0; // the click that opened the box is still held
+        for (int gap : new int[]{4, 5, 9, 4, 4, 10, 5, 4, 12, 4}) {
+            t += gap;
+            assertTrue(f.confirm(Source.RIGHT_CLICK, t).kind() != Kind.PICK, "repeat after a gap of " + gap);
+        }
+        assertEquals(Kind.PICK, f.confirm(Source.RIGHT_CLICK, t + 16).kind(), "a fresh click after letting go picks");
+        DialogueFlow g = flow(pages("가"), 2, false);
+        g.start(0, true);
+        assertEquals(Kind.PICK, g.confirm(Source.KEY, 20).kind(), "F is not held back");
+    }
+
     @Test
     void moreThanFourChoicesArePaged() {
         DialogueFlow f = flow(pages("가"), 7, false);

@@ -18,6 +18,7 @@ import gg.resona.quest.model.RewardItem;
 import gg.resona.quest.runtime.QuestEngine;
 import gg.resona.quest.runtime.QuestText;
 import gg.resona.ui.menu.Button;
+import gg.resona.ui.menu.IconState;
 import gg.resona.ui.menu.ClickContext;
 import gg.resona.ui.menu.Menu;
 import gg.resona.ui.screen.Art;
@@ -141,8 +142,6 @@ public final class JournalMenu extends Menu {
             QuestDef d = entries.get(from + k);
             set(LIST[k], Button.of(listIcon(s, d, d.id().equals(selected)), ctx -> listClick(ctx, d)));
         }
-        if (entries.isEmpty()) set(LIST[4], Button.display(QuestUi.icon(QuestUi.LOCKED, Material.GRAY_DYE,
-                Messages.get("quest.journal.empty." + tab.id()), List.of())));
         for (int i = 0; i < TABS.length; i++) set(TABS[i], tabButton(s, TAB_ORDER[i]));
         renderSelected(s, sel);
         renderNav(s);
@@ -217,14 +216,18 @@ public final class JournalMenu extends Menu {
         }).show();
     }
 
-    private Button tabButton(PlayerSession s, QuestType.Tab t) {
-        String model = switch (t) {
+    private static String tabModel(QuestType.Tab t) {
+        return switch (t) {
             case MAIN -> QuestUi.TAB_MAIN;
             case SIDE -> QuestUi.TAB_SIDE;
             case BOUNTY -> QuestUi.TAB_BOUNTY;
             case COMPLETED -> QuestUi.TAB_COMPLETED;
             case AVAILABLE -> QuestUi.TAB_AVAILABLE;
         };
+    }
+
+    private Button tabButton(PlayerSession s, QuestType.Tab t) {
+        String model = tabModel(t);
         Material carrier = switch (t) {
             case MAIN -> Material.WRITTEN_BOOK;
             case SIDE -> Material.BOOK;
@@ -262,7 +265,15 @@ public final class JournalMenu extends Menu {
         for (int r : REWARDS) clear(r);
         clear(TRACK);
         clear(ABANDON);
-        if (d == null) return;
+        if (d == null) {
+            // Empty tab: the ornate frame says so (a lock in the list read as "a locked quest").
+            if (entries.isEmpty()) {
+                String hint = tab == QuestType.Tab.AVAILABLE ? "quest.journal.empty_hint.available" : "quest.journal.empty_hint.default";
+                set(SELECTED, Button.display(IconState.dim(QuestUi.icon(tabModel(tab), Material.GRAY_DYE,
+                        Messages.get("quest.journal.empty." + tab.id()), List.of(Messages.get(hint))))));
+            }
+            return;
+        }
         List<Component> lore = new ArrayList<>(summaryLore(s, d));
         if (!d.description().isEmpty()) {
             lore.add(Component.empty());

@@ -5530,149 +5530,156 @@
       "height": 221,
       "ascent": 13
     },
-    "menu.bg.generic_1": {
+    "menu.bg.friends": {
       "font": "resona:menu",
       "char": "\ue00e",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.generic_1": {
+      "font": "resona:menu",
+      "char": "\ue00f",
       "width": 177,
       "height": 131,
       "ascent": 13
     },
     "menu.bg.generic_2": {
       "font": "resona:menu",
-      "char": "\ue00f",
+      "char": "\ue010",
       "width": 177,
       "height": 149,
       "ascent": 13
     },
     "menu.bg.generic_3": {
       "font": "resona:menu",
-      "char": "\ue010",
+      "char": "\ue011",
       "width": 177,
       "height": 167,
       "ascent": 13
     },
     "menu.bg.generic_4": {
       "font": "resona:menu",
-      "char": "\ue011",
+      "char": "\ue012",
       "width": 177,
       "height": 185,
       "ascent": 13
     },
     "menu.bg.generic_5": {
       "font": "resona:menu",
-      "char": "\ue012",
+      "char": "\ue013",
       "width": 177,
       "height": 203,
       "ascent": 13
     },
     "menu.bg.generic_6": {
       "font": "resona:menu",
-      "char": "\ue013",
+      "char": "\ue014",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.guild": {
       "font": "resona:menu",
-      "char": "\ue014",
+      "char": "\ue015",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.journal": {
       "font": "resona:menu",
-      "char": "\ue015",
+      "char": "\ue016",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.mail": {
       "font": "resona:menu",
-      "char": "\ue016",
+      "char": "\ue017",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.main": {
       "font": "resona:menu",
-      "char": "\ue017",
+      "char": "\ue018",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.market": {
       "font": "resona:menu",
-      "char": "\ue018",
+      "char": "\ue019",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.party": {
       "font": "resona:menu",
-      "char": "\ue019",
+      "char": "\ue01a",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.professions": {
       "font": "resona:menu",
-      "char": "\ue01a",
+      "char": "\ue01b",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.reputation": {
       "font": "resona:menu",
-      "char": "\ue01b",
+      "char": "\ue01c",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.season": {
       "font": "resona:menu",
-      "char": "\ue01c",
+      "char": "\ue01d",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.settings": {
       "font": "resona:menu",
-      "char": "\ue01d",
+      "char": "\ue01e",
       "width": 177,
       "height": 203,
       "ascent": 13
     },
     "menu.bg.shop": {
       "font": "resona:menu",
-      "char": "\ue01e",
+      "char": "\ue01f",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.skills": {
       "font": "resona:menu",
-      "char": "\ue01f",
+      "char": "\ue020",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.talents": {
       "font": "resona:menu",
-      "char": "\ue020",
+      "char": "\ue021",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.trade": {
       "font": "resona:menu",
-      "char": "\ue021",
+      "char": "\ue022",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.waystones": {
       "font": "resona:menu",
-      "char": "\ue022",
+      "char": "\ue023",
       "width": 177,
       "height": 221,
       "ascent": 13

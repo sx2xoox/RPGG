@@ -34,6 +34,7 @@ glyphs:
   menu.bg.season: {gen: menu/season}
   menu.bg.party: {gen: menu/party}
   menu.bg.guild: {gen: menu/guild}
+  menu.bg.friends: {gen: menu/friends}
   menu.bg.waystones: {gen: menu/waystones}
   menu.bg.settings: {gen: menu/settings}
   menu.bg.trade: {gen: menu/trade}

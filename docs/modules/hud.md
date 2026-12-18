@@ -97,6 +97,7 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 | `onBarsShown(Consumer<Player>)` / `removeBarsListener` | HUD 가 자기 보스바 줄을 (다시) 보인 직후 호출(메인 스레드). 자체 보스바를 쓰는 모듈(소셜 파티 줄)은 여기서 숨겼다가 다시 보여 HUD 줄 아래를 지킨다 |
 | `removeMarker` / `removeMarkers(prefix)` / `clearMarkers` / `markers` | 표식 관리. 캐릭터가 바뀌면 표식·추적기·알림이 지워진다 |
 | `suppress(Player, reason, hidden)` | 연출·전체 화면 메뉴 동안 HUD 전체 숨김(이유별 독립) |
+| `blank(Player, reason, on)` | HUD 대화창용(`hud_dialogue.md` §10): HUD 보스 바 3줄은 두고 제목만 비움, 액션바·추적기 숨김, 알림 시계 멈춤. 실제 보스 바 순서가 바뀌지 않는다 |
 | `refresh(Player)` | 모든 줄 다시 보내기 |
 | `usesGlyphHud(Player)` | 그래픽 HUD 사용 중인지 |
 | `settings` / `saveSettings` | 계정 설정 `hud.settings` |
@@ -182,6 +183,10 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 - **combat**: `getActive(player)` — 아이콘 있는 효과만, 버프 → 디버프, 3초 이하 남으면 2Hz 점멸. `SHIELD` 효과의 잔량 = HP 막대 보호막.
 - **zone**: `currentZone(player)`, `danger(level, zone)` 색. 표식은 HUD 자체 계산(북 = −z, `atan2(dx, −dz)`).
 - **item / 재화**: §5 자동 알림.
+- **HUD 대화창**(`hud.dialogue`, `hud_dialogue.md`): NPC 대화는 액션바 줄에 그리는 상자다. 대화 중에는 `blank` 로 HUD 를
+  비우고 끝나면 되돌린다. 새 `PlayerInteractEvent` 처리기를 만드는 모듈은 `ignoreCancelled` 를 쓰지 않으면 첫 줄에
+  `HudDialogues.talking(player)` 이면 반환한다(대화 중 클릭은 대화창이 받는다, `hud_dialogue.md` §7.3). 이동 속도 수정자는
+  `ADD_VALUE` 를 쓰지 않는다(대화 이동 잠금이 샌다, §8).
 - **스코어보드**: 추적기는 개인 스코어보드다. 메인 스코어보드 팀(드롭 아이템 발광 색 `resona_drop_*` 등)을 `team-sync-ticks` 마다 복사해
   발광 색·이름표 규칙이 유지된다. 메인 보드의 목표(objective)는 복사하지 않는다.
 

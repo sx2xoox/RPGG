@@ -54,6 +54,7 @@ steps:
   - type: "text"
   - click: right                    # or {button: left, x: 640, y: 360}
   - mouse: {button: right, state: down}   # press only (e.g. hold to draw a bow while screenshots run); later state: up
+  - keystate: {key: shift, state: down}  # hold a key across later steps (sneak + right-click); later state: up
   - move: [8, 8]                    # absolute pointer move; use only while a GUI is open
   - look: [yaw, pitch]              # deterministic camera via server teleport
   - clear_chat                      # F3+D

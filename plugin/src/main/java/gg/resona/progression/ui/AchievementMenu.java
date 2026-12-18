@@ -12,6 +12,7 @@ import gg.resona.progression.achievement.AchievementService;
 import gg.resona.progression.achievement.Medal;
 import gg.resona.progression.title.TitleDef;
 import gg.resona.ui.menu.Button;
+import gg.resona.ui.menu.IconState;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -224,6 +225,7 @@ public final class AchievementMenu extends ProgressionMenu {
         if (d.icon() != null && !d.icon().isEmpty() && Ui.hasModel(d.icon())) model = d.icon();
         String palette = shown == null ? "muted" : shown.palette();
         Component name = Text.item("<c:" + palette + ">" + Text.escape(Text.plain(a.name(d))) + "</c:" + palette + ">");
-        return Ui.icon(model, mat, name, lore, done);
+        // not earned yet: the theme icon in grey (shape stays readable, colour says "not yours yet", ART §17.3)
+        return IconState.dimIf(Ui.icon(model, mat, name, lore, done), tier == 0);
     }
 }

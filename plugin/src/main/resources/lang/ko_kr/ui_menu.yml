@@ -80,6 +80,12 @@ ui:
       bank:
         name: "<c:primary>은행</c:primary>"
         lore: "<c:muted>캐릭터 보관함 · 계정 공용 보관함</c:muted>"
+      wardrobe:
+        name: "<c:primary>옷장</c:primary>"
+        lore: "<c:muted>장비 외형 바꾸기와 부위별 염색</c:muted>"
+      collection:
+        name: "<c:primary>수집</c:primary>"
+        lore: "<c:muted>외형 · 염료 · 펫 · 탈것 · 칭호 모음</c:muted>"
     badge:
       attribute_points: "<c:accent>◆ 미분배 능력치 포인트 <count></c:accent>"
       skill_points: "<c:accent>◆ 사용 가능한 스킬 포인트 <count></c:accent>"
@@ -253,6 +259,15 @@ ui:
       scale:
         normal: "<c:primary>보통</c:primary>"
         compact: "<c:primary>작게</c:primary>"
+      dialogue_speed:
+        slow: "<c:primary>느림</c:primary>"
+        normal: "<c:primary>보통</c:primary>"
+        fast: "<c:primary>빠름</c:primary>"
+        instant: "<c:primary>즉시</c:primary>"
+      dialogue_mode:
+        hud: "<c:primary>화면 대화창</c:primary>"
+        chat: "<c:primary>채팅</c:primary>"
+        screen: "<c:primary>상자 화면</c:primary>"
     hint:
       toggle:
         - "<c:accent>클릭</c:accent><c:muted>: 켜기 / 끄기</c:muted>"
@@ -314,13 +329,33 @@ ui:
       join_notices:
         name: "접속 · 퇴장 알림"
         lore: "<c:muted>다른 플레이어의 접속과 퇴장 메시지</c:muted>"
+      dialogue_speed:
+        name: "대사 속도"
+        lore: "<c:muted>NPC 대사가 한 글자씩 나오는 속도</c:muted>"
+      dialogue_mode:
+        name: "대화 표시 방식"
+        lore:
+          - "<c:muted>화면 대화창: 게임 화면 아래쪽 상자, 키로 고름</c:muted>"
+          - "<c:muted>채팅: 대사와 선택지를 채팅 줄로</c:muted>"
+          - "<c:muted>상자 화면: 예전 상자 모양 대화 화면</c:muted>"
+      dialogue_hold_chat:
+        name: "대화 중 채팅 모으기"
+        lore:
+          - "<c:muted>대화하는 동안 다른 사람의 채팅을 모아 두고</c:muted>"
+          - "<c:muted>대화가 끝나면 한꺼번에 표시</c:muted>"
+      dialogue_mouse_hints:
+        name: "대화창 마우스 안내"
+        lore: "<c:muted>대화창 안내 줄에 마우스 버튼 표시 추가</c:muted>"
+      dialogue_tick_sound:
+        name: "대사 글자 소리"
+        lore: "<c:muted>대사가 나오는 동안 나는 작은 소리</c:muted>"
     reset:
       name: "<c:primary>기본값으로</c:primary>"
       lore:
         - "<c:muted>이 메뉴의 모든 설정을 기본값으로 되돌림</c:muted>"
       title: "설정 초기화"
       heading: "모든 설정을 기본값으로"
-      body: "HUD · 전투 · 튜토리얼 · 채팅 · 소리 설정을 처음 상태로 되돌립니다."
+      body: "HUD · 전투 · 대화 · 튜토리얼 · 채팅 · 소리 설정을 처음 상태로 되돌립니다."
       ok: "되돌리기"
       done: "<prefix><c:success>설정을 기본값으로 되돌렸습니다.</c:success>"
     help:

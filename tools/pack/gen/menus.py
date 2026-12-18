@@ -366,7 +366,8 @@ def bell_emblem(p: Painter, cx: int, cy: int, arcs=True):
                     32: "button:gui/feature/waystones", 41: "button:gui/feature/market",
                     16: "button:gui/feature/party", 25: "button:gui/feature/guild", 34: "button:gui/feature/mail",
                     43: "button:gui/feature/bank", 45: "button:gui/feature/character_select",
-                    49: "item", 53: "button:gui/feature/settings"}, "Resona")
+                    47: "button:gui/feature/wardrobe", 49: "item", 51: "button:gui/feature/collection",
+                    53: "button:gui/feature/settings"}, "Resona")
 def _main(p: Painter):
     p.nav_bar({45: "seat", 53: "seat"})
     for c, (sym, gem) in MAIN_PILLARS.items():
@@ -375,6 +376,9 @@ def _main(p: Painter):
         medallion(p, c, sym, gem)
         for r in range(1, 5):
             p.seat_slot(c + 9 * r)
+    # wardrobe (47) and collection (51) seats sit between the banner tails; drawn last so their rims stay whole
+    p.seat_slot(47)
+    p.seat_slot(51)
     bell_emblem(p, 88, 26, arcs=False)
     p.ornate(49)
 
@@ -809,15 +813,19 @@ def _mail(p: Painter):
     for r in range(5):
         x0, y0, x1, y1 = srect(9 * r, 9 * r + 8)
         p.parchment(x0 - 2, y0 + 1, x1 + 2, y1 - 1)
-        # wax seal
+        # empty seal impression (debossed ring on the parchment). A red wax seal here read as "five letters"
+        # in an empty mailbox; the real seal item (gui/mail/seal, 15x13) covers this ring when a letter exists.
         cx, cy = center(9 * r)
         for j in range(-4, 5):
             for i in range(-4, 5):
                 d = math.hypot(i, j)
                 if d <= 4.3:
-                    lit = (-i - j) > 2
-                    p.px(cx + i, cy + j, "hp.0" if d > 3.4 else ("hp.2" if lit else "hp.1"))
-        p.px(cx - 1, cy - 1, "hp.3")
+                    if d > 3.4:
+                        p.px(cx + i, cy + j, "parch.1" if (-i - j) >= 0 else "parch.2")
+                    elif d > 2.4 and (-i - j) > 1:
+                        p.px(cx + i, cy + j, "parch.2")
+                    else:
+                        p.px(cx + i, cy + j, "parch.3")
         p.slot(9 * r + 1)
         cxa, cya = center(9 * r + 2)
         for k in range(-5, 4):
@@ -1083,6 +1091,23 @@ def _guild(p: Painter):
         p.seat_slot(i)
     p.diamond(center(40)[0], center(40)[1], 3, "gold", "mp", 1)
     p.nav_bar(NAV6)
+
+
+# ========================================================================================= friends
+# FriendsMenu: friends 7x4 (10-16 ... 37-43), 4 summary, 45 back, 46 add, 47 blocked list, 48/49/50 pages,
+# 51 social settings, 53 help (52 unused: no seat). On generic_6 the 45 empty wells read as a broken chest.
+@layout("friends", 6, {4: "item", **{i: "item" for i in (10, 11, 12, 20, 21)},
+                       45: "button:gui/back", 46: "button:gui/feature/character", 47: "button:gui/slot_locked",
+                       48: "button:gui/arrow_prev", 49: "button:gui/sort", 50: "button:gui/arrow_next",
+                       51: "button:gui/feature/settings", 53: "button:gui/info"}, "Friends")
+def _friends(p: Painter):
+    x, y = slot_xy(4)
+    p.banner(x - 34, x - 6, y - 1, y + 15, ("cyan.1", "cyan.2", "cyan.3"), notch=4)
+    p.banner(x + 23, x + 51, y - 1, y + 15, ("cyan.1", "cyan.2", "cyan.3"), notch=4)
+    p.ornate(4)
+    side_posts(p, (0, 8), 1, 4)
+    p.well_tray([r * 9 + c for r in (1, 2, 3, 4) for c in range(1, 8)], metal="steel")
+    p.nav_bar({45: "seat", 46: "seat", 47: "seat", 48: "prev", 49: "seat", 50: "next", 51: "seat", 53: "seat"})
 
 
 # ======================================================================================= waystones

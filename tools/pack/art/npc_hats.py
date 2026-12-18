@@ -12,7 +12,8 @@ and the model centre (8, 8, 8) is the head centre: the head spans 4..12 on every
 3.5..12.5. Model north (-z) is the face side. Texel density is one texel per unit like the skins (textures are
 64x64, uv = texel / 4). Light from above: top faces lit, undersides dark (ART.md armor-worn).
 
-Hats that only wrap the head (scarf, hood, head wrap, goggles) are painted on the skin hat layer instead.
+Scarves and hoods that only wrap the head are painted on the skin hat layer instead; the head wrap, work goggles,
+drover hood and the tundra scout helmet are models here because they change the outline (§3.6).
 """
 from __future__ import annotations
 
@@ -267,6 +268,134 @@ def miner_helmet(pal, ident="miner_helmet"):
     return h
 
 
+def work_goggles(pal, ident="work_goggles"):
+    """Rustwood work goggles pushed up on the forehead (§3.4): a leather strap round the head and two round
+    bronze-rimmed lenses standing off the brow. They sit on head rows 1-2, above the brows: the eyes stay free."""
+    h = Hat(ident, pal, "leather strap, two bronze-rimmed lenses pushed up on the brow")
+
+    def strap(f, x, y, w, hh):
+        if f in ("up", "down"):
+            return "leather.1"
+        return "leather.1" if (x // 2) % 2 else "leather.2"
+    h.box((3.25, 9.5, 3.25), (12.75, 10.5, 12.75), strap, faces=("north", "south", "east", "west"), name="strap")
+
+    def lens(f, x, y, w, hh):
+        if f == "north":
+            if x in (0, w - 1) or y in (0, hh - 1):
+                return "bronze.1" if (x in (0, w - 1)) and (y in (0, hh - 1)) else "bronze.3"
+            return "cyan.5" if (x, y) == (1, 1) else "cyan.3"
+        if f == "up":
+            return "bronze.3"
+        if f == "down":
+            return "bronze.0"
+        return "bronze.2"
+    h.box((4.25, 9, 2.25), (7.25, 12, 3.25), lens, faces=("north", "east", "west", "up", "down"), name="lens_r")
+    h.box((8.75, 9, 2.25), (11.75, 12, 3.25), lens, faces=("north", "east", "west", "up", "down"), name="lens_l")
+    h.box((7.25, 10, 2.75), (8.75, 10.75, 3.25), bronze_bar, faces=("north", "up", "down"), name="bridge")
+    return h
+
+
+def bronze_bar(f, x, y, w, hh):
+    return "bronze.3" if f == "up" else ("bronze.1" if f == "down" else "bronze.2")
+
+
+def head_wrap(pal, ident="head_wrap", ramp="dye_linen", pin=("bronze", 3)):
+    """Glass Dunes head wrap (§3.4): cloth wound round the head in diagonal folds, a domed crown, the loose end
+    tucked at the back and a pin at the front fold. The lower edge stays above the brows."""
+    h = Hat(ident, pal, f"wound {ramp} head wrap, diagonal folds, tail at the back")
+
+    def wraps(f, x, y, w, hh):
+        if f == "down":
+            return f"{ramp}.0"
+        if f == "up":
+            return f"{ramp}.3" if (x + y) % 3 else f"{ramp}.2"
+        # diagonal folds: every third diagonal one step darker, the top row lit
+        if y == 0:
+            return f"{ramp}.3"
+        return f"{ramp}.1" if (x + y) % 3 == 0 else f"{ramp}.2"
+    h.box((3.1, 9.25, 3.1), (12.9, 12.25, 12.9), wraps, name="wraps")
+
+    def crown(f, x, y, w, hh):
+        if f == "up":
+            ring = min(x, y, w - 1 - x, hh - 1 - y)
+            return f"{ramp}.3" if ring else f"{ramp}.2"
+        return f"{ramp}.2" if (x + y) % 2 else f"{ramp}.3"
+    h.box((4, 12.25, 4), (12, 13.5, 12), crown, faces=("north", "south", "east", "west", "up"), name="crown")
+    h.box((6.75, 6, 12.9), (9.25, 10, 13.6), wraps, faces=("south", "east", "west", "down"), name="tail")
+    h.box((7.25, 10.25, 2.6), (8.75, 11.75, 3.1), lambda f, x, y, w, hh: f"{pin[0]}.{pin[1]}",
+          faces=("north", "east", "west", "up", "down"), name="pin")
+    return h
+
+
+def drover_hood(pal, ident="drover_hood"):
+    """Carter's felt hood: soft ochre-brown felt over the crown, ears and neck, a short stiff peak over the brow,
+    a leather band. Open face (the sides stop behind the cheeks)."""
+    h = Hat(ident, pal, "felt drover's hood, short peak, leather band")
+
+    def felt(f, x, y, w, hh):
+        if f == "down":
+            return "dye_ochre.0"
+        if f == "up":
+            return "dye_ochre.2" if (x * 3 + y) % 5 else "dye_ochre.3"
+        if y == 0:
+            return "dye_ochre.3"
+        return "dye_ochre.1" if (x + 2 * y) % 5 == 0 else "dye_ochre.2"
+    h.box((3.2, 10, 3.2), (12.8, 13.25, 12.8), felt, name="crown")
+    h.box((3.2, 5, 6.5), (3.7, 10, 12.8), felt, faces=("west", "north", "south", "down"), name="side_r")
+    h.box((12.3, 5, 6.5), (12.8, 10, 12.8), felt, faces=("east", "north", "south", "down"), name="side_l")
+    h.box((3.7, 5, 12.3), (12.3, 10, 12.8), felt, faces=("south", "down"), name="neck")
+
+    def band(f, x, y, w, hh):
+        return "leather.1" if f not in ("up",) else "leather.2"
+    h.box((3.1, 10, 3.1), (12.9, 10.75, 12.9), band, faces=("north", "south", "east", "west"), name="band")
+
+    def peak(f, x, y, w, hh):
+        if f == "up":
+            return "dye_ochre.2"
+        if f == "down":
+            return "dye_ochre.0"
+        return "dye_ochre.1"
+    h.box((4.5, 9.75, 1.75), (11.5, 10.25, 3.2), peak, faces=("north", "east", "west", "up", "down"), name="peak")
+    return h
+
+
+def scout_helm(pal, ident="scout_helm_tundra"):
+    """Knight-order scout's open-face helmet for the tundra (isu): steel skullcap with a white fur rim and fur
+    cheek flaps, an indigo crest ridge. Replaces the worn light_helmet_tundra on the mannequin, whose face frame
+    crossed the eyes (critic1 g2b/13): the rim stops above the brows, the cheek fur behind the eyes."""
+    h = Hat(ident, pal, "open-face steel skullcap, white fur rim and cheek flaps, indigo crest")
+
+    def cap(f, x, y, w, hh):
+        if f == "up":
+            ring = min(x, y, w - 1 - x, hh - 1 - y)
+            return "steel.3" if ring == 1 else "steel.2"
+        if f == "down":
+            return "steel.0"
+        if y == 0:
+            return "steel.3"
+        return "steel.2" if (x // 3) % 2 else "steel.1"
+    h.box((3.3, 10.25, 3.3), (12.7, 13.25, 12.7), cap, name="cap")
+
+    def fur(f, x, y, w, hh):
+        if f == "down":
+            return "hair_grey.1"
+        if f == "up":
+            return "hair_grey.3"
+        return "hair_grey.3" if (x + y) % 3 else "hair_grey.2"
+    h.box((3, 9.25, 3), (13, 10.25, 13), fur, name="rim")
+    h.box((2.9, 5.5, 6.75), (3.4, 9.25, 12.5), fur, faces=("west", "north", "south", "down"), name="cheek_r")
+    h.box((12.6, 5.5, 6.75), (13.1, 9.25, 12.5), fur, faces=("east", "north", "south", "down"), name="cheek_l")
+
+    def crest(f, x, y, w, hh):
+        if f == "up":
+            return "dye_indigo.3"
+        if f == "down":
+            return "dye_indigo.0"
+        return "dye_indigo.2" if y else "dye_indigo.3"
+    h.box((7.4, 13.25, 4.5), (8.6, 14.5, 11.5), crest, name="crest")
+    return h
+
+
 def all_hats(pal):
     return [
         straw_hat(pal, "straw_hat", band="dye_moss", frayed=True),     # popo
@@ -276,6 +405,11 @@ def all_hats(pal):
         sailor_cap(pal),                                                # bao
         fur_cap(pal),                                                   # norman
         miner_helmet(pal),                                              # gren
+        work_goggles(pal),                                              # pippin
+        head_wrap(pal, "head_wrap", "dye_linen", ("bronze", 3)),        # ibra
+        head_wrap(pal, "head_wrap_indigo", "dye_indigo", ("gold", 4)),  # selma
+        drover_hood(pal),                                               # tobi
+        scout_helm(pal),                                                # isu
     ]
 
 

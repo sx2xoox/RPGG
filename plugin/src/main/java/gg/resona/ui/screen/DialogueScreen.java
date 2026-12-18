@@ -37,6 +37,12 @@ public final class DialogueScreen extends Screen {
         public static Response of(Component label, Consumer<Player> onPick) {
             return new Response(label, List.of(), null, onPick);
         }
+
+        /** "계속" that only moves the talk on: the same arrow button as the page-turn bar, so both read alike. */
+        public static Response advance(Consumer<Player> onPick) {
+            Component label = Messages.get("ui.screen.dialogue.continue");
+            return new Response(label, List.of(), Art.icon("gui/arrow_next", label, List.of()), onPick);
+        }
     }
 
     public static final int MAX_RESPONSES = 4;

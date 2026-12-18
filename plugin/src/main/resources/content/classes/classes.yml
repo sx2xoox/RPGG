@@ -4,7 +4,7 @@
 
 vanguard:
   name: 선봉
-  epithet: 가장 먼저 뛰어드는 전사
+  epithet: 먼저 뛰어드는 전사
   description:
     - 대검과 방패로 적의 한가운데를 가르는 근접 전사.
     - 돌진과 도약으로 거리를 좁히고, 함성과 울림 방패로 아군의 앞을 지킨다.
@@ -197,7 +197,7 @@ seeker:
 
 arcanist:
   name: 비전학자
-  epithet: 공명편을 파고드는 학자
+  epithet: 공명편을 캐묻는 학자
   description:
     - 지팡이와 마도서로 화염·냉기·번개의 공명을 다루는 마법사.
     - 강력한 광역 주문을 쏟아 내지만 몸은 약하다. 점멸로 위기를 벗어난다.
@@ -502,14 +502,15 @@ lasher:
       role: 결박 · 끌어오기
       archetype: area
       description:
-        - 덫을 깔고 기다리지 않는다. 직접 걸어서 끌어오고 한데 모은다.
+        - 적을 직접 걸어서 끌어오고 한데 모은다.
         - 여럿을 한꺼번에 묶고, 묶인 무리를 한 번에 조인다.
       skills: [lashing_snare, tether, cinch]
       passive:
         name: 사슬 매듭
         description:
-          - 광역 피해 +15%, 묶인 적에게 주는 피해 +10%.
-          - 단일 대상 스킬 피해 -10%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
+          - 옭아매기·목줄 걸기·조이기 피해 +35%, 묶인 적에게 주는 피해 +10%.
+          - 기본 공격 피해 -40%, 단일 대상 스킬 피해 -20%.
+          - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
           - type: trigger
             event: hit
@@ -524,7 +525,11 @@ lasher:
             per_rank: 0.10
           - type: damage
             kinds: [basic]
-            per_rank: -0.30
+            per_rank: -0.40
+          - type: damage
+            kinds: [skill]
+            area: false
+            per_rank: -0.20
     thunderlash:
       name: 벽력수
       role: 벼락 · 치명
@@ -536,7 +541,7 @@ lasher:
       passive:
         name: 벼락 끝
         description:
-          - 번개 피해 +6%, 스킬 치명타 피해 +10%.
+          - 번개 채찍질·벼락 터뜨리기·끝내기 피해 +10%.
           - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
           - type: trigger
@@ -544,8 +549,8 @@ lasher:
             kinds: [basic]
             cooldown: 0.4
             outcome: {type: mana, per_rank: 3}
-          - type: crit_damage
-            kinds: [skill]
+          - type: skill_power
+            tags: [crack]
             per_rank: 0.10
 
 dancer:
@@ -638,7 +643,7 @@ dancer:
         name: 되받는 칼날
         description:
           - 가림새·맞받기 피해 +15%, 가림새 재사용 대기 -10%.
-          - 박자가 있을 때 주는 피해 +8%.
+          - 박자가 있을 때 주는 피해 +6%.
         effects:
           - type: skill_power
             skills: [deflect, counter_dance]

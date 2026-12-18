@@ -51,9 +51,12 @@ public final class Desert {
             new Mat[]{Mat.of("RED_SANDSTONE"), Mat.of("CUT_RED_SANDSTONE"), Mat.of("SMOOTH_RED_SANDSTONE"), Mat.of("SMOOTH_RED_SANDSTONE")},
             Mat.of("SMOOTH_SANDSTONE"), Mat.of("SMOOTH_SANDSTONE"), Mat.of("GOLD_BLOCK", null, null, null));
 
-    /** Town street: sandstone flags (rough → smooth) bedded in sand, a ragged sand / red sand fringe. */
+    /**
+     * Town street: sandstone flags (rough → smooth) bedded in sand, a ragged sand / sandstone fringe. (Red sand in the
+     * fringe read from the air as rows of orange dots along every lane — client v3 — so the fringe stays sand-toned.)
+     */
     public static final Paths.Style STREET = new Paths.Style(new Mat[]{Mat.of("SANDSTONE"), Mat.of("CUT_SANDSTONE"),
-            Mat.of("SMOOTH_SANDSTONE")}, 0.62, "SAND", new String[]{"SAND", "SAND", "SANDSTONE", "RED_SAND"}, Mat.of("SMOOTH_SANDSTONE"));
+            Mat.of("SMOOTH_SANDSTONE")}, 0.62, "SAND", new String[]{"SAND", "SAND", "SANDSTONE"}, Mat.of("SMOOTH_SANDSTONE"));
 
     /** Garden walk through the oasis green: packed mud and sandstone flags in grass, coarse dirt fringe. */
     public static final Paths.Style GARDEN = new Paths.Style(new Mat[]{Mat.of("SMOOTH_SANDSTONE"), Mat.of("CUT_SANDSTONE")},

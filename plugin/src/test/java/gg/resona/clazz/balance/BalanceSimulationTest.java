@@ -13,7 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Balance pass over the bundled content (see {@link BalanceTable}): every class's best single-target build
- * stays within ±15% of the class average at levels 10, 30, 60 and 100, and area specializations trade
+ * stays within ±15% of the class average at levels 10, 30, 45, 50, 60 and 100 (45 and 50: spec skill and ultimate
+ * steps), and area specializations trade
  * single-target damage for damage against groups (against a single-target sibling: less single-target and
  * more area damage; against a tank or support sibling: clearly more area damage).
  */

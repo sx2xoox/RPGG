@@ -99,6 +99,8 @@ public final class ResonaPlugin extends JavaPlugin {
         }
         Bukkit.getPluginManager().registerEvents(profiles, this);
         Bukkit.getPluginManager().registerEvents(menus, this);
+        // undoes a HUD dialogue movement lock left by a crash, even with the HUD module off
+        Bukkit.getPluginManager().registerEvents(gg.resona.hud.dialogue.MovementLock.joinCleanup(), this);
 
         modules.addAll(Modules.create());
         for (RpgModule m : modules) {

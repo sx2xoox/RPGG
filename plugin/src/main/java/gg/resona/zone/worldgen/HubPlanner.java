@@ -420,43 +420,42 @@ public final class HubPlanner {
             for (int z = -1; z <= 1; z++) s.set(x, 4, z, BlockSpec.of(wool));
             for (int z = 2; z <= 3; z++) s.set(x, 5, z, BlockSpec.of(wool));
         }
-        s.set(0, 3, 1, States.hanging("LANTERN"));
+        // The merchant stands in a gap of the counter (x = 0) with the wares on the barrel tops either side, and the
+        // lantern hangs at the side post: a centre-piece on the counter (anvil, brewing stand, pot, plant) and a
+        // lantern over the head hid the merchant and the hand item from the front at 3 and 8 blocks and sat on the
+        // name plate (docs/modules/npc_presentation.md §9, screens/npc/skins/critic1/g4/11, g2b/29, g2b/31).
+        s.set(2, 3, 1, States.hanging("LANTERN"));
         s.set(-1, 1, 0, BlockSpec.of("BARREL", "facing=up"));
         s.set(1, 1, 0, BlockSpec.of("BARREL", "facing=up"));
         switch (kind) {
             case "weapons" -> {
-                s.set(0, 1, 0, BlockSpec.of("SMITHING_TABLE"));
+                s.set(1, 1, 2, BlockSpec.of("SMITHING_TABLE"));
                 s.set(-1, 1, 2, BlockSpec.of("GRINDSTONE", "face=floor,facing=north"));
                 s.set(1, 2, 0, BlockSpec.of("CANDLE", "candles=2,lit=true"));
             }
             case "armor" -> {
-                s.set(0, 1, 0, BlockSpec.of("SPRUCE_PLANKS"));
-                s.set(0, 2, 0, BlockSpec.of("ANVIL", "facing=east"));
+                s.set(-1, 2, 0, BlockSpec.of("ANVIL", "facing=east"));
                 s.set(1, 1, 2, BlockSpec.of("CHISELED_BOOKSHELF", "facing=north"));
             }
             case "potions" -> {
-                s.set(0, 1, 0, States.slab("SPRUCE_SLAB", "top"));
-                s.set(0, 2, 0, BlockSpec.of("BREWING_STAND"));
-                s.set(-1, 2, 0, BlockSpec.of("CANDLE", "candles=3,lit=true"));
+                s.set(-1, 2, 0, BlockSpec.of("BREWING_STAND"));
                 s.set(1, 2, 0, BlockSpec.of("POTTED_BLUE_ORCHID"));
                 s.set(1, 1, 2, BlockSpec.of("WATER_CAULDRON", "level=3"));
+                s.set(-1, 1, 2, BlockSpec.of("CANDLE", "candles=3,lit=true"));
             }
             case "general" -> {
-                s.set(0, 1, 0, States.slab("SPRUCE_SLAB", "top"));
-                s.set(0, 2, 0, BlockSpec.of("DECORATED_POT", "facing=north"));
+                s.set(1, 2, 0, BlockSpec.of("DECORATED_POT", "facing=north"));
                 s.set(-1, 1, 2, BlockSpec.of("BARREL", "facing=up"));
                 s.set(-1, 2, 2, BlockSpec.of("BARREL", "facing=north"));
             }
             case "market" -> {
-                s.set(0, 1, 0, States.slab("SPRUCE_SLAB", "top"));
-                s.set(0, 2, 0, BlockSpec.of("POTTED_AZALEA_BUSH"));
+                s.set(1, 2, 0, BlockSpec.of("POTTED_AZALEA_BUSH"));
                 s.set(-1, 2, 0, BlockSpec.of("CANDLE", "candles=1,lit=true"));
                 s.set(1, 1, 2, BlockSpec.of("LECTERN", "facing=north"));
             }
             default -> {
-                s.set(0, 1, 0, BlockSpec.of("HAY_BLOCK", "axis=x"));
                 s.set(1, 2, 0, BlockSpec.of("PUMPKIN"));
-                s.set(-1, 1, 2, BlockSpec.of("COMPOSTER", "level=0"));
+                s.set(-1, 1, 2, BlockSpec.of("HAY_BLOCK", "axis=x"));
                 s.set(1, 1, 2, BlockSpec.of("SMOKER", "facing=north"));
             }
         }

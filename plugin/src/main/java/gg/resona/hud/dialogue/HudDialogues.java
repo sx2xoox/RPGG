@@ -48,6 +48,11 @@ public final class HudDialogues {
         return HudDialogueService.isTalking(p);
     }
 
+    /** True while the player's HUD box talks with this NPC entity (head tracking prefers that player). */
+    public static boolean talkingTo(Player p, java.util.UUID entity) {
+        return HudDialogueService.isTalkingTo(p, entity);
+    }
+
     /** A feature screen with a way back opens from the conversation: the box waits (see {@link HudDialogueService#pause}). */
     public static void pause(Player p) {
         HudDialogueService svc = HudDialogueService.get();

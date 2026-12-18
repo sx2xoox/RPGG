@@ -277,13 +277,16 @@ final class FloraPopulator extends BlockPopulator {
                 double f = (double) i / h;
                 int rowW = Math.max(1, (int) Math.round(w * (1 - f * f) + (i == h - 1 ? -9 : 0)));
                 int off = (int) Math.round(lean * i) - rowW / 2;
-                // solid tinted glass body (reads as a slab of crystal), thin pane sheet only for the sharp tip
+                // a solid glass spine (gives the shard its silhouette from afar) with thin pane wings either side and a
+                // pane tip: whole rows of solid stained glass read as stacked translucent cubes (dunes client v3)
                 boolean tip = f > 0.62;
-                Material m = tip ? (f > 0.8 ? Material.WHITE_STAINED_GLASS_PANE : Material.LIGHT_BLUE_STAINED_GLASS_PANE)
-                        : tint || f < 0.25 ? Material.LIGHT_BLUE_STAINED_GLASS
+                Material spine = tint || f < 0.25 ? Material.LIGHT_BLUE_STAINED_GLASS
                         : Geo.hash01(sx, sy + i, sz, 6) < 0.5 ? Material.WHITE_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS;
+                Material wing = tint ? Material.LIGHT_BLUE_STAINED_GLASS_PANE : Material.WHITE_STAINED_GLASS_PANE;
                 int po = (int) Math.round(tilt * i);
                 for (int k = 0; k < rowW; k++) {
+                    Material m = tip ? (f > 0.8 ? Material.WHITE_STAINED_GLASS_PANE : Material.LIGHT_BLUE_STAINED_GLASS_PANE)
+                            : k == rowW / 2 ? spine : wing;
                     int px = ax ? sx + off + k : sx + po, pz = ax ? sz + po : sz + off + k;
                     if (!free(r, px, sy + 1 + i, pz)) continue;
                     BlockData d = m.createBlockData();

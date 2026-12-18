@@ -7,6 +7,8 @@ import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.hud.HudService;
 import gg.resona.hud.HudSettings;
+import gg.resona.hud.dialogue.DialogueSettings;
+import gg.resona.hud.dialogue.HudDialogueService;
 import gg.resona.profile.PlayerSession;
 import gg.resona.social.ChatService;
 import gg.resona.social.GuildService;
@@ -99,6 +101,19 @@ public final class SettingsCatalog {
                 p -> service.settings(p).menuKey, p -> editUi(p, u -> u.menuKey = !u.menuKey)));
         out.add(toggle("join_notices", "gui/feature/party", Material.BELL, p -> true,
                 p -> service.settings(p).joinNotices, p -> editUi(p, u -> u.joinNotices = !u.joinNotices)));
+        // ---- NPC dialogue (docs/modules/hud_dialogue.md §15.2, same data as /대화설정)
+        out.add(value("dialogue_speed", "gui/feature/settings", Material.FEATHER, has(HudDialogueService.class),
+                p -> Messages.get("ui.settings.value.dialogue_speed." + dialogue(p).speed().name().toLowerCase(java.util.Locale.ROOT)),
+                (p, right) -> editDialogue(p, d -> d.textSpeed = cycle(DialogueSettings.Speed.values(), d.speed(), right))));
+        out.add(value("dialogue_mode", "gui/feature/settings", Material.OAK_HANGING_SIGN, has(HudDialogueService.class),
+                p -> Messages.get("ui.settings.value.dialogue_mode." + dialogue(p).modeOrDefault().name().toLowerCase(java.util.Locale.ROOT)),
+                (p, right) -> editDialogue(p, d -> d.mode = cycle(DialogueSettings.Mode.values(), d.modeOrDefault(), right))));
+        out.add(toggle("dialogue_hold_chat", "gui/feature/guild", Material.WRITABLE_BOOK, has(HudDialogueService.class),
+                p -> dialogue(p).holdChat, p -> editDialogue(p, d -> d.holdChat = !d.holdChat)));
+        out.add(toggle("dialogue_mouse_hints", "gui/feature/settings", Material.STONE_BUTTON, has(HudDialogueService.class),
+                p -> dialogue(p).mouseHints, p -> editDialogue(p, d -> d.mouseHints = !d.mouseHints)));
+        out.add(toggle("dialogue_tick_sound", "gui/feature/settings", Material.NOTE_BLOCK, has(HudDialogueService.class),
+                p -> dialogue(p).tickSound, p -> editDialogue(p, d -> d.tickSound = !d.tickSound)));
         return out;
     }
 
@@ -118,6 +133,7 @@ public final class SettingsCatalog {
             if (social(p).map(s -> s.channel != null && !s.channel.isEmpty()).orElse(false)) c.setChannel(p, null);
         });
         service.saveSettings(p, new UiSettings());
+        find(HudDialogueService.class).ifPresent(d -> d.saveSettings(p, new DialogueSettings()));
     }
 
     // ------------------------------------------------------------------ builders
@@ -192,6 +208,23 @@ public final class SettingsCatalog {
         UiSettings u = service.settings(p);
         edit.accept(u);
         service.saveSettings(p, u);
+    }
+
+    private DialogueSettings dialogue(Player p) {
+        return find(HudDialogueService.class).map(d -> d.settings(p)).orElseGet(DialogueSettings::new);
+    }
+
+    private void editDialogue(Player p, java.util.function.Consumer<DialogueSettings> edit) {
+        HudDialogueService d = find(HudDialogueService.class).orElse(null);
+        if (d == null) return;
+        DialogueSettings s = d.settings(p).copy();
+        edit.accept(s);
+        d.saveSettings(p, s);
+    }
+
+    /** Next (left click) or previous (right click) value, wrapping. */
+    static <E extends Enum<E>> E cycle(E[] values, E current, boolean back) {
+        return values[Math.floorMod(current.ordinal() + (back ? -1 : 1), values.length)];
     }
 
     private void cycleChannel(Player p, boolean right) {

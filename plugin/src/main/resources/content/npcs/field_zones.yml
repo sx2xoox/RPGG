@@ -10,7 +10,7 @@ popo:
   skin: {model: slim, fallback: sunny}
   scale: 0.75
   equipment:
-    main_hand: {material: STICK}
+    main_hand: {model: npc/shepherd_crook}
     head: {model: npc/straw_hat}
   gestures: {swing: [80, 160]}
   dialogue: popo
@@ -30,7 +30,7 @@ gord:
   location: {waystone: fields_old_mill, offset: [-9, 3]}
   skin: {model: wide, fallback: steve}
   equipment:
-    main_hand: {material: WHEAT}
+    main_hand: {model: npc/flour_sack}
   gestures: {swing: [200, 400]}
   dialogue: gord
   voice:
@@ -49,7 +49,7 @@ ona:
   location: {poi: singing_stones, offset: [7, 6]}
   skin: {model: slim, fallback: makena}
   equipment:
-    main_hand: {material: POPPY}
+    main_hand: {model: npc/wildflower_bunch}
     head: {model: npc/reed_hat}
   dialogue: ona
   voice:
@@ -90,7 +90,8 @@ pippin:
   location: {waystone: rustwood_cog_hollow, offset: [8, -3]}
   skin: {model: wide, fallback: efe}
   equipment:
-    main_hand: {material: CLOCK}
+    main_hand: {model: npc/winding_key}
+    head: {model: npc/work_goggles}
   gestures: {swing: [100, 220]}
   dialogue: pippin
   voice:
@@ -110,7 +111,8 @@ ibra:
   location: {waystone: dunes_oasis, offset: [-8, 5]}
   skin: {model: slim, fallback: noor}
   equipment:
-    main_hand: {material: SPYGLASS}
+    main_hand: {model: npc/survey_rod}
+    head: {model: npc/head_wrap}
   dialogue: ibra
   voice:
     age: 30대
@@ -129,7 +131,7 @@ tali:
   skin: {model: wide, fallback: kai}
   scale: 0.85
   equipment:
-    main_hand: {material: STICK}
+    main_hand: {model: npc/waterskin}
   dialogue: tali
   voice:
     age: 10대 중반
@@ -172,8 +174,10 @@ isu:
   skin: {model: slim, fallback: alex}
   equipment:
     main_hand: {item: bow_tundra}
-    head: {item: light_helmet_tundra}
+    head: {model: npc/scout_helm_tundra}
     chest: {item: light_chest_tundra}
+    legs: {item: light_legs_tundra}
+    feet: {item: light_boots_tundra}
   dialogue: isu
   voice:
     age: 20대
@@ -192,7 +196,7 @@ mor:
   location: {waystone: mire_ember_ferry, offset: [8, 3]}
   skin: {model: wide, fallback: makena}
   equipment:
-    main_hand: {material: OAK_BOAT}
+    main_hand: {model: npc/punting_pole}
   dialogue: mor
   voice:
     age: 50대
@@ -210,7 +214,7 @@ bori:
   location: {waystone: mire_sunken_belltower, offset: [-8, 5]}
   skin: {model: slim, fallback: ari}
   equipment:
-    main_hand: {material: FERN}
+    main_hand: {model: npc/herb_bundle}
   dialogue: bori
   voice:
     age: 40대
@@ -229,7 +233,7 @@ gren:
   location: {waystone: deep_rim, offset: [8, -4]}
   skin: {model: wide, fallback: steve}
   equipment:
-    main_hand: {material: IRON_PICKAXE}
+    main_hand: {model: npc/miner_pick}
     head: {model: npc/miner_helmet}
   dialogue: gren
   voice:
@@ -290,7 +294,7 @@ lupo:
   location: {waystone: belfry_broken_choir, offset: [-5, 4]}
   skin: {model: wide, fallback: noor}
   equipment:
-    main_hand: {material: AMETHYST_SHARD}
+    main_hand: {model: npc/strongbox}
   gestures: {swing: [120, 260]}
   dialogue: lupo
   voice:

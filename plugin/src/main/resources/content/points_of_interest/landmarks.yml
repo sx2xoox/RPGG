@@ -116,7 +116,7 @@ buried_caravan:
   radius: 18
   discovery_xp: 3200
   description:
-    - 돛대 끝 깃발은 아직 상회 색이다. 짐칸 자물쇠는 안에서 잠겨 있었다.
+    - 깃대에 걸린 깃발은 아직 상회 색이다. 짐칸 자물쇠는 안에서 잠겨 있었다.
 
 frozen_bell_post:
   name: 얼어붙은 종루

@@ -368,6 +368,17 @@ public final class CosmeticService {
     }
 
     /** An item came into the player's hands: record its appearance. */
+    /** Records the looks of every gear piece the player carries or wears (cheap: one map lookup per slot). */
+    public void noteCarried(PlayerSession s) {
+        gg.resona.item.ItemService items = plugin.services().find(gg.resona.item.ItemService.class).orElse(null);
+        if (items == null) return;
+        for (org.bukkit.inventory.ItemStack it : s.player().getInventory().getContents()) {
+            if (it == null || it.isEmpty()) continue;
+            String id = items.defId(it).orElse(null);
+            if (id != null && appearances().ofItem(id) != null) noteItem(s, id);
+        }
+    }
+
     public void noteItem(PlayerSession s, String itemId) {
         if (itemId == null) return;
         Appearance a = appearances().ofItem(itemId);

@@ -231,6 +231,11 @@ public final class ShopMenu extends Menu {
             ItemStack icon = buybackIcon(s, e);
             if (icon != null) set(TRAY[i], Button.of(icon, ctx -> buybackClick(ctx, e)));
         }
+        // empty tray wells explain themselves on hover (an invisible tooltip carrier; ART §17.1)
+        for (int i = list.size(); i < TRAY.length; i++) {
+            set(TRAY[i], Button.display(gg.resona.ui.screen.Art.blank(Ui.line("economy.shop.buyback_empty.name"),
+                    List.of(Ui.line("economy.shop.buyback_empty.lore", Text.ph("count", TRAY.length))))));
+        }
     }
 
     private ItemStack buybackIcon(PlayerSession s, EconomyData.Sold e) {

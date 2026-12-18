@@ -177,6 +177,7 @@ public final class AdventureModule implements RpgModule {
                 if (Displays.isOurs(e)) e.remove();
             }
         }
+        gg.resona.adventure.variant.VariantService.clearTeams();
     }
 
     @Override

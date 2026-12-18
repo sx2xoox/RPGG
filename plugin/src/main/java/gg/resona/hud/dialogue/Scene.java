@@ -205,7 +205,7 @@ public final class Scene {
         b.text(body);
         if (choices.isEmpty() && onNext != null) {
             Consumer<Player> next = onNext;
-            b.response(DialogueScreen.Response.of(Messages.get("ui.screen.dialogue.continue"), next::accept));
+            b.response(DialogueScreen.Response.advance(next::accept));
         } else if (choices.size() <= DialogueScreen.MAX_RESPONSES) {
             for (Choice c : choices) b.response(response(c));
         } else {

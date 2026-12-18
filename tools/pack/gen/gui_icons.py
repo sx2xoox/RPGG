@@ -205,6 +205,32 @@ S = {
         ".##.##.##.",
         "....##....",
     ],
+    # collection: a keepsake under a glass bell jar on a plinth (a showcase, not a chest or a book)
+    "collection": [
+        "....##....",
+        "..######..",
+        ".##....##.",
+        ".#..##..#.",
+        ".#.#++#.#.",
+        ".#.#++#.#.",
+        ".#..##..#.",
+        ".#......#.",
+        "##########",
+        ".########.",
+    ],
+    # wardrobe: a tunic on a coat hanger (hook, bar, sleeved body)
+    "wardrobe": [
+        "....##....",
+        ".....#....",
+        "....#.....",
+        "..######..",
+        ".##++++##.",
+        "###.##.###",
+        "#..####..#",
+        "...####...",
+        "...####...",
+        "...####...",
+    ],
     "character_select": [
         "......++..",
         ".....++++.",
@@ -507,6 +533,8 @@ BADGES = {
     "feature/bank": ("fellowship", "bank", "gold", "ink.1"),
     "feature/settings": ("system", "settings", "ivory", None),
     "feature/character_select": ("system", "character_select", "ivory", "parch.2"),
+    "feature/collection": ("system", "collection", "ivory", "cyan.3"),
+    "feature/wardrobe": ("system", "wardrobe", "ivory", None),
     "feature/forge_enhance": ("forge", "forge_enhance", "steel", None),
     "feature/forge_gems": ("forge", "forge_gems", "ivory", None),
     "feature/forge_reforge": ("forge", "forge_reforge", "ivory", None),
@@ -635,6 +663,20 @@ BADGES.update({
 
 # empty equipment-slot ghosts (14x14 silhouettes)
 GHOSTS = {
+    # empty party seat: head-and-shoulders bust (a lock here read as "locked", not "free to invite")
+    "member": [
+        "....####....",
+        "...######...",
+        "...######...",
+        "...######...",
+        "...######...",
+        "....####....",
+        ".....##.....",
+        "..########..",
+        ".##########.",
+        "############",
+        "############",
+    ],
     "helmet": [
         "....####....",
         "..########..",

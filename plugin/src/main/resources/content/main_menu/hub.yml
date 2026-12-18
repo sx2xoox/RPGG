@@ -100,3 +100,17 @@ bank:
   model: gui/feature/bank
   fallback: ender_chest
   open: bank
+
+# ---- 아래 줄 (꾸밈: docs/modules/diversity_cosmetics.md §6)
+wardrobe:
+  slot: 47
+  model: gui/feature/wardrobe
+  fallback: leather_chestplate
+  open: action:wardrobe
+  requires: cosmetic
+collection:
+  slot: 51
+  model: gui/feature/collection
+  fallback: armor_stand
+  open: action:collection
+  requires: cosmetic

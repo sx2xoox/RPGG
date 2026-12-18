@@ -1,0 +1,107 @@
+# NPC hand items (docs/modules/npc_presentation.md §3.3). Written by tools/pack/art/npc_tools.py: edit there.
+# Held by mannequins in the main hand: content/npcs equipment {main_hand: {model: npc/<tool>}}.
+items:
+  npc/punting_pole:            # bamboo punting pole, iron foot, mud, rope grip
+    type: model
+    model: npc/punting_pole
+    textures: {"0": {png: item/npc/punting_pole.png}}
+  npc/rift_lantern:            # bronze hand lantern, glowing cyan resonance panes
+    type: model
+    model: npc/rift_lantern
+    textures: {"0": {png: item/npc/rift_lantern.png}}
+  npc/armor_helm:            # leather helmet with bronze rim, ridge and nasal, hung by the strap
+    type: model
+    model: npc/armor_helm
+    textures: {"0": {png: item/npc/armor_helm.png}}
+  npc/potion_flask:            # round flask of red draught, cork, label
+    type: model
+    model: npc/potion_flask
+    textures: {"0": {png: item/npc/potion_flask.png}}
+  npc/brass_compass:            # brass pocket compass on a chain, dial forward
+    type: model
+    model: npc/brass_compass
+    textures: {"0": {png: item/npc/brass_compass.png}}
+  npc/ledger_market:            # worn trade ledger, bronze corners, paper slips
+    type: model
+    model: npc/ledger_market
+    textures: {"0": {png: item/npc/ledger_market.png}}
+  npc/ledger_bank:            # indigo account book, gold clasp, ribbon
+    type: model
+    model: npc/ledger_bank
+    textures: {"0": {png: item/npc/ledger_bank.png}}
+  npc/bread_basket:            # woven basket, bread loaves, leek, apple
+    type: model
+    model: npc/bread_basket
+    textures: {"0": {png: item/npc/bread_basket.png}}
+  npc/hand_lens:            # bronze-rimmed hand lens, wood handle
+    type: model
+    model: npc/hand_lens
+    textures: {"0": {png: item/npc/hand_lens.png}}
+  npc/clipboard:            # wooden clipboard, form, bronze clip, wax seal
+    type: model
+    model: npc/clipboard
+    textures: {"0": {png: item/npc/clipboard.png}}
+  npc/notice_bundle:            # tied stack of notices, twine, red pin
+    type: model
+    model: npc/notice_bundle
+    textures: {"0": {png: item/npc/notice_bundle.png}}
+  npc/brass_spyglass:            # three-draw brass spyglass, leather grip, cyan objective
+    type: model
+    model: npc/brass_spyglass
+    textures: {"0": {png: item/npc/brass_spyglass.png}}
+  npc/survey_rod:            # banded survey rod, bronze sight vane, iron spike
+    type: model
+    model: npc/survey_rod
+    textures: {"0": {png: item/npc/survey_rod.png}}
+  npc/fishing_rod:            # bamboo rod, cork grip, bronze reel, line and float
+    type: model
+    model: npc/fishing_rod
+    textures: {"0": {png: item/npc/fishing_rod.png}}
+  npc/reins_coil:            # coiled leather reins, bronze bit ring, loose end
+    type: model
+    model: npc/reins_coil
+    textures: {"0": {png: item/npc/reins_coil.png}}
+  npc/shepherd_crook:            # wooden shepherd's crook, moss ribbon
+    type: model
+    model: npc/shepherd_crook
+    textures: {"0": {png: item/npc/shepherd_crook.png}}
+  npc/waterskin:            # leather waterskin, bronze stopper, ochre band
+    type: model
+    model: npc/waterskin
+    textures: {"0": {png: item/npc/waterskin.png}}
+  npc/flour_sack:            # tied linen flour sack, wheat-ear mark
+    type: model
+    model: npc/flour_sack
+    textures: {"0": {png: item/npc/flour_sack.png}}
+  npc/wildflower_bunch:            # hand-tied bunch of field flowers
+    type: model
+    model: npc/wildflower_bunch
+    textures: {"0": {png: item/npc/wildflower_bunch.png}}
+  npc/winding_key:            # bronze winding key, butterfly bow, iron socket
+    type: model
+    model: npc/winding_key
+    textures: {"0": {png: item/npc/winding_key.png}}
+  npc/herb_bundle:            # drying herb bundle, twine, yellow flowers
+    type: model
+    model: npc/herb_bundle
+    textures: {"0": {png: item/npc/herb_bundle.png}}
+  npc/miner_pick:            # worn miner's pick, outward point, cyan chip
+    type: model
+    model: npc/miner_pick
+    textures: {"0": {png: item/npc/miner_pick.png}}
+  npc/strongbox:            # dark wood strongbox, bronze bands, gold padlock
+    type: model
+    model: npc/strongbox
+    textures: {"0": {png: item/npc/strongbox.png}}
+  npc/reed_pipes:            # five reed pipes bound with moss cord
+    type: model
+    model: npc/reed_pipes
+    textures: {"0": {png: item/npc/reed_pipes.png}}
+  npc/smith_hammer:            # forging hammer, steel head across, leather grip
+    type: model
+    model: npc/smith_hammer
+    textures: {"0": {png: item/npc/smith_hammer.png}}
+  npc/sheathed_sword:            # sword in leather scabbard, gold guard, bronze fittings
+    type: model
+    model: npc/sheathed_sword
+    textures: {"0": {png: item/npc/sheathed_sword.png}}

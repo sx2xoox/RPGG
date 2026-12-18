@@ -82,8 +82,19 @@ final class Pregen {
 
     /** Starts (replacing any current job) the job described by {@code spec}. */
     void start(String spec, CommandSender by) {
+        // planning a region job tests every chunk of the bounds against the raster (tens of millions of lookups) — that
+        // stalled the main thread past the 10 s watchdog, so plan off-thread (the planner reads only immutable data)
         stop(false);
-        this.chunks = planner.plan(spec);
+        msg(by, "pregen " + spec + ": planning…");
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            long[] planned = planner.plan(spec);
+            Bukkit.getScheduler().runTask(plugin, () -> begin(spec, planned, by));
+        });
+    }
+
+    private void begin(String spec, long[] planned, CommandSender by) {
+        stop(false);
+        this.chunks = planned;
         this.spec = spec;
         this.cursor = 0;
         this.done.set(0);

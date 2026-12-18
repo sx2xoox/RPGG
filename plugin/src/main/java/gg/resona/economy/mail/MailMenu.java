@@ -14,6 +14,7 @@ import gg.resona.economy.mail.MailRepository.Kind;
 import gg.resona.economy.mail.MailRepository.Mail;
 import gg.resona.item.ItemService;
 import gg.resona.ui.menu.Button;
+import gg.resona.ui.menu.IconState;
 import gg.resona.ui.menu.ClickContext;
 import gg.resona.ui.menu.Menu;
 import net.kyori.adventure.text.Component;
@@ -219,6 +220,10 @@ public final class MailMenu extends Menu {
                 for (Mail m : mails) if (m.hasContent()) t.add(MailService.Target.all(m.id()));
                 claim(ctx, t);
             }));
+        } else {
+            // the seat stays explained: a grey "claim all" instead of an empty well (ART §17.1, §17.3)
+            set(CLAIM_ALL, Button.display(IconState.dim(Ui.icon("gui/mail/claim_all", Material.CHEST,
+                    Ui.line("economy.mail.claim_all.none_name"), List.of(Ui.line("economy.mail.claim_all.none_lore"))))));
         }
         int pages = pages();
         if (page > 0) {

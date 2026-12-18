@@ -11,6 +11,7 @@ import gg.resona.social.common.Names;
 import gg.resona.social.common.SocialContext;
 import gg.resona.social.common.SocialPrefs;
 import gg.resona.ui.menu.Button;
+import gg.resona.ui.menu.IconState;
 import gg.resona.ui.menu.ClickContext;
 import gg.resona.ui.menu.Menu;
 import gg.resona.ui.screen.Art;
@@ -67,7 +68,7 @@ public final class PartyMenu extends Menu {
         for (int i = 0; i < MEMBER.length; i++) {
             if (i >= max) break;
             if (i < order.size()) memberSlot(i, order.get(i), party, leader);
-            else set(MEMBER[i], Button.display(Icons.icon("gui/slot_locked", Material.GRAY_STAINED_GLASS_PANE,
+            else set(MEMBER[i], Button.display(Icons.icon("gui/slot_member", Material.GRAY_STAINED_GLASS_PANE,
                     Messages.item("social.party.menu.empty_slot"), List.of(Messages.item("social.party.menu.empty_slot_hint")))));
         }
 
@@ -83,10 +84,10 @@ public final class PartyMenu extends Menu {
             boolean listed = party != null && party.listed();
             Component state = listed ? Messages.item("social.party.menu.listing_on", Text.ph("goal", goalName(party.goal())))
                     : Messages.item(party == null ? "social.party.menu.listing_solo" : "social.party.menu.listing_off");
-            set(31, Button.of(Icons.icon("gui/info", Material.OAK_SIGN, Messages.item("social.party.menu.listing"),
+            set(31, Button.of(Icons.icon("gui/market/my_listings", Material.OAK_SIGN, Messages.item("social.party.menu.listing"),
                     List.of(state, Messages.item("social.party.menu.listing_lore")), listed), c -> listingChoice(party)));
         } else {
-            set(31, Button.display(Icons.icon("gui/info", Material.OAK_SIGN, Messages.item("social.party.menu.listing"),
+            set(31, Button.display(Icons.icon("gui/market/my_listings", Material.OAK_SIGN, Messages.item("social.party.menu.listing"),
                     List.of(Messages.item("social.party.menu.listing_leader_only")))));
         }
         // 33 board
@@ -96,7 +97,7 @@ public final class PartyMenu extends Menu {
         // 38 party chat
         ChatChannel cur = social.chat().channel(viewer);
         boolean inParty = party != null;
-        set(38, Button.of(Icons.icon("gui/feature/mail", Material.PAPER, Messages.item("social.party.menu.chat"),
+        set(38, Button.of(Icons.icon("gui/achievement/talk", Material.PAPER, Messages.item("social.party.menu.chat"),
                 List.of(Messages.item(cur == ChatChannel.PARTY ? "social.party.menu.chat_on" : "social.party.menu.chat_off"),
                         Messages.item("social.party.menu.chat_lore")), cur == ChatChannel.PARTY), c -> {
             if (!inParty) {
@@ -126,6 +127,10 @@ public final class PartyMenu extends Menu {
             set(42, Button.of(Icons.icon("gui/cancel", Material.BARRIER,
                     Messages.item(lead ? "social.party.menu.disband" : "social.party.menu.leave"),
                     List.of(Messages.item(lead ? "social.party.menu.disband_lore" : "social.party.menu.leave_lore"))), c -> leaveConfirm(lead)));
+        } else {
+            // the seat stays explained: grey "leave" with the reason (ART §17.1, §17.3)
+            set(42, Button.display(IconState.dim(Icons.icon("gui/cancel", Material.BARRIER, Messages.item("social.party.menu.leave_none"),
+                    List.of(Messages.item("social.party.menu.leave_none_lore"))))));
         }
         set(45, Button.of(Icons.icon(back == null ? "gui/close" : "gui/back", Material.ARROW,
                 Messages.item(back == null ? "social.common.close" : "social.common.back"), List.of()), c -> {

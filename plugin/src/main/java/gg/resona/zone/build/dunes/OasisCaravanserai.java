@@ -45,7 +45,7 @@ public final class OasisCaravanserai implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     @Override
@@ -645,13 +645,28 @@ public final class OasisCaravanserai implements SitePlanner {
                 }
             }
         }
-        for (int y = G; y <= G + 2; y++) plan.set(CX, y, CZ, y == G + 2 ? CUT.block() : CHISEL.block());
-        for (Dir d : Dir.values()) {
-            plan.set(CX + d.dx, G + 3, CZ + d.dz, CUT.stairs(d.opposite(), true));
-            Dir s = d.cw(1);
-            plan.set(CX + d.dx + s.dx, G + 3, CZ + d.dz + s.dz, CUT.slab(true));
+        // upper bowl (client v3: a flat 3×3 cap read as a table): a stepped 5-wide octagonal bowl on the column — its
+        // underside flares out in upside-down stairs, a low slab rim holds a ring of water round a lantern finial
+        for (int y = G; y <= G + 1; y++) plan.set(CX, y, CZ, CHISEL.block());
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                int ax = Math.abs(dx), az = Math.abs(dz);
+                if (ax == 2 && az == 2) continue;
+                int x = CX + dx, z = CZ + dz;
+                if (ax <= 1 && az <= 1) {
+                    plan.set(x, G + 2, z, CUT.block());
+                    if (ax == 0 && az == 0) continue;
+                    plan.set(x, G + 3, z, BlockSpec.of("WATER", "level=0"));
+                } else {
+                    Dir out = ax == 2 ? (dx > 0 ? Dir.EAST : Dir.WEST) : (dz > 0 ? Dir.SOUTH : Dir.NORTH);
+                    plan.set(x, G + 2, z, ax + az == 2 ? CUT.stairs(out.opposite(), true) : CUT.slab(true));
+                    plan.set(x, G + 3, z, SMOOTH.slab(false));
+                }
+            }
         }
-        plan.set(CX, G + 3, CZ, BlockSpec.of("WATER", "level=0"));
+        plan.set(CX, G + 3, CZ, CHISEL.block());
+        plan.set(CX, G + 4, CZ, BlockSpec.of("SANDSTONE_WALL"));
+        plan.set(CX, G + 5, CZ, BlockSpec.of("LANTERN", "hanging=false"));
         // four planted quadrants: raised beds with a palm, ferns and cactus flowers, benches facing the basin
         for (int qx : new int[]{-1, 1}) {
             for (int qz : new int[]{-1, 1}) {

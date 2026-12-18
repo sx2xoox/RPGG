@@ -22,7 +22,7 @@ lashing_snare:
   actions:
     - type: damage
       area: {shape: cone, radius: 7, angle: 100, max: 5}
-      coefficient: {base: 3.3, per_rank: 0.12}
+      coefficient: {base: 3.1, per_rank: 0.12}
       hit: {particle: crit, count: 6}
     - type: status
       area: {shape: cone, radius: 7, angle: 100, max: 5}
@@ -41,7 +41,7 @@ lashing_snare:
       actions:
         - type: damage
           area: {shape: cone, radius: 6, angle: 110, max: 5}
-          coefficient: {base: 3.0, per_rank: 0.11}
+          coefficient: {base: 2.8, per_rank: 0.11}
           hit: {particle: sweep_attack, count: 1}
         - {type: pull, area: {shape: cone, radius: 6, angle: 110, max: 5}, toward: caster, strength: 1.2, vertical: 0.15}
         - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bind, duration: 1}
@@ -54,9 +54,7 @@ tether:
   spec: binder
   name: 목줄 걸기
   description:
-    - 적 하나의 목에 채찍을 걸어 둔다. 하나만 유지된다.
-    - 5초 동안 그 적 둘레의 적이 매초 피해를 입고 그 적 쪽으로 끌려간다.
-    - 묶인 적은 더 큰 피해를 입는다.
+    - 적 하나의 목에 채찍을 건다. 5초 동안 그 둘레의 적이 매초 맞으며 그쪽으로 끌려가고, 묶인 적은 더 맞는다. 하나만 유지된다.
   # 장판이 땅이 아니라 적에게 붙어 다닌다(zone at: primary, follow). 가두리(땅에 고정)와 다른 점이다.
   # 매초 끌기는 플레이어를 건드리지 않는다(players: false). 5초 동안 매초 끌리면 PvP 에서 빠져나갈 수 없다.
   # 결박은 1.5초뿐이라(점감이면 더 짧다) 묶인 적 가산은 보통 첫 한두 번에만 들어간다.
@@ -72,7 +70,7 @@ tether:
   actions:
     - type: damage
       target: primary
-      coefficient: {base: 1.2, per_rank: 0.1}
+      coefficient: {base: 0.8, per_rank: 0.05}
       hit: {particle: crit, count: 8}
     - type: zone
       at: primary
@@ -84,7 +82,7 @@ tether:
       ring: {particle: dust, color: legendary, size: 1.1, y: 0.2}
       actions:
         - type: damage
-          coefficient: {base: 1.0, per_rank: 0.03}
+          coefficient: {base: 1.3, per_rank: 0.03}
           hit: {particle: crit, count: 3}
         - type: damage
           when: {status: bind, of: target}
@@ -96,13 +94,11 @@ tether:
   by_weapon:
     chain_sickle:
       description:
-        - 적 하나에 사슬낫을 박고 앞으로 끌어온다. 하나만 유지된다.
-        - 5초 동안 그 적 둘레의 적이 매초 피해를 입고 그 적 쪽으로 끌려간다.
-        - 묶인 적은 더 큰 피해를 입는다. 박힌 적은 출혈한다.
+        - 적 하나에 사슬낫을 박아 끌어오고 출혈시킨다. 5초 동안 그 둘레의 적이 매초 맞으며 그쪽으로 끌려가고, 묶인 적은 더 맞는다. 하나만 유지된다.
       actions:
         - type: damage
           target: primary
-          coefficient: {base: 1.2, per_rank: 0.1}
+          coefficient: {base: 0.8, per_rank: 0.05}
           hit: {particle: sweep_attack, count: 1}
         - {type: pull, target: primary, toward: caster, strength: 1.3, vertical: 0.2}
         - {type: status, target: primary, effect: bleed, duration: 5}
@@ -116,7 +112,7 @@ tether:
           ring: {particle: dust, color: physical, size: 1.1, y: 0.2}
           actions:
             - type: damage
-              coefficient: {base: 1.0, per_rank: 0.03}
+              coefficient: {base: 1.3, per_rank: 0.03}
               hit: {particle: crit, count: 3}
             - type: damage
               when: {status: bind, of: target}
@@ -131,9 +127,7 @@ cinch:
   spec: binder
   name: 조이기
   description:
-    - 지정한 곳에 채찍 고리를 던져 조인다.
-    - 잠시 뒤 고리 안의 적이 피해를 입고 가운데로 당겨진다.
-    - 묶인 적은 결박이 끊어지며 더 큰 피해를 입고 약해진다.
+    - 채찍 고리로 지정한 곳을 조여 안의 적을 가운데로 끌어온다. 묶여 있던 적은 결박이 끊기며 크게 맞고 약해진다.
   material: iron_bars
   level: 60
   cost: [20, 19, 18, 17, 16]
@@ -151,12 +145,12 @@ cinch:
       actions:
         - type: damage
           area: {radius: 5}
-          coefficient: {base: 5.0, per_rank: 0.06}
+          coefficient: {base: 4.1, per_rank: 0.06}
           hit: {particle: crit, count: 10}
         - type: damage                               # 결박 연계: 판정이 결박 해제보다 먼저다
           area: {radius: 5}
           when: {status: bind, of: target}
-          coefficient: {base: 2.4, per_rank: 0.05}
+          coefficient: {base: 2.0, per_rank: 0.05}
           hit: {particle: sweep_attack, count: 2}
         - type: status
           area: {radius: 5}
@@ -186,12 +180,12 @@ cinch:
           actions:
             - type: damage
               area: {radius: 4.5, at: caster}
-              coefficient: {base: 5.0, per_rank: 0.06}
+              coefficient: {base: 4.1, per_rank: 0.06}
               hit: {particle: sweep_attack, count: 1}
             - type: damage
               area: {radius: 4.5, at: caster}
               when: {status: bind, of: target}
-              coefficient: {base: 2.4, per_rank: 0.05}
+              coefficient: {base: 2.0, per_rank: 0.05}
               hit: {particle: sweep_attack, count: 2}
             - type: status
               area: {radius: 4.5, at: caster}
@@ -224,7 +218,7 @@ lightning_lash:
   actions:
     - type: damage
       area: {shape: line, length: 11, width: 1.2, max: 1}
-      coefficient: {base: 2.3, per_rank: 0.02}
+      coefficient: {base: 2.2, per_rank: 0.02}
       element: lightning
       hit: {particle: electric_spark, count: 10}
     - {type: status, area: {shape: line, length: 11, width: 1.2, max: 1}, effect: shock, duration: 5}
@@ -232,7 +226,7 @@ lightning_lash:
       area: {shape: circle, radius: 1.6, offset: 9.5, max: 1}
       coefficient: {base: 1.4, per_rank: 0.02}
       element: lightning
-      hit: {particle: sonic_boom, count: 1}
+      hit: {particle: flash, color: lightning, count: 1}
     - {type: particles, particle: dust, color: lightning, size: 1.0, shape: line, length: 11, points: 30, y: 1.2}
     - {type: particles, particle: electric_spark, shape: line, length: 11, points: 16, y: 1.2}
     - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.8, pitch: 1.6}
@@ -250,6 +244,10 @@ lightning_lash:
           element: lightning
           hit: {particle: electric_spark, count: 10}
         - {type: status, target: primary, effect: shock, duration: 5}
+        # 던진 사슬(쇳빛) 위로 번개가 타고 간다. 끌기 전에 그려야 끈이 적이 서 있던 자리까지 닿는다.
+        - {type: particles, particle: dust, color: muted, size: 0.8, shape: link, y: 1.2}
+        - {type: particles, particle: dust, color: lightning, size: 0.6, shape: link, spread: 0.35, y: 1.2}
+        - {type: particles, particle: electric_spark, shape: link, spread: 0.2, y: 1.2}
         - {type: pull, target: primary, toward: caster, strength: 1.0, vertical: 0.15}
         - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.0, pitch: 1.2, at: primary}
         - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.7, pitch: 1.6, at: primary}
@@ -310,9 +308,9 @@ finisher:
   actions:
     - type: damage
       area: {shape: circle, radius: 1.6, offset: 6, max: 1}
-      coefficient: {base: 4.6, per_rank: 0.02}
+      coefficient: {base: 5.0, per_rank: 0.02}
       element: lightning
-      hit: {particle: sonic_boom, count: 1}
+      hit: {particle: flash, color: lightning, count: 1}
     - type: damage
       area: {shape: circle, radius: 1.6, offset: 6, max: 1}
       when: {status: shock, of: target}
@@ -359,9 +357,8 @@ first_crack:
   class: lasher
   name: 금 가는 소리
   description:
-    - 머리 위에서 커다란 채찍을 터뜨려 앞으로 16칸을 쩍 갈라 놓는다.
-    - 줄 위의 적은 번개 피해를 입고 감전되어 묶인다. 끝에 걸린 적은 더 아프다.
-    - 잠시 뒤 소리가 되돌아와 묶인 적을 다시 때린다. 종이 깨질 때 난 소리가 이랬다고들 한다.
+    - 채찍을 터뜨려 앞으로 16칸을 가르고, 맞은 적을 감전시켜 묶는다. 잠시 뒤 소리가 돌아와 묶인 적을 다시 때린다.
+    - 종에 금이 가던 소리가 이랬다고 한다.
   material: end_rod
   level: 50
   cost: [50, 48, 47, 45, 44]
@@ -388,11 +385,13 @@ first_crack:
       area: {shape: circle, radius: 3.5, offset: 14, max: 6}
       coefficient: {base: 2.6, per_rank: 0.2}
       element: lightning
-      hit: {particle: sonic_boom, count: 1}
+      hit: {particle: flash, color: holy, count: 1}
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: shock, duration: 5, stacks: 2}
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: bind, duration: 1.5}
-    - {type: particles, particle: dust, color: legendary, size: 1.8, shape: line, length: 16, points: 48, y: 0.2}
-    - {type: particles, particle: sonic_boom, shape: line, length: 15, points: 5, y: 1.4}
+    # 땅에 남는 금: 흰 심(holy) 위에 호박 테. 3인칭 뒤에서도 바닥 줄로 읽히게 굵고 촘촘하게 깐다.
+    - {type: particles, particle: dust, color: legendary, size: 2.2, shape: line, length: 16, points: 64, y: 0.15}
+    - {type: particles, particle: dust, color: holy, size: 1.4, shape: line, length: 16, points: 64, y: 0.2}
+    - {type: particles, particle: flash, color: holy, shape: line, length: 15, points: 4, y: 1.0}
     - {type: particles, particle: electric_spark, shape: line, length: 16, points: 40, spread: 0.6, y: 1.0}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 1.0, pitch: 1.4}
     - {type: sound, sound: block.glass.break, volume: 1.2, pitch: 0.5}
@@ -411,9 +410,8 @@ first_crack:
   by_weapon:
     chain_sickle:
       description:
-        - 사슬낫을 머리 위로 크게 돌리다 내던져 둘레 9칸의 적을 모두 끌어당긴다.
-        - 끌려온 적은 번개를 실은 낫에 두 번 베인다. 깊게 출혈하고 감전된다.
-        - 종이 깨질 때 난 소리가 이랬다고들 한다.
+        - 사슬낫을 돌리다 던져 9칸 안의 적을 끌어온다. 끌려온 적은 낫에 두 번 베여 깊게 출혈하고 감전된다.
+        - 종에 금이 가던 소리가 이랬다고 한다.
       aim: self
       actions:
         - type: show

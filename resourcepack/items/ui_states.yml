@@ -9,3 +9,7 @@ dim:
   - "gui/feature/*"
   - "gui/arrow_prev"
   - "gui/arrow_next"
+  - "gui/mail/claim_all"
+  - "gui/journal/tab_*"
+  - "gui/cancel"
+  - "gui/achievement/*"

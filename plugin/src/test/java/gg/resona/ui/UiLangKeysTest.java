@@ -69,12 +69,19 @@ class UiLangKeysTest {
         for (SheetLines.Group g : SheetLines.Group.values()) used.add("ui.character.group." + g.id());
         for (String s : List.of("damage_numbers", "low_health", "compact_hud", "tracker", "hud_scale", "text_hud",
                 "tutorial_tips", "tutorial_guidance", "chat_channel", "party_invites", "trade_requests", "social_more",
-                "ui_volume", "welcome", "menu_key", "join_notices")) {
+                "ui_volume", "welcome", "menu_key", "join_notices", "dialogue_speed", "dialogue_mode",
+                "dialogue_hold_chat", "dialogue_mouse_hints", "dialogue_tick_sound")) {
             used.add("ui.settings.entry." + s + ".name");
             used.add("ui.settings.entry." + s + ".lore");
         }
         for (String s : List.of("toggle", "cycle", "open")) used.add("ui.settings.hint." + s);
         for (String s : List.of("normal", "compact")) used.add("ui.settings.value.scale." + s);
+        for (gg.resona.hud.dialogue.DialogueSettings.Speed v : gg.resona.hud.dialogue.DialogueSettings.Speed.values()) {
+            used.add("ui.settings.value.dialogue_speed." + v.name().toLowerCase(java.util.Locale.ROOT));
+        }
+        for (gg.resona.hud.dialogue.DialogueSettings.Mode v : gg.resona.hud.dialogue.DialogueSettings.Mode.values()) {
+            used.add("ui.settings.value.dialogue_mode." + v.name().toLowerCase(java.util.Locale.ROOT));
+        }
         for (String u : List.of("moments", "minutes", "hours", "days", "months", "long")) used.add("ui.join.ago." + u);
         for (String k : List.of("stat", "weapon")) used.add("ui.character.line." + k);
         for (String fx : List.of("crit_chance", "capped", "crit_damage", "attack_speed", "penetration", "life_steal",

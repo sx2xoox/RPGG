@@ -3,6 +3,7 @@ package gg.resona.combat.status;
 import gg.resona.combat.Element;
 import gg.resona.core.content.ContentContext;
 import gg.resona.core.text.Messages;
+import org.bukkit.Color;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -17,11 +18,22 @@ import java.util.Locale;
  * @param durationTicks default duration when the caller passes 0
  * @param maxDurationTicks cap for EXTEND and for every application
  * @param convertAt     when stacks reach this value the effect is replaced by {@code convertInto} (0 = never)
+ * @param ringColor     colour of a dust coil wound round the holder's ankles on every pulse ({@code ring: "#rrggbb"}),
+ *                      for a hold that should read on the body rather than as a mark over the head; null = none
  */
 public record StatusEffectDef(String id, StatusMechanic mechanic, boolean harmful, String icon, int maxStacks,
                               int tickInterval, int durationTicks, int maxDurationTicks, RefreshRule refresh,
                               double magnitude, Element element, boolean cleansable, boolean persist,
-                              Particle particle, int convertAt, String convertInto, int convertDurationTicks) {
+                              Particle particle, int convertAt, String convertInto, int convertDurationTicks,
+                              Color ringColor) {
+
+    public StatusEffectDef(String id, StatusMechanic mechanic, boolean harmful, String icon, int maxStacks,
+                           int tickInterval, int durationTicks, int maxDurationTicks, RefreshRule refresh,
+                           double magnitude, Element element, boolean cleansable, boolean persist,
+                           Particle particle, int convertAt, String convertInto, int convertDurationTicks) {
+        this(id, mechanic, harmful, icon, maxStacks, tickInterval, durationTicks, maxDurationTicks, refresh, magnitude,
+                element, cleansable, persist, particle, convertAt, convertInto, convertDurationTicks, null);
+    }
 
     public String nameKey() {
         return "combat.effect." + id + ".name";
@@ -81,6 +93,13 @@ public record StatusEffectDef(String id, StatusMechanic mechanic, boolean harmfu
                 ctx.error(s, "particle", "unknown particle '" + rawParticle + "'");
             }
         }
+        Color ringColor = null;
+        String rawRing = s.getString("ring");
+        if (rawRing != null) {
+            String hex = rawRing.trim();
+            if (hex.matches("#[0-9A-Fa-f]{6}")) ringColor = Color.fromRGB(Integer.parseInt(hex.substring(1), 16));
+            else ctx.error(s, "ring", "expected a colour like \"#c8873a\", got '" + rawRing + "'");
+        }
         int convertAt = 0;
         String convertInto = null;
         int convertDuration = 0;
@@ -102,7 +121,7 @@ public record StatusEffectDef(String id, StatusMechanic mechanic, boolean harmfu
             ctx.warn(s, "mechanic", "missing lang key combat.effect." + id + ".name");
         }
         return new StatusEffectDef(id, mech, harmful, icon, maxStacks, interval, duration, maxDuration, refresh,
-                magnitude, element, cleansable, persist, particle, convertAt, convertInto, convertDuration);
+                magnitude, element, cleansable, persist, particle, convertAt, convertInto, convertDuration, ringColor);
     }
 
     private static int seconds(ConfigurationSection s, String key, double def, ContentContext ctx) {

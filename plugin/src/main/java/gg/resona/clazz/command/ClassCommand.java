@@ -335,37 +335,64 @@ public final class ClassCommand {
         return 1;
     }
 
+    /** One simulation at a time: it runs off the main thread and takes several seconds. */
+    private final java.util.concurrent.atomic.AtomicBoolean simulating = new java.util.concurrent.atomic.AtomicBoolean();
+
     /**
      * Runs the balance simulation for one build (planned talents, automatic skill bar, level-appropriate rare
-     * gear) against 1 and 5 same-level monsters and prints the damage per second and the top sources.
+     * gear) against 1 and 5 same-level monsters and prints the damage per second and the top sources. The
+     * talent planner runs hundreds of trial fights, so the work happens on an async thread (the simulator and
+     * planner are pure) and only the replies come back to the main thread.
      */
     private int simulate(CommandContext<CommandSourceStack> ctx) {
         CommandSender to = ctx.getSource().getSender();
         String cid = StringArgumentType.getString(ctx, "class").toLowerCase(Locale.ROOT);
-        String spec = StringArgumentType.getString(ctx, "spec").toLowerCase(Locale.ROOT);
+        String specArg = StringArgumentType.getString(ctx, "spec").toLowerCase(Locale.ROOT);
         int level = IntegerArgumentType.getInteger(ctx, "level");
         ClassDef c = classes.find(cid).orElse(null);
         if (c == null) {
             Messages.send(to, "clazz.cmd.unknown_class", Text.ph("class", cid));
             return 0;
         }
-        if (spec.equals("none")) spec = null;
-        else if (!c.specs().containsKey(spec)) {
+        String spec = specArg.equals("none") ? null : specArg;
+        if (spec != null && !c.specs().containsKey(spec)) {
             Messages.send(to, "clazz.cmd.unknown_spec", Text.ph("spec", spec));
+            return 0;
+        }
+        if (!simulating.compareAndSet(false, true)) {
+            Messages.send(to, "clazz.cmd.simulate_busy");
             return 0;
         }
         DpsSimulator sim = simulator.get();
         WeaponFamily w = c.defaultWeapon();
         DpsSimulator.Gear g = gear.apply(c, level);
-        for (DpsSimulator.Scenario sc : List.of(DpsSimulator.Scenario.SINGLE, DpsSimulator.Scenario.AREA)) {
-            Map<String, Integer> ranks = TalentPlanner.plan(sim, c, w, spec, level, g, talents.all(), talents.rules(), sc);
-            DpsSimulator.Result r = sim.run(new DpsSimulator.Build(c, w, spec, level, g, ranks, null), sc);
-            Messages.send(to, "clazz.cmd.simulate_head", Text.ph("class", c.id()), Text.ph("spec", spec == null ? "-" : spec),
-                    Text.ph("level", level), Text.ph("targets", sc.targets()), Text.ph("dps", Math.round(r.dps())));
-            r.bySource().entrySet().stream().sorted(Map.Entry.<String, Double>comparingByValue().reversed()).limit(6)
-                    .forEach(e -> Messages.send(to, "clazz.cmd.simulate_line", Text.ph("source", e.getKey()),
-                            Text.ph("share", Math.round(e.getValue() / Math.max(1e-9, r.dps() * r.seconds()) * 100))));
-        }
+        List<gg.resona.clazz.talent.TalentNode> nodes = List.copyOf(talents.all());
+        var rules = talents.rules();
+        Messages.send(to, "clazz.cmd.simulate_running");
+        org.bukkit.Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            List<DpsSimulator.Result> results = new java.util.ArrayList<>();
+            try {
+                for (DpsSimulator.Scenario sc : List.of(DpsSimulator.Scenario.SINGLE, DpsSimulator.Scenario.AREA)) {
+                    Map<String, Integer> ranks = TalentPlanner.plan(sim, c, w, spec, level, g, nodes, rules, sc);
+                    results.add(sim.run(new DpsSimulator.Build(c, w, spec, level, g, ranks, null), sc));
+                }
+            } catch (RuntimeException e) {
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "rpgclass simulate failed", e);
+            } finally {
+                simulating.set(false);
+            }
+            org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> {
+                List<DpsSimulator.Scenario> order = List.of(DpsSimulator.Scenario.SINGLE, DpsSimulator.Scenario.AREA);
+                for (int i = 0; i < results.size(); i++) {
+                    DpsSimulator.Result r = results.get(i);
+                    Messages.send(to, "clazz.cmd.simulate_head", Text.ph("class", c.id()), Text.ph("spec", spec == null ? "-" : spec),
+                            Text.ph("level", level), Text.ph("targets", order.get(i).targets()), Text.ph("dps", Math.round(r.dps())));
+                    r.bySource().entrySet().stream().sorted(Map.Entry.<String, Double>comparingByValue().reversed()).limit(6)
+                            .forEach(e -> Messages.send(to, "clazz.cmd.simulate_line", Text.ph("source", e.getKey()),
+                                    Text.ph("share", Math.round(e.getValue() / Math.max(1e-9, r.dps() * r.seconds()) * 100))));
+                }
+            });
+        });
         return 1;
     }
 }

@@ -108,8 +108,7 @@ def garon(sk):
     """50s ex-mercenary arms dealer: cropped dark hair, a cheek scar, indigo waistcoat under a leather apron,
     a bandaged right knee (the old wound)."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="dark", eyes="narrow", brows="heavy", mouth="flat", age=1, hair="hair_dark",
-           scar=[(6, 3), (6, 5)])
+    W.face(sk, iris="dark", eyes="narrow", brows="heavy", mouth="line", mouth_x=1, age=1, hair="hair_dark", nose="broad", scar=[(6, 3), (6, 5)])
     W.ears(sk)
     W.hair(sk, "crop", "hair_dark")
     W.beard(sk, "stubble")
@@ -172,7 +171,7 @@ def pio(sk):
     """20s apprentice alchemist: untidy brown hair, round bronze spectacles, moss shirt, stained linen apron,
     three potion bottles on the belt."""
     W.body(sk, "skin_d")
-    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="small", hair="hair_brown")
+    W.face(sk, iris="brown", eyes="open", brows="worried", mouth="small", mouth_x=-1, hair="hair_brown", nose="long", brow_lift=True)
     W.ears(sk)
     W.hair(sk, "messy", "hair_brown")
     W.spectacles(sk, rim=("bronze", 3))
@@ -192,7 +191,7 @@ def ben(sk):
     """60s retired boatswain: grey receding hair and walrus moustache, ochre shirt with an anchor tattoo on the
     right forearm, red neckerchief, indigo apron."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="blue", eyes="narrow", brows="heavy", mouth="none", age=2, hair="hair_grey")
+    W.face(sk, iris="blue", eyes="narrow", brows="heavy", mouth="none", age=2, hair="hair_grey", look=-1)
     W.ears(sk)
     W.hair(sk, "receding", "hair_grey")
     W.beard(sk, "walrus", "hair_grey", base=2)
@@ -210,7 +209,7 @@ def ben(sk):
 def rahim(sk):
     """50s exchange keeper from the Glass Dunes: full black beard, linen tunic, indigo apron, wide gold sash belt."""
     W.body(sk, "skin_e")
-    W.face(sk, iris="dark", eyes="open", brows="arched", mouth="none", age=1, hair="hair_dark")
+    W.face(sk, iris="dark", eyes="open", brows="arched", mouth="none", age=1, hair="hair_dark", look=1, brow_lift=True)
     W.ears(sk)
     W.hair(sk, "sidepart", "hair_dark")
     W.beard(sk, "full", "hair_dark")
@@ -227,7 +226,7 @@ def rahim(sk):
 def masa(sk):
     """50s grocer from a Fields farm: black bob, linen blouse with rolled sleeves, moss apron, ochre skirt."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="brown", eyes="narrow", brows="flat", mouth="smile", age=1, hair="hair_dark", lashes=True)
+    W.face(sk, iris="brown", eyes="narrow", brows="flat", mouth="smile", age=1, hair="hair_dark", lashes=True, nose="button")
     W.ears(sk)
     W.hair(sk, "bob", "hair_dark")
     W.skirt(sk, "dye_ochre", 2, rows=10)
@@ -242,8 +241,7 @@ def masa(sk):
 def cecil(sk):
     """30s banker: black hair in a tight bun, indigo knee coat with gold front line and buttons, high linen collar."""
     W.body(sk, "skin_e")
-    W.face(sk, iris="dark", eyes="open", brows="thin", mouth="flat", hair="hair_dark", lashes=True,
-           lips=("cloth", 1))
+    W.face(sk, iris="dark", eyes="open", brows="thin", mouth="line", hair="hair_dark", lashes=True, lips=("cloth", 1), nose="long", brow_lift=True)
     W.ears(sk)
     W.hair(sk, "updo", "hair_dark")
     W.trousers(sk, "dye_slate", 1)
@@ -260,7 +258,7 @@ def cecil(sk):
 def orban(sk):
     """60s blacksmith: black beard, soot on bare forearms, heavy leather apron from chest to knee, thick gloves."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="brown", eyes="narrow", brows="heavy", mouth="none", age=2, hair="hair_dark")
+    W.face(sk, iris="brown", eyes="narrow", brows="heavy", mouth="none", age=2, hair="hair_dark", nose="broad")
     W.ears(sk)
     W.hair(sk, "crop", "hair_dark")
     W.beard(sk, "full", "hair_dark", base=2)
@@ -278,7 +276,7 @@ def orban(sk):
 def felix(sk):
     """40s guild clerk: neat blond side part, indigo knee coat with gold front line, guild badge on the chest."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="blue", eyes="open", brows="flat", mouth="flat", age=1, hair="hair_blond")
+    W.face(sk, iris="blue", eyes="open", brows="flat", mouth="flat", lip=True, age=1, hair="hair_blond", nose="long")
     W.ears(sk)
     W.hair(sk, "sidepart", "hair_blond")
     W.trousers(sk, "dye_slate", 2)
@@ -295,7 +293,7 @@ def felix(sk):
 def nuri(sk):
     """20s quest-board keeper from a fishing family: brown braid, slate knee coat with gold line, satchel of notices."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="small", hair="hair_brown", freckles=True)
+    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="flat", mouth_x=1, lip=True, hair="hair_brown", freckles=True, nose="button")
     W.ears(sk)
     W.hair(sk, "braid", "hair_brown")
     W.trousers(sk, "dye_indigo", 1)
@@ -315,7 +313,7 @@ def ivan(sk):
     """40s drill instructor (all classes): grey crew cut, left ear half gone, padded slate gambeson with a leather
     shoulder plate, gold training sash (all classes)."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="grey", eyes="narrow", brows="frown", mouth="flat", age=1, hair="hair_grey")
+    W.face(sk, iris="grey", eyes="narrow", brows="frown", mouth="line", age=1, hair="hair_grey", nose="broad")
     W.ears(sk, cut_left=True)
     W.hair(sk, "crop", "hair_grey", base=1)
     W.trousers(sk, "dye_slate", 1)
@@ -330,24 +328,49 @@ def ivan(sk):
 
 @npc("zaha", "slim", "lumen_harbor", "rift")
 def zaha(sk):
-    """30s rift warden, back alone from the rift: deep ink hood and knee coat edged 2 px in vio.3."""
+    """30s rift warden, back alone from the rift. Reads as a warden, not a cultist (critic1: the near-black robe with
+    wide violet panels and reddish eyes read as an enemy): a weathered slate travelling hood and knee coat closed
+    by a wrap lapel, one 2 px vio.3 edge down the lapel and round the hem (§3.3), a warm leather belt and bag,
+    dark eyes with whites, the fringe showing under the hood. The RESONA lantern is her hand item."""
     W.body(sk, "skin_e")
-    W.face(sk, iris="amber", eyes="open", brows="flat", mouth="flat", hair="hair_dark", lashes=True)
+    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="small", hair="hair_dark", lashes=True,
+           brow_lift=True)
     W.ears(sk)
     W.hair(sk, "long", "hair_dark", hat=False)
-    W.trousers(sk, "ink", 3)
-    W.boots(sk, "ink", height=4, tone=2)
-    W.shirt(sk, "ink", 4, sleeve="long", neck="round")
-    W.coat(sk, "ink", 3, to_leg=7, edge=("vio", 3), edge_w=2, cuff=None, sleeve_rows=9)
-    W.hood(sk, "ink", 3, inner=("ink", 1))
-    W.belt(sk, "ink", row=8, tone=1, buckle=("steel", 2))
+    W.trousers(sk, "dye_slate", 1)
+    W.boots(sk, "leather", height=4, tone=1, cuff=("leather", 2))
+    W.shirt(sk, "dye_linen", 2, sleeve="long", neck="round")
+    W.coat(sk, "dye_slate", 2, to_leg=7, cuff=("dye_slate", 1), sleeve_rows=9)
+    vio = sk.cell("vio", 3, "coat_edge")
+    lin = sk.cell("dye_slate", 1, "coat_in", True)
+    # wrap lapel: the right panel overlaps the left; its 2 px edge runs from the collar down to the hem
+    for y in range(0, 12):
+        for x in (4, 5):
+            sk.fset("jacket", "front", x, y, vio)
+        sk.fset("jacket", "front", 3, y, lin if y else None)
+    # the lapel line continues down the skirt on the left leg's inner front edge (2 px)
+    for y in range(0, 8):
+        sk.lset("lpants", "front", 2, y, vio)
+        sk.lset("lpants", "front", 3, y, vio)
+    # 2 px hem band all round the skirt (front, sides, back: readable from every side)
+    for leg in ("rpants", "lpants"):
+        for f in ("outer", "front", "back", "inner"):
+            for x in range(4):
+                for y in (6, 7):
+                    sk.lset(leg, f, x, y, vio)
+    W.hood(sk, "dye_slate", 3, inner=("dye_slate", 1))
+    # fringe under the hood: two locks of dark hair across the forehead
+    for x in (1, 2, 5):
+        sk.fset("head", "front", x, 2, sk.cell("hair_dark", 2, "hair", True))
+    W.belt(sk, "leather", row=8, tone=2, buckle=("bronze", 3))
+    W.pouch(sk, "leather", 2, side="right", row=9, w=2, h=2)
 
 
 @npc("mira", "slim", "lumen_harbor", "facility")
 def mira(sk):
     """50s lighthouse keeper: auburn hair tied low, indigo knee coat with gold line, a short slate sea cape."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="green", eyes="narrow", brows="arched", mouth="flat", age=2, hair="hair_auburn", lashes=True)
+    W.face(sk, iris="green", eyes="narrow", brows="arched", mouth="smile", age=2, hair="hair_auburn", lashes=True)
     W.ears(sk)
     W.hair(sk, "ponytail", "hair_auburn")
     W.trousers(sk, "dye_slate", 1)
@@ -400,7 +423,7 @@ def bao(sk):
 def esa(sk):
     """20s fisher: long blond hair under a straw hat, linen shirt, moss waistcoat, knee-high wading boots."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="blue", eyes="open", brows="thin", mouth="small", hair="hair_blond", lashes=True)
+    W.face(sk, iris="blue", eyes="open", brows="thin", mouth="small", hair="hair_blond", lashes=True, look=1)
     W.ears(sk)
     W.hair(sk, "long", "hair_blond", hat=False)
     W.hair_drape(sk, 3)
@@ -417,7 +440,7 @@ def esa(sk):
 def lu(sk):
     """8-year-old from the fish shop by the lighthouse: brown bob, freckles, indigo-striped shirt, short trousers."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="dark", eyes="open", brows="thin", mouth="smile", hair="hair_brown", freckles=True)
+    W.face(sk, iris="dark", eyes="tall", brows="thin", brow_row=2, mouth="grin", hair="hair_brown", freckles=True, nose="button")
     W.ears(sk)
     W.hair(sk, "bob", "hair_brown")
     W.trousers(sk, "dye_ochre", 2, short=True)
@@ -427,11 +450,11 @@ def lu(sk):
     W.belt(sk, "dye_indigo", row=11, tone=1)
 
 
-@npc("tobi", "wide", "lumen_harbor", "villager")
+@npc("tobi", "wide", "lumen_harbor", "villager", hat="npc/drover_hood")
 def tobi(sk):
     """30s carter, an innkeeper's son from the Fields: curly brown hair, ochre shirt, leather jerkin, red scarf."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="hazel", eyes="open", brows="flat", mouth="smile", hair="hair_brown")
+    W.face(sk, iris="hazel", eyes="open", brows="flat", mouth="grin", hair="hair_brown", nose="button")
     W.ears(sk)
     W.hair(sk, "curly", "hair_brown")
     W.beard(sk, "stubble")
@@ -449,7 +472,7 @@ def kasim(sk):
     """50s whip trainer, a caravan driver from the Dunes: black hair tied in a knot, goatee, leather vest over an
     ochre shirt, orange (lasher) sash."""
     W.body(sk, "skin_e")
-    W.face(sk, iris="amber", eyes="narrow", brows="frown", mouth="flat", age=1, hair="hair_dark")
+    W.face(sk, iris="brown", eyes="open", brows="heavy", mouth="flat", lip=True, age=1, hair="hair_dark", nose="broad", brow_lift=True)
     W.ears(sk)
     W.hair(sk, "tied", "hair_dark")
     W.beard(sk, "goatee", "hair_dark")
@@ -468,8 +491,7 @@ def haneui(sk):
     """30s dance teacher from the Fields festival village: black updo with a gold pin, linen wrap top,
     crimson (dancer) sash, wide moss trousers."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="dark", eyes="open", brows="arched", mouth="smile", hair="hair_dark", lashes=True,
-           lips=("cloth", 2))
+    W.face(sk, iris="dark", eyes="open", brows="arched", mouth="smile", hair="hair_dark", lashes=True, lips=("cloth", 2))
     W.ears(sk)
     W.hair(sk, "updo", "hair_dark")
     sk.fset("hat", "top", 1, 2, sk.cell("gold", 4, "pin", True))
@@ -500,7 +522,7 @@ def haneui(sk):
 def popo(sk):
     """10-year-old shepherd: auburn mop under a frayed straw hat, moss shirt, straw belt, short trousers."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="brown", eyes="open", brows="thin", mouth="smile", hair="hair_auburn", blush=True)
+    W.face(sk, iris="brown", eyes="tall", brows="thin", brow_row=2, mouth="grin", hair="hair_auburn", blush=True, nose="button")
     W.ears(sk)
     W.hair(sk, "messy", "hair_auburn", hat=False)
     W.trousers(sk, "dye_ochre", 1, short=True)
@@ -515,7 +537,7 @@ def popo(sk):
 def gord(sk):
     """50s miller: grey thinning hair, moustache, linen shirt with two scattered flour smudges, leather braces."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="hazel", eyes="narrow", brows="heavy", mouth="none", age=2, hair="hair_grey")
+    W.face(sk, iris="hazel", eyes="narrow", brows="worried", mouth="none", age=2, hair="hair_grey")
     W.ears(sk)
     W.hair(sk, "receding", "hair_grey", base=2)
     W.beard(sk, "moustache", "hair_grey")
@@ -533,7 +555,7 @@ def ona(sk):
     """60s wildflower pilgrim: long brown hair under a reed hat, hip-length linen pilgrim's smock tied with ochre,
     a moss shawl."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="green", eyes="narrow", brows="flat", mouth="flat", age=2, hair="hair_brown")
+    W.face(sk, iris="green", eyes="closed", brows="flat", mouth="smile", age=2, hair="hair_brown")
     W.ears(sk)
     W.hair(sk, "long", "hair_brown", hat=False)
     W.hair_drape(sk, 4)
@@ -553,7 +575,7 @@ def brita(sk):
     """50s village head and baker: grey updo, moss hip coat, ochre shawl, linen skirt dusted with flour,
     a knotted counting cord at the belt."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="brown", eyes="narrow", brows="flat", mouth="smile", age=2, hair="hair_grey", lashes=True)
+    W.face(sk, iris="brown", eyes="narrow", brows="flat", mouth="smirk", age=2, hair="hair_grey", lashes=True)
     W.ears(sk)
     W.hair(sk, "updo", "hair_grey", hat=False)
     W.skirt(sk, "dye_linen", 2, rows=10)
@@ -574,7 +596,7 @@ def dorka(sk):
     """60s logging-camp boss: short auburn crop going grey, rust shirt, leather vest, leather camp sash,
     heavy gloves and boots."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="hazel", eyes="narrow", brows="frown", mouth="flat", age=2, hair="hair_auburn")
+    W.face(sk, iris="hazel", eyes="narrow", brows="frown", mouth="frown", age=2, hair="hair_auburn")
     W.ears(sk)
     W.hair(sk, "short_f", "hair_auburn", base=1)
     W.trousers(sk, "dye_slate", 1)
@@ -587,7 +609,7 @@ def dorka(sk):
     W.gloves(sk, "leather", 2, rows=4)
 
 
-@npc("pippin", "wide", "rustwood", "villager")
+@npc("pippin", "wide", "rustwood", "villager", hat="npc/work_goggles")
 def pippin(sk):
     """40s clockmaker living in the woods: tousled blond hair, brass work goggles pushed up, linen shirt rolled,
     a dark leather work front (no straps on the back) and a tool belt."""
@@ -619,12 +641,12 @@ def pippin(sk):
 # linen, ochre, bronze; loose robes, waist cloths, head wraps, face cloths.
 
 
-@npc("ibra", "slim", "glass_dunes", "villager")
+@npc("ibra", "slim", "glass_dunes", "villager", hat="npc/head_wrap")
 def ibra(sk):
     """30s survey officer of the Glass Company: linen head wrap with an ochre band, loose linen tunic to the hip,
     indigo waist cloth, leather map satchel, dark ochre trousers."""
     W.body(sk, "skin_d")
-    W.face(sk, iris="dark", eyes="open", brows="flat", mouth="flat", hair="hair_dark", lashes=True)
+    W.face(sk, iris="dark", eyes="open", brows="flat", mouth="line", hair="hair_dark", lashes=True, look=1, brow_lift=True)
     W.ears(sk)
     W.hair(sk, "tied", "hair_dark", hat=False)
     W.head_wrap(sk, "dye_linen", 2, tail=True, band=("dye_ochre", 2))
@@ -643,7 +665,7 @@ def tali(sk):
     """Mid-teens desert guide, camel-driver family: indigo face cloth over nose and mouth, ochre tunic,
     linen waist cloth, leather boots."""
     W.body(sk, "skin_d")
-    W.face(sk, iris="amber", eyes="open", brows="flat", mouth="flat", hair="hair_dark")
+    W.face(sk, iris="amber", eyes="open", brows="frown", mouth="flat", hair="hair_dark", brow_lift=True)
     W.ears(sk)
     W.hair(sk, "messy", "hair_dark")
     W.head_wrap(sk, "dye_indigo", 2, tail=False, face_cover=True)
@@ -663,13 +685,12 @@ def tali(sk):
     sk.fset("jacket", "front", 6, 11, sk.cell("dye_linen", 2, "belt_tail", True))
 
 
-@npc("selma", "slim", "glass_dunes", "villager")
+@npc("selma", "slim", "glass_dunes", "villager", hat="npc/head_wrap_indigo")
 def selma(sk):
     """40s branch head of the Glass Company: indigo head wrap with a gold band, linen coat to the hip with
     bronze buttons, wide gold belt, ochre skirt, gold earrings."""
     W.body(sk, "skin_d")
-    W.face(sk, iris="dark", eyes="open", brows="arched", mouth="flat", age=1, hair="hair_dark", lashes=True,
-           lips=("cloth", 1))
+    W.face(sk, iris="dark", eyes="open", brows="arched", mouth="flat", lip=True, age=1, hair="hair_dark", lashes=True, lips=("cloth", 1), brow_lift=True)
     W.ears(sk)
     W.hair(sk, "tied", "hair_dark", hat=False)
     W.head_wrap(sk, "dye_indigo", 2, tail=True, band=("gold", 3))
@@ -709,11 +730,11 @@ def norman(sk):
     W.belt(sk, "leather", row=9, tone=1, buckle=("bronze", 3))
 
 
-@npc("isu", "slim", "hushed_tundra", "guard")
+@npc("isu", "slim", "hushed_tundra", "guard", hat="npc/scout_helm_tundra")
 def isu(sk):
     """20s scout of the bell knights (wears RESONA tundra light armour over this): brown hair, indigo quilted coat."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="small", hair="hair_brown", lashes=True)
+    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="line", hair="hair_brown", lashes=True, nose="button")
     W.ears(sk)
     W.hair(sk, "ponytail", "hair_brown")
     W.trousers(sk, "dye_slate", 1)
@@ -735,7 +756,7 @@ def isu(sk):
 def mor(sk):
     """50s ferryman: moss hood, oiled ash coat to the hip, thigh-high boots, a coil of rope on the shoulder."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="grey", eyes="narrow", brows="heavy", mouth="flat", age=2, hair="hair_dark")
+    W.face(sk, iris="grey", eyes="narrow", brows="heavy", mouth="frown", age=2, hair="hair_dark")
     W.ears(sk)
     W.hair(sk, "crop", "hair_dark", hat=False)
     W.beard(sk, "short", "hair_dark")
@@ -753,7 +774,7 @@ def mor(sk):
 def bori(sk):
     """40s herbalist from the reed village: ash hood, moss coat to the hip, herb bundles and pouches at the waist."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="green", eyes="open", brows="arched", mouth="smile", age=1, hair="hair_brown", lashes=True)
+    W.face(sk, iris="green", eyes="open", brows="arched", mouth="grin", age=1, hair="hair_brown", lashes=True)
     W.ears(sk)
     W.hair(sk, "long", "hair_brown", hat=False)
     W.skirt(sk, "ash", 2, rows=10)
@@ -774,7 +795,7 @@ def bori(sk):
 def gren(sk):
     """60s last miner of the edge camp: grey stubble beard, slate work coat, leather knee pads, soot."""
     W.body(sk, "skin_d")
-    W.face(sk, iris="grey", eyes="narrow", brows="heavy", mouth="flat", age=3, hair="hair_grey")
+    W.face(sk, iris="grey", eyes="narrow", brows="heavy", mouth="smile", age=3, hair="hair_grey", nose="broad")
     W.ears(sk)
     W.hair(sk, "crop", "hair_grey", hat=False)
     W.beard(sk, "short", "hair_grey")
@@ -795,7 +816,7 @@ def edel(sk):
     """30s defector from the Silent Order: prematurely grey short hair, ash coat to the hip whose front edges show
     a faded violet lining (2 px), slate trousers."""
     W.body(sk, "skin_a")
-    W.face(sk, iris="grey", eyes="narrow", brows="thin", mouth="flat", hair="hair_grey", lashes=True)
+    W.face(sk, iris="grey", eyes="narrow", brows="thin", mouth="small", mouth_x=-1, hair="hair_grey", lashes=True)
     W.ears(sk)
     W.hair(sk, "short_f", "hair_grey", base=2)
     W.trousers(sk, "dye_slate", 1)
@@ -817,7 +838,7 @@ def edel(sk):
 def seel(sk):
     """40s bell knight (wears RESONA belfry heavy armour over this): dark hair tied back, bronze belt."""
     W.body(sk, "skin_c")
-    W.face(sk, iris="dark", eyes="narrow", brows="flat", mouth="flat", age=1, hair="hair_dark", lashes=True)
+    W.face(sk, iris="dark", eyes="narrow", brows="flat", mouth="line", age=1, hair="hair_dark", lashes=True)
     W.ears(sk)
     W.hair(sk, "tied", "hair_dark")
     W.trousers(sk, "ink", 3)
@@ -829,20 +850,22 @@ def seel(sk):
 
 @npc("lupo", "wide", "fallen_belfry", "villager")
 def lupo(sk):
-    """40s shard smuggler, once a broker of the Glass Company: low ink hood, auburn stubble, ink coat to the hip,
-    criss-crossing leather straps and pouches."""
+    """40s shard smuggler, once a broker of the Glass Company: a sly trader, not a villain (critic1: the dark hood and
+    purple shard read as an enemy). Moss-brown oiled hood pushed up off the brow so the face shows, auburn stubble,
+    a weathered ochre travelling coat to the hip, criss-crossing leather straps and pouches, a locked strongbox in
+    hand (content equipment)."""
     W.body(sk, "skin_b")
-    W.face(sk, iris="amber", eyes="narrow", brows="frown", mouth="smirk", age=1, hair="hair_auburn")
+    W.face(sk, iris="hazel", eyes="narrow", brows="flat", mouth="smirk", age=1, hair="hair_auburn", look=-1)
     W.ears(sk)
     W.hair(sk, "crop", "hair_auburn", hat=False)
     W.beard(sk, "stubble")
     W.trousers(sk, "leather", 1)
-    W.boots(sk, "leather", height=5, tone=0, cuff=("leather", 1))
-    W.shirt(sk, "dye_ochre", 1, sleeve="long", neck="v")
-    hip_coat(sk, "ink", 3, piece="coat", sleeves_to=9, cuff=("ink", 4))
-    W.hood(sk, "ink", 4, low=True, cowl=True, inner=("ink", 1))
+    W.boots(sk, "leather", height=5, tone=0, cuff=("leather", 2))
+    W.shirt(sk, "dye_linen", 2, sleeve="long", neck="v")
+    hip_coat(sk, "dye_ochre", 1, piece="coat", sleeves_to=9, cuff=("leather", 2))
+    W.hood(sk, "dye_moss", 1, cowl=True, inner=("dye_moss", 0))
     W.sash(sk, "leather", 2, shoulder="left", piece="strap_a", w=2)
-    W.belt(sk, "leather", row=9, tone=2, buckle=("bronze", 2))
+    W.belt(sk, "leather", row=9, tone=2, buckle=("bronze", 3))
     W.pouch(sk, "leather", 2, side="right", row=10, w=2, h=2)
     W.pouch(sk, "leather", 1, side="left", row=10, w=2, h=2, face="back")
 

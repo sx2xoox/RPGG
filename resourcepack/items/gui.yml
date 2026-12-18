@@ -20,6 +20,8 @@ items:
   gui/feature/bank: {texture: {gen: gui/feature/bank}}
   gui/feature/settings: {texture: {gen: gui/feature/settings}}
   gui/feature/character_select: {texture: {gen: gui/feature/character_select}}
+  gui/feature/collection: {texture: {gen: gui/feature/collection}}
+  gui/feature/wardrobe: {texture: {gen: gui/feature/wardrobe}}
   gui/feature/forge_enhance: {texture: {gen: gui/feature/forge_enhance}}
   gui/feature/forge_gems: {texture: {gen: gui/feature/forge_gems}}
   gui/feature/forge_reforge: {texture: {gen: gui/feature/forge_reforge}}
@@ -50,6 +52,7 @@ items:
   gui/slot_amulet: {texture: {gen: gui/slot_amulet}}
   gui/slot_relic: {texture: {gen: gui/slot_relic}}
   gui/slot_main_hand: {texture: {gen: gui/slot_main_hand}}
+  gui/slot_member: {texture: {gen: gui/slot_member}}
   gui/rarity/common: {texture: {gen: gui/rarity/common}}
   gui/rarity/uncommon: {texture: {gen: gui/rarity/uncommon}}
   gui/rarity/rare: {texture: {gen: gui/rarity/rare}}

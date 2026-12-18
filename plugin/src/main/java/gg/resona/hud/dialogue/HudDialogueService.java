@@ -70,6 +70,7 @@ public final class HudDialogueService {
     private DialogueRenderer renderer;
     private String unavailable;
     private long tick;
+    private volatile boolean debugOverride;
 
     public HudDialogueService(ResonaPlugin plugin, DialogueConfig cfg) {
         this.plugin = plugin;
@@ -121,6 +122,14 @@ public final class HudDialogueService {
     public static boolean isTalking(Player p) {
         HudDialogueService s = instance;
         return s != null && p != null && s.sessions.containsKey(p.getUniqueId());
+    }
+
+    /** True while the player's open HUD dialogue is anchored to {@code entity} (the NPC they are talking to). */
+    public static boolean isTalkingTo(Player p, UUID entity) {
+        HudDialogueService s = instance;
+        if (s == null || p == null || entity == null) return false;
+        DialogueSession ses = s.sessions.get(p.getUniqueId());
+        return ses != null && entity.equals(ses.anchorEntity);
     }
 
     /** The active service, or null when the HUD module is off. */
@@ -372,7 +381,8 @@ public final class HudDialogueService {
         return hud == null || hud.usesGlyphHud(p);
     }
 
-    DialogueSettings settings(Player p) {
+    /** The player's dialogue preferences (defaults without a session). Edit a {@link DialogueSettings#copy}. */
+    public DialogueSettings settings(Player p) {
         PlayerSession s = plugin.sessions().get(p);
         if (s == null) return new DialogueSettings();
         try {
@@ -639,8 +649,13 @@ public final class HudDialogueService {
         return out;
     }
 
+    /** Turns the debug log on or off until the next restart ({@code /rpgdialogue debug}); config {@code debug} also turns it on. */
+    public void debugLog(boolean on) {
+        debugOverride = on;
+    }
+
     void debug(Player p, String msg) {
-        if (cfg.debug) {
+        if (cfg.debug || debugOverride) {
             plugin.getLogger().info("[hud-dialogue] " + p.getName() + " " + msg);
         }
     }

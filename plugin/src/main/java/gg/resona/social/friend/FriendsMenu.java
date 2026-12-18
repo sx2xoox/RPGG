@@ -27,7 +27,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Friends ({@code menu.bg.friends}, falls back to {@code menu.bg.generic_6}): friends in the 7×4 well (10–16, 19–25,
+ * Friends ({@code menu.bg.friends}, ART §14.2; falls back to {@code menu.bg.generic_6}): friends in the 7×4 well (10–16, 19–25,
  * 28–34, 37–43), online first; 45 back, 46 add, 47 blocked list, 48 / 50 page, 49 page, 51 social settings, 53 help.
  */
 public final class FriendsMenu extends Menu {
@@ -79,7 +79,7 @@ public final class FriendsMenu extends Menu {
         if (!blockedView) {
             set(46, Button.of(Icons.icon("gui/feature/character", Material.WRITABLE_BOOK, Messages.item("social.friend.menu.add"),
                     List.of(Messages.item("social.friend.menu.add_lore"))), c -> addInput()));
-            set(47, Button.of(Icons.icon("gui/cancel", Material.BARRIER, Messages.item("social.friend.menu.blocked"),
+            set(47, Button.of(Icons.icon("gui/slot_locked", Material.BARRIER, Messages.item("social.friend.menu.blocked"),
                     List.of(Messages.item("social.friend.menu.blocked_lore", Text.ph("count", fs.blocked(viewer).size())))),
                     c -> new FriendsMenu(viewer, social, back, true).open()));
             set(51, Button.of(Icons.icon("gui/feature/settings", Material.COMPARATOR, Messages.item("social.settings.title"),
@@ -108,10 +108,10 @@ public final class FriendsMenu extends Menu {
         page = p.page();
         List<FriendService.Friend> list = p.current();
         for (int i = 0; i < list.size(); i++) set(WELL[i], friend(list.get(i)));
-        if (all.isEmpty()) set(22, Button.display(Icons.icon("gui/info", Material.PAPER, Messages.item("social.friend.menu.empty"),
+        if (all.isEmpty()) set(22, Button.display(Icons.icon("gui/slot_member", Material.PAPER, Messages.item("social.friend.menu.empty"),
                 List.of(Messages.item("social.friend.menu.empty_hint")))));
         long online = all.stream().filter(f -> f.online() != null).count();
-        set(4, Button.display(Icons.icon("gui/feature/character", Material.PLAYER_HEAD, Messages.item("social.friend.menu.summary",
+        set(4, Button.display(Icons.icon("gui/achievement/friends", Material.PLAYER_HEAD, Messages.item("social.friend.menu.summary",
                 Text.ph("online", online), Text.ph("count", all.size()), Text.ph("max", social.ctx().config().friends().max())), List.of())));
         nav(p.pages());
     }

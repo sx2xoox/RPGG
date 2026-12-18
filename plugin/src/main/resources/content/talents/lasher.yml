@@ -477,7 +477,7 @@ thl_last_word:
     - type: damage
       skills: [finisher]
       when: {target_health_below: 0.35}
-      per_rank: 0.15
+      per_rank: 0.10
 
 thl_second_strike:
   class: lasher
@@ -510,7 +510,7 @@ thl_vital_point:
   effects:
     - type: crit_damage
       skills: [finisher]
-      per_rank: 0.25
+      per_rank: 0.15
 
 # ---------------------------------------------------------------- 시너지
 

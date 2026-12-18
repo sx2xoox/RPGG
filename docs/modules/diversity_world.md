@@ -195,7 +195,7 @@ fields_shard_fall:
 | 명령 | 권한 | 설명 |
 |---|---|---|
 | `/모험` (`/adventure`) | 모두 | 모험 수첩 |
-| `/rpgadv event list\|start <id> [here]\|stop <instance\|all>` | `resona.admin` | 이벤트 관리 |
+| `/rpgadv event list\|start <id>\|stop <instance\|last>\|win <instance\|last>\|clear` | `resona.admin` | 이벤트 관리. `last` = 가장 최근에 시작한 진행 중 이벤트, `win` = 성공으로 끝내고 보상 지급, `clear` = 보상 없이 전부 정리 |
 | `/rpgadv map give <map> [player]`, `map reveal` | 〃 | 지도 지급 / 들고 있는 지도의 발굴지로 텔레포트(검수용) |
 | `/rpgadv puzzle list\|place <id>\|clear <id>\|reset <id>\|tp <id>` | 〃 | 퍼즐 배치·검수 |
 | `/rpgadv variant spawn <id>`, `variant list` | 〃 | 변종 소환 |

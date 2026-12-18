@@ -88,20 +88,23 @@ class SkillTooltipTextTest {
     }
 
     @Test
-    void repeatedHitsInSuccessiveDelaysEachGetALine() {
-        // the flurry is four hits (now, 0.2 s, 0.4 s, 0.6 s); identical lines must not be merged across delays
+    void repeatedHitsInSuccessiveDelaysShareOneBlockThatNamesEveryTime() {
+        // the flurry is four hits (now, 0.2 s, 0.4 s, 0.6 s): the three delayed hits are one block whose header
+        // lists every time, not the same wrapped hit line three times; the tempo spend after the last hit stays
         SkillDef flurry = BundledClassContent.get().skills.get("gale_flurry");
         for (SkillDef s : forms(flurry)) {
             List<String> lines = effects(s, 3);
-            assertEquals(4, lines.stream().filter(l -> l.contains("물리 피해")).count(), String.join("\n", lines));
-            assertEquals(3, lines.stream().filter(l -> l.contains("뒤 발동")).count(), String.join("\n", lines));
+            assertEquals(2, lines.stream().filter(l -> l.contains("물리 피해")).count(), String.join("\n", lines));
+            assertTrue(lines.contains("0.2 · 0.4 · 0.6초 뒤 발동"), String.join("\n", lines));
+            assertTrue(lines.stream().anyMatch(l -> l.contains("└") && l.contains("박자 해제")), String.join("\n", lines));
         }
     }
 
     @Test
     void conditionalTipHitSitsUnderTheSharedTipHeader() {
         List<String> lines = effects(BundledClassContent.get().skills.get("finisher"), 3);
-        assertEquals(1, lines.stream().filter(l -> l.contains("6칸 앞에서")).count(), String.join("\n", lines));
+        // the tip circle reads as the distance band the description names (4.5~7.5칸), not its centre
+        assertEquals(1, lines.stream().filter(l -> l.contains("4.5~7.5칸 앞에서")).count(), String.join("\n", lines));
         assertTrue(lines.stream().noneMatch(l -> l.startsWith("감전 대상") && l.contains("앞에서")), String.join("\n", lines));
         assertTrue(lines.stream().anyMatch(l -> l.contains("└") && l.contains("감전 대상") && l.contains("번개 피해")), String.join("\n", lines));
     }
@@ -142,18 +145,48 @@ class SkillTooltipTextTest {
         SkillDef lash = c.skills.get("lightning_lash");
 
         TalentModifiers binder = TalentModifiers.compile(TalentService.entries(lasher, "binder", ranks, List.of(), nodes));
-        assertEquals(1.18, binder.power(cinch.id(), cinch.tags()), 1e-9);
+        // spec talent +18% on top of the spec passive: binder chain skills +35%, thunderlash crack skills +10%
+        assertEquals(1.53, binder.power(cinch.id(), cinch.tags()), 1e-9);
         assertEquals(1.0, binder.power(lash.id(), lash.tags()), 1e-9);
 
         TalentModifiers thunder = TalentModifiers.compile(TalentService.entries(lasher, "thunderlash", ranks, List.of(), nodes));
         assertEquals(1.0, thunder.power(cinch.id(), cinch.tags()), 1e-9);
-        assertEquals(1.18, thunder.power(lash.id(), lash.tags()), 1e-9);
-        assertEquals(0.06, thunder.stats().getOrDefault(gg.resona.stat.Stat.LIGHTNING_DAMAGE_PERCENT, 0.0), 1e-9,
-                "thunderlash passive: lightning damage +6%");
-        assertFalse(binder.stats().containsKey(gg.resona.stat.Stat.LIGHTNING_DAMAGE_PERCENT), "binder has no lightning bonus");
+        assertEquals(1.28, thunder.power(lash.id(), lash.tags()), 1e-9);
 
         TalentModifiers none = TalentModifiers.compile(TalentService.entries(lasher, null, ranks, List.of(), nodes));
         assertEquals(1.0, none.power(cinch.id(), cinch.tags()), 1e-9);
         assertEquals(1.0, none.power(lash.id(), lash.tags()), 1e-9);
+    }
+    /** Lines of the skill-menu tooltip of a skill (title, spec, description, header, effects, footer), wrapped like the menu. */
+    static List<String> menuTooltip(SkillDef s, int rank) {
+        List<Component> lore = new ArrayList<>();
+        lore.add(Component.text(s.name() + " 1/5"));
+        if (s.spec() != null) lore.add(Component.text("전직 · 검무사"));
+        lore.add(Component.empty());
+        for (String line : s.description()) lore.addAll(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH, false));
+        if (!s.variants().isEmpty()) lore.add(Component.text("든 무기 계열에 따라 동작이 바뀐다"));
+        lore.add(Component.empty());
+        List<Component> body = new ArrayList<>(SkillDescriber.header(s, rank, true, (long) (s.cooldown().at(rank) * 1000), (long) (s.cooldown().at(rank + 1) * 1000)));
+        body.addAll(SkillDescriber.effects(s, rank, true, NAMES));
+        lore.addAll(gg.resona.core.text.LoreWrap.wrapAll(body));
+        lore.add(Component.empty());
+        lore.add(Component.text("순위 2 · 레벨 58 필요"));
+        lore.add(Component.text("좌클릭 · 들어 올리기 → 아래 스킬 칸 클릭"));
+        List<String> out = new ArrayList<>();
+        for (Component c : lore) out.add(Text.plain(c));
+        return out;
+    }
+
+    /** 24 lines is what a tooltip at GUI scale 4 on a 1080p screen (270 GUI px tall) shows without cutting the title. */
+    @Test
+    void everySkillTooltipFitsTheScreenAtRankOne() {
+        List<String> tooTall = new ArrayList<>();
+        for (SkillDef base : BundledClassContent.get().skills.values()) {
+            for (SkillDef s : forms(base)) {
+                List<String> tip = menuTooltip(s, 1);
+                if (tip.size() > 24) tooTall.add(s.id() + " " + tip.size() + "\n" + String.join("\n", tip));
+            }
+        }
+        assertTrue(tooTall.isEmpty(), "tooltips over 24 lines: " + tooTall);
     }
 }

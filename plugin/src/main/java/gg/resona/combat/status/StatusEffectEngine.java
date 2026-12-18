@@ -14,6 +14,7 @@ import gg.resona.core.util.Keys;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
@@ -421,6 +422,24 @@ public final class StatusEffectEngine {
         dropIfEmpty(h);
     }
 
+    /**
+     * A coil of dust wound twice round the ankles, turning a little each pulse so it reads as a cord being
+     * drawn tight. It sits at the feet, so unlike the head mark the holder sees it too when looking down.
+     */
+    private static void coil(LivingEntity e, StatusEffectDef d) {
+        Location base = e.getLocation();
+        double r = Math.max(0.45, e.getWidth() * 0.75);
+        double phase = (System.currentTimeMillis() % 2000L) / 2000.0 * Math.PI * 2;
+        Particle.DustOptions dust = new Particle.DustOptions(d.ringColor(), 0.9f);
+        int points = 16;
+        for (int i = 0; i < points; i++) {
+            double t = i / (double) points;
+            double ang = phase + t * Math.PI * 4; // two turns
+            Location l = base.clone().add(Math.cos(ang) * r, 0.08 + t * 0.4, Math.sin(ang) * r);
+            Particle.DUST.builder().location(l).count(1).data(dust).receivers(PARTICLE_RANGE, true).spawn();
+        }
+    }
+
     private void pulse(Holder h, ActiveEffect a) {
         StatusEffectDef d = a.def();
         LivingEntity e = h.entity;
@@ -440,6 +459,7 @@ public final class StatusEffectEngine {
             }
             pb.spawn();
         }
+        if (d.ringColor() != null) coil(e, d);
         switch (d.mechanic()) {
             case BURN -> dot(e, a, seconds);
             case BLEED -> {

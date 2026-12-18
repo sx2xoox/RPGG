@@ -29,3 +29,23 @@ items:
     type: model
     model: npc/miner_helmet
     textures: {"0": {png: item/npc/miner_helmet.png}}
+  npc/work_goggles:            # leather strap, two bronze-rimmed lenses pushed up on the brow
+    type: model
+    model: npc/work_goggles
+    textures: {"0": {png: item/npc/work_goggles.png}}
+  npc/head_wrap:            # wound dye_linen head wrap, diagonal folds, tail at the back
+    type: model
+    model: npc/head_wrap
+    textures: {"0": {png: item/npc/head_wrap.png}}
+  npc/head_wrap_indigo:            # wound dye_indigo head wrap, diagonal folds, tail at the back
+    type: model
+    model: npc/head_wrap_indigo
+    textures: {"0": {png: item/npc/head_wrap_indigo.png}}
+  npc/drover_hood:            # felt drover's hood, short peak, leather band
+    type: model
+    model: npc/drover_hood
+    textures: {"0": {png: item/npc/drover_hood.png}}
+  npc/scout_helm_tundra:            # open-face steel skullcap, white fur rim and cheek flaps, indigo crest
+    type: model
+    model: npc/scout_helm_tundra
+    textures: {"0": {png: item/npc/scout_helm_tundra.png}}

@@ -144,6 +144,8 @@ social:
       disband_lore: "<c:muted>모든 파티원을 내보내고 파티를 없앰</c:muted>"
       leave: "파티 탈퇴"
       leave_lore: "<c:muted>파티에서 나감</c:muted>"
+      leave_none: "<c:dim>파티 탈퇴</c:dim>"
+      leave_none_lore: "<c:dim>지금은 파티에 속해 있지 않음</c:dim>"
       help: "<c:primary>파티 안내</c:primary>"
       help_lore:
         - "<c:muted>최대 <max>명 · <radius>블록 안의 파티원이 경험치를 나눔</c:muted>"

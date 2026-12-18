@@ -53,4 +53,15 @@ class UiSettingsTest {
         assertEquals(28, SettingsMenu.iconSlot(3));
         assertEquals(5, SettingsMenu.iconSlot(4));
     }
+
+    @Test
+    void dialogueSettingsCycleBothWays() {
+        var speeds = gg.resona.hud.dialogue.DialogueSettings.Speed.values();
+        assertEquals(gg.resona.hud.dialogue.DialogueSettings.Speed.FAST,
+                SettingsCatalog.cycle(speeds, gg.resona.hud.dialogue.DialogueSettings.Speed.NORMAL, false));
+        assertEquals(gg.resona.hud.dialogue.DialogueSettings.Speed.SLOW,
+                SettingsCatalog.cycle(speeds, gg.resona.hud.dialogue.DialogueSettings.Speed.INSTANT, false), "wraps");
+        assertEquals(gg.resona.hud.dialogue.DialogueSettings.Speed.INSTANT,
+                SettingsCatalog.cycle(speeds, gg.resona.hud.dialogue.DialogueSettings.Speed.SLOW, true), "right click goes back");
+    }
 }

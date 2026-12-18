@@ -126,6 +126,7 @@ burn:
   refresh: refresh        # refresh | extend | keep
   magnitude: 0.20         # 0..100, mechanic 별 의미 (아래)
   particle: flame         # 추가 데이터가 없는 파티클만
+  ring: "#ff9a2e"         # 선택. 펄스마다 발목을 두 번 감는 먼지 끈(색). 결박처럼 몸에 걸린 묶임을 보일 때
   cleansable: true
   persist: false          # 캐릭터 저장 시 유지
   convert: { at: 3, into: freeze, duration: 1.5 }   # 선택

@@ -25,7 +25,7 @@ import java.util.Map;
  */
 final class BalanceTable {
 
-    static final int[] LEVELS = {10, 30, 60, 100};
+    static final int[] LEVELS = {10, 30, 45, 50, 60, 100};
 
     /** One row: class, spec (null below 30), level, damage per second against 1 and 5 targets. */
     record Row(String classId, String spec, SpecDef.Archetype archetype, int level, double single, double area) {

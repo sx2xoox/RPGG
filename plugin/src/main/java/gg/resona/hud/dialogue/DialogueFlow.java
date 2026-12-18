@@ -293,6 +293,9 @@ public final class DialogueFlow {
             if (src == Source.LEFT_CLICK) lastLeft = now;
             else lastRight = now;
             if (now - prev < timing.clickGap()) return Effect.NONE;
+            // picking needs a longer quiet gap: the repeats of a held button arrive unevenly (client lag, network
+            // jitter) and one late repeat must not pick a choice; skipping text on such a repeat costs nothing
+            if (state == State.CHOOSING && now - prev < pickGap()) return Effect.NONE;
         }
         if (now - lastConfirm < timing.inputGap()) return Effect.NONE;
         switch (state) {
@@ -383,6 +386,11 @@ public final class DialogueFlow {
         if (next == selected) return Effect.NONE;
         selected = next;
         return Effect.REDRAW;
+    }
+
+    /** Quiet ticks before a mouse click may confirm a choice (twice the click gap). */
+    private int pickGap() {
+        return Math.max(timing.clickGap() * 2, timing.clickGap() + 4);
     }
 
     /** Shift pressed: true when the player may leave now (not in the first ticks after opening). */

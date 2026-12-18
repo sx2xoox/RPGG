@@ -122,7 +122,7 @@ Dialog 는 Esc 로 닫히지 않고 모든 화면에 명시적인 뒤로 버튼�
 ```yaml
 vanguard:
   name: 선봉
-  epithet: 가장 먼저 뛰어드는 전사        # 이름 아래 한 줄
+  epithet: 먼저 뛰어드는 전사             # 이름 아래 한 줄 (카드 폭 100 px ≈ 한글 9자)
   description: [줄, 줄]
   role: 근접 · 광역 · 방어
   difficulty: 1                        # 1..3 (★)

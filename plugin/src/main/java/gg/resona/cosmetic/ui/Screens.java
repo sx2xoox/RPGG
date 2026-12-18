@@ -21,7 +21,10 @@ public final class Screens {
     }
 
     private boolean ready(Player p) {
-        return svc.session(p) != null;
+        var s = svc.session(p);
+        if (s == null) return false;
+        svc.noteCarried(s);              // gear that arrived without a pickup (commands, mail, trade) counts before the counts render
+        return true;
     }
 
     public boolean collection(Player p, @Nullable Runnable back) {

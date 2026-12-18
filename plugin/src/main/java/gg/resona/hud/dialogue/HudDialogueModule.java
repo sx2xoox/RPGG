@@ -3,37 +3,27 @@ package gg.resona.hud.dialogue;
 import gg.resona.ResonaPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.logging.Logger;
 
 /**
  * Wiring of the HUD dialogue inside the HUD module: the service, its listeners, the tick task and the commands. The
- * join cleanup of a movement lock left by a crash is registered even when {@code dialogue.enabled} is false.
+ * join cleanup of a movement lock left by a crash is registered by the core plugin ({@link MovementLock#joinCleanup}),
+ * so it runs even when this module or {@code dialogue.enabled} is off.
  */
 public final class HudDialogueModule {
 
     private HudDialogueService service;
     private DialogueInput input;
     private ChatHold chatHold;
-    private Listener joinCleanup;
     private BukkitTask task;
 
     public void enable(ResonaPlugin plugin) {
         Logger log = plugin.getLogger();
         DialogueConfig cfg = DialogueConfig.load(plugin.moduleConfig("hud"), msg -> log.warning("modules/hud.yml: " + msg));
-        joinCleanup = new Listener() {
-            @EventHandler(priority = EventPriority.LOWEST)
-            public void onJoin(PlayerJoinEvent e) {
-                MovementLock.cleanup(e.getPlayer());
-            }
-        };
-        Bukkit.getPluginManager().registerEvents(joinCleanup, plugin);
+        // the join cleanup itself is registered by the core plugin (MovementLock.joinCleanup), module on or off
         for (Player p : Bukkit.getOnlinePlayers()) MovementLock.cleanup(p);
         service = new HudDialogueService(plugin, cfg);
         service.activate();
@@ -60,7 +50,6 @@ public final class HudDialogueModule {
         if (service != null) service.deactivate();
         if (input != null) HandlerList.unregisterAll(input);
         if (chatHold != null) HandlerList.unregisterAll(chatHold);
-        if (joinCleanup != null) HandlerList.unregisterAll(joinCleanup);
         service = null;
     }
 

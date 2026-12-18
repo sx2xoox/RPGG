@@ -12,7 +12,7 @@ garon:
   location: {anchor: vendor_weapons}
   skin: {model: wide, fallback: kai}
   equipment:
-    main_hand: {item: greatsword_fields}
+    main_hand: {model: npc/sheathed_sword}
   gestures: {swing: [160, 320]}
   dialogue: garon
   voice:
@@ -32,7 +32,7 @@ emi:
   location: {anchor: vendor_armor}
   skin: {model: slim, fallback: alex}
   equipment:
-    main_hand: {material: SHEARS}
+    main_hand: {model: npc/armor_helm}
   gestures: {swing: [200, 400]}
   dialogue: emi
   voice:
@@ -52,7 +52,7 @@ pio:
   location: {anchor: vendor_potions}
   skin: {model: wide, fallback: efe}
   equipment:
-    main_hand: {material: GLASS_BOTTLE}
+    main_hand: {model: npc/potion_flask}
   gestures: {swing: [120, 240]}
   dialogue: pio
   voice:
@@ -73,7 +73,7 @@ ben:
   location: {anchor: vendor_general}
   skin: {model: wide, fallback: steve}
   equipment:
-    main_hand: {material: COMPASS}
+    main_hand: {model: npc/brass_compass}
   dialogue: ben
   voice:
     age: 60대
@@ -92,7 +92,7 @@ rahim:
   location: {anchor: vendor_market}
   skin: {model: wide, fallback: noor}
   equipment:
-    main_hand: {material: WRITABLE_BOOK}
+    main_hand: {model: npc/ledger_market}
   dialogue: rahim
   voice:
     age: 50대
@@ -111,7 +111,7 @@ masa:
   location: {anchor: vendor_provisions}
   skin: {model: slim, fallback: makena}
   equipment:
-    main_hand: {material: BREAD}
+    main_hand: {model: npc/bread_basket}
   dialogue: masa
   voice:
     age: 50대
@@ -131,7 +131,7 @@ cecil:
   location: {anchor: bank}
   skin: {model: slim, fallback: zuri}
   equipment:
-    main_hand: {material: GOLD_NUGGET}
+    main_hand: {model: npc/ledger_bank}
   gestures: {glance: false}
   dialogue: cecil
   voice:
@@ -151,7 +151,7 @@ orban:
   location: {anchor: blacksmith}
   skin: {model: wide, fallback: steve}
   equipment:
-    main_hand: {item: bellhammer_fields}
+    main_hand: {model: npc/smith_hammer}
   gestures: {swing: [40, 90]}
   dialogue: orban
   voice:
@@ -171,7 +171,7 @@ felix:
   location: {anchor: guild_hall}
   skin: {model: wide, fallback: sunny}
   equipment:
-    main_hand: {material: PAPER}
+    main_hand: {model: npc/clipboard}
   dialogue: felix
   voice:
     age: 40대
@@ -191,7 +191,7 @@ nuri:
   location: {anchor: quest_board}
   skin: {model: slim, fallback: ari}
   equipment:
-    main_hand: {material: PAPER}
+    main_hand: {model: npc/notice_bundle}
   gestures: {swing: [80, 160]}
   dialogue: nuri
   voice:
@@ -213,6 +213,8 @@ ivan:
   skin: {model: wide, fallback: kai}
   equipment:
     main_hand: {item: sword_shield_fields}
+    legs: {item: light_legs_fields}
+    feet: {item: light_boots_fields}
   gestures: {swing: [60, 140]}
   dialogue: ivan
   voice:
@@ -232,7 +234,7 @@ zaha:
   location: {anchor: rift_gate}
   skin: {model: slim, fallback: zuri}
   equipment:
-    main_hand: {material: LANTERN}
+    main_hand: {model: npc/rift_lantern}
   dialogue: zaha
   voice:
     age: 30대
@@ -253,7 +255,7 @@ mira:
   location: {anchor: guide}
   skin: {model: slim, fallback: alex}
   equipment:
-    main_hand: {material: SPYGLASS}
+    main_hand: {model: npc/brass_spyglass}
   dialogue: mira
   voice:
     age: 50대
@@ -289,7 +291,7 @@ esa:
   location: {anchor: fishing}
   skin: {model: slim, fallback: sunny}
   equipment:
-    main_hand: {material: FISHING_ROD}
+    main_hand: {model: npc/fishing_rod}
     head: {model: npc/straw_hat_indigo}
   gestures: {glance: false}
   dialogue: esa
@@ -328,7 +330,8 @@ tobi:
   location: {anchor: gate_north, offset: [4, 3]}
   skin: {model: wide, fallback: makena}
   equipment:
-    main_hand: {material: LEAD}
+    main_hand: {model: npc/reins_coil}
+    head: {model: npc/drover_hood}
   gestures: {swing: [200, 400]}
   dialogue: tobi
   voice:

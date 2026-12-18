@@ -115,10 +115,12 @@ public final class SkillMenu extends Menu {
         }
         if (!learned) b.lore(Messages.item("clazz.menu.skill.unlearned"));
         b.blankLine();
-        for (String line : skills.resolved(session, def).description()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
+        // wrapped here, not by the client: the client breaks lines past ~170 px with no indent (LoreWrap)
+        for (String line : skills.resolved(session, def).description())
+            b.lore(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH, false));
         if (def.hasVariants()) b.lore(Messages.item("clazz.menu.skill.by_weapon"));
         b.blankLine();
-        b.lore(skills.describe(session, def, rank, true));
+        b.lore(gg.resona.core.text.LoreWrap.wrapAll(skills.describe(session, def, rank, true)));
         b.blankLine();
         SkillProgression.RankUp r = skills.canRankUp(session, def);
         int nextRank = rank + 1;
@@ -157,7 +159,7 @@ public final class SkillMenu extends Menu {
         Material mat = Material.matchMaterial(def.material());
         ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(def.icon(), null))
                 .name(Messages.item("clazz.menu.bar.name", Text.ph("key", slot + 1), Text.ph("name", skillName(def)), Text.ph("rank", rank)));
-        b.lore(skills.describe(session, def, rank, false));
+        b.lore(gg.resona.core.text.LoreWrap.wrapAll(skills.describe(session, def, rank, false)));
         b.blankLine();
         b.lore(Messages.item(picked != null ? "clazz.menu.bar.hint_swap" : "clazz.menu.bar.hint_filled"));
         return b.glint(def.id().equals(picked)).hideVanillaTooltip().menuItem().build();

@@ -222,15 +222,9 @@ final class CosmeticListener implements Listener {
         if (s != null) scanInventory(s);
     }
 
-    /** Records the looks of every gear piece the player carries (cheap: one map lookup per slot). */
+    /** Records the looks of every gear piece the player carries (see {@link CosmeticService#noteCarried}). */
     void scanInventory(PlayerSession s) {
-        ItemService items = items();
-        if (items == null) return;
-        for (ItemStack it : s.player().getInventory().getContents()) {
-            if (it == null || it.isEmpty()) continue;
-            String id = items.defId(it).orElse(null);
-            if (id != null && svc.appearances().ofItem(id) != null) svc.noteItem(s, id);
-        }
+        svc.noteCarried(s);
     }
 
     // ------------------------------------------------------------------ unlock items

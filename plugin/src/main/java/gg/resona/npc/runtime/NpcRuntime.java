@@ -479,6 +479,7 @@ public final class NpcRuntime implements Listener {
             if (!m.isTicking()) continue;
             Location at = m.getLocation();
             Player nearest = null;
+            Player talker = null;
             double best = Double.MAX_VALUE;
             boolean anyone = false;
             for (Player p : at.getNearbyPlayers(idle)) {
@@ -489,8 +490,14 @@ public final class NpcRuntime implements Listener {
                     best = d;
                     nearest = p;
                 }
+                // the player talking with this NPC in the HUD box is looked at first (hud_dialogue.md §11)
+                if (talker == null && gg.resona.hud.dialogue.HudDialogues.talkingTo(p, m.getUniqueId())) talker = p;
             }
             if (!anyone) continue;
+            if (talker != null) {
+                nearest = talker;
+                best = Math.min(talker.getLocation().distanceSquared(at), config.lookRange() * config.lookRange());
+            }
             try {
                 animate(h, m, at, best <= look * look ? nearest : null);
             } catch (RuntimeException ex) {

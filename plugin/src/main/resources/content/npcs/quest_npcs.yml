@@ -11,7 +11,7 @@ brita:
   location: {waystone: fields_wayside, offset: [-8, -6]}
   skin: {model: slim, fallback: makena}
   equipment:
-    main_hand: {material: STRING}
+    main_hand: {model: npc/reed_pipes}
     head: {model: npc/reed_hat_ribbon}
   gestures: {swing: [160, 320]}
   dialogue: brita
@@ -33,7 +33,8 @@ selma:
   location: {waystone: dunes_oasis, offset: [8, -6]}
   skin: {model: slim, fallback: noor}
   equipment:
-    main_hand: {material: GOLD_NUGGET}
+    main_hand: {model: npc/hand_lens}
+    head: {model: npc/head_wrap_indigo}
   gestures: {swing: [200, 400]}
   dialogue: selma
   voice:

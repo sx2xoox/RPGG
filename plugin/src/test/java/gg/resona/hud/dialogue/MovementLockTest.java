@@ -1,6 +1,13 @@
 package gg.resona.hud.dialogue;
 
+import gg.resona.core.event.CharacterUnloadEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.Method;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -112,5 +119,33 @@ class MovementLockTest {
         Fake h = new Fake();
         MovementLock.lock(h, MovementLock.Mode.NONE);
         assertFalse(h.jump);
+    }
+
+    /**
+     * ProfileService.detach fires CharacterUnloadEvent and stores the held slot right after it, in the same call: the
+     * box must close inside the event (synchronous, LOWEST, also for cancelled-looking events) so the parked slot is
+     * back first (docs/modules/hud_dialogue.md §6.7). Quit closes at LOWEST too, before the profile listener.
+     */
+    @Test
+    void unloadAndQuitCloseInsideTheEventBeforeTheSlotIsStored() {
+        EventHandler unload = handler(DialogueInput.class, CharacterUnloadEvent.class);
+        assertEquals(EventPriority.LOWEST, unload.priority());
+        assertFalse(unload.ignoreCancelled());
+        assertEquals(EventPriority.LOWEST, handler(DialogueInput.class, PlayerQuitEvent.class).priority());
+    }
+
+    /** The crash cleanup runs on join before anything else reads the walk speed. */
+    @Test
+    void joinCleanupRunsFirst() {
+        EventHandler join = handler(MovementLock.joinCleanup().getClass(), PlayerJoinEvent.class);
+        assertEquals(EventPriority.LOWEST, join.priority());
+    }
+
+    private static EventHandler handler(Class<?> type, Class<?> event) {
+        for (Method m : type.getDeclaredMethods()) {
+            EventHandler h = m.getAnnotation(EventHandler.class);
+            if (h != null && m.getParameterCount() == 1 && m.getParameterTypes()[0] == event) return h;
+        }
+        throw new AssertionError(type.getSimpleName() + " has no handler for " + event.getSimpleName());
     }
 }

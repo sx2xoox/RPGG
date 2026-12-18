@@ -1,0 +1,952 @@
+#!/usr/bin/env python3
+"""Authoring script for the NPC hand items (docs/modules/npc_presentation.md §3.3, §3.5: life tools and wares).
+
+    python3 tools/pack/art/npc_tools.py           # writes resourcepack/models/npc/<tool>.json,
+                                                  #        resourcepack/textures/item/npc/<tool>.png,
+                                                  #        resourcepack/items/npc_tools.yml
+    python3 tools/pack/art/npc_tools.py --check
+    python3 tools/pack/art/npc_tools.py --preview # + resourcepack/build/previews/npc_tools.png
+
+Held by mannequins in the main hand (``equipment: {main_hand: {model: npc/<tool>}}``: a paper stack with
+``item_model = resona:npc/<tool>``). They replace the vanilla items NPCs held (critic1: an oak boat for a punting
+pole, a vanilla lantern, shears, bottles, sticks...). Merchants hold what they sell, villagers a life tool, facility
+NPCs a low object (ledger, papers, spyglass) - §3.3.
+
+Authoring frame: every tool stands up +Y, the side facing the NPC's front is model north (-Z), +X is the wearer's
+outside (right hand). One model unit = one skin texel at scale 1 (texel density of the skins), textures 1 texel per
+unit. ``pose(hold, world, scale)`` puts model point ``hold`` in the fist (hero_display.FIST) and tilts model +Y to
+``world`` degrees above the horizon in front of the NPC: the held-item arm pose already pitches the arm 18 deg
+forward (hero_display), so item-space elevation = world - 18. world 90 = upright / hanging straight down; items
+taller than the fist lean forward a little (72-84) so they stand clear of the arm, which slopes back as it rises.
+The left-hand entry is the same as the right (ItemTransform mirrors it, hero_display.third_person).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "tools" / "pack"))
+
+from PIL import Image  # noqa: E402
+
+from rpack.palette import Palette  # noqa: E402
+import hero_display as HD  # noqa: E402
+
+MODELS = ROOT / "resourcepack" / "models" / "npc"
+TEXTURES = ROOT / "resourcepack" / "textures" / "item" / "npc"
+DECL = ROOT / "resourcepack" / "items" / "npc_tools.yml"
+PREVIEW = ROOT / "resourcepack" / "build" / "previews" / "npc_tools.png"
+FACES = ("north", "south", "east", "west", "up", "down")
+ARM_PITCH = 18.0
+
+
+def face_size(frm, to, face):
+    dx, dy, dz = (abs(to[i] - frm[i]) for i in range(3))
+    return {"north": (dx, dy), "south": (dx, dy), "east": (dz, dy), "west": (dz, dy),
+            "up": (dx, dz), "down": (dx, dz)}[face]
+
+
+class AtlasFull(ValueError):
+    pass
+
+
+class Atlas:
+    def __init__(self, pal, size):
+        self.pal = pal
+        self.size = size
+        self.img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        self.x = self.y = self.row_h = 0
+
+    def alloc(self, w, h):
+        if self.x + w > self.size:
+            self.x, self.y, self.row_h = 0, self.y + self.row_h, 0
+        if self.y + h > self.size or w > self.size:
+            raise AtlasFull("atlas full")
+        r = (self.x, self.y, w, h)
+        self.x += w
+        self.row_h = max(self.row_h, h)
+        return r
+
+    def paint(self, rect, fn):
+        x0, y0, w, h = rect
+        px = self.img.load()
+        for y in range(h):
+            for x in range(w):
+                ref = fn(x, y, w, h)
+                if ref:
+                    ramp, _, i = ref.partition(".")
+                    n = len(self.pal.ramp(ramp))
+                    px[x0 + x, y0 + y] = self.pal.rgba(f"{ramp}.{min(int(i), n - 1)}")
+
+
+class Tool:
+    def __init__(self, ident, note, hold, world=90.0, scale=1.0):
+        self.id = ident
+        self.note = note
+        self.hold = hold
+        self.world = world
+        self.scale = scale
+        self.boxes = []          # (from, to, paint, faces, name, extra)
+
+    def box(self, frm, to, paint, faces=FACES, name="", glow=0, rot=None):
+        """paint(face, x, y, w, h) -> palette ref or None (face texel coords, y = 0 at the top edge; for up / down
+        y = 0 at the north edge). ``glow`` = element light_emission. ``rot`` = (axis, angle, origin)."""
+        self.boxes.append((tuple(frm), tuple(to), paint, faces, name, dict(glow=glow, rot=rot)))
+        return self
+
+    # ------------------------------------------------------------------ build
+    def build(self, pal):
+        for size in (32, 64, 128):
+            try:
+                return self._build(pal, size)
+            except AtlasFull:
+                continue
+        raise ValueError(f"{self.id}: atlas over 128")
+
+    def _build(self, pal, size):
+        atlas = Atlas(pal, size)
+        uv = 16 / size
+        els = []
+        # tall faces first: shelf packing wastes less
+        order = []
+        for bi, (frm, to, paint, faces, name, extra) in enumerate(self.boxes):
+            for f in faces:
+                w, h = face_size(frm, to, f)
+                order.append((max(1, int(math.ceil(h - 1e-6))), bi, f))
+        order.sort(key=lambda t: -t[0])
+        rects = {}
+        for _, bi, f in order:
+            frm, to, paint, faces, name, extra = self.boxes[bi]
+            w, h = face_size(frm, to, f)
+            tw, th = max(1, int(math.ceil(w - 1e-6))), max(1, int(math.ceil(h - 1e-6)))
+            r = atlas.alloc(tw, th)
+            atlas.paint(r, lambda x, y, W, H, f=f, p=paint: p(f, x, y, W, H))
+            rects[(bi, f)] = r
+        for bi, (frm, to, paint, faces, name, extra) in enumerate(self.boxes):
+            el = {"name": name, "from": [_r(v) for v in frm], "to": [_r(v) for v in to], "faces": {}}
+            for f in faces:
+                x0, y0, rw, rh = rects[(bi, f)]
+                w, h = face_size(frm, to, f)
+                el["faces"][f] = {"uv": [_r(x0 * uv), _r(y0 * uv), _r((x0 + w) * uv), _r((y0 + h) * uv)],
+                                  "texture": "#0"}
+            if extra["glow"]:
+                el["light_emission"] = extra["glow"]
+            if extra["rot"]:
+                axis, ang, origin = extra["rot"]
+                el["rotation"] = {"angle": ang, "axis": axis, "origin": list(origin)}
+            els.append(el)
+        self.atlas = atlas
+        self.elements = els
+        return self
+
+    def display(self):
+        elev = self.world - ARM_PITCH
+        R = HD._axis_rot((1.0, 0.0, 0.0), elev)
+        rot = HD._euler_xyz(R)
+        s = self.scale
+        hand = HD.pose(rot, HD._land(rot, s, self.hold), s)
+        lo = [min(b[0][i] for b in self.boxes) for i in range(3)]
+        hi = [max(b[1][i] for b in self.boxes) for i in range(3)]
+        span = max(hi[i] - lo[i] for i in range(3))
+        c = [(lo[i] + hi[i]) / 2 for i in range(3)]
+        g = round(min(1.0, 15.0 / span), 3)
+        # gui / frame: centre the bounding box
+        gt = [round((8 - c[0]) * g, 3), round((8 - c[1]) * g, 3), 0]
+        return {
+            "thirdperson_righthand": hand,
+            "thirdperson_lefthand": dict(hand),
+            "firstperson_righthand": HD.pose((0, -90, 25), (1.13, 3.2, 1.13), round(0.68 * g, 3)),
+            "firstperson_lefthand": HD.pose((0, 90, -25), (1.13, 3.2, 1.13), round(0.68 * g, 3)),
+            "gui": HD.pose((15, -30, 0), gt, g),
+            "fixed": HD.pose((0, 180, 0), gt, g),
+            "ground": HD.pose((0, 0, 0), (0, 2, 0), round(0.5 * g, 3)),
+        }
+
+    def model(self):
+        size = self.atlas.size
+        return {
+            "credit": "RESONA npc_tools.py",
+            "texture_size": [size, size],
+            "textures": {"0": f"resona:item/npc/{self.id}", "particle": f"resona:item/npc/{self.id}"},
+            "elements": self.elements,
+            "display": self.display(),
+        }
+
+
+def _r(v):
+    v = round(v, 4)
+    return int(v) if v == int(v) else v
+
+
+# ------------------------------------------------------------------------------------------ painters
+# Light from above, no outlines: tops one step lighter, undersides one step darker; the game's face shading adds the
+# rest. Parts separate by value (two steps) or a different ramp.
+
+def mat(ramp, base, top=None, bottom=None, grain=None):
+    """Plain material: sides ``base`` (optional ``grain(x, y) -> delta``), up face +1, down face -1."""
+    hi = min(base + 1, 5)
+
+    def f(face, x, y, w, h):
+        if face == "up":
+            return f"{ramp}.{top if top is not None else hi}"
+        if face == "down":
+            return f"{ramp}.{bottom if bottom is not None else max(0, base - 1)}"
+        d = grain(x, y) if grain else 0
+        return f"{ramp}.{max(0, base + d)}"
+    return f
+
+
+def wood(base=2):
+    # long grain: a darker streak every third column, a knot now and then
+    return mat("wood", base, grain=lambda x, y: -1 if x % 3 == 2 or (x * 7 + y * 3) % 23 == 0 else 0)
+
+
+def leather(base=1):
+    return mat("leather", base, grain=lambda x, y: 1 if (x * 5 + y * 3) % 11 == 0 else 0)
+
+
+def steel(base=2):
+    return mat("steel", base, grain=lambda x, y: 1 if y == 0 else 0)
+
+
+def bronze(base=2):
+    return mat("bronze", base, grain=lambda x, y: 1 if y == 0 else 0)
+
+
+def gold(base=3):
+    return mat("gold", base, grain=lambda x, y: 1 if y == 0 and base < 5 else 0)
+
+
+def rows(*bands, default=None, caps=None):
+    """Horizontal bands on the side faces: bands = (y0, y1, ref) in face rows (y from the top)."""
+    def f(face, x, y, w, h):
+        if face in ("up", "down"):
+            return caps(face, x, y, w, h) if caps else default(face, x, y, w, h)
+        for y0, y1, ref in bands:
+            if y0 <= y < y1:
+                return ref(face, x, y, w, h) if callable(ref) else ref
+        return default(face, x, y, w, h)
+    return f
+
+
+def solid(ref):
+    return lambda face, x, y, w, h: ref
+
+
+# ------------------------------------------------------------------------------------------ tools
+
+def punting_pole():
+    """mor (ashen mire boatman): a long bamboo punting pole, iron-shod foot dark with mire mud, rope grip.
+    2.7 blocks tall, 2 px thick: reads as a pole at 16 blocks (the oak boat it replaces read as a boat)."""
+    t = Tool("punting_pole", "bamboo punting pole, iron foot, mud, rope grip", hold=(8, 1, 8), world=84)
+
+    def bamboo(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "dye_ochre.1"
+        yy = h - 1 - y                       # from the foot up
+        if yy < 6:                           # mire mud on the wet end
+            return "ash.2" if (x + yy) % 3 else "dye_moss.1"
+        if yy < 8:
+            return "dye_moss.1" if x % 2 else "ash.3"
+        node = (yy - 8) % 7
+        if node == 0:
+            return "dye_ochre.1"             # node ring
+        if node == 1:
+            return "hair_blond.3"            # lit swell above the ring
+        return "dye_ochre.3" if x == 0 else "dye_ochre.2"
+    t.box((7, -12, 7), (9, 30, 9), bamboo, name="shaft")
+    t.box((6.75, -14, 6.75), (9.25, -12, 9.25), rows((0, 1, "steel.2"), default=steel(1)), name="shoe")
+
+    def rope(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "dye_linen.1"
+        return "dye_linen.2" if (x + y) % 2 == 0 else "dye_linen.1"
+    t.box((6.75, -1, 6.75), (9.25, 3, 9.25), rope, faces=("north", "south", "east", "west"), name="grip")
+    return t
+
+
+def rift_lantern():
+    """zaha (rift warden): RESONA hand lantern - bronze frame, resonance-cyan panes that glow (light_emission),
+    hung from a ring. Replaces the vanilla lantern; cyan is the friendly resonance colour, never vio."""
+    t = Tool("rift_lantern", "bronze hand lantern, glowing cyan resonance panes", hold=(8, 12.25, 8), world=90,
+             scale=1.15)
+    t.box((7.25, 11.25, 7.75), (8.75, 13.25, 8.25), bronze(3), name="ring")
+    t.box((7, 10, 7), (9, 11.25, 9), bronze(3), name="knob")
+
+    def roof(face, x, y, w, h):
+        if face == "up":
+            ring = min(x, y, w - 1 - x, h - 1 - y)
+            return "bronze.3" if ring else "bronze.2"
+        if face == "down":
+            return "bronze.0"
+        return "bronze.2"
+    t.box((5.5, 9, 5.5), (10.5, 10, 10.5), roof, name="roof")
+
+    def glass(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "bronze.1"
+        if x == 0 or x == w - 1:
+            return "bronze.1"                # corner posts
+        if y == h // 2:
+            return "bronze.2"                # mid bar
+        return "cyan.5" if (x, y) in ((1, 1), (1, h // 2 + 1)) else "cyan.4"
+    t.box((6, 3, 6), (10, 9, 10), glass, name="panes", glow=12)
+    t.box((5.5, 2, 5.5), (10.5, 3, 10.5), bronze(2), name="base")
+    t.box((6.5, 1.25, 6.5), (9.5, 2, 9.5), bronze(1), name="foot")
+    return t
+
+
+def armor_helm():
+    """emi (armour seller): a padded leather helmet with a bronze rim, ridge and nasal, carried by its strap."""
+    t = Tool("armor_helm", "leather helmet with bronze rim, ridge and nasal, hung by the strap", hold=(8, 11.5, 8),
+             world=90, scale=0.95)
+    t.box((7.5, 8.5, 7.6), (8.5, 12, 8.4), leather(2), name="strap")
+
+    def dome(face, x, y, w, h):
+        if face == "up":
+            return "leather.3"
+        if face == "down":
+            return "leather.0"
+        if y == 0:
+            return "leather.3"
+        if y == h - 2 and x % 2 == 1:
+            return "bronze.3"                # rivets above the rim
+        return "leather.2" if (x // 2 + y) % 3 else "leather.1"
+    t.box((5, 3, 5), (11, 7, 11), dome, name="crown")
+    t.box((6, 7, 6), (10, 8, 10), mat("leather", 2, top=3), name="top")
+    t.box((7.5, 7, 4.6), (8.5, 8.75, 11.4), bronze(3), name="ridge")
+    t.box((4.6, 2, 4.6), (11.4, 3, 11.4), bronze(2), name="rim")
+    t.box((4.75, -0.75, 6.5), (5.5, 2, 10), leather(1), name="cheek_r")
+    t.box((10.5, -0.75, 6.5), (11.25, 2, 10), leather(1), name="cheek_l")
+    t.box((7.5, -0.25, 4.1), (8.5, 2, 4.6), bronze(3), name="nasal")
+    return t
+
+
+def potion_flask():
+    """pio (potion seller): round-bellied glass flask of red healing draught, cork stopper, parchment label."""
+    t = Tool("potion_flask", "round flask of red draught, cork, label", hold=(8, 8.75, 8), world=90, scale=1.1)
+    t.box((7.25, 11, 7.25), (8.75, 12.25, 8.75), wood(3), name="cork")
+    t.box((6.75, 10, 6.75), (9.25, 11, 9.25), mat("dye_linen", 3), name="lip")
+
+    def neck(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "cyan.4"
+        return "cyan.5" if x == 0 else "cyan.4"
+    t.box((7.25, 7.5, 7.25), (8.75, 10, 8.75), neck, faces=("north", "south", "east", "west"), name="neck")
+
+    def liquid(face, x, y, w, h):
+        if face == "up":
+            return "hp.3"
+        if face == "down":
+            return "hp.0"
+        if face == "north" and 1 <= x <= w - 2 and h // 2 - 1 <= y <= h // 2:
+            return "parch.4" if y == h // 2 - 1 else "parch.3"     # label
+        if x == 1 and y == 1:
+            return "hp.3"                                            # glint
+        return "hp.2" if y < h - 1 else "hp.1"
+    t.box((6, 6.5, 6), (10, 7.5, 10), mat("hp", 2, top=3), name="shoulder")
+    t.box((5, 1.5, 5), (11, 6.5, 11), liquid, name="belly")
+    t.box((6, 0.75, 6), (10, 1.5, 10), mat("hp", 1), name="base")
+    return t
+
+
+def brass_compass():
+    """ben (general goods, thirty unsold compasses): a brass pocket compass on a short chain, dial to the front,
+    a resonance-cyan pivot."""
+    t = Tool("brass_compass", "brass pocket compass on a chain, dial forward", hold=(8, 12.75, 8), world=90,
+             scale=1.15)
+    t.box((7.25, 12, 7.75), (8.75, 13.5, 8.25), bronze(3), name="ring")
+    t.box((7.75, 10.5, 7.85), (8.25, 12, 8.15), bronze(2), faces=("north", "south", "east", "west"), name="chain")
+    t.box((7.25, 9.25, 7.25), (8.75, 10.5, 8.75), bronze(3), name="crown")
+
+    def case(face, x, y, w, h):
+        if face == "north":
+            cx, cy = (w - 1) / 2, (h - 1) / 2
+            dx, dy = x - cx, y - cy
+            r = max(abs(dx), abs(dy))
+            if r >= cx:
+                return "bronze.1" if abs(dx) == abs(dy) else "bronze.3"     # rim, darker cut corners
+            if (x, y) == (round(cx), round(cy)) or (x, y) == (int(cx), int(cy)):
+                return "cyan.4"                                               # pivot
+            if dx == -dy and dy < 0:
+                return "hp.2"                                                 # needle north half
+            if dx == -dy and dy > 0:
+                return "dye_slate.2"
+            if (x in (1, w - 2) and abs(dy) < 1) or (y in (1, h - 2) and abs(dx) < 1):
+                return "ink.2"                                                # cardinal ticks
+            return "parch.4"
+        if face in ("up", "down"):
+            return "bronze.3" if face == "up" else "bronze.1"
+        if face == "south":
+            return "bronze.2" if (x + y) % 4 else "bronze.3"
+        return "bronze.2"
+    t.box((4.5, 2.5, 7), (11.5, 9.5, 9), case, name="case")
+    return t
+
+
+def ledger(ident, note, cover, corner, band, extra):
+    t = Tool(ident, note, hold=(8.5, 9.25, 8.25), world=90)
+
+    def book(face, x, y, w, h):
+        cr, ct = cover
+        if face == "up":
+            return "parch.4" if 0 < y < h - 1 and x < w - 1 else f"{cr}.{ct}"
+        if face == "down":
+            return "parch.3" if 0 < y < h - 1 and x < w - 1 else f"{cr}.{max(0, ct - 1)}"
+        if face == "west":                                  # fore-edge: pages
+            return "parch.3" if y % 2 else "parch.4"
+        if face == "east":                                  # spine
+            if y in (1, h - 2):
+                return f"{band[0]}.{band[1]}"
+            return f"{cr}.{max(0, ct - 1)}"
+        # covers (north / south)
+        if (x in (0, w - 1)) and (y in (0, h - 1)):
+            return f"{corner[0]}.{corner[1]}"
+        if y == h // 2 and face == "north":
+            return f"{band[0]}.{band[1]}"
+        return f"{cr}.{ct}" if (x + y) % 5 else f"{cr}.{min(5, ct + 1)}"
+    t.box((5.5, 1, 7), (11.5, 10, 9.5), book, name="book")
+    extra(t)
+    return t
+
+
+def ledger_market():
+    """rahim (exchange keeper): a fat, worn trade ledger - leather cover, bronze corners, slips of paper sticking
+    out of the top."""
+    def slips(t):
+        t.box((6.5, 10, 7.5), (8, 11.25, 9), mat("parch", 4), faces=("north", "south", "east", "west", "up"),
+              name="slip_a")
+        t.box((9, 10, 7.75), (10.5, 10.75, 8.75), mat("parch", 3), faces=("north", "south", "east", "west", "up"),
+              name="slip_b")
+    return ledger("ledger_market", "worn trade ledger, bronze corners, paper slips", ("leather", 1), ("bronze", 3),
+                  ("gold", 3), slips)
+
+
+def ledger_bank():
+    """cecil (banker): a neat indigo account book with gold corners, a gold clasp and a red ribbon marker."""
+    def clasp(t):
+        t.box((11.5, 4.5, 7.5), (12, 6.5, 9), gold(4), faces=("north", "south", "east", "up", "down"), name="clasp")
+        t.box((7, -1.5, 7.75), (7.75, 1, 8.25), mat("hp", 1), faces=("north", "south", "east", "west", "down"),
+              name="ribbon")
+    return ledger("ledger_bank", "indigo account book, gold clasp, ribbon", ("dye_indigo", 1), ("gold", 3),
+                  ("gold", 4), clasp)
+
+
+def bread_basket():
+    """masa (provisions): a woven basket of bread with a leek and an apple, carried by its handle."""
+    t = Tool("bread_basket", "woven basket, bread loaves, leek, apple", hold=(8, 10.5, 8), world=90)
+
+    def handle(face, x, y, w, h):
+        return "wood.3" if face == "up" else ("wood.1" if face == "down" else "wood.2")
+    t.box((7.5, 6, 5.25), (8.5, 10, 6), handle, name="post_n")
+    t.box((7.5, 6, 10), (8.5, 10, 10.75), handle, name="post_s")
+    t.box((7.5, 10, 5.25), (8.5, 11, 10.75), handle, name="bar")
+
+    def weave(face, x, y, w, h):
+        if face == "up":
+            return "dye_ochre.1"
+        if face == "down":
+            return "dye_ochre.0"
+        return ("hair_blond.2", "dye_ochre.2")[(x + y) % 2] if y else "dye_ochre.3"
+    t.box((5, 1, 5), (11, 6, 11), weave, name="basket")
+    t.box((4.75, 5.25, 4.75), (11.25, 6.25, 11.25), mat("wood", 3, top=3), faces=("north", "south", "east", "west",
+                                                                                   "up"), name="rim")
+
+    def loaf(face, x, y, w, h):
+        if face == "up":
+            return "parch.4" if x % 3 == 1 else "dye_ochre.3"       # scored crust
+        return "dye_ochre.3" if y == 0 else "dye_ochre.2"
+    t.box((5.5, 6.25, 6), (8.5, 7.75, 9.75), loaf, name="loaf_a")
+    t.box((8.25, 6.25, 6.75), (10.75, 7.25, 10.25), loaf, name="loaf_b")
+
+    def leek(face, x, y, w, h):
+        if face == "up":
+            return "dye_moss.3"
+        return "dye_moss.3" if y < h - 2 else "dye_linen.3"
+    t.box((9.5, 6.25, 5.5), (10.25, 10.75, 6.25), leek, name="leek")
+    t.box((5.75, 6.25, 9.75), (7.25, 7.5, 10.75), mat("hp", 2, top=3), name="apple")
+    return t
+
+
+def hand_lens():
+    """selma (Glass Company branch head): a bronze-rimmed hand lens of company glass, a wooden handle."""
+    t = Tool("hand_lens", "bronze-rimmed hand lens, wood handle", hold=(8, 3.5, 8), world=76)
+    t.box((7.25, 0.5, 7.25), (8.75, 7, 8.75), wood(1), name="handle")
+    t.box((7, 6.5, 7), (9, 8, 9), bronze(2), name="ferrule")
+
+    def lens(face, x, y, w, h):
+        if face in ("north", "south"):
+            if x in (0, w - 1) or y in (0, h - 1):
+                return "bronze.1" if (x in (0, w - 1)) and (y in (0, h - 1)) else "bronze.3"
+            if (x, y) == (1, 1) or (x, y) == (2, 1):
+                return "cyan.5"
+            return "cyan.4" if x + y < w else "cyan.3"
+        return "bronze.2"
+    t.box((5, 8, 7.5), (11, 14, 8.5), lens, name="lens")
+    return t
+
+
+def clipboard():
+    """felix (guild clerk, loves forms): a guild clipboard - a filled-in form under a bronze clip, red wax seal."""
+    t = Tool("clipboard", "wooden clipboard, form, bronze clip, wax seal", hold=(8, 9.75, 7.6), world=90)
+
+    def board(face, x, y, w, h):
+        if face == "north":
+            if 0 < x < w - 1 and 1 < y < h - 1:
+                if (x, y) == (w - 2, h - 3) or (x, y) == (w - 3, h - 3):
+                    return "hp.1"                                    # wax seal
+                return "ink.4" if y % 2 == 0 and x < w - 2 else "parch.4"   # written lines
+            return "wood.2"
+        return wood(2)(face, x, y, w, h)
+    t.box((5, 1, 7.25), (11, 10, 8), board, name="board")
+    t.box((6.5, 9, 7), (9.5, 10.5, 8.25), bronze(3), name="clip")
+    return t
+
+
+def notice_bundle():
+    """nuri (quest board keeper): a bundle of notices tied crosswise with twine, a red pin through the top."""
+    t = Tool("notice_bundle", "tied stack of notices, twine, red pin", hold=(8, 9, 8), world=90)
+    t.box((7.5, 8, 7.75), (8.5, 9.75, 8.25), mat("dye_ochre", 1), faces=("north", "south", "east", "west", "up"),
+          name="knot")
+
+    def stack(face, x, y, w, h):
+        cx = w // 2
+        if face == "up":
+            return "dye_ochre.1" if x == cx or y == h // 2 else "parch.4"
+        if face == "down":
+            return "parch.2"
+        if x == cx and face in ("north", "south"):
+            return "dye_ochre.1"
+        if y == h // 2 and face in ("north", "south", "east", "west"):
+            return "dye_ochre.1"
+        if face in ("east", "west"):
+            return "parch.3" if y % 2 else "parch.4"
+        if face == "north" and (x, y) == (1, 1):
+            return "hp.2"                                            # pin head
+        return "parch.4" if (x + 2 * y) % 7 else "parch.3"
+    t.box((5.5, 1, 6.5), (10.5, 8, 9.5), stack, name="stack")
+    return t
+
+
+def brass_spyglass():
+    """mira (lighthouse keeper): a three-draw brass spyglass, leather grip, the objective glass catching cyan
+    light. Held pointing forward: from the front the lens is a bright disc."""
+    t = Tool("brass_spyglass", "three-draw brass spyglass, leather grip, cyan objective", hold=(8, -1, 8), world=12)
+    t.box((7.25, -6, 7.25), (8.75, -4, 8.75), bronze(1), name="eyepiece")
+
+    def grip(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "bronze.2"
+        if y in (0, h - 1):
+            return "bronze.3"
+        return "leather.1" if (x + y) % 3 else "leather.2"
+    t.box((6.75, -4, 6.75), (9.25, 3, 9.25), grip, name="draw1")
+
+    def tube(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "bronze.2"
+        if y == 1:
+            return "gold.4"
+        return "bronze.3" if x == 0 else "bronze.2"
+    t.box((6.5, 3, 6.5), (9.5, 9, 9.5), tube, name="draw2")
+
+    def objective(face, x, y, w, h):
+        if face == "up":
+            ring = min(x, y, w - 1 - x, h - 1 - y)
+            if ring == 0:
+                return "bronze.3"
+            return "cyan.5" if (x, y) == (1, 1) else "cyan.4"
+        if face == "down":
+            return "bronze.1"
+        return "bronze.3" if y == 0 else "bronze.2"
+    t.box((6.25, 9, 6.25), (9.75, 12, 9.75), objective, name="objective")
+    return t
+
+
+def survey_rod():
+    """ibra (company surveyor): a banded survey rod (red and linen every 4 texels), bronze sight vane on top,
+    iron spike foot."""
+    t = Tool("survey_rod", "banded survey rod, bronze sight vane, iron spike", hold=(8, 0, 8), world=86)
+
+    def bands(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "cloth.1"
+        k = (y // 4) % 2
+        return ("dye_linen.3", "cloth.2")[k] if x else ("dye_linen.2", "cloth.1")[k]
+    t.box((7, -12, 7), (9, 26, 9), bands, name="rod")
+    t.box((7.5, -14, 7.5), (8.5, -12, 8.5), steel(1), faces=("north", "south", "east", "west", "down"), name="spike")
+    t.box((5, 26, 7.5), (11, 27, 8.5), bronze(3), name="vane")
+    t.box((7, 27, 7), (9, 28.25, 9), bronze(2), name="cap")
+    return t
+
+
+def fishing_rod():
+    """esa (angler): a bamboo rod with a cork grip and a bronze reel, the line hanging plumb from the tip to a
+    red-and-white float. Held out forward (world 50 deg); the line is a stepped run of small boxes along the world
+    vertical (no element rotation needed)."""
+    w = 50.0
+    t = Tool("fishing_rod", "bamboo rod, cork grip, bronze reel, line and float", hold=(8, -1, 8), world=w)
+
+    def rod(face, x, y, ww, h):
+        if face in ("up", "down"):
+            return "dye_ochre.1"
+        return "dye_ochre.1" if (h - y) % 8 == 0 else ("dye_ochre.3" if x == 0 else "dye_ochre.2")
+    t.box((7.4, 3, 7.4), (8.6, 30, 8.6), rod, name="rod")
+
+    def cork(face, x, y, ww, h):
+        return "parch.2" if (x + y) % 3 else "parch.1"
+    t.box((7, -4, 7), (9, 3, 9), cork, name="grip")
+    t.box((9, 0.5, 7.25), (10, 3, 8.75), bronze(2), name="reel")
+    t.box((7.25, 29.5, 7.25), (8.75, 30.25, 8.75), bronze(3), name="tip")
+    # world-down direction in model (y, z): -(sin w, cos w)
+    dy, dz = -math.sin(math.radians(w)), -math.cos(math.radians(w))
+    y, z = 29.5, 8.0
+    step = 1.25
+    for i in range(9):
+        ny, nz = y + dy * step, z + dz * step
+        t.box((7.8, min(y, ny), min(z, nz) - 0.2), (8.2, max(y, ny), max(z, nz) + 0.2), solid("dye_linen.3"),
+              name=f"line{i}")
+        y, z = ny, nz
+    t.box((7.25, y - 1.5, z - 0.75), (8.75, y, z + 0.75), rows((0, 1, "dye_linen.3"), default=solid("hp.2"),
+                                                               caps=lambda f, *a: "dye_linen.3" if f == "up" else "hp.1"),
+          name="float")
+    return t
+
+
+def reins_coil():
+    """tobi (carter, horse named Bori): a coil of leather reins with a bronze bit ring and a loose end."""
+    t = Tool("reins_coil", "coiled leather reins, bronze bit ring, loose end", hold=(8, 9.75, 8), world=90)
+    st = leather(2)
+    t.box((5, 9, 7.25), (11, 10.25, 8.75), st, name="top")
+    t.box((5, 2, 7.25), (11, 3.25, 8.75), st, name="bottom")
+    t.box((5, 3.25, 7.25), (6.25, 9, 8.75), st, name="side_r")
+    t.box((9.75, 3.25, 7.25), (11, 9, 8.75), st, name="side_l")
+    t.box((6.25, 8.25, 6.75), (10.5, 9.25, 7.25), leather(1), name="second_turn")
+    t.box((5.5, 0, 6.5), (7.5, 2, 7.25), bronze(3), name="bit_ring")
+    t.box((9.5, -3.5, 7.6), (10.5, 2, 8.4), leather(1), name="loose_end")
+    return t
+
+
+def shepherd_crook():
+    """popo (shepherd child): a wooden crook with the hook turned outward (a J from the front) and a moss ribbon."""
+    t = Tool("shepherd_crook", "wooden shepherd's crook, moss ribbon", hold=(8, 0, 8), world=82)
+    t.box((7.25, -11, 7.25), (8.75, 25, 8.75), wood(2), name="shaft")
+    t.box((7.25, 25, 7.25), (13, 26.5, 8.75), wood(3), name="hook_top")
+    t.box((11.5, 21.5, 7.25), (13, 25, 8.75), wood(2), name="hook_tip")
+    t.box((7, 19, 7), (9, 20, 9), mat("dye_moss", 2, top=3), name="ribbon")
+    t.box((8.75, 16, 7.6), (9.5, 19, 8.4), mat("dye_moss", 2), name="ribbon_tail")
+    return t
+
+
+def waterskin():
+    """tali (desert guide child): a stitched leather waterskin with a bronze stopper and an ochre band."""
+    t = Tool("waterskin", "leather waterskin, bronze stopper, ochre band", hold=(8, 10, 8), world=90)
+    t.box((7.5, 8, 7.6), (8.5, 11, 8.4), leather(2), name="strap")
+    t.box((7.25, 6.5, 7.25), (8.75, 8, 8.75), bronze(3), name="stopper")
+
+    def bag(face, x, y, w, h):
+        if face == "up":
+            return "leather.3"
+        if face == "down":
+            return "leather.0"
+        if x == w // 2 and face in ("east", "west"):
+            return "leather.3"                                       # stitched seam
+        if y == 1:
+            return "dye_ochre.2"
+        return "leather.2" if (x + y) % 4 else "leather.1"
+    t.box((5.5, 0.5, 6.5), (10.5, 6.5, 9.5), bag, name="bag")
+    t.box((5, 1, 6), (11, 4, 10), mat("leather", 2), faces=("north", "south", "east", "west", "down"), name="belly")
+    return t
+
+
+def flour_sack():
+    """gord (miller): a linen flour sack tied at the neck, flour dust and the mill's wheat-ear mark."""
+    t = Tool("flour_sack", "tied linen flour sack, wheat-ear mark", hold=(9, 9.75, 8), world=90)
+    t.box((8, 8, 7), (10, 10.5, 9), mat("dye_linen", 2), name="neck")
+    t.box((7.75, 8.5, 6.75), (10.25, 9.25, 9.25), mat("dye_ochre", 1), faces=("north", "south", "east", "west"),
+          name="tie")
+
+    def sack(face, x, y, w, h):
+        if face == "up":
+            return "dye_linen.3"
+        if face == "down":
+            return "dye_linen.1"
+        if face == "north" and x == w // 2 and 1 <= y <= h - 2:
+            return "dye_ochre.2"                                     # wheat-ear stem
+        if face == "north" and abs(x - w // 2) == 1 and y in (2, 4):
+            return "dye_ochre.2"                                     # grains
+        if (x * 3 + y * 5) % 7 == 0:
+            return "dye_linen.3"                                     # flour dust
+        return "dye_linen.2"
+    t.box((5.5, 0, 5.5), (12.5, 8, 10.5), sack, name="sack")
+    t.box((6.5, 8, 6.5), (11.5, 8.75, 9.5), mat("dye_linen", 2), faces=("north", "south", "east", "west", "up"),
+          name="shoulder")
+    return t
+
+
+def wildflower_bunch():
+    """ona (wildflower pilgrim): a hand-tied bunch of field flowers - pink, yellow, white daisies, blue."""
+    t = Tool("wildflower_bunch", "hand-tied bunch of field flowers", hold=(8, 0, 8), world=82)
+
+    def stems(face, x, y, w, h):
+        return "dye_moss.1" if x % 2 else "dye_moss.2"
+    t.box((7.25, -3, 7.25), (8.75, 6, 8.75), stems, name="stems")
+    t.box((7, 2, 7), (9, 3, 9), mat("dye_ochre", 3), name="tie")
+    t.box((6, 5, 8.5), (7, 7, 9.25), mat("dye_moss", 3), name="leaf")
+    t.box((9, 4.5, 6.75), (10, 6.5, 7.5), mat("dye_moss", 3), name="leaf2")
+    t.box((5.75, 6, 7), (7.75, 8, 9), mat("cloth", 3, top=3), name="pink")
+    t.box((8, 6.5, 6.5), (10.25, 8.5, 8.5), mat("gold", 4, top=5), name="yellow")
+
+    def daisy(face, x, y, w, h):
+        if face == "north" and (x, y) == (1, 1):
+            return "gold.4"
+        return "dye_linen.3"
+    t.box((6.75, 8, 7.25), (9.25, 10.25, 9.25), daisy, name="daisy")
+    t.box((5.25, 7.75, 8.75), (6.75, 9.25, 10.25), mat("dye_indigo", 3), name="blue")
+    t.box((9, 8.25, 8.25), (10.5, 9.75, 9.75), mat("cloth", 2, top=3), name="red")
+    return t
+
+
+def winding_key():
+    """pippin (clockmaker): a big bronze winding key - butterfly bow facing front, square iron socket."""
+    t = Tool("winding_key", "bronze winding key, butterfly bow, iron socket", hold=(8, 0, 8), world=76)
+    t.box((7.25, -3, 7.25), (8.75, 7, 8.75), bronze(2), name="shaft")
+    t.box((6.75, -5, 6.75), (9.25, -3, 9.25), steel(1), name="socket")
+
+    def lobe(face, x, y, w, h):
+        if face in ("north", "south"):
+            if 0 < x < w - 1 and 0 < y < h - 1 and (x + y) % 2 == 0:
+                return "bronze.1"                                    # pierced work
+            return "bronze.3"
+        return "bronze.2"
+    t.box((3.5, 6.5, 7.5), (7, 11, 8.5), lobe, name="lobe_in")
+    t.box((9, 6.5, 7.5), (12.5, 11, 8.5), lobe, name="lobe_out")
+    t.box((7, 7.5, 7.25), (9, 10, 8.75), bronze(3), name="boss")
+    return t
+
+
+def herb_bundle():
+    """bori (herbalist): a bundle of drying herbs hung upside down, twine at the stems, a few yellow flowers."""
+    t = Tool("herb_bundle", "drying herb bundle, twine, yellow flowers", hold=(8, 9, 8), world=90)
+    t.box((7.25, 7, 7.25), (8.75, 10, 8.75), rows((1, 2, "dye_ochre.1"), default=solid("dye_moss.1")), name="stems")
+
+    def leaves(face, x, y, w, h):
+        if face == "up":
+            return "dye_moss.1"
+        if face == "down":
+            return "dye_moss.1" if (x + y) % 2 else None
+        if y == h - 1 and x % 2:
+            return None                                              # ragged tips
+        if (x * 3 + y) % 7 == 0:
+            return "gold.4"
+        return ("dye_moss.2", "dye_moss.3", "dye_moss.1")[(x + y * 2) % 3]
+    t.box((5.5, 1, 6.5), (10.5, 7, 9.5), leaves, name="leaves")
+    t.box((6.25, -1.5, 7), (9.75, 1, 9), leaves, name="tips")
+    return t
+
+
+def miner_pick():
+    """gren (old miner): a worn pick - one point turned outward (a T from the front), short hammer back, bronze
+    collar, a chip of cyan crystal stuck in the head."""
+    t = Tool("miner_pick", "worn miner's pick, outward point, cyan chip", hold=(8, 0, 8), world=80)
+    t.box((7.25, -4, 7.25), (8.75, 12, 8.75), wood(2), name="haft")
+    t.box((6.75, 11, 6.75), (9.25, 13.25, 9.25), bronze(1), name="collar")
+
+    def arm(face, x, y, w, h):
+        if face == "up":
+            return "steel.3"
+        if face == "down":
+            return "steel.1"
+        if face == "north" and (x, y) == (1, 0):
+            return "cyan.4"
+        return "steel.2" if y else "steel.3"
+    t.box((9.25, 11.25, 7.25), (15, 12.75, 8.75), arm, name="point")
+    t.box((15, 10.25, 7.5), (16.5, 12, 8.5), steel(3), name="tip")
+    t.box((4.5, 11, 7), (6.75, 13, 9), steel(1), name="hammer_back")
+    return t
+
+
+def strongbox():
+    """lupo (smuggler): a small locked strongbox - dark wood, bronze bands, a gold padlock, iron handle."""
+    t = Tool("strongbox", "dark wood strongbox, bronze bands, gold padlock", hold=(9, 10, 8), world=90)
+    t.box((8, 9.5, 7.5), (10, 10.5, 8.5), steel(2), name="handle")
+
+    def body(face, x, y, w, h):
+        if face == "up":
+            return "wood.2"
+        if face == "down":
+            return "wood.0"
+        if x in (1, w - 2):
+            return "bronze.2"
+        return "wood.1" if y % 2 else "wood.0"
+    t.box((6, 2, 6), (12, 8, 10), body, name="body")
+
+    def lid(face, x, y, w, h):
+        if face == "up":
+            return "bronze.2" if x in (1, w - 2) else "wood.2"
+        if face == "down":
+            return "wood.0"
+        return "bronze.3" if x in (1, w - 2) else "wood.2"
+    t.box((5.75, 8, 5.75), (12.25, 9.5, 10.25), lid, name="lid")
+    t.box((8.25, 4.5, 5.5), (9.75, 6.75, 6), rows((0, 1, "gold.4"), default=solid("gold.3")),
+          faces=("north", "east", "west", "up", "down"), name="padlock")
+    return t
+
+
+def reed_pipes():
+    """brita (Reedpipe village chief): a set of five reed pipes, longest on the inside, bound with moss cord -
+    the village's name in her hand."""
+    t = Tool("reed_pipes", "five reed pipes bound with moss cord", hold=(8, 1.5, 8), world=82)
+    xs = (4.8, 6.1, 7.4, 8.7, 10.0)
+    for i, (x, top) in enumerate(zip(xs, (10, 9, 8, 7, 6))):
+        def reed(face, xx, y, w, h):
+            if face == "up":
+                return "dye_ochre.0" if (xx, y) == (0, 0) else "dye_ochre.2"
+            if face == "down":
+                return "dye_ochre.1"
+            return "dye_ochre.1" if y == 3 else ("hair_blond.2" if xx == 0 else "dye_ochre.3")
+        t.box((x, -1, 7.4), (x + 1.2, top, 8.6), reed, name=f"reed{i}")
+    cord = mat("dye_moss", 2, top=3)
+    t.box((4.6, 1, 7.2), (11.4, 2, 8.8), cord, faces=("north", "south", "east", "west"), name="cord_a")
+    t.box((4.6, 3.5, 7.2), (11.4, 4.25, 8.8), cord, faces=("north", "south", "east", "west"), name="cord_b")
+    return t
+
+
+def smith_hammer():
+    """orban (blacksmith): a forging hammer - steel head across (face outward, peen inward: a T from the front),
+    ash haft with a leather grip, soot on the head. The bellhammer weapon it replaces read as a bell."""
+    t = Tool("smith_hammer", "forging hammer, steel head across, leather grip", hold=(8, -1.5, 8), world=72)
+    t.box((7.25, -4, 7.25), (8.75, 10, 8.75), wood(2), name="haft")
+    t.box((7, -4, 7), (9, 1, 9), leather(1), name="grip")
+
+    def head(face, x, y, w, h):
+        if face == "up":
+            return "steel.3" if x < w - 2 else "ash.2"
+        if face == "down":
+            return "steel.1"
+        if face == "east":
+            return "steel.3"                                         # struck face, polished
+        if (x * 5 + y * 3) % 7 == 0:
+            return "ash.2"                                           # soot
+        return "steel.2" if y else "steel.3"
+    t.box((5.5, 10, 6.5), (12.5, 13, 9.5), head, name="head")
+    t.box((4.25, 10.75, 7), (5.5, 12.25, 9), steel(1), name="peen")
+    t.box((7.5, 13, 7.5), (8.5, 13.5, 8.5), bronze(2), name="wedge")
+    return t
+
+
+def sheathed_sword():
+    """garon (arms dealer): a one-handed sword in its scabbard, held by the scabbard to show the customer - gold
+    cross guard (a cross from the front), wrapped grip, bronze fittings. Not wielded, so no edge-forward pose; the
+    bare greatsword it replaces read as a thin grey line at 3 blocks (the blade is edge-on)."""
+    t = Tool("sheathed_sword", "sword in leather scabbard, gold guard, bronze fittings", hold=(8, 3, 8), world=74)
+
+    def scab(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "leather.0"
+        if y in (3, 4):
+            return "bronze.2"                                        # locket band
+        return "leather.1" if x else "leather.2"
+    t.box((7, -8, 7), (9, 8, 9), scab, name="scabbard")
+    t.box((6.75, -9.5, 6.75), (9.25, -8, 9.25), bronze(2), name="chape")
+    t.box((6.75, 7, 6.75), (9.25, 8.5, 9.25), bronze(3), name="throat")
+    t.box((4.25, 8.5, 7.5), (11.75, 9.75, 8.5), gold(3), name="guard")
+
+    def wrap(face, x, y, w, h):
+        return "leather.2" if (x + y) % 2 else "leather.3"
+    t.box((7.25, 9.75, 7.25), (8.75, 14, 8.75), wrap, name="grip")
+    t.box((6.75, 14, 6.75), (9.25, 15.5, 9.25), gold(3), name="pommel")
+    return t
+
+
+def all_tools():
+    return [punting_pole(), rift_lantern(), armor_helm(), potion_flask(), brass_compass(), ledger_market(),
+            ledger_bank(), bread_basket(), hand_lens(), clipboard(), notice_bundle(), brass_spyglass(), survey_rod(),
+            fishing_rod(), reins_coil(), shepherd_crook(), waterskin(), flour_sack(), wildflower_bunch(),
+            winding_key(), herb_bundle(), miner_pick(), strongbox(), reed_pipes(), smith_hammer(), sheathed_sword()]
+
+
+# ------------------------------------------------------------------------------------------ preview
+
+def preview(tools, path, S=6):
+    """Front (north) and side (east) orthographic views of every tool, painter's order, on a mid background."""
+    from PIL import ImageDraw
+    cell = 48 * S // 2
+    cols = 7
+    rows_n = (len(tools) + cols - 1) // cols
+    img = Image.new("RGBA", (cols * cell * 2, rows_n * (cell + 14)), (96, 100, 96, 255))
+    d = ImageDraw.Draw(img)
+    for i, t in enumerate(tools):
+        ox = (i % cols) * cell * 2
+        oy = (i // cols) * (cell + 14)
+        tex = t.atlas.img
+        sz = t.atlas.size
+        for view in (0, 1):
+            vx = ox + view * cell
+            # project: front = (x, y) looking from -z (draw far boxes first: larger z first)
+            order = sorted(range(len(t.elements)),
+                           key=lambda k: -(t.elements[k]["from"][2] if view == 0 else -t.elements[k]["to"][0]))
+            for k in order:
+                el = t.elements[k]
+                f = "north" if view == 0 else "east"
+                if f not in el["faces"]:
+                    continue
+                u0, v0, u1, v1 = el["faces"][f]["uv"]
+                crop = tex.crop((int(u0 * sz / 16), int(v0 * sz / 16), max(int(u0 * sz / 16) + 1, int(round(u1 * sz / 16))),
+                                 max(int(v0 * sz / 16) + 1, int(round(v1 * sz / 16)))))
+                a, b = (el["from"][0], el["to"][0]) if view == 0 else (el["from"][2], el["to"][2])
+                y0, y1 = el["from"][1], el["to"][1]
+                w = max(1, int(round((b - a) * S / 2)))
+                h = max(1, int(round((y1 - y0) * S / 2)))
+                crop = crop.resize((w, h), Image.NEAREST)
+                px = vx + int((a + 16) * S / 2)
+                if view == 1:
+                    px = vx + int((32 - b + 0) * S / 2)
+                py = oy + int((32 - y1) * S / 2)
+                img.alpha_composite(crop, (max(0, px), max(0, py)))
+        d.text((ox + 4, oy + cell), t.id, fill=(255, 255, 255, 255))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--preview", action="store_true")
+    args = ap.parse_args(argv)
+    pal = Palette(ROOT / "resourcepack" / "palette.yml")
+    tools = [t.build(pal) for t in all_tools()]
+    for t in tools:
+        for el in t.elements:
+            for v in el["from"] + el["to"]:
+                if not -16 <= v <= 32:
+                    raise SystemExit(f"{t.id}/{el['name']}: coordinate {v} outside -16..32")
+    if args.check:
+        print(f"OK (check): {len(tools)} tools")
+        return 0
+    MODELS.mkdir(parents=True, exist_ok=True)
+    TEXTURES.mkdir(parents=True, exist_ok=True)
+    lines = ["# NPC hand items (docs/modules/npc_presentation.md §3.3). Written by tools/pack/art/npc_tools.py: edit there.",
+             "# Held by mannequins in the main hand: content/npcs equipment {main_hand: {model: npc/<tool>}}.",
+             "items:"]
+    for t in tools:
+        (MODELS / f"{t.id}.json").write_text(json.dumps(t.model(), indent=1) + "\n")
+        t.atlas.img.save(TEXTURES / f"{t.id}.png", optimize=True)
+        lines += [f"  npc/{t.id}:            # {t.note}", "    type: model", f"    model: npc/{t.id}",
+                  f'    textures: {{"0": {{png: item/npc/{t.id}.png}}}}']
+    DECL.write_text("\n".join(lines) + "\n")
+    if args.preview:
+        preview(tools, PREVIEW)
+        print(f"preview -> {PREVIEW.relative_to(ROOT)}")
+    print(f"wrote {len(tools)} tools")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

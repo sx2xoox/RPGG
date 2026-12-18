@@ -86,10 +86,10 @@ public final class AdventureCommands {
                         .then(Commands.literal("start").then(Commands.argument("id", StringArgumentType.word())
                                 .suggests(suggest(() -> adv.events.asMap().keySet())).executes(this::eventStart)))
                         .then(Commands.literal("stop").then(Commands.argument("instance", StringArgumentType.word())
-                                .suggests(suggest(() -> events.active().stream().map(e -> e.instance).toList()))
+                                .suggests(suggest(() -> java.util.stream.Stream.concat(java.util.stream.Stream.of("last"), events.active().stream().map(e -> e.instance)).toList()))
                                 .executes(ctx -> eventStop(ctx, false))))
                         .then(Commands.literal("win").then(Commands.argument("instance", StringArgumentType.word())
-                                .suggests(suggest(() -> events.active().stream().map(e -> e.instance).toList()))
+                                .suggests(suggest(() -> java.util.stream.Stream.concat(java.util.stream.Stream.of("last"), events.active().stream().map(e -> e.instance)).toList()))
                                 .executes(ctx -> eventStop(ctx, true))))
                         .then(Commands.literal("clear").executes(ctx -> {
                             events.stopAll();
@@ -171,6 +171,12 @@ public final class AdventureCommands {
 
     private int eventStop(CommandContext<CommandSourceStack> ctx, boolean win) {
         String inst = StringArgumentType.getString(ctx, "instance");
+        // "last" = the most recently started running event (scripts and QA cannot know the random instance id)
+        if ("last".equals(inst)) {
+            ActiveEvent latest = null;
+            for (ActiveEvent e : events.active()) latest = e;
+            if (latest != null) inst = latest.instance;
+        }
         boolean ok = events.stop(inst, win);
         send(ctx.getSource().getSender(), ok ? "adventure.admin.event.stopped" : "adventure.admin.unknown", Text.ph("instance", inst));
         return ok ? 1 : 0;

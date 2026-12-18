@@ -36,6 +36,14 @@ gust_cut:
       description:
         - 부채 한 장을 세워 빠르게 던진다. 부채는 적 셋까지 꿰뚫고 끝에서 되돌아오며 다시 벤다.
         - 박자가 쌓여 있을수록 깊게 벤다. 박자는 쓰지 않는다.
+      on_cast:
+        - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+        - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+        - {type: sound, sound: item.armor.equip_elytra, volume: 0.9, pitch: 1.3, at: caster}
+        # 던지는 손: 가슴 앞을 짧게 긋는 장미빛 호와 바람 한 줌. 부채가 빨라 날아가는 모습만으로는 시전이 안 읽혔다.
+        - {type: particles, particle: dust, color: mythic, size: 1.0, shape: arc, radius: 1.6, angle: 100, points: 14, at: caster, y: 1.2}
+        - {type: particles, particle: small_gust, shape: arc, radius: 1.4, angle: 60, points: 2, at: caster, y: 1.2}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.5, pitch: 1.9, at: caster}
       delivery:
         type: projectile
         speed: 2.2
@@ -43,8 +51,8 @@ gust_cut:
         hit_radius: 0.6
         max_distance: 14
         return: true
-        trail: {particle: cherry_leaves, count: 1, spread: 0.05}
-        display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
+        trail: {particle: dust, color: mythic, size: 0.8, count: 1, spread: 0.04}
+        display: {model: fx/twin_fan, material: paper, scale: 0.75, spin: true}
       actions:
         - type: damage
           target: primary
@@ -113,8 +121,7 @@ gale_flurry:
   spec: bladedancer
   name: 휘모리
   description:
-    - 적 하나를 향해 0.7초 동안 철선으로 네 번 몰아친다. 바로 옆의 적 하나도 같이 베인다.
-    - 박자가 쌓여 있을수록 한 번 한 번이 깊다. 마지막 칼에 박자를 모두 쓴다.
+    - 적 하나에게 0.7초 동안 철선으로 네 번 몰아치고, 바로 옆의 적 하나도 함께 벤다. 박자가 많을수록 깊고, 마지막 칼에 박자를 모두 쓴다.
   # 대무(광역 · 보호막, 박자 +20%/중첩)와 박자를 나눠 쓴다. 둘 중 무엇에 박자를 쓸지가 검무사의 판단이다.
   # 베는 범위는 고른 적을 가운데 둔 2칸 원(가까운 순 둘)이다. 부채꼴(시전자 기준 가까운 순)이면 고른 적보다 가까이 선
   # 잡몹 둘이 네 번을 다 받아 보스가 한 번도 맞지 않는다.
@@ -160,14 +167,17 @@ gale_flurry:
           coefficient: {base: 0.9, per_rank: 0.14}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
-        - {type: remove_status, target: self, effect: tempo}
         - {type: particles, particle: dust, color: mythic, size: 1.6, shape: arc, radius: 3.6, angle: 70, points: 20, y: 1.0}
         - {type: sound, sound: entity.player.attack.strong, volume: 1.0, pitch: 1.3}
+    # 박자 소모는 마지막 칼 뒤에 따로 둔다(같은 틱, 예약 순서대로 실행). 네 번의 칼이 같은 줄이라 툴팁이 한 묶음으로 보여 준다.
+    - type: delay
+      ticks: 12
+      actions:
+        - {type: remove_status, target: self, effect: tempo}
   by_weapon:
     twin_fans:
       description:
-        - 부채 네 장을 적 하나에게 날려 0.7초 동안 둘레를 돌며 베게 한다.
-        - 박자가 쌓여 있을수록 한 번 한 번이 깊다. 마지막 장에 박자를 모두 쓴다.
+        - 부채 네 장을 적 하나에게 날려 0.7초 동안 돌며 베게 한다. 박자가 많을수록 깊고, 마지막 장에 박자를 모두 쓴다.
       range: 12
       actions:
         - type: damage
@@ -200,9 +210,12 @@ gale_flurry:
               coefficient: {base: 0.95, per_rank: 0.15}
               scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
               hit: {particle: sweep_attack, count: 1}
-            - {type: remove_status, target: self, effect: tempo}
             - {type: particles, particle: cherry_leaves, shape: sphere, radius: 1.2, points: 20, at: primary, y: 1.0}
             - {type: sound, sound: entity.player.attack.strong, volume: 1.0, pitch: 1.4, at: primary}
+        - type: delay
+          ticks: 12
+          actions:
+            - {type: remove_status, target: self, effect: tempo}
 
 # ---------------------------------------------------------------- 장단사 (rhythmist)
 
@@ -264,9 +277,7 @@ onrush:
   spec: rhythmist
   name: 한달음
   description:
-    - 지정한 곳으로 한달음에 뛰어든다. 내려선 곳 둘레의 아군은 보호막을 얻고 4초 동안 견고해진다.
-    - 내려서며 가까운 적을 베고 느려지게 한다.
-    - 박자가 쌓여 있을수록 보호막이 두껍다. 박자는 쓰지 않는다.
+    - 지정한 곳으로 뛰어들어 가까운 적을 베고 느려지게 한다. 둘레 아군은 보호막을 얻고 4초 동안 견고해진다. 박자가 많을수록 보호막이 두껍다.
   # 철선은 근접 계열이다. 내려서며 밀어내면 다음 베기가 닿지 않으므로(바람날 문제와 같다) 밀지 않고 벤다.
   material: elytra
   level: 60
@@ -305,9 +316,7 @@ onrush:
     twin_fans:
       # 떨어져서 돕는 계열: 피해 대신 보호막을 넓히고 적을 아군에게서 밀어낸다.
       description:
-        - 지정한 곳으로 한달음에 뛰어든다. 내려선 곳 둘레의 아군은 보호막을 얻고 4초 동안 견고해진다.
-        - 내려선 곳 가까이의 적은 밀려나고 느려진다.
-        - 박자가 쌓여 있을수록 보호막이 두껍다. 박자는 쓰지 않는다.
+        - 지정한 곳으로 뛰어들어 가까운 적을 밀어내고 느려지게 한다. 둘레 아군은 보호막을 얻고 4초 동안 견고해진다. 박자가 많을수록 보호막이 두껍다.
       actions:
         - type: shield
           area: {radius: 7}
@@ -329,9 +338,8 @@ twelve_fans:
   class: dancer
   name: 열두 부채
   description:
-    - 선 자리 둘레에 부채 열두 장을 세워 3초 동안 돌린다. 그 안의 적은 계속 베인다.
-    - 끝에 부채가 한꺼번에 펼쳐지며 크게 베고 둘레 아군에게 보호막을 씌운다.
-    - 그때 내 박자가 가득 차고 아군은 받은 박자를 둘 얻는다. 기사단 의장대 부채잡이 열둘을 본떴다.
+    - 부채 열두 장이 3초 동안 둘레를 베다가 크게 펼쳐지며 아군을 감싼다.
+    - 기사단 의장대 부채잡이 열둘을 본떴다.
   # 끝에 박자 5 를 채워 대무·휘모리로 곧바로 이어 쓸 수 있게 한다. 박자를 쓰지 않는다.
   # 장판·부채·마무리는 시전한 자리에 고정한다. show 로 띄운 부채는 시전자를 따라오지 않으므로(SkillRuntime.show),
   # 장판만 따라오게(follow) 두면 부채와 피해 범위가 어긋난다.
@@ -348,13 +356,15 @@ twelve_fans:
     - {type: sound, sound: block.note_block.chime, volume: 1.0, pitch: 0.6, at: caster}
     - {type: sound, sound: entity.breeze.wind_burst, volume: 0.8, pitch: 0.8, at: caster}
   actions:
+    # 제자리 판은 부채를 몸 가까이(2.4칸) 낮게 돌린다. 3.5칸이면 3인칭 카메라(뒤 4칸)를 부채가 스치며 화면을 덮었다.
+    # 피해 범위(5칸)는 장판 테두리가 보여 준다.
     - type: show
-      display: {model: fx/ult/guard_fan, material: paper, scale: 1.2, height: 1.2}
+      display: {model: fx/ult/guard_fan, material: paper, scale: 1.0, height: 0.9}
       ticks: 60
-      end_scale: 1.6
+      end_scale: 1.3
       spin: 1080
       count: 12
-      radius: 3.5
+      radius: 2.4
     - type: zone
       radius: 5
       duration: 3
@@ -365,7 +375,7 @@ twelve_fans:
         - type: damage
           coefficient: {base: 0.5, per_rank: 0.04}
           hit: {particle: sweep_attack, count: 1}
-        - {type: particles, particle: cherry_leaves, shape: ring, radius: 3.5, points: 14, y: 1.2}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 4.2, points: 14, y: 0.6}
         - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.6}
     - type: delay
       ticks: 60
@@ -390,9 +400,7 @@ twelve_fans:
   by_weapon:
     twin_fans:
       description:
-        - 지정한 곳 둘레에 부채 열두 장을 세워 3초 동안 돌린다. 그 안의 적은 계속 베인다.
-        - 끝에 부채가 한꺼번에 펼쳐지며 크게 베고 그곳 둘레 아군에게 보호막을 씌운다.
-        - 그때 내 박자가 가득 차고 그곳 아군은 받은 박자를 둘 얻는다.
+        - 지정한 곳에서 부채 열두 장이 3초 동안 베다가 크게 펼쳐지며 아군을 감싼다.
         - 기사단 의장대 부채잡이 열둘을 본떴다.
       aim: ground
       range: 14

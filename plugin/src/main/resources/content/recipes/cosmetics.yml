@@ -103,10 +103,10 @@ alch_dye_bronze:
 alch_dye_rose:
   profession: alchemy
   category: material
-  level: 44
+  level: 48
   time: 6
-  xp: 80
-  ingredients: {marsh_orchid: 4, mire_peat: 1, windflower: 1}
+  xp: 84
+  ingredients: {marsh_orchid: 4, mire_peat: 1, lily_of_valley: 1}
   output: {item: dye_rose, amount: 1}
 
 alch_dye_mulberry:
@@ -130,7 +130,7 @@ alch_dye_kingfisher:
 alch_pet_lantern_toad:
   profession: alchemy
   category: material
-  level: 40
+  level: 58
   time: 10
   xp: 150
   ingredients: {toad_gland: 6, lantern_mushroom: 4, mire_peat: 3, amber_chip: 1}
@@ -151,5 +151,5 @@ smith_mount_clockwork_stag:
   level: 60
   time: 20
   xp: 600
-  ingredients: {rusted_gear: 20, steel_ingot: 12, gilt_bronze_ingot: 8, hard_log: 4, bell_metal_ingot: 2}
+  ingredients: {rusted_gear: 20, steel_ingot: 12, gilt_bronze_ingot: 8, bog_log: 4, bell_metal_ingot: 2}
   output: {item: mount_clockwork_stag, amount: 1}

@@ -133,6 +133,15 @@ public final class VariantService implements VariantHook {
         return t;
     }
 
+    /** Empties the glow teams at startup: entries of mobs from before a restart or crash would otherwise pile up in scoreboard.dat. */
+    public static void clearTeams() {
+        Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
+        for (Team t : main.getTeams()) {
+            if (!t.getName().startsWith(TEAM_PREFIX)) continue;
+            for (String entry : Set.copyOf(t.getEntries())) t.removeEntry(entry);
+        }
+    }
+
     /** Removes the dead mob's glow entry so the team does not grow without end. */
     public void forget(Entity e) {
         String entry = e.getUniqueId().toString();

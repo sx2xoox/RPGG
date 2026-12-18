@@ -30,7 +30,7 @@ public final class DunesRiftScar implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     @Override
@@ -81,14 +81,16 @@ public final class DunesRiftScar implements SitePlanner {
         // fused lumps thrown up out of the crack and frozen there: an arch of debris over the fissure, the biggest
         // lumps low at the ends, small ones high in the middle, each turning a little off the axis
         Sculpture s = new Sculpture();
-        int n = 15;
+        // (client v3: 15 lumps of r 1.3–3.1 on a 24-block arch touched and fused into one orange blob — now fewer,
+        // smaller pieces on a longer, higher arch with clear sky between them, sand-toned on top)
+        int n = 12;
         java.util.List<int[]> cores = new java.util.ArrayList<>();
         for (int i = 0; i < n; i++) {
             double t = i / (double) (n - 1);
-            double along = -12 + 24 * t + (Rand.u(salt + 11, i) - 0.5) * 2.5;
-            double across = (Rand.u(salt + 12, i) - 0.5) * 6;
-            double y = G + 3.5 + 9 * Math.sin(Math.PI * t) + Rand.u(salt + 13, i) * 2.5;
-            double size = 1.3 + 1.3 * (1 - Math.sin(Math.PI * t)) + Rand.u(salt + 14, i) * 0.5;
+            double along = -15 + 30 * t + (Rand.u(salt + 11, i) - 0.5) * 1.2;
+            double across = (i % 2 == 0 ? -1 : 1) * (1.0 + Rand.u(salt + 12, i) * 2.5);
+            double y = G + 3.0 + 13 * Math.sin(Math.PI * t) + Rand.u(salt + 13, i) * 1.5;
+            double size = 0.75 + 1.05 * (1 - Math.sin(Math.PI * t)) + Rand.u(salt + 14, i) * 0.35;
             double x = cx + ax * along - az * across, z = cz + az * along + ax * across;
             if (i % 3 == 1) {
                 // a shard of rift glass, tumbling: a tilted crystal with light caught in its core
@@ -105,7 +107,7 @@ public final class DunesRiftScar implements SitePlanner {
                 Rocks.add(s, "sand", x, y, z, size * 1.1, size * 0.95, size, salt + 15 + i, 0);
             }
         }
-        Mat[] sand = {Mat.of("RED_SANDSTONE"), Mat.of("CUT_RED_SANDSTONE"), Mat.of("SMOOTH_RED_SANDSTONE"), Mat.of("SANDSTONE")};
+        Mat[] sand = {Mat.of("RED_SANDSTONE"), Mat.of("SANDSTONE"), Mat.of("CUT_SANDSTONE"), Mat.of("SMOOTH_SANDSTONE")};
         Skin skin = c -> {
             if (c.part.equals("glass")) {
                 double q = Rand.patch(salt + 19, c.x, c.y, c.z, 1.2);
@@ -115,7 +117,7 @@ public final class DunesRiftScar implements SitePlanner {
             double edge = c.ny + 0.35 * Rand.patch(salt + 23, c.x, c.y, c.z, 1.3);
             if (edge < -0.5) return Rand.patch(salt + 20, c.x, c.y, c.z, 1.5) > 0.25 ? Mat.of("TINTED_GLASS", null, null, null) : Mat.of("CRYING_OBSIDIAN", null, null, null);
             if (edge < -0.25) return Rand.patch(salt + 24, c.x, c.y, c.z, 1.5) > 0 ? Mat.of("BROWN_STAINED_GLASS", null, null, null) : Mat.of("TERRACOTTA", null, null, null);
-            if (c.ny > 0.7 && Rand.patch(salt + 22, c.x, c.y, c.z, 2) > 0.45) return Mat.of("RED_SAND", null, null, null);
+            if (c.ny > 0.7 && Rand.patch(salt + 22, c.x, c.y, c.z, 2) > 0.45) return Mat.of("SMOOTH_SANDSTONE");
             return Skin.ramp(sand, Skin.light(c, Rand.patch(salt + 21, c.x, c.y, c.z, 2.5)));
         };
         Voxelizer.voxelize(s, skin, plan, new Voxelizer.Options(1.6, Set.of(), G + 1));

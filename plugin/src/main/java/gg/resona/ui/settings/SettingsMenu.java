@@ -114,7 +114,8 @@ public final class SettingsMenu extends Menu {
         Boolean on = e.on() == null ? null : e.on().apply(viewer);
         String model = on == null ? "gui/arrow_next" : on ? "gui/toggle_on" : "gui/toggle_off";
         Material fallback = on == null ? Material.CLOCK : on ? Material.LIME_DYE : Material.GRAY_DYE;
-        String hint = on == null ? "ui.settings.hint." + (e.id().equals("ui_volume") || e.id().equals("chat_channel") ? "cycle" : "open")
+        String hint = on == null ? "ui.settings.hint." + (e.id().equals("ui_volume") || e.id().equals("chat_channel")
+                || e.id().startsWith("dialogue_") ? "cycle" : "open")
                 : "ui.settings.hint.toggle";
         List<Component> lore = UiKit.lines(hint);
         Component name = Messages.item("ui.settings.value_name", Text.ph("name", Messages.get(e.nameKey())),

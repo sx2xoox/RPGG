@@ -57,6 +57,9 @@ economy:
       buyback_price_short: "<c:muted>되사기 가격</c:muted> <price> <c:error>부족</c:error>"
       buyback_ago: "<c:dim><ago> 전 판매</c:dim>"
       buyback_click: "<c:primary>클릭</c:primary> <c:muted>되사기</c:muted>"
+    buyback_empty:
+      name: "<c:dim>되사기 자리 · 비어 있음</c:dim>"
+      lore: "<c:dim>이 상점에 판 물건이 최근 <count>개까지 여기 남는다</c:dim>"
     buyback_tab:
       name: "<c:primary>되사기</c:primary>"
       lore:
@@ -280,6 +283,8 @@ economy:
       lore:
         - "<c:muted>첨부가 있는 편지 <count>통</c:muted>"
         - "<c:dim>인벤토리 공간만큼 받고 나머지는 보관</c:dim>"
+      none_name: "<c:dim>우편함 전체 받기</c:dim>"
+      none_lore: "<c:dim>받을 첨부가 있는 편지가 없음</c:dim>"
     info:
       name: "<c:primary>우편함</c:primary> <c:dim><page>/<pages></c:dim>"
       lore:

@@ -49,6 +49,14 @@ public final class FxPlayer {
 
     public void particles(Fx.Particle spec, SkillContext ctx) {
         if (spec == null) return;
+        if (spec.shape() == Fx.Shape.LINK) {
+            // caster to target: a thrown chain or a bolt along the cast, ending on the target however far it stood
+            Location from = ctx.caster().getLocation().add(0, spec.y(), 0);
+            LivingEntity t = ctx.primary();
+            Location to = t != null && t.isValid() ? TargetFinder.center(t) : ctx.origin().clone().add(0, spec.y(), 0);
+            link(spec, from, to);
+            return;
+        }
         Location base = anchor(spec.at(), ctx);
         Vector facing = ctx.direction();
         if (facing == null || facing.getX() * facing.getX() + facing.getZ() * facing.getZ() < 1e-6) {
@@ -75,6 +83,7 @@ public final class FxPlayer {
             case LINE -> points(w, type, data, at, ShapePoints.line(spec.length(), spec.points(), Geometry.flatten(facing)), spec);
             case SPIRAL -> points(w, type, data, at, ShapePoints.spiral(spec.radius(), spec.height(), spec.turns(), spec.points()), spec);
             case SPHERE -> points(w, type, data, at, ShapePoints.sphere(spec.radius(), spec.points()), spec);
+            case LINK -> points(w, type, data, at, ShapePoints.line(spec.length(), spec.points(), Geometry.flatten(facing)), spec);
         }
     }
 

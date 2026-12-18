@@ -311,6 +311,13 @@ class Session:
             # are taken: {mouse: {button: right, state: down}} ... {mouse: {button: right, state: up}}
             self.xi.button(val.get("button", "left"), str(val.get("state", "down")) == "down")
             self.record("mouse", spec=val)
+        elif kind == "keystate":
+            # hold a key across later steps, e.g. sneak while right-clicking: {keystate: {key: shift, state: down}}
+            if str(val.get("state", "down")) == "down":
+                self.xi.key_down(str(val["key"]))
+            else:
+                self.xi.key_up(str(val["key"]))
+            self.record("keystate", spec=val)
         elif kind == "wait_log":
             src = self.server.tail if val.get("source", "server") == "server" else self.client_tail
             ok = src.wait_for(val["pattern"], float(val.get("timeout", 30)))
@@ -344,7 +351,7 @@ class Session:
             self.acquire_lock(self.args.lock_timeout)
             if self.args.deploy_plugin:
                 self.deploy_plugin()
-            self.server = Server(launch.JAVA)
+            self.server = Server(launch.JAVA, os.environ.get("RESONA_SERVER_XMX", "3G"))  # lower it for a small private copy
             log("booting server")
             self.timings["server_boot_s"] = round(self.server.start(), 1)
             log(f"server up in {self.timings['server_boot_s']}s")

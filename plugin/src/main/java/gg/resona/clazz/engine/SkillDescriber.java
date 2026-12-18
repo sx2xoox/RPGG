@@ -25,7 +25,10 @@ public final class SkillDescriber {
 
     /** Whole percent; one decimal below 10% so small values that change with rank (4.8% → 5.2%) stay readable. */
     private static final DoubleFunction<String> PCT = v -> (Math.abs(v) < 0.1 ? Formats.decimal(v * 100) : Formats.integer(v * 100)) + "%";
-    private static final DoubleFunction<String> SEC = v -> Formats.decimal(v) + "초";
+    /** Durations from content: two decimals so 1.25 s does not read 1.2 s (one-decimal rounding is half-even). */
+    private static final DoubleFunction<String> SEC = v -> Formats.decimal2(v) + "초";
+    /** Cooldowns after the character's cooldown reduction: one decimal (88.5초, not 88.53초). */
+    private static final DoubleFunction<String> SEC1 = v -> Formats.decimal(v) + "초";
     private static final DoubleFunction<String> NUM = Formats::decimal;
 
     private SkillDescriber() {
@@ -47,7 +50,7 @@ public final class SkillDescriber {
         double cost = s.cost().at(r) * f;
         double nextCost = s.cost().at(n) * f;
         out.add(line("clazz.desc.cost", pair(cost, nextCost, NUM, next && cost != nextCost)));
-        out.add(line("clazz.desc.cooldown", pair(cooldownMillis / 1000.0, nextCooldownMillis / 1000.0, SEC, next && cooldownMillis != nextCooldownMillis)));
+        out.add(line("clazz.desc.cooldown", pair(cooldownMillis / 1000.0, nextCooldownMillis / 1000.0, SEC1, next && cooldownMillis != nextCooldownMillis)));
         if (s.delivery() instanceof Delivery.Channel ch) {
             out.add(line("clazz.desc.channel", pair(ch.duration().at(r), ch.duration().at(n), SEC, next && changes(ch.duration(), r, n)),
                     Text.ph("interval", Formats.decimal(ch.interval() / 20.0))));
@@ -106,7 +109,8 @@ public final class SkillDescriber {
     private static void describe(List<SkillAction> actions, int r, int n, boolean next, List<Component> out, Set<String> seen,
                                  EffectNames names, int depth) {
         String indent = depth == 0 ? "" : "  ".repeat(depth);
-        for (SkillAction a : actions) {
+        for (int i = 0; i < actions.size(); i++) {
+            SkillAction a = actions.get(i);
             Component c = switch (a) {
                 case SkillAction.Damage d -> {
                     damage(d, r, n, next, null, null, out, seen, indent);
@@ -149,9 +153,21 @@ public final class SkillDescriber {
                     yield null;
                 }
                 case SkillAction.Delay d -> {
-                    add(out, seen, indent(indent, line("clazz.desc.delay", Component.text(Formats.decimal(d.ticks() / 20.0)))));
-                    // each nested block dedupes on its own: identical hits in successive delays are separate hits
-                    describe(d.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
+                    // each nested block dedupes on its own: identical hits in successive delays are separate hits.
+                    // A run of delays with the same lines shares one block whose header lists every time
+                    // ("0.2 · 0.4 · 0.6초 뒤 발동"), so a four-hit flurry does not repeat the same hit three times.
+                    List<Component> body = new ArrayList<>();
+                    describe(d.actions(), r, n, next, body, new LinkedHashSet<>(), names, depth + 1);
+                    List<String> times = new ArrayList<>(List.of(Formats.decimal2(d.ticks() / 20.0)));
+                    while (i + 1 < actions.size() && actions.get(i + 1) instanceof SkillAction.Delay d2 && !body.isEmpty()) {
+                        List<Component> other = new ArrayList<>();
+                        describe(d2.actions(), r, n, next, other, new LinkedHashSet<>(), names, depth + 1);
+                        if (!plain(other).equals(plain(body))) break;
+                        times.add(Formats.decimal2(d2.ticks() / 20.0));
+                        i++;
+                    }
+                    add(out, seen, indent(indent, line("clazz.desc.delay", Component.text(String.join(" · ", times)))));
+                    out.addAll(body);
                     yield null;
                 }
                 case SkillAction.Chain ch -> {
@@ -167,7 +183,7 @@ public final class SkillDescriber {
                 case SkillAction.RemoveStatus rs -> line("clazz.desc.remove_status", Component.text(names.name(rs.effect())));
                 case SkillAction.When w -> {
                     Component cond = condition(w.condition(), names);
-                    // a conditional damage line keeps the shared "N칸 앞에서" header of an offset hit instead of
+                    // a conditional damage line keeps the shared "N~M칸 앞에서" header of an offset hit instead of
                     // prefixing the condition to the header and to the hit line
                     if (w.action() instanceof SkillAction.Damage d) {
                         damage(d, r, n, next, cond, null, out, seen, indent);
@@ -207,7 +223,7 @@ public final class SkillDescriber {
 
     /**
      * One damage line, optionally with a condition in front and a stack-scaling note after it. A hit centred
-     * ahead of the caster (whip tip) gets its own "N칸 앞에서" header line (shared by the hits at that spot)
+     * ahead of the caster (whip tip) gets its own "N~M칸 앞에서" header line (shared by the hits at that spot)
      * with the hit indented under it, because a suffix pushed the damage line past the tooltip width.
      */
     private static void damage(SkillAction.Damage d, int r, int n, boolean next, Component prefix, Component suffix,
@@ -219,7 +235,12 @@ public final class SkillDescriber {
         if (prefix != null) dl = Text.noItalic(prefix.append(dl));
         if (suffix != null) dl = dl.append(suffix);
         if (d.selector() != null && d.selector().offset() > 0) {
-            add(out, seen, indent(indent, Messages.item("clazz.desc.offset", Text.ph("n", Formats.decimal(d.selector().offset())))));
+            // the hit circle as a distance band (offset ± radius, to half a block), the way skill descriptions
+            // name it ("채찍 끝(8~11칸)"); the bare centre ("9.5칸 앞에서") matched no description
+            double from = Math.max(0, Math.round((d.selector().offset() - d.selector().radius()) * 2) / 2.0);
+            double to = Math.round((d.selector().offset() + d.selector().radius()) * 2) / 2.0;
+            add(out, seen, indent(indent, Messages.item("clazz.desc.offset", Text.ph("from", Formats.decimal(from)),
+                    Text.ph("to", Formats.decimal(to)))));
             add(out, seen, indent(indent + "  ", dl));
         } else {
             add(out, seen, indent(indent, dl));
@@ -278,6 +299,12 @@ public final class SkillDescriber {
     private static Component indent(String indent, Component c) {
         if (indent.isEmpty()) return c;
         return Text.noItalic(Component.text(indent).append(Messages.get("clazz.desc.nested")).append(c));
+    }
+
+    private static List<String> plain(List<Component> lines) {
+        List<String> out = new ArrayList<>(lines.size());
+        for (Component c : lines) out.add(Text.plain(c));
+        return out;
     }
 
     private static void add(List<Component> out, Set<String> seen, Component c) {

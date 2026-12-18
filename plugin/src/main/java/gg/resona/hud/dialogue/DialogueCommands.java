@@ -35,6 +35,7 @@ import java.util.List;
  * /rpgdialogue preview &lt;player&gt; &lt;scene&gt; [npc]   scene = npc|long|confirm|card|many|noportrait
  * /rpgdialogue unlock &lt;player&gt;                   end the box and force the movement lock off
  * /rpgdialogue info                              open boxes, why the box is unavailable
+ * /rpgdialogue debug on|off                      open / close / input log lines until the next restart
  * </pre>
  */
 final class DialogueCommands {
@@ -125,6 +126,9 @@ final class DialogueCommands {
                             for (Player p : players(c)) svc.close(p, "admin");
                             return Command.SINGLE_SUCCESS;
                         })))
+                .then(Commands.literal("debug")
+                        .then(Commands.literal("on").executes(c -> debug(c, true)))
+                        .then(Commands.literal("off").executes(c -> debug(c, false))))
                 .then(Commands.literal("info").executes(this::info));
     }
 
@@ -137,6 +141,12 @@ final class DialogueCommands {
             svc.unlock(p);
             Messages.send(ctx.getSource().getSender(), "hud.dialogue.admin.unlocked", Text.ph("player", p.getName()));
         }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int debug(CommandContext<CommandSourceStack> ctx, boolean on) {
+        svc.debugLog(on);
+        ctx.getSource().getSender().sendMessage(Component.text("[hud-dialogue] debug log " + (on ? "on" : "off")));
         return Command.SINGLE_SUCCESS;
     }
 

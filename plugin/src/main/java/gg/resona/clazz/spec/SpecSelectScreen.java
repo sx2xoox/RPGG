@@ -94,10 +94,7 @@ final class SpecSelectScreen extends Screen {
             // Measured with the heading face it is drawn in: a body-face line is 2 px short per Hangul and the
             // pen drift shifted every later well and button (6 px per column).
             c.text(fonts.heading(), Grid.CONTENT_HEADING_TOP, x, TextLayout.fit(spans(name), fonts.heading(), COL_WIDTH), Canvas.Align.LEFT);
-            c.text(fonts.body(), Grid.bodyTop(1), x, fit(Messages.get("clazz.spec.screen.role",
-                    Text.ph("role", Text.mm(sp.role())),
-                    Text.ph("archetype", Messages.get("clazz.spec.archetype." + sp.archetype().name().toLowerCase(java.util.Locale.ROOT)))),
-                    COL_WIDTH), Canvas.Align.LEFT);
+            c.text(fonts.body(), Grid.bodyTop(1), x, fit(roleLine(sp), COL_WIDTH), Canvas.Align.LEFT);
             List<TextLayout.Line> desc = wrap(Messages.get("clazz.spec.screen.description",
                     Text.ph("text", Text.mm(sp.description().isEmpty() ? "" : sp.description().getFirst()))), COL_WIDTH);
             if (desc.size() > 2) {
@@ -116,6 +113,19 @@ final class SpecSelectScreen extends Screen {
         }
         c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(BACK_COL));
         c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(INFO_COL));
+    }
+
+    /**
+     * "role · archetype", or the role alone when it already names the archetype ("광역 강타 · 광역" read as a stutter)
+     * or when the pair would not fit the column (the archetype is the lesser half; "가속 · 감속 · 지속 피해 · …").
+     */
+    private Component roleLine(SpecDef sp) {
+        Component archetype = Messages.get("clazz.spec.archetype." + sp.archetype().name().toLowerCase(java.util.Locale.ROOT));
+        Component roleOnly = Messages.get("clazz.spec.screen.role_only", Text.ph("role", Text.mm(sp.role())));
+        String label = Text.plain(archetype).strip();
+        if (!label.isEmpty() && sp.role().contains(label)) return roleOnly;
+        Component both = Messages.get("clazz.spec.screen.role", Text.ph("role", Text.mm(sp.role())), Text.ph("archetype", archetype));
+        return TextLayout.width(spans(both), fonts.body()) > COL_WIDTH ? roleOnly : both;
     }
 
     private static Component passiveLabel(SpecDef sp, boolean shortForm) {
@@ -197,9 +207,10 @@ final class SpecSelectScreen extends Screen {
         Material mat = Material.matchMaterial(skill.material());
         ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(skill.icon(), null))
                 .name(Messages.item("clazz.spec.screen.skill", Text.ph("name", Text.mm(skill.name())), Text.ph("level", skill.level())));
-        for (String line : skill.description()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
+        for (String line : skill.description())
+            b.lore(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH, false));
         b.blankLine();
-        b.lore(flow.skills().describe(session, skill, 0, false));
+        b.lore(gg.resona.core.text.LoreWrap.wrapAll(flow.skills().describe(session, skill, 0, false)));
         return b.hideVanillaTooltip().menuItem().build();
     }
 

@@ -30,47 +30,76 @@ def sk_px(sk, tone, fixed=True):
 # ---------------------------------------------------------------------------------------------- face
 
 IRIS = {
-    "brown": ("hair_brown", 1), "dark": ("hair_dark", 1), "hazel": ("dye_ochre", 1), "green": ("dye_moss", 1),
-    "blue": ("dye_indigo", 2), "grey": ("dye_slate", 1), "amber": ("hair_auburn", 1), "black": ("ink", 1),
+    "brown": ("hair_brown", 1), "dark": ("hair_dark", 1), "hazel": ("dye_ochre", 1), "green": ("dye_moss", 2),
+    "blue": ("dye_indigo", 2), "grey": ("dye_slate", 2), "amber": ("dye_ochre", 2), "black": ("ink", 1),
 }
 WHITE = ("dye_linen", 3)
+DIM_WHITE = ("dye_linen", 2)
 
 
 def face(sk, iris="brown", eyes="open", brows="flat", mouth="flat", age=0, hair=None, lashes=False,
-         blush=False, brow_row=3, lips=None, freckles=False, scar=None, look=0):
-    """Eyes on row 4, brows on ``brow_row``, nose row 5, mouth row 6.
+         blush=False, brow_row=3, lips=None, freckles=False, scar=None, look=0, mouth_x=0, lip=False,
+         nose="bridge", brow_lift=False, eye_row=4):
+    """Eyes on ``eye_row`` (4), brows on ``brow_row``, nose rows 4-5, mouth row 6 (+ row 7 for curved mouths).
 
-    eyes:  open | narrow (lid over the white, older) | wide (white both sides of a centred iris, kids)
-    brows: flat | arched | heavy | frown | thin | none
-    mouth: flat | wide | smile | small | frown | none (hidden by a beard)
+    eyes:  open (white outside, iris inside) | narrow (dimmer white: a squint, older) | wide (iris outside, white
+           inside: a round, open look, kids) | tall (2-row eyes, kids) | closed (lid line: a contented squint)
+    brows: flat | arched | heavy | frown | thin | worried | none
+    mouth: flat (2 px) | line (3 px) | smile (U, corners up) | grin (open smile, teeth showing) | frown (corners down)
+           | small (1 px) | smirk (one corner up) | pout (lip colour only) | none (hidden by a beard)
+    Mouths are a lip line one tone under the face (never the darkest tone: a dark slot reads as a gaping hole at
+    distance), ``lip`` adds the lit lower lip under it; ``mouth_x`` shifts the mouth one texel (asymmetry).
+    nose:  bridge (lit bridge, shaded tip) | broad (3 px shaded tip) | button (tip only) | long (bridge from row 3)
     age:   0 none, 1 under-eye line, 2 + cheek folds, 3 + forehead line
-    look:  -1 / 0 / +1 shifts the irises toward the wearer's right / centre / left (narrow eyes only)
+    look:  -1 / 0 / +1: irises toward the viewer's left / inside (forward) / outside
+    brow_lift: a lit texel row above the brows (separates dark brows from dark skin; pair with dark skin tones)
     """
     s = sk.skin_ramp
     F = "front"
     ir = sk.cell(*IRIS[iris], "skin", True)
     wh = sk.cell(*WHITE, "skin", True)
+    dw = sk.cell(*DIM_WHITE, "skin", True)
     lid = sk_px(sk, 1)
-    if eyes == "open":
-        for x, c in ((1, wh), (2, ir), (5, ir), (6, wh)):
-            sk.fset("head", F, x, 4, c)
-    elif eyes == "narrow":
-        for x, c in ((1, lid), (2, ir), (5, ir), (6, lid)):
-            sk.fset("head", F, x, 4, c)
+    ey = eye_row
+    # (x of the white, x of the iris) for the wearer's right eye (viewer's left) and left eye
+    if look < 0:
+        pairs = ((2, 1), (6, 5))
+    elif look > 0:
+        pairs = ((1, 2), (5, 6))
+    else:
+        pairs = ((1, 2), (6, 5))
+    if eyes in ("open", "narrow", "tall"):
+        w = dw if eyes == "narrow" else wh
+        for wx, ix in pairs:
+            sk.fset("head", F, wx, ey, w)
+            sk.fset("head", F, ix, ey, ir)
+            if eyes == "tall":
+                sk.fset("head", F, wx, ey - 1, w)
+                sk.fset("head", F, ix, ey - 1, ir)
+        if eyes == "narrow":
+            # heavy upper lid: the eye row above the white shades one step (unless a brow sits there)
+            for wx, _ in pairs:
+                if brow_row != ey - 1:
+                    sk.fset("head", F, wx, ey - 1, lid)
     elif eyes == "wide":
         for x, c in ((1, ir), (2, wh), (5, wh), (6, ir)):
-            sk.fset("head", F, x, 4, c)
+            sk.fset("head", F, x, ey, c)
     elif eyes == "closed":
         for x in (1, 2, 5, 6):
-            sk.fset("head", F, x, 4, lid)
+            sk.fset("head", F, x, ey, lid)
+        for x in (1, 6):
+            sk.fset("head", F, x, ey - 1, sk_px(sk, 3))
     if lashes:
         dk = sk.cell(hair or "hair_dark", 0, "skin", True)
-        sk.fset("head", F, 1, 3, dk)
-        sk.fset("head", F, 6, 3, dk)
+        sk.fset("head", F, 1, ey - 1, dk)
+        sk.fset("head", F, 6, ey - 1, dk)
     hb = hair or "hair_dark"
     b1 = sk.cell(hb, 1, "skin", True)
     b0 = sk.cell(hb, 0, "skin", True)
     by = brow_row
+    if brow_lift:
+        for x in (1, 2, 5, 6):
+            sk.fset("head", F, x, by - 1, sk_px(sk, 3))
     if brows == "flat":
         for x in (1, 2, 5, 6):
             sk.fset("head", F, x, by, b1)
@@ -92,45 +121,78 @@ def face(sk, iris="brown", eyes="open", brows="flat", mouth="flat", age=0, hair=
             sk.fset("head", F, x, by, b0)
         for x in (1, 6):
             sk.fset("head", F, x, by - 1, b1)
-    # nose: bridge light between the eyes, tip shadow below
-    sk.fset("head", F, 3, 4, sk_px(sk, 3))
-    sk.fset("head", F, 4, 4, sk_px(sk, 2))
-    sk.fset("head", F, 3, 5, sk_px(sk, 2))
-    sk.fset("head", F, 4, 5, sk_px(sk, 1))
-    # mouth
-    m = sk.cell(lips[0], lips[1], "skin", True) if lips else sk_px(sk, 0 if s in ("skin_a", "skin_b") else 0)
-    ms = sk_px(sk, 1)
+    elif brows == "worried":
+        # inner ends raised: an anxious, apologetic look
+        for x in (2, 5):
+            sk.fset("head", F, x, by - 1, b1)
+        for x in (1, 6):
+            sk.fset("head", F, x, by, b1)
+    # nose
+    if nose == "bridge":
+        sk.fset("head", F, 3, 4, sk_px(sk, 3))
+        sk.fset("head", F, 4, 4, sk_px(sk, 2))
+        sk.fset("head", F, 3, 5, sk_px(sk, 2))
+        sk.fset("head", F, 4, 5, sk_px(sk, 1))
+    elif nose == "broad":
+        sk.fset("head", F, 3, 4, sk_px(sk, 3))
+        sk.fset("head", F, 2, 5, sk_px(sk, 1))
+        sk.fset("head", F, 3, 5, sk_px(sk, 3))
+        sk.fset("head", F, 4, 5, sk_px(sk, 1))
+    elif nose == "button":
+        sk.fset("head", F, 3, 5, sk_px(sk, 3))
+        sk.fset("head", F, 4, 5, sk_px(sk, 1))
+    elif nose == "long":
+        sk.fset("head", F, 3, 3, sk_px(sk, 3))
+        sk.fset("head", F, 3, 4, sk_px(sk, 3))
+        sk.fset("head", F, 4, 4, sk_px(sk, 2))
+        sk.fset("head", F, 4, 5, sk_px(sk, 1))
+        sk.fset("head", F, 3, 5, sk_px(sk, 1))
+    # mouth: a lip line one tone under the face
+    m = sk.cell(lips[0], lips[1], "skin", True) if lips else sk_px(sk, 1)
+    hi = sk_px(sk, 3)
+    mx = mouth_x
+    put = lambda x, y, c: sk.fset("head", F, x + mx, y, c)
+    under = []
     if mouth == "flat":
-        sk.fset("head", F, 3, 6, m)
-        sk.fset("head", F, 4, 6, m)
+        put(3, 6, m), put(4, 6, m)
+        under = [3, 4]
+    elif mouth == "line":
+        for x in (2, 3, 4):
+            put(x, 6, m)
+        under = [2, 3, 4]
     elif mouth == "wide":
         for x in (2, 3, 4, 5):
-            sk.fset("head", F, x, 6, m if x in (3, 4) else ms)
+            put(x, 6, m)
+        under = [3, 4]
     elif mouth == "smile":
-        # open smile: a short dark line with a lighter lip under it
-        sk.fset("head", F, 3, 6, m)
-        sk.fset("head", F, 4, 6, m)
-        sk.fset("head", F, 2, 6, ms)
-        sk.fset("head", F, 5, 6, ms)
-        sk.fset("head", F, 3, 7, sk_px(sk, 3))
-        sk.fset("head", F, 4, 7, sk_px(sk, 3))
+        put(2, 6, m), put(5, 6, m), put(3, 7, m), put(4, 7, m)
+        put(3, 6, hi), put(4, 6, hi)
+    elif mouth == "grin":
+        put(2, 6, m), put(5, 6, m)
+        put(3, 6, sk.cell(*DIM_WHITE, "skin", True)), put(4, 6, sk.cell(*DIM_WHITE, "skin", True))
+        put(3, 7, m), put(4, 7, m)
     elif mouth == "small":
-        sk.fset("head", F, 4, 6, m)
+        put(4, 6, m)
+        under = [4]
     elif mouth == "smirk":
-        sk.fset("head", F, 3, 6, m)
-        sk.fset("head", F, 4, 6, m)
-        sk.fset("head", F, 5, 5, ms)
+        put(3, 6, m), put(4, 6, m), put(5, 5, m)
+        under = [3]
     elif mouth == "frown":
-        sk.fset("head", F, 3, 6, m)
-        sk.fset("head", F, 4, 6, m)
-        sk.fset("head", F, 2, 7, ms)
-        sk.fset("head", F, 5, 7, ms)
+        put(3, 6, m), put(4, 6, m), put(2, 7, m), put(5, 7, m)
+    elif mouth == "pout":
+        lc = sk.cell(*(lips or ("cloth", 2)), "skin", True)
+        put(3, 6, lc), put(4, 6, lc)
+    if lip:
+        for x in under:
+            put(x, 7, hi)
     if age >= 1:
         for x in (1, 6):
             sk.fset("head", F, x, 5, sk_px(sk, 1))
     if age >= 2:
         for x in (2, 5):
-            sk.fset("head", F, x, 6, sk_px(sk, 1))
+            if sk.fget("head", F, x, 6) is None or sk.fget("head", F, x, 6)[2] == "skin" and \
+                    sk.fget("head", F, x, 6)[:2] == (s, 2):
+                sk.fset("head", F, x, 6, sk_px(sk, 1))
     if age >= 3:
         for x in (2, 3, 4, 5):
             sk.fset("head", F, x, 2, sk_px(sk, 1))
@@ -399,9 +461,9 @@ def beard(sk, style, ramp=None, base=2):
         sk.grid("head", "right", st["side"], keys, y0=4)
         sk.grid("head", "left", [r[::-1] for r in st["side"]], keys, y0=4)
     if style == "full":
-        # mouth stays visible as a dark gap
-        sk.fset("head", "front", 3, 6, sk.cell(ramp, 0, "beard", True))
-        sk.fset("head", "front", 4, 6, sk.cell(ramp, 0, "beard", True))
+        # the lips show through the beard: a skin-tone line (a dark slot here read as a gaping mouth)
+        sk.fset("head", "front", 3, 6, sk.cell(sk.skin_ramp, 1, "skin", True))
+        sk.fset("head", "front", 4, 6, sk.cell(sk.skin_ramp, 1, "skin", True))
 
 
 # ---------------------------------------------------------------------------------------------- clothes

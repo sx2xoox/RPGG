@@ -184,4 +184,17 @@ public final class MovementLock {
         unlock(of(p));
         p.getPersistentDataContainer().remove(SLOT_KEY);
     }
+
+    /**
+     * The join cleanup as a listener. The core plugin registers it before any module, so a lock left by a crash is
+     * undone even when the HUD module or {@code dialogue.enabled} is off (docs/modules/hud_dialogue.md §8).
+     */
+    public static org.bukkit.event.Listener joinCleanup() {
+        return new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.LOWEST)
+            public void onJoin(org.bukkit.event.player.PlayerJoinEvent e) {
+                cleanup(e.getPlayer());
+            }
+        };
+    }
 }
