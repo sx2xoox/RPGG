@@ -58,6 +58,15 @@ public final class DpsSimulator {
     public static final double BOW_DRAW = 1.0;
     /** Bleed only ticks while the target moves. */
     public static final double BLEED_UPTIME = 0.5;
+    /** Attacks per second of one normal monster against the character (guard counters). */
+    public static final double MOB_ATTACKS_PER_SECOND = 0.5;
+    /** Bar-choice estimate: share of casts whose conditional part applies, typical stacks for scaled parts. */
+    static final double ESTIMATE_WHEN = 0.6;
+    static final int ESTIMATE_STACKS = 3;
+    /** Control diminishing returns (combat.yml control-dr-window-seconds, StatusEffectEngine): 100% → 50% → 25% → immune. */
+    static final double DR_WINDOW_SECONDS = 15;
+    private static final double[] DR_FACTORS = {1.0, 0.5, 0.25, 0.0};
+    private static final double MIN_CONTROL_SECONDS = 0.2;
 
     /** Fight setup. */
     public record Scenario(String id, int targets, double seconds) {
@@ -236,10 +245,11 @@ public final class DpsSimulator {
                     if (def == null) break;
                     double dur = st.duration().at(rank) > 0 ? st.duration().at(rank) : def.durationTicks() / 20.0;
                     double p = st.chance().at(rank);
+                    int stacks = st.stacksFrom() != null ? ESTIMATE_STACKS : st.stacks();
                     double base = switch (def.mechanic()) {
-                        case BURN -> def.magnitude() * dur * Math.min(def.maxStacks(), st.stacks());
-                        case BLEED -> def.magnitude() * dur * Math.min(def.maxStacks(), st.stacks()) * BLEED_UPTIME;
-                        case SHOCK -> def.magnitude() * Math.min(def.maxStacks(), st.stacks()) * dur * 1.5;
+                        case BURN -> def.magnitude() * dur * Math.min(def.maxStacks(), stacks);
+                        case BLEED -> def.magnitude() * dur * Math.min(def.maxStacks(), stacks) * BLEED_UPTIME;
+                        case SHOCK -> def.magnitude() * Math.min(def.maxStacks(), stacks) * dur * 1.5;
                         case EMPOWER -> def.magnitude() * dur * 1.5;
                         default -> 0;
                     };
@@ -252,6 +262,11 @@ public final class DpsSimulator {
                     sum += pulses * estimate(z.actions(), d, rank, sc, primaryHits, del);
                 }
                 case SkillAction.Delay dl -> sum += estimate(dl.actions(), d, rank, sc, primaryHits, del);
+                case SkillAction.When w -> sum += ESTIMATE_WHEN * estimate(List.of(w.action()), d, rank, sc, primaryHits, del);
+                case SkillAction.ScaleByStacks sb -> sum += (1 + sb.perStack() * Math.min(sb.max(), ESTIMATE_STACKS))
+                        * estimate(List.of(sb.action()), d, rank, sc, primaryHits, del);
+                case SkillAction.Guard g -> sum += Math.min(g.maxCounters(), g.duration().at(rank) * MOB_ATTACKS_PER_SECOND * sc.targets())
+                        * estimate(g.counter(), d, rank, sc, 1, del);
                 case SkillAction.Chain ch -> {
                     int hops = sc.targets() <= 1 ? 1 : Math.min(sc.targets(), (int) Math.round(ch.jumps().at(rank)));
                     double f = 0;
@@ -322,6 +337,11 @@ public final class DpsSimulator {
         final Map<String, Double> value = new HashMap<>();
         final Map<String, Effect> target = new HashMap<>();
         final Map<String, Double> self = new HashMap<>();
+        final Map<String, Integer> selfCount = new HashMap<>();
+        int drLevel;
+        double drResetAt;
+        String prevSkill;
+        String castPrev;
         final Map<String, Double> marks = new HashMap<>();
         final Map<String, Double> icd = new HashMap<>();
         final Map<String, Double> dither = new HashMap<>();
@@ -336,7 +356,13 @@ public final class DpsSimulator {
             this.sheet = sheet(b, mods);
             this.armor = Balance.mobArmor(b.level(), 1);
             this.resist = armor * 0.5;
-            this.distance = b.weapon().basic() == WeaponFamily.BasicAttack.MELEE ? 3 : 12;
+            this.distance = switch (b.weapon().basic()) {
+                case MELEE -> 3;
+                case SWING -> b.weapon().swingAttack().tip() != null
+                        ? (b.weapon().swingAttack().tip().from() + b.weapon().swingAttack().reach()) / 2
+                        : b.weapon().swingAttack().reach() * 0.7;
+                default -> 12;
+            };
             this.mana = sheet.get(Stat.MAX_MANA);
             for (Map.Entry<String, Integer> e : bar.entrySet()) {
                 SkillDef d = skills.get(e.getKey());
@@ -397,6 +423,8 @@ public final class DpsSimulator {
                     * (1 - Math.clamp(sheet.get(Stat.COOLDOWN_REDUCTION), 0, CDR_CAP));
             ready.put(d.id(), fireAt + cd);
             casts.merge(d.id(), 1, Integer::sum);
+            castPrev = prevSkill;
+            prevSkill = d.id();
             double power = mods.power(d.id(), d.tags());
             if (castTime > 0) at(fireAt, () -> deliver(d, r, power));
             else deliver(d, r, power);
@@ -453,13 +481,18 @@ public final class DpsSimulator {
                         if (def == null) continue;
                         if (!dithered(d.id() + "/" + st.effect(), st.chance().at(r))) continue;
                         double dur = st.duration().at(r) > 0 ? st.duration().at(r) : def.durationTicks() / 20.0;
+                        int stacks = st.stacks();
+                        if (st.stacksFrom() != null) {
+                            stacks = st.stacksFrom().ofCaster() ? selfStacks(st.stacksFrom().effect()) : stacks(st.stacksFrom().effect());
+                            if (stacks <= 0) continue;
+                        }
                         if (def.harmful()) {
                             int n = targets(st.selector(), sc, primaryHits);
                             if (n <= 0) continue;
-                            applyTarget(def, dur, st.stacks(), n, d.id());
+                            applyTarget(def, dur, stacks, n, d.id());
                             mark(d.id());
-                        } else {
-                            self.merge(def.id(), t + dur, Math::max);
+                        } else if (selfReceives(st.selector())) {
+                            addSelf(def, dur, stacks);
                         }
                     }
                     case SkillAction.RestoreMana m -> mana = Math.min(sheet.get(Stat.MAX_MANA),
@@ -473,6 +506,29 @@ public final class DpsSimulator {
                         }
                     }
                     case SkillAction.Delay dl -> at(t + dl.ticks() / 20.0, () -> run(dl.actions(), d, r, power, primaryHits));
+                    case SkillAction.When w -> {
+                        if (holds(w.condition(), d)) run(List.of(w.action()), d, r, power, primaryHits);
+                    }
+                    case SkillAction.ScaleByStacks sb -> {
+                        int st = sb.ofCaster() ? selfStacks(sb.effect()) : stacks(sb.effect());
+                        run(List.of(sb.action()), d, r, power * (1 + sb.perStack() * Math.clamp(st, 0, Math.max(0, sb.max()))), primaryHits);
+                    }
+                    case SkillAction.RemoveStatus rs -> {
+                        if (rs.selector().target() == Selector.Target.SELF) {
+                            if (rs.stacks() <= 0 || selfStacks(rs.effect()) <= rs.stacks()) { self.remove(rs.effect()); selfCount.remove(rs.effect()); }
+                            else selfCount.merge(rs.effect(), -rs.stacks(), Integer::sum);
+                        } else {
+                            Effect e = target.get(rs.effect());
+                            if (e != null) { if (rs.stacks() <= 0 || e.stacks <= rs.stacks()) target.remove(rs.effect()); else e.stacks -= rs.stacks(); }
+                        }
+                    }
+                    case SkillAction.Guard g -> {
+                        double n = guardCounters(g, r);
+                        for (int k = 0; k < Math.ceil(n - 1e-9); k++) {
+                            double share = Math.min(1, n - k);
+                            at(t + 0.4 * (k + 1), () -> run(g.counter(), d, r, power * share, 1));
+                        }
+                    }
                     case SkillAction.Chain ch -> {
                         int hops = sc.targets() <= 1 ? 1 : Math.min(sc.targets(), (int) Math.round(ch.jumps().at(r)));
                         for (int k = 0; k < hops; k++) {
@@ -549,7 +605,7 @@ public final class DpsSimulator {
                 double bonus = mods.critBonus(hit, this);
                 critMult = 1 + cc * (cd + bonus - 1);
             }
-            double dealt = selfStacks("empower") > 0 ? 1 + statusMagnitude("empower") : 1;
+            double dealt = 1 + selfEmpower();
             double taken = 1 + statusMagnitude("shock") * stacks("shock");
             double amount = weapon * coef * main * ampMult * critMult * (1 - mitigation) * dealt * taken * talent;
             double sum = amount * n;
@@ -579,7 +635,7 @@ public final class DpsSimulator {
                         StatusEffectDef def = statuses.get(ap.effect());
                         if (def == null) break;
                         double dur = ap.seconds() > 0 ? ap.seconds() : def.durationTicks() / 20.0;
-                        if (ap.self()) self.merge(def.id(), t + dur, Math::max);
+                        if (ap.self()) addSelf(def, dur, ap.stacks());
                         else applyTarget(def, dur, ap.stacks(), 1, hit.skill());
                     }
                     case TalentEffect.Consume c -> target.remove(c.effect());
@@ -592,6 +648,14 @@ public final class DpsSimulator {
         void applyTarget(StatusEffectDef def, double dur, int stacks, int n, String skill) {
             Effect e = target.get(def.id());
             double cap = def.maxDurationTicks() > 0 ? def.maxDurationTicks() / 20.0 : Double.MAX_VALUE;
+            if (def.mechanic().diminished()) {
+                // the target shares one window for stun, freeze and bind, like the live engine
+                if (t >= drResetAt) drLevel = 0;
+                dur = Math.floor(Math.min(cap, dur) * 20 * DR_FACTORS[Math.min(drLevel, DR_FACTORS.length - 1)]) / 20.0;
+                if (dur < MIN_CONTROL_SECONDS) return;
+                drLevel++;
+                drResetAt = t + DR_WINDOW_SECONDS;
+            }
             if (e == null || e.until <= t) {
                 e = new Effect(def, Math.min(def.maxStacks(), Math.max(1, stacks)), t + Math.min(cap, dur), t + def.tickInterval() / 20.0,
                         n, skill);
@@ -664,8 +728,48 @@ public final class DpsSimulator {
             return e == null || e.until <= t ? 0 : e.stacks;
         }
 
+        boolean selfReceives(Selector s) {
+            return switch (s.target()) {
+                case SELF -> true;
+                case PRIMARY -> s.includeSelf();
+                case AREA -> s.includeSelf() && s.who() != Selector.Who.ENEMIES;
+            };
+        }
+
+        void addSelf(StatusEffectDef def, double dur, int stacks) {
+            boolean active = self.getOrDefault(def.id(), 0.0) > t;
+            int now = active ? selfCount.getOrDefault(def.id(), 1) : 0;
+            selfCount.put(def.id(), Math.min(Math.max(1, def.maxStacks()), now + Math.max(1, stacks)));
+            double cap = def.maxDurationTicks() > 0 ? def.maxDurationTicks() / 20.0 : Double.MAX_VALUE;
+            self.merge(def.id(), t + Math.min(cap, dur), Math::max);
+        }
+
+        double selfEmpower() {
+            double sum = 0;
+            for (Map.Entry<String, Double> e : self.entrySet()) {
+                if (e.getValue() <= t) continue;
+                StatusEffectDef d = statuses.get(e.getKey());
+                if (d != null && d.mechanic() == StatusMechanic.EMPOWER) sum += d.magnitude() * selfStacks(e.getKey());
+            }
+            return sum;
+        }
+
+        boolean holds(SkillAction.Condition c, SkillDef d) {
+            return switch (c) {
+                case SkillAction.Condition.HasStatus hs -> (hs.ofCaster() ? selfStacks(hs.effect()) : stacks(hs.effect())) >= hs.minStacks();
+                case SkillAction.Condition.PreviousSkill ps -> ((castPrev != null && castPrev.equals(d.id())) == ps.same());
+                case SkillAction.Condition.CasterWithin cw -> true;
+            };
+        }
+
+        /** Expected counters of a guard: monster hits during the stance, capped (fraction = partial chance). */
+        double guardCounters(SkillAction.Guard g, int r) {
+            return Math.min(g.maxCounters(), g.duration().at(r) * MOB_ATTACKS_PER_SECOND * sc.targets());
+        }
+
         int selfStacks(String status) {
             Double until = self.get(status);
+            if (until != null && until > t) return selfCount.getOrDefault(status, 1);
             return until != null && until > t ? 1 : 0;
         }
 

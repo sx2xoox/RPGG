@@ -138,7 +138,8 @@ public final class ZoneModule implements RpgModule {
         if (t.world() != plugin.mainWorld() && !plugin.moduleConfig("zone").getBoolean("terrain.always-load", false)) return;
         structures = new gg.resona.zone.build.StructureService(plugin, queue, t,
                 plugin.moduleConfig("zone").getInt("terrain.structures.millis-per-tick", 12),
-                plugin.moduleConfig("zone").getInt("terrain.structures.millis-with-players", 6), zones::siteAnchors);
+                plugin.moduleConfig("zone").getInt("terrain.structures.millis-with-players", 6), zones::siteAnchors)
+                .onlyRegions(plugin.moduleConfig("zone").getStringList("terrain.structures.regions"));
         structures.start();
     }
 
@@ -160,6 +161,11 @@ public final class ZoneModule implements RpgModule {
                 ZoneDef z = zones.zoneAt(location);
                 if (z == null || z.type() == ZoneType.SAFE_TOWN || z.type() == ZoneType.UNCHARTED) return null;
                 return mobId(z);
+            }
+
+            @Override
+            public int levelAt(Location location) {
+                return zones.levelAt(location);
             }
 
             @Override

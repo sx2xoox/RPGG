@@ -129,9 +129,13 @@ public final class SkillDescriber {
                             ? pair(st.duration().at(r), st.duration().at(n), SEC, next && changes(st.duration(), r, n))
                             : Messages.get("clazz.desc.default_duration");
                     String key = st.chance().at(r) < 1 ? "clazz.desc.status_chance" : "clazz.desc.status";
+                    Component stacks = st.stacksFrom() != null
+                            ? Messages.get(st.stacksFrom().ofCaster() ? "clazz.desc.stacks_from" : "clazz.desc.stacks_from_target",
+                                    Text.ph("effect", names.name(st.stacksFrom().effect())))
+                            : st.stacks() > 1 ? Messages.get("clazz.desc.stacks", Text.ph("n", st.stacks())) : Component.empty();
                     yield line(key, dur, Text.ph("effect", names.name(st.effect())),
                             Text.ph("chance", pair(st.chance().at(r), st.chance().at(n), PCT, next && changes(st.chance(), r, n))),
-                            Text.ph("stacks", st.stacks() > 1 ? Messages.get("clazz.desc.stacks", Text.ph("n", st.stacks())) : Component.empty()));
+                            Text.ph("stacks", stacks));
                 }
                 case SkillAction.Cleanse cl -> Messages.item("clazz.desc.cleanse");
                 case SkillAction.Knockback k -> Messages.item(k.pull() ? "clazz.desc.pull" : "clazz.desc.knockback");

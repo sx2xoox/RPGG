@@ -7,6 +7,7 @@ import gg.resona.mob.ability.Telegraphs;
 import gg.resona.mob.hook.ZoneArea;
 import gg.resona.mob.logic.RespawnSlots;
 import gg.resona.mob.logic.SpawnBudget;
+import gg.resona.mob.logic.SpawnLevels;
 import gg.resona.mob.logic.SpawnRules;
 import gg.resona.mob.model.MobDef;
 import gg.resona.mob.model.SpawnGroupDef;
@@ -261,7 +262,9 @@ public final class SpawnDirector {
     }
 
     private ActiveMob spawnOne(SpawnGroupDef g, Location at, RandomGenerator rng) {
-        MobDef def = pick(g, rng);
+        // zone-wide groups without their own level follow the zone's level gradient (fixed anchors keep their range)
+        int local = g.level() == null && g.anchors().isEmpty() ? rt.levelAt(at) : 0;
+        MobDef def = pick(g, local, rng);
         if (def == null) return null;
         MobRank rank = null;
         if (def.rank() == MobRank.NORMAL) {
@@ -269,26 +272,32 @@ public final class SpawnDirector {
             if (r < g.championChance()) rank = MobRank.CHAMPION;
             else if (r < g.championChance() + g.eliteChance()) rank = MobRank.ELITE;
         }
-        int level = g.level() != null ? g.level().roll(rng) : def.level().roll(rng);
+        int level = g.level() != null ? g.level().roll(rng) : SpawnLevels.level(def.level(), local, rng);
         String zone = g.zone() != null ? g.zone() : rt.zoneAt(at);
         ActiveMob m = engine.spawn(def, at, level, SpawnOptions.builder().rank(rank).group(g.id()).zone(zone).home(at).build());
         if (m != null && g.announce()) announce(m);
         return m;
     }
 
-    private MobDef pick(SpawnGroupDef g, RandomGenerator rng) {
+    /** Weighted pick among the group's monsters that fit the local level ({@code local} 0 = all); null if none fits. */
+    private MobDef pick(SpawnGroupDef g, int local, RandomGenerator rng) {
+        List<MobDef> defs = new ArrayList<>();
+        List<Double> weights = new ArrayList<>();
         double total = 0;
-        for (double v : g.mobs().values()) total += v;
-        double r = rng.nextDouble() * total;
-        MobDef fallback = null;
         for (Map.Entry<String, Double> e : g.mobs().entrySet()) {
             MobDef d = rt.mobs.find(e.getKey()).orElse(null);
-            if (d == null) continue;
-            fallback = d;
-            r -= e.getValue();
-            if (r <= 0) return d;
+            if (d == null || !SpawnLevels.fits(d.level(), local)) continue;
+            defs.add(d);
+            weights.add(e.getValue());
+            total += e.getValue();
         }
-        return fallback;
+        if (defs.isEmpty()) return null;
+        double r = rng.nextDouble() * total;
+        for (int i = 0; i < defs.size(); i++) {
+            r -= weights.get(i);
+            if (r <= 0) return defs.get(i);
+        }
+        return defs.getLast();
     }
 
     private void announce(ActiveMob m) {

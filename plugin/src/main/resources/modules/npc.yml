@@ -34,8 +34,14 @@ nameplate:
     - {name: E, to: 48, scale: 0, marker: 7.0, gap: 0.10}
   # NPC별 덮어쓰기(§4.5). forward = 판을 카메라 쪽으로 당기는 거리(블록), bands = 판을 보일 단계.
   # 월드 쪽에서 랜턴·처마를 옮기기 전까지 쓰는 임시 수단.
+  # 시장 노점 여섯 곳(HubPlanner.stall)은 모두 NPC 머리 축 위에 랜턴을 단다. garon만이 아니라 노점 상인 모두 당긴다.
   npc:
     garon: {forward: 0.6}
+    emi: {forward: 0.6}
+    pio: {forward: 0.6}
+    ben: {forward: 0.6}
+    rahim: {forward: 0.6}
+    masa: {forward: 0.6}
     nuri: {bands: [A, B, C]}
 
 markers:

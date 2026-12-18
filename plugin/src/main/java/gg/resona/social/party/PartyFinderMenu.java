@@ -48,7 +48,8 @@ public final class PartyFinderMenu extends Menu {
         pages = new Paginator<>(social.parties().board(), WELL.length);
         pages.setPage(page);
         List<Party> list = pages.current();
-        boolean inParty = social.parties().party(viewer).isPresent();
+        // a party of one (own solo listing) may still ask to join another party
+        boolean inParty = social.parties().party(viewer).map(p -> p.size() > 1).orElse(false);
         for (int i = 0; i < list.size(); i++) set(WELL[i], entry(list.get(i), inParty));
         if (list.isEmpty()) {
             set(22, Button.display(Icons.icon("gui/info", Material.PAPER, Messages.item("social.party.finder.empty"),

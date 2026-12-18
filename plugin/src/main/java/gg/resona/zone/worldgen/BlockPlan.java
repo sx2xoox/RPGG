@@ -80,11 +80,26 @@ public final class BlockPlan {
         BlockSpec at(int x, int y, int z);
     }
 
+    /** Which columns of a restore box to put back (the previous build's own footprint). */
+    @FunctionalInterface
+    public interface ColumnFilter {
+        boolean has(int x, int z);
+    }
+
     /**
      * Puts the generated terrain back in a box (the previous build's footprint) before a changed plan is applied:
-     * every block from {@code y0} to {@code y1} becomes what the chunk generator produced there.
+     * every block from {@code y0} to {@code y1} becomes what the chunk generator produced there — only in the columns
+     * {@code columns} accepts (null = every column of the box), so a big, sparse site's box never wipes what other
+     * builders (the hub town, shrines, other sites) put inside it.
      */
-    public record RestoreOp(int x0, int z0, int x1, int z1, int y0, int y1, Restorer source) {
+    public record RestoreOp(int x0, int z0, int x1, int z1, int y0, int y1, Restorer source, ColumnFilter columns) {
+        public RestoreOp(int x0, int z0, int x1, int z1, int y0, int y1, Restorer source) {
+            this(x0, z0, x1, z1, y0, y1, source, null);
+        }
+
+        public boolean covers(int x, int z) {
+            return columns == null || columns.has(x, z);
+        }
     }
 
     private final Map<Long, BlockSpec> cells = new LinkedHashMap<>();

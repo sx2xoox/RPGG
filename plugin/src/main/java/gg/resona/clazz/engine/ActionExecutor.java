@@ -300,8 +300,14 @@ public final class ActionExecutor {
         boolean hitEnemy = false;
         for (LivingEntity e : select(sel, ctx)) {
             if (def.harmful() && (e == ctx.caster() || !targets.isEnemy(ctx.caster(), e))) continue;
+            int stacks = s.stacks();
+            if (s.stacksFrom() != null) {
+                LivingEntity holder = s.stacksFrom().ofCaster() ? ctx.caster() : e;
+                stacks = combat.effects().stacks(holder, s.stacksFrom().effect());
+                if (stacks <= 0) continue;
+            }
             if (chance < 1 && random.nextDouble() >= chance) continue;
-            StatusEffectEngine.ApplyResult r = combat.applyEffect(e, s.effect(), ctx.combatant(), ticks, s.stacks(), 0, ctx.skill().id());
+            StatusEffectEngine.ApplyResult r = combat.applyEffect(e, s.effect(), ctx.combatant(), ticks, stacks, 0, ctx.skill().id());
             boolean landed = r == StatusEffectEngine.ApplyResult.APPLIED || r == StatusEffectEngine.ApplyResult.REFRESHED
                     || r == StatusEffectEngine.ApplyResult.CONVERTED;
             if (landed) fx.hit(s.hit(), e);

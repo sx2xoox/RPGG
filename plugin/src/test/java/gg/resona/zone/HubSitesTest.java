@@ -71,5 +71,16 @@ class HubSitesTest {
             double d = Math.hypot(BlockPlan.keyX(k) + 0.5, BlockPlan.keyZ(k) + 0.5);
             assertTrue(d > HubPlanner.RADIUS, "outskirts block inside the hub at r " + d);
         }
+        // the outer harbour: a red light on the west pier head, a green one on the east, three huts with smokers
+        long red = 0, green = 0, smokers = 0;
+        for (var e : o.cells().entrySet()) {
+            String m = e.getValue().material();
+            int x = BlockPlan.keyX(e.getKey());
+            if (m.equals("RED_STAINED_GLASS_PANE") && x < 0) red++;
+            if (m.equals("LIME_STAINED_GLASS_PANE") && x > 0) green++;
+            if (m.equals("SMOKER")) smokers++;
+        }
+        assertTrue(red >= 4 && green >= 4, "pier lights red " + red + " green " + green);
+        assertEquals(3, smokers, "fishermen's huts");
     }
 }

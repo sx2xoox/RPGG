@@ -27,8 +27,20 @@ public sealed interface SkillAction {
     record Shield(Selector selector, Scaled coefficient, Scaled percent, Scaled duration, Fx.Hit hit) implements SkillAction {
     }
 
-    /** Applies a combat status effect. Duration in seconds (0 = effect default); chance 0..1. */
-    record Status(Selector selector, String effect, Scaled duration, int stacks, Scaled chance, Fx.Hit hit) implements SkillAction {
+    /**
+     * Applies a combat status effect. Duration in seconds (0 = effect default); chance 0..1. With
+     * {@code stacksFrom} the stack count is the current stacks of that effect on the caster (or on each
+     * target) instead of {@code stacks}, and nothing is applied while that count is 0.
+     */
+    record Status(Selector selector, String effect, Scaled duration, int stacks, Scaled chance, Fx.Hit hit, StackSource stacksFrom)
+            implements SkillAction {
+        public Status(Selector selector, String effect, Scaled duration, int stacks, Scaled chance, Fx.Hit hit) {
+            this(selector, effect, duration, stacks, chance, hit, null);
+        }
+    }
+
+    /** {@code stacks_from: {status, of}}: stacks of {@code effect} on the caster or on the target. */
+    record StackSource(String effect, boolean ofCaster) {
     }
 
     /** Removes harmful, cleansable effects. */

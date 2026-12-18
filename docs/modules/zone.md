@@ -199,6 +199,14 @@ RPG 월드(`isRpgWorld`)에서, `resona.zone.bypass` 권한·창작 모드는 �
 
 허브 하위 지역(`lumen_training_yard`, `lumen_rift_court`)은 허브 중심 `(0, 0)` 기준 좌표다 — `hub.center` 를 바꾸면 함께 옮긴다.
 
+RPG 대륙 월드(`resona`)에서는 허브 둘레와 등불곶을 `gg.resona.zone.build.hub` 의 부지 계획이 채운다(`HubPlanners` 가 `Planners` 에 등록,
+`StructureService` 가 한 번 짓고 기록, 버전이 바뀌면 되돌린 뒤 다시 짓기). 설계·실측은 `docs/WORLD.md` §3.1 구현 기록.
+- `listening_pilgrim`(우선순위 20, `ListeningPilgrim.VERSION`): 바다 기둥 위 귀 기울인 순례자 석상 + 기단 바위 + 등불곶 징검돌(`LanternCauseway`).
+- `lumen_outskirts`(우선순위 50, `LumenOutskirts.VERSION`): 바깥 항구 방파제 2개와 빨강·초록 등탑, 닻 내린 배, 어부 오두막 3채, 해안 바위·사구 풀,
+  대로 가로등·이정 돌무더기, 텃밭, 가장자리 덤불, 해안 초원. 허브 반지름 62 안은 건드리지 않는다(허브 앵커·계획과 겹치지 않음).
+- 공용 도구: `sculpt.Forms`(방향 타원체·고리·결정·둥근 삼각형·`drape` 천 — 곡선 등뼈를 따라 폭·감김·주름이 바뀌는 두꺼운 천, `Drape.at` 으로 천 좌표를 재질에 넘김),
+  `Voxelizer.Options.squareSteep`(수직에 가까운 면의 계단·반블록 조각 정리), `kit.Rocks.TIDAL`(밟는 윗면이 이끼 조약돌인 조간대 바위 팔레트).
+
 ## 6. 공명 신전 사용 흐름
 1. 신전 블록 우클릭(400ms 디바운스) → 처음이면 공명(메시지·소리·입자, `INTERACT waystone:<id>`), 부활 지점 지정, 이동 메뉴.
 2. 메뉴 지도 보기(`menu.bg.waystones`): 신전은 `map_slot` 소켓에. 45 닫기/뒤로, 49 요약(공명 수·부활 신전·골드·대기), 53 지역별 목록.
@@ -261,9 +269,9 @@ cost{base 20·per-block 0.08·min 10·max 2000·cross-world 500·remote-multipli
 허브·신전은 바닐라 블록으로 절차 생성하므로 리소스 팩 에셋이 필요 없다. 사운드는 바닐라 키(종·구리·자수정).
 
 ## 11. 번들 콘텐츠
-- 지역 11: 허브 3(루멘 항구·훈련장·균열 광장), 사냥터 링 7, 미지 1.
+- 지역 13: 허브 3(루멘 항구·훈련장·균열 광장), 사냥터 링 7, 미지 1, RPG 대륙 월드 전용 2(등불곶 `lumen_lantern_point`, 갈대피리 마을 `reedpipe_village`).
 - 신전 15: 허브 1(시작) + 지역별 2.
-- 명소 18(숨김 1), 모두 도감 id `lore_*`.
+- 명소 19 이상(숨김 1), 모두 도감 id `lore_*`. 등불곶 `listening_pilgrim` 은 `world: resona` 전용.
 - 메시지 `lang/ko_kr/zone.yml`.
 
 ## 12. 테스트
@@ -271,6 +279,7 @@ cost{base 20·per-block 0.08·min 10·max 2000·cross-world 500·remote-multipli
 경계 청크), `PointIndex`, 이동 비용, 나침반, 위험도, 발견 경험치, 번들 콘텐츠(오류·경고 0, 링 연속성, 모든 좌표의 소유 지역,
 mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회전, 울타리·벽·판유리 연결, 축 상태, 신전·허브 계획의 블록 이름과
 상태·앵커), 언어 키(사용된 모든 `zone.*` 키 존재, 팔레트 색만, 어투).
+`HubSitesTest`: 순례자 계획(유효 블록·결정성, 해수면 + 40 이상, 빛, 흰 돌 대 녹청 비율), 허브 바깥(유효·결정성, 허브 반지름 안 0칸, 등탑 빨강·초록, 오두막 3채).
 
 ## 13. 한계
 - mob 모듈은 짧은 지역 id(`fields`, `dunes`…)를 쓴다 — 별칭으로 연결했고 `ZoneLookup` 은 mob id 를 돌려준다. 퀘스트·활동은 정식 id.
@@ -310,3 +319,16 @@ mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회�
 충돌구 단면, 강이 아래로 흐름, 마을 부지 평탄, 하늘섬 윗면, 높이 범위, 신전이 마른 평지, 길 경사, 1회 비용, 잡음 결정성), `BiomeDatapackTest`(팩 형식, 바이옴마다 11단계,
 동굴 없음·적대 몹 없음, 지형지물 순서 일관, 벌집·동굴 지형지물 없음, 길 재질이 흙 태그 아님). 개발 도구(환경 변수가 없으면 건너뜀):
 `TerrainMapRender`(`RESONA_RENDER` → 지도 PNG), `ProbeTest`(`RESONA_PROBE="x,z;..."`), `ViewpointScript`(`RESONA_VIEWS` → 클라이언트 검수 스크립트).
+
+## 15. 부지 구조물 (`gg.resona.zone.build`)
+설계·검수 기록은 `docs/WORLD.md` §18(속삭이는 들판)과 §3.1 구현 기록(허브). 요약:
+- **계획**: 부지마다 `SitePlanner`(`site()`·`version()`·`priority()`·`plan(SiteContext)`) — 지형 모델과 layout.yml 만의 순수 함수(청크 불필요, 같은 입력 → 같은 칸).
+  지역별 등록은 `build/<지역>/<지역>Planners`(예: `FieldsPlanners`, `HubPlanners`). 도구: `sculpt`(SDF·`Frame`·`Voxelizer`·`Skin`), `kit`(집·지붕·길·소품·나무·바위·선돌·덮개).
+- **건설**: `StructureService` 가 계획을 비동기로 만들고 `BuildQueue` 가 틱당 예산 안에서 놓는다. 다 지으면 `BuiltState` 에 서명
+  `부지:버전:레이아웃 해시:TerrainModel.VERSION` 과 경계 상자를 기록 — 부팅 때 서명이 같으면 건너뛰고, 다르면 옛 상자를 지형으로 되돌린 뒤 다시 짓는다(중간에 꺼져도 이어 짓기).
+  계획을 바꾸면 반드시 그 부지의 `version()` 을 올린다. 앵커는 `plugins/Resona/zone/site_anchors.yml`.
+- **설정** `modules/zone.yml terrain.structures`: `enabled`(true), `millis-per-tick`(12), `millis-with-players`(6, 접속자가 있을 때 예산),
+  `regions`(자동 건설할 지역 id, 비우면 전부 — 시험 서버에서 검수할 지역만).
+- **명령**: `/rpgworld build status`(부지별 상태·대기열), `/rpgworld build rebuild <부지|지역|all>`(강제 재건설).
+- **테스트**: `BuildPlanTest`, `HubSitesTest`, `build/FieldsPlansTest`(들판: 부지마다 계획, 결정성, 밀랍 구리·`persistent` 잎만, 틱 도는 블록 엔티티 ≤ 20, 신전 반지름 9.5 비움, 필수 앵커).
+  미리보기(서버 없이): `RESONA_PLAN_DUMP=<부지,...> RESONA_PLAN_OUT=<dir> ./gradlew test --tests gg.resona.zone.build.PlanDump` → `python3 tools/world/planview.py <dir>/<부지>.txt --iso se`.

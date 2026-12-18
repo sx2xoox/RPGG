@@ -1,0 +1,556 @@
+# 선무사 특성. 형식: docs/modules/clazz.md § 특성
+# 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
+# 박자(tempo)는 상태이상이라 self_status: tempo 로 "박자가 하나라도 있을 때"를 조건으로 쓴다.
+# 특성은 박자를 직접 주지 않는다(다른 동작을 이어야 쌓인다는 규칙이 무너진다). 예외 없음.
+
+dnc_fingertips:
+  class: dancer
+  name: 손끝
+  flavor: 부채 끝까지 힘이 닿아야 바람이 선다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      per_rank: 0.02
+
+dnc_steady_waist:
+  class: dancer
+  name: 버티는 허리
+  flavor: 허리가 서야 몇 바퀴를 돌아도 쓰러지지 않는다.
+  category: defense
+  tier: 1
+  column: 2
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.03
+
+dnc_deep_breath:
+  class: dancer
+  name: 들숨 날숨
+  flavor: 동작 하나에 숨 하나. 숨이 고르면 손도 고르다.
+  category: utility
+  tier: 1
+  column: 4
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: mana_regen
+      per_rank: 0.5
+
+dnc_wind_lore:
+  class: dancer
+  name: 바람 다루기
+  flavor: 부채를 펴는 각도만 바꿔도 바람 결이 달라진다.
+  category: offense
+  tier: 2
+  column: 1
+  max_rank: 3
+  requires: {dnc_fingertips: 2}
+  effects:
+    - type: skill_power
+      skills: [wind_blade, north_wind]
+      per_rank: 0.06
+
+dnc_light_step:
+  class: dancer
+  name: 가벼운 디딤
+  flavor: 발을 떼는 순간이 짧아진다.
+  category: utility
+  tier: 2
+  column: 3
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [fan_step]
+      per_rank: 0.1
+
+dnc_in_the_groove:
+  class: dancer
+  name: 흥
+  flavor: 박자를 타기 시작하면 손이 저절로 빨라진다.
+  category: offense
+  tier: 3
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      when: {self_status: tempo}
+      per_rank: 0.02
+
+dnc_cold_draft:
+  class: dancer
+  name: 굳은 발목
+  flavor: 발목이 얼어 굳은 적은 부채 끝을 피하지 못한다.
+  category: mastery
+  tier: 3
+  column: 2
+  max_rank: 3
+  requires: {dnc_wind_lore: 1}
+  effects:
+    - type: damage
+      when: {target_status: chill}
+      per_rank: 0.05
+
+dnc_let_it_pass:
+  class: dancer
+  name: 흘려보내기
+  flavor: '"막지 말고 흘려요. 다시요." 하늬 선생이 손뼉을 치며 하는 말이다.'
+  category: defense
+  tier: 3
+  column: 4
+  max_rank: 3
+  requires: {dnc_steady_waist: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+dnc_riding_beat:
+  class: dancer
+  name: 박자 타기
+  flavor: 박자를 타고 부채질하면 공명력이 조금씩 돌아온다.
+  category: utility
+  tier: 4
+  column: 1
+  max_rank: 3
+  effects:
+    - type: trigger
+      event: hit
+      kinds: [basic]
+      when: {self_status: tempo}
+      cooldown: 0.6
+      outcome: {type: mana, per_rank: 1.5}
+
+dnc_petal_lore:
+  class: dancer
+  name: 꽃바람
+  flavor: 꽃잎이 많이 날릴수록 바람이 무거워진다.
+  category: offense
+  tier: 4
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [whirling_petals, rhythm_circle]
+      per_rank: 0.07
+
+dnc_quick_feet:
+  class: dancer
+  name: 빠른 발
+  flavor: 발이 빠를 때 부채도 빠르다.
+  category: offense
+  tier: 5
+  column: 0
+  max_rank: 3
+  requires: {dnc_in_the_groove: 3}
+  effects:
+    - type: damage
+      when: {self_status: haste}
+      per_rank: 0.04
+
+dnc_turn_back:
+  class: dancer
+  name: 되돌려 치기
+  flavor: 막아 낸 손이 그대로 바람날로 이어진다.
+  category: keystone
+  tier: 5
+  column: 2
+  max_rank: 1
+  requires: {dnc_cold_draft: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [deflect]
+      cooldown: 1
+      outcome: {type: refund, skills: [wind_blade], per_rank: 3}
+
+dnc_spare_breath:
+  class: dancer
+  name: 아껴 추기
+  flavor: 큰 동작은 꼭 필요할 때만.
+  category: utility
+  tier: 5
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+dnc_fan_wrist:
+  class: dancer
+  name: 부채질
+  flavor: 쉬는 박에도 부채는 쉬지 않는다.
+  category: offense
+  tier: 6
+  column: 1
+  max_rank: 5
+  requires: {dnc_riding_beat: 1}
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.05
+
+dnc_layered_silk:
+  class: dancer
+  name: 겹비단
+  flavor: 순례단 옷은 얇은 비단을 여러 겹 겹쳐 짓는다.
+  category: defense
+  tier: 6
+  column: 3
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: armor
+      per_rank: 20
+
+dnc_next_partner:
+  class: dancer
+  name: 다음 상대
+  flavor: 하나가 쓰러지면 발은 벌써 다음 상대 앞에 있다.
+  category: mastery
+  tier: 7
+  column: 0
+  max_rank: 2
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: refund, skills: [fan_step], per_rank: 2}
+
+dnc_whirl:
+  class: dancer
+  name: 크게 돌기
+  flavor: 크게 돌수록 많이 벤다.
+  category: offense
+  tier: 7
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.06
+
+dnc_wipe_sweat:
+  class: dancer
+  name: 땀 닦기
+  flavor: 한 판이 끝나면 숨을 돌리고 다시 선다.
+  category: defense
+  tier: 7
+  column: 4
+  max_rank: 2
+  requires: {dnc_layered_silk: 2}
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: heal, per_rank: 0.03}
+
+dnc_practiced_dance:
+  class: dancer
+  name: 몸에 붙은 춤
+  flavor: 순서를 생각하지 않아도 몸이 먼저 간다.
+  category: offense
+  tier: 8
+  column: 1
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: skill_damage_percent
+      per_rank: 0.04
+
+dnc_twelve_folds:
+  class: dancer
+  name: 열두 폭
+  flavor: 열두 부채가 더 세게, 더 자주 선다.
+  category: mastery
+  tier: 8
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [twelve_fans]
+      per_rank: 0.08
+    - type: cooldown
+      skills: [twelve_fans]
+      per_rank: 0.05
+
+dnc_open_gap:
+  class: dancer
+  name: 빈틈
+  flavor: 상대가 박자를 놓치는 순간 부채 끝이 들어간다.
+  category: offense
+  tier: 9
+  column: 0
+  max_rank: 3
+  requires: {dnc_practiced_dance: 2}
+  effects:
+    - type: crit_damage
+      kinds: [skill]
+      per_rank: 0.10
+
+dnc_endless_dance:
+  class: dancer
+  name: 끊김 없이
+  flavor: 한 동작이 끝나기 전에 다음 동작이 시작된다.
+  category: utility
+  tier: 9
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cooldown
+      per_rank: 0.03
+
+dnc_last_movement:
+  class: dancer
+  name: 마지막 장
+  flavor: 쌓아 온 장단은 대무 한 번에 다 쏟는다.
+  category: keystone
+  tier: 10
+  column: 1
+  max_rank: 1
+  requires: {dnc_open_gap: 1}
+  effects:
+    - type: damage
+      skills: [grand_finale]
+      per_rank: 0.2
+
+dnc_nimble:
+  class: dancer
+  name: 날랜 몸
+  flavor: 빨라진 발은 맞을 자리에 머물지 않는다.
+  category: keystone
+  tier: 10
+  column: 3
+  max_rank: 1
+  effects:
+    - type: damage_taken
+      when: {self_status: haste}
+      per_rank: 0.15
+
+# ---------------------------------------------------------------- 검무사
+
+bld_blade_lore:
+  class: dancer
+  spec: bladedancer
+  name: 칼춤 익히기
+  flavor: 부채 날을 칼처럼 세우는 법을 몸에 익힌다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [blade]
+      per_rank: 0.06
+
+bld_edge:
+  class: dancer
+  spec: bladedancer
+  name: 부채 날
+  flavor: 쇠부채 테두리를 숫돌에 간다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.03
+
+bld_shift_stance:
+  class: dancer
+  spec: bladedancer
+  name: 자세 바꾸기
+  flavor: 막는 자세에서 받는 자세로 넘어가는 틈이 줄어든다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [deflect, counter_dance]
+      per_rank: 0.06
+
+bld_shaken:
+  class: dancer
+  spec: bladedancer
+  name: 흔들린 상대
+  flavor: 한 번 되받힌 상대는 다음 칼을 못 본다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      when: {target_status: weaken}
+      per_rank: 0.05
+
+bld_answer_back:
+  class: dancer
+  spec: bladedancer
+  name: 받고 몰아치기
+  flavor: 되받을 때마다 휘모리가 앞당겨진다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {bld_shift_stance: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [counter_dance]
+      cooldown: 0.5
+      outcome: {type: refund, skills: [gale_flurry], per_rank: 1.5}
+
+bld_point:
+  class: dancer
+  spec: bladedancer
+  name: 칼끝
+  flavor: 박자를 실은 칼끝은 급소를 비켜 가지 않는다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {bld_shaken: 1}
+  effects:
+    - type: crit_damage
+      skills: [gust_cut, gale_flurry]
+      per_rank: 0.25
+
+# ---------------------------------------------------------------- 장단사
+
+rhy_embrace:
+  class: dancer
+  spec: rhythmist
+  name: 감싸기
+  flavor: 뛰어든 자리의 아군을 더 두껍게 감싼다.
+  category: defense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [onrush, grand_finale]
+      per_rank: 0.06
+
+rhy_sure_feet:
+  class: dancer
+  spec: rhythmist
+  name: 제자리 지키기
+  flavor: 판 한가운데 서 있어도 흔들리지 않는다.
+  category: defense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+rhy_keep_going:
+  class: dancer
+  spec: rhythmist
+  name: 이어 부르기
+  flavor: 한 곡이 끝나기 전에 다음 곡을 꺼낸다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [keep_time, rhythm_cheer]
+      per_rank: 0.06
+
+rhy_light_voice:
+  class: dancer
+  spec: rhythmist
+  name: 가벼운 목청
+  flavor: 소리는 멀리, 목은 편하게.
+  category: utility
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+rhy_first_in:
+  class: dancer
+  spec: rhythmist
+  name: 먼저 가 있기
+  flavor: 아군이 쓰러지기 전에 이미 그 옆에 서 있다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {rhy_keep_going: 2}
+  effects:
+    - type: cooldown
+      skills: [onrush]
+      per_rank: 0.25
+
+rhy_lingering:
+  class: dancer
+  spec: rhythmist
+  name: 남은 가락
+  flavor: 대무가 끝나도 마당에 가락이 남아 있다. 다시 깔면 그만이다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {rhy_light_voice: 1}
+  effects:
+    # 박자를 직접 주지 않는다. 대무가 맞히면 장단 마당(머무는 동안 매초 박자 +1)이 6초 빨리 돌아온다.
+    # (처음 안의 "대무 적중 시 박자 2 부여"는 동작하지 않는다: 특성 발동은 적중 즉시 일어나고, 대무는 그 뒤
+    #  마지막 액션에서 박자를 모두 지운다.)
+    - type: trigger
+      event: hit
+      skills: [grand_finale]
+      cooldown: 2
+      outcome: {type: refund, skills: [rhythm_circle], per_rank: 6}
+
+# ---------------------------------------------------------------- 시너지
+
+syn_dnc_step_blade:
+  class: dancer
+  synergy: true
+  name: 디디고 베기
+  flavor: 디딤새로 빨라진 발에서 나온 바람날은 더 깊다.
+  category: synergy
+  tier: 1
+  column: 0
+  skills: [fan_step, wind_blade]
+  effects:
+    - type: damage
+      skills: [wind_blade]
+      when: {self_status: haste}
+      per_rank: 0.2
+
+syn_dnc_guard_finale:
+  class: dancer
+  synergy: true
+  name: 막고 마무리
+  flavor: 가림새로 흔들어 놓은 상대에게 대무가 더 크게 들어간다.
+  category: synergy
+  tier: 1
+  column: 2
+  skills: [deflect, grand_finale]
+  effects:
+    - type: damage
+      skills: [grand_finale]
+      when: {target_status: weaken}
+      per_rank: 0.2
+
+syn_dnc_wind_circle:
+  class: dancer
+  synergy: true
+  name: 판 깔기
+  flavor: 마당을 깔아 둔 동안 순풍가가 빨리 돌아온다.
+  category: synergy
+  tier: 1
+  column: 4
+  skills: [gale_verse, rhythm_circle]
+  effects:
+    - type: cooldown
+      skills: [gale_verse]
+      per_rank: 0.15

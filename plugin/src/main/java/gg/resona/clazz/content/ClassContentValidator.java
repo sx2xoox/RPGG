@@ -175,6 +175,9 @@ public final class ClassContentValidator {
                 if (effect != null && !statusExists.test(effect)) {
                     issues.error(at, "unknown status effect '" + effect + "'");
                 }
+                if (a instanceof SkillAction.Status st && st.stacksFrom() != null && !statusExists.test(st.stacksFrom().effect())) {
+                    issues.error(at, "unknown status effect '" + st.stacksFrom().effect() + "' in stacks_from");
+                }
                 if (a instanceof SkillAction.Zone z && z.display() != null && !materialOk.test(z.display().material())) {
                     issues.error(at, "unknown display material '" + z.display().material() + "'");
                 }

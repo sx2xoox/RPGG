@@ -707,7 +707,7 @@ public final class GuildService {
 
     public void showMotd(Player p, Guild g) {
         if (g.motd().isEmpty()) return;
-        SocialContext.send(p, "social.guild.motd_show", Text.ph("guild", g.name()), Text.ph("motd", Text.escape(g.motd())));
+        SocialContext.send(p, "social.guild.motd_show", Text.ph("guild", g.name()), Text.ph("motd", g.motd()));
     }
 
     /** Master: grant or revoke a permission of a rank. */

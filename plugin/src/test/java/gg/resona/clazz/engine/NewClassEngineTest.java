@@ -74,6 +74,31 @@ class NewClassEngineTest {
     }
 
     @Test
+    void targetDashClimbsToALedgeButNotOverSteps() {
+        assertEquals(0, SkillEngine.climbFor(0), 1e-9);
+        assertEquals(0, SkillEngine.climbFor(1.0), 1e-9, "a block step is walked over");
+        assertEquals(0, SkillEngine.climbFor(-4), 1e-9, "a target below: the dash drops down by itself");
+        assertEquals(4, SkillEngine.climbFor(4), 1e-9, "a bandit on a 4-block rock");
+        assertEquals(SkillEngine.MAX_CLIMB, SkillEngine.climbFor(12), 1e-9);
+    }
+
+    @Test
+    void climbingDashArcsOverTheLipAndEndsAtTheTargetHeight() {
+        Vector start = new Vector(0, 0, 0), end = new Vector(0, 4, 4.5);
+        double arc = SkillEngine.climbArc(4);
+        assertTrue(arc >= 1.0 && arc <= 1.75);
+        Vector mid = SkillEngine.climbPoint(start, end, arc, 0.5);
+        assertEquals(2 + arc, mid.getY(), 1e-9, "middle of the path is above the straight line");
+        Vector last = SkillEngine.climbPoint(start, end, arc, 1.0);
+        assertEquals(4, last.getY(), 1e-9);
+        assertEquals(4.5, last.getZ(), 1e-9);
+        // the arrival after a full climb is within reach of the target standing on the ledge
+        assertTrue(SkillEngine.arrivalWithin(1.5, 0, 1.5));
+        // a ledge 7 above: the climb stops at 5, the rest is beyond the vertical reach only past 3 blocks
+        assertTrue(SkillEngine.arrivalWithin(1.5, 7 - SkillEngine.climbFor(7), 1.5));
+    }
+
+    @Test
     void dashToTargetStopsShortAndNeverExceedsTheDistance() {
         assertEquals(6.5, SkillEngine.dashToTargetDistance(8, 10, 1.5), 1e-9);
         assertEquals(10, SkillEngine.dashToTargetDistance(14, 10, 1.5), 1e-9);

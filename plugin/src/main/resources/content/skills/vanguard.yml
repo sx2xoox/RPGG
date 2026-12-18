@@ -1,4 +1,5 @@
 # 선봉 기본 스킬 8종. 형식: docs/modules/clazz.md
+# 기본값은 대검 기준. by_weapon.sword_shield 는 검과 방패를 들었을 때 덮어쓰는 키(docs/modules/clazz.md §10).
 # 계수는 무기 피해 배율. cost = 공명력, cooldown/cast_time/duration = 초. 순위(1~5)별 값은 목록 또는 {base, per_rank}.
 
 earth_cleave:
@@ -88,6 +89,43 @@ charge_slash:
       volume: 0.9
       pitch: 1.2
 
+  by_weapon:
+    sword_shield:
+      # 대검판은 길게 베고 지나가며 출혈을 남긴다. 방패판은 짧게 들이받는다: 피해가 낮고 출혈이 짧은 대신
+      # 맞은 적이 약해지고 자신은 견고해진다. 출혈은 남겨 둔다(특성 "돌진과 도약"·"피의 냄새"가 검과 방패에서도 산다).
+      # 밀어내지 않는다: 한손 검은 붙어서 싸우는 무기라, 밀면 다음 베기가 닿지 않는다(바람날과 같은 문제).
+      description:
+        - 방패를 앞세우고 앞으로 들이받는다. 부딪힌 적은 피를 흘리고 약해진다.
+        - 돌진하는 동안과 도착한 뒤 잠시 견고해진다.
+      delivery:
+        type: dash
+        distance: 6
+        ticks: 6
+        lift: 0.1
+        hit_radius: 1.4
+        trail: {particle: cloud, count: 2, spread: 0.15, y: 0.3}
+        path:
+          - type: damage
+            target: primary
+            coefficient: {base: 1.1, per_rank: 0.1}
+            hit: {particle: crit, count: 6}
+          - type: status
+            target: primary
+            effect: bleed
+            duration: 3
+          - type: status
+            target: primary
+            effect: weaken
+            duration: 4
+          - {type: sound, sound: item.shield.block, volume: 0.9, pitch: 0.7, at: primary}
+      on_cast:
+        - {type: status, target: self, effect: fortify, duration: 3}
+        - {type: sound, sound: item.armor.equip_iron, volume: 0.9, pitch: 0.8, at: caster}
+      actions:
+        - {type: particles, particle: dust, color: accent, size: 1.3, shape: arc, radius: 1.2, angle: 120, points: 12, y: 1.0}
+        - {type: particles, particle: poof, shape: burst, count: 10, spread: 0.4, speed: 0.05, y: 0.4}
+        - {type: sound, sound: entity.iron_golem.attack, volume: 0.6, pitch: 1.3}
+
 resonant_guard:
   class: vanguard
   name: 울림 방패
@@ -134,6 +172,42 @@ resonant_guard:
       sound: block.amethyst_block.chime
       volume: 1.0
       pitch: 0.7
+
+  by_weapon:
+    sword_shield:
+      # 대검판은 아군 보호막이 주인공이다. 방패판은 보호막을 줄이는 대신 시전자가 막는 자세를 취한다.
+      # 막는 동안 처음 두 번 맞으면 방패로 되받아 치고, 되받아 친 적은 약해진다. 받아 낸 뒤에는 잠시 강해진다.
+      # 가림새(선무사)는 1.2초·80%·반격 1회·기절, 맞받기(검무사 45)는 2초·55%·반격 3회.
+      # 울림 방패는 2–2.5초·50%·반격 2회·약화이고 아군 보호막이 함께 나간다.
+      description:
+        - 방패를 세워 주변 아군에게 보호막을 두르고, 잠시 막는 자세를 취한다.
+        - 막는 동안 받는 피해가 절반으로 준다. 그사이 처음 두 번 맞으면 방패로 되받아 친다.
+        - 되받아 친 적은 약해지고, 시전자는 잠시 강해진다.
+      actions:
+        - type: shield
+          area: {radius: 5}
+          coefficient: {base: 0.7, per_rank: 0.07}
+          percent: {base: 0.05, per_rank: 0.01}
+          duration: 6
+          hit: {particle: end_rod, count: 4}
+        - type: guard
+          duration: [2, 2, 2.25, 2.25, 2.5]
+          reduction: 0.5
+          counter_range: 4.5
+          max_counters: 2
+          counter:                                   # origin = 시전자, direction = 가해자 쪽
+            - type: damage
+              area: {shape: cone, radius: 3.5, angle: 90}
+              coefficient: {base: 0.9, per_rank: 0.09}
+              hit: {particle: crit, count: 8}
+            - {type: status, area: {shape: cone, radius: 3.5, angle: 90}, effect: weaken, duration: 4}
+            - {type: status, target: self, effect: empower, duration: 3}
+            - {type: particles, particle: dust, color: accent, size: 1.4, shape: arc, radius: 2.4, angle: 90, points: 14, y: 1.0}
+            - {type: sound, sound: entity.iron_golem.attack, volume: 0.8, pitch: 1.2}
+        - {type: particles, particle: dust, color: accent, size: 1.2, shape: arc, radius: 1.0, angle: 120, points: 12, y: 1.1}
+        - {type: particles, particle: dust, color: accent, size: 1.4, shape: ring, radius: 1.3, points: 18, y: 0.2}
+        - {type: sound, sound: item.shield.block, volume: 1.0, pitch: 0.9}
+        - {type: sound, sound: block.amethyst_block.chime, volume: 0.8, pitch: 0.8}
 
 whirlwind:
   class: vanguard
@@ -287,6 +361,37 @@ leap_slam:
       volume: 1.0
       pitch: 0.9
 
+  by_weapon:
+    sword_shield:
+      # 대검판은 넓게 밀어내며 크게 친다. 방패판은 아군 곁으로 뛰어드는 기술이다: 피해를 낮추고 밀어내지 않는 대신
+      # 내려선 자리의 아군(자신 포함)에게 보호막을 두르고 적을 잠깐 도발해 아군에게서 떼어 낸다.
+      description:
+        - 지정한 곳으로 뛰어올라 방패로 내려찍는다. 착지 지점의 적은 피해를 입고 기절한다.
+        - 둘레의 아군은 보호막을 받고, 둘레의 적은 잠시 시전자만 노린다.
+      actions:
+        - type: damage
+          area: {radius: 3.5}
+          coefficient: {base: 1.7, per_rank: 0.17}
+          hit: {particle: crit, count: 10}
+        - type: status
+          area: {radius: 3.5}
+          effect: stun
+          duration: [1, 1, 1.25, 1.25, 1.5]
+        - type: taunt
+          area: {radius: 5}
+          duration: 2
+        - type: shield
+          area: {radius: 5}
+          coefficient: {base: 0.5, per_rank: 0.05}
+          percent: {base: 0.04, per_rank: 0.005}
+          duration: 5
+          hit: {particle: end_rod, count: 4}
+        - {type: particles, particle: explosion, shape: point, y: 0.3}
+        - {type: particles, particle: dust, color: accent, size: 1.6, shape: ring, radius: 3.5, points: 28, y: 0.15}
+        - {type: particles, particle: end_rod, shape: ring, radius: 5, points: 24, speed: 0.02, y: 0.2}
+        - {type: sound, sound: item.mace.smash_ground, volume: 1.0, pitch: 1.0}
+        - {type: sound, sound: item.shield.block, volume: 0.9, pitch: 0.6}
+
 fissure:
   class: vanguard
   name: 균열 내리찍기
@@ -341,6 +446,32 @@ fissure:
       sound: entity.zombie.attack_iron_door
       volume: 0.6
       pitch: 0.6
+
+  by_weapon:
+    sword_shield:
+      # 대검판은 길게 가르고 적을 띄운다. 방패판은 짧고 넓은 충격파로 앞의 적을 밀어내 뒤의 아군에게서 떼어 놓는다.
+      # 재사용 대기가 긴 자리 만들기 기술이라 밀어내기를 넣었다(자주 쓰는 베기에는 넣지 않는다).
+      description:
+        - 방패 끝으로 땅을 내리찍어 앞으로 짧은 충격파를 보낸다.
+        - 충격파에 맞은 적은 피해를 입고 뒤로 밀려나며 약해진다.
+      actions:
+        - type: damage
+          area: {shape: line, length: 7, width: 3.5}
+          coefficient: {base: 2.2, per_rank: 0.22}
+          hit: {particle: crit, count: 10}
+        - type: status
+          area: {shape: line, length: 7, width: 3.5}
+          effect: weaken
+          duration: 5
+        - type: knockback
+          area: {shape: line, length: 7, width: 3.5}
+          from: caster
+          strength: 0.9
+          vertical: 0.25
+        - {type: particles, particle: dust, color: accent, size: 1.8, shape: line, length: 7, points: 24, spread: 0.6, y: 0.15}
+        - {type: particles, particle: cloud, shape: line, length: 7, points: 14, spread: 0.5, speed: 0.03, y: 0.3}
+        - {type: sound, sound: item.mace.smash_ground, volume: 1.0, pitch: 0.9}
+        - {type: sound, sound: item.shield.block, volume: 1.0, pitch: 0.5}
 
 wardens_resolve:
   class: vanguard

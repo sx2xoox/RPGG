@@ -156,7 +156,14 @@ final class SpecSelectScreen extends Screen {
         }));
         long cost = flow.classes().specChangeCost(session);
         List<Component> info = new ArrayList<>();
-        info.add(Messages.get("clazz.spec.screen.info_skills", Text.ph("levels", "30 · 45 · 60")));
+        List<Integer> levels = List.of();
+        for (SpecDef sp : specs) {
+            List<Integer> l = skillLevels(sp);
+            if (l.size() > levels.size()) levels = l;
+        }
+        if (!levels.isEmpty()) {
+            info.add(Messages.get("clazz.spec.screen.info_skills", Text.ph("count", levels.size()), Text.ph("levels", levelsText(levels))));
+        }
         info.add(Messages.get("clazz.spec.screen.info_talents"));
         info.add(Messages.get("clazz.spec.screen.info_passive"));
         info.add(Component.empty());
@@ -165,6 +172,18 @@ final class SpecSelectScreen extends Screen {
         info.add(Messages.get("clazz.spec.screen.info_change"));
         set(Grid.slot(NAV_ROW, INFO_COL), gg.resona.ui.menu.Button.display(
                 Art.icon("gui/info", Messages.get("clazz.spec.screen.info"), info)));
+    }
+
+    /** Unlock levels of the spec's skills that are loaded, in spec order. */
+    private List<Integer> skillLevels(SpecDef sp) {
+        List<Integer> out = new ArrayList<>();
+        for (String id : sp.skills()) flow.skills().skill(id).ifPresent(sk -> out.add(sk.level()));
+        return out;
+    }
+
+    /** "30 · 45 · 60". */
+    static String levelsText(List<Integer> levels) {
+        return String.join(" · ", levels.stream().map(String::valueOf).toList());
     }
 
     private ItemStack skillIcon(SkillDef skill) {
@@ -189,13 +208,16 @@ final class SpecSelectScreen extends Screen {
     private void confirm(ClassDef def, SpecDef sp) {
         long cost = flow.classes().specChangeCost(session);
         String current = flow.classes().specialization(session);
+        int skills = skillLevels(sp).size();
         Component name = Text.mm(sp.name()).color(Text.color(def.color()));
         ConfirmScreen.builder(viewer)
                 .frame(Frame.INVENTORY)
                 .title(Messages.get("clazz.spec.confirm.title"))
                 .medallion(Art.crest(def.id(), Art.CrestAt.MEDAL), false, List.of(name))
                 .heading(Messages.get("clazz.spec.confirm.heading", Text.ph("spec", name)))
-                .body(Messages.get(current == null ? "clazz.spec.confirm.body_first" : "clazz.spec.confirm.body_change"))
+                .body(current != null ? Messages.get("clazz.spec.confirm.body_change")
+                        : skills > 0 ? Messages.get("clazz.spec.confirm.body_first", Text.ph("count", skills))
+                        : Messages.get("clazz.spec.confirm.body_first_no_skills"))
                 .note(cost > 0 ? Messages.get("clazz.spec.confirm.cost", Text.ph("cost", Formats.integer(cost)))
                         : Messages.get("clazz.spec.confirm.free"))
                 .confirm(Messages.get("clazz.spec.confirm.accept"), Art.Style.PRIMARY, p -> flow.apply(p, session, sp.id()))

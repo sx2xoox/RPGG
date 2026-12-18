@@ -32,6 +32,8 @@
   뒤 판 + 앞 글자 디스플레이 한 쌍이 마네킹에 탑승하고, `PlateBands` 가 10틱마다 플레이어의 단계에 맞는 쌍만 `showEntity` 로 보인다.
   A·B 이름(Galmuri 11) + 아이콘·역할(Galmuri 9, 종류 색), C 아이콘 + 이름, D 이름. 종류(`NpcKind`, 역할 아이콘으로 정함)는 양 끝 보석 색과 역할 글자 색.
   NPC별 덮어쓰기 `nameplate.npc.<id>`: `forward`(카메라 쪽으로 당김), `bands`(보일 단계).
+  기본값은 시장 노점 상인 여섯(머리 축 위에 랜턴이 달림)에 `forward: 0.6`, nuri(처마)에 `bands: [A, B, C]`.
+  서버의 `modules/npc.yml` 에 `nameplate.npc` 키가 없으면 번들 기본값을 쓴다(`npc: {}` 로 모두 끈다).
 - 표식: `visibleByDefault=false` `TextDisplay`, 퀘스트 표식 상태 × 거리 단계(A–E)마다 하나씩 필요할 때 만든다. 플레이어에게는 자기 상태와 자기 이름표 단계의 것만
   `showEntity`. 단계마다 배율이 다르고(0.6 … 7.0) 그 단계 판 위에 놓인다. E(32–48)는 판 없이 표식만.
   글리프 `icon.ui.quest_available / quest_turnin / quest_in_progress / quest_repeatable`, 없으면 `npc.marker.*` 글자. 1초마다 위아래로 살짝 흔들림(보간 20틱).

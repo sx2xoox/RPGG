@@ -355,6 +355,7 @@ public final class BuildQueue {
         }
 
         private void restoreColumn(World w, BlockPlan.RestoreOp r, int x, int z) {
+            if (!r.covers(x, z)) return;
             int lo = Math.max(w.getMinHeight(), r.y0()), hi = Math.min(w.getMaxHeight() - 1, r.y1());
             for (int y = lo; y <= hi; y++) put(w.getBlockAt(x, y, z), r.source().at(x, y, z));
         }

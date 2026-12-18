@@ -49,6 +49,11 @@ public final class BuiltState {
         public int[] bbox;
         public int minY;
         public int maxY;
+        /**
+         * Columns the build wrote (cells and terrain ops), base64 of a bit set over {@link #bbox} indexed
+         * {@code (z - minZ) * width + (x - minX)}; a rebuild restores only these. Null on records from before it existed.
+         */
+        public String footprint;
         /** planned | building | done */
         public String phase;
         /** Cells handled so far (resume point while building). */

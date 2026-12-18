@@ -12,21 +12,24 @@ lumen_plaza:
   description:
     - 처음 공명시키는 신전. 따로 정하지 않으면 쓰러졌을 때 여기서 깨어난다.
 
+# 들판 신전 둘은 world/layout.yml 의 신전 자리와 같다(docs/WORLD.md §3.2, §11.2). 갈대피리 마을 광장·물레방아 터.
 fields_wayside:
   name: 길섶 신전
   zone: whispering_fields
-  location: [0, -140]
-  facing: south
-  map_slot: 30
+  location: [84, -312]
+  facing: west
+  map_slot: 31
   description:
-    - 북쪽 길 옆. 순례자들이 들꽃을 꽂아 두고 간다.
+    - 갈대피리 마을 광장 동쪽. 순례자들이 들꽃을 꽂아 두고 간다.
 
 fields_old_mill:
   name: 옛 물레방아 신전
   zone: whispering_fields
-  location: [-210, 190]
+  location: [-70, -392]
   facing: east
-  map_slot: 31
+  map_slot: 30
+  description:
+    - 물레방아 연못 아래, 방앗간 사람들이 밀가루 묻은 손으로 만진다.
 
 rustwood_gate:
   name: 쇠나무 어귀 신전

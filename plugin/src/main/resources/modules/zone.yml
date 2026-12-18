@@ -63,6 +63,13 @@ terrain:
   simulation-distance: 6
   # 데이터팩 바이옴이 없을 때도 월드를 만들지(바닐라 대체 바이옴이 청크에 저장됨 — 시험용).
   allow-missing-biomes: false
+  # 대륙 구조물(마을·석상·명소, docs/WORLD.md §8). 시작할 때 없거나 설계 버전이 바뀐 것만 짓는다.
+  structures:
+    enabled: true
+    millis-per-tick: 12
+    millis-with-players: 6
+    # 자동으로 지을 지역 id(비우면 전부). 시험 서버에서 검수할 지역만 지을 때.
+    regions: []
   pregen:
     # 동시에 요청하는 청크 수 상한(MSPT 에 따라 자동 조절).
     max-inflight: 48

@@ -416,16 +416,33 @@ public final class SkillEngine {
         Player p = s.player();
         Vector dir = Geometry.flatten(p.getEyeLocation().getDirection());
         double want = d.distance();
+        double climb = 0;
         if (d.toTarget() && target != null && target.isValid()) {
             Vector to = target.getLocation().toVector().subtract(p.getLocation().toVector());
+            climb = climbFor(to.getY());
             to.setY(0);
             if (to.lengthSquared() > 1e-6) dir = to.clone().normalize();
             want = dashToTargetDistance(to.length(), d.distance(), d.stopShort());
         } else if (d.backward()) {
             dir.multiply(-1);
         }
-        double dist = clearDistance(p, dir, want);
         Vector start = p.getLocation().toVector();
+        if (climb > 0) {
+            // target on a ledge above: the chain reels the caster up and over the lip to the target's height along
+            // an arc. Any block on the way (ceiling, overhang, wall) ends the motion there, and the arrival reach
+            // check then refuses the hit, so a climbing dash never hits through a ceiling.
+            Vector end = start.clone().add(dir.clone().multiply(want)).add(new Vector(0, climb, 0));
+            double arc = climbArc(climb);
+            st.motion = new CasterState.Motion(skill, rank, runtime.tick(), d.ticks(), start, end, dir, false, arc);
+            st.motion.climb = true;
+            st.motion.stopAt = climbStopTick(p.getWorld(), start, end, arc, d.ticks());
+            st.motion.target = target;
+            busy.add(s.uuid());
+            p.setFallDistance(0);
+            steer(p, st.motion, 1);
+            return;
+        }
+        double dist = clearDistance(p, dir, want);
         Vector end = start.clone().add(dir.clone().multiply(dist));
         st.motion = new CasterState.Motion(skill, rank, runtime.tick(), d.ticks(), start, end, dir, false, d.lift());
         if (d.toTarget()) st.motion.target = target;
@@ -434,6 +451,51 @@ public final class SkillEngine {
         v.setY(d.lift());
         p.setVelocity(v);
         p.setFallDistance(0);
+    }
+
+    /** Highest ledge a target dash climbs to (blocks above the caster's feet). */
+    static final double MAX_CLIMB = 5.0;
+
+    /**
+     * Height a target dash climbs for a target {@code rise} blocks above the caster's feet: none for steps and
+     * slopes the dash walks over (up to 1.2 blocks), otherwise the rise up to {@link #MAX_CLIMB}.
+     */
+    static double climbFor(double rise) {
+        if (rise <= 1.2) return 0;
+        return Math.min(rise, MAX_CLIMB);
+    }
+
+    /** Extra height at the middle of a climbing dash so the feet clear the lip of the ledge. */
+    static double climbArc(double climb) {
+        return Math.min(1.75, 1.0 + 0.15 * climb);
+    }
+
+    /** Position of a climbing dash at fraction {@code t}: straight line from start to end plus the arc. */
+    static Vector climbPoint(Vector start, Vector end, double arc, double t) {
+        Vector v = start.clone().add(end.clone().subtract(start).multiply(t));
+        return v.setY(v.getY() + arc * 4 * t * (1 - t));
+    }
+
+    /**
+     * Step at which a climbing dash stops: the last step whose path from the previous one is free of blocks at the
+     * feet, waist and top of the head ({@code ticks} when the whole arc is clear).
+     */
+    private static int climbStopTick(World w, Vector start, Vector end, double arc, int ticks) {
+        Vector prev = start;
+        for (int k = 1; k <= ticks; k++) {
+            Vector next = climbPoint(start, end, arc, (double) k / ticks);
+            Vector step = next.clone().subtract(prev);
+            double len = step.length();
+            if (len > 1e-6) {
+                Vector dir = step.clone().multiply(1.0 / len);
+                for (double h : new double[]{0.2, 1.0, 1.85}) {
+                    Location from = prev.clone().add(new Vector(0, h, 0)).toLocation(w);
+                    if (w.rayTraceBlocks(from, dir, len + 0.3, FluidCollisionMode.NEVER, true) != null) return k - 1;
+                }
+            }
+            prev = next;
+        }
+        return ticks;
     }
 
     private void startLeap(PlayerSession s, CasterState st, SkillDef skill, int rank, Delivery.Leap l, Location target) {
@@ -454,8 +516,9 @@ public final class SkillEngine {
         double t = Math.min(1.0, (double) k / m.ticks);
         Vector desired = m.start.clone().add(m.end.clone().subtract(m.start).multiply(t));
         if (m.leap) desired.setY(desired.getY() + m.arcHeight * 4 * t * (1 - t));
+        if (m.climb) desired = climbPoint(m.start, m.end, m.arcHeight, t);
         Vector v = desired.subtract(p.getLocation().toVector());
-        if (!m.leap) v.setY(p.getVelocity().getY());
+        if (!m.leap && !m.climb) v.setY(p.getVelocity().getY());
         double max = 3.5;
         if (v.lengthSquared() > max * max) v.normalize().multiply(max);
         p.setVelocity(v);
@@ -491,8 +554,9 @@ public final class SkillEngine {
                 && !p.getLocation().subtract(0, 0.1, 0).getBlock().isPassable();
         // dash to a target: stop as soon as the caster is stop_short away (client lag makes the steer overshoot)
         boolean reached = !m.leap && m.target != null && m.target.isValid()
-                && flatDistance(p.getLocation(), m.target.getLocation()) <= ((Delivery.Dash) m.skill.delivery()).stopShort();
-        if (k >= m.ticks || landedEarly || reached) {
+                && flatDistance(p.getLocation(), m.target.getLocation()) <= ((Delivery.Dash) m.skill.delivery()).stopShort()
+                && (!m.climb || p.getY() >= m.end.getY() - 0.5);
+        if (k >= m.ticks || (m.climb && k >= m.stopAt) || landedEarly || reached) {
             st.motion = null;
             p.setVelocity(m.target != null ? new Vector(0, Math.min(0, p.getVelocity().getY()), 0)
                     : m.dir.clone().multiply(m.leap ? 0.05 : 0.15));

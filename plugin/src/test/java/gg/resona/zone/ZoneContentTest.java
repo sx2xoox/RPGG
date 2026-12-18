@@ -31,7 +31,7 @@ class ZoneContentTest {
     @Test
     void bundledContentHasNoIssues() {
         assertEquals(List.of(), c.issues.all().stream().map(Object::toString).toList());
-        assertEquals(12, c.zones.size());
+        assertEquals(13, c.zones.size());   // + lumen_lantern_point, reedpipe_village (RPG world only)
         assertEquals(15, c.waystones.size());
         assertTrue(c.pois.size() >= 18);
     }

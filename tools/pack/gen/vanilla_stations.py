@@ -249,12 +249,12 @@ def diag_tool(p: Sheet, x, y, n, head, head_metal="steel", handle=("wood.3", "wo
         hm[oy - k, ox + k] = True
         hm[oy - k, ox + k + 1] = True
     tx, ty = ox + n, oy - n
-    head_m = np.zeros_like(hm)
-    for t in range(-(head // 2), head - head // 2):
-        for s in range(thick):
-            yy, xx = ty + t - s + 1, tx + t + s - 1
-            if 0 <= yy < head_m.shape[0] and 0 <= xx < head_m.shape[1]:
-                head_m[yy, xx] = True
+    # head: a solid rectangle rotated 45 deg (long axis along (1, 1), across the handle's (1, -1)), sampled
+    # in rotated coordinates so both pixel parities are filled (a lattice walk left a checkerboard of holes)
+    yy, xx = np.mgrid[0:hm.shape[0], 0:hm.shape[1]]
+    a = ((xx - tx) + (yy - ty)) / 2.0
+    b = ((xx - tx) - (yy - ty)) / 2.0
+    head_m = (a >= -head / 2.0) & (a < head / 2.0) & (b >= -thick / 2.0) & (b < thick / 2.0 - 0.5)
     handle_m = hm & ~head_m
     full = handle_m | head_m
     p.outline_of(full, x - ox, y - oy)
@@ -267,23 +267,50 @@ def diag_tool(p: Sheet, x, y, n, head, head_metal="steel", handle=("wood.3", "wo
         p.px(x - ox + xx, y - oy + yy, ramp[[0, 1, 2, 3][tone[yy, xx]]] if tone[yy, xx] >= 0 else ramp[2])
 
 
+def shade_faces(p: Sheet, m, x, y, ramp, outline=True):
+    """Solid metal body with a 4-step directional ramp: base = ramp[2] (not the highlight), lit top/left
+    edges ramp[3], shaded bottom/right ramp[1], concave corners ramp[0]. Large bodies keep a mid tone."""
+    m = np.asarray(m, dtype=bool)
+    if outline:
+        p.outline_of(m, x, y)
+    tone = bevel_tones(m)
+    for yy, xx in zip(*np.nonzero(m)):
+        p.px(x + xx, y + yy, ramp[tone[yy, xx]])
+
+
+STEEL4 = ("steel.0", "steel.1", "steel.2", "steel.3")
+
+
 def anvil_emblem(p: Sheet, x, y):
-    """Steel anvil with a smith's hammer leaning across it (top-left of the anvil screen)."""
+    """Steel anvil with a smith's hammer leaning across it (top-left of the anvil screen). The anvil has a
+    lit striking face, a mid-steel body, a cast shadow under the face onto the waist and a shaded foot."""
     diag_tool(p, x + 14, y + 13, 9, 7)
-    p.inlay_rows(ANVIL, x, y + 14, "steel")
-    p.hline(x + 7, x + 22, y + 14, "ui.3")
+    m = mask(ANVIL)
+    shade_faces(p, m, x, y + 14, STEEL4)
+    p.hline(x + 7, x + 21, y + 14, "ui.3")          # striking face glint
+    p.hline(x + 3, x + 6, y + 15, "steel.3")        # horn top
+    p.hline(x + 10, x + 20, y + 17, "steel.1")      # shadow of the face on the waist
+    p.vline(x + 10, y + 18, y + 19, "steel.3")      # lit left edge of the waist
+    p.hline(x + 8, x + 20, y + 21, "steel.3")       # top of the foot
+
+
+INGOT = [              # hand-placed white-hot ingot on the anvil: lit top face, glowing front, cooler right end
+    "..oooooooooooo..",
+    ".o554444444443o.",
+    "o33333333333332o",
+    "o32222222222211o",
+    "oooooooooooooooo",
+]
+INGOT_KEYS = {"o": "ink.1", "5": "gold.5", "4": "fire.2", "3": "fire.1", "2": "fire.0", "1": "bronze.1"}
 
 
 def smith_emblem(p: Sheet, x, y):
-    """Glowing bronze ingot struck by a hammer, three sparks (smithing table, top-left)."""
-    ingot = mask([
-        "...##########...",
-        "..############..",
-        ".##############.",
-        "################",
-    ])
-    p.inlay(ingot, x + 2, y + 16, "bronze")
-    p.hline(x + 5, x + 14, y + 16, "gold.5")
+    """Glowing ingot struck by a hammer, three sparks (smithing table, top-left); the ingot sits on a short
+    steel anvil face so the heat reads as forging, not as a loaf."""
+    p.paint(INGOT, x + 1, y + 14, INGOT_KEYS)
+    face = mask(["####################", ".##################.", "....###########....."])
+    shade_faces(p, face, x - 1, y + 20, STEEL4)
+    p.hline(x, x + 17, y + 20, "steel.3")
     diag_tool(p, x + 1, y + 11, 7, 7)
     for sx, sy, c in ((x + 17, y + 10, "gold.5"), (x + 20, y + 13, "fire.2"), (x + 19, y + 7, "fire.1")):
         p.px(sx, sy, c)
@@ -607,7 +634,9 @@ def anvil(pal) -> Image.Image:
     p.well(75, 46)
     p.arrow(101, 47)
     p.ring_well(133, 46)
-    p.inv_label(72, rule_to=96)
+    # no rule after "가방": the client right-aligns the repair-cost line (with its own dark box) at
+    # (168, 69) and it grows leftwards past x 90 for two-digit costs and "너무 비쌉니다!"
+    p.inv_label(72, rule_to=False)
     p.inventory_at(8, 84)
     return finish(p)
 
@@ -981,10 +1010,21 @@ def tier_steps(p: Sheet, cx, base_y, n, crowned=False):
     m = np.zeros((hh, ww), dtype=bool)
     for (xx, yy, w, hgt) in m_all:
         m[yy - y:yy - y + hgt, xx - x0:xx - x0 + w] = True
-    p.inlay(m, x0, y, "gold")
-    # course joints
-    for (xx, yy, w, hgt) in m_all[:-1]:
-        pass
+    # mid-gold body (a raised inlay is all highlight at this size): lit ledges, shaded right faces
+    shade_faces(p, m, x0, y, ("gold.1", "gold.2", "gold.3", "gold.4"))
+    # course joints (m_all runs bottom course first): the lower course's top row is a lit ledge where it is
+    # exposed and a shaded seam under the course above; one block joint per course, glint on the cap
+    for i in range(1, len(m_all)):
+        ux, uy, uw, uh = m_all[i]
+        lx, ly, lw, lh = m_all[i - 1]
+        p.hline(lx + 1, ux - 1, ly, "gold.4")
+        p.hline(ux + uw, lx + lw - 2, ly, "gold.3")
+        p.hline(ux, ux + uw - 1, ly, "gold.2")
+    for i, (xx, yy, w, hgt) in enumerate(m_all):
+        if w > 7:
+            p.vline(cx + (w // 4 if i % 2 else -(w // 4)), yy + 1, yy + hgt - 2, "gold.2")
+    cap = m_all[-1]
+    p.px(cap[0], cap[1], "gold.5")
     # beam spark
     top = y
     p.px(cx, top - 1, "cyan.4")
@@ -1216,7 +1256,7 @@ def loom(pal) -> Image.Image:
     track(p, 118, 12, 131, 69)
     banner_niche(p, 140, 7, 160, 47)
     p.big(138, 52)
-    p.inv_label(72)
+    p.inv_label(72, rule_to=128)                 # stops before the result frame (138, 52)-(163, 77)
     p.inventory_at(8, 84)
     return finish(p)
 
@@ -1245,15 +1285,23 @@ def saw_blade(p: Sheet, cx, cy, r=8):
         for x in range(2 * r + 5):
             d = math.hypot(x - c, y - c)
             a = math.degrees(math.atan2(y - c, x - c)) % 360
-            tooth = (a % 30) < 15
+            tooth = (a % 30) < 12                  # ratchet teeth: 12 deg on, 18 deg off
             if d <= r - 0.5 or (d <= r + 1.5 and tooth):
                 m[y, x] = True
     hole = np.zeros_like(m)
+    groove = np.zeros_like(m)
     for y in range(2 * r + 5):
         for x in range(2 * r + 5):
-            if math.hypot(x - c, y - c) <= 1.6:
+            d = math.hypot(x - c, y - c)
+            if d <= 1.6:
                 hole[y, x] = True
-    p.inlay(m & ~hole, cx - c, cy - c, "steel")
+            elif 3.6 <= d < 4.6:
+                groove[y, x] = True
+    # mid-steel disc (a raised inlay would be all highlight at this size), engraved hub ring, dark arbor hole
+    shade_faces(p, m & ~hole, cx - c, cy - c, STEEL4)
+    for y, x in zip(*np.nonzero(groove & m)):
+        lit = (x - c) + (y - c) > 0               # lower-right side of the groove catches the light
+        p.px(cx - c + x, cy - c + y, "steel.3" if lit else "steel.1")
     for y, x in zip(*np.nonzero(hole)):
         p.px(cx - c + x, cy - c + y, "ink.1")
 
@@ -1308,7 +1356,7 @@ def compass_rose(p: Sheet, cx, cy):
 def cartography(pal) -> Image.Image:
     p = Sheet(176, 166, pal)
     p.frame()
-    p.label(5, 3, 62, rule_to=None)              # title "지도 제작대" at (8, 4)
+    p.label(5, 3, 50, rule_to=None)              # title "지도 제작대" (45 px) at (8, 4); tip ends x 59, desk at 66
     p.tray(12, 12, 33, 70)
     p.well(14, 14)
     p.plus(22, 41)
@@ -1320,7 +1368,7 @@ def cartography(pal) -> Image.Image:
     p.bevel_rect(68, 14, 132, 78, "parch.2", "parch.4")
     compass_rose(p, 100, 46)
     p.big(140, 34)
-    p.inv_label(72)
+    p.inv_label(72, rule_to=False)               # the desk runs down to y 79: a rule at y 75 would cut it
     p.inventory_at(8, 84)
     return finish(p)
 

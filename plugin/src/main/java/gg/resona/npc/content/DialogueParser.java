@@ -110,12 +110,17 @@ public final class DialogueParser implements ContentParser<DialogueDef> {
         if (END.equals(next)) next = null;
         boolean ext = Boolean.TRUE.equals(n.get("extensions"));
         List<DialogueDef.Entry> branch = n.containsKey("branch") ? entries(n.get("branch"), w + ".branch", p) : List.of();
+        String mood = Plain.str(n.get("mood"));
+        if (mood != null && !DialogueNode.MOODS.contains(mood)) {
+            p.warn(w + ".mood", "unknown mood '" + mood + "' (" + String.join(", ", DialogueNode.MOODS) + "); default face used");
+            mood = null;
+        }
         for (String k : n.keySet()) {
-            if (!List.of("speaker", "text", "actions", "choices", "next", "extensions", "branch").contains(k)) {
+            if (!List.of("speaker", "text", "actions", "choices", "next", "extensions", "branch", "mood").contains(k)) {
                 p.warn(w + "." + k, "unknown node key");
             }
         }
-        return new DialogueNode(id, speaker, text, onEnter, choices, next, ext, branch);
+        return new DialogueNode(id, speaker, text, onEnter, choices, next, ext, branch, mood);
     }
 
     private static Choice choice(Object o, String w, Problems p) {

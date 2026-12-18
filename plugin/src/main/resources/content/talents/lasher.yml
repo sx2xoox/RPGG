@@ -1,0 +1,559 @@
+# 파공자 특성. 형식: docs/modules/clazz.md § 특성
+# 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
+# 4.5칸 = 채찍 끝 구간이 시작하는 거리. 거리 조건(min_distance)으로 끝 타격을 표현한다.
+
+lsh_steady_wrist:
+  class: lasher
+  name: 손목 힘
+  flavor: 채찍은 팔이 아니라 손목으로 터뜨린다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      per_rank: 0.025
+
+lsh_drover_hide:
+  class: lasher
+  name: 마부의 몸
+  flavor: 모래바람 속에서 짐승을 몰던 몸은 쉽게 지치지 않는다.
+  category: defense
+  tier: 1
+  column: 2
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: health_percent
+      per_rank: 0.03
+
+lsh_long_breath:
+  class: lasher
+  name: 긴 숨
+  flavor: 휘두르고 거두는 사이에 숨을 고른다.
+  category: utility
+  tier: 1
+  column: 4
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: mana_regen
+      per_rank: 0.4
+
+lsh_crack_lore:
+  class: lasher
+  name: 터뜨리는 요령
+  flavor: 소리가 클수록 놈들이 더 크게 움찔한다.
+  category: offense
+  tier: 2
+  column: 1
+  max_rank: 3
+  requires: {lsh_steady_wrist: 2}
+  effects:
+    - type: skill_power
+      skills: [air_crack, shatter_echo]
+      per_rank: 0.06
+
+lsh_quick_coil:
+  class: lasher
+  name: 감아 들이기
+  flavor: 던진 채찍을 감아 들이는 손이 빨라진다.
+  category: utility
+  tier: 2
+  column: 3
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [binding_lash, snapback]
+      per_rank: 0.06
+
+lsh_far_end:
+  class: lasher
+  name: 끝으로 쳐
+  flavor: 가운데로 치면 빨랫줄이다. 끝으로 쳐야 소리가 난다.
+  category: offense
+  tier: 3
+  column: 0
+  max_rank: 5
+  effects:
+    - type: damage
+      when: {min_distance: 4.5}
+      per_rank: 0.02
+
+lsh_tight_knot:
+  class: lasher
+  name: 단단한 매듭
+  flavor: 묶인 놈은 피할 데가 없다.
+  category: mastery
+  tier: 3
+  column: 2
+  max_rank: 3
+  requires: {lsh_crack_lore: 1}
+  effects:
+    - type: damage
+      when: {target_status: bind}
+      per_rank: 0.04
+
+lsh_wary_step:
+  class: lasher
+  name: 물러설 줄 아는 발
+  flavor: 붙으면 진다는 걸 몸이 먼저 안다.
+  category: defense
+  tier: 3
+  column: 4
+  max_rank: 3
+  requires: {lsh_drover_hide: 2}
+  effects:
+    - type: damage_taken
+      per_rank: 0.03
+
+lsh_tip_feel:
+  class: lasher
+  name: 감 잡기
+  flavor: 끝이 제대로 걸리는 감이 오면 숨이 돌아온다.
+  category: utility
+  tier: 4
+  column: 1
+  max_rank: 3
+  effects:
+    - type: trigger
+      event: crit
+      kinds: [basic]
+      cooldown: 0.5
+      outcome: {type: mana, per_rank: 1.5}
+
+lsh_flurry_lore:
+  class: lasher
+  name: 몰아치기
+  flavor: 한 번 휘두르기 시작하면 멈출 생각을 안 한다.
+  category: offense
+  tier: 4
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [lash_flurry, thunderclap]
+      per_rank: 0.07
+
+lsh_crack_bite:
+  class: lasher
+  name: 쩍 소리
+  flavor: 끝에 걸린 치명타는 소리부터 다르다.
+  category: offense
+  tier: 5
+  column: 0
+  max_rank: 3
+  requires: {lsh_far_end: 3}
+  effects:
+    - type: crit_damage
+      when: {min_distance: 4.5}
+      per_rank: 0.06
+
+lsh_no_letting_go:
+  class: lasher
+  name: 놓아주지 않기
+  flavor: 매듭을 끊자마자 다음 매듭을 짓는다.
+  category: keystone
+  tier: 5
+  column: 2
+  max_rank: 1
+  requires: {lsh_tight_knot: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [shatter_echo]
+      when: {target_status: bind}
+      cooldown: 1
+      outcome: {type: refund, skills: [binding_lash], per_rank: 3}
+
+lsh_thrift:
+  class: lasher
+  name: 헛손질 줄이기
+  flavor: 맞을 것만 친다.
+  category: utility
+  tier: 5
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cost
+      per_rank: 0.05
+
+lsh_heavy_lash:
+  class: lasher
+  name: 무거운 끝
+  flavor: 끝에 납추를 달았다. 손목은 더 아프고 놈들은 더 아프다.
+  category: offense
+  tier: 6
+  column: 1
+  max_rank: 5
+  requires: {lsh_tip_feel: 1}
+  effects:
+    - type: damage
+      kinds: [basic]
+      per_rank: 0.05
+
+lsh_hide_patch:
+  class: lasher
+  name: 겹가죽
+  flavor: 상단 호위는 갑옷 대신 짐승 가죽을 겹쳐 입는다.
+  category: defense
+  tier: 6
+  column: 3
+  max_rank: 3
+  effects:
+    - type: stat
+      stat: armor
+      per_rank: 20
+
+lsh_close_work:
+  class: lasher
+  name: 바짝 붙어서
+  flavor: '"멀리서 걸고 가차이서 끊는 기다." 도르카 반장 입버릇이다.'
+  category: mastery
+  tier: 7
+  column: 0
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {max_distance: 3.5}
+      per_rank: 0.04
+
+lsh_wide_crack:
+  class: lasher
+  name: 넓게 후리기
+  flavor: 한 놈만 노리지 말고 무리째 후려친다.
+  category: offense
+  tier: 7
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+lsh_caravan_rest:
+  class: lasher
+  name: 물 한 모금
+  flavor: 한 무리를 쫓아내면 물 한 모금 마실 틈이 생긴다.
+  category: defense
+  tier: 7
+  column: 4
+  max_rank: 2
+  requires: {lsh_hide_patch: 2}
+  effects:
+    - type: trigger
+      event: kill
+      outcome: {type: heal, per_rank: 0.03}
+
+lsh_practiced:
+  class: lasher
+  name: 굳은살
+  flavor: 손바닥 굳은살만큼 기술이 손에 붙는다.
+  category: offense
+  tier: 8
+  column: 1
+  max_rank: 5
+  effects:
+    - type: stat
+      stat: skill_damage_percent
+      per_rank: 0.03
+
+lsh_great_crack:
+  class: lasher
+  name: 더 큰 금
+  flavor: 금 가는 소리가 더 크게, 더 자주 난다.
+  category: mastery
+  tier: 8
+  column: 3
+  max_rank: 3
+  effects:
+    - type: skill_power
+      skills: [first_crack]
+      per_rank: 0.08
+    - type: cooldown
+      skills: [first_crack]
+      per_rank: 0.05
+
+lsh_sharp_eye:
+  class: lasher
+  name: 틈 보기
+  flavor: 기술이 들어갈 틈을 끝까지 본다.
+  category: offense
+  tier: 9
+  column: 0
+  max_rank: 3
+  requires: {lsh_practiced: 2}
+  effects:
+    - type: crit_damage
+      kinds: [skill]
+      per_rank: 0.08
+
+lsh_rhythm:
+  class: lasher
+  name: 늘 하던 순서
+  flavor: 묶고, 치고, 물러서는 순서가 몸에 붙었다.
+  category: utility
+  tier: 9
+  column: 4
+  max_rank: 3
+  effects:
+    - type: cooldown
+      per_rank: 0.03
+
+lsh_keep_distance:
+  class: lasher
+  name: 거리 재기
+  flavor: 채찍 길이만큼 떨어져 있으면 맞을 일도 줄어든다.
+  category: keystone
+  tier: 10
+  column: 1
+  max_rank: 1
+  effects:
+    - type: damage_taken
+      when: {min_distance: 4.5}
+      per_rank: 0.15
+
+lsh_dead_still:
+  class: lasher
+  name: 꼼짝 마
+  flavor: 묶인 놈한테 들어간 기술은 빠짐없이 급소에 꽂힌다.
+  category: keystone
+  tier: 10
+  column: 3
+  max_rank: 1
+  requires: {lsh_sharp_eye: 1}
+  effects:
+    - type: damage
+      kinds: [skill]
+      when: {target_status: bind}
+      per_rank: 0.15
+
+# ---------------------------------------------------------------- 결박자
+
+bnd_chain_lore:
+  class: lasher
+  spec: binder
+  name: 사슬 다루기
+  flavor: 사슬은 채찍보다 무겁지만 한 번 감기면 풀리지 않는다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [chain]
+      per_rank: 0.06
+
+bnd_wide_loop:
+  class: lasher
+  spec: binder
+  name: 넓은 고리
+  flavor: 고리를 크게 던질수록 많이 걸린다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      per_rank: 0.04
+
+bnd_knot_care:
+  class: lasher
+  spec: binder
+  name: 줄 손질
+  flavor: 쉴 때마다 끈과 사슬을 다시 감아 둔다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [binding_lash, hook_and_reel]
+      per_rank: 0.06
+
+bnd_tied_herd:
+  class: lasher
+  spec: binder
+  name: 묶인 무리
+  flavor: 한데 묶인 놈들은 한꺼번에 맞는다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      area: true
+      when: {target_status: bind}
+      per_rank: 0.05
+
+bnd_pull_tight:
+  class: lasher
+  spec: binder
+  name: 바짝 당기기
+  flavor: 감자마자 조일 준비가 끝나 있다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {bnd_knot_care: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [lashing_snare]
+      cooldown: 1
+      outcome: {type: refund, skills: [cinch], per_rank: 3}
+
+bnd_one_rope:
+  class: lasher
+  spec: binder
+  name: 한 줄에 엮기
+  flavor: 줄 하나에 몇 놈이 엮였든 한 번에 조인다.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {bnd_tied_herd: 1}
+  effects:
+    - type: damage
+      skills: [cinch]
+      when: {target_status: bind}
+      per_rank: 0.3
+
+# ---------------------------------------------------------------- 벽력수
+
+thl_thunder_lore:
+  class: lasher
+  spec: thunderlash
+  name: 벼락 길들이기
+  flavor: 채찍 끝에 벼락을 붙잡아 두는 요령이 붙는다.
+  category: offense
+  tier: 1
+  column: 0
+  max_rank: 3
+  effects:
+    - type: skill_power
+      tags: [crack]
+      per_rank: 0.06
+
+thl_buzzing_flesh:
+  class: lasher
+  spec: thunderlash
+  name: 저린 살
+  flavor: 두 번 감전된 놈은 살이 떨려 제대로 막지 못한다.
+  category: offense
+  tier: 1
+  column: 1
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: shock, target_stacks: 2}
+      per_rank: 0.03
+
+thl_quick_arc:
+  class: lasher
+  spec: thunderlash
+  name: 짧은 틈
+  flavor: 번개를 다시 감는 데 걸리는 시간이 짧아진다.
+  category: utility
+  tier: 2
+  column: 0
+  max_rank: 3
+  effects:
+    - type: cooldown
+      skills: [lightning_lash, shock_burst]
+      per_rank: 0.06
+
+thl_last_word:
+  class: lasher
+  spec: thunderlash
+  name: 숨통 끊기
+  flavor: 다 쓰러져 가는 놈에게 끝내기는 사정을 두지 않는다.
+  category: mastery
+  tier: 2
+  column: 1
+  max_rank: 2
+  effects:
+    - type: damage
+      skills: [finisher]
+      when: {target_health_below: 0.35}
+      per_rank: 0.15
+
+thl_second_strike:
+  class: lasher
+  spec: thunderlash
+  name: 한 번 더
+  flavor: 벼락이 떨어지면 손이 먼저 다음 채찍을 든다.
+  category: keystone
+  tier: 3
+  column: 0
+  max_rank: 1
+  requires: {thl_quick_arc: 2}
+  effects:
+    - type: trigger
+      event: hit
+      skills: [lightning_lash]
+      chance: 0.3
+      cooldown: 1
+      outcome: {type: refund, skills: [air_crack], per_rank: 3}
+
+thl_vital_point:
+  class: lasher
+  spec: thunderlash
+  name: 급소 치기
+  flavor: 끝내기가 노리는 자리는 늘 같다. 목덜미 아니면 무릎 뒤.
+  category: keystone
+  tier: 3
+  column: 1
+  max_rank: 1
+  requires: {thl_last_word: 1}
+  effects:
+    - type: crit_damage
+      skills: [finisher]
+      per_rank: 0.25
+
+# ---------------------------------------------------------------- 시너지
+
+syn_lsh_bind_shatter:
+  class: lasher
+  synergy: true
+  name: 묶고 깨기
+  flavor: 휘감아 둔 매듭을 파열음으로 끊으면 소리가 두 배로 난다.
+  category: synergy
+  tier: 1
+  column: 0
+  skills: [binding_lash, shatter_echo]
+  effects:
+    - type: damage
+      skills: [shatter_echo]
+      when: {target_status: bind}
+      per_rank: 0.25
+
+syn_lsh_hook_cage:
+  class: lasher
+  synergy: true
+  name: 그물질
+  flavor: 낚아채 모은 자리에 가두리를 치면 다음 그물이 빨리 준비된다.
+  category: synergy
+  tier: 1
+  column: 2
+  skills: [hook_and_reel, sonic_cage]
+  effects:
+    - type: cooldown
+      skills: [hook_and_reel]
+      per_rank: 0.15
+
+syn_lsh_crack_thunder:
+  class: lasher
+  synergy: true
+  name: 번개 뒤 천둥
+  flavor: 파공으로 감전시킨 적에게 벽력이 더 크게 울린다.
+  category: synergy
+  tier: 1
+  column: 4
+  skills: [air_crack, thunderclap]
+  effects:
+    - type: damage
+      skills: [thunderclap]
+      when: {target_status: shock}
+      per_rank: 0.2

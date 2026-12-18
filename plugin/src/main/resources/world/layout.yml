@@ -206,6 +206,7 @@ sites:
   - {id: toll_ridge_overlook, kind: overlook, region: whispering_fields, at: [170, -768], radius: 12, poi: toll_ridge_overlook}   # on the crest (r 412)
   - {id: brans_quarry, kind: arena, region: whispering_fields, at: [-30, -600], radius: 30, boss: bandit_king_bran}
   - {id: fields_rift_scar, kind: rift, region: whispering_fields, at: [420, -330], radius: 10}
+  - {id: fields_pilgrim_arch, kind: landmark, region: whispering_fields, at: [6, -126], radius: 8, plateau: none}   # pilgrim road enters the fields
   - {id: ashgorge_bridge, kind: bridge, region: ashen_mire, at: [-690, -510], radius: 40, water_ok: true}
   # --- Rustwood
   - {id: cogvale, kind: town, region: rustwood, at: [-830, -600], radius: 62, plateau: auto}

@@ -42,11 +42,13 @@ rift_veil:
   description:
     - 관문 안쪽의 빛은 손을 넣어도 따뜻하지도 차갑지도 않다.
 
+# 들판 명소 좌표는 world/layout.yml 부지와 같다(docs/WORLD.md §3.2). 단, 허수아비 언덕·물레방아 터는 부지 중심이 옛 동심원
+# 지역(80–400) 밖이라 중심을 마을 쪽 언덕 발치로 당겨(반지름 400 안) 반지름을 넓혔다 — 들판 모양이 layout 으로 바뀌면(§11.1) 부지 중심으로.
 singing_stones:
   name: 노래하는 선돌
   zone: whispering_fields
-  location: [-120, -210]
-  radius: 12
+  location: [-250, -260]
+  radius: 16
   codex: lore_singing_stones
   discovery_xp: 25
   description:
@@ -55,8 +57,8 @@ singing_stones:
 scarecrow_hill:
   name: 허수아비 언덕
   zone: whispering_fields
-  location: [180, -90]
-  radius: 12
+  location: [307, -250]   # 부지 중심 [320, -260]
+  radius: 30
   discovery_xp: 25
   description:
     - 허수아비 열세 개가 전부 바다 쪽을 보고 서 있다. 누가 돌려놓는지는 아무도 모른다.
@@ -64,9 +66,11 @@ scarecrow_hill:
 old_mill_race:
   name: 물레방아 터
   zone: whispering_fields
-  location: [-245, 175]
-  radius: 10
+  location: [-85, -387]   # 부지 중심 [-90, -410]
+  radius: 30
   discovery_xp: 25
+  description:
+    - 물레바퀴가 아직 돈다. 갈아 줄 밀이 없는 날에도 돈다.
 
 iron_oak:
   name: 쇠참나무 고목

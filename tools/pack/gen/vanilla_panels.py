@@ -594,15 +594,18 @@ def adv_box(pal, kind) -> Image.Image:
 
 
 # ============================================================================================ menu chrome
-def lattice_tile(pal, base, alpha, line_alpha) -> Image.Image:
-    """32x32 menu background (blitted at 1 texel per GUI pixel): flat ink with a quiet diamond lattice."""
+def lattice_tile(pal, base, alpha, line, stud="gold.1") -> Image.Image:
+    """32x32 menu background (blitted at 1 texel per GUI pixel): a warm ink veil with a quiet diamond lattice.
+    Lattice and veil share one alpha and the lattice is only one ramp step lighter, so over a bright sky or
+    panorama it reads as an engraved texture in the veil, not as a wire fence laid over the world
+    (an opaque-ish darker line on a thin veil did exactly that in game). Gold studs on the crossings."""
     cv = mk(32, 32, pal)
     for y in range(32):
         for x in range(32):
             on = (x + y) % 32 == 0 or (x - y) % 32 == 0
-            cv.px(x, y, "ink.1" if on else base, line_alpha if on else alpha)
+            cv.px(x, y, line if on else base, alpha)
     for x, y in ((0, 0), (16, 16)):
-        cv.px(x, y, "gold.1", line_alpha)
+        cv.px(x, y, stud, alpha)
     return cv.image()
 
 
@@ -667,6 +670,116 @@ def cross_button(pal, hover) -> Image.Image:
     return p.image()
 
 
+# ============================================================================================ pause menu icons
+# Hand-placed icons for the pause screen's icon buttons (drawn centred on the kit's ink button). The vanilla
+# icons are flat white figures that look pasted onto the brass-and-ink kit; these are parchment figures and a
+# gold heart / red-shell beetle / parchment speech scroll with the ink outline and top-left light of §3–4.
+ICON_KEYS = {
+    "o": "ink.1",
+    "5": "parch.5", "4": "parch.4", "3": "parch.3", "2": "parch.2", "1": "parch.1",
+    "G": "gold.5", "g": "gold.4", "h": "gold.3", "d": "gold.2",
+    "R": "hp.3", "r": "hp.2", "q": "hp.1", "Q": "hp.0",
+    "s": "steel.2", "S": "steel.1", "k": "ink.4",
+}
+
+FRIENDS = [            # 16x16: a friend (the gold heart is stamped over the shoulder, see FRIEND_HEART)
+    "................",
+    "...oooo.........",
+    "..o5544o........",
+    ".o554443o.......",
+    ".o544443o.......",
+    ".o444433o.......",
+    "..o4333o........",
+    "..ooooooo.......",
+    ".o5544443o......",
+    "o554444433o.....",
+    "o544444333o.....",
+    "o444443332o.....",
+    "o444433322o.....",
+    "ooooooooooo.....",
+    "................",
+    "................",
+]
+FRIEND_HEART = [       # stamped at (7, 7): outlined heart, lit left lobe, shaded right/bottom
+    ".oo...oo.",
+    "oGgo.oggo",
+    "oGggoghho",
+    "oggggghho",
+    ".oggghdo.",
+    "..oghdo..",
+    "...odo...",
+    "....o....",
+]
+
+OTHERS = [             # 16x16: three people, the front one lit, the two behind in shade
+    "................",
+    "......oooo......",
+    ".ooo.o5544o.ooo.",
+    "o332o554443o332o",
+    "o322o544443o322o",
+    "o221o444433o221o",
+    ".ooo.o4333o.ooo.",
+    "o33oooooooooo33o",
+    "o3o5544444433o3o",
+    "o2o5444444433o2o",
+    "o2o4444444332o2o",
+    "o1o4444443322o1o",
+    "oooooooooooooooo",
+    "................",
+    "................",
+    "................",
+]
+
+BUG = [                # 13x13: red-shell beetle (bug report)
+    "..S.......S..",
+    "...S.....S...",
+    "....ooooo....",
+    "...okkkkko...",
+    "SS.ooooooo.SS",
+    "..oRRrorrqo..",
+    "SoRRrrorrqqoS",
+    ".orrrrorqqQo.",
+    "SorrrrorqqQoS",
+    ".oqrrrorqQQo.",
+    "S.oqqqoqQQo.S",
+    "...ooooooo...",
+    "..S.......S..",
+]
+
+FEEDBACK = [           # 20x20: parchment speech scroll (feedback)
+    "....................",
+    "....................",
+    "....................",
+    "...oooooooooooooo...",
+    "..o55555555555544o..",
+    "..o54444444444443o..",
+    "..o54oooooooooo43o..",
+    "..o44444444444433o..",
+    "..o44ooooooooo433o..",
+    "..o44444444444333o..",
+    "..o44oooooo444332o..",
+    "..o43333333333322o..",
+    "...oo3ooooooooooo...",
+    "....o3o.............",
+    "....o2o.............",
+    ".....oo.............",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+]
+
+
+def icon(pal, rows, *overlays) -> Image.Image:
+    w = max(len(r) for r in rows)
+    assert all(len(r) == w for r in rows), "ragged icon rows"
+    cv = mk(w, len(rows), pal)
+    cv.stamp(rows, 0, 0, ICON_KEYS)
+    for o_rows, ox, oy in overlays:
+        cv.stamp(o_rows, ox, oy, ICON_KEYS)
+    return cv.image()
+
+
 # ============================================================================================ generate
 def generate(ctx):
     pal = ctx.palette
@@ -717,8 +830,9 @@ def generate(ctx):
     put(f"{SPR}/advancements/title_box.png", adv_box(pal, "title"), nine(200, 26, 10))
 
     # menu chrome
-    put(f"{TEX}/menu_background.png", lattice_tile(pal, "ink.0", 150, 190))
-    put(f"{TEX}/inworld_menu_background.png", lattice_tile(pal, "ink.0", 110, 150))
+    # veil strength: white widget/screen titles (#FFFFFF, shadowed) must stay legible over a noon sky
+    put(f"{TEX}/menu_background.png", lattice_tile(pal, "ink.0", 205, "ink.2"))
+    put(f"{TEX}/inworld_menu_background.png", lattice_tile(pal, "ink.0", 175, "ink.2"))
     put(f"{TEX}/menu_list_background.png", plain_tile(pal, "ink.1", 170))
     put(f"{TEX}/inworld_menu_list_background.png", plain_tile(pal, "ink.1", 150))
     for pre in ("", "inworld_"):
@@ -730,3 +844,7 @@ def generate(ctx):
         put(f"{SPR}/dialog/warning_button{suf}.png", warning_button(pal, st))
     put(f"{SPR}/widget/cross_button.png", cross_button(pal, False))
     put(f"{SPR}/widget/cross_button_highlighted.png", cross_button(pal, True))
+    put(f"{SPR}/friends/friends.png", icon(pal, FRIENDS, (FRIEND_HEART, 7, 7)))
+    put(f"{SPR}/pause_menu/other_players.png", icon(pal, OTHERS))
+    put(f"{SPR}/pause_menu/bug.png", icon(pal, BUG))
+    put(f"{SPR}/pause_menu/feedback.png", icon(pal, FEEDBACK))

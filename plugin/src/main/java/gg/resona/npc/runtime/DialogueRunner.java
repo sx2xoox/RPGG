@@ -262,7 +262,7 @@ public final class DialogueRunner {
         DialogueScreen.Builder b = DialogueScreen.builder(p)
                 .frame(Screen.Frame.INVENTORY)
                 .speaker(Text.mm(speaker.name()))
-                .portrait(speaker.portrait())
+                .portrait(NpcPortraits.resolve(speaker, node.mood()))
                 .text(Text.mm(node.text(), ph));
         Component right = header(speaker);
         if (right != null) b.role(right);

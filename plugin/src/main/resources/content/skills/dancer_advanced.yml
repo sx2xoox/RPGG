@@ -1,0 +1,434 @@
+# 선무사 전문화 스킬(30·45·60레벨)과 궁극기(50레벨). 형식: docs/modules/clazz.md §4.2, docs/modules/clazz_new_classes.md §9
+# 기본값은 철선 기준, by_weapon.twin_fans 는 쌍선을 들었을 때 덮어쓴다.
+# 박자(tempo): 직전 스킬과 다른 스킬이면 1중첩, 같은 스킬이면 전부 끊긴다. 박자를 쓰는 스킬(휘모리·장단 맞추기)은
+# 대무처럼 시전할 때 박자를 쌓지 않는다. 아군에게는 tempo 가 아니라 받은 박자(shared_tempo, §3.1)를 준다.
+
+# ---------------------------------------------------------------- 검무사 (bladedancer)
+
+gust_cut:
+  class: dancer
+  spec: bladedancer
+  name: 바람 가르기
+  description:
+    - 철선 날을 세워 앞을 길게 벤다. 줄 위의 적 셋까지 맞는다.
+    - 박자가 쌓여 있을수록 깊게 벤다. 박자는 쓰지 않는다.
+  material: wind_charge
+  level: 30
+  cost: [18, 17, 16, 16, 15]
+  cooldown: [7, 7, 6.5, 6.5, 6]
+  aim: direction
+  tags: [blade]
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: item.armor.equip_elytra, volume: 0.9, pitch: 1.3, at: caster}
+  actions:
+    - type: damage
+      area: {shape: line, length: 6.5, width: 1.8, max: 3}
+      coefficient: {base: 2.1, per_rank: 0.2}
+      scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
+      hit: {particle: sweep_attack, count: 1}
+    - {type: particles, particle: dust, color: mythic, size: 1.2, shape: line, length: 6.5, points: 22, y: 1.1}
+    - {type: particles, particle: small_gust, shape: line, length: 6, points: 4, y: 1.1}
+    - {type: sound, sound: entity.player.attack.sweep, volume: 0.9, pitch: 1.4}
+  by_weapon:
+    twin_fans:
+      description:
+        - 부채 한 장을 세워 빠르게 던진다. 부채는 적 셋까지 꿰뚫고 끝에서 되돌아오며 다시 벤다.
+        - 박자가 쌓여 있을수록 깊게 벤다. 박자는 쓰지 않는다.
+      delivery:
+        type: projectile
+        speed: 2.2
+        pierce: 2
+        hit_radius: 0.6
+        max_distance: 14
+        return: true
+        trail: {particle: cherry_leaves, count: 1, spread: 0.05}
+        display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 1.15, per_rank: 0.12}
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.7}
+
+counter_dance:
+  class: dancer
+  spec: bladedancer
+  name: 맞받기
+  description:
+    - 2초 동안 부채를 접었다 폈다 하며 받는다. 그동안 받는 피해가 줄어든다.
+    - 처음 맞은 세 번까지 그때마다 앞을 되받아 벤다.
+  # 가림새(1.2초, 80% 감소, 반격 1회 + 기절)와 달리 감소는 작고 창은 길며 반격이 셋이다. 기절은 넣지 않았다(점감 예산).
+  # 반격은 박자를 주지 않는다. 주면 몹 무리 속에서 한 번 시전에 박자 4(시전 1 + 반격 3)가 쌓여 "다른 동작을 이어야
+  # 쌓인다"는 규칙과 휘모리 계수 근거(다섯 동작을 이어야 5중첩)가 무너진다. 박자는 다른 스킬처럼 시전할 때 하나다.
+  material: iron_door
+  level: 45
+  cost: [20, 19, 18, 17, 16]
+  cooldown: [14, 13.5, 13, 12.5, 12]
+  aim: self
+  tags: [blade]
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: item.shield.block, volume: 0.7, pitch: 1.4, at: caster}
+  actions:
+    - type: guard
+      duration: 2
+      reduction: 0.55
+      counter_range: 5
+      max_counters: 3
+      counter:
+        - type: damage
+          area: {shape: cone, radius: 4, angle: 100, max: 3}
+          coefficient: {base: 1.6, per_rank: 0.2}
+          hit: {particle: sweep_attack, count: 2}
+        - {type: particles, particle: dust, color: mythic, size: 1.3, shape: arc, radius: 3.2, angle: 100, points: 18, y: 1.0}
+        - {type: sound, sound: entity.breeze.deflect, volume: 1.0, pitch: 1.5}
+    - {type: particles, particle: dust, color: mythic, size: 1.0, shape: ring, radius: 1.2, points: 14, y: 1.0}
+  by_weapon:
+    twin_fans:
+      # 떨어져서 싸우는 계열: 감소를 줄이고 반격 거리를 늘린다. 반격은 때린 적에게 부채를 던진다.
+      description:
+        - 2초 동안 부채 두 장을 몸 앞에 띄워 둔다. 그동안 받는 피해가 조금 줄어든다.
+        - 처음 맞은 세 번까지 때린 적에게 부채를 던져 되받는다. 14칸 안이면 닿는다.
+      actions:
+        - type: guard
+          duration: 2
+          reduction: 0.33
+          counter_range: 14
+          max_counters: 3
+          counter:
+            - type: damage
+              target: primary
+              coefficient: {base: 1.5, per_rank: 0.19}
+              hit: {particle: sweep_attack, count: 2}
+            - {type: particles, particle: cherry_leaves, shape: burst, count: 8, spread: 0.4, at: primary, y: 1.0}
+            - {type: sound, sound: entity.wind_charge.throw, volume: 0.8, pitch: 1.6}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 1.2, points: 12, y: 1.2}
+
+gale_flurry:
+  class: dancer
+  spec: bladedancer
+  name: 휘모리
+  description:
+    - 적 하나를 향해 0.7초 동안 철선으로 네 번 몰아친다. 바로 옆의 적 하나도 같이 베인다.
+    - 박자가 쌓여 있을수록 한 번 한 번이 깊다. 마지막 칼에 박자를 모두 쓴다.
+  # 대무(광역 · 보호막, 박자 +20%/중첩)와 박자를 나눠 쓴다. 둘 중 무엇에 박자를 쓸지가 검무사의 판단이다.
+  material: breeze_rod
+  level: 60
+  cost: [26, 25, 24, 23, 22]
+  cooldown: [14, 13.5, 13, 12.5, 12]
+  aim: enemy
+  range: 5
+  tags: [blade]
+  on_cast:
+    - {type: sound, sound: entity.breeze.whirl, volume: 1.0, pitch: 1.8, at: caster}
+  actions:
+    - type: damage
+      area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+      coefficient: {base: 0.9, per_rank: 0.1}
+      scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+      hit: {particle: sweep_attack, count: 1}
+    - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.5}
+    - type: delay
+      ticks: 4
+      actions:
+        - type: damage
+          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          coefficient: {base: 0.9, per_rank: 0.1}
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.6}
+    - type: delay
+      ticks: 8
+      actions:
+        - type: damage
+          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          coefficient: {base: 0.9, per_rank: 0.1}
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.7}
+    - type: delay
+      ticks: 12
+      actions:
+        - type: damage
+          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          coefficient: {base: 0.9, per_rank: 0.1}
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: remove_status, target: self, effect: tempo}
+        - {type: particles, particle: dust, color: mythic, size: 1.6, shape: arc, radius: 3.6, angle: 70, points: 20, y: 1.0}
+        - {type: sound, sound: entity.player.attack.strong, volume: 1.0, pitch: 1.3}
+  by_weapon:
+    twin_fans:
+      description:
+        - 부채 네 장을 적 하나에게 날려 0.7초 동안 둘레를 돌며 베게 한다.
+        - 박자가 쌓여 있을수록 한 번 한 번이 깊다. 마지막 장에 박자를 모두 쓴다.
+      range: 12
+      actions:
+        - type: damage
+          target: primary
+          coefficient: {base: 0.95, per_rank: 0.11}
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 1.0, points: 8, at: primary, y: 1.0}
+        - type: delay
+          ticks: 4
+          actions:
+            - type: damage
+              target: primary
+              coefficient: {base: 0.95, per_rank: 0.11}
+              scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+              hit: {particle: sweep_attack, count: 1}
+        - type: delay
+          ticks: 8
+          actions:
+            - type: damage
+              target: primary
+              coefficient: {base: 0.95, per_rank: 0.11}
+              scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+              hit: {particle: sweep_attack, count: 1}
+        - type: delay
+          ticks: 12
+          actions:
+            - type: damage
+              target: primary
+              coefficient: {base: 0.95, per_rank: 0.11}
+              scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
+              hit: {particle: sweep_attack, count: 1}
+            - {type: remove_status, target: self, effect: tempo}
+            - {type: particles, particle: cherry_leaves, shape: sphere, radius: 1.2, points: 20, at: primary, y: 1.0}
+            - {type: sound, sound: entity.player.attack.strong, volume: 1.0, pitch: 1.4, at: primary}
+
+# ---------------------------------------------------------------- 장단사 (rhythmist)
+
+keep_time:
+  class: dancer
+  spec: rhythmist
+  name: 장단 맞추기
+  description:
+    - 쌓아 둔 박자를 둘레 10칸의 아군에게 넘겨준다. 넘겨준 박자는 내게서 사라진다.
+    - 아군은 6초 동안 받은 박자 수만큼 주는 피해가 늘고 잠깐 빨라진다.
+  # 아군이 받는 것은 박자(tempo)가 아니라 따로 둔 상태 "받은 박자"(shared_tempo, §3.1)다. 같은 tempo 를 주면
+  # 장단사 둘이 서로에게 5중첩을 넘겨 쌓지 않고도 매번 다시 넘겨줄 수 있고(무한 순환), 받은 선무사가 휘모리·대무에
+  # 공짜로 쓸 수 있다. 받은 박자는 다시 넘겨줄 수 없고 휘모리·대무 계수에 들어가지 않는다. 피해 증가는 같은 강화(empower)다.
+  # 아군 중첩 = 시전자 박자(stacks_from, 박자가 없으면 걸지 않는다). 출정가(강화 +15%)와 효과 id 가 달라 함께 받으면 합산된다.
+  material: jukebox
+  level: 30
+  cost: [18, 17, 16, 15, 14]
+  cooldown: [14, 13.5, 13, 12.5, 12]
+  aim: self
+  tags: [rhythm]
+  on_cast:
+    - {type: sound, sound: block.note_block.basedrum, volume: 1.0, pitch: 1.0, at: caster}
+  actions:
+    - {type: status, area: {radius: 10, at: caster, include_self: false}, who: allies, effect: shared_tempo, duration: 6, stacks_from: {status: tempo, of: caster}}
+    - {type: status, area: {radius: 10, at: caster, include_self: false}, who: allies, effect: haste, duration: 3}
+    - {type: remove_status, target: self, effect: tempo}
+    - {type: particles, particle: cherry_leaves, shape: ring, radius: 9.5, points: 40, y: 0.4}
+    - {type: particles, particle: dust, color: mythic, size: 1.4, shape: ring, radius: 2, points: 16, y: 1.2}
+    - {type: sound, sound: block.note_block.chime, volume: 1.0, pitch: 1.2}
+
+rhythm_cheer:
+  class: dancer
+  spec: rhythmist
+  name: 추임새
+  description:
+    - 추임새를 넣어 둘레 12칸의 아군을 북돋운다. 아군은 공명력을 조금 되찾는다.
+    - 나를 포함해 모두 잠깐 빨라진다. 박자가 셋 이상이면 공명력을 더 많이 되찾는다.
+  # 순풍가(아군 하나, 공명력 8%)와 달리 주변 아군 전부에게 적게 준다. 시전자 자신은 공명력을 받지 않는다.
+  material: music_disc_13
+  level: 45
+  cost: [16, 15, 15, 14, 13]
+  cooldown: [18, 17.5, 17, 16.5, 16]
+  aim: self
+  tags: [rhythm]
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: block.note_block.cow_bell, volume: 1.0, pitch: 1.4, at: caster}
+  actions:
+    - {type: mana, area: {radius: 12, at: caster, include_self: false}, percent: {base: 0.04, per_rank: 0.004}}
+    - {type: mana, area: {radius: 12, at: caster, include_self: false}, percent: {base: 0.03, per_rank: 0.003}, when: {status: tempo, of: caster, min_stacks: 3}}
+    - {type: status, area: {radius: 12, at: caster}, who: allies, effect: haste, duration: 4}
+    - {type: particles, particle: cherry_leaves, shape: burst, count: 30, spread: 2.5, y: 1.5}
+    - {type: particles, particle: dust, color: mp, size: 1.2, shape: ring, radius: 11.5, points: 44, y: 0.3}
+    - {type: sound, sound: block.note_block.basedrum, volume: 1.0, pitch: 1.4}
+
+onrush:
+  class: dancer
+  spec: rhythmist
+  name: 한달음
+  description:
+    - 지정한 곳으로 한달음에 뛰어든다. 내려선 곳 둘레의 아군은 보호막을 얻고 4초 동안 견고해진다.
+    - 내려서며 가까운 적을 베고 느려지게 한다.
+    - 박자가 쌓여 있을수록 보호막이 두껍다. 박자는 쓰지 않는다.
+  # 철선은 근접 계열이다. 내려서며 밀어내면 다음 베기가 닿지 않으므로(바람날 문제와 같다) 밀지 않고 벤다.
+  material: elytra
+  level: 60
+  cost: [28, 27, 26, 25, 24]
+  cooldown: [20, 19, 18, 17, 16]
+  aim: ground
+  range: 16
+  tags: [rhythm]
+  delivery:
+    type: leap
+    ticks: 14
+    trail: {particle: cherry_leaves, count: 2, spread: 0.2, y: 0.5}
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: entity.breeze.slide, volume: 1.0, pitch: 1.0, at: caster}
+  actions:
+    - type: shield
+      area: {radius: 6}
+      coefficient: {base: 0.7, per_rank: 0.06}
+      percent: {base: 0.045, per_rank: 0.005}
+      duration: 5
+      scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
+      hit: {particle: cherry_leaves, count: 4}
+    - {type: status, area: {radius: 6}, who: allies, effect: fortify, duration: 4}
+    - type: damage
+      area: {radius: 4}
+      coefficient: {base: 1.8, per_rank: 0.15}
+      hit: {particle: sweep_attack, count: 1}
+    - {type: status, area: {radius: 4}, effect: chill, duration: 2}
+    - {type: particles, particle: dust, color: mythic, size: 1.6, shape: ring, radius: 3.6, points: 26, y: 0.6}
+    - {type: particles, particle: cherry_leaves, shape: ring, radius: 5.5, points: 30, y: 0.2}
+    - {type: sound, sound: entity.player.attack.sweep, volume: 1.0, pitch: 1.1}
+    - {type: sound, sound: entity.wind_charge.wind_burst, volume: 0.8, pitch: 1.2}
+  by_weapon:
+    twin_fans:
+      # 떨어져서 돕는 계열: 피해 대신 보호막을 넓히고 적을 아군에게서 밀어낸다.
+      description:
+        - 지정한 곳으로 한달음에 뛰어든다. 내려선 곳 둘레의 아군은 보호막을 얻고 4초 동안 견고해진다.
+        - 내려선 곳 가까이의 적은 밀려나고 느려진다.
+        - 박자가 쌓여 있을수록 보호막이 두껍다. 박자는 쓰지 않는다.
+      actions:
+        - type: shield
+          area: {radius: 7}
+          coefficient: {base: 0.8, per_rank: 0.07}
+          percent: {base: 0.05, per_rank: 0.005}
+          duration: 5
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
+          hit: {particle: cherry_leaves, count: 4}
+        - {type: status, area: {radius: 7}, who: allies, effect: fortify, duration: 4}
+        - {type: knockback, area: {radius: 4}, strength: 0.8, vertical: 0.3}
+        - {type: status, area: {radius: 4}, effect: chill, duration: 2}
+        - {type: particles, particle: gust, shape: ring, radius: 3.5, points: 8, y: 0.6}
+        - {type: particles, particle: dust, color: mythic, size: 1.6, shape: ring, radius: 6.5, points: 36, y: 0.2}
+        - {type: sound, sound: entity.wind_charge.wind_burst, volume: 1.0, pitch: 1.0}
+
+# ---------------------------------------------------------------- 궁극기
+
+twelve_fans:
+  class: dancer
+  name: 열두 부채
+  description:
+    - 선 자리 둘레에 부채 열두 장을 세워 3초 동안 돌린다. 그 안의 적은 계속 베인다.
+    - 끝에 부채가 한꺼번에 펼쳐지며 크게 베고 둘레 아군에게 보호막을 씌운다.
+    - 그때 내 박자가 가득 차고 아군은 받은 박자를 둘 얻는다. 기사단 의장대 부채잡이 열둘을 본떴다.
+  # 끝에 박자 5 를 채워 대무·휘모리로 곧바로 이어 쓸 수 있게 한다. 박자를 쓰지 않는다.
+  # 장판·부채·마무리는 시전한 자리에 고정한다. show 로 띄운 부채는 시전자를 따라오지 않으므로(SkillRuntime.show),
+  # 장판만 따라오게(follow) 두면 부채와 피해 범위가 어긋난다.
+  material: firework_rocket
+  level: 50
+  cost: [50, 48, 47, 45, 44]
+  cooldown: [90, 87, 84, 81, 78]
+  cast_time: 0.4
+  aim: self
+  tags: [ultimate]
+  on_cast:
+    - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
+    - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
+    - {type: sound, sound: block.note_block.chime, volume: 1.0, pitch: 0.6, at: caster}
+    - {type: sound, sound: entity.breeze.wind_burst, volume: 0.8, pitch: 0.8, at: caster}
+  actions:
+    - type: show
+      display: {model: fx/ult/guard_fan, material: paper, scale: 1.2, height: 1.2}
+      ticks: 60
+      end_scale: 1.6
+      spin: 1080
+      count: 12
+      radius: 3.5
+    - type: zone
+      radius: 5
+      duration: 3
+      interval: 10
+      limit: 1
+      ring: {particle: dust, color: mythic, size: 1.2, y: 0.3}
+      actions:
+        - type: damage
+          coefficient: {base: 0.5, per_rank: 0.04}
+          hit: {particle: sweep_attack, count: 1}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 3.5, points: 14, y: 1.2}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.6}
+    - type: delay
+      ticks: 60
+      actions:
+        - type: damage
+          area: {radius: 6}
+          coefficient: {base: 2.6, per_rank: 0.2}
+          scale_by_stacks: {status: tempo, of: caster, per_stack: 0.12, max: 5}
+          hit: {particle: sweep_attack, count: 2}
+        - type: shield
+          area: {radius: 8}
+          coefficient: {base: 0.8, per_rank: 0.07}
+          percent: {base: 0.04, per_rank: 0.005}
+          duration: 6
+          hit: {particle: cherry_leaves, count: 4}
+        - {type: status, target: self, effect: tempo, stacks: 5}
+        - {type: status, area: {radius: 8, include_self: false}, who: allies, effect: shared_tempo, stacks: 2, duration: 6}
+        - {type: particles, particle: cherry_leaves, shape: sphere, radius: 5, points: 80, speed: 0.05, y: 1.0}
+        - {type: particles, particle: dust, color: mythic, size: 2.0, shape: ring, radius: 6, points: 44, y: 0.2}
+        - {type: sound, sound: entity.breeze.wind_burst, volume: 1.2, pitch: 1.2}
+        - {type: sound, sound: block.note_block.chime, volume: 1.2, pitch: 1.6}
+  by_weapon:
+    twin_fans:
+      description:
+        - 지정한 곳 둘레에 부채 열두 장을 세워 3초 동안 돌린다. 그 안의 적은 계속 베인다.
+        - 끝에 부채가 한꺼번에 펼쳐지며 크게 베고 그곳 둘레 아군에게 보호막을 씌운다.
+        - 그때 내 박자가 가득 차고 그곳 아군은 받은 박자를 둘 얻는다. 기사단 의장대 부채잡이 열둘을 본떴다.
+      aim: ground
+      range: 14
+      actions:
+        - type: show
+          display: {model: fx/ult/guard_fan, material: paper, scale: 1.2, height: 1.2}
+          ticks: 60
+          end_scale: 1.6
+          spin: 1080
+          count: 12
+          radius: 3.5
+        - type: zone
+          radius: 5
+          duration: 3
+          interval: 10
+          limit: 1
+          ring: {particle: dust, color: mythic, size: 1.2, y: 0.3}
+          actions:
+            - type: damage
+              coefficient: {base: 0.45, per_rank: 0.035}
+              hit: {particle: sweep_attack, count: 1}
+            - {type: particles, particle: cherry_leaves, shape: ring, radius: 3.5, points: 14, y: 1.2}
+        - type: delay
+          ticks: 60
+          telegraph_radius: 6
+          telegraph: {particle: dust, color: mythic, size: 1.4, y: 0.15}
+          actions:
+            - type: damage
+              area: {radius: 6}
+              coefficient: {base: 2.4, per_rank: 0.18}
+              scale_by_stacks: {status: tempo, of: caster, per_stack: 0.12, max: 5}
+              hit: {particle: sweep_attack, count: 2}
+            - type: shield
+              area: {radius: 8}
+              coefficient: {base: 0.8, per_rank: 0.07}
+              percent: {base: 0.04, per_rank: 0.005}
+              duration: 6
+              hit: {particle: cherry_leaves, count: 4}
+            - {type: status, target: self, effect: tempo, stacks: 5}
+            - {type: status, area: {radius: 8, include_self: false}, who: allies, effect: shared_tempo, stacks: 2, duration: 6}
+            - {type: particles, particle: cherry_leaves, shape: sphere, radius: 5, points: 80, speed: 0.05, y: 1.0}
+            - {type: sound, sound: entity.breeze.wind_burst, volume: 1.2, pitch: 1.2}

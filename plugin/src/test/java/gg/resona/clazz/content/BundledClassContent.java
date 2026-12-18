@@ -33,8 +33,8 @@ public final class BundledClassContent {
 
     static final Path ROOT = Path.of("src/main/resources/content");
 
-    /** Classes with authored level-30+ content (spec skills, passives, ultimate, talents). */
-    public static final java.util.List<String> ADVANCED_CLASSES = java.util.List.of("vanguard", "seeker", "arcanist", "cantor");
+    /** Classes with authored level-30+ content (spec skills, passives, ultimate, talents): all six. */
+    public static final java.util.List<String> ADVANCED_CLASSES = ClassContentValidator.REQUIRED_CLASSES;
 
     public final ContentIssues issues = new ContentIssues();
     public final Map<String, ItemDef> items;

@@ -60,11 +60,11 @@ public final class QuestScenes {
         NpcDef npc = npcs == null || id == null ? null : npcs.npc(id).orElse(null);
         DialogueScreen.Builder b = DialogueScreen.builder(p).frame(Screen.Frame.INVENTORY);
         if (npc != null) {
-            b.speaker(Text.mm(npc.name())).portrait(npc.portrait());
+            b.speaker(Text.mm(npc.name())).portrait(gg.resona.npc.runtime.NpcPortraits.resolve(npc, null));
             String place = !npc.place().isBlank() ? npc.place() : npc.role();
             if (!place.isBlank()) b.role(Messages.get("quest.scene.place", Text.ph("place", Text.mm(place))));
         } else {
-            b.speaker(Messages.get("quest.scene.narrator"));
+            b.speaker(Messages.get("quest.scene.narrator")).portrait(gg.resona.npc.runtime.NpcPortraits.NARRATOR);
         }
         return b;
     }

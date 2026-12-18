@@ -270,6 +270,15 @@ public final class SkillParser implements ContentParser<SkillDef> {
         return act;
     }
 
+    /** {@code stacks_from: {status, of}} on a status action (default of: caster); exclusive with {@code stacks}. */
+    private static SkillAction.StackSource stackSource(ContentContext ctx, ConfigurationSection a) {
+        if (!a.contains("stacks_from")) return null;
+        ConfigurationSection s = ctx.section(a, "stacks_from");
+        if (s == null) return null;
+        if (a.contains("stacks")) ctx.error(a, "stacks", "use either stacks or stacks_from");
+        return new SkillAction.StackSource(lower(ctx.requireString(s, "status")), ofCaster(ctx, s, true));
+    }
+
     /** {@code of: caster | target} (YAML key {@code on} would read as boolean true, so it is not used). */
     private static boolean ofCaster(ContentContext ctx, ConfigurationSection s, boolean def) {
         if (!s.contains("of")) return def;
@@ -334,7 +343,8 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     scaled(ctx, a, "duration", 0, 0, 120),
                     FxParser.intIn(ctx, a, "stacks", 1, 1, 100),
                     scaled(ctx, a, "chance", 1, 0, 1),
-                    fx.hit(ctx, ctx.section(a, "hit")));
+                    fx.hit(ctx, ctx.section(a, "hit")),
+                    stackSource(ctx, a));
             case "cleanse" -> new SkillAction.Cleanse(selector(ctx, a, Selector.Who.ALLIES, zoneRadius), fx.hit(ctx, ctx.section(a, "hit")));
             case "knockback", "pull" -> new SkillAction.Knockback(
                     selector(ctx, a, Selector.Who.ENEMIES, zoneRadius),

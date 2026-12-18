@@ -132,7 +132,7 @@ public final class GuildMenu extends Menu {
         lore.add(Messages.item("social.guild.menu.founded", Text.ph("date", GuildUi.stamp(social, g.createdAt()))));
         if (!g.motd().isEmpty()) {
             lore.add(Component.empty());
-            lore.add(Messages.item("social.guild.menu.motd", Text.ph("motd", Text.escape(g.motd()))));
+            lore.add(Messages.item("social.guild.menu.motd", Text.ph("motd", g.motd())));
         }
         set(4, Button.display(Icons.icon("gui/feature/guild", Material.WHITE_BANNER, GuildUi.guildLine(g), lore, true)));
     }

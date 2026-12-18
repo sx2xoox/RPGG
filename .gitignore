@@ -9,3 +9,5 @@ __pycache__/
 /resourcepack/build/
 /test/e2e/node_modules/
 /run/
+# source packages named "build" are code, not build output
+!/plugin/src/**/build/

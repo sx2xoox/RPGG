@@ -87,6 +87,23 @@ lumen_lantern_point:
   description:
     - 징검돌 사이가 한 걸음이라 아이들도 건넌다. 돌아올 때는 다들 한 번씩 뒤를 본다.
 
+# 갈대피리 마을(RPG 대륙 월드 전용, docs/WORLD.md §3.2, §11.1). 들판 전체 모양은 아직 링(§16.6).
+reedpipe_village:
+  name: 갈대피리 마을
+  subtitle: 바람개비가 도는 첫 마을
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [60, -330]
+    radius: 66
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 집집마다 처마에 갈대 피리를 매단다. 바람이 바뀌면 마을이 먼저 안다.
+
 whispering_fields:
   name: 속삭이는 들판
   subtitle: 바람에 노래가 실린 초원

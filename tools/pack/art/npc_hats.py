@@ -263,7 +263,7 @@ def miner_helmet(pal, ident="miner_helmet"):
         if f == "down":
             return "bronze.0"
         return "bronze.1"
-    h.box((6.5, 10.75, 2.25), (10.5, 13.25, 3.25), lamp, faces=("north", "east", "west", "up", "down"), name="lamp")
+    h.box((6, 10.5, 2.25), (10, 13.5, 3.25), lamp, faces=("north", "east", "west", "up", "down"), name="lamp")
     return h
 
 

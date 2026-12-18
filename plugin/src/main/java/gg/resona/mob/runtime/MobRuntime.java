@@ -90,6 +90,18 @@ public final class MobRuntime {
         return config.rings().zoneAt(loc.getX(), loc.getZ());
     }
 
+    /** Suggested monster level at a location from the zone module's level gradient, 0 when unknown. */
+    public int levelAt(Location loc) {
+        ZoneLookup z = zoneLookup;
+        if (z == null) return 0;
+        try {
+            return Math.max(0, z.levelAt(loc));
+        } catch (Exception e) {
+            plugin.getLogger().log(Level.SEVERE, "Zone lookup failed", e);
+            return 0;
+        }
+    }
+
     /** Whether a zone id is known to the zone module or the ring layout. */
     public boolean zoneKnown(String zone) {
         ZoneLookup z = zoneLookup;

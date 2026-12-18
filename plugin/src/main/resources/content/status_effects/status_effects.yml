@@ -155,6 +155,20 @@ tempo:
   duration: 6
   max-duration: 6
   refresh: refresh
-  magnitude: 0.03
+  magnitude: 0.02
+  cleansable: false
+  tick-interval: 20
+
+# 받은 박자: 장단 맞추기·열두 부채가 아군에게 주는 몫. 박자와 같은 강화지만 다시 넘겨줄 수 없고, 휘모리·대무의 박자 가산에
+# 들어가지 않으며, 같은 스킬을 되풀이해도 끊기지 않는다(docs/modules/clazz_new_classes_advanced.md §3.1).
+shared_tempo:
+  mechanic: empower
+  harmful: false
+  icon: icon.status.tempo
+  max-stacks: 5
+  duration: 6
+  max-duration: 6
+  refresh: refresh
+  magnitude: 0.02
   cleansable: false
   tick-interval: 20

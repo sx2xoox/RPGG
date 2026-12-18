@@ -439,7 +439,7 @@ def tobi(sk):
     W.boots(sk, "leather", height=4, tone=1, cuff=("leather", 2))
     W.shirt(sk, "dye_ochre", 2, sleeve="long", neck="round")
     W.elbows(sk)
-    W.vest(sk, "leather", 2, to_row=11, opening=(3, 4))
+    W.vest(sk, "leather", 1, to_row=11, opening=(3, 4))
     W.scarf(sk, "cloth", 2, tail=("left", 3))
     W.gloves(sk, "leather", 2, rows=2)
 
@@ -526,7 +526,6 @@ def gord(sk):
     W.suspenders(sk, "leather", 1)
     W.stains(sk, "body", "front", [(2, 6), (3, 6), (2, 7)], "dye_linen", 3, piece="flour")
     W.stains(sk, "body", "back", [(5, 3), (6, 3)], "dye_linen", 3, piece="flour")
-    W.stains(sk, "rleg", "front", [(1, 2), (2, 3)], "dye_linen", 3, piece="flour")
 
 
 @npc("ona", "slim", "whispering_fields", "villager", hat="npc/reed_hat")
@@ -558,7 +557,6 @@ def brita(sk):
     W.ears(sk)
     W.hair(sk, "updo", "hair_grey", hat=False)
     W.skirt(sk, "dye_linen", 2, rows=10)
-    W.stains(sk, "lleg", "front", [(1, 4), (2, 5)], "dye_linen", 3, piece="flour")
     W.boots(sk, "wood", height=2, tone=1)
     W.shirt(sk, "dye_linen", 3, sleeve="long", neck="round")
     hip_coat(sk, "dye_moss", 1, piece="hipcoat", sleeves_to=8, cuff=("dye_moss", 0))
@@ -579,11 +577,11 @@ def dorka(sk):
     W.face(sk, iris="hazel", eyes="narrow", brows="frown", mouth="flat", age=2, hair="hair_auburn")
     W.ears(sk)
     W.hair(sk, "short_f", "hair_auburn", base=1)
-    W.trousers(sk, "leather", 1)
+    W.trousers(sk, "dye_slate", 1)
     W.boots(sk, "ink", height=5, tone=3, cuff=("leather", 2))
     W.shirt(sk, "rust", 2, sleeve="rolled", neck="round")
     W.elbows(sk)
-    W.vest(sk, "leather", 2, to_row=10, opening=(3, 4))
+    W.vest(sk, "leather", 1, to_row=10, opening=(3, 4))
     trainer_sash(sk, "camp", shoulder="left")
     W.belt(sk, "leather", row=10, tone=0, buckle=("steel", 2))
     W.gloves(sk, "leather", 2, rows=4)
@@ -858,26 +856,36 @@ def training_dummy(sk):
     rope, a target painted on the chest (outer layer), wooden post legs."""
     sk.skin_ramp = "dye_ochre"
     burlap = lambda t: sk.cell("dye_linen", t, "burlap")
+    # burlap: lit top rows, a fine twill (every fourth texel on a diagonal one step lighter), the sack gathered
+    # (one step darker) above the neck rope, a dark stitched seam down the back
     for f in ("front", "right", "left", "back"):
         for x in range(8):
-            for y in range(8):
-                t = 1 + ((x + 2 * y) % 5 == 0) - ((x * 3 + y) % 7 == 0)
+            for y in range(7):
+                t = 2 if y == 0 else 1
+                if 1 <= y <= 5 and (x + y) % 4 == 0:
+                    t += 1
+                if y == 6:
+                    t = 0 if x % 2 == 0 else 1
+                if f == "back" and x == 4 and 1 <= y <= 5:
+                    t = 0 if y % 2 else 1
                 sk.fset("head", f, x, y, sk.cell("dye_linen", t, "burlap", True))
     sk.cap("head", "top", burlap(1))
     sk.cap("head", "bottom", burlap(0))
     # the sack is tied off at the neck with rope; tuft of straw out of the top seam
     for f in ("front", "right", "left", "back"):
         for x in range(8):
-            sk.fset("head", f, x, 7, sk.cell("dye_ochre", 1, "rope", True))
+            sk.fset("head", f, x, 7, sk.cell("leather", 1, "rope", True))
     for x in (2, 3, 5):
         sk.fset("hat", "top", x, 3, sk.cell("hair_blond", 3, "straw", True))
         sk.fset("hat", "top", x + 1, 4, sk.cell("hair_blond", 2, "straw", True))
     # body: straw sack, rope bands
+    # straw: vertical stalks (lit, base, shade every three columns), the bundle shifts by one column below each rope
     for part in ("body", "rarm", "larm"):
         for f in ("front", "right", "left", "back"):
             for x in range(sk.s[part].fw(f)):
                 for y in range(12):
-                    t = 2 + (1 if (x + y // 2) % 4 == 0 else 0) - (1 if (x * 2 + y) % 6 == 5 else 0)
+                    k = (x + (1 if y > 3 else 0) + (1 if y > 9 else 0)) % 3
+                    t = (3, 2, 1)[k] if y > 0 else 3
                     sk.fset(part, f, x, y, sk.cell("hair_blond", t, "straw", True))
         sk.cap(part, "top", sk.cell("hair_blond", 2, "straw", True))
         sk.cap(part, "bottom", sk.cell("hair_blond", 1, "straw", True))
@@ -885,7 +893,7 @@ def training_dummy(sk):
         for y in rows:
             for f in ("front", "right", "left", "back"):
                 for x in range(sk.s[part].fw(f)):
-                    sk.fset(part, f, x, y, sk.cell("dye_ochre", 1, "rope", True))
+                    sk.fset(part, f, x, y, sk.cell("leather", 1, "rope", True))
     # target rings on the chest (jacket layer, front and back)
     target = ["..oooo..", ".owwwwo.", "owrrrrwo", "owrkkrwo", "owrkkrwo", "owrrrrwo", ".owwwwo.", "..oooo.."]
     keys = {"o": ("hp", 1, "target", True), "w": ("dye_linen", 3, "target", True), "r": ("hp", 2, "target", True),
@@ -896,7 +904,10 @@ def training_dummy(sk):
         for f in ("front", "right", "left", "back"):
             for x in range(4):
                 for y in range(12):
-                    t = 2 + (1 if x == 1 else 0) - (1 if (x + y) % 5 == 0 else 0)
+                    # vertical grain: lit centre line, darker edges, one knot
+                    t = 2 + (1 if x == 1 else 0) - (1 if x == 3 else 0)
+                    if f == "front" and (x, y) in ((2, 4), (2, 5)):
+                        t = 0
                     sk.fset(leg, f, x, y, sk.cell("wood", t, "post", True))
         sk.cap(leg, "top", sk.cell("wood", 1, "post", True))
         sk.cap(leg, "bottom", sk.cell("wood", 0, "post", True))

@@ -189,6 +189,10 @@ public final class CasterState {
         final java.util.Set<java.util.UUID> passed = new java.util.HashSet<>();
         /** Dash {@code to_target}: the locked target (primary of the arrival actions), or null. */
         LivingEntity target;
+        /** Dash {@code to_target} climbing to a target on a ledge: the steer also sets the vertical speed. */
+        boolean climb;
+        /** Climbing dash: step at which a block on the path stops the motion ({@code ticks} when clear). */
+        int stopAt = Integer.MAX_VALUE;
 
         Motion(SkillDef skill, int rank, long startTick, int ticks, Vector start, Vector end, Vector dir, boolean leap,
                double arcHeight) {

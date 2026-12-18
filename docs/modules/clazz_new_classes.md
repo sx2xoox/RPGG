@@ -767,7 +767,7 @@ sonic_cage:
 
 ## 5. 선무사 기본 스킬 (`content/skills/dancer.yml`)
 
-박자 규칙: **직전에 쓴 스킬과 다른 스킬**을 쓰면 박자(`tempo`) 1중첩(최대 5, 6초, 중첩당 주는 피해 +3%). **직전과 같은 스킬을
+박자 규칙: **직전에 쓴 스킬과 다른 스킬**을 쓰면 박자(`tempo`) 1중첩(최대 5, 6초, 중첩당 주는 피해 +2%. 전직 설계에서 +3% → +2%, `clazz_new_classes_advanced.md` §5 B2). **직전과 같은 스킬을
 다시 쓰면 박자가 모두 끊긴다.** 대무가 박자를 모두 소모해 피해·보호막을 키운다. 장단 마당 안에 서 있으면 매초 박자가 1 쌓인다.
 기본 공격은 박자를 주지도 끊지도 않는다.
 
@@ -804,7 +804,6 @@ wind_blade:
   name: 바람날
   description:
     - 철선을 활짝 펴며 앞쪽을 넓게 쳐 낸다.
-    - 맞은 적은 조금 밀려난다.
   material: feather
   level: 1
   cost: [10, 10, 9, 9, 8]
@@ -817,9 +816,8 @@ wind_blade:
   actions:
     - type: damage
       area: {shape: cone, radius: 4.5, angle: 140}
-      coefficient: {base: 1.3, per_rank: 0.13}
+      coefficient: {base: 1.2, per_rank: 0.13}                 # 밀어내기를 빼고 1.3 → 1.2 (전직 설계 §5 B1)
       hit: {particle: sweep_attack, count: 1}
-    - {type: knockback, area: {shape: cone, radius: 4.5, angle: 140}, strength: 0.35, vertical: 0.1}
     - {type: particles, particle: dust, color: mythic, size: 1.2, shape: arc, radius: 3.8, angle: 140, points: 24, y: 1.0}
     - {type: particles, particle: small_gust, shape: arc, radius: 3.0, angle: 140, points: 5, y: 1.0}
   by_weapon:

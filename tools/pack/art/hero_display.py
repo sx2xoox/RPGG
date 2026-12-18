@@ -88,13 +88,17 @@ def display_for(family, hold):
 #   ("fist",): the reviewed rotation and scale, only moved so the hold point sits in the fist.
 FIST = (0.0, -2.0, 1.5)
 THIRD_PERSON = {
-    # heavy two-hander: upright (world ~63 deg), upper hand right under the guard, longer read at 10+ blocks
-    "greatsword": ("edge", 45, 6, 0.6),
+    # r10 (feedback 3, "hold the sword a bit lower, it does not match the hand angle"): 45 deg + 6 deg outward lean
+    # stood the blade far off the line of the fist (guard in front of the hand, grip + pommel hanging ~4 px under it,
+    # blade leaning away from the vertical arm). 30 deg: the grip runs through the fist (guard at its front face,
+    # pommel just out at the lower back), world ~48 deg, no lean (the blade stays parallel to the arm from the
+    # front); still well above the old r5 lance angle
+    "greatsword": ("edge", 30, 0, 0.6),
     # the shield is strapped to the forearm in third person (tp variant models, forearm_shield below) and the
     # left hand spins the item 180 deg about the blade so the shield stays on the outer side
-    "sword_shield": ("edge", 35, 0, 0.6, "spin"),
-    # the knotted second kris hangs from the pommel: at 30 deg it trails back-down from the fist
-    "daggers": ("edge", 30, 0, 0.6),
+    "sword_shield": ("edge", 30, 0, 0.6, "spin"),
+    # the knotted second kris hangs from the pommel: at 25 deg it trails back-down from the fist
+    "daggers": ("edge", 25, 0, 0.6),
     # haft forward, hook rising in the vertical plane with the barbed inner edge toward the holder (pull cut),
     # chain falls down-back from the pommel ring
     "chain_sickle": ("edge", -12, 0, 0.6),

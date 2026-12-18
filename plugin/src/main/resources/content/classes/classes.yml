@@ -495,6 +495,7 @@ lasher:
       amount: 3
   skills: [air_crack, binding_lash, snapback, lash_flurry, thunderclap, hook_and_reel, shatter_echo, sonic_cage]
   starting_skills: [air_crack, binding_lash]
+  ultimate: first_crack
   specs:
     binder:
       name: 결박자
@@ -502,40 +503,54 @@ lasher:
       archetype: area
       description:
         - 덫을 깔고 기다리지 않는다. 직접 걸어서 끌어오고 한데 모은다.
-        - 적의 시전을 끊고 무리를 아군 광역기 앞으로 데려다 놓는다.
-      skills: []
+        - 여럿을 한꺼번에 묶고, 묶인 무리를 한 번에 조인다.
+      skills: [lashing_snare, tether, cinch]
       passive:
         name: 사슬 매듭
         description:
-          - 낚아채기·가두리 피해 +10%.
-          - 휘감기·낚아채기 재사용 대기 -15%.
+          - 광역 피해 +15%, 묶인 적에게 주는 피해 +10%.
+          - 단일 대상 스킬 피해 -10%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
-          - type: cooldown
-            skills: [binding_lash, hook_and_reel]
+          - type: trigger
+            event: hit
+            kinds: [basic]
+            cooldown: 0.4
+            outcome: {type: mana, per_rank: 3}
+          - type: damage
+            area: true
             per_rank: 0.15
-          - type: skill_power
-            skills: [hook_and_reel, sonic_cage]
+          - type: damage
+            when: {target_status: bind}
             per_rank: 0.10
+          - type: damage
+            kinds: [skill]
+            area: false
+            per_rank: -0.10
     thunderlash:
       name: 벽력수
       role: 벼락 · 치명
       archetype: single
       description:
         - 채찍 끝에 벼락을 실어 한 대상을 쪼갠다.
-        - 묶인 적에게 꽂는 균열음이 치명적이다.
-      skills: []
+        - 감전을 쌓았다가 터뜨리고, 감전된 적을 채찍 끝으로 끝낸다.
+      skills: [lightning_lash, shock_burst, finisher]
       passive:
         name: 벼락 끝
         description:
-          - 번개 피해 +12%.
-          - 스킬 치명타 피해 +15%.
+          - 번개 피해 +6%, 스킬 치명타 피해 +10%.
+          - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
+          - type: trigger
+            event: hit
+            kinds: [basic]
+            cooldown: 0.4
+            outcome: {type: mana, per_rank: 3}
           - type: stat
             stat: lightning_damage_percent
-            per_rank: 0.12
+            per_rank: 0.06
           - type: crit_damage
             kinds: [skill]
-            per_rank: 0.15
+            per_rank: 0.10
 
 dancer:
   name: 선무사
@@ -564,7 +579,7 @@ dancer:
         angle: 110
         max_targets: 3
         secondary_factor: 0.6
-        coefficient: 0.45
+        coefficient: 0.37
         cooldown: 0.65
         combo:
           every: 3
@@ -613,6 +628,7 @@ dancer:
       amount: 5
   skills: [wind_blade, fan_step, deflect, whirling_petals, gale_verse, north_wind, rhythm_circle, grand_finale]
   starting_skills: [wind_blade, fan_step]
+  ultimate: twelve_fans
   specs:
     bladedancer:
       name: 검무사
@@ -621,32 +637,35 @@ dancer:
       description:
         - 막아 낸 공격을 그대로 되돌려 벤다.
         - 쌓인 박자를 한꺼번에 피해로 바꾼다.
-      skills: []
+      skills: [gust_cut, counter_dance, gale_flurry]
       passive:
         name: 되받는 칼날
         description:
-          - 가림새 재사용 대기 -10%.
-          - 가림새·바람날·대무 피해 +12%.
+          - 가림새·맞받기 피해 +15%, 가림새 재사용 대기 -10%.
+          - 박자가 있을 때 주는 피해 +8%.
         effects:
           - type: skill_power
-            skills: [deflect, wind_blade, grand_finale]
-            per_rank: 0.12
+            skills: [deflect, counter_dance]
+            per_rank: 0.15
           - type: cooldown
             skills: [deflect]
             per_rank: 0.10
+          - type: damage
+            when: {self_status: tempo}
+            per_rank: 0.08
     rhythmist:
       name: 장단사
-      role: 박자 · 신속 · 공명력
+      role: 박자 · 가속 · 공명력
       archetype: support
       description:
         - 자신의 박자를 파티 전체에 나눠 준다.
-        - 치유 대신 발걸음과 공명력으로 파티를 받쳐 싸움을 빨리 끝낸다.
-      skills: []
+        - 치유 대신 발걸음과 공명력, 보호막으로 파티를 받쳐 싸움을 빨리 끝낸다.
+      skills: [keep_time, rhythm_cheer, onrush]
       passive:
         name: 이어지는 장단
         description:
-          - 대무 보호막·피해 +10%.
-          - 순풍가·장단 마당 재사용 대기 -15%.
+          - 순풍가·장단 마당 재사용 대기 -15%, 대무 보호막·피해 +10%.
+          - 주는 피해 -5%.
         effects:
           - type: cooldown
             skills: [gale_verse, rhythm_circle]
@@ -654,3 +673,5 @@ dancer:
           - type: skill_power
             skills: [grand_finale]
             per_rank: 0.10
+          - type: damage
+            per_rank: -0.05
