@@ -9,6 +9,7 @@ import gg.resona.mob.logic.RespawnSlots;
 import gg.resona.mob.logic.SpawnBudget;
 import gg.resona.mob.logic.SpawnLevels;
 import gg.resona.mob.logic.SpawnRules;
+import gg.resona.mob.hook.VariantHook;
 import gg.resona.mob.model.MobDef;
 import gg.resona.mob.model.SpawnGroupDef;
 import gg.resona.mob.runtime.ActiveMob;
@@ -266,6 +267,16 @@ public final class SpawnDirector {
         int local = g.level() == null && g.anchors().isEmpty() ? rt.levelAt(at) : 0;
         MobDef def = pick(g, local, rng);
         if (def == null) return null;
+        MobDef base = def;
+        VariantHook variants = rt.variantHook();
+        if (variants != null) {
+            try {
+                MobDef v = variants.substitute(def, g, rng);
+                if (v != null) def = v;
+            } catch (Exception ex) {
+                rt.plugin.getLogger().log(java.util.logging.Level.WARNING, "Variant hook failed", ex);
+            }
+        }
         MobRank rank = null;
         if (def.rank() == MobRank.NORMAL) {
             double r = rng.nextDouble();
@@ -276,6 +287,13 @@ public final class SpawnDirector {
         String zone = g.zone() != null ? g.zone() : rt.zoneAt(at);
         ActiveMob m = engine.spawn(def, at, level, SpawnOptions.builder().rank(rank).group(g.id()).zone(zone).home(at).build());
         if (m != null && g.announce()) announce(m);
+        if (m != null && def != base && variants != null) {
+            try {
+                variants.spawned(m.view(false), base);
+            } catch (Exception ex) {
+                rt.plugin.getLogger().log(java.util.logging.Level.WARNING, "Variant hook failed", ex);
+            }
+        }
         return m;
     }
 

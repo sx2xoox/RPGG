@@ -60,6 +60,8 @@ public final class StateReader {
             case PARTY_SIZE -> pg.ctx().parties == null ? 0 : pg.ctx().parties.party(s.player()).map(p -> p.size()).orElse(0);
             case FRIENDS -> pg.ctx().friends == null ? 0 : pg.ctx().friends.friends(s.player()).size();
             case SEASON_TIER -> pg.seasons().tier(s);
+            case COSMETICS -> pg.ctx().plugin.services().find(gg.resona.progression.achievement.CosmeticCounter.class)
+                    .map(c -> c.count(s, param == null || param.isEmpty() ? null : param)).orElse(0);
         };
     }
 }

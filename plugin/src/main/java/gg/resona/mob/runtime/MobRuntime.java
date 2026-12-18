@@ -7,6 +7,7 @@ import gg.resona.item.ItemService;
 import gg.resona.mob.MobConfig;
 import gg.resona.mob.hook.BossBarHook;
 import gg.resona.mob.hook.RewardPolicy;
+import gg.resona.mob.hook.VariantHook;
 import gg.resona.mob.hook.ZoneArea;
 import gg.resona.mob.hook.ZoneLookup;
 import gg.resona.mob.logic.RingLayout;
@@ -35,6 +36,7 @@ public final class MobRuntime {
     private volatile ZoneLookup zoneLookup;
     private volatile BossBarHook bossBars;
     private volatile RewardPolicy rewardPolicy;
+    private volatile VariantHook variantHook;
 
     public MobRuntime(ResonaPlugin plugin, CombatService combat, ItemService items, MobConfig config,
                       ContentRegistry<MobDef> mobs, ContentRegistry<MobAffixDef> affixes, ContentRegistry<SpawnGroupDef> groups) {
@@ -73,6 +75,14 @@ public final class MobRuntime {
 
     public void rewardPolicy(RewardPolicy policy) {
         this.rewardPolicy = policy;
+    }
+
+    public VariantHook variantHook() {
+        return variantHook;
+    }
+
+    public void variantHook(VariantHook hook) {
+        this.variantHook = hook;
     }
 
     /** Zone id at a location: the zone module's answer, else the configured ring (RPG worlds only). */

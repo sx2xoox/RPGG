@@ -22,6 +22,8 @@ import gg.resona.item.model.ItemDef;
 import gg.resona.item.model.ItemSetDef;
 import gg.resona.item.model.Rarity;
 import gg.resona.item.render.ItemStacks;
+import gg.resona.item.render.Look;
+import gg.resona.item.render.LookSource;
 import gg.resona.item.render.TooltipContext;
 import gg.resona.item.render.Tooltips;
 import gg.resona.item.roll.GearPicker;
@@ -75,6 +77,7 @@ public final class ItemService {
     private final LootRoller loot;
     private final Tooltips tooltips;
     private final Set<String> warned = new HashSet<>();
+    private volatile LookSource lookSource;
     private volatile ItemGenerator generator = new ItemGenerator(Map.of());
     private volatile List<ItemDef> randomBases = List.of();
     private volatile ItemDef bowAmmo;
@@ -354,7 +357,7 @@ public final class ItemService {
         TooltipContext effective = def.isGear() ? ctx : TooltipContext.GENERIC;
         if (!force) {
             Integer sig = pdc.get(RENDER_SIG, PersistentDataType.INTEGER);
-            if (sig != null && sig == signature(def, data, json, effective)) return false;
+            if (sig != null && sig == signature(def, data, json, effective, lookOf(pdc, data, effective))) return false;
         }
         renderStack(stack, def, data, json, effective);
         return true;
@@ -363,16 +366,31 @@ public final class ItemService {
     private void renderStack(ItemStack s, ItemDef def, ItemData data, String json, TooltipContext ctx) {
         Tooltips.Rendered r = tooltips.render(def, data, ctx);
         Rarity rarity = data != null ? data.rarityEnum() : (def.rarity() == null ? Rarity.COMMON : def.rarity());
-        ItemStacks.apply(s, def, rarity, data == null ? 0 : data.enhance, r.name(), r.lore(), ctx.classId());
-        int sig = signature(def, data, json, ctx);
+        Look look = lookOf(s.getPersistentDataContainer(), data, ctx);
+        List<net.kyori.adventure.text.Component> lore = r.lore();
+        if (look != null && look.note() != null) {
+            lore = new ArrayList<>(lore);
+            lore.add(net.kyori.adventure.text.Component.empty());
+            lore.add(look.note());
+        }
+        ItemStacks.apply(s, def, rarity, data == null ? 0 : data.enhance, r.name(), lore, ctx.classId());
+        if (data != null) ItemStacks.applyLook(s, def, look);
+        int sig = signature(def, data, json, ctx, look);
         s.editPersistentDataContainer(pdc -> pdc.set(RENDER_SIG, PersistentDataType.INTEGER, sig));
     }
 
-    private int signature(ItemDef def, ItemData data, String json, TooltipContext ctx) {
+    private static Look lookOf(io.papermc.paper.persistence.PersistentDataContainerView pdc, ItemData data, TooltipContext ctx) {
+        if (data == null || ctx.looks().isEmpty()) return null;
+        return ctx.look(pdc.get(Keys.ITEM_UID, PersistentDataType.STRING));
+    }
+
+    private int signature(ItemDef def, ItemData data, String json, TooltipContext ctx, Look look) {
         int h = Long.hashCode(renderEpoch);
         if (data == null) return h;
         h = 31 * h + json.hashCode();
         if (!ctx.known()) return 31 * h + 7;
+        // cosmetic look of this very stack (wardrobe): part of the signature so taking it off re-renders the real look
+        if (look != null) h = 31 * h + look.signature() + 1;
         if (def.slot() != null && def.slot().isArmor()) {
             // class variants of the model / equipment asset (pack lookups; unchanged for most items)
             h = 31 * h + java.util.Objects.hash(ItemStacks.model(def, ctx.classId()),
@@ -387,6 +405,24 @@ public final class ItemService {
             if (set != null) for (String p : set.pieces()) h = 31 * h + (ctx.equippedDefs().contains(p) ? 1 : 0);
         }
         return h;
+    }
+
+    /** Registers the cosmetic look provider (wardrobe). Null removes it. */
+    public void setLookSource(LookSource source) {
+        this.lookSource = source;
+    }
+
+    /** Cosmetic looks of a character's equipped views by item uid (empty without a provider). */
+    public Map<String, Look> looks(PlayerSession s, List<RpgItemView> equipped) {
+        LookSource src = lookSource;
+        if (src == null || equipped.isEmpty()) return Map.of();
+        try {
+            Map<String, Look> m = src.looks(s, equipped);
+            return m == null || m.isEmpty() ? Map.of() : Map.copyOf(m);
+        } catch (RuntimeException ex) {
+            warnOnce("looks", "Look provider failed: " + ex);
+            return Map.of();
+        }
     }
 
     /** Tooltip context of a player (generic if they have no active character). */

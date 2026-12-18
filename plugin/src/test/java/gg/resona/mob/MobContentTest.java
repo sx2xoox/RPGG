@@ -84,6 +84,8 @@ class MobContentTest {
         }
         for (MobDef d : c.mobs.values()) {
             if (d.rank() == MobRank.WORLD_BOSS) continue;
+            // colour/empowered variants replace a spawn-group roll; rares come from world events (adventure module)
+            if (d.tags().contains("variant") || d.tags().contains("rare")) continue;
             assertTrue(spawned.contains(d.id()), d.id() + " is never spawned");
         }
     }

@@ -65,6 +65,8 @@ hud:
       danger: "  <c:dim>·</c:dim>  <c:epic>위험</c:epic> <c:text><dir> <distance>m</c:text>"
       waypoint: "  <c:dim>·</c:dim>  <c:info>지점</c:info> <c:text><dir> <distance>m</c:text>"
       party: "  <c:dim>·</c:dim>  <c:success>동료</c:success> <c:text><dir> <distance>m</c:text>"
+      treasure: "  <c:dim>·</c:dim>  <c:gold>보물</c:gold> <c:text><dir> <distance>m</c:text>"
+      event: "  <c:dim>·</c:dim>  <c:legendary>사건</c:legendary> <c:text><dir> <distance>m</c:text>"
     boss: "<name> <c:muted>Lv.<level></c:muted>  <c:text><percent>%</c:text>  <c:dim><phase>/<phases> 단계</c:dim>"
     boss_enraged: "<name> <c:muted>Lv.<level></c:muted>  <c:error><percent>% · 격노</c:error>  <c:dim><phase>/<phases> 단계</c:dim>"
     boss_invulnerable: "<name> <c:muted>Lv.<level></c:muted>  <c:info><percent>% · 무적</c:info>  <c:dim><phase>/<phases> 단계</c:dim>"
@@ -162,7 +164,7 @@ hud:
       choice_locked: "<c:dim>[<number>] <label></c:dim>"
       next: "<c:dim>[</c:dim><c:primary>계속</c:primary><c:dim>]</c:dim>"
       close: "<c:dim>[</c:dim><c:muted>닫기</c:muted><c:dim>]</c:dim>"
-      hint: "<c:dim>눌러서 고름 · 숫자 키·F 로도 고름 · Shift 떠나기</c:dim>"
+      hint: "<c:dim>눌러서 고름 · 숫자 키나 F 로도 고름 · Shift 떠나기</c:dim>"
     # /대화설정
     settings:
       head: "<prefix><c:primary>대화 설정</c:primary> <c:dim>· /대화설정 속도|방식|채팅모으기|마우스안내|글자소리</c:dim>"

@@ -8,6 +8,10 @@ public enum MarkerKind {
     WAYPOINT,
     /** Danger or boss: violet diamond. */
     DANGER,
+    /** Buried treasure of a decoded treasure map: brown-gold cross (adventure module). */
+    TREASURE,
+    /** Open-world event (shard fall, invasion, caravan, rare monster, merchant): gold bell (adventure module). */
+    EVENT,
     /** Tracked quest objective: large orange gem. */
     QUEST;
 

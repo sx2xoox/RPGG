@@ -479,12 +479,15 @@ public final class HudDialogueService {
 
     void confirm(Player p, DialogueSession s, DialogueFlow.Source src) {
         if (s.paused) return;
-        apply(p, s, s.flow.confirm(src, tick));
+        DialogueFlow.Effect e = s.flow.confirm(src, tick);
+        debug(p, "in=" + src + " state=" + s.flow.state() + " -> " + e.kind());
+        apply(p, s, e);
     }
 
     void held(Player p, DialogueSession s, int slot) {
         if (s.paused) return;
         SlotInput.Decoded d = s.slots.decode(slot, tick);
+        debug(p, "in=slot " + slot + " " + d.kind() + " " + d.value());
         switch (d.kind()) {
             case NUMBER -> {
                 if (s.chat) {
@@ -520,6 +523,7 @@ public final class HudDialogueService {
 
     /** Shift pressed: leave (after the grace ticks). */
     void sneak(Player p, DialogueSession s) {
+        debug(p, "in=sneak mayLeave=" + s.flow.mayLeave(tick));
         if (!s.flow.mayLeave(tick)) return;
         close(p, "sneak");
     }

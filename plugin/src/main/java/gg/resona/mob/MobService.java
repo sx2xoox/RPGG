@@ -155,6 +155,11 @@ public final class MobService {
         engine.bosses.hookChanged(old);
     }
 
+    /** Natural-spawn variant substitution (adventure module); null removes it. */
+    public void variantHook(gg.resona.mob.hook.VariantHook hook) {
+        rt.variantHook(hook);
+    }
+
     /** Kill credit/XP sharing policy (party module); null restores the default. */
     public void rewardPolicy(RewardPolicy policy) {
         rt.rewardPolicy(policy);

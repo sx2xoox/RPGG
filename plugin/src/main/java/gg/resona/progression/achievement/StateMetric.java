@@ -48,7 +48,9 @@ public enum StateMetric {
     /** Friends on the account. */
     FRIENDS(false),
     /** Season journey tier of the current character in the running season. */
-    SEASON_TIER(false);
+    SEASON_TIER(false),
+    /** Cosmetics collected by the account (cosmetic module); param = appearances, dyes, pets or mounts (optional = all). */
+    COSMETICS(true);
 
     private final boolean takesParam;
     private final String id = name().toLowerCase(Locale.ROOT);

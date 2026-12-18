@@ -22,6 +22,7 @@ from __future__ import annotations
 import io
 import json
 import sys
+import time
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -38,7 +39,8 @@ GLYPHS = json.loads((ROOT / "plugin/src/main/resources/glyphs.json").read_text()
 PACK = ROOT / "resourcepack/build/resona-pack.zip"
 TEST_PACK = ROOT / "resourcepack/build/hud_dialogue_test_pack.zip"
 HERE = Path(__file__).resolve().parent
-USER = "DlgProtoQA"                     # has a character from the prototype runs (tutorial skipped)
+USER = "DlgArt%05d" % (int(time.time()) % 100000)   # fresh player: a character is made through the select screen
+CREATE_G2 = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]   # select screen clicks at 1280x720 GUI 2
 NPC = "mira"
 SEL = f'@e[type=minecraft:mannequin,limit=1,nbt={{BukkitValues:{{"resona:npc_id":"{NPC}"}}}}]'
 
@@ -137,10 +139,24 @@ def to_npc(dist=3.2):
     ]
 
 
+def pt(w, h, s, x2, y2):
+    """A 1280x720 GUI 2 point on a w x h screen at GUI scale s (screens are centred)."""
+    return round((w / s / 2 + x2 / 2 - 320) * s), round((h / s / 2 + y2 / 2 - 180) * s)
+
+
 def build(w, h, s, comps):
-    steps = [{"wait_join": 300}, {"wait": 8}, {"screenshot": "00_join"},
-             {"server": ["rpgtutorial skip {player}"]}, {"wait": 2}, {"key": "Escape"}, {"wait": 1},
-             {"server": ["gamerule spawn_mobs false", "time set noon", "weather clear",
+    steps = [{"wait_join": 700}, {"wait": 15}, {"screenshot": "00_select"}]
+    for x2, y2 in CREATE_G2:
+        x, y = pt(w, h, s, x2, y2)
+        steps += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
+    # Escape closes whatever opened after the class pick; if nothing had, it opened the pause menu, and the click
+    # on its first button (vanilla layout: y = H/4 + 8, 20 high) closes that again (on the world it is a harmless swing)
+    back = (w // 2, (h // s // 4 + 8 + 10) * s)
+    steps += [{"wait": 4}, {"key": "Escape"}, {"wait": 2},
+              {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
+              {"click": {"button": "left", "x": back[0], "y": back[1]}}, {"wait": 2}, {"screenshot": "00_in_world"},
+             {"server": ["gamerule send_command_feedback false", "gamerule log_admin_commands false",
+                         "gamerule spawn_mobs false", "time set noon", "weather clear",
                          "kill @e[type=minecraft:slime]", "kill @e[type=minecraft:pillager]",
                          "kill @e[type=minecraft:zombie,distance=..80]",
                          "item replace entity {player} hotbar.0 with minecraft:iron_sword"]}]
@@ -154,7 +170,8 @@ def build(w, h, s, comps):
         for t in range(3):
             steps += [{"server": [f"title {{player}} actionbar {comp}"]}, {"wait": 0.15},
                       {"screenshot": f"hb_{key}_{t}"}, {"wait": 0.4}]
-    steps += [{"server": ["title {player} clear", "gamemode adventure {player}"]}]
+    steps += [{"server": ["title {player} clear", "gamemode adventure {player}",
+                          "gamerule send_command_feedback true", "gamerule log_admin_commands true"]}]
     return {"name": f"dialogue/art/{w}x{h}_g{s}",
             "client": {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 6,
                        "lang": "ko_kr", "username": USER},

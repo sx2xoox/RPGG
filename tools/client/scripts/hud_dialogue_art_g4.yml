@@ -6,19 +6,53 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: DlgProtoQA
+  username: DlgArt77406
 server:
   op: true
 steps:
-- wait_join: 300
-- wait: 8
-- screenshot: 00_join
+- wait_join: 700
+- wait: 15
+- screenshot: 00_select
+- click:
+    button: left
+    x: 426
+    y: 214
+- wait: 3
+- click:
+    button: left
+    x: 928
+    y: 500
+- wait: 3
+- click:
+    button: left
+    x: 424
+    y: 140
+- wait: 3
+- click:
+    button: left
+    x: 642
+    y: 502
+- wait: 3
+- click:
+    button: left
+    x: 498
+    y: 502
+- wait: 3
+- wait: 4
+- key: Escape
+- wait: 2
 - server:
   - rpgtutorial skip {player}
+- wait: 3
+- click:
+    button: left
+    x: 640
+    y: 312
 - wait: 2
-- key: Escape
-- wait: 1
+- screenshot: 00_in_world
 - server:
+  - gamerule send_command_feedback false
+  - gamerule log_admin_commands false
   - gamerule spawn_mobs false
   - time set noon
   - weather clear
@@ -120,3 +154,5 @@ steps:
 - server:
   - title {player} clear
   - gamemode adventure {player}
+  - gamerule send_command_feedback true
+  - gamerule log_admin_commands true

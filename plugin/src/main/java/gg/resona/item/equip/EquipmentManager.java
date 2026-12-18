@@ -209,7 +209,8 @@ public final class EquipmentManager implements StatProvider, Listener {
         List<RpgItemView> views = equippedViews(s);
         Set<String> defs = new HashSet<>();
         for (RpgItemView v : views) defs.add(v.defId());
-        return new TooltipContext(true, s.level(), s.classId(), s.account().uuid(), Map.copyOf(setCounts(views)), Set.copyOf(defs));
+        return new TooltipContext(true, s.level(), s.classId(), s.account().uuid(), Map.copyOf(setCounts(views)), Set.copyOf(defs),
+                items.looks(s, views));
     }
 
     @Override

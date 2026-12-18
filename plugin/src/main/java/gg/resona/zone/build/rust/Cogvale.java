@@ -808,7 +808,7 @@ public final class Cogvale implements SitePlanner {
 
     private void trees(BlockPlan plan, Ground g, long salt) {
         int[][] spots = {{-772, -560, 13}, {-846, -570, 15}, {-860, -622, 12}, {-768, -636, 14}, {-812, -700, 16}, {-874, -590, 13},
-                {-790, -628, 10}, {-765, -598, 12}, {-838, -560, 11}, {-870, -665, 14}};
+                {-790, -628, 10}, {-765, -598, 12}, {-838, -560, 11}, {-881, -674, 14}};
         for (int i = 0; i < spots.length; i++) {
             int x = spots[i][0], z = spots[i][1];
             int y = g.top(x, z);

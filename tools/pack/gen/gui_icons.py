@@ -893,8 +893,8 @@ def toggle(pal, on):
 PERK_PIPS = ((7.5, 3.5), (11.5, 7.5), (7.5, 11.5), (3.5, 7.5))   # centres of 4x4 pips
 PIP_TONES = {  # (top-left lit, mid, bottom-right shade, outline)
     "chosen": ("gold.5", "gold.3", "gold.1", "ink.1"),
-    "ready": ("xp.3", "xp.2", "xp.0", "ink.1"),
-    "locked": ("ink.0", "ink.1", "ink.4", "bronze.1"),   # carved: shade top-left, lit lip bottom-right
+    "ready": ("xp.3", "xp.3", "xp.2", "ink.1"),        # bright all round so the hollow ring stays a ring
+    "locked": ("ink.0", "ink.0", "ink.4", None),       # carved hole with a lit lip, no rim (rims read as cartwheel spokes)
 }
 
 
@@ -913,7 +913,7 @@ def perk_pips(pal, chosen, ready):
                     cv.px(i, j, "ink.0")          # hollow: "open, pick one" reads by shape, not colour alone
                 elif d <= 2.0:
                     cv.px(i, j, lit if dx + dy < -1.0 else shade if dx + dy > 1.0 else mid)
-                elif d <= 3.0:
+                elif d <= 3.0 and rim:
                     cv.px(i, j, rim)
     cv.px(7, 7, "bronze.3")
     cv.px(8, 7, "bronze.2")

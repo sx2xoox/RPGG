@@ -204,6 +204,11 @@ public final class ProgressionValidator {
             case CODEX_ITEMS -> {
                 if (isFalse(lk.itemCategory(param))) issues.error(where, "unknown item category " + param);
             }
+            case COSMETICS -> {
+                if (!gg.resona.progression.achievement.CosmeticCounter.PARAMS.contains(param)) {
+                    issues.error(where, "cosmetics param must be one of " + gg.resona.progression.achievement.CosmeticCounter.PARAMS);
+                }
+            }
             case ACHIEVEMENTS -> {
                 try {
                     gg.resona.progression.achievement.AchievementCategory.valueOf(param.toUpperCase(Locale.ROOT));

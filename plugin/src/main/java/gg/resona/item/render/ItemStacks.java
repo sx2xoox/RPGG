@@ -123,6 +123,33 @@ public final class ItemStacks {
         }
     }
 
+    /**
+     * Applies a cosmetic look (wardrobe) over an already rendered gear stack, or clears a previous dye when
+     * {@code look} is null. Only visuals change: model, equipment asset and dye colour.
+     */
+    public static void applyLook(ItemStack s, ItemDef def, Look look) {
+        if (look == null) {
+            s.unsetData(DataComponentTypes.DYED_COLOR);
+            return;
+        }
+        if (look.model() != null && ItemModels.usable(look.model()))
+            s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", look.model()));
+        boolean armor = def.slot() != null && def.slot().isArmor() && def.equipmentAsset() != null;
+        if (armor && (look.asset() != null || look.hideAsset())) {
+            Equippable.Builder eq = Equippable.equippable(bukkitSlot(def.slot()));
+            if (!look.hideAsset()) eq.assetId(Key.key("resona", look.asset()));
+            s.setData(DataComponentTypes.EQUIPPABLE, eq
+                    .equipSound(equipSound(def.armorType()))
+                    .dispensable(false)
+                    .damageOnHurt(false)
+                    .swappable(true)
+                    .build());
+        }
+        if (look.dye() != null) s.setData(DataComponentTypes.DYED_COLOR,
+                io.papermc.paper.datacomponent.item.DyedItemColor.dyedItemColor(org.bukkit.Color.fromRGB(look.dye() & 0xFFFFFF)));
+        else s.unsetData(DataComponentTypes.DYED_COLOR);
+    }
+
     public static Key cooldownGroup(ConsumeSpec c) {
         return Key.key("resona", "cooldown/" + c.group());
     }
