@@ -8,16 +8,17 @@ keys:
   "k": gold.1
   "o": ink.1
   "S": steel.2
+  "s": steel.1
   "u": wood.2
   "v": wood.3
   "W": steel.3
   "z": ink.2
 pixels: |
-  So...........oSo
-  WSo.........oSWo
-  oWSo..oo...oSWo.
-  .oSuookkooouSo..
-  ..ouvdGGdvuoo...
+  oWSo.......oWSo.
+  WSSso.....oWSSso
+  osSso.oo..osSso.
+  .oovuokkoouvoo..
+  ...ovdGGdvuo....
   ...odGgggduo....
   ...odGzggDvo....
   ..ovdGgzgDdvo...

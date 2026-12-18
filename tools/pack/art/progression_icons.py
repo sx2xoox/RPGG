@@ -197,8 +197,12 @@ def medal_rows(metal, emblem=True):
     put(g, 0, 0, RIBBON)
     disc(g, 8.0, 9.6, 5.3, ("L", "M", "N"), ("M", "M"), rim_w=1.2, inner_hi="L")
     if emblem:
-        # small tooled bell in relief: lit on the left, shadow on the right
-        put(g, 6, 7, [".LN.", "LMMN", "LMMN", "NNNN", ".NK."])
+        # an embossed inner ring: lit on the upper-left arc, shadowed on the lower-right arc
+        for y in range(16):
+            for x in range(16):
+                dx, dy = x + 0.5 - 8.0, y + 0.5 - 9.6
+                if abs(math.hypot(dx, dy) - 2.9) < 0.55:
+                    g[y][x] = "L" if dx + dy < 0 else "N"
     return rows_of(g)
 
 
@@ -826,22 +830,22 @@ def drawn():
 
     lore = [
         "",
-        "...hHHHHHHHHh...",
-        "..chHHHHHHHHHp..",
-        "..cHhHHHHHHHHp..",
-        "..cHHhHHqHHHHp..",
-        "..cqqqqqrqqqqq..",
-        "..cHHHHHqhHHHp..",
-        "..cHHHHHqHhHHp..",
-        "..cHHHHHqHHhHp..",
-        "..cHHHHHqHHHhp..",
-        "..cHHHHHqHHHHp..",
-        "..cMMMMMqMMMMp..",
+        "...cHHHHHHHHh...",
+        "..ccHHHHqHHHHp..",
+        "..ccHHHHqHHHHp..",
+        "..ccHHHrqrHHHp..",
+        "..ccqqqqbqqqqq..",
+        "..ccHHHrqrHHHp..",
+        "..ccHHHHqHHHHp..",
+        "..ccHHHHqHHHHp..",
+        "..ccHHHHqHHHHp..",
+        "..ccHHHHqHHHHp..",
+        "..ccMMMMqMMMMp..",
         "...ccccccccccp..",
         "....pppppppppp..",
     ]
     add("codex/tab_lore", lore, dict(H="dye_slate.2", h="dye_slate.3", M="dye_slate.1", c="dye_slate.0",
-                                     q="parch.3", r="parch.2", p="parch.4"),
+                                     q="leather.3", r="leather.2", b="leather.1", p="parch.4"),
         "Codex tab - lore: an old slate-blue book tied crosswise with twine, the knot on the front.")
 
     add("codex/unknown", [
@@ -1067,11 +1071,11 @@ def drawn():
 
     # ------------------------------------------------------------------------------------ factions
     add("reputation/bellwardens", [
-        "S.............S.",
-        "WS...........SW.",
-        ".WS.........SW..",
-        "..Su..kk...uS...",
-        "...uvdGGdvu.....",
+        ".WS.........WS..",
+        "WSSs.......WSSs.",
+        ".sSs.......sSs..",
+        "...vu.kk..uv....",
+        "....vdGGdvu.....",
         "....dGgggdu.....",
         "....dGzggDv.....",
         "...vdGgzgDdv....",
@@ -1079,7 +1083,7 @@ def drawn():
         ".vu.GggzgggDuv..",
         "vu.dddddddDDD.v.",
         "u......kDk.....u",
-    ], dict(GOLD, W="steel.3", S="steel.2", v="wood.3", u="wood.2", z="ink.2"),
+    ], dict(GOLD, W="steel.3", S="steel.2", s="steel.1", v="wood.3", u="wood.2", z="ink.2"),
         "Bellwardens crest: two crossed bell hammers behind a cracked gold bell.")
     add("reputation/glass_consortium", [
         ".......G........",

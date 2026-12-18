@@ -1,0 +1,44 @@
+# RESONA ui 모듈 설정 (메인 메뉴 · 캐릭터 정보 · 설정 · 탭 목록 · 접속 안내 · 서버 목록 MOTD).
+# 자세한 설명: docs/modules/ui.md
+
+menu-key:
+  # 웅크린 채 F(손 바꾸기)로 메인 메뉴 열기. 직업 무기를 들고 있으면 자세 전환이 우선한다.
+  # 플레이어별로 설정 메뉴에서 끌 수 있다.
+  sneak-swap: true
+
+hub:
+  # 기둥 꼭대기 메달(툴팁 전용). 슬롯: 분류 id (lang ui.hub.column.<id>.name/.lore)
+  columns:
+    1: growth
+    3: renown
+    5: adventure
+    7: company
+  # 읽지 않은 우편 수를 다시 조회하는 간격(초, 5~600).
+  mail-cache-seconds: 30
+
+tab:
+  enabled: true
+  # 머리말·꼬리말·이름 갱신 간격(틱, 10~400). 바뀐 경우에만 전송한다.
+  interval-ticks: 40
+  # 머리말 로고 글리프. 팩에 없으면 lang ui.tab.header_text를 쓴다.
+  logo-glyph: tab.logo
+  # 레벨 · 공명 레벨 순 정렬.
+  sort: true
+  # 이름을 "직업 아이콘 이름 Lv.N"으로 표시.
+  names: true
+
+join:
+  # 접속·퇴장 메시지를 RESONA 형식으로 바꾼다(플레이어별로 설정에서 숨길 수 있음).
+  broadcast: true
+  # 돌아온 플레이어에게 환영 안내(자리 비운 기간, 의뢰 갱신, 다음 갱신까지 남은 시간).
+  welcome: true
+  # 캐릭터 입장 후 환영 안내까지 지연(틱, 0~400).
+  welcome-delay-ticks: 40
+  # 환영 안내에 읽지 않은 우편 수 포함. economy 모듈이 접속 시 따로 알려 주므로 기본값은 꺼짐.
+  show-mail: false
+
+motd:
+  # 서버 목록 설명문을 lang ui.motd.*로 바꾼다.
+  enabled: true
+  # 서버 목록에서 접속자 수·목록 숨기기.
+  hide-players: false

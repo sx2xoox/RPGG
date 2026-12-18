@@ -23,6 +23,7 @@ class PlateLayoutTest {
         if (i >= 0) return Integer.parseInt(n.substring(i + 5)) + 1;
         if (n.startsWith("plate.gem.")) return PlateStyle.GEM_SIZE + 1;
         if (n.startsWith("plate.icon.")) return PlateStyle.ICON_WIDTH + 1;
+        if (n.startsWith("plate.pointer.")) return PlateStyle.POINTER_WIDTH + 1;
         throw new IllegalArgumentException(n);
     };
 

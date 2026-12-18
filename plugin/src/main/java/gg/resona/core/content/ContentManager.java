@@ -162,6 +162,18 @@ public final class ContentManager {
         b.registry().replace(parsed);
     }
 
+    /**
+     * Read-only lookup of the registry bound to {@code dir} (the first one if a directory is registered twice).
+     * For cross-cutting tools (resource-pack reference checks, admin reports) that inspect several content
+     * types; gameplay code should keep using the owning module's service.
+     */
+    public java.util.Optional<ContentRegistry<?>> registry(String dir) {
+        for (Binding<?> b : bindings) {
+            if (b.dir().equals(dir)) return java.util.Optional.of(b.registry());
+        }
+        return java.util.Optional.empty();
+    }
+
     public Map<String, Integer> counts() {
         Map<String, Integer> m = new LinkedHashMap<>();
         for (Binding<?> b : bindings) m.put(b.dir(), b.registry().size());

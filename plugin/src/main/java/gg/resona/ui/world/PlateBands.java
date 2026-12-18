@@ -25,7 +25,13 @@ import java.util.UUID;
  * Distance bands of world plates: every 10 ticks each player is shown, for every plate within reach, the plate built
  * for their distance band ({@code visibleByDefault = false}, {@code showEntity}); one display per band is shared by
  * every player in that band. Band edges have hysteresis so a player standing on an edge does not flicker
- * (docs/modules/npc_presentation.md §4.3, §8). Main thread only.
+ * (docs/modules/npc_presentation.md §4.3, §8).
+ * <p>
+ * Plates also never cover each other: the bands keep every plate about the same size on screen, so two overlapping
+ * plates give no depth cue and read as one jumbled bar. Per player, plates are ranked by distance divided by the
+ * entry's {@linkplain Entry#weight(double) weight} (nearest first) and a plate whose on-screen rectangle (angles around
+ * the player's eye, independent of where the player looks) overlaps a better-ranked plate is hidden for that player
+ * until there is a clear gap again (§4.3 "겹침"). Main thread only.
  */
 public final class PlateBands implements Listener {
 
@@ -48,6 +54,8 @@ public final class PlateBands implements Listener {
         WorldPlate[] plates;
         int generation;
         long cell;
+        /** Ranking weight in the overlap pass: distance / weight, smallest first (NPCs and shrines 2, objects 1). */
+        double weight = 1;
 
         public Entry(String key, Location at, double[] edges, double hysteresis, WorldPlate[] plates, BandListener listener) {
             this.key = key;
@@ -62,15 +70,24 @@ public final class PlateBands implements Listener {
             return key;
         }
 
+        /** Sets the overlap ranking weight (see the class comment); returns this entry. */
+        public Entry weight(double w) {
+            this.weight = Math.max(0.1, w);
+            return this;
+        }
+
         double reach() {
             return edges[edges.length - 1] + hysteresis;
         }
     }
 
-    private record Seen(int band, int generation) {
+    /** What a player is shown for an entry: band, plate generation, and whether the band's plate is visible. */
+    private record Seen(int band, int generation, boolean shown) {
     }
 
     private static final int PERIOD = 10;
+    /** Extra angular gap (radians) a hidden plate needs before it is shown again (about 6 px at 720p, FOV 70). */
+    static final double CLEAR_GAP = 0.012;
 
     private final ResonaPlugin plugin;
     private final Map<String, Entry> entries = new HashMap<>();
@@ -136,7 +153,7 @@ public final class PlateBands implements Listener {
             if (s == null) continue;
             Player p = plugin.getServer().getPlayer(pe.getKey());
             if (p != null && s.band() >= 0) {
-                hide(p, e, s.band());
+                if (s.shown()) hide(p, e, s.band());
                 if (e.listener != null) e.listener.changed(p, s.band(), -1);
             }
         }
@@ -222,21 +239,102 @@ public final class PlateBands implements Listener {
                 }
             }
         }
+        Map<Entry, Integer> want = new IdentityHashMap<>();
         for (Entry e : candidates) {
             Seen was = mine.get(e);
             int cur = was == null ? -1 : was.band();
-            int want = -1;
-            if (e.at.getWorld() == w && entries.get(e.key) == e) {
-                want = band(e.at.distance(l), e.edges, cur, e.hysteresis);
-            }
-            boolean sameGen = was != null && was.generation() == e.generation;
-            if (want == cur && (sameGen || want < 0)) continue;
-            if (cur >= 0 && sameGen) hide(p, e, cur);
-            if (want >= 0) show(p, e, want);
-            if (want < 0) mine.remove(e);
-            else mine.put(e, new Seen(want, e.generation));
-            if (want != cur && e.listener != null) e.listener.changed(p, cur, want);
+            int b = -1;
+            if (e.at.getWorld() == w && entries.get(e.key) == e) b = band(e.at.distance(l), e.edges, cur, e.hysteresis);
+            want.put(e, b);
         }
+        Set<Entry> covered = covered(p.getEyeLocation(), want, mine);
+        for (Entry e : candidates) {
+            Seen was = mine.get(e);
+            int cur = was == null ? -1 : was.band();
+            int b = want.get(e);
+            boolean show = b >= 0 && !covered.contains(e);
+            boolean sameGen = was != null && was.generation() == e.generation;
+            boolean wasShown = sameGen && was.shown();
+            if (b == cur && (sameGen || b < 0) && show == wasShown) continue;
+            if (cur >= 0 && wasShown && (b != cur || !show)) hide(p, e, cur);
+            if (show && !(wasShown && b == cur)) show(p, e, b);
+            if (b < 0) mine.remove(e);
+            else mine.put(e, new Seen(b, e.generation, show));
+            if (b != cur && e.listener != null) e.listener.changed(p, cur, b);
+        }
+    }
+
+    // ------------------------------------------------------------------ overlap pass
+
+    /** A plate as seen from the eye: angles (radians) of its centre, half extents, ranking key. */
+    record Seen2d(Object id, double az, double el, double halfW, double halfH, double rank, boolean wasShown) {
+        boolean overlaps(Seen2d o, double gap) {
+            double daz = Math.abs(az - o.az);
+            if (daz > Math.PI) daz = 2 * Math.PI - daz;
+            daz *= Math.cos((el + o.el) / 2);
+            return daz < halfW + o.halfW + gap && Math.abs(el - o.el) < halfH + o.halfH + gap;
+        }
+    }
+
+    /**
+     * Ranks plates (smallest {@link Seen2d#rank} first) and returns the ids of those covered by a better-ranked plate
+     * that stays: a shown plate is covered when the rectangles touch, a hidden one stays covered until there is a gap
+     * of {@link #CLEAR_GAP}. Pure.
+     */
+    static <T> Set<T> covered(List<Seen2d> plates) {
+        if (plates.size() < 2) return Set.of();
+        List<Seen2d> sorted = new ArrayList<>(plates);
+        sorted.sort(java.util.Comparator.comparingDouble(Seen2d::rank));
+        List<Seen2d> kept = new ArrayList<>();
+        Set<T> out = new HashSet<>();
+        for (Seen2d r : sorted) {
+            double gap = r.wasShown() ? 0 : CLEAR_GAP;
+            boolean hit = false;
+            for (Seen2d k : kept) {
+                if (r.overlaps(k, gap)) {
+                    hit = true;
+                    break;
+                }
+            }
+            @SuppressWarnings("unchecked") T id = (T) r.id();
+            if (hit) out.add(id);
+            else kept.add(r);
+        }
+        return out;
+    }
+
+    /** Builds the on-screen rectangles of the plates the player would see and returns the covered entries. */
+    private Set<Entry> covered(Location eye, Map<Entry, Integer> want, Map<Entry, Seen> mine) {
+        List<Seen2d> list = new ArrayList<>();
+        for (Map.Entry<Entry, Integer> me : want.entrySet()) {
+            Entry e = me.getKey();
+            int b = me.getValue();
+            if (b < 0 || b >= e.plates.length) continue;
+            WorldPlate wp = e.plates[b];
+            if (wp == null || !wp.valid()) continue;
+            Seen was = mine.get(e);
+            boolean wasShown = was != null && was.band() == b && was.generation() == e.generation && was.shown();
+            Seen2d r = rect(eye, wp, e, wasShown);
+            if (r != null) list.add(r);
+        }
+        return covered(list);
+    }
+
+    private static Seen2d rect(Location eye, WorldPlate wp, Entry e, boolean wasShown) {
+        Location o = wp.back().getLocation();
+        if (o.getWorld() != eye.getWorld()) return null;
+        WorldPlate.Placement pl = wp.placement();
+        double w = wp.layout().width() * PlateStyle.PX * pl.scale();
+        double h = (wp.layout().size().height + PlateStyle.GEM_RISE) * PlateStyle.PX * pl.scale();
+        double dx = o.getX() - eye.getX();
+        double dy = o.getY() + pl.base() + h / 2 - eye.getY();
+        double dz = o.getZ() - eye.getZ();
+        double horiz = Math.sqrt(dx * dx + dz * dz);
+        double dist = Math.sqrt(horiz * horiz + dy * dy);
+        if (dist < 0.3) return null;
+        double near = Math.max(0.3, dist - pl.forward());
+        return new Seen2d(e, Math.atan2(dz, dx), Math.atan2(dy, horiz), Math.atan(w / 2 / near), Math.atan(h / 2 / near),
+                dist / e.weight, wasShown);
     }
 
     private void show(Player p, Entry e, int band) {

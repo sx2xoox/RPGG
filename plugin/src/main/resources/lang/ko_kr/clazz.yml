@@ -535,6 +535,7 @@ clazz:
       role: "<c:muted><role> · <archetype></c:muted>"
       description: "<c:text><text></c:text>"
       passive: "<c:gold>고유 효과 · <passive></c:gold>"
+      passive_short: "<c:gold>고유 · <passive></c:gold>"
       passive_text: "<c:muted><text></c:muted>"
       current: "<c:muted>현재 전직</c:muted>"
       choose: "<c:success>선택</c:success>"

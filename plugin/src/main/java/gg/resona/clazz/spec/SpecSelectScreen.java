@@ -84,6 +84,8 @@ final class SpecSelectScreen extends Screen {
         header(c, Messages.get("clazz.spec.screen.title", Text.ph("class", Text.mm(def.name()))), right);
         List<SpecDef> specs = specs(def);
         String current = flow.classes().specialization(session);
+        // Both columns use the same passive label: the short one when either full label would be clipped.
+        boolean shortPassive = specs.stream().anyMatch(sp -> TextLayout.width(spans(passiveLabel(sp, false)), fonts.body()) > COL_WIDTH);
         for (int k = 0; k < specs.size(); k++) {
             SpecDef sp = specs.get(k);
             int x = k == 0 ? LEFT_X : RIGHT_X;
@@ -95,14 +97,13 @@ final class SpecSelectScreen extends Screen {
                     Text.ph("archetype", Messages.get("clazz.spec.archetype." + sp.archetype().name().toLowerCase(java.util.Locale.ROOT)))),
                     COL_WIDTH), Canvas.Align.LEFT);
             List<TextLayout.Line> desc = wrap(Messages.get("clazz.spec.screen.description",
-                    Text.ph("text", Text.mm(String.join(" ", sp.description())))), COL_WIDTH);
+                    Text.ph("text", Text.mm(sp.description().isEmpty() ? "" : sp.description().getFirst()))), COL_WIDTH);
             if (desc.size() > 2) {
                 desc = new ArrayList<>(desc.subList(0, 2));
                 desc.add(TextLayout.ellipsize(desc.removeLast(), fonts.body(), COL_WIDTH));
             }
             block(c, desc, Grid.bodyTop(2), Grid.bodyTop(3), x, Canvas.Align.LEFT);
-            c.text(fonts.body(), Grid.bodyTop(4), x, fit(Messages.get("clazz.spec.screen.passive",
-                    Text.ph("passive", Text.mm(sp.passiveName() == null ? "" : sp.passiveName()))), COL_WIDTH), Canvas.Align.LEFT);
+            c.text(fonts.body(), Grid.bodyTop(4), x, fit(passiveLabel(sp, shortPassive), COL_WIDTH), Canvas.Align.LEFT);
             int[] cols = k == 0 ? LEFT_ICONS : RIGHT_ICONS;
             for (int col : cols) c.glyph(Art.well(ICON_ROW), Grid.slotX(col));
             int button = k == 0 ? LEFT_BUTTON : RIGHT_BUTTON;
@@ -113,6 +114,11 @@ final class SpecSelectScreen extends Screen {
         }
         c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(BACK_COL));
         c.glyph(Art.seat(NAV_ROW, false), Grid.slotX(INFO_COL));
+    }
+
+    private static Component passiveLabel(SpecDef sp, boolean shortForm) {
+        return Messages.get(shortForm ? "clazz.spec.screen.passive_short" : "clazz.spec.screen.passive",
+                Text.ph("passive", Text.mm(sp.passiveName() == null ? "" : sp.passiveName())));
     }
 
     @Override

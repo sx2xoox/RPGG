@@ -14,6 +14,14 @@ steps:
 - wait: 8
 - server:
   - gamemode creative {player}
+  - rpgmob killall
+- click:
+    button: left
+    x: 641
+    y: 345
+- wait: 3
+- server:
+  - gamemode creative {player}
   - rpgclass setlevel {player} 60
   - gamerule advance_time false
   - effect give {player} resistance infinite 255 true

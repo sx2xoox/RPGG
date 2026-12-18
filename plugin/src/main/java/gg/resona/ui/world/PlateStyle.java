@@ -41,6 +41,8 @@ public final class PlateStyle {
     /** Gem canvas size and left x (right gem at {@code width - GEM_X - GEM_SIZE}). */
     public static final int GEM_SIZE = 7;
     public static final int GEM_X = 1;
+    /** Kind pointer under the middle of the bottom rim (NPC and dummy plates). */
+    public static final int POINTER_WIDTH = 9;
     /** Gap between an inline role icon (9 px) and its text. */
     public static final int ICON_GAP = 2;
     public static final int ICON_WIDTH = 9;
@@ -86,6 +88,14 @@ public final class PlateStyle {
     public static String gem(NpcKind kind) {
         return "plate.gem." + kind.id();
     }
+
+    /** Pointer glyph of a kind ({@code merchant}, ..., {@code guard} for the dummy) under a plate of this size. */
+    public static String pointer(String kind, Size size) {
+        return "plate.pointer." + kind + (size == Size.TALL ? "@tall" : "");
+    }
+
+    /** Pointer of the training dummy plate (same steel as its gem). */
+    public static final String POINTER_DUMMY = "guard";
 
     /** Role line colour of an NPC kind. */
     public static TextColor roleColor(NpcKind kind) {

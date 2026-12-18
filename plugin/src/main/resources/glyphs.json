@@ -5222,58 +5222,65 @@
       "height": 221,
       "ascent": 13
     },
-    "menu.bg.reputation": {
+    "menu.bg.professions": {
       "font": "resona:menu",
       "char": "\ue019",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
-    "menu.bg.season": {
+    "menu.bg.reputation": {
       "font": "resona:menu",
       "char": "\ue01a",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
-    "menu.bg.settings": {
+    "menu.bg.season": {
       "font": "resona:menu",
       "char": "\ue01b",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.settings": {
+      "font": "resona:menu",
+      "char": "\ue01c",
       "width": 177,
       "height": 203,
       "ascent": 13
     },
     "menu.bg.shop": {
       "font": "resona:menu",
-      "char": "\ue01c",
+      "char": "\ue01d",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.skills": {
       "font": "resona:menu",
-      "char": "\ue01d",
+      "char": "\ue01e",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.talents": {
       "font": "resona:menu",
-      "char": "\ue01e",
+      "char": "\ue01f",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.trade": {
       "font": "resona:menu",
-      "char": "\ue01f",
+      "char": "\ue020",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.waystones": {
       "font": "resona:menu",
-      "char": "\ue020",
+      "char": "\ue021",
       "width": 177,
       "height": 221,
       "ascent": 13
@@ -5516,142 +5523,226 @@
       "height": 9,
       "ascent": -9
     },
-    "plate.short.left": {
+    "plate.pointer.facility": {
       "font": "resona:plate",
       "char": "\ue019",
+      "width": 10,
+      "height": 5,
+      "ascent": -6
+    },
+    "plate.pointer.facility@tall": {
+      "font": "resona:plate_tall",
+      "char": "\ue019",
+      "width": 10,
+      "height": 5,
+      "ascent": -21
+    },
+    "plate.pointer.guard": {
+      "font": "resona:plate",
+      "char": "\ue01a",
+      "width": 10,
+      "height": 5,
+      "ascent": -6
+    },
+    "plate.pointer.guard@tall": {
+      "font": "resona:plate_tall",
+      "char": "\ue01a",
+      "width": 10,
+      "height": 5,
+      "ascent": -21
+    },
+    "plate.pointer.merchant": {
+      "font": "resona:plate",
+      "char": "\ue01b",
+      "width": 10,
+      "height": 5,
+      "ascent": -6
+    },
+    "plate.pointer.merchant@tall": {
+      "font": "resona:plate_tall",
+      "char": "\ue01b",
+      "width": 10,
+      "height": 5,
+      "ascent": -21
+    },
+    "plate.pointer.resident": {
+      "font": "resona:plate",
+      "char": "\ue01c",
+      "width": 10,
+      "height": 5,
+      "ascent": -6
+    },
+    "plate.pointer.resident@tall": {
+      "font": "resona:plate_tall",
+      "char": "\ue01c",
+      "width": 10,
+      "height": 5,
+      "ascent": -21
+    },
+    "plate.pointer.rift": {
+      "font": "resona:plate",
+      "char": "\ue01d",
+      "width": 10,
+      "height": 5,
+      "ascent": -6
+    },
+    "plate.pointer.rift@tall": {
+      "font": "resona:plate_tall",
+      "char": "\ue01d",
+      "width": 10,
+      "height": 5,
+      "ascent": -21
+    },
+    "plate.pointer.trainer": {
+      "font": "resona:plate",
+      "char": "\ue01e",
+      "width": 10,
+      "height": 5,
+      "ascent": -6
+    },
+    "plate.pointer.trainer@tall": {
+      "font": "resona:plate_tall",
+      "char": "\ue01e",
+      "width": 10,
+      "height": 5,
+      "ascent": -21
+    },
+    "plate.short.left": {
+      "font": "resona:plate",
+      "char": "\ue01f",
       "width": 4,
       "height": 18,
       "ascent": 12
     },
     "plate.short.right": {
       "font": "resona:plate",
-      "char": "\ue01a",
+      "char": "\ue020",
       "width": 4,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_1": {
       "font": "resona:plate",
-      "char": "\ue01b",
+      "char": "\ue021",
       "width": 2,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_128": {
       "font": "resona:plate",
-      "char": "\ue01c",
+      "char": "\ue022",
       "width": 129,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_16": {
       "font": "resona:plate",
-      "char": "\ue01d",
+      "char": "\ue023",
       "width": 17,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_2": {
       "font": "resona:plate",
-      "char": "\ue01e",
+      "char": "\ue024",
       "width": 3,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_32": {
       "font": "resona:plate",
-      "char": "\ue01f",
+      "char": "\ue025",
       "width": 33,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_4": {
       "font": "resona:plate",
-      "char": "\ue020",
+      "char": "\ue026",
       "width": 5,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_64": {
       "font": "resona:plate",
-      "char": "\ue021",
+      "char": "\ue027",
       "width": 65,
       "height": 18,
       "ascent": 12
     },
     "plate.short.run_8": {
       "font": "resona:plate",
-      "char": "\ue022",
+      "char": "\ue028",
       "width": 9,
       "height": 18,
       "ascent": 12
     },
     "plate.tall.left": {
       "font": "resona:plate",
-      "char": "\ue023",
+      "char": "\ue029",
       "width": 4,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.right": {
       "font": "resona:plate",
-      "char": "\ue024",
+      "char": "\ue02a",
       "width": 4,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_1": {
       "font": "resona:plate",
-      "char": "\ue025",
+      "char": "\ue02b",
       "width": 2,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_128": {
       "font": "resona:plate",
-      "char": "\ue026",
+      "char": "\ue02c",
       "width": 129,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_16": {
       "font": "resona:plate",
-      "char": "\ue027",
+      "char": "\ue02d",
       "width": 17,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_2": {
       "font": "resona:plate",
-      "char": "\ue028",
+      "char": "\ue02e",
       "width": 3,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_32": {
       "font": "resona:plate",
-      "char": "\ue029",
+      "char": "\ue02f",
       "width": 33,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_4": {
       "font": "resona:plate",
-      "char": "\ue02a",
+      "char": "\ue030",
       "width": 5,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_64": {
       "font": "resona:plate",
-      "char": "\ue02b",
+      "char": "\ue031",
       "width": 65,
       "height": 33,
       "ascent": 12
     },
     "plate.tall.run_8": {
       "font": "resona:plate",
-      "char": "\ue02c",
+      "char": "\ue032",
       "width": 9,
       "height": 33,
       "ascent": 12

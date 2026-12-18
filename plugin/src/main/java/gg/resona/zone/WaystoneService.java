@@ -81,10 +81,18 @@ public final class WaystoneService implements Listener {
     private static final Key ARRIVE_SOUND = Key.key("minecraft:block.amethyst_block.resonate");
     private static final Particle.DustOptions CHANNEL_TEAL = new Particle.DustOptions(Color.fromRGB(0x7FE3E0), 0.9f);
     private static final Particle.DustOptions CHANNEL_VIOLET = new Particle.DustOptions(Color.fromRGB(0xB58CF0), 0.9f);
-    /** Shrine name plates (docs/modules/npc_presentation.md §5): near band two rows, far band the name alone. */
+    /**
+     * Shrine name plates (docs/modules/npc_presentation.md §5): near band two rows, far band the name alone. Distances
+     * are measured from the shrine floor (where players stand), not from the plate 7 blocks up, so the edges are
+     * about the walking distance from the centre. Closer than {@code LABEL_EDGES[1]} the plate is not shown: from there
+     * the eye is under or just outside the roof and the ceiling slabs cut the plate's lower row whatever its height
+     * (critic1/g2b/10, 42). The near plate is lifted {@link #LABEL_LIFT_NEAR} so that it is whole from the first
+     * distance it shows at.
+     */
     private static final float LABEL_SCALE_NEAR = 1.4f;
     private static final float LABEL_SCALE_FAR = 3.0f;
-    private static final double[] LABEL_EDGES = {0, 14, 48};
+    private static final float LABEL_LIFT_NEAR = 0.6f;
+    private static final double[] LABEL_EDGES = {0, 5, 14, 48};
     private static final Key FAIL_SOUND = Key.key("minecraft:block.note_block.bass");
 
     /** A waystone with its resolved floor position ({@code floorY} is null until the ground is measured). */
@@ -645,7 +653,7 @@ public final class WaystoneService implements Listener {
                 labels.remove(s.def().id());
                 continue;
             }
-            if (label != null && label[0].valid() && label[1].valid()) continue;
+            if (label != null && label[1].valid() && label[2].valid()) continue;
             if (label != null) removeLabel(key, label);
             if (!WorldPlate.available()) continue;
             Location at = new Location(w, s.def().x() + 0.5, s.floorY() + ShrinePlanner.LABEL_DY, s.def().z() + 0.5);
@@ -660,13 +668,14 @@ public final class WaystoneService implements Listener {
                     : new PlateLayout.Spec(PlateStyle.Size.TALL, PlateLayout.Row.name(fm, name, null),
                     PlateLayout.Row.second(fm, zone, null), gem, 0);
             PlateLayout.Spec far = new PlateLayout.Spec(PlateStyle.Size.SHORT, PlateLayout.Row.name(fm, name, null), null, gem, 0);
-            WorldPlate[] plates = {
+            WorldPlate[] plates = {null,
                     WorldPlate.spawn(at, null, key, PlateLayout.layout(near, n -> Glyphs.get(n).width()),
-                            WorldPlate.Placement.billboard(LABEL_SCALE_NEAR, 0, 0, (float) LABEL_EDGES[1] + 2, false), null),
+                            WorldPlate.Placement.billboard(LABEL_SCALE_NEAR, LABEL_LIFT_NEAR, 0, (float) LABEL_EDGES[2] + 4, false), null),
                     WorldPlate.spawn(at, null, key, PlateLayout.layout(far, n -> Glyphs.get(n).width()),
-                            WorldPlate.Placement.billboard(LABEL_SCALE_FAR, 0, 0, (float) LABEL_EDGES[2] + 2, false), null)};
+                            WorldPlate.Placement.billboard(LABEL_SCALE_FAR, 0, 0, (float) LABEL_EDGES[3] + 4, false), null)};
             labels.put(s.def().id(), plates);
-            bands.register(new PlateBands.Entry(key, at, LABEL_EDGES, 0.5, plates, null));
+            Location floor = new Location(w, s.def().x() + 0.5, s.floorY() + 1, s.def().z() + 0.5);
+            bands.register(new PlateBands.Entry(key, floor, LABEL_EDGES, 0.5, plates, null).weight(2));
         }
     }
 

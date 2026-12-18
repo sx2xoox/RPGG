@@ -1,0 +1,102 @@
+# 메인 메뉴(/메뉴, 웅크리고 F) 타일. 형식: docs/modules/ui.md
+#   slot      0~44 (45·49·53과 기둥 메달 1·3·5·7은 메뉴 틀이 사용)
+#   model     resona: 아이템 모델 (팩에 없으면 fallback 아이템 표시)
+#   open      내장 화면 id | action:<접두사>[:<인자>] | command:<명령어>
+#   badge     attribute_points, skill_points, talent_points, constellation_points, reputation_rewards, mail_unread
+#   requires  이 모듈이 꺼져 있으면 숨김
+#   name/lore 생략 시 lang ui.hub.entry.<id>.name/.lore
+
+# ---- 성장 (1열)
+character:
+  slot: 10
+  model: gui/feature/character
+  fallback: player_head
+  open: character
+  badge: attribute_points
+equipment:
+  slot: 19
+  model: gui/feature/equipment
+  fallback: iron_chestplate
+  open: equipment
+skills:
+  slot: 28
+  model: gui/feature/skills
+  fallback: enchanted_book
+  open: skills
+  badge: skill_points
+talents:
+  slot: 37
+  model: gui/feature/talents
+  fallback: nether_star
+  open: talents
+  badge: talent_points
+
+# ---- 명성 (3열)
+constellation:
+  slot: 12
+  model: gui/feature/constellation
+  fallback: amethyst_cluster
+  open: action:constellation
+  badge: constellation_points
+season:
+  slot: 21
+  model: gui/feature/season
+  fallback: clock
+  open: action:season
+achievements:
+  slot: 30
+  model: gui/feature/achievements
+  fallback: gold_ingot
+  open: action:achievements
+reputation:
+  slot: 39
+  model: gui/feature/reputation
+  fallback: white_banner
+  open: action:reputation
+  badge: reputation_rewards
+
+# ---- 모험 (5열)
+journal:
+  slot: 14
+  model: gui/feature/journal
+  fallback: writable_book
+  open: journal
+codex:
+  slot: 23
+  model: gui/feature/codex
+  fallback: book
+  open: action:codex
+waystones:
+  slot: 32
+  model: gui/feature/waystones
+  fallback: lodestone
+  open: waystones
+market:
+  slot: 41
+  model: gui/feature/market
+  fallback: emerald
+  open: market
+
+# ---- 동료 (7열)
+party:
+  slot: 16
+  model: gui/feature/party
+  fallback: cake
+  open: command:파티
+  requires: social
+guild:
+  slot: 25
+  model: gui/feature/guild
+  fallback: white_banner
+  open: action:guild
+mail:
+  slot: 34
+  model: gui/feature/mail
+  fallback: paper
+  open: mail
+  badge: mail_unread
+bank:
+  slot: 43
+  model: gui/feature/bank
+  fallback: ender_chest
+  open: bank

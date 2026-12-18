@@ -33,6 +33,7 @@ public final class MenuService implements Listener {
     private final Map<UUID, Long> lastClick = new WeakHashMap<>();
 
     private final gg.resona.ui.screen.ScreenService screens;
+    private volatile java.util.function.ToDoubleFunction<Player> clickVolume = p -> 1.0;
 
     public MenuService(ResonaPlugin plugin) {
         this.plugin = plugin;
@@ -41,6 +42,25 @@ public final class MenuService implements Listener {
         plugin.getServer().getPluginManager().registerEvents(screens, plugin);
         plugin.services().register(gg.resona.ui.screen.ScreenService.class, screens);
         plugin.commands().register(gg.resona.ui.screen.ScreenPreview.command(), "RESONA 화면 미리보기 (관리자)", "rscreen");
+    }
+
+    /**
+     * Per-player volume factor (0..1) of the generic button click (the ui module's "UI sound volume" setting).
+     * {@code null} restores full volume.
+     */
+    public void clickVolume(java.util.function.ToDoubleFunction<Player> volume) {
+        this.clickVolume = volume == null ? p -> 1.0 : volume;
+    }
+
+    /** Volume factor (0..1) for UI cues of a player; modules scale their menu sounds with it. */
+    public float uiVolume(Player player) {
+        double v;
+        try {
+            v = clickVolume.applyAsDouble(player);
+        } catch (RuntimeException e) {
+            v = 1.0;
+        }
+        return (float) Math.clamp(Double.isFinite(v) ? v : 1.0, 0.0, 1.0);
     }
 
     /** The screen framework ({@code gg.resona.ui.screen}). */
@@ -65,7 +85,10 @@ public final class MenuService implements Listener {
             if (clicked == e.getView().getTopInventory()) {
                 Button b = menu.button(e.getSlot());
                 if (b != null && b.onClick() != null) {
-                    if (!b.silent()) player.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.35f, 1.4f));
+                    if (!b.silent()) {
+                        float vol = 0.35f * uiVolume(player);
+                        if (vol > 0) player.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, vol, 1.4f));
+                    }
                     b.onClick().accept(ctx);
                 }
             } else {

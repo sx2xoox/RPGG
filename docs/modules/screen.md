@@ -63,7 +63,9 @@ DialogueScreen.builder(player)
         .build().show();
 ```
 - 본문은 x 2..230, 첫 줄 위 22, 줄 간격 12. 7줄이 한 쪽. 마지막 쪽은 응답 수만큼 줄이 줄어든다(0–1개 7줄, 2개 5줄, 3개 4줄, 4개 2줄).
-  긴 글은 앞쪽부터 채우되, 쪽의 마지막 4–7줄 안에 문장 끝(. ? ! … 따옴표)이 있으면 그 줄에서 쪽을 끊어 문장이 두 쪽에 걸치지 않게 한다.
+  긴 글은 **문장 단위**로 쪽을 나눈다: 남은 글이 마지막 쪽에 안 들어가면, 다음 쪽은 7줄 안에 들어가는 가장 긴 "온전한 문장들"을 가져가고
+  (문장 끝 . ? ! … 따옴표 뒤 공백 — 줄 가운데여도 된다), 쪽마다 따로 줄을 바꾼다. 한 문장이 7줄보다 길 때만 줄 단위로 자른다.
+  머리띠 오른쪽의 쪽 수(1/3)는 잘리지 않는다 — 긴 역할 글이 먼저 줄어든다.
   빈 줄로 쪽을 시작하지 않는다. 마지막 쪽에 응답과 남은 줄을 둔다. 쪽 사이 이동은 맨 아래 줄 "계속 ▸".
 - 응답은 아래 줄부터 위로 쌓이는 선택지 판(`screen.option`, 줄 전체가 클릭 영역). 라벨은 x 28..165(한글 약 13자).
 - 초상은 48×48 글리프 `screen.portrait.<id>`(위 23, x -56)로 `resourcepack/glyphs/` 에 선언하면 자동으로 쓰인다.
@@ -229,7 +231,7 @@ confirm, cancel, close, slot_locked) 를 쓴다. 바닐라 재스킨: `container
 - 미리보기: `/rpgscreen <종류> [플레이어]` — `dialogue`(3쪽 긴 대화 + 초상 + 응답 4개: 1 짧은 대화, 2 목록, 3 글자 입력, 4 선택 알림),
   `dialogue_short`, `dialogue_end`, `choice`(7곳 2쪽, 고르면 이동 확인 → 취소 시 같은 쪽으로), `confirm`, `danger`, `input`, `input_full`(아이템을 들고 있으면 인벤토리 변형으로 열린다).
   입력한 글자는 `Placeholder.unparsed` 로만 채팅에 넣는다(MiniMessage 태그 주입 불가).
-- 단위 테스트: `plugin/src/test/java/gg/resona/ui/screen/TextLayoutTest.java` (폭 표, 줄바꿈, 말줄임, 쪽 나눔, 문장 끝 쪽 나눔),
+- 단위 테스트: `plugin/src/test/java/gg/resona/ui/screen/TextLayoutTest.java` (폭 표, 줄바꿈, 말줄임, 쪽 나눔, 문장 끝 쪽 나눔), `DialoguePagingTest.java` (문장 단위 대화 쪽 나눔),
   `.../text/JosaTest.java` (을/를, 으로/로).
 - 실제 클라이언트: `tools/client/scripts/screen_{a..e}_*.yml` (1280×720 GUI 2·3, 1920×1080 GUI 2·3·4, 계정 ScreenQAA..E — 새 계정이어야 한다).
   선택 → 목록 → 상세(더블 클릭, 무기, 툴팁, 넘기기) → 생성 확인(Escape, 뒤로, 더블 클릭) → 월드 → `/rpgscreen` 미리보기 전부 → `/rpgselect` → 삭제(잘못된 이름, 바른 이름).

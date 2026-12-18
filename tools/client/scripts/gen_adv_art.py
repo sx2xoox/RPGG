@@ -29,16 +29,24 @@ BAR = [37, 38, 39, 40, 41]
 NEW = ["lashing_snare", "tether", "cinch", "lightning_lash", "shock_burst", "finisher", "first_crack",
        "gust_cut", "counter_dance", "gale_flurry", "keep_time", "rhythm_cheer", "onrush", "twelve_fans"]
 
-# spec: (class, weapon, casts [(bar key, label, distance to the dummies, waits for the captures)])
+# spec: (class, weapon, casts [(bar key, label, distance to the dummies, aim framing, waits for the captures)])
+# aim framing: "dir" looks 25 degrees down the cast line (shapes are flattened, the camera rises to show the ground),
+# "enemy" looks at the middle dummy (the raycast needs it), "ground" looks at the dummies' feet (the ground point).
 SPECS = {
-    "binder": ("lasher", "whip_fields", [("1", "lashing_snare", 4, (0.25, 0.8)), ("2", "tether", 6, (0.4, 2.0)),
-                                         ("3", "cinch", 6, (0.3, 0.6)), ("4", "first_crack", 6, (0.6, 0.6, 0.6))]),
-    "thunderlash": ("lasher", "whip_fields", [("1", "lightning_lash", 7, (0.25, 0.7)), ("2", "shock_burst", 6, (0.25, 0.7)),
-                                              ("3", "finisher", 6, (0.25, 0.7))]),
-    "bladedancer": ("dancer", "war_fan_fields", [("1", "gust_cut", 4, (0.2, 0.6)), ("2", "counter_dance", 3, (0.3, 1.2)),
-                                                 ("3", "gale_flurry", 3, (0.25, 0.6)), ("4", "twelve_fans", 3, (0.8, 1.2, 1.5))]),
-    "rhythmist": ("dancer", "war_fan_fields", [("1", "keep_time", 4, (0.25, 0.7)), ("2", "rhythm_cheer", 4, (0.25, 0.7)),
-                                               ("3", "onrush", 9, (0.5, 0.6))]),
+    "binder": ("lasher", "whip_fields", [("1", "lashing_snare", 4, "dir", (0.15, 0.4)),
+                                         ("2", "tether", 6, "enemy", (0.3, 1.5)),
+                                         ("3", "cinch", 6, "ground", (0.3, 0.5, 0.5)),
+                                         ("4", "first_crack", 6, "dir", (0.55, 0.3, 0.5))]),
+    "thunderlash": ("lasher", "whip_fields", [("1", "lightning_lash", 7, "dir", (0.15, 0.4)),
+                                              ("2", "shock_burst", 6, "enemy", (0.15, 0.4)),
+                                              ("3", "finisher", 6, "dir", (0.15, 0.4))]),
+    "bladedancer": ("dancer", "war_fan_fields", [("1", "gust_cut", 4, "dir", (0.15, 0.4)),
+                                                 ("2", "counter_dance", 3, "dir", (0.3, 1.0)),
+                                                 ("3", "gale_flurry", 3, "enemy", (0.2, 0.5)),
+                                                 ("4", "twelve_fans", 3, "dir", (0.6, 0.8, 1.2))]),
+    "rhythmist": ("dancer", "war_fan_fields", [("1", "keep_time", 4, "dir", (0.2, 0.6)),
+                                               ("2", "rhythm_cheer", 4, "dir", (0.2, 0.6)),
+                                               ("3", "onrush", 9, "ground", (0.35, 0.5))]),
 }
 FX = [  # model, scale, x offset, z offset, y offset, yaw
     ("fx/ult/great_whip", 1.0, -3.5, 4, 1.6, 90),
@@ -87,16 +95,19 @@ def dummies_spawn():
     return out
 
 
-def stand(dist):
-    """Third person framing: player `dist` blocks in front of the middle dummy, facing it."""
-    return (f"execute as {{player}} run tp @s {PX} {PY} {PZ + 9 - dist} facing {PX} {PY + 1} {PZ + 9}")
+def stand(dist, aim="enemy"):
+    """Third person framing: player `dist` blocks in front of the middle dummy, facing it (see SPECS for `aim`)."""
+    if aim == "dir":
+        return f"execute as {{player}} run tp @s {PX} {PY} {PZ + 9 - dist} 0 25"
+    y = PY if aim == "ground" else PY + 1
+    return (f"execute as {{player}} run tp @s {PX} {PY} {PZ + 9 - dist} facing {PX} {y} {PZ + 9}")
 
 
 def fx_steps():
     return [{"server": [f"tp {{player}} {PX} {PY} {PZ - 2} 0 5", "kill @e[tag=adv_qa]"] + [display_cmd(*f) for f in FX]},
             {"wait": 3}, {"screenshot": "fx_front"},
             {"server": [f"tp {{player}} {PX + 8} {PY + 1} {PZ + 4} 90 5"]}, {"wait": 2}, {"screenshot": "fx_side"},
-            {"server": [f"tp {{player}} {PX} {PY + 6} {PZ - 1} 0 45"]}, {"wait": 2}, {"screenshot": "fx_above"},
+            {"server": [f"tp {{player}} {PX + 0.5} {PY + 5} {PZ + 4} 0 90"]}, {"wait": 2}, {"screenshot": "fx_above"},
             {"server": ["kill @e[tag=adv_qa]"]}]
 
 
@@ -131,12 +142,13 @@ def spec_steps(spec):
     steps += hover(BAR[0], f"{spec}_bar1_tip")
     steps += [{"key": "Escape"}, {"wait": 1}, {"key": "1"}, {"wait": 0.6}, {"key": "f"}, {"wait": 1.5},
               {"screenshot": f"{spec}_stance_hud"}, {"key": "F5"}, {"wait": 0.8}]
-    for key, label, dist, waits in casts:
-        steps += [{"server": [stand(dist), "rpgclass cooldowns {player}", "rpgcombat heal {player}"]}, {"wait": 1.2},
+    for key, label, dist, aim, waits in casts:
+        # gaps stay well under stance.auto-exit-seconds (6 s idle leaves the stance)
+        steps += [{"server": [stand(dist, aim), "rpgclass cooldowns {player}", "rpgcombat heal {player}"]}, {"wait": 0.8},
                   {"key": key}]
         for k, w in enumerate(waits):
             steps += [{"wait": w}, {"screenshot": f"{spec}_cast_{label}_{k}"}]
-        steps += [{"wait": 2.0}]
+        steps += [{"wait": 0.6}]
     steps += [{"key": "F5"}, {"key": "F5"}, {"wait": 0.5}, {"screenshot": f"{spec}_after_casts_hud"},
               {"key": "f"}, {"wait": 0.5}]
     # talents and spec screens (out of combat)
@@ -149,7 +161,7 @@ def variant_steps():
     """Ultimates with the second weapon family: chain sickle (great_sickle), twin fans (guard_fan on the aimed spot)."""
     return [
         {"server": ["rpgclass setclass {player} lasher", "rpgclass setlevel {player} 90", "rpgclass setspec {player} binder",
-                    "clear {player}", "rpgitem give {player} chain_sickle_fields 90", stand(4),
+                    "clear {player}", "rpgitem give {player} chain_sickle_fields 90", stand(4, "dir"),
                     "rpgcombat heal {player}"]},
         {"wait": 1}, {"key": "1"}, {"wait": 0.4}, {"key": "F5"}, {"wait": 0.6},
         {"server": ["rpgclass castskill {player} first_crack"]},
@@ -168,7 +180,7 @@ def variant_steps():
     ]
 
 
-def script(user, specs=None, fx=True, variants=True):
+def script(user, specs=None, fx=True, variants=True, tag="g2"):
     steps = [
         {"wait_join": 300}, {"wait": 8}, {"screenshot": "select"},
         {"click": {"button": "left", "x": 533, "y": 227}}, {"wait": 3},
@@ -176,6 +188,8 @@ def script(user, specs=None, fx=True, variants=True):
         {"click": {"button": "left", "x": 532, "y": 190}}, {"wait": 3},
         {"click": {"button": "left", "x": 641, "y": 371}}, {"wait": 3},
         {"click": {"button": "left", "x": 569, "y": 371}}, {"wait": 6},
+        # the first-landing tutorial dialog would hold the screen and freeze movement
+        {"server": ["rpgtutorial skip {player}"]}, {"wait": 2}, {"key": "Escape"}, {"wait": 2},
         {"server": ["gamerule spawn_mobs false", "gamerule fall_damage false",
                     "forceload add 5976 5976 6040 6040", "fill 5976 99 5976 6040 99 6040 grass_block",
                     "fill 5976 100 5976 6040 106 6040 air", "fill 5976 107 5976 6040 113 6040 air",
@@ -196,7 +210,7 @@ def script(user, specs=None, fx=True, variants=True):
         "clear {player}", "fill 5976 99 5976 6040 99 6040 air", "gamerule advance_time true", "gamerule fall_damage true",
         "gamerule spawn_mobs true", "forceload remove 5976 5976 6040 6040"]}]
     return {
-        "name": "followup/advanced/art/g2" if not specs else "followup/advanced/art/adhoc_g2",
+        "name": f"followup/advanced/art/{tag}",
         "client": {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 4,
                    "lang": "ko_kr", "username": user},
         "server": {"op": True},
@@ -212,11 +226,13 @@ def main(argv=None):
     ap.add_argument("--specs", nargs="*")
     ap.add_argument("--no-fx", action="store_true")
     ap.add_argument("--no-variants", action="store_true")
+    ap.add_argument("--tag", help="run name: screens under followup/advanced/art/<tag>, script adv_art_<tag>.yml")
     a = ap.parse_args(argv)
-    name = "adv_art_adhoc_g2.yml" if a.specs else "adv_art_g2.yml"
+    tag = a.tag or ("adhoc_g2" if a.specs else "g2")
+    name = f"adv_art_{tag}.yml"
     head = ("# GENERATED by tools/client/scripts/gen_adv_art.py - lasher / dancer advanced-kit art in-game QA. "
             "Do not edit by hand.\n")
-    body = script(a.user, a.specs, not a.no_fx, not a.no_variants)
+    body = script(a.user, a.specs, not a.no_fx, not a.no_variants, tag)
     (HERE / name).write_text(head + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=200), encoding="utf-8")
     print((HERE / name).relative_to(ROOT))
 

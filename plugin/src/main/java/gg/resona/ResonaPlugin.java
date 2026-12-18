@@ -117,7 +117,8 @@ public final class ResonaPlugin extends JavaPlugin {
         long errors = content.loadAll();
         reportContent(errors);
         commands.install(this);
-        Bukkit.getScheduler().runTaskTimer(this, new ResourceTicker(this, sessions), 1L, 1L);
+        Bukkit.getScheduler().runTaskTimer(this,
+                gg.resona.core.perf.TaskTimings.wrap("core", "resource_ticker", 5_000, new ResourceTicker(this, sessions)), 1L, 1L);
 
         getLogger().info(String.format("Resona enabled: %d modules in %d ms", enabled.size(),
                 TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)));
@@ -204,6 +205,11 @@ public final class ResonaPlugin extends JavaPlugin {
 
     public List<RpgModule> enabledModules() {
         return List.copyOf(enabled);
+    }
+
+    /** Ids of every module in enable order, including ones disabled by config or failed to enable. */
+    public List<String> moduleIds() {
+        return modules.stream().map(RpgModule::id).toList();
     }
 
     /**

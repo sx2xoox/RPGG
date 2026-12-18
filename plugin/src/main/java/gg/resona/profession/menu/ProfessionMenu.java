@@ -80,7 +80,7 @@ public final class ProfessionMenu extends Menu {
             if (back != null) back.run();
             else viewer.closeInventory();
         }));
-        set(INFO, Button.display(Ui.icon("gui/info", Material.BOOK, Ui.line("profession.menu.summary.name"),
+        set(INFO, Button.display(Ui.icon("gui/equipment_stats", Material.BOOK, Ui.line("profession.menu.summary.name"),
                 Ui.lines("profession.menu.summary.lore", Text.ph("total", total), Text.ph("max", XpCurve.MAX_LEVEL * Profession.VALUES.length)))));
         set(HELP, Button.display(Ui.icon("gui/info", Material.WRITABLE_BOOK, Ui.line("profession.menu.help.name"), Ui.lines("profession.menu.help.lore"))));
     }

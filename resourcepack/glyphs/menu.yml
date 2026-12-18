@@ -37,3 +37,4 @@ glyphs:
   menu.bg.waystones: {gen: menu/waystones}
   menu.bg.settings: {gen: menu/settings}
   menu.bg.trade: {gen: menu/trade}
+  menu.bg.professions: {gen: menu/professions}

@@ -38,6 +38,7 @@ public final class Database {
     private HikariDataSource pool;
     private Connection sqlite;
     private ExecutorService executor;
+    private final AtomicInteger pending = new AtomicInteger();
 
     public Database(ResonaPlugin plugin) {
         this.plugin = plugin;
@@ -141,15 +142,28 @@ public final class Database {
     /** Runs on the DB executor. Never call {@code join()} on the result from the main thread. */
     public <T> CompletableFuture<T> async(SqlFunction<T> fn) {
         CompletableFuture<T> f = new CompletableFuture<>();
-        executor.execute(() -> {
-            try {
-                f.complete(withConnection(fn));
-            } catch (Throwable t) {
-                plugin.getLogger().log(Level.SEVERE, "Database task failed", t);
-                f.completeExceptionally(t);
-            }
-        });
+        pending.incrementAndGet();
+        try {
+            executor.execute(() -> {
+                try {
+                    f.complete(withConnection(fn));
+                } catch (Throwable t) {
+                    plugin.getLogger().log(Level.SEVERE, "Database task failed", t);
+                    f.completeExceptionally(t);
+                } finally {
+                    pending.decrementAndGet();
+                }
+            });
+        } catch (RuntimeException e) {
+            pending.decrementAndGet();
+            throw e;
+        }
         return f;
+    }
+
+    /** Queued or running {@link #async}/{@link #transaction} tasks (status display; approximate). */
+    public int pendingTasks() {
+        return pending.get();
     }
 
     /** Runs in a transaction on the DB executor; rolled back on any exception. */

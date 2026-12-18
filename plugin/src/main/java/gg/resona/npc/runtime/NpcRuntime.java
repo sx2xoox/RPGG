@@ -339,7 +339,7 @@ public final class NpcRuntime implements Listener {
             b.replace(h.bandKey(), h.plates);
         } else {
             b.register(new PlateBands.Entry(h.bandKey(), h.entity.getLocation(), config.bandEdges(), config.plateHysteresis(),
-                    h.plates, (p, from, to) -> bandListener.changed(p, h, from, to)));
+                    h.plates, (p, from, to) -> bandListener.changed(p, h, from, to)).weight(2));
         }
     }
 

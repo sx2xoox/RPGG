@@ -67,6 +67,13 @@ public final class DataContainer {
         dirty = true;
     }
 
+    /** Ids of the sections in this document (decoded or raw), sorted. Read-only; does not decode anything. */
+    public java.util.SortedSet<String> sectionIds() {
+        java.util.TreeSet<String> out = new java.util.TreeSet<>(raw.keySet());
+        out.addAll(decoded.keySet());
+        return out;
+    }
+
     public void markDirty() {
         dirty = true;
     }

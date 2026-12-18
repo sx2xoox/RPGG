@@ -4,6 +4,7 @@
 #   plate.gem.*           ascent 15  7x7 gem, centre on the plate's brass trim (plate row 0)
 #   plate.icon.*          ascent  7  NPC role icon centred on the name row (heading_5 glyph tops at line top - 1)
 #   plate.icon.*@role     ascent -9  same icon on the role row (body_22 glyph tops at line top + 16)
+#   plate.pointer.*       ascent -6  9x5 kind tag under the short plate's bottom rim (row 18); @tall ascent -21 (row 33)
 font: plate
 glyphs:
   plate.tall.left: {gen: plate/tall_left, ascent: 12, preview_group: plate.tall}
@@ -51,3 +52,9 @@ glyphs:
   plate.icon.trainer: {sprite: icon/ui/npc_trainer, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
   plate.icon.rift: {sprite: icon/ui/npc_rift, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
   plate.icon.guard: {sprite: icon/ui/npc_guard, ascent: 7, variants: {role: {ascent: -9}}, preview_group: plate.icon}
+  plate.pointer.merchant: {gen: plate/pointer_merchant, ascent: -6, variants: {tall: {ascent: -21}}, preview_group: plate.pointer}
+  plate.pointer.facility: {gen: plate/pointer_facility, ascent: -6, variants: {tall: {ascent: -21}}, preview_group: plate.pointer}
+  plate.pointer.trainer: {gen: plate/pointer_trainer, ascent: -6, variants: {tall: {ascent: -21}}, preview_group: plate.pointer}
+  plate.pointer.rift: {gen: plate/pointer_rift, ascent: -6, variants: {tall: {ascent: -21}}, preview_group: plate.pointer}
+  plate.pointer.guard: {gen: plate/pointer_guard, ascent: -6, variants: {tall: {ascent: -21}}, preview_group: plate.pointer}
+  plate.pointer.resident: {gen: plate/pointer_resident, ascent: -6, variants: {tall: {ascent: -21}}, preview_group: plate.pointer}

@@ -27,10 +27,38 @@ public record NpcConfig(long interactCooldownMs, double maxDistance, double look
     public record Band(String name, double to, float plateScale, float markerScale, float markerGap) {
     }
 
-    /** Per-NPC plate fixes for stalls and eaves (§4.5). {@code bands} = band names shown, null = all. */
-    public record PlateOverride(float forward, List<String> bands) {
+    /**
+     * Where one band's plate sits for one NPC (§4.5).
+     *
+     * @param forward toward the camera (billboard z), blocks
+     * @param lift    added to {@code nameplate.height}: the plate's bottom edge rises this much
+     * @param scale   multiplies the band's plate scale (compensates a large {@code forward}, which brings the plate closer)
+     * @param ahead   when above 0 the plate does not ride the NPC: it hangs this far in front of the NPC (along the
+     *                NPC's facing, horizontally), like a sign under a stall awning
+     * @param top     with {@code ahead}: height of the plate's top edge above the NPC's feet
+     */
+    public record BandPlacement(float forward, float lift, float scale, float ahead, float top) {
+        public boolean sign() {
+            return ahead > 0;
+        }
+    }
+
+    /**
+     * Per-NPC plate fixes for stalls and eaves (§4.5). {@code bands} = band names shown, null = all;
+     * {@code placements} = per-band placement, a band missing there uses {@code forward} alone.
+     */
+    public record PlateOverride(float forward, List<String> bands, Map<String, BandPlacement> placements) {
+        public PlateOverride {
+            placements = placements == null ? Map.of() : Map.copyOf(placements);
+        }
+
         public boolean shows(String band) {
             return bands == null || bands.contains(band);
+        }
+
+        public BandPlacement placement(String band) {
+            BandPlacement p = placements.get(band);
+            return p != null ? p : new BandPlacement(forward, 0, 1, 0, 0);
         }
     }
 
@@ -52,7 +80,7 @@ public record NpcConfig(long interactCooldownMs, double maxDistance, double look
         return plateOverrides.getOrDefault(npcId, NO_OVERRIDE);
     }
 
-    private static final PlateOverride NO_OVERRIDE = new PlateOverride(0, null);
+    private static final PlateOverride NO_OVERRIDE = new PlateOverride(0, null, Map.of());
 
     public static NpcConfig load(YamlConfiguration y) {
         return new NpcConfig(
@@ -66,7 +94,7 @@ public record NpcConfig(long interactCooldownMs, double maxDistance, double look
                 Math.clamp(y.getDouble("nameplate.height", 0.22), -1, 2),
                 Math.clamp(y.getDouble("nameplate.hysteresis", 0.5), 0, 4),
                 bands(y.getMapList("nameplate.bands")),
-                overrides(section(y, "nameplate.npc")),
+                overrides(section(y, "nameplate.npc"), section(y, "nameplate.profiles")),
                 Math.clamp(y.getDouble("markers.range", 48), 8, 128),
                 y.getBoolean("markers.bob", true),
                 Math.clamp(y.getInt("respawn.check-interval-ticks", 20), 5, 1200),
@@ -102,16 +130,39 @@ public record NpcConfig(long interactCooldownMs, double maxDistance, double look
         return y.getDefaults() == null ? null : y.getDefaults().getConfigurationSection(path);
     }
 
-    private static Map<String, PlateOverride> overrides(ConfigurationSection s) {
+    /**
+     * {@code nameplate.npc.<id>}: {@code profile} (a {@code nameplate.profiles} entry the NPC starts from), then its own
+     * {@code forward}, {@code bands} and per-band maps ({@code A: {forward, lift, scale, ahead, top}}) on top.
+     */
+    private static Map<String, PlateOverride> overrides(ConfigurationSection s, ConfigurationSection profiles) {
         if (s == null) return Map.of();
         Map<String, PlateOverride> out = new HashMap<>();
         for (String id : s.getKeys(false)) {
             ConfigurationSection o = s.getConfigurationSection(id);
             if (o == null) continue;
-            List<String> bands = o.isList("bands")
-                    ? o.getStringList("bands").stream().map(b -> b.toUpperCase(Locale.ROOT)).toList() : null;
-            out.put(id, new PlateOverride((float) Math.clamp(o.getDouble("forward", 0), -2, 2), bands));
+            String profile = o.getString("profile");
+            ConfigurationSection base = profile == null || profiles == null ? null : profiles.getConfigurationSection(profile);
+            PlateOverride from = base == null ? NO_OVERRIDE : override(base, NO_OVERRIDE);
+            out.put(id, override(o, from));
         }
         return Map.copyOf(out);
+    }
+
+    private static PlateOverride override(ConfigurationSection o, PlateOverride from) {
+        float forward = o.contains("forward") ? (float) Math.clamp(o.getDouble("forward", 0), -2, 4) : from.forward();
+        List<String> bands = o.isList("bands")
+                ? o.getStringList("bands").stream().map(b -> b.toUpperCase(Locale.ROOT)).toList() : from.bands();
+        Map<String, BandPlacement> placements = new HashMap<>(from.placements());
+        for (String key : o.getKeys(false)) {
+            ConfigurationSection b = o.getConfigurationSection(key);
+            if (b == null) continue;
+            placements.put(key.toUpperCase(Locale.ROOT), new BandPlacement(
+                    (float) Math.clamp(b.getDouble("forward", forward), -2, 4),
+                    (float) Math.clamp(b.getDouble("lift", 0), -1, 2),
+                    (float) Math.clamp(b.getDouble("scale", 1), 0.25, 2),
+                    (float) Math.clamp(b.getDouble("ahead", 0), 0, 6),
+                    (float) Math.clamp(b.getDouble("top", 2.9), 0, 6)));
+        }
+        return new PlateOverride(forward, bands, placements);
     }
 }

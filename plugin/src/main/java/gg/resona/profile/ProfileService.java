@@ -243,6 +243,11 @@ public final class ProfileService implements Listener {
         return queueSave(s.uuid(), snapshot(s.character()));
     }
 
+    /** Immediate async save of the account document (settings, account-wide progress). */
+    public void saveAccountNow(PlayerSession s) {
+        saveAccount(s.account());
+    }
+
     // ------------------------------------------------------------------ internals
 
     private void attach(PlayerSession s, CharacterRecord rec, boolean firstTime) {

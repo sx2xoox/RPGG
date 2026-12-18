@@ -18,6 +18,11 @@ Light comes from the top-left: brass trim lit at the left end and shaded toward 
 row under the trim, ink side rims, a darker bottom rim. Corners are cut (1 px) so the silhouette reads as a
 small enamel sign, not a box. Gems are 3x3 faceted diamonds riding the trim over each end; a gem whose colour
 is close to the trim (brass/gold kinds) gets an ink ring so it separates from the brass.
+
+NPC and training-dummy plates also hang a pointer under the middle of the bottom rim: a 9x5 enamel tag in the
+kind colour that points down at its owner (front layer, ``plate.pointer.<kind>`` short / ``@tall``). It gives the
+plate a tag silhouette instead of a bare bar, carries the kind colour at C/D distances where the gems are a few
+pixels and the role row is gone, and tells which head a plate belongs to where NPCs stand close together.
 """
 from __future__ import annotations
 
@@ -54,6 +59,10 @@ GEMS = {
 for _r in ("common", "uncommon", "rare", "epic", "legendary", "mythic", "set"):
     GEMS[f"rarity_{_r}"] = (f"{_r}.3", f"{_r}.2", f"{_r}.1", None)
 GEMS["rarity_legendary"] = ("legendary.3", "legendary.2", "legendary.1", "ink.1")
+
+# pointer: the NPC kinds and the training dummy (guard); same ramps as the gems
+POINTERS = ("merchant", "facility", "trainer", "rift", "guard", "resident")
+POINTER_W, POINTER_H = 9, 5
 
 GEM_SIZE = 7           # canvas 7x7: 5x5 faceted diamond in a 1 px ink ring
 GEM_ASCENT = 15        # canvas top = line top - 8 -> gem centre on plate row 0 (the trim)
@@ -125,6 +134,27 @@ def gem(pal, name) -> Image.Image:
     return cv.image()
 
 
+def pointer(pal, name) -> Image.Image:
+    """Downward enamel tag under the plate's bottom rim, 9x5: ink outline, lit left facet, shaded right facet,
+    a parchment glint on the lit side. Row 0 sits right under the rim, so the tag reads as part of the plate."""
+    light, base, shade, _ring = GEMS[name]
+    i, L, B, S = "ink.1", light, base, shade
+    rows = [
+        [i, L, L, L, B, B, S, S, i],
+        [None, i, L, L, B, S, S, i, None],
+        [None, None, i, L, B, S, i, None, None],
+        [None, None, None, i, S, i, None, None, None],
+        [None, None, None, None, i, None, None, None, None],
+    ]
+    cv = Canvas(POINTER_W, POINTER_H, pal)
+    for y, row in enumerate(rows):
+        for x, ref in enumerate(row):
+            if ref:
+                cv.px(x, y, ref)
+    cv.px(2, 0, "parch.5")
+    return cv.image()
+
+
 def images(pal) -> dict[str, Image.Image]:
     out = {}
     for size, h in HEIGHTS.items():
@@ -134,6 +164,8 @@ def images(pal) -> dict[str, Image.Image]:
             out[f"plate/{size}_run_{n}"] = run(pal, h, n)
     for g in GEMS:
         out[f"plate/gem_{g}"] = gem(pal, g)
+    for k in POINTERS:
+        out[f"plate/pointer_{k}"] = pointer(pal, k)
     return out
 
 
@@ -143,10 +175,11 @@ def generate(ctx):
 
 
 # --------------------------------------------------------------------------- preview mock
-def mock_plate(pal, width: int, size: str, gem_name: str) -> Image.Image:
-    """Assembles a plate exactly like gg.resona.ui.world.PlateLayout (back layer + gems), for previews."""
+def mock_plate(pal, width: int, size: str, gem_name: str, with_pointer: bool = False) -> Image.Image:
+    """Assembles a plate exactly like gg.resona.ui.world.PlateLayout (back layer + gems, optional pointer), for
+    previews."""
     h = HEIGHTS[size]
-    cv = Canvas(width, h + 3, pal)
+    cv = Canvas(width, h + 3 + POINTER_H, pal)
     imgs = images(pal)
     cv.paste(imgs[f"plate/{size}_left"], 0, 3)
     x, rem = CAP, width - 2 * CAP
@@ -159,4 +192,6 @@ def mock_plate(pal, width: int, size: str, gem_name: str) -> Image.Image:
     g = imgs[f"plate/gem_{gem_name}"]
     cv.paste(g, GEM_X, 0)
     cv.paste(g, width - GEM_X - GEM_SIZE, 0)
+    if with_pointer and gem_name in POINTERS:
+        cv.paste(imgs[f"plate/pointer_{gem_name}"], (width - POINTER_W) // 2, 3 + h)
     return cv.image()

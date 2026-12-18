@@ -62,7 +62,7 @@ public final class DialogueScreen extends Screen {
         this.portrait = b.portrait;
         this.responses = List.copyOf(b.responses);
         this.onClose = b.onClose;
-        this.pages = paginate(wrap(b.text == null ? Component.empty() : b.text, BODY_WIDTH), responses.size());
+        this.pages = paginate(spans(b.text == null ? Component.empty() : b.text), fonts.body(), BODY_WIDTH, responses.size());
     }
 
     public static Builder builder(Player viewer) {
@@ -173,6 +173,62 @@ public final class DialogueScreen extends Screen {
         return out;
     }
 
+    /**
+     * Sentence-aware paging: while the text does not fit the last page, the next page takes the longest run
+     * of whole sentences that fits {@link #FULL_PAGE} lines (a sentence may end mid-line, so each page is
+     * wrapped on its own). Only a single sentence longer than a page falls back to the line cut of
+     * {@link #paginate(List, int)}.
+     */
+    static List<List<TextLayout.Line>> paginate(List<Span> text, gg.resona.ui.screen.text.FontMetrics.Face face,
+                                                int width, int responses) {
+        int cap = finalCapacity(responses);
+        List<List<TextLayout.Line>> out = new ArrayList<>();
+        List<Span> rest = stripLeading(text);
+        while (true) {
+            List<TextLayout.Line> lines = TextLayout.wrap(rest, face, width);
+            if (lines.size() <= cap) {
+                out.add(List.copyOf(lines));
+                return out;
+            }
+            String plain = Span.plain(rest);
+            List<TextLayout.Line> best = null;
+            int bestEnd = -1;
+            for (int k = 0; k < plain.length() - 1; k++) {
+                if (SENTENCE_END.indexOf(plain.charAt(k)) < 0 || !Character.isWhitespace(plain.charAt(k + 1))) continue;
+                if (plain.substring(k + 1).isBlank()) break;
+                List<TextLayout.Line> head = TextLayout.wrap(slice(rest, 0, k + 1), face, width);
+                if (head.size() > FULL_PAGE) break;
+                best = head;
+                bestEnd = k + 1;
+            }
+            if (best == null || best.size() < 2) {
+                out.addAll(paginate(lines, responses));
+                return out;
+            }
+            out.add(List.copyOf(best));
+            rest = stripLeading(slice(rest, bestEnd, plain.length()));
+        }
+    }
+
+    /** The characters [from, to) of a span list, styles kept. */
+    static List<Span> slice(List<Span> spans, int from, int to) {
+        List<Span> out = new ArrayList<>();
+        int pos = 0;
+        for (Span sp : spans) {
+            int a = Math.max(from, pos), z = Math.min(to, pos + sp.text().length());
+            if (a < z) out.add(sp.with(sp.text().substring(a - pos, z - pos)));
+            pos += sp.text().length();
+        }
+        return out;
+    }
+
+    private static List<Span> stripLeading(List<Span> spans) {
+        String plain = Span.plain(spans);
+        int i = 0;
+        while (i < plain.length() && Character.isWhitespace(plain.charAt(i))) i++;
+        return i == 0 ? spans : slice(spans, i, plain.length());
+    }
+
     public int pages() {
         return pages.size();
     }
@@ -189,12 +245,21 @@ public final class DialogueScreen extends Screen {
                     TextLayout.fit(Span.of(speaker, gg.resona.core.text.Palette.PRIMARY), fonts.heading(), Art.SPEAKER_TEXT_WIDTH),
                     Canvas.Align.LEFT);
         }
-        Component right = role;
+        // The page count is never clipped: a long role is shortened first.
+        TextLayout.Line right = role == null ? null : fit(role, 120);
         if (pages.size() > 1) {
             Component pg = Messages.get("ui.screen.page", Text.ph("page", page + 1), Text.ph("pages", pages.size()));
-            right = right == null ? pg : right.append(Messages.get("ui.screen.separator")).append(pg);
+            if (role != null) pg = Messages.get("ui.screen.separator").append(pg);
+            TextLayout.Line pgLine = fit(pg, 120);
+            if (role == null) right = pgLine;
+            else {
+                TextLayout.Line r = fit(role, Math.max(0, 120 - pgLine.width()));
+                List<Span> both = new ArrayList<>(r.spans());
+                both.addAll(pgLine.spans());
+                right = new TextLayout.Line(both, r.width() + pgLine.width());
+            }
         }
-        if (right != null) c.text(fonts.body(), Grid.HEAD_SMALL_TOP, Grid.TEXT_RIGHT, fit(right, 120), Canvas.Align.RIGHT);
+        if (right != null) c.text(fonts.body(), Grid.HEAD_SMALL_TOP, Grid.TEXT_RIGHT, right, Canvas.Align.RIGHT);
 
         c.glyph(Art.PORTRAIT_FRAME, Art.PORTRAIT_X);
         String pg = portrait != null && gg.resona.core.text.Glyphs.has(Art.portrait(portrait)) ? Art.portrait(portrait) : Art.PORTRAIT_UNKNOWN;

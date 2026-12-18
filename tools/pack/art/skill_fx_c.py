@@ -19,7 +19,8 @@ The show grows from `scale` to `end_scale`, rises by `rise` and turns `spin` deg
     fx/ult/great_whip    금 가는 소리 (first_crack, whip): a giant leather lash cracked from over the caster's head,
                          arching forward and down, lightning coiled round its outer half, a white-yellow crack star at
                          its tip. Built in the YZ plane (the forward line), square cross-section so it reads as a cord
-                         from behind as well as from the side.
+                         from behind as well as from the side. No handle (it blocked the third-person camera); the
+                         FIXED transform moves the plane 4 px right and turns it 12.5 degrees in, tip on the centre line.
     fx/ult/great_sickle  금 가는 소리 (first_crack, chain sickle): a chain-sickle whirled flat overhead - chain from the
                          centre to a crescent blade with a lightning edge, a translucent whirl band trailing 240 degrees
                          behind the blade, so the two turns read as a spinning disc.
@@ -55,9 +56,9 @@ def all_faces(fn):
     return {d: fn for d in DIRS}
 
 
-def disp(fixed_rot=(0, 0, 0), gui_rot=(30, 225, 0), gui_scale=0.5):
+def disp(fixed_rot=(0, 0, 0), gui_rot=(30, 225, 0), gui_scale=0.5, fixed_move=(0, 0, 0)):
     return {
-        "fixed": {"rotation": list(fixed_rot), "translation": [0, 0, 0], "scale": [1, 1, 1]},
+        "fixed": {"rotation": list(fixed_rot), "translation": list(fixed_move), "scale": [1, 1, 1]},
         "gui": {"rotation": list(gui_rot), "translation": [0, 0, 0], "scale": [gui_scale] * 3},
         "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.25] * 3},
     }
@@ -94,18 +95,16 @@ def star_painter(n, core="physical.2", mid="lightning.2", ray="lightning.1", ray
 def great_whip():
     m = Model("great_whip")
     leather = ["leather.0", "leather.1", "leather.2", "leather.3"]
-    gold = ["gold.1", "gold.2", "gold.3", "gold.4"]
-    # handle over the caster's head, tilted forward; gold collar and pommel
+    # No handle: a giant grip at the caster's anchor stood between the third-person camera and the line. The lash
+    # comes out of the air over the caster's right shoulder (thin, swelling, then tapering to the tip) - see disp().
     Z = 4.0   # whole whip shifted back so the crack star stays inside the -16..32 element bounds
-    seg_box(m, (13.5 + Z, 1.5), (11.2 + Z, 8.5), 2.2, ["leather.1", "leather.2", "leather.3"], name="grip", over=0)
-    seg_box(m, (13.9 + Z, 0.2), (13.5 + Z, 1.6), 3.0, gold, name="pommel", over=0)
-    seg_box(m, (11.1 + Z, 8.4), (10.6 + Z, 9.9), 2.8, gold, name="collar", over=0)
     # the lash: up over the head, then forward and down to the cracking tip
     path = catmull([(z + Z, y) for z, y in [(10.6, 9.9), (8.5, 13.6), (4.5, 16.4), (-0.5, 16.6), (-5.2, 14.2),
                                              (-8.8, 9.6), (-11.4, 3.8), (-13.2, -2.0), (-14.0, -6.0)]], step=2.0)
     n = len(path) - 1
     for i in range(n):
-        t = 2.0 - 1.3 * i / max(1, n - 1)
+        u = i / max(1, n - 1)
+        t = 0.7 + 1.5 * u / 0.2 if u < 0.2 else 2.2 - 1.5 * (u - 0.2) / 0.8
         seg_box(m, path[i], path[i + 1], t, leather, name=f"lash_{i}", over=0.3)
     # lightning coiled round the outer half: short glowing segments zig-zagging across the lash
     for i in range(n // 2, n):
@@ -133,7 +132,9 @@ def great_whip():
           shade=False, name="star_yz")
     m.add((8 - h, cy, cz - h), (8 + h, cy, cz + h), None, faces={"up": star, "down": star}, emission=15,
           shade=False, name="star_xz")
-    m.display = disp(gui_rot=(0, 90, 0), gui_scale=0.4)
+    # The lash plane sits 4 px right of the caster and turns 12.5 degrees in, so the tip (18 px ahead of the origin)
+    # still lands on the centre line while the caster's own camera sees the arc curve instead of an edge-on pillar.
+    m.display = disp(fixed_rot=(0, 12.5, 0), fixed_move=(4, 0, 0), gui_rot=(0, 90, 0), gui_scale=0.4)
     return m, ("First Crack (whip) - a giant leather lash cracked from overhead, arching forward and down, lightning "
                "coiled round its outer half, a white-yellow crack star at the tip.")
 
@@ -166,14 +167,22 @@ def great_sickle():
     Y = 8.0
     # hand knot at the centre: a steel ring the chain runs from
     m.add((7, Y - 0.8, 7), (9, Y + 0.8, 9), steel, name="swivel")
-    # chain links out along -Z (forward at spawn), alternating flat / upright
+    # chain links out along -Z (forward at spawn), alternating flat / upright; each link is an open ring (two rails
+    # and two caps) - solid link boxes read as a row of bricks at the show's 3-4x scale
     z = 6.6
     i = 0
     while z > -5.4:
-        if i % 2 == 0:
-            m.add((7.2, Y - 0.35, z - 1.6), (8.8, Y + 0.35, z), steel, name=f"link_{i}")
-        else:
-            m.add((7.65, Y - 0.8, z - 1.6), (8.35, Y + 0.8, z), steel, name=f"link_{i}")
+        z0, z1 = z - 1.7, z
+        if i % 2 == 0:      # flat link, ring in the XZ plane
+            for x0, x1 in ((7.3, 7.7), (8.3, 8.7)):
+                m.add((x0, Y - 0.2, z0), (x1, Y + 0.2, z1), steel, name=f"link_{i}_rail")
+            for c0, c1 in ((z0, z0 + 0.4), (z1 - 0.4, z1)):
+                m.add((7.7, Y - 0.2, c0), (8.3, Y + 0.2, c1), steel, name=f"link_{i}_cap")
+        else:               # upright link, ring in the YZ plane
+            for y0, y1 in ((Y - 0.7, Y - 0.3), (Y + 0.3, Y + 0.7)):
+                m.add((7.8, y0, z0), (8.2, y1, z1), steel, name=f"link_{i}_rail")
+            for c0, c1 in ((z0, z0 + 0.4), (z1 - 0.4, z1)):
+                m.add((7.8, Y - 0.3, c0), (8.2, Y + 0.3, c1), steel, name=f"link_{i}_cap")
         z -= 1.45
         i += 1
     # sickle: socket, then a crescent blade sweeping to +X (the side the whirl turns toward)

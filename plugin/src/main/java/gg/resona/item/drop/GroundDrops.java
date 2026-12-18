@@ -201,18 +201,50 @@ public final class GroundDrops implements Listener {
 
     /**
      * Name plate over a dropped item (docs/modules/npc_presentation.md §5): one short glyph plate with rarity gems and the
-     * item name in the body font and its rarity colour, 0.75x, visible within 16 blocks.
+     * item name in the body font and its own colour, 0.75x, visible within 16 blocks. Set items take the set gem, so the
+     * gems match the set-coloured name (a set item's rarity is still legendary or higher).
+     * <p>
+     * Labels of drops lying close together stack: a label rises one tier above every label within
+     * {@link #LABEL_STACK_RADIUS} blocks, so two drops in a line never hide each other's names (critic1/g2b/39).
      */
     private WorldPlate spawnLabel(Item item, ItemStack stack, Rarity rarity) {
         Component name = stack.getData(DataComponentTypes.ITEM_NAME);
         if (name == null || !WorldPlate.available()) return null;
         FontMetrics fm = FontMetrics.bundled();
-        String gem = PlateStyle.rarityGem(rarity.id());
+        boolean set = items.read(stack).map(RpgItemView::isSetItem).orElse(false);
+        String gem = PlateStyle.rarityGem(set ? "set" : rarity.id());
         PlateLayout.Spec spec = new PlateLayout.Spec(PlateStyle.Size.SHORT,
                 PlateLayout.Row.body(fm, Span.of(name, rarity.color())), null, Glyphs.has(gem) ? gem : null, 0);
         PlateLayout.Result r = PlateLayout.layout(spec, n -> Glyphs.get(n).width());
+        float step = WorldPlate.height(PlateStyle.Size.SHORT, LABEL_SCALE)
+                + PlateStyle.GEM_RISE * PlateStyle.PX * LABEL_SCALE + LABEL_STACK_GAP;
+        int tier = labelTier(item.getLocation(), step);
         return WorldPlate.spawn(item.getLocation(), item, "drop", r,
-                WorldPlate.Placement.billboard(0.75f, 0.55f, 0f, 16f, true), null);
+                WorldPlate.Placement.billboard(LABEL_SCALE, LABEL_BASE + tier * step, 0f, 16f, true), null);
+    }
+
+    private static final float LABEL_SCALE = 0.75f;
+    private static final float LABEL_BASE = 0.55f;
+    private static final float LABEL_STACK_GAP = 0.06f;
+    private static final double LABEL_STACK_RADIUS = 3.0;
+    private static final int LABEL_TIERS = 4;
+
+    /** Lowest label tier not used by another live label within the stack radius (wraps after {@link #LABEL_TIERS}). */
+    private int labelTier(Location at, float step) {
+        boolean[] used = new boolean[LABEL_TIERS];
+        int near = 0;
+        for (Tracked t : tracked.values()) {
+            WorldPlate l = t.label();
+            if (l == null || !l.valid() || !t.item().isValid() || t.item().getWorld() != at.getWorld()) continue;
+            Location o = t.item().getLocation();
+            double dx = o.getX() - at.getX(), dz = o.getZ() - at.getZ();
+            if (dx * dx + dz * dz > LABEL_STACK_RADIUS * LABEL_STACK_RADIUS || Math.abs(o.getY() - at.getY()) > 3) continue;
+            int k = Math.round((l.placement().base() - LABEL_BASE) / step);
+            if (k >= 0 && k < LABEL_TIERS) used[k] = true;
+            near++;
+        }
+        for (int k = 0; k < LABEL_TIERS; k++) if (!used[k]) return k;
+        return near % LABEL_TIERS;
     }
 
     private void dropCue(Location at, Rarity rarity) {

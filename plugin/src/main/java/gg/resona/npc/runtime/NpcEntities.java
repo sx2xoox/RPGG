@@ -180,11 +180,22 @@ final class NpcEntities {
         for (int i = 0; i < bands.size(); i++) {
             NpcConfig.Band b = bands.get(i);
             if (b.plateScale() <= 0 || !o.shows(b.name())) continue;
+            NpcConfig.BandPlacement bp = o.placement(b.name());
             PlateLayout.Result r = PlateLayout.layout(plateSpec(h.def, b.name(), fm), NpcEntities::glyphWidth);
-            WorldPlate.Placement pl = WorldPlate.Placement.billboard(b.plateScale(), (float) c.plateHeight(), o.forward(),
-                    (float) b.to() + 2, false);
-            WorldPlate wp = WorldPlate.spawn(at, h.entity, h.bandKey(), r, pl, t -> t.getPersistentDataContainer()
-                    .set(PLATE, PersistentDataType.STRING, h.id()));
+            float scale = b.plateScale() * bp.scale();
+            WorldPlate wp;
+            if (bp.sign()) {
+                // a sign hanging in front of the NPC (stall awnings): fixed in the world, not riding the mannequin
+                Location sign = signLocation(h, bp, r, scale);
+                wp = WorldPlate.spawn(sign, null, h.bandKey(), r,
+                        WorldPlate.Placement.billboard(scale, 0, 0, (float) b.to() + 2, false),
+                        t -> t.getPersistentDataContainer().set(PLATE, PersistentDataType.STRING, h.id()));
+            } else {
+                WorldPlate.Placement pl = WorldPlate.Placement.billboard(scale, (float) c.plateHeight() + bp.lift(),
+                        bp.forward(), (float) b.to() + 2, false);
+                wp = WorldPlate.spawn(at, h.entity, h.bandKey(), r, pl, t -> t.getPersistentDataContainer()
+                        .set(PLATE, PersistentDataType.STRING, h.id()));
+            }
             if (wp == null) {
                 for (WorldPlate x : out) if (x != null) x.remove();
                 throw new IllegalStateException("cannot mount plate on npc " + h.id());
@@ -192,6 +203,15 @@ final class NpcEntities {
             out[i] = wp;
         }
         return out;
+    }
+
+    /** Origin of a sign plate: {@code ahead} blocks along the NPC's facing, top edge {@code top} above its feet. */
+    static Location signLocation(NpcHandle h, NpcConfig.BandPlacement bp, PlateLayout.Result r, float scale) {
+        Location home = h.home != null ? h.home : h.entity.getLocation();
+        double yaw = Math.toRadians(home.getYaw());
+        double y = home.getY() + bp.top() - WorldPlate.height(r.size(), scale) - PlateStyle.GEM_RISE * PlateStyle.PX * scale;
+        return new Location(home.getWorld(), home.getX() - Math.sin(yaw) * bp.ahead(), y,
+                home.getZ() + Math.cos(yaw) * bp.ahead());
     }
 
     static int glyphWidth(String name) {
@@ -210,10 +230,16 @@ final class NpcEntities {
         if (full && !d.role().isBlank()) {
             List<Span> role = Span.of(Messages.get("npc.plate.role", Text.ph("role", Text.mm(d.role()))), PlateStyle.roleColor(kind));
             return new PlateLayout.Spec(PlateStyle.Size.TALL, PlateLayout.Row.name(fm, name, null),
-                    PlateLayout.Row.second(fm, role, icon(d, true)), gem, 0);
+                    PlateLayout.Row.second(fm, role, icon(d, true)), gem, 0, pointer(kind, PlateStyle.Size.TALL));
         }
         String icon = band.equals("C") ? icon(d, false) : null;
-        return new PlateLayout.Spec(PlateStyle.Size.SHORT, PlateLayout.Row.name(fm, name, icon), null, gem, 0);
+        return new PlateLayout.Spec(PlateStyle.Size.SHORT, PlateLayout.Row.name(fm, name, icon), null, gem, 0,
+                pointer(kind, PlateStyle.Size.SHORT));
+    }
+
+    private static String pointer(NpcKind kind, PlateStyle.Size size) {
+        String g = PlateStyle.pointer(kind.id(), size);
+        return Glyphs.has(g) ? g : null;
     }
 
     private static String icon(NpcDef d, boolean roleRow) {
@@ -221,19 +247,31 @@ final class NpcEntities {
         return g != null && Glyphs.has(g) ? g : null;
     }
 
-    /** Height of the plate shown in a band (blocks, including the gems above it), 0 when there is none. */
+    /**
+     * Height of the head plate shown in a band above its base (blocks, including the gems above it), 0 when there is
+     * none or the band's plate is a sign that does not ride the NPC.
+     */
     static float plateTop(NpcHandle h, int band) {
         if (band >= h.plates.length || h.plates[band] == null) return 0;
         WorldPlate p = h.plates[band];
+        if (p.back().getVehicle() == null) return 0;
         float s = p.placement().scale();
         return WorldPlate.height(p.layout().size(), s) + PlateStyle.GEM_RISE * PlateStyle.PX * s;
+    }
+
+    /** Placement override of a band for this NPC (default when the band index is out of range). */
+    private NpcConfig.BandPlacement placement(NpcHandle h, int band) {
+        NpcConfig c = config.get();
+        return c.plateOverride(h.id()).placement(c.bands().get(band).name());
     }
 
     /** Base height (no bob) of the marker of one band: above that band's plate, or just above the head. */
     float markerY(NpcHandle h, int band) {
         NpcConfig c = config.get();
         NpcConfig.Band b = c.bands().get(band);
-        float bottom = (float) c.plateHeight() + plateTop(h, band) + b.markerGap();
+        NpcConfig.BandPlacement bp = placement(h, band);
+        float lift = plateTop(h, band) > 0 ? bp.lift() : 0;
+        float bottom = (float) c.plateHeight() + lift + plateTop(h, band) + b.markerGap();
         // the marker glyph's bottom row sits 1 px above the display origin
         return bottom - PlateStyle.PX * b.markerScale();
     }
@@ -242,7 +280,8 @@ final class NpcEntities {
     TextDisplay marker(NpcHandle h, QuestMarker q, int band) {
         NpcConfig c = config.get();
         NpcConfig.Band b = c.bands().get(band);
-        float forward = c.plateOverride(h.id()).forward();
+        NpcConfig.BandPlacement bp = placement(h, band);
+        float forward = bp.sign() ? 0 : bp.forward();
         Location at = h.entity.getLocation();
         TextDisplay d = at.getWorld().spawn(at, TextDisplay.class, t -> {
             t.setPersistent(false);

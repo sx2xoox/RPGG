@@ -1,0 +1,76 @@
+pack:
+  prompt:
+    required: "<c:primary>RESONA 전용 리소스팩</c:primary><newline><c:text>인터페이스, 장비, 몬스터 그림이 모두 이 팩에 들어 있습니다.</c:text><newline><c:muted>적용해야 입장할 수 있습니다.</c:muted><size>"
+    optional: "<c:primary>RESONA 전용 리소스팩</c:primary><newline><c:text>인터페이스, 장비, 몬스터 그림이 모두 이 팩에 들어 있습니다.</c:text><newline><c:muted>적용하지 않으면 일부 화면이 글자로 표시됩니다.</c:muted><size>"
+    size: " <c:dim>(<size>)</c:dim>"
+  kick:
+    declined: "<c:primary>RESONA</c:primary><newline><newline><c:warning>리소스팩을 적용해야 입장할 수 있습니다.</c:warning><newline><newline><c:muted>다시 접속해 리소스팩을 적용해 주세요.<newline>서버 목록에서 이 서버를 고른 뒤 <c:text>편집 → 서버 리소스 팩</c:text>을 <c:text>사용</c:text>으로 바꾸면 다음부터 자동으로 적용됩니다.</c:muted>"
+    failed_download: "<c:primary>RESONA</c:primary><newline><newline><c:warning>리소스팩을 내려받지 못했습니다.</c:warning><newline><newline><c:muted>잠시 후 다시 접속해 주세요.<newline>계속 실패하면 방화벽이나 백신 프로그램이 Minecraft의 다운로드를 막고 있지 않은지 확인해 주세요.</c:muted>"
+    invalid_url: "<c:primary>RESONA</c:primary><newline><newline><c:warning>리소스팩 주소가 올바르지 않습니다.</c:warning><newline><newline><c:muted>서버 설정 문제입니다. 관리자에게 알려 주세요.</c:muted>"
+    timeout: "<c:primary>RESONA</c:primary><newline><newline><c:warning>리소스팩 응답 시간이 지났습니다.</c:warning><newline><newline><c:muted>다시 접속해 리소스팩을 적용해 주세요.</c:muted>"
+  notice:
+    declined: "<prefix><c:warning>리소스팩 없이 접속했습니다.</c:warning> <c:muted>일부 화면이 글자로 표시됩니다. 적용하려면 <c:text>/리소스팩</c:text></c:muted>"
+    failed_download: "<prefix><c:warning>리소스팩을 내려받지 못했습니다.</c:warning> <c:muted>일부 화면이 글자로 표시됩니다. 다시 받으려면 <c:text>/리소스팩</c:text></c:muted>"
+    invalid_url: "<prefix><c:warning>리소스팩 주소에 연결하지 못했습니다.</c:warning> <c:muted>관리자에게 알려 주세요.</c:muted>"
+    timeout: "<prefix><c:warning>리소스팩 응답이 없어 팩 없이 접속했습니다.</c:warning> <c:muted>다시 받으려면 <c:text>/리소스팩</c:text></c:muted>"
+    failed_reload: "<prefix><c:error>리소스팩을 적용하지 못했습니다.</c:error> <c:muted>게임을 다시 시작한 뒤 접속하고, 계속되면 관리자에게 알려 주세요.</c:muted>"
+    updated: "<prefix><c:info>리소스팩이 새 버전으로 바뀌어 다시 적용합니다.</c:info>"
+  state:
+    none: 미전송
+    pending: 응답 대기
+    accepted: 수락
+    downloaded: 적용 중
+    loaded: 적용됨
+    declined: 거절
+    failed: 실패
+  kind:
+    item_model: 아이템 모델
+    equipment: 장비 외형
+    tooltip_style: 툴팁 테두리
+    font: 글리프 폰트
+    glyph: 글리프
+  cmd:
+    players_only: "<prefix><c:error>플레이어만 사용할 수 있습니다.</c:error>"
+    self_sent: "<prefix><c:info>리소스팩을 보냈습니다.</c:info> <c:muted>화면의 안내에 따라 적용해 주세요.</c:muted>"
+    self_waiting: "<prefix><c:muted>이미 리소스팩 응답을 기다리는 중입니다.</c:muted>"
+    self_cooldown: "<prefix><c:warning><seconds>초 후 다시 요청할 수 있습니다.</c:warning>"
+    self_unavailable: "<prefix><c:error>지금은 리소스팩을 보낼 수 없습니다.</c:error> <c:muted>관리자에게 알려 주세요.</c:muted>"
+    copy_hover: "<c:muted>클릭해 복사</c:muted>"
+    origin:
+      embedded: 내장
+      file: 파일
+      url: 외부 주소
+    phase:
+      configuration: 입장 전 적용
+      join: 입장 후 전송
+    enforce:
+      strict: 필수
+      soft: 선택
+    delivery:
+      "on": "<c:success>배포 중</c:success>"
+      "off": "<c:dim>꺼짐</c:dim>"
+      broken: "<c:error>배포 불가</c:error>"
+    status:
+      header: "<c:primary>━━ 리소스팩</c:primary>"
+      no_pack: "<c:error>사용 중인 팩 없음</c:error> <c:muted><reason></c:muted>"
+      source: "<c:muted>원본</c:muted> <c:text><origin></c:text> <c:dim><location></c:dim> <c:muted>·</c:muted> <c:text><size></c:text>"
+      sha1: "<c:muted>SHA-1</c:muted> <c:secondary><sha1></c:secondary>"
+      delivery: "<c:muted>배포</c:muted> <state> <c:muted>·</c:muted> <c:text><phase></c:text> <c:muted>·</c:muted> <c:text><enforce></c:text>"
+      problem: "<c:error>문제</c:error> <c:muted><reason></c:muted>"
+      http: "<c:muted>HTTP</c:muted> <c:text><bind>:<port></c:text> <c:muted>· 전송</c:muted> <c:text><served>회 (<bytes>)</c:text> <c:muted>· 제한</c:muted> <c:text><limited></c:text> <c:muted>· 혼잡</c:muted> <c:text><busy></c:text> <c:muted>· 잘못된 경로</c:muted> <c:text><missing></c:text>"
+      players: "<c:muted>접속자</c:muted> <c:text><list></c:text>"
+    reload_failed: "<prefix><c:error>리소스팩을 다시 불러오지 못했습니다.</c:error> <c:muted>기존 팩을 계속 사용합니다. <reason></c:muted>"
+    reload_same: "<prefix><c:info>설정을 다시 불러왔습니다.</c:info> <c:muted>팩 변경 없음 (<sha1>)</c:muted>"
+    reload_changed: "<prefix><c:success>새 리소스팩 적용</c:success> <c:muted><old> → </c:muted><c:secondary><new></c:secondary> <c:muted>· 접속자 <count>명에게 순서대로 전송</c:muted>"
+    unavailable: "<prefix><c:error>리소스팩을 보낼 수 없습니다.</c:error> <c:muted><reason></c:muted>"
+    sent: "<prefix><c:info>리소스팩 전송: <count>명</c:info>"
+    url: "<prefix><c:muted>다운로드 주소</c:muted> <c:secondary><url></c:secondary>"
+    url_none: "<prefix><c:error>다운로드 주소 없음</c:error> <c:muted><reason></c:muted>"
+    url_no_host: "접속 주소를 알 수 없습니다. host.public-url 을 지정하세요."
+    check:
+      embedded_copy: "<prefix><c:muted>외부 주소 팩은 내용을 읽을 수 없어 jar에 든 팩으로 검사합니다.</c:muted>"
+      ok: "<prefix><c:success>참조 <count>개 모두 팩에 있습니다.</c:success>"
+      header: "<prefix><c:warning>팩에 없는 참조 <missing>개</c:warning> <c:muted>/ 검사 <count>개</c:muted>"
+      kind: "<c:text><kind></c:text> <c:muted>누락 <missing> / <count></c:muted>"
+      entry: " <c:dim>·</c:dim> <c:secondary><id></c:secondary> <c:dim><origin></c:dim>"
+      more: " <c:dim>· 외 <count>개 (콘솔에 전체 목록)</c:dim>"

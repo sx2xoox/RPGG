@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: AdvArt55316
+  username: AdvArt70261
 server:
   op: true
 steps:
@@ -38,6 +38,11 @@ steps:
     x: 569
     y: 371
 - wait: 6
+- server:
+  - rpgtutorial skip {player}
+- wait: 2
+- key: Escape
+- wait: 2
 - server:
   - gamerule spawn_mobs false
   - gamerule fall_damage false

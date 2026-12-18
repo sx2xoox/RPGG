@@ -1,0 +1,367 @@
+# RESONA - ui module strings (main menu, character sheet, settings, tab list, join, MOTD).
+# Screen-framework strings (ui.screen.*) live in ui.yml. Colors only via <c:palette>. 명사형/평서형.
+ui:
+  common:
+    no_class: "<c:muted>직업 없음</c:muted>"
+    class: "<glyph><c:text><class></c:text>"
+    class_spec: "<glyph><c:text><class></c:text> <c:dim>·</c:dim> <c:secondary><spec></c:secondary>"
+    back: "<c:text>뒤로</c:text>"
+    close: "<c:text>닫기</c:text>"
+    cancel: "취소"
+    prev: "<c:text>이전 쪽</c:text>"
+    next: "<c:text>다음 쪽</c:text>"
+    page: "<c:muted><page> / <pages>쪽</c:muted>"
+    players_only: "<prefix><c:error>플레이어만 사용할 수 있습니다.</c:error>"
+
+  hub:
+    title: "메뉴"
+    no_character: "<prefix><c:warning>캐릭터를 선택한 뒤 사용할 수 있습니다.</c:warning>"
+    click:
+      open: "<c:accent>클릭</c:accent><c:muted>: 열기</c:muted>"
+    column:
+      growth:
+        name: "<c:primary>성장</c:primary>"
+        lore: "<c:muted>캐릭터 · 장비 · 스킬 · 특성</c:muted>"
+      renown:
+        name: "<c:primary>명성</c:primary>"
+        lore: "<c:muted>성좌 · 시즌 · 업적 · 평판</c:muted>"
+      adventure:
+        name: "<c:primary>모험</c:primary>"
+        lore: "<c:muted>퀘스트 일지 · 도감 · 공명 신전 · 거래소</c:muted>"
+      company:
+        name: "<c:primary>동료</c:primary>"
+        lore: "<c:muted>파티 · 길드 · 우편 · 은행</c:muted>"
+    entry:
+      character:
+        name: "<c:primary>캐릭터</c:primary>"
+        lore: "<c:muted>능력치 확인과 포인트 분배</c:muted>"
+      equipment:
+        name: "<c:primary>장비</c:primary>"
+        lore: "<c:muted>착용 장비와 장비 능력치</c:muted>"
+      skills:
+        name: "<c:primary>스킬</c:primary>"
+        lore: "<c:muted>스킬 강화와 단축키 배치</c:muted>"
+      talents:
+        name: "<c:primary>특성</c:primary>"
+        lore: "<c:muted>직업 특성과 전문화</c:muted>"
+      constellation:
+        name: "<c:primary>성좌</c:primary>"
+        lore: "<c:muted>최대 레벨 이후의 공명 성장</c:muted>"
+      season:
+        name: "<c:primary>시즌</c:primary>"
+        lore: "<c:muted>시즌 등급과 보상</c:muted>"
+      achievements:
+        name: "<c:primary>업적</c:primary>"
+        lore: "<c:muted>업적 · 칭호 · 업적 점수</c:muted>"
+      reputation:
+        name: "<c:primary>평판</c:primary>"
+        lore: "<c:muted>세력 평판과 보상</c:muted>"
+      journal:
+        name: "<c:primary>퀘스트 일지</c:primary>"
+        lore: "<c:muted>진행 중인 퀘스트와 추적</c:muted>"
+      codex:
+        name: "<c:primary>도감</c:primary>"
+        lore: "<c:muted>발견한 몬스터 · 아이템 · 지역</c:muted>"
+      waystones:
+        name: "<c:primary>공명 신전</c:primary>"
+        lore: "<c:muted>활성화한 공명 신전으로 이동</c:muted>"
+      market:
+        name: "<c:primary>거래소</c:primary>"
+        lore: "<c:muted>플레이어 간 아이템 거래</c:muted>"
+      party:
+        name: "<c:primary>파티</c:primary>"
+        lore: "<c:muted>파티 관리와 파티 찾기</c:muted>"
+      guild:
+        name: "<c:primary>길드</c:primary>"
+        lore: "<c:muted>길드 정보 · 길드원 · 길드 금고</c:muted>"
+      mail:
+        name: "<c:primary>우편</c:primary>"
+        lore: "<c:muted>받은 우편과 첨부 아이템</c:muted>"
+      bank:
+        name: "<c:primary>은행</c:primary>"
+        lore: "<c:muted>캐릭터 보관함 · 계정 공용 보관함</c:muted>"
+    badge:
+      attribute_points: "<c:accent>◆ 미분배 능력치 포인트 <count></c:accent>"
+      skill_points: "<c:accent>◆ 사용 가능한 스킬 포인트 <count></c:accent>"
+      talent_points: "<c:accent>◆ 사용 가능한 특성 포인트 <count></c:accent>"
+      constellation_points: "<c:accent>◆ 사용 가능한 성좌 포인트 <count></c:accent>"
+      reputation_rewards: "<c:accent>◆ 받을 수 있는 평판 보상 <count></c:accent>"
+      mail_unread: "<c:accent>◆ 읽지 않은 우편 <count>통</c:accent>"
+    lore:
+      town_only: "<c:warning>마을 안에서만 이용 가능</c:warning>"
+      shrine_only: "<c:warning>공명 신전에서 직접 이용</c:warning>"
+      no_class: "<c:warning>직업 선택 후 이용 가능</c:warning>"
+      in_combat: "<c:warning>전투 중 이용 불가</c:warning>"
+      loading: "<c:warning>캐릭터 불러오는 중</c:warning>"
+    unavailable:
+      town_only: "<prefix><c:warning>마을 안에서만 이용할 수 있습니다.</c:warning>"
+      shrine_only: "<prefix><c:warning>공명 신전에서 직접 이동할 수 있습니다.</c:warning>"
+      no_class: "<prefix><c:warning>직업을 선택한 뒤 이용할 수 있습니다.</c:warning>"
+      in_combat: "<prefix><c:warning>전투 중에는 이용할 수 없습니다.</c:warning>"
+      loading: "<prefix><c:warning>캐릭터를 불러오는 중입니다.</c:warning>"
+    select:
+      name: "<c:primary>캐릭터 선택</c:primary>"
+      lore: "<c:muted>캐릭터 선택 화면으로 이동</c:muted>"
+      title: "캐릭터 선택"
+      heading: "캐릭터 선택 화면으로"
+      body: "현재 캐릭터를 저장하고 캐릭터 선택 화면으로 이동합니다."
+      note: "전투 중에는 이동할 수 없습니다."
+      ok: "이동"
+      cancel: "취소"
+    settings:
+      name: "<c:primary>설정</c:primary>"
+      lore: "<c:muted>HUD · 전투 · 채팅 · 소리 설정</c:muted>"
+    summary:
+      name: "<c:primary><name></c:primary> <c:muted>Lv.</c:muted><c:text><level></c:text>"
+      class: "<class>"
+      level: "<c:xp><bar></c:xp> <c:muted><pct></c:muted>"
+      paragon: "<c:muted>공명</c:muted> <c:info><paragon></c:info> <c:xp><bar></c:xp> <c:muted><pct></c:muted>"
+      gold: "<glyph:icon.currency.gold> <c:gold><gold></c:gold>"
+      playtime: "<c:muted>플레이 시간 <c:text><time></c:text></c:muted>"
+      keybind: "<c:dim>웅크리고 F: 메뉴 열기</c:dim>"
+      click: "<c:accent>클릭</c:accent><c:muted>: 캐릭터 정보</c:muted>"
+
+  character:
+    title: "캐릭터"
+    weapon_damage: "무기 피해"
+    group:
+      offense: "<c:primary>공격</c:primary>"
+      defense: "<c:primary>방어</c:primary>"
+      resources: "<c:primary>생명력 · 마나</c:primary>"
+      elements: "<c:primary>원소</c:primary>"
+      utility: "<c:primary>유틸리티</c:primary>"
+    line:
+      stat: "<icon> <c:text><stat></c:text> <c:primary><value></c:primary>"
+      weapon: "<icon> <c:text><stat></c:text> <c:primary><min> ~ <max></c:primary>"
+    fx:
+      crit_chance: "<c:dim>  └ 민첩 <dex> 포함 · 최대 <cap></c:dim>"
+      capped: "<c:warning>  └ 최대치 도달</c:warning>"
+      crit_damage: "<c:dim>  └ 치명타 시 피해 배율 (기본 <base>)</c:dim>"
+      attack_speed: "<c:dim>  └ 기본 공격 속도 증가 · 민첩 <dex> 포함</c:dim>"
+      penetration: "<c:dim>  └ 대상 방어도 <pct> 무시</c:dim>"
+      life_steal: "<c:dim>  └ 준 피해의 <pct>만큼 생명력 회복</c:dim>"
+      armor_same: "<c:dim>  └ 같은 레벨 적의 물리 피해 <c:text><pct></c:text> 감소</c:dim>"
+      armor_hard: "<c:dim>  └ <gap>레벨 높은 적의 물리 피해 <c:text><pct></c:text> 감소</c:dim>"
+      armor_cap: "<c:dim>  └ 방어도 <armor>에서 최대 감소율 <cap></c:dim>"
+      damage_reduction: "<c:dim>  └ 모든 피해에 곱연산 적용 · 최대 <cap></c:dim>"
+      dodge: "<c:dim>  └ 공격을 완전히 피할 확률 · 최대 <cap></c:dim>"
+      thorns: "<c:dim>  └ 근접 공격자에게 <value> 반사</c:dim>"
+      health_parts: "<c:dim>  └ 기본 <base> + 활력 <vit> + 장비 등 <flat></c:dim>"
+      health_regen: "<c:dim>  └ 초당 회복 · 전투 중 <combat></c:dim>"
+      mana_parts: "<c:dim>  └ 기본 <base> + 지능 <int> + 정신 <spi> + 장비 등 <flat></c:dim>"
+      mana_regen: "<c:dim>  └ 초당 회복 · 정신 <spi> 포함</c:dim>"
+      element_total: "<c:dim>  └ 전체·마법 피해와 합산 <c:text><pct></c:text></c:dim>"
+      resist: "<c:dim>  └ 같은 레벨 적의 해당 원소 피해 <c:text><pct></c:text> 감소</c:dim>"
+      move_speed: "<c:dim>  └ 적용 범위 <min> ~ +<max></c:dim>"
+      cooldown: "<c:dim>  └ 정신 <spi> 포함 · 최대 <cap></c:dim>"
+      healing: "<c:dim>  └ 받는 치유와 주는 치유 증가 · 정신 <spi> 포함</c:dim>"
+      main_stat: "<c:secondary>  └ 주 능력치: 피해 +<pct></c:secondary>"
+      dex_crit: "<c:dim>  └ 치명타 확률 +<pct></c:dim>"
+      dex_speed: "<c:dim>  └ 공격 속도 +<pct></c:dim>"
+      int_mana: "<c:dim>  └ 최대 마나 +<value></c:dim>"
+      vit_health: "<c:dim>  └ 최대 생명력 +<value> (생명력% 적용 전)</c:dim>"
+      vit_armor: "<c:dim>  └ 방어도 +<value></c:dim>"
+      spi_mana: "<c:dim>  └ 최대 마나 +<value></c:dim>"
+      spi_regen: "<c:dim>  └ 초당 마나 회복 +<value></c:dim>"
+      spi_healing: "<c:dim>  └ 치유량 +<pct></c:dim>"
+      spi_cooldown: "<c:dim>  └ 재사용 대기시간 감소 +<pct></c:dim>"
+      no_effect: "<c:dim>  └ 직업 주 능력치가 아니라 추가 효과 없음</c:dim>"
+    note:
+      expected: "<c:muted>기대 피해 배율</c:muted> <c:text>물리 ×<physical> · 마법 ×<magic></c:text>"
+      expected_hit: "<c:muted>기본 공격 평균 피해</c:muted> <c:text><hit></c:text> <c:dim>(방어도 없는 같은 레벨 적)</c:dim>"
+      ehp: "<c:muted>유효 생명력</c:muted> <c:text><ehp></c:text> <c:dim>(같은 레벨 적의 물리 피해 기준)</c:dim>"
+    portrait:
+      name: "<c:primary><name></c:primary>"
+      class: "<class>"
+      level: "<c:muted>레벨</c:muted> <c:text><level></c:text>"
+      paragon: "<c:muted>공명 레벨</c:muted> <c:info><paragon></c:info>"
+      health: "<c:muted>생명력</c:muted> <c:hp><hp> / <max></c:hp>"
+      mana: "<c:muted>마나</c:muted> <c:mp><mp> / <max></c:mp>"
+      playtime: "<c:muted>플레이 시간</c:muted> <c:text><time></c:text>"
+      created: "<c:muted>생성일</c:muted> <c:text><date></c:text>"
+    class:
+      name: "<c:primary><class></c:primary>"
+      main_stat: "<c:muted>주 능력치</c:muted> <c:secondary><stat></c:secondary>"
+      spec: "<c:muted>전문화</c:muted> <c:secondary><spec></c:secondary>"
+      spec_locked: "<c:muted>전문화</c:muted> <c:dim><level>레벨에 해금</c:dim>"
+      spec_ready: "<c:muted>전문화</c:muted> <c:accent>선택 가능</c:accent>"
+      click: "<c:accent>클릭</c:accent><c:muted>: 특성 · 전문화</c:muted>"
+    progress:
+      name: "<c:primary>성장 현황</c:primary>"
+      level: "<c:muted>레벨</c:muted> <c:text><level></c:text> <c:dim>→ <next></c:dim>"
+      max_level: "<c:muted>레벨</c:muted> <c:text><level></c:text> <c:accent>최대</c:accent>"
+      paragon: "<c:muted>공명 레벨</c:muted> <c:info><paragon></c:info> <c:dim>→ <next></c:dim>"
+      bar: "<c:xp><bar></c:xp> <c:muted><pct></c:muted>"
+      xp: "<c:muted>경험치</c:muted> <c:text><xp> / <need></c:text>"
+      points: "<c:muted>미분배 능력치 포인트</c:muted> <c:accent><points></c:accent>"
+      skill_points: "<c:muted>스킬 포인트</c:muted> <c:accent><points></c:accent>"
+      talent_points: "<c:muted>특성 포인트</c:muted> <c:accent><points></c:accent>"
+      constellation_points: "<c:muted>성좌 포인트</c:muted> <c:accent><points></c:accent>"
+    primary:
+      name: "<icon> <c:primary><stat></c:primary> <c:text><value></c:text>"
+      main: "<c:secondary>직업 주 능력치</c:secondary>"
+      base: "<c:muted>레벨 기본</c:muted> <c:text><value></c:text>"
+      allocated: "<c:muted>분배한 포인트</c:muted> <c:text><value></c:text>"
+      other: "<c:muted>장비 · 특성 · 효과</c:muted> <c:text><value></c:text>"
+    allocate:
+      name: "<c:primary><stat> 올리기</c:primary>"
+      per_point: "<c:muted>1포인트당</c:muted>"
+      unspent: "<c:muted>미분배 포인트</c:muted> <c:accent><points></c:accent>"
+      controls:
+        - "<c:accent>좌클릭</c:accent><c:muted>: +1</c:muted>"
+        - "<c:accent>우클릭</c:accent><c:muted>: +5</c:muted>"
+        - "<c:accent>Shift+클릭</c:accent><c:muted>: 모두</c:muted>"
+      none: "<c:dim>레벨이 오르면 포인트 획득</c:dim>"
+      no_points: "<prefix><c:warning>분배할 능력치 포인트가 없습니다.</c:warning>"
+    help:
+      name: "<c:primary>도움말</c:primary>"
+      lore:
+        - "<c:muted>가운데: 기본 능력치와 포인트 분배</c:muted>"
+        - "<c:muted>오른쪽: 분류별 세부 능력치와 효과</c:muted>"
+        - "<c:muted>레벨마다 능력치 포인트 획득</c:muted>"
+        - ""
+        - "<c:muted>방어도와 저항은 적의 레벨이 높을수록</c:muted>"
+        - "<c:muted>효과가 줄어듦</c:muted>"
+    reset:
+      name: "<c:primary>능력치 초기화</c:primary>"
+      lore:
+        - "<c:muted>분배한 포인트를 모두 돌려받음</c:muted>"
+      free: "<c:success>첫 초기화 무료</c:success>"
+      cost: "<c:muted>비용</c:muted> <glyph:icon.currency.gold> <c:gold><gold></c:gold>"
+      nothing_lore: "<c:dim>분배한 포인트 없음</c:dim>"
+      nothing: "<prefix><c:warning>초기화할 능력치 포인트가 없습니다.</c:warning>"
+      in_combat: "<prefix><c:warning>전투 중에는 초기화할 수 없습니다.</c:warning>"
+      title: "능력치 초기화"
+      heading: "능력치 초기화"
+      body: "분배한 포인트 <points>개를 모두 돌려받습니다."
+      note_free: "첫 초기화는 무료입니다."
+      note_cost: "비용: 골드 <gold>"
+      ok: "초기화"
+      changed: "<prefix><c:warning>정보가 바뀌어 초기화를 취소했습니다. 다시 시도해 주세요.</c:warning>"
+      no_gold: "<prefix><c:error>골드가 부족합니다. (필요: <gold>)</c:error>"
+      done: "<prefix><c:success>능력치를 초기화했습니다.</c:success> <c:muted>미분배 포인트 <points></c:muted>"
+
+  settings:
+    title: "설정"
+    current: "<c:muted>현재</c:muted> <value>"
+    value_name: "<c:text><name></c:text> <c:dim>·</c:dim> <value>"
+    value:
+      on: "<c:success>켜짐</c:success>"
+      off: "<c:error>꺼짐</c:error>"
+      open: "<c:accent>열기</c:accent>"
+      volume: "<c:primary><value>%</c:primary>"
+      scale:
+        normal: "<c:primary>보통</c:primary>"
+        compact: "<c:primary>작게</c:primary>"
+    hint:
+      toggle:
+        - "<c:accent>클릭</c:accent><c:muted>: 켜기 / 끄기</c:muted>"
+      cycle:
+        - "<c:accent>좌클릭</c:accent><c:muted>: 다음</c:muted>"
+        - "<c:accent>우클릭</c:accent><c:muted>: 이전</c:muted>"
+      open:
+        - "<c:accent>클릭</c:accent><c:muted>: 열기</c:muted>"
+    entry:
+      damage_numbers:
+        name: "피해 숫자"
+        lore: "<c:muted>주고받은 피해와 치유를 숫자로 표시</c:muted>"
+      low_health:
+        name: "위험 경고"
+        lore: "<c:muted>생명력이 낮을 때 심장 소리와 붉은 화면</c:muted>"
+      compact_hud:
+        name: "간소한 HUD"
+        lore:
+          - "<c:muted>지역 이름은 입장 직후에만 표시</c:muted>"
+          - "<c:muted>시간 아이콘 숨김 · 알림 최대 2개</c:muted>"
+      tracker:
+        name: "퀘스트 추적기"
+        lore: "<c:muted>화면 오른쪽의 퀘스트 추적 목록</c:muted>"
+      hud_scale:
+        name: "HUD 숫자 크기"
+        lore: "<c:muted>생명력 · 마나 숫자 글꼴 크기</c:muted>"
+      text_hud:
+        name: "텍스트 HUD"
+        lore: "<c:muted>리소스팩 그래픽 대신 글자로 표시</c:muted>"
+      tutorial_tips:
+        name: "도움말 팁"
+        lore: "<c:muted>처음 겪는 상황마다 짧은 안내 표시</c:muted>"
+      tutorial_guidance:
+        name: "튜토리얼 안내"
+        lore: "<c:muted>화면 위 목표 문구와 길 안내 입자</c:muted>"
+      chat_channel:
+        name: "기본 채팅 채널"
+        lore: "<c:muted>접두사 없이 입력한 채팅이 가는 채널</c:muted>"
+      party_invites:
+        name: "파티 초대 받기"
+        lore: "<c:muted>끄면 다른 플레이어의 파티 초대를 거절</c:muted>"
+      trade_requests:
+        name: "거래 요청 받기"
+        lore: "<c:muted>끄면 다른 플레이어의 거래 요청을 거절</c:muted>"
+      social_more:
+        name: "소셜 세부 설정"
+        lore: "<c:muted>귓속말 · 길드 초대 · 친구 알림 · 채널 숨기기</c:muted>"
+      ui_volume:
+        name: "UI 효과음 크기"
+        lore: "<c:muted>메뉴 클릭과 알림 효과음 음량</c:muted>"
+      welcome:
+        name: "접속 환영 안내"
+        lore: "<c:muted>다시 접속했을 때 자리 비운 동안의 소식</c:muted>"
+      menu_key:
+        name: "웅크리고 F로 메뉴"
+        lore:
+          - "<c:muted>웅크린 채 손 바꾸기 키로 메인 메뉴 열기</c:muted>"
+          - "<c:dim>직업 무기를 들고 있으면 자세 전환이 우선</c:dim>"
+      join_notices:
+        name: "접속 · 퇴장 알림"
+        lore: "<c:muted>다른 플레이어의 접속과 퇴장 메시지</c:muted>"
+    reset:
+      name: "<c:primary>기본값으로</c:primary>"
+      lore:
+        - "<c:muted>이 메뉴의 모든 설정을 기본값으로 되돌림</c:muted>"
+      title: "설정 초기화"
+      heading: "모든 설정을 기본값으로"
+      body: "HUD · 전투 · 튜토리얼 · 채팅 · 소리 설정을 처음 상태로 되돌립니다."
+      ok: "되돌리기"
+      done: "<prefix><c:success>설정을 기본값으로 되돌렸습니다.</c:success>"
+    help:
+      name: "<c:primary>도움말</c:primary>"
+      lore:
+        - "<c:muted>아이콘이나 오른쪽 버튼을 클릭해 변경</c:muted>"
+        - "<c:muted>변경 즉시 계정에 저장</c:muted>"
+        - "<c:dim><page> / <pages>쪽</c:dim>"
+
+  tab:
+    header_text: "<c:primary><bold>RESONA</bold></c:primary>"
+    tagline: "<c:muted>한국어 RPG 서버</c:muted>"
+    footer: "<c:muted>접속</c:muted> <c:text><online></c:text><c:dim>/<max></c:dim>  <c:muted>핑</c:muted> <ping>"
+    footer_zone: "<c:muted>접속</c:muted> <c:text><online></c:text><c:dim>/<max></c:dim>  <c:muted>핑</c:muted> <ping>  <c:muted>위치</c:muted> <zone>"
+    name: "<glyph><c:text><name></c:text> <c:muted>Lv.<level></c:muted>"
+    name_paragon: "<glyph><c:text><name></c:text> <c:muted>Lv.<level></c:muted> <c:info>✦<paragon></c:info>"
+    name_selecting: "<c:dim><name></c:dim>"
+
+  join:
+    first: "<c:accent>✦</c:accent> <c:text><name></c:text><c:muted> 님이 처음으로 RESONA에 도착했습니다.</c:muted>"
+    joined: "<c:success>+</c:success> <c:text><name></c:text><c:muted> 접속</c:muted>"
+    left: "<c:error>−</c:error> <c:text><name></c:text><c:muted> 퇴장</c:muted>"
+    ago:
+      moments: "방금"
+      minutes: "<count>분 전"
+      hours: "<count>시간 전"
+      days: "<count>일 전"
+      months: "<count>개월 전"
+      long: "<count>년 이상 전"
+    welcome:
+      rule: "<c:dim>━━━━━━━━━━━━━━━━━━━━━━━━</c:dim>"
+      title: "<c:primary>다시 오신 것을 환영합니다,</c:primary> <c:text><name></c:text>"
+      last_seen: "<c:muted>마지막 접속</c:muted> <c:text><ago></c:text>"
+      bounty_new: "<c:accent>◆</c:accent> <c:text>의뢰 게시판에 새 일일 의뢰 게시</c:text> <c:dim>(다음 갱신 <next> 후)</c:dim>"
+      bounty_next: "<c:muted>다음 일일 의뢰 갱신</c:muted> <c:text><next> 후</c:text>"
+      mail: "<c:accent>◆</c:accent> <c:text>읽지 않은 우편 <count>통</c:text>"
+      season: "<c:muted>진행 중인 시즌</c:muted> <c:secondary><season></c:secondary>"
+      menu: "<c:dim>/메뉴: 메인 메뉴</c:dim>"
+      menu_key: "<c:dim>/메뉴 또는 웅크리고 F: 메인 메뉴</c:dim>"
+
+  motd:
+    line1: "<c:primary><bold>RESONA</bold></c:primary> <c:muted>· 한국어 RPG 서버</c:muted>"
+    line2: "<c:text>6개 직업 · 던전 · 균열 · 시즌</c:text>"
+    line2_season: "<c:secondary><season></c:secondary> <c:text>시즌 진행 중</c:text> <c:dim>· 6개 직업 · 던전 · 균열</c:dim>"

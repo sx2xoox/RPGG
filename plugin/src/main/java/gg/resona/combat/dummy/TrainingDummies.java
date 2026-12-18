@@ -153,9 +153,14 @@ public final class TrainingDummies implements CombatantResolver, Listener {
 
     // ------------------------------------------------------------------ head plate (docs/modules/npc_presentation.md §5)
 
-    /** Same bands and scales as NPC name plates A-C; the live DPS row only in A and B. */
-    private static final double[] PLATE_EDGES = {0, 4, 8, 16};
-    private static final float[] PLATE_SCALES = {0.37f, 0.74f, 1.47f};
+    /**
+     * Same bands and scales as NPC name plates A and B (two rows: name + live DPS row). No plate past 8 blocks: the
+     * C-band plate (1.47x, about 4.7 blocks wide for "훈련용 허수아비 Lv.30") is wider than the 3-4 block spacing of
+     * yard dummies, so a row of dummies merged into one bar and covered the trainer behind it
+     * (screens/npc/plates/critic1/g2c/32, g2b/03). The B plate is about 2.4 blocks wide.
+     */
+    private static final double[] PLATE_EDGES = {0, 4, 8};
+    private static final float[] PLATE_SCALES = {0.37f, 0.74f};
     private static final float PLATE_HEIGHT = 0.22f;
     private static final String SKIN = "resona:entity/npc/training_dummy";
     /** Widest live row the plate is sized for, so the plate never resizes while the numbers change. */
@@ -197,10 +202,17 @@ public final class TrainingDummies implements CombatantResolver, Listener {
 
     private static PlateLayout.Spec spec(int level, List<Span> live, boolean twoRows, FontMetrics fm) {
         PlateLayout.Row name = PlateLayout.Row.name(fm, nameSpans(level), null);
-        if (!twoRows) return new PlateLayout.Spec(PlateStyle.Size.SHORT, name, null, PlateStyle.GEM_DUMMY, 0);
+        if (!twoRows) return new PlateLayout.Spec(PlateStyle.Size.SHORT, name, null, PlateStyle.GEM_DUMMY, 0,
+                pointer(PlateStyle.Size.SHORT));
         int widest = Math.max(fm.body().width(Span.plain(Span.of(Messages.get("combat.dummy.plate.idle"), PlateStyle.UI_MUTED))),
                 fm.body().width(Span.plain(Span.of(Messages.get("combat.dummy.plate.dps", Text.ph("dps", WIDEST_DPS)), PlateStyle.UI_TEXT))));
-        return new PlateLayout.Spec(PlateStyle.Size.TALL, name, PlateLayout.Row.second(fm, live, null), PlateStyle.GEM_DUMMY, widest);
+        return new PlateLayout.Spec(PlateStyle.Size.TALL, name, PlateLayout.Row.second(fm, live, null), PlateStyle.GEM_DUMMY, widest,
+                pointer(PlateStyle.Size.TALL));
+    }
+
+    private static String pointer(PlateStyle.Size size) {
+        String g = PlateStyle.pointer(PlateStyle.POINTER_DUMMY, size);
+        return Glyphs.has(g) ? g : null;
     }
 
     private static List<Span> idleSpans() {

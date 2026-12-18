@@ -52,8 +52,12 @@ public final class PlateLayout {
      * @param second   second row (tall only), may be null
      * @param gem      gem glyph shown at both ends, may be null
      * @param minWidth smallest content width (keeps live text from resizing the plate)
+     * @param pointer  pointer glyph hung under the middle of the bottom rim, may be null
      */
-    public record Spec(PlateStyle.Size size, Row first, Row second, String gem, int minWidth) {
+    public record Spec(PlateStyle.Size size, Row first, Row second, String gem, int minWidth, String pointer) {
+        public Spec(PlateStyle.Size size, Row first, Row second, String gem, int minWidth) {
+            this(size, first, second, gem, minWidth, null);
+        }
     }
 
     /** Front layer pieces. */
@@ -118,6 +122,7 @@ public final class PlateLayout {
         row(front, spec.first(), width, pseudo, pseudoWidth);
         if (size == PlateStyle.Size.TALL) row(front, spec.second(), width, pseudo, pseudoWidth);
         if (spec.gem() != null) front.place(width - PlateStyle.GEM_X - PlateStyle.GEM_SIZE, spec.gem());
+        if (spec.pointer() != null) front.place((width - PlateStyle.POINTER_WIDTH) / 2, spec.pointer());
 
         List<Piece> pieces = new ArrayList<>();
         for (GlyphLine.Op op : front.finish(width)) {

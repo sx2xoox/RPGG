@@ -139,20 +139,27 @@ def unstage():
             {"wait": 2}]
 
 
-def common_start():
-    return [{"wait_join": 300}, {"wait": 8},
+def common_start(gs):
+    # a run that died out in a zone leaves the character dead there: press the death screen's respawn button
+    # (GUI 320,172 at every size) - in the world that click is only a harmless swing
+    return [{"wait_join": 300}, {"wait": 8}, {"server": ["gamemode creative {player}", "rpgmob killall"]},
+            {"click": px(gs, 320, 172)}, {"wait": 3},
             {"server": ["gamemode creative {player}", "rpgclass setlevel {player} 60", "gamerule advance_time false",
                         "effect give {player} resistance infinite 255 true"]}, {"wait": 2}]
 
 
 # ------------------------------------------------------------------------------------------------ world
-def world(gs):
-    steps = common_start()
-    steps += [{"server": ["clear {player}", "gamemode adventure {player}"]
+def world(gs, zones=None, hub=True):
+    """zones: subset of ZONES to tour (default all). worldb = the last three zones + hub + bestiary, for reruns after a
+    client crash late in the tour."""
+    zones = ZONES if zones is None else zones
+    steps = common_start(gs)
+    # creative: zone mobs ignore the player (plugin damage goes through resistance, the tour died in the mire)
+    steps += [{"server": ["clear {player}", "gamemode creative {player}"]
                + give([f"greatsword_tundra {ILVL['tundra']} epic", "health_potion_dunes 5",
                        "mana_potion_dunes 3", "bow_belfry 92 legendary", "whip_fields 6 common"])}]
     steps += [{"key": "1"}]
-    for npc, t, label, group, ws in ZONES:
+    for npc, t, label, group, ws in zones:
         steps += [{"server": [f"time set {t}", "weather clear"]}]
         if ws:
             steps += [{"server": [f"spreadplayers {ws[0]} {ws[1]} 0 3 false {{player}}"]}, {"wait": 8},
@@ -170,7 +177,7 @@ def world(gs):
                   {"key": "Escape"}, {"wait": 1.5}]
     # hub residents (skins, hats, nameplates) at noon
     steps += [{"server": ["time set 6000"]}]
-    for npc in HUB_NPCS:
+    for npc in (HUB_NPCS if hub else ()):
         steps += [{"chat": f"/rpgnpc tp {npc}"}, {"wait": 4}, "clear_chat", {"wait": 1},
                   {"screenshot": f"hub_npc_{npc}"}]
     steps += [{"server": ["rpgnpc talk garon {player}"]}, {"wait": 2.5}] + shot("hub_dialogue_garon")
@@ -264,7 +271,7 @@ HOVER = {"mixed": [0, 1, 4, 7, 8, 9, 12, 13, 17, 19, 23, 27], "weapons_a": [4, 3
 
 
 def items(gs):
-    steps = common_start() + staging()
+    steps = common_start(gs) + staging()
     steps += [{"server": ["gamemode survival {player}"]}, {"wait": 1}]
     for name, rows in PAGES.items():
         steps += [{"server": ["clear {player}"]}, {"wait": 0.5}] + batched(page_rows(rows), 9, 0.5)
@@ -364,7 +371,7 @@ MENU_HOVER = [10, 22, 45, 49]
 
 
 def menus(gs):
-    steps = common_start()
+    steps = common_start(gs)
     # inside the harbour (safe town) so bank / market open; carry a few real items for forge / salvage
     steps += [{"server": ["clear {player}", "gamemode adventure {player}", "time set 6000",
                           "rpgeco set {player} gold 125000", "rpgeco set {player} shard 340"]
@@ -411,7 +418,7 @@ PROG_SETUP = [
 def prog(gs):
     """Progression menus with real progress: constellation nodes, codex tabs, achievements, titles,
     reputation and season rails (docs/modules/progression.md 7)."""
-    steps = common_start()
+    steps = common_start(gs)
     steps += [{"server": ["clear {player}", "gamemode adventure {player}", "time set 6000"]},
               {"chat": "/rpgnpc tp cecil"}, {"wait": 6}, {"wait_world": 90}]
     steps += batched(PROG_SETUP, n=6, wait=1.0) + [{"wait": 2}, "clear_chat"]
@@ -445,7 +452,8 @@ def prog(gs):
 
 
 def main():
-    for part, fn in (("world", world), ("items", items), ("menus", menus), ("prog", prog)):
+    for part, fn in (("world", world), ("worldb", lambda gs: world(gs, zones=ZONES[-3:])), ("items", items),
+                     ("menus", menus), ("prog", prog)):
         for gs in (2, 3):
             doc = {"name": f"art_final/{part}_g{gs}", "client": head(gs), "server": {"op": True}, "steps": fn(gs)}
             path = HERE / f"art_final_{part}_g{gs}.yml"

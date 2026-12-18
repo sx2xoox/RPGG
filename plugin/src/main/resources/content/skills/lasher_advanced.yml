@@ -418,7 +418,7 @@ first_crack:
       actions:
         - type: show
           at: caster
-          display: {model: fx/ult/great_sickle, material: iron_hoe, scale: 3.0, height: 2.5}
+          display: {model: fx/ult/great_sickle, material: iron_hoe, scale: 3.0, height: 1.4}   # 허리 높이로 휘돌아 적을 쓸고 지나간다
           ticks: 30
           end_scale: 4.0
           spin: 720

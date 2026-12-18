@@ -727,6 +727,63 @@ def _crafting(p: Painter):
     p.nav_bar(NAV6)
 
 
+
+# ===================================================================================== professions
+G.update({
+    "sprig": [
+        ".....###.",
+        "....#####",
+        "...##.###",
+        "..##.###.",
+        ".##.##...",
+        ".#.##....",
+        "..#......",
+        ".#.......",
+        "#........",
+    ],
+    "hammer": [
+        ".#######.",
+        "#########",
+        ".#######.",
+        "....#....",
+        "....#....",
+        "....#....",
+        "....#....",
+        "....#....",
+        "...###...",
+    ],
+})
+PROF_GATHER = (10, 12, 14, 16)
+PROF_CRAFT = (28, 30, 32, 34)
+
+
+@layout("professions", 6, {**{i: "item" for i in PROF_GATHER + PROF_CRAFT}, 19: "button:gui/toggle_on",
+                           21: "button:gui/toggle_off", 37: "button:gui/toggle_off",
+                           45: "button:gui/back", 47: "button:gui/slot_locked", 49: "button:gui/equipment_stats",
+                           51: "button:gui/slot_locked", 53: "button:gui/info"}, "Professions")
+def _professions(p: Painter):
+    """ProfessionMenu: gathering emblems 10-16 (even) over their trait sockets 19-25, crafting 28-34 over
+    37-43; 47 / 51 food and elixir buff sockets on the footer rail, 45 back, 49 summary, 53 help.
+    One gold-trimmed tray holds both bands; a raised badge outside it on each band (green sprig =
+    gathering, bronze hammer = crafting) and a matching gem on the right tell the two kinds apart before
+    any icon is hovered."""
+    x0, y0, x1, y1 = srect(10, 43)
+    p.trim_tray(x0 - 1, y0 - 1, x1 + 1, y1 + 1)
+    for (emblems, badge, metal, gem) in ((PROF_GATHER, "sprig", "xp", "xp"), (PROF_CRAFT, "hammer", "bronze", "gold")):
+        p.slots(emblems)
+        for i in emblems:
+            p.round_slot(i + 9, gem_ring="bronze")
+        band_y = slot_xy(emblems[0] + 9)[1]          # the seam between the emblem and trait rows
+        p.center_glyph(G[badge], center(emblems[0] - 1)[0], band_y, mode="inlay", metal=metal)
+        p.diamond(center(emblems[-1] + 1)[0], band_y, 4, "gold", gem, 2)
+    # seam between the two bands: an engraved line with a gold stud at each end
+    ys = slot_xy(28)[1] - 1
+    p.groove_h(x0 + 1, x1 - 1, ys)
+    # footer: buff sockets between the nav seats
+    p.nav_bar({45: "seat", 49: "seat", 53: "seat"})
+    for i in (47, 51):
+        p.round_slot(i, gem_ring="gold")
+
 # ============================================================================================ bank
 @layout("bank", 6, {**{i: "item" for i in range(0, 45, 3)}, 45: "button:gui/back", 46: "button:gui/feature/bank",
                     47: "button:gui/feature/guild", 48: "button:gui/arrow_prev", 49: "item",
