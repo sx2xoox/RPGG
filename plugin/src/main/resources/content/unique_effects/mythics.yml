@@ -1,0 +1,83 @@
+# 신화 유물 6종 (직업당 1). skill_patch = content/engravings/mythic.yml 의 숨은 각인(순서대로 겹쳐 적용).
+# 일반 각인과 함께 적용되므로, 예를 들어 서리 각인을 낀 대지 가르기는 한 바퀴 도는 서리 베기가 된다.
+
+mythic_wedge_of_belfry:
+  items: [mythic_wedge_of_belfry]
+  name: 무너진 종루
+  description: [대지 가르기가 앞쪽 부채꼴 대신 내 둘레 5칸을 한 바퀴 베고, 출혈을 2중첩 남긴다. 5칸 안의 적에게 받는 피해가 10% 줄어든다. 내려찍기 스킬로 적을 맞히면 4초 동안 견고를 얻는다(6초에 한 번).]
+  axis: [melee, tank, dot]
+  skill_patch: [mythic_vanguard_cleave]
+  procs:
+    - trigger: hit
+      icd: 6
+      when: {source: skill, skill_tag: slam}
+      do:
+        - {type: status, to: self, effect: fortify, duration: 4}
+  modifiers:
+    - {type: taking, multiplier: 0.9, when: {max_distance: 5}}
+
+mythic_split_fletching:
+  items: [mythic_split_fletching]
+  name: 다섯 갈래 깃
+  description: [관통 사격이 화살 다섯 발을 부채꼴로 쏘고, 다섯 발 모두 끝까지 꿰뚫는다. 한 발의 위력은 45%다. 12칸 넘게 떨어진 적을 맞히면 공명력을 1% 되찾는다(0.5초에 한 번).]
+  axis: [ranged]
+  skill_patch: [mythic_seeker_fan, mythic_seeker_fan_pierce]
+  procs:
+    - trigger: hit
+      icd: 0.5
+      when: {min_distance: 12, source: skill}
+      do:
+        - {type: mana, percent: 0.01}
+
+mythic_unfading_star:
+  items: [mythic_unfading_star]
+  name: 식지 않는 별불
+  description: [불덩이가 터진 뒤 불길이 근처 적 넷에게 차례로 옮겨붙는다. 화상 피해가 들어가면 그 적 둘레 2.5칸에 무기 피해 30% 화염 피해가 번진다(1초에 한 번).]
+  axis: [element, dot]
+  skill_patch: [mythic_arcanist_fireball]
+  procs:
+    - trigger: dot_tick
+      icd: 1
+      when: {target_status: burn}
+      do:
+        - {type: burst, element: fire, coefficient: 0.3, radius: 2.5}
+
+mythic_cracked_clapper:
+  items: [mythic_cracked_clapper]
+  name: 사방으로 우는 추
+  description: [신성 강타가 앞쪽 대신 내 둘레 5칸을 내리치고, 둘레의 아군을 최대 생명력의 3%만큼 회복한다. 신성 피해를 주면 반경 6칸 아군의 공명력이 2% 찬다(5초에 한 번).]
+  axis: [support, element]
+  skill_patch: [mythic_cantor_smite]
+  procs:
+    - trigger: hit
+      icd: 5
+      when: {element: holy}
+      do:
+        - {type: mana, to: allies, radius: 6, percent: 0.02}
+
+mythic_knotted_cord:
+  items: [mythic_knotted_cord]
+  name: 풀리지 않는 매듭
+  description: [휘감기가 맞은 자리에 3초 동안 매듭을 남겨 1초마다 둘레 2.5칸의 적을 다시 묶고 피해를 준다. 묶인 적에게 주는 피해가 12% 늘어난다.]
+  axis: [status, melee]
+  skill_patch: [mythic_lasher_snare]
+  modifiers:
+    - {type: dealing, multiplier: 1.12, when: {target_status: bind}}
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {target_status: bind}
+      do:
+        - {type: status, effect: weaken, duration: 3}
+
+mythic_thirteenth_fan:
+  items: [mythic_thirteenth_fan]
+  name: 열세 번째 바퀴
+  description: [바람날이 부채꼴 대신 내 둘레를 베고, 0.5초 뒤 한 바퀴를 더 돈다(두 번째는 위력 50%). 적을 쓰러뜨리면 2초 동안 신속을 얻는다(3초에 한 번).]
+  axis: [melee, support]
+  skill_patch: [mythic_dancer_blade, mythic_dancer_blade_again]
+  procs:
+    - trigger: kill
+      icd: 3
+      do:
+        - {type: status, to: self, effect: haste, duration: 2}

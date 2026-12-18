@@ -58,7 +58,8 @@ public final class UniqueEngine implements Listener, StatProvider {
 
     static final PlayerSession.Attachment<Active> KEY = new PlayerSession.Attachment<>("builds.active", Active.class);
     static final String SOURCE_PREFIX = "unique:";
-    private static final Set<Trigger> NO_TARGET = Set.of(Trigger.CAST, Trigger.INTERVAL, Trigger.DAMAGED, Trigger.LOW_HEALTH);
+    /** Triggers that run without a live target (a kill's victim is already dying: only its spot is used). */
+    private static final Set<Trigger> NO_TARGET = Set.of(Trigger.CAST, Trigger.INTERVAL, Trigger.DAMAGED, Trigger.LOW_HEALTH, Trigger.KILL);
 
     /** A proc of one equipped effect; {@code slot} indexes the wearer's cooldown array. */
     record Bound(UniqueEffectDef def, Proc proc, int slot, double scale) {
@@ -172,7 +173,7 @@ public final class UniqueEngine implements Listener, StatProvider {
             for (Modifier m : d.modifiers()) {
                 (m.kind() == UniqueEffectDef.ModKind.DEALING ? a.dealing : a.taking).add(new BoundMod(d, m, e.getValue()));
             }
-            if (d.skillPatch() != null) a.patches.add(d.skillPatch());
+            a.patches.addAll(d.skillPatches());
         }
         a.ready = new long[slot];
         if (old != null) {

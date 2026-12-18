@@ -1037,9 +1037,9 @@ public final class HubPlanner {
                 new HubHouses.House(6, 7, 2, true, 1, "CALCITE", true, oak, clay, true, 0, false, "WARPED", 0, 2, 6),
                 new HubHouses.House(7, 7, 2, true, 2, "WHITE_TERRACOTTA", false, spruce, slate, false, 1, true, "DARK_OAK", 0, 3, 3));
         // west gate: two houses north of the road (fronts face south), one south of it (faces north)
-        HubHouses.row(c, lots, -44, -6, Dir.SOUTH,
+        HubHouses.row(c, lots, -45, -6, Dir.SOUTH,
                 new HubHouses.House(5, 6, 1, false, 2, "CALCITE", false, oak, slate, false, 0, false, "WARPED", 0, 2, 7),
-                new HubHouses.House(5, 5, 2, false, 1, "WHITE_TERRACOTTA", true, spruce, teal, false, 1, false, "BIRCH", 0, 2, 2));
+                new HubHouses.House(5, 5, 2, false, 1, "WHITE_TERRACOTTA", true, spruce, teal, false, 0, false, "BIRCH", 0, 2, 2));
         HubHouses.row(c, lots, -53, 7, Dir.NORTH,
                 new HubHouses.House(6, 6, 2, true, 1, "CALCITE", true, spruce, clay, true, -1, false, "MANGROVE", 0, 3, 5));
     }

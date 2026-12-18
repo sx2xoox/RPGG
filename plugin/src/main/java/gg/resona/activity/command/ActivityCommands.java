@@ -236,7 +236,7 @@ public final class ActivityCommands {
         String z = zone == null ? "" : zone;
         // inside a running tournament's zone the catch counts as from its pool, so the tournament scores it
         TournamentDirector.Running running = svc.tournaments.runningIn(z);
-        String table = running != null && !running.def.tables().isEmpty() ? running.def.tables().getFirst() : "admin";
+        String table = running != null && !running.def.tables().isEmpty() ? running.def.tables().iterator().next() : "admin";
         double cm = roll < 0 ? svc.fishing.onCatch(p, item, table, z) : svc.fishing.onCatch(p, item, table, z, roll);
         svc.commissions.onFish(p, item, cm);
         return 1;

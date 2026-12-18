@@ -1,0 +1,76 @@
+# 이름 있는 걸작 6종(제작). quality_scaled: 효과 크기 = 80% + 품질 × 5% (품질 0–4, 걸작 품질이면 100%).
+
+mw_steel_oath_ring:
+  items: [mw_steel_oath_ring]
+  name: 세 배로 물어 준다
+  quality_scaled: true
+  description: [피해를 받으면 5초 동안 최대 생명력 7%의 보호막을 얻는다. (8초에 한 번)]
+  axis: [tank]
+  procs:
+    - trigger: damaged
+      icd: 8
+      do:
+        - {type: shield, to: self, percent: 0.07, duration: 5}
+
+mw_twin_pendulum:
+  items: [mw_twin_pendulum]
+  name: 엇갈린 진자
+  quality_scaled: true
+  description: [치명타가 터지면 공명력을 2% 되찾는다. (2초에 한 번)]
+  axis: [crit]
+  procs:
+    - trigger: crit
+      icd: 2
+      do:
+        - {type: mana, percent: 0.02}
+
+mw_star_lens_ring:
+  items: [mw_star_lens_ring]
+  name: 먼 자리를 달구는 빛
+  quality_scaled: true
+  description: [10칸 넘게 떨어진 적을 맞히면 그 자리가 달아올라 반경 2.5칸에 무기 피해 40%의 같은 원소 피해를 준다. (3초에 한 번)]
+  axis: [ranged, element]
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {min_distance: 10}
+      do:
+        - {type: burst, coefficient: 0.4, radius: 2.5}
+
+mw_clockwork_finch:
+  items: [mw_clockwork_finch]
+  name: 태엽 감기
+  quality_scaled: true
+  description: [스킬을 쓰면 방울새가 날아올라 8초 동안 1초마다 가까운 적에게 무기 피해 40% 물리 피해를 준다. 한 마리만. (12초에 한 번)]
+  axis: [summon]
+  procs:
+    - trigger: cast
+      icd: 12
+      do:
+        - {type: summon, summon: clockwork_finch, duration: 8, interval: 20, coefficient: 0.4, radius: 8, max: 1, element: physical}
+
+mw_bell_charm:
+  items: [mw_bell_charm]
+  name: 넘친 쇳물
+  quality_scaled: true
+  description: [스킬로 적을 맞히면 반경 6칸의 아군이 최대 생명력의 3%만큼 회복한다. (6초에 한 번)]
+  axis: [support]
+  procs:
+    - trigger: hit
+      icd: 6
+      when: {source: skill}
+      do:
+        - {type: heal, to: allies, radius: 6, percent: 0.03}
+
+mw_tempered_whetstone:
+  items: [mw_tempered_whetstone]
+  name: 푸른 불티
+  quality_scaled: true
+  description: [4칸 안의 적을 맞히면 출혈을 1중첩 남긴다. (1.5초에 한 번)]
+  axis: [melee, dot]
+  procs:
+    - trigger: hit
+      icd: 1.5
+      when: {max_distance: 4}
+      do:
+        - {type: status, effect: bleed, duration: 5}

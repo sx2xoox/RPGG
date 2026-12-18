@@ -17,7 +17,7 @@ public final class CrossRules {
         public static final Limits DEFAULT = new Limits(60, 0.7, 1.25, 60);
     }
 
-    /** Class resources that only mean something inside their own class. */
+    /** Class resources whose stacks only build up inside their own class (skills that scale with or require them are refused). */
     static final Set<String> CLASS_RESOURCES = Set.of("tempo", "shared_tempo");
 
     private CrossRules() {
@@ -34,18 +34,16 @@ public final class CrossRules {
         UnaryOperator<SkillAction> probe = a -> {
             if (why[0] != null) return a;
             switch (a) {
+                // granting or spending tempo is harmless elsewhere (a small empower, a no-op removal); reading it is not
                 case SkillAction.Status s -> {
-                    if (CLASS_RESOURCES.contains(s.effect())) why[0] = "class_resource";
-                    else if (s.stacksFrom() != null) why[0] = "stacks_from";
-                }
-                case SkillAction.RemoveStatus r -> {
-                    if (CLASS_RESOURCES.contains(r.effect())) why[0] = "class_resource";
+                    if (s.stacksFrom() != null) why[0] = "stacks_from";
                 }
                 case SkillAction.ScaleByStacks sb -> {
                     if (CLASS_RESOURCES.contains(sb.effect())) why[0] = "class_resource";
                 }
                 case SkillAction.When w -> {
-                    if (w.condition() instanceof SkillAction.Condition.PreviousSkill) why[0] = "previous_skill";
+                    // the dancer's "same/different skill as last time" tempo rule only moves tempo, so it may come along
+                    if (w.condition() instanceof SkillAction.Condition.PreviousSkill && !movesClassResource(w.action())) why[0] = "previous_skill";
                     else if (w.condition() instanceof SkillAction.Condition.HasStatus h && CLASS_RESOURCES.contains(h.effect()))
                         why[0] = "class_resource";
                 }
@@ -67,6 +65,11 @@ public final class CrossRules {
             }
         }
         return why[0];
+    }
+
+    private static boolean movesClassResource(SkillAction a) {
+        return a instanceof SkillAction.Status s && CLASS_RESOURCES.contains(s.effect()) && s.stacksFrom() == null
+                || a instanceof SkillAction.RemoveStatus r && CLASS_RESOURCES.contains(r.effect());
     }
 
     /** Fixed rank of a borrowed skill at a character level (60: 3, 75: 4, 90: 5). */

@@ -47,7 +47,7 @@ public final class Cogvale implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -131,12 +131,15 @@ public final class Cogvale implements SitePlanner {
         plan.anchor(new BlockPlan.Anchor("gate_north", streetX(FLUME_Z - 5) + 0.5, g.top((int) streetX(FLUME_Z - 5), FLUME_Z - 5) + 1,
                 FLUME_Z - 4.5, 0, 0));
         streetLamps(plan, g);
+        laneBox(g);
         trees(plan, g, salt + 900);
         groveTrees(plan, g, ctx, salt + 950);
         Cover.paint(plan, g, ctx.layout, ctx.site.x(), ctx.site.z(), 78, Cover.RUST, salt + 1000, (x, z) -> {
             for (int[] k : bare) if (x >= k[0] && x <= k[2] && z >= k[1] && z <= k[3]) return false;
             return true;
         });
+
+        sunkenLane(plan, g, salt + 1100);
 
         plan.anchor(new BlockPlan.Anchor("square", way[0] - 4.5, g.top(way[0] - 5, way[1]) + 1, way[1] + 0.5, -90, 0));
         plan.anchor(new BlockPlan.Anchor("view", -760.5, 104, -520.5, Props.yaw(-830 + 760, -610 + 520), 18));
@@ -216,7 +219,7 @@ public final class Cogvale implements SitePlanner {
             plan.set(tx, ty + 1, tz + i, BlockSpec.of("WATER_CAULDRON", "level=3"));
             plan.set(tx - 1, ty + 1, tz + i, Mat.of("POLISHED_GRANITE").stairs(Dir.EAST, false));
         }
-        plan.set(tx + 1, ty + 1, tz + 1, BlockSpec.of("POLISHED_GRANITE_WALL"));
+        plan.set(tx + 1, ty + 1, tz + 1, BlockSpec.of("GRANITE_WALL"));
         plan.set(tx + 1, ty + 2, tz + 1, BlockSpec.of("IRON_BARS"));
         plan.set(tx + 1, ty + 3, tz + 1, BlockSpec.of("LIGHTNING_ROD".replace("LIGHTNING", "WAXED_OXIDIZED_LIGHTNING"), "facing=west"));
         // notice board: posts, a planked board under a little copper hood, papers and a lantern
@@ -916,4 +919,129 @@ public final class Cogvale implements SitePlanner {
             bare.add(new int[]{x - 2, z - 2, x + 2, z + 2});
         }
     }
+    // ------------------------------------------------------------------ sunken lane
+
+    /** Rows of the south road's cutting before the gate (the generator's road cut, up to 10 blocks deep). */
+    static final int LANE_Z0 = -536, LANE_Z1 = -478;
+
+    /** Road edges per lane row: {x0, x1, surface}, or null where the row has no road. */
+    private int[] laneRow(Ground g, int z) {
+        int x0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE;
+        for (int x = -830; x <= -740; x++) {
+            if (g.col(x, z).onRoad()) {
+                x0 = Math.min(x0, x);
+                x1 = Math.max(x1, x);
+            }
+        }
+        if (x0 > x1) return null;
+        return new int[]{x0, x1, g.top((x0 + x1) / 2, z)};
+    }
+
+    /** Keeps trees and cover off the lane banks (they are re-terraced by {@link #sunkenLane}). */
+    private void laneBox(Ground g) {
+        for (int z = LANE_Z0; z <= LANE_Z1; z += 6) {
+            int[] r = laneRow(g, z);
+            if (r != null) bare.add(new int[]{r[0] - 14, z - 3, r[1] + 14, z + 3});
+        }
+    }
+
+    /**
+     * The south road's last stretch runs in the generator's cutting, raw dirt banks up to ten blocks high that left the
+     * way into town dark and blank. Each bank is re-terraced into an old sunken lane: a grassy verge, then dry-stone
+     * retaining walls three blocks high stepping back from the road (mossy cobble, cobble and tuff with stone-brick
+     * courses), each wall topped by a planted ledge — fern, grass, leaf litter, the odd red bush — until the step meets the
+     * natural crest. Vines trail over some walls, a lamp stands on the verge every fourteen blocks on alternating sides,
+     * and autumn poplars crown the crest where the old trees were cleared. Light gets in, the banks read as built, and
+     * the road still climbs the same gentle grade.
+     */
+    private void sunkenLane(BlockPlan plan, Ground g, long salt) {
+        String[] dry = {"MOSSY_COBBLESTONE", "COBBLESTONE", "MOSSY_COBBLESTONE", "TUFF", "COBBLESTONE", "MOSSY_STONE_BRICKS"};
+        int lampI = 0;
+        for (int z = LANE_Z0; z <= LANE_Z1; z++) {
+            int[] r = laneRow(g, z);
+            if (r == null) continue;
+            int rTop = r[2];
+            for (int side = -1; side <= 1; side += 2) {
+                int edge = side < 0 ? r[0] : r[1];
+                int crest = rTop;
+                for (int d = 3; d <= 13; d++) crest = Math.max(crest, g.top(edge + side * d, z));
+                int rise = crest - rTop;
+                if (rise <= 2) continue;
+                // the old forest trees stood on the banks: clear them before the banks are cut back
+                plan.sweep(BlockPlan.SweepOp.rect(edge + side, z, edge + side * 13, z, rTop - 1, crest + 30, 4));
+                int prev = 0;
+                for (int d = 1; d <= 13; d++) {
+                    int lim = d <= 2 ? 0 : d <= 5 ? 3 : d <= 8 ? 6 : d <= 11 ? 9 : 12;
+                    int lvl = Math.min(lim, rise);
+                    int x = edge + side * d;
+                    int top = g.top(x, z);
+                    if (lvl >= rise && top >= crest - 1 && d > 3) break;          // the natural crest: leave it
+                    int tgt = rTop + lvl;
+                    boolean wall = lvl > prev;
+                    // cut the bank back (one block over the old top too, for grass and leaves on it) or fill a dip
+                    for (int y = tgt + 1; y <= top + 1; y++) plan.set(x, y, z, BlockSpec.AIR);
+                    for (int y = top + 1; y < tgt; y++) plan.set(x, y, z, BlockSpec.of("DIRT"));
+                    if (wall) {
+                        // dry-stone face from the lower ledge up; a coping course of mossy cobble
+                        for (int y = rTop + prev + 1; y <= tgt; y++) {
+                            boolean course = Math.floorMod(y - rTop, 3) == 0 && Rand.u(salt + 3, x, z) < 0.6;
+                            String m = course ? (Rand.u(salt + 4, x, y, z) < 0.5 ? "STONE_BRICKS" : "MOSSY_STONE_BRICKS")
+                                    : dry[(int) ((Rand.patch(salt + 5, x, y, z, 1.6) + 1) * 0.5 * dry.length) % dry.length];
+                            if (y == tgt) m = Rand.patch(salt + 6, x, z, 2.0) > -0.2 ? "MOSSY_COBBLESTONE" : "COBBLESTONE";
+                            plan.set(x, y, z, BlockSpec.of(m));
+                        }
+                        // vines trailing over the wall face toward the road
+                        if (tgt - rTop - prev >= 2 && Rand.patch(salt + 7, x, z * 0.7, 2.5) > 0.35) {
+                            int vx = x - side;
+                            String face = side > 0 ? "east=true" : "west=true";
+                            int len = 1 + (int) (Rand.u(salt + 8, x, z) * (tgt - rTop - prev - 1));
+                            for (int k = 0; k < len; k++) {
+                                int vy = tgt - k;
+                                if (vy <= rTop + prev) break;
+                                BlockSpec at = plan.get(vx, vy, z);
+                                if (at != null && !at.isAir()) break;
+                                if (g.top(vx, z) >= vy && (at == null)) break;
+                                plan.set(vx, vy, z, BlockSpec.of("VINE", face));
+                            }
+                        }
+                        double moss = Rand.u(salt + 9, x, z);
+                        if (moss < 0.25) plan.set(x, tgt + 1, z, BlockSpec.of("MOSS_CARPET"));
+                    } else {
+                        // verge and ledges: turf and planting
+                        double p = Rand.patch(salt + 10, x, z, 3.0);
+                        String turf = d <= 2 ? (p > 0.25 ? "COARSE_DIRT" : p > -0.3 ? "GRASS_BLOCK" : "ROOTED_DIRT")
+                                : (p > 0.45 ? "PODZOL" : p > -0.45 ? "GRASS_BLOCK" : "COARSE_DIRT");
+                        plan.set(x, tgt, z, BlockSpec.of(turf));
+                        double u = Rand.u(salt + 11, x, z);
+                        BlockSpec plant = null;
+                        if (d >= 2) {
+                            if (u < 0.22) plant = BlockSpec.of("FERN");
+                            else if (u < 0.40) plant = BlockSpec.of("SHORT_GRASS");
+                            else if (u < 0.52) plant = BlockSpec.of("LEAF_LITTER", "facing=" + (u < 0.46 ? "north" : "east") + ",segment_amount=" + (1 + (int) (u * 37) % 4));
+                            else if (u < 0.56 && d >= 4) plant = BlockSpec.of(u < 0.54 ? "RED_POPLAR_LEAVES" : "ORANGE_POPLAR_LEAVES", "persistent=true");
+                            else if (u < 0.59) plant = BlockSpec.of("BUSH");
+                        }
+                        if (plant != null && !turf.equals("COARSE_DIRT")) plan.set(x, tgt + 1, z, plant);
+                    }
+                    prev = lvl;
+                }
+                // crest poplars where the forest trees were cleared, one every nine rows on alternating sides
+                if (Math.floorMod(z + (side > 0 ? 4 : 0), 9) == 0 && rise >= 5) {
+                    int tx = edge + side * (rise >= 9 ? 12 : rise >= 6 ? 10 : 7);
+                    int ty = g.top(tx, z);
+                    BlockSpec here = plan.get(tx, ty, z);
+                    if (here == null || !here.isAir()) RustKit.autumnTree(plan, tx, Math.min(ty, rTop + rise), z, 7 + (int) (Rand.u(salt + 12, z) * 3), salt + z * 7L + side);
+                }
+            }
+            // a lamp on the verge every fourteen rows, alternating sides, arm over the road
+            if (Math.floorMod(z, 14) == 0) {
+                boolean east = (lampI++ & 1) == 0;
+                int x = east ? r[1] + 2 : r[0] - 2;
+                BlockSpec v = plan.get(x, rTop, z);
+                int ly = v != null && !v.isAir() && plan.get(x, rTop + 1, z) != null ? rTop : g.top(x, z);
+                RustKit.lamp(plan, x, ly, z, east ? Dir.WEST : Dir.EAST, lampI % 3 == 0);
+            }
+        }
+    }
+
 }

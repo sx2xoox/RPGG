@@ -744,22 +744,27 @@ def drawn():
     ], dict(P="parch.5", p="parch.3", z="ink.3"),
         "Talk: a parchment speech bubble with three dots.")
 
+    # three companions shoulder to shoulder: the middle one a head taller and in front, the two beside half a step
+    # back. Heads stand apart (2 px of outline between them) so the trio never merges into one blob at 1x; three
+    # skin tones, three hair colours, red / green / blue tabards.
     add("achievement/party", [
         "",
-        "",
-        "...WSs....WSs...",
-        "..WSSSs..WSSSs..",
-        "..SzzSs..SzzSs..",
-        "..SSSSs.WWSsSs..",
-        "...SSs.WSSSs....",
-        "..AAAa.SzzSs.BB.",
-        ".AAAAAaSSSSsBBBb",
-        ".AaAAaCCSSsCBbBb",
-        ".AAAAaCCCCCCBBBb",
-        "..aaa.CCCCCC.bb.",
-        ".......cccc.....",
-    ], dict(STEEL, A="hp.2", a="hp.1", B="mp.2", b="mp.1", C="xp.2", c="xp.1"),
-        "Party: three helmeted companions shoulder to shoulder in red, green and blue tabards.")
+        "......HHHh......",
+        ".....HFFFfh.....",
+        ".OOo.HkFkfh.YYy.",
+        ".Jkj..FFFf..Lkl.",
+        ".JJj...ff...LLl.",
+        "..j.CCCCCCCc.l..",
+        "AAAaCCCGGCCcBBBb",
+        "AAAaCCCGGCCcBBBb",
+        "AaAaCCCCCCCcBbBb",
+        "AAAaCCCCCCCcBBBb",
+        "aaaacCCCCCCcbbbb",
+        "....cccccccc....",
+    ], dict(F="skin_a.3", f="skin_a.2", J="skin_d.2", j="skin_d.1", L="skin_b.3", l="skin_b.2", k="ink.1",
+            H="hair_auburn.3", h="hair_auburn.2", O="hair_dark.3", o="hair_dark.2", Y="hair_blond.3",
+            y="hair_blond.2", A="hp.2", a="hp.1", B="mp.2", b="mp.1", C="xp.2", c="xp.1", G="gold.4"),
+        "Party: three companions shoulder to shoulder, the middle one in front, in red, green and blue tabards.")
 
     lw = canvas()
     for k in range(12):

@@ -1,0 +1,423 @@
+# 파공자 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
+# 감전을 소모하는 스킬(벼락 터뜨리기·끝내기 등)은 상태이상을 바꾸지 않는다: 소모 대상이 같이 바뀌면 묶음이 깨진다.
+
+air_crack_fire:
+  skill: air_crack
+  kind: element
+  tier: 1
+  name: 불티 파공
+  description: [채찍 끝에서 불티가 튄다. 화염 피해를 주고, 감전 대신 화상을 건다.]
+  changes: {element: fire, statuses: {shock: burn}}
+
+air_crack_double:
+  skill: air_crack
+  kind: form
+  tier: 2
+  name: 겹소리
+  description: [0.5초 뒤 같은 자리에서 파공음이 한 번 더 터진다. 두 번째는 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 10, radius: 2, power: 0.45}
+
+air_crack_refund:
+  skill: air_crack
+  kind: extra
+  tier: 3
+  name: 손목 반동
+  description: [맞히면 공명력을 3% 되찾는다.]
+  changes:
+    add:
+      - {type: mana, target: self, percent: 0.03}
+
+binding_lash_frost:
+  skill: binding_lash
+  kind: element
+  tier: 1
+  name: 얼음 올가미
+  description: [냉기 피해를 주고 묶인 적에게 냉기를 2중첩 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, target: primary, effect: chill, stacks: 2, duration: 4}
+
+binding_lash_chain:
+  skill: binding_lash
+  kind: form
+  tier: 2
+  name: 줄줄이 휘감기
+  description: [채찍이 근처 적 둘을 더 휘감는다. 옮길 때마다 위력이 줄어든다.]
+  changes:
+    form: {type: chain, jumps: 3, range: 5, falloff: 0.75}
+
+binding_lash_bleed:
+  skill: binding_lash
+  kind: extra
+  tier: 3
+  name: 가시 올가미
+  description: [묶인 적에게 출혈을 2중첩 남긴다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: bleed, stacks: 2, duration: 5}
+
+snapback_lightning:
+  skill: snapback
+  kind: element
+  tier: 1
+  name: 벼락 되감기
+  description: [번개 피해를 주고 맞은 적에게 감전을 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, area: {shape: line, length: 7, width: 1.4, at: caster}, effect: shock, duration: 3}
+
+snapback_guard:
+  skill: snapback
+  kind: extra
+  tier: 2
+  name: 물러서며 막기
+  description: [물러서는 순간 3초 동안 최대 생명력 5%의 보호막을 두른다.]
+  changes:
+    add_on_cast:
+      - {type: shield, target: self, percent: 0.05, duration: 3}
+
+snapback_quick:
+  skill: snapback
+  kind: extra
+  tier: 3
+  name: 가벼운 되감기
+  description: [재사용 대기 시간이 30% 줄어드는 대신 위력이 20% 낮아진다.]
+  changes: {cooldown: 0.7, power: 0.8}
+
+lash_flurry_lightning:
+  skill: lash_flurry
+  kind: element
+  tier: 1
+  name: 번개 난타
+  description: [번개 피해를 주고, 세 번에 한 번꼴로 감전을 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, area: {shape: line, length: 6.5, width: 1.8, at: caster}, effect: shock, duration: 3, chance: 0.35}
+
+lash_flurry_fire:
+  skill: lash_flurry
+  kind: element
+  tier: 2
+  name: 불 난타
+  description: [화염 피해를 주고, 세 번에 한 번꼴로 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {shape: line, length: 6.5, width: 1.8, at: caster}, effect: burn, duration: 3, chance: 0.35}
+
+lash_flurry_heavy:
+  skill: lash_flurry
+  kind: extra
+  tier: 3
+  name: 묵직한 난타
+  description: [위력이 20% 오르는 대신 공명력을 1.3배 쓴다.]
+  changes: {power: 1.2, cost: 1.3}
+
+thunderclap_frost:
+  skill: thunderclap
+  kind: element
+  tier: 1
+  name: 서리 벽력
+  description: [냉기 피해를 주고, 감전 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {shock: chill}}
+
+thunderclap_ring:
+  skill: thunderclap
+  kind: form
+  tier: 2
+  name: 사방 벽력
+  description: [앞이 아니라 내 둘레로 터진다. 범위가 좁아지고 위력은 조금 낮다.]
+  changes:
+    form: {type: nova, radius: 4.5, power: 0.85}
+
+thunderclap_echo:
+  skill: thunderclap
+  kind: form
+  tier: 3
+  name: 우레 뒤 우레
+  description: [1초 뒤 같은 자리에서 한 번 더 울린다. 두 번째는 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 4, power: 0.45}
+
+hook_and_reel_lightning:
+  skill: hook_and_reel
+  kind: element
+  tier: 1
+  name: 벼락 갈고리
+  description: [번개 피해를 주고, 냉기 대신 감전을 건다.]
+  changes: {element: lightning, statuses: {chill: shock}}
+
+hook_and_reel_bind:
+  skill: hook_and_reel
+  kind: extra
+  tier: 2
+  name: 놓지 않는 갈고리
+  description: [끌려온 적을 1.5초 동안 묶는다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 3.5}, effect: bind, duration: 1.5}
+
+hook_and_reel_twice:
+  skill: hook_and_reel
+  kind: form
+  tier: 3
+  name: 다시 던지기
+  description: [1.5초 뒤 같은 자리에 갈고리를 한 번 더 던진다. 두 번째는 위력이 낮다.]
+  changes:
+    cooldown: 1.15
+    form: {type: echo, delay: 30, radius: 3.5, power: 0.5}
+
+shatter_echo_frost:
+  skill: shatter_echo
+  kind: element
+  tier: 1
+  name: 얼음 파열음
+  description: [냉기 피해를 준다. 파열음이 터질 때 냉기를 2중첩 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, target: primary, effect: chill, stacks: 2, duration: 4}
+
+shatter_echo_chain:
+  skill: shatter_echo
+  kind: form
+  tier: 2
+  name: 번지는 파열음
+  description: [파열음이 근처 적 둘에게 더 번진다. 번질 때마다 위력이 줄어든다.]
+  changes:
+    form: {type: chain, jumps: 3, range: 5, falloff: 0.7}
+
+shatter_echo_weaken:
+  skill: shatter_echo
+  kind: extra
+  tier: 3
+  name: 금 간 방어
+  description: [맞은 적에게 약화를 건다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: weaken, duration: 5}
+
+sonic_cage_lightning:
+  skill: sonic_cage
+  kind: element
+  tier: 1
+  name: 번개 가두리
+  description: [번개 피해를 준다. 가두리를 칠 때 안의 적에게 감전을 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, area: {radius: 4}, effect: shock, duration: 4}
+
+sonic_cage_void:
+  skill: sonic_cage
+  kind: element
+  tier: 2
+  name: 소리 없는 가두리
+  description: [공허 피해를 준다. 가두리를 칠 때 안의 적을 1.5초 동안 침묵시킨다.]
+  changes:
+    element: void
+    add:
+      - {type: status, area: {radius: 4}, effect: silence, duration: 1.5}
+
+sonic_cage_here:
+  skill: sonic_cage
+  kind: form
+  tier: 3
+  name: 발밑 가두리
+  description: [멀리 치지 않고 내 둘레에 가두리를 친다.]
+  changes:
+    form: {type: nova, radius: 4}
+
+lashing_snare_fire:
+  skill: lashing_snare
+  kind: element
+  tier: 1
+  name: 불 올가미
+  description: [화염 피해를 주고, 묶인 적에게 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {shape: cone, radius: 7, angle: 100, at: caster, max: 5}, effect: burn, duration: 4}
+
+lashing_snare_echo:
+  skill: lashing_snare
+  kind: form
+  tier: 2
+  name: 다시 조이기
+  description: [1초 뒤 채찍이 한 번 더 조인다. 두 번째는 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 3, power: 0.45}
+
+lashing_snare_weaken:
+  skill: lashing_snare
+  kind: extra
+  tier: 3
+  name: 힘 빼기
+  description: [묶인 적에게 약화를 건다. 재사용 대기 시간이 10% 늘어난다.]
+  changes:
+    cooldown: 1.1
+    add:
+      - {type: status, area: {shape: cone, radius: 7, angle: 100, at: caster, max: 5}, effect: weaken, duration: 5}
+
+tether_lightning:
+  skill: tether
+  kind: element
+  tier: 1
+  name: 벼락 목줄
+  description: [번개 피해를 주고, 목줄을 건 적에게 감전을 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, target: primary, effect: shock, duration: 4}
+
+tether_drain:
+  skill: tether
+  kind: extra
+  tier: 2
+  name: 빨아들이는 목줄
+  description: [목줄을 걸면 내 생명력을 최대치의 4% 회복한다.]
+  changes:
+    add:
+      - {type: heal, target: self, percent: 0.04}
+
+tether_chain:
+  skill: tether
+  kind: form
+  tier: 3
+  name: 두 갈래 목줄
+  description: [목줄이 근처 적 하나에게 더 걸린다. 두 번째는 위력이 낮다.]
+  changes:
+    form: {type: chain, jumps: 2, range: 6, falloff: 0.7}
+
+cinch_frost:
+  skill: cinch
+  kind: element
+  tier: 1
+  name: 얼음 조이기
+  description: [냉기 피해를 주고, 약화 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {weaken: chill}}
+
+cinch_shield:
+  skill: cinch
+  kind: extra
+  tier: 2
+  name: 움켜쥔 손
+  description: [조이고 나서 4초 동안 최대 생명력 6%의 보호막을 얻는다.]
+  changes:
+    add_on_cast:
+      - {type: shield, target: self, percent: 0.06, duration: 4}
+
+cinch_twice:
+  skill: cinch
+  kind: form
+  tier: 3
+  name: 한 번 더 조이기
+  description: [1.5초 뒤 같은 자리를 한 번 더 조인다. 두 번째는 위력이 낮다.]
+  changes:
+    cooldown: 1.15
+    form: {type: echo, delay: 30, radius: 3.5, power: 0.45}
+
+lightning_lash_frost:
+  skill: lightning_lash
+  kind: element
+  tier: 1
+  name: 서리 채찍질
+  description: [냉기 피해를 주고, 감전 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {shock: chill}}
+
+lightning_lash_spread:
+  skill: lightning_lash
+  kind: form
+  tier: 2
+  name: 튀는 번개
+  description: [채찍 끝에 맞은 자리에서 번개가 둘레로 한 번 더 튄다. 튄 번개는 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 4, radius: 3, power: 0.4}
+
+lightning_lash_refund:
+  skill: lightning_lash
+  kind: extra
+  tier: 3
+  name: 손에 남는 번개
+  description: [맞히면 공명력을 4% 되찾는다. 위력은 10% 낮아진다.]
+  changes:
+    power: 0.9
+    add:
+      - {type: mana, target: self, percent: 0.04}
+
+shock_burst_fire:
+  skill: shock_burst
+  kind: element
+  tier: 1
+  name: 불꽃 터뜨리기
+  description: [터지는 감전이 불로 바뀐다. 화염 피해를 준다.]
+  changes: {element: fire}
+
+shock_burst_wide:
+  skill: shock_burst
+  kind: form
+  tier: 2
+  name: 널리 터뜨리기
+  description: [0.5초 뒤 터진 자리 둘레에 여파가 한 번 더 퍼진다.]
+  changes:
+    form: {type: echo, delay: 10, radius: 4, power: 0.4}
+
+shock_burst_stun:
+  skill: shock_burst
+  kind: extra
+  tier: 3
+  name: 얼얼한 여운
+  description: [맞은 적을 0.6초 기절시킨다. 재사용 대기 시간이 15% 늘어난다.]
+  changes:
+    cooldown: 1.15
+    add:
+      - {type: status, target: primary, effect: stun, duration: 0.6}
+
+finisher_void:
+  skill: finisher
+  kind: element
+  tier: 1
+  name: 검은 끝내기
+  description: [공허 피해를 준다.]
+  changes: {element: void}
+
+finisher_cleave:
+  skill: finisher
+  kind: form
+  tier: 2
+  name: 휩쓰는 끝내기
+  description: [한 적이 아니라 내 둘레를 휩쓴다. 위력은 낮아진다.]
+  changes:
+    form: {type: nova, radius: 3.5, power: 0.7}
+
+finisher_heal:
+  skill: finisher
+  kind: extra
+  tier: 3
+  name: 숨 돌리기
+  description: [맞히면 내 생명력을 최대치의 5% 회복한다.]
+  changes:
+    add:
+      - {type: heal, target: self, percent: 0.05}
+
+first_crack_fire:
+  skill: first_crack
+  kind: element
+  tier: 3
+  name: 불길 가르기
+  description: [금이 불길로 바뀌어 화염 피해를 준다.]
+  changes: {element: fire}
+
+first_crack_echo:
+  skill: first_crack
+  kind: form
+  tier: 4
+  name: 메아리치는 금
+  description: [1.5초 뒤 같은 줄을 따라 금이 한 번 더 간다. 두 번째는 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 30, power: 0.4}

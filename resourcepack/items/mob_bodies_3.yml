@@ -262,6 +262,41 @@ items:
     model: mob_body/miner_crystals
     textures: {"0": {png: item/mob_body/miner_crystals.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/abyss_priest_robe:            # abyss priest robe: black robe with silver ringed-hole embroidery, slate stole and cuffs
+    type: model
+    model: mob_body/abyss_priest_robe
+    textures: {"0": {png: item/mob_body/abyss_priest_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/abyss_hierarch_robe:            # abyss hierarch robe: black robe with silver ringed-hole embroidery, slate stole, long silver-edged black cape
+    type: model
+    model: mob_body/abyss_hierarch_robe
+    textures: {"0": {png: item/mob_body/abyss_hierarch_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mire_witch_cap:            # mire witch hat: tall shaggy ink-cap mushroom, ink-drip rim, glowing orange spots, grey hair
+    type: model
+    model: mob_body/mire_witch_cap
+    textures: {"0": {png: item/mob_body/mire_witch_cap.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mire_witch_dress:            # mire witch dress: mossy shawl, mud dress, stained apron, potion belt, steaming bowl
+    type: model
+    model: mob_body/mire_witch_dress
+    textures: {"0": {png: item/mob_body/mire_witch_dress.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hessa_head:            # hessa head: black wool shawl wrapped over the hat, flopped peak, white headband, herbs
+    type: model
+    model: mob_body/hessa_head
+    textures: {"0": {png: item/mob_body/hessa_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hessa_robe:            # hessa robe: black shawl with ash fringe, black dress, stained midwife apron, ember ladle
+    type: model
+    model: mob_body/hessa_robe
+    textures: {"0": {png: item/mob_body/hessa_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hessa_basket:            # hessa basket: woven willow back basket, dried herb bundles, bottle, linen roll, bell
+    type: model
+    model: mob_body/hessa_basket
+    textures: {"0": {png: item/mob_body/hessa_basket.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/bogkeeper_helm:            # bogkeeper helm: verdigris bell fragment worn as a helmet, rag-wrapped face, lotus leaf on the lips
     type: model
     model: mob_body/bogkeeper_helm
@@ -292,8 +327,19 @@ items:
     model: mob_body/abyss_archer_head
     textures: {"0": {png: item/mob_body/abyss_archer_head.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/abyss_priest_head:            # abyss priest head: black hood, face hidden by a silver-thread veil with a ringed hole
+    type: model
+    model: mob_body/abyss_priest_head
+    textures: {"0": {png: item/mob_body/abyss_priest_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/abyss_hierarch_head:            # abyss hierarch head: veiled black hood rising into a tall mitre, big silver hole emblem, gold ring at the peak
+    type: model
+    model: mob_body/abyss_hierarch_head
+    textures: {"0": {png: item/mob_body/abyss_hierarch_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob/bog_hook: {type: handheld, texture: {sprite: item/mob_body/bog_hook}}
   mob/miner_pick_cracked: {type: handheld, texture: {sprite: item/mob_body/miner_pick_cracked}}
+  mob/void_censer: {type: handheld, texture: {sprite: item/mob_body/void_censer}}
   mob/void_bow:
     type: bow
     texture: {sprite: item/mob_body/void_bow}

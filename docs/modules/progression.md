@@ -232,6 +232,7 @@ s1_first_frost:
 | `/rpgprog paragon <player> <n>` | | `resona.admin` | 공명 레벨 n 올리기(최고 레벨 필요, LevelService 로 경험치를 줘 실제 레벨업 경로를 탐) |
 | `/rpgprog constellation clear <player>` | | `resona.admin` | 모든 성좌 무료 초기화 |
 | `/rpgprog codex reset <player>` · `codex lore <player> <id>` | | `resona.admin` | 도감 초기화 · 이야기 해금 |
+| `/rpgprog codex kills <player> <mob\|all> <n>` | | `resona.admin` | 도감 처치 수를 바로 정함(검수용: 이야기 해금·알림 없음) |
 | `/rpgprog achievement grant <player> <id> [tier]` · `reset <player> <id\|all>` | | `resona.admin` | 업적 지급 · 초기화(칭호·슬롯은 남음) |
 | `/rpgprog title grant\|revoke <player> <id>` | | `resona.admin` | 칭호 |
 | `/rpgprog reputation add\|set <player> <faction> <n>` · `reset <player>` | | `resona.admin` | 평판 |
@@ -327,7 +328,7 @@ state: `lit` 켜짐, `open` 고를 수 있음, `dim` 아직 못 감. 모두 투�
 | `tab_lore` / `tab_lore_on` | 끈으로 묶은 낡은 책 (기록된 책) |
 | `unknown` | 물음표가 찍힌 빈 쪽지 (회색 염료) |
 | `lore_history` / `lore_places` / `lore_people` / `lore_factions` / `lore_rumors` | 이야기 분류 표지: 금 간 종 / 이정표 / 얼굴 실루엣 / 깃발 / 귀 옆 말풍선 (책, 새 글은 책과 깃펜) |
-| `mob/<mob id>` (선택, 71종) | 몬스터 초상 아이콘. 없으면 분류별 바닐라(야수 가죽, 인간형 철 검, 정령 팬텀 막, 구조물 철 블록, 언데드 뼈, 이형 엔더의 눈, 원소 블레이즈 가루, 교단 종) |
+| `mob/<mob id>` (도감 몬스터 99종 전부 있음) | 몬스터 초상: 공용 틀 안의 흉상 16×16. 틀 테 금속 = 등급(일반 강철, 정예 금, 챔피언 보라, 보스 금 + 붉은 모서리 보석, 월드 보스 금 + 청록 보석), 안쪽 바탕 = 지역 색(들판 이끼, 녹슨 숲 녹, 사구 청록, 설원 남색, 늪 짙은 청록, 심연 보라, 종탑 노을 호박). `tools/pack/art/codex_portraits.py` (docs/ART.md "누락 아트·바닐라 문구 채우기"). 없으면 분류별 바닐라(야수 가죽, 인간형 철 검, 정령 팬텀 막, 구조물 철 블록, 언데드 뼈, 이형 엔더의 눈, 원소 블레이즈 가루, 교단 종) |
 
 ### 7.5 업적 (`resona:gui/achievement/…`, 16×16)
 | 모델 | 설명 (대체) |

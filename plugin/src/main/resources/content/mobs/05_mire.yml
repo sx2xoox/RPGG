@@ -72,6 +72,12 @@ mire_witch:
   damage: 1.15
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
   codex: humanoid
+  body:
+    hide_base: false
+    plate_lift: 0.35
+    parts:
+      - {model: mob_body/mire_witch_dress, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/mire_witch_cap, at: [0, 1.5234375, 0], scale: 0.9375, neck: [0, 1.40625, 0]}
   resist: {void: 0.7}
   loot: zone_mire_normal
   abilities:
@@ -199,6 +205,13 @@ bog_matron_hessa:
   scale: 1.7
   attack: {style: caster, element: fire, range: 14, interval: 1.8, model: mob/orb_fire}
   codex: humanoid
+  body:
+    hide_base: false
+    plate_lift: 0.3
+    parts:
+      - {model: mob_body/hessa_robe, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/hessa_head, at: [0, 1.5234375, 0], scale: 0.9375, neck: [0, 1.40625, 0]}
+      - {model: mob_body/hessa_basket, at: [0, 0.9375, 0], scale: 0.9375}
   color: legendary
   resist: {fire: 0.5, void: 0.7}
   weakness: frost

@@ -50,6 +50,21 @@ add("plague_toad", [
     "a plague toad head-on: bulging eyes on top, a grey-green lump of warts on its back with sulphur-yellow "
     "pustules, a wide flat mouth, pale throat.")
 
+variant("toad_mother", "plague_toad", dict(E="xp.2@190", e="xp.3", u="xp.0", P="dye_linen.3", p="dye_linen.2",
+                                            Q="parch.5"),
+        "the plague toad mother: the plague toad's warty back carrying a clutch of translucent green eggs that "
+        "rises over the frame, and under the mouth a swollen pale vocal sac that fills the whole bottom of the bust.",
+        patch=[
+            (0, "....eEeEeE...."),
+            (1, "..AAAEuEuAAA.."),
+            (2, ".AwkAeEEEAwkA."),
+            (9, "ABPPPPPPPPPBCC"),
+            (10, "APQPPPPPPPPpCC"),
+            (11, "APQPPPPPPPPpC."),
+            (12, "APPPPPPPPPppCC"),
+            (13, "ABpPPPPPPPpBCC"),
+        ])
+
 add("ember_ooze", [
     "..............",
     "..............",
@@ -147,21 +162,21 @@ add("bog_leech", [
     "away, two sulphur-yellow stripes down the back, mud-brown belly.")
 
 add("mire_hunter", [
-    "..............",
-    ".....RRRR.....",
-    "....RrRRrR....",
-    "...RrRrrRrR...",
-    "...rRkRRkRr...",
-    "...RrRRRRrRg..",
-    "...rRrRRrRr...",
-    "....RrRRrR....",
-    "..FFFRrrRFFF..",
-    ".FfFFFFFFFFfF.",
-    "FfFfFFFFFFfFfF",
-    "FFfFfFFFFfFfFF",
-    "fFFfFfFFfFfFFf",
-    "FfFFfFFFFfFFfF",
-], dict(R="wood.2", r="wood.1", g="gold.4", F="ash.3", f="ash.2"),
+    ".....r...r....",
+    "....rRr.rRr...",
+    "...rRRRrRRRr..",
+    "...RRrRRRrRR..",
+    "...RkkrRrkkR..",
+    "...rRRRrRRRrg.",
+    "...RrRrRrRrR..",
+    "....RRrRrRR...",
+    "..fHHrRRrHHf..",
+    ".fHFFHFrHFFHf.",
+    "fHFFfHFFHfFFHf",
+    "HFFfHFFfFHfFFH",
+    "FFfHFFfHFFfHFF",
+    "FfHFFfHFFfHFFf",
+], dict(R="wood.3", r="wood.1", g="gold.4", H="ash.4", F="ash.2", f="ash.1"),
     "the mire hunter: a mask woven from mangrove roots with two eye holes, one gold earring, a cape of grey-black "
     "heron feathers over the shoulders.")
 

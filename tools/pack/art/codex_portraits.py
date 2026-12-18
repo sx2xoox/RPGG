@@ -11,7 +11,7 @@ Every codex monster gets one 16x16 framed bust. The frame is shared so the 7x5 c
   (normal steel, elite gold, champion violet, boss gold + red corner gems, world boss gold + resonance-cyan gems);
 * the 12x12 field is the monster's zone colour, lighter in the upper half (the zone band of docs/modules/
   mob_bodies.md 3.1: fields moss, rustwood rust-black, dunes sea-glass teal, tundra indigo, mire bog teal, deep violet,
-  belfry dusk - picked so the warm sand and bog bodies stand off their field), with a one-texel cast shadow under the top and left rim (light from the top-left);
+  belfry dusk amber - picked so the warm sand and bog bodies stand off their field), with a one-texel cast shadow under the top and left rim (light from the top-left);
 * the bust is a hand-drawn 14x14 motif laid over the rim + field. Below the middle row the rim crops the bust
   (shoulders end at the frame); above it horns, ears, hat brims and crowns may break out over the rim, which
   is what gives each portrait its own silhouette at 1x.
@@ -55,9 +55,9 @@ FIELDS = {  # upper half, lower half (+ cast shadow uses the lower colour)
     "rustwood": ("rust.0", "ink.1"),
     "dunes": ("cyan.1", "cyan.0"),
     "tundra": ("dye_indigo.1", "dye_indigo.0"),
-    "mire": ("xp.0", "ash.0"),
+    "mire": ("set.1", "set.0"),
     "deep": ("vio.1", "vio.0"),
-    "belfry": ("cloth.0", "ink.0"),
+    "belfry": ("legendary.1", "cloth.1"),
 }
 FILE_ZONE = {"01": "fields", "02": "rustwood", "03": "dunes", "04": "tundra", "05": "mire", "06": "deep",
              "07": "belfry", "08": "belfry"}
@@ -166,22 +166,42 @@ def variant(mid, base, keys, note, patch=None, zone=None):
     add(mid, rows, k, note, zone=zone or b["zone"])
 
 
+REGION_HEADERS = {"속삭이는 들판": "fields", "녹슨 숲": "rustwood", "유리 사구": "dunes", "숨죽인 설원": "tundra",
+                  "잿빛 늪": "mire", "텅 빈 심층": "deep", "무너진 종탑": "belfry"}
+
+
+def header_zones(text):
+    """09_variants / 10_rares group their monsters under region comment headers: id -> zone."""
+    out, zone = {}, None
+    for line in text.splitlines():
+        if line.startswith("#"):
+            for name, z in REGION_HEADERS.items():
+                if name in line:
+                    zone = z
+        elif line and not line[0].isspace() and line.rstrip().endswith(":") and zone:
+            out[line.rstrip()[:-1]] = zone
+    return out
+
+
 def content_mobs():
     """id -> (rank, zone) for every codex monster in content/mobs/*.yml."""
     import yaml
     out = {}
     for f in sorted(MOBS.glob("*.yml")):
-        d = yaml.safe_load(f.read_text(encoding="utf-8"))
+        text = f.read_text(encoding="utf-8")
+        hz = header_zones(text)
+        d = yaml.safe_load(text)
         mobs = d.get("mobs", d) if isinstance(d, dict) else d
         items = mobs.items() if isinstance(mobs, dict) else [(m.get("id"), m) for m in mobs]
         for mid, m in items:
             if not isinstance(m, dict) or not m.get("codex"):
                 continue
-            out[mid] = (m.get("rank") or "normal", FILE_ZONE.get(f.name[:2]))
+            out[mid] = (m.get("rank") or "normal", FILE_ZONE.get(f.name[:2]) or hz.get(mid))
     return out
 
 
 def build():
+    sys.modules.setdefault("codex_portraits", sys.modules[__name__])   # run as a script: one registry
     import codex_portraits_a  # noqa: F401  fields + rustwood
     import codex_portraits_b  # noqa: F401  dunes + tundra
     import codex_portraits_c  # noqa: F401  mire + deep

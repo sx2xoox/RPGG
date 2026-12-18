@@ -105,6 +105,7 @@ class Server:
         self.tail = LogTail(self.log_path)
 
     def start(self, timeout: float = 240) -> float:
+        timeout = float(os.environ.get("RESONA_BOOT_TIMEOUT", timeout))  # raise on a loaded machine
         t0 = time.time()
         self.log_file = open(self.log_path, "w")
         self.proc = subprocess.Popen([self.java, "-Xms1G", f"-Xmx{self.xmx}", "-jar", "paper.jar", "--nogui"],

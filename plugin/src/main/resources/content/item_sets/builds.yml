@@ -1,0 +1,23 @@
+# RESONA 장신구 세트 3종 (docs/modules/diversity_builds.md §3). 4세트 효과는 content/unique_effects/sets.yml 의 발동 효과.
+# 반지 두 개(서로 다른 부위 아이템)·목걸이·유물로 4세트를 맞춘다.
+
+echo_keeper:
+  name: 메아리지기
+  flavor: [빈 종에 남은 울림을 모아 다니던 떠돌이들의 장신구. 이들이 지나간 마을엔 한동안 종소리가 그치지 않았다.]
+  pieces: [echo_keeper_ring_a, echo_keeper_ring_b, echo_keeper_amulet, echo_keeper_relic]
+  bonuses:
+    '2': {skill_damage_percent: 0.06, max_mana: 60}
+
+edge_tempo:
+  name: 칼끝 박자
+  flavor: [결투장 사범들이 제자에게 물려주던 장신구. 박자를 놓치면 반지 둘이 서로 부딪쳐 딸깍 소리를 낸다.]
+  pieces: [edge_tempo_ring_a, edge_tempo_ring_b, edge_tempo_amulet, edge_tempo_relic]
+  bonuses:
+    '2': {crit_chance: 0.05, crit_damage: 0.15}
+
+pilgrim_chord:
+  name: 순례 화음
+  flavor: [종탑을 차례로 돌며 노래하던 순례단의 장신구. 넷이 다 모이면 소리가 저절로 화음을 맞춘다.]
+  pieces: [pilgrim_chord_ring_a, pilgrim_chord_ring_b, pilgrim_chord_amulet, pilgrim_chord_relic]
+  bonuses:
+    '2': {healing_percent: 0.12, health_percent: 0.06}

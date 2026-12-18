@@ -335,6 +335,10 @@ rare_fields:
 
 event_fields:
   pools:
+  # builds: event_fields
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}
@@ -404,6 +408,10 @@ rare_rustwood:
 
 event_rustwood:
   pools:
+  # builds: event_rustwood
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}
@@ -476,6 +484,10 @@ rare_dunes:
 
 event_dunes:
   pools:
+  # builds: event_dunes
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}
@@ -551,6 +563,10 @@ rare_tundra:
 
 event_tundra:
   pools:
+  # builds: event_tundra
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}
@@ -626,6 +642,10 @@ rare_mire:
 
 event_mire:
   pools:
+  # builds: event_mire
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}
@@ -701,6 +721,10 @@ rare_deep:
 
 event_deep:
   pools:
+  # builds: event_deep
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}
@@ -776,6 +800,10 @@ rare_belfry:
 
 event_belfry:
   pools:
+  # builds: event_belfry
+  - chance: 0.3
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.7
     entries:
     - {type: gear, rarity_bias: 0.7, level_offset: 1}

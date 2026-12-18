@@ -33,7 +33,7 @@ public final class UniqueEffectValidator {
                 if (n == null) issues.error(where, "unknown set " + d.setId());
                 else if (d.setPieces() > n) issues.error(where, "set " + d.setId() + " has only " + n + " pieces");
             }
-            if (d.skillPatch() != null && !patchExists.test(d.skillPatch())) issues.error(where, "unknown hidden engraving " + d.skillPatch());
+            for (String patch : d.skillPatches()) if (!patchExists.test(patch)) issues.error(where, "unknown hidden engraving " + patch);
             for (UniqueEffectDef.Proc p : d.procs()) {
                 if (p.when().targetStatus() != null && !effectExists.test(p.when().targetStatus()))
                     issues.error(where, "unknown status " + p.when().targetStatus());

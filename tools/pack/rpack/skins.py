@@ -66,6 +66,28 @@ def _content_npcs(root: Path):
     return out
 
 
+def _event_skins(root: Path):
+    """Mannequin skins used by world events (adventure module: wandering merchants, caravan masters).
+    Maps skin id -> 'slim' | 'wide' from `skin:` / `slim:` keys anywhere in content/world_events/*.yml."""
+    out = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            sk = node.get("skin")
+            if isinstance(sk, str) and sk:
+                out[sk] = "slim" if node.get("slim") else "wide"
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    for p in sorted((root / "plugin" / "src" / "main" / "resources" / "content" / "world_events").glob("*.yml")):
+        with open(p, encoding="utf-8") as f:
+            walk(yaml.safe_load(f) or {})
+    return out
+
+
 def build_npc_skins(ctx: BuildContext):
     path = ctx.rp / "npc_skins.yml"
     if not path.exists():
@@ -73,6 +95,7 @@ def build_npc_skins(ctx: BuildContext):
     with open(path, encoding="utf-8") as f:
         decl = (yaml.safe_load(f) or {}).get("skins") or {}
     content = _content_npcs(ctx.root)
+    events = _event_skins(ctx.root)
     item_defs = {p[len(f"assets/{NS}/items/"):-5] for p in ctx.files if p.startswith(f"assets/{NS}/items/")}
     ids = []
     for ident, d in decl.items():
@@ -84,8 +107,11 @@ def build_npc_skins(ctx: BuildContext):
             continue
         if d.get("kind") not in KINDS:
             ctx.error(f"{where}: kind must be one of {sorted(KINDS)}")
-        if ident not in content and ident not in EXTRA_IDS:
-            ctx.error(f"{where}: no NPC '{ident}' in plugin content/npcs")
+        if ident in events and ident not in content:
+            if events[ident] != model:
+                ctx.error(f"{where}: model {model} but content/world_events says {events[ident]}")
+        elif ident not in content and ident not in EXTRA_IDS:
+            ctx.error(f"{where}: no NPC '{ident}' in plugin content/npcs or content/world_events")
         elif ident in content:
             cm = str(((content[ident].get("skin") or {}).get("model")) or "wide")
             if cm != model:

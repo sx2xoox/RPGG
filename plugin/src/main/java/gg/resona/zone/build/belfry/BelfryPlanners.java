@@ -11,6 +11,10 @@ public final class BelfryPlanners {
 
     public static void register(Consumer<SitePlanner> add) {
         add.accept(new LastLanding());
+        add.accept(new BrokenChoir());
+        add.accept(new CrownDebris());
         add.accept(new SerbansCathedral());
+        add.accept(new VelkarSpire());
+        add.accept(new LastBellwardenGrave());
     }
 }

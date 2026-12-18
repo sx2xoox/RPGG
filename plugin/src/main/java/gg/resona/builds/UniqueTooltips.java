@@ -27,7 +27,7 @@ final class UniqueTooltips implements Tooltips.Section {
         List<Component> out = new ArrayList<>();
         UniqueEffectDef u = engine.ofItem(def.id());
         if (u != null) {
-            out.add(Messages.item(u.skillPatch() != null ? "builds.tooltip.head_mythic" : u.qualityScaled()
+            out.add(Messages.item(u.isMythic() ? "builds.tooltip.head_mythic" : u.qualityScaled()
                     ? "builds.tooltip.head_masterwork" : "builds.tooltip.head", Text.ph("name", Text.mm(u.name()))));
             for (String line : u.description()) out.addAll(LoreWrap.wrap(Text.item("<c:text>" + line + "</c:text>"), LoreWrap.WIDTH, false));
             if (u.qualityScaled() && data != null) {

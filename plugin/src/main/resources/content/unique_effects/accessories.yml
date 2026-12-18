@@ -1,0 +1,75 @@
+# 전설 장신구 6종 — 축마다 하나(소환·지원·방어·치명·지속 피해·원거리).
+
+echo_collector_ring:
+  items: [echo_collector_ring]
+  name: 마지막 소리 모으기
+  description: [적을 쓰러뜨리면 메아리가 하나 깨어나 10초 동안 1초마다 가까운 적에게 무기 피해 35% 공허 피해를 준다. 동시에 셋까지. (1.5초에 한 번)]
+  axis: [summon]
+  procs:
+    - trigger: kill
+      icd: 1.5
+      do:
+        - {type: summon, summon: echo_wisp, duration: 10, interval: 20, coefficient: 0.35, radius: 8, max: 3, element: void}
+
+pilgrim_handbell:
+  items: [pilgrim_handbell]
+  name: 앞사람의 방울
+  description: [스킬을 쓰면 나와 반경 6칸의 아군이 4초 동안 최대 생명력 4%의 보호막을 얻는다. (6초에 한 번)]
+  axis: [support]
+  procs:
+    - trigger: cast
+      icd: 6
+      do:
+        - {type: shield, to: allies, radius: 6, percent: 0.04, duration: 4}
+
+rampart_stone:
+  items: [rampart_stone]
+  name: 맞을수록 단단히
+  description: [피해를 받으면 4초 동안 최대 생명력 6%의 보호막과 견고를 얻는다. (5초에 한 번) 생명력이 50% 아래일 때 받는 피해가 8% 줄어든다.]
+  axis: [tank]
+  modifiers:
+    - {type: taking, multiplier: 0.92, when: {below_health: 0.5}}
+  procs:
+    - trigger: damaged
+      icd: 5
+      do:
+        - {type: shield, to: self, percent: 0.06, duration: 4}
+        - {type: status, to: self, effect: fortify, duration: 4}
+
+keen_eye_ring:
+  items: [keen_eye_ring]
+  name: 먼저 보는 눈
+  description: [치명타가 터지면 모든 스킬의 재사용 대기 시간이 0.3초 줄어든다. (0.5초에 한 번)]
+  axis: [crit]
+  procs:
+    - trigger: crit
+      icd: 0.5
+      do:
+        - {type: cooldown, amount: 0.3}
+
+festering_ring:
+  items: [festering_ring]
+  name: 곪아 터지기
+  description: [출혈이 3중첩 이상 쌓인 적을 맞히면 상처가 터져 무기 피해 80% 물리 피해를 주고 약화를 건다. (3초에 한 번)]
+  axis: [dot, status]
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {target_status: bleed, min_stacks: 3}
+      do:
+        - {type: burst, element: physical, coefficient: 0.8}
+        - {type: status, effect: weaken, duration: 4}
+
+falconer_plume:
+  items: [falconer_plume]
+  name: 매의 눈
+  description: [8칸 넘게 떨어진 적에게 주는 피해가 12% 늘어난다. 12칸 넘게 떨어진 적을 맞히면 1초 동안 묶는다. (5초에 한 번)]
+  axis: [ranged, status]
+  modifiers:
+    - {type: dealing, multiplier: 1.12, when: {min_distance: 8}}
+  procs:
+    - trigger: hit
+      icd: 5
+      when: {min_distance: 12}
+      do:
+        - {type: status, effect: bind, duration: 1}

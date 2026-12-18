@@ -66,8 +66,8 @@ ActivityService act = plugin.services().require(ActivityService.class);
   자기 숙련에 맞는 의뢰만 나온다. 전문기술이 하나도 없으면 1단계 의뢰가 나온다(누구나 시작할 수 있게).
 - 진행: 수락 후의 `CRAFT`/`GATHER` 활동만 센다(이미 만든 물건 제출 없음 → 시장에서 사 와 넘기는 악용 없음). 걸작(품질 4)이 하나라도 섞이면 보상 +50%.
 - 의뢰판: 루멘 항구 의뢰판(3D 표시 모델 + 상호작용, 위치는 설정), `/활동` 의뢰 탭, NPC 대화 행동 `commission_board`.
-- 재화 **장인 인장**(`Currency.ARTISAN_SEAL`): 의뢰·대회·경주 메달로만 얻는다. 장인 상점(`content/shops/artisan_seals.yml`)에서 제작 재료 상자,
-  걸작 촉매, 축제 낚싯대, 염료 재료로 바꾼다.
+- 재화 **장인 인장**(`Currency.ARTISAN_SEAL`): 의뢰·대회·경주 메달로만 얻는다. 장인 상점(`content/shops/artisan_seals.yml`, 탭 3개 한도)에서
+  낚싯대(연장), 보호·축복 주문서, 원석과 귀한 재료(네잎클로버·호박·송진)로 바꾼다. 주간 한도가 있다. 축제 낚싯대는 대회 첫 우승으로만 얻는다.
 
 ## 4. 탐험 도감 보상
 

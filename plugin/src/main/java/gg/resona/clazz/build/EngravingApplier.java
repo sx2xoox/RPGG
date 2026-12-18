@@ -159,7 +159,7 @@ public final class EngravingApplier {
                 List<SkillAction> pulse = new ArrayList<>();
                 for (SkillAction a : w.actions) {
                     if (a instanceof SkillAction.Sound || a instanceof SkillAction.Particles || a instanceof SkillAction.Show
-                            || a instanceof SkillAction.Knockback) once.add(a);
+                            || a instanceof SkillAction.Knockback || a instanceof SkillAction.Zone) once.add(a);
                     else if (repeatable(a)) pulse.add(a);
                 }
                 List<SkillAction> pulsed = mapAll(mapAll(pulse, power(f.power())), toArea(f.radius()));
@@ -185,6 +185,8 @@ public final class EngravingApplier {
             case ECHO -> {
                 List<SkillAction> again = mapAll(w.actions.stream().filter(a -> repeatable(a) || a instanceof SkillAction.Particles).toList(),
                         power(f.power()));
+                // an explicit radius spreads the echo from the struck target to everything around that spot
+                if (f.radius() > 0) again = mapAll(again, toArea(f.radius()));
                 double r = f.radius() > 0 ? f.radius() : 2.5;
                 w.actions = concat(w.actions, List.of(new SkillAction.Delay(Math.max(5, f.delay()), r, ElementFx.telegraph(w.element, r), again)));
             }
@@ -233,6 +235,8 @@ public final class EngravingApplier {
             case SkillAction.Cleanse c -> true;
             case SkillAction.When w -> repeatable(w.action());
             case SkillAction.ScaleByStacks s -> repeatable(s.action());
+            // delayed impacts (bells, slams) repeat as a whole, so their wind-up stays part of the echo
+            case SkillAction.Delay d -> d.actions().stream().anyMatch(EngravingApplier::repeatable);
             default -> false;
         };
     }

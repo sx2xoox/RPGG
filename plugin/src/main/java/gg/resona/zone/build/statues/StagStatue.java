@@ -40,7 +40,7 @@ public final class StagStatue implements SitePlanner {
 
     public static final String SITE = "stag_rock";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     /** Body heading (WORLD.md degrees, 0 = east). */
     static final double BODY_YAW = 0;
@@ -167,10 +167,13 @@ public final class StagStatue implements SitePlanner {
         box(s, f, "plinth", -12.5, HOOF - 1.5, -2.0, 2.0, 1.5, 2.5, 0.2, 0);
         box(s, f, "plinth", 12.0, HOOF - 2.5, 2.5, 2.0, 1.0, 2.0, 0.2, 0);
 
-        // body: chest, barrel and rump boxes on the dark iron frame (plates are laid on afterwards)
-        box(s, f, "frame", 6.0, 21.2 + LIFT, 0, 4.5, 5.6, 2.5, 1.5, 0);
-        box(s, f, "frame", -1.5, 21.8 + LIFT, 0, 3.6, 4.0, 2.5, 1.2, 1.0);
-        box(s, f, "frame", -8.0, 21.6 + LIFT, 0, 3.6, 4.6, 2.5, 2.2, 1.0);
+        // body on the dark iron frame (plates are laid on afterwards), shaped like a stag rather than a crate: a deep
+        // chest, raised withers where the neck springs, the belly tucked up behind the ribs and a round rump, so the
+        // back line falls from shoulder to croup and the underline rises from brisket to flank
+        box(s, f, "frame", 6.0, 20.9 + LIFT, 0, 4.6, 6.0, 2.6, 1.9, 0);
+        box(s, f, "frame", 4.2, 27.3 + LIFT, 0, 3.0, 1.3, 2.0, 1.0, 1.2);
+        box(s, f, "frame", -1.5, 22.4 + LIFT, 0, 3.8, 3.5, 2.7, 1.6, 1.0);
+        box(s, f, "frame", -8.2, 22.0 + LIFT, 0, 3.8, 4.4, 2.6, 2.8, 1.0);
         // short upturned tail plate
         s.add("plate", f.wrap(bar(new double[]{-11.0, 27.6, 0}, new double[]{-12.6, 29.0, 0}, 0.9, 0.6, 1.0, 0.8, 0.3)),
                 f.bounds(-14, 25.5, -2, -10, 30.5, 2), 0.6);

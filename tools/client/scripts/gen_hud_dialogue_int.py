@@ -334,5 +334,54 @@ def main():
         write(size_run(w, h, s), f"hud_dialogue_int_{w}x{h}_g{s}.yml")
 
 
+# ---- final pass (short runs: the long ones were OOM-killed around minute 6) --------------------------------------
+FIN_USER = "DlgFin01"
+
+
+def sec_far(w, h, s):
+    """Walking away mid-dialogue = a teleport out of range: the box closes with the distance line, lock released."""
+    st = to_npc("orban") + [{"wait": 1.5}] + talk(2.5) + shot("d1_open_before_far_tp")
+    st += [{"server": ["execute as {player} at @s run tp @s ^ ^ ^-14"]}, {"wait": 1.5}] + shot("d2_after_far_tp")
+    st += probe("D_far") + [{"key": {"key": "w", "hold": 0.8}}, {"wait": 0.4}] + probe("D_far_walks")
+    return st
+
+
+def sec_mira_first(w, h, s):
+    st = to_npc("mira") + [{"wait_world": 60}, {"clear_chat": None}] + talk(2.5) + shot("m1_mira_first")
+    st += key("f", 0.6) + [{"wait": 3.5}] + shot("m2_mira_first2_choices")
+    st += pick(3, 3) + shot("m3_mira_alone") + key("f", 1.5) + shot("m4_mira_closed")
+    return st
+
+
+def fin_run(tag, parts, existing, shared=False):
+    """shared=True: the shared test server (port 25565, no transfers, so no rejoin section there)."""
+    w, h, s = 1280, 720, 2
+    st = existing_prelude(w, h, s) if existing else prelude(w, h, s)
+    for f in parts:
+        st += f(w, h, s)
+    st += [{"server": ["gamerule send_command_feedback true", "rpgdialogue debug off"]}]
+    cl = client(w, h, s, FIN_USER)
+    if shared:
+        cl.update(join="localhost:25565", game_dir=GAME_DIR + "2", memory_mb=1024)
+    return {"name": f"dialogue/int/fin{tag}_1280x720_g2", "client": cl, "server": {"op": True}, "steps": st}
+
+
+def fin_main():
+    shared = "--shared" in sys.argv
+    sfx = "_shared" if shared else ""
+    write(fin_run("1", [sec_a], False, shared), f"hud_dialogue_int_fin1{sfx}.yml")
+    write(fin_run("2", [sec_b, sec_c, sec_far, sec_mira_first, sec_q2], True, shared), f"hud_dialogue_int_fin2{sfx}.yml")
+    write(fin_run("3", [sec_p, sec_g, sec_l], True, shared), f"hud_dialogue_int_fin3{sfx}.yml")
+    for w, h, sc in ((1280, 720, 3), (1920, 1080, 2), (1920, 1080, 3), (1920, 1080, 4), (1280, 960, 4)):
+        doc = size_run(w, h, sc)
+        doc["name"] = doc["name"].replace("/size_", "/fsize_")
+        if shared:
+            doc["client"].update(join="localhost:25565", game_dir=GAME_DIR + "2", memory_mb=1024)
+        write(doc, f"hud_dialogue_int_fsize{sfx}_{w}x{h}_g{sc}.yml")
+    # rejoin needs transfers (private server copy only); a fresh character so it does not depend on fin1
+    doc = fin_run("4", [sec_r], False)
+    doc["client"]["username"] = "DlgFin04"
+    write(doc, "hud_dialogue_int_fin4.yml")
+
 if __name__ == "__main__":
-    main()
+    fin_main() if "--fin" in sys.argv else main()

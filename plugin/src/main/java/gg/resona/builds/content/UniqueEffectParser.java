@@ -55,10 +55,12 @@ public final class UniqueEffectParser implements ContentParser<UniqueEffectDef> 
             if (mult < 0.3 || mult > 2.5) ctx.error(m, "multiplier", "multiplier must be in 0.3..2.5");
             mods.add(new Modifier(kind, Math.clamp(mult, 0.3, 2.5), cond(m.getConfigurationSection("when"), ctx)));
         }
-        String patch = s.getString("skill_patch");
-        if (procs.isEmpty() && mods.isEmpty() && patch == null) ctx.error(s, "procs", "unique effect does nothing");
+        List<String> patches = new ArrayList<>();
+        if (s.isList("skill_patch")) for (String p : s.getStringList("skill_patch")) patches.add(p.toLowerCase(Locale.ROOT));
+        else if (s.getString("skill_patch") != null) patches.add(s.getString("skill_patch").toLowerCase(Locale.ROOT));
+        if (procs.isEmpty() && mods.isEmpty() && patches.isEmpty()) ctx.error(s, "procs", "unique effect does nothing");
         return new UniqueEffectDef(id, Set.copyOf(items), setId, pieces, name, List.copyOf(description), List.copyOf(axes),
-                List.copyOf(procs), List.copyOf(mods), patch, ctx.bool(s, "quality_scaled", false));
+                List.copyOf(procs), List.copyOf(mods), List.copyOf(patches), ctx.bool(s, "quality_scaled", false));
     }
 
     private static Proc proc(ConfigurationSection p, ContentContext ctx) {

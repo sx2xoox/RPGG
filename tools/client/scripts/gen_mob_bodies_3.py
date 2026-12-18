@@ -36,16 +36,20 @@ ROWS = {
                                              ("null_ooze_clear", 74, None), ("hollow_boar", 78, None),
                                              ("hollow_boar_pale", 78, None)]),
     "deep_boss": ("deepslate_tiles", 6.0, [("devourer_amur", 85, None)]),
+    "mire_casters": ("mud", 4.0, [("mire_witch", 60, None), ("bog_matron_hessa", 70, None)]),
+    "deep_casters": ("deepslate_tiles", 3.5, [("abyss_priest", 74, None), ("abyss_hierarch", 82, None)]),
 }
 BACK = {"mire_hunter", "ash_bellringer", "ash_bogkeeper", "toad_mother", "rare_toad_king", "plague_toad",
         "entranced_miner", "abyss_archer", "rare_lamp_eater", "tendril_mass", "hollow_boar", "devourer_amur",
-        "bog_leech", "ash_crow"}
+        "bog_leech", "ash_crow", "mire_witch", "bog_matron_hessa", "abyss_priest", "abyss_hierarch"}
 # extra distance for the 3 m shot of big bodies (camera stays 3 blocks from the body's front, not its centre)
 NEAR = {"toad_mother": 4.0, "rare_toad_king": 4.0, "tendril_mass": 4.5, "rare_lamp_eater": 4.0,
-        "devourer_amur": 6.0, "hollow_boar": 3.5, "hollow_boar_pale": 3.5}
+        "devourer_amur": 6.0, "hollow_boar": 3.5, "hollow_boar_pale": 3.5, "bog_matron_hessa": 4.5,
+        "abyss_hierarch": 3.5}
 RIGS = ("ember_ooze", "ash_crow", "bog_leech", "hollow_tendril", "tendril_mass", "rare_lamp_eater", "hollow_crawler",
         "null_ooze", "hollow_boar", "devourer_amur")
-PITCH = {"tendril_mass": -8, "rare_lamp_eater": -5, "hollow_tendril": -5, "devourer_amur": 8}
+PITCH = {"tendril_mass": -8, "rare_lamp_eater": -5, "hollow_tendril": -5, "devourer_amur": 8, "mire_witch": -4,
+         "bog_matron_hessa": -10, "abyss_priest": 2, "abyss_hierarch": -4}
 
 
 def xs(n, gap):
@@ -122,6 +126,8 @@ def script():
                   {"wait": 0.6}, {"screenshot": f"{zone}_attack_3m_night2"},
                   {"server": [f"tp {{player}} {PX + 0.5} {PY} {row_z - 12} 0 6"]},
                   {"wait": 0.6}, {"screenshot": f"{zone}_attack_8m_night"},
+                  {"server": [f"tp {{player}} {PX + 0.5} {PY} {row_z - 18} 0 3"]},
+                  {"wait": 0.6}, {"screenshot": f"{zone}_attack_16m_night"},
                   # death: the rig bodies topple over 10 ticks and leave nothing behind
                   {"server": ["gamemode creative {player}", f"execute positioned {PX} {PY} {PZ} run kill @e[distance=..20,"
                               "type=!player,type=!item_display,type=!text_display]"]},

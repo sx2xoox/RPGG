@@ -44,6 +44,9 @@ public final class EngravingValidator {
                     case EngravingChange.Form f -> {
                         for (SkillDef v : variantsOf(skill)) {
                             String bad = formProblem(v, f);
+                            if (bad == null && f.type() != EngravingChange.FormType.NOVA && f.type() != EngravingChange.FormType.PROJECTILE
+                                    && f.type() != EngravingChange.FormType.VOLLEY && f.type() != EngravingChange.FormType.PIERCE
+                                    && v.actions().stream().noneMatch(EngravingApplier::repeatable)) bad = "nothing to repeat (no damage, status, heal or shield impact)";
                             if (bad != null) {
                                 issues.error(where, "form " + f.type().id() + ": " + bad);
                                 break;

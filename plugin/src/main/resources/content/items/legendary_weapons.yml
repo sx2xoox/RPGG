@@ -10,7 +10,7 @@ first_toll:
   material: iron_sword
   sell_value: 40
   implicits: [implicit_greatsword]
-  unique_affixes: [unique_first_toll_1, unique_first_toll_2]
+  unique_affixes: [unique_first_toll_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 침묵의 날 아침, 종이 깨지기 직전에 경종을 친 종지기의 검. 칼등으로 종을 쳤다고 한다. 칼등이 아직 우그러져 있다.
   tags: [weapon, legendary, named]
@@ -24,7 +24,7 @@ frozen_vow:
   material: diamond_sword
   sell_value: 40
   implicits: [implicit_greatsword]
-  unique_affixes: [unique_frozen_vow_1, unique_frozen_vow_2]
+  unique_affixes: [unique_frozen_vow_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 무음 기사단장이 설원에 꽂아 두고 떠난 검. 누가 뽑아 가도 이듬해 겨울이면 같은 자리에 꽂혀 있다는 말이 돈다.
   tags: [weapon, legendary, named]
@@ -38,7 +38,7 @@ bellsplitter:
   material: netherite_sword
   sell_value: 40
   implicits: [implicit_greatsword]
-  unique_affixes: [unique_bellsplitter_1, unique_bellsplitter_2]
+  unique_affixes: [unique_bellsplitter_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 벨카르의 대종을 두 동강 냈다는 검. 그런데 날에는 이 하나 빠진 데가 없다. 그래서 다들 반쯤만 믿는다.
   tags: [weapon, legendary, named]
@@ -52,7 +52,7 @@ whisper_of_wind:
   material: bow
   sell_value: 40
   implicits: [implicit_bow]
-  unique_affixes: [unique_whisper_of_wind_1, unique_whisper_of_wind_2]
+  unique_affixes: [unique_whisper_of_wind_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 들판 목동이 풀피리 불던 버릇대로 시위를 튕겼더니 소리가 똑같았다고 한다. 그 뒤로 다들 이 활을 풀피리라고 부른다.
   tags: [weapon, legendary, named]
@@ -66,7 +66,7 @@ glass_tear:
   material: bow
   sell_value: 40
   implicits: [implicit_bow]
-  unique_affixes: [unique_glass_tear_1, unique_glass_tear_2]
+  unique_affixes: [unique_glass_tear_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 사구에 벼락이 떨어진 자리에서 캐낸 유리 줄기로 깎았다. 끝이 눈물방울처럼 맺혀 있어 붙은 이름이다. 상회는 그 자리를 팻말로 막고 구경값을 받는다.
   tags: [weapon, legendary, named]
@@ -80,7 +80,7 @@ silent_volley:
   material: bow
   sell_value: 40
   implicits: [implicit_bow]
-  unique_affixes: [unique_silent_volley_1, unique_silent_volley_2]
+  unique_affixes: [unique_silent_volley_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 침묵교단의 저격수들은 소리 없이 쏘고, 소리 없이 쓰러뜨렸다. 화살비가 그친 뒤에야 비명이 들린다.
   tags: [weapon, legendary, named]
@@ -94,7 +94,7 @@ prism_heart:
   material: blaze_rod
   sell_value: 40
   implicits: [implicit_staff]
-  unique_affixes: [unique_prism_heart_1, unique_prism_heart_2]
+  unique_affixes: [unique_prism_heart_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 사구 유리 장인 넷이 깎다가 둘이 눈을 버렸다는 프리즘을 박았다. 주문을 넣으면 일곱 갈래로 나오는데, 쓰는 사람도 어느 게 진짜인지 모른다.
   tags: [weapon, legendary, named]
@@ -108,7 +108,7 @@ ashen_hymn:
   material: blaze_rod
   sell_value: 40
   implicits: [implicit_staff]
-  unique_affixes: [unique_ashen_hymn_1, unique_ashen_hymn_2]
+  unique_affixes: [unique_ashen_hymn_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 늪 수도원 성가대장이 쓰던 지팡이. 수도원이 불탄 날 재 속에서 혼자 멀쩡히 나왔다. 불을 붙이면 아직 음이 맞는다.
   tags: [weapon, legendary, named]
@@ -122,7 +122,7 @@ eye_of_hollow:
   material: breeze_rod
   sell_value: 40
   implicits: [implicit_staff]
-  unique_affixes: [unique_eye_of_hollow_1, unique_eye_of_hollow_2]
+  unique_affixes: [unique_eye_of_hollow_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 심연 바닥을 너무 오래 들여다보다 눈이 먼 사제의 지팡이. 그 뒤로 그는 이걸 짚고 다니며 눈 뜬 사람들보다 길을 더 잘 찾았다.
   tags: [weapon, legendary, named]
@@ -136,7 +136,7 @@ dawn_bell:
   material: iron_axe
   sell_value: 40
   implicits: [implicit_bellhammer]
-  unique_affixes: [unique_dawn_bell_1, unique_dawn_bell_2]
+  unique_affixes: [unique_dawn_bell_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 들판 첫 마을 어귀에서 새벽마다 치던 작은 종. 마을에 큰 종을 새로 단 날, 누가 여기에 자루를 박아 들고 나갔다.
   tags: [weapon, legendary, named]
@@ -150,7 +150,7 @@ mire_requiem:
   material: diamond_axe
   sell_value: 40
   implicits: [implicit_bellhammer]
-  unique_affixes: [unique_mire_requiem_1, unique_mire_requiem_2]
+  unique_affixes: [unique_mire_requiem_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 늪 마을은 종이 다 가라앉은 뒤로 이 망치로 쇠판을 두드려 상여를 보낸다. 그 소리를 다들 상엿소리라 부른다.
   tags: [weapon, legendary, named]
@@ -164,7 +164,7 @@ last_toll:
   material: netherite_axe
   sell_value: 40
   implicits: [implicit_bellhammer]
-  unique_affixes: [unique_last_toll_1, unique_last_toll_2]
+  unique_affixes: [unique_last_toll_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 종탑이 떨어지던 날 끝까지 종을 친 사제의 망치. 자루에 손가락 자국이 패어 있고, 이 망치를 쥐는 사람은 다들 그 자국에 손을 맞춘다.
   tags: [weapon, legendary, named]
@@ -180,7 +180,7 @@ dune_thunder:
   material: leather
   sell_value: 40
   implicits: [implicit_whip]
-  unique_affixes: [unique_dune_thunder_1, unique_dune_thunder_2]
+  unique_affixes: [unique_dune_thunder_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 유리 상회 첫 대상단주의 채찍. 이 소리가 나면 도적들이 짐을 버리고 달아났다고 한다. 달아난 쪽이 상회였다는 말도 있다.
   tags: [weapon, legendary, named]
@@ -194,7 +194,7 @@ mire_reaper:
   material: diamond_hoe
   sell_value: 40
   implicits: [implicit_chain_sickle]
-  unique_affixes: [unique_mire_reaper_1, unique_mire_reaper_2]
+  unique_affixes: [unique_mire_reaper_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 늪 마을은 추수가 늦다. 다른 데가 다 거둔 초겨울에야 이 낫을 들고 나간다. 무엇을 거두는지는 아무도 묻지 않는다.
   tags: [weapon, legendary, named]
@@ -208,7 +208,7 @@ breaking_note:
   material: leather
   sell_value: 40
   implicits: [implicit_whip]
-  unique_affixes: [unique_breaking_note_1, unique_breaking_note_2]
+  unique_affixes: [unique_breaking_note_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 침묵의 날 종이 갈라질 때 난 소리를 엮었다는 채찍. 쳐 보면 안다. 귀보다 이가 먼저 아프다.
   tags: [weapon, legendary, named]
@@ -222,7 +222,7 @@ pilgrims_breeze:
   material: feather
   sell_value: 40
   implicits: [implicit_war_fan]
-  unique_affixes: [unique_pilgrims_breeze_1, unique_pilgrims_breeze_2]
+  unique_affixes: [unique_pilgrims_breeze_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 순례단 첫 춤꾼이 들판 끝에서 주웠다는 부채. 펼 때마다 어디선가 풀 냄새가 난다.
   tags: [weapon, legendary, named]
@@ -236,7 +236,7 @@ snowfall_duet:
   material: paper
   sell_value: 40
   implicits: [implicit_twin_fans]
-  unique_affixes: [unique_snowfall_duet_1, unique_snowfall_duet_2]
+  unique_affixes: [unique_snowfall_duet_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 설원 마을 두 자매가 한 장씩 나눠 들던 쌍선. 한 장은 돌아오지 않았다가, 봄에 돌아왔다.
   tags: [weapon, legendary, named]
@@ -250,7 +250,7 @@ last_dance:
   material: feather
   sell_value: 40
   implicits: [implicit_war_fan]
-  unique_affixes: [unique_last_dance_1, unique_last_dance_2]
+  unique_affixes: [unique_last_dance_1]  # 두 번째 수치 줄은 고유 효과로 바뀌었다(content/unique_effects/legendaries.yml)
   bind: on_equip
   flavor: 종탑 축일의 마지막 무희가 교단 앞에서 끝까지 접지 않았다는 철선.
   tags: [weapon, legendary, named]

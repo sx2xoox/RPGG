@@ -1,0 +1,433 @@
+# 울림사제 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
+
+holy_smite_fire:
+  skill: holy_smite
+  kind: element
+  tier: 1
+  name: 불꽃 강타
+  description: [신성 대신 불꽃으로 내리친다. 맞은 적에게 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {shape: cone, radius: 4, angle: 90}, effect: burn, duration: 4}
+
+holy_smite_echo:
+  skill: holy_smite
+  kind: form
+  tier: 2
+  name: 울려 퍼지는 강타
+  description: [0.75초 뒤 같은 자리에 빛이 한 번 더 떨어진다.]
+  changes:
+    form: {type: echo, delay: 15, radius: 3, power: 0.45}
+
+holy_smite_daze:
+  skill: holy_smite
+  kind: extra
+  tier: 3
+  name: 눈부신 빛
+  description: [맞은 적에게 약화를 건다. 위력은 조금 낮아진다.]
+  changes:
+    power: 0.9
+    add:
+      - {type: status, area: {shape: cone, radius: 4, angle: 90}, effect: weaken, duration: 5}
+
+healing_chant_ward:
+  skill: healing_chant
+  kind: extra
+  tier: 1
+  name: 지키는 성가
+  description: [회복과 함께 4초 동안 최대 생명력 5%의 보호막을 씌운다. 회복량은 15% 줄어든다.]
+  changes:
+    power: 0.85
+    add:
+      - {type: shield, target: primary, percent: 0.05, duration: 4}
+
+healing_chant_round:
+  skill: healing_chant
+  kind: form
+  tier: 2
+  name: 둘러 부르는 성가
+  description: [한 사람이 아니라 내 둘레의 아군 모두를 회복한다. 한 사람이 받는 회복량은 45% 줄어든다.]
+  changes:
+    form: {type: nova, radius: 6, power: 0.55}
+
+healing_chant_swift:
+  skill: healing_chant
+  kind: extra
+  tier: 3
+  name: 빠른 성가
+  description: [시전이 40% 빨라지는 대신 공명력을 1.3배 쓴다.]
+  changes: {cast_time: 0.6, cost: 1.3}
+
+bell_of_judgment_frost:
+  skill: bell_of_judgment
+  kind: element
+  tier: 1
+  name: 얼음 종
+  description: [냉기 피해를 주고, 기절 대신 빙결을 건다.]
+  changes: {element: frost, statuses: {stun: freeze}}
+
+bell_of_judgment_lightning:
+  skill: bell_of_judgment
+  kind: element
+  tier: 2
+  name: 벼락 종
+  description: [번개 피해를 주고, 기절 대신 감전을 2중첩 건다.]
+  changes:
+    element: lightning
+    statuses: {stun: shock}
+    add:
+      - {type: status, area: {radius: 3.5}, effect: shock, duration: 4}
+
+bell_of_judgment_toll:
+  skill: bell_of_judgment
+  kind: form
+  tier: 3
+  name: 두 번 울리는 종
+  description: [1.5초 뒤 종이 한 번 더 울린다. 두 번째 울림은 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 30, radius: 3.5, power: 0.5}
+
+warding_toll_spikes:
+  skill: warding_toll
+  kind: extra
+  tier: 1
+  name: 가시 가호
+  description: [가호를 두를 때 주변 적에게 신성 피해를 준다.]
+  changes:
+    add_on_cast:
+      - {type: damage, area: {radius: 4, at: caster}, coefficient: {base: 0.6, per_rank: 0.06}, element: holy, hit: {particle: end_rod, count: 6}}
+      - {type: particles, particle: end_rod, shape: ring, radius: 4, points: 24, at: caster, y: 0.3}
+
+warding_toll_wide:
+  skill: warding_toll
+  kind: form
+  tier: 2
+  name: 넓은 가호
+  description: [근처 아군 넷에게도 보호막을 씌운다. 내 보호막은 조금 얇아진다.]
+  changes:
+    power: 0.8
+    add:
+      - {type: shield, area: {radius: 7, at: caster, include_self: false, max: 4}, who: allies, percent: 0.06, duration: 5}
+
+warding_toll_haste:
+  skill: warding_toll
+  kind: extra
+  tier: 3
+  name: 가벼운 가호
+  description: [가호와 함께 4초 동안 신속을 얻는다.]
+  changes:
+    add:
+      - {type: status, target: self, effect: haste, duration: 4}
+
+purify_burst:
+  skill: purify
+  kind: extra
+  tier: 1
+  name: 털어 내기
+  description: [정화한 아군 주변 적에게 신성 피해를 준다.]
+  changes:
+    add:
+      - {type: damage, area: {radius: 3}, coefficient: {base: 0.5, per_rank: 0.05}, element: holy, hit: {particle: end_rod, count: 6}}
+
+purify_regen:
+  skill: purify
+  kind: extra
+  tier: 2
+  name: 남는 온기
+  description: [정화한 아군에게 재생을 건다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: regen, duration: 6}
+
+purify_wide:
+  skill: purify
+  kind: form
+  tier: 3
+  name: 둘레 정화
+  description: [한 사람이 아니라 내 주변 아군 모두를 정화한다. 회복량은 30% 줄어든다.]
+  changes:
+    form: {type: nova, radius: 5, power: 0.7}
+
+resonance_hymn_haste:
+  skill: resonance_hymn
+  kind: extra
+  tier: 1
+  name: 빠른 찬가
+  description: [찬가를 시작할 때 근처 아군에게 신속을 건다.]
+  changes:
+    add_on_cast:
+      - {type: status, area: {radius: 6, at: caster}, who: allies, effect: haste, duration: 4}
+
+resonance_hymn_ward:
+  skill: resonance_hymn
+  kind: extra
+  tier: 2
+  name: 감싸는 찬가
+  description: [찬가를 시작할 때 근처 아군에게 최대 생명력 5%의 보호막을 씌운다. 재사용 대기 시간이 15% 늘어난다.]
+  changes:
+    cooldown: 1.15
+    add_on_cast:
+      - {type: shield, area: {radius: 6, at: caster}, who: allies, percent: 0.05, duration: 5}
+
+resonance_hymn_long:
+  skill: resonance_hymn
+  kind: extra
+  tier: 3
+  name: 묵직한 찬가
+  description: [회복량이 25% 늘어나는 대신 공명력을 1.4배 쓴다.]
+  changes: {power: 1.25, cost: 1.4}
+
+echo_wave_frost:
+  skill: echo_wave
+  kind: element
+  tier: 1
+  name: 서늘한 파동
+  description: [냉기 피해를 주고 맞은 적에게 냉기를 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, area: {shape: cone, radius: 6, angle: 90}, effect: chill, duration: 3}
+
+echo_wave_return:
+  skill: echo_wave
+  kind: form
+  tier: 2
+  name: 되돌아오는 파동
+  description: [1초 뒤 파동이 한 번 더 지나간다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 4, power: 0.5}
+
+echo_wave_ring:
+  skill: echo_wave
+  kind: form
+  tier: 3
+  name: 둥근 파동
+  description: [앞이 아니라 내 둘레로 파동이 퍼진다. 위력은 조금 낮다.]
+  changes:
+    form: {type: nova, radius: 5, power: 0.85}
+
+guardian_totem_fire:
+  skill: guardian_totem
+  kind: element
+  tier: 1
+  name: 불씨 종탑
+  description: [종탑이 불꽃을 울린다. 화염 피해를 주고 맞은 적에게 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {radius: 4}, effect: burn, duration: 4}
+
+guardian_totem_lightning:
+  skill: guardian_totem
+  kind: element
+  tier: 2
+  name: 벼락 종탑
+  description: [번개 피해를 준다. 세울 때 주변 적에게 감전을 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, area: {radius: 4}, effect: shock, duration: 4}
+
+guardian_totem_ward:
+  skill: guardian_totem
+  kind: extra
+  tier: 3
+  name: 단단한 종탑
+  description: [세울 때 근처 아군에게 최대 생명력 6%의 보호막을 씌운다.]
+  changes:
+    add:
+      - {type: shield, area: {radius: 5}, who: allies, percent: 0.06, duration: 5}
+
+hymn_of_valor_ward:
+  skill: hymn_of_valor
+  kind: extra
+  tier: 1
+  name: 방패의 노래
+  description: [출정가와 함께 근처 아군에게 견고를 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 8, at: caster}, who: allies, effect: fortify, duration: 6}
+
+hymn_of_valor_mana:
+  skill: hymn_of_valor
+  kind: extra
+  tier: 2
+  name: 숨 고르기
+  description: [근처 아군의 공명력을 5% 채운다.]
+  changes:
+    add:
+      - {type: mana, area: {radius: 8, at: caster}, who: allies, percent: 0.05}
+
+hymn_of_valor_short:
+  skill: hymn_of_valor
+  kind: extra
+  tier: 3
+  name: 짧은 출정가
+  description: [재사용 대기 시간이 25% 줄어드는 대신 공명력을 1.5배 쓴다.]
+  changes: {cooldown: 0.75, cost: 1.5}
+
+sanctuary_frost:
+  skill: sanctuary
+  kind: element
+  tier: 1
+  name: 서리 성역
+  description: [성역이 적을 얼린다. 냉기 피해를 주고 들어선 적에게 냉기를 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, area: {radius: 5, at: caster}, effect: chill, stacks: 2, duration: 4}
+
+sanctuary_cleanse:
+  skill: sanctuary
+  kind: extra
+  tier: 2
+  name: 맑은 성역
+  description: [펼칠 때 근처 아군의 해로운 효과를 걷어 낸다.]
+  changes:
+    add:
+      - {type: cleanse, area: {radius: 6, at: caster}}
+
+sanctuary_haste:
+  skill: sanctuary
+  kind: extra
+  tier: 3
+  name: 걸어가는 성역
+  description: [펼칠 때 근처 아군에게 신속을 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 6, at: caster}, who: allies, effect: haste, duration: 5}
+
+choir_of_light_fire:
+  skill: choir_of_light
+  kind: element
+  tier: 1
+  name: 불의 합창
+  description: [화염 피해를 주고 맞은 적에게 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {radius: 6, at: caster}, effect: burn, duration: 4}
+
+choir_of_light_echo:
+  skill: choir_of_light
+  kind: form
+  tier: 2
+  name: 메아리 합창
+  description: [1초 뒤 합창이 한 번 더 울린다. 두 번째 울림은 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 6, power: 0.45}
+
+choir_of_light_ward:
+  skill: choir_of_light
+  kind: extra
+  tier: 3
+  name: 감싸는 합창
+  description: [근처 아군에게 최대 생명력 6%의 보호막도 씌운다. 재사용 대기 시간이 15% 늘어난다.]
+  changes:
+    cooldown: 1.15
+    add:
+      - {type: shield, area: {radius: 7, at: caster}, who: allies, percent: 0.06, duration: 5}
+
+verdict_fire:
+  skill: verdict
+  kind: element
+  tier: 1
+  name: 화형 판결
+  description: [화염 피해를 주고, 감전 대신 화상을 건다.]
+  changes: {element: fire, statuses: {shock: burn}}
+
+verdict_chain:
+  skill: verdict
+  kind: form
+  tier: 2
+  name: 연좌
+  description: [판결이 근처 적 둘에게 더 내려진다. 옮길 때마다 위력이 줄어든다.]
+  changes:
+    form: {type: chain, jumps: 3, range: 6, falloff: 0.75}
+
+verdict_bolt:
+  skill: verdict
+  kind: form
+  tier: 3
+  name: 날아가는 판결
+  description: [조준한 방향으로 빛의 화살을 쏜다. 처음 맞은 적에게 판결이 내려진다.]
+  changes:
+    form: {type: projectile, speed: 1.6, distance: 24}
+
+chains_of_judgment_frost:
+  skill: chains_of_judgment
+  kind: element
+  tier: 1
+  name: 얼음 사슬
+  description: [냉기 피해를 주고, 약화 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {weaken: chill}}
+
+chains_of_judgment_bind:
+  skill: chains_of_judgment
+  kind: extra
+  tier: 2
+  name: 단단한 포박
+  description: [처음 묶인 적을 1.5초 동안 움직이지 못하게 한다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: bind, duration: 1.5}
+
+chains_of_judgment_void:
+  skill: chains_of_judgment
+  kind: element
+  tier: 3
+  name: 검은 사슬
+  description: [공허 피해를 주고, 약화 대신 침묵을 건다. 재사용 대기 시간이 20% 늘어난다.]
+  changes: {element: void, statuses: {weaken: silence}, cooldown: 1.2}
+
+final_sentence_lightning:
+  skill: final_sentence
+  kind: element
+  tier: 1
+  name: 벼락 선고
+  description: [번개 피해를 주고, 기절 대신 감전을 3중첩 건다.]
+  changes:
+    element: lightning
+    statuses: {stun: shock}
+    add:
+      - {type: status, target: primary, effect: shock, stacks: 2, duration: 4}
+
+final_sentence_crowd:
+  skill: final_sentence
+  kind: form
+  tier: 2
+  name: 공개 처형
+  description: [선고가 떨어지고 1초 뒤, 그 자리 둘레의 적에게 여파가 한 번 더 떨어진다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 3, power: 0.5}
+
+final_sentence_mercy:
+  skill: final_sentence
+  kind: extra
+  tier: 3
+  name: 남은 자비
+  description: [선고를 내린 뒤 근처 아군을 최대 생명력의 5%만큼 회복한다.]
+  changes:
+    add:
+      - {type: heal, area: {radius: 7, at: caster}, who: allies, percent: 0.05}
+
+grand_toll_fire:
+  skill: grand_toll
+  kind: element
+  tier: 3
+  name: 불타는 하늘 종
+  description: [화염 피해를 주고, 기절 대신 화상을 건다.]
+  changes: {element: fire, statuses: {stun: burn}}
+
+grand_toll_ward:
+  skill: grand_toll
+  kind: extra
+  tier: 4
+  name: 하늘의 덮개
+  description: [근처 아군에게 최대 생명력 10%의 보호막을 씌운다. 위력은 15% 낮아진다.]
+  changes:
+    power: 0.85
+    add_on_cast:
+      - {type: shield, area: {radius: 8, at: caster}, who: allies, percent: 0.1, duration: 6}

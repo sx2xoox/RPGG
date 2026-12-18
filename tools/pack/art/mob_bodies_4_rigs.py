@@ -286,8 +286,11 @@ def herald():
     BELL = ["bronze.0", "bronze.1", "bronze.2", "gold.3"]
 
     def bell(x, y, w, h):
+        return green(x, y, w, h)
+
+    def ribbed(x, y, w, h):
         if y == 0:
-            return "gold.2"                                    # a lit rib on every tier's upper edge
+            return "gold.2"                                    # lit rib: only the sound bow and the shoulder carry one
         return green(x, y, w, h)
 
     def inscription(x, y, w, h):
@@ -295,7 +298,7 @@ def herald():
             return "gold.4"
         return "gold.3" if (x % 3 == 1) else "gold.1"         # raised letters round the lip (unreadable)
 
-    def hole(rows):
+    def hole(rows, rib=False):
         """The torn front: jagged dark opening on the north face (rows: list of (y, half-width))."""
         def m(x, y, w, h):
             c = (w - 1) / 2
@@ -304,7 +307,7 @@ def herald():
                     if abs(x - c) > hw - 1:
                         return "bronze.3"                      # torn lit rim
                     return "ink.0" if (x + y) % 5 else "vio.0"
-            return bell(x, y, w, h)
+            return (ribbed if rib else bell)(x, y, w, h)
         return m
 
     def plates(face, x, y, w, h):
@@ -331,13 +334,14 @@ def herald():
             if nm == "lip":
                 paint = faces(shade(BRONZE), sides=inscription)
             else:
+                rib = nm in ("bow", "shoulder")
                 if nm == "bow":
-                    north = hole([(0, 3), (1, 5), (2, 6)])
+                    north = hole([(0, 3), (1, 5), (2, 6)], rib=True)
                 elif nm == "waist1":
                     north = hole([(0, 7), (1, 7), (2, 7), (3, 6), (4, 6)])
                 elif nm == "waist2":
                     north = hole([(2, 3), (3, 5), (4, 6)])
-                paint = faces(shade(BELL), sides=bell, **({"north": north} if north else {}))
+                paint = faces(shade(BELL), sides=ribbed if rib else bell, **({"north": north} if north else {}))
             fs = ("north", "south", "east", "west", "up") + (("down",) if nm == "lip" else ())
             b.box((8 - hw, y0, 8 - hw), (8 + hw, y1, 8 + hw), paint, faces=fs, name=nm, key=nm)
         # torn bronze edges round the hole (relief)
@@ -369,6 +373,32 @@ def herald():
                   faces(shade(BRONZE), north=lambda x, y, w, h: "gold.4" if y == 0 else ("gold.2" if x % 2 == 0 else None)),
                   rot=r, name=f"fist{side}", key="fist")
             b.box((ux0 - 2.0, 3.0, 3.5), (ux0 + 7.0, 5.0, 12.5), shade(GOLD), rot=r, name=f"cuff{side}", key="cuff")
+        # violet cracks running out of the torn mouth across the bell (the accent, lit)
+        for i, (x0, y0, w, hgt, zf) in enumerate(((3.2, 14.6, 1.0, 1.6, 9.2), (2.4, 16.2, 1.0, 1.4, 8.5),
+                                                   (1.8, 17.6, 0.8, 1.6, 8.5), (12.0, 14.8, 1.0, 1.4, 9.2),
+                                                   (12.9, 16.2, 0.9, 2.0, 8.5), (6.2, 3.1, 0.9, 1.6, 11.0),
+                                                   (5.4, 1.4, 0.9, 1.7, 12.0))):
+            z = 8 - zf - 0.25
+            b.box((x0, y0, z), (x0 + w, y0 + hgt, z + 0.3), flat("vio.3"), glow=15, name=f"crack{i}", key=f"crack{i}")
+        # the headstock: the black iron yoke the bell hung from, still bolted across its shoulders, its chains torn
+        b.box((-14.0, 24.0, 10.6), (30.0, 27.0, 13.6),
+              faces(shade(STONE), sides=lambda x, y, w, h: "gold.3" if (x % 11 == 5 and 0 < y < h - 1) else None),
+              name="yoke", key="yoke")
+        for i, x0 in enumerate((-15.0, 28.0)):
+            b.box((x0, 23.4, 10.0), (x0 + 3.0, 27.6, 14.2), shade(GOLD), name=f"yoke_cap{i}", key="yoke_cap")
+            # torn chain: alternating links hanging from the yoke ends (swing a little with the stride)
+            r = ("x", 22.5 if atk else (sw if i == 0 else -sw), (x0 + 1.5, 23.4, 12.1))
+            for k in range(4):
+                y1 = 23.4 - k * 2.2
+                if k % 2 == 0:
+                    b.box((x0 + 0.7, y1 - 2.4, 11.1), (x0 + 2.3, y1, 13.1), shade(STONE), rot=r,
+                          name=f"link{i}{k}", key="link_a")
+                else:
+                    b.box((x0 + 0.4, y1 - 2.4, 11.5), (x0 + 2.6, y1, 12.7), shade(STONE), rot=r,
+                          name=f"link{i}{k}", key="link_b")
+            b.box((x0 + 0.6, 23.4 - 4 * 2.2 - 0.6, 11.3), (x0 + 2.4, 23.4 - 4 * 2.2 + 0.4, 12.9),
+                  faces(shade(STONE), north=lambda x, y, w, h: "vio.2" if y == 0 else None), rot=r,
+                  name=f"link_end{i}", key="link_end")
         # neck: the bell's crown loop
         b.box((6, 24, 6.5), (10, 25.6, 9.5), shade(BRONZE), name="canon", key="canon")
         # head: a small bell worn upside down
@@ -403,7 +433,31 @@ def herald_core():
     return b
 
 
+def herald_shards():
+    """Five pieces of the great bell's broken lip orbiting the herald (the part spins slowly): curved bronze plates,
+    engraved gold on the outer face, the torn edge lit violet. Wide enough to clear the arms; tilted alternately."""
+    b = Body("herald_shards", pal(), "herald shards: five orbiting fragments of the broken bell lip", tex=64)
+    b.pose("main")
+    for i in range(5):
+        a = math.radians(i * 72 + 20)
+        rad = 21.0 if i % 2 == 0 else 19.5
+        cx, cz = 8 + rad * math.cos(a), 8 + rad * math.sin(a)
+        cy = (6.0, 14.0, 9.0, 17.5, 11.5)[i]
+        hw, hh = (2.6, 3.4) if i % 2 == 0 else (2.0, 2.6)
+        ang = (22.5, -22.5, 45, -45, 22.5)[i]
+        piv = (cx, cy, cz)
+        b.box((cx - hw, cy - hh, cz - 0.7), (cx + hw, cy + hh, cz + 0.7),
+              faces(shade(BRONZE), north=lambda x, y, w, h: "gold.3" if y == 1 else None,
+                    south=lambda x, y, w, h: "gold.3" if y == 1 else None),
+              rot=("y", ang, piv), name=f"plate{i}", key=f"plate{i % 2}")
+        b.box((cx - hw - 0.4, cy - hh - 1.0, cz - 1.1), (cx + hw + 0.4, cy - hh, cz + 1.1), shade(GOLD),
+              rot=("y", ang, piv), name=f"lip{i}", key=f"lip{i % 2}")                # the thick lip of the bell
+        b.box((cx - hw, cy + hh, cz - 0.7), (cx + hw, cy + hh + 0.6, cz + 0.7), flat("vio.3"),
+              rot=("y", ang, piv), glow=15, name=f"edge{i}", key=f"edge{i % 2}")
+    return b
+
+
 def all_rigs():
     return [bell_ember(), bell_ember("bell_ember_cold", cold=True), bell_ember_shard(),
             bell_ember_shard("bell_ember_shard_cold", cold=True), gargoyle(), gargoyle("gargoyle_moss", moss=True),
-            hush_echo(), herald(), herald_core()]
+            hush_echo(), herald(), herald_core(), herald_shards()]

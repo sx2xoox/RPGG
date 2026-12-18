@@ -1,0 +1,24 @@
+# RESONA - builds module strings (고유 효과·세트 발동·걸작·소환체). docs/modules/diversity_builds.md §3. Colors only via <c:palette>.
+builds:
+  tooltip:
+    head: "<c:legendary>고유 효과 · <name></c:legendary>"
+    head_mythic: "<c:mythic>신화 효과 · <name></c:mythic>"
+    head_masterwork: "<c:epic>걸작 효과 · <name></c:epic>"
+    quality: "<c:dim>제작 품질에 따른 효과 크기 <percent>%</c:dim>"
+    axes: "<c:dim>빌드 축 · <axes></c:dim>"
+    set_on: "<c:success>(<pieces>) 발동 · <name></c:success>"
+    set_off: "<c:dim>(<pieces>) 발동 · <name></c:dim>"
+  axis:
+    element: "원소"
+    status: "상태이상"
+    summon: "소환"
+    melee: "근접"
+    ranged: "원거리"
+    tank: "방어"
+    support: "지원"
+    crit: "치명타"
+    dot: "지속 피해"
+  cmd:
+    info_head: "<prefix><c:text><player></c:text> <c:muted>고유 효과 <count>개 · 소환체 <summons> (서버 <total>)</c:muted>"
+    info_line: "<c:dim> - </c:dim><c:text><name></c:text> <c:dim>(<id>)</c:dim>"
+    axis_line: "<c:dim> - </c:dim><c:text><axis></c:text> <c:muted><count></c:muted>"

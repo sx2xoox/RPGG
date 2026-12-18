@@ -1,0 +1,438 @@
+# 선봉 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
+# 대검·검과 방패 변형(by_weapon)이 있는 스킬은 두 변형 모두에 같은 각인이 적용된다.
+
+earth_cleave_frost:
+  skill: earth_cleave
+  kind: element
+  tier: 1
+  name: 서리 베기
+  description: [날에 서리가 앉아 냉기 피해를 주고, 베인 적에게 냉기를 1중첩 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, area: {shape: cone, radius: 4.5, angle: 120}, effect: chill, duration: 3}
+
+earth_cleave_aftershock:
+  skill: earth_cleave
+  kind: form
+  tier: 2
+  name: 뒤늦은 금
+  description: [벤 자리에 0.75초 뒤 땅이 한 번 더 갈라진다. 두 번째 금은 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 15, radius: 3, power: 0.45}
+
+earth_cleave_wound:
+  skill: earth_cleave
+  kind: extra
+  tier: 3
+  name: 깊은 상처
+  description: [베인 적에게 출혈을 2중첩 남긴다. 대신 위력이 조금 낮아진다.]
+  changes:
+    power: 0.9
+    add:
+      - {type: status, area: {shape: cone, radius: 4.5, angle: 120}, effect: bleed, stacks: 2, duration: 5}
+
+charge_slash_lightning:
+  skill: charge_slash
+  kind: element
+  tier: 1
+  name: 번개 돌진
+  description: [지나간 길에 번개가 튄다. 출혈 대신 감전을 남긴다.]
+  changes: {element: lightning, statuses: {bleed: shock}}
+
+charge_slash_wall:
+  skill: charge_slash
+  kind: extra
+  tier: 2
+  name: 방패 앞세우기
+  description: [돌진을 마치면 3초 동안 최대 생명력 6%의 보호막을 두른다.]
+  changes:
+    add_on_cast:
+      - {type: shield, target: self, percent: 0.06, duration: 3}
+
+charge_slash_return:
+  skill: charge_slash
+  kind: extra
+  tier: 3
+  name: 짧은 숨
+  description: [재사용 대기 시간이 30% 줄어드는 대신 위력이 15% 낮아진다.]
+  changes: {cooldown: 0.7, power: 0.85}
+
+resonant_guard_thorns:
+  skill: resonant_guard
+  kind: extra
+  tier: 1
+  name: 가시 울림
+  description: [방패를 드는 순간 주변 적에게 물리 피해를 주고 약화를 건다.]
+  changes:
+    add_on_cast:
+      - {type: damage, area: {radius: 3, at: caster}, coefficient: {base: 0.6, per_rank: 0.06}, hit: {particle: crit, count: 6}}
+      - {type: status, area: {radius: 3, at: caster}, effect: weaken, duration: 4}
+      - {type: particles, particle: crit, shape: ring, radius: 3, points: 24, at: caster, y: 0.4}
+
+resonant_guard_share:
+  skill: resonant_guard
+  kind: form
+  tier: 2
+  name: 나눠 드는 방패
+  description: [근처 아군 셋에게도 보호막이 생긴다. 내 보호막은 조금 얇아진다.]
+  changes:
+    power: 0.8
+    add:
+      - {type: shield, area: {radius: 6, at: caster, include_self: false, max: 3}, who: allies, percent: 0.05, duration: 4}
+
+resonant_guard_long:
+  skill: resonant_guard
+  kind: extra
+  tier: 3
+  name: 무거운 방패
+  description: [보호막이 40% 두꺼워지는 대신 재사용 대기 시간이 25% 늘어난다.]
+  changes: {power: 1.4, cooldown: 1.25}
+
+whirlwind_flame:
+  skill: whirlwind
+  kind: element
+  tier: 1
+  name: 불꽃 회전
+  description: [불꽃을 두르고 돈다. 화염 피해를 주고 맞은 적에게 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {radius: 3, at: caster}, effect: burn, duration: 3, chance: 0.5}
+
+whirlwind_pull:
+  skill: whirlwind
+  kind: extra
+  tier: 2
+  name: 소용돌이
+  description: [도는 동안 바깥의 적을 조금씩 끌어당긴다.]
+  changes:
+    add:
+      - {type: knockback, area: {radius: 5, at: caster}, strength: 0.35, pull: true}
+
+whirlwind_heavy:
+  skill: whirlwind
+  kind: extra
+  tier: 3
+  name: 묵직한 회전
+  description: [위력이 20% 오르는 대신 공명력을 1.3배 쓴다.]
+  changes: {power: 1.2, cost: 1.3}
+
+taunting_roar_quake:
+  skill: taunting_roar
+  kind: extra
+  tier: 1
+  name: 땅 울리는 함성
+  description: [함성과 함께 주변 적에게 물리 피해를 준다.]
+  changes:
+    add:
+      - {type: damage, area: {radius: 5, at: caster}, coefficient: {base: 0.8, per_rank: 0.08}, hit: {particle: crit, count: 6}}
+      - {type: particles, particle: explosion, shape: ring, radius: 4, points: 10, at: caster, y: 0.3}
+
+taunting_roar_hold:
+  skill: taunting_roar
+  kind: extra
+  tier: 2
+  name: 버티는 함성
+  description: [함성과 함께 4초 동안 최대 생명력 10%의 보호막을 얻는다.]
+  changes:
+    add:
+      - {type: shield, target: self, percent: 0.1, duration: 4}
+
+taunting_roar_wide:
+  skill: taunting_roar
+  kind: form
+  tier: 3
+  name: 멀리 닿는 함성
+  description: [함성이 1초 뒤 한 번 더 울려 넓은 범위의 적을 다시 끌어모은다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 6, power: 1.0}
+
+leap_slam_frost:
+  skill: leap_slam
+  kind: element
+  tier: 1
+  name: 얼음 낙하
+  description: [떨어진 자리가 얼어붙는다. 냉기 피해를 주고 기절 대신 빙결을 건다.]
+  changes: {element: frost, statuses: {stun: freeze}}
+
+leap_slam_crater:
+  skill: leap_slam
+  kind: form
+  tier: 2
+  name: 패인 땅
+  description: [떨어진 자리가 4초 동안 무너져 1초마다 주변 적에게 피해를 준다.]
+  changes:
+    form: {type: zone, radius: 3, duration: 4, interval: 20, power: 0.25, limit: 1}
+
+leap_slam_lightning:
+  skill: leap_slam
+  kind: element
+  tier: 3
+  name: 벼락 낙하
+  description: [번개처럼 내리꽂힌다. 번개 피해를 주고 기절 대신 감전을 2중첩 건다.]
+  changes:
+    element: lightning
+    statuses: {stun: shock}
+    add:
+      - {type: status, area: {radius: 3.5}, effect: shock, duration: 4}
+
+fissure_fire:
+  skill: fissure
+  kind: element
+  tier: 1
+  name: 용암 균열
+  description: [갈라진 틈에서 불이 솟는다. 화염 피해를 주고 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {shape: line, length: 10, width: 2.5, at: caster}, effect: burn, duration: 4}
+
+fissure_open:
+  skill: fissure
+  kind: form
+  tier: 2
+  name: 벌어진 틈
+  description: [균열이 3초 동안 벌어져 있다. 그 위의 적은 1초마다 피해를 받는다.]
+  changes:
+    form: {type: zone, radius: 2.5, duration: 3, interval: 20, power: 0.25, limit: 1}
+
+fissure_brittle:
+  skill: fissure
+  kind: extra
+  tier: 3
+  name: 부서진 발판
+  description: [균열에 맞은 적에게 약화를 건다.]
+  changes:
+    add:
+      - {type: status, area: {shape: line, length: 10, width: 2.5, at: caster}, effect: weaken, duration: 5}
+
+wardens_resolve_rally:
+  skill: wardens_resolve
+  kind: form
+  tier: 1
+  name: 함께 버티기
+  description: [근처 아군에게도 재생을 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 8, at: caster, include_self: false, max: 4}, who: allies, effect: regen, duration: 6}
+
+wardens_resolve_bulwark:
+  skill: wardens_resolve
+  kind: extra
+  tier: 2
+  name: 쇠 같은 결의
+  description: [결의를 다지는 순간 최대 생명력 12%의 보호막을 얻는다. 재사용 대기 시간이 15% 늘어난다.]
+  changes:
+    cooldown: 1.15
+    add:
+      - {type: shield, target: self, percent: 0.12, duration: 6}
+
+wardens_resolve_haste:
+  skill: wardens_resolve
+  kind: extra
+  tier: 3
+  name: 다시 일어서기
+  description: [결의와 함께 6초 동안 신속을 얻는다.]
+  changes:
+    add:
+      - {type: status, target: self, effect: haste, duration: 6}
+
+shatter_strike_frost:
+  skill: shatter_strike
+  kind: element
+  tier: 1
+  name: 얼음 파쇄
+  description: [냉기 피해를 주고 기절 대신 빙결을 건다.]
+  changes: {element: frost, statuses: {stun: freeze}}
+
+shatter_strike_echo:
+  skill: shatter_strike
+  kind: form
+  tier: 2
+  name: 두 번 내리치기
+  description: [0.5초 뒤 같은 자리를 한 번 더 내리친다. 두 번째 타격은 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 10, radius: 3, power: 0.5}
+
+shatter_strike_bleed:
+  skill: shatter_strike
+  kind: extra
+  tier: 3
+  name: 쪼개진 갑옷
+  description: [맞은 적에게 출혈을 3중첩 남긴다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 3, at: caster}, effect: bleed, stacks: 3, duration: 5}
+
+quake_fire:
+  skill: quake
+  kind: element
+  tier: 1
+  name: 타오르는 진동
+  description: [화염 피해를 주고, 냉기 대신 화상을 건다.]
+  changes: {element: fire, statuses: {chill: burn}}
+
+quake_lightning:
+  skill: quake
+  kind: element
+  tier: 2
+  name: 벼락 진동
+  description: [번개 피해를 주고, 냉기 대신 감전을 건다.]
+  changes: {element: lightning, statuses: {chill: shock}}
+
+quake_stun:
+  skill: quake
+  kind: extra
+  tier: 3
+  name: 무릎 꿇리기
+  description: [첫 진동에 맞은 적을 0.8초 기절시킨다. 재사용 대기 시간이 20% 늘어난다.]
+  changes:
+    cooldown: 1.2
+    add_on_cast:
+      - {type: status, area: {radius: 5, at: caster}, effect: stun, duration: 0.8}
+
+cataclysm_frost:
+  skill: cataclysm
+  kind: element
+  tier: 1
+  name: 얼음 뒤집기
+  description: [뒤집힌 땅이 얼어 있다. 냉기 피해를 주고 냉기를 2중첩 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, area: {radius: 4}, effect: chill, stacks: 2, duration: 4}
+
+cataclysm_twice:
+  skill: cataclysm
+  kind: form
+  tier: 2
+  name: 여진
+  description: [1.5초 뒤 같은 자리에서 여진이 한 번 더 일어난다.]
+  changes:
+    form: {type: echo, delay: 30, radius: 4, power: 0.5}
+
+cataclysm_self:
+  skill: cataclysm
+  kind: form
+  tier: 3
+  name: 발밑 뒤집기
+  description: [멀리 던지지 않고 내 발밑을 뒤집는다. 범위가 넓어지고 위력은 조금 낮다.]
+  changes:
+    form: {type: nova, radius: 5, power: 0.9}
+
+bulwark_bash_holy:
+  skill: bulwark_bash
+  kind: element
+  tier: 1
+  name: 맑은 방패
+  description: [방패가 빛난다. 신성 피해를 주고 내 생명력을 조금 회복한다.]
+  changes:
+    element: holy
+    add:
+      - {type: heal, target: self, percent: 0.04}
+
+bulwark_bash_chain:
+  skill: bulwark_bash
+  kind: form
+  tier: 2
+  name: 튕기는 방패
+  description: [방패 충격이 근처 적 둘에게 더 튄다. 튈 때마다 위력이 줄어든다.]
+  changes:
+    form: {type: chain, jumps: 3, range: 5, falloff: 0.7}
+
+bulwark_bash_shove:
+  skill: bulwark_bash
+  kind: extra
+  tier: 3
+  name: 밀쳐 내기
+  description: [맞은 적을 멀리 밀어내고 약화를 건다.]
+  changes:
+    add:
+      - {type: knockback, target: primary, strength: 1.4, vertical: 0.3}
+      - {type: status, target: primary, effect: weaken, duration: 5}
+
+aegis_wall_spikes:
+  skill: aegis_wall
+  kind: extra
+  tier: 1
+  name: 가시 방패벽
+  description: [방패벽을 세울 때 앞쪽 적에게 물리 피해를 주고 출혈을 건다.]
+  changes:
+    add_on_cast:
+      - {type: damage, area: {shape: cone, radius: 4, angle: 120, at: caster}, coefficient: {base: 0.7, per_rank: 0.07}, hit: {particle: crit, count: 6}}
+      - {type: status, area: {shape: cone, radius: 4, angle: 120, at: caster}, effect: bleed, stacks: 2, duration: 5}
+
+aegis_wall_share:
+  skill: aegis_wall
+  kind: form
+  tier: 2
+  name: 뒤에 선 사람들
+  description: [근처 아군에게도 견고를 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 6, at: caster, include_self: false, max: 4}, who: allies, effect: fortify, duration: 5}
+
+aegis_wall_quick:
+  skill: aegis_wall
+  kind: extra
+  tier: 3
+  name: 빠른 방패벽
+  description: [재사용 대기 시간이 25% 줄어드는 대신 보호막이 20% 얇아진다.]
+  changes: {cooldown: 0.75, power: 0.8}
+
+retribution_holy:
+  skill: retribution
+  kind: element
+  tier: 1
+  name: 빛의 응징
+  description: [신성 피해를 준다. 약화 대신 감전을 건다.]
+  changes: {element: holy, statuses: {weaken: shock}}
+
+retribution_wave:
+  skill: retribution
+  kind: form
+  tier: 2
+  name: 되돌아오는 응징
+  description: [1초 뒤 같은 자리에 응징이 한 번 더 떨어진다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 3.5, power: 0.5}
+
+retribution_guard:
+  skill: retribution
+  kind: extra
+  tier: 3
+  name: 갚고 막기
+  description: [응징하고 나서 4초 동안 견고를 얻는다.]
+  changes:
+    add_on_cast:
+      - {type: status, target: self, effect: fortify, duration: 4}
+
+titans_fall_frost:
+  skill: titans_fall
+  kind: element
+  tier: 3
+  name: 얼어붙은 거인
+  description: [냉기 피해를 주고 기절 대신 빙결을 건다.]
+  changes: {element: frost, statuses: {stun: freeze}}
+
+titans_fall_ruin:
+  skill: titans_fall
+  kind: form
+  tier: 4
+  name: 무너진 자리
+  description: [떨어진 자리가 5초 동안 무너져 1초마다 주변 적에게 피해를 준다.]
+  changes:
+    form: {type: zone, radius: 4, duration: 5, interval: 20, power: 0.2, limit: 1}
+
+titans_fall_holy:
+  skill: titans_fall
+  kind: element
+  tier: 4
+  name: 빛의 거인
+  description: [신성 피해를 주고, 떨어진 자리의 아군을 최대 생명력의 8%만큼 회복한다.]
+  changes:
+    element: holy
+    add:
+      - {type: heal, area: {radius: 6, at: caster}, who: allies, percent: 0.08}

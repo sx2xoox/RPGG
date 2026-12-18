@@ -25,6 +25,8 @@ class LangKeysTest {
     private static final Pattern LITERAL = Pattern.compile("\"(clazz\\.[a-z_]+\\.[a-z_.]*[a-z_])\"");
     /** Literal "clazz.*" strings that are data keys, not messages. */
     private static final Set<String> NOT_MESSAGES = Set.of("clazz.caster", "clazz.skills", "clazz.character", "clazz.settings",
+            // build-layer data keys (docs/modules/diversity_builds.md §5)
+            "clazz.build.account",
             // prefixes completed with a variant below
             "clazz.desc.heal", "clazz.desc.shield");
 

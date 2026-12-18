@@ -1,0 +1,247 @@
+# 전설 무기 18종의 고유 효과 (docs/modules/diversity_builds.md §3). 수치 한 줄은 아이템의 고유 접사, 나머지는 여기의 발동 효과.
+# 모든 발동에는 내부 재사용 대기(icd, 초)가 있다. 발동이 일으킨 피해는 다른 발동을 다시 일으키지 않는다.
+
+first_toll:
+  items: [first_toll]
+  name: 경종
+  description: [적을 쓰러뜨리면 그 자리에서 종소리가 터져 반경 3칸에 무기 피해 120% 물리 피해를 주고, 모든 스킬의 재사용 대기 시간이 1초 줄어든다. (2초에 한 번)]
+  axis: [melee]
+  procs:
+    - trigger: kill
+      icd: 2
+      do:
+        - {type: burst, element: physical, coefficient: 1.2, radius: 3}
+        - {type: cooldown, amount: 1}
+
+frozen_vow:
+  items: [frozen_vow]
+  name: 맹세가 얼린 자리
+  description: [냉기가 2중첩 이상 쌓인 적을 맞히면 1.5초 빙결한다(4초에 한 번). 빙결한 적을 다시 맞히면 얼음이 깨지며 반경 3칸에 무기 피해 150% 냉기 피해를 준다.]
+  axis: [element, status]
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {target_status: chill, min_stacks: 2}
+      do:
+        - {type: status, effect: freeze, duration: 1.5}
+    - trigger: hit
+      icd: 1
+      when: {target_status: freeze}
+      do:
+        - {type: remove_status, effect: freeze}
+        - {type: burst, element: frost, coefficient: 1.5, radius: 3}
+
+bellsplitter:
+  items: [bellsplitter]
+  name: 가까이서 가른다
+  description: [4칸 안의 적에게 주는 피해가 15% 늘어난다. 4칸 안의 적에게 치명타를 넣으면 반경 2.5칸이 갈라져 무기 피해 100% 물리 피해를 주고 약화를 건다. (3초에 한 번)]
+  axis: [melee, crit]
+  modifiers:
+    - {type: dealing, multiplier: 1.15, when: {max_distance: 4}}
+  procs:
+    - trigger: crit
+      icd: 3
+      when: {max_distance: 4}
+      do:
+        - {type: burst, element: physical, coefficient: 1.0, radius: 2.5}
+        - {type: status, to: enemies, radius: 2.5, effect: weaken, duration: 4}
+
+whisper_of_wind:
+  items: [whisper_of_wind]
+  name: 먼 데서 부는 바람
+  description: [10칸 넘게 떨어진 적에게 주는 피해가 15% 늘어난다. 그런 적을 맞히면 2초 동안 신속을 얻는다. (4초에 한 번)]
+  axis: [ranged]
+  modifiers:
+    - {type: dealing, multiplier: 1.15, when: {min_distance: 10}}
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {min_distance: 10}
+      do:
+        - {type: status, to: self, effect: haste, duration: 2}
+
+glass_tear:
+  items: [glass_tear]
+  name: 금 가는 유리
+  description: [치명타가 터지면 번개가 근처 적에게 세 번 튄다. 첫 번째는 무기 피해 60%, 튈 때마다 20%씩 약해진다. (1.5초에 한 번)]
+  axis: [crit, element]
+  procs:
+    - trigger: crit
+      icd: 1.5
+      do:
+        - {type: chain, element: lightning, coefficient: 0.6, jumps: 3, range: 6, falloff: 0.8}
+
+silent_volley:
+  items: [silent_volley]
+  name: 소리 없는 사수
+  description: [스킬로 적을 맞히면 넷에 하나꼴로 화살 메아리가 나타나 6초 동안 1초마다 가까운 적에게 무기 피해 50% 물리 피해를 준다. 동시에 둘까지. (6초에 한 번)]
+  axis: [summon, ranged]
+  procs:
+    - trigger: hit
+      icd: 6
+      chance: 0.25
+      when: {source: skill}
+      do:
+        - {type: summon, summon: echo_arrow, duration: 6, interval: 20, coefficient: 0.5, radius: 10, max: 2, element: physical}
+
+prism_heart:
+  items: [prism_heart]
+  name: 일곱 빛 갈래
+  description: [화염 피해는 화상을, 냉기 피해는 냉기를, 번개 피해는 감전을 덧붙인다. 원소마다 2초에 한 번. 각인으로 원소를 섞을수록 상태이상이 겹친다.]
+  axis: [element, status]
+  procs:
+    - trigger: hit
+      icd: 2
+      when: {element: fire}
+      do:
+        - {type: status, effect: burn, duration: 4}
+    - trigger: hit
+      icd: 2
+      when: {element: frost}
+      do:
+        - {type: status, effect: chill, duration: 4}
+    - trigger: hit
+      icd: 2
+      when: {element: lightning}
+      do:
+        - {type: status, effect: shock, duration: 4}
+
+ashen_hymn:
+  items: [ashen_hymn]
+  name: 재가 번지는 노래
+  description: [화상 피해가 들어갈 때마다 반경 3칸의 다른 적에게 같은 중첩의 화상을 옮긴다. (3초에 한 번)]
+  axis: [dot, element]
+  procs:
+    - trigger: dot_tick
+      icd: 3
+      when: {target_status: burn}
+      do:
+        - {type: spread, effects: [burn], radius: 3, duration: 4}
+
+eye_of_hollow:
+  items: [eye_of_hollow]
+  name: 빈자리
+  description: [적을 쓰러뜨리면 그 자리가 꺼지며 반경 4칸에 무기 피해 150% 공허 피해를 준다. (1.5초에 한 번) 공허 피해는 10% 더 강하다.]
+  axis: [element]
+  modifiers:
+    - {type: dealing, multiplier: 1.1, when: {element: void}}
+  procs:
+    - trigger: kill
+      icd: 1.5
+      do:
+        - {type: burst, element: void, coefficient: 1.5, radius: 4}
+
+dawn_bell:
+  items: [dawn_bell]
+  name: 새벽 종소리
+  description: [스킬로 적을 맞히면 반경 6칸의 아군이 최대 생명력의 3%만큼 회복한다. (4초에 한 번)]
+  axis: [support]
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {source: skill}
+      do:
+        - {type: heal, to: allies, radius: 6, percent: 0.03}
+
+mire_requiem:
+  items: [mire_requiem]
+  name: 상여 앞소리
+  description: [생명력이 35% 아래로 떨어지면 최대 생명력 20%의 보호막을 얻고, 반경 5칸의 적에게 약화를 건다. (45초에 한 번)]
+  axis: [tank]
+  procs:
+    - trigger: low_health
+      threshold: 0.35
+      icd: 45
+      do:
+        - {type: shield, to: self, percent: 0.2, duration: 6}
+        - {type: status, to: enemies, at: self, radius: 5, effect: weaken, duration: 5}
+
+last_toll:
+  items: [last_toll]
+  name: 마지막 타종
+  description: [스킬을 쓸 때 내 둘레 4칸에 종소리가 울려 무기 피해 90% 신성 피해를 주고, 같은 범위의 아군을 최대 생명력의 2%만큼 회복한다. (8초에 한 번)]
+  axis: [support, element]
+  procs:
+    - trigger: cast
+      icd: 8
+      do:
+        - {type: burst, element: holy, coefficient: 0.9, radius: 4, at: self}
+        - {type: heal, to: allies, radius: 4, percent: 0.02}
+
+dune_thunder:
+  items: [dune_thunder]
+  name: 마른하늘 벼락
+  description: [감전이 3중첩 이상 쌓인 적을 맞히면 감전을 모두 터뜨려 반경 2.5칸에 무기 피해 100% 번개 피해를 준다. (2초에 한 번)]
+  axis: [status, element]
+  procs:
+    - trigger: hit
+      icd: 2
+      when: {target_status: shock, min_stacks: 3}
+      do:
+        - {type: remove_status, effect: shock}
+        - {type: burst, element: lightning, coefficient: 1.0, radius: 2.5}
+
+mire_reaper:
+  items: [mire_reaper]
+  name: 늦게 거두는 낫
+  description: [출혈 중인 적을 맞히면 출혈이 1중첩 더 쌓인다(1초에 한 번). 적을 쓰러뜨리면 반경 3칸의 적에게 출혈을 2중첩 건다(2초에 한 번).]
+  axis: [dot]
+  procs:
+    - trigger: hit
+      icd: 1
+      when: {target_status: bleed}
+      do:
+        - {type: status, effect: bleed, duration: 5}
+    - trigger: kill
+      icd: 2
+      do:
+        - {type: status, to: enemies, radius: 3, effect: bleed, stacks: 2, duration: 5}
+
+breaking_note:
+  items: [breaking_note]
+  name: 끊어지는 음
+  description: [생명력이 30% 아래인 적에게 치명타를 넣으면 한 번 더 끊어 쳐 무기 피해 200% 물리 피해를 준다. (4초에 한 번)]
+  axis: [crit]
+  procs:
+    - trigger: crit
+      icd: 4
+      when: {target_below_health: 0.3}
+      do:
+        - {type: burst, element: physical, coefficient: 2.0}
+
+pilgrims_breeze:
+  items: [pilgrims_breeze]
+  name: 앞서 부는 바람
+  description: [피해를 받으면 나와 반경 5칸의 아군이 2초 동안 신속을 얻는다. (8초에 한 번)]
+  axis: [support]
+  procs:
+    - trigger: damaged
+      icd: 8
+      do:
+        - {type: status, to: allies, radius: 5, effect: haste, duration: 2}
+
+snowfall_duet:
+  items: [snowfall_duet]
+  name: 눈 오는 날의 짝
+  description: [냉기 피해를 주면 다섯에 하나꼴로 눈송이 부채가 나타나 8초 동안 1초마다 가까운 적에게 무기 피해 40% 냉기 피해를 준다. 동시에 둘까지. (5초에 한 번)]
+  axis: [summon, element]
+  procs:
+    - trigger: hit
+      icd: 5
+      chance: 0.2
+      when: {element: frost}
+      do:
+        - {type: summon, summon: snow_fan, duration: 8, interval: 20, coefficient: 0.4, radius: 8, max: 2, element: frost}
+
+last_dance:
+  items: [last_dance]
+  name: 마지막 한 바퀴
+  description: [적을 쓰러뜨리면 3초 동안 최대 생명력 4%의 보호막을 얻는다. (1초에 한 번) 생명력이 50% 아래일 때 받는 피해가 8% 줄어든다.]
+  axis: [tank, melee]
+  modifiers:
+    - {type: taking, multiplier: 0.92, when: {below_health: 0.5}}
+  procs:
+    - trigger: kill
+      icd: 1
+      do:
+        - {type: shield, to: self, percent: 0.04, duration: 3}

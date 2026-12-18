@@ -121,6 +121,20 @@ public final class ProgressionCommand {
                             send(ctx.getSource().getSender(), "progression.admin.done");
                             return 1;
                         })))
+                        .then(Commands.literal("kills").then(target().then(Commands.argument("mob", StringArgumentType.word())
+                                .suggests(suggest(() -> {
+                                    java.util.List<String> ids = new java.util.ArrayList<>(java.util.List.of("all"));
+                                    pg.codex().monsters().forEach(m -> ids.add(m.id()));
+                                    return ids;
+                                }))
+                                .then(Commands.argument("kills", LongArgumentType.longArg(0)).executes(ctx -> {
+                                    PlayerSession s = session(ctx);
+                                    if (s == null) return 0;
+                                    String mob = StringArgumentType.getString(ctx, "mob");
+                                    if (pg.codex().setKills(s, mob, LongArgumentType.getLong(ctx, "kills")) == 0) return unknown(ctx, mob);
+                                    send(ctx.getSource().getSender(), "progression.admin.done");
+                                    return 1;
+                                })))))
                         .then(Commands.literal("lore").then(target().then(id("id", lore).executes(ctx -> {
                             PlayerSession s = session(ctx);
                             if (s == null) return 0;

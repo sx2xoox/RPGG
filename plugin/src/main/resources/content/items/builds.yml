@@ -1,0 +1,465 @@
+# RESONA 빌드 다양성 아이템(docs/modules/diversity_builds.md): 공명 탁본, 신화 유물, 전설 장신구, 장신구 세트, 걸작.
+# 고유 효과는 content/unique_effects/*.yml 이 아이템 id 로 붙인다(아이템 데이터에는 아무것도 쓰지 않는다).
+
+# ------------------------------------------------------------------ 공명 탁본 (각인 해금 재료, 거래 가능)
+
+engraving_rubbing:
+  name: 공명 탁본
+  category: material
+  rarity: rare
+  material: paper
+  model: material/builds/rubbing
+  stack: 64
+  sell_value: 60
+  description: ["종에 새겨진 울림 무늬를 먹으로 떠 낸 종이. 스킬 각인을 해금할 때 쓴다.", "정예·챔피언·월드 이벤트·균열 보상 상자에서 나온다."]
+  tags: [material, engraving]
+
+engraving_rubbing_vivid:
+  name: 선명한 탁본
+  category: material
+  rarity: epic
+  material: paper
+  model: material/builds/rubbing_vivid
+  stack: 16
+  sell_value: 400
+  description: ["무늬가 번지지 않고 끝까지 떠진 탁본. 3단계 각인을 해금할 때 쓴다.", "지역 보스, 균열 7단계 이상, 주간 의뢰 보상으로 나온다."]
+  tags: [material, engraving]
+
+engraving_rubbing_pristine:
+  name: 원형 탁본
+  category: material
+  rarity: legendary
+  material: paper
+  model: material/builds/rubbing_pristine
+  stack: 16
+  sell_value: 2000
+  description: ["깨지기 전 대종의 무늬를 그대로 옮겼다는 탁본. 4단계 각인을 해금할 때 쓴다.", "월드 보스, 균열 승천, 도감 이정표 보상으로 나온다."]
+  tags: [material, engraving]
+
+# ------------------------------------------------------------------ 신화 유물 (직업당 1, 스킬 하나의 형태를 바꾼다)
+
+mythic_wedge_of_belfry:
+  name: 무너진 종루의 쐐기
+  category: relic
+  classes: [vanguard]
+  item_level: [70, 150]
+  rarity: mythic
+  material: iron_ingot
+  model: relic/builds/mythic_vanguard
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_vigor]
+  bind: on_equip
+  flavor: 종루가 무너질 때 기둥 사이에서 빠져나온 쇠쐐기. 쥐고 휘두르면 팔이 저절로 한 바퀴를 돈다.
+  tags: [relic, mythic, named]
+
+mythic_split_fletching:
+  name: 갈라진 깃
+  category: relic
+  classes: [seeker]
+  item_level: [70, 150]
+  rarity: mythic
+  material: feather
+  model: relic/builds/mythic_seeker
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_echo]
+  bind: on_equip
+  flavor: 화살 한 대에서 뽑은 깃인데 끝이 다섯 갈래로 갈라져 있다. 이걸 단 화살은 꼭 다섯 대로 나뉘어 날아간다.
+  tags: [relic, mythic, named]
+
+mythic_unfading_star:
+  name: 식지 않는 별
+  category: relic
+  classes: [arcanist]
+  item_level: [70, 150]
+  rarity: mythic
+  material: fire_charge
+  model: relic/builds/mythic_arcanist
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_resonance]
+  bind: on_equip
+  flavor: 사구에 떨어진 운석 조각. 백 년째 손바닥만큼 따뜻하다. 천문대 학자들은 아직도 이유를 못 댄다.
+  tags: [relic, mythic, named]
+
+mythic_cracked_clapper:
+  name: 금 간 종추
+  category: relic
+  classes: [cantor]
+  item_level: [70, 150]
+  rarity: mythic
+  material: bell
+  model: relic/builds/mythic_cantor
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_haste]
+  bind: on_equip
+  flavor: 대종 안에 매달려 있던 추. 금이 간 뒤로는 어느 쪽으로 흔들어도 소리가 사방으로 퍼진다.
+  tags: [relic, mythic, named]
+
+mythic_knotted_cord:
+  name: 매듭 진 쇠줄
+  category: relic
+  classes: [lasher]
+  item_level: [70, 150]
+  rarity: mythic
+  material: chain
+  model: relic/builds/mythic_lasher
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_ruin]
+  bind: on_equip
+  flavor: 늪 뱃사공이 닻줄에 매어 쓰던 쇠줄. 매듭이 한 번 걸리면 풀 때까지 놓아주지 않는다.
+  tags: [relic, mythic, named]
+
+mythic_thirteenth_fan:
+  name: 열세 번째 부채살
+  category: relic
+  classes: [dancer]
+  item_level: [70, 150]
+  rarity: mythic
+  material: bamboo
+  model: relic/builds/mythic_dancer
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_haste]
+  bind: on_equip
+  flavor: 열두 살짜리 부채에 끼울 데가 없어 따로 남은 살 하나. 이걸 쥐고 추면 춤이 한 바퀴 더 돈다.
+  tags: [relic, mythic, named]
+
+# ------------------------------------------------------------------ 전설 장신구 (축마다 하나)
+
+echo_collector_ring:
+  name: 메아리 수집가의 반지
+  category: accessory
+  slot: ring
+  item_level: [45, 150]
+  rarity: legendary
+  material: amethyst_shard
+  model: accessory/builds/echo_collector_ring
+  sell_value: 30
+  implicits: [implicit_ring]
+  bind: on_equip
+  flavor: 쓰러진 것들의 마지막 소리를 모았다는 반지. 가끔 손가락 둘레에서 누가 흥얼거린다.
+  tags: [accessory, legendary, named]
+
+pilgrim_handbell:
+  name: 순례자의 손방울
+  category: accessory
+  slot: amulet
+  item_level: [35, 150]
+  rarity: legendary
+  material: gold_nugget
+  model: accessory/builds/pilgrim_handbell
+  sell_value: 30
+  implicits: [implicit_amulet]
+  bind: on_equip
+  flavor: 순례길 앞사람이 흔들던 손방울. 소리를 들은 사람은 발이 덜 아프다고들 한다.
+  tags: [accessory, legendary, named]
+
+rampart_stone:
+  name: 성벽 돌 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [45, 150]
+  rarity: legendary
+  material: flint
+  model: accessory/builds/rampart_stone
+  sell_value: 30
+  implicits: [implicit_amulet]
+  bind: on_equip
+  flavor: 기사단 성벽에서 떨어진 돌을 갈아 꿴 것. 맞을수록 더 단단해진다는 미신이 붙어 있다.
+  tags: [accessory, legendary, named]
+
+keen_eye_ring:
+  name: 매눈 반지
+  category: accessory
+  slot: ring
+  item_level: [55, 150]
+  rarity: legendary
+  material: emerald
+  model: accessory/builds/keen_eye_ring
+  sell_value: 30
+  implicits: [implicit_ring]
+  bind: on_equip
+  flavor: 가운데 박힌 녹색 돌이 눈동자처럼 보인다. 급소를 찾으면 돌이 먼저 그쪽을 본다.
+  tags: [accessory, legendary, named]
+
+festering_ring:
+  name: 곪은 가시 반지
+  category: accessory
+  slot: ring
+  item_level: [55, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/builds/festering_ring
+  sell_value: 30
+  implicits: [implicit_ring]
+  bind: on_equip
+  flavor: 안쪽에 가시가 돋아 있어 끼는 사람도 피가 난다. 그 피 냄새를 맡은 상처는 잘 아물지 않는다.
+  tags: [accessory, legendary, named]
+
+falconer_plume:
+  name: 매사냥꾼의 깃 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [35, 150]
+  rarity: legendary
+  material: feather
+  model: accessory/builds/falconer_plume
+  sell_value: 30
+  implicits: [implicit_amulet]
+  bind: on_equip
+  flavor: 들판 매사냥꾼이 제일 아끼던 매의 꽁지깃. 멀리 있는 것일수록 또렷하게 보인다.
+  tags: [accessory, legendary, named]
+
+# ------------------------------------------------------------------ 장신구 세트 3종 (반지 둘·목걸이·유물, 4세트 발동 효과)
+
+echo_keeper_ring_a:
+  name: 메아리지기 은반지
+  category: accessory
+  slot: ring
+  item_level: [50, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/builds/echo_keeper_ring_a
+  sell_value: 20
+  set: echo_keeper
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+echo_keeper_ring_b:
+  name: 메아리지기 동반지
+  category: accessory
+  slot: ring
+  item_level: [50, 150]
+  rarity: legendary
+  material: copper_ingot
+  model: accessory/builds/echo_keeper_ring_b
+  sell_value: 20
+  set: echo_keeper
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+echo_keeper_amulet:
+  name: 메아리지기 방울
+  category: accessory
+  slot: amulet
+  item_level: [50, 150]
+  rarity: legendary
+  material: gold_nugget
+  model: accessory/builds/echo_keeper_amulet
+  sell_value: 22
+  set: echo_keeper
+  implicits: [implicit_amulet]
+  bind: on_equip
+  tags: [accessory, set]
+
+echo_keeper_relic:
+  name: 메아리지기 빈 종
+  category: relic
+  item_level: [50, 150]
+  rarity: legendary
+  material: bell
+  model: relic/builds/echo_keeper_relic
+  sell_value: 22
+  set: echo_keeper
+  implicits: [implicit_relic]
+  bind: on_equip
+  tags: [relic, set]
+
+edge_tempo_ring_a:
+  name: 칼끝 박자 왼손 반지
+  category: accessory
+  slot: ring
+  item_level: [50, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/builds/edge_tempo_ring_a
+  sell_value: 20
+  set: edge_tempo
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+edge_tempo_ring_b:
+  name: 칼끝 박자 오른손 반지
+  category: accessory
+  slot: ring
+  item_level: [50, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/builds/edge_tempo_ring_b
+  sell_value: 20
+  set: edge_tempo
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+edge_tempo_amulet:
+  name: 칼끝 박자 메트로놈 추
+  category: accessory
+  slot: amulet
+  item_level: [50, 150]
+  rarity: legendary
+  material: gold_nugget
+  model: accessory/builds/edge_tempo_amulet
+  sell_value: 22
+  set: edge_tempo
+  implicits: [implicit_amulet]
+  bind: on_equip
+  tags: [accessory, set]
+
+edge_tempo_relic:
+  name: 칼끝 박자 숫돌
+  category: relic
+  item_level: [50, 150]
+  rarity: legendary
+  material: flint
+  model: relic/builds/edge_tempo_relic
+  sell_value: 22
+  set: edge_tempo
+  implicits: [implicit_relic]
+  bind: on_equip
+  tags: [relic, set]
+
+pilgrim_chord_ring_a:
+  name: 순례 화음 첫 반지
+  category: accessory
+  slot: ring
+  item_level: [50, 150]
+  rarity: legendary
+  material: gold_nugget
+  model: accessory/builds/pilgrim_chord_ring_a
+  sell_value: 20
+  set: pilgrim_chord
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+pilgrim_chord_ring_b:
+  name: 순례 화음 둘째 반지
+  category: accessory
+  slot: ring
+  item_level: [50, 150]
+  rarity: legendary
+  material: gold_nugget
+  model: accessory/builds/pilgrim_chord_ring_b
+  sell_value: 20
+  set: pilgrim_chord
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+pilgrim_chord_amulet:
+  name: 순례 화음 소리굽쇠
+  category: accessory
+  slot: amulet
+  item_level: [50, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/builds/pilgrim_chord_amulet
+  sell_value: 22
+  set: pilgrim_chord
+  implicits: [implicit_amulet]
+  bind: on_equip
+  tags: [accessory, set]
+
+pilgrim_chord_relic:
+  name: 순례 화음 지팡이 방울
+  category: relic
+  item_level: [50, 150]
+  rarity: legendary
+  material: bell
+  model: relic/builds/pilgrim_chord_relic
+  sell_value: 22
+  set: pilgrim_chord
+  implicits: [implicit_relic]
+  bind: on_equip
+  tags: [relic, set]
+
+# ------------------------------------------------------------------ 걸작 (이름 있는 제작 설계, 품질 0–4 → 효과 80–100%)
+
+mw_steel_oath_ring:
+  name: 강철 서약 반지
+  category: accessory
+  slot: ring
+  item_level: [70, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: iron_nugget
+  model: accessory/builds/mw_steel_oath_ring
+  sell_value: 25
+  implicits: [implicit_ring]
+  flavor: 대장장이 조합이 "이 반지가 깨지면 값을 세 배로 물어 준다"고 써 붙여 판다. 아직 물어 준 적이 없다.
+  tags: [accessory, masterwork, crafted]
+
+mw_twin_pendulum:
+  name: 쌍진자 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [70, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: gold_nugget
+  model: accessory/builds/mw_twin_pendulum
+  sell_value: 25
+  implicits: [implicit_amulet]
+  flavor: 진자 두 개가 서로 엇갈려 흔들린다. 둘이 딱 맞는 순간을 기다리는 게 이 목걸이를 차는 재미다.
+  tags: [accessory, masterwork, crafted]
+
+mw_star_lens_ring:
+  name: 별 거울 반지
+  category: accessory
+  slot: ring
+  item_level: [70, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: amethyst_shard
+  model: accessory/builds/mw_star_lens_ring
+  sell_value: 25
+  implicits: [implicit_ring]
+  flavor: 천문대 렌즈를 깎다 남은 조각으로 만든 반지. 멀리 있는 것을 비추면 그 자리가 반짝 달아오른다.
+  tags: [accessory, masterwork, crafted]
+
+mw_clockwork_finch:
+  name: 태엽 방울새
+  category: relic
+  item_level: [70, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: copper_ingot
+  model: relic/builds/mw_clockwork_finch
+  sell_value: 25
+  implicits: [implicit_relic]
+  flavor: 녹나무 숲 장인이 딸에게 만들어 준 장난감이었다. 태엽을 감으면 날아가서 주인이 노려보는 쪽을 쫀다.
+  tags: [relic, masterwork, crafted]
+
+mw_bell_charm:
+  name: 종 주물 부적
+  category: relic
+  item_level: [70, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: gold_ingot
+  model: relic/builds/mw_bell_charm
+  sell_value: 25
+  implicits: [implicit_relic]
+  flavor: 종을 부을 때 넘친 쇳물을 받아 굳힌 부적. 종지기 집안은 아이가 태어나면 하나씩 쥐여 준다.
+  tags: [relic, masterwork, crafted]
+
+mw_tempered_whetstone:
+  name: 청강 숫돌
+  category: relic
+  item_level: [70, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: flint
+  model: relic/builds/mw_tempered_whetstone
+  sell_value: 25
+  implicits: [implicit_relic]
+  flavor: 날을 갈면 쇳가루 대신 푸른 불티가 인다. 이걸로 간 날에 베이면 피가 잘 멎지 않는다.
+  tags: [relic, masterwork, crafted]

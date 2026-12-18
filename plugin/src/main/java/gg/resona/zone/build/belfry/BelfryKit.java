@@ -283,4 +283,147 @@ final class BelfryKit {
             };
         }
     }
+    // ------------------------------------------------------------------ islets and props shared by the sites
+
+    /**
+     * A pass-through islet (e.g. chain_steps): the walk from the incoming bridge foot (toward {@code from}, {@code inset}
+     * in from the rim) to {@code outFoot}, a toppled pinnacle beside it, a stone lantern at the turn, a wind tree, moss
+     * off the rim.
+     */
+    static void passIsle(BlockPlan plan, Ground g, Sky sky, Sky.Isle is, Sky.Isle from, double inset, double[] outFoot, long salt) {
+        double[] a = foot(sky, is, from.x(), from.z(), inset);
+        LastLanding.path(plan, g, sky, new double[]{a[0], a[2], (a[0] + outFoot[0]) / 2 + 1, (a[2] + outFoot[2]) / 2 - 1, outFoot[0], outFoot[2]}, 2.5, salt);
+        double mx = (a[0] + outFoot[0]) / 2, mz = (a[2] + outFoot[2]) / 2;
+        double dx = outFoot[0] - a[0], dz = outFoot[2] - a[2], l = Math.max(1, Math.hypot(dx, dz));
+        int px = (int) Math.floor(mx - dz / l * 5), pz = (int) Math.floor(mz + dx / l * 5);
+        if (sky.top(px, pz) != Sky.NONE) fallenPinnacle(plan, sky, px, pz, Dir.of(dx, dz), salt + 1);
+        int lx = (int) Math.floor(mx + dz / l * 3), lz = (int) Math.floor(mz - dx / l * 3);
+        int lt = sky.top(lx, lz);
+        if (lt != Sky.NONE && plan.get(lx, lt + 1, lz) == null) {
+            plan.set(lx, lt + 1, lz, BlockSpec.of("POLISHED_TUFF_WALL"));
+            plan.set(lx, lt + 2, lz, BlockSpec.of("LANTERN", "hanging=false,waterlogged=false"));
+        }
+        int tx = (int) Math.floor(mx + dz / l * 6), tz = (int) Math.floor(mz - dx / l * 6);
+        if (LastLanding.clear(plan, g, sky, tx, tz, 1)) windTree(plan, tx, sky.top(tx, tz), tz, 5, 35, salt + 2);
+        LastLanding.mossRim(plan, sky, is, salt + 3);
+    }
+
+    /** The point of a link's decks whose distance from (cx, cz) is nearest {@code dist}: {x, feetY, z}, or null. */
+    static double[] spanPoint(Links.Built b, double cx, double cz, double dist) {
+        double best = Double.MAX_VALUE;
+        double[] out = null;
+        for (SkyBridges.Span sp : b.spans()) {
+            for (Map.Entry<Long, Double> e : sp.surface.entrySet()) {
+                int x = (int) (e.getKey() >> 32), z = e.getKey().intValue();
+                double d = Math.abs(Math.hypot(x + 0.5 - cx, z + 0.5 - cz) - dist);
+                if (d < best) {
+                    best = d;
+                    out = new double[]{x + 0.5, e.getValue(), z + 0.5};
+                }
+            }
+        }
+        return out;
+    }
+
+    /**
+     * A toppled pinnacle lying on an island from (x, z) along {@code along}: a 2-wide shaft of weathered tuff and
+     * deepslate, its dressed base, the verdigris finial at the far end, rubble round the broken foot.
+     */
+    static void fallenPinnacle(BlockPlan plan, Sky sky, int x, int z, Dir along, long salt) {
+        gg.resona.zone.build.kit.Cathedral.Style st = gg.resona.zone.build.kit.Cathedral.BELFRY;
+        Dir side = along.cw(1);
+        for (int k = 0; k < 6; k++) {
+            for (int w = 0; w <= 1; w++) {
+                int bx = x + along.dx * k + side.dx * w, bz = z + along.dz * k + side.dz * w;
+                int t = sky.top(bx, bz);
+                if (t == Sky.NONE) continue;
+                plan.set(bx, t + 1, bz, gg.resona.zone.build.kit.Cathedral.stone(st, bx, t + 1, bz, t - 3, salt).block());
+                if (k < 4) plan.set(bx, t + 2, bz, gg.resona.zone.build.kit.Cathedral.stone(st, bx, t + 2, bz, t - 3, salt).block());
+                else if (k == 4) plan.set(bx, t + 2, bz, st.trim().stairs(along, false));
+            }
+        }
+        int fx = x + along.dx * 6, fz = z + along.dz * 6, ft = sky.top(fx, fz);
+        if (ft != Sky.NONE) {
+            plan.set(fx, ft + 1, fz, st.dress().block());
+            int gx = fx + along.dx, gz = fz + along.dz;
+            if (sky.top(gx, gz) != Sky.NONE) {
+                plan.set(gx, ft + 1, gz, BlockSpec.of("WAXED_OXIDIZED_LIGHTNING_ROD", "facing=" + along.id() + ",powered=false,waterlogged=false"));
+            }
+        }
+        for (int k = 1; k <= 3; k++) {
+            int rx = x - along.dx * k + side.dx * (k % 2), rz = z - along.dz * k + side.dz * (k % 2);
+            int rt = sky.top(rx, rz);
+            if (rt == Sky.NONE || plan.get(rx, rt + 1, rz) != null) continue;
+            plan.set(rx, rt + 1, rz, Rand.u(salt + 3, k) < 0.5 ? st.cracked().block() : st.wall()[1].slab(false));
+        }
+    }
+
+    /**
+     * A small patched sky skiff moored off the rim at {@code bearing} (degrees, 0 = east): a spruce hull 9 long lying
+     * along the rim just past it, a gunwale of stripped logs, a mast with a bellied sail of sewn orange and brown wool, a
+     * plank to the island and two mooring chains to a post.
+     */
+    static void skiff(BlockPlan plan, Sky sky, Sky.Isle is, double bearing, long salt) {
+        double reach = sky.reach(is, bearing);
+        double hx = Math.cos(Math.toRadians(bearing)), hz = Math.sin(Math.toRadians(bearing));
+        int rx = (int) Math.floor(is.x() + hx * (reach - 1.5)), rz = (int) Math.floor(is.z() + hz * (reach - 1.5));
+        int rimTop = sky.top(rx, rz);
+        if (rimTop == Sky.NONE) return;
+        Dir out = Dir.of(hx, hz), along = out.cw(1);
+        int cx = rx + out.dx * 4, cz = rz + out.dz * 4;
+        int deck = rimTop;
+        int half = 4;
+        for (int u = -half; u <= half; u++) {
+            int beam = Math.abs(u) >= half - 1 ? 0 : 1;           // tapered ends
+            for (int w = -beam - 1; w <= beam + 1; w++) {
+                int x = cx + along.dx * u + out.dx * w, z = cz + along.dz * u + out.dz * w;
+                boolean side = Math.abs(w) == beam + 1;
+                if (side) {
+                    plan.set(x, deck, z, BlockSpec.of("SPRUCE_PLANKS"));
+                    plan.set(x, deck + 1, z, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=" + (along.dx != 0 ? "x" : "z")));
+                    plan.set(x, deck - 1, z, BlockSpec.of("SPRUCE_STAIRS", "facing=" + (w < 0 ? out.id() : out.opposite().id()) + ",half=top,shape=straight,waterlogged=false"));
+                } else {
+                    plan.set(x, deck, z, BlockSpec.of(Rand.patch(salt, x, z, 1.6) > 0.3 ? "DARK_OAK_PLANKS" : "SPRUCE_PLANKS"));
+                    plan.set(x, deck - 1, z, BlockSpec.of("DARK_OAK_PLANKS"));
+                    if (w == 0) plan.set(x, deck - 2, z, BlockSpec.of("STRIPPED_DARK_OAK_LOG", "axis=" + (along.dx != 0 ? "x" : "z")));
+                }
+            }
+            // stem and stern posts
+            if (Math.abs(u) == half) {
+                int x = cx + along.dx * u, z = cz + along.dz * u;
+                plan.set(x, deck + 1, z, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+                plan.set(x, deck + 2, z, BlockSpec.of("SPRUCE_FENCE"));
+            }
+        }
+        // mast and sail (bellied toward the island's lee, out)
+        int mx = cx, mz = cz;
+        for (int y = deck + 1; y <= deck + 9; y++) plan.set(mx, y, mz, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+        plan.set(mx, deck + 10, mz, BlockSpec.of("SPRUCE_FENCE"));
+        for (int u = -3; u <= 3; u++) plan.set(mx + along.dx * u, deck + 9, mz + along.dz * u, BlockSpec.of("SPRUCE_FENCE"));
+        for (int y = deck + 4; y <= deck + 8; y++) {
+            for (int u = -3; u <= 3; u++) {
+                if (u == 0) continue;
+                int belly = (y >= deck + 5 && y <= deck + 7 && Math.abs(u) <= 2) ? 1 : 0;
+                int x = mx + along.dx * u + out.dx * belly, z = mz + along.dz * u + out.dz * belly;
+                boolean patch = Rand.patch(salt + 1, u, y, 1.4) > 0.35;
+                plan.set(x, y, z, BlockSpec.of(patch ? "BROWN_WOOL" : (Math.floorMod(u, 2) == 0 ? "ORANGE_WOOL" : "WHITE_WOOL")));
+            }
+        }
+        for (int u = -3; u <= 3; u += 6) plan.set(mx + along.dx * u, deck + 3, mz + along.dz * u, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        // plank to the rim and a mooring post
+        for (int k = 1; k <= 3; k++) {
+            int x = cx - out.dx * (1 + k), z = cz - out.dz * (1 + k);
+            int t = sky.top(x, z);
+            if (t != Sky.NONE && t >= deck) break;
+            plan.set(x, deck, z, BlockSpec.of("SPRUCE_SLAB", "type=top,waterlogged=false"));
+        }
+        int px = rx - out.dx * 2 + along.dx * 3, pz = rz - out.dz * 2 + along.dz * 3;
+        int pt = sky.top(px, pz);
+        if (pt != Sky.NONE) {
+            plan.set(px, pt + 1, pz, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            plan.set(px, pt + 2, pz, BlockSpec.of("SPRUCE_FENCE"));
+            plan.set(px, pt + 3, pz, BlockSpec.of("LANTERN", "hanging=false,waterlogged=false"));
+        }
+        plan.set(cx + along.dx * half, deck + 3, cz + along.dz * half, BlockSpec.of("LANTERN", "hanging=false,waterlogged=false"));
+    }
 }

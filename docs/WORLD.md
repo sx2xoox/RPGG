@@ -1442,6 +1442,9 @@ v5(`terrain_v5/`, 50장, 생성기 VERSION 2) 에서 보고 고친 것 → `terr
 ### 23.3 콘텐츠
 - 신전: `mire_sunken_belltower` (-1420, -1060) — layout 자리이자 옛 동심원(1600–2000) 안. **`mire_ember_ferry` 는 옛 자리 (1700, -420) 그대로** — layout 자리 (-1040, -100)(나루 광장, 계획이 패드·반지름 10.5 를 비워 둠)는 동심원 밖이라 `ZoneContentTest` 가 막는다. 지역 모양을 layout 으로 옮길 때(§11.1) 함께 옮긴다(콘텐츠 주석에 적어 둠).
 - 명소: `drowned_chapel`·`ash_heap` 도 같은 이유로 옛 좌표 (1450, -950)·(1850, -200) 그대로(주석에 layout 좌표).
+  신규 명소 4개(`content/points_of_interest/landmarks.yml`): `sunken_belltower` (-1470, -1040) — 옛 고리 안이라 두 월드에서 같은 자리,
+  `bellringer_heron`·`burnt_abbey`·`ashgorge_bridge` 는 고리 안 임시 좌표 (1650, 700)·(1300, 1100)·(900, 1560)(주석에 layout 좌표, 심연 `lantern_moth` 와 같은 방식).
+  도감 항목(`lore_bellringer_heron`)은 progression 몫이라 `codex` 를 비워 둠.
 - 지역: `ember_ferry`(safe_town, world resona, 원기둥 (-1050, -135) 반지름 66, 우선순위 20, 날씨 맑음), `hessas_brood`(field, world resona, 원기둥 (-1300, 60) 반지름 40, 우선순위 15, 제목 subtle). 잿빛 늪 전체 모양은 아직 동심원 — layout 래스터에서 늪 윤곽 다각형(25점)을 뽑아 보았으나(`MireSurvey` `RESONA_MIRE_REGION`) 동심원 검사(`ZoneContentTest` 고리 연속성·다른 지역 옛 좌표 신전이 다각형 안에 들어감)와 충돌해 넣지 않았다 — §11.1 의 `{type: layout}` 로 한꺼번에.
 - 앵커(`plugins/Resona/zone/site_anchors.yml`): 나루 `square`·`landing`·`jetty_end`·`ferry`·`mor`·`herbalist`·`captain`·`trainer`·`lookout`·`gate_causeway`·`view`·`view_lagoon`·`door.<집>`, 예배당 `view`·`belfry`·`door`, 종루 `view`·`bell`·`bori`·`door.bori`·`square`·`landing`, 잿더미 `view`·`summit`, 수도원 `view`·`nave`, 다리 `view`·`deck`·`underpass`, 둥지 `boss`·`entry`·`view`, 틈 `view`, 왜가리 `view1..3`·`drawing`·`close_a..d`.
 - 보스 생성 그룹(`spawn_groups/05_mire.yml mire_boss`)의 앵커는 아직 옛 좌표 — 둥지 `boss` 앵커 (-1299.5, 63, 60.5) 로 옮기는 것은 mob 콘텐츠 몫(사구와 같음).

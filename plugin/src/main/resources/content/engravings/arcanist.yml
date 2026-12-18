@@ -82,7 +82,7 @@ chain_lightning_return:
 
 blink_frost:
   skill: blink
-  kind: extra
+  kind: element
   tier: 1
   name: 서리 발자국
   description: [도착한 자리 주변의 적에게 냉기 피해를 주고 냉기를 남긴다.]
@@ -323,7 +323,7 @@ temporal_lance_hands:
 
 accelerate_spill:
   skill: accelerate
-  kind: extra
+  kind: form
   tier: 1
   name: 넘치는 가속
   description: [주변 아군에게도 2초 동안 신속을 건다.]

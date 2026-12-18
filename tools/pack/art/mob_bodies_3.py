@@ -7,7 +7,8 @@
 
 Writes (file ownership: mob_bodies.md §6.2, batch 3 only)
     resourcepack/models/mob_body/<name>[_<frame>].json, resourcepack/textures/item/mob_body/<name>.png
-        rig bodies (mob_bodies_3_rigs.py), 3D heads + P parts (mob_bodies_3_shells.py)
+        rig bodies (mob_bodies_3_rigs.py), 3D heads + P parts (mob_bodies_3_shells.py), caster heads, robes,
+        witch neck parts (mob_bodies_3_casters.py)
     resourcepack/sprites/equipment/mob_<id>{,_legs,_wings}.yml      S shells (mob_bodies_3_shells.py)
     resourcepack/sprites/item/mob_body/<name>.yml                     new hand models, item ids mob/<name>
         (not sprites/item/mob/: tools/pack/art/mob_visuals.py clears that folder on every run)
@@ -47,12 +48,14 @@ mobs (equipment.<slot>.asset). Sprites resourcepack/sprites/equipment/mob_<id>*.
 def bodies():
     import mob_bodies_3_rigs as rigs
     import mob_bodies_3_shells as sh
-    return rigs.rigs() + sh.parts()
+    import mob_bodies_3_casters as ca
+    return rigs.rigs() + sh.parts() + ca.parts()
 
 
 def heads():
     import mob_bodies_3_shells as sh
-    return sh.heads()
+    import mob_bodies_3_casters as ca
+    return {**sh.heads(), **ca.heads()}
 
 
 def shells():
@@ -62,7 +65,9 @@ def shells():
 
 def hands():
     import mob_bodies_3_shells as sh
+    import mob_bodies_3_casters as ca
     out = dict(sh.hand_rows())
+    out.update(ca.hand_rows())
     out.update(sh.void_bow_frames())
     for name, (_, keys, rows) in out.items():
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), f"{name}: not 16x16"

@@ -203,6 +203,11 @@ items:
     model: mob_body/herald_core
     textures: {"0": {png: item/mob_body/herald_core.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_shards:            # herald shards: five orbiting fragments of the broken bell lip
+    type: model
+    model: mob_body/herald_shards
+    textures: {"0": {png: item/mob_body/herald_shards.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob/flagellant_scourge: {type: handheld, texture: {sprite: item/mob_body/flagellant_scourge}}
   mob/cantor_baton: {type: handheld, texture: {sprite: item/mob_body/cantor_baton}}
   mob/serban_crozier: {type: handheld, texture: {sprite: item/mob_body/serban_crozier}}

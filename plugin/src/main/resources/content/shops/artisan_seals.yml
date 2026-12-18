@@ -32,7 +32,7 @@ artisan_seals:
           limit: {amount: 1, per: weekly}
           requires: {level: 40}
     gems:
-      name: 원석
+      name: 원석과 재료
       icon: material/rough_ruby
       entries:
         ruby:
@@ -60,10 +60,6 @@ artisan_seals:
           price: {artisan_seal: 12}
           limit: {amount: 2, per: weekly}
           requires: {level: 50}
-    rare:
-      name: 귀한 재료
-      icon: material/four_leaf_clover
-      entries:
         clover:
           item: four_leaf_clover
           price: {artisan_seal: 15}

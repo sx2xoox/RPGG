@@ -121,6 +121,10 @@ zone_fields_normal:
 
 zone_fields_elite:
   pools:
+  # builds: zone_fields_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -149,6 +153,18 @@ zone_fields_elite:
 
 zone_fields_boss:
   pools:
+  # builds: zone_fields_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -202,6 +218,10 @@ zone_rustwood_normal:
 
 zone_rustwood_elite:
   pools:
+  # builds: zone_rustwood_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -230,6 +250,18 @@ zone_rustwood_elite:
 
 zone_rustwood_boss:
   pools:
+  # builds: zone_rustwood_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -281,6 +313,10 @@ zone_dunes_normal:
 
 zone_dunes_elite:
   pools:
+  # builds: zone_dunes_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -309,6 +345,18 @@ zone_dunes_elite:
 
 zone_dunes_boss:
   pools:
+  # builds: zone_dunes_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -366,6 +414,10 @@ zone_tundra_normal:
 
 zone_tundra_elite:
   pools:
+  # builds: zone_tundra_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -392,6 +444,18 @@ zone_tundra_elite:
 
 zone_tundra_boss:
   pools:
+  # builds: zone_tundra_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -449,6 +513,10 @@ zone_mire_normal:
 
 zone_mire_elite:
   pools:
+  # builds: zone_mire_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -475,6 +543,18 @@ zone_mire_elite:
 
 zone_mire_boss:
   pools:
+  # builds: zone_mire_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -528,6 +608,10 @@ zone_deep_normal:
 
 zone_deep_elite:
   pools:
+  # builds: zone_deep_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -556,6 +640,18 @@ zone_deep_elite:
 
 zone_deep_boss:
   pools:
+  # builds: zone_deep_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -610,6 +706,10 @@ zone_belfry_normal:
 
 zone_belfry_elite:
   pools:
+  # builds: zone_belfry_elite
+  - chance: 0.06
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.05
     entries:
     - {type: table, id: forge_gems}
@@ -635,6 +735,18 @@ zone_belfry_elite:
 
 zone_belfry_boss:
   pools:
+  # builds: zone_belfry_boss
+  - chance: 0.6
+    entries:
+    - {type: table, id: builds_rubbing_boss}
+  - chance: 0.03
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.03
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
   - chance: 0.35
     entries:
     - {type: table, id: forge_gems}
@@ -680,6 +792,10 @@ rift_normal:
 
 rift_elite:
   pools:
+  # builds: rift_elite
+  - chance: 0.1
+    entries:
+    - {type: table, id: builds_rubbing}
   - chance: 0.08
     entries:
     - {type: table, id: forge_gems}
@@ -700,6 +816,22 @@ rift_elite:
 
 rift_guardian:
   pools:
+  # builds: rift_guardian
+  - chance: 0.8
+    entries:
+    - {type: table, id: builds_rubbing_rift}
+  - chance: 0.05
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.06
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
+  - chance: 0.01
+    min_level: 70
+    entries:
+    - {type: table, id: builds_mythic}
   - chance: 0.6
     entries:
     - {type: table, id: forge_gems}
@@ -728,6 +860,22 @@ rift_guardian:
 
 world_boss:
   pools:
+  # builds: world_boss
+  - chance: 1.0
+    entries:
+    - {type: table, id: builds_rubbing_world}
+  - chance: 0.08
+    min_level: 35
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - chance: 0.08
+    min_level: 50
+    entries:
+    - {type: table, id: builds_accessory_sets}
+  - chance: 0.03
+    min_level: 70
+    entries:
+    - {type: table, id: builds_mythic}
   - rolls: [1, 2]
     entries:
     - {type: table, id: forge_gems}

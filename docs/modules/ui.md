@@ -182,7 +182,7 @@ menu.open(player, HubTarget.parse("action:codex"), back);
 
 | 이름 | 종류 | 크기 | 설명 |
 |---|---|---|---|
-| `tab.logo` | 글리프 | 약 96×16, ascent 12 | 탭 목록 머리말 RESONA 로고(금색 공명 문양 + 글자). 없으면 텍스트 로고 |
+| `tab.logo` | 글리프 (팩에 있음, 폰트 `resona:tab`) | 96×14, ascent 13 | 탭 목록 머리말 RESONA 로고(금색 공명 문양 + 글자, 양옆 청록 울림 선). `tools/pack/gen/menus_extra.py` (`tab_logo`). 없으면 텍스트 로고 |
 | `gui/stat/strength` | 아이템 모델 | 16×16 | 힘: 쥔 주먹/대검 손잡이, 붉은 금속 |
 | `gui/stat/dexterity` | 아이템 모델 | 16×16 | 민첩: 깃털과 화살촉, 녹색 |
 | `gui/stat/intelligence` | 아이템 모델 | 16×16 | 지능: 빛나는 수정 눈, 보라 |
@@ -191,13 +191,14 @@ menu.open(player, HubTarget.parse("action:codex"), back);
 | `gui/stat/offense` · `defense` · `resources` · `elements` · `utility` | 아이템 모델 | 16×16 | 2차 능력치 분류 (검 문장 · 방패 · 하트 · 불꽃 · 장화, 배경 각인과 같은 모티프) |
 | `gui/stat/progress` | 아이템 모델 | 16×16 | 성장 현황: 경험치 병/별 게이지 |
 
+`gui/stat/*` 11종은 모두 팩에 있다(`resourcepack/items/polish_icons.yml`, 스프라이트 `sprites/item/polish/stat/`, `tools/pack/art/polish_icons_stat.py`).
+
 ## 10. 한계
 
 - 꾸밈(`wardrobe`, `collection`)과 활동(`activities`) `action:` 타일은 아직 뒤로 콜백을 받지 않아(처리기가
   `ActionRegistry.Handler`) 닫기 버튼으로 열린다. 처리기를 `BackHandler` 로 바꾸면 된다.
 - 귓속말 · 길드 초대 · 친구 알림 설정은 social 모듈의 `/socialsettings` 화면으로 연결한다.
 - 공명 신전 타일은 zone 모듈의 `remote-travel`이 꺼져 있으면(기본) 흐리게 표시되고 신전에서 직접 이용하라고 안내한다.
-- 탭 목록 머리말 로고 글리프 `tab.logo`는 아직 팩에 없어 텍스트 로고를 쓴다.
 
 ## 11. 테스트 (`src/test/java/gg/resona/ui`)
 

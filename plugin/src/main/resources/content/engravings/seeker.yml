@@ -1,0 +1,415 @@
+# 추적자 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
+# 장판(zone)으로 이뤄진 스킬에는 장판·메아리 형태를 붙이지 않는다(장판 안의 장판은 반복하지 않으므로).
+
+piercing_shot_frost:
+  skill: piercing_shot
+  kind: element
+  tier: 1
+  name: 서리 화살촉
+  description: [냉기 피해를 주고, 꿰뚫린 적에게 냉기를 1중첩 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, target: primary, effect: chill, duration: 3}
+
+piercing_shot_split:
+  skill: piercing_shot
+  kind: form
+  tier: 2
+  name: 세 갈래 사격
+  description: [화살 세 발을 부채꼴로 쏜다. 한 발의 위력은 낮아진다.]
+  changes:
+    form: {type: volley, count: 2, spread: 14, power: 0.5}
+
+piercing_shot_mark:
+  skill: piercing_shot
+  kind: extra
+  tier: 3
+  name: 표시하는 화살
+  description: [꿰뚫린 적에게 약화를 건다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: weaken, duration: 4}
+
+rapid_volley_lightning:
+  skill: rapid_volley
+  kind: element
+  tier: 1
+  name: 번개 연사
+  description: [번개 피해를 주고, 세 발 중 한 발꼴로 감전을 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, target: primary, effect: shock, duration: 3, chance: 0.35}
+
+rapid_volley_pierce:
+  skill: rapid_volley
+  kind: form
+  tier: 2
+  name: 뚫고 가는 연사
+  description: [화살이 적 둘을 더 꿰뚫는다. 위력은 조금 낮아진다.]
+  changes:
+    form: {type: pierce, pierce: 2, power: 0.85}
+
+rapid_volley_bleed:
+  skill: rapid_volley
+  kind: extra
+  tier: 3
+  name: 톱날 촉
+  description: [맞은 적에게 출혈을 1중첩 쌓는다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: bleed, duration: 4}
+
+shadow_leap_smoke:
+  skill: shadow_leap
+  kind: extra
+  tier: 1
+  name: 연막
+  description: [떠난 자리에 연기가 터져 주변 적에게 약화를 건다.]
+  changes:
+    add_on_cast:
+      - {type: status, area: {radius: 3, at: caster}, effect: weaken, duration: 4}
+      - {type: particles, particle: campfire_cosy_smoke, shape: sphere, radius: 1.6, points: 18, at: caster, y: 0.6}
+
+shadow_leap_frost:
+  skill: shadow_leap
+  kind: element
+  tier: 2
+  name: 얼음 발판
+  description: [냉기 피해를 주고, 냉기 대신 빙결을 건다. 재사용 대기 시간이 15% 늘어난다.]
+  changes: {element: frost, statuses: {chill: freeze}, cooldown: 1.15}
+
+shadow_leap_quick:
+  skill: shadow_leap
+  kind: extra
+  tier: 3
+  name: 가벼운 발
+  description: [재사용 대기 시간이 30% 줄어드는 대신 공명력을 1.4배 쓴다.]
+  changes: {cooldown: 0.7, cost: 1.4}
+
+venom_arrow_fire:
+  skill: venom_arrow
+  kind: element
+  tier: 1
+  name: 기름 화살
+  description: [독 대신 기름이 퍼져 불붙는다. 화염 피해를 주고 약화 대신 화상을 건다.]
+  changes: {element: fire, statuses: {weaken: burn}}
+
+venom_arrow_spread:
+  skill: venom_arrow
+  kind: extra
+  tier: 2
+  name: 번지는 독
+  description: [맞은 자리 주변 적 모두에게 약화를 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 3}, effect: weaken, duration: 5}
+
+venom_arrow_split:
+  skill: venom_arrow
+  kind: form
+  tier: 3
+  name: 두 촉 독화살
+  description: [독화살 두 발을 나란히 쏜다. 한 발의 위력은 낮아진다.]
+  changes:
+    form: {type: volley, count: 1, spread: 10, power: 0.6}
+
+arrow_rain_fire:
+  skill: arrow_rain
+  kind: element
+  tier: 1
+  name: 불화살비
+  description: [불붙은 화살이 쏟아진다. 화염 피해를 주고 화상을 건다.]
+  changes:
+    element: fire
+    add:
+      - {type: status, area: {radius: 4}, effect: burn, duration: 4}
+
+arrow_rain_frost:
+  skill: arrow_rain
+  kind: element
+  tier: 2
+  name: 진눈깨비
+  description: [얼음 화살이 쏟아진다. 냉기 피해를 주고 냉기를 2중첩 건다.]
+  changes:
+    element: frost
+    add:
+      - {type: status, area: {radius: 4}, effect: chill, stacks: 2, duration: 4}
+
+arrow_rain_here:
+  skill: arrow_rain
+  kind: form
+  tier: 3
+  name: 머리 위 화살비
+  description: [멀리 쏘지 않고 내 주변에 화살비를 내린다. 위력은 조금 낮다.]
+  changes:
+    form: {type: nova, radius: 4.5, power: 0.9}
+
+snare_trap_shock:
+  skill: snare_trap
+  kind: element
+  tier: 1
+  name: 번개 덫
+  description: [번개 피해를 주고, 출혈 대신 감전을 건다.]
+  changes: {element: lightning, statuses: {bleed: shock}}
+
+snare_trap_net:
+  skill: snare_trap
+  kind: extra
+  tier: 2
+  name: 넓은 그물
+  description: [덫이 터질 때 주변 적에게 묶임을 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 3}, effect: bind, duration: 2}
+
+snare_trap_cheap:
+  skill: snare_trap
+  kind: extra
+  tier: 3
+  name: 값싼 덫
+  description: [공명력을 절반만 쓰고 재사용 대기 시간이 20% 줄어든다. 위력은 25% 낮아진다.]
+  changes: {cost: 0.5, cooldown: 0.8, power: 0.75}
+
+hunters_mark_frost:
+  skill: hunters_mark
+  kind: element
+  tier: 1
+  name: 서리 표식
+  description: [냉기 피해를 주고, 감전 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {shock: chill}}
+
+hunters_mark_chain:
+  skill: hunters_mark
+  kind: form
+  tier: 2
+  name: 옮겨 가는 표식
+  description: [표식이 근처 적 둘에게 더 옮겨 간다.]
+  changes:
+    form: {type: chain, jumps: 3, range: 6, falloff: 0.8}
+
+hunters_mark_shot:
+  skill: hunters_mark
+  kind: form
+  tier: 3
+  name: 표식 화살
+  description: [조준한 방향으로 표식 화살을 쏜다. 처음 맞은 적에게 표식이 남는다.]
+  changes:
+    form: {type: projectile, speed: 1.8, distance: 26}
+
+explosive_arrow_frost:
+  skill: explosive_arrow
+  kind: element
+  tier: 1
+  name: 얼음 폭탄
+  description: [폭발이 얼음 파편을 흩뿌린다. 냉기 피해를 주고 화상 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {burn: chill}}
+
+explosive_arrow_cluster:
+  skill: explosive_arrow
+  kind: form
+  tier: 2
+  name: 집속탄
+  description: [터진 자리에서 0.75초 뒤 작은 폭발이 한 번 더 일어난다.]
+  changes:
+    form: {type: echo, delay: 15, radius: 3, power: 0.45}
+
+explosive_arrow_napalm:
+  skill: explosive_arrow
+  kind: form
+  tier: 3
+  name: 기름 폭탄
+  description: [터진 자리에 4초 동안 불길이 남아 1초마다 주변을 태운다.]
+  changes:
+    form: {type: zone, radius: 3, duration: 4, interval: 20, power: 0.22, limit: 1}
+
+deadeye_shot_lightning:
+  skill: deadeye_shot
+  kind: element
+  tier: 1
+  name: 번개 저격
+  description: [번개 피해를 주고 맞은 적에게 감전을 2중첩 건다.]
+  changes:
+    element: lightning
+    add:
+      - {type: status, target: primary, effect: shock, stacks: 2, duration: 4}
+
+deadeye_shot_through:
+  skill: deadeye_shot
+  kind: form
+  tier: 2
+  name: 일직선
+  description: [일직선 위의 적을 모두 꿰뚫는다. 위력은 조금 낮아진다.]
+  changes:
+    form: {type: pierce, pierce: -1, power: 0.8}
+
+deadeye_shot_refund:
+  skill: deadeye_shot
+  kind: extra
+  tier: 3
+  name: 침착한 숨
+  description: [맞히면 공명력을 5% 되찾는다.]
+  changes:
+    add:
+      - {type: mana, target: self, percent: 0.05}
+
+crippling_shot_void:
+  skill: crippling_shot
+  kind: element
+  tier: 1
+  name: 공허 촉
+  description: [공허 피해를 주고, 냉기 대신 약화를 건다.]
+  changes: {element: void, statuses: {chill: weaken}}
+
+crippling_shot_pair:
+  skill: crippling_shot
+  kind: form
+  tier: 2
+  name: 두 발 연속
+  description: [화살 두 발을 나란히 쏜다. 한 발의 위력은 낮아진다.]
+  changes:
+    form: {type: volley, count: 1, spread: 8, power: 0.6}
+
+crippling_shot_bind:
+  skill: crippling_shot
+  kind: extra
+  tier: 3
+  name: 발목 꿰기
+  description: [맞은 적을 1.5초 동안 묶는다.]
+  changes:
+    add:
+      - {type: status, target: primary, effect: bind, duration: 1.5}
+
+killshot_holy:
+  skill: killshot
+  kind: element
+  tier: 1
+  name: 마지막 빛
+  description: [신성 피해를 준다. 맞힌 뒤 내 생명력을 최대치의 3% 회복한다.]
+  changes:
+    element: holy
+    add:
+      - {type: heal, target: self, percent: 0.03}
+
+killshot_pierce:
+  skill: killshot
+  kind: form
+  tier: 2
+  name: 뒤의 놈까지
+  description: [화살이 적 하나를 더 꿰뚫는다. 위력은 조금 낮아진다.]
+  changes:
+    form: {type: pierce, pierce: 1, power: 0.85}
+
+killshot_slow:
+  skill: killshot
+  kind: extra
+  tier: 3
+  name: 오래 겨누기
+  description: [시전 시간이 50% 늘어나는 대신 위력이 25% 오른다.]
+  changes: {cast_time: 1.5, power: 1.25}
+
+caltrops_fire:
+  skill: caltrops
+  kind: element
+  tier: 1
+  name: 달군 마름쇠
+  description: [화염 피해를 주고, 출혈 대신 화상을 건다.]
+  changes: {element: fire, statuses: {bleed: burn}}
+
+caltrops_frost:
+  skill: caltrops
+  kind: element
+  tier: 2
+  name: 얼음 가시
+  description: [냉기 피해를 주고, 출혈 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {bleed: chill}}
+
+caltrops_wide:
+  skill: caltrops
+  kind: extra
+  tier: 3
+  name: 흩뿌리기
+  description: [깔 때 주변 적을 곧바로 묶는다. 재사용 대기 시간이 20% 늘어난다.]
+  changes:
+    cooldown: 1.2
+    add:
+      - {type: status, area: {radius: 3.5}, effect: bind, duration: 1.5}
+
+poison_cloud_fire:
+  skill: poison_cloud
+  kind: element
+  tier: 1
+  name: 불붙는 안개
+  description: [안개가 불탄다. 화염 피해를 주고, 냉기 대신 화상을 건다.]
+  changes: {element: fire, statuses: {chill: burn}}
+
+poison_cloud_void:
+  skill: poison_cloud
+  kind: element
+  tier: 2
+  name: 검은 안개
+  description: [공허 피해를 주고, 냉기 대신 약화를 건다.]
+  changes: {element: void, statuses: {chill: weaken}}
+
+poison_cloud_silence:
+  skill: poison_cloud
+  kind: extra
+  tier: 3
+  name: 숨 막히는 안개
+  description: [안개가 퍼질 때 안의 적을 1.5초 동안 침묵시킨다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 3.5}, effect: silence, duration: 1.5}
+
+blast_trap_frost:
+  skill: blast_trap
+  kind: element
+  tier: 1
+  name: 얼음 폭발 덫
+  description: [냉기 피해를 주고, 화상 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {burn: chill}}
+
+blast_trap_lightning:
+  skill: blast_trap
+  kind: element
+  tier: 2
+  name: 번개 폭발 덫
+  description: [번개 피해를 주고, 화상 대신 감전을 건다.]
+  changes: {element: lightning, statuses: {burn: shock}}
+
+blast_trap_push:
+  skill: blast_trap
+  kind: extra
+  tier: 3
+  name: 튕겨 내는 덫
+  description: [깔 때 주변 적을 밀어낸다.]
+  changes:
+    add:
+      - {type: knockback, area: {radius: 3}, strength: 1.1, vertical: 0.4}
+
+storm_of_arrows_fire:
+  skill: storm_of_arrows
+  kind: element
+  tier: 3
+  name: 불비
+  description: [화염 피해를 주고, 감전 대신 화상을 건다.]
+  changes: {element: fire, statuses: {shock: burn}}
+
+storm_of_arrows_frost:
+  skill: storm_of_arrows
+  kind: element
+  tier: 4
+  name: 우박
+  description: [냉기 피해를 주고, 감전 대신 냉기를 건다.]
+  changes: {element: frost, statuses: {shock: chill}}
+
+storm_of_arrows_eye:
+  skill: storm_of_arrows
+  kind: form
+  tier: 4
+  name: 비의 눈
+  description: [화살비를 내 주변에 내린다. 범위가 조금 좁아진다.]
+  changes:
+    form: {type: nova, radius: 5}

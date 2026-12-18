@@ -29,6 +29,14 @@ abyss_priest:
   damage: 1.15
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
   codex: cultist
+  equipment:
+    head: {material: paper, model: mob_body/abyss_priest_head}
+    main_hand: {material: stick, model: mob/void_censer}
+  body:
+    hide_base: false
+    plate_lift: 0.1
+    parts:
+      - {model: mob_body/abyss_priest_robe, at: [0, 0.46875, 0], scale: 0.9375}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_deep_normal
@@ -149,6 +157,14 @@ abyss_hierarch:
   scale: 1.3
   attack: {style: caster, element: void, range: 13, interval: 1.8, model: mob/orb_void}
   codex: cultist
+  equipment:
+    head: {material: paper, model: mob_body/abyss_hierarch_head}
+    main_hand: {material: stick, model: mob/void_censer}
+  body:
+    hide_base: false
+    plate_lift: 0.7
+    parts:
+      - {model: mob_body/abyss_hierarch_robe, at: [0, 0.46875, 0], scale: 0.9375}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_deep_elite

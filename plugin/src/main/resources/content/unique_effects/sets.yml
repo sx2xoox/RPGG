@@ -1,0 +1,99 @@
+# 세트 4개 효과(발동형). 2세트 효과는 content/item_sets 의 수치 그대로다.
+
+set_bellwarden_oath_4:
+  set: {id: bellwarden_oath, pieces: 4}
+  name: 마지막까지 종 곁에
+  description: [피해를 받으면 6초 동안 최대 생명력 8%의 보호막을 얻고 반경 5칸의 적에게 약화를 건다. (6초에 한 번)]
+  axis: [tank]
+  procs:
+    - trigger: damaged
+      icd: 6
+      do:
+        - {type: shield, to: self, percent: 0.08, duration: 6}
+        - {type: status, to: enemies, at: self, radius: 5, effect: weaken, duration: 4}
+
+set_windrunner_4:
+  set: {id: windrunner, pieces: 4}
+  name: 하루 만에 건넌 사구
+  description: [치명타가 터지면 1.5초 동안 신속을 얻는다(1.5초에 한 번). 적을 쓰러뜨리면 모든 스킬의 재사용 대기 시간이 1초 줄어든다(3초에 한 번).]
+  axis: [crit, ranged, melee]
+  procs:
+    - trigger: crit
+      icd: 1.5
+      do:
+        - {type: status, to: self, effect: haste, duration: 1.5}
+    - trigger: kill
+      icd: 3
+      do:
+        - {type: cooldown, amount: 1}
+
+set_prism_sage_4:
+  set: {id: prism_sage, pieces: 4}
+  name: 유리 바닥의 별자리
+  description: [화상 걸린 적을 맞히면 냉기를, 냉기 걸린 적은 감전을, 감전된 적은 화상을 덧붙인다(하나마다 1.5초에 한 번). 원소를 번갈아 쓰면 상태이상이 돌고 돈다.]
+  axis: [element, status]
+  procs:
+    - trigger: hit
+      icd: 1.5
+      when: {target_status: burn}
+      do:
+        - {type: status, effect: chill, duration: 4}
+    - trigger: hit
+      icd: 1.5
+      when: {target_status: chill}
+      do:
+        - {type: status, effect: shock, duration: 4}
+    - trigger: hit
+      icd: 1.5
+      when: {target_status: shock}
+      do:
+        - {type: status, effect: burn, duration: 4}
+
+set_ashen_choir_4:
+  set: {id: ashen_choir, pieces: 4}
+  name: 늪 위의 성가
+  description: [신성 피해를 주면 반경 6칸의 아군이 최대 생명력의 2.5%만큼 회복하고 3초 동안 재생을 얻는다. (4초에 한 번)]
+  axis: [support, element]
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {element: holy}
+      do:
+        - {type: heal, to: allies, radius: 6, percent: 0.025}
+        - {type: status, to: allies, radius: 6, effect: regen, duration: 3}
+
+set_echo_keeper_4:
+  set: {id: echo_keeper, pieces: 4}
+  name: 빈 종의 울림
+  description: [전투 중에는 6초마다 종의 메아리가 깨어나 8초 동안 1.5초마다 가까운 적에게 무기 피해 45% 신성 피해를 준다. 동시에 둘까지.]
+  axis: [summon]
+  procs:
+    - trigger: interval
+      interval: 120
+      icd: 6
+      do:
+        - {type: summon, summon: bell_spirit, duration: 8, interval: 30, coefficient: 0.45, radius: 8, max: 2, element: holy}
+
+set_edge_tempo_4:
+  set: {id: edge_tempo, pieces: 4}
+  name: 박자 맞춰 찌르기
+  description: [치명타가 터지면 공명력을 1.5% 되찾고, 모든 스킬의 재사용 대기 시간이 0.25초 줄어든다. (0.75초에 한 번)]
+  axis: [crit]
+  procs:
+    - trigger: crit
+      icd: 0.75
+      do:
+        - {type: mana, percent: 0.015}
+        - {type: cooldown, amount: 0.25}
+
+set_pilgrim_chord_4:
+  set: {id: pilgrim_chord, pieces: 4}
+  name: 저절로 맞는 화음
+  description: [스킬을 쓰면 반경 6칸의 아군이 최대 생명력의 3%만큼 회복하고 2초 동안 신속을 얻는다. (5초에 한 번)]
+  axis: [support]
+  procs:
+    - trigger: cast
+      icd: 5
+      do:
+        - {type: heal, to: allies, radius: 6, percent: 0.03}
+        - {type: status, to: allies, radius: 6, effect: haste, duration: 2}

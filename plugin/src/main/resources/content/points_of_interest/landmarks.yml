@@ -152,6 +152,42 @@ ash_heap:
   radius: 14
   discovery_xp: 13000
 
+bellringer_heron:
+  name: 종지기 왜가리
+  zone: ashen_mire
+  location: [1650, 700]   # RPG world: (-990, -255), the heron on the sunken bell in Ember Lagoon — moves with the layout zone shapes (docs/WORLD.md §3.6, §23)
+  radius: 20
+  discovery_xp: 13000
+  description:
+    - 모르는 왜가리 앞을 지날 때 노를 멈춘다. 이유를 물으면 '듣는 중이잖아' 하고 끝이다.
+
+sunken_belltower:
+  name: 가라앉은 종루
+  zone: ashen_mire
+  location: [-1470, -1040]   # same in both worlds (inside the old ring too)
+  radius: 16
+  discovery_xp: 13000
+  description:
+    - 종루가 해마다 조금씩 더 기운다고 보리는 말한다. 재 보면 그대로인데, 보리는 자를 믿지 않는다.
+
+burnt_abbey:
+  name: 불탄 수도원
+  zone: ashen_mire
+  location: [1300, 1100]   # RPG world: (-580, -602), the abbey ruin on the Ash Gorge floor — moves with the layout zone shapes (docs/WORLD.md §3.6, §23)
+  radius: 16
+  discovery_xp: 13000
+  description:
+    - 지붕이 타서 내려앉은 뒤에도 수도사들은 석 달을 더 여기서 기도했다. 그다음엔 아무도 몰랐다.
+
+ashgorge_bridge:
+  name: 잿빛 협곡 다리
+  zone: ashen_mire
+  location: [900, 1560]   # RPG world: (-690, -510), the covered bridge where the west road crosses the gorge — moves with the layout zone shapes (docs/WORLD.md §3.6, §23)
+  radius: 14
+  discovery_xp: 13000
+  description:
+    - 통행료 탑의 문은 둘 다 열려 있다. 받을 사람이 없어도 동전을 놓고 가는 사람이 아직 있다.
+
 edge_of_quiet:
   name: 고요의 가장자리
   zone: hollow_deep

@@ -13,11 +13,11 @@ import java.util.Set;
  * @param items      item definitions that carry the effect (any one equipped)
  * @param setId      or: item set whose {@code setPieces} equipped pieces grant it
  * @param axes       synergy axes (tooltip badges, validator coverage)
- * @param skillPatch hidden engraving id applied while equipped (mythic relics), or null
+ * @param skillPatches hidden engraving ids applied in order while equipped (mythic relics); empty = none
  * @param qualityScaled masterworks: numbers × (0.8 + 0.05 × crafted quality)
  */
 public record UniqueEffectDef(String id, Set<String> items, String setId, int setPieces, String name, List<String> description,
-                              List<String> axes, List<Proc> procs, List<Modifier> modifiers, String skillPatch,
+                              List<String> axes, List<Proc> procs, List<Modifier> modifiers, List<String> skillPatches,
                               boolean qualityScaled) {
 
     public enum Axis {
@@ -85,6 +85,10 @@ public record UniqueEffectDef(String id, Set<String> items, String setId, int se
 
     /** Always-on conditional multiplier on damage dealt or taken. */
     public record Modifier(ModKind kind, double multiplier, Cond when) {
+    }
+
+    public boolean isMythic() {
+        return !skillPatches.isEmpty();
     }
 
     public boolean isSet() {

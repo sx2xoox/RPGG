@@ -104,6 +104,24 @@ public final class CodexService implements StatProvider {
         return ctx.content().notesByMob().get(mob);
     }
 
+    /**
+     * Admin/QA: sets the kill count of codex monsters directly ({@code mob} = an id or {@code all}), without lore
+     * unlocks or toasts. Returns how many monsters were set.
+     */
+    public int setKills(PlayerSession s, String mob, long kills) {
+        int n = 0;
+        for (MobDef m : monsters()) {
+            if (!mob.equals("all") && !m.id().equals(mob)) continue;
+            write(s).kills.put(m.id(), Math.max(0L, kills));
+            n++;
+        }
+        if (n > 0) {
+            ctx.plugin.stats().markDirty(s);
+            onChange.accept(s);
+        }
+        return n;
+    }
+
     /** Counts a kill. Returns the milestones newly reached (empty when none). */
     public int onKill(PlayerSession s, String mob) {
         MobDef def = ctx.mobs == null ? null : ctx.mobs.def(mob).orElse(null);

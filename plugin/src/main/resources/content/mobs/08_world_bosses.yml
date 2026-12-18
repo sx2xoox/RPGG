@@ -17,6 +17,7 @@ herald_of_silence:
     parts:
       - {model: mob_body/herald, at: [0, 1.0, 0], scale: 1.0, walk: [mob_body/herald_a, mob_body/herald_b], attack: mob_body/herald_atk}
       - {model: mob_body/herald_core, at: [0, 1.0, 0], scale: 1.0}
+      - {model: mob_body/herald_shards, at: [0, 1.0, 0], scale: 1.0, spin: 24}
   color: mythic
   resist: {void: 0.5}
   weakness: holy
