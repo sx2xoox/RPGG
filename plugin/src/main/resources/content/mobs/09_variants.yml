@@ -67,6 +67,11 @@ bandit_duelist:
   speed: 1.05
   equipment:
     main_hand: {material: iron_sword, model: mob/bandit_dagger}
+    head: {material: leather_helmet, dye: "#35482a", model: mob_body/bandit_duelist_head}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
   codex: humanoid
   loot: variant_bandit_duelist
   gold: [4, 16]
@@ -196,6 +201,11 @@ prism_scorpion_dusk:
   defense: 1.3
   scale: 1.32
   speed: 1.05
+  body:
+    shadow: 0.7
+    plate_lift: 0.4
+    parts:
+    - {model: mob_body/prism_scorpion_dusk, at: [0, 0.5, -0.094], scale: 1.0, walk: [mob_body/prism_scorpion_dusk_a, mob_body/prism_scorpion_dusk_b], attack: mob_body/prism_scorpion_dusk_atk}
   aggro: 10
   resist: {holy: 0.7}
   codex: beast
@@ -358,6 +368,11 @@ plague_toad_pale:
   resist: {void: 0.8}
   weakness: fire
   codex: beast
+  body:
+    hide_base: false
+    frog_variant: temperate
+    parts:
+      - {model: mob_body/plague_boils_pale, at: [0, 0.875, -0.12], scale: 1}
   loot: variant_plague_toad_pale
   gold: [31, 45]
   affix_count: 0
@@ -388,6 +403,10 @@ ash_crow_scarlet:
   aggro: 16
   aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
   codex: beast
+  body:
+    shadow: 0.25
+    parts:
+      - {model: mob_body/ash_crow_scarlet, at: [0, 0.333, 0], scale: 0.667, walk: [mob_body/ash_crow_scarlet_up, mob_body/ash_crow_scarlet_down], attack: mob_body/ash_crow_scarlet_atk}
   loot: variant_ash_crow_scarlet
   gold: [31, 45]
   affix_count: 0
@@ -407,6 +426,11 @@ ember_ooze_swollen:
   weakness: frost
   size: 3
   codex: elemental
+  body:
+    shadow: 0.35
+    squash: true
+    parts:
+      - {model: mob_body/ember_ooze_swollen, at: [0, 0.21, 0], scale: 0.42}
   loot: variant_ember_ooze_swollen
   gold: [31, 45]
   affix_count: 1
@@ -430,6 +454,11 @@ null_ooze_clear:
   size: 3
   aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
   codex: aberration
+  body:
+    shadow: 0.3
+    squash: true
+    parts:
+      - {model: mob_body/null_ooze_clear, at: [0, 0.185, 0], scale: 0.37}
   loot: variant_null_ooze_clear
   gold: [39, 52]
   affix_count: 0
@@ -447,6 +476,10 @@ hollow_boar_pale:
   speed: 1.0
   resist: {void: 0.7}
   codex: beast
+  body:
+    shadow: 0.7
+    parts:
+      - {model: mob_body/hollow_boar_pale, at: [0, 0.5, -0.1], scale: 1, walk: [mob_body/hollow_boar_pale_a, mob_body/hollow_boar_pale_b], attack: mob_body/hollow_boar_pale_atk}
   loot: variant_hollow_boar_pale
   gold: [39, 52]
   affix_count: 0
@@ -474,9 +507,11 @@ miner_foreman_lost:
   speed: 1.0
   weakness: holy
   equipment:
-    main_hand: iron_pickaxe
-    head: {material: leather_helmet, dye: '#3a3346'}
-    chest: {material: leather_chestplate, dye: '#4c4459'}
+    main_hand: {material: iron_pickaxe, model: mob/miner_pick_cracked}
+    head: {material: leather_helmet, dye: '#3a3346', model: mob_body/miner_foreman_helm}
+    chest: {material: leather_chestplate, dye: '#4c4459', asset: mob_miner_foreman_lost}
+    legs: {material: leather_leggings, dye: '#3c454e', asset: mob_miner_foreman_lost}
+    feet: {material: leather_boots, dye: '#241d19', asset: mob_miner_foreman_lost}
   codex: undead
   loot: variant_miner_foreman_lost
   gold: [39, 52]
@@ -500,6 +535,13 @@ bell_ember_cold:
   resist: {fire: 0.3}
   weakness: frost
   codex: elemental
+  body:
+    hide_base: true
+    shadow: 0.4
+    bob: 0.08
+    parts:
+      - {model: mob_body/bell_ember_cold, at: [0, 1.05, 0], scale: 1.0, walk: [mob_body/bell_ember_cold, mob_body/bell_ember_cold_b], attack: mob_body/bell_ember_cold_atk}
+      - {model: mob_body/bell_ember_shard_cold, at: [0, 1.05, 0], scale: 1.0, spin: 120}
   loot: variant_bell_ember_cold
   gold: [46, 60]
   affix_count: 0
@@ -518,6 +560,12 @@ belfry_gargoyle_moss:
   aggro: 20
   resist: {physical: 0.85}
   codex: construct
+  body:
+    hide_base: true
+    pitch: true
+    shadow: 0.6
+    parts:
+      - {model: mob_body/gargoyle_moss, at: [0, 0.4, 0], scale: 1.0, walk: [mob_body/gargoyle_moss, mob_body/gargoyle_moss_up, mob_body/gargoyle_moss, mob_body/gargoyle_moss_down], attack: mob_body/gargoyle_moss_atk}
   loot: variant_belfry_gargoyle_moss
   gold: [46, 60]
   affix_count: 0
@@ -535,7 +583,13 @@ zealot_flagellant:
   speed: 1.0
   weakness: holy
   equipment:
-    main_hand: {material: iron_axe, model: mob/hush_axe}
+    main_hand: {material: iron_axe, model: mob/flagellant_scourge}
+    head: {material: paper, model: mob_body/zealot_hood}
+  body:
+    hide_base: false
+    plate_lift: 0.25
+    parts:
+      - {model: mob_body/flagellant_robe, at: [0, 0.46875, 0], scale: 0.9375}
   silent: true
   codex: cultist
   loot: variant_zealot_flagellant

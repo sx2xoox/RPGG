@@ -28,7 +28,16 @@ public final class ActionRegistry {
         boolean run(Player player, String argument);
     }
 
-    private record Entry(Handler handler, Predicate<String> argumentValid, String description) {
+    /**
+     * A handler that also gets the caller's way back ({@code null} = none): a menu opened from the hub shows a back
+     * button that reopens the hub instead of a close button.
+     */
+    @FunctionalInterface
+    public interface BackHandler {
+        boolean run(Player player, String argument, Runnable back);
+    }
+
+    private record Entry(BackHandler handler, Predicate<String> argumentValid, String description) {
     }
 
     private final Map<String, Entry> handlers = new ConcurrentHashMap<>();
@@ -47,6 +56,11 @@ public final class ActionRegistry {
      * ({@code ""} for a bare prefix) against current content; it is called by content validators after every load.
      */
     public void register(String prefix, Handler handler, Predicate<String> argumentValid, String description) {
+        register(prefix, (BackHandler) (player, argument, back) -> handler.run(player, argument), argumentValid, description);
+    }
+
+    /** {@link #register(String, Handler, Predicate, String)} for handlers that can return to the caller. */
+    public void register(String prefix, BackHandler handler, Predicate<String> argumentValid, String description) {
         String p = prefix.toLowerCase(Locale.ROOT);
         if (!p.matches("[a-z0-9_]+")) throw new IllegalArgumentException("invalid action prefix '" + prefix + "'");
         Entry prev = handlers.putIfAbsent(p, new Entry(handler, argumentValid, description));
@@ -79,9 +93,14 @@ public final class ActionRegistry {
 
     /** Runs the action. False for unknown prefixes or when the handler refused. */
     public boolean run(Player player, String action) {
+        return run(player, action, null);
+    }
+
+    /** Runs the action; {@code back} (may be null) reaches handlers registered as {@link BackHandler}. */
+    public boolean run(Player player, String action, Runnable back) {
         String[] parts = split(action);
         Entry e = handlers.get(parts[0]);
-        return e != null && e.handler().run(player, parts[1]);
+        return e != null && e.handler().run(player, parts[1], back);
     }
 
     /** Registered prefixes with their descriptions, sorted ("shop — opens a vendor"). */

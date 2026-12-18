@@ -28,7 +28,7 @@ public final class DrownedChapel implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 3;
     }
 
     // nave footprint (outer wall faces), floor and wall heads
@@ -79,6 +79,7 @@ public final class DrownedChapel implements SitePlanner {
                 double q = Rand.patch(salt + 1, x, z, 3);
                 plan.set(x, bed, z, BlockSpec.of(q > 0.35 ? "CLAY" : q > -0.25 ? "MUD" : "GRAVEL"));
                 plan.set(x, bed - 1, z, BlockSpec.of("MUD"));
+                g.carve(x, z, bed, W + 1);
                 // weed in the dark water
                 double u = Rand.u(salt + 2, x, z);
                 if (!under && W - bed >= 3 && u < 0.12) {

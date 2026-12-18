@@ -177,6 +177,8 @@ progression:
       rumors: "소문"
     lore:
       locked: "<c:dim><category> · 아직 듣지 못한 이야기</c:dim>"
+      locked_choice: "<c:dim><category> · 퀘스트에서 무엇을 골랐느냐에 따라 남는 이야기</c:dim>"
+      choice: "<c:gold>퀘스트에서 고른 답이 남긴 기록</c:gold>"
       header: "<c:muted><category></c:muted>"
       source: "<c:dim>전한 이: <source></c:dim>"
       read_hint: "<c:success>클릭: 읽기</c:success>"

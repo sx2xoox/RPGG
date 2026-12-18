@@ -52,12 +52,20 @@ public final class MailMenu extends Menu {
     /** Decoded attachments by attachment id (decoding is not free; the list changes only on reload). */
     private final Map<Long, ItemStack> decoded = new HashMap<>();
 
+    /** Reopens the screen this window came from (the hub); null = slot 45 closes. Survives a compose round trip. */
+    private final Runnable back;
+
     public MailMenu(Player viewer, MailService mail, List<Mail> mails, int page) {
+        this(viewer, mail, mails, page, null);
+    }
+
+    public MailMenu(Player viewer, MailService mail, List<Mail> mails, int page, Runnable back) {
         super(viewer, 6);
         this.mail = mail;
         this.items = mail.items();
         this.mails = List.copyOf(mails);
         this.page = Math.max(0, page);
+        this.back = back;
     }
 
     /** Replaces the list (after a reload) and redraws. */
@@ -204,7 +212,7 @@ public final class MailMenu extends Menu {
     // ------------------------------------------------------------------ bar
 
     private void renderBar() {
-        set(CLOSE, Button.of(Ui.icon("gui/close", Material.BARRIER, Ui.line("economy.ui.close"), List.of()), ctx -> viewer.closeInventory()));
+        set(CLOSE, Ui.closeOrBack(viewer, back));
 
         int claimable = 0;
         int unread = 0;
@@ -252,7 +260,7 @@ public final class MailMenu extends Menu {
                         Text.ph("per", Ui.amount(Currency.GOLD, mail.config().mail().postagePerAttachment())),
                         Text.ph("max", mail.config().mail().maxAttachments())));
         set(COMPOSE, Button.of(write, ctx -> {
-            if (plain(ctx)) new ComposeScreen(viewer, mail, new ComposeState()).show();
+            if (plain(ctx)) new ComposeScreen(viewer, mail, new ComposeState().back(back)).show();
         }));
     }
 

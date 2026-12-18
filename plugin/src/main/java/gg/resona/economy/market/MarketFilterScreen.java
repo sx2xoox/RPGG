@@ -47,11 +47,14 @@ final class MarketFilterScreen extends Screen {
 
     private final MarketService market;
     private final MarketMenu.State state;
+    /** The market window's way back (the hub), handed back to it when the filter closes. */
+    private final Runnable exit;
 
-    MarketFilterScreen(Player viewer, MarketService market, MarketMenu.State state) {
+    MarketFilterScreen(Player viewer, MarketService market, MarketMenu.State state, Runnable exit) {
         super(viewer, Frame.INVENTORY);
         this.market = market;
         this.state = state;
+        this.exit = exit;
     }
 
     private MarketFilter f() {
@@ -125,7 +128,7 @@ final class MarketFilterScreen extends Screen {
     // ------------------------------------------------------------------ buttons
 
     private MarketFilterScreen with(MarketFilter nf) {
-        return new MarketFilterScreen(viewer, market, new MarketMenu.State(nf, 0, MarketMenu.Mode.BROWSE));
+        return new MarketFilterScreen(viewer, market, new MarketMenu.State(nf, 0, MarketMenu.Mode.BROWSE), exit);
     }
 
     private void plateButton(int row, String labelKey, Runnable open) {
@@ -154,7 +157,7 @@ final class MarketFilterScreen extends Screen {
     private void back(MarketFilter nf) {
         MarketMenu.State st = new MarketMenu.State(nf, 0, MarketMenu.Mode.BROWSE);
         market.remember(viewer, st);
-        new MarketMenu(viewer, market, st).open();
+        new MarketMenu(viewer, market, st, exit).open();
     }
 
     private <T> void choose(String titleKey, List<T> values, Function<T, Component> label, Function<T, ItemStack> icon,

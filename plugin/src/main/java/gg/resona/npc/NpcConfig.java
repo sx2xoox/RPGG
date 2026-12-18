@@ -14,7 +14,23 @@ import java.util.Map;
 public record NpcConfig(long interactCooldownMs, double maxDistance, double lookRange, int lookInterval, float lookStep,
                         float pitchLimit, double idleRange, double plateHeight, double plateHysteresis, List<Band> bands,
                         Map<String, PlateOverride> plateOverrides, double markerRange, boolean markerBob,
-                        int respawnInterval, CommandWhitelist commands) {
+                        int respawnInterval, CommandWhitelist commands, Map<String, Double> headLift) {
+
+    public NpcConfig {
+        headLift = headLift == null ? Map.of() : Map.copyOf(headLift);
+    }
+
+    /**
+     * Extra height of the head plate and markers for an NPC wearing something on its head
+     * ({@code nameplate.head-lift}): a hat model or helmet pokes up through a plate at {@code nameplate.height}.
+     * Looked up by the worn id ({@code npc/straw_hat}, an item id or a material name), then by its kind
+     * ({@code model}, {@code item}, {@code material}); 0 when nothing matches.
+     */
+    public double headLift(String kind, String id) {
+        Double v = id == null ? null : headLift.get(id.toLowerCase(Locale.ROOT));
+        if (v == null) v = headLift.get(kind);
+        return v == null ? 0 : v;
+    }
 
     /**
      * One distance band of the head name plate (docs/modules/npc_presentation.md §4.3-§4.4).
@@ -98,7 +114,17 @@ public record NpcConfig(long interactCooldownMs, double maxDistance, double look
                 Math.clamp(y.getDouble("markers.range", 48), 8, 128),
                 y.getBoolean("markers.bob", true),
                 Math.clamp(y.getInt("respawn.check-interval-ticks", 20), 5, 1200),
-                new CommandWhitelist(y.getStringList("commands.whitelist")));
+                new CommandWhitelist(y.getStringList("commands.whitelist")),
+                headLift(section(y, "nameplate.head-lift")));
+    }
+
+    private static Map<String, Double> headLift(ConfigurationSection s) {
+        if (s == null) return Map.of();
+        Map<String, Double> out = new HashMap<>();
+        for (String k : s.getKeys(false)) {
+            if (s.isDouble(k) || s.isInt(k)) out.put(k.toLowerCase(Locale.ROOT), Math.clamp(s.getDouble(k), 0, 1.5));
+        }
+        return out;
     }
 
     private static List<Band> bands(List<Map<?, ?>> raw) {

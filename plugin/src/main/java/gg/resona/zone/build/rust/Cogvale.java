@@ -47,7 +47,7 @@ public final class Cogvale implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -79,12 +79,21 @@ public final class Cogvale implements SitePlanner {
             new Lot("w3", -843, -631, 8, 8, 2, Dir.EAST, "dark_oak", "PACKED_MUD", "POPLAR_LOG", false, 1, House.Fit.HOME, WOODPILE | MUSHLOG),
             new Lot("w4", -851, -606, 9, 8, 1, Dir.EAST, "copper", "MUD_BRICKS", "DARK_OAK_LOG", false, 1, House.Fit.HOME, GARDEN | AWNING),
             new Lot("guard", -817, -668, 12, 9, 1, Dir.WEST, "dark_oak", "TUFF_BRICKS", "DARK_OAK_LOG", false, 1, House.Fit.SHELTER, 0),
+            // v2 infill: street frontage north of the square, both sides of the south gate, a back lane east of the
+            // training yard and a west lane behind the smithy, so the high street reads as a continuous town
+            new Lot("n1", -822, -651, 8, 7, 2, Dir.WEST, "copper", "MUD_BRICKS", "DARK_OAK_LOG", true, 0, House.Fit.HOME, AWNING | WOODPILE),
+            new Lot("n2", -850, -680, 8, 7, 2, Dir.EAST, "copper", "PACKED_MUD", "DARK_OAK_LOG", true, 1, House.Fit.HOME, AWNING | MUSHLOG),
+            new Lot("n3", -829, -685, 8, 7, 1, Dir.WEST, "poplar", "MUD_BRICKS", "POPLAR_LOG", false, 1, House.Fit.HOME, WOODPILE),
+            new Lot("s1", -816, -560, 9, 7, 1, Dir.EAST, "dark_oak", "POPLAR_PLANKS", "DARK_OAK_LOG", false, 1, House.Fit.HOME, GARDEN | MUSHLOG),
+            new Lot("s2", -791, -562, 8, 7, 2, Dir.WEST, "poplar", "PACKED_MUD", "DARK_OAK_LOG", false, 0, House.Fit.HOME, WOODPILE | AWNING),
+            new Lot("e5", -787, -651, 9, 8, 2, Dir.SOUTH, "copper", "POPLAR_PLANKS", "DARK_OAK_LOG", true, 1, House.Fit.SHOP, AWNING | WOODPILE),
+            new Lot("w5", -869, -613, 8, 8, 1, Dir.EAST, "dark_oak", "MUD_BRICKS", "POPLAR_LOG", false, 0, House.Fit.HOME, GARDEN | WOODPILE),
     };
 
     // smithy hall and lean-to workshop
     static final int SX0 = -834, SX1 = -826, SZ0 = -596, SZ1 = -582, WX1 = -820;
     // water tower, flume line, wheel
-    static final int TX = -776, TZ = -690, WATER = 97, FLUME_Z = -690, FLUME_X = -859, FLUME_END = -657;
+    static final int TX = -776, TZ = -690, WATER = 97, FLUME_Z = -690, FLUME_X = -859, FLUME_END = -658;
     static final int WHEEL_X = -861, WHEEL_Z = -655;
 
     private int[] way;
@@ -123,6 +132,7 @@ public final class Cogvale implements SitePlanner {
                 FLUME_Z - 4.5, 0, 0));
         streetLamps(plan, g);
         trees(plan, g, salt + 900);
+        groveTrees(plan, g, ctx, salt + 950);
         Cover.paint(plan, g, ctx.layout, ctx.site.x(), ctx.site.z(), 78, Cover.RUST, salt + 1000, (x, z) -> {
             for (int[] k : bare) if (x >= k[0] && x <= k[2] && z >= k[1] && z <= k[3]) return false;
             return true;
@@ -605,7 +615,6 @@ public final class Cogvale implements SitePlanner {
         plan.set(FLUME_X, WATER, FLUME_END + 1, BlockSpec.AIR);
         plan.set(FLUME_X, WATER - 1, FLUME_END + 1, BlockSpec.AIR);
         plan.set(FLUME_X, WATER + 1, FLUME_END + 1, BlockSpec.AIR);
-        for (int y = WATER - 1; y >= 83; y--) plan.set(FLUME_X, y, FLUME_END + 1, BlockSpec.of("WATER", "level=8"));
         // the crossing over the street is the north gate: a gear crest and lanterns hang from the flume
         int sx = (int) Math.floor(streetX(FLUME_Z));
         Gears.flat(plan, sx, WATER - 4, FLUME_Z + 1, new int[]{1, 0, 0}, new int[]{0, 1, 0}, 2.2, 8, 4, RustKit.CREST, Patina.CHISELED[1], salt);
@@ -623,36 +632,76 @@ public final class Cogvale implements SitePlanner {
         }
     }
 
-    /** Overshot waterwheel on the sawmill's north wall, its pit pond, and the axle into the mill. */
+    /**
+     * Overshot waterwheel on the sawmill's north wall: two dark-oak rims with pale stripped-spruce spokes and a copper
+     * hub, spruce paddles standing out round the rim (the toothed silhouette that reads as a mill wheel from the lane),
+     * the lowest paddles dipping into a stone-lined race that runs under the wheel into the pond. The flume spout falls
+     * just in front of the wheel's rising side; the flume's last trestle bent is taken out so nothing stands between
+     * the wheel and the forest-side view. The axle rests on a stone pier and runs into the mill.
+     */
     private void wheel(BlockPlan plan, Ground g, long salt) {
         int G = RustKit.median(g, -868, -652, -852, -641);
-        int cy = G + 6;
+        int cy = G + 4;
+        int zA = WHEEL_Z - 1, zB = WHEEL_Z + 1;          // rim planes -656, -654; paddles span zA..zB
+        double cx = WHEEL_X + 0.5, cyc = cy + 0.5;
         // the mill clearing: no vanilla tree may hide the wheel from the lane or the forest edge
         plan.sweep(BlockPlan.SweepOp.circle(WHEEL_X + 0.5, WHEEL_Z - 6.5, 14, G - 2, G + 24, 8));
-        // pond pit under the fall and the wheel
-        for (int x = -865; x <= -855; x++) {
-            for (int z = -661; z <= -656; z++) {
-                boolean edge = x == -865 || x == -855 || z == -661;
-                int top = g.top(x, z);
-                for (int y = G - 2; y <= Math.max(top, G); y++) {
-                    if (edge) plan.set(x, y, z, BlockSpec.of(y == G ? "MOSSY_COBBLESTONE" : "COBBLESTONE"));
-                    else plan.set(x, y, z, y < G ? BlockSpec.of("WATER", "level=0") : BlockSpec.AIR);
-                }
-                if (!edge) plan.set(x, G - 3, z, BlockSpec.of("GRAVEL"));
-                if (edge) plan.setIfAbsent(x, G + 1, z, x == -865 || x == -855 ? BlockSpec.of("COBBLESTONE_WALL") : BlockSpec.AIR);
+        // the flume's last bent stood right in front of the wheel: the trough cantilevers from the bent before it
+        for (int x = FLUME_X - 3; x <= FLUME_X + 3; x++) {
+            for (int z = FLUME_END - 1; z <= FLUME_END + 1; z++) {
+                for (int y = g.top(x, z) + 1; y <= WATER - 3; y++) plan.remove(x, y, z);
             }
         }
-        for (int y = G - 2; y <= G; y++) plan.set(-860, y, -655, BlockSpec.of("WATER", "level=0"));
-        Mat[] rim = {Mat.of("DARK_OAK_PLANKS"), Mat.of("SPRUCE_PLANKS"), Mat.of("DARK_OAK_PLANKS")};
-        for (int dz = 0; dz <= 1; dz++) {
-            Gears.flat(plan, WHEEL_X, cy, WHEEL_Z + dz, new int[]{1, 0, 0}, new int[]{0, 1, 0}, 4.5, 12, 6, rim,
-                    Mat.of("STRIPPED_DARK_OAK_LOG"), salt + dz);
+        // race and pond: stone kerb, water G-3..G-1, gravel bed; open under the wheel up to the mill wall
+        int rx0 = WHEEL_X - 8, rx1 = WHEEL_X + 7, rz0 = -663, rz1 = -653;
+        for (int x = rx0; x <= rx1; x++) {
+            for (int z = rz0; z <= rz1; z++) {
+                boolean edge = x == rx0 || x == rx1 || z == rz0;
+                int top = g.top(x, z);
+                for (int y = G - 4; y <= Math.max(top, G + 1); y++) {
+                    if (edge) {
+                        if (y < G) plan.set(x, y, z, BlockSpec.of("COBBLESTONE"));
+                        else if (y == G) plan.set(x, y, z, BlockSpec.of(Rand.patch(salt + 1, x, z, 2.0) > 0.1 ? "MOSSY_COBBLESTONE" : "STONE_BRICKS"));
+                        else plan.set(x, y, z, BlockSpec.AIR);
+                    } else if (y == G - 4) {
+                        plan.set(x, y, z, BlockSpec.of(Rand.u(salt + 2, x, z) < 0.3 ? "MUD" : "GRAVEL"));
+                    } else {
+                        plan.set(x, y, z, y < G ? BlockSpec.of("WATER", "level=0") : BlockSpec.AIR);
+                    }
+                }
+            }
         }
-        for (int z = WHEEL_Z + 2; z <= -652; z++) plan.set(WHEEL_X, cy, z, BlockSpec.of("DARK_OAK_LOG", "axis=z"));
-        plan.set(WHEEL_X, cy, WHEEL_Z - 1, BlockSpec.of("IRON_BLOCK"));
-        // the wheel's support frame
-        for (int y = G - 1; y < cy; y++) plan.set(WHEEL_X, y, WHEEL_Z - 1, BlockSpec.of("DARK_OAK_LOG", "axis=y"));
-        bare.add(new int[]{-866, -662, -854, -652});
+        // a few lily pads and moss where the pond is still, away from the fall
+        for (int[] lp : new int[][]{{rx0 + 2, rz0 + 2}, {rx0 + 3, rz0 + 4}, {rx0 + 1, rz0 + 6}}) plan.set(lp[0], G, lp[1], BlockSpec.of("LILY_PAD"));
+        // wheel
+        for (int x = WHEEL_X - 7; x <= WHEEL_X + 7; x++) {
+            for (int y = cy - 7; y <= cy + 7; y++) {
+                double dx = x + 0.5 - cx, dy = y + 0.5 - cyc, r = Math.hypot(dx, dy);
+                double a = Math.atan2(dy, dx);
+                double pp = (a / (Math.PI * 2 / 16) + 1000.25) % 1.0;            // 16 paddles
+                double sp = (a / (Math.PI * 2 / 8) + 1000.0) % 1.0;              // 8 spokes
+                double spokeHalf = 0.62 / Math.max(r, 0.8) / (Math.PI * 2 / 8);
+                if (r >= 4.3 && r < 5.3) {
+                    for (int z : new int[]{zA, zB}) plan.set(x, y, z, BlockSpec.of("DARK_OAK_PLANKS"));
+                } else if (r >= 5.3 && r < 6.6 && Math.abs(pp - 0.5) < 0.17) {
+                    for (int z = zA; z <= zB; z++) plan.set(x, y, z, BlockSpec.of(r >= 6.1 ? "SPRUCE_PLANKS" : "STRIPPED_SPRUCE_WOOD"));
+                } else if (r >= 1.6 && r < 4.3 && Math.min(sp, 1 - sp) < spokeHalf) {
+                    for (int z : new int[]{zA, zB}) plan.set(x, y, z, BlockSpec.of("STRIPPED_SPRUCE_WOOD"));
+                } else if (r < 1.6) {
+                    for (int z : new int[]{zA, zB}) plan.set(x, y, z, r < 0.8 ? BlockSpec.of("IRON_BLOCK") : Patina.CUT[1].block());
+                }
+            }
+        }
+        // axle: through both hubs into the mill, resting on a stone pier in the race
+        for (int z = zA - 1; z <= -652; z++) {
+            if (z == zA || z == zB) continue;
+            plan.set(WHEEL_X, cy, z, BlockSpec.of("DARK_OAK_LOG", "axis=z"));
+        }
+        for (int y = G - 3; y < cy; y++) plan.set(WHEEL_X, y, zA - 1, BlockSpec.of(y < G ? "MOSSY_STONE_BRICKS" : "STONE_BRICKS"));
+        plan.set(WHEEL_X, cy - 1, zA - 1, Mat.of("STONE_BRICKS").stairs(Dir.SOUTH, true));
+        // the spout: water falls from the trough's open end into the pond just north of the rim
+        for (int y = WATER - 1; y >= G; y--) plan.set(FLUME_X, y, FLUME_END + 1, BlockSpec.of("WATER", "level=8"));
+        bare.add(new int[]{rx0 - 1, rz0 - 1, rx1 + 1, rz1 + 1});
     }
 
     /** Logs waiting for the saw between the sawmill and the street, a jib crane and a saw horse. */
@@ -804,6 +853,56 @@ public final class Cogvale implements SitePlanner {
             if (plan.get(x, g.top(x, z) + 1, z) != null && !plan.get(x, g.top(x, z) + 1, z).isAir()) continue;
             RustKit.lamp(plan, x, g.top(x, z), z, east ? Dir.WEST : Dir.EAST, i % 3 == 0);
         }
+    }
+
+    /**
+     * Autumn poplars filling the town's decoration-free chunks (vanilla trees never grow there, which left a bald
+     * square of ground round the town): sparse yard trees near the street, thickening outward into the forest edge so the
+     * town sits in a clearing instead of on a plate. A jittered 7-block grid; nothing within 3 of the street, a lane, a
+     * yard, the square, the mill view, the flume or another plan cell.
+     */
+    private void groveTrees(BlockPlan plan, Ground g, SiteContext ctx, long salt) {
+        double cx = ctx.site.x(), cz = ctx.site.z();
+        int step = 7;
+        for (int gx = (int) cx - 98; gx <= cx + 98; gx += step) {
+            for (int gz = (int) cz - 98; gz <= cz + 98; gz += step) {
+                int x = gx + (int) Math.floor(Rand.u(salt, gx, gz) * (step - 2)) - 2;
+                int z = gz + (int) Math.floor(Rand.u(salt + 1, gx, gz) * (step - 2)) - 2;
+                if (!Cover.decorFree(ctx.layout, Math.floorDiv(x, 16), Math.floorDiv(z, 16))) continue;
+                double r = Math.hypot(x + 0.5 - cx, z + 0.5 - cz);
+                double keep = r < 40 ? 0.12 : r < 58 ? 0.35 : r < 70 ? 0.7 : 0.9;
+                if (Rand.u(salt + 2, gx, gz) > keep) continue;
+                if (Math.abs(x + 0.5 - streetX(z)) < 7) continue;
+                if (Math.hypot(x - way[0], z - way[1]) < 20) continue;
+                if (Math.hypot(x - WHEEL_X, z - (WHEEL_Z - 6)) < 16) continue;
+                if (z > FLUME_Z - 6 && z < FLUME_Z + 6 && x > FLUME_X - 6 && x < TX + 9) continue;
+                if (x > FLUME_X - 6 && x < FLUME_X + 6 && z > FLUME_Z && z < FLUME_END + 4) continue;
+                if (blocked(plan, g, x, z)) continue;
+                int y = g.top(x, z);
+                int h = 6 + (int) (Rand.u(salt + 3, gx, gz) * 4) + (r > 60 ? 1 : 0);
+                RustKit.autumnTree(plan, x, y, z, h, salt + gx * 31L + gz);
+                bare.add(new int[]{x - 1, z - 1, x + 1, z + 1});
+            }
+        }
+    }
+
+    /** True where a tree may not stand: water, rock, road, a yard box, or any plan cell within 3 blocks of the trunk. */
+    private boolean blocked(BlockPlan plan, Ground g, int x, int z) {
+        Ground.Col c = g.col(x, z);
+        if (c.wet() || c.rock() > 0.4 || c.roadClass() > 0 && c.roadD() < c.roadHalf() + 4) return true;
+        for (int[] k : bare) if (x >= k[0] - 3 && x <= k[2] + 3 && z >= k[1] - 3 && z <= k[3] + 3) return true;
+        int y = c.top();
+        if (Math.abs(g.top(x + 2, z) - y) > 2 || Math.abs(g.top(x, z + 2) - y) > 2) return true;
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                int ty = g.top(x + dx, z + dz);
+                for (int dy = 0; dy <= 6; dy++) {
+                    BlockSpec b = plan.get(x + dx, ty + dy, z + dz);
+                    if (b != null && !(dy == 0 && dx * dx + dz * dz > 4)) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void trees(BlockPlan plan, Ground g, long salt) {

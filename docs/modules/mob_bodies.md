@@ -415,9 +415,9 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
    (d) 같은 지역 다른 몹·다른 지역 같은 바닐라 몸과 나란히 한 장(§5.8 구분 확인), (e) `build.py --strict` 경고 0 + jar 짝 빌드, (f) 콘솔 경고 0.
 
 ### 6.4 배치 2 진행 (2026-12-18)
-생성기 `tools/pack/art/mob_bodies_2.py`(그림 모듈 `mob_bodies_2_{heads,hands,skins,wolves,parts}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/2/`
-(`heads.png`·`hands.png`·`skins.png`·`coats.png`·`parts.png`), 실제 클라이언트 검수 `tools/client/scripts/gen_mob_bodies_2.py` → `mob_bodies_2_g2.yml`,
-결과 `resourcepack/build/screens/polish/mobs2/impl/`.
+생성기 `tools/pack/art/mob_bodies_2.py`(그림 모듈 `mob_bodies_2_{heads,hands,skins,wolves,parts,rigs}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/2/`
+(`heads.png`·`hands.png`·`skins.png`·`coats.png`·`parts.png`·`rigs_1..5.png`·`rig_heads.png`), 실제 클라이언트 검수 `tools/client/scripts/gen_mob_bodies_2.py`
+(`--rigs` → `mob_bodies_2_rigs_g2.yml`, `--rest` → `mob_bodies_2_rest_g2.yml`, 인자 없음 → 전체 `mob_bodies_2_g2.yml`), 결과 `resourcepack/build/screens/polish/mobs2/impl/{rigs,rest}/`.
 
 | 몬스터 | 들어간 것 | 남은 것 |
 |---|---|---|
@@ -433,11 +433,16 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 | `frostbitten_pilgrim` | S `mob_frostbitten_pilgrim` + 3D 머리 `frost_pilgrim_hood` + 오른손 `mob/pilgrim_staff` | — |
 | `frost_wolf` · `frost_wolf_black` (09) | W `mob_frost_wolf` · `mob_frost_wolf_black` | — |
 | `pack_alpha` | W `mob_pack_alpha`(찢긴 오른 귀) + P `pack_alpha_collar` | 찢긴 귀 덮개 부품(머리를 따라 도는 `neck` 부품)은 없음 — 귀는 층에서 찢었다 |
-| R 8종: `prism_scorpion` `prism_scorpion_dusk` `prism_matriarch` `glass_wraith` `wraith_lord` `sand_breeze` `sand_burrower` · `rime_wing` | — | **미착수** (숨긴 몸 리그 + 걸음·공격 프레임) |
+| `prism_scorpion` · `prism_scorpion_dusk` (09) | R `mob_body/prism_scorpion{,_a,_b,_atk}` · `prism_scorpion_dusk{…}` (같은 모양, 붉은 모래 등딱지 + 주황·빨강 결정). 기반 단위로 그려 부품 `scale` 1.0 — 리그가 콘텐츠 크기(1.15 / 1.32)를 곱한다 | — |
+| `prism_matriarch` | R `mob_body/prism_matriarch{,_a,_b,_atk}`: 같은 전갈을 1.3배(`Scaled` k=1.3, z 기준 −17)로 그려 텍셀이 많다. 결정 7개 왕관 군집, 두 갈래 유리 독침, 집게 금테(정예 금 한 점). 부품 `scale` 1.3/2.1 = 0.619, `at.z` +0.215(몸 중심을 히트박스에) | — |
+| `glass_wraith` · `wraith_lord` | R `mob_body/glass_wraith{,_b,_atk}` · `wraith_lord{…}` + 별 부품 `wraith_shard`(spin 60). 반투명 하늘 유리(`frost.1@175`) 몸통, 얼굴 = 금 간 판유리 속 갇힌 사람 그림자, 깨진 유리 꼬리 3. 군주 = 금테 판 + 어깨 뒤 거울 조각 부채 5. 벡스는 늘 떠다녀 걸음 프레임(`_b` ↔ 기본)이 꼬리를 흔든다 | — |
+| `sand_breeze` | R `mob_body/sand_breeze_mask{,_b,_atk}`(웃는 놋쇠 축제 가면 + 모래 꼬리, `_atk` = 눈·입이 빛나는 덮개 발광 15) + 고리 `sand_breeze_ring_{0,1,2}`(지름 14 / 11 / 8, 높이 1.25 / 0.85 / 0.45 블록, spin +120 / −160 / +200 °/s, 고리마다 두 칸 빠져 도는 게 보인다) | — |
+| `sand_burrower` | R `mob_body/sand_burrower{,_a,_b,_atk}`: 최종 크기(2.6)로 그린 7마디 모래벌레, 아래 1/3 모래 덮임, 둥근 입 + 유리 이빨 8(정면 별), a/b S자, atk 머리 들고 이빨 벌림. 부품 `scale` 0.385 | — |
+| `rime_wing` | R `mob_body/rime_wing{,_up,_down}`: 최종 크기(1.2)로 그림. 흰 반투명 천 날개(가장자리 눈송이 조각), 몸 대신 서리 결정 심(발광 10 = 강조), 꼬리 넝마 3. `pitch: true`, 걸음 프레임 = 날갯짓 | — |
 | `snow_stalker` · `snow_stalker_elder` (09) | P `snow_stalker_mask`(엉덩이의 두 번째 얼굴 — 나무껍질 곰 얼굴 가면) + `snow_stalker_mane` · 정예는 `snow_stalker_mane_elder`(더 길고 흰 갈기) | 정예 주둥이 센털 덮개 `stalker_elder_muzzle`(머리를 따라 도는 `neck` 부품) 없음. 곰이 일어설 때 부품은 몸 방향만 따른다 |
 | `frosthorn_goat` · `frosthorn_goat_screamer` (09) | P `frosthorn_horns` · `frosthorn_horns_screamer`(얼음 뿔 3단 + 얼음 수염, 정예는 + 부푼 목 주머니), `neck` 피벗 + `vanilla_horns: false` | — |
 | `rare_old_horn` (10) | P `old_horn_horn`(한쪽 휜 돌 뿔 + 부러진 밑동 + 흰 수염, `neck`) + `old_horn_banner`(등의 찢긴 기사단 깃발, 보라 테) | — |
-| `mirror_queen_isera` | — | **미착수** — swap(§4.5) 결정 대기, 대안 H+P 도 아직 |
+| `mirror_queen_isera` | H+P(§4.5 대안, 기반 교체 없음): 3D 머리 `mob_body/isera_head`(거울 조각 왕관 5 — 발광 12 = 보스 강조, 흰 비단 면사포가 머리 옆·뒤를 덮음, 오른쪽 반 금 간 거울 가면), 손 `mob/isera_scepter`(시전 중에만 보임), 부품 `isera_skirt`(로브 아래 3단 흰 비단 치마 + 금 띠) · `isera_cape`(등 뒤 비단 판 + 거울 조각 부채 7 — 16블록 실루엣) | 바닐라 소환사 얼굴 왼쪽 반·팔짱 낀 회색 소매는 남는다(swap 없이는 못 덮음) |
 
 메모:
 - 3D 머리는 배치 1 의 `Body(kind="head")`(머리 배율 1.6) 가 아니라 `wb_model.Model`(머리 배율 2.0, 1단위 = 1.25 피부 텍셀, 머리 상자 4.8..11.2)로 그렸다 — 갑옷 껍질(+1 텍셀) 위로

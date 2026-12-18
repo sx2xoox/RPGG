@@ -12,3 +12,4 @@ dim:
   - "gui/mail/claim_all"
   - "gui/journal/tab_*"
   - "gui/achievement/*"
+  - "gui/confirm"

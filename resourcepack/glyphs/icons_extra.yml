@@ -1,0 +1,5 @@
+# Inline icons added in the missing-art pass (font resona:icons_extra, same sizes and baselines as icons_ui.yml).
+# A separate font keeps the code points of the shared icons font unchanged.
+font: icons_extra
+glyphs:
+  icon.ui.party_leader: {sprite: icon/ui/party_leader, ascent: 7}

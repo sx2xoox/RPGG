@@ -11,6 +11,12 @@ herald_of_silence:
   scale: 2.8
   speed: 0.9
   codex: construct
+  body:
+    hide_base: true
+    shadow: 1.2
+    parts:
+      - {model: mob_body/herald, at: [0, 1.0, 0], scale: 1.0, walk: [mob_body/herald_a, mob_body/herald_b], attack: mob_body/herald_atk}
+      - {model: mob_body/herald_core, at: [0, 1.0, 0], scale: 1.0}
   color: mythic
   resist: {void: 0.5}
   weakness: holy

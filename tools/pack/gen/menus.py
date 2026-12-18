@@ -280,7 +280,7 @@ def draw_figure(p: Painter, y0: int):
 @layout("equipment", 6, {1: "button:gui/slot_helmet", 10: "button:gui/slot_chest", 19: "button:gui/slot_legs",
                          28: "button:gui/slot_boots", 7: "button:gui/slot_amulet", 16: "button:gui/slot_ring",
                          25: "item", 34: "button:gui/slot_relic", 40: "item",
-                         49: "button:gui/equipment_stats", 53: "button:gui/info"}, "Equipment")
+                         45: "button:gui/back", 49: "button:gui/equipment_stats", 53: "button:gui/info"}, "Equipment")
 def _equipment(p: Painter):
     x0, y0, x1, y1 = srect(2, 33)
     p.plate(x0 - 2, y0 - 1, x1 + 2, y1 + 1, inner=False)
@@ -298,7 +298,8 @@ def _equipment(p: Painter):
         p.gold_h(109, cx - 10, cy)
         p.diamond(108, cy, 1, "gold")
     p.ornate(40)
-    p.nav_bar({49: "seat", 53: "seat"})
+    # 45: back to the hub when opened from it, close otherwise (EquipmentMenu)
+    p.nav_bar({45: "seat", 49: "seat", 53: "seat"})
 
 
 # =========================================================================================== main
@@ -606,11 +607,28 @@ def _talents(p: Painter):
             p.vline(x - 2, yb - 3, yb + 2, "ink.1")
             p.vline(x + 1, yb - 3, yb + 2, "ink.1")
         for r in range(5):
-            # Carved, not gold: every page (base tiers, spec columns, synergy) leaves some of these 25 seats
-            # empty, and a gold ring with nothing in it read as "a node goes here". Node icons carry their own
-            # rim, so the lit ones stand out of a dark lattice (art-director critique of the uiux pass).
-            p.round_slot(9 * r + c, gem_ring="groove")
+            # No sockets: every page (base tiers, spec columns, synergy) leaves some of these 25 seats empty, and
+            # an empty socket - gold or carved - read as "a node goes here" (dancer/lasher trees, UI gaps pass).
+            # The seat is a junction of the lattice instead: the groove and the gold bar run through it and cross
+            # at a small diamond. A node icon (16 px, own rim) covers the knot; an empty seat reads as connector.
+            talent_junction(p, 9 * r + c, up=r > 0, down=r < 4, left=c > 0, right=c < 8)
     p.nav_bar(NAV6)
+
+
+def talent_junction(p: Painter, i: int, up: bool, down: bool, left: bool, right: bool):
+    """Lattice crossing in a talent seat: the engraved row groove and the gold column bar continue through the
+    cell (only toward neighbouring seats) and meet at a gold diamond knot."""
+    x, y = slot_xy(i)
+    cx, _ = center(i % 9)
+    cy = center(i)[1]
+    if left or right:
+        p.groove_h(x - 1 if left else cx, x + 18 if right else cx, cy)
+    if up or down:
+        y0, y1 = (y - 1 if up else cy), (y + 18 if down else cy)
+        p.rect(cx - 1, y0, cx, y1, "gold.2")
+        p.vline(cx - 2, y0, y1, "ink.1")
+        p.vline(cx + 1, y0, y1, "ink.1")
+    p.diamond(cx, cy, 2, "gold")
 
 
 # ============================================================================================ shop

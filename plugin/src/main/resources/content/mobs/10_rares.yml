@@ -159,6 +159,11 @@ rare_toad_king:
   weakness: fire
   knockback_resist: 0.6
   codex: beast
+  body:
+    hide_base: false
+    frog_variant: cold
+    parts:
+      - {model: mob_body/toad_king_crown, at: [0, 0.44, 0.09], scale: 1}
   loot: rare_mire
   gold: [120, 170]
   affix_count: 0
@@ -199,6 +204,10 @@ rare_lamp_eater:
   weakness: holy
   knockback_resist: 0.6
   codex: aberration
+  body:
+    shadow: 0.45
+    parts:
+      - {model: mob_body/lamp_eater, at: [0, 1.25, 0], scale: 1, walk: [mob_body/lamp_eater_a, mob_body/lamp_eater_b], attack: mob_body/lamp_eater_atk}
   loot: rare_deep
   gold: [150, 200]
   affix_count: 0
@@ -234,6 +243,12 @@ rare_bell_thief:
   weakness: holy
   equipment:
     main_hand: {material: iron_axe, model: mob/hush_axe}
+    head: {material: paper, model: mob_body/bell_thief_hood}
+  body:
+    hide_base: false
+    plate_lift: 0.15
+    parts:
+      - {model: mob_body/bell_thief_cloak, at: [0, 0.46875, 0], scale: 0.9375}
   silent: true
   knockback_resist: 0.6
   codex: cultist

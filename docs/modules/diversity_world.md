@@ -208,3 +208,6 @@ fields_shard_fall:
 `tools/pack/art/adventure_icons.py`(2D 아이콘), `tools/pack/art/adventure_models.py`(3D 표시 모델), HUD 표식은
 `tools/pack/gen/adventure.py`(나침반 `hud.compass.event`/`treasure`, 메뉴 배경 `menu.bg.adventure`). 미리보기
 `resourcepack/build/previews/diversity_world.png`. 목록과 검수 기록은 `docs/ART.md` "열린 세계의 놀라움" 절.
+떠돌이 상인 4명과 상단주 5명의 스킨은 `tools/pack/art/adventure_skins.py`(npc_skins.py 가 불러 같은 `npc_skins.yml` 에 넣는다).
+상인은 상인 표지(밝은 앞치마 + 등 X자 끈), 상단주는 자기 지역 옷을 입은 주민 표지(docs/modules/npc_presentation.md §3.3–3.4).
+마네킹은 머리 칸 모델을 쓰지 않으므로 모자 없이도 읽히게 그렸다. 스킨이 팩에 없으면 `fallback_skin`(바닐라 기본 스킨)으로 대신한다.

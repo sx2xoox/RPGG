@@ -1452,12 +1452,17 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 |---|---|
 | `tools/pack/art/mob_bodies_common.py` | `Body`(3D 리그 부품·3D 머리·손, `cosmetic_models.Creature` 문법: 발 y=0, 앞 −Z, x 중심 8), `Shell`(64×32 장비 층 `humanoid`·`humanoid_leggings`·`wings`·`wolf_body`), 쓰기(`write_bodies`·`write_shells`), 미리보기(`body_sheet`·`humanoid_sheet`·`wolf_sheet`). 배치 생성기는 import 만 한다 |
 | `tools/pack/art/mob_bodies_1.py` (+ `_rigs.py`, `_shells.py`) | 들판·녹슨 숲. 실행하면 `models/mob_body/*`, `textures/item/mob_body/*`, `sprites/equipment/mob_*`, `sprites/item/mob/*`(새 손 모델), `items/mob_bodies_1.yml`, `equipment/mob_bodies_1.yml`, 미리보기 `resourcepack/build/previews/mob_bodies/1/` |
+| `tools/pack/art/mob_bodies_2.py` (+ `_heads`, `_hands`, `_skins`, `_wolves`, `_parts`, `_rigs`) | 유리 사구·침묵의 설원. 같은 출력 + `items/mob_bodies_2.yml`·`equipment/mob_bodies_2.yml`, 새 손 모델 스프라이트는 `sprites/item/mob_body/`(`mob_visuals.py` 가 `sprites/item/mob/` 를 지우므로), 미리보기 `resourcepack/build/previews/mob_bodies/2/`(`rigs_*.png` = R 리그, `rig_heads.png` = 이세라 머리). 검수 `tools/client/scripts/gen_mob_bodies_2.py --rigs/--rest` |
 
 - **피격 틴트.** 숨긴 몸(R)은 바닐라 붉은 피격 색이 없다. `Body` 는 모든 면에 `tintindex 0`, 아이템 선언에 `custom_model_data` 색 틴트(기본 흰색)를 붙이고, 리그가 5틱 동안 `0xFF7070` 을 준다. 그래서 리그 부품 텍스처는 흰 틴트 = 원래 색으로 칠한다(따로 밝게 보정하지 않는다).
 - **방향.** 아이템 디스플레이는 모델을 180° 돌려 그린다: 모델 −Z = 몸 앞, 모델 **+X = 몸 오른쪽**. 비대칭(오른팔·왼뿔)은 이 기준으로 놓는다.
 - **크기.** 리그 몸은 게임 속 최종 크기로 그린다(16단위 = 1블록, 바닐라 몹과 같은 텍셀 밀도). 콘텐츠 부품 `scale` = 1 / 콘텐츠 `scale`, `at` 높이 = (8 − 발 y) × scale / 16. 변종(09)은 원본과 같은 `scale` 을 써서 콘텐츠 크기 차이만큼 커진다. 좌표 범위(−16..32)를 넘는 큰 몸(거상)은 발을 y = −8 에 둔다.
 - **머리 따라 도는 부품.** 바닐라 머리 위 부품(뿔·관)은 `neck: [오른쪽, 높이, 앞]` 을 준다 — 기반의 머리 yaw·pitch 로 그 점을 돌아간다(숫양 뿔: 염소 머리 축 `[0, 0.625, 0]`).
 - **반투명 몸.** 점액처럼 속이 비치는 몸은 팔레트 알파(`rust.3@140`)로 껍질을 칠하고 불투명 심을 안에 둔다(아이템은 반투명 시트로 그려진다).
+- **기반 단위로 그리기(배치 2).** 변종과 모양을 나누는 몸(전갈·유리 망령·회오리)은 바닐라 크기 1 기준으로 그리고 부품 `scale` 1.0 을 준다 — 리그가 콘텐츠 `scale` 을 곱한다. 좌표 범위 안에서 텍셀을 늘리고 싶은 큰 정예는 같은 그림을 `Scaled(k, zc)` 로 키워 그린 뒤 `scale` = k / 콘텐츠 크기(전갈 여왕 1.3 / 2.1)와 `at.z`(몸 중심을 히트박스 중심에)로 맞춘다.
+- **유리 몸.** 유리 망령·눈보라 망령 날개는 팔레트 알파 175–215(`frost.1@175`, `parch.5@205`)로 칠한다. 한 모델 안 반투명 면끼리는 정렬되지 않으므로 겹치는 유리 상자를 피하고, 얼굴 속 그림자 같은 "안쪽" 그림은 겉면 텍셀에 직접 칠한다.
+- **도는 부품.** 고리·궤도 조각은 모델 중심 (8, 8, 8) 을 축으로 그려 `spin` 을 준다(회오리 고리 셋은 방향과 속도를 달리하고 두 칸씩 비워 도는 게 보이게). 궤도 조각은 중심에서 13단위 떨어뜨려 둔다.
+- **약탈자 계열 H+P.** 소환사는 장비 층을 그리지 않으므로(§4.5) 이세라는 3D 머리(`Body(kind="head")`, 일리저 머리 10칸: 모델 y 4..14) + 손(시전 중에만) + 보이는 몸 위 부품(`hide_base: false`: 치마·등 부채)으로 입힌다.
 
 ## 16. 바닐라 GUI 리스킨 — 나머지 화면 (vanilla-rest, 구현 완료)
 
@@ -1777,6 +1782,10 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
   모험 수첩 탭(+ 금테 `_on`), 이벤트·수수께끼·변종 종류, 모르는 항목 `?`, 요약, 보물 사용법.
 - HUD·메뉴: `tools/pack/gen/adventure.py` → 나침반 표식 `hud.compass.event`(금 종 + 청록 울림 선)·`hud.compass.treasure`(양피지 쪽지에 빨간 X),
   모험 수첩 배경 `menu.bg.adventure`(금테 어두운 판, 탭 4칸 + 내용 4줄 + 요약 칸).
+- NPC 스킨 9장: `tools/pack/art/adventure_skins.py`(npc_skins.py 의 `NPCS` 에 등록) → `textures/entity/npc/<id>.png`.
+  떠돌이 상인 `wanderer_oso`(고글·가죽 앞치마 땜장이)·`wanderer_safira`(황토 머릿천 향신료 상인)·`wanderer_bello`(안경·지도 가방)·
+  `wanderer_hera`(흰 쪽머리·남색 숄 골동품 노파), 상단주 `hans_grain`(들판)·`irma_timber`(녹슨 숲)·`karim_caravan`(사구)·
+  `elsa_supply`(설원 누빈 겉옷)·`tun_herbs`(늪 두건). 미리보기 `resourcepack/build/previews/npc_skins/<id>.png`.
 - 색: 공명·균열은 vio/teal 램프를 발광 면에만, 나머지는 재질 램프(나무·놋·강철·양피지). 공명편은 보라 결정 + 청록 반짝임,
   균열은 vio.4 중심에서 ink 가장자리로 번진다.
 

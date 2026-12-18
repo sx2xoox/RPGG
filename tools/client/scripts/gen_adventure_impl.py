@@ -76,7 +76,7 @@ def hit_mob(times=4, sel=NEAR_MOB):
 
 
 def setup():
-    steps = [{"wait_join": 300}, {"wait": 15}, {"screenshot": "select"}]
+    steps = [{"wait_join": 720}, {"wait": 15}, {"screenshot": "select"}]
     for x, y in CREATE:
         steps += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
     steps += [{"wait": 6}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},

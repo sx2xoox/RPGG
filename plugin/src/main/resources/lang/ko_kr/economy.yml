@@ -7,6 +7,7 @@ economy:
 
   ui:
     close: "<c:text>닫기</c:text>"
+    back: "<c:text>뒤로</c:text>"
     cancel: "취소"
     prev: "<c:text>이전 페이지</c:text>"
     next: "<c:text>다음 페이지</c:text>"

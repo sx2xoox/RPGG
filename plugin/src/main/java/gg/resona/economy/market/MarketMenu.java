@@ -70,11 +70,18 @@ public final class MarketMenu extends Menu {
 
     private final MarketService market;
     private State state;
+    /** Reopens the screen this window came from (the hub); null = slot 45 closes. Kept across modes and filters. */
+    private final Runnable exit;
 
     public MarketMenu(Player viewer, MarketService market, State state) {
+        this(viewer, market, state, null);
+    }
+
+    public MarketMenu(Player viewer, MarketService market, State state, Runnable exit) {
         super(viewer, 6);
         this.market = market;
         this.state = state;
+        this.exit = exit;
     }
 
     static int gridSlot(int i) {
@@ -93,7 +100,7 @@ public final class MarketMenu extends Menu {
 
     private void go(State next) {
         market.remember(viewer, next);
-        if (viewer.isOnline()) new MarketMenu(viewer, market, next).open();
+        if (viewer.isOnline()) new MarketMenu(viewer, market, next, exit).open();
     }
 
     private static boolean plain(ClickContext ctx) {
@@ -177,7 +184,7 @@ public final class MarketMenu extends Menu {
     }
 
     private void renderBar(PlayerSession s, int pages) {
-        set(CLOSE, Button.of(Ui.icon("gui/close", Material.BARRIER, Ui.line("economy.ui.close"), List.of()), ctx -> viewer.closeInventory()));
+        set(CLOSE, Ui.closeOrBack(viewer, exit));
 
         int mineCount = market.activeCount(s.character().id());
         int max = market.config().market().maxListings();
@@ -221,7 +228,7 @@ public final class MarketMenu extends Menu {
                 go(state.filter(f.cleared()));
                 return;
             }
-            new MarketFilterScreen(viewer, market, state.filter(f)).show();
+            new MarketFilterScreen(viewer, market, state.filter(f), exit).show();
         }));
 
         set(SORT, Button.of(Ui.icon("gui/sort", Material.HOPPER, Ui.line("economy.market.sort.name"),

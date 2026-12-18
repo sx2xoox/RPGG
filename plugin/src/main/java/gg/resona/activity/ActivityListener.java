@@ -10,6 +10,7 @@ import gg.resona.core.event.CharacterLoadEvent;
 import gg.resona.core.event.CharacterUnloadEvent;
 import gg.resona.core.event.RpgActivityEvent;
 import gg.resona.profession.model.Profession;
+import gg.resona.profile.PlayerSession;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
@@ -81,8 +82,10 @@ final class ActivityListener implements Listener {
         Bukkit.getScheduler().runTaskLater(svc.act.plugin, () -> {
             if (!p.isOnline()) return;
             svc.arena.onJoin(p);
-            svc.commissions.ensure(svc.act.session(p) == null ? e.session() : svc.act.session(p));
+            PlayerSession now = svc.act.session(p) == null ? e.session() : svc.act.session(p);
+            svc.commissions.ensure(now);
             svc.explore.check(p);
+            svc.tournaments.claimPending(p, now);
         }, 20L);
     }
 

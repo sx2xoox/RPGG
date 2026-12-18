@@ -149,6 +149,8 @@ item:
     equipment:
       title: "장비"
       help_name: "<c:primary>장비 안내</c:primary>"
+      back: "<c:text>뒤로</c:text>"
+      close: "<c:text>닫기</c:text>"
       help_lore:
         - "<c:muted>인벤토리의 장신구를 클릭해 장착합니다.</c:muted>"
         - "<c:muted>장착한 장신구를 클릭하면 해제됩니다.</c:muted>"

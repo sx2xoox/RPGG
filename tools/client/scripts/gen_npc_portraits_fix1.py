@@ -21,8 +21,12 @@ HERE = Path(__file__).resolve().parent
 USER = "PortFixQA"
 CREATE_G2 = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]
 
-WORLD = ["mira", "garon", "bao", "zaha"]                  # placed in the hub
-HUD_ONLY = ["rahim", "kasim", "orban", "cecil", "tali", "seel", "gren", "popo", "ivan"]
+# every portrait checked in the HUD box. /rpgnpc talk does not check distance, but the HUD box closes at once when
+# the player stands farther than dialogue max-distance (8) from a placed NPC, so each NPC is visited first
+# (/rpgnpc tp fails harmlessly for an NPC that is not placed in the test world, whose box has no entity anchor).
+HUD_NPCS = ["mira", "garon", "bao", "zaha", "rahim", "kasim", "orban", "cecil", "tali", "seel", "gren", "ivan",
+            "popo", "esa", "ona", "brita", "selma"]
+CHEST_NPCS = ["mira", "seel", "rahim", "bao", "gren", "kasim", "cecil", "zaha"]
 
 
 class Gui:
@@ -40,10 +44,6 @@ class Gui:
         return self.pt(640, 371 - (5 - r) * 36)
 
 
-def _npc(npc):
-    return f'@e[type=minecraft:mannequin,limit=1,nbt={{BukkitValues:{{"resona:npc_id":"{npc}"}}}}]'
-
-
 def shot(label):
     return [{"clear_chat": None}, {"wait": 0.4}, {"screenshot": label}]
 
@@ -52,38 +52,38 @@ def hud_close():
     return [{"server": ["rpgdialogue close {player}"]}, {"wait": 1.5}]
 
 
-def talk(npc, wait=3.5):
+def talk(npc, wait=3.0):
     return [{"clear_chat": None}, {"chat": f"/rpgnpc talk {npc}"}, {"wait": wait}]
 
 
-def key(k, wait=0.6):
+def visit(npc):
+    return [{"chat": f"/rpgnpc tp {npc}"}, {"wait": 4}, {"wait_world": 60}]
+
+
+def key(k, wait=1.5):
     return [{"key": k}, {"wait": wait}]
 
 
-def choose(n, wait=4):
+def choose(n, wait=2.5):
     """HUD: number key once highlights the line, twice confirms it."""
     return [{"key": str(n)}, {"wait": 0.6}, {"key": str(n)}, {"wait": wait}]
 
 
-def world_and_hud(npc, tag):
-    """Camera 3 blocks in front of the NPC (adventure mode, standing), the world shot, then its HUD box."""
-    place = (f"execute as {{player}} at {_npc(npc)} rotated ~ 0 positioned ^ ^ ^3 "
-             f"run tp @s ~ ~ ~ facing entity {_npc(npc)} eyes")
-    return ([{"chat": f"/rpgnpc tp {npc}"}, {"wait": 4}, {"wait_world": 90}, {"server": [place]}, {"wait": 3},
-             *shot(f"{tag}_world_{npc}")] + talk(npc) + shot(f"{tag}_worldhud_{npc}") + hud_close())
-
-
 def hud_moods(tag):
-    s = []
-    # brita, first meeting: first (default) -F-> greet (worry) -2,2-> knots (default) -F-> knots2 (smile)
-    s += talk("brita", 4) + shot(f"{tag}_hudmood_brita_first") + key("f", 1) + key("f", 4)
-    s += shot(f"{tag}_hudmood_brita_worry") + key("f", 1) + choose(2) + key("f", 1) + key("f", 4)
-    s += shot(f"{tag}_hudmood_brita_smile") + hud_close()
-    # selma, first meeting: first -F-> greet (default) -1,1-> trade -F-> trade2 (angry) -F-> greet -2,2-> cecil -F-> cecil2 (smile)
-    s += talk("selma", 4) + key("f", 1) + key("f", 4) + shot(f"{tag}_hudmood_selma_greet")
-    s += key("f", 1) + choose(1) + key("f", 1) + key("f", 4) + shot(f"{tag}_hudmood_selma_angry")
-    s += key("f", 1) + key("f", 4) + key("f", 1) + choose(2) + key("f", 1) + key("f", 4)
-    s += shot(f"{tag}_hudmood_selma_smile") + hud_close()
+    """Instant text speed, so every F turns one page; a shot after every step (the review reads them all).
+    brita first meeting: first -F-> greet (worry) -2,2-> knots -F-> knots2 (smile).
+    selma first meeting: first -F-> greet -1,1-> trade -F-> trade2 (angry) -F-> greet -2,2-> cecil -F-> cecil2 (smile)."""
+    s = talk("brita") + shot(f"{tag}_hudmood_brita_1first")
+    s += key("f") + shot(f"{tag}_hudmood_brita_2greet_worry")
+    s += choose(2) + shot(f"{tag}_hudmood_brita_3knots")
+    s += key("f") + shot(f"{tag}_hudmood_brita_4knots2_smile") + hud_close()
+    s += talk("selma") + shot(f"{tag}_hudmood_selma_1first")
+    s += key("f") + shot(f"{tag}_hudmood_selma_2greet")
+    s += choose(1) + shot(f"{tag}_hudmood_selma_3trade")
+    s += key("f") + shot(f"{tag}_hudmood_selma_4trade2_angry")
+    s += key("f") + shot(f"{tag}_hudmood_selma_5greet")
+    s += choose(2) + shot(f"{tag}_hudmood_selma_6cecil")
+    s += key("f") + shot(f"{tag}_hudmood_selma_7cecil2_smile") + hud_close()
     return s
 
 
@@ -118,27 +118,21 @@ def build(name, w, h, s, create):
                           "execute as {player} run 대화설정 속도 즉시",
                           "gamemode adventure {player}", "effect give {player} minecraft:resistance 900 4 true"]},
               {"wait": 3}]
-    # HUD boxes first, where the player stands (/rpgnpc talk opens any NPC's dialogue from afar); the world walk
-    # (teleports, chunk loads) last, so a client lost to memory pressure there still leaves the portrait shots
-    for n in WORLD + HUD_ONLY:
-        steps += talk(n) + shot(f"{tag}_hud_{n}") + key("f", 1.5) + shot(f"{tag}_hud_{n}_b") + hud_close()
-    # narration: a scene without an NPC speaker resolves to the narrator portrait
+    # narration first (a scene without an NPC speaker resolves to the narrator portrait), where the player stands
     steps += [{"server": ["rpgdialogue preview {player} long"]}, {"wait": 3}, *shot(f"{tag}_hud_narrator"), *hud_close()]
-    steps += [{"server": ["execute as {player} run 대화설정 속도 보통"]}, {"wait": 1}]
     steps += hud_moods(tag)
+    # HUD box of every NPC, standing in front of it (the box turns the camera to the NPC)
+    for n in HUD_NPCS:
+        steps += visit(n) + talk(n) + shot(f"{tag}_hud_{n}") + hud_close()
     steps += [{"server": ["rpgdialogue info", "execute as {player} run 대화설정 방식 상자"]}, {"wait": 2}]
-    for n in ["mira", "seel", "rahim", "bao", "gren", "kasim"]:
+    for n in CHEST_NPCS:
         steps += talk(n) + [{"move": [8, 8]}, {"screenshot": f"{tag}_chest_{n}"}, {"key": "Escape"}, {"wait": 2}]
     steps += chest_moods(g, tag)
-    steps += [{"server": ["execute as {player} run 대화설정 방식 화면", "execute as {player} run 대화설정 속도 즉시"]},
-              {"wait": 2}]
-    for n in WORLD:
-        steps += world_and_hud(n, tag)
-    steps += [{"server": ["execute as {player} run 대화설정 속도 보통", "rpgdialogue debug off",
-                          "gamerule advance_time true"]}, {"wait": 2}]
+    steps += [{"server": ["execute as {player} run 대화설정 방식 화면", "execute as {player} run 대화설정 속도 보통",
+                          "rpgdialogue debug off", "gamerule advance_time true"]}, {"wait": 2}]
     return {"name": name,
             "client": {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 4,
-                       "lang": "ko_kr", "username": USER},
+                       "lang": "ko_kr", "username": USER, "memory_mb": 1536},
             "server": {"op": True},
             "steps": steps}
 

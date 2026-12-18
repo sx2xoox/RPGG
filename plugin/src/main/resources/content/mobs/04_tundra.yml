@@ -113,6 +113,10 @@ rime_wing:
   hp: 0.8
   damage: 1.1
   scale: 1.2
+  body:
+    pitch: true
+    parts:
+      - {model: mob_body/rime_wing, at: [0, 0.25, 0], scale: 0.833, walk: [mob_body/rime_wing_up, mob_body/rime_wing_down], attack: mob_body/rime_wing_down}
   aggro: 18
   codex: spirit
   resist: {frost: 0.5}

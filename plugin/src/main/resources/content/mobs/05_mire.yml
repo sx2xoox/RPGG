@@ -8,6 +8,12 @@ ash_bogkeeper:
   damage: 1.1
   attack: {style: melee, element: fire}
   codex: undead
+  equipment:
+    head: {material: leather_helmet, dye: "#3c4a46", model: mob_body/bogkeeper_helm}
+    chest: {material: leather_chestplate, dye: "#4a4440", asset: mob_ash_bogkeeper}
+    legs: {material: leather_leggings, dye: "#3a3532", asset: mob_ash_bogkeeper}
+    feet: {material: leather_boots, dye: "#2e1913", asset: mob_ash_bogkeeper}
+    main_hand: {material: stick, model: mob/bog_hook}
   resist: {fire: 0.6}
   weakness: frost
   aura: {particle: white_ash, count: 2, spread: 0.5, speed: 0.01}
@@ -26,6 +32,11 @@ plague_toad:
   scale: 2.2
   aggro: 10
   codex: beast
+  body:
+    hide_base: false
+    frog_variant: cold
+    parts:
+      - {model: mob_body/plague_boils, at: [0, 0.875, -0.12], scale: 1}
   resist: {void: 0.8}
   weakness: fire
   loot: zone_mire_normal
@@ -42,6 +53,11 @@ ember_ooze:
   hp: 1.05
   damage: 1.05
   codex: elemental
+  body:
+    shadow: 0.3
+    squash: true
+    parts:
+      - {model: mob_body/ember_ooze, at: [0, 0.185, 0], scale: 0.37}
   resist: {fire: 0.4}
   weakness: frost
   loot: zone_mire_normal
@@ -73,8 +89,10 @@ ash_bellringer:
   codex: undead
   equipment:
     main_hand: {material: iron_shovel, model: mob/bell_clapper}
-    chest: {material: leather_chestplate, dye: "#4a4440"}
-    head: {material: leather_helmet, dye: "#2e2a27"}
+    chest: {material: leather_chestplate, dye: "#4a4440", asset: mob_ash_bellringer}
+    legs: {material: leather_leggings, dye: "#2e2a27", asset: mob_ash_bellringer}
+    feet: {material: leather_boots, dye: "#1b1512", asset: mob_ash_bellringer}
+    head: {material: leather_helmet, dye: "#2e2a27", model: mob_body/soot_bell_hood}
   weakness: frost
   loot: zone_mire_normal
   abilities:
@@ -92,6 +110,10 @@ ash_crow:
   speed: 1.2
   aggro: 16
   codex: beast
+  body:
+    shadow: 0.25
+    parts:
+      - {model: mob_body/ash_crow, at: [0, 0.333, 0], scale: 0.667, walk: [mob_body/ash_crow_up, mob_body/ash_crow_down], attack: mob_body/ash_crow_atk}
   aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
   loot: zone_mire_normal
   lore:
@@ -105,6 +127,10 @@ bog_leech:
   damage: 1.0
   scale: 2.0
   codex: beast
+  body:
+    shadow: 0.25
+    parts:
+      - {model: mob_body/bog_leech, at: [0, 0.25, 0.133], scale: 0.5, walk: [mob_body/bog_leech_a, mob_body/bog_leech_b], attack: mob_body/bog_leech_atk}
   loot: zone_mire_normal
   lore:
     - "물 밖에서도 꽤 오래 버틴다. 장화 안으로 들어가면 사흘은 발이 저리다."
@@ -120,6 +146,13 @@ toad_mother:
   damage: 1.1
   scale: 3.3
   codex: beast
+  body:
+    hide_base: false
+    frog_variant: cold
+    parts:
+      - {model: mob_body/toad_mother_boils, at: [0, 0.875, 0.04], scale: 1}
+      - {model: mob_body/toad_mother_eggs, at: [0, 0.875, -0.2], scale: 1}
+      - {model: mob_body/toad_mother_sac, at: [0, 0.11, 0.16], scale: 0.6}
   weakness: fire
   loot: zone_mire_elite
   gold: [40, 70]
@@ -141,6 +174,10 @@ mire_hunter:
   codex: undead
   equipment:
     main_hand: {material: iron_sword, model: mob/ash_harpoon}
+    head: {material: leather_helmet, dye: "#583821", model: mob_body/mire_hunter_head}
+    chest: {material: leather_chestplate, dye: "#383032", asset: mob_mire_hunter}
+    legs: {material: leather_leggings, dye: "#383032", asset: mob_mire_hunter}
+    feet: {material: leather_boots, dye: "#2e1913", asset: mob_mire_hunter}
   weakness: frost
   loot: zone_mire_elite
   gold: [40, 70]

@@ -5,6 +5,7 @@
     sed "s/ResonaMB1QA/ResonaMB1$RANDOM/" tools/client/scripts/mob_bodies_1_g2.yml > /tmp/mb1.yml
     python3 tools/client/session.py --script /tmp/mb1.yml --deploy-plugin --install-pack yes --lock-timeout 6000
 
+--only bandits,fields writes mob_bodies_1_bandits_fields_g2.yml with those rows only (re-checks after a fix).
 --reps writes mob_bodies_1_reps_g2.yml with the four technique representatives only (rusted_logger S, cog_hound W,
 rust_golem R, old_ram P; plan §6.3 step 3).
 
@@ -34,6 +35,8 @@ ALL_ROWS = {
     "rustwood": [("rust_golem", 16, None), ("cog_spider", 16, None), ("rare_saw_mother", 20, None),
                  ("rust_ooze", 16, None), ("rust_ooze_verdigris", 18, None), ("rusted_logger", 18, None),
                  ("logger_veteran", 20, None), ("logger_foreman", 22, None)],
+    "bandits": [("field_bandit", 5, None), ("bandit_duelist", 6, None), ("bandit_captain", 11, None),
+                ("bandit_king_bran", 12, None)],
     "rustwood2": [("clockwork_beetle", 18, None), ("cog_hound", 20, None), ("cog_hound_soot", 20, None),
                   ("rust_sentry", 20, None), ("scrap_colossus", 24, None), ("cog_queen_clocara", 25, None)],
 }
@@ -41,7 +44,7 @@ REPS = {"fields": [("old_ram", 10, None)],
         "rustwood": [("rusted_logger", 18, None), ("cog_hound", 20, None), ("rust_golem", 16, None)]}
 GROUND = {"fields": "grass_block", "rustwood": "podzol", "rustwood2": "coarse_dirt"}
 # rig bodies whose hurt tint and death topple get their own shots
-RIGS = ("rust_golem", "old_ram")
+RIGS = ("rust_golem", "old_ram", "cog_spider", "echo_rat", "field_bandit")
 
 
 def xs(n):
@@ -136,8 +139,13 @@ def script(rows, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", action="store_true")
+    ap.add_argument("--only", help="comma-separated rows (e.g. bandits,fields) -> mob_bodies_1_<rows>_g2.yml")
     a = ap.parse_args()
-    if a.reps:
+    if a.only:
+        rows = {k: ALL_ROWS[k] for k in a.only.split(",")}
+        tag = "_".join(rows)
+        path, data = HERE / f"mob_bodies_1_{tag}_g2.yml", script(rows, f"polish/mobs1/impl/{tag}")
+    elif a.reps:
         path, data = HERE / "mob_bodies_1_reps_g2.yml", script(REPS, "polish/mobs1/impl/reps")
     else:
         path, data = HERE / "mob_bodies_1_g2.yml", script(ALL_ROWS, "polish/mobs1/impl")

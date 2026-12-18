@@ -1,0 +1,43 @@
+# GUI models the plugin referred to but the pack lacked: gui/stat/* (character sheet), gui/tutorial/*,
+# gui/rift/* (rift gate, leaderboard), gui/shop (cosmetic shop choice). Sprites: resourcepack/sprites/item/polish/
+# (authored with tools/pack/art/polish_icons.py). Flat 16x16.
+defaults: {type: generated}
+items:
+  gui/stat/strength: {texture: {sprite: item/polish/stat/strength}}
+  gui/stat/dexterity: {texture: {sprite: item/polish/stat/dexterity}}
+  gui/stat/intelligence: {texture: {sprite: item/polish/stat/intelligence}}
+  gui/stat/vitality: {texture: {sprite: item/polish/stat/vitality}}
+  gui/stat/spirit: {texture: {sprite: item/polish/stat/spirit}}
+  gui/stat/offense: {texture: {sprite: item/polish/stat/offense}}
+  gui/stat/defense: {texture: {sprite: item/polish/stat/defense}}
+  gui/stat/resources: {texture: {sprite: item/polish/stat/resources}}
+  gui/stat/elements: {texture: {sprite: item/polish/stat/elements}}
+  gui/stat/utility: {texture: {sprite: item/polish/stat/utility}}
+  gui/stat/progress: {texture: {sprite: item/polish/stat/progress}}
+  gui/tutorial/start: {texture: {sprite: item/polish/tutorial/start}}
+  gui/tutorial/intro: {texture: {sprite: item/polish/tutorial/intro}}
+  gui/tutorial/class: {texture: {sprite: item/polish/tutorial/class}}
+  gui/tutorial/guide: {texture: {sprite: item/polish/tutorial/guide}}
+  gui/tutorial/training: {texture: {sprite: item/polish/tutorial/training}}
+  gui/tutorial/growth: {texture: {sprite: item/polish/tutorial/growth}}
+  gui/tutorial/quest: {texture: {sprite: item/polish/tutorial/quest}}
+  gui/tutorial/done: {texture: {sprite: item/polish/tutorial/done}}
+  gui/tutorial/steps: {texture: {sprite: item/polish/tutorial/steps}}
+  gui/tutorial/tip: {texture: {sprite: item/polish/tutorial/tip}}
+  gui/tutorial/tip_locked: {texture: {sprite: item/polish/tutorial/tip_locked}}
+  gui/tutorial/attributes: {texture: {sprite: item/polish/tutorial/attributes}}
+  gui/tutorial/skip: {texture: {sprite: item/polish/tutorial/skip}}
+  gui/rift/keystone: {texture: {sprite: item/polish/rift/keystone}}
+  gui/rift/season: {texture: {sprite: item/polish/rift/season}}
+  gui/rift/leaderboard: {texture: {sprite: item/polish/rift/leaderboard}}
+  gui/rift/record: {texture: {sprite: item/polish/rift/record}}
+  gui/rift/start: {texture: {sprite: item/polish/rift/start}}
+  gui/rift/rank_1: {texture: {sprite: item/polish/rift/rank_1}}
+  gui/rift/rank_2: {texture: {sprite: item/polish/rift/rank_2}}
+  gui/rift/rank_3: {texture: {sprite: item/polish/rift/rank_3}}
+  gui/rift/rank: {texture: {sprite: item/polish/rift/rank}}
+  gui/rift/theme/random: {texture: {sprite: item/polish/rift/theme/random}}
+  gui/shop: {texture: {sprite: item/polish/shop}}
+  # rift gate tier steppers at their limit (dark enamel badge, tools/pack/gen/menus_extra.py)
+  gui/arrow_up_disabled: {texture: {gen: gui/arrow_up_disabled}}
+  gui/arrow_down_disabled: {texture: {gen: gui/arrow_down_disabled}}

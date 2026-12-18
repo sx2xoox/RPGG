@@ -1154,6 +1154,17 @@ public final class TerrainModel {
         return i >= 0 && i < sky.length && sky[i].debris;
     }
 
+    /** Number of sky islands including the generated debris islets. */
+    public int skyIslandCount() {
+        return sky.length;
+    }
+
+    /** Geometry of sky island / debris islet {@code i}: {x, z, radius, top, depth} (planners route bridges with it). */
+    public double[] skyIslandShape(int i) {
+        SkyData d = sky[i];
+        return new double[]{d.x, d.z, d.r, d.top, d.depth};
+    }
+
     // ------------------------------------------------------------------ introspection for planners and tests
 
     public double siteY(String id) {

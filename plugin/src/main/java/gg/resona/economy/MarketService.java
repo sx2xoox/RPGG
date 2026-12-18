@@ -184,6 +184,11 @@ public final class MarketService {
     // ------------------------------------------------------------------ browsing
 
     public void open(Player player) {
+        open(player, null);
+    }
+
+    /** {@link #open(Player)} with a back button (null = close button) at slot 45. */
+    public void open(Player player, Runnable back) {
         if (plugin.sessions().active(player) == null) return;
         MarketMenu.State st = lastState.get(player.getUniqueId());
         if (st == null) {
@@ -191,7 +196,7 @@ public final class MarketService {
             String sort = s.account().data().get(EconomyData.PREFS).marketSort;
             st = MarketMenu.State.initial(MarketFilter.NONE.withSort(MarketFilter.Sort.parse(sort)));
         }
-        new MarketMenu(player, this, st).open();
+        new MarketMenu(player, this, st, back).open();
     }
 
     /** Remembers the window state for the next open (until the player leaves). */

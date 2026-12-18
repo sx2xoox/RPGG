@@ -432,8 +432,23 @@ PAINT_KEYS = {
     "C": "cyan.5", "b": "cyan.4", "B": "cyan.3", "e": "cyan.2", "c": "cyan.4",
     "h": "leather.2", "H": "leather.1", "P": "parch.5", "p": "parch.4",
     "M": "mythic.3", "m": "mythic.2", "n": "mythic.1", "X": "frost.2", "x": "frost.1",
+    "Q": "parch.4", "q": "parch.3", "r": "parch.2", "o": "ink.1",
 }
 PAINTED = {
+    # party: two people, the front one bright and whole, the one behind a step darker and cut off by the front
+    # figure's ink edge. Heads stand clear of the shoulders (the old three-figure mask merged into one blob at 1x).
+    "party": [
+        "..Qq......",
+        ".Qqqr..PP.",
+        ".qqqr.PPPp",
+        "..qr..PPPp",
+        ".......Pp.",
+        ".Qqqr.....",
+        "Qqqqr.PPP.",
+        "Qqqo.PPPPp",
+        "Qqo.PPPPPp",
+        "Qqo.PPPPPp",
+    ],
     # greatsword, point up-right: lit edge / body / shaded edge per row, gold guard with a cyan
     # resonance stone, leather grip, gold pommel
     "vanguard": [

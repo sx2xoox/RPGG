@@ -191,7 +191,7 @@ final class NpcEntities {
                         WorldPlate.Placement.billboard(scale, 0, 0, (float) b.to() + 2, false),
                         t -> t.getPersistentDataContainer().set(PLATE, PersistentDataType.STRING, h.id()));
             } else {
-                WorldPlate.Placement pl = WorldPlate.Placement.billboard(scale, (float) c.plateHeight() + bp.lift(),
+                WorldPlate.Placement pl = WorldPlate.Placement.billboard(scale, (float) c.plateHeight() + headLift(h) + bp.lift(),
                         bp.forward(), (float) b.to() + 2, false);
                 wp = WorldPlate.spawn(at, h.entity, h.bandKey(), r, pl, t -> t.getPersistentDataContainer()
                         .set(PLATE, PersistentDataType.STRING, h.id()));
@@ -203,6 +203,17 @@ final class NpcEntities {
             out[i] = wp;
         }
         return out;
+    }
+
+    /**
+     * How much higher the head plate and markers ride because of what the NPC wears on its head
+     * ({@code nameplate.head-lift} in modules/npc.yml): hats and helmets reach above {@code nameplate.height} and their
+     * brims hide the plate's lower edge from eye height. 0 bare-headed.
+     */
+    float headLift(NpcHandle h) {
+        Equipment e = h.def.equipment().get(Equipment.Slot.HEAD);
+        if (e == null) return 0;
+        return (float) config.get().headLift(e.kind().name().toLowerCase(Locale.ROOT), e.value());
     }
 
     /** Origin of a sign plate: {@code ahead} blocks along the NPC's facing, top edge {@code top} above its feet. */
@@ -271,7 +282,7 @@ final class NpcEntities {
         NpcConfig.Band b = c.bands().get(band);
         NpcConfig.BandPlacement bp = placement(h, band);
         float lift = plateTop(h, band) > 0 ? bp.lift() : 0;
-        float bottom = (float) c.plateHeight() + lift + plateTop(h, band) + b.markerGap();
+        float bottom = (float) c.plateHeight() + headLift(h) + lift + plateTop(h, band) + b.markerGap();
         // the marker glyph's bottom row sits 1 px above the display origin
         return bottom - PlateStyle.PX * b.markerScale();
     }

@@ -1,0 +1,68 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "0": "resona:item/gui/constellation/link_lit"
+  },
+  "elements": [
+    {
+      "from": [
+        -1,
+        8,
+        7
+      ],
+      "to": [
+        7.5,
+        9,
+        7.25
+      ],
+      "shade": false,
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            7,
+            8.5,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

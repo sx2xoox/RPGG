@@ -25,6 +25,7 @@ import gg.resona.social.guild.GuildRepository;
 import gg.resona.social.guild.menu.GuildUi;
 import gg.resona.social.party.Party;
 import gg.resona.social.party.PartyFinderMenu;
+import gg.resona.social.party.PartyMenu;
 import gg.resona.social.party.PartyHud;
 import gg.resona.social.party.PartyRules;
 import org.bukkit.Bukkit;
@@ -50,7 +51,7 @@ import java.util.logging.Logger;
  */
 public final class SocialModule implements RpgModule {
 
-    private static final String[] ACTIONS = {"guild", "party_finder", "friends"};
+    private static final String[] ACTIONS = {"guild", "party_finder", "friends", "party"};
 
     private SocialContext ctx;
     private SerialWriter writer;
@@ -174,21 +175,27 @@ public final class SocialModule implements RpgModule {
         new SocialAdminCommand(social).register(plugin.commands());
 
         ActionRegistry actions = ActionRegistry.of(plugin.services());
-        actions.register("guild", (p, arg) -> {
+        // back-aware: opened from the hub, slot 45 returns to the hub (ActionRegistry.BackHandler)
+        actions.register("guild", (ActionRegistry.BackHandler) (p, arg, back) -> {
             if (ctx.active(p) == null) return false;
-            GuildUi.open(p, social, null);
+            GuildUi.open(p, social, back);
             return true;
         }, String::isEmpty, "길드 창 열기 · 길드가 없으면 창설 안내 (guild)");
-        actions.register("party_finder", (p, arg) -> {
+        actions.register("party_finder", (ActionRegistry.BackHandler) (p, arg, back) -> {
             if (ctx.active(p) == null) return false;
-            new PartyFinderMenu(p, social, null).open();
+            new PartyFinderMenu(p, social, back).open();
             return true;
         }, String::isEmpty, "파티 찾기 게시판 열기 (party_finder)");
-        actions.register("friends", (p, arg) -> {
+        actions.register("friends", (ActionRegistry.BackHandler) (p, arg, back) -> {
             if (ctx.session(p) == null) return false;
-            new FriendsMenu(p, social, null).open();
+            new FriendsMenu(p, social, back).open();
             return true;
         }, String::isEmpty, "친구 목록 열기 (friends)");
+        actions.register("party", (ActionRegistry.BackHandler) (p, arg, back) -> {
+            if (ctx.active(p) == null) return false;
+            new PartyMenu(p, social, back).open();
+            return true;
+        }, String::isEmpty, "파티 창 열기 (party)");
 
         log.info("[social] " + social.guilds.all().size() + " guilds loaded; hooks: " + String.join(", ", wired));
     }

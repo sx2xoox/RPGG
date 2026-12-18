@@ -938,6 +938,14 @@ def training_dummy(sk):
         sk.rows(leg, 10, 10, sk.cell("steel", 2, "band", True))
 
 
+# ============================================================================================== other modules
+# wandering merchants and caravan masters of the adventure module (tools/pack/art/adventure_skins.py)
+
+import adventure_skins  # noqa: E402
+
+adventure_skins.register(npc, W, merchant_apron, hip_coat)
+
+
 # ============================================================================================== writer
 
 

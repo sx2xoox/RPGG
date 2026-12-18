@@ -14,22 +14,392 @@ server:
   - gamemode creative {player}
 steps:
 - wait_join: 300
+- wait: 8
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 533
+    y: 191
+- wait: 3
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 6
 - server:
   - gamemode creative {player}
   - gamerule spawn_mobs false
   - gamerule advance_time false
-  - forceload add 6584 6376 6616 6408
-  - fill 6584 99 6376 6616 99 6408 sand
-  - fill 6584 100 6376 6616 108 6408 air
+  - forceload add 6580 6372 6620 6408
+  - fill 6580 99 6372 6620 99 6408 grass_block
+  - fill 6580 100 6372 6620 110 6408 air
   - tp {player} 6600 100 6392 0 5
 - wait_world: 180
 - server:
   - time set noon
   - weather clear
   - rpgmob killall
+  - effect give {player} night_vision 1 0 true
 - server:
   - gamemode creative {player}
-  - fill 6584 99 6376 6616 99 6408 sand
+  - fill 6580 99 6372 6620 99 6408 sand
+  - tp {player} 6591.5 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn prism_scorpion 30
+  - tp {player} 6596.0 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn prism_scorpion_dusk 30
+  - tp {player} 6600.5 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn prism_matriarch 38
+  - tp {player} 6605.0 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn sand_burrower 34
+  - tp {player} 6609.5 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn sand_breeze 32
+  - tp {player} 6600 100 6392 0 5
+- wait: 2
+- server:
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+- wait: 2
+- server:
+  - time set noon
+- wait: 2
+- server:
+  - tp {player} 6591.5 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_3m_day_idle
+- server:
+  - tp {player} 6588.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_3m_side
+- server:
+  - tp {player} 6593.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_3m_back
+- server:
+  - tp {player} 6596.0 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_dusk_3m_day_idle
+- server:
+  - tp {player} 6593.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_dusk_3m_side
+- server:
+  - tp {player} 6597.8 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_dusk_3m_back
+- server:
+  - tp {player} 6600.5 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_prism_matriarch_3m_day_idle
+- server:
+  - tp {player} 6597.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_rigs_prism_matriarch_3m_side
+- server:
+  - tp {player} 6602.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_rigs_prism_matriarch_3m_back
+- server:
+  - tp {player} 6605.0 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_sand_burrower_3m_day_idle
+- server:
+  - tp {player} 6602.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_rigs_sand_burrower_3m_side
+- server:
+  - tp {player} 6606.8 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_rigs_sand_burrower_3m_back
+- server:
+  - tp {player} 6609.5 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_sand_breeze_3m_day_idle
+- server:
+  - tp {player} 6606.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_rigs_sand_breeze_3m_side
+- server:
+  - tp {player} 6611.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_rigs_sand_breeze_3m_back
+- server:
+  - tp {player} 6600.5 100 6392.5 0 6
+- wait: 2.5
+- screenshot: dunes_rigs_row_8m_day_idle
+- server:
+  - tp {player} 6600.5 100 6384.5 0 3
+- wait: 2.5
+- screenshot: dunes_rigs_row_16m_day_idle
+- server:
+  - time set midnight
+- wait: 2
+- server:
+  - tp {player} 6591.5 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_3m_night_idle
+- server:
+  - tp {player} 6596.0 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_prism_scorpion_dusk_3m_night_idle
+- server:
+  - tp {player} 6600.5 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_prism_matriarch_3m_night_idle
+- server:
+  - tp {player} 6605.0 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_sand_burrower_3m_night_idle
+- server:
+  - tp {player} 6609.5 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: dunes_rigs_sand_breeze_3m_night_idle
+- server:
+  - tp {player} 6600.5 100 6392.5 0 6
+- wait: 2.5
+- screenshot: dunes_rigs_row_8m_night_idle
+- server:
+  - tp {player} 6600.5 100 6384.5 0 3
+- wait: 2.5
+- screenshot: dunes_rigs_row_16m_night_idle
+- server:
+  - time set noon
+- server:
+  - tp {player} 6591.5 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6591.5 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: dunes_rigs_prism_scorpion_hurt
+- server:
+  - tp {player} 6600.5 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6600.5 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: dunes_rigs_prism_matriarch_hurt
+- server:
+  - tp {player} 6605.0 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6605.0 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: dunes_rigs_sand_burrower_hurt
+- server:
+  - tp {player} 6609.5 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6609.5 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: dunes_rigs_sand_breeze_hurt
+- server:
+  - time set noon
+  - tp {player} 6600.5 100 6393.5 0 8
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:0b}
+  - gamemode survival {player}
+  - effect give {player} resistance 90 4 true
+  - effect give {player} regeneration 90 4 true
+- wait: 1.0
+- screenshot: dunes_rigs_row_attack_far_day
+- wait: 1.2
+- screenshot: dunes_rigs_row_attack_mid_day
+- wait: 2.5
+- screenshot: dunes_rigs_row_attack_close_day
+- wait: 1.0
+- screenshot: dunes_rigs_row_attack_close_day2
+- wait: 0.6
+- screenshot: dunes_rigs_row_attack_close_day3
+- server:
+  - time set midnight
+- wait: 1.5
+- screenshot: dunes_rigs_row_attack_close_night
+- server:
+  - gamemode creative {player}
+  - time set noon
+  - tp {player} 6600.5 102 6389.5 0 25
+- wait: 1.0
+- screenshot: dunes_rigs_row_after_attack_overview
+- server:
+  - execute positioned 6600 100 6400 run kill @e[distance=..20,type=!player,type=!item_display,type=!text_display]
+- wait: 0.3
+- screenshot: dunes_rigs_row_death
+- wait: 2.0
+- screenshot: dunes_rigs_row_after_death_clean
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - fill 6580 99 6372 6620 99 6408 sand
+  - tp {player} 6593.75 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn glass_wraith 30
+  - tp {player} 6598.25 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn wraith_lord 38
+  - tp {player} 6602.75 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn rime_wing 48
+  - tp {player} 6607.25 100 6400.5 180 0
+  - execute as {player} run rpgmob spawn mirror_queen_isera 40
+  - tp {player} 6600 100 6392 0 5
+- wait: 2
+- server:
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+- wait: 2
+- server:
+  - time set noon
+- wait: 2
+- server:
+  - tp {player} 6593.75 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_glass_wraith_3m_day_idle
+- server:
+  - tp {player} 6590.75 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: spirits_glass_wraith_3m_side
+- server:
+  - tp {player} 6595.55 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: spirits_glass_wraith_3m_back
+- server:
+  - tp {player} 6598.25 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_wraith_lord_3m_day_idle
+- server:
+  - tp {player} 6595.25 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: spirits_wraith_lord_3m_side
+- server:
+  - tp {player} 6600.05 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: spirits_wraith_lord_3m_back
+- server:
+  - tp {player} 6602.75 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_rime_wing_3m_day_idle
+- server:
+  - tp {player} 6599.75 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: spirits_rime_wing_3m_side
+- server:
+  - tp {player} 6604.55 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: spirits_rime_wing_3m_back
+- server:
+  - tp {player} 6607.25 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_mirror_queen_isera_3m_day_idle
+- server:
+  - tp {player} 6604.25 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: spirits_mirror_queen_isera_3m_side
+- server:
+  - tp {player} 6609.05 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: spirits_mirror_queen_isera_3m_back
+- server:
+  - tp {player} 6600.5 100 6392.5 0 6
+- wait: 2.5
+- screenshot: spirits_row_8m_day_idle
+- server:
+  - tp {player} 6600.5 100 6384.5 0 3
+- wait: 2.5
+- screenshot: spirits_row_16m_day_idle
+- server:
+  - time set midnight
+- wait: 2
+- server:
+  - tp {player} 6593.75 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_glass_wraith_3m_night_idle
+- server:
+  - tp {player} 6598.25 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_wraith_lord_3m_night_idle
+- server:
+  - tp {player} 6602.75 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_rime_wing_3m_night_idle
+- server:
+  - tp {player} 6607.25 100.3 6397.5 0 12
+- wait: 1.5
+- screenshot: spirits_mirror_queen_isera_3m_night_idle
+- server:
+  - tp {player} 6600.5 100 6392.5 0 6
+- wait: 2.5
+- screenshot: spirits_row_8m_night_idle
+- server:
+  - tp {player} 6600.5 100 6384.5 0 3
+- wait: 2.5
+- screenshot: spirits_row_16m_night_idle
+- server:
+  - time set noon
+- server:
+  - tp {player} 6593.75 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6593.75 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: spirits_glass_wraith_hurt
+- server:
+  - tp {player} 6598.25 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6598.25 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: spirits_wraith_lord_hurt
+- server:
+  - tp {player} 6602.75 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6602.75 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: spirits_rime_wing_hurt
+- server:
+  - tp {player} 6607.25 100.3 6397.0 0 12
+- wait: 1.5
+- server:
+  - execute positioned 6607.25 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+- screenshot: spirits_mirror_queen_isera_hurt
+- server:
+  - time set noon
+  - tp {player} 6600.5 100 6393.5 0 8
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:0b}
+  - gamemode survival {player}
+  - effect give {player} resistance 90 4 true
+  - effect give {player} regeneration 90 4 true
+- wait: 1.0
+- screenshot: spirits_row_attack_far_day
+- wait: 1.2
+- screenshot: spirits_row_attack_mid_day
+- wait: 2.5
+- screenshot: spirits_row_attack_close_day
+- wait: 1.0
+- screenshot: spirits_row_attack_close_day2
+- wait: 0.6
+- screenshot: spirits_row_attack_close_day3
+- server:
+  - time set midnight
+- wait: 1.5
+- screenshot: spirits_row_attack_close_night
+- server:
+  - gamemode creative {player}
+  - time set noon
+  - tp {player} 6600.5 102 6389.5 0 25
+- wait: 1.0
+- screenshot: spirits_row_after_attack_overview
+- server:
+  - execute positioned 6600 100 6400 run kill @e[distance=..20,type=!player,type=!item_display,type=!text_display]
+- wait: 0.3
+- screenshot: spirits_row_death
+- wait: 2.0
+- screenshot: spirits_row_after_death_clean
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+- wait: 2
+- server:
+  - gamemode creative {player}
+  - fill 6580 99 6372 6620 99 6408 sand
   - tp {player} 6593.0 100 6400.5 180 0
   - execute as {player} run rpgmob spawn dune_ghoul 30
   - tp {player} 6596.0 100 6400.5 180 0
@@ -45,47 +415,83 @@ steps:
   - tp {player} 6600 100 6392 0 5
 - wait: 2
 - server:
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
 - server:
   - time set noon
 - wait: 2
 - server:
-  - tp {player} 6593.0 100 6397.5 0 12
+  - tp {player} 6593.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_dune_ghoul_3m_day_idle
 - server:
-  - tp {player} 6593.0 100 6403.5 180 12
+  - tp {player} 6590.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_dune_ghoul_3m_side
+- server:
+  - tp {player} 6594.8 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: dunes_dune_ghoul_3m_back
 - server:
-  - tp {player} 6596.0 100 6397.5 0 12
+  - tp {player} 6596.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_dune_ghoul_waterbearer_3m_day_idle
 - server:
-  - tp {player} 6596.0 100 6403.5 180 12
+  - tp {player} 6593.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_dune_ghoul_waterbearer_3m_side
+- server:
+  - tp {player} 6597.8 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: dunes_dune_ghoul_waterbearer_3m_back
 - server:
-  - tp {player} 6599.0 100 6397.5 0 12
+  - tp {player} 6599.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_rare_salt_widow_3m_day_idle
 - server:
-  - tp {player} 6599.0 100 6403.5 180 12
+  - tp {player} 6596.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_rare_salt_widow_3m_side
+- server:
+  - tp {player} 6600.8 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: dunes_rare_salt_widow_3m_back
 - server:
-  - tp {player} 6602.0 100 6397.5 0 12
+  - tp {player} 6602.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_dune_sniper_3m_day_idle
 - server:
-  - tp {player} 6605.0 100 6397.5 0 12
+  - tp {player} 6599.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_dune_sniper_3m_side
+- server:
+  - tp {player} 6603.8 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_dune_sniper_3m_back
+- server:
+  - tp {player} 6605.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_glass_jackal_3m_day_idle
 - server:
-  - tp {player} 6608.0 100 6397.5 0 12
+  - tp {player} 6602.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_glass_jackal_3m_side
+- server:
+  - tp {player} 6606.8 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_glass_jackal_3m_back
+- server:
+  - tp {player} 6608.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_glass_jackal_spotted_3m_day_idle
+- server:
+  - tp {player} 6605.0 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: dunes_glass_jackal_spotted_3m_side
+- server:
+  - tp {player} 6609.8 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: dunes_glass_jackal_spotted_3m_back
 - server:
   - tp {player} 6600.5 100 6392.5 0 6
 - wait: 2.5
@@ -98,27 +504,27 @@ steps:
   - time set midnight
 - wait: 2
 - server:
-  - tp {player} 6593.0 100 6397.5 0 12
+  - tp {player} 6593.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_dune_ghoul_3m_night_idle
 - server:
-  - tp {player} 6596.0 100 6397.5 0 12
+  - tp {player} 6596.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_dune_ghoul_waterbearer_3m_night_idle
 - server:
-  - tp {player} 6599.0 100 6397.5 0 12
+  - tp {player} 6599.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_rare_salt_widow_3m_night_idle
 - server:
-  - tp {player} 6602.0 100 6397.5 0 12
+  - tp {player} 6602.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_dune_sniper_3m_night_idle
 - server:
-  - tp {player} 6605.0 100 6397.5 0 12
+  - tp {player} 6605.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_glass_jackal_3m_night_idle
 - server:
-  - tp {player} 6608.0 100 6397.5 0 12
+  - tp {player} 6608.0 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: dunes_glass_jackal_spotted_3m_night_idle
 - server:
@@ -131,32 +537,46 @@ steps:
 - screenshot: dunes_row_16m_night_idle
 - server:
   - time set noon
-  - tp {player} 6600.5 100 6384.5 0 3
-  - fill 6584 100 6388.5 6616 105 6388.5 barrier
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:0b}
+- server:
+  - time set noon
+  - tp {player} 6600.5 100 6393.5 0 8
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:0b}
   - gamemode survival {player}
-  - effect give {player} resistance 60 4 true
-  - effect give {player} regeneration 60 4 true
+  - effect give {player} resistance 90 4 true
+  - effect give {player} regeneration 90 4 true
 - wait: 1.0
-- screenshot: dunes_row_16m_day_attack
-- wait: 3.0
-- screenshot: dunes_row_attack_close_day
+- screenshot: dunes_row_attack_far_day
 - wait: 1.2
+- screenshot: dunes_row_attack_mid_day
+- wait: 2.5
+- screenshot: dunes_row_attack_close_day
+- wait: 1.0
 - screenshot: dunes_row_attack_close_day2
+- wait: 0.6
+- screenshot: dunes_row_attack_close_day3
 - server:
   - time set midnight
 - wait: 1.5
 - screenshot: dunes_row_attack_close_night
 - server:
   - gamemode creative {player}
+  - time set noon
+  - tp {player} 6600.5 102 6389.5 0 25
+- wait: 1.0
+- screenshot: dunes_row_after_attack_overview
+- server:
+  - execute positioned 6600 100 6400 run kill @e[distance=..20,type=!player,type=!item_display,type=!text_display]
+- wait: 0.3
+- screenshot: dunes_row_death
+- wait: 2.0
+- screenshot: dunes_row_after_death_clean
+- server:
   - rpgmob killall
   - kill @e[type=arrow]
-  - fill 6584 100 6388.5 6616 105 6388.5 air
-  - time set noon
 - wait: 2
 - server:
   - gamemode creative {player}
-  - fill 6584 99 6376 6616 99 6408 snow_block
+  - fill 6580 99 6372 6620 99 6408 snow_block
   - tp {player} 6594.5 100 6400.5 180 0
   - execute as {player} run rpgmob spawn hushed_knight 46
   - tp {player} 6597.5 100 6400.5 180 0
@@ -170,43 +590,71 @@ steps:
   - tp {player} 6600 100 6392 0 5
 - wait: 2
 - server:
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
 - server:
   - time set noon
 - wait: 2
 - server:
-  - tp {player} 6594.5 100 6397.5 0 12
+  - tp {player} 6594.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_hushed_knight_3m_day_idle
 - server:
-  - tp {player} 6597.5 100 6397.5 0 12
+  - tp {player} 6591.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_hushed_knight_3m_side
+- server:
+  - tp {player} 6596.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: tundra_hushed_knight_3m_back
+- server:
+  - tp {player} 6597.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_hushed_captain_3m_day_idle
 - server:
-  - tp {player} 6597.5 100 6403.5 180 12
+  - tp {player} 6594.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_hushed_captain_3m_side
+- server:
+  - tp {player} 6599.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_hushed_captain_3m_back
 - server:
-  - tp {player} 6600.5 100 6397.5 0 12
+  - tp {player} 6600.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_silent_king_orvin_3m_day_idle
 - server:
-  - tp {player} 6600.5 100 6403.5 180 12
+  - tp {player} 6597.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_silent_king_orvin_3m_side
+- server:
+  - tp {player} 6602.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_silent_king_orvin_3m_back
 - server:
-  - tp {player} 6603.5 100 6397.5 0 12
+  - tp {player} 6603.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_frozen_chorister_3m_day_idle
 - server:
-  - tp {player} 6603.5 100 6403.5 180 12
+  - tp {player} 6600.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_frozen_chorister_3m_side
+- server:
+  - tp {player} 6605.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_frozen_chorister_3m_back
 - server:
-  - tp {player} 6606.5 100 6397.5 0 12
+  - tp {player} 6606.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_frostbitten_pilgrim_3m_day_idle
+- server:
+  - tp {player} 6603.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_frostbitten_pilgrim_3m_side
+- server:
+  - tp {player} 6608.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: tundra_frostbitten_pilgrim_3m_back
 - server:
   - tp {player} 6600.5 100 6392.5 0 6
 - wait: 2.5
@@ -219,23 +667,23 @@ steps:
   - time set midnight
 - wait: 2
 - server:
-  - tp {player} 6594.5 100 6397.5 0 12
+  - tp {player} 6594.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_hushed_knight_3m_night_idle
 - server:
-  - tp {player} 6597.5 100 6397.5 0 12
+  - tp {player} 6597.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_hushed_captain_3m_night_idle
 - server:
-  - tp {player} 6600.5 100 6397.5 0 12
+  - tp {player} 6600.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_silent_king_orvin_3m_night_idle
 - server:
-  - tp {player} 6603.5 100 6397.5 0 12
+  - tp {player} 6603.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_frozen_chorister_3m_night_idle
 - server:
-  - tp {player} 6606.5 100 6397.5 0 12
+  - tp {player} 6606.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_frostbitten_pilgrim_3m_night_idle
 - server:
@@ -248,32 +696,46 @@ steps:
 - screenshot: tundra_row_16m_night_idle
 - server:
   - time set noon
-  - tp {player} 6600.5 100 6384.5 0 3
-  - fill 6584 100 6388.5 6616 105 6388.5 barrier
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:0b}
+- server:
+  - time set noon
+  - tp {player} 6600.5 100 6393.5 0 8
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:0b}
   - gamemode survival {player}
-  - effect give {player} resistance 60 4 true
-  - effect give {player} regeneration 60 4 true
+  - effect give {player} resistance 90 4 true
+  - effect give {player} regeneration 90 4 true
 - wait: 1.0
-- screenshot: tundra_row_16m_day_attack
-- wait: 3.0
-- screenshot: tundra_row_attack_close_day
+- screenshot: tundra_row_attack_far_day
 - wait: 1.2
+- screenshot: tundra_row_attack_mid_day
+- wait: 2.5
+- screenshot: tundra_row_attack_close_day
+- wait: 1.0
 - screenshot: tundra_row_attack_close_day2
+- wait: 0.6
+- screenshot: tundra_row_attack_close_day3
 - server:
   - time set midnight
 - wait: 1.5
 - screenshot: tundra_row_attack_close_night
 - server:
   - gamemode creative {player}
+  - time set noon
+  - tp {player} 6600.5 102 6389.5 0 25
+- wait: 1.0
+- screenshot: tundra_row_after_attack_overview
+- server:
+  - execute positioned 6600 100 6400 run kill @e[distance=..20,type=!player,type=!item_display,type=!text_display]
+- wait: 0.3
+- screenshot: tundra_row_death
+- wait: 2.0
+- screenshot: tundra_row_after_death_clean
+- server:
   - rpgmob killall
   - kill @e[type=arrow]
-  - fill 6584 100 6388.5 6616 105 6388.5 air
-  - time set noon
 - wait: 2
 - server:
   - gamemode creative {player}
-  - fill 6584 99 6376 6616 99 6408 snow_block
+  - fill 6580 99 6372 6620 99 6408 snow_block
   - tp {player} 6594.5 100 6400.5 180 0
   - execute as {player} run rpgmob spawn frost_wolf 44
   - tp {player} 6597.5 100 6400.5 180 0
@@ -287,41 +749,69 @@ steps:
   - tp {player} 6600 100 6392 0 5
 - wait: 2
 - server:
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
 - server:
   - time set noon
 - wait: 2
 - server:
-  - tp {player} 6594.5 100 6397.5 0 12
+  - tp {player} 6594.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_frost_wolf_3m_day_idle
 - server:
-  - tp {player} 6597.5 100 6397.5 0 12
+  - tp {player} 6591.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_beasts_frost_wolf_3m_side
+- server:
+  - tp {player} 6596.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: tundra_beasts_frost_wolf_3m_back
+- server:
+  - tp {player} 6597.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_frost_wolf_black_3m_day_idle
 - server:
-  - tp {player} 6600.5 100 6397.5 0 12
+  - tp {player} 6594.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_beasts_frost_wolf_black_3m_side
+- server:
+  - tp {player} 6599.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: tundra_beasts_frost_wolf_black_3m_back
+- server:
+  - tp {player} 6600.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_pack_alpha_3m_day_idle
 - server:
-  - tp {player} 6600.5 100 6403.5 180 12
+  - tp {player} 6597.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_beasts_pack_alpha_3m_side
+- server:
+  - tp {player} 6602.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_beasts_pack_alpha_3m_back
 - server:
-  - tp {player} 6603.5 100 6397.5 0 12
+  - tp {player} 6603.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_snow_stalker_3m_day_idle
 - server:
-  - tp {player} 6603.5 100 6403.5 180 12
+  - tp {player} 6600.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_beasts_snow_stalker_3m_side
+- server:
+  - tp {player} 6605.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_beasts_snow_stalker_3m_back
 - server:
-  - tp {player} 6606.5 100 6397.5 0 12
+  - tp {player} 6606.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_snow_stalker_elder_3m_day_idle
 - server:
-  - tp {player} 6606.5 100 6403.5 180 12
+  - tp {player} 6603.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_beasts_snow_stalker_elder_3m_side
+- server:
+  - tp {player} 6608.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_beasts_snow_stalker_elder_3m_back
 - server:
@@ -336,23 +826,23 @@ steps:
   - time set midnight
 - wait: 2
 - server:
-  - tp {player} 6594.5 100 6397.5 0 12
+  - tp {player} 6594.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_frost_wolf_3m_night_idle
 - server:
-  - tp {player} 6597.5 100 6397.5 0 12
+  - tp {player} 6597.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_frost_wolf_black_3m_night_idle
 - server:
-  - tp {player} 6600.5 100 6397.5 0 12
+  - tp {player} 6600.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_pack_alpha_3m_night_idle
 - server:
-  - tp {player} 6603.5 100 6397.5 0 12
+  - tp {player} 6603.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_snow_stalker_3m_night_idle
 - server:
-  - tp {player} 6606.5 100 6397.5 0 12
+  - tp {player} 6606.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_beasts_snow_stalker_elder_3m_night_idle
 - server:
@@ -365,32 +855,46 @@ steps:
 - screenshot: tundra_beasts_row_16m_night_idle
 - server:
   - time set noon
-  - tp {player} 6600.5 100 6384.5 0 3
-  - fill 6584 100 6388.5 6616 105 6388.5 barrier
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:0b}
+- server:
+  - time set noon
+  - tp {player} 6600.5 100 6393.5 0 8
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:0b}
   - gamemode survival {player}
-  - effect give {player} resistance 60 4 true
-  - effect give {player} regeneration 60 4 true
+  - effect give {player} resistance 90 4 true
+  - effect give {player} regeneration 90 4 true
 - wait: 1.0
-- screenshot: tundra_beasts_row_16m_day_attack
-- wait: 3.0
-- screenshot: tundra_beasts_row_attack_close_day
+- screenshot: tundra_beasts_row_attack_far_day
 - wait: 1.2
+- screenshot: tundra_beasts_row_attack_mid_day
+- wait: 2.5
+- screenshot: tundra_beasts_row_attack_close_day
+- wait: 1.0
 - screenshot: tundra_beasts_row_attack_close_day2
+- wait: 0.6
+- screenshot: tundra_beasts_row_attack_close_day3
 - server:
   - time set midnight
 - wait: 1.5
 - screenshot: tundra_beasts_row_attack_close_night
 - server:
   - gamemode creative {player}
+  - time set noon
+  - tp {player} 6600.5 102 6389.5 0 25
+- wait: 1.0
+- screenshot: tundra_beasts_row_after_attack_overview
+- server:
+  - execute positioned 6600 100 6400 run kill @e[distance=..20,type=!player,type=!item_display,type=!text_display]
+- wait: 0.3
+- screenshot: tundra_beasts_row_death
+- wait: 2.0
+- screenshot: tundra_beasts_row_after_death_clean
+- server:
   - rpgmob killall
   - kill @e[type=arrow]
-  - fill 6584 100 6388.5 6616 105 6388.5 air
-  - time set noon
 - wait: 2
 - server:
   - gamemode creative {player}
-  - fill 6584 99 6376 6616 99 6408 snow_block
+  - fill 6580 99 6372 6620 99 6408 snow_block
   - tp {player} 6597.5 100 6400.5 180 0
   - execute as {player} run rpgmob spawn frosthorn_goat 44
   - tp {player} 6600.5 100 6400.5 180 0
@@ -400,25 +904,45 @@ steps:
   - tp {player} 6600 100 6392 0 5
 - wait: 2
 - server:
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
 - server:
   - time set noon
 - wait: 2
 - server:
-  - tp {player} 6597.5 100 6397.5 0 12
+  - tp {player} 6597.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_goats_frosthorn_goat_3m_day_idle
 - server:
-  - tp {player} 6600.5 100 6397.5 0 12
+  - tp {player} 6594.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_goats_frosthorn_goat_3m_side
+- server:
+  - tp {player} 6599.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: tundra_goats_frosthorn_goat_3m_back
+- server:
+  - tp {player} 6600.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_goats_frosthorn_goat_screamer_3m_day_idle
 - server:
-  - tp {player} 6603.5 100 6397.5 0 12
+  - tp {player} 6597.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_goats_frosthorn_goat_screamer_3m_side
+- server:
+  - tp {player} 6602.3 101.2 6402.7 140 25
+- wait: 1.5
+- screenshot: tundra_goats_frosthorn_goat_screamer_3m_back
+- server:
+  - tp {player} 6603.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_goats_rare_old_horn_3m_day_idle
 - server:
-  - tp {player} 6603.5 100 6403.5 180 12
+  - tp {player} 6600.5 100.3 6400.0 -90 10
+- wait: 1.5
+- screenshot: tundra_goats_rare_old_horn_3m_side
+- server:
+  - tp {player} 6605.3 101.2 6402.7 140 25
 - wait: 1.5
 - screenshot: tundra_goats_rare_old_horn_3m_back
 - server:
@@ -433,15 +957,15 @@ steps:
   - time set midnight
 - wait: 2
 - server:
-  - tp {player} 6597.5 100 6397.5 0 12
+  - tp {player} 6597.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_goats_frosthorn_goat_3m_night_idle
 - server:
-  - tp {player} 6600.5 100 6397.5 0 12
+  - tp {player} 6600.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_goats_frosthorn_goat_screamer_3m_night_idle
 - server:
-  - tp {player} 6603.5 100 6397.5 0 12
+  - tp {player} 6603.5 100.3 6397.5 0 12
 - wait: 1.5
 - screenshot: tundra_goats_rare_old_horn_3m_night_idle
 - server:
@@ -454,33 +978,47 @@ steps:
 - screenshot: tundra_goats_row_16m_night_idle
 - server:
   - time set noon
-  - tp {player} 6600.5 100 6384.5 0 3
-  - fill 6584 100 6388.5 6616 105 6388.5 barrier
-  - execute positioned 6600 100 6400 as @e[distance=..14,type=!player] run data merge entity @s {NoAI:0b}
+- server:
+  - time set noon
+  - tp {player} 6600.5 100 6393.5 0 8
+  - execute positioned 6600 100 6400 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:0b}
   - gamemode survival {player}
-  - effect give {player} resistance 60 4 true
-  - effect give {player} regeneration 60 4 true
+  - effect give {player} resistance 90 4 true
+  - effect give {player} regeneration 90 4 true
 - wait: 1.0
-- screenshot: tundra_goats_row_16m_day_attack
-- wait: 3.0
-- screenshot: tundra_goats_row_attack_close_day
+- screenshot: tundra_goats_row_attack_far_day
 - wait: 1.2
+- screenshot: tundra_goats_row_attack_mid_day
+- wait: 2.5
+- screenshot: tundra_goats_row_attack_close_day
+- wait: 1.0
 - screenshot: tundra_goats_row_attack_close_day2
+- wait: 0.6
+- screenshot: tundra_goats_row_attack_close_day3
 - server:
   - time set midnight
 - wait: 1.5
 - screenshot: tundra_goats_row_attack_close_night
 - server:
   - gamemode creative {player}
+  - time set noon
+  - tp {player} 6600.5 102 6389.5 0 25
+- wait: 1.0
+- screenshot: tundra_goats_row_after_attack_overview
+- server:
+  - execute positioned 6600 100 6400 run kill @e[distance=..20,type=!player,type=!item_display,type=!text_display]
+- wait: 0.3
+- screenshot: tundra_goats_row_death
+- wait: 2.0
+- screenshot: tundra_goats_row_after_death_clean
+- server:
   - rpgmob killall
   - kill @e[type=arrow]
-  - fill 6584 100 6388.5 6616 105 6388.5 air
-  - time set noon
 - wait: 2
 - server:
   - rpgmob killall
   - gamerule spawn_mobs true
   - gamerule advance_time true
-  - fill 6584 99 6376 6616 108 6408 air
-  - forceload remove 6584 6376 6616 6408
+  - fill 6580 99 6372 6620 110 6408 air
+  - forceload remove 6580 6372 6620 6408
 - wait: 1

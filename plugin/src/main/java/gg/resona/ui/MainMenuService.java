@@ -238,7 +238,7 @@ public final class MainMenuService {
             return false;
         }
         return switch (target) {
-            case HubTarget.Action a -> ActionRegistry.of(plugin.services()).run(p, a.action());
+            case HubTarget.Action a -> ActionRegistry.of(plugin.services()).run(p, a.action(), back);
             case HubTarget.Command c -> {
                 p.closeInventory();
                 yield p.performCommand(c.line());
@@ -252,7 +252,7 @@ public final class MainMenuService {
             case CHARACTER -> openCharacter(p, back);
             case SETTINGS -> openSettings(p, back);
             case EQUIPMENT -> {
-                plugin.services().get(ItemService.class).openEquipment(p);
+                plugin.services().get(ItemService.class).openEquipment(p, back);
                 yield true;
             }
             case SKILLS -> {
@@ -266,20 +266,20 @@ public final class MainMenuService {
             }
             case WAYSTONES -> plugin.services().get(WaystoneService.class).openTravelMenu(p, back);
             case MARKET -> {
-                plugin.services().get(MarketService.class).open(p);
+                plugin.services().get(MarketService.class).open(p, back);
                 yield true;
             }
             case MAIL -> {
-                plugin.services().get(MailService.class).open(p);
+                plugin.services().get(MailService.class).open(p, back);
                 mail.remove(p.getUniqueId());
                 yield true;
             }
             case BANK -> {
-                plugin.services().get(BankService.class).open(p, false);
+                plugin.services().get(BankService.class).open(p, false, back);
                 yield true;
             }
             case BANK_SHARED -> {
-                plugin.services().get(BankService.class).open(p, true);
+                plugin.services().get(BankService.class).open(p, true, back);
                 yield true;
             }
             case PROFESSIONS -> plugin.services().get(ProfessionService.class).openOverview(p, back);

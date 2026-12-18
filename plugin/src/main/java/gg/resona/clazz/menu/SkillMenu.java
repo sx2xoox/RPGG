@@ -79,7 +79,14 @@ public final class SkillMenu extends Menu {
         }));
         set(49, Button.of(summary(), this::clickSummary));
         set(53, Button.of(settingsIcon(), this::clickSettings));
-        set(43, Button.display(crossSlotIcon()));
+        if (skills.builds() == null) set(43, Button.display(crossSlotIcon()));
+        else set(43, Button.of(CrossSlot.icon(session, skills, picked), ctx -> {
+            if (!alive()) return;
+            CrossSlot.Click c = CrossSlot.click(ctx, session, skills, picked, this::reopen);
+            if (c == CrossSlot.Click.PICK) picked = skills.builds().crossSkill(session);
+            else if (c == CrossSlot.Click.UNPICK) picked = null;
+            if (c != CrossSlot.Click.OPENED) refresh();
+        }));
         set(50, Button.of(talentsIcon(), ctx -> {
             if (alive()) classes.openTalentMenu(viewer, this::reopen);
         }));
@@ -134,6 +141,7 @@ public final class SkillMenu extends Menu {
                     Text.ph("rank", nextRank)));
         }
         if (learned) b.lore(Messages.item(isPicked ? "clazz.menu.skill.picked" : "clazz.menu.skill.hint_pick"));
+        if (learned && skills.builds() != null) b.lore(CrossSlot.engraveLines(session, skills, def));
         // unlearned = grey copy of the icon (pack: items/ui_states.yml), so learned skills stand out at a glance
         return gg.resona.ui.menu.IconState.dimIf(b.glint(isPicked).hideVanillaTooltip().menuItem().build(), !learned);
     }
@@ -198,6 +206,11 @@ public final class SkillMenu extends Menu {
 
     private void clickSkill(ClickContext ctx, SkillDef def) {
         if (!alive()) return;
+        if (ctx.shift() && skills.builds() != null && skills.rank(session, def.id()) > 0
+                && !skills.builds().engravings(def.id()).isEmpty()) {
+            new gg.resona.clazz.build.EngravingMenu(viewer, session, skills, skills.builds(), def, this::reopen).open();
+            return;
+        }
         if (ctx.right()) {
             SkillProgression.RankUp r = skills.rankUp(session, def);
             switch (r) {

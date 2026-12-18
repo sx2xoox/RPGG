@@ -1,0 +1,19 @@
+# icon.ui.party_leader - party leader crown: three gold points with a bead on the middle one, two red stones
+# on the band. 9x8 inline icon (ascent 7, sits on the baseline like a capital), ink.1 outline all round.
+# Shown before the leader's name on the party HUD (docs/modules/social.md §11.2).
+keys:
+  o: ink.1
+  "5": gold.5
+  "4": gold.4
+  "3": gold.3
+  "2": gold.2
+  r: hp.2
+pixels: |
+  ....o....
+  .o.o5o.o.
+  o5oo4oo5o
+  o44o4o44o
+  o4444443o
+  o4r444r3o
+  o3333332o
+  .ooooooo.

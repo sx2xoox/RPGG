@@ -82,7 +82,7 @@ party:
   slot: 16
   model: gui/feature/party
   fallback: cake
-  open: command:파티
+  open: action:party
   requires: social
 guild:
   slot: 25

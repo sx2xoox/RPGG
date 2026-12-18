@@ -10,6 +10,7 @@ import gg.resona.activity.explore.ExploreService;
 import gg.resona.activity.fishing.TournamentDirector;
 import gg.resona.activity.logic.ArenaMath;
 import gg.resona.activity.logic.Days;
+import gg.resona.activity.logic.FishSize;
 import gg.resona.activity.logic.RaceCheck;
 import gg.resona.activity.logic.TournamentScore;
 import gg.resona.activity.model.ActReward;
@@ -373,8 +374,10 @@ public final class ActivityMenu extends Menu {
             boolean seen = rec != null && rec.caught > 0;
             List<Component> lore = new ArrayList<>();
             lore.add(Messages.item("activity.menu.fish.range", Text.ph("min", Formats.decimal(f.minCm())), Text.ph("max", Formats.decimal(f.maxCm()))));
+            FishSize.Grade bestGrade = seen ? FishSize.grade(f, rec.best) : FishSize.Grade.NORMAL;
             if (seen) {
                 lore.add(Messages.item("activity.menu.fish.best", Text.ph("cm", Formats.decimal(rec.best))));
+                if (bestGrade != FishSize.Grade.NORMAL) lore.add(Messages.item("activity.menu.fish.trophy." + bestGrade.id()));
                 lore.add(Messages.item("activity.menu.fish.caught", Text.ph("count", rec.caught), Text.ph("big", rec.big),
                         Text.ph("trophies", rec.trophies)));
                 if (rec.records > 0) lore.add(Messages.item("activity.menu.fish.records", Text.ph("count", rec.records)));
@@ -391,7 +394,10 @@ public final class ActivityMenu extends Menu {
             ItemStack base = items == null ? null : items.create(f.id(), 1);
             ItemStack shown;
             Component name = svc.fishing.fishName(f.id());
-            if (base != null && seen) {
+            if (seen && bestGrade != FishSize.Grade.NORMAL) {
+                // the trophy wall: the best catch's size tier as a mounted plaque (bronze / silver / gold)
+                shown = icon("gui/activity/fish_plaque_" + bestGrade.id(), Material.COD, name, lore, bestGrade == FishSize.Grade.RECORD);
+            } else if (base != null && seen) {
                 shown = ItemBuilder.of(base).name(name).lore(lore).hideVanillaTooltip().menuItem().build();
             } else {
                 shown = icon("gui/activity/fish_unknown", Material.COD, seen ? name : Messages.item("activity.menu.fish.unknown_name"), lore, false);

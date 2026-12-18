@@ -31,7 +31,7 @@ public final class BurntAbbey implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     static final int X0 = -596, X1 = -568, Z0 = -608, Z1 = -598;   // nave outer faces

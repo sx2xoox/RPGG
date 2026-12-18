@@ -23,7 +23,7 @@ tutorial.addListener(new TutorialService.Listener() {
 CharacterLoadEvent(firstTime) → eligible 표시, tutorial_start 앵커로 이동 → 40틱 뒤 도착 처리
   → 첫 대화창(갑판장): [항구부터 보고 내릴게] [바로 내릴게] [안내는 필요 없어 → 건너뛰기 확인]
      Esc = 나중에(최대 max-offers 회 자동 제안, 이후 /튜토리얼 로만)
-  1 도착     인트로 3장면: 이동·점프 정지(일시 속성), HUD 숨김, 장면마다 제목 + 갑판장 한마디(채팅, `tutorial.voice.intro.<장면>`)
+  1 도착     인트로 3장면: 이동·점프 정지(걸음 속도 0 + 점프 수정자), HUD 숨김, 장면마다 제목 + 갑판장 한마디(채팅, `tutorial.voice.intro.<장면>`)
              + 앵커로 카메라 패닝. 웅크리기 = 다음 장면. 컷신이 돌지 않는 채로 인트로 단계에 있으면 웅크리기로 넘어간다
   2 직업     직업 소개 화면(이름·별칭·설명·역할·난이도·주 능력치·무기). 시작 장비·스킬은 clazz 모듈이 이미 지급
   3 항구     tutorial_stops 순서대로: 미라 → 가론 → 오르반 → 광장 신전 → 누리 → 세실. 나침반 표시 + 빛줄기(본인만 보임)
@@ -158,7 +158,12 @@ loot:
 - 목표 id: `intro`, `class_welcome`, `stop.<장소 id>`, `dummy_hits`, `stance`, `skill_<n>`, `dodge`, `attributes`, `equip`, `quest_accept`, `depart`.
 - 접속 시 `resume`: 계획에 없는 단계는 다음 계획 단계로, 목표가 모두 끝난 단계는 넘기고, 끝까지 아무것도 없으면 완료.
   현재 단계에 없는 목표의 진행 수는 지운다. 알 수 없는 enum 값은 null 로 읽혀 첫 단계부터 다시 시작한다.
-- 인트로 단계에서 접속을 끊으면 다음 접속 때 인트로를 다시 튼다. 정지 속성은 일시 속성이라 저장되지 않는다.
+- 인트로 단계에서 접속을 끊으면 다음 접속 때 인트로를 다시 튼다.
+- 이동 정지는 HUD 대화와 같은 `MovementLock`(docs/modules/hud_dialogue.md §8)을 쓴다: 지금 걸음 속도와 `MOVEMENT_SPEED`
+  기본값을 PDC `resona:dialogue_walk_speed`·`resona:dialogue_move_base` 에 먼저 적고 `setWalkSpeed(0)`, 점프는 일시 수정자.
+  컷신이 끝나거나 건너뛰면 백업으로 되돌린다. 서버가 멈추거나 접속이 끊겨 못 되돌린 경우는 코어의 접속 정리
+  (`MovementLock.joinCleanup`)가 다음 접속 때 되돌린다. 예전 방식(`MOVEMENT_SPEED` 속성 수정자 −100%)은 기본 FOV 효과가 켜진
+  클라이언트에서 화면을 크게 확대했다. 정지를 풀 때 예전 수정자(`resona:tutorial_freeze_speed`·`_jump`)가 남아 있으면 함께 지운다.
 - 이 모듈이 켜진 뒤 처음 만든 캐릭터만(`eligible`) 자동 제안한다. 기존 캐릭터는 `/튜토리얼` 로 시작할 수 있다.
 
 계정 `tutorial.settings`: `tips`(상황별 도움말), `guidance`(상단 문구·나침반·빛줄기·알림), `veteran`(안내를 한 번 끝낸 계정:

@@ -37,7 +37,7 @@ public final class EmberFerry implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -64,6 +64,7 @@ public final class EmberFerry implements SitePlanner {
         if (way == null) way = new int[]{-1040, -100};
         plan.sweep(BlockPlan.SweepOp.circle(-1050.5, -130.5, 72, 60, 100, 4));
 
+        inlet(plan, g, salt + 50);
         houses(plan, g, salt + 100);
         int lookY = MireKit.lookout(plan, g, -1016, -133, 19, salt + 200);
         plan.anchor(new BlockPlan.Anchor("lookout", -1013.5, lookY + 1, -130.5, Props.yaw(-30, 25), 10));
@@ -95,6 +96,60 @@ public final class EmberFerry implements SitePlanner {
             if (s != null && !s.isAir()) plan.remove(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));
         }
         return plan;
+    }
+
+    // ------------------------------------------------------------------ the inlet
+
+    /**
+     * The lagoon reaches into the village: the flat shore north of the knoll (ground 62-63, barely above the water) is
+     * dug out to a shelving mud bed so the stilt houses, the quay and the walks stand over open water and the village
+     * reads as a ferry town from every side. The knoll (square, barracks, yard, smokehouse, the lanes) stays dry behind
+     * a ragged mud bank; a few islets of reeds are left standing. Runs first: {@link Ground#carve} makes every later
+     * helper (piles, waterlogging, punts, reeds) see the new water.
+     */
+    private void inlet(BlockPlan plan, Ground g, long salt) {
+        int x0 = -1092, x1 = -1006, z0 = -170, z1 = -118;
+        int wTop = MireKit.WATER_TOP;
+        java.util.Map<Long, Integer> beds = new java.util.HashMap<>();
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                double shore = -126.5 - 2.2 * Rand.patch(salt, x, 0, 9) - 1.0 * Rand.patch(salt + 1, x, 0, 3);
+                // keep the knoll's grounded buildings on a bank: barracks + lookout foot, smokehouse, the west lane
+                if (x >= -1032 && x <= -1014) shore = Math.min(shore, -129.5 - Rand.patch(salt + 2, x, 0, 4));
+                double west = (z < -151 ? -1089.5 : -1079.5) + 1.5 * Rand.patch(salt + 3, 0, z, 6);
+                double d = Math.min(shore - z, x - west);
+                if (d <= 0) continue;
+                Ground.Col c = g.col(x, z);
+                if (c.top() > 64 || c.onRoad()) continue;
+                if (Rand.patch(salt + 4, x, z, 4.5) > 0.78 && d > 5) continue;   // reed islets
+                int bed = d < 2.0 ? wTop - 1 : d < 5.5 ? wTop - 2 : wTop - 3;
+                if (c.wet() && c.top() <= bed) continue;
+                beds.put(Stilts.key(x, z), bed);
+            }
+        }
+        for (java.util.Map.Entry<Long, Integer> e : beds.entrySet()) {
+            int x = (int) (e.getKey() >> 32), z = e.getKey().intValue();
+            int bed = e.getValue(), top = g.top(x, z);
+            plan.set(x, bed, z, BlockSpec.of(Rand.u(salt + 5, x, z) < 0.18 ? "CLAY" : "MUD"));
+            for (int y = Math.min(top, bed) + 1; y < bed; y++) plan.set(x, y, z, BlockSpec.of("MUD"));
+            for (int y = bed + 1; y <= wTop; y++) plan.set(x, y, z, BlockSpec.of("WATER"));
+            for (int y = wTop + 1; y <= Math.max(top, wTop) + 2; y++) plan.set(x, y, z, BlockSpec.AIR);
+        }
+        // a muddy rim where the bank meets the new water
+        for (long k : beds.keySet()) {
+            int x = (int) (k >> 32), z = (int) k;
+            for (Dir dir : Dir.values()) {
+                int bx = x + dir.dx, bz = z + dir.dz;
+                if (beds.containsKey(Stilts.key(bx, bz)) || g.wet(bx, bz)) continue;
+                int t = g.top(bx, bz);
+                if (t > 64 || plan.get(bx, t, bz) != null) continue;
+                plan.set(bx, t, bz, BlockSpec.of(Rand.u(salt + 6, bx, bz) < 0.6 ? "MUD" : "PACKED_MUD"));
+            }
+        }
+        for (java.util.Map.Entry<Long, Integer> e : beds.entrySet()) {
+            int x = (int) (e.getKey() >> 32), z = e.getKey().intValue();
+            g.carve(x, z, e.getValue(), wTop + 1);
+        }
     }
 
     // ------------------------------------------------------------------ houses

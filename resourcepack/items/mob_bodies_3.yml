@@ -1,0 +1,303 @@
+# Mob bodies batch 3 (docs/modules/mob_bodies.md §5.5-5.6): 3D rig parts, P parts, 3D heads and new hand models.
+# Written by tools/pack/art/mob_bodies_3.py: edit there. Every model face has tintindex 0 and the tint below, so the rig can
+# turn a hidden-base body red while it is hurt (custom_model_data colour; default white = untinted).
+items:
+  mob_body/ember_ooze:            # ember ooze: sagging black bell-oil lump, oil drips, one gloss stroke, glowing ember cracks
+    type: model
+    model: mob_body/ember_ooze
+    textures: {"0": {png: item/mob_body/ember_ooze.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ember_ooze_swollen:            # swollen ember ooze: bloated bell-oil lump, blisters on both flanks, wide ember cracks
+    type: model
+    model: mob_body/ember_ooze_swollen
+    textures: {"0": {png: item/mob_body/ember_ooze_swollen.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/null_ooze:            # null ooze: translucent grey-black skin over an unlit black core, swallowed stones, violet edge rim
+    type: model
+    model: mob_body/null_ooze
+    textures: {"0": {png: item/mob_body/null_ooze.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/null_ooze_clear:            # clear ooze: clear grey translucent skin, cyan ore chunks dissolving inside
+    type: model
+    model: mob_body/null_ooze_clear
+    textures: {"0": {png: item/mob_body/null_ooze_clear.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow:            # ash_crow: soot crow, ash-stepped feather tips, heavy black beak, ember eyes
+    type: model
+    model: mob_body/ash_crow
+    textures: {"0": {png: item/mob_body/ash_crow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_up:            # ash_crow: soot crow, ash-stepped feather tips, heavy black beak, ember eyes
+    type: model
+    model: mob_body/ash_crow_up
+    textures: {"0": {png: item/mob_body/ash_crow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_down:            # ash_crow: soot crow, ash-stepped feather tips, heavy black beak, ember eyes
+    type: model
+    model: mob_body/ash_crow_down
+    textures: {"0": {png: item/mob_body/ash_crow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_atk:            # ash_crow: soot crow, ash-stepped feather tips, heavy black beak, ember eyes
+    type: model
+    model: mob_body/ash_crow_atk
+    textures: {"0": {png: item/mob_body/ash_crow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_scarlet:            # ash_crow_scarlet: soot crow, ash-stepped feather tips, heavy black beak, ember eyes, scarlet head crest
+    type: model
+    model: mob_body/ash_crow_scarlet
+    textures: {"0": {png: item/mob_body/ash_crow_scarlet.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_scarlet_up:            # ash_crow_scarlet: soot crow, ash-stepped feather tips, heavy black beak, ember eyes, scarlet head crest
+    type: model
+    model: mob_body/ash_crow_scarlet_up
+    textures: {"0": {png: item/mob_body/ash_crow_scarlet.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_scarlet_down:            # ash_crow_scarlet: soot crow, ash-stepped feather tips, heavy black beak, ember eyes, scarlet head crest
+    type: model
+    model: mob_body/ash_crow_scarlet_down
+    textures: {"0": {png: item/mob_body/ash_crow_scarlet.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ash_crow_scarlet_atk:            # ash_crow_scarlet: soot crow, ash-stepped feather tips, heavy black beak, ember eyes, scarlet head crest
+    type: model
+    model: mob_body/ash_crow_scarlet_atk
+    textures: {"0": {png: item/mob_body/ash_crow_scarlet.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bog_leech:            # bog leech: flat segmented grey-green leech, two sulphur stripes, toothed front sucker
+    type: model
+    model: mob_body/bog_leech
+    textures: {"0": {png: item/mob_body/bog_leech.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bog_leech_a:            # bog leech: flat segmented grey-green leech, two sulphur stripes, toothed front sucker
+    type: model
+    model: mob_body/bog_leech_a
+    textures: {"0": {png: item/mob_body/bog_leech.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bog_leech_b:            # bog leech: flat segmented grey-green leech, two sulphur stripes, toothed front sucker
+    type: model
+    model: mob_body/bog_leech_b
+    textures: {"0": {png: item/mob_body/bog_leech.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bog_leech_atk:            # bog leech: flat segmented grey-green leech, two sulphur stripes, toothed front sucker
+    type: model
+    model: mob_body/bog_leech_atk
+    textures: {"0": {png: item/mob_body/bog_leech.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_tendril:            # hollow tendril: tall deepslate figure, tentacle arms to the ground, a violet-ringed hole for a face
+    type: model
+    model: mob_body/hollow_tendril
+    textures: {"0": {png: item/mob_body/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_tendril_a:            # hollow tendril: tall deepslate figure, tentacle arms to the ground, a violet-ringed hole for a face
+    type: model
+    model: mob_body/hollow_tendril_a
+    textures: {"0": {png: item/mob_body/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_tendril_b:            # hollow tendril: tall deepslate figure, tentacle arms to the ground, a violet-ringed hole for a face
+    type: model
+    model: mob_body/hollow_tendril_b
+    textures: {"0": {png: item/mob_body/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_tendril_atk:            # hollow tendril: tall deepslate figure, tentacle arms to the ground, a violet-ringed hole for a face
+    type: model
+    model: mob_body/hollow_tendril_atk
+    textures: {"0": {png: item/mob_body/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tendril_mass:            # tendril mass: three hollow figures fused, holes facing three ways, gold ring at the waist
+    type: model
+    model: mob_body/tendril_mass
+    textures: {"0": {png: item/mob_body/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tendril_mass_a:            # tendril mass: three hollow figures fused, holes facing three ways, gold ring at the waist
+    type: model
+    model: mob_body/tendril_mass_a
+    textures: {"0": {png: item/mob_body/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tendril_mass_b:            # tendril mass: three hollow figures fused, holes facing three ways, gold ring at the waist
+    type: model
+    model: mob_body/tendril_mass_b
+    textures: {"0": {png: item/mob_body/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tendril_mass_atk:            # tendril mass: three hollow figures fused, holes facing three ways, gold ring at the waist
+    type: model
+    model: mob_body/tendril_mass_atk
+    textures: {"0": {png: item/mob_body/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/lamp_eater:            # lamp eater: hollow figure, translucent belly with three swallowed miner lamps (one cyan), torn mouth
+    type: model
+    model: mob_body/lamp_eater
+    textures: {"0": {png: item/mob_body/lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/lamp_eater_a:            # lamp eater: hollow figure, translucent belly with three swallowed miner lamps (one cyan), torn mouth
+    type: model
+    model: mob_body/lamp_eater_a
+    textures: {"0": {png: item/mob_body/lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/lamp_eater_b:            # lamp eater: hollow figure, translucent belly with three swallowed miner lamps (one cyan), torn mouth
+    type: model
+    model: mob_body/lamp_eater_b
+    textures: {"0": {png: item/mob_body/lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/lamp_eater_atk:            # lamp eater: hollow figure, translucent belly with three swallowed miner lamps (one cyan), torn mouth
+    type: model
+    model: mob_body/lamp_eater_atk
+    textures: {"0": {png: item/mob_body/lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_crawler:            # hollow crawler: small slate spider on very long high-kneed legs, violet back crack
+    type: model
+    model: mob_body/hollow_crawler
+    textures: {"0": {png: item/mob_body/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_crawler_a:            # hollow crawler: small slate spider on very long high-kneed legs, violet back crack
+    type: model
+    model: mob_body/hollow_crawler_a
+    textures: {"0": {png: item/mob_body/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_crawler_b:            # hollow crawler: small slate spider on very long high-kneed legs, violet back crack
+    type: model
+    model: mob_body/hollow_crawler_b
+    textures: {"0": {png: item/mob_body/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_crawler_atk:            # hollow crawler: small slate spider on very long high-kneed legs, violet back crack
+    type: model
+    model: mob_body/hollow_crawler_atk
+    textures: {"0": {png: item/mob_body/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar:            # hollow_boar: eyeless slate boar, amethyst spine crystals, down-hooked tusks
+    type: model
+    model: mob_body/hollow_boar
+    textures: {"0": {png: item/mob_body/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_a:            # hollow_boar: eyeless slate boar, amethyst spine crystals, down-hooked tusks
+    type: model
+    model: mob_body/hollow_boar_a
+    textures: {"0": {png: item/mob_body/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_b:            # hollow_boar: eyeless slate boar, amethyst spine crystals, down-hooked tusks
+    type: model
+    model: mob_body/hollow_boar_b
+    textures: {"0": {png: item/mob_body/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_atk:            # hollow_boar: eyeless slate boar, amethyst spine crystals, down-hooked tusks
+    type: model
+    model: mob_body/hollow_boar_atk
+    textures: {"0": {png: item/mob_body/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_pale:            # hollow_boar_pale: eyeless slate boar, amethyst spine crystals, down-hooked tusks (hairless white skin)
+    type: model
+    model: mob_body/hollow_boar_pale
+    textures: {"0": {png: item/mob_body/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_pale_a:            # hollow_boar_pale: eyeless slate boar, amethyst spine crystals, down-hooked tusks (hairless white skin)
+    type: model
+    model: mob_body/hollow_boar_pale_a
+    textures: {"0": {png: item/mob_body/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_pale_b:            # hollow_boar_pale: eyeless slate boar, amethyst spine crystals, down-hooked tusks (hairless white skin)
+    type: model
+    model: mob_body/hollow_boar_pale_b
+    textures: {"0": {png: item/mob_body/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hollow_boar_pale_atk:            # hollow_boar_pale: eyeless slate boar, amethyst spine crystals, down-hooked tusks (hairless white skin)
+    type: model
+    model: mob_body/hollow_boar_pale_atk
+    textures: {"0": {png: item/mob_body/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur:            # devourer amur: wide low deepslate back with dripstone and amethyst, heavy forelegs, rear dragging
+    type: model
+    model: mob_body/amur
+    textures: {"0": {png: item/mob_body/amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_a:            # devourer amur: wide low deepslate back with dripstone and amethyst, heavy forelegs, rear dragging
+    type: model
+    model: mob_body/amur_a
+    textures: {"0": {png: item/mob_body/amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_b:            # devourer amur: wide low deepslate back with dripstone and amethyst, heavy forelegs, rear dragging
+    type: model
+    model: mob_body/amur_b
+    textures: {"0": {png: item/mob_body/amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_maw:            # amur maw: round deepslate lip, three rings of bone teeth, violet throat light (open on attack)
+    type: model
+    model: mob_body/amur_maw
+    textures: {"0": {png: item/mob_body/amur_maw.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_maw_open:            # amur maw: round deepslate lip, three rings of bone teeth, violet throat light (open on attack)
+    type: model
+    model: mob_body/amur_maw_open
+    textures: {"0": {png: item/mob_body/amur_maw.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plague_boils:            # plague boils: grey-green lumps on the back, three sulphur pus points
+    type: model
+    model: mob_body/plague_boils
+    textures: {"0": {png: item/mob_body/plague_boils.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plague_boils_pale:            # pale plague boils: washed-out grey-green lumps, pale pus points
+    type: model
+    model: mob_body/plague_boils_pale
+    textures: {"0": {png: item/mob_body/plague_boils_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/toad_mother_boils:            # toad mother boils: large heaped grey-green lumps, sulphur pus
+    type: model
+    model: mob_body/toad_mother_boils
+    textures: {"0": {png: item/mob_body/toad_mother_boils.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/toad_mother_eggs:            # toad mother eggs: translucent green egg mass on the back, dark embryo dots
+    type: model
+    model: mob_body/toad_mother_eggs
+    textures: {"0": {png: item/mob_body/toad_mother_eggs.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/toad_mother_sac:            # toad mother sac: swollen pale vocal sac under the chin, thin branching veins
+    type: model
+    model: mob_body/toad_mother_sac
+    textures: {"0": {png: item/mob_body/toad_mother_sac.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/toad_king_crown:            # toad king crown: lotus leaf crown with a violet ribbon, reed beard
+    type: model
+    model: mob_body/toad_king_crown
+    textures: {"0": {png: item/mob_body/toad_king_crown.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/miner_crystals:            # miner crystals: amethyst clusters growing out of both shoulders, larger on the right
+    type: model
+    model: mob_body/miner_crystals
+    textures: {"0": {png: item/mob_body/miner_crystals.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bogkeeper_helm:            # bogkeeper helm: verdigris bell fragment worn as a helmet, rag-wrapped face, lotus leaf on the lips
+    type: model
+    model: mob_body/bogkeeper_helm
+    textures: {"0": {png: item/mob_body/bogkeeper_helm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mire_hunter_head:            # mire hunter head: woven mangrove-root mask, eye slits, gold earring, heron feather crest
+    type: model
+    model: mob_body/mire_hunter_head
+    textures: {"0": {png: item/mob_body/mire_hunter_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/soot_bell_hood:            # soot bell hood: bell-shaped charred hood down to the shoulders, ember eye slit, rope loop
+    type: model
+    model: mob_body/soot_bell_hood
+    textures: {"0": {png: item/mob_body/soot_bell_hood.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/miner_lamp_helm:            # entranced miner helm: hard hat, lamp glass overgrown with amethyst glowing violet, slack face
+    type: model
+    model: mob_body/miner_lamp_helm
+    textures: {"0": {png: item/mob_body/miner_lamp_helm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/miner_foreman_helm:            # lost foreman helm: hard hat with a brass band, lamp still burning cyan, stubbled face
+    type: model
+    model: mob_body/miner_foreman_helm
+    textures: {"0": {png: item/mob_body/miner_foreman_helm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/abyss_archer_head:            # abyss archer head: soft miner cap with a peak, bare skull, violet light in the sockets
+    type: model
+    model: mob_body/abyss_archer_head
+    textures: {"0": {png: item/mob_body/abyss_archer_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob/bog_hook: {type: handheld, texture: {sprite: item/mob_body/bog_hook}}
+  mob/miner_pick_cracked: {type: handheld, texture: {sprite: item/mob_body/miner_pick_cracked}}
+  mob/void_bow:
+    type: bow
+    texture: {sprite: item/mob_body/void_bow}
+    pulling:
+      - {sprite: item/mob_body/void_bow_pulling_0}
+      - {sprite: item/mob_body/void_bow_pulling_1}
+      - {sprite: item/mob_body/void_bow_pulling_2}

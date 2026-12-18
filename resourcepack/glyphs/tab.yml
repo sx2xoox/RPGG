@@ -1,0 +1,6 @@
+# Tab list header logo (font resona:tab). 96x14, ascent 13: the glyph rises 6 px into the empty first header line
+# so it never touches the tagline below (gg.resona.ui.tab.TabListService.header). Drawn by
+# tools/pack/gen/menus_extra.py (tab_logo).
+font: tab
+glyphs:
+  tab.logo: {gen: tab/logo, ascent: 13}

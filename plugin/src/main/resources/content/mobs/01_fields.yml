@@ -27,6 +27,11 @@ field_bandit:
   codex: humanoid
   equipment:
     main_hand: {material: iron_sword, model: mob/bandit_dagger}
+    head: {material: leather_helmet, dye: "#5c3323", model: mob_body/field_bandit_head}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
   loot: zone_fields_normal
   abilities:
     - {id: lunge, type: charge, cooldown: 12, cast: 0.8, coefficient: 1.3, length: 8, speed: 0.9, range: [4, 9]}
@@ -148,6 +153,11 @@ bandit_captain:
   codex: humanoid
   equipment:
     main_hand: {material: iron_axe, model: mob/bandit_cleaver}
+    head: {material: leather_helmet, dye: "#8e593b", model: mob_body/bandit_captain_head}
+  body:
+    hide_base: false
+    parts:
+      - {model: mob_body/bandit_captain_mantle, at: [0, 1.42, 0], scale: 1}
   loot: zone_fields_elite
   gold: [6, 12]
   abilities:
@@ -194,7 +204,12 @@ bandit_king_bran:
   color: legendary
   equipment:
     main_hand: {material: iron_axe, model: mob/bran_cleaver}
-    head: {material: leather_helmet, dye: "#6b3e2a"}
+    head: {material: leather_helmet, dye: "#6b3e2a", model: mob_body/bran_head}
+  body:
+    hide_base: false
+    plate_lift: 0.5
+    parts:
+      - {model: mob_body/bran_frame, at: [0, 1.1, -0.25], scale: 1}
   loot: zone_fields_boss
   gold: [40, 70]
   spawn_particles: {particle: cloud, count: 30, spread: 1.0, speed: 0.05}

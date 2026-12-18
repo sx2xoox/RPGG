@@ -493,6 +493,11 @@ public final class ItemService {
         equipment.open(player);
     }
 
+    /** Opens the equipment window with a back button (null = close button) at slot 45. */
+    public void openEquipment(Player player, Runnable back) {
+        equipment.open(player, back);
+    }
+
     /** Active equipped gear (weapon only if usable, armor, accessories) of a player. */
     public List<RpgItemView> equipped(Player player) {
         PlayerSession s = plugin.sessions().active(player);

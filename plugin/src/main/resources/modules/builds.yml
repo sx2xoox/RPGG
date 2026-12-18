@@ -1,0 +1,5 @@
+# RESONA 빌드 다양성 모듈 설정(고유 효과·세트 효과·명품·소환체). 설명: docs/modules/diversity_builds.md
+
+summons:
+  # 서버 전체 공명 소환체(장비 효과로 생기는 떠다니는 공격체) 상한. 넘으면 새 소환이 생기지 않는다.
+  max-active: 400

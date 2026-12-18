@@ -237,12 +237,17 @@ public final class EquipmentManager implements StatProvider, Listener {
     }
 
     public void open(Player player) {
+        open(player, null);
+    }
+
+    /** Opens the equipment window; {@code back} (null = close) runs from its slot-45 button. */
+    public void open(Player player, Runnable back) {
         PlayerSession s = plugin.sessions().active(player);
         if (s == null) {
             Messages.send(player, "item.msg.deny_no_character");
             return;
         }
-        new EquipmentMenu(player, this, items).open();
+        new EquipmentMenu(player, this, items, back).open();
     }
 
     /**

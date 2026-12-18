@@ -802,6 +802,67 @@ FESTIVAL_ROD_KEYS = {"a": "gold.5", "A": "gold.3", "x": "gold.2", "l": "parch.4"
                      "p": "parch.5", "P": "parch.3", "j": "steel.3", "g": "gold.4", "G": "gold.3", "c": "gold.1",
                      "h": "mp.2", "H": "mp.1", "t": "hp.2", "T": "hp.1"}
 
+# ====================================================================================== fish trophies
+# A mounted fish on a rounded wooden plaque. The rim and the little name plate are the size tier: bronze = big one
+# (top 20 %), silver = 월척 (top 5 %), gold with a sparkle = record class (top 1 %). Shown in the fishing tab for a
+# species whose best catch reached that tier, so the trophy wall reads at a glance.
+PLAQUE_FISH_BOARD = [
+    "................",
+    "....aaaaaaaa....",
+    "..aaAAAAAAAAbb..",
+    ".aAAwwwwwwwwBBb.",
+    ".aAwWWWWWWWWwBb.",
+    ".aAwWWWWWWWWwBb.",
+    ".aAwWWWWWWWWwBb.",
+    ".aAwWWWWWWWWwBb.",
+    ".aAwWWWWWWWWwBb.",
+    ".aAwWWWWWWWWwBb.",
+    ".aABwwwwwwwwBBb.",
+    "..abBBnnnnBBbb..",
+    "....bbNNNNbb....",
+    "................",
+    "................",
+    "................",
+]
+MOUNTED_FISH = [   # facing left, forked tail; the back catches the light, pale belly
+    "..ddd....",
+    ".FFFFF..T",
+    "FeFFFFFT.",
+    ".hhhhf..T",
+    "..dd.....",
+]
+MOUNTED_FISH_KEYS = {"F": "cyan.3", "f": "cyan.2", "d": "cyan.1", "h": "cyan.4", "T": "cyan.2", "e": "ink.1",
+                     "w": "wood.1", "W": "wood.2"}
+PLAQUE_METAL = {
+    "big": {"a": "bronze.3", "A": "bronze.2", "B": "bronze.1", "b": "bronze.0", "n": "bronze.3", "N": "bronze.1"},
+    "trophy": {"a": "common.2", "A": "steel.3", "B": "steel.2", "b": "steel.1", "n": "common.2", "N": "steel.2"},
+    "record": {"a": "gold.5", "A": "gold.4", "B": "gold.3", "b": "gold.2", "n": "gold.4", "N": "gold.2"},
+}
+
+# ====================================================================================== codex: choice record
+# A sealed sheet with a forked path inked on it: the branch that was taken is solid gold, the other a faded pencil
+# line. Marks the codex pages that only open for one answer of a quest choice (content/codex/lore_choices.yml).
+CHOICE_NOTE = [
+    "................",
+    "................",
+    "..LLLLLLLLLLL...",
+    "..LMMMMMMMMMS...",
+    "..LMGgMMMqqMS...",
+    "..LMggMMMqqMS...",
+    "..LMMMgMqMMMS...",
+    "..LMMMMgMMMMS...",
+    "..LMMMMgMMMMS...",
+    "..LMMMMgMMMMS...",
+    "..LMMMMgMMrrS...",
+    "..LMMMMMMrRhr...",
+    "..SSSSSSSrRRr...",
+    "..........rr....",
+    "................",
+    "................",
+]
+CHOICE_NOTE_KEYS = {"L": "parch.5", "M": "parch.4", "S": "parch.2", "g": "gold.2", "G": "gold.3", "q": "parch.2",
+                    "r": "hp.1", "R": "hp.2", "h": "hp.3"}
+
 
 # ====================================================================================== variants
 CORNERS = [(12, 0), (0, 0), (12, 12), (0, 12)]
@@ -895,6 +956,17 @@ def icons():
         model="gui/activity/tournament_live", noline="c")
     add("gui/fish_unknown", check(overlay(FISH_UNKNOWN, QUESTION, 6, 3), "fu"), FISH_UNKNOWN_KEYS,
         "Fish not caught yet: a stone fish silhouette with a question mark.", model="gui/activity/fish_unknown")
+    for tier, what in (("big", "bronze rim: a big one (top 20 %)"), ("trophy", "silver rim: 월척 (top 5 %)"),
+                       ("record", "gold rim and a sparkle: record class (top 1 %)")):
+        rows = overlay(PLAQUE_FISH_BOARD, MOUNTED_FISH, 3, 4)
+        keys = dict(MOUNTED_FISH_KEYS, **PLAQUE_METAL[tier])
+        noline = ""
+        if tier == "record":
+            rows = overlay(rows, SPARKLE, 12, 0)
+            keys.update({"Z": "gold.4", "z": "holy.2"})
+            noline = "Zz"
+        add(f"gui/fish_plaque_{tier}", check(rows, tier), keys, f"Fish trophy plaque, {what}.", noline,
+            model=f"gui/activity/fish_plaque_{tier}")
 
     for metal, mk in MEDAL_METAL.items():
         add(f"gui/medal_{metal}", MEDAL, dict(MEDAL_RIBBON, **mk),
@@ -952,6 +1024,9 @@ def icons():
         add(f"currency/artisan_seal_{size}", rows, SEAL_KEYS,
             f"Artisan seals ({size} pile): {what}, violet wax pressed with a gold anvil.",
             model=f"currency/artisan_seal_{size}")
+    add("gui/codex_lore_choice", CHOICE_NOTE, CHOICE_NOTE_KEYS,
+        "Codex page left by one quest answer: a sheet with a forked path (taken branch gold, the other faded pencil) "
+        "and a red wax seal.", model="gui/codex/lore_choice")
     add("festival_fishing_rod", FESTIVAL_ROD, FESTIVAL_ROD_KEYS,
         "Festival rod: a gilded rod with a blue cloth grip and a red prize ribbon tied under the reel.", "lj",
         model="activity/festival_fishing_rod", type="handheld_rod")

@@ -53,6 +53,181 @@ items:
     model: mob_body/old_horn_banner
     textures: {"0": {png: item/mob_body/old_horn_banner.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_a:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion_a
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_b:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion_b
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_atk:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion_atk
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk_a:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk_a
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk_b:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk_b
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk_atk:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk_atk
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch_a:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch_a
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch_b:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch_b
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch_atk:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch_atk
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_wraith:            # glass wraith: armless sky-glass torso, cracked face pane with a trapped shadow, shard tails
+    type: model
+    model: mob_body/glass_wraith
+    textures: {"0": {png: item/mob_body/glass_wraith.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_wraith_b:            # glass wraith: armless sky-glass torso, cracked face pane with a trapped shadow, shard tails
+    type: model
+    model: mob_body/glass_wraith_b
+    textures: {"0": {png: item/mob_body/glass_wraith.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_wraith_atk:            # glass wraith: armless sky-glass torso, cracked face pane with a trapped shadow, shard tails
+    type: model
+    model: mob_body/glass_wraith_atk
+    textures: {"0": {png: item/mob_body/glass_wraith.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord:            # wraith lord: glass torso, gold-rimmed pane, fan cape of five mirror shards
+    type: model
+    model: mob_body/wraith_lord
+    textures: {"0": {png: item/mob_body/wraith_lord.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord_b:            # wraith lord: glass torso, gold-rimmed pane, fan cape of five mirror shards
+    type: model
+    model: mob_body/wraith_lord_b
+    textures: {"0": {png: item/mob_body/wraith_lord.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord_atk:            # wraith lord: glass torso, gold-rimmed pane, fan cape of five mirror shards
+    type: model
+    model: mob_body/wraith_lord_atk
+    textures: {"0": {png: item/mob_body/wraith_lord.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_shard:            # wraith lord: two orbiting mirror shards (spinning part)
+    type: model
+    model: mob_body/wraith_shard
+    textures: {"0": {png: item/mob_body/wraith_shard.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_mask:            # sand breeze: cracked laughing brass festival mask with a sand tail
+    type: model
+    model: mob_body/sand_breeze_mask
+    textures: {"0": {png: item/mob_body/sand_breeze_mask.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_mask_b:            # sand breeze: cracked laughing brass festival mask with a sand tail
+    type: model
+    model: mob_body/sand_breeze_mask_b
+    textures: {"0": {png: item/mob_body/sand_breeze_mask.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_mask_atk:            # sand breeze: cracked laughing brass festival mask with a sand tail
+    type: model
+    model: mob_body/sand_breeze_mask_atk
+    textures: {"0": {png: item/mob_body/sand_breeze_mask.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_ring_0:            # sand breeze: sand band ring 0 (spinning part)
+    type: model
+    model: mob_body/sand_breeze_ring_0
+    textures: {"0": {png: item/mob_body/sand_breeze_ring_0.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_ring_1:            # sand breeze: sand band ring 1 (spinning part)
+    type: model
+    model: mob_body/sand_breeze_ring_1
+    textures: {"0": {png: item/mob_body/sand_breeze_ring_1.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_ring_2:            # sand breeze: sand band ring 2 (spinning part)
+    type: model
+    model: mob_body/sand_breeze_ring_2
+    textures: {"0": {png: item/mob_body/sand_breeze_ring_2.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower_a:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower_a
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower_b:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower_b
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower_atk:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower_atk
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rime_wing:            # rime wing: white translucent cloth wings, frost crystal core
+    type: model
+    model: mob_body/rime_wing
+    textures: {"0": {png: item/mob_body/rime_wing.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rime_wing_up:            # rime wing: white translucent cloth wings, frost crystal core
+    type: model
+    model: mob_body/rime_wing_up
+    textures: {"0": {png: item/mob_body/rime_wing.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rime_wing_down:            # rime wing: white translucent cloth wings, frost crystal core
+    type: model
+    model: mob_body/rime_wing_down
+    textures: {"0": {png: item/mob_body/rime_wing.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/isera_cape:            # Mirror Queen Isera: fan of mirror shards over a silk back panel
+    type: model
+    model: mob_body/isera_cape
+    textures: {"0": {png: item/mob_body/isera_cape.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/isera_skirt:            # Mirror Queen Isera: wide white silk skirt with a gold belt
+    type: model
+    model: mob_body/isera_skirt
+    textures: {"0": {png: item/mob_body/isera_skirt.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/isera_head:            # Mirror Queen Isera: mirror-shard crown, silk veil, half mirror mask
+    type: model
+    model: mob_body/isera_head
+    textures: {"0": {png: item/mob_body/isera_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/sand_wrap_hood:
     type: model
     model: mob_body/sand_wrap_hood
@@ -88,3 +263,4 @@ items:
   mob/empty_waterskin: {type: handheld, texture: {sprite: item/mob_body/empty_waterskin}}
   mob/frozen_hymnal: {type: handheld, texture: {sprite: item/mob_body/frozen_hymnal}}
   mob/pilgrim_staff: {type: handheld, texture: {sprite: item/mob_body/pilgrim_staff}}
+  mob/isera_scepter: {type: handheld, texture: {sprite: item/mob_body/isera_scepter}}

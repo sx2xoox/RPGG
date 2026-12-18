@@ -30,13 +30,17 @@ final class MireKit {
     /** Deck block height of Ember Ferry's walks and house floors (stand at 68; four clear above the lagoon). */
     static final int DECK = 67;
 
-    static final String WOOD = "MANGROVE";
+    static final String WOOD = "SPRUCE";
     static final String POST = "DARK_OAK_LOG";
     static final String BEAM = "STRIPPED_DARK_OAK_LOG";
 
+    /**
+     * Ferry walks: grey-brown spruce boards with dark oak patches (rain-dark, never the pink of fresh mangrove, which
+     * reads salmon in the ash fog), dark oak edge beams and rails; mangrove survives only in the piles' root flares.
+     */
     static final Stilts.Style DECKS = new Stilts.Style(
-            new Mat[]{Mat.of("SPRUCE_PLANKS"), Mat.of("DARK_OAK_PLANKS"), Mat.of("MANGROVE_PLANKS")},
-            "STRIPPED_MANGROVE_LOG", "DARK_OAK_LOG", "MANGROVE_FENCE", "STRIPPED_DARK_OAK_LOG", "OCHRE_FROGLIGHT", true);
+            new Mat[]{Mat.of("SPRUCE_PLANKS"), Mat.of("SPRUCE_PLANKS"), Mat.of("DARK_OAK_PLANKS")},
+            "DARK_OAK_LOG", "DARK_OAK_LOG", "DARK_OAK_FENCE", "STRIPPED_DARK_OAK_LOG", "OCHRE_FROGLIGHT", true);
 
     static final House.Trim TRIM = new House.Trim(WOOD,
             new String[]{"MUD_BRICKS", "PACKED_MUD", "MUD_BRICKS", "TUFF_BRICKS", "MUD_BRICKS"}, "STRIPPED_MANGROVE_WOOD", "LANTERN",
@@ -45,8 +49,8 @@ final class MireKit {
 
     /** Charred shingles: dark oak at the eaves (rain-black), mangrove toward the ridge, a stripped dark oak ridge. */
     static Roofs.Cover shingle(long salt) {
-        Mat[] ramp = {Mat.of("DARK_OAK_PLANKS"), Mat.of("DARK_OAK_PLANKS"), Mat.of("MANGROVE_PLANKS")};
-        return new Roofs.Cover(ramp[0], BlockSpec.of("STRIPPED_DARK_OAK_LOG", "axis=y"), null, Mat.of("MUD_BRICKS"), false, ramp, salt);
+        Mat[] ramp = {Mat.of("DARK_OAK_PLANKS"), Mat.of("DARK_OAK_PLANKS"), Mat.of("SPRUCE_PLANKS")};
+        return new Roofs.Cover(ramp[0], BlockSpec.of("STRIPPED_MANGROVE_LOG", "axis=y"), null, Mat.of("MUD_BRICKS"), false, ramp, salt);
     }
 
     /** Mud-tile roof: mud bricks, darker deepslate tiles at the drip edge where the ash runs off. */
@@ -55,10 +59,13 @@ final class MireKit {
         return new Roofs.Cover(ramp[1], BlockSpec.of("PACKED_MUD"), null, Mat.of("PACKED_MUD"), false, ramp, salt);
     }
 
-    /** Mangrove board roof with a dark oak drip course. */
+    /**
+     * Sod roof: turf and moss-grown stone over a dark oak drip course, a moss ridge — the bog grows over everything the
+     * ferrymen leave alone for a season (the green tops read against the ash-grey fog from the lagoon).
+     */
     static Roofs.Cover mangrove(long salt) {
-        Mat[] ramp = {Mat.of("DARK_OAK_PLANKS"), Mat.of("MANGROVE_PLANKS"), Mat.of("MANGROVE_PLANKS"), Mat.of("MANGROVE_PLANKS")};
-        return new Roofs.Cover(ramp[1], BlockSpec.of("STRIPPED_MANGROVE_LOG", "axis=y"), null, Mat.of("DARK_OAK_PLANKS"), false, ramp, salt);
+        Mat[] ramp = {Mat.of("DARK_OAK_PLANKS"), Mat.of("MOSSY_COBBLESTONE"), Mat.of("MOSSY_COBBLESTONE"), Mat.of("MOSSY_STONE_BRICKS")};
+        return new Roofs.Cover(ramp[1], BlockSpec.of("MOSS_BLOCK"), null, Mat.of("DARK_OAK_PLANKS"), false, ramp, salt);
     }
 
     /** Mud-brick lane: brick flags in packed mud, a ragged muddy fringe. */

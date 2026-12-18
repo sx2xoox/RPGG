@@ -23,6 +23,24 @@ nameplate:
   height: 0.22
   # 단계 경계에서 표시가 깜박이지 않도록 경계를 양쪽으로 넓히는 거리(블록).
   hysteresis: 0.5
+  # 머리에 쓴 것이 있으면 이름표 판과 퀘스트 표식을 이만큼 더 올린다(블록). 모자 꼭대기가 height 보다 높고, 챙이 눈높이에서
+  # 판 아래 끝을 가린다. 쓴 것의 id(모델 npc/<모자>, 아이템 id, 재료 이름)로 먼저 찾고 없으면 종류(model·item·material).
+  head-lift:
+    model: 0.14
+    item: 0.16
+    material: 0.08
+    npc/straw_hat: 0.2
+    npc/straw_hat_indigo: 0.2
+    npc/reed_hat: 0.2
+    npc/reed_hat_ribbon: 0.2
+    npc/fur_cap: 0.18
+    npc/scout_helm_tundra: 0.14
+    npc/sailor_cap: 0.1
+    npc/miner_helmet: 0.1
+    npc/drover_hood: 0.06
+    npc/head_wrap: 0.06
+    npc/head_wrap_indigo: 0.06
+    npc/work_goggles: 0
   # 거리 단계(docs/modules/npc_presentation.md §4.3, §4.4). to = 단계가 끝나는 거리, scale = 판 배율(0 = 판 없음),
   # marker = 퀘스트 표식 배율, gap = 판 위 끝(판이 없으면 높이 기준)과 표식 사이 간격.
   # A·B 이름 + 역할, C 아이콘 + 이름, D 이름, E 표식만.

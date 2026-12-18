@@ -143,6 +143,9 @@ public final class ProgressionListener implements Listener {
             }
         }
         pg.refresh(s);
+        // new points open nodes: repaint a constellation window that is already open (admin grants arrive while
+        // it is up; otherwise it kept the old dim nodes until the next click)
+        if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof gg.resona.progression.ui.ConstellationMenu m) m.refresh();
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

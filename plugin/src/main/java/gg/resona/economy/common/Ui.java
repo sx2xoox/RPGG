@@ -127,6 +127,18 @@ public final class Ui {
         return icon(model, fallback, name, lore, false);
     }
 
+    /**
+     * Slot-45 button of the economy windows: "back" (runs {@code back}, e.g. reopens the hub the window came from) or
+     * "close" when there is nowhere to return to.
+     */
+    public static gg.resona.ui.menu.Button closeOrBack(Player viewer, Runnable back) {
+        if (back == null) {
+            return gg.resona.ui.menu.Button.of(icon("gui/close", Material.BARRIER, line("economy.ui.close"), List.of()),
+                    ctx -> viewer.closeInventory());
+        }
+        return gg.resona.ui.menu.Button.of(icon("gui/back", Material.ARROW, line("economy.ui.back"), List.of()), ctx -> back.run());
+    }
+
     /** First model of {@code models} present in the pack, or the vanilla fallback. */
     public static ItemStack icon(List<String> models, Material fallback, Component name, List<Component> lore, boolean glint) {
         for (String m : models) if (indexed && Ui.models.contains(m)) return icon(m, fallback, name, lore, glint);

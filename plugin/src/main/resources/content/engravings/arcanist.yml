@@ -1,0 +1,399 @@
+# 비전학자 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
+
+fireball_frost:
+  skill: fireball
+  kind: element
+  tier: 1
+  name: 서리 불씨
+  description: [불 대신 냉기로 터진다. 화상 대신 냉기가 쌓인다.]
+  changes: {element: frost, statuses: {burn: chill}}
+
+fireball_embers:
+  skill: fireball
+  kind: form
+  tier: 2
+  name: 잔불
+  description: [터진 자리에 4초 동안 불길이 남아 1초마다 주변을 태운다.]
+  changes:
+    form: {type: zone, radius: 2.5, duration: 4, interval: 20, power: 0.22, limit: 1}
+
+fireball_split:
+  skill: fireball
+  kind: form
+  tier: 3
+  name: 세 갈래 불덩이
+  description: [불덩이 세 개를 부채꼴로 날린다. 하나하나의 위력은 낮아진다.]
+  changes:
+    form: {type: volley, count: 2, spread: 16, power: 0.55}
+
+frost_lance_storm:
+  skill: frost_lance
+  kind: element
+  tier: 1
+  name: 벼락 창
+  description: [얼음 대신 번개를 던진다. 냉기 대신 감전이 쌓인다.]
+  changes: {element: lightning, statuses: {chill: shock}}
+
+frost_lance_through:
+  skill: frost_lance
+  kind: form
+  tier: 2
+  name: 끝없는 창
+  description: [몇 명이든 끝까지 꿰뚫는다. 위력은 조금 낮아진다.]
+  changes:
+    form: {type: pierce, pierce: -1, power: 0.85}
+
+frost_lance_shards:
+  skill: frost_lance
+  kind: form
+  tier: 3
+  name: 얼음 파편
+  description: [맞은 자리에서 1초 뒤 얼음이 한 번 더 깨져 주변을 벤다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 2, power: 0.45}
+
+chain_lightning_fire:
+  skill: chain_lightning
+  kind: element
+  tier: 1
+  name: 불꽃 사슬
+  description: [번개 대신 불꽃이 옮겨붙는다. 감전 대신 화상을 남긴다.]
+  changes: {element: fire, statuses: {shock: burn}}
+
+chain_lightning_orb:
+  skill: chain_lightning
+  kind: form
+  tier: 2
+  name: 번개 구슬
+  description: [번개를 구슬로 뭉쳐 조준한 방향으로 날린다. 처음 맞은 적에서 사슬이 퍼진다.]
+  changes:
+    form: {type: projectile, speed: 1.2, distance: 22}
+
+chain_lightning_return:
+  skill: chain_lightning
+  kind: extra
+  tier: 3
+  name: 되돌아오는 번개
+  description: [튀어 다닌 번개 일부가 돌아와 공명력을 4% 채운다.]
+  changes:
+    add:
+      - {type: mana, target: self, percent: 0.04}
+
+blink_frost:
+  skill: blink
+  kind: extra
+  tier: 1
+  name: 서리 발자국
+  description: [도착한 자리 주변의 적에게 냉기 피해를 주고 냉기를 남긴다.]
+  changes:
+    add:
+      - {type: damage, area: {radius: 3, at: caster}, coefficient: {base: 0.5, per_rank: 0.05}, element: frost, hit: {particle: snowflake, count: 6}}
+      - {type: status, area: {radius: 3, at: caster}, effect: chill, duration: 3}
+      - {type: particles, particle: snowflake, shape: ring, radius: 3, points: 24, at: caster, y: 0.2}
+
+blink_wake:
+  skill: blink
+  kind: extra
+  tier: 2
+  name: 떠난 자리
+  description: [사라지는 자리에서 마력이 터져 주변의 적을 밀어낸다.]
+  changes:
+    add_on_cast:
+      - {type: damage, area: {radius: 2.5, at: caster}, coefficient: {base: 0.6, per_rank: 0.06}, element: void, hit: {particle: reverse_portal, count: 6}}
+      - {type: knockback, area: {radius: 2.5, at: caster}, strength: 0.9, vertical: 0.3}
+      - {type: particles, particle: reverse_portal, shape: sphere, radius: 1.4, points: 24, at: caster, y: 0.8}
+
+blink_short:
+  skill: blink
+  kind: extra
+  tier: 3
+  name: 잦은 걸음
+  description: [재사용 대기 시간이 40% 줄어드는 대신 공명력을 1.5배 쓴다.]
+  changes: {cooldown: 0.6, cost: 1.5}
+
+arcane_burst_holy:
+  skill: arcane_burst
+  kind: element
+  tier: 1
+  name: 맑은 폭발
+  description: [공허 대신 신성한 빛으로 터진다.]
+  changes: {element: holy}
+
+arcane_burst_twice:
+  skill: arcane_burst
+  kind: form
+  tier: 2
+  name: 두 번 울림
+  description: [0.75초 뒤 같은 자리에서 한 번 더 터진다. 두 번째는 위력이 낮다.]
+  changes:
+    form: {type: echo, delay: 15, radius: 3.5, power: 0.55}
+
+arcane_burst_ward:
+  skill: arcane_burst
+  kind: extra
+  tier: 3
+  name: 마력 갑옷
+  description: [터뜨린 뒤 최대 생명력의 6%만큼 보호막을 5초 동안 두른다.]
+  changes:
+    add:
+      - {type: shield, target: self, percent: 0.06, duration: 5}
+
+time_warp_frost:
+  skill: time_warp
+  kind: element
+  tier: 1
+  name: 언 시계
+  description: [왜곡장이 공허 대신 냉기로 적을 깎는다.]
+  changes: {element: frost}
+
+time_warp_drag:
+  skill: time_warp
+  kind: extra
+  tier: 2
+  name: 늘어진 초침
+  description: [왜곡장에 처음 닿은 적이 6초 동안 약해진다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 4}, effect: weaken, duration: 6}
+
+time_warp_here:
+  skill: time_warp
+  kind: form
+  tier: 3
+  name: 발밑 왜곡
+  description: [조준하지 않고 자기 발밑에 왜곡장을 펼친다.]
+  changes:
+    form: {type: nova, radius: 4}
+
+meteor_hail:
+  skill: meteor
+  kind: element
+  tier: 1
+  name: 우박
+  description: [불덩이 대신 얼음덩이가 떨어진다. 화상 대신 냉기를 남긴다.]
+  changes: {element: frost, statuses: {burn: chill}}
+
+meteor_black:
+  skill: meteor
+  kind: element
+  tier: 2
+  name: 검은 별
+  description: [공허의 돌이 떨어진다. 화상 대신 맞은 적을 약하게 만든다.]
+  changes: {element: void, statuses: {burn: weaken}}
+
+meteor_second:
+  skill: meteor
+  kind: form
+  tier: 3
+  name: 뒤따르는 별
+  description: [1.5초 뒤 같은 자리에 작은 운석이 하나 더 떨어진다.]
+  changes:
+    form: {type: echo, delay: 30, radius: 3.5, power: 0.5}
+
+resonance_beam_heat:
+  skill: resonance_beam
+  kind: element
+  tier: 1
+  name: 열선
+  description: [광선이 공허 대신 불로 태운다.]
+  changes: {element: fire}
+
+resonance_beam_cold:
+  skill: resonance_beam
+  kind: extra
+  tier: 2
+  name: 식은 광선
+  description: [광선에 닿은 적이 냉기에 젖어 느려진다.]
+  changes:
+    add:
+      - {type: status, area: {shape: line, length: 16, width: 1.6, at: caster}, effect: chill, duration: 2}
+
+resonance_beam_focus:
+  skill: resonance_beam
+  kind: extra
+  tier: 3
+  name: 집속
+  description: [위력이 25% 오르는 대신 공명력을 1.4배 쓴다.]
+  changes: {power: 1.25, cost: 1.4}
+
+flame_wave_frost:
+  skill: flame_wave
+  kind: element
+  tier: 1
+  name: 서리 물결
+  description: [불길 대신 냉기가 밀려간다. 화상 대신 냉기를 남긴다.]
+  changes: {element: frost, statuses: {burn: chill}}
+
+flame_wave_backwash:
+  skill: flame_wave
+  kind: form
+  tier: 2
+  name: 되밀려오는 불길
+  description: [1초 뒤 같은 자리를 불길이 한 번 더 휩쓴다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 3, power: 0.5}
+
+flame_wave_ring:
+  skill: flame_wave
+  kind: form
+  tier: 3
+  name: 불꽃 고리
+  description: [앞으로 보내지 않고 자기 둘레로 불길을 퍼뜨린다.]
+  changes:
+    form: {type: nova, radius: 5, power: 0.9}
+
+glacial_spike_storm:
+  skill: glacial_spike
+  kind: element
+  tier: 1
+  name: 벼락 송곳
+  description: [얼음 대신 번개가 솟는다. 냉기 대신 감전이 쌓인다.]
+  changes: {element: lightning, statuses: {chill: shock}}
+
+glacial_spike_field:
+  skill: glacial_spike
+  kind: form
+  tier: 2
+  name: 얼음밭
+  description: [송곳이 솟은 자리가 4초 동안 얼어 밟는 적을 깎는다.]
+  changes:
+    form: {type: zone, radius: 3, duration: 4, interval: 20, power: 0.2, limit: 1}
+
+glacial_spike_lock:
+  skill: glacial_spike
+  kind: extra
+  tier: 3
+  name: 박힌 송곳
+  description: [맞은 적이 35% 확률로 1초 동안 얼어붙는다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 2.5}, effect: freeze, duration: 1, chance: 0.35}
+
+storm_call_fire:
+  skill: storm_call
+  kind: element
+  tier: 1
+  name: 불폭풍
+  description: [번개 대신 불비가 쏟아진다. 감전 대신 화상을 남긴다.]
+  changes: {element: fire, statuses: {shock: burn}}
+
+storm_call_snow:
+  skill: storm_call
+  kind: element
+  tier: 2
+  name: 눈보라
+  description: [번개 대신 눈보라가 몰아친다. 감전 대신 냉기를 남긴다.]
+  changes: {element: frost, statuses: {shock: chill}}
+
+storm_call_eye:
+  skill: storm_call
+  kind: form
+  tier: 3
+  name: 폭풍의 눈
+  description: [폭풍을 자기 둘레에 부른다. 조준이 필요 없다.]
+  changes:
+    form: {type: nova, radius: 4.5}
+
+temporal_lance_dawn:
+  skill: temporal_lance
+  kind: element
+  tier: 1
+  name: 새벽 바늘
+  description: [공허 대신 신성한 빛으로 꿰뚫는다.]
+  changes: {element: holy}
+
+temporal_lance_through:
+  skill: temporal_lance
+  kind: form
+  tier: 2
+  name: 꿰뚫는 초침
+  description: [적을 세 명까지 꿰뚫는다. 위력은 조금 낮아진다.]
+  changes:
+    form: {type: pierce, pierce: 3, power: 0.8}
+
+temporal_lance_hands:
+  skill: temporal_lance
+  kind: form
+  tier: 3
+  name: 시침과 분침
+  description: [바늘 두 개를 나란히 날린다. 하나하나의 위력은 낮아진다.]
+  changes:
+    form: {type: volley, count: 1, spread: 10, power: 0.65}
+
+accelerate_spill:
+  skill: accelerate
+  kind: extra
+  tier: 1
+  name: 넘치는 가속
+  description: [주변 아군에게도 2초 동안 신속을 건다.]
+  changes:
+    add:
+      - {type: status, area: {radius: 6, at: caster, include_self: false}, who: allies, effect: haste, duration: 2}
+
+accelerate_overdrive:
+  skill: accelerate
+  kind: extra
+  tier: 2
+  name: 과열
+  description: [재사용 대기 시간이 25% 줄어드는 대신 공명력을 채우지 못한다.]
+  changes:
+    replace:
+      - {type: status, target: self, effect: haste, duration: 6}
+      - {type: status, target: self, effect: empower, duration: 6}
+      - {type: particles, particle: reverse_portal, shape: spiral, radius: 0.8, points: 30, at: caster, y: 0.2}
+      - {type: sound, sound: block.beacon.power_select, volume: 0.6, pitch: 1.8, at: caster}
+    cooldown: 0.75
+
+accelerate_guard:
+  skill: accelerate
+  kind: extra
+  tier: 3
+  name: 멈춘 순간
+  description: [가속하는 순간 최대 생명력의 8%만큼 보호막을 두른다.]
+  changes:
+    add:
+      - {type: shield, target: self, percent: 0.08, duration: 4}
+
+time_collapse_fire:
+  skill: time_collapse
+  kind: element
+  tier: 1
+  name: 타 버린 시간
+  description: [공허 대신 불로 무너진다.]
+  changes: {element: fire}
+
+time_collapse_chain:
+  skill: time_collapse
+  kind: form
+  tier: 2
+  name: 옮아가는 붕괴
+  description: [무너진 시간이 가까운 적 둘에게 옮아간다. 옮을 때마다 위력이 줄어든다.]
+  changes:
+    form: {type: chain, jumps: 2, range: 6, falloff: 0.7}
+
+time_collapse_late:
+  skill: time_collapse
+  kind: form
+  tier: 3
+  name: 늦게 오는 종소리
+  description: [2초 뒤 같은 자리가 한 번 더 무너진다.]
+  changes:
+    form: {type: echo, delay: 40, radius: 3, power: 0.6}
+
+singularity_light:
+  skill: singularity
+  kind: element
+  tier: 3
+  name: 흰 구멍
+  description: [공허 대신 빛을 빨아들였다가 터뜨린다.]
+  changes: {element: holy}
+
+singularity_here:
+  skill: singularity
+  kind: form
+  tier: 4
+  name: 품 안의 별
+  description: [특이점을 자기 발밑에 연다. 위력은 조금 낮아진다.]
+  changes:
+    form: {type: nova, radius: 5, power: 0.85}

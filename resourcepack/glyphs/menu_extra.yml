@@ -1,0 +1,13 @@
+# Menu backgrounds added in the missing-art pass (font resona:menu_extra, whole 6-row chest GUI, ascent 13 like
+# menu.yml). Drawn by tools/pack/gen/menus_extra.py; slot positions follow the named Java menus. A separate font
+# keeps the code points of the shared menu font unchanged.
+font: menu_extra
+defaults: {ascent: 13}
+glyphs:
+  menu.bg.party_finder: {gen: menu_extra/party_finder}
+  menu.bg.guild_bank: {gen: menu_extra/guild_bank}
+  menu.bg.guild_progress: {gen: menu_extra/guild_progress}
+  menu.bg.guild_log: {gen: menu_extra/guild_log}
+  menu.bg.profession_mastery: {gen: menu_extra/profession_mastery}
+  menu.bg.rift: {gen: menu_extra/rift}
+  menu.bg.rift_leaderboard: {gen: menu_extra/rift_leaderboard}

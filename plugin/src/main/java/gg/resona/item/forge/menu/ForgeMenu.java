@@ -302,7 +302,8 @@ abstract class ForgeMenu extends Menu implements ForgeMenus.Marker {
         if (!l.isEmpty()) l.add(Component.empty());
         l.add(Ui.line("item.forge.execute.blocked"));
         for (Component b : blockers) l.add(Ui.line("item.forge.execute.blocker", Text.ph("reason", b)));
-        set(EXECUTE, Button.of(Ui.button("gui/cancel", Material.RED_STAINED_GLASS_PANE, name, l), ctx -> {
+        // same anvil-confirm button, greyed: a red X here read as "cancel" (ART §17.9 / uiux critique 3)
+        set(EXECUTE, Button.of(gg.resona.ui.menu.IconState.dim(Ui.button("gui/confirm", Material.RED_STAINED_GLASS_PANE, name, l)), ctx -> {
             Messages.send(viewer, "item.forge.msg.refused", Text.ph("reason", blockers.getFirst()));
             ForgeFx.deny(viewer);
         }));
@@ -310,8 +311,8 @@ abstract class ForgeMenu extends Menu implements ForgeMenus.Marker {
 
     /** Slot 40 while nothing can be done yet (no item chosen): a hint, not an error. */
     protected void renderIdleExecute(String hintKey) {
-        set(EXECUTE, Button.display(Ui.button("gui/cancel", Material.GRAY_STAINED_GLASS_PANE, Ui.line("item.forge.execute.idle"),
-                Ui.lines(hintKey))));
+        set(EXECUTE, Button.display(gg.resona.ui.menu.IconState.dim(Ui.button("gui/confirm", Material.GRAY_STAINED_GLASS_PANE,
+                Ui.line("item.forge.execute.idle"), Ui.lines(hintKey)))));
     }
 
     protected boolean stillOpen() {

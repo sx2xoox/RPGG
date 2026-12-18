@@ -5299,6 +5299,13 @@
       "height": 9,
       "ascent": 8
     },
+    "icon.ui.party_leader": {
+      "font": "resona:icons_extra",
+      "char": "\ue000",
+      "width": 10,
+      "height": 8,
+      "ascent": 7
+    },
     "icon.ui.quest_available": {
       "font": "resona:icons",
       "char": "\ue0c2",
@@ -5607,6 +5614,27 @@
       "height": 221,
       "ascent": 13
     },
+    "menu.bg.guild_bank": {
+      "font": "resona:menu_extra",
+      "char": "\ue000",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.guild_log": {
+      "font": "resona:menu_extra",
+      "char": "\ue001",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.guild_progress": {
+      "font": "resona:menu_extra",
+      "char": "\ue002",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
     "menu.bg.journal": {
       "font": "resona:menu",
       "char": "\ue016",
@@ -5642,6 +5670,20 @@
       "height": 221,
       "ascent": 13
     },
+    "menu.bg.party_finder": {
+      "font": "resona:menu_extra",
+      "char": "\ue003",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.profession_mastery": {
+      "font": "resona:menu_extra",
+      "char": "\ue004",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
     "menu.bg.professions": {
       "font": "resona:menu",
       "char": "\ue01b",
@@ -5652,6 +5694,20 @@
     "menu.bg.reputation": {
       "font": "resona:menu",
       "char": "\ue01c",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.rift": {
+      "font": "resona:menu_extra",
+      "char": "\ue005",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.rift_leaderboard": {
+      "font": "resona:menu_extra",
+      "char": "\ue006",
       "width": 177,
       "height": 221,
       "ascent": 13
@@ -9449,6 +9505,13 @@
       "width": 53,
       "height": 105,
       "ascent": -6
+    },
+    "tab.logo": {
+      "font": "resona:tab",
+      "char": "\ue000",
+      "width": 79,
+      "height": 14,
+      "ascent": 13
     }
   }
 }

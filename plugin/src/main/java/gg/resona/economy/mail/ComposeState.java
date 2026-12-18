@@ -21,6 +21,17 @@ public final class ComposeState {
     private long gold;
     private String message = "";
     private final List<Pick> attachments = new ArrayList<>();
+    /** Where the mailbox returns to after composing (the hub), null = nowhere. */
+    private Runnable back;
+
+    public Runnable back() {
+        return back;
+    }
+
+    public ComposeState back(Runnable back) {
+        this.back = back;
+        return this;
+    }
 
     public UUID recipient() {
         return recipient;

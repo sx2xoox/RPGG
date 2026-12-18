@@ -343,22 +343,26 @@ public final class CodexMenu extends ProgressionMenu {
         LoreDef.Category only = loreCategory >= 0 && loreCategory < cats.length ? cats[loreCategory] : null;
         for (LoreDef l : pg.ctx().content().lore()) {
             if (only != null && l.category() != only) continue;
+            // a page that only one answer of a quest choice opens (unlocks with eq, docs/modules/diversity_activities.md §1)
+            boolean choice = l.unlocks().stream().anyMatch(u -> u.eq() > 0);
             if (!c.loreUnlocked(s, l.id())) {
                 out.add(Button.display(Ui.icon("gui/codex/unknown", Material.GRAY_DYE, Messages.item("progression.codex.unknown"),
-                        List.of(Messages.item("progression.codex.lore.locked", Text.ph("category", Messages.get("progression.codex.lore_category." + l.category().id())))))));
+                        List.of(Messages.item(choice ? "progression.codex.lore.locked_choice" : "progression.codex.lore.locked",
+                                Text.ph("category", Messages.get("progression.codex.lore_category." + l.category().id())))))));
                 continue;
             }
             boolean fresh = !c.loreRead(s, l.id());
             List<Component> lore = new ArrayList<>();
             lore.add(Messages.item("progression.codex.lore.header", Text.ph("category", Messages.get("progression.codex.lore_category." + l.category().id()))));
             if (l.source() != null && !l.source().isEmpty()) lore.add(Messages.item("progression.codex.lore.source", Text.ph("source", Text.mm(l.source()))));
+            if (choice) lore.add(Messages.item("progression.codex.lore.choice"));
             lore.add(Component.empty());
             String first = l.text().isEmpty() ? "" : Text.plain(Text.mm(l.text().getFirst()));
             if (!first.isEmpty()) lore.addAll(Ui.content(List.of(first.length() > 60 ? first.substring(0, 58) + "…" : first), "muted"));
             lore.add(Component.empty());
             lore.add(Messages.item("progression.codex.lore.read_hint"));
             Component name = Messages.item(fresh ? "progression.codex.lore.name_new" : "progression.codex.lore.name", Text.ph("title", Text.mm(l.title())));
-            out.add(Button.of(Ui.icon("gui/codex/lore_" + l.category().id(), fresh ? Material.WRITABLE_BOOK : Material.BOOK, name, lore, fresh), ctx -> {
+            out.add(Button.of(Ui.icon(choice ? "gui/codex/lore_choice" : "gui/codex/lore_" + l.category().id(), fresh ? Material.WRITABLE_BOOK : Material.BOOK, name, lore, fresh), ctx -> {
                 PlayerSession now = pg.ctx().session(viewer);
                 if (now == null) return;
                 c.markRead(now, l.id());

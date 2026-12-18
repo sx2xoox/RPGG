@@ -10,6 +10,12 @@ hush_zealot:
   codex: cultist
   equipment:
     main_hand: {material: iron_axe, model: mob/hush_axe}
+    head: {material: paper, model: mob_body/zealot_hood}
+  body:
+    hide_base: false
+    plate_lift: 0.25
+    parts:
+      - {model: mob_body/zealot_robe, at: [0, 0.46875, 0], scale: 0.9375}
   weakness: holy
   loot: zone_belfry_normal
   abilities:
@@ -25,6 +31,13 @@ hush_cantor:
   damage: 1.2
   attack: {style: caster, element: void, range: 13, interval: 1.9, model: mob/orb_void}
   codex: cultist
+  equipment:
+    head: {material: paper, model: mob_body/cantor_mask}
+  body:
+    hide_base: false
+    plate_lift: 0.15
+    parts:
+      - {model: mob_body/cantor_robe, at: [0, 0.46875, 0], scale: 0.9375}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_belfry_normal
@@ -41,6 +54,13 @@ bell_ember:
   damage: 1.2
   attack: {style: caster, element: fire, range: 12, interval: 2.0, model: mob/orb_fire}
   codex: elemental
+  body:
+    hide_base: true
+    shadow: 0.4
+    bob: 0.08
+    parts:
+      - {model: mob_body/bell_ember, at: [0, 1.05, 0], scale: 1.0, walk: [mob_body/bell_ember, mob_body/bell_ember_b], attack: mob_body/bell_ember_atk}
+      - {model: mob_body/bell_ember_shard, at: [0, 1.05, 0], scale: 1.0, spin: 120}
   resist: {fire: 0.3}
   weakness: frost
   loot: zone_belfry_normal
@@ -58,6 +78,10 @@ hush_executioner:
   codex: cultist
   equipment:
     main_hand: {material: golden_axe, model: mob/executioner_axe}
+    head: {material: paper, model: mob_body/executioner_hood}
+    chest: {material: leather_chestplate, asset: mob_hush_executioner}
+    legs: {material: leather_leggings, asset: mob_hush_executioner}
+    feet: {material: leather_boots, asset: mob_hush_executioner}
   weakness: holy
   loot: zone_belfry_normal
   abilities:
@@ -74,6 +98,12 @@ belfry_gargoyle:
   scale: 1.6
   aggro: 20
   codex: construct
+  body:
+    hide_base: true
+    pitch: true
+    shadow: 0.6
+    parts:
+      - {model: mob_body/gargoyle, at: [0, 0.4, 0], scale: 1.0, walk: [mob_body/gargoyle, mob_body/gargoyle_up, mob_body/gargoyle, mob_body/gargoyle_down], attack: mob_body/gargoyle_atk}
   resist: {physical: 0.85}
   loot: zone_belfry_normal
   lore:
@@ -90,6 +120,13 @@ hush_crossbowman:
   codex: cultist
   equipment:
     main_hand: crossbow
+    head: {material: paper, model: mob_body/hush_kettle_hat}
+  body:
+    hide_base: false
+    plate_lift: 0.3
+    parts:
+      - {model: mob_body/hush_tunic, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/hush_quiver, at: [-0.05, 1.1, -0.3], scale: 1}
   loot: zone_belfry_normal
   abilities:
     - {id: bolt_rain, type: projectile_volley, projectile: arrow, count: 4, spread: 30, speed: 1.6, cooldown: 11, cast: 1.0, coefficient: 0.8, range: [6, 24]}
@@ -105,6 +142,11 @@ hush_echo:
   scale: 1.2
   aggro: 16
   codex: spirit
+  body:
+    hide_base: true
+    bob: 0.1
+    parts:
+      - {model: mob_body/hush_echo, at: [0, 0.5, 0], scale: 0.9, walk: [mob_body/hush_echo, mob_body/hush_echo_b]}
   resist: {void: 0.5}
   weakness: holy
   aura: {particle: soul, count: 1, spread: 0.3, speed: 0.01}
@@ -126,7 +168,10 @@ hush_vanguard:
   codex: cultist
   equipment:
     main_hand: {material: netherite_axe, model: mob/hush_halberd}
-    head: netherite_helmet
+    head: {material: paper, model: mob_body/vanguard_helm}
+    chest: {material: netherite_chestplate, asset: mob_hush_vanguard}
+    legs: {material: netherite_leggings, asset: mob_hush_vanguard}
+    feet: {material: netherite_boots, asset: mob_hush_vanguard}
   weakness: holy
   loot: zone_belfry_elite
   gold: [90, 150]
@@ -146,6 +191,14 @@ grand_cantor:
   scale: 1.25
   attack: {style: caster, element: void, range: 14, interval: 1.7, model: mob/orb_void}
   codex: cultist
+  equipment:
+    head: {material: paper, model: mob_body/grand_cantor_head}
+    main_hand: {material: stick, model: mob/cantor_baton}
+  body:
+    hide_base: false
+    plate_lift: 0.75
+    parts:
+      - {model: mob_body/grand_cantor_robe, at: [0, 0.46875, 0], scale: 0.9375}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_belfry_elite
@@ -169,6 +222,15 @@ archbishop_serban:
   scale: 1.6
   attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
   codex: cultist
+  equipment:
+    head: {material: paper, model: mob_body/serban_mitre}
+    main_hand: {material: stick, model: mob/serban_crozier}
+  body:
+    hide_base: false
+    plate_lift: 0.9
+    parts:
+      - {model: mob_body/serban_vestment, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/serban_rose, at: [0, 1.62, -0.42], scale: 1.0}
   color: legendary
   resist: {void: 0.4}
   weakness: holy

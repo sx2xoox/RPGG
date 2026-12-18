@@ -17,9 +17,13 @@ What it writes (file ownership: mob_bodies.md §6.2, batch 2 only):
                 (mob_bodies_2_parts.py, mob_bodies_common.Body / write_bodies) -> content body: {hide_base: false, parts}
   declarations  resourcepack/items/mob_bodies_2.yml, resourcepack/equipment/mob_bodies_2.yml
 
+  R rigs        resourcepack/models/mob_body/<name>{,_a,_b,_atk,...}.json + textures/item/mob_body/<name>.png
+                (mob_bodies_2_rigs.py: scorpions, glass wraiths, sand breeze, sand burrower, rime wing) -> content
+                body: {parts: [...]} on the hidden base; also Isera's H+P set (isera_head 3D head, isera_cape and
+                isera_skirt parts on the visible evoker - the §4.5 alternative, no base swap)
+
 Skins and wolf coats are written through batch 1's shared helpers (mob_bodies_common.Shell / write_shells), so the
-sprite and declaration format matches batch 1. The R rigs (hidden-base bodies) of this batch are not drawn yet (see the doc's
-batch 2 status, §6.4).
+sprite and declaration format matches batch 1.
 """
 from __future__ import annotations
 
@@ -66,7 +70,8 @@ def write(pal, hs, hd, sk, wf):
     import mob_bodies_2_parts as parts
     # P parts through the shared writer (models, atlases, tint); it writes the declaration header, heads and hands
     # are appended below
-    mb.write_bodies(parts.all_parts(), ITEMS, ITEMS_HEADER)
+    import mob_bodies_2_rigs as rigs
+    mb.write_bodies(parts.all_parts() + rigs.rigs() + rigs.heads(), ITEMS, ITEMS_HEADER)
     lines = []
     for m, note in hs:
         name = m.ident.split("/")[-1]
@@ -140,6 +145,11 @@ def previews(pal, hs, hd, sk, wf):
     mb.wolf_sheet(list(wf), pal, PREVIEW / "coats.png")
     import mob_bodies_2_parts as parts
     mb.body_sheet(parts.all_parts(), PREVIEW / "parts.png")
+    import mob_bodies_2_rigs as rigs
+    rs = rigs.rigs()
+    for i in range(0, len(rs), 3):
+        mb.body_sheet(rs[i:i + 3], PREVIEW / f"rigs_{i // 3 + 1}.png")
+    mb.body_sheet(rigs.heads(), PREVIEW / "rig_heads.png", scale=14, size=(200, 200))
     print(f"previews -> {PREVIEW.relative_to(ROOT)}")
 
 

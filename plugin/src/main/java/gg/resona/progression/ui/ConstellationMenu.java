@@ -94,10 +94,46 @@ public final class ConstellationMenu extends ProgressionMenu {
                 if (n == null) continue;
                 int rank = n.kind() == NodeKind.START ? 1 : alloc.getOrDefault(n.id(), 0);
                 boolean reachable = unlocked && (n.kind() == NodeKind.START || rank > 0 || b.graph().touchesLit(alloc, n.id()));
-                set(vy, vx, node(s, b, n, rank, reachable, unlocked, points));
+                Button btn = node(s, b, n, rank, reachable, unlocked, points);
+                links(btn.icon(), b, n, alloc, unlocked && points > 0);
+                set(vy, vx, btn);
             }
         }
         navigation(s, b, unlocked, points);
+    }
+
+    /** Grid steps N, E, S, W: the order of {@code custom_model_data.strings[1..4]} the node models read. */
+    private static final int[][] DIRS = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+
+    /**
+     * Marks which links the node draws (docs/modules/progression.md 7.3): strings[1..4] = N, E, S, W, each
+     * {@code lit} (both ends lit), {@code open} (one end lit, the other can take a point now), {@code dim} (any
+     * other link) or empty (no neighbour). Index 0 stays empty: it is the {@code dim} UI-state slot of other icons.
+     * Links to neighbours outside the 9×5 view are drawn too, so a path visibly continues past the edge.
+     */
+    private static void links(org.bukkit.inventory.ItemStack icon, BoardDef b, NodeDef n, Map<String, Integer> alloc, boolean canSpend) {
+        if (icon == null || icon.getType() != Material.PAPER) return; // vanilla fallback icon: no pack model to read it
+        List<String> strings = new ArrayList<>(5);
+        strings.add("");
+        boolean litHere = lit(n, alloc);
+        boolean any = false;
+        for (int[] d : DIRS) {
+            NodeDef m = b.at(n.x() + d[0], n.y() + d[1]);
+            String state = "";
+            if (m != null) {
+                any = true;
+                boolean litThere = lit(m, alloc);
+                state = litHere && litThere ? "lit" : (litHere || litThere) && canSpend ? "open" : "dim";
+            }
+            strings.add(state);
+        }
+        if (!any) return;
+        icon.setData(io.papermc.paper.datacomponent.DataComponentTypes.CUSTOM_MODEL_DATA,
+                io.papermc.paper.datacomponent.item.CustomModelData.customModelData().addStrings(strings).build());
+    }
+
+    private static boolean lit(NodeDef n, Map<String, Integer> alloc) {
+        return n.kind() == NodeKind.START || alloc.getOrDefault(n.id(), 0) > 0;
     }
 
     private Button node(PlayerSession s, BoardDef b, NodeDef n, int rank, boolean reachable, boolean unlocked, int points) {

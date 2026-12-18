@@ -38,9 +38,12 @@ SelectController(LOWEST, 캐릭터 선택 화면) → DialogueProbe(LOWEST) → 
   빛나고 개수 줄이 붙는다. 우편 수는 비동기로 조회해 `hub.mail-cache-seconds` 동안 캐시하고, 메뉴가 열려 있으면
   결과가 오는 대로 다시 그린다.
 - **원격 은행 · 거래소**: economy 모듈의 `access.town-only`(기본 true)를 따른다 — 안전 마을(`SAFE_TOWN`) 안에서만.
-- **뒤로 가기**: 캐릭터 정보, 설정, 스킬, 특성, 퀘스트 일지, 공명 신전, 전문 기술은 뒤로 버튼이 메인 메뉴로 돌아온다.
-  `action:` 타일(성좌, 시즌, 업적, 평판, 도감, 길드)과 장비 · 거래소 · 우편 · 은행 · 파티는 해당 모듈 화면이 뒤로
-  버튼을 받지 않아 Esc로 닫힌다.
+- **뒤로 가기**: 캐릭터 정보, 설정, 스킬, 특성, 퀘스트 일지, 공명 신전, 전문 기술, 장비, 거래소, 우편, 은행(개인·공용),
+  파티, 길드, 그리고 진척 `action:` 타일(성좌, 시즌, 업적, 평판, 도감)은 45번 뒤로 버튼이 메인 메뉴로 돌아온다. 다른 곳(NPC,
+  명령)에서 열면 같은 자리가 닫기 버튼이다. 창 안에서 다시 그리거나 다른 창을 거쳐 돌아와도(은행 탭, 거래소 필터·판매,
+  우편 쓰기) 뒤로 대상은 유지된다. `action:` 타일은 `ActionRegistry.run(player, action, back)` 으로 뒤로 콜백을 넘기고,
+  `ActionRegistry.BackHandler` 로 등록한 처리기만 받는다(진척 6종, `guild`, `party`, `party_finder`, `friends`). 파티 타일은
+  `command:파티` 대신 `action:party` 를 쓴다.
 
 ### 타일 형식 `content/main_menu/*.yml`
 
@@ -190,8 +193,8 @@ menu.open(player, HubTarget.parse("action:codex"), back);
 
 ## 10. 한계
 
-- `action:` 타일과 장비 · 거래소 · 우편 · 은행 · 파티 화면은 메인 메뉴로 돌아가는 뒤로 버튼이 없다(해당 모듈 API가
-  뒤로 콜백을 받지 않음). Esc로 닫는다.
+- 꾸밈(`wardrobe`, `collection`)과 활동(`activities`) `action:` 타일은 아직 뒤로 콜백을 받지 않아(처리기가
+  `ActionRegistry.Handler`) 닫기 버튼으로 열린다. 처리기를 `BackHandler` 로 바꾸면 된다.
 - 귓속말 · 길드 초대 · 친구 알림 설정은 social 모듈의 `/socialsettings` 화면으로 연결한다.
 - 공명 신전 타일은 zone 모듈의 `remote-travel`이 꺼져 있으면(기본) 흐리게 표시되고 신전에서 직접 이용하라고 안내한다.
 - 탭 목록 머리말 로고 글리프 `tab.logo`는 아직 팩에 없어 텍스트 로고를 쓴다.

@@ -34,11 +34,13 @@ activity:
     bar_leader: "<c:muted>1위</c:muted> <c:text><player></c:text> <c:accent><score>점</c:accent>"
     top_header: "<prefix><c:primary><name></c:primary> <c:muted>중간 순위</c:muted>"
     top_line: "  <c:gold><place>위</c:gold> <c:text><player></c:text> <c:accent><score>점</c:accent> <c:dim>· <count>마리</c:dim>"
-    void: "<prefix><c:muted><name>은 참가자가 너무 적어 순위 없이 끝났다.</c:muted>"
+    void: "<prefix><name> <c:muted>· 순위 없이 끝났다. 보상은 없다.</c:muted>"
     result_header: "<prefix><c:primary><name></c:primary> 결과"
     result_nobody: "  <c:muted>기준을 채운 사람이 없다.</c:muted>"
     too_few: "<prefix><c:muted>낚은 수가 모자라 순위에 들지 못했다. <c:text><count></c:text>/<min>마리</c:muted>"
     result_you: "<prefix>내 순위 <c:gold><place>위</c:gold> <c:muted>· <score>점</c:muted> <c:dim>·</c:dim> <rewards>"
+    result_later: "<prefix><c:muted>내 순위 <c:gold><place>위</c:gold>. 보상은 낚시한 캐릭터로 다시 접속하면 받는다.</c:muted>"
+    result_late: "<prefix><name> <c:muted>· 접속하지 않은 사이에 끝났다. 그때 순위대로 보상을 받는다.</c:muted>"
 
   # ------------------------------------------------------------ 의뢰
   commission:
@@ -221,6 +223,10 @@ activity:
       best: "<c:muted>내 기록</c:muted> <c:accent><cm>cm</c:accent>"
       caught: "<c:muted>낚은 수</c:muted> <c:text><count></c:text> <c:dim>· 큰 놈 <big> · 월척 <trophies></c:dim>"
       records: "<c:muted>보기 드문 크기</c:muted> <c:gold><count>번</c:gold>"
+      trophy:
+        big: "<c:warning>기록장에 큰 놈으로 올랐다</c:warning>"
+        trophy: "<c:secondary>기록장에 월척으로 올랐다</c:secondary>"
+        record: "<c:gold>기록장에 보기 드문 크기로 올랐다</c:gold>"
       unseen: "<c:dim>아직 낚은 적이 없다</c:dim>"
       unknown_name: "<c:dim>모르는 물고기</c:dim>"
       server: "<c:muted>서버 기록</c:muted>"

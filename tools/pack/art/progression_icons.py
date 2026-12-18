@@ -127,6 +127,18 @@ def edge_of(m):
     return {(x, y) for (x, y) in m if any((x + dx, y + dy) not in m for dx, dy in N4)}
 
 
+def fill(g, m, ch):
+    for (x, y) in m:
+        g[y][x] = ch
+
+
+def solid_disc(g, cx, cy, r, ch):
+    for y in range(16):
+        for x in range(16):
+            if math.hypot(x + 0.5 - cx, y + 0.5 - cy) < r:
+                g[y][x] = ch
+
+
 def shade(g, m, cx, cy, lit, mid, dark):
     for (x, y) in m:
         t = (x + 0.5 - cx) + (y + 0.5 - cy)
@@ -219,6 +231,7 @@ def node(kind, state):
     cx = cy = 8.0
     noline = ""
     if kind == "start":
+        solid_disc(g, cx, cy, 6.2, "k")
         ring(g, cx, cy, 6.4, "c", w=0.55)
         for (x, y) in edge_of({(x, y) for y in range(16) for x in range(16) if g[y][x] == "c"}):
             pass
@@ -228,7 +241,7 @@ def node(kind, state):
         put(g, 7, 12, ["h"])
         put(g, 2, 7, ["h"])
         put(g, 12, 7, ["h"])
-        keys = dict(c="cyan.3", H="holy.2", M="holy.1", N="gold.4", h="cyan.4")
+        keys = dict(c="cyan.3", H="holy.2", M="holy.1", N="gold.4", h="cyan.4", k="ink.0")
         noline = "h"
     elif kind == "normal":
         pts = star_poly(cx, cy, 4, 5.6, 1.9)
@@ -238,9 +251,12 @@ def node(kind, state):
             g[7][7] = "H"
             keys = dict(H="holy.2", M="holy.1", N="parch.4")
         elif state == "open":
+            # cyan outline (the colour of an open link) over a sky-dark body: reads apart from the warm filled
+            # lit star at GUI 2, and the dark body hides the link arms behind it (links: LINK_* below)
+            fill(g, m, "k")
             for (x, y) in edge_of(m):
                 g[y][x] = "H"
-            keys = dict(H="parch.5")
+            keys = dict(H="cyan.4", k="ink.0")
         else:
             put(g, 6, 6, [".A.", "AaA", ".A."])
             keys = dict(A="ash.2", a="ash.3")
@@ -255,9 +271,10 @@ def node(kind, state):
             keys = dict(H="cyan.5", M="cyan.4", N="cyan.3", h="cyan.4")
             noline = "h"
         elif state == "open":
+            fill(g, m, "k")
             for (x, y) in edge_of(m):
                 g[y][x] = "H"
-            keys = dict(H="cyan.4")
+            keys = dict(H="cyan.4", k="ink.0")
         else:
             for (x, y) in mask(star_poly(cx, cy, 6, 3.9, 2.0)):
                 g[y][x] = "A"
@@ -270,10 +287,11 @@ def node(kind, state):
             put(g, 7, 7, ["eE", "EF"])
             keys = dict(H="gold.5", M="gold.4", N="gold.3", e="mythic.3", E="mythic.2", F="mythic.1")
         elif state == "open":
+            fill(g, m, "k")
             for (x, y) in edge_of(m):
                 g[y][x] = "H"
             put(g, 7, 7, ["EF", "FF"])
-            keys = dict(H="gold.4", E="mythic.1", F="mythic.0")
+            keys = dict(H="gold.4", E="mythic.1", F="mythic.0", k="ink.0")
         else:
             for (x, y) in mask(star_poly(cx, cy, 8, 4.6, 3.0)):
                 g[y][x] = "A"
@@ -295,12 +313,13 @@ def node(kind, state):
             keys = dict(Q="legendary.3", R="legendary.2", T="legendary.1", H="holy.2", M="holy.1",
                         N="legendary.3")
         elif state == "open":
+            solid_disc(g, cx, cy, 6.6, "k")
             ring(g, cx, cy, 7.0, "R", w=0.7)
             for y in range(16):
                 for x in range(16):
                     if g[y][x] == "R" and (x + y) > 18:
                         g[y][x] = "T"
-            keys = dict(R="legendary.2", T="legendary.1")
+            keys = dict(R="legendary.2", T="legendary.1", k="ink.0")
         else:
             ring(g, cx, cy, 7.0, "A", w=0.7)
             m = mask(star_poly(cx, cy, 4, 5.0, 1.8))
@@ -312,6 +331,70 @@ def node(kind, state):
                     g[y][x] = "K"
             keys = dict(A="ash.2", a="ash.3", K="ink.1")
     return rows_of(g), keys, noline
+
+
+# ------------------------------------------------------------------------------------- constellation links
+# The board background has no baked sockets or edges (boards are data and the view pans), so each node draws the
+# links to its grid neighbours itself: node item = composite of the star + one arm per direction, the arm picked by
+# custom_model_data.strings[1..4] = N, E, S, W ("lit" | "open" | "dim", "" = no neighbour; index 0 stays the dim
+# UI-state slot). An arm runs from the star centre to 1 px past the slot edge, so the two halves of a link meet in
+# the middle of the 2 px gap between slots. Arms sit behind the star (z 7..7.25 < the flat item's 8.5), so the star
+# body hides them; open/ring icons have a sky-dark body for that reason. ConstellationMenu sets the strings.
+LINK_DIRS = ("n", "e", "s", "w")
+LINK_STATES = {
+    # state: (palette key, dotted)
+    "lit": ("gold.4", False),     # both ends lit: the warm colour of a lit star
+    "open": ("cyan.3", False),    # lit -> open: the path a point can take now (cyan like the open outline)
+    "dim": ("ink.6", True),       # anything else: a faint dotted guide
+}
+LINK_MODEL_DIR = ROOT / "resourcepack" / "models" / "progression"
+# element boxes in model units (16 = one slot, y up); centre pixel = column 7, row 7 (model x 7..8, y 8..9)
+LINK_BOXES = {
+    "n": ([7, 8.5, 7], [8, 17, 7.25], [7, 0, 8, 8.5]),
+    "s": ([7, -1, 7], [8, 8.5, 7.25], [7, 7.5, 8, 16]),
+    "w": ([-1, 8, 7], [7.5, 9, 7.25], [0, 7, 8.5, 8]),
+    "e": ([7.5, 8, 7], [17, 9, 7.25], [7.5, 7, 16, 8]),
+}
+
+
+def link_icon(state):
+    key, dotted = LINK_STATES[state]
+    rows = ["".join("L" if not dotted or (x + y) % 2 == 0 else "." for x in range(16)) for y in range(16)]
+    return Icon(f"gui/constellation/link_{state}", rows, dict(L=key),
+                f"Constellation link texture ({state}): sampled 1 px wide by the link arm models.", raw=True)
+
+
+def link_model(d):
+    f, t, uv = LINK_BOXES[d]
+    return {
+        "gui_light": "front",
+        "textures": {"0": "resona:item/gui/constellation/link_lit"},
+        "elements": [{"from": f, "to": t, "shade": False,
+                      "faces": {"south": {"uv": uv, "texture": "#0"}}}],
+        "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+                    "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}},
+    }
+
+
+def write_link_models():
+    import json
+    LINK_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    for d in LINK_DIRS:
+        (LINK_MODEL_DIR / f"constellation_link_{d}.json").write_text(
+            json.dumps(link_model(d), indent=2) + "\n", encoding="utf-8")
+
+
+def link_decls():
+    """Item lines: one arm item per direction x state, and the cmd_overlays every node item carries."""
+    lines = []
+    for d in LINK_DIRS:
+        for st in LINK_STATES:
+            lines.append(f"  gui/constellation/link_{d}_{st}: {{type: model, model: progression/constellation_link_{d}, "
+                         f"textures: {{\"0\": {{sprite: item/progression/constellation/link_{st}}}}}}}")
+    over = ", ".join("{index: %d, cases: {%s}}" % (i + 1, ", ".join(f"{st}: gui/constellation/link_{d}_{st}"
+                                                                  for st in LINK_STATES))
+                     for i, d in enumerate(LINK_DIRS))
+    return lines, "oversized_in_gui: true, cmd_overlays: [" + over + "]"
 
 
 BOARDS = {
@@ -1188,6 +1271,8 @@ def all_icons():
             rows, keys, noline = node(kind, state)
             icons.append(Icon(f"gui/constellation/{kind}_{state}", rows, keys,
                               f"Constellation node {kind} ({state}).", noline=noline))
+    for state in LINK_STATES:
+        icons.append(link_icon(state))
     rows, keys, noline = node("start", "lit")
     icons.append(Icon("gui/constellation/start_lit", rows, keys,
                       "Constellation start star: a small bell-shaped star in a soft cyan ring.", noline=noline))
@@ -1224,10 +1309,16 @@ def write(icons):
         "defaults: {type: generated}",
         "items:",
     ]
+    link_lines, node_extra = link_decls()
     for ic in icons:
-        if ic.id[4:] in HELPER_IDS:
+        if ic.id[4:] in HELPER_IDS or ic.id.startswith("gui/constellation/link_"):
             continue
-        lines.append(f"  {ic.id}: {{texture: {{sprite: item/progression/{ic.id[4:]}}}}}")
+        extra = ""
+        if ic.id.startswith("gui/constellation/") and not ic.id.startswith("gui/constellation/board_"):
+            extra = ", " + node_extra
+        lines.append(f"  {ic.id}: {{texture: {{sprite: item/progression/{ic.id[4:]}}}{extra}}}")
+    lines += link_lines
+    write_link_models()
     for mid, sprite in ALIASES.items():
         lines.append(f"  gui/{mid}: {{texture: {{sprite: {sprite}}}}}")
     ITEMS.write_text("\n".join(lines) + "\n", encoding="utf-8")

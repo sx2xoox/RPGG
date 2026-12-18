@@ -158,18 +158,18 @@ final class ComposeScreen extends Screen {
             }
             mail.sendPlayerMail(viewer, st, ok -> {
                 if (!viewer.isOnline()) return;
-                if (ok) mail.open(viewer);
+                if (ok) mail.open(viewer, st.back());
                 else new ComposeScreen(viewer, mail, st).show();
             });
         });
         spanRow(send, ROW_BUTTONS, SEND_COL, SEND_COL + 2);
-        Button cancel = action(Art.blank(Messages.get("economy.ui.cancel"), List.of()), ctx -> mail.open(viewer));
+        Button cancel = action(Art.blank(Messages.get("economy.ui.cancel"), List.of()), ctx -> mail.open(viewer, st.back()));
         spanRow(cancel, ROW_BUTTONS, CANCEL_COL, CANCEL_COL + 2);
     }
 
     @Override
     protected void onEscape() {
-        mail.open(viewer);
+        mail.open(viewer, st.back());
     }
 
     @Override

@@ -46,6 +46,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -86,7 +87,10 @@ public final class ActivityModule implements RpgModule {
         ContentRegistry<CommissionDef> commissions = cm.register("commissions", new CommissionParser());
         ContentRegistry<MilestoneDef> milestones = cm.register("explore_milestones", new MilestoneParser());
         ContentRegistry<RaceDef> races = cm.register("races", new RaceParser());
-        plugin.database().migrate(id(), Leaderboards.STEPS);
+        // steps are versioned in order: the two leaderboard steps, then the pending tournament results
+        List<String> schema = new ArrayList<>(Leaderboards.STEPS);
+        schema.add(gg.resona.activity.fishing.PendingResults.STEP);
+        plugin.database().migrate(id(), schema);
 
         act = new Act(plugin, config, fish, tournaments, commissions, milestones, races);
         TournamentDirector director = new TournamentDirector(act);

@@ -307,6 +307,16 @@ items:
     model: mob_body/bandit_cape
     textures: {"0": {png: item/mob_body/bandit_cape.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bran_frame:            # Bran frame: porter's A-frame, stolen strongbox, red rag flag on a tall pole
+    type: model
+    model: mob_body/bran_frame
+    textures: {"0": {png: item/mob_body/bran_frame.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bandit_captain_mantle:            # bandit captain mantle: grey wolf pelt over the shoulders, wolf head on the right shoulder, red scarf
+    type: model
+    model: mob_body/bandit_captain_mantle
+    textures: {"0": {png: item/mob_body/bandit_captain_mantle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/rusted_logger_head:            # rusted logger head: plaid earflap cap, half face iron bark, amber eye
     type: model
     model: mob_body/rusted_logger_head
@@ -337,12 +347,32 @@ items:
     model: mob_body/bandit_archer_hat
     textures: {"0": {png: item/mob_body/bandit_archer_hat.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob/rust_felling_axe: {type: handheld, texture: {sprite: item/mob/rust_felling_axe}}
-  mob/scarecrow_pitchfork: {type: handheld, texture: {sprite: item/mob/scarecrow_pitchfork}}
+  mob_body/field_bandit_head:            # field bandit head: leather hood, dusty linen nose cloth (eyes only), red knot behind
+    type: model
+    model: mob_body/field_bandit_head
+    textures: {"0": {png: item/mob_body/field_bandit_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bandit_captain_head:            # bandit captain head: feathered wide hat, gold buckle, nose cloth, bone whistle
+    type: model
+    model: mob_body/bandit_captain_head
+    textures: {"0": {png: item/mob_body/bandit_captain_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bandit_duelist_head:            # bandit duelist head: flat moss cap, bare face with a diagonal scar
+    type: model
+    model: mob_body/bandit_duelist_head
+    textures: {"0": {png: item/mob_body/bandit_duelist_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bran_head:            # Bran head: crooked broken nose, short beard, red bandana knotted behind
+    type: model
+    model: mob_body/bran_head
+    textures: {"0": {png: item/mob_body/bran_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob/rust_felling_axe: {type: handheld, texture: {sprite: item/mob_body/rust_felling_axe}}
+  mob/scarecrow_pitchfork: {type: handheld, texture: {sprite: item/mob_body/scarecrow_pitchfork}}
   mob/rust_longbow:
     type: bow
-    texture: {sprite: item/mob/rust_longbow}
+    texture: {sprite: item/mob_body/rust_longbow}
     pulling:
-      - {sprite: item/mob/rust_longbow_pulling_0}
-      - {sprite: item/mob/rust_longbow_pulling_1}
-      - {sprite: item/mob/rust_longbow_pulling_2}
+      - {sprite: item/mob_body/rust_longbow_pulling_0}
+      - {sprite: item/mob_body/rust_longbow_pulling_1}
+      - {sprite: item/mob_body/rust_longbow_pulling_2}

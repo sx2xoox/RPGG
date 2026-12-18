@@ -1,0 +1,23 @@
+# Mob shells batch 3 (docs/modules/mob_bodies.md §4.1, §5.5-5.6): equipment assets resona:mob_<id> worn by content
+# mobs (equipment.<slot>.asset). Sprites resourcepack/sprites/equipment/mob_<id>*.yml, written by tools/pack/art/mob_bodies_3.py
+# (shells drawn in mob_bodies_3_shells.py).
+equipment:
+  mob_ash_bogkeeper:
+    humanoid: {sprite: equipment/mob_ash_bogkeeper}
+    humanoid_leggings: {sprite: equipment/mob_ash_bogkeeper_legs}
+  mob_mire_hunter:
+    humanoid: {sprite: equipment/mob_mire_hunter}
+    humanoid_leggings: {sprite: equipment/mob_mire_hunter_legs}
+    wings: {sprite: equipment/mob_mire_hunter_wings}
+  mob_ash_bellringer:
+    humanoid: {sprite: equipment/mob_ash_bellringer}
+    humanoid_leggings: {sprite: equipment/mob_ash_bellringer_legs}
+  mob_entranced_miner:
+    humanoid: {sprite: equipment/mob_entranced_miner}
+    humanoid_leggings: {sprite: equipment/mob_entranced_miner_legs}
+  mob_miner_foreman_lost:
+    humanoid: {sprite: equipment/mob_miner_foreman_lost}
+    humanoid_leggings: {sprite: equipment/mob_miner_foreman_lost_legs}
+  mob_abyss_archer:
+    humanoid: {sprite: equipment/mob_abyss_archer}
+    humanoid_leggings: {sprite: equipment/mob_abyss_archer_legs}

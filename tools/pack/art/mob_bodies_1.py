@@ -7,7 +7,7 @@
 
 Writes
     resourcepack/models/mob_body/<name>[_<frame>].json, resourcepack/textures/item/mob_body/<name>.png
-    resourcepack/sprites/equipment/mob_<id>{,_legs,_wings,_wolf}.yml, resourcepack/sprites/item/mob/<weapon>.yml
+    resourcepack/sprites/equipment/mob_<id>{,_legs,_wings,_wolf}.yml, resourcepack/sprites/item/mob_body/<weapon>.yml (item id mob/<weapon>)
     resourcepack/items/mob_bodies_1.yml, resourcepack/equipment/mob_bodies_1.yml
     resourcepack/build/previews/mob_bodies/1/*.png
 
@@ -30,7 +30,7 @@ from mob_bodies_common import (SIDES, Body, Shell, flat, over, pts, ramp, shade)
 
 ITEMS = ROOT / "resourcepack" / "items" / "mob_bodies_1.yml"
 EQUIP = ROOT / "resourcepack" / "equipment" / "mob_bodies_1.yml"
-WEAPON_SPRITES = ROOT / "resourcepack" / "sprites" / "item" / "mob"
+WEAPON_SPRITES = ROOT / "resourcepack" / "sprites" / "item" / "mob_body"  # not item/mob: mob_visuals.py wipes that folder
 PREV = mb.PREVIEWS / "1"
 
 # ------------------------------------------------------------------------------------------ shared material painters
@@ -566,15 +566,17 @@ def write_weapons():
 
 # ============================================================================================ main
 def bodies():
+    import mob_bodies_1_bandits as bd
     import mob_bodies_1_rigs as rigs
     import mob_bodies_1_shells as sh
-    return [rusted_logger_bark(), rust_golem(), old_ram_fleece(), old_ram_horns()] + rigs.rigs() + sh.parts()
+    return [rusted_logger_bark(), rust_golem(), old_ram_fleece(), old_ram_horns()] + rigs.rigs() + sh.parts() + bd.parts()
 
 
 def heads():
+    import mob_bodies_1_bandits as bd
     import mob_bodies_1_shells as sh
     return {"rusted_logger": logger_head(), "logger_veteran": logger_head("logger_veteran_head", veteran=True),
-            **sh.heads()}
+            **sh.heads(), **bd.heads()}
 
 
 def shells():
@@ -611,9 +613,9 @@ def main(argv=None):
         for name in all_weapons():
             if name.startswith("rust_longbow"):
                 continue
-            f.write(f"  mob/{name}: {{type: handheld, texture: {{sprite: item/mob/{name}}}}}\n")
-        f.write("  mob/rust_longbow:\n    type: bow\n    texture: {sprite: item/mob/rust_longbow}\n    pulling:\n"
-                + "".join(f"      - {{sprite: item/mob/rust_longbow_pulling_{i}}}\n" for i in range(3)))
+            f.write(f"  mob/{name}: {{type: handheld, texture: {{sprite: item/mob_body/{name}}}}}\n")
+        f.write("  mob/rust_longbow:\n    type: bow\n    texture: {sprite: item/mob_body/rust_longbow}\n    pulling:\n"
+                + "".join(f"      - {{sprite: item/mob_body/rust_longbow_pulling_{i}}}\n" for i in range(3)))
     mb.write_shells(ss, EQUIP, EQUIP_HEADER)
     if not a.no_preview:
         for old in PREV.glob("bodies*.png"):

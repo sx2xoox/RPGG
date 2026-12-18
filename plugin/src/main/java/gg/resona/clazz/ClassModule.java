@@ -86,6 +86,9 @@ public final class ClassModule implements RpgModule, Listener {
     private ContentRegistry<TalentNode> talentReg;
     private TalentService talents;
     private TalentCombatListener talentListener;
+    private ContentRegistry<gg.resona.clazz.build.EngravingDef> engraveReg;
+    private gg.resona.clazz.build.EngravingService builds;
+    private gg.resona.clazz.build.MasteryTracker mastery;
     private SwingController swing;
     private BukkitTask task;
     private long ticks;
@@ -116,8 +119,10 @@ public final class ClassModule implements RpgModule, Listener {
             return !k.getNamespace().equals("minecraft") || soundRegistry.get(k) != null;
         });
         classReg = plugin.content().register("classes", new ClassParser(fx));
-        skillReg = plugin.content().register("skills", new SkillParser(fx));
+        SkillParser skillParser = new SkillParser(fx);
+        skillReg = plugin.content().register("skills", skillParser);
         talentReg = plugin.content().register("talents", new TalentParser());
+        engraveReg = plugin.content().register("engravings", new gg.resona.clazz.content.EngravingParser(skillParser));
 
         runtime = new SkillRuntime();
         TargetFinder targets = new TargetFinder(combat);
@@ -133,6 +138,12 @@ public final class ClassModule implements RpgModule, Listener {
         stance = new StanceController(plugin, classes, skills, engine, stanceConfig(cfg));
         talents = new TalentService(plugin, talentReg, classes, engine, talentRules(cfg), talentPricing(cfg));
         engine.modifiers(talents.skillModifiers());
+        builds = new gg.resona.clazz.build.EngravingService(plugin, engraveReg, id -> skillReg.find(id).orElse(null), classes, items);
+        builds.wire(engine);
+        builds.configure(buildConfig(cfg));
+        engine.overlay(builds);
+        skills.builds(builds);
+        mastery = new gg.resona.clazz.build.MasteryTracker(builds, plugin.sessions());
         SpecFlow specFlow = new SpecFlow(plugin, classes, skills);
         classes.wireTalents(talents, specPricing(cfg), specFlow::open);
         talentListener = new TalentCombatListener(talents, plugin.sessions(), combat, engine, id -> skillReg.find(id).orElse(null));
@@ -148,6 +159,9 @@ public final class ClassModule implements RpgModule, Listener {
             ClassContentValidator.validateTalents(classReg.asMap(), skillReg.asMap(), talentReg.all(),
                     id -> combat.effects().registry() != null && combat.effects().registry().contains(id),
                     talents.rules(), issues);
+            gg.resona.clazz.build.EngravingValidator.validate(engraveReg.asMap(), skillReg.asMap(),
+                    id -> combat.effects().registry() != null && combat.effects().registry().contains(id), issues);
+            builds.contentReloaded(skillReg.all(), classReg.all());
             engine.contentReloaded();
             talents.contentReloaded();
             warnedClasses.clear();
@@ -174,6 +188,7 @@ public final class ClassModule implements RpgModule, Listener {
         pm.registerEvents(stance, plugin);
         pm.registerEvents(talentListener, plugin);
         pm.registerEvents(swing, plugin);
+        pm.registerEvents(mastery, plugin);
         pm.registerEvents(new gg.resona.clazz.engine.GuardListener(plugin.sessions(), engine.executor()), plugin);
 
         ClassCommand cmd = new ClassCommand(plugin, classes, skills, talents, this::simulator,
@@ -183,10 +198,12 @@ public final class ClassModule implements RpgModule, Listener {
         plugin.commands().register(cmd.skillsCommand(), "스킬 창 열기", "skills");
         plugin.commands().register(cmd.talentsCommand(), "특성 창 열기", "talents");
         plugin.commands().register(cmd.specCommand(), "전직 선택 창 열기", "spec");
+        plugin.commands().register(new gg.resona.clazz.build.BuildCommand(plugin, skills, builds).admin(), "RESONA 각인·교차 관리", "rbuild");
 
         plugin.services().register(ClassService.class, classes);
         plugin.services().register(SkillService.class, skills);
         plugin.services().register(TalentService.class, talents);
+        plugin.services().register(gg.resona.clazz.build.EngravingService.class, builds);
 
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
 
@@ -207,7 +224,10 @@ public final class ClassModule implements RpgModule, Listener {
             engine.tick();
             stance.tick();
             swing.tick();
-            if (++ticks % 200 == 0) talents.marks().sweep(System.currentTimeMillis());
+            if (++ticks % 200 == 0) {
+                talents.marks().sweep(System.currentTimeMillis());
+                mastery.sweep(System.currentTimeMillis());
+            }
         } catch (RuntimeException ex) {
             plugin.getLogger().log(Level.SEVERE, "Skill tick failed", ex);
         }
@@ -222,6 +242,34 @@ public final class ClassModule implements RpgModule, Listener {
                 Math.clamp(cfg.getDouble("casting.bolt-min-interval", 0.3), 0.1, 2),
                 Math.clamp(cfg.getDouble("casting.range-tolerance", 3), 0, 10),
                 Math.clamp(cfg.getInt("casting.feedback-repeat-ticks", 12), 1, 100));
+    }
+
+    /** {@code engravings.*} and {@code crossing.*} of modules/clazz.yml (docs/modules/diversity_builds.md). */
+    private static gg.resona.clazz.build.EngravingService.Config buildConfig(YamlConfiguration cfg) {
+        var d = gg.resona.clazz.build.EngravingService.Config.DEFAULT;
+        java.util.List<gg.resona.clazz.build.EngravingService.Tier> tiers = new java.util.ArrayList<>();
+        for (int t = 1; t <= 4; t++) {
+            var def = d.tier(t);
+            String base = "engravings.tiers." + t + ".";
+            java.util.Map<String, Integer> items = new java.util.LinkedHashMap<>();
+            var sec = cfg.getConfigurationSection(base + "items");
+            if (sec != null) for (String k : sec.getKeys(false)) items.put(k, Math.max(0, sec.getInt(k)));
+            tiers.add(new gg.resona.clazz.build.EngravingService.Tier(
+                    Math.clamp(cfg.getInt(base + "rank", def.rank()), 1, Scaled.MAX_RANK),
+                    Math.max(0, cfg.getInt(base + "mastery", def.mastery())),
+                    sec == null ? def.items() : java.util.Map.copyOf(items),
+                    Math.max(0, cfg.getLong(base + "gold", def.gold()))));
+        }
+        var lim = new gg.resona.clazz.build.CrossRules.Limits(
+                Math.clamp(cfg.getInt("crossing.unlock-level", d.cross().unlockLevel()), 1, Balance.MAX_LEVEL),
+                Math.clamp(cfg.getDouble("crossing.power", d.cross().power()), 0.1, 1.0),
+                Math.clamp(cfg.getDouble("crossing.cooldown", d.cross().cooldown()), 1.0, 3.0),
+                Math.max(0, cfg.getLong("crossing.swap-gold-per-level", d.cross().swapGoldPerLevel())));
+        return new gg.resona.clazz.build.EngravingService.Config(java.util.List.copyOf(tiers),
+                Math.max(0, cfg.getLong("engravings.swap-gold-base", d.swapGoldBase())),
+                Math.max(0, cfg.getLong("engravings.swap-gold-per-level", d.swapGoldPerLevel())),
+                Math.clamp(cfg.getDouble("engravings.shrine-radius", d.shrineRadius()), 2, 32),
+                lim, Math.clamp(cfg.getInt("engravings.mastery-level-gap", d.masteryLevelGap()), 0, 100));
     }
 
     private static StanceController.Config stanceConfig(YamlConfiguration cfg) {

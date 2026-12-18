@@ -1,5 +1,6 @@
 package gg.resona.activity.command;
 
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -8,6 +9,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.resona.activity.Act;
 import gg.resona.activity.ActivityService;
 import gg.resona.activity.arena.ArenaService;
+import gg.resona.activity.fishing.TournamentDirector;
 import gg.resona.activity.logic.PathPacing;
 import gg.resona.activity.menu.ActivityMenu;
 import gg.resona.activity.model.RaceDef;
@@ -120,8 +122,15 @@ public final class ActivityCommands {
                                         .executes(ctx -> tournamentStart(ctx, IntegerArgumentType.getInteger(ctx, "minutes"))))))
                         .then(Commands.literal("stop").then(Commands.argument("id", StringArgumentType.word())
                                 .suggests(suggest(() -> act.tournaments.asMap().keySet()))
-                                .executes(ctx -> tournamentStop(ctx, true))
-                                .then(Commands.literal("void").executes(ctx -> tournamentStop(ctx, false))))))
+                                .executes(ctx -> tournamentStop(ctx, true, false))
+                                .then(Commands.literal("void").executes(ctx -> tournamentStop(ctx, false, false)))
+                                .then(Commands.literal("later").executes(ctx -> tournamentStop(ctx, true, true)))))
+                        .then(Commands.literal("claim").executes(ctx -> {
+                            Player p = player(ctx);
+                            PlayerSession s = p == null ? null : act.session(p);
+                            if (s != null) svc.tournaments.claimPending(p, s);
+                            return s == null ? 0 : 1;
+                        })))
                 .then(Commands.literal("commission")
                         .then(Commands.literal("complete").then(Commands.argument("slot", IntegerArgumentType.integer(0, 9)).executes(ctx -> {
                             Player p = player(ctx);
@@ -189,15 +198,9 @@ public final class ActivityCommands {
                             return 1;
                         })))
                 .then(Commands.literal("fish").then(Commands.argument("item", StringArgumentType.word())
-                        .suggests(suggest(() -> act.fish.asMap().keySet())).executes(ctx -> {
-                            Player p = player(ctx);
-                            if (p == null) return 0;
-                            String item = StringArgumentType.getString(ctx, "item");
-                            String zone = act.zoneId(p.getLocation());
-                            double cm = svc.fishing.onCatch(p, item, "admin", zone == null ? "" : zone);
-                            svc.commissions.onFish(p, item, cm);
-                            return 1;
-                        })))
+                        .suggests(suggest(() -> act.fish.asMap().keySet())).executes(ctx -> adminFish(ctx, -1))
+                        .then(Commands.argument("roll", DoubleArgumentType.doubleArg(0, 0.999))
+                                .executes(ctx -> adminFish(ctx, DoubleArgumentType.getDouble(ctx, "roll"))))))
                 .then(Commands.literal("explore")
                         .then(Commands.literal("check").executes(ctx -> {
                             Player p = player(ctx);
@@ -221,6 +224,21 @@ public final class ActivityCommands {
                 Text.ph("races", act.races.size()), Text.ph("running", svc.tournaments.running().size()),
                 Text.ph("queue1", svc.arena.queueSize(ArenaService.Mode.DUEL)), Text.ph("queue2", svc.arena.queueSize(ArenaService.Mode.PAIRS)),
                 Text.ph("matches", svc.arena.matches()));
+        return 1;
+    }
+
+    /** A catch without a rod; {@code roll} in [0, 1) fixes the size draw (0.99 = record class), negative = random. */
+    private int adminFish(CommandContext<CommandSourceStack> ctx, double roll) {
+        Player p = player(ctx);
+        if (p == null) return 0;
+        String item = StringArgumentType.getString(ctx, "item");
+        String zone = act.zoneId(p.getLocation());
+        String z = zone == null ? "" : zone;
+        // inside a running tournament's zone the catch counts as from its pool, so the tournament scores it
+        TournamentDirector.Running running = svc.tournaments.runningIn(z);
+        String table = running != null && !running.def.tables().isEmpty() ? running.def.tables().getFirst() : "admin";
+        double cm = roll < 0 ? svc.fishing.onCatch(p, item, table, z) : svc.fishing.onCatch(p, item, table, z, roll);
+        svc.commissions.onFish(p, item, cm);
         return 1;
     }
 
@@ -261,8 +279,8 @@ public final class ActivityCommands {
         return ok ? 1 : 0;
     }
 
-    private int tournamentStop(CommandContext<CommandSourceStack> ctx, boolean pay) {
-        boolean ok = svc.tournaments.stop(StringArgumentType.getString(ctx, "id"), pay);
+    private int tournamentStop(CommandContext<CommandSourceStack> ctx, boolean pay, boolean later) {
+        boolean ok = svc.tournaments.stop(StringArgumentType.getString(ctx, "id"), pay, later);
         send(ctx.getSource().getSender(), ok ? "activity.admin.done" : "activity.admin.failed");
         return ok ? 1 : 0;
     }

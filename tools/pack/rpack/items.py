@@ -300,6 +300,9 @@ def build_items(ctx: BuildContext):
                     "cases": [{"when": "dim", "model": {"type": "minecraft:model", "model": f"{NS}:item/{did}"}}],
                     "fallback": root}
             dimmed.append(ident)
+        overlays = _cmd_overlays(ctx, where, d.get("cmd_overlays"))
+        if overlays:
+            root = {"type": "minecraft:composite", "models": [root] + overlays}
         definition = {"model": root}
         for flag in DEF_FLAGS:
             if flag in d:
@@ -308,6 +311,26 @@ def build_items(ctx: BuildContext):
         ids.append(ident)
     ctx.manifest["item_models"] = sorted(f"{NS}:{i}" for i in ids)
     ctx.manifest["item_models_dim"] = sorted(f"{NS}:{i}" for i in dimmed)
+
+
+def _cmd_overlays(ctx, where, spec):
+    """``cmd_overlays: [{index: N, cases: {<string>: <item id>}}]``: extra models drawn on top of the item, each chosen
+    by ``custom_model_data.strings[N]`` (no match = nothing). Used by the constellation nodes to draw their links per
+    direction (docs/modules/progression.md 7.3). Index 0 stays reserved for the ``dim`` UI state."""
+    if not spec:
+        return []
+    out = []
+    for n, ov in enumerate(spec):
+        idx = ov.get("index") if isinstance(ov, dict) else None
+        cases = ov.get("cases") if isinstance(ov, dict) else None
+        if not isinstance(idx, int) or idx < 1 or not isinstance(cases, dict) or not cases:
+            ctx.error(f"{where}: cmd_overlays {n}: needs index >= 1 and cases: {{value: item id}}")
+            continue
+        out.append({"type": "minecraft:select", "property": "minecraft:custom_model_data", "index": idx,
+                    "cases": [{"when": str(k), "model": {"type": "minecraft:model", "model": f"{NS}:item/{v}"}}
+                              for k, v in cases.items()],
+                    "fallback": {"type": "minecraft:empty"}})
+    return out
 
 
 def _validate_elements(ctx, where, model):

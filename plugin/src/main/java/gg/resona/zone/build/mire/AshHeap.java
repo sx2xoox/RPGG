@@ -32,7 +32,7 @@ public final class AshHeap implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     static final double R = 21, PEAK = 21;

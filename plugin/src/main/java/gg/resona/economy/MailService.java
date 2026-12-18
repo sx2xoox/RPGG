@@ -217,11 +217,16 @@ public final class MailService implements ItemOverflowHandler, Listener {
 
     /** Loads the mailbox and opens the mail window. */
     public void open(Player player) {
+        open(player, null);
+    }
+
+    /** {@link #open(Player)} with a back button (null = close button) at slot 45. */
+    public void open(Player player, Runnable back) {
         PlayerSession s = plugin.sessions().active(player);
         if (s == null) return;
         load(s.account().uuid(), list -> {
             if (plugin.sessions().active(player) == null) return;
-            new MailMenu(player, this, list, 0).open();
+            new MailMenu(player, this, list, 0, back).open();
         });
     }
 

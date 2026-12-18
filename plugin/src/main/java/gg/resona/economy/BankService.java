@@ -100,7 +100,12 @@ public final class BankService {
 
     /** Loads and opens the character ({@code shared = false}) or account-shared storage. */
     public void open(Player player, boolean shared) {
-        load(player, shared, view -> new BankMenu(player, this, view).open());
+        open(player, shared, null);
+    }
+
+    /** {@link #open(Player, boolean)} with a back button (null = close button) at slot 45. */
+    public void open(Player player, boolean shared, Runnable back) {
+        load(player, shared, view -> new BankMenu(player, this, view, back).open());
     }
 
     /** Loads a storage view (callback on the main thread while the same character is still active). */

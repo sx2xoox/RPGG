@@ -1,0 +1,208 @@
+# Mob bodies batch 4 (docs/modules/mob_bodies.md §5.7, the Fallen Belfry + Herald of Silence). Written by
+# tools/pack/art/mob_bodies_4.py: edit there. Every face carries tintindex 0 + the custom_model_data tint (rig hurt
+# flash). 3D heads are worn in the mob head slot (equipment.head.model); robe parts and rigs are body.parts models;
+# hand models mob/<name> use the vanilla handheld pose like items/mob.yml.
+items:
+  mob_body/zealot_hood:            # hush zealot hood: black hood mask, mouth flap sewn shut with a gold X
+    type: model
+    model: mob_body/zealot_hood
+    textures: {"0": {png: item/mob_body/zealot_hood.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_thief_hood:            # bell thief hood: low grey hood and face wrap, violet patch, frayed tail
+    type: model
+    model: mob_body/bell_thief_hood
+    textures: {"0": {png: item/mob_body/bell_thief_hood.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cantor_mask:            # hush cantor mask: black choir hood, gold mask with a wide-open silent mouth
+    type: model
+    model: mob_body/cantor_mask
+    textures: {"0": {png: item/mob_body/cantor_mask.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/grand_cantor_head:            # grand cantor head: gold open-mouthed mask, tall violet choirmaster crown ringed with gold bells
+    type: model
+    model: mob_body/grand_cantor_head
+    textures: {"0": {png: item/mob_body/grand_cantor_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_mitre:            # archbishop serban: aged face, white beard, tall violet mitre, gold bell finial
+    type: model
+    model: mob_body/serban_mitre
+    textures: {"0": {png: item/mob_body/serban_mitre.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_kettle_hat:            # hush crossbowman: black iron kettle hat, gold brim edge, black face cloth
+    type: model
+    model: mob_body/hush_kettle_hat
+    textures: {"0": {png: item/mob_body/hush_kettle_hat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/executioner_hood:            # hush executioner: tall black cone hood, eye holes, drooping point, gold bell
+    type: model
+    model: mob_body/executioner_hood
+    textures: {"0": {png: item/mob_body/executioner_hood.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/vanguard_helm:            # hush vanguard: black bell helm, gold oath engraving, gold bell finial
+    type: model
+    model: mob_body/vanguard_helm
+    textures: {"0": {png: item/mob_body/vanguard_helm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/zealot_robe:            # hush zealot robe: matte black mantle and skirt, engraved gold band, violet sash
+    type: model
+    model: mob_body/zealot_robe
+    textures: {"0": {png: item/mob_body/zealot_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/flagellant_robe:            # zealot flagellant robe: the zealot robe torn open on a welted back
+    type: model
+    model: mob_body/flagellant_robe
+    textures: {"0": {png: item/mob_body/flagellant_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_thief_cloak:            # bell thief cloak: grey cloak, rope belt, three stolen bell clappers, violet hem
+    type: model
+    model: mob_body/bell_thief_cloak
+    textures: {"0": {png: item/mob_body/bell_thief_cloak.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cantor_robe:            # hush cantor robe: black choir robe, violet stole, gold bell buttons
+    type: model
+    model: mob_body/cantor_robe
+    textures: {"0": {png: item/mob_body/cantor_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/grand_cantor_robe:            # grand cantor robe: black choir robe, violet stole, gold bell buttons, long violet cape
+    type: model
+    model: mob_body/grand_cantor_robe
+    textures: {"0": {png: item/mob_body/grand_cantor_robe.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_vestment:            # archbishop serban vestments: violet chasuble with gold orphreys, scraped bell emblem, black cassock, violet stole, long gold-edged black cape
+    type: model
+    model: mob_body/serban_vestment
+    textures: {"0": {png: item/mob_body/serban_vestment.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_rose:            # serban rose window: broken violet-magenta glass in black tracery, glowing
+    type: model
+    model: mob_body/serban_rose
+    textures: {"0": {png: item/mob_body/serban_rose.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_tunic:            # hush crossbowman tunic: black torso tunic, violet sash, studded shoulder mantle
+    type: model
+    model: mob_body/hush_tunic
+    textures: {"0": {png: item/mob_body/hush_tunic.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_quiver:            # hush crossbowman quiver: black bolt case, bolts wrapped in blank paper slips
+    type: model
+    model: mob_body/hush_quiver
+    textures: {"0": {png: item/mob_body/hush_quiver.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember:            # bell ember: small bell torn open down the front, glowing insides, hot cracks, ember tail
+    type: model
+    model: mob_body/bell_ember
+    textures: {"0": {png: item/mob_body/bell_ember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_b:            # bell ember: small bell torn open down the front, glowing insides, hot cracks, ember tail
+    type: model
+    model: mob_body/bell_ember_b
+    textures: {"0": {png: item/mob_body/bell_ember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_atk:            # bell ember: small bell torn open down the front, glowing insides, hot cracks, ember tail
+    type: model
+    model: mob_body/bell_ember_atk
+    textures: {"0": {png: item/mob_body/bell_ember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_cold:            # cold bell shard: verdigris bell bronze torn open, ice-blue glowing insides
+    type: model
+    model: mob_body/bell_ember_cold
+    textures: {"0": {png: item/mob_body/bell_ember_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_cold_b:            # cold bell shard: verdigris bell bronze torn open, ice-blue glowing insides
+    type: model
+    model: mob_body/bell_ember_cold_b
+    textures: {"0": {png: item/mob_body/bell_ember_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_cold_atk:            # cold bell shard: verdigris bell bronze torn open, ice-blue glowing insides
+    type: model
+    model: mob_body/bell_ember_cold_atk
+    textures: {"0": {png: item/mob_body/bell_ember_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_shard:            # bell ember chips: three orbiting bronze chips with glowing edges
+    type: model
+    model: mob_body/bell_ember_shard
+    textures: {"0": {png: item/mob_body/bell_ember_shard.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_shard_cold:            # cold bell ember chips: three orbiting bronze chips with glowing edges
+    type: model
+    model: mob_body/bell_ember_shard_cold
+    textures: {"0": {png: item/mob_body/bell_ember_shard_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle:            # belfry gargoyle: blackstone body with gold veins, horns, violet eyes, bat wings
+    type: model
+    model: mob_body/gargoyle
+    textures: {"0": {png: item/mob_body/gargoyle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_up:            # belfry gargoyle: blackstone body with gold veins, horns, violet eyes, bat wings
+    type: model
+    model: mob_body/gargoyle_up
+    textures: {"0": {png: item/mob_body/gargoyle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_down:            # belfry gargoyle: blackstone body with gold veins, horns, violet eyes, bat wings
+    type: model
+    model: mob_body/gargoyle_down
+    textures: {"0": {png: item/mob_body/gargoyle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_atk:            # belfry gargoyle: blackstone body with gold veins, horns, violet eyes, bat wings
+    type: model
+    model: mob_body/gargoyle_atk
+    textures: {"0": {png: item/mob_body/gargoyle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_moss:            # moss gargoyle: blackstone gargoyle with pale moss patches on wings and back
+    type: model
+    model: mob_body/gargoyle_moss
+    textures: {"0": {png: item/mob_body/gargoyle_moss.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_moss_up:            # moss gargoyle: blackstone gargoyle with pale moss patches on wings and back
+    type: model
+    model: mob_body/gargoyle_moss_up
+    textures: {"0": {png: item/mob_body/gargoyle_moss.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_moss_down:            # moss gargoyle: blackstone gargoyle with pale moss patches on wings and back
+    type: model
+    model: mob_body/gargoyle_moss_down
+    textures: {"0": {png: item/mob_body/gargoyle_moss.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/gargoyle_moss_atk:            # moss gargoyle: blackstone gargoyle with pale moss patches on wings and back
+    type: model
+    model: mob_body/gargoyle_moss_atk
+    textures: {"0": {png: item/mob_body/gargoyle_moss.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_echo:            # hush echo: blank paper strips folded into a mouth outline, pearl light, paper tails
+    type: model
+    model: mob_body/hush_echo
+    textures: {"0": {png: item/mob_body/hush_echo.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_echo_b:            # hush echo: blank paper strips folded into a mouth outline, pearl light, paper tails
+    type: model
+    model: mob_body/hush_echo_b
+    textures: {"0": {png: item/mob_body/hush_echo.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald:            # herald of silence: colossus of a clapperless bell, verdigris arms, inverted bell head
+    type: model
+    model: mob_body/herald
+    textures: {"0": {png: item/mob_body/herald.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_a:            # herald of silence: colossus of a clapperless bell, verdigris arms, inverted bell head
+    type: model
+    model: mob_body/herald_a
+    textures: {"0": {png: item/mob_body/herald.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_b:            # herald of silence: colossus of a clapperless bell, verdigris arms, inverted bell head
+    type: model
+    model: mob_body/herald_b
+    textures: {"0": {png: item/mob_body/herald.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_atk:            # herald of silence: colossus of a clapperless bell, verdigris arms, inverted bell head
+    type: model
+    model: mob_body/herald_atk
+    textures: {"0": {png: item/mob_body/herald.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_core:            # herald core: violet light inside the torn bell mouth
+    type: model
+    model: mob_body/herald_core
+    textures: {"0": {png: item/mob_body/herald_core.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob/flagellant_scourge: {type: handheld, texture: {sprite: item/mob_body/flagellant_scourge}}
+  mob/cantor_baton: {type: handheld, texture: {sprite: item/mob_body/cantor_baton}}
+  mob/serban_crozier: {type: handheld, texture: {sprite: item/mob_body/serban_crozier}}

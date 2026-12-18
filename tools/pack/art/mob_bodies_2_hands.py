@@ -138,8 +138,37 @@ def pilgrim_staff():
                 "a cord, rime along the lit edge, indigo cloth grip. Carrier stick.")
 
 
+def isera_scepter():
+    # Mirror Queen Isera's scepter: a slim white-gold rod, a gold collar, and on top a hand mirror whose oval glass
+    # has broken into a prism point (white / sky / violet facets), one crack across it. Shown only while she casts
+    # (illagers draw hand items during spells).
+    keys = {"G": "gold.4", "g": "gold.3", "h": "gold.2", "j": "gold.1", "w": "parch.5", "s": "frost.2",
+            "f": "frost.1", "v": "vio.4", "u": "vio.3", "c": "ink.2", "e": "dye_linen.3", "d": "dye_linen.2"}
+    rows = [
+        "...........w....",
+        "..........wsv...",
+        ".........wssvu..",
+        "........gwsfvug.",
+        ".......gwsfcvvg.",
+        ".......gsfcfvuh.",
+        "........gfcfuh..",
+        ".........hgghj..",
+        "........gGj.....",
+        ".......gGh......",
+        "......eGh.......",
+        ".....ed.........",
+        "....ed..........",
+        "...ed...........",
+        "..gh............",
+        "..h.............",
+    ]
+    return Hand("isera_scepter", rows, keys,
+                "Mirror Queen Isera's scepter: slim white-gold rod, gold collar, a hand mirror broken into a prism\n"
+                "point (white / sky / violet facets) with one crack. Shown while she casts.")
+
+
 def all_hands():
-    return [empty_waterskin(), frozen_hymnal(), pilgrim_staff()]
+    return [empty_waterskin(), frozen_hymnal(), pilgrim_staff(), isera_scepter()]
 
 
 def sheet(pal, hands):

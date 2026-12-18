@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: ActQA87869
+  username: ActQA97843
 server:
   op: true
 steps:
@@ -396,9 +396,13 @@ steps:
 - screenshot: tournament_start_chat
 - key: Escape
 - wait: 0.5
-- chat: /rpgact fish mackerel
-- wait: 1
-- chat: /rpgact fish golden_carp
+- chat: /rpgact fish mackerel 0.97
+- wait: 6.5
+- chat: /rpgact fish golden_carp 0.995
+- wait: 6.5
+- chat: /rpgact fish trout 0.85
+- wait: 1.5
+- chat: /rpgact fish smelt
 - wait: 1.5
 - key: t
 - wait: 0.8
@@ -432,13 +436,47 @@ steps:
   - 226
 - wait: 0.9
 - screenshot: book_fishing_record_tip
+- move:
+  - 640
+  - 226
+- wait: 0.9
+- screenshot: book_fishing_smelt_tip
+- move:
+  - 568
+  - 262
+- wait: 0.9
+- screenshot: book_fishing_plaque_trophy_tip
+- move:
+  - 640
+  - 262
+- wait: 0.9
+- screenshot: book_fishing_plaque_big_tip
+- move:
+  - 568
+  - 298
+- wait: 0.9
+- screenshot: book_fishing_plaque_record_tip
 - key: Escape
 - wait: 1
-- chat: /rpgact tournament stop harbor_dawn_cast void
+- chat: /rpgact tournament stop harbor_dawn_cast later
 - wait: 1.5
 - key: t
 - wait: 0.8
-- screenshot: tournament_stop_chat
+- screenshot: tournament_stop_later_chat
+- key: Escape
+- wait: 0.5
+- chat: /rpgact tournament claim
+- wait: 2
+- key: t
+- wait: 0.8
+- screenshot: tournament_claim_chat
+- key: Escape
+- wait: 0.5
+- chat: /rpgact tournament claim
+- wait: 2
+- key: t
+- wait: 0.8
+- screenshot: tournament_claim_again_chat
 - key: Escape
 - wait: 0.5
 - chat: /rpgact arena tp
@@ -499,5 +537,45 @@ steps:
   - 8
 - wait: 0.5
 - screenshot: codex
+- click:
+    button: left
+    x: 496
+    y: 298
+- wait: 1.5
+- click:
+    button: left
+    x: 496
+    y: 334
+- wait: 1.0
+- click:
+    button: left
+    x: 496
+    y: 334
+- wait: 1.0
+- click:
+    button: left
+    x: 496
+    y: 334
+- wait: 1.0
+- click:
+    button: left
+    x: 496
+    y: 334
+- wait: 1.0
+- move:
+  - 8
+  - 8
+- wait: 0.5
+- screenshot: codex_lore_factions
+- move:
+  - 568
+  - 226
+- wait: 0.9
+- screenshot: codex_lore_choice_open_tip
+- move:
+  - 604
+  - 226
+- wait: 0.9
+- screenshot: codex_lore_choice_locked_tip
 - key: Escape
 - wait: 1

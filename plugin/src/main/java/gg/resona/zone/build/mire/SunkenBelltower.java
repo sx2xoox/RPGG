@@ -34,11 +34,11 @@ public final class SunkenBelltower implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 3;
     }
 
     static final int W = MireKit.WATER_TOP;
-    static final int BASE = 55, HEIGHT = 34;
+    static final int BASE = 55, HEIGHT = 34, SPIRE = 13;
     static final double LEAN = Math.toRadians(16);
 
     private int[] way;
@@ -83,10 +83,10 @@ public final class SunkenBelltower implements SitePlanner {
     }
 
     private void pool(BlockPlan plan, Ground g, int cx, int cz, long salt) {
-        for (int x = cx - 20; x <= cx + 20; x++) {
-            for (int z = cz - 20; z <= cz + 20; z++) {
+        for (int x = cx - 23; x <= cx + 23; x++) {
+            for (int z = cz - 23; z <= cz + 23; z++) {
                 double a = Math.atan2(z - cz, x - cx);
-                double R = 14 + 2.5 * Math.sin(a * 2 + 0.7) + 1.8 * Rand.patch(salt, x, z, 7);
+                double R = 17 + 2.5 * Math.sin(a * 2 + 0.7) + 1.8 * Rand.patch(salt, x, z, 7);
                 double d = Math.hypot(x + 0.5 - cx - 0.5, z + 0.5 - cz - 0.5);
                 if (d > R) continue;
                 int top = g.top(x, z);
@@ -96,6 +96,7 @@ public final class SunkenBelltower implements SitePlanner {
                 for (int y = W + 1; y <= Math.max(top, W + 1); y++) plan.set(x, y, z, BlockSpec.AIR);
                 double q = Rand.patch(salt + 1, x, z, 3);
                 plan.set(x, bed, z, BlockSpec.of(q > 0.3 ? "MUD" : q > -0.3 ? "CLAY" : "GRAVEL"));
+                g.carve(x, z, bed, W + 1);
                 if (W - bed >= 3 && Rand.u(salt + 2, x, z) < 0.1) {
                     plan.set(x, bed + 1, z, BlockSpec.of("TALL_SEAGRASS", "half=lower"));
                     plan.set(x, bed + 2, z, BlockSpec.of("TALL_SEAGRASS", "half=upper"));
@@ -115,7 +116,7 @@ public final class SunkenBelltower implements SitePlanner {
         int[] bell = null;
         int top = BASE + HEIGHT;
         int belfry = top - 9;
-        for (int y = BASE; y <= top + 6; y++) {
+        for (int y = BASE; y <= top + SPIRE; y++) {
             double off = (y - BASE) * t;
             int ox = (int) Math.round(off * lx), oz = (int) Math.round(off * lz);
             int x0 = cx - 3 + ox, z0 = cz - 3 + oz, x1 = cx + 3 + ox, z1 = cz + 3 + oz;
@@ -159,17 +160,26 @@ public final class SunkenBelltower implements SitePlanner {
                     }
                 }
             } else {
-                // the cap: a stepped slate pyramid, its north-east side fallen in
+                // the spire: a tall slate needle (it is what the bog people see from the thaw road, a black pin leaning
+                // over the reeds), eaves flared one block past the parapet, a hole torn in its north-east face, a
+                // weather-vane rod at the tip
                 int k = y - top - 1;
-                int r = 3 - k * 3 / 5;
-                for (int x = mx - r - 1; x <= mx + r + 1; x++) {
-                    for (int z = mz - r - 1; z <= mz + r + 1; z++) {
-                        boolean edge = Math.max(Math.abs(x - mx), Math.abs(z - mz)) == r + 1 - (k == 0 ? 0 : 1);
-                        if (!edge && r > 0) continue;
-                        if (x > mx && z < mz && Rand.u(salt + 9, x, y, z) < 0.6) continue;
-                        plan.set(x, y, z, BlockSpec.of(r <= 0 ? "DEEPSLATE_TILE_WALL" : "DEEPSLATE_TILES"));
+                double rr = k == 0 ? 4.6 : 3.9 * Math.pow(1 - k / (double) SPIRE, 1.25);
+                for (int x = mx - 5; x <= mx + 5; x++) {
+                    for (int z = mz - 5; z <= mz + 5; z++) {
+                        double d = Math.max(Math.abs(x - mx), Math.abs(z - mz)) * 0.72 + Math.hypot(x - mx, z - mz) * 0.28;
+                        if (d > rr + 0.35) continue;
+                        boolean shell = d > rr - 1.05 || k == 0;
+                        if (!shell) {
+                            plan.set(x, y, z, BlockSpec.AIR);
+                            continue;
+                        }
+                        if (k > 1 && k < SPIRE - 4 && x > mx && z < mz && Rand.u(salt + 9, x, y, z) < 0.55) continue;   // torn face
+                        String m = k == 0 ? "POLISHED_DEEPSLATE" : Rand.u(salt + 10, x, y, z) < 0.12 ? "COBBLED_DEEPSLATE" : "DEEPSLATE_TILES";
+                        plan.set(x, y, z, BlockSpec.of(m));
                     }
                 }
+                if (rr < 0.9) plan.set(mx, y, mz, BlockSpec.of(k >= SPIRE - 1 ? "LIGHTNING_ROD" : "DEEPSLATE_TILE_WALL"));
             }
         }
         // corner buttresses at the foot, the downhill (south-west) pair heavier: the tower is falling onto them
@@ -273,7 +283,7 @@ public final class SunkenBelltower implements SitePlanner {
     private void lanes(BlockPlan plan, Ground g, int cx, int cz, long salt) {
         // from the thaw road to the shrine, and from the shrine to the tower landing
         Paths.lay(plan, g, new double[]{-1371, way[1] + 1.5, -1392, way[1] - 1, way[0] + 11, way[1] + 0.5}, 2.6, MireKit.LANE, salt);
-        Paths.lay(plan, g, new double[]{way[0] - 11, way[1] + 6, way[0] - 26, way[1] + 12, cx + 19, cz - 2, cx + 13, cz + 0.5}, 2.4, MireKit.LANE, salt + 1);
+        Paths.lay(plan, g, new double[]{way[0] - 11, way[1] + 6, way[0] - 26, way[1] + 12, cx + 26, cz - 2, cx + 21, cz + 0.5}, 2.4, MireKit.LANE, salt + 1);
         MireKit.lamp(plan, g, -1390, way[1] - 4, salt + 2);
         MireKit.lamp(plan, g, way[0] - 28, way[1] + 9, salt + 3);
     }

@@ -31,11 +31,16 @@ public final class FishingRecords {
 
     /** Returns the rolled length (cm), or 0 when the item has no record entry. */
     public double onCatch(Player p, String item, String table, String zone) {
+        return onCatch(p, item, table, zone, ThreadLocalRandom.current().nextDouble());
+    }
+
+    /** Same with a fixed size draw {@code u} in [0, 1) ({@code /rpgact fish <item> [u]} tests a size tier). */
+    public double onCatch(Player p, String item, String table, String zone, double u) {
         PlayerSession s = act.session(p);
         if (s == null) return 0;
         FishSpecies f = act.fish.find(item).orElse(null);
         if (f == null) return 0;
-        double cm = FishSize.length(f, ThreadLocalRandom.current().nextDouble());
+        double cm = FishSize.length(f, u);
         FishSize.Grade g = FishSize.grade(f, cm);
         ActivityAccount.FishRecord rec = act.account(s).fish.computeIfAbsent(item, k -> new ActivityAccount.FishRecord());
         boolean best = cm > rec.best;

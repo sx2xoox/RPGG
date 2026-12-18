@@ -49,11 +49,18 @@ public final class BankMenu extends Menu {
 
     private final BankService bank;
     private final BankView view;
+    /** Reopens the screen this window came from (the hub); null = slot 45 closes. Kept across tabs and pages. */
+    private final Runnable back;
 
     public BankMenu(Player viewer, BankService bank, BankView view) {
+        this(viewer, bank, view, null);
+    }
+
+    public BankMenu(Player viewer, BankService bank, BankView view, Runnable back) {
         super(viewer, 6);
         this.bank = bank;
         this.view = view;
+        this.back = back;
     }
 
     @Override
@@ -76,11 +83,11 @@ public final class BankMenu extends Menu {
     private void again() {
         if (!viewer.isOnline()) return;
         if (viewer.getOpenInventory().getTopInventory().getHolder(false) == this) refresh();
-        else new BankMenu(viewer, bank, view).open();
+        else new BankMenu(viewer, bank, view, back).open();
     }
 
     private void reopen() {
-        if (viewer.isOnline()) new BankMenu(viewer, bank, view).open();
+        if (viewer.isOnline()) new BankMenu(viewer, bank, view, back).open();
     }
 
     @Override
@@ -112,16 +119,16 @@ public final class BankMenu extends Menu {
     }
 
     private void renderBar(PlayerSession s, int page, int pages) {
-        set(CLOSE, Button.of(Ui.icon("gui/close", Material.BARRIER, Ui.line("economy.ui.close"), List.of()), ctx -> viewer.closeInventory()));
+        set(CLOSE, Ui.closeOrBack(viewer, back));
 
         boolean shared = view.shared();
         set(TAB_CHARACTER, Button.of(Ui.icon("gui/feature/bank", Material.CHEST, Ui.line("economy.bank.tab.character"),
                 List.of(Ui.line(shared ? "economy.ui.tab_open" : "economy.ui.tab_current")), !shared), ctx -> {
-            if (plain(ctx) && shared && !bank.busy(viewer)) bank.open(viewer, false);
+            if (plain(ctx) && shared && !bank.busy(viewer)) bank.open(viewer, false, back);
         }));
         set(TAB_SHARED, Button.of(Ui.icon("gui/bank/shared", Material.ENDER_CHEST, Ui.line("economy.bank.tab.shared"),
                 List.of(Ui.line("economy.bank.tab.shared_lore"), Ui.line(shared ? "economy.ui.tab_current" : "economy.ui.tab_open")), shared), ctx -> {
-            if (plain(ctx) && !shared && !bank.busy(viewer)) bank.open(viewer, true);
+            if (plain(ctx) && !shared && !bank.busy(viewer)) bank.open(viewer, true, back);
         }));
 
         if (page > 0) {

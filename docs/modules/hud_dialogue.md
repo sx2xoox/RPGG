@@ -530,7 +530,9 @@ false`), `error`(§6.1). 끝 이유는 디버그 로그에 남긴다.
   (JUMP_STRENGTH, `MULTIPLY_SCALAR_1` −1, `addTransientModifier`, 저장 안 됨).
 - 풀 때: `setWalkSpeed(백업)` 다음 `MOVEMENT_SPEED` 기본값을 백업 값으로 다시 맞춘다(`setWalkSpeed(v)` 는 기본값을
   v/2 로 덮어쓰므로, 누가 기본값을 따로 바꿔 둔 경우 그 값을 지킨다). 백업이 0 이하·NaN 이면 걸음 0.2·기본값 0.1.
-  닫기·접속 정리 모두 같은 함수를 쓴다. 이 값들을 다른 코드는 쓰지 않는다(`setWalkSpeed` 호출은 지금 코드에 없음).
+  닫기·접속 정리 모두 같은 함수를 쓴다. 이 값들을 쓰는 다른 코드는 튜토리얼 인트로 컷신뿐이다(`Cinematic.freeze` 가
+  `MovementLock.lock/unlock` 을 그대로 부른다, docs/modules/tutorial.md). 둘이 겹치면 먼저 건 쪽의 백업 하나만 남고, 먼저 푸는
+  쪽이 둘 다 푼다.
 - `setWalkSpeed` 는 능력치와 속성 기본값을 함께 바꾸고 **둘 다 플레이어 데이터에 저장된다**. 그래서 PDC 백업이 있으면
   접속 때 반드시 되돌리고 백업을 지운다. 서버가 멈춰 닫기가 안 돈 경우도 이것으로 풀린다. 이 접속 정리 처리기는
   `dialogue.enabled: false` 여도, HUD 모듈이 꺼져 있어도 등록한다(예전에 걸린 잠금을 풀어야 하므로).

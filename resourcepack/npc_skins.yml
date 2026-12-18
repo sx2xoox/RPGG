@@ -89,6 +89,7 @@ skins:
     region: lumen_harbor
     kind: villager
     src: entity/npc/tobi.png
+    hat: npc/drover_hood
   kasim:
     model: wide
     region: lumen_harbor
@@ -132,11 +133,13 @@ skins:
     region: rustwood
     kind: villager
     src: entity/npc/pippin.png
+    hat: npc/work_goggles
   ibra:
     model: slim
     region: glass_dunes
     kind: villager
     src: entity/npc/ibra.png
+    hat: npc/head_wrap
   tali:
     model: wide
     region: glass_dunes
@@ -147,6 +150,7 @@ skins:
     region: glass_dunes
     kind: villager
     src: entity/npc/selma.png
+    hat: npc/head_wrap_indigo
   norman:
     model: wide
     region: hushed_tundra
@@ -158,6 +162,7 @@ skins:
     region: hushed_tundra
     kind: guard
     src: entity/npc/isu.png
+    hat: npc/scout_helm_tundra
   mor:
     model: wide
     region: ashen_mire
@@ -194,3 +199,48 @@ skins:
     region: training
     kind: prop
     src: entity/npc/training_dummy.png
+  wanderer_oso:
+    model: wide
+    region: rustwood
+    kind: merchant
+    src: entity/npc/wanderer_oso.png
+  wanderer_safira:
+    model: slim
+    region: glass_dunes
+    kind: merchant
+    src: entity/npc/wanderer_safira.png
+  wanderer_bello:
+    model: wide
+    region: whispering_fields
+    kind: merchant
+    src: entity/npc/wanderer_bello.png
+  wanderer_hera:
+    model: slim
+    region: hushed_tundra
+    kind: merchant
+    src: entity/npc/wanderer_hera.png
+  hans_grain:
+    model: wide
+    region: whispering_fields
+    kind: villager
+    src: entity/npc/hans_grain.png
+  irma_timber:
+    model: wide
+    region: rustwood
+    kind: villager
+    src: entity/npc/irma_timber.png
+  karim_caravan:
+    model: wide
+    region: glass_dunes
+    kind: villager
+    src: entity/npc/karim_caravan.png
+  elsa_supply:
+    model: wide
+    region: hushed_tundra
+    kind: villager
+    src: entity/npc/elsa_supply.png
+  tun_herbs:
+    model: wide
+    region: ashen_mire
+    kind: villager
+    src: entity/npc/tun_herbs.png

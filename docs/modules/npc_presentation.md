@@ -428,6 +428,17 @@ TextDisplay는 거리와 함께 작아지므로 크기가 다른 판 **네 벌**
 표식은 이름보다 조금 크게(1.3배 남짓) 보이고, 3블록에서 얼굴보다 작다(지금 2.4배는 3블록에서 약 90px, 결함 5).
 지금 2.4배가 16블록에서 17px로 알맞다는 조사 결과를 모든 단계의 작은 쪽 기준으로 삼았다. 표식 탐색 거리 48은 그대로 둔다.
 
+### 4.4.1 모자·투구 높이
+
+머리 칸에 무언가를 쓴 NPC는 이름표 판과 퀘스트 표식을 `nameplate.head-lift` 만큼 더 올린다(`NpcEntities.headLift`). 모자
+꼭대기가 `nameplate.height`(0.22) 보다 높고, 넓은 챙은 눈높이에서 판 아래 끝을 가렸다. 쓴 것의 id(`npc/straw_hat`, 아이템
+id, 재료 이름)로 먼저 찾고, 없으면 종류(`model`·`item`·`material`) 값. 판 높이 + 머리 올림 + 단계 `lift` 순서로 더한다.
+
+```yaml
+nameplate:
+  head-lift: {model: 0.14, item: 0.16, material: 0.08, npc/straw_hat: 0.2, npc/fur_cap: 0.18, npc/work_goggles: 0}
+```
+
 ### 4.5 NPC별 덮어쓰기
 
 차양, 처마, 랜턴에 가리는 NPC를 위해 `modules/npc.yml` 에 덮어쓰기 표를 둔다. 콘텐츠 파일(`content/npcs`)은 SKINS 갈래가 고치므로 여기에 넣지 않는다.

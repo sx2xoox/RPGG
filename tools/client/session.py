@@ -223,6 +223,8 @@ class Session:
     def deploy_plugin(self):
         """Copy the already-built plugin jar into the server (no build; run gradle first)."""
         jars = sorted((REPO / "plugin" / "build" / "libs").glob("Resona-*.jar"), key=lambda p: p.stat().st_mtime)
+        if getattr(self.args, "plugin_jar", None):  # a frozen copy, so a concurrent gradle run cannot swap it
+            jars = [Path(self.args.plugin_jar)]
         if not jars:
             raise RuntimeError("--deploy-plugin: no plugin/build/libs/Resona-*.jar (build it first)")
         for old in (SERVER_DIR / "plugins").glob("Resona-*.jar"):
@@ -433,6 +435,8 @@ def main():
     ap.add_argument("--lock-timeout", type=float, default=900)
     ap.add_argument("--deploy-plugin", action="store_true",
                     help="copy plugin/build/libs/Resona-*.jar into the server first (does not build)")
+    ap.add_argument("--plugin-jar", help="with --deploy-plugin: deploy this jar instead of the newest build output "
+                    "(pair it with --pack from the same build)")
     ap.add_argument("--log-lines", type=int, default=400, help="lines of client/server log kept in the output folder")
     ap.add_argument("--keep-open", action="store_true", help="leave everything running after the script")
     a = ap.parse_args()

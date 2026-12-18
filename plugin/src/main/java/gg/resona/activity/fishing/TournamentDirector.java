@@ -49,6 +49,8 @@ public final class TournamentDirector {
         public final long end;
         public final LinkedHashMap<UUID, TournamentScore> cards = new LinkedHashMap<>();
         public final Map<UUID, String> names = new HashMap<>();
+        /** The character each angler fished on (results go to that character, now or at its next login). */
+        final Map<UUID, Long> characters = new HashMap<>();
         final BossBar bar;
         final Set<UUID> viewers = new HashSet<>();
         long lastBroadcast;
@@ -67,6 +69,7 @@ public final class TournamentDirector {
     }
 
     private final Act act;
+    private final PendingResults pending;
     private final Map<String, Running> running = new LinkedHashMap<>();
     /** Slots already started or announced (id@startMillis). */
     private final Set<String> started = new HashSet<>();
@@ -75,6 +78,7 @@ public final class TournamentDirector {
 
     public TournamentDirector(Act act) {
         this.act = act;
+        this.pending = new PendingResults(act.plugin);
     }
 
     public Collection<Running> running() {
@@ -160,6 +164,7 @@ public final class TournamentDirector {
         TournamentScore card = r.cards.computeIfAbsent(p.getUniqueId(), k -> new TournamentScore(act.config.tournamentGapSeconds() * 1000L));
         boolean first = card.count() == 0;
         r.names.put(p.getUniqueId(), p.getName());
+        r.characters.put(p.getUniqueId(), s.character().id());
         double pts = FishSize.points(f, cm);
         if (!card.add(new TournamentScore.Catch(f.id(), cm, pts), act.now())) {
             act.toast(p, Toast.Kind.WARN, Messages.get("activity.tournament.too_fast"), "activity.tournament", 1800);
@@ -227,6 +232,10 @@ public final class TournamentDirector {
 
     /** Ends a tournament; {@code pay} false voids it (no rewards). */
     public void settle(Running r, boolean pay) {
+        settle(r, pay, false);
+    }
+
+    private void settle(Running r, boolean pay, boolean later) {
         running.remove(r.def.id());
         for (UUID u : r.viewers) {
             Player p = Bukkit.getPlayer(u);
@@ -251,47 +260,81 @@ public final class TournamentDirector {
                     Text.ph("score", Formats.decimal(r.cards.get(u).score())), Text.ph("count", r.cards.get(u).count())));
         }
         if (podium.size() == 1) podium.add(Messages.get("activity.tournament.result_nobody"));
-        int level = act.zoneLevel(r.def.zone());
         int place = 0;
         for (UUID u : rank) {
             place++;
             TournamentScore card = r.cards.get(u);
             Player p = Bukkit.getPlayer(u);
             PlayerSession s = act.session(p);
-            if (s == null) continue;
-            for (Component l : podium) p.sendMessage(l);
+            Long fished = r.characters.get(u);
+            boolean here = !later && s != null && (fished == null || fished == s.character().id());
+            if (s != null) for (Component l : podium) p.sendMessage(l);
             if (card.count() < r.def.minCatches()) {
-                Messages.send(p, "activity.tournament.too_few", Text.ph("count", card.count()), Text.ph("min", r.def.minCatches()));
+                if (s != null) Messages.send(p, "activity.tournament.too_few", Text.ph("count", card.count()), Text.ph("min", r.def.minCatches()));
                 continue;
             }
-            int lv = Math.max(level, Math.min(s.level(), level + 15));
-            ActivityData data = act.data(s);
-            data.tourney.entered++;
-            List<Component> got = new ArrayList<>(act.pay(s, r.def.participation(), lv, "tournament:" + r.def.id(), "tournament"));
-            if (place <= 3 && place <= r.def.places().size()) {
-                ActReward pr = r.def.places().get(place - 1);
-                got.addAll(act.pay(s, pr, lv, "tournament:" + r.def.id(), "tournament"));
-                data.tourney.podiums++;
+            if (here) {
+                payout(p, s, r.def, place, card.score(), card.count());
+            } else if (fished != null) {
+                // logged out or on another character: the fishing character gets it at its next login
+                pending.store(u, fished, new PendingResults.Result(r.def.id(), place, card.score(), card.count(), act.now()));
+                if (s != null) Messages.send(p, "activity.tournament.result_later", Text.ph("place", place));
             }
-            if (place == 1) {
-                data.tourney.wins++;
-                if (data.tourney.firstWins.add(r.def.id()) && r.def.firstWin() != null) {
-                    ItemService items = act.find(ItemService.class).orElse(null);
-                    ItemStack rod = items == null ? null : items.create(r.def.firstWin(), 1);
-                    if (rod != null) {
-                        items.give(p, rod);
-                        got.add(Messages.get("activity.reward.item", Text.ph("item", Act.itemName(rod)), Text.ph("amount", 1)));
-                    }
-                }
-                if (r.def.winTitle() != null) {
-                    got.addAll(act.pay(s, new ActReward(0, 0, 0, 0, Map.of(), List.of(r.def.winTitle()), Map.of()), lv,
-                            "tournament:" + r.def.id(), "tournament"));
-                }
-            }
-            Messages.send(p, "activity.tournament.result_you", Text.ph("place", place), Text.ph("score", Formats.decimal(card.score())),
-                    Text.ph("rewards", Act.join(got)));
-            RpgActivityEvent.fire(p, Activity.INTERACT, "tournament:" + r.def.id(), 1, Map.of("place", Integer.toString(place)));
         }
+    }
+
+    /** Pays one angler's result of a settled tournament. */
+    private void payout(Player p, PlayerSession s, TournamentDef def, int place, double score, int count) {
+        int level = act.zoneLevel(def.zone());
+        int lv = Math.max(level, Math.min(s.level(), level + 15));
+        ActivityData data = act.data(s);
+        data.tourney.entered++;
+        List<Component> got = new ArrayList<>(act.pay(s, def.participation(), lv, "tournament:" + def.id(), "tournament"));
+        if (place <= 3 && place <= def.places().size()) {
+            ActReward pr = def.places().get(place - 1);
+            got.addAll(act.pay(s, pr, lv, "tournament:" + def.id(), "tournament"));
+            data.tourney.podiums++;
+        }
+        if (place == 1) {
+            data.tourney.wins++;
+            if (data.tourney.firstWins.add(def.id()) && def.firstWin() != null) {
+                ItemService items = act.find(ItemService.class).orElse(null);
+                ItemStack rod = items == null ? null : items.create(def.firstWin(), 1);
+                if (rod != null) {
+                    items.give(p, rod);
+                    got.add(Messages.get("activity.reward.item", Text.ph("item", Act.itemName(rod)), Text.ph("amount", 1)));
+                }
+            }
+            if (def.winTitle() != null) {
+                got.addAll(act.pay(s, new ActReward(0, 0, 0, 0, Map.of(), List.of(def.winTitle()), Map.of()), lv,
+                        "tournament:" + def.id(), "tournament"));
+            }
+        }
+        Messages.send(p, "activity.tournament.result_you", Text.ph("place", place), Text.ph("score", Formats.decimal(score)),
+                Text.ph("rewards", Act.join(got)));
+        RpgActivityEvent.fire(p, Activity.INTERACT, "tournament:" + def.id(), 1, Map.of("place", Integer.toString(place)));
+    }
+
+    /** Character loaded: pays tournament results that ended while it was away. */
+    public void claimPending(Player p, PlayerSession s) {
+        long character = s.character().id();
+        pending.claim(p.getUniqueId(), character, list -> {
+            PlayerSession now = act.session(p);
+            if (now == null || now.character().id() != character) {
+                // switched again before the read finished: put them back for that character
+                for (PendingResults.Result r : list) pending.store(p.getUniqueId(), character, r);
+                return;
+            }
+            for (PendingResults.Result r : list) {
+                TournamentDef def = act.tournaments.find(r.tournament()).orElse(null);
+                if (def == null) {
+                    act.plugin.getLogger().warning("[activity] dropped a stored result of removed tournament " + r.tournament());
+                    continue;
+                }
+                Messages.send(p, "activity.tournament.result_late", Text.ph("name", Text.mm(def.name())));
+                payout(p, now, def, r.place(), r.score(), r.catches());
+            }
+        });
     }
 
     /** Server stop: settle tournaments past half time, void the rest. */
@@ -302,9 +345,14 @@ public final class TournamentDirector {
 
     /** Admin stop: settle now (pay) or void. */
     public boolean stop(String id, boolean pay) {
+        return stop(id, pay, false);
+    }
+
+    /** {@code later}: store every result as if its angler were offline (tests the next-login payout). */
+    public boolean stop(String id, boolean pay, boolean later) {
         Running r = running.get(id);
         if (r == null) return false;
-        settle(r, pay);
+        settle(r, pay, later);
         return true;
     }
 }

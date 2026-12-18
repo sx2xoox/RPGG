@@ -88,6 +88,21 @@ public final class Tooltips {
 
     // ------------------------------------------------------------------ lore
 
+    /** Extra lore section of gear contributed by another module (unique effects, set mechanics). */
+    public interface Section {
+        List<Component> lines(ItemDef def, ItemData data, TooltipContext ctx);
+    }
+
+    private static final List<Section> SECTIONS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public static void addSection(Section s) {
+        if (s != null && !SECTIONS.contains(s)) SECTIONS.add(s);
+    }
+
+    public static void removeSection(Section s) {
+        SECTIONS.remove(s);
+    }
+
     public Rendered render(ItemDef def, ItemData data, TooltipContext ctx) {
         List<List<Component>> sections = new ArrayList<>();
         sections.add(List.of(header(def, data)));
@@ -97,6 +112,13 @@ public final class Tooltips {
             affixLines.addAll(socketLines(data));
             sections.add(affixLines);
             if (def.setId() != null) sections.add(setBlock(def, ctx));
+            for (Section x : SECTIONS) {
+                try {
+                    sections.add(x.lines(def, data, ctx));
+                } catch (RuntimeException ignored) {
+                    // a broken contributor must not break every tooltip
+                }
+            }
         }
         sections.add(descriptionLines(def));
         sections.add(requirementLines(def, data, ctx));

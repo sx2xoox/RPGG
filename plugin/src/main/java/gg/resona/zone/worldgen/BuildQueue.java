@@ -158,10 +158,7 @@ public final class BuildQueue {
             finish(job, plan);
             return;
         }
-        List<long[]> chunks = new ArrayList<>();
-        for (int cx = b[0] >> 4; cx <= b[2] >> 4; cx++) {
-            for (int cz = b[1] >> 4; cz <= b[3] >> 4; cz++) chunks.add(new long[]{cx, cz});
-        }
+        List<long[]> chunks = chunksOf(plan, b);
         List<CompletableFuture<Chunk>> loads = new ArrayList<>();
         for (long[] c : chunks) loads.add(job.world().getChunkAtAsync((int) c[0], (int) c[1]));
         CompletableFuture.allOf(loads.toArray(CompletableFuture[]::new)).whenComplete((v, err) -> plugin.getServer()
@@ -175,6 +172,33 @@ public final class BuildQueue {
                     runner = new Runner(job, plan, chunks);
                     runner.start();
                 }));
+    }
+
+    /**
+     * The chunks a plan touches: those holding cells and restored columns, plus the whole area of every sweep (with its
+     * reach) and terrain operation. A sparse plan spread over a wide box (sky bridges, long roads) loads and holds only
+     * what it writes instead of every chunk of its bounding box.
+     */
+    static List<long[]> chunksOf(BlockPlan plan, int[] b) {
+        java.util.Set<Long> keys = new java.util.LinkedHashSet<>();
+        java.util.function.BiConsumer<Integer, Integer> add = (cx, cz) -> keys.add(((long) cx << 32) ^ (cz & 0xffffffffL));
+        for (long k : plan.cells().keySet()) add.accept(BlockPlan.keyX(k) >> 4, BlockPlan.keyZ(k) >> 4);
+        for (BlockPlan.TerrainOp t : plan.terrain()) {
+            for (int cx = t.x0() >> 4; cx <= t.x1() >> 4; cx++) for (int cz = t.z0() >> 4; cz <= t.z1() >> 4; cz++) add.accept(cx, cz);
+        }
+        for (BlockPlan.SweepOp t : plan.sweeps()) {
+            for (int cx = (t.x0() - t.reach()) >> 4; cx <= (t.x1() + t.reach()) >> 4; cx++) {
+                for (int cz = (t.z0() - t.reach()) >> 4; cz <= (t.z1() + t.reach()) >> 4; cz++) add.accept(cx, cz);
+            }
+        }
+        for (BlockPlan.RestoreOp r : plan.restores()) {
+            for (int x = r.x0(); x <= r.x1(); x++) {
+                for (int z = r.z0(); z <= r.z1(); z++) if (r.covers(x, z)) add.accept(x >> 4, z >> 4);
+            }
+        }
+        List<long[]> out = new ArrayList<>(keys.size());
+        for (long k : keys) out.add(new long[]{(int) (k >> 32), (int) k});
+        return out;
     }
 
     private void fail(Job job, Throwable err) {

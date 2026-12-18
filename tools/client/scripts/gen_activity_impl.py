@@ -124,13 +124,22 @@ def race():
 
 def tournament():
     s = [{"chat": "/rpgact tournament start harbor_dawn_cast 5"}, {"wait": 2}, *chat_shot("tournament_start_chat"),
-         {"chat": "/rpgact fish mackerel"}, {"wait": 1}, {"chat": "/rpgact fish golden_carp"}, {"wait": 1.5},
+         # fixed size draws: mackerel 0.97 = 월척 (silver plaque), golden carp 0.995 = record class (gold plaque),
+         # trout 0.85 = big one (bronze plaque); the tournament counts at most one fish per 6 s
+         {"chat": "/rpgact fish mackerel 0.97"}, {"wait": 6.5}, {"chat": "/rpgact fish golden_carp 0.995"}, {"wait": 6.5},
+         {"chat": "/rpgact fish trout 0.85"}, {"wait": 1.5}, {"chat": "/rpgact fish smelt"}, {"wait": 1.5},
          *chat_shot("fish_catch_chat"),
          {"chat": "/activities"}, {"wait": 2}, *click(9, 1.8), {"move": [8, 8]}, {"wait": 0.5},
          {"screenshot": "book_fishing_live"}, *hover(2, "book_fishing_live_tip"), *hover(9, "book_fishing_tab_live_tip")]
     # the fish records follow the tournaments in the same list
-    s += [*hover(11, "book_fishing_record_tip"), {"key": "Escape"}, {"wait": 1},
-          {"chat": "/rpgact tournament stop harbor_dawn_cast void"}, {"wait": 1.5}, *chat_shot("tournament_stop_chat")]
+    # fish order (by max length): smelt slot 13, mackerel 20, trout 22, golden carp 29
+    s += [*hover(11, "book_fishing_record_tip"), *hover(13, "book_fishing_smelt_tip"),
+          *hover(20, "book_fishing_plaque_trophy_tip"), *hover(22, "book_fishing_plaque_big_tip"),
+          *hover(29, "book_fishing_plaque_record_tip"), {"key": "Escape"}, {"wait": 1},
+          # settle as if the angler were offline (result stored in activity_pending), then claim it like a login does
+          {"chat": "/rpgact tournament stop harbor_dawn_cast later"}, {"wait": 1.5}, *chat_shot("tournament_stop_later_chat"),
+          {"chat": "/rpgact tournament claim"}, {"wait": 2}, *chat_shot("tournament_claim_chat"),
+          {"chat": "/rpgact tournament claim"}, {"wait": 2}, *chat_shot("tournament_claim_again_chat")]
     return s
 
 
@@ -151,7 +160,14 @@ def branches():
          {"key": "f"}, {"wait": 1.6}, {"screenshot": "bori_after_witch_book_2"},
          {"key": {"key": "shift", "hold": 0.4}}, {"wait": 22}, *chat_shot("codex_unlock_chat"),
          {"chat": "/codex"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "codex"},
-         {"key": "Escape"}, {"wait": 1}]
+         # lore tab, filter cycled to factions (all -> history -> places -> people -> factions): the Bran choice page
+         # (opened, choice icon) at slot 11 and the other answer's page (locked) at slot 12
+         *click(27, 1.5)]
+    for _ in range(4):
+        s += click(36, 1.0)
+    s += [{"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "codex_lore_factions"},
+          *hover(11, "codex_lore_choice_open_tip"), *hover(12, "codex_lore_choice_locked_tip"),
+          {"key": "Escape"}, {"wait": 1}]
     return s
 
 

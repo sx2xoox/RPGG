@@ -50,15 +50,18 @@ final class EquipmentMenu extends Menu {
 
     static final int HELMET = 1, CHEST = 10, LEGS = 19, BOOTS = 28;
     static final int AMULET = 7, RING_1 = 16, RING_2 = 25, RELIC = 34;
-    static final int WEAPON = 40, SUMMARY = 49, HELP = 53;
+    static final int WEAPON = 40, BACK = 45, SUMMARY = 49, HELP = 53;
 
     private final EquipmentManager equipment;
     private final ItemService items;
+    /** Reopens the screen this window came from (the hub); null = slot 45 closes. */
+    private final Runnable back;
 
-    EquipmentMenu(Player viewer, EquipmentManager equipment, ItemService items) {
+    EquipmentMenu(Player viewer, EquipmentManager equipment, ItemService items, Runnable back) {
         super(viewer, 6);
         this.equipment = equipment;
         this.items = items;
+        this.back = back;
     }
 
     private static final String BACKGROUND = "menu.bg.equipment";
@@ -88,6 +91,11 @@ final class EquipmentMenu extends Menu {
         accessory(s, RELIC, AccessorySlot.RELIC);
         weapon(inv.getItemInMainHand());
         set(SUMMARY, Button.display(summary(s)));
+        set(BACK, Button.of(ItemBuilder.of(Material.ARROW).model(back == null ? "gui/close" : "gui/back")
+                .name(Messages.item(back == null ? "item.menu.equipment.close" : "item.menu.equipment.back")).menuItem().build(), ctx -> {
+            if (back != null) back.run();
+            else viewer.closeInventory();
+        }));
         set(HELP, Button.display(ItemBuilder.of(Material.PAPER).model("gui/info")
                 .name(Messages.item("item.menu.equipment.help_name"))
                 .lore(lines("item.menu.equipment.help_lore")).menuItem().build()));

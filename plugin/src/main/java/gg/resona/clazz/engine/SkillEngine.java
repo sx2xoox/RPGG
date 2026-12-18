@@ -83,6 +83,7 @@ public final class SkillEngine {
     private Config config;
     private boolean hudShowsFeedback;
     private SkillModifiers modifiers = SkillModifiers.NONE;
+    private SkillOverlay overlay = SkillOverlay.NONE;
     /** Weapon family whose {@code by_weapon} variant a character casts (held family, else chosen). */
     private Function<PlayerSession, gg.resona.item.model.WeaponType> familyResolver = s -> null;
 
@@ -115,7 +116,49 @@ public final class SkillEngine {
     /** Installs the talent hook (null = none). Also shared with the action executor. */
     public void modifiers(SkillModifiers m) {
         this.modifiers = m == null ? SkillModifiers.NONE : m;
-        exec.modifiers(this.modifiers);
+        exec.modifiers(withOverlay(this.modifiers));
+    }
+
+    /** Installs the build layer (engravings, crossing, gear patches); null = none. */
+    public void overlay(SkillOverlay o) {
+        this.overlay = o == null ? SkillOverlay.NONE : o;
+        exec.modifiers(withOverlay(this.modifiers));
+    }
+
+    public SkillOverlay overlay() {
+        return overlay;
+    }
+
+    /** Talent modifiers with the overlay's power factor folded in (what the action executor sees). */
+    private SkillModifiers withOverlay(SkillModifiers m) {
+        return new SkillModifiers() {
+            @Override
+            public double power(PlayerSession s, SkillDef skill) {
+                return m.power(s, skill) * overlay.powerFactor(s, skill);
+            }
+
+            @Override
+            public double cooldownFactor(PlayerSession s, SkillDef skill) {
+                return m.cooldownFactor(s, skill);
+            }
+
+            @Override
+            public double costFactor(PlayerSession s, SkillDef skill) {
+                return m.costFactor(s, skill);
+            }
+
+            @Override
+            public void skillHit(Player caster, SkillDef skill, LivingEntity target) {
+                m.skillHit(caster, skill, target);
+            }
+        };
+    }
+
+    /** Rank a character casts a skill at: its learned rank, or the crossing rank for its borrowed skill. */
+    public int rankOf(PlayerSession s, SkillData data, String id) {
+        int r = data.rank(id);
+        if (r > 0 || id == null || id.isEmpty()) return r;
+        return id.equals(overlay.crossSkill(s)) ? overlay.crossRank(s) : 0;
     }
 
     public SkillModifiers modifiers() {
@@ -128,14 +171,25 @@ public final class SkillEngine {
 
     /** The definition a character casts right now: the {@code by_weapon} variant of its weapon family. */
     public SkillDef resolve(PlayerSession s, SkillDef skill) {
-        if (skill == null || !skill.hasVariants()) return skill;
+        if (skill == null) return null;
+        if (!skill.hasVariants()) return overlay.apply(s, skill);
         gg.resona.item.model.WeaponType t;
         try {
             t = familyResolver.apply(s);
         } catch (RuntimeException ex) {
             t = null;
         }
-        return skill.forFamily(t);
+        return overlay.apply(s, skill.forFamily(t));
+    }
+
+    /** The weapon variant a character would cast, before the build overlay (engraving previews). */
+    public SkillDef variant(PlayerSession s, SkillDef skill) {
+        if (skill == null || !skill.hasVariants()) return skill;
+        try {
+            return skill.forFamily(familyResolver.apply(s));
+        } catch (RuntimeException ex) {
+            return skill;
+        }
     }
 
     public void hudShowsFeedback(boolean v) {
@@ -161,7 +215,8 @@ public final class SkillEngine {
     // ------------------------------------------------------------------ cooldown math
 
     public long cooldownMillis(PlayerSession s, SkillDef skill, int rank) {
-        double base = skill.cooldown().at(rank) * Math.clamp(modifiers.cooldownFactor(s, skill), 0, 1);
+        double base = skill.cooldown().at(rank) * Math.clamp(modifiers.cooldownFactor(s, skill), 0, 1)
+                * Math.clamp(overlay.cooldownScale(s, skill), 0.1, 4);
         return Cooldowns.effectiveMillis(base, s.stat(Stat.COOLDOWN_REDUCTION), config.cdrCap());
     }
 
@@ -204,8 +259,9 @@ public final class SkillEngine {
         String id = slot >= 0 && slot < bar.size() ? bar.get(slot) : "";
         if (id == null || id.isEmpty()) return fail(s, st, Fail.EMPTY_SLOT);
         SkillDef skill = resolve(s, skills.apply(id));
-        int rank = data.rank(id);
-        if (skill == null || rank < 1 || !skill.classId().equals(s.classId())) return fail(s, st, Fail.NOT_LEARNED);
+        int rank = rankOf(s, data, id);
+        if (skill == null || rank < 1 || !(skill.classId().equals(s.classId()) || id.equals(overlay.crossSkill(s))))
+            return fail(s, st, Fail.NOT_LEARNED);
 
         CasterState.Cast current = st.cast;
         if (current != null) {
@@ -824,7 +880,7 @@ public final class SkillEngine {
         long now = System.currentTimeMillis();
         long gcdLeft = Math.max(0, st.gcdUntil - now);
         List<SkillBarState.Slot> slots = new ArrayList<>(Loadout.SLOTS);
-        List<String> bar = Loadout.sanitize(data.loadout, id -> data.rank(id) > 0 && skills.apply(id) != null);
+        List<String> bar = Loadout.sanitize(data.loadout, id -> rankOf(s, data, id) > 0 && skills.apply(id) != null);
         for (int i = 0; i < Loadout.SLOTS; i++) {
             String id = bar.get(i);
             SkillDef def = id.isEmpty() ? null : resolve(s, skills.apply(id));
@@ -832,7 +888,7 @@ public final class SkillEngine {
                 slots.add(new SkillBarState.Slot(i, null, null, null, 0, 0, 0, 0, true, false, false));
                 continue;
             }
-            int rank = data.rank(id);
+            int rank = rankOf(s, data, id);
             long left = Cooldowns.remaining(st.readyAt(id), now);
             long total = st.cooldownTotal(id);
             if (gcdLeft > left) {

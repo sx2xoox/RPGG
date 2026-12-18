@@ -26,6 +26,9 @@ items:
   gui/activity/tournament: {texture: {sprite: item/activity/gui/tournament}}
   gui/activity/tournament_live: {texture: {sprite: item/activity/gui/tournament_live}}
   gui/activity/fish_unknown: {texture: {sprite: item/activity/gui/fish_unknown}}
+  gui/activity/fish_plaque_big: {texture: {sprite: item/activity/gui/fish_plaque_big}}
+  gui/activity/fish_plaque_trophy: {texture: {sprite: item/activity/gui/fish_plaque_trophy}}
+  gui/activity/fish_plaque_record: {texture: {sprite: item/activity/gui/fish_plaque_record}}
   gui/activity/medal_gold: {texture: {sprite: item/activity/gui/medal_gold}}
   gui/activity/medal_silver: {texture: {sprite: item/activity/gui/medal_silver}}
   gui/activity/medal_bronze: {texture: {sprite: item/activity/gui/medal_bronze}}
@@ -51,4 +54,5 @@ items:
   currency/artisan_seal_small: {texture: {sprite: item/activity/currency/artisan_seal_small}}
   currency/artisan_seal_medium: {texture: {sprite: item/activity/currency/artisan_seal_medium}}
   currency/artisan_seal_large: {texture: {sprite: item/activity/currency/artisan_seal_large}}
+  gui/codex/lore_choice: {texture: {sprite: item/activity/gui/codex_lore_choice}}
   activity/festival_fishing_rod: {texture: {sprite: item/activity/festival_fishing_rod}, type: handheld_rod}

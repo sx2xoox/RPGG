@@ -262,7 +262,7 @@ public final class TextInputScreen {
     private ItemStack resultItem(String current) {
         Component problem = b.validator.apply(current == null ? "" : current.strip());
         if (problem == null) return Art.icon("gui/confirm", b.confirmLabel, List.of());
-        return Art.icon("gui/slot_locked", Messages.get("ui.screen.input.invalid"), List.of(problem));
+        return gg.resona.ui.menu.IconState.dim(Art.icon("gui/confirm", Messages.get("ui.screen.input.invalid"), List.of(problem)));
     }
 
     // ------------------------------------------------------------------ events (ScreenService)

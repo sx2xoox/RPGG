@@ -87,7 +87,8 @@ public final class NpcRuntime implements Listener {
     public void config(NpcConfig c) {
         boolean restartTasks = c.lookInterval() != config.lookInterval() || c.respawnInterval() != config.respawnInterval();
         boolean replate = !c.bands().equals(config.bands()) || !c.plateOverrides().equals(config.plateOverrides())
-                || c.plateHeight() != config.plateHeight() || c.plateHysteresis() != config.plateHysteresis();
+                || c.plateHeight() != config.plateHeight() || c.plateHysteresis() != config.plateHysteresis()
+                || !c.headLift().equals(config.headLift());
         this.config = c;
         if (replate && !handles.isEmpty()) respawn(null);
         if (restartTasks && !tasks.isEmpty()) {

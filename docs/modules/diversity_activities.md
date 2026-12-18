@@ -55,6 +55,8 @@ ActivityService act = plugin.services().require(ActivityService.class);
     칭호 「대회 우승 낚시꾼」, 통산 10회 우승 「물가의 전설」 대신 「항구 대회 단골」 같은 사람 말 칭호.
   - 악용: 물고기는 profession 모듈이 이미 AFK 검사(움직임·클릭 간격)를 통과한 것만 들어온다. 대회는 추가로 6초에 1마리까지만 센다.
   - 재시작: 대회 상태는 메모리. 정지 시 진행률 50% 이상이면 현재 순위로 정산, 아니면 무효(로그). 일정은 시각 기준이라 재시작 후 다음 회차가 열린다.
+  - 끝날 때 낚시한 캐릭터로 접속해 있지 않은 참가자(접속 끊김, 다른 캐릭터, 정지 정산)의 결과는 테이블 `activity_pending` 에 남고,
+    그 캐릭터가 다음에 접속하면 지급한다(읽는 트랜잭션에서 지우므로 한 번만).
 
 ## 3. 제작·요리 의뢰판
 
@@ -129,7 +131,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 - 캐릭터 `activity.progress`: 의뢰(날짜·주 키, 굴린 id, 진행, 지급, 교체), 경주 최고 기록·메달·오늘 보상 횟수, 투기장 오늘 판수·반복 상대 기록·
   돌아올 자리, 대회 통산(참가·입상·우승), 탐험 지급 기록.
 - 계정 `activity.account`: 물고기 기록, 탐험 칭호·보너스 단계.
-- 서버: 테이블 `activity_leaderboard(board, holder, name, score, at)` 하나. 투기장 평점·전적은 캐릭터 `activity.progress` 에 시즌별로 두고, 순위판에는 시즌 평점을 `arena:<시즌>:<1v1|2v2>` 로 덮어 쓴다.
+- 서버: 테이블 `activity_leaderboard(board, holder, name, score, at)`, 미지급 대회 결과 `activity_pending(holder, character_id, tournament, place, score, catches, at)`. 투기장 평점·전적은 캐릭터 `activity.progress` 에 시즌별로 두고, 순위판에는 시즌 평점을 `arena:<시즌>:<1v1|2v2>` 로 덮어 쓴다.
 - 재시작: 경주·경기·대회는 넘기지 않는다. 경기 중 정지 → 무승부 처리, 모두 원래 자리로. 경기장에 남은 채 접속한 사람은 저장된 자리로.
 
 ## 11. 명령
@@ -139,11 +141,11 @@ ActivityService act = plugin.services().require(ActivityService.class);
 | `/활동` (`/activities`) [의뢰\|낚시\|경주\|투기장\|탐험] | 모두 | 활동 수첩 |
 | `/활동 투기장 [1대1\|2대2\|취소\|포기]` · `/활동 경주 [그만]` | 모두 | 큐 · 경주 그만두기 |
 | `/rpgact status` · `/rpgact pacing` | `resona.admin` | 콘텐츠 수·진행 상태 · 경로별 만렙 시간(실제 설정으로 계산) |
-| `/rpgact tournament start <id> [분]\|stop <id> [void]` | 〃 | 대회 |
+| `/rpgact tournament start <id> [분]\|stop <id> [void\|later]\|claim` | 〃 | 대회(later = 모두 접속 안 한 것처럼 결과를 맡겨 두기, claim = 내 맡긴 결과 받기) |
 | `/rpgact commission complete <slot>\|reroll <slot>\|reset\|board` | 〃 | 의뢰(board = 게시판 모델 다시 세우기) |
 | `/rpgact race start <id>\|tp <id>\|reset` | 〃 | 경주 |
 | `/rpgact arena duel <player>\|end\|tp` | 〃 | 투기장 |
-| `/rpgact fish <item>` · `/rpgact explore check\|reset` | 〃 | 크기 굴림 시험 · 탐험 재검사 |
+| `/rpgact fish <item> [roll]` · `/rpgact explore check\|reset` | 〃 | 크기 굴림 시험(roll 0–0.999 고정, 0.99 = 보기 드문 크기) · 탐험 재검사 |
 
 ## 12. 아트
 
@@ -154,6 +156,8 @@ ActivityService act = plugin.services().require(ActivityService.class);
 | `gui/activity/commission_{craft,gather,fish}`(+`_weekly`), `commission_done` | 핀 꽂힌 공고문에 도장(망치와 모루·새싹·물고기). 주간 = 금띠 + 보라 밀랍 봉인, 끝 = 초록 체크 |
 | `gui/activity/commission_header`(+`_weekly`), `commission_clock`, `ledger` | 펼친 두루마리(해 도장 / 봉인 리본), 모래시계, 활동 장부 |
 | `gui/activity/tournament`(+`_live`), `fish_unknown` | 물고기 상장 장미 리본(진행 중 = 붉은 금 + 찌 물보라), 못 낚은 물고기 돌 실루엣 + 물음표 |
+| `gui/activity/fish_plaque_{big,trophy,record}` | 물고기 박제 명판: 둥근 나무판에 청록 물고기, 테두리·이름판이 크기 등급(큰 놈 청동 / 월척 은 / 보기 드문 크기 금 + 반짝임). 낚시 탭에서 그 종의 최고 기록 등급으로 물고기 대신 보인다 |
+| `gui/codex/lore_choice` | 도감: 갈림길이 그려진 종이(고른 길 금색, 안 고른 길 흐린 연필)와 붉은 밀랍. 선택값마다 열리는 기록(`unlocks` 의 `eq`)에 쓰고, 잠긴 칸은 "무엇을 골랐느냐에 따라 남는 이야기"로 알린다 |
 | `gui/activity/medal_{gold,silver,bronze}`, `race_{foot,mount,any}` | 별 메달 3종, 날개 장화·말 머리·초시계 |
 | `gui/activity/arena_{1v1,2v2}`(+`_on`), `arena_rules`, `arena_board`, `arena_forfeit`, `rank_0..3` | 교차한 칼·두 방패, 규칙서, 순위 명판, 흰 깃발, 방패 휘장(갈매기표 1–3개, 4단계 왕관) |
 | `gui/activity/explore_{pois,zones,lore}`, `explore_done`, `explore_bonus` | 지도 핀, 접은 지도 경로, 깃펜 원고, 체크 지도, 금빛 나침반 별 |
@@ -174,7 +178,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 |---|---|
 | 모듈·서비스 | `gg.resona.activity.ActivityModule`, `ActivityService`, `Act`(공용 지급 경로·데이터 키), `ActivityConfig` |
 | 순수 규칙 | `activity.logic.*` — `FishSize`, `TournamentScore`, `CommissionRoller`, `ArenaMath`, `RaceCheck`, `Days`, `PathPacing` |
-| 낚시 | `fishing.FishingRecords`(크기·기록), `fishing.TournamentDirector`(일정·점수·정산) |
+| 낚시 | `fishing.FishingRecords`(크기·기록), `fishing.TournamentDirector`(일정·점수·정산), `fishing.PendingResults`(접속 안 한 참가자 결과) |
 | 의뢰 | `commission.Commissions`(굴림·진행·지급), `commission.CommissionBoard`(항구 게시판 표시 모델) |
 | 탐험 | `explore.ExploreService`(마일스톤 검사·계정 경험치 보너스 `Stat.XP_BONUS`) |
 | 경주 | `race.RaceService`(아치·링·검사·기록) |
@@ -188,5 +192,5 @@ ActivityService act = plugin.services().require(ActivityService.class);
 성장 속도 시뮬레이션(`BundledActivityContentTest`, 기본 설정): 사냥 36.2시간, 낚시 61.2, 채집 63.2, 제작 60.3, 투기장 63.0. 모든 경로가
 사냥의 1.0–2.0배 안에 든다. 이를 맞추려고 `modules/profession.yml` 의 캐릭터 경험치 비율을 채집 1.0, 낚시 1.6, 제작 0.5 로 올렸다.
 
-알려진 한계: 대회가 끝날 때 접속해 있지 않은 참가자는 보상을 받지 못한다. 퀘스트 일지의 단계 수는 고르지 않은 갈림 단계까지 센다.
+알려진 한계: 퀘스트 일지의 단계 수는 고르지 않은 갈림 단계까지 센다.
 탐험 `zones` 마일스톤은 투기장 지역도 센다.

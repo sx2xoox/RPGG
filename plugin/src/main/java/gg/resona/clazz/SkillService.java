@@ -104,12 +104,14 @@ public final class SkillService {
     // ------------------------------------------------------------------ ranks & points
 
     public int rank(PlayerSession s, String skill) {
-        return s.hasCharacter() ? SkillEngine.data(s).rank(skill) : 0;
+        return s.hasCharacter() ? engine.rankOf(s, SkillEngine.data(s), skill) : 0;
     }
 
     private Set<String> known(PlayerSession s) {
         Set<String> ids = new HashSet<>();
         for (SkillDef d : learnable(s)) ids.add(d.id());
+        String cross = engine.overlay().crossSkill(s);
+        if (cross != null && registry.find(cross).isPresent()) ids.add(cross);
         return ids;
     }
 
@@ -165,7 +167,7 @@ public final class SkillService {
 
     private List<String> sanitized(PlayerSession s, SkillData d) {
         Set<String> known = known(s);
-        return Loadout.sanitize(d.loadout, id -> known.contains(id) && d.rank(id) > 0);
+        return Loadout.sanitize(d.loadout, id -> known.contains(id) && engine.rankOf(s, d, id) > 0);
     }
 
     /** The 5 bar slots ({@code ""} = empty). */
@@ -178,7 +180,7 @@ public final class SkillService {
     public boolean equip(PlayerSession s, int slot, String skill) {
         SkillData d = SkillEngine.data(s);
         Set<String> known = known(s);
-        List<String> next = Loadout.assign(sanitized(s, d), slot, skill, id -> known.contains(id) && d.rank(id) > 0);
+        List<String> next = Loadout.assign(sanitized(s, d), slot, skill, id -> known.contains(id) && engine.rankOf(s, d, id) > 0);
         if (next == null) return false;
         CastGuard.cancelIfCasting(engine, s, skill);
         d.loadout = next;
@@ -189,7 +191,7 @@ public final class SkillService {
     public boolean unequip(PlayerSession s, int slot) {
         SkillData d = SkillEngine.data(s);
         Set<String> known = known(s);
-        List<String> next = Loadout.clear(sanitized(s, d), slot, id -> known.contains(id) && d.rank(id) > 0);
+        List<String> next = Loadout.clear(sanitized(s, d), slot, id -> known.contains(id) && engine.rankOf(s, d, id) > 0);
         if (next == null) return false;
         d.loadout = next;
         s.character().data().markDirty();
@@ -385,6 +387,17 @@ public final class SkillService {
 
     public SkillEngine engine() {
         return engine;
+    }
+
+    private gg.resona.clazz.build.EngravingService builds;
+
+    /** Engravings and crossing (docs/modules/diversity_builds.md); null until the class module wires it. */
+    public gg.resona.clazz.build.EngravingService builds() {
+        return builds;
+    }
+
+    public void builds(gg.resona.clazz.build.EngravingService b) {
+        this.builds = b;
     }
 
     /** Ends a channel of a skill that is being moved on the bar (slot indexes change). */

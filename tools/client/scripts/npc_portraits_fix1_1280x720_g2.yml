@@ -6,14 +6,43 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: PortFix7086
-  join: localhost:25577
+  username: PortFx8115
+  memory_mb: 1536
 server:
   op: true
 steps:
 - wait_join: 300
 - wait: 10
 - screenshot: join
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 784
+    y: 370
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 3
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 3
+- wait: 5
+- screenshot: tutorial_offer
+- wait: 2.5
+- screenshot: tutorial_offer_b
 - server:
   - rpgtutorial skip {player}
   - rpgdialogue close {player}
@@ -29,188 +58,6 @@ steps:
   - gamemode adventure {player}
   - effect give {player} minecraft:resistance 900 4 true
 - wait: 3
-- clear_chat: null
-- chat: /rpgnpc talk mira
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_mira
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_mira_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk garon
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_garon
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_garon_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk bao
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_bao
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_bao_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk zaha
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_zaha
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_zaha_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk rahim
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_rahim
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_rahim_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk kasim
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_kasim
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_kasim_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk orban
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_orban
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_orban_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk cecil
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_cecil
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_cecil_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk tali
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_tali
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_tali_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk seel
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_seel
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_seel_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk gren
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_gren
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_gren_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk popo
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_popo
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_popo_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- clear_chat: null
-- chat: /rpgnpc talk ivan
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_ivan
-- key: f
-- wait: 1.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_hud_ivan_b
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
 - server:
   - rpgdialogue preview {player} long
 - wait: 3
@@ -220,78 +67,276 @@ steps:
 - server:
   - rpgdialogue close {player}
 - wait: 1.5
-- server:
-  - execute as {player} run 대화설정 속도 보통
-- wait: 1
 - clear_chat: null
 - chat: /rpgnpc talk brita
-- wait: 4
+- wait: 3.0
 - clear_chat: null
 - wait: 0.4
-- screenshot: g2_hudmood_brita_first
+- screenshot: g2_hudmood_brita_1first
 - key: f
-- wait: 1
-- key: f
-- wait: 4
+- wait: 1.5
 - clear_chat: null
 - wait: 0.4
-- screenshot: g2_hudmood_brita_worry
-- key: f
-- wait: 1
+- screenshot: g2_hudmood_brita_2greet_worry
 - key: '2'
 - wait: 0.6
 - key: '2'
-- wait: 4
-- key: f
-- wait: 1
-- key: f
-- wait: 4
+- wait: 2.5
 - clear_chat: null
 - wait: 0.4
-- screenshot: g2_hudmood_brita_smile
+- screenshot: g2_hudmood_brita_3knots
+- key: f
+- wait: 1.5
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hudmood_brita_4knots2_smile
 - server:
   - rpgdialogue close {player}
 - wait: 1.5
 - clear_chat: null
 - chat: /rpgnpc talk selma
-- wait: 4
-- key: f
-- wait: 1
-- key: f
-- wait: 4
+- wait: 3.0
 - clear_chat: null
 - wait: 0.4
-- screenshot: g2_hudmood_selma_greet
+- screenshot: g2_hudmood_selma_1first
 - key: f
-- wait: 1
+- wait: 1.5
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hudmood_selma_2greet
 - key: '1'
 - wait: 0.6
 - key: '1'
-- wait: 4
-- key: f
-- wait: 1
-- key: f
-- wait: 4
+- wait: 2.5
 - clear_chat: null
 - wait: 0.4
-- screenshot: g2_hudmood_selma_angry
+- screenshot: g2_hudmood_selma_3trade
 - key: f
-- wait: 1
+- wait: 1.5
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hudmood_selma_4trade2_angry
 - key: f
-- wait: 4
-- key: f
-- wait: 1
+- wait: 1.5
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hudmood_selma_5greet
 - key: '2'
 - wait: 0.6
 - key: '2'
-- wait: 4
-- key: f
-- wait: 1
-- key: f
-- wait: 4
+- wait: 2.5
 - clear_chat: null
 - wait: 0.4
-- screenshot: g2_hudmood_selma_smile
+- screenshot: g2_hudmood_selma_6cecil
+- key: f
+- wait: 1.5
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hudmood_selma_7cecil2_smile
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp mira
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk mira
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_mira
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp garon
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk garon
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_garon
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp bao
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk bao
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_bao
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp zaha
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk zaha
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_zaha
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp rahim
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk rahim
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_rahim
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp kasim
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk kasim
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_kasim
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp orban
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk orban
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_orban
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp cecil
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk cecil
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_cecil
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp tali
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk tali
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_tali
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp seel
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk seel
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_seel
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp gren
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk gren
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_gren
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp ivan
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk ivan
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_ivan
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp popo
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk popo
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_popo
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp esa
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk esa
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_esa
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp ona
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk ona
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_ona
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp brita
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk brita
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_brita
+- server:
+  - rpgdialogue close {player}
+- wait: 1.5
+- chat: /rpgnpc tp selma
+- wait: 4
+- wait_world: 60
+- clear_chat: null
+- chat: /rpgnpc talk selma
+- wait: 3.0
+- clear_chat: null
+- wait: 0.4
+- screenshot: g2_hud_selma
 - server:
   - rpgdialogue close {player}
 - wait: 1.5
@@ -301,7 +346,7 @@ steps:
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk mira
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -310,7 +355,7 @@ steps:
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk seel
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -319,7 +364,7 @@ steps:
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk rahim
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -328,7 +373,7 @@ steps:
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk bao
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -337,7 +382,7 @@ steps:
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk gren
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -346,7 +391,7 @@ steps:
 - wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk kasim
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -354,8 +399,26 @@ steps:
 - key: Escape
 - wait: 2
 - clear_chat: null
+- chat: /rpgnpc talk cecil
+- wait: 3.0
+- move:
+  - 8
+  - 8
+- screenshot: g2_chest_cecil
+- key: Escape
+- wait: 2
+- clear_chat: null
+- chat: /rpgnpc talk zaha
+- wait: 3.0
+- move:
+  - 8
+  - 8
+- screenshot: g2_chest_zaha
+- key: Escape
+- wait: 2
+- clear_chat: null
 - chat: /rpgnpc talk brita
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -386,7 +449,7 @@ steps:
   wait: 2
 - clear_chat: null
 - chat: /rpgnpc talk selma
-- wait: 3.5
+- wait: 3.0
 - move:
   - 8
   - 8
@@ -414,7 +477,7 @@ steps:
 - *id002
 - clear_chat: null
 - chat: /rpgnpc talk selma
-- wait: 3.5
+- wait: 3.0
 - click:
     button: left
     x: 640
@@ -438,89 +501,6 @@ steps:
 - *id002
 - server:
   - execute as {player} run 대화설정 방식 화면
-  - execute as {player} run 대화설정 속도 즉시
-- wait: 2
-- chat: /rpgnpc tp mira
-- wait: 4
-- wait_world: 90
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    rotated ~ 0 positioned ^ ^ ^3 run tp @s ~ ~ ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"mira"}}]
-    eyes
-- wait: 3
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_world_mira
-- clear_chat: null
-- chat: /rpgnpc talk mira
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_worldhud_mira
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- chat: /rpgnpc tp garon
-- wait: 4
-- wait_world: 90
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    rotated ~ 0 positioned ^ ^ ^3 run tp @s ~ ~ ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"garon"}}]
-    eyes
-- wait: 3
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_world_garon
-- clear_chat: null
-- chat: /rpgnpc talk garon
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_worldhud_garon
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- chat: /rpgnpc tp bao
-- wait: 4
-- wait_world: 90
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    rotated ~ 0 positioned ^ ^ ^3 run tp @s ~ ~ ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"bao"}}]
-    eyes
-- wait: 3
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_world_bao
-- clear_chat: null
-- chat: /rpgnpc talk bao
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_worldhud_bao
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- chat: /rpgnpc tp zaha
-- wait: 4
-- wait_world: 90
-- server:
-  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    rotated ~ 0 positioned ^ ^ ^3 run tp @s ~ ~ ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}]
-    eyes
-- wait: 3
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_world_zaha
-- clear_chat: null
-- chat: /rpgnpc talk zaha
-- wait: 3.5
-- clear_chat: null
-- wait: 0.4
-- screenshot: g2_worldhud_zaha
-- server:
-  - rpgdialogue close {player}
-- wait: 1.5
-- server:
   - execute as {player} run 대화설정 속도 보통
   - rpgdialogue debug off
   - gamerule advance_time true

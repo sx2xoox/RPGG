@@ -31,7 +31,7 @@ public final class AshgorgeBridge implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     static final double S0 = 784, S1 = 880, CROSS = 845, HALF = 2.6, WALL = 4.1, ROOF = 5.0;

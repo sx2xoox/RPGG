@@ -120,6 +120,13 @@ public final class Timber {
             int top = c.surf2() / 2;
             int capY = ((c.surf2() & 1) == 1 ? top - 2 : top - 3);
             plan.set(x, capY, z, BlockSpec.of(st.beam(), axisAcross(pts)));
+            // tall bents: horizontal girts across the whole bent every five blocks down (a ladder frame, not stilts)
+            int gCol = g.top(x, z);
+            if (capY - gCol > 8) {
+                for (int ty = capY - 5; ty > gCol + 2; ty -= 5) {
+                    if (plan.get(x, ty, z) == null || plan.get(x, ty, z).isAir()) plan.set(x, ty, z, BlockSpec.of(st.beam(), axisAcross(pts)));
+                }
+            }
             if (Math.abs(c.side()) > half - 1.2) {
                 int gTop = g.top(x, z);
                 for (int y = capY - 1; y > gTop; y--) plan.set(x, y, z, BlockSpec.of(st.post(), "axis=y"));

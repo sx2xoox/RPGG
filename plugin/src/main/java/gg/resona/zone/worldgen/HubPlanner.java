@@ -72,6 +72,7 @@ public final class HubPlanner {
         riftCourt(30, -27);
         garden();
         waystoneApproach();
+        houses();
         trees();
         groundCover();
         limbo();
@@ -1001,16 +1002,58 @@ public final class HubPlanner {
         }
     }
 
+    /** Footprints of the townhouses; trees and lawn tufts keep off them. */
+    private final HubHouses.Lots lots = new HubHouses.Lots();
+
+    /**
+     * Townhouse rows (HubHouses): both sides of the north street from the gate to the guild-hall corner, the two
+     * harbour fronts facing the basin quays, and three houses by the west gate. Kept clear of every anchor and NPC
+     * offset (gate_north +4,+3 and gate_west +5,+4 stand in the open), the quest-board pad and the rift court.
+     */
+    private void houses() {
+        HubHouses.Roof teal = HubHouses.Roof.TEAL, slate = HubHouses.Roof.SLATE, clay = HubHouses.Roof.CLAY;
+        String spruce = "STRIPPED_SPRUCE_LOG", oak = "DARK_OAK_LOG", sdo = "STRIPPED_DARK_OAK_LOG";
+        // north street, west side (fronts face east onto the road), gate -> south
+        HubHouses.row(c, lots, -6, -53, Dir.EAST,
+                new HubHouses.House(6, 7, 2, true, 1, "CALCITE", true, spruce, teal, true, -1, true, "WARPED", 0, 2, 0),
+                new HubHouses.House(7, 8, 2, false, 1, "WHITE_TERRACOTTA", false, oak, slate, false, 2, false, "DARK_OAK", 0, 3, 2),
+                new HubHouses.House(5, 7, 1, false, 2, "LIGHT_BLUE_TERRACOTTA", false, spruce, clay, false, 0, false, "BIRCH", 0, 2, 4),
+                new HubHouses.House(8, 7, 2, true, 1, "CALCITE", true, oak, clay, true, 0, false, "MANGROVE", 0, 5, 1),
+                new HubHouses.House(6, 8, 2, false, 2, "PINK_TERRACOTTA", false, sdo, teal, false, 1, true, "SPRUCE", 0, 2, 3));
+        // north street, east side (fronts face west), south -> gate
+        HubHouses.row(c, lots, 6, -26, Dir.WEST,
+                new HubHouses.House(8, 8, 2, true, 1, "CALCITE", true, spruce, slate, true, -1, false, "DARK_OAK", 0, 2, 5),
+                new HubHouses.House(6, 7, 2, false, 2, "YELLOW_TERRACOTTA", false, oak, teal, false, 0, false, "BIRCH", 0, 2, 6),
+                new HubHouses.House(7, 9, 2, true, 1, "WHITE_TERRACOTTA", false, spruce, clay, false, 0, false, "WARPED", 0, 3, 7),
+                new HubHouses.House(7, 7, 2, false, 1, "CALCITE", true, oak, teal, false, 2, true, "MANGROVE", 0, 3, 0));
+        // west harbour front (faces east onto the side quay), north -> south
+        HubHouses.row(c, lots, -27, 30, Dir.EAST,
+                new HubHouses.House(7, 7, 2, true, 1, "CALCITE", true, spruce, teal, true, 0, false, "WARPED", -1, 3, 2),
+                new HubHouses.House(6, 8, 2, false, 2, "LIGHT_BLUE_TERRACOTTA", false, oak, slate, false, 0, false, "SPRUCE", 0, 2, 5),
+                new HubHouses.House(7, 6, 1, true, 1, "SPRUCE_PLANKS", false, spruce, clay, false, 1, true, "DARK_OAK", 0, 3, 1));
+        // east harbour front (faces west onto the side quay), south -> north
+        HubHouses.row(c, lots, 27, 49, Dir.WEST,
+                new HubHouses.House(7, 7, 2, false, 1, "PINK_TERRACOTTA", false, sdo, teal, false, 2, false, "SPRUCE", 0, 3, 4),
+                new HubHouses.House(6, 7, 2, true, 1, "CALCITE", true, oak, clay, true, 0, false, "WARPED", 0, 2, 6),
+                new HubHouses.House(7, 7, 2, true, 2, "WHITE_TERRACOTTA", false, spruce, slate, false, 1, true, "DARK_OAK", 0, 3, 3));
+        // west gate: two houses north of the road (fronts face south), one south of it (faces north)
+        HubHouses.row(c, lots, -44, -6, Dir.SOUTH,
+                new HubHouses.House(5, 6, 1, false, 2, "CALCITE", false, oak, slate, false, 0, false, "WARPED", 0, 2, 7),
+                new HubHouses.House(5, 5, 2, false, 1, "WHITE_TERRACOTTA", true, spruce, teal, false, 1, false, "BIRCH", 0, 2, 2));
+        HubHouses.row(c, lots, -53, 7, Dir.NORTH,
+                new HubHouses.House(6, 6, 2, true, 1, "CALCITE", true, spruce, clay, true, -1, false, "MANGROVE", 0, 3, 5));
+    }
+
     private void trees() {
         int[][] oaks = {{-14, -27}, {-36, -28}, {-8, -38}, {12, -24}, {45, -27}, {36, -46}, {27, 19}, {50, 22}, {-10, 21},
                 {-50, 30}, {-56, -12}, {58, 10}, {22, -44}};
         int[][] birches = {{-22, -31}, {16, -37}, {36, 15}, {-52, 18}, {-26, -44}};
         int[][] spruces = {{-46, -22}, {-20, -46}, {-40, -42}, {52, -35}, {8, -48}, {46, 32}, {-44, 38}, {57, -16}};
         int[][] cherries = {{-18, -22}, {-44, -30}, {33, 24}};
-        for (int[] t : oaks) roundTree(t[0], t[1], "OAK_LOG", "OAK_LEAVES", 5, 2.7);
-        for (int[] t : birches) roundTree(t[0], t[1], "BIRCH_LOG", "BIRCH_LEAVES", 6, 2.3);
-        for (int[] t : cherries) roundTree(t[0], t[1], "CHERRY_LOG", "CHERRY_LEAVES", 5, 3.0);
-        for (int[] t : spruces) spruce(t[0], t[1]);
+        for (int[] t : oaks) if (!lots.hits(t[0], t[1], 2)) roundTree(t[0], t[1], "OAK_LOG", "OAK_LEAVES", 5, 2.7);
+        for (int[] t : birches) if (!lots.hits(t[0], t[1], 2)) roundTree(t[0], t[1], "BIRCH_LOG", "BIRCH_LEAVES", 6, 2.3);
+        for (int[] t : cherries) if (!lots.hits(t[0], t[1], 2)) roundTree(t[0], t[1], "CHERRY_LOG", "CHERRY_LEAVES", 5, 3.0);
+        for (int[] t : spruces) if (!lots.hits(t[0], t[1], 2)) spruce(t[0], t[1]);
     }
 
     private void roundTree(int x, int z, String log, String leaves, int height, double r) {

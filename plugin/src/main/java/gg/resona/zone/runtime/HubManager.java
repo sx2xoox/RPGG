@@ -80,8 +80,8 @@ public final class HubManager {
         Integer knownBase = built ? state.hub.baseY : null;
         if (!fileAnchors.isEmpty()) apply(cfg, fileAnchors);
         return queue.submit("hub", world, cx, cz, w -> {
-            int base = knownBase != null ? knownBase
-                    : w.getHighestBlockYAt(cx, cz, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            // sampled 10 south of the center: off the bell (r 5.4) and the limbo room's footprint (17×17)
+            int base = knownBase != null ? knownBase : groundBelowRooms(w, cx, cz + 10);
             base = Math.clamp(base, w.getMinHeight() + 4, w.getMaxHeight() - 64);
             BlockPlan plan = HubPlanner.plan(cx, base, cz, w.getMinHeight(), w.getMaxHeight());
             Map<String, Location> anchors = toLocations(w, plan);
@@ -110,6 +110,26 @@ public final class HubManager {
                 s.save(world);
             }
         });
+    }
+
+    /**
+     * Ground height near the hub center, skipping floating rooms. A hub whose record was lost (server killed before the
+     * world saved its PDC) still has its limbo room high above the plaza and the bell above the plinth; the plain height
+     * map at the center then put the new hub on the limbo roof (seen: hub rebuilt at Y 256). The caller samples a column
+     * off both, and any solid run with an air gap of 16+ below it is skipped as well.
+     */
+    static int groundBelowRooms(World w, int x, int z) {
+        int y = w.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+        int min = w.getMinHeight();
+        while (y > min + 16) {
+            int bottom = y;
+            while (bottom > min && !w.getBlockAt(x, bottom - 1, z).isEmpty()) bottom--;
+            int gap = 0;
+            while (bottom - 1 - gap > min && w.getBlockAt(x, bottom - 1 - gap, z).isEmpty()) gap++;
+            if (gap < 16 || bottom - 1 - gap <= min) return y;
+            y = bottom - 1 - gap;
+        }
+        return y;
     }
 
     private static Map<String, Location> toLocations(World w, BlockPlan plan) {

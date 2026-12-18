@@ -42,7 +42,7 @@ public final class BodyRigs {
     static final int UPDATE_BUDGET = 480;
     private static final int ATTACH_AGE = 3;
     private static final int ATTACK_TICKS = 6;
-    private static final int HURT_TICKS = 5;
+    private static final int HURT_TICKS = 10; // the vanilla hurt overlay lasts 10 ticks too
     private static final int DEATH_TICKS = 10;
     private static final Color HURT_TINT = Color.fromRGB(0xFF, 0x70, 0x70);
 

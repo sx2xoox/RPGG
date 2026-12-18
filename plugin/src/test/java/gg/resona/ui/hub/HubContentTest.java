@@ -56,7 +56,7 @@ class HubContentTest {
         assertInstanceOf(HubTarget.Builtin.class, entries.get("character").target());
         assertEquals(HubEntry.Badge.ATTRIBUTE_POINTS, entries.get("character").badge());
         assertEquals(new HubTarget.Action("codex"), entries.get("codex").target());
-        assertEquals(new HubTarget.Command("파티"), entries.get("party").target());
+        assertEquals(new HubTarget.Action("party"), entries.get("party").target());
         assertEquals("social", entries.get("party").requires());
         ContentIssues v = new ContentIssues();
         HubValidator.validate(entries.values(), new HubValidator.Lookups(a -> true, p -> true, k -> true, m -> true,

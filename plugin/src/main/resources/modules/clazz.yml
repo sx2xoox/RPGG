@@ -56,3 +56,28 @@ spec:
     # 변경하면 이전 전직의 스킬 포인트·특성 포인트를 모두 돌려준다. 전투 중에는 바꿀 수 없다.
     gold-per-level: 300
     max-multiplier: 5
+
+engravings:
+  # 공명 각인 단계별 해금 조건. 설명: docs/modules/diversity_builds.md
+  # rank = 필요한 스킬 순위, mastery = 그 스킬로 잡은 몬스터 처치 수(숙련), items = 소모 재료, gold = 소모 골드.
+  tiers:
+    1: { rank: 1, mastery: 0, gold: 300, items: { engraving_rubbing: 2 } }
+    2: { rank: 3, mastery: 150, gold: 1500, items: { engraving_rubbing: 5 } }
+    3: { rank: 5, mastery: 600, gold: 6000, items: { engraving_rubbing_vivid: 1 } }
+    4: { rank: 5, mastery: 2000, gold: 20000, items: { engraving_rubbing_pristine: 1 } }
+  # 각인 교체 비용 = 기본 + 레벨 × 계수. 해금 직후 첫 장착은 무료.
+  swap-gold-base: 20
+  swap-gold-per-level: 4
+  # 마을 밖에서는 활성화한 공명석 핵 반경(칸) 안에서만 교체할 수 있다.
+  shrine-radius: 8
+  # 숙련이 오르는 최소 몬스터 레벨 = 플레이어 레벨 - 이 값.
+  mastery-level-gap: 10
+
+crossing:
+  # 공명 교차: 다른 직업의 기본 스킬 하나를 보조 칸에 장착한다.
+  unlock-level: 60
+  # 교차 스킬의 위력 배율과 재사용 대기 배율.
+  power: 0.7
+  cooldown: 1.25
+  # 교차 스킬 교체 비용 = 레벨 × 이 값(첫 장착은 무료).
+  swap-gold-per-level: 60

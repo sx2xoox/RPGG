@@ -200,7 +200,7 @@ public final class Hooks {
                 "season", "시즌 기록 창 열기 (season)");
         for (Map.Entry<String, String> e : desc.entrySet()) {
             String what = e.getKey();
-            ar.register(what, (p, arg) -> open(p, what, arg, null), arg -> validArg(what, arg, reg), e.getValue());
+            ar.register(what, (ActionRegistry.BackHandler) (p, arg, back) -> open(p, what, arg, back), arg -> validArg(what, arg, reg), e.getValue());
         }
         actionsRegistered = true;
     }

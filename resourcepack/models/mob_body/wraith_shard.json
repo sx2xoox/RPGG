@@ -1,0 +1,487 @@
+{
+ "credit": "RESONA - authored with tools/pack/art/mob_bodies_*.py",
+ "texture_size": [
+  64,
+  64
+ ],
+ "textures": {
+  "0": "resona:item/mob_body/wraith_shard",
+  "particle": "resona:item/mob_body/wraith_shard"
+ },
+ "elements": [
+  {
+   "name": "shard0",
+   "from": [
+    -5.5,
+    5,
+    7.5
+   ],
+   "to": [
+    -4.0,
+    11,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      1.0,
+      0.0,
+      1.25,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.25,
+      0.0,
+      1.5,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     -4.75,
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "name": "tip0",
+   "from": [
+    -5.1,
+    11,
+    7.75
+   ],
+   "to": [
+    -4.4,
+    12.5,
+    8.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      0.0,
+      2.75,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      2.75,
+      0.0,
+      3.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      3.0,
+      0.0,
+      3.25,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      3.25,
+      0.0,
+      3.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      3.5,
+      0.0,
+      3.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      3.75,
+      0.0,
+      4.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     -4.75,
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "name": "shard1",
+   "from": [
+    20.5,
+    5,
+    7.5
+   ],
+   "to": [
+    22.0,
+    11,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      1.0,
+      0.0,
+      1.25,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.25,
+      0.0,
+      1.5,
+      1.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "z",
+    "origin": [
+     21.25,
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "name": "tip1",
+   "from": [
+    20.9,
+    11,
+    7.75
+   ],
+   "to": [
+    21.6,
+    12.5,
+    8.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      0.0,
+      2.75,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      2.75,
+      0.0,
+      3.0,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      3.0,
+      0.0,
+      3.25,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      3.25,
+      0.0,
+      3.5,
+      0.5
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      3.5,
+      0.0,
+      3.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      3.75,
+      0.0,
+      4.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "z",
+    "origin": [
+     21.25,
+     8,
+     8
+    ]
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    25,
+    225,
+    0
+   ],
+   "translation": [
+    0.089,
+    -0.245,
+    -0.213
+   ],
+   "scale": [
+    0.5054,
+    0.5054,
+    0.5054
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.118,
+    -0.291,
+    0.0
+   ],
+   "scale": [
+    0.4717,
+    0.4717,
+    0.4717
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.059,
+    -2.145,
+    0.0
+   ],
+   "scale": [
+    0.2358,
+    0.2358,
+    0.2358
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.084,
+    5.792,
+    0.0
+   ],
+   "scale": [
+    0.3369,
+    0.3369,
+    0.3369
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -0.0,
+    0.855,
+    1.059
+   ],
+   "scale": [
+    0.2358,
+    0.2358,
+    0.2358
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -0.0,
+    0.855,
+    1.059
+   ],
+   "scale": [
+    0.2358,
+    0.2358,
+    0.2358
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "translation": [
+    1.048,
+    1.834,
+    0.048
+   ],
+   "scale": [
+    0.2695,
+    0.2695,
+    0.2695
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "translation": [
+    1.048,
+    1.834,
+    0.048
+   ],
+   "scale": [
+    0.2695,
+    0.2695,
+    0.2695
+   ]
+  }
+ }
+}

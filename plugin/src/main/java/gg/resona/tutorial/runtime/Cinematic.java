@@ -5,6 +5,7 @@ import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Keys;
 import gg.resona.hud.HudService;
+import gg.resona.hud.dialogue.MovementLock;
 import gg.resona.tutorial.TutorialConfig;
 import gg.resona.zone.ZoneService;
 import io.papermc.paper.entity.LookAnchor;
@@ -14,7 +15,6 @@ import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -23,8 +23,8 @@ import java.util.List;
 
 /**
  * The intro: three titled scenes with a fixed, slowly panning camera. The player stays where they are (no spectator
- * mode, no teleport): walking and jumping are frozen with transient attribute modifiers, which the client never
- * saves, so a crash or disconnect leaves nothing behind. Sneaking skips the rest.
+ * mode, no teleport): walking and jumping are frozen with the HUD dialogue's movement lock (walk speed 0 with a PDC
+ * backup restored on join, see {@link #freeze}), which keeps the camera FOV still. Sneaking skips the rest.
  */
 final class Cinematic {
 
@@ -152,14 +152,20 @@ final class Cinematic {
         if (notify) done.finished(player, skipped);
     }
 
-    /** Adds or removes the transient walk/jump freeze. Removing is safe when nothing is applied. */
+    /**
+     * Freezes or releases walking and jumping. Uses the HUD dialogue's lock (docs/modules/hud_dialogue.md §8): walk
+     * speed 0 with the old walk speed and {@code MOVEMENT_SPEED} base backed up in the player's PDC first, plus a
+     * transient jump modifier. A movement-speed attribute modifier (the old freeze) zooms the camera with the default
+     * FOV effect on; walk speed 0 does not. The core join cleanup ({@code MovementLock.joinCleanup}) restores the
+     * backup after a crash or disconnect. Releasing is safe when nothing is applied; it also drops the modifiers the
+     * old freeze left on players from before this change.
+     */
     static void freeze(Player p, boolean on) {
         AttributeInstance speed = p.getAttribute(Attribute.MOVEMENT_SPEED);
         AttributeInstance jump = p.getAttribute(Attribute.JUMP_STRENGTH);
         if (speed != null) speed.removeModifier(FREEZE_SPEED);
         if (jump != null) jump.removeModifier(FREEZE_JUMP);
-        if (!on) return;
-        if (speed != null) speed.addTransientModifier(new AttributeModifier(FREEZE_SPEED, -1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
-        if (jump != null) jump.addTransientModifier(new AttributeModifier(FREEZE_JUMP, -1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        if (on) MovementLock.lock(MovementLock.of(p), MovementLock.Mode.WALK);
+        else MovementLock.unlock(MovementLock.of(p));
     }
 }

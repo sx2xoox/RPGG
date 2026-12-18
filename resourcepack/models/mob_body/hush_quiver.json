@@ -1,0 +1,739 @@
+{
+ "credit": "RESONA - authored with tools/pack/art/mob_bodies_*.py",
+ "texture_size": [
+  64,
+  64
+ ],
+ "textures": {
+  "0": "resona:item/mob_body/hush_quiver",
+  "particle": "resona:item/mob_body/hush_quiver"
+ },
+ "elements": [
+  {
+   "name": "case",
+   "from": [
+    6,
+    2,
+    7
+   ],
+   "to": [
+    10,
+    13,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      1.0,
+      0.0,
+      2.0,
+      2.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      2.0,
+      0.0,
+      2.75,
+      2.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      2.75,
+      0.0,
+      3.5,
+      2.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      3.5,
+      0.0,
+      4.5,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      4.5,
+      0.0,
+      5.5,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "name": "shaft0",
+   "from": [
+    6.35,
+    13,
+    8.2
+   ],
+   "to": [
+    6.85,
+    16.0,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.5,
+      0.0,
+      5.75,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      5.75,
+      0.0,
+      6.0,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      6.0,
+      0.0,
+      6.25,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      6.25,
+      0.0,
+      6.5,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      6.5,
+      0.0,
+      6.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      6.75,
+      0.0,
+      7.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "name": "slip0",
+   "from": [
+    6.1,
+    13.6,
+    8.0
+   ],
+   "to": [
+    7.1,
+    14.6,
+    8.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      0.0,
+      7.25,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      7.25,
+      0.0,
+      7.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      7.5,
+      0.0,
+      7.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      7.75,
+      0.0,
+      8.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      8.0,
+      0.0,
+      8.25,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      8.25,
+      0.0,
+      8.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "name": "shaft1",
+   "from": [
+    7.75,
+    13,
+    8.2
+   ],
+   "to": [
+    8.25,
+    16.0,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.5,
+      0.0,
+      5.75,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      5.75,
+      0.0,
+      6.0,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      6.0,
+      0.0,
+      6.25,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      6.25,
+      0.0,
+      6.5,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      6.5,
+      0.0,
+      6.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      6.75,
+      0.0,
+      7.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "name": "slip1",
+   "from": [
+    7.5,
+    14.0,
+    8.0
+   ],
+   "to": [
+    8.5,
+    15.0,
+    8.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      0.0,
+      7.25,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      7.25,
+      0.0,
+      7.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      7.5,
+      0.0,
+      7.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      7.75,
+      0.0,
+      8.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      8.0,
+      0.0,
+      8.25,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      8.25,
+      0.0,
+      8.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "name": "shaft2",
+   "from": [
+    9.15,
+    13,
+    8.2
+   ],
+   "to": [
+    9.65,
+    16.0,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.5,
+      0.0,
+      5.75,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      5.75,
+      0.0,
+      6.0,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      6.0,
+      0.0,
+      6.25,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      6.25,
+      0.0,
+      6.5,
+      0.75
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      6.5,
+      0.0,
+      6.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      6.75,
+      0.0,
+      7.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "name": "slip2",
+   "from": [
+    8.9,
+    14.4,
+    8.0
+   ],
+   "to": [
+    9.9,
+    15.4,
+    8.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      0.0,
+      7.25,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      7.25,
+      0.0,
+      7.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      7.5,
+      0.0,
+      7.75,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      7.75,
+      0.0,
+      8.0,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      8.0,
+      0.0,
+      8.25,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      8.25,
+      0.0,
+      8.5,
+      0.25
+     ],
+     "texture": "#0",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     7,
+     8.5
+    ]
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    25,
+    225,
+    0
+   ],
+   "translation": [
+    0.817,
+    -0.708,
+    -0.415
+   ],
+   "scale": [
+    1.0467,
+    1.0467,
+    1.0467
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.59,
+    -0.763,
+    0.488
+   ],
+   "scale": [
+    0.9769,
+    0.9769,
+    0.9769
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.295,
+    -2.381,
+    -0.244
+   ],
+   "scale": [
+    0.4884,
+    0.4884,
+    0.4884
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.422,
+    5.455,
+    0.349
+   ],
+   "scale": [
+    0.6978,
+    0.6978,
+    0.6978
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -0.244,
+    0.619,
+    1.295
+   ],
+   "scale": [
+    0.4884,
+    0.4884,
+    0.4884
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -0.244,
+    0.619,
+    1.295
+   ],
+   "scale": [
+    0.4884,
+    0.4884,
+    0.4884
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "translation": [
+    1.041,
+    1.564,
+    0.436
+   ],
+   "scale": [
+    0.5582,
+    0.5582,
+    0.5582
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "translation": [
+    1.041,
+    1.564,
+    0.436
+   ],
+   "scale": [
+    0.5582,
+    0.5582,
+    0.5582
+   ]
+  }
+ }
+}
