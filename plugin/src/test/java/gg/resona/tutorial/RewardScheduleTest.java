@@ -95,4 +95,22 @@ class RewardScheduleTest {
         d.status = Status.SKIPPED;
         assertTrue(RewardSchedule.pending(d, EnumSet.noneOf(RewardKey.class)).isEmpty());
     }
+
+    @Test
+    void accountCapStopsTheCreateSkipDeleteFaucet() {
+        Set<Long> paid = new java.util.HashSet<>();
+        // three characters fit under a cap of 3, each one any number of times (several rewards, relogs)
+        for (long c = 1; c <= 3; c++) {
+            assertTrue(RewardSchedule.accountAllows(paid, c, 3));
+            assertTrue(RewardSchedule.accountAllows(paid, c, 3));
+        }
+        // a fourth (a fresh character made after deleting one) gets nothing, again and again
+        assertFalse(RewardSchedule.accountAllows(paid, 4, 3));
+        assertFalse(RewardSchedule.accountAllows(paid, 5, 3));
+        assertEquals(Set.of(1L, 2L, 3L), paid);
+        // characters paid before stay paid
+        assertTrue(RewardSchedule.accountAllows(paid, 2, 3));
+        // 0 = no cap
+        assertTrue(RewardSchedule.accountAllows(paid, 99, 0));
+    }
 }

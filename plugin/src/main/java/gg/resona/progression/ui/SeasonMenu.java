@@ -23,12 +23,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Season record (시즌 기록): season header, this week's and season-long objectives, and the reward track
- * (18 tiers per page).
+ * Season record (시즌 기록), laid out on {@code menu.bg.season}: season header (slot 4), this week's objectives
+ * (row 1), the tier rail (row 2, nine tiers per page) with each tier's rewards right below it (row 3), and the
+ * season-long objectives (row 4).
  */
 public final class SeasonMenu extends ProgressionMenu {
 
-    private static final int TRACK = 18;
+    private static final int TRACK = 9;
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy.MM.dd");
     private int trackPage = -1;
 
@@ -51,7 +52,7 @@ public final class SeasonMenu extends ProgressionMenu {
     protected void render(PlayerSession s) {
         SeasonService ss = pg.seasons();
         backButton();
-        set(46, archiveButton(s));
+        set(53, archiveButton(s));
         SeasonDef d = ss.active();
         if (d == null) {
             SeasonDef next = ss.next();
@@ -84,11 +85,11 @@ public final class SeasonMenu extends ProgressionMenu {
         set(4, Button.display(Ui.icon("gui/feature/season", Material.CLOCK, Text.item("<c:primary>" + Text.escape(Text.plain(Text.mm(d.name()))) + "</c:primary>"),
                 head, true)));
 
-        int wcol = 0;
-        int scol = 0;
+        int weekly = 9;
+        int seasonal = 37;
         for (SeasonService.ObjectiveView o : ss.objectives(s)) {
-            if (o.weekly() && wcol < 9) set(1, wcol++, objective(o));
-            else if (!o.weekly() && scol < 9) set(2, scol++, objective(o));
+            if (o.weekly() && weekly <= 17) set(weekly++, objective(o));
+            else if (!o.weekly() && seasonal <= 43) set(seasonal++, objective(o));
         }
 
         int pages = Math.max(1, (max + TRACK - 1) / TRACK);
@@ -97,7 +98,9 @@ public final class SeasonMenu extends ProgressionMenu {
         for (int i = 0; i < TRACK; i++) {
             int t = trackPage * TRACK + i + 1;
             if (t > max) break;
-            set(27 + i, reward(d, t, tier));
+            set(18 + i, reward(d, t, tier));
+            Button prize = prize(d, t, tier);
+            if (prize != null) set(27 + i, prize);
         }
         if (trackPage > 0) set(48, Button.of(Ui.icon("gui/arrow_prev", Material.ARROW, Messages.item("progression.season.menu.track_prev"), List.of()), ctx -> {
             trackPage--;
@@ -136,17 +139,7 @@ public final class SeasonMenu extends ProgressionMenu {
         List<SeasonDef.Reward> rewards = d.rewardsAt(t);
         if (rewards.isEmpty()) lore.add(Messages.item("progression.season.menu.reward_none"));
         Material mat = got ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE;
-        for (SeasonDef.Reward r : rewards) {
-            lore.add(rewardLine(r));
-            if (!got) {
-                mat = switch (r.kind()) {
-                    case GOLD -> Material.GOLD_NUGGET;
-                    case BOUNTY_TOKEN -> Material.EMERALD;
-                    case ITEM -> Material.POTION;
-                    case TITLE -> Material.NAME_TAG;
-                };
-            }
-        }
+        for (SeasonDef.Reward r : rewards) lore.add(rewardLine(r));
         if (t == d.maxTier() && d.finishTitle() != null) {
             TitleDef td = pg.titles().def(d.finishTitle());
             if (td != null) lore.add(Messages.item("progression.season.menu.reward_title", Text.ph("title", pg.titles().name(td))));
@@ -157,6 +150,36 @@ public final class SeasonMenu extends ProgressionMenu {
         String model = got ? "gui/season_progress" : "gui/season_progress_empty";
         Component name = Messages.item(got ? "progression.season.menu.tier_got" : "progression.season.menu.tier_name", Text.ph("tier", t));
         return Button.display(Ui.icon(model, mat, name, lore, t == tier && got));
+    }
+
+    /** The reward of tier {@code t} as its own icon under the rail; null when the tier gives nothing. */
+    private @Nullable Button prize(SeasonDef d, int t, int tier) {
+        List<SeasonDef.Reward> rewards = d.rewardsAt(t);
+        boolean finish = t == d.maxTier() && d.finishTitle() != null && pg.titles().def(d.finishTitle()) != null;
+        if (rewards.isEmpty() && !finish) return null;
+        boolean got = t <= tier;
+        List<Component> lore = new ArrayList<>();
+        for (SeasonDef.Reward r : rewards) lore.add(rewardLine(r));
+        if (finish) lore.add(Messages.item("progression.season.menu.reward_title", Text.ph("title", pg.titles().name(pg.titles().def(d.finishTitle())))));
+        lore.add(Component.empty());
+        lore.add(Messages.item(got ? "progression.season.menu.reward_got" : "progression.season.menu.reward_need",
+                Text.ph("points", Formats.integer((long) t * d.pointsPerTier()))));
+        SeasonDef.Reward first = rewards.isEmpty() ? null : rewards.getFirst();
+        String kind = first == null ? "title" : first.kind().name().toLowerCase(java.util.Locale.ROOT);
+        Material mat = first == null ? Material.NAME_TAG : switch (first.kind()) {
+            case GOLD -> Material.GOLD_NUGGET;
+            case BOUNTY_TOKEN -> Material.EMERALD;
+            case ITEM -> itemMaterial(first.id());
+            case TITLE -> Material.NAME_TAG;
+        };
+        Component name = Messages.item(got ? "progression.season.menu.tier_got" : "progression.season.menu.tier_name", Text.ph("tier", t));
+        return Button.display(Ui.icon("gui/season/reward_" + kind, mat, name, lore, false));
+    }
+
+    private Material itemMaterial(String id) {
+        ItemDef def = pg.ctx().items == null ? null : pg.ctx().items.def(id).orElse(null);
+        Material m = def == null || def.material() == null ? null : Material.matchMaterial(def.material());
+        return m == null || !m.isItem() || m.isAir() ? Material.CHEST : m;
     }
 
     private Component rewardLine(SeasonDef.Reward r) {

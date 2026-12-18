@@ -58,7 +58,8 @@ public record TutorialConfig(
     }
 
     public record Rewards(long starterGold, int trainingToLevel, String equipItem, Rarity equipRarity, int equipItemLevel,
-                          boolean equipBind, long completeGold, List<ItemGrant> completeItems, Set<RewardKey> onSkip) {
+                          boolean equipBind, long completeGold, List<ItemGrant> completeItems, Set<RewardKey> onSkip,
+                          int accountCharacters) {
     }
 
     public PlanSpec planSpec() {
@@ -130,7 +131,8 @@ public record TutorialConfig(
         Rewards rewards = new Rewards(Math.max(0, y.getLong("rewards.starter.gold", 40)),
                 Math.clamp(y.getInt("rewards.training.to-level", 2), 0, 10), equipItem == null || equipItem.isBlank() ? null : equipItem,
                 rarity, Math.clamp(y.getInt("rewards.equip.item-level", 1), 1, 200), y.getBoolean("rewards.equip.bind", true),
-                Math.max(0, y.getLong("rewards.complete.gold", 120)), List.copyOf(items), Set.copyOf(onSkip));
+                Math.max(0, y.getLong("rewards.complete.gold", 120)), List.copyOf(items), Set.copyOf(onSkip),
+                Math.clamp(y.getInt("rewards.account-characters", 8), 0, 1000));
 
         ReminderPolicy reminders = new ReminderPolicy(Math.max(0, y.getLong("reminders.idle-seconds", 150)) * 1000,
                 Math.max(10, y.getLong("reminders.gap-seconds", 120)) * 1000, Math.max(0, y.getInt("reminders.max-per-step", 3)));

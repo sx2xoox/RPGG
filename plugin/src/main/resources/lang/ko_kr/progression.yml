@@ -222,6 +222,9 @@ progression:
       titles: "<c:text>칭호</c:text>"
       titles_lore: "<c:muted>보유 <count>개 · 클릭: 칭호 창</c:muted>"
       filter_name: "<c:text>보기</c:text>"
+      group_name: "<c:text>다른 분류</c:text> <c:dim>(<page>/<pages>)</c:dim>"
+      group_entry: "<c:dim>·</c:dim> <c:text><category></c:text> <c:muted><have>/<total></c:muted>"
+      group_hint: "<c:muted>클릭: 분류 묶음 넘기기</c:muted>"
       filter:
         all: "전체"
         open: "진행 중"
@@ -257,6 +260,12 @@ progression:
       locked_name: "<c:dim><title></c:dim>"
       fresh: "<c:accent>●</c:accent> <title>"
       unequip: "<c:text>칭호 해제</c:text>"
+      tab:
+        all: "전체"
+        achievement: "업적"
+        reputation: "평판"
+        season: "시즌"
+        other: "그 밖의 칭호"
 
   # ------------------------------------------------------------------ 평판
   reputation:

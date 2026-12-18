@@ -76,6 +76,10 @@ quest:
 
 rewards:
   # Every reward is granted at most once per character, also across skip, reset and relog.
+  # Gold and items go to at most this many characters per account (0 = no cap): creating, skipping and deleting
+  # characters over and over must not turn the starter gold into a faucet (gold moves through the account vault).
+  # The experience reward is not capped.
+  account-characters: 8
   starter:
     gold: 40
     on-skip: true

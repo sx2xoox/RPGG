@@ -122,10 +122,12 @@ public final class ChoiceScreen extends Screen {
                 page--;
                 reopen();
             }));
+            else set(Grid.slot(NAV_ROW, PREV_COL), noPage(true));
             if (page + 1 < pages()) set(Grid.slot(NAV_ROW, NEXT_COL), pager(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
                 reopen();
             }));
+            else set(Grid.slot(NAV_ROW, NEXT_COL), noPage(false));
         }
     }
 

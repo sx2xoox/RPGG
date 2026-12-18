@@ -27,7 +27,7 @@ public final class AchievementMenu extends ProgressionMenu {
 
     private enum Filter { ALL, OPEN, DONE }
 
-    private static final int PER_PAGE = 36;
+    private static final int PER_PAGE = GRID.length;
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy.MM.dd");
 
     private AchievementCategory category;
@@ -47,17 +47,38 @@ public final class AchievementMenu extends ProgressionMenu {
     @Override
     protected void render(PlayerSession s) {
         AchievementService a = pg.achievements();
-        for (AchievementCategory c : AchievementCategory.values()) {
+        AchievementCategory[] cats = AchievementCategory.values();
+        int group = category.ordinal() / TAB_SLOTS.length;
+        int groups = (cats.length + TAB_SLOTS.length - 1) / TAB_SLOTS.length;
+        for (int k = 0; k < TAB_SLOTS.length; k++) {
+            int idx = group * TAB_SLOTS.length + k;
+            if (idx >= cats.length) break;
+            AchievementCategory c = cats[idx];
             boolean on = c == category;
-            int have = a.unlockedTiers(s, c);
-            int total = a.totalTiers(c);
-            set(c.ordinal(), Button.of(Ui.icon("gui/achievement/category_" + c.id(), categoryMaterial(c),
+            set(TAB_SLOTS[k], Button.of(Ui.icon("gui/achievement/category_" + c.id(), categoryMaterial(c),
                     Messages.item(on ? "progression.achievement.menu.tab_on" : "progression.achievement.menu.tab_off",
                             Text.ph("category", Messages.get("progression.achievement.category." + c.id()))),
-                    List.of(Messages.item("progression.achievement.menu.tab_progress", Text.ph("have", have), Text.ph("total", total)),
-                            Ui.bar(total == 0 ? 0 : (double) have / total, 10).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false)), on), ctx -> {
+                    tabLore(s, c), on), ctx -> {
                 if (category == c) return;
                 category = c;
+                page = 0;
+                click();
+                open();
+            }));
+        }
+        if (groups > 1) {
+            int nextGroup = (group + 1) % groups;
+            List<Component> gl = new ArrayList<>();
+            for (int idx = nextGroup * TAB_SLOTS.length; idx < Math.min(cats.length, (nextGroup + 1) * TAB_SLOTS.length); idx++) {
+                gl.add(Messages.item("progression.achievement.menu.group_entry",
+                        Text.ph("category", Messages.get("progression.achievement.category." + cats[idx].id())),
+                        Text.ph("have", a.unlockedTiers(s, cats[idx])), Text.ph("total", a.totalTiers(cats[idx]))));
+            }
+            gl.add(Component.empty());
+            gl.add(Messages.item("progression.achievement.menu.group_hint"));
+            set(46, Button.of(Ui.icon(nextGroup > group ? "gui/arrow_down" : "gui/arrow_up", Material.SPECTRAL_ARROW,
+                    Messages.item("progression.achievement.menu.group_name", Text.ph("page", nextGroup + 1), Text.ph("pages", groups)), gl), ctx -> {
+                category = cats[nextGroup * TAB_SLOTS.length];
                 page = 0;
                 click();
                 open();
@@ -76,10 +97,10 @@ public final class AchievementMenu extends ProgressionMenu {
         for (int i = 0; i < PER_PAGE; i++) {
             int idx = page * PER_PAGE + i;
             if (idx >= list.size()) break;
-            set(9 + i, Button.display(entry(s, list.get(idx))));
+            set(GRID[i], Button.display(entry(s, list.get(idx))));
         }
         backButton();
-        set(47, Button.display(Ui.icon("gui/feature/achievements", Material.GOLDEN_HELMET, Messages.item("progression.achievement.menu.summary"),
+        set(53, Button.display(Ui.icon("gui/feature/achievements", Material.GOLDEN_HELMET, Messages.item("progression.achievement.menu.summary"),
                 summary(s), false)));
         if (page > 0) set(48, Button.of(Ui.icon("gui/arrow_prev", Material.ARROW, Messages.item("progression.ui.prev_page"), List.of()), ctx -> {
             page--;
@@ -92,7 +113,7 @@ public final class AchievementMenu extends ProgressionMenu {
             click();
             refresh();
         }));
-        set(52, Button.of(Ui.icon("gui/feature/character", Material.NAME_TAG, Messages.item("progression.achievement.menu.titles"),
+        set(47, Button.of(Ui.icon("gui/feature/character", Material.NAME_TAG, Messages.item("progression.achievement.menu.titles"),
                 List.of(Messages.item("progression.achievement.menu.titles_lore", Text.ph("count", pg.titles().ownedCount(s))))), ctx -> {
             click();
             new TitleMenu(viewer, pg, () -> new AchievementMenu(viewer, pg, category, back).open()).open();
@@ -102,12 +123,19 @@ public final class AchievementMenu extends ProgressionMenu {
             fl.add(Messages.item(f == filter ? "progression.codex.filter.selected" : "progression.codex.filter.option",
                     Text.ph("name", Messages.get("progression.achievement.menu.filter." + f.name().toLowerCase(java.util.Locale.ROOT))), Text.ph("percent", "")));
         }
-        set(53, Button.of(Ui.icon("gui/sort", Material.HOPPER, Messages.item("progression.achievement.menu.filter_name"), fl), ctx -> {
+        set(51, Button.of(Ui.icon("gui/sort", Material.HOPPER, Messages.item("progression.achievement.menu.filter_name"), fl), ctx -> {
             filter = Filter.values()[(filter.ordinal() + 1) % Filter.values().length];
             page = 0;
             click();
             refresh();
         }));
+    }
+
+    private List<Component> tabLore(PlayerSession s, AchievementCategory c) {
+        int have = pg.achievements().unlockedTiers(s, c);
+        int total = pg.achievements().totalTiers(c);
+        return List.of(Messages.item("progression.achievement.menu.tab_progress", Text.ph("have", have), Text.ph("total", total)),
+                Ui.bar(total == 0 ? 0 : (double) have / total, 10).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false));
     }
 
     private static Material categoryMaterial(AchievementCategory c) {

@@ -70,6 +70,8 @@ class HubSitesTest {
         for (long k : o.cells().keySet()) {
             double d = Math.hypot(BlockPlan.keyX(k) + 0.5, BlockPlan.keyZ(k) + 0.5);
             assertTrue(d > HubPlanner.RADIUS, "outskirts block inside the hub at r " + d);
+            double ds = Math.hypot(BlockPlan.keyX(k) + 0.5 + 120, BlockPlan.keyZ(k) + 0.5 - 128);
+            assertTrue(ds > 32, "outskirts block on the pilgrim's statue site at r " + ds);
         }
         // the outer harbour: a red light on the west pier head, a green one on the east, three huts with smokers
         long red = 0, green = 0, smokers = 0;

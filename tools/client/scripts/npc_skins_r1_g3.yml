@@ -6,9 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: SkinQA92710
-  join: localhost:25573
-  game_dir: /home/user/mcclient/skins-game
+  username: SkinQA71938
 server:
   op: true
 steps:
@@ -46,6 +44,11 @@ steps:
     timeout: 20
     required: false
 - wait: 4
+- key: Escape
+- wait: 2
+- server:
+  - rpgtutorial skip {player}
+- wait: 3
 - screenshot: in_world
 - server:
   - gamerule spawn_mobs false

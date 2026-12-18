@@ -53,4 +53,16 @@ public final class RewardSchedule {
     public static boolean claimed(TutorialData d, RewardKey k) {
         return d.rewards.contains(k.id());
     }
+
+    /**
+     * Account-wide cap on characters that receive tutorial gold and items: true when {@code characterId} was paid
+     * before or there is still room (and records it), false once {@code limit} other characters were paid.
+     * {@code limit <= 0} means no cap.
+     */
+    public static boolean accountAllows(Set<Long> paid, long characterId, int limit) {
+        if (limit <= 0 || paid.contains(characterId)) return true;
+        if (paid.size() >= limit) return false;
+        paid.add(characterId);
+        return true;
+    }
 }

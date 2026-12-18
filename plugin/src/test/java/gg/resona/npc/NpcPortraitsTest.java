@@ -140,6 +140,8 @@ class NpcPortraitsTest {
             assertTrue(Glyphs.has(Art.portrait(NpcPortraits.generic(k))), "missing " + NpcPortraits.generic(k));
         }
         assertTrue(Glyphs.has(Art.portrait(NpcPortraits.NARRATOR)));
+        // tutorial first dialog speaker (docs/modules/tutorial.md 8.2), not an NPC entity
+        assertTrue(Glyphs.has(Art.portrait("deckhand")), "deckhand");
         for (String m : DialogueNode.MOODS) assertTrue(Glyphs.has(Art.portrait("brita." + m)), "brita." + m);
         List<String> missing = new ArrayList<>();
         for (DialogueDef d : dialogues.values()) {

@@ -378,10 +378,21 @@ public final class TutorialRuntime {
         c.start();
     }
 
-    /** Sneak during the intro. */
+    /**
+     * Sneak: the next intro scene. At the intro step without a running cinematic (it never got a free moment, or the
+     * player closed it from the step screen) sneaking finishes the intro, as the objective line says.
+     */
     public void sneak(Player p) {
         PlayerState st = states.get(p.getUniqueId());
-        if (st != null && st.cinematic != null) st.cinematic.trySkip();
+        if (st == null) return;
+        if (st.cinematic != null) {
+            st.cinematic.trySkip();
+            return;
+        }
+        PlayerSession s = session(p);
+        if (!st.arrived || s == null) return;
+        TutorialData d = peek(s);
+        if (d.status() == Status.ACTIVE && d.step == StepId.INTRO) complete(p, "intro");
     }
 
     public boolean inCinematic(Player p) {
@@ -667,6 +678,11 @@ public final class TutorialRuntime {
                 p.playSound(Sound.sound(org.bukkit.Sound.ENTITY_PLAYER_ATTACK_SWEEP, Sound.Source.MASTER, 0.5f, 1.6f));
                 progress(p, ObjectiveKind.DODGE, "", 1);
             }
+            case STALLED -> {
+                // the construct never attacked while the player stood next to it: do not hold the player here
+                plugin.getLogger().fine("Tutorial: dodge construct idle for " + p.getName() + ", objective credited");
+                progress(p, ObjectiveKind.DODGE, "", 1);
+            }
             case HIT -> {
                 if (now - st.lastDodgeHint > 8000) {
                     st.lastDodgeHint = now;
@@ -849,6 +865,28 @@ public final class TutorialRuntime {
 
     void dummyHit(Player attacker) {
         progress(attacker, ObjectiveKind.DUMMY_HITS, "", 1);
+    }
+
+    UUID constructOwner(UUID entity) {
+        return yard.ownerOf(entity);
+    }
+
+    /** The construct took a hit that would have dropped it: it mends to full next tick (told once per step). */
+    void mendConstruct(LivingEntity entity, UUID owner, Player attacker) {
+        later(1, () -> {
+            if (!entity.isValid() || yard.ownerOf(entity.getUniqueId()) == null) return;
+            var combat = hooks.combat();
+            var c = combat == null ? null : combat.resolve(entity);
+            if (c == null || c.health() <= 0) return;
+            c.setHealth(c.maxHealth());
+            entity.getWorld().playSound(entity.getLocation(), org.bukkit.Sound.BLOCK_GRASS_PLACE, 0.8f, 0.7f);
+        });
+        Player p = attacker != null ? attacker : Bukkit.getPlayer(owner);
+        PlayerState st = p == null ? null : states.get(p.getUniqueId());
+        if (st != null && !st.mendTold) {
+            st.mendTold = true;
+            Messages.send(p, "tutorial.training.construct_mends");
+        }
     }
 
     void constructHit(Entity attacker, UUID target, String skill) {

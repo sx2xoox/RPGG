@@ -243,10 +243,12 @@ final class CharacterSelectScreen extends Screen {
                 page--;
                 reopen();
             }));
+            else set(Grid.slot(HINT_ROW, 0), noPage(true));
             if (page + 1 < pages()) set(Grid.slot(HINT_ROW, 8), pager(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
                 reopen();
             }));
+            else set(Grid.slot(HINT_ROW, 8), noPage(false));
         }
         set(Grid.slot(NAV_ROW, LEAVE_COL), action(Art.icon("gui/back", Messages.get("clazz.select.quit.name"),
                 List.of(Messages.get("clazz.select.quit.lore"))), ctx -> viewer.kick(Messages.get("clazz.select.quit.kick"))));

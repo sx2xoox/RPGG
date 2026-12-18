@@ -6,9 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: SkinQA70259
-  join: localhost:25573
-  game_dir: /home/user/mcclient/skins-game
+  username: SkinQA35737
 server:
   op: true
 steps:
@@ -46,6 +44,11 @@ steps:
     timeout: 20
     required: false
 - wait: 4
+- key: Escape
+- wait: 2
+- server:
+  - rpgtutorial skip {player}
+- wait: 3
 - screenshot: in_world
 - server:
   - gamerule spawn_mobs false
@@ -577,7 +580,7 @@ steps:
   - summon mannequin 7208.50 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/training_dummy",model:"wide"}}
 - wait: 2
 - server:
-  - tp {player} 1802.12 100 7211.50 0 8
+  - tp {player} 7208.50 100 7211.50 0 8
 - wait: 3
 - clear_chat
 - wait: 0.3

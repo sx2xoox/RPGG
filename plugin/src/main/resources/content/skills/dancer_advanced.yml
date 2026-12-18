@@ -116,6 +116,8 @@ gale_flurry:
     - 적 하나를 향해 0.7초 동안 철선으로 네 번 몰아친다. 바로 옆의 적 하나도 같이 베인다.
     - 박자가 쌓여 있을수록 한 번 한 번이 깊다. 마지막 칼에 박자를 모두 쓴다.
   # 대무(광역 · 보호막, 박자 +20%/중첩)와 박자를 나눠 쓴다. 둘 중 무엇에 박자를 쓸지가 검무사의 판단이다.
+  # 베는 범위는 고른 적을 가운데 둔 2칸 원(가까운 순 둘)이다. 부채꼴(시전자 기준 가까운 순)이면 고른 적보다 가까이 선
+  # 잡몹 둘이 네 번을 다 받아 보스가 한 번도 맞지 않는다.
   material: breeze_rod
   level: 60
   cost: [26, 25, 24, 23, 22]
@@ -127,7 +129,7 @@ gale_flurry:
     - {type: sound, sound: entity.breeze.whirl, volume: 1.0, pitch: 1.8, at: caster}
   actions:
     - type: damage
-      area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+      area: {radius: 2, at: primary, max: 2}
       coefficient: {base: 0.9, per_rank: 0.1}
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
       hit: {particle: sweep_attack, count: 1}
@@ -136,7 +138,7 @@ gale_flurry:
       ticks: 4
       actions:
         - type: damage
-          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          area: {radius: 2, at: primary, max: 2}
           coefficient: {base: 0.9, per_rank: 0.1}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
@@ -145,7 +147,7 @@ gale_flurry:
       ticks: 8
       actions:
         - type: damage
-          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          area: {radius: 2, at: primary, max: 2}
           coefficient: {base: 0.9, per_rank: 0.1}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
@@ -154,7 +156,7 @@ gale_flurry:
       ticks: 12
       actions:
         - type: damage
-          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          area: {radius: 2, at: primary, max: 2}
           coefficient: {base: 0.9, per_rank: 0.1}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
@@ -390,7 +392,8 @@ twelve_fans:
       description:
         - 지정한 곳 둘레에 부채 열두 장을 세워 3초 동안 돌린다. 그 안의 적은 계속 베인다.
         - 끝에 부채가 한꺼번에 펼쳐지며 크게 베고 그곳 둘레 아군에게 보호막을 씌운다.
-        - 그때 내 박자가 가득 차고 그곳 아군은 받은 박자를 둘 얻는다. 기사단 의장대 부채잡이 열둘을 본떴다.
+        - 그때 내 박자가 가득 차고 그곳 아군은 받은 박자를 둘 얻는다.
+        - 기사단 의장대 부채잡이 열둘을 본떴다.
       aim: ground
       range: 14
       actions:

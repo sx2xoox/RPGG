@@ -22,12 +22,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Reputation (평판): one row per faction — the faction with its standing, then its eight ranks with thresholds, titles
- * and item rewards (click a reached rank to claim). Factions with a shop get a shop button in the bottom row.
+ * Reputation (평판): one banner column per faction (columns 1, 4 and 7 of the background) — the faction emblem with its
+ * standing on top, ranks 1-4 below it and ranks 5-8 in the next column (click a reached rank to claim its rewards).
+ * A faction with a shop gets a shop button under its banner.
  */
 public final class ReputationMenu extends ProgressionMenu {
 
-    private static final int ROWS = 5;
+    /** Banner columns drawn by {@code menu.bg.reputation}. */
+    private static final int[] COLUMNS = {1, 4, 7};
+    private static final int ROWS = COLUMNS.length;
     private final @Nullable String focus;
     private int page;
 
@@ -51,30 +54,27 @@ public final class ReputationMenu extends ProgressionMenu {
         List<FactionDef> all = r.factions();
         int pages = Math.max(1, (all.size() + ROWS - 1) / ROWS);
         page = Math.clamp(page, 0, pages - 1);
-        int shopSlot = 46;
         for (int i = 0; i < ROWS; i++) {
             int idx = page * ROWS + i;
             if (idx >= all.size()) break;
             FactionDef f = all.get(idx);
-            row(s, r, f, i);
-            if (f.shop() != null && shopSlot <= 47) {
-                set(shopSlot++, shopButton(s, f));
-            }
+            column(s, r, f, COLUMNS[i]);
+            if (f.shop() != null) set(45 + COLUMNS[i], shopButton(s, f));
         }
         backButton();
-        if (page > 0) set(48, Button.of(Ui.icon("gui/arrow_prev", Material.ARROW, Messages.item("progression.ui.prev_page"), List.of()), ctx -> {
+        if (page > 0) set(47, Button.of(Ui.icon("gui/arrow_prev", Material.ARROW, Messages.item("progression.ui.prev_page"), List.of()), ctx -> {
             page--;
             refresh();
         }));
-        set(49, Button.display(Ui.icon("gui/info", Material.BOOK, Messages.item("progression.reputation.menu.help_name"),
+        set(53, Button.display(Ui.icon("gui/info", Material.BOOK, Messages.item("progression.reputation.menu.help_name"),
                 Ui.lines("progression.reputation.menu.help"))));
-        if (page < pages - 1) set(50, Button.of(Ui.icon("gui/arrow_next", Material.ARROW, Messages.item("progression.ui.next_page"), List.of()), ctx -> {
+        if (page < pages - 1) set(51, Button.of(Ui.icon("gui/arrow_next", Material.ARROW, Messages.item("progression.ui.next_page"), List.of()), ctx -> {
             page++;
             refresh();
         }));
     }
 
-    private void row(PlayerSession s, ReputationService r, FactionDef f, int row) {
+    private void column(PlayerSession s, ReputationService r, FactionDef f, int col) {
         RankTable t = f.table();
         int value = r.value(s, f);
         int rank = t.rank(value);
@@ -97,8 +97,11 @@ public final class ReputationMenu extends ProgressionMenu {
         int claimable = r.claimable(s, f);
         if (claimable > 0) lore.add(Messages.item("progression.reputation.menu.claimable", Text.ph("count", claimable)));
         Component name = Text.item("<c:primary>" + Text.escape(f.name()) + "</c:primary>");
-        set(row, 0, Button.display(Ui.icon(f.icon(), Material.WHITE_BANNER, name, lore, f.id().equals(focus))));
-        for (int k = 1; k <= Math.min(8, t.ranks()); k++) set(row, k, rankButton(s, r, f, k, rank, best));
+        set(col, Button.display(Ui.icon(f.icon(), Material.WHITE_BANNER, name, lore, f.id().equals(focus))));
+        for (int k = 1; k <= Math.min(8, t.ranks()); k++) {
+            int row = 1 + (k - 1) % 4;
+            set(row * 9 + col + (k - 1) / 4, rankButton(s, r, f, k, rank, best));
+        }
     }
 
     private Button rankButton(PlayerSession s, ReputationService r, FactionDef f, int k, int rank, int best) {

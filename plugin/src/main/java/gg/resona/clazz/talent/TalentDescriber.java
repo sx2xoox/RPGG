@@ -48,10 +48,10 @@ public final class TalentDescriber {
                     Text.ph("value", value(p.perRank(), r, n, true, true)));
             case TalentEffect.SkillCooldown c -> Messages.get("clazz.talents.fx.cooldown",
                     Text.ph("scope", scope(c.filter(), "clazz.talents.scope.all_skills")),
-                    Text.ph("value", value(c.perRank(), r, n, true, false)));
+                    Text.ph("value", reduction(c.perRank(), r, n)));
             case TalentEffect.SkillCost c -> Messages.get("clazz.talents.fx.cost",
                     Text.ph("scope", scope(c.filter(), "clazz.talents.scope.all_skills")),
-                    Text.ph("value", value(c.perRank(), r, n, true, false)));
+                    Text.ph("value", reduction(c.perRank(), r, n)));
             case TalentEffect.Damage d -> Messages.get("clazz.talents.fx.damage",
                     Text.ph("when", condition(d.when())),
                     Text.ph("scope", scope(d.filter(), "clazz.talents.scope.all_hits")),
@@ -62,7 +62,7 @@ public final class TalentDescriber {
                     Text.ph("value", value(d.perRank(), r, n, true, true)));
             case TalentEffect.DamageTaken t -> Messages.get("clazz.talents.fx.damage_taken",
                     Text.ph("when", condition(t.when())),
-                    Text.ph("value", value(t.perRank(), r, n, true, false)));
+                    Text.ph("value", reduction(t.perRank(), r, n)));
             case TalentEffect.Trigger t -> trigger(t, r, n);
         };
     }
@@ -113,7 +113,14 @@ public final class TalentDescriber {
         for (String tag : f.tags()) {
             parts.add(Messages.has("clazz.talents.tag." + tag) ? Messages.get("clazz.talents.tag." + tag) : Component.text(tag));
         }
-        if (f.area() != null) parts.add(Messages.get(f.area() ? "clazz.talents.scope.area" : "clazz.talents.scope.single"));
+        if (f.area() != null) {
+            // area alone reads "광역 공격", not "광역 모든 공격"
+            boolean alone = f.skills().isEmpty() && f.tags().isEmpty() && f.kinds().isEmpty() && f.elements().isEmpty();
+            if (alone && allKey.equals("clazz.talents.scope.all_hits")) {
+                return Messages.get(f.area() ? "clazz.talents.scope.area_hits" : "clazz.talents.scope.single_hits");
+            }
+            parts.add(Messages.get(f.area() ? "clazz.talents.scope.area" : "clazz.talents.scope.single"));
+        }
         for (Element el : f.elements()) {
             parts.add(Messages.get("clazz.talents.scope.element", Text.ph("element", Messages.get("combat.element." + el.name().toLowerCase(java.util.Locale.ROOT)))));
         }
@@ -171,6 +178,13 @@ public final class TalentDescriber {
         if (n <= 0) return Messages.get("clazz.desc.value", Text.ph("v", cur));
         String nx = number(Math.abs(perRank) * n, percent, signed && perRank >= 0, signed && perRank < 0);
         return Messages.get("clazz.desc.value_next", Text.ph("v", cur), Text.ph("n", nx));
+    }
+
+    /** A reduction (cooldown, cost, damage taken): both the current and the next value carry the minus sign. */
+    private static Component reduction(double perRank, int r, int n) {
+        String cur = number(Math.abs(perRank) * r, true, false, true);
+        if (n <= 0) return Messages.get("clazz.desc.value", Text.ph("v", cur));
+        return Messages.get("clazz.desc.value_next", Text.ph("v", cur), Text.ph("n", number(Math.abs(perRank) * n, true, false, true)));
     }
 
     private static Component seconds(double perRank, int r, int n) {

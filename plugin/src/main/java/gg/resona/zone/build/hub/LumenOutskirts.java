@@ -39,7 +39,7 @@ import java.util.Set;
  */
 public final class LumenOutskirts {
 
-    public static final int VERSION = 5;
+    public static final int VERSION = 6;
 
     /** Coastal meadow: short grass, dune-edge daisies and bluets, few tall stems (the sea wind keeps it low). */
     static final Cover.Style MEADOW = new Cover.Style(0.50, 0.14, 0.12,
@@ -47,6 +47,8 @@ public final class LumenOutskirts {
             new String[]{"AZURE_BLUET", "DANDELION", "OXEYE_DAISY"});
 
     private static final double EDGE = HubPlanner.RADIUS + 1.5;
+    /** Statue sites are the statue work's (docs/WORLD.md §3.10): nothing of the outskirts within this radius. */
+    static final double STATUE_CLEAR = 32;
 
     private final SiteContext ctx;
     private final Ground g;
@@ -84,10 +86,16 @@ public final class LumenOutskirts {
         o.dunes();
         Cover.paint(o.plan, o.g, ctx.layout, 0, 0, 92, MEADOW, o.salt + 1,
                 (x, z) -> Math.hypot(x + 0.5, z + 0.5) > EDGE && o.g.top(x, z) >= o.sea + 2);
-        // the town owns everything inside its radius: trim the odd rock skin cell that reaches over the line
+        // the town owns everything inside its radius, and the statue work owns r 32 round every statue site
+        // (docs/WORLD.md §3.10): trim the odd rock skin or dune cell that reaches over either line
+        List<double[]> statues = new ArrayList<>();
+        for (WorldLayout.Site s : ctx.layout.sites) if ("statue".equals(s.kind())) statues.add(new double[]{s.x(), s.z()});
         List<Long> inside = new ArrayList<>();
         for (long k : o.plan.cells().keySet()) {
-            if (Math.hypot(BlockPlan.keyX(k) + 0.5, BlockPlan.keyZ(k) + 0.5) <= HubPlanner.RADIUS + 0.5) inside.add(k);
+            double x = BlockPlan.keyX(k) + 0.5, z = BlockPlan.keyZ(k) + 0.5;
+            boolean out = Math.hypot(x, z) <= HubPlanner.RADIUS + 0.5;
+            for (double[] st : statues) out |= Math.hypot(x - st[0], z - st[1]) <= STATUE_CLEAR;
+            if (out) inside.add(k);
         }
         for (long k : inside) o.plan.remove(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));
         return o.plan;

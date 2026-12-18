@@ -90,6 +90,7 @@ class LangKeysTest {
         for (TutorialConfig.Scene sc : TutorialConfig.load(cfg, Logger.getLogger("test")).intro().scenes()) {
             keys.add("tutorial.intro." + sc.id() + ".title");
             keys.add("tutorial.intro." + sc.id() + ".subtitle");
+            keys.add("tutorial.voice.intro." + sc.id());
         }
         List<String> missing = new ArrayList<>();
         for (String key : keys) if (!lang.isString(key)) missing.add(key);

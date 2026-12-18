@@ -118,10 +118,10 @@ python3 tools/world/statueview.py /tmp/plans/lantern_moth.txt --front 90 0 60 --
 | 두건 안 | `diorite` → `tuff`(얼굴 바로 위 1줄만) |
 | 얼굴·손·발 | `smooth_quartz` → `quartz_bricks`(볼 그늘) — 흰 옷과 살짝 다른 따뜻한 흰색 |
 | 망토 안감·밑단·허리끈·브로치 | `waxed_oxidized_copper` → `waxed_weathered_copper`, 주름 능선 `waxed_oxidized_cut_copper(_stairs/_slab)` |
-| 혼천의 고리·후광 | `gold_block`(밝은 면), `raw_gold_block`(그늘), 고리 선은 `waxed_copper_bars` 금빛 대체 없음 → 금은 블록·반블록만 (금 반블록이 없으므로 고리 1칸 선은 `gold_block`, 반블록 자리는 비움) |
+| 혼천의 고리·후광 | `gold_block`(밝은 면), `raw_gold_block`(그늘). 금은 계단·반블록이 없으므로 1칸 선은 전체 블록, 반블록이 될 자리는 비운다(Voxelizer 에 stairs/slab 없는 Mat → full 또는 생략) |
 | 공명편 | 심 `sea_lantern`, 껍질 `cyan_stained_glass` + `light_blue_stained_glass`, 밑동 `prismarine_bricks` |
 | 기단 | 벽 `polished_calcite_bricks` → `calcite` → `polished_diorite`(아랫단·그늘), 기둥 `calcite_pillar`, 처마 금 테 `gold_block`(1칸 띠, 단마다), 처마 아래 `smooth_quartz_stairs` 뒤집은 계단 |
-| 현수막(블록으로) | 파란 판 `blue_wool`(3×6, 벽에서 반 칸 앞: 위쪽 `waxed_copper_bars` 걸이 대신 `gold_block` 막대), 금 별 = `gold_block` 5칸 십자 + 대각 계단; 녹청 천 판 `waxed_oxidized_cut_copper` + 아래 끝 톱니(계단) |
+| 현수막(블록으로) | 파란 판 `blue_wool`(3×6, 벽에서 1칸 앞, 위 걸이 `gold_block` 막대) + 금 별 = `gold_block` 5칸 십자(가운데 열 3 + 가로 3). 무늬 현수막 블록은 NBT 무늬가 필요하고 멀리서 안 읽혀 쓰지 않는다. 녹청 천 판 `waxed_oxidized_cut_copper` + 아래 끝 톱니(`waxed_oxidized_cut_copper_stairs`) |
 | 바다 기둥 | `kit.Rocks.COAST`(지금처럼, 따개비·이끼 물가 띠) |
 
 기단(도안대로): 바다 기둥 윗면(Y≈71, 반지름 ≈ 11) 위 3단 — 1단 Y72–76 반지름 13(팔각을 잡음으로 일그러뜨린 평면, 모서리마다 기둥), 2단 Y77–80 반지름 10.5, 3단 Y81–83 반지름 8(인물 자리). 1단은 기둥보다 넓어서 **기둥 바깥 반지름 11–16 을 바위 치마(`Rocks.boulder` 여러 개)로 해저(Y≈57)부터 받친다** — 부지 안, 지형 변경 없음. 앞쪽(V1·징검돌 쪽)에 1단 → 3단 계단(징검돌 길 끝 착지와 맞춤 — §4). 현수막: 2단 정면·좌우에 파란 별 3장, 1단 모서리마다 녹청 천 4장.
@@ -156,7 +156,7 @@ python3 tools/world/statueview.py /tmp/plans/lantern_moth.txt --front 90 0 60 --
 | 부위 | 블록 |
 |---|---|
 | 몸·얼굴(흰 돌) | 밝음 `polished_diorite` → `diorite` → `calcite`(위·햇빛 쪽 하이라이트) → 그늘 `andesite` → 깊은 곳 `tuff`; 계단·반블록 다듬기 |
-| 눈·콧구멍·입 안 | 눈 `polished_blackstone_button` 아님 → 눈은 블록 `blackstone` 1칸(+ 위 하이라이트 `smooth_quartz` 1칸 = 눈빛), 입 안 `polished_blackstone`, 혀 `pink_terracotta` 1–2칸 |
+| 눈·콧구멍·입 안 | 눈 `blackstone` 1칸(+ 바로 위 `smooth_quartz` 1칸 = 눈빛), 콧구멍 `polished_blackstone` 1칸씩, 입 안 `polished_blackstone`, 혀 `pink_terracotta` 1–2칸 |
 | 발굽 | `polished_andesite` → `andesite` |
 | 뿔 관 | `waxed_oxidized_copper` → `waxed_weathered_copper`(그늘), 마디 띠 `waxed_copper_block`·`waxed_exposed_copper`(금빛 구리) + 띠 능선 `waxed_cut_copper_stairs` |
 | 꽃 덮개 | 잎 `cherry_leaves`(분홍 주), `flowering_azalea_leaves`(연두+꽃), `azalea_leaves`(그늘), 윗면에 `pink_petals`(4장), `allium`·`lilac`(2칸)·`peony` 드문드문, 옆으로 `vine`, 바위 틈 `moss_carpet` — 잎은 전부 `persistent=true` |
@@ -303,7 +303,7 @@ python3 tools/world/statueview.py /tmp/plans/lantern_moth.txt --front 90 0 60 --
 | 부위 | 블록 |
 |---|---|
 | 깃털(회색) | 밝음 `polished_andesite` → `andesite` → `stone` → 그늘 `tuff` → 깃 끝·배 아래 `smooth_basalt`(짙은 끝), 깃 줄 계단 `andesite_stairs`/`tuff_stairs` |
-| 정수리·등선 재 | `light_gray_concrete_powder` 금지(떨어짐) → `smooth_stone_slab` 한 줄 |
+| 정수리·등선 재 | `smooth_stone_slab` 한 줄(가루 블록은 떨어지므로 쓰지 않음) |
 | 부리 | `waxed_exposed_copper`(금빛 구리) → 끝 `gold_block`, 부리 선 `waxed_exposed_cut_copper_stairs` |
 | 눈 | `ochre_froglight`(불씨 눈, 1칸) |
 | 장식깃 | `iron_chain` + `polished_andesite_wall`(굵은 뿌리) |
@@ -343,11 +343,11 @@ python3 tools/world/statueview.py /tmp/plans/lantern_moth.txt --front 90 0 60 --
 | 날개 바탕·맥 | 맥 `tuff_bricks`·`polished_tuff`(1칸 돋을선), 뿌리 쪽 `tuff` |
 | 날개 가장자리 술 | `purple_terracotta` → `amethyst_block`(밝은 끝), 바깥 톱니 계단 `purpur_stairs` |
 | 눈무늬 | 어두운 테 `deepslate_tiles` → 빛나는 청록 고리 `sea_lantern`(1칸 고리) + 뒤 숨긴 빛 → 중심 `pearlescent_froglight`(흰 중심) |
-| 몸·털 | `pale_moss_block`(털 회색) 아님 → `polished_diorite` → `diorite` → `tuff`(배 마디 그늘), 마디 테 `polished_tuff_slab` |
+| 몸·털 | `polished_diorite` → `diorite` → `tuff`(배 마디 그늘), 마디 테 `polished_tuff_slab` |
 | 눈 | `sea_lantern`(청록 빛) + `cyan_stained_glass` 껍질 |
 | 더듬이·다리 | `polished_deepslate_wall`·`cobbled_deepslate_wall`, 깃 `iron_chain` 가지 끝 |
 | 탑 | 벽 `deepslate_bricks` → `deepslate_tiles` → `polished_blackstone_bricks`(아래·그늘), 버팀벽 `chiseled_deepslate`, 창 안 `cyan_stained_glass` + 숨긴 빛 10, 문양 점 `ochre_froglight`(도안 주황 점) |
-| 수정 | `prismarine`(밑동) → `cyan_stained_glass` 껍질 + `sea_lantern` 심, 작은 것 `amethyst_cluster` 아님(보라 → 청록 아님) → `cyan_stained_glass` 만 |
+| 수정 | `prismarine`(밑동) → `cyan_stained_glass` 껍질 + `sea_lantern` 심, 작은 결정은 `cyan_stained_glass` 만(자수정은 보라라 쓰지 않음) |
 | 바닥 | `sculk` 반점, `tuff`, 광부 `soul_lantern` 2 |
 
 기단: 탑(도안). 석순 지형(plateau spire)을 탑이 감싼다 — 지형 변경 없음, 부지 반지름 18 안.
@@ -381,7 +381,7 @@ python3 tools/world/statueview.py /tmp/plans/lantern_moth.txt --front 90 0 60 --
 |---|---|
 | 피부(어두운 돌) | 밝은 면 `polished_blackstone` → `polished_blackstone_bricks` → `blackstone`(그늘) → 깊은 곳 `deepslate_tiles` |
 | 금맥 | `gilded_blackstone`(맥 줄), 굵은 맥·장식 `gold_block`(드물게), 뿔 끝 `raw_gold_block` |
-| 눈 | `crying_obsidian`(보라 발광 10) — 1칸씩, 둘레 `amethyst_block` 반블록 없음 → 눈두덩 계단 `polished_blackstone_stairs` |
+| 눈 | `crying_obsidian`(보라 발광 10) 1칸씩, 눈두덩 `polished_blackstone_stairs` |
 | 날개 뼈·막 | 뼈 `polished_blackstone_wall`(가는 끝)·`polished_blackstone`, 막 `blackstone`·`deepslate_tiles`(얇은 막 2칸), 가장자리 비늘 `deepslate_tile_stairs`, 금맥 `gilded_blackstone` |
 | 첨탑 | 벽 `deepslate_bricks` → `polished_deepslate` → `tuff_bricks`(밝은 장식선은 `gold_block` 띠), 아치 테 `chiseled_deepslate`·`polished_tuff`, 피너클 `deepslate_brick_wall` + 끝 `gold_block`, 창 안 `pearlescent_froglight`(WORLD.md 빛) |
 

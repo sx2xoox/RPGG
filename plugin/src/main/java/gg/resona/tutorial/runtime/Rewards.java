@@ -12,6 +12,7 @@ import gg.resona.profile.LevelService;
 import gg.resona.profile.PlayerSession;
 import gg.resona.tutorial.TutorialConfig;
 import gg.resona.tutorial.data.TutorialData;
+import gg.resona.tutorial.data.TutorialSettings;
 import gg.resona.tutorial.logic.RewardSchedule;
 import gg.resona.tutorial.model.RewardKey;
 import net.kyori.adventure.text.Component;
@@ -46,6 +47,7 @@ final class Rewards {
         List<RewardKey> pending = RewardSchedule.pending(d, cfg.rewards().onSkip());
         if (pending.isEmpty()) return;
         List<Component> lines = new ArrayList<>();
+        withheld = false;
         for (RewardKey k : pending) {
             if (!RewardSchedule.claim(d, k)) continue;
             boolean ok;
@@ -58,25 +60,43 @@ final class Rewards {
             if (!ok) RewardSchedule.release(d, k);
         }
         s.character().data().markDirty();
-        if (lines.isEmpty()) return;
         Player p = s.player();
+        if (withheld) Messages.send(p, "tutorial.reward.account_limit");
+        if (lines.isEmpty()) return;
         Messages.send(p, "tutorial.reward.head");
         for (Component l : lines) p.sendMessage(Messages.get("tutorial.reward.line", Text.ph("reward", l)));
     }
 
+    /** Set when a gold or item reward was kept back by the account cap during the current claim pass. */
+    private boolean withheld;
+
     private boolean grant(PlayerSession s, TutorialData d, RewardKey k, List<Component> lines) {
         TutorialConfig.Rewards r = cfg.rewards();
         return switch (k) {
-            case STARTER -> gold(s, r.starterGold(), "tutorial:starter", lines);
+            case STARTER -> r.starterGold() <= 0 || !paidAllowed(s) || gold(s, r.starterGold(), "tutorial:starter", lines);
             case TRAINING -> trainingXp(s, r.trainingToLevel(), lines);
-            case EQUIP -> equip(s, d, lines);
+            case EQUIP -> r.equipItem() == null || !paidAllowed(s) || equip(s, d, lines);
             case COMPLETE -> {
                 // both parts or neither: a released claim is retried and must not pay the gold twice
                 if (r.completeGold() > 0 && hooks.wallet() == null) yield false;
                 if (!r.completeItems().isEmpty() && hooks.items() == null) yield false;
-                yield gold(s, r.completeGold(), "tutorial:complete", lines) && items(s, r.completeItems(), lines);
+                if ((r.completeGold() > 0 || !r.completeItems().isEmpty()) && !paidAllowed(s)) yield true;
+                // items first: a deposit cannot fail half-way, a give could throw before anything is paid
+                yield items(s, r.completeItems(), lines) && gold(s, r.completeGold(), "tutorial:complete", lines);
             }
         };
+    }
+
+    /**
+     * Account cap ({@code rewards.account-characters}): false = this character gets no tutorial gold or items, the
+     * reward counts as claimed and the player is told once.
+     */
+    private boolean paidAllowed(PlayerSession s) {
+        TutorialSettings set = s.account().get(TutorialRuntime.SETTINGS);
+        if (set.paidCharacters == null) set.paidCharacters = new java.util.HashSet<>();
+        if (RewardSchedule.accountAllows(set.paidCharacters, s.character().id(), cfg.rewards().accountCharacters())) return true;
+        withheld = true;
+        return false;
     }
 
     private boolean gold(PlayerSession s, long amount, String reason, List<Component> lines) {

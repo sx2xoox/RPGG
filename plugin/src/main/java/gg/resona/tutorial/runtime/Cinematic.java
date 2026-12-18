@@ -2,6 +2,7 @@ package gg.resona.tutorial.runtime;
 
 import gg.resona.ResonaPlugin;
 import gg.resona.core.text.Messages;
+import gg.resona.core.text.Text;
 import gg.resona.core.util.Keys;
 import gg.resona.hud.HudService;
 import gg.resona.tutorial.TutorialConfig;
@@ -45,7 +46,6 @@ final class Cinematic {
     private BukkitTask task;
     private int scene = -1;
     private int sceneTick;
-    private int totalTick;
     private Location from;
     private Location to;
     private boolean over;
@@ -72,10 +72,11 @@ final class Cinematic {
         return !over;
     }
 
-    /** Sneak: skips the remaining scenes (ignored during the first moments so a held sneak key does not skip). */
+    /** Sneak: moves on to the next scene, or ends after the last (ignored in a scene's first moments). */
     boolean trySkip() {
-        if (over || totalTick < minTicksBeforeSkip) return false;
-        end(true, true);
+        if (over || sceneTick < minTicksBeforeSkip) return false;
+        if (scene + 1 >= scenes.size()) end(true, true);
+        else nextScene();
         return true;
     }
 
@@ -90,7 +91,6 @@ final class Cinematic {
             abort();
             return;
         }
-        totalTick++;
         sceneTick++;
         TutorialConfig.Scene s = scenes.get(scene);
         if (to != null && (sceneTick & 1) == 0) {
@@ -100,7 +100,7 @@ final class Cinematic {
             player.lookAt(a.getX() + (to.getX() - a.getX()) * e, a.getY() + (to.getY() - a.getY()) * e,
                     a.getZ() + (to.getZ() - a.getZ()) * e, LookAnchor.EYES);
         }
-        if (sceneTick % 40 == 20 && totalTick >= minTicksBeforeSkip) {
+        if (sceneTick % 40 == 20 && sceneTick >= minTicksBeforeSkip) {
             player.sendActionBar(Messages.get("tutorial.intro.skip_hint"));
         }
         if (sceneTick >= s.ticks()) {
@@ -124,6 +124,12 @@ final class Cinematic {
                 Title.Times.times(Duration.ofMillis(750), Duration.ofMillis(stay * 50L), Duration.ofMillis(1000))));
         player.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.MASTER, 0.6f,
                 scene == 0 ? 0.7f : scene == 1 ? 0.85f : 1.0f));
+        // the deckhand's line for the scene: the "page" of the intro, kept in chat so it can be read again
+        String voice = "tutorial.voice.intro." + s.id();
+        if (Messages.has(voice)) {
+            player.sendMessage(Messages.get("tutorial.intro.line", Text.ph("speaker", Messages.get("tutorial.voice.offer.speaker")),
+                    Text.ph("text", Messages.get(voice))));
+        }
     }
 
     private Location anchor(String name, double height) {

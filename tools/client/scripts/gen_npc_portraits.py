@@ -25,6 +25,7 @@ USER = "PortraitQA"
 CREATE_G2 = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]
 
 WORLD = ["mira", "garon", "bao", "zaha", "popo", "brita"]        # placed in the hub / fields_wayside
+FAR = {"brita", "popo"}       # another zone: the async teleport waits for its chunks, the camera moves must wait for it
 TALK_ONLY = ["seel", "isu", "selma", "lupo", "gren", "norman", "edel", "ivan", "tali"]
 
 
@@ -68,27 +69,41 @@ def close():
     return [{"key": "Escape"}, {"wait": 2}]
 
 
+def _lift():
+    """Spectator camera: rise out of water (bao and brita stand on the waterfront, backing off ends in the sea)."""
+    return [me("execute if block ~ ~1.6 ~ minecraft:water run tp @s ~ ~1 ~")] * 4
+
+
+def _npc(npc):
+    return f'@e[type=minecraft:mannequin,limit=1,nbt={{BukkitValues:{{"resona:npc_id":"{npc}"}}}}]'
+
+
+# camera per distance: blocks in front of the NPC (along its facing, turned by YAW), feet height above its feet
+CAMERA = [(3, 0.0), (8, 1.5), (16, 4.0)]
+YAW = {}          # per-NPC turn of the camera around the NPC (degrees) where the straight front is blocked
+
+
 def world_shots(npc, tag):
-    return [{"chat": f"/rpgnpc tp {npc}"}, {"wait": 3},
-            {"server": [me("tp @s ~ ~ ~ ~ 0"), me("tp @s ^ ^ ^-1"), me("tp @s ~ ~ ~ ~ -8")]}, {"wait": 3},
-            *shot(f"{tag}_{npc}_03"),
-            {"server": [me("tp @s ~ ~ ~ ~ 0"), me("tp @s ^ ^ ^-5"), me("tp @s ~ ~ ~ ~ -6")]}, {"wait": 3},
-            *shot(f"{tag}_{npc}_08"),
-            {"server": [me("tp @s ~ ~ ~ ~ 0"), me("tp @s ^ ^ ^-8"), me("tp @s ~ ~ ~ ~ -4")]}, {"wait": 3},
-            *shot(f"{tag}_{npc}_16")]
+    """Spectator camera placed at 3, 8 and 16 blocks in front of the NPC, aimed feet to feet (the same as eye to eye: tp
+    facing aims from the feet); no falling off piers, walls do not stop it. Creative again and back in front of the NPC
+    before talking."""
+    s = [{"server": ["gamemode spectator {player}"]}, {"chat": f"/rpgnpc tp {npc}"}, {"wait": 30 if npc in FAR else 4}]
+    for dist, h in CAMERA:
+        place = (f"execute as {{player}} at {_npc(npc)} rotated ~{YAW.get(npc, 0)} 0 positioned ^ ^ ^{dist} "
+                 f"run tp @s ~ ~{h} ~ facing entity {_npc(npc)} feet")
+        s += [{"server": [place, *_lift()]}, {"wait": 3}, *shot(f"{tag}_{npc}_{dist:02d}")]
+    return s + [{"server": ["gamemode creative {player}"]}, {"chat": f"/rpgnpc tp {npc}"}, {"wait": 2}]
 
 
 def moods(g: Gui, tag):
+    """Rows as the bundled dialogues lay them out (responses fill up to the bottom bar, row 5)."""
     s = []
-    # brita: first (if not met) -> greet (worry); greet -> knots -> knots2 (smile)
-    s += talk("brita") + gshot(f"{tag}_mood_brita_open")
-    s += click(g.row(5)) + gshot(f"{tag}_mood_brita_worry")
-    s += close() + talk("brita") + gshot(f"{tag}_mood_brita_greet")
+    # brita (met in the world pass): greet (worry); greet -> knots (row 4) -> continue -> knots2 (smile)
+    s += talk("brita") + gshot(f"{tag}_mood_brita_worry")
     s += click(g.row(4)) + gshot(f"{tag}_mood_brita_knots")
     s += click(g.row(5)) + gshot(f"{tag}_mood_brita_smile") + close()
-    # selma: greet -> trade -> trade2 (angry); greet -> cecil -> cecil2 (smile)
-    s += talk("selma") + gshot(f"{tag}_mood_selma_open")
-    s += close() + talk("selma") + gshot(f"{tag}_mood_selma_greet")
+    # selma: greet (default); greet -> trade -> trade2 (angry); greet -> cecil -> cecil2 (smile)
+    s += talk("selma") + gshot(f"{tag}_mood_selma_greet")
     s += click(g.row(3)) + click(g.row(5)) + gshot(f"{tag}_mood_selma_angry") + close()
     s += talk("selma") + click(g.row(4)) + click(g.row(5)) + gshot(f"{tag}_mood_selma_smile") + close()
     return s
@@ -102,9 +117,9 @@ def build(name, w, h, s, create, times):
             p = g.pt(x, y)
             steps += [{"click": {"button": "left", "x": p[0], "y": p[1]}}, {"wait": 3}]
         steps.append({"wait": 6})
-        steps += gshot("tutorial_offer")   # tutorial first dialog: its "deckhand" speaker is not an NPC (fallback)
-    # the first-landing tutorial would otherwise hold the screen and freeze movement
-    steps += [{"server": ["rpgtutorial skip {player}"]}, {"wait": 2}, *close()]
+        steps += gshot("tutorial_offer")   # tutorial first dialog, spoken by the ferry boatswain (portrait deckhand)
+        # the first-landing tutorial would otherwise hold the screen and freeze movement
+        steps += [{"server": ["rpgtutorial skip {player}"]}, {"wait": 2}, *close()]
     steps += [{"server": ["gamerule spawn_mobs false", "gamemode creative {player}", "time set noon", "weather clear"]},
               {"wait_world": 150}]
     for tag, time in (("day", "noon"), ("night", "midnight")):

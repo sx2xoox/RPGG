@@ -637,6 +637,8 @@ gale_flurry:
     - 적 하나를 향해 0.7초 동안 철선으로 네 번 몰아친다. 바로 옆의 적 하나도 같이 베인다.
     - 박자가 쌓여 있을수록 한 번 한 번이 깊다. 마지막 칼에 박자를 모두 쓴다.
   # 대무(광역 · 보호막, 박자 +20%/중첩)와 박자를 나눠 쓴다. 둘 중 무엇에 박자를 쓸지가 검무사의 판단이다.
+  # 베는 범위는 고른 적을 가운데 둔 2칸 원(가까운 순 둘)이다. 부채꼴(시전자 기준 가까운 순)이면 고른 적보다 가까이 선
+  # 잡몹 둘이 네 번을 다 받아 보스가 한 번도 맞지 않는다.
   material: breeze_rod
   level: 60
   cost: [26, 25, 24, 23, 22]
@@ -648,7 +650,7 @@ gale_flurry:
     - {type: sound, sound: entity.breeze.whirl, volume: 1.0, pitch: 1.8, at: caster}
   actions:
     - type: damage
-      area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+      area: {radius: 2, at: primary, max: 2}
       coefficient: {base: 0.9, per_rank: 0.1}
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
       hit: {particle: sweep_attack, count: 1}
@@ -657,7 +659,7 @@ gale_flurry:
       ticks: 4
       actions:
         - type: damage
-          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          area: {radius: 2, at: primary, max: 2}
           coefficient: {base: 0.9, per_rank: 0.1}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
@@ -666,7 +668,7 @@ gale_flurry:
       ticks: 8
       actions:
         - type: damage
-          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          area: {radius: 2, at: primary, max: 2}
           coefficient: {base: 0.9, per_rank: 0.1}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
@@ -675,7 +677,7 @@ gale_flurry:
       ticks: 12
       actions:
         - type: damage
-          area: {shape: cone, radius: 4.5, angle: 70, max: 2}
+          area: {radius: 2, at: primary, max: 2}
           coefficient: {base: 0.9, per_rank: 0.1}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
@@ -915,7 +917,8 @@ twelve_fans:
       description:
         - 지정한 곳 둘레에 부채 열두 장을 세워 3초 동안 돌린다. 그 안의 적은 계속 베인다.
         - 끝에 부채가 한꺼번에 펼쳐지며 크게 베고 그곳 둘레 아군에게 보호막을 씌운다.
-        - 그때 내 박자가 가득 차고 그곳 아군은 받은 박자를 둘 얻는다. 기사단 의장대 부채잡이 열둘을 본떴다.
+        - 그때 내 박자가 가득 차고 그곳 아군은 받은 박자를 둘 얻는다.
+        - 기사단 의장대 부채잡이 열둘을 본떴다.
       aim: ground
       range: 14
       actions:
@@ -2537,6 +2540,9 @@ syn_dnc_wind_circle:
 7. B2(박자 +2%) 는 신규 문서 §5 의 박자 수치도 함께 바꿔야 한다. 받은 박자도 같은 2%다.
 8. 100레벨 벽력수 +12.4%, 검무사 −12.8% 로 둘 다 띠(±15%) 안이지만 끝에 가깝다. 클라이언트 확인 뒤 끝내기 기본 계수(3.8)와
    휘모리 계수(0.9)를 먼저 만진다.
+9. (구현 검토) 엔진은 액션마다 대상을 다시 고른다. 끝내기 채찍판처럼 `max: 1` 범위로 친 뒤 같은 범위로 가산 피해·감전 해제를
+   다시 고르면, 첫 타에 대상이 죽었을 때 끝 원(반지름 1.6칸) 안의 다른 감전된 적이 가산 피해를 받고 감전을 잃는다. 옆에 붙은
+   적에게만 생기고 피해가 작아 그대로 두었다. 옭아매기(최대 5)·금 가는 소리의 결박·감전 줄도 같은 이유로 죽은 대상 대신 다음 적에게 간다.
 
 ---
 
@@ -2576,7 +2582,8 @@ syn_dnc_wind_circle:
 
 **계수 · 숫자**
 11. 바람 가르기 기본 1.9 → 2.1, 휘모리 네 타 0.85 → 0.9. 검무사 100레벨 단일이 점감 반영 뒤 띠 하한(−15%)에 붙어 있었다(지금
-    −12.8%). 휘모리 부채꼴은 `max: 2` 라 설명에 "바로 옆의 적 하나도 같이 베인다"를 넣었다.
+    −12.8%). 휘모리는 고른 적을 가운데 둔 2칸 원에서 둘(`max: 2`)을 베므로 설명에 "바로 옆의 적 하나도 같이 베인다"를 넣었다
+    (구현 검토에서 부채꼴 → 대상 둘레 원: 부채꼴은 시전자에게 가까운 순이라 앞에 선 잡몹 둘이 네 번을 다 받았다).
 12. 선무사 "빈틈" 치명타 피해 0.12 → 0.10. 같은 칸(9단 열 0)이 선봉·비전술사·찬송사는 0.10, 파공자 0.08 이다(추적자는 피해 0.05). 0.12 는 가장 높았다.
 13. §8.1·§8.2·§8.3 표를 검토 후 콘텐츠로 다시 잰 값으로 바꿨다. §8.3 은 저장소 시뮬레이터 그대로 돌린 값이다(여전히 선무사
     30레벨 −23.2% 로 실패).

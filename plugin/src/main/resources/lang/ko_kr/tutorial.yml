@@ -95,11 +95,13 @@ tutorial:
       title: "<c:accent>북문</c:accent>"
       subtitle: "<c:muted>문밖은 속삭이는 들판. 요즘은 도적이 길을 막는다</c:muted>"
     skip_hint: "<c:dim>웅크리기 [<key:key.sneak>] · 다음 장면</c:dim>"
+    line: "<c:accent><speaker></c:accent> <c:dim>·</c:dim> <c:text><text></c:text>"
 
   # ---------------------------------------------------------------- 훈련장
   training:
     yard_full: "<prefix><c:warning>훈련장이 붐빔</c:warning> <c:muted>· 허수아비 파수꾼이 비는 대로 나온다</c:muted>"
     dodge_hit: "<c:warning>맞았음</c:warning> <c:muted>· 바닥에 범위가 그려지면 그 밖으로</c:muted>"
+    construct_mends: "<prefix><c:muted>허수아비 파수꾼은 쓰러지지 않음 · 예고된 공격을 피하는 연습 상대</c:muted>"
 
   # ---------------------------------------------------------------- 보상
   reward:
@@ -108,6 +110,7 @@ tutorial:
     gold: "<c:gold><amount> 골드</c:gold>"
     xp: "<c:xp>경험치 <amount></c:xp>"
     item: "<item> <c:dim>×<amount></c:dim>"
+    account_limit: "<prefix><c:muted>안내 골드·물품 보상은 이 계정의 다른 캐릭터들이 이미 받음 · 경험치 보상만 지급</c:muted>"
 
   # ---------------------------------------------------------------- 도움말
   tip:
@@ -258,6 +261,10 @@ tutorial:
       role: "연락선 · 루멘 항구 도착"
       text: "다 왔어. 저기 저 불 보이지? 루멘 등대야. 항구 사람들은 이백 년째 안 꺼졌다고 우기는데, 나는 안 믿어. 하여간 첫 배로 온 사람은 등대 밑에 미라를 찾아가면 돼. 그 양반이 다 알려 줘. 짐 챙겼으면 내리고."
       text_veteran: "또 왔네. 이번엔 새 얼굴이구먼. 길은 알지? 모르겠으면 미라한테 다시 물어보고. 자, 내려."
+    intro:
+      lighthouse: "등대 밑에 사는 게 미라야. 길 모르겠으면 저 불만 보고 걸어. 항구 어디서든 보이니까."
+      plaza: "광장 가운데 종 보이지? 침묵의 날에 금이 갔대. 그 뒤로 한 번도 안 울렸어. 난 조용해서 좋던데."
+      gate: "북문 밖이 속삭이는 들판. 요즘 도적이 길목에 눌러앉아서 짐마차가 못 내려와. 나갈 거면 무기부터 손에 익혀 둬."
     guide:
       speaker: "미라"
       ok: "알겠어."

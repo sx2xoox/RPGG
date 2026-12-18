@@ -7,3 +7,5 @@ dim:
   - "spec/*"
   - "gui/spec/*"
   - "gui/feature/*"
+  - "gui/arrow_prev"
+  - "gui/arrow_next"

@@ -20,9 +20,13 @@ import java.util.List;
 /** Titles (칭호): owned ones first; click to wear one. Cosmetic only. */
 public final class TitleMenu extends ProgressionMenu {
 
-    private static final int PER_PAGE = 45;
+    private static final int PER_PAGE = GRID.length;
+    /** Tab filters: everything, then the three big sources, then the rest. */
+    private static final String[] TABS = {"all", "achievement", "reputation", "season", "other"};
+    private static final Material[] TAB_FALLBACK = {Material.NAME_TAG, Material.GOLDEN_HELMET, Material.WHITE_BANNER, Material.CLOCK, Material.BOOK};
     private int page;
     private boolean seen;
+    private int tab;
 
     public TitleMenu(Player viewer, Progression pg, @Nullable Runnable back) {
         super(viewer, pg, "menu.bg.achievements", back);
@@ -37,7 +41,28 @@ public final class TitleMenu extends ProgressionMenu {
     protected void render(PlayerSession s) {
         TitleService t = pg.titles();
         List<TitleDef> list = new ArrayList<>();
-        for (TitleDef d : t.all()) if (t.owns(s, d.id()) || !d.hidden()) list.add(d);
+        for (int k = 0; k < TABS.length; k++) {
+            int idx = k;
+            boolean on = k == tab;
+            int have = 0;
+            int total = 0;
+            for (TitleDef d : t.all()) {
+                if (!matches(d, k) || (d.hidden() && !t.owns(s, d.id()))) continue;
+                total++;
+                if (t.owns(s, d.id())) have++;
+            }
+            set(TAB_SLOTS[k], Button.of(Ui.icon("gui/title/tab_" + TABS[k], TAB_FALLBACK[k],
+                    Messages.item(on ? "progression.achievement.menu.tab_on" : "progression.achievement.menu.tab_off",
+                            Text.ph("category", Messages.get("progression.title.menu.tab." + TABS[k]))),
+                    List.of(Messages.item("progression.title.menu.owned", Text.ph("have", have), Text.ph("total", total))), on), ctx -> {
+                if (tab == idx) return;
+                tab = idx;
+                page = 0;
+                click();
+                refresh();
+            }));
+        }
+        for (TitleDef d : t.all()) if (matches(d, tab) && (t.owns(s, d.id()) || !d.hidden())) list.add(d);
         list.sort(Comparator.comparing((TitleDef d) -> !t.owns(s, d.id())).thenComparing(TitleDef::source)
                 .thenComparingInt(TitleDef::order).thenComparing(TitleDef::id));
         int pages = Math.max(1, (list.size() + PER_PAGE - 1) / PER_PAGE);
@@ -46,7 +71,7 @@ public final class TitleMenu extends ProgressionMenu {
         for (int i = 0; i < PER_PAGE; i++) {
             int idx = page * PER_PAGE + i;
             if (idx >= list.size()) break;
-            set(i, entry(s, list.get(idx), equipped));
+            set(GRID[i], entry(s, list.get(idx), equipped));
         }
         backButton();
         if (page > 0) set(48, Button.of(Ui.icon("gui/arrow_prev", Material.ARROW, Messages.item("progression.ui.prev_page"), List.of()), ctx -> {
@@ -60,14 +85,15 @@ public final class TitleMenu extends ProgressionMenu {
         curLore.add(Messages.item("progression.title.menu.owned", Text.ph("have", t.ownedCount(s)), Text.ph("total", t.all().size())));
         curLore.add(Component.empty());
         curLore.addAll(Ui.lines("progression.title.menu.cosmetic"));
-        set(49, Button.display(Ui.icon("gui/info", Material.NAME_TAG, Messages.item("progression.title.menu.info"), curLore)));
+        set(49, Button.display(Ui.icon("gui/info", Material.BOOK, Messages.item("progression.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)), List.of())));
+        set(53, Button.display(Ui.icon("gui/info", Material.NAME_TAG, Messages.item("progression.title.menu.info"), curLore)));
         if (page < pages - 1) set(50, Button.of(Ui.icon("gui/arrow_next", Material.ARROW, Messages.item("progression.ui.next_page"), List.of()), ctx -> {
             page++;
             click();
             refresh();
         }));
         if (cur != null) {
-            set(53, Button.of(Ui.icon("gui/cancel", Material.BARRIER, Messages.item("progression.title.menu.unequip"), List.of()), ctx -> {
+            set(47, Button.of(Ui.icon("gui/cancel", Material.BARRIER, Messages.item("progression.title.menu.unequip"), List.of()), ctx -> {
                 PlayerSession now = pg.ctx().session(viewer);
                 if (now != null && t.equip(now, null)) {
                     click();
@@ -83,6 +109,17 @@ public final class TitleMenu extends ProgressionMenu {
                 if (now != null) t.markSeen(now);
             });
         }
+    }
+
+    private static boolean matches(TitleDef d, int tab) {
+        return switch (tab) {
+            case 1 -> d.source() == TitleDef.Source.ACHIEVEMENT;
+            case 2 -> d.source() == TitleDef.Source.REPUTATION;
+            case 3 -> d.source() == TitleDef.Source.SEASON;
+            case 4 -> d.source() != TitleDef.Source.ACHIEVEMENT && d.source() != TitleDef.Source.REPUTATION
+                    && d.source() != TitleDef.Source.SEASON;
+            default -> true;
+        };
     }
 
     private Button entry(PlayerSession s, TitleDef d, @Nullable String equipped) {

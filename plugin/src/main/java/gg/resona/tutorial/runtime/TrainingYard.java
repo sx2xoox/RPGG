@@ -42,7 +42,10 @@ final class TrainingYard {
     private static final NamespacedKey CAST_ROOT = Keys.of("mob_cast_root");
     private static final long RESPAWN_MILLIS = 3000;
 
-    enum CastResult { NONE, DODGED, HIT, TOO_FAR }
+    /** STALLED: the player stood in reach for {@link #STALL_MILLIS} and the construct never attacked (AI or zone rules). */
+    enum CastResult { NONE, DODGED, HIT, TOO_FAR, STALLED }
+
+    static final long STALL_MILLIS = 30_000;
 
     static final class Construct {
         final LivingEntity entity;
@@ -52,6 +55,8 @@ final class TrainingYard {
         boolean nearAtCast;
         long castStart;
         long lastHit;
+        long lastSample;
+        long nearIdle;
 
         Construct(LivingEntity entity, String skillId, double radius) {
             this.entity = entity;
@@ -132,6 +137,14 @@ final class TrainingYard {
         return constructs.containsKey(player);
     }
 
+    /** The player whose drill construct {@code entity} is, or null (at most {@code max-active} entries to look at). */
+    UUID ownerOf(UUID entity) {
+        for (Map.Entry<UUID, Construct> e : constructs.entrySet()) {
+            if (e.getValue().entity.getUniqueId().equals(entity)) return e.getKey();
+        }
+        return null;
+    }
+
     Optional<LivingEntity> construct(UUID player) {
         Construct c = constructs.get(player);
         return c == null || !c.entity.isValid() ? Optional.empty() : Optional.of(c.entity);
@@ -193,6 +206,14 @@ final class TrainingYard {
         boolean casting = speed != null && speed.getModifier(CAST_ROOT) != null;
         CastResult out = CastResult.NONE;
         double dist = p.getWorld() == c.entity.getWorld() ? p.getLocation().distance(c.entity.getLocation()) : Double.MAX_VALUE;
+        long dt = c.lastSample == 0 ? 0 : Math.min(1000, now - c.lastSample);
+        c.lastSample = now;
+        if (casting || dist > c.radius + 2.0) {
+            c.nearIdle = 0;
+        } else if ((c.nearIdle += dt) >= STALL_MILLIS) {
+            c.nearIdle = 0;
+            out = CastResult.STALLED;
+        }
         if (casting && !c.casting) {
             c.castStart = now;
             c.nearAtCast = dist <= c.radius + 1.0;

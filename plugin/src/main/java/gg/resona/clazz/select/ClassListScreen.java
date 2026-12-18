@@ -161,10 +161,12 @@ final class ClassListScreen extends Screen {
                 page--;
                 reopen();
             }));
+            else set(Grid.slot(NAV_ROW, 6), noPage(true));
             if (page + 1 < pages()) set(Grid.slot(NAV_ROW, 8), pager(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
                 reopen();
             }));
+            else set(Grid.slot(NAV_ROW, 8), noPage(false));
         }
     }
 

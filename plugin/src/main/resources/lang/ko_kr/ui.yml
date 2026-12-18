@@ -9,6 +9,8 @@ ui:
     close: "<c:muted>닫기</c:muted>"
     prev: "<c:muted>이전 쪽</c:muted>"
     next: "<c:muted>다음 쪽</c:muted>"
+    first_page: "<c:muted>첫 쪽이다</c:muted>"
+    last_page: "<c:muted>마지막 쪽이다</c:muted>"
     page: "<c:muted><page></c:muted><c:dim> / <pages></c:dim>"
     page_short: "<c:muted><page></c:muted><c:dim>/<pages></c:dim>"
     separator: "<c:dim>  ·  </c:dim>"

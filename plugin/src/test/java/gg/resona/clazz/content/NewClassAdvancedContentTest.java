@@ -181,6 +181,27 @@ class NewClassAdvancedContentTest {
                 .anyMatch(a -> a instanceof SkillAction.Knockback k && !k.pull()));
     }
 
+    /**
+     * The flurry is the bladedancer's single-target finisher: every hit is centred on the chosen enemy. A cone
+     * from the caster sorts by distance to the caster, so two adds standing closer took all four hits.
+     */
+    @Test
+    void flurryHitsAreCentredOnTheChosenEnemy() {
+        SkillDef flurry = BundledClassContent.get().skills.get("gale_flurry");
+        for (SkillDef f : List.of(flurry, flurry.forFamily(WeaponType.TWIN_FANS))) {
+            int hits = 0;
+            for (SkillAction a : allOf(f)) {
+                if (!(a instanceof SkillAction.Damage d)) continue;
+                hits++;
+                Selector s = d.selector();
+                boolean onTarget = s.target() == Selector.Target.PRIMARY
+                        || s.target() == Selector.Target.AREA && s.anchor() == Selector.Anchor.PRIMARY && s.shape() == Selector.Shape.CIRCLE;
+                assertTrue(onTarget, f.id() + " hit not centred on the target: " + s);
+            }
+            assertEquals(4, hits, f.id());
+        }
+    }
+
     @Test
     void parserReadsStacksFromAndRejectsBoth() {
         YamlConfiguration y = new YamlConfiguration();

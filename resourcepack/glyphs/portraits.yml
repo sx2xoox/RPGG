@@ -130,6 +130,7 @@ glyphs:
   screen.portrait.zaha.worry: {gen: portrait/zaha/worry}
   screen.portrait.zaha.angry: {gen: portrait/zaha/angry}
   screen.portrait.zaha.surprise: {gen: portrait/zaha/surprise}
+  screen.portrait.deckhand: {gen: portrait/deckhand}
   screen.portrait.generic_merchant: {gen: portrait/generic_merchant}
   screen.portrait.generic_facility: {gen: portrait/generic_facility}
   screen.portrait.generic_trainer: {gen: portrait/generic_trainer}

@@ -64,6 +64,9 @@ ASCENT = -10                  # top at GUI y 23 (DialogueScreen, Art.PORTRAIT_IN
 MOODS = ["smile", "worry", "angry", "surprise"]
 # §6.2: quest givers and the NPCs with many dialogue nodes get every expression
 MOOD_NPCS_EXTRA = {"brita", "selma", "mira", "ivan", "zaha", "edel", "seel"}
+# Speakers on the dialogue screen that are not NPCs in content/npcs (no entity, so no skin in npc_skins.yml):
+# id -> (skin painter below, backdrop region). deckhand: the ferry boatswain of the tutorial (docs/modules/tutorial.md §8.2).
+SPEAKERS_EXTRA = {"deckhand": ("deckhand_skin", "lumen_harbor")}
 
 # backdrop per region: (upper, lower) palette refs, both a step or two under the clothes so the figure reads
 REGION_BG = {
@@ -232,6 +235,8 @@ def expected_glyphs(root: Path) -> tuple[list, dict]:
         for m in MOODS:
             if m in want:
                 out.append((f"screen.portrait.{pid}.{m}", f"portrait/{pid}/{m}"))
+    for sid in SPEAKERS_EXTRA:
+        out.append((f"screen.portrait.{sid}", f"portrait/{sid}"))
     for k in KINDS:
         out.append((f"screen.portrait.generic_{k}", f"portrait/generic_{k}"))
     out.append(("screen.portrait.narrator", "portrait/narrator"))
@@ -735,6 +740,90 @@ def npc_portrait(src: Sources, pal, nid: str, n: dict, skin_decl: dict, mood=Non
     return finish(rgb, alpha, layer, face, pal, bg, y_shift)
 
 
+# ============================================================================================ non-NPC speakers
+
+def _box_fill(a, uv, dims, c):
+    """Every face of a skin box (uv = top-left of its net, dims = w, h, d) in one colour."""
+    u, v = uv
+    w, h, d = dims
+    a[v:v + d, u + d:u + d + 2 * w] = c                 # top, bottom
+    a[v + d:v + d + h, u:u + 2 * d + 2 * w] = c         # right, front, left, back
+
+
+def deckhand_skin(pal) -> Image.Image:
+    """The ferry boatswain (tutorial first dialog): forties, sun-browned, short beard, salt-stained navy knit cap,
+    a rope coiled round the neck, half-closed unimpressed eyes. Painted as a 64x64 skin so the bust goes through
+    the same projection, light and outline as every NPC portrait."""
+    c = lambda ref: (*pal.rgb(ref), 255)
+    a = np.zeros((64, 64, 4), dtype=np.uint8)
+    sk, sh, dk = c("skin_c.2"), c("skin_c.1"), c("skin_c.0")
+    hair, hair2, hair0 = c("hair_brown.1"), c("hair_brown.2"), c("hair_brown.0")
+    coat, coat0, coat2 = c("dye_slate.1"), c("dye_slate.0"), c("dye_slate.2")
+    rope1, rope2 = c("parch.1"), c("parch.2")
+    cap, cap0, salt = c("dye_indigo.1"), c("dye_indigo.0"), c("dye_indigo.3")
+    # head: skin all round, hair on the crown and the back
+    _box_fill(a, (0, 0), (8, 8, 8), sk)
+    a[0:8, 8:16] = hair
+    a[8:16, 24:32] = hair
+    # sides (right 0..8, left 16..24): ear, beard along the jaw, stubble towards the front
+    for x0, front_at_high in ((0, True), (16, False)):
+        side = a[8:16, x0:x0 + 8]
+        side[0:3, :] = hair
+        side[4, 3:5] = sh
+        side[6:8, :] = hair
+        f = 7 if front_at_high else 0
+        side[5, f] = hair2
+        side[5, 7 - f] = hair
+        side[7, 7 - f] = hair0
+    # face (front 8..16 x 8..16)
+    f = a[8:16, 8:16]
+    f[0:3, :] = hair
+    f[3, :] = sk
+    f[3, 1:3] = hair0                                   # low, straight brows
+    f[3, 5:7] = hair0
+    f[4, :] = sk
+    f[4, 1], f[4, 2] = sh, c("hair_dark.0")             # heavy lid over a dark eye: half-closed
+    f[4, 5], f[4, 6] = c("hair_dark.0"), sh
+    f[4, 0] = f[4, 7] = sh
+    f[5, :] = sk
+    f[5, 4] = sh                                        # nose shadow
+    f[5, 0] = f[5, 7] = sh
+    f[6, :] = sk
+    f[6, 0] = f[6, 7] = hair
+    f[6, 1] = f[6, 6] = hair2                           # stubble along the jaw
+    f[6, 3:5] = dk                                      # set mouth
+    f[7, :] = hair
+    f[7, 2] = f[7, 5] = hair2
+    f[7, 0] = f[7, 7] = hair0
+    # knit cap on the outer layer: crown + three rows down, vertical ribbing, a salt-stained cuff
+    _box_fill(a, (32, 0), (8, 8, 8), (0, 0, 0, 0))
+    a[0:8, 40:48] = cap
+    a[3:5, 43:45] = cap0                                # gathered crown
+    for x in range(32, 64):
+        a[8:10, x] = cap0 if x % 2 == 0 else cap        # ribbing
+        a[10, x] = cap                                  # folded cuff
+    for (y, x) in ((10, 34), (10, 42), (9, 45), (10, 53), (10, 60)):
+        a[y, x] = salt                                  # salt-bleached flecks
+    # coat (body, both arms): slate oilskin, a darker placket
+    _box_fill(a, (16, 16), (8, 12, 4), coat)
+    _box_fill(a, (40, 16), (4, 12, 4), coat)
+    _box_fill(a, (32, 48), (4, 12, 4), coat)
+    a[20:32, 23] = coat0                                # placket
+    a[20:32, 24] = coat2
+    a[22, 21] = a[22, 26] = coat0
+    a[16:20, 40:48] = coat2                             # arm tops catch the light
+    a[48:52, 36:44] = coat2
+    # rope coiled round the neck: two twisted turns on the chest, over the shoulders on the body top
+    for y in (20, 21):
+        for x in range(16, 40):
+            a[y, x] = rope2 if (x + y) % 2 == 0 else rope1
+    for x in range(20, 28):
+        a[18, x] = rope2 if x % 2 == 0 else rope1
+        a[19, x] = rope1 if x % 2 == 0 else rope2
+    a[22, 23:25] = c("dye_linen.2")                     # a shirt collar under the coil
+    return Image.fromarray(a, "RGBA")
+
+
 # ============================================================================================ generic emblems
 
 KIND_FIELD = {   # backdrop (upper, lower), emblem rim
@@ -1096,6 +1185,12 @@ def build_images(ctx, wanted=None) -> dict:
                 ctx.error(f"{DECL}: unknown kind '{kind}' in {gid}")
                 continue
             out[gid] = generic(pal, kind)
+            continue
+        if tail in SPEAKERS_EXTRA:
+            painter, region = SPEAKERS_EXTRA[tail]
+            skin = globals()[painter](pal)
+            rgb, alpha, layer, face = render_figure(skin, False)
+            out[gid] = finish(rgb, alpha, layer, face, pal, REGION_BG.get(region, REGION_BG_DEFAULT))
             continue
         pid, _, mood = tail.partition("/")
         nid = by_portrait.get(pid)

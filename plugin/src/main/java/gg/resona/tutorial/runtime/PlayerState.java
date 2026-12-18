@@ -24,6 +24,8 @@ final class PlayerState {
     boolean leftTownWarned;
     boolean yardFullWarned;
     long lastDodgeHint;
+    /** Told that the drill construct cannot be killed (once per step). */
+    boolean mendTold;
     /** Clicked in the own inventory since it was opened (inventory tip on close). */
     boolean inventoryClicked;
     /** Died; the death tip waits for the respawn. */
@@ -42,6 +44,7 @@ final class PlayerState {
         reminders = 0;
         leftTownWarned = false;
         yardFullWarned = false;
+        mendTold = false;
         barSig = Long.MIN_VALUE;
         markerSig = null;
     }

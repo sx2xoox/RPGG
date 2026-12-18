@@ -41,7 +41,7 @@ public final class CodexMenu extends ProgressionMenu {
         }
     }
 
-    private static final int PER_PAGE = 36;
+    private static final int PER_PAGE = GRID.length;
     private static final Map<String, Material> MOB_FALLBACK = Map.of(
             "beast", Material.LEATHER, "humanoid", Material.IRON_SWORD, "spirit", Material.PHANTOM_MEMBRANE,
             "construct", Material.IRON_BLOCK, "undead", Material.BONE, "aberration", Material.ENDER_EYE,
@@ -67,7 +67,7 @@ public final class CodexMenu extends ProgressionMenu {
         CodexService c = pg.codex();
         for (Tab t : Tab.values()) {
             boolean on = t == tab;
-            set(1 + t.ordinal() * 2, Button.of(Ui.icon("gui/codex/tab_" + t.id() + (on ? "_on" : ""), tabMaterial(t),
+            set(TAB_SLOTS[t.ordinal()], Button.of(Ui.icon("gui/codex/tab_" + t.id() + (on ? "_on" : ""), tabMaterial(t),
                     Messages.item(on ? "progression.codex.tab_on" : "progression.codex.tab_off", Text.ph("tab", Messages.get("progression.codex.tab." + t.id()))),
                     tabLore(s, t), on), ctx -> {
                 if (tab == t) return;
@@ -88,7 +88,7 @@ public final class CodexMenu extends ProgressionMenu {
         for (int i = 0; i < PER_PAGE; i++) {
             int idx = page * PER_PAGE + i;
             if (idx >= entries.size()) break;
-            set(9 + i, entries.get(idx));
+            set(GRID[i], entries.get(idx));
         }
         backButton();
         if (page > 0) set(48, Button.of(Ui.icon("gui/arrow_prev", Material.ARROW, Messages.item("progression.ui.prev_page"), List.of()), ctx -> {
@@ -167,7 +167,7 @@ public final class CodexMenu extends ProgressionMenu {
             }
             lore.add(Component.empty());
             lore.add(Messages.item("progression.codex.filter.hint"));
-            set(52, Button.of(Ui.icon("gui/sort", Material.HOPPER, Messages.item("progression.codex.filter.items"), lore), ctx -> {
+            set(TAB_SLOTS[4], Button.of(Ui.icon("gui/sort", Material.HOPPER, Messages.item("progression.codex.filter.items"), lore), ctx -> {
                 itemCategory += ctx.right() ? -1 : 1;
                 page = 0;
                 click();
@@ -184,7 +184,7 @@ public final class CodexMenu extends ProgressionMenu {
             }
             lore.add(Component.empty());
             lore.add(Messages.item("progression.codex.filter.hint"));
-            set(52, Button.of(Ui.icon("gui/sort", Material.HOPPER, Messages.item("progression.codex.filter.lore"), lore), ctx -> {
+            set(TAB_SLOTS[4], Button.of(Ui.icon("gui/sort", Material.HOPPER, Messages.item("progression.codex.filter.lore"), lore), ctx -> {
                 int n = cats.length + 1;
                 loreCategory = Math.floorMod(loreCategory + 1 + (ctx.right() ? -1 : 1), n) - 1;
                 page = 0;

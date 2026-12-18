@@ -23,7 +23,8 @@ import java.util.function.DoubleFunction;
  */
 public final class SkillDescriber {
 
-    private static final DoubleFunction<String> PCT = v -> Formats.integer(v * 100) + "%";
+    /** Whole percent; one decimal below 10% so small values that change with rank (4.8% → 5.2%) stay readable. */
+    private static final DoubleFunction<String> PCT = v -> (Math.abs(v) < 0.1 ? Formats.decimal(v * 100) : Formats.integer(v * 100)) + "%";
     private static final DoubleFunction<String> SEC = v -> Formats.decimal(v) + "초";
     private static final DoubleFunction<String> NUM = Formats::decimal;
 
@@ -108,18 +109,8 @@ public final class SkillDescriber {
         for (SkillAction a : actions) {
             Component c = switch (a) {
                 case SkillAction.Damage d -> {
-                    Component dl = line(d.dot() ? "clazz.desc.damage_dot" : "clazz.desc.damage",
-                            pair(d.coefficient().at(r), d.coefficient().at(n), PCT, next && changes(d.coefficient(), r, n)),
-                            Text.ph("element", Messages.get("combat.element." + d.element().name().toLowerCase(Locale.ROOT))
-                                    .color(Text.color(d.element().name().toLowerCase(Locale.ROOT)))));
-                    // a second hit centred ahead of the caster (whip tip) would otherwise read as a duplicate line;
-                    // its own header line, because a suffix pushed the damage line past the tooltip width
-                    if (d.selector() != null && d.selector().offset() > 0) {
-                        add(out, seen, indent(indent, Messages.item("clazz.desc.offset", Text.ph("n", Formats.decimal(d.selector().offset())))));
-                        add(out, seen, indent(indent + "  ", dl));
-                        yield null;
-                    }
-                    yield dl;
+                    damage(d, r, n, next, null, null, out, seen, indent);
+                    yield null;
                 }
                 case SkillAction.Heal h -> support("clazz.desc.heal", h.coefficient(), h.percent(), r, n, next);
                 case SkillAction.Shield sh -> line("clazz.desc.shield_line", support("clazz.desc.shield", sh.coefficient(), sh.percent(), r, n, next),
@@ -154,19 +145,20 @@ public final class SkillDescriber {
                             Text.ph("radius", Formats.decimal(z.radius())),
                             Text.ph("interval", Formats.decimal(z.interval() / 20.0)));
                     add(out, seen, indent(indent, zl));
-                    describe(z.actions(), r, n, next, out, seen, names, depth + 1);
+                    describe(z.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
                     yield null;
                 }
                 case SkillAction.Delay d -> {
                     add(out, seen, indent(indent, line("clazz.desc.delay", Component.text(Formats.decimal(d.ticks() / 20.0)))));
-                    describe(d.actions(), r, n, next, out, seen, names, depth + 1);
+                    // each nested block dedupes on its own: identical hits in successive delays are separate hits
+                    describe(d.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
                     yield null;
                 }
                 case SkillAction.Chain ch -> {
                     add(out, seen, indent(indent, line("clazz.desc.chain",
                             pair(ch.jumps().at(r), ch.jumps().at(n), NUM, next && changes(ch.jumps(), r, n)),
                             Text.ph("falloff", PCT.apply(ch.falloff())))));
-                    describe(ch.actions(), r, n, next, out, seen, names, depth + 1);
+                    describe(ch.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
                     yield null;
                 }
                 case SkillAction.Particles p -> null;
@@ -175,15 +167,26 @@ public final class SkillDescriber {
                 case SkillAction.RemoveStatus rs -> line("clazz.desc.remove_status", Component.text(names.name(rs.effect())));
                 case SkillAction.When w -> {
                     Component cond = condition(w.condition(), names);
-                    for (Component inner : single(w.action(), r, n, next, names)) {
-                        add(out, seen, indent(indent, cond == null ? inner : Text.noItalic(cond.append(inner))));
+                    // a conditional damage line keeps the shared "N칸 앞에서" header of an offset hit instead of
+                    // prefixing the condition to the header and to the hit line
+                    if (w.action() instanceof SkillAction.Damage d) {
+                        damage(d, r, n, next, cond, null, out, seen, indent);
+                    } else if (w.action() instanceof SkillAction.ScaleByStacks sb && sb.action() instanceof SkillAction.Damage d) {
+                        damage(d, r, n, next, cond, scaleSuffix(sb, names), out, seen, indent);
+                    } else {
+                        for (Component inner : single(w.action(), r, n, next, names)) {
+                            add(out, seen, indent(indent, cond == null ? inner : Text.noItalic(cond.append(inner))));
+                        }
                     }
                     yield null;
                 }
                 case SkillAction.ScaleByStacks sb -> {
-                    Component suffix = Messages.get("clazz.desc.scale_by_stacks", Text.ph("effect", names.name(sb.effect())),
-                            Text.ph("per", PCT.apply(sb.perStack())), Text.ph("max", sb.max()));
-                    for (Component inner : single(sb.action(), r, n, next, names)) add(out, seen, indent(indent, inner.append(suffix)));
+                    Component suffix = scaleSuffix(sb, names);
+                    if (sb.action() instanceof SkillAction.Damage d) {
+                        damage(d, r, n, next, null, suffix, out, seen, indent);
+                    } else {
+                        for (Component inner : single(sb.action(), r, n, next, names)) add(out, seen, indent(indent, inner.append(suffix)));
+                    }
                     yield null;
                 }
                 case SkillAction.Guard g -> {
@@ -193,13 +196,39 @@ public final class SkillDescriber {
                     if (!g.counter().isEmpty() && g.maxCounters() > 0) {
                         add(out, seen, indent(indent, line("clazz.desc.guard_counter", Component.text(g.maxCounters()),
                                 Text.ph("range", Formats.decimal(g.counterRange())))));
-                        describe(g.counter(), r, n, next, out, seen, names, depth + 1);
+                        describe(g.counter(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
                     }
                     yield null;
                 }
             };
             if (c != null) add(out, seen, indent(indent, c));
         }
+    }
+
+    /**
+     * One damage line, optionally with a condition in front and a stack-scaling note after it. A hit centred
+     * ahead of the caster (whip tip) gets its own "N칸 앞에서" header line (shared by the hits at that spot)
+     * with the hit indented under it, because a suffix pushed the damage line past the tooltip width.
+     */
+    private static void damage(SkillAction.Damage d, int r, int n, boolean next, Component prefix, Component suffix,
+                               List<Component> out, Set<String> seen, String indent) {
+        Component dl = line(d.dot() ? "clazz.desc.damage_dot" : "clazz.desc.damage",
+                pair(d.coefficient().at(r), d.coefficient().at(n), PCT, next && changes(d.coefficient(), r, n)),
+                Text.ph("element", Messages.get("combat.element." + d.element().name().toLowerCase(Locale.ROOT))
+                        .color(Text.color(d.element().name().toLowerCase(Locale.ROOT)))));
+        if (prefix != null) dl = Text.noItalic(prefix.append(dl));
+        if (suffix != null) dl = dl.append(suffix);
+        if (d.selector() != null && d.selector().offset() > 0) {
+            add(out, seen, indent(indent, Messages.item("clazz.desc.offset", Text.ph("n", Formats.decimal(d.selector().offset())))));
+            add(out, seen, indent(indent + "  ", dl));
+        } else {
+            add(out, seen, indent(indent, dl));
+        }
+    }
+
+    private static Component scaleSuffix(SkillAction.ScaleByStacks sb, EffectNames names) {
+        return Messages.get("clazz.desc.scale_by_stacks", Text.ph("effect", names.name(sb.effect())),
+                Text.ph("per", PCT.apply(sb.perStack())), Text.ph("max", sb.max()));
     }
 
     /** Lines of one wrapped action (no dedupe against the outer list). */
@@ -232,8 +261,11 @@ public final class SkillDescriber {
     }
 
     private static Component pair(double now, double next, DoubleFunction<String> fmt, boolean showNext) {
-        if (!showNext) return Messages.get("clazz.desc.value", Text.ph("v", fmt.apply(now)));
-        return Messages.get("clazz.desc.value_next", Text.ph("v", fmt.apply(now)), Text.ph("n", fmt.apply(next)));
+        String v = fmt.apply(now);
+        String nx = showNext ? fmt.apply(next) : v;
+        // no arrow when the next rank rounds to the same text ("5% → 5%")
+        if (nx.equals(v)) return Messages.get("clazz.desc.value", Text.ph("v", v));
+        return Messages.get("clazz.desc.value_next", Text.ph("v", v), Text.ph("n", nx));
     }
 
     private static Component line(String key, Component value, TagResolver... extra) {

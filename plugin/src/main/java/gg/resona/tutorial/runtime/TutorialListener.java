@@ -2,6 +2,7 @@ package gg.resona.tutorial.runtime;
 
 import gg.resona.combat.Combatant;
 import gg.resona.combat.DamageResult;
+import gg.resona.combat.event.RpgDamageEvent;
 import gg.resona.combat.event.RpgPostDamageEvent;
 import gg.resona.core.balance.Balance;
 import gg.resona.core.event.CharacterLoadEvent;
@@ -13,6 +14,7 @@ import gg.resona.item.RpgItemView;
 import gg.resona.item.model.Rarity;
 import gg.resona.tutorial.model.TipTrigger;
 import gg.resona.zone.event.ZoneEnterEvent;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -26,6 +28,7 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 
 import java.util.Optional;
+import java.util.UUID;
 
 /** Bukkit and RPG events → {@link TutorialRuntime}. Handlers are O(1) per event (map lookups, no scans). */
 public final class TutorialListener implements Listener {
@@ -74,6 +77,24 @@ public final class TutorialListener implements Listener {
         }
     }
 
+    /**
+     * The dodge-drill construct is a real {@code scarecrow_sentinel}: a kill would fire a KILL activity (quests, bounties,
+     * codex, achievements) and it comes back every few seconds, so it must never die. A hit that would bring it to a
+     * sliver of health stops there and the construct mends to full on the next tick.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onConstructDamage(RpgDamageEvent e) {
+        Combatant target = e.request().target();
+        if (target == null || target.isPlayer() || !(target.entity() instanceof LivingEntity le)) return;
+        UUID owner = rt.constructOwner(le.getUniqueId());
+        if (owner == null) return;
+        double floor = Math.max(1.0, target.maxHealth() * 0.1);
+        if (target.health() - e.amount() > floor) return;
+        e.amount(Math.max(0, target.health() - floor));
+        Combatant attacker = e.request().attacker();
+        rt.mendConstruct(le, owner, attacker != null && attacker.entity() instanceof Player p ? p : null);
+    }
+
     @EventHandler(priority = EventPriority.MONITOR)
     public void onLevel(LevelUpEvent e) {
         if (!e.paragon() && rt.knows(e.session().player())) rt.trigger(e.session().player(), TipTrigger.LEVEL_UP);
@@ -110,7 +131,7 @@ public final class TutorialListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onSneak(PlayerToggleSneakEvent e) {
-        if (e.isSneaking() && rt.inCinematic(e.getPlayer())) rt.sneak(e.getPlayer());
+        if (e.isSneaking() && rt.knows(e.getPlayer())) rt.sneak(e.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

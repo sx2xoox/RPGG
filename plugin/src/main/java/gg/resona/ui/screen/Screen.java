@@ -187,6 +187,16 @@ public abstract class Screen extends Menu {
     }
 
     /**
+     * The greyed page arrow for the end of a paged list ({@code prev} = no earlier page): the slot keeps a
+     * visible, dimmed arrow instead of an empty well, and a click answers with the "denied" note.
+     */
+    protected final Button noPage(boolean prev) {
+        return disabled(gg.resona.ui.menu.IconState.dim(Art.icon(prev ? "gui/arrow_prev" : "gui/arrow_next",
+                gg.resona.core.text.Messages.get(prev ? "ui.screen.prev" : "ui.screen.next"),
+                List.of(gg.resona.core.text.Messages.get(prev ? "ui.screen.first_page" : "ui.screen.last_page")))));
+    }
+
+    /**
      * An unavailable control (disabled plate, locked slot, current choice): shows its tooltip (which should
      * say why) and answers a click with a low "denied" note instead of the generic click, so the player
      * hears that the click arrived but nothing can happen.

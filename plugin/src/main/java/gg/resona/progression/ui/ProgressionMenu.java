@@ -22,6 +22,18 @@ public abstract class ProgressionMenu extends Menu {
     protected final @Nullable Runnable back;
     private final String background;
 
+    /** Tab column of the catalog backgrounds (codex, achievements): column 0, rows 0-4. */
+    protected static final int[] TAB_SLOTS = {0, 9, 18, 27, 36};
+    /** Entry grid of the catalog backgrounds: columns 2-8 of rows 0-4 (column 1 holds the drawn medallion). */
+    protected static final int[] GRID = grid();
+
+    private static int[] grid() {
+        int[] out = new int[35];
+        int n = 0;
+        for (int r = 0; r < 5; r++) for (int c = 2; c < 9; c++) out[n++] = r * 9 + c;
+        return out;
+    }
+
     protected ProgressionMenu(Player viewer, Progression pg, String background, @Nullable Runnable back) {
         super(viewer, 6);
         this.pg = pg;

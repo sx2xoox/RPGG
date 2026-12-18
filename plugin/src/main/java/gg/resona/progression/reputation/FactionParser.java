@@ -30,7 +30,8 @@ import java.util.Set;
  */
 public final class FactionParser implements ContentParser<FactionDef> {
 
-    public static final int MAX_RANKS = 12;
+    /** The reputation menu shows eight ranks (two columns of four under each banner). */
+    public static final int MAX_RANKS = 8;
     private static final Set<String> KEYS = Set.of("name", "description", "icon", "order", "floor", "thresholds", "ranks",
             "kills", "kill_daily_cap", "titles", "rewards", "shop");
 
