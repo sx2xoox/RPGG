@@ -5,13 +5,20 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * One value condition of an activity filter. Alternatives are OR-ed; each alternative is an exact value,
- * a prefix ({@code mob:*}), a negation ({@code !boss}, {@code !poi:*}) or a numeric comparison ({@code >=5}, {@code <3}, {@code >1},
- * {@code <=10}). Pure.
+ * One value condition of an activity filter. Each alternative is an exact value, a prefix ({@code mob:*}), a suffix
+ * ({@code *:refund}), a negation of any of these ({@code !boss}, {@code !poi:*}, {@code !*:refund}) or a numeric
+ * comparison ({@code >=5}, {@code <3}, {@code >1}, {@code <=10}). Positive alternatives are OR-ed, negations are AND-ed:
+ * {@code [elite, boss]} is "elite or boss", {@code [!mail, !*:refund]} is "neither mail nor a refund". Pure.
  */
 public final class ValueMatcher {
 
-    private enum Op { EQ, PREFIX, NOT, NOT_PREFIX, GE, GT, LE, LT }
+    private enum Op {
+        EQ, PREFIX, SUFFIX, NOT, NOT_PREFIX, NOT_SUFFIX, GE, GT, LE, LT;
+
+        boolean negated() {
+            return this == NOT || this == NOT_PREFIX || this == NOT_SUFFIX;
+        }
+    }
 
     private record Alt(Op op, String text, double number) {
     }
@@ -39,8 +46,10 @@ public final class ValueMatcher {
             else if (r.startsWith("<=")) { op = Op.LE; body = r.substring(2); }
             else if (r.startsWith(">")) { op = Op.GT; body = r.substring(1); }
             else if (r.startsWith("<")) { op = Op.LT; body = r.substring(1); }
+            else if (r.startsWith("!*") && r.length() > 2) { op = Op.NOT_SUFFIX; body = r.substring(2); }
             else if (r.startsWith("!") && r.endsWith("*")) { op = Op.NOT_PREFIX; body = r.substring(1, r.length() - 1); }
             else if (r.startsWith("!")) { op = Op.NOT; body = r.substring(1); }
+            else if (r.startsWith("*") && r.length() > 1) { op = Op.SUFFIX; body = r.substring(1); }
             else if (r.endsWith("*")) { op = Op.PREFIX; body = r.substring(0, r.length() - 1); }
             else { op = Op.EQ; body = r; }
             double num = Double.NaN;
@@ -68,43 +77,52 @@ public final class ValueMatcher {
         return m;
     }
 
-    /** Whether the value (null = absent) satisfies any alternative. A negation alone also matches an absent value. */
+    /**
+     * Whether the value (null = absent) satisfies the matcher: every negation passes and, if there are positive
+     * alternatives, at least one of them matches. A matcher of negations only also matches an absent value.
+     */
     public boolean test(String value) {
         String v = value == null ? null : value.toLowerCase(Locale.ROOT);
+        boolean anyPositive = false;
+        boolean positiveHit = false;
         for (Alt a : alts) {
-            switch (a.op) {
-                case EQ -> {
-                    if (a.text.equals(v)) return true;
-                }
-                case PREFIX -> {
-                    if (v != null && v.startsWith(a.text)) return true;
-                }
-                case NOT -> {
-                    if (!a.text.equals(v)) return true;
-                }
-                case NOT_PREFIX -> {
-                    if (v == null || !v.startsWith(a.text)) return true;
-                }
-                default -> {
-                    if (v == null) continue;
-                    double d;
-                    try {
-                        d = Double.parseDouble(v);
-                    } catch (NumberFormatException e) {
-                        continue;
-                    }
-                    boolean ok = switch (a.op) {
-                        case GE -> d >= a.number;
-                        case GT -> d > a.number;
-                        case LE -> d <= a.number;
-                        case LT -> d < a.number;
-                        default -> false;
-                    };
-                    if (ok) return true;
-                }
+            if (a.op.negated()) {
+                boolean hit = switch (a.op) {
+                    case NOT -> a.text.equals(v);
+                    case NOT_PREFIX -> v != null && v.startsWith(a.text);
+                    default -> v != null && v.endsWith(a.text);
+                };
+                if (hit) return false;
+                continue;
             }
+            anyPositive = true;
+            if (!positiveHit && matches(a, v)) positiveHit = true;
         }
-        return false;
+        return !anyPositive || positiveHit;
+    }
+
+    private static boolean matches(Alt a, String v) {
+        if (v == null) return false;
+        return switch (a.op) {
+            case EQ -> a.text.equals(v);
+            case PREFIX -> v.startsWith(a.text);
+            case SUFFIX -> v.endsWith(a.text);
+            default -> {
+                double d;
+                try {
+                    d = Double.parseDouble(v);
+                } catch (NumberFormatException e) {
+                    yield false;
+                }
+                yield switch (a.op) {
+                    case GE -> d >= a.number;
+                    case GT -> d > a.number;
+                    case LE -> d <= a.number;
+                    case LT -> d < a.number;
+                    default -> false;
+                };
+            }
+        };
     }
 
     /** Exact values (EQ alternatives only), for content cross-checks. */

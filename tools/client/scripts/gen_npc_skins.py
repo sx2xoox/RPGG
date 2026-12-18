@@ -35,7 +35,7 @@ CREATE[3] = [(int(x * 1.5), int(y * 1.5)) for x, y in CREATE[2]]
 VANILLA_CARRIER = {"chest": "leather_chestplate", "legs": "leather_leggings", "feet": "leather_boots"}
 SLOT_NBT = {"main_hand": "mainhand", "off_hand": "offhand", "head": "head", "chest": "chest", "legs": "legs", "feet": "feet"}
 # hub NPCs only: the field NPCs (isu, seel, popo...) have no spot until the field zones are built
-PLUGIN_NPCS = ["garon", "emi", "zaha", "ivan", "mira", "lu", "tobi", "kasim"]
+PLUGIN_NPCS = ["zaha", "ivan", "mira", "lu", "tobi", "kasim", "garon"]
 
 
 def load():
@@ -98,7 +98,7 @@ def lineup_steps(rows, skins, npcs, assets, full=True):
         xs = row_x(len(ids))
         tag = f"row{r + 1}"
         for yaw, view in ((180, "front"), (0, "back")):
-            steps += [{"server": summon_row(ids, skins, npcs, assets, yaw)}, {"wait": 2}]
+            steps += [{"server": summon_row(ids, skins, npcs, assets, yaw)}, {"wait": 3.5}]
             # 3 blocks: groups of four
             for i in range(0, len(ids), 4):
                 grp = xs[i:i + 4]
@@ -123,7 +123,7 @@ def night_steps(rows, skins, npcs, assets):
     for r, ids in enumerate(rows):
         xs = row_x(len(ids))
         steps += [{"server": summon_row(ids, skins, npcs, assets, 180)}, {"wait": 2},
-                  cam(sum(xs[:4]) / 4, ROW_Z - 3, 0, 8), {"wait": 3}, {"screenshot": f"night_lit_row{r + 1}_3m"},
+                  cam(sum(xs[:4]) / len(xs[:4]), ROW_Z - 3, 0, 8), {"wait": 3}, {"screenshot": f"night_lit_row{r + 1}_3m"},
                   cam(PX + 0.5, ROW_Z - 8, 0, 5), {"wait": 1.5}, {"screenshot": f"night_lit_row{r + 1}_8m"},
                   cam(PX + 0.5, ROW_Z - 16, 0, 3), {"wait": 1.5}, {"screenshot": f"night_lit_row{r + 1}_16m"}]
     steps += [{"server": unlights}, {"wait": 3},
@@ -138,7 +138,7 @@ def plugin_steps(names):
     steps = [{"server": ["time set noon", "gamemode spectator {player}"]}, {"wait": 2}]
     for n in names:
         steps += [{"chat": f"/rpgnpc tp {n}"}, {"wait": 4}]
-        for back, up, pitch, label in ((1, 0, 5, "03"), (6, 2, 14, "08"), (14, 4, 12, "16")):
+        for back, up, pitch, label in ((1, 0, 5, "03"), (6, 2, 14, "08"), (13, 4, 12, "16")):
             steps += [{"chat": f"/rpgnpc tp {n}"}, {"wait": 2},
                       {"server": [f"execute as {{player}} at @s run tp @s ^ ^ ^-{back}",
                                   f"execute as {{player}} at @s run tp @s ~ ~{up} ~ ~ {pitch}"]},
@@ -146,14 +146,17 @@ def plugin_steps(names):
     return steps
 
 
-def script(run, g, rows, skins, npcs, assets):
+def script(run, g, rows, skins, npcs, assets, plugin=True):
     W, H = SIZES[g]
     user = f"SkinQA{random.randint(10000, 99999)}"
     steps = [{"wait_join": 300}, {"wait": 8}, {"screenshot": "select"}]
     for x, y in CREATE[g]:
         steps += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
     steps += [{"wait_log": {"source": "server", "pattern": "Character|캐릭터|loaded|selected", "timeout": 20,
-                            "required": False}}, {"wait": 4}, {"screenshot": "in_world"}]
+                            "required": False}}, {"wait": 4},
+              # a fresh character starts the arrival tutorial (dialogue screen); close it, then skip the tutorial
+              {"key": "Escape"}, {"wait": 2}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
+              {"screenshot": "in_world"}]
     platform = [f"forceload add {PX - 24} {PZ - 24} {PX + 24} {PZ + 24}",
                 f"fill {PX - 24} {PY - 1} {PZ - 24} {PX + 24} {PY - 1} {PZ + 24} grass_block",
                 f"fill {PX - 24} {PY} {PZ - 24} {PX + 24} {PY + 8} {PZ + 24} air"]
@@ -165,15 +168,24 @@ def script(run, g, rows, skins, npcs, assets):
         steps += lineup_steps(rows, skins, npcs, assets, full=True)
         steps += night_steps(rows, skins, npcs, assets)
         steps += [{"key": "F1"}, {"wait": 1}, {"server": ["time set noon", "gamemode creative {player}"]}]
-        steps += plugin_steps(PLUGIN_NPCS)
+        steps += plugin_steps(PLUGIN_NPCS if plugin else [])
     else:
-        steps += [{"server": ["gamemode creative {player}"]}, {"wait": 1}]
+        # HUD on: creative, an empty hotbar slot selected so the held whip does not cover the line-up
+        steps += [{"server": ["gamemode creative {player}"]}, {"wait": 1}, {"key": "4"}, {"wait": 0.5}]
         steps += lineup_steps(rows[:1], skins, npcs, assets, full=False)
-        steps += plugin_steps(PLUGIN_NPCS[:2])
+        steps += plugin_steps(PLUGIN_NPCS[:3] if plugin else [])
     steps += [{"server": ["tp @e[type=mannequin,tag=skin_qa] ~ -200 ~", "kill @e[type=mannequin,tag=skin_qa]",
                           f"fill {PX - 24} {PY - 1} {PZ - 24} {PX + 24} {PY + 8} {PZ + 24} air",
                           f"forceload remove {PX - 24} {PZ - 24} {PX + 24} {PZ + 24}",
                           "gamerule advance_time true", "gamerule spawn_mobs true", "time set noon"]}]
+    # command feedback is cleared before every capture (except the first two, which show the join itself)
+    out = []
+    for st in steps:
+        if isinstance(st, dict) and "screenshot" in st and st["screenshot"] not in ("select", "in_world") \
+                and (not out or out[-2:-1] != ["clear_chat"]):
+            out += ["clear_chat", {"wait": 0.3}]
+        out.append(st)
+    steps = out
     return {
         "name": f"npc/skins/{run}/g{g}",
         "client": {"size": f"{W}x{H}", "gui_scale": g, "install_pack": "yes", "render_distance": 6, "lang": "ko_kr",
@@ -187,6 +199,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="r1")
     ap.add_argument("--only", nargs="*", help="only these skins in the line-up")
+    ap.add_argument("--no-plugin", action="store_true", help="skip the real plugin NPC shots")
     ap.add_argument("--join", help="server address for a private server copy, e.g. localhost:25573")
     ap.add_argument("--game-dir", help="client game dir for a private run")
     args = ap.parse_args()
@@ -194,8 +207,8 @@ def main():
     ids = [i for i in skins if not args.only or i in args.only]
     rows = [ids[i:i + PER_ROW] for i in range(0, len(ids), PER_ROW)]
     for g in (2, 3):
-        out = HERE / f"npc_skins_{args.run}_g{g}.yml"
-        doc = script(args.run, g, rows, skins, npcs, assets)
+        out = HERE / f"npc_skins_{args.run.replace('/', '_')}_g{g}.yml"
+        doc = script(args.run, g, rows, skins, npcs, assets, plugin=not args.no_plugin)
         if args.join:
             doc["client"]["join"] = args.join
         if args.game_dir:

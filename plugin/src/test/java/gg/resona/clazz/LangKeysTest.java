@@ -56,6 +56,29 @@ class LangKeysTest {
     }
 
     @Test
+    void everyBundledSkillTagHasAName() throws Exception {
+        // talent tooltips name their scope by tag; a missing name shows the raw id ("blade 위력 +6%")
+        YamlConfiguration lang = new YamlConfiguration();
+        lang.loadFromString(Files.readString(LANG, StandardCharsets.UTF_8));
+        Pattern tags = Pattern.compile("^\\s*tags:\\s*\\[([^\\]]*)\\]", Pattern.MULTILINE);
+        Set<String> missing = new TreeSet<>();
+        for (Path dir : List.of(Path.of("src/main/resources/content/skills"), Path.of("src/main/resources/content/talents"))) {
+            try (Stream<Path> files = Files.list(dir)) {
+                for (Path f : files.filter(p -> p.toString().endsWith(".yml")).toList()) {
+                    Matcher m = tags.matcher(Files.readString(f, StandardCharsets.UTF_8));
+                    while (m.find()) {
+                        for (String tag : m.group(1).split(",")) {
+                            String t = tag.trim();
+                            if (!t.isEmpty() && !lang.isString("clazz.talents.tag." + t)) missing.add(f.getFileName() + ": " + t);
+                        }
+                    }
+                }
+            }
+        }
+        assertEquals(Set.of(), missing);
+    }
+
+    @Test
     void noYamlBooleanKeys() throws Exception {
         // YAML 1.1 reads bare yes/no/on/off keys as booleans; such messages would silently go missing
         for (String line : Files.readAllLines(LANG, StandardCharsets.UTF_8)) {

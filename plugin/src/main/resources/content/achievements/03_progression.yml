@@ -1,0 +1,156 @@
+# RESONA 업적: 성장. 형식: docs/modules/progression.md (Achievements)
+
+prog_uphill:
+  name: 오르막
+  description: 캐릭터 <goal>레벨 달성
+  category: progression
+  order: 1
+  icon: gui/achievement/level
+  criterion: {type: state, metric: level}
+  tiers: [20, 60, 100]
+  title: t_top_of_the_hill
+prog_paragon:
+  name: 레벨 너머
+  description: 공명 레벨 <goal> 달성
+  category: progression
+  order: 2
+  icon: gui/achievement/paragon
+  criterion: {type: state, metric: paragon}
+  tiers: [10, 100, 400]
+prog_paragon_800:
+  name: 여덟 번째 백
+  description: 공명 레벨 <goal> 달성
+  category: progression
+  order: 3
+  icon: gui/achievement/paragon
+  criterion: {type: state, metric: paragon}
+  tiers: [800]
+  medal: gold
+  points: 50
+  title: t_star_counter
+prog_constellation:
+  name: 별 잇기
+  description: 성좌 점수 <goal>점 배분
+  category: progression
+  order: 4
+  icon: gui/achievement/constellation
+  criterion: {type: state, metric: constellation_points}
+  tiers: [25, 200, 500]
+prog_keystones:
+  name: 핵심 성좌
+  description: 핵심 성좌 <goal>개 활성화
+  category: progression
+  order: 5
+  icon: gui/achievement/constellation
+  criterion: {type: state, metric: keystones}
+  tiers: [1, 3, 6]
+  title: t_six_stars
+prog_spec:
+  name: 갈림길
+  description: 전문화 선택
+  category: progression
+  order: 10
+  icon: gui/achievement/level
+  criterion: {type: count, activity: spec_choose}
+  tiers: [1]
+prog_talents:
+  name: 가지 뻗기
+  description: 특성 <goal>개 습득
+  category: progression
+  order: 11
+  icon: gui/achievement/level
+  criterion: {type: count, activity: talent_learn}
+  tiers: [1, 10, 30]
+prog_many_roads:
+  name: 여러 갈래
+  description: 서로 다른 직업 <goal>개 성장
+  category: progression
+  order: 12
+  icon: gui/achievement/level
+  criterion: {type: distinct, activity: level_up, key: "!none"}
+  tiers: [2, 4, 6]
+prog_first_day:
+  name: 첫날
+  description: 「루멘에서의 첫날」 완료
+  category: progression
+  order: 20
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: tut_first_day}
+  tiers: [1]
+prog_chapter_1:
+  name: 들판의 일은 들판에서
+  description: 1장 완료
+  category: progression
+  order: 21
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch1_09_bran}
+  tiers: [1]
+  medal: silver
+prog_chapter_2:
+  name: 숲이 다시 조용해졌다
+  description: 2장 완료
+  category: progression
+  order: 22
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch2_08_clocara}
+  tiers: [1]
+  medal: silver
+prog_chapter_3:
+  name: 모래 위 발자국
+  description: 3장 완료
+  category: progression
+  order: 23
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch3_06_isera}
+  tiers: [1]
+  medal: gold
+prog_side_quests:
+  name: 남의 부탁
+  description: 부탁 의뢰 <goal>건 완료
+  category: progression
+  order: 24
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, where: {type: side}}
+  tiers: [5, 15, 30]
+prog_bounties:
+  name: 게시판 단골
+  description: 현상 의뢰 <goal>건 완료
+  category: progression
+  order: 25
+  icon: gui/achievement/bounty
+  criterion: {type: count, activity: quest_complete, where: {type: [daily_bounty, weekly_bounty]}}
+  tiers: [10, 100, 500]
+  title: t_bounty_regular
+prog_weekly_bounties:
+  name: 이번 주 할 일
+  description: 주간 현상 의뢰 <goal>건 완료
+  category: progression
+  order: 26
+  icon: gui/achievement/bounty
+  criterion: {type: count, activity: quest_complete, where: {type: weekly_bounty}}
+  tiers: [1, 20, 100]
+prog_points:
+  name: 업적 점수
+  description: 업적 점수 <goal>점
+  category: progression
+  order: 30
+  icon: gui/achievement/points
+  criterion: {type: state, metric: achievement_points}
+  tiers: [250, 1000, 2000]
+  title: t_achiever
+prog_titles:
+  name: 이름 앞의 이름
+  description: 칭호 <goal>개 보유
+  category: progression
+  order: 31
+  icon: gui/achievement/title
+  criterion: {type: state, metric: titles}
+  tiers: [3, 10, 25]
+prog_season:
+  name: 시즌 완주
+  description: 시즌 <goal>단계 달성
+  category: progression
+  order: 32
+  icon: gui/achievement/season
+  criterion: {type: state, metric: season_tier}
+  tiers: [10, 30, 50]

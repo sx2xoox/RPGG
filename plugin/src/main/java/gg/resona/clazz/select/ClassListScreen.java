@@ -157,14 +157,12 @@ final class ClassListScreen extends Screen {
         set(Grid.slot(NAV_ROW, 2), backLabel);
         set(Grid.slot(NAV_ROW, 3), backLabel);
         if (pages() > 1) {
-            if (page > 0) set(Grid.slot(NAV_ROW, 6), toggle(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
+            if (page > 0) set(Grid.slot(NAV_ROW, 6), pager(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
                 page--;
-                sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
                 reopen();
             }));
-            if (page + 1 < pages()) set(Grid.slot(NAV_ROW, 8), toggle(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
+            if (page + 1 < pages()) set(Grid.slot(NAV_ROW, 8), pager(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
-                sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
                 reopen();
             }));
         }

@@ -96,7 +96,10 @@ public final class ItemBuilder {
                 .addHiddenComponents(DataComponentTypes.ATTRIBUTE_MODIFIERS, DataComponentTypes.ENCHANTMENTS,
                         DataComponentTypes.UNBREAKABLE, DataComponentTypes.DYED_COLOR, DataComponentTypes.TRIM,
                         DataComponentTypes.STORED_ENCHANTMENTS, DataComponentTypes.POTION_CONTENTS,
-                        DataComponentTypes.BANNER_PATTERNS, DataComponentTypes.BASE_COLOR)
+                        DataComponentTypes.BANNER_PATTERNS, DataComponentTypes.BASE_COLOR,
+                        // icon materials of skills (firework rocket, music disc, goat horn) carry their own lines
+                        DataComponentTypes.FIREWORKS, DataComponentTypes.FIREWORK_EXPLOSION,
+                        DataComponentTypes.JUKEBOX_PLAYABLE, DataComponentTypes.INSTRUMENT)
                 .build());
         return this;
     }

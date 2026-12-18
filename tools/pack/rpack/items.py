@@ -76,6 +76,39 @@ EQUIP_LAYERS = {
 }
 STRIP_MODEL_KEYS = {"groups", "credit", "format_version", "texture_size_note"}
 
+# UI states (resourcepack/items/ui_states.yml, key ``dim``: fnmatch patterns of flat item ids). A matching item
+# gets a ``<id>_dim`` model (the icon remapped to a warm-grey palette ramp by luminance) chosen by
+# custom_model_data strings[0] == "dim" -- the plugin marks unavailable entries (unlearned skill, locked
+# feature) with it, so "not yet yours" reads at a glance without a second texture per icon.
+DIM_RAMP = ("ink.1", "ink.2", "ink.3", "ink.4", "ink.5", "ink.6", "ui.2")
+
+
+def _dim_patterns(ctx: BuildContext) -> list[str]:
+    path = ctx.rp / "items" / "ui_states.yml"
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    return [str(x) for x in (data.get("dim") or [])]
+
+
+def _dim_image(ctx: BuildContext, img):
+    from PIL import Image
+    src = img.convert("RGBA")
+    out = Image.new("RGBA", src.size, (0, 0, 0, 0))
+    ramp = [ctx.palette.rgb(r) for r in DIM_RAMP]
+    sp, op = src.load(), out.load()
+    for y in range(src.height):
+        for x in range(src.width):
+            r, g, b, a = sp[x, y]
+            if a == 0:
+                continue
+            lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+            k = min(len(ramp) - 1, int(round((lum ** 0.85) * (len(ramp) - 1))))
+            op[x, y] = (*ramp[k], a)
+    return out
+
+
 
 def _load_decls(ctx: BuildContext, sub: str, key: str):
     for path in sorted((ctx.rp / sub).glob("**/*.yml")):
@@ -90,8 +123,11 @@ def _load_decls(ctx: BuildContext, sub: str, key: str):
 
 
 def build_items(ctx: BuildContext):
+    import fnmatch
     seen = {}
     ids = []
+    dim_patterns = _dim_patterns(ctx)
+    dimmed = []
     for rel, ident, d in _load_decls(ctx, "items", "items"):
         where = f"{rel}: {ident}"
         if not ID_RE.match(ident):
@@ -239,6 +275,15 @@ def build_items(ctx: BuildContext):
                                "model": {"type": "minecraft:model", "model": f"{NS}:item/{iid}"}}],
                     "fallback": root,
                 }
+        if typ in PARENTS and any(fnmatch.fnmatchcase(ident, pat) for pat in dim_patterns):
+            did = f"{ident}_dim"
+            ctx.put_png(ctx.texture_path(NS, f"item/{did}"), _dim_image(ctx, img))
+            ctx.put_json(f"assets/{NS}/models/item/{did}.json",
+                         {"parent": PARENTS[typ], "textures": {"layer0": f"{NS}:item/{did}"}})
+            root = {"type": "minecraft:select", "property": "minecraft:custom_model_data", "index": 0,
+                    "cases": [{"when": "dim", "model": {"type": "minecraft:model", "model": f"{NS}:item/{did}"}}],
+                    "fallback": root}
+            dimmed.append(ident)
         definition = {"model": root}
         for flag in DEF_FLAGS:
             if flag in d:
@@ -246,6 +291,7 @@ def build_items(ctx: BuildContext):
         ctx.put_json(f"assets/{NS}/items/{ident}.json", definition)
         ids.append(ident)
     ctx.manifest["item_models"] = sorted(f"{NS}:{i}" for i in ids)
+    ctx.manifest["item_models_dim"] = sorted(f"{NS}:{i}" for i in dimmed)
 
 
 def _validate_elements(ctx, where, model):

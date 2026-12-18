@@ -1,0 +1,74 @@
+# RESONA 도감 사냥 메모(type: monster). 몬스터 도감 3단계에 열린다.
+# 쓴 사람이 직접 겪은 만큼만 적는다. 미신이 섞여 있어도 그대로 둔다.
+
+note_echo_rat: {type: monster, mob: echo_rat, author: 방앗간 주인 고드, text: "쥐는 한 마리 보이면 열 마리 있는 거여. 곳간 문 열 때는 발부터 굴러. 놀라서 튀어나오게."}
+note_field_bandit: {type: monster, mob: field_bandit, author: 목동 아이 포포, text: "도적 아저씨들은 달려들기 전에 꼭 몸을 숙여. 그때 옆으로 비키면 혼자 넘어져. 나 진짜 봤어."}
+note_field_bandit_archer: {type: monster, mob: field_bandit_archer, author: 사냥꾼 오렌, text: "석궁 다시 감는 데 한참 걸린다. 한 발 피했으면 그다음은 네 차례다. 가까이 붙으면 칼 꺼낼 줄도 모른다."}
+note_breeze_hawk: {type: monster, mob: breeze_hawk, author: 사냥꾼 오렌, text: "휘파람 소리 나면 고개 들지 말고 옆으로 굴러라. 위를 보는 사이에 발톱이 먼저 온다."}
+note_song_boar: {type: monster, mob: song_boar, author: 갈대피리 마을 촌장 브리타, text: "콧김 소리가 낮아지면 달려온다는 뜻이오. 돌진은 곧게만 하니 울타리 뒤로 한 발만 빠져도 되오."}
+note_reed_wisp: {type: monster, mob: reed_wisp, author: 들꽃 순례자 오나, text: "도깨비불은 긁힌 돌에 모여요. 공허 쪽 힘에 약하다고들 하는데, 저는 그냥 노래를 끊어 주면 흩어지는 것 같아요."}
+note_scarecrow_sentinel: {type: monster, mob: scarecrow_sentinel, author: 방앗간 주인 고드, text: "짚이니께 불이면 금방이여. 근데 불 붙은 채로 달려오니 밭 근처에선 하지 마. 내 밭 반이 그렇게 탔어."}
+note_bandit_captain: {type: monster, mob: bandit_captain, author: 사냥꾼 오렌, text: "휘파람 불기 전에 쓰러뜨려라. 불고 나면 풀숲 쪽부터 정리하고. 두목은 혼자 남으면 생각보다 약하다."}
+note_old_ram: {type: monster, mob: old_ram, author: 목동 아이 포포, text: "늙은 숫양은 발을 구르고 나서 들이받아. 구르는 소리 들리면 도망쳐. 솜이 아빠일지도 모르니까 너무 세게 때리지 마."}
+note_bandit_king_bran: {type: monster, mob: bandit_king_bran, author: 방앗간 주인 고드, text: "손이 빠른 애여. 어릴 적부터. 정면에서 붙지 말고 지치게 만들어. 원래 오래 일하는 건 못 하는 애였어."}
+note_rust_golem: {type: monster, mob: rust_golem, author: 태엽공 피핀, text: "쇠라서 베는 건 잘 안 들어요. 번개가 좋아요. 관절에 들어가면 한동안 삐걱거리거든요. 제 기름통 빌려드릴까요? 농담이에요."}
+note_cog_spider: {type: monster, mob: cog_spider, author: 벌목장 반장 도르카, text: "태엽 소리 멎으면 뛰어오른다. 멎자마자 옆으로 한 발. 그거만 알면 된다."}
+note_rust_ooze: {type: monster, mob: rust_ooze, author: 벌목장 반장 도르카, text: "도끼로 치면 도끼가 상한다. 불을 쓰든가, 아니면 피해라. 장화 바닥 버리기 싫으면."}
+note_rusted_logger: {type: monster, mob: rusted_logger, author: 벌목장 반장 도르카, text: "도끼 휘두르는 버릇이 살아 있을 때랑 똑같다. 오른쪽으로 크게 감는다. 왼쪽에 서라. 그리고… 명찰 보이면 좀 챙겨 와라."}
+note_clockwork_beetle: {type: monster, mob: clockwork_beetle, author: 태엽공 피핀, text: "등껍질이 단단해도 밑은 얇아요. 뒤집히면 끝이고요. 껍질은 고물상이 좋은 값 쳐줘요. 저한테 팔면 더 쳐드리고요."}
+note_cog_hound: {type: monster, mob: cog_hound, author: 채찍 조련사 카심, text: "개는 무리 맨 앞 놈이 물러나면 다 물러나. 제일 큰 놈부터 묶어. 나머지는 알아서 눈치 본다."}
+note_rust_sentry: {type: monster, mob: rust_sentry, author: 벌목장 반장 도르카, text: "망루에서 내려오질 않는다. 사다리를 걷어차든지 활로 상대해라. 밑에서 소리쳐 봐야 대답 안 한다. 해 봤다."}
+note_scrap_colossus: {type: monster, mob: scrap_colossus, author: 태엽공 피핀, text: "땅을 내려치기 전에 팔 하나가 꼭 늦게 올라가요. 그 팔이 내려올 때까지 기다렸다가 피하면 돼요. 세 몸이 박자가 안 맞는 거죠."}
+note_logger_foreman: {type: monster, mob: logger_foreman, author: 벌목장 반장 도르카, text: "조장이 크게 휘두르면 나무가 쓰러지는 쪽으로 쓰러진다. 그쪽에 서 있지 마라. 내 선배였다. 일은 잘했다."}
+note_cog_queen_clocara: {type: monster, mob: cog_queen_clocara, author: 태엽공 피핀, text: "알을 깨기 전에 먼저 쓰러뜨려야 해요. 번개에 약한 건 시계였을 때랑 똑같아요. 그래서 비 오는 날 늘 고장 났죠."}
+note_prism_scorpion: {type: monster, mob: prism_scorpion, author: 사막 길잡이 탈리, text: "등딱지가 번쩍이면 눈을 감아. 진짜로. 꼬리는 번쩍인 직후에 와. 성스러운 빛은 잘 안 먹혀. 빛을 되쏘거든."}
+note_glass_wraith: {type: monster, mob: glass_wraith, author: 상회 측량사 이브라, text: "물리 공격이 의외로 잘 듭니다. 유리라서요. 빛 계열은 거의 통과해 버리고요. 측량하다가 알게 된 사실입니다. 측량 도구가 하나 부러졌습니다."}
+note_dune_ghoul: {type: monster, mob: dune_ghoul, author: 사막 길잡이 탈리, text: "물통 쥔 손 쪽으로는 공격 안 해. 그쪽으로 돌아. 불은 덜 먹혀. 이미 말라서 그런가 봐."}
+note_sand_breeze: {type: monster, mob: sand_breeze, author: 사막 길잡이 탈리, text: "웃음소리 나면 낙타부터 묶어. 회오리 안에선 번개가 안 통해. 냉기 쪽이 잘 들어. 모래가 얼어서 무거워지거든."}
+note_glass_jackal: {type: monster, mob: glass_jackal, author: 채찍 조련사 카심, text: "서넛이 같이 오면 등 돌리지 마. 털에 손대지 말고. 유리 가루 박히면 한 달은 간다."}
+note_dune_sniper: {type: monster, mob: dune_sniper, author: 사막 길잡이 탈리, text: "사구 꼭대기 유리가 아닌 맨모래 자리 보이면 거기 누워 있는 거야. 세 발을 연달아 쏘니까 바위 뒤에서 세고 나와."}
+note_sand_burrower: {type: monster, mob: sand_burrower, author: 상회 측량사 이브라, text: "발밑이 1치쯤 꺼지면 바로 옆으로 피하십시오. 측량 말뚝이 자꾸 기울길래 조사해 보니 이놈이었습니다."}
+note_prism_matriarch: {type: monster, mob: prism_matriarch, author: 사막 길잡이 탈리, text: "빛을 쪼갤 때 바로 앞에 서 있으면 다 맞아. 비스듬히 서. 등딱지 무늬는 세지 마. 눈 나빠진다."}
+note_wraith_lord: {type: monster, mob: wraith_lord, author: 상회 측량사 이브라, text: "거울 사이를 건너뛸 때 잠깐 멈춥니다. 정확히 반 박자요. 그때 치면 됩니다. 빛 계열은 여기서도 별로입니다."}
+note_mirror_queen_isera: {type: monster, mob: mirror_queen_isera, author: 사막 길잡이 탈리, text: "거울 속이 먼저 움직이면 진짜는 반대쪽에 있어. 공허 쪽 힘이 잘 들어. 이세라는 늘 그쪽을 무서워했어."}
+note_frost_wolf: {type: monster, mob: frost_wolf, author: 기사단 척후병 이수, text: "울음 없이 다가옵니다. 눈 위 발자국으로만 확인 가능. 불에 약함. 냉기는 거의 통하지 않음."}
+note_hushed_knight: {type: monster, mob: hushed_knight, author: 기사단 척후병 이수, text: "갑옷 소리가 나지 않으니 귀로 거리를 재지 마십시오. 신성 계열 공격에 약함. 문장 지운 자리는 보지 마십시오. 기분이 나빠집니다."}
+note_snow_stalker: {type: monster, mob: snow_stalker, author: 퇴역 부채잡이 노르만, text: "발자국 두 줄 중에 깊은 쪽이 진짜라네. 할퀴기 전에 일어서니 그때 뒤로 빠지게. 불을 무서워하지."}
+note_frozen_chorister: {type: monster, mob: frozen_chorister, author: 퇴역 부채잡이 노르만, text: "떨림이 커지면 곧 노래를 한다네. 들으면 손이 굳어. 불로 녹이면 노래가 끊기지. 성가대였던 이들이라 마음이 편치는 않네."}
+note_frosthorn_goat: {type: monster, mob: frosthorn_goat, author: 목동 아이 포포, text: "설원 염소도 들판 숫양처럼 발 구르고 박아. 근데 고드름 때문에 더 아파. 오나 언니가 그랬어."}
+note_rime_wing: {type: monster, mob: rime_wing, author: 기사단 척후병 이수, text: "바람이 멎는 순간 하강합니다. 눈보라가 잦아들면 머리 위를 확인하십시오. 냉기 저항 높음."}
+note_frostbitten_pilgrim: {type: monster, mob: frostbitten_pilgrim, author: 들꽃 순례자 오나, text: "목에 건 표식 보이면 가져와 주세요. 이름을 확인하고 싶어요. 불을 쓰면 표식이 녹아요. 그러니까… 다른 걸로 부탁해요."}
+note_hushed_captain: {type: monster, mob: hushed_captain, author: 종지기 기사 세엘, text: "돌격 직전에 방패를 내린다. 기사단에서 그렇게 가르쳤다. 우리가 가르친 버릇이니 우리가 안다. 신성으로 쳐라."}
+note_pack_alpha: {type: monster, mob: pack_alpha, author: 사냥꾼 오렌, text: "우두머리가 부르기 전에 쓰러뜨려라. 귀 없는 쪽으로 돌면 놈이 늦게 반응한다. 이건 내가 술자리에서만 하는 얘기가 아니다."}
+note_silent_king_orvin: {type: monster, mob: silent_king_orvin, author: 종지기 기사 세엘, text: "연대기에는 실종이라고 썼다. 우리가 쓴 거짓말이다. 신성으로 쳐라. 그리고 쓰러지면 투구는 벗기지 마라."}
+note_ash_bogkeeper: {type: monster, mob: ash_bogkeeper, author: 늪 뱃사공 모르, text: "가라앉은 종 근처로 가면 다 몰려와. 냉기가 잘 들어. 불은 아예 소용없고. 재가 된 사람들한테 불은 좀 그렇잖아."}
+note_plague_toad: {type: monster, mob: plague_toad, author: 약초꾼 보리, text: "혹 터지기 전에 거리를 벌리셔. 김 맡으면 혓바닥이 둔해진다니께. 불로 지지면 혹이 쪼그라들어."}
+note_ember_ooze: {type: monster, mob: ember_ooze, author: 약초꾼 보리, text: "기름 덩어리라 불은 먹이 주는 거여. 냉기로 굳히셔. 굳은 덩어리는 등잔 기름으로 팔리기도 혀."}
+note_mire_witch: {type: monster, mob: mire_witch, author: 약초꾼 보리, text: "약 지어 준다는 말 믿지 마셔. 저주 구름 뜨면 그 안에 서 있지 말고. 공허 쪽 힘은 덜 먹혀. 원래 그쪽 사람이라."}
+note_ash_bellringer: {type: monster, mob: ash_bellringer, author: 종지기 기사 세엘, text: "추를 내려치기 전에 높이 든다. 종 치던 동작 그대로다. 냉기로 굳히면 들어 올리지 못한다."}
+note_ash_crow: {type: monster, mob: ash_crow, author: 늪 뱃사공 모르, text: "재 깃털이 아무리 날려도 안 줄어. 그러니 깃털 말고 몸통을 쳐. 배 위에선 노로 치면 잘 맞아."}
+note_bog_leech: {type: monster, mob: bog_leech, author: 늪 뱃사공 모르, text: "장화 끈 꽉 묶어. 들어가면 소금 뿌려. 소금 없으면… 그냥 참아."}
+note_toad_mother: {type: monster, mob: toad_mother, author: 약초꾼 보리, text: "배로 깔아뭉개기 전에 몸을 부풀려. 부풀면 옆으로 빠지셔. 새끼들 먼저 치우고. 불에 약한 건 새끼나 어미나 똑같혀."}
+note_mire_hunter: {type: monster, mob: mire_hunter, author: 늪 뱃사공 모르, text: "매복을 좋아해. 갈대가 바람 반대로 흔들리면 거기 있는 거야. 작살 여러 개 던질 땐 엎드려. 냉기가 들어."}
+note_bog_matron_hessa: {type: monster, mob: bog_matron_hessa, author: 늪 뱃사공 모르, text: "헤사 할멈이 내 어머니를 받았대. 냉기가 제일 잘 들어. 불이나 공허는 별로고. …그 얘기는 하지 말자."}
+note_hollow_tendril: {type: monster, mob: hollow_tendril, author: 늙은 광부 그렌, text: "팔이 땅에 닿는 거 보이면 한 발 물러서. 채찍처럼 휘둘러. 신성한 거에 약하다더라. 광산엔 그런 게 없어서 우린 곡괭이로 팼다."}
+note_abyss_priest: {type: monster, mob: abyss_priest, author: 교단 이탈자 에델, text: "치유 기도를 먼저 끊으세요. 입이 움직이기 시작하면 바로요. 신성 쪽이 잘 들어요. 저도 예전엔 그 기도를 외웠어요."}
+note_hollow_crawler: {type: monster, mob: hollow_crawler, author: 늙은 광부 그렌, text: "벽거미는 소리 없이 와. 천장을 보면서 다녀. 우리 땐 갱도 천장에 방울을 달았지. 방울이 안 울려서 소용없었지만."}
+note_null_ooze: {type: monster, mob: null_ooze, author: 늙은 광부 그렌, text: "돌을 던지면 먹어. 그러니 던지지 마. 곡괭이도 잘 안 들어. 신성한 거, 그런 게 있으면 써."}
+note_entranced_miner: {type: monster, mob: entranced_miner, author: 늙은 광부 그렌, text: "종소리 들린다고 하던 놈이야. 이름은… 됐어. 신성한 거에 약해. 쓰러뜨리면 곡괭이는 두고 와. 거기서 파고 싶었던 놈이니까."}
+note_hollow_boar: {type: monster, mob: hollow_boar, author: 사냥꾼 오렌, text: "들판 멧돼지보다 돌진이 길다. 벼랑 끝에서 싸우지 마라. 놈은 떨어져도 다시 올라온다. 너는 아니다."}
+note_abyss_archer: {type: monster, mob: abyss_archer, author: 늙은 광부 그렌, text: "화살 박힌 자리 구멍은 밟지 마. 생각보다 깊어. 갱도 모퉁이에서 기다렸다가 붙으면 활을 못 써."}
+note_abyss_hierarch: {type: monster, mob: abyss_hierarch, author: 교단 이탈자 에델, text: "웃으면 창이 날아와요. 설교 중에 웃는 게 아니라, 창을 던지기 전에 웃는 거예요. 시종들부터 치우세요. 신성으로요."}
+note_tendril_mass: {type: monster, mob: tendril_mass, author: 늙은 광부 그렌, text: "촉수마다 보는 쪽이 달라. 그러니 등 뒤가 없어. 붙잡히면 신성한 걸로 끊어. 공허는 거의 안 먹혀."}
+note_devourer_amur: {type: monster, mob: devourer_amur, author: 늙은 광부 그렌, text: "바닥이 움직인다고 했잖아. 이놈 등이었어. 신성한 게 제일 잘 들어. 쓰러뜨리면 광부들 이름 좀 불러 줘. 우린 다 못 외워."}
+note_hush_zealot: {type: monster, mob: hush_zealot, author: 교단 이탈자 에델, text: "손가락을 입술에 대는 건 경고예요. 두 번째엔 도끼가 와요. 신성 계열이 잘 들어요. 광신은 금방 지쳐요. 오래 버티세요."}
+note_hush_cantor: {type: monster, mob: hush_cantor, author: 춤선생 하늬, text: "입 벌리고 소리 안 나는 노래, 그게 제일 무서워요. 박자를 뺏기거든요. 노래 시작하면 바로 끊어요. 한 박도 주지 마세요."}
+note_bell_ember: {type: monster, mob: bell_ember, author: 파편 밀수꾼 루포, text: "이건 팔면 돈 되는데 못 만져. 냉기로 식히면 잠깐 잡을 수 있어. 잠깐이야. 손바닥 하나 날려 먹은 놈 내가 알아."}
+note_hush_executioner: {type: monster, mob: hush_executioner, author: 종지기 기사 세엘, text: "형 집행 전에 침묵을 1분 지킨다. 실제로는 그보다 짧다. 그 사이에 쳐라. 신성 계열로."}
+note_belfry_gargoyle: {type: monster, mob: belfry_gargoyle, author: 파편 밀수꾼 루포, text: "처마에 앉아 있을 땐 그냥 돌이야. 돌이라 칼이 잘 안 들어. 망치 같은 걸로 때려. 그리고 날개 펴면 숙여."}
+note_hush_crossbowman: {type: monster, mob: hush_crossbowman, author: 종지기 기사 세엘, text: "일제 사격 전에 손을 든다. 손 들면 엄폐. 볼트에 감긴 종이는 비어 있다. 처음엔 다들 펼쳐 본다."}
+note_hush_echo: {type: monster, mob: hush_echo, author: 교단 이탈자 에델, text: "가까이 가면 무슨 말을 하려는 것 같아요. 기다리지 마세요. 안 해요. 신성으로 흩으세요."}
+note_hush_vanguard: {type: monster, mob: hush_vanguard, author: 종지기 기사 세엘, text: "우리 쪽 기사였다. 돌격 자세도 우리 것이다. 맹세를 외우기 시작하면 단단해진다. 외우기 전에 쓰러뜨려라."}
+note_grand_cantor: {type: monster, mob: grand_cantor, author: 춤선생 하늬, text: "지휘봉 올라가면 합창이 와요. 내려가면 조용해지고요. 올라갈 때 끊어요. 춤도 그래요. 올라가는 박이 제일 약해요."}
+note_archbishop_serban: {type: monster, mob: archbishop_serban, author: 종지기 기사 세엘, text: "군종 사제였다는 소문은 사실이다. 내가 고해를 한 적도 있다. 신성으로 쳐라. 그 사람한테 그게 제일 아플 거다."}
+note_herald_of_silence: {type: monster, mob: herald_of_silence, author: 의뢰 게시판 관리인 누리, text: "혼자 가지 마세요. 꼭요. 신성 쪽이 잘 든대요. 공허는 반쯤 튕겨 낸대요. 같이 간 사람 이름은 게시판에 적어 둘게요."}

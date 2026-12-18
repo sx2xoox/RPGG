@@ -380,7 +380,7 @@ def _main(p: Painter):
 
 
 # ====================================================================================== tabs etc.
-NAV6 = {45: "seat", 48: "seat", 49: "seat", 50: "seat", 53: "seat"}
+NAV6 = {45: "seat", 48: "prev", 49: "seat", 50: "next", 53: "seat"}
 
 DIGITS = {
     "1": [".#.", "##.", ".#.", ".#.", "###"],
@@ -557,8 +557,8 @@ def _character(p: Painter):
 # ========================================================================================== skills
 @layout("skills", 6, {**{i: "item" for i in (1, 2, 3, 4, 5, 10, 11, 12, 19)},
                       37: "item", 38: "item", 39: "item", 43: "item",
-                      45: "button:gui/back", 48: "button:gui/arrow_prev", 49: "button:gui/info",
-                      50: "button:gui/arrow_next", 53: "button:gui/info"}, "Skills")
+                      45: "button:gui/back", 49: "button:gui/feature/skills",
+                      50: "button:gui/feature/talents", 53: "button:gui/info"}, "Skills")
 def _skills(p: Painter):
     side_posts(p, (0, 8), 0, 2)
     p.well_tray([r * 9 + c for r in range(3) for c in range(1, 8)], metal="gold")
@@ -576,7 +576,8 @@ def _skills(p: Painter):
     x, y = slot_xy(43)
     p.trim_tray(x - 1, y - 1, x + 18, y + 18, "crystal")
     p.slot(43)
-    p.nav_bar(NAV6)
+    # SkillMenu: 45 back, 49 points / reset, 50 talents, 53 cast settings - one page, so no page seats
+    p.nav_bar({45: "seat", 49: "seat", 50: "seat", 53: "seat"})
 
 
 # ========================================================================================= talents
@@ -736,7 +737,7 @@ def _bank(p: Painter):
     x0, y0, x1, y1 = srect(0, 44)
     for x, y in ((x0 - 2, y0 - 2), (x1 + 2, y0 - 2), (x0 - 2, y1 + 2), (x1 + 2, y1 + 2)):
         p.diamond(x, y, 2, "steel")
-    p.nav_bar({45: "seat", 46: "active", 47: "seat", 48: "seat", 49: "seat", 50: "seat", 51: "seat",
+    p.nav_bar({45: "seat", 46: "active", 47: "seat", 48: "prev", 49: "seat", 50: "next", 51: "seat",
                52: "seat", 53: "seat"})
 
 
@@ -769,7 +770,7 @@ def _mail(p: Painter):
         p.tray(xs - 1, ys - 1, xs + 18 * 5, ys + 18)
         p.slots(range(9 * r + 3, 9 * r + 8))
         p.seat_slot(9 * r + 8)
-    p.nav_bar({45: "seat", 47: "seat", 48: "seat", 49: "seat", 50: "seat", 53: "seat"})
+    p.nav_bar({45: "seat", 47: "seat", 48: "prev", 49: "seat", 50: "next", 53: "seat"})
 
 
 # ========================================================================== market / codex / achievements
@@ -1069,7 +1070,7 @@ def _settings(p: Painter):
             p.seat_slot(i + 2)
     x, _ = center(4)
     p.groove_v(x, 19, 17 + 18 * 4 - 3)
-    p.nav_bar({36: "seat", 39: "seat", 40: "seat", 41: "seat", 44: "seat"})
+    p.nav_bar({36: "seat", 39: "prev", 40: "seat", 41: "next", 44: "seat"})
 
 
 # ============================================================================================ trade

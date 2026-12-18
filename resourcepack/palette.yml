@@ -9,7 +9,7 @@ core:
   gold:     ["#3d2412", "#6e3f1a", "#a2682a", "#d09a42", "#f2c46d", "#fde9a8"]              # gold.4 = Palette.PRIMARY
   cyan:     ["#0c2433", "#164a5e", "#237c92", "#47b2c8", "#7fd6e8", "#c9f6ff"]              # cyan.4 = Palette.SECONDARY
   vio:      ["#1a0d2b", "#36195a", "#5d3490", "#8f5fd0", "#c89bff", "#eadaff"]              # vio.4  = Palette.ACCENT
-  ui:       ["#2b2722", "#5e594f", "#9a9384", "#ede6d6"]                                    # DARK, DIM, MUTED, TEXT
+  ui:       ["#2b2722", "#736d61", "#9a9384", "#ede6d6"]                                    # DARK, DIM (3.5:1 on ink.1), MUTED, TEXT
   feedback: ["#f0605a", "#f5a84b", "#8be07a", "#7fb8f0"]                                    # ERROR, WARNING, SUCCESS, INFO
   hp:       ["#5e0f1c", "#a3222f", "#e5484d", "#ff9e8f"]                                    # hp.2 = Palette.HP
   mp:       ["#12305e", "#2563b0", "#4aa3f0", "#b0e0ff"]                                    # mp.2 = Palette.MP

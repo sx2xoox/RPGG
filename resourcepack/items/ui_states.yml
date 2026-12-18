@@ -1,0 +1,9 @@
+# UI states of flat GUI icons (tools/pack/rpack/items.py): every item id matching a pattern under `dim`
+# also gets a grey "unavailable" model, picked by custom_model_data strings[0] == "dim"
+# (plugin: gg.resona.ui.menu.IconState.dim). Used for unlearned skills, locked features, etc.
+# No `items:` key here, so the item loader skips this file.
+dim:
+  - "skill/*"
+  - "spec/*"
+  - "gui/spec/*"
+  - "gui/feature/*"

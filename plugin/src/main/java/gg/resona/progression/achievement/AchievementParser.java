@@ -18,7 +18,7 @@ import java.util.Set;
  *   description: 몬스터 <goal>마리 처치
  *   category: combat
  *   criterion: {type: count, activity: kill, where: {rank: "!boss"}}
- *   tiers: [100, 1000, 10000]        # bronze / silver / gold with default points
+ *   tiers: [100, 1000, 10000]        # bronze / silver / gold (two tiers: bronze / silver) with default points
  *   title: hunter                     # optional, granted with the last tier
  * </pre>
  * Tiers may also be full sections: {@code - {goal: 5, medal: gold, points: 30, title: x, broadcast: true}}.
@@ -102,7 +102,7 @@ public final class AchievementParser implements ContentParser<AchievementDef> {
             Medal single = ctx.enumValue(s, "medal", Medal.class, Medal.BRONZE);
             for (int i = 0; i < raw.size(); i++) {
                 long goal = ((Number) raw.get(i)).longValue();
-                Medal medal = raw.size() == 1 ? single : Medal.values()[i + (MAX_TIERS - raw.size())];
+                Medal medal = raw.size() == 1 ? single : Medal.values()[i];
                 boolean last = i == raw.size() - 1;
                 int points = last && s.contains("points") ? ctx.integer(s, "points", medal.defaultPoints()) : medal.defaultPoints();
                 boolean broadcast = last ? ctx.bool(s, "broadcast", medal == Medal.GOLD) : false;

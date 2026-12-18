@@ -118,11 +118,11 @@ public final class ChoiceScreen extends Screen {
         var backLabel = action(Art.blank(backName, backTip), ctx -> back());
         spanRow(backLabel, NAV_ROW, 1, PREV_COL - 1);
         if (pages() > 1) {
-            if (page > 0) set(Grid.slot(NAV_ROW, PREV_COL), toggle(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
+            if (page > 0) set(Grid.slot(NAV_ROW, PREV_COL), pager(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
                 page--;
                 reopen();
             }));
-            if (page + 1 < pages()) set(Grid.slot(NAV_ROW, NEXT_COL), toggle(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
+            if (page + 1 < pages()) set(Grid.slot(NAV_ROW, NEXT_COL), pager(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
                 reopen();
             }));

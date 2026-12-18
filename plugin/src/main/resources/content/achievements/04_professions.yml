@@ -1,0 +1,131 @@
+# RESONA 업적: 생활. 형식: docs/modules/progression.md (Achievements)
+
+prof_mining:
+  name: 채광
+  description: 채광 <goal>레벨 달성
+  category: professions
+  order: 1
+  icon: gui/achievement/mining
+  criterion: {type: max, activity: profession_level, key: mining}
+  tiers: [10, 50, 100]
+  title: t_pick_master
+prof_woodcutting:
+  name: 벌목
+  description: 벌목 <goal>레벨 달성
+  category: professions
+  order: 2
+  icon: gui/achievement/woodcutting
+  criterion: {type: max, activity: profession_level, key: woodcutting}
+  tiers: [10, 50, 100]
+  title: t_axe_master
+prof_herbalism:
+  name: 약초 채집
+  description: 약초 채집 <goal>레벨 달성
+  category: professions
+  order: 3
+  icon: gui/achievement/herbalism
+  criterion: {type: max, activity: profession_level, key: herbalism}
+  tiers: [10, 50, 100]
+  title: t_herb_doctor
+prof_fishing:
+  name: 낚시
+  description: 낚시 <goal>레벨 달성
+  category: professions
+  order: 4
+  icon: gui/achievement/fishing
+  criterion: {type: max, activity: profession_level, key: fishing}
+  tiers: [10, 50, 100]
+  title: t_angler
+prof_smithing:
+  name: 대장 기술
+  description: 대장 기술 <goal>레벨 달성
+  category: professions
+  order: 5
+  icon: gui/achievement/smithing
+  criterion: {type: max, activity: profession_level, key: smithing}
+  tiers: [10, 50, 100]
+  title: t_smith
+prof_alchemy:
+  name: 연금술
+  description: 연금술 <goal>레벨 달성
+  category: professions
+  order: 6
+  icon: gui/achievement/alchemy
+  criterion: {type: max, activity: profession_level, key: alchemy}
+  tiers: [10, 50, 100]
+  title: t_alchemist
+prof_cooking:
+  name: 요리
+  description: 요리 <goal>레벨 달성
+  category: professions
+  order: 7
+  icon: gui/achievement/cooking
+  criterion: {type: max, activity: profession_level, key: cooking}
+  tiers: [10, 50, 100]
+  title: t_head_cook
+prof_jewelcrafting:
+  name: 보석 세공
+  description: 보석 세공 <goal>레벨 달성
+  category: professions
+  order: 8
+  icon: gui/achievement/jewelcrafting
+  criterion: {type: max, activity: profession_level, key: jewelcrafting}
+  tiers: [10, 50, 100]
+  title: t_jeweler
+prof_gathered:
+  name: 한 바구니씩
+  description: 채집물 <goal>회 수확
+  category: professions
+  order: 10
+  icon: gui/achievement/herbalism
+  criterion: {type: count, activity: gather}
+  tiers: [100, 1000, 10000]
+prof_crafted:
+  name: 손으로 만든 것
+  description: 제작 <goal>회
+  category: professions
+  order: 11
+  icon: gui/achievement/smithing
+  criterion: {type: count, activity: craft}
+  tiers: [50, 500, 5000]
+prof_masterwork:
+  name: 걸작
+  description: 걸작 품질 제작 <goal>회
+  category: professions
+  order: 12
+  icon: gui/achievement/smithing
+  criterion: {type: count, activity: craft, where: {quality: ">=4"}}
+  tiers: [1, 25, 250]
+prof_treasure_catch:
+  name: 바닥에서 올라온 상자
+  description: 낚시로 보물 <goal>회 건지기
+  category: professions
+  order: 13
+  icon: gui/achievement/fishing
+  criterion: {type: count, activity: gather, where: {profession: fishing, catch: treasure}}
+  tiers: [1, 20, 100]
+prof_enhance:
+  name: 강화
+  description: 장비 +<goal> 강화 성공
+  category: professions
+  order: 14
+  icon: gui/achievement/forge
+  criterion: {type: max, activity: enhance, where: {success: "true"}}
+  tiers: [5, 10, 15]
+  title: t_fifteen_blows
+prof_gem_combine:
+  name: 보석 합치기
+  description: 보석 합성 <goal>회
+  category: professions
+  order: 15
+  icon: gui/achievement/gem
+  criterion: {type: count, activity: gem_combine}
+  tiers: [1, 25, 200]
+prof_salvage:
+  name: 뜯어 보면 안다
+  description: 장비 분해 <goal>회
+  category: professions
+  order: 16
+  icon: gui/achievement/forge
+  criterion: {type: count, activity: salvage}
+  tiers: [10, 200, 2000]

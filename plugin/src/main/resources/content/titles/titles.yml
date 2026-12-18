@@ -1,0 +1,312 @@
+# RESONA 칭호. 형식: docs/modules/progression.md (Titles)
+# 칭호는 꾸밈 전용이다. 채팅과 이름표 앞에 붙을 뿐 능력치는 없다.
+# name: 팔레트 태그(<c:...>)만 허용, 태그 제외 12자 이내.
+
+# ── 퀘스트 ─────────────────────────────────────────
+fields_roadsweeper:
+  name: "<c:text>길목 청소부"
+  description: 1장 「속삭이는 들판」 완료
+  source: quest
+  order: 10
+mill_regular:
+  name: "<c:text>방앗간 단골"
+  description: 「장화 속 열쇠」 완료
+  source: quest
+  order: 11
+cog_counter:
+  name: "<c:text>톱니 세는 사람"
+  description: 2장 「녹슨 숲」 완료
+  source: quest
+  order: 12
+mirror_breaker:
+  name: "<c:text>거울 깬 사람"
+  description: 3장 「유리 사구」 완료
+  source: quest
+  order: 13
+
+# ── 업적: 전투 ─────────────────────────────────────
+t_ten_thousand:
+  name: "<c:gold>만 마리째"
+  description: 「사냥 장부」 금장
+  source: achievement
+  order: 100
+t_boss_hunter:
+  name: "<c:gold>우두머리 사냥꾼"
+  description: 「우두머리 사냥」 금장
+  source: achievement
+  order: 101
+t_silence_breaker:
+  name: "<c:legendary>침묵을 깬 자"
+  description: 「적막의 전령」 금장
+  source: achievement
+  order: 102
+t_big_game:
+  name: "<c:gold>큰 짐승 전문"
+  description: 「굵은 뼈」 금장
+  source: achievement
+  order: 103
+t_grave_tidier:
+  name: "<c:gold>무덤 정리꾼"
+  description: 「언데드 처치」 금장
+  source: achievement
+  order: 104
+t_gag_cutter:
+  name: "<c:gold>재갈 끊는 손"
+  description: 「교단 처치」 금장
+  source: achievement
+  order: 105
+t_back_up_again:
+  name: "<c:muted>다시 일어난 사람"
+  description: 「넘어진 횟수」 금장
+  source: achievement
+  order: 106
+
+# ── 업적: 탐험 ─────────────────────────────────────
+t_road_person:
+  name: "<c:gold>길 위의 사람"
+  description: 「발 디딘 땅」 금장
+  source: achievement
+  order: 120
+t_landmark_collector:
+  name: "<c:gold>이정표 수집가"
+  description: 「볼거리」 금장
+  source: achievement
+  order: 121
+t_waystone_pilgrim:
+  name: "<c:gold>길돌 순례자"
+  description: 「길돌 손바닥」 금장
+  source: achievement
+  order: 122
+t_storyteller:
+  name: "<c:gold>이야기꾼"
+  description: 「주워들은 이야기」 금장
+  source: achievement
+  order: 123
+
+# ── 업적: 성장 ─────────────────────────────────────
+t_top_of_the_hill:
+  name: "<c:gold>끝까지 오른"
+  description: 「오르막」 금장
+  source: achievement
+  order: 140
+t_star_counter:
+  name: "<c:legendary>별을 다 센 사람"
+  description: 「여덟 번째 백」 달성
+  source: achievement
+  order: 141
+t_six_stars:
+  name: "<c:gold>여섯 별자리"
+  description: 「핵심 성좌」 금장
+  source: achievement
+  order: 142
+t_bounty_regular:
+  name: "<c:gold>현상금 단골"
+  description: 「게시판 단골」 금장
+  source: achievement
+  order: 143
+t_achiever:
+  name: "<c:gold>업적 사냥꾼"
+  description: 「업적 점수」 금장
+  source: achievement
+  order: 144
+
+# ── 업적: 생활 ─────────────────────────────────────
+t_pick_master:
+  name: "<c:gold>곡괭이 장인"
+  description: 「채광」 금장
+  source: achievement
+  order: 160
+t_axe_master:
+  name: "<c:gold>도끼 장인"
+  description: 「벌목」 금장
+  source: achievement
+  order: 161
+t_herb_doctor:
+  name: "<c:gold>약초 박사"
+  description: 「약초 채집」 금장
+  source: achievement
+  order: 162
+t_angler:
+  name: "<c:gold>강태공"
+  description: 「낚시」 금장
+  source: achievement
+  order: 163
+t_smith:
+  name: "<c:gold>대장장이"
+  description: 「대장 기술」 금장
+  source: achievement
+  order: 164
+t_alchemist:
+  name: "<c:gold>연금 명인"
+  description: 「연금술」 금장
+  source: achievement
+  order: 165
+t_head_cook:
+  name: "<c:gold>주방장"
+  description: 「요리」 금장
+  source: achievement
+  order: 166
+t_jeweler:
+  name: "<c:gold>세공 명인"
+  description: 「보석 세공」 금장
+  source: achievement
+  order: 167
+t_fifteen_blows:
+  name: "<c:legendary>열다섯 번 두드린"
+  description: 「강화」 금장
+  source: achievement
+  order: 168
+
+# ── 업적: 경제 ─────────────────────────────────────
+t_vault_keeper:
+  name: "<c:gold>금고지기"
+  description: 「두둑한 주머니」 금장
+  source: achievement
+  order: 180
+t_big_spender:
+  name: "<c:gold>큰손"
+  description: 「번 돈」 금장
+  source: achievement
+  order: 181
+
+# ── 업적: 교류 ─────────────────────────────────────
+t_wide_feet:
+  name: "<c:gold>발 넓은 사람"
+  description: 「친구 목록」 금장
+  source: achievement
+  order: 200
+t_good_listener:
+  name: "<c:gold>말벗"
+  description: 「들어 주는 사람」 금장
+  source: achievement
+  order: 201
+
+# ── 균열 ──────────────────────────────────────────
+t_rift_edge:
+  name: "<c:void>균열 끝자락"
+  description: 「균열 깊이」 금장
+  source: rift
+  order: 220
+t_rift_regular:
+  name: "<c:void>균열 단골"
+  description: 「균열 정리」 금장
+  source: rift
+  order: 221
+t_walks_alone:
+  name: "<c:void>혼자 걷는 사람"
+  description: 「혼자서」 금장
+  source: rift
+  order: 222
+t_quick_hands:
+  name: "<c:void>빠른 손"
+  description: 「짧은 균열」 금장
+  source: rift
+  order: 223
+
+# ── 도감 ──────────────────────────────────────────
+t_codex_doctor:
+  name: "<c:secondary>도감 박사"
+  description: 「몬스터 도감」 금장
+  source: codex
+  order: 240
+t_careful_eye:
+  name: "<c:secondary>꼼꼼한 관찰자"
+  description: 「한 장도 빠짐없이」 금장
+  source: codex
+  order: 241
+t_hoarder:
+  name: "<c:secondary>수집광"
+  description: 「물건 도감」 금장
+  source: codex
+  order: 242
+t_legend_keeper:
+  name: "<c:legendary>전설 수집가"
+  description: 「주황빛」 금장
+  source: codex
+  order: 243
+
+# ── 숨은 업적 ──────────────────────────────────────
+t_rat_catcher:
+  name: "<c:muted>쥐잡이"
+  description: 숨은 업적
+  source: achievement
+  order: 300
+  hidden: true
+t_blame_the_hammer:
+  name: "<c:muted>망치 탓"
+  description: 숨은 업적
+  source: achievement
+  order: 301
+  hidden: true
+t_off_the_map:
+  name: "<c:muted>지도 밖"
+  description: 숨은 업적
+  source: achievement
+  order: 302
+  hidden: true
+t_boot_angler:
+  name: "<c:muted>장화 낚시꾼"
+  description: 숨은 업적
+  source: achievement
+  order: 303
+  hidden: true
+t_lighthouse_regular:
+  name: "<c:muted>등대 단골"
+  description: 숨은 업적
+  source: achievement
+  order: 304
+  hidden: true
+
+# ── 평판 ──────────────────────────────────────────
+bw_friend:
+  name: "<c:secondary>종지기의 벗"
+  description: 종지기 기사단 평판 5단계
+  source: reputation
+  order: 400
+bw_honorary:
+  name: "<c:primary>명예 종지기"
+  description: 종지기 기사단 평판 8단계
+  source: reputation
+  order: 401
+gc_client:
+  name: "<c:secondary>상회 거래처"
+  description: 유리 상회 평판 5단계
+  source: reputation
+  order: 410
+gc_shareholder:
+  name: "<c:primary>유리 상회 주주"
+  description: 유리 상회 평판 8단계
+  source: reputation
+  order: 411
+wb_companion:
+  name: "<c:secondary>들꽃 길동무"
+  description: 들꽃 순례단 평판 5단계
+  source: reputation
+  order: 420
+wb_elder:
+  name: "<c:primary>순례단 원로"
+  description: 들꽃 순례단 평판 8단계
+  source: reputation
+  order: 421
+
+# ── 시즌 ──────────────────────────────────────────
+s1_frost_walker:
+  name: "<c:frost>서리 밟은 사람"
+  description: 첫서리 시즌 30단계
+  source: season
+  order: 500
+s1_finisher:
+  name: "<c:accent>첫서리 완주"
+  description: 첫서리 시즌 50단계
+  source: season
+  order: 501
+s2_thaw_morning:
+  name: "<c:success>얼음 깬 아침"
+  description: 해빙 시즌 30단계
+  source: season
+  order: 510
+s2_finisher:
+  name: "<c:accent>해빙 완주"
+  description: 해빙 시즌 50단계
+  source: season
+  order: 511

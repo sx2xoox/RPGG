@@ -1,0 +1,85 @@
+# RESONA 업적: 경제. 형식: docs/modules/progression.md (Achievements)
+# 환불(":refund")과 우편 수령은 번 돈으로 치지 않는다.
+
+econ_earned:
+  name: 번 돈
+  description: 골드 <goal> 획득
+  category: economy
+  order: 1
+  icon: gui/achievement/gold
+  criterion: {type: count, activity: currency_earn, key: gold, sum: true, where: {reason: ["!*:refund", "!mail"]}}
+  tiers: [10000, 1000000, 50000000]
+  title: t_big_spender
+econ_spent:
+  name: 쓴 돈
+  description: 골드 <goal> 사용
+  category: economy
+  order: 2
+  icon: gui/achievement/gold
+  criterion: {type: count, activity: currency_spend, key: gold, sum: true}
+  tiers: [10000, 1000000, 50000000]
+econ_purse:
+  name: 두둑한 주머니
+  description: 골드 <goal> 보유
+  category: economy
+  order: 3
+  icon: gui/achievement/gold
+  criterion: {type: state, metric: gold}
+  tiers: [100000, 1000000, 10000000]
+  title: t_vault_keeper
+econ_shop_buy:
+  name: 단골 가게
+  description: 상점에서 물건 <goal>개 구매
+  category: economy
+  order: 10
+  icon: gui/achievement/shop
+  criterion: {type: count, activity: shop_buy, sum: true}
+  tiers: [10, 200, 2000]
+econ_shop_sell:
+  name: 내다 팔기
+  description: 상점에 물건 <goal>개 판매
+  category: economy
+  order: 11
+  icon: gui/achievement/shop
+  criterion: {type: count, activity: shop_sell, sum: true}
+  tiers: [50, 1000, 10000]
+econ_market_buy:
+  name: 거래소 손님
+  description: 거래소 구매 <goal>회
+  category: economy
+  order: 12
+  icon: gui/achievement/market
+  criterion: {type: count, activity: market_buy}
+  tiers: [1, 25, 250]
+econ_bounty_tokens:
+  name: 현상 증표
+  description: 현상 증표 <goal>개 획득
+  category: economy
+  order: 20
+  icon: gui/achievement/bounty
+  criterion: {type: count, activity: currency_earn, key: bounty_token, sum: true, where: {reason: ["!*:refund", "!mail"]}}
+  tiers: [10, 200, 2000]
+econ_rift_crystals:
+  name: 균열 결정
+  description: 균열 결정 <goal>개 획득
+  category: economy
+  order: 21
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: currency_earn, key: rift_crystal, sum: true, where: {reason: ["!*:refund", "!mail"]}}
+  tiers: [100, 2000, 20000]
+econ_shards:
+  name: 조각 모으기
+  description: 공명 조각 <goal>개 획득
+  category: economy
+  order: 22
+  icon: gui/achievement/shard
+  criterion: {type: count, activity: currency_earn, key: shard, sum: true, where: {reason: ["!*:refund", "!mail"]}}
+  tiers: [100, 2000, 20000]
+econ_waystone_fares:
+  name: 길삯
+  description: 길돌 이동에 골드 <goal> 사용
+  category: economy
+  order: 30
+  icon: gui/achievement/waystone
+  criterion: {type: count, activity: currency_spend, key: gold, sum: true, where: {reason: "waystone:*"}}
+  tiers: [1000, 50000, 500000]

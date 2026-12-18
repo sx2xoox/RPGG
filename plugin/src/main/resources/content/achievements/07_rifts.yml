@@ -1,0 +1,121 @@
+# RESONA 업적: 균열. 형식: docs/modules/progression.md (Achievements)
+# 균열 순위표는 rift 모듈 내부 기록이라 칭호는 단계 업적으로 준다.
+
+rift_cleared:
+  name: 균열 정리
+  description: 균열 <goal>회 정리
+  category: rifts
+  order: 1
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear}
+  tiers: [1, 100, 1000]
+  title: t_rift_regular
+rift_depth:
+  name: 균열 깊이
+  description: <goal>단계 균열 정리
+  category: rifts
+  order: 2
+  icon: gui/achievement/rift
+  criterion: {type: max, activity: dungeon_clear}
+  tiers: [10, 30, 60]
+  title: t_rift_edge
+rift_depth_100:
+  name: 바닥 확인
+  description: <goal>단계 균열 정리
+  category: rifts
+  order: 3
+  icon: gui/achievement/rift
+  criterion: {type: max, activity: dungeon_clear}
+  tiers: [100]
+  medal: gold
+  points: 50
+rift_in_time:
+  name: 제시간에
+  description: 제한 시간 안에 균열 <goal>회 정리
+  category: rifts
+  order: 4
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, where: {timed: "true"}}
+  tiers: [1, 50, 500]
+rift_alone:
+  name: 혼자서
+  description: 혼자 <goal>단계 균열 정리
+  category: rifts
+  order: 5
+  icon: gui/achievement/rift
+  criterion: {type: max, activity: dungeon_clear, where: {party_size: "1"}}
+  tiers: [10, 25, 50]
+  title: t_walks_alone
+rift_quick:
+  name: 짧은 균열
+  description: 10단계 이상 균열 5분 안에 <goal>회 정리
+  category: rifts
+  order: 6
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, where: {time_seconds: "<=300", tier: ">=10"}}
+  tiers: [1, 25, 100]
+  title: t_quick_hands
+rift_all_themes:
+  name: 일곱 개의 문
+  description: 서로 다른 균열 <goal>종 정리
+  category: rifts
+  order: 7
+  icon: gui/achievement/rift
+  criterion: {type: distinct, activity: dungeon_clear}
+  tiers: [3, 7]
+rift_meadow_ruins:
+  name: 들녘 폐허
+  description: 들녘 폐허 균열 <goal>회 정리
+  category: rifts
+  order: 10
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: meadow_ruins}
+  tiers: [1, 50]
+rift_rusted_grove:
+  name: 녹슨 제재소
+  description: 녹슨 제재소 균열 <goal>회 정리
+  category: rifts
+  order: 11
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: rusted_grove}
+  tiers: [1, 50]
+rift_glass_halls:
+  name: 유리 회랑
+  description: 유리 회랑 균열 <goal>회 정리
+  category: rifts
+  order: 12
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: glass_halls}
+  tiers: [1, 50]
+rift_frozen_crypt:
+  name: 얼음 묘실
+  description: 얼음 묘실 균열 <goal>회 정리
+  category: rifts
+  order: 13
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: frozen_crypt}
+  tiers: [1, 50]
+rift_ash_marsh:
+  name: 가라앉은 수문
+  description: 가라앉은 수문 균열 <goal>회 정리
+  category: rifts
+  order: 14
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: ash_marsh}
+  tiers: [1, 50]
+rift_void_cathedral:
+  name: 공허 성당
+  description: 공허 성당 균열 <goal>회 정리
+  category: rifts
+  order: 15
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: void_cathedral}
+  tiers: [1, 50]
+rift_belfry:
+  name: 종루 지하
+  description: 종루 지하 균열 <goal>회 정리
+  category: rifts
+  order: 16
+  icon: gui/achievement/rift
+  criterion: {type: count, activity: dungeon_clear, key: belfry}
+  tiers: [1, 50]

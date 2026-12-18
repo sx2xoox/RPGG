@@ -149,6 +149,13 @@ def generate(ctx):
     fg_xp = notch_fill(fill(pal, FILLS["xp"], segments=10))
     ctx.put_png(f"{SPR}/hud/experience_bar_background.png", bg_xp)
     ctx.put_png(f"{SPR}/hud/experience_bar_progress.png", fg_xp)
+    # 26.4 swaps the XP bar for the locator bar when waypoints (other players) are in range; the level number is
+    # still drawn over it, so it gets the same notched trough (unsegmented: the waypoint dots carry the info).
+    # Dots and arrows stay vanilla: they are white masks the client tints per waypoint colour.
+    # full-width 182x5 art; nine-slice with the vanilla borders so a different draw width still keeps the caps
+    ctx.put_png(f"{SPR}/hud/locator_bar_background.png", notch_trough(trough(pal, segments=0), pal),
+                {"gui": {"scaling": {"type": "nine_slice", "width": 182, "height": 5,
+                                     "border": {"left": 5, "right": 5, "top": 1, "bottom": 1}}}})
     ctx.add_preview("vanilla_hud", "experience_bar", bg_xp, progress=fg_xp)
 
     plain = trough(pal)

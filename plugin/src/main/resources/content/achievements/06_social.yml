@@ -1,0 +1,60 @@
+# RESONA 업적: 교류. 형식: docs/modules/progression.md (Achievements)
+
+social_guild:
+  name: 소속
+  description: 길드 가입
+  category: social
+  order: 1
+  icon: gui/achievement/guild
+  criterion: {type: state, metric: guild}
+  tiers: [1]
+social_party:
+  name: 같이 가요
+  description: <goal>명 파티 구성
+  category: social
+  order: 2
+  icon: gui/achievement/party
+  criterion: {type: state, metric: party_size}
+  tiers: [2, 5]
+social_friends:
+  name: 친구 목록
+  description: 친구 <goal>명
+  category: social
+  order: 3
+  icon: gui/achievement/friends
+  criterion: {type: state, metric: friends}
+  tiers: [1, 10, 30]
+  title: t_wide_feet
+social_listener:
+  name: 들어 주는 사람
+  description: 서로 다른 주민 <goal>명과 대화
+  category: social
+  order: 4
+  icon: gui/achievement/talk
+  criterion: {type: distinct, activity: talk}
+  tiers: [10, 20, 30]
+  title: t_good_listener
+social_chatter:
+  name: 수다
+  description: 주민과 대화 <goal>회
+  category: social
+  order: 5
+  icon: gui/achievement/talk
+  criterion: {type: count, activity: talk}
+  tiers: [50, 500, 3000]
+social_rift_party:
+  name: 넷이서 한 균열
+  description: 4인 이상 파티로 균열 <goal>회 정리
+  category: social
+  order: 6
+  icon: gui/achievement/party
+  criterion: {type: count, activity: dungeon_clear, where: {party_size: ">=4"}}
+  tiers: [1, 25, 200]
+social_deep_party:
+  name: 함께 깊이
+  description: 파티로 20단계 이상 균열 <goal>회 정리
+  category: social
+  order: 7
+  icon: gui/achievement/party
+  criterion: {type: count, activity: dungeon_clear, where: {party_size: ">=2", tier: ">=20"}}
+  tiers: [1, 50]

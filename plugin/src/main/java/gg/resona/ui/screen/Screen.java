@@ -174,6 +174,29 @@ public abstract class Screen extends Menu {
         });
     }
 
+    /**
+     * A page arrow / "continue" button: like {@link #toggle} but answers with a page-turn sound instead of
+     * the generic button click, so paging feels different from choosing.
+     */
+    protected final Button pager(ItemStack icon, Consumer<ClickContext> handler) {
+        return Button.silent(icon, ctx -> {
+            if (!pass(ctx)) return;
+            sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
+            handler.accept(ctx);
+        });
+    }
+
+    /**
+     * An unavailable control (disabled plate, locked slot, current choice): shows its tooltip (which should
+     * say why) and answers a click with a low "denied" note instead of the generic click, so the player
+     * hears that the click arrived but nothing can happen.
+     */
+    protected final Button disabled(ItemStack icon) {
+        return Button.silent(icon, ctx -> {
+            if (pass(ctx)) sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, 0.7f);
+        });
+    }
+
     /** Puts the same button on several slots (wide plates / option bars). */
     protected final void span(Button b, int... slots) {
         for (int s : slots) set(s, b);

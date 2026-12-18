@@ -904,9 +904,9 @@ def training_dummy(sk):
         for f in ("front", "right", "left", "back"):
             for x in range(4):
                 for y in range(12):
-                    # vertical grain: lit centre line, darker edges, one knot
+                    # vertical grain: lit centre line, darker edges, one knot on the outer side
                     t = 2 + (1 if x == 1 else 0) - (1 if x == 3 else 0)
-                    if f == "front" and (x, y) in ((2, 4), (2, 5)):
+                    if leg == "rleg" and f == "right" and (x, y) == (2, 6):
                         t = 0
                     sk.fset(leg, f, x, y, sk.cell("wood", t, "post", True))
         sk.cap(leg, "top", sk.cell("wood", 1, "post", True))

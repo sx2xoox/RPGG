@@ -1,0 +1,159 @@
+package gg.resona.tutorial.runtime;
+
+import gg.resona.ResonaPlugin;
+import gg.resona.core.text.Messages;
+import gg.resona.core.util.Keys;
+import gg.resona.hud.HudService;
+import gg.resona.tutorial.TutorialConfig;
+import gg.resona.zone.ZoneService;
+import io.papermc.paper.entity.LookAnchor;
+import net.kyori.adventure.sound.Sound;
+import net.kyori.adventure.title.Title;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.time.Duration;
+import java.util.List;
+
+/**
+ * The intro: three titled scenes with a fixed, slowly panning camera. The player stays where they are (no spectator
+ * mode, no teleport): walking and jumping are frozen with transient attribute modifiers, which the client never
+ * saves, so a crash or disconnect leaves nothing behind. Sneaking skips the rest.
+ */
+final class Cinematic {
+
+    static final NamespacedKey FREEZE_SPEED = Keys.of("tutorial_freeze_speed");
+    static final NamespacedKey FREEZE_JUMP = Keys.of("tutorial_freeze_jump");
+    private static final String SUPPRESS = "tutorial_intro";
+
+    interface Done {
+        void finished(Player player, boolean skipped);
+    }
+
+    private final ResonaPlugin plugin;
+    private final Player player;
+    private final List<TutorialConfig.Scene> scenes;
+    private final ZoneService zones;
+    private final HudService hud;
+    private final int minTicksBeforeSkip;
+    private final Done done;
+    private BukkitTask task;
+    private int scene = -1;
+    private int sceneTick;
+    private int totalTick;
+    private Location from;
+    private Location to;
+    private boolean over;
+
+    Cinematic(ResonaPlugin plugin, Player player, List<TutorialConfig.Scene> scenes, ZoneService zones, HudService hud,
+              int minTicksBeforeSkip, Done done) {
+        this.plugin = plugin;
+        this.player = player;
+        this.scenes = scenes;
+        this.zones = zones;
+        this.hud = hud;
+        this.minTicksBeforeSkip = minTicksBeforeSkip;
+        this.done = done;
+    }
+
+    void start() {
+        freeze(player, true);
+        if (hud != null) hud.suppress(player, SUPPRESS, true);
+        nextScene();
+        task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
+    }
+
+    boolean running() {
+        return !over;
+    }
+
+    /** Sneak: skips the remaining scenes (ignored during the first moments so a held sneak key does not skip). */
+    boolean trySkip() {
+        if (over || totalTick < minTicksBeforeSkip) return false;
+        end(true, true);
+        return true;
+    }
+
+    /** Ends without the callback (character unload, plugin disable). */
+    void abort() {
+        if (!over) end(false, false);
+    }
+
+    private void tick() {
+        if (over) return;
+        if (!player.isOnline()) {
+            abort();
+            return;
+        }
+        totalTick++;
+        sceneTick++;
+        TutorialConfig.Scene s = scenes.get(scene);
+        if (to != null && (sceneTick & 1) == 0) {
+            double t = Math.min(1.0, sceneTick / (double) Math.max(1, s.ticks() - 10));
+            double e = t * t * (3 - 2 * t);
+            Location a = from == null ? to : from;
+            player.lookAt(a.getX() + (to.getX() - a.getX()) * e, a.getY() + (to.getY() - a.getY()) * e,
+                    a.getZ() + (to.getZ() - a.getZ()) * e, LookAnchor.EYES);
+        }
+        if (sceneTick % 40 == 20 && totalTick >= minTicksBeforeSkip) {
+            player.sendActionBar(Messages.get("tutorial.intro.skip_hint"));
+        }
+        if (sceneTick >= s.ticks()) {
+            if (scene + 1 >= scenes.size()) {
+                end(false, true);
+            } else {
+                nextScene();
+            }
+        }
+    }
+
+    private void nextScene() {
+        scene++;
+        sceneTick = 0;
+        TutorialConfig.Scene s = scenes.get(scene);
+        to = anchor(s.look(), s.lookHeight());
+        from = s.panFrom().isEmpty() ? null : anchor(s.panFrom(), s.lookHeight());
+        int stay = Math.max(20, s.ticks() - 35);
+        player.showTitle(Title.title(Messages.get("tutorial.intro." + s.id() + ".title"),
+                Messages.get("tutorial.intro." + s.id() + ".subtitle"),
+                Title.Times.times(Duration.ofMillis(750), Duration.ofMillis(stay * 50L), Duration.ofMillis(1000))));
+        player.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.MASTER, 0.6f,
+                scene == 0 ? 0.7f : scene == 1 ? 0.85f : 1.0f));
+    }
+
+    private Location anchor(String name, double height) {
+        if (zones == null || name == null || name.isEmpty()) return null;
+        Location l = zones.anchor(name).orElse(null);
+        if (l == null || l.getWorld() != player.getWorld()) return null;
+        return l.clone().add(0, height, 0);
+    }
+
+    private void end(boolean skipped, boolean notify) {
+        over = true;
+        if (task != null) task.cancel();
+        task = null;
+        if (player.isOnline()) {
+            freeze(player, false);
+            player.clearTitle();
+            player.sendActionBar(net.kyori.adventure.text.Component.empty());
+        }
+        if (hud != null) hud.suppress(player, SUPPRESS, false);
+        if (notify) done.finished(player, skipped);
+    }
+
+    /** Adds or removes the transient walk/jump freeze. Removing is safe when nothing is applied. */
+    static void freeze(Player p, boolean on) {
+        AttributeInstance speed = p.getAttribute(Attribute.MOVEMENT_SPEED);
+        AttributeInstance jump = p.getAttribute(Attribute.JUMP_STRENGTH);
+        if (speed != null) speed.removeModifier(FREEZE_SPEED);
+        if (jump != null) jump.removeModifier(FREEZE_JUMP);
+        if (!on) return;
+        if (speed != null) speed.addTransientModifier(new AttributeModifier(FREEZE_SPEED, -1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        if (jump != null) jump.addTransientModifier(new AttributeModifier(FREEZE_JUMP, -1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+    }
+}

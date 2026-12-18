@@ -4,7 +4,7 @@ max_format: 104
 description:
   - ""
   - {text: "RESONA", color: "#F2C46D", bold: true}
-  - {text: " · ", color: "#5E594F"}
+  - {text: " · ", color: "#736D61"}
   - {text: "울림의 세계", color: "#7FD6E8"}
   - {text: "\n", color: "#9A9384"}
   - {text: "공식 리소스팩 — 자동 적용됩니다", color: "#9A9384"}

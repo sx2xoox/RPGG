@@ -26,8 +26,8 @@ from PIL import Image
 
 from .menu_kit import BODY, BODY_DARK, BODY_LIT, BODY_SHADE, GOLD_DIM, GOLD_LIT, GOLD_MID, METAL
 from .menus import bell_emblem
-from .vanilla_stations import Sheet, mask, mk, on256, track
-from .vanilla_widgets import button, nine
+from .vanilla_stations import CHECK18, CROSS18, Sheet, mark, mask, mk, on256, track
+from .vanilla_widgets import button, nine, toast_panel
 
 TEX = "assets/minecraft/textures/gui"
 SPR = TEX + "/sprites"
@@ -680,6 +680,7 @@ ICON_KEYS = {
     "G": "gold.5", "g": "gold.4", "h": "gold.3", "d": "gold.2",
     "R": "hp.3", "r": "hp.2", "q": "hp.1", "Q": "hp.0",
     "s": "steel.2", "S": "steel.1", "k": "ink.4",
+    "C": "cyan.3", "c": "cyan.5",
 }
 
 FRIENDS = [            # 16x16: a friend (the gold heart is stamped over the shoulder, see FRIEND_HEART)
@@ -700,12 +701,12 @@ FRIENDS = [            # 16x16: a friend (the gold heart is stamped over the sho
     "................",
     "................",
 ]
-FRIEND_HEART = [       # stamped at (7, 7): outlined heart, lit left lobe, shaded right/bottom
-    ".oo...oo.",
-    "oGgo.oggo",
-    "oGggoghho",
-    "oggggghho",
-    ".oggghdo.",
+FRIEND_HEART = [       # stamped at (7, 7): outlined heart with 3 px lobes (2 px lobes read as a "V" at 1x)
+    ".ooo.ooo.",
+    "oGggoggho",
+    "oGgggggho",
+    "oggggghdo",
+    ".ogggdho.",
     "..oghdo..",
     "...odo...",
     "....o....",
@@ -780,6 +781,112 @@ def icon(pal, rows, *overlays) -> Image.Image:
     return cv.image()
 
 
+# ============================================================================================ friends / social (26.4)
+# The 26.4 social-interactions and friends screens (pause menu icon buttons) draw friends/* sprites, not
+# social_interactions/background: the window, the list fill, the list separator, the page tabs and the toast.
+def friends_window(pal, w=236, h=34, border=8, body="ink.1") -> Image.Image:
+    """Window frame (nine-slice border 8): ink outline, gold trim, ink band with corner rivets, then a recessed
+    inner edge (shadow top/left, lit lip bottom/right) around the content area."""
+    cv = mk(w, h, pal)
+    cv.rect(0, 0, w - 1, h - 1, "ink.2")
+    cv.bevel_rect(0, 0, w - 1, h - 1, "ink.1", "ink.1")
+    cv.bevel_rect(1, 1, w - 2, h - 2, GOLD_LIT, GOLD_DIM, corner=GOLD_MID)
+    cv.bevel_rect(2, 2, w - 3, h - 3, "ink.3", "ink.1")
+    e = border - 2
+    cv.bevel_rect(e, e, w - 1 - e, h - 1 - e, "ink.0", "ink.3")
+    cv.rect(e + 1, e + 1, w - 2 - e, h - 2 - e, body)
+    for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        cv.a[y, x] = 0
+    for x, y in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)):
+        cv.px(x, y, "ink.1")
+    r = (border - 2) // 2 + 1
+    for x, y in ((r, r), (w - 1 - r, r), (r, h - 1 - r), (w - 1 - r, h - 1 - r)):
+        cv.px(x, y, "gold.3")
+        cv.px(x + 1, y + 1, "gold.1")
+    return cv.image()
+
+
+def friends_tab(pal, state) -> Image.Image:
+    """200x20 page tab. normal / highlighted keep a 3 px border; selected / focused are 1 px border sprites."""
+    cv = mk(200, 20, pal)
+    if state in ("normal", "highlighted"):
+        fill, lit, dim = ("ink.2", "gold.1", "gold.0") if state == "normal" else ("ink.3", GOLD_LIT, GOLD_DIM)
+        cv.rect(0, 0, 199, 19, fill)
+        cv.bevel_rect(0, 0, 199, 19, "ink.1", "ink.1")
+        cv.bevel_rect(1, 1, 198, 18, lit, dim)
+        cv.bevel_rect(2, 2, 197, 17, "ink.4" if state == "highlighted" else "ink.3", "ink.1")
+    else:
+        edge = "gold.4" if state == "selected" else "gold.5"
+        cv.rect(0, 0, 199, 19, "ink.1" if state == "selected" else "ink.3")
+        cv.bevel_rect(0, 0, 199, 19, edge, "gold.2" if state == "selected" else "gold.3")
+    return cv.image()
+
+
+def flat_tile(pal, ref) -> Image.Image:
+    cv = mk(16, 16, pal)
+    cv.rect(0, 0, 15, 15, ref)
+    return cv.image()
+
+
+PROFILE = [            # 16x16 parchment bust (friend list entries, search field)
+    "................",
+    "......oooo......",
+    ".....o5544o.....",
+    "....o554443o....",
+    "....o544443o....",
+    "....o444433o....",
+    ".....o4333o.....",
+    "....oooooooo....",
+    "...o55444443o...",
+    "..o5544444433o..",
+    "..o5444444332o..",
+    "..o4444443322o..",
+    "..oooooooooooo..",
+    "................",
+    "................",
+    "................",
+]
+PRESENCE_DOT = [".oo.", "ocCo", "oCCo", ".oo."]   # resonance-cyan "online" gem, stamped at (11, 10)
+
+LETTER = [             # 15x15 sealed letter with a red wax seal (send friend request)
+    "...............",
+    "...............",
+    "ooooooooooooooo",
+    "o5o444444444o3o",
+    "o45o4444444o33o",
+    "o445o44444o333o",
+    "o4445o444o3333o",
+    "o44445oRo33332o",
+    "o4444oRrqo3322o",
+    "o44444oqo33322o",
+    "o4444433333222o",
+    "o3333333332222o",
+    "ooooooooooooooo",
+    "...............",
+    "...............",
+]
+
+
+def cancel_icon(pal) -> Image.Image:
+    """16x16 red ring with a bar (withdraw a friend request): hp-ramp metal with top-left light."""
+    cv = mk(16, 16, pal)
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    ring = (d <= 6.3) & (d >= 4.3)
+    bar = (np.abs((xx - 7.5) - (yy - 7.5)) <= 1.0) & (d < 5.0)
+    m = ring | bar
+    pad = np.pad(m, 1)
+    near = pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:]
+    for y, x in zip(*np.nonzero(near & ~m)):
+        cv.px(x, y, "ink.1")
+    from .draw import bevel_tones
+    tone = bevel_tones(m)
+    ramp = ("hp.0", "hp.1", "hp.2", "hp.3")
+    for y, x in zip(*np.nonzero(m)):
+        cv.px(x, y, ramp[tone[y, x]])
+    return cv.image()
+
+
 # ============================================================================================ generate
 def generate(ctx):
     pal = ctx.palette
@@ -832,7 +939,7 @@ def generate(ctx):
     # menu chrome
     # veil strength: white widget/screen titles (#FFFFFF, shadowed) must stay legible over a noon sky
     put(f"{TEX}/menu_background.png", lattice_tile(pal, "ink.0", 205, "ink.2"))
-    put(f"{TEX}/inworld_menu_background.png", lattice_tile(pal, "ink.0", 175, "ink.2"))
+    put(f"{TEX}/inworld_menu_background.png", lattice_tile(pal, "ink.0", 175, "ink.1", stud="gold.0"))
     put(f"{TEX}/menu_list_background.png", plain_tile(pal, "ink.1", 170))
     put(f"{TEX}/inworld_menu_list_background.png", plain_tile(pal, "ink.1", 150))
     for pre in ("", "inworld_"):
@@ -845,6 +952,23 @@ def generate(ctx):
     put(f"{SPR}/widget/cross_button.png", cross_button(pal, False))
     put(f"{SPR}/widget/cross_button_highlighted.png", cross_button(pal, True))
     put(f"{SPR}/friends/friends.png", icon(pal, FRIENDS, (FRIEND_HEART, 7, 7)))
+    put(f"{SPR}/friends/background.png", friends_window(pal), nine(236, 34, 8))
+    put(f"{SPR}/friends/background_dark.png", friends_window(pal, border=6, body="ink.0"), nine(236, 34, 6))
+    put(f"{SPR}/friends/background_light.png", flat_tile(pal, "ink.2"))
+    put(f"{SPR}/friends/list_separator_top.png", separator(pal, True))
+    for st, suf, b in (("normal", "", 3), ("highlighted", "_highlighted", 3), ("selected", "_selected", 1),
+                       ("focused", "_focused", 1)):
+        put(f"{SPR}/friends/tab{suf}.png", friends_tab(pal, st), nine(200, 20, b))
+    put(f"{SPR}/friends/toast_background.png", toast_panel(pal, 160, 32).image(), nine(160, 32, 4))
+    put(f"{SPR}/friends/profile.png", icon(pal, PROFILE))
+    put(f"{SPR}/friends/profile_highlighted.png", icon(pal, [r.replace("o", "h") for r in PROFILE]))
+    put(f"{SPR}/friends/sort_presence.png", icon(pal, PROFILE, (PRESENCE_DOT, 11, 10)))
+    put(f"{SPR}/friends/send_request.png", icon(pal, LETTER))
+    put(f"{SPR}/friends/cancel.png", cancel_icon(pal))
+    put(f"{SPR}/friends/accept.png", mark(pal, CHECK18, ["xp.0", "xp.1", "xp.2", "xp.3"]))
+    put(f"{SPR}/friends/accept_highlighted.png", mark(pal, CHECK18, ["xp.1", "xp.2", "xp.3", "parch.5"]))
+    put(f"{SPR}/friends/reject.png", mark(pal, CROSS18, ["hp.0", "hp.1", "hp.2", "hp.3"]))
+    put(f"{SPR}/friends/reject_highlighted.png", mark(pal, CROSS18, ["hp.1", "hp.2", "hp.3", "parch.5"]))
     put(f"{SPR}/pause_menu/other_players.png", icon(pal, OTHERS))
     put(f"{SPR}/pause_menu/bug.png", icon(pal, BUG))
     put(f"{SPR}/pause_menu/feedback.png", icon(pal, FEEDBACK))

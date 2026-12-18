@@ -440,22 +440,20 @@ def offhand(pal, left: bool) -> Image.Image:
 
 # ============================================================================== small sprites
 def slot_highlight(pal, front: bool) -> Image.Image:
+    """Hover reticle. The client draws both sprites over the container labels (= the whole panel of a
+    plugin screen, whose art and text live in the title), on every hovered slot, empty or not. So there is
+    no fill and no edge line: only four gold corner brackets on the well edge (3..20) with a cyan inner
+    pixel (ART §6 hover = bright gold + cyan). Arms are 4 px, so on a slot row they stay in y 17..20 /
+    31..34 of the row and never touch text centred on the row (glyphs 22..30)."""
     cv = mk(24, 24, pal)
     if not front:
-        cv.rect(4, 4, 19, 19, "gold.4", 46)
         return cv.image()
-    # front: gold corner brackets on the well edge (drawn over the item) + faint top/left line
     for (x, y, dx, dy) in ((3, 3, 1, 1), (20, 3, -1, 1), (3, 20, 1, -1), (20, 20, -1, -1)):
         tone = "gold.5" if (dx, dy) == (1, 1) else ("gold.3" if (dx, dy) == (-1, -1) else "gold.4")
-        for k in range(3):
-            cv.px(x + dx * k, y, tone, 235)
-            cv.px(x, y + dy * k, tone, 235)
-    for x in range(6, 18):
-        cv.px(x, 3, "gold.4", 110)
-        cv.px(x, 20, "gold.3", 90)
-    for y in range(6, 18):
-        cv.px(3, y, "gold.4", 110)
-        cv.px(20, y, "gold.3", 90)
+        for k in range(4):
+            cv.px(x + dx * k, y, tone, 240)
+            cv.px(x, y + dy * k, tone, 240)
+        cv.px(x + dx, y + dy, "cyan.4", 230)
     return cv.image()
 
 

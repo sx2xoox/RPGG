@@ -1,0 +1,67 @@
+# RESONA 튜토리얼 - 루멘 항구 둘러보기(3단계). 형식: docs/modules/tutorial.md §3.1
+# type: talk(npc) | waystone(waystone). order 순서대로 하나씩 안내한다. 없는 NPC·신전은 계획에서 빠진다.
+
+mira:
+  order: 1
+  type: talk
+  npc: mira
+  name: 등대지기 미라
+  objective: 등대 아래 미라와 대화
+  description:
+    - 항구 안내를 맡은 사람. 길을 잃으면 등대를 보고 돌아오면 된다.
+    - 튜토리얼 중에는 미라에게 다음 할 일을 물어볼 수 있다.
+
+garon:
+  order: 2
+  type: talk
+  npc: garon
+  name: 무기상 가론
+  objective: 시장 골목의 무기상 가론과 대화
+  description:
+    - 무기를 사고 판다. 쓸모없는 장비는 여기서 골드로 바꾼다.
+    - 같은 골목에 갑옷, 물약, 잡화 상점이 모여 있다.
+  icon: gui/feature/market
+
+orban:
+  order: 3
+  type: talk
+  npc: orban
+  name: 대장장이 오르반
+  objective: 대장간의 오르반과 대화
+  description:
+    - 장비 강화, 재련, 보석 세공, 분해를 맡는다.
+    - 쓰지 않는 장비는 분해해서 강화 재료로 바꿀 수 있다.
+  icon: gui/feature/forge_enhance
+
+lumen_plaza:
+  order: 4
+  type: waystone
+  waystone: lumen_plaza
+  name: 루멘 광장 신전
+  objective: 광장 신전에 손을 얹어 공명
+  description:
+    - 공명한 신전 사이는 순간 이동으로 오갈 수 있다.
+    - 따로 정하지 않으면 쓰러졌을 때 이 신전에서 깨어난다.
+  icon: gui/feature/waystones
+
+nuri:
+  order: 5
+  type: talk
+  npc: nuri
+  name: 의뢰 게시판 누리
+  objective: 의뢰 게시판의 누리와 대화
+  description:
+    - 일일 의뢰 세 장, 주간 의뢰 세 장이 게시판에 붙는다.
+    - 의뢰를 끝내면 골드, 경험치, 의뢰 증표와 지역 평판을 받는다.
+  icon: gui/quest/daily
+
+cecil:
+  order: 6
+  type: talk
+  npc: cecil
+  name: 은행원 세실
+  objective: 은행의 세실과 대화
+  description:
+    - 캐릭터 보관함과 계정 공유 보관함이 따로 있다.
+    - 공유 보관함에 넣은 물건은 같은 계정의 다른 캐릭터도 꺼낼 수 있다.
+  icon: gui/feature/bank

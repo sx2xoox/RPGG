@@ -1,0 +1,118 @@
+# RESONA 업적: 탐험. 형식: docs/modules/progression.md (Achievements)
+
+explore_ground:
+  name: 발 디딘 땅
+  description: 지역 <goal>곳 방문
+  category: exploration
+  order: 1
+  icon: gui/achievement/exploration
+  criterion: {type: distinct, activity: reach, key: "!poi:*"}
+  tiers: [3, 7, 12]
+  title: t_road_person
+explore_sights:
+  name: 볼거리
+  description: 명소 <goal>곳 발견
+  category: exploration
+  order: 2
+  icon: gui/achievement/exploration
+  criterion: {type: distinct, activity: reach, key: "poi:*"}
+  tiers: [5, 12, 19]
+  title: t_landmark_collector
+explore_waystones:
+  name: 길돌 손바닥
+  description: 길돌 <goal>개 활성화
+  category: exploration
+  order: 3
+  icon: gui/achievement/waystone
+  criterion: {type: distinct, activity: interact, key: "waystone:*"}
+  tiers: [3, 8, 15]
+  title: t_waystone_pilgrim
+explore_hearsay:
+  name: 주워들은 이야기
+  description: 도감 이야기 <goal>편 수집
+  category: exploration
+  order: 4
+  icon: gui/achievement/lore
+  criterion: {type: state, metric: codex_lore}
+  tiers: [5, 12, 22]
+  title: t_storyteller
+explore_fields:
+  name: 바람 부는 쪽
+  description: 속삭이는 들판 도착
+  category: exploration
+  order: 10
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: whispering_fields}
+  tiers: [1]
+explore_rustwood:
+  name: 쇳내 나는 숲
+  description: 녹슨 숲 도착
+  category: exploration
+  order: 11
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: rustwood}
+  tiers: [1]
+explore_dunes:
+  name: 모래에 비친 얼굴
+  description: 유리 사구 도착
+  category: exploration
+  order: 12
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: glass_dunes}
+  tiers: [1]
+explore_tundra:
+  name: 입김이 하얗다
+  description: 침묵의 설원 도착
+  category: exploration
+  order: 13
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: hushed_tundra}
+  tiers: [1]
+explore_mire:
+  name: 장화가 젖었다
+  description: 잿빛 늪 도착
+  category: exploration
+  order: 14
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: ashen_mire}
+  tiers: [1]
+explore_deep:
+  name: 바닥이 안 보인다
+  description: 공허 심연 도착
+  category: exploration
+  order: 15
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: hollow_deep}
+  tiers: [1]
+explore_belfry:
+  name: 무너진 곳에서
+  description: 무너진 종탑 도착
+  category: exploration
+  order: 16
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: fallen_belfry}
+  tiers: [1]
+explore_lighthouse:
+  name: 꺼지지 않는 등
+  description: 루멘 등대 발견
+  category: exploration
+  order: 20
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: "poi:lumen_lighthouse"}
+  tiers: [1]
+explore_grave:
+  name: 마지막 이름
+  description: 마지막 종지기의 무덤 발견
+  category: exploration
+  order: 21
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: "poi:last_bellwarden_grave"}
+  tiers: [1]
+explore_singing_stones:
+  name: 돌이 우는 소리
+  description: 노래하는 선돌 발견
+  category: exploration
+  order: 22
+  icon: gui/achievement/exploration
+  criterion: {type: count, activity: reach, key: "poi:singing_stones"}
+  tiers: [1]

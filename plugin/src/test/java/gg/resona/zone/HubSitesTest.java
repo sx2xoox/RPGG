@@ -76,8 +76,8 @@ class HubSitesTest {
         for (var e : o.cells().entrySet()) {
             String m = e.getValue().material();
             int x = BlockPlan.keyX(e.getKey());
-            if (m.equals("RED_STAINED_GLASS_PANE") && x < 0) red++;
-            if (m.equals("LIME_STAINED_GLASS_PANE") && x > 0) green++;
+            if (m.equals("RED_STAINED_GLASS") && x < 0) red++;
+            if (m.equals("LIME_STAINED_GLASS") && x > 0) green++;
             if (m.equals("SMOKER")) smokers++;
         }
         assertTrue(red >= 4 && green >= 4, "pier lights red " + red + " green " + green);

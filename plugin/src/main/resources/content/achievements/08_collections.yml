@@ -1,0 +1,128 @@
+# RESONA 업적: 수집. 형식: docs/modules/progression.md (Achievements)
+
+coll_monsters:
+  name: 몬스터 도감
+  description: 몬스터 <goal>종 도감 등록
+  category: collections
+  order: 1
+  icon: gui/achievement/codex
+  criterion: {type: state, metric: codex_monsters}
+  tiers: [10, 40, 71]
+  title: t_codex_doctor
+coll_monsters_complete:
+  name: 한 장도 빠짐없이
+  description: 몬스터 <goal>종 도감 완성
+  category: collections
+  order: 2
+  icon: gui/achievement/codex
+  criterion: {type: state, metric: codex_monsters_complete}
+  tiers: [1, 10, 30]
+  title: t_careful_eye
+coll_milestones:
+  name: 관찰 기록
+  description: 몬스터 도감 단계 <goal>개
+  category: collections
+  order: 3
+  icon: gui/achievement/codex
+  criterion: {type: state, metric: codex_monster_tiers}
+  tiers: [25, 100, 200]
+coll_beasts_codex:
+  name: 짐승 기록
+  description: 짐승 도감 단계 <goal>개
+  category: collections
+  order: 4
+  icon: gui/achievement/codex
+  criterion: {type: state, metric: codex_monster_tiers, param: beast}
+  tiers: [18, 54]
+coll_undead_codex:
+  name: 망자 기록
+  description: 언데드 도감 단계 <goal>개
+  category: collections
+  order: 5
+  icon: gui/achievement/codex
+  criterion: {type: state, metric: codex_monster_tiers, param: undead}
+  tiers: [15, 45]
+coll_items:
+  name: 물건 도감
+  description: 물건 <goal>종 발견
+  category: collections
+  order: 10
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items}
+  tiers: [50, 150, 300]
+  title: t_hoarder
+coll_weapons:
+  name: 무기 진열장
+  description: 무기 <goal>종 발견
+  category: collections
+  order: 11
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: weapon}
+  tiers: [10, 30, 60]
+coll_armor:
+  name: 옷장
+  description: 방어구 <goal>종 발견
+  category: collections
+  order: 12
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: armor}
+  tiers: [10, 30, 60]
+coll_accessories:
+  name: 반지 상자
+  description: 장신구 <goal>종 발견
+  category: collections
+  order: 13
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: accessory}
+  tiers: [5, 15, 30]
+coll_gems:
+  name: 보석함
+  description: 보석 <goal>종 발견
+  category: collections
+  order: 14
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: gem}
+  tiers: [5, 15, 30]
+coll_materials:
+  name: 창고 정리
+  description: 재료 <goal>종 발견
+  category: collections
+  order: 15
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: material}
+  tiers: [10, 40, 80]
+coll_consumables:
+  name: 찬장
+  description: 소모품 <goal>종 발견
+  category: collections
+  order: 16
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: consumable}
+  tiers: [5, 20, 40]
+coll_legendary:
+  name: 주황빛
+  description: 전설 장비 <goal>종 획득
+  category: collections
+  order: 20
+  icon: gui/achievement/legendary
+  criterion: {type: distinct, activity: collect, where: {item_rarity: legendary}}
+  tiers: [1, 5, 15]
+  title: t_legend_keeper
+coll_mythic:
+  name: 붉은 빛
+  description: 신화 장비 획득
+  category: collections
+  order: 21
+  icon: gui/achievement/legendary
+  criterion: {type: distinct, activity: collect, where: {item_rarity: mythic}}
+  tiers: [1]
+  medal: gold
+  points: 30
+coll_relics:
+  name: 오래된 물건
+  description: 유물 <goal>종 발견
+  category: collections
+  order: 22
+  icon: gui/achievement/items
+  criterion: {type: state, metric: codex_items, param: relic}
+  tiers: [1, 5, 10]

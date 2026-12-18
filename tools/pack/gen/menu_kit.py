@@ -289,7 +289,10 @@ class Painter(Canvas):
             self.px(xx, yy, "ink.1")
 
     def nav_bar(self, used):
-        """Footer row (the last container row) as a recessed rail with button seats at ``used``."""
+        """Footer row (the last container row) as a recessed rail with button seats at ``used``.
+        Kinds: "seat", "active" (current tab, cyan underline), "prev" / "next" (page seats: a dim chevron is
+        engraved in the seat floor, so a menu with one page shows a readable "no page" state instead of an
+        empty hole; the 16x16 arrow badge covers it when the page exists)."""
         r = self.rows - 1
         y = 17 + 18 * r
         self.rect(4, y, W - 5, y + 17, BODY)
@@ -298,6 +301,23 @@ class Painter(Canvas):
             i = r * 9 + c
             if i in used:
                 self.seat_slot(i, active=used[i] == "active")
+                if used[i] in ("prev", "next"):
+                    self.engraved_chevron(*slot_xy(i), left=used[i] == "prev")
+
+    def engraved_chevron(self, x, y, left):
+        """Dim chevron cut into a seat floor (18x18 seat at x, y): ink.0 cut with an ink.4 lit lower lip
+        (light from the top-left), 4x7 px, centred on the seat floor."""
+        cx, cy = x + 9, y + 8
+        cut = set()
+        for k in range(4):
+            dx = k - 2 if left else 2 - k          # tip at k = 0
+            cut.add((cx + dx - (0 if left else 1), cy - k))
+            cut.add((cx + dx - (0 if left else 1), cy + k))
+        for (px, py) in sorted(cut):
+            self.px(px, py, "ink.0")
+        for (px, py) in sorted(cut):
+            if (px, py + 1) not in cut:
+                self.px(px, py + 1, "ink.4")
 
     def trim_tray(self, x0, y0, x1, y1, metal="gold"):
         """Tray with a metal trim ring outside the recess (needs 2 px of free space around)."""

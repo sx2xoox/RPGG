@@ -12,6 +12,7 @@ brita:
       text: "어서 와. 항구에서 왔지? 칼 찬 걸 보니 그려. …아니면 그냥 지나가는 길이여? 어느 쪽이든 앉아. 서 있으면 다리 아퍼."
       next: greet
     greet:
+      mood: worry
       text: "북쪽 길이 막힌 지 두 달이여. 밀가루 한 포대에 3골드 20. 항구에선 그 두 배를 받는다더구먼."
       extensions: true
       choices:
@@ -39,6 +40,7 @@ brita:
       text: "장부 대신이여. 매듭 하나가 밀 한 포대. 우리 할머니가 글을 몰라서 이렇게 셌거든. 나는 글을 아는데도 이게 더 편혀."
       next: knots2
     knots2:
+      mood: smile
       text: "도적들은 종이 장부를 쓴다더구먼. 글 아는 도적이라니. 세상 참 별일이여."
       next: greet
 
@@ -75,11 +77,13 @@ selma:
       text: "낙타 세 마리로 시작했습니다. 지금은 마흔한 마리입니다. 본점은 그걸 운이라고 적더군요. 운은 장부에 없습니다."
       next: trade2
     trade2:
+      mood: angry
       text: "요즘은 전갈 때문에 대상이 둘에 하나꼴로 늦습니다. 늦은 물건값은 누가 냅니까. 제가 냅니다."
       next: greet
     cecil:
       text: "본점 그분 말씀이십니까. 0.4골드 때문에 규칙을 만드신 분이지요. 존경합니다. 진심입니다. 그분 앞에서는."
       next: cecil2
     cecil2:
+      mood: smile
       text: "…방금 그 말은 장부에 없습니다."
       next: greet

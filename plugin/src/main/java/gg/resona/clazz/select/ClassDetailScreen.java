@@ -201,9 +201,9 @@ final class ClassDetailScreen extends Screen {
         if (all.size() > 1) {
             ClassDef prev = all.get(Math.floorMod(index - 1, all.size()));
             ClassDef next = all.get(Math.floorMod(index + 1, all.size()));
-            set(Grid.slot(NAV_ROW, PREV_COL), toggle(Art.icon("gui/arrow_prev",
+            set(Grid.slot(NAV_ROW, PREV_COL), pager(Art.icon("gui/arrow_prev",
                     Messages.get("clazz.create.detail.prev", Text.ph("class", CharacterScreens.name(prev))), List.of()), ctx -> step(-1)));
-            set(Grid.slot(NAV_ROW, NEXT_COL), toggle(Art.icon("gui/arrow_next",
+            set(Grid.slot(NAV_ROW, NEXT_COL), pager(Art.icon("gui/arrow_next",
                     Messages.get("clazz.create.detail.next", Text.ph("class", CharacterScreens.name(next))), List.of()), ctx -> step(1)));
         }
         Component chooseTip = Messages.get("clazz.create.detail.choose_tip", Text.ph("class", name),
@@ -226,7 +226,6 @@ final class ClassDetailScreen extends Screen {
     private void step(int delta) {
         index += delta;
         weapon = null;
-        sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
         reopen();
     }
 

@@ -19,7 +19,7 @@ public final class Palette {
     // Neutral
     public static final TextColor TEXT = TextColor.color(0xEDE6D6);
     public static final TextColor MUTED = TextColor.color(0x9A9384);
-    public static final TextColor DIM = TextColor.color(0x5E594F);
+    public static final TextColor DIM = TextColor.color(0x736D61);
     public static final TextColor DARK = TextColor.color(0x2B2722);
 
     // Feedback

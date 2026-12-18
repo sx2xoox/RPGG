@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: SkinQA42595
+  username: SkinQA92710
   join: localhost:25573
   game_dir: /home/user/mcclient/skins-game
 server:
@@ -62,6 +62,8 @@ steps:
 - server:
   - gamemode creative {player}
 - wait: 1
+- key: '4'
+- wait: 0.5
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=skin_qa]
@@ -77,18 +79,24 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/nuri",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1}}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/ivan",model:"wide"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_fields"}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/zaha",model:"slim"},equipment:{mainhand:{id:"minecraft:lantern",count:1}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_3m_garon_emi_pio_ben
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -105,22 +113,26 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/nuri",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1}}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/ivan",model:"wide"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_fields"}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/zaha",model:"slim"},equipment:{mainhand:{id:"minecraft:lantern",count:1}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_3m_garon_emi_pio_ben
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_8m
 - server:
   - time set noon
   - gamemode spectator {player}
 - wait: 2
-- chat: /rpgnpc tp garon
+- chat: /rpgnpc tp zaha
 - wait: 4
-- chat: /rpgnpc tp garon
+- chat: /rpgnpc tp zaha
 - wait: 2
 - server:
   - execute as {player} at @s run tp @s ^ ^ ^-1
@@ -128,8 +140,8 @@ steps:
 - wait: 3
 - clear_chat
 - wait: 0.5
-- screenshot: plugin_garon_03
-- chat: /rpgnpc tp garon
+- screenshot: plugin_zaha_03
+- chat: /rpgnpc tp zaha
 - wait: 2
 - server:
   - execute as {player} at @s run tp @s ^ ^ ^-6
@@ -137,19 +149,19 @@ steps:
 - wait: 3
 - clear_chat
 - wait: 0.5
-- screenshot: plugin_garon_08
-- chat: /rpgnpc tp garon
+- screenshot: plugin_zaha_08
+- chat: /rpgnpc tp zaha
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
 - wait: 0.5
-- screenshot: plugin_garon_16
-- chat: /rpgnpc tp emi
+- screenshot: plugin_zaha_16
+- chat: /rpgnpc tp ivan
 - wait: 4
-- chat: /rpgnpc tp emi
+- chat: /rpgnpc tp ivan
 - wait: 2
 - server:
   - execute as {player} at @s run tp @s ^ ^ ^-1
@@ -157,8 +169,8 @@ steps:
 - wait: 3
 - clear_chat
 - wait: 0.5
-- screenshot: plugin_emi_03
-- chat: /rpgnpc tp emi
+- screenshot: plugin_ivan_03
+- chat: /rpgnpc tp ivan
 - wait: 2
 - server:
   - execute as {player} at @s run tp @s ^ ^ ^-6
@@ -166,16 +178,45 @@ steps:
 - wait: 3
 - clear_chat
 - wait: 0.5
-- screenshot: plugin_emi_08
-- chat: /rpgnpc tp emi
+- screenshot: plugin_ivan_08
+- chat: /rpgnpc tp ivan
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
 - wait: 0.5
-- screenshot: plugin_emi_16
+- screenshot: plugin_ivan_16
+- chat: /rpgnpc tp mira
+- wait: 4
+- chat: /rpgnpc tp mira
+- wait: 2
+- server:
+  - execute as {player} at @s run tp @s ^ ^ ^-1
+  - execute as {player} at @s run tp @s ~ ~0 ~ ~ 5
+- wait: 3
+- clear_chat
+- wait: 0.5
+- screenshot: plugin_mira_03
+- chat: /rpgnpc tp mira
+- wait: 2
+- server:
+  - execute as {player} at @s run tp @s ^ ^ ^-6
+  - execute as {player} at @s run tp @s ~ ~2 ~ ~ 14
+- wait: 3
+- clear_chat
+- wait: 0.5
+- screenshot: plugin_mira_08
+- chat: /rpgnpc tp mira
+- wait: 2
+- server:
+  - execute as {player} at @s run tp @s ^ ^ ^-13
+  - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
+- wait: 3
+- clear_chat
+- wait: 0.5
+- screenshot: plugin_mira_16
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=skin_qa]

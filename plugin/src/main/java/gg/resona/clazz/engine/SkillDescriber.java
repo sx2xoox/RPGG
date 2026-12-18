@@ -140,8 +140,14 @@ public final class SkillDescriber {
                 case SkillAction.Cleanse cl -> Messages.item("clazz.desc.cleanse");
                 case SkillAction.Knockback k -> Messages.item(k.pull() ? "clazz.desc.pull" : "clazz.desc.knockback");
                 case SkillAction.Taunt t -> line("clazz.desc.taunt", pair(t.duration().at(r), t.duration().at(n), SEC, next && changes(t.duration(), r, n)));
-                case SkillAction.RestoreMana m -> line("clazz.desc.mana",
-                        Component.text(Formats.integer(m.flat().at(r)) + (m.percent().at(r) > 0 ? " + " + PCT.apply(m.percent().at(r)) : "")));
+                case SkillAction.RestoreMana m -> {
+                    boolean flat = m.flat().at(r) > 0;
+                    boolean pct = m.percent().at(r) > 0;
+                    Component f = pair(m.flat().at(r), m.flat().at(n), v -> Formats.integer(v), next && changes(m.flat(), r, n));
+                    Component p = pair(m.percent().at(r), m.percent().at(n), PCT, next && changes(m.percent(), r, n));
+                    yield flat && pct ? line("clazz.desc.mana_both", f, Text.ph("percent", p))
+                            : pct ? line("clazz.desc.mana_percent", p) : line("clazz.desc.mana", f);
+                }
                 case SkillAction.Zone z -> {
                     Component zl = line(z.trigger() == SkillAction.Zone.Trigger.ENTER ? "clazz.desc.trap" : "clazz.desc.zone",
                             pair(z.duration().at(r), z.duration().at(n), SEC, next && changes(z.duration(), r, n)),

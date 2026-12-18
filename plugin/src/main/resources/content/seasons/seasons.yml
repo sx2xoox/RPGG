@@ -1,0 +1,175 @@
+# RESONA 시즌. 형식: docs/modules/progression.md (Season)
+# 날짜는 서버 시간대(modules/progression.yml season.zone)의 초기화 시각 기준, end 는 그날 초기화 직전까지.
+# 보상은 꾸밈·편의 전용(칭호, 골드, 현상 증표, 물약, 보호 주문서). 능력치 보상은 넣지 않는다.
+
+s1_first_frost:
+  name: 첫서리 시즌
+  description:
+    - 항구에 첫서리가 내린 주. 북쪽 설원 길이 다시 열렸다.
+    - 기사단은 설원 순찰을, 상회는 겨울 물량을 서두른다.
+  start: "2026-11-30"
+  end: "2027-03-01"
+  points_per_tier: 1000
+  weekly_count: 5
+  weekly:
+    - {id: hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 300, points: 600}
+    - {id: big_game, text: "정예 이상 몬스터 <goal>마리 처치", activity: kill, where: {rank: [elite, champion]}, goal: 30, points: 600}
+    - {id: bosses, text: "지역 우두머리 <goal>회 처치", activity: kill, where: {rank: boss}, goal: 3, points: 700}
+    - {id: rifts, text: "균열 <goal>회 정리", activity: dungeon_clear, goal: 5, points: 700}
+    - {id: rifts_timed, text: "제한 시간 안에 균열 <goal>회 정리", activity: dungeon_clear, where: {timed: "true"}, goal: 3, points: 700}
+    - {id: bounties, text: "일일 현상 의뢰 <goal>건 완료", activity: quest_complete, where: {type: daily_bounty}, goal: 5, points: 600}
+    - {id: gather, text: "채집물 <goal>회 수확", activity: gather, goal: 80, points: 500}
+    - {id: craft, text: "제작 <goal>회", activity: craft, goal: 25, points: 500}
+    - {id: fishing, text: "물고기 <goal>마리 낚기", activity: gather, where: {profession: fishing, catch: fish}, goal: 40, points: 500}
+    - {id: enhance, text: "강화 <goal>회 시도", activity: enhance, goal: 10, points: 500}
+    - {id: salvage, text: "장비 <goal>개 분해", activity: salvage, goal: 30, points: 400}
+    - {id: earn, text: "골드 <goal> 벌기", activity: currency_earn, key: gold, sum: true, where: {reason: ["!*:refund", "!mail"]}, goal: 50000, points: 500}
+    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: neighbors, text: "서로 다른 주민 <goal>명과 대화", activity: talk, distinct: true, goal: 8, points: 400}
+    - {id: cultists, text: "침묵교단 신도 <goal>명 처치", activity: kill, where: {mob_category: cultist}, goal: 60, points: 600}
+    - {id: frost_beasts, text: "침묵의 설원 몬스터 <goal>마리 처치", activity: kill, where: {zone: hushed_tundra}, goal: 120, points: 600}
+  seasonal:
+    - {id: s_hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 5000, points: 3000}
+    - {id: s_deep_rifts, text: "20단계 이상 균열 <goal>회 정리", activity: dungeon_clear, where: {tier: ">=20"}, goal: 20, points: 3000}
+    - {id: s_every_boss, text: "서로 다른 지역 우두머리 <goal>종 처치", activity: kill, where: {rank: boss}, distinct: true, goal: 7, points: 3000}
+    - {id: s_crafter, text: "생활 기술 레벨 <goal>회 상승", activity: profession_level, goal: 20, points: 2000}
+    - {id: s_quests, text: "퀘스트 <goal>건 완료", activity: quest_complete, goal: 20, points: 2500}
+    - {id: s_spend, text: "골드 <goal> 사용", activity: currency_spend, key: gold, sum: true, goal: 500000, points: 1500}
+  rewards:
+    - {tier: 1, gold: 1000}
+    - {tier: 2, gold: 1000}
+    - {tier: 3, item: health_potion_rustwood, amount: 5}
+    - {tier: 4, gold: 1500}
+    - {tier: 5, bounty_token: 12}
+    - {tier: 6, item: mana_potion_rustwood, amount: 5}
+    - {tier: 7, gold: 1500}
+    - {tier: 8, gold: 2000}
+    - {tier: 9, item: health_potion_rustwood, amount: 5}
+    - {tier: 10, item: scroll_protection, amount: 1}
+    - {tier: 11, gold: 2000}
+    - {tier: 12, item: mana_potion_dunes, amount: 5}
+    - {tier: 13, gold: 2500}
+    - {tier: 14, gold: 2500}
+    - {tier: 15, bounty_token: 16}
+    - {tier: 16, gold: 3000}
+    - {tier: 17, gold: 3000}
+    - {tier: 18, item: mana_potion_dunes, amount: 5}
+    - {tier: 19, gold: 3000}
+    - {tier: 20, item: scroll_protection, amount: 1}
+    - {tier: 21, item: health_potion_tundra, amount: 5}
+    - {tier: 22, gold: 3500}
+    - {tier: 23, gold: 3500}
+    - {tier: 24, item: mana_potion_tundra, amount: 5}
+    - {tier: 25, bounty_token: 20}
+    - {tier: 26, gold: 4000}
+    - {tier: 27, item: health_potion_tundra, amount: 5}
+    - {tier: 28, gold: 4500}
+    - {tier: 29, gold: 4500}
+    - {tier: 30, title: s1_frost_walker}
+    - {tier: 31, gold: 4500}
+    - {tier: 32, gold: 5000}
+    - {tier: 33, item: health_potion_mire, amount: 5}
+    - {tier: 34, gold: 5000}
+    - {tier: 35, bounty_token: 24}
+    - {tier: 36, item: mana_potion_mire, amount: 5}
+    - {tier: 37, gold: 5500}
+    - {tier: 38, gold: 5500}
+    - {tier: 39, item: health_potion_deep, amount: 5}
+    - {tier: 40, item: scroll_protection, amount: 1}
+    - {tier: 41, gold: 6000}
+    - {tier: 42, item: mana_potion_deep, amount: 5}
+    - {tier: 43, gold: 6000}
+    - {tier: 44, gold: 6500}
+    - {tier: 45, bounty_token: 28}
+    - {tier: 46, gold: 6500}
+    - {tier: 47, gold: 6500}
+    - {tier: 48, item: mana_potion_belfry, amount: 5}
+    - {tier: 49, gold: 7000}
+    - {tier: 50, gold: 250000}
+  finish_title: s1_finisher
+
+s2_thaw:
+  name: 해빙 시즌
+  description:
+    - 늪 얼음이 갈라지는 소리가 들판까지 들린다.
+    - 순례단이 봄 순례를 준비하는 동안 늪 아래 것들도 깨어난다.
+  start: "2027-03-01"
+  end: "2027-06-07"
+  points_per_tier: 1000
+  weekly_count: 5
+  weekly:
+    - {id: hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 300, points: 600}
+    - {id: big_game, text: "정예 이상 몬스터 <goal>마리 처치", activity: kill, where: {rank: [elite, champion]}, goal: 30, points: 600}
+    - {id: bosses, text: "지역 우두머리 <goal>회 처치", activity: kill, where: {rank: boss}, goal: 3, points: 700}
+    - {id: rifts, text: "균열 <goal>회 정리", activity: dungeon_clear, goal: 5, points: 700}
+    - {id: rift_party, text: "파티로 균열 <goal>회 정리", activity: dungeon_clear, where: {party_size: ">=2"}, goal: 3, points: 700}
+    - {id: weekly_bounty, text: "주간 현상 의뢰 완료", activity: quest_complete, where: {type: weekly_bounty}, goal: 1, points: 700}
+    - {id: herbs, text: "약초 <goal>회 채집", activity: gather, where: {profession: herbalism}, goal: 60, points: 500}
+    - {id: ore, text: "광석 <goal>회 채굴", activity: gather, where: {profession: mining}, goal: 60, points: 500}
+    - {id: cook, text: "요리 <goal>회", activity: craft, where: {profession: cooking}, goal: 20, points: 500}
+    - {id: brew, text: "연금 <goal>회", activity: craft, where: {profession: alchemy}, goal: 20, points: 500}
+    - {id: gems, text: "보석 합성 <goal>회", activity: gem_combine, goal: 5, points: 500}
+    - {id: market, text: "거래소 구매 <goal>회", activity: market_buy, goal: 3, points: 400}
+    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: mire, text: "잿빛 늪 몬스터 <goal>마리 처치", activity: kill, where: {zone: ashen_mire}, goal: 120, points: 600}
+    - {id: aberrations, text: "이형 몬스터 <goal>체 처치", activity: kill, where: {mob_category: aberration}, goal: 60, points: 600}
+    - {id: sights, text: "서로 다른 명소 <goal>곳 방문", activity: reach, key: "poi:*", distinct: true, goal: 4, points: 400}
+  seasonal:
+    - {id: s_hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 5000, points: 3000}
+    - {id: s_solo_rifts, text: "혼자서 15단계 이상 균열 <goal>회 정리", activity: dungeon_clear, where: {party_size: "1", tier: ">=15"}, goal: 10, points: 3000}
+    - {id: s_rift_kinds, text: "서로 다른 균열 <goal>종 정리", activity: dungeon_clear, distinct: true, goal: 7, points: 2500}
+    - {id: s_masterwork, text: "걸작 품질 제작 <goal>회", activity: craft, where: {quality: ">=4"}, goal: 5, points: 2500}
+    - {id: s_bounties, text: "현상 의뢰 <goal>건 완료", activity: quest_complete, where: {type: [daily_bounty, weekly_bounty]}, goal: 40, points: 2500}
+    - {id: s_earn, text: "골드 <goal> 벌기", activity: currency_earn, key: gold, sum: true, where: {reason: ["!*:refund", "!mail"]}, goal: 1000000, points: 1500}
+  rewards:
+    - {tier: 1, gold: 1000}
+    - {tier: 2, gold: 1000}
+    - {tier: 3, item: health_potion_dunes, amount: 5}
+    - {tier: 4, gold: 1500}
+    - {tier: 5, bounty_token: 12}
+    - {tier: 6, item: mana_potion_dunes, amount: 5}
+    - {tier: 7, gold: 1500}
+    - {tier: 8, gold: 2000}
+    - {tier: 9, item: health_potion_dunes, amount: 5}
+    - {tier: 10, item: scroll_protection, amount: 1}
+    - {tier: 11, gold: 2000}
+    - {tier: 12, item: mana_potion_tundra, amount: 5}
+    - {tier: 13, gold: 2500}
+    - {tier: 14, gold: 2500}
+    - {tier: 15, bounty_token: 16}
+    - {tier: 16, gold: 3000}
+    - {tier: 17, gold: 3000}
+    - {tier: 18, item: mana_potion_tundra, amount: 5}
+    - {tier: 19, gold: 3000}
+    - {tier: 20, item: scroll_protection, amount: 1}
+    - {tier: 21, item: health_potion_mire, amount: 5}
+    - {tier: 22, gold: 3500}
+    - {tier: 23, gold: 3500}
+    - {tier: 24, item: mana_potion_mire, amount: 5}
+    - {tier: 25, bounty_token: 20}
+    - {tier: 26, gold: 4000}
+    - {tier: 27, item: health_potion_mire, amount: 5}
+    - {tier: 28, gold: 4500}
+    - {tier: 29, gold: 4500}
+    - {tier: 30, title: s2_thaw_morning}
+    - {tier: 31, gold: 4500}
+    - {tier: 32, gold: 5000}
+    - {tier: 33, item: health_potion_deep, amount: 5}
+    - {tier: 34, gold: 5000}
+    - {tier: 35, bounty_token: 24}
+    - {tier: 36, item: mana_potion_deep, amount: 5}
+    - {tier: 37, gold: 5500}
+    - {tier: 38, gold: 5500}
+    - {tier: 39, item: health_potion_belfry, amount: 5}
+    - {tier: 40, item: scroll_protection, amount: 1}
+    - {tier: 41, gold: 6000}
+    - {tier: 42, item: mana_potion_belfry, amount: 5}
+    - {tier: 43, gold: 6000}
+    - {tier: 44, gold: 6500}
+    - {tier: 45, bounty_token: 28}
+    - {tier: 46, gold: 6500}
+    - {tier: 47, gold: 6500}
+    - {tier: 48, item: mana_potion_resonant, amount: 5}
+    - {tier: 49, gold: 7000}
+    - {tier: 50, gold: 250000}
+  finish_title: s2_finisher

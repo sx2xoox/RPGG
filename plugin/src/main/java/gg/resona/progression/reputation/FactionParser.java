@@ -26,14 +26,13 @@ import java.util.Set;
  *   titles: {4: bell_friend}
  *   rewards: {2: [{item: health_potion_lumen, amount: 3}]}
  *   shop: quartermaster
- *   hostile_to: glass_consortium
  * </pre>
  */
 public final class FactionParser implements ContentParser<FactionDef> {
 
     public static final int MAX_RANKS = 12;
     private static final Set<String> KEYS = Set.of("name", "description", "icon", "order", "floor", "thresholds", "ranks",
-            "kills", "kill_daily_cap", "titles", "rewards", "shop", "hostile_to");
+            "kills", "kill_daily_cap", "titles", "rewards", "shop");
 
     @Override
     public FactionDef parse(String id, ConfigurationSection s, ContentContext ctx) {
@@ -115,9 +114,7 @@ public final class FactionParser implements ContentParser<FactionDef> {
             }
         }
         String shop = Parse.id(s, "shop", ctx);
-        String hostile = Parse.id(s, "hostile_to", ctx);
-        if (id.equals(hostile)) ctx.error(s, "hostile_to", "a faction cannot be hostile to itself");
-        return new FactionDef(id, name, description, icon, order, table, rankNames, kills, cap, titles, rewards, shop, hostile);
+        return new FactionDef(id, name, description, icon, order, table, rankNames, kills, cap, titles, rewards, shop);
     }
 
     private static Integer rank(String key, RankTable table, ConfigurationSection s, ContentContext ctx) {

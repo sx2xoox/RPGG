@@ -1,0 +1,313 @@
+# RESONA 공명 성좌. 형식: docs/modules/progression.md (Paragon Constellations)
+# 배치: . 빈칸, S 시작, n:<틀> 일반, m:<틀> 마법, r:<id> 희귀, K 핵심 성좌. 노드는 상하좌우로만 이어진다.
+
+hammer:
+  name: 망치자리
+  order: 1
+  unlock: 0
+  icon: gui/constellation/board_hammer
+  description:
+    - 대장간 굴뚝 위로 가장 먼저 뜨는 별 무리.
+    - 쇠를 두드리던 사람들이 이름을 붙였다.
+  normal:
+    a: {stats: {strength: 4}}
+    b: {stats: {max_health: 30}}
+    c: {stats: {armor: 35}}
+  magic:
+    m1: {stats: {physical_damage_percent: 0.012}}
+    m2: {stats: {health_percent: 0.008}}
+  rare:
+    r1:
+      name: 모루 받침
+      stats: {armor: 150, damage_reduction: 0.01}
+      description: 두드릴수록 단단해지는 쪽은 모루다.
+    r2:
+      name: 달군 쇠
+      stats: {strength: 20, physical_damage_percent: 0.02}
+      description: 식기 전에 한 번 더.
+    r3:
+      name: 손잡이 가죽
+      stats: {attack_speed_percent: 0.02, strength: 10}
+      description: 손에 익은 자루는 미끄러지지 않는다.
+    r4:
+      name: 불똥
+      stats: {crit_damage: 0.04, fire_damage_percent: 0.02}
+      description: 튄 자리마다 작은 구멍이 남는다.
+  keystone:
+    name: 무게중심
+    effect: bulwark
+    armor_per_percent: 300
+    cap: 0.4
+    slow: 0.1
+    description: 발이 무거워지는 만큼 손도 무거워진다.
+  layout:
+    - ". .    .    .    .   .    K    .    .   .    .    .    ."
+    - ". .    .    .    .   .    n:a  .    .   .    .    .    ."
+    - ". .    .    r:r3 n:b m:m1 n:b  m:m2 n:b r:r4 .    .    ."
+    - ". .    .    n:a  .   .    n:a  .    .   n:a  .    .    ."
+    - ". .    .    n:b  .   .    n:c  .    .   n:b  .    .    ."
+    - ". .    .    n:a  .   .    n:a  .    .   n:a  .    .    ."
+    - ". r:r1 m:m1 n:c  n:b n:a  m:m2 n:a  n:b n:c  m:m1 r:r2 ."
+    - ". n:a  .    .    .   .    n:b  .    .   .    .    n:a  ."
+    - ". n:b  .    .    .   .    n:c  .    .   .    .    n:b  ."
+    - ". n:c  n:a  m:m2 .   .    n:a  .    .   m:m1 n:a  n:c  ."
+    - ". .    .    .    .   .    S    .    .   .    .    .    ."
+
+lighthouse:
+  name: 등대자리
+  order: 2
+  unlock: 50
+  icon: gui/constellation/board_lighthouse
+  description:
+    - 바닷가 사람들이 길잡이로 삼던 별.
+    - 안개 낀 밤에도 이것만은 보였다고 한다.
+  normal:
+    a: {stats: {spirit: 4}}
+    b: {stats: {max_mana: 12}}
+    c: {stats: {healing_percent: 0.004}}
+  magic:
+    m1: {stats: {holy_damage_percent: 0.015}}
+    m2: {stats: {mana_regen: 0.3}}
+  rare:
+    r1:
+      name: 기름 등잔
+      stats: {health_regen: 3, healing_percent: 0.02}
+      description: 심지를 낮추면 밤새 간다.
+    r2:
+      name: 젖은 렌즈
+      stats: {frost_damage_percent: 0.02, frost_resistance: 60}
+      description: 닦아도 닦아도 김이 서린다.
+    r3:
+      name: 등대지기 일지
+      stats: {xp_bonus: 0.02, spirit: 10}
+      description: 매일 같은 문장. 이상 없음.
+    r4:
+      name: 안개 신호
+      stats: {dodge_chance: 0.01, move_speed_percent: 0.01}
+      description: 두 번 길게, 한 번 짧게.
+  keystone:
+    name: 한 줄기 빛
+    effect: single_note
+    bonus: 0.3
+    penalty: 0.3
+    description: 빛을 하나로 모으면 멀리 간다. 나머지는 어두워진다.
+  layout:
+    - ". . .    .   .   .    K    .    .   .   .    . ."
+    - ". . .    .   .   r:r3 m:m1 r:r4 .   .   .    . ."
+    - ". . .    .   .   n:a  .    n:a  .   .   .    . ."
+    - ". . .    .   .   n:b  .    n:b  .   .   .    . ."
+    - ". . .    .   n:c n:c  m:m2 n:c  n:c .   .    . ."
+    - ". . r:r1 n:a n:b n:a  .    n:a  n:b n:a r:r2 . ."
+    - ". . m:m1 .   .   n:c  .    n:c  .   .   m:m2 . ."
+    - ". . n:a  .   .   n:b  .    n:b  .   .   n:a  . ."
+    - ". . n:b  n:c n:a m:m1 S    m:m2 n:a n:c n:b  . ."
+    - ". . .    .   .   .    .    .    .   .   .    . ."
+    - ". . .    .   .   .    .    .    .   .   .    . ."
+
+reed:
+  name: 갈대피리자리
+  order: 3
+  unlock: 150
+  icon: gui/constellation/board_reed
+  description:
+    - 갈대밭 마을 아이들이 제일 먼저 외우는 별자리.
+    - 구멍 일곱 개, 그중 하나는 늘 비어 있다.
+  normal:
+    a: {stats: {intelligence: 4}}
+    b: {stats: {max_mana: 12}}
+    c: {stats: {cooldown_reduction: 0.003}}
+  magic:
+    m1: {stats: {magic_damage_percent: 0.012}}
+    m2: {stats: {skill_damage_percent: 0.01}}
+  rare:
+    r1:
+      name: 마른 갈대
+      stats: {lightning_damage_percent: 0.02, intelligence: 10}
+      description: 바싹 마른 것일수록 소리가 높다.
+    r2:
+      name: 숨 고르기
+      stats: {mana_regen: 0.8, max_mana: 40}
+      description: 한 음 쉬고 들어가도 늦지 않다.
+    r3:
+      name: 지공 하나 더
+      stats: {cooldown_reduction: 0.015, skill_damage_percent: 0.01}
+      description: 누군가 몰래 뚫어 둔 여덟째 구멍.
+    r4:
+      name: 물가의 바람
+      stats: {frost_damage_percent: 0.02, move_speed_percent: 0.01}
+      description: 강을 건너온 바람은 차다.
+  keystone:
+    name: 빈 대롱
+    effect: empty_vessel
+    threshold: 0.3
+    bonus: 0.35
+    penalty: 0.1
+    description: 속이 비어야 소리가 난다.
+  layout:
+    - ". . .   .    .   .    .   .    .    .    .   .    ."
+    - ". K n:a n:b  n:c m:m1 .   .    .    .    .   .    ."
+    - ". . .   .    .   n:a  .   .    .    .    .   .    ."
+    - ". . .   r:r3 n:b n:c  .   .    r:r4 n:b  n:a .    ."
+    - ". . .   n:a  .   n:b  .   .    n:a  .    n:c .    ."
+    - ". . .   m:m2 n:a S    n:a n:b  m:m1 n:c  n:a r:r1 ."
+    - ". . .   n:b  .   .    .   .    n:b  .    .   n:c  ."
+    - ". . .   n:c  .   .    .   .    n:a  .    .   n:b  ."
+    - ". . .   n:a  n:b m:m2 .   r:r2 n:c  m:m1 n:b m:m2 ."
+    - ". . .   .    .   .    .   .    .    .    .   .    ."
+    - ". . .   .    .   .    .   .    .    .    .   .    ."
+
+camel:
+  name: 낙타자리
+  order: 4
+  unlock: 300
+  icon: gui/constellation/board_camel
+  description:
+    - 유리 상회 대상들이 밤길을 재던 별.
+    - 느리지만 한 번도 멈춘 적 없다는 이야기가 붙어 있다.
+  normal:
+    a: {stats: {vitality: 4}}
+    b: {stats: {health_regen: 1.5}}
+    c: {stats: {gold_bonus: 0.004}}
+  magic:
+    m1: {stats: {damage_reduction: 0.004}}
+    m2: {stats: {item_find: 0.008}}
+  rare:
+    r1:
+      name: 물주머니
+      stats: {health_percent: 0.02, vitality: 10}
+      description: 반은 마시고 반은 남긴다.
+    r2:
+      name: 모래바람
+      stats: {void_damage_percent: 0.02, void_resistance: 60}
+      description: 눈을 감고 걷는 법을 배운다.
+    r3:
+      name: 짐 끈
+      stats: {thorns: 40, armor: 60}
+      description: 꽉 묶어 두면 도둑도 포기한다.
+    r4:
+      name: 느린 걸음
+      stats: {health_regen: 6, damage_reduction: 0.006}
+      description: 서두른 대상은 우물을 지나친다.
+  keystone:
+    name: 마른 독
+    effect: lingering
+    bonus: 0.5
+    penalty: 0.15
+    description: 한 번에 쓰러뜨리지 않는다. 오래 따라간다.
+  layout:
+    - ". . .   .    .    .    .   .    .   .    .   .    ."
+    - ". . .   .    .    .    .   .    .   .    .   .    ."
+    - ". . .   r:r1 n:a  m:m1 .   .    .   m:m2 n:a r:r2 ."
+    - ". . .   n:b  .    n:c  .   .    .   n:c  .   n:b  ."
+    - ". . .   n:a  .    n:b  n:a m:m1 n:a n:b  .   n:a  ."
+    - ". S n:a n:c  .    .    .   n:a  .   .    .   m:m2 ."
+    - ". . .   n:b  .    .    .   n:b  .   .    .   n:c  ."
+    - ". . .   n:a  m:m1 n:c  n:b n:c  n:a m:m2 .   n:b  ."
+    - ". . .   .    .    .    .   .    .   n:a  .   r:r3 ."
+    - ". . .   .    .    K    n:a m:m1 n:b n:c  .   .    ."
+    - ". . .   .    .    .    .   r:r4 .   .    .   .    ."
+
+wolf:
+  name: 늑대자리
+  order: 5
+  unlock: 500
+  icon: gui/constellation/board_wolf
+  description:
+    - 들꽃 순례단이 밤마다 경계하던 별 무리.
+    - 꼬리 끝 별이 밝은 해에는 사냥이 잘 됐다고 한다.
+  normal:
+    a: {stats: {dexterity: 4}}
+    b: {stats: {crit_chance: 0.002}}
+    c: {stats: {attack_speed_percent: 0.003}}
+  magic:
+    m1: {stats: {crit_damage: 0.02}}
+    m2: {stats: {armor_penetration: 0.006}}
+  rare:
+    r1:
+      name: 앞발
+      stats: {life_steal: 0.005, dexterity: 10}
+      description: 먼저 디딘 발이 먼저 문다.
+    r2:
+      name: 냄새 맡기
+      stats: {elite_damage_percent: 0.03}
+      description: 큰 짐승일수록 냄새가 짙다.
+    r3:
+      name: 무리 신호
+      stats: {move_speed_percent: 0.015, dodge_chance: 0.008}
+      description: 짖지 않고도 서로 안다.
+    r4:
+      name: 송곳니
+      stats: {crit_chance: 0.008, crit_damage: 0.03}
+      description: 한 번 물면 놓지 않는다.
+  keystone:
+    name: 사냥 흐름
+    effect: hunt_flow
+    per: 0.05
+    stacks: 8
+    seconds: 6
+    break_fraction: 0.1
+    description: 멈추지 않는 동안만 빠르다.
+  layout:
+    - ". .    .    .    .    .   .    .   .    .    .    .    ."
+    - ". r:r1 n:a  n:b  m:m1 .   .    .   m:m2 n:b  n:a  r:r2 ."
+    - ". n:c  .    .    n:c  .   .    .   n:c  .    .    n:c  ."
+    - ". n:b  .    .    n:a  n:b n:c  n:b n:a  .    .    n:b  ."
+    - ". n:a  m:m1 .    .    .   m:m2 .   .    .    m:m1 n:a  ."
+    - ". .    .    .    .    .   S    .   .    .    .    .    ."
+    - ". .    .    .    .    .   n:a  .   .    .    .    .    ."
+    - ". .    .    r:r3 n:b  n:c m:m2 n:c n:b  r:r4 .    .    ."
+    - ". .    .    .    .    .   n:a  .   .    .    .    .    ."
+    - ". .    .    .    .    .   n:b  .   .    .    .    .    ."
+    - ". .    .    .    m:m1 n:c K    n:c m:m2 .    .    .    ."
+
+belltower:
+  name: 종탑자리
+  order: 6
+  unlock: 800
+  icon: gui/constellation/board_belltower
+  description:
+    - 종지기 기사단이 맹세할 때 올려다보는 별.
+    - 가장 늦게 뜨고 가장 늦게 진다.
+  normal:
+    a: {stats: {damage_percent: 0.003}}
+    b: {stats: {max_health: 40}}
+    c: {stats: {armor_penetration: 0.003}}
+  magic:
+    m1: {stats: {damage_percent: 0.01}}
+    m2: {stats: {elite_damage_percent: 0.012}}
+  rare:
+    r1:
+      name: 녹슨 추
+      stats: {strength: 8, dexterity: 8, intelligence: 8}
+      description: 녹이 슬어도 무게는 그대로다.
+    r2:
+      name: 종 줄
+      stats: {cooldown_reduction: 0.01, max_mana: 30}
+      description: 당기는 손이 바뀌어도 줄은 하나.
+    r3:
+      name: 첫 타종
+      stats: {crit_chance: 0.01}
+      description: 새벽 첫 종은 늘 조금 크다.
+    r4:
+      name: 귀막이 솜
+      stats: {damage_reduction: 0.008, holy_resistance: 60}
+      description: 종지기 견습생의 필수품.
+  keystone:
+    name: 기선 제압
+    effect: first_strike
+    threshold: 0.9
+    bonus: 0.4
+    penalty: 0.1
+    description: 처음 친 소리가 가장 멀리 간다.
+  layout:
+    - ". . .    .    .   .    K   .    .   .    .    . ."
+    - ". . .    .    .   m:m1 n:a m:m2 .   .    .    . ."
+    - ". . .    .    .   n:b  .   n:b  .   .    .    . ."
+    - ". . .    r:r1 n:a n:c  .   n:c  n:a r:r2 .    . ."
+    - ". . .    .    .   n:a  .   n:a  .   .    .    . ."
+    - ". . .    .    .   m:m1 n:b m:m2 .   .    .    . ."
+    - ". . .    .    .   n:a  .   n:a  .   .    .    . ."
+    - ". . r:r3 n:b  n:c n:b  .   n:b  n:c n:b  r:r4 . ."
+    - ". . .    .    .   n:a  .   n:a  .   .    .    . ."
+    - ". . .    m:m1 n:b n:c  n:a n:c  n:b m:m2 .    . ."
+    - ". . .    .    .   .    S   .    .   .    .    . ."

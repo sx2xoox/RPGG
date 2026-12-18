@@ -61,5 +61,10 @@ public enum Activity {
     /** key = item definition id (or "vanilla"); amount = items sold to a vendor. context: "shop", "gold". */
     SHOP_SELL,
     /** key = item definition id; amount = stack size bought on the market. context: "price". */
-    MARKET_BUY
+    MARKET_BUY,
+    /**
+     * key = tutorial step id ("intro", "class", "guide", "training", "growth", "quest") when the step is finished,
+     * "complete" when the tutorial is completed, "skip" when it is skipped; amount = 1. context: "status".
+     */
+    TUTORIAL
 }

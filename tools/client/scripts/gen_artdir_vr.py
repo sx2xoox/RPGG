@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 
-from gen_vanilla_rest import AT, FL, FL_RM, HOTBAR, INV, PX, PY, PZ, QA_PLAYER, Cfg, move_item, open_block, place, shot
+from gen_vanilla_rest import AT, FL, FL_RM, HOTBAR, INV, PX, PY, PZ, QA_PLAYER, Cfg, move_item, open_block, place, shot  # noqa: F401
 
 OUT = Path(__file__).resolve().parent
 
@@ -87,6 +87,14 @@ def build(cfg: Cfg):
     # ---- cartography title plate
     steps += [place("cartography_table")] + open_block(shot("cartography")) + [{"key": "Escape"}, {"wait": 1}]
     steps += [{"server": [AT + "setblock ~ ~ ~2 air"]}]
+
+    # ---- emblem fixes: smithing (hot ingot), stonecutter (saw), loom (rule), beacon (tier towers)
+    steps += [place("smithing_table")] + open_block(shot("smithing")) + [{"key": "Escape"}, {"wait": 1}]
+    steps += [place("stonecutter[facing=north]")] + open_block(shot("stonecutter")) + [{"key": "Escape"}, {"wait": 1}]
+    steps += [place("loom[facing=north]")] + open_block(shot("loom")) + [{"key": "Escape"}, {"wait": 1}]
+    steps += [{"server": [AT + "fill ~-1 ~-1 ~1 ~1 ~-1 ~3 iron_block", AT + "setblock ~ ~ ~2 beacon"]}, {"wait": 6}]
+    steps += open_block(shot("beacon")) + [{"key": "Escape"}, {"wait": 1},
+              {"server": [AT + "setblock ~ ~ ~2 air", AT + "fill ~-1 ~-1 ~1 ~1 ~-1 ~3 smooth_stone"]}]
 
     # ---- HUD (XP level number)
     steps += ["clear_chat", {"wait": 1}, {"screenshot": "hud_xp_level"}]

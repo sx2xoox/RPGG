@@ -1,0 +1,186 @@
+# RESONA 업적: 전투. 형식: docs/modules/progression.md (Achievements)
+# tiers: 숫자 목록이면 동/은/금(5/10/20점). 금장과 broadcast: true 는 채팅에 알린다.
+
+combat_first_hunt:
+  name: 첫 사냥
+  description: 몬스터 처치
+  category: combat
+  order: 1
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill}
+  tiers: [1]
+combat_kill_ledger:
+  name: 사냥 장부
+  description: 몬스터 <goal>마리 처치
+  category: combat
+  order: 2
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill}
+  tiers: [100, 1000, 10000]
+  title: t_ten_thousand
+combat_big_bones:
+  name: 굵은 뼈
+  description: 정예 이상 몬스터 <goal>마리 처치
+  category: combat
+  order: 3
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {rank: [elite, champion]}}
+  tiers: [10, 100, 1000]
+  title: t_big_game
+combat_boss_hunt:
+  name: 우두머리 사냥
+  description: 지역 우두머리 <goal>회 처치
+  category: combat
+  order: 4
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, where: {rank: boss}}
+  tiers: [1, 25, 200]
+  title: t_boss_hunter
+combat_herald:
+  name: 적막의 전령
+  description: 적막의 전령 토벌 <goal>회 참여
+  category: combat
+  order: 5
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: world_boss}
+  tiers: [1, 10, 50]
+  title: t_silence_breaker
+combat_bran:
+  name: 들판의 왕은 없다
+  description: 도적왕 브란 <goal>회 처치
+  category: combat
+  order: 10
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: bandit_king_bran}
+  tiers: [1, 25]
+combat_clocara:
+  name: 태엽 여왕의 마지막 바퀴
+  description: 톱니 여왕 클로카라 <goal>회 처치
+  category: combat
+  order: 11
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: cog_queen_clocara}
+  tiers: [1, 25]
+combat_isera:
+  name: 금 간 거울
+  description: 거울 여왕 이세라 <goal>회 처치
+  category: combat
+  order: 12
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: mirror_queen_isera}
+  tiers: [1, 25]
+combat_orvin:
+  name: 말 없는 왕좌
+  description: 무음 기사왕 오르빈 <goal>회 처치
+  category: combat
+  order: 13
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: silent_king_orvin}
+  tiers: [1, 25]
+combat_hessa:
+  name: 늪 주인 교체
+  description: 늪지기 대모 헤사 <goal>회 처치
+  category: combat
+  order: 14
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: bog_matron_hessa}
+  tiers: [1, 25]
+combat_amur:
+  name: 배고픈 구멍 메우기
+  description: 구덩이 주인 아무르 <goal>회 처치
+  category: combat
+  order: 15
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: devourer_amur}
+  tiers: [1, 25]
+combat_serban:
+  name: 설교 중단
+  description: 대주교 세르반 <goal>회 처치
+  category: combat
+  order: 16
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: archbishop_serban}
+  tiers: [1, 25]
+combat_beasts:
+  name: 짐승 사냥
+  description: 짐승 <goal>마리 처치
+  category: combat
+  order: 20
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: beast}}
+  tiers: [50, 500, 2500]
+combat_humanoids:
+  name: 사람 상대
+  description: 인간형 적 <goal>명 처치
+  category: combat
+  order: 21
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: humanoid}}
+  tiers: [50, 500, 2500]
+combat_constructs:
+  name: 고철 처리
+  description: 기계 몬스터 <goal>기 파괴
+  category: combat
+  order: 22
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: construct}}
+  tiers: [50, 500, 2500]
+combat_undead:
+  name: 언데드 처치
+  description: 언데드 <goal>구 처치
+  category: combat
+  order: 23
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: undead}}
+  tiers: [50, 500, 2500]
+  title: t_grave_tidier
+combat_spirits:
+  name: 흩어진 혼
+  description: 정령 <goal>체 처치
+  category: combat
+  order: 24
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: spirit}}
+  tiers: [50, 500, 2500]
+combat_aberrations:
+  name: 이름 모를 것들
+  description: 이형 몬스터 <goal>체 처치
+  category: combat
+  order: 25
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: aberration}}
+  tiers: [50, 500, 2500]
+combat_elementals:
+  name: 불씨와 서리
+  description: 원소 몬스터 <goal>체 처치
+  category: combat
+  order: 26
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: elemental}}
+  tiers: [50, 500, 2500]
+combat_cultists:
+  name: 교단 처치
+  description: 침묵교단 신도 <goal>명 처치
+  category: combat
+  order: 27
+  icon: gui/achievement/combat
+  criterion: {type: count, activity: kill, where: {mob_category: cultist}}
+  tiers: [50, 500, 2500]
+  title: t_gag_cutter
+combat_skill_casts:
+  name: 손에 익은 기술
+  description: 기술 <goal>회 사용
+  category: combat
+  order: 30
+  icon: gui/achievement/skill
+  criterion: {type: count, activity: skill_cast}
+  tiers: [100, 2000, 20000]
+combat_falls:
+  name: 넘어진 횟수
+  description: 전투 불능 <goal>회
+  category: combat
+  order: 31
+  icon: gui/achievement/death
+  criterion: {type: count, activity: death}
+  tiers: [1, 50, 500]
+  title: t_back_up_again

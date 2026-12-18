@@ -1,0 +1,282 @@
+# RESONA - tutorial module strings (첫 상륙 안내). Colors only via <c:palette>. Game UI tone (명사형/평서형).
+# tutorial.voice.* 는 NPC 대사(갑판장, 등대지기 미라)라서 그 인물의 말투를 따른다(docs/WRITING.md).
+tutorial:
+  position: "<pos>/<total>"
+
+  # ---------------------------------------------------------------- 단계
+  step:
+    intro:
+      name: "도착"
+      hint: "<c:muted>배에서 내려 항구를 한눈에 본다</c:muted>"
+      text: "<c:muted>연락선이 루멘 항구에 닿았다. 등대와 광장, 들판으로 나가는 북문을 먼저 눈에 익혀 둔다.</c:muted>"
+    class:
+      name: "직업"
+      hint: "<c:muted>내 직업의 역할과 주 능력치 확인</c:muted>"
+      text: "<c:muted>직업마다 쓰는 무기와 주 능력치가 다르다. 시작 장비와 첫 스킬 두 개는 이미 손에 있다.</c:muted>"
+    guide:
+      name: "항구 둘러보기"
+      hint: "<c:muted>미라를 만나고 상점, 대장간, 신전, 게시판, 은행을 한 번씩 들른다</c:muted>"
+      text: "<c:muted>앞으로 자주 들를 곳들. 표시된 곳으로 가서 말을 걸거나 손을 얹는다. 나침반 표시와 빛줄기가 다음 장소를 가리킨다.</c:muted>"
+    training:
+      name: "훈련장"
+      hint: "<c:muted>허수아비 공격, 공명 자세, 스킬 두 개, 예고된 공격 피하기</c:muted>"
+      text: "<c:muted>훈련장 허수아비는 몇 번을 때려도 멀쩡하다. 공명 자세에 들어가면 숫자 키가 스킬로 바뀐다. 바닥에 공격 범위가 그려지면 그 밖으로 빠진다.</c:muted>"
+    growth:
+      name: "성장"
+      hint: "<c:muted>능력치 포인트 배분, 장신구 착용</c:muted>"
+      text: "<c:muted>레벨이 오르면 능력치 포인트가 쌓인다. 받은 반지는 장비 창의 장신구 칸에 낀다.</c:muted>"
+    quest:
+      name: "들판으로"
+      hint: "<c:muted>첫 메인 퀘스트를 받고 북문 밖으로 나간다</c:muted>"
+      text: "<c:muted>갈대피리 마을 촌장이 항구에 도움을 청하는 편지를 보냈다. 미라에게 퀘스트를 받고 북문을 지나 속삭이는 들판으로 나가면 안내가 끝난다.</c:muted>"
+
+  # ---------------------------------------------------------------- 목표 문구 (HUD 상단 · 목록)
+  objective:
+    intro: "항구 둘러보기 <c:dim>(웅크리기로 넘기기)</c:dim>"
+    class_welcome: "직업 소개 확인"
+    talk: "<npc>와 대화"
+    waystone: "신전에 손을 얹어 공명"
+    dummy_hits: "훈련용 허수아비 공격 <c:accent><count>/<required></c:accent>"
+    stance: "공명 자세 들어가기 <c:dim>[<key:key.swapOffhand>]</c:dim>"
+    skill: "<slot>번 스킬 사용 <c:dim>(공명 자세에서 [<key>])</c:dim>"
+    dodge: "허수아비 파수꾼의 예고된 공격 피하기 <c:accent><count>/<required></c:accent>"
+    attributes: "능력치 포인트 배분 <c:dim>(남은 <c:accent><points></c:accent>)</c:dim>"
+    equip: "장비 창에서 장신구 끼기"
+    quest_accept: "<npc>에게서 「<quest>」 받기"
+    giver_unknown: "의뢰인"
+    depart: "북문을 지나 들판으로 나가기"
+  check:
+    done: "<c:success>✔</c:success> <c:dim><text></c:dim>"
+    open: "<c:muted>□</c:muted> <c:text><text></c:text>"
+
+  bar:
+    line: "<c:dim><pos></c:dim> <c:accent><step></c:accent> <c:dim>·</c:dim> <c:text><objective></c:text>"
+
+  title:
+    step_sub: "<c:muted>안내 <pos></c:muted>"
+    complete: "<c:accent>안내 완료</c:accent>"
+    complete_sub: "<c:muted>들판 길은 북쪽으로 곧게 이어진다</c:muted>"
+  toast:
+    complete: "<c:accent>첫 상륙 안내 완료</c:accent>"
+
+  # ---------------------------------------------------------------- 채팅
+  chat:
+    step: "<prefix><c:dim>안내 <pos></c:dim> <c:accent><step></c:accent> <button>"
+    hint: "<c:dim>  ·</c:dim> <hint>"
+    resume: "<prefix><c:muted>이어서 진행</c:muted> <c:dim><pos></c:dim> <c:accent><step></c:accent> <button>"
+    remind: "<prefix><c:muted>다음 할 일 ·</c:muted> <c:text><objective></c:text> <button>"
+    left_town: "<prefix><c:warning>안내가 아직 남아 있음</c:warning> <c:muted>· 항구로 돌아오면 이어서 진행</c:muted> <button>"
+    growth_buttons: "<c:dim>  ·</c:dim> <attributes> <equipment>"
+    complete: "<prefix><c:success>첫 상륙 안내를 모두 마쳤습니다</c:success>"
+    skipped: "<prefix><c:muted>안내를 건너뛰었습니다</c:muted>"
+    after: "<c:dim>  · 단계와 도움말은 언제든 다시 볼 수 있음</c:dim> <button>"
+    postponed: "<prefix><c:muted>안내는 나중에 시작할 수 있음</c:muted> <button>"
+  button:
+    review: "<c:primary>[다시 보기]</c:primary>"
+    review_hover: "<c:muted>지금 단계 안내 열기</c:muted>"
+    menu: "<c:primary>[튜토리얼]</c:primary>"
+    menu_hover: "<c:muted>/튜토리얼 · 단계, 도움말, 설정</c:muted>"
+    attributes: "<c:primary>[능력치 배분]</c:primary>"
+    attributes_hover: "<c:muted>능력치 창 열기</c:muted>"
+    equipment: "<c:primary>[장비 창]</c:primary>"
+    equipment_hover: "<c:muted>장비 창 열기 · 장신구 칸에 반지 끼기</c:muted>"
+    tip: "<c:primary>[자세히]</c:primary>"
+    tip_hover: "<c:muted>도움말 전체 보기</c:muted>"
+
+  # ---------------------------------------------------------------- 인트로
+  intro:
+    lighthouse:
+      title: "<c:accent>루멘 항구</c:accent>"
+      subtitle: "<c:muted>이백 년 동안 꺼진 적 없다는 등대</c:muted>"
+    plaza:
+      title: "<c:accent>광장의 종</c:accent>"
+      subtitle: "<c:muted>침묵의 날 깨진 뒤로 한 번도 울리지 않았다</c:muted>"
+    gate:
+      title: "<c:accent>북문</c:accent>"
+      subtitle: "<c:muted>문밖은 속삭이는 들판. 요즘은 도적이 길을 막는다</c:muted>"
+    skip_hint: "<c:dim>웅크리기 [<key:key.sneak>] · 다음 장면</c:dim>"
+
+  # ---------------------------------------------------------------- 훈련장
+  training:
+    yard_full: "<prefix><c:warning>훈련장이 붐빔</c:warning> <c:muted>· 허수아비 파수꾼이 비는 대로 나온다</c:muted>"
+    dodge_hit: "<c:warning>맞았음</c:warning> <c:muted>· 바닥에 범위가 그려지면 그 밖으로</c:muted>"
+
+  # ---------------------------------------------------------------- 보상
+  reward:
+    head: "<prefix><c:accent>안내 보상</c:accent>"
+    line: "<c:dim>  ·</c:dim> <reward>"
+    gold: "<c:gold><amount> 골드</c:gold>"
+    xp: "<c:xp>경험치 <amount></c:xp>"
+    item: "<item> <c:dim>×<amount></c:dim>"
+
+  # ---------------------------------------------------------------- 도움말
+  tip:
+    toast: "<c:info>도움말</c:info> <c:text><text></c:text>"
+    chat: "<prefix><c:info><title></c:info> <c:dim>·</c:dim> <c:muted><text></c:muted> <button>"
+
+  # ---------------------------------------------------------------- 첫 대화창
+  offer:
+    watch: "항구부터 보고 내릴게."
+    watch_tip: "<c:muted>항구를 한 번 둘러본 뒤 단계별 안내 시작</c:muted>"
+    quick: "바로 내릴게."
+    quick_tip: "<c:muted>둘러보기 없이 단계별 안내 시작</c:muted>"
+    skip: "<c:muted>안내는 필요 없어.</c:muted>"
+    skip_tip: "<c:muted>안내를 건너뛴다 · 기본 보상은 그대로 지급</c:muted>"
+
+  skip:
+    title: "안내 건너뛰기"
+    heading: "<c:warning>남은 안내를 건너뛸까?</c:warning>"
+    body: "<c:muted>안 받은 시작 보상(골드, 훈련 경험치, 반지)은 바로 지급된다. 완료 보상은 받을 수 없다.</c:muted>"
+    body_no_rewards: "<c:muted>남은 단계는 진행되지 않는다. 완료 보상은 받을 수 없다.</c:muted>"
+    note: "<c:dim>단계 설명과 도움말은 /튜토리얼 에서 계속 볼 수 있음</c:dim>"
+    confirm: "건너뛰기"
+    cancel: "돌아가기"
+
+  # ---------------------------------------------------------------- 직업 소개
+  class:
+    title: "직업 소개"
+    heading: "<class> <c:dim>·</c:dim> <c:muted><epithet></c:muted>"
+    body: "<c:muted><description></c:muted><newline><newline><c:dim>역할</c:dim> <c:text><role></c:text> <c:dim>· 난이도</c:dim> <c:accent><difficulty></c:accent>"
+    note: "<c:dim>주 능력치</c:dim> <c:text><stat></c:text> <c:dim>· 무기</c:dim> <c:text><weapons></c:text>"
+    weapon_sep: "<c:dim>, </c:dim>"
+    confirm: "확인"
+    close: "닫기"
+
+  # ---------------------------------------------------------------- 단계 안내 창
+  detail:
+    not_started: "<c:muted>아직 시작하지 않은 안내. 첫 대화창에서 시작하거나 건너뛸 수 있다.</c:muted>"
+    skipped: "<c:muted>건너뛴 안내. 단계 설명과 도움말은 목록에서 다시 볼 수 있다.</c:muted>"
+    completed: "<c:muted>모든 단계를 마쳤다. 단계 설명과 도움말은 목록에서 다시 볼 수 있다.</c:muted>"
+    start: "안내 시작"
+    menu: "튜토리얼 메뉴"
+    role: "안내 <pos>/<total>"
+    play_intro: "둘러보기 재생"
+    class: "직업 소개 보기"
+    attributes: "능력치 배분"
+    equipment: "장비 창 열기"
+    accept_quest: "퀘스트 받기"
+    close: "닫기"
+    back: "뒤로"
+    stop: "<c:accent><name></c:accent>"
+    stop_line: "<c:dim>·</c:dim> <c:muted><text></c:muted>"
+
+  # ---------------------------------------------------------------- 명령
+  cmd:
+    players_only: "<prefix><c:error>플레이어만 쓸 수 있는 명령</c:error>"
+    no_character: "<prefix><c:error>캐릭터를 고른 뒤 이용할 수 있습니다</c:error>"
+    already_finished: "<prefix><c:muted>이미 마친 안내 · /튜토리얼 에서 단계와 도움말 확인</c:muted>"
+    tip_unknown: "<prefix><c:warning>아직 본 적 없는 도움말</c:warning>"
+    unavailable: "<prefix><c:error>지금은 이용할 수 없음</c:error>"
+    equipment_unavailable: "<prefix><c:warning>장비 창은 성장 단계에서 열 수 있음</c:warning> <c:dim>· 평소에는 캐릭터 메뉴 이용</c:dim>"
+
+  # ---------------------------------------------------------------- /튜토리얼 메뉴
+  menu:
+    title: "튜토리얼"
+    intro_none: "<c:muted>아직 시작하지 않은 안내</c:muted>"
+    intro_active: "<c:muted>진행 중 · 안내 <pos>/<total></c:muted> <c:accent><step></c:accent>"
+    intro_completed: "<c:muted>안내 완료</c:muted>"
+    intro_skipped: "<c:muted>안내 건너뜀</c:muted>"
+    start: "안내 시작"
+    start_tip: "<c:muted>첫 대화창 열기 · 둘러보기, 바로 시작, 건너뛰기 중 선택</c:muted>"
+    current: "지금 단계"
+    current_tip: "<c:muted>할 일 목록과 바로 가기</c:muted>"
+    finished: "안내 기록"
+    finished_tip: "<c:muted>마친 안내 다시 보기</c:muted>"
+    state_completed: "<c:success>완료</c:success>"
+    state_skipped: "<c:dim>건너뜀</c:dim>"
+    steps: "단계 목록"
+    steps_value: "<c:dim><total>단계</c:dim>"
+    steps_tip: "<c:muted>단계마다 무엇을 배우는지 확인</c:muted>"
+    tips: "도움말"
+    count: "<c:dim><count>/<total></c:dim>"
+    tips_tip: "<c:muted>본 도움말 다시 보기 · 아직 안 본 것은 잠김</c:muted>"
+    tips_toggle: "상황별 도움말"
+    tips_toggle_tip: "<c:muted>처음 겪는 상황에서 도움말 띄우기 · 계정 설정</c:muted>"
+    guidance_toggle: "길 안내 표시"
+    guidance_toggle_tip: "<c:muted>화면 위 목표 문구, 나침반 표시, 빛줄기, 알림 · 계정 설정</c:muted>"
+    attributes: "능력치 배분"
+    points: "<c:dim>남은 포인트</c:dim> <c:accent><points></c:accent>"
+    attributes_tip: "<c:muted>능력치 포인트를 하나씩 배분</c:muted>"
+    skip: "안내 건너뛰기"
+    skip_tip: "<c:muted>남은 단계 생략 · 안 받은 시작 보상은 지급</c:muted>"
+    "on": "<c:success>켬</c:success>"
+    "off": "<c:dim>끔</c:dim>"
+
+  list:
+    title: "안내 단계"
+    intro: "<c:muted>단계를 누르면 설명과 할 일</c:muted>"
+    step: "<pos>. <step>"
+    state:
+      done: "<c:success>완료</c:success>"
+      current: "<c:accent>진행 중</c:accent>"
+      todo: "<c:dim>남음</c:dim>"
+      skipped: "<c:dim>건너뜀</c:dim>"
+
+  tips:
+    title: "도움말"
+    intro: "<c:muted>처음 겪은 상황의 도움말 모음</c:muted>"
+    locked: "<c:dim>아직 못 본 도움말</c:dim>"
+    role: "도움말"
+    trigger:
+      inventory: "<c:dim>가방을 처음 정리하면 열림</c:dim>"
+      loot: "<c:dim>전리품을 처음 주우면 열림</c:dim>"
+      level_up: "<c:dim>처음 레벨이 오르면 열림</c:dim>"
+      death: "<c:dim>처음 쓰러지면 열림</c:dim>"
+      elite: "<c:dim>정예 몬스터와 처음 싸우면 열림</c:dim>"
+      rare_item: "<c:dim>희귀 이상 장비를 처음 주우면 열림</c:dim>"
+      waystone: "<c:dim>신전에 처음 손을 얹으면 열림</c:dim>"
+
+  # ---------------------------------------------------------------- 능력치 창
+  attributes:
+    title: "능력치 배분 · 남은 <points>"
+    intro: "<c:muted>누를 때마다 1포인트 배분</c:muted>"
+    label: "<c:text><stat></c:text>"
+    label_main: "<c:accent><stat></c:accent> <c:dim>· 주 능력치</c:dim>"
+    value: "<c:text><value></c:text> <c:dim>(배분 <spent>)</c:dim>"
+    main_note: "<c:accent>직업 주 능력치 · 피해가 가장 크게 오름</c:accent>"
+    click: "<c:primary>클릭</c:primary> <c:muted>1포인트 배분 · 남은 <points></c:muted>"
+    no_points: "<c:dim>남은 포인트 없음 · 레벨마다 3포인트</c:dim>"
+    none_left: "<prefix><c:warning>남은 능력치 포인트 없음</c:warning>"
+    desc:
+      strength: "<c:muted>주 능력치로 쓰는 직업의 피해</c:muted>"
+      dexterity: "<c:muted>치명타 확률, 공격 속도 · 주 능력치면 피해도</c:muted>"
+      intelligence: "<c:muted>최대 마나 · 주 능력치면 피해도</c:muted>"
+      vitality: "<c:muted>최대 생명력, 방어도 · 주 능력치면 피해도</c:muted>"
+      spirit: "<c:muted>최대 마나, 마나 회복, 재사용 대기 감소, 치유량 · 주 능력치면 피해도</c:muted>"
+
+  # ---------------------------------------------------------------- 안내 NPC 대화 선택지
+  guide:
+    next: "다음엔 뭘 하면 돼?"
+    next_tip: "<c:muted>지금 단계에서 할 일</c:muted>"
+    start: "항구 안내 부탁해."
+    start_tip: "<c:muted>단계별 안내 시작</c:muted>"
+
+  # ---------------------------------------------------------------- NPC 대사 (인물 말투)
+  voice:
+    offer:
+      speaker: "갑판장"
+      role: "연락선 · 루멘 항구 도착"
+      text: "다 왔어. 저기 저 불 보이지? 루멘 등대야. 항구 사람들은 이백 년째 안 꺼졌다고 우기는데, 나는 안 믿어. 하여간 첫 배로 온 사람은 등대 밑에 미라를 찾아가면 돼. 그 양반이 다 알려 줘. 짐 챙겼으면 내리고."
+      text_veteran: "또 왔네. 이번엔 새 얼굴이구먼. 길은 알지? 모르겠으면 미라한테 다시 물어보고. 자, 내려."
+    guide:
+      speaker: "미라"
+      ok: "알겠어."
+      detail: "<c:muted>할 일 목록 볼래.</c:muted>"
+      intro: "저기 등대 보여요? 저게 우리 등대예요. 이백 년 동안 한 번도 안 꺼졌어요. 정말이라니까요. 천천히 둘러보고 와요."
+      class: "짐부터 풀어 봐요. 손에 든 그 무기, 아직 어색하죠? 어떤 싸움을 하는 사람인지 먼저 알아 두면 덜 헤매요."
+      guide: "항구에서 자주 갈 데만 알려 줄게요. 가론 아저씨 무기점, 오르반 씨 대장간, 광장 신전, 누리네 게시판, 세실 씨 은행. 빛 따라가면 돼요. 어휴, 길 잃을까 봐 걱정이네."
+      training: "훈련장 허수아비부터 때려 봐요. 맞아도 불평 안 해요. 공명 자세는 손에 익을 때까지 몇 번이고 해 보고요. 파수꾼이 바닥에 뭐 그리면 무조건 피해요. 그거 아파요."
+      growth: "레벨 올랐죠? 능력치는 하고 싶은 싸움대로 나눠요. 그리고 그 반지, 주머니에 넣어 두지 말고 끼고 다녀요. 장비 창 장신구 칸이에요."
+      quest: "토비가 밀가루 포대 사이에 편지를 끼워 왔어요. 갈대피리 마을 브리타 촌장이 도와 달래요. 북쪽 길에 도적이 앉아서 마차가 못 내려온대요. 어휴, 그래서 요즘 빵이 작잖아요. 얘기 들어 줄래요?"
+
+  # ---------------------------------------------------------------- 관리자
+  admin:
+    done: "<prefix><c:success><player> · 처리 완료</c:success>"
+    no_change: "<prefix><c:warning><player> · 바뀐 것 없음</c:warning>"
+    no_character: "<prefix><c:error><player> · 불러온 캐릭터 없음</c:error>"
+    status: "<prefix><c:text><player></c:text> <c:muted>상태</c:muted> <c:accent><status></c:accent> <c:muted>단계</c:muted> <c:text><step></c:text> <c:dim>· 대상 <eligible> · 제안 <offers>회</c:dim>"
+    objective: "<c:dim>  ·</c:dim> <c:text><id></c:text> <c:muted><count>/<required></c:muted> <c:dim>완료 <done></c:dim>"
+    lists: "<c:dim>  · 보상</c:dim> <c:muted><rewards></c:muted> <c:dim>· 도움말</c:dim> <c:muted><tips></c:muted>"
+    unknown_step: "<prefix><c:error>계획에 없는 단계</c:error>"
+    unknown_tip: "<prefix><c:error>없는 도움말 id</c:error>"
+    validate: "<prefix><c:muted>튜토리얼 · 장소</c:muted> <c:text><stops></c:text> <c:muted>· 도움말</c:muted> <c:text><tips></c:text> <c:muted>· 단계</c:muted> <c:text><steps></c:text> <c:muted>· 목표</c:muted> <c:text><objectives></c:text> <c:muted>· 오류</c:muted> <c:error><errors></c:error> <c:muted>· 경고</c:muted> <c:warning><warnings></c:warning>"

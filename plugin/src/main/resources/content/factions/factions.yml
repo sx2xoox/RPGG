@@ -1,0 +1,73 @@
+# RESONA 세력과 평판. 형식: docs/modules/progression.md (Reputation)
+# thresholds: 1~8단계에 필요한 평판. 첫 값 0 아래(음수)는 0단계 「불신」.
+# 평판 출처: 현상 의뢰·퀘스트 보상(quest 모듈), 아래 kills 규칙(하루 상한 kill_daily_cap).
+
+bellwardens:
+  name: 종지기 기사단
+  order: 1
+  icon: gui/reputation/bellwardens
+  description:
+    - 종이 깨진 뒤에도 종탑을 떠나지 않은 사람들의 후예.
+    - 다시 종을 울리겠다는 맹세를 대대로 물려받는다.
+  floor: -3000
+  thresholds: [0, 300, 1200, 3000, 6000, 10000, 16000, 25000]
+  ranks: [불신, 낯선 이, 심부름꾼, 견습 종지기, 종탑 손님, 종지기의 벗, 맹세 동료, 종탑 수호자, 명예 종지기]
+  kills:
+    - {activity: kill, where: {mob_category: cultist}, amount: 3}
+    - {activity: kill, where: {mob_category: cultist, rank: [elite, champion]}, amount: 12}
+    - {activity: kill, key: archbishop_serban, amount: 60}
+  kill_daily_cap: 450
+  titles: {5: bw_friend, 8: bw_honorary}
+  rewards:
+    2: [{item: health_potion_rustwood, amount: 5}]
+    3: [{item: health_potion_belfry, amount: 5}, {item: mana_potion_belfry, amount: 5}]
+    5: [{item: scroll_protection, amount: 1}]
+    7: [{item: reforge_stone_2, amount: 2}]
+    8: [{item: scroll_blessing, amount: 2}]
+  shop: quartermaster
+
+glass_consortium:
+  name: 유리 상회
+  order: 2
+  icon: gui/reputation/glass_consortium
+  description:
+    - 유리 사구에서 시작한 상인 연합. 셈이 빠르고 약속은 문서로 남긴다.
+    - 사구 길을 지키는 사람에게는 값을 조금 깎아 준다.
+  floor: -3000
+  thresholds: [0, 300, 1200, 3000, 6000, 10000, 16000, 25000]
+  ranks: [거래 정지, 뜨내기, 외상 불가, 현금 손님, 단골, 거래처, 보증인, 동업자, 주주]
+  kills:
+    - {activity: kill, where: {zone: glass_dunes, mob_category: [undead, spirit]}, amount: 2}
+    - {activity: kill, key: [field_bandit, field_bandit_archer, bandit_captain], amount: 2}
+    - {activity: kill, key: mirror_queen_isera, amount: 50}
+  kill_daily_cap: 400
+  titles: {5: gc_client, 8: gc_shareholder}
+  rewards:
+    2: [{item: health_potion_dunes, amount: 5}]
+    3: [{item: reforge_stone_1, amount: 3}]
+    5: [{item: scroll_protection, amount: 1}]
+    7: [{item: health_potion_resonant, amount: 10}, {item: mana_potion_resonant, amount: 10}]
+    8: [{item: reforge_stone_3, amount: 1}]
+
+wildbloom:
+  name: 들꽃 순례단
+  order: 3
+  icon: gui/reputation/wildbloom
+  description:
+    - 바람에 실린 노래를 따라 걷는 순례자들.
+    - 길을 망치는 것들과 길 위의 사람을 괴롭히는 것들을 싫어한다.
+  floor: -3000
+  thresholds: [0, 300, 1200, 3000, 6000, 10000, 16000, 25000]
+  ranks: [쫓겨난 이, 지나가는 이, 길손, 동행, 쉼터 손님, 길동무, 노래꾼, 길잡이, 원로]
+  kills:
+    - {activity: kill, where: {mob_category: aberration}, amount: 2}
+    - {activity: kill, where: {zone: whispering_fields, mob_category: humanoid}, amount: 2}
+    - {activity: kill, key: devourer_amur, amount: 50}
+  kill_daily_cap: 400
+  titles: {5: wb_companion, 8: wb_elder}
+  rewards:
+    2: [{item: grilled_mackerel, amount: 5}]
+    3: [{item: health_potion_tundra, amount: 5}, {item: mana_potion_tundra, amount: 5}]
+    5: [{item: scroll_protection, amount: 1}]
+    7: [{item: harbor_grill_platter, amount: 5}]
+    8: [{item: scroll_blessing, amount: 2}]

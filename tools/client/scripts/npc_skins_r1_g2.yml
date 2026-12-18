@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: SkinQA52490
+  username: SkinQA70259
   join: localhost:25573
   game_dir: /home/user/mcclient/skins-game
 server:
@@ -76,26 +76,36 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/nuri",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1}}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/ivan",model:"wide"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_fields"}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/zaha",model:"slim"},equipment:{mainhand:{id:"minecraft:lantern",count:1}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_3m_garon_emi_pio_ben
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_3m_rahim_masa_cecil_orban
 - server:
   - tp {player} 7214.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_3m_felix_nuri_ivan_zaha
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_front_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -112,26 +122,36 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/nuri",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1}}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/ivan",model:"wide"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_fields"}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/zaha",model:"slim"},equipment:{mainhand:{id:"minecraft:lantern",count:1}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_3m_garon_emi_pio_ben
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_3m_rahim_masa_cecil_orban
 - server:
   - tp {player} 7214.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_3m_felix_nuri_ivan_zaha
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_back_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -152,6 +172,8 @@ steps:
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row1_side_8m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -168,26 +190,36 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/ona",model:"slim"},equipment:{mainhand:{id:"minecraft:poppy",count:1},head:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:npc/reed_hat"}}}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/brita",model:"slim"},equipment:{mainhand:{id:"minecraft:string",count:1},head:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:npc/reed_hat_ribbon"}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/dorka",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_front_3m_mira_bao_esa_lu
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_front_3m_tobi_kasim_haneui_popo
 - server:
   - tp {player} 7214.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_front_3m_gord_ona_brita_dorka
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_front_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_front_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -204,26 +236,36 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/ona",model:"slim"},equipment:{mainhand:{id:"minecraft:poppy",count:1},head:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:npc/reed_hat"}}}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/brita",model:"slim"},equipment:{mainhand:{id:"minecraft:string",count:1},head:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:npc/reed_hat_ribbon"}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/dorka",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_rustwood"}}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_back_3m_mira_bao_esa_lu
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_back_3m_tobi_kasim_haneui_popo
 - server:
   - tp {player} 7214.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_back_3m_gord_ona_brita_dorka
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_back_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_back_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -244,6 +286,8 @@ steps:
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row2_side_8m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -260,26 +304,36 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/edel",model:"slim"}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/seel",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_belfry"}},head:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:armor/heavy_helmet_belfry"}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:belfry_heavy"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:belfry_heavy"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:belfry_heavy"}}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/lupo",model:"wide"},equipment:{mainhand:{id:"minecraft:amethyst_shard",count:1}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_front_3m_pippin_ibra_tali_selma
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_front_3m_norman_isu_mor_bori
 - server:
   - tp {player} 7214.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_front_3m_gren_edel_seel_lupo
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_front_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_front_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -296,26 +350,36 @@ steps:
   - summon mannequin 7213.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/edel",model:"slim"}}
   - summon mannequin 7215.25 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/seel",model:"slim"},equipment:{mainhand:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_belfry"}},head:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"resona:armor/heavy_helmet_belfry"}},chest:{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:belfry_heavy"}}},legs:{id:"minecraft:leather_leggings",count:1,components:{"minecraft:equippable":{slot:"legs",asset_id:"resona:belfry_heavy"}}},feet:{id:"minecraft:leather_boots",count:1,components:{"minecraft:equippable":{slot:"feet",asset_id:"resona:belfry_heavy"}}}}}
   - summon mannequin 7216.75 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/lupo",model:"wide"},equipment:{mainhand:{id:"minecraft:amethyst_shard",count:1}}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_back_3m_pippin_ibra_tali_selma
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_back_3m_norman_isu_mor_bori
 - server:
   - tp {player} 7214.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_back_3m_gren_edel_seel_lupo
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_back_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_back_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -336,40 +400,54 @@ steps:
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row3_side_8m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=skin_qa]
   - summon mannequin 7208.50 100 7214.5 {Tags:["skin_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/training_dummy",model:"wide"}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_front_3m_training_dummy
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_front_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_front_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=skin_qa]
   - summon mannequin 7208.50 100 7214.5 {Tags:["skin_qa"],Rotation:[0f,0f],immovable:1b,hide_description:1b,profile:{texture:"resona:entity/npc/training_dummy",model:"wide"}}
-- wait: 2
+- wait: 3.5
 - server:
   - tp {player} 7208.50 100 7211.50 0 8
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_back_3m_training_dummy
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_back_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_back_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -379,6 +457,8 @@ steps:
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: row4_side_8m
 - server:
   - time set midnight
@@ -408,14 +488,20 @@ steps:
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 3
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row1_3m
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row1_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row1_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -436,14 +522,20 @@ steps:
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 3
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row2_3m
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row2_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row2_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -464,14 +556,20 @@ steps:
 - server:
   - tp {player} 7202.50 100 7211.50 0 8
 - wait: 3
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row3_3m
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row3_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row3_16m
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
@@ -481,14 +579,20 @@ steps:
 - server:
   - tp {player} 1802.12 100 7211.50 0 8
 - wait: 3
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row4_3m
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row4_8m
 - server:
   - tp {player} 7208.50 100 7198.50 0 3
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_lit_row4_16m
 - server:
   - setblock 7199 103 7213 air
@@ -516,6 +620,8 @@ steps:
 - server:
   - tp {player} 7208.50 100 7206.50 0 5
 - wait: 1.5
+- clear_chat
+- wait: 0.3
 - screenshot: night_dark_row1_8m
 - key: F1
 - wait: 1
@@ -526,64 +632,6 @@ steps:
   - time set noon
   - gamemode spectator {player}
 - wait: 2
-- chat: /rpgnpc tp garon
-- wait: 4
-- chat: /rpgnpc tp garon
-- wait: 2
-- server:
-  - execute as {player} at @s run tp @s ^ ^ ^-1
-  - execute as {player} at @s run tp @s ~ ~0 ~ ~ 5
-- wait: 3
-- clear_chat
-- wait: 0.5
-- screenshot: plugin_garon_03
-- chat: /rpgnpc tp garon
-- wait: 2
-- server:
-  - execute as {player} at @s run tp @s ^ ^ ^-6
-  - execute as {player} at @s run tp @s ~ ~2 ~ ~ 14
-- wait: 3
-- clear_chat
-- wait: 0.5
-- screenshot: plugin_garon_08
-- chat: /rpgnpc tp garon
-- wait: 2
-- server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
-  - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
-- wait: 3
-- clear_chat
-- wait: 0.5
-- screenshot: plugin_garon_16
-- chat: /rpgnpc tp emi
-- wait: 4
-- chat: /rpgnpc tp emi
-- wait: 2
-- server:
-  - execute as {player} at @s run tp @s ^ ^ ^-1
-  - execute as {player} at @s run tp @s ~ ~0 ~ ~ 5
-- wait: 3
-- clear_chat
-- wait: 0.5
-- screenshot: plugin_emi_03
-- chat: /rpgnpc tp emi
-- wait: 2
-- server:
-  - execute as {player} at @s run tp @s ^ ^ ^-6
-  - execute as {player} at @s run tp @s ~ ~2 ~ ~ 14
-- wait: 3
-- clear_chat
-- wait: 0.5
-- screenshot: plugin_emi_08
-- chat: /rpgnpc tp emi
-- wait: 2
-- server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
-  - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
-- wait: 3
-- clear_chat
-- wait: 0.5
-- screenshot: plugin_emi_16
 - chat: /rpgnpc tp zaha
 - wait: 4
 - chat: /rpgnpc tp zaha
@@ -607,7 +655,7 @@ steps:
 - chat: /rpgnpc tp zaha
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
@@ -636,7 +684,7 @@ steps:
 - chat: /rpgnpc tp ivan
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
@@ -665,7 +713,7 @@ steps:
 - chat: /rpgnpc tp mira
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
@@ -694,7 +742,7 @@ steps:
 - chat: /rpgnpc tp lu
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
@@ -723,7 +771,7 @@ steps:
 - chat: /rpgnpc tp tobi
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
@@ -752,12 +800,41 @@ steps:
 - chat: /rpgnpc tp kasim
 - wait: 2
 - server:
-  - execute as {player} at @s run tp @s ^ ^ ^-14
+  - execute as {player} at @s run tp @s ^ ^ ^-13
   - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
 - wait: 3
 - clear_chat
 - wait: 0.5
 - screenshot: plugin_kasim_16
+- chat: /rpgnpc tp garon
+- wait: 4
+- chat: /rpgnpc tp garon
+- wait: 2
+- server:
+  - execute as {player} at @s run tp @s ^ ^ ^-1
+  - execute as {player} at @s run tp @s ~ ~0 ~ ~ 5
+- wait: 3
+- clear_chat
+- wait: 0.5
+- screenshot: plugin_garon_03
+- chat: /rpgnpc tp garon
+- wait: 2
+- server:
+  - execute as {player} at @s run tp @s ^ ^ ^-6
+  - execute as {player} at @s run tp @s ~ ~2 ~ ~ 14
+- wait: 3
+- clear_chat
+- wait: 0.5
+- screenshot: plugin_garon_08
+- chat: /rpgnpc tp garon
+- wait: 2
+- server:
+  - execute as {player} at @s run tp @s ^ ^ ^-13
+  - execute as {player} at @s run tp @s ~ ~4 ~ ~ 12
+- wait: 3
+- clear_chat
+- wait: 0.5
+- screenshot: plugin_garon_16
 - server:
   - tp @e[type=mannequin,tag=skin_qa] ~ -200 ~
   - kill @e[type=mannequin,tag=skin_qa]

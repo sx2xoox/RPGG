@@ -239,14 +239,12 @@ final class CharacterSelectScreen extends Screen {
             }
         }
         if (pages() > 1) {
-            if (page > 0) set(Grid.slot(HINT_ROW, 0), toggle(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
+            if (page > 0) set(Grid.slot(HINT_ROW, 0), pager(Art.icon("gui/arrow_prev", Messages.get("ui.screen.prev"), List.of()), ctx -> {
                 page--;
-                sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
                 reopen();
             }));
-            if (page + 1 < pages()) set(Grid.slot(HINT_ROW, 8), toggle(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
+            if (page + 1 < pages()) set(Grid.slot(HINT_ROW, 8), pager(Art.icon("gui/arrow_next", Messages.get("ui.screen.next"), List.of()), ctx -> {
                 page++;
-                sound(org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.0f);
                 reopen();
             }));
         }
@@ -264,7 +262,7 @@ final class CharacterSelectScreen extends Screen {
                     List.of(Messages.get("clazz.select.delete.lore", Text.ph("class", name), Text.ph("level", ch.level())))),
                     ctx -> ctl.startDeletion(viewer, ch)));
         } else {
-            var none = gg.resona.ui.menu.Button.display(Art.blank(Messages.get("clazz.select.none.name"),
+            var none = disabled(Art.blank(Messages.get("clazz.select.none.name"),
                     List.of(Messages.get("clazz.select.none.lore"))));
             for (int col = PLAY_COL; col <= PLAY_COL + 4; col++) set(Grid.slot(NAV_ROW, col), none);
         }
@@ -272,7 +270,7 @@ final class CharacterSelectScreen extends Screen {
 
     private gg.resona.ui.menu.Button slotButton(int slot, int unlocked) {
         if (slot >= unlocked) {
-            return gg.resona.ui.menu.Button.display(Art.blank(Messages.get("clazz.select.locked.name"),
+            return disabled(Art.blank(Messages.get("clazz.select.locked.name"),
                     List.of(Messages.get("clazz.select.locked.lore"))));
         }
         Optional<CharacterSummary> ch = at(slot);

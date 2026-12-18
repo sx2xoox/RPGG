@@ -1,0 +1,82 @@
+# RESONA 튜토리얼 - 상황별 도움말. 형식: docs/modules/tutorial.md §3.2
+# 캐릭터마다 trigger 하나당 처음 한 번만 뜬다(설정에서 끌 수 있음). /튜토리얼 도움말 에서 다시 본다.
+# suppress_during: 튜토리얼이 같은 내용을 가르치는 동안에는 미룬다.
+
+inventory:
+  trigger: inventory
+  order: 1
+  title: 가방과 장비
+  toast: 아이템에 마우스를 올리면 능력치와 희귀도가 보인다
+  icon: gui/feature/equipment
+  lines:
+    - 방어구는 갑옷 칸에 낀다. 반지·목걸이·유물은 장비 창의 장신구 칸에 낀다.
+    - 툴팁 위쪽 색이 희귀도다. 일반, 고급, 희귀, 영웅, 전설, 신화 순.
+    - 쓰지 않는 장비는 상점에 팔거나 대장간에서 분해한다.
+
+loot:
+  trigger: loot
+  order: 2
+  title: 전리품
+  toast: 쓰러뜨린 몬스터의 전리품은 잠시 내 몫으로 남는다
+  icon: gui/quest/rewards
+  lines:
+    - 바닥에 떨어진 전리품은 60초 동안 처치한 사람만 주울 수 있다. 파티원은 함께 줍는다.
+    - 가방이 차서 못 받은 지급품은 우편함으로 간다.
+    - 전리품은 5분이 지나면 사라진다.
+
+level_up:
+  trigger: level_up
+  order: 3
+  title: 레벨 업
+  toast: 레벨마다 능력치 포인트 3, 스킬 포인트 1
+  icon: gui/feature/character
+  lines:
+    - 능력치 포인트는 힘·민첩·지능·체력·정신에 나눠 쓴다. 직업 주 능력치가 피해를 가장 크게 올린다.
+    - 스킬 포인트는 스킬 창에서 쓴다.
+    - /튜토리얼 능력치 로 바로 나눌 수 있다.
+  suppress_during: [growth]
+
+death:
+  trigger: death
+  order: 4
+  title: 쓰러졌을 때
+  toast: 가방은 그대로, 경험치만 조금 잃는다
+  icon: gui/waystone
+  lines:
+    - 쓰러져도 아이템은 떨어뜨리지 않는다. 경험치가 조금 깎인다.
+    - 깨어나면 30초 동안 흐트러진 울림 상태가 된다. 그동안 주는 피해가 줄어든다.
+    - 부활 지점은 신전에서 바꿀 수 있다.
+
+elite:
+  trigger: elite
+  order: 5
+  title: 정예 몬스터
+  toast: 이름 앞에 붙은 접두어가 특수 능력이다
+  icon: gui/quest/main
+  lines:
+    - 정예와 용사는 일반 몬스터보다 단단하고 아프다. 대신 전리품이 좋다.
+    - 이름 앞에 붙은 접두어가 이 몬스터의 특수 능력이다.
+    - 바닥에 공격 범위가 그려지면 그 밖으로 피한다.
+
+rare_item:
+  trigger: rare_item
+  order: 6
+  title: 희귀 장비
+  toast: 좋은 장비는 잠가 두면 실수로 팔거나 분해하지 않는다
+  icon: gui/rarity/rare
+  lines:
+    - 희귀 이상 장비는 무작위 접사가 둘 이상 붙는다.
+    - 인벤토리에서 쉬프트+우클릭으로 잠그면 분해·판매·버리기·거래가 막힌다.
+    - 당장 안 쓸 장비는 은행에 맡겨 둔다.
+
+waystone:
+  trigger: waystone
+  order: 7
+  title: 공명 신전
+  toast: 공명한 신전 사이는 골드를 내고 순간 이동한다
+  icon: gui/feature/waystones
+  lines:
+    - 신전에 손을 얹으면 공명한다. 공명한 신전끼리는 3초 공명 후 이동한다.
+    - 공명하는 동안 움직이거나 공격받으면 취소된다.
+    - 처음 공명한 신전이 기본 부활 지점이다.
+  suppress_during: [guide]

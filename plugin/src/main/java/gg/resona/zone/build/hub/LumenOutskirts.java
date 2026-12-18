@@ -39,7 +39,7 @@ import java.util.Set;
  */
 public final class LumenOutskirts {
 
-    public static final int VERSION = 4;
+    public static final int VERSION = 5;
 
     /** Coastal meadow: short grass, dune-edge daisies and bluets, few tall stems (the sea wind keeps it low). */
     static final Cover.Style MEADOW = new Cover.Style(0.50, 0.14, 0.12,
@@ -518,7 +518,7 @@ public final class LumenOutskirts {
         // lantern room on the 3x3 centre; a corbel of upturned stairs round it
         int ax = Math.abs(ix), az = Math.abs(iz);
         if (ax <= 1 && az <= 1) {
-            String glass = s < 0 ? "RED_STAINED_GLASS_PANE" : "LIME_STAINED_GLASS_PANE";
+            String glass = s < 0 ? "RED_STAINED_GLASS" : "LIME_STAINED_GLASS";   // full blocks: the colour reads at night
             for (int y = top + 1; y <= top + 2; y++) {
                 BlockSpec b = ax == 0 && az == 0 ? BlockSpec.of("SEA_LANTERN")
                         : ax == 1 && az == 1 ? BlockSpec.of("POLISHED_DEEPSLATE_WALL") : BlockSpec.of(glass);

@@ -65,7 +65,7 @@ public final class MenuService implements Listener {
             if (clicked == e.getView().getTopInventory()) {
                 Button b = menu.button(e.getSlot());
                 if (b != null && b.onClick() != null) {
-                    player.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.35f, 1.4f));
+                    if (!b.silent()) player.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.35f, 1.4f));
                     b.onClick().accept(ctx);
                 }
             } else {

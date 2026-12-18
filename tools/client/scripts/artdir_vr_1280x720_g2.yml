@@ -212,6 +212,78 @@ steps:
 - wait: 1
 - server:
   - execute at {player} run setblock ~ ~ ~2 air
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 smithing_table
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: smithing
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 stonecutter[facing=north]
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: stonecutter
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run setblock ~ ~ ~2 loom[facing=north]
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: loom
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run fill ~-1 ~-1 ~1 ~1 ~-1 ~3 iron_block
+  - execute at {player} run setblock ~ ~ ~2 beacon
+- wait: 6
+- look:
+  - 0
+  - 29
+- wait: 1
+- clear_chat
+- click: right
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 1
+- screenshot: beacon
+- key: Escape
+- wait: 1
+- server:
+  - execute at {player} run setblock ~ ~ ~2 air
+  - execute at {player} run fill ~-1 ~-1 ~1 ~1 ~-1 ~3 smooth_stone
 - clear_chat
 - wait: 1
 - screenshot: hud_xp_level

@@ -79,6 +79,7 @@ public final class SkillMenu extends Menu {
         }));
         set(49, Button.of(summary(), this::clickSummary));
         set(53, Button.of(settingsIcon(), this::clickSettings));
+        set(43, Button.display(crossSlotIcon()));
         set(50, Button.of(talentsIcon(), ctx -> {
             if (alive()) classes.openTalentMenu(viewer, this::reopen);
         }));
@@ -131,7 +132,17 @@ public final class SkillMenu extends Menu {
                     Text.ph("rank", nextRank)));
         }
         if (learned) b.lore(Messages.item(isPicked ? "clazz.menu.skill.picked" : "clazz.menu.skill.hint_pick"));
-        return b.glint(isPicked).hideVanillaTooltip().menuItem().build();
+        // unlearned = grey copy of the icon (pack: items/ui_states.yml), so learned skills stand out at a glance
+        return gg.resona.ui.menu.IconState.dimIf(b.glint(isPicked).hideVanillaTooltip().menuItem().build(), !learned);
+    }
+
+    /** Slot 43 (the crystal-rimmed socket): 공명 교차, not in the game yet - say so instead of an unexplained hole. */
+    private ItemStack crossSlotIcon() {
+        return ItemBuilder.of(Material.PAPER).model(PackModels.pick("gui/slot_locked", null))
+                .name(Messages.item("clazz.menu.cross.name"))
+                .lore(Messages.item("clazz.menu.cross.lore"))
+                .lore(Messages.item("clazz.menu.cross.locked"))
+                .hideVanillaTooltip().menuItem().build();
     }
 
     private ItemStack barIcon(int slot, SkillDef def) {

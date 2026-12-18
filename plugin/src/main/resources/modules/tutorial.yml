@@ -1,0 +1,107 @@
+# RESONA - tutorial (첫 상륙 안내) settings. See docs/modules/tutorial.md.
+
+# New characters get the first dialog (watch the intro / straight to the harbour / skip) after they arrive.
+# Characters created before the module ran are never prompted; they can start from /튜토리얼.
+auto-offer: true
+# How many times the first dialog is shown on its own (closing it with Esc counts) before it waits for /튜토리얼.
+max-offers: 2
+# NPC that answers "다음엔 뭘 하면 돼?" in her greeting while the tutorial runs.
+guide-npc: mira
+# Hub anchor new characters are moved to before the intro (empty = stay at the spawn point).
+start-anchor: tutorial_start
+# Ticks after the character loads before the tutorial reacts (chunks and the HUD settle first).
+start-delay-ticks: 40
+
+intro:
+  # Each scene: titles tutorial.intro.<id>.title/subtitle (lang), camera turned towards the anchor <look>
+  # (<look-height> blocks above it), panning from <pan-from> when set. Movement is frozen while it plays.
+  scenes:
+    - {id: lighthouse, look: lighthouse, look-height: 14, pan-from: harbor, ticks: 110}
+    - {id: plaza, look: plaza, look-height: 2, ticks: 100}
+    - {id: gate, look: gate_north, look-height: 4, ticks: 100}
+  # Sneak skips a scene once it has run this long.
+  min-ticks-before-skip: 20
+
+guide:
+  trail:
+    # Client-side particles (only the player sees them) from the player towards the current target.
+    particle: end_rod
+    interval-ticks: 10
+    spacing: 1.6
+    length: 12
+    # No trail when the target is closer than this.
+    min-distance: 6
+
+training:
+  zone: lumen_training_yard
+  # Anchor the scripted mob spawns from (plus dodge.offset) and that the guidance points at.
+  anchor: trainer
+  dummy-hits: 5
+  dummies:
+    # Training dummies stand on every <anchor-prefix>N anchor and are put back when missing (loaded chunks only).
+    maintain: true
+    anchor-prefix: training_dummy_
+    level: 1
+    check-seconds: 30
+  # Enter Resonance Stance (F) once.
+  stance: true
+  # Skill slots to cast once each (1-based). Empty slots count as done.
+  skills: [1, 2]
+  dodge:
+    # Telegraphed attacks to step out of. 0 removes the objective.
+    count: 1
+    # A weak copy of this mob, only for this player (no loot, no rewards, leashed to the yard).
+    mob: scarecrow_sentinel
+    ability: straw_burst
+    level: 1
+    hp-scale: 6
+    damage-scale: 0.05
+    leash: 9
+    offset: [0, 0, 8]
+    # Server-wide cap of scripted mobs; players beyond it wait (the objective is not skipped).
+    max-active: 6
+
+growth:
+  # Spend the attribute points (own screen, /튜토리얼 능력치).
+  attributes: true
+  # Wear an accessory (the growth reward ring, or any other).
+  equip: true
+
+quest:
+  # First main quest to accept (giver's dialogue, or the step screen when the npc module is off).
+  main: ch1_01_letter
+  # Entering a zone of one of these types finishes "leave town".
+  depart-types: [field]
+  depart-anchor: gate_north
+
+rewards:
+  # Every reward is granted at most once per character, also across skip, reset and relog.
+  starter:
+    gold: 40
+    on-skip: true
+  training:
+    # XP up to this level (never down) once the training yard is done.
+    to-level: 2
+    on-skip: true
+  equip:
+    item: ring_fields
+    rarity: uncommon
+    item-level: 1
+    bind: true
+    on-skip: true
+  complete:
+    gold: 120
+    items:
+      - {item: health_potion_fields, amount: 5}
+    on-skip: false
+
+reminders:
+  # A gentle chat reminder after this long without progress, at most max-per-step times per step.
+  idle-seconds: 150
+  gap-seconds: 120
+  max-per-step: 3
+
+tips:
+  # Delay before a contextual tip shows (lets loot and level-up effects play first).
+  delay-ticks: 30
+  toast-ms: 6000

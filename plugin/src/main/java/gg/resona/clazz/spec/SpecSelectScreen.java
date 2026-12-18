@@ -31,12 +31,13 @@ import java.util.List;
  *  role (34)                          | role
  *  description (46, 58)               | description
  *  ◆ passive name (70)                | ◆ passive name
- *  passive summary (82)               | passive summary
  * row 4 [s30][s45][s60][psv]  .       [s30][s45][s60][psv]
- * row 5 [back][== choose A ==][info][== choose B ==]
+ * row 5 [back][== choose A ==]  .     [== choose B ==][info]
  * </pre>
- * Skill and passive icons carry the exact numbers in their tooltips. In change mode the current
- * specialization's button is disabled and the header shows the gold cost.
+ * Text stops at line 70 (glyphs end at y 80) so nothing touches the row-4 wells (y 89); the passive's
+ * summary and the exact numbers live in the skill and passive icon tooltips. Column 4 is the gutter
+ * between the two specs on both button rows. In change mode the current specialization's button is
+ * disabled and the header shows the gold cost.
  */
 final class SpecSelectScreen extends Screen {
 
@@ -49,7 +50,7 @@ final class SpecSelectScreen extends Screen {
     private static final int[] RIGHT_ICONS = {5, 6, 7, 8};
     private static final int BACK_COL = 0;
     private static final int LEFT_BUTTON = 1;     // 3 cells: 1..3
-    private static final int INFO_COL = 4;
+    private static final int INFO_COL = 8;
     private static final int RIGHT_BUTTON = 5;    // 3 cells: 5..7
 
     private final SpecFlow flow;
@@ -102,10 +103,6 @@ final class SpecSelectScreen extends Screen {
             block(c, desc, Grid.bodyTop(2), Grid.bodyTop(3), x, Canvas.Align.LEFT);
             c.text(fonts.body(), Grid.bodyTop(4), x, fit(Messages.get("clazz.spec.screen.passive",
                     Text.ph("passive", Text.mm(sp.passiveName() == null ? "" : sp.passiveName()))), COL_WIDTH), Canvas.Align.LEFT);
-            if (!sp.passiveDescription().isEmpty()) {
-                c.text(fonts.body(), Grid.bodyTop(5), x, fit(Messages.get("clazz.spec.screen.passive_text",
-                        Text.ph("text", Text.mm(sp.passiveDescription().getFirst()))), COL_WIDTH), Canvas.Align.LEFT);
-            }
             int[] cols = k == 0 ? LEFT_ICONS : RIGHT_ICONS;
             for (int col : cols) c.glyph(Art.well(ICON_ROW), Grid.slotX(col));
             int button = k == 0 ? LEFT_BUTTON : RIGHT_BUTTON;
@@ -137,12 +134,8 @@ final class SpecSelectScreen extends Screen {
             tip.add(Messages.get("clazz.spec.screen.choose_tip", Text.ph("spec", Text.mm(sp.name()))));
             if (disabled) {
                 tip.add(Messages.get("clazz.spec.screen.current_tip"));
-                set(Grid.slot(NAV_ROW, k == 0 ? LEFT_BUTTON : RIGHT_BUTTON), gg.resona.ui.menu.Button.display(
-                        Art.blank(Messages.get("clazz.spec.screen.current"), tip)));
-                for (int cc = 1; cc < 3; cc++) {
-                    set(Grid.slot(NAV_ROW, (k == 0 ? LEFT_BUTTON : RIGHT_BUTTON) + cc), gg.resona.ui.menu.Button.display(
-                            Art.blank(Messages.get("clazz.spec.screen.current"), tip)));
-                }
+                spanRow(disabled(Art.blank(Messages.get("clazz.spec.screen.current"), tip)),
+                        NAV_ROW, k == 0 ? LEFT_BUTTON : RIGHT_BUTTON, (k == 0 ? LEFT_BUTTON : RIGHT_BUTTON) + 2);
                 continue;
             }
             var pick = action(Art.blank(Messages.get("clazz.spec.screen.choose"), tip), ctx -> {

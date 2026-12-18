@@ -17,8 +17,7 @@ import java.util.Map;
  */
 public record FactionDef(String id, String name, String description, String icon, int order, RankTable table,
                          List<String> rankNames, List<KillRule> kills, int killDailyCap,
-                         Map<Integer, String> rankTitles, Map<Integer, List<ItemReward>> rankRewards, String shop,
-                         String hostileTo) {
+                         Map<Integer, String> rankTitles, Map<Integer, List<ItemReward>> rankRewards, String shop) {
 
     public record KillRule(ActivityFilter filter, int amount) {
     }

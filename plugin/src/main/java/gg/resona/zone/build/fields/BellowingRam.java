@@ -48,7 +48,7 @@ public final class BellowingRam implements SitePlanner {
 
     @Override
     public int version() {
-        return 4;
+        return 5;
     }
 
     @Override
@@ -82,6 +82,7 @@ public final class BellowingRam implements SitePlanner {
     private static final int HSEG = 64;
     private static final double SCALE = 1.3;
     private static final double TURN = Math.toRadians(38);
+    private static final double YAW = 40;   // statue turned off the site facing (degrees)
 
     @Override
     public BlockPlan plan(SiteContext ctx) {
@@ -92,8 +93,11 @@ public final class BellowingRam implements SitePlanner {
         int base = g.top(cx, cz);
         // authored about 19 units tall, built at 1.3 (the crown of the horns ~25 above the knoll); set back three
         // blocks so the offering plaza in front of the muzzle stays on the knoll top
-        double hx = Math.cos(Math.toRadians(facing)), hz = Math.sin(Math.toRadians(facing));
-        Frame f = new Frame(cx + 0.5 - 3 * hx, base + 1, cz + 0.5 - 3 * hz, facing, 0, SCALE);
+        // the site faces the village; the ram itself is turned YAW off that line so from the village road (and the
+        // pilgrim stair's last turn) it reads three-quarter, horns and body both, instead of a dark face on a column
+        double yaw = facing + YAW;
+        double hx = Math.cos(Math.toRadians(yaw)), hz = Math.sin(Math.toRadians(yaw));
+        Frame f = new Frame(cx + 0.5 - 3 * hx, base + 1, cz + 0.5 - 3 * hz, yaw, 0, SCALE);
         long salt = ctx.seed;
 
         Sculpture s = new Sculpture();

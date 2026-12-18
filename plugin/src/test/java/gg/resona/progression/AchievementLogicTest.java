@@ -131,6 +131,18 @@ class AchievementLogicTest {
         assertTrue(ValueMatcher.of("boss", "world_boss").test("world_boss"));
         assertTrue(ValueMatcher.of("poi:*").test("poi:iron_oak"));
         assertFalse(ValueMatcher.of("poi:*").test(null));
+        assertTrue(ValueMatcher.of("*:refund").test("forge:enhance:refund"));
+        assertFalse(ValueMatcher.of("!*:refund").test("forge:enhance:refund"));
+        // negations are AND-ed, positives OR-ed
+        ValueMatcher earned = ValueMatcher.of("!*:refund", "!mail");
+        assertTrue(earned.test("mob:echo_rat"));
+        assertFalse(earned.test("mail"));
+        assertFalse(earned.test("x:refund"));
+        assertTrue(earned.test(null));
+        ValueMatcher mixed = ValueMatcher.of("mob:*", "quest:*", "!mob:herald_of_silence");
+        assertTrue(mixed.test("quest:ch1_01_letter"));
+        assertFalse(mixed.test("mob:herald_of_silence"));
+        assertFalse(mixed.test("loot"));
         String[] p = new String[1];
         assertNull(ValueMatcher.parse(List.of(">=x"), p));
         assertNotNull(p[0]);
