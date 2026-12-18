@@ -42,7 +42,7 @@ Gradle 작업 (`cd plugin`):
 | `sha1()`, `artifact()`, `url(Player)` | 사용 중인 팩 해시·원본·그 플레이어가 받을 주소 |
 | `manifest()`, `hasItemModel(id)` | 플레이어가 받는 팩의 실제 내용(아이템 모델·장비 외형·폰트·툴팁 테두리) |
 | `send(Player)` | 지금 팩을 다시 보냄(기존 서버 팩 대체) |
-| `reload()` → `ReloadResult` | 설정·팩 다시 읽기. 해시가 바뀌면 접속자에게 순서대로 전송 |
+| `reload()` → `CompletableFuture<ReloadResult>` | 설정·팩 다시 읽기. 팩 읽기·해시·목록 작성은 비동기, 교체는 메인 스레드(완료도 메인). 해시가 바뀌면 접속자 전원, 같으면 아직 팩을 못 받은 접속자에게만 순서대로 전송. 진행 중에 다시 부르면 같은 작업에 합류 |
 | `addReferenceSource(id, Supplier<Collection<PackReference>>)` | `/rpgpack check` 에 참조 목록 제공(다른 모듈용 SPI) |
 | `check()` → `ManifestReport` | 등록된 모든 참조를 팩·글리프 표와 비교 |
 
@@ -70,8 +70,11 @@ Gradle 작업 (`cd plugin`):
 - 내장 HTTP 서버(`com.sun.net.httpserver`): 경로는 `/<host.path>/<sha1>.zip` **하나만** 존재한다(정확히 일치, 그 밖은 404). GET·HEAD 만
   허용(그 밖은 405 + `Allow`). 응답은 `Content-Type: application/zip`, 정확한 `Content-Length`, ETag(=SHA-1), `Cache-Control: immutable`.
   HEAD 는 본문 없이 길이만, `If-None-Match` 일치 시 304. 200 이외 응답은 본문이 없다.
-- 주소(IP)별 토큰 버킷(`host.rate-limit`, 기본 60초에 30회; 넘으면 429 + `Retry-After`), 동시 전송 상한(`host.max-concurrent`, 넘으면
-  503 + `Retry-After`). PC방처럼 한 IP 뒤에 여러 명이 있는 환경을 고려해 제한을 넉넉하게 잡았다.
+- 주소(IP)별 토큰 버킷(`host.rate-limit`, 기본 60초에 30회; 넘으면 429 + `Retry-After`). 동시 전송 상한은 전체(`host.max-concurrent`)와
+  주소별(`host.max-per-address`) 두 가지다. 상한을 넘은 다운로드는 곧바로 거절하지 않고 최대 45초 줄을 서서 기다린 뒤에야 503 +
+  `Retry-After` 를 받는다. 클라이언트는 실패한 다운로드를 다시 시도하지 않아, 즉시 503 을 주면 접속 몰림 때 strict 모드에서 그대로
+  쫓겨나기 때문이다. 주소별 상한은 느리게 읽는 클라이언트 하나가 자리를 모두 차지하는 것을 막는다. 요청은 가상 스레드에서 처리해
+  대기 중인 요청이 다른 요청의 처리 스레드를 빼앗지 않는다. PC방처럼 한 IP 뒤에 여러 명이 있는 환경을 고려해 제한을 넉넉하게 잡았다.
 - 팩 교체 후 이전 버전은 `host.previous-grace-seconds`(기본 600초) 동안 계속 내려준다. 교체 직전에 다운로드를 시작한 클라이언트가
   실패해 쫓겨나지 않게 하기 위해서다.
 - 다운로드 주소: `host.public-url`(리버스 프록시·TLS·다른 호스트명) → 비어 있으면 **플레이어가 접속에 쓴 주소**(핸드셰이크 호스트명,
@@ -101,6 +104,7 @@ id 가 버전마다 달라서 지난 버전에 대한 늦은 응답은 무시된
 | `DISCARDED` | 무시(새 전송이 대체함) | 같음 |
 
 - `delivery.exempt` 의 이름/UUID 는 strict 에서도 끊지 않는다(팩 제안은 `required=false` 로 받는다). 응답하지 않는 테스트 봇용.
+  설정 단계에 붙잡아 두지도 않고 입장 후에 제안하므로, 응답하지 않는 봇도 바로 들어온다.
   mineflayer 봇은 설정 단계 팩 요청에 스스로 답하지 않으므로, 봇 스크립트에서 `bot.acceptResourcePack()` 를 부르거나 exempt 에 넣는다.
 - 입장 후 전송은 1초마다 시간 초과를 확인한다(대기 중인 플레이어만 해당).
 - `/rpgpack reload` 로 해시가 바뀌면 접속자를 대기열에 넣고 초당 `reload-push-per-second` 명씩 보낸다(갱신 안내 메시지 포함).
@@ -116,6 +120,7 @@ id 가 버전마다 달라서 지난 버전에 대한 늦은 응답은 무시된
 | `items` | 아이템 `model`(기본값 `<분류>/<id>` 포함), `equipment_asset`, 희귀도별 툴팁 테두리 `resona:<rarity>`·`resona:set` |
 | `skills` | 스킬 아이콘 모델(기본 `skill/<id>`) |
 | `npcs` | NPC 가 쓰는 모델 장비(`{model: …}`), 역할 글리프(`icon`) |
+| `mobs` | 몬스터 장비 모델(`model`), 원거리 공격·스킬 투사체 모델, 이름표 글리프(`icon`) |
 | `glyph_fonts` | `glyphs.json` 의 모든 글리프가 가리키는 폰트 |
 | `runtime_glyphs` | 실행 중 코드가 요청했지만 글리프 표에 없던 이름(`Glyphs.missing()`) |
 
@@ -129,7 +134,7 @@ id 가 버전마다 달라서 지난 버전에 대한 늦은 응답은 무시된
 |---|---|---|
 | `/리소스팩` (`/resourcepack`) | 모두 | 팩 다시 받기(soft 에서 거절했다가 마음을 바꾼 경우, 다운로드 실패). `resend-cooldown-seconds` 제한 |
 | `/rpgpack` (`/rpack`) | `resona.admin` | 원본·크기·SHA-1(클릭 복사)·배포 상태·HTTP 통계·상태별 접속자 수 |
-| `/rpgpack reload` | `resona.admin` | `modules/pack.yml` 과 팩 다시 읽기, 새 해시면 접속자에게 전송 |
+| `/rpgpack reload` | `resona.admin` | `modules/pack.yml` 과 팩 다시 읽기(비동기, 끝나면 결과 메시지), 새 해시면 접속자 전원에게, 같은 해시면 아직 못 받은 접속자에게 전송 |
 | `/rpgpack send <플레이어>` | `resona.admin` | 선택자 지원(`@a`) |
 | `/rpgpack check` | `resona.admin` | 누락 참조를 종류별로. 채팅은 종류당 8개, 전체 목록은 콘솔 |
 | `/rpgpack url` | `resona.admin` | 실행한 플레이어가 받을 다운로드 주소(클릭 복사) |
@@ -144,7 +149,7 @@ id 가 버전마다 달라서 지난 버전에 대한 늦은 응답은 무시된
 | `host.enabled` / `bind` / `port` | `true` / `0.0.0.0` / `auto` | 내장 HTTP 서버. `auto` = 게임 포트 + 1000(25565 → 26565, 한 호스트의 여러 서버가 겹치지 않음), 숫자로 고정 가능 |
 | `host.public-url` | "" | 클라이언트용 기본 주소. 비우면 접속 주소 |
 | `host.path` | `resona-pack` | 경로 한 단계 `[a-z0-9_-]` |
-| `host.threads` / `max-concurrent` | 4 / 64 | 작업 스레드, 동시 전송 |
+| `host.max-concurrent` / `max-per-address` | 64 / 8 | 전체·주소별 동시 전송(넘으면 최대 45초 대기 후 503) |
 | `host.rate-limit.requests` / `per-seconds` | 30 / 60 | IP별 요청 제한 |
 | `host.previous-grace-seconds` | 600 | 이전 버전 유지 |
 | `delivery.enabled` / `phase` / `enforce` | `true` / `configuration` / `strict` | §4 |
@@ -170,7 +175,7 @@ id 가 버전마다 달라서 지난 버전에 대한 늦은 응답은 무시된
 ## 9. 테스트
 
 `PackDigestTest`(알려진 SHA-1 벡터, 스트림=메모리), `PackRouterTest`(경로 필터링, 메서드, 이전 버전 유예), `PackHttpServerTest`(실제
-HTTP: GET 바이트·헤더, HEAD, 404/405, 304, 429), `RateLimiterTest`, `PackManifestTest`(항목 해석, 포맷, 비교 보고서), `DeliveryPolicyTest`,
+HTTP: GET 바이트·헤더, HEAD, 404/405, 304, 429), `RateLimiterTest`, `TransferSlotsTest`(전체·주소별 상한, 대기 후 배정, 대기 시간 초과), `PackManifestTest`(항목 해석, 포맷, 비교 보고서), `DeliveryPolicyTest`,
 `UrlResolverTest`(우선순위, 호스트명 정리), `PackConfigTest`, `PackSourcesTest`, `PackLangKeysTest`, `EmbeddedPackTest`.
 
 ## 10. Art requirements

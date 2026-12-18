@@ -89,11 +89,14 @@ stopped_clockwork:
   radius: 14
   discovery_xp: 900
 
+# 사구 명소(docs/WORLD.md §3.4, §22). 우물·묻힌 대상은 world/layout.yml 부지 좌표 그대로다.
+# 굳은 유리 호수 (1210, -1010)·프리즘 첨탑 (1340, -560) 부지는 옛 동심원 사구 지역(800–1200) 밖이라 지역 모양이 layout 으로
+# 바뀔 때(§11.1) 옮기거나 더한다 — 그때 유리 호수는 석상 명소와 겹치지 않게 호수 남동쪽 길목 (1245, -1080) 반지름 30 으로.
 consortium_well:
   name: 상회의 마른 우물
   zone: glass_dunes
-  location: [-1150, 180]
-  radius: 10
+  location: [1000, -290]
+  radius: 14
   codex: lore_consortium_well
   discovery_xp: 3200
   description:
@@ -105,6 +108,15 @@ glass_lake:
   location: [-880, -420]
   radius: 16
   discovery_xp: 3200
+
+buried_caravan:
+  name: 모래에 묻힌 대상
+  zone: glass_dunes
+  location: [720, -800]
+  radius: 18
+  discovery_xp: 3200
+  description:
+    - 돛대 끝 깃발은 아직 상회 색이다. 짐칸 자물쇠는 안에서 잠겨 있었다.
 
 frozen_bell_post:
   name: 얼어붙은 종루

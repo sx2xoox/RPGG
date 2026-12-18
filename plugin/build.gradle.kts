@@ -158,8 +158,12 @@ val buildPack by tasks.registering(PackBuildTask::class) {
         repoRoot.resolve("resourcepack/build/manifest.json"),
         embeddedPack,
         glyphTable,
-        file("src/main/resources/screen_fonts.json"),
     )
+    // one <set>_fonts.json per font set (resourcepack/fonts/<set>/fonts.yml)
+    outputs.files(provider {
+        repoRoot.resolve("resourcepack/fonts").listFiles { f -> f.resolve("fonts.yml").isFile }.orEmpty()
+            .map { file("src/main/resources/${it.name}_fonts.json") }
+    })
 }
 
 tasks.register<PackBuildTask>("checkPack") {

@@ -69,6 +69,8 @@ public final class SettingsMenu extends Menu {
         for (int i = 0; i < current.size(); i++) {
             SettingEntry e = current.get(i);
             java.util.function.Consumer<gg.resona.ui.menu.ClickContext> click = ctx -> {
+                // A double click sends LEFT, LEFT, DOUBLE_CLICK: without the filter a toggle would flip three times.
+                if (!UiKit.plainClick(ctx.click())) return;
                 e.click().accept(viewer, ctx.right());
                 UiKit.cue(viewer, UiKit.Cue.TOGGLE);
                 if (viewer.getOpenInventory().getTopInventory().getHolder(false) == this) refresh();

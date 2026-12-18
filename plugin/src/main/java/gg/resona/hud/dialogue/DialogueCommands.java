@@ -74,7 +74,7 @@ final class DialogueCommands {
     }
 
     private int set(CommandContext<CommandSourceStack> ctx, java.util.function.Consumer<DialogueSettings> change) {
-        if (!(ctx.getSource().getSender() instanceof Player p)) {
+        if (!(self(ctx) instanceof Player p)) {
             Messages.send(ctx.getSource().getSender(), "hud.cmd.players_only");
             return 0;
         }
@@ -85,14 +85,14 @@ final class DialogueCommands {
     }
 
     private int overview(CommandContext<CommandSourceStack> ctx) {
-        if (!(ctx.getSource().getSender() instanceof Player p)) {
+        if (!(self(ctx) instanceof Player p)) {
             Messages.send(ctx.getSource().getSender(), "hud.cmd.players_only");
             return 0;
         }
         DialogueSettings st = svc.settings(p);
         p.sendMessage(Messages.get("hud.dialogue.settings.head"));
-        p.sendMessage(Messages.get("hud.dialogue.settings.speed", Text.ph("value", Messages.get("hud.dialogue.settings.speed_" + st.speed().name().toLowerCase(java.util.Locale.ROOT)))));
-        p.sendMessage(Messages.get("hud.dialogue.settings.mode", Text.ph("value", Messages.get("hud.dialogue.settings.mode_" + st.modeOrDefault().name().toLowerCase(java.util.Locale.ROOT)))));
+        p.sendMessage(Messages.get("hud.dialogue.settings.speed", Text.ph("value", Messages.get(valueKey("speed_", st.speed())))));
+        p.sendMessage(Messages.get("hud.dialogue.settings.mode", Text.ph("value", Messages.get(valueKey("mode_", st.modeOrDefault())))));
         p.sendMessage(Messages.get("hud.dialogue.settings.hold_chat", Text.ph("value", onOff(st.holdChat))));
         p.sendMessage(Messages.get("hud.dialogue.settings.mouse_hints", Text.ph("value", onOff(st.mouseHints))));
         p.sendMessage(Messages.get("hud.dialogue.settings.tick_sound", Text.ph("value", onOff(st.tickSound))));
@@ -209,5 +209,15 @@ final class DialogueCommands {
             }
         }
         return Command.SINGLE_SUCCESS;
+    }
+
+    /** {@code hud.dialogue.settings.speed_normal} etc. (checked by DialogueLangTest). */
+    private static String valueKey(String prefix, Enum<?> value) {
+        return "hud.dialogue.settings." + prefix + value.name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** The player the settings are for: the executor ({@code execute as}), else the sender. */
+    private static Object self(CommandContext<CommandSourceStack> ctx) {
+        return ctx.getSource().getExecutor() instanceof Player p ? p : ctx.getSource().getSender();
     }
 }

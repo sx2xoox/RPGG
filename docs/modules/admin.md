@@ -8,10 +8,10 @@
 | 하위 명령 | 동작 |
 |---|---|
 | (없음) | 도움말 |
-| `reload` | `plugin.reloadAll()` (설정 · 언어 · 글리프 · 모든 모듈 `reload` · 콘텐츠). 걸린 시간, 콘텐츠 수/종류, 오류 · 경고 수 보고 |
+| `reload` | `plugin.reloadAll()` (설정 · 언어 · 글리프 · 모든 모듈 `reload` · 콘텐츠). 걸린 시간, 콘텐츠 수/종류, 오류 · 경고 수, `reload`에서 예외를 던진 모듈 보고 |
 | `validate [all\|content\|glyphs\|models\|lang] [쪽]` | 요약(콘텐츠 오류 · 경고, 글리프 · 모델 · 언어 키 누락 수) 뒤 항목을 쪽 단위로(기본 10줄) 출력, `[◀ 이전] [다음 ▶]` 클릭으로 이동. 분류는 한국어(`콘텐츠`, `글리프`, `모델`, `언어`, `전체`)도 받는다 |
 | `status` | TPS(1·5·15분), 평균 틱 시간, 세션(캐릭터 · 불러오는 중 · 전투 중), 균열 인스턴스와 참가자, 몬스터 수와 상위 스폰 그룹, 월드 · 청크 · 엔티티, DB 종류와 대기 작업 수, 메모리, 측정 작업 상위 5개, 최근 느린 틱 |
-| `profile <플레이어>` | 접속 중: 계정(UUID · 생성 · 슬롯), 접속(핑 · 위치 · 접속 시간), 캐릭터(id · 슬롯 · 클래스/전문화 · 레벨 · 공명 · 경험치 · 플레이 시간), 지갑 전체 통화, 능력치 분배, 생명력 · 마나 · 방어도 · 치명타 · 전투 여부, 데이터 섹션 목록. 오프라인: DB에서 이름으로 계정과 캐릭터 목록(비동기) |
+| `profile <플레이어>` | 접속 중: 계정(UUID · 생성 · 슬롯), 접속(핑 · 위치 · 접속 시간), 캐릭터(id · 슬롯 · 클래스/전문화 · 레벨 · 공명 · 경험치 · 플레이 시간), 지갑 전체 통화, 능력치 분배, 생명력 · 공명력 · 방어 · 치명타 · 전투 여부, 데이터 섹션 목록. 오프라인: DB에서 이름으로 계정과 캐릭터 목록(비동기) |
 | `save-all` | 접속 중인 모든 캐릭터를 즉시 저장(완료까지 기다려 ms 보고)하고 계정 문서 저장을 큐에 넣는다 |
 | `debug [플래그]` | 플래그 목록(클릭으로 전환) / 전환. 구독은 보낸 사람별(콘솔 포함), 퇴장 시 해제 |
 | `perf [reset]` | `TaskTimings`로 측정된 모든 작업(평균 · 최대 · 예산 · 초과 횟수)과 최근 느린 틱(모듈별 표본) / 기록 초기화 |
@@ -48,13 +48,13 @@
 첫 틱(모든 모듈 활성화와 콘텐츠 로드 뒤)에 콘솔에 `[self-check]` 줄을 INFO로 남긴다:
 
 ```
-[self-check] modules: 33/33 enabled
-[self-check] content: 2412 entries in 38 types, 0 error(s), 0 warning(s)
-[self-check] lang: 6120 keys, 0 missing requested
-[self-check] glyphs: 1166 loaded, 0 missing requested
+[self-check] modules: 17/17 enabled
+[self-check] content: 1933 entries in 38 types, 0 error(s), 0 warning(s)
+[self-check] lang: 4127 keys, 0 missing requested
+[self-check] glyphs: 1215 loaded, 0 missing requested
 [self-check] pack models: 887 indexed
 [self-check] database: SQLITE, queue 0
-[self-check] references: 512 glyph and 240 model names in 1900 classes / 70 files (850 ms); missing: 0 glyph(s), 2 model(s)
+[self-check] references: 55 glyph and 252 model names in 2235 classes / 152 files (1050 ms); missing: 9 glyph(s), 19 model(s)
 [self-check] result: OK
 ```
 
@@ -64,8 +64,9 @@
 
 - `ServerTickStartEvent`/`ServerTickEndEvent`로 틱 경계를 잡는다.
 - 데몬 스레드가 `sample-interval-ms`마다 확인해, 진행 중인 틱이 `sample-after-ms`를 넘겼을 때만 메인 스레드 스택을
-  표본으로 뜬다(평상시 비용 없음). 표본은 스택에서 가장 안쪽의 `gg.resona.<모듈>` 프레임으로 모듈에 귀속된다
-  (`core`, `profile`, `stat`, `data`, `balance`와 `ResonaPlugin`은 `core`, 플러그인 코드가 없으면 `server`).
+  표본으로 뜬다(평상시 비용 없음). 표본은 스택에서 가장 안쪽의 모듈 프레임(`gg.resona.<모듈>`)으로 귀속된다 —
+  모듈이 부른 코어 도우미(글자 처리, 능력치 재계산 등)는 부른 모듈의 몫이다. 코어 코드(`core`, `profile`, `stat`,
+  `data`, `balance`, `ui.menu`, `ResonaPlugin`)만 있으면 `core`, 플러그인 코드가 없으면 `server`. 틱 경계를 넘긴 표본은 버린다.
 - `tick-budget-ms`보다 긴 틱은 느린 틱으로 기록(최근 `history`개 보관)하고 `perf` 구독자에게 즉시 알린다.
 - `log-interval-seconds`마다 한 번 요약 로그: 느린 틱 수 · 최악 시간 · 모듈별 표본, `TaskTimings` 예산을 넘긴 작업.
   표본의 절반 이상이 플러그인 코드면 WARNING, 서버 쪽(월드 생성, 청크 I/O, 다른 플러그인)이면 INFO.

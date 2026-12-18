@@ -21,6 +21,7 @@ class PerfWatchdogTest {
         assertEquals("core", PerfWatchdog.moduleOfClass("gg.resona.profile.ProfileService"));
         assertEquals("core", PerfWatchdog.moduleOfClass("gg.resona.core.text.Text"));
         assertEquals("ui", PerfWatchdog.moduleOfClass("gg.resona.ui.hub.HubMenu"));
+        assertEquals("core", PerfWatchdog.moduleOfClass("gg.resona.ui.menu.MenuService"));
         assertNull(PerfWatchdog.moduleOfClass("net.minecraft.server.MinecraftServer"));
         assertNull(PerfWatchdog.moduleOfClass(null));
     }
@@ -36,6 +37,13 @@ class PerfWatchdogTest {
         assertEquals("quest", PerfWatchdog.moduleOf(st));
         assertEquals("server", PerfWatchdog.moduleOf(new StackTraceElement[]{frame("net.minecraft.world.level.Level")}));
         assertEquals("server", PerfWatchdog.moduleOf(new StackTraceElement[]{frame("gg.resona.admin.PerfWatchdog")}));
+        // a core helper called by a module is charged to the module
+        assertEquals("mob", PerfWatchdog.moduleOf(new StackTraceElement[]{
+                frame("gg.resona.core.text.Text"), frame("gg.resona.stat.StatService"), frame("gg.resona.mob.spawn.Spawner"),
+                frame("gg.resona.core.perf.TaskTimings")}));
+        // only core code: core
+        assertEquals("core", PerfWatchdog.moduleOf(new StackTraceElement[]{
+                frame("gg.resona.core.ResourceTicker"), frame("gg.resona.core.perf.TaskTimings"), frame("org.bukkit.Scheduler")}));
     }
 
     @Test

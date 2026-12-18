@@ -46,8 +46,10 @@ def build(name, fov, part, size, gui):
     for x, y in CREATE:
         steps += [{"click": {"button": "left", "x": round(x * k), "y": round(y * k)}}, {"wait": 3}]
     steps += [{"wait": 4}, {"key": "Escape"}, {"wait": 2}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
+              {"screenshot": "in_world"},
               {"server": ["gamerule spawn_mobs false", "gamerule advance_time false", "time set noon", "weather clear",
-                          "gamemode spectator {player}"]},
+                          "effect clear {player} night_vision", "gamemode spectator {player}"]},
+              {"wait": 2},
               {"chat": "/rpgnpc tp garon"}, {"wait": 3}, {"wait_world": 150}]
 
     # ---- market stalls (spectator: the raised and side cameras stay where they are put)

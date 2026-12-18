@@ -3,7 +3,6 @@ package gg.resona.admin;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
 import gg.resona.ResonaPlugin;
 import gg.resona.core.debug.DebugFlags;
 import gg.resona.core.perf.TaskTimings;
@@ -43,16 +42,22 @@ final class AdminCommand {
                 .requires(src -> src.getSender().hasPermission(AdminModule.PERMISSION))
                 .executes(ctx -> help(ctx.getSource().getSender()));
         root.then(Commands.literal("reload").executes(ctx -> reload(ctx.getSource().getSender())));
-        root.then(Commands.literal("validate")
+        // Categories are literals (English and Korean): Brigadier's unquoted word argument rejects Hangul.
+        LiteralArgumentBuilder<CommandSourceStack> validate = Commands.literal("validate")
                 .executes(ctx -> validate(ctx.getSource().getSender(), ValidationReport.Category.ALL, 1))
-                .then(Commands.argument("category", StringArgumentType.word())
-                        .suggests((c, b) -> {
-                            for (ValidationReport.Category cat : ValidationReport.Category.values()) b.suggest(cat.id());
-                            return b.buildFuture();
-                        })
-                        .executes(ctx -> validate(ctx, 1))
+                .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                        .executes(ctx -> validate(ctx.getSource().getSender(), ValidationReport.Category.ALL,
+                                IntegerArgumentType.getInteger(ctx, "page"))));
+        for (ValidationReport.Category cat : ValidationReport.Category.values()) {
+            for (String literal : new String[]{cat.id(), cat.korean()}) {
+                validate.then(Commands.literal(literal)
+                        .executes(ctx -> validate(ctx.getSource().getSender(), cat, 1))
                         .then(Commands.argument("page", IntegerArgumentType.integer(1))
-                                .executes(ctx -> validate(ctx, IntegerArgumentType.getInteger(ctx, "page"))))));
+                                .executes(ctx -> validate(ctx.getSource().getSender(), cat,
+                                        IntegerArgumentType.getInteger(ctx, "page")))));
+            }
+        }
+        root.then(validate);
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource().getSender())));
         root.then(Commands.literal("profile").then(Commands.argument("player", StringArgumentType.word())
                 .suggests((c, b) -> {
@@ -96,11 +101,23 @@ final class AdminCommand {
     private int reload(CommandSender s) {
         Messages.send(s, "admin.reload.start");
         long start = System.nanoTime();
-        long errors = plugin.reloadAll();
+        // reloadAll logs (and swallows) module reload exceptions; listen to the plugin logger meanwhile so the
+        // report can name the modules that failed instead of claiming success.
+        ReloadFailures failures = new ReloadFailures();
+        plugin.getLogger().addHandler(failures);
+        long errors;
+        try {
+            errors = plugin.reloadAll();
+        } finally {
+            plugin.getLogger().removeHandler(failures);
+        }
         long ms = (System.nanoTime() - start) / 1_000_000;
+        if (!failures.modules.isEmpty()) {
+            Messages.send(s, "admin.reload.module_failed", Text.ph("modules", String.join(", ", failures.modules)));
+        }
         ValidationReport.Summary sum = new ValidationReport(plugin, module.scan()).summary();
         int entries = plugin.content().counts().values().stream().mapToInt(Integer::intValue).sum();
-        Messages.send(s, errors > 0 ? "admin.reload.done_errors" : "admin.reload.done", Text.ph("ms", ms),
+        Messages.send(s, errors > 0 || !failures.modules.isEmpty() ? "admin.reload.done_errors" : "admin.reload.done", Text.ph("ms", ms),
                 Text.ph("entries", entries), Text.ph("types", plugin.content().counts().size()),
                 Text.ph("errors", errors), Text.ph("warnings", sum.contentWarnings()));
         if (errors > 0 || sum.contentWarnings() > 0) Messages.send(s, "admin.reload.hint");
@@ -108,17 +125,6 @@ final class AdminCommand {
     }
 
     // ------------------------------------------------------------------ validate
-
-    private int validate(CommandContext<CommandSourceStack> ctx, int page) {
-        CommandSender s = ctx.getSource().getSender();
-        String raw = StringArgumentType.getString(ctx, "category");
-        ValidationReport.Category cat = ValidationReport.Category.parse(raw);
-        if (cat == null) {
-            Messages.send(s, "admin.validate.unknown_category", Text.ph("category", raw));
-            return 0;
-        }
-        return validate(s, cat, page);
-    }
 
     private int validate(CommandSender s, ValidationReport.Category cat, int page) {
         ValidationReport report = new ValidationReport(plugin, module.scan());
@@ -236,6 +242,27 @@ final class AdminCommand {
         boolean on = DebugFlags.toggle(flag, id(s));
         Messages.send(s, on ? "admin.debug.enabled" : "admin.debug.disabled", Text.ph("flag", flag));
         return 1;
+    }
+
+    /** Collects the ids of modules whose {@code reload} threw during {@code reloadAll} (from its SEVERE log lines). */
+    static final class ReloadFailures extends java.util.logging.Handler {
+        private static final java.util.regex.Pattern MODULE = java.util.regex.Pattern.compile("^Module '([^']+)' failed to reload");
+        final List<String> modules = new ArrayList<>();
+
+        @Override
+        public void publish(java.util.logging.LogRecord r) {
+            if (r == null || r.getLevel() != java.util.logging.Level.SEVERE || r.getMessage() == null) return;
+            java.util.regex.Matcher m = MODULE.matcher(r.getMessage());
+            if (m.find() && !modules.contains(m.group(1))) modules.add(m.group(1));
+        }
+
+        @Override
+        public void flush() {
+        }
+
+        @Override
+        public void close() {
+        }
     }
 
     /** Multi-line lang entries as separate chat lines. */

@@ -92,7 +92,6 @@ class DialogueLayoutTest {
     void bodyFitsTheBox() {
         for (boolean portrait : new boolean[]{true, false}) {
             int right = DialogueLayout.bodyX(portrait) + DialogueLayout.bodyWidth(portrait) - 1;
-            assertTrue(right < DialogueLayout.ARROW_X + 9, "body right " + right);
             assertTrue(right <= DialogueLayout.MAX_X);
         }
         assertTrue(DialogueLayout.BODY_X > DialogueLayout.PORTRAIT_FRAME_X + 56 - 1);

@@ -61,6 +61,7 @@ pack:
       players: "<c:muted>접속자</c:muted> <c:text><list></c:text>"
     reload_failed: "<prefix><c:error>리소스팩을 다시 불러오지 못했습니다.</c:error> <c:muted>기존 팩을 계속 사용합니다. <reason></c:muted>"
     reload_same: "<prefix><c:info>설정을 다시 불러왔습니다.</c:info> <c:muted>팩 변경 없음 (<sha1>)</c:muted>"
+    reload_same_pushed: "<prefix><c:info>설정을 다시 불러왔습니다.</c:info> <c:muted>팩 변경 없음 (<sha1>) · 아직 팩을 받지 못한 접속자 <count>명에게 전송</c:muted>"
     reload_changed: "<prefix><c:success>새 리소스팩 적용</c:success> <c:muted><old> → </c:muted><c:secondary><new></c:secondary> <c:muted>· 접속자 <count>명에게 순서대로 전송</c:muted>"
     unavailable: "<prefix><c:error>리소스팩을 보낼 수 없습니다.</c:error> <c:muted><reason></c:muted>"
     sent: "<prefix><c:info>리소스팩 전송: <count>명</c:info>"

@@ -219,6 +219,41 @@ glass_dunes:
   description:
     - 한낮엔 땅이 거울처럼 하늘을 비춘다. 발밑을 오래 보면 길을 잃는다.
 
+# 오아시스 대상관·깨진 거울의 궁(RPG 대륙 월드 전용, docs/WORLD.md §3.4, §22). 유리 사구 전체 모양은 아직 링(§11.1).
+oasis_caravanserai:
+  name: 오아시스 대상관
+  subtitle: 바람탑 넷이 모래를 세는 상회 지부
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [960, -400]
+    radius: 70
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 안마당 물길은 하루 두 번만 흐른다. 지부장이 장부를 덮을 때와 펼 때.
+
+shattered_mirror_palace:
+  name: 깨진 거울의 궁
+  subtitle: 비친 얼굴이 먼저 웃는 곳
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [1320, -1360]
+    radius: 40
+  title:
+    style: subtle
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 왕좌 뒤 큰 거울만 금이 간 채로 서 있다. 여왕 이세라는 그 금을 세지 말라고 한다.
+
 hushed_tundra:
   name: 침묵의 설원
   subtitle: 소리마저 얼어붙은 땅

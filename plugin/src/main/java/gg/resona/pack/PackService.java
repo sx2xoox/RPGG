@@ -103,6 +103,8 @@ public final class PackService {
     private PackHttpServer.Settings httpSettings;
     private boolean replaying;
     private BukkitTask sweepTask;
+    private volatile CompletableFuture<ReloadResult> reloading;
+    private volatile boolean stopped;
 
     public PackService(ResonaPlugin plugin) {
         this.plugin = plugin;
@@ -127,6 +129,7 @@ public final class PackService {
     }
 
     void shutdown() {
+        stopped = true;
         if (sweepTask != null) sweepTask.cancel();
         sweepTask = null;
         http.stop();
@@ -136,19 +139,46 @@ public final class PackService {
     }
 
     /**
-     * Re-reads {@code modules/pack.yml} and the pack. When the hash changed, every online player is queued for the
-     * new version (sent in batches so the host is not flooded). A pack that fails to load leaves the current one in
-     * service.
+     * Re-reads {@code modules/pack.yml} and the pack. Reading, hashing and indexing the archive (several MB) runs on
+     * an async thread; the result is put in service on the main thread, where the returned future completes. When
+     * the hash changed, every online player is queued for the new version (sent in batches so the host is not
+     * flooded); with the same hash, only players who were never offered a pack. A pack that fails to load leaves the
+     * current one in service. A reload requested while one is running joins it.
      */
-    public ReloadResult reload() {
+    public CompletableFuture<ReloadResult> reload() {
+        CompletableFuture<ReloadResult> running = reloading;
+        if (running != null && !running.isDone()) return running;
+        CompletableFuture<ReloadResult> result = new CompletableFuture<>();
+        reloading = result;
         PackConfig cfg = loadConfig();
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Prepared next = null;
+            Exception failure = null;
+            try {
+                next = prepare(cfg);
+            } catch (IOException | RuntimeException e) {
+                failure = e;
+            }
+            Prepared prepared = next;
+            Exception error = failure;
+            try {
+                Bukkit.getScheduler().runTask(plugin, () -> result.complete(finishReload(cfg, prepared, error)));
+            } catch (RuntimeException e) {
+                // plugin disabled meanwhile
+                result.complete(new ReloadResult(false, false, sha1(), sha1(), "plugin disabled", 0));
+            }
+        });
+        return result;
+    }
+
+    /** Main thread: installs a prepared pack (or reports why it could not be prepared). */
+    private ReloadResult finishReload(PackConfig cfg, Prepared next, Exception failure) {
         String old = artifact == null ? null : artifact.sha1();
-        Prepared next;
-        try {
-            next = prepare(cfg);
-        } catch (IOException | RuntimeException e) {
-            log.severe("Pack reload failed, keeping the current pack: " + e.getMessage());
-            return new ReloadResult(false, false, old, old, e.getMessage(), 0);
+        if (stopped) return new ReloadResult(false, false, old, old, "plugin disabled", 0);
+        if (next == null) {
+            String msg = failure == null ? "unknown error" : failure.getMessage();
+            log.severe("Pack reload failed, keeping the current pack: " + msg);
+            return new ReloadResult(false, false, old, old, msg, 0);
         }
         try {
             config = cfg;
@@ -161,10 +191,13 @@ public final class PackService {
         String sha1 = next.artifact().sha1();
         boolean changed = old == null || !old.equals(sha1);
         int queued = 0;
-        if (changed && problem == null && cfg.deliveryEnabled) {
+        if (problem == null && cfg.deliveryEnabled) {
             for (Player p : Bukkit.getOnlinePlayers()) {
-                pushQueue.add(p.getUniqueId());
-                queued++;
+                // a new version goes to everyone; the same version only to players who were never offered one
+                // (they joined while delivery was off or the pack/port was broken)
+                if (changed || state(p) == PackState.NONE) {
+                    if (pushQueue.add(p.getUniqueId())) queued++;
+                }
             }
         }
         logSummary();
@@ -207,8 +240,8 @@ public final class PackService {
             return;
         }
         int port = cfg.port(Bukkit.getPort());
-        PackHttpServer.Settings s = new PackHttpServer.Settings(cfg.hostBind, port, cfg.hostThreads,
-                cfg.hostMaxConcurrent, cfg.rateRequests, cfg.rateWindowSeconds * 1000L);
+        PackHttpServer.Settings s = new PackHttpServer.Settings(cfg.hostBind, port, cfg.hostMaxConcurrent,
+                cfg.hostMaxPerAddress, cfg.rateRequests, cfg.rateWindowSeconds * 1000L);
         if (!http.running() || !s.equals(httpSettings)) {
             try {
                 http.start(s);
@@ -470,6 +503,8 @@ public final class PackService {
         if (c.getProfile().getId() == null) return;
         UUID uuid = c.getProfile().getId();
         String name = c.getProfile().getName();
+        // exempt connections (test bots that never answer) are not held here; they get the optional offer after join
+        if (cfg.isExempt(name, uuid)) return;
         InetSocketAddress vh = c.getVirtualHost();
         Offer o = offer(vh == null ? null : vh.getHostString());
         if (o == null) return;

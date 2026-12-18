@@ -58,6 +58,19 @@ public final class UiKit {
         p.playSound(Sound.sound(cue.sound, Sound.Source.MASTER, vol, cue.pitch));
     }
 
+    // ------------------------------------------------------------------ clicks
+
+    /**
+     * True for the plain mouse clicks a value-changing button reacts to (left, right, shift+left, shift+right).
+     * Number keys, Q/Ctrl+Q, F (offhand swap), middle click and the extra DOUBLE_CLICK event the client sends after
+     * a second left click are ignored, so one physical click never applies twice and stray keys change nothing.
+     */
+    public static boolean plainClick(org.bukkit.event.inventory.ClickType click) {
+        return click == org.bukkit.event.inventory.ClickType.LEFT || click == org.bukkit.event.inventory.ClickType.RIGHT
+                || click == org.bukkit.event.inventory.ClickType.SHIFT_LEFT
+                || click == org.bukkit.event.inventory.ClickType.SHIFT_RIGHT;
+    }
+
     // ------------------------------------------------------------------ backgrounds
 
     /** The dedicated menu background, or the generic frame of the same height while the pack lacks it. */

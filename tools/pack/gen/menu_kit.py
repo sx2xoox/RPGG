@@ -56,6 +56,8 @@ METAL = {
     "crystal": ["cyan.1", "cyan.2", "cyan.3", "cyan.4", "cyan.5"],
     "xp": ["xp.0", "xp.1", "xp.2", "xp.3", "parch.5"],
     "hp": ["hp.0", "hp.1", "hp.2", "hp.3", "parch.5"],
+    # carved ring (well convention: shade top-left, lit lip bottom-right) - an empty node seat that recedes
+    "groove": ["ink.5", "ink.4", "ink.1", "ink.0", "ink.0"],
 }
 GEM = {
     "cyan": ["cyan.1", "cyan.2", "cyan.3", "cyan.4", "cyan.5"],

@@ -91,7 +91,9 @@ final class SpecSelectScreen extends Screen {
             int x = k == 0 ? LEFT_X : RIGHT_X;
             Component name = Messages.get(sp.id().equals(current) ? "clazz.spec.screen.name_current" : "clazz.spec.screen.name",
                     Text.ph("spec", Text.mm(sp.name()).color(Text.color(def.color()))));
-            c.text(fonts.heading(), Grid.CONTENT_HEADING_TOP, x, fit(name, COL_WIDTH), Canvas.Align.LEFT);
+            // Measured with the heading face it is drawn in: a body-face line is 2 px short per Hangul and the
+            // pen drift shifted every later well and button (6 px per column).
+            c.text(fonts.heading(), Grid.CONTENT_HEADING_TOP, x, TextLayout.fit(spans(name), fonts.heading(), COL_WIDTH), Canvas.Align.LEFT);
             c.text(fonts.body(), Grid.bodyTop(1), x, fit(Messages.get("clazz.spec.screen.role",
                     Text.ph("role", Text.mm(sp.role())),
                     Text.ph("archetype", Messages.get("clazz.spec.archetype." + sp.archetype().name().toLowerCase(java.util.Locale.ROOT)))),

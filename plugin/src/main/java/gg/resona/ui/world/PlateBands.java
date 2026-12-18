@@ -326,14 +326,16 @@ public final class PlateBands implements Listener {
         WorldPlate.Placement pl = wp.placement();
         double w = wp.layout().width() * PlateStyle.PX * pl.scale();
         double h = (wp.layout().size().height + PlateStyle.GEM_RISE) * PlateStyle.PX * pl.scale();
+        // the kind pointer hangs below the bottom rim; count it so a plate never sits on a neighbour's pointer
+        double drop = PlateStyle.POINTER_DROP * PlateStyle.PX * pl.scale();
         double dx = o.getX() - eye.getX();
-        double dy = o.getY() + pl.base() + h / 2 - eye.getY();
+        double dy = o.getY() + pl.base() + (h - drop) / 2 - eye.getY();
         double dz = o.getZ() - eye.getZ();
         double horiz = Math.sqrt(dx * dx + dz * dz);
         double dist = Math.sqrt(horiz * horiz + dy * dy);
         if (dist < 0.3) return null;
         double near = Math.max(0.3, dist - pl.forward());
-        return new Seen2d(e, Math.atan2(dz, dx), Math.atan2(dy, horiz), Math.atan(w / 2 / near), Math.atan(h / 2 / near),
+        return new Seen2d(e, Math.atan2(dz, dx), Math.atan2(dy, horiz), Math.atan(w / 2 / near), Math.atan((h + drop) / 2 / near),
                 dist / e.weight, wasShown);
     }
 

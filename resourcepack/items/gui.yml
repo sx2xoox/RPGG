@@ -61,6 +61,21 @@ items:
   gui/season_progress_empty: {texture: {gen: gui/season_progress_empty}}
   gui/toggle_on: {texture: {gen: gui/toggle_on}}
   gui/toggle_off: {texture: {gen: gui/toggle_off}}
+  gui/perk_pips/0_0: {texture: {gen: gui/perk_pips/0_0}}
+  gui/perk_pips/0_1: {texture: {gen: gui/perk_pips/0_1}}
+  gui/perk_pips/0_2: {texture: {gen: gui/perk_pips/0_2}}
+  gui/perk_pips/0_3: {texture: {gen: gui/perk_pips/0_3}}
+  gui/perk_pips/0_4: {texture: {gen: gui/perk_pips/0_4}}
+  gui/perk_pips/1_0: {texture: {gen: gui/perk_pips/1_0}}
+  gui/perk_pips/1_1: {texture: {gen: gui/perk_pips/1_1}}
+  gui/perk_pips/1_2: {texture: {gen: gui/perk_pips/1_2}}
+  gui/perk_pips/1_3: {texture: {gen: gui/perk_pips/1_3}}
+  gui/perk_pips/2_0: {texture: {gen: gui/perk_pips/2_0}}
+  gui/perk_pips/2_1: {texture: {gen: gui/perk_pips/2_1}}
+  gui/perk_pips/2_2: {texture: {gen: gui/perk_pips/2_2}}
+  gui/perk_pips/3_0: {texture: {gen: gui/perk_pips/3_0}}
+  gui/perk_pips/3_1: {texture: {gen: gui/perk_pips/3_1}}
+  gui/perk_pips/4_0: {texture: {gen: gui/perk_pips/4_0}}
   profession/mining: {texture: {gen: gui/profession/mining}}
   profession/woodcutting: {texture: {gen: gui/profession/woodcutting}}
   profession/herbalism: {texture: {gen: gui/profession/herbalism}}

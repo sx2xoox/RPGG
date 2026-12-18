@@ -7,7 +7,7 @@ client:
   render_distance: 6
   lang: ko_kr
   fov: 70
-  username: PlFix93157
+  username: PlFix52376
 server:
   op: true
 steps:
@@ -45,12 +45,15 @@ steps:
 - server:
   - rpgtutorial skip {player}
 - wait: 3
+- screenshot: in_world
 - server:
   - gamerule spawn_mobs false
   - gamerule advance_time false
   - time set noon
   - weather clear
+  - effect clear {player} night_vision
   - gamemode spectator {player}
+- wait: 2
 - chat: /rpgnpc tp garon
 - wait: 3
 - wait_world: 150

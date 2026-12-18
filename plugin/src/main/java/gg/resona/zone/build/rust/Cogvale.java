@@ -627,6 +627,8 @@ public final class Cogvale implements SitePlanner {
     private void wheel(BlockPlan plan, Ground g, long salt) {
         int G = RustKit.median(g, -868, -652, -852, -641);
         int cy = G + 6;
+        // the mill clearing: no vanilla tree may hide the wheel from the lane or the forest edge
+        plan.sweep(BlockPlan.SweepOp.circle(WHEEL_X + 0.5, WHEEL_Z - 6.5, 14, G - 2, G + 24, 8));
         // pond pit under the fall and the wheel
         for (int x = -865; x <= -855; x++) {
             for (int z = -661; z <= -656; z++) {

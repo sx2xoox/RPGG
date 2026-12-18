@@ -58,7 +58,7 @@ class PackConfigTest {
                   port: 70000
                   path: "../etc"
                   public-url: "pack.example.com"
-                  threads: two
+                  max-per-address: two
                 delivery:
                   phase: lobby
                   enforce: maybe
@@ -67,7 +67,7 @@ class PackConfigTest {
         assertEquals(PackConfig.AUTO_PORT, c.hostPort);
         assertEquals("resona-pack", c.hostPath);
         assertEquals("", c.hostPublicUrl);
-        assertEquals(4, c.hostThreads);
+        assertEquals(8, c.hostMaxPerAddress);
         assertEquals(PackConfig.Phase.CONFIGURATION, c.phase);
         assertTrue(c.enforce);
         assertEquals(120, c.timeoutSeconds);

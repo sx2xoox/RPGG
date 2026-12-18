@@ -43,6 +43,8 @@ public final class PlateStyle {
     public static final int GEM_X = 1;
     /** Kind pointer under the middle of the bottom rim (NPC and dummy plates). */
     public static final int POINTER_WIDTH = 9;
+    /** Pixels the pointer hangs below the plate's bottom rim. */
+    public static final int POINTER_DROP = 5;
     /** Gap between an inline role icon (9 px) and its text. */
     public static final int ICON_GAP = 2;
     public static final int ICON_WIDTH = 9;

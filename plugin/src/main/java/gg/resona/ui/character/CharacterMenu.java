@@ -217,6 +217,7 @@ public final class CharacterMenu extends Menu {
     }
 
     private void allocate(ClickContext ctx, Stat st) {
+        if (!UiKit.plainClick(ctx.click())) return;
         PlayerSession s = service.plugin().sessions().active(viewer);
         if (s == null) return;
         AttributePoints ap = s.character().peek(ProfileService.ATTRIBUTES);
@@ -293,6 +294,7 @@ public final class CharacterMenu extends Menu {
             return;
         }
         long cost = AttributeService.resetCost(ap, s.level());
+        long characterId = s.character().id();
         ConfirmScreen.builder(viewer)
                 .frame(Screen.Frame.INVENTORY)
                 .title(Messages.get("ui.character.reset.title"))
@@ -300,14 +302,20 @@ public final class CharacterMenu extends Menu {
                 .body(Messages.get("ui.character.reset.body", Text.ph("points", ap.allocated())))
                 .note(cost == 0 ? Messages.get("ui.character.reset.note_free")
                         : Messages.get("ui.character.reset.note_cost", Text.ph("amount", Formats.integer(cost))))
-                .confirm(Messages.get("ui.character.reset.ok"), Art.Style.DANGER, p -> doReset(cost))
+                .confirm(Messages.get("ui.character.reset.ok"), Art.Style.DANGER, p -> doReset(characterId, cost))
                 .cancel(Messages.get("ui.common.cancel"), p -> reopen())
                 .build().show();
     }
 
-    private void doReset(long quotedCost) {
+    private void doReset(long characterId, long quotedCost) {
         PlayerSession s = service.plugin().sessions().active(viewer);
-        if (s == null) return;
+        if (s == null || s.isLoading()) return;
+        if (s.character().id() != characterId) {
+            // The character was switched while the confirmation was open: never reset (or charge) another one.
+            Messages.send(viewer, "ui.character.reset.changed");
+            reopen();
+            return;
+        }
         AttributePoints ap = s.character().peek(ProfileService.ATTRIBUTES);
         long cost = AttributeService.resetCost(ap, s.level());
         AttributeService attributes = service.plugin().services().find(AttributeService.class).orElse(null);

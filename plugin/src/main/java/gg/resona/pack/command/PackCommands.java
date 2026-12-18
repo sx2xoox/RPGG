@@ -147,17 +147,20 @@ public final class PackCommands {
 
     private int reload(CommandContext<CommandSourceStack> ctx) {
         CommandSender s = ctx.getSource().getSender();
-        PackService.ReloadResult r = service.reload();
-        if (!r.ok()) {
-            Messages.send(s, "pack.cmd.reload_failed", Text.ph("reason", r.error() == null ? "-" : r.error()));
-            return 0;
-        }
-        if (!r.changed()) {
-            Messages.send(s, "pack.cmd.reload_same", Text.ph("sha1", shortHash(r.newSha1())));
-        } else {
-            Messages.send(s, "pack.cmd.reload_changed", Text.ph("old", shortHash(r.oldSha1())), Text.ph("new", shortHash(r.newSha1())),
-                    Text.ph("count", r.pushed()));
-        }
+        // the archive is read and hashed off the main thread; the answer follows when it is in service
+        service.reload().thenAccept(r -> {
+            if (s instanceof Player p && !p.isOnline()) return;
+            if (!r.ok()) {
+                Messages.send(s, "pack.cmd.reload_failed", Text.ph("reason", r.error() == null ? "-" : r.error()));
+            } else if (!r.changed() && r.pushed() > 0) {
+                Messages.send(s, "pack.cmd.reload_same_pushed", Text.ph("sha1", shortHash(r.newSha1())), Text.ph("count", r.pushed()));
+            } else if (!r.changed()) {
+                Messages.send(s, "pack.cmd.reload_same", Text.ph("sha1", shortHash(r.newSha1())));
+            } else {
+                Messages.send(s, "pack.cmd.reload_changed", Text.ph("old", shortHash(r.oldSha1())), Text.ph("new", shortHash(r.newSha1())),
+                        Text.ph("count", r.pushed()));
+            }
+        });
         return Command.SINGLE_SUCCESS;
     }
 

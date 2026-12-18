@@ -33,7 +33,7 @@ class PackHttpServerTest {
         PackRouter.Served served = new PackRouter.Served(PackRouter.pathFor("resona-pack", sha), sha, data);
         router.publish(served, System.currentTimeMillis(), 0);
         server = new PackHttpServer(router, Logger.getLogger("test"), Clock.systemUTC());
-        server.start(new PackHttpServer.Settings("127.0.0.1", 0, 2, 4, rate, 60_000));
+        server.start(new PackHttpServer.Settings("127.0.0.1", 0, 4, 2, rate, 60_000));
         return served;
     }
 

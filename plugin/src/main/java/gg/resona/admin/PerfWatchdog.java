@@ -56,6 +56,8 @@ public final class PerfWatchdog implements Listener {
     private final Thread mainThread;
     private volatile long tickStartNanos;
     private volatile boolean inTick;
+    /** Bumped at every tick start and end so a sample taken across a tick boundary is dropped. */
+    private volatile long generation;
     private final Map<String, Integer> current = new ConcurrentHashMap<>();
     private final Deque<SlowTick> recent = new ArrayDeque<>();
     private final Map<String, Integer> pendingByModule = new HashMap<>();
@@ -114,21 +116,26 @@ public final class PerfWatchdog implements Listener {
         int dot = rest.indexOf('.');
         if (dot < 0) return "core"; // gg.resona.ResonaPlugin, Modules
         String seg = rest.substring(0, dot);
+        if (seg.equals("ui") && rest.startsWith("ui.menu.")) return "core"; // core menu framework
         return CORE.contains(seg) ? "core" : seg;
     }
 
     /**
-     * Module responsible for a stack: the first (innermost) RESONA frame below the watchdog itself, or "server" when
-     * no plugin code is on the stack.
+     * Module responsible for a stack: the innermost frame of a RESONA module (shared core helpers such as text
+     * formatting or stat recomputation are charged to the module that called them), else "core" when only core
+     * code is on the stack, else "server" when no plugin code is.
      */
     public static String moduleOf(StackTraceElement[] stack) {
+        boolean core = false;
         for (StackTraceElement e : stack) {
             String cls = e.getClassName();
             if (cls.startsWith("gg.resona.admin.PerfWatchdog") || cls.startsWith("gg.resona.core.perf.")) continue;
             String m = moduleOfClass(cls);
-            if (m != null) return m;
+            if (m == null) continue;
+            if (!m.equals("core")) return m;
+            core = true;
         }
-        return "server";
+        return core ? "core" : "server";
     }
 
     // ------------------------------------------------------------------ sampling
@@ -141,17 +148,19 @@ public final class PerfWatchdog implements Listener {
             } catch (InterruptedException e) {
                 return;
             }
+            long gen = generation;
             if (!s.enabled() || !inTick) continue;
             long elapsedMs = (System.nanoTime() - tickStartNanos) / 1_000_000L;
             if (elapsedMs < s.sampleAfterMs()) continue;
             StackTraceElement[] st = mainThread.getStackTrace();
-            if (!inTick) continue;
+            if (!inTick || generation != gen) continue;
             current.merge(moduleOf(st), 1, Integer::sum);
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onTickStart(ServerTickStartEvent e) {
+        generation++;
         current.clear();
         tickStartNanos = System.nanoTime();
         inTick = true;
@@ -160,6 +169,7 @@ public final class PerfWatchdog implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onTickEnd(ServerTickEndEvent e) {
         inTick = false;
+        generation++;
         Settings s = settings;
         if (!s.enabled()) return;
         double ms = e.getTickDuration();
@@ -173,6 +183,12 @@ public final class PerfWatchdog implements Listener {
             pendingWorst = Math.max(pendingWorst, ms);
             slow.samples().forEach((k, v) -> pendingByModule.merge(k, v, Integer::sum));
             notifySubscribers(slow);
+        }
+        if (grace) {
+            // World loading, class loading and JIT warm-up make the first runs of every task slow: drop the
+            // overruns counted during the grace period so the first summary only reports steady-state offenders.
+            for (TaskTimings.Timer t : TaskTimings.timers()) t.takeNewOverruns();
+            return;
         }
         if (now - lastLog >= s.logIntervalSeconds() * 1000L && (pendingSlow > 0 || hasOverruns())) {
             lastLog = now;

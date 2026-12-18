@@ -80,7 +80,12 @@ STRIP_MODEL_KEYS = {"groups", "credit", "format_version", "texture_size_note"}
 # gets a ``<id>_dim`` model (the icon remapped to a warm-grey palette ramp by luminance) chosen by
 # custom_model_data strings[0] == "dim" -- the plugin marks unavailable entries (unlearned skill, locked
 # feature) with it, so "not yet yours" reads at a glance without a second texture per icon.
-DIM_RAMP = ("ink.1", "ink.2", "ink.3", "ink.4", "ink.5", "ink.6", "ui.2")
+# Outlines (luminance < DIM_OUTLINE) stay ink.1; every other pixel is stretched over the icon's own luminance
+# range onto DIM_RAMP, so the glyph inside a dimmed badge keeps its contrast. The first ramp (ink.1..ui.2 by
+# absolute luminance) mapped mid-tone enamel onto ink.3/ink.4 -- the colour of the well it sits in -- and
+# unlearned skills vanished at GUI scale 2 (art-director critique of the uiux pass).
+DIM_RAMP = ("ink.4", "ink.5", "ink.6", "ui.1", "ui.2")
+DIM_OUTLINE = 0.16
 
 
 def _dim_patterns(ctx: BuildContext) -> list[str]:
@@ -97,15 +102,23 @@ def _dim_image(ctx: BuildContext, img):
     src = img.convert("RGBA")
     out = Image.new("RGBA", src.size, (0, 0, 0, 0))
     ramp = [ctx.palette.rgb(r) for r in DIM_RAMP]
+    outline = ctx.palette.rgb("ink.1")
     sp, op = src.load(), out.load()
+    lum = {}
     for y in range(src.height):
         for x in range(src.width):
             r, g, b, a = sp[x, y]
-            if a == 0:
-                continue
-            lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-            k = min(len(ramp) - 1, int(round((lum ** 0.85) * (len(ramp) - 1))))
-            op[x, y] = (*ramp[k], a)
+            if a:
+                lum[x, y] = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+    inner = [v for v in lum.values() if v >= DIM_OUTLINE]
+    lo, hi = (min(inner), max(inner)) if inner else (0.0, 1.0)
+    span = max(1e-6, hi - lo)
+    for (x, y), v in lum.items():
+        if v < DIM_OUTLINE:
+            c = outline
+        else:
+            c = ramp[min(len(ramp) - 1, int(round((v - lo) / span * (len(ramp) - 1))))]
+        op[x, y] = (*c, sp[x, y][3])
     return out
 
 

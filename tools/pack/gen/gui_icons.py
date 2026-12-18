@@ -886,6 +886,41 @@ def toggle(pal, on):
     return cv.image()
 
 
+# Profession perk medallion (``gui/perk_pips/<chosen>_<ready>``): sits inside the bronze trait ring of
+# menu.bg.professions (row under each profession badge). Four gem pips = the 25/50/75/100 milestones, filled
+# clockwise from the top: gold = perk chosen, green = milestone reached and a perk waiting to be picked,
+# carved = not reached; the waiting pip is hollow so it differs by shape too. Replaces a toggle switch that read as "settings" on a round socket.
+PERK_PIPS = ((7.5, 3.5), (11.5, 7.5), (7.5, 11.5), (3.5, 7.5))   # centres of 4x4 pips
+PIP_TONES = {  # (top-left lit, mid, bottom-right shade, outline)
+    "chosen": ("gold.5", "gold.3", "gold.1", "ink.1"),
+    "ready": ("xp.3", "xp.2", "xp.0", "ink.1"),
+    "locked": ("ink.0", "ink.1", "ink.4", "bronze.1"),   # carved: shade top-left, lit lip bottom-right
+}
+
+
+def perk_pips(pal, chosen, ready):
+    """Four 4x4 gem pips in a rosette (N, E, S, W) around a bronze stud, clockwise from the top."""
+    cv = Canvas(16, 16, pal)
+    states = ["chosen"] * chosen + ["ready"] * ready
+    states += ["locked"] * (4 - len(states))
+    for (cx, cy), st in zip(PERK_PIPS, states):
+        lit, mid, shade, rim = PIP_TONES[st]
+        for j in range(16):
+            for i in range(16):
+                dx, dy = i - cx, j - cy
+                d = abs(dx) + abs(dy)
+                if d <= 1.0 and st == "ready":
+                    cv.px(i, j, "ink.0")          # hollow: "open, pick one" reads by shape, not colour alone
+                elif d <= 2.0:
+                    cv.px(i, j, lit if dx + dy < -1.0 else shade if dx + dy > 1.0 else mid)
+                elif d <= 3.0:
+                    cv.px(i, j, rim)
+    cv.px(7, 7, "bronze.3")
+    cv.px(8, 7, "bronze.2")
+    cv.px(7, 8, "bronze.2")
+    cv.px(8, 8, "bronze.1")
+    return cv.image()
+
 def generate(ctx):
     pal = ctx.palette
     out = {}
@@ -899,5 +934,8 @@ def generate(ctx):
     out["season_progress_empty"] = season_progress(pal, False)
     out["toggle_on"] = toggle(pal, True)
     out["toggle_off"] = toggle(pal, False)
+    for chosen in range(5):
+        for ready in range(5 - chosen):
+            out[f"perk_pips/{chosen}_{ready}"] = perk_pips(pal, chosen, ready)
     for name, img in out.items():
         ctx.gen_images[f"gui/{name}"] = img

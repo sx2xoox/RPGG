@@ -249,7 +249,9 @@ class Session:
             time.sleep(float(val))
         elif kind == "wait_join":
             name = re.escape(cfg.username)
-            pat = rf"{name} joined the game|{name} \(/[^)]*\) lost connection: (?P<reason>.*)"
+            # "logged in with entity id" too: plugins may replace the vanilla join broadcast (RESONA JoinService)
+            pat = (rf"{name} joined the game|{name}\[/[^\]]*\] logged in with entity id"
+                   rf"|{name} \(/[^)]*\) lost connection: (?P<reason>.*)")
             m = self.server.tail.wait_for(pat, float(val or 240), lambda: self.client.alive())
             if not m or m.group("reason"):
                 raise RuntimeError("client did not join the server: "

@@ -38,8 +38,9 @@ public final class PackConfig {
     public final int hostPort;
     public final String hostPublicUrl;
     public final String hostPath;
-    public final int hostThreads;
     public final int hostMaxConcurrent;
+    /** Simultaneous transfers per client address (players behind one NAT share it). */
+    public final int hostMaxPerAddress;
     public final int rateRequests;
     public final int rateWindowSeconds;
     public final int graceSeconds;
@@ -98,9 +99,9 @@ public final class PackConfig {
             path = "resona-pack";
         }
         hostPath = path;
-        hostThreads = r.integer("host.threads", 4, 1, 64);
         hostMaxConcurrent = r.integer("host.max-concurrent", 64, 1, 4096);
-        rateRequests = r.integer("host.rate-limit.requests", 6, 1, 10_000);
+        hostMaxPerAddress = r.integer("host.max-per-address", 8, 1, 4096);
+        rateRequests = r.integer("host.rate-limit.requests", 30, 1, 10_000);
         rateWindowSeconds = r.integer("host.rate-limit.per-seconds", 60, 1, 86_400);
         graceSeconds = r.integer("host.previous-grace-seconds", 600, 0, 86_400);
 

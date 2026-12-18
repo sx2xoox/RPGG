@@ -45,19 +45,24 @@ rustwood_cog_hollow:
   facing: west
   map_slot: 28
 
+# 사구 신전(docs/WORLD.md §3.4, §22). 마른 오아시스 신전은 world/layout.yml 자리 — 오아시스 대상관 본관 서쪽 문(이완) 앞.
+# 거울 평원 신전의 layout 자리 (1250, -1250) 은 옛 동심원 사구 지역(800–1200) 밖이라, 지역 모양이 layout 으로 바뀔 때(§11.1)
+# 함께 옮긴다. map_slot 은 layout 의 소켓(북쪽 = 거울 평원 24, 남쪽 = 오아시스 33)에 맞췄다.
 dunes_oasis:
   name: 마른 오아시스 신전
   zone: glass_dunes
-  location: [-900, 260]
+  location: [930, -380]
   facing: east
-  map_slot: 24
+  map_slot: 33
+  description:
+    - 대상관 서쪽 큰 문 앞. 측량사 이브라가 신전 돌에 모래 높이를 분필로 적어 둔다.
 
 dunes_mirror_flats:
   name: 거울 평원 신전
   zone: glass_dunes
   location: [-1080, -240]
-  facing: east
-  map_slot: 33
+  facing: west
+  map_slot: 24
 
 tundra_bellward_camp:
   name: 종지기 야영지 신전

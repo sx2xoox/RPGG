@@ -602,9 +602,10 @@ def _talents(p: Painter):
             p.vline(x - 2, yb - 3, yb + 2, "ink.1")
             p.vline(x + 1, yb - 3, yb + 2, "ink.1")
         for r in range(5):
-            p.round_slot(9 * r + c)
-    for r, num in enumerate(["I", "II", "III", "IV", "V"]):
-        pass
+            # Carved, not gold: every page (base tiers, spec columns, synergy) leaves some of these 25 seats
+            # empty, and a gold ring with nothing in it read as "a node goes here". Node icons carry their own
+            # rim, so the lit ones stand out of a dark lattice (art-director critique of the uiux pass).
+            p.round_slot(9 * r + c, gem_ring="groove")
     p.nav_bar(NAV6)
 
 
@@ -741,24 +742,25 @@ G.update({
         ".#.......",
         "#........",
     ],
-    "hammer": [
-        ".#######.",
-        "#########",
-        ".#######.",
-        "....#....",
-        "....#....",
-        "....#....",
-        "....#....",
-        "....#....",
-        "...###...",
+    "hammer": [   # smith's hammer on a diagonal haft (the upright "T" mallet read as a stool)
+        ".....##..",
+        "....####.",
+        ".....####",
+        "....#.##.",
+        "...#.....",
+        "..#......",
+        ".#.......",
+        "#........",
+        ".........",
     ],
 })
 PROF_GATHER = (10, 12, 14, 16)
 PROF_CRAFT = (28, 30, 32, 34)
 
 
-@layout("professions", 6, {**{i: "item" for i in PROF_GATHER + PROF_CRAFT}, 19: "button:gui/toggle_on",
-                           21: "button:gui/toggle_off", 37: "button:gui/toggle_off",
+@layout("professions", 6, {**{i: "item" for i in PROF_GATHER + PROF_CRAFT}, 19: "button:gui/perk_pips/2_1",
+                           21: "button:gui/perk_pips/0_1", 23: "button:gui/perk_pips/4_0", 37: "button:gui/perk_pips/0_0",
+                           39: "button:gui/perk_pips/1_0",
                            45: "button:gui/back", 47: "button:gui/slot_locked", 49: "button:gui/equipment_stats",
                            51: "button:gui/slot_locked", 53: "button:gui/info"}, "Professions")
 def _professions(p: Painter):

@@ -75,8 +75,10 @@ public final class HubMenu extends Menu {
             if (why == Unavailable.HIDDEN) continue;
             set(e.slot(), tile(e, why));
         }
-        set(SLOT_SELECT, builtin("select", "gui/feature/character_select", Material.OAK_DOOR,
-                new HubTarget.Builtin(HubTarget.Builtin.Id.CHARACTER_SELECT)));
+        HubTarget select = new HubTarget.Builtin(HubTarget.Builtin.Id.CHARACTER_SELECT);
+        if (service.availability(viewer, select) != Unavailable.HIDDEN) {
+            set(SLOT_SELECT, builtin("select", "gui/feature/character_select", Material.OAK_DOOR, select));
+        }
         set(SLOT_SETTINGS, builtin("settings", "gui/feature/settings", Material.COMPARATOR,
                 new HubTarget.Builtin(HubTarget.Builtin.Id.SETTINGS)));
         set(SLOT_SUMMARY, Button.of(summary(s), ctx -> service.openCharacter(viewer, this::back)));

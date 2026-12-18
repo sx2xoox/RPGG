@@ -11,10 +11,7 @@ import java.net.InetSocketAddress;
 import java.time.Clock;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Semaphore;
-import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.LongAdder;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -25,13 +22,19 @@ import java.util.logging.Logger;
  * <p>Every request first spends a token of its client address ({@link RateLimiter}; 429 + Retry-After when empty),
  * then is routed: 405 for methods other than GET/HEAD, 404 for any other path, otherwise the pack with
  * {@code Content-Type: application/zip}, exact {@code Content-Length}, a strong ETag (the SHA-1) and an immutable
- * cache policy (the path is content-addressed). GET transfers are capped by a global semaphore (503 + Retry-After
- * when full) so a join wave cannot saturate the uplink. Responses other than 200 have no body.
+ * cache policy (the path is content-addressed). GET transfers are capped overall and per address
+ * ({@link TransferSlots}); a request over the cap waits up to {@link #QUEUE_WAIT_SECONDS} for a slot before it gets
+ * 503 + Retry-After, so a join wave queues instead of failing (the client does not retry a failed download).
+ * Requests run on virtual threads, so slow clients and queued requests never starve the others of handler threads.
+ * Responses other than 200 have no body.
  */
 public final class PackHttpServer {
 
-    public record Settings(String bind, int port, int threads, int maxConcurrent, int rateRequests, long rateWindowMillis) {
+    public record Settings(String bind, int port, int maxConcurrent, int maxPerAddress, int rateRequests, long rateWindowMillis) {
     }
+
+    /** How long a GET over the transfer cap waits for a slot before it is answered 503. */
+    static final long QUEUE_WAIT_SECONDS = 45;
 
     private static final int BACKLOG = 128;
     private static final long PRUNE_INTERVAL_MS = 60_000;
@@ -41,7 +44,7 @@ public final class PackHttpServer {
     private final Clock clock;
     private HttpServer server;
     private ExecutorService executor;
-    private volatile Semaphore slots = new Semaphore(1);
+    private volatile TransferSlots slots = new TransferSlots(1, 1);
     private volatile RateLimiter limiter = new RateLimiter(1, 1);
     private volatile long lastPrune;
 
@@ -66,9 +69,9 @@ public final class PackHttpServer {
                 ? new InetSocketAddress(s.port())
                 : new InetSocketAddress(InetAddress.getByName(s.bind().trim()), s.port());
         HttpServer srv = HttpServer.create(addr, BACKLOG);
-        slots = new Semaphore(Math.max(1, s.maxConcurrent()));
+        slots = new TransferSlots(Math.max(1, s.maxConcurrent()), Math.max(1, s.maxPerAddress()));
         limiter = new RateLimiter(Math.max(1, s.rateRequests()), Math.max(1, s.rateWindowMillis()));
-        ExecutorService ex = Executors.newFixedThreadPool(Math.max(1, s.threads()), daemonThreads());
+        ExecutorService ex = Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("Resona-PackHttp-", 0).factory());
         srv.setExecutor(ex);
         srv.createContext("/", this::handle);
         srv.start();
@@ -103,7 +106,7 @@ public final class PackHttpServer {
 
     public Stats stats() {
         return new Stats(served.sum(), headServed.sum(), bytesSent.sum(), notFound.sum(), rateLimited.sum(), busy.sum(),
-                aborted.sum(), slots.availablePermits(), limiter.trackedKeys());
+                aborted.sum(), slots.free(), limiter.trackedKeys());
     }
 
     public record Stats(long served, long headServed, long bytesSent, long notFound, long rateLimited, long busy,
@@ -136,7 +139,7 @@ public final class PackHttpServer {
                     notFound.increment();
                     ex.sendResponseHeaders(404, -1);
                 }
-                case PackRouter.Serve serve -> serve(ex, out, serve);
+                case PackRouter.Serve serve -> serve(ex, out, serve, client);
             }
         } catch (IOException e) {
             // client went away mid-transfer; nothing to answer
@@ -146,7 +149,7 @@ public final class PackHttpServer {
         }
     }
 
-    private void serve(HttpExchange ex, Headers out, PackRouter.Serve serve) throws IOException {
+    private void serve(HttpExchange ex, Headers out, PackRouter.Serve serve, String client) throws IOException {
         PackRouter.Served pack = serve.pack();
         String etag = "\"" + pack.sha1() + "\"";
         out.set("Content-Type", "application/zip");
@@ -164,8 +167,8 @@ public final class PackHttpServer {
             headServed.increment();
             return;
         }
-        Semaphore s = slots;
-        if (!s.tryAcquire()) {
+        TransferSlots s = slots;
+        if (!s.acquire(client, QUEUE_WAIT_SECONDS, TimeUnit.SECONDS)) {
             busy.increment();
             out.set("Retry-After", "5");
             ex.sendResponseHeaders(503, -1);
@@ -180,7 +183,7 @@ public final class PackHttpServer {
             served.increment();
             bytesSent.add(data.length);
         } finally {
-            s.release();
+            s.release(client);
         }
     }
 
@@ -190,12 +193,4 @@ public final class PackHttpServer {
         limiter.prune(now);
     }
 
-    private static ThreadFactory daemonThreads() {
-        AtomicInteger n = new AtomicInteger();
-        return r -> {
-            Thread t = new Thread(r, "Resona-PackHttp-" + n.incrementAndGet());
-            t.setDaemon(true);
-            return t;
-        };
-    }
 }

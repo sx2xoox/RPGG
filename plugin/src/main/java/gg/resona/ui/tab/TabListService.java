@@ -155,7 +155,12 @@ public final class TabListService implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onLoad(CharacterLoadEvent e) {
-        refresh(e.session().player());
+        Player p = e.session().player();
+        // The login character load fires inside PlayerJoinEvent, before clients know the joining player's list
+        // entry (they log "Ignoring player info update for unknown player"); onJoin schedules the first update for
+        // the next tick instead. Later loads (character switch) refresh at once.
+        if (p == null || !sent.containsKey(p.getUniqueId())) return;
+        refresh(p);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
