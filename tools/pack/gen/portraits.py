@@ -7,29 +7,35 @@
     (the pack build runs ``generate`` for every glyph that portraits.yml declares)
 
 **Portraits are projected from the NPC's skin** so the face in the dialogue is the face in the world
-(DESIGN_GUIDE consistency): the mannequin's head and shoulders seen from its front-right, a pure yaw with no
-pitch. Head front 3 px per texel (24x24), head side 2 px per texel (16 px), rows 3 px per texel, so every
-skin texel lands on whole pixels. The figure looks to the right (towards the dialogue text), so the side we
-see is the wearer's right. Everything the mannequin wears on the head or chest is drawn too: the head item
-model (hats, 3D helmets) at its real geometry, worn armour (equipment ``humanoid`` texture) on the body.
+(DESIGN_GUIDE consistency): the mannequin's head and shoulders seen from its front-right, looking down a little.
+The camera (``Cam``) frames a close-up with the face as the focal plane: head front 4 px per texel (32x32), the
+wearer's right side 1 px per texel of depth (8 px), the head's top plane 4 px (PITCH 0.5), eyes on rows 21-24, the
+shoulders below. Every skin texel of the face lands on whole pixels. The figure looks to the right (towards the
+dialogue text). Everything the mannequin wears on the head or chest is drawn too: the head item model (hats, 3D
+helmets) at its real geometry, worn armour (equipment ``humanoid`` texture) on the body. A head item that covers the
+face (a full helmet) gets the smaller ``CAM_HELMET`` so the helmet's silhouette, its outline and the shoulders stay
+inside the frame, and no expressions (they would all be the same picture).
 
 Rendering: a z-buffer at 4x supersampling, pooled to 48x48 by the most common sample (palette colours stay
-exact; skin texels are whole pixels anyway, the pooling only matters for item models). Then, in order:
-side faces one ramp step darker (light from the upper left, the face is the lit plane the eye goes to);
-the head's shadow on the upper chest (2 rows); the skin's outer head layer (hair, hoods, beards) floats
-1 px proud of the head's silhouette and drops a 1 px shadow onto the face below it; a 1 px ``ink.1``
-outline round the figure only; the backdrop is a two-step vertical gradient in the NPC's region colour
-(dark below), no pattern. Palette colours only, no translucency.
+exact). Then, in order: side faces one ramp step darker, top faces one lighter (light from the upper left; the
+face is the lit plane the eye goes to); the head's shadow on the upper chest (2 rows); the skin's outer head layer
+(hair, hoods, beards) floats 1 px proud of the head's silhouette and drops a 1 px shadow onto the face below it; the
+expression, if any; a 1 px ``ink.1`` outline round the figure only; the backdrop is a two-step vertical gradient in
+the NPC's region colour (dark below), no pattern. Palette colours only, no translucency.
 
-**Expressions** (§6.2) edit the skin's face texels before projection, on the texel grid: brows (rows 2-3),
-eyes (row 4) and mouth (rows 6-7) of the base head layer, never cells the outer layer covers and never
-beards or face cloths (only skin cells and the original brow and mouth cells are rewritten).
-smile = upturned mouth, worry = brows raised at the middle and a small mouth, angry = brows down at the
-middle and a frown, surprise = raised brows and an open mouth. Variants are declared for quest givers, the
-NPCs §6.2 names, and any NPC whose dialogue nodes ask for a ``mood:``.
+Before projection the face texels get two portrait-only edits (the world skin is untouched): dark skins (skin_d,
+skin_e) are lifted one ramp step on the face plane so dark hair, beards and brows stay apart from the skin
+(``lift_dark_face``), and a few busy faces are finished by hand as texel edits (``FACE_FINISH``: bao, gren).
+
+**Expressions** (§6.2) are drawn on the finished portrait at half-texel (2 px) detail over the face plane, as
+masks (``MOOD_EYES``, ``MOOD_MOUTH``): smile = a wide open grin and cheeks lifting the lower lids, worry = brows
+raised at the middle, drooping outer lids and a small turned-down mouth, angry = brows slanting down to the nose, a
+glaring lid line and bared clenched teeth, surprise = high arched brows and a round open mouth. Where a hat brim or
+hair hides the skin's brow row the brows are drawn over it; a mouth opens into a beard, never into a face cloth.
+Variants are declared for quest givers, the NPCs §6.2 names, and any NPC whose dialogue nodes ask for a ``mood:``.
 
 A hand-finished portrait ``resourcepack/textures/portrait/<id>.png`` (or ``<id>.<mood>.png``), 48x48,
-replaces the projection. Keep the 3 px face texel grid when finishing one by hand.
+replaces the projection. Keep the 4 px face texel grid when finishing one by hand.
 
 ``generic_<kind>``: the kind's role icon redrawn as a 36x36 emblem on the kind colour (§6.3), for an NPC that
 has no skin yet. ``narrator``: a bell in a gold ring with two cyan resonance arcs on ``ink.3`` (quest narration).
@@ -58,6 +64,7 @@ K = 4                         # supersampling factor
 BG_SPLIT = 26                 # first row of the darker backdrop tone
 DECL = "glyphs/portraits.yml"
 ASCENT = -10                  # top at GUI y 23 (DialogueScreen, Art.PORTRAIT_INNER_X = -56)
+DLG_VARIANT, DLG_ASCENT = "dlg", 36    # HUD dialogue box: screen.portrait.<id>@dlg (DialogueGlyphs.PORTRAIT_VARIANT)
 
 MOODS = ["smile", "worry", "angry", "surprise"]
 # §6.2: quest givers and the NPCs with many dialogue nodes get every expression
@@ -119,7 +126,8 @@ class Cam:
 CAM = Cam()
 # head-item framings (docs/modules/npc_presentation.md §6.1): a helmet that is wider and taller than the head
 # would fill the frame at the face scale and lose the outline, the backdrop and the shoulders
-CAM_HELMET = Cam(front=3, side=1, row=3, pitch=0.5, x0=7, y0=9)
+CAM_HELMET = Cam(front=2, side=1, row=2, pitch=0.5, x0=12, y0=18)   # seel: helmet, pauldrons and chest; the plume tip
+                                                                     # leaves the frame
 
 
 # ============================================================================================ palette helpers
@@ -258,6 +266,8 @@ def expected_glyphs(root: Path) -> tuple[list, dict]:
             continue
         out.append((f"screen.portrait.{pid}", f"portrait/{pid}"))
         want = set()
+        if hidden_face(root, npcs[nid]) and not (rp / "textures" / "portrait" / f"{pid}.png").exists():
+            continue          # a full helmet: every expression would be the same picture
         if nid in quests or nid in MOOD_NPCS_EXTRA:
             want |= set(MOODS)
         want |= {m for (p, m) in moods if p == pid and m in MOODS}
@@ -272,6 +282,24 @@ def expected_glyphs(root: Path) -> tuple[list, dict]:
     return out, dict(npcs=npcs, dialogues=dialogues, quests=quests, skins=skins, talk=talk, moods=moods)
 
 
+def hidden_face(root: Path, n: dict) -> bool:
+    """The NPC wears a head item that covers its face (a full helmet), from the item model alone."""
+    rp = root / "resourcepack"
+    h = (n.get("equipment") or {}).get("head")
+    if not isinstance(h, dict):
+        return False
+    items = _items_index(rp)
+    model_id = str(h["model"]) if h.get("model") else (f"armor/{h['item']}" if h.get("item") else None)
+    e = items.get(model_id) if model_id else None
+    if e is None or e.get("type", "model") != "model":
+        return False
+    mp = rp / "models" / (str(e.get("model", model_id)) + ".json")
+    if not mp.exists():
+        return False
+    with open(mp, encoding="utf-8") as f:
+        return covers_face(json.load(f))
+
+
 def write_decl(root: Path):
     glyphs, _ = expected_glyphs(root)
     lines = [
@@ -280,8 +308,11 @@ def write_decl(root: Path):
         "# (NPCs on the dialogue screen that have a skin or a hand-finished portrait; expressions for quest NPCs, the",
         "# NPCs §6.2 names and every mood: a dialogue node asks for). Drawings: tools/pack/gen/portraits.py.",
         "# screen.portrait.unknown stays in screen.yml (screen art); the plugin never reaches it for an NPC speaker.",
+        "# variants: @dlg is the HUD dialogue box's copy (font resona:screen_dlg, ascent 36, docs/modules/hud_dialogue.md",
+        "# §5.3); the build points it at the same texture.",
         "font: screen",
         f"defaults: {{ascent: {ASCENT}}}",
+        f"variants: {{{DLG_VARIANT}: {{ascent: {DLG_ASCENT}}}}}",
         "glyphs:",
     ]
     for name, gid in glyphs:
@@ -581,110 +612,313 @@ def head_overhang(model) -> float:
     return max(0.0, (top - 8) * sc + ty - 4)
 
 
-# ============================================================================================ expressions
+# ============================================================================================ face (texel space)
 
-def _cells(img):
-    a = np.asarray(img).copy()
-    return a
+FX, FY, HX = 8, 8, 40          # skin texture: base head front at (8, 8), outer head front at (40, 8)
+DARK_SKINS = ("skin_d", "skin_e")
 
 
-def apply_mood(skin: Image.Image, mood: str, ramps: Ramps) -> Image.Image:
-    """Edits the base head layer's face (skin texture 8..15 x 8..15) for an expression."""
-    a = np.asarray(skin.convert("RGBA")).copy()
-    FX, FY, HX = 8, 8, 40
+class Face:
+    """What the expressions need to know about a skin's face (base head front, 8x8 texels): its skin ramp, the
+    plain skin colour, the brow and mouth cells and colours. Rows: brows 3, eyes 4, mouth 6 (every RESONA skin)."""
 
-    def base(x, y):
-        return tuple(int(v) for v in a[FY + y, FX + x, :3])
-
-    def covered(x, y):
-        return a[FY + y, HX + x, 3] >= 128
-
-    counts = Counter()
-    for y in range(2, 8):
-        for x in range(8):
-            r = ramps.ramp_of(base(x, y))
-            if r and r.startswith("skin_"):
+    def __init__(self, skin: Image.Image, ramps: Ramps):
+        a = np.asarray(skin.convert("RGBA"))
+        self.ok = False
+        base = {(x, y): tuple(int(v) for v in a[FY + y, FX + x, :3]) for x in range(8) for y in range(8)}
+        self.covered = {(x, y) for x in range(8) for y in range(8) if a[FY + y, HX + x, 3] >= 128}
+        counts = Counter()
+        for (x, y), c in base.items():
+            r = ramps.ramp_of(c)
+            if y >= 2 and r and r.startswith("skin_"):
                 counts[r] += 1
-    if not counts:
+        if not counts:
+            return
+        self.ok = True
+        self.ramp = counts.most_common(1)[0][0]
+        self.S = [tuple(c) for c in ramps.pal.ramps[self.ramp]]
+        self.base = base
+
+        def skin(c):
+            return ramps.ramp_of(c) == self.ramp
+        self.is_skin = skin
+        self.plain = base[(3, 5)] if skin(base[(3, 5)]) else self.S[2]
+        line = skin(base[(3, 3)]) or skin(base[(4, 3)])      # brows are a feature on a skin row, not a fringe
+        self.brow_cells = {(x, 3) for x in (1, 2, 5, 6) if line and not skin(base[(x, 3)])
+                           and (x, 3) not in self.covered}
+        brows = sorted((base[c] for c in self.brow_cells), key=_lum)
+        self.brow = brows[0] if brows else self.S[0]
+        # the mouth: non-skin cells on row 6 (lips, a dark line, buck teeth) or the darkest skin step there; a
+        # beard is a mouth only between skin cells (hair_* cells at the corners are beard)
+        self.mouth_cells = {(x, 6) for x in (2, 3, 4, 5) if (x, 6) not in self.covered
+                            and (base[(x, 6)] == self.S[0] or (not skin(base[(x, 6)])
+                                 and not (ramps.ramp_of(base[(x, 6)]) or "").startswith("hair_")))}
+        mouths = sorted((base[c] for c in self.mouth_cells), key=_lum)
+        self.mouth = mouths[0] if mouths else self.S[0]
+        if _lum(self.mouth) > _lum(self.S[1]) or self.ramp in DARK_SKINS:
+            self.mouth = self.S[0]
+        # a beard or a face cloth over the mouth: the mouth is drawn into it (teeth and the dark of the mouth)
+        self.beard = not any(skin(base[(x, 6)]) or (x, 6) in self.mouth_cells for x in (3, 4))
+
+
+def _lum(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+
+def lift_dark_face(skin: Image.Image, ramps: Ramps) -> Image.Image:
+    """Readability of dark skin next to dark hair (DESIGN_GUIDE readability): the face plane, lit from the upper
+    left, is one ramp step lighter than in the skin texture. On skin_d and skin_e every skin cell of the base head
+    front goes up one step (the top step stays), so the face plane sits a step above the side of the head (which
+    ``finish`` shades a step down) and clear of near-black hair and beards. The skin keeps its ramp, so its tone
+    does not change, and the world skin is untouched. Any skin: a cell of the darkest step that touches near-black
+    hair or beard goes up one step too, so brows, beard and mouth stay apart from the skin."""
+    face = Face(skin, ramps)
+    if not face.ok:
         return skin
-    sr = counts.most_common(1)[0][0]
-    S = [tuple(c) for c in ramps.pal.ramps[sr]]
-
-    def is_skin(c):
-        return ramps.ramp_of(c) == sr
-
-    orig = {(x, y): base(x, y) for x in range(8) for y in range(8)}
-    brow_cells = [(x, 3) for x in (1, 2, 5, 6) if not is_skin(orig[(x, 3)])]
-    brow = orig[brow_cells[0]] if brow_cells else S[0]
-    mouth_cells = [(x, 6) for x in (2, 3, 4, 5) if not is_skin(orig[(x, 6)]) or orig[(x, 6)] == S[0]]
-    mouth = orig[mouth_cells[0]] if mouth_cells else S[0]
-    plain = orig[(3, 5)] if is_skin(orig[(3, 5)]) else S[2]
-    feature = set(brow_cells) | set(mouth_cells)
-
-    def put(x, y, c):
-        if covered(x, y):
-            return
-        if not (is_skin(orig[(x, y)]) or (x, y) in feature):
-            return
-        a[FY + y, FX + x, :3] = c
-        a[FY + y, FX + x, 3] = 255
-
-    def clear(cells):
-        for (x, y) in cells:
-            put(x, y, orig[(x, y - 1)] if is_skin(orig[(x, y - 1)]) else plain)
-
-    # mouth: centre cells (3, 6), (4, 6) only when the skin draws a mouth there (beards and cloths keep theirs)
-    has_mouth = any(c in mouth_cells for c in ((3, 6), (4, 6)))
-    if mood == "smile":
-        if has_mouth:
-            for c in mouth_cells:
-                put(*c, plain)
-            for c in ((2, 6), (5, 6), (3, 7), (4, 7)):
-                put(*c, mouth)
-    elif mood == "worry":
-        clear([c for c in brow_cells if c[0] in (2, 5)])
-        for x in (1, 6):
-            put(x, 3, brow)
-        for x in (2, 5):
-            put(x, 2, brow)
-        if any(covered(x, 2) or not is_skin(orig[(x, 2)]) for x in (2, 5)):
-            # hair or a hat hides the raised brows: shadowed lower lids carry the worry instead
-            for x in (1, 2, 5, 6):
-                if is_skin(orig[(x, 5)]):
-                    put(x, 5, S[1])
-        if has_mouth:            # a small mouth pulled down at one corner
-            for c in mouth_cells:
-                put(*c, plain)
-            put(3, 6, mouth)
-            put(4, 6, mouth)
-            put(5, 7, mouth)
-    elif mood == "angry":
-        clear([c for c in brow_cells if c[0] in (1, 6)])
-        for x in (2, 5):
-            put(x, 3, brow)
-        for x in (1, 6):
-            put(x, 2, brow)
-        if has_mouth:
-            for c in mouth_cells:
-                put(*c, plain)
-            for c in ((3, 6), (4, 6), (2, 7), (5, 7)):
-                put(*c, mouth)
-    elif mood == "surprise":
-        clear(brow_cells)
-        for x in (1, 2, 5, 6):
-            put(x, 2, brow)
-        if has_mouth:
-            for c in mouth_cells:
-                put(*c, plain)
-            for c in ((3, 6), (4, 6), (3, 7), (4, 7)):
-                put(*c, mouth)
+    a = np.asarray(skin.convert("RGBA")).copy()
+    S = face.S
+    dark = face.ramp in DARK_SKINS
+    for (x, y), c in face.base.items():
+        if (x, y) in face.covered or not face.is_skin(c):
+            continue
+        i = S.index(c) if c in S else None
+        if i is None:
+            continue
+        up = dark
+        if not up and i == 0:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = face.base.get((x + dx, y + dy))
+                if n is not None and not face.is_skin(n) and _lum(n) < 50:
+                    up = True
+        if up:
+            a[FY + y, FX + x, :3] = S[min(len(S) - 1, i + 1)]
     return Image.fromarray(a, "RGBA")
+
+
+# Hand-finished face texels (docs/modules/npc_presentation.md §6.1 allows hand finishing). Kept as texel edits of the
+# skin's face, not as a fixed PNG, so the expressions are drawn from the same face and a skin change still flows
+# into the portrait. (x, y) = cell of the base head front (0..7), value = palette ref.
+# bao (pipe, moustache, beard) and gren (miner's helmet with goggles, beard): grey pupils on grey eye whites under
+# grey brows next to a grey beard broke into texel noise; the eyes become linen whites with near-black pupils, the
+# beard takes one tone with one lit step, and a dark mouth line parts moustache or lip from the beard.
+FACE_FINISH = {
+    "bao": {(1, 4): "dye_linen.3", (2, 4): "hair_dark.0", (5, 4): "hair_dark.0", (6, 4): "dye_linen.3",
+            (5, 5): "hair_grey.1", (7, 5): "hair_grey.2",
+            (3, 6): "skin_d.0", (4, 6): "skin_d.0",
+            (1, 7): "hair_grey.2", (2, 7): "hair_grey.2", (3, 7): "hair_grey.2", (4, 7): "hair_grey.2"},
+    "gren": {(1, 4): "dye_linen.3", (2, 4): "hair_dark.0", (5, 4): "hair_dark.0", (6, 4): "dye_linen.3",
+             (6, 2): "skin_d.1", (0, 6): "hair_grey.2", (1, 6): "hair_grey.2", (6, 6): "hair_grey.2",
+             (7, 6): "hair_grey.2", (3, 6): "skin_d.0", (4, 6): "skin_d.0",
+             (0, 7): "hair_grey.2", (1, 7): "hair_grey.2", (4, 7): "hair_grey.2", (5, 7): "hair_grey.2",
+             (6, 7): "hair_grey.2", (7, 7): "hair_grey.2"},
+}
+
+
+def finish_face(skin: Image.Image, pid: str, pal) -> Image.Image:
+    edits = FACE_FINISH.get(pid)
+    if not edits:
+        return skin
+    a = np.asarray(skin.convert("RGBA")).copy()
+    for (x, y), ref in edits.items():
+        a[FY + y, FX + x, :3] = pal.rgb(ref)
+        a[FY + y, FX + x, 3] = 255
+    return Image.fromarray(a, "RGBA")
+
+
+# ============================================================================================ expressions (portrait pixels)
+#
+# §6.2. Drawn on the finished portrait over the face plane at 2 px (half a texel) detail, so a change of mood is a
+# shape a player reads at GUI scale 2 from a glance: brows (or, where a hat or hair hides them, the eyelids carry
+# the brow line), the eyes (lids, lower lids raised by the cheeks) and the mouth. Masks are in face pixels
+# (u 0..31 across the face front, v 0..31 down from its top edge): the brow/eye mask covers the viewer's left half and
+# is mirrored for the right eye; the mouth mask is the full width.
+#   s plain skin (clears a brow or mouth cell of the skin only)   b brow colour      k lid (darkest skin step)
+#   h cheek light (lightest skin step)   m mouth (the skin's own mouth colour or the darkest step)
+#   d inside of the mouth (ink.1)   t teeth (dye_linen.3)   l lip (shaded skin step)   . keep
+MOOD_EYES = {      # rows v 8..21, columns u 0..15
+    "smile": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....hh....hh....",
+        "....hhhhhhhh....",
+        "................",
+        "................",
+    ],
+    "worry": [
+        "................",
+        "...........bb...",
+        "......ssssbbb...",
+        "....ssssbbbbs...",
+        "....bbbbbbss....",
+        "...bbbbssss.....",
+        "................",
+        "................",
+        "....kkkk........",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ],
+    "angry": [
+        "................",
+        "................",
+        "...bb...........",
+        "...bbbbsssss....",
+        "....bbbbbbss....",
+        "....ssbbbbbbb...",
+        "........bbbbbb..",
+        "........kkkkk...",
+        "..........kk....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ],
+    "surprise": [
+        "......bbbb......",
+        "....bbbbbbbb....",
+        "...bb......bb...",
+        "....ssssssss....",
+        "....ssssssss....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ],
+}
+MOOD_EYES_V0 = 8
+MOOD_MOUTH = {     # rows v 20..31, columns u 0..31
+    "smile": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "......mm................mm......",
+        "......mmmmmmmmmmmmmmmmmmmm......",
+        ".......mmttttttttttttttmm.......",
+        "........mmttttttttttttmm........",
+        "..........mmmmmmmmmmmm..........",
+        "................................",
+        "................................",
+        "................................",
+    ],
+    "worry": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "............mmmmmmmm............",
+        "..........mmmmmmmmmmmm..........",
+        "..........mm........mm..........",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+    ],
+    "angry": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "........mmmmmmmmmmmmmmmm........",
+        "........mttttttttttttttm........",
+        "........mmmmmmmmmmmmmmmm........",
+        ".......mm..............mm.......",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+    ],
+    "surprise": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        ".............mmmmmm.............",
+        "............mddddddm............",
+        "............mddddddm............",
+        "............mddddddm............",
+        "............mddddddm............",
+        ".............mmmmmm.............",
+        "................................",
+        "................................",
+    ],
+}
+MOOD_MOUTH_V0 = 20
+
+
+def draw_mood(out, layer, face_of, cam: Cam, f: Face, mood: str, pal, ramps: Ramps):
+    """Paints the expression ``mood`` over the face plane of a rendered portrait (in place). Mouth cells and brow
+    cells of the skin are cleared to plain skin first where the mask says so; paint lands on the visible face
+    front only (never on a hat model or the body), except brows, which also go over hair and a hat brim that hides
+    the skin's own brow row."""
+    if not f.ok or mood not in MOOD_EYES:
+        return
+    assert cam.front == 4 and cam.row == 4, "expressions are drawn at the face scale (4 px per texel)"
+    fx, fy = cam.fx, cam.fy
+    col = {"b": f.brow, "k": f.S[0], "h": f.S[-1], "m": f.mouth, "d": pal.rgb("ink.1"),
+           "t": pal.rgb("dye_linen.3"), "l": f.S[1]}
+
+    def put(u, v, ch):
+        if ch == "." or not (0 <= u < 32 and 0 <= v < 32):
+            return
+        x, y = fx + u, fy + v
+        if not (0 <= x < SIZE and 0 <= y < SIZE) or face_of[y, x] != FACE_FRONT:
+            return
+        ly = layer[y, x]
+        cell = (u // 4, v // 4)
+        if ch == "s":
+            if ly == LAYER_BASE_HEAD and (cell in f.brow_cells or cell in f.mouth_cells):
+                out[y, x] = f.plain
+            return
+        if ch == "b":
+            if ly in (LAYER_BASE_HEAD, LAYER_OUTER_HEAD, LAYER_ITEM):
+                out[y, x] = col["b"] if _lum(tuple(out[y, x])) - _lum(col["b"]) > 18 else ramps.step(col["b"], -1)
+            return
+        # a mouth may open into a beard on the outer layer, never into a face cloth or a mask
+        if ly == LAYER_BASE_HEAD or (ly == LAYER_OUTER_HEAD and ch in "mdtl"
+                                     and (ramps.ramp_of(tuple(out[y, x])) or "").startswith("hair_")):
+            out[y, x] = col[ch]
+
+    # the mouth cells of the skin go first (a new mouth replaces the old one)
+    if not f.beard:
+        for (cx, cy) in f.mouth_cells:
+            for v in range(cy * 4, cy * 4 + 4):
+                for u in range(cx * 4, cx * 4 + 4):
+                    put(u, v, "s")
+    for j, row in enumerate(MOOD_EYES[mood]):
+        v = MOOD_EYES_V0 + j
+        for u, ch in enumerate(row):
+            put(u, v, ch)
+            put(31 - u, v, ch)
+    for j, row in enumerate(MOOD_MOUTH[mood]):
+        v = MOOD_MOUTH_V0 + j
+        for u, ch in enumerate(row):
+            if f.beard and ch == "m":
+                ch = "d"          # a dark line in a beard is lost: the mouth opens into it
+            put(u, v, ch)
 
 
 # ============================================================================================ portrait
 
-def render_figure(skin: Image.Image, slim: bool, head_item=None, chest_tex=None, head_tex=None, y_shift=0):
-    r = Raster(X0, Y0 + y_shift)
+def render_figure(skin: Image.Image, slim: bool, cam: Cam, head_item=None, chest_tex=None, head_tex=None):
+    r = Raster(cam)
     tex = np.asarray(skin.convert("RGBA"))
     for name, uv, dims, mn, layer, bias in skin_boxes(slim):
         box_faces(r, tex, uv, dims, mn, layer, bias)
@@ -702,7 +936,8 @@ def render_figure(skin: Image.Image, slim: bool, head_item=None, chest_tex=None,
     return r.pooled()
 
 
-def finish(rgb, alpha, layer, face, pal, bg, y_shift=0) -> Image.Image:
+def finish(rgb, alpha, layer, face, pal, bg, post=None) -> Image.Image:
+    """Light, shadows, the outer layer's 1 px, ``post(out, layer, face)`` (the expression), outline, backdrop."""
     ramps = Ramps(pal)
     out = rgb.copy()
     # light from the upper left: top faces one step lighter, side faces one step darker
@@ -742,6 +977,8 @@ def finish(rgb, alpha, layer, face, pal, bg, y_shift=0) -> Image.Image:
         out[j, i] = c
         alpha[j, i] = True
         layer[j, i] = LAYER_OUTER_HEAD
+    if post is not None:
+        post(out, layer, face)
     # outline + backdrop
     ink = pal.rgb("ink.1")
     top, low = pal.rgb(bg[0]), pal.rgb(bg[1])
@@ -757,21 +994,52 @@ def finish(rgb, alpha, layer, face, pal, bg, y_shift=0) -> Image.Image:
     return Image.fromarray(img, "RGBA")
 
 
+def covers_face(model) -> bool:
+    """True if a head item model puts a face (north) in front of the eyes: a full helmet. The portrait then has no
+    expressions to show (they would all be the same picture) and is framed with ``CAM_HELMET``."""
+    disp = (model.get("display") or {}).get("head") or {}
+    sc = 0.625 * float((disp.get("scale") or [1, 1, 1])[0])
+    tr = [float(c) * 0.625 for c in (disp.get("translation") or [0, 0, 0])]
+    for el in model.get("elements", []):
+        if "north" not in (el.get("faces") or {}):
+            continue
+        f, t = el["from"], el["to"]
+        xs = sorted(4 - ((q - 8) * sc + tr[0]) for q in (f[0], t[0]))
+        ys = sorted(4 - ((q - 8) * sc + tr[1]) for q in (f[1], t[1]))
+        z = 4 + (min(f[2], t[2]) - 8) * sc + tr[2]
+        if xs[0] <= 2 and xs[1] >= 6 and ys[0] <= 4.0 and ys[1] >= 5.0 and z <= 0.5:
+            return True
+    return False
+
+
+def framing(head_item) -> Cam:
+    return CAM_HELMET if head_item is not None and covers_face(head_item[0]) else CAM
+
+
 def npc_portrait(src: Sources, pal, nid: str, n: dict, skin_decl: dict, mood=None) -> Image.Image:
     rp = src.rp
+    ramps = Ramps(pal)
     skin = Image.open(rp / "textures" / skin_decl["src"]).convert("RGBA")
-    if mood:
-        skin = apply_mood(skin, mood, Ramps(pal))
+    skin = lift_dark_face(finish_face(skin, portrait_id(nid, n), pal), ramps)
     slim = skin_decl.get("model") == "slim"
     head_model, chest_tex, head_tex = src.worn(n)
     head_item = src.head_model(head_model) if head_model else None
-    y_shift = 0
-    if head_item is not None:
-        # make room for a crown above the head, at most 5 px (the face stays in the upper half)
-        y_shift = min(HAT_SHIFT, int(round(head_overhang(head_item[0]) * ROW)))
-    rgb, alpha, layer, face = render_figure(skin, slim, head_item, chest_tex, head_tex, y_shift)
+    cam = framing(head_item)
+    rgb, alpha, layer, face = render_figure(skin, slim, cam, head_item, chest_tex, head_tex)
     bg = REGION_BG.get(str(skin_decl.get("region") or n.get("zone")), REGION_BG_DEFAULT)
-    return finish(rgb, alpha, layer, face, pal, bg, y_shift)
+    post = None
+    if mood:
+        f = Face(skin, ramps)
+
+        def post(out, ly, fc):
+            draw_mood(out, ly, fc, cam, f, mood, pal, ramps)
+    return finish(rgb, alpha, layer, face, pal, bg, post)
+
+
+def face_hidden(src: Sources, n: dict) -> bool:
+    head_model, _, _ = src.worn(n)
+    item = src.head_model(head_model) if head_model else None
+    return item is not None and covers_face(item[0])
 
 
 # ============================================================================================ non-NPC speakers
@@ -1223,7 +1491,7 @@ def build_images(ctx, wanted=None) -> dict:
         if tail in SPEAKERS_EXTRA:
             painter, region = SPEAKERS_EXTRA[tail]
             skin = globals()[painter](pal)
-            rgb, alpha, layer, face = render_figure(skin, False)
+            rgb, alpha, layer, face = render_figure(skin, False, CAM)
             out[gid] = finish(rgb, alpha, layer, face, pal, REGION_BG.get(region, REGION_BG_DEFAULT))
             continue
         pid, _, mood = tail.partition("/")
@@ -1239,6 +1507,13 @@ def build_images(ctx, wanted=None) -> dict:
             ctx.error(f"{DECL}: {gid}: NPC '{nid}' has no skin in npc_skins.yml and no hand-finished portrait")
             continue
         out[gid] = npc_portrait(src, pal, nid, npcs[nid], sd, mood or None)
+    # an expression that draws the same picture as the default face is a wasted glyph (and a test that counts moods
+    # would count it): a face the outer layer or a head item covers gets no moods (expected_glyphs)
+    for gid, img in out.items():
+        base, _, mood = gid[len("portrait/"):].partition("/")
+        ref = out.get(f"portrait/{base}")
+        if mood and ref is not None and np.array_equal(np.asarray(img), np.asarray(ref)):
+            ctx.warn(f"{DECL}: {gid} draws the same picture as portrait/{base} (the face is covered)")
     return out
 
 

@@ -708,14 +708,14 @@ def sword_shield_deep():
         e = abs(uu) ** 1.6 + abs(vv * 1.1) ** 1.6
         if e > 1.0:
             return None
-        ir = (uu / 0.55) ** 2 + (vv / 0.9) ** 2           # round iris (the eye is wider than tall)
-        if ir >= 1.0:
-            return "ink.0"                                 # dark almond around the iris
+        ir = (uu / 0.8) ** 2 + (vv / 1.0) ** 2            # big iris: only a one-texel dark lid line stays
+        if ir >= 1.0:                                      # (fix1: at play distance the dark almond swallowed it)
+            return "ink.0"
         if t.c == t.w // 2 and abs(vv) < 0.7:
             return "ink.0"                                 # slit pupil, one texel wide
         if t.c == t.w // 2 - 2 and t.r == t.h // 2 - 2:
             return "vio.5"                                 # catch light
-        return "vio.3" if ir > 0.6 else "vio.4"
+        return "vio.3" if ir > 0.7 else "vio.4"
     m.add((SX + 1.0, ey - 1.9, ez - 3.1), (SX + 1.35, ey + 1.9, ez + 3.1), eye, emission=13, name="eye")
     m.add((SX + 1.0, ey + 1.75, ez - 2.6), (SX + 1.55, ey + 2.25, ez + 2.6), metal(VSTEEL, 3), name="lid")
     ridge = by_face(flat("vio.3"), up=flat("vio.4"), down=flat("vio.2"))

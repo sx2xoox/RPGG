@@ -107,6 +107,7 @@ public final class Ui {
             case SHARD -> Material.PRISMARINE_CRYSTALS;
             case BOUNTY_TOKEN -> Material.NAME_TAG;
             case RIFT_CRYSTAL -> Material.AMETHYST_SHARD;
+            case ARTISAN_SEAL -> Material.HONEYCOMB;
         };
     }
 

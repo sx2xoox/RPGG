@@ -20,6 +20,7 @@ public final class Planners {
         gg.resona.zone.build.dunes.DunesPlanners.register(Planners::add);
         gg.resona.zone.build.tundra.TundraPlanners.register(Planners::add);
         gg.resona.zone.build.mire.MirePlanners.register(Planners::add);
+        gg.resona.zone.build.deep.DeepPlanners.register(Planners::add);
     }
 
     private Planners() {

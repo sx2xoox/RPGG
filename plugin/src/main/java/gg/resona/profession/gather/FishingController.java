@@ -200,7 +200,8 @@ public final class FishingController implements Listener {
         }
         ZoneDef zone = zones.zoneAt(hook.getLocation());
         RpgActivityEvent.fire(p, Activity.GATHER, table.id(), 1, Map.of("profession", Profession.FISHING.id(),
-                "zone", zone == null ? "" : zone.id(), "catch", c.kind().name().toLowerCase(java.util.Locale.ROOT)));
+                "zone", zone == null ? "" : zone.id(), "catch", c.kind().name().toLowerCase(java.util.Locale.ROOT),
+                "item", itemId == null ? "" : itemId));
         for (ItemStack st : extra) items.defId(st).ifPresent(id -> RpgActivityEvent.fire(p, Activity.COLLECT, id, st.getAmount()));
     }
 

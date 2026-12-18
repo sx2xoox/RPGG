@@ -38,7 +38,7 @@ public final class Stilts {
     /** Whether the block keeps water when placed in it (has a {@code waterlogged} property). */
     public static boolean loggable(String m) {
         return m.endsWith("_FENCE") || m.endsWith("_WALL") || m.endsWith("_STAIRS") || m.endsWith("_SLAB") || m.endsWith("_TRAPDOOR")
-                || m.equals("LADDER") || m.endsWith("CHAIN") || m.endsWith("LANTERN") || m.endsWith("MANGROVE_ROOTS") || m.endsWith("_PANE")
+                || m.equals("LADDER") || m.endsWith("CHAIN") || m.endsWith("LANTERN") || m.equals("MANGROVE_ROOTS") || m.endsWith("_PANE")
                 || m.equals("IRON_BARS") || m.endsWith("_BARS") || m.equals("LIGHTNING_ROD") || m.endsWith("_LIGHTNING_ROD") || m.equals("LIGHT")
                 || m.endsWith("_SIGN") || m.equals("SCAFFOLDING") || m.equals("DECORATED_POT") || m.endsWith("_SHELF") || m.equals("SULFUR_SPIKE")
                 || m.equals("POINTED_DRIPSTONE") || m.endsWith("CORAL_FAN") || m.endsWith("CORAL") || m.equals("HANGING_ROOTS")

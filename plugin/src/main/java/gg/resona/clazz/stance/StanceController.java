@@ -161,8 +161,12 @@ public final class StanceController implements Listener {
         if (s == null || s.isLoading()) return;
         if (a == Action.LEFT_CLICK_AIR || a == Action.LEFT_CLICK_BLOCK) {
             WeaponFamily f = classes.heldFamily(s);
-            if (f == null || (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING)) return;
+            if (f == null) return;
             CasterState st = engine.state(s);
+            // every left click is stance input, vanilla melee families (greatsword, sword & shield, daggers) included:
+            // the auto-exit must not fire while the player is swinging at something
+            st.markActivity();
+            if (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING) return;
             // dropping an item also swings the arm; ignore that swing
             if (Bukkit.getCurrentTick() - st.lastDrop() <= 2) return;
             ClassDef c = classes.classOf(s).orElse(null);
@@ -194,7 +198,9 @@ public final class StanceController implements Listener {
         PlayerSession s = plugin.sessions().active(e.getPlayer());
         if (s == null) return;
         WeaponFamily f = classes.heldFamily(s);
-        if (f == null || (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING)) return;
+        if (f == null) return;
+        engine.state(s).markActivity(); // a vanilla melee hit is stance input too (see onInteract)
+        if (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING) return;
         e.setCancelled(true);
         ClassDef c = classes.classOf(s).orElse(null);
         if (c != null) basicAttack(s, c, f);
@@ -202,7 +208,6 @@ public final class StanceController implements Listener {
 
     /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */
     private void basicAttack(PlayerSession s, ClassDef c, WeaponFamily f) {
-        engine.state(s).markActivity(); // melee and bolts are stance input too: auto-exit must not fire mid-fight
         if (f.basic() == WeaponFamily.BasicAttack.SWING) engine.swing(s, c, f);
         else engine.bolt(s, c, f);
     }

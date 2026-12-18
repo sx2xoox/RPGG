@@ -217,16 +217,16 @@ def third_person(spec, hold, hands_preset):
 # its long axis kept following the blade (30 deg off the arm, the lower edge under the fist). r11 turned the parts
 # about model X towards the forearm, which left the shield face flat on the outer side of the arm: from the front and
 # the back (the two most common views) it was a 1 px sliver, gone at 10 blocks and while walking (vanguard critic r2).
-# r12: the shield is carried like a real strapped shield, its face turned ~35 deg about the forearm towards the front
-# (outward-forward), so people in front see the face and people behind see the strapped back, both at ~0.57 of the
-# side width. Element boxes take one rotation each, so the plate is first given an exact quarter turn about model X
+# r12: the shield is carried like a real strapped shield, its face turned ~45 deg about the forearm towards the front
+# (outward-forward), so people in front see the face and people behind see the strapped back, both at ~0.7 of the
+# side width (fix1: 35 deg left the tall deep almond a sliver from the front). Element boxes take one rotation each, so the plate is first given an exact quarter turn about model X
 # (baked into the box coordinates, faces moved round with it) and then one element rotation; the combination closest
 # to (face = outward-forward, top = up the forearm) is searched per hand. Placement: no shield texel inside the arm
 # box (|y| over the arm depth -> outside its outer face), centred front-to-back on the arm, up the forearm.
 # The shield cannot move to the other arm: a display transform rides on the holding arm (walking and swinging
 # would carry it through the body); an off-hand display-only copy would need per-viewer equipment packets (see
 # docs/ART.md "검과 방패 3인칭").
-SHIELD_FOREARM = {"inner": 2.1, "y": -2.0, "z": 5.0, "face": 35.0, "scale": 1.12}
+SHIELD_FOREARM = {"inner": 2.1, "y": -2.0, "z": 5.0, "face": 45.0, "scale": 1.12}
 MAX_ELEMENT_ROT = 45.0
 ARM_BOX = {"x": (-2.0, 2.0), "y": (-4.0, 0.0)}      # item space of the holding arm (px), FIST at its centre line
 

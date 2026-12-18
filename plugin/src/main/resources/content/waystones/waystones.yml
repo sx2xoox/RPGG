@@ -81,14 +81,14 @@ tundra_frozen_choir:
 mire_sunken_belltower:
   name: 가라앉은 종루 신전
   zone: ashen_mire
-  location: [1180, -1180]
+  location: [-1420, -1060]
   facing: west
   map_slot: 36
 
 mire_ember_ferry:
   name: 잉걸 나루 신전
   zone: ashen_mire
-  location: [1700, -420]
+  location: [-1040, -100]
   facing: west
   map_slot: 37
 

@@ -68,13 +68,22 @@ class NpcPlateConfigTest {
 
     /** Mannequin passenger point (plates ride it). */
     static final double HEAD = 1.8;
-    /** Counter prop top (anvil, brewing stand, pot on the counter at y + 2), 0.5-1.5 in front of the NPC. */
+    /**
+     * Counter props (anvil, brewing stand, pot at y + 2 on the barrels either side of the merchant's gap): top face,
+     * the inner side of the barrel column (lateral), and the corner nearest a camera standing at 45 degrees.
+     */
     static final double PROP_TOP = 2.0;
     static final double PROP_FRONT = 1.5;
+    static final double PROP_INNER = 0.5;
+    static final double PROP_DIAG_NEAR = Math.sqrt(2) * 1.5;
     /** Awning underside and its front edge (in front of the NPC). */
     static final double AWNING = 3.0;
     static final double AWNING_FRONT = 2.5;
     static final double EYE = 1.62;
+    /** At least as wide as any stall plate (the widest is rahim's 거래소 관리인 row, about 88 px). */
+    static final int MAX_PLATE_PX = 96;
+    /** A head plate lifted more than this floats off the head and stops reading as the NPC's (0.64 in screens/npc/plates/fix1/r2/03). */
+    static final double MAX_LIFT = 0.3;
 
     static double plateHeight(int px, double scale) {
         return (px + PlateStyle.GEM_RISE) * PlateStyle.PX * scale;
@@ -101,10 +110,23 @@ class NpcPlateConfigTest {
             }
             double bottom = HEAD + c.plateHeight() + p.lift();
             assertTrue(bottom + h <= AWNING, b.name() + " top " + (bottom + h));
+            assertTrue(p.lift() >= 0 && p.lift() <= MAX_LIFT, b.name() + " lift " + p.lift());
             // nearest distance of the band (hysteresis 0.5, A from 2.2 blocks: the counter keeps the player at 1.8+)
             double d = b.name().equals("A") ? 2.2 : bands(c, b) - c.plateHysteresis();
-            double need = EYE + (PROP_TOP - EYE) * (d - p.forward()) / (d - PROP_FRONT);
-            assertTrue(bottom >= need - 1e-6, b.name() + " bottom " + bottom + " < " + need);
+            // straight on, where the sight line passes the props the plate is either inside the gap between them
+            // or its lower edge is above their tops
+            double half = MAX_PLATE_PX * PlateStyle.PX * scale / 2;
+            double t = (d - PROP_FRONT) / (d - p.forward());
+            boolean inside = half * t < PROP_INNER;
+            boolean over = EYE + (bottom - EYE) * t >= PROP_TOP;
+            assertTrue(inside || over, b.name() + " half width " + half + ", lower edge " + (EYE + (bottom - EYE) * t));
+            // B and later: from 45 degrees at the middle of the band the plate's lower edge clears the prop top.
+            // (A at 45 degrees and 3 blocks would need the plate 0.86 above the head; the frontal talking view wins.)
+            if (!b.name().equals("A")) {
+                double mid = (bands(c, b) + b.to()) / 2;
+                double need = EYE + (PROP_TOP - EYE) * (mid - p.forward()) / (mid - PROP_DIAG_NEAR);
+                assertTrue(bottom >= need - 1e-6, b.name() + " bottom " + bottom + " < " + need);
+            }
         }
     }
 

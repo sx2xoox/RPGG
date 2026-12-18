@@ -33,7 +33,14 @@ public record LoreDef(String id, String title, Category category, String source,
     /** Unlock trigger kinds. {@code value} is the id; {@code min} applies to flags. */
     public enum UnlockKind { POI, ZONE, FLAG, QUEST, ITEM, KILL, TALK }
 
-    public record Unlock(UnlockKind kind, String value, int min) {
+    /**
+     * {@code eq} (flags only, 0 = unused): the flag must have exactly this value — one lore entry per quest choice
+     * (docs/modules/diversity_activities.md §1).
+     */
+    public record Unlock(UnlockKind kind, String value, int min, int eq) {
+        public Unlock(UnlockKind kind, String value, int min) {
+            this(kind, value, min, 0);
+        }
     }
 
     public LoreDef {

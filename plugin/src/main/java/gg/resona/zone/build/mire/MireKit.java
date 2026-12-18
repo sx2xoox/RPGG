@@ -35,7 +35,7 @@ final class MireKit {
     static final String BEAM = "STRIPPED_DARK_OAK_LOG";
 
     static final Stilts.Style DECKS = new Stilts.Style(
-            new Mat[]{Mat.of("MANGROVE_PLANKS"), Mat.of("DARK_OAK_PLANKS"), Mat.of("SPRUCE_PLANKS")},
+            new Mat[]{Mat.of("SPRUCE_PLANKS"), Mat.of("DARK_OAK_PLANKS"), Mat.of("MANGROVE_PLANKS")},
             "STRIPPED_MANGROVE_LOG", "DARK_OAK_LOG", "MANGROVE_FENCE", "STRIPPED_DARK_OAK_LOG", "OCHRE_FROGLIGHT", true);
 
     static final House.Trim TRIM = new House.Trim(WOOD,

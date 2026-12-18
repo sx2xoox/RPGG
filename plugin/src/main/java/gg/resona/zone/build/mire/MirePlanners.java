@@ -11,5 +11,12 @@ public final class MirePlanners {
 
     public static void register(Consumer<SitePlanner> add) {
         add.accept(new EmberFerry());
+        add.accept(new DrownedChapel());
+        add.accept(new MireRiftScar());
+        add.accept(new SunkenBelltower());
+        add.accept(new AshHeap());
+        add.accept(new BurntAbbey());
+        add.accept(new AshgorgeBridge());
+        add.accept(new HessasBrood());
     }
 }

@@ -243,8 +243,9 @@ public final class MountController {
             d.setViewRange(config.get().viewRange() * 1.5f);
             d.setShadowRadius(0.7f * scale);
             d.setShadowStrength(0.6f);
-            d.setRotation(0, 0);
-            d.setTransformation(transform(def, at.getYaw(), 0));
+            d.setRotation(at.getYaw(), 0);
+            d.setTeleportDuration(2);             // turns ease over 2 ticks
+            d.setTransformation(transform(def, 0));
         });
         horse.addPassenger(p);
         horse.addPassenger(model);
@@ -276,16 +277,13 @@ public final class MountController {
     }
 
     /**
-     * Model transform: the model sits at the seat (the passenger point), so it is lowered by {@code seat}; the yaw is
-     * a rotation the client interpolates. The display entity itself keeps rotation 0 (a passenger's own yaw is not
-     * kept in step with the vehicle), so the transform carries the whole heading: {@code -yaw}, the same turn the
-     * client gives a display entity of that yaw. The item renderer's own half turn then faces the model forward, as
-     * it does for pets.
+     * Model transform: the model sits at the seat (the passenger point), so it is lowered by {@code seat}. The heading
+     * is the display entity's own yaw, set from the horse as it turns (as for pets): a passenger's rotation is still
+     * sent to clients, and a heading baked into the transform came out wrong at most angles in the client.
      */
-    static Transformation transform(MountDef def, float yaw, float bob) {
+    static Transformation transform(MountDef def, float bob) {
         float s = (float) def.scale();
-        float rad = (float) Math.toRadians(-yaw);
-        return new Transformation(new Vector3f(0, 0.5f * s - (float) def.seat() + bob, 0), new AxisAngle4f(rad, 0, 1, 0),
+        return new Transformation(new Vector3f(0, 0.5f * s - (float) def.seat() + bob, 0), new AxisAngle4f(),
                 new Vector3f(s, s, s), new AxisAngle4f());
     }
 
@@ -387,7 +385,8 @@ public final class MountController {
             r.yaw = yaw;
             r.model.setInterpolationDelay(0);
             r.model.setInterpolationDuration(step ? 4 : 2);
-            r.model.setTransformation(transform(r.def, yaw, r.up ? 0.05f : 0));
+            r.model.setRotation(yaw, 0);
+            r.model.setTransformation(transform(r.def, r.up ? 0.05f : 0));
         }
     }
 

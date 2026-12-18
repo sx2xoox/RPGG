@@ -78,7 +78,7 @@ public final class EmberFerry implements SitePlanner {
 
         plan.anchor(new BlockPlan.Anchor("square", way[0] + 0.5, plazaY + 1, way[1] - 4.5, 0, 0));
         plan.anchor(new BlockPlan.Anchor("landing", -1050.5, D + 1, -157.5, 0, 0));
-        plan.anchor(new BlockPlan.Anchor("jetty_end", -1041.5, D + 1, -190.5, Props.yaw(50, -65), 0));
+        plan.anchor(new BlockPlan.Anchor("jetty_end", -1040.5, D + 1, -214.5, Props.yaw(50, -65), 0));
         plan.anchor(new BlockPlan.Anchor("gate_causeway", -933.5, g.top(-933, -313) + 1, -313.5, 160, 0));
         plan.anchor(new BlockPlan.Anchor("view", -980.5, 110, -40.5, Props.yaw(-70, -90), 25));
         plan.anchor(new BlockPlan.Anchor("view_lagoon", -1060.5, 90, -215.5, Props.yaw(5, 90), 18));
@@ -88,7 +88,7 @@ public final class EmberFerry implements SitePlanner {
         for (long k : plan.cells().keySet()) {
             int x = BlockPlan.keyX(k), y = BlockPlan.keyY(k), z = BlockPlan.keyZ(k);
             double dx = x + 0.5 - (way[0] + 0.5), dz = z + 0.5 - (way[1] + 0.5);
-            if (dx * dx + dz * dz <= 10.5 * 10.5 && y > Math.max(g.top(x, z), plazaY)) drop.add(k);
+            if (dx * dx + dz * dz <= 10.5 * 10.5 && y > g.top(x, z)) drop.add(k);
         }
         for (long k : drop) {
             BlockSpec s = plan.get(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));
@@ -225,8 +225,8 @@ public final class EmberFerry implements SitePlanner {
         // the quay where the roads meet
         deck.rect(-1060, -164, -1042, -151, D);
         // jetty north to the ferry raft and its head platform
-        deck.walk(new double[]{-1043.0, -164.0, -1042.0, -188.0}, 3.2, D);
-        deck.rect(-1046, -193, -1038, -188, D);
+        deck.walk(new double[]{-1043.0, -164.0, -1041.0, -210.0}, 3.2, D);
+        deck.rect(-1046, -216, -1036, -210, D);
         // main walk south through the village to the knoll
         walks.add(new double[]{-1051.5, -151.0, -1051.5, -137.5, -1045.5, -124.5, -1043.5, -113.5});
         // west walk
@@ -254,27 +254,27 @@ public final class EmberFerry implements SitePlanner {
         Wharf.rack(plan, -1059, y, -162, Dir.SOUTH, 4, W, salt);
         Wharf.rack(plan, -1047, y, -155, Dir.WEST, 4, W, salt + 1);
         Wharf.net(plan, -1044, y, -183, Dir.NORTH, 4, W);
-        Wharf.net(plan, -1040, y, -170, Dir.NORTH, 3, W);
+        Wharf.net(plan, -1039, y, -196, Dir.NORTH, 4, W);
         // crates and barrels by the landing
         Props.stack(plan, -1056, y + 1, -152, Dir.EAST, salt + 2);
         Props.barrel(plan, -1043, y + 1, -152, true, Dir.NORTH);
         Props.barrel(plan, -1044, y + 1, -152, false, Dir.EAST);
         Props.bench(plan, -1050, y + 1, -163, Dir.SOUTH, Dir.EAST, 3, W);
         // fish traps hung off deck edges
-        Wharf.trap(plan, g, -1047, y, -194);
-        Wharf.trap(plan, g, -1037, y, -191);
+        Wharf.trap(plan, g, -1047, y, -217);
+        Wharf.trap(plan, g, -1035, y, -213);
         Wharf.trap(plan, g, -1061, y, -159);
         // mooring piles and punts along the jetty
         Wharf.mooring(plan, g, -1046, -176, y + 1, "DARK_OAK_LOG");
         Wharf.mooring(plan, g, -1039, -181, y + 1, "DARK_OAK_LOG");
-        int[][] punts = {{-1049, -181, 0}, {-1037, -178, 0}, {-1050, -170, 0}, {-1035, -196, 1}, {-1066, -170, 1}};
+        int[][] punts = {{-1049, -181, 0}, {-1036, -192, 0}, {-1050, -200, 0}, {-1033, -206, 1}, {-1066, -170, 1}, {-1037, -178, 0}};
         int placed = 0;
         for (int[] p : punts) {
             if (placed >= 4) break;
             if (Wharf.punt(plan, g, p[0], p[1], p[2] == 0 ? Dir.NORTH : Dir.EAST, 5, p[2] == 0 ? "SPRUCE" : "DARK_OAK", salt + 10 + placed)) placed++;
         }
-        raft(plan, g, -1046, -203, salt + 20);
-        plan.anchor(new BlockPlan.Anchor("ferry", -1042.5, MireKit.WATER_TOP + 1, -199.5, 180, 0));
+        raft(plan, g, -1045, -230, salt + 20);
+        plan.anchor(new BlockPlan.Anchor("ferry", -1040.5, MireKit.WATER_TOP + 1, -226.5, 180, 0));
     }
 
     /**
@@ -308,11 +308,11 @@ public final class EmberFerry implements SitePlanner {
         plan.set(x0 + 2, y + 1, z1 - 3, BlockSpec.of("BARREL", "facing=north,open=false"));
         plan.set(x0 + 3, y + 1, z1 - 2, BlockSpec.of("HAY_BLOCK", "axis=x"));
         // guide chain from the raft's bow back up to the jetty head
-        for (int z = z1 + 1; z <= -194; z++) {
-            int cy = y + 1 + (z - z1) * (D - y - 1) / Math.max(1, -194 - z1);
+        for (int z = z1 + 1; z <= -217; z++) {
+            int cy = y + 1 + (z - z1) * (D - y - 1) / Math.max(1, -217 - z1);
             plan.setIfAbsent(x0 + 4, cy, z, BlockSpec.of("IRON_CHAIN", "axis=z"));
         }
-        Wharf.mooring(plan, g, x0 + 4, -194, D + 1, "DARK_OAK_LOG");
+        Wharf.mooring(plan, g, x0 + 4, -217, D + 1, "DARK_OAK_LOG");
     }
 
     // ------------------------------------------------------------------ the square
@@ -332,14 +332,16 @@ public final class EmberFerry implements SitePlanner {
                 if (d > edge) continue;
                 Ground.Col c = g.col(x, z);
                 int top = c.top();
-                int y = d < edge - 2.5 ? plazaY : top;
+                // the shrine owns its pad and clearing: inside r 10.5 the square is only re-surfaced, never levelled
+                boolean clearing = Math.hypot(x - way[0], z - way[1]) <= 10.5;
+                if (clearing && (Math.abs(x - way[0]) <= 4 && Math.abs(z - way[1]) <= 4 || c.wet())) continue;
+                int y = clearing ? top : d < edge - 2.5 ? plazaY : top;
                 // level: fill under, cut over
                 for (int yy = Math.min(top, y) + 1; yy <= Math.max(top, y); yy++) plan.set(x, yy, z, yy <= y ? BlockSpec.of("PACKED_MUD") : BlockSpec.AIR);
                 if (c.wet()) for (int yy = top + 1; yy < y; yy++) plan.set(x, yy, z, BlockSpec.of("MUD_BRICKS"));
                 double t = Rand.patch(salt + 2, x, z, 4.0) + 0.3 * Rand.patch(salt + 3, x, z, 1.3);
                 String m;
-                if (d < 2.6) m = "POLISHED_TUFF";
-                else if (d < 3.6) m = "CHISELED_TUFF_BRICKS";
+                if (d < 5.6) m = "CHISELED_TUFF_BRICKS";
                 else if (d > 7.6 && d < 8.6) m = Math.floorMod((int) Math.round(Math.atan2(z - way[1], x - way[0]) * 8), 3) == 0 ? "POLISHED_BLACKSTONE_BRICKS" : "TUFF_BRICKS";
                 else if (edge - d < 1.2) m = Rand.u(salt + 4, x, z) < 0.5 ? "MUD" : "COARSE_DIRT";
                 else if (t > 0.4) m = "PACKED_MUD";
@@ -427,7 +429,7 @@ public final class EmberFerry implements SitePlanner {
             }
         }
         // the quay corners and the jetty head get tall lamps
-        int[][] tall = {{-1060, -164}, {-1042, -151}, {-1046, -193}, {-1038, -193}};
+        int[][] tall = {{-1060, -164}, {-1042, -151}, {-1046, -216}, {-1036, -216}};
         for (int[] t : tall) {
             plan.set(t[0], D + 1, t[1], BlockSpec.of(MireKit.BEAM, "axis=y"));
             plan.set(t[0], D + 2, t[1], BlockSpec.of(MireKit.BEAM, "axis=y"));

@@ -64,6 +64,11 @@ public final class QuestParsing {
             ctx.error(s, "stages", "a quest needs stages (or objectives)");
         }
         if (out.size() > MAX_STAGES) ctx.error(s, "stages", "at most " + MAX_STAGES + " stages");
+        if (!out.isEmpty() && out.getFirst().when() != null) {
+            ctx.error(s, "stages", "the first stage cannot have a 'when' condition (it starts on accept)");
+            Stage f = out.getFirst();
+            out.set(0, new Stage(f.id(), f.objectives(), f.ordered(), f.journal(), f.startDialogue(), f.endDialogue(), f.marker()));
+        }
         return out;
     }
 
@@ -86,7 +91,26 @@ public final class QuestParsing {
         }
         if (objectives.isEmpty()) return null;
         return new Stage(id, objectives, ctx.bool(s, "ordered", false), ctx.string(s, "journal", ""),
-                dialogueRef(s, "start_dialogue", ctx), dialogueRef(s, "end_dialogue", ctx), target(s, "marker", ctx));
+                dialogueRef(s, "start_dialogue", ctx), dialogueRef(s, "end_dialogue", ctx), target(s, "marker", ctx),
+                condition(s, ctx));
+    }
+
+    /** {@code when: {flags: {quest.x: 2}, no_flags: [quest.y]}} — exact flag values. */
+    private static gg.resona.quest.model.StageCondition condition(ConfigurationSection s, ContentContext ctx) {
+        if (!s.contains("when")) return null;
+        ConfigurationSection w = ctx.section(s, "when");
+        if (w == null) return null;
+        for (String k : w.getKeys(false)) {
+            if (!k.equals("flags") && !k.equals("no_flags")) ctx.warn(w, k, "unknown key (flags, no_flags)");
+        }
+        Map<String, Integer> flags = flags(w, "flags", ctx, false);
+        List<String> no = ctx.strings(w, "no_flags");
+        for (String k : flags.keySet()) if (!k.startsWith("quest.")) ctx.warn(w, "flags", "stage condition flag '" + k + "' is not a quest.* flag");
+        if (flags.isEmpty() && no.isEmpty()) {
+            ctx.error(w, "flags", "empty stage condition");
+            return null;
+        }
+        return new gg.resona.quest.model.StageCondition(flags, no);
     }
 
     public static Objective objective(ConfigurationSection s, String id, ContentContext ctx) {
@@ -251,7 +275,12 @@ public final class QuestParsing {
             if (label.isEmpty()) continue;
             Map<String, Integer> flags = flags(c, "flags", ctx, true);
             Map<String, Integer> rep = intMap(c, "reputation", ctx);
-            choices.add(new SceneChoice(label, ctx.string(c, "tooltip", ""), ctx.strings(c, "reply"), flags, rep));
+            Rewards pay = rewards(c, ctx);
+            if (!pay.choice().isEmpty()) ctx.error(c, "rewards", "a scene choice cannot offer a choice of items (it already is one)");
+            if (pay.tokens() > 0 || !pay.reputation().isEmpty() || !pay.flags().isEmpty()) {
+                ctx.warn(c, "rewards", "scene choice rewards pay xp, gold, items and titles; use the choice's own flags and reputation");
+            }
+            choices.add(new SceneChoice(label, ctx.string(c, "tooltip", ""), ctx.strings(c, "reply"), flags, rep, pay));
         }
         if (choices.size() > 4) ctx.error(sc, "choices", "at most 4 choices (the dialogue screen shows 4 responses)");
         if (lines.isEmpty()) ctx.error(sc, "lines", "a scene needs lines");

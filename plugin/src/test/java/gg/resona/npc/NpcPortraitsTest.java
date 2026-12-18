@@ -3,6 +3,7 @@ package gg.resona.npc;
 import gg.resona.core.content.ContentContext;
 import gg.resona.core.content.ContentIssues;
 import gg.resona.core.text.Glyphs;
+import gg.resona.hud.dialogue.DialogueGlyphs;
 import gg.resona.npc.content.DialogueParser;
 import gg.resona.npc.content.NpcParser;
 import gg.resona.npc.model.DialogueDef;
@@ -132,6 +133,36 @@ class NpcPortraitsTest {
             if (!id.equals(d.portrait())) missing.add(d.id() + " -> " + id);
         }
         assertEquals(List.of(), missing, "NPCs on the dialogue screen without their own portrait glyph");
+    }
+
+    @Test
+    void everyPortraitHasItsHudDialogueCopy() {
+        // the HUD box (the default dialogue view) draws screen.portrait.<id>@dlg (docs/modules/hud_dialogue.md 5.3);
+        // without it every speaker falls back to the no-portrait layout
+        List<String> missing = new ArrayList<>();
+        int portraits = 0;
+        for (String name : Glyphs.names()) {
+            if (!name.startsWith("screen.portrait.") || name.contains("@")) continue;
+            if (name.equals("screen.portrait.unknown") || name.equals("screen.portrait.frame")) continue;
+            portraits++;
+            if (!Glyphs.has(name + DialogueGlyphs.PORTRAIT_VARIANT)) missing.add(name);
+        }
+        assertTrue(portraits > 100, "portraits in glyphs.json: " + portraits);
+        assertEquals(List.of(), missing, "portraits without the @dlg variant");
+        for (NpcDef d : npcs.values()) {
+            if (d.dialogue() == null) continue;
+            String id = NpcPortraits.resolve(d, null, x -> Glyphs.has(DialogueGlyphs.portrait(x)));
+            assertTrue(Glyphs.has(DialogueGlyphs.portrait(id)), d.id() + " has no HUD portrait");
+        }
+        assertTrue(Glyphs.has(DialogueGlyphs.portrait(NpcPortraits.NARRATOR)), "narrator@dlg");
+        assertTrue(Glyphs.has(DialogueGlyphs.portrait("deckhand")), "deckhand@dlg");
+    }
+
+    @Test
+    void aFullHelmetHasNoExpressions() {
+        // seel's helmet covers the face: mood glyphs would all be the same picture (portraits.py covers_face)
+        for (String m : DialogueNode.MOODS) assertTrue(!Glyphs.has(Art.portrait("seel." + m)), "seel." + m);
+        assertTrue(Glyphs.has(Art.portrait("seel")));
     }
 
     @Test

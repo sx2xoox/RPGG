@@ -39,6 +39,26 @@ def npc_view(npc, right, up, back, label, face_up=0.6, wait=3):
             {"wait": 2.5}, *shot(label)]
 
 
+def drop_line():
+    """Loot drops close together, the camera on the line through two of them (front label in front of the back one)."""
+    steps = [{"server": ["gamemode creative {player}", "forceload add 9304 9294 9336 9342",
+                          "fill 9308 99 9304 9332 99 9340 grass_block", "fill 9308 100 9304 9332 106 9340 air",
+                          "tp {player} 9320.5 100 9312 0 10"]}, {"wait": 4},
+              {"server": ["execute as {player} positioned 9320.5 100 9320 run rpgitem drop set_any 30",
+                          "execute as {player} positioned 9320.5 100 9322 run rpgitem drop legendary_named 30"]}, {"wait": 5}]
+    line = ("execute positioned 9320.5 100 9320 as @e[type=item,sort=nearest,limit=1] at @s "
+            "facing entity @e[type=item,sort=nearest,limit=1,distance=0.6..] feet "
+            "run tp {player} ^ ^1.1 ^-%s facing entity @s feet")
+    for back in (3, 6):
+        steps += [{"server": [line % back]}, {"wait": 3}, *shot(f"day_drop_line{back:02d}")]
+    steps += [{"server": ["execute positioned 9320.5 100 9320 as @e[type=item,sort=nearest,limit=1] at @s "
+                          "run tp {player} ~4 ~1.4 ~-2 facing entity @s feet"]}, {"wait": 3}, *shot("day_drop_beside"),
+              {"server": ["kill @e[type=item,x=9320,y=100,z=9321,distance=..8]",
+                          "forceload remove 9304 9294 9336 9342", "gamemode creative {player}",
+                          "gamerule advance_time true", "gamerule spawn_mobs true"]}]
+    return steps
+
+
 def build(name, fov, part, size, gui):
     w, h = size
     k = w / 1280
@@ -53,8 +73,22 @@ def build(name, fov, part, size, gui):
               {"wait": 2},
               {"chat": "/rpgnpc tp garon"}, {"wait": 3}, {"wait_world": 150},
               # the hub layout version changed (stall props moved beside the merchants): wait for the rebuild if one runs
-              {"wait_log": {"source": "server", "pattern": "Build 'hub' done", "timeout": 200, "required": False}},
+              {"wait_log": {"source": "server", "pattern": "Build 'hub' done", "timeout": 200 if part == "full" else 5, "required": False}},
               {"wait": 5}]
+
+    if part == "stall2":
+        for npc in ("garon", "emi", "pio", "ben", "rahim", "masa"):
+            steps += npc_view(npc, 0, 0, 3, f"day_{npc}_f3")
+        for npc in ("emi", "pio", "rahim"):
+            steps += npc_view(npc, -2.1, 0, 2.1, f"day_{npc}_diagR3")
+            steps += npc_view(npc, 2.1, 0, 2.1, f"day_{npc}_diagL3")
+            steps += npc_view(npc, -3.5, 0, 3.5, f"day_{npc}_diagR5")
+        steps += npc_view("emi", 0, 1.2, 3, "day_emi_high3")
+        steps += drop_line()
+        return {"name": name,
+                "client": {"size": f"{w}x{h}", "gui_scale": gui, "install_pack": "yes", "render_distance": 6,
+                           "lang": "ko_kr", "fov": fov, "username": f"PlFix{random.randint(10000, 99999)}"},
+                "server": {"op": True}, "steps": steps}
 
     # ---- market stalls (spectator: the raised and side cameras stay where they are put)
     market = [("garon", 0, 0, 3, "garon_f3"), ("garon", 0, 0, 6, "garon_f6"), ("garon", 0, 0, 8, "garon_f8"),
@@ -157,6 +191,8 @@ def build(name, fov, part, size, gui):
                               "run tp {player} ~ ~1.6 ~ facing 84.5 -40 -312.5"]}, {"wait": 6},
                   {"server": ["execute as {player} at @s run tp @s ~ ~ ~ facing 84.5 ~5 -312.5"]}, {"wait": 2},
                   *shot("day_wayside_shrine")]
+    if part == "short":
+        steps += drop_line()
     steps += [{"server": ["gamemode creative {player}", "gamerule advance_time true", "gamerule spawn_mobs true"]}]
     return {"name": name,
             "client": {"size": f"{w}x{h}", "gui_scale": gui, "install_pack": "yes", "render_distance": 6, "lang": "ko_kr",
@@ -169,7 +205,7 @@ def main():
     ap.add_argument("--name", default="npc/plates/fix1/r2")
     ap.add_argument("--out", default=None)
     ap.add_argument("--fov", type=int, default=70)
-    ap.add_argument("--part", default="full", choices=["full", "short"])
+    ap.add_argument("--part", default="full", choices=["full", "short", "stall2"])
     ap.add_argument("--size", default="1280x720")
     ap.add_argument("--gui", type=int, default=2)
     a = ap.parse_args()

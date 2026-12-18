@@ -42,7 +42,14 @@ public final class CodexService implements StatProvider {
     public static final int NOTE_TIER = 3;
 
     /** A lore unlock trigger, indexed by kind and value. */
-    private record Trigger(LoreDef lore, int min) {
+    private record Trigger(LoreDef lore, int min, int eq) {
+        Trigger(LoreDef lore, int min) {
+            this(lore, min, 0);
+        }
+
+        boolean met(long v) {
+            return eq > 0 ? v == eq : v >= min;
+        }
     }
 
     private final Ctx ctx;
@@ -291,6 +298,11 @@ public final class CodexService implements StatProvider {
     }
 
     /** Unlocked lore entries that still exist in content. */
+    /** Number of lore entries in the content. */
+    public int loreTotal() {
+        return ctx.content().loreMap().size();
+    }
+
     public int loreCount(PlayerSession s) {
         int n = 0;
         for (String id : read(s).lore) if (ctx.content().loreMap().containsKey(id)) n++;
@@ -335,7 +347,7 @@ public final class CodexService implements StatProvider {
             for (Trigger t : e.getValue()) {
                 if (read(s).lore.contains(t.lore().id())) continue;
                 if (v < 0) v = Math.max(0, ctx.dialogue.flag(s, e.getKey()));
-                if (v >= t.min()) unlockLore(s, t.lore().id(), notify);
+                if (t.met(v)) unlockLore(s, t.lore().id(), notify);
             }
         }
     }
@@ -387,7 +399,8 @@ public final class CodexService implements StatProvider {
         for (LoreDef l : c.lore()) {
             for (LoreDef.Unlock u : l.unlocks()) {
                 m.computeIfAbsent(u.kind(), k -> new HashMap<>()).computeIfAbsent(u.value(), k -> new ArrayList<>())
-                        .add(new Trigger(l, u.kind() == LoreDef.UnlockKind.FLAG || u.kind() == LoreDef.UnlockKind.KILL ? u.min() : 1));
+                        .add(new Trigger(l, u.kind() == LoreDef.UnlockKind.FLAG || u.kind() == LoreDef.UnlockKind.KILL ? u.min() : 1,
+                                u.kind() == LoreDef.UnlockKind.FLAG ? u.eq() : 0));
             }
         }
         index = m;

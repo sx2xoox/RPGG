@@ -138,7 +138,7 @@ wolf_pass:
 drowned_chapel:
   name: 가라앉은 예배당
   zone: ashen_mire
-  location: [1450, -950]
+  location: [-1360, -520]
   radius: 14
   codex: lore_drowned_chapel
   discovery_xp: 13000
@@ -148,7 +148,7 @@ drowned_chapel:
 ash_heap:
   name: 잿더미 언덕
   zone: ashen_mire
-  location: [1850, -200]
+  location: [-1340, -1560]
   radius: 14
   discovery_xp: 13000
 

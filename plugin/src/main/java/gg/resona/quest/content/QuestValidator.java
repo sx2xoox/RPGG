@@ -13,6 +13,7 @@ import gg.resona.quest.model.Stage;
 import gg.resona.quest.model.Target;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -111,6 +112,40 @@ public final class QuestValidator {
             if (q.type() == QuestType.MAIN && q.repeatable()) issues.error(w + ".repeat", "main quests are not repeatable");
         }
         cycles(quests, issues);
+        branches(quests, issues);
+    }
+
+    /**
+     * Stage conditions must name a value some quest actually sets (a scene choice or a reward), otherwise the branch
+     * can never be taken (or is always skipped) — almost always a typo.
+     */
+    static void branches(Map<String, QuestDef> quests, ContentIssues issues) {
+        Map<String, java.util.Set<Integer>> set = new java.util.HashMap<>();
+        for (QuestDef q : quests.values()) {
+            List<Scene> scenes = new ArrayList<>(List.of(q.offer(), q.progress(), q.complete()));
+            for (Stage st : q.stages()) for (Objective o : st.objectives()) if (o.scene() != null) scenes.add(o.scene());
+            for (Scene sc : scenes) {
+                if (sc == null) continue;
+                for (SceneChoice c : sc.choices()) {
+                    c.flags().forEach((k, v) -> set.computeIfAbsent(k, x -> new java.util.HashSet<>()).add(v));
+                }
+            }
+            q.rewards().flags().forEach((k, v) -> set.computeIfAbsent(k, x -> new java.util.HashSet<>()).add(v));
+        }
+        for (QuestDef q : quests.values()) {
+            String w = (q.type().bounty() ? "bounties:" : "quests:") + q.id();
+            for (Stage st : q.stages()) {
+                if (st.when() == null) continue;
+                st.when().flags().forEach((k, v) -> {
+                    java.util.Set<Integer> vals = set.get(k);
+                    if (vals == null) issues.warn(w + ".stages." + st.id() + ".when", "no quest sets flag '" + k + "'");
+                    else if (!vals.contains(v)) issues.warn(w + ".stages." + st.id() + ".when", "no quest sets " + k + " = " + v + " (set: " + vals + ")");
+                });
+                for (String k : st.when().noFlags()) {
+                    if (!set.containsKey(k)) issues.warn(w + ".stages." + st.id() + ".when", "no quest sets flag '" + k + "'");
+                }
+            }
+        }
     }
 
     private static void stage(String w, QuestDef q, Stage st, Lookup l, ContentIssues issues) {
@@ -175,6 +210,8 @@ public final class QuestValidator {
             int width = l.labelWidth(c.label());
             if (width > LABEL_WIDTH) issues.error(w + ".choices", "label '" + c.label() + "' is " + width + " px (max " + LABEL_WIDTH + ")");
             for (String f : c.reputation().keySet()) if (!l.faction(f)) issues.error(w + ".choices", "unknown faction '" + f + "'");
+            for (RewardItem r : c.rewards().items()) if (!l.item(r.item())) issues.error(w + ".choices.rewards", "unknown item '" + r.item() + "'");
+            for (String t : c.rewards().titles()) if (!l.title(t)) issues.error(w + ".choices.rewards", "unknown title '" + t + "'");
         }
     }
 

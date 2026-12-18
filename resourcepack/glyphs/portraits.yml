@@ -3,8 +3,11 @@
 # (NPCs on the dialogue screen that have a skin or a hand-finished portrait; expressions for quest NPCs, the
 # NPCs §6.2 names and every mood: a dialogue node asks for). Drawings: tools/pack/gen/portraits.py.
 # screen.portrait.unknown stays in screen.yml (screen art); the plugin never reaches it for an NPC speaker.
+# variants: @dlg is the HUD dialogue box's copy (font resona:screen_dlg, ascent 36, docs/modules/hud_dialogue.md
+# §5.3); the build points it at the same texture.
 font: screen
 defaults: {ascent: -10}
+variants: {dlg: {ascent: 36}}
 glyphs:
   screen.portrait.bao: {gen: portrait/bao}
   screen.portrait.ben: {gen: portrait/ben}
@@ -110,10 +113,6 @@ glyphs:
   screen.portrait.popo.surprise: {gen: portrait/popo/surprise}
   screen.portrait.rahim: {gen: portrait/rahim}
   screen.portrait.seel: {gen: portrait/seel}
-  screen.portrait.seel.smile: {gen: portrait/seel/smile}
-  screen.portrait.seel.worry: {gen: portrait/seel/worry}
-  screen.portrait.seel.angry: {gen: portrait/seel/angry}
-  screen.portrait.seel.surprise: {gen: portrait/seel/surprise}
   screen.portrait.selma: {gen: portrait/selma}
   screen.portrait.selma.smile: {gen: portrait/selma/smile}
   screen.portrait.selma.worry: {gen: portrait/selma/worry}

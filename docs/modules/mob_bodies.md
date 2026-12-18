@@ -1,0 +1,362 @@
+# 몬스터 몸체 (mob_bodies) — 원본 몸체 계획
+
+상태: **계획 + 기법 검증 완료, 아트·코드 미착수.** 이 문서는 바닐라 몸체를 그대로 쓰는 몬스터 전부에 RESONA 고유 몸체를 입히는 계획이다.
+검증 스크린숏: `resourcepack/build/screens/polish/mobs/proto/`. 관련: `docs/modules/mob.md` §9(장비 모델), `docs/ART.md` "몬스터 비주얼 배치",
+`docs/WORLD.md` §3(지역 팔레트), `docs/DESIGN_GUIDE.md`, `docs/modules/diversity_cosmetics.md` §8(펫·탈것 디스플레이 모델 — 같은 모델 문법).
+
+## 1. 인벤토리 (2026-12-18, `plugin/src/main/resources/content/mobs/*.yml`)
+
+| 파일 | 수 | 등급 |
+|---|---|---|
+| `01_fields`–`07_belfry` (지역 7곳) | 70 (지역마다 10) | 지역마다 일반 7 · 정예 2 · 보스 1 |
+| `08_world_bosses` | 1 | 월드 보스(`herald_of_silence`) |
+| `09_variants` | 21 | 정예(변종 — 지역 일반 몹의 색·특징 변주) |
+| `10_rares` | 7 | champion(희귀 — 지역마다 하나) |
+| **합계** | **99** | 일반 49 · 정예 35 · 보스 7 · champion 7 · 월드 보스 1 |
+
+**RESONA 몸체를 입은 몬스터: 0.** ART.md 의 "71종 중 14종"은 장비(손 무기) 모델 수였다 — 지금은 99종 중 **16종이 손 무기 모델**
+(`resona:mob/*`: `field_bandit` `bandit_captain` `bandit_king_bran` `bandit_duelist` `logger_foreman` `dune_sniper` `hushed_knight` `hushed_captain`
+`silent_king_orvin` `ash_bellringer` `mire_hunter` `hush_zealot` `zealot_flagellant` `rare_bell_thief` `hush_executioner` `hush_vanguard`),
+13종이 투사체 모델(`attack.model`, 몸 아님)을 쓰고, 13종은 바닐라 갑옷·가죽 염색만(허수아비의 조각한 호박 포함) 입는다. 나머지 몸은 전부 바닐라 텍스처다.
+
+### 1.1 바닐라 몸체 재사용 (지역 띠 F 들판 · R 녹슨 숲 · D 사구 · T 설원 · M 늪 · Dp 심연 · B 종탑 · WB 월드 보스 · var 변종 · rare 희귀)
+| 바닐라 몸체 | 수 | 몬스터 |
+|---|---|---|
+| zombie | 10 | `scarecrow_sentinel`(F) `rusted_logger`(R) `logger_foreman`(R) `dune_ghoul`(D) `frostbitten_pilgrim`(T) `ash_bellringer`(M) `entranced_miner`(Dp) `logger_veteran`(var R) `dune_ghoul_waterbearer`(var D) `miner_foreman_lost`(var Dp) |
+| vindicator | 7 | `field_bandit`(F) `bandit_captain`(F) `bandit_king_bran`(F) `hush_zealot`(B) `bandit_duelist`(var F) `zealot_flagellant`(var B) `rare_bell_thief`(rare B) |
+| spider | 7 | `cog_spider`(R) `cog_queen_clocara`(R) `prism_scorpion`(D) `prism_matriarch`(D) `hollow_crawler`(Dp) `prism_scorpion_dusk`(var D) `rare_saw_mother`(rare R) |
+| wolf | 7 | `cog_hound`(R) `glass_jackal`(D) `frost_wolf`(T) `pack_alpha`(T) `cog_hound_soot`(var R) `glass_jackal_spotted`(var D) `frost_wolf_black`(var T) |
+| skeleton | 6 | `rust_sentry`(R) `dune_sniper`(D) `hushed_knight`(T) `hushed_captain`(T) `silent_king_orvin`(T) `abyss_archer`(Dp) |
+| evoker | 4 | `mirror_queen_isera`(D) `abyss_priest`(Dp) `abyss_hierarch`(Dp) `archbishop_serban`(B) |
+| silverfish | 4 | `echo_rat`(F) `sand_burrower`(D) `bog_leech`(M) `echo_rat_white`(var F) |
+| phantom | 4 | `breeze_hawk`(F) `rime_wing`(T) `belfry_gargoyle`(B) `belfry_gargoyle_moss`(var B) |
+| goat | 4 | `old_ram`(F) `frosthorn_goat`(T) `frosthorn_goat_screamer`(var T) `rare_old_horn`(rare T) |
+| slime | 4 | `rust_ooze`(R) `null_ooze`(Dp) `rust_ooze_verdigris`(var R) `null_ooze_clear`(var Dp) |
+| frog | 4 | `plague_toad`(M) `toad_mother`(M) `plague_toad_pale`(var M) `rare_toad_king`(rare M) |
+| iron_golem | 3 | `rust_golem`(R) `scrap_colossus`(R) `herald_of_silence`(WB) |
+| hoglin | 3 | `song_boar`(F) `song_boar_gilded`(var F) `rare_reed_king`(rare F) |
+| vex | 3 | `glass_wraith`(D) `wraith_lord`(D) `hush_echo`(B) |
+| enderman | 3 | `hollow_tendril`(Dp) `tendril_mass`(Dp) `rare_lamp_eater`(rare Dp) |
+| 2종씩 | 18 | pillager `field_bandit_archer`(F) `hush_crossbowman`(B) · drowned `ash_bogkeeper` `mire_hunter`(M) · witch `mire_witch` `bog_matron_hessa`(M) · polar_bear `snow_stalker` `snow_stalker_elder`(T) · magma_cube `ember_ooze` `ember_ooze_swollen`(M) · parrot `ash_crow` `ash_crow_scarlet`(M) · zoglin `hollow_boar` `hollow_boar_pale`(Dp) · illusioner `hush_cantor` `grand_cantor`(B) · blaze `bell_ember` `bell_ember_cold`(B) · piglin_brute `hush_executioner` `hush_vanguard`(B) |
+| 1종씩 | 6 | allay `reed_wisp`(F) · endermite `clockwork_beetle`(R) · breeze `sand_breeze`(D) · zombie_villager `frozen_chorister`(T) · ravager `devourer_amur`(Dp) · husk `rare_salt_widow`(rare D) |
+
+지역을 넘어 같은 몸이 겹치는 곳: **zombie(5지역), skeleton(4), spider(3), wolf(3), iron_golem(2 + 월드 보스), evoker(3), vindicator(2), phantom(3), goat(2), slime(2), silverfish(3), hoglin/zoglin(들판·심연 멧돼지)**.
+몬스터별 공격 방식·능력은 각 YAML 의 `attack`·`abilities` 그대로이며 몸체 계획은 그것을 바꾸지 않는다(리그의 `attack` 프레임이 능력 시전에 반응할 뿐).
+
+@@PROOF@@
+
+## 3. 공통 외형 규칙
+
+### 3.1 지역 띠 (몬스터용 재료 언어 — `WORLD.md` §3 팔레트에서 뽑음)
+몬스터 몸체는 지역 무기 배치(ART.md "지역 재료 언어")와 같은 재료로 칠한다. 같은 바닐라 몸체라도 지역이 다르면 **재료·색 온도·실루엣 모티프**가 모두 다르다.
+
+| 띠 | 지역 | 색 온도 · 재료 (팔레트 램프) | 실루엣 모티프 (그 지역만 쓴다) |
+|---|---|---|---|
+| F | 속삭이는 들판 Lv1–12 | 따뜻한 금빛: 밀짚(`parch`), 가죽(`leather`), 이끼 초록(`dye_moss`), 가문비(`wood`), 싸구려 붉은 천(`hp`/`fire` 낮은 단), 풍화 구리 한 점 | 넓은 챙·풀 다발·천 매듭, 둥글고 부드러운 덩어리 |
+| R | 녹슨 숲 Lv12–25 | 호박색: 녹(`rust`), 구리 4단(구리→노출→풍화→녹청 `cyan` 낮은 단), 무쇠(`steel` 어두운 단), 짙은 참나무, 호박 전구 눈 | 톱니·리벳·쇠나무 껍질 덩어리, 비대칭 기계 관절 |
+| D | 유리 사구 Lv25–40 | 눈부신 밝음: 바랜 리넨(`dye_linen`), 사암·붉은 모래(`dye_ochre`), 놋쇠(`bronze`), 바다유리(`frost`·`cyan` 밝은 단), 프리즘(흰·하늘·보라 면) | 겹겹 천 감기·늘어진 끈, 각진 유리 결정 |
+| T | 침묵의 설원 Lv40–55 | 차가운 흰빛·푸른 그림자: 서리(`frost`), 차가운 강철(`steel`), 남색 천(`dye_indigo`), 회색 털(`hair_grey`), 얼음 결정 | 고드름 끝·종 모양 투구·긴 털 갈기, 위로 쌓인 눈 윗선 |
+| M | 잿빛 늪 Lv55–70 | 무거운 회녹: 그을음(`ash`), 불씨 균열(`fire` 밝은 단), 유황 노랑, 진흙·맹그로브 갈색, 녹청 종 파편 | 종 모양·늘어진 넝마·혹, 아래로 처진 덩어리 |
+| Dp | 공허 심연 Lv70–85 | 어둠 + 두 빛: 심층암(`ink`·`steel` 어두운 단), 보라 공허(`vio`·`void` = 불협, 적만), 청록 광부 빛(`cyan` = 공명, 광부만) | 긴 촉수·구멍·자수정 결정 군집, 빛나는 균열 |
+| B | 무너진 종탑 Lv85–100 | 멈춘 석양: 검은 쇠(`ink`·`steel`), 새김 금(`gold`), 교단 보라(`vio`), 종 청동(`bronze`), 녹청 종 파편 | 고딕 첨두·종·종추·찢긴 망토, 길고 날카로운 수직선 |
+
+### 3.2 읽힘 (16블록)
+- 16블록(실제 클라이언트, GUI 2, 1280×720)에서 **실루엣만으로** 종류가 구분돼야 한다. 텍스처 디테일은 3블록용, 덩어리·색 대비는 16블록용.
+- 몸체 한 개에 강조색은 **하나**(눈·심·보석 중 하나). 지역 띠 바깥 색은 쓰지 않는다.
+- 3D 모델은 ART.md §3 조명 규칙(윗면 밝음, 아랫면 어두움, 옆면 위 1줄 밝음·아래 1줄 어두움), 노이즈 금지, 텍셀 밀도는 바닐라 몹과 같게(1블록 = 16 텍셀).
+- 머리 위 이름표(`Nameplates`, 높이 `nameplateHeight + plateLift`)를 가리지 않는다. 높은 투구·뿔은 `plateLift` 를 함께 올린다(콘텐츠 키, 각 배치 소유).
+
+### 3.3 등급 구분 (같은 지역 안에서)
+| 등급 | 규칙 |
+|---|---|
+| 일반 | 지역 띠 기본 재료, 강조색 없음 또는 작게. 크기 0.8–1.2 |
+| 정예 | 일반과 **같은 실루엣 계열 + 한 단계 큰 덩어리 하나**(볏·망토·뿔·등 장식) + 금(`gold`) 장식 한 점(이름표의 정예 금·주황과 같은 언어). 크기 1.1–1.6 |
+| 보스 | 고유 실루엣(같은 지역 일반 몹과 겹치지 않음), 크기 1.5 이상, 빛나는 강조색 한 군데(밝기 15 부품 또는 발광 텍스처), 정면·측면·후면 모두 고유 |
+| 변종(09) | 원본과 **같은 모델**, 텍스처 색만 다르거나 작은 부품 하나 추가(로어의 한 가지 특징). 원본을 알아보고 "다른 놈"인 걸 알게 |
+| 희귀(10, champion) | 원본 계열 실루엣 + 큰 부품 하나 + 보라(`vio`) 테 한 점(이름표 `frame_rare` 와 같은 보라) |
+
+## 4. 공유 Java — 배치 1 소유 (다른 배치는 이 API 가 들어올 때까지 콘텐츠 연결·실제 클라이언트 검수를 기다린다)
+
+배치 2–4 는 기다리는 동안 아트(생성기·스프라이트·모델·미리보기 시트)를 먼저 만든다. 포맷은 §2 에서 확정됐으므로 Java 없이도 팩 빌드와
+미리보기가 된다. 콘텐츠 키를 넣는 것과 실제 클라이언트 검수만 API 이후다.
+
+### 4.1 콘텐츠 스키마 (추가분만, 기존 키는 그대로)
+```yaml
+rusted_logger:
+  equipment:
+    head:  {material: paper, model: mob_body/rusted_logger_head}        # 기존 문법: 3D 머리(머리 문맥 모델)
+    chest: {material: leather_chestplate, asset: mob_rusted_logger}     # 신규 asset: 장비 에셋 층(슬롯 = 키)
+    legs:  {material: leather_leggings,  asset: mob_rusted_logger}
+    feet:  {material: leather_boots,     asset: mob_rusted_logger}
+    main_hand: {material: iron_axe, model: mob/rust_felling_axe}
+cog_hound:
+  equipment:
+    body: {material: wolf_armor, asset: mob_cog_hound}                  # 신규 슬롯 body: wolf_body 층
+rust_golem:
+  body:                                                                 # 신규 섹션: 디스플레이 리그
+    hide_base: true          # R = 기반 몸 숨김(setInvisible). false = P(바닐라 몸 + 부품)
+    shadow: 0.7              # 숨긴 몸은 그림자가 없다 → 리그가 그린다(블록)
+    plate_lift: 0.4          # 이름표를 리그 키만큼 올림(블록)
+    pitch: false             # 비행형: 부품이 기반 피치를 따른다(매·가고일·까마귀)
+    squash: false            # 점액: 점프·착지 때 0.85/1.15 찌그러짐
+    bob: 0.0                 # 떠 있는 몸: 위아래 흔들림 폭(블록)
+    hurt: flash              # flash = 3틱 밝기 15 고정(숨긴 몸은 붉은 피격 색이 없다) | none
+    death: topple            # topple = 10틱 옆으로 쓰러짐 후 제거 | fade | none
+    parts:
+      - model: mob_body/rust_golem
+        at: [0, 1.4, 0]      # [오른쪽, 모델 중심 높이(지면 기준), 앞] 블록, 기반 크기 1 기준
+        scale: 1.0
+        walk: [mob_body/rust_golem_a, mob_body/rust_golem_b]   # 움직이는 동안 4틱마다 교대
+        attack: mob_body/rust_golem_atk                        # 공격·능력 시전 6틱
+        spin: 0              # 별 부품 지속 회전(도/초, 고리·파편)
+old_ram:
+  body: {hide_base: false, vanilla_horns: false, parts: [{model: mob_body/old_ram_horns, at: [0, 1.2, 0.55]}]}
+plague_toad:
+  body: {hide_base: false, frog_variant: cold, parts: [{model: mob_body/plague_boils, at: [0, 0.9, -0.1]}]}
+```
+- `asset` 은 장비 에셋이 묶인 팩(`assets/resona/equipment/<asset>.json`)에 있을 때만 붙는다(없으면 운반체 바닐라 갑옷 — 지금 `model` 과 같은 대체 규칙).
+  머리 슬롯에 `asset` 을 주지 않는다: 머리는 3D 모델이 맡는다(에셋 머리 층과 3D 머리는 한 슬롯에서 함께 그려지지 않는다, §2).
+- `body.parts[].model` 이 팩에 없으면 그 몬스터는 리그 없이 바닐라 몸을 보인다(`hide_base` 무시) — 아트가 덜 들어와도 투명 몬스터가 생기지 않는다.
+
+### 4.2 Java 작업 목록 (배치 1)
+| 파일 | 변경 |
+|---|---|
+| `mob/model/EquipSpec.java` | `asset` 필드 추가 |
+| `mob/content/MobParser.java` | `asset` 키, `body` 슬롯(`EquipmentSlot.BODY`), `body:` 섹션 → `BodySpec` |
+| `mob/model/MobDef.java` | `BodySpec body` 필드 |
+| `mob/runtime/PackModels.java` | `assets/resona/equipment/*.json` 도 읽어 `hasEquipment(id)` |
+| `mob/runtime/MobFactory.java` | `item()` 에 `EQUIPPABLE(slot, assetId)`, BODY 슬롯 비우기·드롭 0, 고트 뿔·개구리 변종, 생성 직후 리그 부착 |
+| `mob/body/**` (신규) | `BodySpec`, `BodyParser`, `BodyRig`(몬스터 하나의 부품·상태), `BodyRigs`(1틱 작업 하나 — 회전·걸음·공격·피격·사망, 청크 언로드·사망·디스폰 정리) |
+| `mob/runtime/ActiveMob.java` | `BodyRig rig` 참조 |
+| `mob/runtime/MobListener.java` | 피격 → `rig.hurt()`, 사망 → `rig.die()`, 공격·능력 시전 → `rig.attack()` |
+| `mob/content/MobContentValidator.java` | `asset`/`model` 이 팩 매니페스트에 없으면 경고, `body` 키 검사 |
+| `plugin/src/test/java/gg/resona/mob/body/**` | 파서·변환 수학(오프셋 회전, 각도 감김, 프레임 순서) 단위 테스트 |
+| `docs/modules/mob.md` §3.1 | 새 키 세 줄 |
+
+리그 수학은 시제품(§2.4)과 `cosmetic/companion/MountController` 를 따른다: 부품 디스플레이는 기반의 승객, 엔티티 회전 0, 방향은 변환 회전(−bodyYaw)이 맡고,
+오프셋은 같은 각으로 돌린다. 기반 몸 방향이 1.5° 넘게 바뀌었거나 걸음 프레임이 넘어갈 때만 변환을 다시 보낸다(보간 2–4틱).
+승객 높이(`attach`)는 첫 틱에 `display.y − base.y` 로 재서 쓴다(크기·종마다 다르다).
+이름표(`Nameplates`)도 승객이라 순서는 상관없지만 리그 키가 이름표를 덮지 않게 `plate_lift` 를 `ActiveMob.plateLift` 에 더한다.
+탈것·승객 몬스터(`mount`/`passengers`)에도 리그가 붙는다 — 탈것의 승객 높이를 쓰는 리그는 탑승자 승객이 늘어도 영향이 없다(디스플레이 승객은 탑승 순서 밖).
+
+### 4.3 기다리는 배치가 미리 할 수 있는 것
+생성기, 스프라이트·모델·텍스처, `resourcepack/{items,equipment}/mob_bodies_<n>.yml`, 미리보기 시트, `build.py --strict`.
+API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugin` 실제 클라이언트 검수.
+
+### 4.4 성능 예산
+§2.4 측정값 기준. 리그 몬스터는 깨어 있는 몬스터만 계산(MobBrain 의 깨움과 같은 기준 — 플레이어 근처). 부품 수 상한: 일반 1–2, 정예 3, 보스 5.
+
+### 4.5 기반 엔티티 교체 (swap) — 본 세션 승인 필요
+약탈자 계열(vindicator·evoker·illusioner)과 마녀는 **장비 에셋 층을 그리지 않는다**(§2.1). 원본 몸을 입히는 길은 둘이다.
+1. **swap(권장)**: 콘텐츠 `entity` 를 사람형 렌더러로 바꾸고 S 를 입힌다 — 근접(vindicator) → `piglin_brute`(공격 시 도끼 드는 팔 자세가 같다),
+   시전자(evoker·illusioner·witch) → `zombie_villager`(같은 주민형 몸 비례, 공격 시 두 팔을 앞으로 = 시전 자세, 장비 층 + 머리 층 + 손을 모두 그린다).
+   바뀌는 것: 히트박스(거의 같음), 바닐라 목표(피글린 브루트의 바닐라 공격, 좀비 주민의 주민 공격 — 둘 다 플레이어를 노리므로 MobBrain 과 충돌 없음을 실전 검수로 확인),
+   소리(콘텐츠 `sounds`/`silent` 로 맞춤), 소환사의 바닐라 주문(evoker 의 송곳니·벡스는 사라진다 — 플러그인 능력이 대신하는지 확인).
+   대상 15종: `field_bandit`, `bandit_captain`, `bandit_king_bran`, `bandit_duelist`, `mirror_queen_isera`, `mire_witch`, `bog_matron_hessa`,
+   `abyss_priest`, `abyss_hierarch`, `hush_zealot`, `zealot_flagellant`, `rare_bell_thief`, `hush_cantor`, `grand_cantor`, `archbishop_serban`.
+   swap 하는 배치는 그 몬스터의 `entity` 키도 소유하고, 실전 검수(어그로·평타·능력 하나·사망)를 스크린숏과 함께 남긴다.
+2. **대안(H+P)**: 바닐라 몸 유지 + 3D 머리(어깨까지 덮는 큰 두건·관) + 손 모델(약탈자는 교전 중에만 보임) + 몸 앞뒤를 덮는 망토·튜닉 부품(P).
+   교전 중 들린 팔이 망토 부품 앞으로 나온다(소매 달린 망토처럼 읽히게 부품 앞판에 팔 구멍 그림자). 바닐라 회색 피부 손·얼굴 일부가 남는다.
+`field_bandit_archer`·`hush_crossbowman`(pillager)은 석궁 조준 자세가 필요해 swap 하지 않고 H+P 로 간다.
+
+## 5. 몬스터별 외형 브리프
+
+기법 약어(§2): **S** 껍질(장비 에셋 층 + 3D 머리), **H** 머리·손(3D 머리 + 손 모델), **W** 늑대 몸 층(`wolf_body`), **R** 디스플레이 리그(몸 숨김 + 부품·프레임),
+**P** 바닐라 몸 + 디스플레이 부품, **swap→X** 기반 엔티티를 X 로 바꿔 S 를 쓰는 안(§4.5 — 본 세션 승인 필요, 거부되면 괄호 안 대안).
+에셋 이름: 장비 에셋 `resona:mob_<id>`(콘텐츠 `asset: mob_<id>`), 3D 모델 `resona:mob_body/<이름>`, 손 모델 `resona:mob/<이름>`(기존 mob/* 와 같은 폴더).
+프레임 접미사: `_a`/`_b` 걸음 교대, `_atk` 공격, `_up`/`_down` 날갯짓, `_perch` 앉음. 크기는 현재 콘텐츠 `scale` 그대로(리그는 기반 크기를 따라 커진다).
+
+### 5.1 속삭이는 들판 (띠 F) — 배치 1
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `echo_rat` | silverfish · 일반 · 1.7 | R | 통통한 들쥐(몸 1.1블록). 크고 둥근 귀 두 개(소리 듣는 쥐 = 메아리) + 몸 뒤에서 위로 S자로 감긴 긴 꼬리가 실루엣의 핵심. 털 밀짚 갈색 2톤(`leather`·`parch`), 크림 배, 흰 앞니 2px, 귀 안 분홍, 귀 테에 옅은 하늘 1줄(바람). 프레임 a/b 꼬리 반대 흔들림, atk 앞발 들고 이빨 | `mob_body/echo_rat{,_a,_b,_atk}` |
+| `echo_rat_white` (09) | silverfish · 정예 · 1.87 | R (원본 모델) | 같은 모델, 눈 같은 흰 털 + 붉은 눈 + 귀에 꽂힌 밀 이삭 하나(방앗간 고드가 안 잡는 쥐) | `mob_body/echo_rat_white{,_a,_b,_atk}` |
+| `field_bandit` | vindicator · 일반 | swap→piglin_brute + S (대안 H+P) | 기운 갈색 누빈 조끼(`leather` 2톤), 바랜 붉은 목도리 매듭 — 꼬리 둘이 등 뒤로(들판 도적 공통 표식), 흙 묻은 회갈 바지, 감발. 3D 머리 = 두건 + 코 가리개 천(눈만), 붉은 매듭 끝이 머리 뒤로. 손 기존 `mob/bandit_dagger` | `mob_field_bandit`, `mob_body/field_bandit_head` |
+| `field_bandit_archer` | pillager · 일반 | H + P | 같은 붉은 목도리 + 챙 14px 넓은 짚모자(근접 도적과 16블록 구분), P = 등 볼트 묶음 화살통(천 덮개) + 몸 앞을 덮는 가죽 망토 부품. 석궁은 바닐라 유지(약탈자 조준 자세가 석궁 모델을 쓴다) | `mob_body/bandit_archer_hat`, `mob_body/bandit_quiver`, `mob_body/bandit_cape` |
+| `bandit_duelist` (09) | vindicator · 정예 · 1.1 | 도적과 같음 | 왼쪽 소매가 비어 묶임 + 흰 결투 셔츠 + 붉은 목도리, 3D 머리 = 납작 모자 + 얼굴 사선 흉터 | `mob_bandit_duelist`, `mob_body/bandit_duelist_head` |
+| `breeze_hawk` | phantom · 일반 · 0.7 | R (+피치) | 들판 매: 밀짚색 등, 크림 배, 첫째깃 사이 빈칸 3개(바람이 지나며 휘파람 — 실루엣 핵심), 부채 꼬리. 프레임 glide / `_up` / `_down`(4틱 교대), `_dive`(피치 < −30°에서 날개 접음) | `mob_body/breeze_hawk{,_up,_down,_dive}` |
+| `song_boar` | hoglin · 일반 | R | 낮고 긴 몸(1.4×0.9블록), 뻣뻣한 갈색 털 2톤, 등 갈기에 서 있는 마른 갈대 다발(들판 모티프), 구멍 3개 뚫린 짧은 피리 모양 엄니(콧김이 운다). 프레임 a/b, atk 머리 숙임 | `mob_body/song_boar{,_a,_b,_atk}` |
+| `song_boar_gilded` (09) | hoglin · 정예 · 1.15 | R (원본 모델) | 갈기 해 질 녘 밀 색(`gold` 낮은 단) + 엄니 금테 | `mob_body/song_boar_gilded{,_a,_b,_atk}` |
+| `rare_reed_king` (10) | hoglin · 희귀 · 1.9 | R (멧돼지 계열) | 등에 갈대밭이 자란 덩어리(갈대 6–8대, 키 큰 실루엣) + 흰 센털 얼굴 + 엄니에 보라 끈 매듭 | `mob_body/reed_king{,_a,_b,_atk}` |
+| `reed_wisp` | allay · 일반 · 1.2 | R (흔들림, 심 밝기 15) | 묶인 갈대 피리 5대(길이 다름)가 떠 있고 피리 구멍마다 옅은 노랑 번개빛, 아래로 풀린 갈대 잎 꼬리 2가닥. 사람 모양 없음(알레이 몸 숨김). 프레임 `_b` 꼬리, `_cast` 번개 심 밝게 | `mob_body/reed_wisp{,_b,_cast}` |
+| `scarecrow_sentinel` | zombie · 일반 | S + P | 삼베 자루 몸(`parch` 2톤 + 굵은 바늘땀), 소매·바짓단 끝 노란 짚 술, 기운 갈색 조끼. 3D 머리 = 삼베 자루 얼굴(X 단추 눈, 꿰맨 입) + 처진 넓은 짚모자(챙 16px) + 까마귀 깃 하나. P = 어깨를 가로지르는 가문비 장대(양 끝 짚 다발) — 16블록에서 십자 실루엣. 손 = 새 갈퀴 | `mob_scarecrow`, `mob_body/scarecrow_head`, `mob_body/scarecrow_pole`, `mob/scarecrow_pitchfork` |
+| `bandit_captain` | vindicator · 정예 · 1.15 | swap→piglin_brute + S (대안 H+P) | 도적 계열 + 큰 덩어리 = 어깨 늑대가죽 망토(`wings` 층, 회갈 털), 가죽 흉갑 금 단추 한 줄(정예 금), 3D 머리 = 깃털 꽂은 챙 모자 + 코 가리개, 목에 뼈 호루라기 | `mob_bandit_captain`, `mob_body/bandit_captain_head` |
+| `old_ram` | goat · 정예 · 1.4 | P (바닐라 뿔 끔) | 염소 몸 위 두꺼운 크림 양털 덩어리(등·목, 2×2 곱슬 볼록 — 들판 숫양 석상과 같은 언어), 크게 말린 상아색 숫양 뿔 한 쌍, 왼쪽 뿔에 깊은 금 + 금 틈에 박힌 작은 풍경 하나(강조, 금). 바닐라 뿔은 `Goat#setLeftHorn/RightHorn(false)` | `mob_body/old_ram_fleece`, `mob_body/old_ram_horns` |
+| `bandit_king_bran` | vindicator · 보스 · 1.5 | swap→piglin_brute + S + P (대안 H+P) | 항구 짐꾼 체형: 맨팔에 감은 하역 밧줄, 가죽 멜빵, 붉은 허리띠. P = 등에 진 지게틀(훔친 상자 하나 + 붉은 깃발 천 — 16블록 보스 실루엣, 강조색). 3D 머리 = 부러진 코 + 붉은 두건 + 짧은 수염(다른 도적과 달리 얼굴을 드러냄). 손 기존 `mob/bran_cleaver` | `mob_bandit_king_bran`, `mob_body/bran_head`, `mob_body/bran_frame` |
+
+### 5.2 녹슨 숲 (띠 R) — 배치 1
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `rust_golem` | iron_golem · 일반 · 0.75 | R | 쇠나무 고목으로 위장하는 골렘: 굽은 몸통 = 쇠나무 줄기(무쇠 껍질 홈 + 주황 녹 번짐), 어깨에서 잘린 가지 둘, 땅까지 닿는 뿌리 팔(골렘 문법을 나무로), 가슴 틈 호박 전구 눈 하나(강조). 프레임 a/b, atk 양팔 들기 | `mob_body/rust_golem{,_a,_b,_atk}` |
+| `cog_spider` | spider · 일반 | R | 몸 = 노출 구리 시계 케이스(뚜껑 이음매 리벳), 등 위 톱니 2개(16블록 실루엣), 다리 8 = 가는 무쇠 막대 + 구리 관절 구, 호박 전구 눈 4. 털 없음. 프레임 a/b, atk 앞다리 들기 | `mob_body/cog_spider{,_a,_b,_atk}` |
+| `rare_saw_mother` (10) | spider · 희귀 · 1.8 | R (톱니 거미 계열) | 다리 8개가 전부 벌목 톱날(다리 윤곽이 톱니), 등에 매달린 새끼 톱니 거미 3, 보라 테 한 점 | `mob_body/saw_mother{,_a,_b,_atk}` |
+| `rust_ooze` | slime · 일반 | R (찌그러짐) | 반투명 주황 녹물 덩어리 안에 떠 있는 녹슨 못·볼트·작은 톱니(불투명 심 2–3px), 바닥에 흘러내린 녹 띠. 슬라임 크기 1–4 는 기본 크기에 곱함. 점프·착지 때 변환 0.85/1.15 | `mob_body/rust_ooze` |
+| `rust_ooze_verdigris` (09) | slime · 정예 · 1.0 | R (원본 모델) | 녹청 반투명 + 심이 구리 동전 | `mob_body/rust_ooze_verdigris` |
+| `rusted_logger` | zombie · 일반 | S | 녹 얼룩 캔버스 작업복 + 한쪽 어깨·팔을 덮어 올라온 쇠나무 껍질 딱지(무쇠 홈 + 주황 녹 — 숲이 사람을 먹는 중), 가죽 장갑. 3D 머리 = 털 귀덮개 벌목 모자, 얼굴 반쪽이 쇠껍질, 틈에 호박 눈. 손 = 새 외날 도끼(조장 대도끼와 구분) | `mob_rusted_logger`, `mob_body/rusted_logger_head`, `mob/rust_felling_axe` |
+| `logger_veteran` (09) | zombie · 정예 · 1.1 | S (벌목꾼 계열) | 같은 작업복 + 녹청 번짐 + 가슴 놋쇠 명찰(근속 20년), 쇠껍질이 얼굴 전부를 덮음 | `mob_logger_veteran`, `mob_body/logger_veteran_head` |
+| `logger_foreman` | zombie · 정예 · 1.3 | S | 벌목꾼 계열 + 큰 덩어리 = 가죽 앞치마 위 철판 가슴막이(구리 리벳) + 어깨에 걸친 쇠사슬 두 줄, 품에 장부. 3D 머리 = 챙 넓은 단단한 모자 + 모자 앞 구리 등불(호박빛 강조) + 금 띠. 손 기존 `mob/rust_greataxe` | `mob_logger_foreman`, `mob_body/logger_foreman_head` |
+| `clockwork_beetle` | endermite · 일반 · 2.6 | R | 녹슨 구리 등딱지 두 장(가운데 이음매), 등에 꽂힌 큰 태엽 열쇠(변환 회전 보간), 짧은 무쇠 다리 6, 붉은 주황 눈. 코스메틱 펫 `pet/clockwork_beetle`(밝은 놋쇠·둥근 비례)과 녹·각진 비례·태엽 열쇠로 구분 | `mob_body/clockwork_beetle{,_a,_b}`, `mob_body/clockwork_key` |
+| `cog_hound` | wolf · 일반 | W | 늑대 몸 위 `wolf_body` 층 = 녹슨 가죽 작업 덮개(어깨 망토 + 쇠 징 목걸이 + 등 녹 얼룩) | `mob_cog_hound` |
+| `cog_hound_soot` (09) | wolf · 정예 · 1.05 | W | 같은 덮개 + 그을음 검정 얼룩 | `mob_cog_hound_soot` |
+| `rust_sentry` | skeleton · 일반 | S | 녹슨 사슬·풍화 구리 미늘 조끼, 팔·다리는 뼈가 보이게 비움(해골 정체 유지). 3D 머리 = 톱니 챙 투구(`rust_cog_helm`, 챙 톱니 8 — 16블록 실루엣) + 작은 망루 깃발. 활 = 새 쇠나무 장궁 | `mob_rust_sentry`, `mob_body/rust_cog_helm`, `mob/rust_longbow` |
+| `scrap_colossus` | iron_golem · 정예 · 1.25 | R | 쓰러진 골렘 셋이 엉겨 붙은 비대칭 몸: 오른팔 굵은 쇠나무 골렘 팔, 왼팔 가는 기계 팔 + 집게, 가슴에 박힌 두 번째 얼굴(호박 전구), 어깨 위 세 번째 머리 잔해, 금 리벳 띠 한 점. 프레임 a/b, atk 내려찍기 | `mob_body/scrap_colossus{,_a,_b,_atk}` |
+| `cog_queen_clocara` | spider · 보스 · 3.0 | R (다부품) | 톱니 거미 언어의 여왕: 몸통 뒤 구리 격자 알바구니 안 톱니바퀴 알 6(호박 전구 심 = 강조), 머리 위 왕관처럼 솟은 반쪽 톱니 고리, 다리 끝 톱날. 부품: 몸(a/b/atk), 알바구니(소환 때 흔들림), 왕관 톱니(느린 회전) | `mob_body/clocara{,_a,_b,_atk}`, `mob_body/clocara_sac`, `mob_body/clocara_gear` |
+
+### 5.3 유리 사구 (띠 D) — 배치 2
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `prism_scorpion` | spider · 일반 · 1.15 | R | 사암색 마디 등딱지(붉은 사암 그림자) 위 프리즘 결정 3(흰·하늘·보라 면), 높이 휘어 올린 꼬리 5마디 + 유리 결정 독침(거미와 완전히 다른 실루엣), 큰 집게 둘. 프레임 a/b, atk 꼬리 앞으로 | `mob_body/prism_scorpion{,_a,_b,_atk}` |
+| `prism_scorpion_dusk` (09) | spider · 정예 · 1.32 | R (원본 모델) | 붉은 모래 등딱지 + 주황·붉은 면 결정 | `mob_body/prism_scorpion_dusk{,_a,_b,_atk}` |
+| `prism_matriarch` | spider · 정예 · 2.1 | R | 같은 계열 + 등의 결정 7개 군집이 왕관 실루엣, 꼬리 끝 두 갈래 결정, 집게 금테 | `mob_body/prism_matriarch{,_a,_b,_atk}` |
+| `glass_wraith` | vex · 일반 · 1.3 | R (흔들림) | 반투명 하늘 유리로 굳은 사람 상반신(팔 없음), 아래는 깨진 유리 조각 꼬리 3, 얼굴 자리 금 간 판유리 속 어두운 사람 윤곽(갇힌 사람). 벡스 날개 없음. 프레임 `_b`, `_atk` | `mob_body/glass_wraith{,_b,_atk}` |
+| `wraith_lord` | vex · 정예 · 2.0 | R | 유리 계열 + 어깨 뒤 부채꼴 거울 조각 망토(5조각), 얼굴 판 금테, 주위를 도는 유리 조각 2(별 부품) | `mob_body/wraith_lord{,_b,_atk}`, `mob_body/wraith_shard` |
+| `dune_ghoul` | zombie · 일반 | S | 바랜 리넨 붕대(`dye_linen` 2톤, 사선 감김), 어깨·등 사암 딱지 + 녹아 붙은 유리 조각 2(하늘 반짝임), 맨발 감발. 3D 머리 = 얼굴까지 감은 모래 두건(`sand_wrap_hood`), 눈 틈 옅은 청록 빛. 왼손 = 빈 물통 | `mob_dune_ghoul`, `mob_body/sand_wrap_hood`, `mob/empty_waterskin` |
+| `dune_ghoul_waterbearer` (09) | zombie · 정예 · 1.1 | S + P | 같은 껍질 + P = 어깨 물지게(장대 + 양 끝 새는 물통) | `mob_dune_ghoul`(공유), `mob_body/waterbearer_yoke` |
+| `rare_salt_widow` (10) | husk · 희귀 · 1.3 | S | 소금 결정이 굳은 상복 드레스(흰·회백 결정 덩어리, 틈으로 검은 천), 3D 머리 = 결정 맺힌 레이스 면사포(어깨까지) + 보라 리본 | `mob_salt_widow`, `mob_body/salt_widow_veil` |
+| `sand_breeze` | breeze · 일반 | R (회전) | 사암색 모래 띠 고리 3겹이 서로 반대로 회전(고리마다 별 부품, 변환 회전 보간), 가운데 떠 있는 금 간 웃는 놋쇠 축제 가면, 아래 모래 꼬리 | `mob_body/sand_breeze_mask`, `mob_body/sand_breeze_ring_{0,1,2}` |
+| `glass_jackal` | wolf · 일반 · 0.9 | W | `wolf_body` 층 = 모래색 털 + 등줄기 유리 가루 가시 줄(하늘·흰 점), 검은 귀 끝. 마른 비례는 크기 0.9 로 | `mob_glass_jackal` |
+| `glass_jackal_spotted` (09) | wolf · 정예 · 0.9 | W | 같은 층 + 갈색 점박이 | `mob_glass_jackal_spotted` |
+| `dune_sniper` | skeleton · 일반 | S | 모래색 위장 넝마(늘어진 천 띠, 가장자리 들쭉날쭉), 팔은 붕대로 반만. 3D 머리 = 두건 + 놋쇠 테 유리 고글 두 알(하늘 반사 = 강조). 손 기존 `mob/glass_bow` | `mob_dune_sniper`, `mob_body/dune_sniper_head` |
+| `sand_burrower` | silverfish · 일반 · 2.6 | R | 마디 7개 몸(사암 → 붉은 사암 배), 둥근 입 둘레 유리 이빨 고리(정면에서 별 모양), 몸 아래 1/3 은 모래색으로 묻힌 듯. 프레임 a/b S자, atk 입 벌림 | `mob_body/sand_burrower{,_a,_b,_atk}` |
+| `mirror_queen_isera` | evoker · 보스 · 1.6 | swap→zombie_villager(몸 숨김) + S + P (대안 H+P) | 영주 딸: 사암·흰 비단 드레스(다리 층을 넓은 치마 무늬로), 가슴 금 상감, `wings` 층 = 등 뒤로 펼친 거울 조각 망토(프리즘 면). 3D 머리 = 깨진 거울 조각 왕관(높이 8px, 결정 5) + 얼굴 반쪽을 덮은 금 간 거울 가면. 손 = 거울 홀(끝 프리즘). 강조: 왕관 프리즘 | `mob_isera`, `mob_body/isera_head`, `mob/isera_scepter` |
+
+### 5.4 침묵의 설원 (띠 T) — 배치 2
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `frost_wolf` | wolf · 일반 · 1.1 | W | `wolf_body` 층 = 서리 낀 회백 털 망토(목에서 어깨까지 긴 갈기 = 눈 윗선), 입가 얼음 수염 | `mob_frost_wolf` |
+| `frost_wolf_black` (09) | wolf · 정예 · 1.21 | W | 검은 털 + 서리 테 | `mob_frost_wolf_black` |
+| `pack_alpha` | wolf · 정예 · 1.6 | W + P | 서리 늑대 층 + P = 찢긴 귀 덮개 + 덫 쇠사슬 목걸이(금 고리 한 점) | `mob_pack_alpha`, `mob_body/pack_alpha_collar` |
+| `hushed_knight` | skeleton · 일반 | S | 서리 낀 차가운 강철 판금(`steel` + `frost` 테), 가슴 문장 자리를 긁어 지운 사선 3줄(로어), 남색 허리 천. 3D 머리 = 종 모양 닫힌 투구(종 입술이 목 가리개, 좁은 눈 틈 — 종지기 기사단 모티프). 지금의 바닐라 철 갑옷을 대체. 손 기존 `mob/hushed_blade` | `mob_hushed_knight`, `mob_body/hushed_knight_helm` |
+| `hushed_captain` | skeleton · 정예 · 1.25 | S | 같은 계열 + 투구 위 얼어붙은 말총 볏(뒤로 길게) + `wings` 층 남색 털 망토, 가슴 금 종 상감. 손 기존 `mob/hushed_greatsword` | `mob_hushed_captain`, `mob_body/hushed_captain_helm` |
+| `silent_king_orvin` | skeleton · 보스 · 1.9 | S + P | 어두운 왕의 강철 + 어깨에서 자라 오른 비대칭 얼음 결정 무리(P, 크게 — 16블록 보스 실루엣), `wings` 층 찢긴 보라 왕실 망토(밑단 서리), 3D 머리 = 얼음 결정이 왕관처럼 솟은 투구 + 눈 틈 푸른 빛. 손 기존 `mob/orvin_blade` | `mob_orvin`, `mob_body/orvin_helm`, `mob_body/orvin_ice` |
+| `snow_stalker` | polar_bear · 일반 | P | 북극곰 몸 + 엉덩이에 붙은 두 번째 얼굴 가면(눈 덮인 나무껍질 가면 — 어느 쪽이 머리인지 헷갈림 = 발자국 두 줄 로어) + 등 위 회색 긴 털 갈기 | `mob_body/snow_stalker_mask`, `mob_body/snow_stalker_mane` |
+| `snow_stalker_elder` (09) | polar_bear · 정예 · 1.2 | P | 같은 부품 + 주둥이 흰 센털 덮개 | `mob_body/stalker_elder_muzzle` |
+| `frozen_chorister` | zombie_villager · 일반 | S | 남색 성가대 가운 + 흰 중백의(서리 굳은 주름), 밑단 고드름. 3D 머리 = 입을 벌린 채 언 얼굴 + 성가대 모자, 입 안 얼음 결정(노래가 얼어붙음). 손 = 얼어붙은 악보 책 | `mob_frozen_chorister`, `mob_body/chorister_head`, `mob/frozen_hymnal` |
+| `frosthorn_goat` | goat · 일반 · 1.3 | P (바닐라 뿔 끔) | 위로 곧게 뻗은 얼음 뿔 한 쌍(고드름 3단, 끝 투명 하늘) + 턱 얼음 수염 | `mob_body/frosthorn_horns` |
+| `frosthorn_goat_screamer` (09) | goat · 정예 · 1.37 | P | 같은 뿔 + 부푼 목 주머니 부품 | `mob_body/screamer_throat` |
+| `rare_old_horn` (10) | goat · 희귀 · 1.9 | P | 한쪽만 거대하게 휜 회색 돌 뿔, 반대쪽은 부러진 밑동, 흰 긴 수염, 등에 낡은 기사단 깃발 조각(보라 테) | `mob_body/old_horn_horn`, `mob_body/old_horn_banner` |
+| `rime_wing` | phantom · 일반 · 1.2 | R (+피치) | 흰 반투명 천 같은 날개(가장자리가 눈송이처럼 흩어지는 계단), 몸통 대신 서리 결정 심(차가운 밝기). 매(깃털)·가고일(돌)과 재질이 다름. 프레임 `_up`/`_down` | `mob_body/rime_wing{,_up,_down}` |
+| `frostbitten_pilgrim` | zombie · 일반 | S | 무거운 회남색 순례 망토(어깨에 눈), 목에 들꽃 순례단 표식(바랜 노랑 꽃 1px — 유일한 따뜻한 색 = 강조), 감발. 3D 머리 = 털 안감 두건 + 챙 고드름(`frost_pilgrim_hood`). 손 = 작은 종 달린 순례 지팡이 | `mob_frostbitten_pilgrim`, `mob_body/frost_pilgrim_hood`, `mob/pilgrim_staff` |
+
+### 5.5 잿빛 늪 (띠 M) — 배치 3
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `ash_bogkeeper` | drowned · 일반 | S | 젖은 재색 넝마(아래로 처진 너덜 끝), 허리에 감은 맹그로브 뿌리, 가슴 틈 불씨 균열. 3D 머리 = 녹청 종 파편을 투구처럼 쓴 머리(입술에 연잎). 손 = 갈고리 장대 | `mob_ash_bogkeeper`, `mob_body/bogkeeper_helm`, `mob/bog_hook` |
+| `mire_hunter` | drowned · 정예 · 1.3 | S | 늪지기 계열 + `wings` 층 왜가리 깃 망토(회흑 깃) + 맹그로브 뿌리 가면, 금 귀고리 한 점. 손 기존 `mob/ash_harpoon` | `mob_mire_hunter`, `mob_body/mire_hunter_head` |
+| `plague_toad` | frog · 일반 · 2.2 | P | 개구리 몸 + 등 위 회녹 혹 덩어리 부품(유황 노랑 고름 점 3). 개구리 변종은 `cold` 고정(콘텐츠 `frog_variant` 키 — §4.2) | `mob_body/plague_boils` |
+| `plague_toad_pale` (09) | frog · 정예 · 2.31 | P | 같은 혹(연하게) + 변종 `temperate`(흰 배) | `mob_body/plague_boils_pale` |
+| `toad_mother` | frog · 정예 · 3.3 | P | 큰 혹 + 등에 매달린 반투명 녹색 알 덩어리 + 부푼 울음주머니(정예 덩어리) | `mob_body/toad_mother_eggs`, `mob_body/toad_mother_sac` |
+| `rare_toad_king` (10) | frog · 희귀 · 3.4 | P | 연잎 왕관 + 갈대 수염 + 보라 띠 | `mob_body/toad_king_crown` |
+| `ember_ooze` | magma_cube · 일반 | R (찌그러짐) | 검은 종 기름 덩어리(윤기 하이라이트 1줄), 속에서 비치는 불씨 균열(밝은 주황 + 디스플레이 밝기 블록광 15), 연기는 콘텐츠 aura | `mob_body/ember_ooze` |
+| `ember_ooze_swollen` (09) | magma_cube · 정예 · 1.0 | R | 같은 모델을 1.3배 부풀림 + 균열 넓게 | `mob_body/ember_ooze_swollen` |
+| `mire_witch` | witch · 일반 | swap→zombie_villager + S (대안 P) | 이끼·진흙 물든 누더기 앞치마 드레스, 허리에 약병 4, 3D 머리 = 처진 버섯 갓 모자(버섯불 주황 점) + 긴 회색 머리채. 손 = 김 나는 약사발. 바닐라 마녀 모자·코 없음 | `mob_mire_witch`, `mob_body/mire_witch_head`, `mob/hex_bowl` |
+| `ash_bellringer` | zombie · 일반 | S | 그을린 검은 종지기 로브(소매 끝 불씨 균열), 굵은 밧줄 허리. 3D 머리 = 종 모양 그을음 두건(`soot_bell_hood` — 종 입술이 어깨까지, 눈 틈 불씨). 손 기존 `mob/bell_clapper` | `mob_ash_bellringer`, `mob_body/soot_bell_hood` |
+| `ash_crow` | parrot · 일반 · 1.5 | R (+피치) | 재로 된 깃(회흑 + 깃 끝 회백 계단 = 흩날리는 재), 굵은 흑암 부리, 불씨 눈. 프레임 `_perch`/`_up`/`_down` | `mob_body/ash_crow{,_perch,_up,_down}` |
+| `ash_crow_scarlet` (09) | parrot · 정예 · 1.65 | R (원본 모델) | 붉은 머리깃 | `mob_body/ash_crow_scarlet{,_perch,_up,_down}` |
+| `bog_leech` | silverfish · 일반 · 2.0 | R | 납작한 마디 몸(회녹 → 진흙 갈색 배), 앞뒤 빨판(앞 빨판 이빨 고리), 등 유황 노랑 줄 2. 프레임 a/b 자벌레식 수축·늘임 | `mob_body/bog_leech{,_a,_b}` |
+| `bog_matron_hessa` | witch · 보스 · 1.7 | swap→zombie_villager + S + P (대안 P) | 산파: 재 묻은 흰 앞치마(붉은 갈색 얼룩) + 검은 숄, P = 등에 진 큰 약초 바구니(말린 약초·병·작은 종 — 16블록 보스 실루엣), 3D 머리 = 머리에 감은 숄 + 늙은 얼굴 + 불씨 눈. 손 = 쇠 국자(끝 불씨) | `mob_hessa`, `mob_body/hessa_head`, `mob_body/hessa_basket`, `mob/hessa_ladle` |
+
+### 5.6 공허 심연 (띠 Dp) — 배치 3
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `hollow_tendril` | enderman · 일반 | R | 멀리선 사람: 가늘고 긴 회흑 인영(심층암 결), 어깨에서 땅까지 닿는 촉수 팔 2(끝 갈라짐), 얼굴 대신 구멍(보라 테 + 검은 심). 엔더맨과 얼굴 구멍·촉수 끝으로 구분. 프레임 a/b, atk | `mob_body/hollow_tendril{,_a,_b,_atk}` |
+| `tendril_mass` | enderman · 정예 · 1.6 | R | 촉수 인영 셋이 한 덩어리, 얼굴 구멍 셋이 서로 다른 쪽을 봄, 묶은 자리 작은 금 고리 | `mob_body/tendril_mass{,_a,_b,_atk}` |
+| `rare_lamp_eater` (10) | enderman · 희귀 · 1.4 | R | 긴 인영 + 배 속에 삼킨 광부 등불 3개가 비침(하나만 청록, 둘은 꺼져 가는 회색), 길게 찢어진 입, 보라 테 | `mob_body/lamp_eater{,_a,_b,_atk}` |
+| `abyss_priest` | evoker · 일반 | swap→zombie_villager + S (대안 H+P) | 침묵교단 심연 분파 사제복: 검은 천 + 은실 동심원 구멍 무늬, 심층암 회색 영대. 3D 머리 = 얼굴을 덮은 은실 구멍 베일 두건. 손 = 구멍 원판 향로. 종탑 교단(금·보라)과 같은 교단, 은·검정으로 분파 구분 | `mob_abyss_priest`, `mob_body/abyss_priest_head`, `mob/void_censer` |
+| `abyss_hierarch` | evoker · 정예 · 1.3 | swap→zombie_villager + S (대안 H+P) | 사제 계열 + 높은 주교관형 두건(앞면 큰 구멍 문양) + `wings` 층 검은 망토 + 금 고리 한 점 | `mob_abyss_hierarch`, `mob_body/abyss_hierarch_head` |
+| `hollow_crawler` | spider · 일반 · 1.3 | R | 작은 몸 + 몸의 3배 길이 심층암 다리(끝이 바닥에서 살짝 뜸 — 로어), 등에 보라 균열 하나. 톱니 거미·전갈과 비례가 다름 | `mob_body/hollow_crawler{,_a,_b,_atk}` |
+| `null_ooze` | slime · 일반 | R (찌그러짐) | 반투명 회흑 겉 + 안쪽 면만 검게 불투명(속이 비쳐야 할 자리가 안 비침), 가장자리 보라 테 1px | `mob_body/null_ooze` |
+| `null_ooze_clear` (09) | slime · 정예 · 1.05 | R | 맑은 회색 반투명 + 안에서 녹는 청록 광석 | `mob_body/null_ooze_clear` |
+| `entranced_miner` | zombie · 일반 | S | 심층암 먼지 광부 작업복 + 무릎 덧댐 + 어깨에서 자란 자수정 결정(불협). 3D 머리 = 광부 등불 투구(`miner_lamp_helm`), 등불 유리가 자수정에 덮여 보라로 빛남. 손 = 새 금 간 곡괭이 | `mob_entranced_miner`, `mob_body/miner_lamp_helm`, `mob/miner_pick_cracked` |
+| `miner_foreman_lost` (09) | zombie · 정예 · 1.1 | S (광부 계열) | 같은 작업복 + 목 호루라기 + 놋쇠 견장, 등불은 아직 청록(유일하게 안 홀린 빛) | `mob_miner_foreman_lost`, `mob_body/miner_foreman_helm` |
+| `hollow_boar` | zoglin · 일반 | R | 눈 없는 회흑 멧돼지(눈 자리 매끈), 등뼈 자수정 결정 줄, 아래로 휜 엄니. 들판 멧돼지와 같은 몸 문법 · 다른 재질 | `mob_body/hollow_boar{,_a,_b,_atk}` |
+| `hollow_boar_pale` (09) | zoglin · 정예 · 1.05 | R (원본 모델) | 털 빠진 흰 피부 | `mob_body/hollow_boar_pale{,_a,_b,_atk}` |
+| `abyss_archer` | skeleton · 일반 | S | 갱도 버팀목 판자를 덧댄 해골(나무 판 + 쇠사슬), 3D 머리 = 광부 모자 + 눈구멍 보라 빛. 활 = 새 검은 활대 + 보라 시위 | `mob_abyss_archer`, `mob_body/abyss_archer_head`, `mob/void_bow` |
+| `devourer_amur` | ravager · 보스 · 1.5 | R (다부품) | 바닥으로 오인되는 넓고 낮은 등(심층암 판 + 점적석·자수정 무리), 정면 거대한 원형 입(이빨 고리 3겹, 안쪽 보라 빛 = 강조), 굵은 앞다리 둘. 부품: 몸(a/b), 입(`_open` 은 atk) | `mob_body/amur{,_a,_b}`, `mob_body/amur_maw{,_open}` |
+
+### 5.7 무너진 종탑 (띠 B) + 월드 보스 — 배치 4
+| id | 몸체 · 등급 · 크기 | 기법 | 외형 브리프 | 에셋 |
+|---|---|---|---|---|
+| `hush_zealot` | vindicator · 일반 | swap→piglin_brute + S (대안 H+P) | 윤기 없는 검은 교단 로브 + 금 새김 띠 한 줄, 보라 허리띠. 3D 머리 = 입 자리에 금실 X 자가 꿰매진 검은 두건 가면(침묵). 손 기존 `mob/hush_axe` | `mob_hush_zealot`, `mob_body/zealot_hood` |
+| `zealot_flagellant` (09) | vindicator · 정예 · 1.1 | 광신도 계열 | 같은 로브, 등이 찢겨 붉은 상처 줄, 손 = 새 채찍 | `mob_zealot_flagellant`, `mob/flagellant_scourge` |
+| `rare_bell_thief` (10) | vindicator · 희귀 · 1.15 | swap→piglin_brute + S (대안 H+P) | 회색 도둑 망토 + 허리에 훔친 종추 3개, 3D 머리 = 얼굴 가린 회색 두건 + 보라 천 조각 | `mob_bell_thief`, `mob_body/bell_thief_hood` |
+| `hush_cantor` | illusioner · 일반 | swap→zombie_villager + S (대안 H+P) | 검은 성가 로브 + 보라 영대 + 금 종 단추, 3D 머리 = 입을 크게 벌린 금 가면(소리 없는 노래, 입 안 검정) | `mob_hush_cantor`, `mob_body/cantor_mask` |
+| `grand_cantor` | illusioner · 정예 · 1.25 | 독창자와 같음 | 독창자 계열 + 높은 성가대장 관 + `wings` 층 보라 망토, 손 = 끝에 금 종 달린 지휘봉 | `mob_grand_cantor`, `mob_body/grand_cantor_head`, `mob/cantor_baton` |
+| `bell_ember` | blaze · 일반 | R (흔들림 + 회전) | 깨진 종 청동 조각 하나(두꺼운 곡면 + 깨진 단면 주황 불빛, 밝기 15), 주위를 도는 작은 파편 3(별 부품), 아래 불씨 꼬리. 블레이즈 막대 없음 | `mob_body/bell_ember`, `mob_body/bell_ember_shard` |
+| `bell_ember_cold` (09) | blaze · 정예 · 1.05 | R (원본 모델) | 녹청·하늘 차가운 단면 | `mob_body/bell_ember_cold`, `mob_body/bell_ember_shard_cold` |
+| `hush_executioner` | piglin_brute · 일반 · 1.15 | S | 검은 가죽 처형인 조끼 + 맨팔 붕대 + 무거운 장화, 3D 머리 = 눈구멍만 있는 검은 원뿔 두건(끝이 뒤로 처짐 — 16블록 실루엣) + 두건 위 금 종 한 점. 손 기존 `mob/executioner_axe` | `mob_hush_executioner`, `mob_body/executioner_hood` |
+| `belfry_gargoyle` | phantom · 일반 · 1.6 | R (+피치) | 윤기 낸 흑암 피부 + 금맥, 박쥐 날개(흑암 뼈대 + 어두운 반투명 막 — 종탑 석상과 같은 언어), 뿔 끝 금, 보라 눈. `_perch` 웅크린 석상, 날 때 `_up`/`_down` | `mob_body/gargoyle{,_perch,_up,_down}` |
+| `belfry_gargoyle_moss` (09) | phantom · 정예 · 1.76 | R (원본 모델) | 날개에 창백한 이끼 반점 | `mob_body/gargoyle_moss{,_perch,_up,_down}` |
+| `hush_crossbowman` | pillager · 일반 | H + P | 3D 머리 = 검은 쇠 챙 모자(케틀 햇) + 금 테, P = 등 볼트통(종이쪽 감긴 볼트) + 앞을 덮는 검은 교단 튜닉 부품. 석궁은 바닐라 유지 | `mob_body/hush_kettle_hat`, `mob_body/hush_quiver`, `mob_body/hush_tunic` |
+| `hush_echo` | vex · 일반 · 1.2 | R (흔들림) | 반투명 흰 종이 띠 두루마리가 사람 입 모양 윤곽을 그리며 떠 있음(글자 없는 빈 종이), 가운데 진주빛 심. 유리 망령·눈보라 망령과 재질이 다름 | `mob_body/hush_echo{,_b}` |
+| `hush_vanguard` | piglin_brute · 정예 · 1.35 | S | 설원 무음 기사와 같은 종 투구 형태를 검게 칠하고 금으로 새 맹세 문양을 새긴 판금 + `wings` 층 보라 교단 망토, 3D 머리 = 종 투구(검정 + 금 테, 볏 대신 금 종). 형태는 친척, 색은 반대(기사단에서 빼 온 기사). 손 기존 `mob/hush_halberd` | `mob_hush_vanguard`, `mob_body/vanguard_helm` |
+| `archbishop_serban` | evoker · 보스 · 1.6 | swap→zombie_villager + S + P (대안 H+P) | 보라·검정 대주교 제의 + 금 자수 띠, 가슴에 지우다 만 기사단 종 문장, `wings` 층 긴 금테 망토, P = 등 뒤에 떠 있는 깨진 장미창 고리(보라·자홍 유리 + 흑암 틀, 느린 회전 — 보스 실루엣). 3D 머리 = 높은 주교관(금 종 꼭지). 손 = 종 모양 홀 | `mob_serban`, `mob_body/serban_mitre`, `mob_body/serban_rose`, `mob/serban_crozier` |
+| `herald_of_silence` | iron_golem · 월드 보스 · 2.8 | R (다부품) | 부서진 종 조각을 모은 거상: 몸통 = 추 없는 거대한 종(속 빈 종 입이 배, 안은 어둠), 어깨·팔 = 녹청 산화 구리 + 종 청동 금 파편 판, 머리 = 작은 종을 거꾸로 쓴 얼굴 + 우는 흑요석 보라 눈. 부품: 몸(a/b), 팔(atk), 종 안 보라 빛(밝기 15, 실드 단계에서 밝기 변화) | `mob_body/herald{,_a,_b,_atk}`, `mob_body/herald_core` |
+
+### 5.8 같은 바닐라 몸체 — 지역별 구분 확인
+| 바닐라 몸체 | 몬스터 → 구분 열쇠(실루엣 / 재질) |
+|---|---|
+| zombie ×10 | 허수아비(십자 장대 + 넓은 짚모자) · 벌목꾼(귀덮개 모자 + 쇠껍질 반쪽 얼굴) · 조장(등불 모자 + 사슬) · 노장(전면 쇠껍질) · 모래 망자(얼굴 감은 두건 + 물통) · 물지게(어깨 장대) · 순례자(고드름 두건 + 지팡이) · 종지기(종 두건) · 광부(등불 투구 + 자수정 어깨) · 십장(청록 등불 + 견장) |
+| skeleton ×6 | 망루지기(톱니 챙) · 매복꾼(고글 두건) · 무음 기사(종 투구) · 단장(말총 볏 + 망토) · 오르빈(얼음 왕관 + 결정 어깨) · 갱도 궁수(판자 갑옷 + 광부 모자) |
+| iron_golem ×3 | 녹슨 골렘(나무 줄기) · 고철 거인(비대칭 세 몸) · 적막의 전령(종 몸통) |
+| spider ×7 | 톱니 거미(시계 몸 + 톱니) · 톱날 어미 · 클로카라(알바구니 + 톱니 관) · 전갈(꼬리 + 결정) · 노을 전갈 · 전갈 여왕 · 벽거미(긴 다리) |
+| wolf ×7 | 들개(녹슨 작업 덮개) · 검댕 들개 · 자칼(유리 가시) · 점박이 · 서리 늑대(서리 갈기) · 검은 서리 · 우두머리(찢긴 귀 + 쇠사슬) |
+| evoker ×4 | 이세라(거울 왕관 + 거울 망토) · 심연 사제(은실 구멍 베일) · 대사제(구멍 주교관) · 세르반(금 주교관 + 장미창 고리) |
+| vindicator ×7 | 도적·결투꾼(붉은 목도리 두건) · 두목(깃털 모자 + 늑대가죽) · 브란(지게틀 + 깃발) · 광신도·고행자(금실 X 가면) · 종 도둑(회색 두건 + 종추) |
+| phantom ×4 | 들판 매(깃털, 빈 깃 칸) · 눈보라 망령(흰 반투명 천) · 가고일·이끼 가고일(흑암 박쥐 날개) |
+| goat ×4 / frog ×4 / slime ×4 / silverfish ×4 | 뿔 모양(상아 숫양·얼음 곧은 뿔·외뿔) / 등 부품(혹·알·연잎 관) / 심(못·동전·검은 속·광석) / 몸(쥐·모래벌레·거머리) |
+
+## 6. 배치 (지역별 4개, 파일 소유가 겹치지 않음)
+
+변종(09)·희귀(10)는 **원본 몸체와 같은 배치**에 둔다: 변종은 원본 모델·껍질을 재사용하므로 원본 작업자가 같이 그려야 계열이 맞는다.
+
+| 배치 | 지역 | 몬스터 id | 수 |
+|---|---|---|---|
+| 1 | 들판 + 녹슨 숲 (+ 공유 Java) | 01: `echo_rat` `field_bandit` `field_bandit_archer` `breeze_hawk` `song_boar` `reed_wisp` `scarecrow_sentinel` `bandit_captain` `old_ram` `bandit_king_bran` · 02: `rust_golem` `cog_spider` `rust_ooze` `rusted_logger` `clockwork_beetle` `cog_hound` `rust_sentry` `scrap_colossus` `logger_foreman` `cog_queen_clocara` · 09: `echo_rat_white` `song_boar_gilded` `bandit_duelist` `cog_hound_soot` `rust_ooze_verdigris` `logger_veteran` · 10: `rare_reed_king` `rare_saw_mother` | 28 |
+| 2 | 유리 사구 + 침묵의 설원 | 03: `prism_scorpion` `glass_wraith` `dune_ghoul` `sand_breeze` `glass_jackal` `dune_sniper` `sand_burrower` `prism_matriarch` `wraith_lord` `mirror_queen_isera` · 04: `frost_wolf` `hushed_knight` `snow_stalker` `frozen_chorister` `frosthorn_goat` `rime_wing` `frostbitten_pilgrim` `hushed_captain` `pack_alpha` `silent_king_orvin` · 09: `glass_jackal_spotted` `prism_scorpion_dusk` `dune_ghoul_waterbearer` `frost_wolf_black` `frosthorn_goat_screamer` `snow_stalker_elder` · 10: `rare_salt_widow` `rare_old_horn` | 28 |
+| 3 | 잿빛 늪 + 공허 심연 | 05: `ash_bogkeeper` `plague_toad` `ember_ooze` `mire_witch` `ash_bellringer` `ash_crow` `bog_leech` `toad_mother` `mire_hunter` `bog_matron_hessa` · 06: `hollow_tendril` `abyss_priest` `hollow_crawler` `null_ooze` `entranced_miner` `hollow_boar` `abyss_archer` `abyss_hierarch` `tendril_mass` `devourer_amur` · 09: `plague_toad_pale` `ash_crow_scarlet` `ember_ooze_swollen` `null_ooze_clear` `hollow_boar_pale` `miner_foreman_lost` · 10: `rare_toad_king` `rare_lamp_eater` | 28 |
+| 4 | 무너진 종탑 + 월드 보스 | 07: `hush_zealot` `hush_cantor` `bell_ember` `hush_executioner` `belfry_gargoyle` `hush_crossbowman` `hush_echo` `hush_vanguard` `grand_cantor` `archbishop_serban` · 08: `herald_of_silence` · 09: `bell_ember_cold` `belfry_gargoyle_moss` `zealot_flagellant` · 10: `rare_bell_thief` | 15 |
+
+배치 4 는 수가 적지만 월드 보스(다부품 리그)·대주교·가고일 비행 리그가 있고, swap 대상이 가장 많다(5).
+
+### 6.1 기법별 수 (99)
+| 기법 | 수 | 바닐라 몸체 |
+|---|---|---|
+| R (리그, 몸 숨김) | 43 | silverfish 4 · endermite 1 · spider 7 · phantom 4 · hoglin 3 · zoglin 2 · slime 4 · magma_cube 2 · iron_golem 3 · vex 3 · enderman 3 · blaze 2 · parrot 2 · allay 1 · breeze 1 · ravager 1 |
+| S (사람형 몸 그대로) | 22 | zombie 10 · skeleton 6 · drowned 2 · piglin_brute 2 · husk 1 · zombie_villager 1 (이 중 3종은 + P 부품: 허수아비 장대, 물지게, 오르빈 얼음 결정) |
+| swap → S | 15 | vindicator 7 → piglin_brute, evoker 4 · illusioner 2 · witch 2 → zombie_villager (거부 시 H+P / 마녀는 P) |
+| P (바닐라 몸 + 부품) | 10 | goat 4 · frog 4 · polar_bear 2 |
+| W (늑대 몸 층) | 7 | wolf 7 (`pack_alpha` 는 + P) |
+| H + P | 2 | pillager 2 |
+
+### 6.2 파일 소유 (배치 n = 1…4, 서로 겹치지 않음)
+| 종류 | 경로 | 소유 |
+|---|---|---|
+| 생성기 | `tools/pack/art/mob_bodies_<n>.py` | 배치 n |
+| 공용 도우미 | `tools/pack/art/mob_bodies_common.py`(3D 상자·아틀라스는 `cosmetic_models.py`, 사람형 층 칠하기는 `armor_worn.py` 문법) | 배치 1 이 **가장 먼저** 만든다. 다른 배치는 import 만, 수정 요청은 본 세션을 거친다 |
+| 아이템 모델 선언 | `resourcepack/items/mob_bodies_<n>.yml` (3D 머리·리그 부품·**새 손 모델 `mob/*`** — `items/mob.yml` 은 `mob_visuals.py` 가 다시 쓰므로 넣지 않는다) | 배치 n |
+| 장비 에셋 선언 | `resourcepack/equipment/mob_bodies_<n>.yml` | 배치 n |
+| 스프라이트 · 모델 · 텍스처 | `resourcepack/sprites/equipment/mob_<id>{,_legs,_wings,_wolf}.yml`, `resourcepack/models/mob_body/<이름>*.json`, `resourcepack/textures/item/mob_body/<이름>.png`, 새 손 모델 `resourcepack/sprites/item/mob/<이름>.yml` | 자기 몬스터 이름만 |
+| 콘텐츠 | `content/mobs/0x.yml`·`09_variants.yml`·`10_rares.yml` 의 **자기 몬스터의 `equipment:` 와 `body:` 키만**(swap 승인 시 그 몬스터의 `entity`·`sounds` 도) | 배치 n |
+| 검수 | `tools/client/scripts/gen_mob_bodies_<n>.py`, `mob_bodies_<n>_g{2,3}.yml`, 결과 `resourcepack/build/screens/polish/mobs/<n>/`, 미리보기 `resourcepack/build/previews/mob_bodies/<n>/` | 배치 n |
+| Java | §4.2 목록 | 배치 1 만 |
+| 문서 | 이 문서의 자기 배치 표 행(완료 표시·검수 경로) | 배치 n. `docs/ART.md` 몬스터 절 갱신은 마지막 배치가 끝난 뒤 본 세션 |
+
+09·10 파일은 다양성 확장 워크플로도 편집한다 — 키 단위로 작게 덧붙이고, 파일을 통째로 다시 쓰지 않는다.
+
+### 6.3 순서 · 완료 기준
+1. 배치 1: `mob_bodies_common.py` → Java API(§4) + 단위 테스트 → 기법별 대표 4종(`rusted_logger` S, `cog_hound` W, `rust_golem` R, `old_ram` P)을 실제 클라이언트에서 확인 → 나머지 들판·녹슨 숲.
+2. 배치 2–4: 1의 공용 도우미가 들어오면 바로 아트 시작(오프라인), API 가 들어오면 콘텐츠 연결·검수.
+3. 몬스터마다 완료 = (a) x8 미리보기 시트에서 정면·측면·후면·3/4, (b) 실제 클라이언트 3블록·16블록, 낮·밤(심연·늪은 안개 속), (c) 걷기·공격·피격·사망 각 한 컷(리그),
+   (d) 같은 지역 다른 몹·다른 지역 같은 바닐라 몸과 나란히 한 장(§5.8 구분 확인), (e) `build.py --strict` 경고 0 + jar 짝 빌드, (f) 콘솔 경고 0.
+
+## 7. 위험 · 미해결
+- **약탈자 계열 swap 은 결정이 필요하다**(§4.5). 거부되면 15종이 H+P 로 가고, 바닐라 약탈자 얼굴·손·팔 일부가 남는다 — "바닐라 몸 0" 목표는 swap 없이 닿지 않는다.
+- **리그 몬스터의 피격·사망 표현은 바닐라와 다르다.** 숨긴 몸에는 붉은 피격 색이 없어 밝기 깜빡임(`hurt: flash`)으로 대신한다 — 배치 1 이 실제 클라이언트에서 읽힘을 확인하고, 약하면 `_hurt` 붉은 텍스처 프레임으로 바꾼다.
+- **리그는 팔다리 관절 애니메이션이 없다**: 걸음·날갯짓은 2–3장 프레임 교대 + 변환 보간이다(펫·탈것과 같은 수준). 엔더맨·골렘처럼 큰 몸은 프레임을 3장(a/idle/b)으로 해 뚝뚝 끊기지 않게.
+- **비행 리그(팬텀·앵무새)**: 바닐라 팬텀은 몸 피치가 크게 변한다. `pitch: true` 부품은 피치까지 변환에 넣어야 하고, 승객 높이가 몸 방향과 함께 돌지 않는다 — 큰 날개는 몸 중심에 붙인다.
+- **슬라임 크기**: `size` 가 큰 점액은 승객 높이가 크기에 따라 다르다 — 첫 틱 측정(`attach`)으로 해결되지만 분열(작은 슬라임 생성)은 플러그인 몹이 아니면 리그가 없다. 콘텐츠 점액이 분열하는지 배치 1/3 이 확인.
+- **W 층**은 늑대 모델 형태를 바꾸지 못한다(층은 몸을 감쌀 뿐). 자칼의 마른 비례는 크기로만 낸다.
+- **팩 크기**: 몬스터별 64×32 장비 텍스처 2–3장 + 3D 모델 아틀라스. 99종 × 평균 20 KB ≈ 2 MB 증가 예상 — `build.py` 의 팩 크기 경고 한도를 배치 1 이 확인.
+- **jar 짝 빌드**: 플러그인은 jar 에 묶인 팩에 있는 모델·에셋만 붙인다(`PackModels`). 아트만 바꾸고 jar 를 다시 빌드하지 않으면 바닐라 몸으로 보인다.
+- 이 문서의 브리프는 실루엣·재료·강조색 수준이다. 텍스처 단위 디자인은 각 배치가 x8 시트로 그리고 이 표 옆에 미리보기 경로를 남긴다.

@@ -220,10 +220,15 @@ public final class GroundDrops implements Listener {
                 + PlateStyle.GEM_RISE * PlateStyle.PX * LABEL_SCALE + LABEL_STACK_GAP;
         int tier = labelTier(item.getLocation(), step);
         return WorldPlate.spawn(item.getLocation(), item, "drop", r,
-                WorldPlate.Placement.billboard(LABEL_SCALE, LABEL_BASE + tier * step, 0f, 16f, true), null);
+                WorldPlate.Placement.billboard(LABEL_SCALE, LABEL_BASE + tier * step, LABEL_FORWARD, 16f, true), null);
     }
 
     private static final float LABEL_SCALE = 0.75f;
+    /**
+     * Toward the viewer, so the label sits in front of the item's own light beam column (Legendary+): the beam rises
+     * through the label's middle and its dust covered the name (screens/npc/plates/fix1/r3/19).
+     */
+    private static final float LABEL_FORWARD = 0.3f;
     private static final float LABEL_BASE = 0.55f;
     private static final float LABEL_STACK_GAP = 0.06f;
     private static final double LABEL_STACK_RADIUS = 3.0;

@@ -33,6 +33,7 @@ import gg.resona.quest.model.ObjectiveType;
 import gg.resona.quest.model.QuestDef;
 import gg.resona.quest.model.QuestType;
 import gg.resona.quest.model.RewardItem;
+import gg.resona.quest.model.Rewards;
 import gg.resona.quest.model.Stage;
 import gg.resona.zone.ZoneService;
 import gg.resona.zone.model.PoiDef;
@@ -102,6 +103,10 @@ public final class QuestEngine {
 
         /** Anything about the character's quests changed (markers, tracker, journal). */
         void changed(PlayerSession s);
+
+        /** A scene stance paid its own items (a TALK scene choice; hand-in stances ride along with {@link #completed}). */
+        default void stanceRewarded(PlayerSession s, QuestDef d, gg.resona.quest.model.SceneChoice c, List<ItemStack> items) {
+        }
     }
 
     private final ResonaPlugin plugin;
@@ -424,6 +429,7 @@ public final class QuestEngine {
             QuestDef d = def(a.quest).orElse(null);
             if (d == null || !data.active.containsKey(a.quest)) continue;
             Stage st = Progression.stage(d, a);
+            if (skipped(s, st)) continue;
             boolean readyBefore = Progression.ready(d, a);
             boolean changed = false;
             for (int i = 0; i < st.objectives().size(); i++) {
@@ -571,6 +577,15 @@ public final class QuestEngine {
         return false;
     }
 
+    /** True when the stage has a condition the character's flags do not meet (it is passed over). */
+    public boolean skipped(PlayerSession s, Stage st) {
+        return st.when() != null && !st.when().test(k -> flag(s, k));
+    }
+
+    private static void fill(Stage st, ActiveQuest a) {
+        for (int i = 0; i < st.objectives().size(); i++) a.set(i, st.objectives().get(i).count());
+    }
+
     /** Checks that run when a stage starts: level objectives already met, items already held, zone already entered. */
     private void stageEntered(PlayerSession s, QuestDef d, ActiveQuest a) {
         Stage st = Progression.stage(d, a);
@@ -606,13 +621,18 @@ public final class QuestEngine {
                 if (listener != null) listener.ready(s, d);
                 return;
             }
-            if (consumes(st) && !consume(s.player(), st)) {
+            if (!skipped(s, st) && consumes(st) && !consume(s.player(), st)) {
                 recount(s);
                 return;
             }
             Progression.advance(d, a);
             edit(s);
             Stage next = Progression.stage(d, a);
+            if (skipped(s, next)) {
+                // a branch the player's earlier choices ruled out: done at once, nothing announced or taken
+                fill(next, a);
+                continue;
+            }
             if (listener != null) listener.stageChanged(s, d, next);
             stageEntered(s, d, a);
         }
@@ -656,7 +676,7 @@ public final class QuestEngine {
         List<ItemStack> picked = choice == null ? List.of() : rewardStacks(s, d, choice, level);
         List<ItemStack> given = new ArrayList<>();
         Player p = s.player();
-        for (RewardPlan.Step step : RewardPlan.steps(d.rewards(), consumes(last))) {
+        for (RewardPlan.Step step : RewardPlan.steps(d.rewards(), consumes(last) && !skipped(s, last))) {
             try {
                 switch (step) {
                     case CONSUME -> {
@@ -693,6 +713,7 @@ public final class QuestEngine {
                         if (stance != null) {
                             for (Map.Entry<String, Integer> e : stance.flags().entrySet()) setFlag(s, e.getKey(), e.getValue());
                             sceneReputation(s, stance.reputation(), "quest:" + d.id());
+                            given.addAll(stanceRewards(s, d, stance, level));
                         }
                         RpgActivityEvent.fire(p, Activity.QUEST_COMPLETE, d.id(), 1,
                                 Map.of("type", d.type().id(), "chapter", Integer.toString(d.chapter())));
@@ -716,7 +737,7 @@ public final class QuestEngine {
 
     private void refreshHeld(PlayerSession s, QuestDef d, ActiveQuest a) {
         Stage st = Progression.stage(d, a);
-        if (!hasInventoryObjectives(st)) return;
+        if (!hasInventoryObjectives(st) || skipped(s, st)) return;
         Map<String, Integer> held = held(s.player());
         for (int i = 0; i < st.objectives().size(); i++) {
             Objective o = st.objectives().get(i);
@@ -956,7 +977,26 @@ public final class QuestEngine {
     public void applyStance(PlayerSession s, QuestDef d, gg.resona.quest.model.SceneChoice c) {
         for (Map.Entry<String, Integer> e : c.flags().entrySet()) setFlag(s, e.getKey(), e.getValue());
         sceneReputation(s, c.reputation(), "quest:" + d.id());
+        List<ItemStack> given = stanceRewards(s, d, c, payoutLevel(d, peek(s).active.get(d.id())));
+        if (listener != null && !given.isEmpty()) listener.stanceRewarded(s, d, c, given);
         changed(s);
+    }
+
+    /**
+     * Pays a stance's own rewards (xp, gold, items, titles) and returns the item stacks given. Callers make sure it
+     * runs once: TALK scenes only while the objective is open, hand-in scenes inside a successful turn-in.
+     */
+    private List<ItemStack> stanceRewards(PlayerSession s, QuestDef d, gg.resona.quest.model.SceneChoice c, int level) {
+        Rewards r = c.rewards();
+        if (r == null || r.isEmpty()) return List.of();
+        RewardPlan.Payout pay = RewardPlan.payout(r, level, Balance::xpToNext);
+        deposit(s, Currency.GOLD, pay.gold(), d);
+        if (pay.xp() > 0) plugin.levels().grant(s, pay.xp(), LevelService.Source.QUEST);
+        List<ItemStack> stacks = new ArrayList<>();
+        for (RewardItem it : r.items()) stacks.addAll(rewardStacks(s, d, it, level));
+        give(s.player(), stacks);
+        for (String t : r.titles()) grantTitle(s, t);
+        return stacks;
     }
 
     // ------------------------------------------------------------------ admin

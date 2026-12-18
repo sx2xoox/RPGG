@@ -322,6 +322,39 @@ hushed_tundra:
   description:
     - 외쳐도 메아리가 돌아오지 않는다. 무음 기사들은 그걸 좋아한다.
 
+# 잉걸 나루·헤사의 둥지(RPG 대륙 월드 전용, docs/WORLD.md §3.6, §23). 잿빛 늪 전체 모양은 아직 링(§11.1).
+ember_ferry:
+  name: 잉걸 나루
+  subtitle: 잿빛 석호 남쪽, 말뚝 위 뱃사공 마을
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [-1050, -135]
+    radius: 66
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 판자 길 기둥마다 황토 개구리불이 걸려 있다. 안개 낀 밤에는 그게 불씨처럼 보여서 이름이 그렇게 붙었다.
+
+hessas_brood:
+  name: 헤사의 둥지
+  subtitle: 유황 칼데라, 늪지기 대모의 알자리
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [-1300, 60]
+    radius: 40
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 뿌리 아치 아래 웅덩이에서 거품이 끊이지 않는다. 가운데 진흙 둔덕의 알은 밤에 초록으로 빛난다.
+
 ashen_mire:
   name: 잿빛 늪
   subtitle: 타버린 종소리가 가라앉은 늪

@@ -75,10 +75,13 @@ public final class CodexParser implements ContentParser<CodexEntry> {
                     continue;
                 }
                 int min = ctx.integer(u, "min", 1);
-                parsed = new LoreDef.Unlock(k, value.trim(), Math.max(1, min));
+                int eq = ctx.integer(u, "eq", 0);
+                if (eq != 0 && k != LoreDef.UnlockKind.FLAG) ctx.warn(u, "eq", "eq only applies to flag unlocks");
+                if (eq < 0) ctx.error(u, "eq", "eq must be positive");
+                parsed = new LoreDef.Unlock(k, value.trim(), Math.max(1, eq > 0 ? eq : min), Math.max(0, eq));
             }
             for (String k : u.getKeys(false)) {
-                if (!k.equals("min") && !isKind(k)) ctx.warn(u, k, "unknown key");
+                if (!k.equals("min") && !k.equals("eq") && !isKind(k)) ctx.warn(u, k, "unknown key");
             }
             if (parsed == null) ctx.error(u, "poi", "unlock entry needs one of poi, zone, flag, quest, item, kill, talk");
             else unlocks.add(parsed);

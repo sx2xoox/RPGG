@@ -22,7 +22,7 @@ final class MireRoads {
     private MireRoads() {
     }
 
-    static final Timber.Style BOARDWALK = new Timber.Style(Mat.of("MANGROVE_PLANKS"), "DARK_OAK_LOG", "STRIPPED_MANGROVE_LOG",
+    static final Timber.Style BOARDWALK = new Timber.Style(Mat.of("SPRUCE_PLANKS"), "DARK_OAK_LOG", "STRIPPED_MANGROVE_LOG",
             "MANGROVE_FENCE", "LANTERN", 4, 16, "MUD_BRICKS");
     /** The tall viaduct off the tundra: spruce from the north woods, lamps closer together (it is the way in). */
     static final Timber.Style VIADUCT = new Timber.Style(Mat.of("SPRUCE_PLANKS"), "DARK_OAK_LOG", "STRIPPED_SPRUCE_LOG",

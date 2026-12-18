@@ -11,7 +11,9 @@ public enum Currency {
     /** Bounty tokens for reputation vendors. */
     BOUNTY_TOKEN,
     /** Rift crystals for keys and ascended gear. */
-    RIFT_CRYSTAL;
+    RIFT_CRYSTAL,
+    /** Artisan seals: crafting/cooking commissions, fishing tournaments and race medals (activity module). */
+    ARTISAN_SEAL;
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);

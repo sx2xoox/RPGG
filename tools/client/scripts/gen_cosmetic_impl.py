@@ -177,6 +177,16 @@ def ride():
     return s
 
 
+def yawcheck():
+    """Back views of two mounts at two headings (pitch 0 and 12)."""
+    s = [{"server": ["rpgcosmetic grant {player} mount all", me("rpgmob killall 80")]}, {"wait": 1}]
+    for mid, yaw, pitch in [("mire_buffalo", 60, 0), ("reed_ram", 135, 12), ("frost_wolf", -100, 0), ("brass_horse", 0, 12)]:
+        s += [{"look": [yaw, pitch]}, {"chat": f"/mount {mid}"}, {"wait": 3}, {"key": "F1"}, {"key": "F5"}, {"wait": 1},
+              {"screenshot": f"yaw_{mid}_{yaw}_{pitch}"}, {"key": "F5"}, {"key": "F5"}, {"key": "F1"},
+              {"key": {"key": "shift", "hold": 0.4}}, {"wait": 1}]
+    return s
+
+
 def unlock():
     s = [{"server": ["rpgcosmetic revoke {player} pet glass_gecko", "rpgitem give {player} pet_glass_gecko 1"]},
          {"wait": 1.5}, {"key": "e"}, {"wait": 1}, {"move": [8, 8]}, {"wait": 0.4}, {"screenshot": "unlock_item_inv"},
@@ -189,7 +199,7 @@ def unlock():
     return s
 
 
-PARTS = {"menus": menus, "wardrobe": wardrobe, "pets": pets, "mounts": mounts, "ride": ride, "unlock": unlock}
+PARTS = {"menus": menus, "wardrobe": wardrobe, "pets": pets, "mounts": mounts, "ride": ride, "yawcheck": yawcheck, "unlock": unlock}
 
 
 def build(name, part, join):
