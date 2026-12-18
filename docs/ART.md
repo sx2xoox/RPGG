@@ -1745,3 +1745,28 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 - 하네스: `tools/client/session.py` 의 `/tmp/resona-qa-probe.png` 를 동시에 도는 세션이 같이 써서 반쯤 쓰인 PNG 를 읽는 일이 있다(러너에서 경로를 세션별로 바꿔 우회). 동시 서버·클라이언트가 많으면 클라이언트가 메모리 한도로 죽는다.
   팩을 다른 작업자가 다시 빌드해 글리프가 늘면 jar 속 `glyphs.json` 과 클라이언트 팩의 코드포인트가 어긋나 메뉴 배경이 **다른 메뉴의 배경**으로 뜬다
   (GUI 3 평판 창에 시즌 배경). 검수 때는 jar 에 넣은 그 팩 zip 을 `--pack` 으로 클라이언트에 준다(17.6 "짝으로").
+
+## 열린 세계의 놀라움 — 월드 이벤트 · 보물 지도 · 수수께끼 · 변종 (diversity-world)
+
+명세는 `docs/modules/diversity_world.md` §10 이다. 미리보기 한 장: `resourcepack/build/previews/diversity_world.png`.
+
+- 3D 표시 모델 20종: `tools/pack/art/adventure_models.py` → `resourcepack/models/adventure/<name>.json`,
+  아틀라스 `sprites/item/adventure_models/`, 선언 `items/adventure_models.yml`(id `adventure/<name>`).
+  공명편 낙하(떨어지는 결정 `shard_fall`, 캐는 파편 `shard_node`), 불협 균열 `rift_tear`(수직 빌보드),
+  상단 수레 `caravan_cart`, 보물 상자 `treasure_chest`, 종 수수께끼(`puzzle_bell`, `puzzle_bell_frame`, `listening_stone`),
+  발판 `rune_plate_1..5`, 단서 비석 `clue_tablet`, 빛줄기(`beam_emitter`, `beam_mirror`, `beam_target`, `beam_blocker`, `light_beam`).
+  모델마다 땅선은 파일 머리말의 표(Java 오프셋·배율 → 모델 y)를 따른다. 플러그인은 `adventure.fx.Displays` 로 띄운다.
+- 2D 아이콘 49장: `tools/pack/art/adventure_icons.py` → `sprites/item/adventure/`, `items/adventure_icons.yml`.
+  변종 전리품 21종(변종마다 하나, 원래 몬스터 실루엣 + 그 변종의 색·흠), 보물 지도 7장(말린 양피지 한 가족,
+  지역마다 봉인·끈·주인의 흔적이 다름: 밀가루 손자국, 나무 번호, 물방울, 서리 물결, 번진 먹, 광산 화살표, 종탑 도면),
+  모험 수첩 탭(+ 금테 `_on`), 이벤트·수수께끼·변종 종류, 모르는 항목 `?`, 요약, 보물 사용법.
+- HUD·메뉴: `tools/pack/gen/adventure.py` → 나침반 표식 `hud.compass.event`(금 종 + 청록 울림 선)·`hud.compass.treasure`(양피지 쪽지에 빨간 X),
+  모험 수첩 배경 `menu.bg.adventure`(금테 어두운 판, 탭 4칸 + 내용 4줄 + 요약 칸).
+- 색: 공명·균열은 vio/teal 램프를 발광 면에만, 나머지는 재질 램프(나무·놋·강철·양피지). 공명편은 보라 결정 + 청록 반짝임,
+  균열은 vio.4 중심에서 ink 가장자리로 번진다.
+
+실제 클라이언트 검수(`tools/client/scripts/gen_adventure_impl.py`, 결과 `resourcepack/build/screens/diversity/world/impl/`,
+`impl/retest/`, `impl/retest2/`)에서 확인한 것: 떨어지는 결정·파편 5개·균열·수레+상인 마네킹·종 틀 6개+듣는 돌·
+발판 5장·빛줄기(거울에서 꺾임)·변종 발광이 모두 제 높이에 서고, 수첩 탭·툴팁·요약이 배경 칸에 맞는다.
+검수에서 고친 것: 보물 지도를 든 채 종·거울·상인을 우클릭하면 지도가 펼쳐지던 문제(엔티티 클릭 직후 250 ms 동안 지도 열기 무시).
+남은 사소한 것: 수첩 36번 칸의 놋쇠 나침반 장식이 빈 칸처럼 보일 수 있다.

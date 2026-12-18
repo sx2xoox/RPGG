@@ -1,0 +1,25 @@
+# RESONA 투기장 지역. 형식: docs/modules/zone.md §3.1, 설계: docs/modules/diversity_activities.md §5
+# 투기장 경기장은 부팅마다 새로 만드는 빈 월드(<world.instance-prefix>_arena) 에 코드로 짓는다. 이 지역이 그 월드 전체다.
+# PvP 는 이 지역 안에서만, 그리고 활동 모듈이 같은 경기의 상대끼리만 허락한다.
+
+arena:
+  name: 투기장
+  subtitle: 들어온 사람끼리만 겨룬다
+  type: pvp
+  world: resona_instance_arena
+  priority: 50
+  shape:
+    type: ring
+    center: [0, 0]
+    inner: 0
+    outer: infinite
+  rules:
+    pvp: true
+    mob_spawning: false
+    build: false
+    fall_damage: 0
+    weather: clear
+    time: 18000
+  discovery_xp: 0
+  description:
+    - 돌바닥에 금색 테를 두른 원형 경기장. 넘어진 사람은 일으켜서 돌려보낸다.

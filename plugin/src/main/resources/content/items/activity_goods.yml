@@ -1,0 +1,14 @@
+# RESONA item content (activity module). Format: docs/modules/item.md
+# 활동 보상 물건. 낚싯대 입질 대기 감소는 modules/profession.yml fishing.rods 에 있다.
+
+festival_fishing_rod:
+  name: 대회 우승 낚싯대
+  category: material
+  rarity: epic
+  material: fishing_rod
+  stack: 1
+  sell_value: 50
+  bind: on_pickup
+  model: activity/festival_fishing_rod
+  description: [낚시 대회에서 처음 이긴 사람에게 주는 낚싯대. 손잡이에 대회 이름이 새겨져 있다., "입질 대기 시간 25% 감소."]
+  tags: [tool, fishing]

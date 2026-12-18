@@ -114,3 +114,11 @@ collection:
   fallback: armor_stand
   open: action:collection
   requires: cosmetic
+
+# ---- 아래 줄 (활동: docs/modules/diversity_activities.md §8)
+activities:
+  slot: 50
+  model: gui/feature/activities
+  fallback: fishing_rod
+  open: action:activities
+  requires: activity

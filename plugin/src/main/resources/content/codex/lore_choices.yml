@@ -1,0 +1,327 @@
+# RESONA 도감 이야기 — 퀘스트 선택 기록 (type: lore). 형식: docs/modules/progression.md (Codex)
+# 선택값마다 한 편. unlocks 의 eq 는 그 값과 정확히 같을 때만 연다 (docs/modules/diversity_activities.md §1).
+# 같은 계정의 다른 캐릭터가 다른 선택을 하면 그 기록도 열린다. 도감은 계정이 겪은 일을 모은다.
+
+# ── 1장: 선돌 가루 (quest.ch1.stones) ──────────────────────
+lore_choice_stones_kept:
+  type: lore
+  title: 발치에 묻은 가루
+  category: places
+  source: 들꽃 순례자 오나
+  portrait: ona
+  order: 140
+  text:
+    - "긁어 간 가루를 돌 발치에 묻었어요. 다시 붙지는 않아요. 그래도 북풍이 불면 땅 밑에서 같이 울어요. 반 박자 늦게."
+    - "순례단 애들은 그걸 돌의 그림자 소리라고 불러요. 이름 붙이는 건 젊은 애들 몫이죠. 나는 그냥 듣기만 해요."
+  unlocks:
+    - {flag: quest.ch1.stones, eq: 1}
+lore_choice_stones_priced:
+  type: lore
+  title: 한 근 반, 은화 마흔다섯
+  category: rumors
+  source: 방앗간 주인 고드
+  portrait: gord
+  order: 141
+  text:
+    - "선돌 가루를 내 저울에 달았다고 소문이 났어. 그 뒤로 사람들이 별걸 다 달아 달래. 편지, 반지, 마누라 잔소리. 어휴."
+    - "저울 바늘이 아직도 가끔 혼자 떨려. 가루는 진작 없는데. 밀가루 달 때도 떨리면 곤란한데 말이야."
+  unlocks:
+    - {flag: quest.ch1.stones, eq: 2}
+
+# ── 1장: 브란의 졸개들 (quest.ch1.bran) ──────────────────────
+lore_choice_bran_work:
+  type: lore
+  title: 거꾸로 끼운 굴대
+  category: people
+  source: 갈대피리 마을 촌장 브리타
+  portrait: brita
+  order: 142
+  text:
+    - "졸개 열둘 중에 셋은 일주일 만에 도망갔어. 둘은 돌아왔고. 하나는 항구에서 생선 장수가 됐다더구먼. 그것도 나쁘지 않지."
+    - "남은 애들은 물레를 고치고 밀을 날라. 브란도 그랬어. 어릴 땐. 그 생각을 하면 가끔 밥이 안 넘어가."
+  unlocks:
+    - {flag: quest.ch1.bran, eq: 1}
+lore_choice_bran_knights:
+  type: lore
+  title: 칼로 쓴 편지
+  category: factions
+  source: 종지기 기사단 북부 순찰대 문서
+  order: 143
+  text:
+    - "들판 도적 열둘 인수. 결박 상태 양호. 식량 소모 반 포대(방앗간 고드 제공, 지불 보류). 공명자의 협조에 감사함."
+    - "추신. 인수자 중 열여섯 살 미만 넷. 노역 대신 설원 수비대 잡일로 돌림. 이 추신은 장부에 옮겨 적지 말 것."
+  unlocks:
+    - {flag: quest.ch1.bran, eq: 2}
+lore_choice_bran_sold:
+  type: lore
+  title: 마차 끄는 일꾼 열둘
+  category: factions
+  source: 유리 상회 운송부 영수증 뒷면
+  order: 144
+  text:
+    - "인부 열둘, 들판 출신. 계약 기간 삼 년. 식사 하루 두 끼. 도주 시 위약금은 인부 본인 부담."
+    - "누군가 연필로 덧붙였다: 셋째 줄 애는 밀가루 포대를 한 손으로 든다. 방앗간에서 컸다고 함. 마부로 쓸 것."
+  unlocks:
+    - {flag: quest.ch1.bran, eq: 3}
+
+# ── 2장: 명찰 얘기 (quest.ch2.crew_told) ──────────────────────
+lore_choice_crew_truth:
+  type: lore
+  title: 따지 않은 술병
+  category: people
+  source: 태엽공 피핀
+  portrait: pippin
+  order: 145
+  text:
+    - "반장님은 본 대로 들은 날 밤에 술병 두 개를 놓고 앉아 있었어. 하나는 마시고, 하나는 안 땄어. 아침에 보니까 안 딴 병이 문 앞에 서 있었어."
+    - "그 병은 아직 안 땄어. 벌목장 문 위 선반에 있어. 일 끝난 사람이 마시는 술이래. 다들 아직 일하는 중이라서."
+  unlocks:
+    - {flag: quest.ch2.crew_told, eq: 1}
+lore_choice_crew_kind_lie:
+  type: lore
+  title: 셋째 날쯤엔 진짜
+  category: people
+  source: 태엽공 피핀
+  portrait: pippin
+  order: 146
+  text:
+    - "편히 갔다는 말을 반장님한테 했어. 나도 했고. 둘이 같은 말을 하니까 사흘째에 반장님이 그 말을 남한테 하더라. 편히 갔다고."
+    - "거짓말도 세 번 지나가면 닳아서 모양이 바뀌어. 나는 그걸 기록 안 하기로 했어. 기록하면 다시 거짓말이 되니까."
+  unlocks:
+    - {flag: quest.ch2.crew_told, eq: 2}
+
+# ── 2장: 여왕의 심장 태엽 (quest.ch2.heart) ──────────────────────
+lore_choice_heart_pippin:
+  type: lore
+  title: 거꾸로 새긴 셋째 줄
+  category: rumors
+  source: 태엽공 피핀의 메모장
+  portrait: pippin
+  order: 147
+  text:
+    - "이빨 서른하나. 상회 낙인. 안쪽에 거꾸로 새긴 글자 세 줄. 첫째 줄 숫자, 둘째 줄 날짜, 셋째 줄은 사람 이름 같음. 성이 없음."
+    - "거울에 비춰 봐야 읽힘. 숲에는 거울이 없음. 물웅덩이로 해 봤는데 쇳물 빛이라 안 보임. 다음 할 일: 사구 사람한테 부탁하기."
+  unlocks:
+    - {flag: quest.ch2.heart, eq: 1}
+lore_choice_heart_family:
+  type: lore
+  title: 떡 한 바구니
+  category: people
+  source: 벌목장 반장 도르카
+  portrait: dorka
+  order: 148
+  text:
+    - "베른 마누라가 태엽 판 돈으로 겨울 장작을 샀다. 남은 돈으로 떡을 했고. 그 떡을 들고 벌목장까지 걸어왔다. 십 리다."
+    - "공명자 몫이라 카는데 그 사람이 없어서 내가 다 묵었다. 맛있더라. 이건 적어 두지 마라. 아, 벌써 적었나."
+  unlocks:
+    - {flag: quest.ch2.heart, eq: 2}
+lore_choice_heart_broken:
+  type: lore
+  title: 시원한 소리
+  category: factions
+  source: 종지기 기사단 북부 순찰대 문서
+  order: 149
+  text:
+    - "녹슨 숲에서 교단 장치 하나 파괴 보고. 파괴자는 공명자, 증인은 벌목장 반장. 파편은 벌목장 문 밑에 매장됨."
+    - "반장 진술: 깨질 때 소리가 시원했다. 기사단 소견: 교단 장치가 깨질 때 소리가 난 건 처음 듣는 사례. 추가 조사 바람."
+  unlocks:
+    - {flag: quest.ch2.heart, eq: 3}
+
+# ── 3장: 망령 군주의 장부 (quest.ch3.selma) ──────────────────────
+lore_choice_ledger_audit:
+  type: lore
+  title: 여덟 상자, 아홉 상자
+  category: factions
+  source: 상회 측량사 이브라
+  portrait: ibra
+  order: 150
+  text:
+    - "감사단은 낙타 열두 마리로 왔어요. 지부 장부 여덟 상자를 싣고 갔고요. 제 측량 기록 칠 년 치도요. 선 하나하나 다시 재 보겠대요."
+    - "지운 칸 서른한 개는 다시 쓰였어요. 사람 이름으로. 세실이 직접 썼대요. 반올림 없이. 걔답죠."
+  unlocks:
+    - {flag: quest.ch3.selma, eq: 1}
+lore_choice_ledger_burned:
+  type: lore
+  title: 수첩은 상회 물건이 아니다
+  category: people
+  source: 유리 상회 지부장 셀마
+  portrait: selma
+  order: 151
+  text:
+    - "기사단은 장부를 모래 언덕 위에서 태웠다고 합니다. 연기가 사흘 동안 북쪽으로 갔다고요. 바람이 그쪽으로 불었습니다."
+    - "제 수첩에는 서른한 명의 이름이 있습니다. 상회 장부가 아니라서 감사도 없고, 태울 사람도 없습니다. 제가 죽으면 그때 생각하지요."
+  unlocks:
+    - {flag: quest.ch3.selma, eq: 2}
+lore_choice_ledger_clean:
+  type: lore
+  title: 잉크 없는 빈 줄
+  category: rumors
+  source: 오아시스 대상관 사환
+  order: 152
+  text:
+    - "지부장님이 요즘 밤마다 장부를 펴 놓고 앉아 계셔요. 아무것도 안 쓰시고요. 손가락으로 빈 줄을 하나씩 짚으세요. 서른한 번."
+    - "물 한 바가지 값을 안 받는 손님이 하나 생겼어요. 왜냐고 물었더니 장부에 없는 손님이래요. 저도 장부에서 빠지고 싶어요."
+  unlocks:
+    - {flag: quest.ch3.selma, eq: 3}
+
+# ── 사이드: 금간뿔 숫양 (quest.side.old_ram) ──────────────────────
+lore_choice_ram_stone:
+  type: lore
+  title: 뿔이 조금 높게
+  category: places
+  source: 들꽃 순례자 오나
+  portrait: ona
+  order: 153
+  text:
+    - "숫양 뿔을 선돌 곁에 뒀어요. 북풍이 불면 돌이 낮게 울고, 뿔이 그 위에서 조금 높게 울어요. 서른 해 들어 온 소리에 화음이 생겼어요."
+    - "순례자들이 일부러 북풍 부는 날을 골라 와요. 좋은 일이죠. 짐이 늘어서 내가 밥을 더 하지만."
+  unlocks:
+    - {flag: quest.side.old_ram, eq: 1}
+lore_choice_ram_pipe:
+  type: lore
+  title: 뭉치는 오고 솜이는 안 오는 피리
+  category: people
+  source: 목동 아이 포포
+  portrait: popo
+  order: 154
+  text:
+    - "금 간 데를 막으면 안 돼. 막으면 그냥 피리 소리가 나. 안 막으면 숫양 소리가 나. 오나 할머니가 그랬어."
+    - "뭉치는 피리 불면 와. 솜이는 안 와. 엄마는 솜이가 피리 소리를 싫어하는 거래. 나는 솜이가 숫양을 무서워하는 것 같아."
+  unlocks:
+    - {flag: quest.side.old_ram, eq: 2}
+lore_choice_ram_sold:
+  type: lore
+  title: 공명편이 박힌 뿔
+  category: rumors
+  source: 유리 상회 감정서
+  order: 155
+  text:
+    - "숫양 뿔 한 쌍. 금 간 자리에 공명편 가루가 스며 있음. 바람에 두면 저절로 울림. 상급. 항구 경매 출품 예정."
+    - "감정인 메모: 경매장에서 울면 곤란하니 유리 상자에 넣을 것. 상자에 넣어도 우는지는 확인 못 함."
+  unlocks:
+    - {flag: quest.side.old_ram, eq: 3}
+
+# ── 사이드: 고철 거인의 심장 (quest.side.colossus_core) ──────────────────────
+lore_choice_core_pippin:
+  type: lore
+  title: 무서운 걸 갖고 있으면
+  category: people
+  source: 태엽공 피핀
+  portrait: pippin
+  order: 156
+  text:
+    - "아흔여섯 톱니짜리를 베개 옆에 두고 자. 첫날은 한숨도 못 잤어. 둘째 날은 조금. 셋째 날부터는 그게 안 돌면 잠이 안 와."
+    - "실험 결과: 무서운 걸 갖고 있으면 덜 무서워진다. 대신 다른 게 무서워진다. 그게 멈추는 거."
+  unlocks:
+    - {flag: quest.side.colossus_core, eq: 1}
+lore_choice_core_saw:
+  type: lore
+  title: 우는 톱
+  category: places
+  source: 벌목장 반장 도르카
+  portrait: dorka
+  order: 157
+  text:
+    - "거인 톱니를 큰 톱에 달았다. 나무 벨 때마다 운다. 쇠나무가 같이 울어서 숲이 시끄럽다. 거미가 오나 봤는데 안 온다. 오히려 도망간다."
+    - "태엽쟁이 말로는 거미가 저보다 큰 소리를 싫어한다 카더라. 마, 그럼 진작 크게 울 걸 그랬다."
+  unlocks:
+    - {flag: quest.side.colossus_core, eq: 2}
+lore_choice_core_melted:
+  type: lore
+  title: 녹인 소리
+  category: rumors
+  source: 녹슨 숲 대장간 일지
+  order: 158
+  text:
+    - "고철 거인 톱니 한 개 녹임. 녹는 동안 노에서 종소리가 남. 풀무질 멈춰도 계속 남. 식을 때까지 이백 번 넘게 셈."
+    - "쇳물은 보통 쇠보다 묵직함. 칼 두 자루 뽑음. 칼집에 넣으면 조용함. 뽑을 때만 운다. 주문한 사람이 좋아했음."
+  unlocks:
+    - {flag: quest.side.colossus_core, eq: 3}
+
+# ── 사이드: 오두막 마녀의 장부 (quest.side.witch_book) ──────────────────────
+lore_choice_book_bori:
+  type: lore
+  title: 맛도 빠지는 독초
+  category: people
+  source: 약초꾼 보리
+  portrait: bori
+  order: 159
+  text:
+    - "마녀 장부대로 하믄 재고사리 독이 빠져. 맛도 빠지고. 약은 원래 맛없는 거여. 그렇게 생각하기로 혔어."
+    - "장부 뒷장은 안 봤어. 아니, 봤는디 못 본 걸로 혔어. 사람한테 쓰는 법이 적혀 있더라고. 고치는 쪽이 아니라."
+  unlocks:
+    - {flag: quest.side.witch_book, eq: 1}
+lore_choice_book_pio:
+  type: lore
+  title: 베낀 본이 더 읽기 쉽다
+  category: people
+  source: 항구 약사 피오의 편지
+  order: 160
+  text:
+    - "보리 할머니께. 장부 잘 받았습니다. 마녀 글씨는 반쯤 못 읽겠고, 할머니가 베낀 본은 다 읽힙니다. 이상하게 할머니 본이 더 정확합니다."
+    - "뒷장 세 쪽은 순례단 서고에 넣지 않고 제가 따로 둡니다. 읽을 사람이 저 하나면 충분하다고 생각해서요."
+  unlocks:
+    - {flag: quest.side.witch_book, eq: 2}
+lore_choice_book_burned:
+  type: lore
+  title: 사흘 동안 조용한 늪
+  category: places
+  source: 늪 뱃사공 모르
+  order: 161
+  text:
+    - "누가 늪에 재를 뿌렸어. 그 뒤로 사흘 동안 두꺼비가 안 울더라. 밤마다 서른일곱 번 나던 종소리도 서른여섯 번만 났어."
+    - "하나 빠진 게 무슨 뜻인지는 몰라. 넷째 날부터는 다시 서른일곱 번. 늪이 셈을 다시 맞춘 거겠지."
+  unlocks:
+    - {flag: quest.side.witch_book, eq: 3}
+
+# ── 사이드: 하스, 몰리, 키트 (quest.side.three_names) ──────────────────────
+lore_choice_names_counting:
+  type: lore
+  title: 네 차례
+  category: people
+  source: 늙은 광부 그렌
+  portrait: gren
+  order: 162
+  text:
+    - "키트 셈은 이제 둘이 해. 내가 아흔아홉까지 세면 그다음은 그 사람 차례야. 그 사람이 없으면 기다려. 셈은 기다려도 안 상해."
+    - "키트가 바닥에 닿으면 둘 중 누가 먼저 알까. 나는 내가 알 것 같아. 걔는 점심도 늦게 먹었거든. 그 버릇은 내가 알아."
+  unlocks:
+    - {flag: quest.side.three_names, eq: 1}
+lore_choice_names_rest:
+  type: lore
+  title: 쥐고 있는 돌
+  category: people
+  source: 늙은 광부 그렌
+  portrait: gren
+  order: 163
+  text:
+    - "셈을 멈췄어. 셋 다. 오십 년 만에 처음으로 밤에 조용했어. 조용하니까 내 숨소리가 들리더라. 생각보다 시끄러워."
+    - "요즘은 돌을 던지지 않고 쥐고만 있어. 던지면 또 세고 싶어지니까. 키트 도시락 통은 줬어. 이제 내 짐이 가벼워."
+  unlocks:
+    - {flag: quest.side.three_names, eq: 2}
+
+# ── 사이드: 종고리 한 조각 (quest.side.crown_shard) ──────────────────────
+lore_choice_shard_sold:
+  type: lore
+  title: 라힘 앞에서 흔든 조각
+  category: rumors
+  source: 파편 밀수꾼 루포
+  portrait: lupo
+  order: 164
+  text:
+    - "항구 가서 라힘 앞에서 흔들었지. 그 친구 얼굴이 하얘지더라. 장부에 적을 숫자가 없었나 봐. 그 얼굴 보려고 산 거야. 은퇴는 덤이고."
+    - "근데 밤마다 조각이 따뜻해. 식지 않은 조각이라 그런가 했는데, 세엘 아가씨 생각이 나서 그런 것 같기도 해. 내가 말한 거 아니다."
+  unlocks:
+    - {flag: quest.side.crown_shard, eq: 1}
+lore_choice_shard_returned:
+  type: lore
+  title: 마흔한 번 옆에
+  category: history
+  source: 종지기 기사 세엘
+  portrait: seel
+  order: 165
+  text:
+    - "돌려받은 종고리 조각은 마지막 종지기 비석 앞에 두었습니다. 마흔한 번이라고 새긴 자리 옆입니다."
+    - "기사단은 마흔두 번째를 기다립니다. 저는 그 조각이 그 한 번의 일부라고 생각합니다. 근거는 없습니다. 기록에는 적었습니다."
+  unlocks:
+    - {flag: quest.side.crown_shard, eq: 2}

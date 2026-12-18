@@ -1,0 +1,76 @@
+# 장인 인장 교환: 의뢰·낚시 대회·경주 메달로 모은 인장을 쓰는 곳 (docs/modules/diversity_activities.md §3).
+# 의뢰 게시판 관리인 누리가 맡는다. 되팔기 없음.
+
+artisan_seals:
+  name: 장인 인장 교환
+  greeting: 인장 가져오셨어요? 장부에 적고 바로 내드릴게요.
+  buys: false
+  categories:
+    tools:
+      name: 연장
+      icon: material/steel_fishing_rod
+      entries:
+        steel_rod:
+          item: steel_fishing_rod
+          price: {artisan_seal: 20}
+          limit: {amount: 1, per: weekly}
+        oak_rod:
+          item: oak_fishing_rod
+          price: {artisan_seal: 4}
+    scrolls:
+      name: 강화 주문서
+      icon: scroll/protection
+      entries:
+        protection:
+          item: scroll_protection
+          price: {artisan_seal: 10}
+          limit: {amount: 3, per: weekly}
+          requires: {level: 20}
+        blessing:
+          item: scroll_blessing
+          price: {artisan_seal: 24}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 40}
+    gems:
+      name: 원석
+      icon: material/rough_ruby
+      entries:
+        ruby:
+          item: rough_ruby
+          price: {artisan_seal: 6}
+          limit: {amount: 4, per: weekly}
+        sapphire:
+          item: rough_sapphire
+          price: {artisan_seal: 6}
+          limit: {amount: 4, per: weekly}
+        topaz:
+          item: rough_topaz
+          price: {artisan_seal: 6}
+          limit: {amount: 4, per: weekly}
+        emerald:
+          item: rough_emerald
+          price: {artisan_seal: 7}
+          limit: {amount: 4, per: weekly}
+        amethyst:
+          item: rough_amethyst
+          price: {artisan_seal: 7}
+          limit: {amount: 4, per: weekly}
+        diamond:
+          item: rough_diamond
+          price: {artisan_seal: 12}
+          limit: {amount: 2, per: weekly}
+          requires: {level: 50}
+    rare:
+      name: 귀한 재료
+      icon: material/four_leaf_clover
+      entries:
+        clover:
+          item: four_leaf_clover
+          price: {artisan_seal: 15}
+          limit: {amount: 2, per: weekly}
+        amber:
+          item: amber_chip
+          price: {artisan_seal: 3}
+        resin:
+          item: pine_resin
+          price: {artisan_seal: 2}

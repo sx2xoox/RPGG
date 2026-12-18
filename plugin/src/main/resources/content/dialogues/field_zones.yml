@@ -6,9 +6,13 @@ popo:
   npc: popo
   start:
     - {if: {not_met: popo}, node: first}
+    - {if: {flag: {key: quest.side.old_ram, value: 2}}, node: horn}
     - {if: {flag: popo_found}, node: greet_after}
     - greet
   nodes:
+    horn:
+      text: "뿌우— 들었어? 숫양 뿔피리야! 오나 할머니가 줬어. 불면 뭉치가 와. 솜이는 안 와. 솜이는 귀가 나빠."
+      next: greet_after
     first:
       text: "너 공명자야? 칼 들었네. 그럼 우리 솜이랑 뭉치 좀 찾아 줘. 어제 울타리째 없어졌어."
       next: greet
@@ -53,8 +57,29 @@ gord:
   npc: gord
   start:
     - {if: {not_met: gord}, node: first}
+    - {if: {flag: {key: quest.ch1.bran, value: 1}}, node: after_bran_work}
+    - {if: {flag: {key: quest.ch1.bran, value: 2}}, node: after_bran_knights}
+    - {if: {flag: {key: quest.ch1.bran, value: 3}}, node: after_bran_sold}
     - greet
   nodes:
+    after_bran_work:
+      text: "어휴, 브란 졸개들이 우리 물레를 고친다고 와서는 굴대를 거꾸로 끼웠어. 두 번. …그래도 세 번째엔 돌더라. 끼익, 끼익. 이 소리야."
+      next: greet_turning
+    after_bran_knights:
+      text: "기사단이 졸개들 데려간다고 사람을 보냈는데, 그 기사가 우리 밀가루를 반 포대 먹고 갔어. 법은 밥을 먹더라고. 어휴."
+      next: greet
+    after_bran_sold:
+      text: "…상회가 졸개들 데려갔다며. 그중에 우리 방앗간에서 밀 나르던 애도 있었어. 브란처럼. 됐어, 너한테 하는 말 아니야. 혼잣말이야."
+      next: greet
+    greet_turning:
+      text: "물레가 도니까 밀이 빻아져. 당연한 소린데, 석 달 만에 하니까 신기하네."
+      extensions: true
+      choices:
+        - text: "물레는 왜 멈췄었어?"
+          goto: wheel
+        - text: "브란이 누구야?"
+          goto: bran
+        - text: "<c:muted>잘됐네요.</c:muted>"
     first:
       text: "어휴. 또 공명자야? 지난번 공명자는 밀가루만 한 포대 얻어먹고 갔지. 도적은 안 잡고."
       next: greet
@@ -85,8 +110,16 @@ ona:
   npc: ona
   start:
     - {if: {not_met: ona}, node: first}
+    - {if: {flag: {key: quest.ch1.stones, value: 1}}, node: after_stones_kept}
+    - {if: {flag: {key: quest.ch1.stones, value: 2}}, node: after_stones_priced}
     - greet
   nodes:
+    after_stones_kept:
+      text: "어젯밤에 북풍이 불었어요. 돌 발치에 묻은 가루가 같이 울었어요. 조금 늦게, 조금 낮게. 당신 덕분이에요. 고맙다는 말은 한 번만 할게요."
+      next: greet
+    after_stones_priced:
+      text: "…아, 당신. 값을 먼저 묻던 사람. 돌은 아직 남풍에 울어요. 미워서 하는 말은 아니에요. 그냥 그렇다고요."
+      next: greet
     first:
       text: "…쉬. 바람이 바뀌려고 해요. 들어 봐요. 북풍이 불면 돌이 울어요. 남풍엔 입을 다물고요."
       next: greet
@@ -119,8 +152,24 @@ dorka:
   start:
     - {if: {not_met: dorka}, node: first}
     - {if: {class: lasher}, node: greet_lasher}
+    - {if: {flag: {key: quest.ch2.heart, value: 2}}, node: after_heart_family}
+    - {if: {flag: {key: quest.ch2.heart, value: 3}}, node: after_heart_broken}
+    - {if: {flag: {key: quest.side.colossus_core, value: 2}}, node: after_core_saw}
+    - {if: {flag: {key: quest.ch2.heart, value: 1}}, node: after_heart_pippin}
     - greet
   nodes:
+    after_heart_family:
+      text: "베른 마누라가 왔더라. 떡을 한 바구니 해 왔다. 니 몫이라 카는데 니가 없어서 내가 다 묵었다. 마, 다음엔 일찍 온나."
+      next: greet
+    after_heart_broken:
+      text: "깨진 태엽 조각은 벌목장 문 밑에 묻었다. 밟고 다니라꼬. 기사단 사람이 와서 고맙다 카더라. 내가 깬 것도 아인데."
+      next: greet
+    after_core_saw:
+      text: "톱에 단 그 톱니 말이다. 나무 벨 때마다 운다. 시끄러워 죽겠다. …그래도 날은 잘 든다. 버리지는 말자."
+      next: greet
+    after_heart_pippin:
+      text: "태엽쟁이 그놈, 여왕 태엽 뜯는다꼬 사흘째 안 잔다. 니가 줬제. 마, 그놈 쓰러지믄 니가 업고 온나."
+      next: greet
     first:
       text: "거 누고. 벌목장 닫혔다. 거미 둥지 치우기 전엔 나무 한 그루도 못 벤다 카이."
       next: greet
@@ -163,8 +212,23 @@ pippin:
   npc: pippin
   start:
     - {if: {not_met: pippin}, node: first}
+    - {if: {flag: {key: quest.ch2.heart, value: 1}}, node: after_heart_mine}
+    - {if: {flag: {key: quest.ch2.heart, value: 2}}, node: after_heart_family}
+    - {if: {flag: {key: quest.ch2.heart, value: 3}}, node: after_heart_broken}
     - greet
   nodes:
+    after_heart_mine:
+      text: "여왕 태엽 말이야. 뜯어 봤어. 이빨이 서른하나. 안쪽에 글자가 새겨져 있어. 상회 글씨가 아니야. 거꾸로 쓴 글씨야. 거울에 비춰야 읽혀."
+      next: after_heart_mine2
+    after_heart_mine2:
+      text: "사구에 거울이 많다며. …내가 거기 갈 일은 없겠지. 네가 가면 이 글자 기억해 둬. 셋째 줄이 제일 이상해."
+      next: greet
+    after_heart_family:
+      text: "태엽을 베른 아줌마네 줬다며. 나 같으면 뜯어봤을 텐데. …아니야, 잘했어. 뜯어보는 건 나 같은 사람이나 좋아하지."
+      next: greet
+    after_heart_broken:
+      text: "깨뜨렸다고? 소리 났어? 어떤 소리? 높았어, 낮았어? …괜찮아, 화난 거 아니야. 그냥 그 소리를 못 들은 게 아까워서."
+      next: greet
     first:
       text: "잠깐, 잠깐. 움직이지 마. …열일곱, 열여덟. 됐다. 방금 저 거미 다리 톱니가 열여덟 개야. 지난주엔 열여섯이었는데."
       next: greet
@@ -381,8 +445,20 @@ bori:
   npc: bori
   start:
     - {if: {not_met: bori}, node: first}
+    - {if: {flag: {key: quest.side.witch_book, value: 1}}, node: after_book_mine}
+    - {if: {flag: {key: quest.side.witch_book, value: 2}}, node: after_book_pio}
+    - {if: {flag: {key: quest.side.witch_book, value: 3}}, node: after_book_burned}
     - greet
   nodes:
+    after_book_mine:
+      text: "마녀 장부대로 재고사리를 구워 봤어. 독은 빠지는디 맛도 빠지네. 약은 원래 맛없는 거여. 그렇게 생각하기로 했어."
+      next: greet
+    after_book_pio:
+      text: "피오 총각이 편지를 보냈어. 장부 고맙다고, 근디 내 베낀 본이 더 읽기 쉽다고. 워메, 그 총각 말을 참 예쁘게 하네."
+      next: greet
+    after_book_burned:
+      text: "장부 태운 재를 늪에 뿌렸어. 늪이 사흘 동안 조용하더라. 두꺼비도 안 울고. 그게 좋은 건지는 모르겄어."
+      next: greet
     first:
       text: "워메, 사람이네. 이 늪에 사람 발 들인 거 보름 만이여. 거그 서 있지 말고 이리 와. 그 풀은 독초여."
       next: greet
@@ -414,8 +490,16 @@ gren:
   npc: gren
   start:
     - {if: {not_met: gren}, node: first}
+    - {if: {flag: {key: quest.side.three_names, value: 1}}, node: after_names_counting}
+    - {if: {flag: {key: quest.side.three_names, value: 2}}, node: after_names_rest}
     - greet
   nodes:
+    after_names_counting:
+      text: "왔어? 네 차례야. …아흔여덟, 아흔아홉. 자, 이어서 세. 키트는 아직 떨어지는 중이야. 우리가 같이 세 주면 조금 덜 외롭겠지."
+      next: greet
+    after_names_rest:
+      text: "요즘은 안 세. 셈을 안 하니까 손이 심심해. 그래서 돌을 던지지는 않고 그냥 쥐고 있어. 이것도 나쁘지 않아."
+      next: greet
     first:
       text: "…아흔여덟, 아흔아홉. 들렸어? 안 들렸지. 방금 돌 던졌어. 아직 떨어지는 중이야. 사흘째."
       next: greet
@@ -479,8 +563,16 @@ seel:
   npc: seel
   start:
     - {if: {not_met: seel}, node: first}
+    - {if: {flag: {key: quest.side.crown_shard, value: 2}}, node: after_shard_returned}
+    - {if: {flag: {key: quest.side.crown_shard, value: 1}}, node: after_shard_sold}
     - greet
   nodes:
+    after_shard_returned:
+      text: "돌려받은 조각은 비석 앞에 두었습니다. 마흔한 번 옆에요. 기록하십시오. …저는 기록하다가 손이 떨려서 그만두었습니다."
+      next: greet
+    after_shard_sold:
+      text: "루포가 항구에서 종고리 조각을 흔들고 다닌다는 보고가 있습니다. 기사단 물건입니다. 당신 탓은 아닙니다. 기록에는 남깁니다."
+      next: greet
     first:
       text: "종지기 기사단 마지막 상륙대, 세엘입니다. 여기까지 올라온 공명자는 다섯 번째입니다. 기록하십시오. 저는 기록했습니다."
       next: greet

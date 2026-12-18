@@ -43,7 +43,70 @@
 지역을 넘어 같은 몸이 겹치는 곳: **zombie(5지역), skeleton(4), spider(3), wolf(3), iron_golem(2 + 월드 보스), evoker(3), vindicator(2), phantom(3), goat(2), slime(2), silverfish(3), hoglin/zoglin(들판·심연 멧돼지)**.
 몬스터별 공격 방식·능력은 각 YAML 의 `attack`·`abilities` 그대로이며 몸체 계획은 그것을 바꾸지 않는다(리그의 `attack` 프레임이 능력 시전에 반응할 뿐).
 
-@@PROOF@@
+## 2. 기법 검증 (26.4 실제 클라이언트)
+
+시제품: RESONA 플러그인 없이 바닐라 Paper 26.4 + 일회용 플러그인 `MobProto`(리그 추종·비용 측정) + 시험용 팩(현재 `resona-pack.zip` + 시험 에셋 3개:
+`resona:proto_full` 사람형 전면 덮개, `resona:proto_wolf` 늑대 몸 층 — 둘 다 검증용 임시 그림이며 저장소 팩에는 넣지 않았다).
+개인 서버 사본(포트 25571)을 공유 잠금 아래에서 돌렸다. 결과·스크립트·소스: `resourcepack/build/screens/polish/mobs/proto/`(1차 `01_…`–`12_…`, 2차 `run2_…` 접두)(`src/` 에 `MobProto.java`,
+`mkpack.py`, 스크립트 생성기 2개). 1280×720, GUI 2, 정오.
+
+### 2.1 판정 요약
+| 기법 | 판정 | 증거 |
+|---|---|---|
+| (a) 장비 에셋 층으로 사람형 몸 전체 덮기 | **된다** — zombie · husk · drowned · skeleton · stray · bogged · piglin_brute · zombie_villager. 불투명 층이면 바닐라 몸이 전혀 안 보인다. `wings` 층은 망토로 그려진다. **약탈자 계열·마녀·주민·벡스·알레이·구리 골렘은 그리지 않는다** | `01_a1`(오른쪽 4: 전면 덮개, 왼쪽 2: 망토 층), `03_a3`(뒤 — 망토), `02_a2`(16블록), `04_b1`(약탈자 계열에 같은 덮개 — 안 보임) |
+| (a′) 몸을 숨긴 사람형 + 층 | **된다** — `setInvisible`/투명화 몹도 장비 층·머리 아이템·손 아이템을 그린다 → 바닐라 몸 0, 층만 남는 몸 | `01_a1` 투명 좀비(층 + 모자만), 투명 해골(망토 층 + 미늘창) |
+| (b) 머리 슬롯 3D 아이템 모델 | **된다** — 사람형 전부 + vindicator · evoker · pillager · illusioner · villager · copper_golem(머리 층 있음). **witch · vex · allay 는 안 된다**(마녀는 바닐라 모자 그대로) | `01_a1`(stray·bogged·piglin_brute·zombie_villager 모자), `04_b1` |
+| (c) 손 모델(주·보조) | **된다** — zombie(양손), skeleton(활), piglin_brute(도끼), pillager(평상시에도 듦), witch(코 앞), villager·copper_golem(팔짱 속), vex, allay. vindicator·evoker·illusioner 는 공격·시전 중에만 그린다 | `05_c1`, `04_b1` |
+| (d) 디스플레이 리그(승객 ItemDisplay) | **된다** — 바닥 몸을 따라 움직이고 몸 방향으로 돈다(변환 회전), 걸음 프레임 교대. 비용 §2.5 | `08_d1`–`11_d4`, `12_d5`(100기), `run2_04_f1`·`run2_05_f2`(고친 높이: 거미 머리 투구·개구리 등 등불·바닥 딱정벌레가 제자리) |
+| (e) 크기 속성 `minecraft:scale` | **된다** — 장비 층·손 모델·늑대 층이 몸과 함께 커진다(0.7 / 1.0 / 1.5 / 2.2) | `05_c1`, `06_c2`(16블록), `07_w1`(1.6 늑대) |
+| (W) 늑대 몸 층 `wolf_body` | **된다** — 길들이지 않은 늑대도 그린다. 운반체는 `wolf_armor` 가 아니어도 된다(종이 + `equippable{slot:body}`) | `07_w1`(오른쪽부터 맨몸 · wolf_armor · 종이 운반체 · 1.6배) |
+
+26.4 클라이언트의 장비 층 종류(`EquipmentClientInfo$LayerType`): `humanoid`, `humanoid_baby`, `humanoid_leggings`, `wings`, `wolf_body`, `horse_body`, `llama_body`,
+`happy_ghast_body`, `nautilus_body`, 안장 9종. 우리 명단에 쓸 수 있는 것은 `humanoid`·`humanoid_leggings`·`wings`·`wolf_body` 뿐이다.
+렌더러별 층(클라이언트 jar 의 클래스 참조로 확인): 장비 층 = `HumanoidMobRenderer`(zombie·husk·drowned·skeleton 계열·piglin 계열·zombie_villager·giant)·
+`ArmorStandRenderer`, 머리 층 = 그 위 + `IllagerRenderer`·`VillagerRenderer`·`WanderingTraderRenderer`·`CopperGolemRenderer`, 망토(`wings`) = `HumanoidMobRenderer`·
+`ArmorStandRenderer`, 늑대 층 = `WolfRenderer`.
+
+### 2.2 (a) 장비 에셋 층 — 형식
+- 팩: `assets/resona/equipment/<id>.json` = `{"layers": {"humanoid": [{"texture": "resona:<id>"}], "humanoid_leggings": [{"texture": "resona:<id>"}], "wings": [{"texture": "resona:<id>"}]}}`,
+  텍스처 `assets/resona/textures/entity/equipment/<층>/<id>.png` 64×32(바닐라 갑옷 UV — 머리 (0,0) 8³, 몸 (16,16) 8×12×4, 팔 (40,16) 4×12×4, 다리 (0,16) 4×12×4; `wings` 는 겉날개 UV).
+- 저장소: `resourcepack/equipment/*.yml` 의 `equipment: <id>: {humanoid: {sprite: equipment/<id>}, humanoid_leggings: {sprite: …}, wings: {sprite: …}}`
+  (빌드 `tools/pack/rpack/items.py: build_equipment`, 플레이어 갑옷 28벌과 같은 길).
+- 아이템: 운반체 + `minecraft:equippable {slot: "chest"|"legs"|"feet", asset_id: "resona:<id>"}`. Paper: `Equippable.equippable(EquipmentSlot.CHEST).assetId(Key.key("resona", id)).build()`.
+  검증 명령: `summon zombie … {equipment:{chest:{id:"minecraft:iron_chestplate",components:{"minecraft:equippable":{slot:"chest",asset_id:"resona:proto_full"}}}}}`.
+- **손 끝 면을 칠할 것**: 플레이어 갑옷 텍스처는 팔 아랫면(손)을 비워 둬서 좀비에게 입히면 초록 손이 보인다(`05_c1`). 몬스터 껍질은 팔·다리 아랫면(장갑·신발 밑)을 칠한다 — 전면 덮개(`01_a1`)는 손까지 가려졌다.
+- **좀비 팔 자세**: 좀비 계열은 팔을 늘 앞으로 뻗어 손 무기가 위로 선다(`05_c1`). 무기를 쥔 사람(도적·기사·처형인)은 piglin_brute·skeleton 몸이 자연스럽다(무기 쥐는 자세 피드백 — `docs/feedback/weapons_hold.md`).
+  좀비는 비틀거리는 망자·허수아비처럼 팔을 뻗는 게 어울리는 몬스터에만.
+- 머리 층(`humanoid` 의 머리 부분)은 8×8×8 상자를 1:1 로 덮는다 — 실루엣이 바뀌지 않으므로 머리는 3D 모델(§2.3)로 한다.
+
+### 2.3 (b) 3D 머리 · (c) 손 — 형식
+- 머리: 머리 슬롯 아무 운반체(종이) + `minecraft:item_model "resona:<model>"`. 모델 JSON 의 `display.head` 변환으로 머리에 앉는다(`npc_hats.py` 의 모자들이 그대로 맞았다).
+  머리는 몸과 따로 돈다(몬스터가 고개를 돌리면 모자·투구가 함께 돈다).
+- 한 슬롯에 둘 중 하나만: `equippable` 에 `asset_id` 가 있으면 장비 층으로 그리고 3D 모델은 안 그린다. 3D 머리는 `asset_id` 없이(플레이어 투구와 같은 방식 — `ItemStacks`).
+- 손: 운반체 + `item_model`(기존 `resona:mob/*` 와 같은 문법, `display.thirdperson_righthand/lefthand`).
+
+### 2.4 (d) 디스플레이 리그 — 형식
+- 기반: 콘텐츠 몬스터 그대로(AI·히트박스·능력 유지). R 은 `setInvisible(true)`, P 는 보이는 채로.
+- 부품: `ItemDisplay`(종이 + `item_model`), 변환 `NONE`, 빌보드 `FIXED`, 엔티티 회전 0, `view_range` 1.0(64블록), 기반에 `addPassenger`.
+- 방향: 승객 디스플레이의 자기 회전은 탈것을 따라가지 않는다(`MountController` 주석과 같은 결과). 변환이 방향을 맡는다 —
+  `translation = rotY(−bodyYaw)·(x, 0, z) + (0, y − attach, 0)`, `left_rotation = axisAngle(−bodyYaw, Y)`, `scale = s`, 보간 2틱(회전)·4틱(걸음), 지연 0.
+  기반 `getBodyYaw()` 가 1.5° 넘게 바뀌었거나 걸음 프레임이 넘어갈 때만 보낸다.
+- 모델 공간: 코스메틱 모델과 같다(발 y = 0, −Z 를 봄, x 8 중심, 16 = 1블록). `NONE` 은 모델 중심 (8,8,8) 을 엔티티 원점에 두므로 발을 땅에 두려면 중심 높이 `y = 0.5·s`.
+- 승객 높이 `attach`: 탈것 종류·크기마다 다르다 — 실측 zombie 2.0125(키 1.95), frog×2.2 0.825(키 1.1), spider×1.3 0.9945(키 1.17), spider 0.765(키 0.9), phantom 0.3375(키 0.5). 표로 박지 말고 **실행 중에 잰다**: `attach = display.getY() − base.getY()`. 단 디스플레이가 탈것 위에서 한 번 이상 틱한 뒤(나이 ≥ 3틱)에만 맞다 — 생성 틱에 재면 0 이 나와 덧붙이는 부품(개구리 등불·거미 모자)이 공중에 뜬다(1차 시험 `08_d1`–`11_d4` 의 뜬 부품이 이것, 2차 `run2_04_f1` 에서 고침). 첫 3틱은 부품을 보이지 않게(scale 0) 두고 잰 뒤 켠다.
+- 걸음: 기반이 0.02블록/틱 넘게 움직이면 4틱마다 프레임 아이템 교대(`_a`/`_b`), 몸 위아래 0.04.
+- 피격: 보이는 바닥 몸(P — 거미·개구리)은 바닐라 빨간 피격 색이 그대로 든다. 숨긴 바닥(R — 딱정벌레)은 **아무 표시도 없다**(`run2_06_f3`, `run2_07_f4`). 시험한 10틱 빨간 발광 테두리는 스크린샷이 0.53초 뒤에 찍혀 이미 꺼져 있었다 — **미검증**. 배치 1 은 피격 시 부품을 `_hurt` 빨간 프레임으로 4틱 바꾸는 방식을 넣고 실제 클라이언트에서 확인한다(발광 테두리는 보조).
+- 비행형: phantom 바닥 위 부품은 바닥을 따라 넓게 돌고 기울기(`left_rotation` 에 pitch 추가)가 먹는다 — 다만 시험 화면에는 `run2_10_g3` 가장자리에만 작게 잡혔다. 동작은 확인, 가독성(16블록 실루엣)은 배치 1 이 고정 카메라로 다시 찍는다.
+- 사람형 + 부품(P): 보이는 사람형 위에 상자+등불 짐을 얹으면 몸 방향을 따라 등에 붙어 돈다(`run2_02_e2` 옆, `run2_03_e3` 뒤). 3D 털모자(머리 슬롯, §2.3)도 좀비에 그대로 맞는다(`run2_01_e1`). 화면에서는 작게 잡혔다 — 크기는 브리프 기준으로 키운다.
+
+### 2.5 리그 비용 (측정, Paper 26.4, 4 vCPU, 시뮬레이션 거리 4)
+| 상황 | 리그 작업 시간 | 부품·틱당 | 변환 갱신/틱(= 시청자당 메타데이터 패킷) | 서버 MSPT(거미 AI 포함 전체) |
+|---|---|---|---|---|
+| 리그 4기 · 부품 5, 거의 정지 | 11 µs/틱 | — | 0 | 4.9 |
+| 리그 4기 · 부품 5, 배회 | 152 µs/틱(첫 생성 창 포함) | — | 1.0 | 2.7 |
+| 리그 100기 · 부품 400, AI 켬(배회) — 생성 직후 10초 | 309 µs/틱 | 0.86 µs | 38.4 | 5.9 |
+| 같은 것 — 안정 후 10초 ×2 | **100–116 µs/틱** | **0.25–0.29 µs** | 38.5–41.2 | 4.4–4.8 |
+결론: 서버 비용은 무시할 수준(100기 400부품에 0.1 ms/틱 ≈ 틱 예산 50 ms 의 0.2%). 실제 비용은 시청자당 패킷 — 움직이는 리그 100기 ≈ 40 패킷/틱.
+지역당 동시에 깨어 있는 몬스터는 수십 단위이므로 여유가 크다. 정지한 리그는 패킷을 보내지 않는다(변경 없을 때 건너뜀).
 
 ## 3. 공통 외형 규칙
 

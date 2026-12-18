@@ -1,0 +1,45 @@
+# Mob bodies batch 1 (docs/modules/mob_bodies.md §5.1-5.2): 3D rig parts, 3D heads and new hand models.
+# Written by tools/pack/art/mob_bodies_1.py: edit there. Every face has tintindex 0 and the tint below, so the rig can
+# turn a hidden-base body red while it is hurt (custom_model_data colour; default white = untinted).
+items:
+  mob_body/rusted_logger_bark:            # rusted logger: iron-bark growth with a broken branch on the right shoulder
+    type: model
+    model: mob_body/rusted_logger_bark
+    textures: {"0": {png: item/mob_body/rusted_logger_bark.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem:            # rust golem: hunched iron-oak trunk, lopped branches, root arms, amber chest bulb
+    type: model
+    model: mob_body/rust_golem
+    textures: {"0": {png: item/mob_body/rust_golem.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem_a:            # rust golem: hunched iron-oak trunk, lopped branches, root arms, amber chest bulb
+    type: model
+    model: mob_body/rust_golem_a
+    textures: {"0": {png: item/mob_body/rust_golem.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem_b:            # rust golem: hunched iron-oak trunk, lopped branches, root arms, amber chest bulb
+    type: model
+    model: mob_body/rust_golem_b
+    textures: {"0": {png: item/mob_body/rust_golem.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem_atk:            # rust golem: hunched iron-oak trunk, lopped branches, root arms, amber chest bulb
+    type: model
+    model: mob_body/rust_golem_atk
+    textures: {"0": {png: item/mob_body/rust_golem.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/old_ram_fleece:            # old ram: thick cream curly fleece over back and shoulders
+    type: model
+    model: mob_body/old_ram_fleece
+    textures: {"0": {png: item/mob_body/old_ram_fleece.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/old_ram_horns:            # old ram: big curled ivory horns, cracked left horn with a tiny bell chime
+    type: model
+    model: mob_body/old_ram_horns
+    textures: {"0": {png: item/mob_body/old_ram_horns.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rusted_logger_head:            # rusted logger head: plaid earflap cap, half face iron bark, amber eye
+    type: model
+    model: mob_body/rusted_logger_head
+    textures: {"0": {png: item/mob_body/rusted_logger_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob/rust_felling_axe: {type: handheld, texture: {sprite: item/mob/rust_felling_axe}}

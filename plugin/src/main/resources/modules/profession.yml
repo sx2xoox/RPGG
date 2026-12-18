@@ -8,7 +8,8 @@ gather:
   # 같은 플레이어의 연속 클릭을 무시하는 시간(ms).
   click-cooldown-ms: 250
   # 채집 1회 캐릭터 경험치 = 그 지역 레벨 일반 몬스터 경험치 × 이 값 (레벨 차이 보정 적용).
-  character-xp: 0.35
+  # 채집만으로도 만렙에 닿도록 1.0 (사냥의 약 1.8배 시간, docs/modules/diversity_activities.md §7).
+  character-xp: 1.0
   # 채집물 요구 레벨보다 높은 전문 레벨 1당 채집 시간 감소, 그 상한.
   level-speed: 0.01
   max-level-speed: 0.3
@@ -29,11 +30,13 @@ fishing:
   rods:
     oak_fishing_rod: 0.1
     steel_fishing_rod: 0.2
+    festival_fishing_rod: 0.25
   # 숙련 적용 전 입질 대기 시간(틱).
   wait-min-ticks: 100
   wait-max-ticks: 600
   # 물고기 1마리 캐릭터 경험치 = 지역 레벨 일반 몬스터 경험치 × 이 값.
-  character-xp: 0.35
+  # 낚시만으로도 만렙에 닿도록 1.6 (입질 대기가 길어 1마리당 더 준다, diversity_activities.md §7).
+  character-xp: 1.6
 
 craft:
   # 이 지역 유형 안의 제작대 블록에서만 제작 창이 열린다 (safe_town, field, dungeon_entry, pvp).
@@ -46,7 +49,8 @@ craft:
   queue-size: 5
   max-quantity: 50
   # 제작 1회 캐릭터 경험치 = 레시피 레벨 일반 몬스터 경험치 × 이 값.
-  character-xp: 0.2
+  # 재료 채집과 합쳐 제작 길로 만렙에 닿도록 0.5 (diversity_activities.md §7).
+  character-xp: 0.5
 
 mastery:
   # 이미 고른 숙련 효과를 바꾸는 골드 (구간별).

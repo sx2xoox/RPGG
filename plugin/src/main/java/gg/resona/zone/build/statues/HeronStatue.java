@@ -41,10 +41,10 @@ public final class HeronStatue implements SitePlanner {
     public static final int VERSION = 1;
 
     /** Bell: height from the lagoon bed, lip and shoulder radii, tilt of its axis (local u, w components). */
-    static final double BELL_H = 16.5, LIP = 8.6, SHOULDER = 6.0, CROWN = 3.6;
+    static final double BELL_H = 20, LIP = 8.4, SHOULDER = 6.3, CROWN = 3.8;
     static final double[] AXIS = unit(-0.12, 1, 0.09);
     /** Ring bands as fractions of the bell height. */
-    static final double[] BANDS = {0.07, 0.42, 0.72};
+    static final double[] BANDS = {0.4, 0.6, 0.79};
     /** Crack angles round the bell (radians from local u). */
     static final double[] CRACKS = {-1.15, -0.25, 0.9, 2.1, 3.0};
 
@@ -52,7 +52,7 @@ public final class HeronStatue implements SitePlanner {
     static final Mat[] RUIN = {Mat.of("DEEPSLATE_BRICKS"), Mat.of("POLISHED_BASALT", null, null, null), Mat.of("BASALT", null, null, null), Mat.of("COBBLED_DEEPSLATE")};
     static final Mat VERDIGRIS = Mat.of("WAXED_OXIDIZED_COPPER");
     static final Mat WEATHERED = Mat.of("WAXED_WEATHERED_COPPER");
-    static final Mat BAND = Mat.of("WAXED_OXIDIZED_CUT_COPPER");
+    static final Mat BAND = Mat.of("WAXED_WEATHERED_CUT_COPPER");
     static final Mat RIVET = Mat.of("WAXED_OXIDIZED_CHISELED_COPPER", null, null, null);
     static final Mat EMBER = Mat.of("MAGMA_BLOCK", null, null, null);
     static final Mat GLOW = Mat.of("SHROOMLIGHT", null, null, null);
@@ -95,7 +95,7 @@ public final class HeronStatue implements SitePlanner {
         ruins(s, f, h0, salt);
         heron(s, f, crown, salt);
         Skin skin = c -> pick(c, f, h0, crown, salt);
-        Voxelizer.Result vox = Voxelizer.voxelize(s, skin, plan, new Voxelizer.Options(2.2, Set.of("leg", "plume", "beak", "toe"), bed + 1));
+        Voxelizer.Result vox = Voxelizer.voxelize(s, skin, plan, new Voxelizer.Options(2.2, Set.of("leg", "plume", "beak", "toe"), bed + 1, true));
         details(plan, g, vox, f, h0, crown, salt);
         anchors(plan, g, f, crown);
         return plan;
@@ -105,12 +105,12 @@ public final class HeronStatue implements SitePlanner {
 
     static double radius(double h) {
         double t = h / BELL_H;
-        if (t < 0.72) {
-            double k = Math.max(0, Math.min(1, (t - 0.08) / 0.64));
-            k = k * k * (3 - 2 * k);
-            return LIP - (LIP - SHOULDER) * k + (t < 0.06 ? 0.5 : 0);   // the lip flares out a little
+        if (t < 0.76) {
+            // a near-straight cone from the lip to the shoulder, the lip flaring out a little
+            double k = Math.max(0, Math.min(1, (t - 0.05) / 0.71));
+            return LIP - (LIP - SHOULDER) * Math.pow(k, 1.3) + (t < 0.45 ? 0.35 * (0.45 - t) / 0.45 : 0);
         }
-        double q = (t - 0.72) / 0.28;
+        double q = (t - 0.76) / 0.24;
         return SHOULDER * Math.sqrt(Math.max(0, 1 - q * q * (1 - CROWN * CROWN / (SHOULDER * SHOULDER))));
     }
 
@@ -133,7 +133,7 @@ public final class HeronStatue implements SitePlanner {
         for (double b : BANDS) {
             double h = b * BELL_H;
             double[] c = {AXIS[0] * h, h0 + AXIS[1] * h, AXIS[2] * h};
-            add(s, f, "band", Forms.torus(c, AXIS, radius(h) + 0.15, 0.75), c[0] - m, c[1] - 2, c[2] - m, c[0] + m, c[1] + 2, c[2] + m, 0.4);
+            add(s, f, "band", Forms.torus(c, AXIS, radius(h) + 0.45, 0.9), c[0] - m, c[1] - 2, c[2] - m, c[0] + m, c[1] + 2, c[2] + m, 0.4);
         }
         // the hanging loop on the crown, half hidden under the heron's toes
         double[] top = {AXIS[0] * BELL_H, h0 + AXIS[1] * BELL_H, AXIS[2] * BELL_H};
@@ -147,7 +147,7 @@ public final class HeronStatue implements SitePlanner {
     /** Broken walls (one with an arch) and two cross-topped pillars in the water round the bell. */
     private static void ruins(Sculpture s, Frame f, double h0, long salt) {
         // {angle from u (deg), radius, length, top above the surface}
-        double[][] walls = {{105, 12.5, 7, 8.5}, {195, 13.0, 6, 5.0}, {-62, 12.0, 5, 3.0}, {255, 12.5, 4, 6.5}};
+        double[][] walls = {{150, 13.0, 7, 9.0}, {212, 12.5, 6, 5.5}, {268, 13.0, 4, 3.5}, {95, 13.5, 3.5, 3.0}};
         for (int i = 0; i < walls.length; i++) {
             double a = Math.toRadians(walls[i][0]), r = walls[i][1], len = walls[i][2], top = walls[i][3];
             double cu = Math.cos(a) * r, cw = Math.sin(a) * r;
@@ -168,11 +168,11 @@ public final class HeronStatue implements SitePlanner {
             }
         }
         // pillars with a cross on top
-        double[][] pillars = {{150, 11.5, 9.5}, {38, 13.5, 7.0}};
+        double[][] pillars = {{118, 14.0, 10.0}, {238, 14.0, 7.5}};
         for (double[] p : pillars) {
             double a = Math.toRadians(p[0]), r = p[1], h = p[2];
             double pu = Math.cos(a) * r, pw = Math.sin(a) * r;
-            add(s, f, "ruin", Sdfs.box(pu, (h0 + h) / 2, pw, 1.1, (h - h0) / 2, 1.1, 0.25), pu - 2, h0 - 1, pw - 2, pu + 2, h + 1, pw + 2, 0);
+            add(s, f, "ruin", Sdfs.box(pu, (h0 + h) / 2, pw, 0.8, (h - h0) / 2, 0.8, 0.2), pu - 2, h0 - 1, pw - 2, pu + 2, h + 1, pw + 2, 0);
             add(s, f, "ruin", Sdfs.box(pu, h + 1.6, pw, 0.5, 1.8, 0.5, 0.1), pu - 1, h - 1, pw - 1, pu + 1, h + 4, pw + 1, 0);
             add(s, f, "ruin", Sdfs.box(pu, h + 2.2, pw, 0.5, 0.5, 1.6, 0.1), pu - 1, h + 1, pw - 2.5, pu + 1, h + 3.5, pw + 2.5, 0);
         }
@@ -203,12 +203,12 @@ public final class HeronStatue implements SitePlanner {
         cap(s, f, "toe", foot, p(o, 3.4, 0.5, 0.3), 0.42);
         cap(s, f, "toe", foot, p(o, 2.8, 0.5, -2.8), 0.42);
         cap(s, f, "toe", foot, p(o, -1.4, 0.5, -0.7), 0.42);
-        cap(s, f, "leg", foot, knee, 0.55);
-        cap(s, f, "leg", knee, hip, 0.7);
+        cap(s, f, "leg", foot, knee, 0.72);
+        cap(s, f, "leg", knee, hip, 0.85);
         // the drawn-up leg, toes hanging
         double[] hip2 = p(o, -0.2, 9.4, 1.0), knee2 = p(o, 2.4, 7.2, 1.4), foot2 = p(o, 1.2, 5.0, 1.6);
-        cap(s, f, "leg", hip2, knee2, 0.55);
-        cap(s, f, "leg", knee2, foot2, 0.48);
+        cap(s, f, "leg", hip2, knee2, 0.7);
+        cap(s, f, "leg", knee2, foot2, 0.6);
         cap(s, f, "toe", foot2, p(o, 2.4, 3.6, 1.6), 0.36);
         cap(s, f, "toe", foot2, p(o, 1.1, 3.3, 2.3), 0.36);
         cap(s, f, "toe", foot2, p(o, 0.5, 3.6, 1.1), 0.36);
@@ -216,12 +216,12 @@ public final class HeronStatue implements SitePlanner {
         // body: a long tilted egg, tail back and down, breast forward and up
         double[] along = unit(-0.88, -0.47, 0);
         double[] bc = p(o, -0.8, 11.8, 0);
-        add(s, f, "body", Sdfs.lumps(Forms.ellipsoid(bc, along, 6.0, new double[]{0, 1, 0}, 3.3, 3.0), salt + 1, 0.35, 2.2),
+        add(s, f, "body", Sdfs.lumps(Forms.ellipsoid(bc, along, 6.6, new double[]{0, 1, 0}, 3.6, 3.2), salt + 1, 0.35, 2.2),
                 bc[0] - 7, bc[1] - 5, -4.5, bc[0] + 7, bc[1] + 5, 4.5, 0.8);
         // folded wings over the flanks and back
         for (int side = -1; side <= 1; side += 2) {
             double[] wc = p(o, -1.7, 12.2, side * 1.55);
-            add(s, f, "wing", Forms.ellipsoid(wc, along, 6.6, new double[]{0, 1, side * 0.25}, 3.0, 1.9),
+            add(s, f, "wing", Forms.ellipsoid(wc, along, 7.2, new double[]{0, 1, side * 0.25}, 3.2, 2.0),
                     wc[0] - 8, wc[1] - 5, wc[2] - 3, wc[0] + 8, wc[1] + 5, wc[2] + 3, 0.6);
         }
         // long drooping feather tips under the wings and at the tail: the drawing's curtain of hanging plumes
@@ -237,8 +237,8 @@ public final class HeronStatue implements SitePlanner {
         }
         double[] tail = add3(bc, along, 6.0);
         for (int k = -2; k <= 2; k++) {
-            double len = 5.5 + (2 - Math.abs(k)) * 1.2 + Rand.u(salt + 25, k + 2) * 1.0;
-            cap(s, f, "plume", tail, new double[]{tail[0] - 1.8, tail[1] - len, tail[2] + k * 0.7}, 0.42);
+            double len = 3.0 + (2 - Math.abs(k)) * 0.8 + Rand.u(salt + 25, k + 2) * 0.8;
+            cap(s, f, "plume", tail, new double[]{tail[0] - 2.4 - Math.abs(k) * 0.3, tail[1] - len, tail[2] + k * 1.1}, 0.42);
         }
 
         // S neck: forward from the breast, back over itself, forward again to the head
@@ -266,7 +266,7 @@ public final class HeronStatue implements SitePlanner {
                 q[i] += o[0];
                 q[i + 1] += o[1];
                 q[i + 2] += o[2];
-                radii[i / 3] = 0.55 - 0.25 * i / (double) q.length;
+                radii[i / 3] = 0.78 - 0.33 * i / (double) q.length;
             }
             add(s, f, "plume", Sdfs.tube(q, radii), o[0] - 9, o[1] + 21, -3, o[0] + 6, o[1] + 30, 3, 0.2);
         }
@@ -311,9 +311,9 @@ public final class HeronStatue implements SitePlanner {
                 double[] bp = bellPolar(l[0], l[1], l[2], h0);
                 double t = bp[0] / BELL_H;
                 // ember cracks: zigzag seams up from the lip on the bell body
-                if (c.part.equals("bell") && t < 0.62) {
+                if (c.part.equals("bell") && t > 0.2 && t < 0.76) {
                     for (int i = 0; i < CRACKS.length; i++) {
-                        double reach = 0.35 + 0.27 * Rand.u(salt + 70, i);
+                        double reach = 0.5 + 0.24 * Rand.u(salt + 70, i);
                         if (t > reach) continue;
                         double a = CRACKS[i] + 0.07 * Math.sin(bp[0] * 1.4 + i) + 0.04 * Math.signum(Math.sin(bp[0] * 2.3 + i * 2));
                         double off = Math.abs(Math.IEEEremainder(bp[2] - a, Math.PI * 2)) * bp[1];
@@ -327,7 +327,7 @@ public final class HeronStatue implements SitePlanner {
                     return BAND;
                 }
                 if (c.ny > 0.7 && t > 0.9) return light > 0.6 ? WEATHERED : VERDIGRIS;
-                return light + 0.25 * Rand.patch(salt + 61, c.x, c.y, c.z, 2.5) > 0.62 ? WEATHERED : VERDIGRIS;
+                return Rand.patch(salt + 61, c.x, c.y, c.z, 5.0) + 0.6 * (light - 0.5) > 0.45 ? WEATHERED : VERDIGRIS;
             }
             case "ruin" -> {
                 if (l[1] < 1.3 && l[1] > -0.5 && c.enclosure < 0.6) return Rand.u(salt + 62, c.x, c.y, c.z) < 0.5 ? Mat.of("MUD_BRICKS") : RUIN[0];

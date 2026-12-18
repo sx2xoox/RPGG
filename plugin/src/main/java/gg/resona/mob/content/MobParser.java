@@ -32,7 +32,8 @@ public final class MobParser implements ContentParser<MobDef> {
 
     private static final Map<String, EquipmentSlot> SLOTS = Map.of(
             "main_hand", EquipmentSlot.HAND, "off_hand", EquipmentSlot.OFF_HAND, "head", EquipmentSlot.HEAD,
-            "chest", EquipmentSlot.CHEST, "legs", EquipmentSlot.LEGS, "feet", EquipmentSlot.FEET);
+            "chest", EquipmentSlot.CHEST, "legs", EquipmentSlot.LEGS, "feet", EquipmentSlot.FEET,
+            "body", EquipmentSlot.BODY);
 
     private final Predicate<String> materialExists;
 
@@ -100,10 +101,14 @@ public final class MobParser implements ContentParser<MobDef> {
             for (String k : eq.getKeys(false)) {
                 EquipmentSlot slot = SLOTS.get(k.toLowerCase(Locale.ROOT));
                 if (slot == null) {
-                    ctx.error(eq, k, "unknown equipment slot (main_hand, off_hand, head, chest, legs, feet)");
+                    ctx.error(eq, k, "unknown equipment slot (main_hand, off_hand, head, chest, legs, feet, body)");
                     continue;
                 }
                 EquipSpec spec = equip(ctx, eq, k);
+                if (spec != null && spec.asset() != null && (slot == EquipmentSlot.HEAD || slot.isHand())) {
+                    ctx.error(eq.getConfigurationSection(k), "asset", "asset (worn layers) only on chest, legs, feet and body; heads use a 3D model");
+                    spec = new EquipSpec(spec.material(), spec.model(), spec.item(), spec.dye());
+                }
                 if (spec != null) equipment.put(slot, spec);
             }
         }
@@ -159,6 +164,7 @@ public final class MobParser implements ContentParser<MobDef> {
         boolean silent = ctx.bool(s, "silent", false);
         int clearance = (int) Fields.num(ctx, s, "clearance", Math.min(6, Math.max(1, Math.ceil(2 * scale))), 1, 8);
         List<String> tags = ctx.strings(s, "tags");
+        gg.resona.mob.body.BodySpec body = BodyParser.parse(ctx, s, type);
 
         if (type != null && rank.ordinal() >= MobRank.BOSS.ordinal() && !nameplate) {
             ctx.warn(s, "nameplate", "bosses normally show a nameplate");
@@ -166,7 +172,7 @@ public final class MobParser implements ContentParser<MobDef> {
         return new MobDef(id, name, type == null ? EntityType.ZOMBIE : type, level, rank, hp, damage, defense, speed, scale,
                 aggro, leash, kbResist, attack, attackElement, attackRange, attackInterval, attackModel, resist, weakness,
                 equipment, abilities, boss, loot, xp, gold, codex, color, icon, lore, mount, passengers, ambient, hurt, death,
-                spawnParticles, aura, affixCount, affixes, nameplate, baby, size, silent, clearance, tags);
+                spawnParticles, aura, affixCount, affixes, nameplate, baby, size, silent, clearance, tags, body);
     }
 
     private static EntityType entityType(ContentContext ctx, ConfigurationSection s) {
@@ -204,6 +210,15 @@ public final class MobParser implements ContentParser<MobDef> {
         String item = Fields.lowerId(c.getString("item"));
         String model = Fields.lowerId(c.getString("model"));
         String material = Fields.lowerId(c.getString("material"));
+        String asset = Fields.lowerId(c.getString("asset"));
+        if (asset != null && !asset.matches("[a-z0-9_]+")) {
+            ctx.error(c, "asset", "invalid equipment asset id '" + asset + "' ([a-z0-9_])");
+            asset = null;
+        }
+        if (asset != null && item != null) {
+            ctx.error(c, "asset", "asset needs a material carrier, not an item");
+            asset = null;
+        }
         if (item != null && (model != null || material != null)) {
             ctx.error(c, "item", "use either item or material/model");
             return null;
@@ -232,7 +247,7 @@ public final class MobParser implements ContentParser<MobDef> {
                 dye = -1;
             }
         }
-        return new EquipSpec(material, model, item, dye);
+        return new EquipSpec(material, model, item, dye, asset);
     }
 
     private static LootSpec loot(ContentContext ctx, ConfigurationSection s, MobRank rank) {

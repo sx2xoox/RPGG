@@ -160,6 +160,7 @@ public final class MobListener implements Listener {
                 engine.brain.engage(t, by);
             }
             if (t.health() > 0) {
+                if (r.amount() > 0) engine.bodies.hurt(t);
                 if (now - t.lastHurtSoundTick >= 8 && r.amount() > 0) {
                     t.lastHurtSoundTick = now;
                     engine.sound(t, t.def.hurt(), false, t.entity.getLocation());
@@ -171,6 +172,7 @@ public final class MobListener implements Listener {
         ActiveMob a = attacker instanceof ActiveMob am ? am : null;
         if (a != null && r.request().target() != null && r.request().target().isPlayer()) {
             a.lastDealtTick = now;
+            engine.bodies.attack(a);
             engine.affixes.onDealt(a, r);
         }
     }
@@ -185,6 +187,7 @@ public final class MobListener implements Listener {
         if (m == null || engine.projectiles.isLaunching()) return;
         boolean plain = pr instanceof AbstractArrow || pr instanceof Snowball || pr instanceof Trident;
         if (!m.vanillaAttack || !plain || m.evading) e.setCancelled(true);
+        else engine.bodies.attack(m);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -280,7 +283,7 @@ public final class MobListener implements Listener {
 
     /** Removes tagged mobs and plates that no longer belong to a live registry entry (crash leftovers). */
     public int clean(Entity en) {
-        if (Nameplates.isPlate(en)) {
+        if (Nameplates.isPlate(en) || gg.resona.mob.body.BodyRigs.isPart(en)) {
             Entity vehicle = en.getVehicle();
             if (vehicle == null || mob(vehicle) == null) {
                 en.remove();

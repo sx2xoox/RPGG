@@ -15,5 +15,10 @@ public final class DeepPlanners {
     public static void register(Consumer<SitePlanner> add) {
         add.accept(new HangingVillage());
         add.accept(new PriestsStair());
+        add.accept(new TheClapper());
+        add.accept(new ChainsideStair());
+        add.accept(new EdgeOfQuiet());
+        add.accept(new EntrancedMine());
+        add.accept(new DeepRiftScar());
     }
 }

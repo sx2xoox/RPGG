@@ -129,6 +129,16 @@ nuri:
         - text: "요즘 무슨 의뢰가 많아?"
           goto: rumor
         - text: "<c:muted>다음에.</c:muted>"
+    arena:
+      text: "네, 신청서는 제가 받아요. 이반 교관님이 서류를 싫어하셔서요. 대진은 교관님이 짜요. 비슷한 사람끼리 붙여 줘요."
+      next: arena2
+    arena2:
+      text: "장비 차이는 거기서 지워요. 죽지도 않고요. 쓰러지면 끝날 때까지 구경해요. 같은 사람하고만 계속 붙으면 보상이 줄어요. 그런 꼼수 쓰는 분들 꼭 있어요."
+      choices:
+        - text: "신청할게."
+          actions: [{open: arena_desk}]
+        - text: "<c:muted>다음에.</c:muted>"
+          goto: greet
     board:
       text: "의뢰는 여기 붙은 거 고르시면 되고요, 증표 바꾸는 건 옆 창구 세라인 언니가 해요. 증표 위조는 바로 티 나요."
       choices:
@@ -137,6 +147,35 @@ nuri:
         - text: "증표 바꿀게."
           tooltip: ["<c:muted>의뢰 증표로 보급품 · 보석 · 장비 교환</c:muted>"]
           actions: [{open: shop, id: quartermaster}]
+        - text: "다른 일감은 없어?"
+          tooltip: ["<c:muted>장인 의뢰 · 투기장 신청</c:muted>"]
+          goto: other
+        - text: "<c:muted>됐어.</c:muted>"
+          goto: greet
+    other:
+      text: "칼 안 쓰는 일이요? 있죠. 장인 의뢰는 저 나무 게시판에 붙고, 투기장 신청서도 제가 받아요. 둘 다 제 일은 아닌데 다 저한테 와요."
+      choices:
+        - text: "장인 의뢰는 뭐야?"
+          tooltip: ["<c:muted>요리 · 제작 · 채집 · 낚시 일감, 보상은 장인 인장</c:muted>"]
+          goto: artisan
+        - text: "투기장 신청할래."
+          if: {level: 10}
+          locked: true
+          tooltip: ["<c:muted>원하는 사람끼리만 겨루는 1대1 · 2대2 대전</c:muted>"]
+          goto: arena
+        - text: "<c:muted>됐어.</c:muted>"
+          goto: greet
+    artisan:
+      text: "마을 사람들이 직접 써 붙이는 일감이에요. 생선 몇 마리, 수프 몇 그릇, 그런 거요. 글씨가 다 제각각이에요. 마사 아주머니 건 반이 그림이고요."
+      next: artisan2
+    artisan2:
+      text: "끝내면 장인 인장 줘요. 인장은 저한테 가져오면 낚싯대나 주문서로 바꿔 드려요. 매일 자정에 새로 붙으니까 밀리면 아까워요."
+      choices:
+        - text: "게시판 볼게."
+          actions: [{open: commission_board}]
+        - text: "인장 바꿀게."
+          tooltip: ["<c:muted>장인 인장으로 낚싯대 · 주문서 · 원석 교환</c:muted>"]
+          actions: [{open: shop, id: artisan_seals}]
         - text: "<c:muted>됐어.</c:muted>"
           goto: greet
     rumor:

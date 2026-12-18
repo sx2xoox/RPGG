@@ -31,6 +31,7 @@ final class Modules {
                 new gg.resona.progression.ProgressionModule(),
                 new gg.resona.adventure.AdventureModule(),
                 new gg.resona.cosmetic.CosmeticModule(),
+                new gg.resona.activity.ActivityModule(),
                 new gg.resona.tutorial.TutorialModule(),
                 new gg.resona.ui.MainMenuModule(),
                 new gg.resona.admin.AdminModule()

@@ -355,6 +355,39 @@ hessas_brood:
   description:
     - 뿌리 아치 아래 웅덩이에서 거품이 끊이지 않는다. 가운데 진흙 둔덕의 알은 밤에 초록으로 빛난다.
 
+# 매달린 마을·종추(RPG 대륙 월드 전용, docs/WORLD.md §3.7, §24). 공허 심연 전체 모양은 아직 링(§11.1).
+hanging_village:
+  name: 매달린 마을
+  subtitle: 충돌구 벽 선반, 비계와 쇠사슬로 붙든 광부 마을
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [-100, -930]
+    radius: 38
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 선반 끝 난간마다 영혼 랜턴이 쇠사슬에 매달려 흔들린다. 바닥에서 올려다보면 벽에 별이 박힌 것 같다고들 한다.
+
+the_clapper:
+  name: 종추
+  subtitle: 심연 한가운데 거꾸로 박힌 시원의 종의 추
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [150, -1180]
+    radius: 40
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 추가 떨어질 때 바닥이 갈라졌다. 금 간 틈에서는 아직 보랏빛이 새어 나오고, 사슬은 하늘섬까지 늘어져 있다.
+
 ashen_mire:
   name: 잿빛 늪
   subtitle: 타버린 종소리가 가라앉은 늪

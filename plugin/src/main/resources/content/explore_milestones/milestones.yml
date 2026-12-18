@@ -1,0 +1,98 @@
+# RESONA 탐험 보상. 형식: docs/modules/diversity_activities.md §4
+# kind: pois(그 지역 명소, 숨은 명소 포함) / zones(밟아 본 지역 수) / lore(모은 전승 수). count 0 = 전부.
+# 경험치·골드·인장은 캐릭터마다(명소 보상은 그 지역 최소 레벨 기준, 내 레벨 + 5까지).
+# 칭호와 xp_bonus(계정 경험치 보너스, 모두 합쳐 최대 +8%)는 계정에 한 번만.
+
+harbor_corners:
+  name: "<c:text>항구 구석구석"
+  kind: pois
+  region: lumen_harbor
+  rewards: {xp: 20, gold: 40, seals: 3}
+  order: 1
+fields_all:
+  name: "<c:text>들판 명소 전부"
+  kind: pois
+  region: whispering_fields
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 120, seals: 6, titles: [act_x_fields]}
+  order: 10
+rustwood_all:
+  name: "<c:text>녹슨 숲 명소 전부"
+  kind: pois
+  region: rustwood
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 220, seals: 6, titles: [act_x_rustwood]}
+  order: 11
+dunes_all:
+  name: "<c:text>유리 사구 명소 전부"
+  kind: pois
+  region: glass_dunes
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 360, seals: 7, titles: [act_x_dunes]}
+  order: 12
+tundra_all:
+  name: "<c:text>침묵의 설원 명소 전부"
+  kind: pois
+  region: hushed_tundra
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 520, seals: 7, titles: [act_x_tundra]}
+  order: 13
+mire_all:
+  name: "<c:text>잿빛 늪 명소 전부"
+  kind: pois
+  region: ashen_mire
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 700, seals: 8, titles: [act_x_mire]}
+  order: 14
+deep_all:
+  name: "<c:text>공허 심연 명소 전부"
+  kind: pois
+  region: hollow_deep
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 900, seals: 8, titles: [act_x_deep]}
+  order: 15
+belfry_all:
+  name: "<c:text>무너진 종탑 명소 전부"
+  kind: pois
+  region: fallen_belfry
+  xp_bonus: 0.01
+  rewards: {xp: 40, gold: 1200, seals: 9, titles: [act_x_belfry]}
+  order: 16
+zones_5:
+  name: "<c:text>다섯 지역 밟기"
+  kind: zones
+  count: 5
+  rewards: {xp: 25, gold: 100, seals: 4}
+  order: 30
+zones_10:
+  name: "<c:text>열 지역 밟기"
+  kind: zones
+  count: 10
+  xp_bonus: 0.005
+  rewards: {xp: 35, gold: 400, seals: 6}
+  order: 31
+zones_16:
+  name: "<c:text>지도 빈칸 지우기"
+  kind: zones
+  count: 16
+  xp_bonus: 0.005
+  rewards: {xp: 50, gold: 900, seals: 10, titles: [act_x_wanderer]}
+  order: 32
+lore_10:
+  name: "<c:text>전승 열 편"
+  kind: lore
+  count: 10
+  rewards: {xp: 25, gold: 150, seals: 4}
+  order: 40
+lore_25:
+  name: "<c:text>전승 스물다섯 편"
+  kind: lore
+  count: 25
+  rewards: {xp: 40, gold: 500, seals: 7}
+  order: 41
+lore_40:
+  name: "<c:text>전승 마흔 편"
+  kind: lore
+  count: 40
+  rewards: {xp: 55, gold: 1000, seals: 10, titles: [act_x_storyteller]}
+  order: 42

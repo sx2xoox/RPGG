@@ -1,0 +1,731 @@
+# RESONA 의뢰 게시판 — 하루 의뢰. 형식: docs/modules/diversity_activities.md §3
+# 캐릭터마다 하루 3장(서로 다른 직업이 나오도록) 뽑는다. levels = 이 의뢰가 보이는 그 직업 레벨 구간.
+# 의뢰가 게시판에 붙은 뒤에 한 일만 센다. 다 채우면 바로 보상(경험치는 내 레벨 일반 몬스터 마리 수).
+# 제작 의뢰에서 걸작이 하나라도 나오면 보상 × 1.5.
+
+# ── 요리 ─────────────────────────────────────────────
+cook_mackerel_lunch:
+  name: "<c:text>부두 점심 고등어"
+  kind: craft
+  profession: cooking
+  keys: [cook_grilled_mackerel]
+  count: 4
+  levels: [1, 18]
+  requester: "<c:accent>마사</c:accent> · 식료품상"
+  text:
+    - 하역꾼들이 점심을 또 건너뛰었어유. 얼굴 보면 다 알아.
+    - 고등어 구이 네 마리만 해다 줘유. 소금은 조금만.
+  rewards: {xp: 26, gold: [30, 50], seals: 3}
+cook_crucian_for_mill:
+  name: "<c:text>방앗간 붕어찜"
+  kind: craft
+  profession: cooking
+  keys: [cook_steamed_crucian]
+  count: 3
+  levels: [4, 20]
+  requester: "<c:accent>고드</c:accent> · 방앗간 주인"
+  text:
+    - 어휴, 물레 고치느라 사흘째 빵 쪼가리만 먹었다.
+    - 붕어찜 세 그릇. 뼈 많은 건 싫다.
+  rewards: {xp: 26, gold: [30, 50], seals: 3}
+cook_catfish_for_crew:
+  name: "<c:text>벌목꾼 메기 매운탕"
+  kind: craft
+  profession: cooking
+  keys: [cook_catfish_stew]
+  count: 4
+  levels: [10, 30]
+  requester: "<c:accent>도르카</c:accent> · 벌목장 반장"
+  text:
+    - 아들이 일 끝나고 뜨신 국물 찾는다 카이.
+    - 메기 매운탕 넉 냄비. 맵게. 안 매우면 돌려보낸다.
+  rewards: {xp: 28, gold: [60, 90], seals: 3, reputation: {wildbloom: 10}}
+cook_skewers_caravan:
+  name: "<c:text>상단 꼬치 도시락"
+  kind: craft
+  profession: cooking
+  keys: [cook_carp_skewer, cook_fried_gudgeon]
+  count: 6
+  levels: [22, 42]
+  requester: "<c:accent>이브라</c:accent> · 상회 측량사"
+  text:
+    - 측량조 여섯 명, 사흘 길. 하루 한 끼는 따뜻한 걸로.
+    - 잉어 꼬치든 모래무지 튀김이든 상관없어요. 개수만 맞춰 주세요.
+  rewards: {xp: 30, gold: [110, 150], seals: 4, reputation: {glass_consortium: 12}}
+cook_smelt_for_bellcamp:
+  name: "<c:text>야영지 빙어 튀김"
+  kind: craft
+  profession: cooking
+  keys: [cook_fried_smelt, cook_lenok_soup]
+  count: 5
+  levels: [35, 55]
+  requester: "<c:accent>세엘</c:accent> · 종지기 기사"
+  text:
+    - 야간 보초 다섯. 몸이 식으면 종 줄을 못 당깁니다.
+    - 빙어 튀김이나 열목어국. 기록해 두겠습니다.
+  rewards: {xp: 30, gold: [160, 220], seals: 4, reputation: {bellwardens: 12}}
+cook_eel_for_ferry:
+  name: "<c:text>나루 장어 구이"
+  kind: craft
+  profession: cooking
+  keys: [cook_glazed_eel, cook_snakehead_broth]
+  count: 4
+  levels: [48, 68]
+  requester: "<c:accent>모르</c:accent> · 늪 뱃사공"
+  text:
+    - 노 젓다 보면 배가 고프지. 죽은 사람도 배는 고프더라고. 농담이야.
+    - 장어 구이든 가물치 탕이든 넷. 살아서 갖다주면 뱃삯 깎아 주고.
+  rewards: {xp: 32, gold: [220, 300], seals: 5}
+cook_cavefish_miners:
+  name: "<c:text>광부 훈제 동굴고기"
+  kind: craft
+  profession: cooking
+  keys: [cook_smoked_cavefish, cook_lamprey_hotpot]
+  count: 4
+  levels: [60, 80]
+  requester: "<c:accent>그렌</c:accent> · 늙은 광부"
+  text:
+    - 하나, 둘, 셋, 넷. 아래로 내려가는 놈들 숫자다.
+    - 훈제든 전골이든 한 사람에 하나씩. 들렸어?
+  rewards: {xp: 32, gold: [280, 360], seals: 5}
+cook_belfry_trout:
+  name: "<c:text>종탑 송어 구이"
+  kind: craft
+  profession: cooking
+  keys: [cook_grilled_trout, cook_braised_masu]
+  count: 4
+  levels: [72, 100]
+  requester: "<c:accent>루포</c:accent> · 파편 밀수꾼"
+  text:
+    - 값부터 말할게. 넉넉히 줄게. 대신 누가 시켰는지는 묻지 마.
+    - 송어 구이나 송어 조림 넷. 내가 말한 거 아니다.
+  rewards: {xp: 34, gold: [360, 460], seals: 5}
+
+# ── 연금술 ───────────────────────────────────────────
+alch_potions_for_pio:
+  name: "<c:text>쓴맛 덜한 회복약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_health_potion_fields]
+  count: 5
+  levels: [1, 16]
+  requester: "<c:accent>피오</c:accent> · 물약상"
+  text:
+    - 스승님 회복약은 효과는 좋은데 손님들이 반은 뱉어요.
+    - 들판 회복약 다섯 병, 비교해 보고 싶어서요. 맛 기록도 남겨 주시면 더 좋고요.
+  rewards: {xp: 26, gold: [30, 50], seals: 3}
+alch_mana_rustwood:
+  name: "<c:text>태엽공 기력약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_mana_potion_rustwood, alch_health_potion_rustwood]
+  count: 4
+  levels: [10, 28]
+  requester: "<c:accent>피핀</c:accent> · 태엽공"
+  text:
+    - 거미 태엽을 세다가 밤을 새웠는데, 아, 그 얘기는 길어.
+    - 녹슨 숲 물약 넷. 기력약이면 더 좋고.
+  rewards: {xp: 28, gold: [60, 90], seals: 3}
+alch_dunes_potions:
+  name: "<c:text>사구 길잡이 물약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_health_potion_dunes, alch_mana_potion_dunes]
+  count: 5
+  levels: [22, 40]
+  requester: "<c:accent>탈리</c:accent> · 사막 길잡이"
+  text:
+    - 손님들은 꼭 물 챙기라면 물약만 챙겨. 뭐, 그것도 맞긴 해.
+    - 사구 물약 다섯 병. 내 이름 대면 상회에서 반값이라고? 아니, 그건 거짓말이야.
+  rewards: {xp: 30, gold: [110, 150], seals: 4, reputation: {glass_consortium: 10}}
+alch_tundra_potions:
+  name: "<c:text>설원 보급 물약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_health_potion_tundra, alch_mana_potion_tundra]
+  count: 5
+  levels: [35, 52]
+  requester: "<c:accent>이수</c:accent> · 기사단 척후병"
+  text:
+    - 척후조 보급 요청입니다. 회복약, 기력약 합쳐 다섯.
+    - 얼지 않게 품에 넣어 오십시오.
+  rewards: {xp: 30, gold: [160, 220], seals: 4, reputation: {bellwardens: 10}}
+alch_mire_antidote:
+  name: "<c:text>늪 약초꾼 물약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_health_potion_mire, alch_mana_potion_mire]
+  count: 4
+  levels: [48, 66]
+  requester: "<c:accent>보리</c:accent> · 약초꾼"
+  text:
+    - 워메, 두꺼비 독 만지다가 손이 퉁퉁 부었당가.
+    - 늪 물약 넷만 맹글어 줘. 쓴 건 내가 참을랑게.
+  rewards: {xp: 32, gold: [220, 300], seals: 5, reputation: {wildbloom: 12}}
+alch_protection_scrolls:
+  name: "<c:text>보호 주문서"
+  kind: craft
+  profession: alchemy
+  keys: [alch_scroll_protection]
+  count: 2
+  levels: [50, 75]
+  requester: "<c:accent>오르반</c:accent> · 대장장이"
+  text:
+    - 강화하다 날린 칼이 이번 달만 셋이야.
+    - 보호 주문서 둘. 그 이상은 안 써.
+  rewards: {xp: 32, gold: [260, 340], seals: 5}
+alch_deep_potions:
+  name: "<c:text>심연 행렬 물약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_health_potion_deep, alch_mana_potion_deep]
+  count: 4
+  levels: [60, 82]
+  requester: "<c:accent>에델</c:accent> · 교단 이탈자"
+  text:
+    - 소리 안 나게 마실 수 있는 걸로요. 병 부딪치는 소리도 싫어서요.
+    - 심연 물약 넷. 천으로 싸서 주세요.
+  rewards: {xp: 32, gold: [280, 360], seals: 5}
+alch_belfry_potions:
+  name: "<c:text>종탑 순찰 물약"
+  kind: craft
+  profession: alchemy
+  keys: [alch_health_potion_belfry, alch_mana_potion_belfry, alch_health_potion_resonant, alch_mana_potion_resonant]
+  count: 4
+  levels: [72, 100]
+  requester: "<c:accent>세엘</c:accent> · 종지기 기사"
+  text:
+    - 무덤 순찰 넷. 한 사람에 한 병.
+    - 종탑 물약이면 됩니다. 더 좋은 거면 더 좋고.
+  rewards: {xp: 34, gold: [360, 460], seals: 5, reputation: {bellwardens: 14}}
+
+# ── 대장 기술 ─────────────────────────────────────────
+smith_copper_bars:
+  name: "<c:text>구리 주괴 묶음"
+  kind: craft
+  profession: smithing
+  keys: [smith_copper_ingot]
+  count: 6
+  levels: [1, 14]
+  requester: "<c:accent>오르반</c:accent> · 대장장이"
+  text:
+    - 제자 연습용. 여섯 개.
+    - 기포 있는 건 녹여서 다시 해.
+  rewards: {xp: 24, gold: [30, 50], seals: 3}
+smith_field_gear:
+  name: "<c:text>들판 경비대 장비"
+  kind: craft
+  profession: smithing
+  keys: [smith_helmet_fields, smith_boots_fields, smith_legs_fields, smith_chest_fields]
+  count: 2
+  min_quality: 2
+  levels: [3, 20]
+  requester: "<c:accent>에미</c:accent> · 방어구상"
+  text:
+    - 들판 경비대 새내기들이 끈 풀린 장화로 다녀요. 보기만 해도 속이 터져요.
+    - 들판 방어구 아무거나 둘, 대신 견고함 이상으로요. 치수는 대충 맞으면 제가 손볼게요.
+  rewards: {xp: 28, gold: [50, 80], seals: 4}
+smith_iron_for_mill:
+  name: "<c:text>물레 굴대 연철"
+  kind: craft
+  profession: smithing
+  keys: [smith_wrought_iron_ingot]
+  count: 5
+  levels: [10, 28]
+  requester: "<c:accent>고드</c:accent> · 방앗간 주인"
+  text:
+    - 굴대가 또 휘었다. 끼익, 끼익. 소리만 들어도 이가 시려.
+    - 연철 다섯 개. 브란 놈만 아니었어도 이 고생은 안 했지.
+  rewards: {xp: 28, gold: [60, 90], seals: 3}
+smith_dune_blades:
+  name: "<c:text>상단 호위 무기"
+  kind: craft
+  profession: smithing
+  keys: [smith_weapon_primary_dunes, smith_weapon_secondary_dunes]
+  count: 2
+  min_quality: 2
+  levels: [22, 40]
+  requester: "<c:accent>카심</c:accent> · 채찍 조련사"
+  text:
+    - 호위 자리 하나 따냈다. 근데 애들 무기가 엉망이야.
+    - 사구 무기 둘. 견고함 밑으로는 받지도 않는다.
+  rewards: {xp: 30, gold: [120, 160], seals: 5, reputation: {glass_consortium: 10}}
+smith_silver_for_bells:
+  name: "<c:text>종 수리용 은"
+  kind: craft
+  profession: smithing
+  keys: [smith_silver_ingot]
+  count: 5
+  levels: [35, 52]
+  requester: "<c:accent>세엘</c:accent> · 종지기 기사"
+  text:
+    - 금 간 종 셋. 은을 덧대야 소리가 돌아옵니다.
+    - 은 주괴 다섯. 기록하십시오.
+  rewards: {xp: 30, gold: [160, 220], seals: 4, reputation: {bellwardens: 12}}
+smith_mire_oarlocks:
+  name: "<c:text>나룻배 강철 노걸이"
+  kind: craft
+  profession: smithing
+  keys: [smith_steel_ingot]
+  count: 4
+  levels: [48, 66]
+  requester: "<c:accent>모르</c:accent> · 늪 뱃사공"
+  text:
+    - 새 노를 달려면 노걸이부터 바꿔야 한다더라. 그래서 강철.
+    - 넷이면 돼. 뱃삯은 살아 돌아오면 반값, 알지?
+  rewards: {xp: 32, gold: [220, 300], seals: 5}
+smith_black_iron:
+  name: "<c:text>갱도 버팀쇠"
+  kind: craft
+  profession: smithing
+  keys: [smith_black_iron_ingot]
+  count: 5
+  levels: [60, 80]
+  requester: "<c:accent>그렌</c:accent> · 늙은 광부"
+  text:
+    - 버팀목이 썩었어. 셋은 벌써 내려앉았고.
+    - 흑철 다섯. 하나라도 모자라면 위에서 돌이 셀 거다.
+  rewards: {xp: 32, gold: [280, 360], seals: 5}
+smith_bell_metal:
+  name: "<c:text>종동 주괴"
+  kind: craft
+  profession: smithing
+  keys: [smith_bell_metal_ingot, smith_meteoric_iron_ingot]
+  count: 4
+  levels: [72, 100]
+  requester: "<c:accent>오르반</c:accent> · 대장장이"
+  text:
+    - 종동이든 운철이든. 넷.
+    - 내 망치 소리 알아듣는 놈이면 더 말 안 해도 알 거다.
+  rewards: {xp: 34, gold: [360, 460], seals: 5}
+
+# ── 보석 세공 ─────────────────────────────────────────
+jewel_fields_rings:
+  name: "<c:text>잔칫날 반지"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_ring_fields, jewel_amulet_fields]
+  count: 2
+  levels: [3, 20]
+  requester: "<c:accent>하늬</c:accent> · 춤선생"
+  text:
+    - 들판 축제가 열리면 춤추는 애들 손가락에 반지 하나씩은 끼워 주고 싶어서요.
+    - 반지든 목걸이든 둘. 박자 맞춰 빛나면 좋겠어요.
+  rewards: {xp: 28, gold: [50, 80], seals: 4}
+jewel_rustwood_amulets:
+  name: "<c:text>톱니골 부적"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_ring_rustwood, jewel_amulet_rustwood]
+  count: 2
+  levels: [12, 30]
+  requester: "<c:accent>토비</c:accent> · 짐마차꾼"
+  text:
+    - 들판 노선 마부들한테 하나씩 돌리려고. 부적 하나에 사고가 반으로 준다잖아. 누가? 내가.
+    - 녹슨 숲 장신구 둘. 싸게.
+  rewards: {xp: 28, gold: [70, 100], seals: 4}
+jewel_dunes_rings:
+  name: "<c:text>혼수 반지"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_ring_dunes, jewel_amulet_dunes]
+  count: 2
+  min_quality: 2
+  levels: [24, 42]
+  requester: "<c:accent>라힘</c:accent> · 거래소 관리인"
+  text:
+    - 딸 혼수에 반지 하나는 있어야지. 에이, 둘이면 더 좋고.
+    - 사구 장신구 둘, 견고함 이상. 값은 내가 잘 쳐줄게. 정말이야.
+  rewards: {xp: 30, gold: [130, 170], seals: 5}
+jewel_tundra:
+  name: "<c:text>설원 서약 목걸이"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_ring_tundra, jewel_amulet_tundra]
+  count: 2
+  levels: [37, 55]
+  requester: "<c:accent>노르만</c:accent> · 퇴역 부채잡이"
+  text:
+    - 의장대에선 서약할 때 목걸이를 걸었지. 지금 애들은 모르겠지만.
+    - 설원 장신구 둘. 자네 솜씨를 보고 싶네.
+  rewards: {xp: 30, gold: [170, 230], seals: 5, reputation: {bellwardens: 10}}
+jewel_deep_charms:
+  name: "<c:text>소리 없는 부적"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_ring_mire, jewel_amulet_mire, jewel_ring_deep, jewel_amulet_deep]
+  count: 2
+  levels: [50, 78]
+  requester: "<c:accent>에델</c:accent> · 교단 이탈자"
+  text:
+    - 교단에 있을 땐 부적이 쇳소리를 막아 준다고 배웠어요. 거짓말이었죠. 그래도 걸고 있으면 마음이 좀…
+    - 늪이나 심연 장신구 둘.
+  rewards: {xp: 32, gold: [240, 320], seals: 5}
+jewel_belfry:
+  name: "<c:text>종지기 인장 반지"
+  kind: craft
+  profession: jewelcrafting
+  keys: [jewel_ring_belfry, jewel_amulet_belfry, jewel_ring_resonant, jewel_amulet_resonant]
+  count: 2
+  min_quality: 3
+  levels: [74, 100]
+  requester: "<c:accent>세엘</c:accent> · 종지기 기사"
+  text:
+    - 기사단 인장을 새길 반지 둘. 정교함 이상.
+    - 무덤 앞에서 서약할 때 쓸 것입니다.
+  rewards: {xp: 34, gold: [380, 480], seals: 6, reputation: {bellwardens: 14}}
+
+# ── 채광 ─────────────────────────────────────────────
+mine_copper_starter:
+  name: "<c:text>구리 광석 한 자루"
+  kind: gather
+  profession: mining
+  keys: [mine_copper_ore]
+  count: 10
+  levels: [1, 14]
+  requester: "<c:accent>오르반</c:accent> · 대장장이"
+  text:
+    - 구리 열. 자루째 갖다 놔.
+  rewards: {xp: 24, gold: [30, 50], seals: 3}
+mine_iron_rustwood:
+  name: "<c:text>녹슨 숲 철광석"
+  kind: gather
+  profession: mining
+  keys: [mine_iron_ore]
+  count: 10
+  levels: [10, 28]
+  requester: "<c:accent>피핀</c:accent> · 태엽공"
+  text:
+    - 태엽 스프링은 철 성분이 고르게 섞여야 해. 그러니까 같은 광맥에서 캔 걸로 열 개.
+    - 어디서 캤는지 물어보면 대답할 수 있게, 아, 아니야. 그냥 열 개.
+  rewards: {xp: 26, gold: [60, 90], seals: 3}
+mine_gold_dunes:
+  name: "<c:text>사구 금광석"
+  kind: gather
+  profession: mining
+  keys: [mine_gold_ore]
+  count: 10
+  levels: [22, 40]
+  requester: "<c:accent>라힘</c:accent> · 거래소 관리인"
+  text:
+    - 금값이 올랐어. 지금 사 두면, 에이, 몰라도 돼.
+    - 금광석 열. 스무 개면 더 좋고. 아니 열.
+  rewards: {xp: 28, gold: [110, 150], seals: 4}
+mine_silver_tundra:
+  name: "<c:text>설원 은광석"
+  kind: gather
+  profession: mining
+  keys: [mine_silver_ore]
+  count: 10
+  levels: [35, 52]
+  requester: "<c:accent>노르만</c:accent> · 퇴역 부채잡이"
+  text:
+    - 부챗살 끝에 은을 박으면 소리가 맑지. 자네도 들어 보면 알 걸세.
+    - 은광석 열 개면 넉넉하네.
+  rewards: {xp: 28, gold: [160, 220], seals: 4}
+mine_bog_iron:
+  name: "<c:text>늪 쇠"
+  kind: gather
+  profession: mining
+  keys: [mine_bog_iron_ore]
+  count: 10
+  levels: [48, 66]
+  requester: "<c:accent>모르</c:accent> · 늪 뱃사공"
+  text:
+    - 물 밑 쇠는 녹이 안 슨다는 말이 있어. 믿든 말든.
+    - 늪 쇠 열. 배 바닥에 덧댈 거야.
+  rewards: {xp: 30, gold: [220, 300], seals: 5}
+mine_black_iron_deep:
+  name: "<c:text>심연 흑철 광석"
+  kind: gather
+  profession: mining
+  keys: [mine_black_iron_ore]
+  count: 10
+  levels: [60, 80]
+  requester: "<c:accent>그렌</c:accent> · 늙은 광부"
+  text:
+    - 돌 하나 던져 봐. 몇 번 튀나 세. 다섯 번 넘으면 거기 흑철 있다.
+    - 열 개. 하나, 둘… 아, 같이 세자고.
+  rewards: {xp: 30, gold: [280, 360], seals: 5}
+mine_belfry_ore:
+  name: "<c:text>종탑 잔해 금속"
+  kind: gather
+  profession: mining
+  keys: [mine_bell_metal_lump, mine_meteoric_iron]
+  count: 10
+  levels: [72, 100]
+  requester: "<c:accent>루포</c:accent> · 파편 밀수꾼"
+  text:
+    - 종동 덩어리나 운철. 열 개. 값은 섭섭지 않게.
+    - 기사단 눈에 띄지 말고. 내가 말한 거 아니다.
+  rewards: {xp: 32, gold: [360, 460], seals: 5}
+
+# ── 벌목 ─────────────────────────────────────────────
+wood_young_logs:
+  name: "<c:text>울타리 풋나무"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_young_log]
+  count: 10
+  levels: [1, 14]
+  requester: "<c:accent>포포</c:accent> · 목동 아이"
+  text:
+    - 울타리가 또 부서졌어! 솜이가 또 나가면 어떡해.
+    - 나무 열 개만. 엄마한텐 내가 했다고 할 거야.
+  rewards: {xp: 24, gold: [20, 40], seals: 3}
+wood_rust_logs:
+  name: "<c:text>벌목장 녹물 든 통나무"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_rust_stained_log]
+  count: 10
+  levels: [10, 28]
+  requester: "<c:accent>도르카</c:accent> · 벌목장 반장"
+  text:
+    - 벌목장 다시 열라 카믄 쌓아 둔 나무부터 있어야 된다 카이.
+    - 녹물 든 거 열. 쇳소리 나는 나무는 빼라.
+  rewards: {xp: 26, gold: [60, 90], seals: 3, reputation: {wildbloom: 10}}
+wood_dry_logs:
+  name: "<c:text>사구 마른 나무"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_dry_log]
+  count: 10
+  levels: [22, 40]
+  requester: "<c:accent>탈리</c:accent> · 사막 길잡이"
+  text:
+    - 밤엔 사막도 추워. 모르는 사람 많더라.
+    - 마른 나무 열. 불쏘시개로 쓸 거야.
+  rewards: {xp: 28, gold: [110, 150], seals: 4}
+wood_frozen_logs:
+  name: "<c:text>야영지 장작"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_frozen_log]
+  count: 10
+  levels: [35, 52]
+  requester: "<c:accent>이수</c:accent> · 기사단 척후병"
+  text:
+    - 야영지 장작이 이틀 치 남았습니다.
+    - 언 나무 열 개. 바로 태우진 못해도 쌓아 두면 마릅니다.
+  rewards: {xp: 28, gold: [160, 220], seals: 4, reputation: {bellwardens: 10}}
+wood_bog_logs:
+  name: "<c:text>새 노 깎을 늪나무"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_bog_log]
+  count: 10
+  levels: [48, 66]
+  requester: "<c:accent>모르</c:accent> · 늪 뱃사공"
+  text:
+    - 새 노를 달 거야. 진짜로. 이번엔 진짜.
+    - 늪나무 열. 굽은 건 빼고.
+  rewards: {xp: 30, gold: [220, 300], seals: 5}
+wood_dark_logs:
+  name: "<c:text>심연 검은 나무"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_dark_log]
+  count: 10
+  levels: [60, 80]
+  requester: "<c:accent>그렌</c:accent> · 늙은 광부"
+  text:
+    - 버팀목 다시 세운다. 검은 나무가 습기에 강하거든.
+    - 열 개. 들렸어? 열.
+  rewards: {xp: 30, gold: [280, 360], seals: 5}
+wood_belfry_logs:
+  name: "<c:text>종대 받침 나무"
+  kind: gather
+  profession: woodcutting
+  keys: [wood_hard_log, wood_lightning_log]
+  count: 10
+  levels: [72, 100]
+  requester: "<c:accent>세엘</c:accent> · 종지기 기사"
+  text:
+    - 종대를 받칠 나무. 단단한 나무나 벼락 맞은 나무로 열.
+    - 무너진 종대를 다시 세우는 일입니다.
+  rewards: {xp: 32, gold: [360, 460], seals: 5, reputation: {bellwardens: 12}}
+
+# ── 약초 채집 ─────────────────────────────────────────
+herb_cornflowers:
+  name: "<c:text>순례길 수레국화"
+  kind: gather
+  profession: herbalism
+  keys: [herb_cornflower_herb]
+  count: 10
+  levels: [1, 14]
+  requester: "<c:accent>오나</c:accent> · 들꽃 순례자"
+  text:
+    - 선돌 앞에 꽃을 놓고 싶어요. 남풍이 불면… 음, 혹시 몰라서요.
+    - 수레국화 열 송이. 천천히 하셔도 돼요.
+  rewards: {xp: 24, gold: [20, 40], seals: 3, reputation: {wildbloom: 8}}
+herb_parasol:
+  name: "<c:text>양산버섯 바구니"
+  kind: gather
+  profession: herbalism
+  keys: [herb_parasol_mushroom]
+  count: 10
+  levels: [10, 28]
+  requester: "<c:accent>마사</c:accent> · 식료품상"
+  text:
+    - 양산버섯은 볶아도 맛있고 국에 넣어도 맛있어유.
+    - 열 개. 벌레 먹은 건 빼고유.
+  rewards: {xp: 26, gold: [60, 90], seals: 3}
+herb_cactus:
+  name: "<c:text>선인장 꽃 즙"
+  kind: gather
+  profession: herbalism
+  keys: [herb_cactus_bloom]
+  count: 10
+  levels: [22, 40]
+  requester: "<c:accent>피오</c:accent> · 물약상"
+  text:
+    - 선인장 꽃 즙을 섞으면 쓴맛이 좀 가셔요. 아직 가설이지만요.
+    - 열 송이. 가시는 제가 빼요.
+  rewards: {xp: 28, gold: [110, 150], seals: 4}
+herb_lily:
+  name: "<c:text>설원 은방울꽃"
+  kind: gather
+  profession: herbalism
+  keys: [herb_lily_of_valley]
+  count: 10
+  levels: [35, 52]
+  requester: "<c:accent>하늬</c:accent> · 춤선생"
+  text:
+    - 은방울꽃은 흔들면 소리가 날 것 같지 않아요? 안 나요. 알아요.
+    - 열 송이요. 무대 꾸밀 거예요.
+  rewards: {xp: 28, gold: [160, 220], seals: 4}
+herb_orchid:
+  name: "<c:text>늪 난초"
+  kind: gather
+  profession: herbalism
+  keys: [herb_marsh_orchid]
+  count: 10
+  levels: [48, 66]
+  requester: "<c:accent>보리</c:accent> · 약초꾼"
+  text:
+    - 늪 난초, 두꺼비풀, 쇠뜨기, 잿빛 이끼… 아이고, 난초만 열 개면 되제.
+    - 뿌리째 말고 꽃대만 꺾어 와. 내년에도 또 따야 하니께.
+  rewards: {xp: 30, gold: [220, 300], seals: 5, reputation: {wildbloom: 12}}
+herb_lantern:
+  name: "<c:text>등불버섯"
+  kind: gather
+  profession: herbalism
+  keys: [herb_lantern_mushroom]
+  count: 10
+  levels: [60, 80]
+  requester: "<c:accent>미라</c:accent> · 등대지기"
+  text:
+    - 등대 기름이 떨어질 때를 대비해서요. 등불버섯도 하룻밤은 버텨요.
+    - 열 개요. 우리 등대 불은 제 대에선 안 꺼져요.
+  rewards: {xp: 30, gold: [280, 360], seals: 5}
+herb_ginseng:
+  name: "<c:text>산삼 한 뿌리라도"
+  kind: gather
+  profession: herbalism
+  keys: [herb_windflower, herb_wild_ginseng]
+  count: 10
+  levels: [72, 100]
+  requester: "<c:accent>바오</c:accent> · 늙은 선원"
+  text:
+    - 내가 젊었을 때 산삼 한 뿌리로 폭풍을 이겼다니까. 정말이야.
+    - 바람꽃이든 산삼이든 열. 파이프 한 대 피우는 동안 갔다 와.
+  rewards: {xp: 32, gold: [360, 460], seals: 5}
+
+# ── 낚시 ─────────────────────────────────────────────
+fish_harbor_mackerel:
+  name: "<c:text>등 푸른 고등어"
+  kind: fish
+  profession: fishing
+  keys: [mackerel, horse_mackerel]
+  count: 5
+  levels: [1, 16]
+  requester: "<c:accent>에사</c:accent> · 낚시꾼"
+  text:
+    - …쉿. 지금 입질 왔어.
+    - …고등어든 전갱이든 다섯. 내 찌 옆에서 낚지 말고.
+  rewards: {xp: 24, gold: [30, 50], seals: 3}
+fish_big_crucian:
+  name: "<c:text>손바닥보다 큰 붕어"
+  kind: fish
+  profession: fishing
+  keys: [crucian_carp]
+  min_length: 24
+  count: 3
+  levels: [1, 20]
+  requester: "<c:accent>고드</c:accent> · 방앗간 주인"
+  text:
+    - 저수지 붕어가 손바닥보다 크면 그해 물레가 잘 돈다는 말이 있다. 내가 지어낸 거 아니다.
+    - 24cm 넘는 걸로 셋.
+  rewards: {xp: 28, gold: [40, 60], seals: 4}
+fish_catfish:
+  name: "<c:text>개울 메기"
+  kind: fish
+  profession: fishing
+  keys: [catfish, mandarin_fish]
+  count: 5
+  levels: [10, 28]
+  requester: "<c:accent>도르카</c:accent> · 벌목장 반장"
+  text:
+    - 매운탕 끓일 기다. 메기든 쏘가리든 다섯.
+  rewards: {xp: 26, gold: [60, 90], seals: 3}
+fish_big_carp:
+  name: "<c:text>유리 호수 대물 잉어"
+  kind: fish
+  profession: fishing
+  keys: [carp]
+  min_length: 75
+  count: 2
+  levels: [22, 45]
+  requester: "<c:accent>이브라</c:accent> · 상회 측량사"
+  text:
+    - 호수 수위 기록에 잉어 크기를 같이 적어 두거든요. 75cm 넘는 놈 둘.
+    - 숫자는 거짓말을 안 해요. 사람은 해도.
+  rewards: {xp: 30, gold: [120, 160], seals: 5, reputation: {glass_consortium: 10}}
+fish_smelt:
+  name: "<c:text>얼음 구멍 빙어"
+  kind: fish
+  profession: fishing
+  keys: [smelt, lenok]
+  count: 6
+  levels: [35, 52]
+  requester: "<c:accent>세엘</c:accent> · 종지기 기사"
+  text:
+    - 야영지 식량 보충. 빙어나 열목어 여섯.
+  rewards: {xp: 28, gold: [160, 220], seals: 4, reputation: {bellwardens: 10}}
+fish_eel:
+  name: "<c:text>늪 장어"
+  kind: fish
+  profession: fishing
+  keys: [eel, snakehead]
+  count: 5
+  levels: [48, 66]
+  requester: "<c:accent>모르</c:accent> · 늪 뱃사공"
+  text:
+    - 장어는 배 밑으로 다닌다. 노 젓다 걸린 적도 있어.
+    - 장어든 가물치든 다섯.
+  rewards: {xp: 30, gold: [220, 300], seals: 5}
+fish_cavefish:
+  name: "<c:text>눈먼 물고기"
+  kind: fish
+  profession: fishing
+  keys: [blind_cavefish, lamprey]
+  count: 5
+  levels: [60, 80]
+  requester: "<c:accent>에델</c:accent> · 교단 이탈자"
+  text:
+    - 눈먼 물고기는 소리로 길을 찾는대요. 우리랑 반대네요.
+    - 다섯 마리요. 산 채로면 더 좋아요. 조용히 들고 와 주세요.
+  rewards: {xp: 30, gold: [280, 360], seals: 5}
+fish_trout:
+  name: "<c:text>종탑 호수 송어"
+  kind: fish
+  profession: fishing
+  keys: [trout, masu_salmon]
+  count: 5
+  levels: [72, 100]
+  requester: "<c:accent>바오</c:accent> · 늙은 선원"
+  text:
+    - 송어 비늘이 안개 속에서 길을 알려 준다니까. 내가 젊었을 때 말이야.
+    - 다섯 마리. 아니 여섯. 아니 다섯.
+  rewards: {xp: 32, gold: [360, 460], seals: 5}

@@ -31,7 +31,8 @@ class ZoneContentTest {
     @Test
     void bundledContentHasNoIssues() {
         assertEquals(List.of(), c.issues.all().stream().map(Object::toString).toList());
-        assertEquals(18, c.zones.size());   // + lumen_lantern_point, reedpipe_village, cogvale, oasis_caravanserai, shattered_mirror_palace, bellwarden_camp, orvins_ice_throne (RPG world only)
+        assertEquals(22 + 1, c.zones.size());   // regions.yml + 1: arena.yml (activity module PvP arena, resona_instance_arena)
+          // + lumen_lantern_point, reedpipe_village, cogvale, oasis_caravanserai, shattered_mirror_palace, bellwarden_camp, orvins_ice_throne, ember_ferry, hessas_brood, hanging_village, the_clapper (RPG world only)
         assertEquals(15, c.waystones.size());
         assertTrue(c.pois.size() >= 18);
     }

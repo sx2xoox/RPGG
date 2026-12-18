@@ -138,7 +138,7 @@ wolf_pass:
 drowned_chapel:
   name: 가라앉은 예배당
   zone: ashen_mire
-  location: [-1360, -520]
+  location: [1450, -950]   # RPG world: (-1360, -520) — moves with the layout zone shapes (docs/WORLD.md §11.1, §23.3)
   radius: 14
   codex: lore_drowned_chapel
   discovery_xp: 13000
@@ -148,7 +148,7 @@ drowned_chapel:
 ash_heap:
   name: 잿더미 언덕
   zone: ashen_mire
-  location: [-1340, -1560]
+  location: [1850, -200]   # RPG world: (-1340, -1560) — moves with the layout zone shapes (docs/WORLD.md §11.1, §23.3)
   radius: 14
   discovery_xp: 13000
 
@@ -168,6 +168,33 @@ priests_stair:
   location: [-2250, -300]
   radius: 12
   discovery_xp: 21000
+
+entranced_mine:
+  name: 홀린 광부의 갱도
+  zone: hollow_deep
+  location: [2150, -700]   # RPG world: (410, -1080), the mine mouth in the east wall — moves with the layout zone shapes (docs/WORLD.md §11.1, §24)
+  radius: 12
+  discovery_xp: 21000
+  description:
+    - 입구 판자는 안에서 밖으로 뜯겨 있다. 갱도 안쪽에서 아직도 곡괭이 소리가 난다고 그렌은 말한다.
+
+lantern_moth:
+  name: 등불나방
+  zone: hollow_deep
+  location: [-1900, -1050]   # RPG world: (10, -1040), the moth on its tower on the crater floor (docs/WORLD.md §3.7, §24)
+  radius: 20
+  discovery_xp: 21000
+  description:
+    - 그렌은 나방 눈이 깜빡이는 걸 봤다고 한다. 에델은 그렌이 깜빡인 거라고 한다.
+
+the_clapper:
+  name: 종추
+  zone: hollow_deep
+  location: [-1550, -1550]   # RPG world: (150, -1180), the arena around the fallen clapper (docs/WORLD.md §3.7, §24)
+  radius: 24
+  discovery_xp: 21000
+  description:
+    - 추에 손을 대면 아주 낮은 소리가 뼈로 올라온다. 종이 아직 울리는 중인 것처럼.
 
 crown_debris:
   name: 종고리 파편

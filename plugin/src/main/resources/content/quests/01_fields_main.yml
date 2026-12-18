@@ -265,6 +265,10 @@ ch1_06_stones:
                   - "그래요. 그럼 돌 곁에 붙은 것들부터 떼어 줘요. 도깨비불이 긁힌 자리로 모여들어요. 상처에 파리 꼬이듯이."
                 flags: {quest.ch1.stones: 1}
                 reputation: {wildbloom: 40}
+                rewards:
+                  items:
+                    - song_grass:4
+                    - mana_potion_fields:2
               - label: 가루 값부터 묻는다
                 tooltip: "<c:muted>유리 상회 평판</c:muted>"
                 reply:
@@ -272,6 +276,9 @@ ch1_06_stones:
                   - "그럼 돌 곁 도깨비불이나 치워 줘요. 값은 그다음에 매기고요."
                 flags: {quest.ch1.stones: 2}
                 reputation: {glass_consortium: 40}
+                rewards:
+                  gold: 25
+                  gold_per_level: 2
     - id: wisps
       journal: 선돌의 긁힌 자리로 모여든 도깨비불을 쫓는다.
       objectives:
@@ -331,6 +338,33 @@ ch1_07_scarecrows:
           count: 2
           chance: 0.3
           text: 선돌 가루 자루 되찾기
+    # 갈림길: ch1_06 에서 돌을 지키겠다고 했으면 가루를 돌에 돌려주고, 값을 물었으면 고드 저울에 단다.
+    - id: return_dust
+      when: {flags: {quest.ch1.stones: 1}}
+      journal: 오나에게 되찾은 선돌 가루를 보여 준다. 돌을 지키겠다고 약속했으니 가루를 어디에 둘지는 오나가 정한다.
+      objectives:
+        - type: talk
+          npc: ona
+          text: 오나에게 가루 자루 보여 주기
+          marker: {npc: ona}
+          scene:
+            lines:
+              - "찾아왔네요. 두 자루나. …이거 봐요. 가루가 아직 떨려요. 손바닥에 올리면 간지러워요."
+              - "다시 붙일 수는 없어요. 긁힌 건 긁힌 거니까. 대신 돌 발치에 묻을래요. 북풍이 불면 같이 울라고."
+              - "브리타한테는 가루 얘기만 해요. 묻은 자리는 말하지 말고. 그 애는 착한데 입이 가벼워요."
+    - id: weigh_dust
+      when: {flags: {quest.ch1.stones: 2}}
+      journal: 되찾은 선돌 가루를 방앗간 고드의 저울에 달아 본다. 값을 먼저 물었으니 값부터 알아 둔다.
+      objectives:
+        - type: talk
+          npc: gord
+          text: 고드의 저울에 가루 달아 보기
+          marker: {npc: gord}
+          scene:
+            lines:
+              - "가루를 달아 달라고? 내 저울은 밀가루용이야. …어휴, 줘 봐. 두 자루에 한 근 반. 상회 값으로 치면 은화 마흔다섯이네."
+              - "근데 이거 봐. 저울 바늘이 가만히 안 있어. 가루가 떨려서 그래. 밀가루는 이런 짓 안 하는데."
+              - "팔든 말든 네 맘인데, 오나 할멈 앞에서는 이 얘기 꺼내지 마. 그 할멈은 화나면 바람 얘기를 세 시간 해."
   rewards:
     xp_share: 0.55
     gold: 35
@@ -406,6 +440,37 @@ ch1_09_bran:
     lines:
       - "끝났구먼. …고드한테는 내가 말할게. 니가 말하면 그 양반 투덜거릴 데가 없잖여."
       - "북쪽 길이 열렸어. 첫 마차는 내일 새벽에 떠나. 빵 두 판 싣고. 하나는 항구 미라한테, 하나는 니 거여."
+      - "근데 남은 졸개들이 신전 앞에 무릎 꿇고 있어. 열둘. 대개 이 근방 애들이여. 니가 잡았으니 니가 정혀."
+    choices:
+      - label: 마을 일꾼으로 쓴다
+        tooltip: "<c:muted>들꽃 순례단 평판 · 방앗간 수리</c:muted>"
+        reply:
+          - "그려. 고드 방앗간 물레부터 고치라 혀야겄네. 그 양반 투덜대겄지만 일손은 반길 거여."
+          - "도망가면 어쩌냐고? 갈 데가 없어서 도적 된 애들이여. 밥 주면 안 가."
+        flags: {quest.ch1.bran: 1}
+        reputation: {wildbloom: 40}
+        rewards:
+          items:
+            - health_potion_fields:4
+      - label: 기사단에 넘긴다
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "기사단은 설원에서 사람 보내려면 한 달은 걸릴 거여. 그동안 밥은 누가 멕여. …그려, 그래도 법대로 하는 게 맞지."
+          - "기사단 사람이 너한테 고맙다고 전해 달래. 편지로. 글씨가 칼로 쓴 것 같어."
+        flags: {quest.ch1.bran: 2}
+        reputation: {bellwardens: 40}
+        rewards:
+          xp_share: 0.15
+      - label: 상회에 몸값을 받는다
+        tooltip: "<c:muted>유리 상회 평판 · 들꽃 순례단 평판 하락</c:muted>"
+        reply:
+          - "상회가 사람 값을 쳐준다고? 마차 끄는 일꾼으로 쓴다더구먼. …니 돈이니 니 맘이여."
+          - "마을에선 이 얘기 안 할란다. 고드한테는 특히."
+        flags: {quest.ch1.bran: 3}
+        reputation: {glass_consortium: 40, wildbloom: -20}
+        rewards:
+          gold: 60
+          gold_per_level: 4
   stages:
     - id: camp
       journal: 길섶 신전 북쪽, 언덕 셋 너머 브란의 야영지로 가서 도적왕 브란을 쓰러뜨린다. 브란은 지역 우두머리다.

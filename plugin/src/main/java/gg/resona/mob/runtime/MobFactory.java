@@ -169,13 +169,33 @@ public final class MobFactory {
         if (e instanceof Wolf w) Bukkit.getMobGoals().removeGoal(w, VanillaGoal.WOLF_AVOID_ENTITY);
         EntityEquipment eq = e.getEquipment();
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (!slot.isHand() && !slot.isArmor()) continue;
+            if (!slot.isHand() && !slot.isArmor() && slot != EquipmentSlot.BODY) continue;
+            if (slot == EquipmentSlot.BODY && !e.canUseEquipmentSlot(slot)) continue;
             eq.setItem(slot, null, true);
             eq.setDropChance(slot, 0f);
         }
         for (Map.Entry<EquipmentSlot, EquipSpec> en : def.equipment().entrySet()) {
-            ItemStack item = item(en.getValue());
+            if (en.getKey() == EquipmentSlot.BODY && !e.canUseEquipmentSlot(en.getKey())) continue;
+            ItemStack item = item(en.getValue(), en.getKey());
             if (item != null) eq.setItem(en.getKey(), item, true);
+        }
+        body(e, def);
+    }
+
+    /** Vanilla body tweaks of an original body (docs/modules/mob_bodies.md §4.1), only when its rig will be drawn. */
+    private void body(Mob e, MobDef def) {
+        gg.resona.mob.body.BodySpec b = def.body();
+        if (b == null || b.parts().isEmpty() || !rt.models.has(b.parts().getFirst().model())) return;
+        if (e instanceof org.bukkit.entity.Goat g && !b.vanillaHorns()) {
+            g.setLeftHorn(false);
+            g.setRightHorn(false);
+        }
+        if (e instanceof org.bukkit.entity.Frog f && b.frogVariant() != null) {
+            f.setVariant(switch (b.frogVariant()) {
+                case "cold" -> org.bukkit.entity.Frog.Variant.COLD;
+                case "warm" -> org.bukkit.entity.Frog.Variant.WARM;
+                default -> org.bukkit.entity.Frog.Variant.TEMPERATE;
+            });
         }
     }
 
@@ -186,6 +206,27 @@ public final class MobFactory {
 
     /** Builds an equipment/projectile item: vanilla carrier, pack model if present, dye. */
     public ItemStack item(EquipSpec spec) {
+        return item(spec, null);
+    }
+
+    /**
+     * Builds an equipment item for {@code slot}: an {@code asset} spec is drawn with that equipment asset's worn
+     * layers (mob shell, wolf coat) while the asset is in the pack; otherwise the carrier's own look.
+     */
+    public ItemStack item(EquipSpec spec, EquipmentSlot slot) {
+        ItemStack stack = baseItem(spec);
+        if (stack == null || slot == null) return stack;
+        if (spec.asset() != null && rt.models.hasEquipment(spec.asset())) {
+            stack.setData(DataComponentTypes.EQUIPPABLE, io.papermc.paper.datacomponent.item.Equippable.equippable(slot)
+                    .assetId(Key.key("resona", spec.asset())).build());
+        } else if (slot == EquipmentSlot.HEAD && spec.model() != null && rt.models.has(spec.model())) {
+            // a 3D head model: drop the carrier's worn asset so the head layer draws the item model instead
+            stack.setData(DataComponentTypes.EQUIPPABLE, io.papermc.paper.datacomponent.item.Equippable.equippable(slot).build());
+        }
+        return stack;
+    }
+
+    private ItemStack baseItem(EquipSpec spec) {
         if (spec.item() != null) {
             try {
                 return rt.items.create(spec.item(), 1);

@@ -1,0 +1,81 @@
+package gg.resona.mob.body;
+
+import java.util.List;
+
+/**
+ * The original body of a mob ({@code body:} section of {@code content/mobs/*.yml}, docs/modules/mob_bodies.md §4):
+ * item-display parts riding the content mob. With {@code hideBase} the vanilla body is invisible and the parts are the
+ * whole body (rig R); without it the parts are accessories on the vanilla body (P). The parts never touch AI, hitbox
+ * or abilities.
+ *
+ * @param hideBase     make the base entity invisible (only when the main part's model is in the pack)
+ * @param shadow       shadow radius drawn by the main part, blocks at base scale 1 (invisible bodies cast none)
+ * @param plateLift    extra nameplate height, blocks at base scale 1 (tall horns, crowns)
+ * @param pitch        parts follow the base pitch too (flyers)
+ * @param squash       stretch on take-off and squash on landing (slimes)
+ * @param bob          float amplitude, blocks (hovering bodies)
+ * @param hurt         hurt feedback of the parts
+ * @param death        death animation of the parts
+ * @param vanillaHorns goats keep their own horns (false: horns removed, the parts carry new ones)
+ * @param frogVariant  fixed frog variant ({@code cold}, {@code temperate}, {@code warm}) or null
+ * @param parts        parts; the first is the main part (its model decides whether the rig is used at all)
+ */
+public record BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, boolean squash, double bob,
+                       Hurt hurt, Death death, boolean vanillaHorns, String frogVariant, List<Part> parts) {
+
+    public BodySpec {
+        parts = List.copyOf(parts);
+    }
+
+    /** Hurt feedback: TINT turns the parts red for a few ticks (item tint, like the vanilla hurt overlay). */
+    public enum Hurt { TINT, NONE }
+
+    /** TOPPLE tips the parts over sideways, FADE shrinks them away, NONE leaves them until the body is removed. */
+    public enum Death { TOPPLE, FADE, NONE }
+
+    /**
+     * One display part.
+     *
+     * @param model  item model id below {@code resona:} (rest pose)
+     * @param x      offset to the body's right, blocks at base scale 1
+     * @param y      height of the model centre above the ground, blocks at base scale 1
+     * @param z      offset forward, blocks at base scale 1
+     * @param scale  model scale (16 model units = 1 block at scale 1)
+     * @param walk   frames shown in turn every 4 ticks while the body moves (empty: rest model only)
+     * @param attack frame shown while the mob attacks or casts (null: no attack frame)
+     * @param spin   constant spin around the part's own vertical axis, degrees per second
+     * @param neck   head pivot (body space, blocks at base scale 1) the part turns around with the base's head yaw and
+     *               pitch (horns, crowns on a visible head), or null: the part follows the body only
+     */
+    public record Part(String model, double x, double y, double z, double scale, List<String> walk, String attack,
+                       double spin, Pivot neck) {
+        public Part {
+            walk = List.copyOf(walk);
+        }
+
+        public Part(String model, double x, double y, double z, double scale, List<String> walk, String attack,
+                    double spin) {
+            this(model, x, y, z, scale, walk, attack, spin, null);
+        }
+
+        /** Every model id this part can show. */
+        public List<String> models() {
+            java.util.List<String> out = new java.util.ArrayList<>();
+            out.add(model);
+            for (String w : walk) if (!out.contains(w)) out.add(w);
+            if (attack != null && !out.contains(attack)) out.add(attack);
+            return out;
+        }
+    }
+
+    /** A point in body space: right, height above the ground, forward (blocks at base scale 1). */
+    public record Pivot(double x, double y, double z) {
+    }
+
+    /** Every model id the body references. */
+    public List<String> models() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (Part p : parts) for (String m : p.models()) if (!out.contains(m)) out.add(m);
+        return out;
+    }
+}

@@ -1,0 +1,136 @@
+# RESONA 의뢰 게시판 — 주간 의뢰. 형식: docs/modules/diversity_activities.md §3
+# 캐릭터마다 한 주에 1장. 양이 많은 대신 보상이 크고 장인 인장을 많이 준다.
+
+weekly_harbor_feast:
+  name: "<c:primary>부두 잔칫상"
+  kind: craft
+  cadence: weekly
+  profession: cooking
+  keys: [cook_harbor_grill_platter, cook_mushroom_hotpot, cook_grilled_mackerel, cook_steamed_crucian, cook_catfish_stew]
+  count: 15
+  levels: [1, 40]
+  requester: "<c:accent>마사</c:accent> · 식료품상"
+  text:
+    - 이번 주말에 등대 불 붙인 지 백 년 되는 날이래유. 미라가 그러더라고.
+    - 항구 사람들 다 먹일 거니께 열다섯 접시. 뭐든 따뜻한 걸로유.
+  rewards: {xp: 140, gold: [300, 400], seals: 18}
+weekly_far_kitchen:
+  name: "<c:primary>먼 길 보급 식량"
+  kind: craft
+  cadence: weekly
+  profession: cooking
+  keys: [cook_glazed_eel, cook_snakehead_broth, cook_smoked_cavefish, cook_lamprey_hotpot, cook_grilled_trout, cook_braised_masu,
+         cook_golden_carp_sashimi, cook_ginseng_carp_steam, cook_fried_smelt, cook_lenok_soup]
+  count: 15
+  levels: [35, 100]
+  requester: "<c:accent>이반</c:accent> · 직업 교관"
+  text:
+    - 이번 주에 신참 열다섯이 처음으로 먼 지역에 나갑니다.
+    - 한 명당 한 끼. 살아서 돌아와야 다음 걸 가르치니까요.
+  rewards: {xp: 150, gold: [900, 1200], seals: 20}
+weekly_smithy_order:
+  name: "<c:primary>대장간 주문 장부"
+  kind: craft
+  cadence: weekly
+  profession: smithing
+  keys: []
+  count: 12
+  levels: [1, 100]
+  requester: "<c:accent>오르반</c:accent> · 대장장이"
+  text:
+    - 이번 주 주문이 밀렸다. 뭐든 열두 번 쳐.
+    - 걸작 하나 나오면 술 산다.
+  rewards: {xp: 140, gold: [400, 700], seals: 18}
+weekly_apothecary_stock:
+  name: "<c:primary>물약 가게 재고 채우기"
+  kind: craft
+  cadence: weekly
+  profession: alchemy
+  keys: []
+  count: 14
+  levels: [1, 100]
+  requester: "<c:accent>피오</c:accent> · 물약상"
+  text:
+    - 선반이 텅 비었어요. 스승님이 보시면 한숨 쉬실 거예요.
+    - 연금술로 만든 거면 뭐든 열네 개요. 맛 기록은 이번엔 안 해도 돼요. 진짜로요.
+  rewards: {xp: 140, gold: [400, 700], seals: 18}
+weekly_jeweler_case:
+  name: "<c:primary>진열장 채우기"
+  kind: craft
+  cadence: weekly
+  profession: jewelcrafting
+  keys: []
+  count: 8
+  levels: [3, 100]
+  requester: "<c:accent>라힘</c:accent> · 거래소 관리인"
+  text:
+    - 거래소 진열장이 비면 손님이 안 와. 손님이 안 오면 혼수도 없어.
+    - 장신구 여덟 개. 에이, 열 개라고 할까 하다가 참았어.
+  rewards: {xp: 140, gold: [500, 800], seals: 18}
+weekly_ore_cart:
+  name: "<c:primary>광석 수레 한 대"
+  kind: gather
+  cadence: weekly
+  profession: mining
+  keys: []
+  count: 40
+  levels: [1, 100]
+  requester: "<c:accent>토비</c:accent> · 짐마차꾼"
+  text:
+    - 수레 한 대 꽉 채우면 마흔 덩이야. 대장간 셋이 서로 사겠다고 난리지.
+    - 광석이면 다 돼. 중개료는 내가 먹고.
+  rewards: {xp: 150, gold: [400, 700], seals: 18}
+weekly_timber_yard:
+  name: "<c:primary>목재 야적장"
+  kind: gather
+  cadence: weekly
+  profession: woodcutting
+  keys: []
+  count: 40
+  levels: [1, 100]
+  requester: "<c:accent>도르카</c:accent> · 벌목장 반장"
+  text:
+    - 벌목장 다시 여는 날 쌓아 놓을 나무다. 마흔.
+    - 사슬 감는 소리 나믄 다 된 기다. 차르르륵.
+  rewards: {xp: 150, gold: [400, 700], seals: 18, reputation: {wildbloom: 30}}
+weekly_herb_drying:
+  name: "<c:primary>약초 말리는 주"
+  kind: gather
+  cadence: weekly
+  profession: herbalism
+  keys: []
+  count: 40
+  levels: [1, 100]
+  requester: "<c:accent>보리</c:accent> · 약초꾼"
+  text:
+    - 햇볕 좋은 주에 몰아서 말려야 혀. 마흔 단.
+    - 무슨 풀이든 가져와 봐. 독초면 내가 골라낼랑게.
+  rewards: {xp: 150, gold: [400, 700], seals: 18, reputation: {wildbloom: 30}}
+weekly_fish_market:
+  name: "<c:primary>어시장 큰 장"
+  kind: fish
+  cadence: weekly
+  profession: fishing
+  keys: []
+  count: 25
+  levels: [1, 100]
+  requester: "<c:accent>바오</c:accent> · 늙은 선원"
+  text:
+    - 큰 장이 서는 주야. 내가 젊었을 땐 하루에 백 마리도 낚았지.
+    - 스물다섯이면 돼. 아무 물고기나.
+  rewards: {xp: 150, gold: [400, 700], seals: 18}
+weekly_record_hunt:
+  name: "<c:primary>은빛 숭어 소문"
+  kind: fish
+  cadence: weekly
+  profession: fishing
+  keys: [mackerel, horse_mackerel, crucian_carp, pale_chub, catfish, mandarin_fish, sand_gudgeon, carp, smelt, lenok, snakehead, eel,
+         blind_cavefish, lamprey, trout, masu_salmon, golden_carp]
+  min_length: 40
+  count: 6
+  levels: [10, 100]
+  requester: "<c:accent>에사</c:accent> · 낚시꾼"
+  text:
+    - …할아버지가 은빛 숭어는 40cm 넘는 놈들 사이에 섞여 다닌다고 했어.
+    - …큰 놈 여섯. 아직 못 봤어. 숭어.
+  rewards: {xp: 160, gold: [500, 800], seals: 20}

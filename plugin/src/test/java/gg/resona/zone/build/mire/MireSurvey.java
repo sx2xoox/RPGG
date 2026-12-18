@@ -14,6 +14,19 @@ class MireSurvey {
     void survey() {
         if (System.getenv("RESONA_MIRE_SURVEY") == null) return;
         TerrainModel m = new TerrainModel(WorldLayout.bundled());
+        if (System.getenv("RESONA_MIRE_REGION") != null) {
+            // the mire's land mask every 16 blocks, for tracing the zone polygon in content/zones/regions.yml
+            TerrainModel.Column q = new TerrainModel.Column();
+            for (int z = -2400; z <= 700; z += 16) {
+                StringBuilder row = new StringBuilder();
+                for (int x = -2800; x <= 0; x += 16) {
+                    m.sample(x, z, q);
+                    row.append(q.region >= 0 && "ashen_mire".equals(m.regionId(q.region)) ? '#' : '.');
+                }
+                System.out.println("MASK " + z + " " + row);
+            }
+            return;
+        }
         for (WorldLayout.Site s : m.layout.sites) {
             if (!"ashen_mire".equals(s.region())) continue;
             System.out.printf("SITE %s (%.0f,%.0f) r%.0f plateau=%s y=%.1f%n", s.id(), s.x(), s.z(), s.radius(), s.plateau(), m.siteY(s.id()));

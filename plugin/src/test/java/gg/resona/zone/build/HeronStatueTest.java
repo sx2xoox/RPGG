@@ -152,6 +152,6 @@ class HeronStatueTest {
         assertTrue(copper >= 1500, "verdigris bell: " + copper);
         int top = Integer.MIN_VALUE;
         for (long k : plan.cells().keySet()) if (!plan.cells().get(k).isAir()) top = Math.max(top, BlockPlan.keyY(k));
-        assertTrue(top >= 95 && top <= 106, "crest top " + top);
+        assertTrue(top >= 95 && top <= 110, "crest top " + top);
     }
 }

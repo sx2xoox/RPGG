@@ -34,6 +34,9 @@ final class AdventureListener implements Listener {
     private final TreasureService treasure;
     private final PuzzleService puzzles;
     private final VariantService variants;
+    /** Last time each player right-clicked an entity: the client follows a passed entity click with a use-item packet,
+     *  which must not unfold or read a held treasure map (clicking a bell, shard or merchant with the map in hand). */
+    private final java.util.Map<java.util.UUID, Long> lastEntityClick = new java.util.HashMap<>();
 
     AdventureListener(Adv adv, EventDirector events, TreasureService treasure, PuzzleService puzzles, VariantService variants) {
         this.adv = adv;
@@ -85,6 +88,16 @@ final class AdventureListener implements Listener {
         }
     }
 
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onAnyEntityClick(PlayerInteractEntityEvent e) {
+        lastEntityClick.put(e.getPlayer().getUniqueId(), System.currentTimeMillis());
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent e) {
+        lastEntityClick.remove(e.getPlayer().getUniqueId());
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInteractEntity(PlayerInteractEntityEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
@@ -129,6 +142,11 @@ final class AdventureListener implements Listener {
         ItemStack it = e.getItem();
         if (it == null) return;
         Player p = e.getPlayer();
+        Long clicked = lastEntityClick.get(p.getUniqueId());
+        if (e.getAction() == Action.RIGHT_CLICK_AIR && clicked != null && System.currentTimeMillis() - clicked < 250) {
+            if (treasure.read(it) != null || treasure.blankDef(it) != null) e.setCancelled(true);
+            return;
+        }
         if (treasure.read(it) == null) {
             var blank = treasure.blankDef(it);
             if (blank == null || adv.session(p) == null) return;

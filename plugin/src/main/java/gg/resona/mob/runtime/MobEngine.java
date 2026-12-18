@@ -52,6 +52,8 @@ public final class MobEngine implements CombatantResolver {
     public final BossManager bosses;
     public final SpawnDirector spawner;
     public final WorldBossScheduler worldBosses;
+    /** Original display bodies (docs/modules/mob_bodies.md). */
+    public final gg.resona.mob.body.BodyRigs bodies;
     private final SessionRegistry sessions;
     private BukkitTask task;
     private final Set<String> failedSystems = new HashSet<>();
@@ -69,6 +71,7 @@ public final class MobEngine implements CombatantResolver {
         this.bosses = new BossManager(this);
         this.spawner = new SpawnDirector(this);
         this.worldBosses = new WorldBossScheduler(this);
+        this.bodies = new gg.resona.mob.body.BodyRigs(rt.models, () -> 1.0f);
         factory.onCreated(this::init);
     }
 
@@ -78,6 +81,7 @@ public final class MobEngine implements CombatantResolver {
         abilities.rebuild(m, now);
         affixes.init(m, now);
         m.vanillaAttack = MobBrain.vanillaAttack(m);
+        bodies.attach(m); // before the plate: plate_lift
         plates.create(m);
         brain.wake(m, now);
     }
@@ -99,6 +103,7 @@ public final class MobEngine implements CombatantResolver {
         hazards.clear();
         bosses.clear();
         worldBosses.clear();
+        bodies.clear();
         rt.registry.clear();
     }
 
@@ -112,6 +117,7 @@ public final class MobEngine implements CombatantResolver {
         run("spawner", () -> spawner.tick(now));
         if (now % 20 == 10) run("world bosses", worldBosses::tick);
         run("nameplates", () -> plates.tick(brain.awake(), now));
+        run("bodies", () -> bodies.tick(brain.awake()));
     }
 
     private void run(String system, Runnable r) {
@@ -244,6 +250,7 @@ public final class MobEngine implements CombatantResolver {
         brain.forget(m);
         hazards.clearOwner(m.uuid);
         plates.remove(m);
+        bodies.die(m);
         bosses.onDeath(m);
         affixes.onDeath(m, killer, at);
         despawnSummons(m);
@@ -269,6 +276,7 @@ public final class MobEngine implements CombatantResolver {
         abilities.forget(m);
         brain.forget(m);
         plates.remove(m);
+        bodies.remove(m);
         hazards.clearOwner(m.uuid);
         bosses.remove(m);
         despawnSummons(m);

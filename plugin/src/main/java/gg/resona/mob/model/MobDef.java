@@ -10,7 +10,8 @@ import java.util.Map;
 
 /**
  * A custom mob definition ({@code content/mobs/*.yml}). Immutable; live mobs keep the instance they spawned with,
- * so a content reload never changes a mob mid-fight.
+ * so a content reload never changes a mob mid-fight. {@code body} is the original display body (null = vanilla body,
+ * docs/modules/mob_bodies.md).
  */
 public record MobDef(
         String id, String name, EntityType entity, LevelRange level, MobRank rank,
@@ -26,7 +27,8 @@ public record MobDef(
         SoundSpec ambient, SoundSpec hurt, SoundSpec death,
         ParticleSpec spawnParticles, ParticleSpec aura,
         int affixCount, List<String> affixes,
-        boolean nameplate, boolean baby, int size, boolean silent, int clearance, List<String> tags) {
+        boolean nameplate, boolean baby, int size, boolean silent, int clearance, List<String> tags,
+        gg.resona.mob.body.BodySpec body) {
 
     public MobDef {
         resist = Map.copyOf(resist);

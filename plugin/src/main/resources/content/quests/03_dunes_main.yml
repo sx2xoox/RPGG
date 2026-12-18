@@ -245,6 +245,10 @@ ch3_05_wraith_ledger:
           - "본점 그분이 오시겠군요. 낙타를 타고. …알겠습니다. 장부는 제가 직접 보내겠습니다. 지운 칸까지 전부."
         flags: {quest.ch3.selma: 1}
         reputation: {glass_consortium: 60}
+        rewards:
+          items:
+            - health_potion_dunes:3
+            - mana_potion_dunes:3
       - label: 기사단에 넘긴다
         tooltip: "<c:muted>종지기 기사단 평판 · 유리 상회 평판 하락</c:muted>"
         reply:
@@ -252,12 +256,17 @@ ch3_05_wraith_ledger:
           - "…그래도 막을 권리는 없지요. 가져가십시오."
         flags: {quest.ch3.selma: 2}
         reputation: {bellwardens: 60, glass_consortium: -30}
+        rewards:
+          xp_share: 0.2
       - label: 덮어 주기로 한다
         tooltip: "<c:muted>유리 상회 평판 · 종지기 기사단 평판 하락</c:muted>"
         reply:
           - "…말이 통하는 분이군요. 이 일은 장부에 없습니다. 당신 이름도요. 좋은 뜻입니다."
         flags: {quest.ch3.selma: 3}
         reputation: {glass_consortium: 40, bellwardens: -30}
+        rewards:
+          gold: 90
+          gold_per_level: 5
   stages:
     - id: lord
       journal: 굳은 유리 호수와 거울 평원 사이를 도는 유리 망령 군주를 쓰러뜨리고 장부를 되찾는다. 망령 군주는 정예다.
@@ -309,6 +318,46 @@ ch3_06_isera:
           mob: mirror_queen_isera
           text: 거울 여왕 이세라 처치
           marker: {location: [-1000, 0]}
+    # 갈림길: ch3_05 에서 망령 군주의 장부를 어떻게 처리했는지에 따라 이세라를 쓰러뜨린 뒤 듣는 얘기가 갈린다.
+    - id: audit
+      when: {flags: {quest.ch3.selma: 1}}
+      journal: 장부가 본점으로 갔다. 측량사 이브라가 본점 감사단 얘기를 하고 싶어 한다.
+      objectives:
+        - type: talk
+          npc: ibra
+          text: 이브라에게 감사단 얘기 듣기
+          marker: {npc: ibra}
+          scene:
+            lines:
+              - "본점 감사단이 낙타 타고 온대요. 측량 기록도 전부 보재요. 제가 그은 선 하나하나요. 칠 년 치."
+              - "지운 칸 서른한 개 중에 측량대 사람이 넷이에요. 같이 모래 재던 사람들. 길 잃었다고 보고한 건 저였어요. 장부에 그렇게 쓰라고 해서."
+              - "…세실이 오면 걔한테 직접 말할 거예요. 반올림 안 하고. 이것도 기록해요. 이번엔 제 손으로."
+    - id: burned
+      when: {flags: {quest.ch3.selma: 2}}
+      journal: 장부가 기사단으로 갔다. 셀마가 그 뒤의 일을 전하려 한다.
+      objectives:
+        - type: talk
+          npc: selma
+          text: 셀마에게 장부 소식 듣기
+          marker: {npc: selma}
+          scene:
+            lines:
+              - "기사단이 장부를 태웠다는 소식 들었습니다. 지운 칸 서른한 개도 같이 탔겠지요. 이제 그 사람들은 어디에도 없습니다."
+              - "원망하는 건 아닙니다. 기사단은 교단이 손댄 물건을 남기지 않습니다. 그게 그 사람들 장부 정리법이지요."
+              - "다만 이름은 제가 따로 적어 두었습니다. 장부 말고 수첩에요. 수첩은 상회 물건이 아니라서요."
+    - id: clean
+      when: {flags: {quest.ch3.selma: 3}}
+      journal: 장부를 덮어 두기로 했다. 셀마가 다시 쓴 장부 얘기를 꺼낸다.
+      objectives:
+        - type: talk
+          npc: selma
+          text: 셀마의 새 장부 보기
+          marker: {npc: selma}
+          scene:
+            lines:
+              - "장부는 제가 다시 썼습니다. 깨끗하게. 톱니 마흔 개는 수리 부품으로, 사는 사람은 이름 없는 대상으로."
+              - "이상하지요. 다 고쳐 썼는데 빈 줄이 자꾸 보입니다. 지운 칸이 있던 자리에요. 잉크는 없는데."
+              - "당신 이름은 어디에도 없습니다. 약속대로요. …제 이름은 있습니다. 맨 아래에. 그건 지울 수가 없더군요."
   rewards:
     xp_share: 0.9
     gold: 220

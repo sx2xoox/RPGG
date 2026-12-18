@@ -82,7 +82,7 @@ public final class HangingVillage implements SitePlanner {
         liftTower(plan, g, salt + 400);
 
         // shacks: (x0, z0, w, d, door, variant)
-        shack(plan, g, -118, -907, 8, 6, Dir.NORTH, 0, salt + 501);   // under the head stair, back to the slope
+        shack(plan, g, -112, -904, 6, 5, Dir.NORTH, 0, salt + 501);   // under the head stair, outside the shrine clearing
         shack(plan, g, -106, -906, 6, 6, Dir.NORTH, 1, salt + 502);
         shack(plan, g, -80, -923, 7, 6, Dir.WEST, 2, salt + 503);     // over the east lip on stilts
         shack(plan, g, -93, -961, 6, 6, Dir.SOUTH, 3, salt + 504);    // over the north lip
@@ -100,6 +100,7 @@ public final class HangingVillage implements SitePlanner {
 
         plan.anchor(new BlockPlan.Anchor("plaza", wx + 0.5, F + 1, wz + 6.5, 180, 0));
         plan.anchor(new BlockPlan.Anchor("view", -66.5, F + 1, -926.5, -135, 12));
+        DeepKit.coldLights(plan);
         return plan;
     }
 

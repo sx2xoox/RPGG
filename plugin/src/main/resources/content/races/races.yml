@@ -1,0 +1,145 @@
+# RESONA 경주 코스. 형식: docs/modules/diversity_activities.md §6
+# mode: foot(맨발) / mount(탈것) / any. 점은 {at: [x, z]} 또는 {poi: 명소, offset: [dx, dz]}. 높이는 땅에 붙인다.
+# 출발 아치를 오른쪽 클릭하면 3초 뒤 출발. 링을 차례대로 지난다. medals = [금, 은, 동] 초.
+# 보상 xp 는 코스 레벨 일반 몬스터 마리 수(내 레벨 + 5까지). 코스마다 하루 첫 완주 100%, 그다음부터 20%, 하루 10회.
+
+harbor_crate_dash:
+  name: "<c:text>부두 상자 넘기"
+  zone: lumen_harbor
+  mode: foot
+  start: {at: [0, -22], yaw: 0}
+  checkpoints:
+    - {at: [18, -12]}
+    - {at: [28, 8]}
+    - {at: [14, 26]}
+    - {poi: lumen_lighthouse, offset: [-8, -6]}
+    - {at: [-16, 28]}
+    - {at: [-28, 8]}
+    - {at: [-16, -14]}
+  radius: 4
+  medals: [28, 34, 44]
+  level: 3
+  rewards: {xp: 10, gold: [10, 20]}
+  description:
+    - 하역꾼들이 점심시간에 하는 내기. 상자 사이로 광장을 한 바퀴 돈다.
+
+fields_mill_loop:
+  name: "<c:text>방앗간 물길 달리기"
+  zone: whispering_fields
+  mode: foot
+  start: {poi: old_mill_race, offset: [12, 14], yaw: 90}
+  checkpoints:
+    - {poi: old_mill_race, offset: [-20, 30]}
+    - {poi: old_mill_race, offset: [-60, 10]}
+    - {poi: old_mill_race, offset: [-70, -40]}
+    - {poi: old_mill_race, offset: [-30, -70]}
+    - {poi: old_mill_race, offset: [20, -60]}
+    - {poi: old_mill_race, offset: [45, -20]}
+    - {poi: old_mill_race, offset: [30, 20]}
+  radius: 5
+  laps: 2
+  medals: [122, 144, 184]
+  level: 6
+  rewards: {xp: 12, gold: [20, 35]}
+  description:
+    - 고드가 젊을 때 물레 멈추는 날마다 했다는 시합. 물길을 따라 두 바퀴.
+
+fields_scarecrow_gallop:
+  name: "<c:text>허수아비 언덕 질주"
+  zone: whispering_fields
+  mode: mount
+  start: {poi: scarecrow_hill, offset: [-14, 6], yaw: 90}
+  checkpoints:
+    - {at: [240, -200]}
+    - {at: [150, -170]}
+    - {at: [60, -190]}
+    - {at: [-40, -210]}
+    - {at: [-130, -230]}
+    - {at: [-200, -250]}
+    - {poi: singing_stones, offset: [16, 0]}
+  radius: 7
+  medals: [56, 66, 86]
+  level: 8
+  rewards: {xp: 14, gold: [25, 45]}
+  description:
+    - 허수아비 언덕에서 선돌까지 들판을 가로지른다. 말이 없으면 못 낀다.
+
+rustwood_oak_circuit:
+  name: "<c:text>쇠참나무 두 바퀴"
+  zone: rustwood
+  mode: foot
+  start: {poi: iron_oak, offset: [-20, 0], yaw: -90}
+  checkpoints:
+    - {poi: iron_oak, offset: [0, -28]}
+    - {poi: iron_oak, offset: [32, -18]}
+    - {poi: iron_oak, offset: [40, 14]}
+    - {poi: iron_oak, offset: [14, 36]}
+    - {poi: iron_oak, offset: [-22, 30]}
+    - {poi: iron_oak, offset: [-34, 4]}
+  radius: 4
+  laps: 2
+  medals: [76, 90, 116]
+  level: 16
+  rewards: {xp: 14, gold: [45, 70]}
+  description:
+    - 벌목꾼들이 쇠참나무 둘레를 도는 내기. 뿌리에 걸려 넘어지면 술값을 낸다.
+
+dunes_caravan_run:
+  name: "<c:text>상단 길 달리기"
+  zone: glass_dunes
+  mode: mount
+  start: {poi: consortium_well, offset: [-14, -10], yaw: 180}
+  checkpoints:
+    - {at: [960, -380]}
+    - {at: [920, -470]}
+    - {at: [870, -560]}
+    - {at: [820, -640]}
+    - {at: [770, -720]}
+    - {poi: buried_caravan, offset: [16, 12]}
+  radius: 8
+  medals: [55, 66, 86]
+  level: 28
+  rewards: {xp: 16, gold: [80, 120]}
+  description:
+    - 상회 우물에서 묻힌 대상까지. 길잡이 증표를 따려는 사람들이 꼭 한 번은 달린다.
+
+tundra_bell_post_sprint:
+  name: "<c:text>종 기둥 눈길"
+  zone: hushed_tundra
+  mode: foot
+  start: {poi: frozen_bell_post, offset: [0, -16], yaw: 0}
+  checkpoints:
+    - {poi: frozen_bell_post, offset: [30, 10]}
+    - {poi: frozen_bell_post, offset: [70, 40]}
+    - {poi: frozen_bell_post, offset: [100, 90]}
+    - {poi: frozen_bell_post, offset: [80, 140]}
+    - {poi: frozen_bell_post, offset: [30, 150]}
+    - {poi: frozen_bell_post, offset: [-10, 110]}
+    - {poi: frozen_bell_post, offset: [-20, 50]}
+    - {poi: frozen_bell_post, offset: [4, 14]}
+  radius: 5
+  medals: [80, 96, 122]
+  level: 40
+  rewards: {xp: 16, gold: [120, 170]}
+  description:
+    - 종지기들이 몸을 데우려고 뛰는 길. 눈이 무릎까지 오는 데가 있다.
+
+belfry_crown_ride:
+  name: "<c:text>왕관 잔해 돌기"
+  zone: fallen_belfry
+  mode: any
+  start: {poi: crown_debris, offset: [-18, 0], yaw: -90}
+  checkpoints:
+    - {poi: crown_debris, offset: [-10, -40]}
+    - {poi: crown_debris, offset: [30, -60]}
+    - {poi: crown_debris, offset: [70, -30]}
+    - {poi: crown_debris, offset: [70, 30]}
+    - {poi: crown_debris, offset: [30, 60]}
+    - {poi: crown_debris, offset: [-10, 40]}
+  radius: 6
+  laps: 2
+  medals: [64, 76, 98]
+  level: 76
+  rewards: {xp: 18, gold: [260, 340]}
+  description:
+    - 떨어진 종 왕관 조각 둘레를 두 바퀴. 걸어도, 타도 된다. 메달 시간은 말 기준이라 걸어서는 동메달도 빠듯하다.

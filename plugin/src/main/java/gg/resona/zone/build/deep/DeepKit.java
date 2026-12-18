@@ -11,6 +11,10 @@ import gg.resona.zone.worldgen.BlockPlan;
 import gg.resona.zone.worldgen.BlockSpec;
 import gg.resona.zone.worldgen.Dir;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Hollow Deep building language (docs/WORLD.md §3.7): deepslate masonry that is wet and broken at the foot and dressed
  * toward the top, tuff for the lighter courses, weathered dark timber and spruce for the miners' works, iron chain,
@@ -190,6 +194,16 @@ final class DeepKit {
     }
 
     /** Ground top at a column (convenience). */
+    /** Shared kits hang warm lanterns (camp tents): the deep keeps to cold light, so every one becomes a soul lantern. */
+    static void coldLights(BlockPlan plan) {
+        List<Map.Entry<Long, BlockSpec>> warm = new ArrayList<>();
+        for (Map.Entry<Long, BlockSpec> e : plan.cells().entrySet()) if (e.getValue().material().equals("LANTERN")) warm.add(e);
+        for (Map.Entry<Long, BlockSpec> e : warm) {
+            long k = e.getKey();
+            plan.set(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k), BlockSpec.of(SOUL_LANTERN, e.getValue().state()));
+        }
+    }
+
     static int top(Ground g, double x, double z) {
         return g.top((int) Math.floor(x), (int) Math.floor(z));
     }

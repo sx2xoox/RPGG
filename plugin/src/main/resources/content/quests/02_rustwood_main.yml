@@ -155,11 +155,16 @@ ch2_04_rusted_crew:
           - "그래. 그래야지. 끝까지 일하다 갔네."
           - "마, 술 한잔 받아라. 니가 안 마시면 내가 마신다."
         flags: {quest.ch2.crew_told: 1}
+        rewards:
+          items:
+            - health_potion_rustwood:2
       - label: 편히 갔다고 한다
         reply:
           - "…거짓말 못하는 얼굴이네."
           - "고맙다. 그래도 고맙다."
         flags: {quest.ch2.crew_told: 2}
+        rewards:
+          xp_share: 0.1
   stages:
     - id: crew
       journal: 녹슨 벌목꾼들을 쓰러뜨리고 목에 걸린 벌목장 명찰을 거둬 도르카에게 가져간다.
@@ -260,6 +265,33 @@ ch2_06_foreman:
           mob: logger_foreman
           text: 벌목 조장 처치
           marker: {poi: iron_oak}
+    # 갈림길: ch2_04 에서 도르카에게 본 대로 말했는지, 편히 갔다고 했는지에 따라 피핀이 하는 말이 다르다.
+    - id: pippin_truth
+      when: {flags: {quest.ch2.crew_told: 1}}
+      journal: 오토의 도끼를 피핀에게 보인다. 피핀은 도르카가 명찰 얘기를 다 들었다는 걸 알고 있다.
+      objectives:
+        - type: talk
+          npc: pippin
+          text: 피핀에게 오토의 도끼 보이기
+          marker: {npc: pippin}
+          scene:
+            lines:
+              - "반장님이 다 들었대. 끝까지 일하다 갔다고. 어젯밤에 벌목장 문 앞에 혼자 앉아 있더라. 술병 두 개 놓고. 하나는 안 땄어."
+              - "도끼 좀 보여 줘. …날 봐. 녹슨 사람이 날을 세웠어. 숫돌 자국이 일정해. 매일 갈았다는 거야. 습관은 녹이 안 슬어."
+              - "이건 메모해 둘게. 반장님한테는 말하지 마. 지금 들으면 또 앉아 있을 거야."
+    - id: pippin_kind_lie
+      when: {flags: {quest.ch2.crew_told: 2}}
+      journal: 오토의 도끼를 피핀에게 보인다. 피핀은 도르카에게 한 말을 이미 들었다.
+      objectives:
+        - type: talk
+          npc: pippin
+          text: 피핀에게 오토의 도끼 보이기
+          marker: {npc: pippin}
+          scene:
+            lines:
+              - "반장님한테 편히 갔다고 했다며. 반장님 그 말 믿는 척하느라 애쓰더라. 원래 거짓말을 잘 못 믿는 사람이야. 잘 하지도 못하고."
+              - "괜찮아. 나도 같은 말 할게. 오토 아저씨도 편히 갔다고. 둘이 같은 말 하면 셋째 날쯤엔 진짜처럼 들려."
+              - "도끼는 반장님한테 바로 가져가. 날 얘기는 하지 말고. 날이 서 있으면 편히 간 사람 같지 않잖아."
   rewards:
     xp_share: 0.6
     gold: 70
@@ -339,6 +371,37 @@ ch2_08_clocara:
     lines:
       - "들리나. 사슬 소리. 벌목장에서 나는 소리다. 반년 만이다."
       - "태엽쟁이가 니 찾더라. 상회 낙인 그거, 사구 쪽 상회 사람한테 물어볼 게 있다꼬. 마, 가 봐라. 벌목장은 우리가 지킨다."
+      - "아, 이거. 여왕 배 속에서 나왔다. 주먹만 한 태엽인데 아직 돈다. 상회 낙인 찍힌 거. 니가 잡았으니 니가 정해라."
+    choices:
+      - label: 피핀에게 준다
+        tooltip: "<c:muted>피핀의 연구 · 장인 재료</c:muted>"
+        reply:
+          - "태엽쟁이 좋아 죽겠네. 마, 그놈 그거 뜯어보다 손가락 날리믄 내 탓 아이다."
+          - "그놈이 니한테 주라 카더라. 여왕 둥지에서 나온 톱니 몇 개. 세어 보니 남는다꼬."
+        flags: {quest.ch2.heart: 1}
+        rewards:
+          items:
+            - rusted_gear:6
+            - cog_spider_leg:4
+      - label: 유족에게 보낸다
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "…베른 마누라가 아직 아랫마을에 산다. 이거 팔면 애들 겨울 난다. 내가 직접 갖다 주꾸마."
+          - "니 이름은 안 댈 끼다. 대면 그 여자가 니 찾아가서 울 끼다. 그건 니도 곤란하제."
+        flags: {quest.ch2.heart: 2}
+        reputation: {wildbloom: 40}
+        rewards:
+          xp_share: 0.2
+      - label: 깨뜨린다
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "그래, 부숴라. 다시는 아무도 못 감게. …소리 한번 시원하네."
+          - "설원 기사단이 이런 거 깨는 사람을 좋아한다 카더라. 교단 물건이면 다 깨야 된다꼬. 마, 그 사람들한테 소문 날 끼다."
+        flags: {quest.ch2.heart: 3}
+        reputation: {bellwardens: 40}
+        rewards:
+          gold: 50
+          gold_per_level: 3
   stages:
     - id: queen
       journal: 태엽 멈춘 빈터 옆 둥지에서 톱니 여왕 클로카라를 쓰러뜨린다. 클로카라는 지역 우두머리다.

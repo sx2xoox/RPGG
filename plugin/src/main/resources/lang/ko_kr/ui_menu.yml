@@ -86,6 +86,9 @@ ui:
       collection:
         name: "<c:primary>수집</c:primary>"
         lore: "<c:muted>외형 · 염료 · 펫 · 탈것 · 칭호 모음</c:muted>"
+      activities:
+        name: "<c:primary>활동</c:primary>"
+        lore: "<c:muted>의뢰 · 낚시 대회 · 경주 · 투기장 · 탐험 기록</c:muted>"
     badge:
       attribute_points: "<c:accent>◆ 미분배 능력치 포인트 <count></c:accent>"
       skill_points: "<c:accent>◆ 사용 가능한 스킬 포인트 <count></c:accent>"

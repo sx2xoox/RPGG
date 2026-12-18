@@ -1,0 +1,366 @@
+package gg.resona.mob.body;
+
+import gg.resona.core.util.Keys;
+import gg.resona.mob.runtime.ActiveMob;
+import gg.resona.mob.runtime.PackModels;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.CustomModelData;
+import net.kyori.adventure.key.Key;
+import org.bukkit.Color;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Transformation;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+/**
+ * Display rigs of every live mob that has a {@link BodySpec} (docs/modules/mob_bodies.md §4). One tick job: heading,
+ * walk frames, attack frames, hurt tint, float, squash, spin and the death animation. Parts are non-persistent,
+ * {@link Keys#TRANSIENT}-tagged passengers of the mob; they are removed with the mob (death, despawn, chunk unload,
+ * module stop) and orphans are swept on chunk load ({@link #isPart}). Transformations are only resent when something
+ * changed, so standing rigs cost nothing on the wire; a per-tick update budget spreads big waves over several ticks.
+ */
+public final class BodyRigs {
+
+    public static final NamespacedKey PART = Keys.of("mob_body_part");
+    /** Part transformation updates sent per tick at most (each is one metadata packet per viewer). */
+    static final int UPDATE_BUDGET = 480;
+    private static final int ATTACH_AGE = 3;
+    private static final int ATTACK_TICKS = 6;
+    private static final int HURT_TICKS = 5;
+    private static final int DEATH_TICKS = 10;
+    private static final Color HURT_TINT = Color.fromRGB(0xFF, 0x70, 0x70);
+
+    private final PackModels models;
+    private final Supplier<Float> viewRange;
+    private final Map<UUID, Rig> rigs = new HashMap<>();
+    private final Map<String, ItemStack> stacks = new HashMap<>();
+    private final Map<String, ItemStack> tinted = new HashMap<>();
+    private long tick;
+
+    /** @param viewRange display view range multiplier (1 = 64 blocks) */
+    public BodyRigs(PackModels models, Supplier<Float> viewRange) {
+        this.models = models;
+        this.viewRange = viewRange;
+    }
+
+    static final class Slot {
+        final BodySpec.Part p;
+        final ItemDisplay d;
+        String shown;
+        boolean tint;
+        float spin;
+
+        Slot(BodySpec.Part p, ItemDisplay d) {
+            this.p = p;
+            this.d = d;
+            this.shown = p.model();
+        }
+    }
+
+    static final class Rig {
+        final ActiveMob m;
+        final BodySpec spec;
+        final double s;
+        final List<Slot> parts = new ArrayList<>();
+        float attach = Float.NaN;
+        int age;
+        float yaw = Float.NaN;
+        float pitch;
+        float headYaw;
+        float headPitch;
+        boolean neck;
+        int step;
+        boolean up;
+        boolean moving;
+        Location last;
+        long attackUntil;
+        long hurtUntil;
+        long deathStart = -1;
+        boolean airborne;
+        long squashUntil;
+        float squashY = 1;
+
+        Rig(ActiveMob m, BodySpec spec, double s) {
+            this.m = m;
+            this.spec = spec;
+            this.s = s;
+            for (BodySpec.Part p : spec.parts()) neck |= p.neck() != null;
+        }
+    }
+
+    public static boolean isPart(Entity e) {
+        return e instanceof ItemDisplay && e.getPersistentDataContainer().has(PART, PersistentDataType.BYTE);
+    }
+
+    /** Whether the body can be drawn: its main part's model is in the bundled pack (else the vanilla body shows). */
+    public boolean drawable(BodySpec spec) {
+        return spec != null && !spec.parts().isEmpty() && models.has(spec.parts().getFirst().model());
+    }
+
+    /**
+     * Builds the rig of a freshly spawned mob (before its nameplate, so {@code plate_lift} applies). Parts whose
+     * models are missing from the pack are skipped; without the main part no rig is built and the base stays visible.
+     */
+    public void attach(ActiveMob m) {
+        BodySpec spec = m.def.body();
+        if (!drawable(spec) || rigs.containsKey(m.uuid)) return;
+        double s = scale(m.entity);
+        Rig r = new Rig(m, spec, s);
+        Location at = m.entity.getLocation();
+        float range = viewRange.get() * (float) Math.max(1, s);
+        for (BodySpec.Part p : spec.parts()) {
+            if (!models.has(p.model())) continue;
+            boolean main = r.parts.isEmpty();
+            ItemDisplay d = at.getWorld().spawn(at, ItemDisplay.class, e -> {
+                e.setPersistent(false);
+                e.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
+                e.getPersistentDataContainer().set(PART, PersistentDataType.BYTE, (byte) 1);
+                e.setItemStack(stack(p.model(), false));
+                e.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
+                e.setBillboard(Display.Billboard.FIXED);
+                e.setViewRange(range);
+                e.setRotation(0, 0);
+                if (main && spec.hideBase() && spec.shadow() > 0) {
+                    e.setShadowRadius((float) (spec.shadow() * s));
+                    e.setShadowStrength(0.7f);
+                }
+                // hidden until the passenger point is known (a part placed on the spawn tick floats, §2.4)
+                e.setTransformation(new Transformation(new Vector3f(), new org.joml.Quaternionf(), new Vector3f(),
+                        new org.joml.Quaternionf()));
+            });
+            if (!m.entity.addPassenger(d)) {
+                d.remove();
+                continue;
+            }
+            r.parts.add(new Slot(p, d));
+        }
+        if (r.parts.isEmpty()) return;
+        if (spec.hideBase()) m.entity.setInvisible(true);
+        m.plateLift += (float) (spec.plateLift() * s);
+        rigs.put(m.uuid, r);
+    }
+
+    private static double scale(LivingEntity e) {
+        var a = e.getAttribute(org.bukkit.attribute.Attribute.SCALE);
+        double s = a == null ? 1 : a.getValue();
+        if (e instanceof org.bukkit.entity.Slime sl) s *= sl.getSize();
+        return s;
+    }
+
+    public boolean has(ActiveMob m) {
+        return rigs.containsKey(m.uuid);
+    }
+
+    public int size() {
+        return rigs.size();
+    }
+
+    /** The mob hit something or started a cast: attack frames for a few ticks. */
+    public void attack(ActiveMob m) {
+        Rig r = rigs.get(m.uuid);
+        if (r != null && r.deathStart < 0) r.attackUntil = tick + ATTACK_TICKS;
+    }
+
+    /** The mob took damage: tint the parts red (the hidden base has no hurt overlay of its own). */
+    public void hurt(ActiveMob m) {
+        Rig r = rigs.get(m.uuid);
+        if (r != null && r.deathStart < 0 && r.spec.hurt() == BodySpec.Hurt.TINT) r.hurtUntil = tick + HURT_TICKS;
+    }
+
+    /** The mob died: start the death animation; the parts go with the corpse (or after the animation at the latest). */
+    public void die(ActiveMob m) {
+        Rig r = rigs.get(m.uuid);
+        if (r == null || r.deathStart >= 0) return;
+        r.deathStart = tick;
+        r.hurtUntil = tick + HURT_TICKS;
+        if (r.spec.death() == BodySpec.Death.NONE || Float.isNaN(r.attach)) return;
+        float yaw = Float.isNaN(r.yaw) ? r.m.entity.getBodyYaw() : r.yaw;
+        for (Slot sl : r.parts) {
+            if (!sl.d.isValid()) continue;
+            if (r.spec.hurt() == BodySpec.Hurt.TINT) sl.d.setItemStack(stack(sl.shown, true));
+            Transformation t = BodyMath.transform(sl.p, r.s, yaw, r.pitch, r.attach, 0, sl.spin, 1);
+            if (r.spec.death() == BodySpec.Death.TOPPLE) t = BodyMath.topple(t, yaw, r.attach, 90);
+            else t = new Transformation(t.getTranslation(), t.getLeftRotation(), new Vector3f(0.01f), t.getRightRotation());
+            sl.d.setInterpolationDelay(0);
+            sl.d.setInterpolationDuration(DEATH_TICKS);
+            sl.d.setTransformation(t);
+        }
+    }
+
+    /** Removes the rig's parts (mob removed). */
+    public void remove(ActiveMob m) {
+        Rig r = rigs.remove(m.uuid);
+        if (r != null) discard(r);
+    }
+
+    public void clear() {
+        for (Rig r : rigs.values()) discard(r);
+        rigs.clear();
+    }
+
+    private static void discard(Rig r) {
+        for (Slot sl : r.parts) if (sl.d.isValid()) sl.d.remove();
+        r.parts.clear();
+    }
+
+    /** Per-tick update; {@code awake} are the mobs near players (only those animate). */
+    public void tick(Collection<ActiveMob> awake) {
+        tick++;
+        if (rigs.isEmpty()) return;
+        int budget = UPDATE_BUDGET;
+        for (Iterator<Rig> it = rigs.values().iterator(); it.hasNext(); ) {
+            Rig r = it.next();
+            if (r.deathStart >= 0) {
+                if (tick - r.deathStart > 30 || !r.m.entity.isValid()) {
+                    discard(r);
+                    it.remove();
+                }
+                continue;
+            }
+            if (!r.m.entity.isValid()) {
+                discard(r);
+                it.remove();
+                continue;
+            }
+            r.age++;
+            if (Float.isNaN(r.attach)) {
+                if (r.age >= ATTACH_AGE) budget -= measure(r);
+                continue;
+            }
+        }
+        for (ActiveMob m : awake) {
+            if (budget <= 0) break;
+            Rig r = rigs.get(m.uuid);
+            if (r == null || r.deathStart >= 0 || Float.isNaN(r.attach)) continue;
+            budget -= animate(r);
+        }
+    }
+
+    /** Reads the passenger point once the parts have ticked on their vehicle, then shows them. */
+    private int measure(Rig r) {
+        Slot first = r.parts.getFirst();
+        if (!first.d.isValid() || !first.d.isInsideVehicle()) return 0;
+        r.attach = (float) (first.d.getY() - r.m.entity.getY());
+        r.yaw = r.m.entity.getBodyYaw();
+        r.last = r.m.entity.getLocation();
+        r.headYaw = r.last.getYaw();
+        r.headPitch = r.last.getPitch();
+        return send(r, 0, false);
+    }
+
+    private int animate(Rig r) {
+        LivingEntity e = r.m.entity;
+        Location now = e.getLocation();
+        float yaw = e.getBodyYaw();
+        double moved = r.last == null || r.last.getWorld() != now.getWorld() ? 0
+                : Math.hypot(now.getX() - r.last.getX(), now.getZ() - r.last.getZ());
+        r.last = now;
+        boolean changed = Math.abs(BodyMath.wrap(yaw - r.yaw)) > 1.5f;
+        if (r.spec.pitch()) {
+            float pitch = now.getPitch();
+            if (Math.abs(pitch - r.pitch) > 2f) {
+                r.pitch = pitch;
+                changed = true;
+            }
+        }
+        if (r.neck) {
+            // Bukkit reports a living entity's head yaw as its location yaw
+            float hy = now.getYaw(), hp = now.getPitch();
+            if (Math.abs(BodyMath.wrap(hy - r.headYaw)) > 2f || Math.abs(hp - r.headPitch) > 2f) {
+                r.headYaw = hy;
+                r.headPitch = hp;
+                changed = true;
+            }
+        }
+        boolean wasMoving = r.moving;
+        r.moving = moved > 0.02;
+        boolean step = r.moving && tick % 4 == 0;
+        if (step) {
+            r.step++;
+            r.up = !r.up;
+            changed = true;
+        } else if (wasMoving && !r.moving) {
+            r.up = false;
+            changed = true;
+        }
+        if (r.spec.squash()) {
+            boolean air = !e.isOnGround();
+            if (air != r.airborne) {
+                r.airborne = air;
+                r.squashY = air ? 1.15f : 0.85f;
+                r.squashUntil = tick + 3;
+                changed = true;
+            } else if (r.squashY != 1 && tick >= r.squashUntil) {
+                r.squashY = 1;
+                changed = true;
+            }
+        }
+        if (r.spec.bob() > 0 && tick % 4 == 0) changed = true;
+        boolean spinning = false;
+        for (Slot sl : r.parts) {
+            if (sl.p.spin() != 0) {
+                spinning = true;
+                break;
+            }
+        }
+        if (spinning && tick % 2 == 0) changed = true;
+        boolean attacking = tick < r.attackUntil || r.m.cast != null;
+        boolean tint = tick < r.hurtUntil;
+        int sent = 0;
+        for (Slot sl : r.parts) {
+            String want = BodyMath.frame(sl.p, r.moving, r.step, attacking);
+            if (!want.equals(sl.shown) || tint != sl.tint) {
+                if (!models.has(want)) want = sl.p.model();
+                sl.shown = want;
+                sl.tint = tint;
+                sl.d.setItemStack(stack(want, tint));
+                sent++;
+            }
+        }
+        if (!changed) return sent;
+        r.yaw = yaw;
+        return sent + send(r, step ? 4 : 2, step);
+    }
+
+    private int send(Rig r, int interpolation, boolean stepped) {
+        float lift = (r.up && stepped ? 0.04f : 0) + BodyMath.bob(r.spec.bob() * r.s, tick);
+        int n = 0;
+        for (Slot sl : r.parts) {
+            if (!sl.d.isValid()) continue;
+            if (sl.p.spin() != 0) sl.spin = (float) ((sl.p.spin() * tick / 20.0) % 360);
+            sl.d.setInterpolationDelay(0);
+            sl.d.setInterpolationDuration(interpolation);
+            sl.d.setTransformation(sl.p.neck() != null
+                    ? BodyMath.neck(sl.p, r.s, r.yaw, r.headYaw, r.headPitch, r.attach, lift)
+                    : BodyMath.transform(sl.p, r.s, r.yaw, r.pitch, r.attach, lift, sl.spin, r.squashY));
+            n++;
+        }
+        return n;
+    }
+
+    private ItemStack stack(String model, boolean tint) {
+        Map<String, ItemStack> cache = tint ? tinted : stacks;
+        return cache.computeIfAbsent(model, k -> {
+            ItemStack it = ItemStack.of(Material.PAPER);
+            it.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", k));
+            if (tint) it.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addColor(HURT_TINT).build());
+            return it;
+        }).clone();
+    }
+}

@@ -43,9 +43,16 @@ def face(selector, anchor="eyes"):
     return {"server": [me(f"tp @s ~ ~ ~ facing entity {selector} {anchor}")]}
 
 
-def near(selector, dx=1.6, dz=1.6, face_y=0.7):
-    """Stand next to the entity nearest the player and look at it."""
-    return {"server": [f"execute as {{player}} at @s as {selector} at @s run tp {{player}} ~{dx} ~ ~{dz} facing ~ ~{face_y} ~"]}
+def aim(selector, anchor="feet"):
+    """Point the crosshair (from the eyes) at an entity: `anchored eyes` makes `facing` start at the eyes."""
+    return f"execute as {{player}} at @s anchored eyes facing entity {selector} {anchor} run tp @s ~ ~ ~ ~ ~"
+
+
+def near(selector, dx=1.6, dz=1.6, anchor="feet"):
+    """Stand next to the entity nearest the player and aim at it (two commands: move, then aim from the eyes;
+    `tp ... facing` run as another entity left the camera pitched up in the first run)."""
+    return {"server": [f"execute as {{player}} at @s as {selector} at @s run tp {{player}} ~{dx} ~ ~{dz}",
+                       aim(selector, anchor)]}
 
 
 def goto(x, z):
@@ -60,7 +67,8 @@ NEAR_DISPLAY = "@e[type=item_display,distance=..40,sort=nearest,limit=1]"
 def hit_mob(times=4):
     steps = [{"server": [me("effect give @e[type=!player,distance=..40] slowness 20 6 true")]}]
     for _ in range(times):
-        steps += [{"server": [f"execute as {{player}} at @s as {NEAR_MOB} at @s run tp {{player}} ^ ^ ^2.2 facing entity @s eyes"]},
+        steps += [{"server": [f"execute as {{player}} at @s as {NEAR_MOB} at @s run tp {{player}} ^ ^ ^2.2",
+                              aim(NEAR_MOB, "eyes")]},
                   {"wait": 0.5}, {"click": "left"}, {"wait": 0.9}]
     return steps
 
@@ -79,7 +87,7 @@ def setup():
     return steps
 
 
-def events():
+def events(skip=()):
     s = []
     # ---- shard fall: 60 s warning, the crystal falls, five shards to harvest (right-click, 2.5 s each)
     s += [{"chat": "/rpgadv event start shard_fall_fields"}, {"wait": 2.5}, *shot("shard_warn_toast", clear=False),
@@ -96,6 +104,8 @@ def events():
     s += [{"wait": 2}, *chat_shot("shard_reward_chat"), {"server": ["gamemode survival {player}"]},
           {"server": [me("rpgmob killall 40")]}, {"wait": 2}]
 
+    if "shard" in skip:
+        s = []
     # ---- discord invasion: rift, waves, lieutenant; hit a few, then forced win
     s += [goto(FIELDS[0] - 60, FIELDS[1] + 40), {"wait": 3}, {"wait_world": 60},
           {"chat": "/rpgadv event start invasion_fields"}, {"wait": 2.5}, *shot("invasion_toast", clear=False),
@@ -104,11 +114,11 @@ def events():
           {"chat": "/rpgadv event win last"}, {"wait": 2}, *chat_shot("invasion_reward_chat"), {"wait": 1}]
 
     # ---- caravan escort: cart + caravan master walking the route
-    s += [goto(FIELDS[0], FIELDS[1] - 80), {"wait": 3}, {"wait_world": 60},
+    s += [] if "caravan" in skip else [goto(FIELDS[0], FIELDS[1] - 80), {"wait": 3}, {"wait_world": 60},
           {"chat": "/rpgadv event start caravan_fields"}, {"wait": 3}, *shot("caravan_toast", clear=False),
           face(NEAR_DISPLAY), {"wait": 1}, *shot("caravan_cart"), {"wait": 8},
-          near(NEAR_DISPLAY, 4, 4, 0.8), {"wait": 1.2}, *shot("caravan_moving"), {"wait": 8},
-          near(NEAR_DISPLAY, -5, 3, 0.8), {"wait": 1.2}, *shot("caravan_side"),
+          near(NEAR_DISPLAY, 4, 4), {"wait": 1.2}, *shot("caravan_moving"), {"wait": 8},
+          near(NEAR_DISPLAY, -5, 3), {"wait": 1.2}, *shot("caravan_side"),
           {"chat": "/adventure"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "caravan_journal_running"},
           {"move": [568, 190]}, {"wait": 1}, {"screenshot": "caravan_journal_tooltip"}, {"key": "Escape"}, {"wait": 1},
           {"chat": "/rpgadv event win last"}, {"wait": 2}, *chat_shot("caravan_reward_chat"),
@@ -124,8 +134,8 @@ def events():
           {"server": [me("rpgmob killall 40")]}]
 
     # ---- wandering merchant: right-click opens the shop
-    s += [{"chat": "/rpgadv event start merchant_oso"}, {"wait": 3}, *shot("merchant_toast", clear=False),
-          near("@e[type=mannequin,distance=..40,sort=nearest,limit=1]", 2.2, 2.2, 1.5), {"wait": 1.5},
+    s += [] if "merchant" in skip else [{"chat": "/rpgadv event start merchant_oso"}, {"wait": 3}, *shot("merchant_toast", clear=False),
+          near("@e[type=mannequin,distance=..40,sort=nearest,limit=1]", 2.2, 2.2, "eyes"), {"wait": 1.5},
           *shot("merchant_npc"), {"click": "right"}, {"wait": 2.5}, {"move": [8, 8]}, {"wait": 0.5},
           {"screenshot": "merchant_shop"}, {"move": [532, 190]}, {"wait": 1}, {"screenshot": "merchant_shop_tooltip"},
           {"key": "Escape"}, {"wait": 1}, *chat_shot("merchant_line_chat"),
@@ -143,16 +153,16 @@ def treasure():
          {"chat": "/rpgadv map here map_fields"}, {"wait": 1.5}, {"key": "1"},
          {"click": "right"}, {"wait": 2.5}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "map_here_reading"},
          {"key": "Escape"}, {"wait": 1},
-         {"server": [me("tp @s ^ ^ ^6.5")]}, {"look": [0, 60]}, {"wait": 2.5}, *shot("map_near_site", clear=False),
+         {"server": [me("tp @s ~ ~ ~6.5 0 60")]}, {"wait": 2.5}, *shot("map_near_site", clear=False),
          {"keystate": {"key": "shift", "state": "down"}}, {"wait": 0.4}, {"click": "right"}, {"wait": 1.2},
          *shot("map_digging", clear=False), {"wait": 2.4}, {"keystate": {"key": "shift", "state": "up"}},
          {"wait": 1.5}, {"look": [0, 30]}, *shot("map_chest", clear=False), {"wait": 2},
          *shot("map_chest_loot", clear=False), *chat_shot("map_dig_chat"),
-         {"server": [me("rpgmob killall 30")]}]
+         {"server": [me("rpgmob killall 30"), "clear {player}", "rpgitem give {player} whip_fields 8"]}]
     return s
 
 
-def puzzles():
+def puzzles(skip=()):
     s = []
     # ---- bell sequence (singing stones): listening stone, then the five bells in order
     bells = [(-9.5, -3.1), (-7.4, -6.7), (-4.1, -9.1), (0, -10), (4.1, -9.1), (9.5, -3.1)]
@@ -177,6 +187,7 @@ def puzzles():
           *chat_shot("bells_solved_chat")]
 
     # ---- pressure plates (old mill race)
+    plates_steps = len(s)
     plates = [(-4, -2), (-2, 2), (0, -3), (2, 2), (4, -2)]
     pz = "millrace_plates"
     s += [{"chat": f"/rpgadv puzzle tp {pz}"}, {"wait": 5}, {"wait_world": 60},
@@ -196,6 +207,8 @@ def puzzles():
           {"server": [me("tp @s ~ ~4 ~2 facing ~ ~-1 ~-7")]}, {"wait": 1}, *shot("plates_solved", clear=False),
           *chat_shot("plates_solved_chat")]
 
+    if "plates" in skip:
+        s = s[:plates_steps]
     # ---- light beam (iron oak, rustwood): flip mirrors 0..3 once each
     mirrors = [(-2, 0), (-2, -5), (4, -5), (4, -1)]
     pz = "iron_oak_beam"
@@ -234,7 +247,7 @@ def variants():
          {"server": [me("rpgmob killall 30")]}, {"wait": 0.5},
          # kill a colour variant for the codex / journal / drop
          {"server": ["rpgclass setlevel {player} 30", "clear {player}", "rpgitem give {player} whip_fields 30"]},
-         {"chat": "/rpgadv variant spawn echo_rat_white"}, {"wait": 0.5}, *hit_mob(5), {"wait": 1.5},
+         {"chat": "/rpgadv variant spawn echo_rat_white"}, {"wait": 0.5}, *hit_mob(14), {"wait": 1.5},
          *shot("variant_kill_drop", clear=False), *chat_shot("variant_kill_chat"),
          {"server": [me("rpgmob killall 30")]}]
     # rustwood: soot hound (black wolf) and verdigris ooze
@@ -259,7 +272,7 @@ def journal(tag):
         s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 1.8}, {"move": [8, 8]}, {"wait": 0.5},
               {"screenshot": f"journal_{tag}_{name}"}, {"move": [568, 190]}, {"wait": 1},
               {"screenshot": f"journal_{tag}_{name}_tip"}]
-    s += [{"move": [460, 190]}, {"wait": 0.8}, {"screenshot": f"journal_{tag}_tab_tip"},
+    s += [{"move": [496, 190]}, {"wait": 0.8}, {"screenshot": f"journal_{tag}_tab_tip"},
           {"move": [496 + 36 * 8, 190 + 36 * 5]}, {"wait": 0.8}, {"screenshot": f"journal_{tag}_summary_tip"},
           {"key": "Escape"}, {"wait": 1}]
     return s
@@ -267,6 +280,12 @@ def journal(tag):
 
 def build(name, part, join):
     steps = setup()
+    if part == "retest2":
+        # third pass: the shard fall passed in retest; the client was OOM-killed during the invasion
+        steps += events(skip=("shard", "caravan", "merchant")) + treasure() + puzzles(skip=("plates",)) + variants() + journal("after")
+    if part == "retest":
+        # second pass after the first run: what failed there (harvest aim, hits, dig, bells, beam, variants)
+        steps += events(skip=("caravan", "merchant")) + treasure() + puzzles(skip=("plates",)) + variants() + journal("after")
     if part in ("all", "journal"):
         steps += journal("fresh")
     if part in ("all", "events"):

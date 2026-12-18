@@ -39,6 +39,24 @@ class DeepSurvey {
                 System.out.printf("  RP %s %.0f (%.1f,%.1f) prof=%.1f top=%d r=%.0f%n", id, p, q[0], q[1], m.roadProfile(i, p), c.top(), c.craterR);
             }
         }
+        String sky = System.getenv("RESONA_DEEP_SKY");
+        if (sky != null) {
+            // island underside/top table: x0,z0,x1,z1,step  ("b/t" per cell, '.' = open sky)
+            String[] p = sky.split(",");
+            int sx0 = Integer.parseInt(p[0]), sz0 = Integer.parseInt(p[1]), sx1 = Integer.parseInt(p[2]), sz1 = Integer.parseInt(p[3]);
+            int st = Integer.parseInt(p[4]);
+            StringBuilder sb = new StringBuilder("SKY      ");
+            for (int x = sx0; x <= sx1; x += st) sb.append(String.format("%8d", x));
+            System.out.println(sb);
+            for (int z = sz0; z <= sz1; z += st) {
+                sb = new StringBuilder(String.format("SKY %5d", z));
+                for (int x = sx0; x <= sx1; x += st) {
+                    m.sample(x, z, c);
+                    sb.append(Double.isNaN(c.skyTop) ? "       ." : String.format("%4d/%3d", (int) Math.floor(c.skyBottom), (int) Math.floor(c.skyTop)));
+                }
+                System.out.println(sb);
+            }
+        }
         String rad = System.getenv("RESONA_DEEP_RADIAL");
         if (rad != null) {
             // "a0,a1,da,r0,r1,dr": top along radial lines from the crater centre (angle 0 = east, 90 = south)

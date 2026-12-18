@@ -1,0 +1,153 @@
+# RESONA 낚시 대회. 형식: docs/modules/diversity_activities.md §2
+# times: 시작 시각(서버 시간대 HH:mm), days: 요일(비우면 매일). 시작 warn_seconds 전에 지역 안 사람들에게 알린다.
+# 대회 지역 안에서 그 지역 낚시 테이블로 낚은 물고기만 센다. 점수 = 상위 3마리 (길이 ÷ 최대 길이 × 100 × 희귀도) 합.
+# 보상은 지역 최소 레벨 기준(내 레벨이 높으면 지역 레벨 + 15까지 따라 오른다). min_catches 마리 못 채우면 순위 없음.
+
+harbor_dawn_cast:
+  name: "<c:accent>새벽 부두 낚시"
+  zone: lumen_harbor
+  tables: [fish_lumen_harbor]
+  times: ["07:30", "19:30"]
+  duration_seconds: 600
+  min_catches: 3
+  participation: {xp: 6, gold: [10, 20]}
+  places:
+    first: {xp: 30, gold: 120, seals: 6, items: {mackerel: 3}}
+    second: {xp: 20, gold: 70, seals: 4}
+    third: {xp: 12, gold: 40, seals: 2}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_harbor
+  description:
+    - 그물 손질하던 어부들이 아침마다 내기를 건다.
+    - 고등어 크기로 하루 술값이 정해진다.
+
+fields_pond_derby:
+  name: "<c:accent>들판 저수지 겨루기"
+  zone: whispering_fields
+  tables: [fish_whispering_fields]
+  times: ["12:00", "21:00"]
+  duration_seconds: 720
+  min_catches: 3
+  participation: {xp: 6, gold: [10, 20]}
+  places:
+    first: {xp: 30, gold: 120, seals: 6}
+    second: {xp: 20, gold: 70, seals: 4}
+    third: {xp: 12, gold: 40, seals: 2}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_fields
+  description:
+    - 갈대피리 마을 사람들이 점심 먹고 저수지에 모인다.
+    - 붕어 손바닥 재는 소리가 방앗간까지 들린다.
+
+rustwood_creek_bout:
+  name: "<c:accent>녹슨 개울 승부"
+  zone: rustwood
+  tables: [fish_rustwood]
+  times: ["13:30", "22:00"]
+  days: [monday, wednesday, friday, saturday, sunday]
+  duration_seconds: 720
+  min_catches: 3
+  participation: {xp: 6, gold: [20, 40]}
+  places:
+    first: {xp: 30, gold: 220, seals: 7}
+    second: {xp: 20, gold: 130, seals: 5}
+    third: {xp: 12, gold: 70, seals: 3}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_rustwood
+  description:
+    - 쇳물 섞인 개울이라 메기가 유난히 크다.
+    - 톱니골 기술자들이 퇴근길에 한 판 붙는다.
+
+glass_lake_cup:
+  name: "<c:accent>유리 호수 잔치"
+  zone: glass_dunes
+  tables: [fish_glass_dunes]
+  times: ["15:00", "20:30"]
+  days: [tuesday, thursday, saturday, sunday]
+  duration_seconds: 720
+  min_catches: 3
+  participation: {xp: 6, gold: [30, 60]}
+  places:
+    first: {xp: 30, gold: 360, seals: 8}
+    second: {xp: 20, gold: 210, seals: 5}
+    third: {xp: 12, gold: 120, seals: 3}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_dunes
+  description:
+    - 대상단이 물값을 걸고 여는 잔치. 이긴 사람은 우물물을 한 해 공짜로 마신다고 한다.
+    - 모래무지는 작아도 잉어가 걸리면 판이 뒤집힌다.
+
+tundra_ice_hole:
+  name: "<c:accent>얼음 구멍 버티기"
+  zone: hushed_tundra
+  tables: [fish_hushed_tundra]
+  times: ["16:30", "23:00"]
+  days: [monday, thursday, friday, sunday]
+  duration_seconds: 900
+  min_catches: 3
+  participation: {xp: 7, gold: [40, 80]}
+  places:
+    first: {xp: 32, gold: 520, seals: 9}
+    second: {xp: 21, gold: 300, seals: 6}
+    third: {xp: 13, gold: 170, seals: 3}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_tundra
+  description:
+    - 종지기 야영지 사람들이 얼음을 깨고 둘러앉는다. 손이 먼저 얼면 진다.
+    - 열목어 한 마리면 빙어 열 마리 몫이다.
+
+mire_lantern_night:
+  name: "<c:accent>늪 등불 밤낚시"
+  zone: ashen_mire
+  tables: [fish_ashen_mire]
+  times: ["22:30", "01:00"]
+  duration_seconds: 900
+  min_catches: 3
+  participation: {xp: 7, gold: [50, 100]}
+  places:
+    first: {xp: 32, gold: 700, seals: 10}
+    second: {xp: 21, gold: 410, seals: 6}
+    third: {xp: 13, gold: 230, seals: 4}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_mire
+  description:
+    - 잿빛 나루 뱃사공들이 등불을 물에 띄워 놓고 연다.
+    - 가물치는 등불 그림자 밑에서 문다는 말이 있다.
+
+deep_blind_pool:
+  name: "<c:accent>눈먼 웅덩이 시합"
+  zone: hollow_deep
+  tables: [fish_hollow_deep]
+  times: ["18:00"]
+  days: [tuesday, wednesday, saturday]
+  duration_seconds: 900
+  min_catches: 3
+  participation: {xp: 7, gold: [70, 130]}
+  places:
+    first: {xp: 32, gold: 900, seals: 11}
+    second: {xp: 21, gold: 520, seals: 7}
+    third: {xp: 13, gold: 300, seals: 4}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_deep
+  description:
+    - 빛 없는 물이라 찌가 안 보인다. 손끝으로 입질을 읽어야 한다.
+    - 칠성장어가 걸리면 줄을 놓치지 말 것.
+
+belfry_bell_fishers:
+  name: "<c:accent>종탑 아래 낚시꾼들"
+  zone: fallen_belfry
+  tables: [fish_fallen_belfry]
+  times: ["20:00"]
+  days: [wednesday, saturday, sunday]
+  duration_seconds: 900
+  min_catches: 3
+  participation: {xp: 8, gold: [90, 160]}
+  places:
+    first: {xp: 34, gold: 1200, seals: 12}
+    second: {xp: 22, gold: 700, seals: 8}
+    third: {xp: 14, gold: 400, seals: 5}
+  first_win_item: festival_fishing_rod
+  win_title: act_t_belfry
+  description:
+    - 무너진 종 조각이 가라앉은 호수. 황금 잉어를 본 사람은 많지만 들어 올린 사람은 적다.
+    - 종이 한 번 울리면 시작, 두 번 울리면 끝.

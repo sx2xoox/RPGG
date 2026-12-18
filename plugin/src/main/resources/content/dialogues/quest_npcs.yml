@@ -5,9 +5,21 @@ brita:
   npc: brita
   start:
     - {if: {not_met: brita}, node: first}
+    - {if: {flag: {key: quest.ch1.bran, value: 1}}, node: after_bran_work}
+    - {if: {flag: {key: quest.ch1.bran, value: 2}}, node: after_bran_knights}
+    - {if: {flag: {key: quest.ch1.bran, value: 3}}, node: after_bran_sold}
     - {if: {quest: {id: ch1_09_bran, state: completed}}, node: greet_after}
     - greet
   nodes:
+    after_bran_work:
+      text: "졸개 애들이 고드네 물레를 고쳤어. 굴대를 두 번이나 거꾸로 끼웠다더구먼. 그래도 돌아. 밥 멕인 보람이 있어."
+      next: greet_after
+    after_bran_knights:
+      text: "기사단 사람이 졸개들 데려갔어. 줄줄이 묶어서. 걔들 어매들이 신전 앞에서 한참 울었어. 법대로 한 거여. 그려, 법대로."
+      next: greet_after
+    after_bran_sold:
+      text: "상회 마차가 졸개들 싣고 갔어. 그 뒤로 마을 사람들이 니 얘기를 덜 혀. 나쁜 뜻은 아녀. 그냥 덜 혀."
+      next: greet_after
     first:
       text: "어서 와. 항구에서 왔지? 칼 찬 걸 보니 그려. …아니면 그냥 지나가는 길이여? 어느 쪽이든 앉아. 서 있으면 다리 아퍼."
       next: greet
@@ -49,9 +61,21 @@ selma:
   npc: selma
   start:
     - {if: {not_met: selma}, node: first}
+    - {if: {flag: {key: quest.ch3.selma, value: 1}}, node: after_ledger_audit}
+    - {if: {flag: {key: quest.ch3.selma, value: 2}}, node: after_ledger_burned}
+    - {if: {flag: {key: quest.ch3.selma, value: 3}}, node: after_ledger_clean}
     - {if: {quest: {id: ch3_06_isera, state: completed}}, node: greet_after}
     - greet
   nodes:
+    after_ledger_audit:
+      text: "본점 감사단이 저희 지부 장부를 여덟 상자 가져갔습니다. 돌려줄 때는 아홉 상자일 겁니다. 감사 보고서까지 붙여서요."
+      next: greet
+    after_ledger_burned:
+      text: "기사단과는 이제 물 한 바가지에 3골드에 거래합니다. 다른 손님은 2골드. 차별이 아닙니다. 장부 정리 비용입니다."
+      next: greet
+    after_ledger_clean:
+      text: "어서 오십시오. 당신은 그늘값도, 물값도 받지 않습니다. 장부에 없는 손님이니까요. 장부에 없는 건 값도 없습니다."
+      next: greet
     first:
       text: "유리 상회 오아시스 지부, 셀마입니다. 물은 한 바가지에 2골드, 그늘은 무료입니다. 오늘만."
       next: greet

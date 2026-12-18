@@ -73,6 +73,7 @@ EQUIP_LAYERS = {
     "humanoid_baby": "humanoid_baby",
     "wings": "wings",
     "horse_body": "horse_body",
+    "wolf_body": "wolf_body",          # mob bodies: wolf coats (docs/modules/mob_bodies.md)
 }
 STRIP_MODEL_KEYS = {"groups", "credit", "format_version", "texture_size_note"}
 
@@ -250,6 +251,8 @@ def build_items(ctx: BuildContext):
             ctx.put_json(f"assets/{NS}/models/item/{cid}.json", cmodel)
             ctx_cases.append({"when": list(cm["when"]), "model": {"type": "minecraft:model", "model": f"{NS}:item/{cid}"}})
         root = {"type": "minecraft:model", "model": f"{NS}:item/{ident}"}
+        if d.get("tints"):  # tint sources for faces with tintindex (mob bodies: hurt tint via custom_model_data)
+            root["tints"] = copy.deepcopy(d["tints"])
         if ctx_cases:
             root = {"type": "minecraft:select", "property": "minecraft:display_context",
                     "cases": ctx_cases, "fallback": root}

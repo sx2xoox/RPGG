@@ -1,0 +1,21 @@
+# RESONA 물고기 크기표. 형식: docs/modules/diversity_activities.md §2
+# length: [최소, 최대] cm. 낚을 때마다 이 사이에서 길이를 굴린다(작은 쪽이 흔하다).
+# 상위 20% 큰 놈, 5% 대어, 1% 기록급. rarity(1–2)는 대회 점수 배율: 귀한 물고기가 점수를 더 준다.
+
+mackerel:          {length: [22, 46], rarity: 1.0}
+horse_mackerel:    {length: [18, 40], rarity: 1.1}
+crucian_carp:      {length: [10, 34], rarity: 1.0}
+pale_chub:         {length: [9, 24], rarity: 1.15}
+catfish:           {length: [30, 98], rarity: 1.0}
+mandarin_fish:     {length: [20, 58], rarity: 1.25}
+sand_gudgeon:      {length: [8, 22], rarity: 1.0}
+carp:              {length: [28, 102], rarity: 1.2}
+smelt:             {length: [9, 20], rarity: 1.0}
+lenok:             {length: [30, 76], rarity: 1.3}
+snakehead:         {length: [35, 92], rarity: 1.0}
+eel:               {length: [40, 118], rarity: 1.15}
+blind_cavefish:    {length: [7, 19], rarity: 1.0}
+lamprey:           {length: [30, 84], rarity: 1.3}
+trout:             {length: [24, 72], rarity: 1.0}
+masu_salmon:       {length: [32, 78], rarity: 1.25}
+golden_carp:       {length: [30, 96], rarity: 2.0}

@@ -64,12 +64,18 @@ belfry_crown_shard:
         reply:
           - "거래 성사. 고마워. 진심이야. 아, 진심은 내 장사 원칙에 없는데. 오늘만."
         flags: {quest.side.crown_shard: 1}
+        rewards:
+          gold: 400
+          gold_per_level: 10
       - label: 세엘에게 돌려준다
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
           - "에이… 그래. 그 아가씨가 이걸 보면 울겠지. 우는 건 못 봐. 장사꾼은 눈물에 약해. 가져가."
         flags: {quest.side.crown_shard: 2}
         reputation: {bellwardens: 50}
+        rewards:
+          items:
+            - scroll_protection:1
   stages:
     - id: shard
       journal: 종고리 파편 근처의 식지 않은 종 조각들을 물리치고 쓸 만한 조각 하나를 주워 온다.

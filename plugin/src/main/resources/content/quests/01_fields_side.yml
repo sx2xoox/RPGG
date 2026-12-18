@@ -218,7 +218,33 @@ fields_old_ram:
   complete:
     lines:
       - "…그래요. 뿔은 두고 갔네요. 금 간 자리로 바람이 지나가요. 들어 봐요. 작게 울죠."
-      - "선돌 곁에 놓아둘게요. 돌이랑 같이 울라고."
+      - "이 뿔은 당신이 들고 왔으니 당신이 정해요. 나는 어느 쪽이든 안 말려요."
+    choices:
+      - label: 선돌 곁에 둔다
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "그래요. 돌이랑 같이 울라고. 북풍이 불면 둘이 화음을 넣을 거예요. 뿔이 조금 높게."
+        flags: {quest.side.old_ram: 1}
+        reputation: {wildbloom: 20}
+        rewards:
+          xp_share: 0.1
+      - label: 포포에게 뿔피리로 준다
+        tooltip: "<c:muted>포포가 양을 부를 수 있게</c:muted>"
+        reply:
+          - "포포한테요? …좋네요. 그 애 양들은 늘 없어지니까. 금 간 데를 막지 말고 그대로 불라고 해요. 그래야 숫양 소리가 나요."
+        flags: {quest.side.old_ram: 2}
+        rewards:
+          items:
+            - four_leaf_clover:1
+      - label: 상회에 판다
+        tooltip: "<c:muted>유리 상회 평판 · 들꽃 순례단 평판 하락</c:muted>"
+        reply:
+          - "공명편이 박힌 뿔은 비싸대요. 상회 사람들이 그런 건 잘 알죠. …가져가요. 안 말린다고 했잖아요."
+        flags: {quest.side.old_ram: 3}
+        reputation: {glass_consortium: 20, wildbloom: -15}
+        rewards:
+          gold: 30
+          gold_per_level: 3
   stages:
     - id: ram
       journal: 들판을 떠도는 금간뿔 숫양을 찾아 쓰러뜨린다. 숫양은 정예다.
