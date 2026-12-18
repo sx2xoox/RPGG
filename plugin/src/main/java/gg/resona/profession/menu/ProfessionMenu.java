@@ -150,6 +150,7 @@ public final class ProfessionMenu extends Menu {
         ProfessionData.Entry e = ctx.progress().data(s).entry(p);
         List<Component> lore = new ArrayList<>();
         int chosen = 0;
+        int ready = 0;
         for (int m : ProfessionDef.MILESTONES) {
             String id = e.perks.get(String.valueOf(m));
             PerkDef perk = id == null || def == null ? null : def.perk(id).orElse(null);
@@ -158,12 +159,14 @@ public final class ProfessionMenu extends Menu {
                 lore.add(Ui.line(e.level >= m ? "profession.menu.pip.active" : "profession.menu.pip.inactive",
                         Text.ph("milestone", m), Text.ph("perk", Text.mm(Text.escape(perk.name())))));
             } else {
+                if (e.level >= m) ready++;
                 lore.add(Ui.line(e.level >= m ? "profession.menu.pip.ready" : "profession.menu.pip.locked", Text.ph("milestone", m)));
             }
         }
         lore.add(Component.empty());
         lore.add(Ui.line("profession.menu.pip.hint"));
-        String model = chosen == 0 ? "gui/toggle_off" : "gui/toggle_on";
+        // Perk medallion (ART §14.2): gold pip = chosen, hollow green = milestone reached and a perk waiting, carved = locked.
+        String model = "gui/perk_pips/" + Math.min(4, chosen) + "_" + Math.min(4 - Math.min(4, chosen), ready);
         return Ui.icon(model, chosen == 0 ? Material.GRAY_DYE : Material.LIME_DYE,
                 Ui.line("profession.menu.pip.name", Text.ph("count", chosen)), lore);
     }
