@@ -329,7 +329,7 @@ public abstract class ActiveEvent {
                 for (int i = 0; i < rolls; i++) adv.items().rollAndDrop(def.rewards().loot(), p, drop, level);
                 if (ThreadLocalRandom.current().nextDouble() < def.rewards().mapChance() * f) director.treasureMap(p, zone);
                 Messages.send(p, first ? "adventure.event.reward.success_first" : "adventure.event.reward.success",
-                        Text.ph("event", title()), Text.ph("xp", granted), Text.ph("gold", gold),
+                        Text.ph("event", title()), Text.ph("xp", granted), Text.ph("coins", gold),
                         Text.ph("share", Math.round(share * 100)));
             } else {
                 Messages.send(p, "adventure.event.reward.failed", Text.ph("event", title()), Text.ph("xp", granted));

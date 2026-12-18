@@ -44,7 +44,7 @@ nameplate:
     # D: 끈다. 큰 판(가로 약 3블록)이 옆 노점 판과 겹치고 차양에 걸린다.
     stall:
       bands: [A, B, C]
-      A: {forward: 0.6, lift: 0.48, scale: 0.85}
+      A: {forward: 0.6, lift: 0.64, scale: 0.85}
       B: {forward: 0.6, lift: 0.22, scale: 0.9}
       C: {ahead: 2.9, top: 2.95, scale: 0.8}
   npc:

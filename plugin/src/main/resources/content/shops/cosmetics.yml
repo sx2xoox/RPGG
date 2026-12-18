@@ -1,0 +1,40 @@
+# 꾸밈 상점(docs/modules/diversity_cosmetics.md). 카심의 마구간(첫 탈것), 에미의 염료 선반(기본 염료).
+# 대화 확장으로 연다(modules/cosmetic.yml npc-services).
+
+stable:
+  name: 상단 마구간
+  sell_rate: 1.0
+  categories:
+    mounts:
+      name: 탈것
+      icon: cosmetic/mount/reed_ram
+      entries:
+        reed_ram:
+          item: mount_reed_ram
+          price: 1500
+          requires: {level: 15}
+
+dye_stall:
+  name: 에미의 염료 선반
+  sell_rate: 1.0
+  categories:
+    dyes:
+      name: 염료
+      icon: cosmetic/dye/indigo
+      entries:
+        indigo:
+          item: dye_indigo
+          price: 120
+        slate:
+          item: dye_slate
+          price: 120
+        moss:
+          item: dye_moss
+          price: 160
+        walnut:
+          item: dye_walnut
+          price: 160
+        ochre:
+          item: dye_ochre
+          price: 220
+          requires: {level: 15}

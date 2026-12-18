@@ -31,7 +31,7 @@ public final class ExchangeMenu extends CosmeticMenu {
     private int tab;
 
     public ExchangeMenu(Player viewer, CosmeticService svc, @Nullable Runnable back) {
-        super(viewer, svc, "menu.bg.cosmetic_companions", back);
+        super(viewer, svc, "menu.bg.cosmetic_exchange", back);
     }
 
     @Override

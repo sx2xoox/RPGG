@@ -9,7 +9,7 @@ public final class RewardMath {
     private RewardMath() {
     }
 
-    /** Contribution factor: half a reward at the 10% floor, full from half the top score. */
+    /** Contribution factor: half a reward near zero share (60% at the 10% floor), full from half the top score. */
     public static double factor(double share) {
         if (!(share > 0)) return 0;
         return 0.5 + 0.5 * Math.min(1, share / 0.5);

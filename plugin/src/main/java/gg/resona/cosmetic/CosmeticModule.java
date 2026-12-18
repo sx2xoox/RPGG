@@ -11,6 +11,7 @@ import gg.resona.core.text.Messages;
 import gg.resona.cosmetic.command.CosmeticCommand;
 import gg.resona.cosmetic.companion.MountController;
 import gg.resona.cosmetic.companion.PetController;
+import gg.resona.cosmetic.content.ContentLookup;
 import gg.resona.cosmetic.content.CosmeticValidator;
 import gg.resona.cosmetic.content.DyeParser;
 import gg.resona.cosmetic.content.MountParser;
@@ -23,37 +24,24 @@ import gg.resona.cosmetic.ui.CosmeticMenu;
 import gg.resona.cosmetic.ui.Screens;
 import gg.resona.cosmetic.wardrobe.AppearanceCatalog;
 import gg.resona.cosmetic.wardrobe.LookProvider;
-import gg.resona.economy.shop.ShopCategory;
-import gg.resona.economy.shop.ShopDef;
-import gg.resona.economy.shop.ShopEntry;
 import gg.resona.item.ItemService;
-import gg.resona.item.loot.LootEntry;
-import gg.resona.item.loot.LootPool;
-import gg.resona.item.loot.LootTable;
-import gg.resona.item.model.ItemDef;
 import gg.resona.npc.DialogueService;
 import gg.resona.npc.hook.ActionHook;
 import gg.resona.npc.hook.DialogueExtension;
 import gg.resona.npc.hook.NpcContext;
-import gg.resona.profession.model.RecipeDef;
 import gg.resona.profile.PlayerSession;
-import gg.resona.progression.achievement.AchievementDef;
 import gg.resona.progression.achievement.CosmeticCounter;
-import gg.resona.progression.reputation.FactionDef;
-import gg.resona.progression.season.SeasonDef;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Appearance and collection (외형·수집, GDD §0.8): wardrobe looks, dyes, companion pets, mounts and the collection
@@ -178,109 +166,37 @@ public final class CosmeticModule implements RpgModule {
             });
         }
         extension = (s, ctx) -> {
+            List<DialogueExtension.Choice> out = new ArrayList<>(2);
             Kind k = config.npcServices().get(ctx.npcId());
-            if (k == null) return List.of();
-            String what = switch (k) {
-                case APPEARANCE -> "wardrobe";
-                case PET -> "pets";
-                case MOUNT -> "mounts";
-                case DYE -> "collection";
-            };
-            return List.of(new DialogueExtension.Choice(Messages.get("cosmetic.npc." + what), List.of(Messages.get("cosmetic.npc." + what + "_tip")),
-                    CosmeticMenu.icon("gui/cosmetic/tab_" + (k == Kind.APPEARANCE ? "appearance" : k.id()), org.bukkit.Material.PAPER,
-                            Component.empty(), List.of()),
-                    p -> screens.open(p, what, null)));
+            if (k != null) {
+                String what = switch (k) {
+                    case APPEARANCE -> "wardrobe";
+                    case PET -> "pets";
+                    case MOUNT -> "mounts";
+                    case DYE -> "collection";
+                };
+                out.add(new DialogueExtension.Choice(Messages.get("cosmetic.npc." + what), List.of(Messages.get("cosmetic.npc." + what + "_tip")),
+                        CosmeticMenu.icon("gui/cosmetic/tab_" + (k == Kind.APPEARANCE ? "appearance" : k.id()), org.bukkit.Material.PAPER,
+                                Component.empty(), List.of()),
+                        p -> screens.open(p, what, null)));
+            }
+            String shop = config.npcShops().get(ctx.npcId());
+            ActionRegistry ar = ActionRegistry.of(plugin.services());
+            if (shop != null && ar.hasPrefix("shop") && Messages.has("cosmetic.npc.shop." + shop)) {
+                out.add(new DialogueExtension.Choice(Messages.get("cosmetic.npc.shop." + shop),
+                        List.of(Messages.get("cosmetic.npc.shop." + shop + "_tip")),
+                        CosmeticMenu.icon("gui/shop", org.bukkit.Material.PAPER, Component.empty(), List.of()),
+                        p -> ar.run(p, "shop:" + shop)));
+            }
+            return out;
         };
         dialogue.addExtension(extension);
     }
 
     private CosmeticValidator.Lookup lookup(ContentManager cm) {
-        return new CosmeticValidator.Lookup() {
-            @SuppressWarnings("unchecked")
-            private <T> Map<String, T> reg(String dir) {
-                return cm.registry(dir).map(r -> (Map<String, T>) r.asMap()).orElse(null);
-            }
-
-            @Override
-            public String itemCategory(String item) {
-                if (items == null) return "token";
-                ItemDef d = items.def(item).orElse(null);
-                return d == null ? null : d.category().name().toLowerCase(Locale.ROOT);
-            }
-
-            @Override
-            public Boolean tableGives(String table, String item) {
-                Map<String, LootTable> t = reg("loot_tables");
-                if (t == null) return true;
-                if (!t.containsKey(table)) return null;
-                return gives(t, table, item, new HashSet<>());
-            }
-
-            private boolean gives(Map<String, LootTable> t, String table, String item, Set<String> seen) {
-                LootTable lt = t.get(table);
-                if (lt == null || !seen.add(table)) return false;
-                for (LootPool p : lt.pools()) {
-                    for (LootEntry e : p.entries()) {
-                        if (e instanceof LootEntry.ItemEntry ie && ie.itemId().equals(item)) return true;
-                        if (e instanceof LootEntry.TableEntry te && gives(t, te.tableId(), item, seen)) return true;
-                    }
-                }
-                return false;
-            }
-
-            @Override
-            public Boolean shopSells(String shop, String item) {
-                Map<String, ShopDef> s = reg("shops");
-                if (s == null) return true;
-                ShopDef d = s.get(shop);
-                if (d == null) return null;
-                for (ShopCategory c : d.categories()) for (ShopEntry e : c.entries()) if (item.equals(e.itemId())) return true;
-                return false;
-            }
-
-            @Override
-            public Boolean recipeMakes(String recipe, String item) {
-                Map<String, RecipeDef> r = reg("recipes");
-                if (r == null) return true;
-                RecipeDef d = r.get(recipe);
-                if (d == null) return null;
-                return d.output() != null && item.equals(d.output().item());
-            }
-
-            @Override
-            public Boolean factionGives(String faction, int rank, String item) {
-                Map<String, FactionDef> f = reg("factions");
-                if (f == null) return true;
-                FactionDef d = f.get(faction);
-                if (d == null) return null;
-                for (FactionDef.ItemReward r : d.rankRewards().getOrDefault(rank, List.of())) if (item.equals(r.item())) return true;
-                if (d.shop() != null && !d.shop().isEmpty()) {
-                    Boolean sold = shopSells(d.shop(), item);
-                    if (Boolean.TRUE.equals(sold)) return true;
-                }
-                return false;
-            }
-
-            @Override
-            public Boolean seasonGives(String season, int tier, String item) {
-                Map<String, SeasonDef> s = reg("seasons");
-                if (s == null) return true;
-                SeasonDef d = s.get(season);
-                if (d == null) return null;
-                for (SeasonDef.Reward r : d.rewards()) {
-                    if (r.tier() == tier && r.kind() == SeasonDef.RewardKind.ITEM && item.equals(r.id())) return true;
-                }
-                return false;
-            }
-
-            @Override
-            public Integer achievementTiers(String id) {
-                Map<String, AchievementDef> a = reg("achievements");
-                if (a == null) return 99;
-                AchievementDef d = a.get(id);
-                return d == null ? null : d.tiers().size();
-            }
-        };
+        ItemService it = items;
+        return new ContentLookup(it == null ? null : id -> it.def(id).orElse(null),
+                dir -> cm.registry(dir).map(r -> (Map<String, ?>) r.asMap()).orElse(null));
     }
 
     @Override

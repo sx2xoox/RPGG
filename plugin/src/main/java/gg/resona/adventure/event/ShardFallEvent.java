@@ -36,6 +36,9 @@ final class ShardFallEvent extends ActiveEvent {
 
     private static final Particle.DustOptions GLOW = new Particle.DustOptions(Color.fromRGB(0x7FE3E0), 1.6f);
     private static final int WARN_SECONDS = 6;
+    /** adventure/shard_fall stands on model y -14: 1.65 above the ground at scale 1.2 (16 texels per block). */
+    private static final double CRYSTAL_Y = 1.65;
+    private static final float CRYSTAL_SCALE = 1.2f;
 
     private final EventParams.ShardFall p;
     private final List<String> pool;
@@ -100,14 +103,14 @@ final class ShardFallEvent extends ActiveEvent {
     private void fall(long now) {
         phase = 1;
         phaseAt = now;
-        crystal = keep(Displays.item(center.clone().add(0, 0.6, 0), Displays.model("adventure/shard_fall", Material.AMETHYST_CLUSTER), 2.4f, owner()));
+        crystal = keep(Displays.item(center.clone().add(0, CRYSTAL_Y, 0), Displays.model("adventure/shard_fall", Material.AMETHYST_CLUSTER), CRYSTAL_SCALE, owner()));
         crystal.setTransformation(new org.bukkit.util.Transformation(new Vector3f(0, 40, 0), new org.joml.Quaternionf(),
-                new Vector3f(2.4f), new org.joml.Quaternionf()));
+                new Vector3f(CRYSTAL_SCALE), new org.joml.Quaternionf()));
         crystal.setGlowing(true);
         crystal.setGlowColorOverride(Color.fromRGB(0x7FE3E0));
         crystal.setBrightness(new org.bukkit.entity.Display.Brightness(15, 15));
         adv.plugin.getServer().getScheduler().runTaskLater(adv.plugin, () -> {
-            if (crystal.isValid()) Displays.animate(crystal, new Vector3f(), 25f, 2.4f, 22);
+            if (crystal.isValid()) Displays.animate(crystal, new Vector3f(), 25f, CRYSTAL_SCALE, 22);
         }, 2L);
         center.getWorld().playSound(net.kyori.adventure.sound.Sound.sound(org.bukkit.Sound.ITEM_TRIDENT_THUNDER,
                 Sound.Source.AMBIENT, 2.5f, 1.4f), center.getX(), center.getY(), center.getZ());
@@ -145,7 +148,7 @@ final class ShardFallEvent extends ActiveEvent {
             nodes.add(new Node("n" + i, at, d, hit));
         }
         if (crystal != null) {
-            Location keepAt = center.clone().add(0, 0.6, 0);
+            Location keepAt = center.clone().add(0, CRYSTAL_Y, 0);
             crystal.teleport(keepAt);
         }
         toastNear(cfg().announceRadius() * 0.5, Toast.Kind.QUEST, Messages.get("adventure.event.shard_fall.landed"));
@@ -194,6 +197,7 @@ final class ShardFallEvent extends ActiveEvent {
         if (s != null) adv.wallet().deposit(s, Currency.SHARD, shards, "event:" + def.id());
         pl.sendActionBar(Messages.get("adventure.event.shard_fall.harvested", Text.ph("shards", shards),
                 Text.ph("done", harvested), Text.ph("total", p.shards())));
+        Adv.activity(pl, "shard_harvest", java.util.Map.of("zone", zone, "event", def.id()));
     }
 
     @Override

@@ -1,0 +1,104 @@
+# RESONA 탈것. 형식: docs/modules/diversity_cosmetics.md §7.2
+# speed 는 말 이동 속도 값(0.24 ≈ 초당 10블록). 서버 상한 mounts.max-speed 를 넘지 않는다.
+
+reed_ram:
+  name: 갈대밭 숫양
+  description: [들판 목동들이 짐을 싣던 숫양. 뿔에 갈대 끈을 감아 길들인다.]
+  rarity: common
+  region: fields
+  item: mount_reed_ram
+  model: mount/reed_ram
+  stride: [mount/reed_ram_a, mount/reed_ram_b]
+  speed: 0.24
+  jump: 0.55
+  scale: 1.0
+  seat: 0.95
+  order: 1
+  sources:
+    - {type: shop, shop: stable}
+
+mire_buffalo:
+  name: 늪 물소
+  description: [진흙탕에서도 발이 빠지지 않는다. 느긋하게 걷지만 멈추지는 않는다.]
+  rarity: uncommon
+  region: mire
+  item: mount_mire_buffalo
+  model: mount/mire_buffalo
+  stride: [mount/mire_buffalo_a, mount/mire_buffalo_b]
+  speed: 0.25
+  jump: 0.45
+  scale: 1.0
+  seat: 1.0
+  order: 2
+  sources:
+    - {type: reputation, faction: wildbloom, rank: 6}
+    - {type: tokens, cost: 45}
+
+dune_strider:
+  name: 사구 활보새
+  description: [날지 못하는 대신 다리가 길다. 상회 대상들이 모래 위에서 탄다.]
+  rarity: uncommon
+  region: dunes
+  item: mount_dune_strider
+  model: mount/dune_strider
+  stride: [mount/dune_strider_a, mount/dune_strider_b]
+  speed: 0.26
+  jump: 0.7
+  scale: 1.0
+  seat: 1.05
+  order: 3
+  sources:
+    - {type: reputation, faction: glass_consortium, rank: 5}
+    - {type: tokens, cost: 40}
+
+clockwork_stag:
+  name: 태엽 사슴
+  description: [녹슨 숲 장인들이 쓰러진 사슴을 본떠 만들었다. 걸을 때 째깍 소리가 난다.]
+  rarity: rare
+  region: rustwood
+  item: mount_clockwork_stag
+  model: mount/clockwork_stag
+  stride: [mount/clockwork_stag_a, mount/clockwork_stag_b]
+  speed: 0.27
+  jump: 0.6
+  scale: 1.0
+  seat: 1.0
+  order: 4
+  sources:
+    - {type: craft, recipe: smith_mount_clockwork_stag}
+    - {type: drop, table: zone_rustwood_boss}
+
+frost_wolf:
+  name: 흰갈기 늑대
+  description: [무리에서 떨어져 사람 곁에 남은 늑대. 등에 탄 사람을 자주 돌아본다.]
+  rarity: rare
+  region: tundra
+  item: mount_frost_wolf
+  model: mount/frost_wolf
+  stride: [mount/frost_wolf_a, mount/frost_wolf_b]
+  speed: 0.27
+  jump: 0.65
+  scale: 1.0
+  seat: 0.9
+  order: 5
+  sources:
+    - {type: drop, table: zone_tundra_boss}
+    - {type: achievement, id: combat_boss_hunt, tier: 2}
+
+brass_horse:
+  name: 놋쇠 태엽말
+  description: [종동과 놋쇠로 짠 말. 태엽을 감는 열쇠가 안장 밑에 꽂혀 있다.]
+  rarity: epic
+  region: belfry
+  item: mount_brass_horse
+  model: mount/brass_horse
+  stride: [mount/brass_horse_a, mount/brass_horse_b]
+  speed: 0.28
+  jump: 0.6
+  scale: 1.0
+  seat: 1.05
+  order: 6
+  sources:
+    - {type: drop, table: world_boss}
+    - {type: achievement, id: combat_herald, tier: 2}
+    - {type: tokens, cost: 60}

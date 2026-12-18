@@ -1,0 +1,32 @@
+# Dye zones of worn armor (docs/modules/diversity_cosmetics.md §6, tools/pack/rpack/dye_zones.py).
+# For each equipment asset: the palette ramps that a wardrobe dye recolours (its cloth / leather / lacquer),
+# never metal trim, gold or the ink outline. <id>__cantor variants inherit their base id's zones.
+dye_zones:
+  belfry_heavy: [hp]          # tabard
+  belfry_light: [hp]          # coat
+  belfry_robe: [vio]          # robe body
+  deep_heavy: [vio]           # lacquered plates
+  deep_light: [vio]
+  deep_robe: [vio]
+  dunes_heavy: [parch]        # wraps over the plate
+  dunes_light: [parch]
+  dunes_robe: [parch]
+  fields_heavy: [leather, cloth]
+  fields_light: [uncommon]    # green jerkin
+  fields_robe: [cloth]
+  mire_heavy: [cloth]
+  mire_light: [xp]
+  mire_robe: [cloth]
+  resonant_heavy: [parch]
+  resonant_light: [parch]
+  resonant_robe: [cyan]
+  rustwood_heavy: [uncommon]
+  rustwood_light: [xp]
+  rustwood_robe: [uncommon]
+  set_ashen_choir: [common]
+  set_bellwarden_oath: [set]
+  set_prism_sage: [common]
+  set_windrunner: [common]
+  tundra_heavy: [mp]
+  tundra_light: [ash]
+  tundra_robe: [mp]

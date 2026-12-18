@@ -224,6 +224,16 @@ t_legend_keeper:
   description: 「주황빛」 금장
   source: codex
   order: 243
+t_wardrobe_rich:
+  name: "<c:secondary>옷장 부자"
+  description: 「옷장 정리」 금장
+  source: achievement
+  order: 244
+t_small_zoo:
+  name: "<c:secondary>작은 동물원"
+  description: 「따라오는 것들」 금장
+  source: achievement
+  order: 245
 
 # ── 숨은 업적 ──────────────────────────────────────
 t_rat_catcher:
@@ -255,6 +265,74 @@ t_lighthouse_regular:
   description: 숨은 업적
   source: achievement
   order: 304
+  hidden: true
+
+# ── 숨은 업적: 열린 세계(adventure) ─────────────────
+t_shard_picker:
+  name: "<c:muted>파편 줍는 이"
+  description: 숨은 업적
+  source: achievement
+  order: 320
+  hidden: true
+t_caravan_guard:
+  name: "<c:muted>상단 호위"
+  description: 숨은 업적
+  source: achievement
+  order: 321
+  hidden: true
+t_rift_closer:
+  name: "<c:muted>틈 막는 사람"
+  description: 숨은 업적
+  source: achievement
+  order: 322
+  hidden: true
+t_seven_names:
+  name: "<c:muted>일곱 이름을 아는 이"
+  description: 숨은 업적
+  source: achievement
+  order: 323
+  hidden: true
+t_odd_hunter:
+  name: "<c:muted>별종 사냥꾼"
+  description: 숨은 업적
+  source: achievement
+  order: 324
+  hidden: true
+t_town_talk:
+  name: "<c:muted>동네 소문의 끝"
+  description: 숨은 업적
+  source: achievement
+  order: 325
+  hidden: true
+t_odd_collector:
+  name: "<c:muted>별종 수집가"
+  description: 숨은 업적
+  source: achievement
+  order: 326
+  hidden: true
+t_treasure_digger:
+  name: "<c:muted>삽질의 달인"
+  description: 숨은 업적
+  source: achievement
+  order: 327
+  hidden: true
+t_off_the_page:
+  name: "<c:muted>지도 밖 산책자"
+  description: 숨은 업적
+  source: achievement
+  order: 328
+  hidden: true
+t_riddle_solver:
+  name: "<c:muted>수수께끼 풀이꾼"
+  description: 숨은 업적
+  source: achievement
+  order: 329
+  hidden: true
+t_road_regular:
+  name: "<c:muted>떠돌이 단골"
+  description: 숨은 업적
+  source: achievement
+  order: 330
   hidden: true
 
 # ── 평판 ──────────────────────────────────────────

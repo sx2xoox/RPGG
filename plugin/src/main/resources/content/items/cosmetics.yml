@@ -1,0 +1,377 @@
+# RESONA item content. Format: docs/modules/item.md
+# 꾸밈 해금 아이템(docs/modules/diversity_cosmetics.md §1). 손에 들고 우클릭하면 계정 수집에 오르고 한 개가 사라진다.
+# 이미 가진 꾸밈이면 쓰이지 않는다. 거래·우편·거래소로 넘길 수 있다.
+
+pet_reedpipe_finch:
+  name: 피리새 새장
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/pet/reedpipe_finch
+  description: [쓰면 피리새를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, fields]
+
+pet_meadow_lamb:
+  name: 어린 양 목줄
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/pet/meadow_lamb
+  description: [쓰면 들판 어린 양을 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, fields]
+
+pet_clockwork_beetle:
+  name: 태엽 딱정벌레 상자
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/pet/clockwork_beetle
+  description: [쓰면 태엽 딱정벌레를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, rustwood]
+
+pet_rust_moth:
+  name: 쇳가루 나방 고치
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/pet/rust_moth
+  description: [쓰면 쇳가루 나방을 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, rustwood]
+
+pet_glass_gecko:
+  name: 유리 도마뱀 알
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/pet/glass_gecko
+  description: [쓰면 유리 도마뱀을 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, dunes]
+
+pet_frost_owlet:
+  name: 흰 올빼미 둥지
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/pet/frost_owlet
+  description: [쓰면 흰 올빼미 새끼를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, tundra]
+
+pet_lantern_toad:
+  name: 등불 두꺼비 단지
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/pet/lantern_toad
+  description: [쓰면 등불 두꺼비를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, mire]
+
+pet_drift_jelly:
+  name: 심연 해파리 병
+  category: token
+  rarity: epic
+  material: paper
+  stack: 16
+  sell_value: 300
+  model: cosmetic/pet/drift_jelly
+  description: [쓰면 심연 해파리를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, deep]
+
+pet_belfry_dove:
+  name: 종탑 비둘기 새장
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/pet/belfry_dove
+  description: [쓰면 종탑 비둘기를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, belfry]
+
+pet_harbor_cat:
+  name: 항구 고양이 바구니
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/pet/harbor_cat
+  description: [쓰면 항구 고양이를 펫으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, pet, harbor]
+
+mount_reed_ram:
+  name: 갈대밭 숫양 고삐
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/mount/reed_ram
+  description: [쓰면 갈대밭 숫양을 탈것으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, mount, fields]
+
+mount_mire_buffalo:
+  name: 늪 물소 코뚜레
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/mount/mire_buffalo
+  description: [쓰면 늪 물소를 탈것으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, mount, mire]
+
+mount_dune_strider:
+  name: 사구 활보새 굴레
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/mount/dune_strider
+  description: [쓰면 사구 활보새를 탈것으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, mount, dunes]
+
+mount_clockwork_stag:
+  name: 태엽 사슴 열쇠
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/mount/clockwork_stag
+  description: [쓰면 태엽 사슴을 탈것으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, mount, rustwood]
+
+mount_frost_wolf:
+  name: 흰갈기 늑대 목걸이
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/mount/frost_wolf
+  description: [쓰면 흰갈기 늑대를 탈것으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, mount, tundra]
+
+mount_brass_horse:
+  name: 놋쇠 태엽말 열쇠
+  category: token
+  rarity: epic
+  material: paper
+  stack: 16
+  sell_value: 300
+  model: cosmetic/mount/brass_horse
+  description: [쓰면 놋쇠 태엽말을 탈것으로 들인다. 이미 있으면 쓰이지 않는다.]
+  tags: [cosmetic, mount, belfry]
+
+dye_linen:
+  name: 생마 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/linen
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_charcoal:
+  name: 숯먹 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/charcoal
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_slate:
+  name: 청회색 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/slate
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_indigo:
+  name: 쪽빛 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/indigo
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_sky:
+  name: 하늘빛 염료
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/dye/sky
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_moss:
+  name: 이끼빛 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/moss
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_pine:
+  name: 솔잎 염료
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/dye/pine
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_ochre:
+  name: 황토 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/ochre
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_mustard:
+  name: 겨자색 염료
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/dye/mustard
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_madder:
+  name: 꼭두서니 염료
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/dye/madder
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_rust:
+  name: 녹물 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/rust
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_rose:
+  name: 들장미 염료
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/dye/rose
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_mulberry:
+  name: 오디빛 염료
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/dye/mulberry
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_walnut:
+  name: 호두나무 염료
+  category: token
+  rarity: common
+  material: paper
+  stack: 16
+  sell_value: 10
+  model: cosmetic/dye/walnut
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_kingfisher:
+  name: 물총새 염료
+  category: token
+  rarity: epic
+  material: paper
+  stack: 16
+  sell_value: 300
+  model: cosmetic/dye/kingfisher
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_bronze:
+  name: 청동 염료
+  category: token
+  rarity: rare
+  material: paper
+  stack: 16
+  sell_value: 120
+  model: cosmetic/dye/bronze
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_ash:
+  name: 잿빛 염료
+  category: token
+  rarity: uncommon
+  material: paper
+  stack: 16
+  sell_value: 40
+  model: cosmetic/dye/ash
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]
+
+dye_gilt:
+  name: 금박 염료
+  category: token
+  rarity: epic
+  material: paper
+  stack: 16
+  sell_value: 300
+  model: cosmetic/dye/gilt
+  description: [쓰면 옷장 염료에 오른다. 한 번 익히면 몇 번이든 바른다.]
+  tags: [cosmetic, dye]

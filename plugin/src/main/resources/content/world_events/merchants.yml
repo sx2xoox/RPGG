@@ -1,0 +1,81 @@
+# RESONA 떠돌이 상인. 형식: docs/modules/diversity_world.md §2.2 (wandering_merchant)
+# 한 번 짐을 풀면 duration 동안 머문다. 상점은 content/shops/wandering_merchants.yml.
+# lines 는 클릭할 때 하나씩(같은 사람에게 20초에 한 번).
+
+merchant_oso:
+  type: wandering_merchant
+  zones: [whispering_fields, rustwood, hushed_tundra, ashen_mire]
+  weight: 6
+  duration: 480
+  cooldown: 2400
+  wandering_merchant:
+    id: oso
+    name: "<c:gold>땜장이 오소</c:gold>"
+    shop: wandering_tinker
+    skin: wanderer_oso
+    fallback_skin: kai
+    pack: mule
+    lines:
+      - "구멍 난 냄비, 이 빠진 칼, 금 간 투구. 다 고쳐. 마음만 빼고. 그건 내 것도 못 고쳤어."
+      - "어디로 가냐고? 망치 소리가 안 들리는 데로. 그런 데가 고칠 게 제일 많거든."
+      - "값 깎아 달라는 소리는 하지 마. 대신 물 한 모금 주면 덤은 줄게."
+      - "재련석은 하루에 몇 개만 판다. 다 팔아 버리면 내가 쓸 게 없잖아."
+
+merchant_safira:
+  type: wandering_merchant
+  zones: [glass_dunes, whispering_fields, ashen_mire]
+  weight: 6
+  duration: 480
+  cooldown: 2400
+  wandering_merchant:
+    id: safira
+    name: "<c:gold>향신료 상인 사피라</c:gold>"
+    shop: wandering_spices
+    skin: wanderer_safira
+    fallback_skin: zuri
+    slim: true
+    pack: camel
+    lines:
+      - "냄새부터 맡아 보세요. 사는 건 그다음이고요. 냄새는 공짜입니다."
+      - "사구 소금은 바다 소금보다 짜지 않아요. 대신 오래 남죠. 혀에도, 기억에도."
+      - "오늘 해 지기 전에 떠납니다. 내일 오시면 저는 벌써 두 마을 건너에 있을 거예요."
+      - "물약 병이요? 상회 것보다 작은데 진하게 끓였어요. 같은 값에 덜 무겁고요."
+
+merchant_bello:
+  type: wandering_merchant
+  zones: [whispering_fields, rustwood, glass_dunes, hushed_tundra, ashen_mire, hollow_deep, fallen_belfry]
+  weight: 4
+  duration: 420
+  cooldown: 3000
+  wandering_merchant:
+    id: bello
+    name: "<c:gold>지도 장수 벨로</c:gold>"
+    shop: wandering_maps
+    skin: wanderer_bello
+    fallback_skin: ari
+    pack: llama
+    lines:
+      - "이 지도들요? 제가 그린 건 아니에요. 그린 사람들은… 음, 대부분 돌아오지 못했죠. 그래서 싸게 드리는 거예요!"
+      - "펼치는 순간 어디를 가리킬지 정해져요. 저도 몰라요. 그게 재미잖아요."
+      - "하루에 한 장씩만 팔아요. 다 팔면 다음 동네에 가져갈 게 없어서요."
+      - "보물이 나오면 저한테도 얘기해 주세요. 지도 값 올리게요. 농담이에요. 반쯤은."
+
+merchant_hera:
+  type: wandering_merchant
+  zones: [hushed_tundra, hollow_deep, fallen_belfry, glass_dunes]
+  weight: 4
+  duration: 420
+  cooldown: 3000
+  wandering_merchant:
+    id: hera
+    name: "<c:gold>골동품 노파 헤라</c:gold>"
+    shop: wandering_curios
+    skin: wanderer_hera
+    fallback_skin: makena
+    slim: true
+    pack: llama
+    lines:
+      - "젊은이, 그 원석은 내가 자네 나이였을 때 캔 걸세. 그때도 지금도 비쌌지."
+      - "종탑이 무너지던 날 나는 아랫마을에 있었네. 소리가 사흘 동안 안 멈추더군. 그 얘긴 그만하지."
+      - "깎아 달라고? 내가 살날이 얼마 남았다고 깎아 주나. 아니, 거꾸로인가."
+      - "물건은 다 사연이 있네. 사연은 덤으로 주지. 값은 따로 받고."

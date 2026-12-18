@@ -126,3 +126,37 @@ coll_relics:
   icon: gui/achievement/items
   criterion: {type: state, metric: codex_items, param: relic}
   tiers: [1, 5, 10]
+coll_wardrobe:
+  name: 옷장 정리
+  description: 외형 <goal>종 수집
+  category: collections
+  order: 30
+  icon: gui/achievement/wardrobe
+  criterion: {type: state, metric: cosmetics, param: appearances}
+  tiers: [10, 50, 150]
+  title: t_wardrobe_rich
+coll_dyes:
+  name: 물감 선반
+  description: 염료 <goal>종 수집
+  category: collections
+  order: 31
+  icon: gui/achievement/dyes
+  criterion: {type: state, metric: cosmetics, param: dyes}
+  tiers: [5, 12, 18]
+coll_pets:
+  name: 따라오는 것들
+  description: 펫 <goal>마리 수집
+  category: collections
+  order: 32
+  icon: gui/achievement/pets
+  criterion: {type: state, metric: cosmetics, param: pets}
+  tiers: [1, 5, 10]
+  title: t_small_zoo
+coll_mounts:
+  name: 마구간 열쇠
+  description: 탈것 <goal>종 수집
+  category: collections
+  order: 33
+  icon: gui/achievement/mounts
+  criterion: {type: state, metric: cosmetics, param: mounts}
+  tiers: [1, 3, 6]

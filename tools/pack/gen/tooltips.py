@@ -161,7 +161,9 @@ def build_frame(pal, st):
 
 def build_background(pal):
     cv = Canvas(SIZE, SIZE, pal)
-    cv.rect(7, 7, SIZE - 8, SIZE - 8, "ink.1", 242)
+    # 250, not 242: at 242 the gold seats and lock icons of the menu behind showed through as boxes around
+    # tooltip words (art-director critique of the uiux pass, professions menu)
+    cv.rect(7, 7, SIZE - 8, SIZE - 8, "ink.1", 250)
     for x, y in ((7, 7), (SIZE - 8, 7), (7, SIZE - 8), (SIZE - 8, SIZE - 8)):
         cv.a[y, x] = 0
     return cv.image()

@@ -7,7 +7,7 @@ client:
   render_distance: 6
   lang: ko_kr
   fov: 90
-  username: PlFix42095
+  username: PlFix65049
 server:
   op: true
 steps:
@@ -39,9 +39,7 @@ steps:
     x: 569
     y: 371
 - wait: 3
-- wait: 4
-- key: Escape
-- wait: 2
+- wait: 6
 - server:
   - rpgtutorial skip {player}
 - wait: 3

@@ -278,10 +278,15 @@ public final class PetController {
         if (moving || Math.abs(y - cur.getY()) > 0.01 || Math.abs(yaw - cur.getYaw()) > 2) {
             d.teleport(new Location(cur.getWorld(), s[0], y, s[1], yaw, 0));
         }
+        // walkers step only while moving (idle = first frame); fliers and hoppers keep their idle cycle (wings, throat)
         int frameTicks = r.def.frameTicks();
-        if (r.def.frames().size() > 1 && tick % frameTicks < config.get().followTicks()) {
+        boolean animate = moving || r.def.movement() != PetDef.Movement.WALK;
+        if (r.def.frames().size() > 1 && animate && tick % frameTicks < config.get().followTicks()) {
             r.frame = (r.frame + 1) % r.def.frames().size();
             d.setItemStack(stack(r.def.frames().get(r.frame)));
+        } else if (!animate && r.frame != 0) {
+            r.frame = 0;
+            d.setItemStack(stack(r.def.frames().getFirst()));
         }
         // idle breathing: a slow squash the client interpolates (no per-tick packets)
         if (!moving && tick % 30 < config.get().followTicks()) {

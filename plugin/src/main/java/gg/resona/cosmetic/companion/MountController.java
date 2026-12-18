@@ -222,7 +222,6 @@ public final class MountController {
             h.setSilent(true);
             h.setInvulnerable(true);
             h.setCollidable(false);
-            h.setRemoveWhenFarAway(false);
             h.setCanPickupItems(false);
             h.setBreed(false);
             h.setLootTable(null);

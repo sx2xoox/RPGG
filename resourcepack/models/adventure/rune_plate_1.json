@@ -1,0 +1,264 @@
+{
+  "credit": "RESONA - authored with tools/pack/art/weapons_b_models.py",
+  "format_version": "1.21.11",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "resona:item/adventure/rune_plate_1",
+    "particle": "resona:item/adventure/rune_plate_1"
+  },
+  "elements": [
+    {
+      "name": "slab",
+      "from": [
+        1,
+        7.36,
+        1
+      ],
+      "to": [
+        15,
+        8.46,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            7.0,
+            12.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            12.0,
+            7.0,
+            13.0
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            12.0,
+            14.0,
+            13.0
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            13.0,
+            7.0,
+            14.0
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            7.0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "rune",
+      "from": [
+        3,
+        8.51,
+        3
+      ],
+      "to": [
+        13,
+        8.51,
+        13
+      ],
+      "shade": false,
+      "light_emission": 13,
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            7.0,
+            5.0,
+            12.0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "corners",
+      "from": [
+        1,
+        8.49,
+        1
+      ],
+      "to": [
+        15,
+        8.49,
+        15
+      ],
+      "shade": false,
+      "light_emission": 8,
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            14.0,
+            7.0
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        70,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1,
+        3,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1,
+        3,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+# RESONA 몬스터 변종 규칙. 형식: docs/modules/diversity_world.md §5
+# id = content/mobs/09_variants.yml 의 몹 id. base 가 자연 스폰될 때 chance 로 대신 나온다.
+# 같은 스폰 그룹엔 한 번에 하나, 그룹 쿨다운(modules/adventure.yml) 동안 다시 안 나온다.
+
+echo_rat_white:
+  base: echo_rat
+  kind: colour
+  chance: 0.006
+  glow: white
+  announce: local
+song_boar_gilded:
+  base: song_boar
+  kind: colour
+  chance: 0.006
+  glow: gold
+  announce: server
+bandit_duelist:
+  base: field_bandit
+  kind: empowered
+  chance: 0.008
+  glow: red
+  announce: local
+cog_hound_soot:
+  base: cog_hound
+  kind: colour
+  chance: 0.006
+  glow: dark_gray
+  entity_variant: black
+  announce: local
+rust_ooze_verdigris:
+  base: rust_ooze
+  kind: colour
+  chance: 0.006
+  glow: aqua
+  entity_variant: big
+  announce: server
+logger_veteran:
+  base: rusted_logger
+  kind: empowered
+  chance: 0.008
+  glow: gold
+  announce: local
+glass_jackal_spotted:
+  base: glass_jackal
+  kind: colour
+  chance: 0.006
+  glow: yellow
+  entity_variant: spotted
+  announce: local
+prism_scorpion_dusk:
+  base: prism_scorpion
+  kind: colour
+  chance: 0.006
+  glow: red
+  announce: server
+dune_ghoul_waterbearer:
+  base: dune_ghoul
+  kind: empowered
+  chance: 0.008
+  glow: aqua
+  announce: local
+frost_wolf_black:
+  base: frost_wolf
+  kind: colour
+  chance: 0.006
+  glow: dark_blue
+  entity_variant: black
+  announce: server
+frosthorn_goat_screamer:
+  base: frosthorn_goat
+  kind: colour
+  chance: 0.006
+  glow: aqua
+  entity_variant: screaming
+  announce: local
+snow_stalker_elder:
+  base: snow_stalker
+  kind: empowered
+  chance: 0.008
+  glow: white
+  announce: local
+plague_toad_pale:
+  base: plague_toad
+  kind: colour
+  chance: 0.006
+  glow: white
+  entity_variant: cold
+  announce: local
+ash_crow_scarlet:
+  base: ash_crow
+  kind: colour
+  chance: 0.006
+  glow: red
+  entity_variant: red
+  announce: server
+ember_ooze_swollen:
+  base: ember_ooze
+  kind: empowered
+  chance: 0.008
+  glow: gold
+  entity_variant: big
+  announce: local
+null_ooze_clear:
+  base: null_ooze
+  kind: colour
+  chance: 0.006
+  glow: light_purple
+  announce: server
+hollow_boar_pale:
+  base: hollow_boar
+  kind: colour
+  chance: 0.006
+  glow: white
+  announce: local
+miner_foreman_lost:
+  base: entranced_miner
+  kind: empowered
+  chance: 0.008
+  glow: yellow
+  announce: local
+bell_ember_cold:
+  base: bell_ember
+  kind: colour
+  chance: 0.006
+  glow: aqua
+  announce: server
+belfry_gargoyle_moss:
+  base: belfry_gargoyle
+  kind: colour
+  chance: 0.006
+  glow: green
+  announce: local
+zealot_flagellant:
+  base: hush_zealot
+  kind: empowered
+  chance: 0.008
+  glow: dark_red
+  announce: local

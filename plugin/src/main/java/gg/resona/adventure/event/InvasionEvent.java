@@ -29,6 +29,9 @@ final class InvasionEvent extends ActiveEvent {
 
     private static final Particle.DustOptions RIFT = new Particle.DustOptions(Color.fromRGB(0xB04ADF), 1.8f);
     private static final Particle.DustOptions RIFT_DARK = new Particle.DustOptions(Color.fromRGB(0x2A0F3A), 2.2f);
+    /** adventure/rift_tear spans model y -14..30: 2.4 above the ground at scale 1.6 floats it just off the ground. */
+    private static final double TEAR_Y = 2.4;
+    private static final float TEAR_SCALE = 1.6f;
 
     private final EventParams.Invasion p;
     private final List<String> pool;
@@ -47,7 +50,7 @@ final class InvasionEvent extends ActiveEvent {
     @Override
     public boolean start() {
         if (pool.isEmpty()) return false;
-        tear = keep(Displays.item(center.clone().add(0, 2.6, 0), Displays.model("adventure/rift_tear", Material.END_GATEWAY), 3.2f, owner()));
+        tear = keep(Displays.item(center.clone().add(0, TEAR_Y, 0), Displays.model("adventure/rift_tear", Material.END_GATEWAY), TEAR_SCALE, owner()));
         tear.setBillboard(Display.Billboard.VERTICAL);
         tear.setBrightness(new Display.Brightness(15, 15));
         tear.setGlowing(true);
@@ -66,11 +69,11 @@ final class InvasionEvent extends ActiveEvent {
 
     @Override
     public void tick(long now) {
-        Location c = center.clone().add(0, 2.6, 0);
+        Location c = center.clone().add(0, TEAR_Y, 0);
         c.getWorld().spawnParticle(Particle.DUST, c, 24, 0.5, 1.4, 0.5, 0, RIFT);
         c.getWorld().spawnParticle(Particle.DUST, c, 10, 0.3, 1.0, 0.3, 0, RIFT_DARK);
         c.getWorld().spawnParticle(Particle.REVERSE_PORTAL, c, 12, 0.6, 1.4, 0.6, 0.02);
-        if (tear != null) Displays.animate(tear, new Vector3f(), 0, 3.2f + (float) Math.sin(now / 400.0) * 0.15f, 20);
+        if (tear != null) Displays.animate(tear, new Vector3f(), 0, TEAR_SCALE + (float) Math.sin(now / 400.0) * 0.08f, 20);
         int alive = pruneMobs();
         if (lastSent) {
             if (alive == 0) {

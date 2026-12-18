@@ -17,6 +17,7 @@ import gg.resona.core.balance.Balance.MobRank;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.hud.Toast;
+import gg.resona.npc.DialogueService;
 import gg.resona.profile.PlayerSession;
 import gg.resona.progression.codex.CodexService;
 import net.kyori.adventure.sound.Sound;
@@ -250,8 +251,11 @@ public final class PuzzleService {
         Location at = d.at;
         switch (d.el.role()) {
             case "bell" -> {
-                // a bell hung from a small post; the bell sways when it rings
+                // a bell hung from a wooden frame; the bell (pivot at its crown) sways when it rings
+                ItemDisplay frame = add(s, d, Displays.item(at.clone().add(0, 0.5, 0), Displays.model("adventure/puzzle_bell_frame", Material.OAK_FENCE), 1.0f, s.owner));
+                frame.setRotation(at.getYaw(), 0);
                 d.main = add(s, d, Displays.item(at.clone().add(0, 1.55, 0), Displays.model("adventure/puzzle_bell", Material.BELL), 1.0f, s.owner));
+                d.main.setRotation(at.getYaw(), 0);
                 d.hitbox = add(s, d, Displays.hitbox(at, 0.9f, 2.2f, s.owner));
             }
             case "listen" -> {
@@ -260,9 +264,8 @@ public final class PuzzleService {
                 add(s, d, Displays.text(at.clone().add(0, 1.7, 0), Messages.get("adventure.puzzle.listen_plate"), 0.7f, s.owner));
             }
             case "plate" -> {
-                d.main = add(s, d, Displays.item(at.clone().add(0, 0.04, 0), Displays.model("adventure/rune_plate", Material.POLISHED_TUFF_SLAB), 1.0f, s.owner));
-                d.main.setTransformation(new Transformation(new Vector3f(), new Quaternionf(new AxisAngle4f((float) Math.toRadians(-90), 1, 0, 0)),
-                        new Vector3f(1.0f), new Quaternionf()));
+                // the rune_plate models are flat slabs drawn just above the ground line
+                d.main = add(s, d, Displays.item(at.clone().add(0, 0.04, 0), Displays.model("adventure/rune_plate_" + Math.clamp(d.el.value(), 1, 6), Material.POLISHED_TUFF_SLAB), 1.0f, s.owner));
             }
             case "clue" -> {
                 d.main = add(s, d, Displays.item(at.clone().add(0, 0.7, 0), Displays.model("adventure/clue_tablet", Material.CHISELED_TUFF), 1.0f, s.owner));
@@ -504,6 +507,11 @@ public final class PuzzleService {
         }
     }
 
+    /** Dialogue flag set on a character's first solve; puzzle lore unlocks on it. */
+    public static String flag(String puzzleId) {
+        return "adv_puz_" + puzzleId;
+    }
+
     private void reward(Site s, Player p, boolean clean, long now) {
         PlayerSession ses = adv.session(p);
         if (ses == null) return;
@@ -526,6 +534,8 @@ public final class PuzzleService {
             rec.dailyDay = day;
             long xp = adv.grantXp(ses, baseXp * 2);
             if (s.def.rewards().first() != null) adv.items().rollAndDrop(s.def.rewards().first(), p, drop, level);
+            // the flag backs the lore's own unlock entry, so a codex re-sync still finds it
+            adv.find(DialogueService.class).ifPresent(ds -> ds.setFlag(ses, flag(s.def.id()), 1));
             if (s.def.lore() != null) adv.find(CodexService.class).ifPresent(cx -> cx.unlockLore(ses, s.def.lore(), true));
             adv.toast(p, Toast.Kind.ACHIEVE, Messages.get("adventure.puzzle.solved_first", Text.ph("name", Text.mm(s.def.name()))), "adv:puz");
             Messages.send(p, "adventure.puzzle.reward_first", Text.ph("name", Text.mm(s.def.name())), Text.ph("xp", xp));

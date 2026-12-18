@@ -1,0 +1,268 @@
+# RESONA - cosmetic module strings (옷장·염료·펫·탈것·수집). Colors only via <c:palette>. Game UI tone.
+# 설계: docs/modules/diversity_cosmetics.md
+cosmetic:
+  ui:
+    bar: "<c:accent><full></c:accent><c:dark><empty></c:dark>"
+    back: "<c:text>뒤로</c:text>"
+    close: "<c:text>닫기</c:text>"
+    cancel: "취소"
+    prev: "<c:text>이전 쪽</c:text>"
+    next: "<c:text>다음 쪽</c:text>"
+    page: "<c:muted><page> / <pages> 쪽</c:muted>"
+    open_hint: "<c:dim>클릭해서 연다</c:dim>"
+    tab_on: "<c:gold><name></c:gold>"
+    tab_off: "<c:text><name></c:text>"
+    name: "<c:text><name></c:text> <c:dim>· <rarity></c:dim>"
+    fresh_name: "<c:text><name></c:text> <c:accent>새로 얻음</c:accent>"
+    locked_name: "<c:dim><name> · 아직 없음</c:dim>"
+    rarity_region: "<c:muted><rarity> · <region></c:muted>"
+    sources: "<c:muted>얻는 곳</c:muted>"
+    source_line: "<c:dim>·</c:dim> <c:text><source></c:text>"
+    toggle_on: "<c:success>켜짐</c:success> <c:dim>· 클릭해서 끈다</c:dim>"
+    toggle_off: "<c:muted>꺼짐</c:muted> <c:dim>· 클릭해서 켠다</c:dim>"
+
+  kind:
+    appearance: "외형"
+    dye: "염료"
+    pet: "펫"
+    mount: "탈것"
+    title: "칭호"
+
+  region:
+    fields: "속삭이는 들판"
+    rustwood: "녹슨 숲"
+    dunes: "유리 사구"
+    tundra: "침묵의 설원"
+    mire: "잿빛 늪"
+    deep: "공허 심연"
+    belfry: "무너진 종탑"
+    harbor: "루멘 항구"
+    any: "어디서나"
+
+  dye_family:
+    red: "붉은 계열"
+    orange: "주황 계열"
+    yellow: "노랑 계열"
+    green: "초록 계열"
+    blue: "파랑 계열"
+    purple: "보라 계열"
+    pink: "분홍 계열"
+    brown: "갈색 계열"
+    neutral: "무채색"
+    metal: "금속빛"
+
+  # ------------------------------------------------------------------ 얻기
+  grant:
+    appearance: "<c:muted>외형 수집</c:muted> <c:text><name></c:text>"
+    dye: "<c:accent>새 염료</c:accent> <c:text><name></c:text>"
+    pet: "<c:accent>새 펫</c:accent> <c:text><name></c:text>"
+    mount: "<c:accent>새 탈것</c:accent> <c:text><name></c:text>"
+    chat: "<prefix><line> <c:dim>· /수집</c:dim>"
+
+  unlock:
+    owned: "<prefix><c:muted>이미 가지고 있다: <name>. 아이템은 쓰이지 않았다.</c:muted>"
+    learned:
+      appearance: "<prefix>외형을 익혔다: <c:primary><name></c:primary> <c:dim>· /옷장</c:dim>"
+      dye: "<prefix>염료를 익혔다: <c:primary><name></c:primary> <c:dim>· /옷장</c:dim>"
+      pet: "<prefix>펫을 들였다: <c:primary><name></c:primary> <c:dim>· /펫</c:dim>"
+      mount: "<prefix>탈것을 들였다: <c:primary><name></c:primary> <c:dim>· /탈것</c:dim>"
+
+  cmd:
+    no_character: "<prefix><c:error>캐릭터를 먼저 선택해야 한다.</c:error>"
+
+  # ------------------------------------------------------------------ 수집 창
+  collection:
+    title: "수집"
+    tile: "<c:gold><name></c:gold>"
+    tile_fresh: "<c:gold><name></c:gold> <c:accent>새로 얻음</c:accent>"
+    owned: "<c:text><have></c:text><c:muted> / <total></c:muted>"
+    recent: "<c:muted>최근에 얻은 것</c:muted>"
+    recent_line: "<c:dim>·</c:dim> <c:text><name></c:text>"
+    title_worn: "<c:muted>달고 있는 칭호</c:muted> <title>"
+    total: "<c:muted>모두 합쳐</c:muted> <c:text><have></c:text><c:muted> / <total></c:muted>"
+    info: "<c:gold>수집 안내</c:gold>"
+    rules: "<c:muted>외형·염료·펫·탈것은 계정에 남는다.</c:muted><newline><c:muted>어느 캐릭터로 모아도 함께 쓴다.</c:muted><newline><c:muted>능력치는 하나도 바뀌지 않는다.</c:muted>"
+    tokens: "<c:muted>업적 증표</c:muted> <c:gold><tokens></c:gold>"
+    exchange: "<c:gold>증표 교환</c:gold>"
+    exchange_lore: "<c:muted>업적으로 모은 증표를 펫·탈것·염료로 바꾼다.</c:muted><newline><c:muted>돈으로는 살 수 없다.</c:muted>"
+    lore:
+      appearance: "<c:muted>가져 본 장비의 모양이 쌓인다.</c:muted><newline><c:muted>같은 종류 장비라면 어디에든 입힌다.</c:muted>"
+      dye: "<c:muted>방어구 색을 바꾼다.</c:muted><newline><c:muted>한 번 익히면 몇 번이든 바른다.</c:muted>"
+      pet: "<c:muted>곁을 따라다니는 작은 동물.</c:muted><newline><c:muted>싸우지 않는다.</c:muted>"
+      mount: "<c:muted>들판에서 빨리 달린다.</c:muted><newline><c:muted>맞거나 싸우면 내려진다.</c:muted>"
+      title: "<c:muted>업적·평판·시즌으로 얻는 이름표.</c:muted><newline><c:muted>클릭하면 칭호 창이 열린다.</c:muted>"
+
+  # ------------------------------------------------------------------ 옷장
+  wardrobe:
+    title: "옷장"
+    title_dye: "옷장 · 염색"
+    tab_owned: "<c:muted>모은 외형</c:muted> <c:text><have></c:text><c:muted> / <total></c:muted>"
+    tab_current: "<c:muted>지금 모양</c:muted> <c:text><look></c:text>"
+    own_look: "장비 그대로"
+    hidden: "숨김"
+    help_title: "<c:gold>옷장 사용법</c:gold>"
+    help: "<c:muted>왼쪽 탭에서 부위를 고른다.</c:muted><newline><c:muted>가진 외형을 클릭하면 그 부위에 입힌다.</c:muted><newline><c:muted>물감 병 칸에서 염료를 고른다.</c:muted><newline><c:muted>장비를 바꿔도 고른 모양은 따라간다.</c:muted><newline><c:muted>능력치와 장비 비교는 원래 장비 그대로다.</c:muted>"
+    well: "<c:text><slot> 염색</c:text>"
+    well_on: "<c:gold><slot> 염색</c:gold>"
+    well_none: "<c:muted>염료 없음</c:muted>"
+    well_current: "<c:muted>지금 염료</c:muted> <c:text><dye></c:text>"
+    well_hint: "<c:dim>클릭해서 염료를 고른다</c:dim>"
+    weapon_switch: "<c:text>무기 종류 바꾸기</c:text>"
+    weapon_current: "<c:muted>보는 중</c:muted> <c:text><type></c:text>"
+    weapon_next: "<c:dim>클릭하면 <type></c:dim>"
+    own_look_name: "<c:text>장비 그대로</c:text>"
+    own_lore: "<c:muted>입은 장비의 원래 모양을 쓴다.</c:muted>"
+    hidden_name: "<c:text>투구 숨기기</c:text>"
+    hidden_lore: "<c:muted>머리 부위를 비워 둔다.</c:muted><newline><c:muted>방어력은 그대로 남는다.</c:muted>"
+    look_name: "<c:text><name></c:text>"
+    look_fresh: "<c:text><name></c:text> <c:accent>새로 얻음</c:accent>"
+    look_locked: "<c:dim><name> · 아직 없음</c:dim>"
+    look_rarity: "<c:muted><rarity> · <level>레벨 장비</c:muted>"
+    look_shared: "<c:dim>같은 모양 장비 <count>종</c:dim>"
+    locked_lore: "<c:dim>이 모양의 장비를 한 번 가지면 열린다.</c:dim><newline><c:dim>창고에 넣어 둔 것도 센다.</c:dim>"
+    pick_hint: "<c:dim>클릭해서 입힌다</c:dim>"
+    worn: "<c:success>입는 중</c:success>"
+    dye_none: "<c:text>염료 지우기</c:text>"
+    dye_none_lore: "<c:muted>원래 색으로 돌린다.</c:muted>"
+    dye_family: "<c:muted><family></c:muted> <c:dim><hex></c:dim>"
+    dye_hint: "<c:dim>클릭해서 <slot>에 바른다</c:dim>"
+    note:
+      look: "<c:dim>외형</c:dim> <c:muted><name></c:muted>"
+      hidden: "<c:dim>외형</c:dim> <c:muted>숨김</c:muted>"
+      dye: "<c:dim>염료</c:dim> <c:muted><name></c:muted>"
+      both: "<look> <c:dim>·</c:dim> <dye>"
+
+  # ------------------------------------------------------------------ 펫
+  pet:
+    title: "펫"
+    current: "<c:gold>지금 곁에 있는 펫</c:gold>"
+    none_out: "<c:muted>불러 둔 펫이 없다.</c:muted><newline><c:muted>아래 목록에서 하나를 고른다.</c:muted>"
+    out_now: "<c:text><name></c:text>"
+    rules: "<c:dim>싸우지 않고, 맞지도 않는다.</c:dim><newline><c:dim>접속을 끊었다 들어와도 다시 따라온다.</c:dim>"
+    dismiss: "<c:text>펫 넣기</c:text>"
+    dismissed: "<prefix><c:muted>펫을 넣었다: <name></c:muted>"
+    summoned: "<prefix>펫을 불렀다: <c:text><name></c:text>"
+    hide_others: "<c:text>다른 사람 펫 숨기기</c:text>"
+    hide_lore: "<c:muted>사람이 많은 곳에서 화면을 덜 어지럽힌다.</c:muted><newline><c:muted>내 펫은 계속 보인다.</c:muted>"
+    movement: "<c:muted>움직임</c:muted> <c:text><movement></c:text>"
+    summon_hint: "<c:dim>클릭해서 부른다</c:dim>"
+    active_hint: "<c:success>곁에 있음</c:success> <c:dim>· 클릭해서 넣는다</c:dim>"
+    move:
+      walk: "걷기"
+      hop: "깡충 뛰기"
+      hover: "날기"
+    refuse:
+      not_owned: "<prefix><c:error>아직 없는 펫이다.</c:error>"
+      unknown: "<prefix><c:error>없는 펫이다.</c:error>"
+      limit: "<prefix><c:error>서버에 펫이 너무 많다. 잠시 뒤에 다시 부른다.</c:error>"
+
+  # ------------------------------------------------------------------ 탈것
+  mount:
+    title: "탈것"
+    current: "<c:gold>타는 탈것</c:gold>"
+    none_fav: "<c:muted>아직 고른 탈것이 없다.</c:muted><newline><c:muted>아래 목록에서 하나를 고른다.</c:muted>"
+    fav_now: "<c:text><name></c:text>"
+    rules: "<c:dim>/탈것 타기 로 바로 부른다.</c:dim><newline><c:dim>맞거나 기술을 쓰면 내린다.</c:dim><newline><c:dim>마을·던전·균열에서는 부를 수 없다.</c:dim>"
+    get_off: "<c:text>내리기</c:text>"
+    speed: "<c:muted>달리기</c:muted> <c:text><speed></c:text>"
+    ride_hint: "<c:dim>클릭해서 부른다</c:dim>"
+    fav_hint: "<c:success>고른 탈것</c:success> <c:dim>· 클릭해서 부른다</c:dim>"
+    mounted: "<c:text><name></c:text><c:muted>에 올랐다</c:muted> <c:dim>· 웅크리면 내린다</c:dim>"
+    channel:
+      bar: "<c:muted><name> 부르는 중</c:muted> <c:accent><full></c:accent><c:dark><empty></c:dark>"
+      moved: "<c:warning>움직여서 부르기가 끊겼다</c:warning>"
+      hurt: "<c:warning>공격을 받아 부르기가 끊겼다</c:warning>"
+    down:
+      voluntary: "<c:muted>내렸다</c:muted>"
+      damage: "<c:warning>공격을 받아 내렸다</c:warning>"
+      skill: "<c:muted>기술을 쓰려고 내렸다</c:muted>"
+      combat: "<c:warning>싸움이 붙어 내렸다</c:warning>"
+      zone: "<c:warning>탈것을 쓸 수 없는 곳이라 내렸다</c:warning>"
+      teleport: "<c:muted>이동하면서 내렸다</c:muted>"
+      water: "<c:warning>물에 빠져 내렸다</c:warning>"
+      death: "<c:warning>쓰러져서 내렸다</c:warning>"
+      quit: "<c:muted>내렸다</c:muted>"
+      shutdown: "<c:muted>서버가 닫혀 내렸다</c:muted>"
+      admin: "<c:muted>관리자가 탈것을 거뒀다</c:muted>"
+    refuse:
+      none: "<prefix><c:error>탈 탈것이 없다. /탈것 에서 하나를 고른다.</c:error>"
+      unknown: "<prefix><c:error>없는 탈것이다.</c:error>"
+      not_owned: "<prefix><c:error>아직 없는 탈것이다.</c:error>"
+      combat: "<prefix><c:error>싸우는 중에는 부를 수 없다.</c:error>"
+      rift: "<prefix><c:error>균열 안에서는 부를 수 없다.</c:error>"
+      zone: "<prefix><c:error>여기서는 탈것을 부를 수 없다.</c:error>"
+      cooldown: "<prefix><c:error><seconds>초 뒤에 다시 부를 수 있다.</c:error>"
+      airborne: "<prefix><c:error>땅에 서 있어야 부를 수 있다.</c:error>"
+      water: "<prefix><c:error>물속에서는 부를 수 없다.</c:error>"
+      riding: "<prefix><c:error>이미 무언가에 타고 있다.</c:error>"
+      channeling: "<prefix><c:error>이미 부르는 중이다.</c:error>"
+
+  # ------------------------------------------------------------------ 증표 교환
+  exchange:
+    title: "증표 교환"
+    balance: "<c:gold>가진 증표</c:gold>"
+    count: "<c:muted>교환 가능 <count>종</c:muted>"
+    cost: "<c:muted>값</c:muted> <c:gold><cost></c:gold> <c:dim>(가진 증표 <tokens>)</c:dim>"
+    hint: "<c:dim>클릭해서 바꾼다</c:dim>"
+    short: "<c:error>증표가 모자란다</c:error>"
+    owned: "<c:success>이미 가졌다</c:success>"
+    body: "업적 증표 <cost>개를 쓴다. 남는 증표 <tokens>개에서 빠진다."
+    confirm: "바꾸기"
+    no_tokens: "<prefix><c:error>증표가 모자란다. <c:dim>(필요 <cost>, 가진 <tokens>)</c:dim></c:error>"
+    not_exchangeable: "<prefix><c:error>증표로 바꿀 수 없는 것이다.</c:error>"
+    unavailable: "<prefix><c:error>지금은 바꿀 수 없다. 잠시 뒤에 다시 연다.</c:error>"
+
+  # ------------------------------------------------------------------ 얻는 곳
+  source:
+    drop: "<where>에서 떨어진다"
+    shop: "<shop>에서 판다"
+    craft: "<profession> <level>레벨로 만든다"
+    craft_unknown: "제작으로 만든다"
+    reputation: "<faction> <rank> 보상"
+    season: "<season> <tier>단계 보상"
+    achievement: "업적 「<achievement>」 <tier>단계"
+    tokens: "업적 증표 <cost>개로 바꾼다"
+    event: "축제 기간에만 얻는다"
+    event_note: "<note>"
+    starter: "처음부터 가지고 있다"
+    rank:
+      normal: "일반 몬스터"
+      elite: "정예 몬스터"
+      boss: "우두머리"
+    table:
+      zone: "<region> <rank>"
+      other: "몬스터"
+      rift_normal: "균열 몬스터"
+      rift_elite: "균열 정예"
+      rift_guardian: "균열 수호자"
+      world_boss: "필드 우두머리"
+
+  # ------------------------------------------------------------------ NPC 대화 선택지
+  npc:
+    wardrobe: "옷장을 연다"
+    wardrobe_tip: "모은 외형을 장비에 입히고 염료를 바른다."
+    pets: "펫을 본다"
+    pets_tip: "모은 펫을 부르거나 넣는다."
+    mounts: "탈것을 본다"
+    mounts_tip: "모은 탈것을 고르고, 바로 부른다."
+    collection: "수집 기록을 본다"
+    collection_tip: "외형·염료·펫·탈것·칭호를 얼마나 모았는지 본다."
+    shop:
+      stable: "마구간 물건을 본다"
+      stable_tip: "첫 탈것인 갈대밭 숫양 고삐를 판다."
+      dye_stall: "염료 선반을 본다"
+      dye_stall_tip: "흔한 염료 몇 가지를 판다."
+
+  # ------------------------------------------------------------------ 관리자
+  admin:
+    no_character: "<prefix><c:error>캐릭터를 고르지 않은 플레이어: <player></c:error>"
+    unknown: "<prefix><c:error>알 수 없는 종류: <id> <c:dim>(appearance, dye, pet, mount)</c:dim></c:error>"
+    nothing: "<prefix><c:error>해당하는 것이 없다: <id></c:error>"
+    granted: "<prefix><player>에게 <count>개를 주었다."
+    revoked: "<prefix><player>에게서 <count>개를 거뒀다."
+    done: "<prefix>완료"
+    failed: "<prefix><c:error>실패: <reason></c:error>"
+    info:
+      head: "<prefix><c:gold><player></c:gold> 수집 현황"
+      line: "<c:dim>·</c:dim> <c:text><kind></c:text> <c:muted><have> / <total></c:muted>"
+      companions: "<c:dim>·</c:dim> <c:muted>펫</c:muted> <c:text><pet></c:text> <c:muted>탈것</c:muted> <c:text><mount></c:text> <c:muted>외형 지정 <looks> · 염색 <dyes></c:muted>"

@@ -134,6 +134,20 @@ class DialogueFlowTest {
     }
 
     @Test
+    void heldRightClickNeitherSkipsTheOpeningPageNorRepeats() {
+        DialogueFlow f = flow(pages("가", "나", "다"), 0, false);
+        f.start(100, true);
+        // the opening click is still held: the client repeats it every 4 ticks
+        for (long t = 104; t <= 140; t += 4) assertEquals(Kind.NONE, f.confirm(Source.RIGHT_CLICK, t).kind(), "repeat at " + t);
+        assertEquals(0, f.page());
+        // let go, click again
+        assertEquals(Kind.REDRAW, f.confirm(Source.RIGHT_CLICK, 150).kind());
+        assertEquals(1, f.page());
+        assertEquals(Kind.NONE, f.confirm(Source.RIGHT_CLICK, 154).kind());
+        assertEquals(Kind.REDRAW, f.confirm(Source.KEY, 156).kind(), "F is not held back by the mouse");
+    }
+
+    @Test
     void moreThanFourChoicesArePaged() {
         DialogueFlow f = flow(pages("가"), 7, false);
         f.start(0, true);

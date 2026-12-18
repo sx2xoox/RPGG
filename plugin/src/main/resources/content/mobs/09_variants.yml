@@ -1,0 +1,517 @@
+# RESONA 몬스터 변종. 형식: docs/modules/mob.md, 변종 규칙: docs/modules/diversity_world.md §5
+# 자연 스폰 때 기본 몹 자리를 드물게 대신한다(content/mob_variants). 스폰 그룹에 넣지 않는다.
+# 색 변종(colour)은 생김새와 드롭만 다르고, 강화 변종(empowered)은 고정 접사 하나를 단다.
+
+# ---------------------------------------------------------------- 속삭이는 들판
+
+echo_rat_white:
+  name: 흰털 메아리 들쥐
+  entity: silverfish
+  rank: elite
+  level: [1, 5]
+  hp: 0.75
+  damage: 0.7
+  scale: 1.87
+  speed: 1.26
+  aggro: 9
+  codex: beast
+  loot: variant_echo_rat_white
+  gold: [4, 16]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: ['털이 눈처럼 희다. 방앗간 고드는 이놈을 본 해에는 밀이 잘 된다고 믿고, 그래서 절대 안 잡는다.']
+
+song_boar_gilded:
+  name: 금빛 갈기 멧돼지
+  entity: hoglin
+  rank: elite
+  level: [6, 12]
+  hp: 1.5
+  damage: 1.1
+  scale: 1.15
+  speed: 0.95
+  aggro: 8
+  codex: beast
+  loot: variant_song_boar_gilded
+  gold: [4, 16]
+  affix_count: 0
+  abilities:
+  - id: gore_rush
+    type: charge
+    cooldown: 10
+    cast: 1.0
+    coefficient: 1.5
+    length: 10
+    speed: 1.0
+    knockback: 1.0
+    range: [4, 12]
+  tags: [variant, colour]
+  lore: ['갈기가 해 질 녘 밀밭 색이다. 콧노래도 반음 높아서, 갈대피리 마을 사람들은 들으면 바로 안다.']
+
+bandit_duelist:
+  name: 외팔 결투꾼
+  entity: vindicator
+  rank: elite
+  level: [3, 9]
+  hp: 1.35
+  damage: 1.12
+  scale: 1.1
+  speed: 1.05
+  equipment:
+    main_hand: {material: iron_sword, model: mob/bandit_dagger}
+  codex: humanoid
+  loot: variant_bandit_duelist
+  gold: [4, 16]
+  affix_count: 1
+  affixes: [berserk]
+  abilities:
+  - id: lunge
+    type: charge
+    cooldown: 12
+    cast: 0.8
+    coefficient: 1.3
+    length: 8
+    speed: 0.9
+    range: [4, 9]
+  tags: [variant, empowered]
+  lore: [한쪽 팔로만 칼을 쓴다. 다른 팔은 어디 뒀냐고 물은 사람은 대답 대신 한 번 더 베였다.]
+
+# ---------------------------------------------------------------- 녹슨 숲
+
+cog_hound_soot:
+  name: 검댕 들개
+  entity: wolf
+  rank: elite
+  level: [16, 24]
+  hp: 1.19
+  damage: 1.16
+  scale: 1.05
+  speed: 1.21
+  aggro: 14
+  codex: beast
+  loot: variant_cog_hound_soot
+  gold: [10, 22]
+  affix_count: 0
+  abilities:
+  - id: bite_rush
+    type: charge
+    cooldown: 9
+    cast: 0.7
+    coefficient: 1.2
+    length: 8
+    speed: 1.0
+    range: [4, 9]
+    effect: {id: bleed, seconds: 4, chance: 0.6}
+  tags: [variant, colour]
+  lore: [화덕 옆에서 자란 놈이다. 털에서 아직 탄내가 나서 바람만 맞으면 어디 있는지 안다.]
+
+rust_ooze_verdigris:
+  name: 푸른녹 점액
+  entity: slime
+  rank: elite
+  level: [12, 18]
+  hp: 1.25
+  damage: 0.9
+  scale: 1.0
+  speed: 1.0
+  resist: {physical: 0.8, fire: 1.3}
+  size: 3
+  codex: aberration
+  loot: variant_rust_ooze_verdigris
+  gold: [10, 22]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: [오래된 구리 지붕을 핥고 다녔는지 몸빛이 푸르다. 지나간 자리가 비 온 뒤 동전처럼 반짝인다.]
+
+logger_veteran:
+  name: 스무 해 벌목꾼
+  entity: zombie
+  rank: elite
+  level: [14, 22]
+  hp: 1.65
+  damage: 1.32
+  scale: 1.1
+  speed: 1.0
+  equipment:
+    main_hand: iron_axe
+    chest: {material: leather_chestplate, dye: '#7a4b2a'}
+    head: {material: leather_helmet, dye: '#5d3a1f'}
+  codex: undead
+  loot: variant_logger_veteran
+  gold: [10, 22]
+  affix_count: 1
+  affixes: [iron_skin]
+  tags: [variant, empowered]
+  lore: [명찰에 근속 이십 년이라고 새겨져 있다. 죽어서도 퇴근을 안 한다고 도르카 반장이 혀를 찼다.]
+
+# ---------------------------------------------------------------- 유리 사구
+
+glass_jackal_spotted:
+  name: 점박이 자칼
+  entity: wolf
+  rank: elite
+  level: [26, 34]
+  hp: 0.94
+  damage: 1.05
+  scale: 0.9
+  speed: 1.44
+  aggro: 12
+  codex: beast
+  loot: variant_glass_jackal_spotted
+  gold: [16, 30]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: [모래 위에서 점박이 무늬가 그림자처럼 보인다. 대상들은 그림자가 움직이면 활부터 든다.]
+
+prism_scorpion_dusk:
+  name: 노을 전갈
+  entity: spider
+  rank: elite
+  level: [25, 33]
+  hp: 1.25
+  damage: 1.16
+  defense: 1.3
+  scale: 1.32
+  speed: 1.05
+  aggro: 10
+  resist: {holy: 0.7}
+  codex: beast
+  loot: variant_prism_scorpion_dusk
+  gold: [16, 30]
+  affix_count: 0
+  abilities:
+  - id: tail_sting
+    type: charge
+    cooldown: 10
+    cast: 0.8
+    coefficient: 1.3
+    length: 7
+    speed: 0.9
+    range: [3, 8]
+    effect: {id: weaken, seconds: 4}
+  tags: [variant, colour]
+  lore: [등딱지가 햇빛을 붉은 쪽으로만 쪼갠다. 해 질 녘에는 모래와 구분이 안 돼서 길잡이들이 제일 싫어한다.]
+
+dune_ghoul_waterbearer:
+  name: 물지게 망자
+  entity: zombie
+  rank: elite
+  level: [25, 32]
+  hp: 1.65
+  damage: 1.15
+  scale: 1.1
+  speed: 1.0
+  resist: {fire: 0.8}
+  equipment:
+    chest: {material: leather_chestplate, dye: '#d8c08a'}
+    legs: {material: leather_leggings, dye: '#c2a66b'}
+    head: {material: leather_helmet, dye: '#e5d3a1'}
+  codex: undead
+  loot: variant_dune_ghoul_waterbearer
+  gold: [16, 30]
+  affix_count: 1
+  affixes: [vampiric]
+  tags: [variant, empowered]
+  lore: [물지게를 진 채로 걷는다. 물통에서 물이 줄줄 새는데 줄지를 않는다. 마셔 본 사람은 없다.]
+
+# ---------------------------------------------------------------- 숨죽인 설원
+
+frost_wolf_black:
+  name: 검은 서리 늑대
+  entity: wolf
+  rank: elite
+  level: [40, 48]
+  hp: 1.12
+  damage: 1.16
+  scale: 1.21
+  speed: 1.26
+  aggro: 14
+  attack: {style: melee, element: frost}
+  resist: {frost: 0.6}
+  weakness: fire
+  codex: beast
+  loot: variant_frost_wolf_black
+  gold: [24, 37]
+  affix_count: 0
+  abilities:
+  - id: frost_bite
+    type: charge
+    element: frost
+    cooldown: 10
+    cast: 0.8
+    coefficient: 1.2
+    length: 9
+    speed: 1.0
+    range: [4, 10]
+    effect: {id: chill, seconds: 3}
+  tags: [variant, colour]
+  lore: ['눈밭에서 혼자 검다. 무리에 못 껴서 혼자 사냥한다고들 하는데, 기사단 척후병 이수는 무리가 이놈을 피한다고 했다.']
+
+frosthorn_goat_screamer:
+  name: 비명 산양
+  entity: goat
+  rank: elite
+  level: [40, 50]
+  hp: 1.25
+  damage: 1.1
+  scale: 1.37
+  speed: 1.0
+  aggro: 9
+  resist: {frost: 0.6}
+  codex: beast
+  loot: variant_frosthorn_goat_screamer
+  gold: [24, 37]
+  affix_count: 0
+  abilities:
+  - id: horn_slam
+    type: charge
+    cooldown: 10
+    cast: 1.0
+    coefficient: 1.4
+    length: 11
+    speed: 1.1
+    knockback: 1.6
+    range: [5, 13]
+  tags: [variant, colour]
+  lore: [울음소리가 눈사태를 부른다는 산양. 기사단원들은 이놈 소리가 들리면 투구 끈부터 조인다.]
+
+snow_stalker_elder:
+  name: 늙은 뒷걸음 곰
+  entity: polar_bear
+  rank: elite
+  level: [43, 52]
+  hp: 2.1
+  damage: 1.38
+  scale: 1.2
+  speed: 0.9
+  aggro: 10
+  resist: {frost: 0.5}
+  weakness: fire
+  codex: beast
+  loot: variant_snow_stalker_elder
+  gold: [24, 37]
+  affix_count: 1
+  affixes: [frost_aura]
+  abilities:
+  - id: maul
+    type: leap_slam
+    cooldown: 13
+    cast: 1.2
+    radius: 3
+    coefficient: 1.6
+    knockback: 0.8
+    range: [3, 10]
+  tags: [variant, empowered]
+  lore: [주둥이까지 털이 셌다. 뒷걸음질이 느려진 대신 한 번 덮치면 놓지 않는다.]
+
+# ---------------------------------------------------------------- 잿빛 늪
+
+plague_toad_pale:
+  name: 흰배 두꺼비
+  entity: frog
+  rank: elite
+  level: [55, 64]
+  hp: 1.25
+  damage: 1.0
+  scale: 2.31
+  speed: 1.0
+  aggro: 10
+  resist: {void: 0.8}
+  weakness: fire
+  codex: beast
+  loot: variant_plague_toad_pale
+  gold: [31, 45]
+  affix_count: 0
+  abilities:
+  - id: bile_pool
+    type: ground_zone
+    element: void
+    cooldown: 12
+    cast: 1.0
+    radius: 2.5
+    duration: 5
+    interval: 0.5
+    coefficient: 0.25
+    range: [3, 14]
+    effect: {id: weaken, seconds: 3}
+  tags: [variant, colour]
+  lore: [배가 하얗고 등이 초록이다. 늪 뱃사공 모르는 이놈이 울면 다음 날 안개가 낀다고 장담한다.]
+
+ash_crow_scarlet:
+  name: 홍관 까마귀
+  entity: parrot
+  rank: elite
+  level: [57, 67]
+  hp: 0.81
+  damage: 1.1
+  scale: 1.65
+  speed: 1.26
+  aggro: 16
+  aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
+  codex: beast
+  loot: variant_ash_crow_scarlet
+  gold: [31, 45]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: ['재 속에서 머리깃만 붉다. 반짝이는 걸 보면 물어 가는데, 가끔 다른 데서 훔친 걸 놓고 가기도 한다.']
+
+ember_ooze_swollen:
+  name: 부푼 기름 점액
+  entity: magma_cube
+  rank: elite
+  level: [56, 66]
+  hp: 1.58
+  damage: 1.21
+  scale: 1.0
+  speed: 1.0
+  resist: {fire: 0.4}
+  weakness: frost
+  size: 3
+  codex: elemental
+  loot: variant_ember_ooze_swollen
+  gold: [31, 45]
+  affix_count: 1
+  affixes: [fire_trail]
+  tags: [variant, empowered]
+  lore: [평소의 두 배로 부풀었다. 금방이라도 터질 것 같은데 터지는 걸 본 사람은 없다.]
+
+# ---------------------------------------------------------------- 텅 빈 심층
+
+null_ooze_clear:
+  name: 맑은 점액
+  entity: slime
+  rank: elite
+  level: [72, 80]
+  hp: 1.38
+  damage: 1.05
+  scale: 1.05
+  speed: 1.0
+  resist: {void: 0.5, physical: 0.85}
+  weakness: holy
+  size: 3
+  aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
+  codex: aberration
+  loot: variant_null_ooze_clear
+  gold: [39, 52]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: [돌을 삼키고도 속이 비친다. 안에서 천천히 녹고 있는 광석이 보여서 광부들이 군침을 흘린다.]
+
+hollow_boar_pale:
+  name: 흰 벼랑 멧돼지
+  entity: zoglin
+  rank: elite
+  level: [74, 84]
+  hp: 1.62
+  damage: 1.21
+  scale: 1.05
+  speed: 1.0
+  resist: {void: 0.7}
+  codex: beast
+  loot: variant_hollow_boar_pale
+  gold: [39, 52]
+  affix_count: 0
+  abilities:
+  - id: abyss_gore
+    type: charge
+    cooldown: 10
+    cast: 1.0
+    coefficient: 1.6
+    length: 12
+    speed: 1.1
+    knockback: 1.3
+    range: [4, 14]
+  tags: [variant, colour]
+  lore: [볕을 못 봐서 털이 하얗게 빠졌다. 눈은 거의 안 보이는데 냄새로 정확히 찾아온다.]
+
+miner_foreman_lost:
+  name: 길 잃은 십장
+  entity: zombie
+  rank: elite
+  level: [70, 79]
+  hp: 1.72
+  damage: 1.26
+  scale: 1.1
+  speed: 1.0
+  weakness: holy
+  equipment:
+    main_hand: iron_pickaxe
+    head: {material: leather_helmet, dye: '#3a3346'}
+    chest: {material: leather_chestplate, dye: '#4c4459'}
+  codex: undead
+  loot: variant_miner_foreman_lost
+  gold: [39, 52]
+  affix_count: 1
+  affixes: [summoner]
+  tags: [variant, empowered]
+  lore: ['호루라기를 불면 홀린 광부들이 모여든다. 아직도 작업 순서를 외치는데, 그 갱도는 오십 년 전에 막혔다.']
+
+# ---------------------------------------------------------------- 무너진 종탑
+
+bell_ember_cold:
+  name: 식은 종 조각
+  entity: blaze
+  rank: elite
+  level: [88, 98]
+  hp: 1.06
+  damage: 1.26
+  scale: 1.05
+  speed: 1.0
+  attack: {style: caster, element: fire, range: 12, interval: 2.0, model: mob/orb_fire}
+  resist: {fire: 0.3}
+  weakness: frost
+  codex: elemental
+  loot: variant_bell_ember_cold
+  gold: [46, 60]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: [식지 않는다던 종 조각 가운데 하나가 푸르게 식었다. 그래도 사람을 보면 달려드는 건 똑같다.]
+
+belfry_gargoyle_moss:
+  name: 이끼 가고일
+  entity: phantom
+  rank: elite
+  level: [85, 95]
+  hp: 1.12
+  damage: 1.21
+  scale: 1.76
+  speed: 1.0
+  aggro: 20
+  resist: {physical: 0.85}
+  codex: construct
+  loot: variant_belfry_gargoyle_moss
+  gold: [46, 60]
+  affix_count: 0
+  tags: [variant, colour]
+  lore: [종탑 북쪽 처마에 오래 앉아 있던 놈이다. 날개에 이끼가 붙어서 날 때마다 흙냄새가 난다.]
+
+zealot_flagellant:
+  name: 채찍 고행자
+  entity: vindicator
+  rank: elite
+  level: [85, 93]
+  hp: 1.65
+  damage: 1.38
+  scale: 1.1
+  speed: 1.0
+  weakness: holy
+  equipment:
+    main_hand: {material: iron_axe, model: mob/hush_axe}
+  silent: true
+  codex: cultist
+  loot: variant_zealot_flagellant
+  gold: [46, 60]
+  affix_count: 1
+  affixes: [shielding]
+  abilities:
+  - id: zeal
+    type: charge
+    cooldown: 10
+    cast: 0.8
+    coefficient: 1.5
+    length: 10
+    speed: 1.1
+    range: [4, 12]
+    effect: {id: silence, seconds: 1.5, chance: 0.5}
+  tags: [variant, empowered]
+  lore: [교단에서도 지나치다고 내쫓은 자다. 침묵을 못 지킬 때마다 제 등을 친다. 그래서 등이 성한 데가 없다.]

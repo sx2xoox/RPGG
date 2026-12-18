@@ -144,6 +144,8 @@ zone_fields_elite:
   - chance: 0.04
     entries:
     - {type: currency, currency: shard, min: 1, max: 2}
+  - entries:
+    - {type: table, id: cosmetic_fields_elite}
 
 zone_fields_boss:
   pools:
@@ -168,6 +170,8 @@ zone_fields_boss:
     - {type: table, id: shared_potions}
   - entries:
     - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - entries:
+    - {type: table, id: cosmetic_fields_boss}
 
 zone_rustwood_normal:
   pools:
@@ -193,6 +197,8 @@ zone_rustwood_normal:
   - chance: 0.05
     entries:
     - {type: table, id: shared_potions}
+  - entries:
+    - {type: table, id: cosmetic_rustwood_normal}
 
 zone_rustwood_elite:
   pools:
@@ -219,6 +225,8 @@ zone_rustwood_elite:
   - chance: 0.04
     entries:
     - {type: currency, currency: shard, min: 1, max: 2}
+  - entries:
+    - {type: table, id: cosmetic_rustwood_elite}
 
 zone_rustwood_boss:
   pools:
@@ -243,6 +251,8 @@ zone_rustwood_boss:
     - {type: table, id: shared_potions}
   - entries:
     - {type: currency, currency: shard, min: 3, max: 6, level_scale: 0.02}
+  - entries:
+    - {type: table, id: cosmetic_rustwood_boss}
 
 zone_dunes_normal:
   pools:
@@ -294,6 +304,8 @@ zone_dunes_elite:
   - chance: 0.04
     entries:
     - {type: currency, currency: shard, min: 1, max: 2}
+  - entries:
+    - {type: table, id: cosmetic_dunes_elite}
 
 zone_dunes_boss:
   pools:
@@ -349,6 +361,8 @@ zone_tundra_normal:
   - chance: 0.05
     entries:
     - {type: table, id: shared_potions}
+  - entries:
+    - {type: table, id: cosmetic_tundra_normal}
 
 zone_tundra_elite:
   pools:
@@ -405,6 +419,8 @@ zone_tundra_boss:
   - chance: 0.04
     entries:
     - {type: table, id: legendary_named}
+  - entries:
+    - {type: table, id: cosmetic_tundra_boss}
 
 zone_mire_normal:
   pools:
@@ -486,6 +502,8 @@ zone_mire_boss:
   - chance: 0.04
     entries:
     - {type: table, id: legendary_named}
+  - entries:
+    - {type: table, id: cosmetic_mire_boss}
 
 zone_deep_normal:
   pools:
@@ -533,6 +551,8 @@ zone_deep_elite:
   - chance: 0.04
     entries:
     - {type: currency, currency: shard, min: 1, max: 2}
+  - entries:
+    - {type: table, id: cosmetic_deep_elite}
 
 zone_deep_boss:
   pools:
@@ -563,6 +583,8 @@ zone_deep_boss:
   - chance: 0.04
     entries:
     - {type: table, id: legendary_named}
+  - entries:
+    - {type: table, id: cosmetic_deep_boss}
 
 zone_belfry_normal:
   pools:
@@ -583,6 +605,8 @@ zone_belfry_normal:
   - chance: 0.05
     entries:
     - {type: table, id: shared_potions}
+  - entries:
+    - {type: table, id: cosmetic_belfry_normal}
 
 zone_belfry_elite:
   pools:
@@ -606,6 +630,8 @@ zone_belfry_elite:
   - chance: 0.04
     entries:
     - {type: currency, currency: shard, min: 1, max: 2}
+  - entries:
+    - {type: table, id: cosmetic_belfry_elite}
 
 zone_belfry_boss:
   pools:
@@ -697,6 +723,8 @@ rift_guardian:
     min_level: 25
     entries:
     - {type: table, id: legendary_named}
+  - entries:
+    - {type: table, id: cosmetic_rift_guardian}
 
 world_boss:
   pools:
@@ -721,3 +749,5 @@ world_boss:
     min_level: 25
     entries:
     - {type: table, id: legendary_named}
+  - entries:
+    - {type: table, id: cosmetic_world_boss}

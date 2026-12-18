@@ -1,0 +1,10 @@
+# Appearance & collection menu backgrounds (font resona:menu_cosmetic, whole 6-row chest GUI, ascent 13 like
+# menu.yml). Drawn by tools/pack/gen/cosmetic_menus.py; slot positions follow gg.resona.cosmetic.ui.*.
+# A separate font keeps the code points of the shared menu font unchanged.
+font: menu_cosmetic
+defaults: {ascent: 13}
+glyphs:
+  menu.bg.cosmetic_collection: {gen: menu/cosmetic_collection}
+  menu.bg.cosmetic_wardrobe: {gen: menu/cosmetic_wardrobe}
+  menu.bg.cosmetic_companions: {gen: menu/cosmetic_companions}
+  menu.bg.cosmetic_exchange: {gen: menu/cosmetic_exchange}

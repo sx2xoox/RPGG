@@ -1,0 +1,220 @@
+# Pet and mount models (docs/modules/diversity_cosmetics.md §8). Written by tools/pack/art/cosmetic_models.py:
+# edit there. pet/<id>[_b] and mount/<id>[_a|_b] are worn by the display entities (PetController,
+# MountController); cosmetic/pet/<id> and cosmetic/mount/<id> are the unlock items, drawn with the same model.
+items:
+  pet/reedpipe_finch:            # round reed finch: ochre back, linen breast, moss crest, wings flap
+    type: model
+    model: pet/reedpipe_finch
+    textures: {"0": {png: item/cosmetic_model/reedpipe_finch.png}}
+  pet/reedpipe_finch_b:            # round reed finch: ochre back, linen breast, moss crest, wings flap
+    type: model
+    model: pet/reedpipe_finch_b
+    textures: {"0": {png: item/cosmetic_model/reedpipe_finch.png}}
+  cosmetic/pet/reedpipe_finch:
+    type: model
+    model: pet/reedpipe_finch
+    textures: {"0": {png: item/cosmetic_model/reedpipe_finch.png}}
+  pet/meadow_lamb:            # lamb: linen wool in ring tufts, dark face and legs, floppy ears
+    type: model
+    model: pet/meadow_lamb
+    textures: {"0": {png: item/cosmetic_model/meadow_lamb.png}}
+  pet/meadow_lamb_b:            # lamb: linen wool in ring tufts, dark face and legs, floppy ears
+    type: model
+    model: pet/meadow_lamb_b
+    textures: {"0": {png: item/cosmetic_model/meadow_lamb.png}}
+  cosmetic/pet/meadow_lamb:
+    type: model
+    model: pet/meadow_lamb
+    textures: {"0": {png: item/cosmetic_model/meadow_lamb.png}}
+  pet/clockwork_beetle:            # clockwork beetle: domed bronze shell split by a rivet seam, gear on the back, steel legs
+    type: model
+    model: pet/clockwork_beetle
+    textures: {"0": {png: item/cosmetic_model/clockwork_beetle.png}}
+  pet/clockwork_beetle_b:            # clockwork beetle: domed bronze shell split by a rivet seam, gear on the back, steel legs
+    type: model
+    model: pet/clockwork_beetle_b
+    textures: {"0": {png: item/cosmetic_model/clockwork_beetle.png}}
+  cosmetic/pet/clockwork_beetle:
+    type: model
+    model: pet/clockwork_beetle
+    textures: {"0": {png: item/cosmetic_model/clockwork_beetle.png}}
+  pet/rust_moth:            # rust moth: furred rust body, broad ash wings with copper eye spots, feather antennae
+    type: model
+    model: pet/rust_moth
+    textures: {"0": {png: item/cosmetic_model/rust_moth.png}}
+  pet/rust_moth_b:            # rust moth: furred rust body, broad ash wings with copper eye spots, feather antennae
+    type: model
+    model: pet/rust_moth_b
+    textures: {"0": {png: item/cosmetic_model/rust_moth.png}}
+  cosmetic/pet/rust_moth:
+    type: model
+    model: pet/rust_moth
+    textures: {"0": {png: item/cosmetic_model/rust_moth.png}}
+  pet/glass_gecko:            # glass gecko: clear cyan glass with a darker spine, prism spots, sticky toes
+    type: model
+    model: pet/glass_gecko
+    textures: {"0": {png: item/cosmetic_model/glass_gecko.png}}
+  pet/glass_gecko_b:            # glass gecko: clear cyan glass with a darker spine, prism spots, sticky toes
+    type: model
+    model: pet/glass_gecko_b
+    textures: {"0": {png: item/cosmetic_model/glass_gecko.png}}
+  cosmetic/pet/glass_gecko:
+    type: model
+    model: pet/glass_gecko
+    textures: {"0": {png: item/cosmetic_model/glass_gecko.png}}
+  pet/frost_owlet:            # frost owlet: round snow-white chick, frost-blue barring, big amber eyes, tufted ears
+    type: model
+    model: pet/frost_owlet
+    textures: {"0": {png: item/cosmetic_model/frost_owlet.png}}
+  pet/frost_owlet_b:            # frost owlet: round snow-white chick, frost-blue barring, big amber eyes, tufted ears
+    type: model
+    model: pet/frost_owlet_b
+    textures: {"0": {png: item/cosmetic_model/frost_owlet.png}}
+  cosmetic/pet/frost_owlet:
+    type: model
+    model: pet/frost_owlet
+    textures: {"0": {png: item/cosmetic_model/frost_owlet.png}}
+  pet/lantern_toad:            # lantern toad: squat ash-and-moss toad whose throat sac glows like a lamp
+    type: model
+    model: pet/lantern_toad
+    textures: {"0": {png: item/cosmetic_model/lantern_toad.png}}
+  pet/lantern_toad_b:            # lantern toad: squat ash-and-moss toad whose throat sac glows like a lamp
+    type: model
+    model: pet/lantern_toad_b
+    textures: {"0": {png: item/cosmetic_model/lantern_toad.png}}
+  cosmetic/pet/lantern_toad:
+    type: model
+    model: pet/lantern_toad
+    textures: {"0": {png: item/cosmetic_model/lantern_toad.png}}
+  pet/drift_jelly:            # abyss drift jelly: violet glass bell with a glowing rim, four trailing ribbons that sway
+    type: model
+    model: pet/drift_jelly
+    textures: {"0": {png: item/cosmetic_model/drift_jelly.png}}
+  pet/drift_jelly_b:            # abyss drift jelly: violet glass bell with a glowing rim, four trailing ribbons that sway
+    type: model
+    model: pet/drift_jelly_b
+    textures: {"0": {png: item/cosmetic_model/drift_jelly.png}}
+  cosmetic/pet/drift_jelly:
+    type: model
+    model: pet/drift_jelly
+    textures: {"0": {png: item/cosmetic_model/drift_jelly.png}}
+  pet/belfry_dove:            # belfry dove: slate-grey dove, iridescent green-violet neck, tiny brass bell on a red cord
+    type: model
+    model: pet/belfry_dove
+    textures: {"0": {png: item/cosmetic_model/belfry_dove.png}}
+  pet/belfry_dove_b:            # belfry dove: slate-grey dove, iridescent green-violet neck, tiny brass bell on a red cord
+    type: model
+    model: pet/belfry_dove_b
+    textures: {"0": {png: item/cosmetic_model/belfry_dove.png}}
+  cosmetic/pet/belfry_dove:
+    type: model
+    model: pet/belfry_dove
+    textures: {"0": {png: item/cosmetic_model/belfry_dove.png}}
+  pet/harbor_cat:            # harbor cat: ginger tabby with a white bib and socks, tail held up in a hook
+    type: model
+    model: pet/harbor_cat
+    textures: {"0": {png: item/cosmetic_model/harbor_cat.png}}
+  pet/harbor_cat_b:            # harbor cat: ginger tabby with a white bib and socks, tail held up in a hook
+    type: model
+    model: pet/harbor_cat_b
+    textures: {"0": {png: item/cosmetic_model/harbor_cat.png}}
+  cosmetic/pet/harbor_cat:
+    type: model
+    model: pet/harbor_cat
+    textures: {"0": {png: item/cosmetic_model/harbor_cat.png}}
+  mount/reed_ram:            # reed ram: shaggy linen fleece, heavy curled horns bound with reed cord, moss blanket
+    type: model
+    model: mount/reed_ram
+    textures: {"0": {png: item/cosmetic_model/reed_ram.png}}
+  mount/reed_ram_a:            # reed ram: shaggy linen fleece, heavy curled horns bound with reed cord, moss blanket
+    type: model
+    model: mount/reed_ram_a
+    textures: {"0": {png: item/cosmetic_model/reed_ram.png}}
+  mount/reed_ram_b:            # reed ram: shaggy linen fleece, heavy curled horns bound with reed cord, moss blanket
+    type: model
+    model: mount/reed_ram_b
+    textures: {"0": {png: item/cosmetic_model/reed_ram.png}}
+  cosmetic/mount/reed_ram:
+    type: model
+    model: mount/reed_ram
+    textures: {"0": {png: item/cosmetic_model/reed_ram.png}}
+  mount/mire_buffalo:            # mire buffalo: slate-black hide caked with peat on the legs, sweeping horns, brass nose ring
+    type: model
+    model: mount/mire_buffalo
+    textures: {"0": {png: item/cosmetic_model/mire_buffalo.png}}
+  mount/mire_buffalo_a:            # mire buffalo: slate-black hide caked with peat on the legs, sweeping horns, brass nose ring
+    type: model
+    model: mount/mire_buffalo_a
+    textures: {"0": {png: item/cosmetic_model/mire_buffalo.png}}
+  mount/mire_buffalo_b:            # mire buffalo: slate-black hide caked with peat on the legs, sweeping horns, brass nose ring
+    type: model
+    model: mount/mire_buffalo_b
+    textures: {"0": {png: item/cosmetic_model/mire_buffalo.png}}
+  cosmetic/mount/mire_buffalo:
+    type: model
+    model: mount/mire_buffalo
+    textures: {"0": {png: item/cosmetic_model/mire_buffalo.png}}
+  mount/dune_strider:            # dune strider: tall sand runner bird, ochre plumage, prism-glass crest, long scaled legs
+    type: model
+    model: mount/dune_strider
+    textures: {"0": {png: item/cosmetic_model/dune_strider.png}}
+  mount/dune_strider_a:            # dune strider: tall sand runner bird, ochre plumage, prism-glass crest, long scaled legs
+    type: model
+    model: mount/dune_strider_a
+    textures: {"0": {png: item/cosmetic_model/dune_strider.png}}
+  mount/dune_strider_b:            # dune strider: tall sand runner bird, ochre plumage, prism-glass crest, long scaled legs
+    type: model
+    model: mount/dune_strider_b
+    textures: {"0": {png: item/cosmetic_model/dune_strider.png}}
+  cosmetic/mount/dune_strider:
+    type: model
+    model: mount/dune_strider
+    textures: {"0": {png: item/cosmetic_model/dune_strider.png}}
+  mount/clockwork_stag:            # clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest
+    type: model
+    model: mount/clockwork_stag
+    textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}
+  mount/clockwork_stag_a:            # clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest
+    type: model
+    model: mount/clockwork_stag_a
+    textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}
+  mount/clockwork_stag_b:            # clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest
+    type: model
+    model: mount/clockwork_stag_b
+    textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}
+  cosmetic/mount/clockwork_stag:
+    type: model
+    model: mount/clockwork_stag
+    textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}
+  mount/frost_wolf:            # frost wolf: white mane over a frost-grey coat, black lips, pale blue eyes, low wolf saddle
+    type: model
+    model: mount/frost_wolf
+    textures: {"0": {png: item/cosmetic_model/frost_wolf.png}}
+  mount/frost_wolf_a:            # frost wolf: white mane over a frost-grey coat, black lips, pale blue eyes, low wolf saddle
+    type: model
+    model: mount/frost_wolf_a
+    textures: {"0": {png: item/cosmetic_model/frost_wolf.png}}
+  mount/frost_wolf_b:            # frost wolf: white mane over a frost-grey coat, black lips, pale blue eyes, low wolf saddle
+    type: model
+    model: mount/frost_wolf_b
+    textures: {"0": {png: item/cosmetic_model/frost_wolf.png}}
+  cosmetic/mount/frost_wolf:
+    type: model
+    model: mount/frost_wolf
+    textures: {"0": {png: item/cosmetic_model/frost_wolf.png}}
+  mount/brass_horse:            # brass horse: polished gold-brass clockwork horse, wound key on the flank, steel joints, cyan eyes
+    type: model
+    model: mount/brass_horse
+    textures: {"0": {png: item/cosmetic_model/brass_horse.png}}
+  mount/brass_horse_a:            # brass horse: polished gold-brass clockwork horse, wound key on the flank, steel joints, cyan eyes
+    type: model
+    model: mount/brass_horse_a
+    textures: {"0": {png: item/cosmetic_model/brass_horse.png}}
+  mount/brass_horse_b:            # brass horse: polished gold-brass clockwork horse, wound key on the flank, steel joints, cyan eyes
+    type: model
+    model: mount/brass_horse_b
+    textures: {"0": {png: item/cosmetic_model/brass_horse.png}}
+  cosmetic/mount/brass_horse:
+    type: model
+    model: mount/brass_horse
+    textures: {"0": {png: item/cosmetic_model/brass_horse.png}}

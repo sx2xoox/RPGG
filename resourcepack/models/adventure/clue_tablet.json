@@ -1,0 +1,452 @@
+{
+  "credit": "RESONA - authored with tools/pack/art/weapons_b_models.py",
+  "format_version": "1.21.11",
+  "texture_size": [
+    64,
+    64
+  ],
+  "textures": {
+    "0": "resona:item/adventure/clue_tablet",
+    "particle": "resona:item/adventure/clue_tablet"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        1,
+        -3.5,
+        4
+      ],
+      "to": [
+        15,
+        -0.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.75,
+            3.75,
+            9.25,
+            4.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12.75,
+            3.75,
+            14.75,
+            4.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            9.25,
+            3.75,
+            12.75,
+            4.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.75,
+            2.0,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.0,
+            11.0,
+            2.0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            11.0,
+            0.0,
+            14.5,
+            2.0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "stele",
+      "from": [
+        2.5,
+        -0.5,
+        6
+      ],
+      "to": [
+        13.5,
+        14.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            2.75,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.0,
+            6.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.75,
+            0.0,
+            5.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0.0,
+            7.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3.75,
+            2.75,
+            4.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "crown",
+      "from": [
+        4,
+        14.5,
+        6.2
+      ],
+      "to": [
+        12,
+        16,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            4.75,
+            5.0,
+            5.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            4.75,
+            8.0,
+            5.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            4.75,
+            7.0,
+            5.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            4.75,
+            9.0,
+            5.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.75,
+            3.75,
+            4.75,
+            4.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "crown2",
+      "from": [
+        6,
+        16,
+        6.5
+      ],
+      "to": [
+        10,
+        16.8,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0,
+            4.75,
+            10.0,
+            5.0
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11.0,
+            4.75,
+            11.75,
+            5.0
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            4.75,
+            11.0,
+            5.0
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11.75,
+            4.75,
+            12.5,
+            5.0
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            4.75,
+            3.0,
+            5.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lichen",
+      "from": [
+        2.3,
+        9,
+        9.6
+      ],
+      "to": [
+        3.2,
+        13,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.75,
+            3.75,
+            5.0,
+            4.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            3.75,
+            5.25,
+            4.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.25,
+            3.75,
+            5.5,
+            4.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            3.75,
+            5.75,
+            4.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        15,
+        20,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1,
+        3,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1,
+        3,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

@@ -15,7 +15,7 @@ gust_cut:
   material: wind_charge
   level: 30
   cost: [18, 17, 16, 16, 15]
-  cooldown: [7, 7, 6.5, 6.5, 6]
+  cooldown: [7.5, 7.5, 7, 6.5, 6]
   aim: direction
   tags: [blade]
   on_cast:
@@ -25,7 +25,7 @@ gust_cut:
   actions:
     - type: damage
       area: {shape: line, length: 6.5, width: 1.8, max: 3}
-      coefficient: {base: 2.1, per_rank: 0.2}
+      coefficient: {base: 1.8, per_rank: 0.275}
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
       hit: {particle: sweep_attack, count: 1}
     - {type: particles, particle: dust, color: mythic, size: 1.2, shape: line, length: 6.5, points: 22, y: 1.1}
@@ -48,7 +48,7 @@ gust_cut:
       actions:
         - type: damage
           target: primary
-          coefficient: {base: 1.15, per_rank: 0.12}
+          coefficient: {base: 1.0, per_rank: 0.15}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
           hit: {particle: sweep_attack, count: 1}
         - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.7}
@@ -130,7 +130,7 @@ gale_flurry:
   actions:
     - type: damage
       area: {radius: 2, at: primary, max: 2}
-      coefficient: {base: 0.9, per_rank: 0.1}
+      coefficient: {base: 0.9, per_rank: 0.14}
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
       hit: {particle: sweep_attack, count: 1}
     - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.5}
@@ -139,7 +139,7 @@ gale_flurry:
       actions:
         - type: damage
           area: {radius: 2, at: primary, max: 2}
-          coefficient: {base: 0.9, per_rank: 0.1}
+          coefficient: {base: 0.9, per_rank: 0.14}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
         - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.6}
@@ -148,7 +148,7 @@ gale_flurry:
       actions:
         - type: damage
           area: {radius: 2, at: primary, max: 2}
-          coefficient: {base: 0.9, per_rank: 0.1}
+          coefficient: {base: 0.9, per_rank: 0.14}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
         - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.7}
@@ -157,7 +157,7 @@ gale_flurry:
       actions:
         - type: damage
           area: {radius: 2, at: primary, max: 2}
-          coefficient: {base: 0.9, per_rank: 0.1}
+          coefficient: {base: 0.9, per_rank: 0.14}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
         - {type: remove_status, target: self, effect: tempo}
@@ -172,7 +172,7 @@ gale_flurry:
       actions:
         - type: damage
           target: primary
-          coefficient: {base: 0.95, per_rank: 0.11}
+          coefficient: {base: 0.95, per_rank: 0.15}
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
           hit: {particle: sweep_attack, count: 1}
         - {type: particles, particle: cherry_leaves, shape: ring, radius: 1.0, points: 8, at: primary, y: 1.0}
@@ -181,7 +181,7 @@ gale_flurry:
           actions:
             - type: damage
               target: primary
-              coefficient: {base: 0.95, per_rank: 0.11}
+              coefficient: {base: 0.95, per_rank: 0.15}
               scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
               hit: {particle: sweep_attack, count: 1}
         - type: delay
@@ -189,7 +189,7 @@ gale_flurry:
           actions:
             - type: damage
               target: primary
-              coefficient: {base: 0.95, per_rank: 0.11}
+              coefficient: {base: 0.95, per_rank: 0.15}
               scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
               hit: {particle: sweep_attack, count: 1}
         - type: delay
@@ -197,7 +197,7 @@ gale_flurry:
           actions:
             - type: damage
               target: primary
-              coefficient: {base: 0.95, per_rank: 0.11}
+              coefficient: {base: 0.95, per_rank: 0.15}
               scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
               hit: {particle: sweep_attack, count: 1}
             - {type: remove_status, target: self, effect: tempo}

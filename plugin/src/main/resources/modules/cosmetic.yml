@@ -1,0 +1,37 @@
+# RESONA 외형·수집 모듈 설정 (옷장·염료·펫·탈것). /resona reload 로 다시 읽는다.
+# 콘텐츠는 content/pets, content/mounts, content/dyes 에 있다. 설계: docs/modules/diversity_cosmetics.md
+
+pets:
+  # 펫 위치를 다시 계산하는 간격(틱, 1–10). 2틱이면 1초에 10번. 클라이언트가 사이를 보간한다.
+  follow-ticks: 2
+  # 서버 전체에서 동시에 나와 있을 수 있는 펫 수(0–5000). 넘으면 새로 부르는 펫은 거절된다.
+  max-active: 300
+  # 펫 모델이 보이는 거리 배율(0.1–2.0, 1.0 = 64블록).
+  view-range: 0.6
+  # 펫을 자동으로 넣는 지역 종류(safe_town, field, dungeon_entry, pvp, uncharted). 비워 두면 어디서나 따라온다.
+  disabled-zone-types: []
+
+mounts:
+  # 부르기 시간(초, 0–10). 움직이거나 맞으면 끊긴다.
+  summon-seconds: 1.5
+  # 탈것 이동 속도 상한(말 속성값, 0.18–0.34). 콘텐츠 값이 이보다 크면 이 값으로 줄인다.
+  max-speed: 0.30
+  # 내린 뒤 다시 부를 수 있을 때까지(초, 0–120). 강제로 내려졌을 때만 적용된다.
+  resummon-cooldown-seconds: 4
+  # 탈것을 부를 수 있는 지역 종류. 던전 안과 균열은 언제나 막힌다.
+  allowed-zone-types: [field, pvp, dungeon_entry, uncharted]
+  # 마을(safe_town)에서도 탈 수 있는지.
+  allow-in-towns: false
+
+# 대화에 꾸밈 창 선택지를 더할 NPC. 값: wardrobe, pets, mounts, collection
+npc-services:
+  emi: wardrobe
+  kasim: mounts
+
+# 대화에 꾸밈 상점 선택지를 더할 NPC. 값: content/shops 의 상점 id
+npc-shops:
+  emi: dye_stall
+  kasim: stable
+
+# /수집 /옷장 /펫 /탈것 명령을 등록할지. 끄면 대화와 메뉴로만 연다.
+player-commands: true

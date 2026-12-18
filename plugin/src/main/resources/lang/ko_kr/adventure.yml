@@ -1,0 +1,233 @@
+# RESONA - adventure module strings (월드 이벤트, 보물 지도, 환경 퍼즐, 변종 몬스터, 모험 수첩).
+# Colors only via <c:palette>. Game UI tone (명사형/평서형). NPC 대사는 content YAML 에 있다.
+adventure:
+  # 방위(나침반 8방위 + 바로 여기)
+  dir:
+    n: "북쪽"
+    ne: "북동쪽"
+    e: "동쪽"
+    se: "남동쪽"
+    s: "남쪽"
+    sw: "남서쪽"
+    w: "서쪽"
+    nw: "북서쪽"
+    here: "바로 이 근처"
+
+  # 붙잡고 있는 동안 나오는 행동 막대(파편 캐기, 땅 파기)
+  channel:
+    progress: "<c:text><label></c:text>  <bar>"
+    broken: "<c:warning>손을 놓쳤다</c:warning> <c:dim>· 움직이거나 맞으면 끊긴다</c:dim>"
+
+  command:
+    no_character: "<prefix><c:error>캐릭터를 먼저 선택해야 한다.</c:error>"
+
+  # ---------------------------------------------------------------- 월드 이벤트
+  event:
+    type:
+      shard_fall: "공명편 낙하"
+      discord_invasion: "불협 침공"
+      caravan_escort: "상단 호위"
+      rare_monster: "희귀 몬스터"
+      wandering_merchant: "떠돌이 상인"
+      rare_monster_named: "희귀 몬스터 · <name>"
+    toast:
+      nearby: "<event> <c:dim>·</c:dim> <c:muted><zone></c:muted>"
+    announce:
+      rare_monster: "<prefix><c:warning><event></c:warning> <c:muted>· <zone> 어딘가에 나타났다는 소문</c:muted>"
+      discord_invasion: "<prefix><c:warning><event></c:warning> <c:muted>· <zone>에 균열이 벌어졌다</c:muted>"
+    status:
+      shard_fall_warn: "하늘이 갈라지는 중"
+      shard_fall: "파편 <done> / <total>"
+      invasion_open: "균열이 열리는 중"
+      invasion: "<wave> / <total> 물결 · 남은 적 <alive>"
+      caravan: "도착까지 <progress>% · 수레 <hp>%"
+      rare_monster: "체력 <hp>%"
+      rare_monster_gone: "자취를 감췄다"
+      merchant: "<minutes>분쯤 더 머문다"
+    end:
+      success:
+        shard_fall: "<prefix><c:success>떨어진 공명편을 모두 거뒀다.</c:success> <c:muted><event></c:muted>"
+        discord_invasion: "<prefix><c:success>균열이 닫혔다.</c:success> <c:muted><event></c:muted>"
+        caravan_escort: "<prefix><c:success>상단이 무사히 도착했다.</c:success> <c:muted><event></c:muted>"
+        rare_monster: "<prefix><c:success>쓰러뜨렸다.</c:success> <c:muted><event></c:muted>"
+      fail:
+        caravan_escort: "<prefix><c:error>수레가 부서졌다. 상단은 짐을 버리고 흩어졌다.</c:error>"
+      timeout:
+        shard_fall: "<prefix><c:muted>남은 파편이 빛을 잃고 흙이 됐다. <event></c:muted>"
+        discord_invasion: "<prefix><c:muted>균열이 저절로 아물었다. 막은 사람은 없다. <event></c:muted>"
+        caravan_escort: "<prefix><c:muted>상단이 날이 저물기 전에 돌아섰다. <event></c:muted>"
+        rare_monster: "<prefix><c:muted>놓쳤다. 다시 나타날 때까지 기다려야 한다. <event></c:muted>"
+        wandering_merchant: "<prefix><c:muted>떠돌이 상인이 짐을 꾸려 떠났다.</c:muted>"
+      forced: "<prefix><c:muted>관리자가 이벤트를 끝냈다. <event></c:muted>"
+    reward:
+      success: "<prefix><c:text><event></c:text> <c:dim>·</c:dim> <c:xp>+<xp> XP</c:xp> <c:gold>+<coins> 골드</c:gold> <c:dim>(기여 <share>%)</c:dim>"
+      success_first: "<prefix><c:text><event></c:text> <c:accent>오늘 첫 성공</c:accent> <c:dim>·</c:dim> <c:xp>+<xp> XP</c:xp> <c:gold>+<coins> 골드</c:gold> <c:dim>(기여 <share>%)</c:dim>"
+      failed: "<prefix><c:muted><event> · 실패</c:muted> <c:xp>+<xp> XP</c:xp>"
+      too_little: "<prefix><c:muted><event> · 기여가 너무 적어 보상 없음</c:muted>"
+    shard_fall:
+      warning: "<prefix><c:warning>하늘 한쪽이 하얗게 갈라진다.</c:warning> <c:muted>뭔가 떨어진다.</c:muted>"
+      landed: "공명편이 떨어졌다 <c:dim>· 파편을 붙잡고 있으면 캔다</c:dim>"
+      harvest: "파편 캐는 중"
+      harvested: "<c:accent>공명편 +<shards></c:accent> <c:dim>· 파편 <done> / <total></c:dim>"
+      taken: "<c:muted>다른 사람이 캐고 있는 파편</c:muted>"
+      wave: "<prefix><c:warning>파편 냄새를 맡고 몬스터가 몰려온다.</c:warning> <c:dim>(<wave>번째)</c:dim>"
+    invasion:
+      wave: "<prefix><c:warning>균열에서 또 쏟아진다.</c:warning> <c:dim><wave> / <total></c:dim>"
+      lieutenant: "불협 부관 <name> <c:dim>· 마지막 물결</c:dim>"
+    caravan:
+      start: "<prefix><c:text><master> 상단이 출발한다.</c:text> <c:muted>수레 옆을 지키면 기여로 친다.</c:muted>"
+      plate: "<c:text><master> 상단</c:text>  <bar><halted>"
+      halted: " <c:warning>· 멈춤</c:warning>"
+      ambush: "매복이다 <c:dim>· 수레를 지켜라</c:dim>"
+    merchant:
+      plate: "<c:text><name></c:text><newline><c:muted>떠돌이 상인</c:muted>"
+      says: "<c:secondary><name></c:secondary><c:dim>:</c:dim> <c:text><line></c:text>"
+      leaving_soon: "<prefix><c:muted><name>이(가) 짐을 챙기기 시작했다. 곧 떠난다.</c:muted>"
+      left: "<prefix><c:muted><name>이(가) 떠나서 가게가 닫혔다.</c:muted>"
+
+  # ---------------------------------------------------------------- 보물 지도
+  treasure:
+    found:
+      kill: "낡은 지도 한 장을 주웠다 <c:dim>· 오른쪽 클릭으로 펼치기</c:dim>"
+      fishing: "물에 젖은 지도를 건졌다 <c:dim>· 오른쪽 클릭으로 펼치기</c:dim>"
+      event: "보상 사이에 지도 한 장이 끼어 있다 <c:dim>· 오른쪽 클릭으로 펼치기</c:dim>"
+      gift: "보물 지도를 받았다 <c:dim>· 오른쪽 클릭으로 펼치기</c:dim>"
+    read:
+      title: "보물 지도"
+      heading: "<zone>"
+      note: "발굴지에서 지도를 든 채 웅크려 오른쪽 클릭"
+      ok: "지도 접기"
+      close: "닫기"
+      blank_fail: "<c:muted>지도가 너무 흐려서 읽을 수 없다. 이 지역 밖에서는 펼칠 수 없다.</c:muted>"
+    hint:
+      from: "<place>에서 <dir>으로 <steps>걸음쯤"
+      at: "<place> 바로 근처"
+      lost: "기준이 될 만한 곳이 지도에 없다"
+    dig:
+      label: "땅 파는 중"
+      nothing: "<c:muted>여기는 아니다. 지도의 표시와 땅 모양이 다르다.</c:muted>"
+      claimed: "<prefix><c:error>누군가 이미 파 간 자리다. 베낀 지도였던 모양이다.</c:error> <c:muted>지도는 쓸모없어져 버렸다.</c:muted>"
+      error: "<c:error>땅을 파지 못했다. 잠시 뒤 다시 시도</c:error>"
+      guardians: "흙 속에서 뭔가 깨어났다"
+      chest: "<c:success>상자가 올라왔다</c:success> <c:dim>· 오른쪽 클릭으로 열기</c:dim>"
+    chest:
+      not_yours: "<c:muted>다른 사람이 파낸 상자</c:muted>"
+    chain: "<prefix><c:text>상자 바닥에 쪽지가 깔려 있다.</c:text> <c:muted>「여기서 <dir>으로 <steps>걸음. 길은 없다.」</c:muted>"
+    opened: "<prefix><c:text>보물 상자를 열었다</c:text> <c:dim>·</c:dim> <c:muted><map></c:muted>"
+
+  # ---------------------------------------------------------------- 환경 퍼즐
+  puzzle:
+    type:
+      bell_sequence: "종 가락"
+      light_beam: "빛길"
+      pressure_plates: "발판 순서"
+    listen_plate: "<c:muted>손을 대면 가락이 울린다</c:muted>"
+    clue:
+      head: "<prefix><c:secondary><name></c:secondary> <c:dim>· 돌판에 새겨진 글</c:dim>"
+      line: "  <c:dim>│</c:dim> <c:text><line></c:text>"
+    progress: "<c:accent><done> / <total></c:accent>"
+    wrong:
+      bell_sequence: "<c:error>음이 어긋났다</c:error> <c:dim>· 처음부터</c:dim>"
+      pressure_plates: "<c:error>발판 불이 모두 꺼졌다</c:error> <c:dim>· 처음부터</c:dim>"
+      light_beam: "<c:muted>빛이 수정에 닿지 않는다</c:muted>"
+    solved_first: "수수께끼를 풀었다 · <name>"
+    reward_first: "<prefix><c:success><name></c:success> <c:dim>· 처음 풂</c:dim> <c:xp>+<xp> XP</c:xp>"
+    reward_daily: "<prefix><c:text><name></c:text> <c:dim>· 오늘의 보상</c:dim> <c:xp>+<xp> XP</c:xp>"
+    reward_none: "<prefix><c:muted><name> · 오늘 보상은 이미 받았다</c:muted>"
+    hidden_clue: "<prefix><c:text>보상 상자 뚜껑 안쪽에 낙서가 있다.</c:text> <c:muted>「<dir>으로 <steps>걸음쯤. 아무도 안 가는 데.」</c:muted>"
+
+  # ---------------------------------------------------------------- 변종 몬스터
+  variant:
+    nearby: "근처에 낯선 놈이 있다 <c:dim>·</c:dim> <name>"
+    server: "<prefix><c:warning><name></c:warning> <c:muted>· <zone>에서 봤다는 사람이 있다</c:muted>"
+    first_kill: "처음 보는 변종 · <name>"
+
+  # ---------------------------------------------------------------- 모험 수첩
+  menu:
+    title:
+      events: "모험 수첩 · 이벤트"
+      treasure: "모험 수첩 · 보물"
+      puzzles: "모험 수첩 · 수수께끼"
+      variants: "모험 수첩 · 변종"
+    tab:
+      events: "<c:text>이벤트</c:text>"
+      treasure: "<c:text>보물 지도</c:text>"
+      puzzles: "<c:text>수수께끼</c:text>"
+      variants: "<c:text>변종 몬스터</c:text>"
+    tab_help:
+      events: "<c:muted>지금 벌어지는 일과 지금까지의 기록</c:muted>"
+      treasure: "<c:muted>파낸 지도와 아직 못 판 지도</c:muted>"
+      puzzles: "<c:muted>찾은 수수께끼와 푼 기록</c:muted>"
+      variants: "<c:muted>만난 변종과 처치 수</c:muted>"
+    close: "<c:text>닫기</c:text>"
+    prev: "<c:text>이전 쪽</c:text>"
+    next: "<c:text>다음 쪽</c:text>"
+    page: "<c:muted><page> / <pages> 쪽</c:muted>"
+    unknown: "<c:dim>???</c:dim>"
+    summary:
+      name: "<c:gold>모험 기록</c:gold>"
+      events: "<c:muted>이벤트 성공</c:muted> <c:text><won></c:text>"
+      treasure: "<c:muted>파낸 보물</c:muted> <c:text><count></c:text>"
+      puzzles: "<c:muted>푼 수수께끼</c:muted> <c:text><solved> / <total></c:text>"
+      variants: "<c:muted>만난 변종</c:muted> <c:text><found> / <total></c:text>"
+      merchants: "<c:muted>만난 떠돌이 상인</c:muted> <c:text><met></c:text>"
+    event:
+      running: "<c:accent><event></c:accent>"
+      zone: "<c:muted>지역</c:muted> <c:text><zone></c:text>"
+      status: "<c:muted>상황</c:muted> <c:text><status></c:text>"
+      where: "<c:muted>방향</c:muted> <c:text><dir> <distance>칸</c:text>"
+      left: "<c:muted>남은 시간</c:muted> <c:text><time></c:text>"
+      type: "<c:text><event></c:text>"
+      record: "<c:muted>참가</c:muted> <c:text><joined></c:text> <c:dim>·</c:dim> <c:muted>성공</c:muted> <c:text><won></c:text>"
+      met: "<c:muted>만난 상인</c:muted> <c:text><met> / 4</c:text>"
+      about:
+        shard_fall: "<c:muted>하늘이 하얗게 갈라지면 곧 공명편이 떨어진다.</c:muted><newline><c:muted>파편을 붙잡고 있으면 캐지고, 냄새를 맡은 몬스터가 몰려온다.</c:muted>"
+        discord_invasion: "<c:muted>균열에서 몬스터가 물결처럼 쏟아진다.</c:muted><newline><c:muted>마지막 물결의 부관까지 쓰러뜨리면 균열이 닫힌다.</c:muted>"
+        caravan_escort: "<c:muted>상단 수레를 다음 목적지까지 지킨다.</c:muted><newline><c:muted>적이 가까우면 수레가 멈추고, 부서지면 실패.</c:muted>"
+        rare_monster: "<c:muted>지역마다 한 마리, 이름 있는 놈이 가끔 나타난다.</c:muted><newline><c:muted>오래 두면 자취를 감춘다.</c:muted>"
+        wandering_merchant: "<c:muted>길 위에서만 만나는 상인. 물건이 상점과 다르다.</c:muted><newline><c:muted>오래 머물지 않는다.</c:muted>"
+    treasure:
+      zone: "<c:muted>지역</c:muted> <c:text><zone></c:text> <c:dim>Lv.<min>–<max></c:dim>"
+      dug: "<c:success>파냄</c:success>"
+      not_dug: "<c:dim>아직 못 팜</c:dim>"
+      how_name: "<c:gold>보물 지도 쓰는 법</c:gold>"
+      how: "<c:muted>지도를 들고 오른쪽 클릭하면 펼쳐진다.</c:muted><newline><c:muted>발굴지 가까이 가면 지도가 떨리고 나침반에 표시가 뜬다.</c:muted><newline><c:muted>그 자리에서 웅크리고 오른쪽 클릭하면 판다.</c:muted>"
+      count: "<c:muted>파낸 보물</c:muted> <c:text><count></c:text> <c:dim>·</c:dim> <c:muted>따라간 쪽지</c:muted> <c:text><chains></c:text>"
+    puzzle:
+      zone: "<c:muted>지역</c:muted> <c:text><zone></c:text>"
+      kind: "<c:muted>종류</c:muted> <c:text><kind></c:text>"
+      first: "<c:muted>처음 푼 날</c:muted> <c:text><date></c:text>"
+      solves: "<c:muted>푼 횟수</c:muted> <c:text><count></c:text>"
+      clean: "<c:accent>한 번도 안 틀리고 풂</c:accent>"
+      unsolved: "<c:dim>아직 못 풂</c:dim>"
+    variant:
+      base: "<c:muted>원래 몬스터</c:muted> <c:text><base></c:text>"
+      kind:
+        colour: "<c:secondary>희귀 색</c:secondary>"
+        empowered: "<c:warning>강화형</c:warning>"
+      first: "<c:muted>처음 잡은 날</c:muted> <c:text><date></c:text>"
+      kills: "<c:muted>처치</c:muted> <c:text><count></c:text>"
+      unseen: "<c:dim>아직 못 만남</c:dim>"
+
+  # ---------------------------------------------------------------- 관리자
+  admin:
+    player_only: "<prefix><c:error>플레이어만 쓸 수 있다.</c:error>"
+    unknown: "<prefix><c:error>없는 id</c:error>"
+    status: "<prefix>이벤트 <events> · 변종 <variants> · 대기 중 발굴 <digs> <c:dim>| 정의: 이벤트 <defs>, 지도 <maps>, 퍼즐 <puzzles>, 변종 <variant_defs></c:dim>"
+    event:
+      none: "<prefix><c:muted>진행 중인 이벤트 없음</c:muted>"
+      line: "<c:dim>·</c:dim> <c:text><instance></c:text> <c:muted><id> · <zone> (<x>, <z>) · <left>초 · </c:muted><status>"
+      started: "<prefix>이벤트 시작 <c:text><instance></c:text> <c:dim>(<id>)</c:dim>"
+      stopped: "<prefix>이벤트 종료 <c:text><instance></c:text>"
+      cleared: "<prefix>진행 중인 이벤트를 모두 정리했다."
+      no_spot: "<prefix><c:error>근처에 이벤트를 놓을 마른 땅이 없다.</c:error>"
+      refused: "<prefix><c:error>이 자리에서는 시작할 수 없다(안전 지역이거나 이벤트가 너무 가깝다).</c:error>"
+    map:
+      given: "<prefix>지도 지급 <c:text><id></c:text> <c:dim>(<x>, <z>)</c:dim>"
+      no_site: "<prefix><c:error>이 지도의 발굴지를 정할 수 없다.</c:error>"
+    puzzle:
+      placed: "<prefix>퍼즐 원점 저장 <c:text><id></c:text> <c:dim>(<x>, <y>, <z>)</c:dim>"
+      cleared: "<prefix>퍼즐 원점 삭제 <c:text><id></c:text>"
+      unplaced: "<prefix><c:error>자리를 정할 수 없는 퍼즐 <id></c:error>"
+    variant:
+      spawned: "<prefix>변종 소환 <c:text><name></c:text>"

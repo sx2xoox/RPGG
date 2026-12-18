@@ -324,8 +324,10 @@ def _validate_elements(ctx, where, model):
 
 
 def build_equipment(ctx: BuildContext):
+    from . import dye_zones
     ids = []
     seen = {}
+    zone_table = dye_zones.load(ctx)
     for rel, ident, d in _load_decls(ctx, "equipment", "equipment"):
         where = f"{rel}: {ident}"
         if not re.match(r"^[a-z0-9_]+$", ident):
@@ -337,6 +339,7 @@ def build_equipment(ctx: BuildContext):
         seen[ident] = str(rel)
         layers = {}
         dye = d.get("dyeable")
+        zones = dye_zones.zones_for(zone_table, ident)
         for key, layer_type in EQUIP_LAYERS.items():
             if key not in d:
                 continue
@@ -351,6 +354,12 @@ def build_equipment(ctx: BuildContext):
                 layer["dyeable"] = copy.deepcopy(dye)
             layers[layer_type] = [layer]
             ctx.add_preview("equipment", f"{ident}/{layer_type}", img)
+            if zones and not dye:
+                ov = dye_zones.overlay(ctx, img, zones, f"{where} layer {key}")
+                if ov is not None:  # wardrobe dye: drawn only while the item has dyed_color
+                    ctx.put_png(ctx.texture_path(NS, f"entity/equipment/{layer_type}/{ident}_dye"), ov,
+                                palette_check=False)  # a tint mask, not a picture
+                    layers[layer_type].append({"texture": f"{NS}:{ident}_dye", "dyeable": {}})
         if not layers:
             ctx.error(f"{where}: no layers declared")
             continue

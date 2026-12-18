@@ -35,6 +35,9 @@ import java.util.concurrent.ThreadLocalRandom;
 final class CaravanEvent extends ActiveEvent {
 
     private static final double HALT_RADIUS = 7;
+    /** adventure/caravan_cart is drawn with its wheels at model y -16: offset 1.5 at scale 1 puts them on the ground. */
+    private static final double CART_Y = 1.5;
+    private static final double PLATE_Y = 3.1;
     private static final double HIT_RADIUS = 5;
     private static final double ESCORT_RADIUS = 14;
 
@@ -84,9 +87,9 @@ final class CaravanEvent extends ActiveEvent {
         Location side = at.clone().add(1.1, 0, 0);
         master = keep(Displays.mannequin(side, p.skin(), "kai", false, owner()));
         master.setGravity(false);
-        cart = keep(Displays.item(at.clone().add(0, 0.7, 0), Displays.model("adventure/caravan_cart", Material.CHEST_MINECART), 1.8f, owner()));
+        cart = keep(Displays.item(at.clone().add(0, CART_Y, 0), Displays.model("adventure/caravan_cart", Material.CHEST_MINECART), 1.0f, owner()));
         cart.setTeleportDuration(4);
-        plate = keep(Displays.text(at.clone().add(0, 2.6, 0), plateText(), 0.9f, owner()));
+        plate = keep(Displays.text(at.clone().add(0, PLATE_Y, 0), plateText(), 0.9f, owner()));
         plate.setTeleportDuration(4);
         place(0);
         say(cfg().announceRadius(), "adventure.event.caravan.start", Text.ph("master", Text.mm(p.master())));
@@ -144,11 +147,11 @@ final class CaravanEvent extends ActiveEvent {
             master.setBodyYaw(head.getYaw());
         }
         if (cart != null && cart.isValid()) {
-            Location c = tail.clone().add(0, 0.7, 0);
+            Location c = tail.clone().add(0, CART_Y, 0);
             c.setYaw(tail.getYaw() + 180);
             cart.teleport(c);
         }
-        if (plate != null && plate.isValid()) plate.teleport(tail.clone().add(0, 2.6, 0));
+        if (plate != null && plate.isValid()) plate.teleport(tail.clone().add(0, PLATE_Y, 0));
     }
 
     private int hostilesWithin(double r) {

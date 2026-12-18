@@ -1,0 +1,309 @@
+# RESONA 모험 아이템: 보물 지도, 변종 전리품. 형식: docs/modules/item.md
+
+white_rat_whisker:
+  name: 흰 들쥐 수염
+  category: material
+  rarity: uncommon
+  material: string
+  model: material/adventure/white_rat_whisker
+  stack: 16
+  sell_value: 40
+  description: ["흰털 메아리 들쥐의 수염. 손끝에 감으면 바람 방향을 먼저 안다고 한다.", "흰털 메아리 들쥐에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+gilded_bristle:
+  name: 금빛 갈기털
+  category: material
+  rarity: rare
+  material: wheat
+  model: material/adventure/gilded_bristle
+  stack: 16
+  sell_value: 90
+  description: ["금빛 갈기 멧돼지의 갈기. 붓을 매면 금박 없이도 금빛 선이 나온다.", "금빛 갈기 멧돼지에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+duelist_glove:
+  name: 결투꾼의 한 짝 장갑
+  category: material
+  rarity: rare
+  material: leather
+  model: material/adventure/duelist_glove
+  stack: 16
+  sell_value: 90
+  description: ["왼손 장갑만 닳아 있다. 오른손 장갑은 처음부터 없었던 것 같다.", "외팔 결투꾼에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+soot_collar:
+  name: 검댕 묻은 목줄
+  category: material
+  rarity: uncommon
+  material: lead
+  model: material/adventure/soot_collar
+  stack: 16
+  sell_value: 80
+  description: ["벌목장 개 목줄이다. 이름표 자리에 숯으로 「돌아와」라고 적혀 있다.", "검댕 들개에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+verdigris_lump:
+  name: 푸른녹 덩어리
+  category: material
+  rarity: rare
+  material: slime_ball
+  model: material/adventure/verdigris_lump
+  stack: 16
+  sell_value: 180
+  description: ["구리 녹이 엉긴 덩어리. 태엽공들은 이걸 갈아서 바늘 녹막이로 쓴다.", "푸른녹 점액에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+notched_axehead:
+  name: 이 빠진 도끼머리
+  category: material
+  rarity: rare
+  material: iron_nugget
+  model: material/adventure/notched_axehead
+  stack: 16
+  sell_value: 180
+  description: ["스무 해 동안 벼린 도끼머리. 이가 빠진 자리마다 날짜가 새겨져 있다.", "스무 해 벌목꾼에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+spotted_hide:
+  name: 점박이 털가죽
+  category: material
+  rarity: uncommon
+  material: rabbit_hide
+  model: material/adventure/spotted_hide
+  stack: 16
+  sell_value: 120
+  description: ["점박이 자칼의 털가죽. 사구 아이들 사이에선 이걸 두르면 모래바람에 안 길을 잃는다고 한다.", "점박이 자칼에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+dusk_carapace:
+  name: 노을빛 등딱지
+  category: material
+  rarity: rare
+  material: redstone
+  model: material/adventure/dusk_carapace
+  stack: 16
+  sell_value: 270
+  description: ["노을 전갈의 등딱지 조각. 등잔 앞에 세우면 방 안이 저녁 빛으로 물든다.", "노을 전갈에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+bottomless_flask:
+  name: 마르지 않는 물통
+  category: material
+  rarity: rare
+  material: glass_bottle
+  model: material/adventure/bottomless_flask
+  stack: 16
+  sell_value: 270
+  description: ["흔들면 물소리가 난다. 기울여도 아무것도 안 나온다.", "물지게 망자에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+black_wolf_fang:
+  name: 검은 늑대 송곳니
+  category: material
+  rarity: rare
+  material: bone
+  model: material/adventure/black_wolf_fang
+  stack: 16
+  sell_value: 360
+  description: ["검은 서리 늑대의 송곳니. 뿌리까지 검다.", "검은 서리 늑대에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+screaming_horn:
+  name: 갈라진 비명뿔
+  category: material
+  rarity: uncommon
+  material: goat_horn
+  model: material/adventure/screaming_horn
+  stack: 16
+  sell_value: 160
+  description: ["갈라진 뿔. 불면 소리가 두 갈래로 나온다.", "비명 산양에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+grizzled_claw:
+  name: 하얗게 센 발톱
+  category: material
+  rarity: rare
+  material: flint
+  model: material/adventure/grizzled_claw
+  stack: 16
+  sell_value: 360
+  description: ["늙은 뒷걸음 곰의 발톱. 끝이 닳아 둥근데도 가죽을 쉽게 찢는다.", "늙은 뒷걸음 곰에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+pale_toad_skin:
+  name: 흰배 두꺼비 껍질
+  category: material
+  rarity: uncommon
+  material: phantom_membrane
+  model: material/adventure/pale_toad_skin
+  stack: 16
+  sell_value: 200
+  description: ["얇고 질기다. 약초꾼 보리는 이걸로 고약을 싼다.", "흰배 두꺼비에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+scarlet_plume:
+  name: 붉은 머리깃
+  category: material
+  rarity: rare
+  material: feather
+  model: material/adventure/scarlet_plume
+  stack: 16
+  sell_value: 450
+  description: ["홍관 까마귀의 머리깃. 재를 털어도 색이 안 바랜다.", "홍관 까마귀에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+boiling_drop:
+  name: 끓는 기름방울
+  category: material
+  rarity: rare
+  material: magma_cream
+  model: material/adventure/boiling_drop
+  stack: 16
+  sell_value: 450
+  description: ["손에 쥐면 미지근하다. 내려놓으면 다시 끓는다.", "부푼 기름 점액에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+clear_core:
+  name: 맑은 점액 핵
+  category: material
+  rarity: rare
+  material: amethyst_shard
+  model: material/adventure/clear_core
+  stack: 16
+  sell_value: 540
+  description: ["들여다보면 반대편이 거꾸로 보인다.", "맑은 점액에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+pale_tusk:
+  name: 흰 엄니
+  category: material
+  rarity: uncommon
+  material: quartz
+  model: material/adventure/pale_tusk
+  stack: 16
+  sell_value: 240
+  description: ["흰 벼랑 멧돼지의 엄니. 등불에 비추면 속이 살짝 비친다.", "흰 벼랑 멧돼지에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+foreman_whistle:
+  name: 녹슨 십장 호루라기
+  category: material
+  rarity: rare
+  material: tripwire_hook
+  model: material/adventure/foreman_whistle
+  stack: 16
+  sell_value: 540
+  description: ["불어도 소리가 안 난다. 그런데 근처 광부들이 고개를 든다.", "길 잃은 십장에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+cooled_bell_shard:
+  name: 푸르게 식은 종 조각
+  category: material
+  rarity: rare
+  material: prismarine_shard
+  model: material/adventure/cooled_bell_shard
+  stack: 16
+  sell_value: 630
+  description: ["두드리면 다른 조각보다 한 음 낮게 운다.", "식은 종 조각에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+mossy_wing:
+  name: 이끼 낀 돌날개
+  category: material
+  rarity: uncommon
+  material: moss_block
+  model: material/adventure/mossy_wing
+  stack: 16
+  sell_value: 280
+  description: ["돌날개 끝. 이끼가 아직 살아 있어서 물을 주면 자란다.", "이끼 가고일에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+penance_cord:
+  name: 매듭 지은 고행 끈
+  category: material
+  rarity: rare
+  material: brown_dye
+  model: material/adventure/penance_cord
+  stack: 16
+  sell_value: 630
+  description: ["매듭이 백여덟 개다. 하나는 풀려 있다.", "채찍 고행자에게서 얻는다."]
+  tags: [material, trophy, variant]
+
+treasure_map_fields:
+  name: 들판 보물 지도
+  category: scroll
+  rarity: uncommon
+  material: paper
+  model: scroll/treasure_map_fields
+  stack: 1
+  sell_value: 0
+  description: ["물레방아 일꾼들이 돌려 보던 지도. 귀퉁이에 밀가루 손자국이 찍혀 있다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, fields]
+
+treasure_map_rustwood:
+  name: 벌목꾼의 보물 지도
+  category: scroll
+  rarity: uncommon
+  material: paper
+  model: scroll/treasure_map_rustwood
+  stack: 1
+  sell_value: 0
+  description: ["톱밥 냄새가 밴 지도. 나무마다 번호가 매겨져 있다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, rustwood]
+
+treasure_map_dunes:
+  name: 대상의 보물 지도
+  category: scroll
+  rarity: rare
+  material: paper
+  model: scroll/treasure_map_dunes
+  stack: 1
+  sell_value: 0
+  description: ["낙타 가죽에 그린 지도. 오아시스 자리마다 물방울이 그려져 있다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, dunes]
+
+treasure_map_tundra:
+  name: 척후병의 보물 지도
+  category: scroll
+  rarity: rare
+  material: paper
+  model: scroll/treasure_map_tundra
+  stack: 1
+  sell_value: 0
+  description: ["얼었다 녹기를 반복해서 종이가 물결처럼 울었다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, tundra]
+
+treasure_map_mire:
+  name: 뱃사공의 보물 지도
+  category: scroll
+  rarity: epic
+  material: paper
+  model: scroll/treasure_map_mire
+  stack: 1
+  sell_value: 0
+  description: ["물에 몇 번 빠졌는지 잉크가 번졌다. 그래도 표시는 또렷하다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, mire]
+
+treasure_map_deep:
+  name: 광부의 보물 지도
+  category: scroll
+  rarity: epic
+  material: paper
+  model: scroll/treasure_map_deep
+  stack: 1
+  sell_value: 0
+  description: ["갱도 번호와 화살표만 있다. 위가 어디인지는 직접 알아내야 한다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, deep]
+
+treasure_map_belfry:
+  name: 종지기의 보물 지도
+  category: scroll
+  rarity: epic
+  material: paper
+  model: scroll/treasure_map_belfry
+  stack: 1
+  sell_value: 0
+  description: ["종탑 도면 뒷면에 그렸다. 종 이름이 하나씩 적혀 있다.", "들고 오른쪽 클릭으로 펼쳐 읽는다. 근처에서 웅크린 채 오른쪽 클릭하면 판다."]
+  tags: [treasure_map, belfry]

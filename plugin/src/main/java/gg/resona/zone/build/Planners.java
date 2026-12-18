@@ -17,6 +17,7 @@ public final class Planners {
         gg.resona.zone.build.hub.HubPlanners.register(Planners::add);
         gg.resona.zone.build.rust.RustPlanners.register(Planners::add);
         gg.resona.zone.build.statues.StatuePlanners.register(Planners::add);
+        gg.resona.zone.build.dunes.DunesPlanners.register(Planners::add);
     }
 
     private Planners() {

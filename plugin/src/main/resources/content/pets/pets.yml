@@ -1,0 +1,195 @@
+# RESONA 펫. 형식: docs/modules/diversity_cosmetics.md §7.1
+# 펫은 능력치가 없다. 따라다니며 움직이는 모습만 다르다(walk/hop/hover).
+
+reedpipe_finch:
+  name: 피리새
+  description: [갈대피리 소리를 들으면 따라 운다. 음이 반 박자 늦다.]
+  rarity: uncommon
+  region: fields
+  item: pet_reedpipe_finch
+  model: pet/reedpipe_finch
+  frames: [pet/reedpipe_finch, pet/reedpipe_finch_b]
+  frame-ticks: 6
+  movement: hover
+  scale: 0.75
+  height: 1.55
+  offset: [-0.9, -0.4]
+  speed: 0.55
+  sound: entity.parrot.ambient
+  order: 1
+  sources:
+    - {type: drop, table: zone_fields_elite}
+    - {type: tokens, cost: 20}
+
+meadow_lamb:
+  name: 들판 어린 양
+  description: [순례단 천막 옆에서 태어났다. 아무 풀이나 다 먹어 본다.]
+  rarity: common
+  region: fields
+  item: pet_meadow_lamb
+  model: pet/meadow_lamb
+  frames: [pet/meadow_lamb, pet/meadow_lamb_b]
+  frame-ticks: 14
+  movement: walk
+  scale: 0.8
+  offset: [-1.0, -0.7]
+  speed: 0.45
+  sound: entity.sheep.ambient
+  order: 2
+  sources:
+    - {type: reputation, faction: wildbloom, rank: 3}
+    - {type: tokens, cost: 15}
+
+clockwork_beetle:
+  name: 태엽 딱정벌레
+  description: [등의 태엽을 하루 한 번 감아 줘야 한다. 안 감으면 그 자리에서 잔다.]
+  rarity: uncommon
+  region: rustwood
+  item: pet_clockwork_beetle
+  model: pet/clockwork_beetle
+  frames: [pet/clockwork_beetle, pet/clockwork_beetle_b]
+  frame-ticks: 4
+  movement: walk
+  scale: 0.7
+  offset: [0.9, -0.6]
+  speed: 0.45
+  sound: block.copper_bulb.turn_on
+  order: 3
+  sources:
+    - {type: craft, recipe: smith_pet_clockwork_beetle}
+    - {type: drop, table: zone_rustwood_elite}
+
+rust_moth:
+  name: 쇳가루 나방
+  description: [날갯짓할 때마다 붉은 가루가 떨어진다. 옷에 묻으면 잘 안 빠진다.]
+  rarity: rare
+  region: rustwood
+  item: pet_rust_moth
+  model: pet/rust_moth
+  frames: [pet/rust_moth, pet/rust_moth_b]
+  frame-ticks: 4
+  movement: hover
+  scale: 0.8
+  height: 1.7
+  offset: [0.8, -0.5]
+  speed: 0.6
+  order: 4
+  sources:
+    - {type: drop, table: zone_rustwood_boss}
+    - {type: tokens, cost: 35}
+
+glass_gecko:
+  name: 유리 도마뱀
+  description: [햇빛을 받으면 속이 비친다. 모래 속에서 뭔가를 자꾸 물어 온다.]
+  rarity: rare
+  region: dunes
+  item: pet_glass_gecko
+  model: pet/glass_gecko
+  frames: [pet/glass_gecko, pet/glass_gecko_b]
+  frame-ticks: 8
+  movement: walk
+  scale: 0.75
+  offset: [-0.9, -0.5]
+  speed: 0.5
+  order: 5
+  sources:
+    - {type: drop, table: zone_dunes_elite}
+    - {type: reputation, faction: glass_consortium, rank: 4}
+
+frost_owlet:
+  name: 흰 올빼미 새끼
+  description: [고개를 거의 한 바퀴 돌린다. 누가 부르면 엉뚱한 쪽을 본다.]
+  rarity: rare
+  region: tundra
+  item: pet_frost_owlet
+  model: pet/frost_owlet
+  frames: [pet/frost_owlet, pet/frost_owlet_b]
+  frame-ticks: 10
+  movement: hover
+  scale: 0.8
+  height: 1.45
+  offset: [-0.8, -0.6]
+  speed: 0.55
+  sound: entity.parrot.ambient
+  order: 6
+  sources:
+    - {type: achievement, id: explore_tundra, tier: 1}
+    - {type: drop, table: zone_tundra_boss}
+
+lantern_toad:
+  name: 등불 두꺼비
+  description: [목 주머니가 부풀 때 희미하게 빛난다. 밤길에 쓸 만하다는 사람도 있다.]
+  rarity: uncommon
+  region: mire
+  item: pet_lantern_toad
+  model: pet/lantern_toad
+  frames: [pet/lantern_toad, pet/lantern_toad_b]
+  frame-ticks: 12
+  movement: hop
+  scale: 0.7
+  offset: [1.0, -0.6]
+  speed: 0.5
+  sound: entity.frog.ambient
+  order: 7
+  sources:
+    - {type: drop, table: zone_mire_boss}
+    - {type: craft, recipe: alch_pet_lantern_toad}
+
+drift_jelly:
+  name: 심연 해파리
+  description: [물 밖에서도 떠다닌다. 어떻게 그러는지는 아무도 모른다.]
+  rarity: epic
+  region: deep
+  item: pet_drift_jelly
+  model: pet/drift_jelly
+  frames: [pet/drift_jelly, pet/drift_jelly_b]
+  frame-ticks: 12
+  movement: hover
+  scale: 0.85
+  height: 1.6
+  offset: [0.9, -0.5]
+  speed: 0.5
+  order: 8
+  sources:
+    - {type: drop, table: rift_guardian}
+    - {type: drop, table: zone_deep_boss}
+    - {type: tokens, cost: 60}
+
+belfry_dove:
+  name: 종탑 비둘기
+  description: [종이 울리기 직전에 먼저 날아오른다. 종지기들은 이걸로 시간을 맞춘다.]
+  rarity: rare
+  region: belfry
+  item: pet_belfry_dove
+  model: pet/belfry_dove
+  frames: [pet/belfry_dove, pet/belfry_dove_b]
+  frame-ticks: 6
+  movement: hover
+  scale: 0.75
+  height: 1.5
+  offset: [-0.9, -0.4]
+  speed: 0.6
+  order: 9
+  sources:
+    - {type: reputation, faction: bellwardens, rank: 6}
+    - {type: drop, table: zone_belfry_elite}
+
+harbor_cat:
+  name: 항구 고양이
+  description: ["생선 상자 위에서 자란 고양이. 부르면 안 오고, 안 부르면 온다."]
+  rarity: uncommon
+  region: harbor
+  item: pet_harbor_cat
+  model: pet/harbor_cat
+  frames: [pet/harbor_cat, pet/harbor_cat_b]
+  frame-ticks: 16
+  movement: walk
+  scale: 0.75
+  offset: [1.0, -0.7]
+  speed: 0.5
+  sound: entity.cat.ambient
+  order: 10
+  sources:
+    - {type: season, season: s1_first_frost, tier: 18}
+    - {type: season, season: s2_thaw, tier: 18}
+    - {type: tokens, cost: 25}

@@ -1,0 +1,270 @@
+# RESONA 염료. 형식: docs/modules/diversity_cosmetics.md §7.3
+# color 는 팔레트 ramp[tone] 과 같아야 한다(DyePaletteTest). 한 번 얻으면 계속 쓴다.
+
+linen:
+  name: 생마 염료
+  description: [표백하지 않은 삼베 빛. 무엇과도 잘 어울린다.]
+  rarity: common
+  region: any
+  family: neutral
+  color: "#f0ead8"
+  ramp: dye_linen
+  tone: 3
+  item: dye_linen
+  order: 1
+  sources:
+    - {type: starter}
+
+charcoal:
+  name: 숯먹 염료
+  description: [숯가루를 아교에 갠 검정. 때가 덜 탄다.]
+  rarity: common
+  region: any
+  family: neutral
+  color: "#5a4b4b"
+  ramp: hair_dark
+  tone: 3
+  item: dye_charcoal
+  order: 2
+  sources:
+    - {type: starter}
+
+slate:
+  name: 청회색 염료
+  description: [항구 지붕돌 색. 비 오는 날에 맞춘 사람이 많다.]
+  rarity: common
+  region: harbor
+  family: neutral
+  color: "#97a2aa"
+  ramp: dye_slate
+  tone: 3
+  item: dye_slate
+  order: 3
+  sources:
+    - {type: shop, shop: dye_stall}
+    - {type: craft, recipe: alch_dye_slate}
+
+indigo:
+  name: 쪽빛 염료
+  description: [쪽잎을 삭혀서 낸 푸른빛. 빨수록 차분해진다.]
+  rarity: common
+  region: fields
+  family: blue
+  color: "#7a90c0"
+  ramp: dye_indigo
+  tone: 3
+  item: dye_indigo
+  order: 4
+  sources:
+    - {type: shop, shop: dye_stall}
+    - {type: craft, recipe: alch_dye_indigo}
+
+sky:
+  name: 하늘빛 염료
+  description: [맑은 날 들판 하늘을 흉내 냈다. 금방 바랜다는 말은 틀렸다.]
+  rarity: uncommon
+  region: fields
+  family: blue
+  color: "#b0e0ff"
+  ramp: mp
+  tone: 3
+  item: dye_sky
+  order: 5
+  sources:
+    - {type: craft, recipe: alch_dye_sky}
+    - {type: reputation, faction: wildbloom, rank: 2}
+
+moss:
+  name: 이끼빛 염료
+  description: [녹슨 숲 바위에 앉은 이끼 색.]
+  rarity: common
+  region: rustwood
+  family: green
+  color: "#8aa06e"
+  ramp: dye_moss
+  tone: 3
+  item: dye_moss
+  order: 6
+  sources:
+    - {type: shop, shop: dye_stall}
+    - {type: craft, recipe: alch_dye_moss}
+
+pine:
+  name: 솔잎 염료
+  description: [설원 가문비 잎을 달여 낸 짙은 초록.]
+  rarity: uncommon
+  region: tundra
+  family: green
+  color: "#3f8a43"
+  ramp: xp
+  tone: 1
+  item: dye_pine
+  order: 7
+  sources:
+    - {type: craft, recipe: alch_dye_pine}
+    - {type: drop, table: zone_tundra_normal}
+
+ochre:
+  name: 황토 염료
+  description: [사구 아래 흙을 곱게 빻았다. 손에 묻으면 하루 간다.]
+  rarity: common
+  region: dunes
+  family: yellow
+  color: "#d6aa5c"
+  ramp: dye_ochre
+  tone: 3
+  item: dye_ochre
+  order: 8
+  sources:
+    - {type: shop, shop: dye_stall}
+    - {type: craft, recipe: alch_dye_ochre}
+
+mustard:
+  name: 겨자색 염료
+  description: [눈에 확 띄는 노랑. 상회 짐꾼들이 멀리서 서로 알아보려고 입는다.]
+  rarity: uncommon
+  region: dunes
+  family: yellow
+  color: "#ffe45c"
+  ramp: lightning
+  tone: 1
+  item: dye_mustard
+  order: 9
+  sources:
+    - {type: craft, recipe: alch_dye_mustard}
+    - {type: reputation, faction: glass_consortium, rank: 2}
+
+madder:
+  name: 꼭두서니 염료
+  description: [꼭두서니 뿌리에서 뽑은 붉은빛. 옛날 깃발 색이다.]
+  rarity: uncommon
+  region: fields
+  family: red
+  color: "#e5484d"
+  ramp: hp
+  tone: 2
+  item: dye_madder
+  order: 10
+  sources:
+    - {type: craft, recipe: alch_dye_madder}
+    - {type: drop, table: zone_fields_boss}
+
+rust:
+  name: 녹물 염료
+  description: [녹슨 쇠를 식초에 담가 둔 물로 들였다.]
+  rarity: common
+  region: rustwood
+  family: orange
+  color: "#e08a45"
+  ramp: rust
+  tone: 3
+  item: dye_rust
+  order: 11
+  sources:
+    - {type: craft, recipe: alch_dye_rust}
+    - {type: drop, table: zone_rustwood_normal}
+
+rose:
+  name: 들장미 염료
+  description: [늪가 들장미 꽃잎만 모았다. 한 병에 꽃 한 바구니가 든다.]
+  rarity: rare
+  region: mire
+  family: pink
+  color: "#ffb8c6"
+  ramp: mythic
+  tone: 3
+  item: dye_rose
+  order: 12
+  sources:
+    - {type: craft, recipe: alch_dye_rose}
+    - {type: tokens, cost: 20}
+
+mulberry:
+  name: 오디빛 염료
+  description: [잘 익은 오디즙 빛. 기사단 예복 안감에 쓴다.]
+  rarity: rare
+  region: belfry
+  family: purple
+  color: "#b46cff"
+  ramp: epic
+  tone: 2
+  item: dye_mulberry
+  order: 13
+  sources:
+    - {type: reputation, faction: bellwardens, rank: 4}
+    - {type: craft, recipe: alch_dye_mulberry}
+
+walnut:
+  name: 호두나무 염료
+  description: [호두 껍데기를 끓인 갈색. 가죽에 잘 먹는다.]
+  rarity: common
+  region: rustwood
+  family: brown
+  color: "#b98a58"
+  ramp: wood
+  tone: 3
+  item: dye_walnut
+  order: 14
+  sources:
+    - {type: shop, shop: dye_stall}
+    - {type: craft, recipe: alch_dye_walnut}
+
+kingfisher:
+  name: 물총새 염료
+  description: [물총새 깃 빛을 냈다. 공허 촉수 즙을 한 방울 넣는다고 한다.]
+  rarity: epic
+  region: deep
+  family: green
+  color: "#3ee0b0"
+  ramp: set
+  tone: 2
+  item: dye_kingfisher
+  order: 15
+  sources:
+    - {type: drop, table: zone_deep_elite}
+    - {type: craft, recipe: alch_dye_kingfisher}
+
+bronze:
+  name: 청동 염료
+  description: [쇳가루를 섞어 금속처럼 번쩍인다. 판금에 칠하면 새로 두드린 것 같다.]
+  rarity: rare
+  region: dunes
+  family: metal
+  color: "#e6b979"
+  ramp: bronze
+  tone: 3
+  item: dye_bronze
+  order: 16
+  sources:
+    - {type: reputation, faction: glass_consortium, rank: 6}
+    - {type: craft, recipe: alch_dye_bronze}
+
+ash:
+  name: 잿빛 염료
+  description: [탄 종탑의 재를 걸렀다. 빛바랜 옷처럼 보인다.]
+  rarity: uncommon
+  region: belfry
+  family: neutral
+  color: "#c2b8ad"
+  ramp: ash
+  tone: 4
+  item: dye_ash
+  order: 17
+  sources:
+    - {type: drop, table: zone_belfry_normal}
+    - {type: tokens, cost: 15}
+
+gilt:
+  name: 금박 염료
+  description: [금박을 갈아 넣었다. 염료를 열두 가지 넘게 모은 사람에게 준다.]
+  rarity: epic
+  region: any
+  family: metal
+  color: "#f2c46d"
+  ramp: gold
+  tone: 4
+  item: dye_gilt
+  order: 18
+  sources:
+    - {type: achievement, id: coll_dyes, tier: 2}
+    - {type: tokens, cost: 50}

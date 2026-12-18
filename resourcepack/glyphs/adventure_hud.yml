@@ -1,0 +1,6 @@
+# Adventure module compass markers (font resona:hud, compass group: canvas 15 rows, ribbon rows 2..12,
+# ascent 10 like every hud.compass.* piece). Drawn by tools/pack/gen/adventure.py.
+font: hud
+glyphs:
+  hud.compass.treasure: {gen: hud.compass.treasure, ascent: 10, preview_group: hud.compass}
+  hud.compass.event: {gen: hud.compass.event, ascent: 10, preview_group: hud.compass}

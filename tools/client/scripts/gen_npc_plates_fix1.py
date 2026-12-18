@@ -45,7 +45,8 @@ def build(name, fov, part, size, gui):
     steps = [{"wait_join": 300}, {"wait": 15}, {"screenshot": "select"}]
     for x, y in CREATE:
         steps += [{"click": {"button": "left", "x": round(x * k), "y": round(y * k)}}, {"wait": 3}]
-    steps += [{"wait": 4}, {"key": "Escape"}, {"wait": 2}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
+    # character creation closes its own screen now; an Escape here would open the pause menu and eat the chat keys
+    steps += [{"wait": 6}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
               {"screenshot": "in_world"},
               {"server": ["gamerule spawn_mobs false", "gamerule advance_time false", "time set noon", "weather clear",
                           "effect clear {player} night_vision", "gamemode spectator {player}"]},

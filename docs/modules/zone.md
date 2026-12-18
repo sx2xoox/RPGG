@@ -322,14 +322,15 @@ mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회�
 `TerrainMapRender`(`RESONA_RENDER` → 지도 PNG), `ProbeTest`(`RESONA_PROBE="x,z;..."`), `ViewpointScript`(`RESONA_VIEWS` → 클라이언트 검수 스크립트).
 
 ## 15. 부지 구조물 (`gg.resona.zone.build`)
-설계·검수 기록은 `docs/WORLD.md` §18(속삭이는 들판)과 §3.1 구현 기록(허브). 요약:
+설계·검수 기록은 `docs/WORLD.md` §18(속삭이는 들판), §19(녹슨 숲), §20(유리 사구)과 §3.1 구현 기록(허브). 요약:
 - **계획**: 부지마다 `SitePlanner`(`site()`·`version()`·`priority()`·`plan(SiteContext)`) — 지형 모델과 layout.yml 만의 순수 함수(청크 불필요, 같은 입력 → 같은 칸).
-  지역별 등록은 `build/<지역>/<지역>Planners`(예: `FieldsPlanners`, `HubPlanners`, `RustPlanners`). 도구: `sculpt`(SDF·`Frame`·`Voxelizer`·`Skin`), `kit`(집·지붕·길·소품·나무·바위·선돌·덮개).
+  지역별 등록은 `build/<지역>/<지역>Planners`(예: `FieldsPlanners`, `HubPlanners`, `RustPlanners`, `DunesPlanners`). 도구: `sculpt`(SDF·`Frame`·`Voxelizer`·`Skin`), `kit`(집·지붕·길·소품·나무·바위·선돌·덮개,
+  사막 건축: `Desert` 마감·`Arches` 아치/이완·`Domes` 돔/드럼/꼭지·`Palms` 야자·`Canopy` 차양/노점/그늘막·`Adobe` 사막 집·바람탑).
 - **건설**: `StructureService` 가 계획을 비동기로 만들고 `BuildQueue` 가 틱당 예산 안에서 놓는다. 다 지으면 `BuiltState` 에 서명
   `부지:버전:레이아웃 해시:TerrainModel.VERSION` 과 경계 상자를 기록 — 부팅 때 서명이 같으면 건너뛰고, 다르면 옛 상자를 지형으로 되돌린 뒤 다시 짓는다(중간에 꺼져도 이어 짓기).
   계획을 바꾸면 반드시 그 부지의 `version()` 을 올린다. 앵커는 `plugins/Resona/zone/site_anchors.yml`.
 - **설정** `modules/zone.yml terrain.structures`: `enabled`(true), `millis-per-tick`(12), `millis-with-players`(6, 접속자가 있을 때 예산),
   `regions`(자동 건설할 지역 id, 비우면 전부 — 시험 서버에서 검수할 지역만).
 - **명령**: `/rpgworld build status`(부지별 상태·대기열), `/rpgworld build rebuild <부지|지역|all>`(강제 재건설).
-- **테스트**: `BuildPlanTest`, `HubSitesTest`, `build/FieldsPlansTest`(들판: 부지마다 계획, 결정성, 밀랍 구리·`persistent` 잎만, 틱 도는 블록 엔티티 ≤ 20, 신전 반지름 9.5 비움, 필수 앵커), `build/rust/RustwoodPlansTest`(녹슨 숲: 같은 규칙 + 사슴 석상 반지름 32 비움, 북로 다리 갑판 — docs/WORLD.md §19).
+- **테스트**: `BuildPlanTest`, `HubSitesTest`, `build/FieldsPlansTest`(들판: 부지마다 계획, 결정성, 밀랍 구리·`persistent` 잎만, 틱 도는 블록 엔티티 ≤ 20, 신전 반지름 9.5 비움, 필수 앵커), `build/rust/RustwoodPlansTest`(녹슨 숲: 같은 규칙 + 사슴 석상 반지름 32 비움, 북로 다리 갑판 — docs/WORLD.md §19), `build/dunes/DunesPlansTest`(유리 사구: 같은 규칙 + 전갈 석상 반지름 32 비움, 마른 우물과 장부 상자, 보스 자리 — §20).
   미리보기(서버 없이): `RESONA_PLAN_DUMP=<부지,...> RESONA_PLAN_OUT=<dir> ./gradlew test --tests gg.resona.zone.build.PlanDump` → `python3 tools/world/planview.py <dir>/<부지>.txt --iso se`.

@@ -516,16 +516,15 @@ lasher:
             kinds: [basic]
             cooldown: 0.4
             outcome: {type: mana, per_rank: 3}
-          - type: damage
-            area: true
-            per_rank: 0.15
+          - type: skill_power
+            tags: [chain]
+            per_rank: 0.35
           - type: damage
             when: {target_status: bind}
             per_rank: 0.10
           - type: damage
-            kinds: [skill]
-            area: false
-            per_rank: -0.10
+            kinds: [basic]
+            per_rank: -0.30
     thunderlash:
       name: 벽력수
       role: 벼락 · 치명
@@ -545,9 +544,6 @@ lasher:
             kinds: [basic]
             cooldown: 0.4
             outcome: {type: mana, per_rank: 3}
-          - type: stat
-            stat: lightning_damage_percent
-            per_rank: 0.06
           - type: crit_damage
             kinds: [skill]
             per_rank: 0.10
@@ -652,7 +648,7 @@ dancer:
             per_rank: 0.10
           - type: damage
             when: {self_status: tempo}
-            per_rank: 0.08
+            per_rank: 0.06
     rhythmist:
       name: 장단사
       role: 박자 · 가속 · 공명력

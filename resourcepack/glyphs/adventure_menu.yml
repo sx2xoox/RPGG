@@ -1,0 +1,6 @@
+# Adventure journal background (font resona:menu, whole 6-row chest GUI, ascent 13 like menu.yml).
+# Drawn by tools/pack/gen/adventure.py (catalog layout of tools/pack/gen/menus.py).
+font: menu
+defaults: {ascent: 13}
+glyphs:
+  menu.bg.adventure: {gen: menu/adventure}

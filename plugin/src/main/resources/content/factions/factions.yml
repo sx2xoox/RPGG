@@ -21,7 +21,9 @@ bellwardens:
   rewards:
     2: [{item: health_potion_rustwood, amount: 5}]
     3: [{item: health_potion_belfry, amount: 5}, {item: mana_potion_belfry, amount: 5}]
+    4: [{item: dye_mulberry, amount: 1}]
     5: [{item: scroll_protection, amount: 1}]
+    6: [{item: pet_belfry_dove, amount: 1}]
     7: [{item: reforge_stone_2, amount: 2}]
     8: [{item: scroll_blessing, amount: 2}]
   shop: quartermaster
@@ -43,9 +45,11 @@ glass_consortium:
   kill_daily_cap: 400
   titles: {5: gc_client, 8: gc_shareholder}
   rewards:
-    2: [{item: health_potion_dunes, amount: 5}]
+    2: [{item: health_potion_dunes, amount: 5}, {item: dye_mustard, amount: 1}]
     3: [{item: reforge_stone_1, amount: 3}]
-    5: [{item: scroll_protection, amount: 1}]
+    4: [{item: pet_glass_gecko, amount: 1}]
+    5: [{item: scroll_protection, amount: 1}, {item: mount_dune_strider, amount: 1}]
+    6: [{item: dye_bronze, amount: 1}]
     7: [{item: health_potion_resonant, amount: 10}, {item: mana_potion_resonant, amount: 10}]
     8: [{item: reforge_stone_3, amount: 1}]
 
@@ -66,8 +70,9 @@ wildbloom:
   kill_daily_cap: 400
   titles: {5: wb_companion, 8: wb_elder}
   rewards:
-    2: [{item: grilled_mackerel, amount: 5}]
-    3: [{item: health_potion_tundra, amount: 5}, {item: mana_potion_tundra, amount: 5}]
+    2: [{item: grilled_mackerel, amount: 5}, {item: dye_sky, amount: 1}]
+    3: [{item: health_potion_tundra, amount: 5}, {item: mana_potion_tundra, amount: 5}, {item: pet_meadow_lamb, amount: 1}]
     5: [{item: scroll_protection, amount: 1}]
+    6: [{item: mount_mire_buffalo, amount: 1}]
     7: [{item: harbor_grill_platter, amount: 5}]
     8: [{item: scroll_blessing, amount: 2}]

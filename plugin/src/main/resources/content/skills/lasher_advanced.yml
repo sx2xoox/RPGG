@@ -13,7 +13,7 @@ lashing_snare:
     - 감긴 적은 그 자리에 묶인다.
   material: cobweb
   level: 30
-  cost: [24, 23, 22, 21, 20]
+  cost: [16, 15, 14, 13, 12]
   cooldown: [10, 10, 9.5, 9.5, 9]
   aim: direction
   tags: [chain]
@@ -22,7 +22,7 @@ lashing_snare:
   actions:
     - type: damage
       area: {shape: cone, radius: 7, angle: 100, max: 5}
-      coefficient: {base: 2.4, per_rank: 0.16}
+      coefficient: {base: 3.3, per_rank: 0.12}
       hit: {particle: crit, count: 6}
     - type: status
       area: {shape: cone, radius: 7, angle: 100, max: 5}
@@ -41,7 +41,7 @@ lashing_snare:
       actions:
         - type: damage
           area: {shape: cone, radius: 6, angle: 110, max: 5}
-          coefficient: {base: 2.1, per_rank: 0.14}
+          coefficient: {base: 3.0, per_rank: 0.11}
           hit: {particle: sweep_attack, count: 1}
         - {type: pull, area: {shape: cone, radius: 6, angle: 110, max: 5}, toward: caster, strength: 1.2, vertical: 0.15}
         - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bind, duration: 1}
@@ -62,7 +62,7 @@ tether:
   # 결박은 1.5초뿐이라(점감이면 더 짧다) 묶인 적 가산은 보통 첫 한두 번에만 들어간다.
   material: tripwire_hook
   level: 45
-  cost: [28, 27, 26, 25, 24]
+  cost: [16, 15, 14, 13, 12]
   cooldown: [14, 13.5, 13, 12.5, 12]
   aim: enemy
   range: 10
@@ -84,7 +84,7 @@ tether:
       ring: {particle: dust, color: legendary, size: 1.1, y: 0.2}
       actions:
         - type: damage
-          coefficient: {base: 0.45, per_rank: 0.04}
+          coefficient: {base: 1.0, per_rank: 0.03}
           hit: {particle: crit, count: 3}
         - type: damage
           when: {status: bind, of: target}
@@ -116,7 +116,7 @@ tether:
           ring: {particle: dust, color: physical, size: 1.1, y: 0.2}
           actions:
             - type: damage
-              coefficient: {base: 0.45, per_rank: 0.04}
+              coefficient: {base: 1.0, per_rank: 0.03}
               hit: {particle: crit, count: 3}
             - type: damage
               when: {status: bind, of: target}
@@ -136,7 +136,7 @@ cinch:
     - 묶인 적은 결박이 끊어지며 더 큰 피해를 입고 약해진다.
   material: iron_bars
   level: 60
-  cost: [34, 33, 32, 31, 30]
+  cost: [20, 19, 18, 17, 16]
   cooldown: [16, 15.5, 15, 14.5, 14]
   aim: ground
   range: 12
@@ -151,12 +151,12 @@ cinch:
       actions:
         - type: damage
           area: {radius: 5}
-          coefficient: {base: 2.8, per_rank: 0.2}
+          coefficient: {base: 5.0, per_rank: 0.06}
           hit: {particle: crit, count: 10}
         - type: damage                               # 결박 연계: 판정이 결박 해제보다 먼저다
           area: {radius: 5}
           when: {status: bind, of: target}
-          coefficient: {base: 2.0, per_rank: 0.15}
+          coefficient: {base: 2.4, per_rank: 0.05}
           hit: {particle: sweep_attack, count: 2}
         - type: status
           area: {radius: 5}
@@ -186,12 +186,12 @@ cinch:
           actions:
             - type: damage
               area: {radius: 4.5, at: caster}
-              coefficient: {base: 2.8, per_rank: 0.2}
+              coefficient: {base: 5.0, per_rank: 0.06}
               hit: {particle: sweep_attack, count: 1}
             - type: damage
               area: {radius: 4.5, at: caster}
               when: {status: bind, of: target}
-              coefficient: {base: 2.0, per_rank: 0.15}
+              coefficient: {base: 2.4, per_rank: 0.05}
               hit: {particle: sweep_attack, count: 2}
             - type: status
               area: {radius: 4.5, at: caster}
@@ -215,7 +215,7 @@ lightning_lash:
   # 끝 벼락은 줄에 맞은 적과 따로 고른다(끝 원 중심에 가장 가까운 적). 앞에 다른 적이 서 있으면 둘이 나눠 맞는다.
   material: blaze_rod
   level: 30
-  cost: [20, 19, 18, 17, 16]
+  cost: [16, 15, 14, 13, 12]
   cooldown: [8, 8, 7.5, 7.5, 7]
   aim: direction
   tags: [crack]
@@ -224,13 +224,13 @@ lightning_lash:
   actions:
     - type: damage
       area: {shape: line, length: 11, width: 1.2, max: 1}
-      coefficient: {base: 2.0, per_rank: 0.05}
+      coefficient: {base: 2.3, per_rank: 0.02}
       element: lightning
       hit: {particle: electric_spark, count: 10}
     - {type: status, area: {shape: line, length: 11, width: 1.2, max: 1}, effect: shock, duration: 5}
     - type: damage                                   # 끝(8~11칸): 벼락
       area: {shape: circle, radius: 1.6, offset: 9.5, max: 1}
-      coefficient: {base: 1.2, per_rank: 0.05}
+      coefficient: {base: 1.4, per_rank: 0.02}
       element: lightning
       hit: {particle: sonic_boom, count: 1}
     - {type: particles, particle: dust, color: lightning, size: 1.0, shape: line, length: 11, points: 30, y: 1.2}
@@ -265,7 +265,7 @@ shock_burst:
   # 결박 가산은 넣지 않는다. 벽력수는 단일(보스) 전문화인데 보스는 결박되지 않는다. 그 몫은 대상 계수에 넣었다.
   material: glowstone_dust
   level: 45
-  cost: [22, 21, 20, 19, 18]
+  cost: [16, 15, 15, 14, 13]
   cooldown: [10, 10, 9.5, 9.5, 9]
   aim: enemy
   range: 9
@@ -275,13 +275,13 @@ shock_burst:
   actions:
     - type: damage
       target: primary
-      coefficient: {base: 0.9, per_rank: 0.045}
+      coefficient: {base: 1.0, per_rank: 0.04}
       element: lightning
       scale_by_stacks: {status: shock, of: target, per_stack: 0.6, max: 3}
       hit: {particle: electric_spark, count: 14}
     - type: damage                                   # 둘레(대상 포함)
       area: {radius: 3.5, at: primary}
-      coefficient: {base: 0.4, per_rank: 0.035}
+      coefficient: {base: 0.45, per_rank: 0.03}
       element: lightning
       scale_by_stacks: {status: shock, of: target, per_stack: 0.6, max: 3}
       hit: {particle: electric_spark, count: 6}
@@ -301,7 +301,7 @@ finisher:
   # 끝내기와 벼락 터뜨리기가 같은 감전을 두고 다투고, 깨면 파티의 받는 피해 가산(중첩당 +8%)도 사라진다.
   material: trident
   level: 60
-  cost: [26, 25, 24, 23, 22]
+  cost: [16, 15, 14, 13, 12]
   cooldown: [12, 12, 11.5, 11.5, 11]
   aim: direction
   tags: [crack]
@@ -310,13 +310,13 @@ finisher:
   actions:
     - type: damage
       area: {shape: circle, radius: 1.6, offset: 6, max: 1}
-      coefficient: {base: 3.8, per_rank: 0.1}
+      coefficient: {base: 4.6, per_rank: 0.02}
       element: lightning
       hit: {particle: sonic_boom, count: 1}
     - type: damage
       area: {shape: circle, radius: 1.6, offset: 6, max: 1}
       when: {status: shock, of: target}
-      coefficient: {base: 1.1, per_rank: 0.06}
+      coefficient: {base: 1.1, per_rank: 0.03}
       element: lightning
       hit: {particle: electric_spark, count: 16}
     - {type: remove_status, area: {shape: circle, radius: 1.6, offset: 6, max: 1}, who: enemies, effect: shock}   # 판정 뒤에 끊는다

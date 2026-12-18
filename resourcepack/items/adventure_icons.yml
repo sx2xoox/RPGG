@@ -1,0 +1,54 @@
+# Adventure module icons (docs/modules/diversity_world.md §10): variant trophies, treasure maps and the
+# 모험 수첩 menu icons. Sprites: resourcepack/sprites/item/adventure/ (authored with
+# tools/pack/art/adventure_icons.py; edit there and re-run).
+defaults: {type: generated}
+items:
+  material/adventure/white_rat_whisker: {texture: {sprite: item/adventure/material_adventure_white_rat_whisker}}
+  material/adventure/gilded_bristle: {texture: {sprite: item/adventure/material_adventure_gilded_bristle}}
+  material/adventure/duelist_glove: {texture: {sprite: item/adventure/material_adventure_duelist_glove}}
+  material/adventure/soot_collar: {texture: {sprite: item/adventure/material_adventure_soot_collar}}
+  material/adventure/verdigris_lump: {texture: {sprite: item/adventure/material_adventure_verdigris_lump}}
+  material/adventure/notched_axehead: {texture: {sprite: item/adventure/material_adventure_notched_axehead}}
+  material/adventure/spotted_hide: {texture: {sprite: item/adventure/material_adventure_spotted_hide}}
+  material/adventure/dusk_carapace: {texture: {sprite: item/adventure/material_adventure_dusk_carapace}}
+  material/adventure/bottomless_flask: {texture: {sprite: item/adventure/material_adventure_bottomless_flask}}
+  material/adventure/black_wolf_fang: {texture: {sprite: item/adventure/material_adventure_black_wolf_fang}}
+  material/adventure/screaming_horn: {texture: {sprite: item/adventure/material_adventure_screaming_horn}}
+  material/adventure/grizzled_claw: {texture: {sprite: item/adventure/material_adventure_grizzled_claw}}
+  material/adventure/pale_toad_skin: {texture: {sprite: item/adventure/material_adventure_pale_toad_skin}}
+  material/adventure/scarlet_plume: {texture: {sprite: item/adventure/material_adventure_scarlet_plume}}
+  material/adventure/boiling_drop: {texture: {sprite: item/adventure/material_adventure_boiling_drop}}
+  material/adventure/clear_core: {texture: {sprite: item/adventure/material_adventure_clear_core}}
+  material/adventure/pale_tusk: {texture: {sprite: item/adventure/material_adventure_pale_tusk}}
+  material/adventure/foreman_whistle: {texture: {sprite: item/adventure/material_adventure_foreman_whistle}}
+  material/adventure/cooled_bell_shard: {texture: {sprite: item/adventure/material_adventure_cooled_bell_shard}}
+  material/adventure/mossy_wing: {texture: {sprite: item/adventure/material_adventure_mossy_wing}}
+  material/adventure/penance_cord: {texture: {sprite: item/adventure/material_adventure_penance_cord}}
+  scroll/treasure_map_fields: {texture: {sprite: item/adventure/scroll_treasure_map_fields}}
+  scroll/treasure_map_rustwood: {texture: {sprite: item/adventure/scroll_treasure_map_rustwood}}
+  scroll/treasure_map_dunes: {texture: {sprite: item/adventure/scroll_treasure_map_dunes}}
+  scroll/treasure_map_tundra: {texture: {sprite: item/adventure/scroll_treasure_map_tundra}}
+  scroll/treasure_map_mire: {texture: {sprite: item/adventure/scroll_treasure_map_mire}}
+  scroll/treasure_map_deep: {texture: {sprite: item/adventure/scroll_treasure_map_deep}}
+  scroll/treasure_map_belfry: {texture: {sprite: item/adventure/scroll_treasure_map_belfry}}
+  gui/adventure/tab_events: {texture: {sprite: item/adventure/gui_adventure_tab_events}}
+  gui/adventure/tab_treasure: {texture: {sprite: item/adventure/gui_adventure_tab_treasure}}
+  gui/adventure/tab_puzzles: {texture: {sprite: item/adventure/gui_adventure_tab_puzzles}}
+  gui/adventure/tab_variants: {texture: {sprite: item/adventure/gui_adventure_tab_variants}}
+  gui/adventure/event_shard_fall: {texture: {sprite: item/adventure/gui_adventure_event_shard_fall}}
+  gui/adventure/event_discord_invasion: {texture: {sprite: item/adventure/gui_adventure_event_discord_invasion}}
+  gui/adventure/event_caravan_escort: {texture: {sprite: item/adventure/gui_adventure_event_caravan_escort}}
+  gui/adventure/event_rare_monster: {texture: {sprite: item/adventure/gui_adventure_event_rare_monster}}
+  gui/adventure/event_wandering_merchant: {texture: {sprite: item/adventure/gui_adventure_event_wandering_merchant}}
+  gui/adventure/puzzle_bell_sequence: {texture: {sprite: item/adventure/gui_adventure_puzzle_bell_sequence}}
+  gui/adventure/puzzle_light_beam: {texture: {sprite: item/adventure/gui_adventure_puzzle_light_beam}}
+  gui/adventure/puzzle_pressure_plates: {texture: {sprite: item/adventure/gui_adventure_puzzle_pressure_plates}}
+  gui/adventure/variant_colour: {texture: {sprite: item/adventure/gui_adventure_variant_colour}}
+  gui/adventure/variant_empowered: {texture: {sprite: item/adventure/gui_adventure_variant_empowered}}
+  gui/adventure/unknown: {texture: {sprite: item/adventure/gui_adventure_unknown}}
+  gui/adventure/journal: {texture: {sprite: item/adventure/gui_adventure_journal}}
+  gui/adventure/treasure_help: {texture: {sprite: item/adventure/gui_adventure_treasure_help}}
+  gui/adventure/tab_events_on: {texture: {sprite: item/adventure/gui_adventure_tab_events_on}}
+  gui/adventure/tab_treasure_on: {texture: {sprite: item/adventure/gui_adventure_tab_treasure_on}}
+  gui/adventure/tab_puzzles_on: {texture: {sprite: item/adventure/gui_adventure_tab_puzzles_on}}
+  gui/adventure/tab_variants_on: {texture: {sprite: item/adventure/gui_adventure_tab_variants_on}}

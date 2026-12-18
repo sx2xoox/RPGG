@@ -1,0 +1,98 @@
+# RESONA 꾸밈 전리품(docs/modules/diversity_cosmetics.md). 각 표는 loot.yml의 같은 이름 지역 표가 한 번 굴린다.
+# 확률은 한 표 안에서 서로 독립이다. 펫·탈것 해금 아이템은 거래가 되므로 낮게 둔다.
+
+cosmetic_fields_elite:
+  pools:
+  - chance: 0.02
+    entries:
+    - {type: item, id: pet_reedpipe_finch}
+
+cosmetic_fields_boss:
+  pools:
+  - chance: 0.06
+    entries:
+    - {type: item, id: dye_madder}
+
+cosmetic_rustwood_normal:
+  pools:
+  - chance: 0.004
+    entries:
+    - {type: item, id: dye_rust}
+
+cosmetic_rustwood_elite:
+  pools:
+  - chance: 0.015
+    entries:
+    - {type: item, id: pet_clockwork_beetle}
+
+cosmetic_rustwood_boss:
+  pools:
+  - chance: 0.03
+    entries:
+    - {type: item, id: pet_rust_moth}
+  - chance: 0.01
+    entries:
+    - {type: item, id: mount_clockwork_stag}
+
+cosmetic_dunes_elite:
+  pools:
+  - chance: 0.015
+    entries:
+    - {type: item, id: pet_glass_gecko}
+
+cosmetic_tundra_normal:
+  pools:
+  - chance: 0.004
+    entries:
+    - {type: item, id: dye_pine}
+
+cosmetic_tundra_boss:
+  pools:
+  - chance: 0.025
+    entries:
+    - {type: item, id: pet_frost_owlet}
+  - chance: 0.02
+    entries:
+    - {type: item, id: mount_frost_wolf}
+
+cosmetic_mire_boss:
+  pools:
+  - chance: 0.03
+    entries:
+    - {type: item, id: pet_lantern_toad}
+
+cosmetic_deep_elite:
+  pools:
+  - chance: 0.008
+    entries:
+    - {type: item, id: dye_kingfisher}
+
+cosmetic_deep_boss:
+  pools:
+  - chance: 0.02
+    entries:
+    - {type: item, id: pet_drift_jelly}
+
+cosmetic_belfry_normal:
+  pools:
+  - chance: 0.004
+    entries:
+    - {type: item, id: dye_ash}
+
+cosmetic_belfry_elite:
+  pools:
+  - chance: 0.01
+    entries:
+    - {type: item, id: pet_belfry_dove}
+
+cosmetic_rift_guardian:
+  pools:
+  - chance: 0.01
+    entries:
+    - {type: item, id: pet_drift_jelly}
+
+cosmetic_world_boss:
+  pools:
+  - chance: 0.015
+    entries:
+    - {type: item, id: mount_brass_horse}

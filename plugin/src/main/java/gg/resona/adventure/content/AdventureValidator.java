@@ -136,6 +136,9 @@ public final class AdventureValidator {
         for (String p : problems) issues.error(w, p);
     }
 
+    /** Rune pictures a pressure plate can carry (models adventure/rune_plate_1..6). */
+    public static final int PLATE_PICTURES = 6;
+
     /** Mechanic rules of a puzzle definition; empty when it is playable. */
     public static List<String> rules(PuzzleDef d) {
         List<String> out = new ArrayList<>();
@@ -151,6 +154,20 @@ public final class AdventureValidator {
                 }
                 if (d.type() == PuzzleType.BELL_SEQUENCE && d.elements("listen").size() != 1) out.add("bell_sequence needs one 'listen' element");
                 if (d.type() == PuzzleType.PRESSURE_PLATES && d.elements("clue").isEmpty()) out.add("pressure_plates needs a 'clue' element");
+                if (d.type() == PuzzleType.PRESSURE_PLATES) {
+                    Set<Integer> pics = new HashSet<>();
+                    for (PuzzleDef.Element e : d.elements("plate")) {
+                        if (e.value() < 1 || e.value() > PLATE_PICTURES) out.add("plate value must be a picture 1.." + PLATE_PICTURES + " (got " + e.value() + ")");
+                        else if (!pics.add(e.value())) out.add("two plates carry picture " + e.value() + ": the clue cannot tell them apart");
+                    }
+                }
+                if (d.type() == PuzzleType.BELL_SEQUENCE) {
+                    Set<Integer> notes = new HashSet<>();
+                    for (PuzzleDef.Element e : d.elements("bell")) {
+                        if (e.value() < 0 || e.value() > 24) out.add("bell pitch must be 0..24 (got " + e.value() + ")");
+                        else if (!notes.add(e.value())) out.add("two bells share pitch " + e.value() + ": the melody cannot tell them apart");
+                    }
+                }
             }
             case LIGHT_BEAM -> {
                 if (d.elements("emitter").size() != 1 || d.elements("target").size() != 1) {

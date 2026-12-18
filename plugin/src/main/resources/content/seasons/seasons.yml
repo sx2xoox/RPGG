@@ -54,6 +54,7 @@ s1_first_frost:
     - {tier: 16, gold: 3000}
     - {tier: 17, gold: 3000}
     - {tier: 18, item: mana_potion_dunes, amount: 5}
+    - {tier: 18, item: pet_harbor_cat, amount: 1}
     - {tier: 19, gold: 3000}
     - {tier: 20, item: scroll_protection, amount: 1}
     - {tier: 21, item: health_potion_tundra, amount: 5}
@@ -140,6 +141,7 @@ s2_thaw:
     - {tier: 16, gold: 3000}
     - {tier: 17, gold: 3000}
     - {tier: 18, item: mana_potion_tundra, amount: 5}
+    - {tier: 18, item: pet_harbor_cat, amount: 1}
     - {tier: 19, gold: 3000}
     - {tier: 20, item: scroll_protection, amount: 1}
     - {tier: 21, item: health_potion_mire, amount: 5}

@@ -1,0 +1,320 @@
+# 떠돌이 상인 진열대(docs/modules/diversity_world.md §2). 상인은 world_events/merchants.yml 의 이벤트로만 나타나고,
+# 이벤트가 끝나면 가게도 닫힌다. 능력치 장비는 팔지 않는다. 한도는 캐릭터마다 하루/주 단위.
+# 값은 모두 같은 물건의 판매가보다 높다(되팔기로 돈을 벌 수 없음). 상인 손님은 물건을 팔 수 없다(buys: false).
+
+wandering_tinker:
+  # 땜장이 오소. 말수 적은 늙은 땜장이, 짧은 반말.
+  name: 땜장이 오소의 노새 짐
+  greeting: 고칠 거 있으면 말하고. 없으면 구경이나 해.
+  buys: false
+  categories:
+    tools:
+      name: 연장
+      icon: gui/feature/forge_reforge
+      entries:
+        reforge_1:
+          item: reforge_stone_1
+          price: 110
+          limit: {amount: 10, per: daily}
+        reforge_2:
+          item: reforge_stone_2
+          price: 340
+          limit: {amount: 5, per: daily}
+          requires: {level: 25}
+        reforge_3:
+          item: reforge_stone_3
+          price: 880
+          limit: {amount: 3, per: weekly}
+          requires: {level: 45}
+        drill:
+          item: resonant_drill
+          price: 520
+          limit: {amount: 2, per: daily}
+          requires: {level: 15}
+    fishing:
+      name: 낚싯대
+      icon: material/oak_fishing_rod
+      entries:
+        oak_rod:
+          item: oak_fishing_rod
+          price: 70
+        steel_rod:
+          item: steel_fishing_rod
+          price: 1100
+          limit: {amount: 1, per: weekly}
+          requires: {level: 30}
+    scrap:
+      name: 쓸 만한 쇠붙이
+      icon: material/steel_ingot
+      entries:
+        wrought_iron:
+          item: wrought_iron_ingot
+          price: 70
+          limit: {amount: 16, per: daily}
+        steel:
+          item: steel_ingot
+          price: 260
+          limit: {amount: 8, per: daily}
+          requires: {level: 40}
+        black_iron:
+          item: black_iron_ingot
+          price: 350
+          limit: {amount: 8, per: daily}
+          requires: {level: 55}
+        bell_metal:
+          item: bell_metal_ingot
+          price: 450
+          limit: {amount: 6, per: daily}
+          requires: {level: 70}
+
+wandering_spices:
+  # 향신료 장수 사피라. 사구 출신, 흥정 좋아하는 수다쟁이.
+  name: 사피라의 향신료 천막
+  greeting: 냄새 맡아 봐요, 공짜니까. 맛은 공짜 아니고요.
+  buys: false
+  categories:
+    tonics:
+      name: 보약
+      icon: material/ox_tonic_2
+      entries:
+        ox_1:
+          item: ox_tonic_1
+          price: 80
+          limit: {amount: 5, per: daily}
+        swallow_1:
+          item: swallow_tonic_1
+          price: 80
+          limit: {amount: 5, per: daily}
+        owl_1:
+          item: owl_tonic_1
+          price: 80
+          limit: {amount: 5, per: daily}
+        crane_1:
+          item: crane_tonic_1
+          price: 80
+          limit: {amount: 5, per: daily}
+        bear_1:
+          item: bear_tonic_1
+          price: 80
+          limit: {amount: 5, per: daily}
+        ox_2:
+          item: ox_tonic_2
+          price: 210
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        swallow_2:
+          item: swallow_tonic_2
+          price: 210
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        owl_2:
+          item: owl_tonic_2
+          price: 210
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        crane_2:
+          item: crane_tonic_2
+          price: 210
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        bear_2:
+          item: bear_tonic_2
+          price: 210
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+    dishes:
+      name: 길 위의 음식
+      icon: material/carp_skewer
+      entries:
+        carp_skewer:
+          item: carp_skewer
+          price: 75
+          limit: {amount: 8, per: daily}
+        mushroom_hotpot:
+          item: mushroom_hotpot
+          price: 110
+          limit: {amount: 6, per: daily}
+          requires: {level: 20}
+        glazed_eel:
+          item: glazed_eel
+          price: 150
+          limit: {amount: 6, per: daily}
+          requires: {level: 40}
+        lamprey_hotpot:
+          item: lamprey_hotpot
+          price: 200
+          limit: {amount: 6, per: daily}
+          requires: {level: 55}
+    herbs:
+      name: 말린 약초
+      icon: material/wild_ginseng
+      entries:
+        cactus_bloom:
+          item: cactus_bloom
+          price: 30
+          limit: {amount: 16, per: daily}
+        windflower:
+          item: windflower
+          price: 110
+          limit: {amount: 8, per: daily}
+          requires: {level: 50}
+        wild_ginseng:
+          item: wild_ginseng
+          price: 140
+          limit: {amount: 6, per: daily}
+          requires: {level: 60}
+        clover:
+          item: four_leaf_clover
+          price: 120
+          limit: {amount: 2, per: daily}
+
+wandering_maps:
+  # 지도쟁이 벨로. 손으로 베낀 지도를 파는 수상한 사내, 존댓말인데 능글맞다.
+  name: 벨로의 지도 보따리
+  greeting: 제가 그린 건 아니고요, 베낀 겁니다. 원본보다 정확할 때도 있어요.
+  buys: false
+  categories:
+    maps:
+      name: 보물 지도
+      icon: scroll/treasure_map_fields
+      entries:
+        map_fields:
+          item: treasure_map_fields
+          price: 250
+          limit: {amount: 1, per: daily}
+        map_rustwood:
+          item: treasure_map_rustwood
+          price: 500
+          limit: {amount: 1, per: daily}
+          requires: {level: 12}
+        map_dunes:
+          item: treasure_map_dunes
+          price: 900
+          limit: {amount: 1, per: daily}
+          requires: {level: 25}
+        map_tundra:
+          item: treasure_map_tundra
+          price: 1400
+          limit: {amount: 1, per: daily}
+          requires: {level: 40}
+        map_mire:
+          item: treasure_map_mire
+          price: 2000
+          limit: {amount: 1, per: daily}
+          requires: {level: 55}
+        map_deep:
+          item: treasure_map_deep
+          price: 2700
+          limit: {amount: 1, per: daily}
+          requires: {level: 70}
+        map_belfry:
+          item: treasure_map_belfry
+          price: 3500
+          limit: {amount: 1, per: daily}
+          requires: {level: 85}
+    travel:
+      name: 길 떠날 때
+      icon: consumable/health_potion_1
+      entries:
+        health_dunes:
+          item: health_potion_dunes
+          price: 60
+          requires: {level: 25}
+        health_tundra:
+          item: health_potion_tundra
+          price: 95
+          requires: {level: 40}
+        health_mire:
+          item: health_potion_mire
+          price: 150
+          requires: {level: 55}
+        health_deep:
+          item: health_potion_deep
+          price: 220
+          requires: {level: 70}
+
+wandering_curios:
+  # 골동품 장수 헤라. 물건마다 사연을 붙이는 노부인. 사연이 사실인지는 모른다.
+  name: 헤라의 골동품 수레
+  greeting: 하나하나 다 사연이 있는 물건이야. 사연값은 안 받아. 물건값만 받지.
+  buys: false
+  categories:
+    curios:
+      name: 진귀한 재료
+      icon: material/abyss_pearl
+      entries:
+        amber:
+          item: amber_chip
+          price: 160
+          limit: {amount: 4, per: daily}
+        prism:
+          item: prism_shard
+          price: 60
+          limit: {amount: 10, per: daily}
+          requires: {level: 25}
+        ice_core:
+          item: silent_ice_core
+          price: 100
+          limit: {amount: 6, per: daily}
+          requires: {level: 40}
+        pearl:
+          item: abyss_pearl
+          price: 190
+          limit: {amount: 4, per: daily}
+          requires: {level: 70}
+        vow_seal:
+          item: silent_vow_seal
+          price: 230
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        golden_carp:
+          item: golden_carp
+          price: 900
+          limit: {amount: 1, per: weekly}
+    rough:
+      name: 다듬지 않은 원석
+      icon: material/rough_ruby
+      entries:
+        rough_ruby:
+          item: rough_ruby
+          price: 25
+          limit: {amount: 6, per: daily}
+        rough_sapphire:
+          item: rough_sapphire
+          price: 25
+          limit: {amount: 6, per: daily}
+        rough_topaz:
+          item: rough_topaz
+          price: 25
+          limit: {amount: 6, per: daily}
+        rough_emerald:
+          item: rough_emerald
+          price: 25
+          limit: {amount: 6, per: daily}
+        rough_amethyst:
+          item: rough_amethyst
+          price: 25
+          limit: {amount: 6, per: daily}
+        rough_diamond:
+          item: rough_diamond
+          price: 25
+          limit: {amount: 6, per: daily}
+        meteoric:
+          item: meteoric_iron
+          price: 200
+          limit: {amount: 4, per: daily}
+          requires: {level: 85}
+    scrolls:
+      name: 오래된 주문서
+      icon: scroll/protection
+      entries:
+        protection:
+          item: scroll_protection
+          price: 1000
+          limit: {amount: 2, per: weekly}
+          requires: {level: 20}
+        blessing:
+          item: scroll_blessing
+          price: 1750
+          limit: {amount: 1, per: weekly}
+          requires: {level: 30}

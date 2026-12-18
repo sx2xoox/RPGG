@@ -93,6 +93,7 @@ public final class DialogueFlow {
     private long choicesAt = Long.MIN_VALUE / 2;
     private long lastConfirm = Long.MIN_VALUE / 2;
     private long lastLeft = Long.MIN_VALUE / 2;
+    private long lastRight = Long.MIN_VALUE / 2;
     private long lastNumberAt = Long.MIN_VALUE / 2;
     private int lastNumber = -1;
     private long lastWheelAt = Long.MIN_VALUE / 2;
@@ -174,6 +175,9 @@ public final class DialogueFlow {
     public void start(long now, boolean instant) {
         openedAt = now;
         activeAt = now;
+        // the right click that opened the box (or picked the choice that led here) is still held for a moment and
+        // the client repeats it every 4 ticks: only a fresh click after a pause counts
+        lastRight = now;
         page = 0;
         enterPage(now, instant);
     }
@@ -283,9 +287,11 @@ public final class DialogueFlow {
 
     /** F, right click on the NPC, left click. */
     public Effect confirm(Source src, long now) {
-        if (src == Source.LEFT_CLICK) {
-            long prev = lastLeft;
-            lastLeft = now;
+        if (src == Source.LEFT_CLICK || src == Source.RIGHT_CLICK) {
+            // a held mouse button repeats every 4 ticks: clicks count only after a gap without any
+            long prev = src == Source.LEFT_CLICK ? lastLeft : lastRight;
+            if (src == Source.LEFT_CLICK) lastLeft = now;
+            else lastRight = now;
             if (now - prev < timing.clickGap()) return Effect.NONE;
         }
         if (now - lastConfirm < timing.inputGap()) return Effect.NONE;

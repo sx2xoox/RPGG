@@ -201,7 +201,10 @@ public final class HudDialogueService {
         UUID lastAnchor = recentAnchor.get(p.getUniqueId());
         // only a click on the NPC (camera turn) is held back: it may be the click that just closed the box
         if (closed != null && scene.face() && scene.anchorEntity() != null && scene.anchorEntity().equals(lastAnchor)
-                && tick - closed[0] < cfg.reopenCooldownTicks) return "cooldown";
+                && tick - closed[0] < cfg.reopenCooldownTicks) {
+            closed[0] = tick; // a held button keeps repeating the click: it must be let go first
+            return "cooldown";
+        }
         return null;
     }
 
@@ -523,8 +526,10 @@ public final class HudDialogueService {
 
     /** Shift pressed: leave (after the grace ticks). */
     void sneak(Player p, DialogueSession s) {
-        debug(p, "in=sneak mayLeave=" + s.flow.mayLeave(tick));
-        if (!s.flow.mayLeave(tick)) return;
+        // the grace counts from when the box opened, not from the last scene change inside it
+        boolean may = tick - s.openedAt >= cfg.sneakGraceTicks;
+        debug(p, "in=sneak mayLeave=" + may);
+        if (!may) return;
         close(p, "sneak");
     }
 

@@ -1,0 +1,829 @@
+# RESONA 모험 전리품: 변종·희귀 몬스터·이벤트·보물·퍼즐. 형식: docs/modules/item.md
+
+variant_echo_rat_white:
+  pools:
+  - entries:
+    - {type: item, id: white_rat_whisker, weight: 1}
+  - entries:
+    - {type: gold, min: 7, max: 26, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_fields_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_song_boar_gilded:
+  pools:
+  - entries:
+    - {type: item, id: gilded_bristle, weight: 1}
+  - entries:
+    - {type: gold, min: 7, max: 26, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_fields_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_bandit_duelist:
+  pools:
+  - entries:
+    - {type: item, id: duelist_glove, weight: 1}
+  - entries:
+    - {type: gold, min: 7, max: 26, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_fields_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_cog_hound_soot:
+  pools:
+  - entries:
+    - {type: item, id: soot_collar, weight: 1}
+  - entries:
+    - {type: gold, min: 18, max: 39, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_rustwood_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_rust_ooze_verdigris:
+  pools:
+  - entries:
+    - {type: item, id: verdigris_lump, weight: 1}
+  - entries:
+    - {type: gold, min: 18, max: 39, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_rustwood_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_logger_veteran:
+  pools:
+  - entries:
+    - {type: item, id: notched_axehead, weight: 1}
+  - entries:
+    - {type: gold, min: 18, max: 39, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_rustwood_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_glass_jackal_spotted:
+  pools:
+  - entries:
+    - {type: item, id: spotted_hide, weight: 1}
+  - entries:
+    - {type: gold, min: 31, max: 54, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_dunes_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_prism_scorpion_dusk:
+  pools:
+  - entries:
+    - {type: item, id: dusk_carapace, weight: 1}
+  - entries:
+    - {type: gold, min: 31, max: 54, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_dunes_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_dune_ghoul_waterbearer:
+  pools:
+  - entries:
+    - {type: item, id: bottomless_flask, weight: 1}
+  - entries:
+    - {type: gold, min: 31, max: 54, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_dunes_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_frost_wolf_black:
+  pools:
+  - entries:
+    - {type: item, id: black_wolf_fang, weight: 1}
+  - entries:
+    - {type: gold, min: 46, max: 69, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_tundra_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_frosthorn_goat_screamer:
+  pools:
+  - entries:
+    - {type: item, id: screaming_horn, weight: 1}
+  - entries:
+    - {type: gold, min: 46, max: 69, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_tundra_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_snow_stalker_elder:
+  pools:
+  - entries:
+    - {type: item, id: grizzled_claw, weight: 1}
+  - entries:
+    - {type: gold, min: 46, max: 69, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_tundra_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_plague_toad_pale:
+  pools:
+  - entries:
+    - {type: item, id: pale_toad_skin, weight: 1}
+  - entries:
+    - {type: gold, min: 61, max: 84, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_mire_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_ash_crow_scarlet:
+  pools:
+  - entries:
+    - {type: item, id: scarlet_plume, weight: 1}
+  - entries:
+    - {type: gold, min: 61, max: 84, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_mire_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_ember_ooze_swollen:
+  pools:
+  - entries:
+    - {type: item, id: boiling_drop, weight: 1}
+  - entries:
+    - {type: gold, min: 61, max: 84, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_mire_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_null_ooze_clear:
+  pools:
+  - entries:
+    - {type: item, id: clear_core, weight: 1}
+  - entries:
+    - {type: gold, min: 76, max: 99, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_deep_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_hollow_boar_pale:
+  pools:
+  - entries:
+    - {type: item, id: pale_tusk, weight: 1}
+  - entries:
+    - {type: gold, min: 76, max: 99, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_deep_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_miner_foreman_lost:
+  pools:
+  - entries:
+    - {type: item, id: foreman_whistle, weight: 1}
+  - entries:
+    - {type: gold, min: 76, max: 99, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_deep_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_bell_ember_cold:
+  pools:
+  - entries:
+    - {type: item, id: cooled_bell_shard, weight: 1}
+  - entries:
+    - {type: gold, min: 91, max: 114, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_belfry_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_belfry_gargoyle_moss:
+  pools:
+  - entries:
+    - {type: item, id: mossy_wing, weight: 1}
+  - entries:
+    - {type: gold, min: 91, max: 114, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.7, min_rarity: uncommon, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_belfry_elite}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+variant_zealot_flagellant:
+  pools:
+  - entries:
+    - {type: item, id: penance_cord, weight: 1}
+  - entries:
+    - {type: gold, min: 91, max: 114, level_scale: 0.15, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 0.9, min_rarity: rare, level_offset: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: zone_belfry_elite}
+  - chance: 0.2
+    entries:
+    - {type: table, id: forge_gems}
+
+rare_fields:
+  pools:
+  - entries:
+    - {type: gold, min: 23, max: 76, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_fields_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+
+event_fields:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_fields_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_fields:
+  pools:
+  - entries:
+    - {type: gold, min: 34, max: 108, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+
+puzzle_first_fields:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 23, max: 76, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_fields:
+  pools:
+  - entries:
+    - {type: gold, min: 11, max: 32, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}
+
+rare_rustwood:
+  pools:
+  - entries:
+    - {type: gold, min: 56, max: 115, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_rustwood_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+
+event_rustwood:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_rustwood_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_rustwood:
+  pools:
+  - entries:
+    - {type: gold, min: 78, max: 160, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+
+puzzle_first_rustwood:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 56, max: 115, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_rustwood:
+  pools:
+  - entries:
+    - {type: gold, min: 22, max: 45, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}
+
+rare_dunes:
+  pools:
+  - entries:
+    - {type: gold, min: 95, max: 160, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_dunes_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+
+event_dunes:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_dunes_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_dunes:
+  pools:
+  - entries:
+    - {type: gold, min: 130, max: 220, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+  - chance: 0.04
+    entries:
+    - {type: table, id: legendary_named}
+
+puzzle_first_dunes:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 95, max: 160, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_dunes:
+  pools:
+  - entries:
+    - {type: gold, min: 35, max: 60, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}
+
+rare_tundra:
+  pools:
+  - entries:
+    - {type: gold, min: 140, max: 205, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_tundra_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+event_tundra:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_tundra_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_tundra:
+  pools:
+  - entries:
+    - {type: gold, min: 190, max: 280, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+puzzle_first_tundra:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 140, max: 205, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_tundra:
+  pools:
+  - entries:
+    - {type: gold, min: 50, max: 75, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}
+
+rare_mire:
+  pools:
+  - entries:
+    - {type: gold, min: 185, max: 250, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_mire_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+event_mire:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_mire_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_mire:
+  pools:
+  - entries:
+    - {type: gold, min: 250, max: 340, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+puzzle_first_mire:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 185, max: 250, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_mire:
+  pools:
+  - entries:
+    - {type: gold, min: 65, max: 90, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}
+
+rare_deep:
+  pools:
+  - entries:
+    - {type: gold, min: 230, max: 295, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_deep_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+event_deep:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_deep_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_deep:
+  pools:
+  - entries:
+    - {type: gold, min: 310, max: 400, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+puzzle_first_deep:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 230, max: 295, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_deep:
+  pools:
+  - entries:
+    - {type: gold, min: 80, max: 105, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}
+
+rare_belfry:
+  pools:
+  - entries:
+    - {type: gold, min: 275, max: 340, level_scale: 0.2, weight: 1}
+  - rolls: 2
+    entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 2}
+  - entries:
+    - {type: table, id: zone_belfry_elite}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.3
+    entries:
+    - {type: table, id: forge_materials}
+  - entries:
+    - {type: currency, currency: shard, min: 2, max: 4}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+event_belfry:
+  pools:
+  - chance: 0.7
+    entries:
+    - {type: gear, rarity_bias: 0.7, level_offset: 1}
+  - entries:
+    - {type: table, id: zone_belfry_normal}
+  - chance: 0.35
+    entries:
+    - {type: table, id: shared_potions}
+  - chance: 0.12
+    entries:
+    - {type: table, id: forge_gems}
+
+treasure_belfry:
+  pools:
+  - entries:
+    - {type: gold, min: 370, max: 460, level_scale: 0.2, weight: 1}
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - chance: 0.5
+    entries:
+    - {type: table, id: forge_gems}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.5
+    entries:
+    - {type: currency, currency: shard, min: 1, max: 3}
+  - chance: 0.06
+    entries:
+    - {type: table, id: legendary_named}
+
+puzzle_first_belfry:
+  pools:
+  - entries:
+    - {type: gear, rarity_bias: 1.0, min_rarity: rare, level_offset: 1}
+  - entries:
+    - {type: gold, min: 275, max: 340, level_scale: 0.2, weight: 1}
+  - chance: 0.6
+    entries:
+    - {type: table, id: forge_gems}
+
+puzzle_daily_belfry:
+  pools:
+  - entries:
+    - {type: gold, min: 95, max: 120, level_scale: 0.15, weight: 1}
+  - chance: 0.4
+    entries:
+    - {type: table, id: forge_materials}
+  - chance: 0.3
+    entries:
+    - {type: table, id: shared_potions}

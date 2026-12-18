@@ -218,6 +218,7 @@ public final class VariantService implements VariantHook {
                 a.variantKills.merge(v.id(), 1, Integer::sum);
                 ctx.put("kind", v.kind().name().toLowerCase(Locale.ROOT));
                 ctx.put("base", v.base());
+                ctx.put("announce", v.announce().name().toLowerCase(Locale.ROOT));
                 if (first) {
                     adv.toast(p, Toast.Kind.ACHIEVE, Messages.get("adventure.variant.first_kill", Text.ph("name", Text.mm(victim.name()))), "adv:var");
                 }

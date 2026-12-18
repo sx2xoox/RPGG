@@ -13,7 +13,8 @@ import java.util.logging.Logger;
 /** {@code modules/cosmetic.yml}. Immutable; replaced on reload. Bad values are logged and replaced by defaults. */
 public record CosmeticConfig(int followTicks, int maxPets, float viewRange, Set<String> petDisabledZones,
                              double summonSeconds, double maxSpeed, double resummonCooldown, Set<String> mountZones,
-                             boolean allowInTowns, Map<String, Kind> npcServices, boolean playerCommands) {
+                             boolean allowInTowns, Map<String, Kind> npcServices, Map<String, String> npcShops,
+                             boolean playerCommands) {
 
     /** Zone type ids (lower case) a mount may be summoned in. */
     public static final Set<String> ZONE_TYPES = Set.of("safe_town", "field", "dungeon_entry", "pvp", "uncharted");
@@ -51,8 +52,20 @@ public record CosmeticConfig(int followTicks, int maxPets, float viewRange, Set<
                 else npc.put(id, k);
             }
         }
+        Map<String, String> shops = new LinkedHashMap<>();
+        ConfigurationSection sh = y.getConfigurationSection("npc-shops");
+        if (sh == null) {
+            shops.put("kasim", "stable");
+            shops.put("emi", "dye_stall");
+        } else {
+            for (String id : sh.getKeys(false)) {
+                String v = sh.getString(id, "");
+                if (v.matches("[a-z0-9_]+")) shops.put(id, v);
+                else log.warning("Cosmetic: npc-shops." + id + " must be a shop id");
+            }
+        }
         return new CosmeticConfig(follow, max, view, petOff, summon, speed, cd, mountZones, towns, Map.copyOf(npc),
-                y.getBoolean("player-commands", true));
+                Map.copyOf(shops), y.getBoolean("player-commands", true));
     }
 
     private static Set<String> zones(YamlConfiguration y, String path, List<String> def, Logger log) {

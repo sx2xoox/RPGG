@@ -17,8 +17,8 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 /**
- * Resolves {@link SiteRef}s to world locations: site anchor, then the fallback POI, then the admin marker saved in
- * {@code plugins/Resona/adventure/sites.yml} ({@code /rpgadv puzzle place <id>}). The y of a ground site is NaN until
+ * Resolves {@link SiteRef}s to world locations: the admin marker saved in {@code plugins/Resona/adventure/sites.yml}
+ * ({@code /rpgadv puzzle place <id>}) when one is placed, else the site anchor, then the fallback POI. The y of a ground site is NaN until
  * the chunk is loaded; callers ground it with {@code ActiveEvent.ground}.
  */
 public final class Sites {
@@ -85,8 +85,16 @@ public final class Sites {
         }
     }
 
-    /** Where the site is right now, or null when none of its references exist. {@code markerId} names the admin marker. */
+    /**
+     * Where the site is right now, or null when none of its references exist. {@code markerId} names the admin marker;
+     * a placed marker wins over the content reference so an admin can move a site that landed badly.
+     */
     public @Nullable Location resolve(SiteRef ref, String markerId) {
+        Location placed = marker(markerId);
+        if (placed != null) {
+            if (ref.kind() == SiteRef.Kind.MARKER) placed.add(ref.dx(), Double.isNaN(ref.dy()) ? 0 : ref.dy(), ref.dz());
+            return placed;
+        }
         Location base = null;
         double dx = ref.dx(), dy = ref.dy(), dz = ref.dz();
         switch (ref.kind()) {
@@ -105,16 +113,7 @@ public final class Sites {
             dz = ref.fdz();
             dy = Double.NaN;
         }
-        if (base == null) {
-            Location m = marker(markerId);
-            if (m == null) return null;
-            base = m;
-            if (ref.kind() != SiteRef.Kind.MARKER) {
-                dx = 0;
-                dz = 0;
-                dy = 0;
-            }
-        }
+        if (base == null) return null;
         Location out = base.clone().add(dx, Double.isNaN(dy) ? 0 : dy, dz);
         if (Double.isNaN(dy)) out.setY(Double.NaN);
         return out;

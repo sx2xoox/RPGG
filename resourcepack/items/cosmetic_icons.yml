@@ -1,0 +1,56 @@
+# Appearance & collection icons (docs/modules/diversity_cosmetics.md §9). Sprites: resourcepack/sprites/item/cosmetic/
+# (authored with tools/pack/art/cosmetic_icons.py; do not edit by hand). Pet / mount unlock icons are the 3D
+# creature models in cosmetic_models.yml.
+defaults: {type: generated}
+items:
+  gui/cosmetic/tab_appearance: {texture: {sprite: item/cosmetic/gui/tab_appearance}}
+  gui/cosmetic/tab_dye: {texture: {sprite: item/cosmetic/gui/tab_dye}}
+  gui/cosmetic/tab_pet: {texture: {sprite: item/cosmetic/gui/tab_pet}}
+  gui/cosmetic/tab_mount: {texture: {sprite: item/cosmetic/gui/tab_mount}}
+  gui/cosmetic/tab_exchange: {texture: {sprite: item/cosmetic/gui/tab_exchange}}
+  gui/cosmetic/own_look: {texture: {sprite: item/cosmetic/gui/own_look}}
+  gui/cosmetic/eye_open: {texture: {sprite: item/cosmetic/gui/eye_open}}
+  gui/cosmetic/eye_closed: {texture: {sprite: item/cosmetic/gui/eye_closed}}
+  gui/cosmetic/pet_empty: {texture: {sprite: item/cosmetic/gui/pet_empty}}
+  gui/cosmetic/mount_empty: {texture: {sprite: item/cosmetic/gui/mount_empty}}
+  gui/cosmetic/locked_pet: {texture: {sprite: item/cosmetic/gui/locked_pet}}
+  gui/cosmetic/locked_mount: {texture: {sprite: item/cosmetic/gui/locked_mount}}
+  gui/cosmetic/well_empty: {texture: {sprite: item/cosmetic/gui/well_empty}}
+  gui/cosmetic/dye_locked: {texture: {sprite: item/cosmetic/gui/dye_locked}}
+  cosmetic/dye/linen: {texture: {sprite: item/cosmetic/dye/linen}}
+  cosmetic/dye/charcoal: {texture: {sprite: item/cosmetic/dye/charcoal}}
+  cosmetic/dye/slate: {texture: {sprite: item/cosmetic/dye/slate}}
+  cosmetic/dye/indigo: {texture: {sprite: item/cosmetic/dye/indigo}}
+  cosmetic/dye/sky: {texture: {sprite: item/cosmetic/dye/sky}}
+  cosmetic/dye/moss: {texture: {sprite: item/cosmetic/dye/moss}}
+  cosmetic/dye/pine: {texture: {sprite: item/cosmetic/dye/pine}}
+  cosmetic/dye/ochre: {texture: {sprite: item/cosmetic/dye/ochre}}
+  cosmetic/dye/mustard: {texture: {sprite: item/cosmetic/dye/mustard}}
+  cosmetic/dye/madder: {texture: {sprite: item/cosmetic/dye/madder}}
+  cosmetic/dye/rust: {texture: {sprite: item/cosmetic/dye/rust}}
+  cosmetic/dye/rose: {texture: {sprite: item/cosmetic/dye/rose}}
+  cosmetic/dye/mulberry: {texture: {sprite: item/cosmetic/dye/mulberry}}
+  cosmetic/dye/walnut: {texture: {sprite: item/cosmetic/dye/walnut}}
+  cosmetic/dye/kingfisher: {texture: {sprite: item/cosmetic/dye/kingfisher}}
+  cosmetic/dye/bronze: {texture: {sprite: item/cosmetic/dye/bronze}}
+  cosmetic/dye/ash: {texture: {sprite: item/cosmetic/dye/ash}}
+  cosmetic/dye/gilt: {texture: {sprite: item/cosmetic/dye/gilt}}
+  gui/cosmetic/tab_title: {texture: {sprite: item/progression/title/worn}}
+  gui/cosmetic/token: {texture: {sprite: item/progression/title/exchange}}
+  gui/cosmetic/locked_look: {texture: {gen: gui/slot_locked}}
+  gui/cosmetic/weapon_switch: {texture: {gen: gui/sort}}
+  gui/cosmetic/slot_main_hand: {texture: {gen: gui/slot_main_hand}}
+  gui/cosmetic/slot_helmet: {texture: {gen: gui/slot_helmet}}
+  gui/cosmetic/slot_chest: {texture: {gen: gui/slot_chest}}
+  gui/cosmetic/slot_legs: {texture: {gen: gui/slot_legs}}
+  gui/cosmetic/slot_boots: {texture: {gen: gui/slot_boots}}
+  gui/achievement/wardrobe: {texture: {sprite: item/cosmetic/gui/tab_appearance}}
+  gui/achievement/dyes: {texture: {sprite: item/cosmetic/gui/tab_dye}}
+  gui/achievement/pets: {texture: {sprite: item/cosmetic/gui/tab_pet}}
+  gui/achievement/mounts: {texture: {sprite: item/cosmetic/gui/tab_mount}}
+  # worn: draws nothing (no equipment asset either, see ItemStacks.applyLook); elsewhere: the icon
+  cosmetic/hidden_helmet:
+    type: model
+    model: cosmetic/empty
+    icon: {sprite: item/cosmetic/gui/hidden_helmet}
+    icon_contexts: [gui, fixed, ground, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]

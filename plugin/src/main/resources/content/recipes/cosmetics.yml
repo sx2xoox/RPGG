@@ -1,0 +1,155 @@
+# RESONA profession content. Format: docs/modules/profession.md
+# 꾸밈 제작: 연금술 염료, 장인이 만드는 태엽 펫·탈것, 늪 두꺼비 단지. 결과물은 꾸밈 해금 아이템(docs/modules/diversity_cosmetics.md).
+
+alch_dye_indigo:
+  profession: alchemy
+  category: material
+  level: 2
+  time: 4
+  xp: 20
+  ingredients: {cornflower_herb: 4, pine_resin: 1}
+  output: {item: dye_indigo, amount: 1}
+
+alch_dye_slate:
+  profession: alchemy
+  category: material
+  level: 4
+  time: 4
+  xp: 20
+  ingredients: {glass_sand: 2, echo_rat_pelt: 1, pine_resin: 1}
+  output: {item: dye_slate, amount: 1}
+
+alch_dye_moss:
+  profession: alchemy
+  category: material
+  level: 8
+  time: 4
+  xp: 30
+  ingredients: {parasol_mushroom: 3, rust_bark: 1}
+  output: {item: dye_moss, amount: 1}
+
+alch_dye_walnut:
+  profession: alchemy
+  category: material
+  level: 10
+  time: 4
+  xp: 30
+  ingredients: {rust_stained_log: 2, pine_resin: 2}
+  output: {item: dye_walnut, amount: 1}
+
+alch_dye_rust:
+  profession: alchemy
+  category: material
+  level: 12
+  time: 4
+  xp: 36
+  ingredients: {rusted_gear: 1, rust_bark: 2}
+  output: {item: dye_rust, amount: 1}
+
+alch_dye_madder:
+  profession: alchemy
+  category: material
+  level: 14
+  time: 5
+  xp: 40
+  ingredients: {cornflower_herb: 3, song_grass: 2, amber_chip: 1}
+  output: {item: dye_madder, amount: 1}
+
+alch_dye_sky:
+  profession: alchemy
+  category: material
+  level: 16
+  time: 5
+  xp: 40
+  ingredients: {wind_feather: 4, cornflower_herb: 2}
+  output: {item: dye_sky, amount: 1}
+
+alch_dye_ochre:
+  profession: alchemy
+  category: material
+  level: 20
+  time: 5
+  xp: 48
+  ingredients: {glass_sand: 3, cactus_bloom: 2}
+  output: {item: dye_ochre, amount: 1}
+
+alch_dye_mustard:
+  profession: alchemy
+  category: material
+  level: 24
+  time: 5
+  xp: 52
+  ingredients: {cactus_bloom: 3, scorpion_stinger: 1, prism_shard: 1}
+  output: {item: dye_mustard, amount: 1}
+
+alch_dye_pine:
+  profession: alchemy
+  category: material
+  level: 34
+  time: 6
+  xp: 64
+  ingredients: {frozen_log: 2, lily_of_valley: 2, pine_resin: 2}
+  output: {item: dye_pine, amount: 1}
+
+alch_dye_bronze:
+  profession: alchemy
+  category: material
+  level: 38
+  time: 6
+  xp: 72
+  ingredients: {gilt_bronze_ingot: 2, prism_shard: 2, amber_chip: 1}
+  output: {item: dye_bronze, amount: 1}
+
+alch_dye_rose:
+  profession: alchemy
+  category: material
+  level: 44
+  time: 6
+  xp: 80
+  ingredients: {marsh_orchid: 4, mire_peat: 1, windflower: 1}
+  output: {item: dye_rose, amount: 1}
+
+alch_dye_mulberry:
+  profession: alchemy
+  category: material
+  level: 52
+  time: 7
+  xp: 96
+  ingredients: {bell_fragment: 2, rough_amethyst: 1, lily_of_valley: 2}
+  output: {item: dye_mulberry, amount: 1}
+
+alch_dye_kingfisher:
+  profession: alchemy
+  category: material
+  level: 62
+  time: 8
+  xp: 120
+  ingredients: {void_tendril: 3, lantern_mushroom: 2, rough_emerald: 1}
+  output: {item: dye_kingfisher, amount: 1}
+
+alch_pet_lantern_toad:
+  profession: alchemy
+  category: material
+  level: 40
+  time: 10
+  xp: 150
+  ingredients: {toad_gland: 6, lantern_mushroom: 4, mire_peat: 3, amber_chip: 1}
+  output: {item: pet_lantern_toad, amount: 1}
+
+smith_pet_clockwork_beetle:
+  profession: smithing
+  category: material
+  level: 22
+  time: 12
+  xp: 160
+  ingredients: {rusted_gear: 6, copper_ingot: 4, cog_spider_leg: 6}
+  output: {item: pet_clockwork_beetle, amount: 1}
+
+smith_mount_clockwork_stag:
+  profession: smithing
+  category: material
+  level: 60
+  time: 20
+  xp: 600
+  ingredients: {rusted_gear: 20, steel_ingot: 12, gilt_bronze_ingot: 8, hard_log: 4, bell_metal_ingot: 2}
+  output: {item: mount_clockwork_stag, amount: 1}
