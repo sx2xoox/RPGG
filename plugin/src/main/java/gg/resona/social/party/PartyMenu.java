@@ -11,7 +11,6 @@ import gg.resona.social.common.Names;
 import gg.resona.social.common.SocialContext;
 import gg.resona.social.common.SocialPrefs;
 import gg.resona.ui.menu.Button;
-import gg.resona.ui.menu.IconState;
 import gg.resona.ui.menu.ClickContext;
 import gg.resona.ui.menu.Menu;
 import gg.resona.ui.screen.Art;
@@ -128,9 +127,9 @@ public final class PartyMenu extends Menu {
                     Messages.item(lead ? "social.party.menu.disband" : "social.party.menu.leave"),
                     List.of(Messages.item(lead ? "social.party.menu.disband_lore" : "social.party.menu.leave_lore"))), c -> leaveConfirm(lead)));
         } else {
-            // the seat stays explained: grey "leave" with the reason (ART §17.1, §17.3)
-            set(42, Button.display(IconState.dim(Icons.icon("gui/cancel", Material.BARRIER, Messages.item("social.party.menu.leave_none"),
-                    List.of(Messages.item("social.party.menu.leave_none_lore"))))));
+            // the seat explains itself on hover; a grey X here read like the 45 close button (ART §17.1)
+            set(42, Button.display(Art.blank(Messages.item("social.party.menu.leave_none"),
+                    List.of(Messages.item("social.party.menu.leave_none_lore")))));
         }
         set(45, Button.of(Icons.icon(back == null ? "gui/close" : "gui/back", Material.ARROW,
                 Messages.item(back == null ? "social.common.close" : "social.common.back"), List.of()), c -> {

@@ -58,6 +58,8 @@ progression:
       board_stats: "<c:muted>이 성좌의 보너스</c:muted>"
       help: "<c:dim>좌클릭: 점수 쓰기 · 우클릭: 한 단계 되돌리기</c:dim><newline><c:dim>되돌리기는 골드가 든다.</c:dim>"
       reset: "<c:error>성좌 초기화</c:error>"
+      reset_none: "<c:dim>성좌 초기화</c:dim>"
+      reset_none_lore: "<c:dim>이 성좌에 쓴 점수가 없어 되돌릴 것이 없다.</c:dim>"
       reset_lore: "<c:muted>쓴 점수 <points>점을 모두 돌려받는다.</c:muted><newline><c:text>비용</c:text> <c:gold><cost> 골드</c:gold>"
     reset:
       title: "성좌 초기화"

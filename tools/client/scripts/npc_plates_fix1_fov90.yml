@@ -7,7 +7,7 @@ client:
   render_distance: 6
   lang: ko_kr
   fov: 90
-  username: PlFix65049
+  username: PlFix40742
 server:
   op: true
 steps:
@@ -55,6 +55,12 @@ steps:
 - chat: /rpgnpc tp garon
 - wait: 3
 - wait_world: 150
+- wait_log:
+    source: server
+    pattern: Build 'hub' done
+    timeout: 200
+    required: false
+- wait: 5
 - chat: /rpgnpc tp garon
 - wait: 3
 - server:
@@ -121,19 +127,26 @@ steps:
 - server:
   - gamemode creative {player}
 - server:
-  - tp {player} 16.5 -59 11.0 0 0
-  - execute as {player} at @s run tp @s ~ ~ ~ facing 16.5 -51.8 16.5
-- wait: 3
-- clear_chat: null
-- wait: 0.4
-- screenshot: day_shrine_055
-- server:
   - tp {player} 16.5 -59 8.0 0 0
   - execute as {player} at @s run tp @s ~ ~ ~ facing 16.5 -51.8 16.5
 - wait: 3
 - clear_chat: null
 - wait: 0.4
-- screenshot: day_shrine_08
+- screenshot: day_shrine_in08
+- server:
+  - tp {player} 16.5 -59 11.5 0 0
+  - execute as {player} at @s run tp @s ~ ~ ~ facing 16.5 -51.8 16.5
+- wait: 3
+- clear_chat: null
+- wait: 0.4
+- screenshot: day_shrine_in05
+- server:
+  - tp {player} 16.5 -59 12.0 0 0
+  - execute as {player} at @s run tp @s ~ ~ ~ facing 16.5 -51.8 16.5
+- wait: 3
+- clear_chat: null
+- wait: 0.4
+- screenshot: day_shrine_in045
 - server:
   - time set midnight
   - gamemode spectator {player}

@@ -21,5 +21,6 @@ public final class StatuePlanners {
     public static void register(Consumer<SitePlanner> add) {
         add.accept(new ScorpionStatue());
         add.accept(new StagStatue());
+        add.accept(new WolfStatue());
     }
 }

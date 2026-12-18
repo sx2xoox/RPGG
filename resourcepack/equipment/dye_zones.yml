@@ -1,32 +1,37 @@
-# Dye zones of worn armor (docs/modules/diversity_cosmetics.md §6, tools/pack/rpack/dye_zones.py).
-# For each equipment asset: the palette ramps that a wardrobe dye recolours (its cloth / leather / lacquer),
-# never metal trim, gold or the ink outline. <id>__cantor variants inherit their base id's zones.
+# Dye zones of worn armor (docs/modules/diversity_cosmetics.md §3, tools/pack/rpack/dye_zones.py).
+# For each equipment asset: the palette ramp(s) a wardrobe dye recolours. The rule is "the main cloth takes the
+# dye, the trim stays": one dominant ramp per layer (coat = body, trousers = legs), never gold, bronze buckles or the
+# ink outline. Plate-heavy armor dyes its main plate (enamel); leather and cloth armor dye the leather or cloth.
+# A list applies to both layers; {body: [...], legs: [...]} when the coat and trousers are different cloth.
+# Coverage was measured per layer (share of painted pixels): every entry recolours 30-90 % of its layer, except
+# the belfry/deep pieces whose dark cloth is ink-on-colour (ink stays an outline, so the colour band carries it).
+# <id>__cantor variants inherit their base id's zones.
 dye_zones:
-  belfry_heavy: [hp]          # tabard
-  belfry_light: [hp]          # coat
-  belfry_robe: [vio]          # robe body
-  deep_heavy: [vio]           # lacquered plates
+  belfry_heavy: [steel]                         # plate 73 % / 75 %, red tassets stay
+  belfry_light: [hp]                            # red coat 31 % / trousers 78 %
+  belfry_robe: [vio]                            # violet panels 15 % / 63 %
+  deep_heavy: [vio]                             # lacquered plates 77 % / 65 %
   deep_light: [vio]
   deep_robe: [vio]
-  dunes_heavy: [parch]        # wraps over the plate
-  dunes_light: [parch]
-  dunes_robe: [parch]
-  fields_heavy: [leather, cloth]
-  fields_light: [uncommon]    # green jerkin
-  fields_robe: [cloth]
-  mire_heavy: [cloth]
-  mire_light: [xp]
-  mire_robe: [cloth]
-  resonant_heavy: [parch]
-  resonant_light: [parch]
-  resonant_robe: [cyan]
-  rustwood_heavy: [uncommon]
-  rustwood_light: [xp]
-  rustwood_robe: [uncommon]
-  set_ashen_choir: [common]
-  set_bellwarden_oath: [set]
-  set_prism_sage: [common]
-  set_windrunner: [common]
-  tundra_heavy: [mp]
-  tundra_light: [ash]
-  tundra_robe: [mp]
+  dunes_heavy: [cyan]                           # wraps over the plate 62 % / 75 %
+  dunes_light: {body: [leather], legs: [parch]}
+  dunes_robe: {body: [parch], legs: [cyan]}
+  fields_heavy: [steel]                         # iron plate 54 % / 82 %, leather straps stay
+  fields_light: {body: [leather], legs: [uncommon]}   # jerkin 66 %, green trousers 78 %
+  fields_robe: {body: [cloth], legs: [parch]}
+  mire_heavy: [ash]
+  mire_light: {body: [leather], legs: [ash]}
+  mire_robe: {body: [ash], legs: [cloth]}
+  resonant_heavy: [cyan]
+  resonant_light: {body: [cyan], legs: [parch]}
+  resonant_robe: {body: [cyan], legs: [parch]}
+  rustwood_heavy: [rust]
+  rustwood_light: {body: [wood], legs: [rust]}
+  rustwood_robe: {body: [rust], legs: [uncommon]}
+  set_ashen_choir: [ash]
+  set_bellwarden_oath: [steel]
+  set_prism_sage: {body: [common], legs: [set]}
+  set_windrunner: {body: [leather], legs: [common]}
+  tundra_heavy: [steel]
+  tundra_light: {body: [leather], legs: [ash]}
+  tundra_robe: {body: [ash], legs: [mp]}

@@ -354,8 +354,9 @@ def build_equipment(ctx: BuildContext):
                 layer["dyeable"] = copy.deepcopy(dye)
             layers[layer_type] = [layer]
             ctx.add_preview("equipment", f"{ident}/{layer_type}", img)
-            if zones and not dye:
-                ov = dye_zones.overlay(ctx, img, zones, f"{where} layer {key}")
+            layer_zones = dye_zones.for_layer(zones, key)
+            if layer_zones and not dye:
+                ov = dye_zones.overlay(ctx, img, layer_zones, f"{where} layer {key}")
                 if ov is not None:  # wardrobe dye: drawn only while the item has dyed_color
                     ctx.put_png(ctx.texture_path(NS, f"entity/equipment/{layer_type}/{ident}_dye"), ov,
                                 palette_check=False)  # a tint mask, not a picture

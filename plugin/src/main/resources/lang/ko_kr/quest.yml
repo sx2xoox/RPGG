@@ -189,8 +189,8 @@ quest:
       completed: "<c:muted>완료한 퀘스트 없음</c:muted>"
       available: "<c:muted>지금 받을 수 있는 퀘스트 없음</c:muted>"
     empty_hint:
-      default: "<c:dim>새 퀘스트는 '받을 수 있음' 탭과 NPC 머리 위 ! 표시로 확인</c:dim>"
-      available: "<c:dim>레벨이 오르거나 새 지역에 가면 더 열림</c:dim>"
+      default: "<c:dim>새 퀘스트는 '받을 수 있음' 탭에서</c:dim>"
+      available: "<c:dim>레벨이 오르거나 새 지역에 가면 열림</c:dim>"
     hint:
       active: "<c:primary>좌클릭</c:primary> <c:muted>선택</c:muted> <c:dim>·</c:dim> <c:primary>우클릭</c:primary> <c:muted>추적</c:muted> <c:dim>·</c:dim> <c:primary>쉬프트</c:primary> <c:muted>자세히</c:muted>"
       other: "<c:primary>좌클릭</c:primary> <c:muted>선택</c:muted> <c:dim>·</c:dim> <c:primary>쉬프트</c:primary> <c:muted>자세히</c:muted>"

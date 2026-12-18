@@ -428,4 +428,123 @@ public final class Camp {
         for (int k = 2; k < h; k++) plan.set(x, y + k, z, BlockSpec.of(wood + "_FENCE"));
         plan.set(x, y + h, z, BlockSpec.of(banner + "_BANNER", "rotation=" + rotation));
     }
+
+    /**
+     * A timber bell tower on a {@code w}×{@code w} post square with its north-west post at (x, z), ground {@code y}:
+     * braced legs to a floor at {@code h}, an open bell chamber four high with arched knee braces, the bell hung from a
+     * doubled headstock, a steep snowy pyramid cap with a finial, icicles along the eaves and off the bell frame, and a
+     * ladder on the {@code ladder} side. {@code frozen} wraps the bell rope in ice down to the ground (a column of
+     * packed ice under blue ice). Returns the bell position {x, y, z}.
+     */
+    public static int[] belfry(BlockPlan plan, Ground g, int x, int z, int y, int w, int h, Dir ladder, String wood, boolean frozen, long salt) {
+        int x1 = x + w - 1, z1 = z + w - 1;
+        int floor = y + h;
+        int top = floor + 5;
+        int[][] posts = {{x, z}, {x1, z}, {x, z1}, {x1, z1}};
+        for (int[] p : posts) {
+            int gy = g.top(p[0], p[1]);
+            plan.set(p[0], Math.min(gy, y), p[1], BlockSpec.of("COBBLED_DEEPSLATE"));
+            plan.set(p[0], Math.min(gy, y) + 1, p[1], BlockSpec.of("COBBLED_DEEPSLATE_WALL"));
+            for (int yy = Math.min(gy, y) + 2; yy <= top; yy++) plan.set(p[0], yy, p[1], log(wood, "y"));
+        }
+        // diagonal-ish braces on every face (stairs climbing toward the corners), two tiers
+        for (int f = 0; f < 4; f++) {
+            for (int tier = 0; tier < 2; tier++) {
+                int yy = y + 2 + tier * (h / 2);
+                for (int i = 1; i < w - 1; i++) {
+                    int bx, bz;
+                    Dir along;
+                    switch (f) {
+                        case 0 -> { bx = x + i; bz = z; along = Dir.EAST; }
+                        case 1 -> { bx = x + i; bz = z1; along = Dir.EAST; }
+                        case 2 -> { bx = x; bz = z + i; along = Dir.SOUTH; }
+                        default -> { bx = x1; bz = z + i; along = Dir.SOUTH; }
+                    }
+                    plan.setIfAbsent(bx, yy + (i - 1) % 2, bz, log(wood, along.dx != 0 ? "x" : "z"));
+                }
+            }
+        }
+        // floor deck with a railed overhang
+        for (int bx = x - 1; bx <= x1 + 1; bx++) {
+            for (int bz = z - 1; bz <= z1 + 1; bz++) {
+                boolean edge = bx == x - 1 || bx == x1 + 1 || bz == z - 1 || bz == z1 + 1;
+                boolean post = (bx == x || bx == x1) && (bz == z || bz == z1);
+                if (post) continue;
+                plan.set(bx, floor, bz, edge ? BlockSpec.of(wood + "_SLAB", "type=top") : BlockSpec.of(wood + "_PLANKS"));
+                if (edge) {
+                    plan.set(bx, floor + 1, bz, BlockSpec.of(wood + "_FENCE"));
+                    Dir out = bx == x - 1 ? Dir.WEST : bx == x1 + 1 ? Dir.EAST : bz == z - 1 ? Dir.NORTH : Dir.SOUTH;
+                    boolean c = (bx == x - 1 || bx == x1 + 1) && (bz == z - 1 || bz == z1 + 1);
+                    if (!c) plan.setIfAbsent(bx, floor - 1, bz, BlockSpec.of(wood + "_STAIRS", "facing=" + out.opposite().id() + ",half=top,shape=straight"));
+                }
+            }
+        }
+        // bell chamber: knee braces (upside-down stairs) under a ring beam at top - 1
+        for (int f = 0; f < 4; f++) {
+            for (int i = 1; i < w - 1; i++) {
+                int bx, bz;
+                Dir in;
+                switch (f) {
+                    case 0 -> { bx = x + i; bz = z; in = Dir.SOUTH; }
+                    case 1 -> { bx = x + i; bz = z1; in = Dir.NORTH; }
+                    case 2 -> { bx = x; bz = z + i; in = Dir.EAST; }
+                    default -> { bx = x1; bz = z + i; in = Dir.WEST; }
+                }
+                plan.set(bx, top, bz, log("STRIPPED_" + wood, f < 2 ? "x" : "z"));
+                if (i == 1 || i == w - 2) {
+                    Dir toPost = f < 2 ? (i == 1 ? Dir.WEST : Dir.EAST) : (i == 1 ? Dir.NORTH : Dir.SOUTH);
+                    plan.set(bx, top - 1, bz, BlockSpec.of(wood + "_STAIRS", "facing=" + toPost.opposite().id() + ",half=top,shape=straight"));
+                }
+            }
+        }
+        // headstock across the middle and the bell
+        int cx = x + (w - 1) / 2, cz = z + (w - 1) / 2;
+        boolean alongX = (salt & 1) == 0;
+        for (int i = 1; i < w - 1; i++) {
+            int bx = alongX ? x + i : cx, bz = alongX ? cz : z + i;
+            plan.set(bx, top, bz, log(wood, alongX ? "x" : "z"));
+        }
+        plan.set(cx, top - 1, cz, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(cx, top - 2, cz, BlockSpec.of("BELL", "attachment=ceiling,facing=" + (alongX ? "south" : "east") + ",powered=false"));
+        if (frozen) {
+            // the rope froze: an ice column from under the bell down through a hole in the deck to the ground
+            for (int yy = floor; yy < top - 2; yy++) plan.set(cx, yy, cz, BlockSpec.of(yy == top - 3 ? "BLUE_ICE" : "PACKED_ICE"));
+            for (int yy = g.top(cx, cz) + 1; yy < floor; yy++) {
+                plan.set(cx, yy, cz, BlockSpec.of(yy < floor - 3 ? "PACKED_ICE" : "BLUE_ICE"));
+            }
+            int gy = g.top(cx, cz);
+            for (Dir d : Dir.values()) {
+                plan.setIfAbsent(cx + d.dx, gy + 1, cz + d.dz, BlockSpec.of("PACKED_ICE"));
+                if (Rand.u(salt + 9, d.ordinal()) < 0.6) plan.setIfAbsent(cx + d.dx, gy + 2, cz + d.dz, BlockSpec.of("ICE_CRYSTAL", "facing=up,waterlogged=false"));
+            }
+        }
+        // icicles hanging off the headstock beside the bell
+        for (int i = 1; i < w - 1; i++) {
+            int bx = alongX ? x + i : cx, bz = alongX ? cz : z + i;
+            if (bx == cx && bz == cz) continue;
+            Frost.icicle(plan, bx, top - 1, bz, 1 + (int) (Rand.u(salt + 3, bx, bz) * 2.5));
+        }
+        // cap
+        Roofs.Cover cap = Frost.snowRoof(wood, Mat.of(wood + "_PLANKS"), salt + 5);
+        Hips.Result r = Hips.roof(plan, x, z, x1, z1, top + 1, 2, 2, cap);
+        plan.set(cx, r.topY() + 1, cz, BlockSpec.of(wood + "_FENCE"));
+        plan.set(cx, r.topY() + 2, cz, BlockSpec.of("LIGHTNING_ROD", "facing=up,powered=false,waterlogged=false"));
+        Frost.fringe(plan, x - 2, z - 2, x1 + 2, z - 2, r.eaveY() - 1, 3, salt + 6);
+        Frost.fringe(plan, x - 2, z1 + 2, x1 + 2, z1 + 2, r.eaveY() - 1, 3, salt + 7);
+        Frost.fringe(plan, x - 2, z - 1, x - 2, z1 + 1, r.eaveY() - 1, 2, salt + 8);
+        Frost.fringe(plan, x1 + 2, z - 1, x1 + 2, z1 + 1, r.eaveY() - 1, 2, salt + 9);
+        // ladder up the outside of the ladder face
+        int lx = ladder == Dir.WEST ? x - 1 : ladder == Dir.EAST ? x1 + 1 : x + 1;
+        int lz = ladder == Dir.NORTH ? z - 1 : ladder == Dir.SOUTH ? z1 + 1 : z + 1;
+        if (ladder == Dir.NORTH || ladder == Dir.SOUTH) lx = x + 1;
+        else lz = z + 1;
+        int wx = lx - ladder.dx, wz = lz - ladder.dz;
+        for (int yy = g.top(lx, lz) + 1; yy <= floor + 1; yy++) {
+            plan.set(wx, yy, wz, log(wood, ladder.dx != 0 ? "z" : "x"));
+            plan.set(lx, yy, lz, BlockSpec.of("LADDER", "facing=" + ladder.id() + ",waterlogged=false"));
+        }
+        plan.set(lx, floor, lz, BlockSpec.of("LADDER", "facing=" + ladder.id() + ",waterlogged=false"));
+        plan.set(lx, floor + 1, lz, BlockSpec.AIR);
+        return new int[]{cx, top - 2, cz};
+    }
 }

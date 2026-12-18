@@ -427,36 +427,36 @@
  "display": {
   "thirdperson_righthand": {
    "rotation": [
-    56.0,
+    40.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    0.796,
-    5.645
+    -4.298,
+    -0.428
    ],
    "scale": [
-    1.0,
-    1.0,
-    1.0
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "thirdperson_lefthand": {
    "rotation": [
-    56.0,
+    40.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    0.796,
-    5.645
+    -4.298,
+    -0.428
    ],
    "scale": [
-    1.0,
-    1.0,
-    1.0
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "firstperson_righthand": {

@@ -11,6 +11,7 @@ import gg.resona.core.text.Text;
 import gg.resona.cosmetic.companion.MountController;
 import gg.resona.cosmetic.companion.PetController;
 import gg.resona.cosmetic.model.CosmeticDef;
+import gg.resona.cosmetic.ui.Screens;
 import gg.resona.item.ItemService;
 import gg.resona.profile.PlayerSession;
 import gg.resona.zone.event.ZoneEnterEvent;
@@ -29,6 +30,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -54,12 +56,14 @@ final class CosmeticListener implements Listener {
     private final CosmeticService svc;
     private final PetController pets;
     private final MountController mounts;
+    private final Screens screens;
     private final Map<UUID, Long> lastUse = new HashMap<>();
 
-    CosmeticListener(CosmeticService svc, PetController pets, MountController mounts) {
+    CosmeticListener(CosmeticService svc, PetController pets, MountController mounts, Screens screens) {
         this.svc = svc;
         this.pets = pets;
         this.mounts = mounts;
+        this.screens = screens;
     }
 
     private ItemService items() {
@@ -177,7 +181,21 @@ final class CosmeticListener implements Listener {
         }
     }
 
-    /** The horse inventory opens with E while riding: its own slots (saddle) are locked; the player's inventory below works. */
+    /**
+     * E while riding asks for the horse's inventory (an empty preview box and a saddle slot). The mount screen opens in
+     * its place: what you ride, the other mounts and the bag below. Next tick, after the cancelled open settles.
+     */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onOpen(InventoryOpenEvent e) {
+        InventoryHolder h = e.getInventory().getHolder();
+        if (!(h instanceof Entity ent) || !mounts.isOurs(ent) || !(e.getPlayer() instanceof Player p)) return;
+        e.setCancelled(true);
+        svc.plugin().getServer().getScheduler().runTask(svc.plugin(), () -> {
+            if (p.isOnline()) screens.mounts(p, null);
+        });
+    }
+
+    /** Fallback if another plugin forces the horse inventory open: its own slots (saddle) stay locked. */
     @EventHandler(priority = EventPriority.LOWEST)
     public void onClick(InventoryClickEvent e) {
         InventoryHolder h = e.getView().getTopInventory().getHolder();

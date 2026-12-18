@@ -40,7 +40,7 @@
 
 - **색 구역**: 방어구 장비 외형마다 덧칠 층(`<asset>_dye`, `dyeable: {}` = 염색 안 하면 그리지 않음)을 둔다. 층은 빌드가
   원래 착용 텍스처에서 **천·가죽(주색) 구역**만 골라 명도만 남긴 회색으로 자동 생성한다(`tools/pack/rpack/dye_zones.py`, 구역 표
-  `resourcepack/equipment/dye_zones.yml` 은 `tools/pack/art/dye_zones.py` 가 쓴다). 금속 장식·테두리(새김 금, 리벳, 버클)는
+  `resourcepack/equipment/dye_zones.yml`: 장비 외형마다 칠할 팔레트 ramp 목록, 손으로 관리). 금속 장식·테두리(새김 금, 리벳, 버클)는
   원래 색 그대로 남는다 = **주색은 염색, 장식은 고정**. 판금 비중이 큰 중갑은 주 금속판(강철·청동)을 칠한 법랑 구역으로 쓴다.
 - **부위별**: 투구·흉갑·각반·장화에 각각 다른 염료를 고를 수 있다(최대 4색 조합). 저장은 캐릭터의 옷장 데이터(아이템이 아님).
   외형을 바꿔도 부위 염색은 남는다. 3D 머리 장식 투구(장비 외형이 없는 모델)는 염색하지 않는다(화면이 알려 줌).
@@ -62,7 +62,7 @@
 ## 5. 탈것
 
 - **구조**: 보이지 않는 말(`Horse`, 길들임, 소리 없음, 무적, 인식 끔, 장비 칸 잠금) 위에 플레이어가 타고, 같은 말에 원본 3D 모델
-  `ItemDisplay` 가 함께 탄다. 모델은 말의 방향을 따라 `Transformation` 보간으로 돈다. 움직일 때는 걸음 프레임 2장을 번갈아 쓰고 위아래로 흔들린다.
+  `ItemDisplay` 가 함께 탄다. 모델은 말의 방향을 따라 `Transformation` 보간으로 돈다(표시 엔티티 자체 회전은 0, 방향은 변환이 모두 맡는다). 움직일 때는 걸음 프레임 2장을 번갈아 쓰고 위아래로 흔들린다.
   안장은 장비 외형이 없는 `EQUIPPABLE(saddle)` 아이템이라 보이지 않는다. 이동은 바닐라 말 조작 그대로(클라이언트 예측, 지연 없음).
 - **속도**: 탈것마다 `speed`(말 이동 속도 속성, 0.24 ≈ 초당 10블록), `jump`. 서버 상한 `mounts.max-speed`(기본 0.30, 약 13블록/초)를 넘지 않는다.
   등급이 높을수록 아주 조금 빠르다(흔함 0.24 → 서사 0.28). 이동만 빠를 뿐 전투에는 쓸 수 없으므로 승패에 영향이 없다.
@@ -71,8 +71,8 @@
 - **내리기(강제)**: 받거나 준 피해(`RpgPostDamageEvent`), 스킬 사용(`SKILL_CAST`), 허용되지 않은 지역 진입, 순간 이동, 월드 이동, 사망,
   접속 종료, 말이 물에 잠김, 웅크리기(스스로 내림). 강제로 내린 뒤 `mounts.resummon-cooldown-seconds`(기본 4초) 동안 다시 못 부른다.
 - **지역**: `mounts.allowed-zone-types`(기본 `field, pvp, dungeon_entry`). 마을(`safe_town`)은 `mounts.allow-in-towns`(기본 false). 균열은 항상 불가.
-- **악용 방지**: 말·모델은 영속 안 함 + `TRANSIENT`, 다른 사람이 타거나 손댈 수 없음(상호작용 취소), 말 가방은 열려도 위쪽 칸 클릭·이동 차단
-  (아래쪽은 플레이어 가방이라 그대로 쓴다), 줄·번식·장비 불가, 탄 채로 스킬을 쓰면 먼저 내린 뒤 스킬이 나간다(돌진기와 속도 중첩 없음),
+- **악용 방지**: 말·모델은 영속 안 함 + `TRANSIENT`, 다른 사람이 타거나 손댈 수 없음(상호작용 취소), 탄 채로 E 를 누르면 말 가방 대신
+  탈것 창이 열린다(아래쪽 가방 칸 포함; 다른 플러그인이 말 가방을 억지로 열어도 위쪽 칸 클릭·이동 차단), 줄·번식·장비 불가, 탄 채로 스킬을 쓰면 먼저 내린 뒤 스킬이 나간다(돌진기와 속도 중첩 없음),
   서버 상한으로 속도 고정, 말이 사라질 때 승객도 확실히 내린다.
 
 ## 6. 수집 화면 · 증표 교환
@@ -233,5 +233,5 @@ progression `StateMetric.COSMETICS` (param `appearances|dyes|pets|mounts`, 생�
 - 메뉴 배경(`menu.bg.collection`, `menu.bg.wardrobe`, `menu.bg.companions`, 폰트 `resona:menu_cosmetic`): `tools/pack/gen/cosmetic_menus.py`.
 - 아이콘(`gui/cosmetic/*`, 해금 아이템 `cosmetic/pet/*`, `cosmetic/mount/*`, `cosmetic/dye/*`): `tools/pack/art/cosmetic_icons.py`.
 - 펫·탈것 3D 모델(`pet/*`, `mount/*`, 프레임 포함): `tools/pack/art/cosmetic_models.py`.
-- 염색 구역: `tools/pack/art/dye_zones.py` → `resourcepack/equipment/dye_zones.yml`, 빌드 `tools/pack/rpack/dye_zones.py`.
+- 염색 구역: 표 `resourcepack/equipment/dye_zones.yml`(외형마다 ramp 목록) → 빌드 `tools/pack/rpack/dye_zones.py` 가 `<asset>_dye` 층을 만든다.
 - 검수 시트: `resourcepack/build/previews/diversity_cosmetics.png`. 실제 클라이언트: `resourcepack/build/screens/diversity/cosmetics/impl/`.

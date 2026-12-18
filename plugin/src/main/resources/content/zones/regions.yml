@@ -254,6 +254,41 @@ shattered_mirror_palace:
   description:
     - 왕좌 뒤 큰 거울만 금이 간 채로 서 있다. 여왕 이세라는 그 금을 세지 말라고 한다.
 
+# 종지기 야영지·오르빈의 빙관(RPG 대륙 월드 전용, docs/WORLD.md §3.5, §21). 침묵의 설원 전체 모양은 아직 링(§11.1).
+bellwarden_camp:
+  name: 종지기 야영지
+  subtitle: 바위벽 아래 목책을 친 기사단 겨울 진영
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [620, -1965]
+    radius: 64
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 종루 당번은 종을 치지 않는다. 종이 얼지 않았는지 하루 세 번 만져 볼 뿐이다.
+
+orvins_ice_throne:
+  name: 오르빈의 빙관
+  subtitle: 지붕 없는 얼음 홀, 왕좌는 아직 비지 않았다
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [120, -2200]
+    radius: 34
+  title:
+    style: subtle
+  rules:
+    weather: clear
+  discovery_xp: 0
+  description:
+    - 기둥 열둘 중 셋이 부러졌다. 기사왕 오르빈은 부러진 쪽으로는 고개를 돌리지 않는다.
+
 hushed_tundra:
   name: 침묵의 설원
   subtitle: 소리마저 얼어붙은 땅

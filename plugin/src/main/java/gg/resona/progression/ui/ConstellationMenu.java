@@ -237,6 +237,10 @@ public final class ConstellationMenu extends ProgressionMenu {
             set(53, Button.of(Ui.icon("gui/cancel", Material.TNT_MINECART, Messages.item("progression.paragon.menu.reset"),
                     Ui.lines("progression.paragon.menu.reset_lore", Text.ph("points", spent), Text.ph("cost", Formats.integer(cost)))),
                     ctx -> confirmReset(b, spent, cost)));
+        } else {
+            // the 53 seat explains itself on hover instead of standing empty (ART §17.1)
+            set(53, Button.display(Art.blank(Messages.item("progression.paragon.menu.reset_none"),
+                    List.of(Messages.item("progression.paragon.menu.reset_none_lore")))));
         }
     }
 

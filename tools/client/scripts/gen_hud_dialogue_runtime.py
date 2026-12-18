@@ -145,12 +145,7 @@ def flow():
            {"server": [f"execute as {sel('garon')} at @s run tp @s ~-12 ~ ~"]}, {"wait": 1}]
     st += probe("I_distance")
     # ---- J: settings menu, page 3 = the dialogue group; change the speed once and put it back
-    st += [{"clear_chat": None}, {"server": ["execute as {player} run 설정"]}, {"wait": 2}, {"screenshot": "j0_settings_p1"},
-           {"click": {"button": "left", "x": 676, "y": 352}}, {"wait": 1},
-           {"click": {"button": "left", "x": 676, "y": 352}}, {"wait": 1}, {"move": [604, 208]}, {"wait": 1},
-           {"screenshot": "j1_settings_dialogue"},
-           {"click": {"button": "left", "x": 604, "y": 208}}, {"wait": 1}, {"screenshot": "j2_speed_changed"},
-           {"key": "Escape"}, {"wait": 1}, {"server": ["execute as {player} run 대화설정 속도 보통"]}, {"wait": 1}]
+    st += settings_pages(w, h, s)
     st += [{"server": ["gamerule send_command_feedback true", "rpgdialogue debug off"]}]
     return {"name": "dialogue/runtime/flow_1280x720_g2",
             "client": {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 6,
@@ -184,20 +179,35 @@ def flow2():
            {"key": {"key": "shift", "hold": 0.4}}, {"wait": 0.6}, {"screenshot": "g2_after_close"},
            {"wait": 2.5}, {"screenshot": "g3_after_close_later"},
            {"server": ["bossbar remove resona:dlgtest"]}, {"wait": 1}]
-    # J: settings menu page 3 (chest 5 rows centred: slot 41 = next page, slot 3 = first value button)
-    gx, gy = (w // s - 176) // 2, (h // s - 204) // 2
-    nxt = ((gx + 8 + 5 * 18 + 8) * s, (gy + 18 + 4 * 18 + 8) * s)
-    val = ((gx + 8 + 3 * 18 + 8) * s, (gy + 18 + 8) * s)
-    st += [{"clear_chat": None}, {"chat": "/메뉴 설정"}, {"wait": 2}, {"screenshot": "j0_settings_p1"},
-           {"click": {"button": "left", "x": nxt[0], "y": nxt[1]}}, {"wait": 1},
-           {"click": {"button": "left", "x": nxt[0], "y": nxt[1]}}, {"wait": 1}, {"move": list(val)}, {"wait": 1},
-           {"screenshot": "j1_settings_dialogue"},
-           {"click": {"button": "left", "x": val[0], "y": val[1]}}, {"wait": 1}, {"screenshot": "j2_speed_changed"},
-           {"key": "Escape"}, {"wait": 1}, {"server": ["execute as {player} run 대화설정 속도 보통"]}, {"wait": 1}]
+    st += settings_pages(w, h, s)
     st += [{"server": ["gamerule send_command_feedback true", "rpgdialogue debug off"]}]
     return {"name": "dialogue/runtime/flow2_1920x1080_g2",
             "client": {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 6,
                        "lang": "ko_kr", "username": "DlgFm%05d" % (int(time.time()) % 100000)},
+            "server": {"op": True}, "steps": st}
+
+
+def settings_pages(w, h, s):
+    """J: settings menu pages 2 and 3 (chest 5 rows centred: slot 41 = next page, slot 3 = first value button).
+    The command is typed in ASCII (/menu settings): the QA client cannot type Hangul into chat."""
+    gx, gy = (w // s - 176) // 2, (h // s - 204) // 2
+    nxt = ((gx + 8 + 5 * 18 + 8) * s, (gy + 18 + 4 * 18 + 8) * s)
+    val = ((gx + 8 + 3 * 18 + 8) * s, (gy + 18 + 8) * s)
+    return [{"clear_chat": None}, {"chat": "/menu settings"}, {"wait": 2}, {"screenshot": "j0_settings_p1"},
+            {"click": {"button": "left", "x": nxt[0], "y": nxt[1]}}, {"wait": 1}, {"screenshot": "j1_settings_p2"},
+            {"click": {"button": "left", "x": nxt[0], "y": nxt[1]}}, {"wait": 1}, {"move": list(val)}, {"wait": 1},
+            {"screenshot": "j2_settings_p3"},
+            {"click": {"button": "left", "x": val[0], "y": val[1]}}, {"wait": 1}, {"screenshot": "j3_value_clicked"},
+            {"key": "Escape"}, {"wait": 1}, {"server": ["execute as {player} run 대화설정 속도 보통"]}, {"wait": 1}]
+
+
+def settings_only():
+    w, h, s = 1920, 1080, 2
+    st = prelude(w, h, s) + settings_pages(w, h, s)
+    st += [{"server": ["gamerule send_command_feedback true", "rpgdialogue debug off"]}]
+    return {"name": "dialogue/runtime/settings_1920x1080_g2",
+            "client": {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 6,
+                       "lang": "ko_kr", "username": "DlgSt%05d" % (int(time.time()) % 100000)},
             "server": {"op": True}, "steps": st}
 
 
@@ -225,6 +235,7 @@ def write(doc, name):
 def main():
     write(flow(), "hud_dialogue_runtime_flow.yml")
     write(flow2(), "hud_dialogue_runtime_flow2.yml")
+    write(settings_only(), "hud_dialogue_runtime_settings.yml")
     write(face(1280, 720, 3), "hud_dialogue_runtime_face_g3.yml")
     write(face(1280, 960, 4), "hud_dialogue_runtime_face_g4.yml")
 

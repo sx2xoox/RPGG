@@ -91,7 +91,7 @@ public final class TitleMenu extends ProgressionMenu {
         curLore.add(Component.empty());
         curLore.addAll(Ui.lines("progression.title.menu.cosmetic"));
         set(49, Button.display(Ui.icon("gui/info", Material.BOOK, Messages.item("progression.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)), List.of())));
-        set(53, Button.display(Ui.icon("gui/info", Material.NAME_TAG, Messages.item("progression.title.menu.info"), curLore)));
+        set(53, Button.display(Ui.icon("gui/title/worn", Material.NAME_TAG, Messages.item("progression.title.menu.info"), curLore)));
         if (page < pages - 1) set(50, Button.of(Ui.icon("gui/arrow_next", Material.ARROW, Messages.item("progression.ui.next_page"), List.of()), ctx -> {
             page++;
             click();

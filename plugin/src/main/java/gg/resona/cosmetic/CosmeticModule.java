@@ -105,7 +105,7 @@ public final class CosmeticModule implements RpgModule {
         plugin.services().register(CosmeticCounter.class, svc::metric);
         if (items != null) items.setLookSource(new LookProvider(svc));
 
-        listener = new CosmeticListener(svc, pets, mounts);
+        listener = new CosmeticListener(svc, pets, mounts, screens);
         Bukkit.getPluginManager().registerEvents(listener, plugin);
         pets.start();
         mounts.start();

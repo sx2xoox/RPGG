@@ -167,6 +167,26 @@ class DialogueFlowTest {
     }
 
     @Test
+    void wheelStepsWhileAButtonIsHeld() {
+        DialogueFlow f = flow(pages("가"), 3, false);
+        f.start(0, true);
+        long t = 0;
+        int[] wheel = {1, 1, -1};
+        int[] expect = {1, 2, 1};
+        int w = 0;
+        for (int i = 1; i <= 60; i++) {
+            t += 4;
+            f.confirm(Source.RIGHT_CLICK, t); // a held right button keeps repeating
+            if (i % 15 == 0 && w < wheel.length) {
+                assertEquals(Kind.REDRAW, f.wheel(wheel[w], t + 1).kind());
+                assertEquals(expect[w], f.selectedRow(), "after wheel step " + w);
+                w++;
+            }
+        }
+        assertEquals(State.CHOOSING, f.state());
+    }
+
+    @Test
     void moreThanFourChoicesArePaged() {
         DialogueFlow f = flow(pages("가"), 7, false);
         f.start(0, true);

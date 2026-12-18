@@ -8,18 +8,18 @@ to small accents, the lash is leather with a white crack tip, sound is cyan, lig
 other lasher / dancer icon has.
 
     binder        lashing_snare   one sweep of the lash binding a row of three marks
-                  tether          a leash on one collared mark, a pull ring round it, two marks dragged in
-                  cinch           a double noose on the ground drawn shut, four arrows closing on the marks
+                  tether          a leash pulled taut on one collared mark, two marks either side drawn in
+                  cinch           a noose drawn shut by a steel knot, two marks crushed together, squeezed from both sides
     thunderlash   lightning_lash  a long straight lash, sparks along it, a bolt striking its far tip
                   shock_burst     a yellow burst out of one mark, three shock pips under it
-                  finisher        the lash arching over, only its tip striking a mark between two range ticks
+                  finisher        the lash arching over, a bolt and flash from its tip on a mark between two range ticks
     ultimate      first_crack     a great lash cracking overhead, the ground split forward, the echo in cyan
     bladedancer   gust_cut        a folded iron fan cutting one long diagonal line through three marks
                   counter_dance   an open iron fan held up as a guard, three counter-cuts thrown forward
                   gale_flurry     four cuts in one zigzag over one mark, the last one rose (the beats spent)
     rhythmist     keep_time       the rose beat note handing its beats on to three allies
                   rhythm_cheer    a mana drop at the centre of a burst of cheer strokes
-                  onrush          a petal arc leaping onto a landing ring with a shield in it
+                  onrush          rose leap streaks coming down on a landing ring, a gold shield standing in it
     ultimate      twelve_fans     a ring of open fans, alternately cream and rose, round a petal burst
 """
 
@@ -42,34 +42,34 @@ MOTIFS = [
          "JJ..........",
      ]),
     ("skill", "lasher", "tether",
-     "Tether - a leather leash on one collared mark, a pull ring round it, two marks dragged in.", "", [
+     "Tether - a leather leash pulled taut on one collared mark, two marks either side drawn in toward it.", "", [
          "JJ..........",
          "Jjh.........",
          "...h........",
-         "....h.......",
-         ".....H.RR...",
-         "......aAab..",
-         ".......PR...",
+         "....h..RR...",
+         ".....HaAAa..",
+         "......rPRr..",
          ".......rr...",
-         "............",
-         "RR.ww..ww.RR",
-         "Pr........Pr",
+         "......r..r..",
+         "RR.W....W.RR",
+         "Pr..W..W..Pr",
+         "rr.W....W.rr",
          "............",
      ]),
     ("skill", "lasher", "cinch",
-     "Cinch - a double leather noose on the ground drawn shut by a steel ring, four arrows closing on two marks.", "", [
+     "Cinch - a leather noose drawn shut by a steel knot, two marks crushed together inside, squeezed from both sides.", "", [
          "..........jJ",
          ".........h.J",
          "........h...",
-         ".......h....",
-         "......h.....",
-         ".....tS.....",
-         "..hhhh.hhhh.",
-         ".h...RR....h",
-         "h..RRPrRR..h",
-         "h..PrrrPr..h",
-         ".h........h.",
-         "..hhhhhhhh..",
+         "....hhhS....",
+         "...h....h...",
+         "W.h.RR...h.W",
+         ".Wh.PrRR.hW.",
+         "W.h.rrPr.h.W",
+         "...h.rrrh...",
+         "....hhhh....",
+         "............",
+         "............",
      ]),
     # ------------------------------------------------------------ lasher / thunderlash
     ("skill", "lasher", "lightning_lash",
@@ -103,19 +103,19 @@ MOTIFS = [
          "..yz.yz.yz..",
      ]),
     ("skill", "lasher", "finisher",
-     "Finisher - the lash arching over, only its tip striking one mark between two range ticks.", "", [
+     "Finisher - the lash arching over, only its tip striking: a bolt and a white flash on one mark between two range ticks.", "", [
          "...hhHHh....",
-         "..h.....hh..",
-         ".h........h.",
-         ".h.........W",
-         "h.........YW",
+         "..h.....h...",
+         ".h.......h..",
+         ".h........W.",
+         "h........WYW",
          "h.........Y.",
-         "h........Yy.",
-         "J........y..",
+         "h........Y..",
+         "J......WYYW.",
          "Jj......RR..",
-         "........Pr..",
-         "......w....w",
-         "......wwwwww",
+         ".....w..Pr.w",
+         ".....w..rr.w",
+         ".....wwwwwww",
      ]),
     ("ult", "lasher", "first_crack",
      "First Crack - a great lash cracking overhead, the ground split open forward, the echo coming back in cyan.", "", [
@@ -210,19 +210,19 @@ MOTIFS = [
          ".....M......",
      ]),
     ("skill", "dancer", "onrush",
-     "Onrush - a petal arc leaping onto a landing ring with a shield standing in it.", "", [
-         "...mMMm.....",
-         "..m....m....",
-         ".m......M...",
-         "m.......m...",
-         "m....UGGQ...",
-         ".....GWJQ...",
-         ".....GJJQ...",
-         "......GQ....",
-         "...mmm..mmm.",
-         "..m.......m.",
-         "...mmmmmmm..",
-         "............",
+     "Onrush - rose leap streaks coming down on a landing ring, a gold shield standing in it.", "", [
+         "m...........",
+         ".mm..m......",
+         "...mm.mm....",
+         ".....m..m...",
+         ".....UGGGQ..",
+         ".....GWJJQ..",
+         ".....GJJJQ..",
+         ".....GJJJQ..",
+         "......GJQ...",
+         "..mm..GQ..mm",
+         ".m........m.",
+         "..mmmmmmmm..",
      ]),
     ("ult", "dancer", "twelve_fans",
      "Twelve Fans - a ring of open fans, alternately cream and rose, round a burst of petals.", "", [

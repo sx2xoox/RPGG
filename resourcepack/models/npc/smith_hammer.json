@@ -358,36 +358,36 @@
  "display": {
   "thirdperson_righthand": {
    "rotation": [
-    54.0,
+    17.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    3.584,
-    9.186
+    5.722,
+    3.861
    ],
    "scale": [
-    1.0,
-    1.0,
-    1.0
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "thirdperson_lefthand": {
    "rotation": [
-    54.0,
+    17.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    3.584,
-    9.186
+    5.722,
+    3.861
    ],
    "scale": [
-    1.0,
-    1.0,
-    1.0
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "firstperson_righthand": {

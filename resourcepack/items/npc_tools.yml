@@ -9,7 +9,7 @@ items:
     type: model
     model: npc/rift_lantern
     textures: {"0": {png: item/npc/rift_lantern.png}}
-  npc/armor_helm:            # leather helmet with bronze rim, ridge and nasal, hung by the strap
+  npc/armor_helm:            # steel nasal helmet, bronze rim and ridge, red crest, carried by the strap
     type: model
     model: npc/armor_helm
     textures: {"0": {png: item/npc/armor_helm.png}}

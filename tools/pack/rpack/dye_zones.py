@@ -8,6 +8,9 @@ authored; with a dye the zone is redrawn as ``gray * dye colour``. The gray keep
 ramp index 0 (darkest) maps to GRAY_LO, the lightest entry to 255.
 
 ``<id>__cantor`` variants use the zones of their base id unless listed themselves.
+
+An entry is a ramp list (both layers) or ``{body: [...], legs: [...]}`` when the coat and the trousers are cut
+from different cloth: one ramp per layer keeps the authored two-tone contrast instead of flattening it.
 """
 from __future__ import annotations
 
@@ -23,10 +26,25 @@ def load(ctx) -> dict[str, list[str]]:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     out = {}
     for ident, ramps in (data.get("dye_zones") or {}).items():
+        if isinstance(ramps, dict):
+            out[str(ident)] = {k: [str(r) for r in ([v] if isinstance(v, str) else v or [])] for k, v in ramps.items()}
+            continue
         if isinstance(ramps, str):
             ramps = [ramps]
         out[str(ident)] = [str(r) for r in ramps]
     return out
+
+
+LAYER_KEYS = {"humanoid": "body", "humanoid_leggings": "legs"}
+
+
+def for_layer(zones, layer_key: str):
+    """Ramps of one equipment layer (``humanoid`` -> body, ``humanoid_leggings`` -> legs), or None."""
+    if zones is None:
+        return None
+    if isinstance(zones, dict):
+        return zones.get(LAYER_KEYS.get(layer_key, layer_key)) or None
+    return zones
 
 
 def zones_for(table: dict[str, list[str]], ident: str):

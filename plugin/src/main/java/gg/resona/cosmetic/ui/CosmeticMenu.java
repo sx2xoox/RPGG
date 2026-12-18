@@ -95,20 +95,14 @@ public abstract class CosmeticMenu extends Menu {
         return out;
     }
 
-    /** Content text as muted lore, wrapped at about 28 characters. */
+    /**
+     * Content text as muted lore, word-wrapped by pixel width (item tooltip flavor width). The client splits a
+     * tooltip that does not fit beside the cursor, so lines stay well inside half a GUI-2 screen.
+     */
     protected static List<Component> text(List<String> paragraphs) {
         List<Component> out = new ArrayList<>();
-        for (String p : paragraphs) {
-            StringBuilder cur = new StringBuilder();
-            for (String w : p.split(" ")) {
-                if (cur.length() > 0 && cur.length() + 1 + w.length() > 28) {
-                    out.add(Text.item("<c:muted>" + Text.escape(cur.toString()) + "</c:muted>"));
-                    cur.setLength(0);
-                }
-                if (cur.length() > 0) cur.append(' ');
-                cur.append(w);
-            }
-            if (cur.length() > 0) out.add(Text.item("<c:muted>" + Text.escape(cur.toString()) + "</c:muted>"));
+        for (String line : gg.resona.item.render.TextWrap.wrap(paragraphs, gg.resona.item.render.Tooltips.FLAVOR_WIDTH)) {
+            out.add(Text.item("<c:muted>" + Text.escape(line) + "</c:muted>"));
         }
         return out;
     }

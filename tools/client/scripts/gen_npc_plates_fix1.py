@@ -51,7 +51,10 @@ def build(name, fov, part, size, gui):
               {"server": ["gamerule spawn_mobs false", "gamerule advance_time false", "time set noon", "weather clear",
                           "effect clear {player} night_vision", "gamemode spectator {player}"]},
               {"wait": 2},
-              {"chat": "/rpgnpc tp garon"}, {"wait": 3}, {"wait_world": 150}]
+              {"chat": "/rpgnpc tp garon"}, {"wait": 3}, {"wait_world": 150},
+              # the hub layout version changed (stall props moved beside the merchants): wait for the rebuild if one runs
+              {"wait_log": {"source": "server", "pattern": "Build 'hub' done", "timeout": 200, "required": False}},
+              {"wait": 5}]
 
     # ---- market stalls (spectator: the raised and side cameras stay where they are put)
     market = [("garon", 0, 0, 3, "garon_f3"), ("garon", 0, 0, 6, "garon_f6"), ("garon", 0, 0, 8, "garon_f8"),
@@ -88,10 +91,13 @@ def build(name, fov, part, size, gui):
 
     # ---- shrine lumen_plaza (keystone at x 16, z 16): sweep the approach from the south, ground level (creative)
     steps += [{"server": ["gamemode creative {player}"]}]
-    sweep = [(12.5, "shrine_04"), (12.0, "shrine_045"), (11.5, "shrine_05"), (11.0, "shrine_055"), (10.5, "shrine_06"),
-             (9.5, "shrine_07"), (8.0, "shrine_08")]
+    # walk in from 8 blocks (the plate is shown and must stay whole until it hides), then back out
+    sweep = [(8.0, "shrine_in08"), (10.5, "shrine_in06"), (11.0, "shrine_in055"), (11.5, "shrine_in05"),
+             (11.8, "shrine_in047"), (12.0, "shrine_in045"), (12.5, "shrine_in04"),
+             (12.0, "shrine_out045"), (11.5, "shrine_out05"), (11.0, "shrine_out055"), (10.5, "shrine_out06"),
+             (9.5, "shrine_out07")]
     if part == "short":
-        sweep = [(11.0, "shrine_055"), (8.0, "shrine_08")]
+        sweep = [(8.0, "shrine_in08"), (11.5, "shrine_in05"), (12.0, "shrine_in045")]
     for z, label in sweep:
         # look at the plate (about 7.5 above the floor)
         steps += [{"server": [f"tp {{player}} 16.5 -59 {z} 0 0", me("tp @s ~ ~ ~ facing 16.5 -51.8 16.5")]},
@@ -101,33 +107,34 @@ def build(name, fov, part, size, gui):
                   {"server": ["gamemode spectator {player}", "tp {player} 16.5 -52 0 0 8"]}, {"wait": 3},
                   *shot("day_shrine_16"), {"server": ["gamemode creative {player}"]}]
 
-    # ---- test pad: two dummies 3 apart, live DPS, loot labels
+    # ---- test pad (x 9320, z 9310; the patch at 6320 6310 holds other checks' mannequins): two dummies 3 apart,
+    #      live DPS, loot labels
     if part != "short":
-        steps += [{"server": ["forceload add 6304 6294 6336 6342", "fill 6308 99 6304 6332 99 6340 grass_block",
-                              "fill 6308 100 6304 6332 106 6340 air", "tp {player} 6320.5 100 6310 0 0"]}, {"wait": 4},
-                  {"server": [me("rpgcombat dummy spawn 12"), "tp {player} 6323.5 100 6310 0 0"]}, {"wait": 1},
+        steps += [{"server": ["forceload add 9304 9294 9336 9342", "fill 9308 99 9304 9332 99 9340 grass_block",
+                              "fill 9308 100 9304 9332 106 9340 air", "tp {player} 9320.5 100 9310 0 0"]}, {"wait": 4},
+                  {"server": [me("rpgcombat dummy spawn 12"), "tp {player} 9323.5 100 9310 0 0"]}, {"wait": 1},
                   {"server": [me("rpgcombat dummy spawn 30")]}, {"wait": 2}]
-        for x, z, yaw, pitch, label in [(6322, 6313, 180, -10, "dummy2_03"), (6322, 6316, 180, -6, "dummy2_06"),
-                                        (6322, 6317.4, 180, -5, "dummy2_075"), (6322, 6318, 180, -5, "dummy2_08"),
-                                        (6316, 6316, 215, -5, "dummy2_angle"), (6327, 6314, 140, -8, "dummy2_angle2")]:
+        for x, z, yaw, pitch, label in [(9322, 9313, 180, -10, "dummy2_03"), (9322, 9316, 180, -6, "dummy2_06"),
+                                        (9322, 9317.4, 180, -5, "dummy2_075"), (9322, 9318, 180, -5, "dummy2_08"),
+                                        (9316, 9316, 215, -5, "dummy2_angle"), (9327, 9314, 140, -8, "dummy2_angle2")]:
             steps += [{"server": [f"tp {{player}} {x} 100 {z} {yaw} {pitch}"]}, {"wait": 2.5}, *shot(f"day_{label}")]
         # live DPS: hit dummy 1 from 2.5 blocks and shoot while the measurement runs
-        steps += [{"server": ["give {player} iron_sword", "tp {player} 6320.5 100 6312.6 180 14"]}, {"wait": 2}]
+        steps += [{"server": ["give {player} iron_sword", "tp {player} 9320.5 100 9312.6 180 14"]}, {"wait": 2}]
         for _ in range(6):
             steps += [{"click": "left"}, {"wait": 0.5}]
         steps += [{"screenshot": "day_dummy_live_025"}, {"click": "left"}, {"wait": 0.5}, {"click": "left"},
-                  {"server": ["tp {player} 6320.5 100 6315 180 -2"]}, {"wait": 0.6}, {"screenshot": "day_dummy_live_05"}]
-        steps += [{"wait": 8}, {"server": [me("rpgcombat dummy remove"), "tp {player} 6323.5 100 6310 0 0"]},
+                  {"server": ["tp {player} 9320.5 100 9315 180 -2"]}, {"wait": 0.6}, {"screenshot": "day_dummy_live_05"}]
+        steps += [{"wait": 8}, {"server": [me("rpgcombat dummy remove"), "tp {player} 9323.5 100 9310 0 0"]},
                   {"server": [me("rpgcombat dummy remove"), "clear {player}"]}, {"wait": 1}]
         # loot: two drops in a line along the view, one beside them
-        steps += [{"server": ["execute as {player} positioned 6320.5 100 6322 run rpgitem drop legendary_named 30",
-                              "execute as {player} positioned 6320.5 100 6324 run rpgitem drop set_any 30",
-                              "execute as {player} positioned 6323 100 6322 run rpgitem drop set_any 30",
-                              "tp {player} 6320.5 100 6319 0 20"]}, {"wait": 4}, *shot("day_drop_03")]
-        for z, pitch, label in [(6316, 10, "drop_06"), (6313, 6, "drop_09"), (6306, 3, "drop_16")]:
-            steps += [{"server": [f"tp {{player}} 6320.5 100 {z} 0 {pitch}"]}, {"wait": 2.5}, *shot(f"day_{label}")]
-        steps += [{"server": ["tp {player} 6326 100 6319 -45 15"]}, {"wait": 2.5}, *shot("day_drop_side"),
-                  {"server": ["kill @e[type=item,x=6320,y=100,z=6322,distance=..8]", "forceload remove 6304 6294 6336 6342"]}]
+        steps += [{"server": ["execute as {player} positioned 9320.5 100 9322 run rpgitem drop legendary_named 30",
+                              "execute as {player} positioned 9320.5 100 9324 run rpgitem drop set_any 30",
+                              "execute as {player} positioned 9323 100 9322 run rpgitem drop set_any 30",
+                              "tp {player} 9320.5 100 9319 0 20"]}, {"wait": 4}, *shot("day_drop_03")]
+        for z, pitch, label in [(9316, 10, "drop_06"), (9313, 6, "drop_09"), (9306, 3, "drop_16")]:
+            steps += [{"server": [f"tp {{player}} 9320.5 100 {z} 0 {pitch}"]}, {"wait": 2.5}, *shot(f"day_{label}")]
+        steps += [{"server": ["tp {player} 9326 100 9319 -45 15"]}, {"wait": 2.5}, *shot("day_drop_side"),
+                  {"server": ["kill @e[type=item,x=9320,y=100,z=9322,distance=..8]", "forceload remove 9304 9294 9336 9342"]}]
 
     # ---- night: market and yard
     steps += [{"server": ["time set midnight", "gamemode spectator {player}"]}, {"wait": 2}]
@@ -159,7 +166,7 @@ def build(name, fov, part, size, gui):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="npc/plates/fix1/g2")
+    ap.add_argument("--name", default="npc/plates/fix1/r2")
     ap.add_argument("--out", default=None)
     ap.add_argument("--fov", type=int, default=70)
     ap.add_argument("--part", default="full", choices=["full", "short"])

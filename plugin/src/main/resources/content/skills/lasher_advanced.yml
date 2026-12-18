@@ -226,7 +226,7 @@ lightning_lash:
       area: {shape: circle, radius: 1.6, offset: 9.5, max: 1}
       coefficient: {base: 1.4, per_rank: 0.02}
       element: lightning
-      hit: {particle: flash, color: lightning, count: 1}
+      hit: {particle: dust, color: lightning, count: 18}
     - {type: particles, particle: dust, color: lightning, size: 1.0, shape: line, length: 11, points: 30, y: 1.2}
     - {type: particles, particle: electric_spark, shape: line, length: 11, points: 16, y: 1.2}
     - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.8, pitch: 1.6}
@@ -310,7 +310,7 @@ finisher:
       area: {shape: circle, radius: 1.6, offset: 6, max: 1}
       coefficient: {base: 5.0, per_rank: 0.02}
       element: lightning
-      hit: {particle: flash, color: lightning, count: 1}
+      hit: {particle: dust, color: lightning, count: 20}
     - type: damage
       area: {shape: circle, radius: 1.6, offset: 6, max: 1}
       when: {status: shock, of: target}
@@ -372,9 +372,9 @@ first_crack:
   actions:
     - type: show
       at: caster
-      display: {model: fx/ult/great_whip, material: lead, scale: 3.0, height: 3.2}
+      display: {model: fx/ult/great_whip, material: lead, scale: 1.8, height: 2.6}   # 4.5배까지 키우면 앞 3인칭 카메라를 덮었다
       ticks: 24
-      end_scale: 4.5
+      end_scale: 2.6
       rise: -0.8                                     # 앞으로 뻗으며 내리친다(돌리면 줄과 어긋난다)
     - type: damage
       area: {shape: line, length: 16, width: 3, max: 12}
@@ -385,13 +385,14 @@ first_crack:
       area: {shape: circle, radius: 3.5, offset: 14, max: 6}
       coefficient: {base: 2.6, per_rank: 0.2}
       element: lightning
-      hit: {particle: flash, color: holy, count: 1}
+      hit: {particle: dust, color: lightning, count: 16}
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: shock, duration: 5, stacks: 2}
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: bind, duration: 1.5}
-    # 땅에 남는 금: 흰 심(holy) 위에 호박 테. 3인칭 뒤에서도 바닥 줄로 읽히게 굵고 촘촘하게 깐다.
-    - {type: particles, particle: dust, color: legendary, size: 2.2, shape: line, length: 16, points: 64, y: 0.15}
-    - {type: particles, particle: dust, color: holy, size: 1.4, shape: line, length: 16, points: 64, y: 0.2}
-    - {type: particles, particle: flash, color: holy, shape: line, length: 15, points: 4, y: 1.0}
+    # 땅에 남는 금: 흰 심(holy) 위에 호박 테. 폭 1.2칸 남짓으로 흩어 깐다. 한 줄로 곧게 깔면 3인칭 뒤 카메라에서
+    # 시전자 몸에 가려 보이지 않았다. 섬광(flash)은 화면을 하얗게 덮어 흰 불티(end_rod)로 바꿨다.
+    - {type: particles, particle: dust, color: legendary, size: 2.0, shape: line, length: 16, points: 48, count: 2, spread: 0.55, y: 0.15}
+    - {type: particles, particle: dust, color: holy, size: 1.3, shape: line, length: 16, points: 48, spread: 0.3, y: 0.2}
+    - {type: particles, particle: end_rod, shape: line, length: 16, points: 20, spread: 0.4, speed: 0.02, y: 0.6}
     - {type: particles, particle: electric_spark, shape: line, length: 16, points: 40, spread: 0.6, y: 1.0}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 1.0, pitch: 1.4}
     - {type: sound, sound: block.glass.break, volume: 1.2, pitch: 0.5}

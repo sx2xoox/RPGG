@@ -243,6 +243,7 @@ public final class MountController {
             d.setViewRange(config.get().viewRange() * 1.5f);
             d.setShadowRadius(0.7f * scale);
             d.setShadowStrength(0.6f);
+            d.setRotation(0, 0);
             d.setTransformation(transform(def, at.getYaw(), 0));
         });
         horse.addPassenger(p);
@@ -276,11 +277,14 @@ public final class MountController {
 
     /**
      * Model transform: the model sits at the seat (the passenger point), so it is lowered by {@code seat}; the yaw is
-     * a rotation the client interpolates. Model space is 0..16 with feet at y=0, facing −Z (north) at yaw 180.
+     * a rotation the client interpolates. The display entity itself keeps rotation 0 (a passenger's own yaw is not
+     * kept in step with the vehicle), so the transform carries the whole heading: {@code -yaw}, the same turn the
+     * client gives a display entity of that yaw. The item renderer's own half turn then faces the model forward, as
+     * it does for pets.
      */
     static Transformation transform(MountDef def, float yaw, float bob) {
         float s = (float) def.scale();
-        float rad = (float) Math.toRadians(-yaw + 180);
+        float rad = (float) Math.toRadians(-yaw);
         return new Transformation(new Vector3f(0, 0.5f * s - (float) def.seat() + bob, 0), new AxisAngle4f(rad, 0, 1, 0),
                 new Vector3f(s, s, s), new AxisAngle4f());
     }

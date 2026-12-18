@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: DlgFl18894
+  username: DlgFl20915
 server:
   op: true
 steps:
@@ -255,8 +255,7 @@ steps:
   - data get entity {player} SelectedItemSlot
 - wait: 0.6
 - clear_chat
-- server:
-  - execute as {player} run 설정
+- chat: /menu settings
 - wait: 2
 - screenshot: j0_settings_p1
 - click:
@@ -264,6 +263,7 @@ steps:
     x: 676
     y: 352
 - wait: 1
+- screenshot: j1_settings_p2
 - click:
     button: left
     x: 676
@@ -273,13 +273,13 @@ steps:
   - 604
   - 208
 - wait: 1
-- screenshot: j1_settings_dialogue
+- screenshot: j2_settings_p3
 - click:
     button: left
     x: 604
     y: 208
 - wait: 1
-- screenshot: j2_speed_changed
+- screenshot: j3_value_clicked
 - key: Escape
 - wait: 1
 - server:

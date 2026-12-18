@@ -280,7 +280,7 @@ def build(name, part, join):
     if part in ("all", "journal", "events", "puzzles", "variants", "treasure"):
         steps += journal("after")
     steps += [{"server": ["gamerule spawn_mobs true", "gamerule advance_time true", "rpgadv event clear"]}]
-    client = {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 6, "lang": "ko_kr",
+    client = {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 5, "lang": "ko_kr", "memory_mb": 1600,
               "username": f"AdvQA{random.randint(10000, 99999)}"}
     if join:
         client["join"] = join

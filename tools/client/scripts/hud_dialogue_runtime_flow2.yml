@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: DlgFm18894
+  username: DlgFm20915
 server:
   op: true
 steps:
@@ -153,7 +153,7 @@ steps:
   - bossbar remove resona:dlgtest
 - wait: 1
 - clear_chat
-- chat: /메뉴 설정
+- chat: /menu settings
 - wait: 2
 - screenshot: j0_settings_p1
 - click:
@@ -161,6 +161,7 @@ steps:
     x: 996
     y: 532
 - wait: 1
+- screenshot: j1_settings_p2
 - click:
     button: left
     x: 996
@@ -170,13 +171,13 @@ steps:
   - 924
   - 388
 - wait: 1
-- screenshot: j1_settings_dialogue
+- screenshot: j2_settings_p3
 - click:
     button: left
     x: 924
     y: 388
 - wait: 1
-- screenshot: j2_speed_changed
+- screenshot: j3_value_clicked
 - key: Escape
 - wait: 1
 - server:

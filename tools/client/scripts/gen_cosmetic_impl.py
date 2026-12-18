@@ -62,7 +62,10 @@ def goto(x, z):
 
 
 def third_person(label_back, label_front, yaw=0):
-    return [{"look": [yaw, 12]}, {"key": "F1"}, {"key": "F5"}, {"wait": 1.2}, {"screenshot": label_back},
+    """Back and front third-person shots. yaw=None keeps the current view: the look step is a /tp, which also
+    puts a rider down, so mounted shots aim before summoning."""
+    aim = [] if yaw is None else [{"look": [yaw, 12]}]
+    return [*aim, {"key": "F1"}, {"key": "F5"}, {"wait": 1.2}, {"screenshot": label_back},
             {"key": "F5"}, {"wait": 1.2}, {"screenshot": label_front}, {"key": "F5"}, {"key": "F1"}, {"wait": 0.6}]
 
 
@@ -103,7 +106,8 @@ def menus():
 
 
 def wardrobe():
-    s = [{"server": ["rpgcosmetic grant {player} appearance all", "rpgcosmetic grant {player} dye all"]}, {"wait": 1},
+    s = [*third_person("before_back", "before_front"),
+         {"server": ["rpgcosmetic grant {player} appearance all", "rpgcosmetic grant {player} dye all"]}, {"wait": 1},
          *open_screen("/wardrobe", "wardrobe_helmet")]
     for i, n in [(0, "helmet"), (9, "chest"), (1, "well_helmet")]:
         s += hover(i, f"wardrobe_{n}_tip")
@@ -113,12 +117,19 @@ def wardrobe():
           {"screenshot": "wardrobe_helmet_applied"},
           {"key": "Escape"}, {"wait": 1.5}, *third_person("look_back", "look_front"),
           {"key": "e"}, {"wait": 1.2}, {"move": [8, 8]}, {"wait": 0.4}, {"screenshot": "inventory_looks"},
-          {"move": [496 - 36 * 0 + 0, 0]}, {"key": "Escape"}, {"wait": 1}]
+          {"move": [495, 258]}, {"wait": 0.9}, {"screenshot": "inventory_chest_look_tip"}, {"key": "Escape"}, {"wait": 1}]
     # dyes: chest well, then a dye; legs well, another dye
     s += [*open_screen("/wardrobe", "wardrobe_again"), *click(10), {"move": [8, 8]}, {"wait": 0.5},
           {"screenshot": "dye_grid_chest"}, *hover(6, "dye_grid_tip"), *click(6), *click(19), *click(11), *click(28),
           *click(3), {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "dye_applied"}, {"key": "Escape"}, {"wait": 1.5},
           *third_person("dye_back", "dye_front")]
+    # hidden helmet, then take the chest off: the bag copy shows the real item again (looks never stick to items)
+    s += [*open_screen("/wardrobe", "wardrobe_third"), *click(3), {"move": [8, 8]}, {"wait": 0.5},
+          {"screenshot": "helmet_hidden_menu"}, {"key": "Escape"}, {"wait": 1.5}, *third_person("helmet_hidden_back", "helmet_hidden_front"),
+          {"server": ["item replace entity {player} hotbar.5 from entity {player} armor.chest",
+                      "item replace entity {player} armor.chest with air"]}, {"wait": 1.5},
+          {"key": "e"}, {"wait": 1.2}, {"move": [677, 492]}, {"wait": 0.9}, {"screenshot": "unequipped_chest_tip"},
+          {"key": "Escape"}, {"wait": 1}, *third_person("unequipped_back", "unequipped_front")]
     return s
 
 
@@ -129,7 +140,7 @@ def pets():
     for pid in ["meadow_lamb", "harbor_cat", "glass_gecko", "drift_jelly", "frost_owlet"]:
         s += [{"chat": f"/pet {pid}"}, {"wait": 3}, *third_person(f"pet_{pid}_back", f"pet_{pid}_front", 30)]
     # follow: step forward 8 blocks twice, the cat trails behind
-    s += [{"server": [me("tp @s ^ ^ ^8")]}, {"wait": 0.4}, {"key": "F5"}, {"wait": 0.4}, {"screenshot": "pet_follow_catching_up"},
+    s += [{"look": [30, 0]}, {"server": [me("tp @s ^ ^ ^8")]}, {"wait": 0.4}, {"key": "F5"}, {"wait": 0.4}, {"screenshot": "pet_follow_catching_up"},
           {"wait": 2.5}, {"screenshot": "pet_follow_caught_up"}, {"key": "F5"}, {"key": "F5"},
           *open_screen("/pet", "pets_with_cat"), *hover(47, "pets_dismiss_tip"), *click(47, 1.5), {"key": "Escape"}, {"wait": 1}, *chat_shot("pet_dismissed_chat")]
     return s
@@ -139,8 +150,8 @@ def mounts():
     s = [{"server": ["rpgcosmetic grant {player} mount all"]}, {"wait": 1}, *open_screen("/mount", "mounts"),
          *hover(2, "mounts_first_tip"), {"key": "Escape"}, {"wait": 1}]
     for mid in ["reed_ram", "dune_strider", "clockwork_stag", "frost_wolf", "brass_horse", "mire_buffalo"]:
-        s += [{"key": {"key": "shift", "hold": 0.4}}, {"wait": 4.5}, {"chat": f"/mount {mid}"}, {"wait": 0.7}, *shot(f"mount_{mid}_casting", False),
-              {"wait": 2.5}, *third_person(f"mount_{mid}_back", f"mount_{mid}_front", 60)]
+        s += [{"key": {"key": "shift", "hold": 0.4}}, {"wait": 4.5}, {"look": [60, 12]}, {"chat": f"/mount {mid}"}, {"wait": 0.7},
+              *shot(f"mount_{mid}_casting", False), {"wait": 2.5}, *third_person(f"mount_{mid}_back", f"mount_{mid}_front", None)]
     # ride: hold W for two seconds in third person, then take a hit -> forced dismount
     s += [{"key": "F5"}, {"keystate": {"key": "w", "state": "down"}}, {"wait": 1.5}, {"screenshot": "mount_riding"},
           {"wait": 1.0}, {"screenshot": "mount_riding_2"}, {"keystate": {"key": "w", "state": "up"}}, {"key": "F5"}, {"key": "F5"},

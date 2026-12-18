@@ -59,6 +59,7 @@ DialogueScreen.builder(player)
         .text(Messages.get("npc.bron.talk.mine"))          // 길이 제한 없음: 자동 줄바꿈 + 쪽 나눔 + "계속"
         .response(DialogueScreen.Response.of(Messages.get("npc.bron.ask.mine"), p -> next(p)))
         .response(new DialogueScreen.Response(label, tooltip, icon, p -> ...))     // 최대 4개
+        .response(DialogueScreen.Response.advance(p -> next(p)))   // 다음 장면으로만 넘기는 "계속": 쪽 넘김과 같은 화살표 배지
         .onClose(p -> {})                                  // Esc · 마지막 쪽 "닫기"
         .build().show();
 ```
@@ -66,7 +67,7 @@ DialogueScreen.builder(player)
   긴 글은 **문장 단위**로 쪽을 나눈다: 남은 글이 마지막 쪽에 안 들어가면, 다음 쪽은 7줄 안에 들어가는 가장 긴 "온전한 문장들"을 가져가고
   (문장 끝 . ? ! … 따옴표 뒤 공백 — 줄 가운데여도 된다), 쪽마다 따로 줄을 바꾼다. 한 문장이 7줄보다 길 때만 줄 단위로 자른다.
   머리띠 오른쪽의 쪽 수(1/3)는 잘리지 않는다 — 긴 역할 글이 먼저 줄어든다.
-  빈 줄로 쪽을 시작하지 않는다. 마지막 쪽에 응답과 남은 줄을 둔다. 쪽 사이 이동은 맨 아래 줄 "계속 ▸".
+  빈 줄로 쪽을 시작하지 않는다. 마지막 쪽에 응답과 남은 줄을 둔다. 쪽 사이 이동은 맨 아래 줄 "계속"(`gui/arrow_next` 배지 + 띠 끝 ›). 말만 넘기는 응답도 `Response.advance` 로 같은 모양을 쓴다(ART §17.9).
 - 응답은 아래 줄부터 위로 쌓이는 선택지 판(`screen.option`, 줄 전체가 클릭 영역). 라벨은 x 28..165(한글 약 13자).
 - 초상은 48×48 글리프 `screen.portrait.<id>`(위 23, x -56)로 `resourcepack/glyphs/` 에 선언하면 자동으로 쓰인다.
 

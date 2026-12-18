@@ -86,12 +86,16 @@ class Atlas:
 
 
 class Tool:
-    def __init__(self, ident, note, hold, world=90.0, scale=1.0):
+    def __init__(self, ident, note, hold, world=90.0, scale=1.0, lean=0.0):
         self.id = ident
         self.note = note
         self.hold = hold
         self.world = world
         self.scale = scale
+        # roll about the forward axis, tip outward (+X). The idle arm sways a few degrees outward at the hand, which
+        # tips anything standing up from the fist inward across the face (fix1 g2/11 esa, g2/20 mor): long items
+        # lean outward a little more than the sway.
+        self.lean = lean
         self.boxes = []          # (from, to, paint, faces, name, extra)
 
     def box(self, frm, to, paint, faces=FACES, name="", glow=0, rot=None):
@@ -146,9 +150,7 @@ class Tool:
         return self
 
     def display(self):
-        elev = self.world - ARM_PITCH
-        R = HD._axis_rot((1.0, 0.0, 0.0), elev)
-        rot = HD._euler_xyz(R)
+        rot = HD._euler_xyz(self.rotation())
         s = self.scale
         hand = HD.pose(rot, HD._land(rot, s, self.hold), s)
         lo = [min(b[0][i] for b in self.boxes) for i in range(3)]
@@ -167,6 +169,20 @@ class Tool:
             "fixed": HD.pose((0, 180, 0), gt, g),
             "ground": HD.pose((0, 0, 0), (0, 2, 0), round(0.5 * g, 3)),
         }
+
+    def rotation(self):
+        """model -> item space (third person, right hand)."""
+        R = HD._axis_rot((1.0, 0.0, 0.0), self.world - ARM_PITCH)
+        if self.lean:
+            R = HD._mul(HD._axis_rot((0.0, 1.0, 0.0), self.lean), R)
+        return R
+
+    def world_down(self):
+        """World down as a model-space direction (item space: world up has elevation ARM_PITCH above +Y)."""
+        a = math.radians(90.0 - ARM_PITCH)
+        up = (0.0, math.cos(a), math.sin(a))
+        R = self.rotation()
+        return [-sum(R[j][i] * up[j] for j in range(3)) for i in range(3)]
 
     def model(self):
         size = self.atlas.size
@@ -244,7 +260,7 @@ def solid(ref):
 def punting_pole():
     """mor (ashen mire boatman): a long bamboo punting pole, iron-shod foot dark with mire mud, rope grip.
     2.7 blocks tall, 2 px thick: reads as a pole at 16 blocks (the oak boat it replaces read as a boat)."""
-    t = Tool("punting_pole", "bamboo punting pole, iron foot, mud, rope grip", hold=(8, 1, 8), world=84)
+    t = Tool("punting_pole", "bamboo punting pole, iron foot, mud, rope grip", hold=(8, 1, 8), world=84, lean=10)
 
     def bamboo(face, x, y, w, h):
         if face in ("up", "down"):
@@ -303,34 +319,39 @@ def rift_lantern():
 
 
 def armor_helm():
-    """emi (armour seller): a padded leather helmet with a bronze rim, ridge and nasal, carried by its strap."""
-    t = Tool("armor_helm", "leather helmet with bronze rim, ridge and nasal, hung by the strap", hold=(8, 11.5, 8),
-             world=90, scale=0.95)
+    """emi (armour seller): a steel nasal helmet with a bronze rim and ridge and a red crest, hung from the hand by
+    a strap loop on the crown. The padded leather version read as a brown cake at 3 blocks (fix1 g2/03): steel, the
+    crest and the cheek guards make it a helmet."""
+    t = Tool("armor_helm", "steel nasal helmet, bronze rim and ridge, red crest, carried by the strap",
+             hold=(8, 11.5, 8), world=90, scale=0.95)
     t.box((7.5, 8.5, 7.6), (8.5, 12, 8.4), leather(2), name="strap")
 
     def dome(face, x, y, w, h):
         if face == "up":
-            return "leather.3"
+            return "steel.4"
         if face == "down":
-            return "leather.0"
+            return "leather.1"                # lining seen through the open rim
         if y == 0:
-            return "leather.3"
-        if y == h - 2 and x % 2 == 1:
-            return "bronze.3"                # rivets above the rim
-        return "leather.2" if (x // 2 + y) % 3 else "leather.1"
+            return "steel.4"
+        if y == h - 1 and x % 2 == 1:
+            return "bronze.4"                 # rivets above the rim
+        return "steel.3" if (x + y) % 4 else "steel.2"
     t.box((5, 3, 5), (11, 7, 11), dome, name="crown")
-    t.box((6, 7, 6), (10, 8, 10), mat("leather", 2, top=3), name="top")
+    t.box((6, 7, 6), (10, 8, 10), mat("steel", 3, top=4), name="top")
     t.box((7.5, 7, 4.6), (8.5, 8.75, 11.4), bronze(3), name="ridge")
-    t.box((4.6, 2, 4.6), (11.4, 3, 11.4), bronze(2), name="rim")
-    t.box((4.75, -0.75, 6.5), (5.5, 2, 10), leather(1), name="cheek_r")
-    t.box((10.5, -0.75, 6.5), (11.25, 2, 10), leather(1), name="cheek_l")
-    t.box((7.5, -0.25, 4.1), (8.5, 2, 4.6), bronze(3), name="nasal")
+    t.box((7.6, 8.75, 4.75), (8.4, 10, 11.25), mat("hp", 2, top=3), name="crest")
+    t.box((4.6, 2, 4.6), (11.4, 3, 11.4), bronze(3), name="rim")
+    t.box((4.75, -0.75, 6.5), (5.5, 2, 10), steel(2), name="cheek_r")
+    t.box((10.5, -0.75, 6.5), (11.25, 2, 10), steel(2), name="cheek_l")
+    t.box((7.5, -0.25, 4.1), (8.5, 2, 4.6), steel(3), name="nasal")
     return t
 
 
 def potion_flask():
     """pio (potion seller): round-bellied glass flask of red healing draught, cork stopper, parchment label."""
-    t = Tool("potion_flask", "round flask of red draught, cork, label", hold=(8, 8.75, 8), world=90, scale=1.1)
+    # Held round the belly and tipped forward: held by the neck (fix1 g2/03) the neck and cork were inside the arm
+    # and the flask read as a red box.
+    t = Tool("potion_flask", "round flask of red draught, cork, label", hold=(8, 4, 8), world=52, scale=1.0)
     t.box((7.25, 11, 7.25), (8.75, 12.25, 8.75), wood(3), name="cork")
     t.box((6.75, 10, 6.75), (9.25, 11, 9.25), mat("dye_linen", 3), name="lip")
 
@@ -360,7 +381,7 @@ def brass_compass():
     """ben (general goods, thirty unsold compasses): a brass pocket compass on a short chain, dial to the front,
     a resonance-cyan pivot."""
     t = Tool("brass_compass", "brass pocket compass on a chain, dial forward", hold=(8, 12.75, 8), world=90,
-             scale=1.15)
+             scale=0.75)
     t.box((7.25, 12, 7.75), (8.75, 13.5, 8.25), bronze(3), name="ring")
     t.box((7.75, 10.5, 7.85), (8.25, 12, 8.15), bronze(2), faces=("north", "south", "east", "west"), name="chain")
     t.box((7.25, 9.25, 7.25), (8.75, 10.5, 8.75), bronze(3), name="crown")
@@ -572,7 +593,7 @@ def brass_spyglass():
 def survey_rod():
     """ibra (company surveyor): a banded survey rod (red and linen every 4 texels), bronze sight vane on top,
     iron spike foot."""
-    t = Tool("survey_rod", "banded survey rod, bronze sight vane, iron spike", hold=(8, 0, 8), world=86)
+    t = Tool("survey_rod", "banded survey rod, bronze sight vane, iron spike", hold=(8, 0, 8), world=86, lean=10)
 
     def bands(face, x, y, w, h):
         if face in ("up", "down"):
@@ -590,8 +611,7 @@ def fishing_rod():
     """esa (angler): a bamboo rod with a cork grip and a bronze reel, the line hanging plumb from the tip to a
     red-and-white float. Held out forward (world 50 deg); the line is a stepped run of small boxes along the world
     vertical (no element rotation needed)."""
-    w = 50.0
-    t = Tool("fishing_rod", "bamboo rod, cork grip, bronze reel, line and float", hold=(8, -1, 8), world=w)
+    t = Tool("fishing_rod", "bamboo rod, cork grip, bronze reel, line and float", hold=(8, -1, 8), world=50, lean=14)
 
     def rod(face, x, y, ww, h):
         if face in ("up", "down"):
@@ -604,17 +624,17 @@ def fishing_rod():
     t.box((7, -4, 7), (9, 3, 9), cork, name="grip")
     t.box((9, 0.5, 7.25), (10, 3, 8.75), bronze(2), name="reel")
     t.box((7.25, 29.5, 7.25), (8.75, 30.25, 8.75), bronze(3), name="tip")
-    # world-down direction in model (y, z): -(sin w, cos w)
-    dy, dz = -math.sin(math.radians(w)), -math.cos(math.radians(w))
-    y, z = 29.5, 8.0
+    # the line: a stepped run of thin boxes along world down (with the lean it has an X part too)
+    dx, dy, dz = t.world_down()
+    x, y, z = 8.0, 29.5, 8.0
     step = 1.25
     for i in range(9):
-        ny, nz = y + dy * step, z + dz * step
-        t.box((7.8, min(y, ny), min(z, nz) - 0.2), (8.2, max(y, ny), max(z, nz) + 0.2), solid("dye_linen.3"),
-              name=f"line{i}")
-        y, z = ny, nz
-    t.box((7.25, y - 1.5, z - 0.75), (8.75, y, z + 0.75), rows((0, 1, "dye_linen.3"), default=solid("hp.2"),
-                                                               caps=lambda f, *a: "dye_linen.3" if f == "up" else "hp.1"),
+        nx, ny, nz = x + dx * step, y + dy * step, z + dz * step
+        t.box((min(x, nx) - 0.2, min(y, ny), min(z, nz) - 0.2), (max(x, nx) + 0.2, max(y, ny), max(z, nz) + 0.2),
+              solid("dye_linen.3"), name=f"line{i}")
+        x, y, z = nx, ny, nz
+    t.box((x - 0.75, y - 1.5, z - 0.75), (x + 0.75, y, z + 0.75),
+          rows((0, 1, "dye_linen.3"), default=solid("hp.2"), caps=lambda f, *a: "dye_linen.3" if f == "up" else "hp.1"),
           name="float")
     return t
 
@@ -635,7 +655,7 @@ def reins_coil():
 
 def shepherd_crook():
     """popo (shepherd child): a wooden crook with the hook turned outward (a J from the front) and a moss ribbon."""
-    t = Tool("shepherd_crook", "wooden shepherd's crook, moss ribbon", hold=(8, 0, 8), world=82)
+    t = Tool("shepherd_crook", "wooden shepherd's crook, moss ribbon", hold=(8, 0, 8), world=82, lean=8)
     t.box((7.25, -11, 7.25), (8.75, 25, 8.75), wood(2), name="shaft")
     t.box((7.25, 25, 7.25), (13, 26.5, 8.75), wood(3), name="hook_top")
     t.box((11.5, 21.5, 7.25), (13, 25, 8.75), wood(2), name="hook_tip")
@@ -754,7 +774,7 @@ def herb_bundle():
 def miner_pick():
     """gren (old miner): a worn pick - one point turned outward (a T from the front), short hammer back, bronze
     collar, a chip of cyan crystal stuck in the head."""
-    t = Tool("miner_pick", "worn miner's pick, outward point, cyan chip", hold=(8, 0, 8), world=80)
+    t = Tool("miner_pick", "worn miner's pick, outward point, cyan chip", hold=(8, 0, 8), world=80, lean=8)
     t.box((7.25, -4, 7.25), (8.75, 12, 8.75), wood(2), name="haft")
     t.box((6.75, 11, 6.75), (9.25, 13.25, 9.25), bronze(1), name="collar")
 
@@ -821,7 +841,10 @@ def reed_pipes():
 def smith_hammer():
     """orban (blacksmith): a forging hammer - steel head across (face outward, peen inward: a T from the front),
     ash haft with a leather grip, soot on the head. The bellhammer weapon it replaces read as a bell."""
-    t = Tool("smith_hammer", "forging hammer, steel head across, leather grip", hold=(8, -1.5, 8), world=72)
+    # Held out forward-up (world 35) at the grip: standing up from the fist (world 72) the head sat beside the face
+    # (fix1 g2/04).
+    t = Tool("smith_hammer", "forging hammer, steel head across, leather grip", hold=(8, -1.5, 8), world=35,
+             scale=0.85)
     t.box((7.25, -4, 7.25), (8.75, 10, 8.75), wood(2), name="haft")
     t.box((7, -4, 7), (9, 1, 9), leather(1), name="grip")
 
@@ -845,7 +868,10 @@ def sheathed_sword():
     """garon (arms dealer): a one-handed sword in its scabbard, held by the scabbard to show the customer - gold
     cross guard (a cross from the front), wrapped grip, bronze fittings. Not wielded, so no edge-forward pose; the
     bare greatsword it replaces read as a thin grey line at 3 blocks (the blade is edge-on)."""
-    t = Tool("sheathed_sword", "sword in leather scabbard, gold guard, bronze fittings", hold=(8, 3, 8), world=74)
+    # Carried by the grip, scabbard trailing down and back past the leg: held by the scabbard (world 74) the hilt
+    # crossed the face (fix1 g2/03).
+    t = Tool("sheathed_sword", "sword in leather scabbard, gold guard, bronze fittings", hold=(8, 11.75, 8), world=58,
+             scale=0.8)
 
     def scab(face, x, y, w, h):
         if face in ("up", "down"):

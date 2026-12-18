@@ -200,7 +200,8 @@ class Session:
             render_distance=int(c.get("render_distance", 4)), max_fps=int(c.get("max_fps", 30)),
             join=c.get("join", "localhost:25565"), install_pack=install, pack_path=pack,
             display=int(a.display), game_dir=Path(c.get("game_dir", launch.MC_DIR / "qa-game")),
-            lang=c.get("lang", "en_us"), extra_options=c.get("options", {}))
+            lang=c.get("lang", "en_us"), extra_options=c.get("options", {}),
+            memory_mb=int(c.get("memory_mb", 2048)))  # client heap; lower it when the box is short of memory
 
     def acquire_lock(self, timeout: float):
         self.lock_fd = open(LOCK_PATH, "a")

@@ -8,6 +8,7 @@ import gg.resona.zone.worldgen.BlockSpec;
 import gg.resona.zone.worldgen.Dir;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -173,6 +174,41 @@ public final class Frost {
         if (m.endsWith("_SLAB")) return "top".equals(b.prop("type")) || "double".equals(b.prop("type"));
         if (m.endsWith("_STAIRS")) return "top".equals(b.prop("half"));
         return b.isFullSolid();
+    }
+
+    /**
+     * Final pass for a frozen plan: every snow layer or plain ice cell that a light in the plan would melt (block
+     * light above 11 there) becomes air (snow) or packed ice (ice). Call last, after drifts and trodden snow.
+     */
+    public static int thaw(BlockPlan plan) {
+        List<int[]> lights = new ArrayList<>();
+        for (Map.Entry<Long, BlockSpec> e : plan.cells().entrySet()) {
+            int l = light(e.getValue());
+            if (l > 11) lights.add(new int[]{BlockPlan.keyX(e.getKey()), BlockPlan.keyY(e.getKey()), BlockPlan.keyZ(e.getKey()), l});
+        }
+        if (lights.isEmpty()) return 0;
+        Map<Long, List<int[]>> grid = new HashMap<>();
+        for (int[] l : lights) grid.computeIfAbsent(cell(l[0] >> 3, l[2] >> 3), k -> new ArrayList<>()).add(l);
+        List<long[]> hits = new ArrayList<>();
+        for (Map.Entry<Long, BlockSpec> e : plan.cells().entrySet()) {
+            String m = e.getValue().material();
+            if (!m.equals("SNOW") && !m.equals("ICE")) continue;
+            int x = BlockPlan.keyX(e.getKey()), y = BlockPlan.keyY(e.getKey()), z = BlockPlan.keyZ(e.getKey());
+            boolean melt = false;
+            for (int gx = (x >> 3) - 1; gx <= (x >> 3) + 1 && !melt; gx++) {
+                for (int gz = (z >> 3) - 1; gz <= (z >> 3) + 1 && !melt; gz++) {
+                    for (int[] l : grid.getOrDefault(cell(gx, gz), List.of())) {
+                        if (l[3] - (Math.abs(l[0] - x) + Math.abs(l[1] - y) + Math.abs(l[2] - z)) > 11) {
+                            melt = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (melt) hits.add(new long[]{x, y, z, m.equals("ICE") ? 1 : 0});
+        }
+        for (long[] h : hits) plan.set((int) h[0], (int) h[1], (int) h[2], h[3] == 1 ? BlockSpec.of("PACKED_ICE") : BlockSpec.AIR);
+        return hits.size();
     }
 
     /** Block light emitted by a spec (0 when none), for the light rule. */
