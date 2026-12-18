@@ -65,7 +65,8 @@ public final class FxParser {
         }
         Fx.Shape shape = ctx.enumValue(s, "shape", Fx.Shape.class, Fx.Shape.POINT);
         Fx.At at = ctx.enumValue(s, "at", Fx.At.class, Fx.At.ORIGIN);
-        double radius = nonNegative(ctx, s, "radius", 1.0, 32);
+        // a line's radius draws it as two rails that far to each side (FxPlayer); unset, it is one centre line
+        double radius = nonNegative(ctx, s, "radius", shape == Fx.Shape.LINE ? 0.0 : 1.0, 32);
         double angle = nonNegative(ctx, s, "angle", 90, 360);
         double length = nonNegative(ctx, s, "length", 4, 48);
         double height = nonNegative(ctx, s, "height", 2, 16);

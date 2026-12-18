@@ -6,7 +6,7 @@ public final class Fx {
     }
 
     /** Particle shapes drawn by {@link Particles}. */
-    /** {@code LINK}: a line from the caster (feet plus {@code y}) to the primary target's centre, whatever the distance. */
+    /** {@code LINK}: a line from the caster's right hand (feet plus {@code y}, 0.35 to the right) to the primary target's centre. */
     public enum Shape { POINT, BURST, RING, ARC, LINE, SPIRAL, SPHERE, LINK }
 
     /** Where an effect is drawn relative to the action context. */

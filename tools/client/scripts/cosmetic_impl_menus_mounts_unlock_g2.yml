@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: CosQA80839
+  username: CosQA17428
   join: localhost:25583
 server:
   op: true
@@ -167,6 +167,7 @@ steps:
 - wait: 1
 - server:
   - rpgcosmetic grant {player} mount all
+  - execute as {player} at @s run rpgmob killall 80
 - wait: 1
 - chat: /mount
 - wait: 2
@@ -329,21 +330,37 @@ steps:
 - key: F5
 - server:
   - damage {player} 2 minecraft:mob_attack
-- wait: 1.2
-- wait: 0.4
-- screenshot: mount_hit_dismount
-- key: t
-- wait: 0.8
-- screenshot: mount_hit_chat
-- key: Escape
 - wait: 0.5
+- key: F5
+- wait: 0.8
+- screenshot: mount_hit_dismount
+- key: F5
+- key: F5
 - chat: /mount reed_ram
-- wait: 1
+- wait: 0.5
 - key: t
 - wait: 0.8
 - screenshot: mount_cooldown_chat
 - key: Escape
 - wait: 0.5
+- wait: 4.5
+- chat: /mount reed_ram
+- wait: 2.5
+- key: e
+- wait: 1.5
+- move:
+  - 8
+  - 8
+- wait: 0.5
+- screenshot: mount_e_key_screen
+- key: Escape
+- wait: 0.8
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1
+- wait: 0.4
+- screenshot: mount_sneak_off
 - server:
   - rpgcosmetic revoke {player} pet glass_gecko
   - rpgitem give {player} pet_glass_gecko 1
@@ -357,8 +374,6 @@ steps:
 - screenshot: unlock_item_inv
 - key: Escape
 - wait: 0.8
-- server:
-  - item replace entity {player} hotbar.1 from entity {player} hotbar.4
 - key: '2'
 - wait: 0.6
 - click: right

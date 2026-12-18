@@ -55,8 +55,6 @@ from .draw import Canvas, bevel_tones  # noqa: E402
 
 SIZE = 48
 K = 4                         # supersampling factor
-X0 = 2                        # head side left edge (portrait pixels): the face gets 5 px of looking room
-FRONT, SIDE, ROW = 3, 2, 3    # px per texel: head/body front, side (depth), rows
 BG_SPLIT = 26                 # first row of the darker backdrop tone
 DECL = "glyphs/portraits.yml"
 ASCENT = -10                  # top at GUI y 23 (DialogueScreen, Art.PORTRAIT_INNER_X = -56)
@@ -88,9 +86,40 @@ ICON_KIND = {"merchant": "merchant", "market": "merchant", "blacksmith": "mercha
 LAYER_NONE, LAYER_BASE_HEAD, LAYER_OUTER_HEAD, LAYER_BODY, LAYER_ARMOR, LAYER_ITEM = 0, 1, 2, 3, 4, 5
 FACE_FRONT, FACE_SIDE, FACE_TOP = 0, 1, 2
 TOP_LIGHT = True
-HAT_SHIFT = 2                 # a head item lowers the figure by at most this much (the crown may leave the frame)
-PITCH = 1                     # px of screen rise per texel of depth (0 = level camera, no top faces)
-Y0 = 3 + 8 * PITCH            # head front top edge for a bare head (the head's top face rises 8 * PITCH above it)
+
+
+class Cam:
+    """The portrait camera: px per texel on the head/body front (columns, rows) and per texel of depth (side
+    columns, PITCH = screen rise), and where the head's front top-left corner lands (x0 + 8 * side, y0).
+
+    The default frames a head-and-shoulders close-up: the face (the focal plane) is 32x32, 4 px per texel, so an
+    expression change of one texel is a 4x4 block and the eyes sit on rows 21-24 of 48 (a little above the middle).
+    The camera is nearly frontal (side 1 px per texel of depth, 8 px of the wearer's right side visible) and looks
+    down a little (PITCH 0.5: the head's top plane is 4 px, it no longer eats a third of the frame). The figure
+    looks right, towards the dialogue text, with 5 px of looking room. A big head item (a full helmet) gets a
+    smaller camera so its silhouette and the shoulders sit inside the frame (``framing``)."""
+
+    def __init__(self, front=4, side=1, row=4, pitch=0.5, x0=2, y0=5):
+        self.front, self.side, self.row, self.pitch, self.x0, self.y0 = front, side, row, pitch, x0, y0
+
+    def shifted(self, dx=0, dy=0):
+        return Cam(self.front, self.side, self.row, self.pitch, self.x0 + dx, self.y0 + dy)
+
+    @property
+    def fx(self):
+        """x of the head front's left edge (texel column 0 of the face)."""
+        return self.x0 + 8 * self.side
+
+    @property
+    def fy(self):
+        """y of the head front's top edge (texel row 0 of the face)."""
+        return self.y0
+
+
+CAM = Cam()
+# head-item framings (docs/modules/npc_presentation.md §6.1): a helmet that is wider and taller than the head
+# would fill the frame at the face scale and lose the outline, the backdrop and the shoulders
+CAM_HELMET = Cam(front=3, side=1, row=3, pitch=0.5, x0=7, y0=9)
 
 
 # ============================================================================================ palette helpers
@@ -367,21 +396,21 @@ class Sources:
 
 # ============================================================================================ projection
 
-def proj(l, t, d, x0=X0, y0=Y0):
+def proj(l, t, d, cam):
     """Portrait pixel of a point in head texel space: l = 0..8 from the wearer's right edge of the head,
-    t = rows down from the head top, d = depth behind the head front. A parallel projection: front rows 3 px,
-    front columns 3 px, depth 2 px left and PITCH px up (the 2:1 pixel slope)."""
-    return x0 + 16 + FRONT * l - SIDE * d, y0 + ROW * t - PITCH * d
+    t = rows down from the head top, d = depth behind the head front. A parallel projection: front columns
+    ``cam.front`` px, rows ``cam.row`` px, depth ``cam.side`` px left and ``cam.pitch`` px up."""
+    return cam.fx + cam.front * l - cam.side * d, cam.y0 + cam.row * t - cam.pitch * d
 
 
-def depth(l, t, d):
-    # the view direction (2, PITCH, 3) is the null space of the projection: larger = farther
-    return SIDE * l + PITCH * t + FRONT * d
+def depth(l, t, d, cam):
+    # the view direction (side, pitch, front) is the null space of the projection: larger = farther
+    return cam.side * l + cam.pitch * t + cam.front * d
 
 
 class Raster:
-    def __init__(self, x0, y0):
-        self.x0, self.y0 = x0, y0
+    def __init__(self, cam):
+        self.cam = cam
         W = H = SIZE * K
         self.rgb = np.zeros((H, W, 3), dtype=np.uint8)
         self.z = np.full((H, W), np.inf)
@@ -396,9 +425,9 @@ class Raster:
         rows, cols = tex.shape[:2]
         if rows == 0 or cols == 0 or not tex[..., 3].any():
             return
-        p0 = np.array(proj(*o, self.x0, self.y0))
-        pu = np.array(proj(*(np.add(o, du)), self.x0, self.y0)) - p0
-        pv = np.array(proj(*(np.add(o, dv)), self.x0, self.y0)) - p0
+        p0 = np.array(proj(*o, self.cam))
+        pu = np.array(proj(*(np.add(o, du)), self.cam)) - p0
+        pv = np.array(proj(*(np.add(o, dv)), self.cam)) - p0
         det = pu[0] * pv[1] - pu[1] * pv[0]
         if abs(det) < 1e-9:
             return
@@ -418,9 +447,9 @@ class Raster:
         bi = np.clip(np.floor(b).astype(int), 0, rows - 1)
         texel = tex[bi, ai]
         inside &= texel[..., 3] >= 128
-        z0 = depth(*o)
-        zu = depth(*du)
-        zv = depth(*dv)
+        z0 = depth(*o, self.cam)
+        zu = depth(*du, self.cam)
+        zv = depth(*dv, self.cam)
         z = z0 + a * zu + b * zv - bias
         sub = self.z[j0:j1, i0:i1]
         win = inside & (z < sub)
@@ -480,7 +509,7 @@ def box_faces(r: Raster, tex: np.ndarray, uv, dims, mn, layer, bias):
     r.quad((l0, t0, d0), (1, 0, 0), (0, 1, 0), front, layer, FACE_FRONT, bias)
     side = tex[v + dd:v + dd + h, u:u + dd]
     r.quad((l0, t0, d0 + dd), (0, 0, -1), (0, 1, 0), side, layer, FACE_SIDE, bias)
-    if PITCH:
+    if r.cam.pitch:
         top = tex[v:v + dd, u + dd:u + dd + w]
         r.quad((l0, t0, d0 + dd), (1, 0, 0), (0, 0, -1), top, layer, FACE_TOP, bias)
 
@@ -512,7 +541,7 @@ def item_faces(r: Raster, model, texs):
     for el in model.get("elements", []):
         f, t = el["from"], el["to"]
         for name, fd in (el.get("faces") or {}).items():
-            if name not in _MC_FACE or (name == "up" and not PITCH):
+            if name not in _MC_FACE or (name == "up" and not r.cam.pitch):
                 continue
             img = texs.get(str(fd.get("texture", "#0")).lstrip("#"))
             if img is None:

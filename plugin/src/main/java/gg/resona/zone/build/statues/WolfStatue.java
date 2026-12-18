@@ -14,6 +14,7 @@ import gg.resona.zone.build.sculpt.Sdfs;
 import gg.resona.zone.build.sculpt.Skin;
 import gg.resona.zone.build.sculpt.Voxelizer;
 import gg.resona.zone.worldgen.BlockPlan;
+import gg.resona.zone.terrain.TerrainModel;
 import gg.resona.zone.worldgen.BlockSpec;
 
 import java.util.ArrayList;
@@ -38,7 +39,7 @@ public final class WolfStatue implements SitePlanner {
 
     public static final String SITE = "last_howl";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     /** Tiers {radius, top above the crag top}. */
     static final double[][] TIERS = {{12, 5}, {9, 9}, {7, 12}};
@@ -338,7 +339,9 @@ public final class WolfStatue implements SitePlanner {
     }
 
     private static void corridor(BlockPlan plan, Ground g, String name, double x, double z, double[] t) {
-        double y = Math.max(g.top((int) Math.floor(x), (int) Math.floor(z)), g.water((int) Math.floor(x), (int) Math.floor(z)) - 1) + 1;
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z), w = g.water(bx, bz);
+        // NONE is Integer.MIN_VALUE: never subtract from it (view1 once came out at y = MIN_VALUE)
+        double y = (w == TerrainModel.NONE ? g.top(bx, bz) : Math.max(g.top(bx, bz), w - 1)) + 1;
         look(plan, name, new double[]{x + 0.5, y, z + 0.5}, t);
     }
 

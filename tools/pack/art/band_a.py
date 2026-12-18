@@ -684,33 +684,43 @@ def sword_shield_deep():
         q = k / peak if k < peak else 1 - (k - peak) / (1 - peak)
         return 4.75 * math.sin(math.pi / 2 * max(0.0, q)) ** 0.8
 
+    # r12 (vanguard critic r2: in daylight the ink-black scales read as a pinecone, the eye only at night): the
+    # scales are void steel in violet, lit on their upper lip, so the shield is purple at any light; a raised
+    # violet ridge runs down the long axis and frames the eye, which is twice the size, bright-irised on a dark
+    # almond so it reads in daylight and glows at night.
     def face(t, v, u, hw):
         row = int((top - t.y) // 1.5)
         k = ((t.z - cz) + (0.75 if row % 2 else 0)) % 1.5
         if k < 0.5:
             return "ink.1"                                 # scale seams
-        return "ink.4" if (top - t.y) % 1.5 < 0.5 else "ink.3"
+        return "vio.2" if (top - t.y) % 1.5 < 0.5 else "vio.1"
 
     def back(t, v, u, hw):
-        return "ink.3" if int(t.z * 2) % 4 else "vio.0"
-    shield(m, cz, top, H, almond, face, back=back, rim=("vio.2", "vio.1"))
-    ey, ez = 2.6, cz + 0.6
+        return "vio.1" if int(t.z * 2) % 4 else "ink.3"
+    shield(m, cz, top, H, almond, face, back=back, rim=("vio.3", "vio.2"))
+    ey, ez = 2.9, cz
 
     def eye(t):
         if t.d != "east":
-            return "vio.1"
+            return "ink.1"
         uu = (t.c + 0.5) / t.w * 2 - 1
         vv = (t.r + 0.5) / t.h * 2 - 1
-        e = uu * uu + (vv * 1.3) ** 2
+        e = abs(uu) ** 1.6 + abs(vv * 1.1) ** 1.6
         if e > 1.0:
             return None
-        if e > 0.7:
-            return "ink.0" if vv < 0 else "vio.1"
-        if abs(uu) < 0.14:
-            return "ink.0"
-        return "vio.4" if uu * uu + vv * vv < 0.3 else "vio.3"
-    m.add((SX + 1.0, ey - 1.3, ez - 2.2), (SX + 1.3, ey + 1.3, ez + 2.2), eye, emission=11, name="eye")
-    m.add((SX + 1.0, ey + 1.2, ez - 1.8), (SX + 1.5, ey + 1.6, ez + 1.8), metal(VSTEEL, 3), name="lid")
+        ir = (uu / 0.55) ** 2 + (vv / 0.9) ** 2           # round iris (the eye is wider than tall)
+        if ir >= 1.0:
+            return "ink.0"                                 # dark almond around the iris
+        if t.c == t.w // 2 and abs(vv) < 0.7:
+            return "ink.0"                                 # slit pupil, one texel wide
+        if t.c == t.w // 2 - 2 and t.r == t.h // 2 - 2:
+            return "vio.5"                                 # catch light
+        return "vio.3" if ir > 0.6 else "vio.4"
+    m.add((SX + 1.0, ey - 1.9, ez - 3.1), (SX + 1.35, ey + 1.9, ez + 3.1), eye, emission=13, name="eye")
+    m.add((SX + 1.0, ey + 1.75, ez - 2.6), (SX + 1.55, ey + 2.25, ez + 2.6), metal(VSTEEL, 3), name="lid")
+    ridge = by_face(flat("vio.3"), up=flat("vio.4"), down=flat("vio.2"))
+    m.add((SX + 1.0, ey + 2.25, cz - 0.4), (SX + 1.5, top - 0.75, cz + 0.4), ridge, name="ridge_up")
+    m.add((SX + 1.0, top - H + 1.0, cz - 0.4), (SX + 1.5, ey - 1.9, cz + 0.4), ridge, name="ridge_low")
     straps(m, cz, (1.0, -3.5), ramp=VLEATHER, buckle=["ink.1", "vio.0", "steel.0", "steel.1"])
 
     def core(t):

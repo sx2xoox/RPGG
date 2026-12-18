@@ -396,7 +396,7 @@ public final class SkillParser implements ContentParser<SkillDef> {
                         (float) FxParser.nonNegative(ctx, a, "end_scale", d.scale(), 12),
                         ctx.number(a, "rise", 0), (float) ctx.number(a, "spin", 0),
                         FxParser.intIn(ctx, a, "count", 1, 1, 12),
-                        FxParser.nonNegative(ctx, a, "radius", 0, 12));
+                        FxParser.nonNegative(ctx, a, "radius", 0, 12), ctx.number(a, "side", 0));
             }
             case "sound" -> {
                 Fx.Sound snd = fx.sound(ctx, a);

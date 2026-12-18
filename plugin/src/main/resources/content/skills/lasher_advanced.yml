@@ -373,6 +373,7 @@ first_crack:
     - type: show
       at: caster
       display: {model: fx/ult/great_whip, material: lead, scale: 1.8, height: 2.6}   # 4.5배까지 키우면 앞 3인칭 카메라를 덮었다
+      side: 0.9                                      # 오른손 쪽. 가운데 두면 1인칭 시선 한가운데를 기둥처럼 막았다
       ticks: 24
       end_scale: 2.6
       rise: -0.8                                     # 앞으로 뻗으며 내리친다(돌리면 줄과 어긋난다)
@@ -388,9 +389,9 @@ first_crack:
       hit: {particle: dust, color: lightning, count: 16}
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: shock, duration: 5, stacks: 2}
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: bind, duration: 1.5}
-    # 땅에 남는 금: 흰 심(holy) 위에 호박 테. 폭 1.2칸 남짓으로 흩어 깐다. 한 줄로 곧게 깔면 3인칭 뒤 카메라에서
-    # 시전자 몸에 가려 보이지 않았다. 섬광(flash)은 화면을 하얗게 덮어 흰 불티(end_rod)로 바꿨다.
-    - {type: particles, particle: dust, color: legendary, size: 2.0, shape: line, length: 16, points: 48, count: 2, spread: 0.55, y: 0.15}
+    # 땅에 남는 금: 가운데 흰 심(holy), 맞는 폭(3칸) 양 끝에 호박 테 두 줄(radius = 옆으로 1.4칸). 가운데 한 줄만
+    # 깔면 3인칭 뒤 카메라에서 시전자 몸에 가려 보이지 않았다. 섬광(flash)은 화면을 하얗게 덮어 흰 불티(end_rod)로 바꿨다.
+    - {type: particles, particle: dust, color: legendary, size: 2.0, shape: line, radius: 1.4, length: 16, points: 48, spread: 0.12, y: 0.15}
     - {type: particles, particle: dust, color: holy, size: 1.3, shape: line, length: 16, points: 48, spread: 0.3, y: 0.2}
     - {type: particles, particle: end_rod, shape: line, length: 16, points: 20, spread: 0.4, speed: 0.02, y: 0.6}
     - {type: particles, particle: electric_spark, shape: line, length: 16, points: 40, spread: 0.6, y: 1.0}
@@ -406,7 +407,7 @@ first_crack:
           element: lightning
           hit: {particle: sweep_attack, count: 2}
         - {type: remove_status, area: {shape: line, length: 16, width: 3, max: 12}, who: enemies, effect: bind}
-        - {type: particles, particle: dust, color: lightning, size: 1.4, shape: line, length: 16, points: 32, y: 1.2}
+        - {type: particles, particle: dust, color: lightning, size: 1.4, shape: line, radius: 1.4, length: 16, points: 32, y: 0.8}
         - {type: sound, sound: block.bell.resonate, volume: 0.8, pitch: 1.8}
   by_weapon:
     chain_sickle:

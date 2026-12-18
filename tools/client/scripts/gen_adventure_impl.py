@@ -109,7 +109,7 @@ def events():
           face(NEAR_DISPLAY), {"wait": 1}, *shot("caravan_cart"), {"wait": 8},
           near(NEAR_DISPLAY, 4, 4, 0.8), {"wait": 1.2}, *shot("caravan_moving"), {"wait": 8},
           near(NEAR_DISPLAY, -5, 3, 0.8), {"wait": 1.2}, *shot("caravan_side"),
-          {"chat": "/모험"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "caravan_journal_running"},
+          {"chat": "/adventure"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": "caravan_journal_running"},
           {"move": [568, 190]}, {"wait": 1}, {"screenshot": "caravan_journal_tooltip"}, {"key": "Escape"}, {"wait": 1},
           {"chat": "/rpgadv event win last"}, {"wait": 2}, *chat_shot("caravan_reward_chat"),
           {"server": [me("rpgmob killall 40")]}]
@@ -253,7 +253,7 @@ def variants():
 
 
 def journal(tag):
-    s = [{"chat": "/모험"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": f"journal_{tag}_events"}]
+    s = [{"chat": "/adventure"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.5}, {"screenshot": f"journal_{tag}_events"}]
     for slot, name in [(9, "treasure"), (18, "puzzles"), (27, "variants")]:
         x, y = 496 + 36 * (slot % 9), 190 + 36 * (slot // 9)
         s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 1.8}, {"move": [8, 8]}, {"wait": 0.5},
@@ -280,7 +280,7 @@ def build(name, part, join):
     if part in ("all", "journal", "events", "puzzles", "variants", "treasure"):
         steps += journal("after")
     steps += [{"server": ["gamerule spawn_mobs true", "gamerule advance_time true", "rpgadv event clear"]}]
-    client = {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 5, "lang": "ko_kr", "memory_mb": 1600,
+    client = {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 5, "lang": "ko_kr", "memory_mb": 1400,
               "username": f"AdvQA{random.randint(10000, 99999)}"}
     if join:
         client["join"] = join

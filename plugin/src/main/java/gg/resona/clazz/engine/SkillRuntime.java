@@ -148,6 +148,8 @@ public final class SkillRuntime {
         Location base = FxPlayer.anchor(s.at(), ctx);
         if (base.getWorld() == null) return;
         Vector facing = Geometry.flatten(ctx.direction());
+        // side: to the caster's right (negative: left), so a big prop at the caster clears the first-person view
+        if (s.side() != 0) base = base.clone().add(-facing.getZ() * s.side(), 0, facing.getX() * s.side());
         for (int i = 0; i < s.count() && shows.size() < MAX_SHOWS; i++) {
             Location at = base.clone();
             if (s.count() > 1 && s.radius() > 0) {

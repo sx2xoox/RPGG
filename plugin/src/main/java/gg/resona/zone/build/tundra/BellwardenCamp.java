@@ -57,7 +57,7 @@ public final class BellwardenCamp implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -94,6 +94,7 @@ public final class BellwardenCamp implements SitePlanner {
         plan.anchor(new BlockPlan.Anchor("bell", 654.5, g.top(654, -1970) + 1, -1969.5, -90, -30));
         bare.add(new int[]{654, -1975, 663, -1966});
         tents(plan, g, salt + 80);
+        quarter(plan, g, salt + 85);
         defences(plan, g, salt + 90);
         lamps(plan, g, salt + 100);
         drifts(plan, g, salt + 110);
@@ -421,6 +422,145 @@ public final class BellwardenCamp implements SitePlanner {
         Props.firewood(plan, 640, g.top(640, -2016) + 1, -2016, Dir.EAST, 4, salt + 306);
         bare.add(new int[]{585, -1970, 593, -1962});
         bare.add(new int[]{590, -2012, 598, -2004});
+    }
+
+    // ------------------------------------------------------------------ the working quarter
+
+    /**
+     * What fills the parade ground between the square, the keep and the yard: trodden lanes between them, the farrier's
+     * lean-to (anvil, grindstone, a lava-glow forge pot), the supply dump under a canvas fly, the sled-dog kennels with
+     * their pen and hay, the open sled shed along the south palisade, and crates stacked against the wall.
+     */
+    private void quarter(BlockPlan plan, Ground g, long salt) {
+        double[][] lanes = {
+                {598.5, -1943.5, 589.5, -1958.5, 582.5, -1965.5},
+                {644.5, -1931.5, 646.5, -1946.5, 643.5, -1962.5, 640.5, -1979.5},
+                {643.5, -1962.5, 654.5, -1969.5},
+                {606.5, -1946.5, 612.5, -1961.5, 619.5, -1975.5}};
+        for (int i = 0; i < lanes.length; i++) Paths.lay(plan, g, lanes[i], 2.3, Frost.LANE, salt + i);
+        smithy(plan, g, 618, -1987, salt + 10);
+        dump(plan, g, 617, -1974, salt + 20);
+        kennels(plan, g, 645, -1958, salt + 30);
+        shed(plan, g, 598, -1931, salt + 40);
+        int[][] stacks = {{566, -1940}, {660, -1951}, {630, -1916}, {580, -1921}, {650, -2004}, {578, -2003}};
+        for (int i = 0; i < stacks.length; i++) {
+            int x = stacks[i][0], z = stacks[i][1];
+            Props.stack(plan, x, g.top(x, z) + 1, z, i % 2 == 0 ? Dir.SOUTH : Dir.EAST, salt + 50 + i);
+            Props.firewood(plan, x + 2, g.top(x + 2, z + 2) + 1, z + 2, i % 2 == 0 ? Dir.EAST : Dir.SOUTH, 3, salt + 60 + i);
+        }
+    }
+
+    /** The farrier's lean-to: a deepslate back wall, a sloped plank roof on posts, anvil, grindstone, forge pot. */
+    private void smithy(BlockPlan plan, Ground g, int x0, int z0, long salt) {
+        int G = TundraKit.median(g, x0, z0, x0 + 6, z0 + 4);
+        footing(plan, g, x0, z0, 7, 5, G + 1);
+        for (int x = x0; x <= x0 + 6; x++) {
+            for (int z = z0; z <= z0 + 4; z++) plan.set(x, G, z, BlockSpec.of(Rand.patch(salt, x, z, 2) > 0 ? "COBBLED_DEEPSLATE" : "GRAVEL"));
+            for (int y = G + 1; y <= G + 3; y++) plan.set(x, y, z0, BlockSpec.of(y == G + 3 ? "TUFF_BRICKS" : Rand.u(salt + 1, x, y) < 0.7 ? "COBBLED_DEEPSLATE" : "TUFF"));
+            plan.set(x, G + 4, z0, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
+            plan.set(x, G + 4, z0 + 1, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
+            plan.set(x, G + 3, z0 + 2, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
+            plan.set(x, G + 3, z0 + 3, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
+            plan.set(x, G + 2, z0 + 4, BlockSpec.of("SPRUCE_SLAB", "type=top"));
+        }
+        for (int x : new int[]{x0, x0 + 6}) {
+            plan.set(x, G + 1, z0 + 4, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            plan.set(x, G + 1, z0 + 2, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            plan.set(x, G + 2, z0 + 2, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+        }
+        plan.set(x0 + 1, G + 1, z0 + 1, BlockSpec.of("LAVA_CAULDRON"));
+        plan.set(x0 + 1, G + 2, z0 + 1, BlockSpec.of("IRON_BARS"));
+        plan.set(x0 + 2, G + 1, z0 + 1, BlockSpec.of("WATER_CAULDRON", "level=2"));
+        plan.set(x0 + 3, G + 1, z0 + 2, BlockSpec.of("ANVIL", "facing=east"));
+        plan.set(x0 + 4, G + 1, z0 + 1, BlockSpec.of("SMITHING_TABLE"));
+        plan.set(x0 + 5, G + 1, z0 + 1, BlockSpec.of("GRINDSTONE", "face=floor,facing=south"));
+        plan.set(x0 + 5, G + 1, z0 + 3, BlockSpec.of("BARREL", "facing=up,open=true"));
+        plan.set(x0 + 2, G + 3, z0 + 1, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(x0 + 4, G + 3, z0 + 1, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(x0 + 4, G + 2, z0 + 1, BlockSpec.of("LANTERN", "hanging=true"));
+        bare.add(new int[]{x0 - 1, z0 - 1, x0 + 7, z0 + 6});
+        plan.anchor(new BlockPlan.Anchor("farrier", x0 + 3.5, G + 1, z0 + 3.5, 0, 0));
+    }
+
+    /** Supply dump: crates and barrels under a grey canvas fly on poles. */
+    private void dump(BlockPlan plan, Ground g, int x0, int z0, long salt) {
+        int G = TundraKit.median(g, x0, z0, x0 + 8, z0 + 6);
+        for (int x = x0; x <= x0 + 8; x++) {
+            for (int z = z0; z <= z0 + 6; z++) {
+                if (Rand.patch(salt, x, z, 2) > -0.2) plan.set(x, g.top(x, z), z, BlockSpec.of("GRAVEL"));
+            }
+        }
+        for (int x : new int[]{x0 + 1, x0 + 7}) {
+            for (int y = G + 1; y <= G + 3; y++) plan.set(x, y, z0 + 3, BlockSpec.of("SPRUCE_FENCE"));
+        }
+        for (int x = x0; x <= x0 + 8; x++) {
+            plan.set(x, G + 4, z0 + 3, BlockSpec.of("LIGHT_GRAY_WOOL"));
+            plan.set(x, G + 3, z0 + 1, BlockSpec.of("LIGHT_GRAY_CARPET"));
+            plan.set(x, G + 4, z0 + 2, Camp.CANVAS_GREY.stairs(Dir.SOUTH, false));
+            plan.set(x, G + 4, z0 + 4, Camp.CANVAS_GREY.stairs(Dir.NORTH, false));
+            plan.set(x, G + 3, z0 + 5, Camp.CANVAS_GREY.slab(true));
+        }
+        for (int i = 0; i < 3; i++) Props.stack(plan, x0 + 2 + i * 2, G + 1, z0 + 2 + (i % 2) * 2, Dir.EAST, salt + 1 + i);
+        Camp.sled(plan, x0 + 10, g.top(x0 + 10, z0 + 3) + 1, z0 + 3, Dir.SOUTH, 3, W, salt + 9);
+    }
+
+    /** Sled-dog kennels: four plank boxes with slab roofs in a fenced pen, hay and water troughs, a sled. */
+    private void kennels(BlockPlan plan, Ground g, int x0, int z0, long salt) {
+        int G = TundraKit.median(g, x0, z0, x0 + 11, z0 + 8);
+        for (int i = 0; i < 4; i++) {
+            int kx = x0 + 1 + i * 3, kz = z0 + 1;
+            for (int dx = 0; dx <= 1; dx++) {
+                plan.set(kx + dx, G + 1, kz, BlockSpec.of("SPRUCE_PLANKS"));
+                plan.set(kx + dx, G + 2, kz, BlockSpec.of("SPRUCE_PLANKS"));
+                plan.set(kx + dx, G + 1, kz + 1, BlockSpec.of(dx == 0 ? "SPRUCE_PLANKS" : "SPRUCE_TRAPDOOR", dx == 0 ? "" : "facing=east,half=bottom,open=true"));
+                plan.set(kx + dx, G + 2, kz + 1, BlockSpec.of("SPRUCE_PLANKS"));
+                plan.set(kx + dx, G + 3, kz, BlockSpec.of("SPRUCE_SLAB", "type=bottom"));
+                plan.set(kx + dx, G + 3, kz + 1, BlockSpec.of("SPRUCE_SLAB", "type=bottom"));
+                plan.set(kx + dx, G + 1, kz + 2, BlockSpec.of(dx == 0 ? "BROWN_CARPET" : "WHITE_CARPET"));
+            }
+        }
+        // the pen
+        for (int x = x0; x <= x0 + 12; x++) {
+            plan.set(x, G + 1, z0, BlockSpec.of("SPRUCE_FENCE"));
+            if (x != x0 + 6) plan.set(x, G + 1, z0 + 8, BlockSpec.of("SPRUCE_FENCE"));
+            else plan.set(x, G + 1, z0 + 8, BlockSpec.of("SPRUCE_FENCE_GATE", "facing=south,open=false"));
+        }
+        for (int z = z0; z <= z0 + 8; z++) {
+            plan.set(x0, G + 1, z, BlockSpec.of("SPRUCE_FENCE"));
+            plan.set(x0 + 12, G + 1, z, BlockSpec.of("SPRUCE_FENCE"));
+        }
+        plan.set(x0 + 2, G + 1, z0 + 6, BlockSpec.of("HAY_BLOCK", "axis=x"));
+        plan.set(x0 + 3, G + 1, z0 + 6, BlockSpec.of("HAY_BLOCK", "axis=x"));
+        plan.set(x0 + 2, G + 2, z0 + 6, BlockSpec.of("HAY_BLOCK", "axis=x"));
+        plan.set(x0 + 9, G + 1, z0 + 6, BlockSpec.of("COMPOSTER", "level=3"));
+        plan.set(x0 + 10, G + 1, z0 + 6, BlockSpec.of("WATER_CAULDRON", "level=1"));
+        Camp.sled(plan, x0 + 6, G + 1, z0 + 11, Dir.EAST, 1, W, salt + 1);
+        for (int x = x0 + 1; x < x0 + 12; x++) {
+            for (int z = z0 + 3; z < z0 + 8; z++) if (plan.get(x, G + 1, z) == null && Rand.patch(salt + 2, x, z, 1.8) > 0.2) plan.set(x, G, z, BlockSpec.of("COARSE_DIRT"));
+        }
+    }
+
+    /** Open sled shed along the south wall: posts, a snow-laden lean-to roof, two sleds and the harness rack. */
+    private void shed(BlockPlan plan, Ground g, int x0, int z0, long salt) {
+        int G = TundraKit.median(g, x0, z0, x0 + 14, z0 + 5);
+        for (int x = x0; x <= x0 + 14; x++) {
+            if ((x - x0) % 7 == 0) {
+                for (int y = G + 1; y <= G + 3; y++) plan.set(x, y, z0, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+                for (int y = G + 1; y <= G + 4; y++) plan.set(x, y, z0 + 5, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            } else {
+                plan.set(x, G + 1, z0 + 5, BlockSpec.of("SPRUCE_PLANKS"));
+                plan.set(x, G + 2, z0 + 5, BlockSpec.of("SPRUCE_PLANKS"));
+            }
+            for (int z = z0 - 1; z <= z0 + 6; z++) {
+                int y = G + 4 + (z - z0) / 3;
+                plan.set(x, y, z, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
+            }
+        }
+        Frost.fringe(plan, x0, z0 - 1, x0 + 14, z0 - 1, G + 3, 3, salt);
+        Camp.sled(plan, x0 + 3, G + 1, z0 + 2, Dir.EAST, 2, W, salt + 1);
+        Camp.sled(plan, x0 + 9, G + 1, z0 + 3, Dir.EAST, 0, W, salt + 2);
+        for (int x = x0 + 1; x < x0 + 14; x += 2) plan.set(x, G + 3, z0 + 4, BlockSpec.of(x % 4 == 1 ? "TRIPWIRE_HOOK" : "IRON_CHAIN",
+                x % 4 == 1 ? "facing=north,attached=false,powered=false" : "axis=y"));
     }
 
     // ------------------------------------------------------------------ defences

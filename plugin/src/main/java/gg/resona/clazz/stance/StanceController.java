@@ -202,6 +202,7 @@ public final class StanceController implements Listener {
 
     /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */
     private void basicAttack(PlayerSession s, ClassDef c, WeaponFamily f) {
+        engine.state(s).markActivity(); // melee and bolts are stance input too: auto-exit must not fire mid-fight
         if (f.basic() == WeaponFamily.BasicAttack.SWING) engine.swing(s, c, f);
         else engine.bolt(s, c, f);
     }
@@ -231,7 +232,7 @@ public final class StanceController implements Listener {
                     || p.getInventory().getHeldItemSlot() != config.anchorSlot()
                     || (tick % 10 == 0 && classes.heldFamily(s) == null);
             if (!leave && config.autoExitMillis() > 0 && skills.settings(s).autoExitStance && st.cast() == null
-                    && now - st.lastActivity() > config.autoExitMillis()) {
+                    && !s.inCombat() && now - st.lastActivity() > config.autoExitMillis()) {
                 leave = true;
             }
             if (leave) {

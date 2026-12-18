@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: CosQA72351
+  username: CosQA64628
   join: localhost:25583
 server:
   op: true
@@ -60,6 +60,8 @@ steps:
   - spreadplayers 230 40 0 1 false {player}
 - wait: 3
 - wait_world: 150
+- server:
+  - execute as {player} at @s run rpgmob killall 80
 - server:
   - clear {player}
   - rpgitem give {player} light_helmet_fields
@@ -163,6 +165,19 @@ steps:
 - screenshot: exchange_first_tip
 - key: Escape
 - wait: 1
+- look:
+  - 0
+  - 12
+- key: F1
+- key: F5
+- wait: 1.2
+- screenshot: before_back
+- key: F5
+- wait: 1.2
+- screenshot: before_front
+- key: F5
+- key: F1
+- wait: 0.6
 - server:
   - rpgcosmetic grant {player} appearance all
   - rpgcosmetic grant {player} dye all
@@ -272,8 +287,10 @@ steps:
 - wait: 0.4
 - screenshot: inventory_looks
 - move:
-  - 496
-  - 0
+  - 495
+  - 258
+- wait: 0.9
+- screenshot: inventory_chest_look_tip
 - key: Escape
 - wait: 1
 - chat: /wardrobe
@@ -340,6 +357,64 @@ steps:
 - key: F5
 - wait: 1.2
 - screenshot: dye_front
+- key: F5
+- key: F1
+- wait: 0.6
+- chat: /wardrobe
+- wait: 2
+- move:
+  - 8
+  - 8
+- wait: 0.6
+- screenshot: wardrobe_third
+- click:
+    button: left
+    x: 604
+    y: 190
+- wait: 1.2
+- move:
+  - 8
+  - 8
+- wait: 0.5
+- screenshot: helmet_hidden_menu
+- key: Escape
+- wait: 1.5
+- look:
+  - 0
+  - 12
+- key: F1
+- key: F5
+- wait: 1.2
+- screenshot: helmet_hidden_back
+- key: F5
+- wait: 1.2
+- screenshot: helmet_hidden_front
+- key: F5
+- key: F1
+- wait: 0.6
+- server:
+  - item replace entity {player} hotbar.5 from entity {player} armor.chest
+  - item replace entity {player} armor.chest with air
+- wait: 1.5
+- key: e
+- wait: 1.2
+- move:
+  - 677
+  - 492
+- wait: 0.9
+- screenshot: unequipped_chest_tip
+- key: Escape
+- wait: 1
+- look:
+  - 0
+  - 12
+- key: F1
+- key: F5
+- wait: 1.2
+- screenshot: unequipped_back
+- key: F5
+- wait: 1.2
+- screenshot: unequipped_front
 - key: F5
 - key: F1
 - wait: 0.6

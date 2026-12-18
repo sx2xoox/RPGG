@@ -29,7 +29,7 @@ public final class FrozenBellPost implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -89,6 +89,8 @@ public final class FrozenBellPost implements SitePlanner {
         plan.set(lx + 1, G + 1, lz - 1, BlockSpec.of("BARREL", "facing=east,open=false"));
         plan.set(lx + 2, G + 1, lz - 2, BlockSpec.of("BLACKSTONE_SLAB", "type=bottom"));
         plan.set(lx + 3, G + 1, lz - 1, BlockSpec.of("SPRUCE_TRAPDOOR", "facing=north,half=bottom,open=false"));
+        // whoever comes up to touch the bell leaves the soul lantern on the short post lit: the only light out here
+        plan.set(lx + 3, G + 2, lz, BlockSpec.of("SOUL_LANTERN", "hanging=false"));
         // the path down from the road, a cairn where it leaves and one at the post
         Trails.Graded t = Trails.lay(plan, g, PATH, 2.6, 0.5, Frost.LANE, "SNOW_BLOCK", salt + 7);
         for (int[] m : Trails.marks(t, 40, 30)) TundraKit.cairn(plan, g, m[0] + 3, m[1], 2.0, Dir.SOUTH, false, salt + m[1]);

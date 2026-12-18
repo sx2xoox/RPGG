@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: CosQA63326
+  username: CosQA43099
   join: localhost:25583
 server:
   op: true
@@ -341,6 +341,7 @@ steps:
 - wait: 0.6
 - server:
   - rpgcosmetic grant {player} mount all
+  - execute as {player} at @s run rpgmob killall 80
 - wait: 1
 - chat: /mount
 - wait: 2
@@ -360,14 +361,14 @@ steps:
     key: shift
     hold: 0.4
 - wait: 4.5
+- look:
+  - 60
+  - 12
 - chat: /mount reed_ram
 - wait: 0.7
 - wait: 0.4
 - screenshot: mount_reed_ram_casting
 - wait: 2.5
-- look:
-  - 60
-  - 12
 - key: F1
 - key: F5
 - wait: 1.2
@@ -382,14 +383,14 @@ steps:
     key: shift
     hold: 0.4
 - wait: 4.5
+- look:
+  - 60
+  - 12
 - chat: /mount dune_strider
 - wait: 0.7
 - wait: 0.4
 - screenshot: mount_dune_strider_casting
 - wait: 2.5
-- look:
-  - 60
-  - 12
 - key: F1
 - key: F5
 - wait: 1.2
@@ -404,14 +405,14 @@ steps:
     key: shift
     hold: 0.4
 - wait: 4.5
+- look:
+  - 60
+  - 12
 - chat: /mount clockwork_stag
 - wait: 0.7
 - wait: 0.4
 - screenshot: mount_clockwork_stag_casting
 - wait: 2.5
-- look:
-  - 60
-  - 12
 - key: F1
 - key: F5
 - wait: 1.2
@@ -426,14 +427,14 @@ steps:
     key: shift
     hold: 0.4
 - wait: 4.5
+- look:
+  - 60
+  - 12
 - chat: /mount frost_wolf
 - wait: 0.7
 - wait: 0.4
 - screenshot: mount_frost_wolf_casting
 - wait: 2.5
-- look:
-  - 60
-  - 12
 - key: F1
 - key: F5
 - wait: 1.2
@@ -448,14 +449,14 @@ steps:
     key: shift
     hold: 0.4
 - wait: 4.5
+- look:
+  - 60
+  - 12
 - chat: /mount brass_horse
 - wait: 0.7
 - wait: 0.4
 - screenshot: mount_brass_horse_casting
 - wait: 2.5
-- look:
-  - 60
-  - 12
 - key: F1
 - key: F5
 - wait: 1.2
@@ -470,14 +471,14 @@ steps:
     key: shift
     hold: 0.4
 - wait: 4.5
+- look:
+  - 60
+  - 12
 - chat: /mount mire_buffalo
 - wait: 0.7
 - wait: 0.4
 - screenshot: mount_mire_buffalo_casting
 - wait: 2.5
-- look:
-  - 60
-  - 12
 - key: F1
 - key: F5
 - wait: 1.2
@@ -503,21 +504,37 @@ steps:
 - key: F5
 - server:
   - damage {player} 2 minecraft:mob_attack
-- wait: 1.2
-- wait: 0.4
-- screenshot: mount_hit_dismount
-- key: t
-- wait: 0.8
-- screenshot: mount_hit_chat
-- key: Escape
 - wait: 0.5
+- key: F5
+- wait: 0.8
+- screenshot: mount_hit_dismount
+- key: F5
+- key: F5
 - chat: /mount reed_ram
-- wait: 1
+- wait: 0.5
 - key: t
 - wait: 0.8
 - screenshot: mount_cooldown_chat
 - key: Escape
 - wait: 0.5
+- wait: 4.5
+- chat: /mount reed_ram
+- wait: 2.5
+- key: e
+- wait: 1.5
+- move:
+  - 8
+  - 8
+- wait: 0.5
+- screenshot: mount_e_key_screen
+- key: Escape
+- wait: 0.8
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1
+- wait: 0.4
+- screenshot: mount_sneak_off
 - server:
   - gamerule spawn_mobs true
   - gamerule advance_time true

@@ -2015,36 +2015,36 @@
  "display": {
   "thirdperson_righthand": {
    "rotation": [
-    50.0,
+    -28.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    5.139,
-    10.008
+    6.697,
+    -3.124
    ],
    "scale": [
-    0.78,
-    0.78,
-    0.78
+    0.74,
+    0.74,
+    0.74
    ]
   },
   "thirdperson_lefthand": {
    "rotation": [
-    50.0,
+    -28.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    5.139,
-    10.008
+    6.697,
+    -3.124
    ],
    "scale": [
-    0.78,
-    0.78,
-    0.78
+    0.74,
+    0.74,
+    0.74
    ]
   },
   "firstperson_righthand": {

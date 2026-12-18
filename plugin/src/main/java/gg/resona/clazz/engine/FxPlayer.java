@@ -50,8 +50,12 @@ public final class FxPlayer {
     public void particles(Fx.Particle spec, SkillContext ctx) {
         if (spec == null) return;
         if (spec.shape() == Fx.Shape.LINK) {
-            // caster to target: a thrown chain or a bolt along the cast, ending on the target however far it stood
+            // caster to target: a thrown chain or a bolt along the cast, ending on the target however far it stood.
+            // It leaves from the right hand (0.35 to the side): from the body's centre line the rear third-person
+            // camera saw none of it, since the aimed target sits right behind the caster's head
             Location from = ctx.caster().getLocation().add(0, spec.y(), 0);
+            Vector fwd = Geometry.horizontal(from.getYaw());
+            from.add(-fwd.getZ() * 0.35, 0, fwd.getX() * 0.35);
             LivingEntity t = ctx.primary();
             Location to = t != null && t.isValid() ? TargetFinder.center(t) : ctx.origin().clone().add(0, spec.y(), 0);
             link(spec, from, to);
@@ -80,7 +84,19 @@ public final class FxPlayer {
             case BURST -> w.spawnParticle(type, at, Math.min(count, MAX_PARTICLES_PER_DRAW), spread, spread, spread, spec.speed(), data, false);
             case RING -> points(w, type, data, at, ShapePoints.ring(spec.radius(), spec.points()), spec);
             case ARC -> points(w, type, data, at, ShapePoints.arc(spec.radius(), spec.angle(), spec.points(), Geometry.flatten(facing)), spec);
-            case LINE -> points(w, type, data, at, ShapePoints.line(spec.length(), spec.points(), Geometry.flatten(facing)), spec);
+            case LINE -> {
+                Vector dir = Geometry.flatten(facing);
+                List<Vector> line = ShapePoints.line(spec.length(), spec.points(), dir);
+                if (spec.radius() > 0) {
+                    // two rails radius to each side: the centre of a straight-ahead line sits behind the caster in the
+                    // rear third-person camera, the edges of a wide strike do not
+                    Vector side = new Vector(-dir.getZ(), 0, dir.getX()).multiply(spec.radius());
+                    points(w, type, data, at.clone().add(side), line, spec);
+                    points(w, type, data, at.clone().subtract(side), line, spec);
+                } else {
+                    points(w, type, data, at, line, spec);
+                }
+            }
             case SPIRAL -> points(w, type, data, at, ShapePoints.spiral(spec.radius(), spec.height(), spec.turns(), spec.points()), spec);
             case SPHERE -> points(w, type, data, at, ShapePoints.sphere(spec.radius(), spec.points()), spec);
             case LINK -> points(w, type, data, at, ShapePoints.line(spec.length(), spec.points(), Geometry.flatten(facing)), spec);

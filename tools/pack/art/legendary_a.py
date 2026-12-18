@@ -204,19 +204,33 @@ def frozen_vow():
         m.add((7.6, -1.5 - ln, zc - 0.35), (8.4, -1.5, zc + 0.35), gem(ICE), name=f"icicle_{zc:g}")
         m.add((7.75, -1.5 - ln - 0.6, zc - 0.15), (8.25, -1.5 - ln, zc + 0.15), flat("frost.2"), name=f"icicle_tip_{zc:g}")
 
-    # frost line on the flats: height above the guard per z, highest on the iced (-Z) edge, a few smooth tongues
+    # r12 (vanguard critic r2: "the ice crust is limited to one edge near the guard, the upper blade is plain steel
+    # with no night glow - almost indistinguishable from greatsword_tundra"): the frost now climbs the whole blade.
+    # The flats are rimed pale blue from the guard to about two thirds up (highest on the iced edge), frost ferns
+    # reach on into the steel above it, the ice-filled fuller glows cold at night, and the crust on the leading edge
+    # thins out in lumps all the way to the shoulder of the point, with a little rime on the other edge.
     def frost_h(z):
         u = min(1.0, max(0.0, (z - 4.5) / 7.0))
-        h = 0.5 + 9.0 * (1 - u) ** 1.5 + 2.2 * abs(math.sin((z - 4.5) * 1.7)) * (1 - u) ** 0.7
-        return max(h, 1.6 + 0.8 * abs(math.sin(z * 2.3)))
+        h = 9.0 + 9.5 * (1 - u) ** 1.2 + 2.0 * abs(math.sin((z - 4.5) * 1.7)) * (1 - u) ** 0.5
+        return max(h, 8.5 + 1.2 * abs(math.sin(z * 2.3)))
+
+    def fern(t):
+        # thin rime ferns above the frost line: diagonal strokes leaning up and in from both edges
+        zc = 8.0
+        d = abs(t.z - zc)
+        return ((t.y * 2 + d * 3) % 5.0) < 0.7 and d > 0.9 and t.y < 23.0
 
     def frosted(mat):
         def f(t):
             if t.d in ("east", "west"):
                 h = frost_h(t.z)
-                if t.y < h - 1.5:
-                    return "frost.2"
+                if t.y < h - 3.0:
+                    return "frost.2" if (int(t.y * 2) + int(t.z * 2)) % 7 else "frost.1"
+                if t.y < h - 1.0:
+                    return "frost.1"
                 if t.y < h:
+                    return "frost.1" if (int(t.z * 2) % 2) else "frost.2"
+                if fern(t):
                     return "frost.1"
             return mat(t)
         return f
@@ -228,17 +242,19 @@ def frozen_vow():
         return "steel.2"
 
     def spine_face(t):
-        if t.y > 21.5:
-            return "steel.3"
+        if t.y > 22.5:
+            return "frost.2"
         if t.c in (0, t.w - 1):
-            return "steel.3"
+            return "frost.1"
         return "frost.2" if t.c == 1 else ("frost.1" if t.c < t.w - 2 else "frost.0")
     n0 = len(m.boxes)
     blade_layers(m, 0.5, 26.5, 4.5, 11.5, COLDSTEEL, broad(flat_face), broad(spine_face, ns="frost.1"),
-                 spine_w=2.5, spine_top=22.0, name="blade")
+                 spine_w=2.5, spine_top=23.0, name="blade")
     for bx in m.boxes[n0:]:
-        if bx.name in ("blade_edge", "blade_flat", "blade_spine"):
+        if bx.name in ("blade_edge", "blade_flat"):
             bx.mat = frosted(bx.mat)
+        if bx.name in ("blade_spine", "blade_tip_spine"):
+            bx.emission = 9                                   # the ice in the fuller glows cold at night
 
     # ice crust on the leading edge: overlapping lumps, biggest at the guard, wrapping onto both flats
     def ice(t):
@@ -251,22 +267,30 @@ def frozen_vow():
         if t.r >= t.h - 1:
             return "frost.0"
         return "frost.1"
-    # (lumps overlap at uneven heights and bulge out again on the way up, so the crust never steps like stairs)
+    # (lumps overlap at uneven heights and bulge out again on the way up, so the crust never steps like stairs; above
+    # the old crust a thinner seam of ice keeps climbing the edge in uneven beads up to the point's shoulder)
     for k, (y0, y1, z0, z1, hx) in enumerate(((0.5, 3.0, 2.2, 5.8, 1.15), (1.8, 4.6, 2.9, 5.3, 1.0),
                                                (4.0, 5.7, 2.6, 4.9, 0.9), (5.2, 7.6, 3.4, 5.4, 0.84),
                                                (7.0, 8.3, 3.0, 4.8, 0.7), (7.8, 9.9, 3.9, 5.25, 0.62),
                                                (9.6, 10.7, 3.6, 4.75, 0.5), (10.4, 12.1, 4.2, 5.0, 0.42),
-                                               (0.5, 2.0, 10.5, 11.8, 0.7), (1.6, 2.7, 10.9, 11.6, 0.5))):
+                                               (11.8, 14.2, 4.0, 4.9, 0.44), (13.9, 15.1, 4.25, 5.1, 0.4),
+                                               (14.9, 17.6, 4.05, 4.8, 0.38), (17.3, 18.4, 4.3, 4.95, 0.36),
+                                               (18.2, 20.6, 4.15, 4.75, 0.34), (20.9, 22.0, 4.35, 4.85, 0.33),
+                                               (0.5, 2.0, 10.5, 11.8, 0.7), (1.6, 2.7, 10.9, 11.6, 0.5),
+                                               (5.5, 7.4, 11.0, 11.65, 0.45), (11.2, 12.4, 11.05, 11.6, 0.4),
+                                               (16.0, 17.8, 11.1, 11.55, 0.36))):
         m.add((8 - hx, y0, z0), (8 + hx, y1, z1), ice, name=f"ice_lump{k}")
     # tilted chunks break the box outline of the crust
     seg(m, (3.0, 0.9), (2.1, 3.7), 1.7, ice, xt=2.1, over=0.0, name="ice_chunk0")
     seg(m, (4.3, 5.9), (3.1, 7.3), 1.1, ice, xt=1.5, over=0.0, name="ice_chunk1")
-    # two blunt shards pushing out of the crust (out and up), one small one in the other edge's rime
+    seg(m, (4.4, 15.6), (3.7, 17.0), 0.7, ice, xt=0.9, over=0.0, name="ice_chunk2")
+    # two blunt shards pushing out of the crust (out and up), one small one in the other edge's rime; the crystals
+    # carry a faint glow so the iced edge still reads at night
     for k, (a, b, th, xt) in enumerate((((3.1, 2.4), (0.9, 4.6), 1.4, 1.3), ((3.6, 6.6), (2.5, 9.0), 0.9, 0.9),
                                         ((11.4, 1.3), (12.4, 2.4), 0.7, 0.7))):
-        seg(m, a, b, th, gem(ICE, "holy.2"), xt=xt, over=0.1, name=f"shard{k}")
+        seg(m, a, b, th, gem(ICE, "holy.2"), xt=xt, over=0.1, name=f"shard{k}", emission=6)
         tip = (b[0] + (b[0] - a[0]) * 0.18, b[1] + (b[1] - a[1]) * 0.18)
-        seg(m, b, tip, th * 0.45, flat("frost.2"), xt=xt * 0.55, over=0.1, name=f"shard{k}_tip")
+        seg(m, b, tip, th * 0.45, flat("frost.2"), xt=xt * 0.55, over=0.1, name=f"shard{k}_tip", emission=6)
 
     # snow crust on the crossguard: soft mounds on top of the bar, bulging past both faces, deepest over the iced
     # quillon and thinning toward the other end

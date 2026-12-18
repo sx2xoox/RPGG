@@ -150,7 +150,8 @@ public final class TargetFinder {
                         sel.length(), sel.width(), height, pad);
             };
             if (!inside) continue;
-            if (sel.lineOfSight() && e != caster && !clearPath(world, sel.shape() == Selector.Shape.LINE ? lineStart : c.clone().add(new Vector(0, 0.8, 0)), box.getCenter())) {
+            if (sel.lineOfSight() && e != caster
+                    && !visible(world, sel.shape() == Selector.Shape.LINE ? lineStart : c.clone().add(new Vector(0, 0.8, 0)), caster, box)) {
                 continue;
             }
             out.add(e);
@@ -171,6 +172,19 @@ public final class TargetFinder {
         RayTraceResult r = world.rayTraceBlocks(from, dir, dist, FluidCollisionMode.NEVER, true);
         if (r != null) dist = Math.max(0, r.getHitPosition().distance(from.toVector()) - 0.3);
         return center.clone().add(dir.multiply(dist));
+    }
+
+    /**
+     * Line of sight for an area hit: from the zone's own reference point or from the caster's eyes, to the target's
+     * centre or upper body. A target standing on a ledge above the zone (2 blocks up) was blocked by the ledge's own
+     * edge on the single low ray (snapback "raised 2": one of two hits) though the caster saw it plainly.
+     */
+    static boolean visible(World world, Vector ref, Player caster, BoundingBox box) {
+        Vector mid = box.getCenter();
+        Vector top = new Vector(mid.getX(), box.getMaxY() - Math.min(0.3, box.getHeight() / 4), mid.getZ());
+        if (clearPath(world, ref, mid) || clearPath(world, ref, top)) return true;
+        Vector eye = caster.getEyeLocation().toVector();
+        return clearPath(world, eye, mid) || clearPath(world, eye, top);
     }
 
     /** No solid block between two points. */

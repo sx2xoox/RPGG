@@ -50,7 +50,7 @@ import java.util.UUID;
 /**
  * Environment puzzles. A puzzle's devices exist only while someone is within {@code activation-radius} of its site;
  * the state is shared by everyone there and resets after {@code idle-reset-seconds} without input. On a solve every
- * player who touched a device or stands within {@code credit-radius} gets credit: the first solve pays the first-solve
+ * player who touched a device, and their party members within {@code credit-radius}, get credit: the first solve pays the first-solve
  * chest (and lore, and the hidden-place clue), later solves pay the daily chest once a day.
  */
 public final class PuzzleService {
@@ -498,8 +498,20 @@ public final class PuzzleService {
         c.getWorld().spawnParticle(Particle.DUST, c, 80, 2.5, 1, 2.5, 0, SOLVED);
         c.getWorld().playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.BLOCK, 2f, 1.2f), c.getX(), c.getY(), c.getZ());
         c.getWorld().playSound(Sound.sound(org.bukkit.Sound.UI_TOAST_CHALLENGE_COMPLETE, Sound.Source.BLOCK, 0.6f, 1.4f), c.getX(), c.getY(), c.getZ());
+        // credit: everyone who touched a device, plus nearby party members of theirs (§4.3) — not every bystander,
+        // or anyone could stand next to a solver and collect the first-solve lore and chest without playing
         Set<UUID> credit = new HashSet<>(s.touched);
-        for (Player p : c.getWorld().getNearbyPlayers(c, adv.config.puzzleCredit())) credit.add(p.getUniqueId());
+        var parties = adv.find(gg.resona.social.PartyService.class).orElse(null);
+        if (parties != null) {
+            for (Player p : c.getWorld().getNearbyPlayers(c, adv.config.puzzleCredit())) {
+                for (UUID t : s.touched) {
+                    if (parties.sameParty(t, p.getUniqueId())) {
+                        credit.add(p.getUniqueId());
+                        break;
+                    }
+                }
+            }
+        }
         boolean clean = s.mistakes == 0;
         for (UUID id : credit) {
             Player p = Bukkit.getPlayer(id);

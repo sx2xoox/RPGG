@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: DlgSt20915
+  username: DlgSt22680
 server:
   op: true
 steps:

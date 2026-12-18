@@ -191,7 +191,7 @@ progression:
     broadcast: "<prefix><c:text><player></c:text> 님 업적 달성: <c:accent><name></c:accent> <medal>"
     slot: "<prefix>업적 점수 <c:accent><points></c:accent> 도달 · 캐릭터 슬롯 <c:success><slots>칸</c:success>"
     slot_toast: "캐릭터 슬롯 +1"
-    tokens_gained: "<prefix>꾸밈 증표 <c:gold>+<tokens></c:gold> <c:dim>· /칭호 에서 칭호와 교환</c:dim>"
+    tokens_gained: "<prefix>꾸밈 증표 <c:gold>+<tokens></c:gold> <c:dim>· /칭호 에서 칭호로, /수집 에서 펫·탈것·염료로 바꾼다</c:dim>"
     secret_name: "<c:dim>숨은 업적</c:dim>"
     secret_lore: "<c:dim>조건은 달성할 때 밝혀진다.</c:dim>"
     tier_done: "<c:success>✔</c:success> <medal> <c:text><goal></c:text> <c:dim>· <points>점</c:dim><tokens>"

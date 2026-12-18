@@ -212,11 +212,21 @@ def settings_only():
 
 
 def face(w, h, s):
-    st = prelude(w, h, s) + to_npc("mira", 3.0) + [{"wait_world": 120}, {"clear_chat": None}]
-    for i, right in enumerate((0.0, 0.6, 1.0)):
-        tag = f"{i + 1:02d}_offset_{str(right).replace('.', '')}"
-        st += aim("mira", right) + [{"server": ["rpgdialogue preview {player} many mira"]}, {"wait": 1.5},
-                                    {"screenshot": tag}, {"key": {"key": "shift", "hold": 0.4}}, {"wait": 1.5}]
+    """Where the NPC's face lands next to the box and the choice box (hud.yml face-offset, §4.3).
+
+    Orban stands on a flat smithy floor (Mira's plaza edge is water: the player bobbed and the aim drifted). Shot 1 is
+    the real open path: the player looks 120 degrees away, the box opens and the server turns the camera to the NPC
+    body (face-offset as configured). Shots 2-3 aim by hand at the body moved 0.6 / 1.0 blocks to the NPC's right, i.e.
+    what face-offset 0.6 / 1.0 would do. F finishes the typing so the choice box is up."""
+    st = prelude(w, h, s) + to_npc("orban", 3.0) + [{"wait_world": 120}, {"clear_chat": None}]
+    st += [{"server": ["execute as {player} at @s run tp @s ~ ~ ~ ~120 0"]}, {"wait": 1},
+           {"server": ["rpgdialogue preview {player} many orban"]}, {"wait": 1}, {"key": "f"}, {"wait": 1.5},
+           {"screenshot": "01_real_open"}, {"key": {"key": "shift", "hold": 0.4}}, {"wait": 1.5}]
+    for i, right in enumerate((0.6, 1.0)):
+        tag = f"{i + 2:02d}_offset_{str(right).replace('.', '')}"
+        st += aim("orban", right) + [{"server": ["rpgdialogue preview {player} many orban"]}, {"wait": 1},
+                                     {"key": "f"}, {"wait": 1.5},
+                                     {"screenshot": tag}, {"key": {"key": "shift", "hold": 0.4}}, {"wait": 1.5}]
     st += [{"server": ["gamerule send_command_feedback true", "rpgdialogue debug off"]}]
     return {"name": f"dialogue/runtime/face_{w}x{h}_g{s}",
             "client": {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 6,

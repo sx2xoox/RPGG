@@ -2016,14 +2016,14 @@
  "display": {
   "thirdperson_righthand": {
    "rotation": [
-    30.0,
+    15.0,
     0.0,
     -0.0
    ],
    "translation": [
     0.0,
-    3.716,
-    4.8
+    4.375,
+    3.208
    ],
    "scale": [
     0.6,
@@ -2033,14 +2033,14 @@
   },
   "thirdperson_lefthand": {
    "rotation": [
-    -150.0,
+    -165.0,
     0.0,
     -180.0
    ],
    "translation": [
     0.0,
-    3.716,
-    4.8
+    4.375,
+    3.208
    ],
    "scale": [
     0.6,

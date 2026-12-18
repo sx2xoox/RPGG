@@ -147,9 +147,10 @@ public sealed interface SkillAction {
      * Animated display model (ultimates): {@code count} displays (in a ring of {@code radius} when more than
      * one) appear at the anchor with the display's scale, then grow to {@code endScale}, rise by
      * {@code rise} blocks and turn {@code spin} degrees over {@code ticks}, shrink away and are removed.
+     * {@code side} moves the anchor that many blocks to the caster's right (negative: left).
      */
     record Show(Fx.Display display, Fx.At at, int ticks, float endScale, double rise, float spin, int count,
-                double radius) implements SkillAction {
+                double radius, double side) implements SkillAction {
     }
 
     /** Pure audio. */

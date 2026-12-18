@@ -3,7 +3,7 @@
 collection screen, wardrobe looks and dyes on worn armor, companion pets, mounts, unlock items and the token exchange.
 
     python3 tools/client/scripts/gen_cosmetic_impl.py                        # -> cosmetic_impl_g2.yml (all parts)
-    python3 tools/client/scripts/gen_cosmetic_impl.py --part pets            # one part (menus|wardrobe|pets|mounts|unlock)
+    python3 tools/client/scripts/gen_cosmetic_impl.py --part pets            # one part (menus|wardrobe|pets|mounts|ride|unlock)
     python3 tools/client/scripts/gen_cosmetic_impl.py --join localhost:25583 # a private server copy
     python3 tools/client/session.py --script tools/client/scripts/cosmetic_impl_g2.yml --deploy-plugin --lock-timeout 6000
 
@@ -147,7 +147,7 @@ def pets():
 
 
 def mounts():
-    s = [{"server": ["rpgcosmetic grant {player} mount all"]}, {"wait": 1}, *open_screen("/mount", "mounts"),
+    s = [{"server": ["rpgcosmetic grant {player} mount all", me("rpgmob killall 80")]}, {"wait": 1}, *open_screen("/mount", "mounts"),
          *hover(2, "mounts_first_tip"), {"key": "Escape"}, {"wait": 1}]
     for mid in ["reed_ram", "dune_strider", "clockwork_stag", "frost_wolf", "brass_horse", "mire_buffalo"]:
         s += [{"key": {"key": "shift", "hold": 0.4}}, {"wait": 4.5}, {"look": [60, 12]}, {"chat": f"/mount {mid}"}, {"wait": 0.7},
@@ -155,8 +155,25 @@ def mounts():
     # ride: hold W for two seconds in third person, then take a hit -> forced dismount
     s += [{"key": "F5"}, {"keystate": {"key": "w", "state": "down"}}, {"wait": 1.5}, {"screenshot": "mount_riding"},
           {"wait": 1.0}, {"screenshot": "mount_riding_2"}, {"keystate": {"key": "w", "state": "up"}}, {"key": "F5"}, {"key": "F5"},
-          {"server": ["damage {player} 2 minecraft:mob_attack"]}, {"wait": 1.2}, *shot("mount_hit_dismount", False),
-          *chat_shot("mount_hit_chat"), {"chat": "/mount reed_ram"}, {"wait": 1}, *chat_shot("mount_cooldown_chat")]
+          {"server": ["damage {player} 2 minecraft:mob_attack"]}, {"wait": 0.5}, {"key": "F5"}, {"wait": 0.8},
+          {"screenshot": "mount_hit_dismount"}, {"key": "F5"}, {"key": "F5"},
+          {"chat": "/mount reed_ram"}, {"wait": 0.5}, *chat_shot("mount_cooldown_chat"),
+          # E while riding opens the mount screen instead of the horse's inventory
+          {"wait": 4.5}, {"chat": "/mount reed_ram"}, {"wait": 2.5}, {"key": "e"}, {"wait": 1.5}, {"move": [8, 8]},
+          {"wait": 0.5}, {"screenshot": "mount_e_key_screen"}, {"key": "Escape"}, {"wait": 0.8},
+          {"key": {"key": "shift", "hold": 0.4}}, {"wait": 1}, *shot("mount_sneak_off", False)]
+    return s
+
+
+def ride():
+    """Short pass: ride with W in third person, a hit while mounted, the forced-dismount cooldown at once."""
+    s = [{"server": ["rpgcosmetic grant {player} mount all", me("rpgmob killall 80")]}, {"wait": 1}, {"look": [60, 0]},
+         {"chat": "/mount mire_buffalo"}, {"wait": 2.5}, {"key": "F5"}, {"wait": 0.8}, {"screenshot": "ride_mounted"},
+         {"keystate": {"key": "w", "state": "down"}}, {"wait": 2.0}, {"screenshot": "ride_moving"},
+         {"keystate": {"key": "w", "state": "up"}}, {"wait": 0.5}, {"server": [me("rpgmob killall 80")]},
+         {"server": ["damage {player} 2 minecraft:mob_attack"]}, {"wait": 0.4}, {"screenshot": "ride_hit_dismounted"},
+         {"key": "F5"}, {"key": "F5"}, {"chat": "/mount mire_buffalo"}, {"wait": 0.4}, {"screenshot": "ride_cooldown_bar"},
+         *chat_shot("ride_cooldown_chat")]
     return s
 
 
@@ -164,7 +181,7 @@ def unlock():
     s = [{"server": ["rpgcosmetic revoke {player} pet glass_gecko", "rpgitem give {player} pet_glass_gecko 1"]},
          {"wait": 1.5}, {"key": "e"}, {"wait": 1}, {"move": [8, 8]}, {"wait": 0.4}, {"screenshot": "unlock_item_inv"},
          {"key": "Escape"}, {"wait": 0.8},
-         {"server": ["item replace entity {player} hotbar.1 from entity {player} hotbar.4"]}, {"key": "2"}, {"wait": 0.6},
+         {"key": "2"}, {"wait": 0.6},   # the give lands in hotbar.1 (the whip holds hotbar.0)
          {"click": "right"}, {"wait": 1.5}, *shot("unlock_used", False), *chat_shot("unlock_chat"),
          {"chat": "/collection"}, {"wait": 2}, {"move": [8, 8]}, {"wait": 0.6}, {"screenshot": "collection_after"},
          *hover(15, "collection_after_pet_tip"), *hover(11, "collection_after_appearance_tip"),
@@ -172,7 +189,7 @@ def unlock():
     return s
 
 
-PARTS = {"menus": menus, "wardrobe": wardrobe, "pets": pets, "mounts": mounts, "unlock": unlock}
+PARTS = {"menus": menus, "wardrobe": wardrobe, "pets": pets, "mounts": mounts, "ride": ride, "unlock": unlock}
 
 
 def build(name, part, join):

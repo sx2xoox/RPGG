@@ -103,7 +103,7 @@ Dialog 는 Esc 로 닫히지 않고 모든 화면에 명시적인 뒤로 버튼�
 
 - 직업 무기를 든 상태에서 **F** → 자세 진입. 무기를 `stance.anchor-slot`(기본 8번 칸)으로 옮겨 쥔다. 다시 F → 해제.
 - 자세 중 **1–5** → 스킬 칸 1–5 시전(핫바 선택은 바뀌지 않음). 정신 집중 스킬은 같은 키를 다시 누르면 멈춘다.
-- 입력이 `stance.auto-exit-seconds` 동안 없으면 자동 해제(스킬 창에서 개인별로 끌 수 있음). 사망·캐릭터 전환·무기 해제 시 해제.
+- 입력(스킬 키·우클릭 즉시 시전·좌클릭 기본 공격)이 `stance.auto-exit-seconds` 동안 없으면 자동 해제(스킬 창에서 개인별로 끌 수 있음). 전투 중(`combat-tag-seconds`)에는 자동 해제하지 않는다. 사망·캐릭터 전환·무기 해제 시 해제.
 - 진입/해제/실패 소리, HUD 가 없으면 액션 바에 간이 스킬 바와 실패 사유.
 - 우클릭 즉시 시전(설정, 기본 꺼짐): 직업 무기 우클릭 = 스킬 칸 1. 활은 시위를 당겨야 하므로 지원하지 않는다.
   상호작용 블록(문·상자) 위에서는 웅크린 경우에만.
@@ -213,7 +213,7 @@ vanguard:
 | `chain` | `jumps`(Scaled), `range`, `falloff`, `jump_delay`, `actions`, `link` |
 | `particles` | 파티클 사양(아래) |
 | `sound` | `sound`, `volume`, `pitch`(0.5–2), `at` |
-| `show` | `display`(필수), `at`, `ticks`(6–200), `end_scale`, `rise`(블록, 음수 = 내려옴), `spin`(도), `count`, `radius` — 비영속 ItemDisplay 를 보간 애니메이션(크기·높이·회전)으로 보여 주고 지운다. 궁극기 연출용. `count` > 1 이면 `radius` 원 위에 배치 |
+| `show` | `display`(필수), `at`, `ticks`(6–200), `end_scale`, `rise`(블록, 음수 = 내려옴), `spin`(도), `count`, `radius`, `side`(시전자 오른쪽으로 블록, 음수 = 왼쪽) — 비영속 ItemDisplay 를 보간 애니메이션(크기·높이·회전)으로 보여 주고 지운다. 궁극기 연출용. `count` > 1 이면 `radius` 원 위에 배치 |
 
 대상 선택(동작 공통): `target: primary | self | area`(기본: `area` 가 있거나 장판 안이면 area, 아니면 primary), `who: enemies | allies | all`,
 `area: {shape: circle | cone | line, radius, angle, length, width, at: origin | caster | primary, max, include_self, los}`.
@@ -222,7 +222,9 @@ vanguard:
 장판 안의 area 반경 기본값은 장판 반경. 원뿔 기본 기준점은 시전자.
 
 파티클 사양: `particle`(Bukkit 이름, 데이터가 필요한 것은 `dust`·`entity_effect` 류만), `color`(팔레트, dust 류 필수), `size`,
-`shape: point | burst | ring | arc | line | spiral | sphere`, `at`, `radius`, `angle`, `length`, `height`, `turns`, `points`, `count`, `spread`, `speed`, `y`.
+`shape: point | burst | ring | arc | line | spiral | sphere | link`, `at`, `radius`, `angle`, `length`, `height`, `turns`, `points`, `count`, `spread`, `speed`, `y`.
+`line` 에 `radius` 를 주면 가운데 한 줄 대신 양옆 `radius` 칸에 두 줄을 긋는다(3인칭 뒤 카메라에서 정면 한 줄은 시전자 몸에 가린다).
+`link` 는 시전자 오른손(발 + `y`, 오른쪽 0.35칸)에서 주 대상 중심까지 한 줄이다.
 `display: {model, material, scale, height, spin}` — 투사체·장판 ItemDisplay (비영속, 서버 재시작 시 자동 정리).
 
 검증(`ClassContentValidator`): 필수 6직업, `by_weapon` 계열이 그 직업 계열인지, 직업당 기본 스킬 8개(경고), 스킬·직업·전직 상호 참조, 시작 스킬 레벨 1,
