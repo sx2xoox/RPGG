@@ -46,8 +46,51 @@ public final class BlockPlan {
         }
     }
 
+    /**
+     * Removes vegetation (logs, leaves, grass, flowers, vines) above the ground inside the area before anything else is
+     * placed, so trees that vanilla decoration grew on a site do not poke through a build. Whole trees touching the
+     * area are removed by a flood fill limited to {@code reach} blocks beyond it (no floating leaf clumps).
+     */
+    public record SweepOp(boolean circle, int x0, int z0, int x1, int z1, double cx, double cz, double radius,
+                          int yMin, int yMax, int reach) {
+
+        public static SweepOp circle(double cx, double cz, double radius, int yMin, int yMax, int reach) {
+            int r = (int) Math.ceil(radius);
+            return new SweepOp(true, (int) Math.floor(cx) - r, (int) Math.floor(cz) - r, (int) Math.floor(cx) + r,
+                    (int) Math.floor(cz) + r, cx, cz, radius, yMin, yMax, reach);
+        }
+
+        public static SweepOp rect(int x0, int z0, int x1, int z1, int yMin, int yMax, int reach) {
+            return new SweepOp(false, Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1), 0, 0, 0,
+                    yMin, yMax, reach);
+        }
+
+        public boolean contains(int x, int z) {
+            if (x < x0 || x > x1 || z < z0 || z > z1) return false;
+            if (!circle) return true;
+            double dx = x - cx, dz = z - cz;
+            return dx * dx + dz * dz <= radius * radius;
+        }
+    }
+
+    /** Supplies the original generated block at a position (terrain restore before a rebuild). */
+    @FunctionalInterface
+    public interface Restorer {
+        /** Block spec of the untouched generated world at (x, y, z). */
+        BlockSpec at(int x, int y, int z);
+    }
+
+    /**
+     * Puts the generated terrain back in a box (the previous build's footprint) before a changed plan is applied:
+     * every block from {@code y0} to {@code y1} becomes what the chunk generator produced there.
+     */
+    public record RestoreOp(int x0, int z0, int x1, int z1, int y0, int y1, Restorer source) {
+    }
+
     private final Map<Long, BlockSpec> cells = new LinkedHashMap<>();
     private final List<TerrainOp> terrain = new ArrayList<>();
+    private final List<SweepOp> sweeps = new ArrayList<>();
+    private final List<RestoreOp> restores = new ArrayList<>();
     private final Map<String, Anchor> anchors = new LinkedHashMap<>();
 
     public static long key(int x, int y, int z) {
@@ -90,6 +133,42 @@ public final class BlockPlan {
         return Collections.unmodifiableList(terrain);
     }
 
+    public void sweep(SweepOp op) {
+        sweeps.add(op);
+    }
+
+    public List<SweepOp> sweeps() {
+        return Collections.unmodifiableList(sweeps);
+    }
+
+    public void restore(RestoreOp op) {
+        restores.add(op);
+    }
+
+    public List<RestoreOp> restores() {
+        return Collections.unmodifiableList(restores);
+    }
+
+    /** Places {@code spec} only where the plan has nothing yet. */
+    public void setIfAbsent(int x, int y, int z, BlockSpec spec) {
+        cells.putIfAbsent(key(x, y, z), spec);
+    }
+
+    public int size() {
+        return cells.size();
+    }
+
+    /** Inclusive vertical range {minY, maxY} of the cells; null when empty. */
+    public int[] yRange() {
+        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+        for (long k : cells.keySet()) {
+            int y = keyY(k);
+            lo = Math.min(lo, y);
+            hi = Math.max(hi, y);
+        }
+        return lo == Integer.MAX_VALUE ? null : new int[]{lo, hi};
+    }
+
     public void anchor(Anchor a) {
         anchors.put(a.name(), a);
     }
@@ -109,6 +188,18 @@ public final class BlockPlan {
             maxZ = Math.max(maxZ, z);
         }
         for (TerrainOp t : terrain) {
+            minX = Math.min(minX, t.x0());
+            maxX = Math.max(maxX, t.x1());
+            minZ = Math.min(minZ, t.z0());
+            maxZ = Math.max(maxZ, t.z1());
+        }
+        for (SweepOp t : sweeps) {
+            minX = Math.min(minX, t.x0() - t.reach());
+            maxX = Math.max(maxX, t.x1() + t.reach());
+            minZ = Math.min(minZ, t.z0() - t.reach());
+            maxZ = Math.max(maxZ, t.z1() + t.reach());
+        }
+        for (RestoreOp t : restores) {
             minX = Math.min(minX, t.x0());
             maxX = Math.max(maxX, t.x1());
             minZ = Math.min(minZ, t.z0());

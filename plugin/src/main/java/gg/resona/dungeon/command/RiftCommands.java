@@ -52,6 +52,7 @@ import java.util.Set;
  * start &lt;theme|random&gt; &lt;tier&gt;  open a rift for your party now (no gate, no keystone check, no countdown)
  * keystone &lt;player&gt; &lt;tier&gt;   set a character's keystone
  * test [seed]                generate and validate every theme's layout and blocks
+ * room [index]               rooms of your run / teleport to a room (inspection)
  * season                     current season and reset time
  * modifiers                  weekly modifier picks and the full pool
  * </pre>
@@ -94,6 +95,8 @@ public final class RiftCommands {
                                 .then(Commands.argument("tier", IntegerArgumentType.integer(1, 999)).executes(this::keystone))))
                 .then(Commands.literal("test").executes(ctx -> test(ctx, 1))
                         .then(Commands.argument("seed", LongArgumentType.longArg()).executes(ctx -> test(ctx, LongArgumentType.getLong(ctx, "seed")))))
+                .then(Commands.literal("room").executes(ctx -> withPlayer(ctx, this::rooms))
+                        .then(Commands.argument("index", IntegerArgumentType.integer(0, 64)).executes(this::gotoRoom)))
                 .then(Commands.literal("season").executes(this::season))
                 .then(Commands.literal("modifiers").executes(this::modifiers))
                 .build();
@@ -105,7 +108,10 @@ public final class RiftCommands {
     }
 
     private int withPlayer(CommandContext<CommandSourceStack> ctx, java.util.function.Consumer<Player> action) {
-        if (!(ctx.getSource().getSender() instanceof Player p)) {
+        // Executor first so "/execute as <player> run 균열 …" (and command blocks) act on that player.
+        Player p = ctx.getSource().getExecutor() instanceof Player ex ? ex
+                : ctx.getSource().getSender() instanceof Player snd ? snd : null;
+        if (p == null) {
             send(ctx.getSource().getSender(), "dungeon.cmd.players_only");
             return 0;
         }
@@ -207,6 +213,23 @@ public final class RiftCommands {
         }
         if (n == 0) send(s, "dungeon.cmd.admin.no_character");
         return n;
+    }
+
+    private void rooms(Player p) {
+        List<String> lines = mgr.describeRooms(p);
+        if (lines.isEmpty()) {
+            send(p, "dungeon.cmd.not_in_rift");
+            return;
+        }
+        send(p, "dungeon.cmd.admin.rooms_header", Text.ph("count", lines.size()));
+        for (String l : lines) send(p, "dungeon.cmd.admin.list_line", Text.ph("line", l));
+    }
+
+    private int gotoRoom(CommandContext<CommandSourceStack> ctx) {
+        int index = IntegerArgumentType.getInteger(ctx, "index");
+        return withPlayer(ctx, p -> {
+            if (!mgr.gotoRoom(p, index)) send(p, "dungeon.cmd.admin.no_room", Text.ph("index", index));
+        });
     }
 
     /** Generates every theme with the seed, checks every block string and reports sizes. */

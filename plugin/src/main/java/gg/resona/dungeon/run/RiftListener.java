@@ -148,7 +148,10 @@ public final class RiftListener implements Listener {
         RiftRun run = mgr.runOf(p);
         if (run == null) return;
         RunMember m = run.members.get(p.getUniqueId());
-        if (m != null && m.present && run.state != RiftRun.State.CLOSED) run.forfeit(m, false);
+        // a member reconnecting within the grace window spawns in the instance and is moved out by the login flow
+        // (limbo, character load) before the run takes them back: that is not a forfeit
+        if (m == null || !m.present || !m.online || m.rejoining) return;
+        if (run.state != RiftRun.State.CLOSED) run.forfeit(m, false);
     }
 
     // ------------------------------------------------------------------ interaction

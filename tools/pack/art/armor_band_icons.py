@@ -48,7 +48,7 @@ def hood_icon_keys(pk, band, base):
     k.update({"1": pk["L"], "2": pk["M"], "3": pk["N"], "4": pk["O"]})
     col = COLLAR.get(band, "pqrs")
     k.update({"p": pk[col[0]], "q": pk[col[1]], "r": pk[col[2]], "s": pk[col[3]]})
-    for a, b in (("w", "F"), ("x", "x"), ("y", "y"), ("t", "B"), ("u", "D")):
+    for a, b in (("w", "F"), ("x", "x"), ("y", "y"), ("t", "B"), ("u", "D"), ("V", "V"), ("X", "X")):
         if b in pk:
             k[a] = pk[b]
     return k
@@ -190,8 +190,8 @@ D["heavy_helmet_belfry"] = """
 ...deeedeeeef...
 ...2kkkkkkkk4...
 ...1111111111...
-...3k22222234...
-...3k22222345...
+...3222222234...
+...3322222345...
 ..deeeedeeeefg..
 ................
 ................
@@ -709,6 +709,128 @@ def robe_helm(band):
     return art
 
 
+# ============================================================================================ band decals
+# Legs, boots, the light jerkin, the robe and the cantor tabard share one drawing per weight (same slot = same
+# place and size). Each band adds the motif its worn texture carries (armor_band_worn knee_motif / light_motif /
+# robe_motif / cantor_emblem), so the icon is the same object as the worn piece and no band is a recolour of
+# another (art-director critique: these slots were 1/8 distinct, colour only). Cells are (x, y): letter;
+# letters outside the slot's key map come with their own colour (second element).
+def _row(x0, y, text):
+    return {(x0 + i, y): ch for i, ch in enumerate(text)}
+
+
+def _both(cells_l, dx):
+    """The same fitting on both legs / boots (dx = offset of the right one)."""
+    out = dict(cells_l)
+    out.update({(x + dx, y): ch for (x, y), ch in cells_l.items()})
+    return out
+
+
+KNEE_RIM = {**_row(3, 5, "deef"), **_row(8, 5, "deeef")}
+DECALS = {
+    # heavy legs (LEGS): knee rows 4-5, greave rows 9-11, left leg x 3-6, right 8-12
+    ("heavy_legs", "rustwood"): (_both({(4, 4): "d", (5, 4): "e", (4, 5): "f", (5, 5): "g"}, 5), {}),
+    ("heavy_legs", "dunes"): ({**KNEE_RIM, (4, 2): "x", (4, 3): "x", (9, 2): "x", (9, 3): "x"}, {}),
+    ("heavy_legs", "mire"): (_both({(5, 9): "y", (4, 10): "x", (4, 11): "y"}, 6), {}),
+    ("heavy_legs", "deep"): (_both({(4, 9): "x", (5, 10): "y", (5, 11): "y"}, 5), {}),
+    ("heavy_legs", "belfry"): ({**KNEE_RIM, **_row(3, 9, "fggf"), **_row(8, 9, "fgggf")}, {}),
+    ("heavy_legs", "resonant"): ({**_row(3, 4, "deef"), **_row(8, 4, "deeef"),
+                                  **_both({(4, 5): "x", (5, 5): "y"}, 5)}, {}),
+    ("heavy_legs", "bellwarden_oath"): ({**_row(3, 4, "deef"), **_row(8, 4, "deeef"), **_row(3, 5, "abbc"),
+                                         **_row(8, 5, "abbbc")}, {}),
+    ("heavy_legs", "ashen_choir"): ({**KNEE_RIM, **_both({(4, 9): "x", (4, 10): "y"}, 5)}, {}),
+    # heavy boots (BOOTS): knee rows 4-5, shin rows 6-8, left x 2-5 / foot 1-5, right x 10-13 / foot 9-14
+    ("heavy_boots", "rustwood"): (_both({(3, 4): "d", (4, 4): "e", (3, 5): "f", (4, 5): "g"}, 8), {}),
+    ("heavy_boots", "dunes"): ({**_row(2, 6, "deef"), **_row(10, 6, "deef")}, {}),
+    ("heavy_boots", "mire"): (_both({(4, 6): "y", (3, 7): "x", (3, 8): "y"}, 8), {}),
+    ("heavy_boots", "deep"): (_both({(3, 6): "x", (4, 7): "y", (4, 8): "y"}, 8), {}),
+    ("heavy_boots", "belfry"): ({**_row(2, 4, "deef"), **_row(10, 4, "deef"), (1, 9): "e", (1, 10): "f",
+                                 (2, 10): "f", (14, 9): "e", (14, 10): "f", (13, 10): "f"}, {}),
+    ("heavy_boots", "resonant"): ({**_row(2, 4, "deef"), **_row(10, 4, "deef"),
+                                   **_both({(3, 6): "x", (4, 6): "y"}, 8)}, {}),
+    ("heavy_boots", "bellwarden_oath"): ({**_row(2, 4, "deef"), **_row(10, 4, "deef"), **_row(2, 6, "abbc"),
+                                          **_row(10, 6, "abbc")}, {}),
+    ("heavy_boots", "ashen_choir"): ({**_row(2, 4, "deef"), **_row(10, 4, "deef"),
+                                      **_both({(3, 7): "x", (3, 8): "y"}, 8)}, {}),
+    # cantor tabard (CANTOR_CHEST): the emblem in x 6-9, rows 5-7 (fields keeps the bronze bell)
+    ("heavy_chest__cantor", "rustwood"): ({**_row(6, 5, "befb"), **_row(6, 6, "efgf"), **_row(6, 7, "bfgb")}, {}),
+    ("heavy_chest__cantor", "dunes"): ({**_row(6, 5, "bdeb"), **_row(6, 6, "dxyf"), **_row(6, 7, "bffb")}, {}),
+    ("heavy_chest__cantor", "mire"): ({**_row(6, 5, "bbxb"), **_row(6, 6, "bxbb"), **_row(6, 7, "bybb")}, {}),
+    ("heavy_chest__cantor", "deep"): ({**_row(6, 5, "baab"), **_row(6, 6, "axya"), **_row(6, 7, "baab")}, {}),
+    ("heavy_chest__cantor", "belfry"): ({**_row(6, 5, "bdeb"), **_row(6, 6, "deef"), **_row(6, 7, "dxyf")}, {}),
+    ("heavy_chest__cantor", "resonant"): ({**_row(6, 5, "bdeb"), **_row(6, 6, "dxwf"), **_row(6, 7, "bffb")}, {}),
+    # light jerkin (LIGHT chest): baldric t/u cells (5,3) (6,4) (7,5) (8,6) and (5,4) (6,5) (7,6); belt row 7
+    ("light_chest", "fields"): ({(13, 1): "F", (14, 1): "G", (14, 2): "F"}, {"F": "parch.4", "G": "parch.3"}),
+    ("light_chest", "rustwood"): ({(7, 8): "y", (8, 8): "x", (6, 7): "y", (9, 7): "y"}, {}),
+    ("light_chest", "dunes"): ({(6, 5): "w", (7, 6): "w", (1, 4): "7", (2, 5): "7", (3, 6): "7", (12, 4): "7",
+                                (13, 5): "7", (14, 6): "8"}, {}),
+    ("light_chest", "mire"): ({(5, 3): "2", (5, 4): "2", (6, 4): "2", (6, 5): "2", (7, 5): "2", (7, 6): "2",
+                               (8, 6): "3", (7, 4): "w", (8, 5): "w", (7, 6): "W", (8, 4): "3"},
+                              {"W": "fire.1"}),
+    ("light_chest", "deep"): ({(5, 3): "w", (6, 4): "w", (7, 5): "w", (8, 6): "W"}, {"W": "void.1"}),
+    ("light_chest", "belfry"): ({(9, 3): "p", (9, 4): "q", (10, 5): "r", (10, 6): "r"}, {}),
+    ("light_chest", "resonant"): ({(7, 3): "w", (8, 3): "W"}, {"W": "cyan.4"}),
+    ("light_chest", "windrunner"): ({**_row(1, 7, "pqpqqpqq"), (9, 8): "q", (10, 8): "r", (10, 9): "r"}, {}),
+    # light legs (LIGHT legs): knee wraps rows 7-8, shins rows 9-11, left x 3-6, right 8-12
+    ("light_legs", "rustwood"): (_both({(4, 7): "x", (5, 7): "y"}, 6), {}),
+    ("light_legs", "dunes"): ({**_row(3, 7, "xyyx"), **_row(8, 7, "xyyyx"), (4, 8): "w", (10, 8): "w"}, {}),
+    ("light_legs", "mire"): (_both({(4, 8): "w", (5, 7): "w"}, 6), {}),
+    ("light_legs", "deep"): ({**_row(3, 9, "qrqr"), **_row(8, 9, "qrqrq"), (4, 10): "w", (10, 10): "w"}, {}),
+    ("light_legs", "belfry"): (_both({(4, 7): "x", (5, 7): "y"}, 6), {}),
+    ("light_legs", "resonant"): (_both({(4, 7): "w", (4, 8): "W"}, 6), {"W": "cyan.4"}),
+    ("light_legs", "windrunner"): (_both({(4, 7): "p", (5, 7): "q", (5, 8): "r"}, 6), {}),
+    # light boots (LIGHT boots): shin rows 6-8, left x 2-5, right x 10-13
+    ("light_boots", "rustwood"): (_both({(3, 7): "x", (4, 7): "y"}, 8), {}),
+    ("light_boots", "dunes"): ({**_row(2, 6, "5566"), **_row(2, 7, "6677"), **_row(2, 8, "5566"),
+                                **_row(10, 6, "5566"), **_row(10, 7, "6677"), **_row(10, 8, "5566")}, {}),
+    ("light_boots", "mire"): (_both({(3, 6): "w", (4, 7): "w", (3, 8): "w"}, 8), {}),
+    ("light_boots", "deep"): ({**_row(2, 7, "qrqr"), **_row(10, 7, "qrqr"), (3, 7): "w", (11, 7): "w"}, {}),
+    ("light_boots", "belfry"): ({**_row(2, 8, "xyyx"), **_row(10, 8, "xyyx")}, {}),
+    ("light_boots", "resonant"): (_both({(3, 7): "w", (4, 7): "W"}, 8), {"W": "cyan.4"}),
+    ("light_boots", "windrunner"): ({**_row(2, 8, "pqqp"), **_row(10, 8, "pqqp")}, {}),
+    # robe (ROBE chest): rosary x 5 rows 3-5, girdle row 6 x 4-11, sleeve cuffs row 8, hem row 11 x 4-11
+    ("robe_chest", "fields"): ({**_row(4, 6, "AAGGAAGG"), (11, 7): "A", (11, 8): "G"}, {}),
+    ("robe_chest", "rustwood"): ({(6, 11): ".", (9, 11): ".", (2, 8): ".", (13, 8): "."}, {}),
+    ("robe_chest", "dunes"): ({(5, 3): "2", (5, 4): "2", (5, 5): "2", (2, 2): "A", (3, 3): "G", (4, 4): "w",
+                               (5, 5): "G"}, {}),
+    ("robe_chest", "mire"): ({(4, 11): "e", (5, 11): "f", (6, 11): ".", (9, 11): ".", (10, 11): "e",
+                              (1, 8): ".", (2, 8): "e", (13, 8): "e", (14, 8): "."}, {"e": "fire.1", "f": "fire.0"}),
+    ("robe_chest", "deep"): ({(4, 7): "H", (4, 8): "H", (4, 9): "x", (11, 7): "H", (11, 8): "H", (11, 9): "x"}, {}),
+    ("robe_chest", "belfry"): ({(7, 5): "y", (8, 5): "y", (7, 6): "x", (8, 6): "x", (7, 7): "x", (8, 7): "y"}, {}),
+    ("robe_chest", "resonant"): ({(7, 6): "x", (8, 6): "y"}, {}),
+    ("robe_chest", "prism_sage"): ({**_row(4, 11, "xxyywwVV")}, {"V": "vio.3"}),
+    # robe legs (ROBE legs): belt row 1 x 4-11, hem row 11 x 3-6 / 11-12
+    ("robe_legs", "fields"): ({**_row(4, 1, "AAGGAAGG")}, {}),
+    ("robe_legs", "rustwood"): ({(4, 11): ".", (12, 11): "."}, {}),
+    ("robe_legs", "dunes"): ({(7, 1): "w", (8, 1): "x"}, {}),
+    ("robe_legs", "mire"): ({(3, 11): "e", (4, 11): ".", (5, 11): "f", (11, 11): "e", (12, 11): "."},
+                            {"e": "fire.1", "f": "fire.0"}),
+    ("robe_legs", "deep"): ({(4, 2): "H", (4, 3): "H", (4, 4): "x", (11, 2): "H", (11, 3): "H", (11, 4): "x"}, {}),
+    ("robe_legs", "belfry"): ({(7, 1): "x", (8, 1): "y", (7, 2): "y"}, {}),
+    ("robe_legs", "resonant"): ({(7, 1): "x", (8, 1): "y"}, {}),
+    ("robe_legs", "prism_sage"): ({**_row(3, 11, "xywV"), **_row(11, 11, "wV")}, {"V": "vio.3"}),
+    # robe boots (ROBE boots): band row 7, left x 2-5, right x 10-13
+    ("robe_boots", "fields"): ({**_row(2, 7, "AAGG"), **_row(10, 7, "AAGG")}, {}),
+    ("robe_boots", "rustwood"): ({(2, 5): ".", (13, 5): ".", (3, 7): "4", (12, 7): "4"}, {}),
+    ("robe_boots", "dunes"): (_both({(3, 7): "w", (4, 7): "w"}, 8), {}),
+    ("robe_boots", "mire"): ({**_row(2, 7, "feef"), **_row(10, 7, "feef")}, {"e": "fire.1", "f": "fire.0"}),
+    ("robe_boots", "deep"): (_both({(3, 7): "x", (4, 7): "x"}, 8), {}),
+    ("robe_boots", "belfry"): ({**_row(2, 7, "xyyx"), **_row(10, 7, "xyyx")}, {}),
+    ("robe_boots", "resonant"): (_both({(3, 7): "x", (4, 7): "y"}, 8), {}),
+    ("robe_boots", "prism_sage"): ({**_row(2, 7, "xywV"), **_row(10, 7, "xywV")}, {"V": "vio.3"}),
+}
+
+
+def decal(slot, band, art, keys):
+    """The band's fitting on a shared drawing: (rows, keys)."""
+    cells, extra = DECALS.get((slot, band), ({}, {}))
+    if not cells:
+        return art, keys
+    k = dict(keys)
+    k.update(extra)
+    return edit(art, cells), k
+
+
 def icons(Icon):
     out = []
     for b in BANDS:
@@ -721,24 +843,29 @@ def icons(Icon):
                 art, note = D[f"heavy_{slot}_{b}"]
                 out.append(Icon(f"heavy_{slot}_{b}", art.strip("\n").split("\n"), hk, note))
         else:
-            out.append(Icon(f"heavy_legs_{b}", LEGS.strip("\n").split("\n"), hk,
-                            f"{b} leg harness: belt, cuisses over mail, knee lame (worn: armor_band_worn)."))
-            out.append(Icon(f"heavy_boots_{b}", BOOTS.strip("\n").split("\n"), hk,
-                            f"{b} sabatons: poleyn, greave, lamed foot."))
+            art, kk = decal("heavy_legs", b, LEGS, hk)
+            out.append(Icon(f"heavy_legs_{b}", art.strip("\n").split("\n"), kk,
+                            f"{b} leg harness: belt, cuisses over mail, knee lame and the band fitting (worn: knee_motif)."))
+            art, kk = decal("heavy_boots", b, BOOTS, hk)
+            out.append(Icon(f"heavy_boots_{b}", art.strip("\n").split("\n"), kk,
+                            f"{b} sabatons: poleyn, greave, lamed foot, the band fitting (worn: knee_motif)."))
         out.append(Icon(f"heavy_helmet_{b}__cantor", cantor_helm(b).split("\n"), hk,
                         f"{b} cantor bell helm: canon, shoulder stepping in, T visor, sound bow flaring at the mouth."))
-        out.append(Icon(f"heavy_chest_{b}__cantor", CANTOR_CHEST.strip("\n").split("\n"), hk,
-                        f"{b} cantor tabard: cracked bell on the tabard, mantle, belt, cloak behind the shoulders."))
+        art, kk = decal("heavy_chest__cantor", b, CANTOR_CHEST, hk)
+        out.append(Icon(f"heavy_chest_{b}__cantor", art.strip("\n").split("\n"), kk,
+                        f"{b} cantor tabard: the band emblem on the tabard (worn: cantor_emblem), mantle, belt, cloak behind the shoulders."))
         lk = light_keys(LK[b], b)
         out.append(Icon(f"light_helmet_{b}", light_helm(b).strip("\n").split("\n"), hood_icon_keys(P[b], b, lk),
                         f"{b} tracker's hood (front of the 3D hood)."))
         for slot in ("chest", "legs", "boots"):
-            out.append(Icon(f"light_{slot}_{b}", LIGHT[slot].strip("\n").split("\n"), lk, f"{b} tracker {slot}."))
+            art, kk = decal(f"light_{slot}", b, LIGHT[slot], lk)
+            out.append(Icon(f"light_{slot}_{b}", art.strip("\n").split("\n"), kk, f"{b} tracker {slot}."))
         rk = robe_keys(RK[b])
         out.append(Icon(f"robe_helmet_{b}", robe_helm(b).strip("\n").split("\n"), cowl_icon_keys(P[b], b, rk),
                         f"{b} hermit's cowl (front of the 3D cowl)."))
         for slot in ("chest", "legs", "boots"):
-            out.append(Icon(f"robe_{slot}_{b}", ROBE[slot].strip("\n").split("\n"), rk, f"{b} hermit {slot}."))
+            art, kk = decal(f"robe_{slot}", b, ROBE[slot], rk)
+            out.append(Icon(f"robe_{slot}_{b}", art.strip("\n").split("\n"), kk, f"{b} hermit {slot}."))
     out += set_icons(Icon)
     return out
 
@@ -825,8 +952,10 @@ def set_icons(Icon):
         hk = heavy_keys(SET_HK[st])
         out.append(Icon(f"{st}_helmet", SET_ART[f"{st}_helmet"].strip("\n").split("\n"), hk, f"{st} helmet (3D front)."))
         out.append(Icon(f"{st}_chest", SET_ART[f"{st}_chest"].strip("\n").split("\n"), hk, f"{st} chest."))
-        out.append(Icon(f"{st}_legs", LEGS.strip("\n").split("\n"), hk, f"{st} leg harness."))
-        out.append(Icon(f"{st}_boots", BOOTS.strip("\n").split("\n"), hk, f"{st} sabatons."))
+        art, kk = decal("heavy_legs", st, LEGS, hk)
+        out.append(Icon(f"{st}_legs", art.strip("\n").split("\n"), kk, f"{st} leg harness with the set fitting."))
+        art, kk = decal("heavy_boots", st, BOOTS, hk)
+        out.append(Icon(f"{st}_boots", art.strip("\n").split("\n"), kk, f"{st} sabatons with the set fitting."))
     wk = light_keys({"L": "leather.2", "M": "leather.1", "N": "leather.0", "O": "ink.2",
                      "p": "set.3", "q": "set.2", "r": "set.1", "s": "set.0",
                      "5": "common.3", "6": "common.2", "7": "common.1", "8": "common.0",
@@ -836,7 +965,8 @@ def set_icons(Icon):
     out.append(Icon("windrunner_helmet", whelm.split("\n"), hood_icon_keys(PS["windrunner"], "windrunner", wk),
                     "windrunner hood: set-teal collar and ribbons, feather."))
     for slot in ("chest", "legs", "boots"):
-        out.append(Icon(f"windrunner_{slot}", LIGHT[slot].strip("\n").split("\n"), wk, f"windrunner {slot}."))
+        art, kk = decal(f"light_{slot}", "windrunner", LIGHT[slot], wk)
+        out.append(Icon(f"windrunner_{slot}", art.strip("\n").split("\n"), kk, f"windrunner {slot}."))
     pk = robe_keys({"5": "common.3", "6": "common.2", "7": "common.1", "8": "ink.5", "9": "ink.4",
                     "A": "epic.2", "G": "epic.1", "H": "epic.0", "a": "set.1", "b": "set.0", "c": "set.2",
                     "x": "hp.2", "y": "lightning.1", "w": "cyan.4"})
@@ -848,5 +978,6 @@ def set_icons(Icon):
     pk2 = dict(pk)
     pk2.update({"x": "hp.2", "y": "lightning.1", "w": "cyan.4"})
     for slot in ("chest", "legs", "boots"):
-        out.append(Icon(f"prism_sage_{slot}", ROBE[slot].strip("\n").split("\n"), pk2, f"prism sage {slot}."))
+        art, kk = decal(f"robe_{slot}", "prism_sage", ROBE[slot], pk2)
+        out.append(Icon(f"prism_sage_{slot}", art.strip("\n").split("\n"), kk, f"prism sage {slot}."))
     return out

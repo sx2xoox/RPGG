@@ -6,6 +6,8 @@ keys:
   "q": parch.4
   "r": parch.3
   "s": parch.2
+  "W": cyan.4
+  "w": cyan.5
   "1": cyan.2
   "2": cyan.1
   "3": cyan.0
@@ -18,7 +20,7 @@ pixels: |
   .opqpro..opqrso.
   .oqoqso..oqorso.
   .o2132o..o2133o.
-  .o3243o..o3244o.
+  .o3wW3o..o3wW4o.
   .o2132o..o2133o.
   o12333o.o123334o
   o23344o.o234444o

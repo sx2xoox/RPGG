@@ -6,6 +6,8 @@ keys:
   "G": gold.3
   "H": gold.2
   "o": ink.1
+  "x": cyan.5
+  "y": cyan.4
   "1": cyan.3
   "2": cyan.2
   "3": cyan.1
@@ -13,7 +15,7 @@ keys:
   "5": ink.1
 pixels: |
   ...oooooooooo...
-  ..o2AGHHHHGG4o..
+  ..o2AGHxyHGG4o..
   ..o2233AbbG34o..
   ..o2233AbbG34o..
   ..o1233AbbG44o..

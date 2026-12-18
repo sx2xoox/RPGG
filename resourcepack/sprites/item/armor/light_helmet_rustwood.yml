@@ -9,10 +9,10 @@ keys:
   "s": ink.3
   "x": bronze.3
   "y": bronze.2
-  "1": wood.3
-  "2": wood.2
-  "3": wood.1
-  "4": wood.0
+  "1": wood.2
+  "2": wood.1
+  "3": wood.0
+  "4": ink.2
 pixels: |
   ......oooo......
   .....o1223o.....

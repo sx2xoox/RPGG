@@ -82,6 +82,8 @@ public final class HudRuntime {
     private final Sig sig = new Sig();
     private final Location scratch = new Location(null, 0, 0, 0);
     private final Location scratchTarget = new Location(null, 0, 0, 0);
+    /** Told after the HUD (re)showed its own boss-bar lines, so other boss bars can be re-shown below them. */
+    private final java.util.List<java.util.function.Consumer<Player>> barsShown = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     private HudConfig cfg;
     private HudArt art;
@@ -892,6 +894,7 @@ public final class HudRuntime {
         if (!h.bossBarShown) {
             h.player.showBossBar(bar);
             h.bossBarShown = true;
+            barsShown(h);
         }
     }
 
@@ -938,6 +941,26 @@ public final class HudRuntime {
         int shown = mode == PlayerHud.Mode.TEXT ? 1 : n;
         for (int i = 0; i < shown; i++) h.player.showBossBar(h.bars.get(i));
         h.barsShown = n > 0;
+        if (shown > 0) barsShown(h);
+    }
+
+    /** Other modules' boss bars (party frames) were shown before ours; the listeners re-show them after ours. */
+    public void onBarsShown(java.util.function.Consumer<Player> listener) {
+        if (listener != null) barsShown.add(listener);
+    }
+
+    public void removeBarsListener(java.util.function.Consumer<Player> listener) {
+        barsShown.remove(listener);
+    }
+
+    private void barsShown(PlayerHud h) {
+        for (java.util.function.Consumer<Player> l : barsShown) {
+            try {
+                l.accept(h.player);
+            } catch (RuntimeException ex) {
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "HUD bar listener failed", ex);
+            }
+        }
     }
 
     private void reshowBars(PlayerHud h) {
@@ -945,6 +968,7 @@ public final class HudRuntime {
         for (BossBar b : h.bars) h.player.hideBossBar(b);
         int shown = h.mode == PlayerHud.Mode.TEXT ? (h.bossBarShown ? 2 : 1) : h.bars.size();
         for (int i = 0; i < shown; i++) h.player.showBossBar(h.bars.get(i));
+        barsShown(h);
     }
 
     // ------------------------------------------------------------------ sidebar tracker

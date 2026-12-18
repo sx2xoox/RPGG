@@ -84,10 +84,10 @@ dungeon:
     broadcast_class: "<prefix><c:gold><class> <rank>위 기록</c:gold> <c:dim>·</c:dim> <c:text><name></c:text> <theme> <c:accent>+<tier></c:accent> <c:text><time></c:text>"
 
   season:
-    new: "<prefix><c:primary>균열 시즌 <season> 개막</c:primary> <c:dim>·</c:dim> <c:muted>이번 주 변형</c:muted> <modifiers>"
+    new: "<prefix><c:primary>균열 시즌 <season> 개막</c:primary> <c:dim>·</c:dim> <c:muted>이번 주 변이</c:muted> <modifiers>"
 
   modifier:
-    none: "<c:dim>변형 없음</c:dim>"
+    none: "<c:dim>변이 없음</c:dim>"
     separator: "<c:dim> · </c:dim>"
 
   # ---------------------------------------------------------------- 귀환 확인 화면
@@ -109,7 +109,7 @@ dungeon:
     crystal_fallback: "<c:epic>◆</c:epic> "
     gate:
       title: "균열 관문"
-      no_modifiers: "<c:muted>이번 주 변형 없음</c:muted>"
+      no_modifiers: "<c:muted>이번 주 변이 없음</c:muted>"
       theme_page: "<c:text>다른 균열 보기</c:text> <c:dim><page>/<pages></c:dim>"
       modifier:
         name: "<name>"
@@ -117,14 +117,14 @@ dungeon:
       season:
         name: "<c:primary>균열 시즌 <season></c:primary>"
         reset: "<c:muted>주간 초기화까지</c:muted> <c:text><time></c:text>"
-        lore: "<c:dim>초기화 때 변형 교체 · 순위는 시즌별 보관</c:dim>"
+        lore: "<c:dim>초기화 때 변이 교체 · 순위는 시즌별 보관</c:dim>"
       tier:
         name: "<c:accent>균열 단계 +<tier></c:accent>"
         keystone: "<c:muted>열 수 있는 최고 단계</c:muted> <c:accent>+<keystone></c:accent>"
         health: "<c:muted>적 체력</c:muted> <c:hp><value></c:hp>"
         damage: "<c:muted>적 공격력</c:muted> <c:fire><value></c:fire>"
         ilvl: "<c:muted>보상 아이템 레벨</c:muted> <c:text><ilvl></c:text>"
-        ilvl_ascended: "<c:muted>보상 아이템 레벨</c:muted> <c:legendary><ilvl> · 초월</c:legendary>"
+        ilvl_ascended: "<c:muted>보상 아이템 레벨</c:muted> <c:legendary><ilvl> · 승천</c:legendary>"
         crystals: "<c:muted>정화 보상</c:muted> <icon><c:epic><amount></c:epic>"
         ascend_hint: "<c:dim>+<tier> 이상 정화 시 레벨 100 초과 장비</c:dim>"
         hint: "<c:dim>제한 시간 안에 정화하면 열쇠 상승 · 여유가 클수록 최대 +3</c:dim>"
@@ -224,18 +224,20 @@ dungeon:
       keystone: "<c:dim>  ·</c:dim> <c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent> <c:dim>· 정화 <clears>회 · 시간 내 <timed>회</c:dim>"
       reset: "<c:dim>  ·</c:dim> <c:muted>주간 초기화까지</c:muted> <c:text><time></c:text>"
       modifier: "<c:dim>  ·</c:dim> <name> <c:dim>—</c:dim> <desc>"
-      no_modifiers: "<c:dim>  · 이번 주 변형 없음</c:dim>"
+      no_modifiers: "<c:dim>  · 이번 주 변이 없음</c:dim>"
     admin:
       list_header: "<prefix><c:text>균열 인스턴스</c:text> <c:dim>· 진행 <active> · 정리 <cleaning> · 최대 <capacity></c:dim>"
       list_empty: "<c:dim>  진행 중인 균열 없음</c:dim>"
       list_line: "<c:dim>  ·</c:dim> <c:text><line></c:text>"
+      rooms_header: "<prefix><c:text>균열 방</c:text> <c:dim>· <count>개</c:dim>"
+      no_room: "<c:error>방 #<index> 없음 · 진행 중인 균열 안에서만</c:error>"
       ended: "<prefix><c:text>균열 #<id> 종료</c:text>"
       no_run: "<c:error>균열 #<id> 없음</c:error>"
       no_theme: "<c:error>알 수 없는 균열 테마 · <theme></c:error>"
       no_character: "<c:error>캐릭터가 불러와진 대상 없음</c:error>"
       keystone_set: "<prefix><c:text><name></c:text> <c:muted>균열 열쇠</c:muted> <c:accent>+<keystone></c:accent>"
       season: "<prefix><c:text>시즌 <season></c:text> <c:dim>· 초기화까지 <time></c:dim>"
-      modifiers_weekly: "<prefix><c:text>이번 주 변형</c:text> <c:dim><ids></c:dim>"
+      modifiers_weekly: "<prefix><c:text>이번 주 변이</c:text> <c:dim><ids></c:dim>"
       modifier_line: "<c:dim>  · <id></c:dim> <name> <c:dim>가중치 <weight> · 배제 <excludes></c:dim>"
       test_ok: "<c:success>  ✔ <theme></c:success> <c:dim>방 <rooms> · 블록 <blocks> · 종류 <palette> · <width>×<depth> · 예비 배치 <fallback></c:dim>"
       test_bad: "<c:error>  ✘ <theme></c:error> <c:dim>방 <rooms> · 블록 <blocks></c:dim> <c:error>잘못된 블록 <invalid></c:error>"

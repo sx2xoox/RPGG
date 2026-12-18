@@ -3,6 +3,7 @@ package gg.resona.zone.worldgen;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
@@ -31,12 +32,22 @@ public final class BuildQueue {
 
     /** Work item: {@code planner} runs on the main thread once the {@code probe} chunk is loaded. */
     private record Job(String name, World world, int probeX, int probeZ, Function<World, BlockPlan> planner,
-                       CompletableFuture<BlockPlan> result) {
+                       CompletableFuture<BlockPlan> result, Options options) {
+    }
+
+    /**
+     * Per-job options: {@code resumeCells} skips that many leading cells (a resumed build whose plan is unchanged —
+     * the restore, sweep and terrain passes are skipped too when it is positive); {@code progress} is called on the
+     * main thread about every two seconds and once at the end with the number of cells handled so far.
+     */
+    public record Options(long resumeCells, java.util.function.LongConsumer progress) {
+        public static final Options NONE = new Options(0, null);
     }
 
     private final Plugin plugin;
     private final Logger log;
     private final long budgetNanos;
+    private java.util.function.IntSupplier budgetMillis;
     private final ArrayDeque<Job> queue = new ArrayDeque<>();
     private final Map<String, BlockData> dataCache = new HashMap<>();
     private final Set<String> warned = ConcurrentHashMap.newKeySet();
@@ -56,14 +67,40 @@ public final class BuildQueue {
      * planner fails or the queue is closed.
      */
     public CompletableFuture<BlockPlan> submit(String name, World world, int probeX, int probeZ, Function<World, BlockPlan> planner) {
+        return submit(name, world, probeX, probeZ, planner, Options.NONE);
+    }
+
+    public CompletableFuture<BlockPlan> submit(String name, World world, int probeX, int probeZ, Function<World, BlockPlan> planner,
+                                               Options options) {
         CompletableFuture<BlockPlan> f = new CompletableFuture<>();
         if (closed) {
             f.completeExceptionally(new IllegalStateException("build queue closed"));
             return f;
         }
-        queue.add(new Job(name, world, probeX, probeZ, planner, f));
+        queue.add(new Job(name, world, probeX, probeZ, planner, f, options == null ? Options.NONE : options));
         if (active == null) next();
         return f;
+    }
+
+    /**
+     * Replaces the fixed per-tick budget with a supplier read every tick (e.g. less while players are online,
+     * docs/WORLD.md §8). Null restores the configured budget.
+     */
+    public void budget(java.util.function.IntSupplier millis) {
+        this.budgetMillis = millis;
+    }
+
+    /** Names of queued (not yet running) jobs, in order. */
+    public List<String> queued() {
+        List<String> out = new ArrayList<>();
+        for (Job j : queue) out.add(j.name());
+        return out;
+    }
+
+    /** Cells handled by the running job so far and its total, or null when idle. */
+    public long[] progress() {
+        Runner r = runner;
+        return r == null ? null : new long[]{r.index, r.plan.cells().size()};
     }
 
     public boolean busy() {
@@ -154,6 +191,17 @@ public final class BuildQueue {
         if (!closed) next();
     }
 
+    /** Plants and trees a sweep removes (never terrain, water or placed structure blocks). */
+    static boolean vegetation(Material m) {
+        if (Tag.LOGS.isTagged(m) || Tag.LEAVES.isTagged(m) || Tag.FLOWERS.isTagged(m) || Tag.SAPLINGS.isTagged(m)) return true;
+        return switch (m) {
+            case SHORT_GRASS, TALL_GRASS, FERN, LARGE_FERN, DEAD_BUSH, BUSH, FIREFLY_BUSH, LEAF_LITTER, VINE, SWEET_BERRY_BUSH,
+                 BROWN_MUSHROOM, RED_MUSHROOM, BEE_NEST, SHORT_DRY_GRASS, TALL_DRY_GRASS, MOSS_CARPET, PINK_PETALS, WILDFLOWERS,
+                 GLOW_LICHEN, HANGING_ROOTS, SNOW -> true;
+            default -> false;
+        };
+    }
+
     BlockData data(BlockSpec spec) {
         String key = spec.material() + spec.dataString();
         BlockData d = dataCache.get(key);
@@ -173,27 +221,39 @@ public final class BuildQueue {
         return d;
     }
 
-    /** Ticking applier of one job. */
+    /** Ticking applier of one job: restore → sweep → terrain → cells. */
     private final class Runner implements Runnable {
         private final Job job;
         private final BlockPlan plan;
         private final List<long[]> chunks;
         private final Iterator<BlockPlan.TerrainOp> ops;
+        private final Iterator<BlockPlan.RestoreOp> restores;
+        private final Iterator<BlockPlan.SweepOp> sweeps;
         private BlockPlan.TerrainOp op;
+        private BlockPlan.RestoreOp rop;
+        private BlockPlan.SweepOp sop;
         private int colX;
         private int colZ;
+        private int rx, rz;
+        private int sx, sz;
         private Iterator<Map.Entry<Long, BlockSpec>> cells;
         private BukkitTask task;
         private long placed;
+        long index;
+        private long lastReport;
 
         Runner(Job job, BlockPlan plan, List<long[]> chunks) {
             this.job = job;
             this.plan = plan;
             this.chunks = chunks;
-            this.ops = plan.terrain().iterator();
+            boolean resumed = job.options().resumeCells() > 0;
+            this.ops = resumed ? java.util.Collections.emptyIterator() : plan.terrain().iterator();
+            this.restores = resumed ? java.util.Collections.emptyIterator() : plan.restores().iterator();
+            this.sweeps = resumed ? java.util.Collections.emptyIterator() : plan.sweeps().iterator();
         }
 
         void start() {
+            lastReport = System.nanoTime();
             task = plugin.getServer().getScheduler().runTaskTimer(plugin, this, 1L, 1L);
         }
 
@@ -206,16 +266,53 @@ public final class BuildQueue {
             for (long[] c : chunks) job.world().removePluginChunkTicket((int) c[0], (int) c[1], plugin);
         }
 
+        private long budget() {
+            java.util.function.IntSupplier b = budgetMillis;
+            return b == null ? budgetNanos : Math.max(1, b.getAsInt()) * 1_000_000L;
+        }
+
         @Override
         public void run() {
-            long deadline = System.nanoTime() + budgetNanos;
+            long now = System.nanoTime();
+            long deadline = now + budget();
             World w = job.world();
             try {
                 while (System.nanoTime() < deadline) {
+                    if (restores.hasNext() || rop != null) {
+                        if (rop == null) {
+                            rop = restores.next();
+                            rx = rop.x0();
+                            rz = rop.z0();
+                        }
+                        restoreColumn(w, rop, rx, rz);
+                        if (++rz > rop.z1()) {
+                            rz = rop.z0();
+                            if (++rx > rop.x1()) rop = null;
+                        }
+                        continue;
+                    }
+                    if (sweeps.hasNext() || sop != null) {
+                        if (sop == null) {
+                            sop = sweeps.next();
+                            sx = sop.x0();
+                            sz = sop.z0();
+                        }
+                        if (sop.contains(sx, sz)) sweepColumn(w, sop, sx, sz);
+                        if (++sz > sop.z1()) {
+                            sz = sop.z0();
+                            if (++sx > sop.x1()) sop = null;
+                        }
+                        continue;
+                    }
                     if (cells == null) {
                         if (op == null || !advanceColumn()) {
                             if (!ops.hasNext()) {
                                 cells = plan.cells().entrySet().iterator();
+                                long skip = job.options().resumeCells();
+                                while (index < skip && cells.hasNext()) {
+                                    cells.next();
+                                    index++;
+                                }
                                 continue;
                             }
                             op = ops.next();
@@ -229,6 +326,7 @@ public final class BuildQueue {
                     if (!cells.hasNext()) {
                         task.cancel();
                         release();
+                        report();
                         log.info("Build '" + job.name() + "' done: " + placed + " blocks changed");
                         finish(job, plan);
                         return;
@@ -237,12 +335,67 @@ public final class BuildQueue {
                         Map.Entry<Long, BlockSpec> e = cells.next();
                         long k = e.getKey();
                         put(w.getBlockAt(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k)), e.getValue());
+                        index++;
                     }
+                }
+                if (System.nanoTime() - lastReport > 2_000_000_000L) {
+                    lastReport = System.nanoTime();
+                    report();
                 }
             } catch (RuntimeException e) {
                 task.cancel();
                 release();
                 fail(job, e);
+            }
+        }
+
+        private void report() {
+            java.util.function.LongConsumer p = job.options().progress();
+            if (p != null && cells != null) p.accept(index);
+        }
+
+        private void restoreColumn(World w, BlockPlan.RestoreOp r, int x, int z) {
+            int lo = Math.max(w.getMinHeight(), r.y0()), hi = Math.min(w.getMaxHeight() - 1, r.y1());
+            for (int y = lo; y <= hi; y++) put(w.getBlockAt(x, y, z), r.source().at(x, y, z));
+        }
+
+        private void sweepColumn(World w, BlockPlan.SweepOp t, int x, int z) {
+            int lo = Math.max(w.getMinHeight(), t.yMin()), hi = Math.min(w.getMaxHeight() - 1, t.yMax());
+            for (int y = lo; y <= hi; y++) {
+                Block b = w.getBlockAt(x, y, z);
+                Material m = b.getType();
+                if (m.isAir() || !vegetation(m)) continue;
+                if (plan.get(x, y, z) != null) continue;
+                if (Tag.LOGS.isTagged(m) || Tag.LEAVES.isTagged(m)) fellTree(w, t, x, y, z);
+                else put(b, BlockSpec.AIR);
+            }
+        }
+
+        /** Removes the log/leaf component at (x, y, z), staying within the sweep's reach. */
+        private void fellTree(World w, BlockPlan.SweepOp t, int x, int y, int z) {
+            ArrayDeque<int[]> open = new ArrayDeque<>();
+            java.util.HashSet<Long> seen = new java.util.HashSet<>();
+            open.add(new int[]{x, y, z});
+            seen.add(BlockPlan.key(x, y, z));
+            int budget = 6000;
+            while (!open.isEmpty() && budget-- > 0) {
+                int[] p = open.poll();
+                Block b = w.getBlockAt(p[0], p[1], p[2]);
+                Material m = b.getType();
+                if (!(Tag.LOGS.isTagged(m) || Tag.LEAVES.isTagged(m) || m == Material.VINE || m == Material.BEE_NEST)) continue;
+                if (plan.get(p[0], p[1], p[2]) != null) continue;
+                if (p[1] < t.yMin()) continue;
+                put(b, BlockSpec.AIR);
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dy = -1; dy <= 1; dy++) {
+                        for (int dz = -1; dz <= 1; dz++) {
+                            if (dx == 0 && dy == 0 && dz == 0) continue;
+                            int nx = p[0] + dx, ny = p[1] + dy, nz = p[2] + dz;
+                            if (nx < t.x0() - t.reach() || nx > t.x1() + t.reach() || nz < t.z0() - t.reach() || nz > t.z1() + t.reach()) continue;
+                            if (seen.add(BlockPlan.key(nx, ny, nz))) open.add(new int[]{nx, ny, nz});
+                        }
+                    }
+                }
             }
         }
 

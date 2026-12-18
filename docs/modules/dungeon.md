@@ -118,7 +118,7 @@ context = {time_seconds, party_size, timed, tier, rift})`. 기여 없는(AFK) �
 - **보상**(멤버별 개인): 균열 결정·공명 파편(지갑), `rift_guardian`(초과 시 `overtime-table`) 개인 추첨 → 인벤토리(넘치면 우편),
   경험치 `mobXp(몹 레벨, BOSS) × (1 + clear-xp-per-tier × (단계-1))`(초과 시 절반), 보물·레버 상자 개인 1회,
   잡몹 전리품은 소유권 있는 개인 드롭. 아이템 레벨: 레벨 + min(5, (단계-1)/3) (최대 100),
-  레벨 100이 `ascend-threshold` 초과 단계를 깨면 초월 100 + 2×(단계-임계), 최대 `max-item-level`(150).
+  레벨 100이 `ascend-threshold` 초과 단계를 깨면 승천 100 + 2×(단계-임계), 최대 `max-item-level`(150).
 - **변이**: 매주 `modifiers.count` 개, 시즌 번호·`salt` 로 결정(모든 서버 동일). `force` 로 고정 가능, 상호 배제 존중.
 
 | id | 이름 | 효과 |
@@ -210,6 +210,7 @@ death-penalty, disconnect-grace, room-reset, meter-fraction, puzzle-bonus, layou
 | `/rpgrift start <theme\|random> <tier>` | 관문·열쇠·카운트다운 없이 내 파티로 개방 |
 | `/rpgrift keystone <player> <tier>` | 열쇠 설정 |
 | `/rpgrift test [seed]` | 모든 테마 생성·블록 검증·크기 보고 |
+| `/rpgrift room [index]` | 내 균열의 방 목록 / 문 없는 벽 쪽 시점으로 이동(점검·스크린샷) |
 | `/rpgrift season` / `modifiers` | 시즌·초기화 / 주간 변이와 전체 풀 |
 
 ## 10. 메뉴
@@ -282,7 +283,7 @@ death-penalty, disconnect-grace, room-reset, meter-fraction, puzzle-bonus, layou
   복도 직선, 문 폭, 시드 결정성·다양성, 슬롯 크기, 예비 배치 빈도.
 - `RiftBuilderTest`: 7 테마 × 6 시드 — 문 개구부 3×4 공기, 생성 지점 내부·빈 칸·머리 공간, 귀환석·상자·레버 배치,
   레버 순서 순열, 블록 범위, 결정성, 좌표 패킹.
-- `LogicTest`: 단계 스케일, 보상 아이템 레벨(초월 포함), 결정·시간, 열쇠 선택·상승·하락, 슬롯 할당·재사용·오류,
+- `LogicTest`: 단계 스케일, 보상 아이템 레벨(승천 포함), 결정·시간, 열쇠 선택·상승·하락, 슬롯 할당·재사용·오류,
   슬롯 원점, 주간 시즌 경계, 변이 추첨(결정성·배제·가중치 0·force), 공세 계획.
 - `BundledContentTest`: 번들 콘텐츠 0 이슈, 필수 변이 5종, 지역당 테마 1, 몹 풀(존재·지상형·등급), 접사·입자, 팔레트 블록.
 - `LangKeysTest`: 코드의 모든 `dungeon.*` 키 존재, 팔레트 색만, 어투.

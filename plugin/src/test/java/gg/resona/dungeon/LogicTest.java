@@ -221,4 +221,23 @@ class LogicTest {
         assertEquals(WavePlanner.plan(RoomType.COMBAT, 3, 4, normals, elites, new SplittableRandom(9), t),
                 WavePlanner.plan(RoomType.COMBAT, 3, 4, normals, elites, new SplittableRandom(9), t));
     }
+
+    // ------------------------------------------------------------------ leaderboard identity
+
+    @Test
+    void partyGroupKeyIgnoresOrderAndFallsBackToNames() {
+        var a = new gg.resona.dungeon.data.LeaderboardRepo.Member(42, "acc", "Mira", "cantor");
+        var b = new gg.resona.dungeon.data.LeaderboardRepo.Member(7, "acc2", "Bran", "vanguard");
+        String ids = gg.resona.dungeon.data.LeaderboardRepo.memberIds(List.of(a, b));
+        assertEquals("7,42", ids);
+        assertEquals(ids, gg.resona.dungeon.data.LeaderboardRepo.memberIds(List.of(b, a)));
+        String k1 = gg.resona.dungeon.data.LeaderboardRepo.groupKey(ids, "Mira, Bran");
+        String k2 = gg.resona.dungeon.data.LeaderboardRepo.groupKey("42,7", "Bran, Mira");
+        assertEquals(k1, k2, "same characters, any order");
+        // rows written before character ids were stored group by names
+        assertEquals(gg.resona.dungeon.data.LeaderboardRepo.groupKey("", "Mira, Bran"),
+                gg.resona.dungeon.data.LeaderboardRepo.groupKey(null, "Bran, Mira"));
+        assertFalse(gg.resona.dungeon.data.LeaderboardRepo.groupKey("", "Mira, Bran").equals(k1));
+        assertFalse(gg.resona.dungeon.data.LeaderboardRepo.groupKey("7,43", null).equals(k1));
+    }
 }

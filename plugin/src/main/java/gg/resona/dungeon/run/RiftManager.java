@@ -127,11 +127,19 @@ public final class RiftManager {
     public void config(RiftConfig c) {
         this.config = c;
         writer.budgets(c.buildBlocksPerTick(), c.clearBlocksPerTick());
-        if (runs.isEmpty() && slots.count(SlotAllocator.State.CLEANING) == 0 && slots.capacity() != c.maxInstances()) {
-            slots = new SlotAllocator(c.maxInstances());
-        }
+        applyCapacity();
         repo.cacheSeconds(c.cacheSeconds());
         weeklySeason = -1;
+    }
+
+    /**
+     * Resizes the slot grid once nothing holds a slot. A run closed while its layout or blocks were still being made
+     * keeps its slot ACTIVE until that callback releases it, so the check is on slot states, not on {@link #runs}.
+     */
+    private void applyCapacity() {
+        if (slots.capacity() == config.maxInstances()) return;
+        if (!runs.isEmpty() || slots.count(SlotAllocator.State.FREE) != slots.capacity()) return;
+        slots = new SlotAllocator(config.maxInstances());
     }
 
     BlockWriter writer() {
@@ -295,6 +303,22 @@ public final class RiftManager {
         return out;
     }
 
+    /** Admin: room list of the player's run (index, type, phase, size). Empty when not in a built run. */
+    public List<String> describeRooms(Player p) {
+        RiftRun r = runOf(p);
+        return r == null ? List.of() : r.describeRooms();
+    }
+
+    /** Admin: teleports a member of a running rift to a room's viewpoint (inspection, screenshots). */
+    public boolean gotoRoom(Player p, int index) {
+        RiftRun r = runOf(p);
+        if (r == null || r.state == RiftRun.State.PREPARING || r.state == RiftRun.State.CLOSED) return false;
+        Location at = r.viewpoint(index);
+        if (at == null) return false;
+        p.teleportAsync(at);
+        return true;
+    }
+
     // ------------------------------------------------------------------ season and modifiers
 
     public RiftSeason season() {
@@ -421,7 +445,13 @@ public final class RiftManager {
             run.forfeit(m, false);
             return;
         }
-        if (run.state != RiftRun.State.RUNNING || !m.present || m.online) return;
+        if (!m.present || m.online) return;
+        if (run.state != RiftRun.State.RUNNING) {
+            // back after the run ended (or while it is closing): the login put them at the gate, nothing to rejoin
+            m.present = false;
+            release(p.getUniqueId(), run);
+            return;
+        }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (p.isOnline() && run.state == RiftRun.State.RUNNING && m.present && !m.online) run.onRejoin(p, m);
         }, 10L);
@@ -615,6 +645,7 @@ public final class RiftManager {
     public void tick(long tick) {
         writer.tick();
         if (tick % 5 != 0) return;
+        if (tick % 100 == 0) applyCapacity();
         long now = System.currentTimeMillis();
         for (RiftRun run : List.copyOf(runs.values())) {
             try {

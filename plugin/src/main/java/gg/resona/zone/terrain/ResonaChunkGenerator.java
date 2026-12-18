@@ -179,6 +179,53 @@ public final class ResonaChunkGenerator extends ChunkGenerator {
         record(t0);
     }
 
+    /**
+     * The generated column at (x, z) from {@code y0} to {@code y1} (terrain, water, air), for restoring a structure's
+     * old footprint before a changed plan is built (docs/WORLD.md §8). Same rules as {@link #generateNoise} for the
+     * ground; vanilla decorations, lake ice details and sky islands are not reproduced.
+     */
+    public Material[] column(int x, int z, int y0, int y1, int minY, int maxY) {
+        TerrainModel.Column[] n = new TerrainModel.Column[5];
+        int[] top = new int[5], water = new int[5];
+        int[][] off = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int i = 0; i < 5; i++) {
+            n[i] = new TerrainModel.Column();
+            model.sample(x + off[i][0], z + off[i][1], n[i]);
+            top[i] = Math.max(minY + 2, Math.min(maxY - 40, (int) Math.floor(n[i].h)));
+            water[i] = n[i].water;
+        }
+        int need = Integer.MIN_VALUE;
+        for (int i = 1; i < 5; i++) {
+            if (water[i] == TerrainModel.NONE) continue;
+            if (water[0] != TerrainModel.NONE && water[0] >= water[i]) continue;
+            if (top[0] >= water[i] - 1) continue;
+            need = Math.max(need, water[i] - 1);
+        }
+        TerrainModel.Column c = n[0];
+        int t = top[0], wl = water[0];
+        if (need != Integer.MIN_VALUE) {
+            t = need;
+            wl = TerrainModel.NONE;
+            c.rock = Math.max(c.rock, 0.3);
+        }
+        int slope = 0;
+        for (int i = 1; i < 5; i++) slope = Math.max(slope, Math.abs(t - top[i]));
+        Surface.Ctx ctx = new Surface.Ctx();
+        fillCtx(ctx, c, x, z, t, wl, slope);
+        ctx.sill = wl == TerrainModel.NONE && c.river >= 0 && c.riverD < c.riverHalf && c.lake < 0;
+        int soil = surface.soilDepth(ctx);
+        Material[] out = new Material[y1 - y0 + 1];
+        for (int y = y0; y <= y1; y++) {
+            Material m;
+            if (y <= minY) m = Material.BEDROCK;
+            else if (y <= t) m = surface.block(ctx, y, t - y, soil);
+            else if (wl != TerrainModel.NONE && y < wl) m = Material.WATER;
+            else m = Material.AIR;
+            out[y - y0] = m;
+        }
+        return out;
+    }
+
     private void record(long t0) {
         chunks.incrementAndGet();
         nanos.addAndGet(System.nanoTime() - t0);

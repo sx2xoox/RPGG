@@ -90,7 +90,26 @@ public final class ZoneService {
     }
 
     void anchors(Map<String, Location> anchors) {
-        this.anchors = Collections.unmodifiableMap(new LinkedHashMap<>(anchors));
+        this.hubAnchors = new LinkedHashMap<>(anchors);
+        publishAnchors();
+    }
+
+    /**
+     * Anchors of structures built on the RPG continent (gg.resona.zone.build), named {@code <site>.<anchor>}, merged
+     * after the hub's. Replaces the previous site anchors.
+     */
+    public void siteAnchors(Map<String, Location> anchors) {
+        this.siteAnchors = new LinkedHashMap<>(anchors);
+        publishAnchors();
+    }
+
+    private Map<String, Location> hubAnchors = new LinkedHashMap<>();
+    private Map<String, Location> siteAnchors = new LinkedHashMap<>();
+
+    private void publishAnchors() {
+        Map<String, Location> all = new LinkedHashMap<>(hubAnchors);
+        siteAnchors.forEach(all::putIfAbsent);
+        this.anchors = Collections.unmodifiableMap(all);
     }
 
     // ------------------------------------------------------------------ zones

@@ -30,13 +30,17 @@ import java.util.concurrent.CompletableFuture;
  */
 public final class LeaderboardMenu extends Menu {
 
+    /** Fallback tab order when the class module is absent. */
     static final List<String> CLASSES = List.of("vanguard", "seeker", "arcanist", "cantor", "lasher", "dancer");
+    /** Tab slots in row 0 (4 is the centre ornament). */
+    static final int[] CLASS_TAB_SLOTS = {1, 2, 3, 5, 6, 7};
     static final int[] ENTRY_SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34,
             37, 38, 39, 40, 41, 42, 43};
 
     private final RiftManager mgr;
     private final PlayerSession session;
     private final Runnable back;
+    private final List<String> classes;
     private boolean partyMode;
     private String classId;
     private int party = 1;
@@ -50,10 +54,19 @@ public final class LeaderboardMenu extends Menu {
         this.mgr = mgr;
         this.session = session;
         this.back = back;
-        String own = session.hasCharacter() ? session.classId() : CLASSES.getFirst();
-        this.classId = CLASSES.contains(own) ? own : CLASSES.getFirst();
+        this.classes = classTabs(mgr);
+        String own = session.hasCharacter() ? session.classId() : classes.getFirst();
+        this.classId = classes.contains(own) ? own : classes.getFirst();
         this.season = Math.max(1, mgr.season().index());
         this.party = Math.clamp(mgr.partyHook().members(viewer).size(), 1, 5);
+    }
+
+    /** Playable classes in design order (class module), else the built-in six. */
+    private static List<String> classTabs(RiftManager mgr) {
+        List<String> out = new java.util.ArrayList<>();
+        mgr.plugin().services().find(gg.resona.clazz.ClassService.class)
+                .ifPresent(c -> c.playable().forEach(d -> out.add(d.id())));
+        return out.isEmpty() ? CLASSES : List.copyOf(out);
     }
 
     /** Starts the query and opens the menu (rows appear when the query completes). */
@@ -110,14 +123,14 @@ public final class LeaderboardMenu extends Menu {
                 }));
             }
         } else {
-            for (int i = 0; i < CLASSES.size(); i++) {
-                String id = CLASSES.get(i);
+            for (int i = 0; i < classes.size() && i < CLASS_TAB_SLOTS.length; i++) {
+                String id = classes.get(i);
                 boolean on = id.equals(classId);
                 ItemStack icon = RiftIcons.base(on ? Material.LIME_DYE : Material.GRAY_DYE, "gui/class/" + id)
                         .name(Messages.item(on ? "dungeon.menu.board.class_tab_on" : "dungeon.menu.board.class_tab",
                                 Text.ph("class", mgr.className(id))))
                         .glint(on).hideVanillaTooltip().menuItem().build();
-                set(1 + i + (i >= 3 ? 1 : 0), Button.of(icon, ctx -> {
+                set(CLASS_TAB_SLOTS[i], Button.of(icon, ctx -> {
                     if (classId.equals(id)) return;
                     classId = id;
                     switched();

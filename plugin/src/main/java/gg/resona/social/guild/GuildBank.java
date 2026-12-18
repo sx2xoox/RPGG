@@ -80,6 +80,15 @@ public final class GuildBank {
         busy.remove(key(tab, slot));
     }
 
+    /**
+     * How many items one withdrawal hands out: the whole stack (or one item) cut down to today's remaining allowance
+     * (the daily limit counts items, not stacks). 0 = nothing may be taken.
+     */
+    public static int withdrawAmount(int stack, boolean one, int allowance) {
+        if (stack <= 0 || allowance <= 0) return 0;
+        return Math.min(one ? 1 : stack, allowance);
+    }
+
     /** First empty, idle slot of a tab, or -1. */
     public int firstEmpty(int tab) {
         for (int i = 0; i < TAB_SIZE; i++) if (!slots.containsKey(key(tab, i)) && !busy(tab, i)) return i;

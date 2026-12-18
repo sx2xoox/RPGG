@@ -6,6 +6,7 @@ keys:
   "q": xp.0
   "r": ink.4
   "s": ink.3
+  "w": fire.2
   "1": leather.1
   "2": leather.0
   "3": ink.3
@@ -17,9 +18,9 @@ pixels: |
   ..oooo....oooo..
   .opqpro..opqrso.
   .oqoqso..oqorso.
-  .o2132o..o2133o.
-  .o3243o..o3244o.
-  .o2132o..o2133o.
+  .o2w32o..o2w33o.
+  .o32w3o..o32w4o.
+  .o2w32o..o2w33o.
   o12333o.o123334o
   o23344o.o234444o
   o44444o.o444444o

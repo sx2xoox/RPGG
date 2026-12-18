@@ -37,8 +37,29 @@ public final class BuiltState {
         public long builtAt;
     }
 
+    /**
+     * A structure placed by the site build planner (gg.resona.zone.build.StructureService): which plan version it was
+     * built from, where (so a changed plan can restore the old footprint first) and how far the build got.
+     */
+    public static final class Structure {
+        public String planner;
+        public int version;
+        public String signature;
+        /** Inclusive footprint {minX, minZ, maxX, maxZ} and vertical range of the cells. */
+        public int[] bbox;
+        public int minY;
+        public int maxY;
+        /** planned | building | done */
+        public String phase;
+        /** Cells handled so far (resume point while building). */
+        public long cells;
+        public long total;
+        public long builtAt;
+    }
+
     public Hub hub;
     public Map<String, Shrine> shrines = new LinkedHashMap<>();
+    public Map<String, Structure> structures = new LinkedHashMap<>();
 
     public static BuiltState load(World world) {
         String json = world.getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
@@ -47,6 +68,7 @@ public final class BuiltState {
             BuiltState s = GSON.fromJson(json, BuiltState.class);
             if (s == null) return new BuiltState();
             if (s.shrines == null) s.shrines = new LinkedHashMap<>();
+            if (s.structures == null) s.structures = new LinkedHashMap<>();
             return s;
         } catch (JsonParseException e) {
             return new BuiltState();

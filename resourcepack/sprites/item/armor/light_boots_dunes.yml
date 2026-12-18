@@ -10,6 +10,9 @@ keys:
   "2": leather.2
   "3": leather.1
   "4": leather.0
+  "5": parch.4
+  "6": parch.3
+  "7": parch.2
 pixels: |
   ................
   ................
@@ -17,9 +20,9 @@ pixels: |
   ..oooo....oooo..
   .opqpro..opqrso.
   .oqoqso..oqorso.
-  .o2132o..o2133o.
-  .o3243o..o3244o.
-  .o2132o..o2133o.
+  .o5566o..o5566o.
+  .o6677o..o6677o.
+  .o5566o..o5566o.
   o12333o.o123334o
   o23344o.o234444o
   o44444o.o444444o

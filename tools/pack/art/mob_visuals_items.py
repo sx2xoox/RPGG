@@ -88,27 +88,29 @@ def bandit_cleaver():
 
 
 def bran_cleaver():
-    keys = {"A": "steel.3", "B": "steel.2", "C": "steel.1", "D": "steel.0", "k": "ink.2", "g": "gold.4",
-            "G": "gold.2", "h": "hp.2", "H": "hp.1", "j": "hp.0", "l": "leather.2", "L": "leather.1"}
-    # two-handed kitchen cleaver: broad 45-degree slab with a squared tip and a hanging hole, black bolster,
-    # gold rivet pair, leather grip, red rag knotted under the bolster
+    keys = {"A": "steel.3", "B": "steel.2", "C": "steel.1", "D": "steel.0", "k": "ink.4", "K": "ink.3",
+            "g": "gold.4", "G": "gold.2", "h": "hp.2", "H": "hp.1", "j": "hp.0", "l": "leather.2", "L": "leather.1",
+            "q": "steel.1", "Q": "steel.0"}
+    # two-handed kitchen cleaver: broad 45-degree slab, honed bright edge (upper-left), flat face with one
+    # perpendicular sheen, darkened thick spine, hanging hole by the squared tip; black bolster with a gold rivet
+    # pair, leather grip, red rag knotted under the bolster with two hanging tails, steel butt cap
     return keys, [
         "................",
-        "...........A....",
-        "..........ABB...",
-        ".........ABBBC..",
-        "........ABBBBkC.",
-        ".......ABBBBBCD.",
-        "......ABBBBBCD..",
-        ".....ABBBBBCD...",
-        "....ABBBBBCD....",
-        "....DgBBBCD.....",
-        ".....DGBCD......",
-        "....lLDCD.......",
-        "...lLLhD........",
-        "..lLL.Hh........",
-        ".CD....jH.......",
-        "........j.......",
+        "..........A.....",
+        ".........ABB....",
+        "........ABABB...",
+        ".......ABABoCC..",
+        "......ABBBBCCDD.",
+        ".....ABBBBCCCD..",
+        "....ABBBBCCCD...",
+        "....kBBBCCCD....",
+        "....kgBBCCD.....",
+        "....hKKCCD......",
+        "...lHHKGD.......",
+        "..lL.H..........",
+        ".lL..j..........",
+        ".qQ.............",
+        "................",
     ]
 
 
@@ -144,13 +146,13 @@ def rust_greataxe():
     return keys, [
         "................",
         ".....sSb........",
-        "....sSbBBC......",
-        "...sSBBBBCDEwWX.",
-        "....sSBBCCDwWX..",
-        "...sSBBCCDwWX...",
-        "....sSBCCwWX....",
-        "...sSCCDwWX.....",
-        "....sSDwWX......",
+        "....sSbbBC......",
+        "...sSbbBBCDEwWX.",
+        "....sSbBBCDqWX..",
+        "...sSBBBCDEwX...",
+        "....sSBCDEwX....",
+        "...sSCCDEwX.....",
+        "....sSDEwX......",
         ".....swWX.......",
         ".....wWX........",
         "....qqQ.........",
@@ -210,22 +212,23 @@ def _bow_frame(pull):
 
 # ---------------------------------------------------------------------------------------------- tundra
 def hushed_blade():
-    keys = {"f": "common.3", "A": "frost.2", "B": "steel.3", "C": "steel.2", "g": "steel.3", "G": "steel.1",
+    keys = {"f": "frost.2", "A": "frost.1", "B": "steel.2", "C": "steel.1", "g": "steel.3", "G": "steel.1",
             "n": "mp.1", "N": "mp.0", "p": "frost.1", "P": "frost.0"}
-    # longsword: hoarfrost along the lit edge (white runs), cold steel, steel cross guard, navy grip, frost pommel
+    # slim longsword (2 px blade): cold dark steel with hoarfrost creeping up the lit edge (pale ice runs broken
+    # by a blue patch), short straight steel cross guard, navy grip, frost pommel
     return keys, [
         "................",
         ".............fB.",
         "............fBC.",
-        "...........fBC..",
-        "..........ABC...",
-        ".........ABC....",
-        "........fBC.....",
+        "...........ABC..",
+        "..........fBC...",
+        ".........fBC....",
+        "........ABC.....",
         "....g..fBC......",
-        "....GgABC.......",
+        "....GgfBC.......",
         ".....Gg.........",
         "....nNGg........",
-        "...nN..Gg.......",
+        "...nN..G........",
         "..nN............",
         ".pP.............",
         ".P..............",
@@ -234,26 +237,29 @@ def hushed_blade():
 
 
 def hushed_greatsword():
-    keys = {"f": "common.3", "A": "frost.2", "B": "steel.3", "C": "steel.2", "D": "steel.1", "g": "steel.3",
-            "G": "steel.1", "p": "frost.1", "P": "frost.0", "n": "mp.1", "N": "mp.0"}
-    # frost-steel greatsword: four-pixel blade, long guard with a frost bell inlay at the cross, navy grip
+    keys = {"f": "frost.2", "A": "steel.3", "p": "frost.1", "B": "steel.2", "D": "steel.1", "g": "steel.3",
+            "G": "steel.1", "b": "frost.2", "c": "frost.0", "n": "mp.1", "N": "mp.0", "q": "frost.1",
+            "Q": "frost.0"}
+    # frost-steel greatsword: a broad 4 px blade (ice rim, bright steel, pale-blue frost fuller, steel, shadow)
+    # that tapers to a point, a long cross guard with an inlaid frost bell at the cross, two-hand navy grip,
+    # frost pommel - twice the mass of the hushed knight's longsword
     return keys, [
         "................",
         ".............f..",
-        "............fC..",
-        "...........fBpD.",
-        "..........ABpD..",
-        ".........ABpD...",
-        "...g....fBpD....",
-        "...Gg..fBpD.....",
-        "....GgABCD......",
-        ".....pP.........",
-        "....nNGg........",
-        "...nN..Gg.......",
-        "..nN....G.......",
-        ".pP.............",
-        ".P..............",
-        "................",
+        "............fAp.",
+        "...........fApB.",
+        "..........fApBD.",
+        ".........fApBD..",
+        "........fApBD...",
+        "....gg.fApBD....",
+        ".....ggApBD.....",
+        "......gbGD......",
+        "......nGGG......",
+        ".....nN..GG.....",
+        "....nN....G.....",
+        "...nN...........",
+        "..qQ............",
+        "..Q.............",
     ]
 
 
@@ -361,96 +367,90 @@ def hush_axe():
 
 def executioner_axe():
     keys = dict(HUSH)
-    keys.update({"k": "ink.5", "K": "ink.4", "l": "ink.6"})
-    keys.update({"w": "wood.2", "W": "wood.1", "X": "wood.0"})
-    c = _canvas(keys)
-    c.diag(-14, 3, 15, 17, lambda d, t: "w" if t == 15 else "W" if t == 16 else "X")
-    c.diag(-13, -13, 15, 17, "G")
-    # half-moon blade: a crescent sweeping round the haft top on the upper-left, polished rim
-    put(c, [
-        "......eeA.......",
-        "....eeABBB......",
-        "...eABBBBC......",
-        "..eABBhBC.......",
-        "..eABBBC........",
-        ".eABBBC.........",
-        ".eABBC..........",
-        ".eABC...........",
-        "..eAC...........",
-        "...eC...........",
-    ], 0, 0)
-    # socket where the crescent meets the haft
-    put(c, ["CCD", "BCD", ".CD"], 9, 2)
-    # black cloth knotted under the blade, two tails
-    put(c, [
-        "lk....",
-        "kKk...",
-        ".kKk..",
-        "..k.K.",
-        "..K..K",
-    ], 7, 6)
-    return c
+    keys.update({"l": "ink.5", "k": "ink.4", "K": "ink.3"})
+    keys.update({"w": "wood.2", "X": "wood.0"})
+    # half-moon executioner's axe: one broad D-shaped black-iron blade whose straight back runs along the top
+    # of a dark wooden haft and whose great arc faces the upper-left - polished rim (bright where it faces the
+    # light), dark iron face, ink back plate with two gold rivets; a black cloth knotted under the blade with
+    # two hanging tails; gold butt ferrule. The haft is wood, not black, so the cloth does not merge into it.
+    return keys, [
+        ".......eeeA.....",
+        ".....eeABBBCD.e.",
+        "...eeABBBBBCDwX.",
+        "..eABBBBBBgDwX..",
+        ".eABBBBBBCDwX...",
+        ".eABBBBBCDwX....",
+        ".eAABBBgDwX.....",
+        ".AABBBCDwX......",
+        "..ABBCDwX.......",
+        "...ACDwX........",
+        "....AwX.........",
+        "....lK..........",
+        "...lkK..........",
+        "..wX.kK.........",
+        ".GH...K.........",
+        "................",
+    ]
 
 
 def hush_halberd():
     keys = dict(HUSH)
-    c = _canvas(keys)
-    # long black pole with gold rings
-    c.diag(-15, 9, 15, 16, lambda d, t: "w" if t == 15 else "X")
-    for d in (-11, -3, 4):
-        c.diag(d, d, 15, 16, "G")
-    # top spike
-    put(c, ["..e", ".eA", "eAB"], 12, 0)
-    # axe blade on the upper-left, hook on the lower-right
-    put(c, [
-        ".....eA..",
-        "...eeAB..",
-        "..eABBB..",
-        "..eABBC..",
-        "...eBCC..",
-        "....CC...",
-    ], 5, 1)
-    put(c, ["B.", "CB", ".C"], 13, 4)
-    # gold bell hanging from the socket on a short chain
-    put(c, [
-        "h.",
-        ".g",
-        "gGh",
-        "GGH",
-    ], 11, 6)
-    return c
+    # Order of Hush halberd: long black pole (ink) with two gold rings and a gold butt cap, steel top spike, a
+    # flared axe bit on the upper-left joined to the socket by a dark neck, a back hook on the lower-right from
+    # which a small gold bell hangs on a one-link chain (the Order's silenced bell)
+    return keys, [
+        "..............e.",
+        ".......eeA...eA.",
+        "......eABBCDDwX.",
+        "......eABBCDwXB.",
+        "......eABCDwX.C.",
+        "......eBCDwX..h.",
+        ".......CwX...gG.",
+        "........wX..ghH.",
+        ".......wX.......",
+        "......GH........",
+        ".....wX.........",
+        "....wX..........",
+        "...wX...........",
+        "..GH............",
+        ".wX.............",
+        ".GH.............",
+    ]
 
 
 # ---------------------------------------------------------------------------------------------- projectiles
 def orb_lightning():
-    keys = {"r": "lightning.2", "y": "lightning.1", "Y": "lightning.0", "c": "common.3", "w": "lightning.2",
+    keys = {"W": "common.3", "w": "lightning.2", "y": "lightning.1", "Y": "lightning.0",
             "h": "lightning.1@150"}
-    # 8 px ball: bright 1 px rim all round, yellow body shading to dark gold lower-right inside the rim,
-    # white core toward the light; two zigzag bolts (NE, SW) and two loose sparks
-    rows = [
-        "................",
-        ".............c..",
-        "............y...",
-        "...h.......yy...",
-        "......rrrr......",
-        ".....ryyyyr.....",
-        "....rycc wyYr....".replace(" ", ""),
-        "....rwccwyYr....",
-        "....rywwyyYr....",
-        "....ryyyyYYr....",
-        ".....ryYYYr.....",
-        "......rrrr......",
-        "....yy......h...",
-        "....y...........",
-        "...c............",
-        "................",
-    ]
-    return rows, keys
+    # crackling ball: white-hot heart, pale -> yellow plasma with a soft translucent fringe (no hard rim, so it
+    # never reads as a coin), four forked zigzag bolts leaping off the surface (NE, E, SW, W), each bolt one
+    # connected 8-neighbour line with a dark-gold kink so it holds on bright sky
+    g = [["." for _ in range(16)] for _ in range(16)]
+    cx = cy = 7.5
+    for y in range(16):
+        for x in range(16):
+            r = ((x - cx + 0.6) ** 2 + (y - cy + 0.6) ** 2) ** 0.5      # heart offset toward the light
+            q = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if q <= 3.4:
+                g[y][x] = "W" if r <= 1.0 else "w" if r <= 2.2 else "Y" if q > 2.6 and x + y >= 17 else "y"
+            elif q <= 4.1:
+                g[y][x] = "h"
+    bolts = {
+        "y": [(11, 4), (12, 3), (12, 2), (13, 1),          # NE: up and out, forked at the elbow
+              (12, 8), (13, 8), (14, 7),                   # E
+              (4, 11), (3, 12), (3, 13), (2, 14),          # SW
+              (3, 7), (2, 6), (1, 6)],                     # W
+        "w": [(13, 1), (14, 7), (2, 14), (1, 6)],          # bright bolt tips
+        "Y": [(12, 3), (3, 12), (13, 8), (2, 6)],          # dark-gold kink in each bolt
+    }
+    for k, pts in bolts.items():
+        for x, y in pts:
+            g[y][x] = k
+    return ["".join(r) for r in g], keys
 
 
 def orb_prism():
-    keys = {"w": "common.3", "a": "frost.2", "b": "frost.1", "c": "frost.0", "v": "vio.3", "x": "vio.2",
-            "h": "frost.2@120"}
+    keys = {"w": "common.3", "a": "frost.2", "b": "frost.1", "c": "frost.0", "v": "vio.3", "x": "vio.2"}
     # octahedral crystal seen point-on: four facets (lit frost / frost / violet / deep violet) meeting on white
     # ridges, a spectral glint on the lit facet, faint sparkle at the four tips
     grid = [["." for _ in range(16)] for _ in range(16)]
@@ -466,8 +466,6 @@ def orb_prism():
             grid[i][7] = "w"
     for (x, y, k) in ((4, 5, "w"), (5, 5, "w"), (11, 10, "v"), (10, 11, "v")):
         grid[y][x] = k
-    for (x, y) in ((7, 0), (0, 7), (15, 8), (8, 15)):
-        grid[y][x] = "h"
     return ["".join(r) for r in grid], keys
 
 
@@ -521,26 +519,31 @@ def orb_fire():
 
 def orb_void():
     keys = {"a": "vio.4", "b": "vio.3", "c": "vio.2", "d": "vio.1", "k": "vio.0", "K": "ink.0",
-            "w": "void.2", "h": "vio.3@140", "H": "vio.2@110"}
-    rows = [
-        "................",
-        "......H...H.....",
-        "....h.hbbbh.....",
-        ".....bbaaabb.H..",
-        "...hbaccccdbh...",
-        "....bcdkkkdcb...",
-        "...hacdkKKkdcah.",
-        "..H.acdkKKKdca..",
-        "...hacdKKKkdcah.",
-        "....bcdkkkdcb...",
-        "...hbcwddcdbh...",
-        ".....bbaaabb....",
-        "....H.hbbbh.H...",
-        "........h.......",
-        "................",
-        "................",
-    ]
-    return rows, keys
+            "w": "void.2", "h": "vio.3@130"}
+    # a hole in the world: violet shell lit from the top-left (vio.4 -> vio.1 toward the lower-right), a black
+    # core sunk off-centre toward the shadow, one bright lavender fracture running from the core out through the
+    # lit shell, and a single soft translucent halo ring - no loose specks
+    g = [["." for _ in range(16)] for _ in range(16)]
+    cx = cy = 7.5
+    for y in range(16):
+        for x in range(16):
+            q = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            core = ((x - cx - 0.5) ** 2 + (y - cy - 0.5) ** 2) ** 0.5
+            lit = (cx - x) + (cy - y)                       # > 0 toward the top-left
+            if q <= 5.0:
+                if core <= 1.6:
+                    g[y][x] = "K"
+                elif core <= 2.7:
+                    g[y][x] = "k"
+                elif q >= 4.1:
+                    g[y][x] = "a" if lit > 2.5 else "b" if lit > -2.5 else "c"
+                else:
+                    g[y][x] = "b" if lit > 3.0 else "c" if lit > -1.5 else "d"
+            elif q <= 5.9:
+                g[y][x] = "h"
+    for x, y in ((9, 6), (10, 5), (10, 4), (11, 3)):        # fracture from the core to the upper-right rim
+        g[y][x] = "w"
+    return ["".join(r) for r in g], keys
 
 
 # ---------------------------------------------------------------------------------------------- registry
@@ -549,18 +552,18 @@ NOTES = {
                      "cloth-wrapped grip. Carrier iron_sword (field_bandit).",
     "bandit_cleaver": "Bandit captain's butcher-cleaver axe: rectangular iron slab with two chips out of the edge,\n"
                       "rust run from the spine, iron collar, leather-wrapped ash haft. Carrier iron_axe.",
-    "bran_cleaver": "Bran's two-handed kitchen cleaver: broad squared blade, gold rivets on the tang, black bolster,\n"
-                    "long leather grip, red cloth knotted at the bolster. Carrier iron_axe (bandit_king_bran).",
+    "bran_cleaver": "Bran's two-handed kitchen cleaver: broad squared slab (honed edge, two-tone face, thick dark\n"
+                    "spine, hanging hole), black bolster + gold rivets, leather grip, red rag. Carrier iron_axe.",
     "thrown_knife": "Throwing knife (Bran's knife fan): leaf blade + cloth grip + ring pommel, one clean diagonal\n"
                     "that reads billboarded at 0.6 block.",
     "rust_greataxe": "Logger foreman's rusted felling axe: flared bearded head of corroded iron, sharpened steel\n"
                      "saw-tooth edge, bronze collars on a dark haft. Carrier iron_axe.",
     "glass_bow": "Dune sniper's sea-glass recurve: frost-glass limbs with white glints, brass grip, pale string.\n"
                  "Carrier bow (skeleton); draw states _pulling_0..2 carry a wood arrow.",
-    "hushed_blade": "Hushed knight's longsword: cold steel with a hoarfrost rim on the lit edge, steel guard,\n"
-                    "navy grip, frost pommel. Carrier iron_sword.",
-    "hushed_greatsword": "Hushed captain's frost-steel greatsword: wide blade with a frost fuller, inverted-bell\n"
-                         "guard, two-hand navy grip. Carrier diamond_sword.",
+    "hushed_blade": "Hushed knight's slim longsword (2 px blade): dark cold steel with hoarfrost creeping up the lit\n"
+                    "edge, short steel cross guard, navy grip, frost pommel. Carrier iron_sword.",
+    "hushed_greatsword": "Hushed captain's frost-steel greatsword: broad 4 px blade with an ice rim and a pale frost\n"
+                         "fuller, long cross guard with an inlaid frost bell, two-hand navy grip. Carrier diamond_sword.",
     "orvin_blade": "Silent King Orvin's blade: dark king's steel with ice crystals growing from the spine, gold\n"
                    "crown guard, violet grip, gold pommel with an ice drop. Carrier netherite_sword.",
     "bell_clapper": "Ash bellringer's club: charred shaft with iron bands, a sooty bell clapper bolted on the end\n"
@@ -569,18 +572,18 @@ NOTES = {
                    "lashing and a loose coil. Carrier iron_sword.",
     "hush_axe": "Order of Hush battle axe: black iron bearded head with polished edge and engraved gold bell,\n"
                 "back spike, black haft with gold ferrules. Carrier iron_axe (hush_zealot).",
-    "executioner_axe": "Hush executioner's half-moon axe: crescent black-iron blade with a polished rim and a gold\n"
-                       "rivet, black cloth knotted under the blade. Carrier golden_axe.",
-    "hush_halberd": "Hush vanguard's halberd: black pole with three gold rings, top spike, axe blade + back hook,\n"
-                    "small gold bell hanging from the socket. Carrier netherite_axe.",
-    "orb_lightning": "Lightning orb: white core, yellow ball with a bright 1 px rim, translucent spark ticks.\n"
-                     "Billboard ItemDisplay 0.6x (reed_wisp, sand_breeze).",
+    "executioner_axe": "Hush executioner's half-moon axe: one broad D-shaped black-iron blade (polished rim, ink back\n"
+                       "plate, two gold rivets) on a dark wooden haft, black cloth knotted below. Carrier golden_axe.",
+    "hush_halberd": "Hush vanguard's halberd: black pole with two gold rings and a gold cap, steel top spike, flared\n"
+                    "axe bit + back hook, small gold bell hanging from the hook. Carrier netherite_axe.",
+    "orb_lightning": "Lightning orb: white-hot heart, yellow plasma ball with a dark-gold lower-right crescent and a\n"
+                     "soft fringe, four forked zigzag bolts. Billboard ItemDisplay 0.6x (reed_wisp, sand_breeze).",
     "orb_prism": "Prism orb: an octahedral crystal split frost-blue (lit) / violet (shade) with a white ridge.\n"
                  "Billboard (mirror_queen_isera, prism_matriarch).",
     "orb_frost": "Frost orb: six-armed snowflake star with a white hollow core. Billboard (frozen_chorister).",
     "orb_fire": "Fire orb: yellow-white core, orange body, dark-red base and flame tongues licking upward.\n"
                 "Billboard (bell_ember, bog_matron_hessa).",
-    "orb_void": "Void orb: violet shell around a black core, one light crack, translucent wisps.\n"
+    "orb_void": "Void orb: lit violet shell around a sunken black core, one lavender fracture, soft halo ring.\n"
                 "Billboard (abyss priests, mire_witch, hush cantors, archbishop_serban, devourer_amur).",
 }
 

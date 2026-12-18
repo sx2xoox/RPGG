@@ -6,6 +6,7 @@ keys:
   "G": ink.5
   "H": ink.4
   "o": ink.1
+  "x": void.2
   "1": vio.3
   "2": vio.2
   "3": vio.1
@@ -14,9 +15,9 @@ keys:
 pixels: |
   ...oooooooooo...
   ..o2AGHHHHGG4o..
-  ..o2233AbbG34o..
-  ..o2233AbbG34o..
-  ..o1233AbbG44o..
+  ..o2H33AbbGH4o..
+  ..o2H33AbbGH4o..
+  ..o1x33AbbGx4o..
   ..o2233AbbG44o..
   ..o2233AbbG44o..
   ..o2234AbbG45o..

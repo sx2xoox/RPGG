@@ -42,7 +42,12 @@ class GuildNameRulesTest {
         assertEquals(Problem.PROFANITY, rules.checkName("시 발"));
         assertEquals(Problem.PROFANITY, rules.checkName("FUCK"));
         assertEquals(Problem.PROFANITY, rules.checkName("Fu ck"));
+        assertEquals(Problem.PROFANITY, rules.checkName("시1발"), "digits between syllables");
+        assertEquals(Problem.PROFANITY, rules.checkName("병x신단"), "latin letters between syllables");
+        assertEquals(Problem.PROFANITY, rules.checkTag("병8신"));
+        assertNull(rules.checkName("종탑 3번지"), "hangul-only matching must not invent words");
         assertFalse(rules.clean("ㅅ ㅂ 진짜"));
+        assertFalse(rules.clean("시.1.발 진짜"));
         assertTrue(rules.clean("오늘 밤 균열 갑니다"));
     }
 

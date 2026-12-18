@@ -95,7 +95,7 @@ public final class GuildService {
     private final Map<String, Guild> byName = new HashMap<>();
     private final Map<String, Guild> byTag = new HashMap<>();
     /** online player → guild id of their active character. */
-    private final Map<UUID, Long> online = new HashMap<>();
+    private final Map<UUID, Long> online = new java.util.concurrent.ConcurrentHashMap<>();
     /** character id → online player. */
     private final Map<Long, UUID> onlineChars = new HashMap<>();
     private final Map<Long, GuildBank> banks = new HashMap<>();
@@ -999,7 +999,8 @@ public final class GuildService {
         return null;
     }
 
-    public void bankDeposit(Player p, int tab, int invSlot, ItemStack expected, Runnable after) {
+    /** Deposits the stack in inventory slot {@code invSlot} ({@code one} = a single item of it). */
+    public void bankDeposit(Player p, int tab, int invSlot, ItemStack expected, boolean one, Runnable after) {
         Actor a = actor(p, GuildPermission.BANK_DEPOSIT);
         if (a == null) return;
         Guild g = a.guild();
@@ -1018,7 +1019,10 @@ public final class GuildService {
             fail(p, why);
             return;
         }
-        GuildBank.Slot merge = bank.mergeTarget(tab, cur);
+        int amount = one ? 1 : cur.getAmount();
+        ItemStack moving = cur.clone();
+        moving.setAmount(amount);
+        GuildBank.Slot merge = bank.mergeTarget(tab, moving);
         int slot = merge != null ? merge.slot() : bank.firstEmpty(tab);
         if (slot < 0) {
             fail(p, "social.guild.bank.refuse.full");
@@ -1030,8 +1034,13 @@ public final class GuildService {
             return;
         }
         PlayerSession s = a.session();
-        ItemStack moving = cur.clone();
-        inv.setItem(invSlot, null);
+        if (amount < cur.getAmount()) {
+            ItemStack rest = cur.clone();
+            rest.setAmount(cur.getAmount() - amount);
+            inv.setItem(invSlot, rest);
+        } else {
+            inv.setItem(invSlot, null);
+        }
         ItemService items = ctx.items();
         if (items != null) items.inventoryChanged(p);
         ItemStack stored;
@@ -1081,11 +1090,13 @@ public final class GuildService {
             return;
         }
         GuildMember m = a.member();
-        if (bankItemsLeft(g, m) <= 0) {
+        int allowance = bankItemsLeft(g, m);
+        if (allowance <= 0) {
             fail(p, "social.guild.bank.refuse.limit");
             return;
         }
-        int take = one ? 1 : st.item().getAmount();
+        // the daily limit counts items, so a full stack is cut down to what is left of today's allowance
+        int take = GuildBank.withdrawAmount(st.item().getAmount(), one, allowance);
         ItemStack out = st.item().clone();
         out.setAmount(take);
         if (!gg.resona.economy.common.InventorySpace.fits(p.getInventory(), List.of(out))) {
@@ -1112,10 +1123,10 @@ public final class GuildService {
         int version = st.version();
         String label = Text.plain(gg.resona.social.common.Icons.name(out)) + " x" + take;
         db.transaction(c -> {
-            if (limit >= 0 && repo.withdrawn(c, g.id(), charId, day).items() + 1 > limit) return 2;
+            if (limit >= 0 && repo.withdrawn(c, g.id(), charId, day).items() + take > limit) return 2;
             boolean ok = rest == null ? repo.bankDelete(c, g.id(), tab, slot, version) : repo.bankUpdate(c, g.id(), tab, slot, version, rest, now);
             if (!ok) return 1;
-            repo.addWithdrawn(c, g.id(), charId, day, 1, 0);
+            repo.addWithdrawn(c, g.id(), charId, day, take, 0);
             repo.log(c, g.id(), now, "bank_out", p.getName(), label, take, "tab " + (tab + 1));
             return 0;
         }).whenComplete((res, err) -> ctx.plugin().sync(() -> {
@@ -1131,7 +1142,7 @@ public final class GuildService {
             }
             if (leftFinal == null) bank.remove(tab, slot);
             else bank.put(new GuildBank.Slot(tab, slot, leftFinal, version + 1));
-            noteWithdrawn(charId, day, 1, 0);
+            noteWithdrawn(charId, day, take, 0);
             giveBack(p, account, charId, List.of(out));
             if (p.isOnline()) p.playSound(net.kyori.adventure.sound.Sound.sound(org.bukkit.Sound.ITEM_BUNDLE_REMOVE_ONE,
                     net.kyori.adventure.sound.Sound.Source.MASTER, 0.6f, 1.0f));

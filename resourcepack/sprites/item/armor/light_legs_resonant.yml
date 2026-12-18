@@ -5,6 +5,8 @@ keys:
   "t": gold.4
   "u": gold.3
   "v": gold.2
+  "W": cyan.4
+  "w": cyan.5
   "x": gold.4
   "1": cyan.2
   "2": cyan.1
@@ -22,8 +24,8 @@ pixels: |
   ..o5tt7o56778o..
   ..o5uv7o56678o..
   ..o5667o56778o..
-  ..o1223o12234o..
-  ..o2334o23344o..
+  ..o1w23o12w34o..
+  ..o2W34o23W44o..
   ..o5677o56788o..
   ..o5667o56778o..
   ..o6778o66788o..

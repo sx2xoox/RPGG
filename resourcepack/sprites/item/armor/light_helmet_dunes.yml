@@ -9,6 +9,8 @@ keys:
   "s": ink.3
   "t": gold.4
   "u": gold.2
+  "V": cyan.2
+  "X": cyan.1
   "1": parch.4
   "2": parch.3
   "3": parch.2
@@ -22,8 +24,8 @@ pixels: |
   ..ottutttuttto..
   ..o12kkkkkk34o..
   ..o12kkkkkk34o..
-  ..o12qqqqqq34o..
-  ..o12rrrrrr34o..
+  ..o12VVVVVV34o..
+  ..o12XXVXXX34o..
   .opqpqqpqqrrrso.
   .oqpqqpqqqrrsso.
   ..oo34oooo44oo..

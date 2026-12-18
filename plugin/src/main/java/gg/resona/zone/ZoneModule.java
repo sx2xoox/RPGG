@@ -56,6 +56,7 @@ public final class ZoneModule implements RpgModule {
     private WorldRules rules;
     private CombatRules combatRules;
     private HubManager hub;
+    private gg.resona.zone.build.StructureService structures;
     private PvpRule pvpRule;
     private boolean started;
 
@@ -123,10 +124,22 @@ public final class ZoneModule implements RpgModule {
         tracker.refreshAll();
         if (!started) {
             started = true;
-            hub.start(config, false).whenComplete((v, e) -> waystones.ensureBuilt(false));
+            hub.start(config, false).whenComplete((v, e) -> waystones.ensureBuilt(false)
+                    .whenComplete((v2, e2) -> startStructures()));
         } else {
             waystones.ensureBuilt(false);
         }
+    }
+
+    /** Continent structures (towns, statues, landmarks — docs/WORLD.md §8) once the hub and shrines are queued. */
+    private void startStructures() {
+        gg.resona.zone.terrain.TerrainService t = gg.resona.zone.terrain.WorldBootstrap.service();
+        if (t == null || !plugin.moduleConfig("zone").getBoolean("terrain.structures.enabled", true)) return;
+        if (t.world() != plugin.mainWorld() && !plugin.moduleConfig("zone").getBoolean("terrain.always-load", false)) return;
+        structures = new gg.resona.zone.build.StructureService(plugin, queue, t,
+                plugin.moduleConfig("zone").getInt("terrain.structures.millis-per-tick", 12),
+                plugin.moduleConfig("zone").getInt("terrain.structures.millis-with-players", 6), zones::siteAnchors);
+        structures.start();
     }
 
     private void hookCombat() {
@@ -192,6 +205,7 @@ public final class ZoneModule implements RpgModule {
     public void disable(ResonaPlugin plugin) {
         if (tracker != null) tracker.stop();
         if (waystones != null) waystones.stop();
+        if (structures != null) structures.close();
         if (queue != null) queue.close();
         CombatService combat = plugin.services().find(CombatService.class).orElse(null);
         if (combat != null && pvpRule != null) combat.removePvpRule(pvpRule);

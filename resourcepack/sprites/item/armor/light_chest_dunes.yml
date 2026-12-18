@@ -11,6 +11,7 @@ keys:
   "s": parch.2
   "t": gold.4
   "u": gold.3
+  "w": cyan.4
   "x": gold.4
   "y": gold.3
   "1": leather.3
@@ -26,9 +27,9 @@ pixels: |
   .ooopqpqqpqrooo.
   o112pqpkkpqr234o
   o1221t2kk334334o
-  o5662ut22334678o
-  o56722ut2334678o
-  o567222ut334778o
+  o7662ut22334778o
+  o57722wt2334678o
+  o567222wt334778o
   opqpmmmxymmnqrso
   o2232233k334344o
   .ooo2234k344ooo.

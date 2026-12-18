@@ -194,6 +194,8 @@ sites:
   # --- Lumen Harbor
   # statue facing: degrees, 0 = east, 90 = south (same as crater low_side); points at the thing the statue addresses
   - {id: listening_pilgrim, kind: statue, region: lumen_harbor, at: [-120, 128], radius: 14, plateau: none, facing: 313}
+  # the hub's outskirts (fields, fishermen's huts, shore rocks, road lamps) round the town disc; plateau none = no terrain change
+  - {id: lumen_outskirts, kind: landmark, region: lumen_harbor, at: [0, 0], radius: 100, plateau: none}
   # --- Whispering Fields
   - {id: reedpipe_village, kind: town, region: whispering_fields, at: [60, -330], radius: 58, plateau: auto}
   - {id: ram_knoll, kind: statue, region: whispering_fields, at: [-210, -500], radius: 22, plateau: knoll, facing: 32}

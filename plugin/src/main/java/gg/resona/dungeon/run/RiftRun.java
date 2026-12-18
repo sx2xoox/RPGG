@@ -212,8 +212,13 @@ public final class RiftRun {
         if (state != State.PREPARING) return;
         double r2 = cfg().gateRadius() * cfg().gateRadius();
         for (RunMember m : List.copyOf(members.values())) {
+            if (!m.present && !m.opener) {
+                // left during the countdown (quit, character switch): already announced and released
+                members.remove(m.uuid);
+                continue;
+            }
             Player p = Bukkit.getPlayer(m.uuid);
-            boolean near = p != null && p.isOnline() && !p.isDead() && p.getWorld() == gate.getWorld()
+            boolean near = m.present && p != null && p.isOnline() && !p.isDead() && p.getWorld() == gate.getWorld()
                     && p.getLocation().distanceSquared(gate) <= r2;
             if (near) continue;
             if (m.opener) {
@@ -250,7 +255,7 @@ public final class RiftRun {
         int i = 0;
         for (RunMember m : members.values()) {
             Player p = Bukkit.getPlayer(m.uuid);
-            if (p == null) continue;
+            if (p == null || !m.present) continue;
             m.index = i++;
             mgr.markReturn(p, m.returnTo);
             p.teleportAsync(respawnPoint(m.index)).thenAccept(ok -> {
@@ -808,12 +813,21 @@ public final class RiftRun {
 
     void onRejoin(Player p, RunMember m) {
         m.online = true;
-        if (bar != null) p.showBossBar(bar);
+        m.rejoining = true;
         mgr.markReturn(p, m.returnTo);
-        p.teleportAsync(respawnPoint(m.index));
-        mgr.statsDirty(p);
-        Messages.send(p, "dungeon.run.rejoined");
-        broadcast("dungeon.run.rejoined_party", Text.ph("name", m.name));
+        p.teleportAsync(respawnPoint(m.index)).whenComplete((ok, err) -> {
+            m.rejoining = false;
+            if (!m.present || state == State.CLOSED) return;
+            if (!p.isOnline() || !m.online) return; // dropped again mid-teleport: the grace window still applies
+            if (err != null || !Boolean.TRUE.equals(ok) || p.getWorld() != world) {
+                forfeit(m, false);
+                return;
+            }
+            if (bar != null) p.showBossBar(bar);
+            mgr.statsDirty(p);
+            Messages.send(p, "dungeon.run.rejoined");
+            broadcast("dungeon.run.rejoined_party", Text.ph("name", m.name));
+        });
     }
 
     // ------------------------------------------------------------------ end
@@ -957,6 +971,36 @@ public final class RiftRun {
         for (ModifierDef m : modifiers) mods.add(m.id());
         return new RiftRunView(id, theme.id(), tier, state.name(), elapsed(System.currentTimeMillis()), limitMillis,
                 meterFraction(), ids, mods);
+    }
+
+    /**
+     * Admin viewpoint of a room: by a doorless wall, looking across the room centre. Null before the
+     * layout exists or for an unknown index.
+     */
+    Location viewpoint(int index) {
+        if (layout == null || index < 0 || index >= layout.rooms().size()) return null;
+        RiftLayout.Room r = layout.rooms().get(index);
+        // the middle of a doorless wall (free of pillars and door paths), a little above head height
+        Side wall = Side.SOUTH;
+        for (Side s : Side.values()) {
+            if (!r.doors().containsKey(s)) {
+                wall = s;
+                break;
+            }
+        }
+        int d = r.wallOffset(wall) - 2;
+        double x = ox + r.cx() + wall.dx * d + 0.5, z = oz + r.cz() + wall.dz * d + 0.5;
+        return new Location(world, x, oy + 2, z, yaw(wall.opposite()), 12);
+    }
+
+    List<String> describeRooms() {
+        List<String> out = new ArrayList<>();
+        if (layout == null || rooms == null) return out;
+        for (RoomRuntime r : rooms) {
+            out.add(r.room.index() + " " + r.room.type().name().toLowerCase(java.util.Locale.ROOT) + " " + r.phase.name().toLowerCase(java.util.Locale.ROOT)
+                    + " " + (2 * r.room.halfX() + 1) + "x" + (2 * r.room.halfZ() + 1) + " h" + r.room.height());
+        }
+        return out;
     }
 
     /** Room index at a world location, or -1. */

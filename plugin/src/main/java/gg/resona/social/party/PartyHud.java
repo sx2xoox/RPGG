@@ -83,6 +83,25 @@ public final class PartyHud implements PartyService.Events {
         parties.party(p).ifPresent(this::refresh);
     }
 
+    /**
+     * The HUD has just (re)shown its own boss-bar lines for {@code viewer}: the client lists boss bars in the order they
+     * were shown, so the member frames are shown again to stay below the HUD instead of pushing it down.
+     */
+    public void reshow(Player viewer) {
+        Set<UUID> cur = shown.get(viewer.getUniqueId());
+        if (cur == null || cur.isEmpty()) return;
+        Party party = parties.party(viewer).orElse(null);
+        List<UUID> order = party == null ? List.copyOf(cur) : party.members().stream().filter(cur::contains).toList();
+        for (UUID m : order) {
+            Line l = lines.get(m);
+            if (l != null) viewer.hideBossBar(l.bar());
+        }
+        for (UUID m : order) {
+            Line l = lines.get(m);
+            if (l != null) viewer.showBossBar(l.bar());
+        }
+    }
+
     public void quit(Player p) {
         UUID u = p.getUniqueId();
         shown.remove(u);

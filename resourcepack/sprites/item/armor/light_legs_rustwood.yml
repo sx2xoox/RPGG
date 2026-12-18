@@ -6,6 +6,7 @@ keys:
   "u": leather.2
   "v": leather.1
   "x": bronze.3
+  "y": bronze.2
   "1": wood.3
   "2": wood.2
   "3": wood.1
@@ -22,7 +23,7 @@ pixels: |
   ..o5tt7o56778o..
   ..o5uv7o56678o..
   ..o5667o56778o..
-  ..o1223o12234o..
+  ..o1xy3o12xy4o..
   ..o2334o23344o..
   ..o5677o56788o..
   ..o5667o56778o..

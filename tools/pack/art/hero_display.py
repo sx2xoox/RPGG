@@ -67,8 +67,90 @@ def display_for(family, hold):
     P = PRESETS[family]
     d = hands(*P["hands"])
     d = place(d, hold)
+    tp = THIRD_PERSON.get(family)
+    if tp:
+        d.update(third_person(tp, hold, P["hands"]))
     d.update(rest(*P["rest"]))
     return d
+
+
+# ---------------------------------------------------------------------------- third person (r7, user feedback)
+# docs/feedback/weapons_hold.md: in third person the fist held the guard (the grip and pommel hung below the
+# hand) and blades showed their broad face to the front. Measured with the vanilla chain (ItemInHandLayer:
+# arm -> Rx(-90) Ry(180) translate(1/16, 2/16, -10/16)), third-person item space is: +X = away from the body
+# (outward), +Y = forward, +Z = up the arm toward the shoulder; the item origin is the bottom front edge of the
+# arm, so the fist centre is FIST = (0, -2, 1.5) px. G (8, 4, 8) above landed ~3 px in front of / 2 px under it.
+# Two kinds of fix, third person only (first person, gui, ground and frames keep their reviewed values):
+#   ("edge", elev, lean, scale): blades. Model +Y (blade) points forward and up by ``elev`` degrees in item space
+#       (the arm itself is pitched ~18 deg forward, so the world angle is elev + 18); the broad faces (model +-X)
+#       face sideways, so the edge faces forward and the blade cuts along the swing; model +X faces outward.
+#       ``lean`` tips the tip outward (degrees) so an upright blade clears the head.
+#   ("fist",): the reviewed rotation and scale, only moved so the hold point sits in the fist.
+FIST = (0.0, -2.0, 1.5)
+THIRD_PERSON = {
+    # heavy two-hander: upright (world ~63 deg), upper hand right under the guard, longer read at 10+ blocks
+    "greatsword": ("edge", 45, 6, 0.6),
+    "sword_shield": ("edge", 35, 0, 0.6),
+    # the knotted second kris hangs from the pommel: at 30 deg it trails back-down from the fist
+    "daggers": ("edge", 30, 0, 0.6),
+    # haft forward, hook rising in the vertical plane with the barbed inner edge toward the holder (pull cut),
+    # chain falls down-back from the pommel ring
+    "chain_sickle": ("edge", -12, 0, 0.6),
+    "staff": ("fist",), "bellstaff": ("fist",), "bellhammer": ("fist",), "whip": ("fist",),
+    # tome, war_fan, twin_fans keep the reviewed pose: their face is the design and a fist-centred plane would
+    # cut through the forearm (the grip already sits just in front of the knuckles)
+}
+
+
+def _mat(rx, ry, rz):
+    return _rot(rx, ry, rz)
+
+
+def _euler_xyz(R):
+    """R = Rx(a) Ry(b) Rz(c) (column vectors) -> (a, b, c) degrees."""
+    b = math.asin(max(-1.0, min(1.0, R[0][2])))
+    if abs(math.cos(b)) > 1e-6:
+        a = math.atan2(-R[1][2], R[2][2])
+        c = math.atan2(-R[0][1], R[0][0])
+    else:
+        a, c = math.atan2(R[2][1], R[1][1]), 0.0
+    return [round(math.degrees(v), 3) for v in (a, b, c)]
+
+
+def _axis_rot(axis, deg):
+    x, y, z = axis
+    t = math.radians(deg)
+    c, s, C = math.cos(t), math.sin(t), 1 - math.cos(t)
+    return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s],
+            [y * x * C + z * s, c + y * y * C, y * z * C - x * s],
+            [z * x * C - y * s, z * y * C + x * s, c + z * z * C]]
+
+
+def _mul(m, n):
+    return [[sum(m[i][k] * n[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def _land(rot, s, hold):
+    """translation (px) that puts model point ``hold`` on FIST for rotation ``rot`` and scale ``s``."""
+    R = _mat(*rot)
+    v = [s * (hold[i] - 8.0) for i in range(3)]
+    return [round(FIST[i] - sum(R[i][j] * v[j] for j in range(3)), 3) for i in range(3)]
+
+
+def third_person(spec, hold, hands_preset):
+    if spec[0] == "edge":
+        _, elev, lean, s = spec
+        R = _axis_rot((1.0, 0.0, 0.0), elev)                       # model +Y -> (0, cos e, sin e), +X stays +X
+        if lean:
+            R = _mul(_axis_rot((0.0, 1.0, 0.0), lean), R)          # roll about forward: tip outward (+X)
+        rot = _euler_xyz(R)
+    else:
+        rot, s = list(hands_preset[0]), hands_preset[2]
+    left = [rot[0], -rot[1], -rot[2]]
+    # the left hand is the mirror (ItemTransform negates y/z rotation and x translation again): landing the
+    # mirrored rotation on the x-symmetric FIST gives the mirrored pose
+    return {"thirdperson_righthand": pose(rot, _land(rot, s, hold), s),
+            "thirdperson_lefthand": pose(left, _land(left, s, hold), s)}
 
 
 # family -> hands(tp_rot, tp_tr, tp_s, fp_rot, fp_tr, fp_s), rest(ground_s, gui_rot, gui_s, fixed_s)

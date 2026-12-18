@@ -6,6 +6,8 @@ keys:
   "q": hp.1
   "r": hp.0
   "s": ink.2
+  "x": gold.4
+  "y": gold.3
   "1": ink.5
   "2": ink.4
   "3": ink.3
@@ -19,7 +21,7 @@ pixels: |
   .oqoqso..oqorso.
   .o2132o..o2133o.
   .o3243o..o3244o.
-  .o2132o..o2133o.
+  .oxyyxo..oxyyxo.
   o12333o.o123334o
   o23344o.o234444o
   o44444o.o444444o

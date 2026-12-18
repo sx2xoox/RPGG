@@ -94,6 +94,7 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 | `setTracker(Player, Component title, List<Component>)` / `clearTracker` | 제목 지정(null = `진행 중인 퀘스트`) |
 | `setMarker(Player, id, MarkerKind, Location)` | 고정 위치 표식(같은 id 는 이동) |
 | `trackEntity(Player, id, MarkerKind, Entity)` | 엔티티를 따라가는 표식(같은 월드일 때만) |
+| `onBarsShown(Consumer<Player>)` / `removeBarsListener` | HUD 가 자기 보스바 줄을 (다시) 보인 직후 호출(메인 스레드). 자체 보스바를 쓰는 모듈(소셜 파티 줄)은 여기서 숨겼다가 다시 보여 HUD 줄 아래를 지킨다 |
 | `removeMarker` / `removeMarkers(prefix)` / `clearMarkers` / `markers` | 표식 관리. 캐릭터가 바뀌면 표식·추적기·알림이 지워진다 |
 | `suppress(Player, reason, hidden)` | 연출·전체 화면 메뉴 동안 HUD 전체 숨김(이유별 독립) |
 | `refresh(Player)` | 모든 줄 다시 보내기 |

@@ -6,6 +6,8 @@ keys:
   "q": xp.0
   "r": ink.4
   "s": ink.3
+  "x": bronze.3
+  "y": bronze.2
   "1": wood.3
   "2": wood.2
   "3": wood.1
@@ -18,7 +20,7 @@ pixels: |
   .opqpro..opqrso.
   .oqoqso..oqorso.
   .o2132o..o2133o.
-  .o3243o..o3244o.
+  .o3xy3o..o3xy4o.
   .o2132o..o2133o.
   o12333o.o123334o
   o23344o.o234444o

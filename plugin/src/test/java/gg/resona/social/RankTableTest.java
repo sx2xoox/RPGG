@@ -120,4 +120,13 @@ class RankTableTest {
         assertEquals(null, RECRUIT.down());
         assertEquals(GuildRank.OFFICER, GuildRank.parse("officer"));
     }
+
+    @Test
+    void bankWithdrawalCountsItemsNotStacks() {
+        assertEquals(16, gg.resona.social.guild.GuildBank.withdrawAmount(64, false, 16), "a full stack is cut to the allowance");
+        assertEquals(10, gg.resona.social.guild.GuildBank.withdrawAmount(10, false, 16));
+        assertEquals(1, gg.resona.social.guild.GuildBank.withdrawAmount(64, true, 16));
+        assertEquals(0, gg.resona.social.guild.GuildBank.withdrawAmount(64, false, 0));
+        assertEquals(64, gg.resona.social.guild.GuildBank.withdrawAmount(64, false, Integer.MAX_VALUE), "unlimited");
+    }
 }

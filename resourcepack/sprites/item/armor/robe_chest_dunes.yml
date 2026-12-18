@@ -9,8 +9,7 @@ keys:
   "i": ink.2
   "k": ink.0
   "o": ink.1
-  "x": hp.2
-  "y": lightning.1
+  "w": cyan.4
   "1": parch.5
   "2": parch.4
   "3": parch.3
@@ -19,10 +18,10 @@ keys:
 pixels: |
   .....oooooo.....
   .oooo2AbcG3oooo.
-  o12222AbcG34334o
-  o1222yAbcG34344o
-  o2232xAbcG44344o
-  o2232yAbcG44345o
+  o1A222AbcG34334o
+  o12G22AbcG34344o
+  o223w2AbcG44344o
+  o2232GAbcG44345o
   o344GAGGGGHH445o
   o34423AbcGH4455o
   oGGH23AbcG44GGHo

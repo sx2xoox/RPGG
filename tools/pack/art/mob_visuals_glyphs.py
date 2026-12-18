@@ -35,8 +35,8 @@ def drawings(Drawing):
         ".o3kk2o.",
         "..o21o..",
         "...oo...",
-    ], {**GOLD, "k": "ink.3", "A": "steel.3", "B": "steel.2", "h": "bronze.3", "L": "legendary.3",
-        "l": "legendary.2"},
+    ], {**GOLD, "k": "ink.3", "A": "steel.3", "B": "steel.2", "h": "bronze.3", "L": "legendary.2",
+        "l": "legendary.1"},
         "Champion badge: the elite shield with two crossed blades on its field and two orange gems on the rim.",
         size=(8, 8), kind="icon", line=False))
     d.append(Drawing("icon.mob.rank_boss", [

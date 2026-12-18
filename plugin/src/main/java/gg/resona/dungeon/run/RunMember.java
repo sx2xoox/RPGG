@@ -19,6 +19,8 @@ final class RunMember {
     /** Inside the instance (or reconnecting within the grace window). False once left, forfeited or sent out. */
     boolean present = true;
     boolean online = true;
+    /** Reconnected and being moved back into the start room; world changes until then are the login flow. */
+    boolean rejoining;
     long disconnectedAt;
     int deaths;
     double damageDealt;

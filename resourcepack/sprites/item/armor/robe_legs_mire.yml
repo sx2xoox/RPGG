@@ -3,6 +3,8 @@
 keys:
   "A": gold.4
   "b": cloth.1
+  "e": fire.1
+  "f": fire.0
   "G": gold.3
   "H": gold.2
   "o": ink.1
@@ -23,8 +25,8 @@ pixels: |
   ..o2234AbbG45o..
   ..o2334obbo45o..
   ..o2334oooo45o..
-  ..oAGGHo..oGHo..
-  ...oooo....oo...
+  ..oeofHo..oeo...
+  ...o.oo....o....
   ................
   ................
   ................

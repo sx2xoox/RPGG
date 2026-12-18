@@ -5,6 +5,7 @@ keys:
   "t": leather.2
   "u": leather.1
   "v": leather.0
+  "w": fire.2
   "x": steel.2
   "1": leather.1
   "2": leather.0
@@ -22,8 +23,8 @@ pixels: |
   ..o5tt7o56778o..
   ..o5uv7o56678o..
   ..o5667o56778o..
-  ..o1223o12234o..
-  ..o2334o23344o..
+  ..o12w3o122w4o..
+  ..o2w34o23w44o..
   ..o5677o56788o..
   ..o5667o56778o..
   ..o6778o66788o..

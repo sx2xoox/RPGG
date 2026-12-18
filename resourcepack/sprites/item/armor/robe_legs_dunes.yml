@@ -6,6 +6,8 @@ keys:
   "G": gold.3
   "H": gold.2
   "o": ink.1
+  "w": cyan.4
+  "x": hp.2
   "1": parch.5
   "2": parch.4
   "3": parch.3
@@ -13,7 +15,7 @@ keys:
   "5": parch.1
 pixels: |
   ...oooooooooo...
-  ..o2AGHHHHGG4o..
+  ..o2AGHwxHGG4o..
   ..o2233AbbG34o..
   ..o2233AbbG34o..
   ..o1233AbbG44o..

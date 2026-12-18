@@ -88,7 +88,7 @@ public final class RankTable {
         return actor == GuildRank.MASTER;
     }
 
-    /** Remaining bank withdrawals today for a rank given what was already taken (Integer.MAX_VALUE = unlimited). */
+    /** Items a rank may still take from the bank today given how many it already took (Integer.MAX_VALUE = unlimited). */
     public int bankItemsLeft(GuildRank r, int takenToday) {
         if (!has(r, GuildPermission.BANK_WITHDRAW)) return 0;
         int lim = get(r).bankItemsPerDay();

@@ -134,6 +134,6 @@ public final class GuildBankMenu extends Menu {
     @Override
     protected void onPlayerInventoryClick(ClickContext ctx, int playerSlot, ItemStack item) {
         if (item == null || item.isEmpty() || playerSlot < 0 || playerSlot > 35) return;
-        social.guilds().bankDeposit(viewer, tab, playerSlot, item, this::refresh);
+        social.guilds().bankDeposit(viewer, tab, playerSlot, item, ctx.right(), this::refresh);
     }
 }

@@ -9,6 +9,8 @@ keys:
   "i": ink.2
   "k": ink.0
   "o": ink.1
+  "V": vio.3
+  "w": cyan.4
   "x": hp.2
   "y": lightning.1
   "1": common.3
@@ -28,7 +30,7 @@ pixels: |
   oGGH23AbcG44GGHo
   oiko23AbcG44okio
   .ooo23AbcG44ooo.
-  ...oAGGGGGHHo...
+  ...oxxyywwVVo...
   ....oooooooo....
   ................
   ................

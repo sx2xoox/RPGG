@@ -170,7 +170,8 @@ final class RiftRewards {
         int party = board.size();
         LeaderboardRepo repo = mgr.repo();
         repo.record(season.index(), run.runId, run.tier, elapsed, run.theme.id(), mods.toString(), board, System.currentTimeMillis())
-                .thenCompose(ranks -> repo.partyRank(season.index(), party, run.tier, elapsed).thenApply(pr -> Map.entry(ranks, pr)))
+                .thenCompose(ranks -> repo.partyRank(season.index(), run.runId, party, run.tier, elapsed, board)
+                        .thenApply(pr -> Map.entry(ranks, pr.rank())))
                 .whenComplete((res, err) -> mgr.plugin().sync(() -> {
                     if (err != null) {
                         mgr.plugin().getLogger().log(Level.WARNING, "Could not record rift clear " + run.runId, err);
@@ -180,16 +181,17 @@ final class RiftRewards {
                 }));
     }
 
-    private void announce(RiftRun run, List<LeaderboardRepo.Member> board, Map<Long, Integer> classRanks, int partyRank,
-                          long elapsed, int top) {
+    /** Personal rank lines always; server broadcasts only for a new top-{@code top} best (no repeats for lesser clears). */
+    private void announce(RiftRun run, List<LeaderboardRepo.Member> board, Map<Long, LeaderboardRepo.Rank> classRanks,
+                          int partyRank, long elapsed, int top) {
         Map<Long, java.util.UUID> players = new java.util.HashMap<>();
         for (RunMember rm : run.members.values()) players.put(rm.characterId, rm.uuid);
         for (LeaderboardRepo.Member m : board) {
             java.util.UUID id = players.get(m.characterId());
             Player p = id == null ? null : Bukkit.getPlayer(id);
-            Integer rank = classRanks.get(m.characterId());
-            if (p != null && rank != null && rank > 0) {
-                Messages.send(p, "dungeon.board.personal", Text.ph("rank", rank), Text.ph("class", mgr.className(m.classId())));
+            LeaderboardRepo.Rank rank = classRanks.get(m.characterId());
+            if (p != null && rank != null && rank.rank() > 0) {
+                Messages.send(p, "dungeon.board.personal", Text.ph("rank", rank.rank()), Text.ph("class", mgr.className(m.classId())));
             }
         }
         if (board.size() >= 2) {
@@ -207,10 +209,10 @@ final class RiftRewards {
             return;
         }
         LeaderboardRepo.Member m = board.getFirst();
-        Integer rank = classRanks.get(m.characterId());
-        if (rank == null || rank < 1 || rank > top) return;
+        LeaderboardRepo.Rank rank = classRanks.get(m.characterId());
+        if (rank == null || !rank.improved() || rank.rank() < 1 || rank.rank() > top) return;
         for (Player p : Bukkit.getOnlinePlayers()) {
-            Messages.send(p, "dungeon.board.broadcast_class", Text.ph("name", m.name()), Text.ph("rank", rank),
+            Messages.send(p, "dungeon.board.broadcast_class", Text.ph("name", m.name()), Text.ph("rank", rank.rank()),
                     Text.ph("class", mgr.className(m.classId())), Text.ph("tier", run.tier), Text.ph("time", RiftRun.clock(elapsed)),
                     Text.ph("theme", run.themeName()));
         }

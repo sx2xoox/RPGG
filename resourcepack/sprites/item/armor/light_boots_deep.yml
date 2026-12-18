@@ -6,6 +6,7 @@ keys:
   "q": ink.5
   "r": ink.4
   "s": ink.3
+  "w": void.2
   "1": vio.2
   "2": vio.1
   "3": vio.0
@@ -18,7 +19,7 @@ pixels: |
   .opqpro..opqrso.
   .oqoqso..oqorso.
   .o2132o..o2133o.
-  .o3243o..o3244o.
+  .oqwqro..oqwqro.
   .o2132o..o2133o.
   o12333o.o123334o
   o23344o.o234444o

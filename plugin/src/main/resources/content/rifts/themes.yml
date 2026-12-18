@@ -44,7 +44,7 @@ meadow_ruins:
     deco_corner: ["hay_block:3", "barrel[facing=up]:2", "composter:1", "moss_block:2"]
     deco_floor: ["moss_carpet:4", "leaf_litter[segment_amount=3]:3", "potted_poppy:1", "potted_dandelion:1", "candle[candles=2,lit=true]:1"]
     deco_ceiling: ["cobweb:1", "iron_chain:2"]
-    rug: ["yellow_carpet"]
+    rug: ["moss_carpet"]
 
 rusted_grove:
   name: "녹슨 제재소"

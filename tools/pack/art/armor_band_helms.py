@@ -585,7 +585,7 @@ def heavy_deep():
 def heavy_belfry():
     """Bright-steel close helm of the belfry wardens: a round skull with a lifting visor whose upper edge is
     a sharp horizontal brow (no beak - that is the tundra helm's), an engraved gold band carrying a small
-    gold bell on the brow, breaths in a short ladder on the wearer's right, a gold-edged gorget, and a
+    gold bell on the brow, a plain lower visor plate, a gold-edged gorget, and a
     crimson plume rising from a gold socket at the back of the crown and falling back over the nape (the
     belfry mark: colour and movement above the head). One ruby in the plume socket."""
     k = P["belfry"]
@@ -637,8 +637,9 @@ def heavy_belfry():
     # bell on the brow: a small gold bell standing proud of the band
     box(m, k, (6.5, 9, 3.25), (9.5, 11.5, 3.75), "bell", north="_B_\nBCD\nCDE",
         up="BCD", east="C\nC\nD", west="B\nC\nD", down="EEE")
-    # visor: the lower face plate, half a unit proud, sharp brow ledge on top
-    box(m, k, (4, 4.5, 3.5), (12, 7.5, 4), "visor", north="w1111112\n3k222223\n3k222223", up="wwwwwwww",
+    # visor: the lower face plate, half a unit proud, sharp brow ledge on top. Plain: a 1 x 2 breath slot read as a
+    # hole, two side by side as a second pair of eyes under the slit (art-director critique)
+    box(m, k, (4, 4.5, 3.5), (12, 7.5, 4), "visor", north="w1111112\n32222223\n33222233", up="wwwwwwww",
         down="44444444", east="1\n3\n4", west="1\n3\n4")
     # gorget with a gold edge
     m.add((3.5, 3, 3.5), (12.5, 4.5, 12.5), name="gorget",
@@ -657,7 +658,7 @@ def heavy_belfry():
         north="c\nc")
     m.display = HEAD_DISPLAY
     return m, ("Belfry warden close helm (belfry heavy): bright steel skull with a gold band and a gold bell on the "
-               "brow, a sharp visor ledge, breaths on one side, gold-edged gorget, crimson plume in a ruby socket.")
+               "brow, a sharp visor ledge over a plain lower plate, gold-edged gorget, crimson plume in a ruby socket.")
 
 
 def heavy_resonant():

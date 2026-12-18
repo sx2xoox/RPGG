@@ -169,12 +169,29 @@ public final class TerrainService {
                             pregen.cancel();
                             return say(ctx, "pregen cancelled");
                         })))
+                .then(Commands.literal("build")
+                        .then(Commands.literal("status").executes(this::buildStatus))
+                        .then(Commands.literal("rebuild").then(Commands.argument("target", StringArgumentType.word()).suggests(places)
+                                .executes(ctx -> buildRebuild(ctx, StringArgumentType.getString(ctx, "target"))))))
                 .then(Commands.literal("tp")
                         .then(Commands.argument("place", StringArgumentType.word()).suggests(places).executes(this::tpPlace))
                         .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
                                 .executes(ctx -> tp(ctx, IntegerArgumentType.getInteger(ctx, "x") + 0.5, IntegerArgumentType.getInteger(ctx, "z") + 0.5, false)))))
                 .build();
         plugin.commands().register(node, "RESONA world: terrain info, pre-generation, teleport", "rworld");
+    }
+
+    private int buildStatus(CommandContext<CommandSourceStack> ctx) {
+        gg.resona.zone.build.StructureService b = gg.resona.zone.build.StructureService.current();
+        if (b == null) return say(ctx, "structure builder is not running (RPG world not main?)");
+        for (String line : b.statusLines()) ctx.getSource().getSender().sendMessage(Component.text(line, NamedTextColor.GRAY));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int buildRebuild(CommandContext<CommandSourceStack> ctx, String target) {
+        gg.resona.zone.build.StructureService b = gg.resona.zone.build.StructureService.current();
+        if (b == null) return say(ctx, "structure builder is not running (RPG world not main?)");
+        return say(ctx, "queued " + b.ensure(target.toLowerCase(Locale.ROOT), true) + " site(s) for rebuild");
     }
 
     private int startPregen(CommandContext<CommandSourceStack> ctx, String spec) {

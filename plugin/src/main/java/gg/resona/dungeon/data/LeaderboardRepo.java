@@ -16,7 +16,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * Weekly rift leaderboards. Seasons are never deleted: last weeks stay readable as archives.
  * <ul>
  *   <li>{@code resona_rift_best}: one row per character and class per season, its best timed clear. Class boards.</li>
- *   <li>{@code resona_rift_runs}: every timed clear. Party boards rank runs by party size.</li>
+ *   <li>{@code resona_rift_runs}: every timed clear. Party boards rank runs by party size, each group (same characters)
+ *       once at its best run.</li>
  *   <li>{@code resona_rift_seasons}: start, end and modifiers of every season seen.</li>
  * </ul>
  * Ranking: higher tier first, then faster time, then earlier clear.
@@ -60,6 +61,10 @@ public final class LeaderboardRepo {
               ends_at BIGINT NOT NULL,
               modifiers VARCHAR(255) NOT NULL
             );
+            """,
+            // 2: party identity (sorted character ids) so a party board lists each group once, at its best run
+            """
+            ALTER TABLE resona_rift_runs ADD COLUMN member_ids VARCHAR(255) NOT NULL DEFAULT '';
             """
     );
 
@@ -72,6 +77,36 @@ public final class LeaderboardRepo {
     }
 
     public record SeasonRow(int season, long startsAt, long endsAt, String modifiers) {
+    }
+
+    /** A member's class-board rank after a clear; {@code improved} when this clear became their season best. */
+    public record Rank(int rank, boolean improved) {
+    }
+
+    /** Party rank of a clear; 0 when the same group already has an equal or better run this season. */
+    public record PartyRank(int rank) {
+    }
+
+    /** Identity of a group: sorted character ids, or sorted names for rows written before ids were stored. */
+    public static String groupKey(String memberIds, String names) {
+        String src = memberIds != null && !memberIds.isBlank() ? memberIds : "n:" + (names == null ? "" : names);
+        boolean byName = src.startsWith("n:");
+        String body = byName ? src.substring(2) : src;
+        String[] parts = body.split(byName ? ",\\s*" : ",");
+        java.util.Arrays.sort(parts);
+        return (byName ? "n:" : "") + String.join(",", parts);
+    }
+
+    public static String memberIds(List<Member> members) {
+        List<Long> ids = new ArrayList<>();
+        for (Member m : members) ids.add(m.characterId());
+        java.util.Collections.sort(ids);
+        StringBuilder b = new StringBuilder();
+        for (long id : ids) {
+            if (!b.isEmpty()) b.append(',');
+            b.append(id);
+        }
+        return b.toString();
     }
 
     private record Cached(long at, List<Row> rows) {
@@ -94,10 +129,12 @@ public final class LeaderboardRepo {
     }
 
     /** Records a timed clear for every eligible member. Completes with each member's class-board rank. */
-    public CompletableFuture<Map<Long, Integer>> record(int season, String runId, int tier, long timeMillis, String theme,
-                                                        String modifiers, List<Member> members, long now) {
+    public CompletableFuture<Map<Long, Rank>> record(int season, String runId, int tier, long timeMillis, String theme,
+                                                     String modifiers, List<Member> members, long now) {
+        String ids = memberIds(members);
         return db.transaction(c -> {
-            Map<Long, Integer> ranks = new java.util.HashMap<>();
+            Map<Long, Rank> ranks = new java.util.HashMap<>();
+            Map<Long, Boolean> improved = new java.util.HashMap<>();
             StringBuilder names = new StringBuilder(), classes = new StringBuilder();
             for (Member m : members) {
                 if (!names.isEmpty()) {
@@ -106,10 +143,10 @@ public final class LeaderboardRepo {
                 }
                 names.append(m.name());
                 classes.append(m.classId());
-                upsertBest(c, season, m, tier, timeMillis, members.size(), theme, runId, now);
+                improved.put(m.characterId(), upsertBest(c, season, m, tier, timeMillis, members.size(), theme, runId, now));
             }
             try (PreparedStatement ps = c.prepareStatement("INSERT INTO resona_rift_runs(season, run_id, tier, time_ms, party, theme, "
-                    + "modifiers, members, classes, cleared_at) VALUES (?,?,?,?,?,?,?,?,?,?)")) {
+                    + "modifiers, members, classes, cleared_at, member_ids) VALUES (?,?,?,?,?,?,?,?,?,?,?)")) {
                 ps.setInt(1, season);
                 ps.setString(2, runId);
                 ps.setInt(3, tier);
@@ -120,15 +157,20 @@ public final class LeaderboardRepo {
                 ps.setString(8, cut(names.toString(), 512));
                 ps.setString(9, cut(classes.toString(), 255));
                 ps.setLong(10, now);
+                ps.setString(11, cut(ids, 255));
                 ps.executeUpdate();
             }
-            for (Member m : members) ranks.put(m.characterId(), classRank(c, season, m.classId(), m.characterId()));
+            for (Member m : members) {
+                ranks.put(m.characterId(), new Rank(classRank(c, season, m.classId(), m.characterId()),
+                        improved.getOrDefault(m.characterId(), false)));
+            }
             return ranks;
         }).whenComplete((r, t) -> invalidate());
     }
 
-    private static void upsertBest(Connection c, int season, Member m, int tier, long time, int party, String theme,
-                                   String runId, long now) throws SQLException {
+    /** Returns true when the clear became the character's best for the season (new row or better run). */
+    private static boolean upsertBest(Connection c, int season, Member m, int tier, long time, int party, String theme,
+                                      String runId, long now) throws SQLException {
         int oldTier = -1;
         long oldTime = 0;
         try (PreparedStatement ps = c.prepareStatement(
@@ -159,6 +201,7 @@ public final class LeaderboardRepo {
                 ps.setLong(11, now);
                 ps.executeUpdate();
             }
+            return true;
         } else if (tier > oldTier || tier == oldTier && time < oldTime) {
             try (PreparedStatement ps = c.prepareStatement("UPDATE resona_rift_best SET name = ?, tier = ?, time_ms = ?, party = ?, "
                     + "theme = ?, run_id = ?, cleared_at = ? WHERE season = ? AND class_id = ? AND character_id = ?")) {
@@ -174,7 +217,9 @@ public final class LeaderboardRepo {
                 ps.setLong(10, m.characterId());
                 ps.executeUpdate();
             }
+            return true;
         }
+        return false;
     }
 
     private static int classRank(Connection c, int season, String classId, long characterId) throws SQLException {
@@ -190,20 +235,28 @@ public final class LeaderboardRepo {
         }
     }
 
-    /** Rank of a run on its party board (1-based). */
-    public CompletableFuture<Integer> partyRank(int season, int party, int tier, long timeMillis) {
+    /**
+     * Rank of a recorded run on its party board (1-based), counting every other group once at its best. 0 when the
+     * same group already holds an equal or better run this season (nothing new to announce).
+     */
+    public CompletableFuture<PartyRank> partyRank(int season, String runId, int party, int tier, long timeMillis,
+                                                  List<Member> members) {
+        String own = groupKey(memberIds(members), null);
         return db.async(c -> {
-            try (PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM resona_rift_runs WHERE season = ? AND party = ? "
-                    + "AND (tier > ? OR (tier = ? AND time_ms < ?))")) {
+            java.util.Set<String> ahead = new java.util.HashSet<>();
+            try (PreparedStatement ps = c.prepareStatement("SELECT member_ids, members FROM resona_rift_runs WHERE season = ? "
+                    + "AND party = ? AND (tier > ? OR (tier = ? AND time_ms <= ?)) AND run_id <> ?")) {
                 ps.setInt(1, season);
                 ps.setInt(2, party);
                 ps.setInt(3, tier);
                 ps.setInt(4, tier);
                 ps.setLong(5, timeMillis);
+                ps.setString(6, runId);
                 try (ResultSet rs = ps.executeQuery()) {
-                    return rs.next() ? rs.getInt(1) + 1 : 1;
+                    while (rs.next()) ahead.add(groupKey(rs.getString(1), rs.getString(2)));
                 }
             }
+            return ahead.contains(own) ? new PartyRank(0) : new PartyRank(ahead.size() + 1);
         });
     }
 
@@ -238,13 +291,16 @@ public final class LeaderboardRepo {
         if (hit != null && System.currentTimeMillis() - hit.at() < cacheMillis) return CompletableFuture.completedFuture(hit.rows());
         return db.async(c -> {
             List<Row> out = new ArrayList<>();
-            try (PreparedStatement ps = c.prepareStatement("SELECT members, classes, tier, time_ms, party, theme, cleared_at "
+            // each group once, at its best run: read ahead in rank order and skip groups already listed
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            try (PreparedStatement ps = c.prepareStatement("SELECT members, classes, tier, time_ms, party, theme, cleared_at, member_ids "
                     + "FROM resona_rift_runs WHERE season = ? AND party = ? ORDER BY tier DESC, time_ms ASC, cleared_at ASC LIMIT ?")) {
                 ps.setInt(1, season);
                 ps.setInt(2, party);
-                ps.setInt(3, limit);
+                ps.setInt(3, Math.min(2000, limit * 40));
                 try (ResultSet rs = ps.executeQuery()) {
-                    while (rs.next()) {
+                    while (rs.next() && out.size() < limit) {
+                        if (!seen.add(groupKey(rs.getString(8), rs.getString(1)))) continue;
                         out.add(new Row(out.size() + 1, rs.getString(1), rs.getString(2), rs.getInt(3), rs.getLong(4), rs.getInt(5),
                                 rs.getString(6), 0, rs.getLong(7)));
                     }

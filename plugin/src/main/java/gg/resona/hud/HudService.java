@@ -59,6 +59,21 @@ public final class HudService {
         plugin.sync(() -> runtime.clearNotifications(player));
     }
 
+    // ------------------------------------------------------------------ other boss bars
+
+    /**
+     * Runs {@code listener} (main thread) right after the HUD showed or re-showed its own boss-bar lines for a player
+     * (mode change, respawn, screen closed, boss bar in text mode). The client draws boss bars in the order they were
+     * shown, so a module with its own bars (party frames) hides and re-shows them here to stay below the HUD lines.
+     */
+    public void onBarsShown(java.util.function.Consumer<Player> listener) {
+        runtime.onBarsShown(listener);
+    }
+
+    public void removeBarsListener(java.util.function.Consumer<Player> listener) {
+        runtime.removeBarsListener(listener);
+    }
+
     // ------------------------------------------------------------------ quest tracker (sidebar)
 
     /** Sets the tracker lines (at most {@code tracker.max-lines}, default 5); an empty list hides the sidebar. */

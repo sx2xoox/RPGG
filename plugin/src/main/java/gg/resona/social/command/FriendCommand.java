@@ -98,6 +98,8 @@ public final class FriendCommand {
             SocialPrefs prefs = social.ctx().prefs(p);
             if (prefs == null) return 0;
             prefs.friendNotify = !prefs.friendNotify;
+            var acc = social.ctx().session(p);
+            if (acc != null) acc.account().data().markDirty();
             SocialContext.send(p, prefs.friendNotify ? "social.friend.notify_on" : "social.friend.notify_off");
             return 1;
         }), "알림", "notify");

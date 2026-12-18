@@ -112,6 +112,8 @@ public final class PartyMenu extends Menu {
                         Messages.item("social.party.menu.frames_lore"))), c -> {
             if (prefs != null) {
                 prefs.partyFrames = !prefs.partyFrames;
+                PlayerSession acc = ctx.session(viewer);
+                if (acc != null) acc.account().data().markDirty();
                 social.parties().party(viewer).ifPresent(p -> social.parties().refresh(p));
             }
             refresh();

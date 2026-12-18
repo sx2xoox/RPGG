@@ -6,7 +6,8 @@ import java.util.Set;
 /**
  * Permissions and daily limits of one rank. Immutable.
  *
- * @param bankItemsPerDay item stacks a member of this rank may take from the guild bank per day (-1 = unlimited)
+ * @param bankItemsPerDay items a member of this rank may take from the guild bank per day (-1 = unlimited); a stack
+ *                        larger than what is left is handed out only up to the remaining allowance
  * @param treasuryPerDay  gold a member of this rank may take from the treasury per day (-1 = unlimited)
  */
 public record RankSettings(Set<GuildPermission> perms, int bankItemsPerDay, long treasuryPerDay) {

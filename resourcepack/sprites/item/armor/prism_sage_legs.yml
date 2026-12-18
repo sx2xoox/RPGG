@@ -6,6 +6,10 @@ keys:
   "G": epic.1
   "H": epic.0
   "o": ink.1
+  "V": vio.3
+  "w": cyan.4
+  "x": hp.2
+  "y": lightning.1
   "1": common.3
   "2": common.2
   "3": common.1
@@ -23,7 +27,7 @@ pixels: |
   ..o2234AbbG45o..
   ..o2334obbo45o..
   ..o2334oooo45o..
-  ..oAGGHo..oGHo..
+  ..oxywVo..owVo..
   ...oooo....oo...
   ................
   ................
