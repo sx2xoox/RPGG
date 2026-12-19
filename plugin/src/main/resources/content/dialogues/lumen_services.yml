@@ -98,13 +98,13 @@ felix:
       text: "길드 일이면 이쪽이에요. 가입, 탈퇴, 명칭 변경, 창고 열람. 다 서식이 있어요."
       extensions: true
       choices:
-        - text: "길드 업무 보자."
+        - text: "길드 일 좀 볼게."
           actions: [{open: guild}]
         - text: "길드는 뭘 하는 데야?"
           goto: about
         - text: "<c:muted>서식은 나중에.</c:muted>"
     about:
-      text: "같이 사냥하고, 같이 창고 쓰고, 같이 목표 세우는 모임이요. 주마다 목표를 채우면 길드 등급이 올라요. 등급 올리는 서식은 9호예요."
+      text: "같이 사냥하고 창고도 나눠 쓰는 모임이요. 주마다 목표를 채우면 길드 등급이 올라요. 등급 올리는 서식은 9호예요."
       next: about2
     about2:
       text: "작년에 어떤 길드는 이름을 '침묵교단 박멸회'로 냈다가 교단 첩자로 오해받았어요. 이름 짓는 건 신중하게요. 변경은 서식 7호."
@@ -216,7 +216,7 @@ ivan:
       text: "훈련장 교관 이반입니다. 이름은 됐고, 허수아비부터 치십시오. 세 번 치고 한 번 피하는 겁니다. 그게 기본입니다."
       next: greet
     greet:
-      text: "용건은 짧게 하십시오. 뒤에 기다리는 신참이 많습니다."
+      text: "용건은 짧게 하십시오. 해 지기 전에 팔백 번은 더 쳐야 합니다."
       choices:
         - text: "전직하고 싶어."
           if: {level: 30}
@@ -231,11 +231,11 @@ ivan:
     training:
       text: "스킬 배우기, 특성 찍기, 전부 되돌리기. 되돌리는 건 돈이 듭니다. 자주 되돌릴수록 비싸집니다."
       choices:
-        - text: "스킬 배우기."
+        - text: "스킬 배우고 싶어."
           actions: [{open: skills}]
-        - text: "특성 찍기."
+        - text: "특성 좀 찍고 싶어."
           actions: [{open: talents}]
-        - text: "스킬 초기화."
+        - text: "스킬 되돌리고 싶어."
           actions: [{open: skill_reset}]
         - text: "<c:muted>돌아갈게.</c:muted>"
           goto: greet

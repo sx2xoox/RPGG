@@ -259,7 +259,7 @@ ch1_06_stones:
               - "가루는 비싸게 팔린대요. 공명편 가루라나. 그걸 사 가는 사람들은 돌이 왜 우는지는 안 물어봐요."
               - "당신은 어떻게 할 거예요?"
             choices:
-              - label: 돌을 지키겠다
+              - label: 제가 돌을 지킬게요.
                 tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
                 reply:
                   - "그래요. 그럼 돌 곁에 붙은 것들부터 떼어 줘요. 도깨비불이 긁힌 자리로 모여들어요. 상처에 파리 꼬이듯이."
@@ -269,7 +269,7 @@ ch1_06_stones:
                   items:
                     - song_grass:4
                     - mana_potion_fields:2
-              - label: 가루 값부터 묻는다
+              - label: 가루 한 줌에 얼마예요?
                 tooltip: "<c:muted>유리 상회 평판</c:muted>"
                 reply:
                   - "…상회 사람처럼 묻네요. 한 줌에 은화 셋이래요. 됐어요?"
@@ -442,7 +442,7 @@ ch1_09_bran:
       - "북쪽 길이 열렸어. 첫 마차는 내일 새벽에 떠나. 빵 두 판 싣고. 하나는 항구 미라한테, 하나는 니 거여."
       - "근데 남은 졸개들이 신전 앞에 무릎 꿇고 있어. 열둘. 대개 이 근방 애들이여. 니가 잡았으니 니가 정혀."
     choices:
-      - label: 마을 일꾼으로 쓴다
+      - label: 마을 일꾼으로 써.
         tooltip: "<c:muted>들꽃 순례단 평판 · 방앗간 수리</c:muted>"
         reply:
           - "그려. 고드 방앗간 물레부터 고치라 혀야겄네. 그 양반 투덜대겄지만 일손은 반길 거여."
@@ -452,7 +452,7 @@ ch1_09_bran:
         rewards:
           items:
             - health_potion_fields:4
-      - label: 기사단에 넘긴다
+      - label: 기사단에 넘겨.
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
           - "기사단은 설원에서 사람 보내려면 한 달은 걸릴 거여. 그동안 밥은 누가 멕여. …그려, 그래도 법대로 하는 게 맞지."
@@ -461,7 +461,7 @@ ch1_09_bran:
         reputation: {bellwardens: 40}
         rewards:
           xp_share: 0.15
-      - label: 상회에 몸값을 받는다
+      - label: 상회에 몸값 받아.
         tooltip: "<c:muted>유리 상회 평판 · 들꽃 순례단 평판 하락</c:muted>"
         reply:
           - "상회가 사람 값을 쳐준다고? 마차 끄는 일꾼으로 쓴다더구먼. …니 돈이니 니 맘이여."

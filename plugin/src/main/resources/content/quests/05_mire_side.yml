@@ -144,7 +144,7 @@ mire_witch_recipe:
       - "워메, 이것 봐. 재고사리를 물에 안 담그고 불에 굽네. 이렇게 하면 독이 빠진당가? …빠지겄네."
       - "근디 이 장부, 나 줄 거여? 항구 피오 총각도 탐낼 거고, 마녀 것이라 태워야 한다는 사람도 있을 거여. 니가 가져왔으니께 니가 정혀."
     choices:
-      - label: 보리에게 준다
+      - label: 그럼 네가 써요.
         tooltip: "<c:muted>들꽃 순례단 평판 · 보리의 물약</c:muted>"
         reply:
           - "워메, 고마워라. 다음 물약은 반값이여. 아니, 삼 할 깎아 줄게. 반값은 너무했어."
@@ -154,7 +154,7 @@ mire_witch_recipe:
           items:
             - health_potion_mire:3
             - mana_potion_mire:3
-      - label: 항구의 피오에게 보낸다
+      - label: 피오한테 보내요.
         tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
         reply:
           - "피오 총각한테? …그 총각이 나보다 글은 잘 읽지. 그려, 보내. 대신 내가 밤새 베껴 둘 거여. 그건 못 말려."
@@ -162,7 +162,7 @@ mire_witch_recipe:
         reputation: {wildbloom: 35}
         rewards:
           xp_share: 0.1
-      - label: 태운다
+      - label: 태워 버려요.
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
           - "태운다고? 아깝네… 근디 맞는 말이여. 뒷장 봤어? 사람 귀에 붓는 약이 적혀 있어. 이건 사람 살리는 장부가 아니라 사람 귀 막는 장부여."

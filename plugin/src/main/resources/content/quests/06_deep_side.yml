@@ -22,7 +22,7 @@ deep_three_names:
       - "하스. 몰리. …키트는 없네. 그래, 키트는 원래 늦어. 점심도 늦게 먹었어."
       - "둘은 바닥에 닿은 거야. 셈 두 개를 멈출게. 하나는 계속 세고."
     choices:
-      - label: 키트도 찾아 보겠다고 한다
+      - label: 키트도 더 찾아볼게요.
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
           - "찾겠다고? …그럼 셈 하나는 네가 해. 아흔여덟, 아흔아홉, 그다음은 네 차례야. 잊어버리면 처음부터."
@@ -30,7 +30,7 @@ deep_three_names:
         reputation: {bellwardens: 15}
         rewards:
           xp_share: 0.1
-      - label: 키트도 닿았을 거라고 한다
+      - label: 키트도 닿았을 거예요.
         tooltip: "<c:muted>그렌의 셈이 멈춘다</c:muted>"
         reply:
           - "…그럴까. 키트가 늦는 건 맞는데, 안 오는 애는 아니었어. 그래, 셋 다 멈출게. 오늘 밤엔 조용하겠네. 이 마을에서 처음으로."

@@ -59,7 +59,7 @@ belfry_crown_shard:
       - "이야, 이거야. 이 조각이면 은퇴하고도 남아. 항구 라힘 그 친구 앞에서 흔들어 줄 거야."
       - "…근데 너, 세엘 아가씨한테 이 얘기 했어? 안 했지? 했으면 표정이 그렇지 않을 텐데."
     choices:
-      - label: 루포에게 판다
+      - label: 루포한테 팔게.
         tooltip: "<c:muted>평판 변화 없음</c:muted>"
         reply:
           - "거래 성사. 고마워. 진심이야. 아, 진심은 내 장사 원칙에 없는데. 오늘만."
@@ -67,7 +67,7 @@ belfry_crown_shard:
         rewards:
           gold: 400
           gold_per_level: 10
-      - label: 세엘에게 돌려준다
+      - label: 세엘한테 돌려줄게.
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
           - "에이… 그래. 그 아가씨가 이걸 보면 울겠지. 우는 건 못 봐. 장사꾼은 눈물에 약해. 가져가."

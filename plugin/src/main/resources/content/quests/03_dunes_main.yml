@@ -182,15 +182,15 @@ ch3_04_mirror_flats:
               - "교단 발자국? 봤어. 굳은 유리 호수 쪽으로 갔어. 밤에만 다니더라. 망령들이랑 같이."
               - "데려다줄 수는 있어. 공짜는 아니고. 너 뭐 줄 건데?"
             choices:
-              - label: 정식 증표를 약속한다
+              - label: 셀마한테 증표 얘기할게.
                 reply:
                   - "진짜? 셀마 아줌마한테 말해 줄 거야? …좋아. 내가 앞에서 걸을게. 발밑 보지 마. 내가 말했지."
                 flags: {quest.ch3.tali_promise: 1}
-              - label: 길잡이 값을 치른다
+              - label: 값은 내가 낼게.
                 reply:
                   - "좋아, 거래. 할머니가 그랬어. 돈 먼저 내는 손님이 제일 오래 산대. 이유는 안 알려 줬어."
                 flags: {quest.ch3.tali_paid: 1}
-              - label: 혼자 가겠다
+              - label: 혼자 갈게.
                 reply:
                   - "맘대로 해. 거울 속 네가 먼저 움직이면 그때 불러. 들리면."
                 flags: {quest.ch3.tali_alone: 1}
@@ -239,7 +239,7 @@ ch3_05_wraith_ledger:
       - "팔았습니다. 값을 잘 쳐줬습니다. 무엇에 쓰는지는 묻지 않았습니다. 상회는 묻지 않습니다."
       - "이제 어떻게 하시겠습니까."
     choices:
-      - label: 본점에 알린다
+      - label: 본점에 알리는 게 맞아.
         tooltip: "<c:muted>유리 상회 평판</c:muted>"
         reply:
           - "본점 그분이 오시겠군요. 낙타를 타고. …알겠습니다. 장부는 제가 직접 보내겠습니다. 지운 칸까지 전부."
@@ -249,7 +249,7 @@ ch3_05_wraith_ledger:
           items:
             - health_potion_dunes:3
             - mana_potion_dunes:3
-      - label: 기사단에 넘긴다
+      - label: 기사단에 넘겨.
         tooltip: "<c:muted>종지기 기사단 평판 · 유리 상회 평판 하락</c:muted>"
         reply:
           - "기사단이요. 그 사람들은 장부를 읽지 않습니다. 태웁니다."
@@ -258,7 +258,7 @@ ch3_05_wraith_ledger:
         reputation: {bellwardens: 60, glass_consortium: -30}
         rewards:
           xp_share: 0.2
-      - label: 덮어 주기로 한다
+      - label: 이 일은 덮어 두자.
         tooltip: "<c:muted>유리 상회 평판 · 종지기 기사단 평판 하락</c:muted>"
         reply:
           - "…말이 통하는 분이군요. 이 일은 장부에 없습니다. 당신 이름도요. 좋은 뜻입니다."

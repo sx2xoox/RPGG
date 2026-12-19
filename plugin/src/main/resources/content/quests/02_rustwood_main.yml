@@ -150,7 +150,7 @@ ch2_04_rusted_crew:
       - "…한스. 미로. 베른. 이 명찰 내가 달아 준 기다."
       - "놈들 아직 도끼 들고 있더나. 나무 베러 가는 것맨치로."
     choices:
-      - label: 본 대로 말한다
+      - label: 아직 도끼 들고 있더라고요.
         reply:
           - "그래. 그래야지. 끝까지 일하다 갔네."
           - "마, 술 한잔 받아라. 니가 안 마시면 내가 마신다."
@@ -158,7 +158,7 @@ ch2_04_rusted_crew:
         rewards:
           items:
             - health_potion_rustwood:2
-      - label: 편히 갔다고 한다
+      - label: 그냥 편히 갔다고 해요.
         reply:
           - "…거짓말 못하는 얼굴이네."
           - "고맙다. 그래도 고맙다."
@@ -373,7 +373,7 @@ ch2_08_clocara:
       - "태엽쟁이가 니 찾더라. 상회 낙인 그거, 사구 쪽 상회 사람한테 물어볼 게 있다꼬. 마, 가 봐라. 벌목장은 우리가 지킨다."
       - "아, 이거. 여왕 배 속에서 나왔다. 주먹만 한 태엽인데 아직 돈다. 상회 낙인 찍힌 거. 니가 잡았으니 니가 정해라."
     choices:
-      - label: 피핀에게 준다
+      - label: 피핀한테 줄게요.
         tooltip: "<c:muted>피핀의 연구 · 장인 재료</c:muted>"
         reply:
           - "태엽쟁이 좋아 죽겠네. 마, 그놈 그거 뜯어보다 손가락 날리믄 내 탓 아이다."
@@ -383,7 +383,7 @@ ch2_08_clocara:
           items:
             - rusted_gear:6
             - cog_spider_leg:4
-      - label: 유족에게 보낸다
+      - label: 유족한테 보낼게요.
         tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
         reply:
           - "…베른 마누라가 아직 아랫마을에 산다. 이거 팔면 애들 겨울 난다. 내가 직접 갖다 주꾸마."
@@ -392,7 +392,7 @@ ch2_08_clocara:
         reputation: {wildbloom: 40}
         rewards:
           xp_share: 0.2
-      - label: 깨뜨린다
+      - label: 깨 버릴게요.
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
           - "그래, 부숴라. 다시는 아무도 못 감게. …소리 한번 시원하네."

@@ -219,7 +219,7 @@ rust_colossus_core:
       - "…아흔여섯. 아흔여섯 개야. 이 숲에서 제일 많아."
       - "세는 건 끝났어. 이제 이걸 어떻게 할지가 남았는데, 그건 네가 정해. 나는 세는 사람이지 정하는 사람이 아니야."
     choices:
-      - label: 피핀이 갖게 한다
+      - label: 네가 가져.
         tooltip: "<c:muted>피핀의 연구</c:muted>"
         reply:
           - "…진짜? 무서운데. 무서운 걸 갖고 있으면 덜 무서워질지도 몰라. 실험이야. 결과는 알려 줄게."
@@ -227,7 +227,7 @@ rust_colossus_core:
         rewards:
           items:
             - rusted_gear:5
-      - label: 벌목장 톱에 단다
+      - label: 벌목장 톱에 달아.
         tooltip: "<c:muted>도르카의 벌목장 · 들꽃 순례단 평판</c:muted>"
         reply:
           - "도르카 반장 톱에? 아흔여섯 톱니로 나무를 베면 나무가 노래하겠다. 반장님은 시끄럽다고 하겠지만 쓰긴 쓸 거야. 아까운 건 못 버리는 사람이라."
@@ -235,7 +235,7 @@ rust_colossus_core:
         reputation: {wildbloom: 20}
         rewards:
           xp_share: 0.1
-      - label: 녹여서 판다
+      - label: 녹여서 팔자.
         tooltip: "<c:muted>골드</c:muted>"
         reply:
           - "녹이면 소리도 녹아. …알아. 그래도 네 거니까. 녹이기 전에 한 번만 더 세게 해 줘."

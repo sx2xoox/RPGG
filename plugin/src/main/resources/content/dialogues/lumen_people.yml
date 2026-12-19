@@ -24,7 +24,7 @@ mira:
       text: "그래요. 길 잃으면 등대만 보고 와요. 여기서는 어디서든 보여요."
       actions: [{give_item: health_potion_fields, amount: 3, once: mira_gift}]
     greet:
-      text: "또 왔네요. 오늘은 안개가 낮아서 불빛이 멀리 갈 거예요."
+      text: "또 왔네요. 오늘은 안개가 걷혀서 불빛이 멀리 갈 거예요."
       extensions: true
       choices:
         - text: "항구 좀 알려 줘."
@@ -33,7 +33,7 @@ mira:
           goto: lamp
         - text: "<c:muted>가 볼게.</c:muted>"
     greet_far:
-      text: "어머, 멀리 다녀왔구나. 옷에서 쇠 냄새가 나요. 녹슨 숲 너머까지 갔어요?"
+      text: "어머, 멀리 다녀왔네요. 옷에서 쇠 냄새가 나요. 녹슨 숲 너머까지 갔어요?"
       extensions: true
       choices:
         - text: "항구 좀 알려 줘."
@@ -42,7 +42,7 @@ mira:
           goto: lamp
         - text: "<c:muted>가 볼게.</c:muted>"
     tour:
-      text: "어디부터 알려 줄까요?"
+      text: "어디부터 알려 줄까요? 등대 계단은 빼고요."
       choices:
         - text: "장비는 어디서 사?"
           goto: tour_market
@@ -238,7 +238,7 @@ kasim:
       text: "너무 붙지 마. 두 칸 안에선 채찍이 죽어. 물러서서 끝 거리 재. 그게 다야."
       next: greet
     lasher:
-      text: "뭐? …아, 브레이커. 뭐든 깨뜨린다고 그렇게 불러. 종이 깨질 때 쩍 소리가 났대. 불협체 놈들은 그 소리만 들으면 멈칫해."
+      text: "뭐? …아, 브레이커. 뭐든 깨뜨리는 놈들이라 그리 부르지. 종이 깨질 때 쩍 소리가 났대. 불협체 놈들은 그 소리만 들으면 멈칫해."
       next: lasher2
     lasher2:
       text: "난 몰라. 통하니까 쓰는 거지. 묶는 놈이 될지, 벼락 치는 놈이 될지는 서른 넘어서 교관한테 물어."
