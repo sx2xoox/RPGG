@@ -46,6 +46,18 @@ class DpsMeterTest {
     }
 
     @Test
+    void liveReadAfterStallKeepsSummary() {
+        // a server stall longer than the window: the plate reads first, then the same tick polls the summary
+        DpsMeter m = new DpsMeter(10_000, 3_000);
+        m.record(p, 282, 0);
+        m.record(p, 110, 600);
+        assertEquals(0, m.dps(p, 11_000), 1e-9);
+        DpsMeter.Summary s = m.pollFinished(11_000).getFirst();
+        assertEquals(392, s.total(), 1e-9);
+        assertEquals(392, s.windowDps(), 1e-9);
+    }
+
+    @Test
     void newSessionAfterIdle() {
         DpsMeter m = new DpsMeter(10_000, 3_000);
         m.record(p, 100, 0);

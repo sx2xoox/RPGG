@@ -69,14 +69,18 @@ public final class DpsMeter {
 
     /**
      * DPS over the window. Early in a session the divisor is the elapsed time (at least 1 s) so the
-     * number is meaningful from the first seconds.
+     * number is meaningful from the first seconds. Read-only: a live read after a long server stall
+     * must not drop hits the end-of-session summary still counts (it showed "0 DPS" with a 392 total).
      */
     public double dps(UUID attacker, long now) {
         Session s = sessions.get(attacker);
         if (s == null) return 0;
-        trim(s, now);
+        double sum = 0;
+        for (Hit h : s.window) {
+            if (now - h.at() <= windowMillis) sum += h.amount();
+        }
         double span = Math.min(windowMillis, Math.max(1000, now - s.startedAt));
-        return s.windowSum / (span / 1000.0);
+        return sum / (span / 1000.0);
     }
 
     public Summary current(UUID attacker, long now) {

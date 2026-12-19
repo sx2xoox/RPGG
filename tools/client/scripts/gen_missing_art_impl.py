@@ -33,6 +33,11 @@ CREATE = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]   # GUI 2 
 # The first GUI 2 run creates the character through the class select screen; once the account has one (a rerun),
 # both scales bring the deckhand back with "rpgtutorial reset" + "offer" instead.
 CREATE_CHARACTER = False
+# The full run kept losing the client to out-of-memory kills on the shared box after ~5 minutes, so the same
+# steps also come as two shorter parts with their own output folders: "menus" (tab list, character sheet,
+# achievements, hub, party, guild, mastery, rift, tutorial) and "vanilla" (codex pages 2-4, crown, chat, toast,
+# pause, options, death, kick).
+PARTS = ("all", "menus", "vanilla")
 NEXT_PAGE = 50          # chest-menu paginator: slot 50 (Paginator default next button)
 
 
@@ -76,19 +81,22 @@ def run(cmd, wait=2.5):
     return ["clear_chat", {"server": [me(cmd)]}, {"wait": wait}]
 
 
-def build(gs):
+def build(gs, part="all"):
     g = geo(gs)
     gw, gh = math.ceil(g["w"] / gs), math.ceil(g["h"] / gs)
     s: list = [{"wait_join": 300}, {"wait": 12}]
-    if gs == 2 and CREATE_CHARACTER:
+    if part != "all":
+        pass
+    elif gs == 2 and CREATE_CHARACTER:
         for x, y in CREATE:
             s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
         s += [{"wait": 4}, {"screenshot": "deckhand_offer_first"}]
     else:
         s += [{"server": ["rpgtutorial reset {player}"]}, {"wait": 3},
               {"server": ["rpgtutorial offer {player}"]}, {"wait": 4}, {"screenshot": "deckhand_offer"}]
-    s += [{"wait": 2}, {"screenshot": "deckhand_offer_b"},
-          {"server": ["rpgtutorial skip {player}"]}, {"wait": 4}]
+    if part == "all":
+        s += [{"wait": 2}, {"screenshot": "deckhand_offer_b"}]
+    s += [{"server": ["rpgtutorial skip {player}"]}, {"wait": 4}]
     s += [{"server": ["gamemode creative {player}", "gamerule advance_time false", "time set 6000", "weather clear",
                       "rpgclass setclass {player} vanguard", "rpgclass setlevel {player} 60", "clear {player}",
                       "effect give {player} resistance infinite 255 true",
@@ -96,11 +104,29 @@ def build(gs):
           {"wait": 2}, {"server": ["gamemode adventure {player}"]},
           {"chat": "/rpgnpc tp cecil"}, {"wait": 6}, {"wait_world": 90}, "clear_chat"]
 
-    # codex: monster tab, every page
+    if part == "vanilla":
+        return finish(gs, g, part, vanilla(g, gs, gw, gh, codex(g, s, 2)))
+    s = codex(g, s, 1) if part == "all" else s
+    s = menus(g, s)
+    return finish(gs, g, part, s if part == "menus" else vanilla(g, gs, gw, gh, s))
+
+
+def codex(g, s, first):
+    s = list(s)
     s += ["clear_chat", {"chat": "/codex"}, {"wait": 2.5}, *shot("codex_p1"), *hover(g, 10, "codex_p1_tip")]
+    if first == 2:
+        s = s[:-5] + [{"wait": 1}]           # page 1 is already covered: open, then page on
     for n in range(2, 5):
         s += click(g, NEXT_PAGE, 1.5) + shot(f"codex_p{n}")
     s += esc()
+    return s
+
+
+def menus(g, s):
+    s = list(s)
+    # tab list logo first (held Tab)
+    s += ["clear_chat", {"keystate": {"key": "Tab", "state": "down"}}, {"wait": 1.5}, {"screenshot": "tab_list"},
+          {"keystate": {"key": "Tab", "state": "up"}}, {"wait": 0.5}]
 
     # character sheet: stat icons
     s += ["clear_chat", {"chat": "/menu character"}, {"wait": 2.5}, *shot("character"), *esc()]
@@ -127,9 +153,12 @@ def build(gs):
     # tutorial screens: steps, tips
     s += run("튜토리얼 단계") + shot("tutorial_steps") + esc()
     s += run("튜토리얼 도움말") + shot("tutorial_tips") + esc()
-    # tab list logo (held Tab), party-leader crown via its font
-    s += ["clear_chat", {"keystate": {"key": "Tab", "state": "down"}}, {"wait": 1.5}, {"screenshot": "tab_list"},
-          {"keystate": {"key": "Tab", "state": "up"}}, {"wait": 0.5}]
+    return s
+
+
+def vanilla(g, gs, gw, gh, s):
+    s = list(s)
+    # party-leader crown via its font
     s += ["clear_chat", {"server": ['tellraw {player} ["",{"text":"파티장 표시: "},'
                                     '{"text":"\\ue000","font":"resona:icons_extra"},{"text":" 리더"}]']},
           {"wait": 1}, {"screenshot": "party_leader_icon"}]
@@ -151,8 +180,13 @@ def build(gs):
           {"server": ["gamemode creative {player}", "effect give {player} resistance infinite 255 true"]}, {"wait": 1}]
     # kick screen (last: the client leaves)
     s += [{"server": ["kick {player}"]}, {"wait": 3}, {"move": [8, 8]}, {"screenshot": "kicked"}]
+    return s
+
+
+def finish(gs, g, part, s):
+    suffix = "" if part == "all" else f"_{part}"
     return {
-        "name": f"polish/art/impl/g{gs}",
+        "name": f"polish/art/impl/g{gs}{suffix}",
         "client": {"size": g["size"], "gui_scale": gs, "install_pack": "yes", "render_distance": 2, "lang": "ko_kr",
                    "username": USER, "memory_mb": 1100},
         "server": {"op": True},
@@ -162,10 +196,12 @@ def build(gs):
 
 def main():
     for gs in (2, 3):
-        out = HERE / f"missing_art_impl_g{gs}.yml"
-        out.write_text("# GENERATED by tools/client/scripts/gen_missing_art_impl.py. Do not edit by hand.\n"
-                       + yaml.safe_dump(build(gs), allow_unicode=True, sort_keys=False), encoding="utf-8")
-        print("wrote", out)
+        for part in PARTS:
+            suffix = "" if part == "all" else f"_{part}"
+            out = HERE / f"missing_art_impl_g{gs}{suffix}.yml"
+            out.write_text("# GENERATED by tools/client/scripts/gen_missing_art_impl.py. Do not edit by hand.\n"
+                           + yaml.safe_dump(build(gs, part), allow_unicode=True, sort_keys=False), encoding="utf-8")
+            print("wrote", out)
 
 
 if __name__ == "__main__":

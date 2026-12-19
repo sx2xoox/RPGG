@@ -375,19 +375,24 @@ MANTLE = ((-0.5, 14.5, 0.9), (16.5, 24.8, 12.1))
 
 def robe(ident, note, cloth, *, mantle_front=None, mantle_back=None, mantle_side=None, skirt_front=None,
          skirt_back=None, hem=8.0, sash=None, wide_skirt=False, cape=None, tex=128, extra=None, cuff=None,
-         cowl=True, skirt_cloth=None):
+         cowl=True, skirt_cloth=None, mantle_pad=0.0):
     """Illager robe part: a wide mantle over the shoulders and crossed arms, the two sleeve cuffs meeting in front
     (the arms read as folded inside the sleeves), a heavy hem band, a cowl lying on the back, a skirt over the legs'
     upper part flaring at its hem, an optional sash and back cape. ``cape``: (painter, hem y) hanging from the
-    shoulders; a hem below y 10 flares backwards from the knee. ``cuff``: ramp of the sleeve-cuff trim."""
+    shoulders; a hem below y 10 flares backwards from the knee. ``cuff``: ramp of the sleeve-cuff trim.
+    ``mantle_pad``: extra width each side - the crossed illager arms are as wide as the mantle and poke through its
+    sides (the illusioner's blue sleeves showed in the real client); batch 4 robes use 0.7."""
     b = Body(ident, pal(), note, tex=tex)
     b.pose("main")
     base = shade(cloth)
     side = mantle_side or folds(cloth[0], 4)
-    b.box(*MANTLE, faces(base, north=mantle_front, south=mantle_back or folds(cloth[0], 4, 2), east=side, west=side),
+    (mx0, my0, mz0), (mx1, my1, mz1) = MANTLE
+    b.box((mx0 - mantle_pad, my0, mz0), (mx1 + mantle_pad, my1, mz1),
+          faces(base, north=mantle_front, south=mantle_back or folds(cloth[0], 4, 2), east=side, west=side),
           name="mantle")
     # heavy hem band round the mantle's lower edge
-    b.box((-0.8, 14.3, 0.6), (16.8, 15.3, 12.4), shade([cloth[0], cloth[0], cloth[1], cloth[2]]), name="mantle_hem")
+    b.box((-0.8 - mantle_pad, 14.3, 0.6), (16.8 + mantle_pad, 15.3, 12.4), shade([cloth[0], cloth[0], cloth[1], cloth[2]]),
+          name="mantle_hem")
     # sleeve cuffs: the folded arms inside the mantle, a dark opening along the bottom
     cr = cuff or cloth
 
@@ -459,7 +464,8 @@ def zealot_robe(ident="zealot_robe", flagellant=False):
     note = ("zealot flagellant robe: the zealot robe torn open on a welted back" if flagellant
             else "hush zealot robe: matte black mantle and skirt, engraved gold band, violet sash")
     return robe(ident, note, BLACK, mantle_front=band, skirt_front=band, sash=sash,
-                mantle_back=welts if flagellant else None, skirt_back=welts if flagellant else None, hem=7.5)
+                mantle_back=welts if flagellant else None, skirt_back=welts if flagellant else None, hem=2.5,
+                mantle_pad=0.7)
 
 
 def bell_thief_cloak():
@@ -482,7 +488,7 @@ def bell_thief_cloak():
             b.box((x - 1.3, 5.6 - drop, z - 0.6), (x + 1.3, 8.4 - drop, z + 1.4), shade(IRON), name=f"ball{i}",
                   key="ball")
     return robe("bell_thief_cloak", "bell thief cloak: grey cloak, rope belt, three stolen bell clappers, violet hem",
-                GREY, mantle_front=hem, mantle_side=hem, mantle_back=hem, sash=rope, hem=7.0, extra=clappers,
+                GREY, mantle_front=hem, mantle_side=hem, mantle_back=hem, sash=rope, hem=3.5, extra=clappers, mantle_pad=0.7,
                 skirt_front=folds("ash.1", 3))
 
 
@@ -507,7 +513,7 @@ def cantor_robe(ident="cantor_robe", grand=False):
         return shade(VIO)(face, x, y, w, h)
     note = ("grand cantor robe: black choir robe, violet stole, gold bell buttons, long violet cape" if grand
             else "hush cantor robe: black choir robe, violet stole, gold bell buttons")
-    return robe(ident, note, BLACK, mantle_front=stole, skirt_front=stole, hem=6.0 if grand else 7.0,
+    return robe(ident, note, BLACK, mantle_front=stole, skirt_front=stole, hem=2.0 if grand else 2.5, mantle_pad=0.7,
                 cape=(cape_paint, 0.6) if grand else None)
 
 
@@ -571,7 +577,7 @@ def serban_vestment():
                 mantle_front=chasuble, mantle_back=lambda x, y, w, h: "gold.3" if y == 0 else None,
                 mantle_side=lambda x, y, w, h: "gold.3" if y in (0, h - 1) else None,
                 skirt_front=cassock, hem=1.5, wide_skirt=True, sash=sash, cape=(cape_paint, 0.4), extra=extra,
-                tex=128, skirt_cloth=BLACK, cuff=GOLD)
+                tex=128, skirt_cloth=BLACK, cuff=GOLD, mantle_pad=0.7)
 
 
 def hush_tunic():

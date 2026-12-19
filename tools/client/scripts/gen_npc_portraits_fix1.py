@@ -102,7 +102,8 @@ def chest_moods(g: Gui, tag):
     return s
 
 
-def build(name, w, h, s, create):
+def build(name, w, h, s, create, rest_from=None):
+    """rest_from: continue an interrupted run from this HUD NPC (no tutorial, narration or HUD mood steps)."""
     g = Gui(w, h, s)
     tag = "g%d" % s
     steps = [{"wait_join": 300}, {"wait": 10}, {"screenshot": "join"}]
@@ -116,13 +117,19 @@ def build(name, w, h, s, create):
               {"server": ["gamerule spawn_mobs false", "gamerule advance_time false", "time set noon", "weather clear",
                           "rpgdialogue debug on", "execute as {player} run 대화설정 방식 화면",
                           "execute as {player} run 대화설정 속도 즉시",
-                          "gamemode adventure {player}", "effect give {player} minecraft:resistance 900 4 true"]},
+                          "gamemode adventure {player}", "effect give {player} minecraft:resistance 900 4 true",
+                          # /rpgnpc tp sets the player down in the harbour water next to bao (drowned in run A)
+                          "effect give {player} minecraft:water_breathing 1800 0 true"]},
               {"wait": 3}]
-    # narration first (a scene without an NPC speaker resolves to the narrator portrait), where the player stands
-    steps += [{"server": ["rpgdialogue preview {player} long"]}, {"wait": 3}, *shot(f"{tag}_hud_narrator"), *hud_close()]
-    steps += hud_moods(tag)
+    hud_npcs = HUD_NPCS
+    if rest_from:
+        hud_npcs = HUD_NPCS[HUD_NPCS.index(rest_from):]
+    else:
+        # narration first (a scene without an NPC speaker resolves to the narrator portrait), where the player stands
+        steps += [{"server": ["rpgdialogue preview {player} long"]}, {"wait": 3}, *shot(f"{tag}_hud_narrator"), *hud_close()]
+        steps += hud_moods(tag)
     # HUD box of every NPC, standing in front of it (the box turns the camera to the NPC)
-    for n in HUD_NPCS:
+    for n in hud_npcs:
         steps += visit(n) + talk(n) + shot(f"{tag}_hud_{n}") + hud_close()
     steps += [{"server": ["rpgdialogue info", "execute as {player} run 대화설정 방식 상자"]}, {"wait": 2}]
     for n in CHEST_NPCS:
@@ -147,10 +154,13 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--join", help="server address for a private server copy, e.g. localhost:25574")
     ap.add_argument("--game-dir", help="client game directory for a private run")
+    ap.add_argument("--rest-from", choices=HUD_NPCS, help="continue an interrupted run from this HUD NPC")
+    ap.add_argument("--memory", type=int, default=1536, help="client heap MB")
     a = ap.parse_args()
     w, h = (int(v) for v in a.size.split("x"))
     tag = f"{w}x{h}_g{a.gui}"
-    doc = build(a.name or f"npc/portraits/fix1/{tag}", w, h, a.gui, not a.no_create)
+    doc = build(a.name or f"npc/portraits/fix1/{tag}", w, h, a.gui, not a.no_create, a.rest_from)
+    doc["client"]["memory_mb"] = a.memory
     doc["client"]["username"] = a.user
     if a.join:
         doc["client"]["join"] = a.join

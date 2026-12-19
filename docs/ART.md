@@ -1870,7 +1870,10 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 
 ### 검수 기록
 - 실제 클라이언트 GUI 2: 갑판장 대화 초상(HUD 대화 상자) `resourcepack/build/screens/polish/art/impl/run1_g2/01_deckhand_offer_first.png`.
+- 실제 클라이언트 GUI 2: 도감 몬스터 1쪽 35장(틀·지역 바탕·흉상이 칸 크기에서 구별됨) `resourcepack/build/screens/polish/art/impl/run3_g2/03_codex_p1.png`.
 - 도감 초상 99장 미리보기(GUI 2·3 칸 크기, 8배): `resourcepack/build/previews/codex/`.
 - 검수 스크립트: `tools/client/scripts/gen_missing_art_impl.py` → `missing_art_impl_g2.yml`·`_g3.yml`
   (도감 1–4쪽, 캐릭터 정보, 업적, 파티·파티 찾기, 길드 금고·성장·기록, 숙련, 균열·순위, 튜토리얼, 탭 목록, 채팅, 발전 과제 알림,
   일시 정지·설정, 사망 화면, 추방 화면). 결과는 `resourcepack/build/screens/polish/art/impl/g2`·`g3`.
+  공용 상자에서 클라이언트가 5분쯤 지나 메모리 부족으로 죽어서, 같은 단계를 짧은 두 부분 `_menus`·`_vanilla`
+  (출력 `g2_menus`·`g2_vanilla` …)로도 만든다.

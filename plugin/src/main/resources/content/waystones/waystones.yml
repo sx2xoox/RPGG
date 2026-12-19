@@ -34,16 +34,16 @@ fields_old_mill:
 rustwood_gate:
   name: 쇠나무 어귀 신전
   zone: rustwood
-  location: [470, 120]
+  location: [470, 120]   # RPG world: (-800, -580), Cogvale's south square by the gate — moves with the layout zone shapes (docs/WORLD.md §11.1, §19)
   facing: west
-  map_slot: 19
+  map_slot: 28
 
 rustwood_cog_hollow:
   name: 톱니 구렁 신전
   zone: rustwood
-  location: [520, 330]
+  location: [520, 330]   # RPG world: (-684, -1264), east of the Stopped Clockwork — moves with the layout zone shapes (docs/WORLD.md §11.1, §19)
   facing: west
-  map_slot: 28
+  map_slot: 19
 
 # 사구 신전(docs/WORLD.md §3.4, §22). 마른 오아시스 신전은 world/layout.yml 자리 — 오아시스 대상관 본관 서쪽 문(이완) 앞.
 # 거울 평원 신전의 layout 자리 (1250, -1250) 은 옛 동심원 사구 지역(800–1200) 밖이라, 지역 모양이 layout 으로 바뀔 때(§11.1)

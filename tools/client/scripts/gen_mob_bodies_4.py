@@ -22,16 +22,18 @@ ROOT = HERE.parents[2]
 
 PX, PY, PZ = 6800, 100, 6620
 # zone row -> (ground block, gap between mobs, [(mob id, level, rank)])
+# levels are 1: the look does not depend on level, and level 85+ mobs killed the fresh level-1 camera account in the
+# attack phase (every later shot was the death screen)
 ROWS = {
-    "cult": ("polished_blackstone_bricks", 3.0, [("hush_zealot", 85, None), ("zealot_flagellant", 85, None),
-                                                 ("rare_bell_thief", 96, None), ("hush_cantor", 86, None),
-                                                 ("grand_cantor", 95, None), ("hush_crossbowman", 90, None)]),
-    "heavies": ("polished_blackstone_bricks", 4.5, [("hush_executioner", 88, None), ("hush_vanguard", 95, None),
-                                                    ("archbishop_serban", 100, None)]),
-    "rigs": ("polished_blackstone_bricks", 5.0, [("bell_ember", 88, None), ("bell_ember_cold", 88, None),
-                                                 ("hush_echo", 90, None), ("belfry_gargoyle", 85, None),
-                                                 ("belfry_gargoyle_moss", 85, None)]),
-    "boss": ("polished_blackstone_bricks", 6.0, [("herald_of_silence", 60, None)]),
+    "cult": ("polished_blackstone_bricks", 3.0, [("hush_zealot", 1, None), ("zealot_flagellant", 1, None),
+                                                 ("rare_bell_thief", 1, None), ("hush_cantor", 1, None),
+                                                 ("grand_cantor", 1, None), ("hush_crossbowman", 1, None)]),
+    "heavies": ("polished_blackstone_bricks", 4.5, [("hush_executioner", 1, None), ("hush_vanguard", 1, None),
+                                                    ("archbishop_serban", 1, None)]),
+    "rigs": ("polished_blackstone_bricks", 5.0, [("bell_ember", 1, None), ("bell_ember_cold", 1, None),
+                                                 ("hush_echo", 1, None), ("belfry_gargoyle", 1, None),
+                                                 ("belfry_gargoyle_moss", 1, None)]),
+    "boss": ("polished_blackstone_bricks", 6.0, [("herald_of_silence", 1, None)]),
 }
 BACK = {"hush_zealot", "zealot_flagellant", "rare_bell_thief", "hush_cantor", "grand_cantor", "hush_crossbowman",
         "hush_executioner", "hush_vanguard", "archbishop_serban", "belfry_gargoyle", "belfry_gargoyle_moss",
@@ -65,7 +67,9 @@ def script():
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 14} {PZ + 10} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
         {"wait_world": 300},
-        {"server": ["time set noon", "weather clear", "rpgmob killall"]},
+        {"server": ["time set noon", "weather clear", "rpgmob killall",
+                    # leftovers of other sessions in a copied world (stray displays) out of the camera's way
+                    f"execute positioned {PX} {PY} {PZ - 9} run kill @e[type=!player,distance=..40]"]},
     ]
     row_z = PZ + 0.5
     for zone, (ground, gap, mobs) in ROWS.items():
@@ -84,6 +88,10 @@ def script():
             for (mid, _, _), x in zip(mobs, pos):
                 d = NEAR.get(mid, 3.0)
                 pt = PITCH.get(mid, 12)
+                if tod == "day":
+                    # names of whatever stands within 2.5 blocks of the camera spot (server log)
+                    steps.append({"server": [f"execute positioned {x} {PY + 1} {row_z - d} run say near-camera "
+                                             f"{mid}: @e[distance=..2.5,type=!player]"]})
                 steps += [{"server": [f"tp {{player}} {x} {PY} {row_z - d} 0 {pt}"]}, {"wait": 1.5},
                           {"screenshot": f"{zone}_{mid}_3m_{tod}_idle"}]
                 if tod == "day" and mid in BACK:
@@ -126,6 +134,8 @@ def script():
                               "type=!player,type=!item_display,type=!text_display]"]},
                   {"wait": 0.3}, {"screenshot": f"{zone}_row_death"},
                   {"wait": 2.0}, {"screenshot": f"{zone}_row_after_death_clean"},
+                  # if the camera died anyway: press "respawn" (a harmless left click in the world otherwise)
+                  {"click": {"button": "left", "x": 640, "y": 343}}, {"wait": 2},
                   {"server": ["rpgmob killall", "kill @e[type=arrow]",
                               "kill @e[type=item]", "time set noon"]}, {"wait": 2}]
     steps += [{"server": ["rpgmob killall", "gamerule spawn_mobs true", "gamerule advance_time true",

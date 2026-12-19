@@ -89,6 +89,16 @@ steps:
 - key: Escape
 - wait: 1.2
 - clear_chat
+- keystate:
+    key: Tab
+    state: down
+- wait: 1.5
+- screenshot: tab_list
+- keystate:
+    key: Tab
+    state: up
+- wait: 0.5
+- clear_chat
 - chat: /menu character
 - wait: 2.5
 - move:
@@ -268,16 +278,6 @@ steps:
 - screenshot: tutorial_tips
 - key: Escape
 - wait: 1.2
-- clear_chat
-- keystate:
-    key: Tab
-    state: down
-- wait: 1.5
-- screenshot: tab_list
-- keystate:
-    key: Tab
-    state: up
-- wait: 0.5
 - clear_chat
 - server:
   - 'tellraw {player} ["",{"text":"파티장 표시: "},{"text":"\ue000","font":"resona:icons_extra"},{"text":"
