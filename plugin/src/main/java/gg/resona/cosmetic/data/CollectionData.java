@@ -13,7 +13,7 @@ public final class CollectionData {
     public Set<String> pets = new LinkedHashSet<>();
     public Set<String> mounts = new LinkedHashSet<>();
     public Set<String> fresh = new LinkedHashSet<>();
-    /** Codex item records and starter grants were copied in once. */
+    /** Legacy flag of the removed codex seeding (looks now come from worn or bound gear only). Kept so old saves load. */
     public boolean seeded;
     /** Hide other players' pets on this account's screen. */
     public boolean hideOthersPets;

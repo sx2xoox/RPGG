@@ -1,0 +1,13 @@
+# Collection ledger progress fills (font resona:menu_cosmetic_rows). Runs of 1..32 px, 2 px tall; the plugin composes
+# a bar from them (gg.resona.cosmetic.ui.CollectionMenu, binary pieces). Base = ledger row 0 (fill top at GUI y 25:
+# well top 17 + BAR_DY 8, ascent 13 - 25), @rN = row N (18 px lower per row). Drawn by tools/pack/gen/cosmetic_menus.py.
+font: menu_cosmetic_rows
+defaults: {ascent: -12}
+variants: {r1: {shift: 18}, r2: {shift: 36}, r3: {shift: 54}, r4: {shift: 72}}
+glyphs:
+  menu.cosmetic.fill_1: {gen: menu/cosmetic_fill_1}
+  menu.cosmetic.fill_2: {gen: menu/cosmetic_fill_2}
+  menu.cosmetic.fill_4: {gen: menu/cosmetic_fill_4}
+  menu.cosmetic.fill_8: {gen: menu/cosmetic_fill_8}
+  menu.cosmetic.fill_16: {gen: menu/cosmetic_fill_16}
+  menu.cosmetic.fill_32: {gen: menu/cosmetic_fill_32}

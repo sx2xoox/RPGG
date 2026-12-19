@@ -10,9 +10,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 
-/** {@code modules/cosmetic.yml}. Immutable; replaced on reload. Bad values are logged and replaced by defaults. */
+/**
+ * {@code modules/cosmetic.yml}. Immutable; replaced on reload. Bad values are logged and replaced by defaults.
+ * {@code mountSpeed}/{@code mountJump} are shared by every mount: mounts differ in looks only (GDD §0).
+ */
 public record CosmeticConfig(int followTicks, int maxPets, float viewRange, Set<String> petDisabledZones,
-                             double summonSeconds, double maxSpeed, double resummonCooldown, Set<String> mountZones,
+                             double summonSeconds, double mountSpeed, double mountJump, double resummonCooldown, Set<String> mountZones,
                              boolean allowInTowns, Map<String, Kind> npcServices, Map<String, String> npcShops,
                              boolean playerCommands) {
 
@@ -29,7 +32,11 @@ public record CosmeticConfig(int followTicks, int maxPets, float viewRange, Set<
         float view = (float) clamp(y, "pets.view-range", 0.6, 0.1, 2.0, log);
         Set<String> petOff = zones(y, "pets.disabled-zone-types", List.of(), log);
         double summon = clamp(y, "mounts.summon-seconds", 1.5, 0, 10, log);
-        double speed = clamp(y, "mounts.max-speed", 0.30, 0.18, 0.34, log);
+        if (y.contains("mounts.max-speed") && !y.contains("mounts.speed")) {
+            log.warning("Cosmetic: mounts.max-speed is gone; every mount now runs at mounts.speed (default 0.26)");
+        }
+        double speed = clamp(y, "mounts.speed", 0.26, 0.18, 0.30, log);
+        double jump = clamp(y, "mounts.jump", 0.55, 0.4, 0.8, log);
         double cd = clamp(y, "mounts.resummon-cooldown-seconds", 4, 0, 120, log);
         Set<String> mountZones = zones(y, "mounts.allowed-zone-types", List.of("field", "pvp", "dungeon_entry", "uncharted"), log);
         boolean towns = y.getBoolean("mounts.allow-in-towns", false);
@@ -64,7 +71,7 @@ public record CosmeticConfig(int followTicks, int maxPets, float viewRange, Set<
                 else log.warning("Cosmetic: npc-shops." + id + " must be a shop id");
             }
         }
-        return new CosmeticConfig(follow, max, view, petOff, summon, speed, cd, mountZones, towns, Map.copyOf(npc),
+        return new CosmeticConfig(follow, max, view, petOff, summon, speed, jump, cd, mountZones, towns, Map.copyOf(npc),
                 Map.copyOf(shops), y.getBoolean("player-commands", true));
     }
 

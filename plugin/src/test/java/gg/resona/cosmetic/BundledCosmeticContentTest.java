@@ -77,14 +77,14 @@ class BundledCosmeticContentTest {
     }
 
     @Test
-    void mountSpeedsStayUnderTheServerCapAndPetsStayAwayFromTheOwner() {
+    void mountsShareOneSpeedAndPetsStayAwayFromTheOwner() {
         CosmeticConfig cfg = CosmeticConfig.defaults();
-        for (MountDef m : C.mounts.values()) {
-            assertTrue(m.speed() <= 0.34, m.id());
-            assertTrue(m.stride().size() >= 2, m.id() + " needs two stride frames");
-        }
-        assertTrue(C.mounts.values().stream().filter(m -> m.speed() > cfg.maxSpeed()).count() == 0,
-                "default max-speed must not clip shipped mounts");
+        for (MountDef m : C.mounts.values()) assertTrue(m.stride().size() >= 2, m.id() + " needs two stride frames");
+        // one shared speed: about 11 blocks/s, faster than a sprint (5.6) and under vanilla's fastest horse (14.2)
+        double bps = MountDef.blocksPerSecond(cfg.mountSpeed());
+        assertTrue(bps > 9 && bps < 13, "shared mount speed " + bps);
+        // a jump on flat ground must not reach the rider's safe fall distance (3 blocks), or hopping would hurt
+        assertTrue(cfg.mountJump() <= 0.6, "shared jump " + cfg.mountJump());
         for (PetDef p : C.pets.values()) {
             assertTrue(Math.hypot(p.side(), p.back()) >= 0.5, p.id());
             assertTrue(p.frames().size() >= 1, p.id());

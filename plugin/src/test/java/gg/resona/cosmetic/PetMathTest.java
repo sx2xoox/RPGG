@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PetMathTest {
@@ -40,10 +41,21 @@ class PetMathTest {
     }
 
     @Test
-    void bobAndHopStayInRange() {
+    void stillPetSendsNoTeleport() {
+        // a hovering pet beside a still owner: same spot, same height, same facing -> no packet (bob is a transform)
+        assertFalse(PetMath.needsTeleport(0, 0, 0));
+        assertFalse(PetMath.needsTeleport(0.01, 0.005, 1.5f));
+        assertFalse(PetMath.needsTeleport(0, 0, 359f), "wrapped yaw (179 vs -181) is the same facing");
+        assertTrue(PetMath.needsTeleport(0.3, 0, 0));
+        assertTrue(PetMath.needsTeleport(0, 0.5, 0), "owner climbed a step");
+        assertTrue(PetMath.needsTeleport(0, 0, 45f));
+        assertTrue(PetMath.BOB_AMPLITUDE > 0 && PetMath.BOB_AMPLITUDE <= 0.2);
+        assertTrue(PetMath.BOB_HALF_TICKS >= 10 && PetMath.BOB_HALF_TICKS <= 59, "interpolation duration limit");
+    }
+
+    @Test
+    void hopStaysInRange() {
         for (long t = 0; t < 400; t++) {
-            double b = PetMath.bob(t, 0.08);
-            assertTrue(Math.abs(b) <= 0.08 + 1e-9);
             double h = PetMath.hop(t, 8, 0.3);
             assertTrue(h >= -1e-9 && h <= 0.3 + 1e-9);
         }

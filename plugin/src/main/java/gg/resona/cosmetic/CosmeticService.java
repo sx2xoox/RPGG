@@ -17,11 +17,12 @@ import gg.resona.cosmetic.wardrobe.WardrobeLogic;
 import gg.resona.hud.HudService;
 import gg.resona.hud.Toast;
 import gg.resona.item.ItemService;
+import gg.resona.item.RpgItemView;
+import gg.resona.item.model.BindRule;
 import gg.resona.profile.DataKey;
 import gg.resona.profile.PlayerSession;
 import gg.resona.progression.achievement.AchievementDef;
 import gg.resona.progression.achievement.AchievementService;
-import gg.resona.progression.codex.CodexService;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -29,6 +30,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.UUID;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -66,6 +70,10 @@ public final class CosmeticService {
     };
     private Consumer<PlayerSession> onWardrobe = s -> {
     };
+    /** Looks waiting to be granted next tick (equip unlock runs inside item rendering, so it is deferred). */
+    private final Map<UUID, Set<String>> pendingLooks = new HashMap<>();
+    /** Appearance names collected but not yet announced (one toast per batch, held while a menu is open). */
+    private final Map<UUID, List<String>> unannounced = new HashMap<>();
 
     CosmeticService(ResonaPlugin plugin) {
         this.plugin = plugin;
@@ -231,14 +239,15 @@ public final class CosmeticService {
         }
         Player p = s.player();
         if (notify && p.isOnline()) {
-            HudService hud = plugin.services().find(HudService.class).orElse(null);
-            Component line = Messages.get("cosmetic.grant." + kind.id(), Text.ph("name", name));
-            if (hud != null) {
-                hud.notify(p, Toast.of(kind == Kind.APPEARANCE ? Toast.Kind.LOOT : Toast.Kind.ACHIEVE, line)
-                        .withPriority(kind == Kind.APPEARANCE ? Toast.Priority.LOW : Toast.Priority.HIGH)
-                        .withMillis(kind == Kind.APPEARANCE ? 2500 : 4500));
-            }
-            if (kind != Kind.APPEARANCE) {
+            if (kind == Kind.APPEARANCE) {
+                // several looks often arrive together (a set put on): one toast per batch, after any open menu closes
+                List<String> batch = unannounced.computeIfAbsent(p.getUniqueId(), k -> new ArrayList<>());
+                batch.add(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(name));
+                if (batch.size() == 1) plugin.getServer().getScheduler().runTaskLater(plugin, () -> announceLooks(p), 5L);
+            } else {
+                HudService hud = plugin.services().find(HudService.class).orElse(null);
+                Component line = Messages.get("cosmetic.grant." + kind.id(), Text.ph("name", name));
+                if (hud != null) hud.notify(p, Toast.of(Toast.Kind.ACHIEVE, line).withPriority(Toast.Priority.HIGH).withMillis(4500));
                 Messages.send(p, "cosmetic.grant.chat", Text.ph("line", line));
                 p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.5f, 1.4f);
             }
@@ -311,24 +320,50 @@ public final class CosmeticService {
         return ids;
     }
 
+    /**
+     * Shows the collected-looks toast: one line for one look, "name and N more" for a batch. Waits while the player
+     * has a menu open (the toast would cover it) and runs again when it closes ({@link #menuClosed}).
+     */
+    void announceLooks(Player p) {
+        if (!p.isOnline()) {
+            unannounced.remove(p.getUniqueId());
+            return;
+        }
+        if (menuOpen(p)) return;
+        List<String> batch = unannounced.remove(p.getUniqueId());
+        if (batch == null || batch.isEmpty()) return;
+        HudService hud = plugin.services().find(HudService.class).orElse(null);
+        Component line = batch.size() == 1
+                ? Messages.get("cosmetic.grant.appearance", Text.ph("name", batch.getFirst()))
+                : Messages.get("cosmetic.grant.appearance_many", Text.ph("name", batch.getFirst()), Text.ph("more", batch.size() - 1));
+        if (hud != null) hud.notify(p, Toast.of(Toast.Kind.LOOT, line).withPriority(Toast.Priority.LOW).withMillis(3000));
+        else p.sendMessage(line);
+    }
+
+    /** A container closed: announce looks that waited for it. */
+    void menuClosed(Player p) {
+        if (unannounced.containsKey(p.getUniqueId())) {
+            plugin.getServer().getScheduler().runTaskLater(plugin, () -> announceLooks(p), 2L);
+        }
+    }
+
+    private static boolean menuOpen(Player p) {
+        var type = p.getOpenInventory().getType();
+        return type != org.bukkit.event.inventory.InventoryType.CRAFTING && type != org.bukkit.event.inventory.InventoryType.CREATIVE;
+    }
+
+    void forget(UUID player) {
+        pendingLooks.remove(player);
+        unannounced.remove(player);
+    }
+
     // ------------------------------------------------------------------ automatic sources
 
     /**
-     * Character load: copies codex item records into appearances once, grants starter cosmetics and achievement
-     * rewards already earned (retroactive, also after new content).
+     * Character load: grants starter cosmetics and achievement rewards already earned (retroactive, also after new
+     * content). Looks are not seeded from the codex: a codex entry only proves the item was held once (§2).
      */
     void sync(PlayerSession s) {
-        CollectionData d = peek(s);
-        if (!d.seeded) {
-            CodexService codex = plugin.services().find(CodexService.class).orElse(null);
-            CollectionData w = s.account().get(COLLECTION);
-            if (codex != null) {
-                for (Appearance a : appearances().all()) {
-                    for (String i : a.items()) if (codex.discovered(s, i)) w.appearances.add(i);
-                }
-            }
-            w.seeded = true;
-        }
         for (Kind k : List.of(Kind.DYE, Kind.PET, Kind.MOUNT)) {
             for (CosmeticDef def : defs(k)) {
                 if (set(peek(s), k).contains(def.id())) continue;
@@ -367,23 +402,49 @@ public final class CosmeticService {
         }
     }
 
-    /** An item came into the player's hands: record its appearance. */
-    /** Records the looks of every gear piece the player carries or wears (cheap: one map lookup per slot). */
-    public void noteCarried(PlayerSession s) {
-        gg.resona.item.ItemService items = plugin.services().find(gg.resona.item.ItemService.class).orElse(null);
-        if (items == null) return;
-        for (org.bukkit.inventory.ItemStack it : s.player().getInventory().getContents()) {
-            if (it == null || it.isEmpty()) continue;
-            String id = items.defId(it).orElse(null);
-            if (id != null && appearances().ofItem(id) != null) noteItem(s, id);
-        }
+    /**
+     * Whether wearing {@code v} teaches its look to the account {@code account}: gear that never binds (rolled base
+     * gear) teaches when worn; gear that binds (sets, legendaries: bind on equip) teaches only once it is bound to
+     * this account. Holding, buying or passing an item around teaches nothing (§2 해금).
+     */
+    public static boolean teachesLook(RpgItemView v, UUID account) {
+        return teachesLook(v.bindRule(), v.boundTo().orElse(null), account);
     }
 
-    public void noteItem(PlayerSession s, String itemId) {
-        if (itemId == null) return;
-        Appearance a = appearances().ofItem(itemId);
-        if (a == null || peek(s).appearances.contains(itemId)) return;
-        grant(s, Kind.APPEARANCE, itemId, true);
+    /** {@link #teachesLook(RpgItemView, UUID)} on plain values: effective bind rule and current owner (null = unbound). */
+    public static boolean teachesLook(BindRule rule, @Nullable UUID boundTo, UUID account) {
+        if (rule == BindRule.NONE) return true;
+        return account.equals(boundTo);
+    }
+
+    /**
+     * The character's usable equipped gear (held weapon, worn armor) as the item renderer sees it: looks not yet
+     * owned that this gear teaches are granted on the next tick. Called from {@code LookProvider} whenever the
+     * equipment tooltip context is built (equip, bind, level-up, load), so no separate inventory scan is needed.
+     */
+    public void noteEquipped(PlayerSession s, List<RpgItemView> equipped) {
+        if (equipped.isEmpty() || !s.hasCharacter()) return;
+        CollectionData d = peek(s);
+        Set<String> want = null;
+        for (RpgItemView v : equipped) {
+            String id = v.defId();
+            if (d.appearances.contains(id) || appearances().ofItem(id) == null || !teachesLook(v, s.account().uuid())) continue;
+            if (want == null) want = new LinkedHashSet<>();
+            want.add(id);
+        }
+        if (want == null) return;
+        UUID uid = s.player().getUniqueId();
+        Set<String> pending = pendingLooks.get(uid);
+        if (pending != null) {
+            pending.addAll(want);
+            return;
+        }
+        pendingLooks.put(uid, want);
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            Set<String> ids = pendingLooks.remove(uid);
+            if (ids == null || session(s.player()) != s) return;
+            for (String id : ids) grant(s, Kind.APPEARANCE, id, true);
+        });
     }
 
     // ------------------------------------------------------------------ token exchange

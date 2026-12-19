@@ -381,7 +381,10 @@ def robe(ident, note, cloth, *, mantle_front=None, mantle_back=None, mantle_side
     upper part flaring at its hem, an optional sash and back cape. ``cape``: (painter, hem y) hanging from the
     shoulders; a hem below y 10 flares backwards from the knee. ``cuff``: ramp of the sleeve-cuff trim.
     ``mantle_pad``: extra width each side - the crossed illager arms are as wide as the mantle and poke through its
-    sides (the illusioner's blue sleeves showed in the real client); batch 4 robes use 0.7."""
+    sides (the illusioner's blue sleeves showed in the real client); batch 4 robes use 0.7. A robe on a hidden base
+    (vindicator / evoker with ``hide_base: true``: the head and hand layers still draw, the arms and legs do not) goes
+    down to ``hem`` 0.3 so no empty gap shows under it; the illusioner draws its body even when invisible, so the
+    cantors keep a visible base and a hem just above the feet."""
     b = Body(ident, pal(), note, tex=tex)
     b.pose("main")
     base = shade(cloth)
@@ -464,7 +467,7 @@ def zealot_robe(ident="zealot_robe", flagellant=False):
     note = ("zealot flagellant robe: the zealot robe torn open on a welted back" if flagellant
             else "hush zealot robe: matte black mantle and skirt, engraved gold band, violet sash")
     return robe(ident, note, BLACK, mantle_front=band, skirt_front=band, sash=sash,
-                mantle_back=welts if flagellant else None, skirt_back=welts if flagellant else None, hem=2.5,
+                mantle_back=welts if flagellant else None, skirt_back=welts if flagellant else None, hem=0.3,
                 mantle_pad=0.7)
 
 
@@ -488,7 +491,7 @@ def bell_thief_cloak():
             b.box((x - 1.3, 5.6 - drop, z - 0.6), (x + 1.3, 8.4 - drop, z + 1.4), shade(IRON), name=f"ball{i}",
                   key="ball")
     return robe("bell_thief_cloak", "bell thief cloak: grey cloak, rope belt, three stolen bell clappers, violet hem",
-                GREY, mantle_front=hem, mantle_side=hem, mantle_back=hem, sash=rope, hem=3.5, extra=clappers, mantle_pad=0.7,
+                GREY, mantle_front=hem, mantle_side=hem, mantle_back=hem, sash=rope, hem=0.3, extra=clappers, mantle_pad=0.7,
                 skirt_front=folds("ash.1", 3))
 
 
@@ -576,7 +579,7 @@ def serban_vestment():
                 "emblem, black cassock, violet stole, long gold-edged black cape", VIO,
                 mantle_front=chasuble, mantle_back=lambda x, y, w, h: "gold.3" if y == 0 else None,
                 mantle_side=lambda x, y, w, h: "gold.3" if y in (0, h - 1) else None,
-                skirt_front=cassock, hem=1.5, wide_skirt=True, sash=sash, cape=(cape_paint, 0.4), extra=extra,
+                skirt_front=cassock, hem=0.3, wide_skirt=True, sash=sash, cape=(cape_paint, 0.4), extra=extra,
                 tex=128, skirt_cloth=BLACK, cuff=GOLD, mantle_pad=0.7)
 
 

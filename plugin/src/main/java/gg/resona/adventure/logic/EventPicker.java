@@ -17,10 +17,15 @@ public final class EventPicker {
     private EventPicker() {
     }
 
-    /** Whether a zone may get a new event now. */
-    public static boolean zoneOpen(Limits l, int globalActive, int zoneActive, long lastZoneStart, long now) {
+    /** Concurrent events a zone may hold: the busy cap once {@code busyPlayers} or more are in it. */
+    public static int zoneCap(int zoneCap, int busyZoneCap, int busyPlayers, int playersInZone) {
+        return busyPlayers > 0 && playersInZone >= busyPlayers ? Math.max(zoneCap, busyZoneCap) : zoneCap;
+    }
+
+    /** Whether a zone may get a new event now ({@code lastZoneEnd}: when its last event ended, or started while running). */
+    public static boolean zoneOpen(Limits l, int globalActive, int zoneActive, long lastZoneEnd, long now) {
         if (globalActive >= l.globalCap() || zoneActive >= l.zoneCap()) return false;
-        return lastZoneStart <= 0 || now - lastZoneStart >= l.zoneGapMillis();
+        return lastZoneEnd <= 0 || now - lastZoneEnd >= l.zoneGapMillis();
     }
 
     /**

@@ -85,7 +85,7 @@ class AdventureLogicTest {
 
     private static WorldEventDef ev(String id, String zone, double weight, int cooldown, int minPlayers) {
         return new WorldEventDef(id, EventType.SHARD_FALL, List.of(zone), weight, 300, cooldown, minPlayers, RewardSpec.NONE,
-                new EventParams.ShardFall(4, 3, 2, 3, List.of("m")));
+                new EventParams.ShardFall(4, 3, 2, 3, List.of("m")), null);
     }
 
     @Test

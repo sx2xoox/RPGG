@@ -41,14 +41,15 @@ class CosmeticConfigTest {
         YamlConfiguration y = new YamlConfiguration();
         y.loadFromString("""
                 pets: {follow-ticks: 99, view-range: 9}
-                mounts: {max-speed: 2.0, allowed-zone-types: [field, moon], allow-in-towns: true}
+                mounts: {speed: 2.0, jump: 5, allowed-zone-types: [field, moon], allow-in-towns: true}
                 npc-services: {emi: dance, kasim: pets}
                 npc-shops: {kasim: "Bad Shop"}
                 """);
         CosmeticConfig c = CosmeticConfig.load(y, LOG);
         assertEquals(2, c.followTicks());
         assertEquals(0.6f, c.viewRange(), 1e-6);
-        assertEquals(0.30, c.maxSpeed(), 1e-9);
+        assertEquals(0.26, c.mountSpeed(), 1e-9);
+        assertEquals(0.55, c.mountJump(), 1e-9);
         assertEquals(Set.of("field"), c.mountZones());
         assertTrue(c.mountAllowed("safe_town"));
         assertFalse(c.npcServices().containsKey("emi"));

@@ -8,12 +8,21 @@ import java.util.UUID;
 
 /**
  * Participation scores of one event instance (docs/modules/diversity_world.md §2.4). Pure: time is passed in.
- * A player is eligible when their score is at least {@code minShare} of the top score and they contributed within
- * the last {@code recentMillis}.
+ * <p>
+ * A score is everything a player did for the event: damage to its monsters, objectives (shards, sealing, escort time)
+ * and support (healing and shields on the people fighting it, buffs, hits taken from its monsters). Shares are measured
+ * against a <b>reference</b> score rather than the top score alone: {@code max(35% of top, min(top, 2 × mean))}. In a
+ * group of two or three that is the top score; in a crowd of twenty it drops toward twice the average, so one very
+ * strong player does not push everyone else under the bar, while the 35% floor keeps a crowd of idle alts from
+ * dragging the bar down for a leecher.
  */
 public final class Contribution {
 
+    /** Lowest reference as a fraction of the top score. */
+    public static final double REFERENCE_FLOOR = 0.35;
+
     private final Map<UUID, Double> scores = new HashMap<>();
+    private final Map<UUID, Double> support = new HashMap<>();
     private final Map<UUID, Long> last = new HashMap<>();
 
     public void add(UUID player, double amount, long now) {
@@ -22,8 +31,24 @@ public final class Contribution {
         last.put(player, now);
     }
 
+    /** Support score (heals, shields, buffs, hits taken): counts like damage and is also kept apart for the summary. */
+    public void addSupport(UUID player, double amount, long now) {
+        if (player == null || !(amount > 0) || !Double.isFinite(amount)) return;
+        add(player, amount, now);
+        support.merge(player, amount, Double::sum);
+    }
+
     public double score(UUID player) {
         return scores.getOrDefault(player, 0.0);
+    }
+
+    /** Part of the score that came from support. */
+    public double supportScore(UUID player) {
+        return support.getOrDefault(player, 0.0);
+    }
+
+    public boolean has(UUID player) {
+        return scores.containsKey(player);
     }
 
     public double top() {
@@ -32,10 +57,24 @@ public final class Contribution {
         return t;
     }
 
-    /** Score relative to the top score (0..1); 0 for unknown players. */
+    public double total() {
+        double t = 0;
+        for (double v : scores.values()) t += v;
+        return t;
+    }
+
+    /** Score that counts as a full share (see the class comment). */
+    public double reference() {
+        double top = top();
+        if (top <= 0) return 0;
+        double mean = total() / scores.size();
+        return Math.max(REFERENCE_FLOOR * top, Math.min(top, 2 * mean));
+    }
+
+    /** Score relative to the reference (0..1, capped); 0 for unknown players. */
     public double share(UUID player) {
-        double t = top();
-        return t <= 0 ? 0 : score(player) / t;
+        double ref = reference();
+        return ref <= 0 ? 0 : Math.min(1, score(player) / ref);
     }
 
     public int size() {
@@ -48,10 +87,10 @@ public final class Contribution {
 
     public List<UUID> eligible(double minShare, long now, long recentMillis) {
         List<UUID> out = new ArrayList<>();
-        double t = top();
-        if (t <= 0) return out;
+        double ref = reference();
+        if (ref <= 0) return out;
         for (Map.Entry<UUID, Double> e : scores.entrySet()) {
-            if (e.getValue() / t + 1e-9 < minShare) continue;
+            if (e.getValue() / ref + 1e-9 < minShare) continue;
             Long at = last.get(e.getKey());
             if (at == null || now - at > recentMillis) continue;
             out.add(e.getKey());

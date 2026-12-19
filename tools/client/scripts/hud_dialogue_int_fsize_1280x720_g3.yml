@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: DlgSz45723
+  username: DlgSz54835
   join: localhost:25597
   game_dir: /tmp/claude-0/s/759015016384/scratchpad/int/client-game
   memory_mb: 1024
@@ -122,25 +122,11 @@ steps:
 - key: '2'
 - wait: 0.5
 - screenshot: a5_choice2_highlight
-- key: '2'
-- wait: 0.7
-- screenshot: a6_hammer_p1_typing
-- key: f
-- wait: 0.6
-- screenshot: a7_hammer_p1_full
-- key: f
-- wait: 0.5
-- screenshot: a8_hammer_next
-- wait: 3
-- screenshot: a9_hammer_next_full
-- key: f
-- wait: 0.5
-- wait: 2.5
-- screenshot: a10_greet_again
 - key:
     key: shift
     hold: 0.4
 - wait: 1.5
+- screenshot: a10_after_leave
 - server:
   - rpgdialogue preview {player} card orban
 - wait: 3

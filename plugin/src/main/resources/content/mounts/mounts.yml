@@ -1,5 +1,5 @@
 # RESONA 탈것. 형식: docs/modules/diversity_cosmetics.md §7.2
-# speed 는 말 이동 속도 값(0.24 ≈ 초당 10블록). 서버 상한 mounts.max-speed 를 넘지 않는다.
+# 속도와 점프는 모든 탈것이 같다(modules/cosmetic.yml mounts.speed, mounts.jump). 탈것은 모습과 출처만 다르다.
 
 reed_ram:
   name: 갈대밭 숫양
@@ -9,8 +9,6 @@ reed_ram:
   item: mount_reed_ram
   model: mount/reed_ram
   stride: [mount/reed_ram_a, mount/reed_ram_b]
-  speed: 0.24
-  jump: 0.55
   scale: 1.0
   seat: 0.95
   order: 1
@@ -25,8 +23,6 @@ mire_buffalo:
   item: mount_mire_buffalo
   model: mount/mire_buffalo
   stride: [mount/mire_buffalo_a, mount/mire_buffalo_b]
-  speed: 0.25
-  jump: 0.45
   scale: 1.0
   seat: 1.0
   order: 2
@@ -42,8 +38,6 @@ dune_strider:
   item: mount_dune_strider
   model: mount/dune_strider
   stride: [mount/dune_strider_a, mount/dune_strider_b]
-  speed: 0.26
-  jump: 0.7
   scale: 1.0
   seat: 1.05
   order: 3
@@ -59,8 +53,6 @@ clockwork_stag:
   item: mount_clockwork_stag
   model: mount/clockwork_stag
   stride: [mount/clockwork_stag_a, mount/clockwork_stag_b]
-  speed: 0.27
-  jump: 0.6
   scale: 1.0
   seat: 1.0
   order: 4
@@ -76,8 +68,6 @@ frost_wolf:
   item: mount_frost_wolf
   model: mount/frost_wolf
   stride: [mount/frost_wolf_a, mount/frost_wolf_b]
-  speed: 0.27
-  jump: 0.65
   scale: 1.0
   seat: 0.9
   order: 5
@@ -93,8 +83,6 @@ brass_horse:
   item: mount_brass_horse
   model: mount/brass_horse
   stride: [mount/brass_horse_a, mount/brass_horse_b]
-  speed: 0.28
-  jump: 0.6
   scale: 1.0
   seat: 1.05
   order: 6

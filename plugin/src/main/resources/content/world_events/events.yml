@@ -1,6 +1,7 @@
 # RESONA 월드 이벤트. 형식: docs/modules/diversity_world.md §2.2
 # 지역마다 공명편 낙하·불협 침공·희귀 몬스터, 길이 있는 곳엔 상단 호위. 떠돌이 상인은 merchants.yml.
 # rewards.xp 는 그 지역 일반 몹 몇 마리분인지(참가 몫·레벨 차로 깎인다). gold 는 성공 때만.
+# twist 는 지역 변수(§2.5): 모래바람·돌풍(storm), 혹한(chill), 낙하물(hazard), 공명꽃(boon), 수레 고장(breakdown).
 
 # ---------------------------------------------------------------- 속삭이는 들판
 shard_fall_fields:
@@ -11,6 +12,7 @@ shard_fall_fields:
   cooldown: 1500
   rewards: {xp: 22, gold: [40, 90], loot: event_fields, map_chance: 0.12}
   shard_fall: {shards: 5, harvest: 2.50, waves: 2, wave_size: 3}
+  twist: {type: boon, kind: blossom, every: 35}
 
 invasion_fields:
   type: discord_invasion
@@ -29,6 +31,7 @@ caravan_fields:
   cooldown: 2100
   rewards: {xp: 28, gold: [56, 125], loot: event_fields, map_chance: 0.2}
   caravan_escort: {length: 110, speed: 1.50, cart_hp: 100, ambushes: 2, ambush_size: 3, master: 곡물상 한스, skin: hans_grain}
+  twist: {type: breakdown, kind: axle, every: 50}
 
 rare_fields:
   type: rare_monster
@@ -38,6 +41,7 @@ rare_fields:
   cooldown: 3600
   rewards: {xp: 18, gold: [60, 135], loot: event_fields, map_chance: 0.25}
   rare_monster: {mob: rare_reed_king}
+  twist: {type: boon, kind: blossom, every: 45}
 
 # ---------------------------------------------------------------- 녹슨 숲
 shard_fall_rustwood:
@@ -48,6 +52,7 @@ shard_fall_rustwood:
   cooldown: 1500
   rewards: {xp: 23, gold: [90, 180], loot: event_rustwood, map_chance: 0.12}
   shard_fall: {shards: 5, harvest: 2.75, waves: 2, wave_size: 3}
+  twist: {type: hazard, kind: gear, every: 14, count: 2, power: 0.12}
 
 invasion_rustwood:
   type: discord_invasion
@@ -57,6 +62,7 @@ invasion_rustwood:
   cooldown: 1800
   rewards: {xp: 31, gold: [108, 216], loot: event_rustwood, map_chance: 0.15}
   discord_invasion: {waves: 3, wave_size: 3, lieutenant: logger_foreman}
+  twist: {type: hazard, kind: gear, every: 12, count: 3, power: 0.12}
 
 caravan_rustwood:
   type: caravan_escort
@@ -66,6 +72,7 @@ caravan_rustwood:
   cooldown: 2100
   rewards: {xp: 29, gold: [125, 251], loot: event_rustwood, map_chance: 0.2}
   caravan_escort: {length: 125, speed: 1.45, cart_hp: 100, ambushes: 2, ambush_size: 3, master: 목재상 이르마, skin: irma_timber}
+  twist: {type: breakdown, kind: axle, every: 35}
 
 rare_rustwood:
   type: rare_monster
@@ -75,6 +82,7 @@ rare_rustwood:
   cooldown: 3600
   rewards: {xp: 19, gold: [135, 270], loot: event_rustwood, map_chance: 0.25}
   rare_monster: {mob: rare_saw_mother}
+  twist: {type: hazard, kind: gear, every: 18, count: 2, power: 0.14}
 
 # ---------------------------------------------------------------- 유리 사구
 shard_fall_dunes:
@@ -85,6 +93,7 @@ shard_fall_dunes:
   cooldown: 1500
   rewards: {xp: 24, gold: [160, 300], loot: event_dunes, map_chance: 0.12}
   shard_fall: {shards: 6, harvest: 3.00, waves: 3, wave_size: 3}
+  twist: {type: storm, kind: sand, every: 60, lasts: 12, shelter: 7}
 
 invasion_dunes:
   type: discord_invasion
@@ -94,6 +103,7 @@ invasion_dunes:
   cooldown: 1800
   rewards: {xp: 32, gold: [192, 360], loot: event_dunes, map_chance: 0.15}
   discord_invasion: {waves: 3, wave_size: 4, lieutenant: wraith_lord}
+  twist: {type: storm, kind: sand, every: 70, lasts: 14, shelter: 7}
 
 caravan_dunes:
   type: caravan_escort
@@ -103,6 +113,7 @@ caravan_dunes:
   cooldown: 2100
   rewards: {xp: 30, gold: [224, 420], loot: event_dunes, map_chance: 0.2}
   caravan_escort: {length: 140, speed: 1.40, cart_hp: 100, ambushes: 3, ambush_size: 3, master: 상회 대상주 카림, skin: karim_caravan}
+  twist: {type: storm, kind: sand, every: 80, lasts: 15, shelter: 6}
 
 rare_dunes:
   type: rare_monster
@@ -112,6 +123,7 @@ rare_dunes:
   cooldown: 3600
   rewards: {xp: 20, gold: [240, 450], loot: event_dunes, map_chance: 0.25}
   rare_monster: {mob: rare_salt_widow}
+  twist: {type: storm, kind: sand, every: 75, lasts: 12, shelter: 8}
 
 # ---------------------------------------------------------------- 숨죽인 설원
 shard_fall_tundra:
@@ -122,6 +134,7 @@ shard_fall_tundra:
   cooldown: 1500
   rewards: {xp: 25, gold: [260, 460], loot: event_tundra, map_chance: 0.12}
   shard_fall: {shards: 6, harvest: 3.25, waves: 3, wave_size: 4}
+  twist: {type: chill, kind: frost, lasts: 20, count: 3}
 
 invasion_tundra:
   type: discord_invasion
@@ -131,6 +144,7 @@ invasion_tundra:
   cooldown: 1800
   rewards: {xp: 33, gold: [312, 552], loot: event_tundra, map_chance: 0.15}
   discord_invasion: {waves: 4, wave_size: 4, lieutenant: hushed_captain}
+  twist: {type: chill, kind: frost, lasts: 18, count: 3}
 
 caravan_tundra:
   type: caravan_escort
@@ -140,6 +154,7 @@ caravan_tundra:
   cooldown: 2100
   rewards: {xp: 31, gold: [364, 644], loot: event_tundra, map_chance: 0.2}
   caravan_escort: {length: 155, speed: 1.35, cart_hp: 100, ambushes: 3, ambush_size: 4, master: 보급관 엘사, skin: elsa_supply}
+  twist: {type: breakdown, kind: axle, every: 50}
 
 rare_tundra:
   type: rare_monster
@@ -149,6 +164,7 @@ rare_tundra:
   cooldown: 3600
   rewards: {xp: 21, gold: [390, 690], loot: event_tundra, map_chance: 0.25}
   rare_monster: {mob: rare_old_horn}
+  twist: {type: chill, kind: frost, lasts: 22, count: 3}
 
 # ---------------------------------------------------------------- 잿빛 늪
 shard_fall_mire:
@@ -159,6 +175,7 @@ shard_fall_mire:
   cooldown: 1500
   rewards: {xp: 26, gold: [380, 640], loot: event_mire, map_chance: 0.12}
   shard_fall: {shards: 7, harvest: 3.50, waves: 3, wave_size: 4}
+  twist: {type: hazard, kind: spore, every: 12, count: 2, power: 0.10}
 
 invasion_mire:
   type: discord_invasion
@@ -168,6 +185,7 @@ invasion_mire:
   cooldown: 1800
   rewards: {xp: 34, gold: [456, 768], loot: event_mire, map_chance: 0.15}
   discord_invasion: {waves: 4, wave_size: 5, lieutenant: mire_hunter}
+  twist: {type: hazard, kind: spore, every: 12, count: 3, power: 0.10}
 
 caravan_mire:
   type: caravan_escort
@@ -177,6 +195,7 @@ caravan_mire:
   cooldown: 2100
   rewards: {xp: 32, gold: [532, 896], loot: event_mire, map_chance: 0.2}
   caravan_escort: {length: 170, speed: 1.30, cart_hp: 100, ambushes: 4, ambush_size: 4, master: 약재상 노인 툰, skin: tun_herbs}
+  twist: {type: breakdown, kind: axle, every: 35}
 
 rare_mire:
   type: rare_monster
@@ -186,6 +205,7 @@ rare_mire:
   cooldown: 3600
   rewards: {xp: 22, gold: [570, 960], loot: event_mire, map_chance: 0.25}
   rare_monster: {mob: rare_toad_king}
+  twist: {type: hazard, kind: spore, every: 15, count: 2, power: 0.12}
 
 # ---------------------------------------------------------------- 텅 빈 심층
 shard_fall_deep:
@@ -196,6 +216,7 @@ shard_fall_deep:
   cooldown: 1500
   rewards: {xp: 27, gold: [520, 860], loot: event_deep, map_chance: 0.12}
   shard_fall: {shards: 7, harvest: 3.75, waves: 4, wave_size: 4}
+  twist: {type: hazard, kind: stalactite, every: 12, count: 2, power: 0.14}
 
 invasion_deep:
   type: discord_invasion
@@ -205,6 +226,7 @@ invasion_deep:
   cooldown: 1800
   rewards: {xp: 35, gold: [624, 1032], loot: event_deep, map_chance: 0.15}
   discord_invasion: {waves: 4, wave_size: 5, lieutenant: abyss_hierarch}
+  twist: {type: hazard, kind: stalactite, every: 13, count: 3, power: 0.12}
 
 rare_deep:
   type: rare_monster
@@ -214,6 +236,7 @@ rare_deep:
   cooldown: 3600
   rewards: {xp: 23, gold: [780, 1290], loot: event_deep, map_chance: 0.25}
   rare_monster: {mob: rare_lamp_eater}
+  twist: {type: hazard, kind: stalactite, every: 16, count: 2, power: 0.14}
 
 # ---------------------------------------------------------------- 무너진 종탑
 shard_fall_belfry:
@@ -224,6 +247,7 @@ shard_fall_belfry:
   cooldown: 1500
   rewards: {xp: 28, gold: [700, 1100], loot: event_belfry, map_chance: 0.12}
   shard_fall: {shards: 8, harvest: 4.00, waves: 4, wave_size: 5}
+  twist: {type: storm, kind: wind, every: 40, lasts: 8, power: 0.3, shelter: 6}
 
 invasion_belfry:
   type: discord_invasion
@@ -233,6 +257,7 @@ invasion_belfry:
   cooldown: 1800
   rewards: {xp: 36, gold: [840, 1320], loot: event_belfry, map_chance: 0.15}
   discord_invasion: {waves: 4, wave_size: 6, lieutenant: grand_cantor}
+  twist: {type: hazard, kind: bell, every: 13, count: 3, power: 0.12}
 
 rare_belfry:
   type: rare_monster
@@ -242,3 +267,4 @@ rare_belfry:
   cooldown: 3600
   rewards: {xp: 24, gold: [1050, 1650], loot: event_belfry, map_chance: 0.25}
   rare_monster: {mob: rare_bell_thief}
+  twist: {type: storm, kind: wind, every: 45, lasts: 8, power: 0.3, shelter: 7}

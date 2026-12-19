@@ -46,6 +46,22 @@ public final class PuzzleParser implements ContentParser<PuzzleDef> {
         PuzzleDef.Rewards rewards = r == null ? new PuzzleDef.Rewards(0, null, null)
                 : new PuzzleDef.Rewards(ctx.number(r, "xp", 0), r.getString("first"), r.getString("daily"));
         return new PuzzleDef(id, type, name, zone, site, els, solution, s.getString("lore"), s.getString("hidden"),
-                rewards, ctx.strings(s, "hint"));
+                rewards, ctx.strings(s, "hint"), riddles(s, ctx));
+    }
+
+    /** {@code riddles: [[line, ...], ...]}: other wordings of the same clue, one read per day (§4.4). */
+    static List<List<String>> riddles(ConfigurationSection s, ContentContext ctx) {
+        List<List<String>> out = new ArrayList<>();
+        if (!s.contains("riddles")) return out;
+        for (Object o : s.getList("riddles", List.of())) {
+            if (!(o instanceof List<?> l)) {
+                ctx.error(s, "riddles", "expected a list of line lists");
+                continue;
+            }
+            List<String> lines = new ArrayList<>();
+            for (Object x : l) if (x != null) lines.add(String.valueOf(x));
+            out.add(lines);
+        }
+        return out;
     }
 }

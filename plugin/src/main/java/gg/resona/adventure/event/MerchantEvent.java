@@ -1,7 +1,6 @@
 package gg.resona.adventure.event;
 
 import gg.resona.adventure.Adv;
-import gg.resona.adventure.data.AdventureData;
 import gg.resona.adventure.fx.Displays;
 import gg.resona.adventure.model.EventParams;
 import gg.resona.adventure.model.WorldEventDef;
@@ -22,7 +21,8 @@ import org.bukkit.entity.Llama;
 import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Mule;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
+import gg.resona.adventure.fx.EventPlate;
+import gg.resona.ui.world.PlateStyle;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -38,7 +38,11 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 final class MerchantEvent extends ActiveEvent {
 
+    /** Plate bottom above the mannequin's passenger point (NPC plate height 0.22 + band lift). */
+    private static final float PLATE_BASE = 0.45f;
+
     private final EventParams.Merchant p;
+    private EventPlate plate;
     private Mannequin npc;
     private Interaction hitbox;
     private AbstractHorse animal;
@@ -59,9 +63,10 @@ final class MerchantEvent extends ActiveEvent {
         npc.customName(Text.mm(p.name()));
         npc.setCustomNameVisible(false);
         hitbox = keep(Displays.hitbox(at, 0.8f, 2.0f, owner()));
-        TextDisplay plate = keep(Displays.text(at.clone().add(0, 2.25, 0),
-                Messages.get("adventure.event.merchant.plate", Text.ph("name", Text.mm(p.name()))), 0.9f, owner()));
-        plate.setViewRange(0.4f);
+        // the same gold-trim plate and distance bands as a town merchant (docs/modules/npc_presentation.md §4)
+        plate = EventPlate.spawn(adv.plugin, npc, owner(), new EventPlate.Spec(Text.mm(p.name()), PlateStyle.GOLD_5,
+                Messages.get("adventure.event.merchant.role"), "plate.gem.merchant", "merchant", "plate.icon.merchant@role"),
+                Messages.get("adventure.event.merchant.role"), PLATE_BASE);
         double yaw = Math.toRadians(at.getYaw() + 90);
         Location side = ground(at.getWorld(), at.getX() + Math.cos(yaw) * 2.2, at.getZ() + Math.sin(yaw) * 2.2);
         if (side == null) side = at.clone().add(2, 0, 0);
@@ -138,10 +143,8 @@ final class MerchantEvent extends ActiveEvent {
             String line = p.lines().get(ThreadLocalRandom.current().nextInt(p.lines().size()));
             Messages.send(pl, "adventure.event.merchant.says", Text.ph("name", Text.mm(p.name())), Text.ph("line", Text.mm(line)));
         }
-        AdventureData d = adv.data(s);
-        if (d.merchants.add(p.id())) {
-            Adv.activity(pl, "merchant:" + p.id(), Map.of("zone", zone));
-        }
+        // meeting is logged for the journal; the secret achievement counts trades (AdventureListener, SHOP_BUY)
+        adv.data(s).merchants.add(p.id());
         pl.playSound(Sound.sound(org.bukkit.Sound.ENTITY_WANDERING_TRADER_YES, Sound.Source.NEUTRAL, 0.8f, 1f));
         adv.find(ShopService.class).ifPresent(shop -> {
             if (shop.open(pl, p.shop())) viewers.add(pl.getUniqueId());
@@ -151,6 +154,8 @@ final class MerchantEvent extends ActiveEvent {
 
     @Override
     protected void onCleanup() {
+        if (plate != null) plate.remove();
+        plate = null;
         for (UUID id : viewers) {
             Player pl = Bukkit.getPlayer(id);
             if (pl == null) continue;

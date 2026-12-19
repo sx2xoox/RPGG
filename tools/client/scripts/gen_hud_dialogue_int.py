@@ -98,15 +98,17 @@ def client(w, h, s, user):
             "username": user, "join": f"localhost:{PORT}", "game_dir": GAME_DIR, "memory_mb": 1024}
 
 
-def orban_basic(tag="a"):
+def orban_basic(tag="a", pick_hammer=True):
     """First meeting with Orban: typing, wait arrow, greet choices, the two-page hammer line."""
     st = to_npc("orban") + [{"wait_world": 120}, {"clear_chat": None}, {"key": "1"}, {"wait": 0.5}]
     st += shot(f"{tag}0_facing_orban")
     st += talk(0.5) + shot(f"{tag}1_orban_first_typing") + [{"wait": 2.2}] + shot(f"{tag}2_orban_first_wait")
     st += key("f", 0.6) + shot(f"{tag}3_orban_greet_typing") + [{"wait": 3}] + shot(f"{tag}4_orban_greet_choices")
     st += probe(f"{tag}_greet")
-    st += [{"key": "2"}, {"wait": 0.5}] + shot(f"{tag}5_choice2_highlight") + [{"key": "2"}, {"wait": 0.7}]
-    st += shot(f"{tag}6_hammer_p1_typing") + key("f", 0.6) + shot(f"{tag}7_hammer_p1_full")
+    st += [{"key": "2"}, {"wait": 0.5}] + shot(f"{tag}5_choice2_highlight")
+    if not pick_hammer:
+        return st
+    st += [{"key": "2"}, {"wait": 0.7}] + shot(f"{tag}6_hammer_p1_typing") + key("f", 0.6) + shot(f"{tag}7_hammer_p1_full")
     st += key("f", 0.5) + shot(f"{tag}8_hammer_next") + [{"wait": 3}] + shot(f"{tag}9_hammer_next_full")
     return st
 
@@ -295,8 +297,9 @@ def rejoin(w, h, s):
 
 
 def size_run(w, h, s):
-    st = prelude(w, h, s) + orban_basic("a")
-    st += key("f", 0.5) + [{"wait": 2.5}] + shot("a10_greet_again") + shift(1.5)
+    # Orban up to the highlighted choice, then Shift: confirming a service choice can open its station container
+    # (reforge) and leave it over every later shot; paging is covered by the "long" preview below
+    st = prelude(w, h, s) + orban_basic("a", pick_hammer=False) + shift(1.5) + shot("a10_after_leave")
     for scene, tag in (("card", "c1_quest_card"), ("noportrait", "c2_noportrait"), ("many", "c3_many_choices"),
                        ("confirm", "c4_confirm")):
         st += [{"server": [f"rpgdialogue preview {{player}} {scene} orban"]}, {"wait": 3}]

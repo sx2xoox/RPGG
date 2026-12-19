@@ -20,4 +20,5 @@ public final class Keys {
     public static final NamespacedKey MOB_LEVEL = of("mob_level");
     public static final NamespacedKey NPC_ID = of("npc_id");
     public static final NamespacedKey TRANSIENT = of("transient");      // entity removed on chunk load/startup
+    public static final NamespacedKey NO_COMBAT = of("no_combat");      // living entity that is never a combatant (cosmetic mount)
 }

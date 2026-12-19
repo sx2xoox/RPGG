@@ -201,6 +201,7 @@ public final class CombatService {
     public Combatant resolve(LivingEntity e) {
         if (e == null) return null;
         if (e instanceof Player p) return player(p);
+        if (e.getPersistentDataContainer().has(Keys.NO_COMBAT)) return null;
         for (CombatantResolver r : resolvers) {
             Combatant c;
             try {

@@ -48,88 +48,85 @@ steps:
   - time set noon
   - weather clear
   - rpgmob killall
+  - gamerule send_command_feedback false
+  - gamerule log_admin_commands false
   - execute positioned 6800 100 6611 run kill @e[type=!player,distance=..40]
 - server:
   - gamemode creative {player}
   - fill 6780 99 6592 6820 99 6630 polished_blackstone_bricks
-  - tp {player} 6793.0 100 6620.5 180 0
+  - tp {player} 6793.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn hush_zealot 1
-  - tp {player} 6796.0 100 6620.5 180 0
+  - execute positioned 6793.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6796.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn zealot_flagellant 1
-  - tp {player} 6799.0 100 6620.5 180 0
+  - execute positioned 6796.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6799.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn rare_bell_thief 1
-  - tp {player} 6802.0 100 6620.5 180 0
+  - execute positioned 6799.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6802.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn hush_cantor 1
-  - tp {player} 6805.0 100 6620.5 180 0
+  - execute positioned 6802.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6805.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn grand_cantor 1
-  - tp {player} 6808.0 100 6620.5 180 0
+  - execute positioned 6805.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6808.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn hush_crossbowman 1
+  - execute positioned 6808.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6800 100 6612 0 5
 - wait: 2
 - server:
   - execute positioned 6800 100 6620 as @e[distance=..18,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 3
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
 - server:
-  - 'execute positioned 6793.0 101 6617.5 run say near-camera hush_zealot: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6793.0 100 6617.5 0 12
+  - tp {player} 6793.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_hush_zealot_3m_day_idle
 - server:
-  - tp {player} 6793.0 100 6623.5 180 12
+  - tp {player} 6793.5 100 6623.5 180 12
 - wait: 1.5
 - screenshot: cult_hush_zealot_3m_back
 - server:
-  - 'execute positioned 6796.0 101 6617.5 run say near-camera zealot_flagellant: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6796.0 100 6617.5 0 12
+  - tp {player} 6796.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_zealot_flagellant_3m_day_idle
 - server:
-  - tp {player} 6796.0 100 6623.5 180 12
+  - tp {player} 6796.5 100 6623.5 180 12
 - wait: 1.5
 - screenshot: cult_zealot_flagellant_3m_back
 - server:
-  - 'execute positioned 6799.0 101 6617.5 run say near-camera rare_bell_thief: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6799.0 100 6617.5 0 12
+  - tp {player} 6799.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_rare_bell_thief_3m_day_idle
 - server:
-  - tp {player} 6799.0 100 6623.5 180 12
+  - tp {player} 6799.5 100 6623.5 180 12
 - wait: 1.5
 - screenshot: cult_rare_bell_thief_3m_back
 - server:
-  - 'execute positioned 6802.0 101 6617.5 run say near-camera hush_cantor: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6802.0 100 6617.5 0 12
+  - tp {player} 6802.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_hush_cantor_3m_day_idle
 - server:
-  - tp {player} 6802.0 100 6623.5 180 12
+  - tp {player} 6802.5 100 6623.5 180 12
 - wait: 1.5
 - screenshot: cult_hush_cantor_3m_back
 - server:
-  - 'execute positioned 6805.0 101 6617.5 run say near-camera grand_cantor: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6805.0 100 6617.5 0 6
+  - tp {player} 6805.5 100 6617.5 0 6
 - wait: 1.5
 - screenshot: cult_grand_cantor_3m_day_idle
 - server:
-  - tp {player} 6805.0 100 6623.5 180 6
+  - tp {player} 6805.5 100 6623.5 180 6
 - wait: 1.5
 - screenshot: cult_grand_cantor_3m_back
 - server:
-  - 'execute positioned 6808.0 101 6617.5 run say near-camera hush_crossbowman: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6808.0 100 6617.5 0 12
+  - tp {player} 6808.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_hush_crossbowman_3m_day_idle
 - server:
-  - tp {player} 6808.0 100 6623.5 180 12
+  - tp {player} 6808.5 100 6623.5 180 12
 - wait: 1.5
 - screenshot: cult_hush_crossbowman_3m_back
 - server:
@@ -144,27 +141,27 @@ steps:
   - time set midnight
 - wait: 2
 - server:
-  - tp {player} 6793.0 100 6617.5 0 12
+  - tp {player} 6793.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_hush_zealot_3m_night_idle
 - server:
-  - tp {player} 6796.0 100 6617.5 0 12
+  - tp {player} 6796.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_zealot_flagellant_3m_night_idle
 - server:
-  - tp {player} 6799.0 100 6617.5 0 12
+  - tp {player} 6799.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_rare_bell_thief_3m_night_idle
 - server:
-  - tp {player} 6802.0 100 6617.5 0 12
+  - tp {player} 6802.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_hush_cantor_3m_night_idle
 - server:
-  - tp {player} 6805.0 100 6617.5 0 6
+  - tp {player} 6805.5 100 6617.5 0 6
 - wait: 1.5
 - screenshot: cult_grand_cantor_3m_night_idle
 - server:
-  - tp {player} 6808.0 100 6617.5 0 12
+  - tp {player} 6808.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: cult_hush_crossbowman_3m_night_idle
 - server:
@@ -230,32 +227,32 @@ steps:
 - server:
   - gamemode creative {player}
   - fill 6780 99 6592 6820 99 6630 polished_blackstone_bricks
-  - tp {player} 6796.0 100 6620.5 180 0
+  - tp {player} 6796.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn hush_executioner 1
-  - tp {player} 6800.5 100 6620.5 180 0
+  - execute positioned 6796.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6800.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn hush_vanguard 1
-  - tp {player} 6805.0 100 6620.5 180 0
+  - execute positioned 6800.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6805.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn archbishop_serban 1
+  - execute positioned 6805.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6800 100 6612 0 5
 - wait: 2
 - server:
   - execute positioned 6800 100 6620 as @e[distance=..18,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 3
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
 - server:
-  - 'execute positioned 6796.0 101 6617.5 run say near-camera hush_executioner: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6796.0 100 6617.5 0 12
+  - tp {player} 6796.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: heavies_hush_executioner_3m_day_idle
 - server:
-  - tp {player} 6796.0 100 6623.5 180 12
+  - tp {player} 6796.5 100 6623.5 180 12
 - wait: 1.5
 - screenshot: heavies_hush_executioner_3m_back
-- server:
-  - 'execute positioned 6800.5 101 6617.2 run say near-camera hush_vanguard: @e[distance=..2.5,type=!player]'
 - server:
   - tp {player} 6800.5 100 6617.2 0 2
 - wait: 1.5
@@ -265,13 +262,11 @@ steps:
 - wait: 1.5
 - screenshot: heavies_hush_vanguard_3m_back
 - server:
-  - 'execute positioned 6805.0 101 6617.0 run say near-camera archbishop_serban: @e[distance=..2.5,type=!player]'
-- server:
-  - tp {player} 6805.0 100 6617.0 0 -4
+  - tp {player} 6805.5 100 6617.0 0 -4
 - wait: 1.5
 - screenshot: heavies_archbishop_serban_3m_day_idle
 - server:
-  - tp {player} 6805.0 100 6624.0 180 -4
+  - tp {player} 6805.5 100 6624.0 180 -4
 - wait: 1.5
 - screenshot: heavies_archbishop_serban_3m_back
 - server:
@@ -286,7 +281,7 @@ steps:
   - time set midnight
 - wait: 2
 - server:
-  - tp {player} 6796.0 100 6617.5 0 12
+  - tp {player} 6796.5 100 6617.5 0 12
 - wait: 1.5
 - screenshot: heavies_hush_executioner_3m_night_idle
 - server:
@@ -294,7 +289,7 @@ steps:
 - wait: 1.5
 - screenshot: heavies_hush_vanguard_3m_night_idle
 - server:
-  - tp {player} 6805.0 100 6617.0 0 -4
+  - tp {player} 6805.5 100 6617.0 0 -4
 - wait: 1.5
 - screenshot: heavies_archbishop_serban_3m_night_idle
 - server:
@@ -360,26 +355,30 @@ steps:
 - server:
   - gamemode creative {player}
   - fill 6780 99 6592 6820 99 6630 polished_blackstone_bricks
-  - tp {player} 6790.5 100 6620.5 180 0
+  - tp {player} 6790.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn bell_ember 1
-  - tp {player} 6795.5 100 6620.5 180 0
+  - execute positioned 6790.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6795.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn bell_ember_cold 1
-  - tp {player} 6800.5 100 6620.5 180 0
+  - execute positioned 6795.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6800.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn hush_echo 1
-  - tp {player} 6805.5 100 6620.5 180 0
+  - execute positioned 6800.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6805.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn belfry_gargoyle 1
-  - tp {player} 6810.5 100 6620.5 180 0
+  - execute positioned 6805.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6810.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn belfry_gargoyle_moss 1
+  - execute positioned 6810.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6800 100 6612 0 5
 - wait: 2
 - server:
   - execute positioned 6800 100 6620 as @e[distance=..18,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 3
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
-- server:
-  - 'execute positioned 6790.5 101 6617.5 run say near-camera bell_ember: @e[distance=..2.5,type=!player]'
 - server:
   - tp {player} 6790.5 100 6617.5 0 0
 - wait: 1.5
@@ -389,19 +388,13 @@ steps:
 - wait: 1.5
 - screenshot: rigs_bell_ember_3m_back
 - server:
-  - 'execute positioned 6795.5 101 6617.5 run say near-camera bell_ember_cold: @e[distance=..2.5,type=!player]'
-- server:
   - tp {player} 6795.5 100 6617.5 0 0
 - wait: 1.5
 - screenshot: rigs_bell_ember_cold_3m_day_idle
 - server:
-  - 'execute positioned 6800.5 101 6617.5 run say near-camera hush_echo: @e[distance=..2.5,type=!player]'
-- server:
   - tp {player} 6800.5 100 6617.5 0 2
 - wait: 1.5
 - screenshot: rigs_hush_echo_3m_day_idle
-- server:
-  - 'execute positioned 6805.5 101 6616.5 run say near-camera belfry_gargoyle: @e[distance=..2.5,type=!player]'
 - server:
   - tp {player} 6805.5 100 6616.5 0 0
 - wait: 1.5
@@ -410,8 +403,6 @@ steps:
   - tp {player} 6805.5 100 6624.5 180 0
 - wait: 1.5
 - screenshot: rigs_belfry_gargoyle_3m_back
-- server:
-  - 'execute positioned 6810.5 101 6616.5 run say near-camera belfry_gargoyle_moss: @e[distance=..2.5,type=!player]'
 - server:
   - tp {player} 6810.5 100 6616.5 0 0
 - wait: 1.5
@@ -544,18 +535,18 @@ steps:
 - server:
   - gamemode creative {player}
   - fill 6780 99 6592 6820 99 6630 polished_blackstone_bricks
-  - tp {player} 6800.5 100 6620.5 180 0
+  - tp {player} 6800.5 100 6620.5 180 90
   - execute as {player} run rpgmob spawn herald_of_silence 1
+  - execute positioned 6800.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6800 100 6612 0 5
 - wait: 2
 - server:
   - execute positioned 6800 100 6620 as @e[distance=..18,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 3
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
-- server:
-  - 'execute positioned 6800.5 101 6615.5 run say near-camera herald_of_silence: @e[distance=..2.5,type=!player]'
 - server:
   - tp {player} 6800.5 100 6615.5 0 -25
 - wait: 1.5
@@ -649,6 +640,8 @@ steps:
   - rpgmob killall
   - gamerule spawn_mobs true
   - gamerule advance_time true
+  - gamerule send_command_feedback true
+  - gamerule log_admin_commands true
   - fill 6780 99 6592 6820 114 6630 air
   - forceload remove 6780 6592 6820 6630
 - wait: 1

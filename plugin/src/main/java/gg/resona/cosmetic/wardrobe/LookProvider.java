@@ -17,8 +17,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Wardrobe looks of a wearer's equipped items, handed to the item renderer through {@link LookSource}. Reads only
- * (no data marked dirty); runs whenever the equipment tooltip context is built.
+ * Wardrobe looks of a wearer's equipped items, handed to the item renderer through {@link LookSource}. Runs whenever
+ * the equipment tooltip context is built; it also reports the equipped gear so unowned looks it teaches are granted
+ * on the next tick ({@link CosmeticService#noteEquipped}). Nothing else here marks data dirty.
  */
 public final class LookProvider implements LookSource {
 
@@ -48,6 +49,7 @@ public final class LookProvider implements LookSource {
     @Override
     public Map<String, Look> looks(PlayerSession s, List<RpgItemView> equipped) {
         if (!s.hasCharacter()) return Map.of();
+        service.noteEquipped(s, equipped); // wearing (and, for binding gear, binding) is what teaches a look
         WardrobeData w = service.wardrobe(s);
         if (w.looks.isEmpty() && w.dyes.isEmpty()) return Map.of();
         AppearanceCatalog catalog = service.appearances();

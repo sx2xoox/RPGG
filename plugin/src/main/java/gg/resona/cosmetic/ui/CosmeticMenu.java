@@ -56,7 +56,18 @@ public abstract class CosmeticMenu extends Menu {
 
     @Override
     protected final Component title() {
-        return Menu.title(background, heading());
+        Component bg = Menu.title(background, heading());
+        PlayerSession s = svc.session(viewer);
+        Component over = s == null ? null : overlay(s);
+        return over == null ? bg : Component.empty().append(over).append(bg);
+    }
+
+    /**
+     * Extra title pieces drawn before the background title (positioned text and glyphs). Must leave the pen at x 8,
+     * where {@link Menu#title} expects it. Null = none. Built when the menu opens (refresh keeps the title).
+     */
+    protected @Nullable Component overlay(PlayerSession s) {
+        return null;
     }
 
     @Override

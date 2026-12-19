@@ -10,9 +10,10 @@ import java.util.List;
  * @param duration   seconds (including the warning phase)
  * @param cooldown   seconds before the same event can open again in the same zone
  * @param minPlayers players in the zone required
+ * @param twist      the zone's twist on the event, or null (docs/modules/diversity_world.md §2.5)
  */
 public record WorldEventDef(String id, EventType type, List<String> zones, double weight, int duration, int cooldown,
-                            int minPlayers, RewardSpec rewards, EventParams params) {
+                            int minPlayers, RewardSpec rewards, EventParams params, EventTwist twist) {
     public WorldEventDef {
         zones = List.copyOf(zones);
     }

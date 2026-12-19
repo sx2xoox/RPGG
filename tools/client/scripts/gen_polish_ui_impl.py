@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-USER = "ResonaUiPolish"
+USER = "ResonaUiPol2"
 CREATE = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]   # GUI 2 class select (lasher), 1280x720
 HUB = {"constellation": 12, "equipment": 19, "talents": 37, "market": 41, "party": 16, "guild": 25, "mail": 34, "bank": 43}
 BACK = 45
@@ -63,12 +63,19 @@ def build(gs):
     if gs == 2:
         for x, y in CREATE:
             s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
-        # (6) intro running: walk speed must read 0 and the view must not zoom
-        s += [{"wait": 3}, {"screenshot": "intro_frozen"}, {"server": ["data get entity {player} abilities.walkSpeed"]},
-              {"wait": 1}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
-              {"server": ["data get entity {player} abilities.walkSpeed"]}, {"wait": 1}]
+        # (6) the boatswain's offer (HUD dialogue, F pages, 1 twice = "show me the port") starts the intro; while it
+        # runs walk speed must read 0 with no movement_speed modifier (the old freeze zoomed the camera), after it 0.1
+        s += [{"wait": 3}, {"screenshot": "offer"}, {"key": "f"}, {"wait": 2}, {"key": "f"}, {"wait": 2},
+              {"screenshot": "offer_choices"}, {"key": "1"}, {"wait": 0.6}, {"key": "1"}, {"wait": 4},
+              {"screenshot": "intro_frozen"},
+              {"server": ["data get entity {player} abilities.walkSpeed", "attribute {player} minecraft:movement_speed get",
+                          "attribute {player} minecraft:movement_speed modifier value get {player} resona:tutorial_freeze_speed"]},
+              {"wait": 4}, {"screenshot": "intro_frozen_later"}, {"key": "shift"}, {"wait": 3},
+              {"screenshot": "intro_scene2"}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},
+              {"server": ["data get entity {player} abilities.walkSpeed", "attribute {player} minecraft:movement_speed get"]},
+              {"wait": 1}, {"screenshot": "intro_released"}]
     s += [{"server": ["gamemode creative {player}", "gamerule advance_time false", "time set 6000", "weather clear",
-                      "rpgclass setclass {player} lasher", "rpgclass setlevel {player} 60", "clear {player}",
+                      "rpgclass setclass {player} lasher", "rpgclass setlevel {player} 100", "clear {player}",
                       "effect give {player} resistance infinite 255 true", "rpgprog constellation clear {player}"]},
           {"wait": 2}, {"server": ["gamemode adventure {player}"]},
           {"chat": "/rpgnpc tp cecil"}, {"wait": 6}, {"wait_world": 90}, "clear_chat"]
@@ -94,14 +101,21 @@ def build(gs):
     # (5) hub sub-screens: slot 45 is a back button, clicking it returns to the hub
     s += menu("hub")
     for name in ("equipment", "market", "mail", "bank", "party", "guild", "constellation"):
-        s += click(g, HUB[name], 2.2) + shot(f"{name}_from_hub") + hover(g, BACK, f"{name}_back_tip")
+        s += click(g, HUB[name], 2.2) + shot(f"{name}_from_hub")
+        if name == "guild":
+            # no guild yet: the founding intro (HUD-less confirm screen) has its own "뒤로" button, not slot 45
+            x, y = (711, 370) if gs == 2 else (1067, 555)
+            s += [{"move": [x, y]}, {"wait": 1.0}, {"screenshot": "guild_back_tip"},
+                  {"click": {"button": "left", "x": x, "y": y}}, {"wait": 2.2}] + shot("guild_back_to_hub")
+            continue
+        s += hover(g, BACK, f"{name}_back_tip")
         s += click(g, BACK, 2.2) + shot(f"{name}_back_to_hub")
     s += [{"key": "Escape"}, {"wait": 1.2}]
 
     # (7) dancer talents: empty seats read as lattice joints
-    s += [{"server": ["rpgclass setclass {player} dancer", "rpgclass setlevel {player} 60"]}, {"wait": 2}, "clear_chat",
+    s += [{"server": ["rpgclass setclass {player} dancer", "rpgclass setlevel {player} 100"]}, {"wait": 2}, "clear_chat",
           {"chat": "/talents"}, {"wait": 2.5}, *shot("talents_dancer"), {"key": "Escape"}, {"wait": 1.0}]
-    s += [{"server": ["rpgclass setclass {player} vanguard", "rpgclass setlevel {player} 60"]}, {"wait": 2}, "clear_chat",
+    s += [{"server": ["rpgclass setclass {player} vanguard", "rpgclass setlevel {player} 100"]}, {"wait": 2}, "clear_chat",
           {"chat": "/talents"}, {"wait": 2.5}, *shot("talents_vanguard"), {"key": "Escape"}, {"wait": 1.0}]
 
     if gs == 2:

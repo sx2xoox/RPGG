@@ -38,9 +38,10 @@ public final class EventDirector {
 
     private final Adv adv;
     private final Map<String, ActiveEvent> active = new LinkedHashMap<>();
-    /** zone → event id → last start (ms). */
+    /** zone → event id → last end (ms; while running, its start so the same event cannot open twice). */
     private final Map<String, Map<String, Long>> lastStart = new HashMap<>();
-    private final Map<String, Long> lastZoneStart = new HashMap<>();
+    /** zone → when its last event ended (ms); the zone gap and the per-event cooldowns run from the end (§2.3). */
+    private final Map<String, Long> lastZoneEnd = new HashMap<>();
     private final long bootAt = System.currentTimeMillis();
     private long nextCheck;
     private BiConsumer<Player, String> mapGiver = (p, z) -> { };
@@ -88,7 +89,8 @@ public final class EventDirector {
                 try {
                     ev.updateMarkers(now);
                     ev.tick(now);
-                    if (!ev.done() && now >= ev.endsAt) ev.finish(false, "adventure.event.end.timeout." + ev.def.type().id());
+                    ev.twistTick(now);
+                    if (!ev.done() && now >= ev.endsAt()) ev.onTimeout();
                     else if (!ev.done() && now - ev.lastPlayerNear > adv.config.abandonSeconds() * 1000L) {
                         ev.finish(false, null);
                     }
@@ -97,7 +99,7 @@ public final class EventDirector {
                     ev.cleanup();
                 }
             }
-            if (ev.done()) active.remove(ev.instance);
+            if (ev.done()) ended(ev, now);
         }
         if (now >= nextCheck) {
             nextCheck = now + adv.config.checkSeconds() * 1000L;
@@ -118,6 +120,7 @@ public final class EventDirector {
             if (ev.done()) continue;
             try {
                 ev.fastTick(now);
+                ev.twistFastTick(now);
             } catch (Exception ex) {
                 adv.plugin.getLogger().log(java.util.logging.Level.SEVERE, "Adventure event " + ev.def.id() + " failed; removing", ex);
                 ev.cleanup();
@@ -136,10 +139,12 @@ public final class EventDirector {
         }
         List<String> zones = new ArrayList<>(byZone.keySet());
         Collections.shuffle(zones);
-        EventPicker.Limits limits = new EventPicker.Limits(c.globalCap(), c.zoneCap(), c.zoneGapSeconds() * 1000L);
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         for (String zone : zones) {
-            if (!EventPicker.zoneOpen(limits, active.size(), zoneCount(zone), lastZoneStart.getOrDefault(zone, 0L), now)) continue;
+            // a crowded zone may carry a second event at once (§2.3), so a busy evening is not one fight for thirty
+            int zoneCap = EventPicker.zoneCap(c.zoneCap(), c.busyZoneCap(), c.busyPlayers(), byZone.get(zone).size());
+            EventPicker.Limits limits = new EventPicker.Limits(c.globalCap(), zoneCap, c.zoneGapSeconds() * 1000L);
+            if (!EventPicker.zoneOpen(limits, active.size(), zoneCount(zone), lastZoneEnd.getOrDefault(zone, 0L), now)) continue;
             if (rng.nextDouble() >= c.startChance()) continue;
             List<Player> here = byZone.get(zone);
             WorldEventDef def = EventPicker.pick(List.copyOf(adv.events.all()), zone, here.size(),
@@ -164,7 +169,7 @@ public final class EventDirector {
             double a = rng.nextDouble(Math.PI * 2), r = rMin + rng.nextDouble() * Math.max(1, rMax - rMin);
             Location l = ActiveEvent.ground(around.getWorld(), around.getX() + Math.cos(a) * r, around.getZ() + Math.sin(a) * r);
             if (l == null || adv.zones().isSafe(l) || !zone.equals(adv.zoneId(l))) continue;
-            if (Math.abs(l.getY() - around.getY()) > 24) continue;
+            if (Math.abs(l.getY() - around.getY()) > 24 || !gentle(l)) continue;
             boolean clear = true;
             for (ActiveEvent e : active.values()) {
                 if (e.center.getWorld() == l.getWorld() && e.center.distanceSquared(l) < 64 * 64) clear = false;
@@ -197,10 +202,12 @@ public final class EventDirector {
         }
         active.put(ev.instance, ev);
         lastStart.computeIfAbsent(zone, k -> new HashMap<>()).put(def.id(), now);
-        lastZoneStart.put(zone, now);
+        lastZoneEnd.put(zone, now);
         if (def.type() == EventType.RARE_MONSTER || def.type() == EventType.DISCORD_INVASION) {
-            for (Player p : Bukkit.getOnlinePlayers()) {
-                if (adv.session(p) == null || !zone.equals(adv.zoneId(p.getLocation()))) continue;
+            // only people within the announce radius hear of it (§2.3); a rare monster is quiet news
+            double r = def.type() == EventType.RARE_MONSTER ? adv.config.announceRadius() * 0.5 : adv.config.announceRadius();
+            for (Player p : at.getWorld().getNearbyPlayers(at, r)) {
+                if (adv.session(p) == null) continue;
                 Messages.send(p, "adventure.event.announce." + def.type().id(), Text.ph("event", ev.title()),
                         Text.ph("zone", ev.zoneName()));
             }
@@ -211,9 +218,27 @@ public final class EventDirector {
 
     /** Ends one event now (admin). */
     public boolean stop(String instance, boolean success) {
-        ActiveEvent ev = active.remove(instance);
+        ActiveEvent ev = active.get(instance);
         if (ev == null) return false;
         ev.finish(success, success ? "adventure.event.end.forced" : null);
+        ended(ev, System.currentTimeMillis());
+        return true;
+    }
+
+    /** Forgets a finished event; its zone's gap and its own cooldown count from now. */
+    private void ended(ActiveEvent ev, long now) {
+        if (active.remove(ev.instance) == null) return;
+        lastStart.computeIfAbsent(ev.zone, k -> new HashMap<>()).put(ev.def.id(), now);
+        lastZoneEnd.put(ev.zone, now);
+    }
+
+    /** No more than 2 blocks up or down to the ground 3 blocks away in each direction (§2.3: slope ≤ 2). */
+    private static boolean gentle(Location l) {
+        int[][] around = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}};
+        for (int[] d : around) {
+            Location g = ActiveEvent.ground(l.getWorld(), l.getX() + d[0], l.getZ() + d[1]);
+            if (g == null || Math.abs(g.getY() - l.getY()) > 2) return false;
+        }
         return true;
     }
 

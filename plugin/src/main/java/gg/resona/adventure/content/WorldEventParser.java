@@ -1,6 +1,7 @@
 package gg.resona.adventure.content;
 
 import gg.resona.adventure.model.EventParams;
+import gg.resona.adventure.model.EventTwist;
 import gg.resona.adventure.model.EventType;
 import gg.resona.adventure.model.RewardSpec;
 import gg.resona.adventure.model.WorldEventDef;
@@ -50,7 +51,34 @@ public final class WorldEventParser implements ContentParser<WorldEventDef> {
                     ctx.requireString(p, "shop"), p.getString("skin"), p.getString("fallback_skin", "steve"),
                     p.getBoolean("slim", false), p.getString("pack", "llama"), ctx.strings(p, "lines"));
         };
-        return new WorldEventDef(id, type, zones, weight, duration, cooldown, minPlayers, rewards, params);
+        return new WorldEventDef(id, type, zones, weight, duration, cooldown, minPlayers, rewards, params, twist(s, ctx));
+    }
+
+    /** {@code twist: {type, kind, every, lasts, count, power, shelter}} or null. */
+    static EventTwist twist(ConfigurationSection parent, ContentContext ctx) {
+        if (!parent.contains("twist")) return null;
+        ConfigurationSection t = ctx.section(parent, "twist");
+        if (t == null) return null;
+        EventTwist.Type type = ctx.enumValue(t, "type", EventTwist.Type.class, null);
+        if (type == null) {
+            ctx.error(t, "type", "required: storm | chill | hazard | boon | breakdown");
+            return null;
+        }
+        String kind = t.getString("kind", "");
+        if (!EventTwist.KINDS.get(type).contains(kind)) {
+            ctx.error(t, "kind", type.id() + " kind must be one of " + EventTwist.KINDS.get(type));
+            return null;
+        }
+        int every = range(ctx, t, "every", 30, 8, 600);
+        int lasts = range(ctx, t, "lasts", 8, 1, 120);
+        int count = range(ctx, t, "count", 3, 1, 12);
+        double power = ctx.number(t, "power", type == EventTwist.Type.HAZARD ? 0.12 : 0.3);
+        if (power < 0 || power > 0.6) {
+            ctx.error(t, "power", "power must be within 0..0.6");
+            power = Math.clamp(power, 0, 0.6);
+        }
+        double shelter = Math.clamp(ctx.number(t, "shelter", 6), 2, 24);
+        return new EventTwist(type, kind, every, lasts, count, power, shelter);
     }
 
     private static int range(ContentContext ctx, ConfigurationSection s, String key, int def, int min, int max) {

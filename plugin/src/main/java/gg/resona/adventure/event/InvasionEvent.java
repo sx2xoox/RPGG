@@ -23,7 +23,10 @@ import java.util.List;
 
 /**
  * 불협의 습격: a tear opens and the zone's monsters pour out in waves; the last wave brings a lieutenant. Success when
- * the last wave is down, which closes the tear.
+ * the last wave is down, which closes the tear. Between waves anyone may choose to stitch the tear shut by holding it
+ * for {@link #SEAL_MILLIS} (a hit breaks it): the invasion ends at once as a success, but at
+ * {@link #SEALED_SCALE} of the XP and gold and without the lieutenant (§2.6). Once the lieutenant is out, the tear
+ * cannot be stitched.
  */
 final class InvasionEvent extends ActiveEvent {
 
@@ -33,7 +36,13 @@ final class InvasionEvent extends ActiveEvent {
     private static final double TEAR_Y = 2.4;
     private static final float TEAR_SCALE = 1.6f;
 
+    private static final long SEAL_MILLIS = 6000;
+    private static final double SEALED_SCALE = 0.7;
+
     private final EventParams.Invasion p;
+    private final gg.resona.adventure.fx.Channels channels = new gg.resona.adventure.fx.Channels();
+    private org.bukkit.entity.Interaction tearHit;
+    private boolean sealHinted;
     private final List<String> pool;
     private ItemDisplay tear;
     private int wave;
@@ -55,6 +64,7 @@ final class InvasionEvent extends ActiveEvent {
         tear.setBrightness(new Display.Brightness(15, 15));
         tear.setGlowing(true);
         tear.setGlowColorOverride(Color.fromRGB(0xB04ADF));
+        tearHit = keep(Displays.hitbox(center.clone().add(0, 0.6, 0), 1.6f, 3.4f, owner()));
         center.getWorld().playSound(Sound.sound(org.bukkit.Sound.BLOCK_END_PORTAL_SPAWN, Sound.Source.HOSTILE, 1.6f, 0.7f),
                 center.getX(), center.getY(), center.getZ());
         return true;
@@ -87,7 +97,56 @@ final class InvasionEvent extends ActiveEvent {
         if (now >= nextWaveAt && alive <= 1) {
             sendWave();
             nextWaveAt = now + 8000;
+            if (wave == 1 && !sealHinted && p.waves() > 1) {
+                sealHinted = true;
+                say(96, "adventure.event.invasion.seal_hint", Text.ph("pct", Math.round(SEALED_SCALE * 100)));
+            }
         }
+    }
+
+    @Override
+    public void fastTick(long now) {
+        channels.tick(now);
+    }
+
+    @Override
+    public boolean onInteract(org.bukkit.entity.Player pl, org.bukkit.entity.Entity e, long now) {
+        if (!e.equals(tearHit)) return false;
+        if (lastSent) {
+            pl.sendActionBar(Messages.get("adventure.event.invasion.seal_too_late"));
+            return true;
+        }
+        if (wave == 0) {
+            pl.sendActionBar(Messages.get("adventure.event.invasion.seal_not_yet"));
+            return true;
+        }
+        if (channels.busy(pl) || channels.targeted("tear")) return true;
+        channels.start(pl, "tear", center, 4, SEAL_MILLIS, Messages.get("adventure.event.invasion.sealing"), this::seal);
+        pl.playSound(Sound.sound(org.bukkit.Sound.BLOCK_RESPAWN_ANCHOR_CHARGE, Sound.Source.PLAYER, 1f, 0.6f));
+        return true;
+    }
+
+    /** The tear is stitched shut before the lieutenant: success at a reduced reward. */
+    private void seal(org.bukkit.entity.Player who) {
+        if (done() || lastSent) return;
+        long now = System.currentTimeMillis();
+        contribution.add(who.getUniqueId(), gg.resona.adventure.logic.RewardMath.harvestScore(avgMobHealth()) * 2, now);
+        rewardScale = SEALED_SCALE;
+        Location c = center.clone().add(0, TEAR_Y, 0);
+        c.getWorld().spawnParticle(Particle.END_ROD, c, 80, 0.3, 1.2, 0.3, 0.2);
+        c.getWorld().playSound(Sound.sound(org.bukkit.Sound.BLOCK_RESPAWN_ANCHOR_DEPLETE, Sound.Source.HOSTILE, 2f, 0.7f),
+                c.getX(), c.getY(), c.getZ());
+        finish(true, "adventure.event.invasion.sealed");
+    }
+
+    @Override
+    public void onPlayerDamaged(org.bukkit.entity.Player pl) {
+        channels.cancel(pl, true);
+    }
+
+    @Override
+    protected void onCleanup() {
+        channels.clear();
     }
 
     private void sendWave() {
@@ -96,7 +155,7 @@ final class InvasionEvent extends ActiveEvent {
         int players = Math.max(1, playersNear(64).size());
         int size = p.waveSize() + (players - 1) + (wave - 1);
         Location c = center.clone().add(0, 0.2, 0);
-        for (int i = 0; i < size; i++) spawnMob(EventDirector.pick(pool), spotNear(center, 2, 6), level, 1.0);
+        spawnWave(pool, size, () -> spotNear(center, 2, 6), level);
         if (last) {
             lastSent = true;
             String lt = p.lieutenant() != null ? p.lieutenant() : EventDirector.pick(pool);
@@ -112,8 +171,10 @@ final class InvasionEvent extends ActiveEvent {
 
     private MobView spawnMobRanked(String mobId, Location at) {
         if (at == null || mobId == null) return null;
+        int players = Math.max(1, playersNear(64).size());
+        double hp = Math.min(gg.resona.adventure.logic.RewardMath.MAX_HP_SCALE + 1, 1 + 0.3 * (players - 1));
         gg.resona.mob.SpawnOptions opt = gg.resona.mob.SpawnOptions.builder().tag(tag).zone(adv.mobs().zoneAt(at)).home(center)
-                .leash(48).rank(MobRank.CHAMPION).build();
+                .leash(48).rank(MobRank.CHAMPION).hpScale(hp).build();
         MobView v = adv.mobs().spawn(mobId, at, level + 1, opt).orElse(null);
         if (v != null) mobs.add(v.entity().getUniqueId());
         return v;

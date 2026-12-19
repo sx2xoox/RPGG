@@ -199,6 +199,10 @@ public final class DamageEngine {
         target.setHealth(before + amount * mult);
         double healed = target.health() - before;
         if (indicator && healed > 0) indicators.heal(source, target, healed, crit);
+        if (healed > 0 && source != null && source.isPlayer()) {
+            gg.resona.combat.event.RpgSupportEvent.fire(gg.resona.combat.event.RpgSupportEvent.Kind.HEAL, source.uuid(),
+                    target.uuid(), healed, null);
+        }
         return healed;
     }
 }

@@ -128,7 +128,6 @@ public final class ActivityModule implements RpgModule {
         if (hud != null) {
             barsListener = p -> {
                 director.reshow(p);
-                racesSvc.reshow(p);
                 arena.reshow(p);
             };
             hud.onBarsShown(barsListener);

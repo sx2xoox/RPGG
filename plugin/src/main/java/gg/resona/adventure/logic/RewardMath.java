@@ -45,4 +45,44 @@ public final class RewardMath {
     public static double escortScore(double avgMobHealth) {
         return Math.max(0.1, avgMobHealth * 0.02);
     }
+
+    /** Support score of one heal (health restored) or shield (damage absorbed): point for point like damage. */
+    public static double healScore(double amount) {
+        return Math.max(0, amount);
+    }
+
+    /**
+     * Score for taking a hit from an event monster (tanks, taunts): half the damage taken, shield included. Half so
+     * that standing in the middle and soaking is worth less than ending the fight, but a tank who holds the pack still
+     * lands far above the bar.
+     */
+    public static double tankScore(double taken) {
+        return Math.max(0, taken) * 0.5;
+    }
+
+    /** Score of one beneficial effect put on a fighting ally (at most once per ally every {@link #BUFF_GAP_MS}). */
+    public static double buffScore(double avgMobHealth) {
+        return Math.max(1, avgMobHealth * 0.05);
+    }
+
+    public static final long BUFF_GAP_MS = 8000;
+
+    /** Strongest health multiplier a crowd can push onto capped waves. */
+    public static final double MAX_HP_SCALE = 3.0;
+
+    /** How many monsters of a wave actually spawn and how much tougher they are. */
+    public record Wave(int count, double hpScale) {
+    }
+
+    /**
+     * A wave that wants {@code desired} monsters when only {@code freeSlots} more fit under the event's cap: the cap
+     * holds and the monsters that do spawn carry the missing health (up to {@link #MAX_HP_SCALE}), so a crowd of
+     * thirty still meets a real fight instead of a few seconds of last hits.
+     */
+    public static Wave wave(int desired, int freeSlots) {
+        if (desired <= 0 || freeSlots <= 0) return new Wave(0, 1);
+        int n = Math.min(desired, freeSlots);
+        double scale = n >= desired ? 1 : Math.min(MAX_HP_SCALE, desired / (double) n);
+        return new Wave(n, scale);
+    }
 }

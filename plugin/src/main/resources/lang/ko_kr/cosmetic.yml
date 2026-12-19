@@ -54,6 +54,7 @@ cosmetic:
   # ------------------------------------------------------------------ 얻기
   grant:
     appearance: "<c:muted>외형 수집</c:muted> <c:text><name></c:text>"
+    appearance_many: "<c:muted>외형 수집</c:muted> <c:text><name></c:text> <c:muted>외 <more>개</c:muted>"
     dye: "<c:accent>새 염료</c:accent> <c:text><name></c:text>"
     pet: "<c:accent>새 펫</c:accent> <c:text><name></c:text>"
     mount: "<c:accent>새 탈것</c:accent> <c:text><name></c:text>"
@@ -83,13 +84,15 @@ cosmetic:
     info: "<c:gold>수집 안내</c:gold>"
     rules: "<c:muted>외형·염료·펫·탈것은 계정에 남는다.</c:muted><newline><c:muted>어느 캐릭터로 모아도 함께 쓴다.</c:muted><newline><c:muted>능력치는 하나도 바뀌지 않는다.</c:muted>"
     tokens: "<c:muted>꾸밈 증표</c:muted> <c:gold><tokens></c:gold>"
+    tokens_short: "<c:muted>증표</c:muted> <c:gold><tokens></c:gold>"
+    row_name: "<c:gold><name></c:gold>"
     exchange: "<c:gold>증표 교환</c:gold>"
     exchange_lore: "<c:muted>업적으로 모은 꾸밈 증표를 펫·탈것·염료로 바꾼다.</c:muted><newline><c:muted>돈으로는 살 수 없다.</c:muted>"
     lore:
-      appearance: "<c:muted>가져 본 장비의 모양이 쌓인다.</c:muted><newline><c:muted>같은 종류 장비라면 어디에든 입힌다.</c:muted>"
+      appearance: "<c:muted>입어 본 장비의 모양이 쌓인다.</c:muted><newline><c:muted>같은 종류 장비라면 어디에든 입힌다.</c:muted>"
       dye: "<c:muted>방어구 색을 바꾼다.</c:muted><newline><c:muted>한 번 익히면 몇 번이든 바른다.</c:muted>"
       pet: "<c:muted>곁을 따라다니는 작은 동물.</c:muted><newline><c:muted>싸우지 않는다.</c:muted>"
-      mount: "<c:muted>들판에서 빨리 달린다.</c:muted><newline><c:muted>맞거나 싸우면 내려진다.</c:muted>"
+      mount: "<c:muted>올라타고 먼 길을 간다.</c:muted><newline><c:muted>어느 탈것이든 빠르기는 같다.</c:muted>"
       title: "<c:muted>업적·평판·시즌으로 얻는 이름표.</c:muted><newline><c:muted>클릭하면 칭호 창이 열린다.</c:muted>"
 
   # ------------------------------------------------------------------ 옷장
@@ -119,7 +122,7 @@ cosmetic:
     look_locked: "<c:dim><name> · 아직 없음</c:dim>"
     look_rarity: "<c:muted><rarity> · <level>레벨 장비</c:muted>"
     look_shared: "<c:dim>같은 모양 장비 <count>종</c:dim>"
-    locked_lore: "<c:dim>이 모양의 장비를 한 번 가지면 열린다.</c:dim><newline><c:dim>창고에 넣어 둔 것도 센다.</c:dim>"
+    locked_lore: "<c:dim>이 모양의 장비를 한 번 입으면 열린다.</c:dim><newline><c:dim>귀속되는 장비는 내 것으로 귀속된 뒤에 열린다.</c:dim>"
     pick_hint: "<c:dim>클릭해서 입힌다</c:dim>"
     worn: "<c:success>입는 중</c:success>"
     dye_none: "<c:text>염료 지우기</c:text>"
@@ -162,10 +165,10 @@ cosmetic:
     current: "<c:gold>타는 탈것</c:gold>"
     none_fav: "<c:muted>아직 고른 탈것이 없다.</c:muted><newline><c:muted>아래 목록에서 하나를 고른다.</c:muted>"
     fav_now: "<c:text><name></c:text>"
-    rules: "<c:dim>/탈것 타기 로 바로 부른다.</c:dim><newline><c:dim>맞거나 기술을 쓰면 내린다.</c:dim><newline><c:dim>마을·던전·균열에서는 부를 수 없다.</c:dim>"
+    rules: "<c:dim>/탈것 타기 로 바로 부른다.</c:dim><newline><c:dim>맞거나 떨어지거나, 공격·기술·채집을 하면 내린다.</c:dim><newline><c:dim>마을·던전 안·균열에서는 부를 수 없다.</c:dim>"
     get_off: "<c:text>내리기</c:text>"
     not_riding: "<c:muted>지금 타고 있는 탈것이 없다.</c:muted><newline><c:dim>탈것에 오르면 여기서 내린다.</c:dim>"
-    speed: "<c:muted>달리기</c:muted> <c:text><speed></c:text>"
+    speed: "<c:muted>어느 탈것이든 초당</c:muted> <c:text><speed>블록</c:text><c:muted>으로 달린다.</c:muted><newline><c:muted>고르는 기준은 모습뿐이다.</c:muted>"
     ride_hint: "<c:dim>클릭해서 부른다</c:dim>"
     fav_hint: "<c:success>고른 탈것</c:success> <c:dim>· 클릭해서 부른다</c:dim>"
     mounted: "<c:text><name></c:text><c:muted>에 올랐다</c:muted> <c:dim>· 웅크리면 내린다</c:dim>"
@@ -176,6 +179,9 @@ cosmetic:
     down:
       voluntary: "<c:muted>내렸다</c:muted>"
       damage: "<c:warning>공격을 받아 내렸다</c:warning>"
+      fall: "<c:warning>높은 데서 떨어져 내렸다</c:warning>"
+      attack: "<c:muted>공격하려고 내렸다</c:muted>"
+      gather: "<c:muted>채집하려고 내렸다</c:muted>"
       skill: "<c:muted>기술을 쓰려고 내렸다</c:muted>"
       combat: "<c:warning>싸움이 붙어 내렸다</c:warning>"
       zone: "<c:warning>탈것을 쓸 수 없는 곳이라 내렸다</c:warning>"

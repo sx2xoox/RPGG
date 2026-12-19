@@ -170,15 +170,15 @@ items:
     type: model
     model: mount/dune_strider
     textures: {"0": {png: item/cosmetic_model/dune_strider.png}}
-  mount/clockwork_stag:            # clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest
+  mount/clockwork_stag:            # clockwork stag: slender copper-plated deer on dark steel legs, verdigris patina, wide branching copper antlers with gold tips and cog burrs, cyan core lamp in the chest
     type: model
     model: mount/clockwork_stag
     textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}
-  mount/clockwork_stag_a:            # clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest
+  mount/clockwork_stag_a:            # clockwork stag: slender copper-plated deer on dark steel legs, verdigris patina, wide branching copper antlers with gold tips and cog burrs, cyan core lamp in the chest
     type: model
     model: mount/clockwork_stag_a
     textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}
-  mount/clockwork_stag_b:            # clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest
+  mount/clockwork_stag_b:            # clockwork stag: slender copper-plated deer on dark steel legs, verdigris patina, wide branching copper antlers with gold tips and cog burrs, cyan core lamp in the chest
     type: model
     model: mount/clockwork_stag_b
     textures: {"0": {png: item/cosmetic_model/clockwork_stag.png}}

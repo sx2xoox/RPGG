@@ -44,8 +44,10 @@ import java.util.function.Supplier;
 
 /**
  * Mounts: an invisible tamed horse carries the rider (vanilla riding: client-predicted, no lag) and an
- * {@link ItemDisplay} with the original model rides along. Speed comes from the mount (capped by config). Mounts
- * never fight: damage, skills, combat, forbidden zones, teleports and water put the rider down.
+ * {@link ItemDisplay} with the original model rides along. Every mount runs and jumps the same (config), so mounts
+ * differ in looks only. Mounts never fight: damage (falls included), attacks, skills, gathering, combat, forbidden
+ * zones, teleports and water put the rider down. The horse is no combatant ({@link Keys#NO_COMBAT}): skills and arrows pass
+ * through it, and a melee click on it lands on the rider ({@code CosmeticListener}).
  */
 public final class MountController {
 
@@ -53,8 +55,8 @@ public final class MountController {
 
     /** Why a rider was put down (lang key suffix; forced ones start the resummon cooldown). */
     public enum Reason {
-        VOLUNTARY(false), DAMAGE(true), SKILL(true), COMBAT(true), ZONE(true), TELEPORT(true), WATER(true), DEATH(true),
-        QUIT(false), SHUTDOWN(false), ADMIN(false);
+        VOLUNTARY(false), DAMAGE(true), FALL(true), ATTACK(true), SKILL(true), GATHER(false), COMBAT(true), ZONE(true), TELEPORT(true),
+        WATER(true), DEATH(true), QUIT(false), SHUTDOWN(false), ADMIN(false);
 
         final boolean forced;
 
@@ -141,6 +143,13 @@ public final class MountController {
         return e != null && e.getPersistentDataContainer().has(MOUNT_KEY, PersistentDataType.STRING);
     }
 
+    /** The rider of one of our horses (its player passenger), or null. */
+    public @Nullable Player rider(Entity horse) {
+        if (!isOurs(horse)) return null;
+        for (Entity e : horse.getPassengers()) if (e instanceof Player p) return p;
+        return null;
+    }
+
     /** Owner of a mount entity (horse or model), or null. */
     public @Nullable UUID owner(Entity e) {
         String s = e == null ? null : e.getPersistentDataContainer().get(MOUNT_KEY, PersistentDataType.STRING);
@@ -208,12 +217,18 @@ public final class MountController {
 
     private void mount(Player p, MountDef def) {
         Location at = p.getLocation();
-        double speed = Math.min(def.speed(), config.get().maxSpeed());
+        CosmeticConfig cfg = config.get();
         String owner = p.getUniqueId().toString();
+        // vanilla passes a horse's landing on to its riders only when the horse itself would take damage
+        // (AbstractHorse.causeFallDamage -> propagateFallToPassengers), so the horse falls exactly like its rider:
+        // the rider's safe distance and multiplier 1. The rider then takes their own normal fall damage and is put down.
+        AttributeInstance riderSafe = p.getAttribute(Attribute.SAFE_FALL_DISTANCE);
+        double safeFall = riderSafe == null ? 3.0 : riderSafe.getValue();
         Horse horse = p.getWorld().spawn(at, Horse.class, h -> {
             h.setPersistent(false);
             h.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
             h.getPersistentDataContainer().set(MOUNT_KEY, PersistentDataType.STRING, owner);
+            h.getPersistentDataContainer().set(Keys.NO_COMBAT, PersistentDataType.BYTE, (byte) 1);
             h.setAdult();
             h.setAgeLock(true);
             h.setTamed(true);
@@ -225,10 +240,11 @@ public final class MountController {
             h.setCanPickupItems(false);
             h.setBreed(false);
             h.setLootTable(null);
-            attr(h, Attribute.MOVEMENT_SPEED, speed);
-            attr(h, Attribute.JUMP_STRENGTH, def.jump());
+            attr(h, Attribute.MOVEMENT_SPEED, cfg.mountSpeed());
+            attr(h, Attribute.JUMP_STRENGTH, cfg.mountJump());
             attr(h, Attribute.MAX_HEALTH, 20);
-            attr(h, Attribute.SAFE_FALL_DISTANCE, 64);
+            attr(h, Attribute.SAFE_FALL_DISTANCE, safeFall);
+            attr(h, Attribute.FALL_DAMAGE_MULTIPLIER, 1.0);
             h.setHealth(20);
             h.getInventory().setSaddle(saddle());
         });
@@ -294,10 +310,9 @@ public final class MountController {
         Ride r = rides.remove(p.getUniqueId());
         if (r == null) return;
         cleanup(r, p);
-        if (reason.forced && p.isOnline()) {
-            cooldownUntil.put(p.getUniqueId(), System.currentTimeMillis() + (long) (config.get().resummonCooldown() * 1000));
-            p.sendActionBar(Messages.get("cosmetic.mount.down." + reason.id()));
-        }
+        if (!p.isOnline()) return;
+        if (reason.forced) cooldownUntil.put(p.getUniqueId(), System.currentTimeMillis() + (long) (config.get().resummonCooldown() * 1000));
+        if (reason.forced || reason == Reason.GATHER) p.sendActionBar(Messages.get("cosmetic.mount.down." + reason.id()));
     }
 
     private void cleanup(Ride r, @Nullable Player p) {
@@ -437,9 +452,8 @@ public final class MountController {
         }
     }
 
-    /** Component for the mount list: speed in blocks per second (after the cap). */
-    public Component speedText(MountDef def) {
-        double v = Math.min(def.speed(), config.get().maxSpeed());
-        return Component.text(String.format(Locale.ROOT, "%.1f", MountDef.blocksPerSecond(v)));
+    /** Shared riding speed in blocks per second (the same for every mount). */
+    public Component speedText() {
+        return Component.text(String.format(Locale.ROOT, "%.0f", MountDef.blocksPerSecond(config.get().mountSpeed())));
     }
 }

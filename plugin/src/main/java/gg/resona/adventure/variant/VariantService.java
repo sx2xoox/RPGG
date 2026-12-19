@@ -205,8 +205,11 @@ public final class VariantService implements VariantHook {
         }
     }
 
-    /** A custom mob died with credit: logs variants (account) and rares (character) for every eligible fighter. */
-    public void onKill(MobView victim, Contributions contributions, Player killer) {
+    /**
+     * A custom mob died with credit: logs variants (account) and rares (character) for every eligible fighter, plus
+     * {@code extra} (the event's eligible players and nearby party members, so support play logs the kill too).
+     */
+    public void onKill(MobView victim, Contributions contributions, Player killer, Set<UUID> extra) {
         boolean variant = adv.variants.contains(victim.mobId());
         MobDef def = adv.mobs().def(victim.mobId()).orElse(null);
         boolean rare = def != null && def.tags().contains("rare");
@@ -214,6 +217,7 @@ public final class VariantService implements VariantHook {
         if (!variant && !rare) return;
         Set<UUID> who = new HashSet<>(contributions.eligible(0.10));
         if (killer != null) who.add(killer.getUniqueId());
+        if (extra != null) who.addAll(extra);
         for (UUID id : who) {
             Player p = Bukkit.getPlayer(id);
             PlayerSession s = adv.session(p);

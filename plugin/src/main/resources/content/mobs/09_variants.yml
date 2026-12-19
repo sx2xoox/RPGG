@@ -586,7 +586,7 @@ zealot_flagellant:
     main_hand: {material: iron_axe, model: mob/flagellant_scourge}
     head: {material: paper, model: mob_body/zealot_hood}
   body:
-    hide_base: false
+    hide_base: true
     plate_lift: 0.25
     parts:
       - {model: mob_body/flagellant_robe, at: [0, 0.46875, 0], scale: 0.9375}

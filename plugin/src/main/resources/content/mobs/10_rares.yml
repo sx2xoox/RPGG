@@ -245,7 +245,7 @@ rare_bell_thief:
     main_hand: {material: iron_axe, model: mob/hush_axe}
     head: {material: paper, model: mob_body/bell_thief_hood}
   body:
-    hide_base: false
+    hide_base: true
     plate_lift: 0.15
     parts:
       - {model: mob_body/bell_thief_cloak, at: [0, 0.46875, 0], scale: 0.9375}

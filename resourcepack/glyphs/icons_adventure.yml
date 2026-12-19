@@ -1,0 +1,12 @@
+# Inline rune icons for the pressure-plate clue legend (font resona:icons_adventure, adventure puzzles §4.4).
+# 8 px icons on the text baseline like icon.currency.*: ascent 7, height 8. Sprites: sprites/icon/rune/.
+# A separate font keeps the code points of the shared icons font unchanged.
+font: icons_adventure
+defaults: {ascent: 7}
+glyphs:
+  icon.rune.1: {sprite: icon/rune/1}   # 물결
+  icon.rune.2: {sprite: icon/rune/2}   # 바퀴
+  icon.rune.3: {sprite: icon/rune/3}   # 이삭
+  icon.rune.4: {sprite: icon/rune/4}   # 종
+  icon.rune.5: {sprite: icon/rune/5}   # 눈송이
+  icon.rune.6: {sprite: icon/rune/6}   # 별

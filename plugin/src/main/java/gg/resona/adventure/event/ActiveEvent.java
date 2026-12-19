@@ -53,7 +53,7 @@ public abstract class ActiveEvent {
     public final int level;
     protected final Location center;
     public final long startedAt;
-    public final long endsAt;
+    protected long endsAt;
     protected final Contribution contribution = new Contribution();
     protected final List<Entity> displays = new ArrayList<>();
     protected final Set<UUID> mobs = new LinkedHashSet<>();
@@ -64,6 +64,15 @@ public abstract class ActiveEvent {
     /** Total max health of the mobs spawned so far (average for score scaling). */
     private double mobHealthSum;
     private int mobCount;
+    /** The zone's twist (storm, chill, hazard, boon), or null. */
+    protected final Twist twist;
+    private boolean twistOpen;
+    /** Outcome of the players' choices (§2.6): scales XP and gold, extra loot rolls, treasure map chance. */
+    protected double rewardScale = 1;
+    protected int bonusRolls;
+    protected double mapScale = 1;
+    /** Last buff credit per (source, target) pair, so a buff spam does not farm credit. */
+    private final Map<String, Long> lastBuff = new HashMap<>();
 
     protected ActiveEvent(Adv adv, EventDirector director, WorldEventDef def, Location center, String zone, long now) {
         this.adv = adv;
@@ -77,6 +86,7 @@ public abstract class ActiveEvent {
         this.startedAt = now;
         this.endsAt = now + def.duration() * 1000L;
         this.lastPlayerNear = now;
+        this.twist = Twist.of(this, def.twist());
     }
 
     // ------------------------------------------------------------------ lifecycle
@@ -118,6 +128,47 @@ public abstract class ActiveEvent {
         return adv.zones().zone(zone).map(z -> adv.zones().displayName(z)).orElse(Component.text(zone));
     }
 
+    public long endsAt() {
+        return endsAt;
+    }
+
+    /** What storms shelter around and hazards gather at: the crystal, the tear, the cart. */
+    public Location heart() {
+        return center.clone();
+    }
+
+    /** Whether the twist runs now (shard falls start theirs at the impact). */
+    protected boolean twistLive() {
+        return true;
+    }
+
+    /** Once a second after {@link #tick}: opens and runs the twist. */
+    void twistTick(long now) {
+        if (twist == null || done || !twistLive()) return;
+        if (!twistOpen) {
+            twistOpen = true;
+            twist.open(now);
+            say(cfg().announceRadius() * 0.5, "adventure.twist." + def.twist().type().id() + "." + def.twist().kind() + ".intro");
+        }
+        twist.tick(now);
+    }
+
+    void twistFastTick(long now) {
+        if (twist != null && twistOpen && !done) twist.fastTick(now);
+    }
+
+    /** Journal line: the event's own state, then what the twist is doing. */
+    public Component statusLine() {
+        Component s = status();
+        Component tw = twist == null || !twistOpen ? null : twist.status();
+        return tw == null ? s : s.append(Component.text(" · ")).append(tw);
+    }
+
+    /** Time ran out. Most events fail; a shard fall whose shards are all in keeps its success. */
+    protected void onTimeout() {
+        finish(false, "adventure.event.end.timeout." + def.type().id());
+    }
+
     public long secondsLeft(long now) {
         return Math.max(0, (endsAt - now) / 1000);
     }
@@ -129,6 +180,40 @@ public abstract class ActiveEvent {
 
     public void onMobDamaged(Player attacker, double amount, long now) {
         contribution.add(attacker.getUniqueId(), amount, now);
+    }
+
+    /** A player took a hit from one of this event's monsters (tanks and taunts earn credit for it). */
+    public void onHitTaken(Player victim, double taken, long now) {
+        contribution.addSupport(victim.getUniqueId(), RewardMath.tankScore(taken), now);
+    }
+
+    /**
+     * A player healed or shielded someone fighting here ({@code amount} health restored or damage absorbed), or put a
+     * beneficial effect on them ({@code amount} 0). Counts only for allies who are part of the fight: they scored
+     * already, or stand within the event's range.
+     */
+    public void onSupport(Player source, Player target, double amount, boolean buff, long now) {
+        if (!contribution.has(target.getUniqueId()) && !near(target, 48)) return;
+        if (buff) {
+            String k = source.getUniqueId() + ">" + target.getUniqueId();
+            Long last = lastBuff.get(k);
+            if (last != null && now - last < RewardMath.BUFF_GAP_MS) return;
+            lastBuff.put(k, now);
+            contribution.addSupport(source.getUniqueId(), RewardMath.buffScore(avgMobHealth()), now);
+        } else {
+            contribution.addSupport(source.getUniqueId(), RewardMath.healScore(amount), now);
+        }
+    }
+
+    /** Whether {@code p} is within {@code radius} of the event (its moving marker for caravans and rare monsters). */
+    public boolean near(Player p, double radius) {
+        Location at = markerLocation();
+        return p.getWorld() == at.getWorld() && p.getLocation().distanceSquared(at) <= radius * radius;
+    }
+
+    /** Players eligible for credit right now (rare-monster kill credit uses it). */
+    public List<UUID> eligibleNow(long now) {
+        return contribution.eligible(cfg().minShare(), now, cfg().recentSeconds() * 1000L);
     }
 
     public void onMobGone(UUID mob, boolean killed, long now) {
@@ -169,6 +254,19 @@ public abstract class ActiveEvent {
         Block feet = top.getRelative(0, 1, 0), head = top.getRelative(0, 2, 0);
         if (feet.isLiquid() || head.isLiquid() || feet.getType().isSolid() || head.getType().isSolid()) return null;
         return new Location(w, bx + 0.5, top.getY() + 1, bz + 0.5);
+    }
+
+    /**
+     * Spawns up to {@code desired} monsters from {@code pool} at {@code where} under the event's monster cap. When the
+     * cap cuts the wave short (a crowd), the monsters that do spawn carry the missing health (RewardMath.wave).
+     */
+    protected int spawnWave(List<String> pool, int desired, java.util.function.Supplier<Location> where, int mobLevel) {
+        RewardMath.Wave w = RewardMath.wave(desired, cfg().maxMobs() - pruneMobs());
+        int n = 0;
+        for (int i = 0; i < w.count(); i++) {
+            if (spawnMob(EventDirector.pick(pool), where.get(), mobLevel, w.hpScale()) != null) n++;
+        }
+        return n;
     }
 
     /** A free ground spot {@code rMin..rMax} blocks from {@code around}, or null after a few tries. */
@@ -306,12 +404,14 @@ public abstract class ActiveEvent {
             boolean ok = eligible.contains(id);
             double share = contribution.share(id);
             if (!ok) {
-                Messages.send(p, "adventure.event.reward.too_little", Text.ph("event", title()));
+                Messages.send(p, "adventure.event.reward.too_little", Text.ph("event", title()),
+                        Text.ph("share", Math.round(share * 100)), Text.ph("min", Math.round(cfg().minShare() * 100)));
                 continue;
             }
             double f = RewardMath.factor(share);
             boolean first = success && d.bonusDay.getOrDefault(type, -1L) != day;
-            long xp = RewardMath.xp(level, s.level(), def.rewards().xp(), f, first, success, cfg().failXpShare());
+            long xp = Math.round(RewardMath.xp(level, s.level(), def.rewards().xp(), f, first, success, cfg().failXpShare())
+                    * (success ? rewardScale : 1));
             long granted = adv.grantXp(s, xp);
             d.joined.merge(type, 1, Integer::sum);
             Map<String, String> ctx = new HashMap<>();
@@ -319,18 +419,23 @@ public abstract class ActiveEvent {
             ctx.put("zone", zone);
             ctx.put("result", success ? "success" : "fail");
             ctx.put("share", Integer.toString((int) Math.round(share * 100)));
+            ctx.put("support", Integer.toString((int) Math.round(100 * contribution.supportScore(id) / Math.max(1e-9, contribution.score(id)))));
             if (success) {
                 d.won.merge(type, 1, Integer::sum);
                 if (first) d.bonusDay.put(type, day);
-                long gold = RewardMath.gold(def.rewards().goldMin(), def.rewards().goldMax(), f, ThreadLocalRandom.current().nextDouble());
+                long gold = Math.round(RewardMath.gold(def.rewards().goldMin(), def.rewards().goldMax(), f,
+                        ThreadLocalRandom.current().nextDouble()) * rewardScale);
                 if (gold > 0) adv.wallet().deposit(s, Currency.GOLD, gold, "event:" + def.id());
-                Location drop = p.getLocation().distanceSquared(center) < 48 * 48 ? p.getLocation() : p.getLocation();
-                int rolls = def.rewards().loot() == null ? 0 : first ? 2 : 1;
+                Location drop = p.getLocation();
+                int rolls = def.rewards().loot() == null ? 0 : (first ? 2 : 1) + bonusRolls;
                 for (int i = 0; i < rolls; i++) adv.items().rollAndDrop(def.rewards().loot(), p, drop, level);
-                if (ThreadLocalRandom.current().nextDouble() < def.rewards().mapChance() * f) director.treasureMap(p, zone);
+                if (ThreadLocalRandom.current().nextDouble() < def.rewards().mapChance() * f * mapScale) director.treasureMap(p, zone);
+                long supportPct = Math.round(100 * contribution.supportScore(id) / Math.max(1e-9, contribution.score(id)));
                 Messages.send(p, first ? "adventure.event.reward.success_first" : "adventure.event.reward.success",
                         Text.ph("event", title()), Text.ph("xp", granted), Text.ph("coins", gold),
-                        Text.ph("share", Math.round(share * 100)));
+                        Text.ph("share", Math.round(share * 100)),
+                        Text.ph("support", supportPct >= 10 ? Messages.get("adventure.event.reward.support", Text.ph("pct", supportPct))
+                                : Component.empty()));
             } else {
                 Messages.send(p, "adventure.event.reward.failed", Text.ph("event", title()), Text.ph("xp", granted));
             }

@@ -99,7 +99,7 @@ class CosmeticParsersTest {
     }
 
     @Test
-    void parsesAMountAndClampsNothingSilently() throws Exception {
+    void parsesAMountAndRefusesPerMountSpeed() throws Exception {
         ContentIssues issues = new ContentIssues();
         MountDef m = parse(new MountParser(), """
                 x:
@@ -109,8 +109,6 @@ class CosmeticParsersTest {
                   item: mount_x
                   model: mount/x
                   stride: [mount/x_a, mount/x_b]
-                  speed: 0.28
-                  jump: 0.7
                   scale: 1.1
                   seat: 1.0
                   sources:
@@ -118,10 +116,11 @@ class CosmeticParsersTest {
                     - {type: season, season: s1_first_frost, tier: 18}
                 """, issues);
         assertEquals(List.of(), messages(issues));
-        assertEquals(0.28, m.speed(), 1e-9);
+        assertEquals(1.1, m.scale(), 1e-9);
         assertEquals(6, m.sources().get(0).number());
-        assertEquals(0.28 * 42.16, MountDef.blocksPerSecond(m.speed()), 1e-9);
+        assertEquals(0.26 * 42.16, MountDef.blocksPerSecond(0.26), 1e-9);
 
+        // speed and jump are shared by every mount (GDD 0: one fastest mount would be the only right answer)
         ContentIssues bad = new ContentIssues();
         parse(new MountParser(), """
                 x:
@@ -131,10 +130,12 @@ class CosmeticParsersTest {
                   item: mount_x
                   model: mount/x
                   stride: [mount/x_a, mount/x_b]
-                  speed: 0.5
+                  speed: 0.3
+                  jump: 0.9
                   sources: [{type: starter}]
                 """, bad);
-        assertTrue(messages(bad).stream().anyMatch(s -> s.startsWith("speed must be")), messages(bad).toString());
+        assertTrue(messages(bad).stream().anyMatch(s -> s.startsWith("speed is shared")), messages(bad).toString());
+        assertTrue(messages(bad).stream().anyMatch(s -> s.startsWith("jump is shared")), messages(bad).toString());
     }
 
     @Test

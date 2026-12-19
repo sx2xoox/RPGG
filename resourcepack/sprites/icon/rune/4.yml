@@ -1,0 +1,15 @@
+# icon.rune.4 - 8x8 inline rune "종" for the pressure-plate clue legend (adventure puzzles,
+# diversity_world.md §4.4). Same picture as the floor plate adventure/rune_plate_4; cyan on an ink.1 outline.
+keys:
+  o: ink.1
+  c: cyan.5
+  C: cyan.6
+pixels: |
+  ..oooo..
+  .ooCCoo.
+  .oCccCo.
+  .occcco.
+  ooccccoo
+  oCccccCo
+  oooccooo
+  ..oooo..

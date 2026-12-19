@@ -170,6 +170,10 @@ public final class StatusEffectEngine {
             result = ApplyResult.REFRESHED;
         }
         if (def.mechanic().affectsAttributes()) h.attributesDirty = true;
+        if (!def.harmful() && def.mechanic() != StatusMechanic.SHIELD && source != null && source.isPlayer()) {
+            gg.resona.combat.event.RpgSupportEvent.fire(gg.resona.combat.event.RpgSupportEvent.Kind.BUFF, source.uuid(),
+                    target.getUniqueId(), 0, def.id());
+        }
         ActiveEffect active = h.effects.get(def.id());
         if (def.convertAt() > 0 && active != null && active.stacks() >= def.convertAt() && def.convertInto() != null) {
             remove(target, def.id());
@@ -366,6 +370,10 @@ public final class StatusEffectEngine {
             double take = Math.min(a.potency(), left);
             a.potency(a.potency() - take);
             left -= take;
+            if (take > 0 && a.source() != null && a.source().isPlayer()) {
+                gg.resona.combat.event.RpgSupportEvent.fire(gg.resona.combat.event.RpgSupportEvent.Kind.SHIELD,
+                        a.source().uuid(), e.getUniqueId(), take, a.def().id());
+            }
             if (a.potency() <= 0) it.remove();
         }
         dropIfEmpty(h);

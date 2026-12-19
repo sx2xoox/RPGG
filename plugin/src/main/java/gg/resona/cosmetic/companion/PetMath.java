@@ -44,9 +44,21 @@ public final class PetMath {
         return (float) Math.toDegrees(Math.atan2(-dx, dz));
     }
 
-    /** Hover height offset: a slow bob of ±{@code amp} blocks. */
-    public static double bob(long tick, double amp) {
-        return Math.sin(tick / 9.0) * amp;
+    /** Hover pets bob ±this many blocks around their hover height (display transform, client-interpolated). */
+    public static final double BOB_AMPLITUDE = 0.12;
+    /** Ticks from the top of a bob to the bottom (a full bob is twice this, about 2.8 s). */
+    public static final int BOB_HALF_TICKS = 28;
+
+    /**
+     * Whether a pet's entity needs a teleport this follow tick: it moved, its height changed (owner climbed, ground
+     * changed) or it turned. Bobbing and breathing are transforms and never count, so a pet beside a still owner sends
+     * no movement packets.
+     */
+    public static boolean needsTeleport(double movedDist, double dy, float dYaw) {
+        float turn = dYaw % 360;
+        if (turn >= 180) turn -= 360;
+        if (turn < -180) turn += 360;
+        return movedDist > 0.02 || Math.abs(dy) > 0.01 || Math.abs(turn) > 2;
     }
 
     /** Hop arc while moving: 0 at both ends of a hop of {@code period} ticks, {@code height} at the top. */

@@ -40,7 +40,7 @@ public final class StagStatue implements SitePlanner {
 
     public static final String SITE = "stag_rock";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 3;
+    public static final int VERSION = 4;
 
     /** Body heading (WORLD.md degrees, 0 = east). */
     static final double BODY_YAW = 0;
@@ -140,6 +140,7 @@ public final class StagStatue implements SitePlanner {
         hangers(plan, vox, f, antlers, salt);
         bellyChains(plan, vox, f, salt);
         flora(plan, vox, s, g, salt);
+        dressSpur(plan, vox, g, cx, cz, salt);
         lights(plan, vox, f, g);
 
         anchors(plan, f, g, cx, cz);
@@ -392,6 +393,46 @@ public final class StagStatue implements SitePlanner {
     private static int[] cell(Frame f, double u, double v, double w) {
         double[] p = f.world(u, v, w);
         return new int[]{(int) Math.floor(p[0]), (int) Math.floor(p[1]), (int) Math.floor(p[2])};
+    }
+
+    /**
+     * The spur the terrain raises under the rock is bare stone on every flank (the plateau marks the whole ramp as
+     * rock), which read in the client as a grey stepped cone round the statue. Soil it over: turf, moss, coarse dirt and
+     * podzol in drifts on the gentle steps, moss and mossy cobble on the steeper ones, with stone left showing as
+     * outcrops (steep steps and one patch in four), then grass, ferns, moss carpet and leaf litter on top.
+     */
+    static void dressSpur(BlockPlan plan, Voxelizer.Result vox, Ground g, int cx, int cz, long salt) {
+        int r = 34;
+        for (int x = cx - r; x <= cx + r; x++) {
+            for (int z = cz - r; z <= cz + r; z++) {
+                double d = Math.hypot(x - cx, z - cz);
+                if (d > r) continue;
+                Ground.Col c = g.col(x, z);
+                if (c.rock() < 0.5 || c.onRoad() || c.wet()) continue;
+                int top = c.top();
+                if (plan.get(x, top, z) != null || !free(plan, vox, x, top + 1, z)) continue;
+                int slope = 0;
+                for (int[] n : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) slope = Math.max(slope, Math.abs(top - g.top(x + n[0], z + n[1])));
+                double crop = Rand.patch(salt + 300, x, z, 5.0);
+                if (slope >= 3 || crop > 0.42 || d > r - 3 && Rand.u(salt + 305, x, z) < (d - r + 3) / 3) continue;   // outcrop
+                double kind = Rand.patch(salt + 301, x, z, 3.5), u = Rand.u(salt + 302, x, z);
+                String soil;
+                if (slope == 2) soil = kind > 0.1 ? "MOSSY_COBBLESTONE" : "MOSS_BLOCK";
+                else if (kind < -0.25) soil = u < 0.6 ? "COARSE_DIRT" : "PODZOL";
+                else if (kind < 0.25) soil = u < 0.12 ? "ROOTED_DIRT" : "GRASS_BLOCK";
+                else soil = u < 0.75 ? "MOSS_BLOCK" : "GRASS_BLOCK";
+                plan.set(x, top, z, BlockSpec.of(soil));
+                double p = Rand.u(salt + 303, x, top, z);
+                String plant = null;
+                if (soil.equals("GRASS_BLOCK")) plant = p < 0.22 ? "SHORT_GRASS" : p < 0.29 ? "FERN" : p < 0.32 ? "POPPY" : null;
+                else if (soil.equals("MOSS_BLOCK")) plant = p < 0.2 ? "MOSS_CARPET" : p < 0.26 ? "FERN" : null;
+                else if (soil.equals("PODZOL") || soil.equals("COARSE_DIRT")) plant = p < 0.12 ? "FERN" : null;
+                if (plant != null) plan.set(x, top + 1, z, BlockSpec.of(plant));
+                else if (p > 0.9 && !soil.equals("MOSSY_COBBLESTONE")) {
+                    plan.set(x, top + 1, z, BlockSpec.of("LEAF_LITTER", "facing=" + (p > 0.95 ? "east" : "north") + ",segment_amount=" + (1 + (int) (p * 40) % 4)));
+                }
+            }
+        }
     }
 
     private static boolean free(BlockPlan plan, Voxelizer.Result vox, int x, int y, int z) {

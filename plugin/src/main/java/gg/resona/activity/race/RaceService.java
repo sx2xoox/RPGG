@@ -17,7 +17,6 @@ import gg.resona.progression.title.TitleService;
 import gg.resona.zone.ZoneService;
 import gg.resona.zone.model.PoiDef;
 import gg.resona.zone.model.ZoneDef;
-import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -39,7 +38,8 @@ import java.util.UUID;
 
 /**
  * Checkpoint races (docs/modules/diversity_activities.md §6). Start arches stand while someone is near; a run shows
- * the runner the next two rings only, times with a boss bar and disqualifies teleports, flight and speeds over the cap.
+ * the runner the next two rings only, times with a live notification (merge key {@link #LIVE}: the glyph HUD fills the
+ * boss-bar area, so an extra bar is cut off at common GUI scales) and disqualifies teleports, flight and speeds over the cap.
  * Runs that used skills are kept apart as open-class times.
  */
 public final class RaceService {
@@ -48,6 +48,8 @@ public final class RaceService {
     static final int[] MEDAL_SEALS = {5, 3, 2};
     public static final String ALL_GOLD_TITLE = "act_race_all_gold";
     private static final int COUNTDOWN_MS = 3000;
+    /** Merge key of the live race notification (status, splits). */
+    static final String LIVE = "act:race-live";
 
     static final class Arch {
         final List<Entity> parts = new ArrayList<>();
@@ -62,7 +64,8 @@ public final class RaceService {
         final RaceDef def;
         final World world;
         final List<double[]> course;
-        final BossBar bar = BossBar.bossBar(Component.empty(), 0f, BossBar.Color.YELLOW, BossBar.Overlay.PROGRESS);
+        /** Next refresh of the live status notification (the HUD's top lines leave no room for an extra boss bar). */
+        long liveAt;
         final long countdownEnd;
         long startAt;
         int next;
@@ -287,12 +290,11 @@ public final class RaceService {
         long now = act.now();
         Run run = new Run(p, d, w, course(d), now);
         runs.put(p.getUniqueId(), run);
-        p.showBossBar(run.bar);
-        run.bar.name(Messages.get("activity.race.bar_ready", Text.ph("name", Text.mm(d.name()))));
+        act.toast(p, Toast.Kind.INFO, Messages.get("activity.race.bar_ready", Text.ph("name", Text.mm(d.name()))), LIVE, 4000);
         return true;
     }
 
-    /** Every 2 ticks: countdown, ring passes, bar. */
+    /** Every 2 ticks: countdown, ring passes, live status. */
     public void tickFast() {
         long now = act.now();
         for (Run run : List.copyOf(runs.values())) {
@@ -332,14 +334,17 @@ public final class RaceService {
                 }
                 p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BELL, Sound.Source.PLAYER, 0.8f,
                         1.0f + 0.6f * run.next / run.course.size()));
-                p.sendActionBar(Messages.get("activity.race.split", Text.ph("n", run.next), Text.ph("total", run.course.size()),
-                        Text.ph("time", RaceCheck.format(now - run.startAt))));
+                act.toast(p, Toast.Kind.INFO, Messages.get("activity.race.split", Text.ph("n", run.next), Text.ph("total", run.course.size()),
+                        Text.ph("time", RaceCheck.format(now - run.startAt))), LIVE, 1600);
+                run.liveAt = now + 1200;
             }
             rings(run);
-            run.bar.name(Messages.get("activity.race.bar", Text.ph("name", Text.mm(run.def.name())),
-                    Text.ph("time", RaceCheck.format(now - run.startAt)), Text.ph("n", run.next), Text.ph("total", run.course.size()),
-                    Text.ph("open", run.open ? Messages.get("activity.race.open_tag") : Component.empty())));
-            run.bar.progress((float) Math.clamp(run.next / (double) run.course.size(), 0, 1));
+            if (now >= run.liveAt) {
+                run.liveAt = now + 500;
+                act.toast(p, Toast.Kind.INFO, Messages.get("activity.race.bar", Text.ph("name", Text.mm(run.def.name())),
+                        Text.ph("time", RaceCheck.format(now - run.startAt)), Text.ph("n", run.next), Text.ph("total", run.course.size()),
+                        Text.ph("open", run.open ? Messages.get("activity.race.open_tag") : Component.empty())), LIVE, 1600);
+            }
         }
     }
 
@@ -420,7 +425,6 @@ public final class RaceService {
 
     private void end(Run run) {
         runs.remove(run.p.getUniqueId());
-        run.p.hideBossBar(run.bar);
         Fx.remove(run.ring1);
         Fx.remove(run.ring2);
     }
@@ -505,11 +509,6 @@ public final class RaceService {
         }
         TitleService t = act.find(TitleService.class).orElse(null);
         if (t != null && t.def(ALL_GOLD_TITLE) != null && !t.owns(s, ALL_GOLD_TITLE)) t.grant(s, ALL_GOLD_TITLE);
-    }
-
-    public void reshow(Player p) {
-        Run run = runs.get(p.getUniqueId());
-        if (run != null) p.showBossBar(run.bar);
     }
 
     public void stopAll() {

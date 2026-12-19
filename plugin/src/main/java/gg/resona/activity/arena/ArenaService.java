@@ -48,6 +48,9 @@ import java.util.UUID;
  */
 public final class ArenaService {
 
+    /** Merge key of the live match notification (phase and time left). */
+    static final String LIVE = "act:arena-live";
+
     public enum Mode {
         DUEL("1v1", 1), PAIRS("2v2", 2);
 
@@ -96,6 +99,9 @@ public final class ArenaService {
         final Set<UUID> pendingDown = new HashSet<>();
         final BossBar bar = BossBar.bossBar(Component.empty(), 1f, BossBar.Color.RED, BossBar.Overlay.NOTCHED_10);
         State state = State.PREP;
+        /** Last second and state sent as the live notification (the bar can be cut off by the glyph HUD). */
+        long liveSec = -1;
+        State liveState;
         long stateEnd;
         long fightStart;
 
@@ -492,8 +498,18 @@ public final class ArenaService {
             case FIGHT -> "activity.arena.bar_fight";
             case RESULT -> "activity.arena.bar_result";
         };
-        m.bar.name(Messages.get(key, Text.ph("mode", Messages.get("activity.arena.mode." + m.mode.id)),
-                Text.ph("time", gg.resona.core.util.Formats.duration(left / 1000))));
+        Component line = Messages.get(key, Text.ph("mode", Messages.get("activity.arena.mode." + m.mode.id)),
+                Text.ph("time", gg.resona.core.util.Formats.duration(left / 1000)));
+        m.bar.name(line);
+        // the same line as a notification: the glyph HUD fills the boss-bar area, so the bar is cut off at common GUI scales
+        if (left / 1000 != m.liveSec || m.state != m.liveState) {
+            m.liveSec = left / 1000;
+            m.liveState = m.state;
+            for (UUID u : m.all()) {
+                Player p = Bukkit.getPlayer(u);
+                if (p != null) act.toast(p, Toast.Kind.INFO, line, LIVE, 1600);
+            }
+        }
         long span = switch (m.state) {
             case PREP -> act.config.prepSeconds() * 1000L;
             case FIGHT -> act.config.matchSeconds() * 1000L;

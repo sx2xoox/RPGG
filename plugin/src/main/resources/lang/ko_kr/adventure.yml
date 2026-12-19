@@ -44,6 +44,8 @@ adventure:
       rare_monster: "체력 <hp>%"
       rare_monster_gone: "자취를 감췄다"
       merchant: "<minutes>분쯤 더 머문다"
+      shard_fall_hum: "가운데 수정이 운다 · 깨울지 정할 때"
+      shard_fall_guardian: "수정 수호자와 싸우는 중"
     end:
       success:
         shard_fall: "<prefix><c:success>떨어진 공명편을 모두 거뒀다.</c:success> <c:muted><event></c:muted>"
@@ -60,10 +62,12 @@ adventure:
         wandering_merchant: "<prefix><c:muted>떠돌이 상인이 짐을 꾸려 떠났다.</c:muted>"
       forced: "<prefix><c:muted>관리자가 이벤트를 끝냈다. <event></c:muted>"
     reward:
-      success: "<prefix><c:text><event></c:text> <c:dim>·</c:dim> <c:xp>+<xp> XP</c:xp> <c:gold>+<coins> 골드</c:gold> <c:dim>(기여 <share>%)</c:dim>"
-      success_first: "<prefix><c:text><event></c:text> <c:accent>오늘 첫 성공</c:accent> <c:dim>·</c:dim> <c:xp>+<xp> XP</c:xp> <c:gold>+<coins> 골드</c:gold> <c:dim>(기여 <share>%)</c:dim>"
+      success: "<prefix><c:text><event></c:text> <c:dim>·</c:dim> <c:xp>+<xp> XP</c:xp> <c:gold>+<coins> 골드</c:gold> <c:dim>(기여 <share>%<support>)</c:dim>"
+      success_first: "<prefix><c:text><event></c:text> <c:accent>오늘 첫 성공</c:accent> <c:dim>·</c:dim> <c:xp>+<xp> XP</c:xp> <c:gold>+<coins> 골드</c:gold> <c:dim>(기여 <share>%<support>)</c:dim>"
+      # 기여 가운데 치유·보호막·강화·몸으로 받아낸 몫(10% 이상일 때만 붙는다)
+      support: " · 지원 <pct>%"
       failed: "<prefix><c:muted><event> · 실패</c:muted> <c:xp>+<xp> XP</c:xp>"
-      too_little: "<prefix><c:muted><event> · 기여가 너무 적어 보상 없음</c:muted>"
+      too_little: "<prefix><c:muted><event> · 기여 <share>% · 보상은 <min>%부터</c:muted>"
     shard_fall:
       warning: "<prefix><c:warning>하늘 한쪽이 하얗게 갈라진다.</c:warning> <c:muted>뭔가 떨어진다.</c:muted>"
       landed: "공명편이 떨어졌다 <c:dim>· 파편을 붙잡고 있으면 캔다</c:dim>"
@@ -71,19 +75,97 @@ adventure:
       harvested: "<c:accent>공명편 +<shards></c:accent> <c:dim>· 파편 <done> / <total></c:dim>"
       taken: "<c:muted>다른 사람이 캐고 있는 파편</c:muted>"
       wave: "<prefix><c:warning>파편 냄새를 맡고 몬스터가 몰려온다.</c:warning> <c:dim>(<wave>번째)</c:dim>"
+      brace: "<prefix><c:warning>하얀 원 안에서 벗어나라.</c:warning> <c:muted>곧 떨어진다.</c:muted>"
+      hum: "<prefix><c:text>마지막 파편을 거두자 가운데 수정이 낮게 운다.</c:text> <c:muted><seconds>초 안에 수정을 붙잡고 있으면 깨어난다. 수호자가 나오지만 쓰러뜨리면 상자가 하나 더 나온다. 그냥 두면 여기서 끝난다.</c:muted>"
+      hum_toast: "수정이 운다 <c:dim>· 깨울지 정하기</c:dim>"
+      burst: "수정 깨우는 중"
+      guardian: "수정 수호자 <name> <c:dim>· 쓰러뜨리면 상자 하나 더</c:dim>"
+      guardian_down: "<prefix><c:success>수호자가 부서졌다. 수정 속에 갇혀 있던 것이 쏟아진다.</c:success> <c:muted><event></c:muted>"
+      guardian_escaped: "<prefix><c:muted>수호자가 수정 속으로 돌아갔다. 보상이 조금 줄었다. <event></c:muted>"
     invasion:
       wave: "<prefix><c:warning>균열에서 또 쏟아진다.</c:warning> <c:dim><wave> / <total></c:dim>"
       lieutenant: "불협 부관 <name> <c:dim>· 마지막 물결</c:dim>"
+      seal_hint: "<prefix><c:text>균열 가장자리가 흔들린다.</c:text> <c:muted>균열을 붙잡고 있으면 지금 닫을 수 있다. 남은 물결은 오지 않고 보상은 <pct>%가 된다.</c:muted>"
+      seal_too_late: "<c:muted>부관이 나온 뒤에는 균열을 닫을 수 없다</c:muted>"
+      seal_not_yet: "<c:muted>균열이 아직 다 열리지 않았다</c:muted>"
+      sealing: "균열 닫는 중"
+      sealed: "<prefix><c:success>균열을 억지로 닫았다.</c:success> <c:muted>쏟아질 것들은 그 너머에 남았다. <event></c:muted>"
     caravan:
       start: "<prefix><c:text><master> 상단이 출발한다.</c:text> <c:muted>수레 옆을 지키면 기여로 친다.</c:muted>"
       plate: "<c:text><master> 상단</c:text>  <bar><halted>"
       halted: " <c:warning>· 멈춤</c:warning>"
       ambush: "매복이다 <c:dim>· 수레를 지켜라</c:dim>"
+      plate_name: "<master> 상단"
+      # 이름판 너비를 정하는 가장 긴 둘째 줄
+      plate_widest: "수레 100% · 바퀴 빠짐"
+      plate_cart: "수레 <hp>%"
+      plate_fork: " · 갈림길"
+      plate_broken: " · 바퀴 빠짐"
+      plate_halted: " · 멈춤"
+      fork: "<prefix><c:secondary><master></c:secondary><c:dim>:</c:dim> <c:text>「여기서 길이 갈려. 고개를 넘으면 반나절 아끼는데, 거기 패거리가 살아. 큰길은 돌아가도 조용하고.」</c:text> <c:muted>상단 주인을 오른쪽 클릭해 고르기 · <seconds>초</c:muted>"
+      fork_toast: "갈림길 <c:dim>· 상단 주인에게 길 고르기</c:dim>"
+      voted_short: "<prefix><c:muted>고갯길에 한 표를 던졌다.</c:muted>"
+      voted_road: "<prefix><c:muted>큰길에 한 표를 던졌다.</c:muted>"
+      chose_short: "<prefix><c:text><master> 상단이 고갯길로 꺾는다.</c:text> <c:muted>(고갯길 <yes> · 큰길 <no>) 빨리 가지만 매복이 한 번 더 있고 보상이 늘어난다.</c:muted>"
+      chose_road: "<prefix><c:text><master> 상단이 큰길을 따라간다.</c:text> <c:muted>(고갯길 <yes> · 큰길 <no>) 느리지만 매복이 한 번 줄어든다.</c:muted>"
+      vote_title: "갈림길"
+      vote_body: "고갯길은 빠르고 보상이 크지만 매복이 한 번 더 있다. 큰길은 느리고 매복이 한 번 적다."
+      vote_note: "표가 많은 쪽으로 간다 · 남은 시간 <seconds>초"
+      vote_short: "고갯길"
+      vote_road: "큰길"
+      talk: "<c:secondary><master></c:secondary><c:dim>:</c:dim> <c:text>「수레만 지켜 줘. 길은 내가 알아.」</c:text>"
     merchant:
       plate: "<c:text><name></c:text><newline><c:muted>떠돌이 상인</c:muted>"
+      role: "떠돌이 상인"
       says: "<c:secondary><name></c:secondary><c:dim>:</c:dim> <c:text><line></c:text>"
       leaving_soon: "<prefix><c:muted><name>이(가) 짐을 챙기기 시작했다. 곧 떠난다.</c:muted>"
       left: "<prefix><c:muted><name>이(가) 떠나서 가게가 닫혔다.</c:muted>"
+
+  # ---------------------------------------------------------------- 지역 변수(이벤트마다 붙는 날씨·위험·축복)
+  twist:
+    storm:
+      sand:
+        intro: "<prefix><c:warning>지평선이 누렇게 흐려진다.</c:warning> <c:muted>모래바람이 몇 번 지나간다. 가운데 가까이 붙어 있으면 덜 맞는다.</c:muted>"
+        warn: "모래바람이 온다 <c:dim>· 가운데로 붙기</c:dim>"
+        exposed: "<c:warning>모래에 눈이 따갑다</c:warning> <c:dim>· 약화 · 가운데로 가면 피한다</c:dim>"
+        status: "모래바람"
+        status_warn: "모래바람이 다가오는 중"
+      wind:
+        intro: "<prefix><c:warning>종루 사이로 바람이 세게 분다.</c:warning> <c:muted>돌풍이 불면 몸이 밀린다. 가운데는 바람이 덜하다.</c:muted>"
+        warn: "돌풍이 온다 <c:dim>· 가운데로 붙기</c:dim>"
+        exposed: "<c:warning>바람에 밀린다</c:warning> <c:dim>· 가운데로 가면 덜하다</c:dim>"
+        status: "돌풍"
+        status_warn: "돌풍이 다가오는 중"
+    chill:
+      frost:
+        intro: "<prefix><c:text>공기가 얼어붙었다.</c:text> <c:muted>둘레에 화로가 놓였다. 불에서 오래 떨어져 있으면 몸이 언다.</c:muted>"
+        cold: "<c:warning>손끝이 굳는다</c:warning> <c:dim>· 화로나 가운데로</c:dim>"
+        bite: "<c:error>몸이 얼어붙는다</c:error> <c:dim>· 냉기가 쌓이는 중</c:dim>"
+        status: "혹한 · 화로 곁에서 녹이기"
+    hazard:
+      gear:
+        intro: "<prefix><c:warning>머리 위에서 톱니가 삐걱거린다.</c:warning> <c:muted>바닥에 원이 생기면 그 자리를 비켜라. 몬스터도 맞는다.</c:muted>"
+        status: "떨어지는 톱니"
+      spore:
+        intro: "<prefix><c:warning>늪 바닥에서 포자 주머니가 부푼다.</c:warning> <c:muted>바닥에 원이 생기면 터지기 전에 비켜라. 몬스터도 맞는다.</c:muted>"
+        status: "터지는 포자"
+      stalactite:
+        intro: "<prefix><c:warning>천장에서 돌가루가 떨어진다.</c:warning> <c:muted>바닥에 원이 생기면 그 위로 종유석이 떨어진다. 몬스터도 맞는다.</c:muted>"
+        status: "떨어지는 종유석"
+      bell:
+        intro: "<prefix><c:warning>위쪽 종틀이 흔들린다.</c:warning> <c:muted>바닥에 원이 생기면 그 자리를 비켜라. 몬스터도 맞는다.</c:muted>"
+        status: "떨어지는 종 조각"
+    boon:
+      blossom:
+        intro: "<prefix><c:text>싸움터 둘레에 공명꽃이 핀다.</c:text> <c:muted>꽃을 밟으면 곁에 있는 사람 모두 기운을 얻는다.</c:muted>"
+        open: "공명꽃이 피었다 <c:dim>· 밟으면 곁의 사람 모두 재생 · 신속</c:dim>"
+        blessed: "공명꽃 기운 <c:dim>· 재생 · 신속</c:dim>"
+        status: "공명꽃이 핌"
+    breakdown:
+      axle:
+        broke: "바퀴가 빠졌다 <c:dim>· 수레를 붙잡고 있으면 고친다</c:dim>"
+        fixing: "바퀴 끼우는 중"
+        fixed: "<prefix><c:text><name>이(가) 바퀴를 끼웠다.</c:text> <c:muted>상단이 다시 움직인다.</c:muted>"
 
   # ---------------------------------------------------------------- 보물 지도
   treasure:
@@ -107,6 +189,8 @@ adventure:
       label: "땅 파는 중"
       nothing: "<c:muted>여기는 아니다. 지도의 표시와 땅 모양이 다르다.</c:muted>"
       claimed: "<prefix><c:error>누군가 이미 파 간 자리다. 베낀 지도였던 모양이다.</c:error> <c:muted>지도는 쓸모없어져 버렸다.</c:muted>"
+      spent: "<prefix><c:muted>이 지도의 상자는 이미 열었다. 다 쓴 지도는 버렸다.</c:muted>"
+      pending: "<c:muted>이미 파 둔 자리다 · 올라온 상자를 열거나, 다음 접속 때 상자가 가방으로 들어온다</c:muted>"
       error: "<c:error>땅을 파지 못했다. 잠시 뒤 다시 시도</c:error>"
       guardians: "흙 속에서 뭔가 깨어났다"
       chest: "<c:success>상자가 올라왔다</c:success> <c:dim>· 오른쪽 클릭으로 열기</c:dim>"
@@ -114,6 +198,8 @@ adventure:
       not_yours: "<c:muted>다른 사람이 파낸 상자</c:muted>"
     chain: "<prefix><c:text>상자 바닥에 쪽지가 깔려 있다.</c:text> <c:muted>「여기서 <dir>으로 <steps>걸음. 길은 없다.」</c:muted>"
     opened: "<prefix><c:text>보물 상자를 열었다</c:text> <c:dim>·</c:dim> <c:muted><map></c:muted>"
+    # 파 두고 못 연 상자(접속 종료·서버 종료·튕김)는 다음 접속 때 가방으로(넘치면 우편)
+    paid_late: "<prefix><c:text>지난번에 파 두고 못 연 상자를 챙겼다.</c:text> <c:dim>·</c:dim> <c:muted><map></c:muted>"
 
   # ---------------------------------------------------------------- 환경 퍼즐
   puzzle:
@@ -179,7 +265,7 @@ adventure:
       left: "<c:muted>남은 시간</c:muted> <c:text><time></c:text>"
       type: "<c:text><event></c:text>"
       record: "<c:muted>참가</c:muted> <c:text><joined></c:text> <c:dim>·</c:dim> <c:muted>성공</c:muted> <c:text><won></c:text>"
-      met: "<c:muted>만난 상인</c:muted> <c:text><met> / 4</c:text>"
+      met: "<c:muted>만난 상인</c:muted> <c:text><met> / <total></c:text>"
       about:
         shard_fall: "<c:muted>하늘이 하얗게 갈라지면 곧 공명편이 떨어진다.</c:muted><newline><c:muted>파편을 붙잡고 있으면 캐지고, 냄새를 맡은 몬스터가 몰려온다.</c:muted>"
         discord_invasion: "<c:muted>균열에서 몬스터가 물결처럼 쏟아진다.</c:muted><newline><c:muted>마지막 물결의 부관까지 쓰러뜨리면 균열이 닫힌다.</c:muted>"

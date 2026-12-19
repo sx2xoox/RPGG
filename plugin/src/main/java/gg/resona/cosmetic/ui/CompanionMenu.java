@@ -214,7 +214,6 @@ public final class CompanionMenu extends CosmeticMenu {
             boolean owned = svc.owns(s, Kind.MOUNT, d.id());
             if (!owned && d.hidden()) continue;
             List<Component> lore = common(s, d, owned);
-            lore.add(line("cosmetic.mount.speed", Text.ph("speed", mounts.speedText(d))));
             if (owned) {
                 lore.add(Component.empty());
                 lore.add(line(d.id().equals(fav) ? "cosmetic.mount.fav_hint" : "cosmetic.mount.ride_hint"));
@@ -229,6 +228,8 @@ public final class CompanionMenu extends CosmeticMenu {
         List<Component> cur = new ArrayList<>();
         if (favDef == null) cur.addAll(lines("cosmetic.mount.none_fav"));
         else cur.add(line("cosmetic.mount.fav_now", Text.ph("name", favDef.name())));
+        cur.add(Component.empty());
+        cur.addAll(lines("cosmetic.mount.speed", Text.ph("speed", mounts.speedText())));
         cur.add(Component.empty());
         cur.addAll(lines("cosmetic.mount.rules"));
         set(CURRENT, Button.display(icon(favDef == null ? "gui/cosmetic/mount_empty" : "cosmetic/mount/" + favDef.id(), Material.SADDLE,

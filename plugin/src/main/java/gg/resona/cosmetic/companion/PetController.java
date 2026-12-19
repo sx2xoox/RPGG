@@ -59,6 +59,7 @@ public final class PetController {
         int lastBlockY;
         double groundY;
         boolean breathe;
+        boolean bobUp;
 
         Runtime(PetDef def, UUID owner) {
             this.def = def;
@@ -203,7 +204,7 @@ public final class PetController {
     }
 
     private double targetY(Runtime r, Player p, double x, double z) {
-        if (r.def.movement() == PetDef.Movement.HOVER) return p.getY() + r.def.height() + PetMath.bob(tick, 0.12);
+        if (r.def.movement() == PetDef.Movement.HOVER) return p.getY() + r.def.height(); // the bob is in the transform
         int bx = (int) Math.floor(x);
         int bz = (int) Math.floor(z);
         int by = (int) Math.floor(p.getY());
@@ -275,7 +276,7 @@ public final class PetController {
         else if (r.def.movement() == PetDef.Movement.WALK && moving) y += PetMath.hop(tick, 6, 0.06);
         float yaw = moving ? PetMath.yaw(s[0] - cur.getX(), s[1] - cur.getZ())
                 : r.idle > 60 ? PetMath.yaw(owner.getX() - cur.getX(), owner.getZ() - cur.getZ()) : cur.getYaw();
-        if (moving || Math.abs(y - cur.getY()) > 0.01 || Math.abs(yaw - cur.getYaw()) > 2) {
+        if (PetMath.needsTeleport(s[2], y - cur.getY(), yaw - cur.getYaw())) {
             d.teleport(new Location(cur.getWorld(), s[0], y, s[1], yaw, 0));
         }
         // walkers step only while moving (idle = first frame); fliers and hoppers keep their idle cycle (wings, throat)
@@ -288,8 +289,17 @@ public final class PetController {
             r.frame = 0;
             d.setItemStack(stack(r.def.frames().getFirst()));
         }
-        // idle breathing: a slow squash the client interpolates (no per-tick packets)
-        if (!moving && tick % 30 < config.get().followTicks()) {
+        // fliers bob up and down in the display transform: the client interpolates it, so a hovering pet next to a
+        // still owner sends one small metadata packet per half bob instead of a teleport every follow tick
+        if (r.def.movement() == PetDef.Movement.HOVER) {
+            if (tick % PetMath.BOB_HALF_TICKS < config.get().followTicks()) {
+                r.bobUp = !r.bobUp;
+                d.setInterpolationDelay(0);
+                d.setInterpolationDuration(PetMath.BOB_HALF_TICKS);
+                d.setTransformation(base((float) r.def.scale(), (float) (r.bobUp ? PetMath.BOB_AMPLITUDE : -PetMath.BOB_AMPLITUDE)));
+            }
+        } else if (!moving && tick % 30 < config.get().followTicks()) {
+            // idle breathing: a slow squash the client interpolates (no per-tick packets)
             r.breathe = !r.breathe;
             float sc = (float) r.def.scale();
             Transformation t = base(sc, 0);

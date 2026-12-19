@@ -13,6 +13,7 @@ come (16 m / 8 m) and at the player, day and night. Results: resourcepack/build/
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import yaml
@@ -49,7 +50,8 @@ CAM_Y = {"herald_of_silence": 0.0}
 
 
 def xs(n, gap):
-    return [PX + 0.5 + (i - (n - 1) / 2) * gap for i in range(n)]
+    # slots on block centres: /rpgmob spawn puts the mob on the centre of the block the player looks at
+    return [math.floor(PX + 0.5 + (i - (n - 1) / 2) * gap) + 0.5 for i in range(n)]
 
 
 def script():
@@ -67,7 +69,8 @@ def script():
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 14} {PZ + 10} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
         {"wait_world": 300},
-        {"server": ["time set noon", "weather clear", "rpgmob killall",
+        {"server": ["time set noon", "weather clear", "rpgmob killall", "gamerule send_command_feedback false",
+                    "gamerule log_admin_commands false",
                     # leftovers of other sessions in a copied world (stray displays) out of the camera's way
                     f"execute positioned {PX} {PY} {PZ - 9} run kill @e[type=!player,distance=..40]"]},
     ]
@@ -76,22 +79,24 @@ def script():
         cmds = ["gamemode creative {player}", f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 10} {ground}"]
         pos = xs(len(mobs), gap)
         for (mid, lvl, rank), x in zip(mobs, pos):
-            cmds.append(f"tp {{player}} {x} {PY} {row_z} 180 0")
+            # look straight down: /rpgmob spawn ray-casts from the eye and, on a level look into open air, puts the
+            # mob 3 blocks ahead, which is exactly the camera spot of the 3 m shot (the grey wall in the first runs)
+            cmds.append(f"tp {{player}} {x} {PY} {row_z} 180 90")
             cmds.append(f"execute as {{player}} run rpgmob spawn {mid} {lvl}" + (f" {rank}" if rank else ""))
+            # freeze on the spot right away, before it strolls off its slot
+            cmds.append(f"execute positioned {x} {PY} {row_z} as @e[distance=..1.5,type=!player,type=!item_display,"
+                        "type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}")
         cmds.append(f"tp {{player}} {PX} {PY} {PZ - 8} 0 5")
         steps += [{"server": cmds}, {"wait": 2},
                   {"server": [f"execute positioned {PX} {PY} {PZ} as @e[distance=..18,type=!player,type=!item_display,"
-                              "type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}"]}, {"wait": 3}]
+                              "type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}"]}, {"wait": 3},
+                  {"clear_chat": None}]
         for tod in ("day", "night"):
             steps.append({"server": ["time set noon" if tod == "day" else "time set midnight"]})
             steps.append({"wait": 2})
             for (mid, _, _), x in zip(mobs, pos):
                 d = NEAR.get(mid, 3.0)
                 pt = PITCH.get(mid, 12)
-                if tod == "day":
-                    # names of whatever stands within 2.5 blocks of the camera spot (server log)
-                    steps.append({"server": [f"execute positioned {x} {PY + 1} {row_z - d} run say near-camera "
-                                             f"{mid}: @e[distance=..2.5,type=!player]"]})
                 steps += [{"server": [f"tp {{player}} {x} {PY} {row_z - d} 0 {pt}"]}, {"wait": 1.5},
                           {"screenshot": f"{zone}_{mid}_3m_{tod}_idle"}]
                 if tod == "day" and mid in BACK:
@@ -139,6 +144,7 @@ def script():
                   {"server": ["rpgmob killall", "kill @e[type=arrow]",
                               "kill @e[type=item]", "time set noon"]}, {"wait": 2}]
     steps += [{"server": ["rpgmob killall", "gamerule spawn_mobs true", "gamerule advance_time true",
+                          "gamerule send_command_feedback true", "gamerule log_admin_commands true",
                           f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY + 14} {PZ + 10} air",
                           f"forceload remove {PX - 20} {PZ - 28} {PX + 20} {PZ + 10}"]}, {"wait": 1}]
     return {

@@ -30,8 +30,10 @@ public final class AdventureData {
     /** Map ids dug at least once. */
     public Set<String> treasureMaps = new HashSet<>();
     public int chains;
-    /** Merchant ids traded with. */
+    /** Merchant ids met (clicked). */
     public Set<String> merchants = new HashSet<>();
+    /** Merchant ids bought from at least once (the secret achievement counts these). */
+    public Set<String> traded = new HashSet<>();
     /** Rare monster mob ids slain. */
     public Set<String> rares = new HashSet<>();
 }

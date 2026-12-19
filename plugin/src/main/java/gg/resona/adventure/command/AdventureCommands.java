@@ -133,7 +133,7 @@ public final class AdventureCommands {
         for (ActiveEvent e : events.active()) {
             Location l = e.markerLocation();
             send(s, "adventure.admin.event.line", Text.ph("instance", e.instance), Text.ph("id", e.def.id()), Text.ph("zone", e.zone),
-                    Text.ph("x", l.getBlockX()), Text.ph("z", l.getBlockZ()), Text.ph("left", e.secondsLeft(now)), Text.ph("status", e.status()));
+                    Text.ph("x", l.getBlockX()), Text.ph("z", l.getBlockZ()), Text.ph("left", e.secondsLeft(now)), Text.ph("status", e.statusLine()));
         }
         return 1;
     }

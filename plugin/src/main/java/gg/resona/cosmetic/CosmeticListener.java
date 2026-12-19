@@ -1,6 +1,8 @@
 package gg.resona.cosmetic;
 
 import gg.resona.combat.DamageResult;
+import gg.resona.combat.DamageType;
+import gg.resona.combat.event.RpgDamageEvent;
 import gg.resona.combat.event.RpgPostDamageEvent;
 import gg.resona.core.event.Activity;
 import gg.resona.core.event.CharacterLoadEvent;
@@ -23,7 +25,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.entity.EntityDismountEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -46,8 +52,9 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Event glue: collecting looks from items, unlock items, achievement grants, companions following the character
- * lifecycle, and the guards that keep mounts and pets out of combat and out of other players' hands.
+ * Event glue: unlock items, achievement grants, companions following the character lifecycle, and the guards that keep
+ * mounts and pets out of combat and out of other players' hands. Looks are not collected here: wearing gear teaches
+ * them ({@link CosmeticService#noteEquipped}, called from the look provider).
  */
 final class CosmeticListener implements Listener {
 
@@ -78,7 +85,6 @@ final class CosmeticListener implements Listener {
         svc.plugin().getServer().getScheduler().runTaskLater(svc.plugin(), () -> {
             if (!s.player().isOnline() || svc.session(s.player()) != s) return;
             svc.sync(s);
-            scanInventory(s);
             pets.restore(s);
             pets.applyVisibility(s.player());
             svc.rerender(s);
@@ -100,6 +106,7 @@ final class CosmeticListener implements Listener {
         mounts.forget(p.getUniqueId());
         pets.dismiss(p, null, false);
         lastUse.remove(p.getUniqueId());
+        svc.forget(p.getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -166,7 +173,79 @@ final class CosmeticListener implements Listener {
         }
         if (e.isCancelled() || !(ent instanceof Player p) || e.getFinalDamage() <= 0) return;
         mounts.cancelChannel(p, "cosmetic.mount.channel.hurt");
-        if (mounts.isMounted(p)) mounts.dismount(p, MountController.Reason.DAMAGE);
+        if (mounts.isMounted(p)) {
+            mounts.dismount(p, e.getCause() == EntityDamageEvent.DamageCause.FALL ? MountController.Reason.FALL : MountController.Reason.DAMAGE);
+        }
+    }
+
+    /**
+     * Melee from the saddle: the swing is cancelled and the rider is put down first (no free opening hit). A melee
+     * click on someone's invisible horse lands on its rider instead (the horse's box is wider than the rider's and
+     * would otherwise shield them); PvP rules and the attack charge apply as for a direct hit.
+     */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onAttack(PrePlayerAttackEntityEvent e) {
+        Player attacker = e.getPlayer();
+        if (mounts.isMounted(attacker)) {
+            e.setCancelled(true);
+            mounts.dismount(attacker, MountController.Reason.ATTACK);
+            return;
+        }
+        if (!mounts.isOurs(e.getAttacked())) return;
+        e.setCancelled(true);
+        Player rider = mounts.rider(e.getAttacked());
+        if (rider != null && rider != attacker && e.willAttack()) attacker.attack(rider);
+    }
+
+    /** Any RPG hit dealt from the saddle (basic attacks, bolts, arrows) is cancelled and puts the rider down. */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onRpgHit(RpgDamageEvent e) {
+        var a = e.request().attacker();
+        var t = e.request().target();
+        if (a == null || !(a.entity() instanceof Player p) || !mounts.isMounted(p)) return;
+        if (t != null && t.entity() == p) return;
+        DamageType type = e.request().type();
+        if (type != DamageType.MELEE && type != DamageType.PROJECTILE && type != DamageType.SKILL) return;
+        e.setCancelled(true);
+        mounts.dismount(p, MountController.Reason.ATTACK);
+    }
+
+    /** No shooting from the saddle: the shot is cancelled and the rider is put down. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShoot(EntityShootBowEvent e) {
+        if (e.getEntity() instanceof Player p && mounts.isMounted(p)) {
+            e.setCancelled(true);
+            mounts.dismount(p, MountController.Reason.ATTACK);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onLaunch(ProjectileLaunchEvent e) {
+        if (e.getEntity().getShooter() instanceof Player p && mounts.isMounted(p)) {
+            e.setCancelled(true);
+            mounts.dismount(p, MountController.Reason.ATTACK);
+        }
+    }
+
+    /** Gathering and fishing are done on foot: a click on a gathering node or a cast line puts the rider down first. */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onNodeClick(PlayerInteractEvent e) {
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK || e.getClickedBlock() == null || !mounts.isMounted(e.getPlayer())) return;
+        var prof = svc.plugin().services().find(gg.resona.profession.ProfessionService.class).orElse(null);
+        if (prof != null && prof.nodeAt(e.getClickedBlock()).isPresent()) mounts.dismount(e.getPlayer(), MountController.Reason.GATHER);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onFish(org.bukkit.event.player.PlayerFishEvent e) {
+        if (e.getState() == org.bukkit.event.player.PlayerFishEvent.State.FISHING && mounts.isMounted(e.getPlayer())) {
+            mounts.dismount(e.getPlayer(), MountController.Reason.GATHER);
+        }
+    }
+
+    /** Arrows and thrown things pass through the invisible horse (they may still hit the rider above it). */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onProjectileHit(ProjectileHitEvent e) {
+        if (e.getHitEntity() != null && mounts.isOurs(e.getHitEntity())) e.setCancelled(true);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -226,23 +305,17 @@ final class CosmeticListener implements Listener {
         PlayerSession s = svc.session(e.player());
         if (s == null) return;
         Activity a = e.activity();
-        if (a == Activity.COLLECT || a == Activity.SHOP_BUY || a == Activity.MARKET_BUY) {
-            svc.noteItem(s, e.key());
-        } else if (a == Activity.ACHIEVEMENT) {
+        if (a == Activity.ACHIEVEMENT) {
             svc.onAchievement(s, e.key(), e.amount());
+        } else if (a == Activity.GATHER && mounts.isMounted(e.player())) {
+            mounts.dismount(e.player(), MountController.Reason.GATHER); // gathering nodes can be harvested from the saddle in vanilla
         }
     }
 
+    /** Collected-look toasts wait while a menu is open (they would cover it). */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onClose(InventoryCloseEvent e) {
-        if (!(e.getPlayer() instanceof Player p)) return;
-        PlayerSession s = svc.session(p);
-        if (s != null) scanInventory(s);
-    }
-
-    /** Records the looks of every gear piece the player carries (see {@link CosmeticService#noteCarried}). */
-    void scanInventory(PlayerSession s) {
-        svc.noteCarried(s);
+        if (e.getPlayer() instanceof Player p) svc.menuClosed(p);
     }
 
     // ------------------------------------------------------------------ unlock items

@@ -23,6 +23,7 @@ import gg.resona.cosmetic.model.PetDef;
 import gg.resona.cosmetic.ui.CosmeticMenu;
 import gg.resona.cosmetic.ui.Screens;
 import gg.resona.cosmetic.wardrobe.AppearanceCatalog;
+import gg.resona.cosmetic.wardrobe.LookLeakGuard;
 import gg.resona.cosmetic.wardrobe.LookProvider;
 import gg.resona.item.ItemService;
 import gg.resona.npc.DialogueService;
@@ -56,6 +57,7 @@ public final class CosmeticModule implements RpgModule {
     private PetController pets;
     private MountController mounts;
     private CosmeticListener listener;
+    private LookLeakGuard leakGuard;
     private Screens screens;
     private @Nullable DialogueService dialogue;
     private @Nullable DialogueExtension extension;
@@ -107,6 +109,8 @@ public final class CosmeticModule implements RpgModule {
 
         listener = new CosmeticListener(svc, pets, mounts, screens);
         Bukkit.getPluginManager().registerEvents(listener, plugin);
+        leakGuard = new LookLeakGuard(plugin);
+        Bukkit.getPluginManager().registerEvents(leakGuard, plugin);
         pets.start();
         mounts.start();
 
@@ -211,6 +215,10 @@ public final class CosmeticModule implements RpgModule {
     @Override
     public void disable(ResonaPlugin plugin) {
         if (listener != null) HandlerList.unregisterAll(listener);
+        if (leakGuard != null) {
+            HandlerList.unregisterAll(leakGuard);
+            leakGuard.clear();
+        }
         if (pets != null) pets.shutdown();
         if (mounts != null) mounts.shutdown();
         if (items != null) items.setLookSource(null);

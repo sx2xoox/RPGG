@@ -2,6 +2,8 @@ package gg.resona.adventure.content;
 
 import gg.resona.adventure.logic.BeamGrid;
 import gg.resona.adventure.model.EventParams;
+import gg.resona.adventure.model.EventTwist;
+import gg.resona.adventure.model.EventType;
 import gg.resona.adventure.model.PuzzleDef;
 import gg.resona.adventure.model.PuzzleType;
 import gg.resona.adventure.model.SiteRef;
@@ -100,9 +102,22 @@ public final class AdventureValidator {
             }
         }
         for (String m : mobs) if (!r.mob(m)) issues.error(w, "unknown mob '" + m + "'");
+        twist(w, d, issues);
         if (d.duration() * 1000L > d.cooldown() * 1000L * 2 && d.cooldown() > 0) {
             issues.warn(w, "cooldown shorter than half the duration");
         }
+    }
+
+    /** Twist rules (§2.5): breakdown is a caravan's, merchants have none, a twist must come round at least twice. */
+    static void twist(String w, WorldEventDef d, ContentIssues issues) {
+        EventTwist t = d.twist();
+        if (t == null) return;
+        if (!d.type().rewarded()) issues.error(w, "a wandering merchant has no twist");
+        if (t.type() == EventTwist.Type.BREAKDOWN && d.type() != EventType.CARAVAN_ESCORT) {
+            issues.error(w, "twist breakdown only fits caravan_escort");
+        }
+        if (t.type() == EventTwist.Type.STORM && t.lasts() >= t.every()) issues.error(w, "a storm must end before the next one (lasts < every)");
+        if (t.every() * 2 > d.duration()) issues.warn(w, "twist comes round less than twice in the event's duration");
     }
 
     private static void site(String w, SiteRef s, Refs r, ContentIssues issues) {
@@ -134,6 +149,11 @@ public final class AdventureValidator {
         }
         List<String> problems = rules(d);
         for (String p : problems) issues.error(w, p);
+        for (int i = 0; i < d.riddles().size(); i++) {
+            int n = d.riddles().get(i).size();
+            if (n == 0 || n > 4) issues.error(w, "riddle " + (i + 1) + " needs 1..4 lines (got " + n + ")");
+        }
+        if (!d.riddles().isEmpty() && d.type() == PuzzleType.LIGHT_BEAM) issues.warn(w, "light_beam riddles are never read (no clue tablet)");
     }
 
     /** Rune pictures a pressure plate can carry (models adventure/rune_plate_1..6). */

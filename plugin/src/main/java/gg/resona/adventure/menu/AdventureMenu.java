@@ -186,7 +186,7 @@ public final class AdventureMenu extends Menu {
             String dir = Bearing.point(dx, dz);
             List<Component> lore = new ArrayList<>();
             lore.add(Messages.item("adventure.menu.event.zone", Text.ph("zone", e.zoneName())));
-            lore.add(Messages.item("adventure.menu.event.status", Text.ph("status", e.status())));
+            lore.add(Messages.item("adventure.menu.event.status", Text.ph("status", e.statusLine())));
             lore.add(Messages.item("adventure.menu.event.where", Text.ph("dir", Messages.get("adventure.dir." + dir)),
                     Text.ph("distance", (int) Math.round(Math.hypot(dx, dz)))));
             lore.add(Messages.item("adventure.menu.event.left", Text.ph("time", Formats.duration(e.secondsLeft(now)))));
@@ -198,7 +198,8 @@ public final class AdventureMenu extends Menu {
             List<Component> lore = new ArrayList<>(lines("adventure.menu.event.about." + t.id()));
             lore.add(Component.empty());
             if (t == EventType.WANDERING_MERCHANT) {
-                lore.add(Messages.item("adventure.menu.event.met", Text.ph("met", d.merchants.size())));
+                lore.add(Messages.item("adventure.menu.event.met", Text.ph("met", d.merchants.size()),
+                        Text.ph("total", adv.events.all().stream().filter(w -> w.type() == EventType.WANDERING_MERCHANT).count())));
             } else {
                 lore.add(Messages.item("adventure.menu.event.record", Text.ph("joined", joined), Text.ph("won", won)));
             }

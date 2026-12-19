@@ -607,32 +607,69 @@ def dune_strider(pal):
 
 
 def clockwork_stag(pal):
-    c = Creature("clockwork_stag", "mount", pal, "clockwork stag: bronze plate body over steel ribs, gear antlers, cyan core lamp in the chest", tex=128)
-    plate = ramp("bronze", 1, 2, 3)
-    rib = ramp("steel", 1, 2, 3)
+    c = Creature("clockwork_stag", "mount", pal, "clockwork stag: slender copper-plated deer on dark steel legs, verdigris patina, "
+                 "wide branching copper antlers with gold tips and cog burrs, cyan core lamp in the chest", tex=128)
+    plate = ramp("rust", 1, 2, 3)               # oxidised copper plates (the brass horse is bright gold: no mix-up)
+    frame = ramp("steel", 0, 1, 2)              # dark gunmetal frame and legs
+    horn = ramp("rust", 2, 3)                   # antler copper, lit top
+    tip = "gold.4"
+
+    def patina(paint):
+        # verdigris flecks along the plate seams
+        return over(paint, {s: (lambda x, y, w, h: "dye_moss.3" if (x * 3 + y * 5) % 11 == 0 and 0 < y < h - 1 else None)
+                            for s in SIDES + ("up",)})
 
     def build(sw):
-        c.box((3.5, 10, -1), (12.5, 17, 16), over(shade(plate, belly="steel.1"), {
-            s: (lambda x, y, w, h: "steel.2" if x % 4 == 0 and 1 <= y <= h - 2 else ("gold.4" if y == 1 and x % 4 == 2 else None)) for s in ("east", "west")},
-        ), name="body", key="body")
-        c.box((6, 11, -1.5), (10, 15, -1), over(flat("cyan.3"), {"north": lambda x, y, w, h: "cyan.5" if (x, y) == (1, 1) else None}), name="core", glow=14, key="core")
-        c.box((5.5, 15, -6), (10.5, 23, -1), shade(plate), rot=("x", -22.5, (8, 15, -3.5)), name="neck", key="neck")
-        c.box((5.5, 21, -11), (10.5, 26, -4), over(shade(plate), {
-            "north": lambda x, y, w, h: "cyan.4" if y == 1 and x in (0, w - 1) else None,
-            "east": pts({(2, 1): "cyan.4"}), "west": pts({(-3, 1): "cyan.4"})}), name="head", glow=0, key="head")
-        gold = shade(ramp("gold", 2, 3, 4))
-        for side, x0, s in (("l", 5, -1), ("r", 10, 1)):
-            # gear antlers: a beam leaning out, two tines forward and a cog boss at the base
-            o = (x0 + 0.5, 26, -6.5)
-            c.box((x0, 26, -7), (x0 + 1, 32, -6), gold, rot=("z", 22.5 * s, o), name=f"beam_{side}", key="beam")
-            c.box((x0, 28, -9.5), (x0 + 1, 29, -7), gold, rot=("z", 22.5 * s, o), name=f"tine1_{side}", key="tine1")
-            c.box((x0, 30.5, -9), (x0 + 1, 31.5, -7), gold, rot=("z", 22.5 * s, o), name=f"tine2_{side}", key="tine2")
-            c.box((x0 - 0.5, 25.5, -7.5), (x0 + 1.5, 27, -5.5), over(shade(ramp("bronze", 1, 2, 3)), {
-                f: (lambda x, y, w, h: "gold.4" if (x + y) % 2 == 0 else None) for f in SIDES}), name=f"boss_{side}", key="boss")
-        c.box((7, 14, 15.5), (9, 17, 18), shade(plate), name="tail", key="tail")
-        legs(c, QUAD((4, 10), (4, 10), 0, 13), (2, 2), 10,
-             over(shade(rib), {s: (lambda x, y, w, h: "gold.3" if y in (3, 4) else None) for s in SIDES}), sw, foot="steel.0")
-        saddle(c, 4.5, 11.5, 17, 3, 10, leather="leather", trim="gold")
+        # slim deer body, higher at the shoulder than the rump, steel rib seams between the copper plates
+        c.box((4, 11, 0), (12, 17, 15), patina(over(shade(plate, belly="steel.1"), {
+            s: (lambda x, y, w, h: "steel.1" if x % 4 == 0 and 1 <= y <= h - 2 else ("gold.4" if y == 1 and x % 4 == 2 else None))
+            for s in ("east", "west")})), name="body", key="body")
+        c.box((4.5, 15, 0.5), (11.5, 18, 6), patina(shade(plate)), name="withers", key="withers")
+        c.box((6, 12, -0.5), (10, 15, 0), over(flat("cyan.3"), {"north": lambda x, y, w, h: "cyan.5" if (x, y) == (1, 1) else None}),
+              name="core", glow=14, key="core")
+        def hbox(frm, to, paint, rot=None, **kw):
+            # head group sits a little lower than drawn so the short neck carries it
+            dy = -1.5
+            frm, to = (frm[0], frm[1] + dy, frm[2]), (to[0], to[1] + dy, to[2])
+            if rot:
+                rot = (rot[0], rot[1], (rot[2][0], rot[2][1] + dy, rot[2][2]))
+            c.box(frm, to, paint, rot=rot, **kw)
+
+        # upright, slender neck; small wedge head with a short muzzle (a deer, not a long horse face)
+        c.box((6, 16, -3.5), (10, 22.5, 0.5), patina(shade(plate)), rot=("x", -22.5, (8, 16, -1.5)), name="neck", key="neck")
+        hbox((6, 22, -8), (10, 26, -3), over(shade(plate), {
+            "east": pts({(1, 1): tip}), "west": pts({(-2, 1): tip}),
+            "north": lambda x, y, w, h: "steel.1" if y == h - 1 else None}), name="head", key="head")
+        hbox((6.75, 22, -11), (9.25, 24.5, -8), over(shade(ramp("rust", 0, 1, 2)), {"north": lambda x, y, w, h: "ink.1" if y == 1 and x in (0, w - 1) else None}),
+              name="muzzle", key="muzzle")
+        # ears stick out sideways under the rack
+        hbox((3, 24.5, -5.5), (6, 25.5, -4.5), shade(plate), rot=("z", -22.5, (6, 25, -5)), name="ear_l", key="ear")
+        hbox((10, 24.5, -5.5), (13, 25.5, -4.5), shade(plate), rot=("z", 22.5, (10, 25, -5)), name="ear_r", key="ear")
+        beam = shade(horn, top="rust.3")
+        cap = flat(tip)
+        cog = over(shade(ramp("bronze", 1, 2, 3)), {f: (lambda x, y, w, h: "gold.4" if (x + y) % 2 == 0 else None) for f in SIDES + ("up",)})
+        for side, x0, s in (("l", 6, -1), ("r", 9, 1)):
+            # wide branching rack: a cog burr on the crown, a beam that sweeps out and up, brow tine forward,
+            # a long outer tine and a forked crown - the silhouette reads as antlers from any side
+            hbox((x0 - 0.5, 26, -6.5), (x0 + 1.5, 27, -4.5), cog, name=f"burr_{side}", key="burr")
+            o1 = (x0 + 0.5, 26.5, -5.5)
+            hbox((x0, 26.5, -6), (x0 + 1, 31, -5), beam, rot=("z", -45 * s, o1), name=f"beam_lo_{side}", key="beamlo")
+            bx = x0 + 0.5 + s * 3.2          # end of the lower beam (4.5 long at 45 degrees)
+            hbox((bx - 0.5, 29.5, -6), (bx + 0.5, 32, -5), beam, rot=("z", -22.5 * s, (bx, 29.5, -5.5)), name=f"beam_hi_{side}", key="beamhi")
+            hbox((x0 + s * 1.2, 27.5, -9.5), (x0 + s * 1.2 + 1, 28.5, -6), beam, rot=("x", 22.5, (x0 + s * 1.2 + 0.5, 28, -6)),
+                  name=f"brow_{side}", key="brow")
+            ox0, ox1 = (bx - 3.5, bx) if s < 0 else (bx, bx + 3.5)
+            hbox((ox0, 29, -6), (ox1, 30, -5), beam, rot=("z", -22.5 * s, (bx, 29.5, -5.5)), name=f"outer_{side}", key="outer")
+            tx = bx - 3.6 if s < 0 else bx + 2.6
+            hbox((tx, 30.2, -6), (tx + 1, 31.2, -5), cap, name=f"outer_tip_{side}", key="outertip")
+            hbox((bx + s * 0.6 - 0.5, 31.2, -7.5), (bx + s * 0.6 + 0.5, 32, -6), cap, name=f"fork_{side}", key="fork")
+        # short upturned tail with a pale underside (white flag)
+        c.box((7, 15, 14.5), (9, 18, 16.5), over(shade(plate), {"down": lambda x, y, w, h: "dye_linen.3", "south": lambda x, y, w, h: "dye_linen.2" if y >= h - 1 else None}),
+              rot=("x", -22.5, (8, 16, 15)), name="tail", key="tail")
+        # long thin legs, copper knee caps, dark hooves
+        legs(c, QUAD((4.5, 10), (4.5, 10), 0.5, 12.5), (1.5, 1.5), 11,
+             over(shade(frame), {s: (lambda x, y, w, h: "rust.3" if y in (4, 5) else None) for s in SIDES}), sw, foot="ink.1")
+        saddle(c, 4.5, 11.5, 17, 3, 10, leather="leather", trim="gold", blanket=ramp("dye_moss", 1, 2, 3))
     stride_set(c, build)
     return c
 

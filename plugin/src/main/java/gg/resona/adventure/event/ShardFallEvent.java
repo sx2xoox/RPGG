@@ -29,13 +29,21 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * 공명편 낙하: a warning glow, a falling crystal, then shard nodes around the crater that players harvest by holding
- * still while waves of the zone's monsters come at them. Success when every shard is taken.
+ * 공명편 낙하: a 20 s warning (light pillar, the impact circle on the ground), a falling crystal that hits whoever
+ * stands in the circle, then shard nodes around the crater that players harvest by holding still while waves of the
+ * zone's monsters come at them. When the last shard is in, the crystal hums for {@link #CHOICE_SECONDS} seconds: leave
+ * it and the event ends in success, or hold it to burst it and fight the guardian that comes out for an extra loot roll
+ * and a doubled map chance; if the guardian outlives the clock it scatters part of the haul (§2.6).
  */
 final class ShardFallEvent extends ActiveEvent {
 
     private static final Particle.DustOptions GLOW = new Particle.DustOptions(Color.fromRGB(0x7FE3E0), 1.6f);
-    private static final int WARN_SECONDS = 6;
+    private static final int WARN_SECONDS = 20;
+    /** Radius of the impact circle drawn during the warning; standing in it at impact hurts. */
+    private static final double IMPACT_RADIUS = 3.5;
+    private static final double IMPACT_SHARE = 0.25;
+    private static final int CHOICE_SECONDS = 20;
+    private static final int GUARDIAN_SECONDS = 120;
     /** adventure/shard_fall stands on model y -14: 1.65 above the ground at scale 1.2 (16 texels per block). */
     private static final double CRYSTAL_Y = 1.65;
     private static final float CRYSTAL_SCALE = 1.2f;
@@ -45,7 +53,10 @@ final class ShardFallEvent extends ActiveEvent {
     private final Channels channels = new Channels();
     private final List<Node> nodes = new ArrayList<>();
     private ItemDisplay crystal;
-    private int phase; // 0 warn, 1 falling, 2 open
+    private int phase; // 0 warn, 1 falling, 2 open, 3 humming (choice), 4 guardian
+    private Interaction crystalHit;
+    private java.util.UUID guardian;
+    private boolean guardianDown;
     private long phaseAt;
     private int harvested;
     private int wavesSent;
@@ -70,15 +81,69 @@ final class ShardFallEvent extends ActiveEvent {
     @Override
     public Component status() {
         if (phase < 2) return Messages.get("adventure.event.status.shard_fall_warn");
+        if (phase == 3) return Messages.get("adventure.event.status.shard_fall_hum");
+        if (phase == 4) return Messages.get("adventure.event.status.shard_fall_guardian");
         return Messages.get("adventure.event.status.shard_fall", Text.ph("done", harvested), Text.ph("total", p.shards()));
+    }
+
+    @Override
+    protected boolean twistLive() {
+        return phase >= 2;
+    }
+
+    @Override
+    protected void onTimeout() {
+        if (phase == 4) {
+            // the shards are in; the guardian got away with part of them
+            rewardScale = 0.75;
+            finish(true, "adventure.event.shard_fall.guardian_escaped");
+        } else if (phase == 3) {
+            finish(true, "adventure.event.end.success.shard_fall");
+        } else {
+            super.onTimeout();
+        }
+    }
+
+    @Override
+    public void onMobGone(java.util.UUID mob, boolean killed, long now) {
+        super.onMobGone(mob, killed, now);
+        if (killed && mob.equals(guardian)) guardianDown = true;
     }
 
     @Override
     public void tick(long now) {
         if (phase == 0) {
-            center.getWorld().spawnParticle(Particle.DUST, center.clone().add(0, 0.2, 0), 40, 3, 0.05, 3, 0, GLOW);
+            // the circle it will land in, and a light pillar seen from afar
+            for (int i = 0; i < 28; i++) {
+                double a = Math.PI * 2 * i / 28;
+                center.getWorld().spawnParticle(Particle.DUST, center.getX() + Math.cos(a) * IMPACT_RADIUS, center.getY() + 0.15,
+                        center.getZ() + Math.sin(a) * IMPACT_RADIUS, 1, 0, 0, 0, 0, GLOW);
+            }
+            center.getWorld().spawnParticle(Particle.DUST, center.clone().add(0, 0.2, 0), 20, 2, 0.05, 2, 0, GLOW);
             center.getWorld().spawnParticle(Particle.END_ROD, center.clone().add(0, 30, 0), 6, 0.4, 6, 0.4, 0.01);
-            if (now - phaseAt >= WARN_SECONDS * 1000L) fall(now);
+            long left = WARN_SECONDS * 1000L - (now - phaseAt);
+            if (left <= 5000 && left > 4000) say(48, "adventure.event.shard_fall.brace");
+            if (left <= 0) fall(now);
+            return;
+        }
+        if (phase == 3) {
+            center.getWorld().spawnParticle(Particle.END_ROD, center.clone().add(0, 1.8, 0), 8, 0.5, 1, 0.5, 0.05);
+            center.getWorld().playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.AMBIENT, 1f, 0.5f),
+                    center.getX(), center.getY(), center.getZ());
+            if (now - phaseAt >= CHOICE_SECONDS * 1000L && !channels.targeted("crystal")) {
+                finish(true, "adventure.event.end.success.shard_fall");
+            }
+            return;
+        }
+        if (phase == 4) {
+            if (guardianDown) {
+                bonusRolls = 1;
+                mapScale = 2;
+                finish(true, "adventure.event.shard_fall.guardian_down");
+            } else if (pruneMobs() == 0 && !guardianDown) {
+                // the guardian vanished without a kill (unloaded): the haul stands, no bonus
+                finish(true, "adventure.event.end.success.shard_fall");
+            }
             return;
         }
         if (phase == 1) {
@@ -92,7 +157,7 @@ final class ShardFallEvent extends ActiveEvent {
         // the next wave comes once the previous one is mostly down and enough shards were taken
         int due = 1 + harvested * p.waves() / Math.max(1, p.shards());
         if (wavesSent < Math.min(p.waves(), due) && pruneMobs() <= 1) wave();
-        if (harvested >= p.shards()) finish(true, "adventure.event.end.success.shard_fall");
+        if (harvested >= p.shards()) hum(now);
     }
 
     @Override
@@ -126,8 +191,11 @@ final class ShardFallEvent extends ActiveEvent {
         c.getWorld().playSound(Sound.sound(org.bukkit.Sound.ENTITY_GENERIC_EXPLODE, Sound.Source.AMBIENT, 2f, 1.2f), c.getX(), c.getY(), c.getZ());
         for (Player pl : c.getWorld().getNearbyPlayers(c, 6)) {
             Vector push = pl.getLocation().toVector().subtract(c.toVector()).setY(0);
+            double dist = push.length();
             if (push.lengthSquared() < 0.01) push = new Vector(1, 0, 0);
             pl.setVelocity(push.normalize().multiply(0.9).setY(0.45));
+            // only the marked circle hurts: anyone who ignored 20 s of warning takes a quarter of their health
+            if (dist <= IMPACT_RADIUS && adv.session(pl) != null) impactHit(pl);
         }
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         double step = Math.PI * 2 / p.shards();
@@ -155,18 +223,72 @@ final class ShardFallEvent extends ActiveEvent {
         wave();
     }
 
+    private void impactHit(Player pl) {
+        gg.resona.combat.Combatant t = adv.combat().player(pl);
+        if (t == null) return;
+        adv.combat().deal(gg.resona.combat.DamageRequest.builder(null, t).type(gg.resona.combat.DamageType.ENVIRONMENT)
+                .element(gg.resona.combat.Element.VOID).flat(t.maxHealth() * IMPACT_SHARE).environmentCause("falling_block")
+                .noThorns(true).noLifeSteal(true).build());
+    }
+
     private void wave() {
         wavesSent++;
         int size = p.waveSize() + Math.max(0, playersNear(48).size() - 1);
-        for (int i = 0; i < size; i++) {
-            spawnMob(EventDirector.pick(pool), spotNear(center, 9, 16), level, 1.0);
-        }
+        spawnWave(pool, size, () -> spotNear(center, 9, 16), level);
         if (wavesSent > 1) say(64, "adventure.event.shard_fall.wave", Text.ph("wave", wavesSent));
+    }
+
+    /** Every shard is in: the crystal hums and anyone may choose to burst it (§2.6). */
+    private void hum(long now) {
+        phase = 3;
+        phaseAt = now;
+        crystalHit = keep(Displays.hitbox(center, 1.6f, 3.2f, owner()));
+        say(cfg().announceRadius() * 0.5, "adventure.event.shard_fall.hum", Text.ph("seconds", CHOICE_SECONDS));
+        toastNear(64, Toast.Kind.QUEST, Messages.get("adventure.event.shard_fall.hum_toast"));
+    }
+
+    /** Someone held the crystal: it bursts and its guardian comes out. */
+    private void burst(Player who, long now) {
+        if (phase != 3) return;
+        phase = 4;
+        phaseAt = now;
+        endsAt = Math.max(endsAt, now + GUARDIAN_SECONDS * 1000L);
+        Displays.remove(crystalHit);
+        if (crystal != null) Displays.remove(crystal);
+        crystal = null;
+        contribution.add(who.getUniqueId(), RewardMath.harvestScore(avgMobHealth()), now);
+        Location c = center.clone().add(0, 1, 0);
+        c.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, c, 1);
+        c.getWorld().spawnParticle(Particle.DUST, c, 160, 3, 1.2, 3, 0, GLOW);
+        c.getWorld().playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_BREAK, Sound.Source.HOSTILE, 3f, 0.4f), c.getX(), c.getY(), c.getZ());
+        int players = Math.max(1, playersNear(48).size());
+        double hp = Math.min(RewardMath.MAX_HP_SCALE + 1, 1 + 0.35 * (players - 1));
+        gg.resona.mob.SpawnOptions opt = gg.resona.mob.SpawnOptions.builder().tag(tag).zone(adv.mobs().zoneAt(center)).home(center)
+                .leash(32).rank(gg.resona.core.balance.Balance.MobRank.CHAMPION).hpScale(hp).build();
+        String id = EventDirector.pick(pool);
+        gg.resona.mob.MobView v = id == null ? null : adv.mobs().spawn(id, center, level + 1, opt).orElse(null);
+        if (v == null) {
+            finish(true, "adventure.event.end.success.shard_fall");
+            return;
+        }
+        guardian = v.entity().getUniqueId();
+        mobs.add(guardian);
+        v.entity().setGlowing(true);
+        toastNear(96, Toast.Kind.WARN, Messages.get("adventure.event.shard_fall.guardian", Text.ph("name", Text.mm(v.name()))));
     }
 
     @Override
     public boolean onInteract(Player pl, Entity e, long now) {
-        if (phase < 2) return false;
+        if (phase == 3 && e.equals(crystalHit)) {
+            if (channels.busy(pl)) return true;
+            if (channels.targeted("crystal")) {
+                pl.sendActionBar(Messages.get("adventure.event.shard_fall.taken"));
+                return true;
+            }
+            channels.start(pl, "crystal", center, 4, 3000, Messages.get("adventure.event.shard_fall.burst"), who -> burst(who, System.currentTimeMillis()));
+            return true;
+        }
+        if (phase != 2) return false;
         for (Node n : nodes) {
             if (!n.hitbox.equals(e)) continue;
             if (channels.busy(pl)) return true;

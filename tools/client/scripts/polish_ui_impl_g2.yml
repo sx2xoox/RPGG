@@ -6,7 +6,7 @@ client:
   install_pack: 'yes'
   render_distance: 4
   lang: ko_kr
-  username: ResonaUiPolish
+  username: ResonaUiPol2
   memory_mb: 1536
   game_dir: /home/user/mcclient/uipolish-game
 server:
@@ -40,23 +40,41 @@ steps:
     y: 371
 - wait: 3
 - wait: 3
+- screenshot: offer
+- key: f
+- wait: 2
+- key: f
+- wait: 2
+- screenshot: offer_choices
+- key: '1'
+- wait: 0.6
+- key: '1'
+- wait: 4
 - screenshot: intro_frozen
 - server:
   - data get entity {player} abilities.walkSpeed
-- wait: 1
+  - attribute {player} minecraft:movement_speed get
+  - attribute {player} minecraft:movement_speed modifier value get {player} resona:tutorial_freeze_speed
+- wait: 4
+- screenshot: intro_frozen_later
+- key: shift
+- wait: 3
+- screenshot: intro_scene2
 - server:
   - rpgtutorial skip {player}
 - wait: 3
 - server:
   - data get entity {player} abilities.walkSpeed
+  - attribute {player} minecraft:movement_speed get
 - wait: 1
+- screenshot: intro_released
 - server:
   - gamemode creative {player}
   - gamerule advance_time false
   - time set 6000
   - weather clear
   - rpgclass setclass {player} lasher
-  - rpgclass setlevel {player} 60
+  - rpgclass setlevel {player} 100
   - clear {player}
   - effect give {player} resistance infinite 255 true
   - rpgprog constellation clear {player}
@@ -295,13 +313,13 @@ steps:
 - wait: 1.0
 - screenshot: guild_from_hub
 - move:
-  - 496
+  - 711
   - 370
 - wait: 1.0
 - screenshot: guild_back_tip
 - click:
     button: left
-    x: 496
+    x: 711
     y: 370
 - wait: 2.2
 - move:
@@ -338,7 +356,7 @@ steps:
 - wait: 1.2
 - server:
   - rpgclass setclass {player} dancer
-  - rpgclass setlevel {player} 60
+  - rpgclass setlevel {player} 100
 - wait: 2
 - clear_chat
 - chat: /talents
@@ -352,7 +370,7 @@ steps:
 - wait: 1.0
 - server:
   - rpgclass setclass {player} vanguard
-  - rpgclass setlevel {player} 60
+  - rpgclass setlevel {player} 100
 - wait: 2
 - clear_chat
 - chat: /talents
