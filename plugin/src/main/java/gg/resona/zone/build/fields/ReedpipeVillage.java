@@ -17,6 +17,7 @@ import gg.resona.zone.worldgen.Dir;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 갈대피리 마을 (Reedpipe Village), the Whispering Fields starter town (docs/WORLD.md §3.2).
@@ -43,7 +44,7 @@ public final class ReedpipeVillage implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     @Override
@@ -112,6 +113,11 @@ public final class ReedpipeVillage implements SitePlanner {
             double[] target = laneTarget(l, b);
             Paths.lay(plan, g, new double[]{b.frontX() + 0.5, b.frontZ() + 0.5, target[0], target[1]}, 2.2, Paths.LANE, ls + 1);
             yard(plan, g, l, b, G, ls);
+            if (l.fit() == House.Fit.HOME || l.fit() == House.Fit.SHELTER) frontGarden(plan, g, l, b, G, ls + 11);
+            if (l.fit() == House.Fit.HOME) {
+                leanTo(plan, g, l, G, ls + 12);
+                fruitTree(plan, g, l, G, ls + 13);
+            }
             switch (l.id()) {
                 case "chief" -> chiefExtras(plan, g, l, b, G, ls);
                 case "store" -> storeFront(plan, g, l, b, G, ls);
@@ -126,6 +132,7 @@ public final class ReedpipeVillage implements SitePlanner {
 
         // ---------------------------------------------------------------- the green
         green(plan, g, salt, keepBare);
+        stalls(plan, g, salt + 60, keepBare);
         trainingRing(plan, g, salt, keepBare);
         sheepPen(plan, g, salt, keepBare);
 
@@ -161,6 +168,21 @@ public final class ReedpipeVillage implements SitePlanner {
         for (long k : plan.cells().keySet()) {
             double dx = BlockPlan.keyX(k) + 0.5 - (way[0] + 0.5), dz = BlockPlan.keyZ(k) + 0.5 - (way[1] + 0.5);
             if (dx * dx + dz * dz <= 10.5 * 10.5) drop.add(k);
+        }
+        for (long k : drop) plan.remove(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));
+        // crown noise can leave a lone leaf hanging in the air: drop leaves that touch nothing
+        drop.clear();
+        int[][] nb = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        for (Map.Entry<Long, BlockSpec> e : plan.cells().entrySet()) {
+            if (!e.getValue().material().endsWith("_LEAVES")) continue;
+            int x = BlockPlan.keyX(e.getKey()), y = BlockPlan.keyY(e.getKey()), z = BlockPlan.keyZ(e.getKey());
+            if (g.top(x, z) >= y - 1) continue;                                      // resting on the ground
+            boolean touches = false;
+            for (int[] d : nb) {
+                BlockSpec n = plan.get(x + d[0], y + d[1], z + d[2]);
+                if (n != null && !n.isAir()) touches = true;
+            }
+            if (!touches) drop.add(e.getKey());
         }
         for (long k : drop) plan.remove(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));
         return plan;
@@ -230,6 +252,231 @@ public final class ReedpipeVillage implements SitePlanner {
         // barrels by the door
         int fx = b.frontX() + along.dx, fz = b.frontZ() + along.dz;
         if (!nearWay(fx, fz, 12) && Rand.u(s + 6, 1) < 0.7) Props.barrel(plan, fx + along.dx, G + 1, fz + along.dz, true, along);
+    }
+
+    // ------------------------------------------------------------------ lot dressing (critique v4: the lawns between
+    // the houses read empty from the air and at street level; every home gets a fenced front garden, a lean-to and
+    // a blossom tree, and market stalls frame the green)
+
+    /** Column at facade index {@code i} (0 = the lot's first column along the facade) and {@code dd} blocks out. */
+    private static int[] front(Lot l, int i, int dd) {
+        int x1 = l.x0() + l.w() - 1, z1 = l.z0() + l.d() - 1;
+        return switch (l.door()) {
+            case NORTH -> new int[]{l.x0() + i, l.z0() - dd};
+            case SOUTH -> new int[]{l.x0() + i, z1 + dd};
+            case WEST -> new int[]{l.x0() - dd, l.z0() + i};
+            default -> new int[]{x1 + dd, l.z0() + i};
+        };
+    }
+
+    /** Column beside side wall {@code side} (-1 = low end, +1 = high end), {@code j} back from the facade, {@code k} out. */
+    private static int[] side(Lot l, int side, int j, int k) {
+        int x1 = l.x0() + l.w() - 1, z1 = l.z0() + l.d() - 1;
+        return switch (l.door()) {
+            case NORTH -> new int[]{side < 0 ? l.x0() - k : x1 + k, l.z0() + j};
+            case SOUTH -> new int[]{side < 0 ? l.x0() - k : x1 + k, z1 - j};
+            case WEST -> new int[]{l.x0() + j, side < 0 ? l.z0() - k : z1 + k};
+            default -> new int[]{x1 - j, side < 0 ? l.z0() - k : z1 + k};
+        };
+    }
+
+    private boolean openGround(BlockPlan plan, Ground g, int x, int z, int G, int clear) {
+        if (nearWay(x, z, 11.5)) return false;
+        Ground.Col c = g.col(x, z);
+        if (c.wet() || c.onRoad() || Math.abs(c.top() - G) > 1) return false;
+        BlockSpec at = plan.get(x, c.top(), z);
+        if (at != null && !at.material().equals("GRASS_BLOCK")) return false;   // lanes, paths, beds
+        for (int h = 1; h <= clear; h++) {
+            BlockSpec b = plan.get(x, c.top() + h, z);
+            if (b != null && !b.isAir() && !b.material().equals("SHORT_GRASS")) return false;
+        }
+        return true;
+    }
+
+    /** Picket fence and hedge ends three blocks in front of the facade, a flower bed against the wall, gap at the door. */
+    private void frontGarden(BlockPlan plan, Ground g, Lot l, House.Built b, int G, long s) {
+        int len = (l.door() == Dir.NORTH || l.door() == Dir.SOUTH) ? l.w() : l.d();
+        int di = (l.door() == Dir.NORTH || l.door() == Dir.SOUTH) ? b.doorX() - l.x0() : b.doorZ() - l.z0();
+        String[] bed = {"ROSE_BUSH", "PEONY", "LILAC", "ALLIUM", "RED_TULIP", "OXEYE_DAISY", "CORNFLOWER", "AZURE_BLUET"};
+        String pick = bed[(int) (Rand.u(s, 1) * bed.length)], pick2 = bed[(int) (Rand.u(s, 2) * bed.length)];
+        for (int i = -1; i <= len; i++) {
+            if (Math.abs(i - di) <= 1) continue;                                       // the doorstep and lane
+            boolean end = i == -1 || i == len;
+            // the fence line and its returns back to the corners
+            for (int dd = end ? 1 : 3; dd <= 3; dd++) {
+                int[] c = front(l, i, dd);
+                if (!openGround(plan, g, c[0], c[1], G, 2)) continue;
+                int y = g.top(c[0], c[1]);
+                boolean hedge = end || Math.abs(i - di) >= len / 2 + 1 && Rand.patch(s + 3, c[0], c[1], 3) > 0.15;
+                if (hedge) {
+                    plan.set(c[0], y + 1, c[1], BlockSpec.of(Rand.u(s + 4, c[0], c[1]) < 0.3 ? "FLOWERING_AZALEA_LEAVES" : "AZALEA_LEAVES",
+                            "persistent=true"));
+                } else {
+                    plan.set(c[0], y + 1, c[1], BlockSpec.of("SPRUCE_FENCE"));
+                }
+            }
+            if (end) continue;
+            // a bed against the wall: two species in drifts
+            int[] c = front(l, i, 1);
+            if (!openGround(plan, g, c[0], c[1], G, 2) || Rand.u(s + 5, c[0], c[1]) < 0.25) continue;
+            int y = g.top(c[0], c[1]);
+            String f = Rand.patch(s + 6, c[0], c[1], 2.5) > 0 ? pick : pick2;
+            plan.set(c[0], y, c[1], BlockSpec.of("GRASS_BLOCK"));
+            if (f.equals("ROSE_BUSH") || f.equals("PEONY") || f.equals("LILAC")) {
+                plan.set(c[0], y + 1, c[1], BlockSpec.of(f, "half=lower"));
+                plan.set(c[0], y + 2, c[1], BlockSpec.of(f, "half=upper"));
+            } else {
+                plan.set(c[0], y + 1, c[1], BlockSpec.of(f));
+            }
+        }
+        // lantern posts flank the garden gap (the lane out of the door is lit at night)
+        for (int sd = -1; sd <= 1; sd += 2) {
+            int[] c = front(l, di + 2 * sd, 3);
+            BlockSpec at = plan.get(c[0], g.top(c[0], c[1]) + 1, c[1]);
+            if (at != null && at.material().equals("SPRUCE_FENCE") && plan.get(c[0], g.top(c[0], c[1]) + 2, c[1]) == null
+                    && Rand.u(s + 7, sd) < 0.6) {
+                plan.set(c[0], g.top(c[0], c[1]) + 2, c[1], BlockSpec.of("LANTERN", "hanging=false"));
+            }
+        }
+    }
+
+    /** A timber lean-to against the side wall away from the woodpile: posts, a sloping plank roof, hay and tools. */
+    private void leanTo(BlockPlan plan, Ground g, Lot l, int G, long s) {
+        Dir along = l.door().cw(1);
+        int woodSide = (l.door() == Dir.NORTH || l.door() == Dir.SOUTH) ? Integer.signum(along.dx) : Integer.signum(along.dz);
+        int sd = woodSide == 0 ? 1 : -woodSide;
+        int depth = (l.door() == Dir.NORTH || l.door() == Dir.SOUTH) ? l.d() : l.w();
+        int j0 = 1, j1 = Math.min(depth - 2, 4);
+        if (j1 - j0 < 2) return;
+        for (int j = j0; j <= j1; j++) {
+            for (int k = 1; k <= 2; k++) {
+                int[] c = side(l, sd, j, k);
+                if (g.top(c[0], c[1]) != G || !openGround(plan, g, c[0], c[1], G, 4)) return;   // all or nothing, level
+            }
+        }
+        Dir out = switch (l.door()) {
+            case NORTH, SOUTH -> sd < 0 ? Dir.WEST : Dir.EAST;
+            default -> sd < 0 ? Dir.NORTH : Dir.SOUTH;
+        };
+        String[] goods = {"HAY_BLOCK", "BARREL", "HAY_BLOCK", "COMPOSTER", "CAULDRON"};
+        for (int j = j0; j <= j1; j++) {
+            for (int k = 1; k <= 2; k++) {
+                int[] c = side(l, sd, j, k);
+                int y = G;
+                plan.set(c[0], y, c[1], BlockSpec.of(k == 1 ? "COARSE_DIRT" : "PACKED_MUD"));
+                boolean post = k == 2 && (j == j0 || j == j1);
+                if (post) {
+                    plan.set(c[0], y + 1, c[1], BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+                    plan.set(c[0], y + 2, c[1], BlockSpec.of("SPRUCE_FENCE"));
+                } else if (k == 1 && Rand.u(s, j) < 0.75) {
+                    String gd = goods[(int) (Rand.u(s + 1, j) * goods.length)];
+                    plan.set(c[0], y + 1, c[1], switch (gd) {
+                        case "HAY_BLOCK" -> BlockSpec.of(gd, "axis=y");
+                        case "BARREL" -> BlockSpec.of(gd, "facing=up,open=false");
+                        case "COMPOSTER" -> BlockSpec.of(gd, "level=5");
+                        default -> BlockSpec.of(gd);
+                    });
+                    if (gd.equals("HAY_BLOCK") && Rand.u(s + 2, j) < 0.5) plan.set(c[0], y + 2, c[1], BlockSpec.of("HAY_BLOCK", "axis=y"));
+                }
+                // roof: high against the wall, low at the posts
+                plan.set(c[0], y + (k == 1 ? 4 : 3), c[1], BlockSpec.of("SPRUCE_STAIRS", "facing=" + out.opposite().id() + ",half=bottom,shape=straight"));
+                if (k == 1) plan.set(c[0], y + 3, c[1], BlockSpec.of("SPRUCE_PLANKS"));
+            }
+        }
+        // a lantern hangs under the roof (the yards behind the houses are otherwise pitch dark at night)
+        int[] lc = side(l, sd, (j0 + j1) / 2, 1);
+        plan.set(lc[0], G + 2, lc[1], BlockSpec.of("LANTERN", "hanging=true"));
+        // roof edge trim one past the posts (a drip edge)
+        for (int j = j0; j <= j1; j++) {
+            int[] c = side(l, sd, j, 3);
+            BlockSpec at = plan.get(c[0], G + 3, c[1]);
+            if (at == null && openGround(plan, g, c[0], c[1], G, 3)) plan.set(c[0], G + 3, c[1], BlockSpec.of("SPRUCE_SLAB", "type=top"));
+        }
+    }
+
+    /** One blossoming fruit tree in the back corner of a home lot (pink-white crown on a short crooked trunk). */
+    private void fruitTree(BlockPlan plan, Ground g, Lot l, int G, long s) {
+        Dir along = l.door().cw(1);
+        int woodSide = (l.door() == Dir.NORTH || l.door() == Dir.SOUTH) ? Integer.signum(along.dx) : Integer.signum(along.dz);
+        int sd = woodSide == 0 ? -1 : woodSide;
+        int depth = (l.door() == Dir.NORTH || l.door() == Dir.SOUTH) ? l.d() : l.w();
+        for (int k = 4; k <= 6; k++) {
+            int[] c = side(l, sd, depth - 1, k);
+            boolean ok = true;
+            for (int dx = -1; dx <= 1 && ok; dx++) for (int dz = -1; dz <= 1 && ok; dz++) ok = openGround(plan, g, c[0] + dx, c[1] + dz, G, 6);
+            if (!ok) continue;
+            int y = g.top(c[0], c[1]);
+            int h = 3 + (int) (Rand.u(s, 1) * 2);
+            for (int i = 1; i <= h; i++) plan.set(c[0], y + i, c[1], BlockSpec.of("OAK_LOG", "axis=y"));
+            String crown = Rand.u(s, 2) < 0.5 ? "CHERRY_LEAVES" : "FLOWERING_AZALEA_LEAVES";
+            Trees.blob(plan, c[0] + 0.5, y + h + 1.2, c[1] + 0.5, 2.4, 1.7, crown, s + 3, 0.35);
+            // fallen petals round the foot
+            String[] fd = {"north", "east", "south", "west"};
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    if ((dx == 0 && dz == 0) || Rand.u(s + 4, dx, dz) > 0.45) continue;
+                    int px = c[0] + dx, pz = c[1] + dz, py = g.top(px, pz);
+                    if (!openGround(plan, g, px, pz, G, 1)) continue;
+                    plan.set(px, py + 1, pz, BlockSpec.of("PINK_PETALS", "facing=" + fd[(int) (Rand.u(s + 5, dx, dz) * 4)]
+                            + ",flower_amount=" + (1 + (int) (Rand.u(s + 6, dx, dz) * 4))));
+                }
+            }
+            return;
+        }
+    }
+
+    /** Market stalls round the west side of the green: striped awnings, counters with produce and pots. */
+    private void stalls(BlockPlan plan, Ground g, long salt, List<int[]> keepBare) {
+        double gx = 81.5, gz = -333.5;
+        String[][] stripes = {{"WHITE_WOOL", "YELLOW_WOOL"}, {"WHITE_WOOL", "LIGHT_BLUE_WOOL"}, {"WHITE_WOOL", "LIME_WOOL"}};
+        String[] goods = {"PUMPKIN", "MELON", "POTTED_RED_TULIP", "POTTED_DANDELION", "DECORATED_POT", "CAKE", "HAY_BLOCK"};
+        int placed = 0;
+        for (int i = 0; i < 24 && placed < 3; i++) {
+            double a = Math.toRadians(150 + i * 5.5);
+            int x = (int) Math.floor(gx + Math.cos(a) * 18.5), z = (int) Math.floor(gz + Math.sin(a) * 16.5);
+            int G = g.top(x, z);
+            Dir face = Dir.of(gx - x, gz - z);                                        // the counter faces the green
+            Dir u = face.cw(1);                                                       // along the counter
+            // local (cu along the counter -1..2, cv depth 0 = counter .. 2 = back) -> world
+            boolean ok = true;
+            for (int cu = -1; cu <= 2 && ok; cu++) {
+                for (int cv = 0; cv <= 2 && ok; cv++) {
+                    int px = x + u.dx * cu - face.dx * cv, pz = z + u.dz * cu - face.dz * cv;
+                    ok = openGround(plan, g, px, pz, G, 4);
+                }
+            }
+            if (!ok) continue;
+            String[] st = stripes[placed % stripes.length];
+            for (int cu = -1; cu <= 2; cu++) {
+                for (int cv = 0; cv <= 2; cv++) {
+                    int px = x + u.dx * cu - face.dx * cv, pz = z + u.dz * cu - face.dz * cv;
+                    boolean corner = (cu == -1 || cu == 2) && (cv == 0 || cv == 2);
+                    if (corner) {
+                        plan.set(px, G + 1, pz, BlockSpec.of("SPRUCE_FENCE"));
+                        plan.set(px, G + 2, pz, BlockSpec.of("SPRUCE_FENCE"));
+                    } else if (cv == 0) {
+                        plan.set(px, G + 1, pz, BlockSpec.of("SPRUCE_SLAB", "type=top"));
+                        String gd = goods[(int) (Rand.u(salt + 1, placed, cu) * goods.length)];
+                        plan.set(px, G + 2, pz, switch (gd) {
+                            case "DECORATED_POT" -> BlockSpec.of(gd, "facing=" + face.id());
+                            case "HAY_BLOCK" -> BlockSpec.of(gd, "axis=y");
+                            default -> BlockSpec.of(gd);
+                        });
+                    } else if (cv == 2 && (cu == 0 || cu == 1)) {
+                        plan.set(px, G + 1, pz, cu == 0 ? BlockSpec.of("BARREL", "facing=up,open=false") : BlockSpec.of("COMPOSTER", "level=6"));
+                    }
+                    // awning: stripes across the counter, the front edge dropped a half step
+                    plan.set(px, G + 3, pz, BlockSpec.of(st[(cu + 1) % 2]));
+                }
+                int fx = x + u.dx * cu + face.dx, fz = z + u.dz * cu + face.dz;         // the awning overhangs the counter
+                if (plan.get(fx, G + 3, fz) == null) plan.set(fx, G + 3, fz, BlockSpec.of(st[(cu + 1) % 2]));
+            }
+            int k0x = Math.min(x - 2 * face.dx, x + face.dx) - 2, k1x = Math.max(x - 2 * face.dx, x + face.dx) + 2;
+            int k0z = Math.min(z - 2 * face.dz, z + face.dz) - 2, k1z = Math.max(z - 2 * face.dz, z + face.dz) + 2;
+            keepBare.add(new int[]{k0x, k0z, k1x, k1z});
+            placed++;
+            i += 4;
+        }
     }
 
     private boolean nearWay(int x, int z, double r) {

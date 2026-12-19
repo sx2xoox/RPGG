@@ -48,7 +48,7 @@ public final class BellowingRam implements SitePlanner {
 
     @Override
     public int version() {
-        return 5;
+        return 6;
     }
 
     @Override
@@ -65,11 +65,19 @@ public final class BellowingRam implements SitePlanner {
     private static final Mat MOSS = Mat.of("MOSS_BLOCK", null, null, null);
     private static final Mat AZALEA_BLOOM = Mat.of("FLOWERING_AZALEA_LEAVES", null, null, null);
     private static final Mat AZALEA = Mat.of("AZALEA_LEAVES", null, null, null);
+    private static final Mat CHERRY = Mat.of("CHERRY_LEAVES", null, null, null);
     /** Pale limestone fleece, dark to lit: reads as a white ram on the green knoll from across the fields. */
     private static final Mat[] FLEECE = {Mat.of("TUFF"), Mat.of("DIORITE"), Mat.of("CALCITE"), Mat.of("CALCITE")};
-    /** Dark weathered face and legs (a Jacob's-ram face): the strongest value contrast against the fleece. */
-    private static final Mat[] DARK = {Mat.of("DEEPSLATE_TILES"), Mat.of("POLISHED_DEEPSLATE"), Mat.of("COBBLED_DEEPSLATE"),
-            Mat.of("POLISHED_BASALT", null, null, null)};
+    /**
+     * Bare pale stone face and legs (the user's concept drawing: a white stone face with black eyes). The fleece is
+     * the same limestone under a blanket of flowers and vines, so the face and legs read as the bare, smooth stone.
+     */
+    private static final Mat[] FACE = {Mat.of("ANDESITE"), Mat.of("POLISHED_ANDESITE"), Mat.of("POLISHED_DIORITE"),
+            Mat.of("POLISHED_DIORITE"), Mat.of("CALCITE")};
+    private static final Set<String> FACE_BLOCKS = Set.of("ANDESITE", "POLISHED_ANDESITE", "POLISHED_DIORITE", "CALCITE");
+    private static final Mat EYE = Mat.of("BLACKSTONE", null, null, null);
+    /** Gilded growth bands on the verdigris horns (the drawing's gold rings). */
+    private static final Mat HORN_BAND = Mat.of("RAW_GOLD_BLOCK", null, null, null);
     private static final Mat HOOF = Mat.of("POLISHED_BLACKSTONE");
     private static final Mat MOUTH = Mat.of("BLACKSTONE");
     private static final Mat HORN = Mat.of("WAXED_OXIDIZED_COPPER");
@@ -108,11 +116,13 @@ public final class BellowingRam implements SitePlanner {
         Skin skin = Rocks.skin(FIELD_ROCK, -10_000, salt + 50, ram, "rock");
         Voxelizer.Result vox = Voxelizer.voxelize(s, skin, plan, new Voxelizer.Options(2.2, Set.of("leg", "ear"), base - 3));
 
+        dropLoose(plan, vox);
         eyes(plan, vox, f);
         chimes(plan, vox, f, hornL, 1, salt);
         chimes(plan, vox, f, hornR, -1, salt + 9);
         hiddenLight(plan, vox, f, g);
         crevices(plan, vox, s, salt);
+        vines(plan, vox, g, salt + 33);
 
         // pilgrim stair: once round the knoll clockwise, arriving at the ram's face
         double[] spiral = Paths.spiral(cx + 0.5, cz + 0.5, 37, 19, facing + 330, -330 / 360.0, 70);
@@ -123,6 +133,8 @@ public final class BellowingRam implements SitePlanner {
         cairnLanterns(plan, g, spiral, salt);
 
         mossRocks(plan, g, cx, cz, 58, salt + 95);
+        double[] mc = f.world(0, 0, 0);
+        meadow(plan, g, mc[0], mc[2], 25, salt + 97);
         Cover.paint(plan, g, ctx.layout, cx + 0.5, cz + 0.5, 60, Cover.KNOLL, salt + 90, null);
 
         double[] v = f.world(23, 0, 0);
@@ -226,10 +238,16 @@ public final class BellowingRam implements SitePlanner {
         switch (c.part) {
             case "fleece": {
                 if (c.enclosure > 0.8) return MOSS;                                // deep creases between curls
-                double grow = Rand.patch(salt + 21, c.x, c.y, c.z, 2.6);
-                // the planted azalea saddle on the sunlit back and crown of the fleece (blooms when the pilgrimage starts)
-                if (c.ny > 0.42 && grow > 0.18) return grow > 0.42 ? AZALEA_BLOOM : AZALEA;
-                if (c.ny < -0.3 && grow > 0.35) return AZALEA;                        // shaded belly gone green
+                // the pilgrims grow a blanket of flowers on the ram's back (the drawing): big soft patches of blossom
+                // over the sunlit back, crown and shoulders that thin out down the flanks, pale stone showing between
+                double grow = Rand.patch(salt + 21, c.x, c.y, c.z, 3.4) + 0.55 * c.ny;
+                double tint = Rand.patch(salt + 22, c.x, c.y, c.z, 2.2);
+                if (grow > 0.30) {
+                    if (c.ny > 0.55 && tint > 0.35) return MOSS;                      // beds for petals and lilac
+                    if (tint < 0.05) return CHERRY;                                  // pink blossom
+                    return tint > 0.45 && grow < 0.6 ? AZALEA : AZALEA_BLOOM;
+                }
+                if (c.ny < -0.3 && grow > 0.05) return AZALEA;                        // shaded belly gone green
                 return Skin.ramp(FLEECE, light + 0.08);
             }
             case "hoof":
@@ -253,10 +271,12 @@ public final class BellowingRam implements SitePlanner {
                 }
                 if (t > 0.86) return HORN_TIP;
                 if (t < 0.08) return HORN_BASE;
-                return (bi / 3) % 2 == 0 ? HORN_RIDGE : HORN;                        // growth rings
+                int ring = bi % 6;
+                if (ring == 0) return HORN_BAND;                                       // gilded growth band
+                return ring == 3 ? HORN_RIDGE : HORN;
             }
             default:
-                return Skin.ramp(DARK, light + (c.part.equals("leg") ? -0.04 : 0.02));
+                return Skin.ramp(FACE, light + (c.part.equals("leg") ? -0.04 : 0.04));
         }
     }
 
@@ -268,12 +288,26 @@ public final class BellowingRam implements SitePlanner {
                 double[] p = f.world(10.9, 21.6, side * w);
                 int x = (int) Math.floor(p[0]), y = (int) Math.floor(p[1]), z = (int) Math.floor(p[2]);
                 BlockSpec at = plan.get(x, y, z);
-                if (vox.solid(x, y, z) && at != null && at.material().contains("DEEPSLATE")) {
-                    plan.set(x, y, z, BlockSpec.of("OCHRE_FROGLIGHT", "axis=y"));
+                if (vox.solid(x, y, z) && at != null && FACE_BLOCKS.contains(at.material())) {
+                    plan.set(x, y, z, EYE.block());
                     break;
                 }
             }
         }
+    }
+
+    /** Voxelizer leftovers touching nothing on any face (a stair hanging in the air beside the knoll rock). */
+    private static void dropLoose(BlockPlan plan, Voxelizer.Result vox) {
+        List<long[]> loose = new ArrayList<>();
+        for (var e : plan.cells().entrySet()) {
+            if (e.getValue().isAir()) continue;
+            long k = e.getKey();
+            int x = BlockPlan.keyX(k), y = BlockPlan.keyY(k), z = BlockPlan.keyZ(k);
+            boolean touch = vox.solid(x + 1, y, z) || vox.solid(x - 1, y, z) || vox.solid(x, y + 1, z) || vox.solid(x, y - 1, z)
+                    || vox.solid(x, y, z + 1) || vox.solid(x, y, z - 1);
+            if (!touch) loose.add(new long[]{x, y, z});
+        }
+        for (long[] p : loose) plan.remove((int) p[0], (int) p[1], (int) p[2]);
     }
 
     /** Copper chimes under a horn: chain drops ending alternately in a bell and a copper lantern. */
@@ -306,14 +340,14 @@ public final class BellowingRam implements SitePlanner {
 
     /** Invisible light (level 9) in the air round the ram's chest and flanks so it never sinks into black at night. */
     private static void hiddenLight(BlockPlan plan, Voxelizer.Result vox, Frame f, Ground g) {
-        double[][] spots = {{17, 7, 0}, {11, 4, -8}, {11, 4, 8}, {-4, 6, -10}, {-4, 6, 10}, {-17, 6, 0}, {14, 13, 0}};
+        double[][] spots = {{17, 7, 0}, {11, 4, -8}, {11, 4, 8}, {-4, 6, -10}, {-4, 6, 10}, {-17, 6, 0}, {14, 13, 0}, {15, 22, 0}, {4, 18, -9}, {4, 18, 9}};
         for (double[] sp : spots) {
             double[] p = f.world(sp[0], sp[1], sp[2]);
             int x = (int) Math.floor(p[0]), y = (int) Math.floor(p[1]), z = (int) Math.floor(p[2]);
             int top = g.top(x, z);
             if (y <= top + 1) y = top + 2;
             if (vox.solid(x, y, z) || plan.get(x, y, z) != null) continue;
-            plan.set(x, y, z, BlockSpec.of("LIGHT", "level=9"));
+            plan.set(x, y, z, BlockSpec.of("LIGHT", "level=11"));
         }
     }
 
@@ -328,12 +362,95 @@ public final class BellowingRam implements SitePlanner {
             if (s.d(x + 0.5, y + 1.5, z + 0.5) < 0.2) continue;
             spots.add(new long[]{x, y + 1, z});
         }
-        String[] fl = {"OXEYE_DAISY", "CORNFLOWER", "DANDELION", "SHORT_GRASS", "SHORT_GRASS", "MOSS_CARPET", "AZURE_BLUET"};
+        // the drawing's pink and violet blossom: petals, alliums and lilac over the fleece beds and the rock tops
+        String[] fl = {"PINK_PETALS", "PINK_PETALS", "PINK_PETALS", "ALLIUM", "ALLIUM", "LILAC", "OXEYE_DAISY", "CORNFLOWER",
+                "AZURE_BLUET", "SHORT_GRASS", "MOSS_CARPET"};
         for (long[] p : spots) {
-            double r = Rand.u(salt + 30, (int) p[0], (int) p[1], (int) p[2]);
-            if (r > 0.42) continue;
-            String m = fl[(int) (Rand.u(salt + 31, (int) p[0], (int) p[2]) * fl.length)];
-            plan.set((int) p[0], (int) p[1], (int) p[2], BlockSpec.of(m));
+            int x = (int) p[0], y = (int) p[1], z = (int) p[2];
+            double r = Rand.u(salt + 30, x, y, z);
+            if (r > 0.62) continue;
+            String m = fl[(int) (Rand.u(salt + 31, x, z) * fl.length)];
+            if (m.equals("LILAC")) {
+                if (vox.solid(x, y + 1, z) || plan.get(x, y + 1, z) != null) continue;
+                plan.set(x, y, z, BlockSpec.of("LILAC", "half=lower"));
+                plan.set(x, y + 1, z, BlockSpec.of("LILAC", "half=upper"));
+            } else if (m.equals("PINK_PETALS")) {
+                String[] fd = {"north", "east", "south", "west"};
+                plan.set(x, y, z, BlockSpec.of(m, "facing=" + fd[(int) (Rand.u(salt + 32, x, z) * 4)] + ",flower_amount="
+                        + (2 + (int) (Rand.u(salt + 34, x, z) * 3))));
+            } else {
+                plan.set(x, y, z, BlockSpec.of(m));
+            }
+        }
+    }
+
+    /**
+     * Vines spilling from the flower blanket down the flanks and chest (the drawing's trailing green): short hanging
+     * strands from leaf cells on the sides, never touching the ground or another strand's cells.
+     */
+    private static void vines(BlockPlan plan, Voxelizer.Result vox, Ground g, long salt) {
+        int[][] dirs = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+        String[] face = {"south", "west", "north", "east"};   // the vine at (x+dx, z+dz) hangs on the leaf behind it
+        List<long[]> leaves = new ArrayList<>();
+        for (var e : plan.cells().entrySet()) {
+            String m = e.getValue().material();
+            if (!m.equals("FLOWERING_AZALEA_LEAVES") && !m.equals("AZALEA_LEAVES") && !m.equals("CHERRY_LEAVES")) continue;
+            long k = e.getKey();
+            leaves.add(new long[]{BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k)});
+        }
+        leaves.sort((a, b) -> a[0] != b[0] ? Long.compare(a[0], b[0]) : a[1] != b[1] ? Long.compare(a[1], b[1]) : Long.compare(a[2], b[2]));
+        for (long[] l : leaves) {
+            int x = (int) l[0], y = (int) l[1], z = (int) l[2];
+            for (int d = 0; d < 4; d++) {
+                int vx = x + dirs[d][0], vz = z + dirs[d][1];
+                if (Rand.u(salt, vx, y, vz) > 0.16) continue;
+                if (occupied(plan, vox, vx, y, vz) || occupied(plan, vox, vx, y + 1, vz)) continue;
+                int len = 1 + (int) (Rand.u(salt + 1, vx, y, vz) * 4.5);
+                int floor = g.top(vx, vz) + 2;
+                int n = 0;
+                for (int yy = y; yy > y - len && yy > floor; yy--) {
+                    if (occupied(plan, vox, vx, yy, vz) || occupied(plan, vox, vx, yy - 1, vz)) break;
+                    plan.set(vx, yy, vz, BlockSpec.of("VINE", face[d] + "=true"));
+                    n++;
+                }
+                if (n > 0) break;
+            }
+        }
+    }
+
+    private static boolean occupied(BlockPlan plan, Voxelizer.Result vox, int x, int y, int z) {
+        BlockSpec b = plan.get(x, y, z);
+        return vox.solid(x, y, z) || b != null && !b.isAir();
+    }
+
+    /** The flower meadow at the knoll top round the ram's feet (the drawing): drifts of pink, violet and white. */
+    private static void meadow(BlockPlan plan, Ground g, double cx, double cz, double r, long salt) {
+        String[] sp = {"PINK_PETALS", "PINK_PETALS", "ALLIUM", "LILAC", "PEONY", "OXEYE_DAISY", "PINK_PETALS", "AZURE_BLUET"};
+        String[] fd = {"north", "east", "south", "west"};
+        for (int x = (int) Math.floor(cx - r); x <= (int) Math.ceil(cx + r); x++) {
+            for (int z = (int) Math.floor(cz - r); z <= (int) Math.ceil(cz + r); z++) {
+                double d = Math.hypot(x + 0.5 - cx, z + 0.5 - cz);
+                if (d > r) continue;
+                Ground.Col c = g.col(x, z);
+                if (c.wet() || c.onRoad() || c.rock() > 0.55) continue;
+                int y = c.top();
+                if (plan.get(x, y, z) != null || plan.get(x, y + 1, z) != null || plan.get(x, y + 2, z) != null) continue;
+                // dense at the plinth, fading out down the knoll
+                double dens = 0.85 - d / r * 0.75 + 0.35 * Rand.patch(salt, x, z, 4.0);
+                if (Rand.u(salt + 1, x, z) > dens) continue;
+                int cell = (int) Math.floor(x / 5.0) * 37 + (int) Math.floor(z / 5.0);
+                String m = sp[(int) (Rand.u(salt + 2, cell) * sp.length)];
+                if (Rand.u(salt + 3, x, z) < 0.3) m = sp[(int) (Rand.u(salt + 4, x, z) * sp.length)];
+                switch (m) {
+                    case "LILAC", "PEONY" -> {
+                        plan.set(x, y + 1, z, BlockSpec.of(m, "half=lower"));
+                        plan.set(x, y + 2, z, BlockSpec.of(m, "half=upper"));
+                    }
+                    case "PINK_PETALS" -> plan.set(x, y + 1, z, BlockSpec.of(m, "facing=" + fd[(int) (Rand.u(salt + 5, x, z) * 4)]
+                            + ",flower_amount=" + (1 + (int) (Rand.u(salt + 6, x, z) * 4))));
+                    default -> plan.set(x, y + 1, z, BlockSpec.of(m));
+                }
+            }
         }
     }
 

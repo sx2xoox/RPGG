@@ -13,7 +13,7 @@ server:
   setup:
   - gamemode creative {player}
 steps:
-- wait_join: 300
+- wait_join: 900
 - wait: 8
 - click:
     button: left
@@ -43,7 +43,7 @@ steps:
   - fill 6580 99 6272 6620 99 6308 grass_block
   - fill 6580 100 6272 6620 110 6308 air
   - tp {player} 6600 100 6292 0 5
-- wait_world: 180
+- wait_world: 400
 - server:
   - time set noon
   - weather clear

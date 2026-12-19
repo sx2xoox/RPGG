@@ -27,7 +27,7 @@ public final class ScarecrowHill implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -90,7 +90,7 @@ public final class ScarecrowHill implements SitePlanner {
         for (int x = cx + 8; x <= cx + 24; x++) {
             int z = fz + (int) Math.round(2.5 * Math.sin((x - cx) * 0.35));
             if ((x * 7 + z) % 9 == 0) continue;   // gaps where rails fell
-            int y = g.top(x, z);
+            int y = surface(plan, g, x, z);
             if (plan.get(x, y + 1, z) == null) plan.set(x, y + 1, z, BlockSpec.of("SPRUCE_FENCE"));
         }
         // meadow over the whole knoll (vanilla decoration was swept with the trees)
@@ -149,6 +149,16 @@ public final class ScarecrowHill implements SitePlanner {
         }
     }
 
+    /** Highest solid ground at a column: the planned mound surface if there is one, else the hill model. */
+    private static int surface(BlockPlan plan, Hill g, int x, int z) {
+        int t = g.top(x, z);
+        for (int y = t + 3; y >= t - 3; y--) {
+            BlockSpec b = plan.get(x, y, z);
+            if (b != null && (b.material().equals("GRASS_BLOCK") || b.material().equals("DIRT") || b.material().equals("COARSE_DIRT"))) return y;
+        }
+        return Math.min(t, g.base.top(x, z) + g.lift(x, z));
+    }
+
     private static boolean crowded(BlockPlan plan, Hill g, int x, int z) {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
@@ -185,16 +195,19 @@ public final class ScarecrowHill implements SitePlanner {
                 if (pose == 2 && r == reach) ay = sh - (reach > 1 ? 1 : 0);   // tired arms
                 plan.set(ax, ay, az, BlockSpec.of("SPRUCE_FENCE"));
                 if (pose == 1 && sd > 0 && r == reach) plan.set(ax, sh, az, BlockSpec.of("SPRUCE_FENCE"));
+                if (pose == 2 && r == reach && ay < sh) plan.set(ax, sh, az, BlockSpec.of("SPRUCE_FENCE"));   // elbow: no corner-only joint
             }
             if (Rand.u(s, 7 + sd) < 0.35) {
                 int ex = x + arms.dx * sd * (reach + 1), ez = z + arms.dz * sd * (reach + 1);
                 plan.set(ex, sh, ez, BlockSpec.of("SPRUCE_TRAPDOOR", "facing=" + (sd > 0 ? arms.id() : arms.opposite().id()) + ",half=top,open=true"));
             }
         }
-        // a lantern hung from one arm on some
+        // a lantern hung from one arm on some (only under an arm block, never in the air)
         if (Rand.u(s, 9) < 0.3) {
             int lx = x - arms.dx * reach, lz = z - arms.dz * reach;
-            if (plan.get(lx, sh - 1, lz) == null) plan.set(lx, sh - 1, lz, BlockSpec.of("LANTERN", "hanging=true"));
+            BlockSpec arm = plan.get(lx, sh, lz);
+            if (arm != null && arm.material().equals("SPRUCE_FENCE") && plan.get(lx, sh - 1, lz) == null)
+                plan.set(lx, sh - 1, lz, BlockSpec.of("LANTERN", "hanging=true"));
         }
         // head: carved pumpkin, a lantern head (glows) on three, a hay-sack head on others
         int hy = sh + 1;
@@ -251,6 +264,7 @@ public final class ScarecrowHill implements SitePlanner {
         plan.set(x0 + 3, deck + 1, z0 + 2, BlockSpec.of("DECORATED_POT", "facing=south"));
         plan.set(x0 + 1, deck + 1, z0 + 3, BlockSpec.of("BAMBOO_MOSAIC_SLAB", "type=bottom"));
         plan.set(x0 + 2, deck + 3, z0 + 2, BlockSpec.of("LANTERN", "hanging=true"));
+        plan.set(x0 + 2, deck + 4, z0 + 2, BlockSpec.of("IRON_CHAIN", "axis=y"));   // up to the ridge, not in the air
         Roofs.gable(plan, x0, z0, x1, z1, deck + 3, true, 1, Roofs.thatch(Mat.of("SPRUCE_PLANKS")), s);
         // open gables: take the infill back out under the ridge so it reads as an open pavilion
         for (int z = z0 + 1; z <= z1 - 1; z++) {

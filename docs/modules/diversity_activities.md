@@ -65,7 +65,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 - 캐릭터마다 하루 3개, 주 1개. 날짜·캐릭터 id 로 시드를 고정해 굴린다(재접속해도 같음). 하루 1번 무료로 하나를 바꿀 수 있다.
   자기 숙련에 맞는 의뢰만 나온다. 전문기술이 하나도 없으면 1단계 의뢰가 나온다(누구나 시작할 수 있게).
 - 진행: 수락 후의 `CRAFT`/`GATHER` 활동만 센다(이미 만든 물건 제출 없음 → 시장에서 사 와 넘기는 악용 없음). 걸작(품질 4)이 하나라도 섞이면 보상 +50%.
-- 의뢰판: 루멘 항구 의뢰판(3D 표시 모델 + 상호작용, 위치는 설정), `/활동` 의뢰 탭, NPC 대화 행동 `commission_board`.
+- 의뢰판: 루멘 항구 의뢰판(3D 표시 모델 + 상호작용, 위치는 설정 — 기본값은 퀘스트 게시판 동쪽 북쪽 길가, 길을 향함), `/활동` 의뢰 탭, NPC 대화 행동 `commission_board`.
 - 재화 **장인 인장**(`Currency.ARTISAN_SEAL`): 의뢰·대회·경주 메달로만 얻는다. 장인 상점(`content/shops/artisan_seals.yml`, 탭 3개 한도)에서
   낚싯대(연장), 보호·축복 주문서, 원석과 귀한 재료(네잎클로버·호박·송진)로 바꾼다. 주간 한도가 있다. 축제 낚싯대는 대회 첫 우승으로만 얻는다.
 
@@ -97,6 +97,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 - `content/races/*.yml`: 지역, 방식(`foot` 맨발 | `mount` 탈것 | `any`), 출발점, 체크포인트(`{at: [x, z]}` 또는 `{poi: id, offset: [dx, dz]}`,
   높이는 땅에 붙임), 바퀴 수, 메달 시간(금·은·동), 레벨.
 - 출발 아치(3D 모델)를 오른쪽 클릭 → 3초 카운트다운 → 시작. 링(3D 모델)은 그 주자에게만 다음 것과 그다음 것이 보인다. 보스 바 타이머.
+- 출발 자리가 벽 속이거나 공중이면(허브가 다시 지어져 자리가 바뀐 경우) 4칸 안의 가장 가까운 설 자리로 옮긴다.
 - 판정: 링 반경 안을 순서대로 지나야 한다. 매 초 수평 속도 상한(맨발 9.5칸/초, 탈것 18칸/초), 텔레포트·비행·겉날개 = 실격.
   스킬을 쓴 주행은 **자유 기록**으로 따로 센다(정석 기록 순위와 분리) — 막지 않고 나눈다.
 - 보상: 완주 경험치 `xp` 마리분(코스 레벨). 코스마다 하루 첫 완주 100%, 그 뒤 20%, 하루 10회까지. 메달 첫 달성 시 장인 인장, 모든 코스 금메달 칭호.
@@ -187,7 +188,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 | 콘텐츠 | `content/fish_records`(17), `tournaments`(8), `commissions`(일일 53·주간 10), `explore_milestones`(15), `races`(7), `titles/activities.yml`(22), `shops/artisan_seals.yml`, `zones/arena.yml` |
 | 퀘스트 분기 | 메인 4개 장(1장 선돌·브란, 2장 명찰·심장 태엽, 3장 길잡이·장부)과 사이드 5개(`fields_old_ram`, `rust_colossus_core`, `mire_witch_recipe`, `deep_three_names`, `belfry_crown_shard`). 갈림 단계 7개(`ch1_07`, `ch2_06`, `ch3_06`). 선택값마다 도감 한 편(`codex/lore_choices.yml`, 30편). 뒷대사 NPC 10명(브리타·고드·오나·포포·도르카·피핀·셀마·보리·그렌·세엘) |
 | 대화 연결 | 누리(`의뢰 게시판 관리인`): 장인 의뢰 → `commission_board`, 장인 인장 상점 `shop:artisan_seals`, 투기장 신청 → `arena_desk`. 메인 메뉴 아래 줄 50번 칸 `활동` |
-| 시험 | `ActivityLogicTest`, `CommissionMatchTest`, `BundledActivityContentTest`(검증기 0건·분량·만렙 시간), `ActivityLangTest`, `QuestBranchingTest` |
+| 시험 | `ActivityLogicTest`, `CommissionMatchTest`, `BundledActivityContentTest`(검증기 0건·분량·만렙 시간), `ActivityLangTest`, `QuestBranchingTest`, `LumenActivitySitesTest`(허브 경주 코스·의뢰 게시판이 `HubPlanner` 의 빈 바닥 위인지) |
 
 성장 속도 시뮬레이션(`BundledActivityContentTest`, 기본 설정): 사냥 36.2시간, 낚시 61.2, 채집 63.2, 제작 60.3, 투기장 63.0. 모든 경로가
 사냥의 1.0–2.0배 안에 든다. 이를 맞추려고 `modules/profession.yml` 의 캐릭터 경험치 비율을 채집 1.0, 낚시 1.6, 제작 0.5 로 올렸다.

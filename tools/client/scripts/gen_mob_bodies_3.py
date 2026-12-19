@@ -75,9 +75,8 @@ def script(only=None):
         {"server": ["time set noon", "weather clear", "rpgmob killall"]},
     ]
     row_z = PZ + 0.5
-    for zone, (ground, gap, mobs) in ROWS.items():
-        if only and zone not in only:
-            continue
+    for zone in only or ROWS:
+        ground, gap, mobs = ROWS[zone]
         cmds = ["gamemode creative {player}", f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 10} {ground}"]
         pos = xs(len(mobs), gap)
         for (mid, lvl, rank), x in zip(mobs, pos):

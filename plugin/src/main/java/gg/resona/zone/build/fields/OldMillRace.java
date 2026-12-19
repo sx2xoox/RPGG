@@ -32,7 +32,7 @@ public final class OldMillRace implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -124,12 +124,14 @@ public final class OldMillRace implements SitePlanner {
         for (int x = -76; x <= -58; x++) {
             for (int z = RZ_HEAD - 14; z <= RZ_HEAD + 6; z++) {
                 Ground.Col c = g.col(x, z);
-                if (!c.wet() || plan.get(x, WATER, z) != null) continue;
+                // the pond is terrain water (its own level, not the race's WATER): pads float on its surface
+                int wl = c.water();
+                if (!c.wet() || wl < c.top() || plan.get(x, wl, z) != null) continue;
                 double r = Rand.u(salt + 12, x, z);
-                if (c.water() - c.top() == 2 && r < 0.3) {
-                    plan.set(x, WATER - 1, z, BlockSpec.of("SEAGRASS"));
-                } else if (r < 0.06 && plan.get(x, WATER + 1, z) == null) {
-                    plan.set(x, WATER + 1, z, BlockSpec.of("LILY_PAD"));
+                if (wl - c.top() >= 2 && r < 0.3) {
+                    plan.set(x, c.top() + 1, z, BlockSpec.of("SEAGRASS"));
+                } else if (r < 0.06 && plan.get(x, wl + 1, z) == null) {
+                    plan.set(x, wl + 1, z, BlockSpec.of("LILY_PAD"));
                 }
             }
         }

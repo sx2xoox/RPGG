@@ -138,7 +138,7 @@ public final class DamageEngine {
         service.logger().info(String.format(java.util.Locale.ROOT,
                 "[dmg] %s skill=%s type=%s el=%s coef=%.3f weapon=%.0f-%.0f main=%.0f(x%.3f) amp=x%.3f crit=%s(x%.2f) "
                         + "mitig=%.3f lvl=%d>%d(x%.3f) dealt=x%.3f taken=x%.3f dr=%.3f -> formula=%.0f final=%.0f target=%s",
-                r.attacker().displayName(), r.sourceSkill(), r.type(), in.element(), in.coefficient(), in.weaponMin(), in.weaponMax(),
+                gg.resona.core.text.Text.plain(r.attacker().displayName()), r.sourceSkill(), r.type(), in.element(), in.coefficient(), in.weaponMin(), in.weaponMax(),
                 in.mainStat(), stat, Math.max(0.1, 1 + in.amplifier()), o.crit(), o.crit() ? Math.max(1, in.critDamage()) : 1.0,
                 o.mitigation(), in.attackerLevel(), in.defenderLevel(), level, in.dealtMultiplier(), in.takenMultiplier(),
                 in.damageReduction(), o.amount(), finalAmount, t.typeId()));

@@ -7,21 +7,28 @@ harbor_crate_dash:
   name: "<c:text>부두 상자 넘기"
   zone: lumen_harbor
   mode: foot
-  start: {at: [0, -22], yaw: 0}
+  # 길은 허브 설계(HubPlanner)의 빈 바닥만 지난다. LumenActivitySitesTest 가 확인한다.
+  start: {at: [1, -19], yaw: 0}
   checkpoints:
-    - {at: [18, -12]}
-    - {at: [28, 8]}
-    - {at: [14, 26]}
-    - {poi: lumen_lighthouse, offset: [-8, -6]}
-    - {at: [-16, 28]}
-    - {at: [-28, 8]}
-    - {at: [-16, -14]}
-  radius: 4
-  medals: [28, 34, 44]
+    - {at: [4, -10]}
+    - {at: [10, -4]}
+    - {at: [10, 4]}
+    - {at: [4, 10]}
+    - {at: [0, 21]}
+    - {at: [6, 26]}
+    - {at: [-6, 26]}
+    - {at: [-1, 17]}
+    - {at: [-4, 10]}
+    - {at: [-10, 4]}
+    - {at: [-10, -4]}
+    - {at: [-4, -10]}
+    - {at: [0, -15]}
+  radius: 3
+  medals: [24, 29, 38]
   level: 3
   rewards: {xp: 10, gold: [10, 20]}
   description:
-    - 하역꾼들이 점심시간에 하는 내기. 상자 사이로 광장을 한 바퀴 돈다.
+    - 하역꾼들이 점심시간에 하는 내기. 분수대를 반 바퀴 돌고 부두 끝을 찍은 다음, 나머지 반 바퀴를 돌아 온다.
 
 fields_mill_loop:
   name: "<c:text>방앗간 물길 달리기"

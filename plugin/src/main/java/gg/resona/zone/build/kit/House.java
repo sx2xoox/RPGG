@@ -114,6 +114,14 @@ public final class House {
         int dx = doorOnZ ? (s.x0() + x1) / 2 : (s.door() == Dir.WEST ? s.x0() : x1);
         int dz = doorOnZ ? (s.door() == Dir.NORTH ? s.z0() : z1) : (s.z0() + z1) / 2;
         door(plan, s, dx, G + 1, dz);
+        // the ground-floor window pass also ran over the door bay: drop its sill box (a closed top trapdoor at foot
+        // height) and flower from the doorstep, or the door is blocked (walk check, fields critique)
+        for (int h = 0; h <= 1; h++) {
+            int ox = dx + s.door().dx, oy = G + 1 + h, oz = dz + s.door().dz;
+            BlockSpec at = plan.get(ox, oy, oz);
+            if (at != null && (at.material().endsWith("_TRAPDOOR") || at.material().startsWith("POTTED_")
+                    || at.material().equals("FLOWERING_AZALEA") || at.material().equals("AZALEA"))) plan.remove(ox, oy, oz);
+        }
         Dir along = s.door().cw(1);
         Props.wallLantern(plan, dx + along.dx, G + 3, dz + along.dz, s.door(), s.trim().wood(), s.trim().lantern());
         int fx = dx + s.door().dx, fz = dz + s.door().dz;

@@ -95,7 +95,7 @@ def prelude(w, h, s, tag="t"):
 
 def client(w, h, s, user):
     return {"size": f"{w}x{h}", "gui_scale": s, "install_pack": "yes", "render_distance": 4, "lang": "ko_kr",
-            "username": user, "join": f"localhost:{PORT}", "game_dir": GAME_DIR, "memory_mb": 1280}
+            "username": user, "join": f"localhost:{PORT}", "game_dir": GAME_DIR, "memory_mb": 1024}
 
 
 def orban_basic(tag="a"):

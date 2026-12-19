@@ -27,7 +27,7 @@ public final class BransQuarry implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     @Override
@@ -91,7 +91,7 @@ public final class BransQuarry implements SitePlanner {
                 }
                 plan.set(x, c, z, step != null ? step : BlockSpec.of(surf));
                 if (surf.equals("GRAVEL")) plan.set(x, c - 1, z, BlockSpec.of("STONE"));
-                if (surf.equals("GRASS_BLOCK") && Rand.u(salt + 2, x, z) < 0.3) plan.set(x, c + 1, z, BlockSpec.of("SHORT_GRASS"));
+                if (step == null && surf.equals("GRASS_BLOCK") && Rand.u(salt + 2, x, z) < 0.3) plan.set(x, c + 1, z, BlockSpec.of("SHORT_GRASS"));
                 if (c == F && d < 20 && Rand.u(salt + 3, x, z) < 0.025) plan.set(x, c + 1, z, BlockSpec.of("STONE_BUTTON", "face=floor,facing=north,powered=false"));
             }
         }
@@ -242,8 +242,12 @@ public final class BransQuarry implements SitePlanner {
         }
         // boom toward the pit (west): rising from the mast at y+3 to the tip 11 out, 8 up
         int tipX = x, tipY = y, tipZ = z;
+        int prevY = y + 3;
         for (int i = 1; i <= 11; i++) {
             int bxx = x - i, byy = y + 3 + (int) Math.round(i * 0.72);
+            // a rise joins the previous timber under it (stairs): no corner-only touches that read as a broken boom
+            if (byy > prevY) plan.set(bxx + 1, byy, z, BlockSpec.of("SPRUCE_STAIRS", "facing=west,half=bottom,shape=straight"));
+            prevY = byy;
             plan.set(bxx, byy, z, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=x"));
             tipX = bxx;
             tipY = byy;

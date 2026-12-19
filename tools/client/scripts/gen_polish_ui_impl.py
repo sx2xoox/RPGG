@@ -59,7 +59,7 @@ def menu(label):
 
 def build(gs):
     g = geo(gs)
-    s: list = [{"wait_join": 300}, {"wait": 12}]
+    s: list = [{"wait_join": 900}, {"wait": 12}]
     if gs == 2:
         for x, y in CREATE:
             s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]

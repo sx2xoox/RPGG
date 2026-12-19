@@ -31,7 +31,7 @@ public final class PilgrimArch implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -116,8 +116,9 @@ public final class PilgrimArch implements SitePlanner {
             plan.set(rx + sx, Y + 4, z, BlockSpec.of("WAXED_WEATHERED_COPPER_CHAIN", "axis=y"));
             plan.set(rx + sx, Y + 3, z, BlockSpec.of("WAXED_WEATHERED_COPPER_LANTERN", "hanging=true"));
         }
-        plan.set(rx, Y + 4, z - 1, BlockSpec.of("YELLOW_WALL_BANNER", "facing=north"));
-        plan.set(rx, Y + 4, z + 2, BlockSpec.of("LIGHT_BLUE_WALL_BANNER", "facing=south"));
+        // banners hang on the lintel faces (a wall banner needs a block behind it, the LIGHT below is not one)
+        plan.set(rx, Y + 5, z - 1, BlockSpec.of("YELLOW_WALL_BANNER", "facing=north"));
+        plan.set(rx, Y + 5, z + 2, BlockSpec.of("LIGHT_BLUE_WALL_BANNER", "facing=south"));
         plan.set(rx, Y + 4, z, BlockSpec.of("LIGHT", "level=12"));
         // fence wings curving away, shrubs, milestone
         for (int sd = -1; sd <= 1; sd += 2) {

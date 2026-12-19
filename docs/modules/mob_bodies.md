@@ -453,6 +453,13 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
   배치 1 의 `rust_felling_axe` 는 `sprites/item/mob/` 에 있어 `mob_visuals.py` 를 다시 돌리면 사라진다(본 세션 확인 필요).
 - 콘텐츠: 기존 운반체·염색은 그대로 두고 `asset:`·`model:` 을 덧붙였다(팩에 없으면 예전 모습). 늑대는 배치 1 과 같이 `body: {material: wolf_armor, asset: …}`
   (몹 피해는 `setHealth` 로 들어가 늑대 갑옷 흡수와 상관없다).
+- 검수 상태 (2026-12-19): 팩 `build.py --strict` 경고 0, jar 짝 빌드, 단위 테스트 1125개 중 실패 2개(`LangKeysTest`·`EngravingContentTest` — 직업 후속 작업의
+  진행 중 키·각인 콘텐츠, 몬스터와 무관; `MobBodyContentTest`·`BodyRigTest`·`MobContentTest` 통과). **서버 쪽 확인**(개인 서버 사본, 클라이언트 없음 —
+  콘솔 `rpgmob spawn` 후 `data get entity`): 28종 모두 콘텐츠 경고 없이 생성되고, 사람형은 `equippable.asset_id = resona:mob_<id>`(가슴·다리·발) + 머리 `item_model`
+  + 손 모델, 늑대는 `body` 슬롯 `asset_id`, 리그·부품은 승객 `ItemDisplay` 의 `item_model`(전갈 3종·모래벌레·회오리 가면+고리 3·유리 망령·군주+조각·눈보라 망령·
+  이세라 치마·망토·설인 가면·갈기·산양 뿔·늙은 뿔+깃발·물지게·목걸이·오르빈 얼음)이 붙는다. **실제 클라이언트 검수는 아직 없다**: 2026-12-18 23:50–12-19 01:56
+  다섯 번 시도했지만 상자 부하(load 25–120, 4코어)·메모리(가용 1–5 GB, OOM 종료)로 클라이언트가 접속 전에 죽거나, 접속해도 청크를 그리지 못해 하늘만 찍혔다.
+  검수 스크립트 `mob_bodies_2_g2.yml`(28종 × 3·8·16블록 × 낮·밤 × 정지·공격, 피격·사망)은 준비돼 있다 — 부하가 낮을 때 `gen_mob_bodies_2.py` 주석의 명령으로 돌린다.
 
 ### 6.5 배치 3 진행 (2026-12-18)
 생성기 `tools/pack/art/mob_bodies_3.py`(그림 모듈 `mob_bodies_3_{rigs,shells,casters}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/3/`
@@ -490,6 +497,34 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
   바닐라 마녀 모자는 머리 위 12 텍셀(텍셀 y 44.5)까지 올라가 모델 좌표 범위(−16..32)를 넘으므로, 머리 부품은 텍셀 y − 18 로 내려 그리고 `at` y = 26 텍셀 × 0.9375 / 16 = 1.5234375 를 준다.
   모자 챙(x 3..13, y 32..34)보다 한 텍셀 넓게 덮어야 머리를 돌릴 때(부품 갱신 2° 문턱 + 2틱 보간) 모자가 비치지 않는다. 헤사 바구니도 약초가 텍셀 y 37.6 까지 올라가 8 내려 그렸다(`at` y 0.9375).
 - 소환사 로브는 배치 4 의 `robe()` 를 import 해 쓴다(같은 침묵교단, 심연 분파는 금 대신 은·점판암). 배치 4 가 `robe()` 를 바꾸면 사제 로브도 바뀐다.
+
+### 6.6 배치 4 진행 (2026-12-19)
+생성기 `tools/pack/art/mob_bodies_4.py`(그림 모듈 `mob_bodies_4_{cult,rigs}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/4/`
+(`heads_1..2.png` = 3D 머리, `robes_1..2.png` = 로브·망토 부품, `rigs_1..4.png` = 리그, `shells.png` = 피글린 브루트 껍질, `hands.png` = 새 손 모델),
+실제 클라이언트 검수 `tools/client/scripts/gen_mob_bodies_4.py` → `mob_bodies_4_g2.yml`, 결과 `resourcepack/build/screens/polish/mobs4/impl/`.
+약탈자 계열(vindicator·illusioner·evoker·pillager) 기반 교체(§4.5 swap)는 결정이 없어 **하지 않았다** — 전부 문서의 대안 H+P 다.
+
+| 몬스터 | 들어간 것 | 남은 것 |
+|---|---|---|
+| `hush_zealot` | H+P: 3D 머리 `zealot_hood`(입 자리 금실 X 자 검은 두건 — 일리저 머리·코를 모두 덮음) + 로브 `zealot_robe`(검은 교단 로브 + 금 새김 띠 + 보라 허리띠, 팔짱 위를 덮는 앞판) + 손 `mob/hush_axe`(기존) | 공격 때 들린 회색 소매·손 |
+| `zealot_flagellant` (09) | 같은 두건 + `flagellant_robe`(등이 찢겨 붉은 상처 줄) + 손 `mob/flagellant_scourge`(새 채찍) | 같음 |
+| `rare_bell_thief` (10) | 3D 머리 `bell_thief_hood`(회색 두건 + 보라 천 조각) + `bell_thief_cloak`(회색 도둑 망토 + 허리 종추 3, 보라 테) | 같음 |
+| `hush_cantor` | 3D 머리 `cantor_mask`(입을 크게 벌린 금 가면, 입 안 검정) + `cantor_robe`(검은 성가 로브 + 보라 영대 + 금 종 단추) | 시전 중 바닐라 팔 |
+| `grand_cantor` | 3D 머리 `grand_cantor_head`(가면 + 높은 성가대장 관) + `grand_cantor_robe`(로브 + 뒤로 늘어진 보라 망토) + 손 `mob/cantor_baton` | 같음 |
+| `archbishop_serban` (보스 1.6) | 3D 머리 `serban_mitre`(높은 금테 주교관 + 금 종 꼭지, 흰 수염) + `serban_vestment`(보라·검정 제의, 금 자수 띠, 지우다 만 기사단 종 문장, 금테 긴 망토) + 등 뒤 `serban_rose`(깨진 장미창 고리, 보라·자홍 유리 + 흑암 틀 — 보스 실루엣) + 손 `mob/serban_crozier`(종 모양 홀) | 장미창은 돌지 않는다: 부품 `spin` 은 세로축 회전이라 등 뒤 원판이 몸을 쓸고 지나간다. 바퀴처럼 도는 회전(앞뒤 축)은 리그 API 에 없다 |
+| `hush_crossbowman` | H+P: 3D 머리 `hush_kettle_hat`(검은 쇠 케틀 햇 + 금 테) + `hush_tunic`(검은 교단 튜닉) + `hush_quiver`(종이쪽 감긴 볼트통). 석궁 바닐라 | — |
+| `hush_executioner` | S `mob_hush_executioner`(검은 가죽 조끼 + 맨팔 붕대 + 무거운 장화) + 3D 머리 `executioner_hood`(눈구멍 원뿔 두건, 끝이 뒤로 처짐, 금 종 한 점) + 손 `mob/executioner_axe`(기존) | — |
+| `hush_vanguard` | S `mob_hush_vanguard`(검은 판금 + 금 맹세 문양 + `wings` 보라 교단 망토) + 3D 머리 `vanguard_helm`(검은 종 투구 + 금 테, 볏 대신 금 종) + 손 `mob/hush_halberd`(기존) | — |
+| `bell_ember` · `bell_ember_cold` (09) | R `bell_ember{,_b,_atk}` · `bell_ember_cold{…}`(앞이 찢긴 작은 종, 찢긴 틈의 불빛 15, 불씨 꼬리 / 녹청 + 얼음빛) + 별 부품 `bell_ember_shard{,_cold}`(spin 120), `bob` | — |
+| `belfry_gargoyle` · `belfry_gargoyle_moss` (09) | R `gargoyle{,_up,_down,_atk}` · `gargoyle_moss{…}`(흑암 피부 + 금맥, 흑암 뼈대 박쥐 날개, 보라 눈, 이끼 반점), `pitch` | `_perch`(앉은 석상) 프레임 없음 — 바닐라 팬텀은 앉지 않는다 |
+| `hush_echo` | R `hush_echo{,_b}`(흰 종이 띠가 입 모양 윤곽을 그리는 두루마리 + 진주빛 심), `bob` | — |
+| `herald_of_silence` (월드 보스 2.8) | R `herald{,_a,_b,_atk}` + `herald_core`(종 입 속 보라 빛 15) + **`herald_shards`(이번 회차 추가)** | 아래 |
+
+`herald_of_silence` 이번 회차 변경(보스는 보스처럼 — 크기·고유 실루엣·겹친 디테일):
+- **멍에(headstock)**: 종을 매달던 검은 쇠 멍에가 어깨 뒤에 가로로 박혀 있다(모델 x −14..30, 몸 폭의 1.5배). 양 끝 금 마개 + 끊긴 쇠사슬 4마디(걸음 프레임마다 반대로 흔들림, 공격 때 뒤로 젖혀짐). 16블록에서 T 자 실루엣 — 고철 거인·녹슨 골렘과 겹치지 않는다.
+- **보라 균열**: 찢긴 종 입에서 종 몸을 타고 오르내리는 발광 균열 7조각(`vio.3`, 밝기 15). 밤에 보스 위치가 보인다. 강조색은 종 속 빛과 같은 보라 하나.
+- **도는 종 파편** `herald_shards`: 깨진 종 입술 조각 5개(금 입술 + 청동 판 + 보라 발광 끊긴 단면)가 몸 둘레 19.5–21 단위(콘텐츠 크기 2.8 에서 약 3.5블록)를 24°/초로 돈다. 보스 부품 수 3(상한 5).
+- **종 몸 가로줄 정리**: 모든 단에 있던 금 가로줄을 소리 띠(bow)와 어깨에만 남겨 몸통이 계단 피라미드가 아니라 하나의 종으로 읽히게 했다.
 
 ## 7. 위험 · 미해결
 - **약탈자 계열 swap 은 결정이 필요하다**(§4.5). 거부되면 15종이 H+P 로 가고, 바닐라 약탈자 얼굴·손·팔 일부가 남는다 — "바닐라 몸 0" 목표는 swap 없이 닿지 않는다.

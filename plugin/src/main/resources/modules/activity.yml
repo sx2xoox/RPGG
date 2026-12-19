@@ -17,12 +17,13 @@ commissions:
   daily: 3
   weekly: 1
   rerolls-per-day: 1
-  # 루멘 항구 광장의 의뢰 게시판. y 를 빼면 땅 높이에 세운다. yaw = 게시판 앞면이 보는 방향.
+  # 루멘 항구 의뢰 게시판: 퀘스트 게시판(누리) 동쪽, 북쪽 길가. y 를 빼면 땅 높이에 세운다. yaw = 게시판 앞면이 보는 방향
+  # (270 = 동쪽 길). 자리는 허브 설계의 빈 바닥이어야 한다(LumenActivitySitesTest).
   board:
     world: ""
-    x: 9.5
-    z: -6.5
-    yaw: 90
+    x: -3.5
+    z: -17.5
+    yaw: 270
 
 races:
   enabled: true

@@ -59,7 +59,7 @@ def freeze(on):
 
 def script(rows, name):
     steps = [
-        {"wait_join": 300},
+        {"wait_join": 900},  # the shared box can take minutes to start a client
         {"wait": 8},
         # character creation (fresh account): same clicks as mob_visuals_g2
         {"click": {"button": "left", "x": 533, "y": 227}}, {"wait": 3},
@@ -71,7 +71,7 @@ def script(rows, name):
                     f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 8} grass_block",
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 10} {PZ + 8} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
-        {"wait_world": 180},
+        {"wait_world": 400},
         {"server": ["time set noon", "weather clear", "rpgmob killall", "effect give {player} night_vision 1 0 true",
                     "gamerule send_command_feedback false", "gamerule log_admin_commands false"]},
         {"clear_chat": None},

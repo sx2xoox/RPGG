@@ -139,7 +139,30 @@ public final class RaceService {
         double[] s = resolve(d.start());
         double y = Double.isNaN(s[2]) ? ground(w, s[0], s[1]) : s[2];
         if (Double.isNaN(y)) return null;
-        return new Location(w, s[0] + 0.5, y, s[1] + 0.5, d.startYaw(), 0);
+        Location at = new Location(w, s[0] + 0.5, y, s[1] + 0.5, d.startYaw(), 0);
+        return roomy(at) ? at : nearestRoom(at);
+    }
+
+    /** Feet and head blocks are passable and the block below is not (no start inside a wall or over a drop). */
+    private static boolean roomy(Location at) {
+        var feet = at.getBlock();
+        return feet.isPassable() && feet.getRelative(0, 1, 0).isPassable() && !feet.getRelative(0, -1, 0).isPassable();
+    }
+
+    /** The closest roomy spot within 4 blocks (rings outward, a few blocks up or down); the start itself if none. */
+    private static Location nearestRoom(Location at) {
+        for (int r = 0; r <= 4; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    for (int dy : new int[]{0, 1, -1, 2, 3}) {
+                        Location c = at.clone().add(dx, dy, dz);
+                        if (roomy(c)) return c;
+                    }
+                }
+            }
+        }
+        return at;
     }
 
     // ------------------------------------------------------------------ arches

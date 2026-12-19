@@ -10,7 +10,7 @@ client:
 server:
   op: true
 steps:
-- wait_join: 300
+- wait_join: 900
 - wait: 12
 - click:
     button: left

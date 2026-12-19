@@ -53,9 +53,16 @@ public final class Fx {
         return new ItemStack(fallback);
     }
 
-    /** Item display; {@code viewer} non-null = only that player sees it. */
+    /**
+     * Item display facing {@code yaw}; {@code viewer} non-null = only that player sees it. The entity itself is spawned
+     * unrotated: a display renders its own yaw on top of the transformation, so a rotated {@code at} would turn the
+     * model twice (a board set to face west ended up edge-on to the player).
+     */
     public static ItemDisplay item(Plugin plugin, Location at, ItemStack stack, float scale, float yaw, String owner, @Nullable Player viewer) {
-        return at.getWorld().spawn(at, ItemDisplay.class, d -> {
+        Location flat = at.clone();
+        flat.setYaw(0);
+        flat.setPitch(0);
+        return at.getWorld().spawn(flat, ItemDisplay.class, d -> {
             tag(d, owner);
             if (viewer != null) d.setVisibleByDefault(false);
             d.setItemStack(stack);

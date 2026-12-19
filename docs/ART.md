@@ -1454,6 +1454,7 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 | `tools/pack/art/mob_bodies_1.py` (+ `_rigs.py`, `_shells.py`) | 들판·녹슨 숲. 실행하면 `models/mob_body/*`, `textures/item/mob_body/*`, `sprites/equipment/mob_*`, `sprites/item/mob/*`(새 손 모델), `items/mob_bodies_1.yml`, `equipment/mob_bodies_1.yml`, 미리보기 `resourcepack/build/previews/mob_bodies/1/` |
 | `tools/pack/art/mob_bodies_2.py` (+ `_heads`, `_hands`, `_skins`, `_wolves`, `_parts`, `_rigs`) | 유리 사구·침묵의 설원. 같은 출력 + `items/mob_bodies_2.yml`·`equipment/mob_bodies_2.yml`, 새 손 모델 스프라이트는 `sprites/item/mob_body/`(`mob_visuals.py` 가 `sprites/item/mob/` 를 지우므로), 미리보기 `resourcepack/build/previews/mob_bodies/2/`(`rigs_*.png` = R 리그, `rig_heads.png` = 이세라 머리). 검수 `tools/client/scripts/gen_mob_bodies_2.py --rigs/--rest` |
 | `tools/pack/art/mob_bodies_3.py` (+ `_rigs`, `_shells`, `_casters`) | 잿빛 늪·공허 심연(28종). 같은 출력 + `items/mob_bodies_3.yml`·`equipment/mob_bodies_3.yml`, 손 모델 스프라이트 `sprites/item/mob_body/`, 미리보기 `resourcepack/build/previews/mob_bodies/3/`(`bodies_*.png` 리그·부품·로브, `heads.png`, `shells.png`, `hands.png`). 검수 `tools/client/scripts/gen_mob_bodies_3.py` → `resourcepack/build/screens/polish/mobs3/impl/` |
+| `tools/pack/art/mob_bodies_4.py` (+ `_cult`, `_rigs`) | 무너진 종탑 + 월드 보스(15종). 같은 출력 + `items/mob_bodies_4.yml`·`equipment/mob_bodies_4.yml`, 손 모델 스프라이트 `sprites/item/mob_body/`, 미리보기 `resourcepack/build/previews/mob_bodies/4/`(`heads_*.png`, `robes_*.png`, `rigs_*.png`, `shells.png`, `hands.png`). `_cult.robe()` 는 배치 3 심연 사제 로브도 쓴다. 검수 `tools/client/scripts/gen_mob_bodies_4.py` → `resourcepack/build/screens/polish/mobs4/impl/` |
 
 - **피격 틴트.** 숨긴 몸(R)은 바닐라 붉은 피격 색이 없다. `Body` 는 모든 면에 `tintindex 0`, 아이템 선언에 `custom_model_data` 색 틴트(기본 흰색)를 붙이고, 리그가 10틱 동안(바닐라 피격 색과 같은 길이) `0xFF7070` 을 준다. 그래서 리그 부품 텍스처는 흰 틴트 = 원래 색으로 칠한다(따로 밝게 보정하지 않는다).
 - **방향.** 아이템 디스플레이는 모델을 180° 돌려 그린다: 모델 −Z = 몸 앞, 모델 **+X = 몸 오른쪽**. 비대칭(오른팔·왼뿔)은 이 기준으로 놓는다.
@@ -1465,6 +1466,7 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 - **도는 부품.** 고리·궤도 조각은 모델 중심 (8, 8, 8) 을 축으로 그려 `spin` 을 준다(회오리 고리 셋은 방향과 속도를 달리하고 두 칸씩 비워 도는 게 보이게). 궤도 조각은 중심에서 13단위 떨어뜨려 둔다.
 - **약탈자 계열 H+P.** 소환사는 장비 층을 그리지 않으므로(§4.5) 이세라는 3D 머리(`Body(kind="head")`, 일리저 머리 10칸: 모델 y 4..14) + 손(시전 중에만) + 보이는 몸 위 부품(`hide_base: false`: 치마·등 부채)으로 입힌다.
 - **마녀 P(배치 3).** 마녀는 장비 층·머리 아이템을 안 그리고 손 아이템은 팔짱 속에 그린다 → 몸 전부를 부품으로 입힌다. 마녀 몸은 주민 모델 × 0.9375(일리저와 같은 비례)라 배치 4 로브 재단이 맞고, 바닐라 모자는 `neck` 머리 부품(`neck` [0, 1.40625, 0])으로 덮는다. 모자 끝(텍셀 y 44.5)이 모델 범위를 넘으므로 머리 부품은 텍셀 y − 18 로 내려 그리고 `at` y 1.5234375 를 준다. 덮개는 챙보다 한 텍셀 넓게(머리 회전 지연 여유). 들고 있는 물건(사발·국자)은 드레스 부품에 넣는다.
+- **보스 실루엣(배치 4).** 보스는 같은 지역 일반 몹과 겹치지 않는 큰 덩어리 하나를 몸 바깥으로 낸다: 세르반 = 등 뒤 장미창 원판, 적막의 전령 = 어깨 뒤 가로 멍에(몸 폭 1.5배) + 끊긴 쇠사슬 + 몸 둘레를 도는 종 파편 5(`spin` 24, 반지름 19.5–21 단위). 발광 강조색은 하나(전령 = 보라: 종 속 빛·균열·눈·파편 단면). `spin` 은 세로축 회전뿐이라 등 뒤 원판(장미창)을 바퀴처럼 돌릴 수는 없다 — 돌리면 몸을 쓸고 지나간다.
 
 ## 16. 바닐라 GUI 리스킨 — 나머지 화면 (vanilla-rest, 구현 완료)
 
@@ -1793,6 +1795,8 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
   떠돌이 상인 `wanderer_oso`(고글·가죽 앞치마 땜장이)·`wanderer_safira`(황토 머릿천 향신료 상인)·`wanderer_bello`(안경·지도 가방)·
   `wanderer_hera`(흰 쪽머리·남색 숄 골동품 노파), 상단주 `hans_grain`(들판)·`irma_timber`(녹슨 숲)·`karim_caravan`(사구)·
   `elsa_supply`(설원 누빈 겉옷)·`tun_herbs`(늪 두건). 미리보기 `resourcepack/build/previews/npc_skins/<id>.png`.
+  이 9명은 `content/npcs` 가 아니라 `content/world_events` 의 `skin:`(·`slim:`)으로 쓰인다. 팩 검사(`tools/pack/rpack/skins.py`)는
+  두 곳을 모두 보고, 체형(wide/slim)이 이벤트 정의와 다르면 오류를 낸다.
 - 색: 공명·균열은 vio/teal 램프를 발광 면에만, 나머지는 재질 램프(나무·놋·강철·양피지). 공명편은 보라 결정 + 청록 반짝임,
   균열은 vio.4 중심에서 ink 가장자리로 번진다.
 
