@@ -44,13 +44,14 @@ fireball_frost:              # 각인 id (전역 고유)
     replace: [ ... ]                                          # 착탄 액션 전체 교체(마지막 수단)
   hidden: false              # true = 신화 유물 전용(해금·목록에 안 나옴)
 ```
-형태(`form.type`):
+형태(`form.type`). zone·chain·echo 는 되풀이할 착탄 효과(피해·상태이상·치유·보호막, `delay` 안에 든 것 포함)가 없으면 검증기가 오류를 낸다.
+피해 없는 보조 스킬은 "자기 → 주변 아군"으로 넓히는 각인을 형태로, 피해를 덧붙이는 각인을 원소로 친다(스킬마다 종류 둘 이상, `EngravingContentTest`).
 
 | type | 바뀌는 것 | 매개변수 |
 |---|---|---|
 | `zone` | 착탄 액션을 그 자리의 지속 장판으로 감싼다(매 `interval` 틱 반복, 계수 × `power`) | `radius, duration, interval, power` |
 | `chain` | 착탄 액션을 연쇄로 감싼다(첫 대상 포함 `jumps`, 점프마다 × `falloff`) | `jumps, range, falloff` |
-| `echo` | 착탄 액션을 `delay` 틱 뒤 같은 자리에서 한 번 더(× `power`), 예고 원 표시 | `delay, power, radius` |
+| `echo` | 착탄 액션을 `delay` 틱 뒤 같은 자리에서 한 번 더(× `power`), 예고 원 표시. `radius` > 0 이면 두 번째 타격이 그 자리 반경 안 모두에게 번진다 | `delay, power, radius` |
 | `projectile` | 즉발 단일 대상 스킬을 투사체로(조준 방향 발사, 관통) | `speed, pierce, distance` |
 | `volley` | 투사체 수를 늘리고 계수를 나눈다 | `count, spread, power` |
 | `pierce` | 투사체 관통 수 | `pierce, power` |
@@ -68,7 +69,7 @@ fireball_frost:              # 각인 id (전역 고유)
   같은 적은 한 번만. 서버는 적마다 "마지막으로 맞힌 플레이어·스킬" 하나만 6초 동안 기억한다(맵 크기 = 살아 있는 전투 대상 수 이하).
 - **탁본**(`content/items/builds.yml`): 공명 탁본(정예·챔피언·월드 이벤트·균열 상자), 선명한 탁본(지역 보스·균열 7단계 이상·주간 의뢰),
   원형 탁본(월드 보스·균열 승천·도감 이정표). 탁본은 거래 가능(경제에 흐름을 만든다). 각인 자체는 거래되지 않는다.
-- 전체 규모: 90개 스킬 × 3~4 = 약 300개 각인, 숙련 합계는 직업당 수만 처치. 한 직업 완성이 수백 시간, 여섯 직업은 그 몇 배다.
+- 전체 규모: 90개 스킬에 각인 270개(+ 신화 유물 전용 숨은 각인 8개), 숙련 합계는 직업당 수만 처치. 한 직업 완성이 수백 시간, 여섯 직업은 그 몇 배다.
 - 관리자: `/rclass engrave unlock|lock|set|mastery <플레이어> ...`.
 
 ### 1.4 바꾸기
@@ -84,14 +85,19 @@ fireball_frost:              # 각인 id (전역 고유)
 ## 2. 공명 교차 (60레벨)
 - 스킬 창 43번 수정 홈. 60레벨부터 열린다. 클릭 → 직업 선택 → 그 직업 **기본 스킬**(전직·궁극기 제외) 목록 → 하나를 맞춘다.
 - 맞춘 스킬은 내 스킬처럼 단축 칸 1–5 중 아무 데나 끼운다(전용 6번째 키는 없다: 칸 하나를 내준다는 것 자체가 비용).
-- 제한: **위력 ×0.7, 재사용 대기 ×1.25**, 랭크는 레벨로 정해짐(60: 3, 75: 4, 90: 5). 원래 직업의 특성·시너지는 적용되지 않고
+- 제한: **위력 ×0.7, 재사용 대기 ×1.25(최소 8초, `crossing.min-cooldown`)**, 랭크는 레벨로 정해짐(60: 3, 75: 4, 90: 5).
+  빌린 스킬이 거는 상태이상은 지속 시간이 ×0.7, 중첩이 ×0.7(반올림, 최소 1)이고, 빌려 준 직업의 고유 자원(박자)은 쌓이지 않는다
+  (`EngravingApplier.borrowed`). 그렇지 않으면 감전·박자 같은 배율형 효과가 위력 감소를 받지 않아 그것만 빌리게 된다. 원래 직업의 특성·시너지는 적용되지 않고
   (그 직업 특성을 내가 가지지 않으므로), 내 직업 특성 중 "모든 스킬"에 거는 것만 적용된다. 무기 변형은 기본형을 쓴다.
   각인은 계정에 해금된 것이면 끼울 수 있다(다른 직업 캐릭터로 모은 각인이 여기서 쓰인다).
 - 금지 목록(`CrossRules`, 콘텐츠 로드 때 계산): 박자(`tempo`, `shared_tempo`) 같은 직업 고유 자원의 중첩에 비례하거나(`scale_by_stacks`) 그 자원이 있어야 발동하는(`when: status`) 스킬,
-  `stacks_from`·`previous_skill` 조건을 쓰는 스킬, `no_cross` 태그, 막기(`guard`) 스킬. 이런 스킬은 다른 직업에서 반쪽만 동작하기 때문.
-  박자를 *얻기만* 하는 스킬은 빌릴 수 있다(다른 직업에서는 박자가 작은 강화 효과로만 남는다).
+  `stacks_from` 을 쓰는 스킬, 박자 말고 다른 것을 거는 `previous_skill` 조건, `no_cross` 태그, 막기(`guard`) 스킬. 이런 스킬은 다른 직업에서 반쪽만 동작하기 때문.
+  박자를 *얻거나 버리기만* 하는 스킬(선무사 기본기 대부분)은 빌릴 수 있다. 빌리면 박자 부분이 빠진다. 직업마다 빌려 줄 수 있는 스킬이 셋 이상인지 `CrossRulesTest` 가 본다.
 - 바꾸기: 각인과 같은 장소 조건, 골드 `레벨 × 60`. 저장: 캐릭터(`clazz.build`).
-- 밸런스 기준(`CrossingBalanceTest`): 교차 스킬 하나를 넣은 바의 DPS 는 원래 바의 0.85–1.02 배(DpsSimulator, 60/80/100레벨).
+- 밸런스 기준(`CrossingBalanceTest`, DpsSimulator, 60/80/100레벨, 특성은 원래 직업 기준으로 계획): 자동 바의 가장 약한 스킬을
+  가장 좋은 교차 스킬로 바꾼 단일 대상 DPS 가 원래의 0.80–1.15 배. 1.06 배를 넘으면 대가가 있어야 한다 — 바꾼 칸이 유틸 스킬(바 피해의 8% 미만)이거나
+  다수 대상 피해가 줄어야 한다. 표는 `build/reports/crossing-balance.txt`. 알려진 예외 하나: 100레벨 뇌편사는 연타(lash_flurry)가
+  빌린 화살비보다 약하다(+8% 단일, +12% 다수). 교차가 아니라 파공자 스킬 쪽 수치 문제라 테스트의 `KNOWN` 에 이유와 함께 적어 두었다.
 
 ## 3. 고유 효과 (builds 모듈)
 
@@ -103,6 +109,10 @@ fireball_frost:              # 각인 id (전역 고유)
 | 전설 장신구 | 6 | 소환·지원·방어·치명·지속피해·원거리 축 |
 | 세트 4개 효과 | 기존 4 + 새 장신구 세트 3 | 4세트에 발동형 효과 |
 | 제작 걸작(이름 있는 설계도) | 6 | 품질(0–4)에 따라 효과 크기 0.8–1.0 |
+
+- 전설 무기는 고유 접사 두 줄 중 두 번째(`unique_*_2`)를 아이템에서 뺐다(`content/items/legendary_weapons.yml`, 접사 정의는 남겨 둠). 그 자리를 발동 효과가 채운다.
+- 드롭: 탁본은 지역 정예(6%)·지역 보스(60%)·균열 정예/수호자·월드 보스·지역 이벤트 상자, 전설 장신구·장신구 세트는 지역 보스(각 3%, 35/50레벨부터),
+  신화 유물은 `builds_mythic`(직업 필터) 표를 균열 수호자(1%)·월드 보스(3%)에서 70레벨부터 굴린다. 걸작은 `content/recipes/builds.yml`(보석세공·대장, 72–86레벨, 선명한 탁본 필요).
 
 ### 3.2 데이터 형식 (`content/unique_effects/*.yml`)
 ```yaml
@@ -126,12 +136,13 @@ frozen_vow:
         - {type: burst, element: frost, coefficient: 1.5, radius: 3}
   modifiers:                    # 상시 수정자(조건부 피해 배율)
     - {type: dealing, multiplier: 1.1, when: {element: frost}}
-  skill_patch: arcanist_mythic_fireball   # 신화 유물만: 숨은 각인 id
+  skill_patch: mythic_arcanist_fireball   # 신화 유물만: 숨은 각인 id(형태 두 개가 필요하면 목록: [a, b])
 ```
 - `when` 조건: `target_status`(+`min_stacks`), `self_status`, `element`, `source`(skill/basic/any), `skill_tag`, `min_distance`/`max_distance`,
   `below_health`(0–1, 자신), `target_below_health`, `crit`.
 - `do` 동작: `status`(to target/self/allies, radius), `remove_status`, `burst`(원소·계수·반경, at target/self), `chain`(점프·사거리·감쇠),
   `heal`/`shield`(최대 생명력 비율, self/allies 반경), `mana`, `cooldown`(모든 스킬 대기 −초), `summon`(아래), `spread`(대상의 지속피해를 주변으로).
+- `kill` 발동의 대상은 방금 죽은 적이다. 유효성 검사를 건너뛰므로 `at: target` 폭발·전파는 쓰러진 자리에서 일어나고, 죽은 대상에게 거는 상태이상은 의미가 없다(주변 `radius` 로 건다).
 - 발동이 일으킨 피해는 `unique:<id>` 출처로 표시되고, 다른 발동의 `hit`·`crit`·`kill` 을 다시 일으키지 않는다(무한 연쇄 차단, 전투 엔진의 중첩 한도도 그대로).
 
 ### 3.3 소환 축

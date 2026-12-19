@@ -116,16 +116,23 @@ public final class SkillMenu extends Menu {
         ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(def.icon(), null));
         String nameKey = learned ? "clazz.menu.skill.name" : "clazz.menu.skill.name_unlearned";
         b.name(Messages.item(nameKey, Text.ph("name", skillName(def)), Text.ph("rank", rank), Text.ph("max", Scaled.MAX_RANK)));
-        if (def.spec() != null) {
-            classes.classOf(session).map(c -> c.specs().get(def.spec())).ifPresent(sp ->
-                    b.lore(Messages.item("clazz.menu.skill.spec", Text.ph("spec", Text.mm(sp.name())))));
+        // one tag line under the name: 궁극기 / 전직 · <spec>, then "든 무기에 따라 바뀐다" on the same line, so the
+        // tallest level-60 tooltips still fit a 1080p screen at GUI scale 4 (SkillTooltipTextTest)
+        Component tag = null;
+        if (def.tags().contains(gg.resona.clazz.content.ClassContentValidator.ULTIMATE_TAG)) {
+            tag = Messages.item("clazz.menu.skill.ultimate");
+        } else if (def.spec() != null) {
+            tag = classes.classOf(session).map(c -> c.specs().get(def.spec()))
+                    .map(sp -> Messages.item("clazz.menu.skill.spec", Text.ph("spec", Text.mm(sp.name())))).orElse(null);
         }
+        if (def.hasVariants())
+            tag = tag == null ? Messages.item("clazz.menu.skill.by_weapon") : tag.append(Messages.item("clazz.menu.skill.by_weapon_tail"));
+        if (tag != null) b.lore(tag);
         if (!learned) b.lore(Messages.item("clazz.menu.skill.unlearned"));
         b.blankLine();
         // wrapped here, not by the client: the client breaks lines past ~170 px with no indent (LoreWrap)
         for (String line : skills.resolved(session, def).description())
             b.lore(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH, false));
-        if (def.hasVariants()) b.lore(Messages.item("clazz.menu.skill.by_weapon"));
         b.blankLine();
         b.lore(gg.resona.core.text.LoreWrap.wrapAll(skills.describe(session, def, rank, true)));
         b.blankLine();

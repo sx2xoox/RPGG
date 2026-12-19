@@ -72,17 +72,23 @@ def script(rows, name):
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 10} {PZ + 8} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
         {"wait_world": 180},
-        {"server": ["time set noon", "weather clear", "rpgmob killall", "effect give {player} night_vision 1 0 true"]},
+        {"server": ["time set noon", "weather clear", "rpgmob killall", "effect give {player} night_vision 1 0 true",
+                    "gamerule send_command_feedback false", "gamerule log_admin_commands false"]},
+        {"clear_chat": None},
     ]
     row_z = PZ + 0.5
     for zone, mobs in rows.items():
         ground = GROUND.get(zone, "grass_block")
         cmds = ["gamemode creative {player}", f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 8} {ground}"]
         for (mid, lvl, rank), x in zip(mobs, xs(len(mobs))):
-            cmds.append(f"tp {{player}} {x} {PY} {row_z} 180 0")
+            # /rpgmob spawn puts the mob 3 blocks ahead of the player (no block in the way): stand 3 blocks behind
+            # the slot facing it, then freeze that mob on the same tick so it cannot wander off its slot
+            cmds.append(f"tp {{player}} {x} {PY} {row_z + 3} 180 0")
             cmds.append(f"execute as {{player}} run rpgmob spawn {mid} {lvl}" + (f" {rank}" if rank else ""))
+            cmds.append(f"execute positioned {x} {PY} {row_z} run data merge entity @e[distance=..1.5,type=!player,"
+                        "type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}")
         cmds.append(f"tp {{player}} {PX} {PY} {PZ - 8} 0 5")
-        steps += [{"server": cmds}, {"wait": 2}, {"server": [freeze(True)]}, {"wait": 2}]
+        steps += [{"server": cmds}, {"wait": 2}, {"server": [freeze(True)]}, {"wait": 2}, {"clear_chat": None}]
         for tod in ("day", "night"):
             steps.append({"server": ["time set noon" if tod == "day" else "time set midnight"]})
             steps.append({"wait": 2})
@@ -125,6 +131,7 @@ def script(rows, name):
                   {"wait": 2.0}, {"screenshot": f"{zone}_row_after_death_clean"},
                   {"server": ["rpgmob killall", "kill @e[type=arrow]"]}, {"wait": 2}]
     steps += [{"server": ["rpgmob killall", "gamerule spawn_mobs true", "gamerule advance_time true",
+                          "gamerule send_command_feedback true", "gamerule log_admin_commands true",
                           f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY + 10} {PZ + 8} air",
                           f"forceload remove {PX - 20} {PZ - 28} {PX + 20} {PZ + 8}"]}, {"wait": 1}]
     return {

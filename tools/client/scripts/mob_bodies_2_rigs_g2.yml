@@ -44,6 +44,7 @@ steps:
   - fill 6580 100 6372 6620 110 6408 air
   - tp {player} 6600 100 6392 0 5
 - wait_world: 180
+- wait: 20
 - server:
   - time set noon
   - weather clear
@@ -175,25 +176,25 @@ steps:
   - tp {player} 6591.5 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6591.5 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6591.5 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: dunes_rigs_prism_scorpion_hurt
 - server:
   - tp {player} 6600.5 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6600.5 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6600.5 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: dunes_rigs_prism_matriarch_hurt
 - server:
   - tp {player} 6605.0 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6605.0 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6605.0 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: dunes_rigs_sand_burrower_hurt
 - server:
   - tp {player} 6609.5 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6609.5 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6609.5 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: dunes_rigs_sand_breeze_hurt
 - server:
   - time set noon
@@ -340,25 +341,25 @@ steps:
   - tp {player} 6593.75 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6593.75 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6593.75 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: spirits_glass_wraith_hurt
 - server:
   - tp {player} 6598.25 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6598.25 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6598.25 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: spirits_wraith_lord_hurt
 - server:
   - tp {player} 6602.75 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6602.75 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6602.75 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: spirits_rime_wing_hurt
 - server:
   - tp {player} 6607.25 100.3 6397.0 0 12
 - wait: 1.5
 - server:
-  - execute positioned 6607.25 100 6400.5 run damage @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic
+  - execute positioned 6607.25 100 6400.5 run damage @e[distance=..2.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic
 - screenshot: spirits_mirror_queen_isera_hurt
 - server:
   - time set noon

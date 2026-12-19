@@ -346,6 +346,18 @@ def sec_far(w, h, s):
     return st
 
 
+def sec_a_tail(w, h, s):
+    """The end of A (fin1 was OOM-killed there): wheel, Q and 7, Escape pause menu over the box, Shift leaves."""
+    st = to_npc("orban") + [{"wait_world": 120}, {"clear_chat": None}] + talk(3) + shot("e1_orban_greet")
+    st += [{"click": {"button": "wheel_down"}}, {"wait": 0.6}] + shot("e2_wheel_down")
+    st += [{"key": "q"}, {"wait": 0.5}, {"key": "7"}, {"wait": 0.5}] + shot("e3_q_and_7")
+    st += [{"key": "Escape"}, {"wait": 1}] + shot("e4_pause_menu_over_box")
+    back = (w // 2, (h // s // 4 + 8 + 10) * s)
+    st += [{"click": {"button": "left", "x": back[0], "y": back[1]}}, {"wait": 1}] + shot("e5_back_from_pause")
+    st += probe("E_before_close") + shift(1.2) + shot("e6_after_shift_close") + probe("E_closed")
+    return st
+
+
 def sec_mira_first(w, h, s):
     st = to_npc("mira") + [{"wait_world": 60}, {"clear_chat": None}] + talk(2.5) + shot("m1_mira_first")
     st += key("f", 0.6) + [{"wait": 3.5}] + shot("m2_mira_first2_choices")
@@ -370,7 +382,7 @@ def fin_main():
     shared = "--shared" in sys.argv
     sfx = "_shared" if shared else ""
     write(fin_run("1", [sec_a], False, shared), f"hud_dialogue_int_fin1{sfx}.yml")
-    write(fin_run("2", [sec_b, sec_c, sec_far, sec_mira_first, sec_q2], True, shared), f"hud_dialogue_int_fin2{sfx}.yml")
+    write(fin_run("2", [sec_a_tail, sec_b, sec_c, sec_far, sec_mira_first, sec_q2], True, shared), f"hud_dialogue_int_fin2{sfx}.yml")
     write(fin_run("3", [sec_p, sec_g, sec_l], True, shared), f"hud_dialogue_int_fin3{sfx}.yml")
     for w, h, sc in ((1280, 720, 3), (1920, 1080, 2), (1920, 1080, 3), (1920, 1080, 4), (1280, 960, 4)):
         doc = size_run(w, h, sc)

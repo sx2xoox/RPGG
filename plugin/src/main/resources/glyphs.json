@@ -5523,6 +5523,20 @@
       "height": 221,
       "ascent": 13
     },
+    "menu.bg.cross": {
+      "font": "resona:menu_builds",
+      "char": "\ue000",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
+    "menu.bg.engrave": {
+      "font": "resona:menu_builds",
+      "char": "\ue001",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
     "menu.bg.equipment": {
       "font": "resona:menu",
       "char": "\ue009",

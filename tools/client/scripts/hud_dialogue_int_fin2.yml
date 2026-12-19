@@ -44,6 +44,62 @@ steps:
   - gamemode adventure {player}
   - effect give {player} minecraft:resistance 600 4 true
 - wait: 2
+- wait_world: 120
+- clear_chat
+- click: right
+- wait: 3
+- screenshot: e1_orban_greet
+- click:
+    button: wheel_down
+- wait: 0.6
+- screenshot: e2_wheel_down
+- key: q
+- wait: 0.5
+- key: '7'
+- wait: 0.5
+- screenshot: e3_q_and_7
+- key: Escape
+- wait: 1
+- screenshot: e4_pause_menu_over_box
+- click:
+    button: left
+    x: 640
+    y: 216
+- wait: 1
+- screenshot: e5_back_from_pause
+- server:
+  - say probe E_before_close
+  - rpgdialogue info
+  - attribute {player} minecraft:movement_speed base get
+  - data get entity {player} abilities.walkSpeed
+  - data get entity {player} SelectedItemSlot
+  - data get entity {player} Pos
+- wait: 0.6
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1.2
+- screenshot: e6_after_shift_close
+- server:
+  - say probe E_closed
+  - rpgdialogue info
+  - attribute {player} minecraft:movement_speed base get
+  - data get entity {player} abilities.walkSpeed
+  - data get entity {player} SelectedItemSlot
+  - data get entity {player} Pos
+- wait: 0.6
+- server:
+  - gamemode spectator {player}
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+  - execute as {player} at @s run execute if block ~ ~1.6 ~ minecraft:water run tp @s ~ ~1 ~
+- wait: 1.5
+- server:
+  - gamemode adventure {player}
+  - effect give {player} minecraft:resistance 600 4 true
+- wait: 2
 - wait: 1.5
 - click: right
 - wait: 2.5

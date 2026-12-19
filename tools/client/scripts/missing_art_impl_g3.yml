@@ -4,9 +4,10 @@ client:
   size: 1920x1080
   gui_scale: 3
   install_pack: 'yes'
-  render_distance: 4
+  render_distance: 2
   lang: ko_kr
   username: ResonaArtFill
+  memory_mb: 1536
 server:
   op: true
 steps:

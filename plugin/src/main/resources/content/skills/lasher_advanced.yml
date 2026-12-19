@@ -28,7 +28,11 @@ lashing_snare:
       area: {shape: cone, radius: 7, angle: 100, max: 5}
       effect: bind
       duration: [1.25, 1.25, 1.5, 1.5, 1.5]
-    - {type: particles, particle: dust, color: legendary, size: 1.2, shape: arc, radius: 6, angle: 100, points: 28, y: 1.1}
+      hit: {particle: trail, color: legendary, count: 10}
+    # 휘두른 채찍 자국: 낮에는 호박 먼지, 밤에는 스스로 빛나는 trail 이 읽힌다(먼지는 주변 밝기를 따라 밤에 검게 죽는다)
+    - {type: particles, particle: dust, color: legendary, size: 1.5, shape: arc, radius: 6, angle: 100, points: 34, y: 1.0}
+    - {type: particles, particle: trail, color: legendary, shape: arc, radius: 6.4, angle: 104, points: 40, speed: 0.6, y: 1.0}
+    - {type: particles, particle: trail, color: holy, shape: arc, radius: 4.6, angle: 96, points: 24, speed: 0.4, y: 0.8}
     - {type: particles, particle: crit, shape: arc, radius: 4, angle: 100, points: 10, y: 1.1}
     - {type: sound, sound: block.chain.place, volume: 1.0, pitch: 1.1}
   by_weapon:
@@ -44,9 +48,10 @@ lashing_snare:
           coefficient: {base: 2.8, per_rank: 0.11}
           hit: {particle: sweep_attack, count: 1}
         - {type: pull, area: {shape: cone, radius: 6, angle: 110, max: 5}, toward: caster, strength: 1.2, vertical: 0.15}
-        - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bind, duration: 1}
+        - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bind, duration: 1, hit: {particle: trail, color: legendary, count: 8}}
         - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bleed, duration: 5}
-        - {type: particles, particle: dust, color: physical, size: 1.2, shape: arc, radius: 5, angle: 110, points: 26, y: 1.0}
+        - {type: particles, particle: dust, color: physical, size: 1.4, shape: arc, radius: 5, angle: 110, points: 30, y: 1.0}
+        - {type: particles, particle: trail, color: physical, shape: arc, radius: 5.4, angle: 114, points: 36, speed: 0.6, y: 1.0}
         - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.1, pitch: 0.7}
 
 tether:
@@ -54,7 +59,7 @@ tether:
   spec: binder
   name: 목줄 걸기
   description:
-    - 적 하나의 목에 채찍을 건다. 5초 동안 그 둘레의 적이 매초 맞으며 그쪽으로 끌려가고, 묶인 적은 더 맞는다. 하나만 유지된다.
+    - 적 하나의 목에 채찍을 걸어 5초 동안 그 둘레의 적을 매초 때리며 끌어당긴다. 하나만 유지된다.
   # 장판이 땅이 아니라 적에게 붙어 다닌다(zone at: primary, follow). 가두리(땅에 고정)와 다른 점이다.
   # 매초 끌기는 플레이어를 건드리지 않는다(players: false). 5초 동안 매초 끌리면 PvP 에서 빠져나갈 수 없다.
   # 결박은 1.5초뿐이라(점감이면 더 짧다) 묶인 적 가산은 보통 첫 한두 번에만 들어간다.
@@ -72,6 +77,10 @@ tether:
       target: primary
       coefficient: {base: 0.8, per_rank: 0.05}
       hit: {particle: crit, count: 8}
+    # 목줄: 시전자 손에서 대상 목까지 이어진 줄. 장판이 맥동할 때마다(1초) 다시 그리고 1초 동안 남아 5초 내내 이어져 보인다
+    - {type: particles, particle: trail, color: legendary, shape: link, speed: 1.05, y: 1.3}
+    - {type: particles, particle: dust, color: legendary, size: 0.9, shape: link, y: 1.3}
+    - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.55, height: 1.7, turns: 2, points: 20, speed: 0.8, at: primary, y: 0.1}
     - type: zone
       at: primary
       follow: true
@@ -79,7 +88,7 @@ tether:
       duration: 5
       interval: 20
       limit: 1
-      ring: {particle: dust, color: legendary, size: 1.1, y: 0.2}
+      ring: {particle: trail, color: legendary, y: 0.25, speed: 0.6}     # 10틱마다 그리고 12틱 남는다: 끊기지 않는 테
       actions:
         - type: damage
           coefficient: {base: 1.3, per_rank: 0.03}
@@ -89,17 +98,20 @@ tether:
           coefficient: {base: 0.35, per_rank: 0.03}
           hit: {particle: sweep_attack, count: 1}
         - {type: pull, strength: 0.6, vertical: 0.05, players: false}
-        - {type: particles, particle: dust, color: legendary, size: 0.9, shape: ring, radius: 4, points: 20, y: 1.0}
+        - {type: particles, particle: trail, color: legendary, shape: link, speed: 1.05, y: 1.3}
+        - {type: particles, particle: dust, color: legendary, size: 1.2, shape: ring, radius: 4.3, points: 30, y: 0.3}
+        - {type: particles, particle: trail, color: holy, shape: ring, radius: 0.7, points: 10, speed: 1.0, at: primary, y: 1.5}
         - {type: sound, sound: block.chain.step, volume: 0.8, pitch: 1.3}
   by_weapon:
     chain_sickle:
       description:
-        - 적 하나에 사슬낫을 박아 끌어오고 출혈시킨다. 5초 동안 그 둘레의 적이 매초 맞으며 그쪽으로 끌려가고, 묶인 적은 더 맞는다. 하나만 유지된다.
+        - 적 하나에 사슬낫을 박아 끌어온다. 5초 동안 그 둘레의 적을 매초 끌어당긴다.
       actions:
         - type: damage
           target: primary
           coefficient: {base: 0.8, per_rank: 0.05}
           hit: {particle: sweep_attack, count: 1}
+        - {type: particles, particle: trail, color: muted, shape: link, speed: 1.05, y: 1.3}
         - {type: pull, target: primary, toward: caster, strength: 1.3, vertical: 0.2}
         - {type: status, target: primary, effect: bleed, duration: 5}
         - type: zone
@@ -109,7 +121,7 @@ tether:
           duration: 5
           interval: 20
           limit: 1
-          ring: {particle: dust, color: physical, size: 1.1, y: 0.2}
+          ring: {particle: trail, color: physical, y: 0.25, speed: 0.6}
           actions:
             - type: damage
               coefficient: {base: 1.3, per_rank: 0.03}
@@ -119,7 +131,8 @@ tether:
               coefficient: {base: 0.35, per_rank: 0.03}
               hit: {particle: sweep_attack, count: 1}
             - {type: pull, strength: 0.6, vertical: 0.05, players: false}
-            - {type: particles, particle: dust, color: physical, size: 0.9, shape: ring, radius: 4, points: 20, y: 1.0}
+            - {type: particles, particle: trail, color: muted, shape: link, speed: 1.05, y: 1.3}
+            - {type: particles, particle: dust, color: physical, size: 1.2, shape: ring, radius: 4.3, points: 30, y: 0.3}
             - {type: sound, sound: block.chain.step, volume: 0.8, pitch: 1.3}
 
 cinch:
@@ -127,7 +140,7 @@ cinch:
   spec: binder
   name: 조이기
   description:
-    - 채찍 고리로 지정한 곳을 조여 안의 적을 가운데로 끌어온다. 묶여 있던 적은 결박이 끊기며 크게 맞고 약해진다.
+    - 채찍 고리로 지정한 곳을 조여 적을 가운데로 끌어온다. 묶여 있던 적은 결박이 끊기며 크게 맞는다.
   material: iron_bars
   level: 60
   cost: [20, 19, 18, 17, 16]
@@ -141,7 +154,7 @@ cinch:
     - type: delay
       ticks: 10
       telegraph_radius: 5
-      telegraph: {particle: dust, color: legendary, size: 1.4, y: 0.15}
+      telegraph: {particle: trail, color: legendary, y: 0.2, speed: 0.3}    # 5틱마다 좁아지는 고리(밤에도 빛난다)
       actions:
         - type: damage
           area: {radius: 5}
@@ -159,15 +172,32 @@ cinch:
           duration: 5
         - {type: remove_status, area: {radius: 5}, who: enemies, effect: bind}
         - {type: pull, area: {radius: 5}, strength: 0.7, vertical: 0.1}
-        - {type: particles, particle: dust, color: legendary, size: 1.8, shape: ring, radius: 4.6, points: 36, y: 0.3}
-        - {type: particles, particle: dust, color: legendary, size: 1.2, shape: ring, radius: 2.2, points: 18, y: 0.8}
+        # 올가미가 조여 드는 모양: 넓은 고리 두 겹이 0.15초 간격으로 가운데까지 좁혀 들고, 다 조이면 불티가 튄다
+        - {type: particles, particle: dust, color: legendary, size: 2.0, shape: ring, radius: 4.6, points: 44, y: 0.3}
+        - {type: particles, particle: trail, color: legendary, shape: ring, radius: 4.8, points: 48, speed: 0.5, y: 0.3}
+        - {type: particles, particle: trail, color: legendary, shape: ring, radius: 4.8, points: 48, speed: 0.5, y: 1.1}
+        - type: delay
+          ticks: 3
+          actions:
+            - {type: particles, particle: trail, color: legendary, shape: ring, radius: 3.2, points: 34, speed: 0.4, y: 0.5}
+            - {type: particles, particle: dust, color: legendary, size: 1.6, shape: ring, radius: 3.2, points: 26, y: 0.9}
+        - type: delay
+          ticks: 6
+          actions:
+            - {type: particles, particle: trail, color: holy, shape: ring, radius: 1.6, points: 20, speed: 0.4, y: 0.7}
+            - {type: particles, particle: dust, color: legendary, size: 1.4, shape: ring, radius: 1.6, points: 14, y: 1.2}
+        - type: delay
+          ticks: 9
+          actions:
+            - {type: particles, particle: end_rod, shape: burst, count: 18, spread: 0.5, speed: 0.12, y: 0.9}
+            - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.5, height: 2.2, turns: 2, points: 18, speed: 0.5, y: 0.1}
+            - {type: sound, sound: block.chain.break, volume: 1.0, pitch: 1.4}
         - {type: sound, sound: block.chain.break, volume: 1.2, pitch: 0.8}
         - {type: sound, sound: block.note_block.snare, volume: 1.2, pitch: 0.6}
   by_weapon:
     chain_sickle:
       description:
-        - 사슬낫을 몸 둘레로 돌려 주변의 적을 끌어당기고 사슬로 조인다.
-        - 묶인 적은 결박이 끊어지며 더 큰 피해를 입고 약해진다. 조인 적은 출혈한다.
+        - 사슬낫을 몸 둘레로 돌려 주변의 적을 끌어당기고 사슬로 조인다. 묶여 있던 적은 결박이 끊기며 크게 맞는다.
       aim: self
       on_cast:
         - {type: sound, sound: block.chain.hit, volume: 1.2, pitch: 0.7, at: caster}
@@ -176,7 +206,7 @@ cinch:
         - type: delay
           ticks: 8
           telegraph_radius: 4.5
-          telegraph: {particle: dust, color: physical, size: 1.4, y: 0.15}
+          telegraph: {particle: trail, color: physical, y: 0.2, speed: 0.3}
           actions:
             - type: damage
               area: {radius: 4.5, at: caster}
@@ -194,7 +224,13 @@ cinch:
               duration: 5
             - {type: remove_status, area: {radius: 4.5, at: caster}, who: enemies, effect: bind}
             - {type: status, area: {radius: 4.5, at: caster}, effect: bleed, duration: 4}
-            - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 4.2, points: 34, at: caster, y: 0.8}
+            - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 4.2, points: 40, at: caster, y: 0.4}
+            - {type: particles, particle: trail, color: physical, shape: ring, radius: 4.4, points: 44, speed: 0.5, at: caster, y: 0.4}
+            - type: delay
+              ticks: 3
+              actions:
+                - {type: particles, particle: trail, color: legendary, shape: ring, radius: 2.8, points: 30, speed: 0.4, at: caster, y: 0.3}
+                - {type: particles, particle: end_rod, shape: ring, radius: 2.8, points: 12, speed: 0.04, at: caster, y: 0.4}
             - {type: sound, sound: block.chain.break, volume: 1.2, pitch: 0.8}
 
 # ---------------------------------------------------------------- 벽력수 (thunderlash)
@@ -226,9 +262,14 @@ lightning_lash:
       area: {shape: circle, radius: 1.6, offset: 9.5, max: 1}
       coefficient: {base: 1.4, per_rank: 0.02}
       element: lightning
-      hit: {particle: dust, color: lightning, count: 18}
-    - {type: particles, particle: dust, color: lightning, size: 1.0, shape: line, length: 11, points: 30, y: 1.2}
+      hit: {particle: trail, color: lightning, count: 18}
+    - {type: particles, particle: dust, color: lightning, size: 1.2, shape: line, length: 11, points: 34, y: 1.2}
+    - {type: particles, particle: trail, color: lightning, shape: line, length: 11, points: 40, spread: 0.08, speed: 0.5, y: 1.2}
     - {type: particles, particle: electric_spark, shape: line, length: 11, points: 16, y: 1.2}
+    # 끝 구간에 떨어지는 벼락: 위에서 내리꽂는 줄 + 땅의 끝 원(8~11칸)
+    - {type: particles, particle: trail, color: lightning, shape: spiral, radius: 0.18, height: 4.5, turns: 3, points: 30, speed: 0.45, offset: 9.5, y: 0}
+    - {type: particles, particle: trail, color: holy, shape: ring, radius: 1.6, points: 20, speed: 0.6, offset: 9.5, y: 0.15}
+    - {type: particles, particle: end_rod, shape: burst, count: 10, spread: 0.4, speed: 0.06, offset: 9.5, y: 0.4}
     - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.8, pitch: 1.6}
   by_weapon:
     chain_sickle:
@@ -245,8 +286,8 @@ lightning_lash:
           hit: {particle: electric_spark, count: 10}
         - {type: status, target: primary, effect: shock, duration: 5}
         # 던진 사슬(쇳빛) 위로 번개가 타고 간다. 끌기 전에 그려야 끈이 적이 서 있던 자리까지 닿는다.
-        - {type: particles, particle: dust, color: muted, size: 0.8, shape: link, y: 1.2}
-        - {type: particles, particle: dust, color: lightning, size: 0.6, shape: link, spread: 0.35, y: 1.2}
+        - {type: particles, particle: dust, color: muted, size: 0.9, shape: link, y: 1.2}
+        - {type: particles, particle: trail, color: lightning, shape: link, spread: 0.3, speed: 0.5, y: 1.2}
         - {type: particles, particle: electric_spark, shape: link, spread: 0.2, y: 1.2}
         - {type: pull, target: primary, toward: caster, strength: 1.0, vertical: 0.15}
         - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.0, pitch: 1.2, at: primary}
@@ -285,7 +326,10 @@ shock_burst:
       hit: {particle: electric_spark, count: 6}
     - {type: remove_status, target: primary, effect: shock}     # 소모는 마지막
     - {type: particles, particle: electric_spark, shape: sphere, radius: 2.5, points: 40, at: primary, y: 1.0}
-    - {type: particles, particle: dust, color: lightning, size: 1.6, shape: ring, radius: 3.2, points: 24, at: primary, y: 0.4}
+    - {type: particles, particle: dust, color: lightning, size: 1.6, shape: ring, radius: 3.2, points: 28, at: primary, y: 0.4}
+    - {type: particles, particle: trail, color: lightning, shape: ring, radius: 3.4, points: 34, speed: 0.6, at: primary, y: 0.3}
+    - {type: particles, particle: trail, color: holy, shape: sphere, radius: 1.1, points: 26, speed: 0.4, at: primary, y: 1.0}
+    - {type: particles, particle: end_rod, shape: burst, count: 14, spread: 0.3, speed: 0.15, at: primary, y: 1.0}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 0.6, pitch: 1.9, at: primary}
 
 finisher:
@@ -293,8 +337,7 @@ finisher:
   spec: thunderlash
   name: 끝내기
   description:
-    - 채찍 끝에만 벼락을 실어 내리친다. 4.5~7.5칸 사이의 적 하나만 맞는다.
-    - 더 가깝거나 멀면 빗나간다. 감전된 적은 감전이 끊어지며 더 큰 피해를 입는다.
+    - 채찍 끝에만 벼락을 실어 내리친다. 4.5~7.5칸 사이의 적 하나만 맞고, 더 가깝거나 멀면 빗나간다.
   # 가산 조건은 결박이 아니라 감전이다(보스는 결박되지 않지만 감전은 된다). 파공자의 "걸어 두느냐 깨느냐"를 감전에 옮겼다:
   # 끝내기와 벼락 터뜨리기가 같은 감전을 두고 다투고, 깨면 파티의 받는 피해 가산(중첩당 +8%)도 사라진다.
   material: trident
@@ -318,8 +361,19 @@ finisher:
       element: lightning
       hit: {particle: electric_spark, count: 16}
     - {type: remove_status, area: {shape: circle, radius: 1.6, offset: 6, max: 1}, who: enemies, effect: shock}   # 판정 뒤에 끊는다
-    - {type: particles, particle: dust, color: legendary, size: 0.9, shape: line, length: 6, points: 18, y: 1.2}
-    - {type: particles, particle: electric_spark, shape: burst, count: 24, spread: 0.6, y: 1.2}
+    # 끝내기의 표식: 채찍 줄(호박) 끝, 맞는 원(4.5~7.5칸) 위로 하늘에서 내리꽂는 벼락 한 줄기와 땅에 갈라지는 별 금
+    - {type: particles, particle: dust, color: legendary, size: 1.1, shape: line, length: 6, points: 20, y: 1.2}
+    - {type: particles, particle: trail, color: legendary, shape: line, length: 6, points: 22, speed: 0.4, y: 1.2}
+    - {type: particles, particle: trail, color: lightning, shape: spiral, radius: 0.2, height: 6, turns: 4, points: 40, speed: 0.55, offset: 6, y: 0}
+    - {type: particles, particle: trail, color: holy, shape: spiral, radius: 0.08, height: 6, turns: 1, points: 24, speed: 0.55, offset: 6, y: 0}
+    - {type: particles, particle: trail, color: lightning, shape: ring, radius: 1.6, points: 22, speed: 0.7, offset: 6, y: 0.15}
+    - {type: particles, particle: dust, color: lightning, size: 1.4, shape: ring, radius: 1.6, points: 16, offset: 6, y: 0.2}
+    - {type: particles, particle: electric_spark, shape: burst, count: 24, spread: 0.6, offset: 6, y: 1.0}
+    - {type: particles, particle: end_rod, shape: burst, count: 14, spread: 0.2, speed: 0.12, offset: 6, y: 0.3}
+    - type: delay
+      ticks: 4
+      actions:
+        - {type: particles, particle: trail, color: legendary, shape: ring, radius: 2.6, points: 28, speed: 0.4, offset: 6, y: 0.15}
     - {type: sound, sound: entity.player.attack.crit, volume: 1.0, pitch: 1.9}
     - {type: sound, sound: entity.lightning_bolt.impact, volume: 1.0, pitch: 1.2}
   by_weapon:
@@ -349,6 +403,9 @@ finisher:
               hit: {particle: electric_spark, count: 16}
             - {type: remove_status, target: primary, effect: shock}
             - {type: particles, particle: electric_spark, shape: burst, count: 24, spread: 0.6, at: primary, y: 1.0}
+            - {type: particles, particle: trail, color: lightning, shape: spiral, radius: 0.2, height: 5, turns: 3, points: 34, speed: 0.55, at: primary, y: 0}
+            - {type: particles, particle: trail, color: lightning, shape: ring, radius: 1.4, points: 18, speed: 0.6, at: primary, y: 0.15}
+            - {type: particles, particle: end_rod, shape: burst, count: 12, spread: 0.2, speed: 0.12, at: primary, y: 0.4}
             - {type: sound, sound: entity.lightning_bolt.impact, volume: 1.0, pitch: 1.2, at: primary}
 
 # ---------------------------------------------------------------- 궁극기
@@ -357,8 +414,7 @@ first_crack:
   class: lasher
   name: 금 가는 소리
   description:
-    - 채찍을 터뜨려 앞으로 16칸을 가르고, 맞은 적을 감전시켜 묶는다. 잠시 뒤 소리가 돌아와 묶인 적을 다시 때린다.
-    - 종에 금이 가던 소리가 이랬다고 한다.
+    - 앞 16칸을 갈라 맞은 적을 묶는다. 잠시 뒤 소리가 돌아와 또 때린다.
   material: end_rod
   level: 50
   cost: [50, 48, 47, 45, 44]
@@ -393,7 +449,12 @@ first_crack:
     # 깔면 3인칭 뒤 카메라에서 시전자 몸에 가려 보이지 않았다. 섬광(flash)은 화면을 하얗게 덮어 흰 불티(end_rod)로 바꿨다.
     - {type: particles, particle: dust, color: legendary, size: 2.0, shape: line, radius: 1.4, length: 16, points: 48, spread: 0.12, y: 0.15}
     - {type: particles, particle: dust, color: holy, size: 1.3, shape: line, length: 16, points: 48, spread: 0.3, y: 0.2}
-    - {type: particles, particle: end_rod, shape: line, length: 16, points: 20, spread: 0.4, speed: 0.02, y: 0.6}
+    # 밤: 먼지는 주변 밝기를 따라 검게 죽는다(adv critic 2, 흰 점 몇 개만 남았다). 스스로 빛나는 trail 로 같은 금을 한 번 더
+    # 긋고 1.2초 남긴다. 가운데 흰 심은 지그재그(spread)로, 끝 구간(10.5~17.5칸)은 번개색 원으로 표시한다.
+    - {type: particles, particle: trail, color: legendary, shape: line, radius: 1.4, length: 16, points: 56, spread: 0.06, speed: 1.2, y: 0.15}
+    - {type: particles, particle: trail, color: holy, shape: line, length: 16, points: 64, spread: 0.22, speed: 1.2, y: 0.2}
+    - {type: particles, particle: trail, color: lightning, shape: ring, radius: 3.5, points: 40, speed: 1.0, offset: 14, y: 0.2}
+    - {type: particles, particle: end_rod, shape: line, length: 16, points: 24, spread: 0.4, speed: 0.02, y: 0.6}
     - {type: particles, particle: electric_spark, shape: line, length: 16, points: 40, spread: 0.6, y: 1.0}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 1.0, pitch: 1.4}
     - {type: sound, sound: block.glass.break, volume: 1.2, pitch: 0.5}
@@ -408,22 +469,25 @@ first_crack:
           hit: {particle: sweep_attack, count: 2}
         - {type: remove_status, area: {shape: line, length: 16, width: 3, max: 12}, who: enemies, effect: bind}
         - {type: particles, particle: dust, color: lightning, size: 1.4, shape: line, radius: 1.4, length: 16, points: 32, y: 0.8}
+        - {type: particles, particle: trail, color: lightning, shape: line, radius: 1.4, length: 16, points: 40, spread: 0.15, speed: 0.6, y: 0.8}
         - {type: sound, sound: block.bell.resonate, volume: 0.8, pitch: 1.8}
   by_weapon:
     chain_sickle:
       description:
-        - 사슬낫을 돌리다 던져 9칸 안의 적을 끌어온다. 끌려온 적은 낫에 두 번 베여 깊게 출혈하고 감전된다.
-        - 종에 금이 가던 소리가 이랬다고 한다.
+        - 사슬낫을 돌리다 던져 9칸 안의 적을 끌어온다. 끌려온 적은 낫에 두 번 베여 출혈하고 감전된다.
       aim: self
       actions:
+        # 발목 높이로 땅을 쓸고 돈다. 허리 높이(1.4칸)·3~4배였을 때는 원판이 눈 바로 아래 있어 1인칭 화면 아래 4분의 1을
+        # 흰 판으로 덮고 앞 3인칭 화면 절반을 가렸다(adv critic 2). 바깥 테 지름이 맞는 범위(5칸)에 닿도록 키운다.
         - type: show
           at: caster
-          display: {model: fx/ult/great_sickle, material: iron_hoe, scale: 3.0, height: 1.4}   # 허리 높이로 휘돌아 적을 쓸고 지나간다
+          display: {model: fx/ult/great_sickle, material: iron_hoe, scale: 3.8, height: 0.3}
           ticks: 30
-          end_scale: 4.0
+          end_scale: 5.0
           spin: 720
         - {type: pull, area: {radius: 9, at: caster}, toward: caster, strength: 1.6, vertical: 0.2}
         - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 8.5, points: 56, at: caster, y: 0.3}
+        - {type: particles, particle: trail, color: physical, shape: ring, radius: 8.7, points: 64, speed: 0.6, at: caster, y: 0.3}
         - {type: sound, sound: block.chain.hit, volume: 1.4, pitch: 0.5}
         - type: delay
           ticks: 8
@@ -435,7 +499,9 @@ first_crack:
               hit: {particle: sweep_attack, count: 2}
             - {type: status, area: {radius: 5, at: caster}, effect: bleed, duration: 6, stacks: 2}
             - {type: status, area: {radius: 5, at: caster}, effect: shock, duration: 5, stacks: 2}
-            - {type: particles, particle: dust, color: physical, size: 2.0, shape: ring, radius: 4.6, points: 40, at: caster, y: 1.0}
+            - {type: particles, particle: dust, color: physical, size: 2.0, shape: ring, radius: 4.6, points: 40, at: caster, y: 0.4}
+            - {type: particles, particle: trail, color: lightning, shape: ring, radius: 4.8, points: 48, speed: 0.8, at: caster, y: 0.3}
+            - {type: particles, particle: electric_spark, shape: ring, radius: 4.4, points: 30, at: caster, y: 0.8}
             - {type: sound, sound: entity.lightning_bolt.thunder, volume: 1.0, pitch: 1.4}
             - {type: sound, sound: block.glass.break, volume: 1.2, pitch: 0.5}
         - type: delay
@@ -447,4 +513,5 @@ first_crack:
               element: lightning
               hit: {particle: sweep_attack, count: 2}
             - {type: particles, particle: sweep_attack, shape: ring, radius: 3.5, points: 10, at: caster, y: 1.0}
+            - {type: particles, particle: trail, color: holy, shape: ring, radius: 3.6, points: 36, speed: 0.5, at: caster, y: 0.3}
             - {type: sound, sound: block.bell.resonate, volume: 0.8, pitch: 1.8}

@@ -52,7 +52,7 @@ def xs(n, gap):
 
 def script():
     steps = [
-        {"wait_join": 300},
+        {"wait_join": 900},  # a loaded machine takes 5+ minutes to load the pack
         {"wait": 8},
         # character creation (fresh account): same clicks as mob_visuals_g2 / gen_mob_bodies_2
         {"click": {"button": "left", "x": 533, "y": 227}}, {"wait": 3},
@@ -64,7 +64,7 @@ def script():
                     f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 10} polished_blackstone_bricks",
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 14} {PZ + 10} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
-        {"wait_world": 180},
+        {"wait_world": 300},
         {"server": ["time set noon", "weather clear", "rpgmob killall"]},
     ]
     row_z = PZ + 0.5

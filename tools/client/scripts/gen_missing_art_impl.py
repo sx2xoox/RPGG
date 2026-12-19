@@ -30,6 +30,9 @@ import yaml
 HERE = Path(__file__).resolve().parent
 USER = "ResonaArtFill"
 CREATE = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]   # GUI 2 class select (lasher), 1280x720
+# The first GUI 2 run creates the character through the class select screen; once the account has one (a rerun),
+# both scales bring the deckhand back with "rpgtutorial reset" + "offer" instead.
+CREATE_CHARACTER = False
 NEXT_PAGE = 50          # chest-menu paginator: slot 50 (Paginator default next button)
 
 
@@ -77,7 +80,7 @@ def build(gs):
     g = geo(gs)
     gw, gh = math.ceil(g["w"] / gs), math.ceil(g["h"] / gs)
     s: list = [{"wait_join": 300}, {"wait": 12}]
-    if gs == 2:
+    if gs == 2 and CREATE_CHARACTER:
         for x, y in CREATE:
             s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
         s += [{"wait": 4}, {"screenshot": "deckhand_offer_first"}]
@@ -150,8 +153,8 @@ def build(gs):
     s += [{"server": ["kick {player}"]}, {"wait": 3}, {"move": [8, 8]}, {"screenshot": "kicked"}]
     return {
         "name": f"polish/art/impl/g{gs}",
-        "client": {"size": g["size"], "gui_scale": gs, "install_pack": "yes", "render_distance": 4, "lang": "ko_kr",
-                   "username": USER},
+        "client": {"size": g["size"], "gui_scale": gs, "install_pack": "yes", "render_distance": 2, "lang": "ko_kr",
+                   "username": USER, "memory_mb": 1536},
         "server": {"op": True},
         "steps": s,
     }

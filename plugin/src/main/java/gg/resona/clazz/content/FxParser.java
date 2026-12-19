@@ -44,7 +44,7 @@ public final class FxParser {
     /** Particle data types the renderer can supply. */
     public static boolean supported(Particle p) {
         Class<?> t = p.getDataType();
-        return t == Void.class || t == Particle.DustOptions.class || t == Color.class;
+        return t == Void.class || t == Particle.DustOptions.class || t == Color.class || t == Particle.Trail.class;
     }
 
     public Fx.Particle particle(ContentContext ctx, ConfigurationSection s) {
@@ -86,8 +86,13 @@ public final class FxParser {
         double speed = nonNegative(ctx, s, "speed", 0, 4);
         double y = ctx.number(s, "y", 0.1);
         float size = (float) nonNegative(ctx, s, "size", 1.0, 4);
+        double offset = ctx.number(s, "offset", 0.0);
+        if (offset < -16 || offset > 48) {
+            ctx.error(s, "offset", "offset must be within -16..48");
+            offset = Math.clamp(offset, -16, 48);
+        }
         return new Fx.Particle(type.name(), color, size, shape, at, radius, angle, length, height, turns, points, count,
-                spread, speed, y);
+                spread, speed, y, offset);
     }
 
     public Fx.Sound sound(ContentContext ctx, ConfigurationSection s) {

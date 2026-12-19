@@ -510,8 +510,16 @@ lasher:
         description:
           - 옭아매기·목줄 걸기·조이기 피해 +35%, 묶인 적에게 주는 피해 +10%.
           - 기본 공격 피해 -40%, 단일 대상 스킬 피해 -20%.
+          - 받는 피해 -12%, 최대 생명력 +10%.
           - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
+        # 받는 피해·생명력(adv critic 2): 파공자는 가벼운 갑옷(추적자와 같은 생명력)을 입고 4.5~7칸에서 싸운다. 원거리
+        # 직업처럼 거리를 벌려 둘 수 없어 같은 레벨 무리에 몇 초 만에 쓰러졌다. 두 전문화 모두 같은 값이다.
         effects:
+          - type: damage_taken
+            per_rank: 0.12
+          - type: stat
+            stat: health_percent
+            per_rank: 0.10
           - type: trigger
             event: hit
             kinds: [basic]
@@ -542,8 +550,14 @@ lasher:
         name: 벼락 끝
         description:
           - 번개 채찍질·벼락 터뜨리기·끝내기 피해 +10%.
+          - 받는 피해 -12%, 최대 생명력 +10%.
           - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
+          - type: damage_taken
+            per_rank: 0.12
+          - type: stat
+            stat: health_percent
+            per_rank: 0.10
           - type: trigger
             event: hit
             kinds: [basic]
@@ -643,8 +657,15 @@ dancer:
         name: 되받는 칼날
         description:
           - 가림새·맞받기 피해 +15%, 가림새 재사용 대기 -10%.
-          - 박자가 있을 때 주는 피해 +6%.
+          - 박자가 있을 때 주는 피해 +6%. 받는 피해 -15%, 최대 생명력 +15%.
+        # 받는 피해·생명력(adv critic 2): 선무사는 비전술사와 같은 로브를 입고 철선 2.8칸에서 싸운다. 30레벨 검무사가 같은
+        # 레벨 몹 셋에게 3초 만에 쓰러졌다. 근접 직업 가운데 가장 얇아서 두 전문화 모두에 넣었다.
         effects:
+          - type: damage_taken
+            per_rank: 0.15
+          - type: stat
+            stat: health_percent
+            per_rank: 0.15
           - type: skill_power
             skills: [deflect, counter_dance]
             per_rank: 0.15
@@ -666,8 +687,13 @@ dancer:
         name: 이어지는 장단
         description:
           - 순풍가·장단 마당 재사용 대기 -15%, 대무 보호막·피해 +10%.
-          - 주는 피해 -5%.
+          - 주는 피해 -5%. 받는 피해 -15%, 최대 생명력 +15%.
         effects:
+          - type: damage_taken
+            per_rank: 0.15
+          - type: stat
+            stat: health_percent
+            per_rank: 0.15
           - type: cooldown
             skills: [gale_verse, rhythm_circle]
             per_rank: 0.15

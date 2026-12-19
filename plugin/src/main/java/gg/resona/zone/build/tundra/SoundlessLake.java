@@ -37,7 +37,7 @@ public final class SoundlessLake implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -59,25 +59,32 @@ public final class SoundlessLake implements SitePlanner {
                 if (!lake(g, x, z)) continue;
                 int ice = g.water(x, z) - 1;     // the frozen surface block
                 boolean shoreNear = !lake(g, x + 2, z) || !lake(g, x - 2, z) || !lake(g, x, z + 2) || !lake(g, x, z - 2);
-                // pressure ridges: the zero lines of a slow noise, broken by a second one, wobbling
-                double n = Rand.patch(salt, x, z, 23) + 0.25 * Rand.patch(salt + 1, x, z, 6);
+                // pressure ridges: the zero lines of a slow noise, broken by a second one, wobbling. v2: a cell is on the
+                // ridge when the noise changes sign toward a 4-neighbour, so the ridge is one connected line of heaved
+                // ice (v1's |n| < ε band broke into diagonal dots that read as scattered cubes from the ice)
+                double n = ridgeNoise(salt, x, z);
                 double brk = Rand.patch(salt + 2, x, z, 9);
-                boolean ridge = Math.abs(n) < 0.03 && brk > -0.25 && !shoreNear;
+                boolean edge = n > 0 && (ridgeNoise(salt, x + 1, z) <= 0 || ridgeNoise(salt, x - 1, z) <= 0
+                        || ridgeNoise(salt, x, z + 1) <= 0 || ridgeNoise(salt, x, z - 1) <= 0);
+                boolean ridge = edge && brk > -0.25 && !shoreNear;
                 double snow = Rand.patch(salt + 3, x, z, 11) + 0.35 * Rand.patch(salt + 4, x, z, 3);
                 double blue = Rand.patch(salt + 5, x, z, 6);
                 if (ridge) {
-                    plan.set(x, ice + 1, z, BlockSpec.of("PACKED_ICE"));
-                    if (brk > 0.45 && Rand.u(salt + 6, x, z) < 0.5) plan.set(x, ice + 2, z, BlockSpec.of("PACKED_ICE"));
-                    else if (Rand.u(salt + 7, x, z) < 0.18) plan.set(x, ice + 2, z, BlockSpec.of("SNOW", "layers=2"));
+                    // heaved plates: packed ice, blue ice where the slab broke through, the crest two high where the
+                    // second noise peaks; the ice to either side is crazed (packed) so the ridge has a footing
+                    double crest = brk + 0.3 * Rand.patch(salt + 6, x, z, 2.5);
+                    plan.set(x, ice + 1, z, BlockSpec.of(blue > 0.35 ? "BLUE_ICE" : "PACKED_ICE"));
+                    if (crest > 0.35) plan.set(x, ice + 2, z, BlockSpec.of(crest > 0.6 ? "PACKED_ICE" : "PACKED_ICE_BRICK_SLAB",
+                            crest > 0.6 ? "" : "type=bottom"));
+                    plan.set(x, ice, z, BlockSpec.of("PACKED_ICE"));
                     continue;
                 }
                 // snow piles up against the ridges on the lee side
-                boolean lee = Math.abs(n) < 0.07 && brk > -0.25 && !shoreNear;
-                if (snow > 0.42 || lee && snow > 0.05) {
+                boolean lee = Math.abs(n) < 0.05 && brk > -0.25 && !shoreNear;
+                // (snow layers only ever lie on snow block: vanilla drops a layer standing on ice at the first update)
+                if (snow > 0.36 || lee && snow > 0.05) {
                     plan.set(x, ice, z, BlockSpec.of("SNOW_BLOCK"));
-                    if (snow > 0.62 || lee) plan.set(x, ice + 1, z, BlockSpec.of("SNOW", "layers=" + (snow > 0.75 ? 3 : lee ? 2 : 1)));
-                } else if (snow > 0.3) {
-                    plan.set(x, ice + 1, z, BlockSpec.of("SNOW", "layers=1"));
+                    if (snow > 0.6 || lee) plan.set(x, ice + 1, z, BlockSpec.of("SNOW", "layers=" + (snow > 0.75 ? 3 : lee ? 2 : 1)));
                 } else if (blue > 0.5) {
                     plan.set(x, ice, z, BlockSpec.of("BLUE_ICE"));
                 } else if (blue < -0.55) {
@@ -91,6 +98,10 @@ public final class SoundlessLake implements SitePlanner {
         plan.anchor(new BlockPlan.Anchor("fisher", -236.5, g.top(-237, -1999) + 1, -1999.5, 0, 0));
         Frost.thaw(plan);
         return plan;
+    }
+
+    static double ridgeNoise(long salt, int x, int z) {
+        return Rand.patch(salt, x, z, 23) + 0.25 * Rand.patch(salt + 1, x, z, 6);
     }
 
     /** An open fishing hole with a stool, a pole lantern, a barrel; the third one with a canvas windbreak and a sled. */

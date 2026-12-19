@@ -153,11 +153,35 @@ public final class TalentMenu extends Menu {
         }));
     }
 
+    /**
+     * One synergy per row, between the skills it combines (skill · synergy · skill on the lattice), rows centred:
+     * three synergies alone in the top row of a 25-seat lattice read as an unfinished page.
+     */
     private void synergyPage(ClassDef c) {
-        for (TalentNode n : talents.synergies(c.id())) {
-            int slot = (n.tier() - 1) * 9 + n.column() * 2;
-            set(slot, Button.display(synergyIcon(n)));
+        List<TalentNode> list = new ArrayList<>(talents.synergies(c.id()));
+        list.sort(java.util.Comparator.comparingInt(TalentNode::tier).thenComparingInt(TalentNode::column));
+        int rows = Math.min(5, list.size());
+        int top = (5 - rows) / 2;
+        for (int k = 0; k < rows; k++) {
+            TalentNode n = list.get(k);
+            int row = (top + k) * 9;
+            set(row + 4, Button.display(synergyIcon(n)));
+            List<String> ids = n.skills();
+            if (ids.size() > 0) set(row + 2, Button.display(synergySkillIcon(ids.get(0))));
+            if (ids.size() > 1) set(row + 6, Button.display(synergySkillIcon(ids.get(1))));
         }
+    }
+
+    /** A skill a synergy needs, coloured by whether the character has learned it. */
+    private ItemStack synergySkillIcon(String id) {
+        boolean learned = skills.rank(session, id) > 0;
+        gg.resona.clazz.skill.SkillDef def = skills.skill(id).orElse(null);
+        Component name = def == null ? Component.text(id) : Text.mm(def.name());
+        Material mat = def == null ? null : Material.matchMaterial(def.material());
+        ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat)
+                .model(def == null ? null : PackModels.pick(def.icon(), null))
+                .name(Messages.item(learned ? "clazz.talents.synergy.skill_on" : "clazz.talents.synergy.skill_off", Text.ph("skill", name)));
+        return gg.resona.ui.menu.IconState.dimIf(b.hideVanillaTooltip().menuItem().build(), !learned);
     }
 
     // ------------------------------------------------------------------ icons
@@ -180,7 +204,11 @@ public final class TalentMenu extends Menu {
         Material mat = state.equals("locked") ? Material.GRAY_DYE : fallback(n.category());
         String nameKey = rank > 0 ? "clazz.talents.node.name" : state.equals("available") ? "clazz.talents.node.name_available"
                 : "clazz.talents.node.name_locked";
-        ItemBuilder b = ItemBuilder.of(mat).model(PackModels.pick(n.icon(state), null))
+        // a node that changes one skill wears that skill's icon (grey while locked), so the tree is not a wall of
+        // the same six category badges; stat and tag-wide nodes keep the category badge
+        String skillModel = linkedSkillIcon(n);
+        ItemBuilder b = ItemBuilder.of(skillModel != null ? Material.PAPER : mat)
+                .model(skillModel != null ? skillModel : PackModels.pick(n.icon(state), null))
                 .name(Messages.item(nameKey, Text.ph("name", Text.mm(n.name())), Text.ph("rank", rank), Text.ph("max", n.maxRank())));
         b.lore(Messages.item("clazz.talents.category." + n.category()));
         if (n.flavor() != null) b.lore(Text.item("<c:muted>" + n.flavor() + "</c:muted>"));
@@ -201,7 +229,28 @@ public final class TalentMenu extends Menu {
             case SYNERGY, WRONG_CLASS -> Component.empty();
         });
         if (rank > 1) b.amount(rank);
-        return b.glint(state.equals("available") && rank == 0).hideVanillaTooltip().menuItem().build();
+        ItemStack out = b.glint(state.equals("available") && rank == 0).hideVanillaTooltip().menuItem().build();
+        return skillModel != null ? gg.resona.ui.menu.IconState.dimIf(out, state.equals("locked")) : out;
+    }
+
+    /** Icon model of the one skill a node is about (its effects name skills, the first one with an icon), else null. */
+    private String linkedSkillIcon(TalentNode n) {
+        for (gg.resona.clazz.talent.TalentEffect e : n.effects()) {
+            java.util.Set<String> ids = switch (e) {
+                case gg.resona.clazz.talent.TalentEffect.SkillPower x -> x.filter().skills();
+                case gg.resona.clazz.talent.TalentEffect.SkillCooldown x -> x.filter().skills();
+                case gg.resona.clazz.talent.TalentEffect.SkillCost x -> x.filter().skills();
+                case gg.resona.clazz.talent.TalentEffect.Damage x -> x.filter().skills();
+                case gg.resona.clazz.talent.TalentEffect.CritDamage x -> x.filter().skills();
+                case gg.resona.clazz.talent.TalentEffect.Trigger x -> x.filter().skills();
+                default -> java.util.Set.of();
+            };
+            for (String id : ids.stream().sorted().toList()) {
+                String model = skills.skill(id).map(d -> d.icon()).filter(PackModels::has).orElse(null);
+                if (model != null) return model;
+            }
+        }
+        return null;
     }
 
     /** Tier gate and prerequisite lines, each marked met or unmet. */

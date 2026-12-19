@@ -92,9 +92,24 @@ counter_dance:
           area: {shape: cone, radius: 4, angle: 100, max: 3}
           coefficient: {base: 1.6, per_rank: 0.2}
           hit: {particle: sweep_attack, count: 2}
-        - {type: particles, particle: dust, color: mythic, size: 1.3, shape: arc, radius: 3.2, angle: 100, points: 18, y: 1.0}
+        - {type: particles, particle: dust, color: mythic, size: 1.5, shape: arc, radius: 3.2, angle: 100, points: 22, y: 1.0}
+        - {type: particles, particle: trail, color: mythic, shape: arc, radius: 3.5, angle: 110, points: 28, speed: 0.5, y: 0.9}
+        - {type: particles, particle: sweep_attack, shape: arc, radius: 2.6, angle: 90, points: 3, y: 1.0}
         - {type: sound, sound: entity.breeze.deflect, volume: 1.0, pitch: 1.5}
-    - {type: particles, particle: dust, color: mythic, size: 1.0, shape: ring, radius: 1.2, points: 14, y: 1.0}
+    # 받는 자세 2초 동안 발밑에 장미빛 테(10틱마다 다시 그려 끊기지 않는다)와 머리 위 작은 고리를 둔다. 시전할 때 한 번 찍고
+    # 끝나던 먼지 고리는 전투 중에 보이지 않았다(adv critic 2).
+    - {type: particles, particle: dust, color: mythic, size: 1.2, shape: ring, radius: 1.3, points: 18, y: 0.2}
+    - type: zone
+      at: caster
+      follow: true
+      radius: 1.4
+      duration: 2
+      interval: 10
+      limit: 1
+      ring: {particle: trail, color: mythic, y: 0.15, speed: 0.6}
+      actions:
+        - {type: particles, particle: trail, color: holy, shape: ring, radius: 0.45, points: 10, speed: 0.55, at: caster, y: 2.3}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 1.4, points: 6, at: caster, y: 0.9}
   by_weapon:
     twin_fans:
       # 떨어져서 싸우는 계열: 감소를 줄이고 반격 거리를 늘린다. 반격은 때린 적에게 부채를 던진다.
@@ -113,15 +128,26 @@ counter_dance:
               coefficient: {base: 1.5, per_rank: 0.19}
               hit: {particle: sweep_attack, count: 2}
             - {type: particles, particle: cherry_leaves, shape: burst, count: 8, spread: 0.4, at: primary, y: 1.0}
+            - {type: particles, particle: trail, color: mythic, shape: link, speed: 0.5, y: 1.2}
             - {type: sound, sound: entity.wind_charge.throw, volume: 0.8, pitch: 1.6}
         - {type: particles, particle: cherry_leaves, shape: ring, radius: 1.2, points: 12, y: 1.2}
+        - type: zone
+          at: caster
+          follow: true
+          radius: 1.4
+          duration: 2
+          interval: 10
+          limit: 1
+          ring: {particle: trail, color: mythic, y: 0.15, speed: 0.6}
+          actions:
+            - {type: particles, particle: trail, color: holy, shape: ring, radius: 0.45, points: 10, speed: 0.55, at: caster, y: 2.3}
 
 gale_flurry:
   class: dancer
   spec: bladedancer
   name: 휘모리
   description:
-    - 적 하나에게 0.7초 동안 철선으로 네 번 몰아치고, 바로 옆의 적 하나도 함께 벤다. 박자가 많을수록 깊고, 마지막 칼에 박자를 모두 쓴다.
+    - 적 하나에게 0.7초 동안 네 번 몰아치며 바로 옆의 적도 벤다. 마지막 칼에 박자를 모두 쓴다.
   # 대무(광역 · 보호막, 박자 +20%/중첩)와 박자를 나눠 쓴다. 둘 중 무엇에 박자를 쓸지가 검무사의 판단이다.
   # 베는 범위는 고른 적을 가운데 둔 2칸 원(가까운 순 둘)이다. 부채꼴(시전자 기준 가까운 순)이면 고른 적보다 가까이 선
   # 잡몹 둘이 네 번을 다 받아 보스가 한 번도 맞지 않는다.
@@ -177,7 +203,7 @@ gale_flurry:
   by_weapon:
     twin_fans:
       description:
-        - 부채 네 장을 적 하나에게 날려 0.7초 동안 돌며 베게 한다. 박자가 많을수록 깊고, 마지막 장에 박자를 모두 쓴다.
+        - 부채 네 장을 적 하나에게 날려 0.7초 동안 돌며 베게 한다. 마지막 장에 박자를 모두 쓴다.
       range: 12
       actions:
         - type: damage
@@ -277,7 +303,7 @@ onrush:
   spec: rhythmist
   name: 한달음
   description:
-    - 지정한 곳으로 뛰어들어 가까운 적을 베고 느려지게 한다. 둘레 아군은 보호막을 얻고 4초 동안 견고해진다. 박자가 많을수록 보호막이 두껍다.
+    - 지정한 곳으로 뛰어들어 가까운 적을 베고 느려지게 한다. 둘레 아군은 보호막을 얻고 견고해진다.
   # 철선은 근접 계열이다. 내려서며 밀어내면 다음 베기가 닿지 않으므로(바람날 문제와 같다) 밀지 않고 벤다.
   material: elytra
   level: 60
@@ -316,7 +342,7 @@ onrush:
     twin_fans:
       # 떨어져서 돕는 계열: 피해 대신 보호막을 넓히고 적을 아군에게서 밀어낸다.
       description:
-        - 지정한 곳으로 뛰어들어 가까운 적을 밀어내고 느려지게 한다. 둘레 아군은 보호막을 얻고 4초 동안 견고해진다. 박자가 많을수록 보호막이 두껍다.
+        - 지정한 곳으로 뛰어들어 가까운 적을 밀어내고 느려지게 한다. 둘레 아군은 보호막을 얻고 견고해진다.
       actions:
         - type: shield
           area: {radius: 7}
@@ -338,8 +364,7 @@ twelve_fans:
   class: dancer
   name: 열두 부채
   description:
-    - 부채 열두 장이 3초 동안 둘레를 베다가 크게 펼쳐지며 아군을 감싼다.
-    - 기사단 의장대 부채잡이 열둘을 본떴다.
+    - 열두 부채가 베다가 아군을 감싼다.
   # 끝에 박자 5 를 채워 대무·휘모리로 곧바로 이어 쓸 수 있게 한다. 박자를 쓰지 않는다.
   # 장판·부채·마무리는 시전한 자리에 고정한다. show 로 띄운 부채는 시전자를 따라오지 않으므로(SkillRuntime.show),
   # 장판만 따라오게(follow) 두면 부채와 피해 범위가 어긋난다.
@@ -400,8 +425,7 @@ twelve_fans:
   by_weapon:
     twin_fans:
       description:
-        - 지정한 곳에서 부채 열두 장이 3초 동안 베다가 크게 펼쳐지며 아군을 감싼다.
-        - 기사단 의장대 부채잡이 열둘을 본떴다.
+        - 열두 부채가 베다가 아군을 감싼다.
       aim: ground
       range: 14
       actions:

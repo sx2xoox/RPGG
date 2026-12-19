@@ -252,7 +252,7 @@ public final class MailMenu extends Menu {
         set(INFO, Button.display(Ui.icon("gui/feature/mail", Material.BOOK,
                 Ui.line("economy.mail.info.name", Text.ph("page", page + 1), Text.ph("pages", pages)), info)));
         if (mails.isEmpty()) {
-            set(22, Button.display(Ui.icon("gui/info", Material.PAPER, Ui.line("economy.mail.empty.name"),
+            set(22, Button.display(Ui.icon("gui/slot_empty", Material.PAPER, Ui.line("economy.mail.empty.name"),
                     List.of(Ui.line("economy.mail.empty.lore")))));
         }
         ItemStack write = Ui.icon("gui/mail/compose", Material.FEATHER, Ui.line("economy.mail.compose.name"),

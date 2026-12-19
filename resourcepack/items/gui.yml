@@ -55,6 +55,7 @@ items:
   gui/slot_relic: {texture: {gen: gui/slot_relic}}
   gui/slot_main_hand: {texture: {gen: gui/slot_main_hand}}
   gui/slot_member: {texture: {gen: gui/slot_member}}
+  gui/slot_empty: {texture: {gen: gui/slot_empty}}
   gui/rarity/common: {texture: {gen: gui/rarity/common}}
   gui/rarity/uncommon: {texture: {gen: gui/rarity/uncommon}}
   gui/rarity/rare: {texture: {gen: gui/rarity/rare}}

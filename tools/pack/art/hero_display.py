@@ -132,7 +132,11 @@ THIRD_PERSON = {
     # haft forward, hook rising in the vertical plane with the barbed inner edge toward the holder (pull cut),
     # chain falls down-back from the pommel ring
     "chain_sickle": ("edge", -12, 0, 0.6),
-    "staff": ("fist",), "bellstaff": ("fist",), "bellhammer": ("fist",), "whip": ("fist",),
+    # whip (adv critic 2, issue 3): the stock is a short one-hand grip, held like the sword of sword and shield -
+    # through the fist, 33 deg above the horizontal along the arm's swing plane - and the thong hangs plumb from it
+    # (band_c.THONG is drawn for this angle) instead of standing up in an S beside the forearm
+    "whip": ("edge", 15, 0, 0.6),
+    "staff": ("fist",), "bellstaff": ("fist",), "bellhammer": ("fist",),
     # tome, war_fan, twin_fans keep the reviewed pose: their face is the design and a fist-centred plane would
     # cut through the forearm (the grip already sits just in front of the knuckles)
 }
@@ -395,7 +399,11 @@ PRESETS = {
     # whip third person: the plaited S lies in one plane, so the plain (0, 90, 20) pose showed it edge-on as a
     # stiff rod from the side (r5). (20, 45, 0) = the same pose spun -45 deg about the thong's own axis
     # (Ry(90) Rz(20) Ry(-45)): the curve reads from the front and from the side.
-    "whip": {"hands": ((20, 45, 0), (0, 4, 1.5), 0.6, (0, 90, -15), (0, 2.75, 0), 0.28), "rest": (0.4, (0, 90, -30), 0.38, 0.55)},
+    # first person (adv critic 2): the S stood up the right edge and hooked over at the top - a shepherd's crook. Now
+    # the stock points into the screen, up and a little inward (yaw 12, pitch 55 deg about the screen's x) and the
+    # thong is turned 30 deg about the stock so it falls down and outward to the lower right instead of edge-on
+    "whip": {"hands": ((20, 45, 0), (0, 4, 1.5), 0.6, (-50.258, -22.693, 10.638), (0, 2.75, 0), 0.3),
+             "rest": (0.4, (0, 90, -30), 0.38, 0.55)},
     "chain_sickle": {"hands": ((0, 90, 10), (0, 3, 1), 0.6, (0, 90, -15), (0, 3.5, 0), 0.4), "rest": (0.45, (0, 90, -30), 0.45, 0.65)},
     "war_fan": {"hands": ((0, 90, 90), (0, 2, 1), 0.45, (0, 90, -10), (0, 2.9, 0), 0.24), "rest": (0.45, (0, 90, 0), 0.5, 0.7)},
     "twin_fans": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -10), (0, 3, 0), 0.25), "rest": (0.45, (0, 90, 0), 0.55, 0.75)},

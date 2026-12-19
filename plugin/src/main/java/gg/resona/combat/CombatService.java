@@ -54,6 +54,8 @@ public final class CombatService {
     private final ContributionTracker contributions = new ContributionTracker();
     private final StatusEffectEngine status;
     private DamageEngine damage;
+    /** Players whose outgoing hits are logged term by term ({@code /rpgcombat log}): balance checks, off by default. */
+    private final java.util.Set<UUID> damageLog = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private DeathManager deaths;
     private volatile MainStatResolver mainStat;
     private volatile ZoneLevelHook zoneLevel;
@@ -89,6 +91,21 @@ public final class CombatService {
     }
 
     /** Internal wiring by the module. */
+    /** Turns the per-hit damage log of a player on or off; returns the new state. */
+    public boolean toggleDamageLog(UUID player) {
+        if (damageLog.remove(player)) return false;
+        damageLog.add(player);
+        return true;
+    }
+
+    public boolean logsDamage(UUID player) {
+        return player != null && !damageLog.isEmpty() && damageLog.contains(player);
+    }
+
+    public java.util.logging.Logger logger() {
+        return plugin.getLogger();
+    }
+
     public void wire(DamageEngine damage, DeathManager deaths, ContentRegistry<StatusEffectDef> effects) {
         this.damage = damage;
         this.deaths = deaths;

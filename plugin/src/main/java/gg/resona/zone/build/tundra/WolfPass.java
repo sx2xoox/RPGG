@@ -45,7 +45,7 @@ public final class WolfPass implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -72,6 +72,7 @@ public final class WolfPass implements SitePlanner {
         Frost.dust(plan, g, salt + 500, 0.75, (x, z) -> t.contains(x, z) || g.col(x, z).onRoad());
         plan.anchor(new BlockPlan.Anchor("statue_view", -421.5, g.top(-422, -2024) + 1, -2023.5, Props.yaw(STATUE[0] + 421.5, STATUE[1] + 2023.5), 4));
         plan.anchor(new BlockPlan.Anchor("view", -405.5, g.top(-406, -1975) + 3, -1974.5, Props.yaw(-35, -35), 10));
+        TundraKit.dressCuts(plan, ctx.ground);
         Frost.thaw(plan);
         return plan;
     }

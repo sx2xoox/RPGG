@@ -32,6 +32,7 @@ import java.util.Locale;
  * effect apply &lt;player&gt; &lt;effect&gt; &lt;seconds&gt; [stacks]
  * effect clear &lt;player&gt;
  * heal &lt;player&gt;                  full health and mana, clears harmful effects
+ * log &lt;player&gt;                   toggle the server-log line per outgoing hit (every damage term)
  * </pre>
  */
 final class CombatCommands {
@@ -72,6 +73,8 @@ final class CombatCommands {
                                 .then(Commands.argument("player", ArgumentTypes.player()).executes(this::clearEffects))))
                 .then(Commands.literal("heal")
                         .then(Commands.argument("player", ArgumentTypes.player()).executes(this::heal)))
+                .then(Commands.literal("log")
+                        .then(Commands.argument("player", ArgumentTypes.player()).executes(this::toggleLog)))
                 .build();
         registry.register(node, "RESONA 전투 관리 명령", "rcombat");
     }
@@ -135,6 +138,13 @@ final class CombatCommands {
         Player target = player(ctx);
         service.effects().clear(target);
         Messages.send(ctx.getSource().getSender(), "combat.cmd.effect_cleared", Text.ph("player", target.getName()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int toggleLog(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        Player target = player(ctx);
+        boolean on = service.toggleDamageLog(target.getUniqueId());
+        Messages.send(ctx.getSource().getSender(), on ? "combat.cmd.log_on" : "combat.cmd.log_off", Text.ph("player", target.getName()));
         return Command.SINGLE_SUCCESS;
     }
 

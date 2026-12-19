@@ -131,6 +131,27 @@ class EngravingApplierTest {
         assertEquals(null, EngravingValidator.formProblem(skill("fireball"), form(EngravingChange.FormType.CHAIN, 0, 1, 3, 0, 0)));
     }
 
+    @Test
+    void borrowedSkillsLoseTheLendersResourceAndHalfTheirDebuffs() {
+        SkillDef circle = EngravingApplier.borrowed(skill("rhythm_circle"), 0.7);
+        List<SkillAction> all = new ArrayList<>(flat(circle));
+        EngravingApplier.mapAll(circle.onCast(), a -> {
+            all.add(a);
+            return a;
+        });
+        assertTrue(all.stream().noneMatch(a -> a instanceof SkillAction.Status st && st.effect().equals("tempo")
+                || a instanceof SkillAction.RemoveStatus r && r.effect().equals("tempo")), "tempo stays with the dancer");
+        assertTrue(all.stream().anyMatch(a -> a instanceof SkillAction.Status st && st.effect().equals("weaken")), "the rest stays");
+
+        SkillDef mark = skill("hunters_mark");
+        SkillAction.Status before = (SkillAction.Status) flat(mark).stream().filter(a -> a instanceof SkillAction.Status).findFirst().orElseThrow();
+        SkillAction.Status after = (SkillAction.Status) flat(EngravingApplier.borrowed(mark, 0.7)).stream()
+                .filter(a -> a instanceof SkillAction.Status).findFirst().orElseThrow();
+        assertEquals(1, after.stacks());
+        assertEquals(before.duration().at(5) * 0.7, after.duration().at(5), 1e-3);
+        assertEquals(mark, EngravingApplier.borrowed(mark, 1.0));
+    }
+
     private static SkillAction.Damage firstDamage(SkillDef d) {
         return (SkillAction.Damage) flat(d).stream().filter(a -> a instanceof SkillAction.Damage x && !x.basic()).findFirst().orElseThrow();
     }

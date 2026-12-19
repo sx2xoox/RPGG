@@ -19,7 +19,7 @@ other lasher / dancer icon has.
                   gale_flurry     four cuts in one zigzag over one mark, the last one rose (the beats spent)
     rhythmist     keep_time       the rose beat note handing its beats on to three allies
                   rhythm_cheer    a mana drop at the centre of a burst of cheer strokes
-                  onrush          rose leap streaks coming down on a landing ring, a gold shield standing in it
+                  onrush          rose speed streaks diving into a white arrowhead, a gold shield pip on the landing line
     ultimate      twelve_fans     a ring of open fans, alternately cream and rose, round a petal burst
 """
 
@@ -210,19 +210,20 @@ MOTIFS = [
          ".....M......",
      ]),
     ("skill", "dancer", "onrush",
-     "Onrush - rose leap streaks coming down on a landing ring, a gold shield standing in it.", "", [
-         "m...........",
-         ".mm..m......",
-         "...mm.mm....",
-         ".....m..m...",
-         ".....UGGGQ..",
-         ".....GWJJQ..",
-         ".....GJJJQ..",
-         ".....GJJJQ..",
-         "......GJQ...",
-         "..mm..GQ..mm",
-         ".m........m.",
-         "..mmmmmmmm..",
+     "Onrush - three rose speed streaks diving down-right into a white arrowhead, the landing line under it, a gold "
+     "shield pip where it lands.", "", [
+         "m..m........",
+         ".m..m.......",
+         "..m..m......",
+         "m..m..M.....",
+         ".m..m..M....",
+         "..m..M..M.W.",
+         "...m..M...W.",
+         "....M..M..W.",
+         ".....M..MWW.",
+         "......WWWWW.",
+         ".n.......JQn",
+         "..nnnnnnnnn.",
      ]),
     ("ult", "dancer", "twelve_fans",
      "Twelve Fans - a ring of open fans, alternately cream and rose, round a burst of petals.", "", [

@@ -124,7 +124,7 @@ public final class MarketMenu extends Menu {
         if (list.isEmpty()) {
             String key = state.mode() == Mode.BROWSE ? (state.filter().narrowed() ? "economy.market.empty.filtered" : "economy.market.empty.browse")
                     : state.mode() == Mode.SELL ? "economy.market.empty.sell" : "economy.market.empty.mine";
-            set(22, Button.display(Ui.icon("gui/info", Material.PAPER, Ui.line(key + "_name"), Ui.lines(key + "_lore"))));
+            set(22, Button.display(Ui.icon("gui/slot_empty", Material.PAPER, Ui.line(key + "_name"), Ui.lines(key + "_lore"))));
         }
         renderTabs();
         renderBar(s, pages);

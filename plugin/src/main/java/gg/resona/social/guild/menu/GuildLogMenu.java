@@ -62,7 +62,7 @@ public final class GuildLogMenu extends Menu {
                     Text.ph("amount", Formats.integer(r.amount())));
             set(i, Button.display(Icons.icon("", ICONS.getOrDefault(kind, Material.PAPER), line, lore)));
         }
-        if (list.isEmpty()) set(22, Button.display(Icons.icon("gui/info", Material.PAPER, Messages.item("social.guild.log.empty"), List.of())));
+        if (list.isEmpty()) set(22, Button.display(Icons.icon("gui/slot_empty", Material.PAPER, Messages.item("social.guild.log.empty"), List.of())));
         set(45, GuildUi.back(back, viewer));
         if (pages.hasPrev()) set(48, Button.of(Icons.icon("gui/arrow_prev", Material.ARROW, Messages.item("social.common.prev"), List.of()), c -> {
             pages.prev();

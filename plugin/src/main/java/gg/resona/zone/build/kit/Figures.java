@@ -6,6 +6,9 @@ import gg.resona.zone.build.sculpt.Frame;
 import gg.resona.zone.build.sculpt.Sculpture;
 import gg.resona.zone.build.sculpt.Sdf;
 import gg.resona.zone.build.sculpt.Sdfs;
+import gg.resona.zone.worldgen.BlockPlan;
+import gg.resona.zone.worldgen.BlockSpec;
+import gg.resona.zone.worldgen.Dir;
 
 /**
  * Small sculpted figures for landmarks (frozen choirs, mourners, pilgrims): a robed, hooded body authored at a local
@@ -79,5 +82,134 @@ public final class Figures {
             s.add("song", f.wrap(Forms.crystal(a, b, 0.38, 0.5, Rand.u(salt, 4) * 3)),
                     f.bounds(a[0] - 1, a[1] - 1, a[2] - 1, b[0] + 1, b[1] + 1, b[2] + 1), 0);
         }
+    }
+
+    // ------------------------------------------------------------------ carved (hand-voxel) figures
+
+    /** Poses of the hand-carved figure. */
+    public enum Carve {
+        /** Open book held at the chest, sleeves forward. */
+        BOOK,
+        /** Hands folded at the chest, the last note frozen at the lips. */
+        CLASPED,
+        /** A child singer, four blocks tall, hands folded. */
+        CHILD,
+        /** The choirmaster: taller, right arm raised with the baton, left hand forward. */
+        CONDUCTOR
+    }
+
+    /**
+     * A robed, hooded figure carved block by block, facing {@code F}, standing on the floor cell below {@code y}.
+     * Built by hand rather than voxelised from an SDF because at 4–7 blocks an SDF figure dissolves into a lump; here
+     * every block has a job: a flared hem (stairs), a straight robe, sleeves (upside-down stairs) holding a book
+     * (trapdoor plate), snow-white sloped shoulders (stairs), a pale face in a dark blue-ice hood with a pointed cowl.
+     * Value runs dark at the hem (blue ice, frozen to the floor) to light at the shoulders and face (snow, calcite),
+     * so the figure reads as a person from 60 blocks and as a frozen one from 5. {@code tall} adds one robe row;
+     * {@code coat} paints the robe rime-white instead of packed ice; {@code song} grows an ice crystal at the lips.
+     */
+    public static void carved(BlockPlan plan, int x, int y, int z, Dir F, Carve pose, boolean tall, boolean coat, boolean song, long salt) {
+        Dir B = F.opposite(), R = F.cw(1), L = F.cw(3);
+        String body = coat ? "SNOW_BLOCK" : "PACKED_ICE";
+        BlockSpec hem = BlockSpec.of("BLUE_ICE");
+        BlockSpec flare = BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + B.id() + ",half=bottom");
+        BlockSpec hood = BlockSpec.of("BLUE_ICE");
+        BlockSpec face = BlockSpec.of(Rand.u(salt, 7) < 0.5 ? "CALCITE" : "POLISHED_DIORITE");
+        if (pose == Carve.CHILD) {
+            put(plan, x, y, z, F, R, 0, 0, 0, hem);
+            put(plan, x, y, z, F, R, 1, 0, 0, flare);
+            put(plan, x, y, z, F, R, -1, 0, 0, BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + F.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, 0, 1, 0, BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + L.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, 0, -1, 0, BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + R.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, 0, 0, 1, BlockSpec.of(body));
+            put(plan, x, y, z, F, R, 1, 0, 1, BlockSpec.of("PACKED_ICE_BRICK_WALL", "up=true"));
+            put(plan, x, y, z, F, R, 0, 1, 1, BlockSpec.of("SNOW_BRICK_STAIRS", "facing=" + L.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, 0, -1, 1, BlockSpec.of("SNOW_BRICK_STAIRS", "facing=" + R.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, 0, 0, 2, face);
+            put(plan, x, y, z, F, R, -1, 0, 2, hood);
+            put(plan, x, y, z, F, R, 0, 0, 3, BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + B.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, -1, 0, 3, BlockSpec.of("PACKED_ICE_BRICK_SLAB", "type=bottom"));
+            if (song) put(plan, x, y, z, F, R, 1, 0, 2, BlockSpec.of("ICE_CRYSTAL", "facing=" + F.id() + ",waterlogged=false"));
+            return;
+        }
+        int rows = pose == Carve.CONDUCTOR ? 2 : tall ? 2 : 1;
+        // hem: dark blue ice frozen to the floor, the front flared out in stairs
+        for (int r = -1; r <= 1; r++) {
+            put(plan, x, y, z, F, R, -1, r, 0, hem);
+            put(plan, x, y, z, F, R, 0, r, 0, hem);
+            put(plan, x, y, z, F, R, 1, r, 0, flare);
+        }
+        // the robe falling straight, the back corners a step narrower above the hem
+        for (int k = 1; k <= rows; k++) {
+            for (int r = -1; r <= 1; r++) {
+                for (int f = -1; f <= 0; f++) {
+                    boolean corner = f == -1 && r != 0 && k == rows && Rand.u(salt, k, r) < 0.5;
+                    put(plan, x, y, z, F, R, f, r, k, corner ? BlockSpec.of("PACKED_ICE_BRICK_STAIRS",
+                            "facing=" + (r > 0 ? L : R).id() + ",half=bottom") : BlockSpec.of(k == 1 && !coat ? "PACKED_ICE" : body));
+                }
+            }
+        }
+        int a = rows + 1;     // arms row (chest)
+        for (int r = -1; r <= 1; r++) for (int f = -1; f <= 0; f++) put(plan, x, y, z, F, R, f, r, a, BlockSpec.of(body));
+        BlockSpec sleeve = BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + B.id() + ",half=top");
+        switch (pose) {
+            case BOOK -> {
+                put(plan, x, y, z, F, R, 1, -1, a, sleeve);
+                put(plan, x, y, z, F, R, 1, 1, a, sleeve);
+                put(plan, x, y, z, F, R, 1, 0, a, BlockSpec.of("SPRUCE_TRAPDOOR", "facing=" + B.id() + ",half=top,open=false"));
+                // icicles under the sleeves, never a pair of the same length
+                int len = 1 + (int) (Rand.u(salt, 3) * 2);
+                Frost.icicle(plan, wx(x, F, R, 1, -1), y + a - 1, wz(z, F, R, 1, -1), len);
+                if (Rand.u(salt, 4) < 0.6) Frost.icicle(plan, wx(x, F, R, 1, 1), y + a - 1, wz(z, F, R, 1, 1), 3 - len);
+            }
+            case CLASPED -> put(plan, x, y, z, F, R, 1, 0, a, sleeve);
+            case CONDUCTOR -> {
+                put(plan, x, y, z, F, R, 1, -1, a, sleeve);
+                Frost.icicle(plan, wx(x, F, R, 1, -1), y + a - 1, wz(z, F, R, 1, -1), 2);
+            }
+            default -> {
+            }
+        }
+        // shoulders: sloped, snow lying on them
+        int s = a + 1;
+        put(plan, x, y, z, F, R, 0, 0, s, BlockSpec.of(body));
+        put(plan, x, y, z, F, R, -1, 0, s, BlockSpec.of(body));
+        for (int f = -1; f <= 0; f++) {
+            put(plan, x, y, z, F, R, f, 1, s, BlockSpec.of("SNOW_BRICK_STAIRS", "facing=" + L.id() + ",half=bottom"));
+            put(plan, x, y, z, F, R, f, -1, s, BlockSpec.of("SNOW_BRICK_STAIRS", "facing=" + R.id() + ",half=bottom"));
+        }
+        if (pose == Carve.CONDUCTOR) {
+            // the right arm raised beside the head for the next beat, baton in the fist
+            put(plan, x, y, z, F, R, 0, 1, s, BlockSpec.of(body));
+            put(plan, x, y, z, F, R, 0, 1, s + 1, BlockSpec.of("PACKED_ICE_BRICK_WALL", "up=true"));
+            put(plan, x, y, z, F, R, 0, 1, s + 2, BlockSpec.of("PACKED_ICE_BRICK_WALL", "up=true"));
+            put(plan, x, y, z, F, R, 0, 1, s + 3, BlockSpec.of("CALCITE_WALL", "up=true"));
+            put(plan, x, y, z, F, R, 0, 1, s + 4, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        }
+        // head: pale face framed by the hood, which falls behind it a block wide each side
+        int h = s + 1;
+        put(plan, x, y, z, F, R, 0, 0, h, face);
+        for (int r = -1; r <= 1; r++) put(plan, x, y, z, F, R, -1, r, h, hood);
+        if (song) put(plan, x, y, z, F, R, 1, 0, h, BlockSpec.of("ICE_CRYSTAL", "facing=" + F.id() + ",waterlogged=false"));
+        // cowl: a brow over the face, the peak behind, sloping to the sides
+        put(plan, x, y, z, F, R, 0, 0, h + 1, BlockSpec.of("PACKED_ICE_BRICK_SLAB", "type=bottom"));
+        put(plan, x, y, z, F, R, -1, 0, h + 1, hood);
+        put(plan, x, y, z, F, R, -1, 1, h + 1, BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + L.id() + ",half=bottom"));
+        put(plan, x, y, z, F, R, -1, -1, h + 1, BlockSpec.of("PACKED_ICE_BRICK_STAIRS", "facing=" + R.id() + ",half=bottom"));
+        if (Rand.u(salt, 5) < 0.5) put(plan, x, y, z, F, R, -1, 0, h + 2, BlockSpec.of("PACKED_ICE_BRICK_SLAB", "type=bottom"));
+    }
+
+    /** Footprint half-extents of a carved figure (for spacing checks): forward, back, side. */
+    public static final int CARVED_REACH = 2;
+
+    private static int wx(int x, Dir F, Dir R, int f, int r) {
+        return x + F.dx * f + R.dx * r;
+    }
+
+    private static int wz(int z, Dir F, Dir R, int f, int r) {
+        return z + F.dz * f + R.dz * r;
+    }
+
+    private static void put(BlockPlan plan, int x, int y, int z, Dir F, Dir R, int f, int r, int v, BlockSpec b) {
+        plan.set(wx(x, F, R, f, r), y + v, wz(z, F, R, f, r), b);
     }
 }

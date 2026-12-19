@@ -53,10 +53,13 @@ steps:
   - fill 6580 99 6592 6620 99 6630 mud
   - tp {player} 6597.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn ash_bogkeeper 60
+  - execute positioned 6597.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn mire_hunter 66
+  - execute positioned 6600.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6603.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn ash_bellringer 62
+  - execute positioned 6603.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -176,12 +179,16 @@ steps:
   - fill 6580 99 6592 6620 99 6630 mud
   - tp {player} 6593.75 100 6620.5 180 0
   - execute as {player} run rpgmob spawn plague_toad 60
+  - execute positioned 6593.75 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6598.25 100 6620.5 180 0
   - execute as {player} run rpgmob spawn plague_toad_pale 60
+  - execute positioned 6598.25 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6602.75 100 6620.5 180 0
   - execute as {player} run rpgmob spawn toad_mother 66
+  - execute positioned 6602.75 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6607.25 100 6620.5 180 0
   - execute as {player} run rpgmob spawn rare_toad_king 68
+  - execute positioned 6607.25 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -309,14 +316,19 @@ steps:
   - fill 6580 99 6592 6620 99 6630 mud
   - tp {player} 6593.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn ember_ooze 60
+  - execute positioned 6593.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6597.0 100 6620.5 180 0
   - execute as {player} run rpgmob spawn ember_ooze_swollen 60
+  - execute positioned 6597.0 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn ash_crow 60
+  - execute positioned 6600.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6604.0 100 6620.5 180 0
   - execute as {player} run rpgmob spawn ash_crow_scarlet 60
+  - execute positioned 6604.0 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6607.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn bog_leech 58
+  - execute positioned 6607.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -466,10 +478,13 @@ steps:
   - fill 6580 99 6592 6620 99 6630 deepslate_tiles
   - tp {player} 6596.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn hollow_tendril 74
+  - execute positioned 6596.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn tendril_mass 82
+  - execute positioned 6600.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6604.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn rare_lamp_eater 83
+  - execute positioned 6604.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -603,10 +618,13 @@ steps:
   - fill 6580 99 6592 6620 99 6630 deepslate_tiles
   - tp {player} 6597.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn entranced_miner 74
+  - execute positioned 6597.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn miner_foreman_lost 74
+  - execute positioned 6600.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6603.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn abyss_archer 78
+  - execute positioned 6603.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -722,14 +740,19 @@ steps:
   - fill 6580 99 6592 6620 99 6630 deepslate_tiles
   - tp {player} 6592.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn hollow_crawler 74
+  - execute positioned 6592.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6596.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn null_ooze 74
+  - execute positioned 6596.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn null_ooze_clear 74
+  - execute positioned 6600.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6604.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn hollow_boar 78
+  - execute positioned 6604.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6608.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn hollow_boar_pale 78
+  - execute positioned 6608.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -875,6 +898,7 @@ steps:
   - fill 6580 99 6592 6620 99 6630 deepslate_tiles
   - tp {player} 6600.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn devourer_amur 85
+  - execute positioned 6600.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -976,8 +1000,10 @@ steps:
   - fill 6580 99 6592 6620 99 6630 mud
   - tp {player} 6598.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn mire_witch 60
+  - execute positioned 6598.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6602.5 100 6620.5 180 0
   - execute as {player} run rpgmob spawn bog_matron_hessa 70
+  - execute positioned 6602.5 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:
@@ -1085,8 +1111,10 @@ steps:
   - fill 6580 99 6592 6620 99 6630 deepslate_tiles
   - tp {player} 6598.75 100 6620.5 180 0
   - execute as {player} run rpgmob spawn abyss_priest 74
+  - execute positioned 6598.75 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6602.25 100 6620.5 180 0
   - execute as {player} run rpgmob spawn abyss_hierarch 82
+  - execute positioned 6602.25 100 6620.5 as @e[distance=..1.5,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6612 0 5
 - wait: 2
 - server:

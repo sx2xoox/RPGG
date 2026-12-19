@@ -1455,7 +1455,7 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 | `tools/pack/art/mob_bodies_2.py` (+ `_heads`, `_hands`, `_skins`, `_wolves`, `_parts`, `_rigs`) | 유리 사구·침묵의 설원. 같은 출력 + `items/mob_bodies_2.yml`·`equipment/mob_bodies_2.yml`, 새 손 모델 스프라이트는 `sprites/item/mob_body/`(`mob_visuals.py` 가 `sprites/item/mob/` 를 지우므로), 미리보기 `resourcepack/build/previews/mob_bodies/2/`(`rigs_*.png` = R 리그, `rig_heads.png` = 이세라 머리). 검수 `tools/client/scripts/gen_mob_bodies_2.py --rigs/--rest` |
 | `tools/pack/art/mob_bodies_3.py` (+ `_rigs`, `_shells`, `_casters`) | 잿빛 늪·공허 심연(28종). 같은 출력 + `items/mob_bodies_3.yml`·`equipment/mob_bodies_3.yml`, 손 모델 스프라이트 `sprites/item/mob_body/`, 미리보기 `resourcepack/build/previews/mob_bodies/3/`(`bodies_*.png` 리그·부품·로브, `heads.png`, `shells.png`, `hands.png`). 검수 `tools/client/scripts/gen_mob_bodies_3.py` → `resourcepack/build/screens/polish/mobs3/impl/` |
 
-- **피격 틴트.** 숨긴 몸(R)은 바닐라 붉은 피격 색이 없다. `Body` 는 모든 면에 `tintindex 0`, 아이템 선언에 `custom_model_data` 색 틴트(기본 흰색)를 붙이고, 리그가 5틱 동안 `0xFF7070` 을 준다. 그래서 리그 부품 텍스처는 흰 틴트 = 원래 색으로 칠한다(따로 밝게 보정하지 않는다).
+- **피격 틴트.** 숨긴 몸(R)은 바닐라 붉은 피격 색이 없다. `Body` 는 모든 면에 `tintindex 0`, 아이템 선언에 `custom_model_data` 색 틴트(기본 흰색)를 붙이고, 리그가 10틱 동안(바닐라 피격 색과 같은 길이) `0xFF7070` 을 준다. 그래서 리그 부품 텍스처는 흰 틴트 = 원래 색으로 칠한다(따로 밝게 보정하지 않는다).
 - **방향.** 아이템 디스플레이는 모델을 180° 돌려 그린다: 모델 −Z = 몸 앞, 모델 **+X = 몸 오른쪽**. 비대칭(오른팔·왼뿔)은 이 기준으로 놓는다.
 - **크기.** 리그 몸은 게임 속 최종 크기로 그린다(16단위 = 1블록, 바닐라 몹과 같은 텍셀 밀도). 콘텐츠 부품 `scale` = 1 / 콘텐츠 `scale`, `at` 높이 = (8 − 발 y) × scale / 16. 변종(09)은 원본과 같은 `scale` 을 써서 콘텐츠 크기 차이만큼 커진다. 좌표 범위(−16..32)를 넘는 큰 몸(거상)은 발을 y = −8 에 둔다.
 - **머리 따라 도는 부품.** 바닐라 머리 위 부품(뿔·관)은 `neck: [오른쪽, 높이, 앞]` 을 준다 — 기반의 머리 yaw·pitch 로 그 점을 돌아간다(숫양 뿔: 염소 머리 축 `[0, 0.625, 0]`).
@@ -1640,7 +1640,9 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 
 ### 17.4 소리
 - [ ] 누르는 버튼 하나에 소리는 **하나**. `MenuService` 가 처리기 있는 버튼마다 딸깍(UI_BUTTON_CLICK 0.35 / 1.4)을 내므로,
-      자기 소리를 내는 버튼(거부음, 책장, 구매 성공 등)은 `Button.silent` 로 만든다. 자체 화면은 `action`/`toggle` 이 이미 한 소리 규칙을 지킨다(처리기가 `sound` 를 부르면 그 소리만) — 거부는 `disabled(...)`(베이스음), 쪽은 `pager(...)`(책장), 목록 끝은 `noPage(...)`.
+      자기 소리를 내는 버튼(거부음, 책장, 구매 성공 등)은 `Button.silent` 로 만들거나, 소리 도우미(`click()`·`deny()`·`sound()`)
+      첫 줄에서 `MenuService.ownSound()` 를 부른다 — 그러면 그 누름의 기본 딸깍은 처리기 뒤에서 건너뛴다(§17.10, 같은 버튼이 때로는 거부음,
+      때로는 아무 소리 없이 끝나는 경우에 맞는 방법). 자체 화면은 `action`/`toggle` 이 이미 한 소리 규칙을 지킨다(처리기가 `sound` 를 부르면 그 소리만) — 거부는 `disabled(...)`(베이스음), 쪽은 `pager(...)`(책장), 목록 끝은 `noPage(...)`.
 - [ ] 거부(돈 부족, 잠김, 가방 가득)는 낮은 음 + 채팅/액션바 한 줄 이유. 성공(구매, 강화, 장착)은 밝은 음. 둘이 같은 소리면 불합격.
 
 ### 17.5 가독성
@@ -1799,3 +1801,19 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 발판 5장·빛줄기(거울에서 꺾임)·변종 발광이 모두 제 높이에 서고, 수첩 탭·툴팁·요약이 배경 칸에 맞는다.
 검수에서 고친 것: 보물 지도를 든 채 종·거울·상인을 우클릭하면 지도가 펼쳐지던 문제(엔티티 클릭 직후 250 ms 동안 지도 열기 무시).
 남은 사소한 것: 수첩 36번 칸의 놋쇠 나침반 장식이 빈 칸처럼 보일 수 있다.
+
+## 빌드 다양성 — 공명 각인 · 교차 · 고유 효과 아트 (diversity-builds)
+
+명세는 `docs/modules/diversity_builds.md` 이다. 미리보기 한 장: `resourcepack/build/previews/diversity_builds.png`.
+
+- 2D 아이콘 49장: `tools/pack/art/builds_icons.py` → `sprites/item/builds/`, `items/builds_icons.yml`. 그리는 말은 기타 아이템 배치와 같다
+  (16×16 행 글자, 자동 1 px ink.1 외곽선, 왼쪽 위 빛).
+  공명 탁본 3단계(숯 탁본 → 청록으로 빛나는 문양 → 금 문양 + 붉은 밀랍 인장), 신화 유물 6종(직업마다 하나, 모두 mythic 장밋빛 발광:
+  종루 쐐기·다섯 갈래 깃·식지 않는 운석·금 간 종추·매듭 쇠줄·열세 번째 부채살), 전설 장신구 6종(legendary 주황 테·구슬),
+  장신구 세트 3벌 × 4(반지 둘·목걸이·유물, set 청록 포인트), 걸작 6종, 각인 메뉴 아이콘(`gui/engrave/element|form|extra|clear`),
+  교차 홈 `gui/cross_socket`(금 고리와 보라 고리가 맞물림).
+- 소환체 `fx/summon/*` 5장(메아리 화살·눈 부채·메아리 도깨비불·종 정령·태엽 방울새): 빌보드(Billboard.CENTER)로 뜨는 평면 스프라이트,
+  반투명 가장자리는 `@알파` 램프. 원소 구슬 `fx/element/<원소>` 6장: 원소 각인을 낀 투사체가 원래 모델 대신 쓰는 빛 구슬.
+- 메뉴 배경: `tools/pack/gen/builds_menus.py`(폰트 `resona:menu_builds`, `glyphs/menu_builds.yml`) →
+  `menu.bg.engrave`(위 4번 칸 장식 받침과 금 팔, 금 줄기가 네 카드 칸 19·21·23·25 로 갈라지는 금테 받침대, 40번 둥근 "빼기" 홈)·
+  `menu.bg.cross`(4번 칸 수정 테, 맞물린 고리 상감, 직업 탭 11–15 금 레일, 28–34·37–43 금테 7×2 격자).

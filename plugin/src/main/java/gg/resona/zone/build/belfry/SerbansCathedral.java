@@ -32,7 +32,7 @@ import gg.resona.zone.worldgen.Dir;
 public final class SerbansCathedral implements SitePlanner {
 
     public static final String SITE = "serbans_cathedral";
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
     static final String ISLE = "cathedral";
     static final double[] GARGOYLE = {1400.5, -1909.5};
     static final double STATUE_CLEAR = 32.5;

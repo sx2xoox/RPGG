@@ -1,0 +1,8 @@
+# Engraving / resonance-crossing menu backgrounds (font resona:menu_builds, whole 6-row chest GUI, ascent 13 like
+# menu.yml). Drawn by tools/pack/gen/builds_menus.py; slot positions follow gg.resona.clazz.build.EngravingMenu /
+# CrossMenu. A separate font keeps the code points of the shared menu font unchanged.
+font: menu_builds
+defaults: {ascent: 13}
+glyphs:
+  menu.bg.engrave: {gen: menu/engrave}
+  menu.bg.cross: {gen: menu/cross}

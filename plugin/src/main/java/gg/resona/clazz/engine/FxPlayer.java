@@ -16,6 +16,7 @@ import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Transformation;
@@ -58,7 +59,8 @@ public final class FxPlayer {
             from.add(-fwd.getZ() * 0.35, 0, fwd.getX() * 0.35);
             LivingEntity t = ctx.primary();
             Location to = t != null && t.isValid() ? TargetFinder.center(t) : ctx.origin().clone().add(0, spec.y(), 0);
-            link(spec, from, to);
+            // the first metre leaves the hand right under the first-person camera, where each mote fills a quarter of the screen
+            link(spec, from, to, ctx.caster() instanceof Player ? CAMERA_CLEARANCE : 0);
             return;
         }
         Location base = anchor(spec.at(), ctx);
@@ -66,27 +68,45 @@ public final class FxPlayer {
         if (facing == null || facing.getX() * facing.getX() + facing.getZ() * facing.getZ() < 1e-6) {
             facing = Geometry.horizontal(ctx.caster().getLocation().getYaw());
         }
-        draw(spec, base, facing);
+        // a line that starts on the caster's body begins under the first-person camera: skip its first metre
+        double skip = 0;
+        if (spec.shape() == Fx.Shape.LINE && spec.offset() == 0 && ctx.caster() instanceof Player) {
+            Location c = ctx.caster().getLocation();
+            if (c.getWorld() == base.getWorld()) {
+                double dx = c.getX() - base.getX(), dz = c.getZ() - base.getZ();
+                if (dx * dx + dz * dz < 1.0) skip = CAMERA_CLEARANCE;
+            }
+        }
+        draw(spec, base, facing, skip);
     }
+
+    /** Distance from the caster a line or link starts drawing (first-person camera clearance). */
+    static final double CAMERA_CLEARANCE = 1.1;
 
     /** Draws a particle spec centred on {@code base} (plus the spec's y offset) facing {@code facing}. */
     public void draw(Fx.Particle spec, Location base, Vector facing) {
+        draw(spec, base, facing, 0);
+    }
+
+    private void draw(Fx.Particle spec, Location base, Vector facing, double lineSkip) {
         if (spec == null || base.getWorld() == null) return;
         Particle type = particle(spec.particle());
         if (type == null) return;
         Object data = data(type, spec.color(), spec.size());
         World w = base.getWorld();
         Location at = base.clone().add(0, spec.y(), 0);
+        if (spec.offset() != 0) at.add(Geometry.flatten(facing).multiply(spec.offset()));
         double spread = spec.spread();
         int count = spec.count();
         switch (spec.shape()) {
-            case POINT -> w.spawnParticle(type, at, count, spread, spread, spread, spec.speed(), data, false);
-            case BURST -> w.spawnParticle(type, at, Math.min(count, MAX_PARTICLES_PER_DRAW), spread, spread, spread, spec.speed(), data, false);
+            case POINT -> spawn(w, type, data, at.getX(), at.getY(), at.getZ(), count, spread, spec);
+            case BURST -> spawn(w, type, data, at.getX(), at.getY(), at.getZ(), Math.min(count, MAX_PARTICLES_PER_DRAW), spread, spec);
             case RING -> points(w, type, data, at, ShapePoints.ring(spec.radius(), spec.points()), spec);
             case ARC -> points(w, type, data, at, ShapePoints.arc(spec.radius(), spec.angle(), spec.points(), Geometry.flatten(facing)), spec);
             case LINE -> {
                 Vector dir = Geometry.flatten(facing);
                 List<Vector> line = ShapePoints.line(spec.length(), spec.points(), dir);
+                if (lineSkip > 0) line = line.stream().filter(v -> v.lengthSquared() >= lineSkip * lineSkip).toList();
                 if (spec.radius() > 0) {
                     // two rails radius to each side: the centre of a straight-ahead line sits behind the caster in the
                     // rear third-person camera, the edges of a wide strike do not
@@ -118,12 +138,17 @@ public final class FxPlayer {
         if (spec == null || at.getWorld() == null) return;
         Particle type = particle(spec.particle());
         if (type == null) return;
-        at.getWorld().spawnParticle(type, at.clone().add(0, spec.y(), 0), spec.count(), spec.spread(), spec.spread(), spec.spread(),
-                spec.speed(), data(type, spec.color(), spec.size()), false);
+        Location l = at.clone().add(0, spec.y(), 0);
+        spawn(at.getWorld(), type, data(type, spec.color(), spec.size()), l.getX(), l.getY(), l.getZ(), spec.count(), spec.spread(), spec);
     }
 
     /** Line of particles between two points (chain links, beams). */
     public void link(Fx.Particle spec, Location from, Location to) {
+        link(spec, from, to, 0);
+    }
+
+    /** Line of particles between two points, leaving out the first {@code skip} blocks from {@code from}. */
+    public void link(Fx.Particle spec, Location from, Location to, double skip) {
         if (spec == null || from.getWorld() == null || !from.getWorld().equals(to.getWorld())) return;
         Vector d = to.toVector().subtract(from.toVector());
         double len = d.length();
@@ -133,13 +158,16 @@ public final class FxPlayer {
         if (type == null) return;
         Object data = data(type, spec.color(), spec.size());
         World w = from.getWorld();
+        double from0 = Math.min(skip, len * 0.5) / len;
         for (int i = 0; i <= pts; i++) {
-            Location l = from.clone().add(d.clone().multiply((double) i / pts));
+            double f = (double) i / pts;
+            if (f < from0) continue;
+            Location l = from.clone().add(d.clone().multiply(f));
             // a slight sideways jitter makes lightning-like links
             if (spec.spread() > 0 && i > 0 && i < pts) {
                 l.add((Math.random() - 0.5) * spec.spread(), (Math.random() - 0.5) * spec.spread(), (Math.random() - 0.5) * spec.spread());
             }
-            w.spawnParticle(type, l, 1, 0, 0, 0, 0, data, false);
+            spawn(w, type, data, l.getX(), l.getY(), l.getZ(), 1, 0, spec);
         }
     }
 
@@ -151,9 +179,34 @@ public final class FxPlayer {
             if (budget <= 0) break;
             int n = Math.min(per, budget);
             budget -= n;
-            w.spawnParticle(type, at.getX() + o.getX(), at.getY() + o.getY(), at.getZ() + o.getZ(), n, spread, spread, spread,
-                    spec.speed(), data, false);
+            spawn(w, type, data, at.getX() + o.getX(), at.getY() + o.getY(), at.getZ() + o.getZ(), n, spread, spec);
         }
+    }
+
+    /** Default life of a {@code TRAIL} mote (ticks) when the spec gives no {@code speed}. */
+    static final int TRAIL_TICKS = 14;
+
+    /**
+     * Spawns {@code n} particles at a point. {@code TRAIL} motes carry their own data (a target and a life), so each is
+     * sent on its own and held in place: full-bright, they are the night-readable counterpart of {@code DUST}.
+     */
+    private void spawn(World w, Particle type, Object data, double x, double y, double z, int n, double spread, Fx.Particle spec) {
+        if (type == Particle.TRAIL) {
+            Color c = Color.fromRGB(Text.color(spec.color() == null ? "secondary" : spec.color()).value());
+            int life = spec.speed() > 0 ? Math.max(2, (int) Math.round(spec.speed() * 20)) : TRAIL_TICKS;
+            for (int i = 0; i < n; i++) {
+                double px = x, py = y, pz = z;
+                if (spread > 0) {
+                    px += (Math.random() - 0.5) * 2 * spread;
+                    py += (Math.random() - 0.5) * 2 * spread;
+                    pz += (Math.random() - 0.5) * 2 * spread;
+                }
+                Location l = new Location(w, px, py, pz);
+                w.spawnParticle(type, l, 1, 0, 0, 0, 0, new Particle.Trail(l, c, life), false);
+            }
+            return;
+        }
+        w.spawnParticle(type, x, y, z, n, spread, spread, spread, spec.speed(), data, false);
     }
 
     public void sound(Fx.Sound spec, SkillContext ctx) {
@@ -173,6 +226,15 @@ public final class FxPlayer {
         if (type == null) return;
         BoundingBox box = e.getBoundingBox();
         Location c = box.getCenter().toLocation(e.getWorld());
+        if (type == Particle.TRAIL) {
+            Color col = Color.fromRGB(Text.color(spec.color() == null ? "secondary" : spec.color()).value());
+            for (int i = 0; i < spec.count(); i++) {
+                Location l = c.clone().add((Math.random() - 0.5) * box.getWidthX() * 0.7, (Math.random() - 0.5) * box.getHeight() * 0.6,
+                        (Math.random() - 0.5) * box.getWidthZ() * 0.7);
+                e.getWorld().spawnParticle(type, l, 1, 0, 0, 0, 0, new Particle.Trail(l, col, TRAIL_TICKS), false);
+            }
+            return;
+        }
         e.getWorld().spawnParticle(type, c, spec.count(), box.getWidthX() * 0.35, box.getHeight() * 0.3, box.getWidthZ() * 0.35,
                 0.02, data(type, spec.color(), 1.0f), false);
     }

@@ -52,7 +52,7 @@ public final class PartyFinderMenu extends Menu {
         boolean inParty = social.parties().party(viewer).map(p -> p.size() > 1).orElse(false);
         for (int i = 0; i < list.size(); i++) set(WELL[i], entry(list.get(i), inParty));
         if (list.isEmpty()) {
-            set(22, Button.display(Icons.icon("gui/info", Material.PAPER, Messages.item("social.party.finder.empty"),
+            set(22, Button.display(Icons.icon("gui/slot_empty", Material.PAPER, Messages.item("social.party.finder.empty"),
                     List.of(Messages.item("social.party.finder.empty_hint")))));
         }
         set(45, Button.of(Icons.icon(back == null ? "gui/close" : "gui/back", Material.ARROW,

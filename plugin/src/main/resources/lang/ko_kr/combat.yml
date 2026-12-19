@@ -120,3 +120,5 @@ combat:
     effect_failed: "<prefix><c:error><player>: 적용할 수 없는 대상</c:error>"
     effect_cleared: "<prefix><c:success><player></c:success><c:muted>의 상태이상 전부 제거</c:muted>"
     healed: "<prefix><c:success><player></c:success><c:muted> 생명력·공명력 완전 회복</c:muted>"
+    log_on: "<prefix><c:success><player></c:success><c:muted>의 피해 계산 기록 켬 · 서버 로그 [dmg]</c:muted>"
+    log_off: "<prefix><c:success><player></c:success><c:muted>의 피해 계산 기록 끔</c:muted>"

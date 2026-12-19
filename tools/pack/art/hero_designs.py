@@ -540,8 +540,9 @@ def whip_belfry():
     ring(m, -1.75, -1.25, 0.95, Gm, name="stock_ring")
     m.add((6.95, 3.5, 6.95), (9.05, 5.0, 9.05), engraved(GOLD, 2), name="ferrule")
     # thong: S-curve, tapering, plaited (alternating tones); gold ring on every 3rd joint
-    pts = catmull([(8.0, 5.0), (8.6, 10.0), (11.6, 14.5), (13.4, 19.5), (12.0, 24.5), (8.2, 27.4), (4.6, 26.6),
-                   (3.0, 23.6), (3.6, 20.4)], step=1.6)
+    # hangs from the stock and curls off the ground (band_c.THONG, the same path for every whip)
+    pts = catmull([(8.0, 5.0), (8.0, 8.1), (6.9, 10.0), (4.8, 10.4), (2.1, 9.4), (-0.8, 7.5), (-3.6, 5.2), (-6.3, 3.1),
+                   (-9.0, 1.8), (-11.1, 2.1), (-12.5, 3.6), (-12.7, 5.3)], step=1.6)
     plait = lambda i, n: wrap(BRAID, 2 if i % 2 else 1, pitch=0.75, lean=1.0)
     taper_chain(m, pts, 1.3, 0.55, plait, name="thong")
     for k in range(4, len(pts) - 2, 6):

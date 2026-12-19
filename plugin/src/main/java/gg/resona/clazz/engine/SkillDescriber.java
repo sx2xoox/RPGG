@@ -51,17 +51,20 @@ public final class SkillDescriber {
         double nextCost = s.cost().at(n) * f;
         out.add(line("clazz.desc.cost", pair(cost, nextCost, NUM, next && cost != nextCost)));
         out.add(line("clazz.desc.cooldown", pair(cooldownMillis / 1000.0, nextCooldownMillis / 1000.0, SEC1, next && cooldownMillis != nextCooldownMillis)));
+        Component timing;
         if (s.delivery() instanceof Delivery.Channel ch) {
-            out.add(line("clazz.desc.channel", pair(ch.duration().at(r), ch.duration().at(n), SEC, next && changes(ch.duration(), r, n)),
-                    Text.ph("interval", Formats.decimal(ch.interval() / 20.0))));
+            timing = line("clazz.desc.channel", pair(ch.duration().at(r), ch.duration().at(n), SEC, next && changes(ch.duration(), r, n)),
+                    Text.ph("interval", Formats.decimal(ch.interval() / 20.0)));
         } else if (s.castTime().at(r) > 0) {
-            out.add(line("clazz.desc.cast_time", pair(s.castTime().at(r), s.castTime().at(n), SEC, next && changes(s.castTime(), r, n))));
+            timing = line("clazz.desc.cast_time", pair(s.castTime().at(r), s.castTime().at(n), SEC, next && changes(s.castTime(), r, n)));
         } else {
-            out.add(Messages.item("clazz.desc.instant"));
+            timing = Messages.item("clazz.desc.instant");
         }
+        // range rides on the timing line ("즉시 시전 · 사거리 10칸"): one line fewer keeps the tallest tooltips on screen
         if (s.range() > 0 && s.aim() != SkillDef.Aim.DIRECTION && s.aim() != SkillDef.Aim.SELF) {
-            out.add(line("clazz.desc.range", Component.text(Formats.decimal(s.range()))));
+            timing = timing.append(line("clazz.desc.range_tail", Component.text(Formats.decimal(s.range()))));
         }
+        out.add(timing);
         return out;
     }
 
@@ -158,6 +161,8 @@ public final class SkillDescriber {
                     // ("0.2 · 0.4 · 0.6초 뒤 발동"), so a four-hit flurry does not repeat the same hit three times.
                     List<Component> body = new ArrayList<>();
                     describe(d.actions(), r, n, next, body, new LinkedHashSet<>(), names, depth + 1);
+                    // a delay that only plays particles or sounds (a closing ring, an echo flash) says nothing to the player
+                    if (body.isEmpty()) yield null;
                     List<String> times = new ArrayList<>(List.of(Formats.decimal2(d.ticks() / 20.0)));
                     while (i + 1 < actions.size() && actions.get(i + 1) instanceof SkillAction.Delay d2 && !body.isEmpty()) {
                         List<Component> other = new ArrayList<>();

@@ -136,15 +136,33 @@ public final class EngravingApplier {
     public static SkillDef borrowed(SkillDef def, double f) {
         if (def == null || f >= 1) return def;
         UnaryOperator<SkillAction> shorter = a -> {
-            if (!(a instanceof SkillAction.Status st)) return a;
-            // removing a resource the borrower never holds does nothing: a safe stand-in for the dropped gain
-            if (CrossRules.CLASS_RESOURCES.contains(st.effect())) return new SkillAction.RemoveStatus(st.selector(), st.effect(), 1);
+            if (!(a instanceof SkillAction.Status st) || CrossRules.CLASS_RESOURCES.contains(st.effect())) return a;
             int stacks = st.stacks() <= 1 ? st.stacks() : Math.max(1, (int) Math.round(st.stacks() * f));
             return new SkillAction.Status(st.selector(), st.effect(), times(st.duration(), f), stacks, st.chance(), st.hit(), st.stacksFrom());
         };
         return new SkillDef(def.id(), def.classId(), def.spec(), def.name(), def.description(), def.icon(), def.material(), def.level(),
                 def.rankStep(), def.cost(), def.cooldown(), def.castTime(), def.castSlow(), def.aim(), def.range(),
-                mapDelivery(def.delivery(), shorter), mapAll(def.onCast(), shorter), mapAll(def.actions(), shorter), def.tags(), def.variants());
+                mapDelivery(def.delivery(), shorter), withoutResources(mapAll(def.onCast(), shorter)),
+                withoutResources(mapAll(def.actions(), shorter)), def.tags(), def.variants());
+    }
+
+    /** Drops gains and removals of class resources (also behind a condition), through zones, delays and chains. */
+    static List<SkillAction> withoutResources(List<SkillAction> list) {
+        List<SkillAction> out = new ArrayList<>(list.size());
+        for (SkillAction a : list) {
+            SkillAction inner = a instanceof SkillAction.When w ? w.action() : a;
+            if (inner instanceof SkillAction.Status st && CrossRules.CLASS_RESOURCES.contains(st.effect())) continue;
+            if (inner instanceof SkillAction.RemoveStatus r && CrossRules.CLASS_RESOURCES.contains(r.effect())) continue;
+            out.add(switch (a) {
+                case SkillAction.Zone z -> new SkillAction.Zone(z.radius(), z.duration(), z.interval(), z.follow(), z.trigger(),
+                        z.armTicks(), z.maxTriggers(), z.at(), z.limit(), withoutResources(z.actions()), z.ring(), z.display());
+                case SkillAction.Delay d -> new SkillAction.Delay(d.ticks(), d.telegraphRadius(), d.telegraph(), withoutResources(d.actions()));
+                case SkillAction.Chain c -> new SkillAction.Chain(c.jumps(), c.range(), c.falloff(), c.jumpDelay(),
+                        withoutResources(c.actions()), c.link());
+                default -> a;
+            });
+        }
+        return List.copyOf(out);
     }
 
     /** Multiplies damage, heal and shield coefficients. */

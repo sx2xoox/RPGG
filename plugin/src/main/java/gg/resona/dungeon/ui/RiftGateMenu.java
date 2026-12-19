@@ -79,7 +79,7 @@ public final class RiftGateMenu extends Menu {
         List<ModifierDef> mods = mgr.weeklyModifierDefs();
         int[] modSlots = mods.size() <= 2 ? new int[]{2, 6} : new int[]{2, 3, 5, 6};
         for (int i = 0; i < mods.size() && i < modSlots.length; i++) set(modSlots[i], Button.display(modifierIcon(mods.get(i))));
-        if (mods.isEmpty()) set(2, Button.display(RiftIcons.nav("gui/info", Material.PAPER, "dungeon.menu.gate.no_modifiers")));
+        if (mods.isEmpty()) set(2, Button.display(RiftIcons.nav("gui/slot_empty", Material.PAPER, "dungeon.menu.gate.no_modifiers")));
         set(4, Button.display(seasonIcon()));
 
         // row 1: tier

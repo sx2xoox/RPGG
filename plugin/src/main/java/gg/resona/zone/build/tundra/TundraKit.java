@@ -103,4 +103,44 @@ final class TundraKit {
             if (p > 0.25) plan.set(c[0], y + 1, c[1], BlockSpec.of("SNOW", "layers=" + (p > 0.6 ? 2 : 1)));
         }
     }
+
+    /**
+     * Graded trails and levelled floors cut the snow cap away and leave what lay under it (dirt, gravel) on the new
+     * top and on the bank they open. Dress both in snow block: every column whose natural top the plan turned to air
+     * gets a snow top where the cut stops, and the faces of neighbouring higher columns that the cut bared (the upper
+     * three blocks, where the soil is) are snowed over too. Planned blocks are never replaced. Returns cells set.
+     */
+    static int dressCuts(BlockPlan plan, Ground g) {
+        java.util.Map<Long, Integer> cut = new java.util.HashMap<>();
+        for (java.util.Map.Entry<Long, BlockSpec> e : plan.cells().entrySet()) {
+            if (!e.getValue().isAir()) continue;
+            long k = e.getKey();
+            int x = BlockPlan.keyX(k), y = BlockPlan.keyY(k), z = BlockPlan.keyZ(k);
+            if (y != g.top(x, z) || g.wet(x, z)) continue;
+            int t = y;
+            while (t > y - 24 && plan.get(x, t, z) != null && plan.get(x, t, z).isAir()) t--;
+            cut.put(((long) x << 32) | (z & 0xffffffffL), t);
+        }
+        int n = 0;
+        BlockSpec snow = BlockSpec.of("SNOW_BLOCK");
+        for (java.util.Map.Entry<Long, Integer> e : cut.entrySet()) {
+            int x = (int) (e.getKey() >> 32), z = e.getKey().intValue(), t = e.getValue();
+            if (plan.get(x, t, z) == null) {
+                plan.set(x, t, z, snow);
+                n++;
+            }
+            for (Dir d : Dir.values()) {
+                int nx = x + d.dx, nz = z + d.dz;
+                Integer nt = cut.get(((long) nx << 32) | (nz & 0xffffffffL));
+                int top = nt != null ? nt : g.top(nx, nz);
+                if (g.wet(nx, nz)) continue;
+                for (int y = Math.max(t + 1, top - 2); y <= top; y++) {
+                    if (plan.get(nx, y, nz) != null) continue;
+                    plan.set(nx, y, nz, snow);
+                    n++;
+                }
+            }
+        }
+        return n;
+    }
 }

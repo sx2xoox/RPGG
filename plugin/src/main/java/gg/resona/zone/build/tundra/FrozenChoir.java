@@ -31,7 +31,7 @@ public final class FrozenChoir implements SitePlanner {
 
     /** Focus of the half circle (where the choirmaster stands, at the terrace edge). */
     static final int FX = -818, FZ = -2041;
-    static final double SING_R = 14, APSE_R = 21;
+    static final double FRONT_R = 12.5, BACK_R = 17, APSE_R = 21.5;
     static final double[] STEPS = {-791, -1984, -794, -2004, -795, -2022, -799, -2036, -808, -2038};
 
     @Override
@@ -41,7 +41,7 @@ public final class FrozenChoir implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -67,27 +67,32 @@ public final class FrozenChoir implements SitePlanner {
                 for (int y = F + 1; y <= top; y++) plan.set(x, y, z, BlockSpec.AIR);
                 double p = Rand.patch(salt, x, z, 2.5);
                 String m = d > APSE_R + 1 ? (p > 0 ? "SNOW_BLOCK" : "ANDESITE")
-                        : Math.abs(d - SING_R) < 1.6 ? (p > -0.2 ? "POLISHED_CALCITE_BRICKS" : "CALCITE")
+                        : Math.abs(d - FRONT_R) < 1.6 ? (p > -0.2 ? "POLISHED_CALCITE_BRICKS" : "CALCITE")
                         : p > 0.3 ? "SNOW_BLOCK" : p > -0.2 ? "POLISHED_ANDESITE" : "CALCITE";
                 plan.set(x, F, z, BlockSpec.of(m));
+                // the back row's riser: one step of calcite brick, its front edge in stairs
+                if (d > BACK_R - 1.6 && d < BACK_R + 1.8 && z < FZ - 1) {
+                    plan.set(x, F + 1, z, d < BACK_R - 0.7 ? BlockSpec.of("POLISHED_CALCITE_BRICK_STAIRS",
+                            "facing=" + Dir.of(x - FX, z - FZ).id() + ",half=bottom") : BlockSpec.of("POLISHED_CALCITE_BRICKS"));
+                }
             }
         }
-        Sculpture s = new Sculpture();
-        // the singers, facing the focus
-        int n = 11;
-        for (int i = 0; i < n; i++) {
-            double a = Math.toRadians(198 + i * (144.0 / (n - 1)));
-            double x = FX + 0.5 + Math.cos(a) * SING_R, z = FZ + 0.5 + Math.sin(a) * SING_R;
-            double face = Math.toDegrees(Math.atan2(FZ + 0.5 - z, FX + 0.5 - x));
-            double scale = 1.0 + Rand.u(salt + 1, i) * 0.12 - (i % 2) * 0.05;
-            Frame f = new Frame(x, F + 1, z, face + (Rand.u(salt + 2, i) - 0.5) * 14, 0, scale);
-            Figures.robed(s, f, Figures.Pose.SINGING, 0.35 + Rand.u(salt + 3, i) * 0.4, (Rand.u(salt + 4, i) - 0.5) * 1.4,
-                    i % 4 != 3, salt + 10 + i);
-            if (i % 3 == 1) plan.set((int) Math.floor(x), F + 3, (int) Math.floor(z), BlockSpec.of("LIGHT", "level=7"));
-        }
+        // the singers in two rows on the curve, facing the choirmaster: six in front (children at the ends), five on the
+        // riser behind, set in the gaps. Hand-carved figures (Figures.carved) — an SDF figure this small is a lump.
+        Figures.Carve[] front = {Figures.Carve.CHILD, Figures.Carve.BOOK, Figures.Carve.CLASPED, Figures.Carve.BOOK,
+                Figures.Carve.CLASPED, Figures.Carve.CHILD};
+        for (int i = 0; i < 6; i++) singer(plan, Math.toRadians(200 + i * 28.0), FRONT_R, F + 1, front[i], false, salt + 10 + i);
+        for (int i = 0; i < 5; i++) singer(plan, Math.toRadians(214 + i * 28.0), BACK_R, F + 2, i % 2 == 0 ? Figures.Carve.BOOK
+                : Figures.Carve.CLASPED, true, salt + 20 + i);
         // the choirmaster before them, arm raised, back to the valley
-        Figures.robed(s, new Frame(FX + 0.5, F + 1, FZ - 0.5, -90, 0, 1.2), Figures.Pose.CONDUCTING, 0.15, 0.1, false, salt + 30);
-        Voxelizer.voxelize(s, skin(salt + 40), plan, new Voxelizer.Options(1.4, Set.of("book", "song"), F + 1));
+        Figures.carved(plan, FX, F + 1, FZ, Dir.NORTH, Figures.Carve.CONDUCTOR, true, false, false, salt + 30);
+        // candles the scouts leave at his feet and before the front row: the only warm light up here at night
+        int[][] candles = {{FX - 1, FZ + 2, 3}, {FX + 2, FZ + 1, 2}, {FX - 6, FZ - 6, 1}, {FX + 7, FZ - 5, 2}, {FX + 1, FZ - 9, 3}};
+        for (int[] c : candles) {
+            int cy = F + 1;
+            if (plan.get(c[0], cy, c[1]) != null && !plan.get(c[0], cy, c[1]).isAir()) continue;
+            plan.set(c[0], cy, c[1], BlockSpec.of("WHITE_CANDLE", "candles=" + c[2] + ",lit=true,waterlogged=false"));
+        }
         apse(plan, F, salt + 50);
         // steps up from the valley and the waystone
         Trails.Graded t = Trails.lay(plan, g, STEPS, 3.0, 0.55, Frost.STEPS, "STONE", salt + 60);
@@ -95,31 +100,18 @@ public final class FrozenChoir implements SitePlanner {
         Frost.dust(plan, g, salt + 70, 0.7, (x, z) -> t.contains(x, z));
         plan.anchor(new BlockPlan.Anchor("view", FX + 0.5, F + 2, FZ + 14.5, 180, -6));
         plan.anchor(new BlockPlan.Anchor("choirmaster", FX + 0.5, F + 1, FZ + 2.5, 180, 0));
+        TundraKit.dressCuts(plan, ctx.ground);
         Frost.thaw(plan);
         return plan;
     }
 
-    /** Frozen bodies: rime-white packed ice on the lit folds, blue ice in the creases, snow caps, pale faces. */
-    private static Skin skin(long salt) {
-        return c -> {
-            switch (c.part) {
-                case "face" -> {
-                    return Mat.of(c.enclosure > 0.5 ? "POLISHED_DIORITE" : "CALCITE", null, null, null);
-                }
-                case "book" -> {
-                    return Mat.of("STRIPPED_DARK_OAK_WOOD", null, null, null);
-                }
-                case "song" -> {
-                    return Mat.of("LIGHT_BLUE_STAINED_GLASS", null, null, null);
-                }
-                default -> {
-                    if (c.ny > 0.72 && c.enclosure < 0.45) return Mat.of("SNOW_BLOCK", null, null, null);
-                    double l = Skin.light(c, Rand.patch(salt, c.x, c.y, c.z, 3));
-                    if (c.part.equals("hood")) return Mat.of(l > 0.55 ? "PACKED_ICE" : "BLUE_ICE", null, null, null);
-                    return Mat.of(l > 0.7 ? "SNOW_BLOCK" : l > 0.36 ? "PACKED_ICE" : "BLUE_ICE", null, null, null);
-                }
-            }
-        };
+    /** One singer at bearing {@code a} on the curve of radius {@code r}, turned to face the choirmaster. */
+    private static void singer(BlockPlan plan, double a, double r, int y, Figures.Carve pose, boolean back, long salt) {
+        int x = (int) Math.floor(FX + 0.5 + Math.cos(a) * r), z = (int) Math.floor(FZ + 0.5 + Math.sin(a) * r);
+        Dir face = Dir.of(FX - x, FZ - z);
+        boolean coat = Rand.u(salt, 1) < 0.35;
+        Figures.carved(plan, x, y, z, face, pose, back && Rand.u(salt, 2) < 0.6, coat, Rand.u(salt, 3) < 0.7, salt);
+        if (Rand.u(salt, 4) < 0.5) plan.setIfAbsent(x + face.dx * 2, y + 1, z + face.dz * 2, BlockSpec.of("LIGHT", "level=6"));
     }
 
     /** The ruined apse: calcite columns on a curve, one arch still up in the middle. */
@@ -147,6 +139,7 @@ public final class FrozenChoir implements SitePlanner {
                 for (Dir d : Dir.values()) Frost.icicle(plan, x + d.dx * 2, F + h, z + d.dz * 2, 1 + (int) (Rand.u(salt + 2, i, d.ordinal()) * 2));
                 plan.set(x + 2, F + h + 1, z, BlockSpec.of("POLISHED_CALCITE_BRICK_STAIRS", "facing=west,half=top"));
                 plan.set(x - 2, F + h + 1, z, BlockSpec.of("POLISHED_CALCITE_BRICK_STAIRS", "facing=east,half=top"));
+                if (!keep) plan.set(x, F + h + 2, z, BlockSpec.of("SOUL_LANTERN", "hanging=false,waterlogged=false"));
             } else {
                 // the fallen drums of the broken column, scattered outward
                 double a2 = a + (Rand.u(salt + 3, i) - 0.5);
@@ -178,5 +171,9 @@ public final class FrozenChoir implements SitePlanner {
             int y = spring + (int) Math.round(Math.sin(t) * (rise - 1));
             Frost.icicle(plan, x, y - 1, z, 1 + (int) (Rand.u(salt + 5, k) * 3));
         }
+        // a soul lantern on a chain from the keystone: the arch is the one shape you can find from the valley at night
+        int ax = (int) Math.floor(mx + 0.5), az = (int) Math.floor(mz + 0.5), ay = spring + (int) Math.round(rise - 0.5);
+        for (int k = 1; k <= 2; k++) plan.set(ax, ay - k, az, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(ax, ay - 3, az, BlockSpec.of("SOUL_LANTERN", "hanging=true,waterlogged=false"));
     }
 }

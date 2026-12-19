@@ -186,6 +186,19 @@ public final class MobFactory {
     private void body(Mob e, MobDef def) {
         gg.resona.mob.body.BodySpec b = def.body();
         if (b == null || b.parts().isEmpty() || !rt.models.has(b.parts().getFirst().model())) return;
+        if (e instanceof Slime s && s.getSize() > 1) {
+            // The 26.4 client seats passengers of a big cube mob about twice as high as the server reports (rust
+            // ooze size 3: server 1.51 blocks), so a rig measured on the server floats above the body. A size-1 body
+            // grown by the scale attribute has the same hitbox and seats passengers where the server says.
+            int size = s.getSize();
+            AttributeInstance sc = e.getAttribute(Attribute.SCALE);
+            double grow = (sc == null ? 1 : sc.getBaseValue()) * size;
+            s.setSize(1); // also resets max health, speed and damage to size-1 values
+            attribute(e, Attribute.SCALE, grow);
+            attribute(e, Attribute.MAX_HEALTH, ActiveMob.VANILLA_MAX);
+            e.setHealth(ActiveMob.VANILLA_MAX);
+            attribute(e, Attribute.MOVEMENT_SPEED, (0.2 + 0.1 * size) * def.speedMult()); // vanilla speed of that size
+        }
         if (e instanceof org.bukkit.entity.Goat g && !b.vanillaHorns()) {
             g.setLeftHorn(false);
             g.setRightHorn(false);

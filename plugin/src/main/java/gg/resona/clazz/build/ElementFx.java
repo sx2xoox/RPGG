@@ -60,7 +60,7 @@ public final class ElementFx {
         }
         if (!changed) return p;
         return new Fx.Particle(name, color, p.size(), p.shape(), p.at(), p.radius(), p.angle(), p.length(), p.height(),
-                p.turns(), p.points(), p.count(), p.spread(), p.speed(), p.y());
+                p.turns(), p.points(), p.count(), p.spread(), p.speed(), p.y(), p.offset());
     }
 
     public static Fx.Hit hit(Fx.Hit h, Element e) {

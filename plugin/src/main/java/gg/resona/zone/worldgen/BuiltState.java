@@ -7,8 +7,14 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 /**
  * What the zone module has generated in a world, stored in the world's persistent data container so the record lives
@@ -17,7 +23,13 @@ import java.util.Map;
 public final class BuiltState {
 
     private static final Gson GSON = new GsonBuilder().create();
+    /** Old plain-JSON record; read when no compressed one exists, removed on the next save. */
     private static final NamespacedKey KEY = new NamespacedKey("resona", "zone_state");
+    /**
+     * Gzipped JSON. NBT strings are capped at 65,535 UTF-8 bytes, and the structure footprints of a few regions pass
+     * that, after which the world's saved data silently stops being written; byte arrays have no such cap.
+     */
+    private static final NamespacedKey KEY_GZ = new NamespacedKey("resona", "zone_state_gz");
 
     /** Generated hub: center and ground level the plan was made for. */
     public static final class Hub {
@@ -67,7 +79,8 @@ public final class BuiltState {
     public Map<String, Structure> structures = new LinkedHashMap<>();
 
     public static BuiltState load(World world) {
-        String json = world.getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
+        byte[] gz = world.getPersistentDataContainer().get(KEY_GZ, PersistentDataType.BYTE_ARRAY);
+        String json = gz != null ? gunzip(gz) : world.getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
         if (json == null || json.isBlank()) return new BuiltState();
         try {
             BuiltState s = GSON.fromJson(json, BuiltState.class);
@@ -81,7 +94,26 @@ public final class BuiltState {
     }
 
     public void save(World world) {
-        world.getPersistentDataContainer().set(KEY, PersistentDataType.STRING, GSON.toJson(this));
+        world.getPersistentDataContainer().set(KEY_GZ, PersistentDataType.BYTE_ARRAY, gzip(GSON.toJson(this)));
+        world.getPersistentDataContainer().remove(KEY);
+    }
+
+    static byte[] gzip(String json) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream(json.length() / 4 + 64);
+        try (GZIPOutputStream z = new GZIPOutputStream(out)) {
+            z.write(json.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return out.toByteArray();
+    }
+
+    static String gunzip(byte[] gz) {
+        try (GZIPInputStream z = new GZIPInputStream(new ByteArrayInputStream(gz))) {
+            return new String(z.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     public String toJson() {

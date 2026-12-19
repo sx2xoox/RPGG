@@ -124,7 +124,7 @@ public final class CraftingMenu extends Menu {
             }));
         }
         if (recipes.isEmpty()) {
-            set(RECIPES[0], Button.display(Ui.icon("gui/info", Material.BARRIER, Ui.line("profession.craft.empty"),
+            set(RECIPES[0], Button.display(Ui.icon("gui/slot_empty", Material.BARRIER, Ui.line("profession.craft.empty"),
                     List.of(Ui.line(onlyCraftable ? "profession.craft.empty_filtered" : "profession.craft.empty_none")))));
         }
 

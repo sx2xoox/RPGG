@@ -41,7 +41,7 @@ public final class GargoyleStatue implements SitePlanner {
 
     public static final String SITE = "hushing_gargoyle";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     /** Tiers {half size, top above the spire foot}. */
     static final int[][] TIERS = {{7, 11}, {6, 17}, {5, 20}};
@@ -194,6 +194,7 @@ public final class GargoyleStatue implements SitePlanner {
                 }
             }
             lancets(plan, cx, cz, h, t, y0, y1);
+            pilasters(plan, cx, cz, h, t, foot, y0, y1);
             prevTop = y1;
         }
         // the top: polished platform, an overhanging cornice the toes hook over, a gold band below it
@@ -239,6 +240,30 @@ public final class GargoyleStatue implements SitePlanner {
             }
         }
         for (Dir d : Dir.values()) if (front(d)) portal(plan, cx, cz, d, foot);
+    }
+
+    /**
+     * Vertical rhythm on the two lower tiers: shallow pilasters a block proud between the openings (bottom tier at ±5,
+     * middle tier at ±4), each with a chamfered foot, a tuff capital under the string course and a small pinnacle
+     * standing on the ledge above.
+     */
+    private static void pilasters(BlockPlan plan, int cx, int cz, int h, int t, int foot, int y0, int y1) {
+        if (t > 1) return;
+        int k0 = t == 0 ? 5 : 4;
+        int ya = t == 0 ? foot + 1 : y0;
+        for (Dir d : Dir.values()) {
+            Dir along = d.cw(1);
+            for (int k : new int[]{-k0, k0}) {
+                int x = cx + d.dx * (h + 1) + along.dx * k, z = cz + d.dz * (h + 1) + along.dz * k;
+                for (int y = ya; y <= y1 - 2; y++) {
+                    BlockSpec b = y == ya ? Mat.of("POLISHED_DEEPSLATE").stairs(d.opposite(), false)
+                            : y == y1 - 2 ? BlockSpec.of("CHISELED_TUFF") : BlockSpec.of("POLISHED_DEEPSLATE");
+                    plan.setIfAbsent(x, y, z, b);
+                }
+                plan.setIfAbsent(x - d.dx, y1 + 1, z - d.dz, BlockSpec.of("DEEPSLATE_BRICK_WALL"));
+                plan.setIfAbsent(x - d.dx, y1 + 2, z - d.dz, BlockSpec.of("POLISHED_DEEPSLATE_WALL"));
+            }
+        }
     }
 
     /** Spire wall stone: grimy blackstone at the foot, deepslate bricks with tile patches higher, gilded cracks. */

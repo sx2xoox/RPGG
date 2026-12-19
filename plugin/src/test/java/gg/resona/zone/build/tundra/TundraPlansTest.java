@@ -4,11 +4,13 @@ import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Planners;
 import gg.resona.zone.build.SiteContext;
 import gg.resona.zone.build.SitePlanner;
+import gg.resona.zone.build.kit.Figures;
 import gg.resona.zone.build.kit.Frost;
 import gg.resona.zone.terrain.TerrainModel;
 import gg.resona.zone.terrain.WorldLayout;
 import gg.resona.zone.worldgen.BlockPlan;
 import gg.resona.zone.worldgen.BlockSpec;
+import gg.resona.zone.worldgen.Dir;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -165,6 +167,72 @@ class TundraPlansTest {
             for (int dy = 0; dy < 3; dy++) {
                 BlockSpec b = p.cells().get(BlockPlan.key((int) Math.floor(a.x()), (int) Math.floor(a.y()) + dy, (int) Math.floor(a.z())));
                 assertTrue(b == null || b.isAir(), "headroom above " + id);
+            }
+        }
+    }
+
+    @Test
+    void snowLayersNeverStandOnIce() {
+        // vanilla drops a snow layer standing on ice or packed ice at its first block update
+        for (Map.Entry<String, BlockPlan> e : PLANS.entrySet()) {
+            BlockPlan p = e.getValue();
+            for (Map.Entry<Long, BlockSpec> c : p.cells().entrySet()) {
+                if (!c.getValue().material().equals("SNOW")) continue;
+                long k = c.getKey();
+                BlockSpec below = p.get(BlockPlan.keyX(k), BlockPlan.keyY(k) - 1, BlockPlan.keyZ(k));
+                if (below == null) continue;
+                String m = below.material();
+                assertFalse(m.equals("ICE") || m.equals("PACKED_ICE"), e.getKey() + " snow layer on " + m + " at "
+                        + BlockPlan.keyX(k) + "," + BlockPlan.keyY(k) + "," + BlockPlan.keyZ(k));
+            }
+        }
+    }
+
+    @Test
+    void gradedCutsAreSnowedOver() {
+        // a trail or floor that cuts the snow cap away must not leave the soil under it as the new top
+        for (String id : List.of("frozen_choir", "wolf_pass", "frozen_bell_post", "orvins_ice_throne")) {
+            SiteContext ctx = new SiteContext(model.layout.site(id), model, -64, 320);
+            BlockPlan p = Planners.get(id).plan(ctx);
+            Ground g = ctx.ground;
+            int cuts = 0;
+            for (Map.Entry<Long, BlockSpec> c : p.cells().entrySet()) {
+                if (!c.getValue().isAir()) continue;
+                long k = c.getKey();
+                int x = BlockPlan.keyX(k), y = BlockPlan.keyY(k), z = BlockPlan.keyZ(k);
+                if (y != g.top(x, z) || g.wet(x, z)) continue;
+                int t = y;
+                while (t > y - 24 && p.get(x, t, z) != null && p.get(x, t, z).isAir()) t--;
+                assertNotNull(p.get(x, t, z), id + " bare cut at " + x + "," + t + "," + z);
+                cuts++;
+            }
+            assertTrue(cuts > 0 || id.equals("orvins_ice_throne"), id + " has no cuts to check");
+        }
+    }
+
+    @Test
+    void carvedFiguresStandUprightInEveryFacing() {
+        for (Dir d : Dir.values()) {
+            for (Figures.Carve pose : Figures.Carve.values()) {
+                BlockPlan p = new BlockPlan();
+                Figures.carved(p, 0, 100, 0, d, pose, false, false, true, 7);
+                int h = switch (pose) {
+                    case CHILD -> 2;
+                    case CONDUCTOR -> 5;
+                    default -> 4;
+                };
+                String face = p.get(0, 100 + h, 0).material();
+                assertTrue(face.equals("CALCITE") || face.equals("POLISHED_DIORITE"), pose + " " + d + " face " + face);
+                assertEquals("BLUE_ICE", p.get(-d.dx, 100 + h, -d.dz).material(), pose + " " + d + " hood behind the face");
+                BlockSpec song = p.get(d.dx, 100 + h, d.dz);
+                assertEquals("ICE_CRYSTAL", song.material(), pose + " " + d + " song at the lips");
+                assertEquals(d.id(), song.prop("facing"), pose + " " + d + " song points forward");
+                for (long k : p.cells().keySet()) {
+                    assertTrue(Math.abs(BlockPlan.keyX(k)) <= Figures.CARVED_REACH && Math.abs(BlockPlan.keyZ(k)) <= Figures.CARVED_REACH,
+                            pose + " " + d + " cell outside the footprint");
+                    assertTrue(BlockPlan.keyY(k) >= 100 && BlockPlan.keyY(k) <= 100 + h + 4, pose + " " + d + " height");
+                }
+                assertNotNull(p.get(0, 100, 0), pose + " " + d + " stands on its hem");
             }
         }
     }

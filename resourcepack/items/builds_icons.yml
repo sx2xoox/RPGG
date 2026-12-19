@@ -1,0 +1,54 @@
+# Build diversity art (docs/modules/diversity_builds.md): rubbings, mythic relics, legendary accessories,
+# accessory sets, masterworks, engraving menu icons, summon sprites, element orbs. Sprites:
+# resourcepack/sprites/item/builds/ (authored with tools/pack/art/builds_icons.py; edit there and re-run).
+defaults: {type: generated}
+items:
+  material/builds/rubbing: {texture: {sprite: item/builds/material_builds_rubbing}}
+  material/builds/rubbing_vivid: {texture: {sprite: item/builds/material_builds_rubbing_vivid}}
+  material/builds/rubbing_pristine: {texture: {sprite: item/builds/material_builds_rubbing_pristine}}
+  relic/builds/mythic_vanguard: {texture: {sprite: item/builds/relic_builds_mythic_vanguard}}
+  relic/builds/mythic_seeker: {texture: {sprite: item/builds/relic_builds_mythic_seeker}}
+  relic/builds/mythic_arcanist: {texture: {sprite: item/builds/relic_builds_mythic_arcanist}}
+  relic/builds/mythic_cantor: {texture: {sprite: item/builds/relic_builds_mythic_cantor}}
+  relic/builds/mythic_lasher: {texture: {sprite: item/builds/relic_builds_mythic_lasher}}
+  relic/builds/mythic_dancer: {texture: {sprite: item/builds/relic_builds_mythic_dancer}}
+  accessory/builds/echo_collector_ring: {texture: {sprite: item/builds/accessory_builds_echo_collector_ring}}
+  accessory/builds/keen_eye_ring: {texture: {sprite: item/builds/accessory_builds_keen_eye_ring}}
+  accessory/builds/festering_ring: {texture: {sprite: item/builds/accessory_builds_festering_ring}}
+  accessory/builds/echo_keeper_ring_a: {texture: {sprite: item/builds/accessory_builds_echo_keeper_ring_a}}
+  accessory/builds/echo_keeper_ring_b: {texture: {sprite: item/builds/accessory_builds_echo_keeper_ring_b}}
+  accessory/builds/edge_tempo_ring_a: {texture: {sprite: item/builds/accessory_builds_edge_tempo_ring_a}}
+  accessory/builds/edge_tempo_ring_b: {texture: {sprite: item/builds/accessory_builds_edge_tempo_ring_b}}
+  accessory/builds/pilgrim_chord_ring_a: {texture: {sprite: item/builds/accessory_builds_pilgrim_chord_ring_a}}
+  accessory/builds/pilgrim_chord_ring_b: {texture: {sprite: item/builds/accessory_builds_pilgrim_chord_ring_b}}
+  accessory/builds/mw_steel_oath_ring: {texture: {sprite: item/builds/accessory_builds_mw_steel_oath_ring}}
+  accessory/builds/mw_star_lens_ring: {texture: {sprite: item/builds/accessory_builds_mw_star_lens_ring}}
+  accessory/builds/pilgrim_handbell: {texture: {sprite: item/builds/accessory_builds_pilgrim_handbell}}
+  accessory/builds/rampart_stone: {texture: {sprite: item/builds/accessory_builds_rampart_stone}}
+  accessory/builds/falconer_plume: {texture: {sprite: item/builds/accessory_builds_falconer_plume}}
+  accessory/builds/echo_keeper_amulet: {texture: {sprite: item/builds/accessory_builds_echo_keeper_amulet}}
+  accessory/builds/edge_tempo_amulet: {texture: {sprite: item/builds/accessory_builds_edge_tempo_amulet}}
+  accessory/builds/pilgrim_chord_amulet: {texture: {sprite: item/builds/accessory_builds_pilgrim_chord_amulet}}
+  accessory/builds/mw_twin_pendulum: {texture: {sprite: item/builds/accessory_builds_mw_twin_pendulum}}
+  relic/builds/echo_keeper_relic: {texture: {sprite: item/builds/relic_builds_echo_keeper_relic}}
+  relic/builds/edge_tempo_relic: {texture: {sprite: item/builds/relic_builds_edge_tempo_relic}}
+  relic/builds/pilgrim_chord_relic: {texture: {sprite: item/builds/relic_builds_pilgrim_chord_relic}}
+  relic/builds/mw_clockwork_finch: {texture: {sprite: item/builds/relic_builds_mw_clockwork_finch}}
+  relic/builds/mw_bell_charm: {texture: {sprite: item/builds/relic_builds_mw_bell_charm}}
+  relic/builds/mw_tempered_whetstone: {texture: {sprite: item/builds/relic_builds_mw_tempered_whetstone}}
+  gui/engrave/element: {texture: {sprite: item/builds/gui_engrave_element}}
+  gui/engrave/form: {texture: {sprite: item/builds/gui_engrave_form}}
+  gui/engrave/extra: {texture: {sprite: item/builds/gui_engrave_extra}}
+  gui/engrave/clear: {texture: {sprite: item/builds/gui_engrave_clear}}
+  gui/cross_socket: {texture: {sprite: item/builds/gui_cross_socket}}
+  fx/summon/echo_arrow: {texture: {sprite: item/builds/fx_summon_echo_arrow}}
+  fx/summon/snow_fan: {texture: {sprite: item/builds/fx_summon_snow_fan}}
+  fx/summon/echo_wisp: {texture: {sprite: item/builds/fx_summon_echo_wisp}}
+  fx/summon/bell_spirit: {texture: {sprite: item/builds/fx_summon_bell_spirit}}
+  fx/summon/clockwork_finch: {texture: {sprite: item/builds/fx_summon_clockwork_finch}}
+  fx/element/physical: {texture: {sprite: item/builds/fx_element_physical}}
+  fx/element/fire: {texture: {sprite: item/builds/fx_element_fire}}
+  fx/element/frost: {texture: {sprite: item/builds/fx_element_frost}}
+  fx/element/lightning: {texture: {sprite: item/builds/fx_element_lightning}}
+  fx/element/void: {texture: {sprite: item/builds/fx_element_void}}
+  fx/element/holy: {texture: {sprite: item/builds/fx_element_holy}}

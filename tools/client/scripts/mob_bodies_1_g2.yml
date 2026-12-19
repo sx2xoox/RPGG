@@ -49,34 +49,48 @@ steps:
   - weather clear
   - rpgmob killall
   - effect give {player} night_vision 1 0 true
+  - gamerule send_command_feedback false
+  - gamerule log_admin_commands false
+- clear_chat: null
 - server:
   - gamemode creative {player}
   - fill 6580 99 6272 6620 99 6308 grass_block
-  - tp {player} 6587.0 100 6300.5 180 0
+  - tp {player} 6587.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn echo_rat 3
-  - tp {player} 6590.0 100 6300.5 180 0
+  - execute positioned 6587.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6590.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn echo_rat_white 4
-  - tp {player} 6593.0 100 6300.5 180 0
+  - execute positioned 6590.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6593.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn field_bandit_archer 5
-  - tp {player} 6596.0 100 6300.5 180 0
+  - execute positioned 6593.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6596.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn breeze_hawk 6
-  - tp {player} 6599.0 100 6300.5 180 0
+  - execute positioned 6596.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6599.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn song_boar 6
-  - tp {player} 6602.0 100 6300.5 180 0
+  - execute positioned 6599.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6602.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn song_boar_gilded 7
-  - tp {player} 6605.0 100 6300.5 180 0
+  - execute positioned 6602.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6605.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn reed_wisp 7
-  - tp {player} 6608.0 100 6300.5 180 0
+  - execute positioned 6605.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6608.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn scarecrow_sentinel 8
-  - tp {player} 6611.0 100 6300.5 180 0
+  - execute positioned 6608.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6611.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn old_ram 10
-  - tp {player} 6614.0 100 6300.5 180 0
+  - execute positioned 6611.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6614.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rare_reed_king 10
+  - execute positioned 6614.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6292 0 5
 - wait: 2
 - server:
   - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
@@ -311,27 +325,36 @@ steps:
 - server:
   - gamemode creative {player}
   - fill 6580 99 6272 6620 99 6308 podzol
-  - tp {player} 6590.0 100 6300.5 180 0
+  - tp {player} 6590.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rust_golem 16
-  - tp {player} 6593.0 100 6300.5 180 0
+  - execute positioned 6590.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6593.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn cog_spider 16
-  - tp {player} 6596.0 100 6300.5 180 0
+  - execute positioned 6593.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6596.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rare_saw_mother 20
-  - tp {player} 6599.0 100 6300.5 180 0
+  - execute positioned 6596.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6599.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rust_ooze 16
-  - tp {player} 6602.0 100 6300.5 180 0
+  - execute positioned 6599.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6602.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rust_ooze_verdigris 18
-  - tp {player} 6605.0 100 6300.5 180 0
+  - execute positioned 6602.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6605.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rusted_logger 18
-  - tp {player} 6608.0 100 6300.5 180 0
+  - execute positioned 6605.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6608.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn logger_veteran 20
-  - tp {player} 6611.0 100 6300.5 180 0
+  - execute positioned 6608.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6611.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn logger_foreman 22
+  - execute positioned 6611.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6292 0 5
 - wait: 2
 - server:
   - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
@@ -534,19 +557,24 @@ steps:
 - server:
   - gamemode creative {player}
   - fill 6580 99 6272 6620 99 6308 grass_block
-  - tp {player} 6596.0 100 6300.5 180 0
+  - tp {player} 6596.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn field_bandit 5
-  - tp {player} 6599.0 100 6300.5 180 0
+  - execute positioned 6596.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6599.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn bandit_duelist 6
-  - tp {player} 6602.0 100 6300.5 180 0
+  - execute positioned 6599.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6602.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn bandit_captain 11
-  - tp {player} 6605.0 100 6300.5 180 0
+  - execute positioned 6602.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6605.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn bandit_king_bran 12
+  - execute positioned 6605.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6292 0 5
 - wait: 2
 - server:
   - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
@@ -679,23 +707,30 @@ steps:
 - server:
   - gamemode creative {player}
   - fill 6580 99 6272 6620 99 6308 coarse_dirt
-  - tp {player} 6593.0 100 6300.5 180 0
+  - tp {player} 6593.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn clockwork_beetle 18
-  - tp {player} 6596.0 100 6300.5 180 0
+  - execute positioned 6593.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6596.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn cog_hound 20
-  - tp {player} 6599.0 100 6300.5 180 0
+  - execute positioned 6596.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6599.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn cog_hound_soot 20
-  - tp {player} 6602.0 100 6300.5 180 0
+  - execute positioned 6599.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6602.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn rust_sentry 20
-  - tp {player} 6605.0 100 6300.5 180 0
+  - execute positioned 6602.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6605.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn scrap_colossus 24
-  - tp {player} 6608.0 100 6300.5 180 0
+  - execute positioned 6605.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
+  - tp {player} 6608.0 100 6303.5 180 0
   - execute as {player} run rpgmob spawn cog_queen_clocara 25
+  - execute positioned 6608.0 100 6300.5 run data merge entity @e[distance=..1.5,type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] {NoAI:1b,Rotation:[180f,0f]}
   - tp {player} 6600 100 6292 0 5
 - wait: 2
 - server:
   - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
 - wait: 2
+- clear_chat: null
 - server:
   - time set noon
 - wait: 2
@@ -855,6 +890,8 @@ steps:
   - rpgmob killall
   - gamerule spawn_mobs true
   - gamerule advance_time true
+  - gamerule send_command_feedback true
+  - gamerule log_admin_commands true
   - fill 6580 99 6272 6620 110 6308 air
   - forceload remove 6580 6272 6620 6308
 - wait: 1

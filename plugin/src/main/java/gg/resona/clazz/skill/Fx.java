@@ -21,10 +21,19 @@ public final class Fx {
      * @param spread random offset per axis
      * @param speed  particle extra/speed
      * @param y      vertical offset from the anchor
+     * @param offset distance the shape is moved along the aim (horizontal) before drawing, like an area's {@code offset}
+     *               (e.g. a bolt on the whip tip 6 blocks ahead). {@code TRAIL} particles stay where they spawn for
+     *               {@code speed} seconds (default 0.7 s): they are lit at full brightness, unlike {@code DUST}, so they
+     *               read at night
      */
     public record Particle(String particle, String color, float size, Shape shape, At at, double radius, double angle,
                            double length, double height, double turns, int points, int count, double spread,
-                           double speed, double y) {
+                           double speed, double y, double offset) {
+        public Particle(String particle, String color, float size, Shape shape, At at, double radius, double angle,
+                        double length, double height, double turns, int points, int count, double spread,
+                        double speed, double y) {
+            this(particle, color, size, shape, at, radius, angle, length, height, turns, points, count, spread, speed, y, 0);
+        }
     }
 
     /** A sound at the anchor. {@code key} is a namespaced sound event id. */

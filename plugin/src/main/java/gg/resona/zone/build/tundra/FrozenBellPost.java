@@ -29,7 +29,7 @@ public final class FrozenBellPost implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -100,6 +100,7 @@ public final class FrozenBellPost implements SitePlanner {
         Frost.drift(plan, g, cx + 6, cz + 8, Dir.SOUTH, Dir.EAST, 6, 2, salt + 11);
         Frost.dust(plan, g, salt + 12, 0.8, (x, z) -> t.contains(x, z) || Math.hypot(x - cx, z - cz) < 4.5);
         plan.anchor(new BlockPlan.Anchor("view", cx - 14.5, g.top(cx - 15, cz + 12) + 2, cz + 12.5, -130, -12));
+        TundraKit.dressCuts(plan, ctx.ground);
         Frost.thaw(plan);
         return plan;
     }

@@ -157,14 +157,15 @@ class SkillTooltipTextTest {
         assertEquals(1.0, none.power(cinch.id(), cinch.tags()), 1e-9);
         assertEquals(1.0, none.power(lash.id(), lash.tags()), 1e-9);
     }
-    /** Lines of the skill-menu tooltip of a skill (title, spec, description, header, effects, footer), wrapped like the menu. */
-    static List<String> menuTooltip(SkillDef s, int rank) {
+    /** Lines of the skill-menu tooltip of a skill (title, tag line, description, header, effects, footer), wrapped like the menu. */
+    static List<String> menuTooltip(SkillDef s, int rank, boolean byWeapon) {
         List<Component> lore = new ArrayList<>();
         lore.add(Component.text(s.name() + " 1/5"));
-        if (s.spec() != null) lore.add(Component.text("전직 · 검무사"));
+        String tag = s.tags().contains("ultimate") ? "궁극기" : s.spec() != null ? "전직 · 검무사" : null;
+        if (byWeapon) tag = tag == null ? "든 무기 계열에 따라 동작이 바뀐다" : tag + " · 든 무기에 따라 바뀐다";
+        if (tag != null) lore.add(Component.text(tag));
         lore.add(Component.empty());
         for (String line : s.description()) lore.addAll(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH, false));
-        if (!s.variants().isEmpty()) lore.add(Component.text("든 무기 계열에 따라 동작이 바뀐다"));
         lore.add(Component.empty());
         List<Component> body = new ArrayList<>(SkillDescriber.header(s, rank, true, (long) (s.cooldown().at(rank) * 1000), (long) (s.cooldown().at(rank + 1) * 1000)));
         body.addAll(SkillDescriber.effects(s, rank, true, NAMES));
@@ -177,16 +178,19 @@ class SkillTooltipTextTest {
         return out;
     }
 
-    /** 24 lines is what a tooltip at GUI scale 4 on a 1080p screen (270 GUI px tall) shows without cutting the title. */
+    /**
+     * 22 lines plus the two engraving lines of a learned skill (CrossSlot) is what a tooltip at GUI scale 4 on a 1080p
+     * screen (270 GUI px tall) shows with a margin; the old 24 + 2 touched the bottom edge in game.
+     */
     @Test
     void everySkillTooltipFitsTheScreenAtRankOne() {
         List<String> tooTall = new ArrayList<>();
         for (SkillDef base : BundledClassContent.get().skills.values()) {
             for (SkillDef s : forms(base)) {
-                List<String> tip = menuTooltip(s, 1);
-                if (tip.size() > 24) tooTall.add(s.id() + " " + tip.size() + "\n" + String.join("\n", tip));
+                List<String> tip = menuTooltip(s, 1, base.hasVariants());
+                if (tip.size() > 22) tooTall.add(s.id() + " " + tip.size() + "\n" + String.join("\n", tip));
             }
         }
-        assertTrue(tooTall.isEmpty(), "tooltips over 24 lines: " + tooTall);
+        assertTrue(tooTall.isEmpty(), "tooltips over 22 lines: " + tooTall);
     }
 }

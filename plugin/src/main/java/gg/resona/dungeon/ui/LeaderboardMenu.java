@@ -140,11 +140,11 @@ public final class LeaderboardMenu extends Menu {
 
         // entries
         if (failed) {
-            set(22, Button.display(RiftIcons.nav("gui/info", Material.BARRIER, "dungeon.menu.board.failed")));
+            set(22, Button.display(RiftIcons.nav("gui/slot_empty", Material.BARRIER, "dungeon.menu.board.failed")));
         } else if (rows == null) {
-            set(22, Button.display(RiftIcons.nav("gui/info", Material.CLOCK, "dungeon.menu.board.loading")));
+            set(22, Button.display(RiftIcons.nav("gui/slot_empty", Material.CLOCK, "dungeon.menu.board.loading")));
         } else if (rows.isEmpty()) {
-            set(22, Button.display(RiftIcons.nav("gui/info", Material.PAPER, "dungeon.menu.board.empty")));
+            set(22, Button.display(RiftIcons.nav("gui/slot_empty", Material.PAPER, "dungeon.menu.board.empty")));
         } else {
             for (int i = 0; i < rows.size() && i < ENTRY_SLOTS.length; i++) set(ENTRY_SLOTS[i], Button.display(entry(rows.get(i))));
         }

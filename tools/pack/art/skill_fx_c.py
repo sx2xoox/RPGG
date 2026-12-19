@@ -21,7 +21,7 @@ The show grows from `scale` to `end_scale`, rises by `rise` and turns `spin` deg
                          its tip. Built in the YZ plane (the forward line), square cross-section so it reads as a cord
                          from behind as well as from the side. No handle (it blocked the third-person camera); the
                          FIXED transform moves the plane 4 px right and turns it 12.5 degrees in, tip on the centre line.
-    fx/ult/great_sickle  금 가는 소리 (first_crack, chain sickle): a chain-sickle whirled flat overhead - chain from the
+    fx/ult/great_sickle  금 가는 소리 (first_crack, chain sickle): a chain-sickle whirled flat at ankle height - chain from the
                          centre to a crescent blade with a lightning edge, a translucent whirl band trailing 240 degrees
                          behind the blade, so the two turns read as a spinning disc.
     fx/ult/guard_fan     열두 부채 (twelve_fans): one of the twelve honour-guard fans - an upright open fan, crimson and
@@ -94,7 +94,9 @@ def star_painter(n, core="physical.2", mid="lightning.2", ray="lightning.1", ray
 # ---------------------------------------------------------------------------- fx/ult/great_whip
 def great_whip():
     m = Model("great_whip")
-    leather = ["leather.0", "leather.1", "leather.2", "leather.3"]
+    # light tan leather with an amber lit edge: the dark leather.0-1 ramp read as an unlit black-brown arch against the
+    # night sky (adv critic 2) even at full display brightness
+    leather = ["leather.2", "leather.3", "bronze.3", "legendary.3"]
     # No handle: a giant grip at the caster's anchor stood between the third-person camera and the line. The lash
     # comes out of the air over the caster's right shoulder (thin, swelling, then tapering to the tip) - see disp().
     Z = 4.0   # whole whip shifted back so the crack star stays inside the -16..32 element bounds
@@ -220,8 +222,10 @@ def great_sickle():
                     continue
                 fade = 1 - behind / 240
                 edge = 1 - abs((r - (R0 + R1) / 2) / ((R1 - R0) / 2))
-                alpha = int(40 + 170 * fade * (0.45 + 0.55 * edge))
-                alpha = max(30, min(220, alpha // 20 * 20))
+                # lighter than the first pass (max 220): the band now lies on the ground round the caster's feet and
+                # must not read as a solid slab in the lower part of the first-person view
+                alpha = int(30 + 130 * fade * (0.45 + 0.55 * edge))
+                alpha = max(30, min(160, alpha // 20 * 20))
                 ref = "physical.2" if r > R1 - 1.2 and fade > 0.5 else ("lightning.2" if r > R1 - 2.4 else "frost.2")
                 row.append(f"{ref}@{alpha}")
             g.append(row)

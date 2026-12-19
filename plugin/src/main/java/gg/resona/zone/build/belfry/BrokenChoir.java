@@ -34,7 +34,7 @@ import gg.resona.zone.worldgen.Dir;
 public final class BrokenChoir implements SitePlanner {
 
     public static final String SITE = "broken_choir";
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
     static final String ISLE = "broken_choir";
 
     /** Choir: length to the apse, half width (wall line), wall height, bay; the waystone sits at a = SHRINE_A. */

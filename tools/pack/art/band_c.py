@@ -1,7 +1,7 @@
 """Band weapons, batch C families: whip, chain sickle, war fan, twin fans + the six batch C legendaries rebuilt
 with the hero kit (see band_weapons.py).
 
-Family frames = the hero weapons: whip_belfry (stock -6.5..3.5, S thong in the YZ plane, hold (8, -1.5, 8)),
+Family frames = the hero weapons: whip_belfry (stock -6.5..3.5, thong hanging from it in the YZ plane, hold (8, -1.5, 8)),
 chain_sickle_deep (haft -5..9.5, hooked blade out to +Z, chain sagging to -Z, hold (8, 2, 8)), war_fan_rustwood
 (pivot (8, 6), radius 14, +-62 degrees, hold (8, 0, 8)), twin_fans_resonant (two fans from one pivot (8, 5),
 radius 11, hold (8, -1.5, 8)).
@@ -17,7 +17,13 @@ import hero_icons as HI
 
 # ============================================================================ whip
 WHIP_HOLD = (8.0, -1.5, 8.0)
-THONG = [(8.0, 5.0), (8.6, 10.0), (11.6, 14.5), (13.4, 19.5), (12.0, 24.5), (8.2, 27.4), (4.6, 26.6), (3.0, 23.6), (3.6, 20.4)]
+# The thong hangs from the stock instead of standing up in an S (critic: "a stiff shepherd's crook", feedback
+# weapons_hold.md): it carries on past the ferrule for a hand's width, rolls over and falls, and its last third lies
+# in a loose curl just off the ground. Points are (z, y) in the model's YZ plane. The path is drawn plumb for the
+# third-person hold (stock 33 degrees above the horizontal, hero_display THIRD_PERSON["whip"]): world (forward f,
+# up u) from the ferrule -> y = 5 + f cos33 + u sin33, z = 8 - f sin33 + u cos33.
+THONG = [(8.0, 5.0), (8.0, 8.1), (6.9, 10.0), (4.8, 10.4), (2.1, 9.4), (-0.8, 7.5), (-3.6, 5.2), (-6.3, 3.1), (-9.0, 1.8),
+         (-11.1, 2.1), (-12.5, 3.6), (-12.7, 5.3)]
 
 
 def thong(m, plait, t0=1.3, t1=0.55, pts=None, step=1.6, name="thong"):
@@ -167,7 +173,7 @@ def whip_deep():
                                           m.add((6.9, -7.75, 7.6), (9.1, -7.35, 8.4), flat("vio.4"), emission=10, name="knob_slit")),
           metal(VSTEEL, 3))
     m.add((7.05, -4.0, 7.05), (8.95, 2.0, 8.95), wrap(VLEATHER, 1, pitch=1.0, lean=0.7), name="grip")
-    pts = THONG[:-1] + [(3.0, 23.0), (4.4, 21.6), (5.6, 22.6), (5.0, 24.0)]
+    pts = THONG[:-1] + [(-12.2, 5.6), (-10.8, 5.9), (-10.1, 4.6), (-10.8, 3.6)]    # the tentacle tip curls back on itself
     pts = thong(m, lambda i, n: by_face(tone(VLEATHER, 2 if i % 2 else 1), up=tone(VLEATHER, 3)), t0=1.8, t1=0.45, pts=pts)
     for k in range(2, len(pts) - 4, 2):
         (za, ya), (zb, yb) = pts[k], pts[k + 1]

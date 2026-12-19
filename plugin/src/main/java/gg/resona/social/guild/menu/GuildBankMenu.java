@@ -105,7 +105,7 @@ public final class GuildBankMenu extends Menu {
         Component limitLine = !canTake ? Messages.item("social.guild.bank.no_withdraw")
                 : limit < 0 ? Messages.item("social.guild.bank.limit_unlimited")
                 : Messages.item("social.guild.bank.limit_left", Text.ph("left", left), Text.ph("max", limit));
-        set(51, Button.display(Icons.icon("gui/info", Material.CLOCK, Messages.item("social.guild.bank.limit"),
+        set(51, Button.display(Icons.icon("gui/activity/commission_clock", Material.CLOCK, Messages.item("social.guild.bank.limit"),
                 List.of(limitLine, Messages.item(g.has(me, GuildPermission.BANK_DEPOSIT) ? "social.guild.bank.deposit_hint" : "social.guild.bank.no_deposit")))));
         int maxTabs = social.ctx().config().guild().maxBankTabs();
         if (tabs < maxTabs) {

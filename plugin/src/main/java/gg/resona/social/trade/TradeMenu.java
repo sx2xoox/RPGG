@@ -103,7 +103,7 @@ public final class TradeMenu extends Menu {
             head = "social.trade.menu.status_open";
         }
         status.add(Messages.item("social.trade.menu.status_slots", Text.ph("free", free)));
-        set(40, Button.display(Icons.icon("gui/info", Material.CLOCK, Messages.item(head,
+        set(40, Button.display(Icons.icon("gui/activity/commission_clock", Material.CLOCK, Messages.item(head,
                 Text.ph("seconds", String.format(Locale.ROOT, "%.1f", Math.max(st.countdownRemaining(now), st.lockRemaining(now)) / 1000.0))),
                 status)));
 

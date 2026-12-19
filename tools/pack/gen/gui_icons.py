@@ -693,6 +693,21 @@ BADGES.update({
 
 # empty equipment-slot ghosts (14x14 silhouettes)
 GHOSTS = {
+    # empty list / nothing to show (middle of a list grid, with the reason in the tooltip): a dashed engraved
+    # frame. The help "i" used to stand here and repeated the slot-53 help badge on the same screen (uiux critique 3).
+    "empty": [
+        "##.##.##.##.",
+        "#..........#",
+        "............",
+        "#..........#",
+        "#..........#",
+        "............",
+        "#..........#",
+        "#..........#",
+        "............",
+        "#..........#",
+        "##.##.##.##.",
+    ],
     # empty party seat: head-and-shoulders bust (a lock here read as "locked", not "free to invite")
     "member": [
         "....####....",

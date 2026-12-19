@@ -92,8 +92,9 @@ public final class WaystoneMenu extends Menu {
         } else {
             set(45, Button.of(nav("gui/close", Material.BARRIER, "zone.menu.close"), ctx -> viewer.closeInventory()));
         }
-        ItemStack listIcon = ItemBuilder.of(PackModels.has("gui/info") ? Material.PAPER : Material.BOOK)
-                .model(PackModels.has("gui/info") ? "gui/info" : null)
+        // list bars, not the help "i": this button switches to the by-zone list view (uiux critique 3)
+        ItemStack listIcon = ItemBuilder.of(PackModels.has("gui/sort") ? Material.PAPER : Material.BOOK)
+                .model(PackModels.has("gui/sort") ? "gui/sort" : null)
                 .name(Messages.item("zone.menu.list.name"))
                 .lore(Messages.item("zone.menu.list.lore"))
                 .hideVanillaTooltip().menuItem().build();

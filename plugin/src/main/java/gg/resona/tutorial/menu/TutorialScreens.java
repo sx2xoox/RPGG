@@ -124,13 +124,14 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             if (back != null) back.run();
             else close(pl);
         };
-        // HUD yes/no (cancel preselected); the chest confirm screen where the box cannot draw
+        // HUD yes/no (cancel preselected); the chest confirm screen where the box cannot draw. The note is the skip
+        // choice's description: as a third body line it pushed the question off the page the choices are on
         gg.resona.hud.dialogue.HudDialogues.present(p, gg.resona.hud.dialogue.Scene.builder()
                 .speaker(Messages.get("tutorial.skip.title"))
                 .text(Messages.get("tutorial.skip.heading").append(Component.newline())
-                        .append(Messages.get(rewards ? "tutorial.skip.body" : "tutorial.skip.body_no_rewards"))
-                        .append(Component.newline()).append(Messages.get("tutorial.skip.note")))
-                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.skip.confirm"), confirm).withDanger(true))
+                        .append(Messages.get(rewards ? "tutorial.skip.body" : "tutorial.skip.body_no_rewards")))
+                .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.skip.confirm"), confirm).withDanger(true)
+                        .withDescription(Messages.get("tutorial.skip.note")))
                 .choice(gg.resona.hud.dialogue.Scene.Choice.of(Messages.get("tutorial.skip.cancel"), cancel))
                 .initial(1)
                 .build(), () -> ConfirmScreen.builder(p).frame(FRAME)

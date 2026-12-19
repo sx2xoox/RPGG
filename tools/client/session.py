@@ -157,7 +157,7 @@ def screen_settled(xi: XInput, timeout: float, min_detail: float = 18.0) -> floa
 
 
 def _grab_tmp(xi: XInput) -> str:
-    p = "/tmp/resona-qa-probe.png"
+    p = f"/tmp/resona-qa-probe-{os.getpid()}.png"   # per process: concurrent sessions corrupted one shared file
     xi.screenshot(p)
     return p
 

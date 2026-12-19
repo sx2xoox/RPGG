@@ -4,41 +4,22 @@ client:
   size: 1280x720
   gui_scale: 2
   install_pack: 'yes'
-  render_distance: 4
+  render_distance: 2
   lang: ko_kr
   username: ResonaArtFill
+  memory_mb: 1536
 server:
   op: true
 steps:
 - wait_join: 300
 - wait: 12
-- click:
-    button: left
-    x: 533
-    y: 227
+- server:
+  - rpgtutorial reset {player}
 - wait: 3
-- click:
-    button: left
-    x: 784
-    y: 370
-- wait: 3
-- click:
-    button: left
-    x: 532
-    y: 190
-- wait: 3
-- click:
-    button: left
-    x: 641
-    y: 371
-- wait: 3
-- click:
-    button: left
-    x: 569
-    y: 371
-- wait: 3
+- server:
+  - rpgtutorial offer {player}
 - wait: 4
-- screenshot: deckhand_offer_first
+- screenshot: deckhand_offer
 - wait: 2
 - screenshot: deckhand_offer_b
 - server:

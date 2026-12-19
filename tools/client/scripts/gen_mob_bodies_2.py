@@ -72,6 +72,8 @@ def script(rows, name):
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 10} {PZ + 8} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
         {"wait_world": 180},
+        # a loaded box keeps meshing chunks after the screen first settles: give the platform time to appear
+        {"wait": 20},
         {"server": ["time set noon", "weather clear", "rpgmob killall", "effect give {player} night_vision 1 0 true"]},
     ]
     row_z = PZ + 0.5
@@ -103,8 +105,8 @@ def script(rows, name):
             if mid not in RIGS:
                 continue
             steps += [{"server": [f"tp {{player}} {x} {PY + 0.3} {row_z - 3.5} 0 12"]}, {"wait": 1.5},
-                      {"server": [f"execute positioned {x} {PY} {row_z} run damage @e[distance=..1.5,"
-                                  "type=!player,type=!item_display,type=!text_display,limit=1] 1 minecraft:generic"]},
+                      {"server": [f"execute positioned {x} {PY} {row_z} run damage @e[distance=..2.5,"
+                                  "type=!player,type=!item_display,type=!text_display,sort=nearest,limit=1] 1 minecraft:generic"]},
                       {"screenshot": f"{zone}_{mid}_hurt"}]
         # attacking: AI back on, survival with resistance; melee mobs walk up and hit the camera
         cam_z = row_z - 7

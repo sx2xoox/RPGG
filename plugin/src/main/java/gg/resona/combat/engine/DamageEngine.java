@@ -76,7 +76,8 @@ public final class DamageEngine {
         Combatant a = r.attacker();
         if (!service.harmAllowed(a, t)) return DamageResult.none(r, Outcome.PVP_BLOCKED);
 
-        DamageFormula.Outcome o = DamageFormula.compute(inputs(r, a, t, te, cfg), random::nextDouble);
+        DamageFormula.Inputs in = inputs(r, a, t, te, cfg);
+        DamageFormula.Outcome o = DamageFormula.compute(in, random::nextDouble);
         if (o.dodged()) {
             if (!r.silent()) indicators.dodge(a, t);
             DamageResult res = new DamageResult(r, 0, 0, 0, false, true, false, Outcome.DODGED);
@@ -90,6 +91,7 @@ public final class DamageEngine {
         // The target may have died or been removed by a listener.
         if (t.health() <= 0 || !te.isValid() || deaths.isDying(te)) return DamageResult.none(r, Outcome.INVALID_TARGET);
         double amount = pre.amount();
+        if (a != null && a.isPlayer() && service.logsDamage(a.uuid())) log(r, t, in, o, amount);
 
         double afterShield = status.absorb(te, amount);
         double absorbed = amount - afterShield;
@@ -127,6 +129,19 @@ public final class DamageEngine {
         // Re-check: a post-damage listener may have saved the target (cheat death, heal on hit).
         if (t.health() <= 0) deaths.onZero(t, a, r);
         return res;
+    }
+
+    /** One line per hit with every term of {@link DamageFormula#compute} ({@code /rpgcombat log}). */
+    private void log(DamageRequest r, Combatant t, DamageFormula.Inputs in, DamageFormula.Outcome o, double finalAmount) {
+        double stat = Balance.mainStatMultiplier(Math.max(0, in.mainStat()));
+        double level = in.attackerLevel() > 0 ? Balance.levelDiffDamageFactor(in.attackerLevel(), in.defenderLevel()) : 1;
+        service.logger().info(String.format(java.util.Locale.ROOT,
+                "[dmg] %s skill=%s type=%s el=%s coef=%.3f weapon=%.0f-%.0f main=%.0f(x%.3f) amp=x%.3f crit=%s(x%.2f) "
+                        + "mitig=%.3f lvl=%d>%d(x%.3f) dealt=x%.3f taken=x%.3f dr=%.3f -> formula=%.0f final=%.0f target=%s",
+                r.attacker().displayName(), r.sourceSkill(), r.type(), in.element(), in.coefficient(), in.weaponMin(), in.weaponMax(),
+                in.mainStat(), stat, Math.max(0.1, 1 + in.amplifier()), o.crit(), o.crit() ? Math.max(1, in.critDamage()) : 1.0,
+                o.mitigation(), in.attackerLevel(), in.defenderLevel(), level, in.dealtMultiplier(), in.takenMultiplier(),
+                in.damageReduction(), o.amount(), finalAmount, t.typeId()));
     }
 
     private DamageFormula.Inputs inputs(DamageRequest r, Combatant a, Combatant t, LivingEntity te, CombatConfig cfg) {

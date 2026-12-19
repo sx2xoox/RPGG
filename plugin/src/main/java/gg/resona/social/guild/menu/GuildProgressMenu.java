@@ -78,7 +78,7 @@ public final class GuildProgressMenu extends Menu {
             set(GOALS[i], Button.display(Icons.icon(d.icon(), goal.completed() ? Material.LIME_DYE : Material.PAPER, name, lore, goal.completed())));
         }
         if (goals.isEmpty()) {
-            set(13, Button.display(Icons.icon("gui/info", Material.PAPER, Messages.item("social.guild.progress.no_goals"), List.of())));
+            set(13, Button.display(Icons.icon("gui/slot_empty", Material.PAPER, Messages.item("social.guild.progress.no_goals"), List.of())));
         }
 
         List<GuildPerkDef> perks = gs.perks();
@@ -104,7 +104,7 @@ public final class GuildProgressMenu extends Menu {
             refresh();
         }));
         long reset = social.ctx().config().clock().nextWeek(social.ctx().now());
-        set(49, Button.display(Icons.icon("gui/sort", Material.CLOCK, Messages.item("social.guild.progress.reset"),
+        set(49, Button.display(Icons.icon("gui/activity/commission_clock", Material.CLOCK, Messages.item("social.guild.progress.reset"),
                 List.of(Messages.item("social.guild.progress.reset_in", Text.ph("time", Formats.duration(Math.max(60, (reset - social.ctx().now()) / 1000))))))));
         if (page < pages - 1) set(50, Button.of(Icons.icon("gui/arrow_next", Material.ARROW, Messages.item("social.common.next"), List.of()), c -> {
             page++;

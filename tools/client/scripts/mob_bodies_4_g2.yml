@@ -13,7 +13,7 @@ server:
   setup:
   - gamemode creative {player}
 steps:
-- wait_join: 300
+- wait_join: 900
 - wait: 8
 - click:
     button: left
@@ -43,7 +43,7 @@ steps:
   - fill 6780 99 6592 6820 99 6630 polished_blackstone_bricks
   - fill 6780 100 6592 6820 114 6630 air
   - tp {player} 6800 100 6612 0 5
-- wait_world: 180
+- wait_world: 300
 - server:
   - time set noon
   - weather clear

@@ -45,7 +45,7 @@ public final class OasisCaravanserai implements SitePlanner {
 
     @Override
     public int version() {
-        return 4;
+        return 6;
     }
 
     @Override
@@ -350,8 +350,9 @@ public final class OasisCaravanserai implements SitePlanner {
         Desert.drift(plan, g, X0 + 28, Z0 - 4, Dir.NORTH, Dir.EAST, 8, 1, salt + 62);
         plan.anchor(new BlockPlan.Anchor("caravanserai.gate", X0 - 3.5, G + 1, CZ + 0.5, 90, 0));
         plan.anchor(new BlockPlan.Anchor("caravanserai.court", CX + 0.5, G + 1, CZ + 4.5, 180, 0));
-        plan.anchor(new BlockPlan.Anchor("innkeeper", X0 + 12.5, G + 1, CZ + 0.5, -90, 0));
-        plan.anchor(new BlockPlan.Anchor("quartermaster", CX + 0.5, G + 1, Z0 + 12.5, 0, 0));
+        // beside the west / north water channels, not on them (v4 put both NPCs over the channel water)
+        plan.anchor(new BlockPlan.Anchor("innkeeper", X0 + 12.5, G + 1, CZ + 2.5, -90, 0));
+        plan.anchor(new BlockPlan.Anchor("quartermaster", CX + 2.5, G + 1, Z0 + 12.5, 0, 0));
     }
 
     static int cellX(Dir out, int a, int e) {
@@ -822,6 +823,8 @@ public final class OasisCaravanserai implements SitePlanner {
         plan.set(x0 + 2, G + 1, dz + 3, BlockSpec.of("LECTERN", "facing=west"));
         plan.set(x0 + 2, G + 1, dz - 3, BlockSpec.of("CARTOGRAPHY_TABLE"));
         Desert.hangLantern(plan, (int) Math.floor(cx), top + 3, (int) Math.floor(cz), 3);
+        // the hall was black at night under the one dome lantern: four more hang from the ceiling ring over the aisles
+        for (int sx : new int[]{x0 + 3, x1 - 3}) for (int sz : new int[]{z0 + 3, z1 - 3}) Desert.hangLantern(plan, sx, top, sz, 2);
         plan.anchor(new BlockPlan.Anchor("warehouse.clerk", x0 + 3.5, G + 1, dz + 0.5, -90, 0));
         plan.anchor(new BlockPlan.Anchor("warehouse.door", x0 - 1.5, G + 1, dz + 0.5, 90, 0));
     }
@@ -997,12 +1000,32 @@ public final class OasisCaravanserai implements SitePlanner {
         Desert.jars(plan, 940, g.top(940, -404), -404, salt + 44);
         Desert.jars(plan, 939, g.top(939, -366), -366, salt + 45);
         Desert.cargo(plan, 913, g.top(913, -380), -380, Dir.SOUTH, salt + 46);
-        // the square's paving: worn sandstone flags over the sand
+        // the square's paving (v5: v4's even random flags read from the air as one blank pale field): flags that wear
+        // through to sand toward the square's edges, a red-sandstone ring round the shrine clearing (it echoes the red
+        // bands of the towers) with chiseled studs on the eight winds, and a processional band of smooth flags from the
+        // ring to the iwan gate
+        double gx = 938.5, gz = -391.5;
         for (int x = 912; x <= 940; x++) {
             for (int z = -405; z <= -368; z++) {
-                if (plan.get(x, g.top(x, z), z) != null) continue;
-                double p = Rand.patch(salt + 47, x, z, 3.0);
-                if (p > -0.15) plan.set(x, g.top(x, z), z, BlockSpec.of(p > 0.45 ? "SMOOTH_SANDSTONE" : p > 0.15 ? "CUT_SANDSTONE" : "SANDSTONE"));
+                int top = g.top(x, z);
+                if (plan.get(x, top, z) != null) continue;
+                double dw = Math.hypot(x + 0.5 - (way[0] + 0.5), z + 0.5 - (way[1] + 0.5));
+                if (dw >= 11 && dw < 12.1) {
+                    double a = Math.atan2(z - way[1], x - way[0]), wind = Math.abs(Math.IEEEremainder(a, Math.PI / 4));
+                    plan.set(x, top, z, BlockSpec.of(wind * dw < 0.8 ? "CHISELED_SANDSTONE" : "SMOOTH_RED_SANDSTONE"));
+                    continue;
+                }
+                // processional band: distance from the segment ring → gate
+                double ux = gx - way[0], uz = gz - way[1], len = Math.hypot(ux, uz);
+                double t = ((x + 0.5 - way[0]) * ux + (z + 0.5 - way[1]) * uz) / (len * len);
+                double off = Math.abs((x + 0.5 - way[0]) * uz - (z + 0.5 - way[1]) * ux) / len;
+                if (dw >= 12.1 && t <= 1.05 && off <= 2.6) {
+                    plan.set(x, top, z, BlockSpec.of(off > 1.6 ? "CUT_SANDSTONE" : "SMOOTH_SANDSTONE"));
+                    continue;
+                }
+                int edge = Math.min(Math.min(x - 912, 940 - x), Math.min(z + 405, -368 - z));
+                double p = Rand.patch(salt + 47, x, z, 3.0) - 0.55 * (1 - Math.min(edge, 7) / 7.0);
+                if (p > -0.2) plan.set(x, top, z, BlockSpec.of(p > 0.4 ? "SMOOTH_SANDSTONE" : p > 0.1 ? "CUT_SANDSTONE" : "SANDSTONE"));
             }
         }
     }
@@ -1040,6 +1063,7 @@ public final class OasisCaravanserai implements SitePlanner {
             plan.set(x1 - 2, y, z, BlockSpec.of("JUNGLE_SLAB", "type=bottom"));
             plan.set(x1 - 3, y - 1, z, BlockSpec.of("JUNGLE_SLAB", "type=top"));
             if ((z - z0) % 4 == 2) for (int yy = g.top(x1 - 3, z) + 1; yy < y - 1; yy++) plan.set(x1 - 3, yy, z, BlockSpec.of("JUNGLE_FENCE"));
+            if (z == z0 + 5 || z == z1 - 5) plan.set(x1 - 2, y - 1, z, BlockSpec.of("LANTERN", "hanging=true"));
         }
         Desert.lampPost(plan, x0 - 2, g.top(x0 - 2, z0 + 3), z0 + 3, salt + 3);
         plan.anchor(new BlockPlan.Anchor("camel_pen", (x0 + x1) / 2.0 + 0.5, g.top((x0 + x1) / 2, (z0 + z1) / 2) + 1, (z0 + z1) / 2.0 + 0.5, 0, 0));

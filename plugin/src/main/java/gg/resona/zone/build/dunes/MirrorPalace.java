@@ -30,7 +30,7 @@ public final class MirrorPalace implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -112,16 +112,19 @@ public final class MirrorPalace implements SitePlanner {
         }
         // ---- the dais and the queen's mirror on the north
         dais(plan, cx, cz - 21, F, salt + 60);
-        // ---- mirror shards hanging over the court (they turn slowly in the fight: here they hang still)
-        for (int i = 0; i < 26; i++) {
-            double a = Rand.u(salt + 70, i) * Math.PI * 2, r = 4 + Rand.u(salt + 71, i) * 17;
+        // ---- the broken dome: six ribs spring from buttress piers on the wall ring and arch toward the centre, each
+        // snapped off at a different height (v2 had no skyline — a low ring read as a fence from the flats)
+        double[] ribA = {35, 90, 145, 215, 250, 325};
+        for (int i = 0; i < ribA.length; i++) rib(plan, cx, cz, F, Math.toRadians(ribA[i]), 0.42 + 0.45 * Rand.u(salt + 90, i), i, salt + 91);
+        // ---- the gate pylons either side of the west gap, so the way in reads from the caravan road
+        for (double deg : new double[]{156, 204}) pylon(plan, g, cx, cz, F, Math.toRadians(deg), deg < 180, salt + 95);
+        // ---- mirror shards hanging over the court (they turn slowly in the fight: here they hang still): jagged
+        // plates of panes with a scrap of gilt frame on one edge (v2's single glass blocks read as floating cubes)
+        for (int i = 0; i < 14; i++) {
+            double a = Rand.u(salt + 70, i) * Math.PI * 2, r = 5 + Rand.u(salt + 71, i) * 15;
             int x = (int) Math.floor(cx + Math.cos(a) * r), z = (int) Math.floor(cz + Math.sin(a) * r);
-            int y = F + 9 + (int) (Rand.u(salt + 72, i) * 13);
-            String m = Rand.pick(salt + 73, i, new String[]{"WHITE_STAINED_GLASS", "LIGHT_BLUE_STAINED_GLASS", "GLASS", "TINTED_GLASS",
-                    "LIGHT_GRAY_STAINED_GLASS"});
-            plan.set(x, y, z, BlockSpec.of(m));
-            if (Rand.u(salt + 74, i) < 0.6) plan.set(x, y + 1, z, BlockSpec.of(m.replace("_GLASS", "_GLASS_PANE").replace("TINTED_GLASS_PANE", "GLASS_PANE")));
-            if (Rand.u(salt + 75, i) < 0.4) plan.set(x + 1, y, z, BlockSpec.of(m));
+            int y = F + 11 + (int) (Rand.u(salt + 72, i) * 12);
+            shard(plan, x, y, z, 2 + (int) (Rand.u(salt + 73, i) * 3), 3 + (int) (Rand.u(salt + 74, i) * 4), Rand.u(salt + 75, i) < 0.5, i, salt + 76);
         }
         // ---- hidden light so the court is fightable at night, warm under the columns
         for (int i = 0; i < 8; i++) {
@@ -293,5 +296,112 @@ public final class MirrorPalace implements SitePlanner {
         }
         plan.set(x - 6, top + 1, z - 2, BlockSpec.of("LANTERN", "hanging=false"));
         plan.set(x + 6, top + 1, z - 2, BlockSpec.of("LANTERN", "hanging=false"));
+    }
+
+    /** One dome rib: a quarter-ellipse from a buttress pier at r WALL + 1 (foot F + 16) toward the centre (crown F + 36),
+     * snapped at {@code frac} of its sweep; quartz bricks with gold rings, a lantern hung on a chain at the break. */
+    private static void rib(BlockPlan plan, int cx, int cz, int F, double ang, double frac, int i, long salt) {
+        double ca = Math.cos(ang), sa = Math.sin(ang);
+        double R0 = WALL + 1, foot = F + 16, rise = 20;
+        // the pier under the foot: 3×3, quartz bricks, gold every sixth course, chiseled cap
+        int px = (int) Math.floor(cx + 0.5 + ca * R0), pz = (int) Math.floor(cz + 0.5 + sa * R0);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int y = F - 2; y <= foot; y++) {
+                    boolean corner = dx != 0 && dz != 0;
+                    BlockSpec m = (y - F) % 6 == 5 ? GOLD.block() : corner ? BlockSpec.of("QUARTZ_PILLAR", "axis=y") : BlockSpec.of("QUARTZ_BRICKS");
+                    if (y <= F) m = CUT.block();
+                    plan.set(px + dx, y, pz + dz, m);
+                }
+            }
+        }
+        int steps = 160;
+        int last = (int) (steps * frac);
+        double ex = 0, ey = 0, ez = 0;
+        for (int k = 0; k <= last; k++) {
+            double t = Math.PI / 2 * k / steps;
+            double r = R0 * Math.cos(t), y = foot + rise * Math.sin(t);
+            double x = cx + 0.5 + ca * r, z = cz + 0.5 + sa * r;
+            double th = k > last - 6 ? 0.8 : 1.15;   // tapering at the break
+            for (int bx = (int) Math.floor(x - 2); bx <= (int) Math.floor(x + 2); bx++) {
+                for (int by = (int) Math.floor(y - 2); by <= (int) Math.floor(y + 2); by++) {
+                    for (int bz = (int) Math.floor(z - 2); bz <= (int) Math.floor(z + 2); bz++) {
+                        double d = Math.sqrt(Math.pow(bx + 0.5 - x, 2) + Math.pow(by + 0.5 - y, 2) + Math.pow(bz + 0.5 - z, 2));
+                        if (d > th) continue;
+                        int ring = (int) (k * (R0 * Math.PI / 2) / steps);
+                        plan.set(bx, by, bz, ring % 7 == 3 ? GOLD.block() : by < y - 0.4 ? SMOOTHQ.block() : BlockSpec.of("QUARTZ_BRICKS"));
+                    }
+                }
+            }
+            ex = x; ey = y; ez = z;
+        }
+        // the break: a jagged stair and a lantern on a chain swinging free under it
+        int bx = (int) Math.floor(ex), by = (int) Math.floor(ey), bz = (int) Math.floor(ez);
+        plan.set(bx, by + 1, bz, QUARTZ.stairs(Dir.of(-ca, -sa), false));
+        int chain = 2 + (int) (Rand.u(salt, i) * 4);
+        for (int c = 1; c <= chain; c++) plan.set(bx, by - 1 - c, bz, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(bx, by - 2 - chain, bz, BlockSpec.of("LANTERN", "hanging=true"));
+    }
+
+    /** A gate pylon: a 5×5 quartz-brick tower on a sandstone base with gold bands, a lantern loggia and a stepped
+     * pointed cap — the left one's cap broken off. */
+    private static void pylon(BlockPlan plan, Ground g, int cx, int cz, int F, double ang, boolean broken, long salt) {
+        int x0 = (int) Math.floor(cx + 0.5 + Math.cos(ang) * (WALL + 1.5)), z0 = (int) Math.floor(cz + 0.5 + Math.sin(ang) * (WALL + 1.5));
+        int top = F + 22;
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                int x = x0 + dx, z = z0 + dz;
+                for (int y = Math.min(g.top(x, z), F - 1); y <= top; y++) {
+                    BlockSpec m;
+                    if (y <= F + 1) m = corner ? CUT.block() : SMOOTH.block();
+                    else if (!edge) m = y >= top - 4 ? BlockSpec.AIR : QUARTZ.block();
+                    else if (y == F + 8 || y == F + 15 || y == top - 5) m = GOLD.block();
+                    else if (y >= top - 4 && y <= top - 1 && !corner) m = (y == top - 1) ? QUARTZ.stairs(Dir.of(-dx, -dz), true) : BlockSpec.AIR;
+                    else m = corner ? BlockSpec.of("QUARTZ_PILLAR", "axis=y") : BlockSpec.of("QUARTZ_BRICKS");
+                    // a tall slit window on the outer faces
+                    if (edge && !corner && (dx == 0 || dz == 0) && y >= F + 10 && y <= F + 13) m = BlockSpec.of("WHITE_STAINED_GLASS_PANE");
+                    plan.set(x, y, z, m);
+                }
+            }
+        }
+        plan.set(x0, top - 4, z0, BlockSpec.of("LANTERN", "hanging=false"));
+        if (broken) {
+            // the cap snapped: a ragged rim of slabs and stairs
+            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                if ((Math.abs(dx) == 2 || Math.abs(dz) == 2) && Rand.u(salt, x0 + dx, z0 + dz) < 0.55) plan.set(x0 + dx, top + 1, z0 + dz, QUARTZ.slab(false));
+            return;
+        }
+        // stepped pointed cap: 5 → 3 → 1, gold finial
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+            plan.set(x0 + dx, top + 1, z0 + dz, edge ? QUARTZ.stairs(Dir.of(-dx, -dz), false) : QUARTZ.block());
+        }
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            boolean edge = Math.abs(dx) == 1 || Math.abs(dz) == 1;
+            plan.set(x0 + dx, top + 2, z0 + dz, edge ? QUARTZ.stairs(Dir.of(-dx, -dz), false) : QUARTZ.block());
+        }
+        plan.set(x0, top + 3, z0, BlockSpec.of("QUARTZ_PILLAR", "axis=y"));
+        plan.set(x0, top + 4, z0, GOLD.block());
+        plan.set(x0, top + 5, z0, BlockSpec.of("LIGHTNING_ROD", "facing=up,powered=false,waterlogged=false"));
+    }
+
+    /** A hanging mirror shard: a jagged plate of panes w × h in the x or z plane, its top edge torn, a scrap of gilt frame
+     * (gold block, chiseled quartz) left on one side. */
+    private static void shard(BlockPlan plan, int x, int y, int z, int w, int h, boolean alongX, int i, long salt) {
+        int fx = alongX ? 1 : 0, fz = alongX ? 0 : 1;
+        for (int a = 0; a < w; a++) {
+            // jagged: each column's height drops toward one end and loses a random block or two at the top
+            int hh = h - (int) Math.round(a * (h - 1.5) / Math.max(1, w)) - (Rand.u(salt, i, a) < 0.35 ? 1 : 0);
+            int lift = Rand.u(salt + 1, i, a) < 0.3 ? 1 : 0;
+            for (int b = lift; b < Math.max(2, hh); b++) {
+                String m = Rand.pick(salt + 2, i * 13 + a * 5 + b, MIRROR);
+                plan.set(x + fx * a, y + b, z + fz * a, BlockSpec.of(m));
+            }
+        }
+        // the frame scrap on the tall edge
+        int fh = Math.max(2, h / 2);
+        for (int b = 0; b < fh; b++) plan.set(x - fx, y + b, z - fz, b % 2 == 0 ? GOLD.block() : BlockSpec.of("CHISELED_QUARTZ_BLOCK"));
     }
 }

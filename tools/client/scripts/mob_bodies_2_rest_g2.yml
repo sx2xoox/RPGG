@@ -44,6 +44,7 @@ steps:
   - fill 6580 100 6372 6620 110 6408 air
   - tp {player} 6600 100 6392 0 5
 - wait_world: 180
+- wait: 20
 - server:
   - time set noon
   - weather clear

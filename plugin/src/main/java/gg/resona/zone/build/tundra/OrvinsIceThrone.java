@@ -43,7 +43,7 @@ public final class OrvinsIceThrone implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -74,6 +74,7 @@ public final class OrvinsIceThrone implements SitePlanner {
         plan.anchor(new BlockPlan.Anchor("boss", cx + 0.5, F + 1, cz - 9.5, 0, 0));
         plan.anchor(new BlockPlan.Anchor("entry", cx + 0.5, F + 1, cz + FLOOR_R - 2.5, 180, 0));
         plan.anchor(new BlockPlan.Anchor("view", cx + 30.5, g.top(cx + 30, cz + 48) + 3, cz + 48.5, Props.yaw(-30, -48), 12));
+        TundraKit.dressCuts(plan, ctx.ground);
         Frost.thaw(plan);
         return plan;
     }

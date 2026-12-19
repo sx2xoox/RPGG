@@ -105,7 +105,7 @@ snapback:
     ticks: 5
     backward: true
     lift: 0.3
-    trail: {particle: dust, color: legendary, size: 0.8, count: 2, spread: 0.1, y: 0.5}
+    trail: {particle: dust, color: legendary, size: 0.6, count: 2, spread: 0.1, y: 0.15}   # 발밑: 물러날 때 1인칭 화면 아래를 덮지 않게
   on_cast:
     - {type: sound, sound: block.note_block.snare, volume: 1.0, pitch: 1.0, at: caster}
   actions:                                           # 도착 지점, 시선 방향(뒤로 물러났으니 적 쪽)
@@ -213,8 +213,10 @@ thunderclap:
     - {type: status, area: {shape: cone, radius: 8, angle: 60}, effect: silence, duration: 1.5}   # 침묵은 점감이 없다. 짧게 둔다
     - {type: status, area: {shape: cone, radius: 8, angle: 60}, effect: shock, duration: 4}
     - {type: knockback, area: {shape: cone, radius: 8, angle: 60}, strength: 0.5, vertical: 0.2}
-    - {type: particles, particle: sonic_boom, shape: line, length: 7, points: 3, y: 1.4}
+    # 청록 sonic_boom 고리는 시전자 몸에서 터져 1인칭 화면 절반을 덮었다(adv critic 2). 앞으로 퍼지는 번개 호 세 겹으로 바꿨다.
+    - {type: particles, particle: dust, color: lightning, size: 1.3, shape: arc, radius: 3.5, angle: 60, points: 14, y: 1.0}
     - {type: particles, particle: electric_spark, shape: arc, radius: 6, angle: 60, points: 24, y: 1.2}
+    - {type: particles, particle: trail, color: lightning, shape: arc, radius: 7.5, angle: 60, points: 22, speed: 0.5, y: 1.2}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 0.5, pitch: 1.8}
     - {type: sound, sound: block.note_block.snare, volume: 1.0, pitch: 0.7}
 
@@ -306,7 +308,7 @@ shatter_echo:
         - type: damage
           area: {radius: 3, at: primary}
           coefficient: {base: 0.8, per_rank: 0.08}
-          hit: {particle: sonic_boom, count: 1}
+          hit: {particle: sweep_attack, count: 2}                  # sonic_boom 은 붙은 적에게 터지면 화면을 덮었다
         - {type: particles, particle: dust, color: legendary, size: 1.6, shape: ring, radius: 2.8, points: 22, at: primary, y: 1.0}
         - {type: sound, sound: block.bell.resonate, volume: 0.6, pitch: 1.9, at: primary}
 

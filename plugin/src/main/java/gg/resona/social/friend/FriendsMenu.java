@@ -195,7 +195,7 @@ public final class FriendsMenu extends Menu {
                 refresh();
             }));
         }
-        if (all.isEmpty()) set(22, Button.display(Icons.icon("gui/info", Material.PAPER, Messages.item("social.friend.menu.blocked_empty"), List.of())));
+        if (all.isEmpty()) set(22, Button.display(Icons.icon("gui/slot_empty", Material.PAPER, Messages.item("social.friend.menu.blocked_empty"), List.of())));
         set(46, Button.of(Icons.icon("gui/cancel", Material.BARRIER, Messages.item("social.friend.menu.block_add"),
                 List.of(Messages.item("social.friend.menu.block_add_lore"))), c -> nameInput(Messages.get("social.friend.menu.block_add"), name -> {
             social.friends().block(viewer, name);

@@ -57,7 +57,7 @@ public final class BellwardenCamp implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     @Override
@@ -450,36 +450,45 @@ public final class BellwardenCamp implements SitePlanner {
         }
     }
 
-    /** The farrier's lean-to: a deepslate back wall, a sloped plank roof on posts, anvil, grindstone, forge pot. */
+    /**
+     * The farrier's lean-to: a deepslate back wall on the south, a sloped plank roof on posts falling toward the lane
+     * (north), so the forge, anvil and grindstone face the people walking past; v4 turned it round (it showed the lane
+     * its back wall).
+     */
     private void smithy(BlockPlan plan, Ground g, int x0, int z0, long salt) {
         int G = TundraKit.median(g, x0, z0, x0 + 6, z0 + 4);
         footing(plan, g, x0, z0, 7, 5, G + 1);
+        int zb = z0 + 4;                 // back wall row (south); k = rows toward the open north side
         for (int x = x0; x <= x0 + 6; x++) {
             for (int z = z0; z <= z0 + 4; z++) plan.set(x, G, z, BlockSpec.of(Rand.patch(salt, x, z, 2) > 0 ? "COBBLED_DEEPSLATE" : "GRAVEL"));
-            for (int y = G + 1; y <= G + 3; y++) plan.set(x, y, z0, BlockSpec.of(y == G + 3 ? "TUFF_BRICKS" : Rand.u(salt + 1, x, y) < 0.7 ? "COBBLED_DEEPSLATE" : "TUFF"));
-            plan.set(x, G + 4, z0, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
-            plan.set(x, G + 4, z0 + 1, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
-            plan.set(x, G + 3, z0 + 2, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
-            plan.set(x, G + 3, z0 + 3, Mat.of("SPRUCE_PLANKS").stairs(Dir.SOUTH, false));
-            plan.set(x, G + 2, z0 + 4, BlockSpec.of("SPRUCE_SLAB", "type=top"));
+            for (int y = G + 1; y <= G + 3; y++) plan.set(x, y, zb, BlockSpec.of(y == G + 3 ? "TUFF_BRICKS" : Rand.u(salt + 1, x, y) < 0.7 ? "COBBLED_DEEPSLATE" : "TUFF"));
+            plan.set(x, G + 4, zb, Mat.of("SPRUCE_PLANKS").stairs(Dir.NORTH, false));
+            plan.set(x, G + 4, zb - 1, Mat.of("SPRUCE_PLANKS").stairs(Dir.NORTH, false));
+            plan.set(x, G + 3, zb - 2, Mat.of("SPRUCE_PLANKS").stairs(Dir.NORTH, false));
+            plan.set(x, G + 3, zb - 3, Mat.of("SPRUCE_PLANKS").stairs(Dir.NORTH, false));
+            plan.set(x, G + 2, zb - 4, BlockSpec.of("SPRUCE_SLAB", "type=top"));
         }
         for (int x : new int[]{x0, x0 + 6}) {
-            plan.set(x, G + 1, z0 + 4, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
-            plan.set(x, G + 1, z0 + 2, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
-            plan.set(x, G + 2, z0 + 2, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            plan.set(x, G + 1, zb - 4, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            plan.set(x, G + 1, zb - 2, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
+            plan.set(x, G + 2, zb - 2, BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"));
         }
-        plan.set(x0 + 1, G + 1, z0 + 1, BlockSpec.of("LAVA_CAULDRON"));
-        plan.set(x0 + 1, G + 2, z0 + 1, BlockSpec.of("IRON_BARS"));
-        plan.set(x0 + 2, G + 1, z0 + 1, BlockSpec.of("WATER_CAULDRON", "level=2"));
-        plan.set(x0 + 3, G + 1, z0 + 2, BlockSpec.of("ANVIL", "facing=east"));
-        plan.set(x0 + 4, G + 1, z0 + 1, BlockSpec.of("SMITHING_TABLE"));
-        plan.set(x0 + 5, G + 1, z0 + 1, BlockSpec.of("GRINDSTONE", "face=floor,facing=south"));
-        plan.set(x0 + 5, G + 1, z0 + 3, BlockSpec.of("BARREL", "facing=up,open=true"));
-        plan.set(x0 + 2, G + 3, z0 + 1, BlockSpec.of("IRON_CHAIN", "axis=y"));
-        plan.set(x0 + 4, G + 3, z0 + 1, BlockSpec.of("IRON_CHAIN", "axis=y"));
-        plan.set(x0 + 4, G + 2, z0 + 1, BlockSpec.of("LANTERN", "hanging=true"));
-        bare.add(new int[]{x0 - 1, z0 - 1, x0 + 7, z0 + 6});
-        plan.anchor(new BlockPlan.Anchor("farrier", x0 + 3.5, G + 1, z0 + 3.5, 0, 0));
+        plan.set(x0 + 1, G + 1, zb - 1, BlockSpec.of("LAVA_CAULDRON"));
+        plan.set(x0 + 1, G + 2, zb - 1, BlockSpec.of("IRON_BARS"));
+        plan.set(x0 + 2, G + 1, zb - 1, BlockSpec.of("WATER_CAULDRON", "level=2"));
+        plan.set(x0 + 3, G + 1, zb - 2, BlockSpec.of("ANVIL", "facing=east"));
+        plan.set(x0 + 4, G + 1, zb - 1, BlockSpec.of("SMITHING_TABLE"));
+        plan.set(x0 + 5, G + 1, zb - 1, BlockSpec.of("GRINDSTONE", "face=floor,facing=north"));
+        plan.set(x0 + 5, G + 1, zb - 3, BlockSpec.of("BARREL", "facing=up,open=true"));
+        plan.set(x0 + 2, G + 3, zb - 1, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(x0 + 4, G + 3, zb - 1, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        plan.set(x0 + 4, G + 2, zb - 1, BlockSpec.of("LANTERN", "hanging=true"));
+        // tools on the back wall, a horseshoe rack and a quench bucket by the door post
+        plan.set(x0 + 3, G + 2, zb - 1, BlockSpec.of("SPRUCE_TRAPDOOR", "facing=north,half=top,open=true"));
+        plan.set(x0 + 6, G + 1, zb - 5, BlockSpec.of("SPRUCE_FENCE"));
+        plan.set(x0 + 6, G + 2, zb - 5, BlockSpec.of("LANTERN"));
+        bare.add(new int[]{x0 - 1, z0 - 2, x0 + 7, z0 + 5});
+        plan.anchor(new BlockPlan.Anchor("farrier", x0 + 3.5, G + 1, zb - 2.5, 180, 0));
     }
 
     /** Supply dump: crates and barrels under a grey canvas fly on poles. */
