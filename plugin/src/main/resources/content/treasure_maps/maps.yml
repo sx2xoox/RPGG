@@ -1,6 +1,8 @@
 # RESONA 보물 지도. 형식: docs/modules/diversity_world.md §3
 # 지도 아이템은 content/items/adventure.yml(treasure_map_<지역>). 펼치는 순간 sites 가운데 하나로 정해진다.
-# 고정 발굴지는 명소 기준 오프셋 + 손으로 쓴 단서. {random: N} 은 그 지역 명소 둘레에서 뽑는 자리(단서는 자동).
+# 고정 발굴지는 명소 기준 오프셋. 읽기 화면은 실제 자리에서 계산한 「명소에서 어느 쪽으로 몇 걸음」을 먼저 보여 주고,
+# hint 는 그 아래 붙는 사연 한 줄이다(지형 묘사는 넣지 않는다: 지어진 지형과 어긋나면 단서가 거짓말이 된다).
+# {random: N} 은 그 지역 명소 둘레에서 미리 확인한 평지(diversity_world.md §3.6).
 # guardians: 파는 순간 일어나는 수호자(chance). chain: 상자 안에 숨은 장소로 가는 쪽지가 들어 있을 확률.
 
 map_fields:
@@ -12,15 +14,15 @@ map_fields:
     - id: stones_south
       poi: singing_stones
       offset: [6, 31]
-      hint: "노래하는 선돌에서 순례자 길을 따라 내려가다가, 돌들이 더는 안 들리는 데서 멈춰라. 거기서 동쪽으로 여섯 걸음."
+      hint: "선돌에 들렀다 돌아가던 순례자가 짐을 덜어 놓고 간 자리다."
     - id: mill_wheel
       poi: old_mill_race
       offset: [-14, 9]
-      hint: "물레방아 터. 물이 빠져나가는 쪽 말고 들어오는 쪽 둑 아래. 고드 영감이 밀가루 자루를 숨기던 자리다."
+      hint: "고드 영감이 밀가루 자루를 숨기던 자리다. 세금 걷는 날마다 썼다고 한다."
     - id: scarecrow_back
       poi: scarecrow_hill
       offset: [-22, -12]
-      hint: "허수아비 언덕 꼭대기에서 허수아비가 등 돌린 쪽으로 내려가라. 풀이 유난히 짧은 데가 있다."
+      hint: "허수아비 언덕 아래. 까마귀가 유난히 안 앉는 데라고들 한다."
     - random: 2
   guardians: {chance: 0.25, mobs: [field_bandit, field_bandit_archer], count: 2}
   chain: {chance: 0.12, hidden: [hp_fox_den, hp_drowned_scarecrow]}
@@ -34,15 +36,15 @@ map_rustwood:
     - id: oak_roots
       poi: iron_oak
       offset: [-9, 12]
-      hint: "쇠참나무 뿌리 셋이 땅 위로 나와 있다. 제일 굵은 뿌리가 가리키는 끝을 파라."
+      hint: "벌목꾼들이 도끼를 갈다 말고 뭔가 묻었다는 소문이 있다."
     - id: clock_gate
       poi: stopped_clockwork
       offset: [16, -6]
-      hint: "태엽 멈춘 빈터, 시계가 멈춘 시각 쪽. 세 시 방향이다. 톱니 하나가 반쯤 묻혀 있다."
+      hint: "시계공 조합이 문을 닫던 해에 금고 하나가 사라졌다."
     - id: logger_path
       poi: iron_oak
       offset: [24, -20]
-      hint: "벌목꾼들이 쉬던 그루터기 근처. 쇠참나무를 등지고 해 뜨는 쪽으로 서른 걸음쯤."
+      hint: "벌목꾼들이 점심을 먹던 자리. 남은 품삯을 거기 묻어 뒀다고 한다."
     - random: 2
   guardians: {chance: 0.3, mobs: [rusted_logger, cog_hound], count: 2}
   chain: {chance: 0.12, hidden: [hp_first_cog, hp_loggers_names]}
@@ -56,15 +58,15 @@ map_dunes:
     - id: well_shadow
       poi: consortium_well
       offset: [8, 14]
-      hint: "상회의 마른 우물. 한낮에 우물 그림자가 떨어지는 자리. 해가 남쪽에 있으면 북쪽이다."
+      hint: "우물이 마르기 전, 상회 회계가 장부에 안 적은 돈을 묻은 자리다."
     - id: lake_edge
       poi: glass_lake
       offset: [-18, 20]
-      hint: "굳은 유리 호수 서쪽 가장자리. 유리가 모래로 바뀌는 경계에서 남쪽으로 스무 걸음."
+      hint: "유리가 굳던 밤에 도망친 상인이 짐을 내려놓은 자리다."
     - id: caravan_tail
       poi: buried_caravan
       offset: [12, -16]
-      hint: "모래에 묻힌 대상의 맨 뒤 수레. 거기 실렸던 상자는 하나가 아니었다."
+      hint: "묻힌 대상의 짐은 한 수레분이 아니었다. 나머지가 여기 있다."
     - random: 2
   guardians: {chance: 0.3, mobs: [dune_ghoul, glass_jackal], count: 3}
   chain: {chance: 0.15, hidden: [hp_glass_garden, hp_salt_cistern]}
@@ -78,15 +80,15 @@ map_tundra:
     - id: bell_post_east
       poi: frozen_bell_post
       offset: [15, 4]
-      hint: "얼어붙은 종루에서 종이 기운 쪽. 눈이 덜 쌓이는 바위 그늘 아래."
+      hint: "종지기가 겨울을 나려고 묻어 둔 게 있다. 장작은 아니다."
     - id: pass_cairn
       poi: wolf_pass
       offset: [-10, 18]
-      hint: "늑대 고개 아래 돌무더기. 척후병들이 돌 하나씩 얹고 지나간다. 맨 밑 돌은 아무도 안 들춰 봤다."
+      hint: "척후병들이 고개를 넘기 전에 몫을 나눠 묻던 자리다."
     - id: pass_ridge
       poi: wolf_pass
       offset: [20, -14]
-      hint: "늑대 고개 능선, 바람이 제일 센 자리. 거기서 눈을 파면 바람이 숨겨 둔 게 나온다."
+      hint: "눈보라에 길을 잃은 행상이 짐을 버리고 간 자리다."
     - random: 2
   guardians: {chance: 0.35, mobs: [frost_wolf, hushed_knight], count: 3}
   chain: {chance: 0.15, hidden: [hp_frozen_choir, hp_hermit_hut]}
@@ -100,15 +102,15 @@ map_mire:
     - id: chapel_step
       poi: drowned_chapel
       offset: [-6, 13]
-      hint: "가라앉은 예배당 정문 계단. 물에 안 잠긴 마지막 계단 바로 아래다."
+      hint: "예배당이 가라앉기 전날 사제가 헌금함을 들고 나왔다. 멀리 가지는 못했다."
     - id: heap_side
       poi: ash_heap
       offset: [14, 10]
-      hint: "잿더미 언덕 남동쪽 기슭. 재가 굳어 바위처럼 된 데를 깨라."
+      hint: "잿더미 언덕을 쌓던 인부들이 품삯을 묻어 둔 자리다."
     - id: chapel_bell
       poi: drowned_chapel
       offset: [18, -10]
-      hint: "예배당 종이 떨어진 자리. 종은 건져 갔지만 종 밑에 있던 건 아무도 몰랐다."
+      hint: "종을 건져 간 사람들은 종 밑에 있던 걸 못 봤다."
     - random: 2
   guardians: {chance: 0.35, mobs: [ash_bogkeeper, plague_toad], count: 3}
   chain: {chance: 0.18, hidden: [hp_sunken_toll, hp_crow_court]}
@@ -122,15 +124,15 @@ map_deep:
     - id: quiet_rim
       poi: edge_of_quiet
       offset: [12, 16]
-      hint: "고요의 가장자리에서 소리가 다시 들리기 시작하는 곳. 발소리가 돌아오면 거기서 멈춰라."
+      hint: "고요 속에서 길을 잃은 광부가 마지막으로 짐을 푼 자리다."
     - id: stair_landing
       poi: priests_stair
       offset: [-8, -14]
-      hint: "사제의 계단, 일곱 번째 층계참. 계단을 세다가 틀리면 처음부터 다시 세라."
+      hint: "사제들이 계단을 오르다 쉬던 자리. 헌물 일부가 거기서 멈췄다."
     - id: rim_west
       poi: edge_of_quiet
       offset: [-20, -6]
-      hint: "가장자리 서쪽, 등불 기름이 쏟아진 자국을 따라가라. 그렌 영감이 흘린 거다."
+      hint: "그렌 영감이 등불 기름 통이랑 같이 뭔가 놓고 왔다고 한다."
     - random: 2
   guardians: {chance: 0.4, mobs: [entranced_miner, hollow_crawler], count: 3}
   chain: {chance: 0.18, hidden: [hp_lamp_graveyard, hp_answering_well]}
@@ -144,15 +146,15 @@ map_belfry:
     - id: crown_north
       poi: crown_debris
       offset: [4, -18]
-      hint: "종고리 파편의 북쪽. 고리가 떨어지면서 땅을 판 자국이 있다. 자국 끝을 더 파라."
+      hint: "종고리가 떨어질 때 종지기 셋이 뭔가를 끌어안고 뛰었다."
     - id: crown_ring
       poi: crown_debris
       offset: [-16, 9]
-      hint: "파편 둘레에 깨진 종 조각이 고리처럼 흩어져 있다. 고리가 끊긴 자리."
+      hint: "깨진 종 조각을 줍던 아이들이 하나만은 끝내 못 찾았다."
     - id: grave_path
       poi: crown_debris
       offset: [22, 14]
-      hint: "종지기들이 무덤까지 걸었다는 길의 첫 걸음. 파편에서 남동쪽, 돌이 평평하게 깔린 데."
+      hint: "종지기들이 무덤까지 걸었다는 길이 여기서 시작된다."
     - random: 2
   guardians: {chance: 0.4, mobs: [hush_zealot, hush_crossbowman], count: 3}
   chain: {chance: 0.2, hidden: [hp_bell_mold, hp_unsent_letters]}

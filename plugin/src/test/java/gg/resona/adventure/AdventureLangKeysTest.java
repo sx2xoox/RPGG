@@ -47,7 +47,7 @@ class AdventureLangKeysTest {
                 Matcher m = KEY.matcher(Files.readString(f, StandardCharsets.UTF_8));
                 while (m.find()) {
                     String key = m.group(1);
-                    if (!key.endsWith(".") && !NOT_MESSAGES.contains(key)) used.add(key);
+                    if (!key.endsWith(".") && !key.endsWith("_") && !NOT_MESSAGES.contains(key)) used.add(key);
                 }
             }
         }
@@ -66,6 +66,22 @@ class AdventureLangKeysTest {
         }
         for (VariantDef.Kind k : VariantDef.Kind.values()) used.add("adventure.menu.variant.kind." + k.name().toLowerCase(Locale.ROOT));
         for (String s : List.of("kill", "fishing", "event", "gift")) used.add("adventure.treasure.found." + s);
+        for (String s : List.of("fork", "broken", "halted")) used.add("adventure.event.caravan.plate_" + s);
+        for (int r = 1; r <= gg.resona.adventure.content.AdventureValidator.PLATE_PICTURES; r++) used.add("adventure.puzzle.rune.name." + r);
+        // twist lines (Twist.key): every kind has its intro and status; storms warn, chill bites, blossoms open
+        for (var e : gg.resona.adventure.model.EventTwist.KINDS.entrySet()) {
+            for (String kind : e.getValue()) {
+                String base = "adventure.twist." + e.getKey().id() + "." + kind + ".";
+                List<String> parts = switch (e.getKey()) {
+                    case STORM -> List.of("intro", "warn", "exposed", "status", "status_warn");
+                    case CHILL -> List.of("intro", "cold", "bite", "status");
+                    case HAZARD -> List.of("intro", "status");
+                    case BOON -> List.of("intro", "open", "blessed", "status");
+                    case BREAKDOWN -> List.of("broke", "fixing", "fixed");
+                };
+                for (String part : parts) used.add(base + part);
+            }
+        }
         for (AdventureMenu.Tab t : AdventureMenu.Tab.values()) {
             String id = t.name().toLowerCase(Locale.ROOT);
             used.add("adventure.menu.title." + id);

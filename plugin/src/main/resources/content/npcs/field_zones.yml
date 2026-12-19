@@ -197,6 +197,7 @@ mor:
   skin: {model: wide, fallback: makena}
   equipment:
     main_hand: {model: npc/punting_pole}
+    head: {model: npc/souwester}
   dialogue: mor
   voice:
     age: 50대
@@ -215,6 +216,7 @@ bori:
   skin: {model: slim, fallback: ari}
   equipment:
     main_hand: {model: npc/herb_bundle}
+    head: {model: npc/herb_band}
   dialogue: bori
   voice:
     age: 40대
@@ -295,6 +297,7 @@ lupo:
   skin: {model: wide, fallback: noor}
   equipment:
     main_hand: {model: npc/strongbox}
+    head: {model: npc/peaked_hood}
   gestures: {swing: [120, 260]}
   dialogue: lupo
   voice:

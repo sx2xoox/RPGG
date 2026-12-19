@@ -102,8 +102,11 @@ def chest_moods(g: Gui, tag):
     return s
 
 
-def build(name, w, h, s, create, rest_from=None):
-    """rest_from: continue an interrupted run from this HUD NPC (no tutorial, narration or HUD mood steps)."""
+def build(name, w, h, s, create, rest_from=None, preview=()):
+    """rest_from: continue an interrupted run from this HUD NPC (no tutorial, narration or HUD mood steps).
+    preview: NPCs shown with /rpgdialogue preview <player> npc <id> (the HUD box with that NPC's portrait, no entity
+    anchor) instead of walking up to them; /rpgnpc tp bao lands the player under the harbour water, where the box
+    never opened in runs A and B."""
     g = Gui(w, h, s)
     tag = "g%d" % s
     steps = [{"wait_join": 300}, {"wait": 10}, {"screenshot": "join"}]
@@ -130,7 +133,11 @@ def build(name, w, h, s, create, rest_from=None):
         steps += hud_moods(tag)
     # HUD box of every NPC, standing in front of it (the box turns the camera to the NPC)
     for n in hud_npcs:
-        steps += visit(n) + talk(n) + shot(f"{tag}_hud_{n}") + hud_close()
+        if n in preview:
+            steps += [{"server": [f"rpgdialogue preview {{player}} npc {n}"]}, {"wait": 3}]
+            steps += shot(f"{tag}_hudpreview_{n}") + hud_close()
+        else:
+            steps += visit(n) + talk(n) + shot(f"{tag}_hud_{n}") + hud_close()
     steps += [{"server": ["rpgdialogue info", "execute as {player} run 대화설정 방식 상자"]}, {"wait": 2}]
     for n in CHEST_NPCS:
         steps += talk(n) + [{"move": [8, 8]}, {"screenshot": f"{tag}_chest_{n}"}, {"key": "Escape"}, {"wait": 2}]
@@ -155,11 +162,13 @@ def main():
     ap.add_argument("--join", help="server address for a private server copy, e.g. localhost:25574")
     ap.add_argument("--game-dir", help="client game directory for a private run")
     ap.add_argument("--rest-from", choices=HUD_NPCS, help="continue an interrupted run from this HUD NPC")
+    ap.add_argument("--preview", default="", help="comma list of HUD NPCs shown with /rpgdialogue preview")
     ap.add_argument("--memory", type=int, default=1536, help="client heap MB")
     a = ap.parse_args()
     w, h = (int(v) for v in a.size.split("x"))
     tag = f"{w}x{h}_g{a.gui}"
-    doc = build(a.name or f"npc/portraits/fix1/{tag}", w, h, a.gui, not a.no_create, a.rest_from)
+    doc = build(a.name or f"npc/portraits/fix1/{tag}", w, h, a.gui, not a.no_create, a.rest_from,
+                tuple(x for x in a.preview.split(",") if x))
     doc["client"]["memory_mb"] = a.memory
     doc["client"]["username"] = a.user
     if a.join:

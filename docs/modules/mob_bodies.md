@@ -498,6 +498,16 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
   모자 챙(x 3..13, y 32..34)보다 한 텍셀 넓게 덮어야 머리를 돌릴 때(부품 갱신 2° 문턱 + 2틱 보간) 모자가 비치지 않는다. 헤사 바구니도 약초가 텍셀 y 37.6 까지 올라가 8 내려 그렸다(`at` y 0.9375).
 - 소환사 로브는 배치 4 의 `robe()` 를 import 해 쓴다(같은 침묵교단, 심연 분파는 금 대신 은·점판암). 배치 4 가 `robe()` 를 바꾸면 사제 로브도 바뀐다.
 
+검수 (2026-12-19):
+- 팩·서버: `build.py --strict` 경고 0. 배치 3 내용이 가리키는 모델(`mob_body/*`, `mob/*`) 과 장비 자산(`mob_*`) 이 팩에 모두 있다(오프라인 대조). 서버 자가 점검의 내용 오류 8 건은 전부 `items/unique_effects` 로 몬스터와 무관.
+- `./gradlew build`: 1149 테스트 중 5 실패, 모두 이 배치 밖(CrossingBalanceTest, EngravingContentTest `wind`, ItemContentTest ×2·ProfessionContentTest `minecraft:chain`). 몬스터 테스트 8 클래스는 통과.
+- 실제 클라이언트: 기계 과부하(부하 30~100, 메모리 cgroup OOM 이 클라이언트를 반복해서 죽임)로 `mire_folk` 줄의 앞부분(3 m 가운데, 8·16 m 낮·밤, 16 m 공격)만 찍혔다.
+  재 늪지기·늪지기 사냥꾼·재 종지기가 8·16 m 에서 껍질·머리·손 모델을 다 단 채 서로 다른 실루엣으로 보인다.
+  같은 실행의 3 m 좌우 컷은 몸이 카메라 자리까지 걸어와 텍스처만 보였다 — 얼리기(NoAI)가 2초 늦게 걸려서다. 생성기가 이제 소환 직후 같은 명령 묶음에서 그 칸의 몸을 얼린다.
+  행 일부만 다시 찍는 인자도 생겼다(`gen_mob_bodies_3.py mire_casters deep_casters mire_folk` → `mob_bodies_3_<행>_g2.yml`).
+- **소환사 넷(`mire_witch`·`bog_matron_hessa`·`abyss_priest`·`abyss_hierarch`)과 나머지 줄은 실제 클라이언트에서 아직 보지 못했다.** 미리보기(`bodies_7..8.png`, `heads.png`)로만 확인했다.
+  특히 볼 것: 버섯 갓이 머리를 돌릴 때 바닐라 마녀 모자를 다 덮는지, 헤사 바구니·국자 위치, 사제 두건이 소환사 머리·코를 덮는지, 시전 때 향로가 보이는지.
+
 ### 6.6 배치 4 진행 (2026-12-19)
 생성기 `tools/pack/art/mob_bodies_4.py`(그림 모듈 `mob_bodies_4_{cult,rigs}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/4/`
 (`heads_1..2.png` = 3D 머리, `robes_1..2.png` = 로브·망토 부품, `rigs_1..4.png` = 리그, `shells.png` = 피글린 브루트 껍질, `hands.png` = 새 손 모델),

@@ -152,7 +152,7 @@ def main():
     user = f"BldQA{random.randint(10000, 99999)}"
     script = {
         "name": "diversity/builds/impl",
-        "client": {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 6, "lang": "ko_kr",
+        "client": {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 4, "memory_mb": 1280, "lang": "ko_kr",
                    "username": user},
         "server": {"op": True},
         "steps": setup() + skills_menu() + engraving() + crossing() + items() + combat(),

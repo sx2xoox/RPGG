@@ -36,6 +36,91 @@ class AdventureLogicTest {
     // ------------------------------------------------------------------ participation
 
     @Test
+    void crowdOfEqualContributorsAllGetFullShare() {
+        Contribution c = new Contribution();
+        UUID star = UUID.randomUUID();
+        c.add(star, 400, 1000);
+        List<UUID> crowd = new java.util.ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            UUID u = UUID.randomUUID();
+            crowd.add(u);
+            c.add(u, 40, 1000);
+        }
+        // one heavy hitter no longer cuts everyone else to 10%: the reference is max(35% of top, 2 x mean) = 140, not 400
+        assertEquals(140, c.reference(), 1e-9);
+        for (UUID u : crowd) assertEquals(40 / 140.0, c.share(u), 1e-9);
+        assertEquals(21, c.eligible(0.10, 1000, 60_000).size());
+    }
+
+    @Test
+    void referenceFloorStopsAltDilution() {
+        Contribution c = new Contribution();
+        UUID main = UUID.randomUUID();
+        c.add(main, 1000, 0);
+        for (int i = 0; i < 50; i++) c.add(UUID.randomUUID(), 0.5, 0); // alts that hit once
+        assertEquals(350, c.reference(), 1e-9);
+        assertEquals(1.0, c.share(main), 1e-9);
+    }
+
+    @Test
+    void supportCountsTowardShareAndIsTrackedApart() {
+        Contribution c = new Contribution();
+        UUID dps = UUID.randomUUID(), healer = UUID.randomUUID();
+        c.add(dps, 200, 0);
+        c.addSupport(healer, RewardMath.healScore(120), 0);
+        c.addSupport(healer, RewardMath.tankScore(40), 0);
+        assertEquals(140, c.score(healer), 1e-9);
+        assertEquals(140, c.supportScore(healer), 1e-9);
+        assertEquals(0, c.supportScore(dps), 1e-9);
+        assertTrue(c.share(healer) >= 0.7);
+        assertTrue(RewardMath.buffScore(10) >= 1);
+    }
+
+    @Test
+    void cappedWavesCarryTheMissingHealth() {
+        assertEquals(new RewardMath.Wave(6, 1), RewardMath.wave(6, 10));
+        RewardMath.Wave w = RewardMath.wave(12, 4);
+        assertEquals(4, w.count());
+        assertEquals(3.0, w.hpScale(), 1e-9);
+        assertEquals(2.0, RewardMath.wave(8, 4).hpScale(), 1e-9);
+        assertEquals(0, RewardMath.wave(5, 0).count());
+    }
+
+    @Test
+    void busyZonesMayHoldASecondEvent() {
+        assertEquals(1, EventPicker.zoneCap(1, 2, 12, 5));
+        assertEquals(2, EventPicker.zoneCap(1, 2, 12, 12));
+        assertEquals(1, EventPicker.zoneCap(1, 2, 0, 40)); // busy-players 0 turns it off
+        assertEquals(3, EventPicker.zoneCap(3, 2, 12, 40));
+    }
+
+    @Test
+    void dailyPuzzleVariantsAreStableAndKeepTheRules() {
+        List<Integer> melody = List.of(0, 3, 1, 4, 2, 5, 6);
+        long seed = gg.resona.adventure.logic.PuzzleDaily.seed("crown_debris_bells", 20_000);
+        List<Integer> today = gg.resona.adventure.logic.PuzzleDaily.melody(melody, seed);
+        assertEquals(today, gg.resona.adventure.logic.PuzzleDaily.melody(melody, seed));
+        assertEquals(0, today.getFirst());
+        assertEquals(6, today.getLast());
+        assertEquals(new java.util.HashSet<>(melody), new java.util.HashSet<>(today));
+        boolean changed = false;
+        for (long day = 20_000; day < 20_010; day++) {
+            if (!gg.resona.adventure.logic.PuzzleDaily.melody(melody, gg.resona.adventure.logic.PuzzleDaily.seed("x", day)).equals(melody)) changed = true;
+        }
+        assertTrue(changed, "the middle of the melody changes across days");
+
+        int[] perm = gg.resona.adventure.logic.PuzzleDaily.plateRunes(5, seed);
+        List<Integer> authored = List.of(1, 3, 0, 2, 4);
+        List<Integer> walk = gg.resona.adventure.logic.PuzzleDaily.plateSolution(authored, perm);
+        for (int i = 0; i < authored.size(); i++) assertEquals(authored.get(i), perm[walk.get(i)]);
+        for (int v = 0; v < 3; v++) {
+            int r = gg.resona.adventure.logic.PuzzleDaily.riddle(2, gg.resona.adventure.logic.PuzzleDaily.seed("p", v));
+            assertTrue(r >= 0 && r <= 2);
+        }
+        assertEquals(0, gg.resona.adventure.logic.PuzzleDaily.riddle(0, seed));
+    }
+
+    @Test
     void contributionNeedsShareAndRecentActivity() {
         Contribution c = new Contribution();
         UUID a = UUID.randomUUID(), b = UUID.randomUUID(), idle = UUID.randomUUID(), late = UUID.randomUUID();
@@ -48,7 +133,8 @@ class AdventureLogicTest {
         List<UUID> ok = c.eligible(0.10, 120_500, 120_000);
         assertEquals(List.of(a, b), ok);
         assertEquals(1.0, c.share(a), 1e-9);
-        assertEquals(0.15, c.share(b), 1e-9);
+        // reference = max(35% of top, min(top, 2 x mean)) = min(100, 90) = 90
+        assertEquals(15 / 90.0, c.share(b), 1e-9);
         assertEquals(0, c.share(UUID.randomUUID()));
         assertTrue(new Contribution().eligible(0.1, 0, 1000).isEmpty());
     }

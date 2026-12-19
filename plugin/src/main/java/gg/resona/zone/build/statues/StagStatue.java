@@ -402,7 +402,7 @@ public final class StagStatue implements SitePlanner {
      * outcrops (steep steps and one patch in four), then grass, ferns, moss carpet and leaf litter on top.
      */
     static void dressSpur(BlockPlan plan, Voxelizer.Result vox, Ground g, int cx, int cz, long salt) {
-        int r = 34;
+        int r = 31;   // the site keeps its cells inside radius 32 (StagStatueTest)
         for (int x = cx - r; x <= cx + r; x++) {
             for (int z = cz - r; z <= cz + r; z++) {
                 double d = Math.hypot(x - cx, z - cz);

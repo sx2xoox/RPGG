@@ -102,6 +102,8 @@ public final class AdventureModule implements RpgModule {
             treasure.fastTick(now);
             puzzles.fastTick(now);
         }, 41L, 4L);
+        // authored dig sites checked against the built world once the worlds are up (§3.6)
+        Bukkit.getScheduler().runTaskLater(plugin, () -> treasure.checkSites(null), 600L);
 
         AdventureCommands cmd = new AdventureCommands(adv, events, treasure, puzzles, variants, sites);
         plugin.commands().register(cmd.admin(), "RESONA 모험 관리 (사건·보물 지도·수수께끼·변종)", "rpgadventure");

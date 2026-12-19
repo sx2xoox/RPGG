@@ -82,6 +82,37 @@ def sleeves(sk, ramp, tone, rows, piece="slv"):
             sk.cap(sl, "top", c)
 
 
+def face_post(sk, rows, keys, part="head", face="front", beard=True):
+    """Final texels of the face, set after shading (critic2 #7, #8: dark-haired, dark-skinned and bearded faces merged
+    into one dark mass from 8 blocks on). The value plan: hair, brows and beard stay dark (hair .0-.2, never the lit
+    .3 that sits at the skin's value), the face keeps its skin tone and gets the light from above - a lit forehead
+    row under the hairline, lit cheekbones and nose - so a light mask of skin reads between a dark cap and a dark
+    beard; eye whites stay bright. Skin tones are never lightened, only shaded. '.' keeps the shaded texel.
+    ``beard`` also darkens the beard on the side faces (its lit top row merged with the cheek)."""
+    def fn(s):
+        if beard:
+            for f in ("right", "left", "back"):
+                for y in range(8):
+                    for x in range(8):
+                        c = s.fget(part, f, x, y)
+                        if c is not None and c[2] == "beard":
+                            s.fset(part, f, x, y, (c[0], min(c[1], 1 if y > 5 else 2), c[2], True))
+        for y, r in enumerate(rows):
+            for x, ch in enumerate(r):
+                if ch in ". ":
+                    continue
+                ramp, tone = keys[ch]
+                s.fset(part, face, x, y, (ramp, tone, "face_fix", True))
+    sk.post.append(fn)
+
+
+def face_keys(skin, hair, iris=("hair_brown", 1), white=("dye_linen", 3), **extra):
+    k = {"S": (skin, 2), "L": (skin, 3), "D": (skin, 1), "K": (hair, 0), "H": (hair, 1), "M": (hair, 2),
+         "W": white, "w": ("dye_linen", 2), "I": iris, "G": ("dye_slate", 1)}
+    k.update(extra)
+    return k
+
+
 def hip_coat(sk, ramp, tone, piece="hipcoat", sleeves_to=8, cuff=None, open_front=True):
     """Villager outer layer: hip length (body to row 11 + 1 pants row), never knee length (§3.3)."""
     W.coat(sk, ramp, tone, to_leg=1, piece=piece, sleeve_rows=sleeves_to, cuff=cuff, sleeves=sleeves_to >= 0)
@@ -121,6 +152,15 @@ def garon(sk):
     W.belt(sk, "leather", row=9, tone=0, buckle=("bronze", 3))
     W.bracer(sk, "l", "leather", 1, rows=(7, 9), buckle=("bronze", 3))
     W.bandage(sk, "r", rows=(5, 7))
+    # lit brow line under the dark crop, brows broken by the scar, stubble on the jaw (critic2 #8)
+    face_post(sk, ["........",
+                   "........",
+                   "HLLLLLLH",
+                   "DKKLSKLD",
+                   "SwILSIwS",
+                   "SLDLDSLS",
+                   "DSSDDDSD",
+                   "DDDDDDDD"], face_keys("skin_c", "hair_dark", iris=("hair_dark", 1)))
 
 
 @npc("emi", "slim", "lumen_harbor", "merchant")
@@ -207,7 +247,9 @@ def ben(sk):
 
 @npc("rahim", "wide", "lumen_harbor", "merchant")
 def rahim(sk):
-    """50s exchange keeper from the Glass Dunes: full black beard, linen tunic, indigo apron, wide gold sash belt."""
+    """50s exchange keeper from the Glass Dunes: full black beard, linen tunic, indigo apron, wide gold sash belt.
+    The beard is trimmed to the jaw under lit cheekbones and a lit brow line, so the face reads between the black
+    hair and the black beard at 8 blocks (critic2 #8)."""
     W.body(sk, "skin_e")
     W.face(sk, iris="dark", eyes="open", brows="arched", mouth="none", age=1, hair="hair_dark", look=1, brow_lift=True)
     W.ears(sk)
@@ -220,6 +262,14 @@ def rahim(sk):
     merchant_apron(sk, "dye_indigo", 2, top=2, legs=5, strap=("dye_indigo", 1), pocket=False)
     W.belt(sk, "gold", row=8, h=2, tone=3, buckle=("bronze", 3))
     W.earrings(sk)
+    face_post(sk, ["........",
+                   "........",
+                   "HLLLLLLH",
+                   "HKKLSKKH",
+                   "HWILSWIH",
+                   "HLSLDSLH",
+                   "HHKDDKHH",
+                   "HMHHHHMH"], face_keys("skin_e", "hair_dark", iris=("hair_dark", 1)))
 
 
 @npc("masa", "slim", "lumen_harbor", "merchant")
@@ -270,6 +320,15 @@ def orban(sk):
     W.gloves(sk, "leather", 2, rows=4)
     W.soot(sk, [("rarm", "front", [(1, 5), (2, 6)]), ("larm", "front", [(2, 5), (1, 7)]),
                 ("head", "front", [(6, 2)])])
+    # lit brow line (one soot smudge), lit cheekbones above a dark beard: the face reads at 8 blocks (critic2 #8)
+    face_post(sk, ["........",
+                   "........",
+                   "HLLLLLAH",
+                   "DKKLSKKD",
+                   "SwILSIwS",
+                   "HLDLDSLH",
+                   "HHKDDKHH",
+                   "HMHHHHMH"], face_keys("skin_c", "hair_dark", A=("ash", 2)))
 
 
 @npc("felix", "wide", "lumen_harbor", "facility")
@@ -310,31 +369,39 @@ def nuri(sk):
 
 @npc("ivan", "wide", "lumen_harbor", "trainer")
 def ivan(sk):
-    """40s drill instructor (all classes): grey crew cut, left ear half gone, padded slate gambeson with a leather
-    shoulder plate, gold training sash (all classes)."""
+    """40s drill instructor (all classes): grey crew cut, left ear half gone. Harbour colours (critic2 #5: the worn
+    Fields leggings drew a green and white striped tunic from chest to knee that drowned the trainer sash): an indigo
+    quilted gambeson over a linen shirt, slate trousers, a steel shoulder plate and bracer on the sword arm (RESONA
+    light armour painted on the skin, §3.6), and the reserved gold.4 sash as the one bright diagonal on the dark
+    indigo, front and back."""
     W.body(sk, "skin_c")
     W.face(sk, iris="grey", eyes="narrow", brows="frown", mouth="line", age=1, hair="hair_grey", nose="broad")
     W.ears(sk, cut_left=True)
     W.hair(sk, "crop", "hair_grey", base=1)
     W.trousers(sk, "dye_slate", 1)
     W.boots(sk, "leather", height=5, tone=1, cuff=("leather", 2))
-    W.shirt(sk, "dye_slate", 1, sleeve="long", neck="round")
-    W.gambeson(sk, "dye_slate", 2, skirt=2)
-    W.pauldron(sk, "r", "leather", 2, trim=("bronze", 2))
+    W.shirt(sk, "dye_linen", 2, sleeve="long", neck="round")
+    W.gambeson(sk, "dye_indigo", 1, skirt=2)
+    W.collar(sk, "dye_indigo", 2, style="flat")
+    W.pauldron(sk, "r", "steel", 2, trim=("leather", 1))
     trainer_sash(sk, "all", shoulder="left")
-    W.belt(sk, "leather", row=9, tone=1, buckle=("bronze", 3))
+    W.belt(sk, "leather", row=9, tone=1, buckle=("steel", 3))
+    W.bracer(sk, "r", "steel", 2, rows=(6, 8))
+    W.bracer(sk, "l", "leather", 1, rows=(6, 8))
     W.gloves(sk, "leather", 1, rows=3)
 
 
 @npc("zaha", "slim", "lumen_harbor", "rift")
 def zaha(sk):
-    """30s rift warden, back alone from the rift. Reads as a warden, not a cultist (critic1: the near-black robe with
-    wide violet panels and reddish eyes read as an enemy): a weathered slate travelling hood and knee coat closed
-    by a wrap lapel, one 2 px vio.3 edge down the lapel and round the hem (§3.3), a warm leather belt and bag,
-    dark eyes with whites, the fringe showing under the hood. The RESONA lantern is her hand item."""
+    """30s rift warden, back alone from the rift. Reads as a warden, not a cultist (critic1): a weathered slate
+    travelling hood and knee coat, a warm leather belt and bag, the fringe showing under the hood. critic2 #7: the
+    face read as a black hole in the hood at night and the vio stripe as one robe panel from collar to feet. Now the
+    hood's inner shadow stays on the hood (no shaded ring on the face), the face has a lit brow line, cheekbones and
+    nose and bright eye whites; the 2 px vio.3 edge band runs where a coat has edges - round the hem, the cuffs and
+    down the parted skirt below the belt - and the closed wrap above the belt is plain slate. The RESONA lantern is
+    her hand item."""
     W.body(sk, "skin_e")
-    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="small", hair="hair_dark", lashes=True,
-           brow_lift=True)
+    W.face(sk, iris="brown", eyes="open", brows="thin", mouth="small", hair="hair_dark", brow_lift=True)
     W.ears(sk)
     W.hair(sk, "long", "hair_dark", hat=False)
     W.trousers(sk, "dye_slate", 1)
@@ -342,28 +409,44 @@ def zaha(sk):
     W.shirt(sk, "dye_linen", 2, sleeve="long", neck="round")
     W.coat(sk, "dye_slate", 2, to_leg=7, cuff=("dye_slate", 1), sleeve_rows=9)
     vio = sk.cell("vio", 3, "coat_edge")
-    lin = sk.cell("dye_slate", 1, "coat_in", True)
-    # wrap lapel: the right panel overlaps the left; its 2 px edge runs from the collar down to the hem
+    seam = sk.cell("dye_slate", 1, "coat_in", True)
+    # closed wrap above the belt: the overlap is a darker slate fold line, no colour
     for y in range(0, 12):
-        for x in (4, 5):
-            sk.fset("jacket", "front", x, y, vio)
-        sk.fset("jacket", "front", 3, y, lin if y else None)
-    # the lapel line continues down the skirt on the left leg's inner front edge (2 px)
+        for x in (3, 4):
+            sk.fset("jacket", "front", x, y, None)
+        sk.fset("jacket", "front", 4, y, seam if y else None)
+        sk.fset("jacket", "front", 3, y, sk.cell("dye_slate", 2, "coat") if y else None)
+    # skirt parted below the belt: 1 px vio edge on each panel, the slate trousers between them
     for y in range(0, 8):
+        sk.lset("rpants", "front", 3, y, None)
+        sk.lset("lpants", "front", 3, y, None)
+        sk.lset("rpants", "front", 2, y, vio)
         sk.lset("lpants", "front", 2, y, vio)
-        sk.lset("lpants", "front", 3, y, vio)
     # 2 px hem band all round the skirt (front, sides, back: readable from every side)
     for leg in ("rpants", "lpants"):
         for f in ("outer", "front", "back", "inner"):
             for x in range(4):
+                if f == "front" and x == 3:
+                    continue
                 for y in (6, 7):
                     sk.lset(leg, f, x, y, vio)
-    W.hood(sk, "dye_slate", 3, inner=("dye_slate", 1))
-    # fringe under the hood: two locks of dark hair across the forehead
-    for x in (1, 2, 5):
-        sk.fset("head", "front", x, 2, sk.cell("hair_dark", 2, "hair", True))
+    # 2 px cuffs
+    for sl in ("rsleeve", "lsleeve"):
+        for f in ("outer", "front", "inner", "back"):
+            for x in range(4):
+                for y in (8, 9):
+                    sk.lset(sl, f, x, y, vio)
+    W.hood(sk, "dye_slate", 3, inner=("dye_slate", 1), rim=True)
     W.belt(sk, "leather", row=8, tone=2, buckle=("bronze", 3))
     W.pouch(sk, "leather", 2, side="right", row=9, w=2, h=2)
+    face_post(sk, ["........",
+                   "........",
+                   "GMMLLMLG",
+                   "GSHLSHSG",
+                   "GWILSIWG",
+                   "GLSLDSLG",
+                   "GDSSDSDG",
+                   "GDDSSDDG"], face_keys("skin_e", "hair_dark", M=("hair_dark", 2)), beard=False)
 
 
 @npc("mira", "slim", "lumen_harbor", "facility")
@@ -470,9 +553,10 @@ def tobi(sk):
 @npc("kasim", "wide", "lumen_harbor", "trainer")
 def kasim(sk):
     """50s whip trainer, a caravan driver from the Dunes: black hair tied in a knot, goatee, leather vest over an
-    ochre shirt, orange (lasher) sash."""
+    ochre shirt, orange (lasher) sash. Brows thinned to one dark texel each over a lit brow line, the goatee kept to
+    the moustache corners and the chin (critic2 #8: the heavy brows and lit goatee merged with the dark face)."""
     W.body(sk, "skin_e")
-    W.face(sk, iris="brown", eyes="open", brows="heavy", mouth="flat", lip=True, age=1, hair="hair_dark", nose="broad", brow_lift=True)
+    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="flat", lip=True, age=1, hair="hair_dark", nose="broad", brow_lift=True)
     W.ears(sk)
     W.hair(sk, "tied", "hair_dark")
     W.beard(sk, "goatee", "hair_dark")
@@ -484,6 +568,14 @@ def kasim(sk):
     W.belt(sk, "leather", row=10, tone=0, buckle=("bronze", 3))
     W.bracer(sk, "r", "leather", 1, rows=(7, 9))
     W.bracer(sk, "l", "leather", 1, rows=(7, 9))
+    face_post(sk, ["........",
+                   "........",
+                   "HLLLLLLH",
+                   "DDHLSHDD",
+                   "SWILSIWS",
+                   "SLHLDHLS",
+                   "SSHDDHSS",
+                   "SSHMMHSS"], face_keys("skin_e", "hair_dark"))
 
 
 @npc("haneui", "slim", "lumen_harbor", "trainer")
@@ -752,27 +844,37 @@ def isu(sk):
 # ash, moss, leather; oiled coats, thigh boots; hoods.
 
 
-@npc("mor", "wide", "ashen_mire", "villager")
+@npc("mor", "wide", "ashen_mire", "villager", hat="npc/souwester")
 def mor(sk):
-    """50s ferryman: moss hood, oiled ash coat to the hip, thigh-high boots, a coil of rope on the shoulder."""
+    """50s ferryman: waxed ochre sou'wester with a long back brim (head model, critic2 #6: no longer the shared hood
+    frame), moss neckerchief, oiled ash coat to the hip, thigh-high boots, a coil of rope on the shoulder."""
     W.body(sk, "skin_c")
     W.face(sk, iris="grey", eyes="narrow", brows="heavy", mouth="frown", age=2, hair="hair_dark")
     W.ears(sk)
-    W.hair(sk, "crop", "hair_dark", hat=False)
+    W.hair(sk, "crop", "hair_dark")
     W.beard(sk, "short", "hair_dark")
     W.trousers(sk, "ash", 2)
     W.boots(sk, "leather", height=9, tone=1, cuff=("leather", 2))
     W.shirt(sk, "dye_moss", 1, sleeve="long", neck="round")
     hip_coat(sk, "ash", 3, piece="oilcoat", sleeves_to=9, cuff=("ash", 2))
-    W.hood(sk, "dye_moss", 2, cowl=True)
+    W.scarf(sk, "dye_moss", 2, piece="neckerchief", tail=("left", 2))
     # rope coil over the right shoulder (diagonal 2 px, rope colour)
     W.sash(sk, "dye_ochre", 2, shoulder="right", piece="rope", w=2)
     W.belt(sk, "leather", row=9, tone=0)
+    face_post(sk, ["........",
+                   "........",
+                   "HLLLLLLH",
+                   "DKKLSKKD",
+                   "SwILSIwS",
+                   "SLDLDSLS",
+                   "HSDDDDSH",
+                   "HHMHHMHH"], face_keys("skin_c", "hair_dark", I=("dye_slate", 2)))
 
 
-@npc("bori", "slim", "ashen_mire", "villager")
+@npc("bori", "slim", "ashen_mire", "villager", hat="npc/herb_band")
 def bori(sk):
-    """40s herbalist from the reed village: ash hood, moss coat to the hip, herb bundles and pouches at the waist."""
+    """40s herbalist from the reed village: ash hood with a twine band and sprigs of yarrow, mint and dry grass tucked
+    at the temple (head model, critic2 #6), moss coat to the hip, herb bundles and pouches at the waist."""
     W.body(sk, "skin_a")
     W.face(sk, iris="green", eyes="open", brows="arched", mouth="grin", age=1, hair="hair_brown", lashes=True)
     W.ears(sk)
@@ -781,7 +883,11 @@ def bori(sk):
     W.boots(sk, "leather", height=4, tone=1)
     W.shirt(sk, "dye_linen", 1, sleeve="rolled", neck="round")
     hip_coat(sk, "dye_moss", 2, piece="coat", sleeves_to=4)
-    W.hood(sk, "ash", 3, cowl=True)
+    W.hood(sk, "ash", 3, cowl=True, rim=False)
+    # hair framing the face under the open hood
+    for y in (2, 3, 5, 6):
+        for x in (0, 7):
+            sk.fset("head", "front", x, y, sk.cell("hair_brown", 2, "hair", True))
     W.belt(sk, "leather", row=8, tone=1)
     W.bundles(sk, [("dye_moss", 2), ("hair_blond", 2), ("xp", 1), ("dye_moss", 3)], row=9)
     W.pouch(sk, "leather", 2, side="left", row=9, w=2, h=2, face="back")
@@ -848,12 +954,13 @@ def seel(sk):
     W.belt(sk, "bronze", row=9, h=1, tone=2, buckle=("gold", 4))
 
 
-@npc("lupo", "wide", "fallen_belfry", "villager")
+@npc("lupo", "wide", "fallen_belfry", "villager", hat="npc/peaked_hood")
 def lupo(sk):
     """40s shard smuggler, once a broker of the Glass Company: a sly trader, not a villain (critic1: the dark hood and
-    purple shard read as an enemy). Moss-brown oiled hood pushed up off the brow so the face shows, auburn stubble,
-    a weathered ochre travelling coat to the hip, criss-crossing leather straps and pouches, a locked strongbox in
-    hand (content equipment)."""
+    purple shard read as an enemy). A brown leather hood with a low rolled brow and a peak folding back into a short
+    tail (head model, critic2 #6: mor and lupo wore near-identical green hood frames), auburn stubble, a weathered
+    ochre travelling coat to the hip, criss-crossing leather straps and pouches, a locked strongbox in hand (content
+    equipment)."""
     W.body(sk, "skin_b")
     W.face(sk, iris="hazel", eyes="narrow", brows="flat", mouth="smirk", age=1, hair="hair_auburn", look=-1)
     W.ears(sk)
@@ -863,7 +970,7 @@ def lupo(sk):
     W.boots(sk, "leather", height=5, tone=0, cuff=("leather", 2))
     W.shirt(sk, "dye_linen", 2, sleeve="long", neck="v")
     hip_coat(sk, "dye_ochre", 1, piece="coat", sleeves_to=9, cuff=("leather", 2))
-    W.hood(sk, "dye_moss", 1, cowl=True, inner=("dye_moss", 0))
+    W.hood(sk, "leather", 1, cowl=True, rim=False, inner=("dye_ochre", 1))
     W.sash(sk, "leather", 2, shoulder="left", piece="strap_a", w=2)
     W.belt(sk, "leather", row=9, tone=2, buckle=("bronze", 3))
     W.pouch(sk, "leather", 2, side="right", row=10, w=2, h=2)

@@ -185,6 +185,8 @@ adventure:
       from: "<place>에서 <dir>으로 <steps>걸음쯤"
       at: "<place> 바로 근처"
       lost: "기준이 될 만한 곳이 지도에 없다"
+      # 계산한 방위 아래 붙는 그 자리의 사연(content/treasure_maps hint)
+      story: "<c:muted><line></c:muted>"
     dig:
       label: "땅 파는 중"
       nothing: "<c:muted>여기는 아니다. 지도의 표시와 땅 모양이 다르다.</c:muted>"
@@ -200,6 +202,8 @@ adventure:
     opened: "<prefix><c:text>보물 상자를 열었다</c:text> <c:dim>·</c:dim> <c:muted><map></c:muted>"
     # 파 두고 못 연 상자(접속 종료·서버 종료·튕김)는 다음 접속 때 가방으로(넘치면 우편)
     paid_late: "<prefix><c:text>지난번에 파 두고 못 연 상자를 챙겼다.</c:text> <c:dim>·</c:dim> <c:muted><map></c:muted>"
+    # 수호자를 못 넘긴 채 접속을 끊었으면 지도가 돌아온다(다시 파면 같은 자리, 같은 수호자)
+    map_back: "<prefix><c:text>파다 만 보물 지도를 다시 꺼냈다.</c:text> <c:muted>그 자리에서 다시 파면 수호자부터 다시 상대한다.</c:muted>"
 
   # ---------------------------------------------------------------- 환경 퍼즐
   puzzle:
@@ -211,6 +215,20 @@ adventure:
     clue:
       head: "<prefix><c:secondary><name></c:secondary> <c:dim>· 돌판에 새겨진 글</c:dim>"
       line: "  <c:dim>│</c:dim> <c:text><line></c:text>"
+      # 발판 그림과 이름(수수께끼는 이름으로 말하고 발판은 그림을 보여 준다)
+      legend: "  <c:dim>│</c:dim> <runes>"
+    rune:
+      sep: "<c:dim>  ·  </c:dim>"
+      entry: "<icon> <c:text><name></c:text>"
+      name:
+        "1": "물결"
+        "2": "바퀴"
+        "3": "이삭"
+        "4": "종"
+        "5": "눈송이"
+        "6": "별"
+    # 다른 일행이 먼저 손댄 수수께끼(그 일행이 자리를 뜨거나 3분이 지나면 넘겨받는다)
+    held: "<c:muted><name> 일행이 풀고 있다</c:muted> <c:dim>· <seconds>초 뒤에는 넘겨받을 수 있다</c:dim>"
     progress: "<c:accent><done> / <total></c:accent>"
     wrong:
       bell_sequence: "<c:error>음이 어긋났다</c:error> <c:dim>· 처음부터</c:dim>"

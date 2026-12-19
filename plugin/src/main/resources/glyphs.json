@@ -4025,6 +4025,48 @@
       "height": 8,
       "ascent": 7
     },
+    "icon.rune.1": {
+      "font": "resona:icons_adventure",
+      "char": "\ue000",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.rune.2": {
+      "font": "resona:icons_adventure",
+      "char": "\ue001",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.rune.3": {
+      "font": "resona:icons_adventure",
+      "char": "\ue002",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.rune.4": {
+      "font": "resona:icons_adventure",
+      "char": "\ue003",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.rune.5": {
+      "font": "resona:icons_adventure",
+      "char": "\ue004",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.rune.6": {
+      "font": "resona:icons_adventure",
+      "char": "\ue005",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
     "icon.skill.accelerate": {
       "font": "resona:icons",
       "char": "\ue01c",
@@ -5774,6 +5816,216 @@
       "width": 177,
       "height": 221,
       "ascent": 13
+    },
+    "menu.cosmetic.fill_1": {
+      "font": "resona:menu_cosmetic_rows",
+      "char": "\ue000",
+      "width": 2,
+      "height": 2,
+      "ascent": -12
+    },
+    "menu.cosmetic.fill_16": {
+      "font": "resona:menu_cosmetic_rows",
+      "char": "\ue001",
+      "width": 17,
+      "height": 2,
+      "ascent": -12
+    },
+    "menu.cosmetic.fill_16@r1": {
+      "font": "resona:menu_cosmetic_rows_r1",
+      "char": "\ue001",
+      "width": 17,
+      "height": 2,
+      "ascent": -30
+    },
+    "menu.cosmetic.fill_16@r2": {
+      "font": "resona:menu_cosmetic_rows_r2",
+      "char": "\ue001",
+      "width": 17,
+      "height": 2,
+      "ascent": -48
+    },
+    "menu.cosmetic.fill_16@r3": {
+      "font": "resona:menu_cosmetic_rows_r3",
+      "char": "\ue001",
+      "width": 17,
+      "height": 2,
+      "ascent": -66
+    },
+    "menu.cosmetic.fill_16@r4": {
+      "font": "resona:menu_cosmetic_rows_r4",
+      "char": "\ue001",
+      "width": 17,
+      "height": 2,
+      "ascent": -84
+    },
+    "menu.cosmetic.fill_1@r1": {
+      "font": "resona:menu_cosmetic_rows_r1",
+      "char": "\ue000",
+      "width": 2,
+      "height": 2,
+      "ascent": -30
+    },
+    "menu.cosmetic.fill_1@r2": {
+      "font": "resona:menu_cosmetic_rows_r2",
+      "char": "\ue000",
+      "width": 2,
+      "height": 2,
+      "ascent": -48
+    },
+    "menu.cosmetic.fill_1@r3": {
+      "font": "resona:menu_cosmetic_rows_r3",
+      "char": "\ue000",
+      "width": 2,
+      "height": 2,
+      "ascent": -66
+    },
+    "menu.cosmetic.fill_1@r4": {
+      "font": "resona:menu_cosmetic_rows_r4",
+      "char": "\ue000",
+      "width": 2,
+      "height": 2,
+      "ascent": -84
+    },
+    "menu.cosmetic.fill_2": {
+      "font": "resona:menu_cosmetic_rows",
+      "char": "\ue002",
+      "width": 3,
+      "height": 2,
+      "ascent": -12
+    },
+    "menu.cosmetic.fill_2@r1": {
+      "font": "resona:menu_cosmetic_rows_r1",
+      "char": "\ue002",
+      "width": 3,
+      "height": 2,
+      "ascent": -30
+    },
+    "menu.cosmetic.fill_2@r2": {
+      "font": "resona:menu_cosmetic_rows_r2",
+      "char": "\ue002",
+      "width": 3,
+      "height": 2,
+      "ascent": -48
+    },
+    "menu.cosmetic.fill_2@r3": {
+      "font": "resona:menu_cosmetic_rows_r3",
+      "char": "\ue002",
+      "width": 3,
+      "height": 2,
+      "ascent": -66
+    },
+    "menu.cosmetic.fill_2@r4": {
+      "font": "resona:menu_cosmetic_rows_r4",
+      "char": "\ue002",
+      "width": 3,
+      "height": 2,
+      "ascent": -84
+    },
+    "menu.cosmetic.fill_32": {
+      "font": "resona:menu_cosmetic_rows",
+      "char": "\ue003",
+      "width": 33,
+      "height": 2,
+      "ascent": -12
+    },
+    "menu.cosmetic.fill_32@r1": {
+      "font": "resona:menu_cosmetic_rows_r1",
+      "char": "\ue003",
+      "width": 33,
+      "height": 2,
+      "ascent": -30
+    },
+    "menu.cosmetic.fill_32@r2": {
+      "font": "resona:menu_cosmetic_rows_r2",
+      "char": "\ue003",
+      "width": 33,
+      "height": 2,
+      "ascent": -48
+    },
+    "menu.cosmetic.fill_32@r3": {
+      "font": "resona:menu_cosmetic_rows_r3",
+      "char": "\ue003",
+      "width": 33,
+      "height": 2,
+      "ascent": -66
+    },
+    "menu.cosmetic.fill_32@r4": {
+      "font": "resona:menu_cosmetic_rows_r4",
+      "char": "\ue003",
+      "width": 33,
+      "height": 2,
+      "ascent": -84
+    },
+    "menu.cosmetic.fill_4": {
+      "font": "resona:menu_cosmetic_rows",
+      "char": "\ue004",
+      "width": 5,
+      "height": 2,
+      "ascent": -12
+    },
+    "menu.cosmetic.fill_4@r1": {
+      "font": "resona:menu_cosmetic_rows_r1",
+      "char": "\ue004",
+      "width": 5,
+      "height": 2,
+      "ascent": -30
+    },
+    "menu.cosmetic.fill_4@r2": {
+      "font": "resona:menu_cosmetic_rows_r2",
+      "char": "\ue004",
+      "width": 5,
+      "height": 2,
+      "ascent": -48
+    },
+    "menu.cosmetic.fill_4@r3": {
+      "font": "resona:menu_cosmetic_rows_r3",
+      "char": "\ue004",
+      "width": 5,
+      "height": 2,
+      "ascent": -66
+    },
+    "menu.cosmetic.fill_4@r4": {
+      "font": "resona:menu_cosmetic_rows_r4",
+      "char": "\ue004",
+      "width": 5,
+      "height": 2,
+      "ascent": -84
+    },
+    "menu.cosmetic.fill_8": {
+      "font": "resona:menu_cosmetic_rows",
+      "char": "\ue005",
+      "width": 9,
+      "height": 2,
+      "ascent": -12
+    },
+    "menu.cosmetic.fill_8@r1": {
+      "font": "resona:menu_cosmetic_rows_r1",
+      "char": "\ue005",
+      "width": 9,
+      "height": 2,
+      "ascent": -30
+    },
+    "menu.cosmetic.fill_8@r2": {
+      "font": "resona:menu_cosmetic_rows_r2",
+      "char": "\ue005",
+      "width": 9,
+      "height": 2,
+      "ascent": -48
+    },
+    "menu.cosmetic.fill_8@r3": {
+      "font": "resona:menu_cosmetic_rows_r3",
+      "char": "\ue005",
+      "width": 9,
+      "height": 2,
+      "ascent": -66
+    },
+    "menu.cosmetic.fill_8@r4": {
+      "font": "resona:menu_cosmetic_rows_r4",
+      "char": "\ue005",
+      "width": 9,
+      "height": 2,
+      "ascent": -84
     },
     "plate.gem.facility": {
       "font": "resona:plate",

@@ -168,11 +168,13 @@ skins:
     region: ashen_mire
     kind: villager
     src: entity/npc/mor.png
+    hat: npc/souwester
   bori:
     model: slim
     region: ashen_mire
     kind: villager
     src: entity/npc/bori.png
+    hat: npc/herb_band
   gren:
     model: wide
     region: hollow_deep
@@ -194,6 +196,7 @@ skins:
     region: fallen_belfry
     kind: villager
     src: entity/npc/lupo.png
+    hat: npc/peaked_hood
   training_dummy:
     model: wide
     region: training

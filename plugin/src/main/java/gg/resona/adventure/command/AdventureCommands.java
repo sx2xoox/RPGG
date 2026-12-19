@@ -13,6 +13,7 @@ import gg.resona.adventure.model.TreasureMapDef;
 import gg.resona.adventure.model.VariantDef;
 import gg.resona.adventure.model.WorldEventDef;
 import gg.resona.adventure.puzzle.PuzzleService;
+import gg.resona.adventure.model.PuzzleDef;
 import gg.resona.adventure.treasure.TreasureService;
 import gg.resona.adventure.variant.VariantService;
 import gg.resona.core.text.Messages;
@@ -112,6 +113,16 @@ public final class AdventureCommands {
                                 .suggests(suggest(() -> adv.puzzles.asMap().keySet())).executes(this::puzzleClear)))
                         .then(Commands.literal("tp").then(Commands.argument("id", StringArgumentType.word())
                                 .suggests(suggest(() -> adv.puzzles.asMap().keySet())).executes(this::puzzleTp))))
+                .then(Commands.literal("sites").executes(ctx -> {
+                    CommandSender to = ctx.getSource().getSender();
+                    to.sendMessage(Text.mm("<c:text>dig sites (checking, results follow) · random spots " + Text.escape(treasure.spots().stats())));
+                    treasure.checkSites(to);
+                    for (PuzzleDef def : adv.puzzles.all()) {
+                        String r = puzzles.siteReport().getOrDefault(def.id(), "not visited since enable");
+                        to.sendMessage(Text.mm("<c:muted>puzzle." + def.id() + " " + Text.escape(r)));
+                    }
+                    return 1;
+                }))
                 .then(Commands.literal("variant")
                         .then(Commands.literal("spawn").then(Commands.argument("id", StringArgumentType.word())
                                 .suggests(suggest(() -> adv.variants.asMap().keySet())).executes(this::variantSpawn))))

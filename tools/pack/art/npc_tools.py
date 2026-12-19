@@ -319,95 +319,143 @@ def rift_lantern():
 
 
 def armor_helm():
-    """emi (armour seller): a steel nasal helmet with a bronze rim and ridge and a red crest, hung from the hand by
-    a strap loop on the crown. The padded leather version read as a brown cake at 3 blocks (fix1 g2/03): steel, the
-    crest and the cheek guards make it a helmet."""
-    t = Tool("armor_helm", "steel nasal helmet, bronze rim and ridge, red crest, carried by the strap",
-             hold=(8, 11.5, 8), world=90, scale=0.95)
-    t.box((7.5, 8.5, 7.6), (8.5, 12, 8.4), leather(2), name="strap")
+    """emi (armourer): a visored steel helm carried on the fist (the hand inside the open bottom), face to the front:
+    a dark T opening (eye slit and breath slot) in a bright steel face, a bronze brow band and rim, a red crest from
+    brow to nape. Round 1 (padded leather) read as a brown cake, round 2 (small nasal helmet hung from a strap) as a
+    grey lump with a red tuft (critic2 g2/03, g2/06): a head-sized dome with the T face, held up at hip height where
+    it is not lost against the legs, reads as a helmet at 3 and 8 blocks."""
+    t = Tool("armor_helm", "visored steel helm with a T face, bronze brow band and rim, red crest, carried on the fist",
+             hold=(8, 2.5, 8.5), world=88, scale=1.0)
 
     def dome(face, x, y, w, h):
         if face == "up":
-            return "steel.4"
+            return "steel.3"
         if face == "down":
-            return "leather.1"                # lining seen through the open rim
+            return "leather.1"                 # padded lining in the open bottom
+        if face == "north":                    # the face plate: T opening, brow band, rivets
+            if y == 0:
+                return "steel.3"
+            if y == 1:
+                return "bronze.3" if x not in (0, w - 1) else "bronze.2"
+            if y == 2 and 1 <= x <= w - 2:
+                return "ink.0"                 # eye slit
+            if y in (3, 4) and x == w // 2:
+                return "ink.0"                 # breath slot
+            if y == 5 and x == w // 2:
+                return "ink.1"
+            if y == 4 and x in (1, w - 2):
+                return "bronze.3"              # cheek rivets
+            if x in (0, w - 1):
+                return "steel.2"
+            return "steel.3" if y <= 3 else "steel.2"
+        # sides and back
         if y == 0:
-            return "steel.4"
-        if y == h - 1 and x % 2 == 1:
-            return "bronze.4"                 # rivets above the rim
-        return "steel.3" if (x + y) % 4 else "steel.2"
-    t.box((5, 3, 5), (11, 7, 11), dome, name="crown")
-    t.box((6, 7, 6), (10, 8, 10), mat("steel", 3, top=4), name="top")
-    t.box((7.5, 7, 4.6), (8.5, 8.75, 11.4), bronze(3), name="ridge")
-    t.box((7.6, 8.75, 4.75), (8.4, 10, 11.25), mat("hp", 2, top=3), name="crest")
-    t.box((4.6, 2, 4.6), (11.4, 3, 11.4), bronze(3), name="rim")
-    t.box((4.75, -0.75, 6.5), (5.5, 2, 10), steel(2), name="cheek_r")
-    t.box((10.5, -0.75, 6.5), (11.25, 2, 10), steel(2), name="cheek_l")
-    t.box((7.5, -0.25, 4.1), (8.5, 2, 4.6), steel(3), name="nasal")
+            return "steel.3"
+        if face in ("east", "west") and x == w // 2 and y >= 2:
+            return "steel.1"                   # hinge line of the visor
+        if y == h - 2 and x % 2 == 1:
+            return "bronze.3"                  # rivets above the rim
+        return "steel.2" if (x + y) % 5 else "steel.3"
+    t.box((4.5, 2, 4.5), (11.5, 9, 11.5), dome, name="dome")
+    t.box((5.5, 9, 5.5), (10.5, 10, 10.5), mat("steel", 3, top=3), name="crown")
+    t.box((4.15, 1, 4.15), (11.85, 2.2, 11.85), rows((0, 1, "bronze.3"), default=bronze(2)), name="rim")
+    t.box((4.35, 7, 4.2), (11.65, 8, 4.5), bronze(3), faces=("north", "east", "west", "up", "down"), name="brow")
+
+    def crest(face, x, y, w, h):
+        if face == "up":
+            return "hp.2"
+        if face == "down":
+            return "hp.0"
+        if y == 0:
+            return "hp.2"
+        return "hp.1" if (x + y) % 3 else "hp.0"
+    t.box((7.4, 10, 5), (8.6, 12.5, 11.5), crest, name="crest")
+    t.box((7.4, 6.5, 11.5), (8.6, 11, 12.75), crest, name="crest_tail")
+    t.box((7.6, 9, 4.6), (8.4, 10, 11.4), bronze(3), name="ridge")
     return t
 
 
 def potion_flask():
-    """pio (potion seller): round-bellied glass flask of red healing draught, cork stopper, parchment label."""
-    # Held round the belly and tipped forward: held by the neck (fix1 g2/03) the neck and cork were inside the arm
-    # and the flask read as a red box.
-    t = Tool("potion_flask", "round flask of red draught, cork, label", hold=(8, 4, 8), world=52, scale=1.0)
-    t.box((7.25, 11, 7.25), (8.75, 12.25, 8.75), wood(3), name="cork")
-    t.box((6.75, 10, 6.75), (9.25, 11, 9.25), mat("dye_linen", 3), name="lip")
+    """pio (potion seller): a round-bellied glass flask, two thirds full of red healing draught, cork stopper and a
+    bronze wire at the neck, standing on the open hand. Round 2 still read as a chunky pink-red box (critic2 g2/03):
+    the belly is stepped round from the front, the glass above the draught is pale and clear, the draught is a deep
+    red (hp.1) with one bright meniscus line, and the long thin neck and cork stand above it."""
+    t = Tool("potion_flask", "round glass flask of red draught, cork, bronze neck wire", hold=(8, 0.6, 8),
+             world=86, scale=1.0)
+    LIQ = 4.0      # draught level (model y)
+
+    def layer(y0, y1):
+        def f(face, x, y, w, h):
+            if face == "up":
+                return "cyan.5" if y1 > LIQ else "hp.2"
+            if face == "down":
+                return "hp.0"
+            yy = y1 - y - 0.5               # model y of this texel row
+            if yy > LIQ:
+                if x == 0 and face in ("north", "east"):
+                    return "cyan.5"         # glint on the glass
+                return "cyan.4" if x == w - 1 else "cyan.5"
+            if LIQ - 1 < yy <= LIQ:
+                return "hp.2"               # meniscus, lit
+            if x == 1 and face == "north" and yy > 2:
+                return "hp.2"               # glint through the draught
+            return "hp.1" if yy > 1.5 else "hp.0"
+        return f
+    for y0, y1, hw in ((0, 1, 2), (1, 2, 3), (2, 5, 3.5), (5, 6, 3), (6, 7, 2)):
+        t.box((8 - hw, y0, 8 - hw), (8 + hw, y1, 8 + hw), layer(y0, y1), name=f"belly{y0}")
 
     def neck(face, x, y, w, h):
         if face in ("up", "down"):
             return "cyan.4"
         return "cyan.5" if x == 0 else "cyan.4"
-    t.box((7.25, 7.5, 7.25), (8.75, 10, 8.75), neck, faces=("north", "south", "east", "west"), name="neck")
-
-    def liquid(face, x, y, w, h):
-        if face == "up":
-            return "hp.3"
-        if face == "down":
-            return "hp.0"
-        if face == "north" and 1 <= x <= w - 2 and h // 2 - 1 <= y <= h // 2:
-            return "parch.4" if y == h // 2 - 1 else "parch.3"     # label
-        if x == 1 and y == 1:
-            return "hp.3"                                            # glint
-        return "hp.2" if y < h - 1 else "hp.1"
-    t.box((6, 6.5, 6), (10, 7.5, 10), mat("hp", 2, top=3), name="shoulder")
-    t.box((5, 1.5, 5), (11, 6.5, 11), liquid, name="belly")
-    t.box((6, 0.75, 6), (10, 1.5, 10), mat("hp", 1), name="base")
+    t.box((7.1, 7, 7.1), (8.9, 10, 8.9), neck, faces=("north", "south", "east", "west"), name="neck")
+    t.box((6.9, 8.25, 6.9), (9.1, 8.9, 9.1), bronze(3), faces=("north", "south", "east", "west"), name="wire")
+    t.box((6.6, 10, 6.6), (9.4, 10.8, 9.4), mat("cyan", 4, top=5), name="lip")
+    t.box((7.2, 10.8, 7.2), (8.8, 12.4, 8.8), rows((0, 1, "wood.3"), default=wood(2)), name="cork")
     return t
 
 
 def brass_compass():
-    """ben (general goods, thirty unsold compasses): a brass pocket compass on a short chain, dial to the front,
-    a resonance-cyan pivot."""
-    t = Tool("brass_compass", "brass pocket compass on a chain, dial forward", hold=(8, 12.75, 8), world=90,
-             scale=0.75)
-    t.box((7.25, 12, 7.75), (8.75, 13.5, 8.25), bronze(3), name="ring")
-    t.box((7.75, 10.5, 7.85), (8.25, 12, 8.15), bronze(2), faces=("north", "south", "east", "west"), name="chain")
-    t.box((7.25, 9.25, 7.25), (8.75, 10.5, 8.75), bronze(3), name="crown")
+    """ben (general goods, thirty unsold compasses): a round brass pocket compass hung from its bow ring, dial to
+    the front: cream dial, a bold red-and-slate needle widest at the pivot, east and west ticks. Round 2 was a flat
+    square with a thin diagonal needle and read as a game board or a map (critic2 g2/03, g2/06): the case is
+    stepped round, the needle runs straight up and down and fills the dial, and the brass rim frames it."""
+    t = Tool("brass_compass", "round brass pocket compass, cream dial, red and slate needle, bow ring",
+             hold=(8, 12.1, 8.1), world=90, scale=0.92)
 
     def case(face, x, y, w, h):
+        if face == "up":
+            return "gold.4"
+        if face == "down":
+            return "bronze.1"
+        if face == "south":                                         # engraved back
+            return "gold.3" if (x + y) % 3 else "bronze.2"
+        if y == 0:
+            return "gold.4"
+        return "gold.3" if y < h - 1 else "bronze.2"
+    for (x0, y0, x1, y1) in ((3.5, 3, 12.5, 8), (5.5, 1, 10.5, 10), (4.5, 2, 11.5, 9)):
+        t.box((x0, y0, 7.2), (x1, y1, 9.2), case, name=f"case{x0}")
+
+    DIAL = ["#..R..#",
+            "...R...",
+            "..RRR..",
+            "k..o..k",
+            "..sss..",
+            "...s...",
+            "#..s..#"]
+    keys = {"#": "gold.3", ".": "parch.4", "R": "hp.2", "o": "gold.4", "s": "dye_slate.1", "k": "ink.1"}
+
+    def dial(face, x, y, w, h):
         if face == "north":
-            cx, cy = (w - 1) / 2, (h - 1) / 2
-            dx, dy = x - cx, y - cy
-            r = max(abs(dx), abs(dy))
-            if r >= cx:
-                return "bronze.1" if abs(dx) == abs(dy) else "bronze.3"     # rim, darker cut corners
-            if (x, y) == (round(cx), round(cy)) or (x, y) == (int(cx), int(cy)):
-                return "cyan.4"                                               # pivot
-            if dx == -dy and dy < 0:
-                return "hp.2"                                                 # needle north half
-            if dx == -dy and dy > 0:
-                return "dye_slate.2"
-            if (x in (1, w - 2) and abs(dy) < 1) or (y in (1, h - 2) and abs(dx) < 1):
-                return "ink.2"                                                # cardinal ticks
-            return "parch.4"
-        if face in ("up", "down"):
-            return "bronze.3" if face == "up" else "bronze.1"
-        if face == "south":
-            return "bronze.2" if (x + y) % 4 else "bronze.3"
-        return "bronze.2"
-    t.box((4.5, 2.5, 7), (11.5, 9.5, 9), case, name="case")
+            if (x, y) == (1, 1):
+                return "parch.5"                                    # glass glint
+            return keys[DIAL[y][x]]
+        return "gold.3"
+    t.box((4.5, 2, 6.95), (11.5, 9, 7.2), dial, faces=("north", "east", "west", "up", "down"), name="dial")
+    t.box((7.1, 10, 7.5), (8.9, 11, 8.9), mat("gold", 3, top=4), name="crown")
+    t.box((6.7, 11, 7.85), (7.4, 12.6, 8.35), gold(3), name="bow_l")
+    t.box((8.6, 11, 7.85), (9.3, 12.6, 8.35), gold(3), name="bow_r")
+    t.box((6.7, 12.6, 7.85), (9.3, 13.3, 8.35), gold(4), name="bow_top")
     return t
 
 
@@ -608,34 +656,46 @@ def survey_rod():
 
 
 def fishing_rod():
-    """esa (angler): a bamboo rod with a cork grip and a bronze reel, the line hanging plumb from the tip to a
-    red-and-white float. Held out forward (world 50 deg); the line is a stepped run of small boxes along the world
-    vertical (no element rotation needed)."""
-    t = Tool("fishing_rod", "bamboo rod, cork grip, bronze reel, line and float", hold=(8, -1, 8), world=50, lean=14)
+    """esa (angler): a bamboo rod with a cork grip and a bronze reel, a fine line hanging plumb from the tip to a
+    red-and-white float. critic2 g2/11: the stepped run of line boxes read as a chain or a ladder, and the rod (held
+    forward at 50 deg) crossed the hat brim and the face in the front line-up. Now the rod stands steeper (world 80)
+    and is leaned outward in the model itself (element roll about Z, 22.5 deg), so the display needs no roll and the
+    line is one thin element rotated about X only, hanging straight down to the float."""
+    t = Tool("fishing_rod", "bamboo rod, cork grip, bronze reel, fine line and float", hold=(8, -1, 8), world=80)
+    LEAN = -22.5                                    # about Z: tips +Y toward +X (outward)
+    O = (8, -1, 8)
+    rot = ("z", LEAN, O)
 
     def rod(face, x, y, ww, h):
         if face in ("up", "down"):
             return "dye_ochre.1"
         return "dye_ochre.1" if (h - y) % 8 == 0 else ("dye_ochre.3" if x == 0 else "dye_ochre.2")
-    t.box((7.4, 3, 7.4), (8.6, 30, 8.6), rod, name="rod")
+    t.box((7.4, 3, 7.4), (8.6, 30, 8.6), rod, name="rod", rot=rot)
 
     def cork(face, x, y, ww, h):
         return "parch.2" if (x + y) % 3 else "parch.1"
-    t.box((7, -4, 7), (9, 3, 9), cork, name="grip")
-    t.box((9, 0.5, 7.25), (10, 3, 8.75), bronze(2), name="reel")
-    t.box((7.25, 29.5, 7.25), (8.75, 30.25, 8.75), bronze(3), name="tip")
-    # the line: a stepped run of thin boxes along world down (with the lean it has an X part too)
-    dx, dy, dz = t.world_down()
-    x, y, z = 8.0, 29.5, 8.0
-    step = 1.25
-    for i in range(9):
-        nx, ny, nz = x + dx * step, y + dy * step, z + dz * step
-        t.box((min(x, nx) - 0.2, min(y, ny), min(z, nz) - 0.2), (max(x, nx) + 0.2, max(y, ny), max(z, nz) + 0.2),
-              solid("dye_linen.3"), name=f"line{i}")
-        x, y, z = nx, ny, nz
-    t.box((x - 0.75, y - 1.5, z - 0.75), (x + 0.75, y, z + 0.75),
-          rows((0, 1, "dye_linen.3"), default=solid("hp.2"), caps=lambda f, *a: "dye_linen.3" if f == "up" else "hp.1"),
-          name="float")
+    t.box((7, -4, 7), (9, 3, 9), cork, name="grip", rot=rot)
+    t.box((9, 0.5, 7.25), (10.25, 3, 8.75), bronze(2), name="reel", rot=rot)
+    t.box((7.25, 29.5, 7.25), (8.75, 30.25, 8.75), bronze(3), name="tip", rot=rot)
+    # tip position after the roll
+    a = math.radians(LEAN)
+    ty = 30.0 - O[1]
+    tip = (O[0] - ty * math.sin(a), O[1] + ty * math.cos(a), O[2])
+    dx, dy, dz = t.world_down()                      # lean 0: no X part
+    ang = math.degrees(math.atan2(-dz, -dy))
+    L = 17.0
+    lrot = ("x", round(ang, 3), tuple(round(v, 4) for v in tip))
+    t.box((tip[0] - 0.2, tip[1] - L, tip[2] - 0.2), (tip[0] + 0.2, tip[1], tip[2] + 0.2), solid("dye_linen.3"),
+          faces=("north", "south", "east", "west"), name="line", rot=lrot)
+
+    def flt(face, x, y, w, h):
+        if face == "up":
+            return "dye_linen.3"
+        if face == "down":
+            return "hp.1"
+        return "dye_linen.3" if y == 0 else "hp.2"
+    t.box((tip[0] - 0.7, tip[1] - L - 1.6, tip[2] - 0.7), (tip[0] + 0.7, tip[1] - L, tip[2] + 0.7), flt,
+          name="float", rot=lrot)
     return t
 
 
@@ -686,27 +746,48 @@ def waterskin():
 
 
 def flour_sack():
-    """gord (miller): a linen flour sack tied at the neck, flour dust and the mill's wheat-ear mark."""
-    t = Tool("flour_sack", "tied linen flour sack, wheat-ear mark", hold=(9, 9.75, 8), world=90)
-    t.box((8, 8, 7), (10, 10.5, 9), mat("dye_linen", 2), name="neck")
-    t.box((7.75, 8.5, 6.75), (10.25, 9.25, 9.25), mat("dye_ochre", 1), faces=("north", "south", "east", "west"),
-          name="tie")
+    """gord (miller): a plump linen flour sack carried by its tied neck - slumped wider at the bottom, two indigo mill
+    stripes round it, flour dust on the cloth and a white puff at the gathered mouth. critic2 g2/12: the gold
+    double-barred wheat mark on the flat front read as a religious or grave sign at 3 blocks; the sack now carries no
+    emblem, its shape, the stripes and the flour say what it is."""
+    t = Tool("flour_sack", "plump linen flour sack, indigo mill stripes, tied neck, flour dust", hold=(8, 10.2, 8),
+             world=90)
 
-    def sack(face, x, y, w, h):
+    def body(face, x, y, w, h):
         if face == "up":
             return "dye_linen.3"
         if face == "down":
             return "dye_linen.1"
-        if face == "north" and x == w // 2 and 1 <= y <= h - 2:
-            return "dye_ochre.2"                                     # wheat-ear stem
-        if face == "north" and abs(x - w // 2) == 1 and y in (2, 4):
-            return "dye_ochre.2"                                     # grains
-        if (x * 3 + y * 5) % 7 == 0:
-            return "dye_linen.3"                                     # flour dust
+        if y in (h - 3, h - 5):
+            return "dye_indigo.2" if y == h - 3 else "dye_indigo.1"   # mill stripes, all round
+        if y == h - 1:
+            return "dye_linen.1"
+        if (x * 5 + y * 3) % 7 == 0 or (x + 2 * y) % 9 == 0:
+            return "dye_linen.3"                                       # flour dust
         return "dye_linen.2"
-    t.box((5.5, 0, 5.5), (12.5, 8, 10.5), sack, name="sack")
-    t.box((6.5, 8, 6.5), (11.5, 8.75, 9.5), mat("dye_linen", 2), faces=("north", "south", "east", "west", "up"),
-          name="shoulder")
+    t.box((4, 0.5, 5), (12, 6.5, 11), body, name="bulge")
+    t.box((4.6, 0, 5.6), (11.4, 0.5, 10.4), mat("dye_linen", 1), faces=("north", "south", "east", "west", "down"),
+          name="foot")
+
+    def upper(face, x, y, w, h):
+        if face == "up":
+            return "dye_linen.3"
+        if y == 0:
+            return "dye_linen.3"
+        return "dye_linen.2" if (x + y) % 4 else "dye_linen.3"
+    t.box((4.6, 6.5, 5.6), (11.4, 8.5, 10.4), upper, name="upper")
+    t.box((5.8, 8.5, 6.6), (10.2, 9.2, 9.4), mat("dye_linen", 2, top=3), name="shoulder")
+
+    def gather(face, x, y, w, h):
+        if face in ("up", "down"):
+            return "dye_linen.2"
+        return "dye_linen.1" if x % 2 else "dye_linen.2"            # folds of the gathered cloth
+    t.box((7, 9.2, 7), (9, 10.6, 9), gather, name="neck")
+    t.box((6.7, 9.6, 6.7), (9.3, 10.2, 9.3), rows((0, 1, "dye_ochre.2"), default=solid("dye_ochre.1")),
+          faces=("north", "south", "east", "west", "up", "down"), name="tie")
+    t.box((6.5, 10.6, 7.2), (8, 11.6, 8.8), mat("dye_linen", 2, top=3), name="ear_r")
+    t.box((8.2, 10.6, 7.2), (9.6, 11.9, 8.8), mat("dye_linen", 2, top=3), name="ear_l")
+    t.box((7.6, 10.6, 7.6), (8.6, 11.3, 8.6), solid("dye_linen.3"), name="flour")
     return t
 
 
@@ -734,20 +815,32 @@ def wildflower_bunch():
 
 
 def winding_key():
-    """pippin (clockmaker): a big bronze winding key - butterfly bow facing front, square iron socket."""
-    t = Tool("winding_key", "bronze winding key, butterfly bow, iron socket", hold=(8, 0, 8), world=76)
-    t.box((7.25, -3, 7.25), (8.75, 7, 8.75), bronze(2), name="shaft")
-    t.box((6.75, -5, 6.75), (9.25, -3, 9.25), steel(1), name="socket")
+    """pippin (clockmaker): a big brass clock-winding key - a butterfly bow of two open loops facing front, a round
+    shaft with a collar and a square steel socket. critic2 g2/13: the pierced chequer of the old flat lobes read as a
+    perforated cracker on a stick; the loops are now open rings (the background shows through them), polished brass,
+    which is what makes a key read as a key at 3 and 8 blocks."""
+    t = Tool("winding_key", "brass winding key, butterfly bow of two open loops, collar, square steel socket",
+             hold=(8, 0.5, 8), world=82, lean=6)
+    Z0, Z1 = 7.3, 8.7
+    br = mat("gold", 3, top=4, bottom=2)
+    lit = mat("gold", 4, top=4, bottom=2)
+    for a, b in ((2.4, 7.4), (8.6, 13.6)):
+        y0, y1 = 8.0, 13.0
+        t.box((a + 1, y1 - 1, Z0), (b - 1, y1, Z1), lit, name=f"top{a}")
+        t.box((a + 1, y0, Z0), (b - 1, y0 + 1, Z1), br, name=f"bot{a}")
+        t.box((a, y0 + 1, Z0), (a + 1, y1 - 1, Z1), br if a > 8 else lit, name=f"side_a{a}")
+        t.box((b - 1, y0 + 1, Z0), (b, y1 - 1, Z1), lit if a > 8 else br, name=f"side_b{a}")
+    t.box((7, 8.6, 7.1), (9, 12.4, 8.9), mat("gold", 3, top=4, bottom=2), name="boss")
+    t.box((7.35, -3, 7.35), (8.65, 8.6, 8.65), rows((0, 1, "gold.4"), default=mat("gold", 3)), name="shaft")
+    t.box((6.9, 3, 6.9), (9.1, 4, 9.1), bronze(2), name="collar")
 
-    def lobe(face, x, y, w, h):
-        if face in ("north", "south"):
-            if 0 < x < w - 1 and 0 < y < h - 1 and (x + y) % 2 == 0:
-                return "bronze.1"                                    # pierced work
-            return "bronze.3"
-        return "bronze.2"
-    t.box((3.5, 6.5, 7.5), (7, 11, 8.5), lobe, name="lobe_in")
-    t.box((9, 6.5, 7.5), (12.5, 11, 8.5), lobe, name="lobe_out")
-    t.box((7, 7.5, 7.25), (9, 10, 8.75), bronze(3), name="boss")
+    def socket(face, x, y, w, h):
+        if face == "down":
+            return "ink.0" if 0 < x < w - 1 and 0 < y < h - 1 else "steel.1"
+        if face == "up":
+            return "steel.2"
+        return "steel.2" if y == 0 else "steel.1"
+    t.box((6.9, -5.6, 6.9), (9.1, -3, 9.1), socket, name="socket")
     return t
 
 

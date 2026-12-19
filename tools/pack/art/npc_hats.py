@@ -81,10 +81,12 @@ class Hat:
         self.atlas = Atlas(pal)
         self.elements = []
 
-    def box(self, frm, to, paint, faces=FACES, name=""):
+    def box(self, frm, to, paint, faces=FACES, name="", rot=None):
         """paint(face, x, y, w, h) -> palette ref or None (texel coords on that face, y = 0 at the top edge;
-        for up/down y = 0 at the north (front) edge)."""
+        for up/down y = 0 at the north (front) edge). ``rot`` = (axis, angle, origin): element rotation."""
         el = {"name": name, "from": list(frm), "to": list(to), "faces": {}}
+        if rot:
+            el["rotation"] = {"angle": rot[1], "axis": rot[0], "origin": list(rot[2])}
         for f in faces:
             w, h = face_size(frm, to, f)
             tw, th = max(1, int(round(w))), max(1, int(round(h)))
@@ -396,6 +398,108 @@ def scout_helm(pal, ident="scout_helm_tundra"):
     return h
 
 
+def souwester(pal, ident="souwester"):
+    """Ashen Mire ferryman's oilskin sou'wester (mor): a low rounded crown of waxed ochre cloth, a short front brim,
+    side brims and a long back brim that slopes down over the nape against the rain, leather chin ties. critic2
+    g2/19, g2/20: mor, lupo and bori wore the same square skin hood; this gives mor a broad hat outline with the
+    drooping back brim instead."""
+    h = Hat(ident, pal, "waxed ochre oilskin sou'wester, long sloping back brim, leather chin ties")
+
+    def wax(f, x, y, w, hh):
+        if f == "down":
+            return "dye_ochre.0"
+        if f == "up":
+            return "dye_ochre.3" if (x + 2 * y) % 5 else "dye_ochre.2"
+        if y == 0:
+            return "dye_ochre.3"
+        return "dye_ochre.1" if x % 4 == 1 else "dye_ochre.2"           # stitched panels
+    h.box((3.4, 10, 3.4), (12.6, 12.8, 12.6), wax, name="crown")
+    h.box((4.4, 12.8, 4.4), (11.6, 13.6, 11.6), wax, faces=("north", "south", "east", "west", "up"), name="dome")
+
+    def brim(f, x, y, w, hh):
+        if f == "down":
+            return "dye_ochre.0"
+        if f == "up":
+            return "dye_ochre.3" if x % 3 else "dye_ochre.2"
+        return "dye_ochre.1"
+    h.box((2.6, 9.7, 1.8), (13.4, 10.3, 3.4), brim, name="brim_front")
+    h.box((1.6, 9.4, 2.6), (3.4, 10.0, 12.6), brim, name="brim_r")
+    h.box((12.6, 9.4, 2.6), (14.4, 10.0, 12.6), brim, name="brim_l")
+    h.box((1.8, 9.2, 12.6), (14.2, 9.8, 17.6), brim, name="brim_back", rot=("x", 22.5, (8, 9.5, 12.6)))
+    tie = lambda f, x, y, w, hh: "leather.1" if f != "up" else "leather.2"
+    h.box((3.15, 5, 6.2), (3.45, 9.4, 6.8), tie, faces=("north", "south", "west", "down"), name="tie_r")
+    h.box((12.55, 5, 6.2), (12.85, 9.4, 6.8), tie, faces=("north", "south", "east", "down"), name="tie_l")
+    return h
+
+
+def peaked_hood(pal, ident="peaked_hood"):
+    """Belfry smuggler's hood (lupo): weathered brown leather, the rolled front edge pulled low to the brows (the eyes
+    stay clear), side panels behind the cheeks, a peak that folds back into a short drooping tail, a shoulder
+    gorget open at the throat, ochre lining. Distinct from mor's sou'wester and bori's herb-tucked hood."""
+    h = Hat(ident, pal, "brown leather hood, low rolled brow, drooping peak, shoulder gorget")
+
+    def hide(f, x, y, w, hh):
+        if f == "down":
+            return "dye_ochre.1"                                            # lining
+        if f == "up":
+            return "leather.2" if (x * 3 + y) % 5 else "leather.3"
+        if y == 0:
+            return "leather.2"
+        if f in ("east", "west") and x == w // 2:
+            return "leather.0"                                              # side seam
+        return "leather.2" if f == "north" and y == 1 else "leather.1"
+    h.box((3.1, 9.6, 3.1), (12.9, 12.8, 12.9), hide, name="crown")
+    h.box((3.8, 12.8, 3.8), (12.2, 13.5, 12.2), hide, faces=("north", "south", "east", "west", "up"), name="crown_top")
+    h.box((3.1, 9.0, 2.6), (12.9, 10.0, 3.6), hide, name="brow_roll")
+    h.box((3.1, 4.5, 4.6), (3.6, 9.6, 12.9), hide, faces=("west", "north", "south", "down"), name="side_r")
+    h.box((12.4, 4.5, 4.6), (12.9, 9.6, 12.9), hide, faces=("east", "north", "south", "down"), name="side_l")
+    h.box((3.6, 4.5, 12.4), (12.4, 9.6, 12.9), hide, faces=("south", "down"), name="nape")
+    h.box((5.5, 13.5, 6.5), (10.5, 14.4, 12.2), hide, faces=("north", "east", "west", "up", "south"), name="peak")
+    h.box((6.6, 12.4, 12.9), (9.4, 14.4, 16.0), hide, name="tail", rot=("x", 22.5, (8, 14.4, 12.9)))
+    h.box((2.6, 3.4, 4.2), (13.4, 4.6, 13.4), hide, faces=("east", "west", "south", "up", "down"), name="gorget")
+    h.box((2.6, 3.4, 2.8), (5.2, 4.6, 4.2), hide, faces=("north", "west", "up", "down"), name="gorget_r")
+    h.box((10.8, 3.4, 2.8), (13.4, 4.6, 4.2), hide, faces=("north", "east", "up", "down"), name="gorget_l")
+    return h
+
+
+def herb_band(pal, ident="herb_band"):
+    """Mire herbalist's cord band (bori), worn over her ash hood: twine round the brow with sprigs tucked in at the
+    right temple - yarrow (white flower heads), mint leaves, a dry grass stalk - fanning up and out, and one leafy
+    sprig at the back. The herbs give her head its own outline (critic2: three hoods from one template)."""
+    h = Hat(ident, pal, "twine band over the hood, sprigs of yarrow, mint and dry grass tucked at the temple")
+    twine = lambda f, x, y, w, hh: "dye_ochre.3" if (x + y) % 2 else "dye_ochre.2"
+    h.box((3.3, 10.1, 3.3), (12.7, 10.8, 12.7), twine, faces=("north", "south", "east", "west"), name="band")
+    stem = lambda f, x, y, w, hh: "dye_moss.1" if f != "up" else "dye_moss.2"
+
+    def leaf(f, x, y, w, hh):
+        if f == "up":
+            return "dye_moss.3"
+        if f == "down":
+            return "dye_moss.0"
+        return "dye_moss.2" if (x + y) % 3 else "dye_moss.3"
+
+    def yarrow(f, x, y, w, hh):
+        if f == "down":
+            return "dye_linen.1"
+        return "dye_linen.3" if (x + y) % 3 else "gold.4"
+    r1 = ("z", -22.5, (11.6, 10.4, 5.2))
+    h.box((11.3, 10.4, 4.9), (11.9, 14.6, 5.5), stem, name="yarrow_stem", rot=r1)
+    h.box((10.6, 14.4, 4.3), (12.6, 15.6, 6.1), yarrow, name="yarrow_head", rot=r1)
+    r2 = ("z", -45, (12.2, 10.4, 7.0))
+    h.box((11.9, 10.4, 6.7), (12.5, 14.2, 7.3), stem, name="mint_stem", rot=r2)
+    h.box((11.2, 11.8, 6.2), (13.2, 13.0, 7.8), leaf, name="mint_leaf_a", rot=r2)
+    h.box((11.5, 13.2, 6.4), (12.9, 14.6, 7.6), leaf, name="mint_leaf_b", rot=r2)
+    r3 = ("z", -11.25, (10.6, 10.4, 4.2))
+    grass = lambda f, x, y, w, hh: "hair_blond.2" if f != "up" else "hair_blond.3"
+    h.box((10.35, 10.4, 3.95), (10.85, 15.8, 4.45), grass, name="grass", rot=r3)
+    h.box((10.1, 15.2, 3.7), (11.1, 17.0, 4.7), lambda f, x, y, w, hh: "hair_blond.3" if y % 2 else "hair_blond.1",
+          name="grass_seed", rot=r3)
+    r4 = ("x", 22.5, (6.3, 10.4, 12.8))
+    h.box((6.0, 10.4, 12.5), (6.6, 13.6, 13.1), stem, name="back_stem", rot=r4)
+    h.box((5.3, 12.2, 12.0), (7.3, 13.6, 13.6), leaf, name="back_leaf", rot=r4)
+    return h
+
+
 def all_hats(pal):
     return [
         straw_hat(pal, "straw_hat", band="dye_moss", frayed=True),     # popo
@@ -410,6 +514,9 @@ def all_hats(pal):
         head_wrap(pal, "head_wrap_indigo", "dye_indigo", ("gold", 4)),  # selma
         drover_hood(pal),                                               # tobi
         scout_helm(pal),                                                # isu
+        souwester(pal),                                                 # mor
+        peaked_hood(pal),                                               # lupo
+        herb_band(pal),                                                 # bori
     ]
 
 

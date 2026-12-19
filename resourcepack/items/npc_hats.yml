@@ -49,3 +49,15 @@ items:
     type: model
     model: npc/scout_helm_tundra
     textures: {"0": {png: item/npc/scout_helm_tundra.png}}
+  npc/souwester:            # waxed ochre oilskin sou'wester, long sloping back brim, leather chin ties
+    type: model
+    model: npc/souwester
+    textures: {"0": {png: item/npc/souwester.png}}
+  npc/peaked_hood:            # brown leather hood, low rolled brow, drooping peak, shoulder gorget
+    type: model
+    model: npc/peaked_hood
+    textures: {"0": {png: item/npc/peaked_hood.png}}
+  npc/herb_band:            # twine band over the hood, sprigs of yarrow, mint and dry grass tucked at the temple
+    type: model
+    model: npc/herb_band
+    textures: {"0": {png: item/npc/herb_band.png}}

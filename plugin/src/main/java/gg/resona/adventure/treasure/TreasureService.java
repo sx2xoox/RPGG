@@ -58,9 +58,11 @@ import java.util.concurrent.ThreadLocalRandom;
  * {@code dig-radius} digs (a short hold-still). Each map can be dug once server-wide: its id goes into
  * {@code adventure_map_claims} before the chest appears, so copies of a duplicated map are worthless.
  * <p>The claim row stays {@code paid = 0} until the loot is in the digger's hands. A dig cut short (the digger logs out,
- * switches character, the server stops or crashes while the guardians or the chest are up) leaves the row unpaid and
- * the next load of that character pays it into the inventory (mail on overflow). The digger's own map coming back
- * after a rollback is recognised by the character id and is never treated as a copy.
+ * switches character, the server stops or crashes) leaves the row unpaid. With the chest already up ({@code stage = 1})
+ * the next load of that character pays it into the inventory (mail on overflow). With the guardians still standing
+ * ({@code stage = 0}) the next load hands the map back instead ({@code stage = -1}), so relogging never skips the
+ * guardians; digging it again resumes the same claim. The digger's own map coming back after a rollback is recognised
+ * by the character id and is never treated as a copy.
  */
 public final class TreasureService {
 
@@ -75,9 +77,12 @@ public final class TreasureService {
             ALTER TABLE adventure_map_claims ADD COLUMN character_id BIGINT NOT NULL DEFAULT 0;
             ALTER TABLE adventure_map_claims ADD COLUMN paid INTEGER NOT NULL DEFAULT 1;
             ALTER TABLE adventure_map_claims ADD COLUMN level INTEGER NOT NULL DEFAULT 0
+            """, """
+            ALTER TABLE adventure_map_claims ADD COLUMN stage INTEGER NOT NULL DEFAULT 1;
+            ALTER TABLE adventure_map_claims ADD COLUMN data VARCHAR(255) NOT NULL DEFAULT ''
             """);
     /** Claim outcomes. */
-    private static final int NEW = 0, TAKEN = 1, SPENT = 2, PENDING = 3;
+    private static final int NEW = 0, TAKEN = 1, SPENT = 2, PENDING = 3, RESUME = 4;
     private static final Particle.DustOptions GOLD = new Particle.DustOptions(Color.fromRGB(0xE8C15A), 1.1f);
 
     private final Adv adv;
@@ -175,7 +180,7 @@ public final class TreasureService {
             if (pick < fixed) {
                 TreasureMapDef.DigSite s = def.sites().get(pick);
                 site = s.id();
-                at = sites.resolve(s.ref(), "map." + def.id() + "." + s.id());
+                at = settle("map." + def.id() + "." + s.id(), sites.resolve(s.ref(), "map." + def.id() + "." + s.id()));
             } else {
                 site = "random";
                 at = spots.take(def.zone());
@@ -183,7 +188,7 @@ public final class TreasureService {
                     // no checked random spot yet for this zone: use an authored site instead of an unchecked one
                     TreasureMapDef.DigSite s = def.sites().get(rng.nextInt(fixed));
                     site = s.id();
-                    at = sites.resolve(s.ref(), "map." + def.id() + "." + s.id());
+                    at = settle("map." + def.id() + "." + s.id(), sites.resolve(s.ref(), "map." + def.id() + "." + s.id()));
                 }
             }
             if (at == null) continue;
@@ -194,6 +199,83 @@ public final class TreasureService {
             return stack;
         }
         return null;
+    }
+
+    // ------------------------------------------------------------------ authored dig sites against the built world
+
+    /** Per fixed site: the offset to flat dry ground found by {@link #judge} (0,0 when the authored spot is fine). */
+    private final Map<String, double[]> settled = new HashMap<>();
+    private final Map<String, String> siteReport = new java.util.LinkedHashMap<>();
+
+    /** The authored spot moved onto flat dry ground when it was checked (its chunk loaded), else as authored. */
+    private @Nullable Location settle(String key, @Nullable Location at) {
+        if (at == null) return null;
+        double[] off = settled.get(key);
+        if (off != null) return at.clone().add(off[0], 0, off[1]);
+        if (!at.getWorld().isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4)) return at;
+        return judge(key, at);
+    }
+
+    private Location judge(String key, Location at) {
+        if (sites.marker(key) != null) {
+            settled.put(key, new double[2]);
+            siteReport.put(key, "marker");
+            return at;
+        }
+        if (Spots.dry(at.getWorld(), at.getX(), at.getZ()) != null) {
+            settled.put(key, new double[2]);
+            siteReport.put(key, "ok");
+            return at;
+        }
+        Location n = Spots.nudge(at, 8);
+        if (n != null) {
+            double dx = Math.floor(n.getX()) - Math.floor(at.getX()), dz = Math.floor(n.getZ()) - Math.floor(at.getZ());
+            settled.put(key, new double[]{dx, dz});
+            siteReport.put(key, "moved " + (int) dx + "," + (int) dz);
+            adv.plugin.getLogger().warning("Adventure: dig site " + key + " was on water, a slope or a build; moved by "
+                    + (int) dx + "," + (int) dz);
+            return at.clone().add(dx, 0, dz);
+        }
+        settled.put(key, new double[2]);
+        siteReport.put(key, "unfit");
+        adv.plugin.getLogger().warning("Adventure: dig site " + key + " has no flat dry ground within 8 blocks");
+        return at;
+    }
+
+    /**
+     * Checks every authored dig site against the built world (async chunk loads, judged on the main thread) and
+     * reports to {@code to} when given. Runs once after enable; {@code /rpgadv sites} runs it again.
+     */
+    public void checkSites(@Nullable org.bukkit.command.CommandSender to) {
+        for (TreasureMapDef def : adv.maps.all()) {
+            for (TreasureMapDef.DigSite site : def.sites()) {
+                String key = "map." + def.id() + "." + site.id();
+                Location at = sites.resolve(site.ref(), key);
+                if (at == null) {
+                    siteReport.put(key, "unresolved");
+                    if (to != null) to.sendMessage(Text.mm("<c:warning>" + key + " unresolved"));
+                    continue;
+                }
+                World w = at.getWorld();
+                List<java.util.concurrent.CompletableFuture<?>> loads = new ArrayList<>();
+                for (int cx = (at.getBlockX() - 12) >> 4; cx <= (at.getBlockX() + 12) >> 4; cx++) {
+                    for (int cz = (at.getBlockZ() - 12) >> 4; cz <= (at.getBlockZ() + 12) >> 4; cz++) {
+                        loads.add(w.getChunkAtAsync(cx, cz, false));
+                    }
+                }
+                java.util.concurrent.CompletableFuture.allOf(loads.toArray(java.util.concurrent.CompletableFuture[]::new))
+                        .whenComplete((v, err) -> Bukkit.getScheduler().runTask(adv.plugin, () -> {
+                            settled.remove(key);
+                            judge(key, at);
+                            if (to != null) to.sendMessage(Text.mm("<c:muted>" + key + " " + siteReport.get(key)));
+                        }));
+            }
+        }
+    }
+
+    /** Admin: dig site check results since enable. */
+    public Map<String, String> siteReport() {
+        return siteReport;
     }
 
     /** Gives a fitting map of {@code zone} (event reward, drop, fishing, chain). */
@@ -253,14 +335,24 @@ public final class TreasureService {
 
     // ------------------------------------------------------------------ reading
 
-    /** The clue for a map: the hand-written hint, or "from <landmark>, <direction>, about N steps". */
+    /**
+     * The clue for a map: "from <landmark>, <direction>, about N steps", worked out from where the spot really is,
+     * then the site's story line when it has one (hand-written lines carry no terrain claims, §3.2).
+     */
     public Component hint(MapData d) {
+        Component where = bearing(d);
         TreasureMapDef def = adv.maps.find(d.map()).orElse(null);
         if (def != null) {
             for (TreasureMapDef.DigSite s : def.sites()) {
-                if (s.id().equals(d.site()) && s.hint() != null) return Text.mm(s.hint());
+                if (s.id().equals(d.site()) && s.hint() != null) {
+                    return where.append(Component.newline()).append(Messages.get("adventure.treasure.hint.story", Text.ph("line", Text.mm(s.hint()))));
+                }
             }
         }
+        return where;
+    }
+
+    private Component bearing(MapData d) {
         PoiDef best = null;
         double bestD = Double.MAX_VALUE;
         for (PoiDef p : adv.zones().pois()) {
@@ -330,24 +422,35 @@ public final class TreasureService {
         long character = ses.character().id();
         Location ground = digSpot(p, d);
         int level = Math.max(adv.levelAt(ground), def.levelMin());
+        boolean digging = live("tre:" + d.uid());
         adv.plugin.database().transaction(c -> {
-            try (PreparedStatement q = c.prepareStatement("SELECT character_id, paid FROM adventure_map_claims WHERE uid = ?")) {
+            try (PreparedStatement q = c.prepareStatement("SELECT character_id, paid, stage FROM adventure_map_claims WHERE uid = ?")) {
                 q.setString(1, d.uid());
                 try (ResultSet rs = q.executeQuery()) {
                     if (rs.next()) {
                         if (rs.getLong(1) != character) return TAKEN;
-                        return rs.getInt(2) != 0 ? SPENT : PENDING;
+                        if (rs.getInt(2) != 0) return SPENT;
+                        // guardians were never beaten (logout, crash): the same digger digs the same claim again
+                        if (rs.getInt(3) <= 0 && !digging) {
+                            try (PreparedStatement up = c.prepareStatement("UPDATE adventure_map_claims SET stage = 0 WHERE uid = ?")) {
+                                up.setString(1, d.uid());
+                                up.executeUpdate();
+                            }
+                            return RESUME;
+                        }
+                        return PENDING;
                     }
                 }
             }
-            try (PreparedStatement ins = c.prepareStatement(
-                    "INSERT INTO adventure_map_claims (uid, map, player, claimed_at, character_id, paid, level) VALUES (?, ?, ?, ?, ?, 0, ?)")) {
+            try (PreparedStatement ins = c.prepareStatement("INSERT INTO adventure_map_claims (uid, map, player, claimed_at, "
+                    + "character_id, paid, level, stage, data) VALUES (?, ?, ?, ?, ?, 0, ?, 0, ?)")) {
                 ins.setString(1, d.uid());
                 ins.setString(2, d.map());
                 ins.setString(3, who.toString());
                 ins.setLong(4, System.currentTimeMillis());
                 ins.setLong(5, character);
                 ins.setInt(6, level);
+                ins.setString(7, d.encode());
                 ins.executeUpdate();
             }
             return NEW;
@@ -360,13 +463,13 @@ public final class TreasureService {
                 return;
             }
             int r = res == null ? TAKEN : res;
-            if (r == NEW && (pl == null || !sameCharacter(pl, character) || !removeMap(pl, d.uid()))) {
+            if ((r == NEW || r == RESUME) && (pl == null || !sameCharacter(pl, character) || !removeMap(pl, d.uid()))) {
                 // gone mid-claim, or the map left the inventory: the claim waits unpaid for the next load
                 return;
             }
             if (pl == null) return;
             switch (r) {
-                case NEW -> unearth(pl, def, d, character, ground, level);
+                case NEW, RESUME -> unearth(pl, def, d, character, ground, level);
                 case SPENT -> {
                     // the digger's own map came back (a rollback): its chest was already paid out
                     removeMap(pl, d.uid());
@@ -442,6 +545,7 @@ public final class TreasureService {
         Displays.animate(dig.chest, new org.joml.Vector3f(), at.getYaw(), 0.95f, 1);
         dig.hitbox = Displays.hitbox(at, 0.95f, 0.9f, dig.tag);
         dig.openUntil = System.currentTimeMillis() + 120_000;
+        setStage(dig.uid, 1);
         at.getWorld().spawnParticle(Particle.DUST, at.clone().add(0, 0.8, 0), 40, 0.4, 0.4, 0.4, 0, GOLD);
         at.getWorld().playSound(Sound.sound(org.bukkit.Sound.BLOCK_CHEST_LOCKED, Sound.Source.BLOCK, 1f, 0.7f),
                 at.getX(), at.getY(), at.getZ());
@@ -595,6 +699,16 @@ public final class TreasureService {
         if (marked.remove(s.uuid())) adv.hud().removeMarker(s.player(), "adv:map");
     }
 
+    private void setStage(String uid, int stage) {
+        adv.plugin.database().async(c -> {
+            try (PreparedStatement up = c.prepareStatement("UPDATE adventure_map_claims SET stage = ? WHERE uid = ?")) {
+                up.setInt(1, stage);
+                up.setString(2, uid);
+                return up.executeUpdate();
+            }
+        });
+    }
+
     private void markPaid(String uid) {
         adv.plugin.database().async(c -> {
             try (PreparedStatement up = c.prepareStatement("UPDATE adventure_map_claims SET paid = 1 WHERE uid = ?")) {
@@ -607,13 +721,13 @@ public final class TreasureService {
         });
     }
 
-    private record Unpaid(String uid, String map, int level) {
+    private record Unpaid(String uid, String map, int level, int stage, String data) {
     }
 
     /**
-     * A character loads: chests it dug and never opened (logout, shutdown or crash with guardians or a chest up)
-     * are paid into the inventory now, overflow to mail. Each row flips to paid in the same transaction that reads
-     * it, so two loads can never pay twice.
+     * A character loads: chests it dug up and never opened (logout, shutdown or crash with the chest up) are paid into
+     * the inventory now, overflow to mail. Each row flips to paid in the same transaction that reads it, so two loads
+     * can never pay twice. Digs whose guardians were still standing give the map back once ({@code stage -1}).
      */
     public void onLoad(PlayerSession s) {
         if (!s.hasCharacter()) return;
@@ -622,15 +736,19 @@ public final class TreasureService {
         adv.plugin.database().transaction(c -> {
             List<Unpaid> out = new ArrayList<>();
             try (PreparedStatement q = c.prepareStatement(
-                    "SELECT uid, map, level FROM adventure_map_claims WHERE character_id = ? AND paid = 0")) {
+                    "SELECT uid, map, level, stage, data FROM adventure_map_claims WHERE character_id = ? AND paid = 0")) {
                 q.setLong(1, character);
                 try (ResultSet rs = q.executeQuery()) {
-                    while (rs.next()) out.add(new Unpaid(rs.getString(1), rs.getString(2), rs.getInt(3)));
+                    while (rs.next()) out.add(new Unpaid(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5)));
                 }
             }
             List<Unpaid> mine = new ArrayList<>();
             for (Unpaid u : out) {
-                try (PreparedStatement up = c.prepareStatement("UPDATE adventure_map_claims SET paid = 1 WHERE uid = ? AND paid = 0")) {
+                boolean chestUp = u.stage() > 0 || u.data() == null || u.data().isEmpty();
+                if (!chestUp && u.stage() < 0) continue; // the map is already back in the bag
+                try (PreparedStatement up = c.prepareStatement(chestUp
+                        ? "UPDATE adventure_map_claims SET paid = 1 WHERE uid = ? AND paid = 0"
+                        : "UPDATE adventure_map_claims SET stage = -1 WHERE uid = ? AND paid = 0 AND stage = 0")) {
                     up.setString(1, u.uid());
                     if (up.executeUpdate() == 1) mine.add(u);
                 }
@@ -647,14 +765,32 @@ public final class TreasureService {
                 unpay(list); // left again before the lookup came back: try at the next load
                 return;
             }
-            for (Unpaid u : list) payLate(p, u);
+            for (Unpaid u : list) {
+                if (u.stage() > 0 || u.data() == null || u.data().isEmpty()) payLate(p, u);
+                else mapBack(p, u);
+            }
         }));
+    }
+
+    /** The guardians were never beaten: the map comes back so the dig can be resumed. */
+    private void mapBack(Player p, Unpaid u) {
+        TreasureMapDef def = adv.maps.find(u.map()).orElse(null);
+        MapData data = MapData.decode(u.data());
+        if (def == null || data == null) return;
+        ItemStack stack = adv.items().create(def.item(), 1);
+        if (stack == null || stack.isEmpty()) return;
+        stack.editMeta(m -> m.getPersistentDataContainer().set(KEY, PersistentDataType.STRING, data.encode()));
+        adv.items().give(p, stack);
+        Messages.send(p, "adventure.treasure.map_back");
     }
 
     private void unpay(List<Unpaid> list) {
         adv.plugin.database().async(c -> {
             for (Unpaid u : list) {
-                try (PreparedStatement up = c.prepareStatement("UPDATE adventure_map_claims SET paid = 0 WHERE uid = ?")) {
+                boolean chestUp = u.stage() > 0 || u.data() == null || u.data().isEmpty();
+                try (PreparedStatement up = c.prepareStatement(chestUp
+                        ? "UPDATE adventure_map_claims SET paid = 0 WHERE uid = ?"
+                        : "UPDATE adventure_map_claims SET stage = 0 WHERE uid = ?")) {
                     up.setString(1, u.uid());
                     up.executeUpdate();
                 }

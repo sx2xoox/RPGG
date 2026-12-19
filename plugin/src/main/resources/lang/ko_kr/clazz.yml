@@ -408,7 +408,7 @@ clazz:
       choose_hint: "<c:success>클릭 · 전직 선택</c:success>"
       need_level: "<c:warning>Lv.<level>에 전직 개방</c:warning>"
       current: "<c:muted>현재 전직 ·</c:muted> <c:text><spec></c:text>"
-      change_hint: "<c:dim>전직 변경은 직업 교관에게서</c:dim>"
+      change_hint: "<c:dim>전직은 직업 교관에게서 바꿀 수 있음</c:dim>"
       passive_on: "<spec> <c:gold>· <passive></c:gold>"
       passive_off: "<c:muted><spec> · <passive></c:muted>"
       role: "<c:muted><role></c:muted>"

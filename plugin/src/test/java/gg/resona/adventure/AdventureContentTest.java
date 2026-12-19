@@ -189,6 +189,68 @@ class AdventureContentTest {
     }
 
     @Test
+    void zonesPlayDifferentlyThroughTwists() {
+        Set<String> kinds = new HashSet<>();
+        Map<String, Set<String>> byZone = new HashMap<>();
+        for (WorldEventDef e : c.events.values()) {
+            if (e.type() == EventType.WANDERING_MERCHANT) {
+                assertEquals(null, e.twist(), e.id() + ": merchants carry no twist");
+                continue;
+            }
+            if (e.twist() == null) continue;
+            kinds.add(e.twist().type().id() + "." + e.twist().kind());
+            for (String z : e.zones()) byZone.computeIfAbsent(z, k -> new HashSet<>()).add(e.twist().type().id() + "." + e.twist().kind());
+        }
+        assertTrue(kinds.size() >= 8, "twist kinds " + kinds);
+        for (String z : ZONES) assertTrue(byZone.containsKey(z), z + " has no twist");
+        assertTrue(!byZone.get("glass_dunes").equals(byZone.get("hushed_tundra")));
+    }
+
+    @Test
+    void dailyPuzzleVariantsStaySolvable() {
+        for (PuzzleDef p : c.puzzles.values()) {
+            for (long day = 20_000; day < 20_060; day++) {
+                long seed = gg.resona.adventure.logic.PuzzleDaily.seed(p.id(), day);
+                switch (p.type()) {
+                    case BELL_SEQUENCE -> {
+                        List<Integer> m = gg.resona.adventure.logic.PuzzleDaily.melody(p.solution(), seed);
+                        assertEquals(p.solution().getFirst(), m.getFirst());
+                        assertEquals(p.solution().getLast(), m.getLast());
+                    }
+                    case PRESSURE_PLATES -> {
+                        int[] perm = gg.resona.adventure.logic.PuzzleDaily.plateRunes(p.elements("plate").size(), seed);
+                        List<Integer> walk = gg.resona.adventure.logic.PuzzleDaily.plateSolution(p.solution(), perm);
+                        for (int i = 0; i < walk.size(); i++) {
+                            assertEquals(p.elements("plate").get(p.solution().get(i)).value(),
+                                    p.elements("plate").get(perm[walk.get(i)]).value(), p.id() + " day " + day);
+                        }
+                        assertTrue(p.clue(gg.resona.adventure.logic.PuzzleDaily.riddle(p.riddles().size(), seed)).size() >= 1);
+                    }
+                    case LIGHT_BEAM -> {
+                        PuzzleDef.Element em = p.elements("emitter").getFirst();
+                        BeamGrid.Cell e = AdventureValidator.cell(em), t = AdventureValidator.cell(p.elements("target").getFirst());
+                        List<BeamGrid.Cell> cells = new ArrayList<>();
+                        Map<BeamGrid.Cell, Integer> authored = new HashMap<>();
+                        for (PuzzleDef.Element m : p.elements("mirror")) {
+                            cells.add(AdventureValidator.cell(m));
+                            authored.put(AdventureValidator.cell(m), m.value() & 1);
+                        }
+                        Set<BeamGrid.Cell> blockers = new HashSet<>();
+                        for (PuzzleDef.Element b : p.elements("blocker")) blockers.add(AdventureValidator.cell(b));
+                        BeamGrid.Cell extra = gg.resona.adventure.logic.PuzzleDaily.beamBlocker(e, em.value() & 3, cells, t, blockers, seed);
+                        if (extra != null) blockers.add(extra);
+                        assertTrue(BeamGrid.solvable(e, em.value() & 3, cells, t, blockers, 64), p.id() + " day " + day);
+                        Map<BeamGrid.Cell, Integer> start = gg.resona.adventure.logic.PuzzleDaily.beamStart(e, em.value() & 3, cells, authored, t, blockers, seed);
+                        assertFalse(BeamGrid.trace(e, em.value() & 3, start, t, blockers, 64).hit(), p.id() + " starts solved on day " + day);
+                    }
+                }
+            }
+        }
+        assertTrue(c.puzzles.values().stream().filter(p -> p.type() == PuzzleType.PRESSURE_PLATES).allMatch(p -> !p.riddles().isEmpty()),
+                "every plate puzzle has an alternative riddle");
+    }
+
+    @Test
     void treasureMapsHaveEnoughSitesAndSaneLevels() {
         for (TreasureMapDef m : c.maps.values()) {
             assertTrue(m.sites().size() + m.randomSites() >= 3, m.id());

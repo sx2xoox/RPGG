@@ -2,8 +2,7 @@
 # diversity_world.md §4.4). Same picture as the floor plate adventure/rune_plate_1; cyan on an ink.1 outline.
 keys:
   o: ink.1
-  c: cyan.5
-  C: cyan.6
+  C: cyan.5
 pixels: |
   .oooooo.
   ooCooCoo

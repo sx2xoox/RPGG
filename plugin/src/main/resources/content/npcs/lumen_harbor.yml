@@ -9,7 +9,7 @@ garon:
   role: 무기상
   icon: merchant
   zone: lumen_harbor
-  location: {anchor: vendor_weapons}
+  location: {anchor: vendor_weapons, offset: [0, 0, 0.9]}   # in the counter gap, apron in view (critic2 #9)
   skin: {model: wide, fallback: kai}
   equipment:
     main_hand: {model: npc/sheathed_sword}
@@ -29,7 +29,7 @@ emi:
   role: 방어구상
   icon: merchant
   zone: lumen_harbor
-  location: {anchor: vendor_armor}
+  location: {anchor: vendor_armor, offset: [0, 0, 0.9]}   # in the counter gap, apron in view (critic2 #9)
   skin: {model: slim, fallback: alex}
   equipment:
     main_hand: {model: npc/armor_helm}
@@ -49,7 +49,7 @@ pio:
   role: 물약상
   icon: merchant
   zone: lumen_harbor
-  location: {anchor: vendor_potions}
+  location: {anchor: vendor_potions, offset: [0, 0, 0.9]}   # in the counter gap, apron in view (critic2 #9)
   skin: {model: wide, fallback: efe}
   equipment:
     main_hand: {model: npc/potion_flask}
@@ -70,7 +70,7 @@ ben:
   role: 잡화상
   icon: merchant
   zone: lumen_harbor
-  location: {anchor: vendor_general}
+  location: {anchor: vendor_general, offset: [0, 0, -0.9]}   # in the counter gap, apron in view (critic2 #9)
   skin: {model: wide, fallback: steve}
   equipment:
     main_hand: {model: npc/brass_compass}
@@ -89,7 +89,7 @@ rahim:
   role: 거래소 관리인
   icon: market
   zone: lumen_harbor
-  location: {anchor: vendor_market}
+  location: {anchor: vendor_market, offset: [0, 0, -0.9]}   # in the counter gap, apron in view (critic2 #9)
   skin: {model: wide, fallback: noor}
   equipment:
     main_hand: {model: npc/ledger_market}
@@ -108,7 +108,7 @@ masa:
   role: 식료품상
   icon: merchant
   zone: lumen_harbor
-  location: {anchor: vendor_provisions}
+  location: {anchor: vendor_provisions, offset: [0, 0, -0.9]}   # in the counter gap, apron in view (critic2 #9)
   skin: {model: slim, fallback: makena}
   equipment:
     main_hand: {model: npc/bread_basket}
@@ -213,8 +213,6 @@ ivan:
   skin: {model: wide, fallback: kai}
   equipment:
     main_hand: {item: sword_shield_fields}
-    legs: {item: light_legs_fields}
-    feet: {item: light_boots_fields}
   gestures: {swing: [60, 140]}
   dialogue: ivan
   voice:

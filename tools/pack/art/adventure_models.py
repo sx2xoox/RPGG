@@ -662,7 +662,7 @@ def rune_plate(n):
             g = canvas_wh(w, h)
             for y in range(h):
                 for x in range(w):
-                    g[y][x] = "ash.1" if 0 < x < w - 1 and 0 < y < h - 1 else "ash.2"
+                    g[y][x] = "ash.0" if 0 < x < w - 1 and 0 < y < h - 1 else "ash.1"
             return g
         m.add((1.5, G + 1.12, 1.5), (14.5, G + 1.12, 14.5), None, faces={"up": recess}, shade=False, name="recess")
 
@@ -674,7 +674,7 @@ def rune_plate(n):
                         continue
                     edge = any(not (0 <= y + dy < h and 0 <= x + dx < w) or pic[y + dy][x + dx] != "#"
                                for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)))
-                    g[y][x] = "cyan.5" if edge else "cyan.6"
+                    g[y][x] = "cyan.4" if edge else "cyan.5"
             return g
         m.add((2, G + 1.16, 2), (14, G + 1.16, 14), None, faces={"up": pic_face}, emission=15, shade=False, name="rune")
 
