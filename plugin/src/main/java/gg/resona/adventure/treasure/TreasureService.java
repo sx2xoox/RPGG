@@ -257,18 +257,32 @@ public final class TreasureService {
                     continue;
                 }
                 World w = at.getWorld();
+                // A plugin ticket per chunk keeps the area loaded until it is judged: an async load alone can be
+                // unloaded again before the main-thread check runs (every site then read as "unfit").
+                List<long[]> held = new ArrayList<>();
                 List<java.util.concurrent.CompletableFuture<?>> loads = new ArrayList<>();
                 for (int cx = (at.getBlockX() - 12) >> 4; cx <= (at.getBlockX() + 12) >> 4; cx++) {
                     for (int cz = (at.getBlockZ() - 12) >> 4; cz <= (at.getBlockZ() + 12) >> 4; cz++) {
-                        loads.add(w.getChunkAtAsync(cx, cz, false));
+                        w.addPluginChunkTicket(cx, cz, adv.plugin);
+                        held.add(new long[]{cx, cz});
+                        loads.add(w.getChunkAtAsync(cx, cz));
                     }
                 }
                 java.util.concurrent.CompletableFuture.allOf(loads.toArray(java.util.concurrent.CompletableFuture[]::new))
-                        .whenComplete((v, err) -> Bukkit.getScheduler().runTask(adv.plugin, () -> {
-                            settled.remove(key);
-                            judge(key, at);
-                            if (to != null) to.sendMessage(Text.mm("<c:muted>" + key + " " + siteReport.get(key)));
-                        }));
+                        .whenComplete((v, err) -> {
+                            Runnable check = () -> {
+                                try {
+                                    settled.remove(key);
+                                    if (err != null) siteReport.put(key, "not loaded");
+                                    else judge(key, at);
+                                    if (to != null) to.sendMessage(Text.mm("<c:muted>" + key + " " + siteReport.get(key)));
+                                } finally {
+                                    for (long[] c : held) w.removePluginChunkTicket((int) c[0], (int) c[1], adv.plugin);
+                                }
+                            };
+                            if (Bukkit.isPrimaryThread()) check.run();
+                            else Bukkit.getScheduler().runTask(adv.plugin, check);
+                        });
             }
         }
     }

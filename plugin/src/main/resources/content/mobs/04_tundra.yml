@@ -162,6 +162,7 @@ hushed_captain:
     chest: {material: iron_chestplate, asset: mob_hushed_captain}
     legs: {material: iron_leggings, asset: mob_hushed_captain}
     feet: {material: iron_boots, asset: mob_hushed_captain}
+  body: {hide_base: false, plate_lift: 0.35}   # the frozen plume crest rises over the hitbox: lift the plate only
   weakness: holy
   loot: zone_tundra_elite
   gold: [30, 50]
@@ -188,6 +189,7 @@ pack_alpha:
     hide_base: false
     parts:
       - {model: mob_body/pack_alpha_collar, at: [0.0, 0.66, 0.34], scale: 1.0}
+      - {model: mob_body/pack_alpha_ears, at: [0.0, 0.65625, 0.4375], neck: [0.0, 0.65625, 0.4375]}
   resist: {frost: 0.5}
   weakness: fire
   loot: zone_tundra_elite
@@ -219,6 +221,7 @@ silent_king_orvin:
     feet: {material: iron_boots, asset: mob_orvin}
   body:
     hide_base: false
+    plate_lift: 0.6
     parts:
       - {model: mob_body/orvin_ice, at: [0.30, 1.72, 0.0], scale: 1.0}
   weakness: holy

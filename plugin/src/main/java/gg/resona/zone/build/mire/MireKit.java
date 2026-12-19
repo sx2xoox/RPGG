@@ -16,7 +16,7 @@ import gg.resona.zone.worldgen.BlockSpec;
 import gg.resona.zone.worldgen.Dir;
 
 /**
- * Ashen Mire palettes and small shared pieces (docs/WORLD.md §3.6): mangrove and charred dark oak joinery, mud-brick
+ * Ashen Mire palettes and small shared pieces (docs/WORLD.md §3.6): mangrove and charred dark oak joinery (mangrove only in roots and bark: its planks read salmon in the ash fog), mud-brick
  * and packed-mud walls over basalt footings, ash-grey tuff, ochre froglight lamps (the "ember" light of the mire),
  * plank decks on piles, mud-brick lanes, reeds, lily pads and fire-killed snags. The lagoon surface is the sea: its
  * top water block is {@link #WATER_TOP}.
@@ -43,14 +43,14 @@ final class MireKit {
             "DARK_OAK_LOG", "DARK_OAK_LOG", "DARK_OAK_FENCE", "STRIPPED_DARK_OAK_LOG", "OCHRE_FROGLIGHT", true);
 
     static final House.Trim TRIM = new House.Trim(WOOD,
-            new String[]{"MUD_BRICKS", "PACKED_MUD", "MUD_BRICKS", "TUFF_BRICKS", "MUD_BRICKS"}, "STRIPPED_MANGROVE_WOOD", "LANTERN",
+            new String[]{"MUD_BRICKS", "PACKED_MUD", "MUD_BRICKS", "TUFF_BRICKS", "MUD_BRICKS"}, "STRIPPED_DARK_OAK_WOOD", "LANTERN",
             new String[]{"MUD_BRICKS", "MUD_BRICKS", "POLISHED_BLACKSTONE_BRICKS"},
             new String[]{"POTTED_FERN", "POTTED_DEAD_BUSH", "POTTED_MANGROVE_PROPAGULE", "POTTED_BROWN_MUSHROOM", "POTTED_RED_MUSHROOM"});
 
     /** Charred shingles: dark oak at the eaves (rain-black), mangrove toward the ridge, a stripped dark oak ridge. */
     static Roofs.Cover shingle(long salt) {
         Mat[] ramp = {Mat.of("DARK_OAK_PLANKS"), Mat.of("DARK_OAK_PLANKS"), Mat.of("SPRUCE_PLANKS")};
-        return new Roofs.Cover(ramp[0], BlockSpec.of("STRIPPED_MANGROVE_LOG", "axis=y"), null, Mat.of("MUD_BRICKS"), false, ramp, salt);
+        return new Roofs.Cover(ramp[0], BlockSpec.of("STRIPPED_SPRUCE_LOG", "axis=y"), null, Mat.of("MUD_BRICKS"), false, ramp, salt);
     }
 
     /** Mud-tile roof: mud bricks, darker deepslate tiles at the drip edge where the ash runs off. */
@@ -283,9 +283,9 @@ final class MireKit {
                 if (post) continue;
                 boolean edge = bx == x - 1 || bx == x1 + 1 || bz == z - 1 || bz == z1 + 1;
                 if (bx == x1 - 1 && bz == z + 2) continue;   // ladder hatch
-                plan.set(bx, deck, bz, edge ? Mat.of("DARK_OAK_PLANKS").slab(true) : BlockSpec.of("MANGROVE_PLANKS"));
+                plan.set(bx, deck, bz, edge ? Mat.of("DARK_OAK_PLANKS").slab(true) : BlockSpec.of("SPRUCE_PLANKS"));
                 if (edge) {
-                    plan.set(bx, deck + 1, bz, BlockSpec.of("MANGROVE_FENCE"));
+                    plan.set(bx, deck + 1, bz, BlockSpec.of("DARK_OAK_FENCE"));
                     gg.resona.zone.worldgen.Dir out = bx == x - 1 ? gg.resona.zone.worldgen.Dir.WEST : bx == x1 + 1 ? gg.resona.zone.worldgen.Dir.EAST
                             : bz == z - 1 ? gg.resona.zone.worldgen.Dir.NORTH : gg.resona.zone.worldgen.Dir.SOUTH;
                     plan.setIfAbsent(bx, deck - 1, bz, Mat.of("DARK_OAK_PLANKS").stairs(out.opposite(), true));

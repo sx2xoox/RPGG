@@ -54,6 +54,7 @@ dune_ghoul:
   equipment:
     chest: {material: leather_chestplate, dye: "#d8c08a", asset: mob_dune_ghoul}
     legs: {material: leather_leggings, dye: "#c2a66b", asset: mob_dune_ghoul}
+    feet: {material: leather_boots, dye: "#c2a66b", asset: mob_dune_ghoul}
     head: {material: leather_helmet, dye: "#e5d3a1", model: mob_body/sand_wrap_hood}
     off_hand: {material: leather, model: mob/empty_waterskin}
   resist: {fire: 0.8}
@@ -177,7 +178,7 @@ wraith_lord:
   scale: 2.0
   body:
     shadow: 0.3
-    plate_lift: 0.35
+    plate_lift: 0.5
     parts:
       - {model: mob_body/wraith_lord, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/wraith_lord_b, mob_body/wraith_lord], attack: mob_body/wraith_lord_atk}
       - {model: mob_body/wraith_shard, at: [0, 0.6, 0], scale: 1.0, spin: 60}
@@ -203,14 +204,14 @@ mirror_queen_isera:
   hp: 1.0
   damage: 1.0
   scale: 1.6
-  equipment:
-    head: {material: paper, model: mob_body/isera_head}
-    main_hand: {material: stick, model: mob/isera_scepter}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.55
+    plate_lift: 0.45
     parts:
-      - {model: mob_body/isera_skirt, at: [0, 0.5, 0], scale: 1.0}
-      - {model: mob_body/isera_cape, at: [0, 0.5, 0], scale: 1.0}
+      - {model: mob_body/isera_body, at: [0, 0.5, 0], walk: [mob_body/isera_body_a, mob_body/isera_body_b], attack: mob_body/isera_body_atk}
+      - {model: mob_body/isera_head, at: [0, 2.0, 0], neck: [0, 1.5, 0]}
+      - {model: mob_body/isera_cape, at: [0, 1.875, 0]}
   attack: {style: caster, element: holy, range: 12, interval: 1.8, model: mob/orb_prism}
   codex: humanoid
   resist: {holy: 0.5}

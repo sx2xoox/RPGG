@@ -81,62 +81,101 @@ E.E. .E.E.f.E .E.E E.E.E.E.
     leg = ["WWWW"] * 8 + ["VVVV", "CVCV", "DCDC", "DDDD"]
     leg_in = ["VVVV"] * 8 + ["VVVV", "VCVC", "CDCD", "DDDD"]
     w.legs(top="pqqp\nqppq\nqppq\npqqp", sides=rows4(leg, leg, leg_in, leg))
+    # feet (humanoid layer, worn on the feet slot): thick sand-caked foot wraps over the ankles, sole painted
+    ft = ["...."] * 6 + ["VVVV", "WWWW", "WVWV", "CWCW", "DCDC", "EDED"]
+    ft_in = ["...."] * 6 + ["VVVV", "VVVV", "VWVW", "WCWC", "CDCD", "EDED"]
+    w.boots(bottom="EDDE\nDEED\nDEED\nEDDE", sides=rows4(ft, ft, ft_in, ft))
     return w
 
 
 # ============================================================================ salt widow (husk)
+def _h(*v):
+    """Small deterministic hash for the salt crust layout."""
+    n = 2166136261
+    for x in v:
+        n = ((n ^ (x & 0xFFFF)) * 16777619) & 0xFFFFFFFF
+    return n
+
+
+def salt_crust(w, rows, offset, fill, seed, collar=False):
+    """A face ``w`` x ``rows`` of salt crystal clumps over black cloth. The surface is cut into 4 x 4 cells
+    (staggered every other column, ``offset`` keeps cells continuous round the body); a cell holds a 3-4 px clump
+    with probability fill(y) (0..1, by row): white lit top row, pale facets, grey shadow column and row, a dark
+    shadow texel under it on the cloth. Cloth = black with darker pleat columns; ``collar`` = lace top row."""
+    grid = [["n"] * w for _ in range(rows)]
+    for y in range(rows):
+        for x in range(w):
+            grid[y][x] = "m" if (x + offset) % 3 == 2 else "n"
+    for y in range(rows):
+        for x in range(w):
+            gx = x + offset
+            cx = gx // 4
+            cy = (y + 2 * (cx % 2)) // 4
+            hh = _h(seed, cx, cy)
+            yc = cy * 4 - 2 * (cx % 2)
+            if (hh % 1000) / 1000 >= fill(max(0, min(rows - 1, yc + 1))):
+                continue
+            cw = 3 + (hh >> 11) % 2
+            x0 = cx * 4 + (0 if cw == 4 else (hh >> 10) % 2)
+            ch = 3 + (hh >> 13) % 2
+            y0 = yc + (0 if ch == 4 else (hh >> 12) % 2)
+            if not (x0 <= gx < x0 + cw and y0 <= y < y0 + ch):
+                if gx >= x0 and gx < x0 + cw and y == y0 + ch:
+                    grid[y][x] = "j"                                    # shadow under the clump
+                continue
+            lx, ly = gx - x0, y - y0
+            if ly == 0:
+                c = "W" if lx < cw - 1 else "p"
+            elif lx == cw - 1:
+                c = "r" if ly < ch - 1 else "s"
+            elif ly == ch - 1:
+                c = "r"
+            else:
+                c = "q" if (lx + ly) % 2 else "p"
+            grid[y][x] = c
+    if collar:
+        grid[0] = [("W" if (x + offset) % 3 == 1 else "l") for x in range(w)]
+    return ["".join(r) for r in grid]
+
+
+def _join(*faces):
+    return "\n".join(" ".join(t) for t in zip(*faces))
+
+
 def salt_widow():
     k = {"l": "ink.4", "n": "ink.3", "m": "ink.2", "j": "ink.1",
          "W": "physical.2", "p": "physical.1", "q": "common.2", "r": "hair_grey.2", "s": "hair_grey.1"}
     w = Worn("mob_salt_widow", k,
-             "Salt widow (S, husk, champion): a black mourning dress gone stiff with salt - a lace collar, salt\n"
-             "crystals crusted from the left shoulder diagonally down to the right hip, crusted elbows and cuffs,\n"
-             "black lace gloves, and a long pleated skirt whose hem is a solid crust of salt. Head = 3D\n"
+             "Salt widow (S, husk, champion): a black mourning dress gone stiff with salt - clumps of salt crystal\n"
+             "(white lit tops, pale facets, grey shadows) crusted over the whole dress with the black cloth showing\n"
+             "only in the gaps and pleats, thickest on the shoulders and toward the hem, a lace collar beaded with\n"
+             "salt, crusted cuffs over black lace gloves, and a hem that is one solid crust. Head = 3D\n"
              "salt_widow_veil (the champion's violet is the veil's ribbon).")
+    bodyf = lambda y: 0.95 if y < 4 else (0.6 if y < 8 else 0.8)  # noqa: E731
+    body = [salt_crust(4, 12, 0, bodyf, 1, True), salt_crust(8, 12, 4, bodyf, 1, True),
+            salt_crust(4, 12, 12, bodyf, 1, True), salt_crust(8, 12, 16, bodyf, 1, True)]
     w.body(top="""
-qpqpqpqp
-plllllnp
-pnnnnnnq
-qpqpqpqp
-""", sides="""
-qpqp pqpqqpqp qpqp pqpqqpqp
-lnWp WpnllnnW lnln Wpnlllnn
-lnpq pqWnlnnl lnnn qWnnllnn
-nnqr qrnnnnnl nnnn rqnnnnnn
-nmnn nnnpnmnn nmnm nnnnnnnn
-nmnn nmnWpmnm nmnm nnnnnmnn
-mmnm mnmqrnmm mmnm nmnnnnmm
-mmmm mmmmnqmm mmmm mmmmmmmm
-mjmm mmmmmrWp mjmm mmmmmmmm
-mmjm jmjmmmpq mmjm jmmjmmjm
-mmmm mmmmmmmm mmmm mmmmmmmm
-jmjm mjmjmjmj jmjm mjmjmjmj
-""")
-    outer = ["lnnl", "lnnn", "nnnn", "nnnn", "nmnm", "nmnm", "mmmm", "mmmm", "mmmm", "mmjm", "pWqp", "qpqq"]
-    front = ["lnnl", "nnnn", "nnnn", "nnnn", "nmnm", "nmnm", "mmmm", "mmmm", "mmmm", "mjmm", "Wpqp", "pqqq"]
-    inner = ["nnnn", "nnnn", "nmnm", "nmnm", "mmmm", "mmmm", "mmmm", "mmmm", "jmjm", "mjmj", "qpqp", "qqqq"]
-    back = ["lnnl", "nnnn", "nnnn", "nmnn", "nmnm", "mmnm", "mmmm", "mmmm", "mmmm", "mjmm", "pqpW", "qqpq"]
-    w.arm(top="llll\nlnnl\nlnnl\nnnnn", bottom="mjjm\njmmj\njmmj\nmjjm", sides=rows4(outer, front, inner, back))
-    w.waist(sides="""
-nmnm nmnmnmnm nmnm nmnmnmnm
-nmnm nmnmnmnm nmnm nmnmnmnm
-mmmm mmmmmmmm mmmm mmmmmmmm
-mmmm mmmmmmmm mmmm mmmmmmmm
-mmmm mmmmmmmm mmmm mmmmmmmm
-mmmm mmmmmmmm mmmm mmmmmmmm
-mmmm mmmmmmmm mmmm mmmmmmmm
-mmmm mmmmmmmm mmmm mmmmmmmm
-mjmm mjmmmjmm mjmm mjmmmjmm
-mjmm mjmmmjmm mjmm mjmmmjmm
-mjmj mjmjmjmj mjmj mjmjmjmj
-mjmj mjmjmjmj mjmj mjmjmjmj
-""")
-    # the skirt: pleats (j folds every other column), salt thickening into a solid crust at the hem
-    sk_o = ["nmnm", "nmnm", "mjmm", "mjmm", "mjmm", "mjmr", "mjqm", "qjmq", "rqpr", "pqWq", "WpqW", "pWpp"]
-    sk_f = ["nmnm", "nmnm", "mmjm", "mmjm", "mmjm", "mrjm", "mmqm", "rqmq", "qprq", "WqpW", "pWWp", "WpWp"]
-    sk_i = ["mmmm", "mjmj", "mjmj", "mjmj", "mjmj", "mjmj", "jmjm", "jmjm", "rjrj", "qrqr", "pqpq", "qpqp"]
-    sk_b = ["nmnm", "nmnm", "mjmm", "mjmm", "mjmm", "mjmm", "mjmr", "mqmq", "rqrq", "qpqp", "pqWq", "WpqW"]
-    w.legs(top="nmnm\nmnmn\nnmnm\nmnmn", sides=rows4(sk_o, sk_f, sk_i, sk_b))
+WpWpWpWp
+plWlWllp
+pWlWlWlq
+qpWpqpWp
+""", sides=_join(*body))
+    armf = lambda y: 0.95 if y < 4 else (0.55 if y < 9 else 1.0)  # noqa: E731
+    arm = [salt_crust(4, 12, o, armf, 2) for o in (0, 4, 8, 12)]
+    for a in arm:                                                       # black lace gloves under a crusted cuff
+        a[11] = "mjmj"
+    w.arm(top="WpWp\npqpq\nqpWp\npqpq", bottom="mjjm\njmmj\njmmj\nmjjm", sides=_join(*arm))
+    waistf = lambda y: 0.65  # noqa: E731
+    w.waist(sides=_join(salt_crust(4, 12, 0, waistf, 3), salt_crust(8, 12, 4, waistf, 3),
+                        salt_crust(4, 12, 12, waistf, 3), salt_crust(8, 12, 16, waistf, 3)))
+    # the skirt: crust thickening into a solid salt hem (last three rows), black pleats in the gaps above
+    skf = lambda y: 0.75 if y < 6 else 1.0  # noqa: E731
+    sk = [salt_crust(4, 12, o, skf, 4) for o in (0, 4, 8, 12)]
+    for f in sk:
+        f[9] = "".join("W" if (i % 2 == 0) else "p" for i in range(4))
+        f[10] = "pqpq"
+        f[11] = "rqrq"
+    w.legs(top="WpWp\npWpW\nWpWp\npWpW", sides=_join(*sk))
     return w
 
 

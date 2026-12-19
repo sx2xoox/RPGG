@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def setup():
-    steps = [{"wait_join": 300}, {"wait": 15}]
+    steps = [{"wait_join": 900}, {"wait": 20}]
     for x, y in CREATE:
         steps += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
     steps += [{"wait": 6}, {"server": ["rpgtutorial skip {player}"]}, {"wait": 3},

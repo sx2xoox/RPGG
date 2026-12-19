@@ -372,10 +372,13 @@ class Session:
             log(f"launching client {cfg.width}x{cfg.height} gui {cfg.gui_scale} pack={cfg.install_pack}")
             self.client = launch.Client(cfg).start()
             self.client_tail = LogTail(self.client.log_path)
+            # separate readers for the disconnect watch, so it never eats lines that wait_log / wait_join need
+            self.watch = (LogTail(self.client.log_path), LogTail(self.server.log_path))
             self.xi = XInput(self.client.display)
             for step in self.script.get("steps", []):
                 if not self.client.alive():
                     raise RuntimeError("client exited unexpectedly (see qa-client.log)")
+                self.check_connected()
                 self.run_step(step)
         except Exception as e:  # noqa: BLE001
             status = "error"
@@ -407,6 +410,22 @@ class Session:
         self.release_lock()
         log(f"{status}: {len([e for e in self.events if e['step'] == 'screenshot'])} screenshots in {self.out}")
         return 0 if status == "ok" else 1
+
+    DISCONNECT = re.compile(r"Client disconnected with reason: (?P<c>.*)|(?P<n>\S+) lost connection: (?P<s>.*)")
+
+    def check_connected(self):
+        """A client that dropped off the server keeps running on its 'connection lost' screen: stop the script
+        there instead of screenshotting that screen for every remaining step."""
+        name = self.client.cfg.username
+        for tail in self.watch:
+            tail.read_new()
+            for m in self.DISCONNECT.finditer(tail.buf):
+                if m.group("n") not in (None, name):
+                    continue
+                reason = (m.group("c") or m.group("s") or "").strip()
+                if "QA session finished" not in reason:
+                    raise RuntimeError(f"client disconnected: {reason or 'no reason'}")
+            tail.buf = tail.buf[-2000:]
 
     def release_lock(self):
         if self.lock_fd:

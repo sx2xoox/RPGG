@@ -181,6 +181,9 @@ plague_toad:
 - `asset` 은 장비 에셋이 묶인 팩(`assets/resona/equipment/<asset>.json`)에 있을 때만 붙는다(없으면 운반체 바닐라 갑옷 — 지금 `model` 과 같은 대체 규칙).
   머리 슬롯에 `asset` 을 주지 않는다: 머리는 3D 모델이 맡는다(에셋 머리 층과 3D 머리는 한 슬롯에서 함께 그려지지 않는다, §2).
 - `body.parts[].model` 이 팩에 없으면 그 몬스터는 리그 없이 바닐라 몸을 보인다(`hide_base` 무시) — 아트가 덜 들어와도 투명 몬스터가 생기지 않는다.
+- 부품 없는 몸 `body: {hide_base: false, plate_lift: 0.35}` 도 받는다 — 리그 없이 이름표만 올린다(3D 투구·관이 이름표 체력바를 덮는 사람형, 예: `hushed_captain`).
+  `hide_base: true` 는 부품이 있어야 한다.
+- `spin` 부품은 매 2틱이 아니라 `BodyMath.spinPeriod`(120° 한 걸음, 2–10틱) 간격으로 보내고, 보낸 보간 끝 시점의 각도를 실어 클라이언트 보간이 끊기지 않는다(60°/s → 10틱, 600°/s → 4틱).
 
 ### 4.2 Java 작업 목록 (배치 1)
 | 파일 | 변경 |
@@ -432,17 +435,17 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 | `frozen_chorister` | S `mob_frozen_chorister` + 3D 머리 `chorister_head` + 왼손 `mob/frozen_hymnal` | — |
 | `frostbitten_pilgrim` | S `mob_frostbitten_pilgrim` + 3D 머리 `frost_pilgrim_hood` + 오른손 `mob/pilgrim_staff` | — |
 | `frost_wolf` · `frost_wolf_black` (09) | W `mob_frost_wolf` · `mob_frost_wolf_black` | — |
-| `pack_alpha` | W `mob_pack_alpha`(찢긴 오른 귀) + P `pack_alpha_collar` | 찢긴 귀 덮개 부품(머리를 따라 도는 `neck` 부품)은 없음 — 귀는 층에서 찢었다 |
+| `pack_alpha` | W `mob_pack_alpha`(찢긴 오른 귀) + P `pack_alpha_collar` + `neck` 부품 `pack_alpha_ears`(정수리 남색 끈, 왼쪽 귀 강철 귀덮개, 잘린 오른 귀 자리의 꿰맨 가죽 덧댐과 찢겨 늘어진 자락 — 머리 회전축 = 머리 중심 [0, 0.656, 0.4375]) | — |
 | `prism_scorpion` · `prism_scorpion_dusk` (09) | R `mob_body/prism_scorpion{,_a,_b,_atk}` · `prism_scorpion_dusk{…}` (같은 모양, 붉은 모래 등딱지 + 주황·빨강 결정). 기반 단위로 그려 부품 `scale` 1.0 — 리그가 콘텐츠 크기(1.15 / 1.32)를 곱한다 | — |
 | `prism_matriarch` | R `mob_body/prism_matriarch{,_a,_b,_atk}`: 같은 전갈을 1.3배(`Scaled` k=1.3, z 기준 −17)로 그려 텍셀이 많다. 결정 7개 왕관 군집, 두 갈래 유리 독침, 집게 금테(정예 금 한 점). 부품 `scale` 1.3/2.1 = 0.619, `at.z` +0.215(몸 중심을 히트박스에) | — |
 | `glass_wraith` · `wraith_lord` | R `mob_body/glass_wraith{,_b,_atk}` · `wraith_lord{…}` + 별 부품 `wraith_shard`(spin 60). 반투명 하늘 유리(`frost.1@175`) 몸통, 얼굴 = 금 간 판유리 속 갇힌 사람 그림자, 깨진 유리 꼬리 3. 군주 = 금테 판 + 어깨 뒤 거울 조각 부채 5. 벡스는 늘 떠다녀 걸음 프레임(`_b` ↔ 기본)이 꼬리를 흔든다 | — |
 | `sand_breeze` | R `mob_body/sand_breeze_mask{,_b,_atk}`(웃는 놋쇠 축제 가면 + 모래 꼬리, `_atk` = 눈·입이 빛나는 덮개 발광 15) + 고리 `sand_breeze_ring_{0,1,2}`(지름 14 / 11 / 8, 높이 1.25 / 0.85 / 0.45 블록, spin +120 / −160 / +200 °/s, 고리마다 두 칸 빠져 도는 게 보인다) | — |
 | `sand_burrower` | R `mob_body/sand_burrower{,_a,_b,_atk}`: 최종 크기(2.6)로 그린 7마디 모래벌레, 아래 1/3 모래 덮임, 둥근 입 + 유리 이빨 8(정면 별), a/b S자, atk 머리 들고 이빨 벌림. 부품 `scale` 0.385 | — |
 | `rime_wing` | R `mob_body/rime_wing{,_up,_down}`: 최종 크기(1.2)로 그림. 흰 반투명 천 날개(가장자리 눈송이 조각), 몸 대신 서리 결정 심(발광 10 = 강조), 꼬리 넝마 3. `pitch: true`, 걸음 프레임 = 날갯짓 | — |
-| `snow_stalker` · `snow_stalker_elder` (09) | P `snow_stalker_mask`(엉덩이의 두 번째 얼굴 — 나무껍질 곰 얼굴 가면) + `snow_stalker_mane` · 정예는 `snow_stalker_mane_elder`(더 길고 흰 갈기) | 정예 주둥이 센털 덮개 `stalker_elder_muzzle`(머리를 따라 도는 `neck` 부품) 없음. 곰이 일어설 때 부품은 몸 방향만 따른다 |
+| `snow_stalker` · `snow_stalker_elder` (09) | P `snow_stalker_mask`(엉덩이의 두 번째 얼굴 — 나무껍질 곰 얼굴 가면) + `snow_stalker_mane` · 정예는 `snow_stalker_mane_elder`(더 길고 흰 갈기) + `neck` 부품 `stalker_elder_muzzle`(주둥이를 덮는 회백 센털, 고드름처럼 언 턱 털 3, 옆 수염 — 회전축 [0, 0.875, 1.0]) | 곰이 일어설 때(공격) 부품은 머리 yaw·pitch 와 몸 방향만 따르고 일어서는 자세는 따르지 않는다 |
 | `frosthorn_goat` · `frosthorn_goat_screamer` (09) | P `frosthorn_horns` · `frosthorn_horns_screamer`(얼음 뿔 3단 + 얼음 수염, 정예는 + 부푼 목 주머니), `neck` 피벗 + `vanilla_horns: false` | — |
 | `rare_old_horn` (10) | P `old_horn_horn`(한쪽 휜 돌 뿔 + 부러진 밑동 + 흰 수염, `neck`) + `old_horn_banner`(등의 찢긴 기사단 깃발, 보라 테) | — |
-| `mirror_queen_isera` | H+P(§4.5 대안, 기반 교체 없음): 3D 머리 `mob_body/isera_head`(거울 조각 왕관 5 — 발광 12 = 보스 강조, 흰 비단 면사포가 머리 옆·뒤를 덮음, 오른쪽 반 금 간 거울 가면), 손 `mob/isera_scepter`(시전 중에만 보임), 부품 `isera_skirt`(로브 아래 3단 흰 비단 치마 + 금 띠) · `isera_cape`(등 뒤 비단 판 + 거울 조각 부채 7 — 16블록 실루엣) | 바닐라 소환사 얼굴 왼쪽 반·팔짱 낀 회색 소매는 남는다(swap 없이는 못 덮음) |
+| `mirror_queen_isera` | R(기반 교체 없음 — 소환사를 숨기면 바닐라 몸·얼굴·팔이 하나도 안 남는다): `isera_body{,_a,_b,_atk}`(사암 속치마 위로 앞이 ㅅ자로 갈라진 흰 비단 종 모양 드레스 7단 반 텍셀 계단, 거울 마름모 금 상감 가슴판, 종 소매, 오른손 거울 홀, 거울 장식 사암 망토 — atk 는 홀을 앞으로 찌르고 왼팔을 펼침), `neck` 부품 `isera_head`(갈색 피부 얼굴, 금 구슬 긴 검은 머리, 오른쪽 반 금 간 거울 가면, 얇은 금 고리 위 거울 조각 왕관 5 — 발광 12 = 보스 강조), `isera_cape`(어깨 뒤에 떠 있는 거울 판 5장 반원 부채, 금 뒷면 — 16블록 실루엣). `plate_lift` 0.45. 미리보기 `isera.png` | — |
 
 메모:
 - 3D 머리는 배치 1 의 `Body(kind="head")`(머리 배율 1.6) 가 아니라 `wb_model.Model`(머리 배율 2.0, 1단위 = 1.25 피부 텍셀, 머리 상자 4.8..11.2)로 그렸다 — 갑옷 껍질(+1 텍셀) 위로
@@ -516,12 +519,12 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 
 | 몬스터 | 들어간 것 | 남은 것 |
 |---|---|---|
-| `hush_zealot` | H+P: 3D 머리 `zealot_hood`(입 자리 금실 X 자 검은 두건 — 일리저 머리·코를 모두 덮음) + 로브 `zealot_robe`(검은 교단 로브 + 금 새김 띠 + 보라 허리띠, 팔짱 위를 덮는 앞판) + 손 `mob/hush_axe`(기존) | 공격 때 들린 회색 소매·손 |
-| `zealot_flagellant` (09) | 같은 두건 + `flagellant_robe`(등이 찢겨 붉은 상처 줄) + 손 `mob/flagellant_scourge`(새 채찍) | 같음 |
-| `rare_bell_thief` (10) | 3D 머리 `bell_thief_hood`(회색 두건 + 보라 천 조각) + `bell_thief_cloak`(회색 도둑 망토 + 허리 종추 3, 보라 테) | 같음 |
-| `hush_cantor` | 3D 머리 `cantor_mask`(입을 크게 벌린 금 가면, 입 안 검정) + `cantor_robe`(검은 성가 로브 + 보라 영대 + 금 종 단추) | 시전 중 바닐라 팔 |
+| `hush_zealot` | H+P, **기반 숨김**(`hide_base: true`): 3D 머리 `zealot_hood`(입 자리 금실 X 자 검은 두건 — 일리저 머리·코를 모두 덮음) + 로브 `zealot_robe`(검은 교단 로브 + 금 새김 띠 + 보라 허리띠, 팔짱 위를 덮는 앞판, 발끝까지) + 손 `mob/hush_axe`(기존) | 교전 중 도끼가 소매 없이 로브 앞에 뜬다(손·팔이 안 그려짐) |
+| `zealot_flagellant` (09) | 기반 숨김, 같은 두건 + `flagellant_robe`(등이 찢겨 붉은 상처 줄) + 손 `mob/flagellant_scourge`(새 채찍) | 같음 |
+| `rare_bell_thief` (10) | 기반 숨김, 3D 머리 `bell_thief_hood`(회색 두건 + 보라 천 조각) + `bell_thief_cloak`(회색 도둑 망토 + 허리 종추 3, 보라 테) | 같음 |
+| `hush_cantor` | 3D 머리 `cantor_mask`(입을 크게 벌린 금 가면, 입 안 검정) + `cantor_robe`(검은 성가 로브 + 보라 영대 + 금 종 단추) | 교전 중 바닐라 환술사의 파란 소매가 로브 앞으로 나온다 — 환술사는 투명해도 몸을 그려서(바닐라 `IllusionerRenderer`) 기반 숨김이 안 된다 |
 | `grand_cantor` | 3D 머리 `grand_cantor_head`(가면 + 높은 성가대장 관) + `grand_cantor_robe`(로브 + 뒤로 늘어진 보라 망토) + 손 `mob/cantor_baton` | 같음 |
-| `archbishop_serban` (보스 1.6) | 3D 머리 `serban_mitre`(높은 금테 주교관 + 금 종 꼭지, 흰 수염) + `serban_vestment`(보라·검정 제의, 금 자수 띠, 지우다 만 기사단 종 문장, 금테 긴 망토) + 등 뒤 `serban_rose`(깨진 장미창 고리, 보라·자홍 유리 + 흑암 틀 — 보스 실루엣) + 손 `mob/serban_crozier`(종 모양 홀) | 장미창은 돌지 않는다: 부품 `spin` 은 세로축 회전이라 등 뒤 원판이 몸을 쓸고 지나간다. 바퀴처럼 도는 회전(앞뒤 축)은 리그 API 에 없다 |
+| `archbishop_serban` (보스 1.6) | 기반 숨김(시전 때 드는 소환사 팔이 안 보임), 3D 머리 `serban_mitre`(높은 금테 주교관 + 금 종 꼭지, 흰 수염) + `serban_vestment`(보라·검정 제의, 금 자수 띠, 지우다 만 기사단 종 문장, 금테 긴 망토) + 등 뒤 `serban_rose`(깨진 장미창 고리, 보라·자홍 유리 + 흑암 틀 — 보스 실루엣) + 손 `mob/serban_crozier`(종 모양 홀) | 장미창은 돌지 않는다: 부품 `spin` 은 세로축 회전이라 등 뒤 원판이 몸을 쓸고 지나간다. 바퀴처럼 도는 회전(앞뒤 축)은 리그 API 에 없다 |
 | `hush_crossbowman` | H+P: 3D 머리 `hush_kettle_hat`(검은 쇠 케틀 햇 + 금 테) + `hush_tunic`(검은 교단 튜닉) + `hush_quiver`(종이쪽 감긴 볼트통). 석궁 바닐라 | — |
 | `hush_executioner` | S `mob_hush_executioner`(검은 가죽 조끼 + 맨팔 붕대 + 무거운 장화) + 3D 머리 `executioner_hood`(눈구멍 원뿔 두건, 끝이 뒤로 처짐, 금 종 한 점) + 손 `mob/executioner_axe`(기존) | — |
 | `hush_vanguard` | S `mob_hush_vanguard`(검은 판금 + 금 맹세 문양 + `wings` 보라 교단 망토) + 3D 머리 `vanguard_helm`(검은 종 투구 + 금 테, 볏 대신 금 종) + 손 `mob/hush_halberd`(기존) | — |

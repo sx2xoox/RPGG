@@ -37,7 +37,7 @@ public final class EmberFerry implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -158,7 +158,7 @@ public final class EmberFerry implements SitePlanner {
         return switch (i % 3) {
             case 0 -> Mat.of("PACKED_MUD", "MUD_BRICK_STAIRS", "MUD_BRICK_SLAB", null);
             case 1 -> Mat.of("MUD_BRICKS");
-            default -> Mat.of("STRIPPED_MANGROVE_WOOD", "MANGROVE_STAIRS", "MANGROVE_SLAB", null);
+            default -> Mat.of("STRIPPED_DARK_OAK_WOOD", "DARK_OAK_STAIRS", "DARK_OAK_SLAB", null);
         };
     }
 
@@ -171,9 +171,9 @@ public final class EmberFerry implements SitePlanner {
         int x1 = x0 + w - 1, z1 = z0 + d - 1;
         int G = raised ? D : MireKit.median(g, x0, z0, x1, z1) + 1;
         House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, G, stories, door, roof, plaster(plaster), MireKit.POST,
-                MireKit.BEAM, "MANGROVE_PLANKS", stories == 2 && w >= 7, chimney, fit, salt, MireKit.TRIM));
+                MireKit.BEAM, "SPRUCE_PLANKS", stories == 2 && w >= 7, chimney, fit, salt, MireKit.TRIM));
         if (raised) {
-            Stilts.raise(plan, g, x0, z0, x1, z1, G, "DARK_OAK_LOG", "STRIPPED_MANGROVE_LOG", W, true, salt + 1);
+            Stilts.raise(plan, g, x0, z0, x1, z1, G, "DARK_OAK_LOG", "STRIPPED_DARK_OAK_LOG", W, true, salt + 1);
             // chimney stacks and porch stones outside the footprint get a mud-brick pier down to the bed
             for (int x = x0 - 2; x <= x1 + 2; x++) {
                 for (int z = z0 - 2; z <= z1 + 2; z++) {

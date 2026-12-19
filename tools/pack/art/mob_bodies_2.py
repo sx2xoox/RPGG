@@ -19,8 +19,8 @@ What it writes (file ownership: mob_bodies.md §6.2, batch 2 only):
 
   R rigs        resourcepack/models/mob_body/<name>{,_a,_b,_atk,...}.json + textures/item/mob_body/<name>.png
                 (mob_bodies_2_rigs.py: scorpions, glass wraiths, sand breeze, sand burrower, rime wing) -> content
-                body: {parts: [...]} on the hidden base; also Isera's H+P set (isera_head 3D head, isera_cape and
-                isera_skirt parts on the visible evoker - the §4.5 alternative, no base swap)
+                body: {parts: [...]} on the hidden base; also Isera (hidden evoker, no base swap): isera_body
+                (dress, arms, sceptre, cape), isera_head (neck part) and isera_cape (mirror fan)
 
 Skins and wolf coats are written through batch 1's shared helpers (mob_bodies_common.Shell / write_shells), so the
 sprite and declaration format matches batch 1.
@@ -141,7 +141,7 @@ def previews(pal, hs, hd, sk, wf):
     head_sheet(pal, hs).save(PREVIEW / "heads.png")
     import mob_bodies_2_hands as hands
     hands.sheet(pal, hd).save(PREVIEW / "hands.png")
-    mb.humanoid_sheet([as_shell(w) for w in sk], pal, {}, PREVIEW / "skins.png")
+    skin_sheet(pal, sk)
     mb.wolf_sheet(list(wf), pal, PREVIEW / "coats.png")
     import mob_bodies_2_parts as parts
     mb.body_sheet(parts.all_parts(), PREVIEW / "parts.png")
@@ -149,8 +149,86 @@ def previews(pal, hs, hd, sk, wf):
     rs = rigs.rigs()
     for i in range(0, len(rs), 3):
         mb.body_sheet(rs[i:i + 3], PREVIEW / f"rigs_{i // 3 + 1}.png")
-    mb.body_sheet(rigs.heads(), PREVIEW / "rig_heads.png", scale=14, size=(200, 200))
+    if rigs.heads():
+        mb.body_sheet(rigs.heads(), PREVIEW / "rig_heads.png", scale=14, size=(200, 200))
+    else:
+        (PREVIEW / "rig_heads.png").unlink(missing_ok=True)
+    by_id = {b.id: b for b in rs}
+    assembled_sheet([("main", [(by_id["isera_cape"], 22, "main"), (by_id["isera_body"], 0, "main"),
+                               (by_id["isera_head"], 24, "main")]),
+                     ("atk", [(by_id["isera_cape"], 22, "main"), (by_id["isera_body"], 0, "atk"),
+                              (by_id["isera_head"], 24, "main")])], PREVIEW / "isera.png")
     print(f"previews -> {PREVIEW.relative_to(ROOT)}")
+
+
+# vanilla base each skin is worn on (the preview draws the shell over that body, so bare-bone gaps read right)
+SKIN_BASE = {"mob_salt_widow": "zombie/husk.png", "mob_dune_sniper": "skeleton/skeleton.png",
+             "mob_hushed_knight": "skeleton/skeleton.png", "mob_hushed_captain": "skeleton/skeleton.png",
+             "mob_orvin": "skeleton/skeleton.png"}
+
+
+def skin_sheet(pal, sk):
+    """skins.png: every S skin on its own vanilla base body (zombie unless SKIN_BASE says otherwise)."""
+    from PIL import Image
+    tmp = PREVIEW / "_skin_row.png"
+    rows = []
+    for w in sk:
+        mb.humanoid_sheet([as_shell(w)], pal, {}, tmp, base=SKIN_BASE.get(w.id, "zombie/zombie.png"))
+        rows.append(Image.open(tmp).copy())
+    tmp.unlink(missing_ok=True)
+    sheet = Image.new("RGBA", (max(r.width for r in rows), sum(r.height for r in rows)), (24, 21, 22, 255))
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height
+    sheet.save(PREVIEW / "skins.png")
+
+
+def assembled_sheet(rows, out):
+    """A multi-part rig put together (parts at their content heights, model units): front, 3/4, side, back,
+    3/4 back per row - the parts share one depth sort, so overlaps are right."""
+    import copy
+    import numpy as np
+    import cosmetic_models as cm
+    from PIL import Image
+    S = 512
+    cells_rows = []
+    for title, parts in rows:
+        img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        els, ox = [], 0
+        for b, yoff, fr in parts:
+            img.paste(b.atlas.img, (ox, 0))
+            k = b.atlas.size / 16
+            for el in b.frames[fr]:
+                e = copy.deepcopy(el)
+                e["from"][1] += yoff
+                e["to"][1] += yoff
+                if "rotation" in e:
+                    e["rotation"]["origin"][1] += yoff
+                for fc in e["faces"].values():
+                    u0, v0, u1, v1 = fc["uv"]
+                    fc["uv"] = [(u0 * k + ox) * 16 / S, v0 * k * 16 / S, (u1 * k + ox) * 16 / S, v1 * k * 16 / S]
+                els.append(e)
+            ox += b.atlas.size
+
+        class _A:
+            pass
+        c = _A()
+        c.atlas = _A()
+        c.atlas.img, c.atlas.size, c.frames = img, S, {"f": els}
+        pts = np.array([e["from"] for e in els] + [e["to"] for e in els], float)
+        ctr = (pts.min(0) + pts.max(0)) / 2 - 8
+        cells = []
+        for v in ((0, 180, 0), (15, 215, 0), (0, 90, 0), (0, 0, 0), (15, 35, 0)):
+            V = cm.euler_xyz(*v) @ ctr
+            cells.append(cm.render(c, "f", v, 7, (300, 440), center=(V[0], -V[1])))
+        cells_rows.append((title, cells))
+    sheet = Image.new("RGBA", (300 * 5, len(cells_rows) * 454), (24, 21, 22, 255))
+    for r, (title, cells) in enumerate(cells_rows):
+        for i, cl in enumerate(cells):
+            sheet.paste(cl, (i * 300, r * 454 + 14))
+        mb.label(sheet, f"{out.stem} {title}  (front | 3/4 | side | back | 3/4 back)", (4, r * 454 + 2))
+    sheet.save(out)
 
 
 def main(argv=None):

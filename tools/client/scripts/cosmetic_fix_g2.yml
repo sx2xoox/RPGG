@@ -6,12 +6,12 @@ client:
   install_pack: 'yes'
   render_distance: 6
   lang: ko_kr
-  username: CosFix61354
+  username: CosFix78552
 server:
   op: true
 steps:
-- wait_join: 300
-- wait: 15
+- wait_join: 900
+- wait: 20
 - click:
     button: left
     x: 533

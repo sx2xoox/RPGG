@@ -386,7 +386,9 @@ def fin_main():
     sfx = "_shared" if shared else ""
     write(fin_run("1", [sec_a], False, shared), f"hud_dialogue_int_fin1{sfx}.yml")
     write(fin_run("2", [sec_a_tail, sec_b, sec_c, sec_far, sec_mira_first, sec_q2], True, shared), f"hud_dialogue_int_fin2{sfx}.yml")
-    write(fin_run("3", [sec_p, sec_g, sec_l], True, shared), f"hud_dialogue_int_fin3{sfx}.yml")
+    # p + g were captured before the client was OOM-killed in the lighting rooms (fin3a); lighting is its own run
+    write(fin_run("3pg", [sec_p, sec_g], True, shared), f"hud_dialogue_int_fin3pg{sfx}.yml")
+    write(fin_run("3", [sec_l], True, shared), f"hud_dialogue_int_fin3{sfx}.yml")
     for w, h, sc in ((1280, 720, 3), (1920, 1080, 2), (1920, 1080, 3), (1920, 1080, 4), (1280, 960, 4)):
         doc = size_run(w, h, sc)
         doc["name"] = doc["name"].replace("/size_", "/fsize_")

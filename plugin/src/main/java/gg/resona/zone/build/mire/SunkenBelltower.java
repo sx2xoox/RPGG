@@ -34,7 +34,7 @@ public final class SunkenBelltower implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     static final int W = MireKit.WATER_TOP;
@@ -252,14 +252,14 @@ public final class SunkenBelltower implements SitePlanner {
         int x0 = way[0] - 21, z0 = way[1] - 3, w = 7, d = 7;
         int floor = MireKit.median(g, x0, z0, x0 + w - 1, z0 + d - 1) + 3;
         House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, floor, 1, Dir.EAST, MireKit.mangrove(salt), Mat.of("PACKED_MUD", "MUD_BRICK_STAIRS",
-                "MUD_BRICK_SLAB", null), MireKit.POST, MireKit.BEAM, "MANGROVE_PLANKS", false, 0, House.Fit.SHOP, salt, MireKit.TRIM));
-        Stilts.raise(plan, g, x0, z0, x0 + w - 1, z0 + d - 1, floor, "DARK_OAK_LOG", "STRIPPED_MANGROVE_LOG", MireKit.WOOD, true, salt + 1);
+                "MUD_BRICK_SLAB", null), MireKit.POST, MireKit.BEAM, "SPRUCE_PLANKS", false, 0, House.Fit.SHOP, salt, MireKit.TRIM));
+        Stilts.raise(plan, g, x0, z0, x0 + w - 1, z0 + d - 1, floor, "DARK_OAK_LOG", "STRIPPED_DARK_OAK_LOG", MireKit.WOOD, true, salt + 1);
         Stilts.Deck deck = new Stilts.Deck();
         deck.rect(b.frontX(), z0 - 1, b.frontX() + 2, z0 + d, floor);
         for (int x = b.frontX(); x <= b.frontX() + 2; x++) deck.open(x, z0 - 1);
         deck.lamp(b.frontX() + 2, z0 + d);
         deck.build(plan, g, MireKit.DECKS, salt + 2);
-        Stilts.steps(plan, g, b.frontX(), z0 - 1, floor, Dir.NORTH, 3, "MANGROVE_STAIRS", "MANGROVE_FENCE", salt + 3);
+        Stilts.steps(plan, g, b.frontX(), z0 - 1, floor, Dir.NORTH, 3, "SPRUCE_STAIRS", "DARK_OAK_FENCE", salt + 3);
         plan.anchor(new BlockPlan.Anchor("bori", b.inner()[0] + 1.5, floor + 1, b.frontZ() + 0.5, -90, 0));
         plan.anchor(new BlockPlan.Anchor("door.bori", b.frontX() + 0.5, floor + 1, b.frontZ() + 0.5, -90, 0));
         // the herb yard south of the hut

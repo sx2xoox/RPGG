@@ -612,109 +612,295 @@ def rime_wing():
     return b
 
 
-# ============================================================================================ Mirror Queen Isera (H + P)
-SILK = ["dye_linen.1", "dye_linen.2", "dye_linen.3", "parch.5"]
-PRISM = {"up": "parch.5", "north": "frost.1", "south": "frost.2", "east": "vio.4", "west": "parch.5"}
+# ============================================================================================ Mirror Queen Isera (R)
+# Hidden evoker (no base swap: an invisible evoker draws nothing of its own), three rig parts in base units - the
+# 1.6 boss scale multiplies them:
+#   isera_body  feet on the ground: bell dress of white silk over a sandstone underskirt, gold-inlaid bodice with
+#               a mirror diamond, bell sleeves, the mirror sceptre in her right hand, a sandstone cape sewn with
+#               mirror sequins flaring at the back. Frames: main, a / b (hem sways), atk (sceptre thrust forward,
+#               left arm flung out).
+#   isera_head  neck part (turns with the evoker's head): warm brown face, long dark hair with gold beads, the
+#               right half of the face behind a cracked mirror mask, a gold circlet with five broken mirror shards
+#               (glow 12 - the boss's one lit accent).
+#   isera_cape  the 16-block silhouette: a fan of seven broken mirror shards hovering behind her shoulders,
+#               gold-backed, prism glints on the glass.
+SILK, SILK_LIT, SILK_FOLD, SILK_DEEP = "dye_linen.3", "parch.5", "dye_linen.2", "dye_linen.1"
+DSAND_LIT, DSAND, DSAND_FOLD = "dye_ochre.3", "parch.3", "dye_ochre.2"
+SKIN = ["skin_c.0", "skin_c.1", "skin_c.2", "skin_c.3"]
+HAIR = ["hair_dark.0", "hair_dark.1", "hair_dark.2", "hair_dark.3"]
+GOLD = ["gold.2", "gold.3", "gold.4"]
+MIRROR = {"glass": "frost.1", "mid": "cyan.4", "deep": "cyan.3", "glint": "frost.2", "white": "parch.5",
+          "prism": "vio.4"}
+# skirt tiers: (y0, y1, half width x, half depth z) - half-texel steps so the bell reads smooth, not as tiers
+SKIRT = [(12.0, 14.5, 3.5, 2.5), (10.0, 12.0, 4.0, 3.0), (8.0, 10.0, 4.5, 3.5), (6.0, 8.0, 5.0, 4.0),
+         (4.0, 6.0, 5.5, 4.5), (2.0, 4.0, 6.0, 5.0), (0.0, 2.0, 6.5, 5.5)]
+
+
+def _skirt_paint(y1):
+    """One skirt tier, painted by absolute height so the seven tiers read as one bell: vertical pleats of white
+    silk darkening toward the hem, a gold embroidered hem row, and on the front the overskirt parting in an
+    inverted V over the sandstone underskirt (gold edges on the opening)."""
+    def f(face, x, y, w, h):
+        ya = y1 - y - 0.5                                               # absolute height of this texel row
+        if face == "up":
+            return SILK_FOLD                                            # 0.5 rim, painted down a step so the
+            #                                                             lit top face matches the shaded front
+        if face == "down":
+            return "dye_linen.0"
+        if ya < 0.75:
+            return "gold.3" if x % 2 else "gold.2"                      # embroidered hem
+        if face == "north":
+            half = (14.5 - ya) * 0.24                                   # the opening widens toward the hem
+            d = abs(x + 0.5 - w / 2)
+            if d < half - 0.5:
+                return DSAND_FOLD if x % 2 else DSAND_LIT                 # underskirt pleats
+            if d < half + 0.5:
+                return "gold.3"                                         # gold edge of the opening
+        deep = ya < 5
+        fold = x % 3 == 0
+        if ya > 13.5:
+            return SILK_LIT
+        if fold:
+            return SILK_DEEP if deep else SILK_FOLD
+        return SILK_FOLD if deep and x % 3 == 1 else SILK
+    return f
+
+
+def _arm(b, side, pose, name):
+    """Sleeve + bell cuff + hand. side = +1 right (+x), -1 left. pose: 'rest' (hanging, turned 22.5 out),
+    'thrust' (right arm straight forward at shoulder height), 'fling' (left arm out sideways)."""
+    sx = 12.0 if side > 0 else 4.0                                      # shoulder joint x
+    sleeve = lambda f, x, y, w, h: SILK_LIT if f == "up" or y == 0 else (SILK_FOLD if x == w - 1 else SILK)  # noqa: E731
+
+    def cuff(f, x, y, w, h):
+        if f == "down":
+            return DSAND_FOLD                                            # sandstone lining inside the bell
+        if f == "up":
+            return SILK
+        if y == h - 1:
+            return "gold.3"                                             # gold edge
+        return SILK_FOLD if x % 3 == 0 else SILK
+    hand = shade(SKIN)
+    if pose == "rest":
+        rot = ("z", 22.5 * side, (sx, 22.5, 8))
+        x0 = sx - 0.5 if side > 0 else sx - 2.0
+        b.box((x0, 16.5, 6.75), (x0 + 2.5, 22.5, 9.25), sleeve, rot=rot, name=f"{name}_sleeve", key="sleeve")
+        b.box((x0 - 0.5, 13.5, 6.25), (x0 + 3.0, 16.5, 9.75), cuff, rot=rot, name=f"{name}_cuff", key="cuff")
+        b.box((x0 + 0.25, 12.0, 7.0), (x0 + 2.25, 13.5, 9.0), hand, rot=rot, name=f"{name}_hand", key="hand")
+    elif pose == "thrust":                                              # forward along -z at shoulder height
+        x0 = sx - 0.5
+        b.box((x0, 20.0, 1.5), (x0 + 2.5, 22.5, 8.5), sleeve, name=f"{name}_sleeve", key="sleeve_f")
+        b.box((x0 - 0.5, 19.5, -1.5), (x0 + 3.0, 23.0, 1.5), cuff, name=f"{name}_cuff", key="cuff_f")
+        b.box((x0 + 0.25, 20.25, -3.0), (x0 + 2.25, 22.25, -1.5), hand, name=f"{name}_hand", key="hand_f")
+    else:                                                               # fling: out along -x at shoulder height
+        b.box((-2.0, 20.0, 6.75), (sx, 22.5, 9.25), sleeve, name=f"{name}_sleeve", key="sleeve_s")
+        b.box((-5.0, 19.5, 6.25), (-2.0, 23.0, 9.75), cuff, name=f"{name}_cuff", key="cuff_s")
+        b.box((-6.5, 20.25, 7.0), (-5.0, 22.25, 9.0), hand, name=f"{name}_hand", key="hand_s")
+
+
+def _sceptre(b, base, lean=None):
+    """The mirror sceptre: a gold shaft, a gold claw mount and a broken prism mirror crystal on top (bright, not
+    lit - the crown carries the boss glow). ``base`` = (x, y, z) of the shaft foot; ``lean`` = rot tuple."""
+    x, y, z = base
+    gold = shade(GOLD)
+    b.box((x, y, z), (x + 1, y + 18, z + 1), gold, rot=lean, name="sceptre_shaft", key="sc_shaft")
+    b.box((x - 0.75, y + 17.5, z - 0.75), (x + 1.75, y + 19, z + 1.75), gold, rot=lean, name="sceptre_mount",
+          key="sc_mount")
+
+    def prism(f, xx, yy, w, h):
+        if f == "up" or (f in ("north", "south") and xx == 0):
+            return MIRROR["white"]
+        return {"north": MIRROR["glass"], "south": MIRROR["mid"], "east": MIRROR["prism"],
+                "west": MIRROR["glint"]}.get(f, MIRROR["deep"])
+    b.box((x - 0.5, y + 19, z - 0.5), (x + 1.5, y + 22, z + 1.5), prism, rot=lean, name="sceptre_gem", key="sc_gem")
+    b.box((x, y + 22, z), (x + 1, y + 23.5, z + 1), prism, rot=lean, name="sceptre_tip", key="sc_tip")
+
+
+def isera_body():
+    """at: [0, 0.5, 0] (model y 0 = the ground). Hidden evoker, base units (boss scale 1.6 multiplies it)."""
+    b = Body("isera_body", pal(), "Mirror Queen Isera: white silk bell dress over a sandstone underskirt, gold-inlaid "
+             "bodice, bell sleeves, mirror sceptre, mirror-sequinned sandstone cape", tex=128)
+    rows = ["SgsssgS", "SSgsgSS", "SSSgSSS", "SSgMgSS", "SgMWMgS", "SSgMgSS", "SSSgSSS", "LSSSSSL"]
+    keys = {"S": SILK, "L": SILK_FOLD, "g": "gold.3", "s": SKIN[2], "M": MIRROR["glass"], "W": MIRROR["white"]}
+
+    def bodice(f, x, y, w, h):
+        if f == "north":
+            return keys[rows[min(7, y * 8 // h)][min(6, x * 7 // w)]]
+        if f == "south":
+            return "gold.3" if (x + y) % 4 == 0 else SILK               # back lacing
+        if f == "up":
+            return SILK_LIT
+        return SILK_FOLD if y == h - 1 else SILK
+
+    def cape_out(f, x, y, w, h):
+        if f == "north":
+            return SILK_FOLD if x % 3 == 0 else SILK                    # white silk lining
+        if f in ("up", "down", "east", "west"):
+            return "gold.3"                                             # gold-bound edges
+        if y == h - 1:
+            return "gold.3"                                             # gold hem
+        if (x + y) % 4 == 0 and (x - y) % 4 == 0:
+            return MIRROR["glint"] if (x // 4 + y // 4) % 2 else MIRROR["white"]   # mirror sequin lattice
+        if x % 4 == 0:
+            return DSAND_FOLD                                           # hanging folds
+        return DSAND_LIT if y < 2 else DSAND
+
+    for name in ("main", "a", "b", "atk"):
+        b.pose(name)
+        sway = {"a": 0.5, "b": -0.5}.get(name, 0.0)
+        # skirt: seven half-texel steps (the lowest three sway on the walk frames)
+        for i, (y0, y1, hw, hd) in enumerate(SKIRT):
+            dx = sway if i >= 4 else 0.0
+            b.box((8 - hw + dx, y0, 8 - hd), (8 + hw + dx, y1, 8 + hd), _skirt_paint(y1), name=f"skirt{i}",
+                  key=f"skirt{i}")
+        # sash with a gold buckle, bodice, shoulders, neck
+        sash = lambda f, x, y, w, h: ("gold.4" if f == "north" and abs(x + 0.5 - w / 2) < 1 else  # noqa: E731
+                                      (DSAND_LIT if f == "up" or y == 0 else DSAND_FOLD))
+        b.box((4.75, 13.75, 5.25), (11.25, 15.25, 10.75), sash, name="sash", key="sash")
+        b.box((4.5, 15.0, 6.0), (11.5, 22.5, 10.0), bodice, name="bodice", key="bodice")
+        b.box((4.0, 21.5, 5.75), (12.0, 23.0, 10.25), lambda f, x, y, w, h: SILK_LIT if f == "up" else
+              ("gold.3" if y == h - 1 else SILK), name="shoulders", key="shoulders")
+        b.box((7.0, 22.5, 7.0), (9.0, 24.5, 9.0), shade(SKIN), name="neck", key="neck")
+        # cape: upper panel straight down the back, lower panel flaring backward over the train
+        b.box((4.25, 21.5, 9.9), (5.25, 23.25, 10.6), shade(GOLD), name="clasp_r", key="clasp")
+        b.box((10.75, 21.5, 9.9), (11.75, 23.25, 10.6), shade(GOLD), name="clasp_l", key="clasp")
+        b.box((3.5, 12.0, 10.25), (12.5, 23.0, 11.0), cape_out, name="cape_upper", key="cape_u")
+        flare = -22.5 if name != "atk" else -45
+        b.box((2.0 - sway, -1.0, 11.0), (14.0 - sway, 12.0, 11.75), cape_out,
+              rot=("x", flare, (8 - sway, 12.0, 11.375)), name="cape_lower", key="cape_l")
+        # arms and the sceptre
+        if name == "atk":
+            _arm(b, 1, "thrust", "arm_r")
+            _arm(b, -1, "fling", "arm_l")
+            _sceptre(b, (12.75, 8.0, -2.75), lean=("x", -45, (13.25, 21.25, -2.25)))
+        else:
+            _arm(b, 1, "rest", "arm_r")
+            _arm(b, -1, "rest", "arm_l")
+            _sceptre(b, (16.0, 1.5, 7.5))
+    return b
 
 
 def isera_head():
-    """Isera's 3D head for the evoker head slot (Body head convention: display.head 1.6, 1 unit = 1 skin texel; the
-    illager head is 10 tall, x/z 4..12, y 4..14 under the default head transform): a crown of broken mirror shards
-    on a gold band (five crystals, tallest over the brow, the boss's glowing accent), a white silk veil falling over
-    the sides and back of the head to the shoulders, and a cracked mirror mask over the right half of the face."""
-    b = Body("isera_head", pal(), "Mirror Queen Isera: mirror-shard crown, silk veil, half mirror mask", kind="head")
+    """at: [0, 2.0, 0], neck [0, 1.5, 0] (model y 0 = the neck at 24 px; it turns with the evoker's head). Head 8 x 8
+    x 8 at x 4..12, y 0.5..8.5, z 4..12 (face north)."""
+    b = Body("isera_head", pal(), "Mirror Queen Isera: face, long dark hair, cracked half mirror mask, gold circlet "
+             "with five mirror shards (glow)", tex=64)
     b.pose("main")
-    veil = lambda f, x, y, w, h: ("parch.5" if y == 0 else ("dye_linen.2" if x % 3 == 0 else "dye_linen.3")) if f not in ("up", "down") else "dye_linen.3"  # noqa: E731
-    # veil: sides and back, from the crown band to below the jaw (covers the grey scalp and ears)
-    b.box((3.5, 3, 5.5), (4.25, 14.25, 12.5), veil, name="veil_r", key="veil_s")
-    b.box((11.75, 3, 5.5), (12.5, 14.25, 12.5), veil, name="veil_l", key="veil_s")
-    b.box((3.5, 1.5, 12), (12.5, 14.25, 12.75), veil, name="veil_back", key="veil_b")
-    b.box((4, 14, 4.5), (12, 14.75, 12.5), flat("dye_linen.3"), name="veil_top", key="veil_t")
-    # gold band
-    band = lambda f, x, y, w, h: "gold.4" if f == "up" or y == 0 else ("gold.2" if f == "down" else ("gold.3" if x % 3 else "gold.2"))  # noqa: E731
-    b.box((3.5, 13, 3.5), (12.5, 14.75, 12.5), band, name="band", key="band")
-    # mirror crown: five broken mirror shards on the band, each a prism column narrowing to a point in two steps
-    # (glowing faces: the boss accent); taller over the brow, shorter and leaning outward at the sides
-    def shard(f, x, y, w, h):
+    # face: warm brown skin, dark brows, two dark eyes with a gold glint (the right one hides behind the mask)
+    face_rows = ["HHHHHHHH", "HhssssHH", "sbbssbbs", "sewssews", "ssssssss", "sssnnsss", "sssmmsss", "Sssssss5"]
+    fk = {"H": HAIR[1], "h": HAIR[2], "s": SKIN[2], "S": SKIN[1], "5": SKIN[1], "b": HAIR[0], "e": "ink.1",
+          "w": "gold.4", "n": SKIN[1], "m": "cloth.2"}
+
+    def head(f, x, y, w, h):
+        if f == "north":
+            return fk[face_rows[min(7, y * 8 // h)][min(7, x * 8 // w)]]
         if f == "up":
-            return "parch.5"
-        if f in ("north", "south") and x == 0:
-            return "parch.5"                                            # bright facet edge
-        if f == "east":
-            return "vio.4"
-        if f == "south":
-            return "vio.3"
-        return "frost.1" if f == "north" else "frost.2"
-    for i, (x, z, w, h, lean) in enumerate(((6.75, 3.75, 2.5, 6, None), (4.25, 4, 2, 4, ("z", 22.5)),
-                                            (9.75, 4, 2, 4, ("z", -22.5)), (3.75, 7.75, 1.75, 3, ("z", 22.5)),
-                                            (10.5, 7.75, 1.75, 3, ("z", -22.5)))):
-        rot = (lean[0], lean[1], (x + w / 2, 14.75, z + w / 2)) if lean else None
-        d = w * 0.8
-        b.box((x, 14.75, z), (x + w, 14.75 + h * 0.6, z + d), shard, rot=rot, name=f"crown{i}", key=f"cr{h}", glow=12)
-        b.box((x + w * 0.2, 14.75 + h * 0.6, z + d * 0.2), (x + w * 0.8, 14.75 + h * 0.85, z + d * 0.8), shard, rot=rot,
-              name=f"crown_mid{i}", key=f"crm{h}", glow=12)
-        b.box((x + w * 0.35, 14.75 + h * 0.85, z + d * 0.35), (x + w * 0.65, 14.75 + h, z + d * 0.65), shard, rot=rot,
-              name=f"crown_tip{i}", key=f"crt{h}", glow=12)
-    # half mask over the wearer's right half of the face (model +x = right): cracked mirror with a gold rim
-    rows = ["GGGG", "kMmG", "MM/G", "M/mG", "/MMG", "MmMG", "GGGG"]
-    keys = {"G": "gold.3", "M": "frost.2", "m": "frost.1", "k": "ink.1", "/": "parch.5"}
+            return HAIR[2] if (x + y) % 3 else HAIR[1]
+        if f == "down":
+            return SKIN[1]
+        if y < 2:
+            return HAIR[1]
+        return SKIN[1] if f in ("east", "west") and y >= 2 and x < 2 else HAIR[1]
+    b.box((4, 0.5, 4), (12, 8.5, 12), head, name="head", key="head")
+    # hair: cap, side locks to the shoulders, long back hair with gold beads, a parted fringe
+    hair = lambda f, x, y, w, h: HAIR[3] if f == "up" else (HAIR[2] if x % 2 == 0 else HAIR[1])  # noqa: E731
+    b.box((3.6, 7.4, 3.6), (12.4, 9.0, 12.4), hair, name="hair_cap", key="hair_cap")
+    b.box((3.6, -2.5, 5.0), (4.4, 7.5, 12.4), hair, name="lock_r", key="lock")
+    b.box((11.6, -2.5, 5.0), (12.4, 7.5, 12.4), hair, name="lock_l", key="lock")
+    b.box((4.4, -6.0, 11.6), (11.6, 7.5, 12.5), lambda f, x, y, w, h: ("gold.4" if y in (6, 11) and x % 3 == 1 else
+          hair(f, x, y, w, h)), name="hair_back", key="hair_back")
+    b.box((4.4, 7.0, 3.7), (7.6, 7.6, 4.0), flat(HAIR[2]), name="fringe_r", key="fringe")
+    b.box((8.4, 7.0, 3.7), (11.6, 7.6, 4.0), flat(HAIR[2]), name="fringe_l", key="fringe")
+    # cracked mirror mask over the right half of the face (model +x = her right), gold rim
+    mrows = ["GGGG", "MmWG", "M/mG", "WMMG", "M/MG", "GmMG", "GGG."]
+    mk = {"G": "gold.3", "M": MIRROR["glass"], "m": MIRROR["mid"], "W": MIRROR["white"], "/": MIRROR["deep"],
+          ".": None}
 
     def mask(f, x, y, w, h):
         if f == "north":
-            return keys[rows[min(6, y * 7 // h)][min(3, x * 4 // w)]]
+            return mk[mrows[min(6, y * 7 // h)][min(3, x * 4 // w)]] or "gold.3"
         return "gold.2"
-    b.box((9, 6.5, 3.4), (12.4, 13, 4), mask, name="mask", key="mask")
+    b.box((8.0, 2.5, 3.45), (12.35, 7.25, 4.0), mask, name="mask", key="mask")
+    # gold circlet: a thin ring round the hair cap (not a lid), five broken mirror shards standing on it
+    ring = shade(GOLD)
+    b.box((3.4, 8.6, 3.4), (12.6, 9.6, 3.9), ring, name="ring_f", key="ring_fb")
+    b.box((3.4, 8.6, 12.1), (12.6, 9.6, 12.6), ring, name="ring_b", key="ring_fb")
+    b.box((3.4, 8.6, 3.9), (3.9, 9.6, 12.1), ring, name="ring_r", key="ring_s")
+    b.box((12.1, 8.6, 3.9), (12.6, 9.6, 12.1), ring, name="ring_l", key="ring_s")
+
+    def shard(f, x, y, w, h):
+        if f == "up" or (f in ("north", "south") and x == 0):
+            return MIRROR["white"]
+        if f == "east":
+            return MIRROR["prism"]
+        if f == "south":
+            return MIRROR["mid"]
+        return MIRROR["glass"] if f == "north" else MIRROR["glint"]
+    # (x, z, width, height, lean): tall over the brow, flanking pair leaning out, small pair at the temples
+    for i, (x, z, w, hgt, lean) in enumerate(((7.0, 3.2, 2.0, 5.0, None), (4.6, 3.3, 1.6, 3.5, ("z", 22.5)),
+                                              (9.8, 3.3, 1.6, 3.5, ("z", -22.5)), (3.2, 6.6, 1.4, 2.5, ("z", 22.5)),
+                                              (11.4, 6.6, 1.4, 2.5, ("z", -22.5)))):
+        rot = (lean[0], lean[1], (x + w / 2, 9.6, z + 0.5)) if lean else None
+        b.box((x, 9.4, z), (x + w, 9.4 + hgt * 0.6, z + 1.0), shard, rot=rot, name=f"crown{i}", key=f"cr{i}",
+              glow=12)
+        b.box((x + w * 0.25, 9.4 + hgt * 0.6, z + 0.15), (x + w * 0.75, 9.4 + hgt, z + 0.85), shard, rot=rot,
+              name=f"crown_tip{i}", key=f"crt{i}", glow=12)
     return b
 
 
 def isera_cape():
-    """Back part of Isera on the visible evoker (base units, the 1.6 boss scale multiplies it): a fan of seven tall
-    mirror shards rising behind the shoulders from a sandstone-silk back panel, spread like a peacock's train - her
-    16-block silhouette. Prism faces (white / sky / violet), gold edges on the panel."""
-    b = Body("isera_cape", pal(), "Mirror Queen Isera: fan of mirror shards over a silk back panel", tex=128)
+    """at: [0, 1.875, 0] (model y 0 = the shoulder line at 22 px). A half-wheel of five broad broken mirror panes
+    hovering behind her shoulders (z 14.5, clear of the turning head), radiating 45 degrees apart from a gold boss:
+    up behind the crown, out over each shoulder and level to each side - her 16-block silhouette (a bright fan over
+    a bell). Each pane: gold frame, sky mirror brightening toward the broken tip, two parallel white glints and one
+    violet prism texel; bright gold backs and edges, so no side reads as a grey slat."""
+    b = Body("isera_cape", pal(), "Mirror Queen Isera: half-wheel of five broken mirror panes behind the shoulders",
+             tex=128)
     b.pose("main")
-    panel = lambda f, x, y, w, h: ("gold.3" if f in ("north", "south") and (x in (0, w - 1) or y == h - 1) else  # noqa: E731
-                                   ("parch.5" if f == "up" or y == 0 else ("dye_linen.3" if x % 4 else "dye_linen.2")))
-    # silk back panel from the shoulders to the hem (evoker back face at z 11)
-    b.box((3.5, 2, 11.75), (12.5, 23, 12.5), panel, name="panel", key="panel")
-    b.box((2.5, 0, 12), (13.5, 3, 13.25), panel, name="train", key="train")
-    shard = lambda f, x, y, w, h: ("parch.5" if (f in ("north", "south") and x == 0) or y == 0 else PRISM.get(f, "frost.1"))  # noqa: E731
-    piv = (8, 8, 13.25)
-    for j, (ang, dx) in enumerate(((-45, -2.5), (-45, 2.0), (-22.5, 0), (0, 0), (22.5, 0), (45, -2.0), (45, 2.5))):
-        hgt = {0: 21, 22.5: 19, 45: 16}[abs(ang)] - (3 if abs(dx) > 2.2 else 0)
-        x0 = 6.5 + dx
-        b.box((x0, 8, 12.75), (x0 + 3, 8 + hgt, 13.5), shard, rot=("z", ang, piv) if ang else None,
-              name=f"fan{j}", key=f"fan{hgt}")
-        b.box((x0 + 0.75, 8 + hgt, 12.85), (x0 + 2.25, 9.75 + hgt, 13.4), shard,
-              rot=("z", ang, piv) if ang else None, name=f"fan_tip{j}", key=f"fan_tip{hgt}")
-    return b
+    Z0, Z1 = 14.5, 15.25
+    piv = (8.0, 3.0, (Z0 + Z1) / 2)
 
+    def mirror(f, x, y, w, h):
+        if f == "south":
+            if x == 0 or x == w - 1:
+                return "gold.2"                                         # bevel
+            return "gold.4" if x == w // 2 else "gold.3"                # gold back with a bright rib
+        if f in ("east", "west", "up", "down"):
+            return "gold.3"
+        if x == 0 or x == w - 1:
+            return "gold.3"                                             # gold frame
+        t = y / max(1, h - 1)                                           # 0 = outer (tip) end of the step
+        d = (x + y) % 6
+        if d == 0 or d == 2:
+            return MIRROR["white"]                                      # two parallel diagonal glints
+        if x == w - 2 and y == h // 2:
+            return MIRROR["prism"]
+        return MIRROR["glint"] if t < 0.3 else (MIRROR["glass"] if t < 0.75 else MIRROR["mid"])
 
-def isera_skirt():
-    """Isera's skirt over the evoker robe below the crossed arms (base units): white silk widening to a hem that
-    brushes the ground, sandstone panels at the sides, a gold-inlaid belt (the dress's one gold line)."""
-    b = Body("isera_skirt", pal(), "Mirror Queen Isera: wide white silk skirt with a gold belt", tex=128)
-    b.pose("main")
-
-    def silk(f, x, y, w, h):
-        if f == "up":
-            return "dye_linen.3" if (x + y) % 3 else "dye_linen.2"     # flounce top, pleat shadows
-        if f == "down":
-            return "dye_linen.1"
-        if y == 0:
-            return "parch.5"
-        if y >= h - 1:
-            return "dye_linen.1"
-        if f in ("east", "west") and 1 <= x <= w - 2:
-            return "dye_ochre.3" if x % 2 else "parch.3"               # sandstone side panels (pleats)
-        return "dye_linen.3" if x % 3 else "dye_linen.2"                # front pleats
-    b.box((3, 8, 4.25), (13, 12.5, 11.75), silk, name="upper", key="upper")
-    b.box((2.5, 4, 3.75), (13.5, 8.25, 12.25), silk, name="mid", key="mid")
-    b.box((1.75, 0, 3), (14.25, 4.25, 13), silk, name="hem", key="hem")
-    b.box((1.7, 0, 2.95), (14.3, 0.75, 13.05), flat("dye_ochre.2"), name="hem_band", key="hem_band")
-    belt = lambda f, x, y, w, h: "gold.3" if f != "down" else "gold.1"  # noqa: E731
-    b.box((2.75, 12.25, 4), (13.25, 13, 12), belt, name="belt", key="belt")
-    b.box((7.25, 9.5, 3.9), (8.75, 12, 4.25), flat("gold.3"), name="belt_tab", key="tab")
+    def blade(ang, ln, k, wide):
+        """A pane from the boss outward along ``ang`` (0 = up, + = her right): three tapering steps ending in an
+        off-centre broken point. 0 / 45 use vertical boxes, 90 a horizontal one."""
+        steps = ((0.0, 0.6, wide), (0.6, 0.88, wide * 0.7), (0.88, 1.0, wide * 0.4))
+        a = abs(ang)
+        for j, (t0, t1, w) in enumerate(steps):
+            off = (0.5 * j) * (1 if k % 2 else -1)                      # the break runs off-centre
+            if a <= 45:
+                frm = (8 - w / 2 + off, 3.0 + 2.0 + ln * t0, Z0)
+                to = (8 + w / 2 + off, 3.0 + 2.0 + ln * t1, Z1)
+                rot = ("z", -ang, piv) if ang else None                  # +ang leans toward her right (+x)
+            else:
+                sgn = 1 if ang > 0 else -1
+                x0, x1 = 8 + sgn * (2.0 + ln * t0), 8 + sgn * (2.0 + ln * t1)
+                frm = (min(x0, x1), 3.0 - w / 2 + off, Z0)
+                to = (max(x0, x1), 3.0 + w / 2 + off, Z1)
+                rot = None
+            b.box(frm, to, mirror, rot=rot, name=f"pane{k}_{j}", key=f"pn{k}_{j}")
+    for k, (ang, ln, wide) in enumerate(((0, 13.0, 5.0), (45, 12.0, 4.5), (-45, 12.0, 4.5), (90, 10.0, 4.0),
+                                         (-90, 10.0, 4.0))):
+        blade(ang, ln, k, wide)
+    # the gold boss the panes radiate from, a mirror stone at its centre
+    b.box((5.5, 0.5, Z0 - 0.25), (10.5, 5.5, Z1 + 0.25), shade(GOLD), name="boss", key="boss")
+    b.box((7.0, 2.0, Z0 - 0.5), (9.0, 4.0, Z0 - 0.25), flat(MIRROR["white"]), name="boss_gem", key="boss_gem")
     return b
 
 
@@ -732,9 +918,9 @@ def rigs():
         sand_breeze_mask(), sand_breeze_ring(0), sand_breeze_ring(1), sand_breeze_ring(2),
         sand_burrower(),
         rime_wing(),
-        isera_cape(), isera_skirt(),
+        isera_body(), isera_head(), isera_cape(),
     ]
 
 
 def heads():
-    return [isera_head()]
+    return []

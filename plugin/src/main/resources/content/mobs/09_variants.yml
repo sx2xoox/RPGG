@@ -238,6 +238,7 @@ dune_ghoul_waterbearer:
   equipment:
     chest: {material: leather_chestplate, dye: '#d8c08a', asset: mob_dune_ghoul}
     legs: {material: leather_leggings, dye: '#c2a66b', asset: mob_dune_ghoul}
+    feet: {material: leather_boots, dye: '#c2a66b', asset: mob_dune_ghoul}
     head: {material: leather_helmet, dye: '#e5d3a1', model: mob_body/sand_wrap_hood}
   body:
     hide_base: false
@@ -337,6 +338,7 @@ snow_stalker_elder:
     parts:
     - {model: mob_body/snow_stalker_mask, at: [0.0, 0.84, -0.81], scale: 1.0}
     - {model: mob_body/snow_stalker_mane_elder, at: [0.0, 1.19, -0.06], scale: 1.0}
+    - {model: mob_body/stalker_elder_muzzle, at: [0.0, 0.71875, 1.28125], neck: [0.0, 0.875, 1.0]}
   loot: variant_snow_stalker_elder
   gold: [24, 37]
   affix_count: 1

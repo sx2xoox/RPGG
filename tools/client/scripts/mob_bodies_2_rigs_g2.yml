@@ -11,7 +11,7 @@ client:
 server:
   op: true
   setup:
-  - gamemode creative {player}
+  - gamemode spectator {player}
 steps:
 - wait_join: 300
 - wait: 8
@@ -36,7 +36,7 @@ steps:
     y: 371
 - wait: 6
 - server:
-  - gamemode creative {player}
+  - gamemode spectator {player}
   - gamerule spawn_mobs false
   - gamerule advance_time false
   - forceload add 6580 6372 6620 6408
@@ -44,14 +44,14 @@ steps:
   - fill 6580 100 6372 6620 110 6408 air
   - tp {player} 6600 100 6392 0 5
 - wait_world: 180
-- wait: 20
+- wait: 150
 - server:
   - time set noon
   - weather clear
   - rpgmob killall
   - effect give {player} night_vision 1 0 true
 - server:
-  - gamemode creative {player}
+  - gamemode spectator {player}
   - fill 6580 99 6372 6620 99 6408 sand
   - tp {player} 6591.5 100 6400.5 180 0
   - execute as {player} run rpgmob spawn prism_scorpion 30
@@ -218,7 +218,7 @@ steps:
 - wait: 1.5
 - screenshot: dunes_rigs_row_attack_close_night
 - server:
-  - gamemode creative {player}
+  - gamemode spectator {player}
   - time set noon
   - tp {player} 6600.5 102 6389.5 0 25
 - wait: 1.0
@@ -234,7 +234,7 @@ steps:
   - kill @e[type=arrow]
 - wait: 2
 - server:
-  - gamemode creative {player}
+  - gamemode spectator {player}
   - fill 6580 99 6372 6620 99 6408 sand
   - tp {player} 6593.75 100 6400.5 180 0
   - execute as {player} run rpgmob spawn glass_wraith 30
@@ -383,7 +383,7 @@ steps:
 - wait: 1.5
 - screenshot: spirits_row_attack_close_night
 - server:
-  - gamemode creative {player}
+  - gamemode spectator {player}
   - time set noon
   - tp {player} 6600.5 102 6389.5 0 25
 - wait: 1.0

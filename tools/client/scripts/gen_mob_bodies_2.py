@@ -4,6 +4,7 @@
     python3 tools/client/scripts/gen_mob_bodies_2.py                 # all rows -> mob_bodies_2_g2.yml
     python3 tools/client/scripts/gen_mob_bodies_2.py --rigs          # R rigs + Isera only -> mob_bodies_2_rigs_g2.yml
     python3 tools/client/scripts/gen_mob_bodies_2.py --rest          # S / W / P rows only -> mob_bodies_2_rest_g2.yml
+    python3 tools/client/scripts/gen_mob_bodies_2.py --rows spirits --out polish/mobs2/fix   # one or more rows
     sed "s/ResonaMB2QA/ResonaMB2$RANDOM/" tools/client/scripts/mob_bodies_2_rigs_g2.yml > /tmp/mb2.yml
     python3 tools/client/session.py --script /tmp/mb2.yml --deploy-plugin --install-pack yes --lock-timeout 6000
 
@@ -40,6 +41,7 @@ REST_ROWS = {
                       ("snow_stalker", 46, None), ("snow_stalker_elder", 46, None)],
     "tundra_goats": [("frosthorn_goat", 44, None), ("frosthorn_goat_screamer", 44, None), ("rare_old_horn", 50, None)],
 }
+MESH_WAIT = 150   # seconds after the first settled frame before the first row (spectator, so nothing falls)
 GROUND = {"dunes_rigs": "sand", "spirits": "sand", "dunes": "sand"}
 GAPS = {"dunes_rigs": 4.5, "spirits": 4.5}
 # rig bodies whose hurt tint gets its own shot
@@ -66,20 +68,22 @@ def script(rows, name):
         {"click": {"button": "left", "x": 533, "y": 191}}, {"wait": 3},
         {"click": {"button": "left", "x": 641, "y": 371}}, {"wait": 3},
         {"click": {"button": "left", "x": 569, "y": 371}}, {"wait": 6},
-        {"server": ["gamemode creative {player}", "gamerule spawn_mobs false", "gamerule advance_time false",
+        # spectator for every idle shot: on a loaded box the client meshes the platform minutes after the teleport,
+        # and a creative player falls through it to the seabed (every shot = sky); a spectator just hangs there
+        {"server": ["gamemode spectator {player}", "gamerule spawn_mobs false", "gamerule advance_time false",
                     f"forceload add {PX - 20} {PZ - 28} {PX + 20} {PZ + 8}",
                     f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 8} grass_block",
                     f"fill {PX - 20} {PY} {PZ - 28} {PX + 20} {PY + 10} {PZ + 8} air",
                     f"tp {{player}} {PX} {PY} {PZ - 8} 0 5"]},
         {"wait_world": 180},
-        # a loaded box keeps meshing chunks after the screen first settles: give the platform time to appear
-        {"wait": 20},
+        # a loaded box keeps meshing chunks after the screen first settles (about 2 min at load 30+): wait it out
+        {"wait": MESH_WAIT},
         {"server": ["time set noon", "weather clear", "rpgmob killall", "effect give {player} night_vision 1 0 true"]},
     ]
     row_z = PZ + 0.5
     for zone, mobs in rows.items():
         ground = GROUND.get(zone, "snow_block")
-        cmds = ["gamemode creative {player}", f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 8} {ground}"]
+        cmds = ["gamemode spectator {player}", f"fill {PX - 20} {PY - 1} {PZ - 28} {PX + 20} {PY - 1} {PZ + 8} {ground}"]
         for (mid, lvl, rank), x in zip(mobs, xs(len(mobs), GAPS.get(zone, GAP))):
             cmds.append(f"tp {{player}} {x} {PY} {row_z} 180 0")
             cmds.append(f"execute as {{player}} run rpgmob spawn {mid} {lvl}" + (f" {rank}" if rank else ""))
@@ -119,7 +123,7 @@ def script(rows, name):
                   {"wait": 1.0}, {"screenshot": f"{zone}_row_attack_close_day2"},
                   {"wait": 0.6}, {"screenshot": f"{zone}_row_attack_close_day3"},
                   {"server": ["time set midnight"]}, {"wait": 1.5}, {"screenshot": f"{zone}_row_attack_close_night"},
-                  {"server": ["gamemode creative {player}", "time set noon", f"tp {{player}} {PX + 0.5} {PY + 2} {cam_z - 4} 0 25"]},
+                  {"server": ["gamemode spectator {player}", "time set noon", f"tp {{player}} {PX + 0.5} {PY + 2} {cam_z - 4} 0 25"]},
                   {"wait": 1.0}, {"screenshot": f"{zone}_row_after_attack_overview"},
                   # death: kill everything near the row; the rig bodies topple over 10 ticks
                   {"server": [f"execute positioned {PX} {PY} {PZ} run kill @e[distance=..20,type=!player,"
@@ -134,7 +138,7 @@ def script(rows, name):
         "name": name,
         "client": {"size": "1280x720", "gui_scale": 2, "install_pack": "yes", "render_distance": 4, "lang": "ko_kr",
                    "username": "ResonaMB2QA"},
-        "server": {"op": True, "setup": ["gamemode creative {player}"]},
+        "server": {"op": True, "setup": ["gamemode spectator {player}"]},
         "steps": steps,
     }
 
@@ -143,8 +147,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rigs", action="store_true")
     ap.add_argument("--rest", action="store_true")
+    ap.add_argument("--rows", help="comma list of row names (e.g. spirits,tundra_beasts) -> mob_bodies_2_<rows>_g2.yml")
+    ap.add_argument("--out", default="polish/mobs2/impl", help="screenshot folder under resourcepack/build/screens")
     a = ap.parse_args()
-    if a.rigs:
+    if a.rows:
+        allrows = {**RIG_ROWS, **REST_ROWS}
+        pick = {r: allrows[r] for r in a.rows.split(",")}
+        tag = a.rows.replace(",", "_")
+        path, data = HERE / f"mob_bodies_2_{tag}_g2.yml", script(pick, f"{a.out}/{tag}")
+    elif a.rigs:
         path, data = HERE / "mob_bodies_2_rigs_g2.yml", script(RIG_ROWS, "polish/mobs2/impl/rigs")
     elif a.rest:
         path, data = HERE / "mob_bodies_2_rest_g2.yml", script(REST_ROWS, "polish/mobs2/impl/rest")

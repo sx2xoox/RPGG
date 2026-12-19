@@ -13,6 +13,11 @@ items:
     model: mob_body/pack_alpha_collar
     textures: {"0": {png: item/mob_body/pack_alpha_collar.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pack_alpha_ears:            # pack alpha: ear guard - steel cup on the left ear, torn patch on the right
+    type: model
+    model: mob_body/pack_alpha_ears
+    textures: {"0": {png: item/mob_body/pack_alpha_ears.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/waterbearer_yoke:            # dune ghoul waterbearer: shoulder yoke with two leaking buckets
     type: model
     model: mob_body/waterbearer_yoke
@@ -52,6 +57,11 @@ items:
     type: model
     model: mob_body/old_horn_banner
     textures: {"0": {png: item/mob_body/old_horn_banner.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/stalker_elder_muzzle:            # snow stalker elder: white bristle muzzle and frozen chin tufts
+    type: model
+    model: mob_body/stalker_elder_muzzle
+    textures: {"0": {png: item/mob_body/stalker_elder_muzzle.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/prism_scorpion:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
     type: model
@@ -143,7 +153,7 @@ items:
     model: mob_body/wraith_lord_atk
     textures: {"0": {png: item/mob_body/wraith_lord.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/wraith_shard:            # wraith lord: two orbiting mirror shards (spinning part)
+  mob_body/wraith_shard:            # wraith lord: two orbiting broken glass shards (spinning part)
     type: model
     model: mob_body/wraith_shard
     textures: {"0": {png: item/mob_body/wraith_shard.png}}
@@ -213,20 +223,35 @@ items:
     model: mob_body/rime_wing_down
     textures: {"0": {png: item/mob_body/rime_wing.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/isera_cape:            # Mirror Queen Isera: fan of mirror shards over a silk back panel
+  mob_body/isera_body:            # Mirror Queen Isera: white silk bell dress over a sandstone underskirt, gold-inlaid bodice, bell sleeves, mirror sceptre, mirror-sequinned sandstone cape
     type: model
-    model: mob_body/isera_cape
-    textures: {"0": {png: item/mob_body/isera_cape.png}}
+    model: mob_body/isera_body
+    textures: {"0": {png: item/mob_body/isera_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/isera_skirt:            # Mirror Queen Isera: wide white silk skirt with a gold belt
+  mob_body/isera_body_a:            # Mirror Queen Isera: white silk bell dress over a sandstone underskirt, gold-inlaid bodice, bell sleeves, mirror sceptre, mirror-sequinned sandstone cape
     type: model
-    model: mob_body/isera_skirt
-    textures: {"0": {png: item/mob_body/isera_skirt.png}}
+    model: mob_body/isera_body_a
+    textures: {"0": {png: item/mob_body/isera_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/isera_head:            # Mirror Queen Isera: mirror-shard crown, silk veil, half mirror mask
+  mob_body/isera_body_b:            # Mirror Queen Isera: white silk bell dress over a sandstone underskirt, gold-inlaid bodice, bell sleeves, mirror sceptre, mirror-sequinned sandstone cape
+    type: model
+    model: mob_body/isera_body_b
+    textures: {"0": {png: item/mob_body/isera_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/isera_body_atk:            # Mirror Queen Isera: white silk bell dress over a sandstone underskirt, gold-inlaid bodice, bell sleeves, mirror sceptre, mirror-sequinned sandstone cape
+    type: model
+    model: mob_body/isera_body_atk
+    textures: {"0": {png: item/mob_body/isera_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/isera_head:            # Mirror Queen Isera: face, long dark hair, cracked half mirror mask, gold circlet with five mirror shards (glow)
     type: model
     model: mob_body/isera_head
     textures: {"0": {png: item/mob_body/isera_head.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/isera_cape:            # Mirror Queen Isera: half-wheel of five broken mirror panes behind the shoulders
+    type: model
+    model: mob_body/isera_cape
+    textures: {"0": {png: item/mob_body/isera_cape.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/sand_wrap_hood:
     type: model

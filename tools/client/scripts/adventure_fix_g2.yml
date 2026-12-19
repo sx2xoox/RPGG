@@ -7,7 +7,7 @@ client:
   render_distance: 5
   lang: ko_kr
   memory_mb: 1300
-  username: AdvFix15000
+  username: AdvFix69480
 server:
   op: true
 steps:
@@ -88,7 +88,7 @@ steps:
 - chat: /rpgadv puzzle tp millrace_plates
 - wait: 1.3
 - server:
-  - execute as {player} at @s run tp @s ~ ~ ~2.6 facing ~ ~1.6 ~5
+  - execute as {player} at @s run tp @s ~ ~ ~2.4 facing ~ ~2.1 ~-1
 - wait: 1.2
 - clear_chat: null
 - wait: 0.4
@@ -96,7 +96,11 @@ steps:
 - chat: /rpgadv puzzle tp millrace_plates
 - wait: 1.3
 - server:
-  - execute as {player} at @s run tp @s ~ ~ ~-0.6 facing ~ ~0.8 ~-1
+  - execute as {player} at @s run tp @s ~ ~ ~0.6
+- wait: 0.5
+- server:
+  - execute as {player} at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:interaction,sort=nearest,limit=1]
+    feet
 - wait: 1
 - click: right
 - wait: 1.5
