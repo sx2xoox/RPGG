@@ -127,6 +127,9 @@ public final class IronTrees {
             if (rs >= 0.7) {
                 double[] lp = {sx, sy, sz, mx, my, mz, ex, ey, ez};
                 sc.add("bark", Sdfs.tube(lp, new double[]{rs, rs * 0.72, re}), box(lp, rs + 1), 0.6);
+                // a log line down the limb's outer half: where the tapering tube end voxelizes short, this closes the
+                // gap to the twigs (it only fills cells the tube left empty)
+                thin.add(new double[]{mx, my, mz, ex, ey, ez, 0.45});
             } else {
                 thin.add(new double[]{sx, sy, sz, mx, my, mz, rs});
                 thin.add(new double[]{mx, my, mz, ex, ey, ez, re});

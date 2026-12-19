@@ -73,10 +73,12 @@ public abstract class ProgressionMenu extends Menu {
     }
 
     protected void click() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(viewer.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
     }
 
     protected void deny() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(viewer.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.5f, 1.0f);
     }
 

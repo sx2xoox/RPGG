@@ -1040,6 +1040,8 @@ public final class HubPlanner {
         HubHouses.row(c, lots, -45, -6, Dir.SOUTH,
                 new HubHouses.House(5, 6, 1, false, 2, "CALCITE", false, oak, slate, false, 0, false, "WARPED", 0, 2, 7),
                 new HubHouses.House(5, 5, 2, false, 1, "WHITE_TERRACOTTA", true, spruce, teal, false, 0, false, "BIRCH", 0, 2, 2));
+        // the windmill on the green behind the west row of the north street
+        HubHouses.windmill(c, lots, -30, -40);
         HubHouses.row(c, lots, -53, 7, Dir.NORTH,
                 new HubHouses.House(6, 6, 2, true, 1, "CALCITE", true, spruce, clay, true, -1, false, "MANGROVE", 0, 3, 5));
     }

@@ -24,5 +24,6 @@ public final class StatuePlanners {
         add.accept(new WolfStatue());
         add.accept(new HeronStatue());
         add.accept(new MothStatue());
+        add.accept(new GargoyleStatue());
     }
 }

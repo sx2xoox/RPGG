@@ -435,6 +435,20 @@ PAINT_KEYS = {
     "Q": "parch.4", "q": "parch.3", "r": "parch.2", "o": "ink.1",
 }
 PAINTED = {
+    # page indicator (nav slot 49 between the page arrows): two parchment leaves, the front one with three ink text
+    # lines, the one behind showing along the top and right edge. Its own shape so it never shares the help "i"
+    # (slot 53) or the sort bars on one screen (uiux critique 3).
+    "page": [
+        "...rrrrrr.",
+        "..PPPPPPrq",
+        "..PppppPrq",
+        "..PooooPrq",
+        "..PppppPrq",
+        "..PoooPPrq",
+        "..PppppPq.",
+        "..PooooPq.",
+        "..qqqqqq..",
+    ],
     # party: two people, the front one bright and whole, the one behind a step darker and cut off by the front
     # figure's ink edge. Heads stand clear of the shoulders (the old three-figure mask merged into one blob at 1x).
     "party": [
@@ -564,6 +578,7 @@ BADGES = {
     "arrow_down": ("system", "arrow_down", "ivory", None),
     "info": ("info", "info", "ivory", None),
     "sort": ("system", "sort", "ivory", None),
+    "page": ("system", "page", "ivory", None),
     "slot_locked": ("dark", "slot_locked", "steel", "gold.3"),
     "equipment_stats": ("hero", "equipment_stats", "ivory", None),
     "class/vanguard": ("vanguard", "vanguard", "steel", None),

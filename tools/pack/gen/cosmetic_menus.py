@@ -136,7 +136,7 @@ WARDROBE_SLOTS = {0: "button:gui/cosmetic/slot_helmet", 9: "button:gui/cosmetic/
                   10: "button:gui/cosmetic/well_empty", 19: "button:cosmetic/dye/moss",
                   28: "button:gui/cosmetic/well_empty", 37: "button:gui/cosmetic/weapon_switch",
                   2: "button:gui/cosmetic/own_look", 3: "item", 4: "item", 5: "button:gui/cosmetic/locked_look",
-                  45: "button:gui/back", 48: "button:gui/arrow_prev", 49: "button:gui/info",
+                  45: "button:gui/back", 48: "button:gui/arrow_prev", 49: "button:gui/page",
                   50: "button:gui/arrow_next", 53: "button:gui/cosmetic/tab_exchange"}
 
 
@@ -158,7 +158,7 @@ def _wardrobe(p: Painter):
 COMPANION_SLOTS = {0: "button:gui/cosmetic/tab_pet", 9: "button:gui/cosmetic/tab_mount",
                    19: "item", **{i: "item" for i in (2, 3, 4, 5, 6, 11)},
                    45: "button:gui/back", 47: "button:gui/cancel", 48: "button:gui/arrow_prev",
-                   49: "button:gui/info", 50: "button:gui/arrow_next", 51: "button:gui/cosmetic/eye_open",
+                   49: "button:gui/page", 50: "button:gui/arrow_next", 51: "button:gui/cosmetic/eye_open",
                    53: "button:gui/cosmetic/tab_exchange"}
 
 
@@ -187,8 +187,7 @@ def _companions(p: Painter):
 EXCHANGE_SLOTS = {0: "button:gui/cosmetic/tab_pet", 9: "button:gui/cosmetic/tab_mount",
                   18: "button:gui/cosmetic/tab_dye", 19: "button:gui/cosmetic/token",
                   **{i: "item" for i in (2, 3, 4, 11)},
-                  45: "button:gui/back", 48: "button:gui/arrow_prev", 49: "button:gui/info",
-                  50: "button:gui/arrow_next"}
+                  45: "button:gui/back"}
 
 
 @menus.layout("cosmetic_exchange", 6, EXCHANGE_SLOTS, "Token Exchange")
@@ -200,7 +199,9 @@ def _exchange(p: Painter):
     x0, y0, x1, y1 = srect(2, 44)
     p.parchment(x0 - 3, y0 - 2, x1 + 3, y1 + 2)
     p.well_tray(GRID)
-    p.nav_bar(menus.NAV6)
+    # back only: the exchange list has no pages and the token medallion (19) already carries the help, so the NAV6
+    # page arrows and the 49/53 seats would be holes with nothing in them (ART 17.2, uiux critique 3)
+    p.nav_bar({45: "seat"})
 
 
 NAMES = ("cosmetic_collection", "cosmetic_wardrobe", "cosmetic_companions", "cosmetic_exchange")

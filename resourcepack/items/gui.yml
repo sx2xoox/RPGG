@@ -37,6 +37,7 @@ items:
   gui/arrow_down: {texture: {gen: gui/arrow_down}}
   gui/info: {texture: {gen: gui/info}}
   gui/sort: {texture: {gen: gui/sort}}
+  gui/page: {texture: {gen: gui/page}}
   gui/slot_locked: {texture: {gen: gui/slot_locked}}
   gui/equipment_stats: {texture: {gen: gui/equipment_stats}}
   gui/class/vanguard: {texture: {gen: gui/class/vanguard}}

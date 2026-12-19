@@ -120,6 +120,7 @@ public final class AdventureMenu extends Menu {
                 if (tab == t) return;
                 tab = t;
                 page = 0;
+                gg.resona.ui.menu.MenuService.ownSound();
                 viewer.playSound(viewer.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
                 reopen();
             }));
@@ -143,7 +144,7 @@ public final class AdventureMenu extends Menu {
             refresh();
         }));
         // always shown (as in the social menus), so the painted page slot between the arrows is never an empty box
-        set(49, Button.display(icon("gui/info", Material.BOOK, Messages.item("adventure.menu.page",
+        set(49, Button.display(icon("gui/page", Material.BOOK, Messages.item("adventure.menu.page",
                 Text.ph("page", page + 1), Text.ph("pages", pages)), List.of(), false)));
         if (page < pages - 1) set(50, Button.of(icon("gui/arrow_next", Material.ARROW, Messages.item("adventure.menu.next"), List.of(), false), ctx -> {
             page++;

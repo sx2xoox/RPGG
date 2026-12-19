@@ -117,8 +117,8 @@ public final class SerbansCathedral implements SitePlanner {
         stripStatueRing(plan);
 
         // anchors: boss on the dais front, entry at the portal, views
-        int ba = L + 1;
-        plan.anchor(new BlockPlan.Anchor("boss", ax.x(ba, 0) + 0.5, fy + 1, ax.z(ba, 0) + 0.5, Dir.WEST.yaw(), 0));
+        int ba = L + 3;                                              // on the top step of the dais
+        plan.anchor(new BlockPlan.Anchor("boss", ax.x(ba, 0) + 0.5, fy + 4, ax.z(ba, 0) + 0.5, Dir.WEST.yaw(), 0));
         plan.anchor(new BlockPlan.Anchor("entry", ax.x(3, 0) + 0.5, fy + 1, ax.z(3, 0) + 0.5, Dir.EAST.yaw(), 0));
         plan.anchor(new BlockPlan.Anchor("nave", ax.x(L / 2, 0) + 0.5, fy + 1, ax.z(L / 2, 0) + 0.5, Dir.EAST.yaw(), -10));
         plan.anchor(new BlockPlan.Anchor("porch", px, fy + 1, pz, Dir.EAST.yaw(), -20));

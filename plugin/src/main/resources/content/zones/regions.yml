@@ -486,6 +486,66 @@ fallen_belfry:
   description:
     - 해가 지는 채로 멈춰 있다. 벨카르의 종지기들이 마지막 파편을 지킨다.
 
+# 마지막 착륙지·세르반 대성당·벨카르 첨탑(RPG 대륙 월드 전용, docs/WORLD.md §3.8, §25). 무너진 종탑 전체 모양은 아직 링(§11.1).
+# 하늘섬이라 min_y 로 섬 아래(구름 밑 지역)와 가른다 — 섬 밑동까지 덮도록 윗면에서 섬 깊이만큼 내렸다.
+last_landing:
+  name: 마지막 착륙지
+  subtitle: 구름 아래 첫 섬, 기사단 전초기지
+  type: safe_town
+  world: resona
+  priority: 20
+  shape:
+    type: cylinder
+    center: [520, -1490]
+    radius: 58
+    min_y: 140
+  rules:
+    weather: clear
+    time: 12800
+  discovery_xp: 0
+  description:
+    - 천막 지붕마다 기사단 깃발이 꽂혀 있다. 선착장 끝에 서면 발밑으로 구름이 흘러간다.
+
+serbans_cathedral:
+  name: 세르반 대성당
+  subtitle: 가고일이 쉿 하는 섬의 대성당
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [1460, -1960]
+    radius: 46
+    min_y: 200
+  rules:
+    weather: clear
+    time: 12800
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 신도석은 비었고 장미창은 반쯤 깨졌다. 제단 앞에 선 대주교만이 아직 종소리를 기다린다.
+
+velkar_spire:
+  name: 벨카르 첨탑
+  subtitle: 종을 잃은 종루, 마지막 싸움터
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [1640, -2080]
+    radius: 44
+    min_y: 198
+  rules:
+    weather: clear
+    time: 12800
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 탑을 감아 오르는 계단 끝에 빈 종틀이 있다. 종이 있던 자리에서 보랏빛 금이 하늘로 갈라진다.
+
 uncharted:
   name: 미지의 바다
   subtitle: 해도에 없는 곳

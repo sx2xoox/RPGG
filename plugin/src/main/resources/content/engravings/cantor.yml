@@ -179,6 +179,24 @@ resonance_hymn_long:
   description: [회복량이 25% 늘어나는 대신 공명력을 1.4배 쓴다.]
   changes: {power: 1.25, cost: 1.4}
 
+resonance_hymn_holy:
+  skill: resonance_hymn
+  kind: element
+  tier: 2
+  name: 꾸짖는 찬가
+  description: [찬가가 닿는 범위 안의 적은 매초 신성 피해를 입는다.]
+  changes:
+    add:
+      - type: zone
+        radius: 6
+        duration: [8, 8, 9, 9, 10]
+        interval: 20
+        follow: true
+        limit: 1
+        ring: {particle: end_rod, size: 1.0, y: 0.4}
+        actions:
+          - {type: damage, coefficient: {base: 0.16, per_rank: 0.02}, element: holy, hit: {particle: end_rod, count: 2}}
+
 echo_wave_frost:
   skill: echo_wave
   kind: element
@@ -267,6 +285,15 @@ hymn_of_valor_short:
   name: 짧은 출정가
   description: [재사용 대기 시간이 25% 줄어드는 대신 공명력을 1.5배 쓴다.]
   changes: {cooldown: 0.75, cost: 1.5}
+
+hymn_of_valor_camp:
+  skill: hymn_of_valor
+  kind: form
+  tier: 2
+  name: 머무는 출정가
+  description: [노래가 그 자리에 10초 동안 남아, 6칸 안에 선 아군에게 2초마다 강화와 신속을 다시 건다.]
+  changes:
+    form: {type: zone, radius: 6, duration: 10, interval: 40, power: 1.0}
 
 sanctuary_frost:
   skill: sanctuary

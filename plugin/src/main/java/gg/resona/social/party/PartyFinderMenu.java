@@ -64,7 +64,7 @@ public final class PartyFinderMenu extends Menu {
             pages.prev();
             refresh();
         }));
-        set(49, Button.of(Icons.icon("gui/sort", Material.CLOCK, Messages.item("social.common.page",
+        set(49, Button.of(Icons.icon("gui/page", Material.CLOCK, Messages.item("social.common.page",
                 Text.ph("page", pages.page() + 1), Text.ph("pages", Math.max(1, pages.pages()))),
                 List.of(Messages.item("social.party.finder.refresh"))), c -> refresh()));
         if (pages.hasNext()) set(50, Button.of(Icons.icon("gui/arrow_next", Material.ARROW, Messages.item("social.common.next"), List.of()), c -> {

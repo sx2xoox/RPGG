@@ -83,7 +83,7 @@ public final class WardrobeMenu extends CosmeticMenu {
             lore.add(line("cosmetic.wardrobe.tab_owned", Text.ph("have", have), Text.ph("total", total)));
             String choice = k == null ? null : w.looks.get(k);
             lore.add(line("cosmetic.wardrobe.tab_current", Text.ph("look", choiceName(choice))));
-            set(TABS[i], Button.of(icon("gui/cosmetic/slot_" + TAB_SLOTS[i].id(), TAB_FALLBACK[i],
+            set(TABS[i], Button.silent(icon("gui/cosmetic/slot_" + TAB_SLOTS[i].id(), TAB_FALLBACK[i],
                     line(on ? "cosmetic.ui.tab_on" : "cosmetic.ui.tab_off", Text.ph("name", Messages.get(TAB_SLOTS[i].langKey()))),
                     lore, on), ctx -> {
                 if (tab == idx && !dyeMode) return;
@@ -139,7 +139,7 @@ public final class WardrobeMenu extends CosmeticMenu {
         lore.add(line("cosmetic.wardrobe.well_hint"));
         String model = cur == null ? "gui/cosmetic/well_empty" : "cosmetic/dye/" + cur.id();
         Component name = line(on ? "cosmetic.wardrobe.well_on" : "cosmetic.wardrobe.well", Text.ph("slot", Messages.get(slot.langKey())));
-        return Button.of(icon(model, cur == null ? Material.GLASS_BOTTLE : Material.CYAN_DYE, name, lore, on), ctx -> {
+        return Button.silent(icon(model, cur == null ? Material.GLASS_BOTTLE : Material.CYAN_DYE, name, lore, on), ctx -> {
             if (dyeMode && tab == i) return;
             tab = i;
             dyeMode = true;
@@ -156,7 +156,7 @@ public final class WardrobeMenu extends CosmeticMenu {
         WeaponType next = ws.get(Math.floorMod(weapon + 1, ws.size()));
         List<Component> lore = List.of(line("cosmetic.wardrobe.weapon_current", Text.ph("type", Messages.get(cur.langKey()))),
                 line("cosmetic.wardrobe.weapon_next", Text.ph("type", Messages.get(next.langKey()))));
-        set(WEAPON_SWITCH, Button.of(icon("gui/cosmetic/weapon_switch", Material.COMPARATOR, line("cosmetic.wardrobe.weapon_switch"), lore),
+        set(WEAPON_SWITCH, Button.silent(icon("gui/cosmetic/weapon_switch", Material.COMPARATOR, line("cosmetic.wardrobe.weapon_switch"), lore),
                 ctx -> {
                     weapon++;
                     tab = 4;
@@ -196,7 +196,7 @@ public final class WardrobeMenu extends CosmeticMenu {
             click();
             refresh();
         });
-        set(49, Button.display(icon("gui/info", Material.PAPER, line("cosmetic.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)),
+        set(49, Button.display(icon("gui/page", Material.PAPER, line("cosmetic.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)),
                 List.of())));
     }
 

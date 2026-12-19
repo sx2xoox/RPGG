@@ -264,7 +264,8 @@ public final class ClassModule implements RpgModule, Listener {
                 Math.clamp(cfg.getInt("crossing.unlock-level", d.cross().unlockLevel()), 1, Balance.MAX_LEVEL),
                 Math.clamp(cfg.getDouble("crossing.power", d.cross().power()), 0.1, 1.0),
                 Math.clamp(cfg.getDouble("crossing.cooldown", d.cross().cooldown()), 1.0, 3.0),
-                Math.max(0, cfg.getLong("crossing.swap-gold-per-level", d.cross().swapGoldPerLevel())));
+                Math.max(0, cfg.getLong("crossing.swap-gold-per-level", d.cross().swapGoldPerLevel())),
+                Math.clamp(cfg.getDouble("crossing.min-cooldown", d.cross().minCooldown()), 0, 30));
         return new gg.resona.clazz.build.EngravingService.Config(java.util.List.copyOf(tiers),
                 Math.max(0, cfg.getLong("engravings.swap-gold-base", d.swapGoldBase())),
                 Math.max(0, cfg.getLong("engravings.swap-gold-per-level", d.swapGoldPerLevel())),

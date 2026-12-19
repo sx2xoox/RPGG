@@ -107,7 +107,12 @@ final class RustRoads {
         // lanterns under the ridge
         for (int k = alongX ? x0 + 2 : z0 + 2; k <= (alongX ? x1 - 2 : z1 - 2); k += 6) {
             int x = alongX ? k : (x0 + x1) / 2, z = alongX ? (z0 + z1) / 2 : k;
-            plan.set(x, eave, z, BlockSpec.of("IRON_CHAIN", "axis=y"));
+            // the chain runs up to the roof boards under the ridge
+            for (int y = eave; y <= eave + 8; y++) {
+                BlockSpec at = plan.get(x, y, z);
+                if (at != null && !at.isAir()) break;
+                plan.set(x, y, z, BlockSpec.of("IRON_CHAIN", "axis=y"));
+            }
             plan.set(x, eave - 1, z, BlockSpec.of("WAXED_EXPOSED_COPPER_LANTERN", "hanging=true"));
         }
         // a name board over each portal (a gear on the gable end)

@@ -68,7 +68,7 @@ public final class GuildLogMenu extends Menu {
             pages.prev();
             refresh();
         }));
-        set(49, Button.display(Icons.icon("gui/sort", Material.PAPER, Messages.item("social.common.page", Text.ph("page", pages.page() + 1),
+        set(49, Button.display(Icons.icon("gui/page", Material.PAPER, Messages.item("social.common.page", Text.ph("page", pages.page() + 1),
                 Text.ph("pages", Math.max(1, pages.pages()))), List.of(Messages.item("social.guild.log.keep",
                 Text.ph("days", social.ctx().config().guild().logDays()))))));
         if (pages.hasNext()) set(50, Button.of(Icons.icon("gui/arrow_next", Material.ARROW, Messages.item("social.common.next"), List.of()), c -> {

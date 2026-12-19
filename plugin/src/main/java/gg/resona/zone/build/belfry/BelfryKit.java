@@ -38,6 +38,24 @@ final class BelfryKit {
         return way != null && Math.hypot(x + 0.5 - (way[0] + 0.5), z + 0.5 - (way[1] + 0.5)) < SHRINE_CLEAR;
     }
 
+    /**
+     * Last pass over a plan round a shrine: nothing above the ground inside r 9.5 (vault ribs and wall heads overhead
+     * included) except a step, slab or carpet lying on the ground, so the shrine's ring stays open to the sky.
+     */
+    static void clearShrine(BlockPlan plan, Ground g, int[] way) {
+        if (way == null) return;
+        for (long k : new java.util.ArrayList<>(plan.cells().keySet())) {
+            int x = BlockPlan.keyX(k), y = BlockPlan.keyY(k), z = BlockPlan.keyZ(k);
+            if (Math.hypot(x + 0.5 - (way[0] + 0.5), z + 0.5 - (way[1] + 0.5)) > 9.6) continue;
+            BlockSpec b = plan.cells().get(k);
+            int top = g.top(x, z);
+            if (b.isAir() || y <= top) continue;
+            String m = b.material();
+            if (y == top + 1 && (m.endsWith("_STAIRS") || m.endsWith("_SLAB") || m.endsWith("_CARPET"))) continue;
+            plan.remove(x, y, z);
+        }
+    }
+
     // ------------------------------------------------------------------ bridges onto islands
 
     /**

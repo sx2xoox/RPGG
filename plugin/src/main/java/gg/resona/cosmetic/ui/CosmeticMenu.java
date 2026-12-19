@@ -128,15 +128,17 @@ public abstract class CosmeticMenu extends Menu {
     }
 
     protected void pager(int page, int pages, Runnable prev, Runnable next) {
-        if (page > 0) set(48, Button.of(icon("gui/arrow_prev", Material.ARROW, line("cosmetic.ui.prev"), List.of()), ctx -> prev.run()));
-        if (page < pages - 1) set(50, Button.of(icon("gui/arrow_next", Material.ARROW, line("cosmetic.ui.next"), List.of()), ctx -> next.run()));
+        if (page > 0) set(48, Button.silent(icon("gui/arrow_prev", Material.ARROW, line("cosmetic.ui.prev"), List.of()), ctx -> prev.run()));
+        if (page < pages - 1) set(50, Button.silent(icon("gui/arrow_next", Material.ARROW, line("cosmetic.ui.next"), List.of()), ctx -> next.run()));
     }
 
     protected void click() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(viewer.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
     }
 
     protected void deny() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(viewer.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.5f, 1.0f);
     }
 

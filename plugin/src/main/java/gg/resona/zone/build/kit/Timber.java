@@ -210,10 +210,15 @@ public final class Timber {
                     if (footing != null && !g.wet(fx, fz)) plan.set(fx, fTop, fz, BlockSpec.of(footing));
                     for (int y = fTop + 1; y < g.top(lx, lz) + 1 && splay; y++) plan.set(fx, y, fz, BlockSpec.of(post, "axis=y"));
                 }
-                // tie beams across the bent every 5 blocks down
+                // tie beams across the bent every 5 blocks down, reaching the legs (which stand two out once splayed)
                 int gMid = g.top(x, z);
                 for (int y = top - 4; y > gMid + 2; y -= 5) {
                     plan.set(x, y, z, BlockSpec.of(beam, across));
+                    for (int side = -1; side <= 1; side += 2) {
+                        int lx = x + px * side, lz = z + pz * side;
+                        int gTop = g.top(lx, lz), mid = (top + gTop) / 2;
+                        if (top - gTop > 7 && y < mid && y > gTop) plan.set(lx, y, lz, BlockSpec.of(beam, across));
+                    }
                 }
             }
         }

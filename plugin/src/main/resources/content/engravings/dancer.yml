@@ -352,6 +352,22 @@ keep_time_cheap:
   description: [공명력을 절반만 쓰는 대신 재사용 대기 시간이 20% 늘어난다.]
   changes: {cost: 0.5, cooldown: 1.2}
 
+keep_time_gust:
+  skill: keep_time
+  kind: element
+  tier: 2
+  name: 바람 장단
+  description: [장단을 넘기는 순간 둘레 6칸의 적을 바람으로 벤다. 넘긴 박자가 많을수록 세다.]
+  changes:
+    add_on_cast:
+      - type: damage
+        area: {radius: 6, at: caster}
+        coefficient: {base: 0.35, per_rank: 0.035}
+        element: physical
+        scale_by_stacks: {status: tempo, of: caster, per_stack: 0.3, max: 5}
+        hit: {particle: cherry_leaves, count: 3}
+      - {type: particles, particle: sweep_attack, shape: ring, radius: 5, points: 12, at: caster, y: 1.0}
+
 rhythm_cheer_empower:
   skill: rhythm_cheer
   kind: extra
@@ -382,6 +398,18 @@ rhythm_cheer_shout:
     add:
       - {type: knockback, area: {radius: 3.5, at: caster}, strength: 0.9, vertical: 0.3}
       - {type: status, area: {radius: 3.5, at: caster}, effect: weaken, duration: 4}
+
+rhythm_cheer_gale:
+  skill: rhythm_cheer
+  kind: element
+  tier: 2
+  name: 바람 추임새
+  description: [추임새에 실린 찬바람이 둘레 6칸의 적을 베고 냉기를 건다.]
+  changes:
+    add:
+      - {type: damage, area: {radius: 6, at: caster}, coefficient: {base: 0.45, per_rank: 0.045}, element: physical, hit: {particle: cloud, count: 3}}
+      - {type: status, area: {radius: 6, at: caster}, effect: chill, duration: 3}
+      - {type: particles, particle: cloud, shape: ring, radius: 5.5, points: 28, at: caster, y: 0.4}
 
 onrush_lightning:
   skill: onrush

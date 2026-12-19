@@ -13,8 +13,13 @@ import java.util.function.UnaryOperator;
 public final class CrossRules {
 
     /** Balance limits and unlock level. */
-    public record Limits(int unlockLevel, double power, double cooldown, long swapGoldPerLevel) {
-        public static final Limits DEFAULT = new Limits(60, 0.7, 1.25, 60);
+    public record Limits(int unlockLevel, double power, double cooldown, long swapGoldPerLevel, double minCooldown) {
+        public static final Limits DEFAULT = new Limits(60, 0.7, 1.25, 60, 8);
+
+        /** Cooldown multiplier of a borrowed skill whose own cooldown is {@code seconds}: ×cooldown, never below minCooldown. */
+        public double cooldownScale(double seconds) {
+            return seconds <= 0 ? cooldown : Math.max(cooldown, minCooldown / seconds);
+        }
     }
 
     /** Class resources whose stacks only build up inside their own class (skills that scale with or require them are refused). */

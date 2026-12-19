@@ -1,4 +1,4 @@
-# RESONA 장신구 세트 3종 (docs/modules/diversity_builds.md §3). 4세트 효과는 content/unique_effects/sets.yml 의 발동 효과.
+# RESONA 장신구 세트 3종 (docs/modules/diversity_builds.md §3). 4세트는 작은 수치 한 줄과 content/unique_effects/sets.yml 의 발동 효과.
 # 반지 두 개(서로 다른 부위 아이템)·목걸이·유물로 4세트를 맞춘다.
 
 echo_keeper:
@@ -7,6 +7,7 @@ echo_keeper:
   pieces: [echo_keeper_ring_a, echo_keeper_ring_b, echo_keeper_amulet, echo_keeper_relic]
   bonuses:
     '2': {skill_damage_percent: 0.06, max_mana: 60}
+    '4': {cooldown_reduction: 0.04}
 
 edge_tempo:
   name: 칼끝 박자
@@ -14,6 +15,7 @@ edge_tempo:
   pieces: [edge_tempo_ring_a, edge_tempo_ring_b, edge_tempo_amulet, edge_tempo_relic]
   bonuses:
     '2': {crit_chance: 0.05, crit_damage: 0.15}
+    '4': {attack_speed_percent: 0.06}
 
 pilgrim_chord:
   name: 순례 화음
@@ -21,3 +23,4 @@ pilgrim_chord:
   pieces: [pilgrim_chord_ring_a, pilgrim_chord_ring_b, pilgrim_chord_amulet, pilgrim_chord_relic]
   bonuses:
     '2': {healing_percent: 0.12, health_percent: 0.06}
+    '4': {damage_reduction: 0.04}

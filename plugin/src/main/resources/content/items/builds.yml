@@ -104,7 +104,7 @@ mythic_knotted_cord:
   classes: [lasher]
   item_level: [70, 150]
   rarity: mythic
-  material: chain
+  material: lead
   model: relic/builds/mythic_lasher
   sell_value: 80
   implicits: [implicit_relic]

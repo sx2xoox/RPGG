@@ -46,7 +46,7 @@ public final class ExchangeMenu extends CosmeticMenu {
             boolean on = i == tab;
             int n = 0;
             for (CosmeticDef d : svc.defs(KINDS[i])) if (d.tokenCost() > 0) n++;
-            set(TABS[i], Button.of(icon(MODELS[i], FALLBACK[i], line(on ? "cosmetic.ui.tab_on" : "cosmetic.ui.tab_off",
+            set(TABS[i], Button.silent(icon(MODELS[i], FALLBACK[i], line(on ? "cosmetic.ui.tab_on" : "cosmetic.ui.tab_off",
                     Text.ph("name", Messages.get("cosmetic.kind." + KINDS[i].id()))), List.of(line("cosmetic.exchange.count", Text.ph("count", n))), on),
                     ctx -> {
                         if (tab == idx) return;

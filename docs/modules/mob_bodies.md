@@ -454,6 +454,43 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 - 콘텐츠: 기존 운반체·염색은 그대로 두고 `asset:`·`model:` 을 덧붙였다(팩에 없으면 예전 모습). 늑대는 배치 1 과 같이 `body: {material: wolf_armor, asset: …}`
   (몹 피해는 `setHealth` 로 들어가 늑대 갑옷 흡수와 상관없다).
 
+### 6.5 배치 3 진행 (2026-12-18)
+생성기 `tools/pack/art/mob_bodies_3.py`(그림 모듈 `mob_bodies_3_{rigs,shells,casters}.py`), 미리보기 `resourcepack/build/previews/mob_bodies/3/`
+(`bodies_1..8.png` = 리그·부품·로브 네 방향, `heads.png` = 3D 머리, `shells.png` = 사람형 껍질, `hands.png` = 새 손 모델), 실제 클라이언트 검수
+`tools/client/scripts/gen_mob_bodies_3.py` → `mob_bodies_3_g2.yml`, 결과 `resourcepack/build/screens/polish/mobs3/impl/`.
+
+| 몬스터 | 들어간 것 | 남은 것 |
+|---|---|---|
+| `ash_bogkeeper` | S `mob_ash_bogkeeper`(젖은 재 넝마 + 맹그로브 뿌리 허리 + 가슴 불씨 균열) + 3D 머리 `bogkeeper_helm`(녹청 종 파편 투구, 입술의 연잎) + 손 `mob/bog_hook` | — |
+| `mire_hunter` | S `mob_mire_hunter`(+ `wings` 회흑 왜가리 깃 망토) + 3D 머리 `mire_hunter_head`(맹그로브 뿌리 가면, 금 귀고리) | — |
+| `ash_bellringer` | S `mob_ash_bellringer` + 3D 머리 `soot_bell_hood`(종 입술이 어깨까지, 눈 틈 불씨) | — |
+| `plague_toad` · `plague_toad_pale` (09) | P `plague_boils` · `plague_boils_pale`(등 혹, 유황 고름 점) + `frog_variant` cold · temperate | — |
+| `toad_mother` | P `toad_mother_boils` + `toad_mother_eggs`(반투명 알 덩어리) + `toad_mother_sac`(울음주머니) | — |
+| `rare_toad_king` (10) | P `toad_king_crown`(연잎 관 + 보라 띠 + 갈대 수염) | — |
+| `ember_ooze` · `ember_ooze_swollen` (09) | R `ember_ooze` · `ember_ooze_swollen`(검은 종 기름 덩어리, 밝기 15 불씨 균열 판, 정예 = 옆구리 물집 + 넓은 균열), `squash` | — |
+| `ash_crow` · `ash_crow_scarlet` (09) | R `ash_crow{,_up,_down,_atk}` · `ash_crow_scarlet{…}`(재 계단 깃 끝, 불씨 눈 15, 정예 = 붉은 볏), `pitch` | — |
+| `bog_leech` | R `bog_leech{,_a,_b,_atk}`(자벌레식 수축·늘임, 이빨 고리 빨판) | — |
+| `mire_witch` | P(§4.5 대안, 기반 교체 없음): `mire_witch_dress`(이끼 숄 + 진흙 드레스 + 얼룩 앞치마 + 약병 4 + 너덜 밑단 + 등 뒤 회색 땋은 머리 + 소매에 든 김 나는 나무 사발) + 머리 부품 `mire_witch_cap`(`neck` — 키 큰 먹물버섯 갓이 바닐라 마녀 모자를 덮음, 먹물 흘러내린 테, 발광 12 주황 버섯불 점 5, 회색 머리채) | 손 모델 `mob/hex_bowl` 은 만들지 않았다 — 마녀 손 아이템은 팔짱 속에 그려져 드레스에 가린다, 사발은 드레스 부품의 일부. 바닐라 마녀 얼굴(코·사마귀)은 남는다 |
+| `bog_matron_hessa` | P: `hessa_robe`(재 술 검은 숄 + 검은 드레스 + 얼룩진 산파 앞치마 + 오른 소매에 세운 쇠 국자, 국자 속 불씨 발광 15 = 보스 강조) + 머리 부품 `hessa_head`(`neck` — 모자 위로 감은 검은 숄, 뒤로 접힌 꼭지, 흰 머리띠 + 말린 약초) + `hessa_basket`(등의 버들 바구니 + 약초 다발 4 + 병 + 리넨 두루마리 + 청동 종, 어깨끈) | 손 모델 `mob/hessa_ladle` 대신 국자는 드레스 부품(위와 같은 이유). 불씨 눈은 없다(바닐라 얼굴이 보인다) |
+| `hollow_tendril` | R `hollow_tendril{,_a,_b,_atk}`(심층암 결 인영, 땅까지 닿는 촉수 팔, 보라 테 구멍 얼굴 12) | — |
+| `tendril_mass` | R `tendril_mass{…}`(인영 셋, 구멍 셋이 다른 쪽, 허리 금 고리) | — |
+| `rare_lamp_eater` (10) | R `lamp_eater{…}`(반투명 배 속 등불 셋 — 하나만 청록 15, 귀까지 찢어진 입, 보라 넝마) | — |
+| `abyss_priest` | H+P(§4.5 대안): 3D 머리 `abyss_priest_head`(검은 두건 + 은실 이중 고리 구멍 베일, 점판암 영대 깃) + 로브 `abyss_priest_robe`(배치 4 `mob_bodies_4_cult.robe` 재단 — 같은 교단 — 금 대신 은실: 가슴 고리 구멍, 치마 가운데 작은 고리 줄, 점판암 영대·소매) + 손 `mob/void_censer`(시전 중에만) | 바닐라 소환사 팔(시전 때 로브 밖으로 나옴)은 회색 소매 그대로 |
+| `abyss_hierarch` | H+P: 3D 머리 `abyss_hierarch_head`(베일 두건 위 높은 주교관 + 앞면 큰 구멍 문양 — 보라 테 발광 8, 꼭지 금 고리 = 정예 금 한 점) + 로브 `abyss_hierarch_robe`(사제 로브 + 은테 긴 검은 망토 + 은 걸쇠) + 손 `mob/void_censer` | 위와 같음 |
+| `hollow_crawler` | R `hollow_crawler{,_a,_b,_atk}`(몸의 3배 다리, 등 보라 균열 12) | — |
+| `null_ooze` · `null_ooze_clear` (09) | R `null_ooze` · `null_ooze_clear`(반투명 껍질 + 불투명 검은 심 + 보라 테 / 맑은 껍질 + 녹는 청록 광석), `squash` | — |
+| `entranced_miner` · `miner_foreman_lost` (09) | S `mob_entranced_miner` · `mob_miner_foreman_lost` + 3D 머리 `miner_lamp_helm`(자수정에 덮인 보라 등불) · `miner_foreman_helm`(청록 등불) + 손 `mob/miner_pick_cracked`, 광부는 P `miner_crystals`(어깨 자수정) | — |
+| `hollow_boar` · `hollow_boar_pale` (09) | R `hollow_boar{…}` · `hollow_boar_pale{…}`(눈 없는 얼굴, 등뼈 자수정 7, 아래로 휜 엄니) | — |
+| `abyss_archer` | S `mob_abyss_archer`(갱도 판자 + 쇠사슬) + 3D 머리 `abyss_archer_head` + 활 `mob/void_bow`(검은 활대 + 보라 시위, 당김 3단) | — |
+| `devourer_amur` | R `amur{,_a,_b}` + `amur_maw{,_open}`(이빨 고리 3겹 입, 안쪽 보라) | — |
+
+메모:
+- **마녀(witch)**: 장비 층·머리 아이템을 그리지 않고 손 아이템은 팔짱 속에 그린다. 그래서 몸 전부가 부품이다. 마녀 몸은 주민 모델 × 0.9375 라 일리저와 비례가 같아
+  배치 4 로브 재단이 그대로 맞는다(`at` [0, 0.46875, 0], `scale` 0.9375). 모자를 덮는 머리 부품은 `neck` [0, 1.40625, 0](머리 축 = 지면 위 24 텍셀)으로 머리와 함께 돈다.
+  바닐라 마녀 모자는 머리 위 12 텍셀(텍셀 y 44.5)까지 올라가 모델 좌표 범위(−16..32)를 넘으므로, 머리 부품은 텍셀 y − 18 로 내려 그리고 `at` y = 26 텍셀 × 0.9375 / 16 = 1.5234375 를 준다.
+  모자 챙(x 3..13, y 32..34)보다 한 텍셀 넓게 덮어야 머리를 돌릴 때(부품 갱신 2° 문턱 + 2틱 보간) 모자가 비치지 않는다. 헤사 바구니도 약초가 텍셀 y 37.6 까지 올라가 8 내려 그렸다(`at` y 0.9375).
+- 소환사 로브는 배치 4 의 `robe()` 를 import 해 쓴다(같은 침묵교단, 심연 분파는 금 대신 은·점판암). 배치 4 가 `robe()` 를 바꾸면 사제 로브도 바뀐다.
+
 ## 7. 위험 · 미해결
 - **약탈자 계열 swap 은 결정이 필요하다**(§4.5). 거부되면 15종이 H+P 로 가고, 바닐라 약탈자 얼굴·손·팔 일부가 남는다 — "바닐라 몸 0" 목표는 swap 없이 닿지 않는다.
 - **리그 몬스터의 피격·사망 표현은 바닐라와 다르다.** 숨긴 몸에는 붉은 피격 색이 없어 밝기 깜빡임(`hurt: flash`)으로 대신한다 — 배치 1 이 실제 클라이언트에서 읽힘을 확인하고, 약하면 `_hurt` 붉은 텍스처 프레임으로 바꾼다.

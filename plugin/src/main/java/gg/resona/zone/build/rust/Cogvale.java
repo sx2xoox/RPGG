@@ -442,7 +442,12 @@ public final class Cogvale implements SitePlanner {
         plan.set(SX0 + 3, G + 1, -584, BlockSpec.of("CHEST", "facing=east,type=single"));
         plan.set(SX0 + 4, G + 1, -583, BlockSpec.of("DARK_OAK_SHELF", "facing=north"));
         plan.set(SX0 + 4, G + 2, -583, BlockSpec.of("DARK_OAK_SHELF", "facing=north"));
-        plan.set(SX0 + 5, G + 5, -589, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        // the hall lantern hangs on a chain from the roof boards (the chain runs up until it meets them)
+        for (int y = G + 5; y <= G + 14; y++) {
+            BlockSpec at = plan.get(SX0 + 5, y, -589);
+            if (at != null && !at.isAir()) break;
+            plan.set(SX0 + 5, y, -589, BlockSpec.of("IRON_CHAIN", "axis=y"));
+        }
         plan.set(SX0 + 5, G + 4, -589, BlockSpec.of("LANTERN", "hanging=true"));
         // stack outside the west wall
         int cx = SX0 - 2, cz = -589, top = G + 19;

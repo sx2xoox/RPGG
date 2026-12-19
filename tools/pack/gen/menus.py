@@ -1116,7 +1116,7 @@ def _guild(p: Painter):
 # 51 social settings, 53 help (52 unused: no seat). On generic_6 the 45 empty wells read as a broken chest.
 @layout("friends", 6, {4: "item", **{i: "item" for i in (10, 11, 12, 20, 21)},
                        45: "button:gui/back", 46: "button:gui/feature/character", 47: "button:gui/slot_locked",
-                       48: "button:gui/arrow_prev", 49: "button:gui/sort", 50: "button:gui/arrow_next",
+                       48: "button:gui/arrow_prev", 49: "button:gui/page", 50: "button:gui/arrow_next",
                        51: "button:gui/feature/settings", 53: "button:gui/info"}, "Friends")
 def _friends(p: Painter):
     x, y = slot_xy(4)

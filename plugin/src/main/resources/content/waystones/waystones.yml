@@ -106,16 +106,18 @@ deep_descent:
   facing: east
   map_slot: 22
 
+# 종탑 신전(docs/WORLD.md §3.8, §25). RPG 월드에서는 world/layout.yml 자리 — 마지막 착륙지 광장, 부서진 성가대석 바닥(신전 둘레 r 10.5 비움).
+# map_slot 은 layout 의 소켓(북쪽 = 성가대석 7, 남쪽 = 착륙지 16)에 맞췄다.
 belfry_last_landing:
   name: 기사단 선착장 신전
   zone: fallen_belfry
-  location: [2480, 200]
+  location: [2480, 200]   # RPG world: (520, -1490), the Last Landing plaza (moves with the layout zone shapes, docs/WORLD.md §11.1)
   facing: west
-  map_slot: 7
+  map_slot: 16
 
 belfry_broken_choir:
   name: 부서진 성가대석 신전
   zone: fallen_belfry
-  location: [1800, 1800]
-  facing: north
-  map_slot: 16
+  location: [1800, 1800]   # RPG world: (800, -1660), on the choir floor of the Broken Choir
+  facing: south
+  map_slot: 7

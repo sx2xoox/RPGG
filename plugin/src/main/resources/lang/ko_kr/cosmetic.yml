@@ -164,6 +164,7 @@ cosmetic:
     fav_now: "<c:text><name></c:text>"
     rules: "<c:dim>/탈것 타기 로 바로 부른다.</c:dim><newline><c:dim>맞거나 기술을 쓰면 내린다.</c:dim><newline><c:dim>마을·던전·균열에서는 부를 수 없다.</c:dim>"
     get_off: "<c:text>내리기</c:text>"
+    not_riding: "<c:muted>지금 타고 있는 탈것이 없다.</c:muted><newline><c:dim>탈것에 오르면 여기서 내린다.</c:dim>"
     speed: "<c:muted>달리기</c:muted> <c:text><speed></c:text>"
     ride_hint: "<c:dim>클릭해서 부른다</c:dim>"
     fav_hint: "<c:success>고른 탈것</c:success> <c:dim>· 클릭해서 부른다</c:dim>"

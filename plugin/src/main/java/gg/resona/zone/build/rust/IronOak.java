@@ -35,7 +35,7 @@ public final class IronOak implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -78,7 +78,7 @@ public final class IronOak implements SitePlanner {
             for (int dz = -5; dz <= -1; dz++) {
                 int x = cx + (int) Math.round(Rand.u(salt + 30, y) * 2 - 1), z = cz + dz;
                 if (tree.body.solid(x, y, z + 1) && !tree.body.solid(x, y, z)) {
-                    plan.set(x, y, z, BlockSpec.of("SHELF_MUSHROOM", "age=" + (1 + (y % 3)) + ",facing=north"));
+                    plan.set(x, y, z, BlockSpec.of("SHELF_MUSHROOM", "age=" + Math.floorMod(y, 2) + ",facing=north"));
                     break;
                 }
             }
@@ -140,7 +140,7 @@ public final class IronOak implements SitePlanner {
         plan.set(x + 2, top + 1, z - 1, BlockSpec.of("RED_MUSHROOM"));
         plan.set(x - 1, top + 1, z + 2, BlockSpec.of("MOSS_CARPET"));
         plan.set(x - 2, top + 1, z + 1, BlockSpec.of("MOSS_CARPET"));
-        plan.set(x - 4, G + 2, z, BlockSpec.of("SHELF_MUSHROOM", "age=2,facing=west"));
-        plan.set(x, G + 2, z - 4, BlockSpec.of("SHELF_MUSHROOM", "age=3,facing=north"));
+        plan.set(x - 4, G + 2, z, BlockSpec.of("SHELF_MUSHROOM", "age=1,facing=west"));
+        plan.set(x, G + 2, z - 4, BlockSpec.of("SHELF_MUSHROOM", "age=1,facing=north"));
     }
 }

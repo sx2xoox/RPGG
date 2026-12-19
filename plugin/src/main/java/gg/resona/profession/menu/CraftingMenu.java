@@ -332,10 +332,12 @@ public final class CraftingMenu extends Menu {
     }
 
     private void click() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.4f, 1.0f));
     }
 
     private void deny() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, Sound.Source.MASTER, 0.5f, 0.7f));
     }
 

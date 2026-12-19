@@ -116,7 +116,7 @@ def pins(p, xs, y):
 # PartyFinderMenu: listings 10-16, 19-25, 28-34 (22 = "no listings" note), 45 back, 48 / 50 pages, 49 page,
 # 53 help. A notice board: wooden frame round a parchment sheet holding the 21 postings, two red pins.
 @layout("party_finder", 6, {**{i: "item" for i in (10, 11, 12, 20, 21)}, 45: "button:gui/back",
-                            48: "button:gui/arrow_prev", 49: "button:gui/sort", 50: "button:gui/arrow_next",
+                            48: "button:gui/arrow_prev", 49: "button:gui/page", 50: "button:gui/arrow_next",
                             53: "button:gui/info"})
 def _party_finder(p: Painter):
     x0, y0, x1, y1 = srect(10, 34)
@@ -196,7 +196,7 @@ def _guild_progress(p: Painter):
 # GuildLogMenu: entries 0-44 (22 = "empty" note), 45 back, 48 / 50 pages, 49 page, 53 help. A ledger: parchment
 # sheet ruled under each row of entries, a red margin line down the left.
 @layout("guild_log", 6, {**{i: "item" for i in range(0, 27, 2)}, 45: "button:gui/back", 48: "button:gui/arrow_prev",
-                         49: "button:gui/sort", 50: "button:gui/arrow_next", 53: "button:gui/info"})
+                         49: "button:gui/page", 50: "button:gui/arrow_next", 53: "button:gui/info"})
 def _guild_log(p: Painter):
     x0, y0, x1, y1 = srect(0, 44)
     p.parchment(x0 - 3, y0 - 2, x1 + 3, y1 + 2)

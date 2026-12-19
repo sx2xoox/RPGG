@@ -38,7 +38,7 @@ public final class Rustfall implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override

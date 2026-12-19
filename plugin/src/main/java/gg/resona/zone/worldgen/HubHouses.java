@@ -87,10 +87,11 @@ final class HubHouses {
             Canvas hc = rc.facing(off, 0, 0, Dir.NORTH);
             boolean leftFree = i == 0, rightFree = i == houses.length - 1;
             build(hc, h, leftFree, rightFree, i * 31 + x * 7 + z * 13);
+            yard(hc, h, i > 0, i * 31 + x * 7 + z * 13);
             // record the footprint (with overhangs, annex and chimney) in hub-local coordinates
             int lx0 = (leftFree ? -1 : 0) - (h.annex() < 0 ? 4 : 0) - (h.chimney() == -1 ? 1 : 0);
             int lx1 = h.w() - 1 + (rightFree ? 1 : 0) + (h.annex() > 0 ? 4 : 0) + (h.chimney() == 1 ? 1 : 0);
-            int lz0 = -3, lz1 = h.d() + 1;
+            int lz0 = -3, lz1 = h.d() + 4;
             int[] a = {hc.worldX(lx0, lz0) - c.worldX(0, 0), hc.worldZ(lx0, lz0) - c.worldZ(0, 0)};
             int[] b = {hc.worldX(lx1, lz1) - c.worldX(0, 0), hc.worldZ(lx1, lz1) - c.worldZ(0, 0)};
             lots.boxes.add(new int[]{Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])});
@@ -393,7 +394,155 @@ final class HubHouses {
         return top + 1;
     }
 
+    // ------------------------------------------------------------------ windmill
+
+    /**
+     * Smock windmill on the green behind the north street: rubble plinth, tapering plastered tower with timber posts
+     * and a floor band, a boat-shaped cap, and four diagonal sails (fence spars, cloth on the trailing side) turned
+     * to the sea in the south. A second skyline mark for the town besides the lighthouse; static (no ticking blocks).
+     */
+    static void windmill(Canvas c, Lots lots, int cx, int cz) {
+        Canvas m = c.facing(cx, 0, cz, Dir.NORTH);
+        int top = 13;
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                double d = Math.sqrt(x * x + z * z);
+                if (d <= 4.6) m.set(x, 0, z, d > 3.6 ? rubble(x, 0, z, 77) : "SPRUCE_PLANKS");
+                for (int y = 1; y <= top; y++) {
+                    double r = y <= 3 ? 4.4 : 4.0 - (y - 4) * 0.11;
+                    if (d > r + 0.01) continue;
+                    boolean wall = d > r - 1.05;
+                    if (!wall) {
+                        m.set(x, y, z, BlockSpec.AIR);
+                        continue;
+                    }
+                    String mat;
+                    if (y <= 3) mat = rubble(x, y, z, 78);
+                    else if (y == 8) mat = "STRIPPED_SPRUCE_LOG";
+                    else if ((x == 0 || z == 0) && Math.abs(x) + Math.abs(z) >= 3) mat = "STRIPPED_SPRUCE_LOG";
+                    else mat = "CALCITE";
+                    m.set(x, y, z, mat.endsWith("_LOG") ? States.axis(mat, y == 8 ? (Math.abs(x) > Math.abs(z) ? 'z' : 'x') : 'y')
+                            : BlockSpec.of(mat));
+                }
+            }
+        }
+        // door on the east side (toward the street yards), small windows
+        m.set(4, 1, 0, BlockSpec.of("SPRUCE_DOOR", "facing=west,half=lower,hinge=left,open=false"));
+        m.set(4, 2, 0, BlockSpec.of("SPRUCE_DOOR", "facing=west,half=upper,hinge=left,open=false"));
+        m.set(4, 3, 0, States.axis("STRIPPED_SPRUCE_LOG", 'z'));
+        m.set(5, 0, 0, "POLISHED_ANDESITE");
+        m.set(5, 3, 1, States.hanging("LANTERN"));
+        m.set(5, 4, 1, BlockSpec.of("SPRUCE_FENCE"));
+        for (int[] wpos : new int[][]{{-3, 6, 1}, {2, 10, -2}, {-2, 11, -2}, {2, 6, 3}}) m.set(wpos[0], wpos[1], wpos[2], "GLASS_PANE");
+        // floor inside at the band, a lantern on a chain
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) if (x * x + z * z <= 6) m.set(x, 8, z, "SPRUCE_PLANKS");
+        m.set(0, 7, 0, States.hanging("LANTERN"));
+        // cap: boat roof, ridge along z (wind from the sea), overhanging the tower
+        int cy = top + 1;
+        for (int x = -4; x <= 4; x++) {
+            int i = 4 - Math.abs(x);
+            int y = cy + i;
+            for (int z = -4; z <= 4; z++) {
+                if (Math.abs(z) == 4 && Math.abs(x) >= 3) continue;
+                if (x == 0) {
+                    m.set(x, y, z, "DARK_OAK_PLANKS");
+                    m.set(x, y + 1, z, States.slab("DARK_OAK_SLAB", "bottom"));
+                } else {
+                    m.set(x, y, z, States.stairs("DARK_OAK_STAIRS", x < 0 ? Dir.EAST : Dir.WEST));
+                }
+                for (int yy = cy; yy < y; yy++) if (Math.abs(z) == 3) m.set(x, yy, z, "SPRUCE_PLANKS");
+            }
+        }
+        // shaft out of the south gable and the sails
+        int hy = cy + 1, hz = 5;
+        for (int z = 3; z <= hz; z++) m.set(0, hy, z, States.axis("STRIPPED_DARK_OAK_LOG", 'z'));
+        m.set(0, hy, hz + 1, "DARK_OAK_PLANKS");
+        // four sails in a + (axis-aligned lattices read crisp at every distance; diagonals turn into stair-steps)
+        int len = 9;
+        int[][] blades = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+        for (int[] b : blades) {
+            int px = -b[1], py = b[0]; // trailing side, the same turn for every blade
+            for (int a = 1; a <= len; a++) {
+                int sx = b[0] * a, sy = b[1] * a;
+                m.set(sx, hy + sy, hz + 1, BlockSpec.of("DARK_OAK_FENCE"));
+                if (a < 3) continue;
+                for (int o = 1; o <= 2; o++) {
+                    boolean frame = o == 2 || a == len || a == 3;
+                    m.set(sx + px * o, hy + sy + py * o, hz + 1, frame ? BlockSpec.of("SPRUCE_FENCE")
+                            : BlockSpec.of(hashOf(sx + px * o, sy + py * o, 79) < 18 ? "LIGHT_GRAY_WOOL" : "WHITE_WOOL"));
+                }
+            }
+        }
+        // sacks and a cart by the door
+        m.set(6, 1, -2, States.upright("HAY_BLOCK"));
+        m.set(6, 1, -1, BlockSpec.of("BARREL", "facing=up"));
+        m.set(6, 2, -2, BlockSpec.of("WHITE_CARPET"));
+        m.set(6, 1, 2, BlockSpec.of("COMPOSTER"));
+        lots.boxes.add(new int[]{cx - 10, cz - 6, cx + 10, cz + 7});
+    }
+
     // ------------------------------------------------------------------ extras
+
+    /**
+     * Back yard behind a house (3 deep): a kitchen garden, a flower bed with a bench, or a woodpile, closed by a
+     * fence line at the back with a gate; a fence on the left separates it from the neighbour's yard.
+     */
+    private static void yard(Canvas c, House h, boolean fenceLeft, int seed) {
+        int w = h.w(), d = h.d();
+        int z0 = d + (h.chimney() == 2 ? 1 : 0), zb = d + 3;
+        int kind = Math.floorMod(seed * 7 + w * 3 + d, 3);
+        String fence = h.frame().contains("DARK_OAK") ? "DARK_OAK_FENCE" : "SPRUCE_FENCE";
+        for (int x = 0; x < w; x++) {
+            boolean gate = x == w / 2;
+            c.set(x, 1, zb, gate ? BlockSpec.of(fence + "_GATE", "facing=south,open=false,in_wall=false")
+                    : BlockSpec.of(fence));
+        }
+        if (fenceLeft) for (int z = d + 1; z < zb; z++) c.set(0, 1, z, fence);
+        String[] crops = {"CARROTS", "POTATOES", "BEETROOTS"};
+        for (int x = 1; x < w - 1; x++) {
+            for (int z = z0 + 1; z < zb; z++) {
+                switch (kind) {
+                    case 0 -> { // kitchen garden: crop rows on farmland
+                        c.set(x, 0, z, BlockSpec.of("FARMLAND", "moisture=7"));
+                        String crop = crops[Math.floorMod(x + seed, crops.length)];
+                        c.set(x, 1, z, BlockSpec.of(crop, "age=" + (crop.equals("BEETROOTS") ? 3 : 7)));
+                    }
+                    case 1 -> { // flower bed along the fence, path in front of it
+                        if (z == zb - 1) {
+                            String[] f = {"ROSE_BUSH", "PEONY", "LILAC", "OXEYE_DAISY", "CORNFLOWER"};
+                            String m = f[Math.floorMod(x * 3 + seed, f.length)];
+                            if (m.endsWith("BUSH") || m.equals("PEONY") || m.equals("LILAC")) {
+                                c.set(x, 1, z, BlockSpec.of(m, "half=lower"));
+                                c.set(x, 2, z, BlockSpec.of(m, "half=upper"));
+                            } else {
+                                c.set(x, 1, z, m);
+                            }
+                            c.set(x, 0, z, "ROOTED_DIRT");
+                        } else {
+                            c.set(x, 0, z, hashOf(x, z, seed) < 50 ? "MOSS_BLOCK" : "GRASS_BLOCK");
+                        }
+                    }
+                    default -> { // woodpile against the house, packed yard
+                        c.set(x, 0, z, hashOf(x, z, seed + 1) < 40 ? "COARSE_DIRT" : "PACKED_MUD");
+                    }
+                }
+            }
+        }
+        if (kind == 1 && w >= 5) { // bench against the back wall
+            c.set(1, 1, z0 + 1, States.stairs("SPRUCE_STAIRS", Dir.SOUTH));
+            c.set(2, 1, z0 + 1, States.stairs("SPRUCE_STAIRS", Dir.SOUTH));
+        }
+        if (kind == 2) {
+            int n = Math.min(3, w - 3);
+            for (int x = 1; x <= n; x++) {
+                c.set(x, 1, z0 + 1, States.axis("SPRUCE_LOG", 'x'));
+                if (x < n) c.set(x, 2, z0 + 1, States.axis("STRIPPED_SPRUCE_LOG", 'x'));
+            }
+            c.set(w - 2, 1, z0 + 1, States.upright("HAY_BLOCK"));
+            c.set(w - 2, 1, zb - 1, "COMPOSTER");
+            c.set(n + 1 < w - 2 ? n + 1 : 1, 1, zb - 1, States.axis("OAK_LOG", 'y')); // chopping block
+        }
+    }
 
     /** One-storey lean-to shed against a free side wall: board walls, a single-pitch roof rising to the house. */
     private static void annex(Canvas c, House h, int w, int d, int side, int seed) {

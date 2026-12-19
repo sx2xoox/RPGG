@@ -72,6 +72,7 @@ public final class EngravingService implements SkillOverlay {
     private Map<String, List<EngravingDef>> bySkill = Map.of();
     private Map<String, String> crossReject = Map.of();
     private final IdentityHashMap<SkillDef, Map<String, SkillDef>> cache = new IdentityHashMap<>();
+    private final IdentityHashMap<SkillDef, SkillDef> borrowed = new IdentityHashMap<>();
     private Function<PlayerSession, Collection<String>> gearPatches = s -> List.of();
 
     public EngravingService(ResonaPlugin plugin, ContentRegistry<EngravingDef> registry, Function<String, SkillDef> skills,
@@ -118,6 +119,7 @@ public final class EngravingService implements SkillOverlay {
         }
         crossReject = Map.copyOf(rej);
         cache.clear();
+        borrowed.clear();
     }
 
     // ------------------------------------------------------------------ lookups
@@ -181,6 +183,7 @@ public final class EngravingService implements SkillOverlay {
         SkillDef out = resolved;
         EngravingDef e = worn(s, resolved.id());
         if (e != null && unlocks(s).unlocked.contains(e.id()) && rank(s, resolved.id()) >= requiredRank(e)) out = engraved(out, e);
+        if (!resolved.classId().equals(s.classId())) out = borrowed.computeIfAbsent(out, d -> EngravingApplier.borrowed(d, config.cross().power()));
         Collection<String> patches = gearPatches.apply(s);
         if (!patches.isEmpty()) {
             for (String pid : patches) {
@@ -226,7 +229,8 @@ public final class EngravingService implements SkillOverlay {
 
     @Override
     public double cooldownScale(PlayerSession s, SkillDef skill) {
-        return skill != null && s.hasCharacter() && !skill.classId().equals(s.classId()) ? config.cross().cooldown() : 1;
+        if (skill == null || !s.hasCharacter() || skill.classId().equals(s.classId())) return 1;
+        return config.cross().cooldownScale(skill.cooldown().at(crossRank(s)));
     }
 
     /** Reason a skill cannot be crossed (CrossRules key), or null. */

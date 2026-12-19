@@ -190,6 +190,7 @@ public final class ProfessionMenu extends Menu {
     }
 
     private void sound() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.4f, 1.0f));
     }
 }

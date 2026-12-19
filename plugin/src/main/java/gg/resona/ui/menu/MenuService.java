@@ -28,6 +28,8 @@ import java.util.logging.Level;
 public final class MenuService implements Listener {
 
     private static final long CLICK_THROTTLE_MS = 120;
+    /** Set by {@link #ownSound()} while a click handler runs: the handler made its own sound, so no generic click. */
+    private static final ThreadLocal<boolean[]> OWN_SOUND = ThreadLocal.withInitial(() -> new boolean[1]);
 
     private final ResonaPlugin plugin;
     private final Map<UUID, Long> lastClick = new WeakHashMap<>();
@@ -48,6 +50,14 @@ public final class MenuService implements Listener {
      * Per-player volume factor (0..1) of the generic button click (the ui module's "UI sound volume" setting).
      * {@code null} restores full volume.
      */
+    /**
+     * Call from a menu click handler (or its sound helper) that plays its own sound: {@link MenuService} then skips
+     * the generic click for this press, so a button never makes two sounds. Outside a click it does nothing.
+     */
+    public static void ownSound() {
+        OWN_SOUND.get()[0] = true;
+    }
+
     public void clickVolume(java.util.function.ToDoubleFunction<Player> volume) {
         this.clickVolume = volume == null ? p -> 1.0 : volume;
     }
@@ -85,11 +95,16 @@ public final class MenuService implements Listener {
             if (clicked == e.getView().getTopInventory()) {
                 Button b = menu.button(e.getSlot());
                 if (b != null && b.onClick() != null) {
-                    if (!b.silent()) {
+                    // One sound per press (ART 17.4): the generic click plays after the handler, and only when the
+                    // handler did not play its own (deny, page turn, success...) and announce it with ownSound().
+                    boolean[] own = OWN_SOUND.get();
+                    own[0] = false;
+                    b.onClick().accept(ctx);
+                    if (!b.silent() && !own[0]) {
                         float vol = 0.35f * uiVolume(player);
                         if (vol > 0) player.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.MASTER, vol, 1.4f));
                     }
-                    b.onClick().accept(ctx);
+                    own[0] = false;
                 }
             } else {
                 ItemStack item = e.getCurrentItem();

@@ -93,7 +93,7 @@ public final class FriendsMenu extends Menu {
             page--;
             refresh();
         }));
-        set(49, Button.display(Icons.icon("gui/sort", Material.PAPER, Messages.item("social.common.page", Text.ph("page", page + 1),
+        set(49, Button.display(Icons.icon("gui/page", Material.PAPER, Messages.item("social.common.page", Text.ph("page", page + 1),
                 Text.ph("pages", Math.max(1, pages))), List.of())));
         if (page < pages - 1) set(50, Button.of(Icons.icon("gui/arrow_next", Material.ARROW, Messages.item("social.common.next"), List.of()), c -> {
             page++;

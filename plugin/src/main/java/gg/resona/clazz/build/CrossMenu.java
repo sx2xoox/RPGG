@@ -73,6 +73,7 @@ public final class CrossMenu extends Menu {
             ClassDef c = classes.get(i);
             set(TABS[i], Button.of(tabIcon(c, all.get(c).size()), ctx -> {
                 tab = c.id();
+                gg.resona.ui.menu.MenuService.ownSound();
                 viewer.playSound(Sound.sound(org.bukkit.Sound.UI_BUTTON_CLICK, Sound.Source.PLAYER, 0.5f, 1.2f));
                 refresh();
             }));
@@ -164,6 +165,7 @@ public final class CrossMenu extends Menu {
         switch (r) {
             case OK -> {
                 skills.ensureValid(session);
+                gg.resona.ui.menu.MenuService.ownSound();
                 viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.PLAYER, 1f, d == null ? 0.7f : 1.3f));
                 if (d == null) Messages.send(viewer, "clazz.cross.msg.cleared");
                 else Messages.send(viewer, "clazz.cross.msg.set", Text.ph("name", Text.mm(d.name())));
@@ -180,6 +182,7 @@ public final class CrossMenu extends Menu {
     }
 
     private void deny(String key) {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, Sound.Source.PLAYER, 0.6f, 0.6f));
         Messages.send(viewer, key);
     }

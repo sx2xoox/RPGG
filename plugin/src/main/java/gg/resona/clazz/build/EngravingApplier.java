@@ -127,6 +127,26 @@ public final class EngravingApplier {
         if (s.castTime() != 1) w.castTime = times(w.castTime, s.castTime());
     }
 
+    /**
+     * A skill as another class casts it after resonance crossing: status effects it applies last {@code f} as long
+     * with {@code f} of the stacks (at least one), and the lending class's own resource (tempo) is not gained at all.
+     * Damage, heal and shield are scaled at cast time ({@code SkillOverlay.powerFactor}); without this, debuffs
+     * such as shock and the tempo empower would come across at full strength and make them the only sensible borrow.
+     */
+    public static SkillDef borrowed(SkillDef def, double f) {
+        if (def == null || f >= 1) return def;
+        UnaryOperator<SkillAction> shorter = a -> {
+            if (!(a instanceof SkillAction.Status st)) return a;
+            // removing a resource the borrower never holds does nothing: a safe stand-in for the dropped gain
+            if (CrossRules.CLASS_RESOURCES.contains(st.effect())) return new SkillAction.RemoveStatus(st.selector(), st.effect(), 1);
+            int stacks = st.stacks() <= 1 ? st.stacks() : Math.max(1, (int) Math.round(st.stacks() * f));
+            return new SkillAction.Status(st.selector(), st.effect(), times(st.duration(), f), stacks, st.chance(), st.hit(), st.stacksFrom());
+        };
+        return new SkillDef(def.id(), def.classId(), def.spec(), def.name(), def.description(), def.icon(), def.material(), def.level(),
+                def.rankStep(), def.cost(), def.cooldown(), def.castTime(), def.castSlow(), def.aim(), def.range(),
+                mapDelivery(def.delivery(), shorter), mapAll(def.onCast(), shorter), mapAll(def.actions(), shorter), def.tags(), def.variants());
+    }
+
     /** Multiplies damage, heal and shield coefficients. */
     static UnaryOperator<SkillAction> power(double f) {
         return a -> switch (a) {

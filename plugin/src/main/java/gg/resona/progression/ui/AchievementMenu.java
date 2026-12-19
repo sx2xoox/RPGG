@@ -108,7 +108,7 @@ public final class AchievementMenu extends ProgressionMenu {
             click();
             refresh();
         }));
-        set(49, Button.display(Ui.icon("gui/info", Material.BOOK, Messages.item("progression.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)), List.of())));
+        set(49, Button.display(Ui.icon("gui/page", Material.BOOK, Messages.item("progression.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)), List.of())));
         if (page < pages - 1) set(50, Button.of(Ui.icon("gui/arrow_next", Material.ARROW, Messages.item("progression.ui.next_page"), List.of()), ctx -> {
             page++;
             click();

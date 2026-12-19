@@ -235,7 +235,7 @@ the_clapper:
 crown_debris:
   name: 종고리 파편
   zone: fallen_belfry
-  location: [2650, -300]
+  location: [2650, -300]   # RPG world: (950, -1590), the bell crown ring on the crown shard isle (docs/WORLD.md §3.8, §25)
   radius: 16
   codex: lore_crown_debris
   discovery_xp: 30000
@@ -245,10 +245,37 @@ crown_debris:
 last_bellwarden_grave:
   name: 마지막 종지기의 무덤
   zone: fallen_belfry
-  location: [2100, 1500]
+  location: [2100, 1500]   # RPG world: (1230, -2060), the tomb on the grave isle, reached by stepping stones (docs/WORLD.md §3.8, §25)
   radius: 8
   codex: lore_last_bellwarden
   discovery_xp: 30000
   hidden: true
   description:
     - 비석에 이름 대신 종 치는 횟수가 새겨져 있다. 마흔한 번.
+
+broken_choir:
+  name: 부서진 성가대석
+  zone: fallen_belfry
+  location: [2443, 889]   # RPG world: (800, -1660), the roofless choir and its leaning organ pipes (docs/WORLD.md §3.8, §25)
+  radius: 24
+  discovery_xp: 30000
+  description:
+    - 오르간 관이 바람에 기울어 저절로 운다. 루포는 그 음이 매일 반음씩 낮아진다고 적어 둔다.
+
+hushing_gargoyle:
+  name: 쉿 하는 가고일
+  zone: fallen_belfry
+  location: [2511, -673]   # RPG world: (1400, -1910), the gargoyle on its spire on the cathedral island (docs/WORLD.md §3.8, §3.10, §25)
+  radius: 20
+  discovery_xp: 30000
+  description:
+    - 루포 말로는 저 손가락 끝에 금이 갔다고 한다. 세엘은 루포가 그런 말을 할 때마다 칼집에 손을 얹는다.
+
+velkar_spire:
+  name: 벨카르 첨탑
+  zone: fallen_belfry
+  location: [2252, -1300]   # RPG world: (1640, -2080), the spire and its empty bell frame (docs/WORLD.md §3.8, §25)
+  radius: 30
+  discovery_xp: 30000
+  description:
+    - 종틀은 비어 있고 쇠고리만 흔들린다. 꼭대기 바닥의 금에서 보랏빛 빛이 새어 나온다.

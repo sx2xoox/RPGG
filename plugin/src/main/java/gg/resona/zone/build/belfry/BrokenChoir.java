@@ -122,6 +122,7 @@ public final class BrokenChoir implements SitePlanner {
             plan.anchor(new BlockPlan.Anchor("view", v[0], v[1], v[2], StatueKit.yaw(v[0], v[2], sx, sz),
                     StatueKit.pitch(v[0], v[1] + 1.62, v[2], sx, fy + 10, sz)));
         }
+        BelfryKit.clearShrine(plan, g, w);
         return plan;
     }
 

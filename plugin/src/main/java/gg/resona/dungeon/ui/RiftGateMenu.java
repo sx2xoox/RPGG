@@ -139,6 +139,7 @@ public final class RiftGateMenu extends Menu {
     }
 
     private void click() {
+        gg.resona.ui.menu.MenuService.ownSound();
         viewer.playSound(viewer.getLocation(), Sound.UI_BUTTON_CLICK, 0.4f, 1.4f);
     }
 

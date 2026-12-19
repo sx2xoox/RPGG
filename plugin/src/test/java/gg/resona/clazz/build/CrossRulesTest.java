@@ -56,5 +56,8 @@ class CrossRulesTest {
     void penaltiesAreBelowNative() {
         CrossRules.Limits l = CrossRules.Limits.DEFAULT;
         assertTrue(l.power() < 1 && l.cooldown() > 1);
+        // short pokes are held to the floor, long cooldowns only get the multiplier
+        assertEquals(l.minCooldown(), 3 * l.cooldownScale(3), 1e-9);
+        assertEquals(l.cooldown(), l.cooldownScale(30), 1e-9);
     }
 }

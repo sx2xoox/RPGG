@@ -76,7 +76,7 @@ public final class CompanionMenu extends CosmeticMenu {
     private void tabButton(PlayerSession s, int slot, Kind kind, String model, Material fallback) {
         boolean on = tab == kind;
         List<Component> lore = List.of(line("cosmetic.collection.owned", Text.ph("have", svc.count(s, kind)), Text.ph("total", svc.total(kind))));
-        set(slot, Button.of(icon(model, fallback, line(on ? "cosmetic.ui.tab_on" : "cosmetic.ui.tab_off",
+        set(slot, Button.silent(icon(model, fallback, line(on ? "cosmetic.ui.tab_on" : "cosmetic.ui.tab_off",
                 Text.ph("name", Messages.get("cosmetic.kind." + kind.id()))), lore, on), ctx -> {
             if (tab == kind) return;
             tab = kind;
@@ -104,7 +104,7 @@ public final class CompanionMenu extends CosmeticMenu {
             click();
             refresh();
         });
-        set(49, Button.display(icon("gui/info", Material.PAPER, line("cosmetic.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)),
+        set(49, Button.display(icon("gui/page", Material.PAPER, line("cosmetic.ui.page", Text.ph("page", page + 1), Text.ph("pages", pages)),
                 List.of())));
     }
 
@@ -166,6 +166,9 @@ public final class CompanionMenu extends CosmeticMenu {
                 Messages.send(viewer, "cosmetic.pet.dismissed", Text.ph("name", out.name()));
                 refresh();
             }));
+        } else {
+            // the footer seat stays explained when there is nothing to put away (ART 17.9: blank tooltip carrier)
+            set(47, Button.display(gg.resona.ui.screen.Art.blank(line("cosmetic.pet.dismiss"), lines("cosmetic.pet.none_out"))));
         }
         boolean hide = svc.peek(s).hideOthersPets;
         List<Component> hl = new ArrayList<>(lines("cosmetic.pet.hide_lore"));
@@ -235,6 +238,8 @@ public final class CompanionMenu extends CosmeticMenu {
                 mounts.dismount(viewer, MountController.Reason.VOLUNTARY);
                 refresh();
             }));
+        } else {
+            set(47, Button.display(gg.resona.ui.screen.Art.blank(line("cosmetic.mount.get_off"), lines("cosmetic.mount.not_riding"))));
         }
     }
 

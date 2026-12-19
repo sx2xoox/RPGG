@@ -82,7 +82,7 @@ silent_volley:
       chance: 0.25
       when: {source: skill}
       do:
-        - {type: summon, summon: echo_arrow, duration: 6, interval: 20, coefficient: 0.5, radius: 10, max: 2, element: physical}
+        - {type: summon, summon: echo_arrow, duration: 6, interval: 20, coefficient: 0.5, radius: 8, max: 2, element: physical}
 
 prism_heart:
   items: [prism_heart]

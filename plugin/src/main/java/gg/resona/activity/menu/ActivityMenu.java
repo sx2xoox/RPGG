@@ -147,6 +147,7 @@ public final class ActivityMenu extends Menu {
                 if (tab == t) return;
                 tab = t;
                 page = 0;
+                gg.resona.ui.menu.MenuService.ownSound();
                 viewer.playSound(viewer.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
                 new ActivityMenu(viewer, svc, tab).open();
             }));
@@ -179,7 +180,7 @@ public final class ActivityMenu extends Menu {
             page--;
             refresh();
         }));
-        if (pages > 1) set(49, Button.display(icon("gui/info", Material.BOOK, Messages.item("activity.menu.page",
+        if (pages > 1) set(49, Button.display(icon("gui/page", Material.BOOK, Messages.item("activity.menu.page",
                 Text.ph("page", page + 1), Text.ph("pages", pages)), List.of(), false)));
         if (page < pages - 1) set(50, Button.of(icon("gui/arrow_next", Material.ARROW, Messages.item("activity.menu.next"), List.of(), false), ctx -> {
             page++;

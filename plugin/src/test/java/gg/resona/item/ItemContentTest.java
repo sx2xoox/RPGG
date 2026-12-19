@@ -84,7 +84,7 @@ class ItemContentTest {
                 && d.weaponType() != null && !d.uniqueAffixes().isEmpty()).count();
         assertEquals(18, named);
         c.items.values().stream().filter(d -> d.hasTag("named")).forEach(d -> assertFalse(d.flavor().isEmpty(), d.id()));
-        assertEquals(4, c.sets.size());
+        assertEquals(7, c.sets.size());   // 4 armor sets + 3 accessory sets (content/item_sets/builds.yml)
         c.sets.values().forEach(s -> {
             assertTrue(s.bonuses().containsKey(2) && s.bonuses().containsKey(4), s.id());
             s.pieces().forEach(p -> assertEquals(s.id(), c.items.get(p).setId(), p));
