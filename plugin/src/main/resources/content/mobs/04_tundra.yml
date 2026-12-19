@@ -66,7 +66,7 @@ snow_stalker:
     - "발자국이 두 줄이다. 한 줄은 앞으로, 한 줄은 뒤로 찍혀 있다. 어느 쪽으로 갔는지 아무도 모른다."
 
 frozen_chorister:
-  name: 얼어붙은 성가대원
+  name: 얼어붙은 오라클원
   entity: zombie_villager
   level: [44, 54]
   hp: 0.85

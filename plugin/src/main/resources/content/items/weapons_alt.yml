@@ -1,7 +1,7 @@
 # RESONA item content. Format: docs/modules/item.md
 # 보조 무기 계열(GDD 0.2 무기 자유도): 직업마다 두 번째 무기 계열 x 8구간.
-# 워리어 검과 방패(피해 85%, 피해 감소) / 레인저 쌍단검(90%, 공격 속도) /
-# 메이지 마도서(90%, 스킬 피해) / 클레릭 성종 지팡이(85%, 치유량). 피해 배율은 WeaponType.damageFactor.
+# 뱅가드 검과 방패(피해 85%, 피해 감소) / 윈드체이서 쌍단검(90%, 공격 속도) /
+# 아르카나 마도서(90%, 스킬 피해) / 오라클 성종 지팡이(85%, 치유량). 피해 배율은 WeaponType.damageFactor.
 
 sword_shield_fields:
   name: 파수꾼의 검과 방패
@@ -251,7 +251,7 @@ tome_dunes:
   tags: [weapon, dunes]
 
 tome_tundra:
-  name: 설원 성가대 악보
+  name: 설원 오라클 악보
   category: weapon
   weapon_type: tome
   item_level: [40, 54]
@@ -260,7 +260,7 @@ tome_tundra:
   sell_value: 12
   implicits: [implicit_tome]
   random_drop: true
-  flavor: 설원 성가대가 겨울마다 부르던 악보. 얼었다 녹기를 거듭해서 음표 몇 개는 번졌다.
+  flavor: 설원 오라클이 겨울마다 부르던 악보. 얼었다 녹기를 거듭해서 음표 몇 개는 번졌다.
   tags: [weapon, tundra]
 
 tome_mire:

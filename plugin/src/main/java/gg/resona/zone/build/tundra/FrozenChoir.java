@@ -20,7 +20,7 @@ import gg.resona.zone.worldgen.Dir;
 import java.util.Set;
 
 /**
- * 얼어붙은 성가대 (The Frozen Choir) (docs/WORLD.md §3.5): on the terrace above the western valley eleven singers
+ * 얼어붙은 오라클 (The Frozen Choir) (docs/WORLD.md §3.5): on the terrace above the western valley eleven singers
  * stand in a half circle, frozen mid-hymn — hooded, books open, heads lifted, and over each mouth the last note they
  * sang hangs as a slim crystal of ice. Their choirmaster stands before them with his arm still raised for the next
  * beat. Behind them the apse of the chapel they sang in: a curve of calcite columns, most broken, one arch still

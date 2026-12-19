@@ -182,7 +182,7 @@ hush_vanguard:
     - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
 
 grand_cantor:
-  name: 성가대장
+  name: 오라클장
   entity: illusioner
   rank: elite
   level: [95, 100]
@@ -208,7 +208,7 @@ grand_cantor:
     - {id: choir_call, type: summon, summon: hush_zealot, count: 2, max_summons: 2, cooldown: 30, cast: 1.5}
     - {id: fade, type: teleport_behind, cooldown: 14, cast: 0.6, coefficient: 1.2, range: [6, 20]}
   lore:
-    - "교단 성가를 지휘한다. 지휘봉을 내리면 그 자리의 모든 소리가 사라진다."
+    - "교단 찬가를 지휘한다. 지휘봉을 내리면 그 자리의 모든 소리가 사라진다."
 
 # ---------------------------------------------------------------- 지역 보스
 

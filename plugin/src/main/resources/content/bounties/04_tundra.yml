@@ -89,13 +89,13 @@ bounty_tundra_pilgrims:
 
 bounty_tundra_choir:
   kind: daily
-  title: 소리 없는 성가대
-  summary: "성가대원이 입을 벌리고 다가옴. 노래는 안 들림. 척후대"
+  title: 소리 없는 오라클
+  summary: "오라클원이 입을 벌리고 다가옴. 노래는 안 들림. 척후대"
   zone: hushed_tundra
   levels: [41, 55]
   weight: 10
   objectives:
-    - {type: kill, mob: frozen_chorister, count: 6, text: 얼어붙은 성가대원 처치}
+    - {type: kill, mob: frozen_chorister, count: 6, text: 얼어붙은 오라클원 처치}
   rewards:
     reputation: {bellwardens: 15}
 

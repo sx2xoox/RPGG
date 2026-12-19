@@ -15,7 +15,7 @@ import gg.resona.zone.worldgen.BlockSpec;
 import gg.resona.zone.worldgen.Dir;
 
 /**
- * 부서진 성가대석 (The Broken Choir), the second waystone of the Fallen Belfry (docs/WORLD.md §3.8): the roofless choir
+ * 부서진 오라클석 (The Broken Choir), the second waystone of the Fallen Belfry (docs/WORLD.md §3.8): the roofless choir
  * of a fallen church on its island above the clouds (top ≈ 205).
  *
  * <p>The choir runs west → east (portal toward the bridge up from Last Landing, apse toward the crown shard): a

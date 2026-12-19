@@ -34,7 +34,7 @@ note_mirror_queen_isera: {type: monster, mob: mirror_queen_isera, author: 사막
 note_frost_wolf: {type: monster, mob: frost_wolf, author: 기사단 척후병 이수, text: "울음 없이 다가옵니다. 눈 위 발자국으로만 확인 가능. 불에 약함. 냉기는 거의 통하지 않음."}
 note_hushed_knight: {type: monster, mob: hushed_knight, author: 기사단 척후병 이수, text: "갑옷 소리가 나지 않으니 귀로 거리를 재지 마십시오. 신성 계열 공격에 약함. 문장 지운 자리는 보지 마십시오. 기분이 나빠집니다."}
 note_snow_stalker: {type: monster, mob: snow_stalker, author: 퇴역 부채잡이 노르만, text: "발자국 두 줄 중에 깊은 쪽이 진짜라네. 할퀴기 전에 일어서니 그때 뒤로 빠지게. 불을 무서워하지."}
-note_frozen_chorister: {type: monster, mob: frozen_chorister, author: 퇴역 부채잡이 노르만, text: "떨림이 커지면 곧 노래를 한다네. 들으면 손이 굳어. 불로 녹이면 노래가 끊기지. 성가대였던 이들이라 마음이 편치는 않네."}
+note_frozen_chorister: {type: monster, mob: frozen_chorister, author: 퇴역 부채잡이 노르만, text: "떨림이 커지면 곧 노래를 한다네. 들으면 손이 굳어. 불로 녹이면 노래가 끊기지. 오라클였던 이들이라 마음이 편치는 않네."}
 note_frosthorn_goat: {type: monster, mob: frosthorn_goat, author: 목동 아이 포포, text: "설원 염소도 들판 숫양처럼 발 구르고 박아. 근데 고드름 때문에 더 아파. 오나 언니가 그랬어."}
 note_rime_wing: {type: monster, mob: rime_wing, author: 기사단 척후병 이수, text: "바람이 멎는 순간 하강합니다. 눈보라가 잦아들면 머리 위를 확인하십시오. 냉기 저항 높음."}
 note_frostbitten_pilgrim: {type: monster, mob: frostbitten_pilgrim, author: 들꽃 순례자 오나, text: "목에 건 표식 보이면 가져와 주세요. 이름을 확인하고 싶어요. 불을 쓰면 표식이 녹아요. 그러니까… 다른 걸로 부탁해요."}

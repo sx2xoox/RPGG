@@ -233,7 +233,7 @@ prism_sage_weapon:
   tags: [weapon, set]
 
 ashen_choir_helmet:
-  name: 잿빛 성가대 투구
+  name: 잿빛 오라클 투구
   category: armor
   slot: helmet
   armor_type: heavy
@@ -249,7 +249,7 @@ ashen_choir_helmet:
   tags: [armor, set]
 
 ashen_choir_chest:
-  name: 잿빛 성가대 흉갑
+  name: 잿빛 오라클 흉갑
   category: armor
   slot: chest
   armor_type: heavy
@@ -265,7 +265,7 @@ ashen_choir_chest:
   tags: [armor, set]
 
 ashen_choir_legs:
-  name: 잿빛 성가대 다리갑옷
+  name: 잿빛 오라클 다리갑옷
   category: armor
   slot: legs
   armor_type: heavy
@@ -281,7 +281,7 @@ ashen_choir_legs:
   tags: [armor, set]
 
 ashen_choir_boots:
-  name: 잿빛 성가대 철장화
+  name: 잿빛 오라클 철장화
   category: armor
   slot: boots
   armor_type: heavy
@@ -297,7 +297,7 @@ ashen_choir_boots:
   tags: [armor, set]
 
 ashen_choir_weapon:
-  name: 잿빛 성가대 종망치
+  name: 잿빛 오라클 종망치
   category: weapon
   weapon_type: bellhammer
   item_level: [25, 150]

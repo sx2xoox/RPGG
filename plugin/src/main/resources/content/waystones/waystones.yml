@@ -72,7 +72,7 @@ tundra_bellward_camp:
   map_slot: 2
 
 tundra_frozen_choir:
-  name: 언 성가대 신전
+  name: 언 오라클 신전
   zone: hushed_tundra
   location: [-560, 1330]
   facing: north
@@ -106,8 +106,8 @@ deep_descent:
   facing: east
   map_slot: 22
 
-# 종탑 신전(docs/WORLD.md §3.8, §25). RPG 월드에서는 world/layout.yml 자리 — 마지막 착륙지 광장, 부서진 성가대석 바닥(신전 둘레 r 10.5 비움).
-# map_slot 은 layout 의 소켓(북쪽 = 성가대석 7, 남쪽 = 착륙지 16)에 맞췄다.
+# 종탑 신전(docs/WORLD.md §3.8, §25). RPG 월드에서는 world/layout.yml 자리 — 마지막 착륙지 광장, 부서진 오라클석 바닥(신전 둘레 r 10.5 비움).
+# map_slot 은 layout 의 소켓(북쪽 = 오라클석 7, 남쪽 = 착륙지 16)에 맞췄다.
 belfry_last_landing:
   name: 기사단 선착장 신전
   zone: fallen_belfry
@@ -116,7 +116,7 @@ belfry_last_landing:
   map_slot: 16
 
 belfry_broken_choir:
-  name: 부서진 성가대석 신전
+  name: 부서진 오라클석 신전
   zone: fallen_belfry
   location: [1800, 1800]   # RPG world: (800, -1660), on the choir floor of the Broken Choir
   facing: south

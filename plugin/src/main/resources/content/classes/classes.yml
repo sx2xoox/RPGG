@@ -3,7 +3,7 @@
 # weapons.<무기 계열>.kit_item: 캐릭터 생성 시 지급하는 무기(일반 등급, 아이템 레벨 1).
 
 vanguard:
-  name: 워리어
+  name: 뱅가드
   epithet: 먼저 뛰어드는 전사
   description:
     - 대검이나 검과 방패로 적의 한가운데를 가르는 근접 전사.
@@ -43,7 +43,7 @@ vanguard:
   ultimate: titans_fall
   specs:
     breaker:
-      name: 버서커
+      name: 타이탄
       role: 광역 강타
       archetype: area
       description:
@@ -72,7 +72,7 @@ vanguard:
             area: false
             per_rank: -0.10
     guardian:
-      name: 팔라딘
+      name: 이지스
       role: 방패 · 도발 · 보호막
       archetype: tank
       description:
@@ -100,7 +100,7 @@ vanguard:
             per_rank: 0.10
 
 seeker:
-  name: 레인저
+  name: 윈드체이서
   epithet: 바람을 읽는 사냥꾼
   description:
     - 활로는 멀리서, 쌍단검으로는 가까이서 급소를 노린다.
@@ -140,7 +140,7 @@ seeker:
   ultimate: storm_of_arrows
   specs:
     sniper:
-      name: 스나이퍼
+      name: 데드아이
       role: 단일 고피해
       archetype: single
       description:
@@ -166,7 +166,7 @@ seeker:
             kinds: [skill]
             per_rank: 0.10
     trapper:
-      name: 트래퍼
+      name: 트랩마스터
       role: 덫 · 독 · 제어
       archetype: area
       description:
@@ -196,7 +196,7 @@ seeker:
             per_rank: -0.15
 
 arcanist:
-  name: 메이지
+  name: 아르카나
   epithet: 공명편을 캐묻는 학자
   description:
     - 지팡이와 마도서로 화염·냉기·번개의 공명을 다루는 마법사.
@@ -320,7 +320,7 @@ arcanist:
             per_rank: 0.08
 
 cantor:
-  name: 클레릭
+  name: 오라클
   epithet: 종소리로 싸우는 사제
   description:
     - 종망치와 성종 지팡이로 신성한 울림을 퍼뜨린다.
@@ -378,7 +378,7 @@ cantor:
   ultimate: grand_toll
   specs:
     hymnist:
-      name: 세인트
+      name: 세라핌
       role: 치유 · 버프
       archetype: support
       description:
@@ -423,7 +423,7 @@ cantor:
             per_rank: 0.08
 
 lasher:
-  name: 브레이커
+  name: 체인리퍼
   epithet: 공기를 찢는 채찍
   description:
     - 채찍과 사슬낫으로 사거리 끝을 노리는 중거리 전사.
@@ -498,7 +498,7 @@ lasher:
   ultimate: first_crack
   specs:
     binder:
-      name: 바인더
+      name: 소울바인더
       role: 결박 · 끌어오기
       archetype: area
       description:
@@ -512,7 +512,7 @@ lasher:
           - 기본 공격 피해 -40%, 단일 대상 스킬 피해 -20%.
           - 받는 피해 -12%, 최대 생명력 +10%.
           - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
-        # 받는 피해·생명력(adv critic 2): 브레이커는 가벼운 갑옷(레인저와 같은 생명력)을 입고 4.5~7칸에서 싸운다. 원거리
+        # 받는 피해·생명력(adv critic 2): 체인리퍼는 가벼운 갑옷(윈드체이서와 같은 생명력)을 입고 4.5~7칸에서 싸운다. 원거리
         # 직업처럼 거리를 벌려 둘 수 없어 같은 레벨 무리에 몇 초 만에 쓰러졌다. 두 전문화 모두 같은 값이다.
         effects:
           - type: damage_taken
@@ -568,7 +568,7 @@ lasher:
             per_rank: 0.10
 
 dancer:
-  name: 블레이드 댄서
+  name: 윈드댄서
   epithet: 바람을 접는 춤꾼
   description:
     - 철선과 쌍선을 휘둘러 바람 칼날을 날린다.
@@ -646,7 +646,7 @@ dancer:
   ultimate: twelve_fans
   specs:
     bladedancer:
-      name: 소드댄서
+      name: 게일댄서
       role: 근접 반격 · 바람 칼날
       archetype: single
       description:
@@ -658,7 +658,7 @@ dancer:
         description:
           - 가림새·맞받기 피해 +15%, 가림새 재사용 대기 -10%.
           - 박자가 있을 때 주는 피해 +6%. 받는 피해 -15%, 최대 생명력 +15%.
-        # 받는 피해·생명력(adv critic 2): 블레이드 댄서는 비전술사와 같은 로브를 입고 철선 2.8칸에서 싸운다. 30레벨 소드댄서가 같은
+        # 받는 피해·생명력(adv critic 2): 윈드댄서는 아르카나와 같은 로브를 입고 철선 2.8칸에서 싸운다. 30레벨 게일댄서가 같은
         # 레벨 몹 셋에게 3초 만에 쓰러졌다. 근접 직업 가운데 가장 얇아서 두 전문화 모두에 넣었다.
         effects:
           - type: damage_taken

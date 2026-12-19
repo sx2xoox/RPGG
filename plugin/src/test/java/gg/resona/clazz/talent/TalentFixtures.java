@@ -42,7 +42,7 @@ final class TalentFixtures {
             specs.put(id, new SpecDef(id, id, "role", List.of("x"), "gui/spec/" + id, SpecDef.Archetype.SINGLE, List.of(), "p",
                     List.of("p"), List.of(DAMAGE)));
         }
-        return new ClassDef("vanguard", "워리어", "", List.of(), "", 1, "hp", gg.resona.stat.Stat.STRENGTH,
+        return new ClassDef("vanguard", "뱅가드", "", List.of(), "", 1, "hp", gg.resona.stat.Stat.STRENGTH,
                 gg.resona.stat.Stat.VITALITY, Map.of(), null, Map.of(), List.of(), List.of(), List.of(), specs, null);
     }
 

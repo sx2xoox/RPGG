@@ -187,7 +187,7 @@ class SkillTooltipTextTest {
     static List<String> menuTooltip(SkillDef s, int rank, boolean byWeapon) {
         List<Component> lore = new ArrayList<>();
         lore.add(Component.text(s.name() + " 1/5"));
-        String tag = s.tags().contains("ultimate") ? "궁극기" : s.spec() != null ? "전직 · 소드댄서" : null;
+        String tag = s.tags().contains("ultimate") ? "궁극기" : s.spec() != null ? "전직 · 게일댄서" : null;
         if (byWeapon) tag = tag == null ? "든 무기 계열에 따라 동작이 바뀐다" : tag + " · 든 무기에 따라 바뀐다";
         if (tag != null) lore.add(Component.text(tag));
         lore.add(Component.empty());

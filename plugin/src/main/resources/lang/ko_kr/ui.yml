@@ -55,7 +55,7 @@ ui:
         village: "<c:text>옛 물레방아 신전</c:text>"
         camp: "<c:text>광산촌 신전</c:text>"
         oasis: "<c:text>마른 오아시스 신전</c:text>"
-        tundra: "<c:text>언 성가대 신전</c:text>"
+        tundra: "<c:text>언 오라클 신전</c:text>"
       fare: "<c:gold><gold> 골드</c:gold>"
       fare_tip: "<c:muted>요금</c:muted> <c:gold><gold> 골드</c:gold>"
       travel:

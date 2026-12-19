@@ -254,7 +254,7 @@ last_bellwarden_grave:
     - 비석에 이름 대신 종 치는 횟수가 새겨져 있다. 마흔한 번.
 
 broken_choir:
-  name: 부서진 성가대석
+  name: 부서진 오라클석
   zone: fallen_belfry
   location: [2443, 889]   # RPG world: (800, -1660), the roofless choir and its leaning organ pipes (docs/WORLD.md §3.8, §25)
   radius: 24

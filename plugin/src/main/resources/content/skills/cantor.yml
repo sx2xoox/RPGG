@@ -1,4 +1,4 @@
-# 클레릭 기본 스킬 8종. 형식: docs/modules/clazz.md
+# 오라클 기본 스킬 8종. 형식: docs/modules/clazz.md
 # 치유량 = 평균 무기 피해 × coefficient × 주능력치 배율 + 대상 최대 생명력 × percent (치유량 % 적용).
 
 holy_smite:
@@ -51,9 +51,9 @@ holy_smite:
 
 healing_chant:
   class: cantor
-  name: 치유 성가
+  name: 치유 찬가
   description:
-    - 짧은 성가로 아군 하나를 치유하고 재생 효과를 건다.
+    - 짧은 찬가로 아군 하나를 치유하고 재생 효과를 건다.
     - 바라보는 아군이 없으면 자신을 치유한다.
   material: glistering_melon_slice
   level: 1

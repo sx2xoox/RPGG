@@ -1,7 +1,7 @@
 package gg.resona.ui.screen.text;
 
 /**
- * Korean particles that depend on the last syllable of the word before them ("워리어를" / "클레릭을"),
+ * Korean particles that depend on the last syllable of the word before them ("뱅가드를" / "오라클을"),
  * so screen text never needs the "을(를)" fallback. Non-Hangul endings: digits and Latin letters by
  * their Korean reading of the common cases, otherwise the consonant form.
  */
@@ -23,10 +23,10 @@ public final class Josa {
     }
 
     private static int digitOrLatin(char ch) {
-        // 영(0) 일 이 삼 사 오 육 칠 팔 구: 1 3 6 7 8 0 end in a consonant (일=ㄹ)
+        // 영(0) 일 이 삼 사 오 육 칠 팔 구: 1 3 6 7 8 0 end in a consonant (일=ㄹ). 뱅가드 'r' is consonant-final.
         return switch (Character.toLowerCase(ch)) {
             case '1', '7', '8', 'l' -> 8;
-            case '0', '3', '6', 'm', 'n' -> 1;
+            case '0', '3', '6', 'm', 'n', 'r' -> 1;
             case '2', '4', '5', '9' -> 0;
             default -> 1;
         };

@@ -1,4 +1,4 @@
-"""Seeker (레인저) skill motifs - 12x12 grids on the uncommon-green plate (keys: skill_icons.py KEYS).
+"""Seeker (윈드체이서) skill motifs - 12x12 grids on the uncommon-green plate (keys: skill_icons.py KEYS).
 
 Visual language: ash-wood arrows (wood 8/9) with steel heads and green fletching (xp E/e), red targets,
 leather / steel trap hardware, poison = xp green.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ultimate effect display models of the lasher (브레이커) and dancer (블레이드 댄서) advanced kit.
+"""Ultimate effect display models of the lasher (체인리퍼) and dancer (윈드댄서) advanced kit.
 
     python3 tools/pack/art/skill_fx_c.py              # write models, atlases, items/fx_skills_c.yml, previews
     python3 tools/pack/art/skill_fx_c.py --preview    # previews only

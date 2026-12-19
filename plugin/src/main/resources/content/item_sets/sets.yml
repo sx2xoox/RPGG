@@ -11,7 +11,7 @@ bellwarden_oath:
 
 windrunner:
   name: 모래바람
-  flavor: [유리 사구를 하루 만에 건넜다는 레인저들의 장비. 장화 밑창이 유난히 얇다.]
+  flavor: [유리 사구를 하루 만에 건넜다는 윈드체이서들의 장비. 장화 밑창이 유난히 얇다.]
   pieces: [windrunner_helmet, windrunner_chest, windrunner_legs, windrunner_boots, windrunner_weapon]
   bonuses:
     '2': {move_speed_percent: 0.08, dodge_chance: 0.04}
@@ -26,8 +26,8 @@ prism_sage:
     '4': {magic_damage_percent: 0.2, skill_damage_percent: 0.12}
 
 ashen_choir:
-  name: 잿빛 성가대
-  flavor: [잿빛 늪 수도원 성가대가 입던 갑주. 성가대가 왜 갑주까지 입었는지는 늪에 살아 보면 안다.]
+  name: 잿빛 오라클
+  flavor: [잿빛 늪 수도원 오라클이 입던 갑주. 오라클이 왜 갑주까지 입었는지는 늪에 살아 보면 안다.]
   pieces: [ashen_choir_helmet, ashen_choir_chest, ashen_choir_legs, ashen_choir_boots, ashen_choir_weapon]
   bonuses:
     '2': {healing_percent: 0.15, health_regen: 25.0}

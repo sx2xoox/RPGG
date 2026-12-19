@@ -215,7 +215,7 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 
 | 글리프 | 규격 | 없을 때 |
 |---|---|---|
-| `icon.skill.<skill id>` (스킬 76종 중 60종 — 브레이커·블레이드 댄서 16종만 있음, 시작 로그·`/rpghud glyphs` 에 개수) | 16×16, 폰트 `resona:hud` 계열, ascent −1(슬롯 x + 2 에 그림), 바닐라 아이템 `skill/<id>` 아이콘과 같은 그림 | 슬롯 틀·키·쿨다운만 보이고 아이콘 칸이 빈다(텍스트 HUD 는 이름 표시) |
+| `icon.skill.<skill id>` (스킬 76종 중 60종 — 체인리퍼·윈드댄서 16종만 있음, 시작 로그·`/rpghud glyphs` 에 개수) | 16×16, 폰트 `resona:hud` 계열, ascent −1(슬롯 x + 2 에 그림), 바닐라 아이템 `skill/<id>` 아이콘과 같은 그림 | 슬롯 틀·키·쿨다운만 보이고 아이콘 칸이 빈다(텍스트 HUD 는 이름 표시) |
 | `hud.time.dawn`, `day`, `dusk`, `night` | 나침반 그룹(ascent 10, 높이 15), 폭 13 안팎, 나침반 틀 오른쪽 +2px | Galmuri 글자 `새벽/낮/황혼/밤` |
 | 액션바 알림 줄: `hud.toast.left_<6종>`, `hud.toast.right`, `hud.toast.mid_<1..128>` 의 변형 `@toast0`, `@toast1`, `@toast2` | 같은 그림, ascent 31 / 48 / 65 (`hud_catalog.py` 의 toast 그룹에 `variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}`) | 알림이 상단 2–5번 줄에 그려짐 |
 | 액션바 알림 문구 폰트 `resona:screen/body_-15`, `body_-32`, `body_-49` | `resourcepack/fonts/screen/fonts.yml` body `tops` 에 −15, −32, −49 추가(TTF provider 3개, shift −19/−36/−53). `screen_fonts.json` 에 반영 | 위와 같음(줄마다 아트와 폰트가 모두 있어야 함) |

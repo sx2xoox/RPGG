@@ -51,7 +51,7 @@ set_prism_sage_4:
 
 set_ashen_choir_4:
   set: {id: ashen_choir, pieces: 4}
-  name: 늪 위의 성가
+  name: 늪 위의 찬가
   description: [신성 피해를 주면 반경 6칸의 아군이 최대 생명력의 2.5%만큼 회복하고 3초 동안 재생을 얻는다. (4초에 한 번)]
   axis: [support, element]
   procs:

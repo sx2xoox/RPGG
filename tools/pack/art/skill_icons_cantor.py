@@ -1,4 +1,4 @@
-"""Cantor (클레릭) skill motifs - 12x12 grids on the set-teal plate (keys: skill_icons.py KEYS).
+"""Cantor (오라클) skill motifs - 12x12 grids on the set-teal plate (keys: skill_icons.py KEYS).
 
 Visual language: gold bells (gold ramp, lit left), holy light (holy ramp, no outline), teal resonance rings
 (set ramp), healing = xp green, judgment = gold chains / blades.

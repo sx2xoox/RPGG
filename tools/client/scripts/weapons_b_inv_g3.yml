@@ -12,7 +12,7 @@ steps:
   - wait: 8
   - click: {button: left, x: 798, y: 339}   # empty alcove I (fresh account, see header)
   - wait: 3
-  - click: {button: left, x: 729, y: 732}   # class: 워리어
+  - click: {button: left, x: 729, y: 732}   # class: 뱅가드
   - wait: 3
   - click: {button: left, x: 958, y: 822}   # 이 직업으로
   - wait: 3

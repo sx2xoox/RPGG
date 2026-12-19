@@ -177,7 +177,7 @@ final class MyScreen extends Screen {
 | `screen.card.l.selected` / `.r.selected` | 145×36 | 〃 | 고른 캐릭터 카드: 판 가장자리 안쪽 금테, 청록 새김선 + 청록 보석(선택 화면) |
 | `screen.crest.empty` / `screen.crest.locked` (+ 변형) | 32×32 | 직업 문장과 같음 | 빈 슬롯(속 빈 방패 + 금 십자) / 잠긴 슬롯(강철 테 방패 + 자물쇠) |
 | `screen.card.accent` | 2×24 | 카드 바깥 끝, 카드 위 + 6 | 직업 색 막대(tint, 지금은 안 씀) |
-| `screen.crest.<class>` (+`@card2`, `@banner`, `@medal`) | 30×32 | 카드 0줄 y 19 / 카드 2줄 y 55 / 깃발 x -46 y 32 / 메달 x 72 y 25 | 직업 문장 방패(`gen/screen_crests.py`): 금테, 직업색 바탕, 위 청록 보석, 워리어 대검 · 레인저 엇갈린 화살 · 메이지 수정 지팡이 · 클레릭 금 간 종과 울림 호. `Art.crest(id, CrestAt)` |
+| `screen.crest.<class>` (+`@card2`, `@banner`, `@medal`) | 30×32 | 카드 0줄 y 19 / 카드 2줄 y 55 / 깃발 x -46 y 32 / 메달 x 72 y 25 | 직업 문장 방패(`gen/screen_crests.py`): 금테, 직업색 바탕, 위 청록 보석, 뱅가드 대검 · 윈드체이서 엇갈린 화살 · 아르카나 수정 지팡이 · 오라클 금 간 종과 울림 호. `Art.crest(id, CrestAt)` |
 | `screen.medallion` / `.danger` | 46×46 | x 65, y 18 | 확인 창 가운데 메달(금 고리, 징 8개). danger = 보라 징 + 붉은 안쪽 고리(삭제). 안에 문장 |
 | `screen.facts` | 228×37 | x 2, y 32 | 직업 상세 사실 판(줄 위 34/46/58, 점선 구분) |
 | `screen.table.l` / `.r` | 142×61 ×2 | x -54 / 88, y 140 | 아래 패널 비교 표: 머리줄 위 142 + 금선, 줄무늬 줄 154..190 |
@@ -192,7 +192,7 @@ final class MyScreen extends Screen {
 를 그리며 전진폭도 틀어져 뒤 글자가 모두 밀린다. 그래서 패널·표는 반쪽으로 나눈다. `screens.py` 가 빌드 때 이를 검사한다.
 
 색 의미(ART.md): 금 = 제목·주 버튼, 청록 = 공명/플레이어 쪽 선택(고른 무기, 선택 보석), 보라 = 적·위험(삭제 메달 징)만.
-직업 이름은 직업색(워리어 hp, 레인저 uncommon, 메이지 rare, 클레릭 set), 라벨은 muted, 값은 text.
+직업 이름은 직업색(뱅가드 hp, 윈드체이서 uncommon, 아르카나 rare, 오라클 set), 라벨은 muted, 값은 text.
 
 아이템 모델: `screen/blank`(투명 — 툴팁만 있는 칸), `screen/option`(목록 글머리표). 버튼 아이콘은 기존 `gui/*`(back, arrow_prev/next,
 confirm, cancel, close, slot_locked) 를 쓴다. 바닐라 재스킨: `container/anvil/text_field(_disabled)` 를 잉크색으로(모루 이름 칸이 패널 구멍 안에 보인다).

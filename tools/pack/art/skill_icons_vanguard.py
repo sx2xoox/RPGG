@@ -1,4 +1,4 @@
-"""Vanguard (워리어) skill motifs - 12x12 grids on the hp-red plate (keys: tools/pack/art/skill_icons.py KEYS).
+"""Vanguard (뱅가드) skill motifs - 12x12 grids on the hp-red plate (keys: tools/pack/art/skill_icons.py KEYS).
 
 Visual language: steel greatsword / heater shield, red resonance energy (hp ramp), stone ground (ash ramp).
 """

@@ -1,4 +1,4 @@
-# 클레릭 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# 오라클 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
 # kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
 
 holy_smite_fire:
@@ -36,7 +36,7 @@ healing_chant_ward:
   skill: healing_chant
   kind: extra
   tier: 1
-  name: 지키는 성가
+  name: 지키는 찬가
   description: [회복과 함께 4초 동안 최대 생명력 5%의 보호막을 씌운다. 회복량은 15% 줄어든다.]
   changes:
     power: 0.85
@@ -47,7 +47,7 @@ healing_chant_round:
   skill: healing_chant
   kind: form
   tier: 2
-  name: 둘러 부르는 성가
+  name: 둘러 부르는 찬가
   description: [한 사람이 아니라 내 둘레의 아군 모두를 회복한다. 한 사람이 받는 회복량은 45% 줄어든다.]
   changes:
     form: {type: nova, radius: 6, power: 0.55}
@@ -56,7 +56,7 @@ healing_chant_swift:
   skill: healing_chant
   kind: extra
   tier: 3
-  name: 빠른 성가
+  name: 빠른 기도
   description: [시전이 40% 빨라지는 대신 공명력을 1.3배 쓴다.]
   changes: {cast_time: 0.6, cost: 1.3}
 

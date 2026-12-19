@@ -298,7 +298,7 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 | `silent_king_orvin` | skeleton · 보스 · 1.9 | S + P | 어두운 왕의 강철 + 어깨에서 자라 오른 비대칭 얼음 결정 무리(P, 크게 — 16블록 보스 실루엣), `wings` 층 찢긴 보라 왕실 망토(밑단 서리), 3D 머리 = 얼음 결정이 왕관처럼 솟은 투구 + 눈 틈 푸른 빛. 손 기존 `mob/orvin_blade` | `mob_orvin`, `mob_body/orvin_helm`, `mob_body/orvin_ice` |
 | `snow_stalker` | polar_bear · 일반 | P | 북극곰 몸 + 엉덩이에 붙은 두 번째 얼굴 가면(눈 덮인 나무껍질 가면 — 어느 쪽이 머리인지 헷갈림 = 발자국 두 줄 로어) + 등 위 회색 긴 털 갈기 | `mob_body/snow_stalker_mask`, `mob_body/snow_stalker_mane` |
 | `snow_stalker_elder` (09) | polar_bear · 정예 · 1.2 | P | 같은 부품 + 주둥이 흰 센털 덮개 | `mob_body/stalker_elder_muzzle` |
-| `frozen_chorister` | zombie_villager · 일반 | S | 남색 성가대 가운 + 흰 중백의(서리 굳은 주름), 밑단 고드름. 3D 머리 = 입을 벌린 채 언 얼굴 + 성가대 모자, 입 안 얼음 결정(노래가 얼어붙음). 손 = 얼어붙은 악보 책 | `mob_frozen_chorister`, `mob_body/chorister_head`, `mob/frozen_hymnal` |
+| `frozen_chorister` | zombie_villager · 일반 | S | 남색 오라클 가운 + 흰 중백의(서리 굳은 주름), 밑단 고드름. 3D 머리 = 입을 벌린 채 언 얼굴 + 오라클 모자, 입 안 얼음 결정(노래가 얼어붙음). 손 = 얼어붙은 악보 책 | `mob_frozen_chorister`, `mob_body/chorister_head`, `mob/frozen_hymnal` |
 | `frosthorn_goat` | goat · 일반 · 1.3 | P (바닐라 뿔 끔) | 위로 곧게 뻗은 얼음 뿔 한 쌍(고드름 3단, 끝 투명 하늘) + 턱 얼음 수염 | `mob_body/frosthorn_horns` |
 | `frosthorn_goat_screamer` (09) | goat · 정예 · 1.37 | P | 같은 뿔 + 부푼 목 주머니 부품 | `mob_body/screamer_throat` |
 | `rare_old_horn` (10) | goat · 희귀 · 1.9 | P | 한쪽만 거대하게 휜 회색 돌 뿔, 반대쪽은 부러진 밑동, 흰 긴 수염, 등에 낡은 기사단 깃발 조각(보라 테) | `mob_body/old_horn_horn`, `mob_body/old_horn_banner` |
@@ -347,8 +347,8 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 | `hush_zealot` | vindicator · 일반 | swap→piglin_brute + S (대안 H+P) | 윤기 없는 검은 교단 로브 + 금 새김 띠 한 줄, 보라 허리띠. 3D 머리 = 입 자리에 금실 X 자가 꿰매진 검은 두건 가면(침묵). 손 기존 `mob/hush_axe` | `mob_hush_zealot`, `mob_body/zealot_hood` |
 | `zealot_flagellant` (09) | vindicator · 정예 · 1.1 | 광신도 계열 | 같은 로브, 등이 찢겨 붉은 상처 줄, 손 = 새 채찍 | `mob_zealot_flagellant`, `mob/flagellant_scourge` |
 | `rare_bell_thief` (10) | vindicator · 희귀 · 1.15 | swap→piglin_brute + S (대안 H+P) | 회색 도둑 망토 + 허리에 훔친 종추 3개, 3D 머리 = 얼굴 가린 회색 두건 + 보라 천 조각 | `mob_bell_thief`, `mob_body/bell_thief_hood` |
-| `hush_cantor` | illusioner · 일반 | swap→zombie_villager + S (대안 H+P) | 검은 성가 로브 + 보라 영대 + 금 종 단추, 3D 머리 = 입을 크게 벌린 금 가면(소리 없는 노래, 입 안 검정) | `mob_hush_cantor`, `mob_body/cantor_mask` |
-| `grand_cantor` | illusioner · 정예 · 1.25 | 독창자와 같음 | 독창자 계열 + 높은 성가대장 관 + `wings` 층 보라 망토, 손 = 끝에 금 종 달린 지휘봉 | `mob_grand_cantor`, `mob_body/grand_cantor_head`, `mob/cantor_baton` |
+| `hush_cantor` | illusioner · 일반 | swap→zombie_villager + S (대안 H+P) | 검은 찬가 로브 + 보라 영대 + 금 종 단추, 3D 머리 = 입을 크게 벌린 금 가면(소리 없는 노래, 입 안 검정) | `mob_hush_cantor`, `mob_body/cantor_mask` |
+| `grand_cantor` | illusioner · 정예 · 1.25 | 독창자와 같음 | 독창자 계열 + 높은 오라클장 관 + `wings` 층 보라 망토, 손 = 끝에 금 종 달린 지휘봉 | `mob_grand_cantor`, `mob_body/grand_cantor_head`, `mob/cantor_baton` |
 | `bell_ember` | blaze · 일반 | R (흔들림 + 회전) | 깨진 종 청동 조각 하나(두꺼운 곡면 + 깨진 단면 주황 불빛, 밝기 15), 주위를 도는 작은 파편 3(별 부품), 아래 불씨 꼬리. 블레이즈 막대 없음 | `mob_body/bell_ember`, `mob_body/bell_ember_shard` |
 | `bell_ember_cold` (09) | blaze · 정예 · 1.05 | R (원본 모델) | 녹청·하늘 차가운 단면 | `mob_body/bell_ember_cold`, `mob_body/bell_ember_shard_cold` |
 | `hush_executioner` | piglin_brute · 일반 · 1.15 | S | 검은 가죽 처형인 조끼 + 맨팔 붕대 + 무거운 장화, 3D 머리 = 눈구멍만 있는 검은 원뿔 두건(끝이 뒤로 처짐 — 16블록 실루엣) + 두건 위 금 종 한 점. 손 기존 `mob/executioner_axe` | `mob_hush_executioner`, `mob_body/executioner_hood` |
@@ -522,8 +522,8 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 | `hush_zealot` | H+P, **기반 숨김**(`hide_base: true`): 3D 머리 `zealot_hood`(입 자리 금실 X 자 검은 두건 — 일리저 머리·코를 모두 덮음) + 로브 `zealot_robe`(검은 교단 로브 + 금 새김 띠 + 보라 허리띠, 팔짱 위를 덮는 앞판, 발끝까지) + 손 `mob/hush_axe`(기존) | 교전 중 도끼가 소매 없이 로브 앞에 뜬다(손·팔이 안 그려짐) |
 | `zealot_flagellant` (09) | 기반 숨김, 같은 두건 + `flagellant_robe`(등이 찢겨 붉은 상처 줄) + 손 `mob/flagellant_scourge`(새 채찍) | 같음 |
 | `rare_bell_thief` (10) | 기반 숨김, 3D 머리 `bell_thief_hood`(회색 두건 + 보라 천 조각) + `bell_thief_cloak`(회색 도둑 망토 + 허리 종추 3, 보라 테) | 같음 |
-| `hush_cantor` | 3D 머리 `cantor_mask`(입을 크게 벌린 금 가면, 입 안 검정) + `cantor_robe`(검은 성가 로브 + 보라 영대 + 금 종 단추) | 교전 중 바닐라 환술사의 파란 소매가 로브 앞으로 나온다 — 환술사는 투명해도 몸을 그려서(바닐라 `IllusionerRenderer`) 기반 숨김이 안 된다 |
-| `grand_cantor` | 3D 머리 `grand_cantor_head`(가면 + 높은 성가대장 관) + `grand_cantor_robe`(로브 + 뒤로 늘어진 보라 망토) + 손 `mob/cantor_baton` | 같음 |
+| `hush_cantor` | 3D 머리 `cantor_mask`(입을 크게 벌린 금 가면, 입 안 검정) + `cantor_robe`(검은 찬가 로브 + 보라 영대 + 금 종 단추) | 교전 중 바닐라 환술사의 파란 소매가 로브 앞으로 나온다 — 환술사는 투명해도 몸을 그려서(바닐라 `IllusionerRenderer`) 기반 숨김이 안 된다 |
+| `grand_cantor` | 3D 머리 `grand_cantor_head`(가면 + 높은 오라클장 관) + `grand_cantor_robe`(로브 + 뒤로 늘어진 보라 망토) + 손 `mob/cantor_baton` | 같음 |
 | `archbishop_serban` (보스 1.6) | 기반 숨김(시전 때 드는 소환사 팔이 안 보임), 3D 머리 `serban_mitre`(높은 금테 주교관 + 금 종 꼭지, 흰 수염) + `serban_vestment`(보라·검정 제의, 금 자수 띠, 지우다 만 기사단 종 문장, 금테 긴 망토) + 등 뒤 `serban_rose`(깨진 장미창 고리, 보라·자홍 유리 + 흑암 틀 — 보스 실루엣) + 손 `mob/serban_crozier`(종 모양 홀) | 장미창은 돌지 않는다: 부품 `spin` 은 세로축 회전이라 등 뒤 원판이 몸을 쓸고 지나간다. 바퀴처럼 도는 회전(앞뒤 축)은 리그 API 에 없다 |
 | `hush_crossbowman` | H+P: 3D 머리 `hush_kettle_hat`(검은 쇠 케틀 햇 + 금 테) + `hush_tunic`(검은 교단 튜닉) + `hush_quiver`(종이쪽 감긴 볼트통). 석궁 바닐라 | — |
 | `hush_executioner` | S `mob_hush_executioner`(검은 가죽 조끼 + 맨팔 붕대 + 무거운 장화) + 3D 머리 `executioner_hood`(눈구멍 원뿔 두건, 끝이 뒤로 처짐, 금 종 한 점) + 손 `mob/executioner_axe`(기존) | — |

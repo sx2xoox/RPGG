@@ -113,21 +113,21 @@ bounty_belfry_echoes:
 
 bounty_belfry_elites:
   kind: weekly
-  title: 변절 기사와 성가대장
-  summary: "변절 기사와 성가대장이 함께 순찰함. 기사단 선착장"
+  title: 변절 기사와 오라클장
+  summary: "변절 기사와 오라클장이 함께 순찰함. 기사단 선착장"
   zone: fallen_belfry
   levels: [92, 100]
   weight: 10
   objectives:
     - {type: kill, mob: hush_vanguard, text: 변절 기사 처치}
-    - {type: kill, mob: grand_cantor, text: 성가대장 처치}
+    - {type: kill, mob: grand_cantor, text: 오라클장 처치}
   rewards:
     reputation: {bellwardens: 50}
 
 bounty_belfry_serban:
   kind: weekly
   title: 대주교 세르반
-  summary: "대주교가 성가대석에서 내려옴. 기사단 마지막 상륙대"
+  summary: "대주교가 오라클석에서 내려옴. 기사단 마지막 상륙대"
   zone: fallen_belfry
   levels: [97, 100]
   weight: 8

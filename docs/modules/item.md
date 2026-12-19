@@ -113,10 +113,10 @@ items.rollAndDrop("zone_tundra_elite", killer, mob.getLocation(), mobLevel);
 
   | 직업 | 주 계열 (배율 · 고정 접사) | 보조 계열 (배율 · 고정 접사) |
   |---|---|---|
-  | 워리어 | `greatsword` 대검 (1.0 · 물리 피해%) | `sword_shield` 검과 방패 (0.85 · 피해 감소) |
-  | 레인저 | `bow` 활 (1.0 · 치명타 확률) | `daggers` 쌍단검 (0.9 · 공격 속도) |
-  | 메이지 | `staff` 지팡이 (1.0 · 마법 피해%) | `tome` 마도서 (0.9 · 스킬 피해%) |
-  | 클레릭 | `bellhammer` 종망치 (1.0 · 신성 피해%) | `bellstaff` 성종 지팡이 (0.85 · 치유량) |
+  | 뱅가드 | `greatsword` 대검 (1.0 · 물리 피해%) | `sword_shield` 검과 방패 (0.85 · 피해 감소) |
+  | 윈드체이서 | `bow` 활 (1.0 · 치명타 확률) | `daggers` 쌍단검 (0.9 · 공격 속도) |
+  | 아르카나 | `staff` 지팡이 (1.0 · 마법 피해%) | `tome` 마도서 (0.9 · 스킬 피해%) |
+  | 오라클 | `bellhammer` 종망치 (1.0 · 신성 피해%) | `bellstaff` 성종 지팡이 (0.85 · 치유량) |
 
   무기 계열별 기본 공격·스킬 동작 차이는 전투/직업 모듈이 `RpgItemView.def().weaponType()` 으로 구분한다.
 - **검과 방패의 보조손 방패(표시 전용)**: 주 손 모델은 칼만 그리고(`<id>_blade`), 방패는 `OffhandShieldDisplay`(`item/equip`)가
@@ -178,9 +178,9 @@ items.rollAndDrop("zone_tundra_elite", killer, mob.getLocation(), mobLevel);
 greatsword_tundra:
   name: 서리강철 대검
   category: weapon            # weapon|armor|accessory|relic|material|consumable|quest|gem|scroll|token|ammo(material 은 반드시 minecraft:arrow)
-  weapon_type: greatsword     # greatsword·sword_shield(워리어) | bow(material 은 반드시 minecraft:bow)·daggers(레인저)
-                              # | staff·tome(메이지) | bellhammer·bellstaff(클레릭)
-  # armor_type: heavy         # heavy(워리어·클레릭) | light(레인저) | robe(메이지)
+  weapon_type: greatsword     # greatsword·sword_shield(뱅가드) | bow(material 은 반드시 minecraft:bow)·daggers(윈드체이서)
+                              # | staff·tome(아르카나) | bellhammer·bellstaff(오라클)
+  # armor_type: heavy         # heavy(뱅가드·오라클) | light(윈드체이서) | robe(아르카나)
   # slot: helmet              # 방어구 helmet|chest|legs|boots, 장신구 ring|amulet (무기 main_hand, 유물 relic 자동)
   # classes: [vanguard]       # 생략 시 무기/방어구 종류의 직업
   item_level: [40, 54]        # 정수 또는 [min, max] 또는 {min, max}. 1..150
@@ -316,7 +316,7 @@ zone_tundra_boss:
 | 전설 고유 무기 | 12 | 직업당 3(최소 ilvl 25/40·55/85), 고유 접사 2개 + 설명 문구 |
 | 방어구 베이스 | 96 | 중갑/경갑/로브 × 4부위 × 8구간, 장비 에셋 `<구간>_<종류>` |
 | 장신구·유물 | 24 | 반지/목걸이/유물 × 8구간 |
-| 세트 | 4 세트 × 5부위 = 20 | 종지기의 맹세(워리어), 모래바람(레인저), 천문대 학자(메이지), 잿빛 성가대(클레릭). ilvl 25–150 |
+| 세트 | 4 세트 × 5부위 = 20 | 종지기의 맹세(뱅가드), 모래바람(윈드체이서), 천문대 학자(아르카나), 잿빛 오라클(오라클). ilvl 25–150 |
 | 지역 재료 | 21 | 7지역 × 3 |
 | 물약 | 16 | 생명력/공명력 × 8구간 |
 | 접사 | 85 | 접두 20, 접미 20, 고정 14, 고유 31(전설 24 + 신화 풀 7) |
@@ -477,12 +477,12 @@ forge: {...}   # §10.6
 | `set_bellwarden_oath` | 금 간 종 문장 중갑(`steel` + `gold`) |
 | `set_windrunner` | 바람 문양 경갑(`leather` + `cyan`) |
 | `set_prism_sage` | 프리즘 무늬 로브(`cloth` + 무지갯빛 결정은 `cyan`/`epic` 램프로) |
-| `set_ashen_choir` | 잿빛 성가대 중갑(`steel` 어두운 톤 + `holy`) |
+| `set_ashen_choir` | 잿빛 오라클 중갑(`steel` 어두운 톤 + `holy`) |
 
 **직업 변형과 3D 투구** (`ItemModels` 색인 + `ItemStacks.apply(…, holderClass)`, 디자인은 `docs/ART.md` "방어구 디자인 언어"):
 
 - 팩에 `assets/resona/items/<model>__<직업>.json` 이 있으면 그 직업 소지자의 방어구는 그 모델을, `assets/resona/equipment/<asset>__<직업>.json`
-  이 있으면 그 장비 에셋을 쓴다(예: `heavy_chest_tundra__cantor`, `tundra_heavy__cantor` — 성가자의 망토). 없으면 기본값. 고르는 기준은
+  이 있으면 그 장비 에셋을 쓴다(예: `heavy_chest_tundra__cantor`, `tundra_heavy__cantor` — 오라클의 망토). 없으면 기본값. 고르는 기준은
   `TooltipContext.classId()`(렌더 시점 소지자)이고 렌더 서명에 선택한 모델·에셋이 들어가므로 직업이 바뀌면 다음 갱신에서 다시 그린다.
 - 투구의 아이템 정의 최상위 모델이 `minecraft:select` on `minecraft:display_context` 이면 3D 투구로 본다: `equippable` 에 `asset_id` 를
   넣지 않는다 → 클라이언트 `CustomHeadLayer` 가 아이템 모델의 `head` 표시로 머리에 그린다(인벤토리·손·바닥은 같은 정의의 평면 아이콘).

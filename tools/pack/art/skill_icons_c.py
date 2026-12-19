@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skill and spec icons for the lasher (브레이커) and dancer (블레이드 댄서) classes.
+"""Skill and spec icons for the lasher (체인리퍼) and dancer (윈드댄서) classes.
 
     python3 tools/pack/art/skill_icons_c.py             # write sprites
     python3 tools/pack/art/skill_icons_c.py --preview   # + resourcepack/build/previews/skill_icons_c.png

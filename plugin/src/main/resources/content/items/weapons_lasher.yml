@@ -1,5 +1,5 @@
 # RESONA item content. Format: docs/modules/item.md
-# 브레이커 무기 2계열 x 8구간. 설계: docs/modules/clazz_new_classes.md §6.
+# 체인리퍼 무기 2계열 x 8구간. 설계: docs/modules/clazz_new_classes.md §6.
 # 채찍(피해 100%, 방어 관통) / 사슬낫(90%, 흡혈). 피해 배율은 WeaponType.damageFactor.
 # 운반체는 모델이 없을 때만 보인다. 우클릭 동작이 없거나(가죽·깃털·종이) 막혀 있는(괭이) 재질만 쓴다.
 
