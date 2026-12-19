@@ -40,7 +40,7 @@ public final class StagStatue implements SitePlanner {
 
     public static final String SITE = "stag_rock";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
 
     /** Body heading (WORLD.md degrees, 0 = east). */
     static final double BODY_YAW = 0;
@@ -683,7 +683,7 @@ public final class StagStatue implements SitePlanner {
         double[] t = target(f);
         // view corridors (WORLD.md §3.3; view1 moved per PLAN.md §4: the old point is behind a ridge)
         corridor(plan, g, "view1", -925, -957, t);
-        corridor(plan, g, "view1_old", -905, -955, t);
+        look(plan, "view1_old", new double[]{-904.5, g.top(-905, -955) + 1, -954.5}, t);   // behind a ridge: no lane
         corridor(plan, g, "view2", -870, -1080, t);
         corridor(plan, g, "view3", -840, -1125, t);
         // the drawing's camera: right front three-quarter, slightly from below
@@ -703,6 +703,23 @@ public final class StagStatue implements SitePlanner {
     private static void corridor(BlockPlan plan, Ground g, String name, double x, double z, double[] t) {
         double y = g.top((int) Math.floor(x), (int) Math.floor(z)) + 1;
         look(plan, name, new double[]{x + 0.5, y, z + 0.5}, t);
+        clearSight(plan, g, x + 0.5, y + 1.62, z + 0.5, t);
+    }
+
+    /**
+     * Opens the sight line from a viewpoint to the statue through the forest: a small glade round the standing spot
+     * and a narrow lane of felled trees along the line (only where the line runs low enough for a crown to cut it),
+     * stopping at the rock's own clearing. The rust forest otherwise closes every corridor within a few years of
+     * growth: the first client pass stood view1 under an autumn oak with the stag showing only its legs.
+     */
+    static void clearSight(BlockPlan plan, Ground g, double ex, double ey, double ez, double[] t) {
+        double dx = t[0] - ex, dz = t[2] - ez, len = Math.hypot(dx, dz);
+        for (double d = 0; d < len - 22; d += 3) {
+            double px = ex + dx * d / len, pz = ez + dz * d / len, ly = ey + (t[1] - ey) * d / len;
+            int gy = g.top((int) Math.floor(px), (int) Math.floor(pz));
+            if (ly - gy > 30) continue;   // the line clears any crown here
+            plan.sweep(BlockPlan.SweepOp.circle(px, pz, d < 1 ? 7 : 3.5, gy + 1, (int) Math.ceil(ly) + 4, 6));
+        }
     }
 
     private static void orbit(BlockPlan plan, Ground g, String name, Frame f, double bearing, double pitch, double dist, double[] at) {
@@ -711,6 +728,7 @@ public final class StagStatue implements SitePlanner {
         double y = at[1] + Math.sin(p) * dist - 1.62;
         y = Math.max(y, g.top((int) Math.floor(x), (int) Math.floor(z)) + 1.5);
         look(plan, name, new double[]{x, y, z}, at);
+        clearSight(plan, g, x, y + 1.62, z, at);
     }
 
     /** Anchor with feet at {@code eye - 1.62} looking at {@code at} (Minecraft yaw/pitch). */

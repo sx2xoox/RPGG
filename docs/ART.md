@@ -1452,7 +1452,7 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 |---|---|
 | `tools/pack/art/mob_bodies_common.py` | `Body`(3D 리그 부품·3D 머리·손, `cosmetic_models.Creature` 문법: 발 y=0, 앞 −Z, x 중심 8), `Shell`(64×32 장비 층 `humanoid`·`humanoid_leggings`·`wings`·`wolf_body`), 쓰기(`write_bodies`·`write_shells`), 미리보기(`body_sheet`·`humanoid_sheet`·`wolf_sheet`). 배치 생성기는 import 만 한다 |
 | `tools/pack/art/mob_bodies_1.py` (+ `_rigs.py`, `_shells.py`) | 들판·녹슨 숲. 실행하면 `models/mob_body/*`, `textures/item/mob_body/*`, `sprites/equipment/mob_*`, `sprites/item/mob/*`(새 손 모델), `items/mob_bodies_1.yml`, `equipment/mob_bodies_1.yml`, 미리보기 `resourcepack/build/previews/mob_bodies/1/` |
-| `tools/pack/art/mob_bodies_2.py` (+ `_heads`, `_hands`, `_skins`, `_wolves`, `_parts`, `_rigs`) | 유리 사구·침묵의 설원. 같은 출력 + `items/mob_bodies_2.yml`·`equipment/mob_bodies_2.yml`, 새 손 모델 스프라이트는 `sprites/item/mob_body/`(`mob_visuals.py` 가 `sprites/item/mob/` 를 지우므로), 미리보기 `resourcepack/build/previews/mob_bodies/2/`(`rigs_*.png` = R 리그, `rig_heads.png` = 이세라 머리). 검수 `tools/client/scripts/gen_mob_bodies_2.py --rigs/--rest` |
+| `tools/pack/art/mob_bodies_2.py` (+ `_heads`, `_hands`, `_skins`, `_wolves`, `_parts`, `_rigs`) | 유리 사구·침묵의 설원. 같은 출력 + `items/mob_bodies_2.yml`·`equipment/mob_bodies_2.yml`, 새 손 모델 스프라이트는 `sprites/item/mob_body/`(`mob_visuals.py` 가 `sprites/item/mob/` 를 지우므로), 미리보기 `resourcepack/build/previews/mob_bodies/2/`(`rigs_*.png` = R 리그, `rig_heads.png` = 이세라 머리). 검수 `tools/client/scripts/gen_mob_bodies_2.py --rigs/--rest`(결과 `resourcepack/build/screens/polish/mobs2/impl/`). 2026-12-19 기준 서버 쪽 부착만 확인, 실제 클라이언트 검수 미완 — `mob_bodies.md` §6.4 |
 | `tools/pack/art/mob_bodies_3.py` (+ `_rigs`, `_shells`, `_casters`) | 잿빛 늪·공허 심연(28종). 같은 출력 + `items/mob_bodies_3.yml`·`equipment/mob_bodies_3.yml`, 손 모델 스프라이트 `sprites/item/mob_body/`, 미리보기 `resourcepack/build/previews/mob_bodies/3/`(`bodies_*.png` 리그·부품·로브, `heads.png`, `shells.png`, `hands.png`). 검수 `tools/client/scripts/gen_mob_bodies_3.py` → `resourcepack/build/screens/polish/mobs3/impl/` |
 | `tools/pack/art/mob_bodies_4.py` (+ `_cult`, `_rigs`) | 무너진 종탑 + 월드 보스(15종). 같은 출력 + `items/mob_bodies_4.yml`·`equipment/mob_bodies_4.yml`, 손 모델 스프라이트 `sprites/item/mob_body/`, 미리보기 `resourcepack/build/previews/mob_bodies/4/`(`heads_*.png`, `robes_*.png`, `rigs_*.png`, `shells.png`, `hands.png`). `_cult.robe()` 는 배치 3 심연 사제 로브도 쓴다. 검수 `tools/client/scripts/gen_mob_bodies_4.py` → `resourcepack/build/screens/polish/mobs4/impl/` |
 
@@ -1821,3 +1821,54 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 성가자는 `--class cantor`) 
 - 메뉴 배경: `tools/pack/gen/builds_menus.py`(폰트 `resona:menu_builds`, `glyphs/menu_builds.yml`) →
   `menu.bg.engrave`(위 4번 칸 장식 받침과 금 팔, 금 줄기가 네 카드 칸 19·21·23·25 로 갈라지는 금테 받침대, 40번 둥근 "빼기" 홈)·
   `menu.bg.cross`(4번 칸 수정 테, 맞물린 고리 상감, 직업 탭 11–15 금 레일, 28–34·37–43 금테 7×2 격자).
+
+
+## 누락 아트·바닐라 문구 채우기 (missing-art)
+
+`/rpgadmin validate`(·시작 자가 점검)가 "없음"으로 적던 글리프·모델과, 한국어 클라이언트에 남은 바닐라 기본 문구를 채운 작업.
+
+| 무엇 | 파일 | 생성기 |
+|---|---|---|
+| 메뉴 배경 7장 `menu.bg.party_finder` · `guild_bank` · `guild_progress` · `guild_log` · `profession_mastery` · `rift` · `rift_leaderboard` (상자 6줄 176×221, 폰트 `resona:menu_extra`) | `resourcepack/glyphs/menu_extra.yml` | `tools/pack/gen/menus_extra.py` (칸 위치는 각 Java 메뉴의 `set()` 칸을 그대로 따름) |
+| 탭 목록 로고 `tab.logo` 96×14 (ascent 13, 폰트 `resona:tab`) | `resourcepack/glyphs/tab.yml` | `menus_extra.py` `tab_logo` |
+| 파티장 왕관 `icon.ui.party_leader` 9×8 (폰트 `resona:icons_extra`, 파티 HUD 이름 앞) | `resourcepack/glyphs/icons_extra.yml`, `sprites/icon/ui/party_leader.yml` | 손으로 그린 스프라이트 |
+| 캐릭터 정보 `gui/stat/*` 11종, 튜토리얼 `gui/tutorial/*` 13종, 균열 `gui/rift/*` 10종, 꾸밈 상점 `gui/shop` | `resourcepack/items/polish_icons.yml`, `sprites/item/polish/` | `tools/pack/art/polish_icons.py` (+ `_stat`, `_tutorial`, `_rift`) |
+| 도감 몬스터 초상 `gui/codex/mob/<id>` 99종(도감에 오르는 몬스터 전부) | `resourcepack/items/codex_portraits.yml`, `sprites/item/codex/mob/` | `tools/pack/art/codex_portraits.py` (+ `_a` 들판·녹슨 숲, `_b` 사구·설원, `_c` 늪·심연, `_d` 종탑·월드 보스·변종·희귀) |
+| 파티 아이콘 다시 그림: 허브 `gui/feature/party`, 업적 `gui/achievement/party` | `tools/pack/gen/gui_icons.py` `PAINTED["party"]`, `tools/pack/art/progression_icons.py` | |
+| 갑판장 대화 초상 `screen.portrait.deckhand` 48×48 | `resourcepack/glyphs/portraits.yml` | `tools/pack/gen/portraits.py` `deckhand_skin` (게임 속 NPC 엔티티가 없는 인물이라 초상용 스킨을 직접 칠함: 남색 털모자, 그을린 얼굴, 짧은 수염, 목에 감은 밧줄, 반쯤 감은 눈) |
+| 바닐라 문구 덮어쓰기 | `resourcepack/src/assets/minecraft/lang/ko_kr.json` = `en_us.json` (같은 내용) | 손으로 씀 |
+
+### 도감 초상 규칙
+- 모든 초상이 같은 16×16 틀을 쓴다: 잉크 외곽선 + 모서리를 깎은 1텍셀 테, 테 금속 = 등급(일반 강철, 정예 금, 챔피언 보라,
+  보스 금 + 붉은 모서리 보석, 월드 보스 금 + 청록 보석), 안쪽 12×12 바탕 = 지역 색(위 반은 밝게, 위·왼쪽 테 아래 1텍셀 그림자).
+  지역 색: 들판 `dye_moss`, 녹슨 숲 `rust.0`/`ink.1`, 사구 `cyan.1/0`, 설원 `dye_indigo.1/0`, 늪 `set.1/0`(짙은 청록),
+  심연 `vio.1/0`, 종탑 `legendary.1`/`cloth.1`(노을 호박 위 포도주색). 늪·종탑은 처음에 검은 바탕이었는데, 재·그을음·흑암 몸
+  (잿빛 까마귀, 종지기, 침묵교단 두건, 가고일)이 바탕에 묻혀 밝은 바탕으로 바꿨다.
+- 흉상은 14×14 모티프를 틀 위에 얹는다. 가운데 줄 아래는 테가 흉상을 자르고(어깨가 틀에서 끝남), 위쪽은 뿔·귀·모자 챙·관이
+  테를 넘어 나올 수 있다 — 1배에서 초상마다 실루엣이 달라지는 이유.
+- 각 초상은 게임 속 몸 브리프(docs/modules/mob_bodies.md §5)의 실루엣·재질·강조색 하나를 따른다. 변종(09)·희귀(10)는 원본 그림에
+  브리프의 재채색·표식을 덧댄다(`variant(..., patch=[(줄, "??M??")])`, `?` = 원본 유지). 09·10 의 지역은 파일 안 지역 머리 주석에서 읽는다.
+- 어두운 천·돌 몸은 한 톤으로 칠하지 않는다: 왼쪽 위 밝은 가장자리(`ink.6`) · 몸(`ink.4`/`ink.5`) · 오른쪽 그림자(`ink.2`/`ink.3`)
+  세 톤(침묵교단 광신도·처형인, 가고일 날개 뼈대).
+- 미리보기: `python3 tools/pack/art/codex_portraits.py --preview` → `resourcepack/build/previews/codex/`
+  (`codex_portraits_x2.png`·`_x3.png` = 도감 칸 크기 GUI 2·3, `_zoom.png` = 8배 + 이름).
+- 검수용 명령 `/rpgprog codex kills <player> <mob|all> <n>`(처치 수를 바로 정함)으로 모든 초상을 도감 창에 띄운다.
+
+### 파티 아이콘
+허브 버튼(`gui/feature/party`)은 사람 셋이 한 덩어리로 뭉쳐 보이던 마스크를 앞사람(밝고 온전) + 뒷사람(한 단 어둡고 앞사람
+외곽선에 가려짐) 둘로 다시 그렸다. 업적(`gui/achievement/party`)은 회색 투구 셋이 아령처럼 읽히던 그림을, 머리 사이에 외곽선
+2px 를 둔 세 사람(가운데 사람이 한 머리 크고 앞, 피부색 셋·머리색 셋, 빨강·초록·파랑 겉옷)으로 바꿨다.
+
+### 바닐라 문구 (ko_kr · en_us 덮어쓰기)
+게임 UI 말투(평서형, 짧게)로 덮는 키: 사망 화면(`deathScreen.title` "쓰러졌다", 하드코어 "여정이 끝났다", 점수 줄 두 키는 빈 문자열로
+숨김, `respawn` "다시 일어나기", `titleScreen` "서버에서 나가기", 나가기 확인), 일시 정지(`menu.*`), 설정 첫 화면(`options.*` 항목 이름),
+접속·접속 끊김·추방(`connect.*`, `disconnect.*`, `multiplayer.disconnect.*`), 발전 과제 알림(`advancements.toast.*`, 채팅 알림),
+채팅 입력창·링크 확인(`chat.*`, `chat_screen.*`), 주변 플레이어 창, 소리 분류, 상자·작업대 제목, 바닐라 튜토리얼 알림.
+`en_us.json` 은 영어 클라이언트에서도 같은 문구가 나오게 같은 내용이다. 경어체("~습니다", "~세요")는 남기지 않는다.
+
+### 검수 기록
+- 실제 클라이언트 GUI 2: 갑판장 대화 초상(HUD 대화 상자) `resourcepack/build/screens/polish/art/impl/run1_g2/01_deckhand_offer_first.png`.
+- 도감 초상 99장 미리보기(GUI 2·3 칸 크기, 8배): `resourcepack/build/previews/codex/`.
+- 검수 스크립트: `tools/client/scripts/gen_missing_art_impl.py` → `missing_art_impl_g2.yml`·`_g3.yml`
+  (도감 1–4쪽, 캐릭터 정보, 업적, 파티·파티 찾기, 길드 금고·성장·기록, 숙련, 균열·순위, 튜토리얼, 탭 목록, 채팅, 발전 과제 알림,
+  일시 정지·설정, 사망 화면, 추방 화면). 결과는 `resourcepack/build/screens/polish/art/impl/g2`·`g3`.

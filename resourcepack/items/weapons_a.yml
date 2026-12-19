@@ -61,8 +61,11 @@ items:
     icon: {sprite: item/weapon/sword_shield_fields}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_fields_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_fields_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_fields_blade}
+  weapon/sword_shield_fields_offhand:
+    type: model
+    model: weapon3d/sword_shield_fields_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_fields}, particle: {sprite: item/weapon/sword_shield_fields}}
   weapon/sword_shield_rustwood:
     type: model
     model: weapon3d/sword_shield_rustwood
@@ -70,8 +73,11 @@ items:
     icon: {sprite: item/weapon/sword_shield_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_rustwood_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_rustwood_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_rustwood_blade}
+  weapon/sword_shield_rustwood_offhand:
+    type: model
+    model: weapon3d/sword_shield_rustwood_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_rustwood}, particle: {sprite: item/weapon/sword_shield_rustwood}}
   weapon/sword_shield_dunes:
     type: model
     model: weapon3d/sword_shield_dunes
@@ -79,8 +85,11 @@ items:
     icon: {sprite: item/weapon/sword_shield_dunes}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_dunes_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_dunes_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_dunes_blade}
+  weapon/sword_shield_dunes_offhand:
+    type: model
+    model: weapon3d/sword_shield_dunes_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_dunes}, particle: {sprite: item/weapon/sword_shield_dunes}}
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/sword_shield_tundra:
     type: model
@@ -89,8 +98,11 @@ items:
     icon: {sprite: item/hero/icon/sword_shield_tundra}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: hero/sword_shield_tundra_tp_r}
-      - {when: [thirdperson_lefthand], model: hero/sword_shield_tundra_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: hero/sword_shield_tundra_blade}
+  weapon/sword_shield_tundra_offhand:
+    type: model
+    model: hero/sword_shield_tundra_offhand
+    textures: {"0": {sprite: item/hero/3d/sword_shield_tundra}, particle: {sprite: item/weapon/sword_shield_tundra}}
   weapon/sword_shield_mire:
     type: model
     model: weapon3d/sword_shield_mire
@@ -98,8 +110,11 @@ items:
     icon: {sprite: item/weapon/sword_shield_mire}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_mire_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_mire_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_mire_blade}
+  weapon/sword_shield_mire_offhand:
+    type: model
+    model: weapon3d/sword_shield_mire_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_mire}, particle: {sprite: item/weapon/sword_shield_mire}}
   weapon/sword_shield_deep:
     type: model
     model: weapon3d/sword_shield_deep
@@ -107,8 +122,11 @@ items:
     icon: {sprite: item/weapon3d/icon/sword_shield_deep}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_deep_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_deep_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_deep_blade}
+  weapon/sword_shield_deep_offhand:
+    type: model
+    model: weapon3d/sword_shield_deep_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_deep}, particle: {sprite: item/weapon/sword_shield_deep}}
   weapon/sword_shield_belfry:
     type: model
     model: weapon3d/sword_shield_belfry
@@ -116,8 +134,11 @@ items:
     icon: {sprite: item/weapon/sword_shield_belfry}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_belfry_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_belfry_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_belfry_blade}
+  weapon/sword_shield_belfry_offhand:
+    type: model
+    model: weapon3d/sword_shield_belfry_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_belfry}, particle: {sprite: item/weapon/sword_shield_belfry}}
   weapon/sword_shield_resonant:
     type: model
     model: weapon3d/sword_shield_resonant
@@ -125,8 +146,11 @@ items:
     icon: {sprite: item/weapon/sword_shield_resonant}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand], model: weapon3d/sword_shield_resonant_tp_r}
-      - {when: [thirdperson_lefthand], model: weapon3d/sword_shield_resonant_tp_l}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_resonant_blade}
+  weapon/sword_shield_resonant_offhand:
+    type: model
+    model: weapon3d/sword_shield_resonant_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_resonant}, particle: {sprite: item/weapon/sword_shield_resonant}}
   weapon/daggers_fields:
     type: model
     model: weapon3d/daggers_fields

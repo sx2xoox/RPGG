@@ -26,6 +26,7 @@ import gg.resona.item.content.ItemSetParser;
 import gg.resona.item.content.LootTableParser;
 import gg.resona.item.drop.GroundDrops;
 import gg.resona.item.equip.EquipmentManager;
+import gg.resona.item.equip.OffhandShieldDisplay;
 import gg.resona.item.equip.TooltipRefresher;
 import gg.resona.item.guard.AntiDupeScanner;
 import gg.resona.item.guard.ConsumableListener;
@@ -61,6 +62,7 @@ public final class ItemModule implements RpgModule, Listener {
     private AntiDupeScanner dupes;
     private BukkitTask ticker;
     private ForgeService forge;
+    private OffhandShieldDisplay offhandShields;
 
     @Override
     public String id() {
@@ -118,6 +120,9 @@ public final class ItemModule implements RpgModule, Listener {
         pm.registerEvents(new gg.resona.item.guard.BowAmmo(plugin, service), plugin);
         pm.registerEvents(forge, plugin);
         pm.registerEvents(this, plugin);
+        offhandShields = new OffhandShieldDisplay(plugin);
+        pm.registerEvents(offhandShields, plugin);
+        offhandShields.start();
 
         drops.start();
         ticker = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
@@ -157,6 +162,7 @@ public final class ItemModule implements RpgModule, Listener {
     @Override
     public void disable(ResonaPlugin plugin) {
         if (ticker != null) ticker.cancel();
+        if (offhandShields != null) offhandShields.stop();
         if (drops != null) drops.shutdown();
         if (forge != null) forge.shutdown();
     }

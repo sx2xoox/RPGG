@@ -122,9 +122,13 @@ THIRD_PERSON = {
     # plane and leans well forward of vertical. A greatsword is carried heavy, low: the tip ~10 deg below the
     # horizontal in front of the legs (world angle = elev + 18), the long grip and pommel behind the fist; 0.74
     # keeps the tip off the ground through the walk swing (+-20 deg) and only brushes it at the sprint extreme.
-    "greatsword": ("edge", -28, 0, 0.74),
-    # the shield is strapped to the forearm in third person (tp variant models, forearm_shield below) and the
-    # left hand spins the item 180 deg about the blade so the shield stays on the outer side
+    # fix2 (vanguard critic 2, issue 5: "reads as a one-handed thrust, not a heavy two-hander"): the tip comes down
+    # to ~24 deg below the horizontal (elev -42), the blade sloping from the hip to a point in front of the feet -
+    # a heavy blade let down to hang from the fist. Vanilla has no two-handed melee arm pose (only the crossbow /
+    # spear use poses, which would change the item's behaviour), so the weight has to come from the angle.
+    "greatsword": ("edge", -42, 0, 0.74),
+    # fix2: the main hand draws the sword alone (<id>_blade); the shield is a separate off-hand display item
+    # (offhand_shield below). The left-hand spin keeps the edge orientation the reviewed sword had.
     # r12: 15 deg (world ~33, ~57 deg forward of vertical) - a relaxed one-hand hold along the arm (feedback 4)
     "sword_shield": ("edge", 15, 0, 0.6, "spin"),
     # the knotted second kris hangs from the pommel: at 20 deg (world ~38) it trails back-down from the fist
@@ -216,34 +220,35 @@ def third_person(spec, hold, hands_preset):
     return {"thirdperson_righthand": right, "thirdperson_lefthand": left}
 
 
-# sword_shield third person: the fist holds the sword grip and the shield is strapped to the forearm, in a
-# third-person-only variant model (items.py context_models). r9 only slid the shield parts outward and up the arm, so
-# its long axis kept following the blade (30 deg off the arm, the lower edge under the fist). r11 turned the parts
-# about model X towards the forearm, which left the shield face flat on the outer side of the arm: from the front and
-# the back (the two most common views) it was a 1 px sliver, gone at 10 blocks and while walking (vanguard critic r2).
-# r12: the shield is carried like a real strapped shield, its face turned ~45 deg about the forearm towards the front
-# (outward-forward), so people in front see the face and people behind see the strapped back, both at ~0.7 of the
-# side width (fix1: 35 deg left the tall deep almond a sliver from the front). Element boxes take one rotation each, so the plate is first given an exact quarter turn about model X
-# (baked into the box coordinates, faces moved round with it) and then one element rotation; the combination closest
-# to (face = outward-forward, top = up the forearm) is searched per hand. Placement: no shield texel inside the arm
-# box (|y| over the arm depth -> outside its outer face), centred front-to-back on the arm, up the forearm.
-# The shield cannot move to the other arm: a display transform rides on the holding arm (walking and swinging
-# would carry it through the body); an off-hand display-only copy would need per-viewer equipment packets (see
-# docs/ART.md "검과 방패 3인칭").
-SHIELD_FOREARM = {"inner": 2.1, "y": -2.0, "z": 5.0, "face": 45.0, "scale": 1.12}
-MAX_ELEMENT_ROT = 45.0
-ARM_BOX = {"x": (-2.0, 2.0), "y": (-4.0, 0.0)}      # item space of the holding arm (px), FIST at its centre line
+# sword_shield (vanguard fix2, reviewer: "nobody carries a sword and a shield on the same forearm"): r9-r12 baked the
+# shield into a third-person variant of the main-hand model, strapped to the SWORD forearm, with the left arm hanging
+# empty. Now the item is split in two models drawn from the same atlas:
+#   <id>_blade    the sword alone; the main-hand item draws it in every hand context (context_models), the full
+#                 sword-and-shield model stays for the icon, the ground and item frames.
+#   <id>_offhand  the shield alone, a separate display-only item. The plugin (item/equip/OffhandShieldDisplay) shows
+#                 it in the off-hand of sword_shield wielders with per-viewer equipment packets (never a real item;
+#                 a real off-hand item wins). Its display block straps it to the forearm of the OTHER arm.
+# Off-hand shield, third person (outward frame of the holding arm: +x outward, +y forward, +z up the arm toward the
+# shoulder; FIST (0, -2, 1.5), arm box x -2..2, y -4..0): the plate face (model +X) turns ``face`` degrees from the
+# outer side toward the front - people in front see the face, people behind the strapped back, people at the side
+# the face at an angle - and its top (model +Y) runs up the forearm. The back of the shield (straps) rests against
+# the outer-front edge of the forearm (x 2, y 0), the plate centred on that edge, ``z`` px up the arm. A display
+# transform has no 45-degree limit, so the plate keeps its authored boxes.
+# The left hand applies its entry as S R S (S = x mirror) in an arm space whose +x points into the body: in the
+# outward frame the model appears mirrored, so the left entry maps model -X (the mirrored face) onto the face
+# direction - the shield faces outward on either arm with its texture the right way round.
+OFFHAND_SHIELD = {"face": 45.0, "z": 4.0, "scale": 0.72, "gap": 0.15,
+                  # first person (outward frame of the screen side: +x toward the screen edge, +y up, +z toward the
+                  # camera): face turned ``turn`` deg toward the screen centre, top leaning ``lean`` deg inward,
+                  # centre ``at`` px from the hand origin (lower left corner like a vanilla shield)
+                  "fp_turn": 28.0, "fp_lean": 8.0, "fp_at": (1.0, 3.25, -1.0), "fp_scale": 0.4,
+                  "gui_scale": 0.82, "fixed_scale": 1.0, "ground_scale": 0.5}
+ARM_EDGE = (2.0, 0.0)                               # outer-front edge of the holding forearm (x, y), outward frame
 
 
 def _is_shield(e):
     nm = e.get("name", "")
     return e["from"][0] >= 9.0 or "strap" in nm or "buckle" in nm
-
-
-def _rx(deg, v):
-    a = math.radians(deg)
-    c, s_ = math.cos(a), math.sin(a)
-    return (v[0], c * v[1] - s_ * v[2], s_ * v[1] + c * v[2])
 
 
 def _axis_m(axis, deg):
@@ -252,36 +257,6 @@ def _axis_m(axis, deg):
 
 def _apply(M, v):
     return [sum(M[i][j] * v[j] for j in range(3)) for i in range(3)]
-
-
-def _quarter(e, q, c):
-    """Bake a quarter turn ``q`` (+-90 / 180, about model X through ``c``) into box ``e``: centre and extents move,
-    the faces move round with it (+90: up -> south -> down -> north -> up; east/west turn in place)."""
-    if not q:
-        return
-    for _ in range(int(abs(q) // 90)):
-        step = 90.0 if q > 0 else -90.0
-        f, t_ = e["from"], e["to"]
-        bc = [(f[i] + t_[i]) / 2 for i in range(3)]
-        nb = _rx(step, [bc[i] - c[i] for i in range(3)])
-        nb = [nb[i] + c[i] for i in range(3)]
-        half = [(t_[i] - f[i]) / 2 for i in range(3)]
-        half = [half[0], half[2], half[1]]
-        e["from"] = [nb[i] - half[i] for i in range(3)]
-        e["to"] = [nb[i] + half[i] for i in range(3)]
-        ring = ["up", "south", "down", "north"] if step > 0 else ["up", "north", "down", "south"]
-        nf = {}
-        for k, v in e.get("faces", {}).items():
-            if k in ring:
-                nf[ring[(ring.index(k) + 1) % 4]] = v
-            else:
-                v = dict(v)
-                turn = 90 if (step > 0) == (k == "east") else 270
-                v["rotation"] = (v.get("rotation", 0) + turn) % 360
-                if not v["rotation"]:
-                    v.pop("rotation")
-                nf[k] = v
-        e["faces"] = nf
 
 
 def _corners(e):
@@ -295,86 +270,84 @@ def _corners(e):
     return pts
 
 
-def _shield_pose(A):
-    """(quarter turn, axis, angle) whose plate face (model +X) and top (model +Y) land closest to outward-forward
-    and up the forearm in the arm frame; A maps model directions to arm directions."""
-    a = math.radians(SHIELD_FOREARM["face"])
-    n_t, up_t = (math.cos(a), math.sin(a), 0.0), (0.0, 0.0, 1.0)
-
-    def ang(u, v):
-        d = sum(x * y for x, y in zip(u, v)) / math.sqrt(sum(x * x for x in u) * sum(y * y for y in v))
-        return math.degrees(math.acos(max(-1.0, min(1.0, d))))
-    best = None
-    for q in (0, 90, -90, 180):
-        Q = _axis_m("x", q)
-        for axis in "xyz":
-            for k in range(-90, 91):
-                th = k * 0.5
-                D = _mul(A, _mul(_axis_m(axis, th), Q))
-                cost = 2.0 * ang(_apply(D, (1.0, 0.0, 0.0)), n_t) + ang(_apply(D, (0.0, 1.0, 0.0)), up_t)
-                if best is None or cost < best[0] - 1e-9:
-                    best = (cost, q, axis, th)
-    return best[1:]
+def _unit(v):
+    n = math.sqrt(sum(x * x for x in v))
+    return [x / n for x in v]
 
 
-def forearm_shield(model_json, family, hand):
-    """Copy of a built model json with the shield strapped to the forearm for ``hand`` ('r'/'l'), its face turned
-    towards the front (r12, see SHIELD_FOREARM)."""
-    # the variant is drawn with the item's own display entry (items.py context_models), so read it back
-    entry = model_json["display"]["thirdperson_lefthand" if hand == "l" else "thirdperson_righthand"]
-    R = _mat(*entry["rotation"])
-    s = entry["scale"][0]
-    T = entry["translation"]
-    mirror = -1.0 if hand == "l" else 1.0
-    # model -> outward/up frame of the holding arm (+x outward for both hands; the left entry is applied as S R S in
-    # the left arm's space, see third_person): q = T + R s M (p - 8), M = diag(mirror, 1, 1)
-    Mm = [[mirror, 0, 0], [0, 1, 0], [0, 0, 1]]
-    A = _mul(R, Mm)
-    At = [[A[j][i] for j in range(3)] for i in range(3)]
+def _cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
-    def to_arm(p):
-        w = _apply(A, [s * (p[i] - 8.0) for i in range(3)])
-        return [T[i] + w[i] for i in range(3)]
-    q, axis, th = _shield_pose(A)
+
+def _frame(face, up, mirror):
+    """Rotation (euler xyz) taking the shield face (model +X, or -X when the hand mirrors the model) to ``face`` and
+    its top (model +Y) to ``up`` (made orthogonal to ``face``)."""
+    f = _unit(face)
+    d = sum(a * b for a, b in zip(up, f))
+    u = _unit([up[i] - d * f[i] for i in range(3)])
+    ex = [mirror * v for v in f]
+    ez = _cross(ex, u)
+    R = [[ex[i], u[i], ez[i]] for i in range(3)]
+    return _euler_xyz(R)
+
+
+def blade_only(model_json):
+    """The sword of a sword-and-shield model without the shield (main-hand hand contexts)."""
     m = copy.deepcopy(model_json)
-    parts = [e for e in m["elements"] if _is_shield(e)]
-    lo = [min(e["from"][i] for e in parts) for i in range(3)]
-    hi = [max(e["to"][i] for e in parts) for i in range(3)]
+    m["elements"] = [e for e in m["elements"] if not _is_shield(e)]
+    return m
+
+
+def offhand_shield(model_json):
+    """The shield of a sword-and-shield model alone, with the off-hand display block (see OFFHAND_SHIELD)."""
+    m = copy.deepcopy(model_json)
+    m["elements"] = [e for e in m["elements"] if _is_shield(e)]
+    pts = [p for e in m["elements"] for p in _corners(e)]
+    lo = [min(p[i] for p in pts) for i in range(3)]
+    hi = [max(p[i] for p in pts) for i in range(3)]
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]
-    k = SHIELD_FOREARM["scale"]
-    for e in parts:
-        # the strapped shield is a little larger than the one drawn beside the sword (reads at 10 blocks)
-        e["from"] = [c[i] + (e["from"][i] - c[i]) * k for i in range(3)]
-        e["to"] = [c[i] + (e["to"][i] - c[i]) * k for i in range(3)]
-        r = e.get("rotation")
-        if r:
-            r["origin"] = [c[i] + (r["origin"][i] - c[i]) * k for i in range(3)]
-            # one rotation per element: decorative 45-degree fillers (octagonal bosses) give theirs up and lie
-            # axis-aligned inside their main box
-            e.pop("rotation")
-        _quarter(e, q, c)
-        if th:
-            e["rotation"] = {"angle": th, "axis": axis, "origin": list(c)}
-    # place: centre front-to-back and up the forearm, then push out until no texel is inside the arm box
-    pts = [to_arm(p) for e in parts for p in _corners(e)]
-    cy = (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2
-    cz = (min(p[2] for p in pts) + max(p[2] for p in pts)) / 2
-    dy, dz = SHIELD_FOREARM["y"] - cy, SHIELD_FOREARM["z"] - cz
-    y0, y1 = ARM_BOX["y"]
-    need = 0.0
-    for p in pts:
-        y = p[1] + dy
-        if y0 - 0.25 < y < y1 + 0.25:
-            need = max(need, SHIELD_FOREARM["inner"] - p[0])
-        else:
-            need = max(need, ARM_BOX["x"][0] + 0.5 - p[0])
-    d_arm = [need, dy, dz]
-    d = [v / s for v in _apply(At, d_arm)]
-    for e in parts:
-        e["from"] = [round(e["from"][i] + d[i], 4) for i in range(3)]
-        e["to"] = [round(e["to"][i] + d[i], 4) for i in range(3)]
-        if "rotation" in e:
-            e["rotation"]["origin"] = [round(e["rotation"]["origin"][i] + d[i], 4) for i in range(3)]
+    O = OFFHAND_SHIELD
+    disp = {}
+    a = math.radians(O["face"])
+    n = (math.cos(a), math.sin(a), 0.0)
+    t = (math.sin(a), -math.cos(a), 0.0)            # in the plate, horizontal: outward-back / inward-forward
+    s = O["scale"]
+    for ctx, mirror in (("thirdperson_righthand", 1.0), ("thirdperson_lefthand", -1.0)):
+        rot = _frame(n, (0.0, 0.0, 1.0), mirror)
+        R = _mat(*rot)
+
+        def arm(p, R=R, mirror=mirror):
+            return _apply(R, [s * mirror * (p[0] - 8.0), s * (p[1] - 8.0), s * (p[2] - 8.0)])
+        q = [arm(p) for p in pts]
+        qc = arm(c)
+        # back of the shield on the forearm edge, plate centred on it along t, centre z px up the arm
+        back = min(sum(n[k] * (p[k] - (ARM_EDGE[0], ARM_EDGE[1], 0.0)[k]) for k in range(3)) for p in q)
+        along = sum(t[k] * (qc[k] - (ARM_EDGE[0], ARM_EDGE[1], 0.0)[k]) for k in range(3))
+        T = [O["gap"] * n[k] - back * n[k] - along * t[k] for k in range(3)]
+        T[2] = O["z"] - qc[2]
+        disp[ctx] = pose(rot, [round(v, 3) for v in T], s)
+    fs = O["fp_scale"]
+    b, l_ = math.radians(O["fp_turn"]), math.radians(O["fp_lean"])
+    fp_face = (-math.sin(b), 0.0, math.cos(b))
+    fp_up = (-math.sin(l_), math.cos(l_), 0.0)
+    for ctx, mirror in (("firstperson_righthand", 1.0), ("firstperson_lefthand", -1.0)):
+        rot = _frame(fp_face, fp_up, mirror)
+        R = _mat(*rot)
+        w = _apply(R, [fs * mirror * (c[0] - 8.0), fs * (c[1] - 8.0), fs * (c[2] - 8.0)])
+        disp[ctx] = pose(rot, [round(O["fp_at"][k] - w[k], 3) for k in range(3)], fs)
+    # gui / frame: the face toward the viewer, turned a little for depth; ground: lying on its back
+    for ctx, face, up, sc in (("gui", (-0.34, 0.0, 0.94), (0.0, 1.0, 0.0), O["gui_scale"]),
+                              ("fixed", (0.0, 0.0, 1.0), (0.0, 1.0, 0.0), O["fixed_scale"]),
+                              ("ground", (0.0, 1.0, 0.0), (0.0, 0.0, -1.0), O["ground_scale"])):
+        rot = _frame(face, up, 1.0)
+        R = _mat(*rot)
+        w = _apply(R, [sc * (c[i] - 8.0) for i in range(3)])
+        tr = [round(-w[k], 3) for k in range(3)]
+        if ctx == "ground":
+            tr[1] = round(tr[1] + 2.0, 3)
+        disp[ctx] = pose(rot, tr, sc)
+    disp["head"] = pose((0, 90, 0), (0, 4, 0), 0.8)
+    m["display"] = disp
     return m
 
 

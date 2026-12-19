@@ -188,7 +188,7 @@ RPG 월드(`isRpgWorld`)에서, `resona.zone.bypass` 권한·창작 모드는 �
 아치 문, 시장 노점 6곳(줄무늬 2단 차양, 품목별 장식), 은행(석영 기둥 현관·금고), 대장간(개방형·화덕·굴뚝), 길드 회관(목조 박공),
 의뢰 게시판, 훈련장(울타리·허수아비 자리 4·과녁), 균열 광장(흑암석, 영혼 화로, 우는 흑요석 첨두 아치와 보라 장막),
 항구(석조 안벽으로 둘러싼 선거 — 매끈한 안벽 테두리·물때 낀 수면선·계선주·가로등·화물, 동쪽 잔교와 매어 둔 나룻배 2척, 남쪽 운하 끝 수문 — 두 탑·아치·반쯤 올린 내림창살·닫힌 목조 문, 모래 바닥과 해초, 섬과 등대 — 방해석/짙은 프리즈머린 띠, 회랑, 바다 랜턴 등실, 구리 지붕), 낚시 부두,
-꽃 정원 고리와 진달래 울타리, 나무, 광장 신전 자리, 북쪽 대로·항구 앞·서문의 줄집 18채(`worldgen.HubHouses` — 폭·층·박공·벽색·지붕이 집마다 다르고 뒤뜰은 밭·꽃밭·장작 마당)와 풍차(`HubManager.VERSION` 7, `docs/WORLD.md` §3.1 "허브 마을 집"). 하늘 위(`limboY`, 기본 바닥+280 이내)에 캐릭터 선택 대기실(17×17, 장미창·천창).
+꽃 정원 고리와 진달래 울타리, 나무, 광장 신전 자리, 북쪽 대로·항구 앞·서문의 줄집 18채(`worldgen.HubHouses` — 폭·층·박공·벽색·지붕이 집마다 다르고 뒤뜰은 밭·꽃밭·장작 마당), 풍차, 북동쪽 과수원(`HubManager.VERSION` 8, `docs/WORLD.md` §3.1 "허브 마을 집"). 하늘 위(`limboY`, 기본 바닥+280 이내)에 캐릭터 선택 대기실(17×17, 장미창·천창).
 
 앵커(`plugins/Resona/zone/hub_anchors.yml`, `/rpgzone anchors`):
 `spawn`(config `world.spawn`), `limbo`(config `world.limbo`), `plaza`, `tutorial_start`, `guide`, `harbor`, `fishing`, `lighthouse`,
@@ -335,5 +335,5 @@ mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회�
 - **설정** `modules/zone.yml terrain.structures`: `enabled`(true), `millis-per-tick`(12), `millis-with-players`(6, 접속자가 있을 때 예산),
   `regions`(자동 건설할 지역 id, 비우면 전부 — 시험 서버에서 검수할 지역만).
 - **명령**: `/rpgworld build status`(부지별 상태·대기열), `/rpgworld build rebuild <부지|지역|all>`(강제 재건설).
-- **테스트**: `BuildPlanTest`, `HubSitesTest`, `build/FieldsPlansTest`(들판: 부지마다 계획, 결정성, 밀랍 구리·`persistent` 잎만, 틱 도는 블록 엔티티 ≤ 20, 신전 반지름 9.5 비움, 필수 앵커), `build/rust/RustwoodPlansTest`(녹슨 숲: 같은 규칙 + 사슴 석상 반지름 32 비움, 북로 다리 갑판 — docs/WORLD.md §19), `build/dunes/DunesPlansTest`(유리 사구: 같은 규칙 + 전갈 석상 반지름 32 비움, 마른 우물과 장부 상자, 보스 자리 — §22), `build/tundra/TundraPlansTest`(침묵의 설원: 같은 규칙 + 빛 > 11 근처 눈 층·얼음 없음, 늑대 석상 반지름 32 비움, 오르빈 보스 자리 발밑·머리 위 — §21), `build/deep/DeepPlansTest`(공허 심연: 같은 규칙 + 따뜻한 빛·물 없음, 등불나방 반지름 32 비움, 종추 보스 자리 — §24), `build/belfry/BelfryPlansTest`(무너진 종탑: 같은 규칙 + 물·용암 없음, 가고일 반지름 32 비움, 세르반·벨카르 보스 자리, 모든 섬 연결에 갑판 — §25).
+- **테스트**: `BuildPlanTest`, `HubSitesTest`, `build/FieldsPlansTest`(들판: 부지마다 계획, 결정성, 밀랍 구리·`persistent` 잎만, 틱 도는 블록 엔티티 ≤ 20, 신전 반지름 9.5 비움, 필수 앵커), `build/rust/RustwoodPlansTest`(녹슨 숲: 같은 규칙 + 사슴 석상 반지름 32 비움, 북로 다리 갑판 — docs/WORLD.md §19), `build/dunes/DunesPlansTest`(유리 사구: 같은 규칙 + 전갈 석상 반지름 32 비움, 마른 우물과 장부 상자, 보스 자리 — §22), `build/tundra/TundraPlansTest`(침묵의 설원: 같은 규칙 + 빛 > 11 근처 눈 층·얼음 없음, 얼음 위 눈 층 없음, 깎은 길·바닥에 흙이 드러나지 않음, 손으로 깎은 인물(`Figures.carved`) 네 방향 모양, 늑대 석상 반지름 32 비움, 오르빈 보스 자리 발밑·머리 위 — §21), `build/deep/DeepPlansTest`(공허 심연: 같은 규칙 + 따뜻한 빛·물 없음, 등불나방 반지름 32 비움, 종추 보스 자리 — §24), `build/belfry/BelfryPlansTest`(무너진 종탑: 같은 규칙 + 물·용암 없음, 가고일 반지름 32 비움, 세르반·벨카르 보스 자리, 모든 섬 연결에 갑판 — §25).
   미리보기(서버 없이): `RESONA_PLAN_DUMP=<부지,...> RESONA_PLAN_OUT=<dir> ./gradlew test --tests gg.resona.zone.build.PlanDump` → `python3 tools/world/planview.py <dir>/<부지>.txt --iso se`.

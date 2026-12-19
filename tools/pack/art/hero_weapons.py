@@ -91,21 +91,33 @@ def family(ident):
 
 
 def write_tp_variants(model_dir, ident, fam):
-    """Third-person-only variants (items.py context_models): sword_shield straps the shield to the forearm."""
+    """sword_shield split models (hero_display "sword_shield (vanguard fix2)"): <id>_blade, the sword the main hand
+    draws in every hand context, and <id>_offhand, the shield the plugin shows in the off-hand."""
     if fam != "sword_shield":
         return
     base = json.loads((model_dir / f"{ident}.json").read_text(encoding="utf-8"))
-    for hand in "rl":
-        v = HDISP.forearm_shield(base, fam, hand)
-        (model_dir / f"{ident}_tp_{hand}.json").write_text(json.dumps(v, indent=1) + "\n", encoding="utf-8")
+    for suffix, v in (("blade", HDISP.blade_only(base)), ("offhand", HDISP.offhand_shield(base))):
+        (model_dir / f"{ident}_{suffix}.json").write_text(json.dumps(v, indent=1) + "\n", encoding="utf-8")
+    for hand in "rl":                                  # r9-r12 forearm variants (shield on the sword arm)
+        (model_dir / f"{ident}_tp_{hand}.json").unlink(missing_ok=True)
+
+
+HAND_CONTEXTS = "[thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand]"
 
 
 def tp_variant_yml(model_sub, ident, fam):
     if fam != "sword_shield":
         return []
     return ["    context_models:",
-            f"      - {{when: [thirdperson_righthand], model: {model_sub}/{ident}_tp_r}}",
-            f"      - {{when: [thirdperson_lefthand], model: {model_sub}/{ident}_tp_l}}"]
+            f"      - {{when: {HAND_CONTEXTS}, model: {model_sub}/{ident}_blade}}"]
+
+
+def offhand_yml(model_sub, ident, fam, textures):
+    """Item entry of the display-only off-hand shield (same atlas as the weapon); [] for other families."""
+    if fam != "sword_shield":
+        return []
+    return [f"  weapon/{ident}_offhand:", "    type: model", f"    model: {model_sub}/{ident}_offhand",
+            f"    textures: {textures}"]
 
 
 def write(m, icon_rows, icon_keys, comment, pal, preview_only=False):

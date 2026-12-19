@@ -34,7 +34,7 @@ Item declaration file::
         icon: {sprite: item/weapon/glass_tear}   # optional flat 16x16 icon used in icon_contexts
         icon_contexts: [gui]             # default [gui]; 3D model everywhere else (hand, ground, frame)
         context_models:                  # optional per-display-context variants of a type model item, sharing
-          - {when: [thirdperson_righthand], model: weapon3d/sword_shield_fields_tp_r}   # its textures and
+          - {when: [thirdperson_righthand], model: weapon3d/sword_shield_fields_blade}   # its textures and
                                          # display (-> <id>_ctx_<n>); the icon select still wins in its contexts
 
 Content references the id (``model: weapon/rustwood_blade``); the plugin sets

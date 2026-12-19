@@ -151,10 +151,13 @@ final class SpecSelectScreen extends Screen {
             List<Component> tip = new ArrayList<>();
             tip.add(Messages.get("clazz.spec.screen.choose_tip", Text.ph("spec", Text.mm(sp.name()))));
             // The panel clips the description to two lines and the passive name to one: the full text lives here.
-            for (String line : sp.description()) tip.add(Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))));
+            // Wrapped here: the client breaks a long lore line flush left, which left "-20%." alone on a line.
+            for (String line : sp.description()) tip.addAll(gg.resona.core.text.LoreWrap.wrap(
+                    Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))), gg.resona.core.text.LoreWrap.WIDTH, false));
             if (sp.passiveName() != null) {
                 tip.add(Messages.get("clazz.spec.screen.passive", Text.ph("passive", Text.mm(sp.passiveName()))));
-                for (String line : sp.passiveDescription()) tip.add(Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))));
+                for (String line : sp.passiveDescription()) tip.addAll(gg.resona.core.text.LoreWrap.wrap(
+                        Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))), gg.resona.core.text.LoreWrap.WIDTH));
             }
             if (disabled) {
                 tip.add(Messages.get("clazz.spec.screen.current_tip"));
@@ -217,9 +220,10 @@ final class SpecSelectScreen extends Screen {
     private ItemStack passiveIcon(ClassDef def, SpecDef sp) {
         ItemBuilder b = ItemBuilder.of(Material.NETHER_STAR).model(PackModels.pick(sp.icon(), null))
                 .name(Messages.item("clazz.spec.screen.passive_name", Text.ph("passive", Text.mm(sp.passiveName()))));
-        for (String line : sp.passiveDescription()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
+        for (String line : sp.passiveDescription())
+            b.lore(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH));
         b.blankLine();
-        b.lore(flow.describer().describe(sp.passive(), 1, 1, false));
+        b.lore(gg.resona.core.text.LoreWrap.wrapAll(flow.describer().describe(sp.passive(), 1, 1, false)));
         return b.hideVanillaTooltip().menuItem().build();
     }
 

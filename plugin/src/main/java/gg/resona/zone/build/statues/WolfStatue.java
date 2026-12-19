@@ -44,7 +44,7 @@ public final class WolfStatue implements SitePlanner {
 
     public static final String SITE = "last_howl";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 3;
+    public static final int VERSION = 4;
 
     /** Tiers {radius, top above the crag top}. */
     static final double[][] TIERS = {{17.5, 3.5}, {14.5, 7}, {12, 10}};
@@ -61,7 +61,7 @@ public final class WolfStatue implements SitePlanner {
     /** Rings {distance from the muzzle tip, radius}. */
     static final double[][] RINGS = {{4.5, 4.0}, {10.5, 5.6}, {17.5, 7.2}};
 
-    static final Mat[] FUR = {Mat.of("TUFF"), Mat.of("ANDESITE"), Mat.of("POLISHED_ANDESITE"), Mat.of("DIORITE"), Mat.of("POLISHED_DIORITE")};
+    static final Mat[] FUR = {Mat.of("ANDESITE"), Mat.of("POLISHED_ANDESITE"), Mat.of("DIORITE"), Mat.of("POLISHED_DIORITE"), Mat.of("POLISHED_DIORITE")};
     static final Mat SNOW = Mat.of("SNOW_BLOCK", "SNOW_BRICK_STAIRS", "SNOW_BRICK_SLAB", "SNOW_BRICK_WALL");
     static final Mat[] COLUMN = {Mat.of("DEEPSLATE", null, null, null), Mat.of("COBBLED_DEEPSLATE"), Mat.of("STONE"), Mat.of("ANDESITE")};
     static final Mat PACKED = Mat.of("PACKED_ICE", "PACKED_ICE_BRICK_STAIRS", "PACKED_ICE_BRICK_SLAB", "PACKED_ICE_BRICK_WALL");
@@ -337,7 +337,7 @@ public final class WolfStatue implements SitePlanner {
                 return fur(light + 0.28 + strand(c, salt));
             }
             default -> {
-                if (c.ny > 0.58 && c.enclosure < 0.42) return SNOW;
+                if (c.ny > 0.5 && c.enclosure < 0.45) return SNOW;
                 return fur(light + 0.28 + strand(c, salt));
             }
         }
@@ -447,14 +447,18 @@ public final class WolfStatue implements SitePlanner {
     private static void anchors(BlockPlan plan, Ground g, Frame f) {
         double[] t = target(f);
         corridor(plan, g, "view1", -420, -2010, t);
-        corridor(plan, g, "view2", -330, -2060, t);
-        corridor(plan, g, "view2_ice", -290, -2060, t);
-        corridor(plan, g, "view3", -270, -2090, t);
+        // v3: the lake corridors moved onto the sight lines that clear the valley floor (checked against the terrain
+        // model: pillar top to muzzle visible). The old (-330, -2060) / (-270, -2090) saw only the head over a ridge.
+        corridor(plan, g, "view2", -329, -2105, t);
+        corridor(plan, g, "view2_ice", -308, -2097, t);
+        corridor(plan, g, "view3", -279, -2097, t);
+        // the profile from the north-east shoulder: head flung back, open jaws, the rings on the diagonal
+        look(plan, "profile", new double[]{-384.5, 166, -2144.5}, t);
         orbit(plan, g, "drawing", f, 70, -10, 75, f.world(U0, 24, 0));
         double[] r = ringCentre(1);
         look(plan, "close_rings", f.world(r[0] + 3, r[1] - 3, 22), f.world(r[0], r[1], 0));
         double[] sk = SKULL;
-        look(plan, "close_face", f.world(sk[0] + 12, sk[1] + 2, 11), f.world(sk[0] + 2.5, sk[1] + 3, 0));
+        look(plan, "close_face", f.world(sk[0] + 15, sk[1] - 3, 13), f.world(sk[0] + 3, sk[1] + 2, 0));
         look(plan, "close_snow", f.world(19, -1, 14), f.world(9, -4, 4));
         look(plan, "close_base", f.world(28, -9, 5), f.world(14, -8, 0));
     }

@@ -153,6 +153,7 @@ def yml_entry(ident):
         lines.append(f"    pulling: [weapon3d/{ident}_pulling_0, weapon3d/{ident}_pulling_1, weapon3d/{ident}_pulling_2]")
     lines += [f"    icon: {{sprite: {sid}}}", "    icon_contexts: [gui, fixed, on_shelf]"]
     lines += HW.tp_variant_yml("weapon3d", ident, d["family"])
+    lines += HW.offhand_yml("weapon3d", ident, d["family"], lines[3].split("textures: ", 1)[1])
     return lines
 
 
@@ -164,6 +165,12 @@ def patch_yml(idents):
         while i < len(text):
             line = text[i]
             mm = re.match(r"^  weapon/([a-z_]+):", line)
+            if mm and mm.group(1).endswith("_offhand") and mm.group(1)[:-len("_offhand")] in idents:
+                j = i + 1                      # written again with its weapon's entry (yml_entry)
+                while j < len(text) and text[j].startswith("    "):
+                    j += 1
+                i = j
+                continue
             if mm and mm.group(1) in idents and R.DESIGNS[mm.group(1)]["batch"] == batch:
                 j = i + 1
                 while j < len(text) and text[j].startswith("    "):

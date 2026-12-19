@@ -119,6 +119,13 @@ items.rollAndDrop("zone_tundra_elite", killer, mob.getLocation(), mobLevel);
   | 울림사제 | `bellhammer` 종망치 (1.0 · 신성 피해%) | `bellstaff` 성종 지팡이 (0.85 · 치유량) |
 
   무기 계열별 기본 공격·스킬 동작 차이는 전투/직업 모듈이 `RpgItemView.def().weaponType()` 으로 구분한다.
+- **검과 방패의 보조손 방패(표시 전용)**: 주 손 모델은 칼만 그리고(`<id>_blade`), 방패는 `OffhandShieldDisplay`(`item/equip`)가
+  보는 사람마다 장비 패킷(`Player#sendEquipmentChange`)으로 왼손에 보여 준다(`weapon/<id>_offhand`, 운반체 종이, PDC
+  `offhand_display`). 규칙은 `OffhandShieldRules`: 주 손 모델 `X` 의 `X_offhand` 가 팩에 있고 **실제 보조손이 비었을 때만**,
+  들고 있는 본인에게는 서바이벌·모험에서만(크리에이티브는 클라이언트가 보조손 칸을 서버로 되돌려 보내 가짜가 진짜가 될 수 있어 제외).
+  서버의 실제 보조손은 언제나 비어 있어 버리기·줍기·복제·저장 대상이 아니다. 갱신 시점: 주 손/보조손 장비 변경(다음 틱), 단축칸 이동,
+  다른 플레이어의 추적 시작(`PlayerTrackEntityEvent` 다음 틱), 접속(10틱), 부활·월드 이동(2틱), 게임 모드 변경, 인벤토리
+  클릭·닫기(본인 재동기화 덮어쓰기), 2초 점검. 접속 때 표시 표식이 붙은 스택은 인벤토리에서 지우고, 크리에이티브 인벤토리로 들어오면 취소한다.
 - **장신구 4칸**: 반지 ×2, 목걸이, 유물. 캐릭터 데이터 `DataKey item.equipment` 에 base64 스택으로 저장. `EquipmentMenu`(6줄
   종이 인형 UI)에서 인벤토리 아이템을 클릭(반지는 빈 칸 우선, 쉬프트/우클릭은 두 번째 반지)해 장착, 장착칸 클릭으로 해제.
   좌/우/쉬프트 클릭만 동작한다(숫자키·F·Q·더블클릭은 무시).

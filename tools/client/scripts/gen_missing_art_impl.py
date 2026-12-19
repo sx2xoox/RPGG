@@ -154,7 +154,7 @@ def build(gs):
     return {
         "name": f"polish/art/impl/g{gs}",
         "client": {"size": g["size"], "gui_scale": gs, "install_pack": "yes", "render_distance": 2, "lang": "ko_kr",
-                   "username": USER, "memory_mb": 1536},
+                   "username": USER, "memory_mb": 1100},
         "server": {"op": True},
         "steps": s,
     }

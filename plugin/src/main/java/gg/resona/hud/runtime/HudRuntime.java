@@ -1046,7 +1046,7 @@ public final class HudRuntime {
     private Component trackerTitle(PlayerHud h, boolean glyph) {
         if (h.trackerTitle != null) return h.trackerTitle;
         Component icon = glyph && art.trackerIcon != null
-                ? art.trackerIcon.component().append(Component.space()) : Component.empty();
+                ? Component.textOfChildren(art.trackerIcon.component(), Component.space()) : Component.empty();   // a child space took the icon font: tofu box
         return Messages.get("hud.tracker.title", Text.ph("icon", icon));
     }
 

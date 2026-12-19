@@ -1044,6 +1044,105 @@ public final class HubPlanner {
         HubHouses.windmill(c, lots, -30, -40);
         HubHouses.row(c, lots, -53, 7, Dir.NORTH,
                 new HubHouses.House(6, 6, 2, true, 1, "CALCITE", true, spruce, clay, true, -1, false, "MANGROVE", 0, 3, 5));
+        orchard();
+    }
+
+    /**
+     * Blossoming orchard on the north-east green, between the north street's east yards and the rift court: a rough
+     * fence that follows the hub rim, small fruit trees in staggered, jittered rows (oak leaves with azalea blossom),
+     * beehives, a picking ladder, apple barrels and a hay cart by the gate in the south, which opens toward the
+     * rift court lane. Keeps every block inside the rim (dist ≤ RADIUS − 4).
+     */
+    private void orchard() {
+        int x0 = 21, x1 = 43, z0 = -56, z1 = -38;
+        java.util.function.BiPredicate<Integer, Integer> inside = (x, z) ->
+                x >= x0 && x <= x1 && z >= z0 && z <= z1 && dist(x, z) <= RADIUS - 4.5;
+        // fence on the edge cells of the inside region; gate in the south side
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                if (!inside.test(x, z)) continue;
+                boolean edge = !inside.test(x + 1, z) || !inside.test(x - 1, z) || !inside.test(x, z + 1) || !inside.test(x, z - 1);
+                if (edge) {
+                    if (z == z1 && (x == 31 || x == 32)) {
+                        set(x, 1, z, BlockSpec.of("SPRUCE_FENCE_GATE", "facing=south,open=false,in_wall=false"));
+                        set(x, 0, z, "DIRT_PATH");
+                        set(x, 0, z + 1, "DIRT_PATH");
+                    } else if (hash(x, z, 91) < 90) {
+                        set(x, 1, z, BlockSpec.of("OAK_FENCE")); // a few gaps: an old fence, not a wall
+                    }
+                } else {
+                    int h = hash(x, z, 92);
+                    if (h < 10) set(x, 1, z, BlockSpec.of(h < 4 ? "LILY_OF_THE_VALLEY" : h < 7 ? "DANDELION" : "OXEYE_DAISY"));
+                    else if (h < 16) set(x, 1, z, BlockSpec.of("MOSS_CARPET"));
+                    else if (h < 30) set(x, 1, z, BlockSpec.of("SHORT_GRASS"));
+                }
+            }
+        }
+        // worn path from the gate north through the middle
+        for (int z = z1 - 1; z >= z0 + 3; z--) {
+            int x = 31 + (hash(0, z, 93) < 35 ? 1 : 0);
+            if (!inside.test(x, z)) break;
+            set(x, 0, z, hash(x, z, 94) < 60 ? "DIRT_PATH" : "COARSE_DIRT");
+            if (c.get(x, 1, z) != null && !c.get(x, 1, z).material().contains("FENCE")) c.set(x, 1, z, BlockSpec.AIR);
+        }
+        // staggered rows of small fruit trees, every position jittered
+        int n = 0;
+        for (int row = 0; row < 5; row++) {
+            int z = z1 - 4 - row * 4;
+            for (int col = 0; col < 5; col++) {
+                int x = x0 + 2 + col * 4 + (row % 2 == 0 ? 0 : 2) + (hash(row, col, 95) % 3) - 1;
+                int tz = z + (hash(col, row, 96) % 3) - 1;
+                if (Math.abs(x - 31) <= 1 || !inside.test(x - 2, tz) || !inside.test(x + 2, tz)
+                        || !inside.test(x, tz - 2) || !inside.test(x, tz + 2)) continue;
+                fruitTree(x, tz, n++);
+            }
+        }
+        // by the gate: apple barrels, a hay cart, a ladder against the first tree
+        set(29, 1, z1 - 1, BlockSpec.of("BARREL", "facing=up"));
+        set(28, 1, z1 - 1, BlockSpec.of("BARREL", "facing=up"));
+        set(28, 2, z1 - 1, BlockSpec.of("RED_CARPET"));
+        set(34, 1, z1 - 1, States.upright("HAY_BLOCK"));
+        set(35, 1, z1 - 1, States.upright("HAY_BLOCK"));
+        set(34, 2, z1 - 1, States.upright("HAY_BLOCK"));
+        set(36, 1, z1 - 1, BlockSpec.of("COMPOSTER"));
+        set(33, 1, z1 - 2, BlockSpec.of("SPRUCE_FENCE"));
+        set(33, 2, z1 - 2, BlockSpec.of("LANTERN", "hanging=false"));
+        lots.boxes.add(new int[]{x0, z0, x1, z1});
+    }
+
+    /** Small fruit tree: 2–3 log trunk, a squat leaf crown of oak leaves with azalea blossom, sometimes a beehive. */
+    private void fruitTree(int x, int z, int n) {
+        int h = 2 + hash(x, z, 97) % 2;
+        for (int y = 1; y <= h; y++) set(x, y, z, States.axis("OAK_LOG", 'y'));
+        double r = 2.0 + (hash(z, x, 98) % 3) * 0.2;
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                for (int dy = 0; dy <= 3; dy++) {
+                    double dd = Math.sqrt(dx * dx + dz * dz + (dy - 1.2) * (dy - 1.2) * 2.2);
+                    if (dd > r) continue;
+                    if (dd > r - 0.7 && hash(x + dx * 5 + dy, z + dz * 3, 99) < 40) continue;
+                    if (dx == 0 && dz == 0 && dy == 0) continue;
+                    int y = h + dy;
+                    if (!empty(x + dx, y, z + dz) && !c.get(x + dx, y, z + dz).material().equals("SHORT_GRASS")) continue;
+                    int k = hash(x + dx, z + dz + y * 7, 100);
+                    set(x + dx, y, z + dz, BlockSpec.of(k < 30 ? "FLOWERING_AZALEA_LEAVES" : k < 42 ? "AZALEA_LEAVES" : "OAK_LEAVES",
+                            "persistent=true"));
+                }
+            }
+        }
+        // fallen blossom under the crown
+        for (int[] d : new int[][]{{1, 1}, {-1, 2}, {2, -1}, {-2, -1}}) {
+            int px = x + d[0], pz = z + d[1];
+            if (empty(px, 1, pz) || "SHORT_GRASS".equals(c.get(px, 1, pz).material())) {
+                if (hash(px, pz, 101) < 55) set(px, 1, pz, BlockSpec.of("PINK_PETALS", "facing=" + Dir.values()[hash(px, pz, 102) % 4].name().toLowerCase()
+                        + ",flower_amount=" + (1 + hash(pz, px, 103) % 4)));
+            }
+        }
+        if (n % 3 == 1) set(x, h, z + 1, BlockSpec.of("BEEHIVE", "facing=south,honey_level=0"));
+        if (n == 0) {
+            set(x, 1, z + 1, BlockSpec.of("LADDER", "facing=south"));
+            set(x, 2, z + 1, BlockSpec.of("LADDER", "facing=south"));
+        }
     }
 
     private void trees() {

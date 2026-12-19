@@ -278,8 +278,9 @@ public final class TalentMenu extends Menu {
                         Text.ph("spec", Text.mm(sp.name()).color(Text.color(c.color()))), Text.ph("passive", Text.mm(sp.passiveName()))));
         b.lore(Messages.item("clazz.talents.spec.role", Text.ph("role", Text.mm(sp.role()))));
         b.blankLine();
-        for (String line : sp.passiveDescription()) b.lore(Text.item("<c:muted>" + line + "</c:muted>"));
-        b.lore(describer.describe(sp.passive(), 1, 1, false));
+        // wrapped here, with continuation lines indented: the client breaks long lore lines flush left by itself
+        for (String line : sp.passiveDescription()) b.lore(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH));
+        b.lore(gg.resona.core.text.LoreWrap.wrapAll(describer.describe(sp.passive(), 1, 1, false)));
         return b.glint(chosen).hideVanillaTooltip().menuItem().build();
     }
 

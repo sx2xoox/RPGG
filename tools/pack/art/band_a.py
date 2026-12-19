@@ -904,12 +904,14 @@ def daggers_fields():
         Y = dagger_hilt(m, base, sgn, name, grain(ASHWOOD, 1, seed=3), metal(IRON, 2), None, guard_w=(7.0, 9.0))
         a, b = _lo(Y(-3.4), Y(-2.4))
         m.add((7.25, a, 7.25), (8.75, b, 8.75), wrap(TWINE, 2, pitch=0.5, lean=0.0), name=f"{name}_bind")
-        # blade: back straight at z 9, edge curving from z 6.6 up to the point
-        n = 6
+        # blade: back straight at z 9, edge curving from z 6.3 up to the point. fix2 (vanguard critic 2, issue 6):
+        # six 2.2-deep steps read in first person as a jagged grey strip, the flat lost behind the step tops; ten finer
+        # steps and a slightly wider root (6.6 -> 6.3) give a smooth edge curve and a readable flat
+        n = 10
         for i in range(n):
             d0, d1 = 0.9 + L * i / n, 0.9 + L * (i + 1) / n
             k = (i + 0.5) / n
-            ze = 6.6 + 2.2 * k ** 2.2
+            ze = 6.3 + 2.5 * k ** 2.2
             a, b = _lo(Y(d0), Y(d1))
             m.add((7.75, a, ze), (8.25, b, 9.0 - 0.15 * k), edge_bevel(IRON, ze, 9.0, band=0.4, base=3, hot=3), name=f"{name}_blade{i}")
             if 9.0 - ze > 1.4:
