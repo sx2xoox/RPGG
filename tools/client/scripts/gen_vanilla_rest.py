@@ -107,7 +107,7 @@ def build(cfg: Cfg):
                          "effect give {player} resistance infinite 255 true"]},
              {"wait": 6}, {"click": cfg.px(gw // 2, gh // 4 + 82)}, {"wait": 3}]
     if (W, H, S) == (1280, 720, 2):
-        # a character-less account is parked in the character-select menu: create a 선봉 in slot I
+        # a character-less account is parked in the character-select menu: create a 워리어 in slot I
         # (click points of the select / class / confirm screens at GUI 640x360, layout of 2026-12-17).
         # With an existing character the account attaches on join and these clicks only swing at air.
         for x, y in ((533, 227), (533, 191), (641, 371), (569, 371)):

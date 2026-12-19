@@ -1,4 +1,4 @@
-"""Advanced-kit icons of the lasher (파공자) and dancer (선무사): spec skills (Lv 30 / 45 / 60) and the two Lv 50
+"""Advanced-kit icons of the lasher (브레이커) and dancer (블레이드 댄서): spec skills (Lv 30 / 45 / 60) and the two Lv 50
 ultimates (docs/modules/clazz_new_classes_advanced.md section 11). 12x12 motif grids, composed by skill_icons_c.py
 on the class plate (skills) or the gold ultimate plate (ultimates); keys = skill_icons_c.KEYS.
 

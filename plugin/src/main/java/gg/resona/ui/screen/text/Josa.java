@@ -1,7 +1,7 @@
 package gg.resona.ui.screen.text;
 
 /**
- * Korean particles that depend on the last syllable of the word before them ("선봉을" / "추적자를"),
+ * Korean particles that depend on the last syllable of the word before them ("워리어를" / "클레릭을"),
  * so screen text never needs the "을(를)" fallback. Non-Hangul endings: digits and Latin letters by
  * their Korean reading of the common cases, otherwise the consonant form.
  */

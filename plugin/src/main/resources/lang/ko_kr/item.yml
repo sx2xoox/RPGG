@@ -47,12 +47,12 @@ item:
     light: 경갑
     robe: 로브
   class:
-    vanguard: 선봉
-    seeker: 추적자
-    arcanist: 비전학자
-    cantor: 울림사제
-    lasher: 파공자
-    dancer: 선무사
+    vanguard: 워리어
+    seeker: 레인저
+    arcanist: 메이지
+    cantor: 클레릭
+    lasher: 브레이커
+    dancer: 블레이드 댄서
   quality:
     q0: "<c:dim>조악함</c:dim>"
     q1: "<c:muted>평범함</c:muted>"

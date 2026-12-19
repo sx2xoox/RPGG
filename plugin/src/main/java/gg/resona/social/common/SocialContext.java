@@ -94,7 +94,7 @@ public final class SocialContext {
 
     // ------------------------------------------------------------------ presentation
 
-    /** Class name in its colour ("선봉"), or the "no class" label. */
+    /** Class name in its colour ("워리어"), or the "no class" label. */
     public Component className(String classId) {
         ClassService cs = classes();
         if (classId != null && cs != null) {

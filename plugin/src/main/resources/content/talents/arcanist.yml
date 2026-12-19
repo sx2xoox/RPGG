@@ -1,4 +1,4 @@
-# 비전학자 특성. 형식: docs/modules/clazz.md § 특성
+# 메이지 특성. 형식: docs/modules/clazz.md § 특성
 # 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
 # 특성 포인트: 10레벨부터 레벨마다 1점. n단 특성은 같은 트리의 아래 단에 정해진 점수를 먼저 써야 열린다.
 
@@ -332,7 +332,7 @@ ele_elemental_lore:
   class: arcanist
   spec: elementalist
   name: 원소 지식
-  flavor: 원소술사의 주문이 더 강해진다.
+  flavor: 엘레멘탈리스트의 주문이 더 강해진다.
   category: offense
   tier: 1
   column: 0

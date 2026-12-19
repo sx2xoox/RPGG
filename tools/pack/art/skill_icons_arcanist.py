@@ -1,4 +1,4 @@
-"""Arcanist (비전학자) skill motifs - 12x12 grids on the rare-blue plate (keys: skill_icons.py KEYS).
+"""Arcanist (메이지) skill motifs - 12x12 grids on the rare-blue plate (keys: skill_icons.py KEYS).
 
 Visual language: element ramps (fire / frost / lightning / void), resonance crystal (cyan + mp), time magic =
 void-element violet with gold clockwork.

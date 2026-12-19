@@ -113,10 +113,10 @@ items.rollAndDrop("zone_tundra_elite", killer, mob.getLocation(), mobLevel);
 
   | 직업 | 주 계열 (배율 · 고정 접사) | 보조 계열 (배율 · 고정 접사) |
   |---|---|---|
-  | 선봉 | `greatsword` 대검 (1.0 · 물리 피해%) | `sword_shield` 검과 방패 (0.85 · 피해 감소) |
-  | 추적자 | `bow` 활 (1.0 · 치명타 확률) | `daggers` 쌍단검 (0.9 · 공격 속도) |
-  | 비전학자 | `staff` 지팡이 (1.0 · 마법 피해%) | `tome` 마도서 (0.9 · 스킬 피해%) |
-  | 울림사제 | `bellhammer` 종망치 (1.0 · 신성 피해%) | `bellstaff` 성종 지팡이 (0.85 · 치유량) |
+  | 워리어 | `greatsword` 대검 (1.0 · 물리 피해%) | `sword_shield` 검과 방패 (0.85 · 피해 감소) |
+  | 레인저 | `bow` 활 (1.0 · 치명타 확률) | `daggers` 쌍단검 (0.9 · 공격 속도) |
+  | 메이지 | `staff` 지팡이 (1.0 · 마법 피해%) | `tome` 마도서 (0.9 · 스킬 피해%) |
+  | 클레릭 | `bellhammer` 종망치 (1.0 · 신성 피해%) | `bellstaff` 성종 지팡이 (0.85 · 치유량) |
 
   무기 계열별 기본 공격·스킬 동작 차이는 전투/직업 모듈이 `RpgItemView.def().weaponType()` 으로 구분한다.
 - **검과 방패의 보조손 방패(표시 전용)**: 주 손 모델은 칼만 그리고(`<id>_blade`), 방패는 `OffhandShieldDisplay`(`item/equip`)가
@@ -178,9 +178,9 @@ items.rollAndDrop("zone_tundra_elite", killer, mob.getLocation(), mobLevel);
 greatsword_tundra:
   name: 서리강철 대검
   category: weapon            # weapon|armor|accessory|relic|material|consumable|quest|gem|scroll|token|ammo(material 은 반드시 minecraft:arrow)
-  weapon_type: greatsword     # greatsword·sword_shield(선봉) | bow(material 은 반드시 minecraft:bow)·daggers(추적자)
-                              # | staff·tome(비전학자) | bellhammer·bellstaff(울림사제)
-  # armor_type: heavy         # heavy(선봉·울림사제) | light(추적자) | robe(비전학자)
+  weapon_type: greatsword     # greatsword·sword_shield(워리어) | bow(material 은 반드시 minecraft:bow)·daggers(레인저)
+                              # | staff·tome(메이지) | bellhammer·bellstaff(클레릭)
+  # armor_type: heavy         # heavy(워리어·클레릭) | light(레인저) | robe(메이지)
   # slot: helmet              # 방어구 helmet|chest|legs|boots, 장신구 ring|amulet (무기 main_hand, 유물 relic 자동)
   # classes: [vanguard]       # 생략 시 무기/방어구 종류의 직업
   item_level: [40, 54]        # 정수 또는 [min, max] 또는 {min, max}. 1..150
@@ -316,7 +316,7 @@ zone_tundra_boss:
 | 전설 고유 무기 | 12 | 직업당 3(최소 ilvl 25/40·55/85), 고유 접사 2개 + 설명 문구 |
 | 방어구 베이스 | 96 | 중갑/경갑/로브 × 4부위 × 8구간, 장비 에셋 `<구간>_<종류>` |
 | 장신구·유물 | 24 | 반지/목걸이/유물 × 8구간 |
-| 세트 | 4 세트 × 5부위 = 20 | 종지기의 맹세(선봉), 모래바람(추적자), 천문대 학자(비전학자), 잿빛 성가대(울림사제). ilvl 25–150 |
+| 세트 | 4 세트 × 5부위 = 20 | 종지기의 맹세(워리어), 모래바람(레인저), 천문대 학자(메이지), 잿빛 성가대(클레릭). ilvl 25–150 |
 | 지역 재료 | 21 | 7지역 × 3 |
 | 물약 | 16 | 생명력/공명력 × 8구간 |
 | 접사 | 85 | 접두 20, 접미 20, 고정 14, 고유 31(전설 24 + 신화 풀 7) |

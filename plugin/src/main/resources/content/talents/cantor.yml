@@ -1,4 +1,4 @@
-# 울림사제 특성. 형식: docs/modules/clazz.md § 특성
+# 클레릭 특성. 형식: docs/modules/clazz.md § 특성
 # 직업 트리 24개(10단), 전문화별 6개(3단), 시너지(배운 스킬 조합으로 자동 활성).
 # 특성 포인트: 10레벨부터 레벨마다 1점. n단 특성은 같은 트리의 아래 단에 정해진 점수를 먼저 써야 열린다.
 
@@ -331,7 +331,7 @@ hym_hymn_lore:
   class: cantor
   spec: hymnist
   name: 찬가 숙련
-  flavor: 찬가자의 기술이 더 강해진다.
+  flavor: 세인트의 기술이 더 강해진다.
   category: offense
   tier: 1
   column: 0
@@ -417,7 +417,7 @@ jud_judgment_lore:
   class: cantor
   spec: judicator
   name: 판결 숙련
-  flavor: 심판관의 기술이 더 무겁게 내리친다.
+  flavor: 인퀴지터의 기술이 더 무겁게 내리친다.
   category: offense
   tier: 1
   column: 0

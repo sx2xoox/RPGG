@@ -1,7 +1,7 @@
 # RESONA item content. Format: docs/modules/item.md
 # 보조 무기 계열(GDD 0.2 무기 자유도): 직업마다 두 번째 무기 계열 x 8구간.
-# 선봉 검과 방패(피해 85%, 피해 감소) / 추적자 쌍단검(90%, 공격 속도) /
-# 비전학자 마도서(90%, 스킬 피해) / 울림사제 성종 지팡이(85%, 치유량). 피해 배율은 WeaponType.damageFactor.
+# 워리어 검과 방패(피해 85%, 피해 감소) / 레인저 쌍단검(90%, 공격 속도) /
+# 메이지 마도서(90%, 스킬 피해) / 클레릭 성종 지팡이(85%, 치유량). 피해 배율은 WeaponType.damageFactor.
 
 sword_shield_fields:
   name: 파수꾼의 검과 방패

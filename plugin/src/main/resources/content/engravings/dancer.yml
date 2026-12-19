@@ -1,6 +1,6 @@
-# 선무사 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# 블레이드 댄서 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
 # kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
-# 장단(tempo)·함께 맞춘 장단(shared_tempo)은 바꾸지 않는다: 선무사 자원이라 다른 상태로 바뀌면 손맛이 사라진다.
+# 장단(tempo)·함께 맞춘 장단(shared_tempo)은 바꾸지 않는다: 블레이드 댄서 자원이라 다른 상태로 바뀌면 손맛이 사라진다.
 
 wind_blade_frost:
   skill: wind_blade

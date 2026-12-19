@@ -1,4 +1,4 @@
-# 울림사제 기본 스킬 8종. 형식: docs/modules/clazz.md
+# 클레릭 기본 스킬 8종. 형식: docs/modules/clazz.md
 # 치유량 = 평균 무기 피해 × coefficient × 주능력치 배율 + 대상 최대 생명력 × percent (치유량 % 적용).
 
 holy_smite:

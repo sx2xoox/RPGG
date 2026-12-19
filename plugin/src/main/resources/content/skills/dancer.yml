@@ -1,4 +1,4 @@
-# 선무사 기본 스킬 8종. 기본값은 철선 기준, by_weapon.twin_fans 는 쌍선을 들었을 때 덮어쓴다.
+# 블레이드 댄서 기본 스킬 8종. 기본값은 철선 기준, by_weapon.twin_fans 는 쌍선을 들었을 때 덮어쓴다.
 # 박자(tempo): 직전 스킬과 다른 스킬을 쓰면 1중첩, 같은 스킬이면 전부 끊김.
 
 wind_blade:
@@ -114,7 +114,7 @@ deflect:
       description:
         - 부채 두 장으로 바람을 일으켜 주변 아군에게 보호막을 씌운다.
         - 가까운 적은 바람에 밀려난다.
-      # 10초마다 0.8 + 5% 면 울림사제 가호(18초→14초)보다 초당 보호막이 많다. 재사용을 늘리고 양을 줄였다.
+      # 10초마다 0.8 + 5% 면 클레릭 가호(18초→14초)보다 초당 보호막이 많다. 재사용을 늘리고 양을 줄였다.
       cooldown: [14, 13.5, 13, 12.5, 12]
       actions:
         - type: shield
@@ -133,7 +133,7 @@ whirling_petals:
   description:
     - 부채를 한 번 크게 돌려 꽃잎 섞인 바람을 몸에 두른다.
     - 바람은 4초 동안 따라다니며 주변의 적을 베고, 곁의 아군을 빠르게 한다.
-  # 집중형 제자리 회전은 선봉 소용돌이와 같은 기술이다. 선무사는 회오리를 두른 채 다른 동작을 이어 가야
+  # 집중형 제자리 회전은 워리어 소용돌이와 같은 기술이다. 블레이드 댄서는 회오리를 두른 채 다른 동작을 이어 가야
   # 박자가 쌓이므로, 시전자를 묶지 않는 따라다니는 장판으로 바꿨다.
   material: pink_petals
   level: 6
@@ -181,7 +181,7 @@ gale_verse:
     - {type: status, target: self, effect: haste, duration: [5, 5, 6, 6, 7]}
     - {type: mana, target: primary, include_self: false, percent: {base: 0.08, per_rank: 0.005}}       # 기존 직업에 없는 지원 축
     - {type: status, target: primary, include_self: false, effect: empower, duration: [5, 5, 6, 6, 7], when: {status: tempo, of: caster, min_stacks: 3}}
-    # 치유(재생)는 뺐다: 울림사제의 몫. 자신 강화도 뺐다: 박자(+15%)와 겹쳐 선무사 혼자 +30% 가 상시가 된다.
+    # 치유(재생)는 뺐다: 클레릭의 몫. 자신 강화도 뺐다: 박자(+15%)와 겹쳐 블레이드 댄서 혼자 +30% 가 상시가 된다.
     - {type: particles, particle: cherry_leaves, shape: spiral, radius: 0.8, height: 2.2, turns: 2, points: 24, at: primary, y: 0}
     - {type: sound, sound: block.note_block.flute, volume: 1.0, pitch: 1.4, at: primary}
 
@@ -264,7 +264,7 @@ rhythm_circle:
       limit: 1
       ring: {particle: dust, color: mythic, size: 1.2, y: 0.15}
       actions:
-        # 치유 + 강화 장판은 울림사제 공명 찬가(반경 6, 8→10초, 치유 + 강화 2초)와 같은 스킬이라 뺐다.
+        # 치유 + 강화 장판은 클레릭 공명 찬가(반경 6, 8→10초, 치유 + 강화 2초)와 같은 스킬이라 뺐다.
         - {type: status, who: allies, effect: haste, duration: 2}
         - {type: damage, coefficient: {base: 0.25, per_rank: 0.03}, hit: {particle: sweep_attack, count: 1}}
         - {type: status, effect: weaken, duration: 2}

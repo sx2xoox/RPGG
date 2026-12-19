@@ -8,10 +8,11 @@ class JosaTest {
 
     @Test
     void objectParticleFollowsTheLastSyllable() {
-        assertEquals("을", Josa.object("선봉"));
-        assertEquals("를", Josa.object("추적자"));
-        assertEquals("를", Josa.object("비전학자"));
-        assertEquals("를", Josa.object("울림사제"));
+        assertEquals("를", Josa.object("워리어"));
+        assertEquals("를", Josa.object("레인저"));
+        assertEquals("를", Josa.object("메이지"));
+        assertEquals("을", Josa.object("클레릭"));
+        assertEquals("을", Josa.object("팔라딘"));
         assertEquals("을", Josa.object("녹철 대검 "));
     }
 

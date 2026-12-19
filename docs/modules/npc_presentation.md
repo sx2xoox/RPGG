@@ -43,8 +43,8 @@ NPC와 월드 홀로그램이 실제 클라이언트에서 어떻게 보이는�
 | esa | 낚시꾼 | - | slim/sunny | |
 | lu | 항구 꼬마 | - | slim/ari | 크기 0.72 |
 | tobi | 짐마차꾼 | - | wide/makena | |
-| kasim | 채찍 조련사 | trainer | wide/noor | 파공자 교관 |
-| haneui | 춤선생 | trainer | slim/makena | 선무사 교관 |
+| kasim | 채찍 조련사 | trainer | wide/noor | 브레이커 교관 |
+| haneui | 춤선생 | trainer | slim/makena | 블레이드 댄서 교관 |
 
 **필드 (`field_zones.yml`, 15명)**
 
@@ -237,7 +237,7 @@ DESIGN_GUIDE의 "고유한 실루엣"을 마네킹에서 만들 수 있는 수�
 앞치마 모양 밝은 앞판, 사선 띠, 금색 세로선, vio 가장자리를 쓰지 않는다. 주민의 손 물건은 생활 도구(낚싯대, 지팡이, 삿대)로,
 상인의 "파는 물건"이나 교관의 무기와 겹치지 않게 한다.
 
-직업 색(교관 띠): 선봉 `hp.2`, 추적자 `rarity.uncommon.2`, 비전술사 `rarity.rare.2`, 성가대 `rarity.set.2`, 파공자 `rarity.legendary.2`, 선무사 `rarity.mythic.2`
+직업 색(교관 띠): 워리어 `hp.2`, 레인저 `rarity.uncommon.2`, 비전술사 `rarity.rare.2`, 성가대 `rarity.set.2`, 브레이커 `rarity.legendary.2`, 블레이드 댄서 `rarity.mythic.2`
 (가장 밝은 3단계는 옷감 위에서 분홍·하늘색으로 바래 보이므로 2단계). ivan(직업 교관, 전 직업)은 금색 `gold.4` 띠를 쓴다.
 dorka(벌목장 반장)는 아이콘이 trainer이지만 대화에 직업 훈련 동작이 없다. 띠는 `material.leather.3` 가죽 띠로 하고, 손 물건은 콘텐츠에 이미 있는 `chain_sickle_rustwood` 다.
 
@@ -289,7 +289,7 @@ dorka(벌목장 반장)는 아이콘이 trainer이지만 대화에 직업 훈련
 | pippin | wide | skin_a / hair_blond | 걷은 소매, 가죽 앞판, 도구 띠 | 작업 고글 |
 | ibra | slim | skin_d / hair_dark | 헐렁한 리넨 겉옷, 청동 띠 | 머리 감싼 천, 측량 막대 |
 | tali | wide | skin_d / hair_dark | 황토색 겉옷, 리넨 띠 천 | 얼굴 가리개 천 |
-| norman | wide | skin_a / hair_grey 수염 | 누빈 슬레이트 겉옷, 털 깃, 선무사색 사선 띠 | 털모자, 부채 |
+| norman | wide | skin_a / hair_grey 수염 | 누빈 슬레이트 겉옷, 털 깃, 블레이드 댄서색 사선 띠 | 털모자, 부채 |
 | isu | slim | skin_b / hair_brown | 남색 누빈 겉옷 | RESONA 설원 경갑과 투구, 아이콘 guard |
 | mor | wide | skin_c / hair_dark | 기름 먹인 재색 짧은 겉옷(엉덩이 길이), 허벅지 장화 | 두건, 삿대 |
 | bori | slim | skin_a / hair_brown | 이끼색 겉옷, 허리 약초 주머니 | 두건 |

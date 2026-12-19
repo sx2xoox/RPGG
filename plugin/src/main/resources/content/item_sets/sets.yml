@@ -11,7 +11,7 @@ bellwarden_oath:
 
 windrunner:
   name: 모래바람
-  flavor: [유리 사구를 하루 만에 건넜다는 추적자들의 장비. 장화 밑창이 유난히 얇다.]
+  flavor: [유리 사구를 하루 만에 건넜다는 레인저들의 장비. 장화 밑창이 유난히 얇다.]
   pieces: [windrunner_helmet, windrunner_chest, windrunner_legs, windrunner_boots, windrunner_weapon]
   bonuses:
     '2': {move_speed_percent: 0.08, dodge_chance: 0.04}

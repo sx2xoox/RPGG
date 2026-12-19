@@ -1,4 +1,4 @@
-# 파공자 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
+# 브레이커 공명 각인. 형식·해금·교체 규칙: docs/modules/diversity_builds.md
 # kind: element(속성 변경) / form(형태 변경) / extra(추가 효과). 스킬당 공개 각인은 최대 4개.
 # 감전을 소모하는 스킬(벼락 터뜨리기·끝내기 등)은 상태이상을 바꾸지 않는다: 소모 대상이 같이 바뀌면 묶음이 깨진다.
 
