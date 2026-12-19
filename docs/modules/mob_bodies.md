@@ -1,6 +1,6 @@
 # 몬스터 몸체 (mob_bodies) — 원본 몸체 계획
 
-상태: **계획 + 기법 검증 완료, 아트·코드 미착수.** 이 문서는 바닐라 몸체를 그대로 쓰는 몬스터 전부에 RESONA 고유 몸체를 입히는 계획이다.
+상태: **계획 + 기법 검증 완료. 공유 Java·배치 1–4 아트와 콘텐츠 연결 들어감, 실제 클라이언트 검수 일부(§6.4–6.7).** 이 문서는 바닐라 몸체를 그대로 쓰는 몬스터 전부에 RESONA 고유 몸체를 입히는 계획이다.
 검증 스크린숏: `resourcepack/build/screens/polish/mobs/proto/`. 관련: `docs/modules/mob.md` §9(장비 모델), `docs/ART.md` "몬스터 비주얼 배치",
 `docs/WORLD.md` §3(지역 팔레트), `docs/DESIGN_GUIDE.md`, `docs/modules/diversity_cosmetics.md` §8(펫·탈것 디스플레이 모델 — 같은 모델 문법).
 
@@ -526,12 +526,54 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 - **도는 종 파편** `herald_shards`: 깨진 종 입술 조각 5개(금 입술 + 청동 판 + 보라 발광 끊긴 단면)가 몸 둘레 19.5–21 단위(콘텐츠 크기 2.8 에서 약 3.5블록)를 24°/초로 돈다. 보스 부품 수 3(상한 5).
 - **종 몸 가로줄 정리**: 모든 단에 있던 금 가로줄을 소리 띠(bow)와 어깨에만 남겨 몸통이 계단 피라미드가 아니라 하나의 종으로 읽히게 했다.
 
+### 6.7 배치 1 진행 (2026-12-19)
+공유 Java(§4.2): `gg.resona.mob.body.{BodySpec,BodyRigs,BodyMath}`, `mob.content.BodyParser`, `MobFactory.body()`·`MobListener`·`MobEngine` 연결, 테스트
+`MobBodyContentTest`·`BodyRigTest`(13). 리그 부품은 저장하지 않는 승객 `ItemDisplay`(TRANSIENT·PART 태그)라 사망·디스폰·청크 해제·`/reload` 때 기반과 함께 지워진다.
+갱신 예산 틱당 480 부품, 승객 높이 측정 3틱 뒤, 공격 프레임 6틱, 피격 틴트 10틱, 사망 쓰러짐 10틱.
+생성기 `tools/pack/art/mob_bodies_1.py`(+ `_rigs`·`_shells`·`_bandits`, 공용 `mob_bodies_common.py`), 미리보기 `resourcepack/build/previews/mob_bodies/1/`
+(`bodies_1..7.png`·`heads.png`·`shells.png`·`coats.png`), 실제 클라이언트 검수 `tools/client/scripts/gen_mob_bodies_1.py`
+(`--only fields` 처럼 줄을 골라 → `mob_bodies_1_<줄>_g2.yml`, 줄 = `fields`·`bandits`·`rustwood`·`rustwood2`), 결과 `resourcepack/build/screens/polish/mobs1/impl/<줄>/`.
+
+| 몬스터 | 들어간 것 |
+|---|---|
+| `echo_rat` · `echo_rat_white` (09) | R `mob_body/echo_rat{,_a,_b,_atk}` · `echo_rat_white{…}` |
+| `breeze_hawk` | R `breeze_hawk{,_up,_down,_atk}`, `pitch` |
+| `song_boar` · `song_boar_gilded` (09) · `rare_reed_king` (10) | R `song_boar{,_a,_b,_atk}` · `song_boar_gilded{…}` · `reed_king{…}` |
+| `reed_wisp` | R `reed_wisp{,_b,_cast}`, `bob` |
+| `scarecrow_sentinel` | S `mob_scarecrow` + 3D 머리 `scarecrow_head` + P `scarecrow_pole` |
+| `old_ram` | P `old_ram_fleece` + `old_ram_horns`(`neck`, `vanilla_horns: false`) |
+| `field_bandit` · `bandit_duelist` (09) · `bandit_captain` · `bandit_king_bran` · `field_bandit_archer` | H+P(§4.5 대안, 기반 교체 없음): 3D 머리 `field_bandit_head`·`bandit_duelist_head`·`bandit_captain_head`·`bran_head`·`bandit_archer_hat` + 등 부품 `bandit_cape`·`bandit_captain_mantle`·`bran_frame`·`bandit_quiver` + 손 `mob/bandit_dagger`·`bandit_cleaver`·`bran_cleaver` |
+| `rust_golem` · `scrap_colossus` | R `rust_golem{,_a,_b,_atk}` · `scrap_colossus{…}` |
+| `cog_spider` · `rare_saw_mother` (10) · `cog_queen_clocara` | R `cog_spider{…}` · `saw_mother{…}` · `clocara{…}` + `clocara_sac` |
+| `rust_ooze` · `rust_ooze_verdigris` (09) | R `rust_ooze` · `rust_ooze_verdigris`, `squash` |
+| `clockwork_beetle` | R `clockwork_beetle{,_a,_b}` + 태엽 열쇠 `clockwork_key` |
+| `rusted_logger` · `logger_veteran` (09) · `logger_foreman` | S `mob_rusted_logger` · `mob_logger_veteran` · `mob_logger_foreman` + 3D 머리, 벌목꾼 둘은 P `rusted_logger_bark`(어깨 쇠껍질) + 손 `mob/rust_felling_axe`·`rust_greataxe` |
+| `cog_hound` · `cog_hound_soot` (09) | W `mob_cog_hound` · `mob_cog_hound_soot` |
+| `rust_sentry` | S `mob_rust_sentry` + 3D 머리 `rust_cog_helm` + 활 `mob/rust_longbow` |
+
+실제 클라이언트에서 찾아 고친 것:
+- **바닐라 눈 발광**: 숨긴 거미·팬텀 위에 바닐라 `EyesLayer` 눈이 그대로 떴다(톱니 거미·톱날 어미 위 붉은 눈 블록, 들판 매 아래 초록 네모). 콘텐츠의 거미·팬텀·엔더맨 15종이 모두 R 이라
+  `textures/entity/{spider/spider_eyes,phantom/phantom_eyes,enderman/enderman_eyes}.png` 를 투명으로 덮었다(`ART.md` 몬스터 몸체 규칙).
+- **큰 점액 리그가 뜸**: 녹물 점액(크기 3)의 리그가 몸 위 약 1.5블록에 떴다. 서버 쪽 값(승객 높이 1.513, 변환 y −0.958)은 맞았다 — 26.4 클라이언트가 큰 슬라임의 승객을 더 높이 앉힌다.
+  `MobFactory.body()` 가 리그 슬라임을 크기 1 + `SCALE` 속성으로 바꾸고 최대 체력·속도를 그 크기의 바닐라 값으로 되돌린다(배치 3 점액도 같은 경로).
+- **검수 배치**: 몹이 정지(NoAI) 전에 자리를 떠나 화면 밖으로 나가고, 명령 피드백이 화면을 가렸다. 검수 생성기가 몹마다 소환한 틱에 바로 그 몹만 NoAI·방향을 주고, 채팅을 지우고, 명령 피드백 규칙을 끈다.
+
+검수 상태 (2026-12-19 03:00):
+- 팩 `build.py --strict` 경고 0(검수용 사본 — 본 저장소는 다른 작업의 NPC 스킨 id 9개 미완으로 strict 가 실패), jar 짝 빌드, 단위 테스트 1129개 중 실패 2개
+  (`LangKeysTest`·`EngravingContentTest`, 몬스터와 무관). 몬스터 테스트(`MobBodyContentTest`·`BodyRigTest`·`MobContentTest`·`MobLogicTest`·`SpawnLogicTest` 등) 통과.
+- 실제 클라이언트 증거(둘 다 위 두 수정 **전** 빌드): `impl/` 바로 아래 01–54 = 들판 줄 3·8·16블록 낮·밤, 피격·공격·사망(몹이 자리를 떠난 회차라 일부 칸이 비었다),
+  `impl/rustwood_rustwood2/01–18` = 녹슨 숲 6종 3블록 세 방향. 확인: 리그가 그려지고 걷고, 사망 때 붉게 쓰러진 뒤 사라진다. 골렘·톱니 거미·톱날 어미·벌목꾼·허수아비·
+  도적 궁수는 브리프대로 읽힌다.
+- **아직 못 본 것**: 눈 투명화와 점액 수정의 실제 클라이언트 확인, 숨긴 몸의 피격 틴트(쥐가 맞는 칸에 없었다), 공격 프레임, 녹슨 숲 둘째 줄(태엽 딱정벌레·톱니 사냥개·
+  녹슨 파수꾼·고철 거상·클로카라), 도적 줄, 늙은 숫양 뿔. 이후 회차는 상자 부하(load 35–60, 가용 메모리 1–3 GB, cgroup OOM)로 클라이언트가 접속 전에 죽었다.
+  남은 줄은 `gen_mob_bodies_1.py` 주석의 명령으로 줄마다 돌린다(전체 스크립트 `mob_bodies_1_g2.yml` 은 `impl/` 를 통째로 지우므로 줄 단위로).
+
 ## 7. 위험 · 미해결
 - **약탈자 계열 swap 은 결정이 필요하다**(§4.5). 거부되면 15종이 H+P 로 가고, 바닐라 약탈자 얼굴·손·팔 일부가 남는다 — "바닐라 몸 0" 목표는 swap 없이 닿지 않는다.
-- **리그 몬스터의 피격·사망 표현은 바닐라와 다르다.** 숨긴 몸에는 붉은 피격 색이 없어 부품에 10틱 붉은 틴트(`hurt: tint`)를 준다. 실제 클라이언트 확인은 §6.5.
+- **리그 몬스터의 피격·사망 표현은 바닐라와 다르다.** 숨긴 몸에는 붉은 피격 색이 없어 부품에 10틱 붉은 틴트(`hurt: tint`)를 준다. 실제 클라이언트 확인은 §6.7.
 - **리그는 팔다리 관절 애니메이션이 없다**: 걸음·날갯짓은 2–3장 프레임 교대 + 변환 보간이다(펫·탈것과 같은 수준). 엔더맨·골렘처럼 큰 몸은 프레임을 3장(a/idle/b)으로 해 뚝뚝 끊기지 않게.
 - **비행 리그(팬텀·앵무새)**: 바닐라 팬텀은 몸 피치가 크게 변한다. `pitch: true` 부품은 피치까지 변환에 넣어야 하고, 승객 높이가 몸 방향과 함께 돌지 않는다 — 큰 날개는 몸 중심에 붙인다.
-- **슬라임 크기**: `size` 가 큰 점액은 승객 높이가 크기에 따라 다르다 — 첫 틱 측정(`attach`)으로 해결되지만 분열(작은 슬라임 생성)은 플러그인 몹이 아니면 리그가 없다. 콘텐츠 점액이 분열하는지 배치 1/3 이 확인.
+- **슬라임 크기**: `size` 가 큰 점액은 승객 높이가 크기에 따라 다르다 — 첫 틱 측정(`attach`)으로 해결되지만 분열(작은 슬라임 생성)은 플러그인 몹이 아니면 리그가 없다. 콘텐츠 점액이 분열하는지 배치 1/3 이 확인. 26.4 클라이언트는 큰 슬라임의 승객을 서버보다 높이 앉혀, 리그 슬라임은 크기 1 + `SCALE` 로 바꾼다(§6.7).
 - **W 층**은 늑대 모델 형태를 바꾸지 못한다(층은 몸을 감쌀 뿐). 자칼의 마른 비례는 크기로만 낸다.
 - **팩 크기**: 몬스터별 64×32 장비 텍스처 2–3장 + 3D 모델 아틀라스. 99종 × 평균 20 KB ≈ 2 MB 증가 예상 — `build.py` 의 팩 크기 경고 한도를 배치 1 이 확인.
 - **jar 짝 빌드**: 플러그인은 jar 에 묶인 팩에 있는 모델·에셋만 붙인다(`PackModels`). 아트만 바꾸고 jar 를 다시 빌드하지 않으면 바닐라 몸으로 보인다.

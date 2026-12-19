@@ -7,6 +7,8 @@ client:
   render_distance: 4
   lang: ko_kr
   username: ResonaUiPolish
+  memory_mb: 1536
+  game_dir: /home/user/mcclient/uipolish-game
 server:
   op: true
 steps:

@@ -353,6 +353,12 @@ class Session:
         try:
             log(f"waiting for lock {LOCK_PATH}")
             self.acquire_lock(self.args.lock_timeout)
+            need = int(os.environ.get("RESONA_WAIT_MEM_MB", "0"))  # opt-in: on a crowded box, wait for memory first
+            for _ in range(int(os.environ.get("RESONA_WAIT_MEM_S", "900")) // 5 if need else 0):
+                avail = next(int(l.split()[1]) // 1024 for l in open("/proc/meminfo") if l.startswith("MemAvailable"))
+                if avail >= need:
+                    break
+                time.sleep(5)
             if self.args.deploy_plugin:
                 self.deploy_plugin()
             self.server = Server(launch.JAVA, os.environ.get("RESONA_SERVER_XMX", "3G"))  # lower it for a small private copy

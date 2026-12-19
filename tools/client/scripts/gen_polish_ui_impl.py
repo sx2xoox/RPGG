@@ -126,7 +126,9 @@ def build(gs):
     return {
         "name": f"polish/ui/impl/g{gs}",
         "client": {"size": g["size"], "gui_scale": gs, "install_pack": "yes", "render_distance": 4, "lang": "ko_kr",
-                   "username": USER},
+                   "username": USER, "memory_mb": 1536,
+                   # own game dir: clients started at the same time from qa-game share downloads/logs and crash
+                   "game_dir": "/home/user/mcclient/uipolish-game"},
         "server": {"op": True},
         "steps": s,
     }
