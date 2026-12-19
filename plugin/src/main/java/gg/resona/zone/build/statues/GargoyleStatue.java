@@ -41,7 +41,7 @@ public final class GargoyleStatue implements SitePlanner {
 
     public static final String SITE = "hushing_gargoyle";
     /** Bump when the output changes (StructureService rebuilds in place). */
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
 
     /** Tiers {half size, top above the spire foot}. */
     static final int[][] TIERS = {{7, 11}, {6, 17}, {5, 20}};
@@ -589,19 +589,19 @@ public final class GargoyleStatue implements SitePlanner {
     private static Mat pick(Skin.Cell c, Frame f, long salt) {
         double vein = Math.abs(Rand.patch(salt + 11, c.x * 0.9, c.y * 0.7, c.z * 0.9, 4.5));
         double vein2 = Math.abs(Rand.patch(salt + 12, c.x * 1.3, c.y, c.z * 1.3, 7.0));
-        boolean gold = vein < 0.034 || (vein2 < 0.02 && c.ny > -0.2);
+        boolean gold = vein < 0.02 || (vein2 < 0.012 && c.ny > -0.2);
         switch (c.part) {
             case "skin", "tail" -> {
-                if (gold) return Mat.of(vein < 0.013 ? "GOLD_BLOCK" : "GILDED_BLACKSTONE", null, null, null);
+                if (gold) return Mat.of(vein < 0.008 ? "GOLD_BLOCK" : "GILDED_BLACKSTONE", null, null, null);
                 return Skin.ramp(SKIN, Skin.light(c, Rand.patch(salt + 14, c.x, c.y, c.z, 2.0)) + 0.08);
             }
             case "membrane" -> {
-                if (gold) return Mat.of("GILDED_BLACKSTONE", null, null, null);
+                // no gold in the membrane: in the client the gilded specks read as rust noise across the wing
                 double p = Rand.patch(salt + 15, c.x, c.y, c.z, 3.0);
                 return p > 0.45 ? MEMBRANE[2] : p < -0.45 ? MEMBRANE[0] : MEMBRANE[1];
             }
             case "bone", "finger" -> {
-                if (vein < 0.03) return Mat.of("GILDED_BLACKSTONE", null, null, null);
+                if (vein < 0.015) return Mat.of("GILDED_BLACKSTONE", null, null, null);
                 return Mat.of(c.ny > -0.5 ? "POLISHED_DEEPSLATE" : "DEEPSLATE_TILES", null, null, null);
             }
             case "horn" -> {
@@ -680,6 +680,12 @@ public final class GargoyleStatue implements SitePlanner {
         }
         int[] chest = cell(f, 0, 8.5, 0);
         if (vox.core(chest[0], chest[1], chest[2])) plan.set(chest[0], chest[1], chest[2], BlockSpec.of("LIGHT", "level=9,waterlogged=false"));
+        // the region is held at dusk (time 12800) and the statue stands against the bright west sky: light the face, the
+        // hushing finger and the knees from the front so the pose reads from the approach instead of a black cut-out
+        for (double[] q : new double[][]{{10.5, 16.5, 0}, {9.5, 14.0, 2.5}, {9.5, 14.0, -2.5}, {8.5, 8.5, 4.5}, {8.5, 8.5, -4.5}}) {
+            int[] c = cell(f, q[0], q[1], q[2]);
+            if (!vox.solid(c[0], c[1], c[2]) && plan.get(c[0], c[1], c[2]) == null) plan.set(c[0], c[1], c[2], BlockSpec.of("LIGHT", "level=13,waterlogged=false"));
+        }
         int[] chin = cell(f, 6.5, 12.0, 0);
         if (!vox.solid(chin[0], chin[1], chin[2]) && plan.get(chin[0], chin[1], chin[2]) == null) {
             plan.set(chin[0], chin[1], chin[2], BlockSpec.of("LIGHT", "level=9,waterlogged=false"));

@@ -45,7 +45,7 @@ public final class OasisCaravanserai implements SitePlanner {
 
     @Override
     public int version() {
-        return 6;
+        return 7;
     }
 
     @Override
@@ -1010,16 +1010,17 @@ public final class OasisCaravanserai implements SitePlanner {
                 int top = g.top(x, z);
                 if (plan.get(x, top, z) != null) continue;
                 double dw = Math.hypot(x + 0.5 - (way[0] + 0.5), z + 0.5 - (way[1] + 0.5));
-                if (dw >= 11 && dw < 12.1) {
+                // the ring is two wide: v6's one-wide ring stepped diagonally and read from the air as orange dashes
+                if (dw >= 11 && dw < 12.8) {
                     double a = Math.atan2(z - way[1], x - way[0]), wind = Math.abs(Math.IEEEremainder(a, Math.PI / 4));
-                    plan.set(x, top, z, BlockSpec.of(wind * dw < 0.8 ? "CHISELED_SANDSTONE" : "SMOOTH_RED_SANDSTONE"));
+                    plan.set(x, top, z, BlockSpec.of(wind * dw < 1.1 ? "CHISELED_RED_SANDSTONE" : "SMOOTH_RED_SANDSTONE"));
                     continue;
                 }
                 // processional band: distance from the segment ring → gate
                 double ux = gx - way[0], uz = gz - way[1], len = Math.hypot(ux, uz);
                 double t = ((x + 0.5 - way[0]) * ux + (z + 0.5 - way[1]) * uz) / (len * len);
                 double off = Math.abs((x + 0.5 - way[0]) * uz - (z + 0.5 - way[1]) * ux) / len;
-                if (dw >= 12.1 && t <= 1.05 && off <= 2.6) {
+                if (dw >= 12.8 && t <= 1.05 && off <= 2.6) {
                     plan.set(x, top, z, BlockSpec.of(off > 1.6 ? "CUT_SANDSTONE" : "SMOOTH_SANDSTONE"));
                     continue;
                 }

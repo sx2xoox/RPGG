@@ -30,7 +30,6 @@ steps:
   - gamerule advance_time false
   - time set 6000
   - weather clear
-  - rpgclass setclass {player} vanguard
   - rpgclass setlevel {player} 60
   - clear {player}
   - effect give {player} resistance infinite 255 true
@@ -39,9 +38,7 @@ steps:
 - wait: 2
 - server:
   - gamemode adventure {player}
-- chat: /rpgnpc tp cecil
-- wait: 6
-- wait_world: 90
+- wait: 3
 - clear_chat
 - clear_chat
 - chat: /codex

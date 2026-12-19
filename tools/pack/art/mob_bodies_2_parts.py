@@ -4,6 +4,8 @@
 
     orvin_ice           Silent King Orvin: asymmetric ice cluster grown out of the right shoulder (boss silhouette)
     pack_alpha_collar   pack alpha: trap-chain collar round the neck with one gold ring hanging at the throat
+    pack_alpha_ears     pack alpha: ear guard (neck part) - steel cup on the left ear, torn patch over the lost right ear
+    stalker_elder_muzzle snow stalker elder: white bristle muzzle with frozen chin tufts (neck part)
     waterbearer_yoke    dune ghoul waterbearer: shoulder yoke, a pole with two leaking water buckets
 
 Placement (content ``at``, blocks at base scale 1) is written next to each builder; the mob's scale multiplies it.
@@ -104,6 +106,71 @@ def pack_alpha_collar():
     b.box((6.5, 1, 7.6), (7, 2.5, 8.4), gold, name="ring_left")
     b.box((9, 1, 7.6), (9.5, 2.5, 8.4), gold, name="ring_right")
     b.box((7.5, 2.5, 7.6), (8.5, 3, 8.4), gold, name="ring_top")
+    return b
+
+
+def pack_alpha_ears():
+    """at: [0.0, 0.65625, 0.4375], neck [0.0, 0.65625, 0.4375] (the wolf head pivot = head centre: 10.5 px high,
+    7 px forward; it turns with the head). Model head box x 5..11, y 5..11, z 6..10 (front z 6), ears on top at
+    x 5..7 and 9..11, z 8..9; the wolf_body coat sits 0.2 out. A trapper's ear guard: an indigo strap over the
+    crown, a riveted steel cup over the left ear, and over the torn right ear stump a stitched leather patch whose
+    flap hangs torn down the side of the head (the ear the trap took)."""
+    b = Body("pack_alpha_ears", mb.palette(), "pack alpha: ear guard - steel cup on the left ear, torn patch on the right")
+    b.pose("main")
+    strap = lambda f, x, y, w, h: "dye_indigo.2" if f == "up" or y == 0 else "dye_indigo.1"  # noqa: E731
+    b.box((7.0, 11.25, 7.4), (9.0, 11.85, 8.6), strap, name="strap_top")
+    b.box((4.55, 7.0, 7.5), (5.15, 11.85, 8.5), strap, name="strap_l")
+    b.box((10.85, 7.0, 7.5), (11.45, 11.85, 8.5), strap, name="strap_r")
+
+    def cup(f, x, y, w, h):
+        if f == "up":
+            return "frost.2"
+        if f == "down":
+            return "steel.0"
+        if y == 0:
+            return "frost.1"                                            # rime on the rim
+        if f == "north" and x == w // 2 and y == h // 2:
+            return "steel.3"                                            # rivet
+        return "steel.2" if y < h - 1 else "steel.1"
+    b.box((4.6, 10.8, 7.6), (7.4, 13.6, 9.4), cup, name="cup")         # left ear (model -x side)
+
+    def patch(f, x, y, w, h):
+        if f in ("north", "south", "up") and (x + y) % 3 == 0:
+            return "leather.0"                                          # stitches
+        return "leather.2" if f == "up" or y == 0 else "leather.1"
+    b.box((8.8, 10.6, 7.4), (11.6, 12.0, 9.6), patch, name="patch")    # right ear stump
+    # torn flap hanging down the outside of the head, ragged lower edge (the notch)
+    b.box((11.4, 8.75, 7.6), (11.85, 11.9, 9.2), patch, name="flap", faces=("east", "west", "north", "south"))
+    b.box((11.4, 7.75, 7.6), (11.85, 8.75, 8.3), patch, name="flap_tear", faces=("east", "west", "north", "south"))
+    return b
+
+
+def stalker_elder_muzzle():
+    """at: [0.0, 0.71875, 1.28125], neck [0.0, 0.875, 1.0] (polar bear head pivot 14 px high, 16 px forward; the
+    snout box 5 x 3 x 3 sits 10..13 px high, 19..22 px forward = model x 5.5..10.5, y 6.5..9.5, z 5.5..8.5). The elder's
+    white bristle muzzle: a cover of stiff grey-white bristles over the snout (the black nose left showing), a chin
+    beard of three frozen tufts hanging like icicles, and side whiskers. Hair grey and frost only (T band)."""
+    b = Body("stalker_elder_muzzle", mb.palette(), "snow stalker elder: white bristle muzzle and frozen chin tufts")
+    b.pose("main")
+
+    def bristle(f, x, y, w, h):
+        if f == "north" and y == 0 and x in (w // 2 - 1, w // 2):
+            return "ink.1"                                              # nose
+        if f == "up":
+            return "hair_grey.3" if (x + y) % 2 else "frost.2"
+        if f == "down":
+            return "hair_grey.1"
+        if y == h - 1:
+            return "hair_grey.2"
+        return "hair_grey.3" if (x + 2 * y) % 3 else "hair_grey.2"     # bristle strokes
+    b.box((5.2, 6.2, 5.2), (10.8, 9.8, 8.9), bristle, name="cover")
+    b.box((5.6, 9.8, 6.0), (10.4, 10.4, 8.6), lambda f, x, y, w, h: "frost.2" if f == "up" else "hair_grey.3",
+          name="ridge")
+    tuft = lambda f, x, y, w, h: "hair_grey.3" if y < h - 2 else ("frost.2" if y == h - 2 else "frost.1")  # noqa: E731
+    for i, (x0, ln) in enumerate(((5.6, 2.75), (7.25, 3.75), (8.9, 2.5))):
+        b.box((x0, 6.3 - ln, 6.0), (x0 + 1.5, 6.3, 7.6), tuft, name=f"tuft{i}")
+    for i, x0 in enumerate((4.5, 10.8)):                               # side whiskers, swept back
+        b.box((x0, 6.6, 6.4), (x0 + 0.7, 8.2, 9.4), tuft, name=f"whisker{i}")
     return b
 
 
@@ -249,10 +316,17 @@ def frosthorn_horns(screamer=False):
               name=f"beard{i}")
     if screamer:
         # throat sac: a swollen pale pouch under the jaw, veined, half-frozen
+        # T band only: pale grey goat hide stretched thin, blue frost veins, an icy rim along the bottom
         def sac(f, x, y, w, h):
             if f == "up":
-                return "skin_a.2"
-            return "frost.2" if y == h - 1 else ("skin_a.2" if x in (0, w - 1) else "skin_a.3")
+                return "hair_grey.3"
+            if f == "down":
+                return "hair_grey.2"
+            if y == h - 1:
+                return "frost.2"
+            if x in (0, w - 1):
+                return "hair_grey.2"
+            return "frost.1" if (x + 2 * y) % 5 == 0 else "hair_grey.3"
         b.box((5.5, -8, 4), (10.5, -3.5, 8), sac, name="sac")
     return b
 
@@ -322,6 +396,6 @@ def old_horn_banner():
 
 
 def all_parts():
-    return [orvin_ice(), pack_alpha_collar(), waterbearer_yoke(), stalker_mask(), stalker_mane(),
+    return [orvin_ice(), pack_alpha_collar(), pack_alpha_ears(), waterbearer_yoke(), stalker_mask(), stalker_mane(),
             stalker_mane(elder=True), frosthorn_horns(), frosthorn_horns(screamer=True), old_horn_horn(),
-            old_horn_banner()]
+            old_horn_banner(), stalker_elder_muzzle()]

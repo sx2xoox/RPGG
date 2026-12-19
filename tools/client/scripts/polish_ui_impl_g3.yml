@@ -3,10 +3,10 @@ name: polish/ui/impl/g3
 client:
   size: 1920x1080
   gui_scale: 3
-  install_pack: 'yes'
+  install_pack: 'no'
   render_distance: 4
   lang: ko_kr
-  username: ResonaUiPol2
+  username: ResonaUiPol3
   memory_mb: 1536
   game_dir: /home/user/mcclient/uipolish-game
 server:
@@ -14,6 +14,60 @@ server:
 steps:
 - wait_join: 900
 - wait: 12
+- click:
+    button: left
+    x: 800
+    y: 340
+- wait: 3
+- click:
+    button: left
+    x: 1176
+    y: 555
+- wait: 3
+- click:
+    button: left
+    x: 798
+    y: 285
+- wait: 3
+- click:
+    button: left
+    x: 962
+    y: 556
+- wait: 3
+- click:
+    button: left
+    x: 854
+    y: 556
+- wait: 3
+- wait: 3
+- screenshot: offer
+- key: f
+- wait: 2
+- key: f
+- wait: 2
+- screenshot: offer_choices
+- key: '1'
+- wait: 0.6
+- key: '1'
+- wait: 4
+- screenshot: intro_frozen
+- server:
+  - data get entity {player} abilities.walkSpeed
+  - attribute {player} minecraft:movement_speed get
+  - attribute {player} minecraft:movement_speed modifier value get {player} resona:tutorial_freeze_speed
+- wait: 4
+- screenshot: intro_frozen_later
+- key: shift
+- wait: 3
+- screenshot: intro_scene2
+- server:
+  - rpgtutorial skip {player}
+- wait: 3
+- server:
+  - data get entity {player} abilities.walkSpeed
+  - attribute {player} minecraft:movement_speed get
+- wait: 1
+- screenshot: intro_released
 - server:
   - gamemode creative {player}
   - gamerule advance_time false

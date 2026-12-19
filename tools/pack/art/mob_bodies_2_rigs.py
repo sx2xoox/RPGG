@@ -103,54 +103,55 @@ def crystal(S, c, x, z, w, h, base_y, lean=None, name="cr", key=None):
           key=None if key is None else key + "_tip")
 
 
-# tail path in the y-z plane: (direction angle from +z towards +y, length); 45-degree steps only
-TAIL_REST = [(45, 3.5), (90, 3.5), (90, 3.0), (135, 3.5), (180, 3.0)]
-TAIL_ATK = [(90, 3.5), (90, 3.0), (135, 3.5), (180, 3.5), (180, 3.0), (225, 2.5)]
+# tail path in the y-z plane: (direction angle from +z (back) towards +y (up), length); 22.5-degree steps. The
+# rest pose curls up from the abdomen and over the back in one even arc; the strike throws it over the head.
+TAIL_REST = [(45, 3.0), (67.5, 3.0), (90, 3.0), (112.5, 3.0), (135, 2.75), (157.5, 2.5)]
+TAIL_ATK = [(67.5, 3.0), (90, 3.25), (112.5, 3.25), (135, 3.25), (157.5, 3.0), (180, 3.0)]
 
 
-def tail(S, c, path, sting_dir, start=(15.5, 6.0), widths=(3.5, 3.25, 3.0, 3.0, 2.75, 2.5), fork=False):
-    """Metasoma: box segments along ``path`` with a joint block at every bend, a bulb (telson) and the glass sting
-    pointing along ``sting_dir`` (225 = forward-down, 270 = straight down). ``fork`` = two-pronged crystal sting."""
+def _seg(S, z0, y0, ang, ln, w, paint, name, key, x=8.0):
+    """A w x w box of length ``ln`` (+0.5 overlap) starting at (z0, y0) and running along ``ang`` (22.5-degree
+    steps): boxes along z cover 0-45 / 135-180 degrees, boxes along y the steeper directions, each turned at most 45
+    degrees about x through its centre. Returns the end point."""
+    dz, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    mz, my = z0 + dz * ln / 2, y0 + dy * ln / 2
+    h, L = w / 2, (ln + 0.5) / 2
+    a = ang % 180
+    if a <= 45 or a >= 135:
+        phi = -(a if a <= 45 else a - 180)
+        frm, to = (x - h, my - h, mz - L), (x + h, my + h, mz + L)
+    else:
+        phi = 90 - a
+        frm, to = (x - h, my - L, mz - h), (x + h, my + L, mz + h)
+    S.box(frm, to, paint, rot=("x", phi, (x, my, mz)) if phi else None, name=name, key=key)
+    return z0 + dz * ln, y0 + dy * ln
+
+
+def tail(S, c, path, sting_dir, start=(15.0, 6.0), widths=(3.25, 3.25, 3.0, 3.0, 2.75, 2.75), fork=False):
+    """Metasoma: segments along ``path`` in one smooth curl (22.5-degree turns), each joint a flush, darker ring so
+    the bends close without knobs; a rounded telson bulb and a curved glass aculeus - its root along ``sting_dir``
+    (225 = forward-down at rest, 247.5 = stabbing down on the strike) bending into a straight-down point.
+    ``fork`` = two-pronged crystal sting (matriarch)."""
     z, y = start
     seg = carapace(c, ridge=False)
+    ring = shade([c["seam"], c["joint"], c["side"]])
     for i, (ang, ln) in enumerate(path):
         w = widths[min(i, len(widths) - 1)]
-        dz, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        z1, y1 = z + dz * ln, y + dy * ln
-        mz, my = (z + z1) / 2, (y + y1) / 2
-        h = w / 2
-        if ang in (90, 270):
-            S.box((8 - h, my - ln / 2 - 0.25, mz - h), (8 + h, my + ln / 2 + 0.25, mz + h), seg, name=f"tail{i}",
-                  key=f"tail_v{w}{ln}")
-        else:
-            rot = None
-            if ang in (45, 225):
-                rot = ("x", -45, (8, my, mz))
-            elif ang == 135:
-                rot = ("x", 45, (8, my, mz))
-            S.box((8 - h, my - h, mz - ln / 2 - 0.25), (8 + h, my + h, mz + ln / 2 + 0.25), seg, rot=rot,
-                  name=f"tail{i}", key=f"tail_h{w}{ln}")
-        # joint ring (pale band) at the segment end
-        j = h + 0.25
-        S.box((8 - j, y1 - j, z1 - j), (8 + j, y1 + j, z1 + j), shade([c["seam"], c["side"], c["top"]]),
-              name=f"tail_joint{i}", key=f"tj{j}")
+        z1, y1 = _seg(S, z, y, ang, ln, w, seg, f"tail{i}", f"tail{w}_{ln}_{ang % 180 <= 45 or ang % 180 >= 135}")
+        if i < len(path) - 1:
+            j = w / 2 - 0.05                                            # flush ring: closes the bend, no knob
+            S.box((8 - j, y1 - j, z1 - j), (8 + j, y1 + j, z1 + j), ring, name=f"tail_joint{i}", key=f"tj{w}")
         z, y = z1, y1
-    # telson bulb
-    S.box((6.5, y - 1.75, z - 1.75), (9.5, y + 1.25, z + 1.75), carapace(c, ridge=False), name="telson", key="telson")
-    sting_paint = lambda f, xx, yy, ww, hh: c["sting_hi"] if f in ("up", "west") or yy == 0 else c["sting"]  # noqa: E731
-    if sting_dir == 270:
-        for dx in ((-1.25, 1.25) if fork else (0,)):
-            S.box((7.4 + dx, y - 5.5, z - 0.6), (8.6 + dx, y - 1.5, z + 0.6), sting_paint, name=f"sting{dx}", key="sting_v")
-            S.box((7.7 + dx, y - 6.75, z - 0.3), (8.3 + dx, y - 5.5, z + 0.3), flat(c["sting_hi"]), name=f"sting_pt{dx}",
-                  key="sting_vp")
-    else:                                                               # 225: forward and down from the bulb
-        for dx in ((-1.25, 1.25) if fork else (0,)):
-            cz, cy = z - 2.4, y - 2.4
-            S.box((7.4 + dx, cy - 0.6, cz - 2.0), (8.6 + dx, cy + 0.6, cz + 2.0), sting_paint,
-                  rot=("x", -45, (8 + dx, cy, cz)), name=f"sting{dx}", key="sting_d")
-            pz, py = z - 4.4, y - 4.4
-            S.box((7.7 + dx, py - 0.3, pz - 0.8), (8.3 + dx, py + 0.3, pz + 0.8), flat(c["sting_hi"]),
-                  rot=("x", -45, (8 + dx, py, pz)), name=f"sting_pt{dx}", key="sting_dp")
+    # telson: a rounded venom bulb (core + narrower caps), glass aculeus curving down out of its front
+    S.box((6.25, y - 1.75, z - 1.5), (9.75, y + 1.5, z + 1.75), carapace(c, ridge=False), name="telson",
+          key="telson")
+    S.box((6.75, y - 2.25, z - 1.0), (9.25, y + 2.0, z + 1.25), shade([c["low"], c["side"], c["top"]]),
+          name="telson_cap", key="telson_cap")
+    sting_paint = lambda f, xx, yy, ww, hh: c["sting_hi"] if f in ("up", "west", "north") or yy == 0 else c["sting"]  # noqa: E731
+    for dx in ((-1.0, 1.0) if fork else (0.0,)):
+        bz, by = z - 1.5 * (1 if sting_dir == 225 else 0.6), y - 1.25
+        ez, ey = _seg(S, bz, by, sting_dir, 3.0, 1.25, sting_paint, f"sting{dx}", f"sting{sting_dir}", x=8 + dx)
+        _seg(S, ez, ey, 270, 2.25, 0.75, flat(c["sting_hi"]), f"sting_pt{dx}", "sting_pt", x=8 + dx)
 
 
 def claw(S, c, side, open_):
@@ -237,7 +238,7 @@ def scorpion(ident, c, note, k=1.0, crown=False, tex=128, zc=-4.0):
             crystal(S, c, 7, 8, 2.5, 7, 8.75, ("x", 22.5), "cr_mid", "crm")
             crystal(S, c, 4.25, 5.5, 2, 5, 8.25, ("z", 22.5), "cr_l", "crs")
             crystal(S, c, 9.75, 10.5, 2, 5.5, 8.5, ("z", -22.5), "cr_r", "crs2")
-        tail(S, c, TAIL_ATK if atk else TAIL_REST, 270 if atk else 225, fork=crown)
+        tail(S, c, TAIL_ATK if atk else TAIL_REST, 247.5 if atk else 225, fork=crown)
         claw(S, c, 1, atk)
         claw(S, c, -1, atk)
         scorpion_legs(S, c, step)
@@ -343,16 +344,29 @@ def wraith(ident, note, lord=False, tex=128):
 
 
 def wraith_shard():
-    """Two mirror shards orbiting the wraith lord (the part spins round its own centre, the shards sit 13 units out
-    on either side)."""
-    b = Body("wraith_shard", pal(), "wraith lord: two orbiting mirror shards (spinning part)")
+    """Two broken mirror-glass shards orbiting the wraith lord (the part spins round its own centre, the shards sit
+    13 units out on either side). Each shard is a thin translucent pane stepped to a jagged point at both ends, the
+    panes tilted opposite ways so the pair never lines up into a plank while it turns: sky glass faces with a bright
+    diagonal glint, every edge a bright rim (no grey or opaque face from any angle)."""
+    b = Body("wraith_shard", pal(), "wraith lord: two orbiting broken glass shards (spinning part)")
     b.pose("main")
-    paint = lambda f, x, y, w, h: "frost.2" if f in ("up", "north") or y == 0 else ("vio.4" if f == "east" else GLASS)  # noqa: E731
-    for i, x in enumerate((-5.5, 20.5)):
-        b.box((x, 5, 7.5), (x + 1.5, 11, 8.5), paint, rot=("z", 22.5 if i else -22.5, (x + 0.75, 8, 8)), name=f"shard{i}",
-              key="s")
-        b.box((x + 0.4, 11, 7.75), (x + 1.1, 12.5, 8.25), flat("frost.2"), rot=("z", 22.5 if i else -22.5, (x + 0.75, 8, 8)),
-              name=f"tip{i}", key="t")
+
+    def pane(f, x, y, w, h):
+        if f in ("north", "south"):
+            if x == 0 or x == w - 1 or y == 0:
+                return GLASS_HI                                         # bright rim
+            if (x + y) % 4 == 1:
+                return CRACK                                            # diagonal glint
+            return GLASS
+        return GLASS_HI                                                 # thin edges catch the light
+    # (y0, y1, x offset from the shard's left, width): jagged steps from a short stub to the long point
+    steps = ((2.5, 4.0, 1.0, 2.0), (4.0, 7.0, 0.0, 4.0), (7.0, 9.5, 0.5, 3.0), (9.5, 11.5, 1.5, 2.0),
+             (11.5, 13.0, 2.25, 1.0))
+    for i, x in enumerate((-6.5, 20.5)):
+        rot = ("z", 22.5, (x + 2, 8, 8)) if i else ("x", 22.5, (x + 2, 8, 8))
+        for k, (y0, y1, dx, w) in enumerate(steps):
+            xx = x + (dx if i else 4 - dx - w)                           # the second shard is mirrored
+            b.box((xx, y0, 7.75), (xx + w, y1, 8.25), pane, rot=rot, name=f"shard{i}_{k}", key=f"s{k}")
     return b
 
 

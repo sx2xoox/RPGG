@@ -7,7 +7,8 @@ the tutorial intro freeze (walk speed 0, no FOV zoom).
     python3 tools/client/session.py --script tools/client/scripts/polish_ui_impl_g2.yml --deploy-plugin --lock-timeout 6000
     python3 tools/client/session.py --script tools/client/scripts/polish_ui_impl_g3.yml --lock-timeout 6000
 
-GUI 2 runs first at 1280x720 and creates the character (select screen, then the intro); GUI 3 at 1920x1080 reuses it.
+GUI 2 runs at 1280x720, GUI 3 at 1920x1080; each creates its own character (ResonaUiPol2 / ResonaUiPol3: select screen,
+then the intro), so the two can queue for the server lock at the same time.
 Commands use the English aliases: xdotool cannot type Hangul here.
 Captures: resourcepack/build/screens/polish/ui/impl/g2|g3/.
 """
@@ -18,7 +19,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-USER = "ResonaUiPol2"
+USER = "ResonaUiPol"
 CREATE = [(533, 227), (784, 370), (532, 190), (641, 371), (569, 371)]   # GUI 2 class select (lasher), 1280x720
 HUB = {"constellation": 12, "equipment": 19, "talents": 37, "market": 41, "party": 16, "guild": 25, "mail": 34, "bank": 43}
 BACK = 45
@@ -60,9 +61,11 @@ def menu(label):
 def build(gs):
     g = geo(gs)
     s: list = [{"wait_join": 900}, {"wait": 12}]
-    if gs == 2:
+    if True:
+        # each scale creates its own character, so the two runs do not depend on each other (1920x1080 GUI 3 = 1.5x)
+        k = 1.0 if gs == 2 else 1.5
         for x, y in CREATE:
-            s += [{"click": {"button": "left", "x": x, "y": y}}, {"wait": 3}]
+            s += [{"click": {"button": "left", "x": round(x * k), "y": round(y * k)}}, {"wait": 3}]
         # (6) the boatswain's offer (HUD dialogue, F pages, 1 twice = "show me the port") starts the intro; while it
         # runs walk speed must read 0 with no movement_speed modifier (the old freeze zoomed the camera), after it 0.1
         s += [{"wait": 3}, {"screenshot": "offer"}, {"key": "f"}, {"wait": 2}, {"key": "f"}, {"wait": 2},
@@ -139,8 +142,8 @@ def build(gs):
                       "gamemode creative {player}"]}, {"wait": 1}]
     return {
         "name": f"polish/ui/impl/g{gs}",
-        "client": {"size": g["size"], "gui_scale": gs, "install_pack": "yes", "render_distance": 4, "lang": "ko_kr",
-                   "username": USER, "memory_mb": 1536,
+        "client": {"size": g["size"], "gui_scale": gs, "install_pack": "no", "render_distance": 4, "lang": "ko_kr",
+                   "username": f"{USER}{gs}", "memory_mb": 1536,
                    # own game dir: clients started at the same time from qa-game share downloads/logs and crash
                    "game_dir": "/home/user/mcclient/uipolish-game"},
         "server": {"op": True},

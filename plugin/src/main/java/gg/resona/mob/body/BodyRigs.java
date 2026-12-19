@@ -94,13 +94,20 @@ public final class BodyRigs {
         long deathStart = -1;
         boolean airborne;
         long squashUntil;
+        long spinNext;
+        int spinPeriod;
         float squashY = 1;
 
         Rig(ActiveMob m, BodySpec spec, double s) {
             this.m = m;
             this.spec = spec;
             this.s = s;
-            for (BodySpec.Part p : spec.parts()) neck |= p.neck() != null;
+            double spin = 0;
+            for (BodySpec.Part p : spec.parts()) {
+                neck |= p.neck() != null;
+                spin = Math.max(spin, Math.abs(p.spin()));
+            }
+            spinPeriod = BodyMath.spinPeriod(spin);
         }
     }
 
@@ -119,7 +126,12 @@ public final class BodyRigs {
      */
     public void attach(ActiveMob m) {
         BodySpec spec = m.def.body();
-        if (!drawable(spec) || rigs.containsKey(m.uuid)) return;
+        if (spec == null || rigs.containsKey(m.uuid)) return;
+        if (!drawable(spec)) {
+            // a part-less body (plate_lift only: a tall 3D helmet or crown on a shell) still raises the nameplate
+            if (spec.parts().isEmpty()) m.plateLift += (float) (spec.plateLift() * scale(m.entity));
+            return;
+        }
         double s = scale(m.entity);
         Rig r = new Rig(m, spec, s);
         Location at = m.entity.getLocation();
@@ -312,14 +324,9 @@ public final class BodyRigs {
             }
         }
         if (r.spec.bob() > 0 && tick % 4 == 0) changed = true;
-        boolean spinning = false;
-        for (Slot sl : r.parts) {
-            if (sl.p.spin() != 0) {
-                spinning = true;
-                break;
-            }
-        }
-        if (spinning && tick % 2 == 0) changed = true;
+        // Spinning parts (rings, shards) are sent a target angle SPIN_PERIOD-ish ticks ahead and the client
+        // interpolates the turn, instead of a packet every other tick while the mob stands still.
+        boolean spinDue = r.spinPeriod > 0 && tick >= r.spinNext;
         boolean attacking = tick < r.attackUntil || r.m.cast != null;
         boolean tint = tick < r.hurtUntil;
         int sent = 0;
@@ -333,17 +340,19 @@ public final class BodyRigs {
                 sent++;
             }
         }
-        if (!changed) return sent;
+        if (!changed && !spinDue) return sent;
         r.yaw = yaw;
-        return sent + send(r, step ? 4 : 2, step);
+        return sent + send(r, step ? 4 : changed ? 2 : r.spinPeriod, step);
     }
 
     private int send(Rig r, int interpolation, boolean stepped) {
         float lift = (r.up && stepped ? 0.04f : 0) + BodyMath.bob(r.spec.bob() * r.s, tick);
         int n = 0;
+        // spin angle at the end of this interpolation, so consecutive sends join into one continuous turn
+        r.spinNext = tick + Math.max(1, interpolation);
         for (Slot sl : r.parts) {
             if (!sl.d.isValid()) continue;
-            if (sl.p.spin() != 0) sl.spin = (float) ((sl.p.spin() * tick / 20.0) % 360);
+            if (sl.p.spin() != 0) sl.spin = BodyMath.spinAngle(sl.p.spin(), tick + interpolation);
             sl.d.setInterpolationDelay(0);
             sl.d.setInterpolationDuration(interpolation);
             sl.d.setTransformation(sl.p.neck() != null

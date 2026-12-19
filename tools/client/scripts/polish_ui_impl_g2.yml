@@ -3,7 +3,7 @@ name: polish/ui/impl/g2
 client:
   size: 1280x720
   gui_scale: 2
-  install_pack: 'yes'
+  install_pack: 'no'
   render_distance: 4
   lang: ko_kr
   username: ResonaUiPol2

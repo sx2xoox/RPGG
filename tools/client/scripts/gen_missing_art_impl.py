@@ -98,11 +98,11 @@ def build(gs, part="all"):
         s += [{"wait": 2}, {"screenshot": "deckhand_offer_b"}]
     s += [{"server": ["rpgtutorial skip {player}"]}, {"wait": 4}]
     s += [{"server": ["gamemode creative {player}", "gamerule advance_time false", "time set 6000", "weather clear",
-                      "rpgclass setclass {player} vanguard", "rpgclass setlevel {player} 60", "clear {player}",
+                      "rpgclass setlevel {player} 60", "clear {player}",
                       "effect give {player} resistance infinite 255 true",
                       "rpgprog codex kills {player} all 100000", "rpgeco give {player} gold 200000"]},
-          {"wait": 2}, {"server": ["gamemode adventure {player}"]},
-          {"chat": "/rpgnpc tp cecil"}, {"wait": 6}, {"wait_world": 90}, "clear_chat"]
+          {"wait": 2}, {"server": ["gamemode adventure {player}"]}, {"wait": 3}, "clear_chat"]
+    # (no class change or teleport here: on the shared box the client was killed for memory right after both)
 
     if part == "vanilla":
         return finish(gs, g, part, vanilla(g, gs, gw, gh, codex(g, s, 2)))

@@ -110,6 +110,26 @@ public final class BodyMath {
         return p.model();
     }
 
+    /** Longest spin update interval, ticks (the client interpolates the turn between updates). */
+    static final int SPIN_PERIOD = 10;
+    /** Largest turn per spin update, degrees: well under 180 so the interpolated rotation keeps its direction. */
+    static final double SPIN_STEP = 120;
+
+    /**
+     * Ticks between transformation updates of a rig whose fastest part spins at {@code degPerSec}: 0 = no spin,
+     * else {@link #SPIN_PERIOD} unless the part would turn more than {@link #SPIN_STEP} degrees in that time.
+     */
+    public static int spinPeriod(double degPerSec) {
+        double v = Math.abs(degPerSec);
+        if (v == 0) return 0;
+        return (int) Math.max(2, Math.min(SPIN_PERIOD, Math.floor(SPIN_STEP * 20 / v)));
+    }
+
+    /** Spin angle (degrees, 0..360) of a part spinning at {@code degPerSec} at tick {@code t}. */
+    public static float spinAngle(double degPerSec, long t) {
+        return (float) Math.floorMod((long) Math.round(degPerSec * t * 50), 360_000L) / 1000f;
+    }
+
     /** Float offset of a hovering body at tick {@code t} (2 s period). */
     public static float bob(double amplitude, long t) {
         return amplitude <= 0 ? 0 : (float) (amplitude * Math.sin(t * Math.PI / 20.0));

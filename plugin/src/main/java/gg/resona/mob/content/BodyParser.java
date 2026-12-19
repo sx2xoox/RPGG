@@ -50,7 +50,8 @@ public final class BodyParser {
             BodySpec.Part part = part(ctx, p);
             if (part != null) parts.add(part);
         }
-        if (parts.isEmpty() && (hide || horns)) {
+        // part-less bodies: goats without horns, or a visible body that only lifts its nameplate (tall 3D head)
+        if (parts.isEmpty() && (hide || (horns && lift <= 0))) {
             ctx.error(b, "parts", "a body needs at least one part");
             return null;
         }

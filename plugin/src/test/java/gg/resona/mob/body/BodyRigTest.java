@@ -110,6 +110,33 @@ class BodyRigTest {
     }
 
     @Test
+    void spinningPartsAreSentSparselyAndKeepTheirDirection() {
+        assertEquals(0, BodyMath.spinPeriod(0));
+        assertEquals(10, BodyMath.spinPeriod(60));   // wraith shard: one update per half second
+        assertEquals(10, BodyMath.spinPeriod(-200)); // fastest sand breeze ring: 100 degrees per update
+        assertEquals(4, BodyMath.spinPeriod(600));   // a very fast part still turns < 180 degrees per update
+        assertEquals(2, BodyMath.spinPeriod(5000));
+        near(0, BodyMath.spinAngle(120, 0));
+        near(60, BodyMath.spinAngle(120, 10));
+        near(300, BodyMath.spinAngle(-120, 10));     // negative spin wraps into 0..360
+        near(0, BodyMath.spinAngle(90, 80));         // 360 degrees after 4 s
+    }
+
+    @Test
+    void parserAcceptsAPlateLiftOnlyBody() throws Exception {
+        ContentIssues issues = new ContentIssues();
+        BodySpec b = BodyParser.parse(new ContentContext(issues), yaml("body: {hide_base: false, plate_lift: 0.3}"),
+                EntityType.SKELETON);
+        assertTrue(issues.all().isEmpty(), issues.all()::toString);
+        assertTrue(b.parts().isEmpty());
+        assertEquals(0.3, b.plateLift(), 1e-9);
+        // a hidden base still needs something to draw
+        issues = new ContentIssues();
+        assertNull(BodyParser.parse(new ContentContext(issues), yaml("body: {plate_lift: 0.3}"), EntityType.SKELETON));
+        assertFalse(issues.all().isEmpty());
+    }
+
+    @Test
     void bobIsZeroWithoutAmplitude() {
         near(0, BodyMath.bob(0, 7));
         near(0.1f, BodyMath.bob(0.1, 10));
