@@ -52,6 +52,26 @@ public final class SkillRuntime {
         this.exec = exec;
     }
 
+    /**
+     * How a taunt reaches a mob. The mob module installs the real one ({@code MobService.taunt}) so custom mobs are
+     * re-engaged on their own brain; the default only pokes the vanilla target, which is all plain mobs need.
+     */
+    public interface Taunter {
+        /** Makes {@code mob} turn on {@code caster}. False when it cannot be taunted (evading, invalid caster). */
+        boolean taunt(Mob mob, Player caster);
+    }
+
+    private static final Taunter VANILLA_TARGET = (mob, caster) -> {
+        if (mob.getTarget() != caster) mob.setTarget(caster);
+        return true;
+    };
+    private Taunter taunter = VANILLA_TARGET;
+
+    /** Replaces how taunts reach mobs (see {@link Taunter}). Null restores the vanilla-target fallback. */
+    public void taunter(Taunter taunter) {
+        this.taunter = taunter == null ? VANILLA_TARGET : taunter;
+    }
+
     public long tick() {
         return tick;
     }
@@ -199,7 +219,7 @@ public final class SkillRuntime {
 
     void taunt(Mob mob, Player caster, int ticks) {
         taunts.put(mob.getUniqueId(), new Taunt(caster.getUniqueId(), tick + ticks));
-        mob.setTarget(caster);
+        taunter.taunt(mob, caster);
     }
 
     // ------------------------------------------------------------------ projectiles
@@ -581,7 +601,7 @@ public final class SkillRuntime {
                 it.remove();
                 continue;
             }
-            if (mob.getTarget() != caster) mob.setTarget(caster);
+            taunter.taunt(mob, caster);
         }
     }
 

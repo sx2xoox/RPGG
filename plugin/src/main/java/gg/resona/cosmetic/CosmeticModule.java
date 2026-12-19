@@ -153,7 +153,8 @@ public final class CosmeticModule implements RpgModule {
                 "exchange", "꾸밈 증표 교환 창 열기 (exchange)");
         for (String what : ACTIONS) {
             if (ar.hasPrefix(what)) continue;
-            ar.register(what, (p, arg) -> screens.open(p, what, null), String::isEmpty, desc.get(what));
+            // BackHandler: the hub tiles (action:wardrobe, action:collection) get the slot-45 back button to the hub
+            ar.register(what, (ActionRegistry.BackHandler) (p, arg, back) -> screens.open(p, what, back), String::isEmpty, desc.get(what));
         }
         actionsRegistered = true;
     }

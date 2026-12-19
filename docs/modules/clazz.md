@@ -211,7 +211,7 @@ vanguard:
 | `status` | `effect`(combat 상태이상 id), `duration`(0 = 기본), `stacks`, `chance` — 해로운 효과는 적, 이로운 효과는 아군이 기본 |
 | `cleanse` | 해로운 효과 해제 |
 | `knockback` / `pull` | `strength`, `vertical` (대상 제어 저항 적용) |
-| `taunt` | `duration` — 몬스터의 대상을 시전자로 고정 |
+| `taunt` | `duration` — 몬스터의 대상을 시전자로 고정. 커스텀 몬스터는 `MobService.taunt` 로 두뇌 대상까지 바꾼다(바닐라 `setTarget` 만 부르면 두뇌가 다음 판단에 되돌린다) |
 | `mana` | `flat`, `percent` |
 | `zone` | `radius`, `duration`, `interval`, `follow`, `trigger`(pulse/enter), `arm_ticks`, `max_triggers`, `at`, `limit`(스킬별 동시 개수), `actions`, `ring`, `display` |
 | `delay` | `ticks`, `telegraph_radius`, `telegraph`, `actions` |

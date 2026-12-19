@@ -128,6 +128,14 @@ public final class ClassModule implements RpgModule, Listener {
         TargetFinder targets = new TargetFinder(combat);
         ActionExecutor exec = new ActionExecutor(combat, plugin.sessions(), targets, new FxPlayer(), runtime);
         runtime.bind(exec);
+        // Class taunts go through the mob module: custom mobs are re-engaged on their brain (MobService.taunt),
+        // plain mobs fall back to the vanilla target.
+        runtime.taunter((mob, caster) -> {
+            var mobs = plugin.services().find(gg.resona.mob.MobService.class).orElse(null);
+            if (mobs != null) return mobs.taunt(mob, caster);
+            if (mob.getTarget() != caster) mob.setTarget(caster);
+            return true;
+        });
         engine = new SkillEngine(combat, plugin.sessions(), runtime, exec, id -> skillReg.find(id).orElse(null),
                 id -> classReg.find(id).orElse(null), engineConfig(cfg));
 

@@ -243,9 +243,12 @@ public final class ProfileService implements Listener {
         return queueSave(s.uuid(), snapshot(s.character()));
     }
 
-    /** Immediate async save of the account document (settings, account-wide progress). */
-    public void saveAccountNow(PlayerSession s) {
-        saveAccount(s.account());
+    /**
+     * Immediate async save of the account document (settings, account-wide progress). The returned future completes
+     * when the write has finished, so commands that must not report success early ({@code save-all}) can wait for it.
+     */
+    public CompletableFuture<?> saveAccountNow(PlayerSession s) {
+        return saveAccount(s.account());
     }
 
     // ------------------------------------------------------------------ internals
@@ -348,9 +351,9 @@ public final class ProfileService implements Listener {
         return next;
     }
 
-    private void saveAccount(Account a) {
+    private CompletableFuture<?> saveAccount(Account a) {
         String json = a.data().encode();
-        db.async(c -> {
+        return db.async(c -> {
             repo.saveAccount(c, a, json);
             return null;
         });

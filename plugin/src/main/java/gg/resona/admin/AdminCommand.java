@@ -200,7 +200,7 @@ final class AdminCommand {
         int accounts = 0;
         for (PlayerSession session : List.copyOf(plugin.sessions().all())) {
             futures.add(plugin.profiles().saveNow(session));
-            plugin.profiles().saveAccountNow(session);
+            futures.add(plugin.profiles().saveAccountNow(session)); // account document too: wait for both writes
             accounts++;
         }
         int count = accounts;

@@ -195,8 +195,9 @@ menu.open(player, HubTarget.parse("action:codex"), back);
 
 ## 10. 한계
 
-- 꾸밈(`wardrobe`, `collection`)과 활동(`activities`) `action:` 타일은 아직 뒤로 콜백을 받지 않아(처리기가
-  `ActionRegistry.Handler`) 닫기 버튼으로 열린다. 처리기를 `BackHandler` 로 바꾸면 된다.
+- 활동(`activities`) `action:` 타일은 아직 뒤로 콜백을 받지 않아(처리기가 `ActionRegistry.Handler`, 화면이 `back` 을
+  받지 않는다) 닫기 버튼으로 열린다. 처리기를 `BackHandler` 로 바꾸고 `ActivityMenu` 에 45번 뒤로 칸을 더하면 된다.
+  꾸밈(`wardrobe`, `collection`, `dyes`, `pets`, `mounts`, `exchange`) 타일은 `BackHandler` 로 등록되어 45번이 뒤로다.
 - 귓속말 · 길드 초대 · 친구 알림 설정은 social 모듈의 `/socialsettings` 화면으로 연결한다.
 - 공명 신전 타일은 zone 모듈의 `remote-travel`이 꺼져 있으면(기본) 흐리게 표시되고 신전에서 직접 이용하라고 안내한다.
 

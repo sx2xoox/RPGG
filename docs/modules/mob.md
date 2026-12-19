@@ -54,6 +54,7 @@ MobService mobs = plugin.services().require(MobService.class);
 | `despawnTagged(tag)` | `SpawnOptions.tag` 가 같은 개체 전부 제거(균열·던전 정리) |
 | `isCustom(entity)` / `mob(entity)` → `Optional<MobView>` | 커스텀 몬스터 판별과 스냅샷 |
 | `near(location, radius)` → `List<MobView>` | 반경 내 몬스터(청크 색인 사용, 전역 스캔 없음) |
+| `taunt(entity, caster)` | 클래스 도발: 커스텀 몬스터는 두뇌 대상을 시전자로 바꿔(`MobBrain.engage`) 다음 판단까지 유지하고, 바닐라 목표로 공격하는 몬스터·일반 몬스터는 바닐라 대상을 시전자로 바꾼다. 이탈 중·죽은 몬스터·유효하지 않은 시전자면 false |
 | `aliveCount()` / `aliveByGroup()` | 통계 |
 | `zoneAt(location)` | 현재 지역 id(지역 모듈 훅 → 없으면 동심원 배치) |
 | `zoneLookup(ZoneLookup)` | 지역 모듈이 실제 지역 경계를 등록 |

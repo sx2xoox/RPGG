@@ -2,6 +2,7 @@ package gg.resona.clazz.engine;
 
 import gg.resona.clazz.content.BundledClassContent;
 import gg.resona.clazz.model.ClassDef;
+import gg.resona.clazz.skill.SkillAction;
 import gg.resona.clazz.skill.SkillDef;
 import gg.resona.clazz.talent.TalentDescriber;
 import gg.resona.clazz.talent.TalentModifiers;
@@ -9,6 +10,7 @@ import gg.resona.clazz.talent.TalentNode;
 import gg.resona.clazz.talent.TalentService;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
+import gg.resona.item.model.WeaponType;
 import net.kyori.adventure.text.Component;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.BeforeAll;
@@ -27,6 +29,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -132,6 +135,29 @@ class SkillTooltipTextTest {
 
     private static String talent(TalentDescriber td, TalentNode n) {
         return Text.plain(td.describe(n.effects(), 1, n.maxRank(), true).getFirst());
+    }
+
+    /** The hand-written lines critics flagged: they must say what the numbers do (north_wind knockback 0.5, guard 50%). */
+    @Test
+    void knockbackAndGuardWordingMatchTheirNumbers() {
+        var skills = BundledClassContent.get().skills;
+        // 철선 삭풍: a 0.5 push (a far push leaves the 3.8-block fan reach), so "멀리" would be wrong
+        SkillDef wind = skills.get("north_wind");
+        String windText = String.join("\n", wind.description());
+        assertTrue(windText.contains("조금 뒤로 밀려난다"), windText);
+        assertFalse(windText.contains("멀리"), windText);
+        assertTrue(wind.actions().stream().anyMatch(a -> a instanceof SkillAction.Knockback k && Math.abs(k.strength() - 0.5) < 1e-9),
+                "north_wind knockback strength must stay 0.5 while the text says 조금");
+
+        // 울림 방패(검과 방패): the guard halves damage, worded "받는 피해가 절반으로 줄어든다"
+        SkillDef guard = skills.get("resonant_guard");
+        SkillDef swordShield = guard.variants().get(WeaponType.SWORD_SHIELD);
+        assertNotNull(swordShield, "resonant_guard needs its sword_shield variant");
+        String guardText = String.join("\n", swordShield.description());
+        assertTrue(guardText.contains("받는 피해가 절반으로 줄어든다"), guardText);
+        assertFalse(guardText.contains("절반으로 준다"), "stiff wording the critic flagged");
+        assertTrue(swordShield.actions().stream().anyMatch(a -> a instanceof SkillAction.Guard g && Math.abs(g.reduction() - 0.5) < 1e-9),
+                "resonant_guard sword_shield reduction must stay 0.5 while the text says 절반");
     }
 
     @Test
