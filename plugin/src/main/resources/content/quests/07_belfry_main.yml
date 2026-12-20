@@ -1,7 +1,9 @@
 # RESONA - 메인 퀘스트 7장: 무너진 종탑 (Lv.85–100). 대주교의 본명 → 세르반 → 빈 종틀 → 적막왕 벨카르.
 # 의뢰인: 에델(공허 심연) → 세엘(종지기 기사) · 하겐(병참관) · 루포(파편 밀수꾼) · 카야(결투장 교관).
 # 선택 플래그: quest.ch7.metal (1 주괴 제작 / 2 파편 수집), quest.ch7.serban (1 베르트 / 2 세르반 / 3 빈 줄),
-#              quest.ch7.toll (1 세엘이 친다 / 2 내가 친다 / 3 치지 않고 바람에 맡긴다).
+#              quest.ch7.toll (1 세엘이 친다 / 2 내가 친다 / 3 치지 않고 바람에 맡긴다), quest.ch7.barge (1 나무 / 2 가고일, 작은 선택).
+# 앞 장 플래그를 읽는 단계: ch7_01b(quest.ch6.names), ch7_02b(quest.ch7.metal), ch7_06b(quest.ch7.serban),
+#              ch7_06c(quest.ch4.orvin_named), ch7_07b(quest.ch7.toll).
 # 마지막 퀘스트 ch7_08_velkar 는 보고 NPC 없이(turn_in: none) 벨카르를 쓰러뜨리는 순간 끝나고
 # quest.ch7.velkar_down = 1, quest.ch7.done = 1 을 세운다. 엔딩은 이 플래그와 위 선택 플래그를 읽는다.
 
@@ -42,16 +44,100 @@ ch7_01_chain:
           text: 기사단 선착장 도착
           marker: {waystone: belfry_last_landing}
   rewards:
-    xp_share: 0.2
+    xp_share: 0.1
     gold: 820
     gold_per_level: 18
     items:
       - health_potion_belfry:3
 
-ch7_02_rations:
+ch7_01b_parcel:
   type: main
   chapter: 7
   order: 2
+  title: 올려 보낸 짐
+  summary: 심연에서 사슬 곁 계단으로 올라오는 짐이 사흘 늦었다. 짐에는 쪽지가 붙어 온다.
+  description:
+    - 선착장 식량 일부는 심연에서 올라온다. 사슬 곁 계단 꼭대기, 첫 하늘섬 가장자리에 열흘에 한 번 짐이 놓인다.
+    - 종탑 가고일들이 놋쇠 고리 달린 짐 꾸러미를 물어 갔다. 돌로 된 놈들이 왜 물어 가는지는 기사단 기록에도 없다.
+  giver: seel
+  level: 86
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_01_chain]
+  offer:
+    lines:
+      - "심연에서 짐이 올라옵니다. 사슬 곁 계단으로, 열흘에 한 번. 이번 짐이 사흘 늦었습니다. 기록하십시오."
+      - "계단 꼭대기, 첫 섬 가장자리에 짐을 둡니다. 종탑 가고일들이 반짝이는 걸 물어 갑니다. 짐에 놋쇠 고리가 달려 있으면 더 그렇습니다."
+  progress:
+    lines:
+      - "가고일은 돌입니다. 돌은 아무것도 먹지 않습니다. 그런데 물어 갑니다. 이유는 기록에 없습니다."
+  complete:
+    lines:
+      - "식량은 제가 하겐에게 넘기겠습니다. 하겐은 받으면 세기부터 합니다. 그걸 옆에서 보면 하루가 다 갑니다."
+      - "쪽지는 기록 사이에 끼워 두겠습니다. 심연에서 온 글씨는 이게 처음입니다."
+  stages:
+    - id: packs
+      journal: 사슬 곁 계단 꼭대기, 첫 하늘섬 가장자리에서 짐 꾸러미를 물어 간 종탑 가고일들을 쫓는다.
+      objectives:
+        - type: kill
+          mob: belfry_gargoyle
+          count: 6
+          text: 종탑 가고일 처치
+          marker: {location: [195, -1228]}
+        - type: kill
+          mob: belfry_gargoyle
+          count: 3
+          chance: 0.4
+          text: 짐 꾸러미 되찾기
+          marker: {location: [195, -1228]}
+    # 갈림길: 6장에서 쪽지를 어떻게 했는지에 따라 짐을 올려 보낸 사람이 다르다.
+    - id: from_niko
+      when: {flags: {quest.ch6.names: 1}}
+      journal: 되찾은 꾸러미에 쪽지가 붙어 있다. 세엘에게 가져간다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘과 쪽지 읽기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "'줄 새로 꼬았음. 형이 매듭 다시 봐 줌. 니코.' …형이 봐 줬다는 데 밑줄이 두 번 그어져 있습니다."
+              - "답장을 써야겠습니다. 축하한다고 쓰면 이상합니까. 기사단 서식에는 그런 칸이 없습니다."
+    - id: from_magda
+      when: {flags: {quest.ch6.names: 2}}
+      journal: 되찾은 꾸러미에 종이 한 장이 붙어 있다. 세엘에게 가져간다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘과 쪽지 읽기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "유리 상회 운임 청구서입니다. 탐사대장 마그다 서명. 종추에 건 줄을 빌려 쓴 값이라고 적혀 있습니다."
+              - "밑에 손글씨가 한 줄 있습니다. '니코는 잘 있소. 묻기 전에 적어 두오.' 묻지 않았습니다. 그래도 적었군요."
+    - id: from_kit
+      when: {flags: {quest.ch6.names: 3}}
+      journal: 되찾은 꾸러미에 쪽지가 붙어 있다. 세엘에게 가져간다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘과 쪽지 읽기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "글씨가 아주 느립니다. 획마다 쉬었다 쓴 글씨입니다. '키트. 짐 올려 보냄. 늦어서 미안.'"
+              - "사흘 늦은 이유를 알겠습니다. 기록에는 보급 지연, 사유 정당이라고 적겠습니다."
+  rewards:
+    xp_share: 0.1
+    gold: 820
+    gold_per_level: 18
+    items:
+      - mana_potion_belfry:3
+
+ch7_02_rations:
+  type: main
+  chapter: 7
+  order: 3
   title: 열이틀 치 식량
   summary: 첨탑의 빈 종틀에 종을 걸려면 새 종고리가 필요하다. 쇠는 병참관 하겐이 맡는다.
   description:
@@ -62,7 +148,7 @@ ch7_02_rations:
   level: 87
   zone: fallen_belfry
   requires:
-    quests: [ch7_01_chain]
+    quests: [ch7_01b_parcel]
   offer:
     lines:
       - "대주교에게 가기 전에 할 일이 있습니다. 벨카르의 첨탑 종틀은 비어 있습니다. 거기에 종을 겁니다. 큰 종은 없습니다. 선착장 종이라도 겁니다."
@@ -123,17 +209,85 @@ ch7_02_rations:
           count: 10
           text: 보급로 광신도 처치
   rewards:
-    xp_share: 0.2
+    xp_share: 0.12
     gold: 860
     gold_per_level: 19
     reputation: {bellwardens: 30}
     items:
       - mana_potion_belfry:3
 
+ch7_02b_mold:
+  type: main
+  chapter: 7
+  order: 4
+  title: 종 거푸집 터
+  summary: 고리 몸통을 부으려면 흙 거푸집이 있어야 한다. 종 청동 암초에 옛날 큰 종을 부은 자리가 있다.
+  description:
+    - 하겐은 이백 년 묵은 거푸집 흙이 제일 좋다고 했다. 종 청동 암초 인양 기중기 옆, 반쯤 남은 흙 거푸집 안쪽에는 손바닥 자국이 가득하다.
+    - 암초에는 식지 않은 종 조각들이 굴러다닌다.
+  giver: hagen
+  level: 88
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_02_rations]
+  offer:
+    lines:
+      - "아, 루포한테 가기 전에. 몸통을 부으려면 거푸집이 있어야지. 흙 거푸집. 종 청동 암초에 옛날 큰 종 부은 자리가 있네."
+      - "이백 년 묵은 흙이 제일 좋아. 사람도 그렇고. 한 삽만 떠 오게. 거푸집에 손바닥 자국이 많을 걸세. 밟지 말게."
+  progress:
+    lines:
+      - "삽은 있나? 없으면 손으로 뜨게. 손으로 뜬 흙이 더 좋다는 사람도 있어. 나는 아니지만."
+  complete:
+    lines:
+      - "손바닥 자국 봤나. 종 붓던 날 온 마을이 찍었다지. 종소리에 자기 몫이 들어가라고."
+      - "자네 것도 찍었나? …안 찍었어도 괜찮네. 고리 부을 때 내가 대신 찍지. 내 손은 이미 거기 있을지도 몰라. 할머니의 할머니 손이라든가."
+  stages:
+    - id: reef
+      journal: 종 청동 암초의 종 거푸집 터를 찾고, 거푸집 둘레를 굴러다니는 식지 않은 종 조각들을 치운다.
+      objectives:
+        - type: reach
+          poi: hp_bell_mold
+          text: 종 거푸집 터 찾기
+          marker: {location: [990, -1810]}
+        - type: kill
+          mob: bell_ember
+          count: 6
+          text: 거푸집 둘레 종 조각
+          marker: {location: [990, -1810]}
+    # 갈림길: ch7_02 에서 종 청동을 어떻게 마련했는지에 따라 하겐이 흙을 보는 눈이 다르다.
+    - id: ingot_hands
+      when: {flags: {quest.ch7.metal: 1}}
+      journal: 거푸집 흙을 한 삽 떠서 병참 천막의 하겐에게 가져간다.
+      objectives:
+        - type: talk
+          npc: hagen
+          text: 하겐에게 흙 보이기
+          marker: {npc: hagen}
+          scene:
+            lines:
+              - "흙 좋네. 자네가 녹인 주괴랑 같은 암초 흙이야. 쇠가 자기 집 흙을 알아본다더군. 그럴 리는 없지만 그렇게 믿으면 손이 덜 떨려."
+    - id: shard_hands
+      when: {flags: {quest.ch7.metal: 2}}
+      journal: 거푸집 흙을 한 삽 떠서 병참 천막의 하겐에게 가져간다.
+      objectives:
+        - type: talk
+          npc: hagen
+          text: 하겐에게 흙 보이기
+          marker: {npc: hagen}
+          scene:
+            lines:
+              - "흙 좋네. 파편 녹일 때 거품이 많았는데 이 흙이면 덜할 걸세. 파편은 한 번 깨진 쇠라 성질이 있어. 늙은이처럼."
+  rewards:
+    xp_share: 0.12
+    gold: 860
+    gold_per_level: 19
+    items:
+      - treasure_map_belfry:1
+
 ch7_03_crown:
   type: main
   chapter: 7
-  order: 3
+  order: 5
   title: 고리 입술
   summary: 종을 물던 옛 고리의 입술 조각이 있어야 새 고리가 종을 문다. 루포가 그 조각을 봤다.
   description:
@@ -143,7 +297,7 @@ ch7_03_crown:
   level: 89
   zone: fallen_belfry
   requires:
-    quests: [ch7_02_rations]
+    quests: [ch7_02b_mold]
   offer:
     lines:
       - "루포 그놈은 기사단 물건을 주워다 판다네. 나도 그놈한테 담배를 산 적이 있지. 그건 세엘한테 말하지 말게."
@@ -189,7 +343,7 @@ ch7_03_crown:
           count: 5
           text: 종탑 가고일 처치
   rewards:
-    xp_share: 0.25
+    xp_share: 0.12
     gold: 900
     gold_per_level: 20
     items:
@@ -198,7 +352,7 @@ ch7_03_crown:
 ch7_04_erased:
   type: main
   chapter: 7
-  order: 4
+  order: 6
   title: 떠도는 유언
   summary: 베르트라는 이름 위에 줄이 그어져 있다. 세엘의 글씨다.
   description:
@@ -247,15 +401,70 @@ ch7_04_erased:
           chance: 0.35
           text: 베르트 부르는 유언 듣기
   rewards:
-    xp_share: 0.25
+    xp_share: 0.12
     gold: 960
     gold_per_level: 21
     reputation: {bellwardens: 40}
 
+ch7_04b_living_voice:
+  type: main
+  chapter: 7
+  order: 7
+  title: 산 사람 목소리
+  summary: 다리의 유언들 사이에 산 사람 목소리가 섞여 있었다. 루포의 목소리다.
+  description:
+    - 떠도는 유언은 들은 말을 따라 한다. 다리 근처에서 '세 조각. 뒷문으로. 값은 안 깎는다.'라는 말이 들렸다. 세엘은 루포 목소리라고 했다.
+    - 루포는 대주교에게 종 파편 세 조각을 판 적이 있다. 지금은 교단 독창자들이 부서진 오라클석에 들어앉아 루포를 찾는다.
+  giver: seel
+  turn_in: lupo
+  level: 92
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_04_erased]
+  offer:
+    lines:
+      - "유언 중에 산 사람 목소리가 섞여 있었다는 보고가 있습니다. '세 조각. 뒷문으로. 값은 안 깎는다.' 유언은 들은 말을 따라 합니다."
+      - "루포 목소리입니다. 지금 저는 칼집에 손을 얹지 않았습니다. 기록하십시오. 루포에게는 당신이 가서 물으십시오. 제가 가면 손이 얹힐 겁니다."
+  progress:
+    lines:
+      - "루포가 도망치면 쫓지 마십시오. 그 사람은 돌아옵니다. 팔 게 남아 있는 한."
+  complete:
+    lines:
+      - "관이 다시 운다. 들어 봐. 어제보다 반음 낮아. 매일 그래. 내가 적어 둬."
+      - "뒷문은 쉿 하는 가고일 첨탑 밑이야. 대성당 서쪽. 공짜는 아니다. 세엘 아가씨한테 나 좀 좋게 말해 줘. 그게 값이야."
+      - "…싸게 불렀네. 내가 말한 거 아니다."
+  stages:
+    - id: lupo
+      journal: 부서진 오라클석의 루포에게 유언이 따라 한 말을 전한다.
+      objectives:
+        - type: talk
+          npc: lupo
+          text: 루포에게 묻기
+          marker: {npc: lupo}
+          scene:
+            lines:
+              - "유언이 내 목소리를 따라 해? 하, 그놈들 귀도 좋네. 내가 따라 했을 땐 사흘 더듬었는데."
+              - "맞아. 대주교한테 세 조각 팔았어. 뒷문으로 넘겼고. 옛날 얘기라고 했잖아. 반만 옛날이야."
+              - "근데 지금 급한 건 그게 아니야. 독창자 놈들이 오라클석에 들어앉았어. 오르간 관이 저절로 우는 게 거슬린대. 그리고 나도. 뒷문 아는 놈은 이제 나밖에 없거든."
+    - id: choir
+      journal: 부서진 오라클석에 들어앉아 오르간 관을 막으려는 교단 독창자들을 몰아낸다.
+      objectives:
+        - type: kill
+          mob: hush_cantor
+          count: 6
+          text: 교단 독창자 처치
+          marker: {poi: broken_choir}
+  rewards:
+    xp_share: 0.12
+    gold: 980
+    gold_per_level: 21
+    items:
+      - health_potion_belfry:3
+
 ch7_05_executioners:
   type: main
   chapter: 7
-  order: 5
+  order: 8
   title: 다리 위의 망나니
   summary: 대성당 다리를 망나니들이 지킨다. 결투장 교관 카야는 덜 된 사람을 다리에 올려 보내지 않는다.
   description:
@@ -265,7 +474,7 @@ ch7_05_executioners:
   level: 94
   zone: fallen_belfry
   requires:
-    quests: [ch7_04_erased]
+    quests: [ch7_04b_living_voice]
   offer:
     lines:
       - "대성당 다리는 망나니들이 지킵니다. 기사단은 거기서 열둘을 잃었습니다. 열두 번째가 제 부관이었습니다."
@@ -302,7 +511,7 @@ ch7_05_executioners:
           text: 망나니 처치
           marker: {location: [1320, -1845]}
   rewards:
-    xp_share: 0.25
+    xp_share: 0.12
     gold: 1000
     gold_per_level: 22
     choice:
@@ -310,10 +519,57 @@ ch7_05_executioners:
       - {item: light_chest_belfry, rarity: epic}
       - {item: robe_chest_belfry, rarity: epic}
 
+ch7_05b_back_door:
+  type: main
+  chapter: 7
+  order: 9
+  title: 가고일 밑 뒷문
+  summary: 대성당 정문은 지붕에서 다 보인다. 루포가 말한 뒷문은 쉿 하는 가고일 첨탑 밑에 있다.
+  description:
+    - 카야는 정문으로 가면 지붕의 석궁병이 다 본다고 했다. 루포가 알려 준 뒷문을 먼저 보고 오라고. 들어가지는 말고.
+    - 뒷문 위 첨탑 장식에 작은 가고일들이 앉아 있다. 큰 가고일은 손가락을 입술에 대고 있다.
+  giver: kaya
+  level: 95
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_05_executioners]
+  offer:
+    lines:
+      - "정문은 지붕에서 다 보여. 석궁병이 거기 있어. 루포가 뒷문 안다며. 가고일 밑."
+      - "먼저 가서 봐. 들어가지 말고. 문 앞에 뭐가 앉아 있는지만 보고 와. 앉아 있는 게 있으면 치우고."
+  progress:
+    lines:
+      - "아직이야? 가."
+  complete:
+    lines:
+      - "문은 있었고, 앉아 있던 건 치웠고. 됐어."
+      - "큰 놈 손가락은 봤어? 루포 말로는 금 갔다던데. 교단 놈들은 그게 내려가면 종이 운대. 나는 그냥 그 팔이 안 아픈지 궁금해. 이백 년이잖아."
+  stages:
+    - id: gargoyle
+      journal: 대성당 서쪽, 쉿 하는 가고일 첨탑 밑의 뒷문을 찾고 문 위에 앉은 종탑 가고일들을 치운다.
+      objectives:
+        - type: reach
+          poi: hushing_gargoyle
+          text: 쉿 하는 가고일 도착
+          marker: {poi: hushing_gargoyle}
+        - type: kill
+          mob: belfry_gargoyle
+          count: 6
+          text: 뒷문 위 가고일 처치
+          marker: {poi: hushing_gargoyle}
+  rewards:
+    xp_share: 0.12
+    gold: 1040
+    gold_per_level: 22
+    choice:
+      - {item: heavy_legs_belfry, rarity: epic}
+      - {item: light_legs_belfry, rarity: epic}
+      - {item: robe_legs_belfry, rarity: epic}
+
 ch7_06_serban:
   type: main
   chapter: 7
-  order: 6
+  order: 10
   title: 대주교 세르반
   summary: 세르반을 본명으로 부르면 침묵 맹세가 풀린다. 장미창 아래 단 위에 그가 있다.
   description:
@@ -324,7 +580,7 @@ ch7_06_serban:
   level: 97
   zone: fallen_belfry
   requires:
-    quests: [ch7_05_executioners]
+    quests: [ch7_05b_back_door]
   offer:
     lines:
       - "다리부터는 내가 봐 줄 수 없어. 석궁병이 지붕에 있어. 머리 숙이고 뛰어."
@@ -361,7 +617,7 @@ ch7_06_serban:
         reputation: {wildbloom: 40}
   stages:
     - id: nave
-      journal: 다리를 건너 세르반 대성당으로 들어가 지붕의 석궁병과 신랑의 오라클장을 쓰러뜨린다. 오라클장은 정예다.
+      journal: 가고일 밑 뒷문으로 세르반 대성당에 들어가 지붕의 석궁병과 신랑의 오라클장을 쓰러뜨린다. 오라클장은 정예다.
       objectives:
         - type: reach
           zone: serbans_cathedral
@@ -382,7 +638,7 @@ ch7_06_serban:
           text: 대주교 세르반 처치
           marker: {location: [1460, -1960]}
   rewards:
-    xp_share: 0.3
+    xp_share: 0.18
     gold: 1200
     gold_per_level: 24
     choice:
@@ -390,10 +646,164 @@ ch7_06_serban:
       - {item: amulet_belfry, rarity: epic}
       - {item: relic_belfry, rarity: epic}
 
+ch7_06b_palm:
+  type: main
+  chapter: 7
+  order: 11
+  title: 한 마디 없는 손
+  summary: 세르반의 독서대에 꽁지 장부가 있었다. 맨 끝에 손바닥 자국이 찍혀 있다.
+  description:
+    - 세엘은 교단 글씨를 읽지 못한다. 꽁지 장부를 읽을 수 있는 사람은 심연의 에델뿐이다.
+    - 장부 끝 손바닥 자국은 둘째 손가락 끝 한 마디가 없다.
+  giver: seel
+  turn_in: hagen
+  level: 97
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_06_serban]
+  offer:
+    lines:
+      - "세르반 단 위 독서대에 이게 있었습니다. 교단 장부입니다. 글씨는 못 읽겠습니다. 끝에 손바닥 자국이 있습니다."
+      - "에델에게 가져가 주십시오. 사슬 곁 계단은 내려가는 게 더 깁니다. 무릎이 먼저 압니다. 돌아오면 하겐에게 먼저 보이십시오. 하겐은 교단 손버릇을 압니다."
+  progress:
+    lines:
+      - "에델에게 대주교 얘기를 전할지는 당신이 정하십시오. 저는 전할 말을 정하지 못했습니다."
+  complete:
+    lines:
+      - "한 마디가 없다고? 어디 보세. …허."
+      - "우리 할머니 얘기로는 그 사내가 마지막 조각을 맨손으로 주웠다네. 종 파편은 날이 서 있어. 맨손으로 쥐면 뭔가는 내줘야 하지. 손가락 한 마디쯤은."
+      - "세엘한테는 내가 말하겠네. 그 애는 이런 얘기를 기록으로 들어야 덜 놀라거든. 자네는 가서 쉬게. 저녁 종 치려면 아직 멀었어."
+  stages:
+    - id: edel
+      journal: 사슬 곁 계단을 내려가 내리막 신전의 에델에게 세르반의 장부를 보인다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델에게 장부 보이기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "대주교님 장부네요. 받은 이름들. 맨 끝에 손바닥이 있어요."
+              - "둘째 손가락 끝 한 마디가 없어요. 제 꽁지에 찍힌 손이랑 같아요. 삼 년 전에 대주교님을 받는 자리에 데려온 손."
+              - "그분은 말을 안 하세요. 못 하신다고들 해요. 그래서 손을 찍어요. 저는 그분 얼굴을 본 적이 없어요. 손만 봤어요."
+    # 갈림길: ch7_06 에서 세르반을 기록에 어떻게 남겼는지 에델이 묻는다.
+    - id: told_both
+      when: {flags: {quest.ch7.serban: 1}}
+      journal: 에델이 세엘의 기록에 대주교가 어떻게 남았는지 묻는다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델에게 기록 전하기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "두 줄이요? 베르트, 그 밑에 세르반. 그분은 둘 다였으니까요."
+              - "저도 그래 볼게요. 에델 한 줄, 한나 한 줄. 어느 쪽을 지우지 않고."
+    - id: told_chosen
+      when: {flags: {quest.ch7.serban: 2}}
+      journal: 에델이 세엘의 기록에 대주교가 어떻게 남았는지 묻는다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델에게 기록 전하기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "세르반으로요. 그분이 고른 이름이니까. 저도 에델을 골랐어요. 그 마음은 알아요. 조금은."
+    - id: told_blank
+      when: {flags: {quest.ch7.serban: 3}}
+      journal: 에델이 세엘의 기록에 대주교가 어떻게 남았는지 묻는다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델에게 기록 전하기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "빈 줄이요. 그분이 제일 바라던 거네요. 아무것도 안 남는 거."
+              - "화가 나야 하는데 잘 모르겠어요. 빈 줄은 제가 받아 적을 게 없어서 좋아요. 그건 알겠어요."
+  rewards:
+    xp_share: 0.12
+    gold: 1100
+    gold_per_level: 23
+    reputation: {wildbloom: 20}
+    items:
+      - health_potion_belfry:3
+      - mana_potion_belfry:3
+
+ch7_06c_grave:
+  type: main
+  chapter: 7
+  order: 12
+  title: 마흔한 번 옆
+  summary: 종을 걸기 전에 마지막 종지기의 무덤에 다녀와야 한다. 기사단 규율이다.
+  description:
+    - 누가 종을 칠지 정하기 전에 비석을 보고 와야 한다고 세엘은 말했다. 무덤 섬에는 다리가 없다. 전초에서 떠 있는 돌을 밟고 건넌다.
+    - 무덤가에는 떠도는 유언들이 맴돈다. 다들 같은 숫자만 되풀이한다.
+  giver: seel
+  level: 98
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_06b_palm]
+  offer:
+    lines:
+      - "종을 걸기 전에 무덤에 다녀와야 합니다. 규율입니다. 누가 칠지 정하기 전에 비석을 보고 올 것."
+      - "전초에서 떠 있는 돌을 밟고 건너십시오. 다리는 없습니다. 그분이 다리를 놓지 말라고 했습니다. 올 사람만 오라고."
+  progress:
+    lines:
+      - "돌은 세 걸음마다 하나입니다. 네 걸음째에 서두르면 안 됩니다. 기록에 그렇게 떨어진 사람이 둘 있습니다."
+  complete:
+    lines:
+      - "비석 옆에 자리가 남았습니까. …남았군요. 한 줄쯤."
+      - "그분은 마흔한 번째를 치고 그 옆을 비워 두었습니다. 다음 사람 몫으로. 저는 이백 년 동안 그게 경고인 줄 알았습니다."
+  stages:
+    - id: grave
+      journal: 전초에서 떠 있는 돌 징검다리를 건너 마지막 종지기의 무덤에 간다. 무덤가의 떠도는 유언들은 '마흔하나'만 되풀이한다.
+      objectives:
+        - type: reach
+          poi: last_bellwarden_grave
+          text: 무덤 섬 건너기
+          marker: {location: [1230, -2060]}
+        - type: kill
+          mob: hush_echo
+          count: 5
+          text: 무덤가 유언 잠재우기
+          marker: {location: [1230, -2060]}
+    # 갈림길: 4장에서 오르빈 단장의 이름을 어떻게 했는지 세엘이 설원 보고서로 알고 있다.
+    - id: orvin_named
+      when: {flags: {quest.ch4.orvin_named: 1}}
+      journal: 선착장으로 돌아오자 세엘이 설원에서 온 보고서를 펼친다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘의 보고서 듣기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "설원 보고서가 와 있었습니다. 척후병 이수가 썼습니다. 오르빈 단장 이름이 노래 명부에 다시 들어갔다고. 당신이 넣었다고."
+              - "오르빈 단장은 교단으로 넘어간 첫 단장입니다. 저는 기사단에 들어와서 그 이름을 지우는 법부터 배웠습니다. 다시 쓰는 법은 요즘 배우는 중입니다."
+    - id: orvin_struck
+      when: {flags: {quest.ch4.orvin_named: 2}}
+      journal: 선착장으로 돌아오자 세엘이 설원에서 온 보고서를 펼친다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘의 보고서 듣기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "설원 보고서가 와 있었습니다. 척후병 이수가 썼습니다. 오르빈 단장 이름은 지운 채 두었다고."
+              - "규율로는 옳습니다. …규율대로 한 일을 이렇게 자주 다시 생각하게 될 줄은 몰랐습니다. 베르트 신부님 다음부터입니다."
+  rewards:
+    xp_share: 0.12
+    gold: 1150
+    gold_per_level: 24
+    reputation: {bellwardens: 30}
+
 ch7_07_frame:
   type: main
   chapter: 7
-  order: 7
+  order: 13
   title: 빈 종틀
   summary: 새 고리로 선착장 종을 첨탑 종틀에 건다. 마흔두 번째를 누가 칠지 정해야 한다.
   description:
@@ -403,7 +813,7 @@ ch7_07_frame:
   level: 98
   zone: fallen_belfry
   requires:
-    quests: [ch7_06_serban]
+    quests: [ch7_06c_grave]
   offer:
     lines:
       - "하겐이 고리를 다 만들었습니다. 사흘 걸렸습니다. 그동안 두 끼를 걸렀다고 자랑합니다. 사실은 세 끼입니다."
@@ -490,7 +900,7 @@ ch7_07_frame:
               - "빈 줄을 하겐이 봤습니다. 국자를 든 채로요. 거기 국물 자국이 남았습니다. 이제 빈 줄이 아닙니다."
               - "하겐은 사과하지 않았습니다. 저도 그대로 두었습니다. 베르트 신부님도 국을 좋아했습니다. 기사들 몫까지 먹는다고 단장님께 혼나곤 했지요."
   rewards:
-    xp_share: 0.25
+    xp_share: 0.12
     gold: 1300
     gold_per_level: 25
     reputation: {bellwardens: 30}
@@ -498,10 +908,176 @@ ch7_07_frame:
       - health_potion_belfry:5
       - mana_potion_belfry:5
 
+ch7_07b_letters:
+  type: main
+  chapter: 7
+  order: 14
+  title: 부칠 데
+  summary: 마지막 종지기 앞으로 온 편지 이백 통이 잔해 섬 우편함에 있다. 이제 부칠 데가 생겼다.
+  description:
+    - 첫 섬과 선착장 사이 잔해 섬에 부치지 못한 편지함이 있다. 받는 사람은 모두 마지막 종지기. 세엘은 한 통만 열어 보고 나머지는 그대로 두었다.
+    - 종이 걸렸다. 마흔두 번째를 칠 사람도 정했다. 침묵교단 광신도들이 그 소식을 듣고 우편함을 뒤지러 왔다.
+  giver: seel
+  level: 99
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_07_frame]
+  offer:
+    lines:
+      - "잔해 섬에 우편함이 있습니다. 편지가 이백 통쯤. 받는 사람은 모두 마지막 종지기입니다."
+      - "저는 한 통만 열어 봤습니다. 나머지는 부칠 데가 생기면 부치려고 두었습니다. 이제 생겼습니다. 가져오십시오. 광신도들이 먼저 갔다는 보고가 있습니다."
+  progress:
+    lines:
+      - "편지는 젖지 않게. 그 섬엔 비가 안 옵니다. 그래도."
+  complete:
+    lines:
+      - "종은 저녁에 울릴 겁니다. 여기 저녁은 제가 정했습니다. 종 세 번이면 저녁입니다."
+      - "편지 쓴 사람들이 바란 저녁이 이 저녁인지는 모르겠습니다. 그래도 저녁입니다. 기록하십시오."
+  stages:
+    - id: mailbox
+      journal: 첫 섬과 선착장 사이 잔해 섬의 부치지 못한 편지함으로 가서 편지를 태우려는 광신도들을 쫓는다.
+      objectives:
+        - type: reach
+          poi: hp_unsent_letters
+          text: 편지함 찾기
+          marker: {location: [360, -1370]}
+        - type: kill
+          mob: hush_zealot
+          count: 6
+          text: 편지 태우는 광신도
+          marker: {location: [360, -1370]}
+    # 갈림길: ch7_07 에서 마흔두 번째를 누구에게 맡겼는지에 따라 편지를 받을 사람이 다르다.
+    - id: to_seel
+      when: {flags: {quest.ch7.toll: 1}}
+      journal: 편지 묶음을 세엘에게 건넨다. 받는 사람은 마흔두 번째를 칠 사람이다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘에게 편지 건네기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "받는 사람은 마지막 종지기. 마흔두 번째를 칠 사람. 그럼 저입니다."
+              - "이백 통을 제가 읽어야 합니다. 손이 떨려서 한 통에 오래 걸릴 겁니다. 종 칠 때까지 다 못 읽겠지요. 다 못 읽어도 치겠습니다."
+    - id: to_self
+      when: {flags: {quest.ch7.toll: 2}}
+      journal: 편지 묶음을 세엘에게 보인다. 받는 사람은 마흔두 번째를 칠 사람, 나다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘에게 편지 보이기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "받는 사람은 당신입니다. 종을 칠 사람이니까. 읽든 안 읽든 당신 마음입니다."
+              - "한 통만 권하겠습니다. 맨 위 것. 저녁에 걸어 달라는 편지입니다. 그 사람 아이가 저녁 종소리를 좋아했답니다."
+    - id: to_wind
+      when: {flags: {quest.ch7.toll: 3}}
+      journal: 편지 묶음을 세엘에게 건넨다. 종은 바람에 맡기기로 했다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘에게 편지 건네기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "바람한테 부칠 수는 없으니 종틀 아래 두겠습니다. 바람이 종을 칠 때마다 한 통씩 날아가겠지요."
+              - "순례단이 들으면 그것도 노래로 만들 겁니다. 가사는 엉망이겠지요. 저는 그 노래를 기록하지 않겠습니다. 외우겠습니다."
+  rewards:
+    xp_share: 0.12
+    gold: 1250
+    gold_per_level: 25
+    reputation: {wildbloom: 20}
+
+ch7_07c_barge:
+  type: main
+  chapter: 7
+  order: 15
+  title: 하늘 거룻배
+  summary: 벨카르에게 올라가기 전에 하겐은 젊은 기사들을 거룻배에 태워 내려보내려 한다.
+  description:
+    - 선착장 북서 가장자리에 줄무늬 기구를 단 하늘 거룻배가 매여 있다. 하겐은 식량을 세는 척하면서 이 배를 손볼 날을 세어 왔다.
+    - 기구에 구멍이 났다. 꿰맬 천은 있다. 뼈대에 댈 나무가 없고, 가고일들이 아직 배 둘레에 앉는다.
+  giver: hagen
+  level: 99
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_07b_letters]
+  offer:
+    lines:
+      - "벨카르한테 올라가기 전에 젊은 애들은 내려보내야지. 내가 그러려고 병참을 맡았네. 식량 세는 척하면서 거룻배 손볼 날을 셌지."
+      - "기구에 구멍이 났어. 가고일 놈들이 앉았다 갔거든. 천은 있네. 뼈대에 댈 나무가 없어."
+  progress:
+    lines:
+      - "서두르지 말게. 아니, 서두르게. 둘 다일세. 늙으면 말이 그렇게 나와."
+  complete:
+    lines:
+      - "떴네. 저기 봐. 줄무늬 기구. 내 마누라가 짠 천일세. 사십 년 전에. 그때는 이불이었지."
+      - "나는 안 탔네. 병참관이 먼저 내리면 장부가 안 맞아. 식량은 열이틀 치 남았어. 이번엔 반올림 안 했네."
+  stages:
+    - id: hagen
+      journal: 병참 천막의 하겐에게 거룻배를 띄울 방법을 듣는다.
+      objectives:
+        - type: talk
+          npc: hagen
+          text: 하겐과 거룻배 얘기
+          marker: {npc: hagen}
+          scene:
+            lines:
+              - "나무는 섬마다 바람에 기운 놈들이 있네. 단단해. 바람을 이백 년 버틴 나무니까. 베어 오면 내가 깎지."
+              - "아니면 가고일부터 치우든가. 놈들이 배에 안 앉으면 구멍 하나는 천으로 막고 뜰 수 있네. 대신 덜컹거리지. 애들 멀미는 내 알 바 아니고."
+            choices:
+              - label: 나무를 베어 올게.
+                tooltip: "<c:muted>종탑 단단목 채집 · 벌목 기술 72</c:muted>"
+                reply:
+                  - "그래. 결 따라 베게. 거꾸로 베면 나무가 화를 내. 나무는 화를 오래 내네. 사람보다."
+                flags: {quest.ch7.barge: 1}
+              - label: 가고일부터 치울게.
+                tooltip: "<c:muted>종탑 가고일 처치</c:muted>"
+                reply:
+                  - "그게 빠르지. 덜컹거리는 건 애들이 참으면 되네. 내려가서 실컷 투덜대라고 하지 뭐. 투덜댈 수 있으면 산 거야."
+                flags: {quest.ch7.barge: 2}
+    # 갈림길: 하겐에게 고른 방법에 따라 채집 또는 처치
+    - id: timber
+      when: {flags: {quest.ch7.barge: 1}}
+      journal: 하늘섬의 바람에 기운 나무에서 종탑 단단목을 벤다.
+      objectives:
+        - type: gather
+          node: wood_hard_log
+          count: 6
+          text: 종탑 단단목 채집
+    - id: perches
+      when: {flags: {quest.ch7.barge: 2}}
+      journal: 거룻배 둘레에 앉는 종탑 가고일들을 쫓는다.
+      objectives:
+        - type: kill
+          mob: belfry_gargoyle
+          count: 8
+          text: 배에 앉는 가고일 처치
+          marker: {waystone: belfry_last_landing}
+    - id: kaya
+      journal: 거룻배를 띄우기 전에 결투장의 카야에게 탈 사람을 묻는다.
+      objectives:
+        - type: talk
+          npc: kaya
+          text: 카야에게 탈 사람 묻기
+          marker: {npc: kaya}
+          scene:
+            lines:
+              - "나는 안 타. 내 애들은 태워. 일곱 중에 다섯. 둘은 안 탄대. 나 닮아서."
+              - "그 둘 이름은 지금 안 알려 줘. 내려가면 말해 줄게. 돌아오면 이름 말하라고 했잖아. 그 반대야."
+  rewards:
+    xp_share: 0.12
+    gold: 1300
+    gold_per_level: 25
+    reputation: {bellwardens: 20}
+    items:
+      - health_potion_belfry:5
+
 ch7_08_velkar:
   type: main
   chapter: 7
-  order: 8
+  order: 16
   title: 적막왕 벨카르
   summary: 첨탑 꼭대기에 벨카르가 있다. 마지막 공명편을 삼킨 사람.
   description:
@@ -512,7 +1088,7 @@ ch7_08_velkar:
   level: 100
   zone: fallen_belfry
   requires:
-    quests: [ch7_07_frame]
+    quests: [ch7_07c_barge]
   offer:
     lines:
       - "첨탑 꼭대기입니다. 벨카르. 저는 이 이름을 기록에만 썼습니다. 소리 내 부르는 건 지금이 처음입니다."
@@ -567,7 +1143,7 @@ ch7_08_velkar:
           text: 적막왕 벨카르 처치
           marker: {location: [1640, -2080]}
   rewards:
-    xp_share: 0.4
+    xp_share: 0.28
     gold: 2000
     gold_per_level: 30
     flags: {quest.ch7.velkar_down: 1, quest.ch7.done: 1}
