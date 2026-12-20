@@ -1,0 +1,154 @@
+# RESONA item content. Format: docs/modules/item.md
+# 전설 무기 10종: 비어 있던 보조 무기 계열(검과 방패·쌍단검·마도서·성종 지팡이)에 둘씩, 사슬낫·쌍선에 하나씩.
+# 수치 한 줄은 고유 접사(content/affixes/uniques.yml), 플레이를 바꾸는 쪽은 content/unique_effects/legendaries_alt.yml.
+# 모델은 같은 계열의 지역 무기 모델을 그대로 쓴다(새 그림 없음).
+
+pot_lid:
+  name: 냄비 뚜껑
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [25, 150]
+  rarity: legendary
+  material: iron_sword
+  model: weapon/sword_shield_rustwood
+  sell_value: 40
+  implicits: [implicit_sword_shield]
+  unique_affixes: [unique_pot_lid_1]
+  bind: on_equip
+  flavor: 하겐 영감이 선착장 병참 천막에서 육십 년을 쓴 무쇠 냄비 뚜껑에 손잡이를 박았다. 칼은 덤으로 얹어 줬다. 맞을 때마다 국 끓는 소리가 난다.
+  tags: [weapon, legendary, named]
+
+barracks_door:
+  name: 막사 문짝
+  category: weapon
+  weapon_type: sword_shield
+  item_level: [70, 150]
+  rarity: legendary
+  material: netherite_sword
+  model: weapon/sword_shield_belfry
+  sell_value: 40
+  implicits: [implicit_sword_shield]
+  unique_affixes: [unique_barracks_door_1]
+  bind: on_equip
+  flavor: 종지기 야영지가 포위됐던 밤, 누가 막사 문을 경첩째 뜯어 들고 나갔다. 아침까지 그 문 뒤로 열한 명이 숨었다. 경첩은 아직 달려 있다.
+  tags: [weapon, legendary, named]
+
+fishmonger_knives:
+  name: 어시장 칼
+  category: weapon
+  weapon_type: daggers
+  item_level: [25, 150]
+  rarity: legendary
+  material: iron_sword
+  model: weapon/daggers_rustwood
+  sell_value: 40
+  implicits: [implicit_daggers]
+  unique_affixes: [unique_fishmonger_knives_1]
+  bind: on_equip
+  flavor: 루멘 항구 새벽 경매에서 생선 배를 따던 칼 두 자루. 주인은 한 마리 끝나기 무섭게 "다음!" 하고 외쳤다. 손님이 줄을 서는 건 생선 때문이 아니었다.
+  tags: [weapon, legendary, named]
+
+crow_beaks:
+  name: 까마귀 부리
+  category: weapon
+  weapon_type: daggers
+  item_level: [60, 150]
+  rarity: legendary
+  material: diamond_sword
+  model: weapon/daggers_deep
+  sell_value: 40
+  implicits: [implicit_daggers]
+  unique_affixes: [unique_crow_beaks_1]
+  bind: on_equip
+  flavor: 채석장 패거리가 쓰던 굽은 칼 한 쌍. 브란이 붙잡히던 날 둘 다 감쪽같이 없어졌다. 까마귀가 물어 갔다는 사람이 제일 많다.
+  tags: [weapon, legendary, named]
+
+observatory_log:
+  name: 천문대 관측 일지
+  category: weapon
+  weapon_type: tome
+  item_level: [25, 150]
+  rarity: legendary
+  material: book
+  model: weapon/tome_dunes
+  sell_value: 40
+  implicits: [implicit_tome]
+  unique_affixes: [unique_observatory_log_1]
+  bind: on_equip
+  flavor: 사구 천문대 막내가 쓰던 일지. 별 기록 사이사이에 "오늘도 벼락. 또 벼락." 같은 투정이 적혀 있다. 펼치면 정전기가 오른다.
+  tags: [weapon, legendary, named]
+
+confiscated_hymnal:
+  name: 압수한 찬송가
+  category: weapon
+  weapon_type: tome
+  item_level: [80, 150]
+  rarity: legendary
+  material: book
+  model: weapon/tome_belfry
+  sell_value: 40
+  implicits: [implicit_tome]
+  unique_affixes: [unique_confiscated_hymnal_1]
+  bind: on_equip
+  flavor: 기사단이 침묵교단 성당에서 거둬 온 찬송가. 악보만 있고 가사 칸은 전부 비어 있다. 증거물 딱지를 떼지 않은 채로 돌아다닌다.
+  tags: [weapon, legendary, named]
+
+lighthouse_pole:
+  name: 등불곶 장대
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [25, 150]
+  rarity: legendary
+  material: breeze_rod
+  model: weapon/bellstaff_dunes
+  sell_value: 40
+  implicits: [implicit_bellstaff]
+  unique_affixes: [unique_lighthouse_pole_1]
+  bind: on_equip
+  flavor: 등불곶 등대지기가 안개 낀 밤에 들고 서 있던 장대. 끝에 매단 방울을 흔들면 배들이 그쪽으로 고개를 돌렸다. 지금은 사람도 돌린다.
+  tags: [weapon, legendary, named]
+
+funeral_handbell:
+  name: 늪 마을 요령
+  category: weapon
+  weapon_type: bellstaff
+  item_level: [60, 150]
+  rarity: legendary
+  material: breeze_rod
+  model: weapon/bellstaff_mire
+  sell_value: 40
+  implicits: [implicit_bellstaff]
+  unique_affixes: [unique_funeral_handbell_1]
+  bind: on_equip
+  flavor: 늪 마을 상여 앞에서 흔들던 요령을 지팡이 끝에 달았다. 요령잡이 할아범 말로는 이걸 흔들면 먼저 간 사람들이 따라 걷는단다. 잘 보면 정말 뭔가 따라온다.
+  tags: [weapon, legendary, named]
+
+boatman_hook:
+  name: 뱃사공 갈고리
+  category: weapon
+  weapon_type: chain_sickle
+  item_level: [40, 150]
+  rarity: legendary
+  material: diamond_hoe
+  model: weapon/chain_sickle_mire
+  sell_value: 40
+  implicits: [implicit_chain_sickle]
+  unique_affixes: [unique_boatman_hook_1]
+  bind: on_equip
+  flavor: 늪 나룻배를 기슭에 끌어다 대던 갈고리에 쇠사슬을 이었다. 사공은 배 말고 다른 것도 많이 끌어 봤다고 했다. 뭘 끌었는지는 말을 안 했다.
+  tags: [weapon, legendary, named]
+
+rat_fire_fans:
+  name: 쥐불 부채
+  category: weapon
+  weapon_type: twin_fans
+  item_level: [40, 150]
+  rarity: legendary
+  material: paper
+  model: weapon/twin_fans_fields
+  sell_value: 40
+  implicits: [implicit_twin_fans]
+  unique_affixes: [unique_rat_fire_fans_1]
+  bind: on_equip
+  flavor: 들판 아이들이 정월에 쥐불 깡통 대신 부채 두 장에 불씨를 붙여 돌렸다. 어른들은 혼을 냈고 춤꾼들은 다음 날부터 따라 했다. 살 끝이 다 그을렸다.
+  tags: [weapon, legendary, named]

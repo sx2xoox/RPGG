@@ -97,3 +97,49 @@ set_pilgrim_chord_4:
       do:
         - {type: heal, to: allies, radius: 6, percent: 0.03}
         - {type: status, to: allies, radius: 6, effect: haste, duration: 2}
+
+# 체인리퍼·윈드댄서 직업 세트와 네 번째 직업 무관 장신구 세트.
+
+set_mire_boatman_4:
+  set: {id: mire_boatman, pieces: 4}
+  name: 닻줄 감기
+  description: [묶인 적을 맞히면 그 둘레 3칸에 무기 피해 60% 번개 피해를 주고 감전을 건다. (2초에 한 번) 적을 쓰러뜨리면 모든 스킬의 재사용 대기 시간이 0.5초 줄어든다. (2초에 한 번)]
+  axis: [status, element]
+  procs:
+    - trigger: hit
+      icd: 2
+      when: {target_status: bind}
+      do:
+        - {type: burst, element: lightning, coefficient: 0.6, radius: 3}
+        - {type: status, to: enemies, radius: 3, effect: shock, duration: 4}
+    - trigger: kill
+      icd: 2
+      do:
+        - {type: cooldown, amount: 0.5}
+
+set_tightrope_troupe_4:
+  set: {id: tightrope_troupe, pieces: 4}
+  name: 줄 위에선 안 떨어진다
+  description: [박자가 쌓인 동안 받는 피해가 10% 줄어든다. 박자가 쌓인 동안 치명타가 터지면 3초 동안 최대 생명력 4%의 보호막을 얻고, 반경 5칸의 아군이 1.5초 동안 신속을 얻는다. (3초에 한 번)]
+  axis: [support, tank]
+  modifiers:
+    - {type: taking, multiplier: 0.9, when: {self_status: tempo}}
+  procs:
+    - trigger: crit
+      icd: 3
+      when: {self_status: tempo}
+      do:
+        - {type: shield, to: self, percent: 0.04, duration: 3}
+        - {type: status, to: allies, radius: 5, effect: haste, duration: 1.5}
+
+set_deep_miner_4:
+  set: {id: deep_miner, pieces: 4}
+  name: 갱도 도깨비불
+  description: [지속 피해가 들어가면 넷에 하나꼴로 도깨비불이 깨어나 6초 동안 1초마다 가까운 적에게 무기 피해 35% 화염 피해를 준다. 동시에 둘까지. (4초에 한 번)]
+  axis: [dot, summon]
+  procs:
+    - trigger: dot_tick
+      icd: 4
+      chance: 0.25
+      do:
+        - {type: summon, summon: echo_wisp, duration: 6, interval: 20, coefficient: 0.35, radius: 8, max: 2, element: fire}

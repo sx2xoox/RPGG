@@ -8,6 +8,7 @@ loose_ring:
   item_level: [100, 150]
   rarity: legendary
   material: gold_nugget
+  model: accessory/ring_resonant
   sell_value: 40
   implicits: [implicit_ring]
   bind: on_equip

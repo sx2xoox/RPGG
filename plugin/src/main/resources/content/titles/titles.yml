@@ -398,6 +398,56 @@ s2_finisher:
   description: 해빙 시즌 50단계
   source: season
   order: 511
+s2_wet_boots:
+  name: "<c:muted>젖은 장화"
+  description: 해빙 시즌 15단계
+  source: season
+  order: 512
+s3_sunburnt:
+  name: "<c:gold>볕에 탄 얼굴"
+  description: 마른 바람 시즌 15단계
+  source: season
+  order: 520
+s3_caravan_guard:
+  name: "<c:accent>대상 호위꾼"
+  description: 마른 바람 시즌 30단계
+  source: season
+  order: 521
+s3_finisher:
+  name: "<c:accent>마른 바람 완주"
+  description: 마른 바람 시즌 50단계
+  source: season
+  order: 522
+s4_oily_hands:
+  name: "<c:muted>기름 묻은 손"
+  description: 태엽 시즌 15단계
+  source: season
+  order: 530
+s4_key_turner:
+  name: "<c:secondary>태엽 감는 사람"
+  description: 태엽 시즌 30단계
+  source: season
+  order: 531
+s4_finisher:
+  name: "<c:accent>태엽 완주"
+  description: 태엽 시즌 50단계
+  source: season
+  order: 532
+s5_ore_carrier:
+  name: "<c:muted>쇠 나르는 사람"
+  description: 주물 시즌 15단계
+  source: season
+  order: 540
+s5_bell_hanger:
+  name: "<c:legendary>새 종 거는 사람"
+  description: 주물 시즌 30단계
+  source: season
+  order: 541
+s5_finisher:
+  name: "<c:accent>주물 완주"
+  description: 주물 시즌 50단계
+  source: season
+  order: 542
 
 # ── 꾸밈 증표 교환 ─────────────────────────────────
 # 업적 은장 1개·금장 3개씩 모이는 꾸밈 증표(계정 공용)로 칭호 창에서 바꾼다. cost = 증표 수.

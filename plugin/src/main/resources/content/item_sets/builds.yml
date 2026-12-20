@@ -24,3 +24,11 @@ pilgrim_chord:
   bonuses:
     '2': {healing_percent: 0.12, health_percent: 0.06}
     '4': {damage_reduction: 0.04}
+
+deep_miner:
+  name: 굴 광부
+  flavor: [공허 심연 가장자리 갱도에서 새 종에 쓸 쇠를 캐던 광부들의 장신구. 등불이 꺼져도 이걸 찬 사람 곁에서는 뭔가 늘 빛났다.]
+  pieces: [deep_miner_ring_a, deep_miner_ring_b, deep_miner_amulet, deep_miner_relic]
+  bonuses:
+    '2': {fire_damage_percent: 0.08, physical_damage_percent: 0.08}
+    '4': {armor_penetration: 0.05}

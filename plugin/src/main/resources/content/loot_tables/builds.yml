@@ -56,6 +56,18 @@ builds_mythic:
     - {type: item, id: mythic_knotted_cord, weight: 1, class: [lasher]}
     - {type: item, id: mythic_thirteenth_fan, weight: 1, class: [dancer]}
 
+# 깊은 신화 유물: 90레벨(균열은 보상 아이템 레벨) 이상에서만. 균열 12단계 이상 수호자, 월드 보스, 벨카르가 굴린다.
+builds_mythic_deep:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: mythic_anvil_horn, weight: 1, class: [vanguard], min_level: 90}
+    - {type: item, id: mythic_slow_fuse, weight: 1, class: [seeker], min_level: 90}
+    - {type: item, id: mythic_eaves_icicle, weight: 1, class: [arcanist], min_level: 90}
+    - {type: item, id: mythic_cracked_gong, weight: 1, class: [cantor], min_level: 90}
+    - {type: item, id: mythic_rod_grip, weight: 1, class: [lasher], min_level: 90}
+    - {type: item, id: mythic_frost_rib, weight: 1, class: [dancer], min_level: 90}
+
 set_echo_keeper:
   pools:
   - rolls: 1
@@ -83,6 +95,15 @@ set_pilgrim_chord:
     - {type: item, id: pilgrim_chord_amulet, weight: 1}
     - {type: item, id: pilgrim_chord_relic, weight: 1}
 
+set_deep_miner:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: deep_miner_ring_a, weight: 1, min_level: 60}
+    - {type: item, id: deep_miner_ring_b, weight: 1, min_level: 60}
+    - {type: item, id: deep_miner_amulet, weight: 1, min_level: 60}
+    - {type: item, id: deep_miner_relic, weight: 1, min_level: 60}
+
 builds_accessory_sets:
   pools:
   - rolls: 1
@@ -90,3 +111,4 @@ builds_accessory_sets:
     - {type: table, id: set_echo_keeper, weight: 1}
     - {type: table, id: set_edge_tempo, weight: 1}
     - {type: table, id: set_pilgrim_chord, weight: 1}
+    - {type: table, id: set_deep_miner, weight: 1}

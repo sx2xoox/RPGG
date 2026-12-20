@@ -109,7 +109,7 @@ class UniqueEffectContentTest {
     }
 
     @Test
-    void mythicsCoverEveryClassOnce() throws Exception {
+    void mythicsCoverEveryClassTwice() throws Exception {
         BundledClassContent c = BundledClassContent.get();
         Map<String, UniqueEffectDef> all = effects(new ContentIssues());
         Map<String, Integer> perClass = new LinkedHashMap<>();
@@ -118,7 +118,8 @@ class UniqueEffectContentTest {
             for (String item : d.items()) for (String cls : c.items.get(item).classes()) perClass.merge(cls, 1, Integer::sum);
         }
         Map<String, Integer> expected = new LinkedHashMap<>();
-        for (String cls : BundledClassContent.ADVANCED_CLASSES) expected.put(cls, 1);
+        // one from level 70 (builds_mythic), one deep relic from level 90 (builds_mythic_deep)
+        for (String cls : BundledClassContent.ADVANCED_CLASSES) expected.put(cls, 2);
         assertEquals(new java.util.TreeMap<>(expected), new java.util.TreeMap<>(perClass));
     }
 

@@ -76,3 +76,77 @@ mythic_dancer_blade_again:
   description: [0.5초 뒤 한 바퀴를 더 돈다.]
   changes:
     form: {type: echo, delay: 10, power: 0.5}
+
+# 깊은 신화 유물(content/unique_effects/mythics_deep.yml) 전용.
+
+mythic_vanguard_leap_twice:
+  skill: leap_slam
+  kind: form
+  hidden: true
+  name: 두 번 떨어지기
+  description: [내려앉고 0.8초 뒤 같은 자리에 한 번 더 떨어진다. 두 번째는 반경 4칸, 위력 70%다.]
+  changes:
+    form: {type: echo, delay: 16, radius: 4, power: 0.7}
+
+mythic_seeker_late_blast:
+  skill: explosive_arrow
+  kind: form
+  hidden: true
+  name: 늦게 붙는 불
+  description: [터지고 0.75초 뒤 같은 자리에서 한 번 더 크게 터진다. 두 번째는 반경 3.5칸, 위력 60%다.]
+  changes:
+    form: {type: echo, delay: 15, radius: 3.5, power: 0.6}
+
+mythic_arcanist_lance_chain:
+  skill: frost_lance
+  kind: form
+  hidden: true
+  name: 튀는 고드름
+  description: [맞힌 적에게서 근처 적 셋에게 차례로 튄다. 튈 때마다 위력이 15% 줄어든다.]
+  changes:
+    form: {type: chain, jumps: 4, range: 6, falloff: 0.85}
+
+mythic_cantor_wave_twice:
+  skill: echo_wave
+  kind: form
+  hidden: true
+  name: 두 번 우는 파동
+  description: [1초 뒤 파동이 한 번 더 지나간다. 두 번째는 위력 80%다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 4, power: 0.8}
+
+mythic_lasher_clap_ring:
+  skill: thunderclap
+  kind: form
+  hidden: true
+  name: 둘레 벽력
+  description: [앞이 아니라 내 둘레 5칸으로 터진다. 위력은 조금 낮다.]
+  changes:
+    form: {type: nova, radius: 5, power: 0.9}
+
+mythic_lasher_clap_again:
+  skill: thunderclap
+  kind: form
+  hidden: true
+  name: 뒤따르는 벽력
+  description: [1초 뒤 한 번 더 울린다. 두 번째는 위력 50%다.]
+  changes:
+    form: {type: echo, delay: 20, radius: 5, power: 0.5}
+
+mythic_dancer_north_ring:
+  skill: north_wind
+  kind: form
+  hidden: true
+  name: 둘레 삭풍
+  description: [앞이 아니라 내 둘레 5.5칸을 휩쓴다. 위력은 조금 낮다.]
+  changes:
+    form: {type: nova, radius: 5.5, power: 0.9}
+
+mythic_dancer_north_again:
+  skill: north_wind
+  kind: form
+  hidden: true
+  name: 다시 부는 삭풍
+  description: [0.75초 뒤 한 번 더 분다. 두 번째는 위력 40%다.]
+  changes:
+    form: {type: echo, delay: 15, radius: 5.5, power: 0.4}

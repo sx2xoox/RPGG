@@ -14,6 +14,10 @@ velkar_boss:
     min_level: 70
     entries:
     - {type: table, id: builds_mythic}
+  - chance: 0.05
+    min_level: 90
+    entries:
+    - {type: table, id: builds_mythic_deep}
   - chance: 0.1
     entries:
     - {type: table, id: builds_legendary_accessory}

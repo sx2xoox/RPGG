@@ -58,6 +58,7 @@ clockwork_beetle:
   sources:
     - {type: craft, recipe: smith_pet_clockwork_beetle}
     - {type: drop, table: zone_rustwood_elite}
+    - {type: season, season: s4_windup, tier: 18}
 
 rust_moth:
   name: 쇳가루 나방
@@ -95,6 +96,7 @@ glass_gecko:
   sources:
     - {type: drop, table: zone_dunes_elite}
     - {type: reputation, faction: glass_consortium, rank: 4}
+    - {type: season, season: s3_dry_wind, tier: 18}
 
 frost_owlet:
   name: 흰 올빼미 새끼
@@ -134,6 +136,7 @@ lantern_toad:
   sources:
     - {type: drop, table: zone_mire_boss}
     - {type: craft, recipe: alch_pet_lantern_toad}
+    - {type: season, season: s2_thaw, tier: 18}
 
 drift_jelly:
   name: 심연 해파리
@@ -173,6 +176,7 @@ belfry_dove:
   sources:
     - {type: reputation, faction: bellwardens, rank: 6}
     - {type: drop, table: zone_belfry_elite}
+    - {type: season, season: s5_casting, tier: 18}
 
 harbor_cat:
   name: 항구 고양이
@@ -191,5 +195,4 @@ harbor_cat:
   order: 10
   sources:
     - {type: season, season: s1_first_frost, tier: 18}
-    - {type: season, season: s2_thaw, tier: 18}
     - {type: tokens, cost: 25}

@@ -44,6 +44,16 @@ legendary_named:
     - {type: item, id: pilgrims_breeze, weight: 1, min_level: 25}
     - {type: item, id: snowfall_duet, weight: 1, min_level: 55}
     - {type: item, id: last_dance, weight: 1, min_level: 85}
+    - {type: item, id: pot_lid, weight: 1, min_level: 25}
+    - {type: item, id: fishmonger_knives, weight: 1, min_level: 25}
+    - {type: item, id: observatory_log, weight: 1, min_level: 25}
+    - {type: item, id: lighthouse_pole, weight: 1, min_level: 25}
+    - {type: item, id: boatman_hook, weight: 1, min_level: 40}
+    - {type: item, id: rat_fire_fans, weight: 1, min_level: 40}
+    - {type: item, id: crow_beaks, weight: 1, min_level: 60}
+    - {type: item, id: funeral_handbell, weight: 1, min_level: 60}
+    - {type: item, id: barracks_door, weight: 1, min_level: 70}
+    - {type: item, id: confiscated_hymnal, weight: 1, min_level: 80}
 
 set_bellwarden_oath:
   pools:
@@ -93,6 +103,28 @@ set_any:
     - {type: table, id: set_windrunner, weight: 1}
     - {type: table, id: set_prism_sage, weight: 1}
     - {type: table, id: set_ashen_choir, weight: 1}
+    - {type: table, id: set_mire_boatman, weight: 1}
+    - {type: table, id: set_tightrope_troupe, weight: 1}
+
+set_mire_boatman:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: mire_boatman_helmet, weight: 1}
+    - {type: item, id: mire_boatman_chest, weight: 1}
+    - {type: item, id: mire_boatman_legs, weight: 1}
+    - {type: item, id: mire_boatman_boots, weight: 1}
+    - {type: item, id: mire_boatman_weapon, weight: 1}
+
+set_tightrope_troupe:
+  pools:
+  - rolls: 1
+    entries:
+    - {type: item, id: tightrope_troupe_helmet, weight: 1}
+    - {type: item, id: tightrope_troupe_chest, weight: 1}
+    - {type: item, id: tightrope_troupe_legs, weight: 1}
+    - {type: item, id: tightrope_troupe_boots, weight: 1}
+    - {type: item, id: tightrope_troupe_weapon, weight: 1}
 
 zone_fields_normal:
   pools:
@@ -832,6 +864,15 @@ rift_guardian:
     min_level: 70
     entries:
     - {type: table, id: builds_mythic}
+  # 승천 균열 12단계 이상(보상 아이템 레벨 104+): 신화 한 번 더, 깊은 신화
+  - chance: 0.02
+    min_level: 104
+    entries:
+    - {type: table, id: builds_mythic}
+  - chance: 0.02
+    min_level: 104
+    entries:
+    - {type: table, id: builds_mythic_deep}
   - chance: 0.6
     entries:
     - {type: table, id: forge_gems}
@@ -876,6 +917,10 @@ world_boss:
     min_level: 70
     entries:
     - {type: table, id: builds_mythic}
+  - chance: 0.015
+    min_level: 90
+    entries:
+    - {type: table, id: builds_mythic_deep}
   - rolls: [1, 2]
     entries:
     - {type: table, id: forge_gems}
