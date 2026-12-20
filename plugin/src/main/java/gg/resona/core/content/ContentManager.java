@@ -71,26 +71,95 @@ public final class ContentManager {
         validators.add(validator);
     }
 
+    /**
+     * Extracts the bundled content into the data folder and keeps it current across jar updates.
+     *
+     * <p>{@code content/.bundled.properties} records the SHA-1 of every file as last extracted. On start, a
+     * bundled file is (re)written when it is missing, or when the copy on disk is still exactly what was extracted
+     * last time (the owner did not edit it) and the jar now carries a different version. Files the owner edited
+     * are kept and reported. Installs from before this manifest existed have no record: their whole content folder
+     * is moved to {@code content.backup-<time>} once and replaced by the bundled content, so stale definitions
+     * from an old jar cannot block a new one.
+     */
     public void copyDefaults() {
         try {
-            Files.createDirectories(root);
             File jar = plugin.jarFile();
-            if (jar == null || !jar.isFile()) return;
+            if (jar == null || !jar.isFile()) {
+                Files.createDirectories(root);
+                return;
+            }
+            Path manifestFile = root.resolve(".bundled.properties");
+            java.util.Properties manifest = new java.util.Properties();
+            boolean legacy = Files.isDirectory(root) && !Files.exists(manifestFile) && hasYaml(root);
+            if (legacy) {
+                Path backup = root.resolveSibling("content.backup-" + System.currentTimeMillis());
+                Files.move(root, backup);
+                plugin.getLogger().warning("Content from an older version moved to " + backup.getFileName()
+                        + "; the bundled content of this version is used. Copy back any files you had edited.");
+            }
+            Files.createDirectories(root);
+            if (Files.exists(manifestFile)) {
+                try (InputStream in = Files.newInputStream(manifestFile)) {
+                    manifest.load(in);
+                }
+            }
+            int updated = 0;
+            List<String> kept = new java.util.ArrayList<>();
             try (JarFile jf = new JarFile(jar)) {
                 Enumeration<JarEntry> en = jf.entries();
                 while (en.hasMoreElements()) {
                     JarEntry e = en.nextElement();
                     if (e.isDirectory() || !e.getName().startsWith("content/")) continue;
-                    Path target = plugin.getDataFolder().toPath().resolve(e.getName());
-                    if (Files.exists(target)) continue;
-                    Files.createDirectories(target.getParent());
+                    byte[] data;
                     try (InputStream in = jf.getInputStream(e)) {
-                        Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+                        data = in.readAllBytes();
                     }
+                    String key = e.getName();
+                    String bundled = sha1(data);
+                    Path target = plugin.getDataFolder().toPath().resolve(key);
+                    if (Files.exists(target)) {
+                        String onDisk = sha1(Files.readAllBytes(target));
+                        if (onDisk.equals(bundled)) {
+                            manifest.setProperty(key, bundled);
+                            continue;
+                        }
+                        String extracted = manifest.getProperty(key);
+                        if (extracted == null || !extracted.equals(onDisk)) {
+                            kept.add(key); // edited by the owner: never overwritten
+                            continue;
+                        }
+                        updated++;
+                    }
+                    Files.createDirectories(target.getParent());
+                    Files.write(target, data);
+                    manifest.setProperty(key, bundled);
                 }
+            }
+            try (var out = Files.newOutputStream(manifestFile)) {
+                manifest.store(out, "SHA-1 of bundled content as last extracted; do not edit");
+            }
+            if (updated > 0) plugin.getLogger().info("Content: " + updated + " file(s) updated to this version");
+            if (!kept.isEmpty()) {
+                plugin.getLogger().warning("Content: " + kept.size() + " edited file(s) kept instead of this version's"
+                        + " copy (delete them to take the new one): " + String.join(", ", kept.subList(0, Math.min(10, kept.size())))
+                        + (kept.size() > 10 ? ", ..." : ""));
             }
         } catch (IOException ex) {
             plugin.getLogger().log(Level.SEVERE, "Failed to copy default content", ex);
+        }
+    }
+
+    private static boolean hasYaml(Path dir) throws IOException {
+        try (Stream<Path> s = Files.walk(dir)) {
+            return s.anyMatch(p -> p.toString().endsWith(".yml"));
+        }
+    }
+
+    private static String sha1(byte[] data) {
+        try {
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(data));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
         }
     }
 
