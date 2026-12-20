@@ -37,19 +37,19 @@ public final class UpnpPortMapper {
             try {
                 return map(port);
             } catch (Exception e) {
-                return "UPnP 실패 (" + e.getClass().getSimpleName() + ") — 공유기에서 " + port + " 포트포워딩 필요";
+                return "UPnP failed (" + e.getClass().getSimpleName() + ") — forward " + port + " on the router";
             }
         });
     }
 
     static String map(int port) throws IOException, InterruptedException {
         URI description = discover();
-        if (description == null) return "UPnP 게이트웨이 없음 — 공유기에서 " + port + " 포트포워딩 필요";
+        if (description == null) return "no UPnP gateway — forward " + port + " on the router";
         HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
         String xml = http.send(HttpRequest.newBuilder(description).timeout(Duration.ofSeconds(3)).GET().build(),
                 HttpResponse.BodyHandlers.ofString()).body();
         Matcher m = SERVICE.matcher(xml);
-        if (!m.find()) return "UPnP WAN 서비스 없음 — 공유기에서 " + port + " 포트포워딩 필요";
+        if (!m.find()) return "no UPnP WAN service — forward " + port + " on the router";
         String serviceType = m.group(1);
         URI control = description.resolve(m.group(2).trim());
         String localIp = localAddressTowards(description.getHost());
@@ -68,8 +68,8 @@ public final class UpnpPortMapper {
                         .POST(HttpRequest.BodyPublishers.ofString(body)).build(),
                 HttpResponse.BodyHandlers.ofString());
         return res.statusCode() == 200
-                ? "UPnP로 " + port + " 포트 개방됨 (" + localIp + ")"
-                : "UPnP 거부 (HTTP " + res.statusCode() + ") — 공유기에서 " + port + " 포트포워딩 필요";
+                ? "UPnP opened port " + port + " (" + localIp + ")"
+                : "UPnP refused (HTTP " + res.statusCode() + ") — forward " + port + " on the router";
     }
 
     private static URI discover() throws IOException {

@@ -35,6 +35,15 @@ class UrlResolverTest {
     }
 
     @Test
+    void externalPlayerGetsConnectHostPackPort() {
+        // friend joins via external IP or domain: pack URL is that same host on the pack port
+        assertEquals("http://203.0.113.7:26565" + PATH,
+                UrlResolver.resolve("", "203.0.113.7", "", 26565, PATH).toString());
+        assertEquals("http://play.example.com:26565" + PATH,
+                UrlResolver.resolve("", "play.example.com", "", 26565, PATH).toString());
+    }
+
+    @Test
     void clientSuppliedHostIsSanitised() {
         assertEquals("http://play.example.com:8163" + PATH, r("", "play.example.com\0FML3\0", ""));
         assertEquals("http://1.2.3.4:8163" + PATH, r("", "evil.com/../x", "1.2.3.4"));

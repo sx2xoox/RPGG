@@ -101,7 +101,7 @@ public final class PackService {
     /** Why players cannot get the pack right now; null when delivery works (or is switched off). */
     private volatile String problem;
     private volatile boolean warnedNoHost;
-    private volatile String upnpResult = "UPnP 미시도";
+    private volatile String upnpResult = "UPnP not tried";
     private PackHttpServer.Settings httpSettings;
     private boolean replaying;
     private BukkitTask sweepTask;
@@ -258,13 +258,13 @@ public final class PackService {
         router.publish(new PackRouter.Served(PackRouter.pathFor(cfg.hostPath, a.sha1()), a.sha1(), a.data()),
                 clock.millis(), cfg.graceSeconds * 1000L);
         if (cfg.hostUpnp && cfg.hostPublicUrl.isEmpty()) {
-            upnpResult = "UPnP 시도 중";
+            upnpResult = "UPnP trying";
             UpnpPortMapper.mapAsync(port).thenAccept(result -> {
                 upnpResult = result;
                 log.info("Pack: " + result);
             });
         } else {
-            upnpResult = cfg.hostPublicUrl.isEmpty() ? "UPnP 꺼짐" : "public-url 사용 중";
+            upnpResult = cfg.hostPublicUrl.isEmpty() ? "UPnP off" : "public-url in use";
         }
     }
 
