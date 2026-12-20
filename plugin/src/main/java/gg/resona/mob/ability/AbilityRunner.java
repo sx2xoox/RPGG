@@ -152,6 +152,11 @@ public final class AbilityRunner {
         return m.cast instanceof Cast c && (c.stage == Stage.ACTIVE || !c.a.mobile());
     }
 
+    /** Whether the mob is in an ability's telegraph (windup), e.g. for a cast pose of its body. */
+    public static boolean winding(ActiveMob m) {
+        return m.cast instanceof Cast c && c.stage == Stage.WINDUP;
+    }
+
     public int engagedCount() {
         return engaged.size();
     }

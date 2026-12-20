@@ -1,0 +1,15 @@
+# 최종 보스 보상의 고유 효과. 형식: docs/modules/diversity_builds.md §3.2
+
+loose_ring:
+  items: [loose_ring]
+  name: 안 들려도 친다
+  description: [침묵 중에는 주는 피해가 15% 늘어난다. 침묵 중에 피해를 받으면 최대 생명력 8% 보호막을 얻는다. (8초에 한 번)]
+  axis: [tank, status]
+  modifiers:
+    - {type: dealing, multiplier: 1.15, when: {self_status: silence}}
+  procs:
+    - trigger: damaged
+      icd: 8
+      when: {self_status: silence}
+      do:
+        - {type: shield, to: self, percent: 0.08, duration: 5}

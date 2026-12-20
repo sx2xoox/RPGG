@@ -1,0 +1,38 @@
+# RESONA 칭호 — 본편 끝 (벨카르와 엔딩). 형식: docs/modules/progression.md (Titles)
+# name: 팔레트 태그(<c:...>)만 허용, 태그 제외 12자 이내. 얻는 곳: content/achievements/11_finale.yml
+
+t_twice_rung:
+  name: "<c:legendary>두 번 울린 종"
+  description: 「떨리는 손」 달성
+  source: achievement
+  order: 760
+t_forty_second:
+  name: "<c:legendary>마흔두 번째"
+  description: 「외부인」 달성
+  source: achievement
+  order: 761
+t_wind_duty:
+  name: "<c:legendary>바람 당번"
+  description: 「바람이 쳤다」 달성
+  source: achievement
+  order: 762
+t_stage_regular:
+  name: "<c:gold>첨탑 단골"
+  description: 「첨탑 꼭대기」 금장
+  source: achievement
+  order: 763
+t_went_up_alone:
+  name: "<c:legendary>혼자 올라간 사람"
+  description: 「혼자 올라간 사람」 달성
+  source: achievement
+  order: 764
+t_no_bell:
+  name: "<c:gold>귀 막은 사람"
+  description: 「귀 막고」 달성
+  source: achievement
+  order: 765
+t_before_thirty:
+  name: "<c:gold>서른 전에"
+  description: 「서른 번 전에」 달성
+  source: achievement
+  order: 766

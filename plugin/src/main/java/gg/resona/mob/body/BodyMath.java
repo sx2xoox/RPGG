@@ -103,6 +103,21 @@ public final class BodyMath {
     }
 
     /** The model a part shows: attack frame while attacking, walk frame {@code step} while moving, else the rest model. */
+    /**
+     * As {@link #frame(BodySpec.Part, boolean, int, boolean)} with a boss phase's frame set on top ({@code over} may be
+     * null). While {@code casting} (an ability's telegraph) the cast frame shows, else the attack frame.
+     */
+    public static String frame(BodySpec.Part p, BodySpec.Frames over, boolean moving, int step, boolean attacking,
+                               boolean casting) {
+        if (over == null) return frame(p, moving, step, attacking);
+        String attack = over.attack() != null ? over.attack() : p.attack();
+        if (casting && over.cast() != null) return over.cast();
+        if (attacking && attack != null) return attack;
+        List<String> walk = !over.walk().isEmpty() ? over.walk() : p.walk();
+        if (moving && !walk.isEmpty()) return walk.get(Math.floorMod(step, walk.size()));
+        return over.model() != null ? over.model() : p.model();
+    }
+
     public static String frame(BodySpec.Part p, boolean moving, int step, boolean attacking) {
         if (attacking && p.attack() != null) return p.attack();
         List<String> walk = p.walk();

@@ -1,0 +1,83 @@
+# RESONA 업적: 본편 끝 (벨카르 전투와 엔딩, docs/modules/velkar.md §5). 형식: docs/modules/progression.md (Achievements)
+# 엔딩 키는 finale 모듈이 INTERACT 로 보낸다: ending:seen / ending:seel|self|wind (quest.ch7.toll) /
+# velkar:solo / velkar:no_bell / velkar:before_thirty (전투 직후, 참가자 전원).
+
+finale_velkar:
+  name: 첨탑 꼭대기
+  description: 벨카르 <goal>회 처치
+  category: combat
+  order: 40
+  icon: gui/achievement/boss
+  criterion: {type: count, activity: kill, key: velkar}
+  tiers: [1, 10, 50]
+  title: t_stage_regular
+finale_ending:
+  name: 종 마흔둘
+  description: 본편 엔딩 보기
+  category: progression
+  order: 40
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: interact, key: "ending:seen"}
+  tiers: [1]
+  medal: gold
+  broadcast: true
+finale_toll_seel:
+  name: 떨리는 손
+  description: 세엘이 마흔두 번째 종을 친 엔딩
+  category: progression
+  order: 41
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: interact, key: "ending:seel"}
+  tiers: [1]
+  medal: silver
+  title: t_twice_rung
+finale_toll_self:
+  name: 외부인
+  description: 마흔두 번째 종을 직접 친 엔딩
+  category: progression
+  order: 42
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: interact, key: "ending:self"}
+  tiers: [1]
+  medal: silver
+  title: t_forty_second
+finale_toll_wind:
+  name: 바람이 쳤다
+  description: 마흔두 번째 종을 바람에 맡긴 엔딩
+  category: progression
+  order: 43
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: interact, key: "ending:wind"}
+  tiers: [1]
+  medal: silver
+  title: t_wind_duty
+secret_velkar_solo:
+  name: 혼자 올라간 사람
+  description: 무대에 혼자 서서 벨카르 처치
+  category: secret
+  order: 40
+  icon: gui/achievement/secret
+  criterion: {type: count, activity: interact, key: "velkar:solo"}
+  tiers: [1]
+  medal: gold
+  title: t_went_up_alone
+secret_velkar_no_bell:
+  name: 귀 막고
+  description: 종을 한 번도 치지 않고 벨카르 처치
+  category: secret
+  order: 41
+  icon: gui/achievement/secret
+  criterion: {type: count, activity: interact, key: "velkar:no_bell"}
+  tiers: [1]
+  medal: silver
+  title: t_no_bell
+secret_velkar_quick:
+  name: 서른 번 전에
+  description: 소리 없는 종이 서른 번 울리기 전에 벨카르 처치
+  category: secret
+  order: 42
+  icon: gui/achievement/secret
+  criterion: {type: count, activity: interact, key: "velkar:before_thirty"}
+  tiers: [1]
+  medal: silver
+  title: t_before_thirty

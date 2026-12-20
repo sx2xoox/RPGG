@@ -66,6 +66,8 @@ public final class BodyRigs {
     static final class Slot {
         final BodySpec.Part p;
         final ItemDisplay d;
+        /** Index of the part in the body spec (missing models leave gaps among the slots). */
+        int index;
         String shown;
         boolean tint;
         float spin;
@@ -140,7 +142,8 @@ public final class BodyRigs {
         Rig r = new Rig(m, spec, s);
         Location at = m.entity.getLocation();
         float range = viewRange.get() * (float) Math.max(1, s);
-        for (BodySpec.Part p : spec.parts()) {
+        for (int pi = 0; pi < spec.parts().size(); pi++) {
+            BodySpec.Part p = spec.parts().get(pi);
             if (!models.has(p.model())) continue;
             boolean main = r.parts.isEmpty();
             ItemDisplay d = at.getWorld().spawn(at, ItemDisplay.class, e -> {
@@ -164,7 +167,9 @@ public final class BodyRigs {
                 d.remove();
                 continue;
             }
-            r.parts.add(new Slot(p, d));
+            Slot slot = new Slot(p, d);
+            slot.index = pi;
+            r.parts.add(slot);
         }
         if (r.parts.isEmpty()) return;
         if (spec.hideBase()) m.entity.setInvisible(true);
@@ -355,8 +360,12 @@ public final class BodyRigs {
         boolean attacking = attackingNow;
         boolean tint = tick < r.hurtUntil;
         int sent = 0;
+        // a boss phase may dress the body differently (boss.phases[].frames); casting = an ability's telegraph
+        List<BodySpec.Frames> phaseFrames = r.m.boss != null ? r.m.boss.spec.framesThrough(r.m.boss.phase()) : List.of();
+        boolean casting = gg.resona.mob.ability.AbilityRunner.winding(r.m);
         for (Slot sl : r.parts) {
-            String want = BodyMath.frame(sl.p, r.moving, r.step, attacking);
+            BodySpec.Frames over = sl.index < phaseFrames.size() ? phaseFrames.get(sl.index) : null;
+            String want = BodyMath.frame(sl.p, over, r.moving, r.step, attacking, casting);
             if (!want.equals(sl.shown) || tint != sl.tint) {
                 if (!models.has(want)) want = sl.p.model();
                 sl.shown = want;

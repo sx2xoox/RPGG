@@ -12,12 +12,20 @@ import java.util.List;
  * @param transition  invulnerable ticks on entering (roar animation window)
  * @param damageBonus additional dealt-damage fraction while in this phase
  * @param speedBonus  additional movement fraction while in this phase
+ * @param frames      body frames from this phase on, one entry per body part (null entry = unchanged); later phases
+ *                    merge over earlier ones ({@link BossSpec#framesThrough})
  */
 public record BossPhase(double at, List<AbilityDef> abilities, String say, int transition,
-                        double damageBonus, double speedBonus) {
+                        double damageBonus, double speedBonus, List<gg.resona.mob.body.BodySpec.Frames> frames) {
 
     public BossPhase {
         abilities = List.copyOf(abilities);
         say = say == null ? "" : say;
+        frames = frames == null ? List.of() : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(frames));
+    }
+
+    public BossPhase(double at, List<AbilityDef> abilities, String say, int transition, double damageBonus,
+                     double speedBonus) {
+        this(at, abilities, say, transition, damageBonus, speedBonus, List.of());
     }
 }

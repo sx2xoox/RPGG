@@ -222,7 +222,12 @@ boss:
       damage_bonus: 0.2
       speed_bonus: 0.1
       abilities: [...]  # 이 단계부터 추가되는 능력
+      frames:           # (선택) 몸체 부품 순서대로 이 단계부터 바꿀 프레임. ~ 는 그 부품을 그대로 둔다
+        - {model: mob_body/x_p2, walk: [mob_body/x_p2_a, mob_body/x_p2_b], attack: mob_body/x_p2_atk, cast: mob_body/x_cast}
 ```
+
+`frames` 는 단계마다 누적으로 합쳐진다(뒤 단계의 빈 값은 앞 단계 값을 이어 씀). `cast` 는 능력 시전 예고 동안 보이고,
+없으면 공격 프레임을 쓴다. 쓰인 모델은 리소스팩 `resourcepack/items/*.yml` 에 있어야 한다(`BossPhaseFramesTest`).
 
 단계는 누적이다: 단계 n 에서는 1~n 단계의 능력이 모두 활성이고(능력 id 는 단계 전체에서 고유), 이미 쓰던 능력은
 단계 전환 때 재사용 대기를 유지하며 새로 추가된 능력만 `initial_cooldown` 뒤에 쓴다.

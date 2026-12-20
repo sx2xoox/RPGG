@@ -1,0 +1,24 @@
+# 적막왕 벨카르(최종 보스) 전리품. 처음 쓰러뜨린 사람은 엔딩에서 헐거운 반지를 따로 받는다(finale 모듈, 한 번).
+# 다시 싸울 때는 여기서만 굴린다.
+velkar_boss:
+  pools:
+  - entries:
+    - {type: table, id: zone_belfry_boss}
+  - chance: 1.0
+    entries:
+    - {type: table, id: builds_rubbing_world}
+  - chance: 0.12
+    entries:
+    - {type: item, id: loose_ring, weight: 1}
+  - chance: 0.05
+    min_level: 70
+    entries:
+    - {type: table, id: builds_mythic}
+  - chance: 0.1
+    entries:
+    - {type: table, id: builds_legendary_accessory}
+  - rolls: [1, 2]
+    entries:
+    - {type: gear, rarity_bias: 3.0, min_rarity: epic, level_offset: 3, class_bias: 0.85}
+  - entries:
+    - {type: currency, currency: shard, min: 15, max: 25, level_scale: 0.02}

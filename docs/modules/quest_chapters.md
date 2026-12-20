@@ -142,12 +142,16 @@
 - 엔딩이 읽을 6~7장 플래그: `quest.ch6.names`(1/2/3), `quest.ch7.serban`(1/2/3), `quest.ch7.toll`(1/2/3).
   앞 장 플래그도 남아 있다: `quest.ch1.stones`, `quest.ch3.selma`, `quest.ch4.orvin_named`(1 이면 오르빈 이름을 불렀다),
   `quest.ch5.ledger`(1 순례단 / 2 태움 / 3 툰을 거쳐 상회에 팖).
-- **임시 몹**: `content/mobs/11_velkar.yml` 은 `archbishop_serban` 수치를 복제한 자리표시자다. `tags: [staged]` 라 스폰 그룹 없이
-  둔다(MobContentTest 가 이 태그는 스폰 검사에서 뺀다). 실제 벨카르 전투(던전/연출)를 만드는 쪽이 같은 id `velkar` 로 교체한다.
+- **구현됨 (finale 모듈, `docs/modules/velkar.md`)**: 벨카르는 Lv100 3단계 최종 보스(`content/mobs/11_velkar.yml`, 여전히 `tags: [staged]`).
+  첨탑 무대에서 `velkar` 단계인 사람이 가운데로 오면 시작을 묻고, 한 번에 한 판(대기열)으로 돈다. 침묵(종을 쳐서 깸),
+  이름 부르기, 소리 없는 종 마흔두 번(=격노) 같은 고유 기믹은 `VelkarEncounter` 가 얹는다.
+- **엔딩 구현됨**: `ch7_08_velkar` 완료 뒤 `content/endings/velkar.yml` 을 HUD 대사 상자로 재생한다. 위 플래그 전부와
+  `quest.ch1.bran`, `quest.ch2.crew_told`, `quest.ch3.tali_*`, `quest.ch7.barge` 를 읽고, 엔딩 안에서
+  `quest.ending.record`(벨카르를 뭐라고 기록할지)를 고른다. 끝나면 `quest.ending.seen`, `quest.ending.path` 가 선다.
 
 ## 쓰기 전에 확인할 것
 - 의뢰인 NPC 추가는 `content/npcs/quest_npcs.yml` + `content/dialogues/quest_npcs.yml`(인사 노드에 `extensions: true`).
-- 7장 마지막은 `dungeon_clear` 대신 `kill velkar` 로 썼다(위 벨카르 전투 참고).
+- 7장 마지막은 `dungeon_clear` 대신 `kill velkar` 로 썼다(위 벨카르 전투 참고). 엔딩 이후 플래그는 `quest.ending.*`.
 - 의뢰인 NPC 위치는 거점 앵커만 받으므로 6~7장 NPC 는 길잡이돌 오프셋으로 놓았다.
 - `craft` 목표의 레시피 검사는 콘텐츠 레지스트리도 본다(전문직 뷰가 퀘스트 검사보다 늦게 갱신될 수 있음).
 - 평판 값은 1~3장과 같은 범위(선택당 ±20~60)로 맞춘다.

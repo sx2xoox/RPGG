@@ -344,10 +344,45 @@ public final class MobParser implements ContentParser<MobDef> {
             int transition = Fields.ticks(ctx, p, "transition", i == 0 ? 0 : 1.5, 0, 10);
             double dmg = Fields.num(ctx, p, "damage_bonus", 0, 0, 5);
             double spd = Fields.num(ctx, p, "speed_bonus", 0, 0, 2);
-            phases.add(new BossPhase(at, abilities, say, transition, dmg, spd));
+            phases.add(new BossPhase(at, abilities, say, transition, dmg, spd, frames(ctx, p)));
             i++;
         }
         if (phases.isEmpty()) phases.add(new BossPhase(1.0, List.of(), "", 0, 0, 0));
         return new BossSpec(arena, reset, enrage, enrageDamage, lootShare, color, overlay, phases, b.getString("intro", ""));
+    }
+
+    /** {@code frames:} of a boss phase: a list, one entry per body part ({@code ~} = unchanged). */
+    private static List<gg.resona.mob.body.BodySpec.Frames> frames(ContentContext ctx, ConfigurationSection p) {
+        List<gg.resona.mob.body.BodySpec.Frames> out = new ArrayList<>();
+        if (!p.contains("frames")) return out;
+        List<?> raw = p.getList("frames");
+        if (raw == null) {
+            ctx.error(p, "frames", "frames must be a list, one entry per body part");
+            return out;
+        }
+        for (Object o : raw) {
+            if (o == null) {
+                out.add(null);
+                continue;
+            }
+            if (!(o instanceof java.util.Map<?, ?> m)) {
+                ctx.error(p, "frames", "a frames entry is a map {model, walk, attack, cast} or ~");
+                out.add(null);
+                continue;
+            }
+            for (Object k : m.keySet()) {
+                if (!List.of("model", "walk", "attack", "cast").contains(String.valueOf(k))) {
+                    ctx.error(p, "frames", "unknown frames key '" + k + "'");
+                }
+            }
+            List<String> walk = new ArrayList<>();
+            if (m.get("walk") instanceof List<?> wl) for (Object w : wl) walk.add(String.valueOf(w));
+            out.add(new gg.resona.mob.body.BodySpec.Frames(str(m.get("model")), walk, str(m.get("attack")), str(m.get("cast"))));
+        }
+        return out;
+    }
+
+    private static String str(Object o) {
+        return o == null ? null : String.valueOf(o);
     }
 }

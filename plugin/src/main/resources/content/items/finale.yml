@@ -1,0 +1,15 @@
+# RESONA item content. Format: docs/modules/item.md
+# 최종 보스 벨카르 보상. 처음 쓰러뜨리면 엔딩에서 하나(finale 모듈), 다시 싸우면 전리품(loot_tables/velkar.yml)으로 가끔.
+
+loose_ring:
+  name: 헐거운 반지
+  category: accessory
+  slot: ring
+  item_level: [100, 150]
+  rarity: legendary
+  material: gold_nugget
+  sell_value: 40
+  implicits: [implicit_ring]
+  bind: on_equip
+  flavor: 벨카르가 왼손 둘째 손가락에 끼던 반지. 끝 마디가 없어서 늘 헐거웠던 모양이다. 안쪽이 한쪽으로만 닳았다.
+  tags: [accessory, legendary, named]

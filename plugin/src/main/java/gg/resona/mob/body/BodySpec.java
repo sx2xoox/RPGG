@@ -68,6 +68,37 @@ public record BodySpec(boolean hideBase, double shadow, double plateLift, boolea
         }
     }
 
+    /**
+     * Frames that replace a part's own while a boss is in a phase ({@code boss.phases[].frames}, one entry per body part
+     * in order, {@code ~} keeps the part as it is). Any field may be null (or {@code walk} empty) to keep the part's own.
+     *
+     * @param model  rest pose
+     * @param walk   walk cycle
+     * @param attack attack frame
+     * @param cast   frame held during an ability's telegraph (cast windup); null falls back to the attack frame
+     */
+    public record Frames(String model, List<String> walk, String attack, String cast) {
+        public Frames {
+            walk = walk == null ? List.of() : List.copyOf(walk);
+        }
+
+        /** {@code over} on top of this: its non-null fields win. */
+        public Frames merge(Frames over) {
+            if (over == null) return this;
+            return new Frames(over.model != null ? over.model : model, !over.walk.isEmpty() ? over.walk : walk,
+                    over.attack != null ? over.attack : attack, over.cast != null ? over.cast : cast);
+        }
+
+        public List<String> models() {
+            java.util.List<String> out = new java.util.ArrayList<>();
+            if (model != null) out.add(model);
+            for (String w : walk) if (!out.contains(w)) out.add(w);
+            if (attack != null && !out.contains(attack)) out.add(attack);
+            if (cast != null && !out.contains(cast)) out.add(cast);
+            return out;
+        }
+    }
+
     /** A point in body space: right, height above the ground, forward (blocks at base scale 1). */
     public record Pivot(double x, double y, double z) {
     }
