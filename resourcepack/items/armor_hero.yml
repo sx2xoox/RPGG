@@ -218,3 +218,15 @@ items:
     textures: {"0": {sprite: item/armor_hero/prism_sage_helmet}}
     icon: {sprite: item/armor/prism_sage_helmet}
     icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/mire_boatman_helmet:
+    type: model
+    model: armor_hero/mire_boatman_helmet
+    textures: {"0": {sprite: item/armor_hero/mire_boatman_helmet}}
+    icon: {sprite: item/armor/mire_boatman_helmet}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]
+  armor/tightrope_troupe_helmet:
+    type: model
+    model: armor_hero/tightrope_troupe_helmet
+    textures: {"0": {sprite: item/armor_hero/tightrope_troupe_helmet}}
+    icon: {sprite: item/armor/tightrope_troupe_helmet}
+    icon_contexts: [gui, ground, fixed, on_shelf, firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand, none]

@@ -1,0 +1,32 @@
+# Barracks Door: oak plank door shield with strap hinges, glowing barred peep window; belfry arming sword - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  B: steel.1
+  D: wood.2
+  Q: bronze.2
+  T: leather.1
+  W: physical.1
+  d: wood.1
+  g: bronze.3
+  l: steel.3
+  q: steel.1
+  s: steel.2
+  t: leather.2
+  y: legendary.2
+pixels: |
+  ...........ooo..
+  ..ooooooo.olWlo.
+  .oDdDdDdDolWslo.
+  .ossssssssWslo..
+  oBDdDyyddWsdDBo.
+  .oDdDyydWsDdDo..
+  .oDdDdDWsDdDdo..
+  .oDdDdWsdDdDdo..
+  .oDdDqWsdDdDdo..
+  .oDdDdQdDqqDdo..
+  .oDdDtdDqdqDdo..
+  oBssstTsssssBo..
+  .osssTTssssso...
+  .oDdDdDdDdDdo...
+  ..oggooooooo....
+  ..oooo..........

@@ -95,3 +95,9 @@ items:
   armor/heavy_chest_deep__cantor: {texture: {sprite: item/armor/heavy_chest_deep__cantor}}
   armor/heavy_chest_belfry__cantor: {texture: {sprite: item/armor/heavy_chest_belfry__cantor}}
   armor/heavy_chest_resonant__cantor: {texture: {sprite: item/armor/heavy_chest_resonant__cantor}}
+  armor/mire_boatman_chest: {texture: {sprite: item/armor/mire_boatman_chest}}
+  armor/mire_boatman_legs: {texture: {sprite: item/armor/mire_boatman_legs}}
+  armor/mire_boatman_boots: {texture: {sprite: item/armor/mire_boatman_boots}}
+  armor/tightrope_troupe_chest: {texture: {sprite: item/armor/tightrope_troupe_chest}}
+  armor/tightrope_troupe_legs: {texture: {sprite: item/armor/tightrope_troupe_legs}}
+  armor/tightrope_troupe_boots: {texture: {sprite: item/armor/tightrope_troupe_boots}}

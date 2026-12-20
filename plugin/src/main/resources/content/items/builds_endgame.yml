@@ -10,7 +10,7 @@ mythic_anvil_horn:
   item_level: [90, 150]
   rarity: mythic
   material: iron_ingot
-  model: relic/relic_rustwood
+  model: relic/mythic_anvil_horn
   sell_value: 80
   implicits: [implicit_relic]
   unique_affixes: [mythic_bulwark]
@@ -25,7 +25,7 @@ mythic_slow_fuse:
   item_level: [90, 150]
   rarity: mythic
   material: string
-  model: relic/relic_dunes
+  model: relic/mythic_slow_fuse
   sell_value: 80
   implicits: [implicit_relic]
   unique_affixes: [mythic_echo]
@@ -40,7 +40,7 @@ mythic_eaves_icicle:
   item_level: [90, 150]
   rarity: mythic
   material: prismarine_shard
-  model: relic/relic_tundra
+  model: relic/mythic_eaves_icicle
   sell_value: 80
   implicits: [implicit_relic]
   unique_affixes: [mythic_resonance]
@@ -55,7 +55,7 @@ mythic_cracked_gong:
   item_level: [90, 150]
   rarity: mythic
   material: copper_ingot
-  model: relic/relic_mire
+  model: relic/mythic_cracked_gong
   sell_value: 80
   implicits: [implicit_relic]
   unique_affixes: [mythic_haste]
@@ -70,7 +70,7 @@ mythic_rod_grip:
   item_level: [90, 150]
   rarity: mythic
   material: lightning_rod
-  model: relic/relic_deep
+  model: relic/mythic_rod_grip
   sell_value: 80
   implicits: [implicit_relic]
   unique_affixes: [mythic_ruin]
@@ -85,7 +85,7 @@ mythic_frost_rib:
   item_level: [90, 150]
   rarity: mythic
   material: bamboo
-  model: relic/relic_resonant
+  model: relic/mythic_frost_rib
   sell_value: 80
   implicits: [implicit_relic]
   unique_affixes: [mythic_vigor]
@@ -102,7 +102,7 @@ wet_prayer_beads:
   item_level: [45, 150]
   rarity: legendary
   material: string
-  model: accessory/amulet_mire
+  model: accessory/wet_prayer_beads
   sell_value: 30
   implicits: [implicit_amulet]
   bind: on_equip
@@ -116,7 +116,7 @@ caravan_guide_ring:
   item_level: [45, 150]
   rarity: legendary
   material: gold_nugget
-  model: accessory/ring_dunes
+  model: accessory/caravan_guide_ring
   sell_value: 30
   implicits: [implicit_ring]
   bind: on_equip
@@ -130,7 +130,7 @@ windup_key_amulet:
   item_level: [45, 150]
   rarity: legendary
   material: iron_nugget
-  model: accessory/amulet_rustwood
+  model: accessory/windup_key_amulet
   sell_value: 30
   implicits: [implicit_amulet]
   bind: on_equip
@@ -144,7 +144,7 @@ founder_ring:
   item_level: [45, 150]
   rarity: legendary
   material: copper_ingot
-  model: accessory/ring_belfry
+  model: accessory/founder_ring
   sell_value: 30
   implicits: [implicit_ring]
   bind: on_equip
@@ -160,7 +160,7 @@ deep_miner_ring_a:
   item_level: [60, 150]
   rarity: legendary
   material: iron_nugget
-  model: accessory/ring_deep
+  model: accessory/deep_miner_ring_a
   sell_value: 20
   set: deep_miner
   implicits: [implicit_ring]
@@ -174,7 +174,7 @@ deep_miner_ring_b:
   item_level: [60, 150]
   rarity: legendary
   material: copper_ingot
-  model: accessory/ring_tundra
+  model: accessory/deep_miner_ring_b
   sell_value: 20
   set: deep_miner
   implicits: [implicit_ring]
@@ -188,7 +188,7 @@ deep_miner_amulet:
   item_level: [60, 150]
   rarity: legendary
   material: iron_nugget
-  model: accessory/amulet_deep
+  model: accessory/deep_miner_amulet
   sell_value: 22
   set: deep_miner
   implicits: [implicit_amulet]
@@ -201,7 +201,7 @@ deep_miner_relic:
   item_level: [60, 150]
   rarity: legendary
   material: lantern
-  model: relic/relic_belfry
+  model: relic/deep_miner_relic
   sell_value: 22
   set: deep_miner
   implicits: [implicit_relic]

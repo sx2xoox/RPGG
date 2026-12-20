@@ -40,7 +40,7 @@ PREVIEW = ROOT / "resourcepack" / "build" / "previews" / "armor"
 BANDS = ["fields", "rustwood", "dunes", "tundra", "mire", "deep", "belfry", "resonant"]
 TYPES = ["heavy", "light", "robe"]
 SLOTS = ["helmet", "chest", "legs", "boots"]
-SETS = ["bellwarden_oath", "windrunner", "prism_sage", "ashen_choir"]
+SETS = ["bellwarden_oath", "windrunner", "prism_sage", "ashen_choir", "mire_boatman", "tightrope_troupe"]
 
 COMMON = {"o": "ink.1", "i": "ink.2", "k": "ink.0"}
 N4 = ((-1, 0), (1, 0), (0, -1), (0, 1))

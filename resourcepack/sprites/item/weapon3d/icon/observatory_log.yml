@@ -1,0 +1,33 @@
+# Observatory Log: navy logbook with brass compass rose and star chart, scorched corner, slips, pencil, spark - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: gold.3
+  B: dye_indigo.1
+  G: gold.3
+  J: legendary.2
+  N: dye_indigo.2
+  W: parch.5
+  a: gold.2
+  j: gold.4
+  k: ink.1
+  p: lightning.0
+  s: gold.4
+  w: parch.3
+  y: lightning.1
+pixels: |
+  ..ooooooooooo...
+  .okkBBBBBBBBGo..
+  .okNNNNNNNNNWwo.
+  .oBNNsNNNNsNWwo.
+  .oBNNNaAaNNNwo..
+  .oBNNaNjNaNNWwo.
+  .oBNAAjJjAANWo..
+  .oBNNaNjNaNNWwo.
+  .oBNNNaAaNNywo..
+  .oBNsNNNNNyowo..
+  .oBNNNNNsNNywo..
+  .oGNNNNNNNNNwo..
+  .oGGBBBBBBBGwo..
+  ..opooooooooo...
+  ..opo...........
+  ...o............

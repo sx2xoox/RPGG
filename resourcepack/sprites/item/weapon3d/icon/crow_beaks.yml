@@ -1,0 +1,27 @@
+# Crow Beaks: hooked glossy black beak blades, feathered guards, crow-skull pommels with a glowing eye - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  L: ink.3
+  S: ink.5
+  V: rare.1
+  b: ink.4
+  f: vio.1
+  k: steel.3
+  r: hp.2
+pixels: |
+  ..ooo......ooo..
+  .obbbo....obbbo.
+  obVVbbo..obbVVbo
+  obbbVbo..obVbbbo
+  .okobbo..obboko.
+  ..o.obboobbo.o..
+  .....obbbbo.....
+  ....ofLbbLfo....
+  ...offLLLLffo...
+  ..oLLLooooLLLo..
+  .oLLLo....oLLLo.
+  oSSSo......oSSSo
+  oSrSo......oSrSo
+  .oSo........oSo.
+  ..o..........o..
+  ................

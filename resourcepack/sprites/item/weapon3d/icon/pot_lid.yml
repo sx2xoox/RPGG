@@ -1,0 +1,35 @@
+# Pot Lid: cast-iron pot lid shield with a stepped dome, glowing steam vent and brass knob; plain camp sword - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  G: gold.3
+  H: gold.4
+  R: ink.6
+  T: parch.2
+  W: physical.1
+  a: ink.4
+  b: ink.3
+  c: ink.5
+  f: fire.1
+  g: gold.2
+  k: steel.2
+  l: steel.3
+  s: steel.2
+  t: parch.3
+  x: fire.2
+pixels: |
+  .........oooo...
+  ....ooooolWlo...
+  ..ooRRRRlWslo...
+  .oRRaaaaRWsRRo..
+  oRaabbbbbWsbaRo.
+  oRabbccfWsxbaRo.
+  oabbcGGgWscbbaRo
+  oabcGHHWsGgcbaRo
+  oabcGgWsgGgcbaRo
+  oabbcGWsgGcbbaRo
+  oRabbtWscbbbaRo.
+  oRaabtTbbbbaaRo.
+  .oRRaTTaaaRRoo..
+  ..ooRRRRRRoo....
+  ..okkooooo......
+  .ooooo..........

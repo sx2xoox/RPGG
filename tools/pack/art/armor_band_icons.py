@@ -980,4 +980,6 @@ def set_icons(Icon):
     for slot in ("chest", "legs", "boots"):
         art, kk = decal(f"robe_{slot}", "prism_sage", ROBE[slot], pk2)
         out.append(Icon(f"prism_sage_{slot}", art.strip("\n").split("\n"), kk, f"prism sage {slot}."))
+    import gear_unique_armor     # the endgame class sets (mire_boatman, tightrope_troupe)
+    out += gear_unique_armor.icons(Icon)
     return out

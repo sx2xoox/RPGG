@@ -99,9 +99,15 @@ equipment:
   set_bellwarden_oath:
     humanoid: {sprite: equipment/set_bellwarden_oath}
     humanoid_leggings: {sprite: equipment/set_bellwarden_oath_legs}
+  set_mire_boatman:
+    humanoid: {sprite: equipment/set_mire_boatman}
+    humanoid_leggings: {sprite: equipment/set_mire_boatman_legs}
   set_prism_sage:
     humanoid: {sprite: equipment/set_prism_sage}
     humanoid_leggings: {sprite: equipment/set_prism_sage_legs}
+  set_tightrope_troupe:
+    humanoid: {sprite: equipment/set_tightrope_troupe}
+    humanoid_leggings: {sprite: equipment/set_tightrope_troupe_legs}
   set_windrunner:
     humanoid: {sprite: equipment/set_windrunner}
     humanoid_leggings: {sprite: equipment/set_windrunner_legs}
