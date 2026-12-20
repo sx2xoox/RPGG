@@ -72,10 +72,12 @@ NPC와 월드 홀로그램이 실제 클라이언트에서 어떻게 보이는�
 |---|---|---|---|
 | brita | 갈대피리 마을 촌장 | whispering_fields | slim/makena |
 | selma | 유리 상회 지부장 | glass_dunes | slim/noor |
+| elsa_supply | 기사단 보급관 엘사 (4장) | hushed_tundra | wide/alex, 팩 스킨 `elsa_supply`(설원 호위 행사 대상 주인과 같은 사람) |
+| tun_herbs | 약재상 툰 (5장) | ashen_mire | wide/steve, 팩 스킨 `tun_herbs`(늪 호위 행사 대상 주인과 같은 사람) |
 
 바닐라 기본 스킨 9종을 36명이 나눠 쓴다. steve 하나를 ben, orban, bao, gord, norman, gren 6명이 함께 쓴다.
 
-**예정이지만 아직 콘텐츠에 없는 NPC.** `quest_chapters.md` 에 따르면 4–7장에 수여자가 1명씩 더 필요하다(4명).
+**예정이지만 아직 콘텐츠에 없는 NPC.** `quest_chapters.md` 에 따르면 6–7장에 수여자가 1명씩 더 필요하다(2명, 4·5장의 엘사·툰은 위 표).
 `WORLD.md` 의 마을 시설에도 상점·교관 NPC 자리가 있다. 갈대피리 잡화·빵집, 순례단 훈련사, 톱니골 대장간, 경비 초소 훈련사,
 대상 바자, 호위대 훈련장, 보급 막사, 약초 상점, 재 사냥꾼 막사, 광부 조합 상점, 심연 길잡이, 종지기 병참, 마지막 종지기 기사로 약 14명이다.
 이 설계의 규칙(§3 역할 표지, §4 종류 색)은 이들에게도 그대로 적용한다.

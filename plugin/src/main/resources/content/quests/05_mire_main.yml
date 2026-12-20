@@ -1,0 +1,494 @@
+# RESONA - 메인 퀘스트 5장: 잿빛 늪 (Lv.55–70). 오르빈 왕관의 '잉걸 나루' → 늪지기 대모 헤사.
+# 의뢰인: 엘사(설원) → 툰(잉걸 나루 약재상, quest_npcs_ch4_5.yml) · 모르(뱃사공) · 보리(약초꾼).
+# 선택: quest.ch5.salve (1 = 직접 채집·연금, 2 = 두꺼비 사냥), quest.ch5.ledger (1 = 순례단에 보냄, 2 = 태움, 3 = 툰에게 팜).
+# 어느 쪽을 골라도 장부 마지막 장(심연 광산촌, '이름 받는 계단')은 툰이 떼어 기사단에 보낸다 → 6장 고리.
+# 마지막 퀘스트 ch5_07_thirty_eighth 가 quest.ch5.done 과 칭호 thirty_eighth_bell 을 준다.
+
+ch5_01_ember_ferry:
+  type: main
+  chapter: 5
+  order: 1
+  title: 잉걸 나루
+  summary: 오르빈의 왕관 안쪽에 새겨진 나루. 기사단이 그리로 보낸 보급선이 돌아오지 않았다.
+  description:
+    - 엘사는 한 달 전 잉걸 나루로 보급선을 보냈다. 소금과 밀가루를 싣고 가서 늪 약초를 받아 오는 배였다. 나루에서 배를 받기로 한 사람은 약재상 툰이다.
+  giver: elsa_supply
+  turn_in: tun_herbs
+  level: 55
+  zone: ashen_mire
+  requires:
+    level: 55
+    quests: [ch4_07_name_on_ice]
+  offer:
+    lines:
+      - "보급선 이름은 '둘째 썰매'. 배한테 썰매라니. 붙인 사람이 설원 출신이야. 나야."
+      - "소금 여덟 포대, 밀가루 열둘 싣고 갔어. 늪에서 약초 받아 오는 배야. 받는 사람은 툰이라는 약재상 영감. 나루에 있어."
+      - "배가 안 오면 약이 안 와. 약이 안 오면 순찰이 줄고. 순찰이 줄면… 그건 네가 계산해. 나는 하기 싫어."
+  progress:
+    lines:
+      - "남쪽으로 내려가면 눈이 진흙이 되고 진흙이 재가 돼. 재가 날리면 다 온 거야. 숨은 천천히 쉬어."
+  complete:
+    lines:
+      - "기사단 배 말이오? 왔었소. 한 달 전에. 소금 내리고 하룻밤 묵었지."
+      - "약초를 실으려는데 밤에 종이 울렸소. 서른일곱 번. 이튿날 아침에 배가 없더이다."
+      - "밧줄은 끊긴 게 아니라 풀려 있었소. 매듭을 아는 손이 풀었단 말이오. 내 손은 아니오. 내 손은 요새 매듭을 못 풀어."
+  stages:
+    - id: road
+      journal: 남쪽 잿빛 늪의 잉걸 나루로 가서 약재상 툰을 찾는다.
+      objectives:
+        - type: reach
+          zone: ashen_mire
+          text: 잿빛 늪 도착
+          marker: {waystone: mire_ember_ferry}
+  rewards:
+    xp_share: 0.4
+    gold: 300
+    gold_per_level: 10
+    items:
+      - health_potion_mire:3
+
+ch5_02_second_sled:
+  type: main
+  chapter: 5
+  order: 2
+  title: 둘째 썰매
+  summary: 보급선 '둘째 썰매'는 노도 없이 북쪽으로 흘러갔다. 모르가 그 배를 봤다.
+  description:
+    - 툰은 늪에서 배를 제일 많이 본 사람이 뱃사공 모르라고 했다. 모르는 그날 밤 빈 배 한 척이 물살을 거슬러 가라앉은 예배당 쪽으로 가는 걸 봤다.
+  giver: tun_herbs
+  level: 57
+  zone: ashen_mire
+  requires:
+    quests: [ch5_01_ember_ferry]
+  offer:
+    lines:
+      - "배 찾는 일이면 모르한테 물으시오. 늪에서 배는 그 사람이 제일 많이 봤소. 뱃삯은 따로 흥정하시오. 나는 거기 안 끼오."
+      - "예배당이라고 했소? 뭐라 했소. 귀가 한쪽이 먹어서. 재 때문이오. 젊어서 많이 마셨지."
+  progress:
+    lines:
+      - "말거머리 조심하시오. 장화 안에 들어가면 사흘은 발이 저리오. 나는 아직도 저리오. 사십 년째."
+  complete:
+    lines:
+      - "상자 셋. 소금도 그대로고 밀가루도 그대로요. 사람이 먹을 건 안 건드렸소."
+      - "빈 건 종 기름 통 하나. 그리고 이거, 배에 탄 종지기의 일지요. 마지막 장에 '가라앉은 종루'라고 적었구려."
+      - "글씨가 떨렸소. 추워서 떨린 글씨는 아니오. 육십 년 장부를 봤으니 그 정도는 아오."
+  stages:
+    - id: mor
+      journal: 잉걸 나루의 뱃사공 모르에게 보급선을 봤는지 묻는다.
+      objectives:
+        - type: talk
+          npc: mor
+          text: 모르에게 보급선 묻기
+          marker: {npc: mor}
+          scene:
+            lines:
+              - "기사단 배? 봤지. 그날 밤 서른일곱 번째 종이 울리고 나서 노도 없이 북쪽으로 가더라. 물살은 남쪽으로 흐르는데."
+              - "갑판에 누가 서 있긴 했어. 서 있기만 했어. 뱃사람은 배 위에서 그렇게 안 서. 흔들리거든."
+              - "예배당 쪽이야. 뱃삯은 갈 때… 아니, 이번엔 안 받아. 그 배는 우리 늪에 소금 갖다주던 배야."
+    - id: wreck
+      journal: 가라앉은 예배당 근처에 걸린 보급선을 찾아 배에 들러붙은 말거머리를 떼고, 재 늪지기들이 끌고 간 상자를 되찾는다.
+      objectives:
+        - type: reach
+          poi: drowned_chapel
+          text: 가라앉은 예배당 도착
+          marker: {poi: drowned_chapel}
+        - type: kill
+          mob: bog_leech
+          count: 8
+          text: 말거머리 떼어 내기
+        - type: kill
+          mob: ash_bogkeeper
+          count: 3
+          chance: 0.35
+          text: 보급 상자 되찾기
+  rewards:
+    xp_share: 0.45
+    gold: 320
+    gold_per_level: 10
+    reputation: {bellwardens: 25}
+    items:
+      - mana_potion_mire:3
+
+ch5_03_ear_salve:
+  type: main
+  chapter: 5
+  order: 3
+  title: 귀에 바르는 연고
+  summary: 가라앉은 종루 둘레의 재는 귀를 먹게 한다. 약초꾼 보리가 그 재를 막는 연고를 안다.
+  description:
+    - 툰은 재 마신 귀로 사십 년을 살았다. 종루에 가기 전에 보리에게 연고를 받으라고 했다. 보리는 연고 만드는 법은 아는데 재료가 똑 떨어졌다고 했다.
+  giver: tun_herbs
+  turn_in: bori
+  level: 59
+  zone: ashen_mire
+  requires:
+    quests: [ch5_02_second_sled]
+  offer:
+    lines:
+      - "종루 쪽은 재가 짙소. 맨 귀로 들어가면 사흘은 아무것도 안 들리오. 사흘이면 다행이고."
+      - "보리라는 약초꾼이 귀에 바르는 연고를 안다오. 나한테 약초 팔러 오는 여자요. 값을 후려치면 욕을 하는데, 욕이 길어서 다 듣고 나면 값을 쳐 주게 되오."
+  progress:
+    lines:
+      - "보리는 종루 신전 근처에 있소. 말소리가 먼저 들릴 거요. 그쪽에서 말소리가 나는 건 그 여자뿐이오."
+  complete:
+    lines:
+      - "자, 귀에 발라. 귓바퀴 말고 안쪽. 처음엔 화끈거려. 약이 듣는 거여. 화끈거림이 사흘 가면 그건 약이 잘못된 거고."
+      - "근디 종루엔 왜 가? 기사단 배? 아, 그 배. 종루 앞에 매여 있었어. 며칠 전에."
+      - "가까이는 안 갔어. 거기서 나는 냄새를 알거든. 약초 태우는 냄새여. 내가 아는 약초."
+  stages:
+    - id: how
+      journal: 가라앉은 종루 신전 근처의 약초꾼 보리에게 연고 얘기를 꺼낸다.
+      objectives:
+        - type: talk
+          npc: bori
+          text: 보리에게 연고 부탁하기
+          marker: {npc: bori}
+          scene:
+            lines:
+              - "툰 영감이 보냈어? 워메, 그 영감 아직도 한쪽 귀 막혔다고 엄살이여? 다 들어. 돈 얘기 나오면 귀가 번쩍 뚫려."
+              - "연고는 만들 줄 알어. 문제는 재료여. 늪 회복약을 밑에 깔고 두꺼비 분비샘을 개야 하는디, 둘 다 똑 떨어졌어."
+              - "니가 난초 캐서 회복약을 달여 오든가, 두꺼비 잡아서 분비샘을 가져오든가. 어느 쪽이여?"
+            choices:
+              - label: 직접 달여 올게.
+                tooltip: "<c:muted>들꽃 순례단 평판 · 약초 채집 48, 연금술 48 필요</c:muted>"
+                reply:
+                  - "워메, 손재주 있는 사람이네? 난초는 꽃잎 뒤가 푸른 놈으로 캐. 흰 놈은 늪쑥이랑 헷갈리는 거여. 그거 넣으면 귀가 아니라 입이 막혀."
+                flags: {quest.ch5.salve: 1}
+                reputation: {wildbloom: 20}
+              - label: 두꺼비를 잡을게.
+                tooltip: "<c:muted>역병 두꺼비를 사냥한다</c:muted>"
+                reply:
+                  - "그려, 그게 빠르제. 분비샘은 맨손으로 만지지 말고. 내가 몇 번을 말해. 니한테는 처음이지만."
+                flags: {quest.ch5.salve: 2}
+    - id: brew
+      when: {flags: {quest.ch5.salve: 1}}
+      ordered: true
+      journal: 늪 난초를 캐서 늪 회복약을 직접 달인다. 보리는 그 약을 연고 밑으로 쓴다.
+      objectives:
+        - type: gather
+          node: herb_marsh_orchid
+          count: 4
+          text: 늪 난초 캐기
+        - type: craft
+          recipe: alch_health_potion_mire
+          text: 늪 회복약 달이기
+    - id: hunt
+      when: {flags: {quest.ch5.salve: 2}}
+      journal: 역병 두꺼비를 잡아 분비샘을 모아 보리에게 건넨다.
+      objectives:
+        - type: kill
+          mob: plague_toad
+          count: 8
+          text: 역병 두꺼비 처치
+        - type: collect
+          item: toad_gland
+          count: 4
+          consume: true
+          text: 두꺼비 분비샘 모으기
+  rewards:
+    xp_share: 0.5
+    gold: 340
+    gold_per_level: 11
+    items:
+      - health_potion_mire:3
+
+ch5_04_burnt_sound:
+  type: main
+  chapter: 5
+  order: 4
+  title: 소리를 태우는 연기
+  summary: 가라앉은 종루에서 교단이 무언가를 태운다. 보리는 그 냄새가 자기가 아는 약초라고 했다.
+  description:
+    - 재투성이 종지기들이 종루 둘레를 돈다. 기름 점액은 타다 남은 종 기름이 엉긴 것이다. 보리는 종루 안 연기에 귀막이풀이 섞였다고 의심한다. 순례단 약초꾼들만 쓰던 풀이다.
+  giver: bori
+  level: 62
+  zone: ashen_mire
+  requires:
+    quests: [ch5_03_ear_salve]
+  offer:
+    lines:
+      - "종루 들어가 볼 거면 하나만 봐 줘. 거기서 뭘 태우는지. 냄새는 재고사리랑 귀막이풀이여. 귀막이풀은 순례단 약초꾼들만 쓰던 풀인디."
+      - "종지기들 손에 든 거 봤어? 종 추. 종은 없고 추만 들고 다녀. 흔들면 소리가 날 것 같지? 안 나. 그래서 더 무서운 거여."
+      - "기름 점액은 밟지 마. 타다 남은 종 기름이여. 신발 녹아."
+  progress:
+    lines:
+      - "연고 바른 귀는 괜찮어? 안 들리면 손 흔들어. 손 흔들면 내가 알아들어."
+  complete:
+    lines:
+      - "명찰 셋. 기사단 거네. 배에 탄 사람들 거겄지. 사람은? …못 봤구나."
+      - "이 재 손에 비벼 봐. 미끈거리지? 귀막이풀 태운 재여. 그것도 순례단 방식으로 말린 거. 늪에서 그 방식을 아는 사람은 나 말고 하나뿐이여."
+      - "헤사. 늪지기 대모. 우리 할매가 그랬거든. 헤사는 원래 순례단 약초꾼이었다고. 술 마시고 한 말이라 안 믿었는디."
+  stages:
+    - id: tower
+      journal: 가라앉은 종루에 들어가 재투성이 종지기와 기름 점액을 쓰러뜨리고, 종루 안에서 무엇을 태우는지 살핀다.
+      objectives:
+        - type: reach
+          poi: sunken_belltower
+          text: 가라앉은 종루 도착
+          marker: {poi: sunken_belltower}
+        - type: kill
+          mob: ash_bellringer
+          count: 8
+          text: 재투성이 종지기 처치
+        - type: kill
+          mob: ember_ooze
+          count: 6
+          text: 기름 점액 처치
+        - type: kill
+          mob: ash_bellringer
+          count: 3
+          chance: 0.3
+          text: 기사단 명찰 찾기
+  rewards:
+    xp_share: 0.55
+    gold: 360
+    gold_per_level: 11
+    reputation: {bellwardens: 20, wildbloom: 20}
+    choice:
+      - {item: heavy_helmet_mire, rarity: rare}
+      - {item: light_helmet_mire, rarity: rare}
+      - {item: robe_helmet_mire, rarity: rare}
+
+ch5_05_plague_year:
+  type: main
+  chapter: 5
+  order: 5
+  title: 역병이 돈 해
+  summary: 헤사가 교단과 손을 잡은 건 늪에 역병이 돈 해였다. 모르의 어머니가 그해를 겪었다.
+  description:
+    - 늪이 아직 마을이던 시절 역병이 돌았다. 헤사는 그 마을 아이들 절반을 받아 낸 산파였다. 모르는 어머니 얘기를 꺼내기 싫어하지만, 그해 역병을 옮긴 두꺼비 어미들이 아직 늪을 돈다는 건 안다.
+  giver: bori
+  turn_in: mor
+  level: 65
+  zone: ashen_mire
+  requires:
+    quests: [ch5_04_burnt_sound]
+  offer:
+    lines:
+      - "헤사 얘기는 모르한테 물어. 그 집 어매가 헤사 손으로 났어."
+      - "모르는 그 얘기 하기 싫어혀. 그래도 물어. 그 사람은 묻는 사람한테는 대답을 혀. 안 묻는 사람한테는 평생 안 하고."
+  progress:
+    lines:
+      - "모르한테 술 한 병 사 가. 아니, 사 가지 마. 그 사람 술 마시면 노를 놓쳐."
+  complete:
+    lines:
+      - "터뜨렸어? 냄새 나네. 니 옷에서. 됐어, 됐어. 늪에 한 번 빠지면 빠져."
+      - "헤사 할멈 둥지는 나루 서쪽 유황 웅덩이야. 데려다줄게. 뱃삯은 살아 돌아오면 받을게. 반값 말고 전부."
+      - "이번엔 꼭 받을 거야. 그래야 니가 돌아오지."
+  stages:
+    - id: mor
+      journal: 잉걸 나루의 뱃사공 모르에게 헤사와 역병이 돈 해 이야기를 묻는다.
+      objectives:
+        - type: talk
+          npc: mor
+          text: 모르에게 헤사 이야기 묻기
+          marker: {npc: mor}
+          scene:
+            lines:
+              - "헤사 할멈? 우리 어머니를 받았대. 그 얘기 하지 말자고 했잖아. …그래, 니가 물었으니까."
+              - "어머니는 말을 못 했어. 나는 원래 그런 줄 알았지. 손가락으로 말했거든. 밤에 종소리 셀 때도 손가락으로 셌어."
+              - "역병이 돈 해에 어머니가 열 살이었대. 마을 사람 반이 기침을 했는데, 헤사 할멈이 어디 갔다 오고 나서 기침이 멎었대. 대신 서른일곱 사람이 목소리를 잃었어. 어머니도 그중 하나고."
+              - "그해 역병은 북쪽 마을 우물가에서 나왔대. 역병 두꺼비 어미들이 아직 늪을 돌아. 울음주머니가 사람 머리만 해. 하나 터뜨려 줘."
+    - id: mother
+      journal: 늪을 도는 역병 두꺼비 어미와 새끼들을 쓰러뜨린다. 역병 두꺼비 어미는 정예다.
+      objectives:
+        - type: kill
+          mob: toad_mother
+          text: 역병 두꺼비 어미 처치
+        - type: kill
+          mob: plague_toad
+          count: 10
+          text: 역병 두꺼비 처치
+  rewards:
+    xp_share: 0.6
+    gold: 380
+    gold_per_level: 12
+    choice:
+      - {item: heavy_chest_mire, rarity: rare}
+      - {item: light_chest_mire, rarity: rare}
+      - {item: robe_chest_mire, rarity: rare}
+
+ch5_06_hessa:
+  type: main
+  chapter: 5
+  order: 6
+  title: 늪지기 대모 헤사
+  summary: 헤사는 유황 웅덩이에서 늪지기들을 거느린다. 서른일곱 사람의 목소리를 값으로 치른 산파.
+  description:
+    - 헤사의 둥지는 잉걸 나루 서쪽 유황 웅덩이다. 모르가 배로 데려다준다. 헤사가 늘 들고 다니는 약초 장부에 서른일곱 이름이 적혀 있을 것이다.
+  giver: mor
+  level: 68
+  zone: ashen_mire
+  requires:
+    level: 67
+    quests: [ch5_05_plague_year]
+  offer:
+    lines:
+      - "배 타. 노는 두 개야. 니가 찾아 준 거 하나, 원래 있던 거 하나. 오늘은 둘 다 조용히 저을게."
+      - "할멈은 늘 장부를 들고 다녀. 약초 장부. 어머니가 물었대. 산파가 왜 장부를 들고 다니냐고. 아이 이름 적으려고 그런다고 했대."
+  progress:
+    lines:
+      - "물이 뜨거워지면 다 온 거야. 유황 냄새는 금방 익숙해져. 익숙해지면 그게 문제고."
+  complete:
+    lines:
+      - "왔네. 살아서. 뱃삯 내놔. …됐어. 내놓지 마. 내놓으면 진짜 받을 것 같아."
+      - "그게 할멈 장부야? 나 글 몰라. 툰 영감한테 가져가. 그 영감은 글보다 값을 더 잘 읽지만, 글도 읽어."
+  stages:
+    - id: nest
+      journal: 늪지기 사냥꾼을 따돌리고 잉걸 나루 서쪽 헤사의 둥지에서 늪지기 대모 헤사를 쓰러뜨린다. 늪지기 사냥꾼은 정예, 헤사는 지역 우두머리다.
+      objectives:
+        - type: kill
+          mob: mire_hunter
+          count: 2
+          text: 늪지기 사냥꾼 처치
+        - type: kill
+          mob: bog_matron_hessa
+          text: 늪지기 대모 헤사 처치
+          marker: {location: [-1300, 60]}
+  rewards:
+    xp_share: 0.8
+    gold: 420
+    gold_per_level: 12
+    choice:
+      - {item: ring_mire, rarity: rare}
+      - {item: amulet_mire, rarity: rare}
+      - {item: relic_mire, rarity: rare}
+
+ch5_07_thirty_eighth:
+  type: main
+  chapter: 5
+  order: 7
+  title: 서른여덟 번째 종
+  summary: 헤사의 장부에는 약초 처방과 함께 서른일곱 사람 이름이 적혀 있다. 장부를 어떻게 할지 정해야 한다.
+  description:
+    - 장부 앞쪽은 순례단 방식의 약초 기록이고, 역병을 멎게 하는 처방도 있다. 뒤쪽에는 서른일곱 이름이 있다. 마지막 장은 다른 사람 글씨다. 모르는 오늘 밤 종소리를 같이 세자고 했다.
+  giver: mor
+  level: 69
+  zone: ashen_mire
+  requires:
+    quests: [ch5_06_hessa]
+  offer:
+    lines:
+      - "툰 영감한테 가. 장부 읽어 달라고 해. 다 읽으면 보리한테도 보여 주고. 그다음에 나한테 와."
+      - "오늘 밤 종소리는 같이 세자. 혼자 세는 거 지겨워."
+  progress:
+    lines:
+      - "아직 해 안 졌어. 종은 밤에 울려."
+  complete:
+    lines:
+      - "뱃삯은 이걸로 됐어. 같이 세 줬잖아. 사십 년을 혼자 셌거든."
+      - "툰 영감이 떼어 둔 장은 기사단에 보낸대. 심연 광산촌 얘기. 거긴 물이 없어서 내 배로는 못 데려다줘. 걸어가."
+      - "살아 돌아오면 반값으로 태워 줄게. 그건 약속이야."
+  stages:
+    - id: read
+      journal: 잉걸 나루의 약재상 툰에게 헤사의 장부를 읽어 달라고 한다.
+      objectives:
+        - type: talk
+          npc: tun_herbs
+          text: 툰에게 장부 읽어 달라기
+          marker: {npc: tun_herbs}
+          scene:
+            lines:
+              - "헤사 장부라. 이 글씨 아오. 육십 년 전에 나한테 귀막이풀을 팔던 손이오. 그땐 순례단 표식을 목에 걸고 있었지."
+              - "앞쪽은 약초요. 역병 처방도 있구려. 이대로 달이면 기침은 멎소. 다만 그해 기침을 멎게 한 게 약초가 아니었다는 게 문제지."
+              - "뒤쪽은 이름이오. 서른일곱. 이름마다 옆에 '목소리'라고 적었소. 값 적는 자리에. 모르 어미 이름도 있구려. 스무째 줄."
+              - "맨 끝에 하나 더 있소. '서른여덟, 헤사. 때가 되면.' 자기 이름을 자기가 적었구려."
+              - "마지막 장은 다른 글씨요. 교단 글씨. '늪의 값은 다 받았다. 다음은 심연 광산촌에서 이름으로 받는다. 이름 받는 계단.' 이 장은 내가 떼어서 기사단에 보내겠소. 장부를 어떻게 하든."
+    - id: decide
+      journal: 가라앉은 종루 신전 근처의 보리에게 장부를 보이고, 장부를 어떻게 할지 정한다.
+      objectives:
+        - type: talk
+          npc: bori
+          text: 보리와 장부 처리 정하기
+          marker: {npc: bori}
+          scene:
+            lines:
+              - "툰 영감이 다 읽었다고? 처방이 있다고? 워메."
+              - "순례단에 보내면 그 처방으로 사람 살려. 서른일곱 이름도 순례단 노래에 들어가고. 근디 교단이랑 거래한 기록이 순례단 손에 들어가는 거여. 감당할랑가 몰라."
+              - "태우면 깨끗하제. 기사단은 그러라 할 거고. 근디 처방도 이름도 같이 타. 툰 영감은 상회에 팔면 값을 잘 받겠다고 하더라. 그 영감다운 소리여."
+              - "니가 가져왔으니께 니가 정혀. 나는 못 정하겄어. 헤사 할멈 글씨가 우리 할매 글씨랑 똑같어."
+            choices:
+              - label: 순례단에 보내요.
+                tooltip: "<c:muted>들꽃 순례단 평판 · 종지기 기사단 평판 하락</c:muted>"
+                reply:
+                  - "그려. 들판에 오나라는 순례자가 있다더라. 그 사람한테 보낼게. 내가 직접 싸서. 귀막이풀 한 줌 같이 넣어서."
+                flags: {quest.ch5.ledger: 1}
+                reputation: {wildbloom: 50, bellwardens: -20}
+              - label: 태워 버려요.
+                tooltip: "<c:muted>종지기 기사단 평판 · 들꽃 순례단 평판 하락</c:muted>"
+                reply:
+                  - "그려. 내가 태울게. 니가 태우면 니 손에 냄새 배. 이 냄새는 안 빠져. 나는 이미 뱄으니께 괜찮어."
+                flags: {quest.ch5.ledger: 2}
+                reputation: {bellwardens: 50, wildbloom: -20}
+              - label: 툰한테 팔아요.
+                tooltip: "<c:muted>유리 상회 평판 · 골드</c:muted>"
+                reply:
+                  - "팔어? 그려, 그 영감은 처방값을 알 거여. 상회로 넘어가면 약값은 오르겄지만 약이 아예 없는 것보단 낫제."
+                  - "이름 적힌 장은 내가 떼서 가질게. 이름은 안 팔어. 그건 내가 정혀."
+                flags: {quest.ch5.ledger: 3}
+                reputation: {glass_consortium: 40}
+                rewards:
+                  gold: 300
+                  gold_per_level: 6
+    # 갈림길: 그날 밤 모르와 종소리를 센다. 장부가 어디로 갔는지에 따라 모르의 말이 다르다.
+    - id: count_pilgrims
+      when: {flags: {quest.ch5.ledger: 1}}
+      journal: 해가 진 뒤 잉걸 나루의 모르와 늪 바닥 종소리를 센다.
+      objectives:
+        - type: talk
+          npc: mor
+          text: 모르와 종소리 세기
+          marker: {npc: mor}
+          scene:
+            lines:
+              - "보리가 장부 싸는 거 봤어. 귀막이풀이랑 같이. 냄새가 순례단 냄새더라."
+              - "해 졌다. 세자. 손가락으로 세. 어머니가 그렇게 셌어. 하나, 둘."
+              - "서른다섯, 서른여섯, 서른일곱. 서른… 여덟."
+              - "하나 늘었네. 할멈 몫이야. 순례단이 그 이름도 노래에 넣으려나. 넣으면 좋겠다. 아니, 모르겠다."
+    - id: count_burned
+      when: {flags: {quest.ch5.ledger: 2}}
+      journal: 해가 진 뒤 잉걸 나루의 모르와 늪 바닥 종소리를 센다.
+      objectives:
+        - type: talk
+          npc: mor
+          text: 모르와 종소리 세기
+          marker: {npc: mor}
+          scene:
+            lines:
+              - "강가에서 연기 나는 거 봤어. 장부 태운 거지? 재가 물에 떨어지는데 안 가라앉더라."
+              - "해 졌다. 세자. 손가락으로 세. 어머니가 그렇게 셌어. 하나, 둘."
+              - "서른다섯, 서른여섯, 서른일곱. 서른… 여덟."
+              - "하나 늘었네. 할멈 몫이야. 이제 장부가 없으니까 누가 몇 번 울렸는지는 나만 알아. 그것도 나쁘지 않아."
+    - id: count_sold
+      when: {flags: {quest.ch5.ledger: 3}}
+      journal: 해가 진 뒤 잉걸 나루의 모르와 늪 바닥 종소리를 센다.
+      objectives:
+        - type: talk
+          npc: mor
+          text: 모르와 종소리 세기
+          marker: {npc: mor}
+          scene:
+            lines:
+              - "툰 영감이 오늘 술을 샀어. 그 영감이 술 사는 건 처음 봐. 장부값을 잘 받았나 봐."
+              - "해 졌다. 세자. 손가락으로 세. 어머니가 그렇게 셌어. 하나, 둘."
+              - "서른다섯, 서른여섯, 서른일곱. 서른… 여덟."
+              - "하나 늘었네. 할멈 몫이야. 이름 적힌 장은 보리가 떼어 갔다며. 이름은 안 팔렸으니 됐어."
+  rewards:
+    xp_share: 0.9
+    gold: 450
+    gold_per_level: 13
+    flags: {quest.ch5.done: 1}
+    titles: [thirty_eighth_bell]
+    choice:
+      - {item: greatsword_mire, rarity: rare}
+      - {item: sword_shield_mire, rarity: rare}
+      - {item: bow_mire, rarity: rare}
+      - {item: daggers_mire, rarity: rare}
+      - {item: staff_mire, rarity: rare}
+      - {item: tome_mire, rarity: rare}
+      - {item: bellhammer_mire, rarity: rare}
+      - {item: bellstaff_mire, rarity: rare}
+      - {item: whip_mire, rarity: rare}
+      - {item: chain_sickle_mire, rarity: rare}
+      - {item: war_fan_mire, rarity: rare}
+      - {item: twin_fans_mire, rarity: rare}

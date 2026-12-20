@@ -1,0 +1,493 @@
+# RESONA - 메인 퀘스트 4장: 침묵의 설원 (Lv.40–55). 이세라 거울 조각에 비친 종루 → 무음 기사왕 오르빈.
+# 의뢰인: 셀마(유리 사구) → 이수(척후병) · 엘사(야영지 보급관, quest_npcs_ch4_5.yml) · 노르만(퇴역 부채잡이).
+# 선택: quest.ch4.choir (1 = 의장대 순서대로 걷기, 2 = 얼음을 깨기), quest.ch4.orvin_named (1 = 명부에 되돌림, 2 = 지운 채 둠).
+# 마지막 퀘스트 ch4_07_name_on_ice 가 quest.ch4.done 과 칭호 name_on_ice 를 준다. 5장은 05_mire_main.yml.
+
+ch4_01_snow_in_glass:
+  type: main
+  chapter: 4
+  order: 1
+  title: 유리에 비친 눈
+  summary: 이세라의 거울 조각에 눈 덮인 종루가 비친다. 셀마는 조각을 설원의 기사단 척후병에게 보였다.
+  description:
+    - 탈리가 깨진 거울 조각을 수건에 싸서 셀마에게 가져왔다. 조각 속에는 사막에 없는 눈이 내린다. 셀마는 설원에서 종루를 아는 사람은 기사단뿐이라며, 척후병 이수에게 조각을 보이라고 했다.
+  giver: selma
+  turn_in: isu
+  level: 40
+  zone: hushed_tundra
+  requires:
+    quests: [ch3_06_isera]
+  offer:
+    lines:
+      - "탈리가 조각을 가져왔습니다. 수건에 싸서요. 맨손으로 들면 손가락이 언다더군요. 사막 한낮에요."
+      - "유리를 이십 년 팔았습니다. 유리는 앞에 있는 걸 비춥니다. 없는 걸 비추는 유리는 처음입니다. 값을 못 매기겠더군요."
+      - "설원 기사단에 이수라는 척후병이 있습니다. 숫자로 말하는 사람이라 저와 말이 통합니다. 조각을 보이십시오."
+  progress:
+    lines:
+      - "북쪽입니다. 모래가 서리로 바뀌는 데까지 가시면 됩니다. 낙타 털 수건을 같이 드리겠습니다. 값은 받지 않습니다. 이번만."
+  complete:
+    lines:
+      - "확인했습니다. 줄 하나, 종 하나, 기둥 넷. 북쪽 능선의 얼어붙은 종루입니다. 제 순찰로입니다."
+      - "이상한 점 하나. 조각 속 종루에 사람이 있습니다. 지금 거기엔 아무도 없어야 합니다. 이상입니다."
+  stages:
+    - id: road
+      journal: 북쪽 침묵의 설원으로 가서 언 오라클 신전 근처의 척후병 이수를 찾는다.
+      objectives:
+        - type: reach
+          zone: hushed_tundra
+          text: 침묵의 설원 도착
+          marker: {waystone: tundra_frozen_choir}
+    # 갈림길: 3장에서 망령 군주의 장부를 어떻게 처리했는지 이수가 이미 알고 있다.
+    - id: isu_audit
+      when: {flags: {quest.ch3.selma: 1}}
+      journal: 언 오라클 신전 근처의 척후병 이수에게 거울 조각을 보인다.
+      objectives:
+        - type: talk
+          npc: isu
+          text: 이수에게 조각 보이기
+          marker: {npc: isu}
+          scene:
+            lines:
+              - "정지. …셀마 지부장 소개. 확인했습니다. 상회 장부를 본점으로 보낸 공명자라고 들었습니다. 그 소식은 설원까지 왔습니다."
+              - "기사단에서는 의견이 갈립니다. 저는 장부는 태우는 것보다 남기는 쪽이 낫다고 봅니다. 보고서에는 안 씁니다."
+              - "조각 주십시오. 장갑 위로 받겠습니다."
+    - id: isu_burned
+      when: {flags: {quest.ch3.selma: 2}}
+      journal: 언 오라클 신전 근처의 척후병 이수에게 거울 조각을 보인다.
+      objectives:
+        - type: talk
+          npc: isu
+          text: 이수에게 조각 보이기
+          marker: {npc: isu}
+          scene:
+            lines:
+              - "정지. …장부를 기사단에 넘긴 공명자. 기록에 있습니다. 소각 확인서에 이름이 적혀 있었습니다."
+              - "척후대는 그 장부로 교단 거래처 넷을 찾았습니다. 감사 인사는 제 일이 아닙니다. 기록상, 감사합니다."
+              - "조각 주십시오. 장갑 위로 받겠습니다."
+    - id: isu_clean
+      when: {flags: {quest.ch3.selma: 3}}
+      journal: 언 오라클 신전 근처의 척후병 이수에게 거울 조각을 보인다.
+      objectives:
+        - type: talk
+          npc: isu
+          text: 이수에게 조각 보이기
+          marker: {npc: isu}
+          scene:
+            lines:
+              - "정지. …셀마 지부장 소개라고요. 그 사람 장부에는 빈 줄이 많다고 들었습니다."
+              - "개인 의견은 삼가겠습니다. 소개장은 받겠습니다. 조각도요. 장갑 위로."
+  rewards:
+    xp_share: 0.4
+    gold: 200
+    gold_per_level: 8
+    items:
+      - health_potion_tundra:3
+
+ch4_02_supply_line:
+  type: main
+  chapter: 4
+  order: 2
+  title: 빈손으로는 안 만난다
+  summary: 이수의 보고는 야영지 보급관 엘사를 거쳐야 올라간다. 엘사는 빈손으로 오는 사람과는 말하지 않는다.
+  description:
+    - 종지기 야영지의 단장은 종탑 쪽 선착장에 가 있다. 그동안 야영지는 보급관 엘사가 맡는다. 이수 말로는 엘사는 보고서보다 썰매를 먼저 본다. 사흘 전 뒷걸음 곰이 털어 간 보급 썰매 얘기부터 해야 한다.
+  giver: isu
+  turn_in: elsa_supply
+  level: 41
+  zone: hushed_tundra
+  requires:
+    quests: [ch4_01_snow_in_glass]
+  offer:
+    lines:
+      - "보고 체계를 말씀드리겠습니다. 단장님은 지금 종탑 쪽 선착장에 계십니다. 야영지는 엘사 보급관이 맡고 있습니다."
+      - "보급관은 빈손으로 오는 사람 말은 안 듣습니다. 사흘 전 보급 썰매가 뒷걸음 곰한테 털렸습니다. 그걸 정리하고 가시면 듣습니다. 경험상 그렇습니다."
+      - "회복약도 다섯 병 챙기십시오. 야영지에 약이 모자랍니다. 보급관이 제일 먼저 묻는 게 그겁니다."
+  progress:
+    lines:
+      - "뒷걸음 곰은 발자국이 두 줄입니다. 뒤로 찍힌 쪽을 따라가십시오. 앞쪽은 미끼입니다."
+  complete:
+    lines:
+      - "썰매 건은 들었어. 곰 여섯. 그럼 다음 썰매는 털 안 뜯기고 도착하겠네."
+      - "약은 이리 줘. 다섯 병이면 순찰 두 조가 사흘 버텨. 적어 둬야지."
+      - "이수가 보냈다고? 걔가 사람을 보낼 때는 할 말이 긴 거야. 앉아. 밥 먹으면서 들을게."
+  stages:
+    - id: sled
+      journal: 보급 썰매를 턴 뒷걸음 곰을 쫓고, 야영지에 모자란 설원 회복약 다섯 병을 챙겨 종지기 야영지의 보급관 엘사에게 간다. 회복약은 약제상에서 사도 되고 직접 달여도 된다.
+      objectives:
+        - type: kill
+          mob: snow_stalker
+          count: 6
+          text: 뒷걸음 곰 처치
+        - type: collect
+          item: health_potion_tundra
+          count: 5
+          consume: true
+          text: 설원 회복약 챙기기
+  rewards:
+    xp_share: 0.45
+    gold: 210
+    gold_per_level: 8
+    reputation: {bellwardens: 20}
+    items:
+      - mana_potion_tundra:3
+
+ch4_03_bell_post_workers:
+  type: main
+  chapter: 4
+  order: 3
+  title: 종루의 일꾼들
+  summary: 얼어붙은 종루에서 무음 기사들이 얼음을 깨 어디론가 나른다.
+  description:
+    - 엘사는 지난달 종루 쪽으로 척후 둘을 보냈다가 하나만 돌려받은 뒤로 그쪽 순찰을 끊었다. 돌아온 척후는 녹지 않는 얼음을 쥐고 있었다. 무음 기사들이 종루에서 무엇을 캐는지, 엘사는 숫자로 알고 싶어 한다.
+  giver: elsa_supply
+  level: 43
+  zone: hushed_tundra
+  requires:
+    quests: [ch4_02_supply_line]
+  offer:
+    lines:
+      - "종루 쪽엔 순찰 안 보내. 지난달에 둘 보냈다가 하나 왔어. 온 애는 아직 말을 안 해. 못 하는 건지 안 하는 건지."
+      - "그 애 손에 얼음이 쥐여 있었어. 화로 옆에 사흘 뒀는데 안 녹아. 귀에 대면… 아니다, 대지 마. 기분 더러워져."
+      - "가서 놈들이 뭘 캐는지 보고, 캔 거 좀 뺏어 와. 몇 개 들고 가는지도 세고. 숫자 없는 보고는 수다야."
+  progress:
+    lines:
+      - "종루는 북쪽 능선이야. 거기선 칼 뽑는 소리도 안 나. 놈들도 그렇고 너도 그래. 눈으로 싸워."
+  complete:
+    lines:
+      - "셋. 안 녹고, 귀에 대면 아무 소리도 안 나는 얼음. 놈들끼리 '소리 갇힌 얼음'이라고 부른다고? 이름은 잘 붙였네."
+      - "종 치는 줄을 깎아서 나온 거라면, 줄에 붙어 있던 소리를 캐 간 거야. 마지막으로 친 종소리."
+      - "노르만 영감이 이 얘길 들으면 한 시간은 떠들 거다. 가서 들어 줘. 난 못 해. 밥 지어야 돼."
+  stages:
+    - id: post
+      journal: 북쪽 능선의 얼어붙은 종루로 가서 얼음을 깨 나르는 무음 기사들을 쓰러뜨리고, 놈들이 나르던 얼음 덩이를 빼앗는다.
+      objectives:
+        - type: reach
+          poi: frozen_bell_post
+          text: 얼어붙은 종루 도착
+          marker: {poi: frozen_bell_post}
+        - type: kill
+          mob: hushed_knight
+          count: 8
+          text: 무음 기사 처치
+        - type: kill
+          mob: hushed_knight
+          count: 3
+          chance: 0.35
+          text: 나르던 얼음 빼앗기
+  rewards:
+    xp_share: 0.5
+    gold: 230
+    gold_per_level: 9
+    reputation: {bellwardens: 25}
+    choice:
+      - {item: heavy_helmet_tundra, rarity: uncommon}
+      - {item: light_helmet_tundra, rarity: uncommon}
+      - {item: robe_helmet_tundra, rarity: uncommon}
+
+ch4_04_choir_roll:
+  type: main
+  chapter: 4
+  order: 4
+  title: 노래로 부르던 명부
+  summary: 기사단 옛 명부는 종이가 아니라 노래였다. 그 노래를 마지막으로 부른 이들이 언 오라클에 서 있다.
+  description:
+    - 노르만에 따르면 기사단이 글을 쓰기 전에는 오라클이 단원 이름을 한 소절씩 불러 명부로 삼았다. 이름이 지워지면 노래에서 그 소절이 빠진다. 언 오라클의 열한 명은 그 노래를 부르다 얼었다. 의자는 열두 개다.
+  giver: norman
+  level: 46
+  zone: hushed_tundra
+  requires:
+    quests: [ch4_03_bell_post_workers]
+  offer:
+    lines:
+      - "소리 갇힌 얼음이라. 엘사가 보냈구먼. 앉게. 자네한테 옛날 명부 얘기를 해야겠네."
+      - "기사단 명부는 원래 종이가 아니었네. 노래였지. 오라클이 단원 이름을 한 소절씩 불렀어. 하나, 이름. 둘, 맡은 일. 셋, 들어온 해. 그랬지."
+      - "이름을 지우면 그 소절이 빠지네. 부를 때마다 숨 한 번 쉴 만큼 비어. 다들 그 빈자리에서 숨을 쉬었지. 누구 자리냐고 묻는 사람은 없었고."
+      - "언 오라클 열한 명이 그 노래를 부르다 얼었네. 마지막 소절이 아직 입에 남아 있을 걸세."
+  progress:
+    lines:
+      - "서두르지 말게. 거긴 이백 년을 기다린 데야. 자네 하루 늦는다고 노래가 끝나진 않아."
+  complete:
+    lines:
+      - "맨 앞 소절이 비었다고. 단장 소절이로군. …알고 있었네. 이백 년 전 설원 단장 이름이 연대기에 '실종'으로 적힌 건 다들 아니까."
+      - "오르빈. 기사단 사람은 그 이름을 소리 내서 안 부르네. 마흔 해 동안 나도 안 불렀어. 방금 처음 불렀군. 생각보다 짧은 이름이야."
+  stages:
+    - id: how
+      journal: 노르만에게 언 오라클의 마지막 소절을 어떻게 들을지 정한다.
+      objectives:
+        - type: talk
+          npc: norman
+          text: 노르만과 들을 방법 정하기
+          marker: {npc: norman}
+          scene:
+            lines:
+              - "방법은 둘일세. 옛 의장대 순서대로 가는 것. 늑대 고개를 넘어 마지막 울음 앞에 한 번 서고, 고요 호수를 건너 오라클 앞에 서는 거지. 걸으면서 귀를 비우는 걸세."
+              - "다른 하나는 엘사 식이지. 오라클 둘레의 언 것들을 깨서 노래를 억지로 끊어 내는 것. 빠르네. 깨진 데서 소절이 새어 나와. 다는 아니고."
+              - "나는 어느 쪽도 탓하지 않네. 탓할 처지도 아니고."
+            choices:
+              - label: 순서대로 걸을게요.
+                tooltip: "<c:muted>들꽃 순례단 평판 · 늑대 고개, 마지막 울음, 고요 호수를 차례로 지난다</c:muted>"
+                reply:
+                  - "고맙네. 마지막 울음 앞에서 고리는 만지지 말게. 만져도 소리는 안 나. 그게 더 오래 남아."
+                flags: {quest.ch4.choir: 1}
+                reputation: {wildbloom: 20}
+              - label: 얼음을 깨죠.
+                tooltip: "<c:muted>종지기 기사단 평판 · 오라클 둘레의 언 것들과 싸운다</c:muted>"
+                reply:
+                  - "그럴 줄 알았네. 젊은 사람들은 다 그래. 나도 그랬고. 불을 가져가게. 불로 녹이면 노래가 끊겨. 끊긴 데를 잘 듣게."
+                flags: {quest.ch4.choir: 2}
+                reputation: {bellwardens: 20}
+    - id: walk
+      when: {flags: {quest.ch4.choir: 1}}
+      ordered: true
+      journal: 옛 의장대 순서대로 늑대 고개, 마지막 울음, 고요 호수를 차례로 지나 언 오라클 앞에 선다.
+      objectives:
+        - type: reach
+          poi: wolf_pass
+          text: 늑대 고개 넘기
+          marker: {poi: wolf_pass}
+        - type: reach
+          poi: last_howl
+          text: 마지막 울음 앞에 서기
+          marker: {poi: last_howl}
+        - type: reach
+          poi: soundless_lake
+          text: 고요 호수 건너기
+          marker: {poi: soundless_lake}
+        - type: reach
+          poi: frozen_choir
+          text: 언 오라클 앞에 서기
+          marker: {poi: frozen_choir}
+    - id: break
+      when: {flags: {quest.ch4.choir: 2}}
+      journal: 언 오라클 둘레의 얼어붙은 오라클원과 눈보라 망령을 깨뜨려 노래를 끊어 낸다.
+      objectives:
+        - type: reach
+          poi: frozen_choir
+          text: 언 오라클 도착
+          marker: {poi: frozen_choir}
+        - type: kill
+          mob: frozen_chorister
+          count: 10
+          text: 얼어붙은 오라클원 처치
+        - type: kill
+          mob: rime_wing
+          count: 4
+          text: 눈보라 망령 처치
+    - id: verse
+      journal: 언 오라클 신전 곁의 이수와 함께 들은 소절을 맞춰 본다.
+      objectives:
+        - type: talk
+          npc: isu
+          text: 이수와 소절 맞춰 보기
+          marker: {npc: isu}
+          scene:
+            lines:
+              - "들으셨습니까. 저도 들었습니다. 열한 명이 같은 음에서 멈췄습니다. 이름 소절입니다."
+              - "받아 적었습니다. 열한 이름, 전부 오라클 단원입니다. 그리고 맨 앞에 한 소절이 비어 있습니다. 단장 소절 자리입니다."
+              - "개인 의견입니다. 빈 소절 앞에서 열한 명이 숨을 쉽니다. 그런데 박자가 이상합니다. 숨 쉬는 박자가 아니라 누구를 기다리는 박자입니다. 이상입니다."
+  rewards:
+    xp_share: 0.55
+    gold: 240
+    gold_per_level: 9
+    items:
+      - health_potion_tundra:3
+      - mana_potion_tundra:2
+
+ch4_05_captains_order:
+  type: main
+  chapter: 4
+  order: 5
+  title: 깨진 종 인장
+  summary: 무음 기사 단장들은 명령서를 품고 다닌다. 이수는 거기 찍힌 인장을 보고 싶어 한다.
+  description:
+    - 기사단 마지막 순찰 기록에 무음 기사 단장들의 이름이 있다. 귀환 표시는 없다. 이수는 단장이 품은 명령서에 누구의 인장이 찍혔는지 알면 오르빈이 어디 있는지도 안다고 본다. 엘사는 빙관에 보낼 사람의 기준을 따로 두고 있다.
+  giver: isu
+  turn_in: elsa_supply
+  level: 49
+  zone: hushed_tundra
+  requires:
+    quests: [ch4_04_choir_roll]
+  offer:
+    lines:
+      - "보고 사항. 무음 기사 단장, 이번 주에만 순찰로 세 곳에서 목격. 단장들은 품에 접은 종이를 넣고 다닙니다. 명령서로 추정합니다."
+      - "인장이 있을 겁니다. 그 인장이 누구 것인지 알면 오르빈의 위치가 나옵니다. 하나면 됩니다."
+      - "단장은 돌격 직전에 방패를 내립니다. 기사단 교범 그대로입니다. 저도 그렇게 배웠습니다."
+  progress:
+    lines:
+      - "단장은 혼자 다니지 않습니다. 무음 기사가 붙습니다. 숫자 확인하고 들어가십시오."
+  complete:
+    lines:
+      - "명령서라. 이수가 보고서 대신 이걸 보냈네. 걔 딴엔 큰맘 먹은 거야."
+      - "인장이… 기사단 문장인데 종 가운데 금이 하나 그어져 있어. 깨진 종. 이걸 쓰는 놈은 하나뿐이지. 빙관에 앉아 있는 놈."
+      - "글은 딱 한 줄이야. '조용히 데려올 것.' 누굴 데려오라는 건지는 없어. 그게 더 기분 나쁘다."
+  stages:
+    - id: captain
+      journal: 설원 순찰로를 도는 무음 기사 단장을 쓰러뜨리고 명령서를 빼앗는다. 무음 기사 단장은 정예다.
+      objectives:
+        - type: kill
+          mob: hushed_captain
+          text: 무음 기사 단장 처치
+        - type: kill
+          mob: hushed_knight
+          count: 5
+          text: 호위 무음 기사 처치
+    - id: ready
+      journal: 엘사는 빙관에 아무나 보내지 않는다. 그 기준이 될 만큼 몸을 단련한다.
+      objectives:
+        - type: level_up
+          level: 50
+          text: 레벨 50 달성
+  rewards:
+    xp_share: 0.6
+    gold: 260
+    gold_per_level: 10
+    reputation: {bellwardens: 30}
+    choice:
+      - {item: heavy_chest_tundra, rarity: rare}
+      - {item: light_chest_tundra, rarity: rare}
+      - {item: robe_chest_tundra, rarity: rare}
+
+ch4_06_orvin:
+  type: main
+  chapter: 4
+  order: 6
+  title: 무음의 기사왕
+  summary: 깨진 종 인장의 주인, 오르빈이 빙하 위 얼음 왕좌에 앉아 있다.
+  description:
+    - 오르빈은 이백 년 전 설원 단장이었다. 기사단을 떠나며 오라클의 노래를 교단에 넘겼다는 말이 있다. 엘사는 오르빈이 '조용히 데려오라'고 한 사람이 누구인지 알게 되기 전에 끝내고 싶어 한다.
+  giver: elsa_supply
+  level: 53
+  zone: hushed_tundra
+  requires:
+    level: 52
+    quests: [ch4_05_captains_order]
+  offer:
+    lines:
+      - "빙관은 남서쪽 빙하 위야. 천장이 없어. 하늘 보면서 싸우게 될 거다. 경치는 좋아."
+      - "단장님 오시면 보고 올릴 거야. 오르빈 처리 완료, 한 줄. 그 한 줄 쓰는 데 이백 년 걸렸네."
+      - "하나만. 쓰러뜨리면 투구는 벗기지 마. 세엘이 그러라더라. 이유는 안 물었어. 그 사람 말은 그냥 들어."
+  progress:
+    lines:
+      - "가는 길에 빈 썰매 두 대 있을 거야. 돌아올 때 하나 채워 와. 농담이야. 빈손이어도 돼. 살아만 와."
+  complete:
+    lines:
+      - "끝났어? …그래. 끝났구나."
+      - "왕관은 가져왔네. 투구는 그대로 뒀고. 잘했어. 이리 줘. 손 시리다."
+      - "안쪽에 뭐가 새겨져 있다고? 이따 봐. 밥부터 먹자. 이틀 치 고기 풀 거야. 오늘은 계산 안 해."
+  stages:
+    - id: king
+      journal: 빙하 위 오르빈의 빙관에서 무음 기사왕 오르빈을 쓰러뜨린다. 오르빈은 지역 우두머리다.
+      objectives:
+        - type: kill
+          mob: silent_king_orvin
+          text: 무음 기사왕 오르빈 처치
+          marker: {location: [120, -2200]}
+  rewards:
+    xp_share: 0.8
+    gold: 300
+    gold_per_level: 10
+    choice:
+      - {item: ring_tundra, rarity: rare}
+      - {item: amulet_tundra, rarity: rare}
+      - {item: relic_tundra, rarity: rare}
+
+ch4_07_name_on_ice:
+  type: main
+  chapter: 4
+  order: 7
+  title: 얼음 위의 이름
+  summary: 오르빈의 이름을 기사단 명부에 다시 넣을지는 마지막으로 그 이름을 들은 사람이 정한다.
+  description:
+    - 의장대에만 전하던 옛 규칙이 있다. 지워진 이름을 다시 부를지는 지휘관이 아니라 마지막으로 그 이름을 들은 사람이 정한다. 오르빈이 쓰러질 때 곁에 있던 사람은 공명자다. 노르만은 노래를 알고, 엘사는 명부를 갖고 있다.
+  giver: elsa_supply
+  level: 54
+  zone: hushed_tundra
+  requires:
+    quests: [ch4_06_orvin]
+  offer:
+    lines:
+      - "왕관 안쪽 봤어. 옛날 글씨로 '잉걸 나루'. 늪에 있는 나루터야. 이 쇠를 거기서 녹여 부었다는 뜻이겠지."
+      - "그 얘긴 나중에. 노르만 영감이 너 찾아. 명부 얘기래. 옛 규칙이 하나 있대나. 난 처음 들어. 영감이 지어낸 거 아닌가 몰라."
+  progress:
+    lines:
+      - "영감은 화로 옆에 있어. 늘 거기 있어. 불 꺼지면 영감도 꺼질 거야."
+  complete:
+    lines:
+      - "자. 설원 일은 이걸로 끝이야. 단장님한테 올릴 보고서는 내가 쓴다. 너는 한 줄. 아니, 두 줄 써 줄게."
+      - "그리고 왕관 말이야. 잉걸 나루. 우리가 거기 보낸 보급선이 한 달째 안 돌아와. 우연이면 좋겠는데, 나는 우연을 장부에 안 적어."
+  stages:
+    - id: rule
+      journal: 노르만에게 지워진 이름에 관한 옛 규칙을 듣고, 오르빈의 이름을 어떻게 할지 정한다.
+      objectives:
+        - type: talk
+          npc: norman
+          text: 노르만에게 옛 규칙 듣기
+          marker: {npc: norman}
+          scene:
+            lines:
+              - "왔구먼. 앉게. 의장대에서만 전하던 규칙일세. 지워진 이름을 다시 부를지는 지휘관이 정하지 않네. 마지막으로 그 이름을 들은 사람이 정하지."
+              - "오르빈이 쓰러질 때 곁에 있던 건 자네야. 그러니 자네가 정하게."
+              - "하나만 더. 얼어붙은 종루 줄에 손자국이 있지. 왼손이 위로 간 손. 오르빈은 왼손잡이였네. 연대기에서 그것만은 안 지웠더군. 칼 차는 쪽이 반대라 지우기 귀찮았겠지."
+              - "나는 그 손이 내 동기 손이라고 마흔 해를 우겼네. 동기는 오른손잡이였는데. 사람이 그렇네."
+              - "이름을 다시 넣으면 오라클 노래가 오르빈으로 시작하네. 교단에 노래를 넘긴 사람 이름으로. 안 넣으면 그 자리는 계속 비고, 열한 명은 계속 기다리겠지."
+            choices:
+              - label: 이름을 다시 불러요.
+                tooltip: "<c:muted>들꽃 순례단 평판 · 종지기 기사단 평판 하락</c:muted>"
+                reply:
+                  - "그러세. 하나, 오르빈. 둘, 설원 단장. 셋, 들어온 해는 모르네. 그건 비워 두지."
+                  - "엘사는 화를 낼 걸세. 기사단도. 괜찮아. 늙으면 욕먹는 데 익숙해져."
+                flags: {quest.ch4.orvin_named: 1}
+                reputation: {wildbloom: 30, bellwardens: -20}
+              - label: 지운 채로 둬요.
+                tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+                reply:
+                  - "그렇군. 그것도 답이지. 오르빈은 기사단을 버렸고, 기사단은 그 이름을 버렸네. 셈은 맞아."
+                  - "빈 소절에서는 내가 계속 숨을 쉬어 주겠네. 누구 자리인지는 이제 아니까."
+                flags: {quest.ch4.orvin_named: 2}
+                reputation: {bellwardens: 40}
+    # 갈림길: 고른 대로 엘사가 명부를 고치거나 그대로 둔다.
+    - id: named
+      when: {flags: {quest.ch4.orvin_named: 1}}
+      journal: 오르빈의 이름을 다시 부르기로 했다. 명부를 고쳐 쓰는 건 보급관 엘사의 일이다.
+      objectives:
+        - type: talk
+          npc: elsa_supply
+          text: 엘사에게 결정 전하기
+          marker: {npc: elsa_supply}
+          scene:
+            lines:
+              - "영감한테 들었어. 오르빈을 명부에 다시 넣는다고."
+              - "고쳐 쓰는 건 내 일이니까 쓸게. 글씨는 작게 쓸 거야. 그건 내 맘이다."
+              - "단장님이 물으면 네 이름 댄다. 진짜로. 나 대신 욕먹어."
+    - id: struck
+      when: {flags: {quest.ch4.orvin_named: 2}}
+      journal: 오르빈의 이름은 지운 채 두기로 했다. 보급관 엘사에게 알린다.
+      objectives:
+        - type: talk
+          npc: elsa_supply
+          text: 엘사에게 결정 전하기
+          marker: {npc: elsa_supply}
+          scene:
+            lines:
+              - "영감한테 들었어. 지운 채 두기로 했다며."
+              - "잘했다는 말은 안 할게. 나도 모르겠으니까. 근데 명부 고칠 일이 없어서 좋다. 잉크가 얼었거든."
+              - "영감은 오늘 밤 혼자 노래할 거야. 맨 앞 소절 비워 놓고. 들리면 모른 척해 줘."
+  rewards:
+    xp_share: 0.9
+    gold: 320
+    gold_per_level: 11
+    flags: {quest.ch4.done: 1}
+    titles: [name_on_ice]
+    choice:
+      - {item: greatsword_tundra, rarity: rare}
+      - {item: sword_shield_tundra, rarity: rare}
+      - {item: bow_tundra, rarity: rare}
+      - {item: daggers_tundra, rarity: rare}
+      - {item: staff_tundra, rarity: rare}
+      - {item: tome_tundra, rarity: rare}
+      - {item: bellhammer_tundra, rarity: rare}
+      - {item: bellstaff_tundra, rarity: rare}
+      - {item: whip_tundra, rarity: rare}
+      - {item: chain_sickle_tundra, rarity: rare}
+      - {item: war_fan_tundra, rarity: rare}
+      - {item: twin_fans_tundra, rarity: rare}

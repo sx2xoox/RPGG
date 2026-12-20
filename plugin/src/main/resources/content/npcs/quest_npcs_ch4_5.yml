@@ -1,0 +1,46 @@
+# RESONA - 메인 퀘스트 4·5장 의뢰인 NPC (quest 모듈 소유). 형식: docs/modules/npc.md §3.1
+# 스킨은 같은 사람으로 이미 팩에 있는 것을 쓴다: 설원 호위 행사의 보급관 엘사(elsa_supply), 늪 호위 행사의
+# 약재상 노인 툰(tun_herbs). world_events 의 대상 주인과 같은 인물이라 id 도 스킨 id 그대로다.
+# 대사: content/dialogues/quest_npcs_ch4_5.yml, 퀘스트 대사: content/quests/04_tundra_main.yml, 05_mire_main.yml
+
+# ---------------------------------------------------------------- 침묵의 설원: 종지기 야영지 보급관
+elsa_supply:
+  name: 엘사
+  role: 기사단 보급관
+  zone: hushed_tundra
+  place: 종지기 야영지 지휘소
+  location: {waystone: tundra_bellward_camp, offset: [-8, -6]}
+  skin: {model: wide, fallback: alex}
+  equipment:
+    main_hand: {model: npc/clipboard}
+  gestures: {swing: [180, 360]}
+  dialogue: elsa_supply
+  voice:
+    age: 30대
+    origin: 설원 야영지에서 나고 자람, 기사단 보급관 십이 년째. 단장이 자리를 비우면 야영지를 맡는다
+    register: 퉁명한 반말, 명령조. 숫자는 끼니로 셈. 기분이 좋으면 밥 얘기부터 함
+    tics: [끼니 단위로 셈, "적어 둬", 말린 고기를 씹으며 말함, 이수를 '걔'라고 부름]
+    wants: 썰매와 보급선이 제때 돌아오고 순찰대가 굶지 않는 것
+    fears: 빈 썰매가 돌아오는 날
+    avoid: 존댓말, 감상적인 말, 영웅 대접
+
+# ---------------------------------------------------------------- 잿빛 늪: 잉걸 나루 약재상
+tun_herbs:
+  name: 툰
+  role: 약재상
+  zone: ashen_mire
+  place: 잉걸 나루 판자 광장
+  location: {waystone: mire_ember_ferry, offset: [-7, 6]}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {model: npc/potion_flask}
+  gestures: {swing: [240, 480]}
+  dialogue: tun_herbs
+  voice:
+    age: 70대
+    origin: 잉걸 나루 약재상 육십 년. 늪 약초를 항구와 설원 기사단에 댄다
+    register: 옛 상인 하오체, 느림. 값부터 말하고 사정은 나중에
+    tics: [불리한 말은 귀가 먹었다며 못 들은 척, 마른기침, "값은 따로 하시오"]
+    wants: 빚 없이 가게를 닫고 나루에서 죽는 것
+    fears: 헤사 이야기가 다시 나루에 도는 것
+    avoid: 반말, 서두름, 고맙다는 말

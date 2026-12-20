@@ -8568,1654 +8568,1794 @@
       "height": 48,
       "ascent": 36
     },
-    "screen.portrait.emi": {
+    "screen.portrait.elsa_supply": {
       "font": "resona:screen",
       "char": "\ue04b",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.elsa_supply.angry": {
+      "font": "resona:screen",
+      "char": "\ue04c",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.elsa_supply.angry@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue04c",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.elsa_supply.smile": {
+      "font": "resona:screen",
+      "char": "\ue04d",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.elsa_supply.smile@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue04d",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.elsa_supply.surprise": {
+      "font": "resona:screen",
+      "char": "\ue04e",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.elsa_supply.surprise@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue04e",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.elsa_supply.worry": {
+      "font": "resona:screen",
+      "char": "\ue04f",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.elsa_supply.worry@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue04f",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.elsa_supply@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue04b",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.emi": {
+      "font": "resona:screen",
+      "char": "\ue050",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.emi@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue04b",
+      "char": "\ue050",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.esa": {
       "font": "resona:screen",
-      "char": "\ue04c",
+      "char": "\ue051",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.esa@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue04c",
+      "char": "\ue051",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.felix": {
       "font": "resona:screen",
-      "char": "\ue04d",
+      "char": "\ue052",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.felix@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue04d",
+      "char": "\ue052",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.frame": {
       "font": "resona:screen",
-      "char": "\ue04e",
+      "char": "\ue053",
       "width": 57,
       "height": 60,
       "ascent": -6
     },
     "screen.portrait.garon": {
       "font": "resona:screen",
-      "char": "\ue04f",
+      "char": "\ue054",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.garon@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue04f",
+      "char": "\ue054",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.generic_facility": {
       "font": "resona:screen",
-      "char": "\ue050",
+      "char": "\ue055",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.generic_facility@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue050",
+      "char": "\ue055",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.generic_guard": {
       "font": "resona:screen",
-      "char": "\ue051",
+      "char": "\ue056",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.generic_guard@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue051",
+      "char": "\ue056",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.generic_merchant": {
       "font": "resona:screen",
-      "char": "\ue052",
+      "char": "\ue057",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.generic_merchant@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue052",
+      "char": "\ue057",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.generic_resident": {
       "font": "resona:screen",
-      "char": "\ue053",
+      "char": "\ue058",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.generic_resident@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue053",
+      "char": "\ue058",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.generic_rift": {
       "font": "resona:screen",
-      "char": "\ue054",
+      "char": "\ue059",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.generic_rift@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue054",
+      "char": "\ue059",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.generic_trainer": {
       "font": "resona:screen",
-      "char": "\ue055",
+      "char": "\ue05a",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.generic_trainer@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue055",
+      "char": "\ue05a",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gord": {
       "font": "resona:screen",
-      "char": "\ue056",
+      "char": "\ue05b",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gord.angry": {
       "font": "resona:screen",
-      "char": "\ue057",
+      "char": "\ue05c",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gord.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue057",
+      "char": "\ue05c",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gord.smile": {
       "font": "resona:screen",
-      "char": "\ue058",
+      "char": "\ue05d",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gord.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue058",
+      "char": "\ue05d",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gord.surprise": {
       "font": "resona:screen",
-      "char": "\ue059",
+      "char": "\ue05e",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gord.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue059",
+      "char": "\ue05e",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gord.worry": {
       "font": "resona:screen",
-      "char": "\ue05a",
+      "char": "\ue05f",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gord.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue05a",
+      "char": "\ue05f",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gord@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue056",
+      "char": "\ue05b",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gren": {
       "font": "resona:screen",
-      "char": "\ue05b",
+      "char": "\ue060",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gren.angry": {
       "font": "resona:screen",
-      "char": "\ue05c",
+      "char": "\ue061",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gren.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue05c",
+      "char": "\ue061",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gren.smile": {
       "font": "resona:screen",
-      "char": "\ue05d",
+      "char": "\ue062",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gren.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue05d",
+      "char": "\ue062",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gren.surprise": {
       "font": "resona:screen",
-      "char": "\ue05e",
+      "char": "\ue063",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gren.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue05e",
+      "char": "\ue063",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gren.worry": {
       "font": "resona:screen",
-      "char": "\ue05f",
+      "char": "\ue064",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.gren.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue05f",
+      "char": "\ue064",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.gren@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue05b",
+      "char": "\ue060",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.haneui": {
       "font": "resona:screen",
-      "char": "\ue060",
+      "char": "\ue065",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.haneui@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue060",
+      "char": "\ue065",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ibra": {
       "font": "resona:screen",
-      "char": "\ue061",
+      "char": "\ue066",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ibra.angry": {
       "font": "resona:screen",
-      "char": "\ue062",
+      "char": "\ue067",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ibra.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue062",
+      "char": "\ue067",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ibra.smile": {
       "font": "resona:screen",
-      "char": "\ue063",
+      "char": "\ue068",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ibra.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue063",
+      "char": "\ue068",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ibra.surprise": {
       "font": "resona:screen",
-      "char": "\ue064",
+      "char": "\ue069",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ibra.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue064",
+      "char": "\ue069",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ibra.worry": {
       "font": "resona:screen",
-      "char": "\ue065",
+      "char": "\ue06a",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ibra.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue065",
+      "char": "\ue06a",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ibra@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue061",
+      "char": "\ue066",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.isu": {
       "font": "resona:screen",
-      "char": "\ue066",
+      "char": "\ue06b",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.isu.angry": {
       "font": "resona:screen",
-      "char": "\ue067",
+      "char": "\ue06c",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.isu.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue067",
+      "char": "\ue06c",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.isu.smile": {
       "font": "resona:screen",
-      "char": "\ue068",
+      "char": "\ue06d",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.isu.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue068",
+      "char": "\ue06d",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.isu.surprise": {
       "font": "resona:screen",
-      "char": "\ue069",
+      "char": "\ue06e",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.isu.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue069",
+      "char": "\ue06e",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.isu.worry": {
       "font": "resona:screen",
-      "char": "\ue06a",
+      "char": "\ue06f",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.isu.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue06a",
+      "char": "\ue06f",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.isu@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue066",
+      "char": "\ue06b",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ivan": {
       "font": "resona:screen",
-      "char": "\ue06b",
+      "char": "\ue070",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ivan.angry": {
       "font": "resona:screen",
-      "char": "\ue06c",
+      "char": "\ue071",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ivan.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue06c",
+      "char": "\ue071",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ivan.smile": {
       "font": "resona:screen",
-      "char": "\ue06d",
+      "char": "\ue072",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ivan.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue06d",
+      "char": "\ue072",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ivan.surprise": {
       "font": "resona:screen",
-      "char": "\ue06e",
+      "char": "\ue073",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ivan.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue06e",
+      "char": "\ue073",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ivan.worry": {
       "font": "resona:screen",
-      "char": "\ue06f",
+      "char": "\ue074",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ivan.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue06f",
+      "char": "\ue074",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ivan@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue06b",
+      "char": "\ue070",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.kasim": {
       "font": "resona:screen",
-      "char": "\ue070",
+      "char": "\ue075",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.kasim@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue070",
+      "char": "\ue075",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.lu": {
       "font": "resona:screen",
-      "char": "\ue071",
+      "char": "\ue076",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.lu@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue071",
+      "char": "\ue076",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.lupo": {
       "font": "resona:screen",
-      "char": "\ue072",
+      "char": "\ue077",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.lupo.angry": {
       "font": "resona:screen",
-      "char": "\ue073",
+      "char": "\ue078",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.lupo.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue073",
+      "char": "\ue078",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.lupo.smile": {
       "font": "resona:screen",
-      "char": "\ue074",
+      "char": "\ue079",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.lupo.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue074",
+      "char": "\ue079",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.lupo.surprise": {
       "font": "resona:screen",
-      "char": "\ue075",
+      "char": "\ue07a",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.lupo.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue075",
+      "char": "\ue07a",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.lupo.worry": {
       "font": "resona:screen",
-      "char": "\ue076",
+      "char": "\ue07b",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.lupo.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue076",
+      "char": "\ue07b",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.lupo@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue072",
+      "char": "\ue077",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.masa": {
       "font": "resona:screen",
-      "char": "\ue077",
+      "char": "\ue07c",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.masa@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue077",
+      "char": "\ue07c",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mira": {
       "font": "resona:screen",
-      "char": "\ue078",
+      "char": "\ue07d",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mira.angry": {
       "font": "resona:screen",
-      "char": "\ue079",
+      "char": "\ue07e",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mira.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue079",
+      "char": "\ue07e",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mira.smile": {
       "font": "resona:screen",
-      "char": "\ue07a",
+      "char": "\ue07f",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mira.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue07a",
+      "char": "\ue07f",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mira.surprise": {
       "font": "resona:screen",
-      "char": "\ue07b",
+      "char": "\ue080",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mira.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue07b",
+      "char": "\ue080",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mira.worry": {
       "font": "resona:screen",
-      "char": "\ue07c",
+      "char": "\ue081",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mira.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue07c",
+      "char": "\ue081",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mira@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue078",
+      "char": "\ue07d",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mor": {
       "font": "resona:screen",
-      "char": "\ue07d",
+      "char": "\ue082",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mor.angry": {
       "font": "resona:screen",
-      "char": "\ue07e",
+      "char": "\ue083",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mor.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue07e",
+      "char": "\ue083",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mor.smile": {
       "font": "resona:screen",
-      "char": "\ue07f",
+      "char": "\ue084",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mor.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue07f",
+      "char": "\ue084",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mor.surprise": {
       "font": "resona:screen",
-      "char": "\ue080",
+      "char": "\ue085",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mor.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue080",
+      "char": "\ue085",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mor.worry": {
       "font": "resona:screen",
-      "char": "\ue081",
+      "char": "\ue086",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.mor.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue081",
+      "char": "\ue086",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.mor@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue07d",
+      "char": "\ue082",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.narrator": {
       "font": "resona:screen",
-      "char": "\ue082",
+      "char": "\ue087",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.narrator@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue082",
+      "char": "\ue087",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.norman": {
       "font": "resona:screen",
-      "char": "\ue083",
+      "char": "\ue088",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.norman.angry": {
       "font": "resona:screen",
-      "char": "\ue084",
+      "char": "\ue089",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.norman.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue084",
+      "char": "\ue089",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.norman.smile": {
       "font": "resona:screen",
-      "char": "\ue085",
+      "char": "\ue08a",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.norman.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue085",
+      "char": "\ue08a",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.norman.surprise": {
       "font": "resona:screen",
-      "char": "\ue086",
+      "char": "\ue08b",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.norman.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue086",
+      "char": "\ue08b",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.norman.worry": {
       "font": "resona:screen",
-      "char": "\ue087",
+      "char": "\ue08c",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.norman.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue087",
+      "char": "\ue08c",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.norman@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue083",
+      "char": "\ue088",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.nuri": {
       "font": "resona:screen",
-      "char": "\ue088",
+      "char": "\ue08d",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.nuri.angry": {
       "font": "resona:screen",
-      "char": "\ue089",
+      "char": "\ue08e",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.nuri.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue089",
+      "char": "\ue08e",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.nuri.smile": {
       "font": "resona:screen",
-      "char": "\ue08a",
+      "char": "\ue08f",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.nuri.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue08a",
+      "char": "\ue08f",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.nuri.surprise": {
       "font": "resona:screen",
-      "char": "\ue08b",
+      "char": "\ue090",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.nuri.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue08b",
+      "char": "\ue090",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.nuri.worry": {
       "font": "resona:screen",
-      "char": "\ue08c",
+      "char": "\ue091",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.nuri.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue08c",
+      "char": "\ue091",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.nuri@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue088",
+      "char": "\ue08d",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ona": {
       "font": "resona:screen",
-      "char": "\ue08d",
+      "char": "\ue092",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ona.angry": {
       "font": "resona:screen",
-      "char": "\ue08e",
+      "char": "\ue093",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ona.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue08e",
+      "char": "\ue093",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ona.smile": {
       "font": "resona:screen",
-      "char": "\ue08f",
+      "char": "\ue094",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ona.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue08f",
+      "char": "\ue094",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ona.surprise": {
       "font": "resona:screen",
-      "char": "\ue090",
+      "char": "\ue095",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ona.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue090",
+      "char": "\ue095",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ona.worry": {
       "font": "resona:screen",
-      "char": "\ue091",
+      "char": "\ue096",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.ona.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue091",
+      "char": "\ue096",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.ona@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue08d",
+      "char": "\ue092",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.orban": {
       "font": "resona:screen",
-      "char": "\ue092",
+      "char": "\ue097",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.orban.angry": {
       "font": "resona:screen",
-      "char": "\ue093",
+      "char": "\ue098",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.orban.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue093",
+      "char": "\ue098",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.orban.smile": {
       "font": "resona:screen",
-      "char": "\ue094",
+      "char": "\ue099",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.orban.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue094",
+      "char": "\ue099",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.orban.surprise": {
       "font": "resona:screen",
-      "char": "\ue095",
+      "char": "\ue09a",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.orban.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue095",
+      "char": "\ue09a",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.orban.worry": {
       "font": "resona:screen",
-      "char": "\ue096",
+      "char": "\ue09b",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.orban.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue096",
+      "char": "\ue09b",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.orban@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue092",
+      "char": "\ue097",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.pio": {
       "font": "resona:screen",
-      "char": "\ue097",
+      "char": "\ue09c",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.pio@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue097",
+      "char": "\ue09c",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.pippin": {
       "font": "resona:screen",
-      "char": "\ue098",
+      "char": "\ue09d",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.pippin.angry": {
       "font": "resona:screen",
-      "char": "\ue099",
+      "char": "\ue09e",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.pippin.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue099",
+      "char": "\ue09e",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.pippin.smile": {
       "font": "resona:screen",
-      "char": "\ue09a",
+      "char": "\ue09f",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.pippin.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue09a",
+      "char": "\ue09f",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.pippin.surprise": {
       "font": "resona:screen",
-      "char": "\ue09b",
+      "char": "\ue0a0",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.pippin.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue09b",
+      "char": "\ue0a0",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.pippin.worry": {
       "font": "resona:screen",
-      "char": "\ue09c",
+      "char": "\ue0a1",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.pippin.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue09c",
+      "char": "\ue0a1",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.pippin@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue098",
+      "char": "\ue09d",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.popo": {
       "font": "resona:screen",
-      "char": "\ue09d",
+      "char": "\ue0a2",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.popo.angry": {
       "font": "resona:screen",
-      "char": "\ue09e",
+      "char": "\ue0a3",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.popo.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue09e",
+      "char": "\ue0a3",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.popo.smile": {
       "font": "resona:screen",
-      "char": "\ue09f",
+      "char": "\ue0a4",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.popo.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue09f",
+      "char": "\ue0a4",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.popo.surprise": {
       "font": "resona:screen",
-      "char": "\ue0a0",
+      "char": "\ue0a5",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.popo.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a0",
+      "char": "\ue0a5",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.popo.worry": {
       "font": "resona:screen",
-      "char": "\ue0a1",
+      "char": "\ue0a6",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.popo.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a1",
+      "char": "\ue0a6",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.popo@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue09d",
+      "char": "\ue0a2",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.rahim": {
       "font": "resona:screen",
-      "char": "\ue0a2",
+      "char": "\ue0a7",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.rahim@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a2",
+      "char": "\ue0a7",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.seel": {
       "font": "resona:screen",
-      "char": "\ue0a3",
+      "char": "\ue0a8",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.seel@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a3",
+      "char": "\ue0a8",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.selma": {
       "font": "resona:screen",
-      "char": "\ue0a4",
+      "char": "\ue0a9",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.selma.angry": {
       "font": "resona:screen",
-      "char": "\ue0a5",
+      "char": "\ue0aa",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.selma.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a5",
+      "char": "\ue0aa",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.selma.smile": {
       "font": "resona:screen",
-      "char": "\ue0a6",
+      "char": "\ue0ab",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.selma.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a6",
+      "char": "\ue0ab",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.selma.surprise": {
       "font": "resona:screen",
-      "char": "\ue0a7",
+      "char": "\ue0ac",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.selma.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a7",
+      "char": "\ue0ac",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.selma.worry": {
       "font": "resona:screen",
-      "char": "\ue0a8",
+      "char": "\ue0ad",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.selma.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a8",
+      "char": "\ue0ad",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.selma@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a4",
+      "char": "\ue0a9",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.tali": {
       "font": "resona:screen",
-      "char": "\ue0a9",
+      "char": "\ue0ae",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.tali.angry": {
       "font": "resona:screen",
-      "char": "\ue0aa",
+      "char": "\ue0af",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.tali.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0aa",
+      "char": "\ue0af",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.tali.smile": {
       "font": "resona:screen",
-      "char": "\ue0ab",
+      "char": "\ue0b0",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.tali.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0ab",
+      "char": "\ue0b0",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.tali.surprise": {
       "font": "resona:screen",
-      "char": "\ue0ac",
+      "char": "\ue0b1",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.tali.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0ac",
+      "char": "\ue0b1",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.tali.worry": {
       "font": "resona:screen",
-      "char": "\ue0ad",
+      "char": "\ue0b2",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.tali.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0ad",
+      "char": "\ue0b2",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.tali@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0a9",
+      "char": "\ue0ae",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.tobi": {
       "font": "resona:screen",
-      "char": "\ue0ae",
+      "char": "\ue0b3",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.tobi@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0ae",
+      "char": "\ue0b3",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.tun_herbs": {
+      "font": "resona:screen",
+      "char": "\ue0b4",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.tun_herbs.angry": {
+      "font": "resona:screen",
+      "char": "\ue0b5",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.tun_herbs.angry@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue0b5",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.tun_herbs.smile": {
+      "font": "resona:screen",
+      "char": "\ue0b6",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.tun_herbs.smile@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue0b6",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.tun_herbs.surprise": {
+      "font": "resona:screen",
+      "char": "\ue0b7",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.tun_herbs.surprise@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue0b7",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.tun_herbs.worry": {
+      "font": "resona:screen",
+      "char": "\ue0b8",
+      "width": 49,
+      "height": 48,
+      "ascent": -10
+    },
+    "screen.portrait.tun_herbs.worry@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue0b8",
+      "width": 49,
+      "height": 48,
+      "ascent": 36
+    },
+    "screen.portrait.tun_herbs@dlg": {
+      "font": "resona:screen_dlg",
+      "char": "\ue0b4",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.unknown": {
       "font": "resona:screen",
-      "char": "\ue0af",
+      "char": "\ue0b9",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.zaha": {
       "font": "resona:screen",
-      "char": "\ue0b0",
+      "char": "\ue0ba",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.zaha.angry": {
       "font": "resona:screen",
-      "char": "\ue0b1",
+      "char": "\ue0bb",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.zaha.angry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0b1",
+      "char": "\ue0bb",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.zaha.smile": {
       "font": "resona:screen",
-      "char": "\ue0b2",
+      "char": "\ue0bc",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.zaha.smile@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0b2",
+      "char": "\ue0bc",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.zaha.surprise": {
       "font": "resona:screen",
-      "char": "\ue0b3",
+      "char": "\ue0bd",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.zaha.surprise@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0b3",
+      "char": "\ue0bd",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.zaha.worry": {
       "font": "resona:screen",
-      "char": "\ue0b4",
+      "char": "\ue0be",
       "width": 49,
       "height": 48,
       "ascent": -10
     },
     "screen.portrait.zaha.worry@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0b4",
+      "char": "\ue0be",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.portrait.zaha@dlg": {
       "font": "resona:screen_dlg",
-      "char": "\ue0b0",
+      "char": "\ue0ba",
       "width": 49,
       "height": 48,
       "ascent": 36
     },
     "screen.seat": {
       "font": "resona:screen",
-      "char": "\ue0b5",
+      "char": "\ue0bf",
       "width": 19,
       "height": 18,
       "ascent": -4
     },
     "screen.seat.active": {
       "font": "resona:screen",
-      "char": "\ue0b6",
+      "char": "\ue0c0",
       "width": 19,
       "height": 18,
       "ascent": -4
     },
     "screen.seat.active@r1": {
       "font": "resona:screen_r1",
-      "char": "\ue0b6",
+      "char": "\ue0c0",
       "width": 19,
       "height": 18,
       "ascent": -22
     },
     "screen.seat.active@r2": {
       "font": "resona:screen_r2",
-      "char": "\ue0b6",
+      "char": "\ue0c0",
       "width": 19,
       "height": 18,
       "ascent": -40
     },
     "screen.seat.active@r3": {
       "font": "resona:screen_r3",
-      "char": "\ue0b6",
+      "char": "\ue0c0",
       "width": 19,
       "height": 18,
       "ascent": -58
     },
     "screen.seat.active@r4": {
       "font": "resona:screen_r4",
-      "char": "\ue0b6",
+      "char": "\ue0c0",
       "width": 19,
       "height": 18,
       "ascent": -76
     },
     "screen.seat.active@r5": {
       "font": "resona:screen_r5",
-      "char": "\ue0b6",
+      "char": "\ue0c0",
       "width": 19,
       "height": 18,
       "ascent": -94
     },
     "screen.seat@r1": {
       "font": "resona:screen_r1",
-      "char": "\ue0b5",
+      "char": "\ue0bf",
       "width": 19,
       "height": 18,
       "ascent": -22
     },
     "screen.seat@r2": {
       "font": "resona:screen_r2",
-      "char": "\ue0b5",
+      "char": "\ue0bf",
       "width": 19,
       "height": 18,
       "ascent": -40
     },
     "screen.seat@r3": {
       "font": "resona:screen_r3",
-      "char": "\ue0b5",
+      "char": "\ue0bf",
       "width": 19,
       "height": 18,
       "ascent": -58
     },
     "screen.seat@r4": {
       "font": "resona:screen_r4",
-      "char": "\ue0b5",
+      "char": "\ue0bf",
       "width": 19,
       "height": 18,
       "ascent": -76
     },
     "screen.seat@r5": {
       "font": "resona:screen_r5",
-      "char": "\ue0b5",
+      "char": "\ue0bf",
       "width": 19,
       "height": 18,
       "ascent": -94
     },
     "screen.speaker": {
       "font": "resona:screen",
-      "char": "\ue0b7",
+      "char": "\ue0c1",
       "width": 130,
       "height": 16,
       "ascent": 11
     },
     "screen.table.l": {
       "font": "resona:screen",
-      "char": "\ue0b8",
+      "char": "\ue0c2",
       "width": 143,
       "height": 61,
       "ascent": -127
     },
     "screen.table.r": {
       "font": "resona:screen",
-      "char": "\ue0b9",
+      "char": "\ue0c3",
       "width": 143,
       "height": 61,
       "ascent": -127
     },
     "screen.title.flourish.l": {
       "font": "resona:screen",
-      "char": "\ue0ba",
+      "char": "\ue0c4",
       "width": 47,
       "height": 12,
       "ascent": 9
     },
     "screen.title.flourish.r": {
       "font": "resona:screen",
-      "char": "\ue0bb",
+      "char": "\ue0c5",
       "width": 47,
       "height": 12,
       "ascent": 9
     },
     "screen.title.flourish_short.l": {
       "font": "resona:screen",
-      "char": "\ue0bc",
+      "char": "\ue0c6",
       "width": 17,
       "height": 12,
       "ascent": 9
     },
     "screen.title.flourish_short.r": {
       "font": "resona:screen",
-      "char": "\ue0bd",
+      "char": "\ue0c7",
       "width": 17,
       "height": 12,
       "ascent": 9
     },
     "screen.well": {
       "font": "resona:screen",
-      "char": "\ue0be",
+      "char": "\ue0c8",
       "width": 19,
       "height": 18,
       "ascent": -4
     },
     "screen.well@r1": {
       "font": "resona:screen_r1",
-      "char": "\ue0be",
+      "char": "\ue0c8",
       "width": 19,
       "height": 18,
       "ascent": -22
     },
     "screen.well@r2": {
       "font": "resona:screen_r2",
-      "char": "\ue0be",
+      "char": "\ue0c8",
       "width": 19,
       "height": 18,
       "ascent": -40
     },
     "screen.well@r3": {
       "font": "resona:screen_r3",
-      "char": "\ue0be",
+      "char": "\ue0c8",
       "width": 19,
       "height": 18,
       "ascent": -58
     },
     "screen.well@r4": {
       "font": "resona:screen_r4",
-      "char": "\ue0be",
+      "char": "\ue0c8",
       "width": 19,
       "height": 18,
       "ascent": -76
     },
     "screen.well@r5": {
       "font": "resona:screen_r5",
-      "char": "\ue0be",
+      "char": "\ue0c8",
       "width": 19,
       "height": 18,
       "ascent": -94
     },
     "screen.wing": {
       "font": "resona:screen",
-      "char": "\ue0bf",
+      "char": "\ue0c9",
       "width": 53,
       "height": 105,
       "ascent": -6

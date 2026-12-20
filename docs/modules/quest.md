@@ -361,12 +361,15 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 | 녹슨 숲 서브 | `02_rustwood_side.yml` | 6 |
 | 3장 유리 사구 | `03_dunes_main.yml` | 메인 6 (`ch3_01_stamp` → `ch3_06_isera`) |
 | 사구 서브 | `03_dunes_side.yml` | 7 |
+| 4장 침묵의 설원 | `04_tundra_main.yml` | 메인 7 (`ch4_01_snow_in_glass` → `ch4_07_name_on_ice`) |
+| 5장 잿빛 늪 | `05_mire_main.yml` | 메인 7 (`ch5_01_ember_ferry` → `ch5_07_thirty_eighth`) |
 | 설원 / 늪 / 심연 / 종탑 서브 | `04`~`07_*_side.yml` | 4 / 4 / 3 / 3 |
 | 의뢰 | `content/bounties/01`~`07` | 지역마다 일일 6 + 주간 5 = 77 |
-| 신규 NPC | `quest_npcs.yml` | `brita`, `selma` |
+| 신규 NPC | `quest_npcs.yml`, `quest_npcs_ch4_5.yml` | `brita`, `selma`, `elsa_supply`(4장), `tun_herbs`(5장) |
 
 장 넘김: `ch1_01_letter` 는 선행 퀘스트 없이 미라가 준다(튜토리얼 QUEST 단계가 이 수락을 안내한다). 안내 퀘스트 `tut_first_day` 는 튜토리얼 GUIDE·TRAINING 단계와 겹치는 병행 퀘스트로, 메인 퀘스트의 선행 조건이 아니다. 각 장 마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 준다. 이 연결은 `FirstMainQuestFlowTest` 가 고정한다.
-스토리 선택지 플래그: `quest.ch1.stones`, `quest.ch2.crew_told`, `quest.ch3.selma`, `quest.ch3.tali_alone|tali_paid|tali_promise`.
+스토리 선택지 플래그: `quest.ch1.stones`, `quest.ch2.crew_told`, `quest.ch3.selma`, `quest.ch3.tali_alone|tali_paid|tali_promise`,
+`quest.ch4.choir`, `quest.ch4.orvin_named`, `quest.ch5.salve`, `quest.ch5.ledger` (값과 뜻: [`quest_chapters.md`](quest_chapters.md)).
 
 ## 12. 테스트 (`src/test/java/gg/resona/quest`)
 - `ObjectiveMatcherTest`: 종류별 목표 매칭(키, 등급·지역 필터, 장면, 강화·레벨 기준값, 줍기 출처).
@@ -384,4 +387,6 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 - 파티 공유는 social 모듈이 `PartyHook` 을 등록해야 동작한다.
 - 신규 아이콘·초상·스킨이 없으면 바닐라 아이템, 기본 초상, 기본 스킨으로 보인다(§10).
 - 수색형 처치 목표(`chance`)는 운에 따라 처치 수가 달라진다. 최소 보장은 없다.
-- 번들 퀘스트는 아직 craft/gather 목표를 쓰지 않는다(profession 콘텐츠가 확정되면 추가).
+- craft/gather 목표는 전문 기술 레벨이 필요해서 메인 퀘스트에서는 갈림길 한쪽에만 쓴다(`ch5_03_ear_salve`: 직접 채집·연금 ↔ 사냥).
+  검증기의 레시피 조회는 content 레지스트리를 직접 본다(검증이 profession 모듈이 레시피 표를 만들기 전에 돌기 때문).
+- 처치 목표는 스폰 그룹이 지역 단위라 특정 장소에서만 잡히지 않는다. 일지 문구는 장소를 단정하지 않는다.
