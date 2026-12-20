@@ -72,11 +72,11 @@ class PacingTest {
     }
 
     @Test
-    void normalPlayerReachesTheCapInAbout200Hours() {
+    void normalPlayerReachesTheCapInAbout115Hours() {
         double[] h = Pacing.hoursAtLevel(normal());
         String report = table(h);
         System.out.print("normal\n" + report);
-        assertTrue(h[100] >= 180 && h[100] <= 220, "1-100 " + h[100] + " h\n" + report);
+        assertTrue(h[100] >= 105 && h[100] <= 125, "1-100 " + h[100] + " h\n" + report);
         assertTrue(h[10] >= 1.0 && h[10] <= 2.0, "1-10 must stay quick: " + h[10] + " h\n" + report);
         double prev = 0;
         for (int[] b : BANDS) {
@@ -96,7 +96,7 @@ class PacingTest {
         double pure = Pacing.hoursAtLevel(new Pacing.Leveling(Pacing.FOCUSED_MOBS_PER_MINUTE, 0, Pacing.SESSION_MINUTES,
                 Balance.MAX_LEVEL, l -> 0, 1))[100];
         System.out.printf("focused %.1f h, pure hunting %.1f h, normal %.1f h%n", focused, pure, normal);
-        assertTrue(focused < normal && focused > 100, "focused " + focused);
+        assertTrue(focused < normal && focused > 50, "focused " + focused);
         assertTrue(pure > focused && pure < normal * 1.2, "pure hunting skips quests and bounties: " + pure);
     }
 

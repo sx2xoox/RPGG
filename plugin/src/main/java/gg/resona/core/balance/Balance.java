@@ -15,14 +15,14 @@ public final class Balance {
     // ---------------------------------------------------------------- experience
 
     /**
-     * XP required to go from {@code level} to {@code level + 1}: {@code 100·L^2.3 + 450·L}. Paced for ≈200 h from 1
+     * XP required to go from {@code level} to {@code level + 1}: {@code 50·L^2.3 + 225·L}. Paced for ≈115 h from 1
      * to 100 for a normal player (quests, bounties, events and hunting mixed) and ≈1.5 h to level 10; see
      * {@link Pacing} and docs/BALANCE.md. At the cap there is no next level: share-based rewards (quests, bounties)
      * keep the level-99 basis so they stay worth the same after 100 instead of collapsing to a resonance level.
      */
     public static long xpToNext(int level) {
         int l = Math.clamp(level, 1, MAX_LEVEL - 1);
-        return (long) Math.floor(100 * Math.pow(l, 2.3) + 450 * l);
+        return (long) Math.floor(50 * Math.pow(l, 2.3) + 225 * l);
     }
 
     /**
