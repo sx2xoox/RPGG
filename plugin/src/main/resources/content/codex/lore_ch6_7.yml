@@ -1,0 +1,273 @@
+# RESONA 도감 이야기: 메인 퀘스트 6장(공허 심연)·7장(무너진 종탑) 사건, 우두머리 전승, 선택 기록 (type: lore).
+# 형식: docs/modules/progression.md (Codex). 이야기는 한 사람이 아는 만큼만 말한다. 틀린 말이 섞여 있어도 고치지 않는다.
+# 선택 기록은 값마다 한 편이고 unlocks 의 eq 는 그 값과 정확히 같을 때만 연다 (lore_choices.yml 과 같은 규칙).
+
+# ── 6장 사건 ──────────────────────────────────────────
+lore_ch6_last_page:
+  type: lore
+  title: 풀 이름이 없는 장
+  category: people
+  source: 잿빛 늪 약초꾼 보리
+  portrait: bori
+  order: 300
+  text:
+    - "헤사 장부는 앞에서부터 끝까지 다 풀 얘기여. 재고사리 몇 줌, 늪쑥 몇 단. 글씨가 어찌나 반듯한지 내가 쓴 건 옆에 놓기가 부끄럽더랑께."
+    - "근디 마지막 장만 글씨가 달라. 뾰족하고 꾹꾹 눌러썼어. 늪의 값은 다 받았다, 다음은 심연 광산촌에서 이름으로 받는다. 헤사가 쓴 게 아니여. 헤사한테 받아 간 놈이 쓴 거지."
+    - "툰 영감이 그 장을 찢는디 손이 하나도 안 떨리더라. 장사꾼은 다르구나 했어. 나중에 들으니 그날 밤 술을 한 병 다 비웠대."
+  unlocks:
+    - {quest: ch6_01_last_page}
+lore_ch6_borrowed_tags:
+  type: lore
+  title: 몰리 명찰 두 개
+  category: rumors
+  source: 늙은 광부 그렌
+  portrait: gren
+  order: 301
+  text:
+    - "명찰은 놋쇠야. 안 녹아. 그래서 사제 놈들이 아까워하는 거야. 떼서 닦아서 아무 목에나 걸어."
+    - "몰리 명찰은 귀퉁이가 찌그러졌어. 내가 곡괭이로 찍었거든. 실수로. 그 찌그러진 게 두 개 나왔어. 하나는 진짜고 하나는 누가 똑같이 찍은 거야. 그건 더 기분 나빠."
+    - "측량대 표도 나왔어. 사구 사람 거. 걔는 바닥 소리 들으러 온 것도 아닐 텐데. 그냥 길 잃은 거겠지. 길 잃은 사람 이름도 받아 가나 봐."
+  unlocks:
+    - {quest: ch6_03_tags}
+lore_ch6_name_stair:
+  type: lore
+  title: 받는 자리
+  category: factions
+  source: 교단 이탈자 에델
+  portrait: edel
+  order: 302
+  text:
+    - "받는 자리는 계단에서 유일하게 마른 턱이에요. 거기만 물이 안 떨어져요. 쪽지가 젖으면 안 되니까요. 사제들은 그걸 기적이라고 해요. 저는 지붕을 덧댄 걸 봤어요."
+    - "이름을 바칠 땐 크게 말해야 해요. 마지막으로 내는 큰 소리니까. 받아 적는 사람은 대답하지 않아요. 고개만 끄덕여요. 저도 삼 년 동안 고개만 끄덕였어요."
+    - "가끔 이름을 말하다 멈추는 사람이 있어요. 성까지만 말하고. 그런 사람은 다음 날 다시 와요. 안 오는 사람은 한 명도 없었어요. 그게 제일 무서웠어요."
+  unlocks:
+    - {quest: ch6_04_stair}
+lore_amur:
+  type: lore
+  title: 바닥이 움직이면
+  category: people
+  source: 심연 탐사대장 마그다의 측량 일지
+  portrait: magda
+  order: 303
+  text:
+    - "종추 둘레 바닥 높이, 쪽지가 내려간 날 밤 평균 한 자 두 치 오름. 다음 날 아침 제자리. 일곱 번 측정, 일곱 번 같음. 지진 아님."
+    - "그렌 노인 말로는 바닥이 숨을 쉰다고 함. 탐사대 기록에는 '주기적 융기'로 적음. 본점이 숨이라는 단어를 싫어함."
+    - "추가. 쓰러뜨린 뒤 등껍질을 쟀음. 길이 마흔여섯 걸음. 등에 박힌 쪽지 끈이 셀 수 없이 많음. 먹은 게 아니라 붙이고 다닌 것 같음. 본점에는 보고하지 않음."
+  unlocks:
+    - {quest: ch6_07_amur}
+
+# ── 7장 사건 ──────────────────────────────────────────
+lore_ch7_bert:
+  type: lore
+  title: 군종 사제 베르트
+  category: people
+  source: 종지기 기사 세엘
+  portrait: seel
+  order: 304
+  text:
+    - "베르트 신부님은 고해를 들을 때 눈을 감지 않았다. 감으면 졸린다고 했다. 대신 고해하는 사람 어깨 너머를 봤다. 그래서 다들 편하게 말했다."
+    - "벨카르를 따라 첨탑으로 간 기사들이 열넷이었다. 신부님은 그 사람들도 고해할 데가 필요하다고 했다. 나는 그 말을 변절이라고 적었다. 그 사람 이름 위에 줄을 그었다."
+    - "줄을 긋고 나서 그 이름이 생각나지 않았다. 일 년쯤. 이상하다고 생각하지 않았다. 지운 사람 이름은 원래 잊는 거라고 생각했다. 그게 교단 방식이라는 건 나중에 알았다."
+  unlocks:
+    - {quest: ch7_04_erased}
+lore_serban:
+  type: lore
+  title: 대주교 손님
+  category: people
+  source: 파편 밀수꾼 루포
+  portrait: lupo
+  order: 305
+  text:
+    - "대주교한테 물건 판 적 있어. 딱 한 번. 파편 세 조각. 값은 안 깎더라. 그게 제일 무서웠어. 장사꾼은 안 깎는 손님을 제일 무서워해."
+    - "말은 거의 안 했어. 손짓만. 근데 거래 끝나고 나가는데 나한테 그러더라. '자네 목소리 좋군.' 침묵교단 대주교가. 나는 그날 집에 가서 노래를 불렀어. 혼자. 왜 그랬는지 몰라."
+    - "기사단 군종 사제였다는 소문? 맞을 거야. 파편 받을 때 손이 성호를 그으려다 멈췄거든. 버릇은 이름보다 오래가."
+  unlocks:
+    - {quest: ch7_06_serban}
+lore_velkar_voice:
+  type: lore
+  title: 못 하신다
+  category: rumors
+  source: 종지기 기사단 기록, 세엘이 받아 적은 세르반의 마지막 말
+  portrait: seel
+  order: 306
+  text:
+    - "'왕께서는 말씀하지 않으신다. 못 하신다. 파편이 목에 있다. 파편이 노래하는데 어떻게 말을 하나.'"
+    - "'너도 들리지. 파편 소리. 왕께서도 너처럼 들으셨다. 너보다 오래. 이백 년을. 쉬지 않고.'"
+    - "'조용한 세상은 왕께서 우리에게 주시는 게 아니다. 왕께서 원하시는 거다. 그거 하나다.' 이 뒤로는 아무 말도 없었다. 기록 끝."
+  unlocks:
+    - {quest: ch7_06_serban}
+lore_velkar_king:
+  type: lore
+  title: 맨손으로 주운 사람
+  category: history
+  source: 종지기 병참관 하겐
+  portrait: hagen
+  order: 307
+  text:
+    - "우리 할머니가 해 준 얘기일세. 침묵의 날 다음 날, 무너진 종탑에 웬 사내가 올라왔다지. 파편이 쏟아진 바닥을 맨발로 걸어서. 마지막 조각을 맨손으로 주워 삼켰다네."
+    - "기사단 기록에는 도둑이라고 적혀 있네. 할머니는 그 사내가 울고 있었다고 했지. 시끄러워서 우는 사람 얼굴이었다고. 둘 중 누가 맞는지는 모르겠네. 기록은 할머니보다 늦게 쓰였어."
+    - "교단 놈들은 기도할 때 손을 목에 대지. 왕이 삼킨 걸 흉내 내는 거라더군. 나는 그게 목이 아픈 사람 같아 보이네. 늙으면 목이 자주 아프거든."
+  unlocks:
+    - {quest: ch7_07_frame}
+
+# ── 6장 선택: 등불 연료 (quest.ch6.lamps) ──────────────────────
+lore_choice_lamps_mushroom:
+  type: lore
+  title: 갓만 딴다
+  category: people
+  source: 심연 길잡이 니코
+  portrait: niko
+  order: 310
+  text:
+    - "등불버섯은 밑동만 남기면 열흘이면 다시 나. 뽑아 버리면 그 자리엔 안 나. 형이 그랬어. 다음 사람 몫이라고."
+    - "근데 다음 사람이 오긴 하냐고 물었더니 형이 웃었어. 우리가 다음 사람이래. 우리 앞 사람이 남겨 둔 걸 지금 따는 거래. 그 말이 맞는지는 몰라. 버섯은 늘 있었어."
+  unlocks:
+    - {flag: quest.ch6.lamps, eq: 1}
+lore_choice_lamps_tendril:
+  type: lore
+  title: 파랗게 타는 냄새
+  category: rumors
+  source: 매달린 마을 판잣집 문에 붙은 쪽지
+  order: 311
+  text:
+    - "촉수 등불 켜는 집은 창문 닫을 것. 냄새가 옆집으로 넘어옴. 특히 니코네."
+    - "추신. 냄새는 고약하지만 빛이 오래 가는 건 인정함. 우리 집도 하나 얻었음. 니코한테는 말하지 말 것."
+  unlocks:
+    - {flag: quest.ch6.lamps, eq: 2}
+
+# ── 6장 선택: 세 사람의 쪽지 (quest.ch6.names) ──────────────────────
+lore_choice_names_called:
+  type: lore
+  title: 숨 세 번
+  category: people
+  source: 심연 길잡이 니코
+  portrait: niko
+  order: 312
+  text:
+    - "형 이름을 불렀을 때 형이 바로 대답을 안 했어. 숨 세 번. 그다음에 '어.' 그게 형이야. 바로 대답했으면 나는 가짜인 줄 알았을 거야."
+    - "하스 아저씨는 자기 이름 듣자마자 그렌 할아범 욕부터 했어. 몰리 아줌마는 울었고. 바닥이 그때 들썩였어. 다 같이 들었어. 상관없었어."
+  unlocks:
+    - {flag: quest.ch6.names, eq: 1}
+lore_choice_names_sealed:
+  type: lore
+  title: 지도에 없는 자리
+  category: places
+  source: 심연 탐사대장 마그다
+  portrait: magda
+  order: 313
+  text:
+    - "납 상자는 종추 아래 바위틈에 있소. 깊이는 팔 척. 자리는 내 머릿속에만 있소. 지도에는 안 적었소. 적으면 누가 파러 갈 거요. 아마 니코가."
+    - "셋은 위에서 일하오. 줄도 잘 매고 밥도 잘 먹소. 이름을 물으면 웃기만 하오. 나는 그걸 보고서에 쓰지 않았소. 쓸 칸이 없어서."
+  unlocks:
+    - {flag: quest.ch6.names, eq: 2}
+lore_choice_names_kit:
+  type: lore
+  title: 하나는 멈춘 셈
+  category: people
+  source: 늙은 광부 그렌
+  portrait: gren
+  order: 314
+  text:
+    - "키트는 왔어. 늦게. 하스랑 몰리는 내 옆에 앉아 있어. 대답은 안 해. 근데 내가 돌 던지면 둘 다 고개를 돌려. 소리 나는 쪽으로. 소리도 안 나는데."
+    - "셈이 세 개였어. 이제 두 개야. 하나 줄었으니 손이 좀 덜 바빠. 남는 손으로 몰리 어깨를 두드려. 몰리는 그거 싫어했는데. 지금은 가만히 있어. 그게 더 싫어."
+  unlocks:
+    - {flag: quest.ch6.names, eq: 3}
+
+# ── 7장 선택: 종 청동 (quest.ch7.metal) ──────────────────────
+lore_choice_metal_ingot:
+  type: lore
+  title: 거품 자국 셋
+  category: people
+  source: 종지기 병참관 하겐
+  portrait: hagen
+  order: 315
+  text:
+    - "자네 주괴는 거품 자국이 셋이었지. 하나는 불이 약해서, 하나는 망치가 세서, 나머지 하나는 모르겠네. 그런 거품은 꼭 하나씩 생겨. 육십 년 동안 이유를 못 찾았네."
+    - "고리 몸통 안쪽에 자네 주괴가 들어갔네. 거품 자국 셋도 같이. 종을 칠 때마다 그 자리가 조금 다르게 울릴 걸세. 나만 알겠지만."
+  unlocks:
+    - {flag: quest.ch7.metal, eq: 1}
+lore_choice_metal_shards:
+  type: lore
+  title: 사흘 낮
+  category: people
+  source: 종지기 병참관 하겐
+  portrait: hagen
+  order: 316
+  text:
+    - "파편 여섯 조각을 녹였네. 하나는 안 녹더군. 사흘을 달궈도. 결국 망치로 쪼개서 넣었지. 쪼갠 자리에 누가 손톱으로 그은 줄이 있었네. 날짜 같기도 하고 아닌 것 같기도 하고."
+    - "세엘한테 보여 줬더니 한참 보다가 기록하라고 하더군. 그래서 기록했네. 내 글씨라 아무도 못 읽겠지만."
+  unlocks:
+    - {flag: quest.ch7.metal, eq: 2}
+
+# ── 7장 선택: 기록에 남긴 이름 (quest.ch7.serban) ──────────────────────
+lore_choice_serban_both:
+  type: lore
+  title: 두 줄
+  category: factions
+  source: 종지기 기사단 기록 마지막 장
+  order: 317
+  text:
+    - "군종 사제 베르트. 고해를 들음. 첨탑으로 간 기사 열넷을 따라감."
+    - "대주교 세르반. 같은 사람. 대성당에서 쓰러짐. 마지막 말은 별지에 적음. 이 두 줄 사이에 줄을 긋지 말 것. 세엘."
+  unlocks:
+    - {flag: quest.ch7.serban, eq: 1}
+lore_choice_serban_chosen:
+  type: lore
+  title: 고른 이름
+  category: people
+  source: 결투장 교관 카야
+  portrait: kaya
+  order: 318
+  text:
+    - "대주교로 남겼다며. 나는 반대 안 해. 사람은 자기가 고른 이름으로 죽을 수도 있어. 기사단은 그걸 잘 몰라. 다들 서약할 때 받은 이름으로 죽으니까."
+    - "세엘 수첩엔 베르트라고 있대. 그 수첩 내가 몰래 봤어. 베르트 옆에 작게 '국'이라고 적혀 있더라. 무슨 뜻인지는 안 물었어."
+  unlocks:
+    - {flag: quest.ch7.serban, eq: 2}
+lore_choice_serban_blank:
+  type: lore
+  title: 빈 줄도 기록
+  category: factions
+  source: 종지기 기사단 기록 마지막 장
+  order: 319
+  text:
+    - "(한 줄 비어 있음. 줄 가운데 국물 자국. 그 둘레에 연필로 그린 동그라미.)"
+    - "아래 여백에 작은 글씨. '이 줄에 아무것도 쓰지 말 것. 동그라미는 하겐이 그렸음. 하겐도 이유를 모름. 세엘.'"
+  unlocks:
+    - {flag: quest.ch7.serban, eq: 3}
+
+# ── 7장 선택: 마흔두 번째 (quest.ch7.toll) ──────────────────────
+lore_choice_toll_seel:
+  type: lore
+  title: 떨리는 손으로 친 종
+  category: people
+  source: 결투장 교관 카야
+  portrait: kaya
+  order: 320
+  text:
+    - "세엘이 친다고 했대. 결투장에서 연습하더라. 종 대신 방패를 쳐. 손이 떨리니까 소리가 두 번씩 나. 쾅, 쾅. 본인은 한 번 친 거래."
+    - "하겐 영감이 그러는데 마흔한 번째 종도 두 번 울렸을지 모른대. 그래서 무덤 그분이 한 번 더 친 걸로 기록됐을 수도 있대. 영감 말은 반만 믿어."
+  unlocks:
+    - {flag: quest.ch7.toll, eq: 1}
+lore_choice_toll_self:
+  type: lore
+  title: 외부인 이름
+  category: factions
+  source: 종지기 기사단 기록 별지
+  order: 321
+  text:
+    - "마흔두 번째 종을 칠 사람: 공명자. 기사단 서약 없음. 이에 대한 규율 조항 없음. 조항이 없으므로 금지도 없음."
+    - "단장 대행 세엘 확인. 병참관 하겐 확인. 교관 카야는 확인란에 이름 대신 칼자국을 남김. 확인으로 간주함."
+  unlocks:
+    - {flag: quest.ch7.toll, eq: 2}
+lore_choice_toll_wind:
+  type: lore
+  title: 바람이 칠 차례
+  category: factions
+  source: 들꽃 순례자 오나
+  portrait: ona
+  order: 322
+  text:
+    - "종을 걸어만 두고 아무도 안 친다고 들었어요. 바람이 치게. 순례단 애들이 그 얘기를 듣고 밤새 노래를 지었어요. 가사는 엉망이에요. 바람이 셀수록 좋은 날이래요."
+    - "나는 그냥 생각했어요. 사람이 치면 사람 소리가 나고, 바람이 치면 바람 소리가 나겠지. 이백 년 동안 사람 소리는 충분히 들었잖아요."
+  unlocks:
+    - {flag: quest.ch7.toll, eq: 3}

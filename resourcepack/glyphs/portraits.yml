@@ -46,6 +46,11 @@ glyphs:
   screen.portrait.gren.worry: {gen: portrait/gren/worry}
   screen.portrait.gren.angry: {gen: portrait/gren/angry}
   screen.portrait.gren.surprise: {gen: portrait/gren/surprise}
+  screen.portrait.hagen: {gen: portrait/hagen}
+  screen.portrait.hagen.smile: {gen: portrait/hagen/smile}
+  screen.portrait.hagen.worry: {gen: portrait/hagen/worry}
+  screen.portrait.hagen.angry: {gen: portrait/hagen/angry}
+  screen.portrait.hagen.surprise: {gen: portrait/hagen/surprise}
   screen.portrait.haneui: {gen: portrait/haneui}
   screen.portrait.ibra: {gen: portrait/ibra}
   screen.portrait.ibra.smile: {gen: portrait/ibra/smile}
@@ -63,12 +68,22 @@ glyphs:
   screen.portrait.ivan.angry: {gen: portrait/ivan/angry}
   screen.portrait.ivan.surprise: {gen: portrait/ivan/surprise}
   screen.portrait.kasim: {gen: portrait/kasim}
+  screen.portrait.kaya: {gen: portrait/kaya}
+  screen.portrait.kaya.smile: {gen: portrait/kaya/smile}
+  screen.portrait.kaya.worry: {gen: portrait/kaya/worry}
+  screen.portrait.kaya.angry: {gen: portrait/kaya/angry}
+  screen.portrait.kaya.surprise: {gen: portrait/kaya/surprise}
   screen.portrait.lu: {gen: portrait/lu}
   screen.portrait.lupo: {gen: portrait/lupo}
   screen.portrait.lupo.smile: {gen: portrait/lupo/smile}
   screen.portrait.lupo.worry: {gen: portrait/lupo/worry}
   screen.portrait.lupo.angry: {gen: portrait/lupo/angry}
   screen.portrait.lupo.surprise: {gen: portrait/lupo/surprise}
+  screen.portrait.magda: {gen: portrait/magda}
+  screen.portrait.magda.smile: {gen: portrait/magda/smile}
+  screen.portrait.magda.worry: {gen: portrait/magda/worry}
+  screen.portrait.magda.angry: {gen: portrait/magda/angry}
+  screen.portrait.magda.surprise: {gen: portrait/magda/surprise}
   screen.portrait.masa: {gen: portrait/masa}
   screen.portrait.mira: {gen: portrait/mira}
   screen.portrait.mira.smile: {gen: portrait/mira/smile}
@@ -80,6 +95,11 @@ glyphs:
   screen.portrait.mor.worry: {gen: portrait/mor/worry}
   screen.portrait.mor.angry: {gen: portrait/mor/angry}
   screen.portrait.mor.surprise: {gen: portrait/mor/surprise}
+  screen.portrait.niko: {gen: portrait/niko}
+  screen.portrait.niko.smile: {gen: portrait/niko/smile}
+  screen.portrait.niko.worry: {gen: portrait/niko/worry}
+  screen.portrait.niko.angry: {gen: portrait/niko/angry}
+  screen.portrait.niko.surprise: {gen: portrait/niko/surprise}
   screen.portrait.norman: {gen: portrait/norman}
   screen.portrait.norman.smile: {gen: portrait/norman/smile}
   screen.portrait.norman.worry: {gen: portrait/norman/worry}

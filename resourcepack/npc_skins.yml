@@ -186,6 +186,18 @@ skins:
     region: hollow_deep
     kind: villager
     src: entity/npc/edel.png
+  magda:
+    model: slim
+    region: hollow_deep
+    kind: villager
+    src: entity/npc/magda.png
+    hat: npc/work_goggles
+  niko:
+    model: wide
+    region: hollow_deep
+    kind: villager
+    src: entity/npc/niko.png
+    hat: npc/miner_helmet
   seel:
     model: slim
     region: fallen_belfry
@@ -197,6 +209,16 @@ skins:
     kind: villager
     src: entity/npc/lupo.png
     hat: npc/peaked_hood
+  hagen:
+    model: wide
+    region: fallen_belfry
+    kind: villager
+    src: entity/npc/hagen.png
+  kaya:
+    model: slim
+    region: fallen_belfry
+    kind: villager
+    src: entity/npc/kaya.png
   training_dummy:
     model: wide
     region: training

@@ -937,6 +937,46 @@ def edel(sk):
     W.belt(sk, "ash", row=9, tone=1)
 
 
+@npc("magda", "slim", "hollow_deep", "villager", hat="npc/work_goggles")
+def magda(sk):
+    """50s expedition chief under contract to the Glass Company: dark hair gone grey at the temples in a tight updo
+    (survey goggles pushed up on the head model), weathered face, an ochre canvas field coat to the hip with a
+    leather map case on a cross strap, slate trousers, knee-high boots, a bronze compass buckle."""
+    W.body(sk, "skin_b")
+    W.face(sk, iris="grey", eyes="narrow", brows="flat", mouth="line", age=2, hair="hair_dark", lashes=True, nose="long")
+    W.ears(sk)
+    W.hair(sk, "updo", "hair_grey", base=1, hat=False)
+    W.trousers(sk, "dye_slate", 1)
+    W.boots(sk, "leather", height=6, tone=1, cuff=("leather", 2))
+    W.shirt(sk, "dye_linen", 2, sleeve="long", neck="round")
+    hip_coat(sk, "dye_ochre", 1, piece="coat", sleeves_to=9, cuff=("dye_ochre", 0))
+    W.collar(sk, "dye_ochre", 2, style="stand")
+    W.satchel(sk, ("leather", 2), shoulder="right", side="left", row=8, flap=("leather", 3))
+    W.belt(sk, "leather", row=9, tone=1, buckle=("bronze", 3))
+    W.pouch(sk, "leather", 2, side="right", row=10, w=2, h=2)
+    W.soot(sk, [("rleg", "front", [(1, 8), (2, 9)]), ("lleg", "front", [(2, 7)])])
+
+
+@npc("niko", "wide", "hollow_deep", "villager", hat="npc/miner_helmet")
+def niko(sk):
+    """20s rope-runner of the hanging village, Kit's younger brother: messy brown hair under the miner's cap, a young
+    unlined face with a soot smudge, slate shirt with rolled sleeves, a leather climbing harness (braces + a belt with
+    rings), a rope coil over the left shoulder, padded knees and leather gloves."""
+    W.body(sk, "skin_c")
+    W.face(sk, iris="brown", eyes="open", brows="flat", mouth="smirk", hair="hair_brown", nose="button", look=1)
+    W.ears(sk)
+    W.hair(sk, "messy", "hair_brown", hat=False)
+    W.trousers(sk, "dye_slate", 2)
+    W.boots(sk, "leather", height=4, tone=0)
+    W.shirt(sk, "dye_slate", 1, sleeve="rolled", neck="v")
+    W.suspenders(sk, "leather", 2, x=(1, 6))
+    W.sash(sk, "dye_ochre", 2, shoulder="left", piece="rope", w=2)
+    W.belt(sk, "leather", row=9, h=1, tone=1, buckle=("steel", 3))
+    W.knee_pads(sk, "leather", 1, rows=(5, 7))
+    W.gloves(sk, "leather", 2, rows=2)
+    W.soot(sk, [("head", "front", [(6, 6)]), ("body", "front", [(2, 5), (5, 10)]), ("lleg", "front", [(1, 2)])])
+
+
 # ============================================================================================== Fallen Belfry
 # bronze, gold, ink; bell knights in RESONA armour; smugglers in low hoods.
 
@@ -985,6 +1025,46 @@ def lupo(sk):
                    "SLDLDSLS",
                    "DSSDDSSD",
                    "DDDDDDDD"], face_keys("skin_b", "hair_auburn", iris=("hair_brown", 1)))
+
+
+@npc("hagen", "wide", "fallen_belfry", "villager")
+def hagen(sk):
+    """70s quartermaster of the bell knights: receding white hair, a white walrus moustache, ruddy weathered face, a
+    faded crimson knight's gambeson under a leather work vest, a bandaged right knee, bronze-buckled belt with a ration
+    tally cord, worn boots."""
+    W.body(sk, "skin_a")
+    W.face(sk, iris="blue", eyes="narrow", brows="heavy", mouth="none", age=3, hair="hair_grey", nose="broad")
+    W.ears(sk)
+    W.hair(sk, "receding", "hair_grey", base=2, hat=False)
+    W.beard(sk, "walrus", "hair_grey", base=3)
+    W.trousers(sk, "ink", 4)
+    W.boots(sk, "leather", height=4, tone=1)
+    W.shirt(sk, "cloth", 1, sleeve="long", neck="round")
+    W.gambeson(sk, "cloth", 2, skirt=1)
+    W.vest(sk, "leather", 1, to_row=10, opening=(3, 4))
+    W.belt(sk, "leather", row=9, tone=0, buckle=("bronze", 3))
+    W.knot_cord(sk, side="left", ramp=("dye_linen", 2), length=4, row=10)
+    W.bandage(sk, "r", rows=(5, 7))
+
+
+@npc("kaya", "slim", "fallen_belfry", "villager")
+def kaya(sk):
+    """30s duelling instructor of the bell knights: black hair tied back short, a pale scar through the left brow, a
+    deep indigo gambeson with bronze shoulder pieces, leather bracers on both forearms, a bronze belt, tall boots."""
+    W.body(sk, "skin_d")
+    W.face(sk, iris="dark", eyes="narrow", brows="flat", mouth="line", age=1, hair="hair_dark", lashes=True, brow_lift=True,
+           scar=[(5, 2), (5, 3)])
+    W.ears(sk)
+    W.hair(sk, "tied", "hair_dark")
+    W.trousers(sk, "ink", 3)
+    W.boots(sk, "leather", height=6, tone=0, cuff=("bronze", 2))
+    W.shirt(sk, "dye_indigo", 1, sleeve="long", neck="round")
+    W.gambeson(sk, "dye_indigo", 2, skirt=1)
+    W.pauldron(sk, "r", "bronze", 2, trim=("gold", 3))
+    W.pauldron(sk, "l", "bronze", 2, trim=("gold", 3))
+    W.bracer(sk, "r", "leather", 1, rows=(7, 9))
+    W.bracer(sk, "l", "leather", 1, rows=(7, 9))
+    W.belt(sk, "bronze", row=9, h=1, tone=2, buckle=("gold", 4))
 
 
 # ============================================================================================== props

@@ -1,0 +1,576 @@
+# RESONA - 메인 퀘스트 7장: 무너진 종탑 (Lv.85–100). 대주교의 본명 → 세르반 → 빈 종틀 → 적막왕 벨카르.
+# 의뢰인: 에델(공허 심연) → 세엘(종지기 기사) · 하겐(병참관) · 루포(파편 밀수꾼) · 카야(결투장 교관).
+# 선택 플래그: quest.ch7.metal (1 주괴 제작 / 2 파편 수집), quest.ch7.serban (1 베르트 / 2 세르반 / 3 빈 줄),
+#              quest.ch7.toll (1 세엘이 친다 / 2 내가 친다 / 3 치지 않고 바람에 맡긴다).
+# 마지막 퀘스트 ch7_08_velkar 는 보고 NPC 없이(turn_in: none) 벨카르를 쓰러뜨리는 순간 끝나고
+# quest.ch7.velkar_down = 1, quest.ch7.done = 1 을 세운다. 엔딩은 이 플래그와 위 선택 플래그를 읽는다.
+
+ch7_01_chain:
+  type: main
+  chapter: 7
+  order: 1
+  title: 사슬 곁 계단
+  summary: 대주교의 본명을 들고 하늘섬으로 오른다. 세엘이 기사단 기록을 갖고 있다.
+  description:
+    - 종추 옆 사슬 곁 계단은 첫 하늘섬 밑까지 이어진다. 거기서 섬 다리를 몇 번 건너면 기사단 선착장이다.
+    - 에델은 대주교의 본명을 종이에 적어 건넸다. 자기 입으로는 아직 못 읽겠다고 했다.
+  giver: edel
+  turn_in: seel
+  level: 85
+  zone: fallen_belfry
+  requires:
+    quests: [ch6_07_amur]
+  offer:
+    lines:
+      - "베르트. 적어 뒀어요. 이건 제가 쓴 종이라 교단 쪽지가 아니에요. 그냥 종이예요. 그래도 소리 내서 읽진 못하겠어요."
+      - "종추 옆에 계단탑이 있어요. 위로 끝없이 돌아요. 끝나면 하늘섬 밑이에요. 세엘 씨는 선착장에 있대요. 기사단 기록을 갖고 있고요."
+      - "대주교님을 만나면… 아니에요. 전할 말 없어요. 가요."
+  progress:
+    lines:
+      - "계단탑에는 마흔 칸마다 쉬는 자리가 있어요. 쉬어요. 저는 안 쉬고 올라가다 토했어요."
+  complete:
+    lines:
+      - "종지기 기사단 마지막 상륙대, 세엘입니다. 심연에서 계단탑을 다 올라온 사람은 기록에 따로 적습니다. 일곱 번째입니다."
+      - "종이를 보여 주십시오. …베르트. 군종 사제 베르트. 저는 이 사람한테 고해를 했습니다. 그런데 방금 전까지 이 이름이 생각나지 않았습니다."
+      - "기록하십시오. 저는 지금 손이 떨립니다. 평소보다 더."
+  stages:
+    - id: climb
+      journal: 종추 옆 사슬 곁 계단을 올라 하늘섬을 건너 기사단 선착장의 세엘을 찾는다.
+      objectives:
+        - type: reach
+          zone: last_landing
+          text: 기사단 선착장 도착
+          marker: {waystone: belfry_last_landing}
+  rewards:
+    xp_share: 0.2
+    gold: 820
+    gold_per_level: 18
+    items:
+      - health_potion_belfry:3
+
+ch7_02_rations:
+  type: main
+  chapter: 7
+  order: 2
+  title: 열이틀 치 식량
+  summary: 첨탑의 빈 종틀에 종을 걸려면 새 종고리가 필요하다. 쇠는 병참관 하겐이 맡는다.
+  description:
+    - 세엘은 대성당보다 첨탑이 먼저라고 했다. 벨카르의 첨탑 종틀은 비어 있다. 큰 종은 없으니 선착장 종이라도 걸겠다고.
+    - 종을 걸려면 고리가 있어야 한다. 병참관 하겐은 종 청동부터 구해 오라고 했다. 그 전에 보급로를 끊으려는 광신도들을 쫓아야 한다.
+  giver: seel
+  turn_in: hagen
+  level: 87
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_01_chain]
+  offer:
+    lines:
+      - "대주교에게 가기 전에 할 일이 있습니다. 벨카르의 첨탑 종틀은 비어 있습니다. 거기에 종을 겁니다. 큰 종은 없습니다. 선착장 종이라도 겁니다."
+      - "종을 걸려면 고리가 있어야 합니다. 쇠는 병참관 하겐이 압니다. 하겐은 말이 깁니다. 끝까지 들으십시오. 중간에 끊으면 처음부터 다시 합니다."
+  progress:
+    lines:
+      - "하겐은 병참 천막에 있습니다. 상자 사이에서 무릎을 주무르고 있으면 그 사람입니다."
+  complete:
+    lines:
+      - "좋아, 좋아. 이 정도면 고리 몸통은 나오네. 문제는 고리 입술이야. 종을 무는 부분 말일세. 그건 아무 쇠로나 안 되네."
+      - "옛 종고리 조각이 있어야 해. 종고리 파편 쪽에 루포라는 놈이 얼쩡대지. 그놈 얘기는 길게 하기 싫으니 자네가 가게."
+  stages:
+    - id: hagen
+      journal: 선착장 병참 천막의 하겐에게 종고리 만들 쇠 얘기를 듣는다.
+      objectives:
+        - type: talk
+          npc: hagen
+          text: 병참관 하겐과 이야기
+          marker: {npc: hagen}
+          scene:
+            lines:
+              - "세엘이 보냈나. 종고리? 허, 그 애가 드디어 그 얘기를 꺼내는군. 앉게. 아니, 서 있게. 의자는 내 거야."
+              - "종 청동이 있어야 하네. 방법은 둘일세. 암초에서 덩이를 캐 주괴로 녹여 오든가, 섬마다 굴러다니는 대종 파편을 주워 오든가."
+              - "녹여 오면 좋지. 파편은 내가 녹여야 하니까. 내 손은 하나뿐일세. 다른 하나는 국자를 들고 있거든."
+            choices:
+              - label: 주괴로 녹여 올게.
+                tooltip: "<c:muted>종 청동 주괴 제작 · 대장 기술 72</c:muted>"
+                reply:
+                  - "녹일 줄 아나? 좋아. 불은 세게, 망치는 약하게. 반대로 하면 손목이 나가네. 내 무릎이 그렇게 나갔지. 무릎을 망치로 친 건 아니고, 얘기가 길어."
+                flags: {quest.ch7.metal: 1}
+              - label: 파편째 주워 올게.
+                tooltip: "<c:muted>대종 파편 모으기 · 전리품 또는 거래소</c:muted>"
+                reply:
+                  - "그래, 그래. 녹이는 건 내가 하지. 늙은이한테 일거리를 남겨 주는 것도 효도일세. 자네 효도는 아니지만."
+                flags: {quest.ch7.metal: 2}
+    # 갈림길: 하겐에게 고른 방법에 따라 제작 또는 수집
+    - id: ingots
+      when: {flags: {quest.ch7.metal: 1}}
+      journal: 종 청동 암초에서 캔 덩이를 녹여 종 청동 주괴를 만든다.
+      objectives:
+        - type: craft
+          recipe: smith_bell_metal_ingot
+          count: 3
+          text: 종 청동 주괴 제작
+    - id: shards
+      when: {flags: {quest.ch7.metal: 2}}
+      journal: 하늘섬의 불협체에게서 대종 파편을 모은다. 거래소에서 사도 된다.
+      objectives:
+        - type: collect
+          item: bell_fragment
+          count: 6
+          text: 대종 파편 모으기
+    - id: supply
+      journal: 선착장 보급로를 끊으려는 침묵교단 광신도들을 쫓는다.
+      objectives:
+        - type: kill
+          mob: hush_zealot
+          count: 10
+          text: 보급로 광신도 처치
+  rewards:
+    xp_share: 0.2
+    gold: 860
+    gold_per_level: 19
+    reputation: {bellwardens: 30}
+    items:
+      - mana_potion_belfry:3
+
+ch7_03_crown:
+  type: main
+  chapter: 7
+  order: 3
+  title: 고리 입술
+  summary: 종을 물던 옛 고리의 입술 조각이 있어야 새 고리가 종을 문다. 루포가 그 조각을 봤다.
+  description:
+    - 하겐은 옛 종고리의 입술 조각이 있어야 새 고리가 종을 문다고 했다. 루포는 종고리 파편 아래에서 그 조각을 봤다고 한다. 값은 꺼내 오면 부르겠다고.
+  giver: hagen
+  turn_in: lupo
+  level: 89
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_02_rations]
+  offer:
+    lines:
+      - "루포 그놈은 기사단 물건을 주워다 판다네. 나도 그놈한테 담배를 산 적이 있지. 그건 세엘한테 말하지 말게."
+      - "부서진 오라클석 신전 근처에 그놈이 있네. 신전에 손도 얹어 두게. 앞으로 오갈 일이 많을 거야."
+  progress:
+    lines:
+      - "입술 조각은 안쪽이 반질반질하네. 이백 년 동안 종이랑 비볐으니까. 보면 알아."
+  complete:
+    lines:
+      - "이거야. 안쪽 반질반질한 거 봐. 이백 년 동안 종이랑 비빈 거야. 이런 건 부르는 게 값이지. 근데…"
+      - "근데 이건 종 거는 데 쓰는 거잖아. 종이 걸리면 나 같은 놈은 망해. 파편값이 떨어지거든. …에이, 가져가. 망하기 전에 은퇴하면 되지."
+      - "하나만 알려 줄게. 대성당엔 뒷문이 있어. 교단 놈들한테 파편 넘기던 길이야. 옛날 얘기야. 진짜로. 내가 말한 거 아니다."
+  stages:
+    - id: choir
+      journal: 부서진 오라클석 신전과 공명하고, 신전 근처의 파편 밀수꾼 루포를 찾는다.
+      objectives:
+        - type: interact
+          waystone: belfry_broken_choir
+          text: 오라클석 신전과 공명
+          marker: {waystone: belfry_broken_choir}
+        - type: talk
+          npc: lupo
+          text: 루포에게 입술 조각 묻기
+          marker: {npc: lupo}
+          scene:
+            lines:
+              - "고리 입술? 알지. 봤지. 종고리 파편 아래쪽에 박혀 있어. 식지 않은 조각들이 그 주위를 굴러다녀. 뜨거워서 내가 못 꺼냈어."
+              - "값? 에이, 지금 부르면 너무 싸. 꺼내 오면 불러. 가고일 놈들도 그 근처에 앉아 있어. 돌덩이가 왜 날아다니는지 몰라. 내가 말한 거 아니다."
+    - id: debris
+      journal: 종고리 파편으로 가서 식지 않은 종 조각과 종탑 가고일을 물리치고 고리 입술 조각을 꺼낸다.
+      objectives:
+        - type: reach
+          poi: crown_debris
+          text: 종고리 파편 도착
+          marker: {poi: crown_debris}
+        - type: kill
+          mob: bell_ember
+          count: 8
+          text: 식지 않은 종 조각 처치
+          marker: {poi: crown_debris}
+        - type: kill
+          mob: belfry_gargoyle
+          count: 5
+          text: 종탑 가고일 처치
+  rewards:
+    xp_share: 0.25
+    gold: 900
+    gold_per_level: 20
+    items:
+      - scroll_protection:1
+
+ch7_04_erased:
+  type: main
+  chapter: 7
+  order: 4
+  title: 떠도는 유언
+  summary: 베르트라는 이름 위에 줄이 그어져 있다. 세엘의 글씨다.
+  description:
+    - 세엘은 벨카르를 따라간 변절 기사들을 기록에서 지웠다. 군종 사제 베르트도 그때 같이 지웠다. 지운 이름은 힘이 없다고 세엘은 말했다.
+    - 다시 쓰려면 그 이름을 부르는 다른 목소리가 있어야 한다. 대성당 다리 근처를 맴도는 떠도는 유언들, 죽은 기사들의 마지막 말 중에 그 목소리가 있을 것이다.
+  giver: lupo
+  turn_in: seel
+  level: 91
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_03_crown]
+  offer:
+    lines:
+      - "고리 입술은 하겐 영감한테 바로 가져가. 근데 그 전에 세엘 아가씨 좀 봐 줘. 요새 기록 들여다보면서 한숨을 쉬어. 그 아가씨가 한숨 쉬는 건 처음 봐."
+      - "나한테 들었다고 하지 마. 아가씨가 칼집에 손 얹는 거, 그거 무서워."
+  progress:
+    lines:
+      - "유언들은 다리 근처에서 같은 말만 해. 자꾸 들으면 따라 하게 돼. 나도 한 번 따라 했다가 사흘 동안 말을 더듬었어."
+  complete:
+    lines:
+      - "'베르트 신부님, 먼저 갑니다.' 유언이 그렇게 말했습니까. …그 목소리는 제 동기입니다."
+      - "다시 쓰겠습니다. 군종 사제 베르트. 줄은 지우지 않겠습니다. 줄 옆에 다시 씁니다. 둘 다 사실이니까요."
+  stages:
+    - id: record
+      journal: 선착장의 세엘에게 기록 얘기를 듣는다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘의 기록 보기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "기록을 찾았습니다. 군종 사제 베르트. 이름 위에 줄이 그어져 있습니다. 제 글씨입니다."
+              - "변절자 명단을 지울 때 같이 지웠습니다. 그 사람은 벨카르를 따라 첨탑으로 갔습니다. 거기 간 기사들 고해를 들어 주겠다고요. 그게 변절이었는지 저는 아직 모릅니다. 그때는 안다고 생각했습니다."
+              - "지운 이름은 힘이 없습니다. 다시 쓰려면 그 이름을 부르는 다른 목소리가 있어야 합니다. 규칙입니다. 다리 근처 떠도는 유언들 중에 그 목소리가 있을 겁니다."
+    - id: echoes
+      journal: 대성당 다리 근처를 맴도는 떠도는 유언들을 잠재우며 베르트를 부르는 목소리를 찾는다.
+      objectives:
+        - type: kill
+          mob: hush_echo
+          count: 10
+          text: 떠도는 유언 처치
+        - type: kill
+          mob: hush_echo
+          count: 3
+          chance: 0.35
+          text: 베르트 부르는 유언 듣기
+  rewards:
+    xp_share: 0.25
+    gold: 960
+    gold_per_level: 21
+    reputation: {bellwardens: 40}
+
+ch7_05_executioners:
+  type: main
+  chapter: 7
+  order: 5
+  title: 다리 위의 망나니
+  summary: 대성당 다리를 망나니들이 지킨다. 결투장 교관 카야는 덜 된 사람을 다리에 올려 보내지 않는다.
+  description:
+    - 기사단은 대성당 다리에서 열둘을 잃었다. 세엘은 결투장 교관 카야에게 가 보라고 했다. 카야가 된다고 하면 된 거라고.
+  giver: seel
+  turn_in: kaya
+  level: 94
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_04_erased]
+  offer:
+    lines:
+      - "대성당 다리는 망나니들이 지킵니다. 기사단은 거기서 열둘을 잃었습니다. 열두 번째가 제 부관이었습니다."
+      - "결투장 교관 카야에게 가십시오. 카야가 된다고 하면 됩니다. 카야는 된다는 말을 잘 안 합니다."
+  progress:
+    lines:
+      - "카야는 결투장에 있습니다. 칼 부딪는 소리가 나면 그쪽입니다. 소리가 안 나면 카야가 쉬는 중입니다. 그럴 땐 말 걸지 마십시오."
+  complete:
+    lines:
+      - "살아 왔네. 팔도 두 개고. 칼 뽑아 봐. …됐어. 넣어."
+      - "다리 건너도 돼. 내가 된다고 했다고 세엘한테 말해. 그 사람 놀랄 거야. 표정은 안 바뀌겠지만."
+  stages:
+    - id: kaya
+      journal: 선착장 결투장의 교관 카야를 찾아간다.
+      objectives:
+        - type: talk
+          npc: kaya
+          text: 교관 카야와 이야기
+          marker: {npc: kaya}
+          scene:
+            lines:
+              - "세엘이 보냈어? 칼 뽑아 봐. …넣어. 아직 아니야."
+              - "망나니는 두 번 크게 휘두르고 한 번 숨 쉬어. 그 숨 쉴 때 들어가. 늦으면 목이 없어. 빠르면 팔이 없고."
+              - "그리고 너 아직 덜 됐어. 레벨 얘기야. 아흔다섯은 넘기고 와. 그 전에 다리에 올라가면 내가 끌어 내릴 거야. 진짜로."
+    - id: bridge
+      journal: 레벨 95를 넘기고, 대성당 다리 앞을 지키는 망나니들을 쓰러뜨린다.
+      objectives:
+        - type: level_up
+          level: 95
+          text: 레벨 95 달성
+        - type: kill
+          mob: hush_executioner
+          count: 6
+          text: 망나니 처치
+          marker: {location: [1320, -1845]}
+  rewards:
+    xp_share: 0.25
+    gold: 1000
+    gold_per_level: 22
+    choice:
+      - {item: heavy_chest_belfry, rarity: epic}
+      - {item: light_chest_belfry, rarity: epic}
+      - {item: robe_chest_belfry, rarity: epic}
+
+ch7_06_serban:
+  type: main
+  chapter: 7
+  order: 6
+  title: 대주교 세르반
+  summary: 세르반을 본명으로 부르면 침묵 맹세가 풀린다. 장미창 아래 단 위에 그가 있다.
+  description:
+    - 세르반은 대성당 장미창 아래 단 위에서 종소리를 기다린다. 세엘이 다시 쓴 이름을 그 앞에서 부르면 교단이 그에게 건 맹세가 풀린다.
+    - 지붕에는 석궁병이, 신랑에는 오라클장이 있다. 오라클장이 지휘봉을 내리면 그 자리 소리가 모두 꺼진다.
+  giver: kaya
+  turn_in: seel
+  level: 97
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_05_executioners]
+  offer:
+    lines:
+      - "다리부터는 내가 봐 줄 수 없어. 석궁병이 지붕에 있어. 머리 숙이고 뛰어."
+      - "오라클장이 지휘봉을 내리면 소리가 다 꺼져. 그때 숨 참지 마. 다들 그때 숨을 참다가 죽어."
+      - "끝나면 세엘한테 가. 나한테 오지 말고. 나는 결과 듣는 거 싫어."
+  progress:
+    lines:
+      - "아직 안 갔어? 가."
+  complete:
+    lines:
+      - "대성당에서 종소리가 한 번 났다는 보고가 있습니다. 종이 없는 대성당입니다. 기록하십시오."
+      - "마지막에 뭐라고 했습니까. …'왕께서는 말씀하지 않으신다. 못 하신다.' 그렇게 말했습니까."
+      - "기록에 그 사람을 뭐라고 남길지 정해야 합니다. 제가 정하면 또 지울 것 같습니다. 당신이 정하십시오."
+    choices:
+      - label: 군종 사제 베르트.
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "군종 사제 베르트. 고해를 들어 주던 사람. 마지막엔 교단 대주교. 둘 다 적겠습니다. 줄은 긋지 않습니다."
+        flags: {quest.ch7.serban: 1}
+        reputation: {bellwardens: 60}
+      - label: 대주교 세르반.
+        tooltip: "<c:muted>평판 변화 없음</c:muted>"
+        reply:
+          - "대주교 세르반. 그 사람이 고른 이름입니다. 고른 이름으로 남기는 것도 예의일 수 있겠지요. 베르트는 제 수첩에만 적겠습니다."
+        flags: {quest.ch7.serban: 2}
+        rewards:
+          gold: 400
+          gold_per_level: 10
+      - label: 아무것도 적지 마.
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "아무것도. 무덤의 그분처럼요. 그분은 이름 대신 종 친 횟수를 남겼지만, 이 사람은 종을 친 적이 없습니다. 빈 줄로 두겠습니다. 빈 줄도 기록입니다."
+        flags: {quest.ch7.serban: 3}
+        reputation: {wildbloom: 40}
+  stages:
+    - id: nave
+      journal: 다리를 건너 세르반 대성당으로 들어가 지붕의 석궁병과 신랑의 오라클장을 쓰러뜨린다. 오라클장은 정예다.
+      objectives:
+        - type: reach
+          zone: serbans_cathedral
+          text: 세르반 대성당 도착
+          marker: {location: [1460, -1960]}
+        - type: kill
+          mob: hush_crossbowman
+          count: 8
+          text: 종탑 석궁병 처치
+        - type: kill
+          mob: grand_cantor
+          text: 오라클장 처치
+    - id: serban
+      journal: 장미창 아래 단 위의 세르반 앞에서 베르트라는 이름을 부르고 그를 쓰러뜨린다. 세르반은 지역 우두머리다.
+      objectives:
+        - type: kill
+          mob: archbishop_serban
+          text: 대주교 세르반 처치
+          marker: {location: [1460, -1960]}
+  rewards:
+    xp_share: 0.3
+    gold: 1200
+    gold_per_level: 24
+    choice:
+      - {item: ring_belfry, rarity: epic}
+      - {item: amulet_belfry, rarity: epic}
+      - {item: relic_belfry, rarity: epic}
+
+ch7_07_frame:
+  type: main
+  chapter: 7
+  order: 7
+  title: 빈 종틀
+  summary: 새 고리로 선착장 종을 첨탑 종틀에 건다. 마흔두 번째를 누가 칠지 정해야 한다.
+  description:
+    - 하겐이 루포의 입술 조각으로 새 종고리를 만들었다. 선착장 종을 첨탑의 빈 종틀에 걸면 벨카르는 그 종이 울리기 전에 내려올 거라고 세엘은 믿는다.
+    - 첨탑 계단은 벨카르의 종지기들, 세엘이 기록에서 지운 변절 기사들이 지킨다.
+  giver: seel
+  level: 98
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_06_serban]
+  offer:
+    lines:
+      - "하겐이 고리를 다 만들었습니다. 사흘 걸렸습니다. 그동안 두 끼를 걸렀다고 자랑합니다. 사실은 세 끼입니다."
+      - "선착장 종을 첨탑 종틀에 겁니다. 종은 기사단이 겁니다. 당신은 길을 여십시오. 벨카르의 종지기들이 계단에 서 있습니다."
+  progress:
+    lines:
+      - "종은 무겁습니다. 기사 넷이 듭니다. 넷 중 셋이 투덜댑니다. 이건 기록하지 마십시오."
+  complete:
+    lines:
+      - "종이 걸렸습니다. 꼭대기에 바람이 불 때마다 조금씩 흔들립니다. 아직 울리지는 않습니다. 추를 묶어 두었습니다."
+      - "벨카르를 쓰러뜨리면 종을 칩니다. 마흔두 번째입니다. 누가 칠지 정해야 합니다. 이백 년 동안 아무도 정하지 못했습니다."
+    choices:
+      - label: 세엘, 당신이 쳐.
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "제 손은 떨립니다. …떨리는 손으로 친 종도 종입니다. 기록하십시오. 제가 치겠습니다."
+        flags: {quest.ch7.toll: 1}
+        reputation: {bellwardens: 50}
+      - label: 내가 칠게.
+        tooltip: "<c:muted>평판 변화 없음</c:muted>"
+        reply:
+          - "공명자가 칩니다. 기사단 기록에 외부인이 종을 친 건 처음입니다. 처음이라는 건 좋은 일입니다. 아마도."
+        flags: {quest.ch7.toll: 2}
+        rewards:
+          xp_share: 0.1
+      - label: 치지 말고 걸어만 두자.
+        tooltip: "<c:muted>들꽃 순례단 평판 · 기사단 평판 하락</c:muted>"
+        reply:
+          - "걸어만 두자는 말씀입니까. 바람에 저절로 울리게. 순례단이 들으면 좋아하겠군요. 저는 이해하지 못합니다."
+          - "그래도 반대하지 않겠습니다. 이백 년 기다린 종입니다. 바람이 조금 더 기다려도 됩니다."
+        flags: {quest.ch7.toll: 3}
+        reputation: {wildbloom: 50, bellwardens: -20}
+  stages:
+    - id: stair
+      journal: 벨카르의 첨탑으로 가서 계단을 지키는 변절 기사들과 교단 독창자들을 물리친다. 변절 기사는 정예다.
+      objectives:
+        - type: reach
+          zone: velkar_spire
+          text: 벨카르 첨탑 도착
+          marker: {location: [1640, -2080]}
+        - type: kill
+          mob: hush_vanguard
+          count: 2
+          text: 변절 기사 처치
+        - type: kill
+          mob: hush_cantor
+          count: 6
+          text: 교단 독창자 처치
+    # 갈림길: ch7_06 에서 세르반을 기록에 어떻게 남겼는지에 따라 세엘의 기록이 다르다.
+    - id: both
+      when: {flags: {quest.ch7.serban: 1}}
+      journal: 종을 거는 동안 세엘이 기록 마지막 장을 보여 준다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘의 마지막 장 보기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "기록 마지막 장입니다. 군종 사제 베르트, 그 밑에 대주교 세르반. 두 줄이 붙어 있으니 한 사람 같습니다. 원래 한 사람이었으니까요."
+              - "변절 기사들 이름도 다시 쓰고 있습니다. 하나씩. 손이 떨려서 하루에 둘밖에 못 씁니다. 종을 걸고 나면 셋은 쓸 수 있을 겁니다."
+    - id: chosen
+      when: {flags: {quest.ch7.serban: 2}}
+      journal: 종을 거는 동안 세엘이 수첩 얘기를 꺼낸다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘의 수첩 보기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "수첩에 베르트라고 적었습니다. 기록에는 세르반입니다. 수첩은 제가 죽으면 같이 묻힙니다. 기록은 남습니다."
+              - "어느 쪽이 그 사람한테 나은지는 모르겠습니다. 그 사람은 늘 고해하는 쪽이 정하라고 했습니다. 이번엔 당신이 정했습니다."
+    - id: blank
+      when: {flags: {quest.ch7.serban: 3}}
+      journal: 종을 거는 동안 세엘이 빈 줄 얘기를 꺼낸다.
+      objectives:
+        - type: talk
+          npc: seel
+          text: 세엘의 빈 줄 보기
+          marker: {npc: seel}
+          scene:
+            lines:
+              - "빈 줄을 하겐이 봤습니다. 국자를 든 채로요. 거기 국물 자국이 남았습니다. 이제 빈 줄이 아닙니다."
+              - "하겐은 사과하지 않았습니다. 저도 그대로 두었습니다. 베르트 신부님도 국을 좋아했습니다. 기사들 몫까지 먹는다고 단장님께 혼나곤 했지요."
+  rewards:
+    xp_share: 0.25
+    gold: 1300
+    gold_per_level: 25
+    reputation: {bellwardens: 30}
+    items:
+      - health_potion_belfry:5
+      - mana_potion_belfry:5
+
+ch7_08_velkar:
+  type: main
+  chapter: 7
+  order: 8
+  title: 적막왕 벨카르
+  summary: 첨탑 꼭대기에 벨카르가 있다. 마지막 공명편을 삼킨 사람.
+  description:
+    - 세르반은 마지막에 왕께서는 말씀하지 않으신다고, 못 하신다고 했다. 벨카르는 마지막 공명편을 삼킨 뒤로 목소리를 낸 적이 없다.
+    - 첨탑 꼭대기 무대, 우는 흑요석 인장 한가운데에 그가 있다. 종은 그 머리 위 종틀에 걸려 있다.
+  giver: seel
+  turn_in: none
+  level: 100
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_07_frame]
+  offer:
+    lines:
+      - "첨탑 꼭대기입니다. 벨카르. 저는 이 이름을 기록에만 썼습니다. 소리 내 부르는 건 지금이 처음입니다."
+      - "싸움이 끝나면 정한 대로 합니다. 끝나지 않으면 기록은 하겐이 이어서 씁니다. 하겐 글씨는 엉망입니다. 그러니 끝내고 오십시오."
+  progress:
+    lines:
+      - "아직 여기 계십니까. 올라가십시오."
+  stages:
+    - id: hagen
+      journal: 올라가기 전에 병참관 하겐이 할 말이 있다고 한다.
+      objectives:
+        - type: talk
+          npc: hagen
+          text: 하겐의 배웅 듣기
+          marker: {npc: hagen}
+          scene:
+            lines:
+              - "올라가나. 이거 받게. 아니, 먹을 건 아닐세. 고리 만들고 남은 쇠로 만든 단추야. 쓸데는 없어. 그냥 갖고 있게."
+              - "내가 기사단에 들어온 날 단장님이 그러셨지. 종지기는 종 치는 사람이 아니라 종 기다리는 사람이라고. 육십 년 기다렸네. 조금 더 기다리지 뭐."
+    # 갈림길: ch7_07 에서 마흔두 번째를 누구에게 맡겼는지에 따라 첨탑에서 할 일이 다르다.
+    - id: for_seel
+      when: {flags: {quest.ch7.toll: 1}}
+      journal: 세엘이 종을 치러 첨탑 계단을 오를 것이다. 계단에 남은 광신도들을 치운다.
+      objectives:
+        - type: kill
+          mob: hush_zealot
+          count: 8
+          text: 세엘 오를 계단 트기
+          marker: {location: [1640, -2080]}
+    - id: for_self
+      when: {flags: {quest.ch7.toll: 2}}
+      journal: 종은 내가 친다. 첨탑 종틀 아래에 서서 추를 묶은 매듭을 확인한다.
+      objectives:
+        - type: reach
+          poi: velkar_spire
+          text: 종틀 아래 서기
+          marker: {poi: velkar_spire}
+    - id: for_wind
+      when: {flags: {quest.ch7.toll: 3}}
+      journal: 종을 바람에 맡기기로 했다. 첨탑 둘레를 맴도는 떠도는 유언들이 종 줄을 흔들어 댄다. 잠재운다.
+      objectives:
+        - type: kill
+          mob: hush_echo
+          count: 8
+          text: 종 줄 흔드는 유언 처치
+          marker: {location: [1640, -2080]}
+    - id: velkar
+      journal: 첨탑 꼭대기 무대에서 적막왕 벨카르를 쓰러뜨린다.
+      objectives:
+        - type: kill
+          mob: velkar
+          text: 적막왕 벨카르 처치
+          marker: {location: [1640, -2080]}
+  rewards:
+    xp_share: 0.4
+    gold: 2000
+    gold_per_level: 30
+    flags: {quest.ch7.velkar_down: 1, quest.ch7.done: 1}
+    titles: [bell_rehanger]
+    items:
+      - {item: amulet_belfry, rarity: legendary}

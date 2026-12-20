@@ -1,0 +1,6 @@
+# RESONA - quest module strings for main chapters 6-7 (merged with quest.yml at load; one file per chapter pack to
+# keep parallel chapter work apart). Colors only via <c:palette>.
+quest:
+  title_name:
+    name_returner: "<c:accent>이름 돌려준 사람</c:accent>"
+    bell_rehanger: "<c:accent>종을 다시 건 사람</c:accent>"

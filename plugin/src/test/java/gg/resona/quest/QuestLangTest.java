@@ -44,9 +44,19 @@ class QuestLangTest {
     /** Literal "quest.*" strings that are data or attachment keys, not messages. */
     private static final Set<String> NOT_MESSAGES = Set.of("quest.progress", "quest.view", "quest.markers");
 
+    /** quest.yml plus the per-chapter quest_*.yml files, merged the way Messages loads them (file name order). */
     private static YamlConfiguration lang() throws Exception {
         YamlConfiguration y = new YamlConfiguration();
         y.loadFromString(Files.readString(LANG, StandardCharsets.UTF_8));
+        List<Path> extra;
+        try (Stream<Path> s = Files.list(LANG.getParent())) {
+            extra = s.filter(p -> p.getFileName().toString().matches("quest_.+\\.yml")).sorted().toList();
+        }
+        for (Path p : extra) {
+            YamlConfiguration e = new YamlConfiguration();
+            e.loadFromString(Files.readString(p, StandardCharsets.UTF_8));
+            for (String k : e.getKeys(true)) if (!e.isConfigurationSection(k)) y.set(k, e.get(k));
+        }
         return y;
     }
 

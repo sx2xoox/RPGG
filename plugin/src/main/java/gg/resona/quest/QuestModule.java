@@ -258,7 +258,9 @@ public final class QuestModule implements RpgModule {
 
             @Override
             public boolean recipe(String id) {
-                return professions == null || professions.recipe(id).isPresent();
+                // the profession view is rebuilt in its own validator, which may run after this one on load
+                return professions == null || professions.recipe(id).isPresent()
+                        || plugin.content().registry("recipes").map(r -> r.contains(id)).orElse(false);
             }
 
             @Override

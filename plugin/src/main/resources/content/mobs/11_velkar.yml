@@ -1,0 +1,44 @@
+# 임시 정의 — 메인 퀘스트 7장 마지막 목표(ch7_08_velkar, kill velkar)가 검증을 통과하도록 둔 자리 채움.
+# 세르반(07_belfry.yml)의 Lv.100 수치를 그대로 옮겼고 생성 그룹이 없어 월드에 나오지 않는다.
+# 벨카르 전투를 만드는 작업이 이 파일 전체를 갈아 끼운다 (무대: zone/build/belfry/VelkarSpire, 지역 velkar_spire, 앵커 boss).
+
+velkar:
+  name: 적막왕 벨카르
+  entity: zombie_villager
+  rank: boss
+  tags: [staged]          # 생성 그룹 없이 무대 연출이 부른다 (MobContentTest 가 생성 그룹 검사에서 뺀다)
+  level: [100, 100]
+  hp: 1.0
+  damage: 1.0
+  scale: 1.6
+  attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
+  codex: cultist
+  body:
+    hide_base: true
+    shadow: 0.5
+    plate_lift: 0.9
+    parts:
+      - {model: mob_body/archbishop_serban_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/archbishop_serban_rig_a, mob_body/archbishop_serban_rig_b], attack: mob_body/archbishop_serban_rig_atk}
+  color: legendary
+  resist: {void: 0.4}
+  weakness: holy
+  loot: zone_belfry_boss
+  gold: [450, 700]
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, pitch: 0.7}
+    hurt: {sound: resona:mob.priest.hurt, pitch: 0.7}
+    death: {sound: resona:mob.priest.death, pitch: 0.7, volume: 2.0}
+  boss:
+    arena: 34
+    reset: 12
+    enrage: 330
+    bar: {color: purple, overlay: notched_12}
+    phases:
+      - at: 1.0
+        abilities:
+          - {id: litany, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.85, cooldown: 8, cast: 1.0, coefficient: 0.85, effect: {id: silence, seconds: 1, chance: 0.3}}
+      - at: 0.5
+        abilities:
+          - {id: final_hush, type: aoe_pulse, element: void, cooldown: 12, cast: 1.6, radius: 7, coefficient: 2.0, knockback: 1.1}
+  lore:
+    - "마지막 공명편을 삼킨 사람. 그 뒤로 그의 목소리를 들은 사람은 없다."
