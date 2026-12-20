@@ -677,15 +677,27 @@ def ember_ooze(ident):
         atk = fr == "atk"
         g = 1.12 if swollen else 1.0
         octo(b, 8, 8, 0.0, 1.0, 11.5 * g, 11.0 * g, puddle, "puddle")
-        tiers = [(9.75, 9.25, 2.0), (10.0, 9.5, 2.5), (9.5, 9.0, 2.0), (8.5, 8.0, 1.75), (7.0, 6.5, 1.5), (5.0, 4.75, 1.25),
-                 (3.0, 2.75, 1.0)]
+        # §7 polish: a tall slumped tar cone (not a flat dome) with a smoking vent crater on top
+        tiers = [(9.75, 9.25, 2.75), (10.0, 9.5, 3.5), (9.5, 9.0, 3.0), (8.5, 8.0, 2.5), (7.0, 6.5, 2.25), (5.25, 5.0, 2.0),
+                 (4.0, 3.75, 1.5)]
+        HS = 1.2 if atk else 1.0
+        DZ = -2.0 if atk else -0.35  # rest: a slight forward slump; atk: rears into a forward wave
         y = 1.0
         for i, (rx, rz, h) in enumerate(tiers):
-            dz = -1.25 * i if atk else 0.0
-            octo(b, 8, 8 + dz * 0.7, y, y + h * (1.1 if atk else 1.0), rx * g, rz * g, tar if i < 4 else gloss, f"tier{i}", k=0.9)
-            y += h * (1.1 if atk else 1.0)
-        # a bent tip drop on top
-        b.box((7.0, y, 8 + (-6.5 if atk else 0.5)), (9.0, y + 1.5, 8 + (-4.5 if atk else 2.5)), gloss, name="tip")
+            dz = DZ * i
+            octo(b, 8, 8 + dz * 0.7, y, y + h * HS, rx * g, rz * g, tar if i < 4 else gloss, f"tier{i}", k=0.9)
+            y += h * HS
+        # vent crater: a rim of four tar lips round a burning core
+        cz = 8 + DZ * (len(tiers) - 1) * 0.7
+        for i, (dx, dzz, w_, d_) in enumerate(((-2.75, 0, 1.25, 4.5), (2.75, 0, 1.25, 4.5), (0, -2.75, 4.5, 1.25), (0, 2.75, 4.5, 1.25))):
+            b.box((8 + dx - w_ / 2, y, cz + dzz - d_ / 2), (8 + dx + w_ / 2, y + 1.5, cz + dzz + d_ / 2), gloss, name=f"lip{i}")
+        glowbox(b, (8, y + 0.5, cz), (1.6, 0.6, 1.6), EMB2, "vent")
+        glowbox(b, (8, y + 0.8, cz), (0.8, 0.5, 0.8), EMB3, "vent_core")
+        # two ember eye slits on the front crust
+        ey = 1.0 + (2.75 + 3.5 + 3.0) * HS + 0.5
+        ez = 8 + DZ * 3 * 0.7 - 8.0 * g - 0.15
+        for i, x in enumerate((5.25, 9.25)):
+            glowbox(b, (x + 0.75, ey, ez), (1.0, 0.45, 0.2), EMB3, f"eye{i}")
         # drips down the flanks into the puddle
         for i, (x, z, top_) in enumerate(((-0.75, 6.0, 7.0), (16.75, 9.0, 6.5), (6.0, 16.75, 6.0), (11.0, -0.75, 5.0))):
             x = 8 + (x - 8) * g
@@ -695,7 +707,7 @@ def ember_ooze(ident):
         # burning bubbles (glowing) sitting on the crust, and glowing fissures down the flanks
         tops, yy_ = [], 1.0
         for rx, rz, h in tiers:
-            yy_ += h * (1.1 if atk else 1.0)
+            yy_ += h * HS
             tops.append((rx * g, yy_))
         def surf(x, z):
             d = max(abs(x - 8), abs(z - 8))
@@ -704,7 +716,7 @@ def ember_ooze(ident):
         if swollen:
             bubs += [(13.5, 9.0, 0.9), (7.0, 12.5, 0.8), (3.0, 7.0, 0.7)]
         for i, (x, z, r) in enumerate(bubs):
-            dz = -1.5 if atk else 0.0
+            dz = -3.0 if atk else 0.0
             X, Zz = 8 + (x - 8) * g, 8 + (z - 8) * g + dz
             glowbox(b, (X, surf(X, Zz - dz) + r * 0.4, Zz), (r, r, r), EMB2 if i % 2 == 0 else EMB3, f"bub{i}")
         cracks = [(1, 0), (-1, 0), (0, -1), (0, 1)] + ([(1, 0.6), (-1, -0.6)] if swollen else [])
@@ -712,8 +724,8 @@ def ember_ooze(ident):
             yb = 3.0
             for t in range(4):
                 rx, rz, h = tiers[t + 1]
-                h *= (1.1 if atk else 1.0)
-                dz = -1.25 * (t + 1) * 0.7 if atk else 0.0
+                h *= HS
+                dz = DZ * (t + 1) * 0.7
                 off = (0.5 if t % 2 else -0.5) + (sz * 4.0 if sx else 0.0)
                 if sx:
                     X = 8 + sx * (rx * g + 0.05)
@@ -725,8 +737,8 @@ def ember_ooze(ident):
                           solid(EMB2), name=f"crack{j}{t}", glow=15)
                 yb += h
         if atk:
-            glowbox(b, (8, 6.0, 8 - 9.5 * g), (3.5, 1.5, 0.3), EMB2, "maw")
-            glowbox(b, (8, 6.0, 8 - 9.6 * g), (2.0, 0.75, 0.3), EMB3, "maw_core")
+            glowbox(b, (8, 7.5, 8 + DZ * 2 * 0.7 - 9.6 * g), (3.75, 2.0, 0.3), EMB2, "maw")
+            glowbox(b, (8, 7.5, 8 + DZ * 2 * 0.7 - 9.7 * g), (2.25, 1.0, 0.3), EMB3, "maw_core")
     return b
 
 
@@ -864,11 +876,20 @@ def bog_leech():
     return b
 
 
+# humanoid mass pass (docs/modules/mob_remake.md §7): mob -> (width x, depth z); heights raised in BUILDERS
+HUMANOID_MASS = {
+    "ash_bogkeeper": (1.28, 1.22),
+    "mire_witch": (1.25, 1.2),
+    "ash_bellringer": (1.45, 1.3),
+    "mire_hunter": (1.25, 1.2),
+}
+K.mb.MASS.update({f"remake/{m}": v for m, v in HUMANOID_MASS.items()})
+
 BUILDERS = {
-    "ash_bogkeeper": (bogkeeper, dict(height=1.9, shadow=0.45)),
-    "mire_witch": (mire_witch, dict(height=1.75, shadow=0.5)),
-    "ash_bellringer": (ash_bellringer, dict(height=2.05, shadow=0.45, plate=0.1)),
-    "mire_hunter": (mire_hunter, dict(height=2.45, shadow=0.5)),
+    "ash_bogkeeper": (bogkeeper, dict(height=2.1, shadow=0.45)),
+    "mire_witch": (mire_witch, dict(height=1.9, shadow=0.5)),
+    "ash_bellringer": (ash_bellringer, dict(height=2.15, shadow=0.45, plate=0.1)),
+    "mire_hunter": (mire_hunter, dict(height=2.55, shadow=0.5)),
     "bog_matron_hessa": (hessa, dict(height=3.7, shadow=0.8, walk=["a", "c", "b", "c"], plate=0.4)),
     "plague_toad": (lambda: toad("plague_toad"), dict(ps=1 / 2.2, shadow=0.55)),
     "plague_toad_pale": (lambda: toad("plague_toad_pale"), dict(ps=1.1 / 2.31, shadow=0.6)),

@@ -48,7 +48,7 @@ song_boar_gilded:
     hide_base: true
     shadow: 0.7
     parts:
-      - {model: mob_body/song_boar_gilded_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/song_boar_gilded_body_a, mob_body/song_boar_gilded_body_b], attack: mob_body/song_boar_gilded_body_atk}
+      - {model: mob_body/song_boar_gilded_body, at: [0, 0.5208, 0], scale: 1.0417, walk: [mob_body/song_boar_gilded_body_a, mob_body/song_boar_gilded_body_b], attack: mob_body/song_boar_gilded_body_atk}
   loot: variant_song_boar_gilded
   gold: [4, 16]
   affix_count: 0
@@ -82,7 +82,7 @@ bandit_duelist:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/bandit_duelist_body, at: [0, 0.5556, 0], scale: 1.1111, walk: [mob_body/bandit_duelist_body_a, mob_body/bandit_duelist_body_b], attack: mob_body/bandit_duelist_body_atk}
+      - {model: mob_body/bandit_duelist_body, at: [0, 0.6, 0], scale: 1.2, walk: [mob_body/bandit_duelist_body_a, mob_body/bandit_duelist_body_b], attack: mob_body/bandit_duelist_body_atk}
   codex: humanoid
   loot: variant_bandit_duelist
   gold: [4, 16]
@@ -183,7 +183,7 @@ logger_veteran:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/logger_veteran_body, at: [0, 0.6266, 0], scale: 1.2531, walk: [mob_body/logger_veteran_body_a, mob_body/logger_veteran_body_b], attack: mob_body/logger_veteran_body_atk}
+      - {model: mob_body/logger_veteran_body, at: [0, 0.6516, 0], scale: 1.3033, walk: [mob_body/logger_veteran_body_a, mob_body/logger_veteran_body_b], attack: mob_body/logger_veteran_body_atk}
   codex: undead
   loot: variant_logger_veteran
   gold: [10, 22]
@@ -275,7 +275,7 @@ dune_ghoul_waterbearer:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/dune_ghoul_waterbearer_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_waterbearer_rm_a, mob_body/dune_ghoul_waterbearer_rm_b], attack: mob_body/dune_ghoul_waterbearer_rm_atk}
+      - {model: mob_body/dune_ghoul_waterbearer_rm, at: [0, 0.56, 0], scale: 1.12, walk: [mob_body/dune_ghoul_waterbearer_rm_a, mob_body/dune_ghoul_waterbearer_rm_b], attack: mob_body/dune_ghoul_waterbearer_rm_atk}
   codex: undead
   loot: variant_dune_ghoul_waterbearer
   gold: [16, 30]
@@ -598,7 +598,7 @@ miner_foreman_lost:
     hide_base: true
     shadow: 0.5
     parts:
-      - {model: mob_body/remake/miner_foreman_lost, at: [0, 0.6488, 0.0], scale: 1.2976, walk: [mob_body/remake/miner_foreman_lost_a, mob_body/remake/miner_foreman_lost_b], attack: mob_body/remake/miner_foreman_lost_atk}
+      - {model: mob_body/remake/miner_foreman_lost, at: [0, 0.6941, 0.0], scale: 1.3881, walk: [mob_body/remake/miner_foreman_lost_a, mob_body/remake/miner_foreman_lost_b], attack: mob_body/remake/miner_foreman_lost_atk}
 bell_ember_cold:
   name: 식은 종 조각
   entity: blaze

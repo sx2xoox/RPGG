@@ -89,7 +89,7 @@ rusted_logger:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/rusted_logger_body, at: [0, 0.6266, 0], scale: 1.2531, walk: [mob_body/rusted_logger_body_a, mob_body/rusted_logger_body_b], attack: mob_body/rusted_logger_body_atk}
+      - {model: mob_body/rusted_logger_body, at: [0, 0.6642, 0], scale: 1.3283, walk: [mob_body/rusted_logger_body_a, mob_body/rusted_logger_body_b], attack: mob_body/rusted_logger_body_atk}
   loot: zone_rustwood_normal
   lore:
     - "숲이 쇠로 변하던 해에 일하던 벌목 조. 도끼 날만큼은 아직 반짝인다."
@@ -164,7 +164,7 @@ rust_sentry:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/rust_sentry_body, at: [0, 0.5263, 0], scale: 1.0526, walk: [mob_body/rust_sentry_body_a, mob_body/rust_sentry_body_b], attack: mob_body/rust_sentry_body_atk}
+      - {model: mob_body/rust_sentry_body, at: [0, 0.5684, 0], scale: 1.1368, walk: [mob_body/rust_sentry_body_a, mob_body/rust_sentry_body_b], attack: mob_body/rust_sentry_body_atk}
 scrap_colossus:
   name: 고철 거인
   entity: iron_golem

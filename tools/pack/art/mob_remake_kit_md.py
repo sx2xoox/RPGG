@@ -59,7 +59,8 @@ class RBody(Body):
 
     def S(self, p):
         k = self.k
-        return [8 + (p[0] - 8) * k, p[1] * k, 8 + (p[2] - 8) * k]
+        mx, mz = self.mass or (1.0, 1.0)
+        return [8 + (p[0] - 8) * k * mx, p[1] * k, 8 + (p[2] - 8) * k * mz]
 
     def box(self, frm, to, paint, faces=mb.FACES, rot=None, name="", glow=0, key=None):
         frm = [float(v) for v in frm]

@@ -52,13 +52,26 @@ def palette():
 
 
 # ============================================================================================ 3D bodies
+MASS: dict[str, tuple] = {}  # body id -> (sx, sz), registered by remake generators before building
+
+
 class Body(cm.Creature):
     """A 3D mob body model with frames. ``kind``: "rig" (display part), "head" (head slot) or "hand"."""
 
     def __init__(self, ident, pal, note, kind="rig", tex=64):
         super().__init__(ident, kind, pal, note, tex)
+        if ident in MASS:
+            self.mass = MASS[ident]
+
+    mass = None  # (sx, sz): widen/deepen the whole body about x = 8, z = 8 (mob_remake.md §7 humanoid mass pass)
 
     def box(self, frm, to, paint, faces=FACES, rot=None, name="", glow=0, key=None):
+        if self.mass:
+            sx, sz = self.mass
+            S = lambda p: (min(32, max(-16, 8 + (p[0] - 8) * sx)), p[1], min(32, max(-16, 8 + (p[2] - 8) * sz)))  # noqa: E731
+            frm, to = S(frm), S(to)
+            if rot:
+                rot = (rot[0], rot[1], S(rot[2]))
         el = super().box(frm, to, paint, faces, rot, name, glow, key)
         for f in el["faces"].values():
             f["tintindex"] = 0

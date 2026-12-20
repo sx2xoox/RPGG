@@ -73,7 +73,7 @@ dune_ghoul:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/dune_ghoul_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_rm_a, mob_body/dune_ghoul_rm_b], attack: mob_body/dune_ghoul_rm_atk}
+      - {model: mob_body/dune_ghoul_rm, at: [0, 0.575, 0], scale: 1.15, walk: [mob_body/dune_ghoul_rm_a, mob_body/dune_ghoul_rm_b], attack: mob_body/dune_ghoul_rm_atk}
 sand_breeze:
   name: 웃는 회오리
   entity: breeze
@@ -147,7 +147,7 @@ dune_sniper:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/dune_sniper_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_sniper_rm_a, mob_body/dune_sniper_rm_b], attack: mob_body/dune_sniper_rm_atk}
+      - {model: mob_body/dune_sniper_rm, at: [0, 0.59, 0], scale: 1.18, walk: [mob_body/dune_sniper_rm_a, mob_body/dune_sniper_rm_b], attack: mob_body/dune_sniper_rm_atk}
 sand_burrower:
   name: 모래벌레
   entity: silverfish

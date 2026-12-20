@@ -824,8 +824,9 @@ def gargoyle(mob, c, note):
     stone = mat(c["skin"], *mo, lambda f, x, y, w, h: c["vein"] if f in SIDES and (x * 2 + y * 3) % 11 == 0 and y > 0 else None)
     stone_d = mat(c["skin"], *mo)
     claw = lit_flat("ink.0", "ash.3")
-    memb = mat(c["membrane"], lambda f, x, y, w, h: c["membrane"][3] if f in ("up",) and y == 0 else None,
-               lambda f, x, y, w, h: c["membrane"][0] if f in ("up", "down") and x % 4 == 0 else None,
+    memb = mat(c["membrane"], lambda f, x, y, w, h: c["membrane"][1] if f in ("up", "down") and y >= h - 2 else None,
+               lambda f, x, y, w, h: c["membrane"][1] if f in ("up", "down") and (x + 2 * y) % 9 == 0 and y < h - 2 else None,
+               lambda f, x, y, w, h: c["membrane"][2] if f in ("up", "down") else None,
                *([spots(moss[1], 4, ("up",), k=3, size=2)] if moss else []))
     frames = {"main": (22.5, 0, False), "up": (45, 0, False), "down": (-22.5, 0, False), "atk": (45, -22.5, True)}
     for fr, (flap, pitch, atk) in frames.items():

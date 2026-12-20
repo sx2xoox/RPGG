@@ -1,0 +1,164 @@
+# Legacy mob rigs (docs/modules/mob_bodies.md, mob_remake.md §7): echo rats, prism scorpions, sand burrower, bell
+# embers. Written by tools/pack/art/mob_bodies_legacy.py: edit there. Every face carries tintindex 0 + the
+# custom_model_data tint (rig hurt flash).
+items:
+  mob_body/echo_rat:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_a:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat_a
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_b:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat_b
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_atk:            # echo_rat: plump field rat, big round ears (rim of wind blue), long S tail curling up behind
+    type: model
+    model: mob_body/echo_rat_atk
+    textures: {"0": {png: item/mob_body/echo_rat.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white_a:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white_a
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white_b:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white_b
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/echo_rat_white_atk:            # echo_rat_white: plump field rat, big round ears (rim of wind blue), long S tail curling up behind; snow-white fur, red eyes, a wheat ear stuck in the left ear
+    type: model
+    model: mob_body/echo_rat_white_atk
+    textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_a:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion_a
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_b:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion_b
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_atk:            # prism scorpion: sandstone segmented scorpion, three prism crystals, raised glass-sting tail, big claws
+    type: model
+    model: mob_body/prism_scorpion_atk
+    textures: {"0": {png: item/mob_body/prism_scorpion.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk_a:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk_a
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk_b:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk_b
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_scorpion_dusk_atk:            # dusk prism scorpion: red-sand carapace, orange and red crystals
+    type: model
+    model: mob_body/prism_scorpion_dusk_atk
+    textures: {"0": {png: item/mob_body/prism_scorpion_dusk.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch_a:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch_a
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch_b:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch_b
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prism_matriarch_atk:            # prism matriarch: seven-crystal crown, forked glass sting, gold claw trim
+    type: model
+    model: mob_body/prism_matriarch_atk
+    textures: {"0": {png: item/mob_body/prism_matriarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower_a:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower_a
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower_b:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower_b
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_burrower_atk:            # sand burrower: seven-segment sand worm, glass-toothed round mouth
+    type: model
+    model: mob_body/sand_burrower_atk
+    textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember:            # bell ember: small bell torn open down the front, glowing insides, hot cracks, ember tail
+    type: model
+    model: mob_body/bell_ember
+    textures: {"0": {png: item/mob_body/bell_ember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_b:            # bell ember: small bell torn open down the front, glowing insides, hot cracks, ember tail
+    type: model
+    model: mob_body/bell_ember_b
+    textures: {"0": {png: item/mob_body/bell_ember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_atk:            # bell ember: small bell torn open down the front, glowing insides, hot cracks, ember tail
+    type: model
+    model: mob_body/bell_ember_atk
+    textures: {"0": {png: item/mob_body/bell_ember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_cold:            # cold bell shard: verdigris bell bronze torn open, ice-blue glowing insides
+    type: model
+    model: mob_body/bell_ember_cold
+    textures: {"0": {png: item/mob_body/bell_ember_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_cold_b:            # cold bell shard: verdigris bell bronze torn open, ice-blue glowing insides
+    type: model
+    model: mob_body/bell_ember_cold_b
+    textures: {"0": {png: item/mob_body/bell_ember_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_cold_atk:            # cold bell shard: verdigris bell bronze torn open, ice-blue glowing insides
+    type: model
+    model: mob_body/bell_ember_cold_atk
+    textures: {"0": {png: item/mob_body/bell_ember_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_shard:            # bell ember chips: three orbiting bronze chips with glowing edges
+    type: model
+    model: mob_body/bell_ember_shard
+    textures: {"0": {png: item/mob_body/bell_ember_shard.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/bell_ember_shard_cold:            # cold bell ember chips: three orbiting bronze chips with glowing edges
+    type: model
+    model: mob_body/bell_ember_shard_cold
+    textures: {"0": {png: item/mob_body/bell_ember_shard_cold.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

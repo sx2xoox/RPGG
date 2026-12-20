@@ -413,4 +413,46 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
   손바닥), `_p2_atk`(두 팔을 앞으로 내지른 방출, 손바닥 결정). 리그 연결은 `main`/`a`/`b`/`atk` 이고 `cast`·`p2*` 는 팩에 선언만 해 두었다
   (벨카르 전투 작업이 페이즈 전환 시 부품 모델을 바꾸는 쪽으로 연결 — 지금 `BodySpec` 은 페이즈별 모델을 모른다).
 
-남은 다듬기: 실제 클라이언트 촬영 확인, 가고일 날개막 줄무늬 완화, 벨카르 `cast`/`p2*` 프레임의 런타임 연결(전투 작업 몫).
+남은 다듬기: 실제 클라이언트 촬영 확인, (가고일 날개막 줄무늬는 §7 에서 완화) 벨카르 `cast`/`p2*` 프레임의 런타임 연결(전투 작업 몫).
+
+## 7. 다듬기 — 최종 품질 통일 (2026-12-20)
+
+약한 리메이크를 같은 기준으로 끌어올렸다. id·이름·수치·능력은 그대로 두고, 콘텐츠는 `body:` 블록만 생성기가 다시 쓴다.
+머리는 리그 안에 있고 목 부품은 없다. 모든 몹이 `_a`/`_b`/`_atk`(있으면 `cast`)를 유지하고, 공격 프레임은 정지와 확실히 다르다.
+전후 시트: `resourcepack/build/previews/mob_polish/before_*.png` / `after_*.png` (가고일 날개 위에서 본 모습: `*_belfry_gargoyle_top.png`).
+
+### 7.1 몹별 변경
+| 몹 | 문제 | 변경 |
+|---|---|---|
+| old_ram | 바닐라 양처럼 보임 | 앞이 무거운 아르갈리·들소 실루엣: 양털 망토·혹·술 장식, 털 빠진 갈색 허리, 낮게 숙인 머리·수염·콧등, 금 간 왼뿔에 방울. 공격 = 머리 45° 숙여 들이받기, 다리 버팀 |
+| song_boar / _gilded / rare_reed_king | 호글린 상자 | 쐐기형 몸통, 강모 갈기, 팬파이프 갈대 볏(끈), 길게 좁아지는 주둥이, 뒤로 누운 귀, 둥근 울음주머니(공격 때 부풂). 공격 = 22.5° 앞으로 숙여 돌진, 앞다리 버팀·뒷다리 차기. 금빛 = 금 강모, 왕 = 뿌리 발·이끼 갈기·수염·갈대 관 |
+| rust_ooze / _verdigris | 이상한 모양 | 늘어진 팔각 돔(원판 층), 육각 너트 눈의 머리 덩이, 바닥 덩이·물방울, 못·나사·톱니 잔해, 줄무늬 없는 반투명 껍질(알파 185–215). 공격 = 앞으로 밀려드는 물결 + 못 이빨 입 |
+| breeze_hawk | 납작함 | 깊은 용골 몸통·어깨깃, 다섯 깃 부채 꼬리, 갈매기형 날개(덮깃·어깨깃 층, 계단식 칼깃). 급강하 공격 = 꼬리 접고 날개 뒤로 |
+| frost_wolf / _black | 바닐라 늑대 | 긴 다리의 마른 몸, 얼음 조각 갈기 부채, 등뼈 얼음판, 길고 좁은 쐐기 머리·눈썹 얼음, 뒤로 젖힌 귀, 큰 설피 발, 끝이 얼음인 긴 채찍 꼬리. 공격 = 머리 숙여 물기 |
+| frosthorn_goat / _screamer | 상자형 | 둥근 통 몸통(안쪽 상자 겹침)·가슴·기갑·혹, 엇갈려 퍼지는 털 다발(옆 다발 ±22.5° 기울임)로 치마판 대체 |
+| rime_wing | 앞에서 얇음 | 넓힌 몸통·망토, 서리 목털과 고드름, 두꺼운 날개(안쪽 2.5, 덮깃 마디, 바깥 1.75), 어깨 ±5.5 |
+| null_ooze / _clear | 납작함 | 팔각 자루 층, 튀어나온 돌·광석, 옆 덩이, 보라 테 둥근 목구멍, 눈 반짝임. 공격 = 앞으로 접히며 목구멍 벌림·실. 투명 변종 = 슬레이트·서리 반투명 껍질 |
+| ember_ooze / _swollen | 납작함 | 높인 층, 처짐(정지 −0.35 / 공격 −2.0, 공격 때 1.2배 부풂), 분화구(입술+빛), 눈 틈, 옮긴 입 |
+| devourer_amur | 공격 = 정지와 거의 같음 | 공격 때 몸을 2 들어 올리고 입 3.25 벌림·앞으로 2.5, 혀 마디 + 빛나는 끝, 앞다리를 앞·위로 내뻗고 발톱 |
+| abyss_archer | 스켈레톤 모티프 | 원작: 천으로 감싼 광부 — 빈 구멍 두건 얼굴, 판자 흉갑·사슬·외투 자락, 보라 화살 깡통 화살통, 꺼진 램프 헬멧, 나무 활(완전히 당기는 공격) |
+| belfry_gargoyle / _moss | 날개막 위에서 줄무늬 | 막이 손가락뼈와 ±0.5 겹침, 손가락뼈 가늘게(폭 1.0), 막 칠 = 위·아래 면 단색 + 어두운 뒷가장자리 + 드문 대각선 핏줄(`x%4` 줄 없앰) |
+
+### 7.2 인간형 체격
+작고 가늘던 인간형은 `mob_bodies_common.MASS[<body id>] = (sx, sz[, 키 배율])` 로 x·z 를 x=8·z=8 기준으로 늘려 어깨·몸통·무기에
+질량을 주고(좌표는 −16..32 로 자름), 콘텐츠 `scale`/`height` 를 같이 올렸다. kit_md 는 `RBody.S` 가 같은 배율을 쓴다.
+- 들판: field_bandit·_archer·bandit_captain·bandit_duelist·bandit_king_bran / 녹슨 숲: rusted_logger·rust_sentry·logger_foreman·logger_veteran
+- 사구: dune_ghoul·_waterbearer·dune_sniper·rare_salt_widow / 설원: hushed_knight·hushed_captain·frozen_chorister·frostbitten_pilgrim
+- 늪: ash_bogkeeper·mire_witch·ash_bellringer·mire_hunter / 심연: abyss_priest·abyss_hierarch·entranced_miner·miner_foreman_lost·abyss_archer
+- 종탑 인간형은 이미 충분히 무거워 그대로 둠.
+
+### 7.3 정리
+- 옛 생성기 `mob_bodies_1*`·`_2*`·`_3*`·`_4*`·`custom`·`swap`·`weapons` 와 그 출력(`items/mob_bodies_1–4,custom.yml`,
+  `equipment/mob_bodies_*.yml`, `sprites/equipment/mob_*`, `sprites/item/mob_body/*` 손 모델·머리, 콘텐츠가 안 쓰는 `*_rig`·목 부품
+  (zealot_hood·cantor_mask·herald* 등) 모델 427개와 아틀라스 172개)를 지웠다.
+- 아직 쓰는 옛 리그 5가족(echo_rat(+white), prism_scorpion(+dusk)·prism_matriarch, sand_burrower, bell_ember(+cold)·bell_ember_shard(+cold))은
+  `tools/pack/art/mob_bodies_legacy.py` → `items/mob_bodies_legacy.yml` 로 옮겼다(모델·아틀라스 바이트 동일).
+- 점액 6종·태엽 딱정벌레·속삭임 메아리 모두 공격 프레임이 있으므로 `audit_mob_bodies.py` 의 `NO_ATTACK_OK` 와
+  `MobBodyContentTest` 의 `noAttackPose` 예외를 없앴다(점액은 걷기 대신 squash 예외 `NO_WALK_OK` 만 남음).
+
+남은 약점: 서리뿔 염소 옆 실루엣이 아직 조금 단순함, 갱도 궁수 천 무늬가 얼룩져 보임, 공허 점액 공격 차이는 보통 수준,
+서리날개 날개는 여전히 얇은 편. 실제 클라이언트 촬영 확인은 아직.

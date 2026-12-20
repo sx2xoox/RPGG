@@ -67,13 +67,11 @@ class MobBodyContentTest {
     /**
      * User order 2026-12-20 ("온리 모델링만으로 자체제작"): no mob may show a vanilla body or pose.
      * Every mob hides its base, wears no equipment shell layer, and its rig has walk + attack/cast
-     * frames (squash oozes move by squash; the clockwork beetle and hush echo have no attack pose).
+     * frames (squash oozes move by squash but still lunge with an attack frame, mob_remake.md §7).
      * Mirrors tools/pack/audit_mob_bodies.py.
      */
     @Test
     void everyMobIsAFullyCustomRig() {
-        Set<String> noAttackPose = Set.of("rust_ooze", "rust_ooze_verdigris", "ember_ooze",
-                "ember_ooze_swollen", "null_ooze", "null_ooze_clear", "clockwork_beetle", "hush_echo");
         List<String> bad = new ArrayList<>();
         for (MobDef d : BundledMobContent.get().mobs.values()) {
             BodySpec b = d.body();
@@ -89,7 +87,7 @@ class MobBodyContentTest {
             }
             BodySpec.Part main = b.parts().getFirst();
             if (main.walk().isEmpty() && !b.squash() && b.bob() <= 0) bad.add(d.id() + ": no walk frames");
-            if (b.parts().stream().noneMatch(p -> p.attack() != null) && !noAttackPose.contains(d.id())) {
+            if (b.parts().stream().noneMatch(p -> p.attack() != null)) {
                 bad.add(d.id() + ": no attack/cast frame");
             }
         }

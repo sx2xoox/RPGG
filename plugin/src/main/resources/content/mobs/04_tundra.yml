@@ -47,7 +47,7 @@ hushed_knight:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/hushed_knight_rm, at: [0, 0.6875, 0], scale: 1, walk: [mob_body/hushed_knight_rm_a, mob_body/hushed_knight_rm_b], attack: mob_body/hushed_knight_rm_atk}
+      - {model: mob_body/hushed_knight_rm, at: [0, 0.7425, 0], scale: 1.08, walk: [mob_body/hushed_knight_rm_a, mob_body/hushed_knight_rm_b], attack: mob_body/hushed_knight_rm_atk}
 snow_stalker:
   name: 뒷걸음 곰
   entity: polar_bear
@@ -96,7 +96,7 @@ frozen_chorister:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/frozen_chorister_rm, at: [0, 0.875, 0], scale: 1, walk: [mob_body/frozen_chorister_rm_a, mob_body/frozen_chorister_rm_b], attack: mob_body/frozen_chorister_rm_atk}
+      - {model: mob_body/frozen_chorister_rm, at: [0, 0.875, 0], scale: 1.0, walk: [mob_body/frozen_chorister_rm_a, mob_body/frozen_chorister_rm_b], attack: mob_body/frozen_chorister_rm_atk}
 frosthorn_goat:
   name: 고드름뿔 산양
   entity: goat
@@ -171,7 +171,7 @@ frostbitten_pilgrim:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/frostbitten_pilgrim_rm, at: [0, 1.0625, 0], scale: 1, walk: [mob_body/frostbitten_pilgrim_rm_a, mob_body/frostbitten_pilgrim_rm_b], attack: mob_body/frostbitten_pilgrim_rm_atk}
+      - {model: mob_body/frostbitten_pilgrim_rm, at: [0, 1.1262, 0], scale: 1.06, walk: [mob_body/frostbitten_pilgrim_rm_a, mob_body/frostbitten_pilgrim_rm_b], attack: mob_body/frostbitten_pilgrim_rm_atk}
 hushed_captain:
   name: 무음 기사 단장
   entity: skeleton
@@ -188,7 +188,7 @@ hushed_captain:
     shadow: 0.45
     plate_lift: 0.35
     parts:
-      - {model: mob_body/hushed_captain_rm, at: [0, 0.9375, 0], scale: 1, walk: [mob_body/hushed_captain_rm_a, mob_body/hushed_captain_rm_b], attack: mob_body/hushed_captain_rm_atk}
+      - {model: mob_body/hushed_captain_rm, at: [0, 0.9844, 0], scale: 1.05, walk: [mob_body/hushed_captain_rm_a, mob_body/hushed_captain_rm_b], attack: mob_body/hushed_captain_rm_atk}
   weakness: holy
   loot: zone_tundra_elite
   gold: [30, 50]

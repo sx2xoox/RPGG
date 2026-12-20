@@ -43,7 +43,7 @@ abyss_priest:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/remake/abyss_priest, at: [0, 0.5244, 0.0], scale: 1.0487, walk: [mob_body/remake/abyss_priest_a, mob_body/remake/abyss_priest_b], attack: mob_body/remake/abyss_priest_atk}
+      - {model: mob_body/remake/abyss_priest, at: [0, 0.5782, 0.0], scale: 1.1563, walk: [mob_body/remake/abyss_priest_a, mob_body/remake/abyss_priest_b], attack: mob_body/remake/abyss_priest_atk}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_deep_normal
@@ -119,7 +119,7 @@ entranced_miner:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/remake/entranced_miner, at: [0, 0.5442, 0.0], scale: 1.0884, walk: [mob_body/remake/entranced_miner_a, mob_body/remake/entranced_miner_b], attack: mob_body/remake/entranced_miner_atk}
+      - {model: mob_body/remake/entranced_miner, at: [0, 0.5843, 0.0], scale: 1.1685, walk: [mob_body/remake/entranced_miner_a, mob_body/remake/entranced_miner_b], attack: mob_body/remake/entranced_miner_atk}
   weakness: holy
   loot: zone_deep_normal
   lore:
@@ -170,7 +170,7 @@ abyss_archer:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/remake/abyss_archer, at: [0, 0.5288, 0.0], scale: 1.0576, walk: [mob_body/remake/abyss_archer_a, mob_body/remake/abyss_archer_b], attack: mob_body/remake/abyss_archer_atk}
+      - {model: mob_body/remake/abyss_archer, at: [0, 0.6423, 0.0], scale: 1.2846, walk: [mob_body/remake/abyss_archer_a, mob_body/remake/abyss_archer_b], attack: mob_body/remake/abyss_archer_atk}
 abyss_hierarch:
   name: 심연 대사제
   entity: zombie_villager
@@ -190,7 +190,7 @@ abyss_hierarch:
     shadow: 0.55
     plate_lift: 0.4
     parts:
-      - {model: mob_body/remake/abyss_hierarch, at: [0, 0.5418, 0.0], scale: 1.0835, walk: [mob_body/remake/abyss_hierarch_a, mob_body/remake/abyss_hierarch_b], attack: mob_body/remake/abyss_hierarch_atk}
+      - {model: mob_body/remake/abyss_hierarch, at: [0, 0.5615, 0.0], scale: 1.1229, walk: [mob_body/remake/abyss_hierarch_a, mob_body/remake/abyss_hierarch_b], attack: mob_body/remake/abyss_hierarch_atk}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_deep_elite

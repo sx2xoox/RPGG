@@ -41,42 +41,42 @@ items:
     model: mob_body/field_bandit_archer_body_atk
     textures: {"0": {png: item/mob_body/field_bandit_archer_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/breeze_hawk_body:            # breeze_hawk: big field hawk, pipe-quill primaries with slots, barred fan tail, dive pose
+  mob_body/breeze_hawk_body:            # breeze_hawk: big field hawk, gull-bent layered wings, pipe-quill primaries, fan tail, dive pose
     type: model
     model: mob_body/breeze_hawk_body
     textures: {"0": {png: item/mob_body/breeze_hawk_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/breeze_hawk_body_up:            # breeze_hawk: big field hawk, pipe-quill primaries with slots, barred fan tail, dive pose
+  mob_body/breeze_hawk_body_up:            # breeze_hawk: big field hawk, gull-bent layered wings, pipe-quill primaries, fan tail, dive pose
     type: model
     model: mob_body/breeze_hawk_body_up
     textures: {"0": {png: item/mob_body/breeze_hawk_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/breeze_hawk_body_down:            # breeze_hawk: big field hawk, pipe-quill primaries with slots, barred fan tail, dive pose
+  mob_body/breeze_hawk_body_down:            # breeze_hawk: big field hawk, gull-bent layered wings, pipe-quill primaries, fan tail, dive pose
     type: model
     model: mob_body/breeze_hawk_body_down
     textures: {"0": {png: item/mob_body/breeze_hawk_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/breeze_hawk_body_atk:            # breeze_hawk: big field hawk, pipe-quill primaries with slots, barred fan tail, dive pose
+  mob_body/breeze_hawk_body_atk:            # breeze_hawk: big field hawk, gull-bent layered wings, pipe-quill primaries, fan tail, dive pose
     type: model
     model: mob_body/breeze_hawk_body_atk
     textures: {"0": {png: item/mob_body/breeze_hawk_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_body:            # song_boar: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_body:            # song_boar: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_body
     textures: {"0": {png: item/mob_body/song_boar_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_body_a:            # song_boar: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_body_a:            # song_boar: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_body_a
     textures: {"0": {png: item/mob_body/song_boar_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_body_b:            # song_boar: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_body_b:            # song_boar: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_body_b
     textures: {"0": {png: item/mob_body/song_boar_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_body_atk:            # song_boar: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_body_atk:            # song_boar: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_body_atk
     textures: {"0": {png: item/mob_body/song_boar_body.png}}
@@ -136,22 +136,22 @@ items:
     model: mob_body/bandit_captain_body_atk
     textures: {"0": {png: item/mob_body/bandit_captain_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/old_ram_body:            # old_ram: huge field ram, lumpy fleece hump, spiral horns, cracked left horn with a bell
+  mob_body/old_ram_body:            # old_ram: front-heavy old ram, fleece mantle and hump, bare hips, low horned head, cracked horn bell
     type: model
     model: mob_body/old_ram_body
     textures: {"0": {png: item/mob_body/old_ram_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/old_ram_body_a:            # old_ram: huge field ram, lumpy fleece hump, spiral horns, cracked left horn with a bell
+  mob_body/old_ram_body_a:            # old_ram: front-heavy old ram, fleece mantle and hump, bare hips, low horned head, cracked horn bell
     type: model
     model: mob_body/old_ram_body_a
     textures: {"0": {png: item/mob_body/old_ram_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/old_ram_body_b:            # old_ram: huge field ram, lumpy fleece hump, spiral horns, cracked left horn with a bell
+  mob_body/old_ram_body_b:            # old_ram: front-heavy old ram, fleece mantle and hump, bare hips, low horned head, cracked horn bell
     type: model
     model: mob_body/old_ram_body_b
     textures: {"0": {png: item/mob_body/old_ram_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/old_ram_body_atk:            # old_ram: huge field ram, lumpy fleece hump, spiral horns, cracked left horn with a bell
+  mob_body/old_ram_body_atk:            # old_ram: front-heavy old ram, fleece mantle and hump, bare hips, low horned head, cracked horn bell
     type: model
     model: mob_body/old_ram_body_atk
     textures: {"0": {png: item/mob_body/old_ram_body.png}}
@@ -196,42 +196,42 @@ items:
     model: mob_body/bandit_duelist_body_atk
     textures: {"0": {png: item/mob_body/bandit_duelist_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_gilded_body:            # song_boar_gilded: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_gilded_body:            # song_boar_gilded: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_gilded_body
     textures: {"0": {png: item/mob_body/song_boar_gilded_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_gilded_body_a:            # song_boar_gilded: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_gilded_body_a:            # song_boar_gilded: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_gilded_body_a
     textures: {"0": {png: item/mob_body/song_boar_gilded_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_gilded_body_b:            # song_boar_gilded: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_gilded_body_b:            # song_boar_gilded: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_gilded_body_b
     textures: {"0": {png: item/mob_body/song_boar_gilded_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/song_boar_gilded_body_atk:            # song_boar_gilded: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/song_boar_gilded_body_atk:            # song_boar_gilded: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/song_boar_gilded_body_atk
     textures: {"0": {png: item/mob_body/song_boar_gilded_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rare_reed_king_body:            # rare_reed_king: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/rare_reed_king_body:            # rare_reed_king: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/rare_reed_king_body
     textures: {"0": {png: item/mob_body/rare_reed_king_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rare_reed_king_body_a:            # rare_reed_king: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/rare_reed_king_body_a:            # rare_reed_king: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/rare_reed_king_body_a
     textures: {"0": {png: item/mob_body/rare_reed_king_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rare_reed_king_body_b:            # rare_reed_king: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/rare_reed_king_body_b:            # rare_reed_king: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/rare_reed_king_body_b
     textures: {"0": {png: item/mob_body/rare_reed_king_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rare_reed_king_body_atk:            # rare_reed_king: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks
+  mob_body/rare_reed_king_body_atk:            # rare_reed_king: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks
     type: model
     model: mob_body/rare_reed_king_body_atk
     textures: {"0": {png: item/mob_body/rare_reed_king_body.png}}

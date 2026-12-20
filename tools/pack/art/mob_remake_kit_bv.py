@@ -180,11 +180,14 @@ def wing(r, root, side, flap, span, chord, bone, membrane, name="wing", fingers=
             fx = rx + side * span * t
             ln = chord * (1.0 - 0.18 * i) if i < fingers else chord * 0.35
             # membrane panel between the previous finger and this one, scalloped: shorter in the middle
-            a, b = min(prev, fx), max(prev, fx)
+            # panels overlap under the fingers so the membrane reads as one sheet from above (§7: no stripes);
+            # the finger bones are slim ribs only a little proud of it
+            a, b = min(prev, fx) - 0.5, max(prev, fx) + 0.5
             r.box((a, ry - thick / 2, rz + bone / 2 - 0.25), (b, ry + thick / 2, rz + bone / 2 + ln * 0.78), membrane,
                   name=f"{name}mem{i}{side}")
             if i < fingers:
-                r.box((fx - 0.75, ry - 0.9, rz), (fx + 0.75, ry + 0.9, rz + ln), bone_paint(), name=f"{name}fin{i}{side}")
+                r.box((fx - 0.5, ry - thick / 2 - 0.2, rz), (fx + 0.5, ry + thick / 2 + 0.2, rz + ln * 0.85), bone_paint(),
+                      name=f"{name}fin{i}{side}")
             prev = fx
 
 

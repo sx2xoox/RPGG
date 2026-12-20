@@ -9,13 +9,13 @@ Fails (exit 1) if any of the 99 content mobs:
   - wears an equipment shell asset (chest/legs/feet/body `asset:` - a vanilla-posed layer),
   - shows any vanilla item on its hidden base: a hidden (invisible) base still renders its equipment on the
     invisible vanilla bones (a floating axe / crossbow / helmet beside the rig), so weapons and heads are carried
-    by the rig itself (mob_bodies_weapons.py, neck parts; mob_bodies.md §6.11). The only equipment allowed is a
+    by the rig itself (the region remake rigs draw weapon and head in the model; mob_remake.md). The only equipment allowed is a
     plain bow / crossbow in main_hand (no model) on a vanilla-ranged mob (skeleton / pillager base, ranged, physical
     element): the vanilla ranged goal needs it, and MobFactory draws it with the empty `mob/hidden` model, which
     must be declared in resourcepack/items/,
   - has no walk frame and no squash/bob movement, or no attack frame on any part
-    (documented exceptions below: squash oozes move by squash, the beetle/echo have no
-    attack pose by design - see mob_bodies.md §7).
+    (documented exception below: squash oozes move by squash; every mob, oozes included, needs an
+    attack frame - mob_remake.md §7).
 
 Run: python3 tools/pack/audit_mob_bodies.py
 """
@@ -33,7 +33,6 @@ MODELS = ROOT / "resourcepack" / "models"
 # mobs whose movement is not frame-based, by design (mob_bodies.md §6.9/§7)
 NO_WALK_OK = {"rust_ooze", "rust_ooze_verdigris", "ember_ooze", "ember_ooze_swollen",
               "null_ooze", "null_ooze_clear"}  # squash: true
-NO_ATTACK_OK = NO_WALK_OK | {"clockwork_beetle", "hush_echo"}  # spin key / bob scroll
 # launchers the vanilla ranged goals check for (MobBrain.vanillaAttack / MobFactory.keptOnHiddenBase)
 LAUNCHERS = {"bow", "crossbow"}
 RANGED_BASES = {"skeleton", "stray", "bogged", "wither_skeleton", "pillager"}
@@ -104,7 +103,7 @@ def main() -> int:
         if not main_part.get("walk") and not (body.get("squash") or body.get("bob")) \
                 and ident not in NO_WALK_OK:
             problems.append(f"{ident}: no walk frames and no squash/bob")
-        if not any(p.get("attack") for p in parts) and ident not in NO_ATTACK_OK:
+        if not any(p.get("attack") for p in parts):
             problems.append(f"{ident}: no attack/cast frame on any part")
     if launchers and HIDDEN_MODEL not in item_defs:
         problems.append(f"{HIDDEN_MODEL} is not declared in resourcepack/items/ - kept launchers would show")
@@ -115,8 +114,7 @@ def main() -> int:
             print(f"  - {p}")
         return 1
     print(f"OK: 0 mobs show a vanilla body/pose/item ({launchers} launchers kept invisible for vanilla ranged AI); "
-          "all rigs have walk + attack/cast frames "
-          f"(exceptions: {len(NO_ATTACK_OK)} squash/spin/bob mobs, see docstring)")
+          f"all rigs have walk (or squash: {len(NO_WALK_OK)} oozes) + attack/cast frames")
     return 0
 
 
