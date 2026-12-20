@@ -103,12 +103,48 @@ prog_chapter_3:
   icon: gui/achievement/quest
   criterion: {type: count, activity: quest_complete, key: ch3_06_isera}
   tiers: [1]
+  medal: silver
+prog_chapter_4:
+  name: 눈 속에서 부른 이름
+  description: 4장 완료
+  category: progression
+  order: 24
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch4_07_name_on_ice}
+  tiers: [1]
+  medal: silver
+prog_chapter_5:
+  name: 재 속의 장부
+  description: 5장 완료
+  category: progression
+  order: 25
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch5_07_thirty_eighth}
+  tiers: [1]
+  medal: silver
+prog_chapter_6:
+  name: 바닥까지 내려간 등불
+  description: 6장 완료
+  category: progression
+  order: 26
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch6_07_amur}
+  tiers: [1]
+  medal: silver
+prog_chapter_7:
+  name: 종틀에 종을 걸고
+  description: 7장 완료
+  category: progression
+  order: 27
+  icon: gui/achievement/quest
+  criterion: {type: count, activity: quest_complete, key: ch7_08_velkar}
+  tiers: [1]
   medal: gold
 prog_side_quests:
   name: 남의 부탁
   description: 부탁 의뢰 <goal>건 완료
   category: progression
-  order: 24
+  order: 28
   icon: gui/achievement/quest
   criterion: {type: count, activity: quest_complete, where: {type: side}}
   tiers: [5, 15, 30]
@@ -116,7 +152,7 @@ prog_bounties:
   name: 게시판 단골
   description: 현상 의뢰 <goal>건 완료
   category: progression
-  order: 25
+  order: 29
   icon: gui/achievement/bounty
   criterion: {type: count, activity: quest_complete, where: {type: [daily_bounty, weekly_bounty]}}
   tiers: [10, 100, 500]
@@ -125,7 +161,7 @@ prog_weekly_bounties:
   name: 이번 주 할 일
   description: 주간 현상 의뢰 <goal>건 완료
   category: progression
-  order: 26
+  order: 30
   icon: gui/achievement/bounty
   criterion: {type: count, activity: quest_complete, where: {type: weekly_bounty}}
   tiers: [1, 20, 100]
@@ -133,7 +169,7 @@ prog_points:
   name: 업적 점수
   description: 업적 점수 <goal>점
   category: progression
-  order: 30
+  order: 34
   icon: gui/achievement/points
   criterion: {type: state, metric: achievement_points}
   tiers: [250, 1000, 2000]
@@ -142,7 +178,7 @@ prog_titles:
   name: 이름 앞의 이름
   description: 칭호 <goal>개 보유
   category: progression
-  order: 31
+  order: 35
   icon: gui/achievement/title
   criterion: {type: state, metric: titles}
   tiers: [3, 10, 25]
@@ -150,7 +186,7 @@ prog_season:
   name: 시즌 완주
   description: 시즌 <goal>단계 달성
   category: progression
-  order: 32
+  order: 36
   icon: gui/achievement/season
   criterion: {type: state, metric: season_tier}
   tiers: [10, 30, 50]
