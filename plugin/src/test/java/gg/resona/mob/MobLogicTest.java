@@ -193,4 +193,24 @@ class MobLogicTest {
         assertNull(WorldBossMath.next(now, List.of(), Duration.ZERO, null));
         assertNull(WorldBossMath.next(now, List.of(), null, null));
     }
+
+    @Test
+    void worldBossWeekdayRotation() {
+        ZoneId seoul = ZoneId.of("Asia/Seoul");
+        List<LocalTime> times = List.of(LocalTime.of(21, 0));
+        // 2026-12-17 is a Thursday
+        ZonedDateTime thu = ZonedDateTime.of(2026, 12, 17, 9, 0, 0, 0, seoul);
+        java.util.Set<java.time.DayOfWeek> monSat = java.util.Set.of(java.time.DayOfWeek.MONDAY, java.time.DayOfWeek.SATURDAY);
+        assertEquals(ZonedDateTime.of(2026, 12, 19, 21, 0, 0, 0, seoul), WorldBossMath.next(thu, times, monSat, null, null));
+        // Saturday after the slot: next Monday
+        ZonedDateTime satLate = ZonedDateTime.of(2026, 12, 19, 21, 0, 0, 0, seoul);
+        assertEquals(ZonedDateTime.of(2026, 12, 21, 21, 0, 0, 0, seoul), WorldBossMath.next(satLate, times, monSat, null, null));
+        // today counts when it is one of the days and the slot is still ahead
+        java.util.Set<java.time.DayOfWeek> thuOnly = java.util.Set.of(java.time.DayOfWeek.THURSDAY);
+        assertEquals(thu.withHour(21), WorldBossMath.next(thu, times, thuOnly, null, null));
+        // exactly at the slot: a week later
+        assertEquals(thu.withHour(21).plusDays(7), WorldBossMath.next(thu.withHour(21), times, thuOnly, null, null));
+        // no days = every day, as before
+        assertEquals(thu.withHour(21), WorldBossMath.next(thu, times, java.util.Set.of(), null, null));
+    }
 }

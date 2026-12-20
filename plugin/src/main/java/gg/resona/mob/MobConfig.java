@@ -22,9 +22,9 @@ public record MobConfig(
         double creditShare, double minionXp, double groupAggroRadius,
         RingLayout rings, WorldBossSettings worldBoss) {
 
-    /** One scheduled world boss. */
-    public record WorldBossEntry(String mob, List<LocalTime> times, Duration interval, String world, double[] location,
-                                 String zone, int level) {
+    /** One scheduled world boss. {@code days} = weekdays its daily times apply on (empty = every day). */
+    public record WorldBossEntry(String mob, List<LocalTime> times, java.util.Set<java.time.DayOfWeek> days, Duration interval,
+                                 String world, double[] location, String zone, int level) {
     }
 
     public record WorldBossSettings(ZoneId timezone, double healthPerPlayer, double maxHealthScale, List<Integer> announce,
@@ -79,6 +79,16 @@ public record MobConfig(
                     }
                 }
             }
+            java.util.Set<java.time.DayOfWeek> days = java.util.EnumSet.noneOf(java.time.DayOfWeek.class);
+            if (m.get("days") instanceof List<?> l) {
+                for (Object o : l) {
+                    try {
+                        days.add(java.time.DayOfWeek.valueOf(String.valueOf(o).trim().toUpperCase(java.util.Locale.ROOT)));
+                    } catch (IllegalArgumentException e) {
+                        warn.accept("world-boss.bosses." + mobId + ": invalid day '" + o + "' (MONDAY..SUNDAY)");
+                    }
+                }
+            }
             Duration interval = m.get("interval-minutes") instanceof Number n && n.intValue() > 0 ? Duration.ofMinutes(n.intValue()) : null;
             if (times.isEmpty() && interval == null) {
                 warn.accept("world-boss.bosses." + mobId + ": needs times or interval-minutes");
@@ -95,7 +105,7 @@ public record MobConfig(
             }
             String world = m.get("world") instanceof String w ? w : mainWorld;
             int level = m.get("level") instanceof Number n ? n.intValue() : 0;
-            entries.add(new WorldBossEntry(mobId, List.copyOf(times), interval, world, loc, zone, level));
+            entries.add(new WorldBossEntry(mobId, List.copyOf(times), java.util.Set.copyOf(days), interval, world, loc, zone, level));
         }
         List<Integer> announce = y.getIntegerList("world-boss.announce-seconds");
         if (announce.isEmpty()) announce = List.of(300, 60);

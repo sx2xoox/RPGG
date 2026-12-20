@@ -1,0 +1,489 @@
+# 균열 수호자. 공명 균열(content/rifts/themes.yml)의 마지막 방에만 나온다(생성 그룹 없음, tags: [rift_guardian]).
+# 레벨·체력·피해는 균열 단계가 정한다(RiftScaling, 등급은 boss 고정, 전리품은 균열 보상표). 여기 level 은 기본값일 뿐이다.
+# 몸체(body:)는 tools/pack/art/mob_remake_riftboss.py 가 쓴다. 테마마다 자기 수호자가 하나씩 있고,
+# 장막 자락은 어느 테마에서나 가끔 나온다.
+# 고유 기믹: 맷돌지기 = 넓은 굴림 길, 사슬 감개 = 십자·팔방 사슬(beam count), 유리 재단사 = 거울상 소환(tailor_reflection),
+#           묘실 노병 = 관 뚜껑 방패(shield_phase), 뿌리 수문지기 = 거머리가 살아 있으면 회복, 성당 지휘자 = 부채꼴 구체 탄막,
+#           추 없는 종 = 연달아 덮치기와 침묵, 장막 자락 = 도는 광선(beam sweep)과 등 뒤 이동.
+
+# ---------------------------------------------------------------- 들녘 폐허: 맷돌지기
+rift_millstone:
+  name: 맷돌지기
+  entity: iron_golem
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 1.0
+  damage: 1.0
+  defense: 1.2
+  scale: 1.35
+  speed: 0.9
+  codex: construct
+  resist: {physical: 0.85}
+  weakness: lightning
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.9, volume: 1.4}
+    hurt: {sound: resona:mob.colossus.hurt, pitch: 0.95}
+    death: {sound: resona:mob.colossus.death, pitch: 0.85, volume: 1.8}
+  spawn_particles: {particle: cloud, count: 30, spread: 1.2, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: green, overlay: notched_10}
+    intro: "*곡물 신전 안쪽에서 맷돌 도는 소리가 난다. 빻을 곡식은 없다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_millstone_rm_cast}
+        abilities:
+          - {id: millstone_roll, type: charge, element: physical, cooldown: 10, cast: 1.3, length: 18, width: 2.0, speed: 1.25, coefficient: 1.8, knockback: 1.3, range: [4, 20]}
+          - {id: chaff, type: projectile_volley, projectile: arrow, element: physical, count: 5, spread: 50, speed: 1.2, cooldown: 8, cast: 0.8, coefficient: 0.7}
+      - at: 0.6
+        say: "*맷돌 윗짝이 거꾸로 돌기 시작한다. 겨가 눈처럼 날린다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: second_roll, type: charge, element: physical, cooldown: 8, cast: 1.1, length: 22, width: 2.4, speed: 1.4, coefficient: 1.9, knockback: 1.4, range: [4, 22]}
+          - {id: grain_quake, type: aoe_pulse, element: physical, cooldown: 12, cast: 1.4, radius: 5.5, coefficient: 1.6, knockback: 1.0}
+          - {id: chaff_patch, type: ground_zone, element: physical, count: 3, cooldown: 14, cast: 1.2, radius: 2.5, duration: 7, interval: 0.5, coefficient: 0.3, effect: {id: weaken, seconds: 3}}
+      - at: 0.25
+        say: "*신전 기둥에 묶인 볏단이 한꺼번에 흔들린다."
+        speed_bonus: 0.1
+        abilities:
+          - {id: harvest_end, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+  lore:
+    - "밀밭 밑 곡물 신전의 맷돌. 해마다 첫 곡식을 여기서 빻아 바쳤다. 바칠 사람이 끊긴 뒤에도 돌은 혼자 돌았다."
+
+# ---------------------------------------------------------------- 녹슨 제재소: 사슬 감개
+  body:
+    hide_base: true
+    shadow: 1.0
+    plate_lift: 0.4
+    parts:
+      - {model: mob_body/rift_millstone_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_millstone_rm_a, mob_body/rift_millstone_rm, mob_body/rift_millstone_rm_b, mob_body/rift_millstone_rm], attack: mob_body/rift_millstone_rm_atk}
+rift_winch:
+  name: 사슬 감개
+  entity: iron_golem
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 1.0
+  damage: 1.0
+  defense: 1.25
+  scale: 1.3
+  speed: 0.85
+  codex: construct
+  resist: {physical: 0.8}
+  weakness: lightning
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.clockwork.ambient, pitch: 0.6, volume: 1.4}
+    hurt: {sound: resona:mob.clockwork.hurt, pitch: 0.65}
+    death: {sound: resona:mob.clockwork.death, pitch: 0.55, volume: 1.8}
+  spawn_particles: {particle: crit, count: 40, spread: 1.4, speed: 0.2}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: yellow, overlay: notched_10}
+    intro: "*천장 도르래에서 사슬이 풀려 내려온다. 네 갈래다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_winch_rm_cast}
+        abilities:
+          - {id: chain_cross, type: beam, element: physical, count: 4, cooldown: 11, cast: 1.6, length: 14, width: 0.9, coefficient: 1.6, duration: 1.5, interval: 0.25}
+          - {id: hook_drop, type: leap_slam, element: physical, cooldown: 12, cast: 1.2, radius: 4, coefficient: 1.8, knockback: 0.9, range: [4, 18]}
+      - at: 0.6
+        say: "*드럼이 헛돌다 걸린다. 사슬이 여덟 갈래로 갈라진다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: chain_star, type: beam, element: physical, count: 8, cooldown: 13, cast: 1.8, length: 14, width: 0.8, coefficient: 1.4, duration: 1.8, interval: 0.25}
+          - {id: spark_pool, type: ground_zone, element: lightning, count: 2, cooldown: 14, cast: 1.2, radius: 3, duration: 7, interval: 0.5, coefficient: 0.35, effect: {id: shock, seconds: 2}}
+      - at: 0.25
+        say: "*브레이크가 끊어진다. 드럼이 멈추지 않고 돈다."
+        abilities:
+          - {id: chain_turn, type: beam, element: physical, count: 4, sweep: 35, cooldown: 16, cast: 1.8, length: 13, width: 0.8, coefficient: 1.3, duration: 3.0, interval: 0.25}
+          - {id: no_brake, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+  lore:
+    - "제재소 지하에서 통나무를 끌어 올리던 권양기. 운전석은 비었는데 레버가 아직 당겨져 있다."
+
+# ---------------------------------------------------------------- 유리 회랑: 유리 재단사
+  body:
+    hide_base: true
+    shadow: 1.0
+    plate_lift: 0.4
+    parts:
+      - {model: mob_body/rift_winch_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_winch_rm_a, mob_body/rift_winch_rm, mob_body/rift_winch_rm_b, mob_body/rift_winch_rm], attack: mob_body/rift_winch_rm_atk}
+rift_mirror_tailor:
+  name: 유리 재단사
+  entity: husk
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 0.95
+  damage: 1.05
+  defense: 1.0
+  scale: 1.6
+  speed: 1.0
+  codex: construct
+  resist: {lightning: 0.7}
+  weakness: physical
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.glass.ambient, pitch: 0.8, volume: 1.3}
+    hurt: {sound: resona:mob.glass.hurt, pitch: 0.8}
+    death: {sound: resona:mob.glass.death, pitch: 0.7, volume: 1.8}
+  spawn_particles: {particle: end_rod, count: 30, spread: 1.0, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: blue, overlay: notched_10}
+    intro: "*유리 마네킹이 줄자를 풀며 돌아선다. 치수를 잰다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_mirror_tailor_rm_cast}
+        abilities:
+          - {id: pin_volley, type: projectile_volley, projectile: orb, model: mob/orb_prism, element: lightning, count: 6, spread: 40, speed: 0.9, cooldown: 7, cast: 0.8, coefficient: 0.75}
+          - {id: measure, type: teleport_behind, element: physical, cooldown: 12, cast: 0.7, coefficient: 1.4, range: [5, 22]}
+      - at: 0.6
+        say: "*거울 조각마다 재단사가 하나씩 비친다. 비친 것들이 걸어 나온다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: fitting, type: summon, summon: tailor_reflection, count: 2, max_summons: 3, cooldown: 30, cast: 1.5}
+          - {id: snip, type: beam, element: physical, cooldown: 9, cast: 1.2, length: 11, width: 1.2, coefficient: 2.0}
+      - at: 0.3
+        say: "*가위가 허공을 자른다. 회랑의 유리창이 전부 금 간다."
+        abilities:
+          - {id: last_fitting, type: summon, summon: tailor_reflection, count: 3, max_summons: 4, cooldown: 24, cast: 1.5}
+          - {id: rush_order, type: enrage, damage_bonus: 0.4, speed_bonus: 0.2}
+  lore:
+    - "상회 본점 진열창에 서 있던 유리 마네킹. 회랑이 녹아 붙을 때 같이 굳었다. 거울상은 치면 금이 가지만 진짜는 가위를 든 쪽이다."
+
+# ---------------------------------------------------------------- 얼음 묘실: 묘실 노병
+  body:
+    hide_base: true
+    shadow: 0.7
+    plate_lift: 0.3
+    parts:
+      - {model: mob_body/rift_mirror_tailor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_mirror_tailor_rm_a, mob_body/rift_mirror_tailor_rm, mob_body/rift_mirror_tailor_rm_b, mob_body/rift_mirror_tailor_rm], attack: mob_body/rift_mirror_tailor_rm_atk}
+rift_crypt_warden:
+  name: 묘실 노병
+  entity: husk
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 1.05
+  damage: 1.0
+  defense: 1.2
+  scale: 1.75
+  speed: 0.9
+  codex: undead
+  resist: {frost: 0.5}
+  weakness: fire
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.rime.ambient, pitch: 0.7, volume: 1.3}
+    hurt: {sound: resona:mob.rime.hurt, pitch: 0.7}
+    death: {sound: resona:mob.rime.death, pitch: 0.6, volume: 1.8}
+  spawn_particles: {particle: snowflake, count: 40, spread: 1.2, speed: 0.02}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: blue, overlay: notched_10}
+    intro: "\"줄 서. 묻힐 차례는 내가 정한다.\""
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_crypt_warden_rm_cast}
+        abilities:
+          - {id: spade_slam, type: leap_slam, element: physical, cooldown: 11, cast: 1.2, radius: 4, coefficient: 1.8, knockback: 0.9, range: [4, 18]}
+          - {id: frost_graves, type: ground_zone, element: frost, count: 3, cooldown: 13, cast: 1.2, radius: 3, duration: 8, interval: 0.5, coefficient: 0.35, effect: {id: chill, seconds: 3}}
+      - at: 0.55
+        say: "\"관 뚜껑 닫아. 아직 덜 셌다.\""
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: coffin_lid, type: shield_phase, summon: frozen_chorister, count: 3, duration: 25, cast: 1.5, hp_below: 0.55}
+          - {id: lid_bash, type: charge, element: physical, cooldown: 10, cast: 1.0, length: 14, width: 1.6, speed: 1.2, coefficient: 1.7, knockback: 1.3, range: [4, 16]}
+      - at: 0.25
+        say: "\"…다들 어디 갔어. 점호 시간인데.\""
+        abilities:
+          - {id: rime_breath, type: aoe_pulse, element: frost, cooldown: 12, cast: 1.4, radius: 7, coefficient: 1.6, knockback: 0.8, effect: {id: chill, seconds: 3}}
+          - {id: roll_call, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+  lore:
+    - "설원 기사단 묘실을 지키던 늙은 병사. 관 뚜껑 하나를 방패로 든다. 그 관이 자기 관이라고 한다. 아직 안 누웠다."
+
+# ---------------------------------------------------------------- 가라앉은 수문: 뿌리 수문지기
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.3
+    parts:
+      - {model: mob_body/rift_crypt_warden_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_crypt_warden_rm_a, mob_body/rift_crypt_warden_rm, mob_body/rift_crypt_warden_rm_b, mob_body/rift_crypt_warden_rm], attack: mob_body/rift_crypt_warden_rm_atk}
+rift_sluice_root:
+  name: 뿌리 수문지기
+  entity: iron_golem
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 1.05
+  damage: 0.95
+  defense: 1.1
+  scale: 1.35
+  speed: 0.8
+  codex: elemental
+  resist: {physical: 0.9, frost: 0.8}
+  weakness: fire
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.bogborn.ambient, pitch: 0.7, volume: 1.4}
+    hurt: {sound: resona:mob.bogborn.hurt, pitch: 0.7}
+    death: {sound: resona:mob.bogborn.death, pitch: 0.6, volume: 1.8}
+  spawn_particles: {particle: ash, count: 40, spread: 1.2, speed: 0.02}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: green, overlay: notched_10}
+    intro: "*수문 바퀴가 뿌리째 돌아간다. 물 대신 거머리가 쏟아진다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_sluice_root_rm_cast}
+        abilities:
+          - {id: leech_spill, type: summon, summon: bog_leech, count: 3, max_summons: 5, cooldown: 18, cast: 1.4}
+          - {id: root_drink, type: heal_allies, cooldown: 14, cast: 1.5, heal: 0.06, radius: 12}
+          - {id: root_spike, type: ground_zone, element: physical, count: 2, cooldown: 12, cast: 1.2, radius: 2.5, duration: 6, interval: 0.5, coefficient: 0.35, effect: {id: bind, seconds: 1}}
+      - at: 0.6
+        say: "*수문이 한 칸 열린다. 잿물이 방 안으로 밀려든다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: sluice_flood, type: aoe_pulse, element: frost, cooldown: 13, cast: 1.5, radius: 8, coefficient: 1.6, knockback: 1.2}
+          - {id: root_lash, type: beam, element: physical, cooldown: 10, cast: 1.2, length: 12, width: 1.0, coefficient: 1.8}
+      - at: 0.3
+        say: "*뿌리가 벽돌을 뚫고 나온다. 방이 좁아진다."
+        abilities:
+          - {id: deep_roots, type: enrage, damage_bonus: 0.4, speed_bonus: 0.1}
+  lore:
+    - "수문 관리소를 통째로 삼킨 맹그로브. 줄기 구멍에 관리인 등불이 걸려 있다. 거머리를 다 떼어 내면 마르기 시작한다."
+
+# ---------------------------------------------------------------- 공허 성당: 성당 지휘자
+  body:
+    hide_base: true
+    shadow: 1.0
+    plate_lift: 0.4
+    parts:
+      - {model: mob_body/rift_sluice_root_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_sluice_root_rm_a, mob_body/rift_sluice_root_rm, mob_body/rift_sluice_root_rm_b, mob_body/rift_sluice_root_rm], attack: mob_body/rift_sluice_root_rm_atk}
+rift_choir_conductor:
+  name: 성당 지휘자
+  entity: husk
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 0.95
+  damage: 1.05
+  defense: 1.0
+  scale: 1.7
+  speed: 0.95
+  codex: cultist
+  resist: {void: 0.5}
+  weakness: holy
+  loot: rift_guardian
+  gold: [120, 200]
+  attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
+  sounds:
+    ambient: {sound: resona:mob.choir.ambient, pitch: 0.6, volume: 1.4}
+    hurt: {sound: resona:mob.choir.hurt, pitch: 0.65}
+    death: {sound: resona:mob.choir.death, pitch: 0.55, volume: 1.8}
+  spawn_particles: {particle: reverse_portal, count: 40, spread: 1.2, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: purple, overlay: notched_10}
+    intro: "*빈 성가대석 앞에서 지휘봉이 올라간다. 아무도 일어나지 않는데 박자는 시작된다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_choir_conductor_rm_cast}
+        abilities:
+          - {id: chorus_fan, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 12, spread: 150, speed: 0.5, cooldown: 9, cast: 1.2, coefficient: 0.6}
+          - {id: downbeat, type: aoe_pulse, element: void, cooldown: 12, cast: 1.3, radius: 6, coefficient: 1.6, knockback: 1.0}
+      - at: 0.6
+        say: "*빈 자리 여섯이 한꺼번에 숨을 들이쉰다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: full_chorus, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 18, spread: 180, speed: 0.45, cooldown: 11, cast: 1.4, coefficient: 0.55}
+          - {id: held_note, type: aoe_pulse, element: void, cooldown: 14, cast: 1.8, radius: 12, inner: 4, coefficient: 1.7, knockback: 0.4}
+          - {id: rest_bar, type: teleport_behind, element: void, cooldown: 12, cast: 0.6, coefficient: 1.2, range: [5, 22]}
+      - at: 0.3
+        say: "*지휘봉이 부러진다. 손으로 박자를 젓는다."
+        abilities:
+          - {id: fortissimo, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+  lore:
+    - "성가대가 다 이름을 바치고 나간 뒤에도 남은 지휘자. 빈 자리마다 두건을 걸어 두고 박자를 맞춘다. 탄은 부채꼴로 오니 틈을 보고 들어간다."
+
+# ---------------------------------------------------------------- 종루 지하: 추 없는 종
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.3
+    parts:
+      - {model: mob_body/rift_choir_conductor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_choir_conductor_rm_a, mob_body/rift_choir_conductor_rm, mob_body/rift_choir_conductor_rm_b, mob_body/rift_choir_conductor_rm], attack: mob_body/rift_choir_conductor_rm_atk}
+rift_tongueless_bell:
+  name: 추 없는 종
+  entity: iron_golem
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 1.05
+  damage: 1.0
+  defense: 1.3
+  scale: 1.3
+  speed: 0.9
+  codex: construct
+  resist: {void: 0.6, physical: 0.85}
+  weakness: holy
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.bellshard.ambient, pitch: 0.6, volume: 1.5}
+    hurt: {sound: resona:mob.bellshard.hurt, pitch: 0.6}
+    death: {sound: resona:mob.bellshard.death, pitch: 0.5, volume: 2.0}
+  spawn_particles: {particle: white_ash, count: 40, spread: 1.2, speed: 0.02}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: purple, overlay: notched_10}
+    intro: "*주조실 천장에서 종 하나가 떨어진다. 깨지지 않는다. 다리를 펴고 일어선다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_tongueless_bell_rm_cast}
+        abilities:
+          - {id: bell_drop, type: leap_slam, element: physical, cooldown: 7, cast: 1.2, radius: 4.5, coefficient: 1.9, knockback: 1.0, range: [4, 20]}
+          - {id: dead_air, type: ground_zone, element: void, count: 2, cooldown: 13, cast: 1.2, radius: 3, duration: 7, interval: 0.5, coefficient: 0.3, effect: {id: silence, seconds: 1.5}}
+      - at: 0.6
+        say: "*종 안쪽이 보랏빛으로 달아오른다. 소리는 여전히 안 난다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: mute_ring, type: aoe_pulse, element: void, cooldown: 13, cast: 1.6, radius: 10, inner: 3.5, coefficient: 1.5, knockback: 0.4, effect: {id: silence, seconds: 2}}
+          - {id: bell_hop, type: leap_slam, element: physical, cooldown: 5, cast: 1.0, radius: 3.5, coefficient: 1.4, knockback: 0.8, range: [3, 16]}
+      - at: 0.25
+        say: "*종 입술에 금이 간다. 금 사이로 숨소리 같은 게 샌다."
+        abilities:
+          - {id: crack_open, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+  lore:
+    - "종루 지하 주조실에서 추를 달기 전에 버려진 종. 쳐도 소리가 안 나서 교단이 아꼈다. 종 바로 밑, 입 안쪽에 서면 침묵이 닿지 않는다."
+
+# ---------------------------------------------------------------- 어느 테마든: 장막 자락
+  body:
+    hide_base: true
+    shadow: 1.1
+    plate_lift: 0.4
+    parts:
+      - {model: mob_body/rift_tongueless_bell_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_tongueless_bell_rm_a, mob_body/rift_tongueless_bell_rm, mob_body/rift_tongueless_bell_rm_b, mob_body/rift_tongueless_bell_rm], attack: mob_body/rift_tongueless_bell_rm_atk}
+rift_veil_fold:
+  name: 장막 자락
+  entity: husk
+  rank: boss
+  tags: [rift_guardian]
+  level: [70, 70]
+  hp: 1.0
+  damage: 1.0
+  defense: 1.0
+  scale: 1.6
+  speed: 0.95
+  codex: aberration
+  resist: {void: 0.4}
+  weakness: holy
+  loot: rift_guardian
+  gold: [120, 200]
+  sounds:
+    ambient: {sound: resona:mob.whisper.ambient, pitch: 0.6, volume: 1.4}
+    hurt: {sound: resona:mob.whisper.hurt, pitch: 0.6}
+    death: {sound: resona:mob.whisper.death, pitch: 0.5, volume: 1.8}
+  spawn_particles: {particle: reverse_portal, count: 60, spread: 1.4, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 300
+    bar: {color: purple, overlay: notched_12}
+    intro: "*방 한가운데 장막이 한 자락 늘어져 있다. 바깥 항구 앞의 그 장막과 같은 색이다."
+    phases:
+      - at: 1.0
+        frames:
+          - {cast: mob_body/rift_veil_fold_rm_cast}
+        abilities:
+          - {id: veil_sweep, type: beam, element: void, sweep: 45, cooldown: 16, cast: 1.8, length: 16, width: 0.9, coefficient: 1.4, duration: 6.0, interval: 0.25}
+          - {id: step_through, type: teleport_behind, element: void, cooldown: 10, cast: 0.6, coefficient: 1.3, range: [5, 22]}
+      - at: 0.6
+        say: "*자락 끝이 풀리며 방바닥에 스민다."
+        transition: 1.5
+        damage_bonus: 0.15
+        abilities:
+          - {id: fray, type: ground_zone, element: void, count: 3, cooldown: 13, cast: 1.2, radius: 3, duration: 7, interval: 0.5, coefficient: 0.35}
+          - {id: twin_sweep, type: beam, element: void, count: 2, sweep: -40, cooldown: 18, cast: 2.0, length: 15, width: 0.9, coefficient: 1.3, duration: 5.0, interval: 0.25}
+      - at: 0.3
+        say: "*틈 사이로 바깥 바다 냄새가 난다."
+        abilities:
+          - {id: torn_edge, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+  lore:
+    - "항구 앞 장막에서 떨어져 나온 자락. 균열이 깊을수록 자주 보인다고 자하가 말했다. 돌면서 긋는 빛줄기는 도는 방향을 보고 같이 걸으면 된다."
+  body:
+    hide_base: true
+    shadow: 0.6
+    plate_lift: 0.3
+    bob: 0.12
+    parts:
+      - {model: mob_body/rift_veil_fold_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_veil_fold_rm_a, mob_body/rift_veil_fold_rm, mob_body/rift_veil_fold_rm_b, mob_body/rift_veil_fold_rm], attack: mob_body/rift_veil_fold_rm_atk}
+
+# ---------------------------------------------------------------- 유리 재단사가 거울에서 꺼내는 거울상
+# 생성 그룹 없이 재단사의 fitting/last_fitting 소환으로만 나온다(tags: [summoned], MobContentTest 가 소환처를 확인한다).
+# 몸은 재단사 모형을 그대로 쓰고 크기만 작다.
+tailor_reflection:
+  name: 재단사 거울상
+  entity: husk
+  tags: [summoned]
+  level: [70, 70]
+  hp: 0.3
+  damage: 0.6
+  defense: 0.6
+  scale: 1.05
+  speed: 1.1
+  codex: construct
+  resist: {lightning: 0.7}
+  weakness: physical
+  loot: rift_normal
+  sounds:
+    ambient: {sound: resona:mob.glass.ambient, pitch: 1.3}
+    hurt: {sound: resona:mob.glass.hurt, pitch: 1.3}
+    death: {sound: resona:mob.glass.death, pitch: 1.4}
+  spawn_particles: {particle: end_rod, count: 12, spread: 0.6, speed: 0.04}
+  abilities:
+    - {id: reflected_pin, type: projectile_volley, projectile: orb, model: mob/orb_prism, element: lightning, count: 2, spread: 20, speed: 0.8, cooldown: 6, cast: 0.8, coefficient: 0.5}
+  lore:
+    - "재단사 거울에 비친 쪽이 걸어 나온 것. 치면 쨍 하고 금이 간다. 두세 번이면 부서진다."
+  body:
+    hide_base: true
+    shadow: 0.45
+    plate_lift: 0.3
+    parts:
+      - {model: mob_body/rift_mirror_tailor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_mirror_tailor_rm_a, mob_body/rift_mirror_tailor_rm, mob_body/rift_mirror_tailor_rm_b, mob_body/rift_mirror_tailor_rm], attack: mob_body/rift_mirror_tailor_rm_atk}

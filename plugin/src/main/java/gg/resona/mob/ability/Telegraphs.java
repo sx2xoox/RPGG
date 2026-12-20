@@ -144,4 +144,48 @@ public final class Telegraphs {
         }
         circle(center, radius, 0, e);
     }
+
+    /** Safe inner ring of a ring pulse: a bright white dotted circle players step into (the inside is not hit). */
+    public static void safeRing(Location center, double radius) {
+        World w = center.getWorld();
+        if (w == null || radius <= 0) return;
+        Color c = Color.fromRGB(0xF4EFE2);
+        double y = center.getY() + 0.2;
+        int points = (int) Math.clamp(Math.round(radius * 5), 8, 64);
+        for (int i = 0; i < points; i += 1) {
+            if (i % 3 == 2) continue;
+            double a = Math.PI * 2 * i / points;
+            dust(w, center.getX() + Math.cos(a) * radius, y, center.getZ() + Math.sin(a) * radius, c, 1.3f);
+        }
+    }
+
+    /** Impact of a ring pulse: the burst only between the safe ring and the outer radius. */
+    public static void ringBurst(Location at, double inner, double radius, Element e) {
+        World w = at.getWorld();
+        if (w == null) return;
+        Color c = color(e);
+        int points = (int) Math.clamp(Math.round(radius * 10), 12, 140);
+        for (int i = 0; i < points; i++) {
+            double a = Math.PI * 2 * i / points;
+            double r = inner + (radius - inner) * (0.15 + 0.85 * ((i * 37) % 11) / 10.0);
+            dust(w, at.getX() + Math.cos(a) * r, at.getY() + 0.2, at.getZ() + Math.sin(a) * r, c, 1.4f);
+        }
+    }
+
+    /**
+     * Turning direction of a sweeping beam: a short arc of dots from the aim line toward the side it will turn,
+     * so players know which way to run.
+     */
+    public static void sweepArrow(Location base, double dx, double dz, double degreesPerSecond, double radius, Element e) {
+        World w = base.getWorld();
+        if (w == null || radius <= 0) return;
+        Color c = color(e);
+        double start = Math.atan2(dz, dx);
+        double sign = Math.signum(degreesPerSecond);
+        double y = base.getY() - 0.7;
+        for (int i = 1; i <= 8; i++) {
+            double a = start + sign * Math.toRadians(5.0 * i);
+            dust(w, base.getX() + Math.cos(a) * radius, y, base.getZ() + Math.sin(a) * radius, c, 0.6f + 0.1f * i);
+        }
+    }
 }
