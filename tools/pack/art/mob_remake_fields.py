@@ -309,70 +309,76 @@ HAWK = {"back": ["leather.0", "leather.1", "parch.1", "parch.2"], "belly": ["par
 
 
 def breeze_hawk(ident="breeze_hawk", c=HAWK):
-    """Big field hawk, final size (part scale 1.43 x 0.7): thick body, hooked beak, golden eyes, broad wings whose
-    primaries are hollow pipe-quills (open slots between them), fanned barred tail; dive folds the wings."""
-    r = Rig(f"{ident}_body", f"{ident}: big field hawk, pipe-quill primaries with slots, barred fan tail, dive pose",
+    """Big field hawk (§7 polish: volume from every side): deep keel-chested body with a mantle of back feathers, big
+    hooded head with a hooked beak and golden eyes, gull-bent wings (inner wing raised, hand level) built in three
+    layers - thick arm, covert row, five hollow pipe-quill primaries stepped in height with open slots - and a wide
+    barred fan tail. Flap frames swing the whole wing up / down; the dive folds the wings back and thrusts the talons."""
+    r = Rig(f"{ident}_body", f"{ident}: big field hawk, gull-bent layered wings, pipe-quill primaries, fan tail, dive pose",
             tex=128)
     back = mat(c["back"], lay(on("up", lambda x, y, w, h: c["bar"] if y % 3 == 2 else None)), bottom=c["belly"][1])
     belly = mat(c["belly"], on(SIDES_ + ("down",), lambda x, y, w, h: c["bar"] if (y % 3 == 1 and x % 2 == 0) else None))
     covert = mat(c["back"], lay(on("up", lambda x, y, w, h: c["bar"] if (x + y) % 4 == 0 else None),
-                                on("down", lambda x, y, w, h: c["belly"][2] if x % 2 else c["belly"][1])))
+                                on("down", lambda x, y, w, h: c["belly"][2] if x % 2 else c["belly"][1]),
+                                on(SIDES_, lambda x, y, w, h: c["belly"][2] if y == h - 1 else None)))
+    scap = mat(c["back"][1:] + ["parch.3"], on("up", lambda x, y, w, h: c["back"][0] if x % 2 == 0 and y % 2 == 0 else None))
     quill = mat(c["tip"] + ["parch.2"], lay(on("up", lambda x, y, w, h: "parch.1" if y % 3 == 0 else None),
                                             on("down", lambda x, y, w, h: c["belly"][1] if y % 3 else c["bar"])))
-    frames = {"main": (0, 0), "up": (22.5, 22.5), "down": (-22.5, -22.5), "atk": (0, 0)}
+    frames = {"main": (22.5, -45), "up": (45, -22.5), "down": (-22.5, 0), "atk": (0, 0)}
     for fr, (w1, w2) in frames.items():
         r.frame(fr)
         dive = fr == "atk"
-        Y = 9  # body axis height
+        Y = 10  # body axis height
         with r.rot("x", 22.5 if dive else 0, (8, Y, 8)):
-            # body: chest, back, belly
-            r.box((5, Y - 3, 2), (11, Y + 3, 13), back, name="body")
-            r.box((5.4, Y - 3.6, 3), (10.6, Y - 0.5, 11), belly, name="breast")
-            # head: rounded skull, brow shelf, hooked beak, eyes on the sides + front
-            eyes = rows({"_": {"e": c["eye"], "p": c["pupil"], "b": "leather.0"}, "rows": ["b....b", "ep..pe"], "y": 1})
-            r.box((5.5, Y - 1.5, -2.5), (10.5, Y + 3.5, 2.5), mat(c["back"], lay(eyes, on(("east", "west"), lambda x, y, w, h:
-                  c["pupil"] if (x, y) == (1, 2) else c["eye"] if (x, y) in ((1, 1), (2, 2), (0, 2)) else None))),
-                  name="head")
-            r.box((5.3, Y + 2.2, -2.8), (10.7, Y + 3.0, 0.5), solid("leather.0"), name="brow")
-            r.box((6.8, Y - 0.5, -4.5), (9.2, Y + 1.8, -2.5), mat(c["beak"]), name="beak")
-            r.box((7.1, Y - 1.8, -5.2), (8.9, Y + 0.2, -3.8), mat(c["beak"][:2] + ["ink.3"]), name="beak_hook")
-            r.box((5.6, Y - 1.6, -1.4), (10.4, Y - 0.6, 1.5), solid(c["belly"][3]), name="throat")
-            # tail fan: three barred feathers spreading
-            for i, ang in enumerate((-22.5, 0, 22.5)):
-                with r.rot("y", ang, (8, Y, 13)):
-                    r.box((6.6, Y - 0.4, 12.5), (9.4, Y + 0.6, 20), mat(c["tip"] + ["parch.2"], on(("up", "down"), lambda x, y, w, h:
-                          c["bar"] if y % 3 == 2 else ("parch.2" if x == 1 else None))), name=f"tail{i}")
+            r.box((4.6, Y - 3.4, 1.6), (11.4, Y + 3.2, 13.4), back, name="body")
+            r.box((5.0, Y - 4.8, 2.4), (11.0, Y - 1.0, 11.0), belly, name="breast")
+            r.box((5.8, Y - 5.6, 3.4), (10.2, Y - 3.0, 9.0), belly, name="keel")
+            r.box((5.0, Y + 2.6, 3.0), (11.0, Y + 4.0, 11.0), scap, name="mantle")
+            r.box((5.8, Y + 1.0, 12.4), (10.2, Y + 2.6, 15.0), back, name="rump")
+            # head: big rounded skull with a brow hood, hooked beak, eyes front + sides
+            eyes = rows({"_": {"e": c["eye"], "p": c["pupil"], "b": "leather.0"}, "rows": ["b......b", "ep....pe"], "y": 1})
+            side_eye = on(("east", "west"), lambda x, y, w, h: c["pupil"] if (x, y) == (1, 2) else
+                          c["eye"] if (x, y) in ((1, 1), (2, 2), (0, 2)) else None)
+            r.box((4.8, Y - 1.8, -3.4), (11.2, Y + 4.4, 2.6), mat(c["back"], lay(eyes, side_eye)), name="head")
+            r.box((4.6, Y + 3.0, -3.8), (11.4, Y + 4.0, 0.6), solid("leather.0"), name="brow")
+            r.box((6.6, Y - 0.6, -5.6), (9.4, Y + 2.2, -3.4), mat(c["beak"]), name="beak")
+            r.box((7.0, Y - 2.0, -6.4), (9.0, Y + 0.4, -4.8), mat(c["beak"][:2] + ["ink.3"]), name="beak_hook")
+            r.box((5.2, Y - 2.6, -2.6), (10.8, Y - 0.6, 1.8), solid(c["belly"][3]), name="throat")
+            # tail fan: five barred feathers spreading
+            for i, ang in enumerate((-45, -22.5, 0, 22.5, 45)):
+                dx = (i - 2) * 0.9 if dive else 0  # the dive closes the fan (no second rotation axis under the pitch)
+                with r.rot("y", 0 if dive else ang, (8, Y + 1, 14)):
+                    r.box((6.4 + dx, Y + 0.6 - abs(i - 2) * 0.2, 13.5), (9.6 + dx, Y + 1.6 - abs(i - 2) * 0.2, 22.5 - abs(i - 2) * 1.2),
+                          mat(c["tip"] + ["parch.2"], on(("up", "down"), lambda x, y, w, h: c["bar"] if y % 3 == 2 else
+                              ("parch.2" if x == 1 else None))), name=f"tail{i}")
             # talons: tucked under in flight, thrust forward in the dive
-            for side, x in (("l", 6), ("r", 9)):
-                with r.rot("x", 90 if dive else 22.5, (x + 0.5, Y - 3, 9)):
-                    r.box((x - 0.2, Y - 6, 8.4), (x + 1.2, Y - 3, 9.6), mat(c["talon"]), name=f"shank_{side}")
-                    r.box((x - 0.5, Y - 7, 7.4), (x + 1.5, Y - 6, 9.8), mat(c["talon"]), name=f"foot_{side}")
-                    r.box((x - 0.4, Y - 7.8, 7.0), (x + 1.4, Y - 7.0, 7.8), solid("ink.1"), name=f"claw_{side}")
-            # wings: inner arm + outer hand with five hollow pipe quills and open slots between them
+            for side, x in (("l", 5.8), ("r", 9.0)):
+                with r.rot("x", 90 if dive else 22.5, (x + 0.6, Y - 3, 9)):
+                    r.box((x - 0.2, Y - 6.4, 8.3), (x + 1.4, Y - 3, 9.7), mat(c["belly"]), name=f"thigh_{side}")
+                    r.box((x - 0.6, Y - 7.4, 7.2), (x + 1.8, Y - 6.4, 9.9), mat(c["talon"]), name=f"foot_{side}")
+                    r.box((x - 0.5, Y - 8.2, 6.7), (x + 1.7, Y - 7.4, 7.6), solid("ink.1"), name=f"claw_{side}")
+            # wings: arm (thick) -> hand; covert row over the arm, stepped pipe quills with slots
             for side, sgn in (("l", -1), ("r", 1)):
-                xr = 5 if sgn < 0 else 11
-                fold = dive
-                w_in = (-45 if sgn < 0 else 45) if fold else (-w1 if sgn < 0 else w1)
-                with r.rot("z", w_in * (1 if not fold else 1), (xr, Y + 1, 6)):
-                    if fold:
-                        # folded: wing laid back along the body flank
-                        with r.rot("y", -sgn * 0, (xr, Y + 1, 6)):
-                            x0, x1 = (xr - 2, xr) if sgn < 0 else (xr, xr + 2)
-                            r.box((x0, Y - 1, 3), (x1, Y + 3, 16), covert, name=f"wing_in_{side}")
-                            r.box((x0 + 0.3 * sgn, Y - 0.5, 14), (x1 + 0.3 * sgn, Y + 2.5, 22), quill, name=f"wing_out_{side}")
-                        continue
-                    x0, x1 = (xr - 8, xr) if sgn < 0 else (xr, xr + 8)
-                    r.box((x0, Y, 3.5), (x1, Y + 1.6, 11.5), covert, name=f"wing_in_{side}")
+                xr = 4.8 if sgn < 0 else 11.2
+                if dive:  # folded back along the flanks, tips crossing over the tail
+                    x0, x1 = (xr - 2.2, xr) if sgn < 0 else (xr, xr + 2.2)
+                    r.box((x0, Y - 1.4, 2.0), (x1, Y + 3.4, 15.0), covert, name=f"wing_in_{side}")
+                    r.box((x0 - 0.8 * sgn, Y - 0.6, 13.5), (x1 - 0.8 * sgn, Y + 2.6, 23.0), quill, name=f"wing_out_{side}")
+                    continue
+                with r.rot("z", w1 if sgn > 0 else -w1, (xr, Y + 1, 6)):
+                    x0, x1 = (xr - 8.5, xr) if sgn < 0 else (xr, xr + 8.5)
+                    r.box((x0, Y - 0.4, 2.6), (x1, Y + 2.2, 12.0), covert, name=f"wing_in_{side}")
+                    r.box((x0, Y + 2.2, 3.2), (x1 - 1.0 * sgn if sgn > 0 else x1, Y + 3.0, 9.0), scap, name=f"covert_{side}")
                     xe = x0 if sgn < 0 else x1
-                    with r.rot("z", -w2 if sgn < 0 else w2, (xe, Y + 0.8, 6)):
-                        hx0, hx1 = (xe - 6, xe) if sgn < 0 else (xe, xe + 6)
-                        r.box((hx0, Y + 0.1, 3.5), (hx1, Y + 1.3, 10.5), covert, name=f"wing_mid_{side}")
+                    with r.rot("z", w2 if sgn > 0 else -w2, (xe, Y + 0.9, 6)):
+                        hx0, hx1 = (xe - 6.5, xe) if sgn < 0 else (xe, xe + 6.5)
+                        r.box((hx0, Y - 0.1, 2.8), (hx1, Y + 1.7, 11.0), covert, name=f"wing_mid_{side}")
                         tip = hx0 if sgn < 0 else hx1
-                        for i in range(5):  # pipe quills fanning back, slots between
-                            z0 = 3.5 + i * 1.6
-                            ln = 6.5 - abs(i - 1) * 0.7
+                        for i in range(5):  # pipe quills fanning back, stepped down, slots between
+                            z0 = 2.8 + i * 1.75
+                            ln = 7.0 - abs(i - 1) * 0.8
+                            dy = -i * 0.25
                             qx0, qx1 = (tip - ln, tip + 0.5) if sgn < 0 else (tip - 0.5, tip + ln)
-                            r.box((qx0, Y + 0.3, z0), (qx1, Y + 1.1, z0 + 1.0), quill, name=f"quill{i}_{side}")
+                            r.box((qx0, Y + 0.2 + dy, z0), (qx1, Y + 1.3 + dy, z0 + 1.1), quill, name=f"quill{i}_{side}")
     k.ground(r, floating=True)
     return r
 
@@ -389,81 +395,109 @@ BOAR = {"hide": ["leather.0", "leather.1", "leather.2", "leather.3"], "bristle":
 
 
 def song_boar(ident="song_boar", c=BOAR, king=False):
-    """Low, long reed-bed boar: humped shoulders, short legs, long tapering snout, a throat sac that swells
-    (the 'song'), reed crest down the back, pipe tusks with holes. Attack: head down, tusks forward, sac full."""
-    r = Rig(f"{ident}_body", f"{ident}: low long reed-bed boar, swelling throat sac, reed crest, pipe tusks", tex=128)
-    hide = mat(c["hide"], lay(on(SIDES_, lambda x, y, w, h: c["hide"][1] if (x % 4 == 1 and 0 < y < h - 2 and y % 3 != 2) else None),
-                              on("up", lambda x, y, w, h: c["hide"][2] if (x + y) % 4 == 0 else None)),
-               bottom=c["belly"][1])
+    """Reed-bed boar (§7 polish, no hoglin box): a wedge body - tall humped shoulders with a bristle mane falling to
+    narrow low hips - on short thin legs, a long tapering snout, ears laid back, a round throat sac that swells like a
+    bullfrog's (the 'song'), and a pan-pipe crest: a graduated row of hollow reeds bound with cord standing over the
+    shoulders. Attack: body pitched forward, head down with pipe tusks out, sac fully blown, hind legs kicking back.
+    The reed king (king=True) adds a hanging moss mane, gnarled root feet, a pipe-reed crown and a longer crest."""
+    r = Rig(f"{ident}_body", f"{ident}: wedge-bodied reed boar, pan-pipe crest, swelling throat sac, pipe tusks", tex=128)
+    H = c["hide"]
+    hide = mat(H, lay(on(SIDES_, lambda x, y, w, h: H[1] if (0 < y < h - 1 and (x + y) % 5 == 0) else
+                         H[3] if (0 < y < h - 2 and (x + y) % 5 == 1 and y % 2 == 0) else None),
+                      on("up", lambda x, y, w, h: c["bristle"] if x % 2 == 0 else None)), bottom=c["belly"][1])
+    belly = mat(c["belly"], vstripes(c["belly"][0], 3))
+    mane = mat([c["bristle"], c["bristle"], H[0], H[1]], lay(on(SIDES_, lambda x, y, w, h: H[1] if x % 2 else None), rag(1, 1)))
+    reed = mat(c["reed"], lay(hstripes(c["reed"][0], 4), on("up", lambda x, y, w, h: c["hole"])))
     for fr in WALK:
         r.frame(fr)
         atk = fr == "atk"
-        sw = {"main": 0, "a": 22.5, "b": -22.5, "atk": -22.5}[fr]
+        sw = {"main": 0, "a": 22.5, "b": -22.5, "atk": 0}[fr]
         hoof = mat(c["hoof"])
-        legs = [(4.0, 7.0, 0.5, 3.5, 7, 3.5, 1, hide, mat(c["hide"][:3]), hoof, 0),
-                (9.0, 12.0, 0.5, 3.5, 7, 3.5, -1, hide, mat(c["hide"][:3]), hoof, 0),
-                (4.2, 7.2, 14, 17, 7, 3.5, -1, hide, mat(c["hide"][:3]), hoof, 22.5 if atk else 0),
-                (8.8, 11.8, 14, 17, 7, 3.5, 1, hide, mat(c["hide"][:3]), hoof, 22.5 if atk else 0)]
-        k.quad_legs(r, legs, sw if not atk else 0)
-        # body: humped shoulders, long barrel, tucked rump
-        r.box((3.2, 6, -1), (12.8, 15, 7), hide, name="shoulders")
-        r.box((3.6, 5.5, 6), (12.4, 13.5, 16), hide, name="barrel")
-        r.box((4.2, 6, 15.5), (11.8, 12.5, 18.5), hide, name="rump")
-        r.box((7.4, 10, 18.4), (8.6, 11, 21), mat(c["hide"][:3]), name="tail")
-        r.box((7.0, 8.5, 20.5), (9.0, 10.5, 21.5), solid(c["bristle"]), name="tail_tuft")
-        # reed crest standing on the spine (tall at the hump, shorter to the rump)
-        for i, (z, hgt) in enumerate(((-0.5, 9), (1.5, 11), (3.5, 10), (5.5, 8), (8, 6.5), (10.5, 5), (13, 4))):
-            x = 7.4 if i % 2 else 8.0
-            ang = -22.5 if i % 3 == 0 else (22.5 if i % 3 == 1 else 0)
-            base = 15 if z < 7 else 13.5
+        shin = mat(H[:3])
+        # legs: short and thin; the attack braces the forelegs and kicks the hind legs back
+        fl = [(4.4, 6.8, 0.6, 3.0, 6.5, 3.2, 1, hide, shin, hoof, 0), (9.2, 11.6, 0.6, 3.0, 6.5, 3.2, -1, hide, shin, hoof, 0)]
+        hl = [(5.0, 7.4, 13.6, 16.0, 7.0, 3.6, -1, hide, shin, hoof, 0), (8.6, 11.0, 13.6, 16.0, 7.0, 3.6, 1, hide, shin, hoof, 0)]
+        if atk:
+            for l in fl:
+                k.quad_legs(r, [l[:6] + (1,) + l[7:]], 22.5, name=f"fleg{l[0]:.0f}")
+            for l in hl:
+                k.quad_legs(r, [l[:6] + (1,) + l[7:]], -45, name=f"hleg{l[0]:.0f}")
+        else:
+            k.quad_legs(r, fl + hl, sw)
+        if king:  # gnarled root feet: splayed toes over the hooves
+            for i, (x, z) in enumerate(((5.6, 1.8), (10.4, 1.8), (6.2, 14.8), (9.8, 14.8))):
+                if atk and z > 10:
+                    continue
+                for j, (dx, dz) in enumerate(((-1.6, -0.6), (1.6, -0.6), (0, -1.8))):
+                    r.box((x + dx - 0.6, 0, z + dz - 0.6), (x + dx + 0.6, 0.9, z + dz + 0.6), mat(c["hoof"]), name=f"root{i}{j}")
+        lean = 22.5 if atk else 0
+        with r.rot("x", -lean, (8, 3, 2)):
+            # wedge body: tall shoulders -> narrow low hips (corner-inset boxes round it off)
+            r.box((3.4, 5.0, -1.0), (12.6, 15.0, 7.0), hide, name="chest")
+            r.box((4.3, 4.4, -1.6), (11.7, 16.2, 6.4), hide, name="chest_r")
+            r.box((4.0, 5.4, 6.5), (12.0, 13.6, 12.5), hide, name="mid")
+            r.box((4.8, 6.0, 12.0), (11.2, 12.2, 16.8), hide, name="hips")
+            r.box((5.6, 6.6, 16.4), (10.4, 11.2, 18.0), hide, name="rump")
+            r.box((5.0, 4.6, 0.0), (11.0, 5.6, 12.0), belly, name="belly")
+            r.box((7.5, 9.2, 17.8), (8.5, 10.2, 20.4), shin, name="tail")
+            r.box((7.0, 8.0, 20.2), (9.0, 10.4, 21.2), mat(c["reed"]), name="tail_tuft")
+            # bristle mane from the crown over the hump
+            r.box((6.6, 15.6, -2.2), (9.4, 17.6, 6.0), mane, name="mane")
+            r.box((7.0, 13.2, 6.0), (9.0, 14.8, 11.0), mane, name="mane_back")
+            # pan-pipe crest: graduated hollow reeds, bound with cord
+            crest = [(-0.6, 10), (0.8, 9), (2.2, 8), (3.6, 7), (5.0, 6), (6.4, 5), (7.8, 4)]
             if king:
-                hgt *= 1.6
-            with r.rot("x", 22.5, (x + 0.4, base, z)), r.rot("z", ang * 0.0, (x + 0.4, base, z)):
-                r.box((x, base - 1, z), (x + 0.9, base + hgt, z + 0.9), mat(c["reed"], hstripes(c["reed"][0], 4)), name=f"reed{i}")
-                r.box((x - 0.2, base + hgt - 2, z - 0.4), (x + 1.1, base + hgt, z + 1.3), mat([c["reed_tip"], "leather.2", "parch.2"]),
-                      name=f"reed_tip{i}")
-        # head: long tapering skull + snout disc, floppy ears, small eyes
-        with r.rot("x", 22.5 if atk else 0, (8, 11, 0)):
-            eye = pts({(1, 1): c["eye"], (0, 1): c["glint"]}, ("east",))
-            eye2 = pts({(-2, 1): c["eye"], (-1, 1): c["glint"]}, ("west",))
-            r.box((4.4, 6.5, -6), (11.6, 13.5, 0.5), mat(c["hide"], lay(eye, eye2, vstripes(c["bristle"], 3, 2))), name="skull")
-            r.box((5.4, 6.8, -10.5), (10.6, 11.5, -5.5), mat(c["hide"]), name="muzzle")
-            snout = rows({"_": {"o": c["hole"], "s": c["snout"][1]}, "rows": ["....", ".o.o"], "y": 1})
-            r.box((5.6, 7.0, -12), (10.4, 11.4, -10.4), mat(c["snout"], snout), name="snout")
-            r.box((4.2, 12, -3.5), (6.2, 14.5, -1.5), mat(c["hide"], rag(1, 1)), name="ear_l")
-            r.box((9.8, 12, -3.5), (11.8, 14.5, -1.5), mat(c["hide"], rag(1, 1)), name="ear_r")
-            with r.rot("x", -22.5, (5, 13, -2.5)):
-                r.box((3.4, 13.5, -3.2), (5.4, 15.5, -1.8), mat(c["hide"]), name="ear_tip_l")
-            with r.rot("x", -22.5, (11, 13, -2.5)):
-                r.box((10.6, 13.5, -3.2), (12.6, 15.5, -1.8), mat(c["hide"]), name="ear_tip_r")
-            # pipe tusks: hollow ivory tubes curving up out of the jaw, three dark holes each
-            tusk = mat(c["tusk"], on(SIDES_, lambda x, y, w, h: c["hole"] if (x == 0 and y in (1, 3)) else None))
-            for side, x in (("l", 4.6), ("r", 10.2)):
-                r.box((x, 6.5, -9.8), (x + 1.2, 8.0, -8.6), mat(c["tusk"]), name=f"tusk_root_{side}")
-                with r.rot("x", 22.5 if not atk else 67.5, (x + 0.6, 7.5, -9.2)):
-                    r.box((x, 7.5, -9.8), (x + 1.2, 12.5, -8.6), tusk, name=f"tusk_{side}")
-                    if c.get("trim"):
-                        r.box((x - 0.15, 11.5, -9.95), (x + 1.35, 12.6, -8.45), solid(c["trim"]), name=f"tusk_ring_{side}")
-            # throat sac: swells for the song / charge
-            sz = 1.6 if atk else 0.0
-            r.box((5.0, 3.8 - sz * 0.6, -7.5 - sz * 0.5), (11.0, 7.2, -1.0 + sz * 0.3),
-                  mat(c["sac"], on(SIDES_, lambda x, y, w, h: c["sac"][0] if (x + y) % 4 == 0 else None)), name="sac")
-            if king:
-                king_face(r, c)
+                crest = [(z, hh * 1.5) for z, hh in crest] + [(9.2, 4.5), (10.6, 3.5)]
+            with r.rot("x", 22.5, (8, 15.5, 3)):
+                for i, (z, hh) in enumerate(crest):
+                    x0 = 7.45 if i % 2 else 7.35
+                    r.box((x0, 14.5, z), (x0 + 1.2, 15.5 + hh, z + 1.2), reed, name=f"reed{i}")
+                    r.box((x0 - 0.15, 15.5 + hh - 1.0, z - 0.15), (x0 + 1.35, 15.5 + hh - 0.5, z + 1.35),
+                          solid(c["reed_tip"]), name=f"reed_ring{i}")
+                zb = crest[-1][0] + 1.3
+                r.box((7.1, 17.0, -0.8), (8.9, 18.0, zb), mat(["leather.0", "leather.1", "leather.2"]), name="cord")
+                if c.get("trim"):
+                    r.box((7.0, 18.6, -0.9), (9.0, 19.2, zb * 0.6), solid(c["trim"]), name="cord_gold")
+            if king:  # moss mane hanging from the chest and flanks
+                for i, (x, z, ln) in enumerate(((3.2, 0.5, 6), (3.0, 3.5, 5), (12.0, 0.5, 6), (12.2, 3.5, 5), (5.0, -1.8, 7),
+                                                (7.4, -2.0, 8), (9.8, -1.8, 7))):
+                    r.box((x, 12.0 - ln, z), (x + 1.4, 12.5, z + 1.4), mat(c["moss"], rag(1, 1)), name=f"moss{i}")
+            # head: long tapering skull, snout disc, laid-back ears
+            with r.rot("x", 22.5 if atk else 0, (8, 10, -1)):
+                eye = pts({(1, 1): c["eye"], (0, 1): c["glint"], (1, 0): H[0]}, ("east",))
+                eye2 = pts({(-2, 1): c["eye"], (-1, 1): c["glint"], (-2, 0): H[0]}, ("west",))
+                r.box((4.8, 6.6, -6.5), (11.2, 14.0, -0.5), mat(H, lay(eye, eye2, vstripes(c["bristle"], 3, 2))), name="skull")
+                r.box((5.6, 6.4, -10.5), (10.4, 12.0, -6.0), mat(H), name="muzzle")
+                r.box((6.4, 6.6, -13.0), (9.6, 10.2, -10.0), mat(H[1:]), name="snout")
+                snout = rows({"_": {"o": c["hole"]}, "rows": ["....", ".o.o", "...."], "y": 0})
+                r.box((6.1, 6.2, -13.8), (9.9, 10.6, -12.8), mat(c["snout"], snout), name="snout_disc")
+                r.box((5.0, 5.6, -9.5), (11.0, 6.8, -2.0), mat(H[:3]), name="jaw")
+                for side, x in (("l", 4.4), ("r", 9.6)):
+                    with r.rot("x", 45, (x + 1, 13.5, -2.0)):
+                        r.box((x, 13.0, -2.6), (x + 2.0, 18.0, -1.4), mat(H, rag(1, 1)), name=f"ear_{side}")
+                # pipe tusks: ivory tubes curving up out of the jaw, dark finger holes
+                tusk = mat(c["tusk"], on(SIDES_, lambda x, y, w, h: c["hole"] if (x == 0 and y in (1, 3)) else None))
+                for side, x in (("l", 4.7), ("r", 10.1)):
+                    r.box((x, 6.0, -10.2), (x + 1.2, 7.6, -9.0), mat(c["tusk"]), name=f"tusk_root_{side}")
+                    with r.rot("x", 67.5 if atk else 22.5, (x + 0.6, 7.2, -9.6)):
+                        r.box((x, 7.2, -10.2), (x + 1.2, 12.6, -9.0), tusk, name=f"tusk_{side}")
+                        if c.get("trim"):
+                            r.box((x - 0.15, 11.6, -10.35), (x + 1.35, 12.7, -8.85), solid(c["trim"]), name=f"tusk_ring_{side}")
+                # throat sac: a round bulb under the jaw, blown full on the charge
+                R = 5.2 if atk else 3.6
+                sac = mat(c["sac"], on(SIDES_ + ("up", "down"), lambda x, y, w, h: c["sac"][0] if (x + 2 * y) % 5 == 0 else None))
+                k.disc(r, (8, 5.6 - (0.8 if atk else 0), -4.8), R, 5.6 if atk else 4.6, sac, axis="x", name="sac")
+                if king:
+                    for i, (x, ln) in enumerate(((5.8, 6), (7.2, 8), (8.6, 7.5), (9.8, 5.5))):
+                        r.box((x, 6.4 - ln, -11.0), (x + 1.3, 6.8, -9.6), mat(c["moss"], rag(1, 1)), name=f"beard{i}")
+                    for i, (x, z, hh) in enumerate(((5.0, -5.0, 7), (6.6, -5.6, 9.5), (8.2, -5.8, 11), (9.8, -5.6, 9),
+                                                    (11.0, -5.0, 6.5), (5.8, -2.0, 8), (10.2, -2.0, 8))):
+                        r.box((x - 0.6, 13.8, z - 0.6), (x + 0.6, 13.8 + hh, z + 0.6),
+                              mat(c["reed"], on(SIDES_, lambda X, Y, W, HH: c["hole"] if Y % 3 == 1 and X == 0 else None)), name=f"crown{i}")
+                    r.box((4.6, 13.4, -6.6), (11.4, 14.4, -1.0), mat(["leather.0", "leather.1", "leather.2"]), name="crown_band")
+                    r.box((10.4, 6.6, -10.6), (11.4, 8.6, -9.4), solid(c["accent"]), name="tusk_knot")
     k.ground(r)
     return r
-
-
-def king_face(r, c):
-    """Reed king extras on the head: hanging moss beard and a crown of pipe reeds (holes, varied heights)."""
-    for i, (x, ln) in enumerate(((5.6, 6), (7.0, 8), (8.4, 7.5), (9.8, 5.5))):
-        r.box((x, 6.6 - ln, -8.5), (x + 1.4, 7.0, -6.5), mat(c["moss"], rag(1, 1)), name=f"beard{i}")
-    for i, (x, z, h) in enumerate(((4.8, -4.5, 7), (6.4, -5, 9.5), (8.0, -5.2, 11), (9.6, -5, 9), (11.0, -4.5, 6.5),
-                                   (5.6, -1.5, 8), (10.4, -1.5, 8))):
-        r.box((x - 0.6, 13.3, z - 0.6), (x + 0.6, 13.3 + h, z + 0.6),
-              mat(c["reed"], on(SIDES_, lambda X, Y, W, H: c["hole"] if Y % 3 == 1 and X == 0 else None)), name=f"crown{i}")
-    r.box((4.4, 13.0, -6.0), (11.6, 14.0, -0.5), mat(["leather.0", "leather.1", "leather.2"]), name="crown_band")
-    r.box((10.6, 7.0, -10.2), (11.6, 9.0, -9.0), solid(c["accent"]), name="tusk_knot")
 
 
 # ============================================================================================ reed_wisp
@@ -756,45 +790,65 @@ def ram_horn(r: Rig, x0, x1, cy, cz, c, side, cracked=False):
 
 
 def old_ram(ident="old_ram", c=RAM):
-    """Huge field ram: lumpy cream fleece with a shoulder hump and a thick ruff, long dark face with gold eyes and
-    a pale muzzle, two spiral horns in the body model - the left one cracked with a bell hanging from the crack.
-    Attack (horn charge / stomp): head down, horns forward, forelegs braced."""
-    r = Rig(f"{ident}_body", f"{ident}: huge field ram, lumpy fleece hump, spiral horns, cracked left horn with a bell", tex=128)
+    """Old hill ram (§7 polish, no sheep box): front-heavy like an argali bull - a shaggy cream fleece mantle over the
+    shoulders and chest rising to a hump and hanging in fringe locks, bare short-haired brown loins and slim hips, long
+    dark legs; head carried low with a Roman-nosed face, a long beard and two massive spiral horns, the left one
+    cracked with a bell hanging from the crack (the cry that rang the village bell). Attack: head driven down with
+    the horns forward, forelegs braced, hind legs shoving back."""
+    r = Rig(f"{ident}_body", f"{ident}: front-heavy old ram, fleece mantle and hump, bare hips, low horned head, cracked horn bell", tex=128)
     fleece = curls(c)
-    leg_p = mat(c["face"], vstripes(c["face"][1], 2))
+    F = c["face"]
+    hide = mat(F, lay(on(SIDES_, lambda x, y, w, h: F[1] if (x % 3 == 0 and y % 2 == 1) else None),
+                      on("up", lambda x, y, w, h: F[0] if x == w // 2 else None)), bottom=c["muzzle"][0])
+    leg_p = mat(F, vstripes(F[1], 2))
+    lock = mat(c["fleece"], lay(rag(1, 1), on(SIDES_, lambda x, y, w, h: c["fleece"][1] if x % 2 else None)))
     for fr in WALK:
         r.frame(fr)
         atk = fr == "atk"
         sw = {"main": 0, "a": 22.5, "b": -22.5, "atk": 0}[fr]
         hoof = mat(c["hoof"])
-        fb = -22.5 if atk else 0
-        legs = [(3.6, 6.4, 1.0, 3.8, 8, 4, 1, fleece, leg_p, hoof, 0), (9.6, 12.4, 1.0, 3.8, 8, 4, -1, fleece, leg_p, hoof, 0),
-                (3.8, 6.6, 14.0, 16.8, 8, 4, -1, fleece, leg_p, hoof, 0), (9.4, 12.2, 14.0, 16.8, 8, 4, 1, fleece, leg_p, hoof, 0)]
+        fl = [(4.0, 6.6, 1.2, 3.8, 9, 4.5, 1, hide, leg_p, hoof, 0), (9.4, 12.0, 1.2, 3.8, 9, 4.5, -1, hide, leg_p, hoof, 0)]
+        hl = [(4.8, 7.2, 13.8, 16.2, 10, 5.0, -1, hide, leg_p, hoof, 0), (8.8, 11.2, 13.8, 16.2, 10, 5.0, 1, hide, leg_p, hoof, 0)]
         if atk:
-            with r.rot("x", 22.5, (8, 8, 2)):
-                k.quad_legs(r, legs[:2], 0, name="fleg")
-            k.quad_legs(r, legs[2:], 0, name="hleg")
+            for l in fl:
+                k.quad_legs(r, [l[:6] + (1,) + l[7:]], 22.5, name=f"fleg{l[0]:.0f}")
+            for l in hl:
+                k.quad_legs(r, [l[:6] + (1,) + l[7:]], -22.5, name=f"hleg{l[0]:.0f}")
         else:
-            k.quad_legs(r, legs, sw)
-        # body: barrel, shoulder hump, ruff, lumps
-        r.box((2.6, 7, -0.5), (13.4, 17, 18), fleece, name="barrel")
-        r.box((3.2, 15.5, 0), (12.8, 19.5, 8), fleece, name="hump")
-        r.box((3.8, 17, 9), (12.2, 18.6, 15), fleece, name="back_lump")
-        r.box((2.2, 9, 3), (3.0, 15, 13), fleece, name="side_lump_l")
-        r.box((13.0, 9, 3), (13.8, 15, 13), fleece, name="side_lump_r")
-        r.box((6.8, 12, 17.8), (9.2, 15.5, 19.6), fleece, name="tail")
-        # neck + head
-        with r.rot("x", 45 if atk else 0, (8, 14, 0)):
-            r.box((3.6, 9, -4.5), (12.4, 18, 1), fleece, name="ruff")
-            eye = lambda sd: pts({(1, 2): c["eye"], (2, 2): c["pupil"], (1, 1): c["face"][0], (2, 1): c["face"][0]}, (sd,))
-            r.box((5.0, 10, -10), (11.0, 17, -3.5), mat(c["face"], lay(eye("east"), eye("west"),
-                  rows({"_": {"b": c["face"][0]}, "rows": ["b....b"], "y": 1}))), name="head")
-            r.box((5.6, 9.2, -13), (10.4, 14.0, -9.6), mat(c["muzzle"], pts({(1, 2): "ink.2", (-2, 2): "ink.2"}, ("north",))), name="muzzle")
-            r.box((5.4, 15.5, -9.4), (10.6, 18.0, -4.0), fleece, name="forelock")
-            for side, x0 in (("l", 2.6), ("r", 11.4)):
-                r.box((x0, 13.5, -6.5), (x0 + 2.0, 14.8, -5.0), mat(c["face"]), name=f"ear_{side}")
-            ram_horn(r, 2.0, 5.0, 15.5, -5.5, c, "l", cracked=True)
-            ram_horn(r, 11.0, 14.0, 15.5, -5.5, c, "r")
+            k.quad_legs(r, fl + hl, sw)
+        # bare loins and slim hips
+        r.box((5.0, 8.6, 8.5), (11.0, 14.6, 17.0), hide, name="loins")
+        r.box((5.4, 8.2, 15.0), (10.6, 14.2, 18.2), hide, name="rump")
+        r.box((7.2, 12.2, 18.0), (8.8, 14.2, 19.8), mat(F[:3]), name="tail")
+        with r.rot("x", -22.5 if atk else 0, (8, 8, 6)):
+            # fleece mantle: shoulders + chest, hump, fringe locks
+            r.box((2.4, 8.0, -1.6), (13.6, 18.4, 10.4), fleece, name="mantle")
+            r.box((3.2, 7.2, -2.4), (12.8, 17.6, 9.6), fleece, name="mantle_r")
+            r.box((3.6, 18.0, 0.0), (12.4, 21.0, 7.6), fleece, name="hump")
+            r.box((5.0, 20.6, 1.6), (11.0, 22.2, 6.0), fleece, name="hump_top")
+            r.box((4.0, 4.8, -3.2), (12.0, 10.0, 1.0), fleece, name="chest")
+            for i, z in enumerate((0.5, 3.5, 6.5, 9.0)):
+                for side, x in (("l", 2.2), ("r", 12.4)):
+                    ln = 3.4 - (i % 2) * 1.0
+                    r.box((x, 8.2 - ln, z), (x + 1.4, 8.4, z + 1.6), lock, name=f"lock_{side}{i}")
+            for i, x in enumerate((4.4, 6.6, 8.8, 11.0)):
+                r.box((x - 0.4, 3.2 + (i % 2), -3.6), (x + 1.0, 5.0, -2.2), lock, name=f"lock_f{i}")
+        # head carried low and forward (rams down on the attack)
+        with r.rot("x", 45 if atk else 0, (8, 13, -1.5)):
+            r.box((4.6, 10.0, -5.0), (11.4, 17.2, 0.5), fleece, name="ruff")
+            eye = lambda sd: pts({(1, 2): c["eye"], (2, 2): c["pupil"], (1, 1): F[0], (2, 1): F[0]}, (sd,))  # noqa: E731
+            r.box((5.2, 9.2, -10.2), (10.8, 15.6, -3.8), mat(F, lay(eye("east"), eye("west"),
+                  rows({"_": {"b": F[0]}, "rows": ["b....b"], "y": 1}))), name="head")
+            r.box((5.9, 8.6, -13.0), (10.1, 13.4, -9.8), mat(c["muzzle"], pts({(1, 2): "ink.2", (-2, 2): "ink.2"}, ("north",))),
+                  name="muzzle")
+            r.box((6.5, 12.8, -12.4), (9.5, 14.6, -9.6), mat(F), name="nose_ridge")
+            for i, (x, ln) in enumerate(((6.2, 5.5), (7.6, 7.0), (9.0, 5.5))):
+                r.box((x - 0.1, 9.2 - ln, -11.2), (x + 1.3, 9.4, -9.6), lock, name=f"beard{i}")
+            r.box((5.4, 15.2, -9.4), (10.6, 17.4, -4.4), fleece, name="forelock")
+            for side, x0 in (("l", 2.8), ("r", 11.2)):
+                r.box((x0, 12.6, -7.2), (x0 + 2.0, 13.8, -5.6), mat(F), name=f"ear_{side}")
+            ram_horn(r, 1.8, 5.2, 15.6, -6.0, c, "l", cracked=True)
+            ram_horn(r, 10.8, 14.2, 15.6, -6.0, c, "r")
     k.ground(r)
     return r
 
@@ -953,7 +1007,7 @@ def bandit_duelist(ident="bandit_duelist", c=DUELIST):
 
 
 # ============================================================================================ variants / rares
-GILDED = dict(BOAR, reed=["gold.1", "gold.2", "gold.3", "gold.4"], reed_tip="legendary.2", trim="gold.4",
+GILDED = dict(BOAR, reed=["gold.1", "gold.2", "gold.3", "gold.4"], reed_tip="legendary.2", trim="gold.4", bristle="gold.2",
               hide=["leather.0", "leather.1", "dye_ochre.1", "dye_ochre.2"])
 REED_KING = dict(BOAR, hide=["wood.0", "dye_ochre.1", "dye_ochre.2", "parch.2"], bristle="wood.0", reed=["dye_ochre.1", "dye_ochre.2", "parch.3", "parch.4"],
                  moss=["dye_moss.0", "dye_moss.1", "dye_moss.2", "dye_moss.3"], accent="vio.3", eye="cyan.4", glint="cyan.5",
@@ -988,6 +1042,16 @@ BUILD = {
     "rare_reed_king": (rare_reed_king, 1.0, "10_rares.yml", {"shadow": 0.8}),
 }
 
+# humanoid mass pass (docs/modules/mob_remake.md §7): body id -> (width x, depth z, content height factor)
+HUMANOID_MASS = {
+    "field_bandit": (1.3, 1.25, 1.08),
+    "field_bandit_archer": (1.3, 1.25, 1.1),
+    "bandit_captain": (1.3, 1.25, 1.08),
+    "bandit_duelist": (1.25, 1.2, 1.08),
+    "bandit_king_bran": (1.18, 1.15, 1.0),
+}
+k.mb.MASS.update({f"{m}_body": v[:2] for m, v in HUMANOID_MASS.items()})
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -1003,7 +1067,7 @@ def main(argv=None):
         bodies.append(b)
         if not a.no_content:
             frames = list(b.frames)
-            y = k.body_yaml(b.id, ps / b.scale_fit, frames, shadow=ex.get("shadow", 0.45), extra=ex.get("extra", ""),
+            y = k.body_yaml(b.id, ps * HUMANOID_MASS.get(ident, (1, 1, 1))[2] / b.scale_fit, frames, shadow=ex.get("shadow", 0.45), extra=ex.get("extra", ""),
                             walk=ex.get("walk"), attack=ex.get("attack", "atk"), parts_extra=ex.get("parts", ""))
             k.set_body(MOBS / f, ident, y)
     if a.only:  # partial run: keep declarations of the others

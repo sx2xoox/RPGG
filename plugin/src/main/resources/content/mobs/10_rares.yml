@@ -123,7 +123,7 @@ rare_salt_widow:
     hide_base: true
     shadow: 0.5
     parts:
-      - {model: mob_body/rare_salt_widow_rm, at: [0, 0.75, 0], scale: 1, walk: [mob_body/rare_salt_widow_rm_a, mob_body/rare_salt_widow_rm_b], attack: mob_body/rare_salt_widow_rm_atk}
+      - {model: mob_body/rare_salt_widow_rm, at: [0, 0.7875, 0], scale: 1.05, walk: [mob_body/rare_salt_widow_rm_a, mob_body/rare_salt_widow_rm_b], attack: mob_body/rare_salt_widow_rm_atk}
 rare_old_horn:
   name: 외뿔 노인
   entity: goat

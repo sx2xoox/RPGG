@@ -78,99 +78,106 @@ WOLF_ALPHA = dict(WOLF, fur=["dye_slate.0", "hair_grey.1", "hair_grey.2", "hair_
 
 
 def frost_wolf(mob, c, note):
-    """Frost wolf (not a vanilla wolf): tall heavy shoulders under a shaggy grey ruff and a ridge of icicles, the
-    back sloping down to low hindquarters, a heavy low-slung head with a frost-white muzzle whose breath has frozen
-    into icicle fangs, pale glowing eyes, short bushy ice-tipped tail. Alpha: bigger ruff, ice-tooth necklace with a
-    gold bead, a scar over one eye and the left ear bitten off. Frames: rest, a/b gallop pairs, atk lunge bite."""
+    """Frost wolf (§7 polish - no vanilla wolf): a lean, long-legged hunter carried low. Shoulders under a frozen
+    mane - a collar of ice shards fanning out around the neck - and a hunched spine of ice plates running to a long,
+    low, whip-like tail with an ice tip; a long narrow wedge head held below the shoulders, ears swept flat back
+    along the skull, ice brow ridges over pale glowing eyes, a frost-white tapering muzzle whose breath froze into
+    fangs; big splayed snowshoe paws (it is known only by its tracks). Alpha: bigger mane and ridge, ice-tooth
+    necklace with a gold bead, scar, left ear bitten off. Frames: rest, a/b stalk pairs, atk lunge bite."""
     r = Rig(mob, note, tex=256)
     F = fur(c["fur"], back=c["back"])
     ruff = mat(c["fur"], streaks(c["fur"][1], 3, k.SIDES, start=1, k=7), tips(c["fur"][1], 2, k.SIDES, rows=1),
                on("up", lambda x, y, w, h: c["back"] if (x + y) % 3 == 0 else None))
     belly = mat(c["belly"], tips(c["belly"][1], 2, k.SIDES))
     leg = mat(c["leg"], tips(c["leg"][0], 2, k.SIDES))
-    paw = mat(["ink.2", "ink.3", c["leg"][0], c["leg"][1]])
-    big = 1.0 if not c["alpha"] else 1.0
+    paw = mat(["ink.2", "ink.3", c["leg"][0], c["leg"][1]],
+              lambda f, x, y, w, h: "ink.2" if f == "up" and y == 0 and x % 2 == 1 else None)
+    A = c["alpha"]
     poses = {"main": (0, 0, 0, 0, 0, False), "a": (22.5, -22.5, -22.5, 22.5, 0, False),
              "b": (-22.5, 22.5, 22.5, -22.5, 0, False), "atk": (67.5, 45, -45, -45, -22.5, True)}
     for fr, (fl, frr, hl, hr, pitch, bite) in poses.items():
         r.frame(fr)
         with r.lean((8, 10, 6), pitch):
-            # shoulders high and deep, sloping back to low hips
-            r.box((4.75, 7.5, -1.0), (11.25, 16.0, 6.0), F, name="chest")
-            r.box((5.5, 8.0, 5.5), (10.5, 14.0, 11.0), F, axis="x", ang=22.5, name="waist")
-            r.box((5.25, 7.0, 10.0), (10.75, 12.0, 15.0), F, name="hips")
-            r.box((6.0, 6.75, 0.0), (10.0, 7.75, 9.0), belly, name="belly")
-            rw = 1.0 if not c["alpha"] else 1.75
-            r.box((4.25 - rw * 0.5, 10.5, -2.75), (11.75 + rw * 0.5, 17.25 + rw * 0.5, 3.5), ruff, name="ruff")
-            r.box((5.0 - rw * 0.5, 8.0, -3.25), (11.0 + rw * 0.5, 11.0, 1.0), ruff, name="ruffchin")
-            # icicle ridge over the shoulder hump, swept back
-            for i, (z, h) in enumerate(((-1.0, 3.0), (1.0, 4.5), (3.0, 4.0), (5.0, 3.0), (7.0, 2.0)) +
-                                       (((9.0, 1.75),) if c["alpha"] else ())):
-                y0 = 17.0 + (rw * 0.5 if z < 4 else 0) - (0 if z < 4 else 1.5 + (z - 4) * 0.4)
-                ice_spike(r, (8, y0, z), h * (1.2 if c["alpha"] else 1.0), 1.25, 22.5, "x", f"ridge{i}")
-                if i % 2 == 0 and i < 4:
-                    ice_spike(r, (6.0, y0 - 1.0, z + 0.5), h * 0.6, 1.0, 22.5, "z", f"ridgel{i}")
-                    ice_spike(r, (10.0, y0 - 1.0, z + 0.5), h * 0.6, 1.0, -22.5, "z", f"ridger{i}")
-            head_at = r.pt((8, 11.5, -2.5))
-            fl_top = [r.pt((6.25, 8.5, 2.0)), r.pt((9.75, 8.5, 2.0))]
-            hl_top = [r.pt((6.25, 9.5, 12.5)), r.pt((9.75, 9.5, 12.5))]
-            tail_top = r.pt((8, 11.5, 14.75))
-            if c["alpha"]:
-                # ice-tooth necklace on a cord, gold bead
+            # lean deep chest, tucked waist, narrow hips (higher than a dog's: long legs)
+            r.box((5.0, 9.0, -0.5), (11.0, 16.0, 6.0), F, name="chest")
+            r.box((5.75, 8.5, 0.5), (10.25, 9.5, 5.5), belly, name="brisket")
+            r.box((5.75, 10.5, 5.5), (10.25, 15.0, 11.0), F, axis="x", ang=22.5, name="waist")
+            r.box((5.5, 10.0, 10.0), (10.5, 14.5, 15.0), F, name="hips")
+            # frozen mane: fur collar + a fan of ice shards around the neck
+            mw = 1.0 if not A else 1.75
+            r.box((4.5 - mw * 0.4, 11.0, -2.5), (11.5 + mw * 0.4, 17.0 + mw * 0.4, 2.5), ruff, name="ruff")
+            for i, (dx, dy, ax, ln) in enumerate(((-3.5, 2.5, "z", 4.0), (3.5, 2.5, "z", 4.0), (-4.25, -0.5, "z", 3.5),
+                                                  (4.25, -0.5, "z", 3.5), (-2.0, 4.5, "z", 4.5), (2.0, 4.5, "z", 4.5),
+                                                  (0.0, 5.25, "x", 5.0))):
+                ang = (-45 if dx > 0 else 45) if ax == "z" and abs(dx) > 3 else (-22.5 if dx > 0 else 22.5) if ax == "z" else 22.5
+                ice_spike(r, (8 + dx, 13.0 + dy, -0.5), ln * (1.25 if A else 1.0), 1.25, ang, ax, f"mane{i}")
+            # hunched spine of ice plates swept back to the tail
+            for i, (z, y0, h) in enumerate(((3.0, 16.5, 3.0), (5.5, 15.75, 2.5), (8.0, 15.0, 2.0), (10.5, 14.5, 1.75),
+                                            (13.0, 14.5, 1.25))):
+                ice_spike(r, (8, y0, z), h * (1.2 if A else 1.0), 1.25, 45, "x", f"ridge{i}")
+            head_at = r.pt((8, 11.5, -2.0))
+            fl_top = [r.pt((6.5, 10.0, 2.0)), r.pt((9.5, 10.0, 2.0))]
+            hl_top = [r.pt((6.5, 11.5, 12.5)), r.pt((9.5, 11.5, 12.5))]
+            tail_top = r.pt((8, 13.0, 15.0))
+            if A:  # ice-tooth necklace on a cord, gold bead
                 for i, x in enumerate((5.0, 6.5, 8.0, 9.5, 11.0)):
-                    r.box((x - 0.35, 8.0 - (1.0 if i == 2 else 0.5), -3.75), (x + 0.35, 9.0, -3.25),
+                    r.box((x - 0.35, 9.5 - (1.0 if i == 2 else 0.5), -3.0), (x + 0.35, 10.5, -2.5),
                           lit_flat("frost.1", "parch.5"), name=f"tooth{i}")
-                r.box((4.5, 8.75, -3.75), (11.5, 9.25, -3.25), flat("leather.1"), name="cord")
-                r.box((7.5, 7.0, -4.0), (8.5, 8.0, -3.25), lit_flat("gold.2", "gold.4"), name="bead")
+                r.box((4.5, 10.25, -3.0), (11.5, 10.75, -2.5), flat("leather.1"), name="cord")
+                r.box((7.5, 8.5, -3.25), (8.5, 9.5, -2.5), lit_flat("gold.2", "gold.4"), name="bead")
         hx, hy, hz = head_at
-        with r.lean((8, hy, hz), pitch + (-22.5 if bite else 0)):
-            eyes = decal(["E....E", "K....K"], {"E": c["eye"], "K": "ink.2"}, "north", top=1)
-            scar = (lambda f, x, y, w, h: "hp.0" if f == "north" and c["alpha"] and x == 4 and y in (0, 1, 2, 3) else None)
-            skull = mat(c["fur"], scar, eyes, on("up", lambda x, y, w, h: c["back"] if x in (2, 3) else None))
-            r.box((5.0, hy - 2.0, hz - 5.0), (11.0, hy + 3.0, hz + 0.5), skull, name="skull")
-            for i, x in enumerate((5.75, 9.25)):
-                r.box((x, hy + 1.0, hz - 5.25), (x + 1.0, hy + 1.75, hz - 5.0), flat(c["eye"]), name=f"eyeglow{i}", glow=10)
+        with r.lean((8, hy, hz), pitch + (22.5 if bite else 0)):
+            # long narrow wedge skull, held low
+            eyes = decal(["E...E", "K...K"], {"E": c["eye"], "K": "ink.2"}, "north", top=0)
+            scar = (lambda f, x, y, w, h: "hp.0" if f == "north" and A and x == 3 and y in (0, 1, 2) else None)
+            skull = mat(c["fur"], scar, eyes, on("up", lambda x, y, w, h: c["back"] if x == 2 else None))
+            r.box((5.5, hy - 2.0, hz - 5.0), (10.5, hy + 2.5, hz + 0.5), skull, name="skull")
+            r.box((5.25, hy + 1.5, hz - 5.25), (10.75, hy + 2.25, hz - 3.5), lit_flat("frost.1@225", "frost.2@235"), name="brow")
+            for i, x in enumerate((6.0, 9.0)):
+                r.box((x, hy + 0.5, hz - 5.25), (x + 1.0, hy + 1.25, hz - 5.0), flat(c["eye"]), name=f"eyeglow{i}", glow=10)
             mz = mat(c["muzzle"], lambda f, x, y, w, h: c["muzzle"][1] if f in ("east", "west") and y == h - 1 else None)
-            r.box((6.0, hy - 2.0, hz - 10.0), (10.0, hy + 0.75, hz - 4.75), mz, name="muzzle")
-            r.box((7.0, hy - 0.25, hz - 10.5), (9.0, hy + 1.0, hz - 9.5), lit_flat("ink.1", "ink.3"), name="nose")
-            with r.lean((8, hy - 2.0, hz - 5.0), -22.5 if bite else 0):
-                r.box((6.25, hy - 3.25, hz - 9.5), (9.75, hy - 2.0, hz - 5.0), mat(c["muzzle"]), name="jaw")
-                for i, x in enumerate((6.5, 8.0, 9.25)):
-                    icicle(r, (x, hy - 3.25, hz - 6.5 - i * 0.75), 2.0 + (i % 2), 0.6, name=f"breath{i}")
-            for i, x in enumerate((6.5, 9.0)):
-                r.box((x, hy - 2.75, hz - 9.75), (x + 0.5, hy - 2.0, hz - 9.25), flat("parch.5"), name=f"fang{i}")
-            # short thick ears (the alpha lost the left one)
+            r.box((6.25, hy - 2.0, hz - 9.0), (9.75, hy + 1.0, hz - 4.75), mz, name="muzzle")
+            r.box((6.75, hy - 1.75, hz - 12.0), (9.25, hy + 0.25, hz - 8.75), mz, name="snout")
+            r.box((7.25, hy - 0.5, hz - 12.5), (8.75, hy + 0.5, hz - 11.75), lit_flat("ink.1", "ink.3"), name="nose")
+            with r.lean((8, hy - 2.0, hz - 5.0), -45 if bite else 0):
+                r.box((6.5, hy - 3.0, hz - 11.25), (9.5, hy - 2.0, hz - 5.0), mat(c["muzzle"]), name="jaw")
+                for i, x in enumerate((6.75, 8.0, 9.0)):
+                    icicle(r, (x, hy - 3.0, hz - 7.0 - i * 1.0), 1.75 + (i % 2), 0.6, name=f"breath{i}")
+            for i, x in enumerate((6.75, 8.75)):
+                r.box((x, hy - 2.75, hz - 11.5), (x + 0.5, hy - 2.0, hz - 11.0), flat("parch.5"), name=f"fang{i}")
+            # ears swept flat back along the skull
             for s in (-1, 1):
-                if c["alpha"] and s < 0:
-                    r.box((5.25, hy + 3.0, hz - 2.0), (6.75, hy + 3.75, hz - 0.5), mat(["hp.0", c["fur"][0], c["fur"][1], c["fur"][2]]), name="stump")
+                x0 = 5.5 if s < 0 else 9.0
+                if A and s < 0:
+                    r.box((x0, hy + 2.25, hz - 1.5), (x0 + 1.5, hy + 3.0, hz), mat(["hp.0", c["fur"][0], c["fur"][1], c["fur"][2]]), name="stump")
                     continue
-                x0 = 5.25 if s < 0 else 8.75
-                with r.lean((x0 + 1, hy + 3.0, hz - 1.5), -22.5 * s, "z"):
-                    r.box((x0, hy + 2.75, hz - 2.0), (x0 + 2.0, hy + 6.0, hz - 0.5),
-                          mat(c["fur"], lambda f, x, y, w, h: "ink.3" if f == "north" and y >= 1 and x == (1 if s < 0 else 0) else None),
-                          name=f"ear{s}")
+                with r.lean((x0 + 0.75, hy + 2.0, hz - 1.0), 67.5):
+                    r.box((x0, hy + 1.75, hz - 1.75), (x0 + 1.5, hy + 6.0, hz - 0.25),
+                          mat(c["fur"], lambda f, x, y, w, h: "ink.3" if f == "north" and y >= 1 else None), name=f"ear{s}")
         for i, (s, sw) in enumerate(((-1, fl), (1, frr))):
             p = fl_top[i]
             if fr == "atk":
-                end = chain(r, p, [(sw, 4.5, 2.75, 3.0, leg), (sw - 22.5, 4.0, 2.25, 2.25, leg)], name=f"fl{s}")
-                r.obox((end[0], end[1], end[2] - 0.5), (2.75, 1.25, 3.0), paw, name=f"fpaw{s}")
+                end = chain(r, p, [(sw, 5.0, 2.5, 2.75, leg), (sw - 22.5, 4.5, 2.0, 2.0, leg)], name=f"fl{s}")
+                r.obox((end[0], end[1], end[2] - 0.75), (3.5, 1.25, 4.0), paw, name=f"fpaw{s}")
             else:
-                end = chain(r, p, [(sw, 4.0, 2.75, 3.0, leg), (sw * 0.5, None, 2.25, 2.25, leg)], name=f"fl{s}", ground=1.25)
-                r.box((end[0] - 1.375, 0, end[2] - 2.25), (end[0] + 1.375, 1.25, end[2] + 0.75), paw, name=f"fpaw{s}")
+                end = chain(r, p, [(sw, 5.0, 2.5, 2.75, leg), (sw * 0.5, None, 2.0, 2.0, leg)], name=f"fl{s}", ground=1.25)
+                r.box((end[0] - 1.75, 0, end[2] - 3.0), (end[0] + 1.75, 1.25, end[2] + 1.0), paw, name=f"fpaw{s}")
         for i, (s, sw) in enumerate(((-1, hl), (1, hr))):
             p = hl_top[i]
             if fr == "atk":
-                end = chain(r, p, [(22.5 + sw * 0.5, 4.0, 3.0, 3.5, F), (-45 + sw, 3.5, 2.0, 2.0, leg), (-22.5 + sw, 3.0, 2.0, 2.0, leg)], name=f"hl{s}")
-                r.obox(end, (2.5, 1.25, 3.0), paw, name=f"hpaw{s}", axis="x", ang=-45)
+                end = chain(r, p, [(22.5 + sw * 0.5, 4.5, 3.0, 3.25, F), (-45 + sw, 4.0, 2.0, 2.0, leg), (-22.5 + sw, 3.5, 2.0, 2.0, leg)], name=f"hl{s}")
+                r.obox(end, (3.25, 1.25, 4.0), paw, name=f"hpaw{s}", axis="x", ang=-45)
             else:
-                end = chain(r, p, [(22.5 + sw, 4.0, 3.0, 3.5, F), (-45 + sw, 3.5, 2.0, 2.0, leg), (sw * 0.5, None, 2.0, 2.0, leg)],
+                end = chain(r, p, [(22.5 + sw, 4.5, 3.0, 3.25, F), (-45 + sw, 4.0, 2.0, 2.0, leg), (sw * 0.5, None, 2.0, 2.0, leg)],
                             name=f"hl{s}", ground=1.25)
-                r.box((end[0] - 1.25, 0, end[2] - 2.25), (end[0] + 1.25, 1.25, end[2] + 0.5), paw, name=f"hpaw{s}")
+                r.box((end[0] - 1.625, 0, end[2] - 3.0), (end[0] + 1.625, 1.25, end[2] + 0.75), paw, name=f"hpaw{s}")
+        # long low whip tail with an ice tip
         wag = {"a": 22.5, "b": -22.5}.get(fr, 0)
         with r.lean(tail_top, wag, "y"):
-            t1 = r.seg(tail_top, -67.5 if fr != "atk" else -90, 3.5, 2.75, 2.75, F, name="tail0", ext=0.3)
-            t2 = r.seg(t1, -45 if fr != "atk" else -90, 3.0, 3.0, 3.0, fur(c["fur"]), name="tail1", ext=0.3)
-            icicle(r, t2, 2.0, 1.0, name="tailice", ang=-45 if fr != "atk" else -90)
+            t1 = r.seg(tail_top, -112.5 if fr != "atk" else -90, 4.5, 2.25, 2.25, F, name="tail0", ext=0.3)
+            t2 = r.seg(t1, -90, 4.0, 1.75, 1.75, fur(c["fur"]), name="tail1", ext=0.3)
+            t3 = r.seg(t2, -67.5, 3.0, 1.25, 1.25, fur(c["fur"]), name="tail2", ext=0.2)
+            icicle(r, t3, 2.5, 1.0, name="tailice", ang=-67.5)
     return r
 
 
@@ -289,21 +296,29 @@ def goat(mob, c, note):
     Frames: rest, a/b trot, atk horn charge (head down, horns forward)."""
     r = Rig(mob, note, tex=256, feet=-4.0)
     F = fur(c["fur"])
-    skirt = mat(c["skirt"], streaks(c["skirt"][0], 2, k.SIDES, start=1, k=3), tips(c["skirt"][3], 2, k.SIDES, rows=1),
-                vbands(c["skirt"][1], 3, 1, k.SIDES))
+    skirt = mat(c["skirt"], streaks(c["skirt"][0], 3, k.SIDES, start=2, k=3), tips(c["skirt"][3], 2, k.SIDES, rows=1))
     hoof = mat(c["hoof"])
     poses = {"main": (0, 0, 0, 0, 0), "a": (22.5, -22.5, -22.5, 22.5, 0), "b": (-22.5, 22.5, 22.5, -22.5, 0),
              "atk": (-22.5, -22.5, -45, -45, -22.5)}
     for fr, (fl, frr, hl, hr, pitch) in poses.items():
         r.frame(fr)
         with r.lean((8, 9, 7), pitch):
-            r.box((4.25, 8.0, 0.0), (11.75, 15.5, 14.0), F, name="barrel")
-            r.box((4.75, 13.5, -1.5), (11.25, 16.5, 4.0), F, name="withers")
-            # long fur skirt around the body (hangs to just above the hooves)
-            r.box((3.5, 4.0, -0.5), (4.5, 13.0, 14.5), skirt, name="skirtl")
-            r.box((11.5, 4.0, -0.5), (12.5, 13.0, 14.5), skirt, name="skirtr")
-            r.box((4.0, 4.5, -1.5), (12.0, 12.0, -0.5), skirt, name="skirtf")
-            r.box((4.0, 5.0, 14.0), (12.0, 12.0, 15.0), skirt, name="skirtb")
+            # rounded barrel (corner-inset boxes), deep chest, shoulder hump, tucked loins
+            r.box((4.25, 8.5, 0.5), (11.75, 15.0, 13.5), F, name="barrel")
+            r.box((5.0, 7.75, -0.25), (11.0, 15.75, 14.25), F, name="barrel_r")
+            r.box((4.5, 7.0, -1.25), (11.5, 14.0, 4.5), F, name="chest")
+            r.box((5.0, 14.5, -1.5), (11.0, 17.5, 5.0), F, name="withers")
+            r.box((6.0, 17.0, -0.5), (10.0, 18.25, 3.5), F, name="hump")
+            # shaggy coat: staggered locks fanning out from the flanks (bell-shaped from the front), long at the chest,
+            # shorter toward the rump - a sloping hem instead of a flat skirt plate
+            for i, z in enumerate((-0.5, 1.75, 4.0, 6.25, 8.5, 10.75, 13.0)):
+                ln = 9.0 - i * 0.55 + (0.75 if i % 2 else 0)
+                for side, x, ang in (("l", 4.0, 22.5), ("r", 12.0, -22.5)):
+                    with r.lean((x, 14.0, z), ang if i % 3 else ang * 0, "z"):
+                        r.box((x - 0.75, 14.0 - ln, z), (x + 0.75, 14.25, z + 2.0), skirt, name=f"lock{side}{i}")
+            for i, x in enumerate((4.5, 6.5, 8.5, 10.5)):
+                r.box((x - 1.0, 13.0 - (9.0, 10.5, 10.0, 8.5)[i], -2.25), (x + 1.0, 13.25, -0.75), skirt, name=f"lockf{i}")
+                r.box((x - 1.0, 13.0 - (4.5, 5.5, 5.0, 4.0)[i], 14.0), (x + 1.0, 13.25, 15.25), skirt, name=f"lockb{i}")
             r.box((6.75, 12.0, 14.5), (9.25, 15.0, 16.5), F, name="tail")
             if c["old"]:
                 r.box((4.5, 15.5, 2.0), (11.5, 17.0, 12.0), mat(SNOW, tips("frost.1", 3, k.SIDES)), name="backsnow")
@@ -660,9 +675,15 @@ def rime_wing(mob, note):
     for fr, (wa, wb, talon) in (("up", (135, 157.5, 0)), ("down", (67.5, 45, 0)), ("atk", (112.5, 135, 1))):
         r.frame(fr)
         # body + feather mantle
-        r.box((5.5, 5.0, 3.0), (10.5, 10.0, 13.0), feather, name="body")
-        r.box((4.75, 6.5, 1.5), (11.25, 11.0, 7.5), mantle, name="mantle")
-        r.box((5.75, 4.5, 4.0), (10.25, 5.5, 11.0), mat(["dye_slate.2", "dye_slate.3", "frost.1", "frost.2"]), name="breast")
+        r.box((4.75, 4.5, 2.5), (11.25, 10.5, 13.0), feather, name="body")
+        r.box((3.75, 6.0, 0.5), (12.25, 12.0, 7.5), mantle, name="mantle")
+        r.box((5.0, 3.25, 2.5), (11.0, 5.0, 10.5), mat(["dye_slate.2", "dye_slate.3", "frost.1", "frost.2"]), name="breast")
+        # frost ruff around the skull: shaggy collar of icy feathers (gives the front view its mass)
+        r.box((4.25, 5.0, -1.0), (11.75, 12.5, 2.0), mantle, name="ruff")
+        for i, (x, ln) in enumerate(((4.75, 3.0), (6.75, 4.0), (8.75, 4.0), (10.75, 3.0))):
+            r.box((x - 0.5, 5.25 - ln, -0.75), (x + 1.0, 5.25, 1.25), mantle, name=f"ruffl{i}")
+        for i, x in enumerate((5.25, 10.75)):
+            icicle(r, (x, 2.25, 0.25), 2.0, 0.6, name=f"ruffic{i}")
         # skull head with long beak
         sk = decal(["......", ".KK.KK", ".KE.EK", "......"], {"K": "ink.1", "E": "cyan.5"}, "north", top=0)
         r.box((5.5, 7.5, -2.5), (10.5, 12.0, 2.0), mat(["dye_linen.1", "dye_linen.2", "dye_linen.3", "parch.5"], sk), name="skull")
@@ -674,9 +695,10 @@ def rime_wing(mob, note):
         r.box((5.25, 11.0, -1.0), (10.75, 13.0, 3.0), mantle, name="crest")
         # wings: inner and outer panel, icicle feather tips
         for s in (-1, 1):
-            sh = (8 + s * 5.0, 9.0, 6.0)
-            el = r.seg(sh, wa * s, 9.0, 1.25, 8.0, feather, plane="xy", name=f"wingin{s}", ext=0.3)
-            tip = r.seg(el, wb * s, 9.0, 1.0, 6.0, mantle, plane="xy", name=f"wingout{s}", ext=0.3)
+            sh = (8 + s * 5.5, 9.0, 6.0)
+            el = r.seg(sh, wa * s, 9.0, 2.5, 9.0, feather, plane="xy", name=f"wingin{s}", ext=0.3)
+            r.seg((sh[0], sh[1], sh[2] - 1.5), wa * s, 6.5, 3.5, 5.0, mantle, plane="xy", name=f"covert{s}", ext=0.3)
+            tip = r.seg(el, wb * s, 9.0, 1.75, 7.0, mantle, plane="xy", name=f"wingout{s}", ext=0.3)
             for j, dz in enumerate((-2.0, 0.0, 2.0)):
                 icicle(r, (tip[0], tip[1], tip[2] + dz + 0.5), 3.0, 0.75, name=f"wtip{s}{j}", ang=wb * s, plane="xy")
             if fr == "atk":
@@ -693,6 +715,16 @@ def rime_wing(mob, note):
             for j, dx in enumerate((-0.6, 0.6)):
                 r.seg((end[0] + dx, end[1], end[2]), a1 + 45, 1.75, 0.5, 0.5, lit_flat("ink.2", "dye_linen.2"), name=f"talon{s}{j}")
     return r
+
+
+# humanoid mass pass (docs/modules/mob_remake.md §7): mob -> (width x, depth z, content height factor)
+HUMANOID_MASS = {
+    "hushed_knight": (1.3, 1.25, 1.08),
+    "hushed_captain": (1.28, 1.22, 1.05),
+    "frozen_chorister": (1.25, 1.2, 1.0),
+    "frostbitten_pilgrim": (1.3, 1.25, 1.06),
+}
+k.mb.MASS.update({f"{m}_rm": v[:2] for m, v in HUMANOID_MASS.items()})
 
 
 # =========================================================================================== registry
@@ -738,6 +770,9 @@ def main(argv=None):
     for r in rigs:
         print(r.mob, k.count(r))
     if a.content:
+        for b, o in bl:
+            if o is not None and b.mob in HUMANOID_MASS:
+                o["scale"] = round(o.get("scale", 1) * HUMANOID_MASS[b.mob][2], 4)
         k.apply_content([(b, o) for b, o in bl if o is not None])
     if not a.no_preview:
         print(k.sheet(rigs, PREV / "tundra_frames.png"))

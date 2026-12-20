@@ -24,7 +24,7 @@ ash_bogkeeper:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/remake/ash_bogkeeper, at: [0, 0.5121, 0.0], scale: 1.0242, walk: [mob_body/remake/ash_bogkeeper_a, mob_body/remake/ash_bogkeeper_b], attack: mob_body/remake/ash_bogkeeper_atk}
+      - {model: mob_body/remake/ash_bogkeeper, at: [0, 0.566, 0.0], scale: 1.132, walk: [mob_body/remake/ash_bogkeeper_a, mob_body/remake/ash_bogkeeper_b], attack: mob_body/remake/ash_bogkeeper_atk}
 plague_toad:
   name: 역병 두꺼비
   entity: frog
@@ -92,7 +92,7 @@ mire_witch:
     hide_base: true
     shadow: 0.5
     parts:
-      - {model: mob_body/remake/mire_witch, at: [0, 0.4755, 0.0], scale: 0.9509, walk: [mob_body/remake/mire_witch_a, mob_body/remake/mire_witch_b], attack: mob_body/remake/mire_witch_atk}
+      - {model: mob_body/remake/mire_witch, at: [0, 0.5162, 0.0], scale: 1.0324, walk: [mob_body/remake/mire_witch_a, mob_body/remake/mire_witch_b], attack: mob_body/remake/mire_witch_atk}
   resist: {void: 0.7}
   loot: zone_mire_normal
   abilities:
@@ -123,7 +123,7 @@ ash_bellringer:
     shadow: 0.45
     plate_lift: 0.1
     parts:
-      - {model: mob_body/remake/ash_bellringer, at: [0, 0.5172, 0.0], scale: 1.0344, walk: [mob_body/remake/ash_bellringer_a, mob_body/remake/ash_bellringer_b], attack: mob_body/remake/ash_bellringer_atk}
+      - {model: mob_body/remake/ash_bellringer, at: [0, 0.5424, 0.0], scale: 1.0848, walk: [mob_body/remake/ash_bellringer_a, mob_body/remake/ash_bellringer_b], attack: mob_body/remake/ash_bellringer_atk}
 ash_crow:
   name: 검댕 까마귀
   entity: parrot
@@ -227,7 +227,7 @@ mire_hunter:
     hide_base: true
     shadow: 0.5
     parts:
-      - {model: mob_body/remake/mire_hunter, at: [0, 0.5111, 0.0], scale: 1.0223, walk: [mob_body/remake/mire_hunter_a, mob_body/remake/mire_hunter_b], attack: mob_body/remake/mire_hunter_atk}
+      - {model: mob_body/remake/mire_hunter, at: [0, 0.532, 0.0], scale: 1.064, walk: [mob_body/remake/mire_hunter_a, mob_body/remake/mire_hunter_b], attack: mob_body/remake/mire_hunter_atk}
 bog_matron_hessa:
   name: 늪지기 대모 헤사
   entity: zombie_villager

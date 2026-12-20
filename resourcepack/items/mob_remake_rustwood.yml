@@ -41,12 +41,12 @@ items:
     model: mob_body/cog_spider_body_atk
     textures: {"0": {png: item/mob_body/cog_spider_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rust_ooze_body:            # rust_ooze: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+  mob_body/rust_ooze_body:            # rust_ooze: sagging rust-water blob, head lobe with hex-nut eyes, base lobes, floating junk
     type: model
     model: mob_body/rust_ooze_body
     textures: {"0": {png: item/mob_body/rust_ooze_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rust_ooze_body_atk:            # rust_ooze: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+  mob_body/rust_ooze_body_atk:            # rust_ooze: sagging rust-water blob, head lobe with hex-nut eyes, base lobes, floating junk
     type: model
     model: mob_body/rust_ooze_body_atk
     textures: {"0": {png: item/mob_body/rust_ooze_body.png}}
@@ -211,12 +211,12 @@ items:
     model: mob_body/cog_hound_soot_body_atk
     textures: {"0": {png: item/mob_body/cog_hound_soot_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rust_ooze_verdigris_body:            # rust_ooze_verdigris: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+  mob_body/rust_ooze_verdigris_body:            # rust_ooze_verdigris: sagging rust-water blob, head lobe with hex-nut eyes, base lobes, floating junk
     type: model
     model: mob_body/rust_ooze_verdigris_body
     textures: {"0": {png: item/mob_body/rust_ooze_verdigris_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rust_ooze_verdigris_body_atk:            # rust_ooze_verdigris: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+  mob_body/rust_ooze_verdigris_body_atk:            # rust_ooze_verdigris: sagging rust-water blob, head lobe with hex-nut eyes, base lobes, floating junk
     type: model
     model: mob_body/rust_ooze_verdigris_body_atk
     textures: {"0": {png: item/mob_body/rust_ooze_verdigris_body.png}}

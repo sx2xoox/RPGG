@@ -305,43 +305,71 @@ def hollow_crawler():
 
 # ================================================================================================ null ooze
 def null_ooze(ident):
-    """A lumpy slug of translucent black ooze (never a cube): uneven lobes, a violet rim along the crust and a
-    glowing void heart; grey stones it has swallowed hang inside, seen through the skin. Clear (variant): smoky
-    clear glass ooze with cyan ore melting inside. Squash by the rig; atk: a lobe surges forward round a gaping hole."""
+    """Stone-swallowing ooze (§7 polish: a tall sack, not a flat slab): a heavy translucent black drop sagging over a
+    wide foot, swallowed grey stones bulging half out of its skin, a violet void heart behind a vertical gullet - a
+    dark slot rimmed in violet on the front that it swallows through - and two pale violet eye-glints above it.
+    Clear (variant): smoky clear glass ooze with cyan ore melting inside. Squash by the rig; atk: the upper sack
+    folds forward over a gaping gullet while the foot surges out."""
     clear = ident == "null_ooze_clear"
-    b = RBody(ident, "clear ooze with melting cyan ore" if clear else "null ooze: translucent black slug with swallowed stones")
+    b = RBody(ident, "clear ooze with melting cyan ore" if clear else "null ooze: translucent black sack with swallowed stones")
     if clear:
-        shell = mat(["hair_grey.1@120", "hair_grey.2@110", "hair_grey.3@100", "frost.2@120"],
-                    on(SIDES, lambda x, y, w, h: "frost.2@170" if y == 0 else None))
+        shell = mat(["dye_slate.1@150", "dye_slate.2@140", "dye_slate.3@125", "frost.1@140"],
+                    on(SIDES, lambda x, y, w, h: "frost.2@170" if (x * 2 + y) % 9 == 0 else None), flat_sides=True)
+        rim, gul = "cyan.3", "hair_grey.0"
     else:
-        shell = mat(["ink.0@150", "ink.1@110", "ink.2@95", "ink.3@105"],
-                    on(SIDES, lambda x, y, w, h: "vio.1@170" if y == 0 and x % 3 else None),
-                    on(("up",), lambda x, y, w, h: "vio.2@150" if (x * 2 + y) % 11 == 0 else
-                       ("ink.4@130" if x in (0, w - 1) or y in (0, h - 1) else None)), flat_sides=True)
+        shell = mat(["ink.0@200", "ink.1@175", "ink.2@165", "ink.3@170"],
+                    on(SIDES, lambda x, y, w, h: "vio.1@200" if (x * 2 + y) % 9 == 0 else None),
+                    on(("up",), lambda x, y, w, h: "vio.2@180" if (x * 2 + y) % 7 == 0 else None), flat_sides=True)
+        rim, gul = "vio.2", "ink.0"
     stone = mat(["dye_slate.0", "dye_slate.1", "dye_slate.2", "dye_slate.3"], dots("dye_slate.0", 3, 2, 1))
     ore = mat(["cyan.1", "cyan.2", "cyan.3", "cyan.4"])
     for fr in ("main", "atk"):
         b.pose(fr)
         atk = fr == "atk"
-        f = -2.0 if atk else 0.0
-        # inner contents first (opaque), then the shell
-        if clear:
-            for i, (x, y, z, r) in enumerate(((6.0, 3.0, 9.0, 1.75), (10.5, 4.5, 7.0, 1.25), (8.5, 2.5, 11.5, 1.0))):
-                cube(b, (x, y, z + f * 0.5), r, ore, f"ore{i}", glow=15)
-            cube(b, (7.5, 5.5, 6.5 + f * 0.5), 1.5, stone, "stone0")
-        else:
-            for i, (x, y, z, r) in enumerate(((5.5, 3.0, 9.5, 2.0), (10.5, 3.5, 10.0, 1.6), (8.0, 6.0, 7.0, 1.4), (7.5, 2.5, 5.0, 1.2))):
-                cube(b, (x, y, z + f * 0.5), (r, r * 0.8, r), stone, f"stone{i}")
-        glowbox(b, (8.0, 5.0, 8.0 + f * 0.3), (1.25, 1.25, 1.25), CY2 if clear else V2, "heart")
-        # single (non-overlapping) translucent boxes so the contents read through one layer of skin
-        b.box((0.0, 0.0, 1.5), (16.0, 5.0, 14.5), shell, name="lobe0")
-        b.box((1.5, 0.0, 14.5), (14.0, 3.5, 16.5), shell, name="lobe0b")
-        b.box((2.0, 5.0, 2.5 + f), (14.0, 8.5, 13.5 + f), shell, name="lobe1")
-        b.box((4.0, 8.5, 4.0 + f * 1.5), (12.0, 10.5, 11.5 + f * 1.5), shell, name="lobe2")
-        b.box((6.0, 10.5, 5.5 + f * 1.5), (10.0, 11.5, 9.5 + f * 1.5), shell, name="lobe3")
+        # sack: wide foot -> belly -> narrowing shoulders; the attack folds the top forward and stretches the foot
+        layers = [(8.5, 8.0, 3.0, 0.0), (8.0, 7.5, 3.0, -0.3), (7.0, 6.5, 2.75, -0.6), (5.75, 5.5, 2.5, -1.0),
+                  (4.25, 4.0, 2.0, -1.4), (2.75, 2.5, 1.5, -1.8)]
         if atk:
-            b.box((3.0, 0.0, -2.5), (13.0, 7.0, 1.5), shell, name="surge")
-            b.box((5.5, 2.0, -2.8), (10.5, 5.5, -2.5), solid("ink.0" if not clear else "hair_grey.0"), name="hole")
+            layers = [(9.5, 9.0, 2.5, -1.0), (8.0, 7.5, 2.75, -2.0), (7.0, 6.5, 2.75, -3.25), (6.0, 5.5, 2.5, -4.5),
+                      (4.75, 4.5, 2.25, -5.75), (3.25, 3.0, 1.75, -6.75)]
+        octo(b, 8, 8.5, 0.0, 0.6, 9.5 if not atk else 10.5, 9.0, shell, "foot")
+        y = 0.6
+        tops = []
+        for i, (rx, rz, h, dz) in enumerate(layers):
+            octo(b, 8, 8.5 + dz, y, y + h, rx, rz, shell, f"sack{i}")
+            tops.append((y, y + h, rx, rz, dz))
+            y += h
+        # swallowed stones bulging half out of the skin (read from every side), ore for the clear one
+        bulge = [(0, 1, 0.5, 2.5), (1, -1, 0.15, 2.25), (2, 1, -0.5, 1.9), (0, -1, -0.6, 2.0), (3, -1, 0.5, 1.5), (4, 1, 0.3, 1.25)]
+        for i, (li, sx, fz, r) in enumerate(bulge):
+            y0, y1, rx, rz, dz = tops[li]
+            c = (8 + sx * (rx * 0.8), (y0 + y1) / 2 + 0.3, 8.5 + dz + fz * rz * 0.8)
+            if clear and i % 2 == 0:
+                cube(b, c, r * 0.8, ore, f"ore{i}", glow=15)
+            else:
+                cube(b, c, (r, r * 0.8, r), stone, f"stone{i}")
+        glowbox(b, (8.0, 5.5, 8.5 + layers[2][3]), (1.4, 1.4, 1.4), CY2 if clear else V2, "heart")
+        # the gullet: a vertical dark slot with a violet rim on the front, eye-glints above
+        # side lobes slumping off the sack (breaks the round silhouette)
+        for i, (x, z, rx_, h_) in enumerate(((1.0, 11.0, 3.0, 3.25), (15.0, 6.5, 2.75, 2.75), (11.0, 16.5, 2.5, 2.0))):
+            octo(b, x, z + (-1.5 if atk else 0), 0.0, h_, rx_, rx_, shell, f"lobe{i}")
+        # the gullet: a round hole with a violet rim on the front (it swallows through it); wider on the attack
+        y0, y1, rx, rz, dz = tops[2]
+        zf = 8.5 + dz - rz - 0.15
+        gr = 2.25 if atk else 1.5
+        gy = (y0 + y1) / 2 - (0.75 if atk else 0)
+        b.box((8 - gr, gy - gr, zf - 0.05), (8 + gr, gy + gr, zf + 0.6), solid(gul), name="gullet")
+        for i, (a, bb) in enumerate((((8 - gr - 0.5, gy - gr), (8 - gr, gy + gr)), ((8 + gr, gy - gr), (8 + gr + 0.5, gy + gr)),
+                                     ((8 - gr, gy + gr), (8 + gr, gy + gr + 0.5)), ((8 - gr, gy - gr - 0.5), (8 + gr, gy - gr)))):
+            b.box((a[0], a[1], zf - 0.1), (bb[0], bb[1], zf + 0.4), solid(rim), name=f"rim{i}", glow=9)
+        gh = gr * 2
+        y0, y1, rx, rz, dz = tops[3]
+        ze = 8.5 + dz - rz - 0.15
+        for i, x in enumerate((5.75, 9.25)):
+            b.box((x, y0 + 0.75, ze - 0.05), (x + 1.0, y0 + 1.5, ze + 0.3), solid("vio.4" if not clear else "cyan.4"), name=f"eye{i}", glow=12)
+        if atk:  # strings of ooze across the open gullet
+            for i, x in enumerate((7.25, 8.4)):
+                b.box((x, gy - gr + 0.5, zf - 0.3), (x + 0.4, gy + gr - 0.5, zf), solid("ink.2" if not clear else "frost.1"), name=f"string{i}")
     return b
 
 
@@ -481,62 +509,77 @@ def hollow_boar(ident):
 
 # ================================================================================================ abyss archer
 def abyss_archer():
-    """Mine-shaft archer: a skeleton miner strapped into armour of shoring planks and chain, a dented lamp helmet
-    whose lamp died long ago, violet light in the eye sockets, a heavy bow built from pit-prop timber bound with iron
-    and strung with a violet void string. atk: full draw - bow arm out, string hand at the cheek."""
-    b = RBody("abyss_archer", "abyss_archer: plank-armoured skeleton miner with a timber bow")
-    bone = mat(BONE, on(SIDES, lambda x, y, w, h: "dye_linen.0" if y == h // 2 and h > 5 else None))
-    plank = mat(WOOD, vlines("wood.0", 3, 1, SIDES, 0), on(SIDES, lambda x, y, w, h: "steel.2" if y in (1,) and x % 3 == 1 else None))
+    """Mine-shaft archer (§7 polish, no skeleton): a broad, hunched miner wrapped head to foot in tarred canvas
+    strips, his face gone - in its place a round hole into the void (violet rim, black depth), the same holes his
+    arrows leave in the floor. Over the wrappings: a cuirass of three shoring planks bound with iron and chain, plank
+    pauldrons, a black oilskin coat with a ragged skirt, knee pads; a dented lamp helmet whose lamp is dead; a tin
+    canister of violet-fletched arrows on the back; a heavy bow of pit-prop timber with a violet void string.
+    atk: full draw - bow arm out, string hand at the hood, body turned into the shot."""
+    b = RBody("abyss_archer", "abyss_archer: canvas-wrapped miner with a void hole for a face, plank cuirass, timber bow")
+    canvas = mat(["leather.0", "dye_linen.0", "dye_linen.1", "dye_linen.2"],
+                 on(ALL, lambda x, y, w, h: "leather.1" if (x + y) % 4 == 0 else None))
+    coat = mat(["ink.0", "ink.1", "dye_slate.0", "dye_slate.1"], K.folds("dye_slate.2", "ink.1", 4), tatter("ink.0", None, n=2))
+    plank = mat(WOOD, vlines("wood.0", 3, 1, SIDES, 0), on(SIDES, lambda x, y, w, h: "steel.2" if y in (1, h - 2) else None))
     chain = mat(IRON, on(ALL, lambda x, y, w, h: "steel.3" if (x + y) % 2 == 0 else None))
-    skull = mat(BONE, art("north", ["......", ".kk.kk", ".kV.kV", "...k..", ".=====", ".=.=.="], {"k": "ink.0", "V": V2, "=": "dye_linen.0"}))
+    boot = mat(["ink.0", "leather.0", "leather.1", "leather.2"])
+    hood = mat(["leather.0", "dye_linen.0", "dye_linen.1", "dye_linen.2"],
+               on(("east", "west", "south", "up"), lambda x, y, w, h: "leather.1" if (x + y * 2) % 5 == 0 else None),
+               art("north", ["..vvvv..", ".vkkkkv.", "vkkKKkkv", "vkKKKKkv", "vkkKKkkv", ".vkkkkv.", "..vvvv.."],
+                   {"v": V1, "k": "ink.0", "K": "vio.0"}, dy=0))
     helm = mat(IRON, top("steel.3", 1), dots("rust.1", 3, 3, 1, SIDES, 1))
     bow = mat(WOOD, hlines("wood.0", 3, 1), on(SIDES, lambda x, y, w, h: "steel.2" if y % 6 == 0 else None))
+    tin = mat(["steel.0", "steel.1", "steel.2", "steel.3"], hlines("rust.1", 4, 1), dots("rust.2", 3, 3, 1, SIDES, 0))
     string = solid(V2)
     for fr in ("main", "a", "b", "atk"):
         b.pose(fr)
         atk = fr == "atk"
         sw = {"main": 0, "a": 22.5, "b": -22.5, "atk": 0}[fr]
-        legs(b, sw if not atk else -22.5, 12, (6.0, 10.0), 6, 6, 1.75, bone, bone, mat(["ink.0", "leather.0", "leather.1", "leather.2"]))
-        # pelvis + spine + ribcage behind plank armour
-        b.box((5.0, 11.0, Z - 1.0), (11.0, 13.0, Z + 2.0), bone, name="pelvis")
-        b.box((7.25, 12.5, Z + 0.0), (8.75, 16.5, Z + 1.5), bone, name="spine")
-        b.box((4.5, 16.0, Z - 1.75), (11.5, 22.0, Z + 2.75), bone, name="ribs")
-        b.box((4.0, 15.0, Z - 2.75), (7.25, 22.25, Z - 1.75), plank, name="plank_l")
-        b.box((8.75, 15.0, Z - 2.75), (12.0, 22.25, Z - 1.75), plank, name="plank_r")
-        b.box((4.0, 15.5, Z + 2.75), (12.0, 22.0, Z + 3.75), plank, name="plank_b")
-        b.box((3.5, 18.0, Z - 3.0), (12.5, 19.0, Z + 4.0), chain, name="chain")
-        b.box((2.5, 20.5, Z - 2.25), (5.5, 23.0, Z + 3.0), plank, name="pauldron_l")
-        b.box((10.5, 20.5, Z - 2.25), (13.5, 23.0, Z + 3.0), plank, name="pauldron_r")
-        # quiver of pit props on the back
-        b.box((9.0, 14.0, Z + 3.75), (11.5, 22.0, Z + 6.0), mat(LEATH), rot=("z", -22.5, (10, 18, Z + 5)), name="quiver")
-        for k in range(3):
-            b.box((9.25 + k * 0.75, 22.0, Z + 4.25), (9.75 + k * 0.75, 24.5, Z + 4.75), solid("vio.2"), rot=("z", -22.5, (10, 18, Z + 5)), name=f"arrow{k}")
-        # skull + lamp helmet
-        hx, hy, hz = 8, 25.5, Z - 0.25
-        b.box((7.25, 22.0, Z - 0.25), (8.75, 23.0, Z + 1.25), bone, name="neck")
-        b.box((hx - 3, hy - 3, hz - 3), (hx + 3, hy + 2.75, hz + 3), skull, name="skull")
-        b.box((hx - 3.5, hy + 1.5, hz - 3.5), (hx + 3.5, hy + 4.0, hz + 3.5), helm, name="helm")
-        b.box((hx - 1.25, hy + 2.0, hz - 4.25), (hx + 1.25, hy + 3.75, hz - 3.5), mat(["ink.1", "ink.2", "ink.3", "ink.4"]), name="dead_lamp")
-        glowbox(b, (hx - 1.5, hy - 0.75, hz - 3.05), (0.4, 0.4, 0.1), V2, "eye_l")
-        glowbox(b, (hx + 1.5, hy - 0.75, hz - 3.05), (0.4, 0.4, 0.1), V2, "eye_r")
-        sh_r, sh_l = (12.25, 21.0, Z + 0.5), (3.75, 21.0, Z + 0.5)
+        legs(b, sw if not atk else -22.5, 11.5, (5.75, 10.25), 5.75, 5.75, 3.0, canvas, canvas, boot)
+        o = (8, 11.5, Z + 0.5)
+        lean = -22.5  # hunched forward from the hips
+        b.box((3.25, 8.0, Z - 2.5), (12.75, 12.5, Z + 3.5), coat, name="coat_skirt")
+        b.box((3.75, 11.0, Z - 2.0), (12.25, 20.5, Z + 3.0), coat, rot=("x", lean, o), name="torso")
+        for i, (x0, x1) in enumerate(((3.75, 6.5), (6.75, 9.25), (9.5, 12.25))):
+            b.box((x0, 12.5, Z - 3.0), (x1, 20.0, Z - 2.0), plank, rot=("x", lean, o), name=f"plank{i}")
+        b.box((3.5, 15.5, Z - 3.25), (12.5, 16.5, Z + 3.25), chain, rot=("x", lean, o), name="chain")
+        b.box((3.5, 11.25, Z - 2.75), (12.5, 12.5, Z + 3.5), mat(LEATH), name="belt")
+        b.box((2.0, 18.5, Z - 2.5), (5.25, 21.0, Z + 3.0), plank, rot=("x", lean, o), name="pauldron_l")
+        b.box((10.75, 18.5, Z - 2.5), (14.0, 21.0, Z + 3.0), plank, rot=("x", lean, o), name="pauldron_r")
+        # tin arrow canister on the back, violet fletchings
+        b.box((9.0, 13.0, Z + 3.0), (12.0, 21.0, Z + 6.0), tin, rot=("x", lean, o), name="canister")
+        for i in range(3):
+            p0 = rot_pt((9.6 + i * 0.9, 21.0, Z + 4.5), "x", lean, o)
+            b.box((p0[0] - 0.3, p0[1], p0[2] - 0.3), (p0[0] + 0.3, p0[1] + 2.5, p0[2] + 0.3), solid("wood.2"), name=f"shaft{i}")
+            b.box((p0[0] - 0.5, p0[1] + 2.0, p0[2] - 0.5), (p0[0] + 0.5, p0[1] + 3.25, p0[2] + 0.5), solid(V1), name=f"fletch{i}", glow=6)
+        # wrapped head: canvas hood with the void hole for a face, dead lamp helmet, a trailing wrap
+        nk = rot_pt((8, 20.5, Z - 0.25), "x", lean, o)
+        hx, hy, hz = 8, nk[1] + 3.25, nk[2] - 1.0
+        b.box((hx - 3.5, hy - 3.25, hz - 3.25), (hx + 3.5, hy + 3.0, hz + 3.25), hood, name="hood")
+        glowbox(b, (hx, hy - 0.5, hz - 3.3), (1.0, 1.0, 0.05), V1, "void_glint")
+        b.box((hx - 4.0, hy + 1.75, hz - 3.75), (hx + 4.0, hy + 4.0, hz + 3.75), helm, name="helm")
+        b.box((hx - 4.5, hy + 1.5, hz - 4.5), (hx + 4.5, hy + 2.0, hz + 4.0), helm, name="brim")
+        b.box((hx - 1.25, hy + 2.0, hz - 4.75), (hx + 1.25, hy + 3.75, hz - 3.75), mat(["ink.1", "ink.2", "ink.3", "ink.4"]), name="dead_lamp")
+        b.box((hx - 1.5, hy - 6.0, hz + 3.0), (hx + 0.5, hy, hz + 4.0), canvas, name="wrap_tail")
+        sh_r = rot_pt((13.0, 19.5, Z + 0.5), "x", lean, o)
+        sh_l = rot_pt((3.0, 19.5, Z + 0.5), "x", lean, o)
         if atk:
-            hl = arm(b, sh_l, 90, 90, 4.5, 4.0, 1.5, bone, bone, bone, "arm_l", 0.9)
-            hr = arm(b, sh_r, 90, -90, 4.0, 3.0, 1.5, bone, bone, bone, "arm_r", 0.9)
+            hl = arm(b, sh_l, 90, 90, 4.5, 4.0, 2.5, coat, canvas, canvas, "arm_l", 1.4)
+            hr = arm(b, sh_r, 90, -67.5, 4.0, 3.5, 2.5, coat, canvas, canvas, "arm_r", 1.4)
             bx, by, bz = hl[0], hl[1], hl[2] - 0.5
-            seg(b, (bx, by, bz), (bx, by + 8.5, bz + 3.0), 1.5, 1.5, bow, "bow_u")
-            seg(b, (bx, by, bz), (bx, by - 8.5, bz + 3.0), 1.5, 1.5, bow, "bow_d")
+            seg(b, (bx, by, bz), (bx, by + 9.0, bz + 3.0), 1.75, 1.75, bow, "bow_u")
+            seg(b, (bx, by, bz), (bx, by - 9.0, bz + 3.0), 1.75, 1.75, bow, "bow_d")
             sz = hr[2]
-            seg(b, (bx, by + 8.5, bz + 3.0), (bx, by, sz), 0.3, 0.3, string, "str_u", glow=15)
-            seg(b, (bx, by - 8.5, bz + 3.0), (bx, by, sz), 0.3, 0.3, string, "str_d", glow=15)
-            seg(b, (bx, by, sz + 0.5), (bx, by, bz - 3.0), 0.5, 0.5, solid("vio.3"), "arrow", glow=15)
+            seg(b, (bx, by + 9.0, bz + 3.0), (bx, by, sz), 0.35, 0.35, string, "str_u", glow=15)
+            seg(b, (bx, by - 9.0, bz + 3.0), (bx, by, sz), 0.35, 0.35, string, "str_d", glow=15)
+            seg(b, (bx, by, sz + 0.5), (bx, by, bz - 3.5), 0.6, 0.6, solid("vio.3"), "arrow", glow=15)
+            glowbox(b, (bx, by, bz - 3.8), (0.6, 0.6, 0.6), V2, "arrow_tip")
         else:
-            arm(b, sh_r, -sw * 0.5, -sw * 0.5 + 22.5, 4.5, 4.0, 1.5, bone, bone, bone, "arm_r", 0.9)
-            hl = arm(b, sh_l, sw * 0.5, 45, 4.5, 4.0, 1.5, bone, bone, bone, "arm_l", 0.9)
+            arm(b, sh_r, -sw * 0.5, -sw * 0.5 + 22.5, 4.5, 4.0, 2.5, coat, canvas, canvas, "arm_r", 1.4)
+            hl = arm(b, sh_l, sw * 0.5 + 22.5, 45, 4.5, 4.0, 2.5, coat, canvas, canvas, "arm_l", 1.4)
             bx, by, bz = hl[0] - 0.25, hl[1], hl[2]
-            seg(b, (bx, by, bz), (bx, by + 9.0, bz + 1.5), 1.5, 1.5, bow, "bow_u")
-            seg(b, (bx, by, bz), (bx, max(1.0, by - 9.0), bz + 1.5), 1.5, 1.5, bow, "bow_d")
-            seg(b, (bx, by + 9.0, bz + 2.25), (bx, max(1.0, by - 9.0), bz + 2.25), 0.3, 0.3, string, "str", glow=15)
+            seg(b, (bx, by, bz), (bx, by + 9.5, bz + 1.5), 1.75, 1.75, bow, "bow_u")
+            seg(b, (bx, by, bz), (bx, max(1.0, by - 9.5), bz + 1.5), 1.75, 1.75, bow, "bow_d")
+            seg(b, (bx, by + 9.5, bz + 2.4), (bx, max(1.0, by - 9.5), bz + 2.4), 0.35, 0.35, string, "str", glow=15)
     return b
 
 
@@ -595,7 +638,7 @@ def amur():
         b.pose(fr)
         atk = fr == "atk"
         ph = {"main": 0, "a": 1, "b": -1, "atk": 0}[fr]
-        heave = 0.75 * abs(ph)
+        heave = 0.75 * abs(ph) + (2.0 if atk else 0.0)  # atk (§7): the whole front rears up out of the floor
         # rubble skirt at the rear (half-buried look), low wide back
         octo(b, 8, 18.0, 0.0, 3.0, 17.0, 11.0, rubble, "rubble")
         octo(b, 8, 13.0, 2.0 + heave, 12.0 + heave, 14.5, 12.0, plate, "back0")
@@ -612,9 +655,9 @@ def amur():
             yb = (17.0 if abs(x - 8) < 6 else 12.0) + heave
             amethyst(b, (x, yb + 2.5, z), hgt, 2.75 if i < 3 else 2.0, lean, f"am{i}", glow=(i == 1))
         # the maw: thick lip ring, three tooth rings, glowing throat
-        open_ = 1.5 if atk else 0.0
-        mz = 0.0
-        my = 10.0 + heave
+        open_ = 3.25 if atk else 0.0
+        mz = -2.5 if atk else 0.0
+        my = 10.0 + heave + (1.5 if atk else 0.0)
         R = 9.0 + open_
         disc_xy(b, (8, my, mz + 1.5), R - 2.5, 2.0, throat, throat, "throat")
         glowbox(b, (8, my, mz + 3.0), (3.0 + open_, 3.0 + open_, 0.2), V2, "gullet")
@@ -632,9 +675,22 @@ def amur():
                 if cy < 0.5:
                     continue
                 seg(b, (cx, cy, zz), tip, 0.9, 0.9, tooth, f"tooth{ring}_{i}")
-        # forelegs with claws
+        if atk:  # a ribbed violet tongue lolls out of the gaping maw
+            t0 = (8, my - 3.0, mz + 2.0)
+            t1 = seg(b, t0, (8, my - 6.0, mz - 4.0), 3.5, 2.0, throat, "tongue0")
+            t2 = seg(b, t1, (8, max(1.5, my - 8.5), mz - 9.0), 2.75, 1.5, throat, "tongue1")
+            glowbox(b, (t2[0], t2[1], t2[2]), (1.25, 0.6, 1.25), V2, "tongue_tip")
+        # forelegs with claws (atk: both flung forward and up, claws spread for the slam)
         for side in (-1, 1):
             x = 8 + side * 12.0
+            if atk:
+                sh = (x, 12.0 + heave, 5.0)
+                kn = seg(b, sh, (x + side * 2.5, 13.0 + heave, -3.0), 5.0, 5.0, plate, f"arm{side}")
+                ft = seg(b, kn, (x + side * 1.5, 8.0 + heave, -8.5), 4.0, 4.0, plate, f"fore{side}")
+                b.box((ft[0] - 3.0, ft[1] - 1.0, ft[2] - 3.0), (ft[0] + 3.0, ft[1] + 1.0, ft[2] + 2.0), plate, name=f"paw{side}")
+                for t, dx in enumerate((-2.0, 0.0, 2.0)):
+                    seg(b, (ft[0] + dx, ft[1], ft[2] - 2.5), (ft[0] + dx * 1.5, ft[1] - 2.5, ft[2] - 5.5), 1.0, 1.0, claw, f"claw{side}{t}")
+                continue
             st = 2.5 * ph * side
             sh = (x, 10.0 + heave, 6.0)
             kn = seg(b, sh, (x + side * 2.0, 5.0, 3.0 + st), 5.0, 5.0, plate, f"arm{side}")
@@ -722,20 +778,30 @@ def lamp_eater():
     return b
 
 
+# humanoid mass pass (docs/modules/mob_remake.md §7): mob -> (width x, depth z); heights raised in BUILDERS
+HUMANOID_MASS = {
+    "abyss_priest": (1.3, 1.25),
+    "abyss_hierarch": (1.25, 1.2),
+    "entranced_miner": (1.25, 1.2),
+    "miner_foreman_lost": (1.25, 1.2),
+    "abyss_archer": (1.15, 1.15),
+}
+K.mb.MASS.update({f"remake/{m}": v for m, v in HUMANOID_MASS.items()})
+
 BUILDERS = {
     "hollow_tendril": (hollow_tendril, dict(height=2.6, shadow=0.45, death="fade")),
-    "abyss_priest": (lambda: priest("abyss_priest"), dict(height=1.95, shadow=0.45)),
+    "abyss_priest": (lambda: priest("abyss_priest"), dict(height=2.15, shadow=0.45)),
     "hollow_crawler": (hollow_crawler, dict(ps=0.8, shadow=0.7)),
     "null_ooze": (lambda: null_ooze("null_ooze"), dict(ps=0.36, shadow=0.35, walk=[], squash=True, death="fade")),
-    "entranced_miner": (lambda: miner("entranced_miner"), dict(height=2.0, shadow=0.45)),
+    "entranced_miner": (lambda: miner("entranced_miner"), dict(height=2.15, shadow=0.45)),
     "hollow_boar": (lambda: hollow_boar("hollow_boar"), dict(ps=0.85, shadow=0.7)),
-    "abyss_archer": (abyss_archer, dict(height=1.95, shadow=0.45)),
-    "abyss_hierarch": (lambda: priest("abyss_hierarch"), dict(height=2.75, shadow=0.55, plate=0.4)),
+    "abyss_archer": (abyss_archer, dict(height=2.15, shadow=0.45)),
+    "abyss_hierarch": (lambda: priest("abyss_hierarch"), dict(height=2.85, shadow=0.55, plate=0.4)),
     "tendril_mass": (tendril_mass, dict(height=2.6, shadow=0.7, death="fade")),
     "devourer_amur": (amur, dict(ps=0.85, shadow=1.6, walk=["a", "main", "b", "main"])),
     "null_ooze_clear": (lambda: null_ooze("null_ooze_clear"), dict(ps=0.37, shadow=0.35, walk=[], squash=True, death="fade")),
     "hollow_boar_pale": (lambda: hollow_boar("hollow_boar_pale"), dict(ps=0.85, shadow=0.7)),
-    "miner_foreman_lost": (lambda: miner("miner_foreman_lost"), dict(height=2.15, shadow=0.5)),
+    "miner_foreman_lost": (lambda: miner("miner_foreman_lost"), dict(height=2.3, shadow=0.5)),
     "rare_lamp_eater": (lamp_eater, dict(height=3.7, shadow=0.6, plate=0.2)),
 }
 

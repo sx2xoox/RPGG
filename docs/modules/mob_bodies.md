@@ -1,5 +1,7 @@
 # 몬스터 몸체 (mob_bodies) — 원본 몸체 계획
 
+> 2026-12-20: 배치 1–4·custom·swap·weapons 생성기와 그 출력(장비 껍질, 손 모델, 3D 머리·목 부품, `*_rig` 리그)은 지역 리메이크(`docs/modules/mob_remake.md`)로 대체되어 지웠다. 아직 쓰는 옛 리그(메아리 쥐·프리즘 전갈·모래 굴착충·종불씨)는 `tools/pack/art/mob_bodies_legacy.py` 하나가 만든다(`mob_remake.md` §7). 아래 생성기 이름은 기록으로만 남는다.
+
 상태: **계획 + 기법 검증 완료. 공유 Java·배치 1–4 아트와 콘텐츠 연결 들어감, 실제 클라이언트 검수 일부(§6.4–6.7).** 이 문서는 바닐라 몸체를 그대로 쓰는 몬스터 전부에 RESONA 고유 몸체를 입히는 계획이다.
 검증 스크린숏: `resourcepack/build/screens/polish/mobs/proto/`. 관련: `docs/modules/mob.md` §9(장비 모델), `docs/ART.md` "몬스터 비주얼 배치",
 `docs/WORLD.md` §3(지역 팔레트), `docs/DESIGN_GUIDE.md`, `docs/modules/diversity_cosmetics.md` §8(펫·탈것 디스플레이 모델 — 같은 모델 문법).

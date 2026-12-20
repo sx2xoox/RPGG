@@ -144,49 +144,80 @@ def cog_spider(ident="cog_spider"):
 
 
 # ============================================================================================ rust_ooze
-OOZE = {"shell": ["rust.0@190", "rust.1@170", "rust.2@160", "rust.3@150"], "puddle": ["rust.0@210", "rust.1@200", "rust.2@190"],
+OOZE = {"shell": ["rust.0@215", "rust.1@205", "rust.2@195", "rust.3@185"], "puddle": ["rust.0@210", "rust.1@200", "rust.2@190"],
         "metal": IRON, "gear": COPPER, "eye": "legendary.3", "mouth": "rust.0"}
-VERDIGRIS = {"shell": ["cyan.0@190", "cyan.1@170", "cyan.2@160", "cyan.3@150"], "puddle": ["cyan.0@210", "cyan.1@200", "cyan.2@190"],
+VERDIGRIS = {"shell": ["cyan.0@215", "cyan.1@205", "cyan.2@195", "cyan.3@185"], "puddle": ["cyan.0@210", "cyan.1@200", "cyan.2@190"],
              "metal": COPPER, "gear": VERD, "eye": "cyan.5", "mouth": "cyan.0"}
 
 
 def rust_ooze(ident="rust_ooze", c=OOZE):
-    """Rust-water drop (not a cube): wide puddle foot, tiers narrowing to a bent drip tip, drips down the flanks;
-    nails, a screw and a gear float inside, two hex-nut eyes and a mouth near the front surface. Attack: stretches
-    up and gapes."""
-    r = Rig(f"{ident}_body", f"{ident}: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot", tex=128)
-    sh = mat(c["shell"])
+    """Sagging rust-water blob (§7 polish): a low octagonal dome slumped forward over a wide puddle, a smaller head
+    lobe sliding off its front-left with two hex-nut eyes, three base lobes oozing out at the sides, runnels down the
+    flanks; nails, a screw and a gear float inside. Attack: the head lobe rears up and lunges forward as a gaping wave
+    (nails bared like teeth) while the back sinks."""
+    r = Rig(f"{ident}_body", f"{ident}: sagging rust-water blob, head lobe with hex-nut eyes, base lobes, floating junk", tex=256)
+    sh = lambda f, x, y, w, h: (c["shell"][3] if f == "up" and (x + y) % 3 else c["shell"][2] if f == "up" else  # noqa: E731
+                                c["shell"][0] if f == "down" else c["shell"][3] if (x * 3 + y) % 7 == 0 else c["shell"][2])
+    sh_dark = mat(c["shell"][:3])
+
+    def lump(cx, cy, cz, R, th, name, paint=sh):
+        k.disc(r, (cx, cy, cz), R, th, paint, axis="y", name=name)
+
     for fr in ("main", "atk"):
         r.frame(fr)
         atk = fr == "atk"
-        st = 1.25 if atk else 1.0
-        r.box((-1, 0, -1), (17, 0.6, 17), mat(c["puddle"]), name="puddle")
-        # bulb: narrow foot, widest belly, rounded shoulders, a drawn-up tip (rounded by inset corner boxes)
-        r.box((2.0, 0.6, 2.0), (14.0, 2.4, 14.0), sh, name="tier_foot")
-        r.box((0.8, 2.4, 2.2), (15.2, 8.0 * st, 13.8), sh, name="tier0")
-        r.box((2.2, 2.4, 0.8), (13.8, 8.0 * st, 15.2), sh, name="tier0b")
-        r.box((2.0, 8.0 * st, 3.2), (14.0, 11.0 * st, 12.8), sh, name="tier1")
-        r.box((3.2, 8.0 * st, 2.0), (12.8, 11.0 * st, 14.0), sh, name="tier1b")
-        r.box((4.4, 11.0 * st, 4.4), (11.6, 13.0 * st, 11.6), sh, name="tier2")
-        r.box((6.2, 13.0 * st, 6.2), (9.8, 15.0 * st, 9.8), sh, name="tip0")
-        with r.rot("z", 22.5 if not atk else 0, (8, 15.0 * st, 8)):
-            r.box((7.0, 15.0 * st - 0.2, 7.0), (9.0, 17.0 * st, 9.0), sh, name="tip1")
-        for i, (x, z, h) in enumerate(((0.6, 6, 5), (15.0, 9, 4), (6, 0.6, 3.5), (10, 15.0, 4.5))):
-            r.box((x, 1, z), (x + 1.2, 1 + h, z + 1.2), mat(c["shell"][1:]), name=f"drip{i}")
+        lump(8, 0.3, 8.5, 11.5, 0.6, "puddle", mat(c["puddle"]))
+        # dome (slumped forward: upper layers drift to -z)
+        dome = [(1.6, 3.2, 9.6, 0.0), (4.4, 2.6, 8.8, -0.4), (6.6, 2.0, 7.6, -0.9), (8.4, 1.8, 6.0, -1.3), (9.8, 1.2, 4.0, -1.6)]
+        if atk:  # back sinks and spreads, the mass pours forward into the wave
+            dome = [(1.4, 2.8, 10.2, -0.5), (3.8, 2.2, 9.0, -1.2), (5.6, 1.6, 7.4, -1.8), (7.0, 1.4, 5.4, -2.2)]
+        for i, (y, th, R, dz) in enumerate(dome):
+            lump(8, y, 8.5 + dz, R, th, f"dome{i}")
+        # base lobes oozing out
+        for i, (x, z, R, th) in enumerate(((1.6, 11.0, 3.6, 2.4), (14.6, 6.0, 3.2, 2.0), (10.5, 16.0, 2.8, 1.6))):
+            lump(x, th / 2 + 0.6, z, R, th, f"lobe{i}", sh_dark)
+        # runnels down the flanks
+        for i, (x, z, hgt) in enumerate(((2.0, 6.0, 4.5), (14.0, 10.0, 5.0), (5.5, 2.6, 3.0), (11.0, 2.4, 3.6), (8.0, 15.4, 3.2))):
+            r.box((x - 0.6, 0.6, z - 0.6), (x + 0.6, 0.6 + hgt, z + 0.6), mat(c["shell"][1:]), name=f"drip{i}")
+        # head lobe: rests on the front-left of the dome / rears up and forward on the attack
+        if atk:
+            hx, hy, hz = 7.6, 11.5, 2.0
+            with r.rot("x", -22.5, (8, 7, 4)):
+                lump(8, 8.6, 4.2, 6.0, 2.4, "wave0")
+                lump(hx, hy - 1.2, hz + 0.6, 5.2, 2.2, "wave1")
+                lump(hx, hy + 0.8, hz, 4.2, 1.8, "wave2")
+                lump(hx + 0.4, hy + 2.4, hz + 0.6, 2.6, 1.4, "wave3")
+                # gaping mouth with nail teeth
+                r.box((5.0, hy - 3.6, hz - 3.4), (10.2, hy - 0.4, hz - 2.6), solid(c["mouth"]), name="maw")
+                for j, x in enumerate((5.4, 6.8, 8.2, 9.4)):
+                    r.box((x, hy - 1.4, hz - 3.6), (x + 0.5, hy - 0.2, hz - 3.0), mat(c["metal"]), name=f"tooth_up{j}")
+                    r.box((x + 0.3, hy - 3.8, hz - 3.6), (x + 0.8, hy - 2.6, hz - 3.0), mat(c["metal"]), name=f"tooth_lo{j}")
+                ey, ez = hy + 1.2, hz - 3.2
+                for side, x in (("l", 4.6), ("r", 8.8)):
+                    r.box((x, ey, ez), (x + 2.2, ey + 2.2, ez + 0.9), mat(c["metal"], rows({"_": {"d": "ink.1"}, "rows": ["d.", ".."], "y": 0})),
+                          name=f"nut_{side}")
+                    r.box((x + 0.6, ey + 0.6, ez - 0.2), (x + 1.6, ey + 1.6, ez), solid(c["eye"]), name=f"eye_{side}", glow=12)
+        else:
+            hx, hy, hz = 6.6, 10.2, 4.2
+            lump(hx, hy, hz, 5.0, 2.2, "head0")
+            lump(hx + 0.3, hy + 1.6, hz + 0.3, 3.4, 1.4, "head1")
+            lump(hx + 0.6, hy + 2.7, hz + 0.8, 1.8, 1.0, "head2")
+            ey, ez = hy - 0.2, hz - 3.6
+            for side, x in (("l", 3.8), ("r", 7.4)):
+                r.box((x, ey, ez), (x + 2.0, ey + 2.0, ez + 0.9), mat(c["metal"], rows({"_": {"d": "ink.1"}, "rows": ["d.", ".."], "y": 0})),
+                      name=f"nut_{side}")
+                r.box((x + 0.55, ey + 0.55, ez - 0.2), (x + 1.45, ey + 1.45, ez), solid(c["eye"]), name=f"eye_{side}", glow=10)
+            r.box((5.0, 5.0, 2.0), (10.0, 5.8, 2.6), solid(c["mouth"]), name="mouth")
+            r.box((5.6, 4.4, 2.2), (9.4, 5.0, 2.8), solid(c["mouth"]), name="mouth_sag")
         # floating junk (opaque)
-        for i, (x, y, z, ax, ang) in enumerate(((5, 3, 9, "z", 45), (10, 6, 7, "x", 22.5), (7, 9, 10, "z", -22.5))):
+        for i, (x, y, z, ax, ang) in enumerate(((5, 3.5, 9, "z", 45), (10.5, 5, 8, "x", 22.5), (7.5, 7, 11, "z", -22.5))):
             with r.rot(ax, ang, (x, y, z)):
-                r.box((x - 0.3, y - 2.5, z - 0.3), (x + 0.3, y + 2.5, z + 0.3), mat(c["metal"]), name=f"nail{i}")
-                r.box((x - 0.8, y + 2.5, z - 0.8), (x + 0.8, y + 3.0, z + 0.8), mat(c["metal"]), name=f"nailhead{i}")
-        k.disc(r, (10, 3.5, 10), 2.2, 0.8, mat(c["gear"]), axis="z", name="gear", teeth=8, tooth=mat(c["gear"][:3]),
+                r.box((x - 0.35, y - 2.5, z - 0.35), (x + 0.35, y + 2.5, z + 0.35), mat(c["metal"]), name=f"nail{i}")
+                r.box((x - 0.9, y + 2.5, z - 0.9), (x + 0.9, y + 3.0, z + 0.9), mat(c["metal"]), name=f"nailhead{i}")
+        with r.rot("z", 22.5, (11, 3, 12)):
+            r.box((10.6, 1.4, 11.6), (11.4, 4.6, 12.4), mat(c["metal"], hstripes(c["metal"][0], 2)), name="screw")
+        k.disc(r, (9, 3.6, 10.5), 2.4, 0.8, mat(c["gear"]), axis="z", name="gear", teeth=8, tooth=mat(c["gear"][:3]),
                tooth_len=0.7, tooth_w=0.7, phase=22.5)
-        # face: two hex nuts with dark holes, a slack mouth
-        ey = 0.6 + 7 * st
-        for side, x in (("l", 4.6), ("r", 9.4)):
-            r.box((x, ey, 1.6), (x + 2.0, ey + 2.0, 2.4), mat(c["metal"], pts({(0, 0): "ink.1"}, S4) if False else None), name=f"nut_{side}")
-            r.box((x + 0.6, ey + 0.6, 1.4), (x + 1.4, ey + 1.4, 1.6), solid(c["eye"]), name=f"eye_{side}", glow=10)
-        mh = 2.2 if atk else 0.8
-        r.box((5.6, ey - 1.5 - mh, 1.8), (10.4, ey - 1.5, 2.4), solid(c["mouth"]), name="mouth")
     return r
 
 
@@ -734,6 +765,15 @@ BUILD = {
 }
 EXTRA = [clockwork_beetle_key, clocara_gear]
 
+# humanoid mass pass (docs/modules/mob_remake.md §7): body id -> (width x, depth z, content height factor)
+HUMANOID_MASS = {
+    "rusted_logger": (1.3, 1.25, 1.06),
+    "rust_sentry": (1.3, 1.25, 1.08),
+    "logger_foreman": (1.25, 1.2, 1.0),
+    "logger_veteran": (1.3, 1.25, 1.04),
+}
+k.mb.MASS.update({f"{m}_body": v[:2] for m, v in HUMANOID_MASS.items()})
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -753,7 +793,7 @@ def main(argv=None):
         fn, ps, f, ex = BUILD[ident]
         b = built[ident]
         if not a.no_content:
-            k.set_body(MOBS / f, ident, k.body_yaml(b.id, ps / b.scale_fit, list(b.frames), shadow=ex.get("shadow", 0.45),
+            k.set_body(MOBS / f, ident, k.body_yaml(b.id, ps * HUMANOID_MASS.get(ident, (1, 1, 1))[2] / b.scale_fit, list(b.frames), shadow=ex.get("shadow", 0.45),
                                                      extra=ex.get("extra", ""), walk=ex.get("walk"),
                                                      attack=ex.get("attack", "atk"), parts_extra=ex.get("parts", "")))
     extras = [f() for f in EXTRA]

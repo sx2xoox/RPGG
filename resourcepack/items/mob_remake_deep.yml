@@ -61,12 +61,12 @@ items:
     model: mob_body/remake/hollow_crawler_atk
     textures: {"0": {png: item/mob_body/remake/hollow_crawler.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/null_ooze:            # null ooze: translucent black slug with swallowed stones
+  mob_body/remake/null_ooze:            # null ooze: translucent black sack with swallowed stones
     type: model
     model: mob_body/remake/null_ooze
     textures: {"0": {png: item/mob_body/remake/null_ooze.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/null_ooze_atk:            # null ooze: translucent black slug with swallowed stones
+  mob_body/remake/null_ooze_atk:            # null ooze: translucent black sack with swallowed stones
     type: model
     model: mob_body/remake/null_ooze_atk
     textures: {"0": {png: item/mob_body/remake/null_ooze.png}}
@@ -111,22 +111,22 @@ items:
     model: mob_body/remake/hollow_boar_atk
     textures: {"0": {png: item/mob_body/remake/hollow_boar.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/abyss_archer:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+  mob_body/remake/abyss_archer:            # abyss_archer: canvas-wrapped miner with a void hole for a face, plank cuirass, timber bow
     type: model
     model: mob_body/remake/abyss_archer
     textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/abyss_archer_a:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+  mob_body/remake/abyss_archer_a:            # abyss_archer: canvas-wrapped miner with a void hole for a face, plank cuirass, timber bow
     type: model
     model: mob_body/remake/abyss_archer_a
     textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/abyss_archer_b:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+  mob_body/remake/abyss_archer_b:            # abyss_archer: canvas-wrapped miner with a void hole for a face, plank cuirass, timber bow
     type: model
     model: mob_body/remake/abyss_archer_b
     textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/abyss_archer_atk:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+  mob_body/remake/abyss_archer_atk:            # abyss_archer: canvas-wrapped miner with a void hole for a face, plank cuirass, timber bow
     type: model
     model: mob_body/remake/abyss_archer_atk
     textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}

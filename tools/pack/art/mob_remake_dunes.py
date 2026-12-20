@@ -874,6 +874,16 @@ def isera(mob, note):
     return r
 
 
+# humanoid mass pass (docs/modules/mob_remake.md §7): mob -> (width x, depth z, content height factor)
+HUMANOID_MASS = {
+    "dune_ghoul": (1.22, 1.2, 1.15),
+    "dune_ghoul_waterbearer": (1.22, 1.2, 1.12),
+    "dune_sniper": (1.3, 1.25, 1.18),
+    "rare_salt_widow": (1.2, 1.15, 1.05),
+}
+k.mb.MASS.update({f"{m}_rm": v[:2] for m, v in HUMANOID_MASS.items()})
+
+
 # =========================================================================================== registry
 def builds():
     orbit = wraith_orbit()
@@ -919,6 +929,9 @@ def main(argv=None):
     for r in rigs:
         print(r.mob, k.count(r))
     if a.content:
+        for b, o in bl:
+            if o is not None and b.mob in HUMANOID_MASS:
+                o["scale"] = round(o.get("scale", 1) * HUMANOID_MASS[b.mob][2], 4)
         k.apply_content([(b, o) for b, o in bl if o is not None])
     if not a.no_preview:
         pick = [r for r in rigs if not a.only or r.mob in a.only]
