@@ -72,3 +72,16 @@ note_hush_vanguard: {type: monster, mob: hush_vanguard, author: 종지기 기사
 note_grand_cantor: {type: monster, mob: grand_cantor, author: 춤선생 하늬, text: "지휘봉 올라가면 합창이 와요. 내려가면 조용해지고요. 올라갈 때 끊어요. 춤도 그래요. 올라가는 박이 제일 약해요."}
 note_archbishop_serban: {type: monster, mob: archbishop_serban, author: 종지기 기사 세엘, text: "군종 사제였다는 소문은 사실이다. 내가 고해를 한 적도 있다. 신성으로 쳐라. 그 사람한테 그게 제일 아플 거다."}
 note_herald_of_silence: {type: monster, mob: herald_of_silence, author: 의뢰 게시판 관리인 누리, text: "혼자 가지 마세요. 꼭요. 신성 쪽이 잘 든대요. 공허는 반쯤 튕겨 낸대요. 같이 간 사람 이름은 게시판에 적어 둘게요."}
+note_sawmill_ox: {type: monster, mob: sawmill_ox, author: 벌목장 반장 도르카, text: "톱날이 붐 끝에 둘 달렸다. 빙 돌면서 쓴다. 도는 쪽 보고 같이 걸어라. 거꾸로 가면 마주친다. 번개 잘 든다. 원래 비 오면 퍼지던 놈이다."}
+note_dune_whale: {type: monster, mob: dune_whale, author: 사막 길잡이 탈리, text: "모래가 꺼지는 자리가 사람마다 하나씩 생겨. 그러니까 뭉쳐 있지 마. 다 같이 한 구멍에 빠져. 냉기가 잘 들어. 모래가 얼면 등이 굳거든."}
+note_ferry_crane: {type: monster, mob: ferry_crane, author: 늪 뱃사공 모르, text: "다리 사이로 잔물결이 퍼지면 다리 밑으로 들어가. 날개를 펴면 반대로 멀리 빠지고. 헷갈리면 그냥 배 위에 있는 셈 치고 흔들리는 반대로 가."}
+note_pit_catcher: {type: monster, mob: pit_catcher, author: 늙은 광부 그렌, text: "돌을 떨굴 때 다 같이 받아. 여럿이 받으면 나눠서 가벼워. 혼자 받으면 혼자 다 맞아. 공허는 반쯤 튕겨. 신성이 잘 들어. 돌에 적힌 숫자는 세지 마. 시간 없어."}
+note_rift_millstone: {type: monster, mob: rift_millstone, author: 방앗간 주인 고드, text: "맷돌이 굴러오는 길은 넓어. 옆으로 크게 비켜야 혀. 곧장 뒤로 도망가면 그대로 깔려. 번개가 들어. 우리 방앗간 맷돌보다 알이 굵더라."}
+note_rift_winch: {type: monster, mob: rift_winch, author: 태엽공 피핀, text: "사슬이 십자로 뻗어요. 사슬과 사슬 사이 대각선 자리가 비어요. 돌면서 감을 때는 감는 방향으로 같이 걸으세요. 감개는 원래 한쪽으로만 돌거든요."}
+note_rift_mirror_tailor: {type: monster, mob: rift_mirror_tailor, author: 상회 측량사 이브라, text: "거울을 들면 똑같이 생긴 것이 늘어납니다. 가짜는 약합니다. 진짜를 찾느라 서 있지 말고 가짜부터 치우십시오. 물리 공격이 잘 듭니다. 유리라서요."}
+note_rift_crypt_warden: {type: monster, mob: rift_crypt_warden, author: 들꽃 순례자 오나, text: "관 뚜껑을 세우면 아무것도 안 들어가요. 옆에 얼어붙은 성가대원들을 먼저 재워 주세요. 다 조용해지면 뚜껑을 내려요. 불이 잘 들어요."}
+note_rift_sluice_root: {type: monster, mob: rift_sluice_root, author: 약초꾼 보리, text: "거머리가 붙어 있는 동안은 뿌리가 계속 빨아먹고 낫는다니께. 거머리부터 떼셔. 불로 지지면 금방 떨어져."}
+note_rift_choir_conductor: {type: monster, mob: rift_choir_conductor, author: 춤선생 하늬, text: "구슬이 부채처럼 퍼져요. 부채 살 사이로 지나가요. 크게 한 번 부를 때는 품 안이 조용해요. 바짝 붙어요. 신성으로 박자를 끊어요."}
+note_rift_tongueless_bell: {type: monster, mob: rift_tongueless_bell, author: 종지기 기사 세엘, text: "추가 없는 종이다. 그래서 몸으로 친다. 연달아 내려앉는다. 한 번 피했다고 멈추지 마라. 소리 없는 고리가 퍼지면 종 바로 밑이 비어 있다. 신성으로 쳐라."}
+note_rift_veil_fold: {type: monster, mob: rift_veil_fold, author: 파편 밀수꾼 루포, text: "막 뒤에서 빛이 나와서 빙 돌아. 도는 쪽으로 같이 뛰어. 갑자기 등 뒤에 있으면 그게 걔야. 나는 거기서 파편 주머니를 두고 나왔어."}
+note_tailor_reflection: {type: monster, mob: tailor_reflection, author: 상회 측량사 이브라, text: "재단사보다 작습니다. 그거 말고는 똑같습니다. 두세 대면 깨집니다. 깨진 조각은 줍지 마십시오. 주머니가 찢어집니다."}

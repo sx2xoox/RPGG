@@ -72,8 +72,30 @@ world-boss:
   lifetime-minutes: 30
   # 이 반경 안의 플레이어를 참가자로 센다(체력 배율, 보스 바).
   participation-radius: 64
+  # times: 출현 시각(하루 기준). days: 이 요일에만 나온다(MONDAY..SUNDAY, 비우면 매일). interval-minutes: 시각 대신 간격(분).
   bosses:
     - mob: herald_of_silence
       times: ["13:00", "20:30"]
       zone: tundra
       level: 60
+    # 엔딩 뒤 깨어난 넷. 저녁 21:30에 요일을 나눠 하나씩, 받는 놈은 일요일 낮에 한 번 더.
+    - mob: sawmill_ox
+      times: ["21:30"]
+      days: [MONDAY, THURSDAY]
+      zone: rustwood
+      level: 100
+    - mob: dune_whale
+      times: ["21:30"]
+      days: [TUESDAY, FRIDAY]
+      zone: dunes
+      level: 100
+    - mob: ferry_crane
+      times: ["21:30"]
+      days: [WEDNESDAY, SATURDAY]
+      zone: mire
+      level: 100
+    - mob: pit_catcher
+      times: ["16:00", "21:30"]
+      days: [SUNDAY]
+      zone: deep
+      level: 100

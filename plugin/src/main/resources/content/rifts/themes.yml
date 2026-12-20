@@ -14,7 +14,7 @@ meadow_ruins:
   mobs:
     normal: [echo_rat, field_bandit, field_bandit_archer, song_boar, reed_wisp, scarecrow_sentinel]
     elite: [bandit_captain, old_ram]
-    guardians: {bandit_king_bran: 3, cog_queen_clocara: 1}
+    guardians: {rift_millstone: 4, bandit_king_bran: 2, cog_queen_clocara: 1, rift_veil_fold: 1}
   style:
     beam_axis: true
     floor: ["stone_bricks:6", "mossy_stone_bricks:3", "cracked_stone_bricks:1"]
@@ -58,7 +58,7 @@ rusted_grove:
   mobs:
     normal: [rust_golem, cog_spider, rust_ooze, rusted_logger, clockwork_beetle, cog_hound, rust_sentry]
     elite: [scrap_colossus, logger_foreman]
-    guardians: {cog_queen_clocara: 3, bandit_king_bran: 1}
+    guardians: {rift_winch: 4, cog_queen_clocara: 2, bandit_king_bran: 1, rift_veil_fold: 1}
   style:
     beam_axis: true
     floor: ["dark_oak_planks:5", "spruce_planks:2"]
@@ -102,7 +102,7 @@ glass_halls:
   mobs:
     normal: [prism_scorpion, dune_ghoul, sand_breeze, glass_jackal, dune_sniper, sand_burrower]
     elite: [prism_matriarch]
-    guardians: {mirror_queen_isera: 3, silent_king_orvin: 1}
+    guardians: {rift_mirror_tailor: 4, mirror_queen_isera: 2, silent_king_orvin: 1, rift_veil_fold: 1}
   style:
     floor: ["smooth_sandstone:5", "sandstone:1"]
     floor_alt: ["cut_sandstone"]
@@ -145,7 +145,7 @@ frozen_crypt:
   mobs:
     normal: [frost_wolf, hushed_knight, snow_stalker, frozen_chorister, frosthorn_goat, frostbitten_pilgrim]
     elite: [hushed_captain, pack_alpha]
-    guardians: {silent_king_orvin: 3, mirror_queen_isera: 1}
+    guardians: {rift_crypt_warden: 4, silent_king_orvin: 2, mirror_queen_isera: 1, rift_veil_fold: 1}
   style:
     floor: ["polished_diorite:4", "calcite:2"]
     floor_alt: ["smooth_quartz:3", "diorite:1"]
@@ -188,7 +188,7 @@ ash_marsh:
   mobs:
     normal: [ash_bogkeeper, plague_toad, ember_ooze, mire_witch, ash_bellringer, ash_crow, bog_leech]
     elite: [toad_mother, mire_hunter]
-    guardians: {bog_matron_hessa: 3, devourer_amur: 1}
+    guardians: {rift_sluice_root: 4, bog_matron_hessa: 2, devourer_amur: 1, rift_veil_fold: 1}
   style:
     beam_axis: true
     floor: ["packed_mud:3", "mud_bricks:4"]
@@ -230,7 +230,7 @@ void_cathedral:
   mobs:
     normal: [abyss_priest, hollow_crawler, null_ooze, entranced_miner, hollow_boar, abyss_archer]
     elite: [abyss_hierarch]
-    guardians: {devourer_amur: 3, archbishop_serban: 1}
+    guardians: {rift_choir_conductor: 4, devourer_amur: 2, archbishop_serban: 1, rift_veil_fold: 1}
   style:
     beam_axis: true
     floor: ["polished_blackstone_bricks:5", "cracked_polished_blackstone_bricks:1"]
@@ -274,7 +274,7 @@ belfry:
   mobs:
     normal: [hush_zealot, hush_cantor, bell_ember, hush_executioner, hush_crossbowman]
     elite: [hush_vanguard, grand_cantor]
-    guardians: {archbishop_serban: 3, bog_matron_hessa: 1}
+    guardians: {rift_tongueless_bell: 4, archbishop_serban: 2, bog_matron_hessa: 1, rift_veil_fold: 1}
   style:
     beam_axis: true
     floor: ["dark_oak_planks:4", "stripped_dark_oak_wood:1"]

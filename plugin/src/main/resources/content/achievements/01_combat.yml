@@ -42,7 +42,7 @@ combat_herald:
   category: combat
   order: 5
   icon: gui/achievement/world_boss
-  criterion: {type: count, activity: world_boss}
+  criterion: {type: count, activity: world_boss, key: herald_of_silence}
   tiers: [1, 10, 50]
   title: t_silence_breaker
 combat_bran:

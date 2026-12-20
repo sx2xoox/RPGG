@@ -39,6 +39,9 @@ import gg.resona.combat.Element;
  * @param damageBonus   enrage damage multiplier bonus
  * @param speedBonus    enrage movement bonus
  * @param mobile        caster keeps moving while casting
+ * @param inner         aoe_pulse: safe inner radius (a ring - players closer than this are not hit), 0 = full disc
+ * @param sweep         beam: degrees per second the channelled beam(s) turn about the caster (0 = fixed aim)
+ * @param share         aoe_pulse / leap_slam: the hit is split evenly between every player caught (stack to soak)
  */
 public record AbilityDef(
         String id, AbilityType type,
@@ -47,7 +50,23 @@ public record AbilityDef(
         double coefficient, Element element, EffectSpec effect,
         double radius, double width, double length, int count, double spread, double knockback, double speed,
         ProjectileKind projectile, String model, String summon, int maxSummons,
-        int duration, int interval, double heal, double damageBonus, double speedBonus, boolean mobile) {
+        int duration, int interval, double heal, double damageBonus, double speedBonus, boolean mobile,
+        double inner, double sweep, boolean share) {
+
+    /** Beams fired at once, evenly spaced around the caster (spokes); 1 = a single aimed beam. */
+    public int beams() {
+        return type == AbilityType.BEAM ? Math.max(1, count) : 1;
+    }
+
+    /** Radial beams (spokes or sweeping) start at the caster's feet and stay level, so they read on the ground. */
+    public boolean radialBeam() {
+        return type == AbilityType.BEAM && (beams() > 1 || sweep != 0);
+    }
+
+    /** Ground zones placed per cast: the target plus other players in range (1 = target only). */
+    public int zoneTargets() {
+        return type == AbilityType.GROUND_ZONE ? Math.max(1, count) : 1;
+    }
 
     /** Combat skill id used for damage attribution and logs. */
     public String skillId(String mobId) {

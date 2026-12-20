@@ -1,0 +1,87 @@
+# RESONA 도감 이야기: 엔딩 뒤 깨어난 것들 (type: lore). 형식: docs/modules/progression.md (Codex).
+# 월드 보스 넷(content/mobs/08_world_bosses.yml)과 균열 수호자(12_rift_guardians.yml). 처음 잡으면 열린다.
+
+lore_wb_sawmill_ox:
+  type: lore
+  title: 교대 종
+  category: rumors
+  source: 벌목장 반장 도르카
+  portrait: dorka
+  order: 360
+  text:
+    - "황소는 벌목장 원동기다. 통나무 끄는 거. 교대 종이 울리면 서고 한 번 더 울리면 간다. 그래 만들었다. 내가 만든 건 아니고."
+    - "첨탑 종이 울린 날 숲 안쪽에서 굴뚝 소리가 났다. 이백 년 서 있던 게. 종이 종인 줄 알았겠지. 저한테는 다 교대 종이다."
+    - "옆구리 명찰판에 마지막 교대조 이름이 있다. 열하나. 내 아는 이름이 둘이다. 잡거든 그 판 좀 떼 온나. 쇠는 놔둬도 된다."
+  unlocks:
+    - {kill: sawmill_ox}
+lore_wb_dune_whale:
+  type: lore
+  title: 지형 변동
+  category: places
+  source: 사막 길잡이 탈리
+  portrait: tali
+  order: 361
+  text:
+    - "상회 장부엔 지형 변동이라고 적혀 있어. 이브라가 적었어. 걔는 눈으로 본 것도 장부 말로 바꿔 적어."
+    - "우린 큰등이라고 불러. 할머니 때부터 움직이는 사구가 하나 있었거든. 다들 바람 탓인 줄 알았지. 종 울린 날 모래가 쏟아지고 등이 나왔어. 가시가 줄지어 박혀 있더라. 번개 맞은 자리마다 유리가 된 거야."
+    - "가시가 우는 날은 길을 하루 늦춰. 그게 다야. 큰등이 사람을 쫓아온 적은 없어. 우리가 그 등 위로 길을 냈던 거지. 이백 년 동안."
+  unlocks:
+    - {kill: dune_whale}
+lore_wb_ferry_crane:
+  type: lore
+  title: 뱃머리 등불
+  category: rumors
+  source: 늪 뱃사공 모르
+  portrait: mor
+  order: 362
+  text:
+    - "그 등불 내 거야. 지난봄에 없어졌어. 뱃머리에 걸어 둔 걸 누가 끊어 갔길래 툰 영감을 의심했지. 미안하게 됐네. 영감한테는 말 안 했어."
+    - "순례단 노래에 늪에서 죽은 사람 건네주는 새가 나와. 다들 그 두루미라고 해. 나는 그 노래 싫어. 건네주면 뱃삯은 누가 받냐고."
+    - "다리 사이로 물결이 퍼지면 안쪽으로 붙어. 날개를 털면 떨어지고. 나는 배에서 봤어. 노 젓다가 두 번 빠질 뻔했고."
+  unlocks:
+    - {kill: ferry_crane}
+lore_wb_pit_catcher:
+  type: lore
+  title: 돌 받는 손
+  category: people
+  source: 늙은 광부 그렌
+  portrait: gren
+  order: 363
+  text:
+    - "종추 구멍에 돌 떨어뜨리면 소리가 안 나. 이백 년 동안 안 났어. 다들 바닥이 없는 줄 알았지. 바닥은 있었어. 누가 받고 있었던 거야."
+    - "종 울린 날 손을 놨대. 그날 돌 떨어지는 소리가 처음 났어. 마을 사람 절반이 나와서 들었어. 그다음 날 그게 올라왔고."
+    - "받는 놈이라고 내가 불렀어. 이름 붙이면 셈하기 편해. 돌마다 숫자가 적혀 있어. 내 것도 있을 거야. 마흔일곱 번째. 그건 돌려받고 싶어."
+  unlocks:
+    - {kill: pit_catcher}
+lore_rift_last_room:
+  type: lore
+  title: 마지막 방 손님
+  category: rumors
+  source: 파편 밀수꾼 루포
+  portrait: lupo
+  order: 364
+  text:
+    - "균열 마지막 방엔 늘 누가 앉아 있어. 예전엔 동네 큰놈들 그림자였지. 브란, 클로카라, 그런 얼굴들. 요새는 처음 보는 게 앉아 있어. 맷돌, 사슬 감개, 관 뚜껑 든 늙은이."
+    - "내 생각엔 균열도 장사를 하는 거야. 손님이 같은 물건만 보면 질리잖아. 그래서 진열을 바꾼 거지. 농담 같지? 반만 농담이야."
+    - "아무 방에나 가끔 커튼이 걸려 있대. 무대 막 같은 거. 뒤에서 누가 얼굴을 대고 민대. 나는 그 방 들어가면 그냥 나와. 파편 값보다 내 목이 비싸."
+  unlocks:
+    - {kill: rift_veil_fold}
+lore_rift_guardians_notes:
+  type: lore
+  title: 균열 수호자 보고
+  category: places
+  source: 상회 측량사 이브라
+  portrait: ibra
+  order: 365
+  text:
+    - "보고. 균열 최하단 방의 수호자가 바뀌었습니다. 종이 울린 뒤부터입니다. 테마마다 한 종씩, 그 지역에서 버려진 물건을 닮았습니다. 맷돌, 사슬 감개, 수문, 재단 가위."
+    - "추정. 균열은 근처에서 오래 쓰다 버린 것을 본뜹니다. 쓰던 사람이 많을수록 잘 본뜹니다. 근거는 부족합니다. 측량 도구를 두 개 더 잃었습니다."
+    - "덧붙임. 성당 균열의 지휘자는 지휘봉을 높이 든 다음에 내려칩니다. 드는 동안 여섯 걸음 물러나면 됩니다. 이건 확실합니다. 두 번 맞고 알았습니다."
+  unlocks:
+    - {kill: rift_choir_conductor}
+    - {kill: rift_millstone}
+    - {kill: rift_winch}
+    - {kill: rift_mirror_tailor}
+    - {kill: rift_crypt_warden}
+    - {kill: rift_sluice_root}
+    - {kill: rift_tongueless_bell}

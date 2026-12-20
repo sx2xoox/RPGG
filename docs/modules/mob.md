@@ -187,15 +187,15 @@ bandit_captain:
 | 유형 | 쿨/시전 | 계수 | 추가 키 | 동작 |
 |---|---|---|---|---|
 | `charge` | 10 / 0.9 | 1.6 | `length` 14, `width` 1.0, `speed` 1.1 | 바닥 직선 표시 후 돌진, 경로상 플레이어 1회 타격 |
-| `leap_slam` | 12 / 1.2 | 1.8 | `radius` 3.5 | 착지 지점 원 표시 → 포물선 도약(정확히 시전 끝에 착지) → 원형 피해 |
+| `leap_slam` | 12 / 1.2 | 1.8 | `radius` 3.5, `share` false | 착지 지점 원 표시 → 포물선 도약(정확히 시전 끝에 착지) → 원형 피해(`share` 면 맞은 사람 수로 나눔) |
 | `projectile_volley` | 8 / 0.8 | 0.8 | `count` 3, `spread` 20°, `speed` 1.2, `projectile` arrow/snowball/orb, `model` | 부채꼴 일제 사격 |
-| `aoe_pulse` | 12 / 1.2 | 1.4 | `radius` 5 | 자신 중심 원 표시가 차오른 뒤 폭발 |
+| `aoe_pulse` | 12 / 1.2 | 1.4 | `radius` 5, `inner` 0, `share` false | 자신 중심 원 표시가 차오른 뒤 폭발. `inner` > 0 이면 고리(안쪽 `inner` 반경은 흰 점선으로 표시되는 안전 지대), `share` 면 맞은 사람 수로 피해를 나눈다(뭉쳐서 받기) |
 | `summon` | 20 / 1.5 | — | `summon` id(없으면 축소 복제), `count` 2, `max_summons` count×2, `radius` 3 | 하수인 소환(소환자와 함께 소멸) |
 | `heal_allies` | 18 / 1.5 | — | `heal` 0.15, `radius` 10 | 반경 내 아군 최대 생명력 비율 회복 |
 | `enrage` | 1 / 1.0 | — | `damage_bonus` 0.5, `speed_bonus` 0.25, `duration` 0 = 영구 | 격노(이름표 표시) |
 | `teleport_behind` | 12 / 0.6 | 1.2 | `range` [6, 24] | 연기 후 대상 등 뒤로 순간이동 + 기습 |
-| `beam` | 14 / 1.4 | 2.0 | `length` 18, `width` 0.8, `duration`(0 = 단발), `interval` 0.25, `mobile` | 조준선 표시 후 광선(지속형은 시전자 고정) |
-| `ground_zone` | 14 / 1.0 | 0.35 | `radius` 3, `duration` 8, `interval` 0.5 | 대상 발밑 장판(지속 피해) |
+| `beam` | 14 / 1.4 | 2.0 | `length` 18, `width` 0.8, `duration`(0 = 단발), `interval` 0.25, `mobile`, `count` 1(최대 12), `sweep` 0 | 조준선 표시 후 광선(지속형은 시전자 고정). `count` > 1 이면 조준 방향부터 같은 간격의 수평 광선 여러 줄(바퀴살), `sweep`(도/초, −180..180, `duration` 필요)이면 지속 시간 동안 돈다. 텔레그래프에 도는 방향 화살표. 한 번의 박동에 한 사람은 한 줄에만 맞는다 |
+| `ground_zone` | 14 / 1.0 | 0.35 | `radius` 3, `duration` 8, `interval` 0.5, `count` 1(최대 12) | 대상 발밑 장판(지속 피해). `count` > 1 이면 사거리 안 플레이어 여럿(주 대상 먼저) 발밑에 하나씩 — 흩어지라는 기믹 |
 | `shield_phase` | 60 / 1.5 | — | `count` 3, `summon`, `duration` 25 | 무적 + 수호자 소환, 수호자 전멸 또는 시간 초과 시 해제 |
 
 시전 중에는 이동 속도 −100% 고정(`mob_cast_root` 수정자)이고 기절·침묵 시 시전이 끊긴다. 전역 쿨다운 1.5초.
@@ -329,6 +329,8 @@ fields_wilds:
 보스 앵커는 동심원 대체 배치와 무관하게 layout 투기장 플래너의 `boss` 앵커([x, y, z])다 — 사슬·아치·신랑이 머리 위에 있는 투기장에서 표면 찾기가 보스를 그 위에 올리지 않도록 높이를 고정한다(`MobContentTest.bossAnchorsMatchTheLayoutArenas`).
 
 반경 0–80 은 허브(루멘 항구) 자리라 생성하지 않는다. 월드 보스 `herald_of_silence`(적막의 전령, Lv.60)는 설원 무작위 지점.
+엔딩 뒤 월드 보스 넷(Lv.100)은 각자 지역 무작위 지점: `sawmill_ox` 녹슨 숲(월·목), `dune_whale` 유리 사구(화·금),
+`ferry_crane` 잿빛 늪(수·토), `pit_catcher` 공허 심연(일, 16:00 한 번 더). 모두 21:30, 요일은 `days`.
 
 ---
 
@@ -349,7 +351,7 @@ fields_wilds:
 - **골드.** 정의 `gold` 범위 × (1 + `GOLD_BONUS`), `WalletService` 입금. `RewardPolicy.Share.loot()` 가 false 인 몫(파티 경험치만 받는 곁의 파티원)은 받지 않는다. (일반 골드는 전리품 테이블의 골드 더미)
 - **전리품.** 수혜자마다 개인 굴림(`ItemService` 전리품 테이블, 소유권 있는 바닥 드롭). 보스는 기여 `loot_share`(5%) 이상만.
 - **활동 이벤트.** `RpgActivityEvent(KILL, mobId, 1, {rank, zone, tag})`, 월드 보스는 추가로 `WORLD_BOSS`(amount = 순위).
-- **월드 보스.** `world-boss.bosses[].times`(Asia/Seoul) 또는 `interval` 마다 출현, 5분·1분 전 전체 공지, 출현 공지,
+- **월드 보스.** `world-boss.bosses[].times`(Asia/Seoul) 또는 `interval-minutes` 마다 출현(`days: [MONDAY, ...]` 를 주면 그 요일의 `times` 만, 비우면 매일), 5분·1분 전 전체 공지, 출현 공지,
   참가자(64블록) 1명 추가마다 체력 +25%(최대 8배, 증가만), 30분 내 미처치 시 퇴각, 처치 시 상위 10명 피해 순위 공지.
   다음 출현 시각은 메모리에만 있어 재시작 시 다시 계산된다(놓친 회차를 소급 소환하지 않음).
 
@@ -382,7 +384,7 @@ fields_wilds:
 | `rewards.credit-share` / `minion-xp` | 0.10 / 0.25 | 보상 기여도 하한, 하수인 경험치 배율 |
 | `ai.group-aggro-radius` | 6 | 무리 어그로 반경 |
 | `zones.center` / `zones.rings` | 4.1 | 대체 지역 배치 |
-| `world-boss.*` | 5장 | 시간대, 체력 보정, 공지 시점, 순위 수, 제한 시간, 참가 반경, 일정 |
+| `world-boss.*` | 5장 | 시간대, 체력 보정, 공지 시점, 순위 수, 제한 시간, 참가 반경, 일정(`bosses[]`: `mob`, `times`, `days`, `interval-minutes`, `zone`/`world`+`location`, `level`) |
 
 `/rpgadmin reload` 시 설정을 다시 읽고 게임 규칙을 다시 적용한다. 살아 있는 몬스터는 유지된다.
 
@@ -463,9 +465,11 @@ fields_wilds:
 | 잿빛 늪 | ash_bogkeeper, plague_toad, ember_ooze, mire_witch, ash_bellringer, ash_crow, bog_leech | toad_mother, mire_hunter | bog_matron_hessa (3) |
 | 공허 심연 | hollow_tendril, abyss_priest, hollow_crawler, null_ooze, entranced_miner, hollow_boar, abyss_archer | abyss_hierarch, tendril_mass | devourer_amur (3) |
 | 무너진 종탑 | hush_zealot, hush_cantor, bell_ember, hush_executioner, belfry_gargoyle, hush_crossbowman, hush_echo | hush_vanguard, grand_cantor | archbishop_serban (3) |
-| 월드 보스 | — | — | herald_of_silence (3) |
+| 월드 보스 | — | — | herald_of_silence (3), sawmill_ox (3), dune_whale (3), ferry_crane (3), pit_catcher (3) |
+| 균열 수호자 | tailor_reflection(소환 전용) | — | rift_millstone, rift_winch, rift_mirror_tailor, rift_crypt_warden, rift_sluice_root, rift_choir_conductor, rift_tongueless_bell, rift_veil_fold (각 3) |
 
-총 71종(일반 49, 정예 14, 보스 7, 월드 보스 1), 접사 10, 생성 그룹 25.
+지역 몬스터 71종(일반 49, 정예 14, 보스 7, 월드 보스 1)에 엔딩 뒤 월드 보스 4, 균열 수호자 8(`tags: [rift_guardian]`, 생성 그룹 없이 균열 마지막 방에서만), 소환 전용 1(`tags: [summoned]`)이 더 있다. 접사 10, 생성 그룹 25.
+균열 수호자는 테마마다 자기 수호자(가중치 4)가 앞서고 그 지역 보스(2), 이웃 지역 보스(1), 아무 테마에나 나오는 `rift_veil_fold`(1) 순으로 뽑힌다(`content/rifts/themes.yml`).
 
 ---
 

@@ -96,13 +96,26 @@ final class AbilityParser {
         double speed = Fields.num(ctx, a, "speed", projectile == ProjectileKind.ORB && !a.contains("speed") ? 0.6 : d.speed(), 0, 4);
         String model = Fields.lowerId(a.getString("model"));
         String summon = Fields.lowerId(a.getString("summon"));
-        int maxSummons = (int) Fields.num(ctx, a, "max_summons", type == AbilityType.SHIELD_PHASE ? Math.max(1, count) : Math.max(1, count * 2), 1, 24);
+        int maxSummons = (int) Fields.num(ctx, a, "max_summons", type == AbilityType.SHIELD_PHASE ? Math.max(1, count) : Math.min(24, Math.max(1, count * 2)), 1, 24);
         int duration = Fields.ticks(ctx, a, "duration", d.duration(), 0, 600);
         int interval = Math.max(1, Fields.ticks(ctx, a, "interval", d.interval() > 0 ? d.interval() : 0.5, 0.05, 30));
         double heal = Fields.num(ctx, a, "heal", type == AbilityType.HEAL_ALLIES ? 0.15 : 0, 0, 1);
         double damageBonus = Fields.num(ctx, a, "damage_bonus", type == AbilityType.ENRAGE ? 0.5 : 0, 0, 10);
         double speedBonus = Fields.num(ctx, a, "speed_bonus", type == AbilityType.ENRAGE ? 0.25 : 0, 0, 3);
         boolean mobile = ctx.bool(a, "mobile", false);
+        double inner = Fields.num(ctx, a, "inner", 0, 0, 48);
+        double sweep = Fields.num(ctx, a, "sweep", 0, -180, 180);
+        boolean share = ctx.bool(a, "share", false);
+        if (inner > 0 && type != AbilityType.AOE_PULSE) ctx.error(a, "inner", "inner (safe ring) is for aoe_pulse only");
+        if (inner > 0 && inner >= radius - 1) ctx.error(a, "inner", "inner must leave at least 1 block of ring inside the radius");
+        if (sweep != 0 && type != AbilityType.BEAM) ctx.error(a, "sweep", "sweep is for beam only");
+        if (sweep != 0 && duration <= 0) ctx.error(a, "sweep", "a sweeping beam needs a channel duration");
+        if (share && type != AbilityType.AOE_PULSE && type != AbilityType.LEAP_SLAM) {
+            ctx.error(a, "share", "share (split damage) is for aoe_pulse and leap_slam only");
+        }
+        if (share && inner > 0) ctx.error(a, "share", "a shared hit cannot have a safe ring");
+        if (type == AbilityType.BEAM && count > 12) ctx.error(a, "count", "at most 12 beams");
+        if (type == AbilityType.GROUND_ZONE && count > 12) ctx.error(a, "count", "at most 12 zone targets");
 
         switch (type) {
             case PROJECTILE_VOLLEY -> {
@@ -139,6 +152,7 @@ final class AbilityParser {
         if (range[0] > range[1]) ctx.error(a, "range", "min greater than max");
         return new AbilityDef(id, type, cooldown, initial, cast, weight, priority, hpBelow, hpAbove, range[0], range[1],
                 chance, minPlayers, once, coefficient, element, effect, radius, width, length, count, spread, knockback,
-                speed, projectile, model, summon, maxSummons, duration, interval, heal, damageBonus, speedBonus, mobile);
+                speed, projectile, model, summon, maxSummons, duration, interval, heal, damageBonus, speedBonus, mobile,
+                inner, sweep, share);
     }
 }

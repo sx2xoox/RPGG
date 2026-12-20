@@ -1,9 +1,11 @@
 package gg.resona.mob.logic;
 
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Set;
 
 /** World boss scheduling and scaling (pure). */
 public final class WorldBossMath {
@@ -21,9 +23,21 @@ public final class WorldBossMath {
      * {@code last + interval} (or {@code now + interval} if there was no previous spawn).
      */
     public static ZonedDateTime next(ZonedDateTime now, List<LocalTime> times, Duration interval, ZonedDateTime last) {
+        return next(now, times, Set.of(), interval, last);
+    }
+
+    /**
+     * As {@link #next(ZonedDateTime, List, Duration, ZonedDateTime)}, but the daily {@code times} only count on the
+     * given weekdays (empty = every day): a weekly rotation where several world bosses share the evening slots.
+     * Interval schedules ignore the weekdays.
+     */
+    public static ZonedDateTime next(ZonedDateTime now, List<LocalTime> times, Set<DayOfWeek> days, Duration interval,
+                                     ZonedDateTime last) {
         if (!times.isEmpty()) {
             ZonedDateTime best = null;
-            for (int day = 0; day <= 1; day++) {
+            for (int day = 0; day <= 7; day++) {
+                if (best != null) break;
+                if (!days.isEmpty() && !days.contains(now.toLocalDate().plusDays(day).getDayOfWeek())) continue;
                 for (LocalTime t : times) {
                     ZonedDateTime c = now.toLocalDate().plusDays(day).atTime(t).atZone(now.getZone());
                     if (c.isAfter(now) && (best == null || c.isBefore(best))) best = c;
