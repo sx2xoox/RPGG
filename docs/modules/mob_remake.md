@@ -281,3 +281,46 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 
 남은 다듬기: 갈대 왕의 뿌리 다리(지금은 나무색 발굽), 수레바퀴·바퀴 망치 바퀴살 일부 회전이 근사치로 맞춰짐(생성기가 목록 출력),
 실제 클라이언트 촬영 확인.
+
+## 6. 진행 — 배치 2 (유리 사구 · 침묵의 설원) 완료
+
+- 생성기: `tools/pack/art/mob_remake_dunes.py`, `tools/pack/art/mob_remake_tundra.py`, 공용 도구 `tools/pack/art/mob_remake_kit_dt.py`
+  (`Rig` 자세 리그 · 페인터 · `biped` 사람형 템플릿 · `chain` 다리 · `apply_content` 로 콘텐츠 `body:` 블록 재작성).
+  선언 `resourcepack/items/mob_remake_dunes.yml` / `mob_remake_tundra.yml`. 모델 id `mob_body/<id>_rm`(+`_a`·`_b`·`_atk`, 비행은 `_down`).
+- 재생성: `python3 tools/pack/art/mob_remake_<dunes|tundra>.py [--no-preview] [--content]` — 모델·텍스처·선언과 프레임 시트를 쓰고,
+  `--content` 를 주면 `03_dunes.yml`·`04_tundra.yml`·`09_variants.yml`·`10_rares.yml` 의 해당 몹 `body:` 만 바꾼다(목/머리 부품 제거, 머리는 리그에 포함).
+- 예전 `*_rig`·목 부품 모델은 다른 생성기 소유라 지우지 않고 사용만 중단했다(이후 정리 대상).
+- 미리보기: 합성 시트 `resourcepack/build/previews/mob_remake/dunes_sheet.png`, `tundra_sheet.png`(플레이어 실루엣 옆 3/4·옆·정면·공격),
+  프레임 시트 `dunes_frames.png`, `tundra_frames.png`(모든 프레임).
+
+### 6.1 유리 사구
+| 몹 | 설계 요지 | 프레임 |
+|---|---|---|
+| glass_jackal | 마른 사막 자칼, 큰 귀·긴 주둥이, 등줄기 프리즘 유리 가시 능선, 모래색 털에 검은 등 | 4박 걷기 a/main/b/main, 덮치기 |
+| glass_jackal_spotted | 같은 형태, 점박이 털 · 금빛 가시 | 동일 |
+| dune_ghoul | 모래에 반쯤 굳은 굶주린 망자, 해진 아마포 수의·소금 껍질, 앞으로 숙인 목과 뻗은 손 | 걷기 a/b, 할퀴기 |
+| dune_ghoul_waterbearer | 같은 망자가 어깨 멍에에 물통 두 개를 진 모습(팔을 멍에에 걸침) | 걷기 a/b, 멍에 휘두르기 |
+| dune_sniper | 터번·가리개의 사막 저격수, 등에 화살통, 유리 활 | 걷기, 시위 당기기 |
+| sand_breeze | 사기(도자기) 웃는 가면 얼굴의 모래 회오리 정령, 아래로 좁아지는 모래 띠 몸통, 주위를 도는 모래 띠 | 부유 흔들림, 팔 벌린 시전 |
+| glass_wraith | 유리 몸 속에 폭풍이 갇힌 망령, 서리 낀 반투명 껍질, 꼬리처럼 흩어지는 하반신 | 부유, 손 뻗기, 사라지는 죽음 |
+| wraith_lord | 망령의 큰 판, 프리즘 왕관·망토판, 주위를 도는 유리병 궤도(회전 부품) | 부유, 시전, 사라지는 죽음 |
+| rare_salt_widow | 검은 상복이 소금으로 굳어 가는 과부, 결정 레이스 베일·창백한 얼굴, 소금 껍질 오른 긴 치마, 보랏빛 상장 브로치, 시든 소금 꽃다발 | 미끄러지는 걷기, 할퀴며 돌진 |
+| mirror_queen_isera | 거울 조각 후광을 진 사구의 여왕(보스), 계단식 유리 드레스, 거울 홀(지팡이) | 4박 걷기, 홀 치켜든 시전 |
+
+### 6.2 침묵의 설원
+| 몹 | 설계 요지 | 프레임 |
+|---|---|---|
+| frost_wolf | 서리 늑대, 등에 고드름 능선, 서리 낀 주둥이·꼬리 | 4박 걷기, 도약 물기 |
+| frost_wolf_black | 같은 형태의 검은 털 · 금빛 눈 | 동일 |
+| pack_alpha | 더 크고 굵은 우두머리, 얼굴 흉터·왼귀 결손, 금구슬 목걸이 | 동일 |
+| snow_stalker | 뒷걸음 곰 — 발이 뒤로 붙은 하얀 곰, 해골 같은 얼굴 가면, 서리 갈기 | 4박 걷기, 일어서 내려찍기 |
+| snow_stalker_elder | 같은 형태, 누렇게 바랜 늙은 털 · 가면의 금빛 균열 | 동일 |
+| frosthorn_goat | 털 긴 산양, 고드름 나선 뿔, 털 치맛자락 | 걷기, 머리 들이받기 |
+| frosthorn_goat_screamer | 같은 형태, 짙은 잿빛 털 · 비명 지르듯 크게 벌린 입 | 동일 |
+| rare_old_horn | 늙은 산양, 왼뿔 부러짐, 등에 눈 덮인 전나무와 순례 깃발 | 동일 |
+| hushed_knight | 종 모양 투구의 무음 기사, 긁힌 남색 겉옷, 장검 | 걷기, 찌르기 |
+| hushed_captain | 깃장식 투구·금테 견갑·망토의 단장(엘리트) | 걷기, 머리 위 내려베기 |
+| silent_king_orvin | 얼음 왕좌를 등에 진 무음 기사왕(보스), 왕관·모피 망토·빙하 대검·빛나는 가슴 핵 | 걷기, 대검 치켜들기 |
+| frozen_chorister | 성가대 로브 위 서리 흰 중백의, 노래하다 얼어붙은 벌린 입의 고드름, 얼어붙은 찬송가집 | 흔들기, 두 팔 벌린 시전(얼음 파편) |
+| frostbitten_pilgrim | 등짐에 눈 쌓인 순례자, 털 두른 두건·고드름 수염, 종 달린 지팡이 | 지팡이 짚고 걷기, 지팡이 내려치기 |
+| rime_wing | 눈보라 맹금, 서리 깃 끝의 긴 날개, 하얀 맹금 얼굴(부유·피치) | 날갯짓 up/down, 급강하 공격, 사라지는 죽음 |
