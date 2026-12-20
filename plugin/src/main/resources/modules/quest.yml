@@ -23,16 +23,17 @@ bounty:
   # 게시판 NPC id. 의뢰의 수락·보고 대상이 된다.
   board-npc: nuri
   # 의뢰 파일에 보상을 적지 않았을 때 쓰는 기본값.
-  # 골드 = gold + gold-per-level × 레벨, 경험치 = xp-share × 그 레벨의 다음 레벨까지 필요 경험치.
+  # 골드 = gold + gold-per-level × 레벨, 경험치 = xp-share × 그 레벨의 다음 레벨까지 필요 경험치(100레벨은 99레벨 기준).
+  # 일일 0.03 = 같은 레벨 일반 몹 약 11마리(Lv.20)~48마리(Lv.99) 몫. 곡선이 가팔라져 0.08/0.30에서 내렸다(docs/BALANCE.md 성장 속도).
   daily:
     gold: 40
     gold-per-level: 12
-    xp-share: 0.08
+    xp-share: 0.03
     tokens: 2
   weekly:
     gold: 200
     gold-per-level: 60
-    xp-share: 0.30
+    xp-share: 0.12
     tokens: 8
 
 # 퀘스트 보상에 쓸 수 있는 평판 세력 id (progression 모듈이 평판 훅을 등록하면 그쪽 목록을 따른다).

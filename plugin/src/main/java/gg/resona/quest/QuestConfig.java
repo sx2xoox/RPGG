@@ -25,7 +25,7 @@ public record QuestConfig(int maxActive, int maxTracked, ResetSchedule schedule,
 
     public static QuestConfig defaults() {
         return new QuestConfig(25, 3, ResetSchedule.DEFAULT, 3, 3,
-                new BountyRewards(40, 12, 0.08, 2), new BountyRewards(200, 60, 0.30, 8),
+                new BountyRewards(40, 12, 0.03, 2), new BountyRewards(200, 60, 0.12, 8),
                 200, 20, 1, "nuri", Set.of("bellwardens", "glass_consortium", "wildbloom"), true, 48, 100, 2000, 12, 3, 60);
     }
 

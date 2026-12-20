@@ -148,7 +148,7 @@ whispering_fields:
       volume: 0.18
       pitch: 1.7
       interval: 28
-  discovery_xp: 70
+  discovery_xp: 170
   aliases: [fields]
   shrine:
     foundation: MOSSY_STONE_BRICKS
@@ -194,7 +194,7 @@ rustwood:
       volume: 0.35
       pitch: 0.6
       interval: 18
-  discovery_xp: 3200
+  discovery_xp: 9600
   shrine:
     foundation: WAXED_WEATHERED_CUT_COPPER
     apron: WAXED_WEATHERED_CUT_COPPER_SLAB
@@ -223,7 +223,7 @@ glass_dunes:
       volume: 0.3
       pitch: 1.4
       interval: 22
-  discovery_xp: 12000
+  discovery_xp: 45000
   aliases: [dunes]
   shrine:
     foundation: CUT_SANDSTONE
@@ -322,7 +322,7 @@ hushed_tundra:
       volume: 0.35
       pitch: 0.8
       interval: 40
-  discovery_xp: 28000
+  discovery_xp: 120000
   aliases: [tundra]
   shrine:
     foundation: CALCITE
@@ -416,7 +416,7 @@ ashen_mire:
       sound: minecraft:ambient.basalt_deltas.mood
       volume: 0.4
       interval: 35
-  discovery_xp: 51000
+  discovery_xp: 250000
   aliases: [mire]
   shrine:
     foundation: MUD_BRICKS
@@ -443,7 +443,7 @@ hollow_deep:
       sound: minecraft:ambient.cave
       volume: 0.5
       interval: 30
-  discovery_xp: 80000
+  discovery_xp: 430000
   aliases: [deep]
   shrine:
     foundation: DEEPSLATE_TILES
@@ -474,7 +474,7 @@ fallen_belfry:
       volume: 0.25
       pitch: 0.55
       interval: 30
-  discovery_xp: 115000
+  discovery_xp: 670000
   aliases: [belfry]
   shrine:
     foundation: TUFF_BRICKS
