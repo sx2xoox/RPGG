@@ -253,6 +253,8 @@ edel:
   zone: hollow_deep
   location: {waystone: deep_descent, offset: [-8, 3]}
   skin: {model: slim, fallback: zuri}
+  equipment:
+    main_hand: {model: npc/notice_bundle}
   look_at: true
   dialogue: edel
   voice:

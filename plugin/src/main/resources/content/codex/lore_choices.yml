@@ -371,7 +371,7 @@ lore_choice_sheep_water:
   category: people
   source: 목동 아이 포포
   portrait: popo
-  order: 166
+  order: 172
   text:
     - "뭉치는 물레방아 터에서 혼자 놀고 있었대. 내 말 맞지? 뭉치는 물 좋아해. 진흙탕도 물이잖아."
     - "솜이는 덤불, 뭉치는 진흙탕. 다음에 없어지면 거기부터 볼 거야. 엄마한테는 말 안 했어. 알면 울타리를 더 높이 쌓을 거야."
@@ -383,7 +383,7 @@ lore_choice_sheep_rats:
   category: people
   source: 들꽃 순례자 오나
   portrait: ona
-  order: 167
+  order: 173
   text:
     - "포포가 그러더군요. 들쥐가 뭉치를 쫓아다녔다고, 공명자가 쫓아 줬다고요. 들쥐는 양을 안 쫓아요. 그건 알아요."
     - "그래도 그날 밤 포포는 일찍 잤어요. 뭉치도 제자리에서 잤고요. 사실이 어떻든 밤이 조용하면 됐어요."
@@ -397,7 +397,7 @@ lore_choice_token_stamp:
   category: people
   source: 사막 길잡이 탈리
   portrait: tali
-  order: 168
+  order: 174
   text:
     - "내 증표 낙인, 비뚤어. 셀마 아줌마는 내 탓이래. 찍은 건 아줌마면서."
     - "근데 봐. 낙타 한 마리가 언덕을 올라. 다른 증표는 다 평지야. 내 낙타만 언덕을 올라. 할머니도 그게 더 낫대."
@@ -409,9 +409,33 @@ lore_choice_token_twice:
   category: people
   source: 유리 상회 측량대 이브라
   portrait: ibra
-  order: 169
+  order: 175
   text:
     - "탈리가 증표를 자랑하러 왔어요. 셀마 지부장님이 길 두 번 잃은 건 적은 거라고 했다면서요. 그 말을 세 번 반복했어요."
     - "맞는 말이에요. 저는 측량하다 세 번 잃었거든요. 지부장님은 그 얘기를 장부에 안 적으셨어요. 고마운 일이죠."
   unlocks:
     - {flag: quest.side.tali_token, eq: 2}
+lore_choice_crest_reported:
+  type: lore
+  title: 줄은 긋고 지우지는 않는다
+  category: factions
+  source: 기사단 척후병 이수의 순찰 보고
+  portrait: isu
+  order: 170
+  text:
+    - "보고. 무음 기사 문장 셋, 대장 대조 완료. 실종 셋을 변절로 정정. 대장의 이름은 지우지 않고 줄만 그음. 규정 제14조."
+    - "추기. 줄 그은 이름 중 하나는 신병 교관. 저한테 발소리 세는 법을 가르친 사람. 이 줄은 보고서 사본에서 빼 주십시오. 이상."
+  unlocks:
+    - {flag: quest.side.same_crest, eq: 1}
+lore_choice_crest_kept:
+  type: lore
+  title: 확인 불가
+  category: people
+  source: 퇴역 부채잡이 노르만
+  portrait: norman
+  order: 171
+  text:
+    - "이수가 배낭에서 문장 셋을 꺼내 보여 주더군. 보고서엔 '확인 불가'라고 썼다고. 그 애가 거짓말을 하는 건 처음 봤네. 아니, 거짓말은 아니라고 하더군."
+    - "실종이란 말은 좋은 말일세. 아직 돌아올 자리가 있다는 뜻이니까. 나도 명부에 내 동기를 그렇게 두었지. 사십 년째."
+  unlocks:
+    - {flag: quest.side.same_crest, eq: 2}

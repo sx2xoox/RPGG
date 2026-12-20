@@ -7,7 +7,7 @@ lore_end_toll_seel:
   category: history
   source: 종지기 기사단 기록, 세엘
   portrait: seel
-  order: 340
+  order: 350
   text:
     - "종 친 횟수: 마흔둘. 둘째 소리는 치는 사람 손이 떨려서 났음. 따로 세지 않는다."
     - "위 줄은 하겐이 고쳐 쓰라고 했다. 마흔셋으로. 들린 건 다 센다는 게 병참 규칙이라고 한다. 기사단 규칙은 아니다. 고치지 않았다."
@@ -20,7 +20,7 @@ lore_end_toll_self:
   category: history
   source: 종지기 기사단 기록, 세엘
   portrait: seel
-  order: 341
+  order: 351
   text:
     - "종 친 횟수: 마흔둘. 친 사람: 공명자. 기사단 사람이 아님. 기록상 처음."
     - "규율 어디에도 외부인이 치면 안 된다는 줄은 없었다. 이백 년 동안 다들 있는 줄 알았다. 나도."
@@ -33,7 +33,7 @@ lore_end_toll_wind:
   category: rumors
   source: 들꽃 순례단 노래, 첨탑에서 들은 대로
   portrait: ona
-  order: 342
+  order: 352
   text:
     - "종지기가 줄을 안 잡았대. 묶어 두지도 않았대. 그냥 걸어 뒀대. 바람이 칠 때까지."
     - "바람이 언제 쳤는지 아무도 몰라. 해 질 녘이래. 누구는 한밤이래. 편지가 한 통 날아갔대. 그건 다들 똑같이 말해."
@@ -46,7 +46,7 @@ lore_end_record_king:
   category: people
   source: 종지기 기사단 기록 마지막 장
   portrait: seel
-  order: 343
+  order: 353
   text:
     - "적막왕 벨카르, 첨탑에서 쓰러짐. 종 마흔둘."
     - "교단이 붙인 이름을 기사단 기록에 그대로 옮긴 건 이번이 처음이다. 기록하는 사람이 고른 게 아니다. 이백 년 동안 다들 그렇게 불렀다. 기록은 부른 대로 적는다."
@@ -58,7 +58,7 @@ lore_end_record_hand:
   category: people
   source: 종지기 기사단 기록 마지막 장
   portrait: seel
-  order: 344
+  order: 354
   text:
     - "벨카르. 종의 마지막 조각을 맨손으로 주운 사람. 왼손 둘째 손가락 끝 마디 없음. 종 마흔둘."
     - "하겐이 이 줄을 읽고 할머니 얘기가 맞았다고 했다. 울고 있었다는 부분은 적지 않았다. 본 사람이 없다."
@@ -70,7 +70,7 @@ lore_end_record_plain:
   category: people
   source: 종지기 기사단 기록 마지막 장
   portrait: seel
-  order: 345
+  order: 355
   text:
     - "벨카르. 종 마흔둘."
     - "그 밑 한 줄은 비워 둔다. 무덤의 마지막 종지기가 그랬듯이. 누구 몫인지는 정하지 않는다."
@@ -82,7 +82,7 @@ lore_end_ring:
   category: rumors
   source: 기사단 선착장 상인 루포
   portrait: lupo
-  order: 346
+  order: 356
   text:
     - "그 반지 말이야, 나한테 팔 생각 없어? 없겠지. 그냥 물어본 거야. 값은 내가 먼저 불렀다고 하지 마."
     - "안쪽이 한쪽으로만 닳았잖아. 이백 년 동안 손가락 끝이 없으니까 반지가 돌아갔던 거지. 늘 같은 데로. 사람이 버릇이 있으면 반지도 버릇이 생겨."

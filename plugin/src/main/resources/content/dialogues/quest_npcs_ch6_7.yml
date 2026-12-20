@@ -5,9 +5,9 @@ magda:
   npc: magda
   start:
     - {if: {not_met: magda}, node: first}
-    - {if: {flag: {key: quest.ch6.names, value: 1}}, node: after_called}
-    - {if: {flag: {key: quest.ch6.names, value: 2}}, node: after_sealed}
-    - {if: {flag: {key: quest.ch6.names, value: 3}}, node: after_kit}
+    - {if: {flag: {key: quest.ch6.names, value: 1}, quest: {id: ch6_07_amur, state: completed}}, node: after_called}
+    - {if: {flag: {key: quest.ch6.names, value: 2}, quest: {id: ch6_07_amur, state: completed}}, node: after_sealed}
+    - {if: {flag: {key: quest.ch6.names, value: 3}, quest: {id: ch6_07_amur, state: completed}}, node: after_kit}
     - {if: {flag: {key: quest.ch3.selma, value: 1}}, node: heard_audit}
     - greet
   nodes:
@@ -55,9 +55,9 @@ niko:
   npc: niko
   start:
     - {if: {not_met: niko}, node: first}
-    - {if: {flag: {key: quest.ch6.names, value: 1}}, node: after_called}
-    - {if: {flag: {key: quest.ch6.names, value: 2}}, node: after_sealed}
-    - {if: {flag: {key: quest.ch6.names, value: 3}}, node: after_kit}
+    - {if: {flag: {key: quest.ch6.names, value: 1}, quest: {id: ch6_07_amur, state: completed}}, node: after_called}
+    - {if: {flag: {key: quest.ch6.names, value: 2}, quest: {id: ch6_07_amur, state: completed}}, node: after_sealed}
+    - {if: {flag: {key: quest.ch6.names, value: 3}, quest: {id: ch6_07_amur, state: completed}}, node: after_kit}
     - {if: {flag: {key: quest.ch6.lamps, value: 1}}, node: after_mushrooms}
     - {if: {flag: {key: quest.ch6.lamps, value: 2}}, node: after_tendrils}
     - greet
@@ -110,6 +110,7 @@ hagen:
   npc: hagen
   start:
     - {if: {not_met: hagen}, node: first}
+    - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
     - {if: {flag: {key: quest.ch7.toll, value: 1}}, node: after_toll_seel}
     - {if: {flag: {key: quest.ch7.toll, value: 2}}, node: after_toll_self}
     - {if: {flag: {key: quest.ch7.toll, value: 3}}, node: after_toll_wind}
@@ -136,6 +137,26 @@ hagen:
       mood: worry
       text: "바람에 맡긴다고. 육십 년 기다린 늙은이한텐 섭섭한 말일세. …그래도 바람은 우리보다 오래 기다리지. 그건 인정하네."
       next: greet
+    greet_after:
+      text: "식량은 열하루 치일세. 이제 줄여 말할 까닭이 없으니 있는 대로 세네. 종 울린 날 저녁에 세엘이 밥을 두 그릇 먹었어. 처음 봤네."
+      extensions: true
+      choices:
+        - text: "거룻배는 잘 내려갔어?"
+          goto: barge_after
+        - text: "루포는 어떤 사람이야?"
+          goto: lupo
+        - text: "<c:muted>또 들를게요.</c:muted>"
+    barge_after:
+      text: "애들은 아래 섬에 잘 닿았네. 셋은 편지를 보냈고 둘은 안 보냈어. 안 보낸 둘이 제일 잘 지낸다는 뜻이지. 내가 젊을 때도 그랬네."
+      next: barge_after2
+    barge_after2:
+      mood: smile
+      text: "나도 내려갈 걸세. 무릎이 계단을 허락하면. 허락을 안 하니 아직 여기 있지. 무릎 핑계가 제일 오래가네."
+      next: greet_after
+    back:
+      branch:
+        - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
+        - greet
     greet:
       text: "식량은 열이틀 치 남았네. 어제도 열이틀 치였지. 내가 세는 법이 있어. 그건 비밀일세."
       extensions: true
@@ -157,7 +178,7 @@ hagen:
       next: lupo2
     lupo2:
       text: "세엘 앞에선 그놈 얘기 꺼내지 말게. 그 애가 칼집에 손을 얹으면 나는 국자를 내려놔야 하거든. 말리려면."
-      next: greet
+      next: back
 
 # ---------------------------------------------------------------- 결투장 교관 카야 (짧은 명령조 반말)
 kaya:
@@ -167,6 +188,7 @@ kaya:
     - {if: {flag: {key: quest.ch7.serban, value: 1}}, node: after_both}
     - {if: {flag: {key: quest.ch7.serban, value: 2}}, node: after_chosen}
     - {if: {flag: {key: quest.ch7.serban, value: 3}}, node: after_blank}
+    - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
     - greet
   nodes:
     first:
@@ -174,13 +196,26 @@ kaya:
       next: greet
     after_both:
       text: "세엘이 기록에 두 줄을 썼다며. 신부님 이름이랑 대주교 이름. 내 첫 고해를 들은 게 그 신부님이야. 나는 그 얘기를 세 번째 줄에 쓰고 싶었어. 안 썼어."
-      next: greet
+      next: back
     after_chosen:
       text: "대주교로 남겼다고? 그래. 그 사람이 고른 거니까. 나는 그 이름 안 불러. 그건 내 마음이야."
-      next: greet
+      next: back
     after_blank:
       text: "빈 줄로 뒀다며. 잘했어. 그 줄 볼 때마다 아무 이름이나 떠올려. 오늘은 신부님 이름이었어. 내일은 몰라."
-      next: greet
+      next: back
+    back:
+      branch:
+        - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
+        - greet
+    greet_after:
+      text: "다시. …아니, 너 말고. 요즘은 애들이 진짜로 다시 해. 내려갈 날이 정해졌거든. 내려가서 쓸 칼이야. 그게 더 무서워."
+      extensions: true
+      choices:
+        - text: "몇 명이나 가르쳤어?"
+          goto: count
+        - text: "세엘이랑 아는 사이야?"
+          goto: seel
+        - text: "<c:muted>방해 안 할게.</c:muted>"
     greet:
       text: "다시. …아니, 너 말고. 저 애한테 한 말이야. 너는 뭐."
       extensions: true
@@ -194,11 +229,12 @@ kaya:
       text: "여기 올라와서 마흔둘. 다리 건넌 건 열하나. 돌아온 건 일곱. 숫자는 세엘이 세. 나는 이름만 기억해."
       next: count2
     count2:
+      mood: worry
       text: "그러니까 너도 이름 말해. …아니, 됐어. 돌아오면 말해."
-      next: greet
+      next: back
     seel:
       text: "내 서약을 받아 준 사람. 그때 세엘 손은 안 떨렸어. 언제부터 떨렸는지는 몰라. 묻지 마. 나도 안 물어."
       next: seel2
     seel2:
       text: "세엘은 내가 된다고 하면 믿어. 그래서 된다는 말을 아껴. 그게 내 일이야."
-      next: greet
+      next: back

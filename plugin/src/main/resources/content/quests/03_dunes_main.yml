@@ -1,6 +1,6 @@
 # RESONA - 메인 퀘스트 3장: 유리 사구 (Lv.25–40). 빈터 톱니의 상회 낙인 → 거울 여왕 이세라.
 # 의뢰인: 피핀(녹슨 숲) → 셀마(오아시스 대상관) · 이브라(측량사) · 탈리(길잡이).
-# 4장부터는 docs/modules/quest_chapters.md 의 개요를 따른다 (아직 콘텐츠 없음).
+# 마지막 퀘스트 ch3_06_isera 가 quest.ch3.done 과 칭호 mirror_breaker 를 준다. 4장은 04_tundra_main.yml.
 
 ch3_01_stamp:
   type: main

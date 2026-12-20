@@ -602,7 +602,7 @@ ch7_06_serban:
         flags: {quest.ch7.serban: 1}
         reputation: {bellwardens: 60}
       - label: 대주교 세르반.
-        tooltip: "<c:muted>평판 변화 없음</c:muted>"
+        tooltip: "<c:muted>골드</c:muted>"
         reply:
           - "대주교 세르반. 그 사람이 고른 이름입니다. 고른 이름으로 남기는 것도 예의일 수 있겠지요. 베르트는 제 수첩에만 적겠습니다."
         flags: {quest.ch7.serban: 2}
@@ -833,14 +833,14 @@ ch7_07_frame:
         flags: {quest.ch7.toll: 1}
         reputation: {bellwardens: 50}
       - label: 내가 칠게.
-        tooltip: "<c:muted>평판 변화 없음</c:muted>"
+        tooltip: "<c:muted>경험치</c:muted>"
         reply:
           - "공명자가 칩니다. 기사단 기록에 외부인이 종을 친 건 처음입니다. 처음이라는 건 좋은 일입니다. 아마도."
         flags: {quest.ch7.toll: 2}
         rewards:
           xp_share: 0.1
       - label: 치지 말고 걸어만 두자.
-        tooltip: "<c:muted>들꽃 순례단 평판 · 기사단 평판 하락</c:muted>"
+        tooltip: "<c:muted>들꽃 순례단 평판 · 종지기 기사단 평판 하락</c:muted>"
         reply:
           - "걸어만 두자는 말씀입니까. 바람에 저절로 울리게. 순례단이 들으면 좋아하겠군요. 저는 이해하지 못합니다."
           - "그래도 반대하지 않겠습니다. 이백 년 기다린 종입니다. 바람이 조금 더 기다려도 됩니다."

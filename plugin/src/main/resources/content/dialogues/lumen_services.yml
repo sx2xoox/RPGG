@@ -185,6 +185,8 @@ nuri:
         - {if: {level: [25, 39]}, node: rumor_dunes}
         - {if: {level: [40, 54]}, node: rumor_tundra}
         - {if: {level: [55, 69]}, node: rumor_mire}
+        - {if: {level: [70, 84]}, node: rumor_deep}
+        - {if: {level: [85, 99]}, node: rumor_belfry}
         - rumor_late
     rumor_fields:
       text: "들쥐요. 또 들쥐. 들판 창고 밀이 반은 들쥐 배 속에 있대요. 브란 도적단 얘기도 있는데, 그건 아직 혼자 가지 마요."
@@ -200,6 +202,12 @@ nuri:
       next: greet
     rumor_mire:
       text: "늪이요. 밤에 늪 바닥에서 종소리가 난다는 신고가 일주일에 네 건. 셋은 술 취한 뱃사람이고, 하나는… 모르겠어요."
+      next: greet
+    rumor_deep:
+      text: "심연 매달린 마을이요. 상회 탐사대가 줄꾼을 구하는데, 지원서에 '높은 데 무서워함'이라고 쓴 사람이 셋이래요. 셋 다 붙었대요. 겁 많은 사람이 오래 산다나."
+      next: greet
+    rumor_belfry:
+      text: "하늘섬 기사단 선착장에서 의뢰서가 와요. 날짜 대신 '종 몇 번째'라고 적혀서요. 마감이 언제인지 아무도 몰라요. 그냥 빨리 가요."
       next: greet
     rumor_late:
       text: "그 정도 실력이면 게시판보다 균열 쪽이 맞을걸요. 자하 언니한테 가 봐요. 아, 언니라고 부르면 싫어해요."

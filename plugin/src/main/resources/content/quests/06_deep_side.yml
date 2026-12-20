@@ -1,4 +1,4 @@
-# RESONA - 서브 퀘스트: 공허 심연 (Lv.70–85). 메인 6장은 docs/modules/quest_chapters.md 참고(예정).
+# RESONA - 서브 퀘스트: 공허 심연 (Lv.70–85).
 
 deep_three_names:
   type: side
@@ -10,6 +10,8 @@ deep_three_names:
   giver: gren
   level: 72
   zone: hollow_deep
+  requires:
+    quests: [ch6_01b_doorplates]
   offer:
     lines:
       - "하스, 몰리, 키트. 다 바닥 소리를 따라갔어. 갱도에 홀린 광부들 돌아다니는 거 봤지? 그중에 있을 거야."
@@ -106,6 +108,8 @@ deep_stair_names:
   giver: edel
   level: 78
   zone: hollow_deep
+  requires:
+    quests: [ch6_04_stair]
   offer:
     lines:
       - "이름을 바치면 쪽지에 적어요. 사제들이 그 쪽지를 품고 계단을 내려가요. 사제의 계단이요."

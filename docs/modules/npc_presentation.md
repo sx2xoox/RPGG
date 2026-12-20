@@ -66,7 +66,7 @@ NPC와 월드 홀로그램이 실제 클라이언트에서 어떻게 보이는�
 | seel | 종지기 기사 | - | fallen_belfry | slim/alex | 바닐라 철 흉갑 |
 | lupo | 파편 밀수꾼 | - | fallen_belfry | wide/noor | |
 
-**퀘스트 전용 (`quest_npcs.yml`, 2명)**
+**퀘스트 전용 (`quest_npcs.yml`·`quest_npcs_ch4_5.yml`·`quest_npcs_ch6_7.yml`, 8명)**
 
 | id | 역할 | 지역 | 스킨 |
 |---|---|---|---|
@@ -74,10 +74,14 @@ NPC와 월드 홀로그램이 실제 클라이언트에서 어떻게 보이는�
 | selma | 유리 상회 지부장 | glass_dunes | slim/noor |
 | elsa_supply | 기사단 보급관 엘사 (4장) | hushed_tundra | wide/alex, 팩 스킨 `elsa_supply`(설원 호위 행사 대상 주인과 같은 사람) |
 | tun_herbs | 약재상 툰 (5장) | ashen_mire | wide/steve, 팩 스킨 `tun_herbs`(늪 호위 행사 대상 주인과 같은 사람) |
+| magda | 심연 탐사대장 (6장) | hollow_deep | slim/makena |
+| niko | 심연 길잡이 (6장) | hollow_deep | wide/kai |
+| hagen | 종지기 병참관 (7장) | fallen_belfry | wide/steve, 아이콘 guard |
+| kaya | 결투장 교관 (7장) | fallen_belfry | slim/alex, 아이콘 guard |
 
 바닐라 기본 스킨 9종을 36명이 나눠 쓴다. steve 하나를 ben, orban, bao, gord, norman, gren 6명이 함께 쓴다.
 
-**예정이지만 아직 콘텐츠에 없는 NPC.** `quest_chapters.md` 에 따르면 6–7장에 수여자가 1명씩 더 필요하다(2명, 4·5장의 엘사·툰은 위 표).
+**예정이지만 아직 콘텐츠에 없는 NPC.** 1~7장 의뢰인은 위 표에 모두 있다.
 `WORLD.md` 의 마을 시설에도 상점·교관 NPC 자리가 있다. 갈대피리 잡화·빵집, 순례단 훈련사, 톱니골 대장간, 경비 초소 훈련사,
 대상 바자, 호위대 훈련장, 보급 막사, 약초 상점, 재 사냥꾼 막사, 광부 조합 상점, 심연 길잡이, 종지기 병참, 마지막 종지기 기사로 약 14명이다.
 이 설계의 규칙(§3 역할 표지, §4 종류 색)은 이들에게도 그대로 적용한다.
@@ -296,11 +300,17 @@ dorka(벌목장 반장)는 아이콘이 trainer이지만 대화에 직업 훈련
 | mor | wide | skin_c / hair_dark | 기름 먹인 재색 짧은 겉옷(엉덩이 길이), 허벅지 장화 | 두건, 삿대 |
 | bori | slim | skin_a / hair_brown | 이끼색 겉옷, 허리 약초 주머니 | 두건 |
 | gren | wide | skin_d / hair_grey | 슬레이트 작업복, 무릎 덧댐 | 광부 모자 |
-| edel | slim | skin_a / hair_grey 짧은 머리 | 재색 겉옷, 바랜 보라 안감 | - |
+| edel | slim | skin_a / hair_grey 짧은 머리 | 재색 겉옷, 바랜 보라 안감 | 손에 이름 쪽지 묶음(`notice_bundle`) |
 | seel | slim | skin_c / hair_dark | (갑옷 아래) 청동 띠 | RESONA 종탑 중갑(`heavy_chest_belfry` 등)과 투구, 아이콘 guard |
 | lupo | wide | skin_b / hair_auburn | 잉크색 겉옷, 가죽 띠 | 낮은 두건 |
 | brita | slim | skin_a / hair_grey 올림머리 | 이끼색 겉옷, 황토색 숄 | 갈대 모자 |
 | selma | slim | skin_d / hair_dark | 리넨 겉옷, 금 띠, 청동 단추 | 머리 감싼 천 |
+| elsa_supply | wide | skin_a / hair_blond 땋은 머리 | 슬레이트 누빈 겉옷, 회색 털 깃·소매, 셈 주머니 | 손에 기록판 |
+| tun_herbs | wide | skin_d / hair_grey 염소수염 | 기름 먹인 재색 겉옷, 약초 다발·약병 띠 | 이끼색 두건, 약병 |
+| magda | slim | skin_b / hair_dark 올림머리 | 황토 캔버스 겉옷, 지도통 사선 끈, 나침반 버클 | 작업 고글, 놋쇠 나침반 |
+| niko | wide | skin_c / hair_brown | 슬레이트 셔츠, 가죽 등반 멜빵, 어깨에 밧줄 | 광부 모자, 밧줄 타래 |
+| hagen | wide | skin_a / hair_grey 콧수염 | 바랜 진홍 누비옷, 가죽 작업 조끼, 붕대 감은 무릎 | 손에 기록판, 아이콘 guard |
+| kaya | slim | skin_d / hair_dark 짧게 묶음 | 남색 누비옷, 청동 어깨받이, 가죽 팔목 보호대 | 칼집에 든 칼, 아이콘 guard |
 
 같은 지역에서 피부와 머리 조합이 겹치지 않게 했다. 콘텐츠에 들어올 예정 NPC도 이 표에 한 줄씩 더한다.
 주민 줄의 "겉옷"은 모두 엉덩이 길이다(§3.3 예약 표지). 무릎 길이 겉옷은 시설과 균열 NPC만 입는다.

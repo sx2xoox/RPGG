@@ -1,4 +1,4 @@
-# RESONA - 서브 퀘스트: 무너진 종탑 (Lv.85–100). 메인 7장은 docs/modules/quest_chapters.md 참고(예정).
+# RESONA - 서브 퀘스트: 무너진 종탑 (Lv.85–100).
 
 belfry_count_tolls:
   type: side
@@ -47,6 +47,8 @@ belfry_crown_shard:
   giver: lupo
   level: 90
   zone: fallen_belfry
+  requires:
+    quests: [ch7_03_crown]
   offer:
     lines:
       - "종고리 파편 쪽에 가면 식지 않은 조각들이 굴러다녀. 그중 하나만 주워 와. 쓸 만한 걸로. 값은 두 배."
@@ -60,7 +62,7 @@ belfry_crown_shard:
       - "…근데 너, 세엘 아가씨한테 이 얘기 했어? 안 했지? 했으면 표정이 그렇지 않을 텐데."
     choices:
       - label: 루포한테 팔게.
-        tooltip: "<c:muted>평판 변화 없음</c:muted>"
+        tooltip: "<c:muted>골드</c:muted>"
         reply:
           - "거래 성사. 고마워. 진심이야. 아, 진심은 내 장사 원칙에 없는데. 오늘만."
         flags: {quest.side.crown_shard: 1}
@@ -109,7 +111,7 @@ belfry_erased_record:
   level: 96
   zone: fallen_belfry
   requires:
-    quests: [belfry_count_tolls]
+    quests: [belfry_count_tolls, ch7_04_erased]
   offer:
     lines:
       - "벨카르의 종지기들, 변절 기사들 말입니다. 원래 우리 기사단이었습니다. 기록에는 없습니다. 제가 지웠습니다."

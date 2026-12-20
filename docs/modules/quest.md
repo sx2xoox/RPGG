@@ -363,13 +363,16 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 | 사구 서브 | `03_dunes_side.yml` | 7 |
 | 4장 침묵의 설원 | `04_tundra_main.yml` | 메인 10 (`ch4_01_snow_in_glass` → `ch4_07_name_on_ice`) |
 | 5장 잿빛 늪 | `05_mire_main.yml` | 메인 12 (`ch5_01_ember_ferry` → `ch5_07_thirty_eighth`) |
+| 6장 공허 심연 | `06_deep_main.yml` | 메인 14 (`ch6_01_last_page` → `ch6_07_amur`) |
+| 7장 무너진 종탑 | `07_belfry_main.yml` | 메인 16 (`ch7_01_chain` → `ch7_08_velkar`, 끝나면 엔딩 `content/endings/velkar.yml`) |
 | 설원 / 늪 / 심연 / 종탑 서브 | `04`~`07_*_side.yml` | 4 / 4 / 3 / 3 |
 | 의뢰 | `content/bounties/01`~`07` | 지역마다 일일 6 + 주간 5 = 77 |
-| 신규 NPC | `quest_npcs.yml`, `quest_npcs_ch4_5.yml` | `brita`, `selma`, `elsa_supply`(4장), `tun_herbs`(5장) |
+| 신규 NPC | `quest_npcs.yml`, `quest_npcs_ch4_5.yml`, `quest_npcs_ch6_7.yml` | `brita`, `selma`, `elsa_supply`(4장), `tun_herbs`(5장), `magda`·`niko`(6장), `hagen`·`kaya`(7장) |
 
-장 넘김: `ch1_01_letter` 는 선행 퀘스트 없이 미라가 준다(튜토리얼 QUEST 단계가 이 수락을 안내한다). 안내 퀘스트 `tut_first_day` 는 튜토리얼 GUIDE·TRAINING 단계와 겹치는 병행 퀘스트로, 메인 퀘스트의 선행 조건이 아니다. 각 장 마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 준다. 이 연결은 `FirstMainQuestFlowTest` 가 고정한다.
+장 넘김: `ch1_01_letter` 는 선행 퀘스트 없이 미라가 준다(튜토리얼 QUEST 단계가 이 수락을 안내한다). 안내 퀘스트 `tut_first_day` 는 튜토리얼 GUIDE·TRAINING 단계와 겹치는 병행 퀘스트로, 메인 퀘스트의 선행 조건이 아니다. 각 장 마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 주고 성장 업적 `prog_chapter_<N>` 을 연다. 첫 장 연결은 `FirstMainQuestFlowTest`, 장마다 같은 규칙(마지막 퀘스트의 칭호·업적·플래그, 첫 퀘스트의 도착 목표와 보고 NPC 자리)은 `ChapterConsistencyTest` 가 고정한다.
 스토리 선택지 플래그: `quest.ch1.stones`, `quest.ch2.crew_told`, `quest.ch3.selma`, `quest.ch3.tali_alone|tali_paid|tali_promise`,
-`quest.ch4.choir`, `quest.ch4.orvin_named`, `quest.ch5.salve`, `quest.ch5.ledger` (값과 뜻: [`quest_chapters.md`](quest_chapters.md)).
+`quest.ch4.choir`, `quest.ch4.orvin_named`, `quest.ch5.salve`, `quest.ch5.ledger`, `quest.ch6.lamps`, `quest.ch6.names`,
+`quest.ch7.metal`, `quest.ch7.serban`, `quest.ch7.toll`, `quest.ch7.barge` (값과 뜻: [`quest_chapters.md`](quest_chapters.md)).
 
 ## 12. 테스트 (`src/test/java/gg/resona/quest`)
 - `ObjectiveMatcherTest`: 종류별 목표 매칭(키, 등급·지역 필터, 장면, 강화·레벨 기준값, 줍기 출처).
@@ -379,6 +382,7 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 - `RewardPlanTest`: 지급 순서, 빈 보상, 레벨 보정.
 - `PartyShareTest`, `BountyRollerTest`(결정성, 그룹 분산, 다시 뽑기 유지·제외, 가중치).
 - `BundledQuestContentTest`: 번들 콘텐츠 오류·경고 0, 장별 수, 장 연결, 지역별 서브·의뢰 수, 1~100 모든 레벨의 게시판, 금지 표현, 목표 문체.
+- `ChapterConsistencyTest`: 모든 메인 장이 1~3장과 같은 모양인지(마지막 퀘스트의 `quest.ch<N>.done`·칭호·칭호 이름·`prog_chapter_<N>` 업적, 첫 퀘스트의 지역 도착 목표와 그 신전 옆 보고 NPC, 도감 순서 겹침 없음).
 - `QuestLangTest`: 코드가 쓰는 `quest.*` 키(enum 으로 만드는 키 포함)와 세력·칭호 이름이 모두 있음, 팔레트 색만, UI 문체.
 
 ## 13. 한계

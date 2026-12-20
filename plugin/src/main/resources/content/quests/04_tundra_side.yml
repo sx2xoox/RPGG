@@ -1,4 +1,4 @@
-# RESONA - 서브 퀘스트: 침묵의 설원 (Lv.40–55). 메인 4장은 docs/modules/quest_chapters.md 참고(예정).
+# RESONA - 서브 퀘스트: 침묵의 설원 (Lv.40–55).
 
 tundra_wolf_count:
   type: side
@@ -88,7 +88,7 @@ tundra_same_crest:
   level: 48
   zone: hushed_tundra
   requires:
-    quests: [tundra_wolf_count]
+    quests: [tundra_wolf_count, ch4_03_bell_post_workers]
   offer:
     lines:
       - "확인 요청 하나. 무음 기사 갑옷에 붙은 문장을 가져와 주십시오. 셋이면 됩니다."
@@ -99,7 +99,27 @@ tundra_same_crest:
   complete:
     lines:
       - "…같습니다. 셋 다. 문장 뒤에 이름이 새겨져 있습니다. 대장에 있는 이름입니다. 실종 처리된 이름."
-      - "보고서를 다시 쓰겠습니다. 이번에는 길게. 이상입니다."
+      - "보고서를 다시 써야 합니다. 실종을 변절로 고칠지, 실종으로 둘지. 규정상 제가 정합니다. 개인적으로는 정하고 싶지 않습니다."
+    choices:
+      - label: 본 대로 적어.
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "알겠습니다. 실종 셋을 변절로 고칩니다. 대장 쪽 이름 옆에 줄을 긋습니다. 지우지는 않습니다. 규정입니다."
+          - "기록은 정확해야 합니다. 정확한 게 늘 좋은 건 아닙니다. 이 말은 보고서에 안 씁니다. 이상입니다."
+        flags: {quest.side.same_crest: 1}
+        reputation: {bellwardens: 25}
+        rewards:
+          xp_share: 0.1
+      - label: 실종으로 남겨 둬.
+        tooltip: "<c:muted>들꽃 순례단 평판 · 설원 회복약</c:muted>"
+        reply:
+          - "…개인 의견을 말씀드려도 되겠습니까. 저도 그쪽입니다. 셋 중 하나는 제 교관이었습니다."
+          - "문장은 제가 갖고 있겠습니다. 보고서에는 '확인 불가'로 씁니다. 거짓말은 아닙니다. 아직 확인하고 싶지 않으니까요."
+        flags: {quest.side.same_crest: 2}
+        reputation: {wildbloom: 25}
+        rewards:
+          items:
+            - health_potion_tundra:3
   stages:
     - id: crests
       journal: 무음 기사들을 쓰러뜨리고 갑옷에 붙은 문장을 모아 이수에게 가져간다.
@@ -117,7 +137,7 @@ tundra_same_crest:
     xp_share: 0.45
     gold: 250
     gold_per_level: 9
-    reputation: {bellwardens: 40}
+    reputation: {bellwardens: 20}
 
 tundra_bell_post:
   type: side
@@ -130,7 +150,7 @@ tundra_bell_post:
   level: 52
   zone: hushed_tundra
   requires:
-    quests: [tundra_fan_silk]
+    quests: [tundra_fan_silk, ch4_03_bell_post_workers]
   offer:
     lines:
       - "얼어붙은 종루에 가 보겠나. 줄에 손자국이 있네. 내 동기 손일세. 마디가 굵었거든. 보고 와서 말해 주게. 아직 거기 있는지."

@@ -1,8 +1,9 @@
 # 메인 퀘스트 장 개요 (4장 ~ 7장)
 
-1~5장은 `content/quests/01`~`05_*_main.yml` 에 들어 있다. 6~7장은 아래 뼈대를 따른다.
-쓸 때는 `docs/WRITING.md`(문체, 금지 표현)와 [`quest.md`](quest.md) §4 형식을 따르고, 장마다 퀘스트 6~8개,
-마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 준다(6장 14개, 7장 16개). 지역 서브 퀘스트(`04`~`07_*_side.yml`)와 의뢰는 이미 있다.
+1~7장 모두 `content/quests/01`~`07_*_main.yml` 에 들어 있다. 이 문서는 1~3장 요약과 4~7장 표다.
+쓸 때는 `docs/WRITING.md`(문체, 금지 표현)와 [`quest.md`](quest.md) §4 형식을 따른다. 메인 퀘스트 수는 1장 9 · 2장 8 · 3장 6 ·
+4장 10 · 5장 12 · 6장 14 · 7장 16. 장마다 마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 주고, 그 퀘스트 완료가
+성장 업적 `prog_chapter_<N>`(1~6장 은장, 7장 금장)을 연다(`ChapterConsistencyTest`). 지역 서브 퀘스트는 `01`~`07_*_side.yml`.
 
 ## 지금까지 (1~3장 요약)
 - **1장 속삭이는 들판 (Lv.1–12)**: 갈대피리 마을 촌장 브리타의 편지. 북쪽 길의 도적왕 브란은 방앗간 고드의 동생이었다.
@@ -150,7 +151,13 @@
   `quest.ending.record`(벨카르를 뭐라고 기록할지)를 고른다. 끝나면 `quest.ending.seen`, `quest.ending.path` 가 선다.
 
 ## 쓰기 전에 확인할 것
-- 의뢰인 NPC 추가는 `content/npcs/quest_npcs.yml` + `content/dialogues/quest_npcs.yml`(인사 노드에 `extensions: true`).
+- 의뢰인 NPC 추가는 `content/npcs/quest_npcs*.yml` + 같은 이름의 `content/dialogues` 파일(인사 노드에 `extensions: true`).
+- 장 마지막 퀘스트는 칭호(`content/titles`, 이름표 이름 `quest.title_name.<id>`)와 성장 업적 `prog_chapter_<N>` 을 함께 둔다.
+- 장 선택 플래그를 읽는 대사가 우두머리를 쓰러뜨린 뒤의 일을 말하면, 그 장 마지막 퀘스트 완료 조건을 같이 건다
+  (6장 `quest.ch6.names` 는 `ch6_06` 에서 서지만 대사는 `ch6_07_amur` 완료 뒤에 나온다). 7장 사람들(세엘·하겐·카야·루포)은
+  `ch7_08_velkar` 완료 뒤 `greet_after` 로 넘어간다(1장 브리타·3장 셀마의 `greet_after` 와 같은 자리).
+- 서브 퀘스트가 본편 사건을 말하면 그 사건의 메인 퀘스트를 선행으로 건다(1~3장과 같은 방식, 예: `tundra_bell_post` ← `ch4_03`).
+- 도감 `order` 는 장 순서대로 겹치지 않게 쓴다: 공통·1~3장 1~42, 모험 101~130, 1~3장·서브 선택 140~175, 4·5장 300~318, 6·7장 320~346, 엔딩 350~356.
 - 7장 마지막은 `dungeon_clear` 대신 `kill velkar` 로 썼다(위 벨카르 전투 참고). 엔딩 이후 플래그는 `quest.ending.*`.
 - 의뢰인 NPC 위치는 거점 앵커만 받으므로 6~7장 NPC 는 길잡이돌 오프셋으로 놓았다.
 - `craft` 목표의 레시피 검사는 콘텐츠 레지스트리도 본다(전문직 뷰가 퀘스트 검사보다 늦게 갱신될 수 있음).

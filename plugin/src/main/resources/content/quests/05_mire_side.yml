@@ -1,4 +1,4 @@
-# RESONA - 서브 퀘스트: 잿빛 늪 (Lv.55–70). 메인 5장은 docs/modules/quest_chapters.md 참고(예정).
+# RESONA - 서브 퀘스트: 잿빛 늪 (Lv.55–70).
 
 mire_new_oar:
   type: side
@@ -90,7 +90,7 @@ mire_thirty_seven:
   level: 64
   zone: ashen_mire
   requires:
-    quests: [mire_new_oar]
+    quests: [mire_new_oar, ch5_02_second_sled]
   offer:
     lines:
       - "밤마다 서른일곱 번. 하루도 안 틀려. 사람이 치는 거야. 누가 밑에서. 그 생각 하면 노를 못 젓겠어."

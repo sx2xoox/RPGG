@@ -453,9 +453,21 @@ isu:
     - {if: {not_met: isu}, node: first}
     - {if: {flag: {key: quest.ch4.orvin_named, value: 1}}, node: after_named}
     - {if: {flag: {key: quest.ch4.orvin_named, value: 2}}, node: after_struck}
+    - {if: {flag: {key: quest.side.same_crest, value: 1}}, node: after_crest_reported}
+    - {if: {flag: {key: quest.side.same_crest, value: 2}}, node: after_crest_kept}
     - {if: {quest: {id: ch4_04_choir_roll, state: completed}}, node: greet_after_choir}
     - greet
   nodes:
+    after_crest_reported:
+      text: "문장 건 보고서, 회신 왔습니다. '확인함.' 두 글자입니다. 대장의 세 이름 옆에 줄이 그어졌습니다. 제가 그었습니다."
+      next: back
+    after_crest_kept:
+      text: "문장 셋은 제 배낭 맨 밑에 있습니다. 순찰 나갈 때마다 무게가 느껴집니다. 무겁지는 않습니다. 느껴질 뿐입니다."
+      next: back
+    back:
+      branch:
+        - {if: {quest: {id: ch4_04_choir_roll, state: completed}}, node: greet_after_choir}
+        - greet
     first:
       text: "정지. 신원을 말하십시오. …공명자. 확인했습니다. 목소리 낮추십시오. 여기선 소리가 멀리 안 가도, 놈들은 듣습니다."
       next: greet
@@ -649,9 +661,9 @@ gren:
   npc: gren
   start:
     - {if: {not_met: gren}, node: first}
-    - {if: {flag: {key: quest.ch6.names, value: 1}}, node: after_ch6_called}
-    - {if: {flag: {key: quest.ch6.names, value: 2}}, node: after_ch6_sealed}
-    - {if: {flag: {key: quest.ch6.names, value: 3}}, node: after_ch6_kit}
+    - {if: {flag: {key: quest.ch6.names, value: 1}, quest: {id: ch6_07_amur, state: completed}}, node: after_ch6_called}
+    - {if: {flag: {key: quest.ch6.names, value: 2}, quest: {id: ch6_07_amur, state: completed}}, node: after_ch6_sealed}
+    - {if: {flag: {key: quest.ch6.names, value: 3}, quest: {id: ch6_07_amur, state: completed}}, node: after_ch6_kit}
     - {if: {flag: {key: quest.side.three_names, value: 1}}, node: after_names_counting}
     - {if: {flag: {key: quest.side.three_names, value: 2}}, node: after_names_rest}
     - greet
@@ -743,23 +755,49 @@ seel:
     - {if: {flag: {key: quest.ch7.serban, value: 3}}, node: after_serban_blank}
     - {if: {flag: {key: quest.side.crown_shard, value: 2}}, node: after_shard_returned}
     - {if: {flag: {key: quest.side.crown_shard, value: 1}}, node: after_shard_sold}
+    - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
     - greet
   nodes:
     after_serban_both:
       text: "기록 마지막 장의 두 줄은 그대로 있습니다. 요즘 그 장을 펼쳐 둔 채로 잡니다. 기록하십시오. 아니, 이건 기록하지 마십시오."
-      next: greet
+      next: back
     after_serban_chosen:
       text: "수첩은 품에 넣고 다닙니다. 무겁지 않습니다. 이름 하나 무게입니다."
-      next: greet
+      next: back
     after_serban_blank:
       text: "빈 줄은 그대로입니다. 지나갈 때마다 그 줄에서 손이 멈춥니다. 무언가 쓰려는 건 아닙니다."
-      next: greet
+      next: back
     after_shard_returned:
       text: "돌려받은 조각은 비석 앞에 두었습니다. 마흔한 번 옆에요. 기록하십시오. …저는 기록하다가 손이 떨려서 그만두었습니다."
-      next: greet
+      next: back
     after_shard_sold:
       text: "루포가 항구에서 종고리 조각을 흔들고 다닌다는 보고가 있습니다. 기사단 물건입니다. 당신 탓은 아닙니다. 기록에는 남깁니다."
-      next: greet
+      next: back
+    back:
+      branch:
+        - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
+        - greet
+    greet_after:
+      text: "날짜를 다시 셉니다. 마흔두 번째 종부터. 해는 여전히 지는 채로 멈춰 있습니다. 그건 기록할 게 없습니다."
+      extensions: true
+      choices:
+        - text: "기록은 다 썼어?"
+          goto: record
+        - text: "손은 좀 어때?"
+          goto: hands
+        - text: "<c:muted>기록해 둘게.</c:muted>"
+    record:
+      text: "마지막 장은 덮었습니다. 새 장을 폈는데 첫 줄을 아직 못 썼습니다. 무엇부터 적는지는 규정에 없습니다."
+      next: record2
+    record2:
+      text: "하겐은 저녁 메뉴부터 적으라고 합니다. …오늘 저녁은 보리죽입니다. 적었습니다."
+      next: greet_after
+    hands:
+      text: "떨립니다. 다 끝났는데도 떨립니다. 끝나면 멈출 줄 알았습니다. 제 예측이 틀렸습니다."
+      next: hands2
+    hands2:
+      text: "카야가 떨리는 손으로도 칼은 잡힌다고 하더군요. 오늘 아침 결투장에서 잡아 봤습니다. 잡혔습니다. 기록하십시오."
+      next: greet_after
     first:
       text: "종지기 기사단 마지막 상륙대, 세엘입니다. 여기까지 올라온 공명자는 다섯 번째입니다. 기록하십시오. 저는 기록했습니다."
       next: greet
@@ -790,8 +828,36 @@ lupo:
   npc: lupo
   start:
     - {if: {not_met: lupo}, node: first}
+    - {if: {flag: {key: quest.side.crown_shard, value: 1}}, node: after_shard_sold}
+    - {if: {flag: {key: quest.side.crown_shard, value: 2}}, node: after_shard_returned}
+    - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
     - greet
   nodes:
+    after_shard_sold:
+      text: "라힘 그 친구, 내가 조각 흔드니까 장부를 덮더라. 덮는 거 처음 봤어. 그 얼굴 하나로 조각값은 다 뽑았어."
+      next: back
+    after_shard_returned:
+      text: "세엘 아가씨가 그 조각을 비석 앞에 뒀다며. 나한테 고맙다고 하더라. 내가 준 것도 아닌데. 장사하면서 그런 소리는 처음 들었어."
+      next: back
+    back:
+      branch:
+        - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
+        - greet
+    greet_after:
+      text: "파편값이 반으로 떨어졌어. 첨탑 종이 울린 날부터. 다들 이제 조각 말고 종을 보러 와. 종은 못 팔잖아. 너무 커."
+      extensions: true
+      choices:
+        - text: "라힘 알아?"
+          goto: rahim
+        - text: "은퇴는 어떻게 됐어?"
+          goto: retire
+        - text: "<c:muted>안 살래.</c:muted>"
+    retire:
+      text: "은퇴? 글렀지 뭐. 대신 구경꾼한테 길 안내를 해. 첨탑까지 한 사람에 은화 셋. 계단 수는 내가 셌어. 틀려도 아무도 안 세 봐."
+      next: retire2
+    retire2:
+      text: "하겐 영감이 그러더라. 이제 기사단 물건 주워다 기사단한테 파는 짓은 그만두래. 줍는 건 계속해도 된대. 그게 무슨 뜻인지는 모르겠어."
+      next: greet_after
     first:
       text: "쉿, 쉿. 교단 아니지? 상회 감사관도 아니고? 좋아. 반가워. 여기까지 올라오는 손님은 귀하거든."
       next: greet
@@ -809,7 +875,7 @@ lupo:
       next: rahim2
     rahim2:
       text: "내가 쫓겨난 건 파편 빼돌려서고. 걔는 안 쫓겨났고. 세상이 그래. 내가 말한 거 아니다."
-      next: greet
+      next: back
     elite:
       text: "침묵교단 정예는 말을 안 해. 협상이 안 돼. 장사꾼한텐 최악의 손님이지. 칼 맞기 전에 값을 불러 봤는데, 대답이 칼이더라."
       next: elite2
