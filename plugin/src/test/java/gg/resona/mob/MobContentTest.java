@@ -107,6 +107,8 @@ class MobContentTest {
             if (d.rank() == MobRank.WORLD_BOSS) continue;
             // colour/empowered variants replace a spawn-group roll; rares come from world events (adventure module)
             if (d.tags().contains("variant") || d.tags().contains("rare")) continue;
+            // staged bosses are spawned by their encounter on a built stage (the final boss on the spire), not a group
+            if (d.tags().contains("staged")) continue;
             assertTrue(spawned.contains(d.id()), d.id() + " is never spawned");
         }
     }

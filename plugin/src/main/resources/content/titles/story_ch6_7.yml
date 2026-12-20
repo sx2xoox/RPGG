@@ -1,0 +1,13 @@
+# RESONA 칭호 — 메인 퀘스트 6~7장. 형식: docs/modules/progression.md (Titles)
+# name: 팔레트 태그(<c:...>)만 허용, 태그 제외 12자 이내. 이름표·채팅용 이름은 lang/ko_kr/quest_ch6_7.yml 의 quest.title_name.
+
+name_returner:
+  name: "<c:text>이름 돌려준 사람"
+  description: 6장 「공허 심연」 완료
+  source: quest
+  order: 16
+bell_rehanger:
+  name: "<c:text>종을 다시 건 사람"
+  description: 7장 「무너진 종탑」 완료
+  source: quest
+  order: 17

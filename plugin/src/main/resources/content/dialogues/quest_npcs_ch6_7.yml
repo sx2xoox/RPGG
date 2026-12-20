@@ -1,0 +1,204 @@
+# RESONA - 메인 퀘스트 6~7장 의뢰인 NPC 대화 (quest 모듈 소유). 퀘스트 선택지는 extensions 노드에 quest 모듈이 붙인다.
+
+# ---------------------------------------------------------------- 심연 탐사대장 마그다 (하오체)
+magda:
+  npc: magda
+  start:
+    - {if: {not_met: magda}, node: first}
+    - {if: {flag: {key: quest.ch6.names, value: 1}}, node: after_called}
+    - {if: {flag: {key: quest.ch6.names, value: 2}}, node: after_sealed}
+    - {if: {flag: {key: quest.ch6.names, value: 3}}, node: after_kit}
+    - {if: {flag: {key: quest.ch3.selma, value: 1}}, node: heard_audit}
+    - greet
+  nodes:
+    first:
+      text: "탐사대장 마그다요. 지도에 손 대지 마시오. 그 지도 그리느라 줄꾼 둘이 발목을 접질렸소."
+      next: greet
+    heard_audit:
+      text: "오아시스 지부 감사 얘기 들었소. 그 뒤로 본점이 내 보고서도 두 번씩 읽소. 덕분에 보고서를 두 번 쓰오."
+      next: greet
+    after_called:
+      text: "아무르가 배부른 채로 쓰러졌다니 아직도 믿기지 않소. 종추에 줄은 걸었소. 셋은 내 지도에서 지웠소. 돌아온 사람은 지도에 안 남기오."
+      next: greet
+    after_sealed:
+      mood: worry
+      text: "상자는 종추 아래 바위틈에 있소. 자리는 지도에도 안 적었소. 적으면 누가 파러 갈 테니. …니코는 나랑 말을 안 하오. 당연하지."
+      next: greet
+    after_kit:
+      text: "키트가 니코한테 줄 매는 법을 다시 가르치더군. 니코가 더 잘 매는데. 둘 다 말없이 매기만 했소. 하스와 몰리는 그렌 노인 옆에 앉아 있소."
+      next: greet
+    greet:
+      text: "용건 있으면 말하시오. 없으면 옆으로 비켜 서시오. 거기가 바람 길이오."
+      extensions: true
+      choices:
+        - text: "탐사대는 뭘 찾아?"
+          goto: survey
+        - text: "줄꾼은 몇 명이야?"
+          goto: ropes
+        - text: "<c:muted>방해 안 할게.</c:muted>"
+    survey:
+      text: "종추. 이백 년 묵은 청동 덩어리요. 상회가 값을 물어 오라고 날 보냈소. 높이 서른넷. 둘레는 아직 못 쟀소. 재러 간 사람이 안 돌아와서."
+      next: survey2
+    survey2:
+      mood: smile
+      text: "본점은 보고서에 종추를 광물 자원이라고 적으라 하오. 나는 추라고 적소. 그래서 보고서가 두 번씩 돌아오오. 상관없소."
+      next: greet
+    ropes:
+      text: "열둘. 원래 열다섯이었소. 셋은 바닥 소리 들으러 갔지. 그렌 노인 동료들이오. 내 사람들은 아니었지만 내 지도에는 있소."
+      next: ropes2
+    ropes2:
+      text: "니코가 제일 어리오. 줄은 제일 잘 타고. 형이 안 돌아온 뒤로 더 잘 타. 그게 좋은 일인지는 모르겠소."
+      next: greet
+
+# ---------------------------------------------------------------- 심연 길잡이 니코 (빠른 반말)
+niko:
+  npc: niko
+  start:
+    - {if: {not_met: niko}, node: first}
+    - {if: {flag: {key: quest.ch6.names, value: 1}}, node: after_called}
+    - {if: {flag: {key: quest.ch6.names, value: 2}}, node: after_sealed}
+    - {if: {flag: {key: quest.ch6.names, value: 3}}, node: after_kit}
+    - {if: {flag: {key: quest.ch6.lamps, value: 1}}, node: after_mushrooms}
+    - {if: {flag: {key: quest.ch6.lamps, value: 2}}, node: after_tendrils}
+    - greet
+  nodes:
+    first:
+      text: "어, 새 얼굴. 위에서 왔어? 줄 탈 줄 알아? 몰라도 돼. 내가 알아."
+      next: greet
+    after_mushrooms:
+      text: "버섯 밑동 남겨 놨더라. 나 확인했어. 형한테 배운 것도 아닌데. 그럼 원래 그런 사람이구나."
+      next: greet
+    after_tendrils:
+      text: "촉수 등불 냄새가 아직 안 빠졌어. 마을 사람들이 나한테만 뭐라 그래. 등불 든 사람이 나니까."
+      next: greet
+    after_called:
+      mood: smile
+      text: "형이 대답을 해. 늦게. 부르고 나서 숨 세 번 쉬면 '어.' 해. 원래 그랬어. 원래대로야."
+      next: greet
+    after_sealed:
+      mood: worry
+      text: "형은 위에 있어. 줄 매는 일은 해. 내가 누군지는 몰라. 대장이 그러는데 그게 아무르 잡은 값이래. 값이 비싸."
+      next: greet
+    after_kit:
+      text: "형은 돌아왔어. 하스 아저씨랑 몰리 아줌마는 아직이야. 형이 두 사람 옆에 앉아서 이름을 불러. 대답은 없어. 형은 원래 늦는 사람이라 기다리는 것도 잘해."
+      next: greet
+    greet:
+      text: "사십 선반부터는 해가 안 들어. 하늘은 보이는데. 여기서 그게 제일 이상해."
+      extensions: true
+      choices:
+        - text: "선반이 뭐야?"
+          goto: ledges
+        - text: "키트는 어떤 사람이야?"
+          goto: kit
+        - text: "<c:muted>또 보자.</c:muted>"
+    ledges:
+      text: "벽에 붙은 턱. 위에서부터 백팔, 칠십사, 사십, 육. 높이로 불러. 여긴 칠십사 선반이고. 마을이 있어서 제일 넓어."
+      next: ledges2
+    ledges2:
+      text: "육 선반 밑은 바닥이야. 바닥은 이름이 없어. 그냥 바닥. 거기까지 줄 타는 사람은 나랑 형밖에 없었어."
+      next: greet
+    kit:
+      text: "늦는 사람. 점심도 늦게 먹고 대답도 늦게 해. 근데 매듭은 제일 빨라. 매듭 묶는 손만 빨라. 웃기지?"
+      next: kit2
+    kit2:
+      mood: worry
+      text: "석 달 전에 바닥 소리 들으러 간다고 내려갔어. 나한테 줄 끝 잡고 있으라고 하고. 줄 끝은 아직 내가 갖고 있어. 반대쪽이 비었지만."
+      next: greet
+
+# ---------------------------------------------------------------- 종지기 병참관 하겐 (노인 하게체)
+hagen:
+  npc: hagen
+  start:
+    - {if: {not_met: hagen}, node: first}
+    - {if: {flag: {key: quest.ch7.toll, value: 1}}, node: after_toll_seel}
+    - {if: {flag: {key: quest.ch7.toll, value: 2}}, node: after_toll_self}
+    - {if: {flag: {key: quest.ch7.toll, value: 3}}, node: after_toll_wind}
+    - {if: {flag: {key: quest.ch7.metal, value: 1}}, node: after_ingots}
+    - {if: {flag: {key: quest.ch7.metal, value: 2}}, node: after_shards}
+    - greet
+  nodes:
+    first:
+      text: "자네가 심연에서 올라왔다는 사람인가. 다리 아프지? 나도 아프네. 내 무릎은 사십 년째 아프지만."
+      next: greet
+    after_ingots:
+      text: "자네가 녹여 온 주괴 말일세. 거품 자국이 셋이더군. 처음치고는 적어. 내 첫 주괴는 열한 개였지. 단장님이 그걸로 문진을 쓰셨네."
+      next: greet
+    after_shards:
+      text: "파편 녹이느라 사흘 밤을 샜네. 밤이 안 오는 데서 밤을 샜다니 우습지. 그래도 그렇게 말하네. 사흘 낮이라고 하면 덜 고생한 것 같아서."
+      next: greet
+    after_toll_seel:
+      text: "그 애가 친다고 했다며. 손이 떨리는데. 국자를 쥐여 줘 봤더니 국이 반은 쏟아지더군. 종은 국이 아니니 괜찮을 걸세."
+      next: greet
+    after_toll_self:
+      text: "자네가 친다고? 허. 기사단 기록에 외부인 이름이 종 친 사람으로 오른다니. 단장님이 살아 계셨으면 사흘은 앓아누우셨을 걸세. 그러고 나서 자네한테 술을 사셨겠지."
+      next: greet
+    after_toll_wind:
+      mood: worry
+      text: "바람에 맡긴다고. 육십 년 기다린 늙은이한텐 섭섭한 말일세. …그래도 바람은 우리보다 오래 기다리지. 그건 인정하네."
+      next: greet
+    greet:
+      text: "식량은 열이틀 치 남았네. 어제도 열이틀 치였지. 내가 세는 법이 있어. 그건 비밀일세."
+      extensions: true
+      choices:
+        - text: "열이틀 치가 안 줄어?"
+          goto: rations
+        - text: "루포는 어떤 사람이야?"
+          goto: lupo
+        - text: "<c:muted>또 들를게요.</c:muted>"
+    rations:
+      text: "줄지. 줄면 세엘이 밥을 안 먹어. 그 애는 남은 게 적으면 자기 몫부터 덜거든. 그래서 늘 열이틀 치라고 하네. 거짓말은 아닐세. 반올림이지."
+      next: rations2
+    rations2:
+      mood: smile
+      text: "밤이 안 와도 저녁밥은 짓네. 종 세 번 치면 저녁이야. 세엘이 정했지. 저녁이 없으면 늙은이는 하루가 너무 길어."
+      next: greet
+    lupo:
+      text: "그놈? 기사단 물건을 주워다 기사단한테 파는 놈이지. 그것도 장사라고. 담배는 좋은 걸 가져오더군. 그건 인정하네."
+      next: lupo2
+    lupo2:
+      text: "세엘 앞에선 그놈 얘기 꺼내지 말게. 그 애가 칼집에 손을 얹으면 나는 국자를 내려놔야 하거든. 말리려면."
+      next: greet
+
+# ---------------------------------------------------------------- 결투장 교관 카야 (짧은 명령조 반말)
+kaya:
+  npc: kaya
+  start:
+    - {if: {not_met: kaya}, node: first}
+    - {if: {flag: {key: quest.ch7.serban, value: 1}}, node: after_both}
+    - {if: {flag: {key: quest.ch7.serban, value: 2}}, node: after_chosen}
+    - {if: {flag: {key: quest.ch7.serban, value: 3}}, node: after_blank}
+    - greet
+  nodes:
+    first:
+      text: "구경하러 왔어? 저기 앉아. 칼 날아가면 피하고."
+      next: greet
+    after_both:
+      text: "세엘이 기록에 두 줄을 썼다며. 신부님 이름이랑 대주교 이름. 내 첫 고해를 들은 게 그 신부님이야. 나는 그 얘기를 세 번째 줄에 쓰고 싶었어. 안 썼어."
+      next: greet
+    after_chosen:
+      text: "대주교로 남겼다고? 그래. 그 사람이 고른 거니까. 나는 그 이름 안 불러. 그건 내 마음이야."
+      next: greet
+    after_blank:
+      text: "빈 줄로 뒀다며. 잘했어. 그 줄 볼 때마다 아무 이름이나 떠올려. 오늘은 신부님 이름이었어. 내일은 몰라."
+      next: greet
+    greet:
+      text: "다시. …아니, 너 말고. 저 애한테 한 말이야. 너는 뭐."
+      extensions: true
+      choices:
+        - text: "몇 명이나 가르쳤어?"
+          goto: count
+        - text: "세엘이랑 아는 사이야?"
+          goto: seel
+        - text: "<c:muted>방해 안 할게.</c:muted>"
+    count:
+      text: "여기 올라와서 마흔둘. 다리 건넌 건 열하나. 돌아온 건 일곱. 숫자는 세엘이 세. 나는 이름만 기억해."
+      next: count2
+    count2:
+      text: "그러니까 너도 이름 말해. …아니, 됐어. 돌아오면 말해."
+      next: greet
+    seel:
+      text: "내 서약을 받아 준 사람. 그때 세엘 손은 안 떨렸어. 언제부터 떨렸는지는 몰라. 묻지 마. 나도 안 물어."
+      next: seel2
+    seel2:
+      text: "세엘은 내가 된다고 하면 믿어. 그래서 된다는 말을 아껴. 그게 내 일이야."
+      next: greet

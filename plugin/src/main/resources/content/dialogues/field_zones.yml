@@ -649,10 +649,22 @@ gren:
   npc: gren
   start:
     - {if: {not_met: gren}, node: first}
+    - {if: {flag: {key: quest.ch6.names, value: 1}}, node: after_ch6_called}
+    - {if: {flag: {key: quest.ch6.names, value: 2}}, node: after_ch6_sealed}
+    - {if: {flag: {key: quest.ch6.names, value: 3}}, node: after_ch6_kit}
     - {if: {flag: {key: quest.side.three_names, value: 1}}, node: after_names_counting}
     - {if: {flag: {key: quest.side.three_names, value: 2}}, node: after_names_rest}
     - greet
   nodes:
+    after_ch6_called:
+      text: "셈 멈췄어. 셋 다. 하스가 와서 내 손에 든 돌을 뺏어 갔어. 시끄럽대. 떨어지는 소리도 안 나는데 뭐가 시끄러워."
+      next: greet
+    after_ch6_sealed:
+      text: "셋이 올라왔어. 나를 몰라. 몰리가 나한테 처음 뵙겠다고 했어. 사십 년 같이 판 몰리가. …셈은 계속해. 아직 떨어지는 중이야."
+      next: greet
+    after_ch6_kit:
+      text: "키트는 왔어. 늦게. 하스랑 몰리는 내 옆에 앉아 있는데 대답을 안 해. 셈 두 개는 계속해. 하나는 멈췄고."
+      next: greet
     after_names_counting:
       text: "왔어? 네 차례야. …아흔여덟, 아흔아홉. 자, 이어서 세. 키트는 아직 떨어지는 중이야. 우리가 같이 세 주면 조금 덜 외롭겠지."
       next: greet
@@ -689,8 +701,12 @@ edel:
   npc: edel
   start:
     - {if: {not_met: edel}, node: first}
+    - {if: {quest: {id: ch6_07_amur, state: completed}}, node: after_amur}
     - greet
   nodes:
+    after_amur:
+      text: "한나라고 불러도 돼요. …아니, 에델이 좋아요. 아직은. 한나는 엄마가 부르던 이름이라, 엄마 목소리로만 듣고 싶어요."
+      next: greet
     first:
       text: "쉬… 아니에요. 버릇이에요. 교단에선 말하기 전에 쉬, 하고 시작해요. 그만둔 지 삼 년인데 아직도 그래요."
       next: greet
@@ -722,10 +738,22 @@ seel:
   npc: seel
   start:
     - {if: {not_met: seel}, node: first}
+    - {if: {flag: {key: quest.ch7.serban, value: 1}}, node: after_serban_both}
+    - {if: {flag: {key: quest.ch7.serban, value: 2}}, node: after_serban_chosen}
+    - {if: {flag: {key: quest.ch7.serban, value: 3}}, node: after_serban_blank}
     - {if: {flag: {key: quest.side.crown_shard, value: 2}}, node: after_shard_returned}
     - {if: {flag: {key: quest.side.crown_shard, value: 1}}, node: after_shard_sold}
     - greet
   nodes:
+    after_serban_both:
+      text: "기록 마지막 장의 두 줄은 그대로 있습니다. 요즘 그 장을 펼쳐 둔 채로 잡니다. 기록하십시오. 아니, 이건 기록하지 마십시오."
+      next: greet
+    after_serban_chosen:
+      text: "수첩은 품에 넣고 다닙니다. 무겁지 않습니다. 이름 하나 무게입니다."
+      next: greet
+    after_serban_blank:
+      text: "빈 줄은 그대로입니다. 지나갈 때마다 그 줄에서 손이 멈춥니다. 무언가 쓰려는 건 아닙니다."
+      next: greet
     after_shard_returned:
       text: "돌려받은 조각은 비석 앞에 두었습니다. 마흔한 번 옆에요. 기록하십시오. …저는 기록하다가 손이 떨려서 그만두었습니다."
       next: greet

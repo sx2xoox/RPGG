@@ -67,29 +67,60 @@
   `lore_choice_hessa_ledger_pilgrims|burned|sold`.
 - **나중 반응**: 툰·모르·보리·엘사 대화의 start 노드가 `quest.ch5.ledger`/`salve` 를 읽는다.
 
-## 6장 공허 심연 (Lv.70–85): 이름을 바친 사람들
-- **넘어가는 고리**: 헤사의 장부 마지막 장에 적힌 광산촌 이름과 교단 '이름 받는 계단'.
-- **의뢰인**: 그렌(늙은 광부), 에델(교단 이탈자). 승강장 의뢰인 NPC 하나 추가 필요.
-- **줄거리**: 교단에 들어가는 사람은 이름을 바친다(서브 `deep_stair_names`). 사라진 광부 셋(서브 `deep_three_names`)은
-  이름을 잃은 채 심연 사제 밑에서 일한다. 구덩이 주인 아무르는 이름을 먹고 자란다.
-  에델이 기억하는 대주교의 진짜 이름이 7장의 열쇠가 된다.
-- **선택**: 광부 셋의 이름을 되돌려 줄지, 아무르를 굶겨 약하게 만드는 데 쓸지(`quest.ch6.names`).
-- **우두머리**: `devourer_amur` (-1550, -1550 부근 지역 우두머리 자리).
-- **칭호(안)**: 이름 돌려준 사람.
+## 6장 공허 심연 (Lv.70–85): 이름을 바친 사람들 (구현됨)
+파일 `content/quests/06_deep_main.yml`. 의뢰인 NPC 는 `content/npcs/quest_npcs_ch6_7.yml`, 대화는
+`content/dialogues/quest_npcs_ch6_7.yml`, 장 기록은 `content/codex/lore_ch6_7.yml`.
 
-## 7장 무너진 종탑 (Lv.85–100): 적막왕
-- **넘어가는 고리**: 대주교 세르반의 본명. 쇠사슬을 타고 첫 하늘섬 `clapper_landing` 으로 오른다.
-- **의뢰인**: 세엘(종지기 기사), 루포(파편 밀수꾼). 기사단 선착장 의뢰인 NPC 하나 추가 필요.
-- **줄거리**: 세엘은 벨카르를 지키는 변절 기사들의 이름을 기록에서 지웠다(서브 `belfry_erased_record`).
-  루포가 팔려는 종고리 조각(서브 `belfry_crown_shard`)이 종을 다시 거는 데 필요하다.
-  세르반을 본명으로 부르면 교단의 침묵 맹세가 풀린다. 벨카르는 마지막 공명편을 삼킨 채 첨탑 꼭대기에 있다.
-- **선택**: 1~6장의 선택 플래그를 읽어 마지막 장면의 대사와 함께 싸우는 NPC 가 달라진다(브란, 탈리, 오르빈의 이름 등).
-- **우두머리**: `archbishop_serban` 세르반의 대성당 (1460, -1960), 최종 `벨카르`(던전 모듈 소관, `dungeon_clear` 목표).
-- **칭호(안)**: 종을 다시 건 사람.
+| id | 의뢰인 → 보고 | 내용 |
+|---|---|---|
+| `ch6_01_last_page` | 보리 → 마그다 | 툰이 찢어 기사단에 보낸 장부 마지막 장을 들고 매달린 마을로 |
+| `ch6_02_lamps` | 마그다 → 니코 | 갱도 등잔 재료 고르기(버섯 채집 / 공허 촉수 수거), 공허 멧돼지 정리 |
+| `ch6_03_tags` | 니코 → 그렌 | 홀린 광산에서 홀린 광부들이 단 남의 이름표 회수 |
+| `ch6_04_stair` | 그렌 → 에델 | 사제의 계단, 심연 사제와 고위 사제. 에델의 본명(한나)이 나온다 |
+| `ch6_05_nameless` | 에델 → 마그다 | 고요의 끝자락, 광부 키트를 찾는다 |
+| `ch6_06_lead_box` | 마그다 | 이름 쪽지 처리 선택(`quest.ch6.names`) |
+| `ch6_07_amur` | 마그다 → 에델 | 선택에 따라 갈리는 준비 단계 뒤 `devourer_amur` 처치. 대주교 본명(군종 사제 베르트)을 듣는다 |
+
+- **선행**: `ch6_01_last_page` 는 `requires.quests: [ch5_07_thirty_eighth]` + Lv.70. 5장 모든 갈래가 같은 고리(교단 글씨로
+  쓴 장부 마지막 장)로 끝나므로 `quest.ch5.ledger` 로 가르지 않는다.
+- **선택**: `quest.ch6.lamps` 1 버섯 / 2 촉수(작은 선택, 니코 대사만 바뀜).
+  `quest.ch6.names` 1 모두 부른다(들꽃 +50, 기사단 +20) / 2 납 상자에 봉인(유리 상회 +60, 들꽃 −30, 골드)
+  / 3 키트 이름만 돌려준다(경험치). 7장 마그다/니코/그렌 대사와 `ch6_07_amur` 준비 단계가 갈린다.
+- **끝**: `quest.ch6.done: 1`, 칭호 `name_returner`(이름 돌려준 사람).
+
+## 7장 무너진 종탑 (Lv.85–100): 적막왕 (구현됨)
+파일 `content/quests/07_belfry_main.yml`.
+
+| id | 의뢰인 → 보고 | 내용 |
+|---|---|---|
+| `ch7_01_chain` | 에델 → 세엘 | 쇠사슬을 타고 마지막 선착장으로 |
+| `ch7_02_rations` | 세엘 → 하겐 | 종 청동 마련 선택(주괴 제작 / 파편 수거), 침묵 광신도 정리 |
+| `ch7_03_crown` | 하겐 → 루포 | 무너진 성가대 길잡이돌, 종고리 잔해에서 불씨와 가고일 |
+| `ch7_04_erased` | 루포 → 세엘 | 세엘이 지운 기사들의 메아리 |
+| `ch7_05_executioners` | 세엘 → 카야 | Lv.95 달성, 침묵 처형인 처치 |
+| `ch7_06_serban` | 카야 → 세엘 | 세르반의 대성당, `archbishop_serban` 처치 뒤 묘비 이름 선택(`quest.ch7.serban`) |
+| `ch7_07_frame` | 세엘 | 벨카르 첨탑 아래 종틀. 누가 종을 칠지 선택(`quest.ch7.toll`) |
+| `ch7_08_velkar` | 세엘(turn_in 없음) | 하겐 작별, 선택별 준비 단계, 최종 `velkar` 처치 |
+
+- **선택**: `quest.ch7.metal` 1 주괴 / 2 파편(작은 선택).
+  `quest.ch7.serban` 1 두 이름 다(기사단 +60) / 2 대주교 세르반만(골드) / 3 아무것도 적지 않음(들꽃 +40).
+  `quest.ch7.toll` 1 세엘이 친다(기사단 +50) / 2 내가 친다(경험치) / 3 걸어만 둔다(들꽃 +50, 기사단 −20).
+- **끝**: `quest.ch7.velkar_down: 1`, `quest.ch7.done: 1`, 칭호 `bell_rehanger`(종을 다시 건 사람), 전설 목걸이 `amulet_belfry`.
+
+### 벨카르 전투와 엔딩 연결
+- `ch7_08_velkar` 마지막 단계는 `kill` 목표 `velkar` 1마리(지도 표식 1640, -2080). 퀘스트는 `turn_in: none` 이라 처치 즉시 끝나고
+  `quest.ch7.velkar_down` 이 선다. 엔딩 연출은 이 플래그를 트리거로 쓰면 된다.
+- 엔딩이 읽을 6~7장 플래그: `quest.ch6.names`(1/2/3), `quest.ch7.serban`(1/2/3), `quest.ch7.toll`(1/2/3).
+  앞 장 플래그도 남아 있다: `quest.ch1.stones`, `quest.ch3.selma`, `quest.ch4.orvin_named`(1 이면 오르빈 이름을 불렀다),
+  `quest.ch5.ledger`(1 순례단 / 2 태움 / 3 툰을 거쳐 상회에 팖).
+- **임시 몹**: `content/mobs/11_velkar.yml` 은 `archbishop_serban` 수치를 복제한 자리표시자다. `tags: [staged]` 라 스폰 그룹 없이
+  둔다(MobContentTest 가 이 태그는 스폰 검사에서 뺀다). 실제 벨카르 전투(던전/연출)를 만드는 쪽이 같은 id `velkar` 로 교체한다.
 
 ## 쓰기 전에 확인할 것
 - 의뢰인 NPC 추가는 `content/npcs/quest_npcs.yml` + `content/dialogues/quest_npcs.yml`(인사 노드에 `extensions: true`).
-- 7장 마지막은 `dungeon_clear` 활동이 필요하다. dungeon 모듈이 `QuestService.declareActivity(DUNGEON_CLEAR)` 를 호출해야 경고가 사라진다.
+- 7장 마지막은 `dungeon_clear` 대신 `kill velkar` 로 썼다(위 벨카르 전투 참고).
+- 의뢰인 NPC 위치는 거점 앵커만 받으므로 6~7장 NPC 는 길잡이돌 오프셋으로 놓았다.
+- `craft` 목표의 레시피 검사는 콘텐츠 레지스트리도 본다(전문직 뷰가 퀘스트 검사보다 늦게 갱신될 수 있음).
 - 평판 값은 1~3장과 같은 범위(선택당 ±20~60)로 맞춘다.
 - 각 장 첫 퀘스트는 `requires.quests: [ch<N-1>_마지막]` 과 장 레벨 하한을 쓴다.
 - 대화하는 NPC 는 팩에 자기 초상 글리프가 있어야 한다(`NpcPortraitsTest`). NPC id 가 `resourcepack/npc_skins.yml` 에 있어야

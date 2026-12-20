@@ -1,0 +1,496 @@
+# RESONA - 메인 퀘스트 6장: 공허 심연 (Lv.70–85). 헤사 장부에서 찢어 낸 마지막 장 → 구덩이 주인 아무르.
+# 의뢰인: 보리(잿빛 늪) → 마그다(탐사대장) · 니코(심연 길잡이) · 그렌(늙은 광부) · 에델(교단 이탈자).
+# 선택 플래그: quest.ch6.lamps (1 버섯 채집 / 2 촉수 토막), quest.ch6.names (1 셋 다 부름 / 2 상자에 봉함 / 3 키트만).
+# 장 연결: ch6_01 은 5장 마지막 퀘스트를 선행으로 둔다. 5장이 들어오기 전까지 자리표시로 ch3_06_isera + quest.ch5.done 을 쓴다
+# (docs/modules/quest_chapters.md "6장" 참고. 합칠 때 requires.quests 를 5장 마지막 퀘스트 id 로 바꾼다).
+
+ch6_01_last_page:
+  type: main
+  chapter: 6
+  order: 1
+  title: 장부 마지막 장
+  summary: 헤사 장부 마지막 장은 헤사 글씨가 아니었다. 교단 글씨로 다음 값을 받을 곳이 적혀 있었다.
+  description:
+    - 툰이 장부 마지막 장만 찢어 기사단 병참관 엘사에게 보냈다. 엘사는 그 장을 보리에게 돌려보내며 심연에는 기사단 대신 나를 보내라고 했다.
+    - 장에 적힌 글은 세 줄이다. 늪의 값은 다 받았다. 다음은 심연 광산촌에서 이름으로 받는다. 이름 받는 계단.
+    - 매달린 마을은 공허 심연 벽에 붙은 광산촌이다. 탐사대장 마그다가 그곳에 천막을 쳤다.
+  giver: bori
+  turn_in: magda
+  level: 70
+  zone: hollow_deep
+  requires:
+    quests: [ch5_07_thirty_eighth]
+  offer:
+    lines:
+      - "툰 영감이 장부에서 이 장만 찢어서 기사단에 보냈잖어. 근디 이게 도로 나한테 왔당께. 엘사 그 냥반이 쪽지를 붙여 놨어. 심연은 기사단 일 아니니께 그 사람 보내라고. 그 사람이 너여."
+      - "봐 봐. 헤사 글씨가 아니여. 헤사는 글씨가 반듯하고 동글동글혀. 이건 칼로 긁은 것 맹키로 뾰족해. 늪의 값은 다 받았다, 다음은 심연 광산촌에서 이름으로 받는다, 이름 받는 계단."
+      - "심연 광산촌이면 매달린 마을이여. 거그 탐사대가 들어갔다는디, 대장이 마그다라고 혀. 워메, 손이 아직도 떨리네. 이 종이 얼른 가져가. 나는 늪에서 할 일이 많어."
+  progress:
+    lines:
+      - "심연은 동쪽 큰 구멍이여. 돌 던지면 떨어지는 소리가 안 난다잖어. 나는 안 던져 봤어. 무서워서."
+  complete:
+    lines:
+      - "앉으시오. 지도에 손은 대지 말고. …늪 장부에서 찢은 거라고? 이 글씨는 아오. 갱도 벽에 똑같은 글씨로 사람 이름이 줄줄이 긁혀 있소."
+      - "이름으로 받는다. 이 마을이 벌써 그렇게 값을 치렀소. 내가 왔을 때 집은 그대로 있고 문패만 다 떼어져 있었지. 이름 받는 계단은 사제의 계단이오. 교단 놈들이 그렇게 부르지."
+      - "이 종이는 내가 맡겠소. 지도 옆에 두면 잃어버리지 않을 테니."
+  stages:
+    - id: village
+      journal: 공허 심연 벽의 매달린 마을로 가서 탐사대장 마그다에게 찢어 낸 장을 보인다.
+      objectives:
+        - type: reach
+          zone: hanging_village
+          text: 매달린 마을 도착
+          marker: {waystone: deep_rim}
+  rewards:
+    xp_share: 0.2
+    gold: 500
+    gold_per_level: 14
+
+ch6_02_lamps:
+  type: main
+  chapter: 6
+  order: 2
+  title: 사십 선반
+  summary: 사십 선반 아래로는 해가 들지 않는다. 길잡이 니코는 등불 없이는 아무도 데려가지 않는다.
+  description:
+    - 마그다는 계단 일을 길잡이 니코에게 맡겼다. 니코는 이 마을에서 줄을 제일 잘 탄다. 석 달 전 바닥으로 내려간 키트가 니코의 형이다.
+    - 등불 기름이 떨어졌다. 니코는 바닥 근처 등불버섯을 캐 오거나 공허 촉수 토막을 구해 오면 된다고 했다.
+  giver: magda
+  turn_in: niko
+  level: 71
+  zone: hollow_deep
+  requires:
+    quests: [ch6_01_last_page]
+  offer:
+    lines:
+      - "계단으로 내려가려면 니코를 데려가시오. 이 마을에서 줄을 제일 잘 타는 애요. 말이 많은 게 흠이지."
+      - "니코 형이 석 달 전에 내려갔소. 키트라고. 그 얘기는 니코가 먼저 꺼내기 전엔 묻지 마시오."
+  progress:
+    lines:
+      - "니코는 승강기 탑 옆 훈련대에 있소. 줄 감는 소리 나는 쪽이오."
+  complete:
+    lines:
+      - "불 붙는다. 봐, 파랗지? 이 정도면 바닥까지 가고 반은 돌아올 수 있어. 나머지 반은 돌아오면서 생각하자."
+      - "계단에 벼랑 멧돼지 없어진 것도 봤어. 걔들 사람 밀어. 일부러 미는 건지 그냥 미는 건지 몰라. 떨어지는 사람한텐 그게 그거지만."
+  stages:
+    - id: niko
+      journal: 승강기 탑 옆 훈련대의 길잡이 니코를 찾아 등불 얘기를 듣는다.
+      objectives:
+        - type: talk
+          npc: niko
+          text: 길잡이 니코와 이야기
+          marker: {npc: niko}
+          scene:
+            lines:
+              - "대장이 보냈어? 그럼 내려가겠다는 거네. 좋아. 근데 등불 없인 안 돼. 사십 선반부터는 해가 안 들어. 하늘은 보이는데 빛이 안 와. 이상하지?"
+              - "기름은 다 떨어졌어. 방법은 둘이야. 바닥 근처 등불버섯을 캐 오든가, 공허 촉수 토막을 구해 오든가. 촉수는 태우면 파랗게 오래 가. 냄새가 좀 나지만."
+            choices:
+              - label: 버섯을 캐 올게.
+                tooltip: "<c:muted>등불버섯 채집 · 약초 채집 기술 60</c:muted>"
+                reply:
+                  - "캐 본 적 있어? 밑동째 뽑으면 안 돼. 갓만 따. 밑동은 다음 사람 몫이야. 형이 늘 그랬어."
+                flags: {quest.ch6.lamps: 1}
+              - label: 촉수를 잘라 올게.
+                tooltip: "<c:muted>공허 촉수 토막 모으기 · 전리품 또는 거래소</c:muted>"
+                reply:
+                  - "그게 빠르긴 하지. 촉수는 잘라도 한참 꿈틀대. 가방에 넣으면 기분 나쁠 거야. 그건 내 책임 아니다."
+                flags: {quest.ch6.lamps: 2}
+    # 갈림길: 니코에게 고른 연료에 따라 채집 또는 수집
+    - id: mushrooms
+      when: {flags: {quest.ch6.lamps: 1}}
+      journal: 심연 바닥의 등불버섯을 캔다. 갓만 따고 밑동은 남긴다.
+      objectives:
+        - type: gather
+          node: herb_lantern_mushroom
+          count: 6
+          text: 등불버섯 채집
+          marker: {waystone: deep_descent}
+    - id: tendrils
+      when: {flags: {quest.ch6.lamps: 2}}
+      journal: 공허 촉수 토막을 모은다. 공허 촉수에게서 잘라 내거나 거래소에서 산다.
+      objectives:
+        - type: collect
+          item: void_tendril
+          count: 6
+          text: 공허 촉수 토막 모으기
+          marker: {waystone: deep_descent}
+    - id: stair
+      journal: 사제의 계단에서 사람을 벼랑 밖으로 밀어내는 벼랑 멧돼지를 쫓는다.
+      objectives:
+        - type: kill
+          mob: hollow_boar
+          count: 6
+          text: 벼랑 멧돼지 처치
+          marker: {poi: priests_stair}
+  rewards:
+    xp_share: 0.25
+    gold: 520
+    gold_per_level: 14
+    items:
+      - health_potion_deep:3
+
+ch6_03_tags:
+  type: main
+  chapter: 6
+  order: 3
+  title: 남의 목에 걸린 명찰
+  summary: 홀린 광부들 목에 걸린 놋쇠 명찰은 그 사람들 것이 아니었다.
+  description:
+    - 그렌은 갱도의 홀린 광부가 하스의 명찰을 달고 있는 걸 봤다. 이름은 맞는데 얼굴이 달랐다고 했다. 니코는 명찰을 다 모아 그렌에게 가져가 달라고 했다.
+  giver: niko
+  turn_in: gren
+  level: 73
+  zone: hollow_deep
+  requires:
+    quests: [ch6_02_lamps]
+  offer:
+    lines:
+      - "그렌 할아범이 이상한 소리를 해. 갱도에 홀린 광부가 하스 아저씨 명찰을 달고 있었대. 근데 얼굴이 하스 아저씨가 아니래."
+      - "할아범 눈이 나빠진 건지, 진짜 그런 건지. 명찰 좀 떼 와 줘. 할아범한테 갖다줘. 셈은 할아범이 하니까."
+      - "형 명찰 있으면… 아니다. 그냥 다 갖다줘."
+  progress:
+    lines:
+      - "갱도는 동쪽 벽이야. 입구 판자가 밖으로 뜯겨 있어. 안에서 뜯은 거야. 그건 생각 안 하는 게 좋아."
+  complete:
+    lines:
+      - "열하나. 아니, 열둘. …이거 봐. 몰리 명찰이 또 있어. 몰리 명찰이 두 개야. 몰리는 목이 하나였어."
+      - "이것도 봐. 유리 상회 측량대 표. 이름이 반쯤 긁혔네. 사구 사람이 여기까지 왜 와. 사제 놈들이 명찰을 떼서 아무 목에나 거는 거야. 이름은 떼고, 쇠붙이는 돌려 쓰고."
+      - "그럼 하스랑 몰리는 안 떨어진 거야. 셈을 다시 해야겠어. 처음부터. 하나."
+  stages:
+    - id: mine
+      journal: 동쪽 벽의 홀린 광부의 갱도로 들어가 홀린 광부들을 쓰러뜨리고 놋쇠 명찰을 뗀다.
+      objectives:
+        - type: reach
+          poi: entranced_mine
+          text: 홀린 광부의 갱도 도착
+          marker: {poi: entranced_mine}
+        - type: kill
+          mob: entranced_miner
+          count: 10
+          text: 홀린 광부 처치
+          marker: {poi: entranced_mine}
+        - type: kill
+          mob: entranced_miner
+          count: 5
+          chance: 0.4
+          text: 놋쇠 명찰 떼기
+          marker: {poi: entranced_mine}
+  rewards:
+    xp_share: 0.25
+    gold: 560
+    gold_per_level: 14
+    items:
+      - smoked_cavefish:3
+
+ch6_04_stair:
+  type: main
+  chapter: 6
+  order: 4
+  title: 이름 받는 계단
+  summary: 사제의 계단 중간에 이름을 받는 자리가 있다. 에델은 그 자리에서 일했다.
+  description:
+    - 그렌은 이름 떼는 법은 교단 출신만 안다며 바닥 신전의 에델을 가리켰다.
+    - 에델은 계단 중간의 넓은 턱, 받는 자리에서 사제들이 바친 이름을 쪽지에 받아 적는다고 했다. 쪽지 묶음은 심연 대사제가 지닌다.
+  giver: gren
+  turn_in: edel
+  level: 75
+  zone: hollow_deep
+  requires:
+    quests: [ch6_03_tags]
+  offer:
+    lines:
+      - "이름 떼는 법은 교단 놈들만 알아. 바닥 신전에 교단에서 나온 여자가 있어. 에델. 말을 반쯤만 해. 나머지 반은 네가 알아들어야 돼."
+      - "가 봐. 나는 안 가. 셈 중이야. 둘, 셋."
+  progress:
+    lines:
+      - "에델은 내리막 신전에 있어. 바닥이야. 걸어 내려가면 오래 걸려. 떨어지면 빨라. 그건 하지 마."
+  complete:
+    lines:
+      - "대사제 쪽지 묶음이에요. 끈이 젖었네요. 계단은 늘 젖어 있어요."
+      - "하스. 몰리. 키트. 셋 다 있어요. 날짜는 석 달 전. 아직 종추로 안 내려갔어요. 내려가지 않은 이름은 아직 누가 들고 있다는 뜻이에요. 다행인지는 모르겠어요."
+      - "이 쪽지는 제가 읽지 않을게요. 소리 내서 읽으면 안 돼요. 그건 나중에 정해요."
+  stages:
+    - id: edel
+      journal: 내리막 신전의 에델에게 이름을 떼어 가는 일에 대해 묻는다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델에게 받는 자리 묻기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "그렌 씨가 보냈군요. 명찰 얘기도 들었어요. 맞아요. 이름이랑 쇠는 따로 다뤄요. 쇠는 아까우니까."
+              - "계단 중간에 넓은 턱이 있어요. 받는 자리. 거기 무릎 꿇고 이름을 말해요. 사제가 쪽지에 받아 적으면 그 이름은 더 이상 그 사람 게 아니에요."
+              - "쪽지는 대사제가 모아요. 하루에 한 번 종추 쪽으로 내려가요. 저도 거기서 받아 적던 사람이었어요. 몇 장이었는지는 세지 않았어요. 세면 안 될 것 같아서."
+    - id: hierarch
+      journal: 사제의 계단 받는 자리로 내려가 심연 사제들을 물리치고 쪽지 묶음을 지닌 심연 대사제를 쓰러뜨린다. 대사제는 정예다.
+      objectives:
+        - type: reach
+          poi: priests_stair
+          text: 받는 자리 찾기
+          marker: {poi: priests_stair}
+        - type: kill
+          mob: abyss_priest
+          count: 8
+          text: 심연 사제 처치
+          marker: {poi: priests_stair}
+        - type: kill
+          mob: abyss_hierarch
+          text: 심연 대사제 처치
+  rewards:
+    xp_share: 0.3
+    gold: 600
+    gold_per_level: 15
+    reputation: {wildbloom: 20}
+    items:
+      - mana_potion_deep:3
+
+ch6_05_nameless:
+  type: main
+  chapter: 6
+  order: 5
+  title: 대답 없는 사람들
+  summary: 고요의 가장자리에서 이름 없는 사람들이 돌을 나른다. 그중에 키트가 있다.
+  description:
+    - 에델은 이름을 바친 사람은 소리가 늦게 오는 곳에서 일한다고 했다. 서로 불러도 못 알아들으니까. 고요의 가장자리다.
+    - 하스와 몰리와 키트는 공허 촉수에 둘러싸인 채 돌을 나르고 있었다. 키트는 니코의 형이다.
+  giver: edel
+  turn_in: magda
+  level: 78
+  zone: hollow_deep
+  requires:
+    quests: [ch6_04_stair]
+  offer:
+    lines:
+      - "이름을 바친 사람들은 가장자리에서 일해요. 고요의 가장자리. 소리가 늦게 오니까 서로 불러도 못 알아들어요. 그래서 거기 둬요."
+      - "다녀오면 니코한테 먼저 가 줘요. 마그다 씨보다 먼저요. 그 애는 기다리는 게 서툴러요."
+  progress:
+    lines:
+      - "손뼉을 쳐 봐요. 소리가 늦게 오면 거기예요."
+  complete:
+    lines:
+      - "셋을 찾았다니 잘됐소. 데려오는 건 다른 문제지만."
+      - "니코 얼굴 봤소. 말 안 해도 알겠더군. 그 애가 오늘은 줄을 안 탔소. 처음이오."
+      - "내 계획을 말하겠소. 끝까지 들으시오. 에델 씨 생각은 그다음에 들어도 늦지 않소."
+  stages:
+    - id: edge
+      journal: 바닥 동쪽 고요의 가장자리로 가서 이름 없는 사람들을 둘러싼 공허 촉수를 걷어 낸다.
+      objectives:
+        - type: reach
+          poi: edge_of_quiet
+          text: 고요의 가장자리 도착
+          marker: {poi: edge_of_quiet}
+        - type: kill
+          mob: hollow_tendril
+          count: 10
+          text: 공허 촉수 처치
+          marker: {poi: edge_of_quiet}
+    - id: niko
+      journal: 매달린 마을로 올라가 니코에게 키트를 봤다고 전한다.
+      objectives:
+        - type: talk
+          npc: niko
+          text: 니코에게 키트 소식 전하기
+          marker: {npc: niko}
+          scene:
+            lines:
+              - "봤어? 형 봤어? …대답 안 했지. 그럴 줄 알았어. 그래도 봤구나."
+              - "형은 늦어. 원래. 점심도 늦게 먹고 대답도 늦게 하고. 그러니까 지금도 그냥 늦는 거야. 가장자리라서 소리가 늦게 가는 거고."
+              - "…아니면 내 이름을 까먹은 거고. 형 이름이 아니라 내 이름을. 그게 더 싫어."
+  rewards:
+    xp_share: 0.3
+    gold: 640
+    gold_per_level: 15
+
+ch6_06_lead_box:
+  type: main
+  chapter: 6
+  order: 6
+  title: 납 상자
+  summary: 아무르는 이름을 먹고 자란다. 마그다는 이름을 봉해 굶기자고 하고, 에델은 불러 주는 길도 있다고 한다.
+  description:
+    - 마그다는 쪽지 묶음을 납 상자에 넣고 빛 먹는 가루로 틈을 메우면 아무르가 이름을 못 듣는다고 했다. 굶은 아무르는 약해진다. 대신 상자 안의 이름은 아무도 부를 수 없다.
+    - 에델은 쪽지를 본인 앞에서 소리 내 읽어 주면 이름이 돌아간다고 했다. 대신 불린 이름은 바닥까지 들린다.
+    - 쪽지 묶음은 아직 내 손에 있다.
+  giver: magda
+  level: 80
+  zone: hollow_deep
+  requires:
+    quests: [ch6_05_nameless]
+  offer:
+    lines:
+      - "아무르는 이름을 먹소. 쪽지가 종추로 내려간 날 밤엔 바닥이 들썩이지. 우리가 일곱 번 쟀소. 일곱 번 다 그랬소."
+      - "그러니 굶기면 되오. 쪽지를 납 상자에 넣고 빛 먹는 가루로 메우면 소리가 안 새오. 굶은 놈은 약해지고, 약한 놈은 잡을 수 있소. 내 탐사대도 종추에 줄을 걸 수 있고."
+      - "상자에 들어간 이름은 아무도 못 부르오. 그 셋 이름도. 그건 알고 하는 얘기요."
+  progress:
+    lines:
+      - "가루는 대사제나 촉수 군체 같은 덩치 큰 놈들이 지니고 다니오. 점액은 상자 이음매에 바를 거요. 돌을 삼키는 놈이라 납에도 잘 붙소."
+  complete:
+    lines:
+      - "상자는 다 됐소. 쓸지 말지는 당신 몫이오. 쪽지는 당신이 들고 있으니까. 나는 대장이지 주인이 아니오."
+    choices:
+      - label: 셋 다 이름을 불러 줄게.
+        tooltip: "<c:muted>들꽃 순례단 평판 · 종지기 기사단 평판</c:muted>"
+        reply:
+          - "…그러시오. 아무르가 배부른 채로 올라오겠군. 내 줄꾼들은 종추 근처에 안 보내겠소. 그건 이해하시오."
+          - "상자는 내가 갖고 있겠소. 납은 비싸오."
+        flags: {quest.ch6.names: 1}
+        reputation: {wildbloom: 50, bellwardens: 20}
+      - label: 상자에 봉하자.
+        tooltip: "<c:muted>유리 상회 평판 · 들꽃 순례단 평판 하락</c:muted>"
+        reply:
+          - "고맙소. 진심이오. …니코한테는 내가 말하겠소. 그건 대장 일이오."
+        flags: {quest.ch6.names: 2}
+        reputation: {glass_consortium: 60, wildbloom: -30}
+        rewards:
+          gold: 300
+          gold_per_level: 8
+          items:
+            - health_potion_deep:3
+            - mana_potion_deep:3
+      - label: 키트 이름만 부를게.
+        tooltip: "<c:muted>평판 변화 없음 · 하스와 몰리의 쪽지는 상자로</c:muted>"
+        reply:
+          - "하나만. 사람 마음이 그렇지. 둘은 봉하고 하나는 부르고. 장부로 치면 셈이 안 맞소. 그래도 받아들이겠소."
+          - "그렌 노인한테는 당신이 말하시오. 나는 못 하겠소."
+        flags: {quest.ch6.names: 3}
+        rewards:
+          xp_share: 0.1
+  stages:
+    - id: edel
+      journal: 내리막 신전의 에델에게 쪽지를 불러 주는 방법을 듣는다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델의 생각 듣기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "마그다 씨 계획 들었어요. 틀린 말은 아니에요. 굶으면 약해져요. 교단에서도 아무르한테 이름을 거르면 안 된다고 가르쳤어요."
+              - "다른 방법도 있어요. 쪽지를 본인 앞에서 소리 내 읽어 주면 이름이 돌아가요. 대신 아무르도 들어요. 이름이 불리는 소리는 바닥까지 가요."
+              - "저는 어느 쪽이 맞는지 몰라요. 제 이름은 이미 내려갔으니까요. 저한테 묻지 마요."
+    - id: box
+      journal: 납 상자 이음매에 바를 점액과 틈을 메울 빛 먹는 가루를 구한다. 가루는 정예 불협체가 지니거나 거래소에서 산다.
+      objectives:
+        - type: kill
+          mob: null_ooze
+          count: 8
+          text: 돌 삼키는 점액 처치
+        - type: collect
+          item: hollow_dust
+          count: 2
+          text: 빛 먹는 가루 모으기
+  rewards:
+    xp_share: 0.35
+    gold: 680
+    gold_per_level: 16
+    choice:
+      - {item: heavy_chest_deep, rarity: rare}
+      - {item: light_chest_deep, rarity: rare}
+      - {item: robe_chest_deep, rarity: rare}
+      - {item: ring_deep, rarity: rare}
+      - {item: amulet_deep, rarity: rare}
+
+ch6_07_amur:
+  type: main
+  chapter: 6
+  order: 7
+  title: 구덩이 주인 아무르
+  summary: 종추 둘레 바닥 밑에 아무르가 산다. 쓰러뜨리면 아무르가 먹은 이름들이 풀려난다.
+  description:
+    - 종추는 충돌구 한가운데 거꾸로 박힌 시원의 종의 추다. 추 둘레 바닥이 움직이면 그게 아무르의 등이라고 그렌은 말했다. 아무도 믿지 않았다.
+    - 에델은 아무르가 쓰러지면 먹힌 이름들이 한꺼번에 풀려난다고 했다. 그중에 대주교 세르반의 본명도 있다.
+  giver: magda
+  turn_in: edel
+  level: 83
+  zone: hollow_deep
+  requires:
+    quests: [ch6_06_lead_box]
+  offer:
+    lines:
+      - "종추로 가시오. 추 둘레 바닥이 움직이면 그게 아무르 등이오. 그렌 노인이 처음 봤소. 아무도 안 믿었지. 나도."
+      - "쓰러뜨리면 탐사대가 추에 줄을 걸겠소. 이백 년 묵은 청동이오. 상회가 값을 물어 오겠지. 그 얘기는 살아 돌아오면 하시오."
+  progress:
+    lines:
+      - "추는 높이가 서른넷이오. 길을 잃을 수가 없소. 잃는 사람이 있긴 하지만."
+  complete:
+    lines:
+      - "들었어요? 들었죠. 바닥에서 이름들이 한꺼번에 올라왔어요. 대부분은 모르는 이름이었어요. 아무도 대답하지 않았고요."
+      - "제 이름도 있었어요. 한나. 엄마가 부르던 대로 들렸어요. 끝을 길게 끌어서. 이제 제가 말할 수 있어요. 한나. …이상하네요. 에델이 더 익숙해요."
+      - "대주교님 이름도 들었어요. 베르트. 군종 사제 베르트. 세엘 씨한테 가져가요. 침묵 맹세는 이름에 거는 거예요. 그 이름으로 부르면 맹세가 풀려요."
+  stages:
+    - id: edel
+      journal: 내리막 신전의 에델에게 아무르가 쓰러지면 무슨 일이 생기는지 듣는다.
+      objectives:
+        - type: talk
+          npc: edel
+          text: 에델에게 쏟아짐 듣기
+          marker: {npc: edel}
+          scene:
+            lines:
+              - "아무르가 쓰러지면 먹힌 이름들이 한꺼번에 나와요. 교단에선 그걸 쏟아짐이라고 불러요. 생각만 해도 끔찍하다고 가르쳤죠."
+              - "그중엔 제 이름도 있어요. 그리고 대주교님 이름도요. 세르반이 되기 전 이름. 그 쪽지를 받아 적은 사람이 저예요. 삼 년 전에. 그날 손이 떨려서 글씨가 비뚤어졌어요."
+              - "그 이름이 나오면 들을 수 있을 거예요. 들으면 잊지 마요. 저도 안 잊어 볼게요."
+    # 갈림길: ch6_06 에서 쪽지를 어떻게 하기로 했는지에 따라 싸움 앞의 일이 다르다.
+    - id: called
+      when: {flags: {quest.ch6.names: 1}}
+      journal: 고요의 가장자리에서 세 사람 앞에서 쪽지를 읽는다. 이름이 불리자 바닥이 응답하고, 공허 촉수 군체가 이름을 쫓아 올라온다.
+      objectives:
+        - type: reach
+          poi: edge_of_quiet
+          text: 가장자리에서 쪽지 읽기
+          marker: {poi: edge_of_quiet}
+        - type: kill
+          mob: tendril_mass
+          text: 공허 촉수 군체 처치
+    - id: sealed
+      when: {flags: {quest.ch6.names: 2}}
+      journal: 납 상자를 종추 아래 바위틈에 묻는다. 쪽지를 잃은 심연 대사제들이 상자를 찾아 내려온다.
+      objectives:
+        - type: kill
+          mob: abyss_hierarch
+          count: 2
+          text: 상자 찾는 대사제 처치
+          marker: {location: [150, -1180]}
+    - id: kit
+      when: {flags: {quest.ch6.names: 3}}
+      journal: 키트의 쪽지만 꺼내 고요의 가장자리에서 읽는다. 하스와 몰리의 쪽지는 상자째 종추 아래 바위틈에 묻는다.
+      objectives:
+        - type: reach
+          poi: edge_of_quiet
+          text: 가장자리에서 키트 부르기
+          marker: {poi: edge_of_quiet}
+        - type: kill
+          mob: hollow_tendril
+          count: 8
+          text: 이름 쫓는 촉수 처치
+    - id: amur
+      journal: 종추 둘레에서 구덩이 주인 아무르를 쓰러뜨린다. 아무르는 지역 우두머리다.
+      objectives:
+        - type: reach
+          zone: the_clapper
+          text: 종추 도착
+          marker: {location: [150, -1180]}
+        - type: kill
+          mob: devourer_amur
+          text: 구덩이 주인 아무르 처치
+          marker: {location: [150, -1180]}
+  rewards:
+    xp_share: 0.45
+    gold: 900
+    gold_per_level: 20
+    flags: {quest.ch6.done: 1}
+    titles: [name_returner]
+    choice:
+      - {item: greatsword_deep, rarity: rare}
+      - {item: sword_shield_deep, rarity: rare}
+      - {item: bow_deep, rarity: rare}
+      - {item: daggers_deep, rarity: rare}
+      - {item: staff_deep, rarity: rare}
+      - {item: tome_deep, rarity: rare}
+      - {item: bellhammer_deep, rarity: rare}
+      - {item: bellstaff_deep, rarity: rare}
+      - {item: whip_deep, rarity: rare}
+      - {item: chain_sickle_deep, rarity: rare}
+      - {item: war_fan_deep, rarity: rare}
+      - {item: twin_fans_deep, rarity: rare}

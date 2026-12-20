@@ -1,0 +1,92 @@
+# RESONA - 메인 퀘스트 6~7장 의뢰인 NPC (quest 모듈 소유). 형식: docs/modules/npc.md §3.1
+# 매달린 마을의 탐사대장·길잡이, 기사단 선착장의 병참관·결투장 교관. 마을 구조물 앵커(chief, guide, quartermaster,
+# trainer)는 NPC 위치 키(허브 앵커만 받음)로 쓸 수 없어 신전 기준 오프셋으로 세운다. 구조물 앵커 배치는 npc 모듈 몫.
+# 대사는 voice 카드를 보고 쓴다 (docs/WRITING.md §4). 퀘스트 대사는 content/quests/06·07_*_main.yml 에 있다.
+
+# ---------------------------------------------------------------- 공허 심연: 매달린 마을 탐사대장
+magda:
+  name: 마그다
+  role: 심연 탐사대장
+  zone: hollow_deep
+  place: 매달린 마을 탐사대 천막
+  location: {waystone: deep_rim, offset: [-7, -6]}
+  skin: {model: slim, fallback: makena}
+  equipment:
+    main_hand: {model: npc/brass_compass}
+    head: {model: npc/work_goggles}
+  gestures: {swing: [180, 360]}
+  dialogue: magda
+  voice:
+    age: 50대
+    origin: 유리 상회와 계약한 측량 탐사대장, 사구와 설원을 거쳐 심연에 천막을 침
+    register: 건조한 하오체. 누구에게나 같은 말투, 칭찬은 숫자로만 함
+    tics: [나침반으로 지도를 톡톡 침, "말끝을 ~소로 끊음", 사람을 줄 번호로 기억함]
+    wants: 줄꾼 열둘을 전부 데리고 종추 측량을 끝내는 것
+    fears: 줄꾼 하나를 더 잃는 것
+    avoid: 감상, 맹세, 길게 위로하는 말
+
+# ---------------------------------------------------------------- 공허 심연: 매달린 마을 길잡이
+niko:
+  name: 니코
+  role: 심연 길잡이
+  zone: hollow_deep
+  place: 승강기 탑 옆 훈련대
+  location: {waystone: deep_rim, offset: [6, 7]}
+  skin: {model: wide, fallback: kai}
+  equipment:
+    main_hand: {model: npc/reins_coil}
+    head: {model: npc/miner_helmet}
+  gestures: {swing: [90, 200], nod: true}
+  dialogue: niko
+  voice:
+    age: 20대 초반
+    origin: 매달린 마을에서 나고 자란 줄꾼, 석 달 전 바닥으로 내려간 키트의 동생
+    register: 빠른 반말. 생각보다 말이 먼저 나옴
+    tics: [벽 선반을 높이 숫자로 부름, 말하면서 매듭을 묶었다 풂, "형이 그랬어"]
+    wants: 형 키트를 줄 끝에 다시 매다는 것
+    fears: 그렌이 셈을 멈추는 것
+    avoid: 높임말, 무서운 티
+
+# ---------------------------------------------------------------- 무너진 종탑: 기사단 선착장 병참관
+hagen:
+  name: 하겐
+  role: 종지기 병참관
+  icon: guard
+  zone: fallen_belfry
+  place: 기사단 선착장 병참 천막
+  location: {waystone: belfry_last_landing, offset: [-6, -5]}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {model: npc/clipboard}
+  gestures: {swing: [220, 420]}
+  dialogue: hagen
+  voice:
+    age: 70대
+    origin: 종지기 기사단 육십 년, 무릎을 다친 뒤 병참을 맡음
+    register: 느릿한 하게체. 젊은 사람은 다 '자네' 아니면 '그 애'
+    tics: [식량을 날수로 셈, 무릎을 주무름, 얘기가 옆길로 샜다가 돌아옴]
+    wants: 식량이 떨어지기 전에 젊은 기사들을 내려보내는 것
+    fears: 세엘이 끼니를 거르는 것
+    avoid: 급한 말, 반말
+
+# ---------------------------------------------------------------- 무너진 종탑: 기사단 선착장 결투장 교관
+kaya:
+  name: 카야
+  role: 결투장 교관
+  icon: guard
+  zone: fallen_belfry
+  place: 기사단 선착장 결투장
+  location: {waystone: belfry_last_landing, offset: [-3, 8]}
+  skin: {model: slim, fallback: alex}
+  equipment:
+    main_hand: {model: npc/sheathed_sword}
+  gestures: {swing: [60, 140], glance: false}
+  dialogue: kaya
+  voice:
+    age: 30대
+    origin: 종지기 기사, 세엘에게 서약을 받은 상륙대 막내였음
+    register: 짧은 명령조 반말. 누구한테나 반말
+    tics: ["다시.", 칼등으로 어깨를 두드림, 숫자는 세엘에게 미룸]
+    wants: 다리를 건너서 돌아오는 사람을 하나라도 더 만드는 것
+    fears: 자기가 된다고 한 사람이 안 돌아오는 것
+    avoid: 칭찬, 긴 설명
