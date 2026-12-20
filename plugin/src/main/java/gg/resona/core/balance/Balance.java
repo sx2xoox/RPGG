@@ -14,14 +14,26 @@ public final class Balance {
 
     // ---------------------------------------------------------------- experience
 
-    /** XP required to go from {@code level} to {@code level + 1}. */
+    /**
+     * XP required to go from {@code level} to {@code level + 1}: {@code 100·L^2.25 + 450·L}. Paced for ≈200 h from 1
+     * to 100 for a normal player (quests, bounties, events and hunting mixed) and ≈1.5 h to level 10; see
+     * {@link Pacing} and docs/BALANCE.md. At the cap there is no next level: share-based rewards (quests, bounties)
+     * keep the level-99 basis so they stay worth the same after 100 instead of collapsing to a resonance level.
+     */
     public static long xpToNext(int level) {
-        if (level >= MAX_LEVEL) return paragonXpToNext(0);
-        return (long) Math.floor(80 * Math.pow(level, 1.9) + 150 * level);
+        int l = Math.clamp(level, 1, MAX_LEVEL - 1);
+        return (long) Math.floor(100 * Math.pow(l, 2.25) + 450 * l);
     }
 
+    /**
+     * Resonance (post-100) level requirement: {@code 500,000 + 1,000·p^1.35}. Gently super-linear, so the hours to
+     * reach resonance p grow a little faster than p² and never stop: constellation boards 4/5/6 (resonance 300/500/800)
+     * land near 400 / 1,150 / 3,100 played hours after 100, and points keep coming (about one per 11 h) past 5,000 h.
+     * The old compound {@code 2.5M·1.012^p} put board 6 millions of hours away.
+     */
     public static long paragonXpToNext(int paragon) {
-        return (long) Math.floor(2_500_000 * Math.pow(1.012, paragon));
+        int p = Math.max(0, paragon);
+        return (long) Math.floor(500_000 + 1_000 * Math.pow(p, 1.35));
     }
 
     public static double rankXpMultiplier(MobRank rank) {
