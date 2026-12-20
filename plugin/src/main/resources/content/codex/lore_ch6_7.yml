@@ -271,3 +271,83 @@ lore_choice_toll_wind:
     - "나는 그냥 생각했어요. 사람이 치면 사람 소리가 나고, 바람이 치면 바람 소리가 나겠지. 이백 년 동안 사람 소리는 충분히 들었잖아요."
   unlocks:
     - {flag: quest.ch7.toll, eq: 3}
+
+# ── 6~7장 늘린 이야기 (ch6_02b·03b·04c, ch7_06b·07c) ──────────────────
+lore_ch6_kit_lamp:
+  type: lore
+  title: 일곱째 줄 끝
+  category: people
+  source: 심연 길잡이 니코
+  portrait: niko
+  order: 330
+  text:
+    - "형 등불 손잡이 매듭은 내가 묶었어. 열두 살 때. 형이 다시 묶으라고 했는데 안 했어. 형 거에 내 매듭이 하나쯤 있어도 되잖아."
+    - "그게 꺼진 등불 무덤에 있었어. 할아범 자리에. 할아범은 자기 자리를 아무한테도 안 줘. 덜 축축하대."
+    - "할아범한테 왜 그랬냐고 안 물었어. 물으면 셈하다 말고 대답할 거잖아. 그럼 셈을 처음부터 다시 해야 돼."
+  unlocks:
+    - {quest: ch6_02b_moth}
+lore_ch6_toma_notebook:
+  type: lore
+  title: 숫자만 적는 사람
+  category: factions
+  source: 유리 상회 측량꾼 토마의 수첩
+  portrait: magda
+  order: 331
+  text:
+    - "받는 자리. 하루 평균 넷. 많은 날 아홉. 적은 날 하나. 하나인 날은 비 옴."
+    - "종추 쪽 하강, 하루 한 번. 묶음 두께 손가락 둘. 본점 지시, 규모만 잴 것. 손대지 말 것. 이름 적지 말 것."
+    - "토마. 마지막 장에 이 한 단어만 있다. 그 위에 같은 펜으로 그은 줄이 하나. 줄은 반듯하다."
+  unlocks:
+    - {quest: ch6_03b_surveyor}
+lore_ch6_stub:
+  type: lore
+  title: 맡긴 사람 칸
+  category: factions
+  source: 교단 이탈자 에델
+  portrait: edel
+  order: 332
+  text:
+    - "꽁지에는 칸이 둘이에요. 받은 사람, 맡긴 사람. 이름을 바치는 사람은 혼자 오지 않아요. 데려온 사람이 있어요. 엄마는 저를 데려오지 않았어요. 저는 친구가 데려왔어요."
+    - "맡긴 사람 칸에 이름 대신 손을 찍는 분이 한 분 있어요. 크고, 마른 손이에요. 둘째 손가락이 짧아요."
+    - "그 손이 찍힌 꽁지는 몇 장 안 돼요. 그분이 직접 데려오는 사람은 드물어요. 대주교님이 그중 하나였어요."
+  unlocks:
+    - {quest: ch6_04c_crooked_hand}
+lore_ch7_short_finger:
+  type: lore
+  title: 손가락 한 마디
+  category: rumors
+  source: 종지기 병참관 하겐
+  portrait: hagen
+  order: 333
+  text:
+    - "종 파편은 깨진 자리가 칼날일세. 기사단 신병이 파편 나르다 손가락 베는 건 첫 주 행사야. 장갑 두 겹 끼고도 베네."
+    - "맨손으로 마지막 조각을 쥐었다면 뭔가는 내줬겠지. 할머니는 그 얘기는 안 하셨네. 우는 얼굴 얘기만 하셨지."
+    - "세엘한테는 기록으로 말했네. '적막왕 왼손 둘째 손가락 끝 한 마디 없음. 출처 교단 장부.' 그 애가 그 줄을 세 번 읽더군. 소리 내서."
+  unlocks:
+    - {quest: ch7_06b_palm}
+
+# ── 7장 선택: 거룻배 (quest.ch7.barge) ──────────────────────
+lore_choice_barge_timber:
+  type: lore
+  title: 바람에 기운 나무
+  category: people
+  source: 종지기 병참관 하겐
+  portrait: hagen
+  order: 334
+  text:
+    - "자네가 베어 온 나무로 뼈대를 댔네. 결이 바람 부는 쪽으로 누워 있더군. 이백 년을 한쪽으로만 맞았으니 그럴 수밖에."
+    - "배가 뜨니까 뼈대가 바람을 거슬러서 삐걱거리더군. 애들이 무섭다고 했네. 나는 그게 나무가 처음으로 반대쪽을 보는 소리라고 했지. 애들이 더 무서워했네."
+  unlocks:
+    - {flag: quest.ch7.barge, eq: 1}
+lore_choice_barge_perches:
+  type: lore
+  title: 덜컹거리는 배
+  category: people
+  source: 결투장 교관 카야
+  portrait: kaya
+  order: 335
+  text:
+    - "구멍 하나는 천으로 막고 떴어. 덜컹거렸지. 애들 셋이 난간에 매달려 토했어. 내가 가르친 애들이야. 칼 들고는 안 토하는 애들이."
+    - "내려가서 투덜대라고 하겐이 그랬대. 투덜대면 산 거라고. 걔들 지금쯤 엄청 투덜대고 있을 거야. 듣고 싶네."
+  unlocks:
+    - {flag: quest.ch7.barge, eq: 2}
