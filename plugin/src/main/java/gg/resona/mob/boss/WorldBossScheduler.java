@@ -82,7 +82,7 @@ public final class WorldBossScheduler {
             }
             if (s.spawning) continue;
             if (s.next == null || s.next.isBefore(now.minusMinutes(5))) {
-                s.next = WorldBossMath.next(now, e.times(), e.interval(), s.last);
+                s.next = WorldBossMath.next(now, e.times(), e.days(), e.interval(), s.last);
                 s.announced.clear();
                 if (s.next == null) continue;
             }

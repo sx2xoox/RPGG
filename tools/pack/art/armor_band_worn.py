@@ -1190,4 +1190,6 @@ def assets(W):
     for b in BANDS:
         out += [heavy(W, b), heavy_cantor(W, b), light(W, b), robe(W, b)]
     out += [set_bellwarden(W), set_ashen_choir(W), set_windrunner(W), set_prism_sage(W)]
+    import gear_unique_armor     # the endgame class sets (mire_boatman, tightrope_troupe)
+    out += gear_unique_armor.assets(W)
     return out

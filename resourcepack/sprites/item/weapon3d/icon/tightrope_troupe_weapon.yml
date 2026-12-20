@@ -1,0 +1,29 @@
+# Tightrope Fan: bamboo-ribbed mulberry paper fan painted with a rope walker, lacquer guards, set-teal tassel - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  G: set.3
+  P: parch.4
+  T: set.2
+  b: dye_ochre.2
+  d: ink.3
+  h: ink.2
+  k: ink.2
+  r: hp.1
+  w: wood.1
+pixels: |
+  .ooooo..........
+  okPPPPoo........
+  okPPPPPPoo......
+  okPPPrPPPPo.....
+  okPPrrrPPPPo....
+  okPPPhPPPPPwo...
+  okPPPhdddddwPo..
+  okPPdddPPPPwPPo.
+  okdwPPPPPPPPPPPo
+  okPwPPPPPPPPPPPo
+  okbbbPPPPPPPPPPo
+  okbGbbbbbbbbbbbo
+  okbbbkkkkkkkkkko
+  oTToooooooooooo.
+  oTo.............
+  oo..............

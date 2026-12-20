@@ -1,0 +1,203 @@
+# Rift guardians (tools/pack/art/mob_remake_riftboss.py, docs/modules/mob_remake.md §8): one standalone rig per
+# guardian, head and props baked into every frame; cast = channel pose.
+items:
+  mob_body/rift_millstone_rm:            # millstone keeper: dressed millstone chest, grain hopper head, stone arms on a yoke, horse-mill sweep pole out of the back
+    type: model
+    model: mob_body/rift_millstone_rm
+    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_rm_a:            # millstone keeper: dressed millstone chest, grain hopper head, stone arms on a yoke, horse-mill sweep pole out of the back
+    type: model
+    model: mob_body/rift_millstone_rm_a
+    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_rm_b:            # millstone keeper: dressed millstone chest, grain hopper head, stone arms on a yoke, horse-mill sweep pole out of the back
+    type: model
+    model: mob_body/rift_millstone_rm_b
+    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_rm_atk:            # millstone keeper: dressed millstone chest, grain hopper head, stone arms on a yoke, horse-mill sweep pole out of the back
+    type: model
+    model: mob_body/rift_millstone_rm_atk
+    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_rm_cast:            # millstone keeper: dressed millstone chest, grain hopper head, stone arms on a yoke, horse-mill sweep pole out of the back
+    type: model
+    model: mob_body/rift_millstone_rm_cast
+    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_rm:            # chain winch: rusted capstan drum on three girder legs, chain wound round it, crane jib with a lantern eye
+    type: model
+    model: mob_body/rift_winch_rm
+    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_rm_a:            # chain winch: rusted capstan drum on three girder legs, chain wound round it, crane jib with a lantern eye
+    type: model
+    model: mob_body/rift_winch_rm_a
+    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_rm_b:            # chain winch: rusted capstan drum on three girder legs, chain wound round it, crane jib with a lantern eye
+    type: model
+    model: mob_body/rift_winch_rm_b
+    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_rm_atk:            # chain winch: rusted capstan drum on three girder legs, chain wound round it, crane jib with a lantern eye
+    type: model
+    model: mob_body/rift_winch_rm_atk
+    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_rm_cast:            # chain winch: rusted capstan drum on three girder legs, chain wound round it, crane jib with a lantern eye
+    type: model
+    model: mob_body/rift_winch_rm_cast
+    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_rm:            # glass tailor: dress form torso on long legs, pincushion head with pins and a glass monocle, shears for a hand, tape measure
+    type: model
+    model: mob_body/rift_mirror_tailor_rm
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_rm_a:            # glass tailor: dress form torso on long legs, pincushion head with pins and a glass monocle, shears for a hand, tape measure
+    type: model
+    model: mob_body/rift_mirror_tailor_rm_a
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_rm_b:            # glass tailor: dress form torso on long legs, pincushion head with pins and a glass monocle, shears for a hand, tape measure
+    type: model
+    model: mob_body/rift_mirror_tailor_rm_b
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_rm_atk:            # glass tailor: dress form torso on long legs, pincushion head with pins and a glass monocle, shears for a hand, tape measure
+    type: model
+    model: mob_body/rift_mirror_tailor_rm_atk
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_rm_cast:            # glass tailor: dress form torso on long legs, pincushion head with pins and a glass monocle, shears for a hand, tape measure
+    type: model
+    model: mob_body/rift_mirror_tailor_rm_cast
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_rm:            # crypt warden: frost-bitten old soldier, kettle helm, icicle beard, coffin lid shield, grave spade
+    type: model
+    model: mob_body/rift_crypt_warden_rm
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_rm_a:            # crypt warden: frost-bitten old soldier, kettle helm, icicle beard, coffin lid shield, grave spade
+    type: model
+    model: mob_body/rift_crypt_warden_rm_a
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_rm_b:            # crypt warden: frost-bitten old soldier, kettle helm, icicle beard, coffin lid shield, grave spade
+    type: model
+    model: mob_body/rift_crypt_warden_rm_b
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_rm_atk:            # crypt warden: frost-bitten old soldier, kettle helm, icicle beard, coffin lid shield, grave spade
+    type: model
+    model: mob_body/rift_crypt_warden_rm_atk
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_rm_cast:            # crypt warden: frost-bitten old soldier, kettle helm, icicle beard, coffin lid shield, grave spade
+    type: model
+    model: mob_body/rift_crypt_warden_rm_cast
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_rm:            # sluice root: wooden sluice gate walking on the roots grown through it, gate wheel face, leeches, murk spilling out
+    type: model
+    model: mob_body/rift_sluice_root_rm
+    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_rm_a:            # sluice root: wooden sluice gate walking on the roots grown through it, gate wheel face, leeches, murk spilling out
+    type: model
+    model: mob_body/rift_sluice_root_rm_a
+    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_rm_b:            # sluice root: wooden sluice gate walking on the roots grown through it, gate wheel face, leeches, murk spilling out
+    type: model
+    model: mob_body/rift_sluice_root_rm_b
+    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_rm_atk:            # sluice root: wooden sluice gate walking on the roots grown through it, gate wheel face, leeches, murk spilling out
+    type: model
+    model: mob_body/rift_sluice_root_rm_atk
+    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_rm_cast:            # sluice root: wooden sluice gate walking on the roots grown through it, gate wheel face, leeches, murk spilling out
+    type: model
+    model: mob_body/rift_sluice_root_rm_cast
+    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_rm:            # choir conductor: tall robed choirmaster, white ruff, singing mask, violet halo of nothing, baton, loose hymn sheets
+    type: model
+    model: mob_body/rift_choir_conductor_rm
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_rm_a:            # choir conductor: tall robed choirmaster, white ruff, singing mask, violet halo of nothing, baton, loose hymn sheets
+    type: model
+    model: mob_body/rift_choir_conductor_rm_a
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_rm_b:            # choir conductor: tall robed choirmaster, white ruff, singing mask, violet halo of nothing, baton, loose hymn sheets
+    type: model
+    model: mob_body/rift_choir_conductor_rm_b
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_rm_atk:            # choir conductor: tall robed choirmaster, white ruff, singing mask, violet halo of nothing, baton, loose hymn sheets
+    type: model
+    model: mob_body/rift_choir_conductor_rm_atk
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_rm_cast:            # choir conductor: tall robed choirmaster, white ruff, singing mask, violet halo of nothing, baton, loose hymn sheets
+    type: model
+    model: mob_body/rift_choir_conductor_rm_cast
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_rm:            # tongueless bell: great cracked bell on four iron bracket legs off its yoke, no clapper, a frayed rope stub in the dark mouth
+    type: model
+    model: mob_body/rift_tongueless_bell_rm
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_rm_a:            # tongueless bell: great cracked bell on four iron bracket legs off its yoke, no clapper, a frayed rope stub in the dark mouth
+    type: model
+    model: mob_body/rift_tongueless_bell_rm_a
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_rm_b:            # tongueless bell: great cracked bell on four iron bracket legs off its yoke, no clapper, a frayed rope stub in the dark mouth
+    type: model
+    model: mob_body/rift_tongueless_bell_rm_b
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_rm_atk:            # tongueless bell: great cracked bell on four iron bracket legs off its yoke, no clapper, a frayed rope stub in the dark mouth
+    type: model
+    model: mob_body/rift_tongueless_bell_rm_atk
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_rm_cast:            # tongueless bell: great cracked bell on four iron bracket legs off its yoke, no clapper, a frayed rope stub in the dark mouth
+    type: model
+    model: mob_body/rift_tongueless_bell_rm_cast
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_rm:            # veil fold: theatre curtain hanging from a rod in the air, a face and two hands pressing through the cloth from behind
+    type: model
+    model: mob_body/rift_veil_fold_rm
+    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_rm_a:            # veil fold: theatre curtain hanging from a rod in the air, a face and two hands pressing through the cloth from behind
+    type: model
+    model: mob_body/rift_veil_fold_rm_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_rm_b:            # veil fold: theatre curtain hanging from a rod in the air, a face and two hands pressing through the cloth from behind
+    type: model
+    model: mob_body/rift_veil_fold_rm_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_rm_atk:            # veil fold: theatre curtain hanging from a rod in the air, a face and two hands pressing through the cloth from behind
+    type: model
+    model: mob_body/rift_veil_fold_rm_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_rm_cast:            # veil fold: theatre curtain hanging from a rod in the air, a face and two hands pressing through the cloth from behind
+    type: model
+    model: mob_body/rift_veil_fold_rm_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

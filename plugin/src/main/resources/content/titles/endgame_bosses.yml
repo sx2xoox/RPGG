@@ -1,0 +1,33 @@
+# RESONA 칭호 — 엔딩 뒤 월드 보스와 균열 수호자. 형식: docs/modules/progression.md (Titles)
+# 얻는 곳: content/achievements/12_endgame_bosses.yml
+
+t_last_shift:
+  name: "<c:legendary>마지막 교대조"
+  description: 「교대 끝」 금장
+  source: achievement
+  order: 780
+t_whale_guide:
+  name: "<c:legendary>큰등 길잡이"
+  description: 「움직이는 사구」 금장
+  source: achievement
+  order: 781
+t_unpaid_fare:
+  name: "<c:legendary>뱃삯 떼먹은 자"
+  description: 「뱃삯은 안 냈다」 금장
+  source: achievement
+  order: 782
+t_stone_counter:
+  name: "<c:legendary>돌 세는 사람"
+  description: 「바닥에 닿은 돌」 금장
+  source: achievement
+  order: 783
+t_after_the_bell:
+  name: "<c:legendary>종 다음 날"
+  description: 「종 다음 날」 달성
+  source: achievement
+  order: 784
+t_last_room:
+  name: "<c:epic>마지막 방 단골"
+  description: 「수호자 명부」 은장
+  source: achievement
+  order: 785

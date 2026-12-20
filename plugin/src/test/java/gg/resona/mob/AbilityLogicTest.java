@@ -6,6 +6,7 @@ import gg.resona.core.content.ContentIssues;
 import gg.resona.mob.content.MobAffixParser;
 import gg.resona.mob.content.MobParser;
 import gg.resona.mob.logic.AbilityConditions;
+import gg.resona.mob.logic.AbilityShapes;
 import gg.resona.mob.logic.AffixRoller;
 import gg.resona.mob.logic.CooldownTracker;
 import gg.resona.mob.model.AbilityDef;
@@ -206,5 +207,65 @@ class AbilityLogicTest {
         }
         for (String k : y.getKeys(false)) new MobAffixParser().parse(k, y.getConfigurationSection(k), ctx);
         assertEquals(3, issues.errorCount(), () -> issues.all().toString());
+    }
+
+    // ------------------------------------------------------------------ boss shapes (ring, spokes, multi-zone, share)
+
+    @Test
+    void ringPulseSparesTheInside() {
+        assertTrue(AbilityShapes.inRing(0, 0, 5), "no inner ring: the centre is hit");
+        assertFalse(AbilityShapes.inRing(4 * 4, 5, 12), "inside the safe ring");
+        assertTrue(AbilityShapes.inRing(6 * 6, 5, 12), "on the ring");
+        assertFalse(AbilityShapes.inRing(13 * 13, 5, 12), "outside the radius");
+    }
+
+    @Test
+    void beamSpokesAreEvenAndStartAtTheAim() {
+        List<double[]> four = AbilityShapes.spokes(3, 0, 4);
+        assertEquals(4, four.size());
+        assertEquals(1, four.get(0)[0], 1e-9);
+        assertEquals(0, four.get(0)[1], 1e-9);
+        assertEquals(0, four.get(1)[0], 1e-9);
+        assertEquals(1, four.get(1)[1], 1e-9);
+        assertEquals(-1, four.get(2)[0], 1e-9);
+        List<double[]> fallback = AbilityShapes.spokes(0, 0, 1);
+        assertEquals(1, fallback.get(0)[1], 1e-9, "zero aim falls back to +z");
+        assertEquals(1.5, AbilityShapes.sweepPerTick(30), 1e-9);
+    }
+
+    @Test
+    void zoneTargetsPutThePrimaryFirstAndCap() {
+        assertEquals(List.of(2, 0, 1), AbilityShapes.zoneTargets(4, 2, 3));
+        assertEquals(List.of(0, 1), AbilityShapes.zoneTargets(2, -1, 6));
+        assertEquals(List.of(0), AbilityShapes.zoneTargets(5, 0, 1));
+        assertEquals(List.of(), AbilityShapes.zoneTargets(0, -1, 3));
+    }
+
+    @Test
+    void sharedHitsSplitEvenly() {
+        assertEquals(1.0, AbilityShapes.shareFactor(0), 1e-9);
+        assertEquals(1.0, AbilityShapes.shareFactor(1), 1e-9);
+        assertEquals(0.25, AbilityShapes.shareFactor(4), 1e-9);
+    }
+
+    @Test
+    void bossShapeKeysParseAndAreChecked() {
+        AbilityDef ring = ability("{type: aoe_pulse, radius: 12, inner: 5}");
+        assertEquals(5, ring.inner());
+        AbilityDef spokes = ability("{type: beam, count: 4, sweep: 30, duration: 4}");
+        assertEquals(4, spokes.beams());
+        assertTrue(spokes.radialBeam());
+        assertEquals(30, spokes.sweep());
+        assertFalse(ability("{type: beam}").radialBeam());
+        assertEquals(3, ability("{type: ground_zone, count: 3}").zoneTargets());
+        assertTrue(ability("{type: leap_slam, share: true}").share());
+        String[] bad = {"{type: charge, inner: 2}", "{type: aoe_pulse, radius: 5, inner: 4.5}", "{type: beam, sweep: 20}",
+                "{type: aoe_pulse, sweep: 20}", "{type: beam, share: true}", "{type: aoe_pulse, radius: 8, inner: 3, share: true}",
+                "{type: beam, count: 13}"};
+        for (String b : bad) {
+            ContentIssues issues = new ContentIssues();
+            mob("t:\n  name: 시험\n  entity: zombie\n  level: 10\n  abilities:\n    - " + b + "\n", issues);
+            assertTrue(issues.errorCount() >= 1, b);
+        }
     }
 }

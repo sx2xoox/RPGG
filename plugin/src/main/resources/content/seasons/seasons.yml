@@ -25,7 +25,7 @@ s1_first_frost:
     - {id: enhance, text: "강화 <goal>회 시도", activity: enhance, goal: 10, points: 500}
     - {id: salvage, text: "장비 <goal>개 분해", activity: salvage, goal: 30, points: 400}
     - {id: earn, text: "골드 <goal> 벌기", activity: currency_earn, key: gold, sum: true, where: {reason: ["!*:refund", "!mail"]}, goal: 50000, points: 500}
-    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: herald, text: "월드 보스 토벌 참여", activity: world_boss, goal: 1, points: 700}
     - {id: neighbors, text: "서로 다른 주민 <goal>명과 대화", activity: talk, distinct: true, goal: 8, points: 400}
     - {id: cultists, text: "침묵교단 신도 <goal>명 처치", activity: kill, where: {mob_category: cultist}, goal: 60, points: 600}
     - {id: frost_beasts, text: "침묵의 설원 몬스터 <goal>마리 처치", activity: kill, where: {zone: hushed_tundra}, goal: 120, points: 600}
@@ -119,7 +119,7 @@ s2_thaw:
     - {id: treasure, text: "보물 <goal>개 파내기", activity: interact, key: "treasure:*", goal: 3, points: 500}
     - {id: sights, text: "서로 다른 명소 <goal>곳 방문", activity: reach, key: "poi:*", distinct: true, goal: 4, points: 400}
     - {id: neighbors, text: "서로 다른 주민 <goal>명과 대화", activity: talk, distinct: true, goal: 8, points: 400}
-    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: herald, text: "월드 보스 토벌 참여", activity: world_boss, goal: 1, points: 700}
   seasonal:
     - {id: s_hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 5000, points: 3000}
     - {id: s_mire, text: "잿빛 늪 몬스터 <goal>마리 처치", activity: kill, where: {zone: ashen_mire}, goal: 1500, points: 2500}
@@ -213,7 +213,7 @@ s3_dry_wind:
     - {id: gems, text: "보석 합성 <goal>회", activity: gem_combine, goal: 5, points: 500}
     - {id: treasure, text: "보물 <goal>개 파내기", activity: interact, key: "treasure:*", goal: 3, points: 500}
     - {id: earn, text: "골드 <goal> 벌기", activity: currency_earn, key: gold, sum: true, where: {reason: ["!*:refund", "!mail"]}, goal: 60000, points: 500}
-    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: herald, text: "월드 보스 토벌 참여", activity: world_boss, goal: 1, points: 700}
     - {id: velkar, text: "벨카르 다시 쓰러뜨리기", activity: kill, key: velkar, goal: 1, points: 700}
   seasonal:
     - {id: s_hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 5000, points: 3000}
@@ -309,7 +309,7 @@ s4_windup:
     - {id: skill_up, text: "생활 기술 레벨 <goal>회 상승", activity: profession_level, goal: 2, points: 500}
     - {id: shop, text: "상점에서 <goal>회 사기", activity: shop_buy, goal: 10, points: 400}
     - {id: neighbors, text: "서로 다른 주민 <goal>명과 대화", activity: talk, distinct: true, goal: 8, points: 400}
-    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: herald, text: "월드 보스 토벌 참여", activity: world_boss, goal: 1, points: 700}
   seasonal:
     - {id: s_hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 5000, points: 3000}
     - {id: s_constructs, text: "태엽 장치 <goal>기 처치", activity: kill, where: {mob_category: construct}, goal: 800, points: 2500}
@@ -403,13 +403,13 @@ s5_casting:
     - {id: jewel, text: "보석세공 <goal>회", activity: craft, where: {profession: jewelcrafting}, goal: 10, points: 500}
     - {id: fishing, text: "물고기 <goal>마리 낚기", activity: gather, where: {profession: fishing, catch: fish}, goal: 40, points: 500}
     - {id: spend, text: "골드 <goal> 쓰기", activity: currency_spend, key: gold, sum: true, goal: 60000, points: 400}
-    - {id: herald, text: "적막의 전령 토벌 참여", activity: world_boss, goal: 1, points: 700}
+    - {id: herald, text: "월드 보스 토벌 참여", activity: world_boss, goal: 1, points: 700}
     - {id: velkar, text: "벨카르 다시 쓰러뜨리기", activity: kill, key: velkar, goal: 1, points: 700}
   seasonal:
     - {id: s_hunt, text: "몬스터 <goal>마리 처치", activity: kill, goal: 5000, points: 3000}
     - {id: s_deep_rifts, text: "25단계 이상 균열 <goal>회 정리", activity: dungeon_clear, where: {tier: ">=25"}, goal: 20, points: 3000}
     - {id: s_every_boss, text: "서로 다른 지역 우두머리 <goal>종 처치", activity: kill, where: {rank: boss}, distinct: true, goal: 7, points: 3000}
-    - {id: s_world_boss, text: "적막의 전령 토벌 <goal>회 참여", activity: world_boss, goal: 10, points: 2000}
+    - {id: s_world_boss, text: "월드 보스 토벌 <goal>회 참여", activity: world_boss, goal: 10, points: 2000}
     - {id: s_ore, text: "광석 <goal>회 채굴", activity: gather, where: {profession: mining}, goal: 600, points: 2000}
     - {id: s_spend, text: "골드 <goal> 쓰기", activity: currency_spend, key: gold, sum: true, goal: 800000, points: 1500}
   rewards:

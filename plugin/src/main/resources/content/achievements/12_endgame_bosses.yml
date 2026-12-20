@@ -1,0 +1,61 @@
+# RESONA 업적: 엔딩 뒤 월드 보스와 균열 수호자. 형식: docs/modules/progression.md (Achievements)
+# 월드 보스 키는 mob id 다(KillRewards 가 토벌 참여자마다 world_boss 활동을 보낸다).
+# 균열 수호자는 content/mobs/12_rift_guardians.yml, 모두 rift_ 로 시작한다.
+
+combat_sawmill_ox:
+  name: 교대 끝
+  description: 제재소 황소 토벌 <goal>회 참여
+  category: combat
+  order: 41
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: world_boss, key: sawmill_ox}
+  tiers: [1, 10, 50]
+  title: t_last_shift
+combat_dune_whale:
+  name: 움직이는 사구
+  description: 모래고래 큰등 토벌 <goal>회 참여
+  category: combat
+  order: 42
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: world_boss, key: dune_whale}
+  tiers: [1, 10, 50]
+  title: t_whale_guide
+combat_ferry_crane:
+  name: 뱃삯은 안 냈다
+  description: 나루 두루미 토벌 <goal>회 참여
+  category: combat
+  order: 43
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: world_boss, key: ferry_crane}
+  tiers: [1, 10, 50]
+  title: t_unpaid_fare
+combat_pit_catcher:
+  name: 바닥에 닿은 돌
+  description: 받는 놈 토벌 <goal>회 참여
+  category: combat
+  order: 44
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: world_boss, key: pit_catcher}
+  tiers: [1, 10, 50]
+  title: t_stone_counter
+combat_all_world_bosses:
+  name: 종 다음 날
+  description: 서로 다른 월드 보스 <goal>종 토벌 참여
+  category: combat
+  order: 45
+  icon: gui/achievement/world_boss
+  criterion: {type: distinct, activity: world_boss}
+  tiers: [5]
+  medal: gold
+  title: t_after_the_bell
+  broadcast: true
+
+rift_guardian_roll:
+  name: 수호자 명부
+  description: 서로 다른 균열 수호자 <goal>종 처치
+  category: rifts
+  order: 20
+  icon: gui/achievement/boss
+  criterion: {type: distinct, activity: kill, key: "rift_*"}
+  tiers: [4, 8]
+  title: t_last_room

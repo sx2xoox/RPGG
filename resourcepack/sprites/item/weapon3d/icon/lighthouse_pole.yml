@@ -1,0 +1,30 @@
+# Lamp Cape Pole: driftwood pole with tarred rope, glowing brass lantern on top, ship's bell, cork float - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  B: bronze.2
+  F: gold.2
+  G: gold.3
+  P: parch.2
+  Y: lightning.2
+  b: gold.3
+  d: ash.3
+  p: parch.3
+  t: ink.2
+  y: legendary.2
+pixels: |
+  .........ooo....
+  ........oGGGo...
+  ........oFYFo...
+  .......oGFyFbo..
+  .......oGGGGobo.
+  ......oddoooBBbo
+  .....oddo..oBBBo
+  ....otto..oBBBBo
+  ...oddo...obbbbo
+  ..oddo.....opoo.
+  .otto......oPo..
+  oddo........o...
+  odo.............
+  oo..............
+  o...............
+  ................

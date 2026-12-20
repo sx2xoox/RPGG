@@ -3,6 +3,7 @@ package gg.resona.mob.ability;
 import gg.resona.combat.Element;
 import gg.resona.core.util.Keys;
 import gg.resona.mob.logic.AbilityConditions;
+import gg.resona.mob.logic.AbilityShapes;
 import gg.resona.mob.logic.Geometry;
 import gg.resona.mob.logic.LeapArc;
 import gg.resona.mob.model.AbilityDef;
@@ -66,6 +67,9 @@ public final class AbilityRunner {
         final Set<UUID> hit = new HashSet<>();
         Location origin;
         double travelled;
+        /** Extra ground-zone targets and their points (zones dropped on several players), primary first. */
+        final List<Player> targets = new ArrayList<>(2);
+        final List<Location> points = new ArrayList<>(2);
 
         Cast(AbilityDef a, int index, long start) {
             this.a = a;
@@ -252,6 +256,7 @@ public final class AbilityRunner {
             c.point = m.entity.getLocation();
             c.dir = m.entity.getLocation().getDirection().setY(0);
         }
+        if (a.zoneTargets() > 1) pickZoneTargets(m, c);
         m.cast = c;
         if (!a.mobile()) root(m);
         cue(m, a, true);
@@ -280,6 +285,12 @@ public final class AbilityRunner {
 
     /** Ground and lane targets follow the target for the first part of the cast, then lock. */
     private static void track(ActiveMob m, Cast c, double progress) {
+        if (!c.targets.isEmpty() && progress <= 0.5) {
+            for (int i = 0; i < c.targets.size(); i++) {
+                Player t = c.targets.get(i);
+                if (t.isValid() && t.getWorld() == m.entity.getWorld()) c.points.set(i, t.getLocation());
+            }
+        }
         if (c.target == null || !c.target.isValid() || c.target.getWorld() != m.entity.getWorld()) return;
         double lockAt = switch (c.a.type()) {
             case CHARGE -> 0.6;
@@ -299,9 +310,25 @@ public final class AbilityRunner {
         switch (a.type()) {
             case CHARGE -> Telegraphs.lane(at, c.dir.getX(), 0, c.dir.getZ(), clip(at, c.dir, a.length()), a.width(), p, a.element());
             case LEAP_SLAM -> Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
-            case AOE_PULSE -> Telegraphs.circle(at, a.radius(), p, a.element());
-            case GROUND_ZONE -> Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
+            case AOE_PULSE -> {
+                Telegraphs.circle(at, a.radius(), p, a.element());
+                if (a.inner() > 0) Telegraphs.safeRing(at, a.inner());
+            }
+            case GROUND_ZONE -> {
+                if (c.points.isEmpty()) Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
+                for (Location pt : c.points) Telegraphs.circle(ground(pt), a.radius(), p, a.element());
+            }
             case BEAM -> {
+                if (a.radialBeam()) {
+                    Location base = radialOrigin(m);
+                    for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), a.beams())) {
+                        Vector v = new Vector(d[0], 0, d[1]);
+                        Telegraphs.lane(base.clone().subtract(0, 0.85, 0), d[0], 0, d[1], clip(base, v, a.length()),
+                                Math.max(0.3, a.width()), p, a.element());
+                    }
+                    if (a.sweep() != 0) Telegraphs.sweepArrow(base, c.dir.getX(), c.dir.getZ(), a.sweep(), a.length() * 0.6, a.element());
+                    return;
+                }
                 Location eye = m.entity.getEyeLocation();
                 Vector dir = beamDir(m, c);
                 Telegraphs.lane(eye.clone().subtract(0, 0.4, 0), dir.getX(), dir.getY(), dir.getZ(),
@@ -348,15 +375,22 @@ public final class AbilityRunner {
             case PROJECTILE_VOLLEY -> volley(m, c);
             case AOE_PULSE -> {
                 Strike s = Strike.of(m, a, true);
-                for (Player p : playersInRadius(at, a.radius(), 3)) s.apply(rt, p, at);
-                Telegraphs.burst(at, a.radius(), a.element());
+                List<Player> hit = new ArrayList<>();
+                for (Player p : playersInRadius(at, a.radius(), 3)) {
+                    double dsq = Geometry.distSqXZ(p.getX(), p.getZ(), at.getX(), at.getZ());
+                    if (AbilityShapes.inRing(dsq, a.inner(), a.radius() + 0.4)) hit.add(p);
+                }
+                if (a.share()) s = s.scaled(AbilityShapes.shareFactor(hit.size()));
+                for (Player p : hit) s.apply(rt, p, at);
+                if (a.inner() > 0) Telegraphs.ringBurst(at, a.inner(), a.radius(), a.element());
+                else Telegraphs.burst(at, a.radius(), a.element());
             }
             case SUMMON -> summon(m, a, c.target, false);
             case HEAL_ALLIES -> heal(m, a);
             case ENRAGE -> enrage(m, a, now);
             case TELEPORT_BEHIND -> teleportBehind(m, c);
             case BEAM -> {
-                c.dir = beamDir(m, c);
+                c.dir = a.radialBeam() ? horizontal(c.dir.clone()) : beamDir(m, c);
                 if (a.duration() <= 0) {
                     beamPulse(m, c, true);
                 } else {
@@ -367,10 +401,13 @@ public final class AbilityRunner {
                 }
             }
             case GROUND_ZONE -> {
-                Location center = ground(c.point);
-                engine.hazards.place(Strike.of(m, a, true), center,
-                        new Hazards.Spec(a.radius(), 2.5, a.duration(), a.interval(), zoneFlavor(a.element())), now);
-                Telegraphs.burst(center, a.radius() * 0.6, a.element());
+                List<Location> centers = c.points.isEmpty() ? List.of(c.point) : c.points;
+                for (Location pt : centers) {
+                    Location center = ground(pt);
+                    engine.hazards.place(Strike.of(m, a, true), center,
+                            new Hazards.Spec(a.radius(), 2.5, a.duration(), a.interval(), zoneFlavor(a.element())), now);
+                    Telegraphs.burst(center, a.radius() * 0.6, a.element());
+                }
             }
             case SHIELD_PHASE -> shieldPhase(m, a, c.target, now);
         }
@@ -408,7 +445,9 @@ public final class AbilityRunner {
                 if ((now >= c.nextPulse && e.isOnGround()) || now >= c.activeEnd) {
                     Location at = e.getLocation();
                     Strike s = Strike.of(m, a, true);
-                    for (Player p : playersInRadius(at, a.radius(), 3)) s.apply(rt, p, at);
+                    List<Player> hit = playersInRadius(at, a.radius(), 3);
+                    if (a.share()) s = s.scaled(AbilityShapes.shareFactor(hit.size()));
+                    for (Player p : hit) s.apply(rt, p, at);
                     Telegraphs.burst(at, a.radius(), a.element());
                     at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.9f, 0.7f);
                     finish(m);
@@ -420,6 +459,10 @@ public final class AbilityRunner {
                     return;
                 }
                 e.getPathfinder().stopPathfinding();
+                if (a.sweep() != 0) {
+                    double[] r = Geometry.rotateXZ(c.dir.getX(), c.dir.getZ(), AbilityShapes.sweepPerTick(a.sweep()));
+                    c.dir = new Vector(r[0], 0, r[1]);
+                }
                 if (now >= c.nextPulse) {
                     c.nextPulse = now + a.interval();
                     beamPulse(m, c, false);
@@ -565,8 +608,22 @@ public final class AbilityRunner {
     }
 
     private void beamPulse(ActiveMob m, Cast c, boolean single) {
-        Location eye = m.entity.getEyeLocation();
-        Vector dir = c.dir.clone().normalize();
+        if (c.a.radialBeam()) {
+            Location base = radialOrigin(m);
+            Set<UUID> struck = new HashSet<>();
+            for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), c.a.beams())) {
+                beamLine(m, c, base, new Vector(d[0], 0, d[1]), single, struck);
+            }
+            if (single) base.getWorld().playSound(base, Sound.ENTITY_GUARDIAN_ATTACK, 1f, 1.2f);
+            return;
+        }
+        beamLine(m, c, m.entity.getEyeLocation(), c.dir.clone(), single, null);
+        if (single) m.entity.getWorld().playSound(m.entity.getEyeLocation(), Sound.ENTITY_GUARDIAN_ATTACK, 1f, 1.4f);
+    }
+
+    /** One beam segment from {@code eye} along {@code dir}: hits each player once per pulse ({@code struck}). */
+    private void beamLine(ActiveMob m, Cast c, Location eye, Vector dir, boolean single, Set<UUID> struck) {
+        dir = dir.clone().normalize();
         double len = clip(eye, dir, c.a.length());
         double w = Math.max(0.3, c.a.width()) + 0.4;
         Strike s = Strike.of(m, c.a, true);
@@ -577,18 +634,28 @@ public final class AbilityRunner {
             Location pl = p.getLocation().add(0, p.getHeight() / 2, 0);
             double dsq = Geometry.distSqToSegment(pl.getX(), pl.getY(), pl.getZ(), eye.getX(), eye.getY(), eye.getZ(),
                     end.getX(), end.getY(), end.getZ());
-            if (dsq <= w * w) s.apply(rt, p, single ? eye : null);
+            if (dsq <= w * w && (struck == null || struck.add(p.getUniqueId()))) s.apply(rt, p, single ? eye : null);
         }
-        drawBeam(m, c);
-        if (single) eye.getWorld().playSound(eye, Sound.ENTITY_GUARDIAN_ATTACK, 1f, 1.4f);
+        drawLine(eye, dir, len, c.a);
     }
 
     private void drawBeam(ActiveMob m, Cast c) {
+        if (c.a.radialBeam()) {
+            Location base = radialOrigin(m);
+            for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), c.a.beams())) {
+                Vector v = new Vector(d[0], 0, d[1]);
+                drawLine(base, v, clip(base, v, c.a.length()), c.a);
+            }
+            return;
+        }
         Location eye = m.entity.getEyeLocation();
         Vector dir = c.dir.clone().normalize();
-        double len = clip(eye, dir, c.a.length());
+        drawLine(eye, dir, clip(eye, dir, c.a.length()), c.a);
+    }
+
+    private static void drawLine(Location eye, Vector dir, double len, AbilityDef a) {
         World w = eye.getWorld();
-        var color = Telegraphs.color(c.a.element());
+        var color = Telegraphs.color(a.element());
         for (double t = 0.6; t <= len; t += 0.35) {
             Particle.DUST.builder().location(w, eye.getX() + dir.getX() * t, eye.getY() + dir.getY() * t,
                     eye.getZ() + dir.getZ() * t).count(1).color(color, 1.6f).receivers(64).spawn();
@@ -673,6 +740,29 @@ public final class AbilityRunner {
             if (Geometry.inCylinder(l.getX(), l.getY(), l.getZ(), at.getX(), at.getY() - 1, at.getZ(), radius + 0.4, height + 1)) out.add(p);
         }
         return out;
+    }
+
+    /** Radial beams run level at chest height of a player standing beside the caster. */
+    private static Location radialOrigin(ActiveMob m) {
+        return m.entity.getLocation().add(0, 1.0, 0);
+    }
+
+    /** Zones on several players: the target first, then other valid players within the ability's reach. */
+    private void pickZoneTargets(ActiveMob m, Cast c) {
+        Location at = m.entity.getLocation();
+        List<Player> near = new ArrayList<>();
+        for (Player p : at.getWorld().getNearbyPlayers(at, Math.max(4, c.a.maxRange()))) {
+            if (engine.validTarget(p)) near.add(p);
+        }
+        java.util.Collections.shuffle(near, ThreadLocalRandom.current());
+        int primary = -1;
+        for (int i = 0; c.target != null && i < near.size(); i++) {
+            if (near.get(i).getUniqueId().equals(c.target.getUniqueId())) primary = i;
+        }
+        for (int i : AbilityShapes.zoneTargets(near.size(), primary, c.a.zoneTargets())) {
+            c.targets.add(near.get(i));
+            c.points.add(near.get(i).getLocation());
+        }
     }
 
     private static Vector horizontal(Vector v) {

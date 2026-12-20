@@ -1,0 +1,31 @@
+# Rat-Fire Fans: mulberry paper fans with a soot rat and a fire whirl, scorched rims, glowing ember tips, tin-can charm - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  K: fire.0
+  P: parch.4
+  T: steel.2
+  b: dye_ochre.2
+  e: fire.2
+  g: gold.3
+  h: hp.2
+  k: ink.2
+  r: fire.1
+  s: ink.3
+  t: rust.2
+pixels: |
+  .ooooo....ooooo.
+  oeKeKeoo.oeKeKeo
+  oKPPPPkkokKPPPPo
+  oPPPPPPPkPPPrPPo
+  oPssssPPkPPrhrPo
+  okPsssPPPPrhrPko
+  oePPPsPPPPPrPPeo
+  okPPPPPbgbPPPPko
+  .okkPPPbgbPPkko.
+  ..ookkPgPgPkko..
+  ....oohbghkoo...
+  .....ohbKhoo....
+  .....ohbghTTo...
+  ......ohhooTto..
+  .......oo..oo...
+  ................

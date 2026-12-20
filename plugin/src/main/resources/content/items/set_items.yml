@@ -320,8 +320,8 @@ mire_boatman_helmet:
   item_level: [25, 150]
   rarity: legendary
   material: leather_helmet
-  model: armor/light_helmet_mire
-  equipment_asset: mire_light
+  model: armor/mire_boatman_helmet
+  equipment_asset: set_mire_boatman
   sell_value: 14
   set: mire_boatman
   implicits: [implicit_light]
@@ -337,8 +337,8 @@ mire_boatman_chest:
   item_level: [25, 150]
   rarity: legendary
   material: leather_chestplate
-  model: armor/light_chest_mire
-  equipment_asset: mire_light
+  model: armor/mire_boatman_chest
+  equipment_asset: set_mire_boatman
   sell_value: 20
   set: mire_boatman
   implicits: [implicit_light]
@@ -354,8 +354,8 @@ mire_boatman_legs:
   item_level: [25, 150]
   rarity: legendary
   material: leather_leggings
-  model: armor/light_legs_mire
-  equipment_asset: mire_light
+  model: armor/mire_boatman_legs
+  equipment_asset: set_mire_boatman
   sell_value: 18
   set: mire_boatman
   implicits: [implicit_light]
@@ -371,8 +371,8 @@ mire_boatman_boots:
   item_level: [25, 150]
   rarity: legendary
   material: leather_boots
-  model: armor/light_boots_mire
-  equipment_asset: mire_light
+  model: armor/mire_boatman_boots
+  equipment_asset: set_mire_boatman
   sell_value: 12
   set: mire_boatman
   implicits: [implicit_light]
@@ -386,7 +386,7 @@ mire_boatman_weapon:
   item_level: [25, 150]
   rarity: legendary
   material: lead
-  model: weapon/whip_mire
+  model: weapon/mire_boatman_weapon
   sell_value: 24
   set: mire_boatman
   implicits: [implicit_whip]
@@ -402,8 +402,8 @@ tightrope_troupe_helmet:
   item_level: [25, 150]
   rarity: legendary
   material: leather_helmet
-  model: armor/robe_helmet_dunes
-  equipment_asset: dunes_robe
+  model: armor/tightrope_troupe_helmet
+  equipment_asset: set_tightrope_troupe
   sell_value: 14
   set: tightrope_troupe
   implicits: [implicit_robe]
@@ -419,8 +419,8 @@ tightrope_troupe_chest:
   item_level: [25, 150]
   rarity: legendary
   material: leather_chestplate
-  model: armor/robe_chest_dunes
-  equipment_asset: dunes_robe
+  model: armor/tightrope_troupe_chest
+  equipment_asset: set_tightrope_troupe
   sell_value: 20
   set: tightrope_troupe
   implicits: [implicit_robe]
@@ -436,8 +436,8 @@ tightrope_troupe_legs:
   item_level: [25, 150]
   rarity: legendary
   material: leather_leggings
-  model: armor/robe_legs_dunes
-  equipment_asset: dunes_robe
+  model: armor/tightrope_troupe_legs
+  equipment_asset: set_tightrope_troupe
   sell_value: 18
   set: tightrope_troupe
   implicits: [implicit_robe]
@@ -453,8 +453,8 @@ tightrope_troupe_boots:
   item_level: [25, 150]
   rarity: legendary
   material: leather_boots
-  model: armor/robe_boots_dunes
-  equipment_asset: dunes_robe
+  model: armor/tightrope_troupe_boots
+  equipment_asset: set_tightrope_troupe
   sell_value: 12
   set: tightrope_troupe
   implicits: [implicit_robe]
@@ -468,7 +468,7 @@ tightrope_troupe_weapon:
   item_level: [25, 150]
   rarity: legendary
   material: feather
-  model: weapon/war_fan_dunes
+  model: weapon/tightrope_troupe_weapon
   sell_value: 24
   set: tightrope_troupe
   implicits: [implicit_war_fan]

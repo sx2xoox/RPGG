@@ -1,0 +1,33 @@
+# Confiscated Hymnal: black hymnal with a half-scraped gold bell, violet seal clasp, evidence tag on red string - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  G: gold.3
+  K: ink.4
+  P: parch.4
+  R: hp.1
+  T: parch.4
+  V: vio.3
+  d: ink.5
+  g: gold.4
+  k: ink.3
+  p: parch.3
+  r: hp.1
+  t: parch.3
+  v: vio.2
+pixels: |
+  ..ooooooooooo...
+  .oGKKKKKKKKKGo..
+  .oKkkkkkkkkkPpo.
+  .oKkkkgGkkkkPpo.
+  .oKkkgGgdkkkPpo.
+  .oKkkgGgdkkkPpo.
+  .oKkgGGgddkkPpo.
+  .oKkkkkkkkkVVvo.
+  .oKkkkkkkkkVvvo.
+  .oKkkkkkkkkkPpo.
+  .oKkkkkkkkkkPpro
+  .oGKKKKKKKKKGro.
+  ..ooooooooooTTto
+  ...........oTRto
+  ...........oTtto
+  ............ooo.

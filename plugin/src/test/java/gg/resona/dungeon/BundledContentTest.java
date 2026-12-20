@@ -85,6 +85,30 @@ class BundledContentTest {
         }
     }
 
+    /** Each theme leads with its own rift guardian (content/mobs/12_rift_guardians.yml) and every guardian is used. */
+    @Test
+    void everyThemeHasItsOwnRiftGuardian() {
+        Map<String, ConfigurationSection> mobs = BundledRiftContent.sections("mobs");
+        Set<String> guardians = new HashSet<>();
+        for (Map.Entry<String, ConfigurationSection> e : mobs.entrySet()) {
+            if (e.getValue().getStringList("tags").contains("rift_guardian")) guardians.add(e.getKey());
+        }
+        assertTrue(guardians.size() >= 8, "rift guardians " + guardians);
+        Set<String> used = new HashSet<>();
+        Set<String> leads = new HashSet<>();
+        for (ThemeDef t : BundledRiftContent.get().themes.values()) {
+            String lead = null;
+            int best = -1;
+            for (Map.Entry<String, Integer> g : t.guardians().entrySet()) {
+                if (g.getValue() > best) { best = g.getValue(); lead = g.getKey(); }
+                if (guardians.contains(g.getKey())) used.add(g.getKey());
+            }
+            assertTrue(guardians.contains(lead), t.id() + " leads with " + lead);
+            assertTrue(leads.add(lead), "two themes lead with " + lead);
+        }
+        assertEquals(guardians, used, "unused rift guardians");
+    }
+
     @Test
     void affixesAndParticlesExist() {
         Set<String> affixes = BundledRiftContent.sections("mob_affixes").keySet();

@@ -104,7 +104,8 @@ context = {time_seconds, party_size, timed, tier, rift})`. 기여 없는(AFK) �
   보스 방 외 모든 전투 방을 정리하면 게이지가 모자라도 문이 열린다(분열 분신·리셋 손실 보정).
 - **방 리셋**: 진행 중인 방을 `room-reset` 초 비우면 적 퇴장·문 개방, 남은 적은 대기열로 → 다시 들어가면 같은 적.
   점수·전리품 농사 불가.
-- **수호자**: 테마 `guardians` 가중 추첨(시드 고정). 60%/30% 체력에 하수인 공세(하수인은 잡몹 전리품 없음 — 전멸·리셋으로
+- **수호자**: 테마 `guardians` 가중 추첨(시드 고정). 테마마다 자기 균열 수호자(`content/mobs/12_rift_guardians.yml`, 가중치 4)가
+  앞서고 그 지역 보스 2, 이웃 지역 보스 1, 어느 테마에나 나오는 장막 자락 1(`BundledContentTest.everyThemeHasItsOwnRiftGuardian`). 60%/30% 체력에 하수인 공세(하수인은 잡몹 전리품 없음 — 전멸·리셋으로
   반복 소환해 농사 불가). 처치 없이 사라지면 3초 뒤 재소환.
   보스 바·리시는 몹 모듈 담당.
 - **시간**: 제한 = `time-base + time-per-room × 전투 방 수`. 사망 시 +`death-penalty` 초(시작 방 부활).

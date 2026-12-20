@@ -1,0 +1,54 @@
+# 엔딩 뒤 월드 보스 넷의 전리품(content/mobs/08_world_bosses.yml). 바탕은 공용 world_boss 표 그대로라서
+# 신화 확률(1.5%대)과 장비 등급은 다른 월드 보스와 같다. 보스마다 사는 곳에 어울리는 이름 있는 전설을 조금 더 굴린다.
+
+world_boss_sawmill_ox:
+  pools:
+  - entries:
+    - {type: table, id: world_boss}
+  - chance: 0.12
+    min_level: 25
+    entries:
+    - {type: item, id: bellsplitter, weight: 2, min_level: 85}
+    - {type: item, id: barracks_door, weight: 2, min_level: 70}
+    - {type: item, id: lighthouse_pole, weight: 1}
+    - {type: item, id: pot_lid, weight: 1}
+
+world_boss_dune_whale:
+  pools:
+  - entries:
+    - {type: table, id: world_boss}
+  - chance: 0.12
+    min_level: 25
+    entries:
+    - {type: item, id: dune_thunder, weight: 2}
+    - {type: item, id: glass_tear, weight: 2, min_level: 55}
+    - {type: item, id: prism_heart, weight: 1}
+    - {type: item, id: observatory_log, weight: 1}
+
+world_boss_ferry_crane:
+  pools:
+  - entries:
+    - {type: table, id: world_boss}
+  - chance: 0.12
+    min_level: 25
+    entries:
+    - {type: item, id: mire_requiem, weight: 2, min_level: 55}
+    - {type: item, id: mire_reaper, weight: 2, min_level: 55}
+    - {type: item, id: boatman_hook, weight: 2, min_level: 40}
+    - {type: item, id: crow_beaks, weight: 1, min_level: 60}
+  - chance: 0.10
+    min_level: 25
+    entries:
+    - {type: table, id: set_mire_boatman}
+
+world_boss_pit_catcher:
+  pools:
+  - entries:
+    - {type: table, id: world_boss}
+  - chance: 0.12
+    min_level: 25
+    entries:
+    - {type: item, id: eye_of_hollow, weight: 2, min_level: 85}
+    - {type: item, id: last_toll, weight: 2, min_level: 85}
+    - {type: item, id: silent_volley, weight: 1, min_level: 85}
+    - {type: item, id: funeral_handbell, weight: 1, min_level: 60}

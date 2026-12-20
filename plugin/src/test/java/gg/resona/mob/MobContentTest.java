@@ -85,8 +85,42 @@ class MobContentTest {
             assertTrue(phases >= 2 && phases <= 3, zone + " boss phases " + phases);
         }
         List<MobDef> world = c.mobs.values().stream().filter(d -> d.rank() == MobRank.WORLD_BOSS).toList();
-        assertEquals(1, world.size());
-        assertNotNull(world.getFirst().boss());
+        // the herald plus the four that woke after the ending (one per region, scheduled in modules/mob.yml)
+        assertEquals(5, world.size());
+        for (MobDef d : world) {
+            assertNotNull(d.boss(), d.id());
+            int phases = d.boss().phases().size();
+            assertTrue(phases >= 2 && phases <= 3, d.id() + " phases " + phases);
+        }
+    }
+
+    /** Every world boss is on the schedule (modules/mob.yml world-boss.bosses) in a ring zone, and no weekday gets two evenings. */
+    @Test
+    void everyWorldBossIsScheduled() {
+        List<String> warnings = new ArrayList<>();
+        gg.resona.mob.MobConfig cfg = gg.resona.mob.MobConfig.load(c.config, "world", warnings::add);
+        assertEquals(List.of(), warnings);
+        RingLayout rings = rings();
+        Set<String> scheduled = new HashSet<>();
+        java.util.Map<java.time.DayOfWeek, List<String>> evenings = new java.util.EnumMap<>(java.time.DayOfWeek.class);
+        for (gg.resona.mob.MobConfig.WorldBossEntry e : cfg.worldBoss().bosses()) {
+            MobDef d = c.mobs.get(e.mob());
+            assertNotNull(d, e.mob());
+            assertEquals(MobRank.WORLD_BOSS, d.rank(), e.mob());
+            assertNotNull(rings.ring(e.zone()), e.mob() + " zone " + e.zone());
+            assertTrue(scheduled.add(e.mob()), e.mob() + " scheduled twice");
+            if (e.days().isEmpty()) continue;
+            for (java.time.DayOfWeek day : e.days()) {
+                for (java.time.LocalTime t : e.times()) {
+                    if (t.getHour() >= 18) evenings.computeIfAbsent(day, k -> new ArrayList<>()).add(e.mob());
+                }
+            }
+        }
+        for (MobDef d : c.mobs.values()) {
+            if (d.rank() == MobRank.WORLD_BOSS) assertTrue(scheduled.contains(d.id()), d.id() + " is never scheduled");
+        }
+        evenings.forEach((day, list) -> assertEquals(1, list.size(), day + " evenings " + list));
+        assertEquals(7, evenings.size(), "weekday rotation " + evenings.keySet());
     }
 
     @Test
@@ -109,6 +143,13 @@ class MobContentTest {
             if (d.tags().contains("variant") || d.tags().contains("rare")) continue;
             // staged bosses are spawned by their encounter on a built stage (the final boss on the spire), not a group
             if (d.tags().contains("staged")) continue;
+            // rift guardians only appear in the last room of a rift (content/rifts/themes.yml guardians)
+            if (d.tags().contains("rift_guardian")) continue;
+            // summon-only minions come from their boss's summon ability
+            if (d.tags().contains("summoned")) {
+                assertTrue(summoned().contains(d.id()), d.id() + " is tagged summoned but nothing summons it");
+                continue;
+            }
             assertTrue(spawned.contains(d.id()), d.id() + " is never spawned");
         }
     }
@@ -197,6 +238,16 @@ class MobContentTest {
         }
         assertEquals(null, rings.zoneAt(10, 10));
         assertEquals("tundra", rings.zoneAt(0, 1400));
+    }
+
+    private Set<String> summoned() {
+        Set<String> out = new HashSet<>();
+        for (MobDef d : c.mobs.values()) {
+            List<gg.resona.mob.model.AbilityDef> all = new ArrayList<>(d.abilities());
+            if (d.boss() != null) d.boss().phases().forEach(p -> all.addAll(p.abilities()));
+            for (gg.resona.mob.model.AbilityDef a : all) if (a.summon() != null) out.add(a.summon());
+        }
+        return out;
     }
 
     private RingLayout rings() {

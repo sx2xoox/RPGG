@@ -53,7 +53,7 @@ DECL = ROOT / "resourcepack" / "equipment" / "armor.yml"
 
 BANDS = ["fields", "rustwood", "dunes", "tundra", "mire", "deep", "belfry", "resonant"]
 WEIGHTS = ["heavy", "light", "robe"]
-SETS = ["bellwarden_oath", "windrunner", "prism_sage", "ashen_choir"]
+SETS = ["bellwarden_oath", "windrunner", "prism_sage", "ashen_choir", "mire_boatman", "tightrope_troupe"]
 
 COMMON = {"o": "ink.1", "k": "ink.0", "i": "ink.2"}
 
