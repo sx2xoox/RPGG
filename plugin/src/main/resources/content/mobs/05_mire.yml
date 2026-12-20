@@ -24,8 +24,7 @@ ash_bogkeeper:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/ash_bogkeeper_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/ash_bogkeeper_rig_a, mob_body/ash_bogkeeper_rig_b], attack: mob_body/ash_bogkeeper_rig_atk}
-      - {model: mob_body/bogkeeper_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/ash_bogkeeper, at: [0, 0.5121, 0.0], scale: 1.0242, walk: [mob_body/remake/ash_bogkeeper_a, mob_body/remake/ash_bogkeeper_b], attack: mob_body/remake/ash_bogkeeper_atk}
 plague_toad:
   name: 역병 두꺼비
   entity: frog
@@ -41,11 +40,9 @@ plague_toad:
   codex: beast
   body:
     hide_base: true
-    shadow: 0.5
-    frog_variant: cold
+    shadow: 0.55
     parts:
-      - {model: mob_body/plague_toad_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/plague_toad_rig_a, mob_body/plague_toad_rig_b], attack: mob_body/plague_toad_rig_atk}
-      - {model: mob_body/plague_boils, at: [0, 0.875, -0.12], scale: 1}
+      - {model: mob_body/remake/plague_toad, at: [0, 0.2273, 0.0], scale: 0.4545, walk: [mob_body/remake/plague_toad_a, mob_body/remake/plague_toad_b], attack: mob_body/remake/plague_toad_atk}
   resist: {void: 0.8}
   weakness: fire
   loot: zone_mire_normal
@@ -67,10 +64,12 @@ ember_ooze:
   damage: 1.05
   codex: elemental
   body:
-    shadow: 0.3
+    hide_base: true
+    shadow: 0.35
     squash: true
+    death: fade
     parts:
-      - {model: mob_body/ember_ooze, at: [0, 0.185, 0], scale: 0.37}
+      - {model: mob_body/remake/ember_ooze, at: [0, 0.18, 0.0], scale: 0.36, attack: mob_body/remake/ember_ooze_atk}
   resist: {fire: 0.4}
   weakness: frost
   loot: zone_mire_normal
@@ -91,11 +90,9 @@ mire_witch:
   codex: humanoid
   body:
     hide_base: true
-    shadow: 0.45
-    plate_lift: 0.35
+    shadow: 0.5
     parts:
-      - {model: mob_body/mire_witch_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/mire_witch_rig_a, mob_body/mire_witch_rig_b], attack: mob_body/mire_witch_rig_atk}
-      - {model: mob_body/mire_witch_cap, at: [0, 1.625, 0], scale: 1, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/mire_witch, at: [0, 0.4755, 0.0], scale: 0.9509, walk: [mob_body/remake/mire_witch_a, mob_body/remake/mire_witch_b], attack: mob_body/remake/mire_witch_atk}
   resist: {void: 0.7}
   loot: zone_mire_normal
   abilities:
@@ -124,9 +121,9 @@ ash_bellringer:
   body:
     hide_base: true
     shadow: 0.45
+    plate_lift: 0.1
     parts:
-      - {model: mob_body/ash_bellringer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/ash_bellringer_rig_a, mob_body/ash_bellringer_rig_b], attack: mob_body/ash_bellringer_rig_atk}
-      - {model: mob_body/soot_bell_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/ash_bellringer, at: [0, 0.5172, 0.0], scale: 1.0344, walk: [mob_body/remake/ash_bellringer_a, mob_body/remake/ash_bellringer_b], attack: mob_body/remake/ash_bellringer_atk}
 ash_crow:
   name: 검댕 까마귀
   entity: parrot
@@ -142,9 +139,11 @@ ash_crow:
   aggro: 16
   codex: beast
   body:
+    hide_base: true
     shadow: 0.25
+    pitch: true
     parts:
-      - {model: mob_body/ash_crow, at: [0, 0.333, 0], scale: 0.667, walk: [mob_body/ash_crow_up, mob_body/ash_crow_down], attack: mob_body/ash_crow_atk}
+      - {model: mob_body/remake/ash_crow, at: [0, 0.3, 0.0], scale: 0.6, walk: [mob_body/remake/ash_crow_up, mob_body/remake/ash_crow_down], attack: mob_body/remake/ash_crow_atk}
   aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
   loot: zone_mire_normal
   lore:
@@ -163,9 +162,10 @@ bog_leech:
   scale: 2.0
   codex: beast
   body:
-    shadow: 0.25
+    hide_base: true
+    shadow: 0.3
     parts:
-      - {model: mob_body/bog_leech, at: [0, 0.25, 0.133], scale: 0.5, walk: [mob_body/bog_leech_a, mob_body/bog_leech_b], attack: mob_body/bog_leech_atk}
+      - {model: mob_body/remake/bog_leech, at: [0, 0.25, 0.0], scale: 0.5, walk: [mob_body/remake/bog_leech_a, mob_body/remake/bog_leech_b], attack: mob_body/remake/bog_leech_atk}
   loot: zone_mire_normal
   lore:
     - "물 밖에서도 꽤 오래 버틴다. 장화 안으로 들어가면 사흘은 발이 저리다."
@@ -187,13 +187,9 @@ toad_mother:
   codex: beast
   body:
     hide_base: true
-    shadow: 0.5
-    frog_variant: cold
+    shadow: 0.85
     parts:
-      - {model: mob_body/toad_mother_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/toad_mother_rig_a, mob_body/toad_mother_rig_b], attack: mob_body/toad_mother_rig_atk}
-      - {model: mob_body/toad_mother_boils, at: [0, 0.875, 0.04], scale: 1}
-      - {model: mob_body/toad_mother_eggs, at: [0, 0.875, -0.2], scale: 1}
-      - {model: mob_body/toad_mother_sac, at: [0, 0.11, 0.16], scale: 0.6}
+      - {model: mob_body/remake/toad_mother, at: [0, 0.2348, 0.0], scale: 0.4697, walk: [mob_body/remake/toad_mother_a, mob_body/remake/toad_mother, mob_body/remake/toad_mother_b, mob_body/remake/toad_mother], attack: mob_body/remake/toad_mother_atk}
   weakness: fire
   loot: zone_mire_elite
   gold: [40, 70]
@@ -229,10 +225,9 @@ mire_hunter:
 # ---------------------------------------------------------------- 지역 보스
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.5
     parts:
-      - {model: mob_body/mire_hunter_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/mire_hunter_rig_a, mob_body/mire_hunter_rig_b], attack: mob_body/mire_hunter_rig_atk}
-      - {model: mob_body/mire_hunter_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/mire_hunter, at: [0, 0.5111, 0.0], scale: 1.0223, walk: [mob_body/remake/mire_hunter_a, mob_body/remake/mire_hunter_b], attack: mob_body/remake/mire_hunter_atk}
 bog_matron_hessa:
   name: 늪지기 대모 헤사
   entity: zombie_villager
@@ -249,12 +244,10 @@ bog_matron_hessa:
   codex: humanoid
   body:
     hide_base: true
-    shadow: 0.5
-    plate_lift: 0.3
+    shadow: 0.8
+    plate_lift: 0.4
     parts:
-      - {model: mob_body/bog_matron_hessa_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bog_matron_hessa_rig_a, mob_body/bog_matron_hessa_rig_b], attack: mob_body/bog_matron_hessa_rig_atk}
-      - {model: mob_body/hessa_head, at: [0, 1.625, 0], scale: 1, neck: [0, 1.5, 0]}
-      - {model: mob_body/hessa_basket, at: [0, 1, 0], scale: 1}
+      - {model: mob_body/remake/bog_matron_hessa, at: [0, 0.5574, 0.0], scale: 1.1147, walk: [mob_body/remake/bog_matron_hessa_a, mob_body/remake/bog_matron_hessa_c, mob_body/remake/bog_matron_hessa_b, mob_body/remake/bog_matron_hessa_c], attack: mob_body/remake/bog_matron_hessa_atk}
   color: legendary
   resist: {fire: 0.5, void: 0.7}
   weakness: frost

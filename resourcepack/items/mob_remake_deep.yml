@@ -1,0 +1,263 @@
+# Region 6 (공허 심연) remade monster rigs - tools/pack/art/mob_remake_deep.py (docs/modules/mob_remake.md).
+# One standalone model per monster: mob_body/remake/<id> (rest), _a/_b(/_c) walk, _atk attack or cast.
+items:
+  mob_body/remake/hollow_tendril:            # hollow_tendril: tendril bundle rising from a floor crack, one eye
+    type: model
+    model: mob_body/remake/hollow_tendril
+    textures: {"0": {png: item/mob_body/remake/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_tendril_a:            # hollow_tendril: tendril bundle rising from a floor crack, one eye
+    type: model
+    model: mob_body/remake/hollow_tendril_a
+    textures: {"0": {png: item/mob_body/remake/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_tendril_b:            # hollow_tendril: tendril bundle rising from a floor crack, one eye
+    type: model
+    model: mob_body/remake/hollow_tendril_b
+    textures: {"0": {png: item/mob_body/remake/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_tendril_atk:            # hollow_tendril: tendril bundle rising from a floor crack, one eye
+    type: model
+    model: mob_body/remake/hollow_tendril_atk
+    textures: {"0": {png: item/mob_body/remake/hollow_tendril.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_priest:            # abyss priest: hollow disc face, hovering lantern
+    type: model
+    model: mob_body/remake/abyss_priest
+    textures: {"0": {png: item/mob_body/remake/abyss_priest.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_priest_a:            # abyss priest: hollow disc face, hovering lantern
+    type: model
+    model: mob_body/remake/abyss_priest_a
+    textures: {"0": {png: item/mob_body/remake/abyss_priest.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_priest_b:            # abyss priest: hollow disc face, hovering lantern
+    type: model
+    model: mob_body/remake/abyss_priest_b
+    textures: {"0": {png: item/mob_body/remake/abyss_priest.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_priest_atk:            # abyss priest: hollow disc face, hovering lantern
+    type: model
+    model: mob_body/remake/abyss_priest_atk
+    textures: {"0": {png: item/mob_body/remake/abyss_priest.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_crawler:            # hollow_crawler: flat many-legged wall centipede, long antennae
+    type: model
+    model: mob_body/remake/hollow_crawler
+    textures: {"0": {png: item/mob_body/remake/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_crawler_a:            # hollow_crawler: flat many-legged wall centipede, long antennae
+    type: model
+    model: mob_body/remake/hollow_crawler_a
+    textures: {"0": {png: item/mob_body/remake/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_crawler_b:            # hollow_crawler: flat many-legged wall centipede, long antennae
+    type: model
+    model: mob_body/remake/hollow_crawler_b
+    textures: {"0": {png: item/mob_body/remake/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_crawler_atk:            # hollow_crawler: flat many-legged wall centipede, long antennae
+    type: model
+    model: mob_body/remake/hollow_crawler_atk
+    textures: {"0": {png: item/mob_body/remake/hollow_crawler.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/null_ooze:            # null ooze: translucent black slug with swallowed stones
+    type: model
+    model: mob_body/remake/null_ooze
+    textures: {"0": {png: item/mob_body/remake/null_ooze.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/null_ooze_atk:            # null ooze: translucent black slug with swallowed stones
+    type: model
+    model: mob_body/remake/null_ooze_atk
+    textures: {"0": {png: item/mob_body/remake/null_ooze.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/entranced_miner:            # entranced miner: amethyst bursting from the helmet
+    type: model
+    model: mob_body/remake/entranced_miner
+    textures: {"0": {png: item/mob_body/remake/entranced_miner.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/entranced_miner_a:            # entranced miner: amethyst bursting from the helmet
+    type: model
+    model: mob_body/remake/entranced_miner_a
+    textures: {"0": {png: item/mob_body/remake/entranced_miner.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/entranced_miner_b:            # entranced miner: amethyst bursting from the helmet
+    type: model
+    model: mob_body/remake/entranced_miner_b
+    textures: {"0": {png: item/mob_body/remake/entranced_miner.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/entranced_miner_atk:            # entranced miner: amethyst bursting from the helmet
+    type: model
+    model: mob_body/remake/entranced_miner_atk
+    textures: {"0": {png: item/mob_body/remake/entranced_miner.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar:            # hollow cliff boar: blind, crystal spine, long tusks
+    type: model
+    model: mob_body/remake/hollow_boar
+    textures: {"0": {png: item/mob_body/remake/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_a:            # hollow cliff boar: blind, crystal spine, long tusks
+    type: model
+    model: mob_body/remake/hollow_boar_a
+    textures: {"0": {png: item/mob_body/remake/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_b:            # hollow cliff boar: blind, crystal spine, long tusks
+    type: model
+    model: mob_body/remake/hollow_boar_b
+    textures: {"0": {png: item/mob_body/remake/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_atk:            # hollow cliff boar: blind, crystal spine, long tusks
+    type: model
+    model: mob_body/remake/hollow_boar_atk
+    textures: {"0": {png: item/mob_body/remake/hollow_boar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_archer:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+    type: model
+    model: mob_body/remake/abyss_archer
+    textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_archer_a:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+    type: model
+    model: mob_body/remake/abyss_archer_a
+    textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_archer_b:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+    type: model
+    model: mob_body/remake/abyss_archer_b
+    textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_archer_atk:            # abyss_archer: plank-armoured skeleton miner with a timber bow
+    type: model
+    model: mob_body/remake/abyss_archer_atk
+    textures: {"0": {png: item/mob_body/remake/abyss_archer.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_hierarch:            # abyss hierarch: cylinder crown, two void discs
+    type: model
+    model: mob_body/remake/abyss_hierarch
+    textures: {"0": {png: item/mob_body/remake/abyss_hierarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_hierarch_a:            # abyss hierarch: cylinder crown, two void discs
+    type: model
+    model: mob_body/remake/abyss_hierarch_a
+    textures: {"0": {png: item/mob_body/remake/abyss_hierarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_hierarch_b:            # abyss hierarch: cylinder crown, two void discs
+    type: model
+    model: mob_body/remake/abyss_hierarch_b
+    textures: {"0": {png: item/mob_body/remake/abyss_hierarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/abyss_hierarch_atk:            # abyss hierarch: cylinder crown, two void discs
+    type: model
+    model: mob_body/remake/abyss_hierarch_atk
+    textures: {"0": {png: item/mob_body/remake/abyss_hierarch.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/tendril_mass:            # tendril_mass: knotted tendril colony with many eyes, gold ring
+    type: model
+    model: mob_body/remake/tendril_mass
+    textures: {"0": {png: item/mob_body/remake/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/tendril_mass_a:            # tendril_mass: knotted tendril colony with many eyes, gold ring
+    type: model
+    model: mob_body/remake/tendril_mass_a
+    textures: {"0": {png: item/mob_body/remake/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/tendril_mass_b:            # tendril_mass: knotted tendril colony with many eyes, gold ring
+    type: model
+    model: mob_body/remake/tendril_mass_b
+    textures: {"0": {png: item/mob_body/remake/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/tendril_mass_atk:            # tendril_mass: knotted tendril colony with many eyes, gold ring
+    type: model
+    model: mob_body/remake/tendril_mass_atk
+    textures: {"0": {png: item/mob_body/remake/tendril_mass.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/devourer_amur:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
+    type: model
+    model: mob_body/remake/devourer_amur
+    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/devourer_amur_a:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
+    type: model
+    model: mob_body/remake/devourer_amur_a
+    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/devourer_amur_b:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
+    type: model
+    model: mob_body/remake/devourer_amur_b
+    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/devourer_amur_atk:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
+    type: model
+    model: mob_body/remake/devourer_amur_atk
+    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/null_ooze_clear:            # clear ooze with melting cyan ore
+    type: model
+    model: mob_body/remake/null_ooze_clear
+    textures: {"0": {png: item/mob_body/remake/null_ooze_clear.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/null_ooze_clear_atk:            # clear ooze with melting cyan ore
+    type: model
+    model: mob_body/remake/null_ooze_clear_atk
+    textures: {"0": {png: item/mob_body/remake/null_ooze_clear.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_pale:            # pale cliff boar (variant)
+    type: model
+    model: mob_body/remake/hollow_boar_pale
+    textures: {"0": {png: item/mob_body/remake/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_pale_a:            # pale cliff boar (variant)
+    type: model
+    model: mob_body/remake/hollow_boar_pale_a
+    textures: {"0": {png: item/mob_body/remake/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_pale_b:            # pale cliff boar (variant)
+    type: model
+    model: mob_body/remake/hollow_boar_pale_b
+    textures: {"0": {png: item/mob_body/remake/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/hollow_boar_pale_atk:            # pale cliff boar (variant)
+    type: model
+    model: mob_body/remake/hollow_boar_pale_atk
+    textures: {"0": {png: item/mob_body/remake/hollow_boar_pale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/miner_foreman_lost:            # lost foreman: armband, broken rope, cyan lamp
+    type: model
+    model: mob_body/remake/miner_foreman_lost
+    textures: {"0": {png: item/mob_body/remake/miner_foreman_lost.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/miner_foreman_lost_a:            # lost foreman: armband, broken rope, cyan lamp
+    type: model
+    model: mob_body/remake/miner_foreman_lost_a
+    textures: {"0": {png: item/mob_body/remake/miner_foreman_lost.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/miner_foreman_lost_b:            # lost foreman: armband, broken rope, cyan lamp
+    type: model
+    model: mob_body/remake/miner_foreman_lost_b
+    textures: {"0": {png: item/mob_body/remake/miner_foreman_lost.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/miner_foreman_lost_atk:            # lost foreman: armband, broken rope, cyan lamp
+    type: model
+    model: mob_body/remake/miner_foreman_lost_atk
+    textures: {"0": {png: item/mob_body/remake/miner_foreman_lost.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/rare_lamp_eater:            # rare_lamp_eater: hunched angler-maw stalker with a stolen lamp lure and lamps in its belly
+    type: model
+    model: mob_body/remake/rare_lamp_eater
+    textures: {"0": {png: item/mob_body/remake/rare_lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/rare_lamp_eater_a:            # rare_lamp_eater: hunched angler-maw stalker with a stolen lamp lure and lamps in its belly
+    type: model
+    model: mob_body/remake/rare_lamp_eater_a
+    textures: {"0": {png: item/mob_body/remake/rare_lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/rare_lamp_eater_b:            # rare_lamp_eater: hunched angler-maw stalker with a stolen lamp lure and lamps in its belly
+    type: model
+    model: mob_body/remake/rare_lamp_eater_b
+    textures: {"0": {png: item/mob_body/remake/rare_lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/remake/rare_lamp_eater_atk:            # rare_lamp_eater: hunched angler-maw stalker with a stolen lamp lure and lamps in its belly
+    type: model
+    model: mob_body/remake/rare_lamp_eater_atk
+    textures: {"0": {png: item/mob_body/remake/rare_lamp_eater.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
