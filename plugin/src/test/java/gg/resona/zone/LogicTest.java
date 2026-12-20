@@ -120,7 +120,7 @@ class LogicTest {
     @Test
     void bundledDiscoveryRewardsAreAboutAQuarterLevelAtZoneEntry() {
         // regions.yml: discovery_xp per zone and its minimum level.
-        long[][] zones = {{12, 9600}, {25, 45_000}, {40, 120_000}, {55, 250_000}, {70, 430_000}, {85, 670_000}};
+        long[][] zones = {{12, 4800}, {25, 22_500}, {40, 60_000}, {55, 125_000}, {70, 215_000}, {85, 335_000}};
         for (long[] z : zones) {
             double share = z[1] / (double) Balance.xpToNext((int) z[0]);
             assertTrue(share > 0.2 && share < 0.45, "level " + z[0] + " discovery is " + share + " of a level");

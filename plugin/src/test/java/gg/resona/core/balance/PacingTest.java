@@ -77,7 +77,7 @@ class PacingTest {
         String report = table(h);
         System.out.print("normal\n" + report);
         assertTrue(h[100] >= 105 && h[100] <= 125, "1-100 " + h[100] + " h\n" + report);
-        assertTrue(h[10] >= 1.0 && h[10] <= 2.0, "1-10 must stay quick: " + h[10] + " h\n" + report);
+        assertTrue(h[10] >= 0.5 && h[10] <= 1.5, "1-10 must stay quick: " + h[10] + " h\n" + report);
         double prev = 0;
         for (int[] b : BANDS) {
             double band = h[b[1]] - h[b[0]];
