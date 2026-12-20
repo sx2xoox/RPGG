@@ -193,7 +193,7 @@ public final class FxPlayer {
                 .filter(pl -> {
                     Location l = pl.getLocation();
                     double dx = l.getX() - x, dy = l.getY() - y, dz = l.getZ() - z;
-                    return dx * dx + dy * dy + dz * dz < 48 * 48;
+                    return dx * dx + dy * dy + dz * dz < 32 * 32;
                 })
                 .toList();
     }

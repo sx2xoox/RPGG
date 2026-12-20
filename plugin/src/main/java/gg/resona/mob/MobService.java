@@ -187,6 +187,14 @@ public final class MobService {
         rt.variantHook(hook);
     }
 
+    /**
+     * Leash-free areas (adventure module: around an escorted cart). A mob fighting a player inside one never
+     * gives up and walks home; null removes the hook.
+     */
+    public void leashFreeHook(java.util.function.Predicate<Location> hook) {
+        rt.leashFreeHook(hook);
+    }
+
     /** Kill credit/XP sharing policy (party module); null restores the default. */
     public void rewardPolicy(RewardPolicy policy) {
         rt.rewardPolicy(policy);

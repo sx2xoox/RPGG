@@ -37,6 +37,8 @@ public final class MobRuntime {
     private volatile BossBarHook bossBars;
     private volatile RewardPolicy rewardPolicy;
     private volatile VariantHook variantHook;
+    /** Places where leashes are suspended (a moving escort event): mobs fighting there never return home. */
+    private volatile java.util.function.Predicate<org.bukkit.Location> leashFree;
 
     public MobRuntime(ResonaPlugin plugin, CombatService combat, ItemService items, MobConfig config,
                       ContentRegistry<MobDef> mobs, ContentRegistry<MobAffixDef> affixes, ContentRegistry<SpawnGroupDef> groups) {
@@ -79,6 +81,15 @@ public final class MobRuntime {
 
     public VariantHook variantHook() {
         return variantHook;
+    }
+
+    public boolean leashFree(org.bukkit.Location at) {
+        var f = leashFree;
+        return f != null && at != null && f.test(at);
+    }
+
+    public void leashFreeHook(java.util.function.Predicate<org.bukkit.Location> hook) {
+        this.leashFree = hook;
     }
 
     public void variantHook(VariantHook hook) {

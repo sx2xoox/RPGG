@@ -167,9 +167,11 @@ public final class MobEngine implements CombatantResolver {
         return b.isPassable() && !b.isLiquid() && b.getType() != Material.POWDER_SNOW && b.getType() != Material.COBWEB;
     }
 
+    @SuppressWarnings("removal") // explicit flag kept: older 26.x builds still drop riders without it
     public void teleport(ActiveMob m, Location dest) {
         m.entity.getPathfinder().stopPathfinding();
-        m.entity.teleport(dest); // Paper keeps passengers on teleport by default
+        // Rig parts and the nameplate ride as passengers; without RETAIN_PASSENGERS Paper refuses the teleport.
+        if (!m.entity.teleport(dest, io.papermc.paper.entity.TeleportFlag.EntityState.RETAIN_PASSENGERS)) return;
         m.entity.setFallDistance(0);
         rt.registry.reindex(m);
     }

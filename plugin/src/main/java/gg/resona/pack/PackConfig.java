@@ -24,6 +24,8 @@ public final class PackConfig {
 
     public static final String EMBEDDED_RESOURCE = "pack/resona-pack.zip";
     public static final int AUTO_PORT = -1;
+    /** Where tools/pack/publish_mirror.py uploads every built pack, as /resona-pack/<sha1>.zip. */
+    public static final String DEFAULT_MIRROR = "https://resona-pack.pixlab.workers.dev";
     /** Offset of the automatic pack port from the game port. */
     public static final int AUTO_PORT_OFFSET = 1000;
 
@@ -37,6 +39,11 @@ public final class PackConfig {
     /** Fixed port, or {@link #AUTO_PORT} for {@link #autoPort(int)}. */
     public final int hostPort;
     public final String hostPublicUrl;
+    /**
+     * Mirror base URL (default: the RESONA Cloudflare Pages mirror). Used when public-url is empty and the mirror
+     * actually serves this pack's hash; otherwise the embedded server's own address is offered.
+     */
+    public final String hostMirrorUrl;
     public final String hostPath;
     public final int hostMaxConcurrent;
     /** Simultaneous transfers per client address (players behind one NAT share it). */
@@ -97,6 +104,12 @@ public final class PackConfig {
             pub = "";
         }
         hostPublicUrl = pub;
+        String mirror = r.string("host.mirror-url", DEFAULT_MIRROR).trim();
+        if (!mirror.isEmpty() && !UrlResolver.validHttpUrl(mirror)) {
+            warn.accept("host.mirror-url: '" + mirror + "' is not an http(s) URL; mirror off");
+            mirror = "";
+        }
+        hostMirrorUrl = mirror;
         String path = r.string("host.path", "resona-pack").trim().toLowerCase(Locale.ROOT);
         if (!PackRouter.PREFIX.matcher(path).matches()) {
             warn.accept("host.path: '" + path + "' must be one segment of [a-z0-9_-]; using resona-pack");
@@ -108,7 +121,7 @@ public final class PackConfig {
         rateRequests = r.integer("host.rate-limit.requests", 30, 1, 10_000);
         rateWindowSeconds = r.integer("host.rate-limit.per-seconds", 60, 1, 86_400);
         graceSeconds = r.integer("host.previous-grace-seconds", 600, 0, 86_400);
-        hostUpnp = r.bool("host.upnp", true);
+        hostUpnp = r.bool("host.upnp", false);
 
         boolean enabled = r.bool("delivery.enabled", true);
         deliveryEnabled = enabled && urlOk;

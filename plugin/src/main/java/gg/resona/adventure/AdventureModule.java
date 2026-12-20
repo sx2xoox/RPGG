@@ -28,6 +28,7 @@ import gg.resona.progression.codex.CodexEntry;
 import gg.resona.zone.ZoneService;
 import gg.resona.zone.model.PoiDef;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -80,6 +81,16 @@ public final class AdventureModule implements RpgModule {
         variants = new VariantService(adv);
         events.mapGiver((p, zone) -> treasure.give(p, zone, "event"));
         plugin.services().get(MobService.class).variantHook(variants);
+        // Escort events move: anything fighting within 40 blocks of a cart keeps fighting instead of walking home.
+        final var evRef = events;
+        plugin.services().get(MobService.class).leashFreeHook(at -> {
+            for (var ev : evRef.active()) {
+                if (ev.def.type() != gg.resona.adventure.model.EventType.CARAVAN_ESCORT) continue;
+                Location h = ev.heart();
+                if (h != null && h.getWorld() == at.getWorld() && h.distanceSquared(at) <= 40 * 40) return true;
+            }
+            return false;
+        });
 
         cm.validator(issues -> {
             AdventureValidator.validate(eventDefs.asMap(), mapDefs.asMap(), puzzleDefs.asMap(), variantDefs.asMap(),
@@ -202,7 +213,10 @@ public final class AdventureModule implements RpgModule {
         if (events != null) events.stopAll();
         if (treasure != null) treasure.cleanup();
         if (puzzles != null) puzzles.cleanup();
-        plugin.services().find(MobService.class).ifPresent(m -> m.variantHook(null));
+        plugin.services().find(MobService.class).ifPresent(m -> {
+            m.variantHook(null);
+            m.leashFreeHook(null);
+        });
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof AdventureMenu) p.closeInventory();
         }

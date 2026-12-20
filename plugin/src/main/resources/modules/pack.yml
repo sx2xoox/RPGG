@@ -19,6 +19,10 @@ host:
   # 클라이언트가 받을 기본 주소. 예: https://pack.example.com 또는 http://play.example.com:8163
   # 비우면 플레이어가 접속에 쓴 주소(서버 목록의 주소) + port 를 쓴다. 프록시/방화벽 뒤라면 반드시 지정.
   public-url: ""
+  # 미러 주소. public-url 이 비어 있고 미러에 이 팩(같은 sha1)이 올라가 있으면 플레이어는 여기서 받는다.
+  # 포트 개방 없이 외부 접속자도 받을 수 있다. 미러에 없거나 접속이 안 되면 자동으로 내장 서버 주소를 쓴다.
+  # tools/pack/publish_mirror.py 가 팩을 빌드할 때마다 올린다. 끄려면 "".
+  mirror-url: "https://resona-pack.pixlab.workers.dev"
   # 다운로드 경로: /<path>/<sha1>.zip
   path: resona-pack
   # 동시에 전송하는 최대 다운로드 수. 넘친 요청은 최대 45초 줄을 서서 기다리고, 그래도 자리가 없으면 503
@@ -33,8 +37,10 @@ host:
   # 팩 교체 후 이전 버전을 계속 내려주는 시간(초). 교체 직전에 다운로드를 시작한 클라이언트용.
   previous-grace-seconds: 600
   # 공유기 UPnP로 팩 포트를 자동 개방 시도 (가정용 서버에서 포트포워딩 없이 외부 접속자 다운로드 가능).
+  # 기본은 꺼짐(공유기 포트를 묻지 않고 여는 일이 없게). 켜면 1시간 임대로 열고 서버 종료 시 닫는다.
   # 실패하면 로그와 /rpgpack 상태에 이유가 남고, 수동 포트포워딩이 필요하다.
-  upnp: true
+  # 가장 확실한 방법은 source.mode: url 로 외부 주소(CDN)에서 받게 하는 것이다.
+  upnp: false
 
 delivery:
   enabled: true

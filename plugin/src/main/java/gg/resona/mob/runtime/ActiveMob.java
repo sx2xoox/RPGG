@@ -51,6 +51,8 @@ public final class ActiveMob implements Combatant {
     public final String zone;
     /** Leash anchor. Mutable: a returning mob that is hit re-anchors where it stands and fights on. */
     public Location home;
+    /** Where the mob spawned; re-anchoring never moves {@link #home} further than one leash from here. */
+    public final Location spawnHome;
     /** Soft leash range; {@code <= 0} = leashless (moving-event mobs never return home). */
     public final double leash;
     public final long spawnTick;
@@ -81,6 +83,8 @@ public final class ActiveMob implements Combatant {
     public long engagedSince = -1;
     public long lastTargetTick;
     public boolean evading;
+    /** The current return was caused by the unreachable check: a hit does not cancel it (no pillar pinning). */
+    public boolean evadeUnreachable;
     public long evadeSince;
     public long nextAttackTick;
     public long nextAmbientTick;
@@ -146,6 +150,7 @@ public final class ActiveMob implements Combatant {
         this.group = group;
         this.zone = zone;
         this.home = home.clone();
+        this.spawnHome = home.clone();
         this.leash = leash;
         this.spawnTick = spawnTick;
         this.baseStats = MobStats.build(level, rank, def.hpMult(), def.damageMult(), def.defenseMult(), def.resist(),
@@ -274,7 +279,9 @@ public final class ActiveMob implements Combatant {
         // A normal mob walking home stays hittable (a hit turns it back to fight); only a resetting boss,
         // a phase transition or a shield phase ignores damage. Leashless event mobs (caravan ambushes)
         // never get evade invulnerability, even with a boss def.
-        return (evading && LeashRules.evadeInvulnerable(boss != null, leash <= 0))
+        // A return forced by the unreachable check (target on a pillar) is invulnerable too, so it cannot be
+        // farmed from a spot the mob cannot reach.
+        return (evading && (evadeUnreachable || LeashRules.evadeInvulnerable(boss != null, leash <= 0)))
                 || now < invulnerableUntil || !shieldAdds.isEmpty();
     }
 

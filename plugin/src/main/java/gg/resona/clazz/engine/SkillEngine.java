@@ -847,6 +847,12 @@ public final class SkillEngine {
      * damage stays vanilla, but the swing now draws a slash band over its ground sector in the class
      * colour. Throttled to the family's swing period so click spam cannot flood particles.
      */
+    /**
+     * Vanilla melee hits one target within the 3-block entity reach (plus the vanilla sweep around it for
+     * swords): the slash is drawn at that reach with a narrow arc, so what players see is where they hit.
+     */
+    private static final double REACH = 3.0;
+
     public void meleeFx(PlayerSession s, ClassDef cls, WeaponFamily fam) {
         if (fam.basic() != WeaponFamily.BasicAttack.MELEE) return;
         Player p = s.player();
@@ -857,23 +863,23 @@ public final class SkillEngine {
         if (now - st.lastMeleeFxAt < period * 720) return;
         st.lastMeleeFxAt = now;
         switch (fam.type()) {
-            case GREATSWORD -> exec.fx().meleeSlash(p, 3.3, 135, cls.color(), true);
-            case SWORD_SHIELD -> exec.fx().meleeSlash(p, 2.7, 115, "secondary", false);
+            case GREATSWORD -> exec.fx().meleeSlash(p, REACH, 100, cls.color(), true);
+            case SWORD_SHIELD -> exec.fx().meleeSlash(p, REACH, 80, "secondary", false);
             case DAGGERS -> {
-                exec.fx().meleeSlash(p, 2.4, 95, cls.color(), false);
+                exec.fx().meleeSlash(p, REACH, 60, cls.color(), false);
                 // second, shorter slash a beat later: twin blades read as two cuts
                 exec.fx().later(2, () -> {
                     if (p.isValid() && !p.isDead()) {
-                        exec.fx().meleeSlash(p, 2.1, 80, "physical", false);
+                        exec.fx().meleeSlash(p, REACH - 0.3, 50, "physical", false);
                     }
                 });
             }
             case BELLHAMMER -> {
-                exec.fx().meleeSlash(p, 2.9, 90, "holy", true);
-                Location front = p.getLocation().add(Geometry.horizontal(p.getLocation().getYaw()).multiply(2.2)).add(0, 0.6, 0);
+                exec.fx().meleeSlash(p, REACH, 80, "holy", true);
+                Location front = p.getLocation().add(Geometry.horizontal(p.getLocation().getYaw()).multiply(REACH - 0.6)).add(0, 0.6, 0);
                 exec.fx().impact(front, "holy", 1.2);
             }
-            default -> exec.fx().meleeSlash(p, 2.7, 110, cls.color(), false);
+            default -> exec.fx().meleeSlash(p, REACH, 80, cls.color(), false);
         }
     }
 

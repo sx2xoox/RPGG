@@ -256,8 +256,14 @@ public final class BodyRigs {
                 continue;
             }
         }
-        for (ActiveMob m : awake) {
-            if (budget <= 0) break;
+        // Start at a rotating offset so that, when the budget runs out in a big crowd, a different slice of
+        // mobs misses the update each tick instead of the same ones freezing for good.
+        int n = awake.size();
+        if (n == 0) return;
+        ActiveMob[] list = awake.toArray(new ActiveMob[0]);
+        int start = (int) (tick % n);
+        for (int i = 0; i < n && budget > 0; i++) {
+            ActiveMob m = list[(start + i) % n];
             Rig r = rigs.get(m.uuid);
             if (r == null || r.deathStart >= 0 || Float.isNaN(r.attach)) continue;
             budget -= animate(r);

@@ -102,9 +102,13 @@ public final class PackService {
     private volatile String problem;
     private volatile boolean warnedNoHost;
     private volatile String upnpResult = "UPnP not tried";
+    /** Mirror base that was verified to serve the current pack hash; null = offer the embedded server. */
+    private volatile String mirrorOk;
+    private volatile String mirrorResult = "mirror not checked";
     private PackHttpServer.Settings httpSettings;
     private boolean replaying;
     private BukkitTask sweepTask;
+    private BukkitTask upnpTask;
     private volatile CompletableFuture<ReloadResult> reloading;
     private volatile boolean stopped;
 
@@ -257,18 +261,32 @@ public final class PackService {
         }
         router.publish(new PackRouter.Served(PackRouter.pathFor(cfg.hostPath, a.sha1()), a.sha1(), a.data()),
                 clock.millis(), cfg.graceSeconds * 1000L);
-        if (cfg.hostUpnp && cfg.hostPublicUrl.isEmpty()) {
+        checkMirror(cfg, PackRouter.pathFor(cfg.hostPath, a.sha1()), a.size());
+        if (cfg.hostUpnp && cfg.hostPublicUrl.isEmpty() && cfg.hostMirrorUrl.isEmpty()) {
             upnpResult = "UPnP trying";
             UpnpPortMapper.mapAsync(port).thenAccept(result -> {
                 upnpResult = result;
                 log.info("Pack: " + result);
             });
+            // Renew the finite lease before it runs out (async: the SOAP calls block for seconds).
+            if (upnpTask != null) upnpTask.cancel();
+            long every = (UpnpPortMapper.LEASE_SECONDS - 600) * 20L;
+            upnpTask = Bukkit.getScheduler().runTaskTimerAsynchronously(plugin,
+                    () -> UpnpPortMapper.mapAsync(port).thenAccept(r -> upnpResult = r), every, every);
         } else {
             upnpResult = cfg.hostPublicUrl.isEmpty() ? "UPnP off" : "public-url in use";
         }
     }
 
     private void stopHosting() {
+        if (upnpTask != null) {
+            upnpTask.cancel();
+            upnpTask = null;
+        }
+        if (http.running() && !"UPnP off".equals(upnpResult)) {
+            int port = http.port();
+            UpnpPortMapper.unmap(port);
+        }
         http.stop();
         httpSettings = null;
         router.clear();
@@ -391,6 +409,46 @@ public final class PackService {
         return http.port();
     }
 
+    /**
+     * Asks the mirror (async) whether it serves exactly this pack (same path, same size). Only then is it offered:
+     * a jar built after the last upload, or no network, falls back to the embedded server instead of a 404.
+     */
+    private void checkMirror(PackConfig cfg, String path, long size) {
+        mirrorOk = null;
+        if (!cfg.hostPublicUrl.isEmpty() || cfg.hostMirrorUrl.isEmpty()) {
+            mirrorResult = cfg.hostPublicUrl.isEmpty() ? "mirror off" : "public-url in use";
+            return;
+        }
+        String base = cfg.hostMirrorUrl.replaceAll("/+$", "");
+        URI uri = URI.create(base + path);
+        mirrorResult = "mirror checking " + uri;
+        java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5))
+                .followRedirects(java.net.http.HttpClient.Redirect.NORMAL).build()
+                .sendAsync(java.net.http.HttpRequest.newBuilder(uri).timeout(java.time.Duration.ofSeconds(8))
+                        .method("HEAD", java.net.http.HttpRequest.BodyPublishers.noBody()).build(),
+                        java.net.http.HttpResponse.BodyHandlers.discarding())
+                .whenComplete((res, err) -> {
+                    if (err != null) {
+                        mirrorResult = "mirror unreachable (" + err.getClass().getSimpleName() + "); offering the embedded server";
+                    } else if (res.statusCode() != 200) {
+                        mirrorResult = "mirror has no copy of this pack (HTTP " + res.statusCode() + "); offering the embedded server";
+                    } else {
+                        long len = res.headers().firstValueAsLong("content-length").orElse(-1);
+                        if (len >= 0 && size >= 0 && len != size) {
+                            mirrorResult = "mirror copy differs in size; offering the embedded server";
+                        } else {
+                            mirrorOk = base;
+                            mirrorResult = "mirror " + uri;
+                        }
+                    }
+                    log.info("Pack: " + mirrorResult);
+                });
+    }
+
+    public String mirrorResult() {
+        return mirrorResult;
+    }
+
     /** Last UPnP port-mapping result, for {@code /rpgpack} status. */
     public String upnpResult() {
         return upnpResult;
@@ -475,7 +533,8 @@ public final class PackService {
         if (!a.hosted()) return new Offer(packId(a.sha1()), URI.create(cfg.sourceUrl), a.sha1(), a.size());
         PackRouter.Served served = router.current();
         if (served == null || !http.running()) return null;
-        URI uri = UrlResolver.resolve(cfg.hostPublicUrl, virtualHost, Bukkit.getIp(), http.port(), served.path());
+        String base = !cfg.hostPublicUrl.isEmpty() ? cfg.hostPublicUrl : mirrorOk != null ? mirrorOk : "";
+        URI uri = UrlResolver.resolve(base, virtualHost, Bukkit.getIp(), http.port(), served.path());
         if (uri == null) {
             // Some clients send no handshake host (quick-play, IP-literal joins). Offering nothing would
             // silently bypass strict enforcement and leave the player without the pack, so fall back to

@@ -171,6 +171,7 @@ public final class MobBrain {
         }
         if (unreachable(m, t, now)) {
             startEvade(m, now);
+            m.evadeUnreachable = m.evading;
             return;
         }
         engine.affixes.tick(m, t, now);
@@ -215,9 +216,13 @@ public final class MobBrain {
         if (m.evading) {
             // A resetting boss cannot be pulled back; a normal mob that is hit or taunted on its way home
             // turns around and fights where it stands (re-anchored, so it does not immediately return again).
-            if (!LeashRules.hitCancelsEvade(m.boss != null, m.leash <= 0)) return;
+            if (!LeashRules.hitCancelsEvade(m.boss != null, m.leash <= 0) || m.evadeUnreachable) return;
             m.evading = false;
-            m.home = m.entity.getLocation();
+            // Re-anchor where it stands, but never drag the anchor more than one leash from the spawn point:
+            // repeated hits on the way home must not walk a mob into town.
+            Location here = m.entity.getLocation();
+            m.home = here.getWorld() == m.spawnHome.getWorld()
+                    && horizontalDistSq(here, m.spawnHome) <= m.leash * m.leash ? here : m.spawnHome.clone();
             m.leashBreachSince = -1;
             m.lostTargetSince = -1;
             m.plateDirty = true;
@@ -294,6 +299,11 @@ public final class MobBrain {
         // Leashless first: a boss-def mob spawned by a moving event (caravan ambush pool) must not get its
         // arena leash substituted back in — leash <= 0 means never return, whatever the def.
         if (m.leash <= 0) return LeashRules.Verdict.FIGHT;
+        // Chasing players who escort a cart: the fight moves with the cart, so the leash is suspended there.
+        if (m.boss == null && m.target != null && rt.leashFree(m.target.getLocation())) {
+            m.leashBreachSince = -1;
+            return LeashRules.Verdict.FIGHT;
+        }
         double leash = m.boss != null ? m.boss.spec.arenaRadius() + 4 : m.leash;
         Location at = m.entity.getLocation();
         if (at.getWorld() != m.home.getWorld()) return LeashRules.Verdict.EVADE;
@@ -350,6 +360,7 @@ public final class MobBrain {
         // the owning event despawns them on cleanup.
         if (m.evading || m.leash <= 0) return;
         m.evading = true;
+        m.evadeUnreachable = false;
         m.evadeSince = now;
         m.lostTargetSince = -1;
         m.leashBreachSince = -1;

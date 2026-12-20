@@ -245,6 +245,13 @@ public final class StanceController implements Listener {
         if (s != null) exit(s, false);
     }
 
+    /** The stance shows a client-only copy of the weapon; creative mode could turn that copy into a real item. */
+    @EventHandler
+    public void onGameMode(org.bukkit.event.player.PlayerGameModeChangeEvent e) {
+        PlayerSession s = plugin.sessions().get(e.getPlayer());
+        if (s != null) exit(s, false);
+    }
+
     @EventHandler
     public void onUnload(CharacterUnloadEvent e) {
         exit(e.session(), false);

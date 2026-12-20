@@ -5,7 +5,6 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.Socket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -28,7 +27,36 @@ public final class UpnpPortMapper {
             "<service>.*?<serviceType>(urn:schemas-upnp-org:service:WAN(?:IP|PPP)Connection:\\d+)</serviceType>.*?<controlURL>([^<]+)</controlURL>.*?</service>",
             Pattern.DOTALL);
 
+    /** Finite lease: a crashed or removed server does not leave the port open forever. Renewed by {@link #mapAsync}. */
+    public static final int LEASE_SECONDS = 3600;
+
+    /** Gateway control endpoint of the last successful mapping, for {@link #unmap}. */
+    private static volatile String[] lastMapping;
+
     private UpnpPortMapper() {
+    }
+
+    /** Removes the mapping made by {@link #map}; best effort, blocking up to a few seconds (call on disable). */
+    public static void unmap(int port) {
+        String[] last = lastMapping;
+        if (last == null) return;
+        lastMapping = null;
+        try {
+            String body = """
+                    <?xml version="1.0"?>
+                    <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+                    <s:Body><u:DeletePortMapping xmlns:u="%s">
+                    <NewRemoteHost></NewRemoteHost><NewExternalPort>%d</NewExternalPort><NewProtocol>TCP</NewProtocol>
+                    </u:DeletePortMapping></s:Body></s:Envelope>""".formatted(last[0], port);
+            HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build().send(
+                    HttpRequest.newBuilder(URI.create(last[1])).timeout(Duration.ofSeconds(2))
+                            .header("Content-Type", "text/xml; charset=\"utf-8\"")
+                            .header("SOAPAction", "\"" + last[0] + "#DeletePortMapping\"")
+                            .POST(HttpRequest.BodyPublishers.ofString(body)).build(),
+                    HttpResponse.BodyHandlers.discarding());
+        } catch (Exception ignored) {
+            // the lease expires on its own
+        }
     }
 
     /** Attempts the mapping off-thread; the future completes with a human-readable result. */
@@ -60,13 +88,14 @@ public final class UpnpPortMapper {
                 <NewRemoteHost></NewRemoteHost><NewExternalPort>%d</NewExternalPort><NewProtocol>TCP</NewProtocol>
                 <NewInternalPort>%d</NewInternalPort><NewInternalClient>%s</NewInternalClient>
                 <NewEnabled>1</NewEnabled><NewPortMappingDescription>RESONA resource pack</NewPortMappingDescription>
-                <NewLeaseDuration>0</NewLeaseDuration>
-                </u:AddPortMapping></s:Body></s:Envelope>""".formatted(serviceType, port, port, localIp);
+                <NewLeaseDuration>%d</NewLeaseDuration>
+                </u:AddPortMapping></s:Body></s:Envelope>""".formatted(serviceType, port, port, localIp, LEASE_SECONDS);
         HttpResponse<String> res = http.send(HttpRequest.newBuilder(control).timeout(Duration.ofSeconds(3))
                         .header("Content-Type", "text/xml; charset=\"utf-8\"")
                         .header("SOAPAction", "\"" + serviceType + "#AddPortMapping\"")
                         .POST(HttpRequest.BodyPublishers.ofString(body)).build(),
                 HttpResponse.BodyHandlers.ofString());
+        if (res.statusCode() == 200) lastMapping = new String[] {serviceType, control.toString()};
         return res.statusCode() == 200
                 ? "UPnP opened port " + port + " (" + localIp + ")"
                 : "UPnP refused (HTTP " + res.statusCode() + ") — forward " + port + " on the router";
@@ -91,8 +120,9 @@ public final class UpnpPortMapper {
     }
 
     private static String localAddressTowards(String host) throws IOException {
-        try (Socket socket = new Socket()) {
-            socket.connect(new InetSocketAddress(host, 80), 2000);
+        // UDP connect only picks the route; nothing is sent, so it works even when the router's port 80 is closed.
+        try (DatagramSocket socket = new DatagramSocket()) {
+            socket.connect(new InetSocketAddress(host, 1900));
             return socket.getLocalAddress().getHostAddress();
         }
     }
