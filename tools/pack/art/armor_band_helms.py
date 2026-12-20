@@ -1351,3 +1351,8 @@ HELMS["armor/bellwarden_oath_helmet"] = set_bellwarden
 HELMS["armor/ashen_choir_helmet"] = set_ashen_choir
 HELMS["armor/windrunner_helmet"] = set_windrunner
 HELMS["armor/prism_sage_helmet"] = set_prism_sage
+
+# the class sets of the endgame pass (commit 8ecbcc4): drawn in gear_unique_armor.py
+from gear_unique_armor import HELMS as _GU_HELMS  # noqa: E402
+
+HELMS.update(_GU_HELMS)

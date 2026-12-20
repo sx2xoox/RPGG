@@ -1,0 +1,26 @@
+# Mire Boatman's Anchor Line: tarred-to-bleached hemp rope whipped in set teal, iron eye stock, grapnel end - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  H: dye_linen.1
+  S: steel.2
+  T: set.2
+  h: dye_linen.2
+  s: ink.4
+  t: ink.2
+pixels: |
+  ........ooooo...
+  .......ohTooho..
+  ......ohHo..oHo.
+  .....otTo....oho
+  ....ohho.....oHo
+  ...otto......oho
+  ..oTTo......oSso
+  .osso........oSo
+  osSso.........o.
+  osso............
+  .oo.............
+  ................
+  ................
+  ................
+  ................
+  ................

@@ -10,7 +10,7 @@ pot_lid:
   item_level: [25, 150]
   rarity: legendary
   material: iron_sword
-  model: weapon/sword_shield_rustwood
+  model: weapon/pot_lid
   sell_value: 40
   implicits: [implicit_sword_shield]
   unique_affixes: [unique_pot_lid_1]
@@ -25,7 +25,7 @@ barracks_door:
   item_level: [70, 150]
   rarity: legendary
   material: netherite_sword
-  model: weapon/sword_shield_belfry
+  model: weapon/barracks_door
   sell_value: 40
   implicits: [implicit_sword_shield]
   unique_affixes: [unique_barracks_door_1]
@@ -40,7 +40,7 @@ fishmonger_knives:
   item_level: [25, 150]
   rarity: legendary
   material: iron_sword
-  model: weapon/daggers_rustwood
+  model: weapon/fishmonger_knives
   sell_value: 40
   implicits: [implicit_daggers]
   unique_affixes: [unique_fishmonger_knives_1]
@@ -55,7 +55,7 @@ crow_beaks:
   item_level: [60, 150]
   rarity: legendary
   material: diamond_sword
-  model: weapon/daggers_deep
+  model: weapon/crow_beaks
   sell_value: 40
   implicits: [implicit_daggers]
   unique_affixes: [unique_crow_beaks_1]
@@ -70,7 +70,7 @@ observatory_log:
   item_level: [25, 150]
   rarity: legendary
   material: book
-  model: weapon/tome_dunes
+  model: weapon/observatory_log
   sell_value: 40
   implicits: [implicit_tome]
   unique_affixes: [unique_observatory_log_1]
@@ -85,7 +85,7 @@ confiscated_hymnal:
   item_level: [80, 150]
   rarity: legendary
   material: book
-  model: weapon/tome_belfry
+  model: weapon/confiscated_hymnal
   sell_value: 40
   implicits: [implicit_tome]
   unique_affixes: [unique_confiscated_hymnal_1]
@@ -100,7 +100,7 @@ lighthouse_pole:
   item_level: [25, 150]
   rarity: legendary
   material: breeze_rod
-  model: weapon/bellstaff_dunes
+  model: weapon/lighthouse_pole
   sell_value: 40
   implicits: [implicit_bellstaff]
   unique_affixes: [unique_lighthouse_pole_1]
@@ -115,7 +115,7 @@ funeral_handbell:
   item_level: [60, 150]
   rarity: legendary
   material: breeze_rod
-  model: weapon/bellstaff_mire
+  model: weapon/funeral_handbell
   sell_value: 40
   implicits: [implicit_bellstaff]
   unique_affixes: [unique_funeral_handbell_1]
@@ -130,7 +130,7 @@ boatman_hook:
   item_level: [40, 150]
   rarity: legendary
   material: diamond_hoe
-  model: weapon/chain_sickle_mire
+  model: weapon/boatman_hook
   sell_value: 40
   implicits: [implicit_chain_sickle]
   unique_affixes: [unique_boatman_hook_1]
@@ -145,7 +145,7 @@ rat_fire_fans:
   item_level: [40, 150]
   rarity: legendary
   material: paper
-  model: weapon/twin_fans_fields
+  model: weapon/rat_fire_fans
   sell_value: 40
   implicits: [implicit_twin_fans]
   unique_affixes: [unique_rat_fire_fans_1]

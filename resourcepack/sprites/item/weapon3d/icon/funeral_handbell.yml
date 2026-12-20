@@ -1,0 +1,29 @@
+# Mire Bier Bell: lacquered pole in mourning cloth, bronze ritual handbell with prong crown, paper streamers, spirit lights - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  B: bronze.2
+  W: physical.1
+  b: bronze.3
+  c: common.2
+  f: mythic.3
+  k: ink.2
+  r: hp.1
+  s: frost.1
+  w: common.2
+pixels: |
+  .........ooooo..
+  ........okoooko.
+  .......okfWooko.
+  .......ofWfooro.
+  ......okWfoobBbo
+  .....okkowobBBbo
+  ....okkooWobBBbo
+  ...okko.owoBBBBo
+  ..occo.o.o.obboo
+  .occo.oso...oo..
+  okkoooso........
+  okoosoo.........
+  oo..o...........
+  ................
+  ................
+  ................
