@@ -18,9 +18,10 @@ rust_golem:
   weakness: lightning
   resist: {physical: 0.85}
   body:
+    hide_base: true
     shadow: 0.7
     parts:
-      - {model: mob_body/rust_golem, at: [0, 0.667, 0], scale: 1.333, walk: [mob_body/rust_golem_a, mob_body/rust_golem_b], attack: mob_body/rust_golem_atk}
+      - {model: mob_body/rust_golem_body, at: [0, 0.6665, 0], scale: 1.333, walk: [mob_body/rust_golem_body_a, mob_body/rust_golem_body_b], attack: mob_body/rust_golem_body_atk}
   loot: zone_rustwood_normal
   lore:
     - "쇠나무 사이에 서 있으면 그냥 고목처럼 보인다. 나무꾼들이 도끼를 대 보고 나서야 안다."
@@ -38,9 +39,10 @@ cog_spider:
   speed: 1.05
   codex: construct
   body:
+    hide_base: true
     shadow: 0.6
     parts:
-      - {model: mob_body/cog_spider, at: [0, 0.5, 0], scale: 1, walk: [mob_body/cog_spider_a, mob_body/cog_spider_b], attack: mob_body/cog_spider_atk}
+      - {model: mob_body/cog_spider_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/cog_spider_body_a, mob_body/cog_spider_body_b], attack: mob_body/cog_spider_body_atk}
   weakness: lightning
   loot: zone_rustwood_normal
   abilities:
@@ -61,10 +63,12 @@ rust_ooze:
   damage: 0.9
   codex: aberration
   body:
+    hide_base: true
     shadow: 0.3
     squash: true
+    death: fade
     parts:
-      - {model: mob_body/rust_ooze, at: [0, 0.185, 0], scale: 0.37}
+      - {model: mob_body/rust_ooze_body, at: [0, 0.185, 0], scale: 0.37, attack: mob_body/rust_ooze_body_atk}
   resist: {physical: 0.8, fire: 1.3}
   loot: zone_rustwood_normal
   lore:
@@ -85,9 +89,7 @@ rusted_logger:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/rusted_logger_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rusted_logger_rig_a, mob_body/rusted_logger_rig_b], attack: mob_body/rusted_logger_rig_atk}
-      - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
-      - {model: mob_body/rusted_logger_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/rusted_logger_body, at: [0, 0.6266, 0], scale: 1.2531, walk: [mob_body/rusted_logger_body_a, mob_body/rusted_logger_body_b], attack: mob_body/rusted_logger_body_atk}
   loot: zone_rustwood_normal
   lore:
     - "숲이 쇠로 변하던 해에 일하던 벌목 조. 도끼 날만큼은 아직 반짝인다."
@@ -106,10 +108,11 @@ clockwork_beetle:
   speed: 1.2
   codex: construct
   body:
+    hide_base: true
     shadow: 0.2
     parts:
-      - {model: mob_body/clockwork_beetle, at: [0, 0.192, 0], scale: 0.385, walk: [mob_body/clockwork_beetle_a, mob_body/clockwork_beetle_b]}
-      - {model: mob_body/clockwork_key, at: [0, 0.373, -0.024], scale: 0.385, spin: 90}
+      - {model: mob_body/clockwork_beetle_body, at: [0, 0.1925, 0], scale: 0.385, walk: [mob_body/clockwork_beetle_body_a, mob_body/clockwork_beetle_body_b], attack: mob_body/clockwork_beetle_body_atk}
+      - {model: mob_body/clockwork_beetle_body_key, at: [0, 0.2888, -0.0361], scale: 0.385, spin: 90}
   weakness: lightning
   loot: zone_rustwood_normal
   lore:
@@ -137,7 +140,7 @@ cog_hound:
     hide_base: true
     shadow: 0.4
     parts:
-      - {model: mob_body/cog_hound_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/cog_hound_rig_a, mob_body/cog_hound_rig_b], attack: mob_body/cog_hound_rig_atk}
+      - {model: mob_body/cog_hound_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/cog_hound_body_a, mob_body/cog_hound_body_b], attack: mob_body/cog_hound_body_atk}
 rust_sentry:
   name: 망루지기
   entity: skeleton
@@ -161,8 +164,7 @@ rust_sentry:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/rust_sentry_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rust_sentry_rig_a, mob_body/rust_sentry_rig_b], attack: mob_body/rust_sentry_rig_atk}
-      - {model: mob_body/rust_cog_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/rust_sentry_body, at: [0, 0.5263, 0], scale: 1.0526, walk: [mob_body/rust_sentry_body_a, mob_body/rust_sentry_body_b], attack: mob_body/rust_sentry_body_atk}
 scrap_colossus:
   name: 고철 거인
   entity: iron_golem
@@ -179,9 +181,10 @@ scrap_colossus:
   speed: 0.8
   codex: construct
   body:
+    hide_base: true
     shadow: 1.0
     parts:
-      - {model: mob_body/scrap_colossus, at: [0, 1.056, 0], scale: 1.056, walk: [mob_body/scrap_colossus_a, mob_body/scrap_colossus_b], attack: mob_body/scrap_colossus_atk}
+      - {model: mob_body/scrap_colossus_body, at: [0, 0.7899, 0], scale: 1.5799, walk: [mob_body/scrap_colossus_body_a, mob_body/scrap_colossus_body_b], attack: mob_body/scrap_colossus_body_atk}
   weakness: lightning
   loot: zone_rustwood_elite
   gold: [12, 22]
@@ -215,10 +218,9 @@ logger_foreman:
 # ---------------------------------------------------------------- 지역 보스
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.5
     parts:
-      - {model: mob_body/logger_foreman_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/logger_foreman_rig_a, mob_body/logger_foreman_rig_b], attack: mob_body/logger_foreman_rig_atk}
-      - {model: mob_body/logger_foreman_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/logger_foreman_body, at: [0, 0.7891, 0], scale: 1.5783, walk: [mob_body/logger_foreman_body_a, mob_body/logger_foreman_body_b], attack: mob_body/logger_foreman_body_atk}
 cog_queen_clocara:
   name: 톱니 여왕 클로카라
   entity: spider
@@ -230,11 +232,12 @@ cog_queen_clocara:
   speed: 0.95
   codex: construct
   body:
-    shadow: 0.7
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.6
     parts:
-      - {model: mob_body/clocara, at: [0, 0.295, 0], scale: 0.59, walk: [mob_body/clocara_a, mob_body/clocara_b], attack: mob_body/clocara_atk}
-      - {model: mob_body/clocara_sac, at: [0, 0.7375, -0.406], scale: 0.59}
-      - {model: mob_body/clocara_gear, at: [0, 0.57, 0.332], scale: 0.59, spin: 30}
+      - {model: mob_body/cog_queen_clocara_body, at: [0, 0.4076, 0], scale: 0.8152, walk: [mob_body/cog_queen_clocara_body_a, mob_body/cog_queen_clocara_body_b], attack: mob_body/cog_queen_clocara_body_atk}
+      - {model: mob_body/cog_queen_clocara_body_gear, at: [0, 1.1484, -0.2344], scale: 0.75, spin: 30}
   weakness: lightning
   loot: zone_rustwood_boss
   gold: [80, 130]
