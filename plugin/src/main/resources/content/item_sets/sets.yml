@@ -32,3 +32,19 @@ ashen_choir:
   bonuses:
     '2': {healing_percent: 0.15, health_regen: 25.0}
     '4': {holy_damage_percent: 0.2, cooldown_reduction: 0.08}
+
+mire_boatman:
+  name: 늪 뱃사공
+  flavor: [잿빛 늪 나루에서 삿대 대신 닻줄을 휘두르던 사공들의 차림. 늪에서 건져 올린 것 중에 사람이 아닌 것도 꽤 있었다.]
+  pieces: [mire_boatman_helmet, mire_boatman_chest, mire_boatman_legs, mire_boatman_boots, mire_boatman_weapon]
+  bonuses:
+    '2': {attack_speed_percent: 0.06, health_percent: 0.06}
+    '4': {lightning_damage_percent: 0.15, physical_damage_percent: 0.15}
+
+tightrope_troupe:
+  name: 줄광대
+  flavor: [마을마다 장대를 세우고 줄을 타던 떠돌이 광대패의 옷. 줄 위에서 부채를 펴면 아래 구경꾼들이 숨을 참았다.]
+  pieces: [tightrope_troupe_helmet, tightrope_troupe_chest, tightrope_troupe_legs, tightrope_troupe_boots, tightrope_troupe_weapon]
+  bonuses:
+    '2': {move_speed_percent: 0.06, dodge_chance: 0.04}
+    '4': {skill_damage_percent: 0.12, attack_speed_percent: 0.06}

@@ -308,3 +308,169 @@ ashen_choir_weapon:
   implicits: [implicit_bellhammer]
   bind: on_equip
   tags: [weapon, set]
+
+# 체인리퍼·윈드댄서 직업 세트 2종 x 5부위. 모델·옷 그림은 같은 지역 방어구·무기를 그대로 쓴다(새 그림 없음).
+
+mire_boatman_helmet:
+  name: 늪 뱃사공 삿갓
+  category: armor
+  slot: helmet
+  armor_type: light
+  classes: [lasher]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_helmet
+  model: armor/light_helmet_mire
+  equipment_asset: mire_light
+  sell_value: 14
+  set: mire_boatman
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+mire_boatman_chest:
+  name: 늪 뱃사공 도롱이
+  category: armor
+  slot: chest
+  armor_type: light
+  classes: [lasher]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_chestplate
+  model: armor/light_chest_mire
+  equipment_asset: mire_light
+  sell_value: 20
+  set: mire_boatman
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+mire_boatman_legs:
+  name: 늪 뱃사공 잠방이
+  category: armor
+  slot: legs
+  armor_type: light
+  classes: [lasher]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_leggings
+  model: armor/light_legs_mire
+  equipment_asset: mire_light
+  sell_value: 18
+  set: mire_boatman
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+mire_boatman_boots:
+  name: 늪 뱃사공 짚신
+  category: armor
+  slot: boots
+  armor_type: light
+  classes: [lasher]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_boots
+  model: armor/light_boots_mire
+  equipment_asset: mire_light
+  sell_value: 12
+  set: mire_boatman
+  implicits: [implicit_light]
+  bind: on_equip
+  tags: [armor, set]
+
+mire_boatman_weapon:
+  name: 늪 뱃사공 닻줄
+  category: weapon
+  weapon_type: whip
+  item_level: [25, 150]
+  rarity: legendary
+  material: lead
+  model: weapon/whip_mire
+  sell_value: 24
+  set: mire_boatman
+  implicits: [implicit_whip]
+  bind: on_equip
+  tags: [weapon, set]
+
+tightrope_troupe_helmet:
+  name: 줄광대 갓
+  category: armor
+  slot: helmet
+  armor_type: robe
+  classes: [dancer]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_helmet
+  model: armor/robe_helmet_dunes
+  equipment_asset: dunes_robe
+  sell_value: 14
+  set: tightrope_troupe
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+tightrope_troupe_chest:
+  name: 줄광대 두루마기
+  category: armor
+  slot: chest
+  armor_type: robe
+  classes: [dancer]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_chestplate
+  model: armor/robe_chest_dunes
+  equipment_asset: dunes_robe
+  sell_value: 20
+  set: tightrope_troupe
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+tightrope_troupe_legs:
+  name: 줄광대 바지
+  category: armor
+  slot: legs
+  armor_type: robe
+  classes: [dancer]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_leggings
+  model: armor/robe_legs_dunes
+  equipment_asset: dunes_robe
+  sell_value: 18
+  set: tightrope_troupe
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+tightrope_troupe_boots:
+  name: 줄광대 미투리
+  category: armor
+  slot: boots
+  armor_type: robe
+  classes: [dancer]
+  item_level: [25, 150]
+  rarity: legendary
+  material: leather_boots
+  model: armor/robe_boots_dunes
+  equipment_asset: dunes_robe
+  sell_value: 12
+  set: tightrope_troupe
+  implicits: [implicit_robe]
+  bind: on_equip
+  tags: [armor, set]
+
+tightrope_troupe_weapon:
+  name: 줄광대 합죽선
+  category: weapon
+  weapon_type: war_fan
+  item_level: [25, 150]
+  rarity: legendary
+  material: feather
+  model: weapon/war_fan_dunes
+  sell_value: 24
+  set: tightrope_troupe
+  implicits: [implicit_war_fan]
+  bind: on_equip
+  tags: [weapon, set]

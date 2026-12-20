@@ -1,0 +1,89 @@
+# 깊은 신화 유물 6종 (직업당 1, 기존 신화와 다른 스킬을 바꾼다). 90레벨부터, 균열 12단계 이상 수호자·월드 보스·벨카르에서만 나온다
+# (content/loot_tables/builds.yml builds_mythic_deep). skill_patch = content/engravings/mythic.yml 의 숨은 각인.
+
+mythic_anvil_horn:
+  items: [mythic_anvil_horn]
+  name: 두 번 떨어지는 쇠
+  description: [도약 강타가 내려앉고 0.8초 뒤 같은 자리에 한 번 더 떨어진다(위력 70%, 반경 4칸). 기절한 적에게 주는 피해가 15% 늘어난다. 기절한 적을 스킬로 맞히면 5초 동안 최대 생명력 5%의 보호막을 얻는다(4초에 한 번).]
+  axis: [melee, tank]
+  skill_patch: [mythic_vanguard_leap_twice]
+  modifiers:
+    - {type: dealing, multiplier: 1.15, when: {target_status: stun}}
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {source: skill, target_status: stun}
+      do:
+        - {type: shield, to: self, percent: 0.05, duration: 5}
+
+mythic_slow_fuse:
+  items: [mythic_slow_fuse]
+  name: 늦게 붙는 불
+  description: [화약 화살이 터지고 0.75초 뒤 같은 자리에서 한 번 더 크게 터진다(위력 60%, 반경 3.5칸). 화상 입은 적에게 주는 피해가 12% 늘어난다. 화상 입은 적을 스킬로 맞히면 3초 동안 약화를 건다(3초에 한 번).]
+  axis: [ranged, dot]
+  skill_patch: [mythic_seeker_late_blast]
+  modifiers:
+    - {type: dealing, multiplier: 1.12, when: {target_status: burn}}
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {source: skill, target_status: burn}
+      do:
+        - {type: status, effect: weaken, duration: 3}
+
+mythic_eaves_icicle:
+  items: [mythic_eaves_icicle]
+  name: 처마 끝에서 떨어진다
+  description: [서리 창이 맞힌 적에게서 근처 적 셋에게 차례로 튄다(튈 때마다 위력 15% 감소). 생명력이 30% 아래인 적을 냉기로 맞히면 얼음째 부서져 반경 2칸에 무기 피해 120% 냉기 피해를 준다(3초에 한 번).]
+  axis: [element, ranged]
+  skill_patch: [mythic_arcanist_lance_chain]
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {element: frost, target_below_health: 0.3}
+      do:
+        - {type: burst, element: frost, coefficient: 1.2, radius: 2}
+
+mythic_cracked_gong:
+  items: [mythic_cracked_gong]
+  name: 한 번 치면 두 번 운다
+  description: [울림 파동이 1초 뒤 한 번 더 지나간다(위력 80%). 스킬로 적을 맞히면 반경 6칸의 아군이 3초 동안 재생을 얻고 공명력이 1.5% 찬다(6초에 한 번).]
+  axis: [support, element]
+  skill_patch: [mythic_cantor_wave_twice]
+  procs:
+    - trigger: hit
+      icd: 6
+      when: {source: skill}
+      do:
+        - {type: status, to: allies, radius: 6, effect: regen, duration: 3}
+        - {type: mana, to: allies, radius: 6, percent: 0.015}
+
+mythic_rod_grip:
+  items: [mythic_rod_grip]
+  name: 벼락 받는 손
+  description: [벽력이 앞쪽 대신 내 둘레 5칸에 터지고, 1초 뒤 한 번 더 울린다(두 번째는 위력 50%). 감전된 적에게 주는 피해가 12% 늘어난다. 감전이 3중첩 이상 쌓인 적을 맞히면 1초 동안 묶는다(4초에 한 번).]
+  axis: [status, element]
+  skill_patch: [mythic_lasher_clap_ring, mythic_lasher_clap_again]
+  modifiers:
+    - {type: dealing, multiplier: 1.12, when: {target_status: shock}}
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {target_status: shock, min_stacks: 3}
+      do:
+        - {type: status, effect: bind, duration: 1}
+
+mythic_frost_rib:
+  items: [mythic_frost_rib]
+  name: 찬바람 등지기
+  description: [삭풍이 앞쪽 대신 내 둘레 5.5칸을 휩쓸고, 0.75초 뒤 한 번 더 분다(두 번째는 위력 40%). 냉기 걸린 적에게 받는 피해가 10% 줄어든다. 냉기 스킬로 적을 맞히면 3초 동안 최대 생명력 4%의 보호막을 얻는다(4초에 한 번).]
+  axis: [element, tank]
+  skill_patch: [mythic_dancer_north_ring, mythic_dancer_north_again]
+  modifiers:
+    - {type: taking, multiplier: 0.9, when: {target_status: chill}}
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {source: skill, element: frost}
+      do:
+        - {type: shield, to: self, percent: 0.04, duration: 3}

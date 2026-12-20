@@ -82,9 +82,9 @@ class ItemContentTest {
     void legendariesSetsAndMaterials() {
         long named = c.items.values().stream().filter(d -> d.rarity() == Rarity.LEGENDARY && d.setId() == null
                 && d.weaponType() != null && !d.uniqueAffixes().isEmpty()).count();
-        assertEquals(18, named);
+        assertEquals(28, named);   // 18 primary-family + 10 alt-family legendaries (legendary_weapons_alt.yml)
         c.items.values().stream().filter(d -> d.hasTag("named")).forEach(d -> assertFalse(d.flavor().isEmpty(), d.id()));
-        assertEquals(7, c.sets.size());   // 4 armor sets + 3 accessory sets (content/item_sets/builds.yml)
+        assertEquals(10, c.sets.size());   // 6 class armor sets + 4 accessory sets (content/item_sets/builds.yml)
         c.sets.values().forEach(s -> {
             assertTrue(s.bonuses().containsKey(2) && s.bonuses().containsKey(4), s.id());
             s.pieces().forEach(p -> assertEquals(s.id(), c.items.get(p).setId(), p));

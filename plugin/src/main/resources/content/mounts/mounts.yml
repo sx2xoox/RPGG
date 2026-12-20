@@ -29,6 +29,7 @@ mire_buffalo:
   sources:
     - {type: reputation, faction: wildbloom, rank: 6}
     - {type: tokens, cost: 45}
+    - {type: season, season: s2_thaw, tier: 40}
 
 dune_strider:
   name: 사구 활보새
@@ -44,6 +45,7 @@ dune_strider:
   sources:
     - {type: reputation, faction: glass_consortium, rank: 5}
     - {type: tokens, cost: 40}
+    - {type: season, season: s3_dry_wind, tier: 40}
 
 clockwork_stag:
   name: 태엽 사슴
@@ -59,6 +61,7 @@ clockwork_stag:
   sources:
     - {type: craft, recipe: smith_mount_clockwork_stag}
     - {type: drop, table: zone_rustwood_boss}
+    - {type: season, season: s4_windup, tier: 40}
 
 frost_wolf:
   name: 흰갈기 늑대
@@ -90,3 +93,4 @@ brass_horse:
     - {type: drop, table: world_boss}
     - {type: achievement, id: combat_herald, tier: 2}
     - {type: tokens, cost: 60}
+    - {type: season, season: s5_casting, tier: 40}

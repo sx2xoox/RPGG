@@ -42,6 +42,8 @@ class ReputationSeasonUniquePathTest {
 
     static final List<String> ACCESSORIES = List.of("echo_collector_ring", "pilgrim_handbell", "rampart_stone",
             "keen_eye_ring", "festering_ring", "falconer_plume");
+    /** Season-only legendary accessories (tier 45), one new effect per season after the first. */
+    static final List<String> SEASONAL = List.of("wet_prayer_beads", "caravan_guide_ring", "windup_key_amulet", "founder_ring");
     static final List<String> SET_PIECES = List.of(
             "echo_keeper_ring_a", "echo_keeper_ring_b", "echo_keeper_amulet", "echo_keeper_relic",
             "edge_tempo_ring_a", "edge_tempo_ring_b", "edge_tempo_amulet", "edge_tempo_relic",
@@ -123,7 +125,8 @@ class ReputationSeasonUniquePathTest {
         ContentIssues issues = new ContentIssues();
         Map<String, SeasonDef> seasons = load("seasons", new SeasonParser(() -> new SeasonParser.Clock(ZoneId.of("Asia/Seoul"), 6)), issues);
         assertEquals(0, issues.errorCount(), () -> "content errors: " + issues.all());
-        assertTrue(seasons.size() >= 2);
+        assertTrue(seasons.size() >= 5);
+        java.util.Set<String> seasonal = new java.util.HashSet<>();
         for (SeasonDef s : seasons.values()) {
             long rubbing = 0, vivid = 0;
             List<SeasonDef.Reward> accessories = new java.util.ArrayList<>();
@@ -131,13 +134,14 @@ class ReputationSeasonUniquePathTest {
                 if (r.kind() != SeasonDef.RewardKind.ITEM) continue;
                 if (r.id().equals("engraving_rubbing")) rubbing += r.amount();
                 if (r.id().equals("engraving_rubbing_vivid")) vivid += r.amount();
-                if (ACCESSORIES.contains(r.id())) accessories.add(r);
+                if (ACCESSORIES.contains(r.id()) || SEASONAL.contains(r.id())) accessories.add(r);
             }
             assertTrue(rubbing >= 1, s.id() + " pays no rubbing");
             assertTrue(vivid >= 1, s.id() + " pays no vivid rubbing");
             assertEquals(1, accessories.size(), s.id() + " pays exactly one unique accessory");
             assertTrue(accessories.get(0).tier() >= 40, s.id() + " accessory is a high-tier reward");
             assertEquals(1, accessories.get(0).amount());
+            assertTrue(seasonal.add(accessories.get(0).id()), s.id() + " repeats another season's accessory");
         }
     }
 

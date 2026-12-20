@@ -362,3 +362,83 @@ unique_last_dance_2:
   tiers:
   - {ilvl: 85, min: 0.181, max: 0.212}
   - {ilvl: 100, min: 0.212, max: 0.25}
+
+# 보조 무기 계열·사슬낫·쌍선 전설 10종(content/items/legendary_weapons_alt.yml). 한 줄만 수치, 나머지는 고유 효과.
+
+unique_pot_lid_1:
+  kind: unique
+  stat: vitality
+  tiers:
+  - {ilvl: 25, min: 71, max: 84}
+  - {ilvl: 70, min: 87, max: 102}
+  - {ilvl: 100, min: 102, max: 120}
+
+unique_barracks_door_1:
+  kind: unique
+  stat: damage_reduction
+  tiers:
+  - {ilvl: 70, min: 0.058, max: 0.068}
+  - {ilvl: 100, min: 0.068, max: 0.08}
+
+unique_fishmonger_knives_1:
+  kind: unique
+  stat: dexterity
+  tiers:
+  - {ilvl: 25, min: 71, max: 84}
+  - {ilvl: 70, min: 87, max: 102}
+  - {ilvl: 100, min: 102, max: 120}
+
+unique_crow_beaks_1:
+  kind: unique
+  stat: attack_speed_percent
+  tiers:
+  - {ilvl: 60, min: 0.13, max: 0.153}
+  - {ilvl: 70, min: 0.145, max: 0.17}
+  - {ilvl: 100, min: 0.17, max: 0.2}
+
+unique_observatory_log_1:
+  kind: unique
+  stat: intelligence
+  tiers:
+  - {ilvl: 25, min: 71, max: 84}
+  - {ilvl: 70, min: 87, max: 102}
+  - {ilvl: 100, min: 102, max: 120}
+
+unique_confiscated_hymnal_1:
+  kind: unique
+  stat: skill_damage_percent
+  tiers:
+  - {ilvl: 80, min: 0.17, max: 0.2}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_lighthouse_pole_1:
+  kind: unique
+  stat: spirit
+  tiers:
+  - {ilvl: 25, min: 71, max: 84}
+  - {ilvl: 70, min: 87, max: 102}
+  - {ilvl: 100, min: 102, max: 120}
+
+unique_funeral_handbell_1:
+  kind: unique
+  stat: healing_percent
+  tiers:
+  - {ilvl: 60, min: 0.15, max: 0.176}
+  - {ilvl: 70, min: 0.165, max: 0.195}
+  - {ilvl: 100, min: 0.212, max: 0.25}
+
+unique_boatman_hook_1:
+  kind: unique
+  stat: armor_penetration
+  tiers:
+  - {ilvl: 40, min: 0.1, max: 0.12}
+  - {ilvl: 70, min: 0.145, max: 0.17}
+  - {ilvl: 100, min: 0.17, max: 0.2}
+
+unique_rat_fire_fans_1:
+  kind: unique
+  stat: fire_damage_percent
+  tiers:
+  - {ilvl: 40, min: 0.17, max: 0.2}
+  - {ilvl: 70, min: 0.253, max: 0.297}
+  - {ilvl: 100, min: 0.297, max: 0.35}

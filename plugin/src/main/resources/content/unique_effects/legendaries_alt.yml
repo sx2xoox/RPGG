@@ -1,0 +1,139 @@
+# 전설 무기 10종(content/items/legendary_weapons_alt.yml)의 고유 효과. 형식: docs/modules/diversity_builds.md §3.2
+# 비어 있던 무기 계열마다 결이 다른 둘을 둔다: 검과 방패(맞받아치기 / 파티 방벽), 쌍단검(처형 연쇄 / 스킬-기본 공격 엮기),
+# 마도서(처치 연쇄 번개 / 침묵 역이용), 성종 지팡이(먼 거리 치유 / 소환), 사슬낫(묶기 연계), 쌍선(박자 화염).
+
+pot_lid:
+  items: [pot_lid]
+  name: 국 끓는 소리
+  description: [피해를 받으면 방패로 되받아쳐 반경 3칸에 무기 피해 70% 물리 피해를 준다. (2초에 한 번) 4칸 안의 적에게 받는 피해가 8% 줄어든다.]
+  axis: [tank, melee]
+  modifiers:
+    - {type: taking, multiplier: 0.92, when: {max_distance: 4}}
+  procs:
+    - trigger: damaged
+      icd: 2
+      do:
+        - {type: burst, element: physical, coefficient: 0.7, radius: 3, at: self}
+
+barracks_door:
+  items: [barracks_door]
+  name: 문 걸어 잠그기
+  description: [생명력이 40% 아래로 떨어지면 나와 반경 6칸의 아군이 6초 동안 최대 생명력 12%의 보호막과 견고를 얻는다. (40초에 한 번) 보호막이 있는 동안 받는 피해가 6% 줄어든다.]
+  axis: [tank, support]
+  modifiers:
+    - {type: taking, multiplier: 0.94, when: {self_status: shield}}
+  procs:
+    - trigger: low_health
+      threshold: 0.4
+      icd: 40
+      do:
+        - {type: shield, to: allies, radius: 6, percent: 0.12, duration: 6}
+        - {type: status, to: allies, radius: 6, effect: fortify, duration: 6}
+
+fishmonger_knives:
+  items: [fishmonger_knives]
+  name: 다음 손님
+  description: [생명력이 30% 아래인 적에게 주는 피해가 15% 늘어난다. 적을 쓰러뜨리면 모든 스킬의 재사용 대기 시간이 0.7초 줄고 1.5초 동안 신속을 얻는다. (1초에 한 번)]
+  axis: [melee]
+  modifiers:
+    - {type: dealing, multiplier: 1.15, when: {target_below_health: 0.3}}
+  procs:
+    - trigger: kill
+      icd: 1
+      do:
+        - {type: cooldown, amount: 0.7}
+        - {type: status, to: self, effect: haste, duration: 1.5}
+
+crow_beaks:
+  items: [crow_beaks]
+  name: 치고 빠지기
+  description: [스킬을 쓰면 2초 동안 강화를 얻는다. (5초에 한 번) 강화 중에는 기본 공격이 출혈을 1중첩 남긴다. (0.5초에 한 번)]
+  axis: [dot, melee]
+  procs:
+    - trigger: cast
+      icd: 5
+      do:
+        - {type: status, to: self, effect: empower, duration: 2}
+    - trigger: hit
+      icd: 0.5
+      when: {source: basic, self_status: empower}
+      do:
+        - {type: status, effect: bleed, duration: 5}
+
+observatory_log:
+  items: [observatory_log]
+  name: 벼락 또 벼락
+  description: [적을 쓰러뜨리면 쓰러진 자리에서 번개가 근처 적에게 네 번 튄다. 첫 번째는 무기 피해 70%, 튈 때마다 15%씩 약해진다. (1초에 한 번)]
+  axis: [element]
+  procs:
+    - trigger: kill
+      icd: 1
+      do:
+        - {type: chain, element: lightning, coefficient: 0.7, jumps: 4, range: 6, falloff: 0.85}
+
+confiscated_hymnal:
+  items: [confiscated_hymnal]
+  name: 가사 없는 노래
+  description: [침묵에 걸린 적에게 주는 피해가 20% 늘어난다. 치명타가 터지면 그 적을 1.5초 동안 침묵시킨다. (5초에 한 번)]
+  axis: [status, crit]
+  modifiers:
+    - {type: dealing, multiplier: 1.2, when: {target_status: silence}}
+  procs:
+    - trigger: crit
+      icd: 5
+      do:
+        - {type: status, effect: silence, duration: 1.5}
+
+lighthouse_pole:
+  items: [lighthouse_pole]
+  name: 안개 속 불빛
+  description: [10칸 넘게 떨어진 적을 스킬로 맞히면 그 적 둘레 3칸에 무기 피해 60% 신성 피해를 주고, 나와 반경 6칸의 아군이 최대 생명력의 2%만큼 회복한다. (3초에 한 번)]
+  axis: [ranged, support]
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {source: skill, min_distance: 10}
+      do:
+        - {type: burst, element: holy, coefficient: 0.6, radius: 3}
+        - {type: heal, to: allies, radius: 6, percent: 0.02}
+
+funeral_handbell:
+  items: [funeral_handbell]
+  name: 따라 걷는 이들
+  description: [스킬을 쓰면 요령 소리에 혼이 하나 따라붙어 10초 동안 1.5초마다 가까운 적에게 무기 피해 40% 신성 피해를 준다. 동시에 둘까지. 그때 반경 6칸의 아군이 3초 동안 재생을 얻는다. (8초에 한 번)]
+  axis: [summon, support]
+  procs:
+    - trigger: cast
+      icd: 8
+      do:
+        - {type: summon, summon: bell_spirit, duration: 10, interval: 30, coefficient: 0.4, radius: 8, max: 2, element: holy}
+        - {type: status, to: allies, radius: 6, effect: regen, duration: 3}
+
+boatman_hook:
+  items: [boatman_hook]
+  name: 끌어다 대기
+  description: [묶인 적에게 치명타를 넣으면 출혈을 2중첩 건다. (1.5초에 한 번) 적을 쓰러뜨리면 반경 4칸의 적을 1초 동안 묶는다. (4초에 한 번)]
+  axis: [status, dot]
+  procs:
+    - trigger: crit
+      icd: 1.5
+      when: {target_status: bind}
+      do:
+        - {type: status, effect: bleed, stacks: 2, duration: 5}
+    - trigger: kill
+      icd: 4
+      do:
+        - {type: status, to: enemies, radius: 4, effect: bind, duration: 1}
+
+rat_fire_fans:
+  items: [rat_fire_fans]
+  name: 쥐불 돌리기
+  description: [박자가 쌓인 동안 스킬로 적을 맞히면 그 자리에서 불씨가 돌아 반경 3칸에 무기 피해 60% 화염 피해를 주고 화상을 건다. (2.5초에 한 번)]
+  axis: [element, dot]
+  procs:
+    - trigger: hit
+      icd: 2.5
+      when: {source: skill, self_status: tempo}
+      do:
+        - {type: burst, element: fire, coefficient: 0.6, radius: 3}
+        - {type: status, to: enemies, radius: 3, effect: burn, duration: 3}

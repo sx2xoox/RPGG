@@ -1,0 +1,58 @@
+# 시즌 전설 장신구의 고유 효과(시즌 45단계, 시즌마다 하나). 형식: docs/modules/diversity_builds.md §3.2
+# 첫서리=곪은 가시 반지(accessories.yml). 그 뒤 시즌마다 축이 겹치지 않게 하나씩 새로 둔다.
+
+wet_prayer_beads:
+  items: [wet_prayer_beads]
+  name: 늪물 번지듯
+  description: [약화된 적에게 주는 피해가 8% 늘어난다. 약화된 적을 맞히면 그 약화가 반경 4칸의 다른 적에게 번진다. (3초에 한 번) 치명타가 터지면 약화를 건다. (6초에 한 번)]
+  axis: [status]
+  modifiers:
+    - {type: dealing, multiplier: 1.08, when: {target_status: weaken}}
+  procs:
+    - trigger: hit
+      icd: 3
+      when: {target_status: weaken}
+      do:
+        - {type: spread, effects: [weaken], radius: 4, duration: 4}
+    - trigger: crit
+      icd: 6
+      do:
+        - {type: status, effect: weaken, duration: 3}
+
+caravan_guide_ring:
+  items: [caravan_guide_ring]
+  name: 신기루 깨기
+  description: [10칸 넘게 떨어진 적에게 치명타를 넣으면 그 적 둘레 3칸에 유리 파편이 터져 무기 피해 70% 물리 피해를 주고 출혈을 남긴다. (2.5초에 한 번)]
+  axis: [ranged, crit]
+  procs:
+    - trigger: crit
+      icd: 2.5
+      when: {min_distance: 10}
+      do:
+        - {type: burst, element: physical, coefficient: 0.7, radius: 3}
+        - {type: status, to: enemies, radius: 3, effect: bleed, duration: 5}
+
+windup_key_amulet:
+  items: [windup_key_amulet]
+  name: 건드리면 튀어나온다
+  description: [피해를 받으면 태엽 방울새가 하나 튀어나와 8초 동안 1초마다 가까운 적에게 무기 피해 40% 물리 피해를 준다. 동시에 둘까지. (5초에 한 번)]
+  axis: [summon, tank]
+  procs:
+    - trigger: damaged
+      icd: 5
+      do:
+        - {type: summon, summon: clockwork_finch, duration: 8, interval: 20, coefficient: 0.4, radius: 8, max: 2, element: physical}
+
+founder_ring:
+  items: [founder_ring]
+  name: 쇳물 두른 손
+  description: [보호막이 있는 동안 주는 피해가 10% 늘어난다. 보호막이 있을 때 피해를 받으면 반경 4칸에 무기 피해 80% 신성 피해를 준다. (3초에 한 번)]
+  axis: [tank, element]
+  modifiers:
+    - {type: dealing, multiplier: 1.1, when: {self_status: shield}}
+  procs:
+    - trigger: damaged
+      icd: 3
+      when: {self_status: shield}
+      do:
+        - {type: burst, element: holy, coefficient: 0.8, radius: 4, at: self}

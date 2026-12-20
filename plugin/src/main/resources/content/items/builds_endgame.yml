@@ -1,0 +1,209 @@
+# RESONA 엔딩 뒤 성장용 빌드 아이템(docs/modules/diversity_builds.md §3.1): 깊은 신화 유물, 시즌 전설 장신구, 굴 광부 장신구 세트.
+# 고유 효과는 content/unique_effects/{mythics_deep,seasonal,sets}.yml 이 아이템 id 로 붙인다. 모델은 기존 지역 장신구·유물 모델을 쓴다.
+
+# ------------------------------------------------------------------ 깊은 신화 유물 (직업당 1, 90레벨부터)
+
+mythic_anvil_horn:
+  name: 모루뿔
+  category: relic
+  classes: [vanguard]
+  item_level: [90, 150]
+  rarity: mythic
+  material: iron_ingot
+  model: relic/relic_rustwood
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_bulwark]
+  bind: on_equip
+  flavor: 톱니골 대장간 모루에서 부러져 나온 뿔. 대장장이는 "망치가 두 번 떨어졌다"고만 했다. 쥐고 뛰어내리면 땅이 한 박자 늦게 한 번 더 꺼진다.
+  tags: [relic, mythic, named]
+
+mythic_slow_fuse:
+  name: 덜 탄 화승
+  category: relic
+  classes: [seeker]
+  item_level: [90, 150]
+  rarity: mythic
+  material: string
+  model: relic/relic_dunes
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_echo]
+  bind: on_equip
+  flavor: 대상관 화약고 터진 자리에서 반쯤 타다 만 채로 나온 화승. 불을 붙이면 꺼진 줄 알았을 때 다시 탄다. 상회는 그 뒤로 화약고를 사구 반대편에 지었다.
+  tags: [relic, mythic, named]
+
+mythic_eaves_icicle:
+  name: 처마 고드름
+  category: relic
+  classes: [arcanist]
+  item_level: [90, 150]
+  rarity: mythic
+  material: prismarine_shard
+  model: relic/relic_tundra
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_resonance]
+  bind: on_equip
+  flavor: 종지기 야영지 막사 처마에서 딴 고드름. 침묵이 걷힌 봄에도 이것만 안 녹았다. 손에 쥐면 손금을 따라 서리가 번진다.
+  tags: [relic, mythic, named]
+
+mythic_cracked_gong:
+  name: 깨진 징
+  category: relic
+  classes: [cantor]
+  item_level: [90, 150]
+  rarity: mythic
+  material: copper_ingot
+  model: relic/relic_mire
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_haste]
+  bind: on_equip
+  flavor: 늪 수도원 풍물패가 치던 징. 이백 년 전 마지막으로 치다 금이 갔다. 지금은 한 번 치면 꼭 두 번 운다. 수도원 사람들은 그게 원래 소리라고 우긴다.
+  tags: [relic, mythic, named]
+
+mythic_rod_grip:
+  name: 피뢰침 손잡이
+  category: relic
+  classes: [lasher]
+  item_level: [90, 150]
+  rarity: mythic
+  material: lightning_rod
+  model: relic/relic_deep
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_ruin]
+  bind: on_equip
+  flavor: 무너진 종탑 꼭대기 피뢰침을 끊어다 손잡이로 감았다. 벼락을 백 번은 받았다는데 아직 뜨겁다. 맨손으로 쥐었다가 손바닥에 무늬가 남은 사람이 셋이다.
+  tags: [relic, mythic, named]
+
+mythic_frost_rib:
+  name: 서리 앉은 부채살
+  category: relic
+  classes: [dancer]
+  item_level: [90, 150]
+  rarity: mythic
+  material: bamboo
+  model: relic/relic_resonant
+  sell_value: 80
+  implicits: [implicit_relic]
+  unique_affixes: [mythic_vigor]
+  bind: on_equip
+  flavor: 설원에서 얼어 죽은 춤꾼 손에 쥐여 있던 부채살 하나. 다른 살은 다 부러졌는데 이것만 남았다. 펴면 등 뒤로 찬바람이 먼저 돈다.
+  tags: [relic, mythic, named]
+
+# ------------------------------------------------------------------ 시즌 전설 장신구 (시즌 45단계, 시즌마다 하나)
+
+wet_prayer_beads:
+  name: 젖은 염주
+  category: accessory
+  slot: amulet
+  item_level: [45, 150]
+  rarity: legendary
+  material: string
+  model: accessory/amulet_mire
+  sell_value: 30
+  implicits: [implicit_amulet]
+  bind: on_equip
+  flavor: 늪 얼음이 갈라진 날 바닥에서 떠오른 염주. 순례단 할머니가 말린다고 난롯가에 걸어 뒀는데 사흘째 물이 뚝뚝 떨어진다. 해빙 시즌 보상.
+  tags: [accessory, legendary, named, seasonal]
+
+caravan_guide_ring:
+  name: 대상 길잡이 반지
+  category: accessory
+  slot: ring
+  item_level: [45, 150]
+  rarity: legendary
+  material: gold_nugget
+  model: accessory/ring_dunes
+  sell_value: 30
+  implicits: [implicit_ring]
+  bind: on_equip
+  flavor: 사구 대상단 길잡이가 대대로 물려 끼던 반지. 알에 신기루가 비치면 그쪽은 가지 말라는 뜻이었다. 요즘 길잡이는 그쪽에 대고 활을 쏜다. 마른 바람 시즌 보상.
+  tags: [accessory, legendary, named, seasonal]
+
+windup_key_amulet:
+  name: 태엽 열쇠 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [45, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/amulet_rustwood
+  sell_value: 30
+  implicits: [implicit_amulet]
+  bind: on_equip
+  flavor: 톱니골 시계탑을 다시 감던 날 장인 조합이 돌린 열쇠. 목에 걸고 다니다 누가 툭 치면 안에서 방울새가 튀어나온다. 장인들은 그걸 보안 장치라고 부른다. 태엽 시즌 보상.
+  tags: [accessory, legendary, named, seasonal]
+
+founder_ring:
+  name: 주물공 반지
+  category: accessory
+  slot: ring
+  item_level: [45, 150]
+  rarity: legendary
+  material: copper_ingot
+  model: accessory/ring_belfry
+  sell_value: 30
+  implicits: [implicit_ring]
+  bind: on_equip
+  flavor: 새 종을 부은 날 주물공들이 거푸집 둘레에 흘린 쇳물로 만든 반지. 하나같이 모양이 삐뚤다. 데인 자국이 있는 손가락에만 맞는다는 말이 있다. 주물 시즌 보상.
+  tags: [accessory, legendary, named, seasonal]
+
+# ------------------------------------------------------------------ 굴 광부 장신구 세트 (반지 둘·목걸이·유물, 직업 무관)
+
+deep_miner_ring_a:
+  name: 굴 광부 쇠반지
+  category: accessory
+  slot: ring
+  item_level: [60, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/ring_deep
+  sell_value: 20
+  set: deep_miner
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+deep_miner_ring_b:
+  name: 굴 광부 구리반지
+  category: accessory
+  slot: ring
+  item_level: [60, 150]
+  rarity: legendary
+  material: copper_ingot
+  model: accessory/ring_tundra
+  sell_value: 20
+  set: deep_miner
+  implicits: [implicit_ring]
+  bind: on_equip
+  tags: [accessory, set]
+
+deep_miner_amulet:
+  name: 굴 광부 호루라기
+  category: accessory
+  slot: amulet
+  item_level: [60, 150]
+  rarity: legendary
+  material: iron_nugget
+  model: accessory/amulet_deep
+  sell_value: 22
+  set: deep_miner
+  implicits: [implicit_amulet]
+  bind: on_equip
+  tags: [accessory, set]
+
+deep_miner_relic:
+  name: 굴 광부 안전등
+  category: relic
+  item_level: [60, 150]
+  rarity: legendary
+  material: lantern
+  model: relic/relic_belfry
+  sell_value: 22
+  set: deep_miner
+  implicits: [implicit_relic]
+  bind: on_equip
+  tags: [relic, set]
