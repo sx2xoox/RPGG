@@ -1,0 +1,255 @@
+name: effects_qa/basics_stance
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 4
+  lang: ko_kr
+  username: EffectsQaBasic
+  join: '[::1]:25599'
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 784
+    y: 370
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 3
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 6
+- server:
+  - fill -4 -63 -4 4 -63 4 grass_block keep
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 106 6040 air
+  - fill 5976 107 5976 6040 113 6040 air
+  - spawnpoint {player} 6008 100 6004
+  - tp {player} 6008 100 6004 0 16
+  - gamemode creative {player}
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+  - effect give {player} resistance 9999 4 true
+- wait: 4
+- wait_world: 150
+- server:
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+- wait: 1
+- server:
+  - tp {player} 6006 100 6008 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6009 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6010 100 6008 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6004 0 16
+- wait: 1.5
+- server:
+  - gamemode survival {player}
+- wait: 1
+- key: F5
+- wait: 1
+- server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} greatsword_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: vanguard_greatsword_a
+- wait: 0.25
+- screenshot: vanguard_greatsword_b
+- wait: 1.6
+- server:
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} whip_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: lasher_whip_a
+- wait: 0.25
+- screenshot: lasher_whip_b
+- wait: 1.6
+- server:
+  - rpgclass setclass {player} arcanist
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} staff_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: arcanist_staff_a
+- wait: 0.25
+- screenshot: arcanist_staff_b
+- wait: 1.6
+- server:
+  - rpgclass setclass {player} dancer
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} war_fan_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: dancer_war_fan_a
+- wait: 0.25
+- screenshot: dancer_war_fan_b
+- wait: 1.6
+- server:
+  - rpgclass setclass {player} cantor
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} bellhammer_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: cantor_bellhammer_a
+- wait: 0.25
+- screenshot: cantor_bellhammer_b
+- wait: 1.6
+- server:
+  - rpgclass setclass {player} seeker
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} daggers_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: seeker_daggers_a
+- wait: 0.25
+- screenshot: seeker_daggers_b
+- wait: 1.6
+- server:
+  - time set midnight
+- wait: 1.5
+- server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} greatsword_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: night_vanguard_a
+- wait: 0.25
+- screenshot: night_vanguard_b
+- wait: 1.6
+- server:
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} whip_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+- key: '1'
+- wait: 0.6
+- key: f
+- wait: 0.8
+- click: left
+- wait: 0.15
+- screenshot: night_lasher_a
+- wait: 0.25
+- screenshot: night_lasher_b
+- wait: 1.6
+- key: F5
+- key: F5
+- server:
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - gamemode creative {player}
+  - clear {player}
+  - time set noon
+  - gamerule advance_time true
+  - gamerule fall_damage true
+- wait: 1

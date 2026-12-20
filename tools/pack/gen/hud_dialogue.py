@@ -724,8 +724,8 @@ def _vanilla_bottom(ctx, W, H):
 
 
 # ------------------------------------------------------------------------------------------ layout (§4)
-BODY_X, BODY_W = -88, 238
-BODY_X_NP, BODY_W_NP = -148, 298
+BODY_X, BODY_W = -88, 232
+BODY_X_NP, BODY_W_NP = -148, 292
 LINE_B = (101, 88, 75)
 HINT_B, HINT_END = 54, 149
 
@@ -869,6 +869,11 @@ def scene(ctx, fonts, pal, st):
 
 H_CHOOSE = [(["wheel"], "고르기"), (["1_4"], None), (["f"], "확인"), (["shift"], "떠나기")]
 STATES = [
+    ("deckhand", "갑판장 초상화 · 첫 상륙 제안", "quay", dict(
+        portrait="deckhand", name="갑판장", role="연락선 · 루멘 항구 도착",
+        text="다 왔어. 저기 저 불 보이지? 루멘 등대야. 항구 사람들은 이백 년째 안 꺼졌다고 우기는데, 나는 안 믿어.",
+        choices=[("항구부터 보고 내릴게.", False), ("바로 내릴게.", False), (("안내는 필요 없어.", "muted"), False)],
+        selected=0, hint=H_CHOOSE)),
     ("choose", "선택지 4줄 · 1번 강조", "day", dict(
         portrait="brita.worry", name="브리타", role="갈대피리 마을 촌장 · 길섶 신전 앞",
         text="어서 와. 항구에서 왔지? 칼 찬 걸 보니 그려. …아니면 그냥 지나가는 길이여? 어느 쪽이든 앉아. 서 있으면 다리 아퍼.",

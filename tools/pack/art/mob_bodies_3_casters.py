@@ -2,7 +2,9 @@
 §6.5) - the witches ``mire_witch`` and ``bog_matron_hessa`` (vanilla witch) and the evokers ``abyss_priest`` and
 ``abyss_hierarch``. Imported by mob_bodies_3.py (run that).
 
-No base swap (§4.5 is undecided): the vanilla body stays and P parts cover it, like batch 2's Isera and batch 4's cult.
+Base swap approved 2026-12-19 (§4.5): casters ride zombie_villager bases with swap shells
+(mob_bodies_swap.py) under the robe/dress parts; the witch neck parts now carry painted custom faces so no
+zombie-villager face shows.
   evokers  3D head (head slot; IllagerRenderer draws it) + robe part over the vanilla illager body (the cult robe
            grammar of mob_bodies_4_cult.robe, so the deep sect and the belfry cult read as one order) + a hand model
            (shown while casting).
@@ -227,6 +229,24 @@ def mire_witch_cap():
              tex=128)
     b.pose("main")
 
+    def face(face_, x, y, w, h):                               # painted custom face over the zombie-villager head
+        if face_ == "north":
+            if y == 2 and x in (1, 2, 5, 6):
+                return "hair_grey.1"                           # grey brows
+            if y == 3 and x in (1, 2, 5, 6):
+                return "ink.0" if x in (2, 5) else "parch.5"   # eyes
+            if y == 6 and 2 <= x <= 5:
+                return "leather.0"                             # thin mouth
+            if x in (0, w - 1):
+                return "skin_a.0"
+            return "skin_a.1"
+        if face_ == "down":
+            return "skin_a.0"
+        return "hair_grey.1" if face_ == "south" else "skin_a.1"
+    b.box(T((3.7, 23.7, 3.7)), T((12.3, 31.9, 12.3)), face, name="face")
+    b.box(T((7.0, 25.4, 2.3)), T((9.0, 28.6, 3.8)), shade(["skin_a.0", "skin_a.1", "skin_a.2"]), name="nose")
+    b.box(T((9.2, 25.8, 3.2)), T((9.9, 26.5, 3.9)), flat("leather.1"), name="wart")
+
     def scales(x, y, w, h):
         # upturned scales like shingles: every third row a staggered row of lit tufts, each with a shadow under it
         k = y % 3
@@ -313,11 +333,32 @@ def mire_witch_cap():
 
 def hessa_head():
     """Hessa's head: a black wool shawl wrapped over her hat - round the crown, down both cheeks and the nape - rising to
-    a soft peak that flops back, an ash-white headband tied on the left with a sprig of dried herbs in it. The old
-    vanilla witch face stays visible in the opening."""
+    a soft peak that flops back, an ash-white headband tied on the left with a sprig of dried herbs in it. Her painted aged face
+    fills the opening (no vanilla face after the swap)."""
     b = Body("hessa_head", pal(), "hessa head: black wool shawl wrapped over the hat, flopped peak, white headband, herbs",
              tex=128)
     b.pose("main")
+
+    def face(face_, x, y, w, h):                               # painted aged face, ember eyes (boss accent)
+        if face_ == "north":
+            if y == 2 and x in (1, 2, 5, 6):
+                return "hair_grey.3"                           # white brows
+            if y == 3 and x in (1, 2, 5, 6):
+                return "fire.1" if x in (2, 5) else "ink.0"    # ember eyes
+            if y == 4 and x in (1, 2, 5, 6):
+                return "skin_a.1"                              # bags
+            if y == 6 and 2 <= x <= 5:
+                return "leather.0"                             # mouth
+            if y >= 7:
+                return "skin_a.1" if (x + y) % 2 else "skin_a.2"
+            if x in (0, w - 1):
+                return "skin_a.1"
+            return "skin_a.2"
+        if face_ == "down":
+            return "skin_a.1"
+        return "hair_grey.2" if face_ == "south" else "skin_a.2"
+    b.box(T((3.7, 23.7, 3.7)), T((12.3, 31.9, 12.3)), face, name="face")
+    b.box(T((7.0, 25.4, 2.3)), T((9.0, 28.6, 3.8)), shade(["skin_a.1", "skin_a.2", "skin_a.3"]), name="nose")
 
     def wool(face, x, y, w, h):
         if face == "up":

@@ -1,0 +1,262 @@
+# 최종 배치 검수: sonic_cage 근접 입자, cinch 예고, NPC 낮/라힘 10칸, 보스 앵커, 뒤로 버튼
+name: final_qa
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: FinalQA1903
+  join: '[::1]:25599'
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 784, y: 370}
+- wait: 3
+- click: {button: left, x: 532, y: 190}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+  - gamerule send_command_feedback false
+- wait: 2
+- key: Escape
+- wait: 2
+- server:
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 113 6040 air
+  - spawnpoint {player} 6008 100 6004
+  - tp {player} 6008 100 6004 0 10
+  - gamemode creative {player}
+  - time set 1000
+  - gamerule advance_time false
+  - weather clear
+- wait: 4
+- wait_world: 150
+# ---- sonic_cage + cinch (체인리퍼 90, 소울바인더)
+- server:
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 90
+  - rpgclass setspec {player} binder
+  - clear {player}
+  - rpgitem give {player} whip_fields 90
+  - gamemode survival {player}
+  - effect give {player} resistance 1200 4 true
+  - effect give {player} saturation 1200 1 true
+  - tp {player} 6006 100 6013 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6013 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6010 100 6013 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6007 0 18
+  - rpgcombat heal {player}
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: fx_setup
+# sonic_cage: 이전 재현 기하 (pitch 18, 링이 카메라 앞을 지남)
+- server:
+  - tp {player} 6008 100 6007 0 18
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} sonic_cage
+- wait: 0.5
+- screenshot: sonic_cage_0
+- wait: 0.5
+- screenshot: sonic_cage_1
+- wait: 0.5
+- screenshot: sonic_cage_2
+- wait: 0.5
+- screenshot: sonic_cage_3
+- wait: 3
+# sonic_cage: 발밑 조준 (링이 시전자 몸을 지나는 최악 조건)
+- server:
+  - tp {player} 6008 100 6007 0 45
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} sonic_cage
+- wait: 0.5
+- screenshot: sonic_cage_close_0
+- wait: 0.5
+- screenshot: sonic_cage_close_1
+- wait: 0.5
+- screenshot: sonic_cage_close_2
+- wait: 3
+# cinch 예고: pitch 25 조준, 예고 구간 촘촘히
+- server:
+  - tp {player} 6008 100 6007 0 25
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} cinch
+- wait: 0.15
+- screenshot: cinch_telegraph_0
+- wait: 0.2
+- screenshot: cinch_telegraph_1
+- wait: 0.25
+- screenshot: cinch_impact
+- wait: 2
+- server:
+  - tp {player} 6008 100 6007 0 25
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} cinch
+- wait: 0.3
+- screenshot: cinch_telegraph_2
+- wait: 2
+# ---- NPC 낮 (오전 고정) + 라힘 10칸
+- server:
+  - time set 1000
+  - gamemode creative {player}
+  - clear {player}
+- wait: 2
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_orban_day_3
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_orban_day_10
+- chat: /rpgnpc tp rahim
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_rahim_day_3
+- chat: /rpgnpc tp rahim
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_rahim_day_10
+- chat: /rpgnpc tp zaha
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_zaha_day_3
+- chat: /rpgnpc tp zaha
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_zaha_day_10
+# ---- 보스 앵커 실제 생성 (브란 채석장 -29.5, 86, -607.5)
+- server:
+  - gamerule spawn_mobs true
+  - tp {player} -29.5 92 -590.5 180 12
+- wait: 6
+- wait_world: 120
+- screenshot: boss_anchor_wait
+- wait: 12
+- clear_chat
+- screenshot: boss_anchor_spawn
+- server:
+  - execute as {player} run data get entity @e[type=minecraft:vindicator,sort=nearest,limit=1] Pos
+  - execute as {player} run rpgmob info
+- wait: 1.5
+- screenshot: boss_anchor_info
+- server:
+  - execute as {player} run rpgmob killall 40
+  - gamerule spawn_mobs false
+- wait: 1
+# ---- 뒤로 버튼: 이반 대화 -> 전직 변경 -> ESC 복귀
+- server:
+  - rpgclass setlevel {player} 90
+  - time set 1000
+- chat: /rpgnpc tp ivan
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"ivan"}}] rotated ~0 0 positioned ^ ^ ^2.5 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"ivan"}}] eyes
+- wait: 2
+- clear_chat
+- click: {button: right, x: 640, y: 360}
+- wait: 3
+- screenshot: ivan_dialogue
+- key: f
+- wait: 2
+- screenshot: ivan_choices
+- key: '1'
+- wait: 0.6
+- key: '1'
+- wait: 3
+- move: [8, 8]
+- wait: 0.5
+- screenshot: spec_change_screen
+- key: Escape
+- wait: 2.5
+- screenshot: spec_change_back
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1.5
+# ---- 뒤로 버튼: 튜토리얼 단계 -> ESC -> 메뉴
+- chat: /tutorial
+- wait: 3
+- move: [8, 8]
+- wait: 0.5
+- screenshot: tutorial_menu
+- key: Escape
+- wait: 1.5
+- chat: /튜토리얼 단계
+- wait: 3
+- move: [8, 8]
+- wait: 0.5
+- screenshot: tutorial_steps
+- key: Escape
+- wait: 2.5
+- move: [8, 8]
+- wait: 0.5
+- screenshot: tutorial_steps_back
+- key: Escape
+- wait: 1.5
+# ---- 정리
+- server:
+  - time set 6000
+  - gamerule advance_time true
+  - gamerule fall_damage true
+  - gamerule spawn_mobs true
+  - gamerule send_command_feedback true
+  - tp {player} 6006 100 6013 0 0
+  - execute as {player} run rpgcombat dummy remove
+  - tp {player} 6008 100 6013 0 0
+  - execute as {player} run rpgcombat dummy remove
+  - tp {player} 6010 100 6013 0 0
+  - execute as {player} run rpgcombat dummy remove
+  - forceload remove 5976 5976 6040 6040

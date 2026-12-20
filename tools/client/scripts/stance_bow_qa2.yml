@@ -1,0 +1,63 @@
+name: stance_bow_qa2
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: SwordFPQA3
+  join: "[::1]:25599"
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- server:
+  - rpgtutorial skip {player}
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 106 6040 air
+  - tp {player} 6008 100 6004 0 5
+  - gamemode survival {player}
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+  - rpgclass setclass {player} seeker
+  - rpgclass setlevel {player} 1
+  - clear {player}
+  - rpgitem give {player} bow_fields 2
+- wait: 4
+- wait_world: 150
+- wait: 1
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: bow_before_stance
+- key: f
+- wait: 2
+- screenshot: bow_in_stance
+- key: '1'
+- wait: 2
+- screenshot: bow_skill_cast
+- key: f
+- wait: 1
+- server:
+  - rpgclass setclass {player} dancer
+  - rpgclass setlevel {player} 1
+  - clear {player}
+  - rpgitem give {player} twin_fans_fields 2
+  - tp {player} 6008 100 6004 0 5
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- mouse: {button: left, state: down}
+- wait: 0.3
+- mouse: {button: left, state: up}
+- wait: 0.5
+- screenshot: twin_fans_throw
+- wait: 1
+- screenshot: twin_fans_return

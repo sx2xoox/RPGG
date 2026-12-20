@@ -67,6 +67,7 @@ glyphs:
   hud.compass.needle: {gen: hud.compass.needle, ascent: 10, preview_group: hud.compass}
   hud.compass.party: {gen: hud.compass.party, ascent: 10, preview_group: hud.compass}
   hud.compass.quest: {gen: hud.compass.quest, ascent: 10, preview_group: hud.compass}
+  hud.compass.quest_main: {gen: hud.compass.quest_main, ascent: 10, preview_group: hud.compass}
   hud.compass.s: {gen: hud.compass.s, ascent: 10, preview_group: hud.compass}
   hud.compass.tick: {gen: hud.compass.tick, ascent: 10, preview_group: hud.compass}
   hud.compass.tick_major: {gen: hud.compass.tick_major, ascent: 10, preview_group: hud.compass}
@@ -222,18 +223,18 @@ glyphs:
   hud.status.frame_buff_flash: {gen: hud.status.frame_buff_flash, ascent: 13, preview_group: hud.status}
   hud.status.frame_debuff: {gen: hud.status.frame_debuff, ascent: 13, preview_group: hud.status}
   hud.status.frame_debuff_flash: {gen: hud.status.frame_debuff_flash, ascent: 13, preview_group: hud.status}
-  hud.toast.left_achieve: {gen: hud.toast.left_achieve, ascent: 10, preview_group: hud.toast}
-  hud.toast.left_info: {gen: hud.toast.left_info, ascent: 10, preview_group: hud.toast}
-  hud.toast.left_level: {gen: hud.toast.left_level, ascent: 10, preview_group: hud.toast}
-  hud.toast.left_loot: {gen: hud.toast.left_loot, ascent: 10, preview_group: hud.toast}
-  hud.toast.left_quest: {gen: hud.toast.left_quest, ascent: 10, preview_group: hud.toast}
-  hud.toast.left_warn: {gen: hud.toast.left_warn, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_1: {gen: hud.toast.mid_1, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_128: {gen: hud.toast.mid_128, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_16: {gen: hud.toast.mid_16, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_2: {gen: hud.toast.mid_2, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_32: {gen: hud.toast.mid_32, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_4: {gen: hud.toast.mid_4, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_64: {gen: hud.toast.mid_64, ascent: 10, preview_group: hud.toast}
-  hud.toast.mid_8: {gen: hud.toast.mid_8, ascent: 10, preview_group: hud.toast}
-  hud.toast.right: {gen: hud.toast.right, ascent: 10, preview_group: hud.toast}
+  hud.toast.left_achieve: {gen: hud.toast.left_achieve, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.left_info: {gen: hud.toast.left_info, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.left_level: {gen: hud.toast.left_level, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.left_loot: {gen: hud.toast.left_loot, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.left_quest: {gen: hud.toast.left_quest, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.left_warn: {gen: hud.toast.left_warn, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_1: {gen: hud.toast.mid_1, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_128: {gen: hud.toast.mid_128, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_16: {gen: hud.toast.mid_16, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_2: {gen: hud.toast.mid_2, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_32: {gen: hud.toast.mid_32, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_4: {gen: hud.toast.mid_4, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_64: {gen: hud.toast.mid_64, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.mid_8: {gen: hud.toast.mid_8, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}
+  hud.toast.right: {gen: hud.toast.right, ascent: 10, variants: {toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}, preview_group: hud.toast}

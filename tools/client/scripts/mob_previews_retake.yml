@@ -1,0 +1,138 @@
+# 몹 실촬영 재촬영분 (첫 2종 누락 + 작은 몹 근접). 새 계정.
+name: mob_previews_retake
+client: {size: 1280x720, gui_scale: 2, install_pack: 'yes', render_distance: 2, lang: ko_kr, username: MobPreviewQA2, join: '[::1]:25599', memory_mb: 1024}
+server: {op: true, setup: ['gamemode creative {player}']}
+steps:
+- wait_join: 600
+- wait: 8
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 533, y: 191}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 3
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+  - gamemode creative {player}
+  - gamerule spawn_mobs false
+  - gamerule advance_time false
+  - gamerule send_command_feedback false
+  - forceload add 6580 6272 6620 6308
+  - fill 6580 99 6272 6620 99 6308 grass_block
+  - fill 6580 100 6272 6620 114 6308 air
+  - tp {player} 6600 100 6292 0 5
+- wait_world: 300
+- wait: 5
+- server:
+  - time set noon
+  - weather clear
+  - rpgmob killall
+  - tp {player} 6600.5 100 6300.5 180 0
+- wait: 3
+- server:
+  - rpgmob killall
+  - fill 6580 99 6272 6620 99 6308 grass_block
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn song_boar 9
+- wait: 2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.5
+- server: tp {player} 6600.5 100.3 6297.0 0 10
+- wait: 2
+- clear_chat
+- wait: 0.5
+- screenshot: fields_song_boar
+- server:
+  - rpgmob killall
+  - fill 6580 99 6272 6620 99 6308 grass_block
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn scarecrow_sentinel 10
+- wait: 2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.5
+- server: tp {player} 6600.5 100.3 6296.5 0 8
+- wait: 2
+- clear_chat
+- wait: 0.5
+- screenshot: fields_scarecrow_sentinel
+- server:
+  - rpgmob killall
+  - fill 6580 99 6272 6620 99 6308 snow_block
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frost_wolf 44
+- wait: 2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.5
+- server: tp {player} 6600.5 100.3 6297.5 0 12
+- wait: 2
+- clear_chat
+- wait: 0.5
+- screenshot: tundra_frost_wolf
+- server:
+  - rpgmob killall
+  - fill 6580 99 6272 6620 99 6308 mud
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn plague_toad 59
+- wait: 2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.5
+- server: tp {player} 6600.5 100.3 6297.5 0 12
+- wait: 2
+- clear_chat
+- wait: 0.5
+- screenshot: mire_plague_toad
+- server:
+  - rpgmob killall
+  - fill 6580 99 6272 6620 99 6308 mud
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn mire_witch 63
+- wait: 2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.5
+- server: tp {player} 6600.5 100.3 6297.5 0 6
+- wait: 2
+- clear_chat
+- wait: 0.5
+- screenshot: mire_mire_witch
+- server:
+  - rpgmob killall
+  - fill 6580 99 6272 6620 99 6308 stone_bricks
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn belfry_gargoyle 90
+- wait: 2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.5
+- server: tp {player} 6600.5 100.3 6297.0 0 14
+- wait: 2
+- clear_chat
+- wait: 0.5
+- screenshot: belfry_belfry_gargoyle
+- server:
+  - rpgmob killall
+  - gamerule spawn_mobs true
+  - gamerule advance_time true
+  - gamerule send_command_feedback true
+  - fill 6580 99 6272 6620 114 6308 air
+  - forceload remove 6580 6272 6620 6308
+- wait: 1

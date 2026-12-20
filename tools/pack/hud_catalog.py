@@ -6,6 +6,7 @@
 
 hud.yml    font resona:hud     every hud.* glyph (ascent from its group, see gen/hud.py GROUPS)
                                + hud.font.* numerals with row variants (gen/hud.py FONT_VARIANTS)
+                               + hud.toast.* action-bar row variants (gen/hud.py TOAST_VARIANTS)
 status.yml font resona:icons   icon.status.* sprites (inline ascent 7) + variant 'hud' for the status row
 """
 from __future__ import annotations
@@ -46,7 +47,11 @@ def hud_yml() -> str:
                        f"preview_group: hud.font}}")
         else:
             pg = ".".join(name.split(".")[:2])
-            out.append(f"  {name}: {{gen: {name}, ascent: {hud.GROUPS[group]['ascent']}, preview_group: {pg}}}")
+            var = ""
+            if group == "toast":
+                var = ", variants: {" + ", ".join(
+                    f"{k}: {{shift: {v}}}" for k, v in hud.TOAST_VARIANTS.items()) + "}"
+            out.append(f"  {name}: {{gen: {name}, ascent: {hud.GROUPS[group]['ascent']}{var}, preview_group: {pg}}}")
     return "\n".join(out) + "\n"
 
 

@@ -1,0 +1,62 @@
+# 윈드체이서 활 공명 자세 진입 검수 (레벨 1, 시작 키트 아이템 레벨 2 활).
+name: stance_bow_qa
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: MobSwapQA1
+  join: "[::1]:25599"
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 533, y: 191}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+  - rpgclass setclass {player} seeker
+  - rpgclass setlevel {player} 1
+  - clear {player}
+  - rpgitem give {player} bow_fields 2
+  - gamemode survival {player}
+  - time set noon
+  - weather clear
+- wait: 3
+- key: Escape
+- wait: 1
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: bow_before_stance
+- key: f
+- wait: 2
+- screenshot: bow_in_stance
+- key: '1'
+- wait: 2
+- screenshot: bow_skill_cast
+- server:
+  - rpgclass setclass {player} dancer
+  - rpgclass setlevel {player} 1
+  - clear {player}
+  - rpgitem give {player} twin_fans_fields 2
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- mouse: {button: left, state: down}
+- wait: 0.3
+- mouse: {button: left, state: up}
+- wait: 0.4
+- screenshot: twin_fans_throw
+- wait: 1
+- screenshot: twin_fans_return

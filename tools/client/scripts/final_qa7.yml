@@ -1,0 +1,126 @@
+# 최종 배치 재촬영4: GUI4 대화/전직 뒤로, 보스 앵커, 시스템 채팅
+name: final_qa7
+client:
+  size: 1920x1080
+  gui_scale: 4
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: FinalHud4907
+  join: '[::1]:25599'
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 10
+- screenshot: select
+- click: {button: left, x: 746, y: 274}
+- wait: 3
+- click: {button: left, x: 1248, y: 560}
+- wait: 3
+- click: {button: left, x: 744, y: 200}
+- wait: 3
+- click: {button: left, x: 962, y: 562}
+- wait: 3
+- click: {button: left, x: 818, y: 562}
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+  - gamerule send_command_feedback false
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - gamemode creative {player}
+  - rpgclass setlevel {player} 90
+  - rpgdialogue debug on
+- wait: 2
+- click: {button: left, x: 960, y: 322}
+- wait: 3
+- wait_world: 90
+- key: f
+- wait: 1.5
+- screenshot: stance_off_check
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - rpgnpc talk orban {player}
+- wait: 3
+- screenshot: orban_dialogue
+- key:
+    key: shift
+    hold: 0.4
+- wait: 2
+- chat: /rpgnpc tp ivan
+- wait: 4
+- server:
+  - rpgnpc talk ivan {player}
+- wait: 3
+- screenshot: ivan_dialogue
+- key: f
+- wait: 2
+- screenshot: ivan_choices
+- key: '1'
+- wait: 0.6
+- key: '1'
+- wait: 3
+- move: [8, 8]
+- wait: 0.5
+- screenshot: spec_change_screen
+- key: Escape
+- wait: 2.5
+- screenshot: spec_change_back
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1.5
+- click: {button: left, x: 960, y: 322}
+- wait: 1.5
+# 보스 앵커 자연 생성
+- server:
+  - gamerule spawn_mobs true
+  - gamemode survival {player}
+  - effect give {player} resistance 600 4 true
+  - effect give {player} slow_falling 600 0 true
+  - execute in minecraft:resona run tp {player} -29.5 110 -577.5 180 20
+- wait: 20
+- server:
+  - execute as {player} at @e[type=minecraft:vindicator,sort=nearest,limit=1] rotated ~0 0 positioned ^ ^1.5 ^9.0 run tp @s ~ ~ ~ facing entity @e[type=minecraft:vindicator,sort=nearest,limit=1] eyes
+- wait: 2.5
+- clear_chat
+- screenshot: boss_at_anchor
+- server:
+  - execute as {player} run rpgmob killall 80
+  - gamerule spawn_mobs false
+  - gamemode creative {player}
+  - tp {player} 6008 100 6008 0 5
+  - rpgcombat heal {player}
+- wait: 16
+- clear_chat
+- server:
+  - rpgcombat heal {player}
+- key: f
+- wait: 1.5
+- server:
+  - rpgdialogue preview {player} long orban
+- wait: 2
+- key: f
+- wait: 1
+- screenshot: hud_g4_long_full
+- server:
+  - say 채팅 겹침 점검 한 줄
+  - say 채팅 겹침 점검 두 줄
+- wait: 0.7
+- screenshot: hud_g4_system_chat
+- chat: 플레이어 채팅 보류 점검
+- wait: 1
+- screenshot: hud_g4_player_chat_held
+- key:
+    key: shift
+    hold: 0.4
+- wait: 2
+- screenshot: hud_g4_after_close_flush
+- server:
+  - gamerule advance_time true
+  - gamerule spawn_mobs true
+  - gamerule fall_damage true
+  - gamerule send_command_feedback true

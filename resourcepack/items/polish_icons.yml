@@ -37,6 +37,44 @@ items:
   gui/rift/rank_3: {texture: {sprite: item/polish/rift/rank_3}}
   gui/rift/rank: {texture: {sprite: item/polish/rift/rank}}
   gui/rift/theme/random: {texture: {sprite: item/polish/rift/theme/random}}
+  gui/rift/modifier/fire_zones: {texture: {sprite: item/polish/rift/modifier/fire_zones}}
+  gui/rift/modifier/splitting: {texture: {sprite: item/polish/rift/modifier/splitting}}
+  gui/rift/modifier/iron_skin: {texture: {sprite: item/polish/rift/modifier/iron_skin}}
+  gui/rift/modifier/haste: {texture: {sprite: item/polish/rift/modifier/haste}}
+  gui/rift/modifier/cursed_healing: {texture: {sprite: item/polish/rift/modifier/cursed_healing}}
+  gui/rift/modifier/frenzy: {texture: {sprite: item/polish/rift/modifier/frenzy}}
+  gui/rift/modifier/bloodthirst: {texture: {sprite: item/polish/rift/modifier/bloodthirst}}
+  gui/rift/modifier/thorns: {texture: {sprite: item/polish/rift/modifier/thorns}}
+  gui/rift/theme/meadow_ruins: {texture: {sprite: item/polish/rift/theme/meadow_ruins}}
+  gui/rift/theme/rusted_grove: {texture: {sprite: item/polish/rift/theme/rusted_grove}}
+  gui/rift/theme/glass_halls: {texture: {sprite: item/polish/rift/theme/glass_halls}}
+  gui/rift/theme/frozen_crypt: {texture: {sprite: item/polish/rift/theme/frozen_crypt}}
+  gui/rift/theme/ash_marsh: {texture: {sprite: item/polish/rift/theme/ash_marsh}}
+  gui/rift/theme/void_cathedral: {texture: {sprite: item/polish/rift/theme/void_cathedral}}
+  gui/rift/theme/belfry: {texture: {sprite: item/polish/rift/theme/belfry}}
+  gui/rift/party_1: {texture: {sprite: item/polish/rift/party_1}}
+  gui/rift/party_2: {texture: {sprite: item/polish/rift/party_2}}
+  gui/rift/party_3: {texture: {sprite: item/polish/rift/party_3}}
+  gui/rift/party_4: {texture: {sprite: item/polish/rift/party_4}}
+  gui/rift/party_5: {texture: {sprite: item/polish/rift/party_5}}
+  gui/zone/lumen_training_yard: {texture: {sprite: item/polish/zone/lumen_training_yard}}
+  gui/zone/lumen_rift_court: {texture: {sprite: item/polish/zone/lumen_rift_court}}
+  gui/zone/lumen_lantern_point: {texture: {sprite: item/polish/zone/lumen_lantern_point}}
+  gui/zone/reedpipe_village: {texture: {sprite: item/polish/zone/reedpipe_village}}
+  gui/zone/cogvale: {texture: {sprite: item/polish/zone/cogvale}}
+  gui/zone/oasis_caravanserai: {texture: {sprite: item/polish/zone/oasis_caravanserai}}
+  gui/zone/shattered_mirror_palace: {texture: {sprite: item/polish/zone/shattered_mirror_palace}}
+  gui/zone/bellwarden_camp: {texture: {sprite: item/polish/zone/bellwarden_camp}}
+  gui/zone/orvins_ice_throne: {texture: {sprite: item/polish/zone/orvins_ice_throne}}
+  gui/zone/ember_ferry: {texture: {sprite: item/polish/zone/ember_ferry}}
+  gui/zone/hessas_brood: {texture: {sprite: item/polish/zone/hessas_brood}}
+  gui/zone/hanging_village: {texture: {sprite: item/polish/zone/hanging_village}}
+  gui/zone/the_clapper: {texture: {sprite: item/polish/zone/the_clapper}}
+  gui/zone/last_landing: {texture: {sprite: item/polish/zone/last_landing}}
+  gui/zone/serbans_cathedral: {texture: {sprite: item/polish/zone/serbans_cathedral}}
+  gui/zone/velkar_spire: {texture: {sprite: item/polish/zone/velkar_spire}}
+  gui/zone/uncharted: {texture: {sprite: item/polish/zone/uncharted}}
+  gui/zone/arena: {texture: {sprite: item/polish/zone/arena}}
   gui/shop: {texture: {sprite: item/polish/shop}}
   # rift gate tier steppers at their limit (dark enamel badge, tools/pack/gen/menus_extra.py)
   gui/arrow_up_disabled: {texture: {gen: gui/arrow_up_disabled}}

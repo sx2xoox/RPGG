@@ -269,7 +269,7 @@ def rahim(sk):
                    "HWILSWIH",
                    "HLSLDSLH",
                    "HHKDDKHH",
-                   "HMHHHHMH"], face_keys("skin_e", "hair_dark", iris=("hair_dark", 1)))
+                   "HMHYHYMH"], face_keys("skin_e", "hair_dark", iris=("hair_dark", 1), Y=("hair_grey", 1)))
 
 
 @npc("masa", "slim", "lumen_harbor", "merchant")
@@ -328,7 +328,7 @@ def orban(sk):
                    "SwILSIwS",
                    "HLDLDSLH",
                    "HHKDDKHH",
-                   "HMHHHHMH"], face_keys("skin_c", "hair_dark", A=("ash", 2)))
+                   "HMHYHYMH"], face_keys("skin_c", "hair_dark", A=("ash", 2), Y=("hair_grey", 2)))
 
 
 @npc("felix", "wide", "lumen_harbor", "facility")
@@ -436,17 +436,18 @@ def zaha(sk):
             for x in range(4):
                 for y in (8, 9):
                     sk.lset(sl, f, x, y, vio)
-    W.hood(sk, "dye_slate", 3, inner=("dye_slate", 1), rim=True)
+    W.hood(sk, "dye_slate", 3, inner=("dye_slate", 2), rim=True)
     W.belt(sk, "leather", row=8, tone=2, buckle=("bronze", 3))
     W.pouch(sk, "leather", 2, side="right", row=9, w=2, h=2)
     face_post(sk, ["........",
                    "........",
                    "GMMLLMLG",
                    "GSHLSHSG",
-                   "GWILSIWG",
-                   "GLSLDSLG",
-                   "GDSSDSDG",
-                   "GDDSSDDG"], face_keys("skin_e", "hair_dark", M=("hair_dark", 2)), beard=False)
+                   "gWILSIWg",
+                   "gLSLDSLg",
+                   "gDSSDSDg",
+                   "gDDSSDDg"], face_keys("skin_e", "hair_dark", M=("hair_dark", 2), g=("dye_slate", 2)),
+              beard=False)
 
 
 @npc("mira", "slim", "lumen_harbor", "facility")
@@ -575,7 +576,7 @@ def kasim(sk):
                    "SWILSIWS",
                    "SLHLDHLS",
                    "SSHDDHSS",
-                   "SSHMMHSS"], face_keys("skin_e", "hair_dark"))
+                   "SSHYMYSS"], face_keys("skin_e", "hair_dark", Y=("hair_grey", 1)))
 
 
 @npc("haneui", "slim", "lumen_harbor", "trainer")
@@ -975,6 +976,15 @@ def lupo(sk):
     W.belt(sk, "leather", row=9, tone=2, buckle=("bronze", 3))
     W.pouch(sk, "leather", 2, side="right", row=10, w=2, h=2)
     W.pouch(sk, "leather", 1, side="left", row=10, w=2, h=2, face="back")
+    # lit brow line and cheekbones: the peaked hood's shadow must not swallow the face (critic2 #6/#8)
+    face_post(sk, ["........",
+                   "........",
+                   "HLLLLLLH",
+                   "DKKLSKKD",
+                   "SwILSIwS",
+                   "SLDLDSLS",
+                   "DSSDDSSD",
+                   "DDDDDDDD"], face_keys("skin_b", "hair_auburn", iris=("hair_brown", 1)))
 
 
 # ============================================================================================== props
@@ -982,8 +992,9 @@ def lupo(sk):
 
 @npc("training_dummy", "wide", "training", "prop")
 def training_dummy(sk):
-    """Training dummy (combat/dummy/TrainingDummies): burlap sack head with no face, straw-stuffed body tied with
-    rope, a target painted on the chest (outer layer), wooden post legs."""
+    """Training dummy (combat/dummy/TrainingDummies): burlap sack head with a stitched face under a straw hat,
+    straw-stuffed body in a patched moss vest tied with rope, a target and a small bell painted on the chest
+    (outer layer), wooden post legs. Player-facing (tutorial training yard), so it carries the bell motif."""
     sk.skin_ramp = "dye_ochre"
     burlap = lambda t: sk.cell("dye_linen", t, "burlap")
     # burlap: lit top rows, a fine twill (every fourth texel on a diagonal one step lighter), the sack gathered
@@ -1008,6 +1019,25 @@ def training_dummy(sk):
     for x in (2, 3, 5):
         sk.fset("hat", "top", x, 3, sk.cell("hair_blond", 3, "straw", True))
         sk.fset("hat", "top", x + 1, 4, sk.cell("hair_blond", 2, "straw", True))
+    # stitched face: cross-stitch eyes and a sewn mouth, so the sack reads as a made thing, not a blank head
+    for ex in (1, 5):
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            sk.fset("head", "front", ex + dx, 3 + dy, sk.cell("leather", 0, "stitch", True))
+        sk.fset("head", "front", ex, 3, sk.cell("dye_linen", 3, "stitch", True))
+        sk.fset("head", "front", ex + 1, 4, sk.cell("dye_linen", 3, "stitch", True))
+    for x in range(2, 6):
+        sk.fset("head", "front", x, 6, sk.cell("leather", 0 if x % 2 == 0 else 1, "stitch", True))
+    # cheek patch, sewn on with light thread
+    for x in (6, 7):
+        for y in (5, 6):
+            sk.fset("head", "front", x, y, sk.cell("dye_ochre", 1, "patch", True))
+    # straw hat on the outer layer: dark woven brim band over a leather hatband
+    for f in ("front", "right", "left", "back"):
+        for x in range(8):
+            sk.fset("hat", f, x, 0, sk.cell("hair_blond", 2, "hat", True))
+            sk.fset("hat", f, x, 1, sk.cell("hair_blond", 1 if x % 2 else 2, "hat", True))
+            sk.fset("hat", f, x, 2, sk.cell("leather", 1, "hatband", True))
+    sk.cap("hat", "top", sk.cell("hair_blond", 2, "hat", True))
     # body: straw sack, rope bands
     # straw: vertical stalks (lit, base, shade every three columns), the bundle shifts by one column below each rope
     for part in ("body", "rarm", "larm"):
@@ -1028,7 +1058,30 @@ def training_dummy(sk):
     target = ["..oooo..", ".owwwwo.", "owrrrrwo", "owrkkrwo", "owrkkrwo", "owrrrrwo", ".owwwwo.", "..oooo.."]
     keys = {"o": ("hp", 1, "target", True), "w": ("dye_linen", 3, "target", True), "r": ("hp", 2, "target", True),
             "k": ("hp", 1, "target", True)}
-    sk.grid("jacket", "front", target, keys, y0=1)
+    # patched moss vest over the straw: sides and back in cloth, front edges framing the target
+    for f in ("right", "left", "back"):
+        for x in range(sk.s["jacket"].fw(f)):
+            for y in range(9):
+                t = 1 + (1 if (x + y) % 5 == 0 else 0)
+                sk.fset("jacket", f, x, y, sk.cell("dye_moss", t, "vest", True))
+    for x in (0, 7):
+        for y in range(9):
+            sk.fset("jacket", "front", x, y, sk.cell("dye_moss", 1, "vest", True))
+    # back patch in ochre cloth with stitch corners
+    for x in (2, 3, 4):
+        for y in (4, 5, 6):
+            sk.fset("jacket", "back", x, y, sk.cell("dye_ochre", 1, "patch", True))
+    # cloth sleeves on the upper arms, straw hands below
+    for part in ("rsleeve", "lsleeve"):
+        for f in ("front", "right", "left", "back"):
+            for x in range(sk.s[part].fw(f)):
+                for y in range(5):
+                    sk.fset(part, f, x, y, sk.cell("dye_moss", 1, "vest", True))
+        sk.grid("jacket", "front", target, keys, y0=1)
+    # a small painted bell under the target, on the rope belt: the Resona motif
+    bell = [".gg.", "gggg", "gggg", ".kk."]
+    bkeys = {"g": ("gold", 3, "bell", True), "k": ("gold", 1, "bell", True)}
+    sk.grid("jacket", "front", bell, bkeys, x0=2, y0=9)
     # legs: a wooden post (both legs) set in an iron-banded foot
     for leg in ("rleg", "lleg"):
         for f in ("front", "right", "left", "back"):

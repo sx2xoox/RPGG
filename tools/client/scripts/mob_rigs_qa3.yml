@@ -1,0 +1,260 @@
+# mob rigs QA v3: remaining caster cast frames (resistance + heal between bursts)
+name: mob_rigs_qa3
+client: {size: 1280x720, gui_scale: 2, install_pack: 'yes', render_distance: 2, lang: ko_kr, username: MobRigsQC, join: '[::1]:25599', memory_mb: 768}
+server: {op: true, setup: ['gamemode creative {player}']}
+steps:
+- wait_join: 600
+- wait: 6
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 533, y: 191}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - gamemode creative {player}
+  - gamerule spawn_mobs false
+  - gamerule advance_time false
+  - gamerule send_command_feedback false
+  - forceload add 6580 6272 6620 6308
+  - fill 6580 99 6272 6620 99 6308 stone_bricks
+  - fill 6580 100 6272 6620 114 6308 air
+  - tp {player} 6600 100 6292 0 5
+  - rpgclass setlevel {player} 100
+  - rpgcombat heal {player}
+- wait_world: 300
+- server:
+  - time set noon
+  - weather clear
+  - rpgmob killall
+- wait: 2
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_priest 30
+  - tp {player} 6600.5 100.3 6293.0 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_abyss_priest_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_priest_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_priest_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_priest_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_priest_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_priest_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_hierarch 35
+  - tp {player} 6600.5 100.3 6292.5 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_abyss_hierarch_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_cantor 35
+  - tp {player} 6600.5 100.3 6293.0 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_hush_cantor_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_hush_cantor_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_hush_cantor_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_hush_cantor_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_hush_cantor_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_hush_cantor_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn grand_cantor 40
+  - tp {player} 6600.5 100.3 6292.5 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_grand_cantor_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_grand_cantor_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_grand_cantor_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_grand_cantor_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_grand_cantor_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_grand_cantor_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn archbishop_serban 50
+  - tp {player} 6600.5 100.3 6291.5 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_archbishop_serban_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_archbishop_serban_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_archbishop_serban_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_archbishop_serban_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_archbishop_serban_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_archbishop_serban_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn mire_witch 30
+  - tp {player} 6600.5 100.3 6293.5 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_mire_witch_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_mire_witch_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_mire_witch_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_mire_witch_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_mire_witch_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_mire_witch_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 60 4 true
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bog_matron_hessa 35
+  - tp {player} 6600.5 100.3 6292.0 0 8
+- wait: 2.5
+- clear_chat
+- wait: 0.2
+- screenshot: combat_bog_matron_hessa_0
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_1
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_2
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_3
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_4
+- server: rpgcombat heal {player}
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_5
+- server: rpgcombat heal {player}
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - gamemode creative {player}
+- wait: 1

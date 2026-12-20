@@ -62,7 +62,8 @@ def icons():
     import polish_icons_stat
     import polish_icons_tutorial
     import polish_icons_rift
-    for mod in (polish_icons_stat, polish_icons_tutorial, polish_icons_rift):
+    import polish_icons_missing
+    for mod in (polish_icons_stat, polish_icons_tutorial, polish_icons_rift, polish_icons_missing):
         mod.icons(add, globals())
 
     add("shop", [

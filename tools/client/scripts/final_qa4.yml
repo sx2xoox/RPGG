@@ -1,0 +1,85 @@
+# 최종 배치 재촬영3: 이반 대화(talk, 근접), 보스 앵커 위치 강제 출현 확인
+name: final_qa4
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 3
+  lang: ko_kr
+  username: FinalQA1908
+  join: '[::1]:25599'
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 784, y: 370}
+- wait: 3
+- click: {button: left, x: 532, y: 190}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+  - gamerule send_command_feedback false
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - gamemode creative {player}
+  - time set 1000
+  - gamerule advance_time false
+  - weather clear
+  - rpgclass setlevel {player} 90
+- wait: 2
+- key: Escape
+- wait: 2
+- chat: /rpgnpc tp ivan
+- wait: 4
+- server:
+  - time set 1000
+  - rpgnpc talk ivan {player}
+- wait: 3
+- screenshot: ivan_dialogue
+- key: f
+- wait: 2
+- screenshot: ivan_choices
+- key: '1'
+- wait: 0.6
+- key: '1'
+- wait: 3
+- move: [8, 8]
+- wait: 0.5
+- screenshot: spec_change_screen
+- key: Escape
+- wait: 2.5
+- screenshot: spec_change_back
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1.5
+# 보스: 앵커 좌표에서 강제 출현시켜 위치·이름표 확인 (자연 생성은 테스트 월드 투기장 미건설로 별도 기록)
+- server:
+  - gamemode survival {player}
+  - effect give {player} resistance 600 4 true
+  - effect give {player} slow_falling 600 0 true
+  - tp {player} -29.5 88 -607.5 180 0
+  - execute as {player} run rpgmob boss start bandit_king_bran
+- wait: 2
+- server:
+  - data get entity @e[type=minecraft:vindicator,sort=nearest,limit=1] Pos
+  - execute as {player} at @e[type=minecraft:vindicator,sort=nearest,limit=1] rotated ~0 0 positioned ^ ^1.5 ^9.0 run tp @s ~ ~ ~ facing entity @e[type=minecraft:vindicator,sort=nearest,limit=1] eyes
+- wait: 2.5
+- clear_chat
+- screenshot: boss_at_anchor
+- server:
+  - execute as {player} run rpgmob killall 80
+  - time set 6000
+  - gamerule advance_time true
+  - gamerule fall_damage true
+  - gamerule spawn_mobs true
+  - gamerule send_command_feedback true

@@ -421,7 +421,7 @@ def brass_compass():
     square with a thin diagonal needle and read as a game board or a map (critic2 g2/03, g2/06): the case is
     stepped round, the needle runs straight up and down and fills the dial, and the brass rim frames it."""
     t = Tool("brass_compass", "round brass pocket compass, cream dial, red and slate needle, bow ring",
-             hold=(8, 12.1, 8.1), world=90, scale=0.92)
+             hold=(8, 12.1, 8.1), world=90, scale=1.0)
 
     def case(face, x, y, w, h):
         if face == "up":
@@ -1021,6 +1021,32 @@ def preview(tools, path, S=6):
                                  max(int(v0 * sz / 16) + 1, int(round(v1 * sz / 16)))))
                 a, b = (el["from"][0], el["to"][0]) if view == 0 else (el["from"][2], el["to"][2])
                 y0, y1 = el["from"][1], el["to"][1]
+                rot = el.get("rotation")
+                if rot:  # element roll/pitch (fishing rod): scatter face texels at their rotated positions
+                    ang = math.radians(rot["angle"]); o = rot["origin"]
+                    frm, to = el["from"], el["to"]
+                    cw, ch = crop.size
+                    for j in range(ch):
+                        for i2 in range(cw):
+                            col = crop.getpixel((i2, j))
+                            if col[3] < 26:
+                                continue
+                            yy = to[1] - (j + 0.5) / ch * (to[1] - frm[1])
+                            if view == 0:
+                                pt = [frm[0] + (i2 + 0.5) / cw * (to[0] - frm[0]), yy, frm[2]]
+                            else:
+                                pt = [to[0], yy, to[2] - (i2 + 0.5) / cw * (to[2] - frm[2])]
+                            x, y, z = (pt[q] - o[q] for q in range(3))
+                            if rot["axis"] == "z":
+                                x, y = x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang)
+                            elif rot["axis"] == "x":
+                                y, z = y * math.cos(ang) - z * math.sin(ang), y * math.sin(ang) + z * math.cos(ang)
+                            x, y, z = x + o[0], y + o[1], z + o[2]
+                            px = vx + int(((x + 16) if view == 0 else (32 - z)) * S / 2)
+                            py = oy + int((32 - y) * S / 2)
+                            r = max(1, S // 2)
+                            d.rectangle([px, py, px + r - 1, py + r - 1], fill=col)
+                    continue
                 w = max(1, int(round((b - a) * S / 2)))
                 h = max(1, int(round((y1 - y0) * S / 2)))
                 crop = crop.resize((w, h), Image.NEAREST)

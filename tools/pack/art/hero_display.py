@@ -82,10 +82,17 @@ def grip_top_of(model):
     return max(ys) if ys else None
 
 
+TP_HOLD_Y = {"chain_sickle": -2.0, "war_fan": -3.0, "twin_fans": -4.0}
+
+
 def tp_hold(family, hold, grip_top):
     """Third-person hold point: for GUARD_FIST families the grip point whose fist front face (the grip leaves the
     fist through the arm's front face, 2 px in front of FIST, i.e. 2 / cos(elev) px along the grip) touches the
-    underside of the guard - the fist closes on the grip right below the guard whatever the band's grip length."""
+    underside of the guard - the fist closes on the grip right below the guard whatever the band's grip length.
+    TP_HOLD_Y families grip a fixed model y in third person instead of the shared hold point (r14 reaudit:
+    the chain sickle was gripped mid-haft, the fans at their pivot with the grip dangling below the fist)."""
+    if family in TP_HOLD_Y:
+        return (hold[0], TP_HOLD_Y[family], hold[2])
     spec = THIRD_PERSON.get(family)
     if grip_top is None or family not in GUARD_FIST or not spec or spec[0] != "edge":
         return hold
@@ -101,10 +108,14 @@ def tp_hold(family, hold, grip_top):
 # (outward), +Y = forward, +Z = up the arm toward the shoulder; the item origin is the bottom front edge of the
 # arm, so the fist centre is FIST = (0, -2, 1.5) px. G (8, 4, 8) above landed ~3 px in front of / 2 px under it.
 # Two kinds of fix, third person only (first person, gui, ground and frames keep their reviewed values):
-#   ("edge", elev, lean, scale): blades. Model +Y (blade) points forward and up by ``elev`` degrees in item space
-#       (the arm itself is pitched ~18 deg forward, so the world angle is elev + 18); the broad faces (model +-X)
-#       face sideways, so the edge faces forward and the blade cuts along the swing; model +X faces outward.
-#       ``lean`` tips the tip outward (degrees) so an upright blade clears the head.
+#   ("edge", elev, lean, scale[, spin]): blades. Model +Y (blade) points forward and up by ``elev`` degrees in
+#       item space (the arm itself is pitched ~18 deg forward, so the world angle is elev + 18); the broad faces
+#       (model +-X) face sideways, so the edge faces forward and the blade cuts along the swing; model +X faces
+#       outward. ``lean`` tips the tip outward (degrees) so an upright blade clears the head. ``spin`` (degrees,
+#       optional) rolls the model about its own +Y axis first: for the chain sickle and whip, whose working part
+#       (hook / thong) lies in the model YZ plane, it turns that plane part-way toward the front so the hook arc
+#       and thong curve read from the front instead of vanishing edge-on against the forearm (r14 reaudit).
+#       A trailing "spin" string instead means the left hand also flips 180 deg about the blade (sword_shield).
 #   ("fist",): the reviewed rotation and scale, only moved so the hold point sits in the fist.
 FIST = (0.0, -2.0, 1.5)
 THIRD_PERSON = {
@@ -122,27 +133,31 @@ THIRD_PERSON = {
     # plane and leans well forward of vertical. A greatsword is carried heavy, low: the tip ~10 deg below the
     # horizontal in front of the legs (world angle = elev + 18), the long grip and pommel behind the fist; 0.74
     # keeps the tip off the ground through the walk swing (+-20 deg) and only brushes it at the sprint extreme.
-    # fix2 (vanguard critic 2, issue 5: "reads as a one-handed thrust, not a heavy two-hander"): the tip comes down
-    # to ~24 deg below the horizontal (elev -42), the blade sloping from the hip to a point in front of the feet -
-    # a heavy blade let down to hang from the fist. Vanilla has no two-handed melee arm pose (only the crossbow /
-    # spear use poses, which would change the item's behaviour), so the weight has to come from the angle.
-    "greatsword": ("edge", -42, 0, 0.74),
+    # fix2 (vanguard critic 2, issue 5) dropped the tip ~24 deg below the horizontal (elev -42) for weight.
+    # r13 (user feedback 5, weapons_hold.md: no drooping setups): a tip below the horizontal is banned in both
+    # first and third person. elev 12 (world ~30, lean 6 outward so the long blade clears the head/leg line):
+    # forward-leaning and low like the one-hand sword, but the tip stays above the horizontal.
+    "greatsword": ("edge", 20, 4, 0.74),  # r14 reaudit: elev 12 read as a horizontal lance at the hip from the side; world 38
     # fix2: the main hand draws the sword alone (<id>_blade); the shield is a separate off-hand display item
     # (offhand_shield below). The left-hand spin keeps the edge orientation the reviewed sword had.
     # r12: 15 deg (world ~33, ~57 deg forward of vertical) - a relaxed one-hand hold along the arm (feedback 4)
-    "sword_shield": ("edge", 15, 0, 0.6, "spin"),
+    "sword_shield": ("edge", 26, 8, 0.62, "spin"),  # r14: elev 15 was a sliver at the hip from the front; world 44, less lean
     # the knotted second kris hangs from the pommel: at 20 deg (world ~38) it trails back-down from the fist
-    "daggers": ("edge", 20, 0, 0.6),
+    "daggers": ("edge", 30, 8, 0.68),  # r14: elev 20 hid the upper dagger behind the forearm; world 48, less lean
     # haft forward, hook rising in the vertical plane with the barbed inner edge toward the holder (pull cut),
     # chain falls down-back from the pommel ring
-    "chain_sickle": ("edge", -12, 0, 0.6),
+    "chain_sickle": ("edge", 24, 10, 0.66, 40),  # r14: elev 8 / no spin = invisible from the front, hook draped over the forearm from the side, fist mid-haft. Haft world 42, spin 40 turns the hook plane outward, fist near the butt (TP_HOLD_Y), chain sags down-in beside the leg
     # whip (adv critic 2, issue 3): the stock is a short one-hand grip, held like the sword of sword and shield -
     # through the fist, 33 deg above the horizontal along the arm's swing plane - and the thong hangs plumb from it
     # (band_c.THONG is drawn for this angle) instead of standing up in an S beside the forearm
-    "whip": ("edge", 15, 0, 0.6),
+    "whip": ("edge", 15, 12, 0.56, 25),  # r14: lean 18 / 0.64 was never regenerated into the models (they kept 0.6 / no lean, a cane dragging on the ground); spin 25 opens the thong to the front, 0.56 lifts the tip off the ground. Stock world 33 keeps band_c.THONG plumb
     "staff": ("fist",), "bellstaff": ("fist",), "bellhammer": ("fist",),
-    # tome, war_fan, twin_fans keep the reviewed pose: their face is the design and a fist-centred plane would
-    # cut through the forearm (the grip already sits just in front of the knuckles)
+    # r14 reaudit: tome and the fans also land their hold point in the fist (their reviewed rotation already
+    # faces the plate forward, width outward, top up the arm), tilted top-forward ("fist", tilt, forward px)
+    # so the plate clears the forearm instead of hiding behind it, TP_HOLD_Y puts the fist on the fan grip
+    # below the pivot. Before, the preset translation left the book hanging below the fist by its top edge
+    # and the fans gripped at the pivot, grip dangling along the thigh.
+    "tome": ("fist", 18, 1.5), "war_fan": ("fist", 28, 1.0), "twin_fans": ("fist", 28, 1.0),
 }
 
 
@@ -191,20 +206,28 @@ def _tp_rot(spec, hands_preset):
     if spec[0] == "edge":
         _, elev, lean, s = spec[:4]
         R = _axis_rot((1.0, 0.0, 0.0), elev)                       # model +Y -> (0, cos e, sin e), +X stays +X
+        if len(spec) > 4 and isinstance(spec[4], (int, float)):
+            R = _mul(R, _axis_rot((0.0, 1.0, 0.0), spec[4]))       # spin about the grip axis (hook / thong plane)
         if lean:
             R = _mul(_axis_rot((0.0, 1.0, 0.0), lean), R)          # roll about forward: tip outward (+X)
         return R, s
-    return _mat(*hands_preset[0]), hands_preset[2]
+    R = _mat(*hands_preset[0])
+    if len(spec) > 1 and spec[1]:
+        R = _mul(_axis_rot((1.0, 0.0, 0.0), -spec[1]), R)          # plate top tips forward, off the forearm
+    return R, hands_preset[2]
 
 
 def _spun(spec):
-    return spec[0] == "edge" and len(spec) > 4 and spec[4] == "spin"
+    return spec[0] == "edge" and "spin" in spec[4:]
 
 
 def third_person(spec, hold, hands_preset):
     R, s = _tp_rot(spec, hands_preset)
     rot = _euler_xyz(R)
-    right = pose(rot, _land(rot, s, hold), s)
+    tr = _land(rot, s, hold)
+    if spec[0] == "fist" and len(spec) > 2 and spec[2]:
+        tr = [tr[0], round(tr[1] + spec[2], 3), tr[2]]              # plate in front of the knuckles
+    right = pose(rot, tr, s)
     # Left hand (r8, build/screens/weapon3d/hold_r8 off-hand shots): ItemTransform applies the lefthand entry as
     # S*T*S (S = x mirror: y/z rotation and x translation negated) in the left arm's item space, where +X points
     # INTO the body. The old entry (y/z pre-negated) therefore gave the right hand's rotation unmirrored: the
@@ -361,33 +384,51 @@ def offhand_shield(model_json):
 # 0.90-0.96 H) - the fist is in view, only a two-hand grip or a staff runs out at the bottom edge; long weapons
 # (greatsword, staffs, whip, sword and shield, bellhammer) reach ~0.42-0.47 H, compact ones (daggers, chain sickle,
 # fans) ~0.55-0.6 H. The fans were the outliers (0.3: the fan ~310 px wide, the handle cut by the edge) -> 0.24/0.25.
+# First person blades (user decision, supersedes the r11 flat-face readability pose): the blade direction is the
+# SAME world direction as the third-person "edge" pose - broad faces (+-X) sideways, edge forward, blade pitched
+# at the third-person world angle (elev + 18 deg arm pitch) with the same outward lean. In first-person item
+# space (+X right, +Y up, -Z forward) that is Rz(-lean) * Rx(world - 90) * Ry(spin): greatsword world 38
+# lean 4, sword_shield world 44 lean 8, daggers world 48 lean 8 (r14 reaudit raised all three from the
+# hip-level lance / forearm-hidden angles; r13 had already banned the drooping greatsword, feedback 5).
+# The chain sickle and whip follow the same rule (r14: their old flat-face first person showed a thick haft
+# with the chain off-screen and a stock fragment with the thong off-screen): chain sickle world 42 lean 10
+# spin 40, whip world 33 lean 12 spin 25. Only scale/translation are first-person screen calibration;
+# the direction matches third person.
 PRESETS = {
-    "greatsword": {"hands": ((0, 90, 35), (0, 3, 1), 0.55, (0, 90, -25), (0, 2.25, 0), 0.29), "rest": (0.36, (0, 90, -45), 0.42, 0.6)},
-    "sword_shield": {"hands": ((0, 90, 35), (0, 3, 1), 0.6, (0, 90, -25), (0, 2.5, 0), 0.34), "rest": (0.45, (0, 90, -45), 0.5, 0.7)},
-    "daggers": {"hands": ((0, 90, 35), (0, 3, 1), 0.6, (0, 90, -25), (0, 3.5, 0), 0.5), "rest": (0.45, (0, 90, -45), 0.6, 0.8)},
-    "staff": {"hands": ((0, 90, 45), (0, 4, 1.5), 0.55, (0, 90, -20), (0, 2.25, 0), 0.34), "rest": (0.34, (0, 90, -45), 0.42, 0.6)},
-    "bellstaff": {"hands": ((0, 90, 45), (0, 4, 1.5), 0.55, (0, 90, -20), (0, 2.25, 0), 0.34), "rest": (0.34, (0, 90, -45), 0.42, 0.6)},
-    "bellhammer": {"hands": ((0, 90, 35), (0, 3, 1), 0.55, (0, 90, -20), (0, 2.0, 0), 0.28), "rest": (0.4, (0, 90, -45), 0.45, 0.65)},
-    "tome": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -15), (0, 6, 0), 0.32), "rest": (0.5, (0, 90, 0), 0.75, 0.9)},
+    "greatsword": {"hands": ((0, 90, 35), (0, 3, 1), 0.55, (-51.932, 3.151, -2.465), (0, 2.25, 0), 0.27), "rest": (0.36, (0, 90, -45), 0.42, 0.6)},
+    "sword_shield": {"hands": ((0, 90, 35), (0, 3, 1), 0.6, (-45.72, 5.746, -5.576), (0, 2.5, 0), 0.39), "rest": (0.45, (0, 90, -45), 0.5, 0.7)},
+    "daggers": {"hands": ((0, 90, 35), (0, 3, 1), 0.6, (-41.722, 5.343, -5.962), (0, 3.2, 0), 0.5), "rest": (0.45, (0, 90, -45), 0.6, 0.8)},
+    "staff": {"hands": ((0, 90, 40), (0, 4, 1.5), 0.55, (0, 90, -20), (0, 2.25, 0), 0.34), "rest": (0.34, (0, 90, -45), 0.42, 0.6)},
+    "bellstaff": {"hands": ((0, 90, 40), (0, 4, 1.5), 0.55, (0, 90, -20), (0, 2.25, 0), 0.34), "rest": (0.34, (0, 90, -45), 0.42, 0.6)},
+    "bellhammer": {"hands": ((0, 90, 30), (0, 3, 1), 0.55, (0, 90, -20), (0, 2.0, 0), 0.28), "rest": (0.4, (0, 90, -45), 0.45, 0.65)},
+    "tome": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -15), (0, 5.2, 0), 0.3), "rest": (0.5, (0, 90, 0), 0.75, 0.9)},
     # whip third person: the plaited S lies in one plane, so the plain (0, 90, 20) pose showed it edge-on as a
     # stiff rod from the side (r5). (20, 45, 0) = the same pose spun -45 deg about the thong's own axis
     # (Ry(90) Rz(20) Ry(-45)): the curve reads from the front and from the side.
-    # first person (adv critic 2): the S stood up the right edge and hooked over at the top - a shepherd's crook. Now
-    # the stock points into the screen, up and a little inward (yaw 12, pitch 55 deg about the screen's x) and the
-    # thong is turned 30 deg about the stock so it falls down and outward to the lower right instead of edge-on
-    "whip": {"hands": ((20, 45, 0), (0, 4, 1.5), 0.6, (-50.258, -22.693, 10.638), (0, 2.75, 0), 0.3),
+    # first person r14: same world direction as third person (world 33, lean 12, spin 25), 0.24 - the adv-critic
+    # pose showed only a stock fragment with the thong off-screen
+    "whip": {"hands": ((20, 45, 0), (0, 4, 1.5), 0.6, (-53.024, 34.849, -7.931), (0, 3.1, 0), 0.24),
              "rest": (0.4, (0, 90, -30), 0.38, 0.55)},
-    "chain_sickle": {"hands": ((0, 90, 10), (0, 3, 1), 0.6, (0, 90, -15), (0, 3.5, 0), 0.4), "rest": (0.45, (0, 90, -30), 0.45, 0.65)},
+    "chain_sickle": {"hands": ((0, 90, 10), (0, 3, 1), 0.6, (-41.218, 47.044, -9.818), (0, 4.6, 0), 0.3), "rest": (0.45, (0, 90, -30), 0.45, 0.65)},
     "war_fan": {"hands": ((0, 90, 90), (0, 2, 1), 0.45, (0, 90, -10), (0, 2.9, 0), 0.24), "rest": (0.45, (0, 90, 0), 0.5, 0.7)},
-    "twin_fans": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 90, -10), (0, 3, 0), 0.25), "rest": (0.45, (0, 90, 0), 0.55, 0.75)},
+    "twin_fans": {"hands": ((0, 90, 90), (0, 2, 1), 0.5, (0, 70, -10), (0, 3, 0), 0.25), "rest": (0.45, (0, 90, 0), 0.55, 0.75)},
 }
 
 
-def bow_display(hold, fp_s=0.42, tp_s=0.8, gui_s=0.72):
+def bow_display(hold, fp_s=0.38, tp_s=0.8, gui_s=0.72):
     """Bows keep the vanilla-bow layout (XY plane, grip at (4, 11.5)) and batch A's calibrated BOW_DISPLAY,
-    rescaled about the grip so the hero bow (19 x 21 units, larger than a 16 px sprite) sits like the others."""
+    rescaled about the grip so the hero bow (19 x 21 units, larger than a 16 px sprite) sits like the others.
+    r14 reaudit: the vanilla third-person translation left the grip ~3.8 px below the fist (the bow hung under
+    the hand at waist height, limbs horizontal); land the grip on FIST like every other family (the draw pose
+    raises the arm, so a fist-centred grip is right there too). First person moves in from the right edge."""
     from weapons_a_3d import BOW_DISPLAY, rescaled
     d = rescaled(BOW_DISPLAY, hold, {"firstperson_righthand": fp_s, "thirdperson_righthand": tp_s})
+    land = _land(d["thirdperson_righthand"]["rotation"], tp_s, hold)
+    for ctx in ("thirdperson_righthand", "thirdperson_lefthand"):
+        d[ctx]["translation"] = land
+    for ctx in ("firstperson_righthand", "firstperson_lefthand"):
+        tr = d[ctx]["translation"]
+        d[ctx]["translation"] = [round(tr[0] - 0.9, 3), round(tr[1] - 0.4, 3), tr[2]]
     for ctx, sc in (("gui", gui_s), ("fixed", gui_s), ("ground", 0.4)):
         d[ctx] = dict(d[ctx], scale=[sc, sc, sc])
     return d

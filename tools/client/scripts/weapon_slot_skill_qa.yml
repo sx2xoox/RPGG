@@ -1,0 +1,125 @@
+name: weapon-slot-skill
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 4
+  lang: ko_kr
+  username: WeaponSlotQa
+  join: '[::1]:25599'
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 784
+    y: 370
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 3
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 6
+- server:
+  - fill -4 -63 -4 4 -63 4 grass_block keep
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 106 6040 air
+  - fill 5976 107 5976 6040 113 6040 air
+  - spawnpoint {player} 6008 100 6004
+  - tp {player} 6008 100 6004 0 16
+  - gamemode creative {player}
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+  - effect give {player} resistance 9999 4 true
+- wait: 4
+- wait_world: 150
+- server:
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+- wait: 1
+- server:
+  - tp {player} 6006 100 6008 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6009 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6010 100 6008 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6004 0 16
+- wait: 1.5
+- server:
+  - gamemode survival {player}
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 90
+  - clear {player}
+  - rpgitem give {player} greatsword_fields 90
+  - tp {player} 6008 100 6004 0 16
+  - effect give {player} resistance 9999 4 true
+  - effect give {player} saturation 9999 1 true
+- wait: 1.2
+# weapon is in hotbar slot 1 (first empty slot); select it, then enter stance with F
+- key: '1'
+- wait: 0.6
+- screenshot: weapon_slot1_before_stance
+- key: f
+- wait: 0.8
+- screenshot: stance_parked_keys_1_to_5
+# the point of the change: key 1 casts skill 1 while the weapon sits in slot 1
+- key: '1'
+- wait: 0.25
+- screenshot: skill1_by_key1_a
+- wait: 0.35
+- screenshot: skill1_by_key1_b
+- wait: 1.6
+- key: '2'
+- wait: 0.3
+- screenshot: skill2_by_key2
+- wait: 1.6
+# F leaves the stance: selection back on slot 1, parked slot empty again
+- key: f
+- wait: 0.8
+- screenshot: stance_exit_selection_restored
+- server:
+  - tp {player} 6008 100 6012 180 0
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - execute as {player} run rpgcombat dummy remove
+  - gamemode creative {player}
+  - clear {player}
+  - time set noon
+  - gamerule advance_time true
+  - gamerule fall_damage true
+- wait: 1

@@ -1,7 +1,6 @@
-"""Mob bodies batch 1: the Fields bandits on their vanilla vindicator bodies (docs/modules/mob_bodies.md §4.5 option 2,
-"H + P"): 3D heads plus display parts, while the base-swap decision (§4.5 option 1) is open. Every piece here also fits
-a swapped piglin_brute / humanoid base (heads use the head slot, parts ride the body), so nothing is thrown away if the
-swap is approved later. Imported by mob_bodies_1.py (run that).
+"""Mob bodies batch 1: the Fields bandits on piglin_brute bases (docs/modules/mob_bodies.md §4.5 swap, approved
+2026-12-19): 3D heads plus display parts over the swap shells (mob_bodies_swap.py). Heads carry wide side flaps
+that bury the piglin ears and a wide nose box that buries the snout. Imported by mob_bodies_1.py (run that).
 
 Illager head (8 x 10 x 8 texels): in head-model space x 4..12, y 4..14, z 4..12, face = north (z = 4); the nose is
 x 7..9, y 3..7, z 2..4. A face that stays visible (duelist, Bran) is painted on the model, so the vindicator's own
@@ -13,7 +12,7 @@ from __future__ import annotations
 import mob_bodies_common as mb
 from mob_bodies_common import Body, flat, over, pts, shade
 
-SKIN = ["dye_slate.2", "dye_slate.3"]               # illager grey skin: shade, base
+SKIN = ["skin_a.1", "skin_a.2"]                    # human skin: shade, base (no illager grey after the swap)
 LEATHER = ["leather.0", "leather.1", "leather.2"]
 CLOTH = ["cloth.0", "cloth.1", "cloth.2"]           # the Fields bandits' faded red
 MASK = ["dye_linen.0", "dye_linen.1", "dye_linen.2"]  # dusty linen nose cloth
@@ -51,8 +50,14 @@ def eye_row(x, w, pupil="dye_moss.0"):
 
 
 def nose(b, paint, rot=None):
-    """Cover the vanilla illager nose (x 7..9, y 3..7, z 2..4) with a slightly larger box."""
-    b.box((6.8, 2.8, 1.8), (9.2, 7.2, 4.0), paint, faces=("north", "east", "west", "down", "up"), rot=rot, name="nose")
+    """Cover the piglin snout (z 3..4, y 4..8) with a wider human nose box."""
+    b.box((5.7, 2.8, 1.8), (10.3, 7.6, 4.0), paint, faces=("north", "east", "west", "down", "up"), rot=rot, name="nose")
+
+
+def ear_flaps(b, paint):
+    """Wide side flaps burying the piglin ears (x -0.6..3.5 / 12.5..16.6, y 5.2..10, z 6..10)."""
+    b.box((-0.8, 4.8, 5.4), (3.8, 10.8, 10.6), paint, name="ear_flap_l", key="ear_flap")
+    b.box((12.2, 4.8, 5.4), (16.8, 10.8, 10.6), paint, name="ear_flap_r", key="ear_flap")
 
 
 def scarf_tails(b, z=12.25, y_top=10.5, ramp=CLOTH):
@@ -105,6 +110,7 @@ def field_bandit_head():
     nose(b, lambda f, x, y, w, h: MASK[2] if f == "up" else (MASK[0] if f == "down" else MASK[1]))
     # hood crown fold (a soft point toward the back)
     b.box((5.0, 14.25, 6.0), (11.0, 15.0, 12.0), lit_side(L), name="crown")
+    ear_flaps(b, lit_side(L))
     scarf_tails(b)
     return b
 
@@ -154,6 +160,7 @@ def bandit_captain_head():
     # bone whistle on a cord under the chin
     b.box((7.6, 1.0, 3.2), (8.4, 2.75, 3.6), flat("leather.0"), name="cord")
     b.box((7.3, 0.0, 2.6), (8.7, 1.2, 4.0), over(flat("parch.4"), {"down": lambda x, y, w, h: "parch.2"}), name="whistle")
+    ear_flaps(b, over(flat("hair_brown.1"), {"north": lambda x, y, w, h: MASK[1] if y >= h - 3 else None}))
     return b
 
 
@@ -194,6 +201,7 @@ def bandit_duelist_head():
     b.box((4.25, 13.25, 1.25), (11.75, 13.9, 3.75), over(flat(M[1]), {"down": lambda x, y, w, h: M[0]}),
           rot=("x", 22.5, (8, 13.5, 3.75)), name="bill")
     b.box((7.5, 15.75, 7.5), (8.5, 16.25, 8.5), flat("leather.1"), name="button")
+    ear_flaps(b, over(flat("hair_dark.1"), {"north": lambda x, y, w, h: SKIN[1] if y >= h - 2 else None}))
     return b
 
 
@@ -243,6 +251,7 @@ def bran_head():
                                        ("dye_slate.1" if f == "north" and y == 1 else SKIN[1]))
     nose(b, skin_nose, rot=("z", -22.5, (8, 7.2, 3)))
     b.box((7.2, 5.6, 1.6), (8.8, 6.4, 2.0), flat(SKIN[0]), name="nose_bump")
+    ear_flaps(b, over(flat(HB[1]), {"north": lambda x, y, w, h: SKIN[1] if y >= h - 3 else None}))
     return b
 
 

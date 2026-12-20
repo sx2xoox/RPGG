@@ -1,0 +1,727 @@
+# custom mob bodies QA after: 41 targets front, noon, NoAI
+name: mob_custom_after2
+client: {size: 1280x720, gui_scale: 2, install_pack: 'yes', render_distance: 2, lang: ko_kr, username: MobCustomAfter2, join: '[::1]:25599', memory_mb: 1024}
+server: {op: true, setup: ['gamemode creative {player}']}
+steps:
+- wait_join: 600
+- wait: 8
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 533, y: 191}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - gamemode creative {player}
+  - gamerule spawn_mobs false
+  - gamerule advance_time false
+  - gamerule send_command_feedback false
+  - forceload add 6580 6272 6620 6308
+  - fill 6580 99 6272 6620 99 6308 stone_bricks
+  - fill 6580 100 6272 6620 114 6308 air
+  - tp {player} 6600 100 6292 0 5
+- wait_world: 300
+- server:
+  - time set noon
+  - weather clear
+  - rpgmob killall
+- wait: 2
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn scarecrow_sentinel 8
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: scarecrow_sentinel
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rusted_logger 14
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: rusted_logger
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn logger_veteran 14
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.9 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: logger_veteran
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn logger_foreman 18
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.6 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: logger_foreman
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn dune_ghoul 25
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: dune_ghoul
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn dune_ghoul_waterbearer 25
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.9 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: dune_ghoul_waterbearer
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rare_salt_widow 36
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.6 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: rare_salt_widow
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rust_sentry 18
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: rust_sentry
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn dune_sniper 30
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: dune_sniper
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hushed_knight 42
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: hushed_knight
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hushed_captain 50
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.7 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: hushed_captain
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn silent_king_orvin 55
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.8 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: silent_king_orvin
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frozen_chorister 44
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: frozen_chorister
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frostbitten_pilgrim 40
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: frostbitten_pilgrim
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn ash_bogkeeper 55
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: ash_bogkeeper
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn mire_hunter 62
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.6 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: mire_hunter
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn ash_bellringer 60
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: ash_bellringer
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn entranced_miner 70
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: entranced_miner
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn miner_foreman_lost 70
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.9 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: miner_foreman_lost
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_archer 76
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: abyss_archer
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_executioner 88
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.8 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: hush_executioner
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_vanguard 95
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.5 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: hush_vanguard
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn field_bandit_archer 4
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: field_bandit_archer
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_crossbowman 90
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: hush_crossbowman
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn cog_hound 16
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: cog_hound
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn cog_hound_soot 16
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.9 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: cog_hound_soot
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn glass_jackal 26
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.1 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: glass_jackal
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn glass_jackal_spotted 26
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.1 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: glass_jackal_spotted
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frost_wolf 40
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.9 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: frost_wolf
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frost_wolf_black 40
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.7 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: frost_wolf_black
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn pack_alpha 48
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.2 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: pack_alpha
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn old_ram 9
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.5 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: old_ram
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frosthorn_goat 40
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.6 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: frosthorn_goat
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn frosthorn_goat_screamer 40
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.5 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: frosthorn_goat_screamer
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rare_old_horn 51
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.8 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: rare_old_horn
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn plague_toad 55
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.4 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: plague_toad
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn plague_toad_pale 55
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.3 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: plague_toad_pale
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn toad_mother 64
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6292.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: toad_mother
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rare_toad_king 66
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6291.9 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: rare_toad_king
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn snow_stalker 43
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: snow_stalker
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - kill @e[type=enderman]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn snow_stalker_elder 43
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.7 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: snow_stalker_elder

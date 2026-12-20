@@ -1,0 +1,633 @@
+# mob rigs QA (mob_bodies.md 6.10): last 14 swap mobs on fully custom rigs - idle front, hurt/death, combat attack/cast bursts
+name: mob_rigs_qa
+client: {size: 1280x720, gui_scale: 2, install_pack: 'yes', render_distance: 2, lang: ko_kr, username: MobRigsQA, join: '[::1]:25599', memory_mb: 768}
+server: {op: true, setup: ['gamemode creative {player}']}
+steps:
+- wait_join: 600
+- wait: 8
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 533, y: 191}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - gamemode creative {player}
+  - gamerule spawn_mobs false
+  - gamerule advance_time false
+  - gamerule send_command_feedback false
+  - forceload add 6580 6272 6620 6308
+  - fill 6580 99 6272 6620 99 6308 stone_bricks
+  - fill 6580 100 6272 6620 114 6308 air
+  - tp {player} 6600 100 6292 0 5
+  - rpgclass setlevel {player} 100
+- wait_world: 300
+- server:
+  - time set noon
+  - weather clear
+  - rpgmob killall
+- wait: 2
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn field_bandit 8
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_field_bandit
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bandit_duelist 12
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_bandit_duelist
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bandit_captain 14
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.8 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_bandit_captain
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bandit_king_bran 15
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.6 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_bandit_king_bran
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_zealot 89
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_hush_zealot
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn zealot_flagellant 90
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_zealot_flagellant
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rare_bell_thief 92
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_rare_bell_thief
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn mire_witch 63
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_mire_witch
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bog_matron_hessa 68
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.4 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_bog_matron_hessa
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_priest 77
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_abyss_priest
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_hierarch 82
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.6 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_abyss_hierarch
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_cantor 88
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_hush_cantor
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn grand_cantor 93
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6294.8 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_grand_cantor
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn archbishop_serban 100
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+  - time set noon
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6293.4 0 8
+- wait: 1.2
+- clear_chat
+- wait: 0.4
+- screenshot: idle_archbishop_serban
+- server:
+  - rpgmob killall
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn field_bandit 8
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.0
+- clear_chat
+- server: execute positioned 6600 100 6300 run damage @e[distance=..10,type=piglin_brute,limit=1] 2
+- wait: 0.25
+- screenshot: hurt_field_bandit
+- server: execute positioned 6600 100 6300 run kill @e[distance=..10,type=piglin_brute]
+- wait: 0.35
+- screenshot: death_field_bandit
+- wait: 1
+- server:
+  - rpgmob killall
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_priest 77
+- wait: 1.2
+- server:
+  - execute positioned 6600 100 6300 as @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+  - execute positioned 6600 100 6300 run tp @e[distance=..20,type=!player,type=!item_display,type=!text_display,type=!block_display] 6600.5 100 6300.5 180 0
+- wait: 1.0
+- server: tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 1.0
+- clear_chat
+- server: execute positioned 6600 100 6300 run damage @e[distance=..10,type=zombie_villager,limit=1] 2
+- wait: 0.25
+- screenshot: hurt_abyss_priest
+- server: execute positioned 6600 100 6300 run kill @e[distance=..10,type=zombie_villager]
+- wait: 0.35
+- screenshot: death_abyss_priest
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn field_bandit 8
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_field_bandit_0
+- wait: 0.45
+- screenshot: combat_field_bandit_1
+- wait: 0.45
+- screenshot: combat_field_bandit_2
+- wait: 0.45
+- screenshot: combat_field_bandit_3
+- wait: 0.45
+- screenshot: combat_field_bandit_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bandit_duelist 12
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_bandit_duelist_0
+- wait: 0.45
+- screenshot: combat_bandit_duelist_1
+- wait: 0.45
+- screenshot: combat_bandit_duelist_2
+- wait: 0.45
+- screenshot: combat_bandit_duelist_3
+- wait: 0.45
+- screenshot: combat_bandit_duelist_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bandit_captain 14
+  - tp {player} 6600.5 100.3 6294.8 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_bandit_captain_0
+- wait: 0.45
+- screenshot: combat_bandit_captain_1
+- wait: 0.45
+- screenshot: combat_bandit_captain_2
+- wait: 0.45
+- screenshot: combat_bandit_captain_3
+- wait: 0.45
+- screenshot: combat_bandit_captain_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bandit_king_bran 15
+  - tp {player} 6600.5 100.3 6293.6 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_bandit_king_bran_0
+- wait: 0.45
+- screenshot: combat_bandit_king_bran_1
+- wait: 0.45
+- screenshot: combat_bandit_king_bran_2
+- wait: 0.45
+- screenshot: combat_bandit_king_bran_3
+- wait: 0.45
+- screenshot: combat_bandit_king_bran_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_zealot 89
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_hush_zealot_0
+- wait: 0.45
+- screenshot: combat_hush_zealot_1
+- wait: 0.45
+- screenshot: combat_hush_zealot_2
+- wait: 0.45
+- screenshot: combat_hush_zealot_3
+- wait: 0.45
+- screenshot: combat_hush_zealot_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn zealot_flagellant 90
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_zealot_flagellant_0
+- wait: 0.45
+- screenshot: combat_zealot_flagellant_1
+- wait: 0.45
+- screenshot: combat_zealot_flagellant_2
+- wait: 0.45
+- screenshot: combat_zealot_flagellant_3
+- wait: 0.45
+- screenshot: combat_zealot_flagellant_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn rare_bell_thief 92
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_rare_bell_thief_0
+- wait: 0.45
+- screenshot: combat_rare_bell_thief_1
+- wait: 0.45
+- screenshot: combat_rare_bell_thief_2
+- wait: 0.45
+- screenshot: combat_rare_bell_thief_3
+- wait: 0.45
+- screenshot: combat_rare_bell_thief_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn mire_witch 63
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_mire_witch_0
+- wait: 0.45
+- screenshot: combat_mire_witch_1
+- wait: 0.45
+- screenshot: combat_mire_witch_2
+- wait: 0.45
+- screenshot: combat_mire_witch_3
+- wait: 0.45
+- screenshot: combat_mire_witch_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn bog_matron_hessa 68
+  - tp {player} 6600.5 100.3 6293.4 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_bog_matron_hessa_0
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_1
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_2
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_3
+- wait: 0.45
+- screenshot: combat_bog_matron_hessa_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_priest 77
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_abyss_priest_0
+- wait: 0.45
+- screenshot: combat_abyss_priest_1
+- wait: 0.45
+- screenshot: combat_abyss_priest_2
+- wait: 0.45
+- screenshot: combat_abyss_priest_3
+- wait: 0.45
+- screenshot: combat_abyss_priest_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_hierarch 82
+  - tp {player} 6600.5 100.3 6294.6 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_abyss_hierarch_0
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_1
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_2
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_3
+- wait: 0.45
+- screenshot: combat_abyss_hierarch_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_cantor 88
+  - tp {player} 6600.5 100.3 6295.0 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_hush_cantor_0
+- wait: 0.45
+- screenshot: combat_hush_cantor_1
+- wait: 0.45
+- screenshot: combat_hush_cantor_2
+- wait: 0.45
+- screenshot: combat_hush_cantor_3
+- wait: 0.45
+- screenshot: combat_hush_cantor_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn grand_cantor 93
+  - tp {player} 6600.5 100.3 6294.8 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_grand_cantor_0
+- wait: 0.45
+- screenshot: combat_grand_cantor_1
+- wait: 0.45
+- screenshot: combat_grand_cantor_2
+- wait: 0.45
+- screenshot: combat_grand_cantor_3
+- wait: 0.45
+- screenshot: combat_grand_cantor_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - effect give {player} minecraft:resistance 30 3 true
+  - effect give {player} minecraft:regeneration 30 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn archbishop_serban 100
+  - tp {player} 6600.5 100.3 6293.4 0 8
+- wait: 3.5
+- clear_chat
+- wait: 0.3
+- screenshot: combat_archbishop_serban_0
+- wait: 0.45
+- screenshot: combat_archbishop_serban_1
+- wait: 0.45
+- screenshot: combat_archbishop_serban_2
+- wait: 0.45
+- screenshot: combat_archbishop_serban_3
+- wait: 0.45
+- screenshot: combat_archbishop_serban_4
+- wait: 0.45
+- server:
+  - rpgmob killall
+  - gamemode creative {player}
+- wait: 1

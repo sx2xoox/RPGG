@@ -1,0 +1,66 @@
+# HUD offset probe g2: compass+plate+bossbar stack, long tracker, bottom bars/toasts/stance.
+name: hud_offset_g2
+client:
+  size: 1863x969
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  join: '[::1]:25599'
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 30
+- screenshot: select
+- click: {button: left, x: 826, y: 351}
+- wait: 3
+- click: {button: left, x: 1076, y: 495}
+- wait: 3
+- click: {button: left, x: 824, y: 315}
+- wait: 3
+- click: {button: left, x: 934, y: 495}
+- wait: 3
+- click: {button: left, x: 862, y: 495}
+- wait: 3
+- server: ["rpgtutorial skip {player}", "gamerule send_command_feedback false"]
+- wait: 2
+- click: {button: left, x: 932, y: 341}
+- wait: 2
+- server:
+  - gamerule spawn_mobs false
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+  - gamemode survival {player}
+  - tp {player} 6008 100 6008 0 5
+  - item replace entity {player} hotbar.1 with minecraft:cobblestone 64
+  - item replace entity {player} hotbar.7 with minecraft:torch 37
+- wait: 3
+- wait_world: 90
+- clear_chat
+- server:
+  - rpghud demo {player}
+  - rpghud tracker {player} set [메인] 속삭이는 들판의 메아리를 찾아라|메아리 늑대 처치 (3/12) - 북쪽 언덕 너머|아주 긴 목표 줄이 오른쪽 가장자리에서 잘리는지 확인하는 줄입니다 (7/20)
+- wait: 1
+- screenshot: hud_demo
+- server:
+  - bossbar add resona:probe "메아리 군주"
+  - bossbar set resona:probe players {player}
+  - bossbar set resona:probe value 62
+  - bossbar set resona:probe color red
+  - rpghud toast {player} quest 보스바와 나침반 겹침 점검 알림
+- wait: 0.7
+- screenshot: hud_bossbar
+- key: '9'
+- wait: 0.5
+- click: right
+- wait: 1
+- screenshot: hud_stance
+- f3_snapshot: debug
+- server:
+  - bossbar remove resona:probe
+  - gamerule spawn_mobs true
+  - gamerule advance_time true
+  - gamerule send_command_feedback true

@@ -1,0 +1,49 @@
+# E2E: first main quest + save-all against the real client (HANDOFF §7-1).
+#
+# Prerequisites (manual, once): a character for this username already exists and is selected
+# (character creation is a GUI flow; do it in a throwaway session first, or reuse the QA account).
+# Use a FRESH username/output name per run: session.py wipes its output folder, and a reused
+# account may already have ch1_01_letter accepted/completed (then accept below is a no-op and
+# the quest list screenshot is the evidence instead).
+#
+# What it verifies, in order:
+#   1. tutorial status + quest list for the character as loaded
+#   2. ch1_01_letter accepts WITHOUT force (level/prerequisite eligibility from a fresh character)
+#   3. travelling to the fields waystone (brita's post) advances the reach objective (recount)
+#   4. /rpgadmin save-all reports completion (character + account documents, b41fb4a)
+#   5. profile dump after the save, for eyeballing class/level/quest state in server.log
+# Restart persistence itself is covered by ProfilePersistenceTest; to check it live, run this
+# script, then run it again with the same username and compare the quest list screenshots.
+name: e2e/first_quest
+client: {size: 1280x720, gui_scale: 2, install_pack: auto, render_distance: 4, username: E2eFirst1}
+server:
+  op: true
+steps:
+  - wait_join: 300
+  - wait_world: 180
+  - server:
+      - time set noon
+      - weather clear
+      - rpgtutorial status {player}
+      - rpgquest list {player}
+  - wait: 2
+  - screenshot: 01_loaded
+  - server: rpgquest accept {player} ch1_01_letter
+  - wait: 2
+  - server: rpgquest list {player}
+  - screenshot: 02_accepted
+  # fields_wayside waystone is at [84, -312]; brita stands at offset [-8, -6]. Creative so the
+  # drop from a safe height cannot kill a level-1 character before the recount runs.
+  - server:
+      - gamemode creative {player}
+      - tp {player} 76.5 90 -317.5 180 20
+  - wait: 5
+  - server:
+      - rpgquest list {player}
+      - gamemode survival {player}
+  - screenshot: 03_fields_brita
+  - server: rpgadmin save-all
+  - wait_log: {source: server, pattern: "명 저장 완료", timeout: 30, required: true}
+  - server: rpgadmin profile {player}
+  - wait: 2
+  - screenshot: 04_saved

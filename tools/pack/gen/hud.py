@@ -681,14 +681,15 @@ def compass_needle(pal) -> Image.Image:
     return cv.image()
 
 
-def marker(pal, ramp: str, glyph=None, r=3) -> Image.Image:
-    """Diamond map marker (outlined, bevelled gem) centred on the ribbon body, optional ink sigil."""
+def marker(pal, ramp, glyph=None, r=3) -> Image.Image:
+    """Diamond map marker (outlined, bevelled gem) centred on the ribbon body, optional ink sigil.
+    ramp is a palette ramp name, or a ready 5-step tone list for ramps whose dark end is too dark."""
     size = 2 * r + 1
     cv = cmp_canvas(pal, size)
     m = diamond_mask(size, size, r, r, r - 1)
     oy = CMP_TOP + 1 + (9 - size) // 2
     paint_mask(cv, outline_of(m), "ink.1", ox=0, oy=oy)
-    paint_gem(cv, m, gem_ramp(ramp), ox=0, oy=oy)
+    paint_gem(cv, m, ramp if isinstance(ramp, list) else gem_ramp(ramp), ox=0, oy=oy)
     if glyph:
         paint_grid(cv, glyph, {"k": "ink.1", "w": "parch.5"}, 0, oy)
     return cv.image()
@@ -983,6 +984,10 @@ FONT_VARIANTS = {
     "stack": 8,     # status stack count on the frame's lower-right (cell H-73..H-67)
     "boss": -9,     # inside the boss trough (cell = line top + 16)
 }
+# toast-strip variants for the action-bar notification rows (docs/modules/hud.md section 2): the same
+# strip raised above the status row, row r strip top at H-96-17r. shift is relative to the toast
+# group's ascent 10, so the variant ascents are 31/48/65; the pack build pads transparent rows.
+TOAST_VARIANTS = {"toast0": -21, "toast1": -38, "toast2": -55}
 
 
 def build_all(pal) -> dict:
@@ -1033,6 +1038,19 @@ def build_all(pal) -> dict:
     put("hud.compass.tick_major", compass_tick(pal, True), "compass")
     put("hud.compass.needle", compass_needle(pal), "compass")
     put("hud.compass.quest", marker(pal, "legendary", r=4), "compass")
+    # main-story quest: gold gem (side quests keep the orange one) with an ink star sigil, so the main
+    # objective reads as main on the compass too, not only in the journal
+    put("hud.compass.quest_main", marker(pal, ["gold.2", "gold.3", "gold.4", "gold.5", "parch.5"], glyph=[
+        ".........",
+        "....k....",
+        "....k....",
+        "..k.k.k..",
+        "...kkk...",
+        "...k.k...",
+        ".........",
+        ".........",
+        ".........",
+    ], r=4), "compass")
     put("hud.compass.waypoint", marker(pal, "cyan"), "compass")
     put("hud.compass.danger", marker(pal, "vio"), "compass")
     put("hud.compass.party", party_marker(pal), "compass")

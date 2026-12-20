@@ -1,0 +1,105 @@
+# 공명 자세 무기 슬롯 이동 수정 검수: 무기가 1번/3번/8번 칸에 있을 때 자세 진입·스킬 키·해제 후 위치 확인
+name: stance_slot_fix
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: SwordFPQA3
+  join: "[::1]:25599"
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- server:
+  - rpgtutorial skip {player}
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 106 6040 air
+  - tp {player} 6008 100 6004 0 5
+  - gamemode survival {player}
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 30
+- wait: 4
+- wait_world: 150
+# --- 무기 1번 칸: 자세 진입해도 1번에 남고, 스킬 1은 6번 키로 나간다
+- server:
+  - clear {player}
+  - rpgitem give {player} greatsword_fields 1
+- wait: 1
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: slot1_before_stance
+- key: f
+- wait: 1
+- server: "data get entity {player} SelectedItemSlot"
+- screenshot: slot1_in_stance
+- key: '6'
+- wait: 0.6
+- screenshot: slot1_skill1_via_key6
+- wait: 1
+- key: '2'
+- wait: 0.6
+- screenshot: slot1_skill2_via_key2
+- key: f
+- wait: 1
+- server: "data get entity {player} SelectedItemSlot"
+- screenshot: slot1_after_exit
+# --- 무기 3번 칸: 3번에 남고, HUD 세 번째 스킬 키 표시가 6이 된다
+- server:
+  - clear {player}
+  - give {player} stone
+  - give {player} dirt
+  - rpgitem give {player} greatsword_fields 1
+- wait: 1
+- key: '3'
+- wait: 1
+- clear_chat
+- screenshot: slot3_before_stance
+- key: f
+- wait: 1
+- server: "data get entity {player} SelectedItemSlot"
+- screenshot: slot3_in_stance
+- key: '1'
+- wait: 0.6
+- screenshot: slot3_skill1_via_key1
+- key: f
+- wait: 1
+- server: "data get entity {player} SelectedItemSlot"
+- screenshot: slot3_after_exit
+# --- 무기 8번 칸(시작 무기 자리): 기존처럼 1~5 그대로
+- server:
+  - clear {player}
+  - give {player} stone
+  - give {player} dirt
+  - give {player} cobblestone
+  - give {player} sand
+  - give {player} gravel
+  - give {player} oak_log
+  - give {player} birch_log
+  - rpgitem give {player} greatsword_fields 1
+- wait: 1
+- key: '8'
+- wait: 1
+- clear_chat
+- screenshot: slot8_before_stance
+- key: f
+- wait: 1
+- server: "data get entity {player} SelectedItemSlot"
+- screenshot: slot8_in_stance
+- key: '1'
+- wait: 0.6
+- screenshot: slot8_skill1_via_key1
+- key: f
+- wait: 1
+- server: "data get entity {player} SelectedItemSlot"
+- screenshot: slot8_after_exit

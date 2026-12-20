@@ -7,7 +7,7 @@ client:
   render_distance: 6
   lang: ko_kr
   username: CosQA94607
-  join: localhost:25583
+  join: "[::1]:25599"
 server:
   op: true
 steps:

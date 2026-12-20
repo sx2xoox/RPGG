@@ -94,6 +94,41 @@ def figure(quads, yaw, pitch, S, bg, w=22, h=40):
     return pa.render(quads, yaw, pitch, S, (w * S, h * S), bg)
 
 
+class _SourcePack:
+    """Hat models/textures straight from resourcepack/ sources, in the built pack's path layout, so the
+    preview sheet can never go stale against an old build zip (critic2 #10). Only the paths
+    preview_armor._head_model asks for: items/npc/<hat>.json, models/item/npc/<hat>.json,
+    textures/item/npc/<hat>.png."""
+
+    def __init__(self):
+        self.names = set()
+        for m in (ROOT / "resourcepack" / "models" / "npc").glob("*.json"):
+            self.names.add(f"assets/resona/items/npc/{m.stem}.json")
+            self.names.add(f"assets/resona/models/item/npc/{m.stem}.json")
+        for t in (ROOT / "resourcepack" / "textures" / "item" / "npc").glob("*.png"):
+            self.names.add(f"assets/resona/textures/item/npc/{t.name}")
+
+    def read(self, path):
+        import json
+        if path.startswith("assets/resona/items/npc/"):
+            stem = path.rsplit("/", 1)[1][:-5]
+            return json.dumps({"model": {"type": "minecraft:model",
+                                         "model": f"resona:item/npc/{stem}"}}).encode()
+        if path.startswith("assets/resona/models/item/npc/"):
+            return (ROOT / "resourcepack" / "models" / "npc" / path.rsplit("/", 1)[1]).read_bytes()
+        if path.startswith("assets/resona/textures/item/npc/"):
+            return (ROOT / "resourcepack" / "textures" / "item" / "npc" / path.rsplit("/", 1)[1]).read_bytes()
+        raise KeyError(path)
+
+
+def _source_getter():
+    def get(layer, ident):
+        return None
+    get.zip = _SourcePack()
+    get.names = get.zip.names
+    return get
+
+
 def load_sources(zip_path=None):
     with open(DECL, encoding="utf-8") as f:
         decl = yaml.safe_load(f) or {}
@@ -102,10 +137,10 @@ def load_sources(zip_path=None):
     z = None
     if zip_path and Path(zip_path).exists():
         z = zipfile.ZipFile(zip_path)
-    elif ZIP.exists():
-        z = zipfile.ZipFile(ZIP)
-    if z is not None:
         get, _ = pa.load_pack(z.filename)
+    else:
+        # skins and hats from sources: a stale build zip must not make the sheet stale
+        get = _source_getter()
     out = {}
     for ident, d in skins.items():
         if zip_path and z is not None:

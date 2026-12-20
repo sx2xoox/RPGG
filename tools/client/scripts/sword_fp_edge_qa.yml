@@ -1,0 +1,82 @@
+# 1인칭 검 자세 검수: 대검/한손검+방패/단검/전설 대검 1인칭 + 3인칭 정면 비교.
+name: sword_fp_edge_qa
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: SwordFPQA3
+  join: "[::1]:25599"
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 784, y: 370}
+- wait: 3
+- click: {button: left, x: 532, y: 190}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+- wait: 2
+- key: Escape
+- wait: 2
+- server:
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 106 6040 air
+  - spawnpoint {player} 6008 100 6004
+  - tp {player} 6008 100 6004 0 10
+  - gamemode creative {player}
+  - time set noon
+  - gamerule advance_time false
+  - weather clear
+- wait: 4
+- wait_world: 150
+- server:
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} greatsword_belfry 30
+  - rpgitem give {player} sword_shield_tundra 30
+  - rpgitem give {player} daggers_mire 30
+  - rpgitem give {player} first_toll 30
+  - tp {player} 6008 100 6008 0 5
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: greatsword_fp
+- key: F5
+- wait: 1
+- key: F5
+- wait: 1
+- screenshot: greatsword_3p_front
+- key: F5
+- wait: 1
+- key: '2'
+- wait: 1
+- clear_chat
+- screenshot: sword_shield_fp
+- key: '3'
+- wait: 1
+- screenshot: daggers_fp
+- key: '4'
+- wait: 1
+- screenshot: legendary_fp
+- server:
+  - clear {player}
+  - gamerule advance_time true
+  - gamerule fall_damage true
+  - gamerule spawn_mobs true
+  - forceload remove 5976 5976 6040 6040

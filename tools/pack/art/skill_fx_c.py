@@ -107,7 +107,11 @@ def great_whip():
     for i in range(n):
         u = i / max(1, n - 1)
         t = 0.7 + 1.5 * u / 0.2 if u < 0.2 else 2.2 - 1.5 * (u - 0.2) / 0.8
-        seg_box(m, path[i], path[i + 1], t, leather, name=f"lash_{i}", over=0.3)
+        b = seg_box(m, path[i], path[i + 1], t, leather, name=f"lash_{i}", over=0.3)
+        # 면 방향 셰이딩(east/west 0.6, down 0.5)이 밤하늘을 배경으로 어둡게 죽였다(adv critic 2). 표시 밝기 15/15 만으로는
+        # 셰이딩이 남아 있어, 줄 자체를 셰이딩 없이 발광시킨다. 번개 코일·균열 별과 같은 처리다.
+        b.shade = False
+        b.emission = 12
     # lightning coiled round the outer half: short glowing segments zig-zagging across the lash
     for i in range(n // 2, n):
         (za, ya), (zb, yb) = path[i], path[i + 1]
@@ -222,10 +226,10 @@ def great_sickle():
                     continue
                 fade = 1 - behind / 240
                 edge = 1 - abs((r - (R0 + R1) / 2) / ((R1 - R0) / 2))
-                # lighter than the first pass (max 220): the band now lies on the ground round the caster's feet and
-                # must not read as a solid slab in the lower part of the first-person view
-                alpha = int(30 + 130 * fade * (0.45 + 0.55 * edge))
-                alpha = max(30, min(160, alpha // 20 * 20))
+                # lighter than the first pass (max 220, then 160): the band now lies on the ground round the caster's
+                # feet and must not read as a solid slab in the lower part of the first-person view (adv critic 2)
+                alpha = int(20 + 95 * fade * (0.45 + 0.55 * edge))
+                alpha = max(20, min(120, alpha // 20 * 20))
                 ref = "physical.2" if r > R1 - 1.2 and fade > 0.5 else ("lightning.2" if r > R1 - 2.4 else "frost.2")
                 row.append(f"{ref}@{alpha}")
             g.append(row)

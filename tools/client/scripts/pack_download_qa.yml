@@ -1,0 +1,8 @@
+# 서버 리소스팩 자동 다운로드 검증: 로컬 팩 설치 없이 접속해 서버 제안으로 받아 적용되는지 확인.
+name: pack_download_qa
+client: {size: 1280x720, gui_scale: 2, install_pack: 'no', render_distance: 2, lang: ko_kr, username: PackDLQA1, join: '[::1]:25599', memory_mb: 1024, game_dir: /home/hatch/workspace/tools/mcclient/pack-qa-game}
+server: {op: true}
+steps:
+- wait_join: 600
+- wait: 10
+- screenshot: joined_pack_applied

@@ -68,6 +68,12 @@ def chain(*fns):
     return f
 
 
+def ear_flaps(b, paint):
+    """Wide side flaps burying the piglin ears after the §4.5 swap (x -0.6..3.5 / 12.5..16.6, y 5.2..10)."""
+    b.box((-0.8, 4.8, 5.4), (3.8, 10.8, 10.6), paint, name="ear_flap_l", key="ear_flap")
+    b.box((12.2, 4.8, 5.4), (16.8, 10.8, 10.6), paint, name="ear_flap_r", key="ear_flap")
+
+
 # ============================================================================================ illager heads
 def hood_frame(b, cloth, top=15.0, inner=None):
     """Hood lip standing 1 texel proud round the face (brow bar and two cheek bars), so the face sits back in the
@@ -103,10 +109,11 @@ def zealot_hood():
         if 1 <= y <= 4 and (x == y - 1 or x == w - y):
             return "gold.4" if y <= 2 else "gold.3"
         return None
-    b.box((6, 2.4, 1.8), (10, 8.4, 3.5), faces(shade(BLACK), north=muzzle), name="muzzle")
-    b.box((6.2, 2.2, 1.6), (9.8, 2.6, 3.4), flat("ink.1"), name="muzzle_hem")
+    b.box((5.5, 2.4, 1.8), (10.5, 8.4, 3.5), faces(shade(BLACK), north=muzzle), name="muzzle")
+    b.box((5.7, 2.2, 1.6), (10.3, 2.6, 3.4), flat("ink.1"), name="muzzle_hem")
     # collar over the shoulders' hat layer
     b.box((2.8, 1.6, 2.8), (13.2, 3.6, 13.2), faces(shade(BLACK), sides=folds("ink.1", 3)), name="collar")
+    ear_flaps(b, shade(BLACK))
     return b
 
 
@@ -138,10 +145,11 @@ def bell_thief_hood():
 
     def wrap(x, y, w, h):                                      # face wrap with diagonal wraps
         return "ash.2" if (x + y) % 3 == 0 else None
-    b.box((5.6, 2.6, 1.7), (10.4, 8.0, 3.5), faces(shade(GREY), north=wrap), name="wrap")
+    b.box((5.4, 2.6, 1.7), (10.6, 8.0, 3.5), faces(shade(GREY), north=wrap), name="wrap")
     b.box((3.0, 2.0, 3.0), (13.0, 3.8, 13.0), shade(GREY), name="collar")
     b.box((7.0, 4.0, 12.4), (9.0, 10.0, 13.4), faces(shade(GREY), south=pts({(0, -1): "ash.1", (1, -2): "ash.1"})),
           rot=("x", 22.5, (8, 10, 12.9)), name="tail")
+    ear_flaps(b, shade(GREY))
     return b
 
 

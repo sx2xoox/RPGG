@@ -2,4 +2,4 @@
 # Sprite drawn by tools/pack/art/activity_icons.py.
 font: icons
 glyphs:
-  icon.currency.artisan_seal: {sprite: icon/currency/artisan_seal, ascent: 7, variants: {dlg3: {ascent: 9}}}
+  icon.currency.artisan_seal: {sprite: icon/currency/artisan_seal, ascent: 7, variants: {dlg3: {ascent: 9}, toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}}

@@ -1,0 +1,525 @@
+name: visual_qa_after
+client:
+  size: 1280x720
+  gui_scale: 2
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: VisQA1902
+  join: '[::1]:25599'
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 8
+- screenshot: select
+- click:
+    button: left
+    x: 533
+    y: 227
+- wait: 3
+- click:
+    button: left
+    x: 784
+    y: 370
+- wait: 3
+- click:
+    button: left
+    x: 532
+    y: 190
+- wait: 3
+- click:
+    button: left
+    x: 641
+    y: 371
+- wait: 3
+- click:
+    button: left
+    x: 569
+    y: 371
+- wait: 6
+- server:
+  - rpgtutorial skip {player}
+  - gamerule send_command_feedback false
+- wait: 2
+- key: Escape
+- wait: 2
+- server:
+  - gamerule spawn_mobs false
+  - gamerule fall_damage false
+  - forceload add 5976 5976 6040 6040
+  - fill 5976 99 5976 6040 99 6040 grass_block
+  - fill 5976 100 5976 6040 113 6040 air
+  - spawnpoint {player} 6008 100 6004
+  - tp {player} 6008 100 6004 0 10
+  - gamemode creative {player}
+  - time set 6000
+  - gamerule advance_time false
+  - weather clear
+- wait: 4
+- wait_world: 150
+- server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} greatsword_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: weapon_greatsword_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_greatsword_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_greatsword_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/greatsword_fields"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_greatsword_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_greatsword_mannequin_side
+- server:
+  - rpgclass setclass {player} vanguard
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} sword_shield_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- server:
+  - gamemode survival {player}
+  - effect give {player} minecraft:resistance 600 4 true
+- wait: 1.5
+- screenshot: weapon_sword_shield_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_sword_shield_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_sword_shield_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_fields"}},offhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/sword_shield_fields_offhand"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_sword_shield_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_sword_shield_mannequin_side
+- server:
+  - gamemode creative {player}
+- wait: 1
+- server:
+  - rpgclass setclass {player} seeker
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} daggers_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: weapon_daggers_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_daggers_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_daggers_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/daggers_fields"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_daggers_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_daggers_mannequin_side
+- server:
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} whip_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: weapon_whip_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_whip_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_whip_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/whip_fields"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_whip_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_whip_mannequin_side
+- server:
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} chain_sickle_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: weapon_chain_sickle_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_chain_sickle_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_chain_sickle_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/chain_sickle_fields"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_chain_sickle_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_chain_sickle_mannequin_side
+- server:
+  - rpgclass setclass {player} dancer
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} war_fan_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: weapon_war_fan_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_war_fan_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_war_fan_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/war_fan_fields"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_war_fan_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_war_fan_mannequin_side
+- server:
+  - rpgclass setclass {player} dancer
+  - rpgclass setlevel {player} 30
+  - clear {player}
+  - rpgitem give {player} twin_fans_fields 30
+  - tp {player} 6008 100 6008 0 5
+  - kill @e[tag=visual_qa]
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: weapon_twin_fans_fp
+- key: F5
+- wait: 1
+- screenshot: weapon_twin_fans_tp_back
+- key: F5
+- wait: 1
+- screenshot: weapon_twin_fans_tp_front
+- key: F5
+- wait: 0.5
+- server:
+  - clear {player}
+  - summon mannequin 6008.50 100 6012.50 {Tags:["visual_qa"],Rotation:[180f,0f],immovable:1b,hide_description:1b,equipment:{mainhand:{id:"minecraft:leather",count:1,components:{"minecraft:item_model":"resona:weapon/twin_fans_fields"}}}}
+  - tp {player} 6008.5 100 6009.5 0 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_twin_fans_mannequin_front
+- server:
+  - tp {player} 6005.5 100 6012.5 -90 5
+- wait: 1.5
+- clear_chat
+- screenshot: weapon_twin_fans_mannequin_side
+- server:
+  - kill @e[tag=visual_qa]
+  - rpgclass setclass {player} lasher
+  - rpgclass setlevel {player} 90
+  - rpgclass setspec {player} binder
+  - clear {player}
+  - rpgitem give {player} whip_fields 90
+  - gamemode survival {player}
+  - effect give {player} resistance 1200 4 true
+  - effect give {player} saturation 1200 1 true
+  - tp {player} 6006 100 6013 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6013 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6010 100 6013 0 0
+  - execute as {player} run rpgcombat dummy spawn 90
+  - tp {player} 6008 100 6007 0 5
+  - rpgcombat heal {player}
+- wait: 2
+- key: '1'
+- wait: 1
+- clear_chat
+- screenshot: fx_setup_dummies
+- server:
+  - tp {player} 6008 100 6007 0 5
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} binding_lash
+- wait: 0.25
+- screenshot: fx_binding_lash_0
+- wait: 0.5
+- screenshot: fx_binding_lash_1
+- wait: 0.8
+- screenshot: fx_binding_lash_2
+- wait: 2
+- server:
+  - tp {player} 6008 100 6007 0 18
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} cinch
+- wait: 0.3
+- screenshot: fx_cinch_0
+- wait: 0.45
+- screenshot: fx_cinch_1
+- wait: 0.7
+- screenshot: fx_cinch_2
+- wait: 2
+- server:
+  - tp {player} 6008 100 6007 0 5
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} thunderclap
+- wait: 0.2
+- screenshot: fx_thunderclap_sonic_0
+- wait: 0.5
+- screenshot: fx_thunderclap_sonic_1
+- wait: 0.8
+- screenshot: fx_thunderclap_sonic_2
+- wait: 2
+- server:
+  - tp {player} 6008 100 6007 0 18
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} sonic_cage
+- wait: 0.5
+- screenshot: fx_sonic_cage_0
+- wait: 1.0
+- screenshot: fx_sonic_cage_1
+- wait: 1.2
+- screenshot: fx_sonic_cage_2
+- wait: 2
+- server:
+  - time set midnight
+- wait: 2.5
+- clear_chat
+- screenshot: fx_night_setup
+- server:
+  - tp {player} 6008 100 6007 0 5
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} first_crack
+- wait: 0.65
+- screenshot: fx_great_whip_night_0
+- wait: 0.4
+- screenshot: fx_great_whip_night_1
+- wait: 0.6
+- screenshot: fx_great_whip_night_2
+- wait: 0.8
+- screenshot: fx_great_whip_night_3
+- wait: 2
+- server:
+  - clear {player}
+  - rpgitem give {player} chain_sickle_fields 90
+- wait: 1.5
+- key: '1'
+- wait: 1
+- server:
+  - tp {player} 6008 100 6007 0 5
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} first_crack
+- wait: 0.65
+- screenshot: fx_sickle_ult_night_0
+- wait: 0.5
+- screenshot: fx_sickle_ult_night_1
+- wait: 0.6
+- screenshot: fx_sickle_ult_night_2
+- wait: 0.8
+- screenshot: fx_sickle_ult_night_3
+- wait: 2
+- server:
+  - tp {player} 6008 100 6007 0 5
+  - rpgclass cooldowns {player}
+  - rpgcombat heal {player}
+- wait: 1
+- clear_chat
+- server:
+  - rpgclass castskill {player} binding_lash
+- wait: 0.25
+- screenshot: fx_binding_lash_night_0
+- wait: 0.6
+- screenshot: fx_binding_lash_night_1
+- wait: 2
+- server:
+  - time set 6000
+  - gamemode creative {player}
+  - clear {player}
+- wait: 2
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_orban_day_3
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_orban_day_10
+- chat: /rpgnpc tp rahim
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_rahim_day_3
+- chat: /rpgnpc tp rahim
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_rahim_day_10
+- chat: /rpgnpc tp zaha
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_zaha_day_3
+- chat: /rpgnpc tp zaha
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"zaha"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_zaha_day_10
+- server:
+  - time set midnight
+- wait: 2.5
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_orban_night_3
+- chat: /rpgnpc tp orban
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"orban"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_orban_night_10
+- chat: /rpgnpc tp rahim
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] rotated ~0 0 positioned ^ ^ ^3.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_rahim_night_3
+- chat: /rpgnpc tp rahim
+- wait: 4
+- server:
+  - execute as {player} at @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] rotated ~0 0 positioned ^ ^ ^10.0 run tp @s ~ ~0.0 ~ facing entity @e[type=minecraft:mannequin,limit=1,nbt={BukkitValues:{"resona:npc_id":"rahim"}}] feet
+- wait: 2.5
+- clear_chat
+- screenshot: npc_rahim_night_10
+- server:
+  - time set 6000
+  - gamerule advance_time true
+  - gamerule fall_damage true
+  - gamerule spawn_mobs true
+  - gamerule send_command_feedback true
+  - kill @e[tag=visual_qa]
+  - tp {player} 6006 100 6013 0 0
+  - execute as {player} run rpgcombat dummy remove
+  - tp {player} 6008 100 6013 0 0
+  - execute as {player} run rpgcombat dummy remove
+  - tp {player} 6010 100 6013 0 0
+  - execute as {player} run rpgcombat dummy remove
+  - forceload remove 5976 5976 6040 6040

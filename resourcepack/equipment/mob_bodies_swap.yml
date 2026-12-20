@@ -1,0 +1,47 @@
+# Mob shells for the approved base-entity swap (docs/modules/mob_bodies.md §4.5): equipment assets
+# resona:mob_<id> worn on piglin_brute (melee) / zombie_villager (casters) bases. chest = torso + arms,
+# legs = waist + legs, feet = boots/shoes; the head stays the existing 3D model and robe/cape parts stay on top.
+# Sprites resourcepack/sprites/equipment/mob_<id>*.yml, written by tools/pack/art/mob_bodies_swap.py.
+equipment:
+  mob_field_bandit:
+    humanoid: {sprite: equipment/mob_field_bandit}
+    humanoid_leggings: {sprite: equipment/mob_field_bandit_legs}
+  mob_bandit_duelist:
+    humanoid: {sprite: equipment/mob_bandit_duelist}
+    humanoid_leggings: {sprite: equipment/mob_bandit_duelist_legs}
+  mob_bandit_captain:
+    humanoid: {sprite: equipment/mob_bandit_captain}
+    humanoid_leggings: {sprite: equipment/mob_bandit_captain_legs}
+  mob_bandit_king_bran:
+    humanoid: {sprite: equipment/mob_bandit_king_bran}
+    humanoid_leggings: {sprite: equipment/mob_bandit_king_bran_legs}
+  mob_hush_zealot:
+    humanoid: {sprite: equipment/mob_hush_zealot}
+    humanoid_leggings: {sprite: equipment/mob_hush_zealot_legs}
+  mob_zealot_flagellant:
+    humanoid: {sprite: equipment/mob_zealot_flagellant}
+    humanoid_leggings: {sprite: equipment/mob_zealot_flagellant_legs}
+  mob_bell_thief:
+    humanoid: {sprite: equipment/mob_bell_thief}
+    humanoid_leggings: {sprite: equipment/mob_bell_thief_legs}
+  mob_mire_witch:
+    humanoid: {sprite: equipment/mob_mire_witch}
+    humanoid_leggings: {sprite: equipment/mob_mire_witch_legs}
+  mob_hessa:
+    humanoid: {sprite: equipment/mob_hessa}
+    humanoid_leggings: {sprite: equipment/mob_hessa_legs}
+  mob_abyss_priest:
+    humanoid: {sprite: equipment/mob_abyss_priest}
+    humanoid_leggings: {sprite: equipment/mob_abyss_priest_legs}
+  mob_abyss_hierarch:
+    humanoid: {sprite: equipment/mob_abyss_hierarch}
+    humanoid_leggings: {sprite: equipment/mob_abyss_hierarch_legs}
+  mob_hush_cantor:
+    humanoid: {sprite: equipment/mob_hush_cantor}
+    humanoid_leggings: {sprite: equipment/mob_hush_cantor_legs}
+  mob_grand_cantor:
+    humanoid: {sprite: equipment/mob_grand_cantor}
+    humanoid_leggings: {sprite: equipment/mob_grand_cantor_legs}
+  mob_serban:
+    humanoid: {sprite: equipment/mob_serban}
+    humanoid_leggings: {sprite: equipment/mob_serban_legs}

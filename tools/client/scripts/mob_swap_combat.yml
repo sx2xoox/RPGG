@@ -1,0 +1,201 @@
+# 기반 교체 실전 검수: 어그로·평타·능력·사망 + 석궁 조준 유지 (서바이벌, 저항+재생).
+name: mob_swap_combat
+client: {size: 1280x720, gui_scale: 2, install_pack: 'yes', render_distance: 2, lang: ko_kr, username: MobSwapQA3, join: '[::1]:25599', memory_mb: 1024}
+server: {op: true, setup: ['gamemode creative {player}']}
+steps:
+- wait_join: 600
+- wait: 8
+- click: {button: left, x: 533, y: 227}
+- wait: 3
+- click: {button: left, x: 533, y: 191}
+- wait: 3
+- click: {button: left, x: 641, y: 371}
+- wait: 3
+- click: {button: left, x: 569, y: 371}
+- wait: 3
+- wait: 6
+- server:
+  - gamerule spawn_mobs false
+  - gamerule advance_time false
+  - gamerule send_command_feedback true
+  - forceload add 6580 6272 6620 6308
+  - fill 6580 99 6272 6620 99 6308 stone_bricks
+  - fill 6580 100 6272 6620 114 6308 air
+  - tp {player} 6600 100 6292 0 5
+  - rpgclass setlevel {player} 100
+- wait_world: 300
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn field_bandit 6
+  - tp {player} 6600.5 100 6294.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_field_bandit
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:piglin_brute,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:piglin_brute,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:piglin_brute]
+- wait: 0.7
+- screenshot: death_field_bandit
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_zealot 89
+  - tp {player} 6600.5 100 6292.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_hush_zealot
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:piglin_brute,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:piglin_brute,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:piglin_brute]
+- wait: 0.7
+- screenshot: death_hush_zealot
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn mire_witch 63
+  - tp {player} 6600.5 100 6290.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_mire_witch
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:zombie_villager,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:zombie_villager,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:zombie_villager]
+- wait: 0.7
+- screenshot: death_mire_witch
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn abyss_priest 77
+  - tp {player} 6600.5 100 6290.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_abyss_priest
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:zombie_villager,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:zombie_villager,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:zombie_villager]
+- wait: 0.7
+- screenshot: death_abyss_priest
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_cantor 91
+  - tp {player} 6600.5 100 6290.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_hush_cantor
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:zombie_villager,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:zombie_villager,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:zombie_villager]
+- wait: 0.7
+- screenshot: death_hush_cantor
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn field_bandit_archer 7
+  - tp {player} 6600.5 100 6290.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_field_bandit_archer
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:pillager,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:pillager,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:pillager]
+- wait: 0.7
+- screenshot: death_field_bandit_archer
+- wait: 1
+- server:
+  - rpgmob killall
+  - kill @e[type=arrow]
+  - time set noon
+  - gamemode survival {player}
+  - rpgcombat heal {player}
+  - data merge entity {player} {Invulnerable:1b}
+  - effect give {player} minecraft:regeneration 60 4 true
+  - tp {player} 6600.5 100 6300.5 180 0
+  - execute as {player} run rpgmob spawn hush_crossbowman 95
+  - tp {player} 6600.5 100 6290.5 0 5
+- wait: 7
+- clear_chat
+- wait: 0.4
+- screenshot: combat_hush_crossbowman
+- server:
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:pillager,sort=nearest,limit=1] Target
+  - execute at {player} run data get entity @e[distance=..30,type=minecraft:pillager,sort=nearest,limit=1] Health
+  - data get entity {player} Health
+- wait: 1
+- server:
+  - execute at {player} run kill @e[distance=..30,type=minecraft:pillager]
+- wait: 0.7
+- screenshot: death_hush_crossbowman
+- wait: 1

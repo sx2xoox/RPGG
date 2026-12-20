@@ -11,3 +11,6 @@ __pycache__/
 /run/
 # source packages named "build" are code, not build output
 !/plugin/src/**/build/
+
+# mineflayer for tools/e2e/bots.mjs (installed on demand, ~544MB)
+tools/e2e/node_modules/

@@ -7,7 +7,7 @@ client:
   render_distance: 4
   lang: ko_kr
   username: DlgIn32026
-  join: localhost:25597
+  join: "[::1]:25599"
   game_dir: /tmp/claude-0/s/759015016384/scratchpad/int/client-game
   memory_mb: 1280
 server:

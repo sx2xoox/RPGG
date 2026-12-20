@@ -12,8 +12,8 @@ glyphs:
   icon.element.lightning: {sprite: icon/element/lightning, ascent: 8}
   icon.element.void: {sprite: icon/element/void, ascent: 8}
   icon.element.holy: {sprite: icon/element/holy, ascent: 8}
-  icon.currency.bounty_token: {sprite: icon/currency/bounty_token, ascent: 7, variants: {dlg3: {ascent: 9}}}
-  icon.currency.rift_crystal: {sprite: icon/currency/rift_crystal, ascent: 7, variants: {dlg3: {ascent: 9}}}
+  icon.currency.bounty_token: {sprite: icon/currency/bounty_token, ascent: 7, variants: {dlg3: {ascent: 9}, toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}}
+  icon.currency.rift_crystal: {sprite: icon/currency/rift_crystal, ascent: 7, variants: {dlg3: {ascent: 9}, toast0: {shift: -21}, toast1: {shift: -38}, toast2: {shift: -55}}}
   icon.class.vanguard: {sprite: icon/class/vanguard, ascent: 8}
   icon.class.seeker: {sprite: icon/class/seeker, ascent: 8}
   icon.class.arcanist: {sprite: icon/class/arcanist, ascent: 8}
@@ -30,6 +30,10 @@ glyphs:
   icon.ui.quest_repeatable: {sprite: icon/ui/quest_repeatable, ascent: 8}
   icon.ui.quest_turnin: {sprite: icon/ui/quest_turnin, ascent: 8}
   icon.ui.quest_in_progress: {sprite: icon/ui/quest_in_progress, ascent: 8}
+  # 메인 퀘스트: 같은 !/?를 금 다이아 테두리 안에 넣어 월드에서도 메인으로 읽힌다 (13x13)
+  icon.ui.quest_main_available: {sprite: icon/ui/quest_main_available, ascent: 12}
+  icon.ui.quest_main_turnin: {sprite: icon/ui/quest_main_turnin, ascent: 12}
+  icon.ui.quest_main_in_progress: {sprite: icon/ui/quest_main_in_progress, ascent: 12}
   icon.ui.npc_merchant: {sprite: icon/ui/npc_merchant, ascent: 8}
   icon.ui.npc_blacksmith: {sprite: icon/ui/npc_blacksmith, ascent: 8}
   icon.ui.npc_banker: {sprite: icon/ui/npc_banker, ascent: 8}

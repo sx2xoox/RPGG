@@ -1,0 +1,102 @@
+# 시각 검수 배치: HUD 대화창 1920x1080 GUI 4 (채팅/토스트 겹침, 3줄 잘림, 초상화)
+name: visual_qa_hud_g4
+client:
+  size: 1920x1080
+  gui_scale: 4
+  install_pack: 'yes'
+  render_distance: 2
+  lang: ko_kr
+  username: VisHud4904
+  join: "[::1]:25599"
+  memory_mb: 1024
+server:
+  op: true
+steps:
+- wait_join: 300
+- wait: 10
+- screenshot: hud_g4_select
+- click: {button: left, x: 746, y: 274}
+- wait: 3
+- click: {button: left, x: 1248, y: 560}
+- wait: 3
+- click: {button: left, x: 744, y: 200}
+- wait: 3
+- click: {button: left, x: 962, y: 562}
+- wait: 3
+- click: {button: left, x: 818, y: 562}
+- wait: 3
+- server: ["rpgdialogue debug on"]
+- wait_log: {source: server, pattern: '\[hud-dialogue\] \S+ open', timeout: 60, required: false}
+- wait: 1
+- screenshot: hud_g4_tutorial_offer
+- key: f
+- wait: 3
+- screenshot: hud_g4_tutorial_choices
+- key: '3'
+- wait: 0.6
+- key: '3'
+- wait: 3
+- key: f
+- wait: 3
+- key: f
+- wait: 1
+- key: '1'
+- wait: 0.6
+- key: '1'
+- wait: 3
+- key: Escape
+- wait: 1.5
+- click: {button: left, x: 960, y: 340}
+- wait: 1.5
+- server: ["gamerule send_command_feedback false", "gamerule spawn_mobs false", "time set noon", "gamerule advance_time false", "weather clear", "gamemode creative {player}", "tp {player} 6008 100 6008 0 5"]
+- wait: 3
+- wait_world: 90
+- clear_chat
+- server: ["rpgdialogue info"]
+- screenshot: hud_g4_base
+- server: ["rpgdialogue preview {player} long orban"]
+- wait: 1
+- screenshot: hud_g4_long_typing
+- key: f
+- wait: 1
+- screenshot: hud_g4_long_page1_full
+- server: ["say 채팅 겹침 점검 한 줄", "say 채팅 겹침 점검 두 줄", "rpghud toast {player} info 토스트 겹침 점검"]
+- wait: 0.7
+- screenshot: hud_g4_long_chat_toast
+- key: f
+- wait: 1
+- screenshot: hud_g4_long_page2
+- key: f
+- wait: 1
+- screenshot: hud_g4_long_page3
+- key: f
+- wait: 1.5
+- screenshot: hud_g4_after_long_toast
+- server: ["rpgdialogue preview {player} many orban"]
+- wait: 3
+- key: f
+- wait: 1
+- screenshot: hud_g4_many_choices
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1.5
+- server: ["rpgdialogue preview {player} card orban"]
+- wait: 3
+- key: f
+- wait: 1
+- screenshot: hud_g4_card_portrait
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1.5
+- server: ["time set midnight", "rpgdialogue preview {player} long rahim"]
+- wait: 1
+- key: f
+- wait: 1
+- screenshot: hud_g4_night_long_portrait
+- key:
+    key: shift
+    hold: 0.4
+- wait: 1
+- server: ["time set noon", "gamerule advance_time true", "gamerule spawn_mobs true", "gamerule send_command_feedback true"]
