@@ -1,0 +1,231 @@
+# 몬스터 모델 재제작 (mob_remake) — 99종 판정과 재제작 규칙
+
+2026-12-20 판정. 사용자 지시: "진짜 제대로 만든 애들만 추려서 빼고, 나머지는 이름을 그대로 두고 그 이름에 맞게 다시 만든다."
+근거 자료는 게임과 같은 방식으로 조립한 합성 미리보기(§5)다. 기존 `resourcepack/build/previews/mob_bodies/` 시트는 리그 모델만
+따로 그려(목 부품·망토·화살통 없음) 판정에 쓰지 않았다.
+
+## 1. 머리가 없어진 원인 (결론)
+
+버그가 아니다. 사람형·짐승형 리그 대부분은 처음에 **바닐라 몸 위에 덧씌우는 껍질·부품**으로 설계됐다(§6.1–6.8 of
+`mob_bodies.md`: 장비 껍질 층, 머리 슬롯 3D 모자, 바닐라 몸 위 뿔·갈기·등짐). §6.9–6.11에서 바닐라 몸을 숨기면서 몸통·다리만
+리그로 다시 그리고, 머리는 원래 "바닐라 머리에 씌우던 모자/두건/투구"를 `neck` 부품으로 옮겨 붙였다. 그래서:
+
+- 머리 부품이 실제 머리가 아니라 **모자·두건·가면**이다. 얼굴 아래·뒤통수가 비어 있거나(바닐라 머리가 채우던 자리), 몸과
+  같은 색 천으로 덮여 몸통과 구분되지 않는다(`dune_ghoul`, `dune_sniper`, `rare_salt_widow` 등은 어깨 위 덩어리로만 보인다).
+- 머리가 리그와 다른 파일·다른 디스플레이 엔티티라, 팩 선언·스프라이트 텍스처·크기 중 하나만 어긋나도 머리만 빠진다
+  (`BodyRigs.attach`는 팩에 없는 부품을 조용히 건너뛴다). 8개 머리 모델은 PNG가 아니라 팔레트 스프라이트(`sprite:`) 텍스처라
+  `build.py` 를 거치지 않은 도구에서는 머리가 통째로 안 보였다(합성 렌더러는 스프라이트도 읽도록 처리).
+- 짐승형(늑대·염소·곰·개구리·멧돼지·엔더맨·거미·철골렘·팬텀·슬라임)은 바닐라 몸 비례를 그대로 본떠 "바닐라 몹 재도색"으로 읽힌다.
+
+따라서 판정 원칙: **덧씌우기로 설계된 리그(목 부품 머리, 바닐라 머리·팔다리를 전제로 한 부품, 바닐라 실루엣 재도색)는 자동으로
+REMAKE.** KEEP은 처음부터 머리까지 포함한 하나의 원본 몸으로 만들어졌고, 이름·지역에 맞는 고유 실루엣이며, 바닐라 모티브가 없는
+것만 남겼다.
+
+## 2. 집계
+
+| 지역 | 전체 | KEEP | REMAKE |
+|---|---|---|---|
+| 속삭이는 들판 (fields) | 14 | 2 | 12 |
+| 녹슨 숲 (rustwood) | 14 | 0 | 14 |
+| 유리 사구 (dunes) | 14 | 4 | 10 |
+| 침묵의 설원 (tundra) | 14 | 0 | 14 |
+| 잿빛 늪 (mire) | 14 | 0 | 14 |
+| 공허 심연 (deep) | 14 | 0 | 14 |
+| 무너진 종탑 (belfry) + 월드 보스 | 15 | 2 | 13 |
+| **합계** | **99** | **8** | **91** |
+
+KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`, `prism_matriarch`, `sand_burrower`,
+`bell_ember`, `bell_ember_cold`.
+신규: 최종 보스 `velkar`(벨카르, `velkar_spire` 랜드마크, 콘텐츠 미작성)도 처음부터 이 규칙(§4)으로 모델을 만든다.
+
+## 3. 판정표
+
+열: id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향(이름·지역·공격/능력 기준). 기반 엔티티(AI·히트박스)는 그대로 두고 모델만 바꾼다.
+
+### 3.1 속삭이는 들판 (fields)
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| echo_rat | 메아리 들쥐 | fields | normal | KEEP | 머리 포함 원본 쥐 몸, 귀 공명판으로 이름이 읽힘 | — (공격 프레임 입 벌림만 조금 키우면 좋음) |
+| echo_rat_white | 흰털 메아리 들쥐 | fields | elite | KEEP | echo_rat 색 변종, 같은 원본 몸 | — |
+| field_bandit | 들판 도적 | fields | normal | REMAKE | 몸통·다리 리그 + 목 부품 두건(덧씌우기), 바닐라 사람 비례 | 밀짚·삼베 누더기 망토를 두른 마른 노상강도, 얼굴 반을 가린 스카프와 낫칼을 몸에 일체로; `lunge` 돌진은 몸을 낮춘 찌르기 프레임 |
+| field_bandit_archer | 들판 도적 석궁수 | fields | normal | REMAKE | 약탈자 자세를 본뜬 리그 + 따로 붙인 모자·화살통 | 등에 볏단 같은 화살통을 진 쪼그려 쏘기 석궁수, 챙 넓은 밀짚모자가 머리 상자에 붙어 있음; 공격 프레임은 한쪽 무릎 꿇고 조준 |
+| breeze_hawk | 바람결 매 | fields | normal | REMAKE | 두께 0.3블록의 판 날개, 16블록에서 몸·머리가 안 읽힘 | 날개깃 끝에 구멍 뚫린 피리깃이 달린 큰 들매, 몸통·머리를 두껍게, 급강하 프레임은 날개 접고 발톱 앞으로 |
+| song_boar | 노래하는 멧돼지 | fields | normal | REMAKE | 호글린 상자 몸 비례 그대로 | 목에 울림주머니가 부푼 갈대밭 멧돼지, 등에 갈대 갈기, 짧은 다리·긴 주둥이; `gore_rush` 돌진은 머리 숙이고 엄니 앞으로 |
+| reed_wisp | 갈대피리 도깨비불 | fields | normal | REMAKE | 두께 0.1블록 판, 옆에서 보면 선 하나 | 갈대 줄기를 엮은 새장 안에 번개빛 씨앗이 떠 있는 입체 도깨비불, 피리 구멍 뚫린 갈대 팔 2개; 시전 프레임은 갈대가 펼쳐짐 |
+| scarecrow_sentinel | 허수아비 파수꾼 | fields | normal | REMAKE | 몸통 리그 + 목 부품 모자머리(덧씌우기) | 십자 말뚝에 묶인 채 걷는 허수아비, 자루 머리에 바늘땀 얼굴·까마귀 깃, 팔 대신 갈퀴; `straw_burst`는 몸에서 짚이 터지는 프레임 |
+| bandit_captain | 들판 도적 두목 | fields | elite | REMAKE | 목 부품 머리 + 바닐라 사람 비례 | 덩치 큰 도적 두목, 훔친 기사 흉갑을 거꾸로 입고 호루라기를 목에 건 모습; `whistle` 소환은 호루라기 부는 프레임 |
+| old_ram | 금간뿔 숫양 | fields | elite | REMAKE | 염소 실루엣 + 따로 붙인 뿔·양털(목 부품) | 한쪽 뿔에 금이 간 거대한 들판 숫양, 뿔을 몸 모델에 포함, 어깨 혹·굵은 목; `horn_charge`·`stomp` 프레임 |
+| bandit_king_bran | 도적왕 브란 | fields | boss | REMAKE | 목 부품 머리 + 덧씌운 깃발 | 수레바퀴 방패와 깃발창을 든 도적왕, 털망토·금관 대신 녹슨 투구; 보스답게 실루엣 키 3블록+ |
+| bandit_duelist | 외팔 결투꾼 | fields | elite | REMAKE | 이름은 외팔인데 팔 둘, 목 부품 머리 | 오른팔만 있는 결투꾼(왼소매 묶음), 긴 레이피어와 결투 망토; `lunge` 찌르기 프레임 |
+| rare_reed_king | 갈대숲 영감 | fields | champion | REMAKE | 호글린 몸 + 떨어진 흰 머리 | 갈대로 몸이 짜인 늙은 숲 정령, 이끼 수염·피리 갈대 왕관, 네 발 대신 뿌리 다리; `reed_stomp` 내려찍기 |
+| song_boar_gilded | 금빛 갈기 멧돼지 | fields | elite | REMAKE | song_boar 와 같은 호글린 몸 | 새 song_boar 몸의 금빛 갈기 변종 |
+
+### 3.2 녹슨 숲 (rustwood)
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| rust_golem | 녹슨 골렘 | rustwood | normal | REMAKE | 철골렘 비례, 머리 구분 없음 | 쓰러진 제재소 기계가 일어선 몸: 보일러 몸통, 톱날 한쪽 팔, 피스톤 다리, 굴뚝 머리에 용광 눈 |
+| cog_spider | 톱니 거미 | rustwood | normal | REMAKE | 바닐라 거미 몸 + 등 톱니 | 다리 6개가 크랭크 축으로 이어진 태엽 거미, 몸통이 톱니 원판, 앞다리가 집게; `pounce` 도약 프레임 |
+| rust_ooze | 녹물 점액 | rustwood | normal | REMAKE | 바닐라 슬라임 정육면체 | 정육면체가 아닌 흘러내리는 물방울 형태의 녹물 덩어리, 속에 못·나사·톱니가 떠 있음, 바닥에 녹물 웅덩이 |
+| rusted_logger | 녹슨 벌목꾼 | rustwood | normal | REMAKE | 몸통 리그 + 목 부품 머리 | 녹이 피부에 번진 벌목꾼, 방독 가면과 등에 멘 녹슨 톱, 한쪽 팔이 쇠로 변함 |
+| clockwork_beetle | 태엽 딱정벌레 | rustwood | normal | REMAKE | 납작한 상자, 다리·머리가 거의 안 보임 | 돔형 구리 등딱지가 열리는 태엽 풍뎅이, 큰 태엽 열쇠·더듬이·뚜렷한 머리; 공격(박치기) 프레임 추가 |
+| cog_hound | 벌목장 들개 | rustwood | normal | REMAKE | 늑대 실루엣 | 늑대가 아닌 태엽 사냥개: 갈비뼈 자리에 톱니가 보이는 골격, 피스톤 다리, 덫 턱; `bite_rush` |
+| rust_sentry | 망루지기 | rustwood | normal | REMAKE | 스켈레톤 궁수 자세 + 목 부품 투구 | 망루 지붕을 투구처럼 쓴 녹슨 감시병, 등에 깃대, 장궁 사수 |
+| scrap_colossus | 고철 거인 | rustwood | elite | REMAKE | 철골렘 비례 | 고철 더미가 엉겨 붙은 비대칭 거인, 한쪽 팔이 수레바퀴 망치; `ground_smash`·`scrap_quake` |
+| logger_foreman | 벌목 조장 | rustwood | elite | REMAKE | 목 부품 머리 | 안전모 등을 단 덩치 큰 조장, 양손 벌목 도끼; `felling_swing` 회전베기, `timber_rush` |
+| cog_queen_clocara | 톱니 여왕 클로카라 | rustwood | boss | REMAKE | 거미 몸 + 등의 새장 | 시계탑 문자판이 몸통인 거대 태엽 여왕, 낫 다리 8개, 머리 대신 진자 달린 왕관 |
+| cog_hound_soot | 검댕 들개 | rustwood | elite | REMAKE | 늑대 실루엣 | 새 cog_hound 몸의 검댕 변종 |
+| rust_ooze_verdigris | 푸른녹 점액 | rustwood | elite | REMAKE | 슬라임 정육면체 | 새 rust_ooze 몸의 청록 변종 |
+| logger_veteran | 스무 해 벌목꾼 | rustwood | elite | REMAKE | 목 부품 머리 | 새 rusted_logger 몸 기반, 쇠팔이 더 많이 번지고 흉터 |
+| rare_saw_mother | 톱날 어미 | rustwood | champion | REMAKE | 거미 몸 | 등에 새끼 톱니벌레를 업은 원형 톱날 어미, 톱날 다리; `call_brood`·`saw_leap` |
+
+### 3.3 유리 사구 (dunes)
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| prism_scorpion | 프리즘 전갈 | dunes | normal | KEEP | 원본 전갈 실루엣, 등 수정, 꼬리·집게 완결 | — |
+| glass_wraith | 유리 망령 | dunes | normal | REMAKE | 깊이 0.6블록 판 몸, 머리가 평면 액자 | 깨진 유리병 몸에 모래가 소용돌이치는 입체 망령, 거울 조각 얼굴, 유리 손톱 |
+| dune_ghoul | 모래 망자 | dunes | normal | REMAKE | 몸통 리그 + 두건(목 부품), 머리가 어깨와 같은 천 덩어리 | 붕대 미라가 아닌 모래에 반쯤 굳은 순례자 시신, 앞으로 꺾인 목, 유리화된 갈비뼈 |
+| sand_breeze | 웃는 회오리 | dunes | normal | REMAKE | 바닐라 브리즈 모티브 | 모래 회오리 위에 웃는 도자기 가면이 떠 있는 정령, 고리 3개 대신 비대칭 모래띠 |
+| glass_jackal | 가시털 자칼 | dunes | normal | REMAKE | 늑대 실루엣 | 긴 귀·마른 다리의 사막 자칼, 등에 유리 가시 갈기, 길게 늘어진 꼬리 |
+| dune_sniper | 사구 매복꾼 | dunes | normal | REMAKE | 스켈레톤 궁수 자세 + 목 부품 두건 | 모래색 천을 덮어쓴 엎드려 쏘는 매복꾼, 고글, 긴 유리 장궁; `triple_shot` |
+| sand_burrower | 모래벌레 | dunes | normal | KEEP | 원본 체절 벌레, 원형 이빨 입 | — |
+| prism_matriarch | 프리즘 전갈 여왕 | dunes | elite | KEEP | 원본 전갈, 큰 수정 왕관 | — |
+| wraith_lord | 유리 망령 군주 | dunes | elite | REMAKE | glass_wraith 판 몸 + 떠 있는 파편 | 새 glass_wraith 몸을 크게, 스테인드글라스 망토와 파편 왕관; `shard_beam` |
+| mirror_queen_isera | 거울 여왕 이세라 | dunes | boss | REMAKE | 목 부품 머리 + 사람형 리그 | 몸이 거울 조각 드레스로 된 여왕, 얼굴은 금 가면 하나로 리그에 포함, 등 뒤 거울 후광 |
+| glass_jackal_spotted | 점박이 자칼 | dunes | elite | REMAKE | 늑대 실루엣 | 새 glass_jackal 몸의 점박이 변종 |
+| prism_scorpion_dusk | 노을 전갈 | dunes | elite | KEEP | prism_scorpion 색 변종 | — |
+| dune_ghoul_waterbearer | 물지게 망자 | dunes | elite | REMAKE | 목 부품 두건 + 덧붙인 물지게 | 새 dune_ghoul 몸에 물지게를 일체로 |
+| rare_salt_widow | 소금 과부 | dunes | champion | REMAKE | 몸통 리그 + 베일(목 부품) | 소금 결정으로 굳어가는 상복 차림 과부, 결정 베일, 바닥까지 끌리는 소금 치마; `salt_spray`·`widow_rush` |
+
+### 3.4 침묵의 설원 (tundra)
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| frost_wolf | 서리 늑대 | tundra | normal | REMAKE | 바닐라 늑대 비례 | 늑대라도 바닐라와 다른 비례: 어깨가 높고 등에 고드름 갈기, 숨이 얼어붙은 주둥이; `frost_bite` |
+| hushed_knight | 무음 기사 | tundra | normal | REMAKE | 목 부품 투구 | 입을 꿰맨 투구가 몸과 이어진 기사, 서리 낀 갑주와 긴 검 |
+| snow_stalker | 뒷걸음 곰 | tundra | normal | REMAKE | 북극곰 실루엣 + 덧붙인 부품 | 뒷걸음질하는 거대한 설원 짐승: 길쭉한 앞팔, 등에 눈더미, 두개골 가면 같은 얼굴; `maul` |
+| frozen_chorister | 얼어붙은 오라클원 | tundra | normal | REMAKE | 목 부품 머리 | 노래하다 언 성가대원, 입에서 얼음 고드름이 자라고 악보가 몸에 얼어붙음 |
+| frosthorn_goat | 고드름뿔 산양 | tundra | normal | REMAKE | 염소 실루엣 + 따로 붙인 뿔 | 고드름 뿔이 몸 모델에 포함된 산양, 긴 털 치마; `horn_slam` |
+| rime_wing | 눈보라 망령 | tundra | normal | REMAKE | 판 날개, 몸이 안 읽힘 | 서리 깃털 망토를 펼친 새 형태 망령, 입체 몸통·두개골 부리 |
+| frostbitten_pilgrim | 동상 입은 순례자 | tundra | normal | REMAKE | 목 부품 두건 | 지팡이에 기댄 굽은 순례자, 얼어붙은 두건이 머리와 일체 |
+| hushed_captain | 무음 기사 단장 | tundra | elite | REMAKE | 목 부품 투구 | 새 hushed_knight 몸을 키우고 망토·깃 장식 |
+| pack_alpha | 서리 늑대 우두머리 | tundra | elite | REMAKE | 늑대 실루엣 + 목 부품 | 새 frost_wolf 몸을 크게, 얼음 목걸이·상처; `call_pack`·`frost_pounce` |
+| silent_king_orvin | 무음 기사왕 오르빈 | tundra | boss | REMAKE | 목 부품 투구·왕관 | 얼음 왕좌 조각을 등에 진 기사왕, 투구·왕관이 몸에 포함, 키 4블록+ |
+| frost_wolf_black | 검은 서리 늑대 | tundra | elite | REMAKE | 늑대 실루엣 | 새 frost_wolf 몸의 검은 변종 |
+| frosthorn_goat_screamer | 비명 산양 | tundra | elite | REMAKE | 염소 실루엣 | 새 frosthorn_goat 몸, 크게 벌린 입 |
+| snow_stalker_elder | 늙은 뒷걸음 곰 | tundra | elite | REMAKE | 북극곰 실루엣 | 새 snow_stalker 몸의 늙은 변종 |
+| rare_old_horn | 외뿔 노인 | tundra | champion | REMAKE | 염소 몸 + 덧붙인 깃발 | 외뿔 산양을 탄 노인이 아닌 하나의 몸: 외뿔 달린 늙은 산양 정령, 깃발을 뿔에 묶음; `avalanche_butt` |
+
+### 3.5 잿빛 늪 (mire)
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| ash_bogkeeper | 재 늪지기 | mire | normal | REMAKE | 드라운드 비례 + 목 부품 | 재가 엉긴 늪지기, 갈고리 장대와 진흙 장화, 불씨가 새는 가면 |
+| plague_toad | 역병 두꺼비 | mire | normal | REMAKE | 바닐라 개구리 비례 | 등에 고름 주머니가 부푼 납작한 두꺼비, 굵은 앞발; `bile_pool` 프레임 |
+| ember_ooze | 기름 점액 | mire | normal | REMAKE | 마그마큐브 정육면체 | 끓는 타르 웅덩이에서 솟는 덩어리, 불붙은 거품 |
+| mire_witch | 오두막 마녀 | mire | normal | REMAKE | 목 부품 머리 | 등에 오두막 지붕을 진 꼽추 마녀, 국자, 바구니 |
+| ash_bellringer | 재투성이 종지기 | mire | normal | REMAKE | 목 부품 머리 | 머리 위에 작은 종을 매단 굽은 종지기, 망치; `toll_slam` |
+| ash_crow | 검댕 까마귀 | mire | normal | REMAKE | 앵무새 비례 | 날개가 재로 부스러지는 큰 까마귀, 긴 부리·붉은 눈 |
+| bog_leech | 말거머리 | mire | normal | REMAKE | 납작한 띠 | 체절이 부푼 입체 거머리, 빨판 입, 몸 위로 솟는 꿈틀 프레임 |
+| toad_mother | 역병 두꺼비 어미 | mire | elite | REMAKE | 개구리 비례 | 등에 알 주머니를 업은 거대 두꺼비; `spawn_brood`·`belly_flop` |
+| mire_hunter | 늪지기 사냥꾼 | mire | elite | REMAKE | 목 부품 머리 | 작살과 그물을 든 늪 사냥꾼, 갈대 위장; `ambush`·`harpoon_volley` |
+| bog_matron_hessa | 늪지기 대모 헤사 | mire | boss | REMAKE | 목 부품 머리 + 덧붙인 등짐 | 오두막을 통째로 업은 거대한 대모, 머리 위 굴뚝 모자가 몸에 포함 |
+| plague_toad_pale | 흰배 두꺼비 | mire | elite | REMAKE | 개구리 비례 | 새 plague_toad 몸의 흰배 변종 |
+| ash_crow_scarlet | 홍관 까마귀 | mire | elite | REMAKE | 앵무새 비례 | 새 ash_crow 몸에 붉은 관 |
+| ember_ooze_swollen | 부푼 기름 점액 | mire | elite | REMAKE | 마그마큐브 정육면체 | 새 ember_ooze 몸을 크게 부풀린 변종 |
+| rare_toad_king | 늪 두꺼비 영감 | mire | champion | REMAKE | 개구리 비례 | 수련 왕관을 쓰고 이끼 수염이 난 늙은 두꺼비 왕; `great_bile` |
+
+### 3.6 공허 심연 (deep)
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| hollow_tendril | 공허 촉수 | deep | normal | REMAKE | 엔더맨 실루엣 | 바닥 균열에서 솟는 촉수 다발, 끝에 눈 하나; 이동은 기어감; `lash` |
+| abyss_priest | 심연 사제 | deep | normal | REMAKE | 목 부품 머리 | 얼굴 대신 빈 구멍 원판을 쓴 사제, 띄워 든 등불 |
+| hollow_crawler | 벽거미 | deep | normal | REMAKE | 거미 실루엣 | 납작하게 벽에 붙는 지네형 생물, 다리 여러 쌍·긴 촉각 |
+| null_ooze | 돌 삼키는 점액 | deep | normal | REMAKE | 슬라임 정육면체 | 삼킨 돌덩이가 비치는 불규칙한 검은 점액, 표면 균열 |
+| entranced_miner | 홀린 광부 | deep | normal | REMAKE | 목 부품 머리 | 머리에서 자수정이 자라는 광부, 축 늘어진 팔과 곡괭이 |
+| hollow_boar | 벼랑 멧돼지 | deep | normal | REMAKE | 조글린 상자 비례 | 등에 자수정이 자라는 장님 동굴 멧돼지, 긴 엄니; `abyss_gore` |
+| abyss_archer | 갱도 궁수 | deep | normal | REMAKE | 스켈레톤 자세 + 목 부품 | 갱도 지지목을 엮은 활을 든 해골 광부 궁수, 헬멧 등 |
+| abyss_hierarch | 심연 대사제 | deep | elite | REMAKE | 목 부품 머리 | 키 큰 원통 관을 쓴 대사제, 공허 원판 2개; `void_lance` |
+| tendril_mass | 공허 촉수 군체 | deep | elite | REMAKE | 엔더맨 여럿 붙인 모양 | 촉수가 엉긴 둥근 군체, 눈 여러 개 |
+| devourer_amur | 구덩이 주인 아무르 | deep | boss | REMAKE | 납작한 상자 입 | 땅에서 반쯤 솟은 거대 구덩이 입 생물, 이빨 고리 여러 겹, 등의 수정 |
+| null_ooze_clear | 맑은 점액 | deep | elite | REMAKE | 슬라임 정육면체 | 새 null_ooze 몸의 투명 변종 |
+| hollow_boar_pale | 흰 벼랑 멧돼지 | deep | elite | REMAKE | 조글린 비례 | 새 hollow_boar 몸의 흰 변종 |
+| miner_foreman_lost | 길 잃은 십장 | deep | elite | REMAKE | 목 부품 머리 | 새 entranced_miner 몸, 십장 완장과 끊긴 밧줄 |
+| rare_lamp_eater | 등불 먹는 것 | deep | champion | REMAKE | 엔더맨 실루엣 | 배가 등불로 빛나는 긴 목 생물, 입이 몸통 전체; `snuff` |
+
+### 3.7 무너진 종탑 (belfry) + 월드 보스
+| id | 이름 | 지역 | 등급 | 판정 | 이유 | 재제작 방향 |
+|---|---|---|---|---|---|---|
+| hush_zealot | 침묵교단 광신도 | belfry | normal | REMAKE | 목 부품 머리 | 입을 꿰맨 가면과 긴 로브가 한 몸인 광신도, 도끼; `zeal` |
+| hush_cantor | 교단 독창자 | belfry | normal | REMAKE | 목 부품 머리 | 종 모양 두건, 입 대신 금속 울림판; `hymn_of_hush` |
+| bell_ember | 식지 않은 종 조각 | belfry | normal | KEEP | 원본 종 생물, 얼굴·떠 있는 손 완결 | — |
+| hush_executioner | 망나니 | belfry | normal | REMAKE | 목 부품 두건 | 뾰족 두건이 몸과 이어진 망나니, 큰 칼; `verdict` 내려찍기 |
+| belfry_gargoyle | 종탑 가고일 | belfry | normal | REMAKE | 팬텀 판 날개 | 석상 가고일: 웅크린 돌 몸·뿔·박쥐 날개, 입체 몸통 |
+| hush_crossbowman | 종탑 석궁병 | belfry | normal | REMAKE | 약탈자 자세 + 붙인 모자 | 종루 들보 위에서 쏘는 교단 석궁병, 종 문양 투구 일체; `bolt_rain` |
+| hush_echo | 떠도는 유언 | belfry | normal | REMAKE | 두께 0.2 판 | 입체 유령: 종 추가 심장처럼 매달린 흐릿한 인형 |
+| hush_vanguard | 변절 기사 | belfry | elite | REMAKE | 목 부품 투구 | 종 투구 기사, 깨진 맹세 방패; `vanguard_charge` |
+| grand_cantor | 오라클장 | belfry | elite | REMAKE | 목 부품 머리 | 파이프오르간 등짐을 진 성가장; `silent_aria` |
+| archbishop_serban | 대주교 세르반 | belfry | boss | REMAKE | 목 부품 머리 + 덧붙인 장미창 | 장미창 후광과 주교관이 몸에 포함된 대주교, 키 4블록+ |
+| bell_ember_cold | 식은 종 조각 | belfry | elite | KEEP | bell_ember 색 변종 | — |
+| belfry_gargoyle_moss | 이끼 가고일 | belfry | elite | REMAKE | 팬텀 판 날개 | 새 belfry_gargoyle 몸의 이끼 변종 |
+| zealot_flagellant | 채찍 고행자 | belfry | elite | REMAKE | 목 부품 머리 | 웃통 벗은 등에 상처, 가시 채찍 |
+| rare_bell_thief | 종 도둑 무쉬 | belfry | champion | REMAKE | 목 부품 머리 | 훔친 종을 등에 매달고 다니는 날쌘 도둑, 종 추를 던짐; `clapper_throw` |
+| herald_of_silence | 적막의 전령 | world_boss | world_boss | REMAKE | 철골렘 비례의 거구 | 종탑 하나가 걸어다니는 형태: 종루 머리 안 공허의 눈, 성벽 팔, 키 8블록 |
+
+## 4. 재제작 기술 규칙
+
+### 4.1 원칙 (필수)
+- **재제작 몹은 하나의 완결된 독립 모델이다: 머리·몸·팔다리·무기 전부. 어떤 바닐라 부분(바닐라 몸, 바닐라 머리, 바닐라 손 장비,
+  바닐라 비례)에도 기대지 않는다.** 바닐라 몹을 본뜬 실루엣·비례도 금지.
+- **머리는 리그 모델 안에 그린다.** 머리를 `neck` 부품·별도 모델로 붙이지 않는다(덧씌우기 구조가 머리 누락의 원인, §1).
+  얼굴은 앞(−Z) 면에서 16블록 거리에도 눈·입이 읽혀야 한다.
+- 무기·등짐·망토도 리그 프레임에 베이킹한다(`mob_bodies_weapons.py` 의 `place` 방식). 별도 부품은 회전 장식(`spin` 고리·파편)이나
+  보스의 떠 있는 위성처럼 몸과 따로 움직여야 하는 것만.
+- 기반 엔티티(`entity:`)는 AI·히트박스용으로 그대로 둔다(`hide_base: true`). 모델 크기는 히트박스와 크게 어긋나지 않게
+  (발 y=0, 키 ≈ 히트박스 키 ±25%).
+
+### 4.2 모델 형식
+- 모델 공간: 발 y=0, 앞 = −Z, x 중심 8, 16단위 = 1블록, 좌표 −16..32(3블록 정육면체). 더 큰 몹은 부품 `scale` 또는 `scale:` 속성으로 키운다.
+- 요소 회전: 요소당 한 축(x/y/z), 각도는 −45, −22.5, 0, 22.5, 45 만. 더 큰 각도(팔 90°·135°)는 상자 좌표를 직접 돌려 만든 뒤 남은 각만
+  회전으로 준다(`mob_bodies_custom.py` 의 포즈 처리). `rescale` 쓰지 않음.
+- 요소 수: 프레임당 120개 이하 권장(현재 최대 154). 모든 면에 `tintindex: 0`(피격 붉은 틴트), 아이템 선언에 `custom_model_data` 틴트.
+- 텍스처: 몸 하나에 아틀라스 하나(프레임 공유). 반투명은 점액류 껍질처럼 필요한 곳만(알파 <255는 반투명 렌더).
+
+### 4.3 프레임 · 스키마
+- 이름: `mob_body/<id>_rig`(정지), `_rig_a`/`_rig_b`(걷기 교대), `_rig_atk`(공격·시전 겸용). 비행형은 `_up`/`_down`, 시전 전용 자세가
+  필요하면 `_atk` 를 시전 자세로(능력 시전 내내 보임). 큰 몸은 걷기 3장(a/정지/b)까지.
+- 피격: 리그 공통 10틱 붉은 틴트(`hurt: tint`, 별도 프레임 불필요). 사망: `death: topple`(기본) 또는 `fade`(유령·점액).
+- `body:` 예:
+  ```yaml
+  body:
+    hide_base: true
+    shadow: 0.5
+    parts:
+      - {model: mob_body/<id>_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/<id>_rig_a, mob_body/<id>_rig_b], attack: mob_body/<id>_rig_atk}
+  ```
+  `at` 높이는 모델 중심 높이 = 0.5 × scale(발이 땅에), 값은 몹 `scale:` 1 기준(런타임에 곱해짐). `neck:` 은 새 모델에서 쓰지 않는다.
+- 변종(색·강화)은 기본 몹의 새 생성기에서 팔레트만 바꿔 같은 형태로 뽑는다.
+- 원거리 바닐라 기반 4종(`rust_sentry`·`dune_sniper`·`field_bandit_archer`·`hush_crossbowman`)은 `main_hand: {material: bow|crossbow}` 를
+  유지한다(보이지 않는 `mob/hidden` 모델, AI용). 활·석궁은 리그에 그린다.
+
+### 4.4 생성기 · 검사
+- 새 생성기 파일(배치별 예: `tools/pack/art/mob_remake_<region>.py`), `mob_bodies_common.Body` + `write_bodies` 사용, 선언은
+  `resourcepack/items/mob_remake_<region>.yml`. 기존 모델 id를 덮어쓸 때는 예전 생성기·선언에서 해당 id를 제거해 중복 선언이 없게.
+- 합성 미리보기: `python3 tools/pack/preview_mobs.py` (지역별 시트) / `python3 tools/pack/preview_mobs.py --cell 420 <id> ...`
+  (확대). 출력 `resourcepack/build/previews/mob_triage/`. 게임과 같은 배치 수식(`BodyMath.transform`)으로 모든 부품을 그리고,
+  팩에 선언이 없는 부품은 빨간 글씨(게임에서 빠짐)로 표시한다. 회색 실루엣이 2블록 플레이어.
+- 팩: `python3 tools/pack/build.py --strict` 경고 0.
+- 감사: `python3 tools/pack/audit_mob_bodies.py` (99종 기반 숨김·모델 존재·걷기/공격 프레임·숨긴 기반 장비 0).
+- 테스트: `MobBodyContentTest`(`plugin/src/test/java/gg/resona/mob/MobBodyContentTest.java`) — `bodyModelsAndShellsAreInThePack`,
+  `everyMobIsAFullyCustomRig`, `hiddenBasesShowNoVanillaItem`. 새 모델에 공격 프레임이 생기면 `noAttackPose` 예외 목록(점액·딱정벌레·유언)
+  과 감사 도구의 `NO_ATTACK_OK` 에서 빼서 강제한다.
+- 판정 기준(완료 조건): 합성 시트에서 3/4·옆·정면 모두 머리가 몸과 구분되어 보이고, 공격 프레임이 동작을 읽히게 하며, 플레이어 옆에서
+  크기가 등급(normal < elite < champion < boss)에 맞을 것. 이후 실제 클라이언트 촬영으로 확인.
+
+## 5. 배치 (지역별 4개)
+
+| 배치 | 범위 | 수 | 비고 |
+|---|---|---|---|
+| 1 | 들판 12 + 녹슨 숲 14 | 26 | 사람형 도적·벌목꾼 공통 골격을 먼저 만들어 이후 배치가 재사용(머리 포함 사람 몸 템플릿) |
+| 2 | 유리 사구 10 + 침묵의 설원 14 | 24 | 네발 짐승(자칼·늑대·산양·곰) 공통 비바닐라 비례 템플릿 |
+| 3 | 잿빛 늪 14 + 공허 심연 14 | 28 | 점액 3계열 형태 통일(정육면체 금지), 두꺼비·촉수 |
+| 4 | 무너진 종탑 13(월드 보스 포함) + 최종 보스 `velkar` | 14 | 보스급 대형 모델 비중이 커서 수는 적게 |
+
+배치마다 사람형 공통 템플릿을 공유하되, 같은 지역 안에서 실루엣이 겹치지 않게(`mob_bodies.md` §3.3 등급 구분) 한다.
