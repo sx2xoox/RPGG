@@ -45,9 +45,10 @@ song_boar_gilded:
   aggro: 8
   codex: beast
   body:
+    hide_base: true
     shadow: 0.7
     parts:
-      - {model: mob_body/song_boar_gilded, at: [0, 0.5, 0], scale: 1, walk: [mob_body/song_boar_gilded_a, mob_body/song_boar_gilded_b], attack: mob_body/song_boar_gilded_atk}
+      - {model: mob_body/song_boar_gilded_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/song_boar_gilded_body_a, mob_body/song_boar_gilded_body_b], attack: mob_body/song_boar_gilded_body_atk}
   loot: variant_song_boar_gilded
   gold: [4, 16]
   affix_count: 0
@@ -81,9 +82,7 @@ bandit_duelist:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/bandit_duelist_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_duelist_rig_a, mob_body/bandit_duelist_rig_b], attack: mob_body/bandit_duelist_rig_atk}
-      - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
-      - {model: mob_body/bandit_duelist_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/bandit_duelist_body, at: [0, 0.5556, 0], scale: 1.1111, walk: [mob_body/bandit_duelist_body_a, mob_body/bandit_duelist_body_b], attack: mob_body/bandit_duelist_body_atk}
   codex: humanoid
   loot: variant_bandit_duelist
   gold: [4, 16]
@@ -137,7 +136,7 @@ cog_hound_soot:
     hide_base: true
     shadow: 0.4
     parts:
-      - {model: mob_body/cog_hound_soot_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/cog_hound_soot_rig_a, mob_body/cog_hound_soot_rig_b], attack: mob_body/cog_hound_soot_rig_atk}
+      - {model: mob_body/cog_hound_soot_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/cog_hound_soot_body_a, mob_body/cog_hound_soot_body_b], attack: mob_body/cog_hound_soot_body_atk}
 rust_ooze_verdigris:
   name: 푸른녹 점액
   entity: slime
@@ -155,10 +154,12 @@ rust_ooze_verdigris:
   size: 3
   codex: aberration
   body:
+    hide_base: true
     shadow: 0.3
     squash: true
+    death: fade
     parts:
-      - {model: mob_body/rust_ooze_verdigris, at: [0, 0.185, 0], scale: 0.37}
+      - {model: mob_body/rust_ooze_verdigris_body, at: [0, 0.185, 0], scale: 0.37, attack: mob_body/rust_ooze_verdigris_body_atk}
   loot: variant_rust_ooze_verdigris
   gold: [10, 22]
   affix_count: 0
@@ -182,9 +183,7 @@ logger_veteran:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/logger_veteran_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/logger_veteran_rig_a, mob_body/logger_veteran_rig_b], attack: mob_body/logger_veteran_rig_atk}
-      - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
-      - {model: mob_body/logger_veteran_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/logger_veteran_body, at: [0, 0.6266, 0], scale: 1.2531, walk: [mob_body/logger_veteran_body_a, mob_body/logger_veteran_body_b], attack: mob_body/logger_veteran_body_atk}
   codex: undead
   loot: variant_logger_veteran
   gold: [10, 22]

@@ -229,3 +229,55 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 | 4 | 무너진 종탑 13(월드 보스 포함) + 최종 보스 `velkar` | 14 | 보스급 대형 모델 비중이 커서 수는 적게 |
 
 배치마다 사람형 공통 템플릿을 공유하되, 같은 지역 안에서 실루엣이 겹치지 않게(`mob_bodies.md` §3.3 등급 구분) 한다.
+
+## 6. 진행 — 배치 1 (들판 + 녹슨 숲, 26종 완료)
+
+생성기: `tools/pack/art/mob_remake_fields.py`, `tools/pack/art/mob_remake_rustwood.py` (공통 도구 `mob_remake_kit_fr.py`:
+변환 스택·관절 다리/팔·원판·거미 다리·재질 칠하기·자동 축소). 단독 실행 후 결과를 커밋한다(빌드에 연결되지 않음).
+`python3 tools/pack/art/mob_remake_fields.py [--only id] [--no-content]` 는 모델·텍스처·선언(`resourcepack/items/mob_remake_*.yml`)을
+쓰고 콘텐츠 YAML 의 `body:` 블록을 새 부품 하나(`mob_body/<id>_body`, 프레임 `_a`/`_b`/`_atk`)로 바꾼다.
+
+- 이름: 옛 `mob_body/<id>_rig`·머리·망토 모델과 겹치지 않게 `<id>_body*` 를 썼다. 옛 모델(`mob_bodies_custom.yml` 등)은 더 이상
+  참조되지 않지만 다른 배치와의 충돌을 피하려고 이번에는 지우지 않았다(정리 대상).
+- 감사 `NO_ATTACK_OK`·테스트 `noAttackPose` 예외 목록은 다른 지역과 공유되어 손대지 않았다(새 모델은 모두 공격 프레임이 있어 예외가 필요 없다).
+- 미리보기(최종): `resourcepack/build/previews/mob_remake/fields_{1,2,3}.png`, `fields_zoom.png`, `rustwood_{1,2,3}.png`,
+  `rustwood_zoom.png` (합성 시트 = 게임 배치 그대로, zoom = 프레임별 확대).
+
+### 6.1 속삭이는 들판
+
+| id | 설계 한 줄 | 미리보기 |
+|---|---|---|
+| field_bandit | 삼베 두건·붉은 복면, 짚 도롱이 망토, 낫 한 자루, 공격은 낮은 찌르기 돌진 | fields_1 |
+| field_bandit_archer | 챙 넓은 밀짚모자, 짚단 화살통, 석궁을 든 채 걷고 공격은 한쪽 무릎 꿇고 조준 | fields_1 |
+| breeze_hawk | 피리관 깃이 꽂힌 넓은 날개, 날갯짓 위/아래 프레임, 공격은 급강하 | fields_1 |
+| song_boar | 갈대 갈기, 피리 엄니, 부풀어 오르는 목주머니, 공격은 머리 숙여 들이받기 | fields_1 |
+| reed_wisp | 휘어진 갈대 새장 안의 빛나는 번개 씨앗 얼굴, 피리 팔, 떠다니며 흔들림 | fields_1 |
+| scarecrow_sentinel | 말뚝 몸통·가로대 팔·갈퀴 손, 단추 눈 자루 머리, 어깨에 까마귀, 공격은 가로대 비틀기와 짚 터짐 | fields_2 |
+| bandit_captain | 뒤집어 입은 흉갑, 털 망토, 안대, 깃털 삼각모, 팔치온, 공격은 호루라기 지휘+베기 | fields_2 |
+| old_ram | 곱슬 양털, 나선 뿔(왼쪽은 금 간 뿔에 금방울), 공격은 머리 박치기 | fields_2 |
+| bandit_king_bran (보스) | 짐꾼 체구에 교차 멜빵·금 버클, 등에 깃발 창, 녹슨 투구의 빛나는 눈, 수레바퀴 방패·식칼 | fields_2 |
+| bandit_duelist | 한 팔(묶은 소매), 반쪽 망토, 흉터, 납작 모자, 레이피어 자세→깊은 찌르기 | fields_3 |
+| song_boar_gilded | song_boar 형태에 금빛 털·금 장식 | fields_2 |
+| rare_reed_king | 나무 주둥이, 이끼 수염, 피리 갈대 왕관, 청록 눈, 보라 매듭 엄니 | fields_3 |
+
+### 6.2 녹슨 숲
+
+| id | 설계 한 줄 | 미리보기 |
+|---|---|---|
+| rust_golem | 녹슨 판금 덩어리 몸, 리벳·구리 띠, 무거운 주먹 내려찍기 | rustwood_1 |
+| cog_spider | 톱니 원판 몸통, 수평 대퇴·수직 경골 다리 8개, 집게 공격 | rustwood_1 |
+| rust_ooze | 반투명 녹물 방울 껍질 속 떠다니는 못·톱니, 너트 눈, 찌그러짐+사라짐 죽음 | rustwood_1 |
+| rusted_logger | 방독면(호박색 렌즈 발광), 체크 셔츠, 등에 톱 멍에, 쇠 의수, 손도끼 내려찍기 | rustwood_1 |
+| clockwork_beetle | 놋쇠 딱정벌레, 공격 시 날개집 열림, 등의 태엽 열쇠가 따로 회전 | rustwood_1 |
+| cog_hound | 해골 골격에 덫 턱, 갈비 고리, 빛나는 톱니 심장, 쇠사슬 꼬리 | rustwood_1 |
+| rust_sentry | 망루 지붕 투구와 깃대·깃발, 장궁을 당기는 공격 자세 | rustwood_2 |
+| scrap_colossus | 외눈 고철 거인, 바퀴 망치와 집게손, 굴뚝, 금 제조판 | rustwood_2 |
+| logger_foreman | 등불 안전모, 수염, 앞치마와 장부, 벌목 도끼 머리 위 내려찍기 | rustwood_2 |
+| cog_queen_clocara (보스) | 시계판 얼굴(등불 눈·빛나는 바늘), 첨탑 왕관, 진자, 낫 앞다리, 등 톱니 회전 | rustwood_2 |
+| cog_hound_soot | cog_hound 형태에 검댕 색과 주황 불씨 | rustwood_2 |
+| rust_ooze_verdigris | rust_ooze 형태에 푸른 녹 색 | rustwood_2 |
+| logger_veteran | rusted_logger 형태에 양팔 쇠 의수·다리 쇠붙이, 흉터, 금 배지 | rustwood_3 |
+| rare_saw_mother | 톱날 원판 몸통, 세 눈 머리, 요람에 매달린 새끼들(보라 탯줄), 톱판 다리 | rustwood_3 |
+
+남은 다듬기: 갈대 왕의 뿌리 다리(지금은 나무색 발굽), 수레바퀴·바퀴 망치 바퀴살 일부 회전이 근사치로 맞춰짐(생성기가 목록 출력),
+실제 클라이언트 촬영 확인.

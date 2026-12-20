@@ -1,0 +1,273 @@
+# Remade Rustwood mob bodies (tools/pack/art/mob_remake_rustwood.py, docs/modules/mob_remake.md).
+# One complete model per mob: head, body, limbs and weapon in every frame. Generated - edit the script.
+items:
+  mob_body/rust_golem_body:            # rust_golem: sawmill engine on piston legs, boiler torso, chimney head eye, saw arm, clamp arm
+    type: model
+    model: mob_body/rust_golem_body
+    textures: {"0": {png: item/mob_body/rust_golem_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem_body_a:            # rust_golem: sawmill engine on piston legs, boiler torso, chimney head eye, saw arm, clamp arm
+    type: model
+    model: mob_body/rust_golem_body_a
+    textures: {"0": {png: item/mob_body/rust_golem_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem_body_b:            # rust_golem: sawmill engine on piston legs, boiler torso, chimney head eye, saw arm, clamp arm
+    type: model
+    model: mob_body/rust_golem_body_b
+    textures: {"0": {png: item/mob_body/rust_golem_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_golem_body_atk:            # rust_golem: sawmill engine on piston legs, boiler torso, chimney head eye, saw arm, clamp arm
+    type: model
+    model: mob_body/rust_golem_body_atk
+    textures: {"0": {png: item/mob_body/rust_golem_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_body:            # cog_spider: gear-disc body, stacked hub gear, six crank legs, pincer forelimbs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_body
+    textures: {"0": {png: item/mob_body/cog_spider_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_body_a:            # cog_spider: gear-disc body, stacked hub gear, six crank legs, pincer forelimbs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_body_a
+    textures: {"0": {png: item/mob_body/cog_spider_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_body_b:            # cog_spider: gear-disc body, stacked hub gear, six crank legs, pincer forelimbs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_body_b
+    textures: {"0": {png: item/mob_body/cog_spider_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_spider_body_atk:            # cog_spider: gear-disc body, stacked hub gear, six crank legs, pincer forelimbs, four amber eyes
+    type: model
+    model: mob_body/cog_spider_body_atk
+    textures: {"0": {png: item/mob_body/cog_spider_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_ooze_body:            # rust_ooze: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+    type: model
+    model: mob_body/rust_ooze_body
+    textures: {"0": {png: item/mob_body/rust_ooze_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_ooze_body_atk:            # rust_ooze: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+    type: model
+    model: mob_body/rust_ooze_body_atk
+    textures: {"0": {png: item/mob_body/rust_ooze_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rusted_logger_body:            # rusted_logger: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/rusted_logger_body
+    textures: {"0": {png: item/mob_body/rusted_logger_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rusted_logger_body_a:            # rusted_logger: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/rusted_logger_body_a
+    textures: {"0": {png: item/mob_body/rusted_logger_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rusted_logger_body_b:            # rusted_logger: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/rusted_logger_body_b
+    textures: {"0": {png: item/mob_body/rusted_logger_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rusted_logger_body_atk:            # rusted_logger: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/rusted_logger_body_atk
+    textures: {"0": {png: item/mob_body/rusted_logger_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_body:            # clockwork_beetle: domed copper scarab, split wing cases, mandibles, antennae, amber eyes
+    type: model
+    model: mob_body/clockwork_beetle_body
+    textures: {"0": {png: item/mob_body/clockwork_beetle_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_body_a:            # clockwork_beetle: domed copper scarab, split wing cases, mandibles, antennae, amber eyes
+    type: model
+    model: mob_body/clockwork_beetle_body_a
+    textures: {"0": {png: item/mob_body/clockwork_beetle_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_body_b:            # clockwork_beetle: domed copper scarab, split wing cases, mandibles, antennae, amber eyes
+    type: model
+    model: mob_body/clockwork_beetle_body_b
+    textures: {"0": {png: item/mob_body/clockwork_beetle_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_body_atk:            # clockwork_beetle: domed copper scarab, split wing cases, mandibles, antennae, amber eyes
+    type: model
+    model: mob_body/clockwork_beetle_body_atk
+    textures: {"0": {png: item/mob_body/clockwork_beetle_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_body:            # cog_hound: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_body
+    textures: {"0": {png: item/mob_body/cog_hound_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_body_a:            # cog_hound: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_body_a
+    textures: {"0": {png: item/mob_body/cog_hound_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_body_b:            # cog_hound: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_body_b
+    textures: {"0": {png: item/mob_body/cog_hound_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_body_atk:            # cog_hound: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_body_atk
+    textures: {"0": {png: item/mob_body/cog_hound_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_sentry_body:            # rust_sentry: undead watchman, watchtower-roof helmet, flagpole on the back, longbow draw
+    type: model
+    model: mob_body/rust_sentry_body
+    textures: {"0": {png: item/mob_body/rust_sentry_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_sentry_body_a:            # rust_sentry: undead watchman, watchtower-roof helmet, flagpole on the back, longbow draw
+    type: model
+    model: mob_body/rust_sentry_body_a
+    textures: {"0": {png: item/mob_body/rust_sentry_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_sentry_body_b:            # rust_sentry: undead watchman, watchtower-roof helmet, flagpole on the back, longbow draw
+    type: model
+    model: mob_body/rust_sentry_body_b
+    textures: {"0": {png: item/mob_body/rust_sentry_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_sentry_body_atk:            # rust_sentry: undead watchman, watchtower-roof helmet, flagpole on the back, longbow draw
+    type: model
+    model: mob_body/rust_sentry_body_atk
+    textures: {"0": {png: item/mob_body/rust_sentry_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_body:            # scrap_colossus: lopsided welded scrap giant, cyclops cockpit eye, cart-wheel hammer arm, claw arm, smokestack
+    type: model
+    model: mob_body/scrap_colossus_body
+    textures: {"0": {png: item/mob_body/scrap_colossus_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_body_a:            # scrap_colossus: lopsided welded scrap giant, cyclops cockpit eye, cart-wheel hammer arm, claw arm, smokestack
+    type: model
+    model: mob_body/scrap_colossus_body_a
+    textures: {"0": {png: item/mob_body/scrap_colossus_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_body_b:            # scrap_colossus: lopsided welded scrap giant, cyclops cockpit eye, cart-wheel hammer arm, claw arm, smokestack
+    type: model
+    model: mob_body/scrap_colossus_body_b
+    textures: {"0": {png: item/mob_body/scrap_colossus_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/scrap_colossus_body_atk:            # scrap_colossus: lopsided welded scrap giant, cyclops cockpit eye, cart-wheel hammer arm, claw arm, smokestack
+    type: model
+    model: mob_body/scrap_colossus_body_atk
+    textures: {"0": {png: item/mob_body/scrap_colossus_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_foreman_body:            # logger_foreman: burly foreman, lamp hard hat, beard, apron with ledger, double-bit felling axe
+    type: model
+    model: mob_body/logger_foreman_body
+    textures: {"0": {png: item/mob_body/logger_foreman_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_foreman_body_a:            # logger_foreman: burly foreman, lamp hard hat, beard, apron with ledger, double-bit felling axe
+    type: model
+    model: mob_body/logger_foreman_body_a
+    textures: {"0": {png: item/mob_body/logger_foreman_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_foreman_body_b:            # logger_foreman: burly foreman, lamp hard hat, beard, apron with ledger, double-bit felling axe
+    type: model
+    model: mob_body/logger_foreman_body_b
+    textures: {"0": {png: item/mob_body/logger_foreman_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_foreman_body_atk:            # logger_foreman: burly foreman, lamp hard hat, beard, apron with ledger, double-bit felling axe
+    type: model
+    model: mob_body/logger_foreman_body_atk
+    textures: {"0": {png: item/mob_body/logger_foreman_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_queen_clocara_body:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
+    type: model
+    model: mob_body/cog_queen_clocara_body
+    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_queen_clocara_body_a:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
+    type: model
+    model: mob_body/cog_queen_clocara_body_a
+    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_queen_clocara_body_b:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
+    type: model
+    model: mob_body/cog_queen_clocara_body_b
+    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_queen_clocara_body_atk:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
+    type: model
+    model: mob_body/cog_queen_clocara_body_atk
+    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_soot_body:            # cog_hound_soot: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_soot_body
+    textures: {"0": {png: item/mob_body/cog_hound_soot_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_soot_body_a:            # cog_hound_soot: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_soot_body_a
+    textures: {"0": {png: item/mob_body/cog_hound_soot_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_soot_body_b:            # cog_hound_soot: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_soot_body_b
+    textures: {"0": {png: item/mob_body/cog_hound_soot_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_hound_soot_body_atk:            # cog_hound_soot: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
+    type: model
+    model: mob_body/cog_hound_soot_body_atk
+    textures: {"0": {png: item/mob_body/cog_hound_soot_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_ooze_verdigris_body:            # rust_ooze_verdigris: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+    type: model
+    model: mob_body/rust_ooze_verdigris_body
+    textures: {"0": {png: item/mob_body/rust_ooze_verdigris_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rust_ooze_verdigris_body_atk:            # rust_ooze_verdigris: translucent rust-water drop, floating nails/screw/gear, nut eyes, puddle foot
+    type: model
+    model: mob_body/rust_ooze_verdigris_body_atk
+    textures: {"0": {png: item/mob_body/rust_ooze_verdigris_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_veteran_body:            # logger_veteran: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/logger_veteran_body
+    textures: {"0": {png: item/mob_body/logger_veteran_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_veteran_body_a:            # logger_veteran: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/logger_veteran_body_a
+    textures: {"0": {png: item/mob_body/logger_veteran_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_veteran_body_b:            # logger_veteran: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/logger_veteran_body_b
+    textures: {"0": {png: item/mob_body/logger_veteran_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/logger_veteran_body_atk:            # logger_veteran: rust-skinned logger, gas mask with amber lenses, crosscut saw yoke, iron arm, hatchet
+    type: model
+    model: mob_body/logger_veteran_body_atk
+    textures: {"0": {png: item/mob_body/logger_veteran_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_saw_mother_body:            # rare_saw_mother: circular-saw body on edge, hub housings, saw-plate legs, babies on her back
+    type: model
+    model: mob_body/rare_saw_mother_body
+    textures: {"0": {png: item/mob_body/rare_saw_mother_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_saw_mother_body_a:            # rare_saw_mother: circular-saw body on edge, hub housings, saw-plate legs, babies on her back
+    type: model
+    model: mob_body/rare_saw_mother_body_a
+    textures: {"0": {png: item/mob_body/rare_saw_mother_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_saw_mother_body_b:            # rare_saw_mother: circular-saw body on edge, hub housings, saw-plate legs, babies on her back
+    type: model
+    model: mob_body/rare_saw_mother_body_b
+    textures: {"0": {png: item/mob_body/rare_saw_mother_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_saw_mother_body_atk:            # rare_saw_mother: circular-saw body on edge, hub housings, saw-plate legs, babies on her back
+    type: model
+    model: mob_body/rare_saw_mother_body_atk
+    textures: {"0": {png: item/mob_body/rare_saw_mother_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/clockwork_beetle_body_key:            # clockwork beetle: wind-up key (spin part)
+    type: model
+    model: mob_body/clockwork_beetle_body_key
+    textures: {"0": {png: item/mob_body/clockwork_beetle_body_key.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/cog_queen_clocara_body_gear:            # cog queen: back gear (spin part)
+    type: model
+    model: mob_body/cog_queen_clocara_body_gear
+    textures: {"0": {png: item/mob_body/cog_queen_clocara_body_gear.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

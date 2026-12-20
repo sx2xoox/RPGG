@@ -40,9 +40,7 @@ field_bandit:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/field_bandit_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/field_bandit_rig_a, mob_body/field_bandit_rig_b], attack: mob_body/field_bandit_rig_atk}
-      - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
-      - {model: mob_body/field_bandit_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/field_bandit_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/field_bandit_body_a, mob_body/field_bandit_body_b], attack: mob_body/field_bandit_body_atk}
   loot: zone_fields_normal
   abilities:
     - {id: lunge, type: charge, cooldown: 12, cast: 0.8, coefficient: 1.3, length: 8, speed: 0.9, range: [4, 9]}
@@ -67,10 +65,7 @@ field_bandit_archer:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/field_bandit_archer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/field_bandit_archer_rig_a, mob_body/field_bandit_archer_rig_b], attack: mob_body/field_bandit_archer_rig_atk}
-      - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
-      - {model: mob_body/bandit_quiver, at: [0.05, 1.1, -0.28], scale: 1}
-      - {model: mob_body/bandit_archer_hat, at: [0, 1.76875, 0], scale: 0.775}
+      - {model: mob_body/field_bandit_archer_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/field_bandit_archer_body_a, mob_body/field_bandit_archer_body_b], attack: mob_body/field_bandit_archer_body_atk}
   loot: zone_fields_normal
   lore:
     - "볼트를 아끼느라 두 번 쏠 걸 한 번만 쏜다. 그 한 번이 꽤 아프다."
@@ -89,10 +84,11 @@ breeze_hawk:
   aggro: 16
   codex: beast
   body:
+    hide_base: true
     shadow: 0.3
     pitch: true
     parts:
-      - {model: mob_body/breeze_hawk, at: [0, 0.714, 0], scale: 1.43, walk: [mob_body/breeze_hawk, mob_body/breeze_hawk_up, mob_body/breeze_hawk, mob_body/breeze_hawk_down], attack: mob_body/breeze_hawk_dive}
+      - {model: mob_body/breeze_hawk_body, at: [0, 0.715, 0], scale: 1.43, walk: [mob_body/breeze_hawk_body, mob_body/breeze_hawk_body_up, mob_body/breeze_hawk_body, mob_body/breeze_hawk_body_down], attack: mob_body/breeze_hawk_body_atk}
   loot: zone_fields_normal
   lore:
     - "날개를 펴면 휘파람 소리가 난다. 그 소리가 들리면 이미 늦은 거다."
@@ -111,9 +107,10 @@ song_boar:
   aggro: 8
   codex: beast
   body:
+    hide_base: true
     shadow: 0.7
     parts:
-      - {model: mob_body/song_boar, at: [0, 0.5, 0], scale: 1, walk: [mob_body/song_boar_a, mob_body/song_boar_b], attack: mob_body/song_boar_atk}
+      - {model: mob_body/song_boar_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/song_boar_body_a, mob_body/song_boar_body_b], attack: mob_body/song_boar_body_atk}
   loot: zone_fields_normal
   abilities:
     - {id: gore_rush, type: charge, cooldown: 10, cast: 1.0, coefficient: 1.5, length: 10, speed: 1.0, knockback: 1.0, range: [4, 12]}
@@ -135,10 +132,11 @@ reed_wisp:
   aggro: 14
   codex: spirit
   body:
+    hide_base: true
     shadow: 0.2
     bob: 0.08
     parts:
-      - {model: mob_body/reed_wisp, at: [0, 0.417, 0], scale: 0.833, walk: [mob_body/reed_wisp, mob_body/reed_wisp_b], attack: mob_body/reed_wisp_cast}
+      - {model: mob_body/reed_wisp_body, at: [0, 0.4165, 0], scale: 0.833, walk: [mob_body/reed_wisp_body, mob_body/reed_wisp_body_b], attack: mob_body/reed_wisp_body_atk}
   weakness: void
   aura: {particle: electric_spark, count: 1, spread: 0.3, speed: 0.01}
   loot: zone_fields_normal
@@ -161,9 +159,7 @@ scarecrow_sentinel:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/scarecrow_sentinel_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/scarecrow_sentinel_rig_a, mob_body/scarecrow_sentinel_rig_b], attack: mob_body/scarecrow_sentinel_rig_atk}
-      - {model: mob_body/scarecrow_pole, at: [0, 1.42, -0.18], scale: 1}
-      - {model: mob_body/scarecrow_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/scarecrow_sentinel_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/scarecrow_sentinel_body_a, mob_body/scarecrow_sentinel_body_b], attack: mob_body/scarecrow_sentinel_body_atk}
   resist: {fire: 1.4}
   loot: zone_fields_normal
   abilities:
@@ -188,11 +184,9 @@ bandit_captain:
   codex: humanoid
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.5
     parts:
-      - {model: mob_body/bandit_captain_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_captain_rig_a, mob_body/bandit_captain_rig_b], attack: mob_body/bandit_captain_rig_atk}
-      - {model: mob_body/bandit_captain_mantle, at: [0, 1.42, 0], scale: 1}
-      - {model: mob_body/bandit_captain_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/bandit_captain_body, at: [0, 0.5435, 0], scale: 1.087, walk: [mob_body/bandit_captain_body_a, mob_body/bandit_captain_body_b], attack: mob_body/bandit_captain_body_atk}
   loot: zone_fields_elite
   gold: [6, 12]
   abilities:
@@ -217,12 +211,9 @@ old_ram:
   codex: beast
   body:
     hide_base: true
-    shadow: 0.45
-    vanilla_horns: false
+    shadow: 0.6
     parts:
-      - {model: mob_body/old_ram_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/old_ram_rig_a, mob_body/old_ram_rig_b], attack: mob_body/old_ram_rig_atk}
-      - {model: mob_body/old_ram_fleece, at: [0, 1.25, 0.03]}
-      - {model: mob_body/old_ram_horns, at: [0, 1.16, 0.56], neck: [0, 0.625, 0]}
+      - {model: mob_body/old_ram_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/old_ram_body_a, mob_body/old_ram_body_b], attack: mob_body/old_ram_body_atk}
   loot: zone_fields_elite
   gold: [5, 10]
   abilities:
@@ -249,12 +240,10 @@ bandit_king_bran:
   color: legendary
   body:
     hide_base: true
-    shadow: 0.5
+    shadow: 0.6
     plate_lift: 0.5
     parts:
-      - {model: mob_body/bandit_king_bran_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_king_bran_rig_a, mob_body/bandit_king_bran_rig_b], attack: mob_body/bandit_king_bran_rig_atk}
-      - {model: mob_body/bran_frame, at: [0, 1.1, -0.25], scale: 1}
-      - {model: mob_body/bran_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/bandit_king_bran_body, at: [0, 0.625, 0], scale: 1.25, walk: [mob_body/bandit_king_bran_body_a, mob_body/bandit_king_bran_body_b], attack: mob_body/bandit_king_bran_body_atk}
   loot: zone_fields_boss
   gold: [40, 70]
   spawn_particles: {particle: cloud, count: 30, spread: 1.0, speed: 0.05}

@@ -19,9 +19,10 @@ rare_reed_king:
   knockback_resist: 0.6
   codex: beast
   body:
-    shadow: 0.7
+    hide_base: true
+    shadow: 0.8
     parts:
-      - {model: mob_body/reed_king, at: [0, 0.5, 0], scale: 1, walk: [mob_body/reed_king_a, mob_body/reed_king_b], attack: mob_body/reed_king_atk}
+      - {model: mob_body/rare_reed_king_body, at: [0, 0.5208, 0], scale: 1.0417, walk: [mob_body/rare_reed_king_body_a, mob_body/rare_reed_king_body_b], attack: mob_body/rare_reed_king_body_atk}
   loot: rare_fields
   gold: [12, 54]
   affix_count: 0
@@ -54,9 +55,10 @@ rare_saw_mother:
   knockback_resist: 0.6
   codex: construct
   body:
-    shadow: 0.6
+    hide_base: true
+    shadow: 0.7
     parts:
-      - {model: mob_body/saw_mother, at: [0, 0.5, 0], scale: 1, walk: [mob_body/saw_mother_a, mob_body/saw_mother_b], attack: mob_body/saw_mother_atk}
+      - {model: mob_body/rare_saw_mother_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/rare_saw_mother_body_a, mob_body/rare_saw_mother_body_b], attack: mob_body/rare_saw_mother_body_atk}
   loot: rare_rustwood
   gold: [34, 80]
   affix_count: 0
