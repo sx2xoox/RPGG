@@ -23,6 +23,16 @@ mirror_breaker:
   description: 3장 「유리 사구」 완료
   source: quest
   order: 13
+name_on_ice:
+  name: "<c:text>얼음 위의 이름"
+  description: 4장 「침묵의 설원」 완료
+  source: quest
+  order: 14
+thirty_eighth_bell:
+  name: "<c:text>서른여덟 번째 종"
+  description: 5장 「잿빛 늪」 완료
+  source: quest
+  order: 15
 
 # ── 업적: 전투 ─────────────────────────────────────
 t_ten_thousand:

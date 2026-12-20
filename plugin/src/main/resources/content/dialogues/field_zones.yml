@@ -380,11 +380,31 @@ norman:
   npc: norman
   start:
     - {if: {not_met: norman}, node: first}
+    - {if: {flag: {key: quest.ch4.orvin_named, value: 1}}, node: after_named}
+    - {if: {flag: {key: quest.ch4.orvin_named, value: 2}}, node: after_struck}
+    - {if: {flag: {key: quest.ch4.choir, value: 1}}, node: after_choir_walked}
+    - {if: {flag: {key: quest.ch4.choir, value: 2}}, node: after_choir_broken}
     - {if: {class: dancer}, node: greet_dancer}
     - greet
   nodes:
     first:
       text: "어서 오게. 불 옆으로 오게나. 설원에선 말소리도 얼어. 가까이 와야 들리네."
+      next: greet
+    after_choir_walked:
+      text: "의장대 순서대로 걸었다며. 마지막 울음 앞에서 고리를 만졌나? …안 만졌구먼. 얼굴 보니 알겠네. 잘했어."
+      next: greet
+    after_choir_broken:
+      text: "오라클 둘레 얼음이 깨진 자리를 이수가 보고했네. 열 군데. 보고서에 '노래 일부 회수'라고 썼더군. 회수라. 그 아이다운 말이야."
+      next: greet
+    after_named:
+      text: "아침마다 맨 앞 소절부터 부르네. 하나, 오르빈. 목이 갈라져. 마흔 해 안 부른 이름이라 목이 길을 잊었나 보이."
+      next: after_named2
+    after_named2:
+      mood: smile
+      text: "엘사가 시끄럽다고 하면서도 그 시간엔 화로에 장작을 하나 더 넣더군. 모른 척해 주게. 그 아이도 모른 척하는 중이니."
+      next: greet
+    after_struck:
+      text: "밤에 노래할 때 맨 앞에서 숨을 한 번 쉬네. 전에는 그냥 쉬던 숨이었는데, 이제는 누구 몫인지 알고 쉬지. 그게 다르더군."
       next: greet
     greet:
       text: "나는 노르만일세. 기사단 의장대에서 부채를 잡았지. 마흔 해를. …앉게. 이야기가 좀 기네."
@@ -431,6 +451,9 @@ isu:
   npc: isu
   start:
     - {if: {not_met: isu}, node: first}
+    - {if: {flag: {key: quest.ch4.orvin_named, value: 1}}, node: after_named}
+    - {if: {flag: {key: quest.ch4.orvin_named, value: 2}}, node: after_struck}
+    - {if: {quest: {id: ch4_04_choir_roll, state: completed}}, node: greet_after_choir}
     - greet
   nodes:
     first:
@@ -445,6 +468,39 @@ isu:
         - text: "외치면 어떻게 돼?"
           goto: echo
         - text: "<c:muted>수고해.</c:muted>"
+    greet_after_choir:
+      text: "보고 사항. 오라클 빈 소절, 변동 없음. 매일 확인합니다. 확인할 필요는 없다는 거 압니다. 그래도 합니다."
+      extensions: true
+      choices:
+        - text: "종루 손자국 말이야."
+          goto: hands
+        - text: "왜 척후병이 됐어?"
+          goto: why
+        - text: "<c:muted>수고해.</c:muted>"
+    hands:
+      text: "왼손이 위, 오른손이 아래. 줄이 언 날짜는 이백 년 전으로 추정합니다. 얼음 층수로 셌습니다. 이백열한 층."
+      next: hands2
+    hands2:
+      text: "노르만 어르신은 동기 손이라고 하십니다. 저는 정정하지 않았습니다. 보고할 의무가 없는 사항입니다. 이상입니다."
+      next: greet_after_choir
+    why:
+      text: "척후대는 발소리를 셉니다. 제 발소리가 안 들리는 날이 오면 바로 알 수 있습니다. 그래서 지원했습니다."
+      next: why2
+    why2:
+      text: "…농담이 아닙니다. 보급관님은 웃으셨습니다만."
+      next: greet_after_choir
+    after_named:
+      text: "명부 개정 확인했습니다. 맨 앞, 작은 글씨. 척후대 일부는 불만입니다. 저는 의견을 보류합니다."
+      next: after_named2
+    after_named2:
+      text: "개인 의견은 하나 있습니다. 어제 오라클 앞에서 열한 명이 숨을 안 쉬었습니다. 처음입니다. 보고서에는 '특이 사항 없음'이라고 썼습니다."
+      next: greet_after_choir
+    after_struck:
+      text: "명부 변동 없음 확인했습니다. 척후대는 다들 안심했습니다. 저도 그렇다고 보고했습니다."
+      next: after_struck2
+    after_struck2:
+      text: "오라클 빈 소절은 그대로입니다. 열한 명은 지금도 같은 박자로 숨을 쉽니다. 기다리는 박자로. 이상입니다."
+      next: greet_after_choir
     knights:
       text: "갑옷을 입었는데 소리가 안 납니다. 발소리도, 칼 뽑는 소리도. 침묵교단이 데려간 기사들이라는 보고가 있습니다. 확인되지 않았습니다."
       next: knights2
@@ -461,6 +517,10 @@ mor:
   npc: mor
   start:
     - {if: {not_met: mor}, node: first}
+    - {if: {flag: {key: quest.ch5.ledger, value: 1}}, node: after_ledger_pilgrims}
+    - {if: {flag: {key: quest.ch5.ledger, value: 2}}, node: after_ledger_burned}
+    - {if: {flag: {key: quest.ch5.ledger, value: 3}}, node: after_ledger_sold}
+    - {if: {quest: {id: ch5_05_plague_year, state: completed}}, node: greet_after_mother}
     - greet
   nodes:
     first:
@@ -475,6 +535,36 @@ mor:
         - text: "노가 왜 하나야?"
           goto: oar
         - text: "<c:muted>다음에 탈게.</c:muted>"
+    heron:
+      text: "왜가리 앞에선 노를 멈춰. 듣는 중이잖아. 방해하면 안 되지."
+      next: heron2
+    heron2:
+      text: "늪 사람들은 왜가리가 빠져 죽은 종지기들이래. 나는 안 믿어. 그래도 노는 멈춰. 믿는 거랑 멈추는 건 다른 일이야."
+      next: greet_after_mother
+    greet_after_mother:
+      text: "오늘은 손님이 셋이었어. 둘은 반값. 살아 돌아왔거든. 하나는 아직 안 돌아왔어. 기다리는 중이야."
+      extensions: true
+      choices:
+        - text: "어머니는 어떤 분이었어?"
+          goto: mother
+        - text: "왜가리 앞에선 왜 서?"
+          goto: heron
+        - text: "<c:muted>다음에 탈게.</c:muted>"
+    mother:
+      text: "말이 없었지. 대신 손이 빨랐어. 그물 깁는 손, 내 귀 잡아당기는 손. 손가락으로 욕도 했어. 꽤 잘했어."
+      next: mother2
+    mother2:
+      text: "종소리 셀 때 서른일곱 번째에 늘 손을 멈췄어. 그다음은 안 세더라. 나는 그 손을 보고 숫자를 배웠어."
+      next: greet_after_mother
+    after_ledger_pilgrims:
+      text: "순례단 사람이 왔다 갔어. 장부 받았다고. 어머니 이름을 노래로 불러 주더라. 음이 이상했어. 그래도 이름은 맞았어."
+      next: greet_after_mother
+    after_ledger_burned:
+      text: "장부 태운 날부터 종이 서른여덟 번 울려. 하루도 안 틀려. 이제 그 숫자는 나만 알아. 나쁘지 않아."
+      next: greet_after_mother
+    after_ledger_sold:
+      text: "툰 영감이 처방을 팔았대. 이름 장은 보리가 가졌고. 가끔 보리가 그 장을 들고 와서 읽어 줘. 스무째 줄은 천천히."
+      next: greet_after_mother
     bells:
       text: "밤이면 올라와. 둥, 하고. 가라앉은 예배당 종이라는 놈도 있고, 늪 밑에 큰 종 조각이 박혔다는 놈도 있어."
       next: bells2
@@ -490,11 +580,35 @@ bori:
   npc: bori
   start:
     - {if: {not_met: bori}, node: first}
+    - {if: {flag: {key: quest.ch5.ledger, value: 1}}, node: after_ledger_pilgrims}
+    - {if: {flag: {key: quest.ch5.ledger, value: 2}}, node: after_ledger_burned}
+    - {if: {flag: {key: quest.ch5.ledger, value: 3}}, node: after_ledger_sold}
+    - {if: {flag: {key: quest.ch5.salve, value: 1}}, node: after_salve_brewed}
+    - {if: {flag: {key: quest.ch5.salve, value: 2}}, node: after_salve_hunted}
     - {if: {flag: {key: quest.side.witch_book, value: 1}}, node: after_book_mine}
     - {if: {flag: {key: quest.side.witch_book, value: 2}}, node: after_book_pio}
     - {if: {flag: {key: quest.side.witch_book, value: 3}}, node: after_book_burned}
     - greet
   nodes:
+    after_salve_brewed:
+      text: "니가 달여 온 회복약, 연고 밑으로 쓰고 남은 거 내가 마셔 봤어. 쓰더라. 잘 달인 거여. 잘 달인 약은 원래 써."
+      next: greet
+    after_salve_hunted:
+      text: "분비샘 남은 거 말리는 중이여. 사흘째. 냄새 때문에 두꺼비도 이쪽으론 안 와. 이것도 약효라면 약효제."
+      next: greet
+    after_ledger_pilgrims:
+      text: "오나라는 순례자가 답장을 보냈어. 처방대로 달여 봤대. 들판에 기침하던 애 둘이 나았대. 서른일곱 이름은 저녁마다 부른다고."
+      next: after_ledger_pilgrims2
+    after_ledger_pilgrims2:
+      mood: smile
+      text: "편지 끝에 내 이름도 적어 놨더라. 약초꾼 보리. 워메, 나 순례단에 이름 올라간 거여? 쫓겨난 사람이?"
+      next: greet
+    after_ledger_burned:
+      text: "장부 태운 재를 손에 쥐어 봤어. 미끈거리더라. 귀막이풀 재랑 똑같어. 할멈은 끝까지 순례단 방식이었던 거여."
+      next: greet
+    after_ledger_sold:
+      text: "이름 장은 내 약상자 맨 밑에 있어. 가끔 꺼내서 읽어. 소리 내서. 목소리 잃은 사람 이름은 남이 소리 내서 불러 줘야 하는 거 같어."
+      next: greet
     after_book_mine:
       text: "마녀 장부대로 재고사리를 구워 봤어. 독은 빠지는디 맛도 빠지네. 약은 원래 맛없는 거여. 그렇게 생각하기로 했어."
       next: greet

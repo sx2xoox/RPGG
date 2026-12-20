@@ -258,6 +258,9 @@ public final class QuestModule implements RpgModule {
 
             @Override
             public boolean recipe(String id) {
+                // the raw registry: content validators run in module order, before profession builds its view
+                var reg = plugin.content().registry("recipes");
+                if (reg.isPresent()) return reg.get().find(id).isPresent();
                 return professions == null || professions.recipe(id).isPresent();
             }
 

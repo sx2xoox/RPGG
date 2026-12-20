@@ -1,0 +1,106 @@
+# RESONA - 메인 퀘스트 4·5장 의뢰인 NPC 대화 (quest 모듈 소유). 퀘스트 선택지는 extensions 노드에 붙는다.
+
+# ---------------------------------------------------------------- 종지기 야영지 보급관 엘사 (퉁명한 반말)
+elsa_supply:
+  npc: elsa_supply
+  start:
+    - {if: {not_met: elsa_supply}, node: first}
+    - {if: {flag: {key: quest.ch5.ledger, value: 2}}, node: after_ledger_burned}
+    - {if: {flag: {key: quest.ch5.done, value: 1}}, node: after_mire}
+    - {if: {flag: {key: quest.ch4.orvin_named, value: 1}}, node: after_named}
+    - {if: {flag: {key: quest.ch4.orvin_named, value: 2}}, node: after_struck}
+    - greet
+  nodes:
+    first:
+      text: "거기. 문 닫고 들어와. 열어 두면 화로가 일 두 배로 해. …공명자야? 그럼 밥값은 해 줄 수 있겠네."
+      next: greet
+    greet:
+      text: "보급관 엘사. 단장님 안 계실 땐 내가 야영지야. 용건 있으면 짧게. 순찰 셋이 밥 기다려."
+      extensions: true
+      choices:
+        - text: "보급은 어때?"
+          goto: supply
+        - text: "이수는 어떤 애야?"
+          goto: isu
+        - text: "<c:muted>방해 안 할게.</c:muted>"
+    supply:
+      text: "말린 고기 열하루 치, 밀가루 아흐레 치, 약은 늘 모자라. 늑대가 썰매를 한 번 털면 이틀이 날아가."
+      next: supply2
+    supply2:
+      mood: angry
+      text: "단장님은 보급은 숫자 놀음이라고 해. 맞아. 근데 그 숫자가 굶으면 사람이 굶어. 적어 둬. 아니, 적지 마. 단장님이 볼라."
+      next: greet
+    isu:
+      text: "걔? 보고서를 숫자로만 써. '늑대 열, 이상입니다.' 처음엔 놀리는 줄 알았어. 아니더라고."
+      next: isu2
+    isu2:
+      mood: smile
+      text: "신병 때 걔가 눈밭에서 자기 이름을 외쳤대. 사흘 뒤에 메아리가 돌아왔다나. 그 뒤로 말이 짧아졌어. 나 같아도 그래."
+      next: greet
+    after_named:
+      text: "명부 맨 앞에 작은 글씨 하나 생겼어. 단장님이 보고 한참 서 있다 가더라. 아무 말 안 했어. 그게 더 무서워."
+      next: after_named2
+    after_named2:
+      text: "영감은 요새 아침마다 노래해. 맨 앞 소절부터. 목소리가 갈라져서 듣기 좋진 않아. 그래도 아무도 그만하라고는 안 해."
+      next: greet
+    after_struck:
+      text: "명부는 그대로야. 잉크 아꼈다. 영감은 밤마다 화로 앞에서 숨을 한 번 길게 쉬고 노래를 시작해. 빈 소절 자리야."
+      next: greet
+    after_ledger_burned:
+      text: "늪에서 장부 태웠다는 얘기 들었어. 기사단 방식이지. 잘했어. …근데 그 처방, 내 순찰대도 기침하는데. 아니야. 잘했어."
+      next: after_mire
+    after_mire:
+      text: "둘째 썰매는 늪에 두고 왔대. 상자 셋은 돌아왔고. 소금은 쓰고, 명찰은 지휘소 벽에 걸었어. 셋. 내가 직접 박았어."
+      extensions: true
+      choices:
+        - text: "보급은 어때?"
+          goto: supply
+        - text: "이수는 어떤 애야?"
+          goto: isu
+        - text: "<c:muted>방해 안 할게.</c:muted>"
+
+# ---------------------------------------------------------------- 잉걸 나루 약재상 툰 (옛 상인 하오체)
+tun_herbs:
+  npc: tun_herbs
+  start:
+    - {if: {not_met: tun_herbs}, node: first}
+    - {if: {flag: {key: quest.ch5.ledger, value: 1}}, node: after_ledger_pilgrims}
+    - {if: {flag: {key: quest.ch5.ledger, value: 2}}, node: after_ledger_burned}
+    - {if: {flag: {key: quest.ch5.ledger, value: 3}}, node: after_ledger_sold}
+    - greet
+  nodes:
+    first:
+      text: "어서 오시오. 귀막이풀 한 다발 40, 늪 난초 한 뿌리 25. 물어보는 값은 따로 받소. 농담이오. 반은."
+      next: greet
+    greet:
+      text: "약재상 툰이오. 늪에서 나는 건 다 독이고, 독은 다 약이오. 값이 다를 뿐이지."
+      extensions: true
+      choices:
+        - text: "장사 오래 했어요?"
+          goto: trade
+        - text: "헤사를 알아요?"
+          goto: hessa
+        - text: "<c:muted>구경만 할게요.</c:muted>"
+    trade:
+      text: "육십 년이오. 열 살에 아비 배를 탔소. 그땐 늪이 아니라 마을이었는데, 마을이 늪이 되는 걸 이 나루에서 봤소."
+      next: trade2
+    trade2:
+      text: "기사단은 소금을 주고 약초를 받아 가오. 상회는 금을 주고 약초를 받아 가고. 나는 소금이 더 좋소. 금은 안 짜서."
+      next: greet
+    hessa:
+      mood: worry
+      text: "뭐라 했소? 이쪽 귀가 먹어서. 재 때문이오."
+      next: hessa2
+    hessa2:
+      text: "…다시 묻지 마시오. 그 이름은 나루에서 값이 안 매겨지오. 사는 사람도 파는 사람도 없소."
+      next: greet
+    after_ledger_pilgrims:
+      text: "보리가 장부를 순례단에 보냈다지. 아까운 처방이오. 값으로 치면 기사단 소금 이 년 치요. 뭐, 순례단은 값을 안 치니까."
+      next: greet
+    after_ledger_burned:
+      text: "장부 태운 재가 사흘을 물에 떠 있었소. 가라앉지를 않더이다. 나는 그 재를 한 줌 떠 두었소. 팔 건 아니오. 그냥."
+      next: greet
+    after_ledger_sold:
+      mood: smile
+      text: "처방은 상회가 사 갔소. 좋은 값이었소. 모르한테 술도 한 병 샀지. 모르는 안 마시더군. 내가 마셨소."
+      next: greet

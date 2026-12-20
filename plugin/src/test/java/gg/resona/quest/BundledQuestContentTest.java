@@ -194,6 +194,8 @@ class BundledQuestContentTest {
         assertTrue(perChapter.getOrDefault(1, 0) >= 8 && perChapter.getOrDefault(1, 0) <= 10, "chapter 1: " + perChapter);
         assertEquals(8, perChapter.getOrDefault(2, 0), "chapter 2: " + perChapter);
         assertEquals(6, perChapter.getOrDefault(3, 0), "chapter 3: " + perChapter);
+        assertEquals(7, perChapter.getOrDefault(4, 0), "chapter 4: " + perChapter);
+        assertEquals(7, perChapter.getOrDefault(5, 0), "chapter 5: " + perChapter);
         assertTrue(quests.values().stream().anyMatch(d -> d.type() == QuestType.TUTORIAL), "a tutorial quest");
     }
 

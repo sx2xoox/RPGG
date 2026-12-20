@@ -28,6 +28,8 @@ quest:
     mill_regular: "<c:accent>방앗간 단골</c:accent>"
     cog_counter: "<c:accent>톱니 세는 사람</c:accent>"
     mirror_breaker: "<c:accent>거울 깬 사람</c:accent>"
+    name_on_ice: "<c:accent>얼음 위의 이름</c:accent>"
+    thirty_eighth_bell: "<c:accent>서른여덟 번째 종</c:accent>"
 
   # ------------------------------------------------------------------ objectives
   objective:

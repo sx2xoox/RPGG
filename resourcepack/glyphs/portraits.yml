@@ -32,6 +32,11 @@ glyphs:
   screen.portrait.edel.worry: {gen: portrait/edel/worry}
   screen.portrait.edel.angry: {gen: portrait/edel/angry}
   screen.portrait.edel.surprise: {gen: portrait/edel/surprise}
+  screen.portrait.elsa_supply: {gen: portrait/elsa_supply}
+  screen.portrait.elsa_supply.smile: {gen: portrait/elsa_supply/smile}
+  screen.portrait.elsa_supply.worry: {gen: portrait/elsa_supply/worry}
+  screen.portrait.elsa_supply.angry: {gen: portrait/elsa_supply/angry}
+  screen.portrait.elsa_supply.surprise: {gen: portrait/elsa_supply/surprise}
   screen.portrait.emi: {gen: portrait/emi}
   screen.portrait.esa: {gen: portrait/esa}
   screen.portrait.felix: {gen: portrait/felix}
@@ -124,6 +129,11 @@ glyphs:
   screen.portrait.tali.angry: {gen: portrait/tali/angry}
   screen.portrait.tali.surprise: {gen: portrait/tali/surprise}
   screen.portrait.tobi: {gen: portrait/tobi}
+  screen.portrait.tun_herbs: {gen: portrait/tun_herbs}
+  screen.portrait.tun_herbs.smile: {gen: portrait/tun_herbs/smile}
+  screen.portrait.tun_herbs.worry: {gen: portrait/tun_herbs/worry}
+  screen.portrait.tun_herbs.angry: {gen: portrait/tun_herbs/angry}
+  screen.portrait.tun_herbs.surprise: {gen: portrait/tun_herbs/surprise}
   screen.portrait.zaha: {gen: portrait/zaha}
   screen.portrait.zaha.smile: {gen: portrait/zaha/smile}
   screen.portrait.zaha.worry: {gen: portrait/zaha/worry}
