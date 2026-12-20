@@ -15,10 +15,11 @@ velkar:
   codex: cultist
   body:
     hide_base: true
-    shadow: 0.5
-    plate_lift: 0.9
+    shadow: 0.8
+    plate_lift: 1.0
     parts:
-      - {model: mob_body/archbishop_serban_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/archbishop_serban_rig_a, mob_body/archbishop_serban_rig_b], attack: mob_body/archbishop_serban_rig_atk}
+      - {model: mob_body/velkar_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/velkar_rm_a, mob_body/velkar_rm, mob_body/velkar_rm_b, mob_body/velkar_rm], attack: mob_body/velkar_rm_atk}
+      - {model: mob_body/velkar_orbit_rm, at: [0, 1.5, 0], scale: 1.0, spin: 30}
   color: legendary
   resist: {void: 0.4}
   weakness: holy

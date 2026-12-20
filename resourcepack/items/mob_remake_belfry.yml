@@ -1,0 +1,263 @@
+# Belfry + world boss monster remake (tools/pack/art/mob_remake_belfry.py, docs/modules/mob_remake.md): one
+# standalone rig model per monster, head / limbs / props baked into every frame.
+items:
+  mob_body/hush_zealot_rm:            # cult zealot: cowl and sewn bone mask grown into the shoulder cape, black robe, violet sash, hand at the throat, bearded axe
+    type: model
+    model: mob_body/hush_zealot_rm
+    textures: {"0": {png: item/mob_body/hush_zealot_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_zealot_rm_a:            # cult zealot: cowl and sewn bone mask grown into the shoulder cape, black robe, violet sash, hand at the throat, bearded axe
+    type: model
+    model: mob_body/hush_zealot_rm_a
+    textures: {"0": {png: item/mob_body/hush_zealot_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_zealot_rm_b:            # cult zealot: cowl and sewn bone mask grown into the shoulder cape, black robe, violet sash, hand at the throat, bearded axe
+    type: model
+    model: mob_body/hush_zealot_rm_b
+    textures: {"0": {png: item/mob_body/hush_zealot_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_zealot_rm_atk:            # cult zealot: cowl and sewn bone mask grown into the shoulder cape, black robe, violet sash, hand at the throat, bearded axe
+    type: model
+    model: mob_body/hush_zealot_rm_atk
+    textures: {"0": {png: item/mob_body/hush_zealot_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/zealot_flagellant_rm:            # flagellant: bare scarred torso, sewn mask cowl with a gold thorn circlet, three-tailed spiked scourge
+    type: model
+    model: mob_body/zealot_flagellant_rm
+    textures: {"0": {png: item/mob_body/zealot_flagellant_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/zealot_flagellant_rm_a:            # flagellant: bare scarred torso, sewn mask cowl with a gold thorn circlet, three-tailed spiked scourge
+    type: model
+    model: mob_body/zealot_flagellant_rm_a
+    textures: {"0": {png: item/mob_body/zealot_flagellant_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/zealot_flagellant_rm_b:            # flagellant: bare scarred torso, sewn mask cowl with a gold thorn circlet, three-tailed spiked scourge
+    type: model
+    model: mob_body/zealot_flagellant_rm_b
+    textures: {"0": {png: item/mob_body/zealot_flagellant_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/zealot_flagellant_rm_atk:            # flagellant: bare scarred torso, sewn mask cowl with a gold thorn circlet, three-tailed spiked scourge
+    type: model
+    model: mob_body/zealot_flagellant_rm_atk
+    textures: {"0": {png: item/mob_body/zealot_flagellant_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_cantor_rm:            # cult cantor: bell-shaped cowl, bronze resonator plate for a mouth, violet stole, gold bell buttons, hand bell
+    type: model
+    model: mob_body/hush_cantor_rm
+    textures: {"0": {png: item/mob_body/hush_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_cantor_rm_a:            # cult cantor: bell-shaped cowl, bronze resonator plate for a mouth, violet stole, gold bell buttons, hand bell
+    type: model
+    model: mob_body/hush_cantor_rm_a
+    textures: {"0": {png: item/mob_body/hush_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_cantor_rm_b:            # cult cantor: bell-shaped cowl, bronze resonator plate for a mouth, violet stole, gold bell buttons, hand bell
+    type: model
+    model: mob_body/hush_cantor_rm_b
+    textures: {"0": {png: item/mob_body/hush_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_cantor_rm_atk:            # cult cantor: bell-shaped cowl, bronze resonator plate for a mouth, violet stole, gold bell buttons, hand bell
+    type: model
+    model: mob_body/hush_cantor_rm_atk
+    textures: {"0": {png: item/mob_body/hush_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/grand_cantor_rm:            # grand cantor: pipe-organ frame on the back, gold-rimmed bell cowl, violet mantle, bell baton
+    type: model
+    model: mob_body/grand_cantor_rm
+    textures: {"0": {png: item/mob_body/grand_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/grand_cantor_rm_a:            # grand cantor: pipe-organ frame on the back, gold-rimmed bell cowl, violet mantle, bell baton
+    type: model
+    model: mob_body/grand_cantor_rm_a
+    textures: {"0": {png: item/mob_body/grand_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/grand_cantor_rm_b:            # grand cantor: pipe-organ frame on the back, gold-rimmed bell cowl, violet mantle, bell baton
+    type: model
+    model: mob_body/grand_cantor_rm_b
+    textures: {"0": {png: item/mob_body/grand_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/grand_cantor_rm_atk:            # grand cantor: pipe-organ frame on the back, gold-rimmed bell cowl, violet mantle, bell baton
+    type: model
+    model: mob_body/grand_cantor_rm_atk
+    textures: {"0": {png: item/mob_body/grand_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_crossbowman_rm:            # belfry crossbowman: bell kettle helm with gold band, gagged face, padded black tunic, paper-slip bolt quiver, heavy bronze-prod crossbow
+    type: model
+    model: mob_body/hush_crossbowman_rm
+    textures: {"0": {png: item/mob_body/hush_crossbowman_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_crossbowman_rm_a:            # belfry crossbowman: bell kettle helm with gold band, gagged face, padded black tunic, paper-slip bolt quiver, heavy bronze-prod crossbow
+    type: model
+    model: mob_body/hush_crossbowman_rm_a
+    textures: {"0": {png: item/mob_body/hush_crossbowman_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_crossbowman_rm_b:            # belfry crossbowman: bell kettle helm with gold band, gagged face, padded black tunic, paper-slip bolt quiver, heavy bronze-prod crossbow
+    type: model
+    model: mob_body/hush_crossbowman_rm_b
+    textures: {"0": {png: item/mob_body/hush_crossbowman_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_crossbowman_rm_atk:            # belfry crossbowman: bell kettle helm with gold band, gagged face, padded black tunic, paper-slip bolt quiver, heavy bronze-prod crossbow
+    type: model
+    model: mob_body/hush_crossbowman_rm_atk
+    textures: {"0": {png: item/mob_body/hush_crossbowman_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_vanguard_rm:            # renegade knight: inverted-bell great helm with a glowing cross visor, gold oath engraving, bell-lip pauldrons, violet cape, cracked oath shield, long sword
+    type: model
+    model: mob_body/hush_vanguard_rm
+    textures: {"0": {png: item/mob_body/hush_vanguard_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_vanguard_rm_a:            # renegade knight: inverted-bell great helm with a glowing cross visor, gold oath engraving, bell-lip pauldrons, violet cape, cracked oath shield, long sword
+    type: model
+    model: mob_body/hush_vanguard_rm_a
+    textures: {"0": {png: item/mob_body/hush_vanguard_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_vanguard_rm_b:            # renegade knight: inverted-bell great helm with a glowing cross visor, gold oath engraving, bell-lip pauldrons, violet cape, cracked oath shield, long sword
+    type: model
+    model: mob_body/hush_vanguard_rm_b
+    textures: {"0": {png: item/mob_body/hush_vanguard_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_vanguard_rm_atk:            # renegade knight: inverted-bell great helm with a glowing cross visor, gold oath engraving, bell-lip pauldrons, violet cape, cracked oath shield, long sword
+    type: model
+    model: mob_body/hush_vanguard_rm_atk
+    textures: {"0": {png: item/mob_body/hush_vanguard_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_bell_thief_rm:            # bell thief Mushi: ragged grey cloak with violet hem, violet rag mask, stolen bronze bell on the back, three clappers on the belt
+    type: model
+    model: mob_body/rare_bell_thief_rm
+    textures: {"0": {png: item/mob_body/rare_bell_thief_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_bell_thief_rm_a:            # bell thief Mushi: ragged grey cloak with violet hem, violet rag mask, stolen bronze bell on the back, three clappers on the belt
+    type: model
+    model: mob_body/rare_bell_thief_rm_a
+    textures: {"0": {png: item/mob_body/rare_bell_thief_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_bell_thief_rm_b:            # bell thief Mushi: ragged grey cloak with violet hem, violet rag mask, stolen bronze bell on the back, three clappers on the belt
+    type: model
+    model: mob_body/rare_bell_thief_rm_b
+    textures: {"0": {png: item/mob_body/rare_bell_thief_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_bell_thief_rm_atk:            # bell thief Mushi: ragged grey cloak with violet hem, violet rag mask, stolen bronze bell on the back, three clappers on the belt
+    type: model
+    model: mob_body/rare_bell_thief_rm_atk
+    textures: {"0": {png: item/mob_body/rare_bell_thief_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/archbishop_serban_rm:            # archbishop serban: violet chasuble, mitre with bell finial, broken rose window, bell crozier, finger to the lips
+    type: model
+    model: mob_body/archbishop_serban_rm
+    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/archbishop_serban_rm_a:            # archbishop serban: violet chasuble, mitre with bell finial, broken rose window, bell crozier, finger to the lips
+    type: model
+    model: mob_body/archbishop_serban_rm_a
+    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/archbishop_serban_rm_b:            # archbishop serban: violet chasuble, mitre with bell finial, broken rose window, bell crozier, finger to the lips
+    type: model
+    model: mob_body/archbishop_serban_rm_b
+    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/archbishop_serban_rm_atk:            # archbishop serban: violet chasuble, mitre with bell finial, broken rose window, bell crozier, finger to the lips
+    type: model
+    model: mob_body/archbishop_serban_rm_atk
+    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_rm:            # belfry gargoyle: polished blackstone grotesque, gold veins, horned brow, fanged jaw, thick stone-boned bat wings
+    type: model
+    model: mob_body/belfry_gargoyle_rm
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_rm_up:            # belfry gargoyle: polished blackstone grotesque, gold veins, horned brow, fanged jaw, thick stone-boned bat wings
+    type: model
+    model: mob_body/belfry_gargoyle_rm_up
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_rm_down:            # belfry gargoyle: polished blackstone grotesque, gold veins, horned brow, fanged jaw, thick stone-boned bat wings
+    type: model
+    model: mob_body/belfry_gargoyle_rm_down
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_rm_atk:            # belfry gargoyle: polished blackstone grotesque, gold veins, horned brow, fanged jaw, thick stone-boned bat wings
+    type: model
+    model: mob_body/belfry_gargoyle_rm_atk
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_moss_rm:            # moss gargoyle: moss-patched stone, moss ruff and beard, gold chain collar with a bell
+    type: model
+    model: mob_body/belfry_gargoyle_moss_rm
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_moss_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_moss_rm_up:            # moss gargoyle: moss-patched stone, moss ruff and beard, gold chain collar with a bell
+    type: model
+    model: mob_body/belfry_gargoyle_moss_rm_up
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_moss_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_moss_rm_down:            # moss gargoyle: moss-patched stone, moss ruff and beard, gold chain collar with a bell
+    type: model
+    model: mob_body/belfry_gargoyle_moss_rm_down
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_moss_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/belfry_gargoyle_moss_rm_atk:            # moss gargoyle: moss-patched stone, moss ruff and beard, gold chain collar with a bell
+    type: model
+    model: mob_body/belfry_gargoyle_moss_rm_atk
+    textures: {"0": {png: item/mob_body/belfry_gargoyle_moss_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_echo_rm:            # wandering last words: translucent ghost doll, hollow O mouth, bronze clapper heart, blank paper strips
+    type: model
+    model: mob_body/hush_echo_rm
+    textures: {"0": {png: item/mob_body/hush_echo_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_echo_rm_b:            # wandering last words: translucent ghost doll, hollow O mouth, bronze clapper heart, blank paper strips
+    type: model
+    model: mob_body/hush_echo_rm_b
+    textures: {"0": {png: item/mob_body/hush_echo_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_echo_rm_atk:            # wandering last words: translucent ghost doll, hollow O mouth, bronze clapper heart, blank paper strips
+    type: model
+    model: mob_body/hush_echo_rm_atk
+    textures: {"0": {png: item/mob_body/hush_echo_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_rm:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
+    type: model
+    model: mob_body/herald_of_silence_rm
+    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_rm_a:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
+    type: model
+    model: mob_body/herald_of_silence_rm_a
+    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_rm_b:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
+    type: model
+    model: mob_body/herald_of_silence_rm_b
+    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_rm_atk:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
+    type: model
+    model: mob_body/herald_of_silence_rm_atk
+    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_shards_rm:            # herald shards: bronze bell fragments orbiting the walking tower
+    type: model
+    model: mob_body/herald_of_silence_shards_rm
+    textures: {"0": {png: item/mob_body/herald_of_silence_shards_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_executioner_rm:            # executioner: tall drooping cone hood with a gold bell, leather vest, bandaged bare arms, broad square-ended sword
+    type: model
+    model: mob_body/hush_executioner_rm
+    textures: {"0": {png: item/mob_body/hush_executioner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_executioner_rm_a:            # executioner: tall drooping cone hood with a gold bell, leather vest, bandaged bare arms, broad square-ended sword
+    type: model
+    model: mob_body/hush_executioner_rm_a
+    textures: {"0": {png: item/mob_body/hush_executioner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_executioner_rm_b:            # executioner: tall drooping cone hood with a gold bell, leather vest, bandaged bare arms, broad square-ended sword
+    type: model
+    model: mob_body/hush_executioner_rm_b
+    textures: {"0": {png: item/mob_body/hush_executioner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hush_executioner_rm_atk:            # executioner: tall drooping cone hood with a gold bell, leather vest, bandaged bare arms, broad square-ended sword
+    type: model
+    model: mob_body/hush_executioner_rm_atk
+    textures: {"0": {png: item/mob_body/hush_executioner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

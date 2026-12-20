@@ -273,10 +273,9 @@ rare_bell_thief:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.15
+    plate_lift: 0.4
     parts:
-      - {model: mob_body/rare_bell_thief_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rare_bell_thief_rig_a, mob_body/rare_bell_thief_rig_b], attack: mob_body/rare_bell_thief_rig_atk}
-      - {model: mob_body/bell_thief_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/rare_bell_thief_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rare_bell_thief_rm_a, mob_body/rare_bell_thief_rm_b], attack: mob_body/rare_bell_thief_rm_atk}
   silent: true
   knockback_resist: 0.6
   codex: cultist
