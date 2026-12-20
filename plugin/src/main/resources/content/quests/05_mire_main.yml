@@ -1,5 +1,6 @@
 # RESONA - 메인 퀘스트 5장: 잿빛 늪 (Lv.55–70). 오르빈 왕관의 '잉걸 나루' → 늪지기 대모 헤사.
 # 의뢰인: 엘사(설원) → 툰(잉걸 나루 약재상, quest_npcs_ch4_5.yml) · 모르(뱃사공) · 보리(약초꾼).
+# 순서(12): 01 → 02 → 02b(나루 매듭) → 03 → 03b(얀) → 04 → 04b(명찰, 엘사) → 05 → 05b(통행료) → 05c(문설주) → 06 → 07.
 # 선택: quest.ch5.salve (1 = 직접 채집·연금, 2 = 두꺼비 사냥), quest.ch5.ledger (1 = 순례단에 보냄, 2 = 태움, 3 = 툰에게 팜).
 # 어느 쪽을 골라도 장부 마지막 장(심연 광산촌, '이름 받는 계단')은 툰이 떼어 기사단에 보낸다 → 6장 고리.
 # 마지막 퀘스트 ch5_07_thirty_eighth 가 quest.ch5.done 과 칭호 thirty_eighth_bell 을 준다.
@@ -41,7 +42,7 @@ ch5_01_ember_ferry:
           text: 잿빛 늪 도착
           marker: {waystone: mire_ember_ferry}
   rewards:
-    xp_share: 0.2
+    xp_share: 0.12
     gold: 300
     gold_per_level: 10
     items:
@@ -102,17 +103,65 @@ ch5_02_second_sled:
           chance: 0.35
           text: 보급 상자 되찾기
   rewards:
-    xp_share: 0.225
+    xp_share: 0.14
     gold: 320
     gold_per_level: 10
     reputation: {bellwardens: 25}
     items:
       - mana_potion_mire:3
 
-ch5_03_ear_salve:
+ch5_02b_ferry_knot:
   type: main
   chapter: 5
   order: 3
+  title: 나루 매듭
+  summary: 둘째 썰매의 밧줄은 끊긴 게 아니라 풀려 있었다. 툰은 그 매듭을 아는 손이 늪에 몇 없다고 했다.
+  description:
+    - 툰은 배를 묶었던 밧줄 끝을 잘라 두었다. 풀린 자리에 세 번 꺾은 매듭 자국이 남았다. 상자를 끌고 간 건 재 늪지기들이었다. 그들 허리에도 밧줄이 감겨 있다. 매듭은 뱃사람이 제일 잘 안다.
+  giver: tun_herbs
+  turn_in: mor
+  level: 58
+  zone: ashen_mire
+  requires:
+    quests: [ch5_02_second_sled]
+  offer:
+    lines:
+      - "밧줄 끝을 내가 잘라 두었소. 풀린 자리를 보시오. 꺾인 자국이 세 번이오. 늪에서 매듭을 세 번 꺾어 묶는 집은 많지 않소."
+      - "상자를 끌고 간 게 늪지기들이라 했지. 그놈들 허리에 밧줄이 감겨 있소. 한 토막 끊어 오시오. 대 보면 알 거요."
+      - "매듭은 모르한테 보이시오. 나는 약초 다발 묶는 매듭밖에 모르오. 그것도 요새는 손이 떨려서 반값이오."
+  progress:
+    lines:
+      - "늪지기는 말을 안 하오. 말을 걸어도 안 하오. 그러니 걸지 마시오. 기운만 빠지오."
+  complete:
+    lines:
+      - "늪지기 허리에서? 줘 봐."
+      - "세 번 꺾고 끝을 안으로 밀어 넣었네. 우리 집 매듭이야. 어머니가 그물 묶을 때 쓰던 거. 나한테 가르쳐 준 것도 어머니고."
+      - "어머니 말고도 이걸 아는 사람이 있었나 봐. 늪지기 중에. …그만 묻자. 오늘은 손님 없어. 일찍 닫을래."
+  stages:
+    - id: rope
+      journal: 재 늪지기를 쓰러뜨리고 허리에 감은 밧줄을 한 토막 끊어 잉걸 나루의 뱃사공 모르에게 가져간다.
+      objectives:
+        - type: kill
+          mob: ash_bogkeeper
+          count: 6
+          text: 재 늪지기 처치
+        - type: kill
+          mob: ash_bogkeeper
+          count: 1
+          chance: 0.4
+          text: 늪지기 밧줄 끊어 오기
+  rewards:
+    xp_share: 0.14
+    gold: 330
+    gold_per_level: 10
+    items:
+      - health_potion_mire:2
+      - mana_potion_mire:2
+
+ch5_03_ear_salve:
+  type: main
+  chapter: 5
+  order: 4
   title: 귀에 바르는 연고
   summary: 가라앉은 종루 둘레의 재는 귀를 먹게 한다. 약초꾼 보리가 그 재를 막는 연고를 안다.
   description:
@@ -122,7 +171,7 @@ ch5_03_ear_salve:
   level: 59
   zone: ashen_mire
   requires:
-    quests: [ch5_02_second_sled]
+    quests: [ch5_02b_ferry_knot]
   offer:
     lines:
       - "종루 쪽은 재가 짙소. 맨 귀로 들어가면 사흘은 아무것도 안 들리오. 사흘이면 다행이고."
@@ -186,16 +235,99 @@ ch5_03_ear_salve:
           consume: true
           text: 두꺼비 분비샘 모으기
   rewards:
-    xp_share: 0.25
+    xp_share: 0.155
     gold: 340
     gold_per_level: 11
     items:
       - health_potion_mire:3
 
+ch5_03b_salt_for_herbs:
+  type: main
+  chapter: 5
+  order: 5
+  title: 소금으로 치른 값
+  summary: 보리의 약초 바구니에서 귀막이풀이 없어지고, 그 자리에 기사단 소금이 들어 있다.
+  description:
+    - 보리는 밤마다 약초를 도둑맞는다. 없어진 만큼 바구니에 소금 봉지가 들어 있고, 봉지에는 종지기 기사단 인장이 찍혀 있다. 둘째 썰매에 실렸던 소금이다. 봉지 끈에 묻은 재는 잿빛 협곡 냄새가 난다.
+  giver: bori
+  level: 60
+  zone: ashen_mire
+  requires:
+    quests: [ch5_03_ear_salve]
+  offer:
+    lines:
+      - "워메, 또 털렸어. 귀막이풀 한 줌, 재고사리 두 줌. 근디 이것 좀 봐. 바구니에 소금을 넣고 갔어. 도둑이 값 치르고 가는 거 봤어?"
+      - "봉지에 종 그림 찍혀 있제? 기사단 소금이여. 니가 찾던 그 배에 실렸던 거 아녀?"
+      - "끈에 묻은 재가 협곡 재여. 냄새가 달러. 불탄 수도원 쪽이여. 가 볼 거면 연고 바르고 가. 거기 재도 종루만큼 짙어."
+  progress:
+    lines:
+      - "도둑이 사람이면 데려와. 귀막이풀 값은 받아야겄어. 소금 말고 돈으로."
+  complete:
+    lines:
+      - "수첩에다 쓰는구먼. '얀. 종지기. 둘째 썰매. 일지 쓴 사람.' 글씨 크다. 지가 못 읽을까 봐 크게 쓰는 거여."
+      - "'셋은 귀를 안 막고 종루로 걸어 들어갔다. 나는 막았다. 그래서 살았다. 그래서 못 따라갔다.' …워메."
+      - "훔친 게 다 귀막이풀이었어. 지 귀 막으려고. 소금은 값이라고. 기사단 사람들은 도둑질도 셈이 맞아야 하는갑다."
+      - "종루엔 니가 가 봐. 이 사람은 내가 데리고 있을게. 연고 마를 때까지."
+  stages:
+    - id: abbey
+      journal: 잿빛 협곡 바닥의 불탄 수도원으로 가서 약초 도둑을 찾는다.
+      objectives:
+        - type: reach
+          poi: burnt_abbey
+          text: 불탄 수도원 도착
+          marker: {poi: burnt_abbey}
+    - id: clear
+      journal: 수도원 터에 숨어 지내던 사람은 기사단 옷을 입었고, 말을 걸어도 대답이 없다. 그를 노리는 기름 점액과 검댕 까마귀를 쫓아낸다.
+      objectives:
+        - type: kill
+          mob: ember_ooze
+          count: 5
+          text: 기름 점액 처치
+        - type: kill
+          mob: ash_crow
+          count: 6
+          text: 검댕 까마귀 처치
+    # 갈림길: 3장에서 연고를 어떻게 마련했는지에 따라 보리가 귀를 고치는 방법이 다르다.
+    - id: ears_brewed
+      when: {flags: {quest.ch5.salve: 1}}
+      journal: 귀가 먹은 종지기를 가라앉은 종루 신전 근처의 보리에게 데려간다.
+      objectives:
+        - type: talk
+          npc: bori
+          text: 보리에게 종지기 데려가기
+          marker: {npc: bori}
+          scene:
+            lines:
+              - "이 사람이 도둑이여? 기사단 옷이네. 이름이 뭐여? …안 들리는구먼. 완전히 먹었어."
+              - "니가 달여 온 회복약 남은 거 있제? 그걸로 연고 밑을 한 번 더 깔게. 니 약이 썼응께 잘 들을 거여."
+              - "…돌아봤어. 내 손뼉 소리에. 워메, 반은 돌아오겄다."
+    - id: ears_hunted
+      when: {flags: {quest.ch5.salve: 2}}
+      journal: 귀가 먹은 종지기를 가라앉은 종루 신전 근처의 보리에게 데려간다.
+      objectives:
+        - type: talk
+          npc: bori
+          text: 보리에게 종지기 데려가기
+          marker: {npc: bori}
+          scene:
+            lines:
+              - "이 사람이 도둑이여? 기사단 옷이네. 이름이 뭐여? …안 들리는구먼. 완전히 먹었어."
+              - "말려 둔 분비샘 있어. 그걸로 개 볼게. 냄새는 참어. 니가 잡아 온 놈들 냄새여."
+              - "…돌아봤어. 내 손뼉 소리에. 근디 코부터 막네. 귀가 뚫리니께 냄새도 맡아지는갑다."
+  rewards:
+    xp_share: 0.155
+    gold: 350
+    gold_per_level: 11
+    reputation: {bellwardens: 15}
+    choice:
+      - {item: heavy_boots_mire, rarity: rare}
+      - {item: light_boots_mire, rarity: rare}
+      - {item: robe_boots_mire, rarity: rare}
+
 ch5_04_burnt_sound:
   type: main
   chapter: 5
-  order: 4
+  order: 6
   title: 소리를 태우는 연기
   summary: 가라앉은 종루에서 교단이 무언가를 태운다. 보리는 그 냄새가 자기가 아는 약초라고 했다.
   description:
@@ -204,7 +336,7 @@ ch5_04_burnt_sound:
   level: 62
   zone: ashen_mire
   requires:
-    quests: [ch5_03_ear_salve]
+    quests: [ch5_03b_salt_for_herbs]
   offer:
     lines:
       - "종루 들어가 볼 거면 하나만 봐 줘. 거기서 뭘 태우는지. 냄새는 재고사리랑 귀막이풀이여. 귀막이풀은 순례단 약초꾼들만 쓰던 풀인디."
@@ -215,7 +347,7 @@ ch5_04_burnt_sound:
       - "연고 바른 귀는 괜찮어? 안 들리면 손 흔들어. 손 흔들면 내가 알아들어."
   complete:
     lines:
-      - "명찰 셋. 기사단 거네. 배에 탄 사람들 거겄지. 사람은? …못 봤구나."
+      - "명찰 셋. 얀이 말한 그 셋이구먼. 사람은? …못 봤구나. 얀한테는 내가 말할게."
       - "이 재 손에 비벼 봐. 미끈거리지? 귀막이풀 태운 재여. 그것도 순례단 방식으로 말린 거. 늪에서 그 방식을 아는 사람은 나 말고 하나뿐이여."
       - "헤사. 늪지기 대모. 우리 할매가 그랬거든. 헤사는 원래 순례단 약초꾼이었다고. 술 마시고 한 말이라 안 믿었는디."
   stages:
@@ -240,7 +372,7 @@ ch5_04_burnt_sound:
           chance: 0.3
           text: 기사단 명찰 찾기
   rewards:
-    xp_share: 0.275
+    xp_share: 0.175
     gold: 360
     gold_per_level: 11
     reputation: {bellwardens: 20, wildbloom: 20}
@@ -249,10 +381,60 @@ ch5_04_burnt_sound:
       - {item: light_helmet_mire, rarity: rare}
       - {item: robe_helmet_mire, rarity: rare}
 
+ch5_04b_three_tags:
+  type: main
+  chapter: 5
+  order: 7
+  title: 명찰 셋
+  summary: 얀은 명찰 셋을 엘사에게 직접 돌려주고 싶어 하지만 아직 늪을 떠날 몸이 아니다.
+  description:
+    - 종루에서 찾은 기사단 명찰 셋은 둘째 썰매에 탔던 종지기들 것이다. 얀은 귀가 반쯤 돌아왔지만 아직 먼 길을 못 간다. 수첩 한 장을 찢어 엘사에게 전할 말을 적었다.
+  giver: bori
+  turn_in: elsa_supply
+  level: 63
+  zone: ashen_mire
+  requires:
+    quests: [ch5_04_burnt_sound]
+  offer:
+    lines:
+      - "얀이 명찰 보고 한참 앉아 있었어. 그러더니 수첩을 한 장 찢어 주더라. 엘사라는 사람한테 갖다 달래."
+      - "지가 간다고 일어나다가 주저앉았어. 다리에 힘이 없어. 연고도 아직 안 말랐고. 내가 못 가게 했어."
+      - "설원까지 먼 거 알어. 근디 이건 아무한테나 못 맡기는 거여. 니가 가. 니도 남이긴 한디, 덜 남이잖어."
+  progress:
+    lines:
+      - "쪽지는 펴 보지 마. 나도 안 펴 봤어. …한 번 펴 봤어. 짧어."
+  complete:
+    lines:
+      - "명찰은 지휘소 벽에 박을 거야. 내가 직접. 망치 어디 뒀더라."
+      - "빈 썰매 돌아오는 날이 제일 싫다고 했었지. 썰매는 안 왔어. 명찰이 왔지. 이게 나은 건지 모르겠다."
+      - "늪으로 돌아가. 거기 일 끝나면 다시 와. 그땐 밥 먹고 가. 앉아서."
+  stages:
+    - id: north
+      journal: 명찰 셋과 얀의 쪽지를 들고 침묵의 설원 종지기 야영지의 보급관 엘사를 찾아간다.
+      objectives:
+        - type: talk
+          npc: elsa_supply
+          text: 엘사에게 명찰 전하기
+          marker: {npc: elsa_supply}
+          scene:
+            lines:
+              - "늪에서 왔어? 둘째 썰매 얘기면… 앉아. 아니, 서 있어. 금방 끝나는 얘기면."
+              - "명찰. 셋. 이름 읽지 마. 내가 알아. 짐 실을 때 내가 하나하나 불렀어. 소금 여덟, 밀가루 열둘, 사람 넷."
+              - "쪽지는 얀 글씨네. '셋은 귀를 안 막았다. 나는 막았다. 미안하다.' …바보. 막으라고 내가 챙겨 준 솜이잖아."
+              - "얀한테 전해. 살아서 오면 밥 두 그릇이라고. 안 오면 내가 먹는다고."
+  rewards:
+    xp_share: 0.13
+    gold: 360
+    gold_per_level: 11
+    reputation: {bellwardens: 30}
+    items:
+      - health_potion_mire:2
+      - mana_potion_mire:3
+
 ch5_05_plague_year:
   type: main
   chapter: 5
-  order: 5
+  order: 8
   title: 역병이 돈 해
   summary: 헤사가 교단과 손을 잡은 건 늪에 역병이 돈 해였다. 모르의 어머니가 그해를 겪었다.
   description:
@@ -262,7 +444,7 @@ ch5_05_plague_year:
   level: 65
   zone: ashen_mire
   requires:
-    quests: [ch5_04_burnt_sound]
+    quests: [ch5_04b_three_tags]
   offer:
     lines:
       - "헤사 얘기는 모르한테 물어. 그 집 어매가 헤사 손으로 났어."
@@ -273,8 +455,8 @@ ch5_05_plague_year:
   complete:
     lines:
       - "터뜨렸어? 냄새 나네. 니 옷에서. 됐어, 됐어. 늪에 한 번 빠지면 빠져."
-      - "헤사 할멈 둥지는 나루 서쪽 유황 웅덩이야. 데려다줄게. 뱃삯은 살아 돌아오면 받을게. 반값 말고 전부."
-      - "이번엔 꼭 받을 거야. 그래야 니가 돌아오지."
+      - "헤사 할멈 둥지는 나루 서쪽 유황 웅덩이야. 데려다줄게. 오늘은 말고. 물이 낮아."
+      - "툰 영감이 너 찾더라. 할멈 얘기 나왔다니까 먹은 귀가 갑자기 뚫렸대."
   stages:
     - id: mor
       journal: 잉걸 나루의 뱃사공 모르에게 헤사와 역병이 돈 해 이야기를 묻는다.
@@ -300,7 +482,7 @@ ch5_05_plague_year:
           count: 10
           text: 역병 두꺼비 처치
   rewards:
-    xp_share: 0.3
+    xp_share: 0.2
     gold: 380
     gold_per_level: 12
     choice:
@@ -308,10 +490,124 @@ ch5_05_plague_year:
       - {item: light_chest_mire, rarity: rare}
       - {item: robe_chest_mire, rarity: rare}
 
+ch5_05b_toll:
+  type: main
+  chapter: 5
+  order: 9
+  title: 받을 사람 없는 통행료
+  summary: 툰은 육십 년째 잿빛 협곡 다리 통행료 탑에 동전을 놓는다. 이번 달 동전은 공명자에게 맡겼다.
+  description:
+    - 헤사 이름이 나루에 다시 돌자 툰이 먼저 말을 꺼냈다. 젊을 때 귀를 솜으로 막은 손님들에게 헤사의 귀막이풀을 팔았다고. 그 손님들은 협곡 다리를 건너 늪으로 들어왔다. 툰은 그 뒤로 달마다 다리 통행료 탑에 동전을 하나씩 놓는다.
+  giver: tun_herbs
+  level: 66
+  zone: ashen_mire
+  requires:
+    quests: [ch5_05_plague_year]
+  offer:
+    lines:
+      - "모르한테 들었소. 헤사 얘기를 묻고 다닌다고. 이번엔 귀가 잘 들리오. 이상하게."
+      - "육십 년 전이오. 귀를 솜으로 막은 손님들이 달마다 왔소. 헤사가 가져온 귀막이풀을 내가 그 사람들한테 팔았지. 값을 깎지도 않더이다. 그게 이상하다는 걸 그땐 몰랐소."
+      - "사구 상회에서 톱니를 사 갔다는 손님들 얘기는 나루까지 들렸소. 귀를 막은 손. 같은 사람들이오. 옷만 바뀌었지."
+      - "그 사람들은 협곡 다리로 들어왔소. 통행료 탑에 동전을 놓고. 나도 그 뒤로 달마다 하나씩 놓소. 이번 달 건 당신이 놓아 주시오. 내 다리로는 협곡을 못 오르오."
+  progress:
+    lines:
+      - "동전은 함 안에 넣으시오. 위에 올려 두면 까마귀가 물어 가오. 육십 년 치를 다 물어 갔을 거요."
+  complete:
+    lines:
+      - "셋이오? 내 동전이오. 가장자리를 이로 깨문 자국이 있지. 진짜 금인지 확인하던 버릇이오. 육십 년 전부터."
+      - "그 손님들이 그 풀을 어디다 썼는지, 보리가 종루에서 맡은 냄새로 알았소. 나는 값을 받았소. 깎지도 않은 값을."
+      - "헤사가 산파가 된 해에 귀막이풀이 끊겼소. 그 뒤로 나는 그 여자 이름을 안 불렀소. 나루에서 값이 안 매겨지는 이름이라고 했지만, 실은 내가 안 산 거요."
+      - "동전은 두고 가시오. 다음 달엔 내가 넣겠소. 다리 하나는 건널 수 있을 거요. 모르가 당신을 찾더이다."
+  stages:
+    - id: bridge
+      journal: 잿빛 협곡 다리의 통행료 탑에 툰의 동전을 넣는다.
+      objectives:
+        - type: reach
+          poi: ashgorge_bridge
+          text: 통행료 탑에 동전 넣기
+          marker: {poi: ashgorge_bridge}
+    - id: crows
+      journal: 통행료 함을 터는 검댕 까마귀를 쫓고, 까마귀가 물어 간 동전을 되찾아 잉걸 나루의 툰에게 간다.
+      objectives:
+        - type: kill
+          mob: ash_crow
+          count: 8
+          text: 검댕 까마귀 처치
+        - type: kill
+          mob: ash_crow
+          count: 3
+          chance: 0.35
+          text: 물어 간 동전 되찾기
+  rewards:
+    xp_share: 0.17
+    gold: 400
+    gold_per_level: 12
+    reputation: {wildbloom: 15}
+    items:
+      - health_potion_mire:3
+
+ch5_05c_doorpost:
+  type: main
+  chapter: 5
+  order: 10
+  title: 문설주에 그은 줄
+  summary: 모르의 어머니가 자란 북쪽 마을은 지금 잿더미 언덕 밑에 있다. 모르는 헤사에게 가기 전에 그 집을 보고 싶어 한다.
+  description:
+    - 역병이 처음 돈 북쪽 마을은 재에 묻혀 언덕이 됐다. 모르는 거기 한 번도 가 보지 않았다. 어머니가 그 얘기만은 손가락으로도 하지 않았기 때문이다. 툰 말로는 그 집 문설주에 아이 키를 잰 자국이 남아 있을 거라고 한다.
+  giver: mor
+  level: 67
+  zone: ashen_mire
+  requires:
+    quests: [ch5_05b_toll]
+  offer:
+    lines:
+      - "할멈한테 가기 전에 하나만. 어머니 살던 데. 북쪽 마을. 지금은 잿더미 언덕이래. 나는 한 번도 안 가 봤어."
+      - "어머니가 그 얘기는 손가락으로도 안 했거든. 물으면 손을 주머니에 넣었어."
+      - "툰 영감이 그러는데, 그 집 문설주에 키 잰 자국이 있을 거래. 석호 건너까지는 태워 줄게. 거기서부턴 너 혼자야. 배 놔두고는 못 가. …핑계야. 알아."
+  progress:
+    lines:
+      - "늪지기들 허리 밧줄 봤지. 그 매듭. 거기 있는 놈들은 건드리지 마. …아니야. 건드려. 안 건드리면 니가 죽어."
+  complete:
+    lines:
+      - "봤어? 키 잰 자국 말고 다른 게 있었다고. 손톱으로 그은 줄."
+      - "몇 줄이었는데. …서른일곱 개씩 한 줄. 그런 줄이 문설주 아래까지."
+      - "어머니가 종소리 세던 거야. 손가락이 모자라니까 거기다 그은 거야. 열 살 때부터. 그 집을 떠날 때까지."
+      - "됐어. 할멈한테 가자. 뱃삯은 살아 돌아오면 받을게. 반값 말고 전부. 이번엔 꼭 받을 거야. 그래야 니가 돌아오지."
+  stages:
+    - id: heron
+      journal: 모르의 배로 잉걸 석호를 건넌다. 종지기 왜가리 앞에서 모르는 노를 멈춘다.
+      objectives:
+        - type: reach
+          poi: bellringer_heron
+          text: 종지기 왜가리 지나기
+          marker: {poi: bellringer_heron}
+    - id: heap
+      journal: 북쪽 마을이 묻힌 잿더미 언덕에 오른다.
+      objectives:
+        - type: reach
+          poi: ash_heap
+          text: 잿더미 언덕 도착
+          marker: {poi: ash_heap}
+    - id: keepers
+      journal: 재 늪지기들을 물리치고 문설주가 남은 집터를 찾아 본 것을 모르에게 전한다.
+      objectives:
+        - type: kill
+          mob: ash_bogkeeper
+          count: 8
+          text: 재 늪지기 처치
+  rewards:
+    xp_share: 0.18
+    gold: 410
+    gold_per_level: 12
+    choice:
+      - {item: heavy_legs_mire, rarity: rare}
+      - {item: light_legs_mire, rarity: rare}
+      - {item: robe_legs_mire, rarity: rare}
+
 ch5_06_hessa:
   type: main
   chapter: 5
-  order: 6
+  order: 11
   title: 늪지기 대모 헤사
   summary: 헤사는 유황 웅덩이에서 늪지기들을 거느린다. 서른일곱 사람의 목소리를 값으로 치른 산파.
   description:
@@ -321,7 +617,7 @@ ch5_06_hessa:
   zone: ashen_mire
   requires:
     level: 67
-    quests: [ch5_05_plague_year]
+    quests: [ch5_05c_doorpost]
   offer:
     lines:
       - "배 타. 노는 두 개야. 니가 찾아 준 거 하나, 원래 있던 거 하나. 오늘은 둘 다 조용히 저을게."
@@ -346,7 +642,7 @@ ch5_06_hessa:
           text: 늪지기 대모 헤사 처치
           marker: {location: [-1300, 60]}
   rewards:
-    xp_share: 0.4
+    xp_share: 0.245
     gold: 420
     gold_per_level: 12
     choice:
@@ -357,7 +653,7 @@ ch5_06_hessa:
 ch5_07_thirty_eighth:
   type: main
   chapter: 5
-  order: 7
+  order: 12
   title: 서른여덟 번째 종
   summary: 헤사의 장부에는 약초 처방과 함께 서른일곱 사람 이름이 적혀 있다. 장부를 어떻게 할지 정해야 한다.
   description:
@@ -474,7 +770,7 @@ ch5_07_thirty_eighth:
               - "서른다섯, 서른여섯, 서른일곱. 서른… 여덟."
               - "하나 늘었네. 할멈 몫이야. 이름 적힌 장은 보리가 떼어 갔다며. 이름은 안 팔렸으니 됐어."
   rewards:
-    xp_share: 0.45
+    xp_share: 0.29
     gold: 450
     gold_per_level: 13
     flags: {quest.ch5.done: 1}

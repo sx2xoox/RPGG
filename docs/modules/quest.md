@@ -361,8 +361,8 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 | 녹슨 숲 서브 | `02_rustwood_side.yml` | 6 |
 | 3장 유리 사구 | `03_dunes_main.yml` | 메인 6 (`ch3_01_stamp` → `ch3_06_isera`) |
 | 사구 서브 | `03_dunes_side.yml` | 7 |
-| 4장 침묵의 설원 | `04_tundra_main.yml` | 메인 7 (`ch4_01_snow_in_glass` → `ch4_07_name_on_ice`) |
-| 5장 잿빛 늪 | `05_mire_main.yml` | 메인 7 (`ch5_01_ember_ferry` → `ch5_07_thirty_eighth`) |
+| 4장 침묵의 설원 | `04_tundra_main.yml` | 메인 10 (`ch4_01_snow_in_glass` → `ch4_07_name_on_ice`) |
+| 5장 잿빛 늪 | `05_mire_main.yml` | 메인 12 (`ch5_01_ember_ferry` → `ch5_07_thirty_eighth`) |
 | 설원 / 늪 / 심연 / 종탑 서브 | `04`~`07_*_side.yml` | 4 / 4 / 3 / 3 |
 | 의뢰 | `content/bounties/01`~`07` | 지역마다 일일 6 + 주간 5 = 77 |
 | 신규 NPC | `quest_npcs.yml`, `quest_npcs_ch4_5.yml` | `brita`, `selma`, `elsa_supply`(4장), `tun_herbs`(5장) |
