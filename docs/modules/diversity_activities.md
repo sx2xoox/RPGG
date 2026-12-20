@@ -111,7 +111,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 목표: **모든 경로가 사냥의 0.8–2.0배 시간 안에 만렙**, 어떤 경로도 사냥보다 빠르지 않다. 테스트가 이를 검사한다.
 이를 위해 profession 모듈 캐릭터 경험치 비율을 채집 0.35→1.0, 낚시 0.35→1.6, 제작 0.2→0.5 로 올렸다(`modules/profession.yml`, BALANCE.md).
 모든 보상이 몹 환산이라 곡선을 바꿔도 경로 사이 비율은 그대로다. 현재 값: 사냥 182 h, 낚시 308 h, 투기장 317 h(나머지는 테스트 출력).
-보통 플레이어(분당 4.5마리분 + 퀘스트 + 의뢰)는 1→100 ≈ 115 h, 1→10 ≈ 0.8 h 다. 지역별 표와 공명 레벨 시간표는 `docs/BALANCE.md` 성장 속도(`PacingTest`).
+보통 플레이어(이야기를 따라가며 퀘스트 + 분당 4.5마리분 + 의뢰)는 1→100 ≈ 34 h, 1→10 ≈ 3 h 다. 퀘스트가 레벨 제한까지 데려다주므로 이야기를 따라가는 길이 가장 빠르고, 사냥만 하는 길(≈ 111 h)은 퀘스트를 건너뛴 값이다. 지역별 표와 공명 레벨 시간표는 `docs/BALANCE.md` 성장 속도(`PacingTest`).
 
 ## 8. 밸런스 한도·악용 방지
 
@@ -188,7 +188,7 @@ ActivityService act = plugin.services().require(ActivityService.class);
 | 투기장 | `arena.ArenaWorld`(빈 월드와 경기장 4면), `arena.ArenaService`(큐·경기·평점·PvP 규칙) |
 | 메뉴·명령 | `menu.ActivityMenu`(탭 5개), `command.ActivityCommands` |
 | 콘텐츠 | `content/fish_records`(17), `tournaments`(8), `commissions`(일일 53·주간 10), `explore_milestones`(15), `races`(7), `titles/activities.yml`(22), `shops/artisan_seals.yml`, `zones/arena.yml` |
-| 퀘스트 분기 | 메인 4개 장(1장 선돌·브란, 2장 명찰·심장 태엽, 3장 길잡이·장부)과 사이드 7개(`fields_lost_sheep`, `fields_old_ram`, `rust_colossus_core`, `dune_guide_token`, `mire_witch_recipe`, `deep_three_names`, `belfry_crown_shard`). 갈림 단계 7개(`ch1_07`, `ch2_06`, `ch3_06`). 선택값마다 도감 한 편(`codex/lore_choices.yml`, 33편). 뒷대사 NPC 12명(브리타·고드·오나·포포·도르카·피핀·셀마·보리·그렌·세엘·탈리·이브라) |
+| 퀘스트 분기 | 메인 4개 장(1장 선돌·브란, 2장 명찰·심장 태엽, 3장 길잡이·장부)과 사이드 12개(`fields_lost_sheep`, `fields_old_ram`, `rust_colossus_core`, `dune_guide_token`, `tundra_same_crest`, `tundra_dan_whistle`, `mire_witch_recipe`, `mire_hessa_knife`, `deep_three_names`, `deep_spoken_name`, `belfry_crown_shard`, `belfry_blindfolds`). 갈림 단계 7개(`ch1_07`, `ch2_06`, `ch3_06`). 선택값마다 도감 한 편(`codex/lore_choices.yml`, 45편). 뒷대사 NPC 16명(브리타·고드·오나·포포·도르카·피핀·셀마·보리·그렌·세엘·탈리·이브라·이수·툰·에델·카야) |
 | 대화 연결 | 누리(`의뢰 게시판 관리인`): 장인 의뢰 → `commission_board`, 장인 인장 상점 `shop:artisan_seals`, 투기장 신청 → `arena_desk`. 메인 메뉴 아래 줄 50번 칸 `활동` |
 | 시험 | `ActivityLogicTest`, `CommissionMatchTest`, `BundledActivityContentTest`(검증기 0건·분량·만렙 시간), `ActivityLangTest`, `QuestBranchingTest`, `LumenActivitySitesTest`(허브 경주 코스·의뢰 게시판이 `HubPlanner` 의 빈 바닥 위인지) |
 

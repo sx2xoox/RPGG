@@ -453,11 +453,19 @@ isu:
     - {if: {not_met: isu}, node: first}
     - {if: {flag: {key: quest.ch4.orvin_named, value: 1}}, node: after_named}
     - {if: {flag: {key: quest.ch4.orvin_named, value: 2}}, node: after_struck}
+    - {if: {flag: {key: quest.side.dan_whistle, value: 1}}, node: after_whistle_kept}
+    - {if: {flag: {key: quest.side.dan_whistle, value: 2}}, node: after_whistle_nuri}
     - {if: {flag: {key: quest.side.same_crest, value: 1}}, node: after_crest_reported}
     - {if: {flag: {key: quest.side.same_crest, value: 2}}, node: after_crest_kept}
     - {if: {quest: {id: ch4_04_choir_roll, state: completed}}, node: greet_after_choir}
     - greet
   nodes:
+    after_whistle_kept:
+      text: "호루라기는 장비 주머니 왼쪽에 있습니다. 순찰 나갈 때 한 번 만져 봅니다. 확인 절차입니다. 규정에는 없습니다."
+      next: back
+    after_whistle_nuri:
+      text: "누리가 호루라기를 목에 걸었습니다. 불지는 않습니다. 어제 제 옆을 지나가다 한 번 멈췄습니다. 보고할 내용은 아닙니다. 그래도 말씀드립니다."
+      next: back
     after_crest_reported:
       text: "문장 건 보고서, 회신 왔습니다. '확인함.' 두 글자입니다. 대장의 세 이름 옆에 줄이 그어졌습니다. 제가 그었습니다."
       next: back
@@ -714,8 +722,20 @@ edel:
   start:
     - {if: {not_met: edel}, node: first}
     - {if: {quest: {id: ch6_07_amur, state: completed}}, node: after_amur}
+    - {if: {flag: {key: quest.side.spoken_name, value: 1}}, node: after_name_called}
+    - {if: {flag: {key: quest.side.spoken_name, value: 2}}, node: after_name_spoken}
+    - {if: {flag: {key: quest.side.spoken_name, value: 3}}, node: after_name_waited}
     - greet
   nodes:
+    after_name_called:
+      text: "우물이 아직도 가끔 돌려줘요. 당신이 부른 거요. 물 길으러 가면 들려요. 그 우물 물이 요즘 좀 달아요. 기분 탓이겠죠."
+      next: greet
+    after_name_spoken:
+      text: "오늘 아침에도 했어요. 우물한테. 어제보다 조금 크게. …쉬, 아니에요. 이번 건 버릇 아니에요. 부끄러워서예요."
+      next: greet
+    after_name_waited:
+      text: "우물가에 또 앉아 있었어요. 아무 말도 안 하고요. 쪽지 접은 데가 조금 더 닳았어요. 서두르지 않을래요."
+      next: greet
     after_amur:
       text: "한나라고 불러도 돼요. …아니, 에델이 좋아요. 아직은. 한나는 엄마가 부르던 이름이라, 엄마 목소리로만 듣고 싶어요."
       next: greet

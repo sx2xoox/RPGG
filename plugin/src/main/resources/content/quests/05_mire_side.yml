@@ -2,7 +2,7 @@
 
 mire_new_oar:
   type: side
-  order: 1
+  order: 2
   title: 늪이 가져간 노
   summary: 모르의 노 하나를 늪 속 무언가가 잡아당겨 가져갔다.
   description:
@@ -35,7 +35,7 @@ mire_new_oar:
           chance: 0.2
           text: 모르의 노 찾기
   rewards:
-    xp_share: 0.35
+    xp_share: 0.75
     gold: 300
     gold_per_level: 10
     items:
@@ -43,7 +43,7 @@ mire_new_oar:
 
 mire_toad_glands:
   type: side
-  order: 2
+  order: 3
   title: 사흘 말린 진물
   summary: 보리는 두꺼비 진물을 사흘 말리면 상처 붙이는 약이 된다고 믿는다.
   description:
@@ -72,7 +72,7 @@ mire_toad_glands:
           consume: true
           text: 역병 두꺼비 분비샘 모으기
   rewards:
-    xp_share: 0.35
+    xp_share: 0.75
     gold: 320
     gold_per_level: 10
     reputation: {wildbloom: 30}
@@ -81,7 +81,7 @@ mire_toad_glands:
 
 mire_thirty_seven:
   type: side
-  order: 3
+  order: 5
   title: 서른일곱 번
   summary: 밤마다 늪 바닥에서 종이 서른일곱 번 울린다. 모르는 누가 친다고 믿는다.
   description:
@@ -115,14 +115,14 @@ mire_thirty_seven:
           count: 6
           text: 재투성이 종지기 처치
   rewards:
-    xp_share: 0.45
+    xp_share: 0.75
     gold: 360
     gold_per_level: 11
     reputation: {bellwardens: 25}
 
 mire_witch_recipe:
   type: side
-  order: 4
+  order: 6
   title: 오두막 마녀의 약초 장부
   summary: 오두막 마녀들은 보리보다 독초를 잘 안다. 장부가 있다는 소문이다.
   description:
@@ -185,7 +185,7 @@ mire_witch_recipe:
           chance: 0.4
           text: 약초 장부 쪽 모으기
   rewards:
-    xp_share: 0.5
+    xp_share: 0.75
     gold: 400
     gold_per_level: 12
     reputation: {wildbloom: 30}
@@ -193,3 +193,163 @@ mire_witch_recipe:
       - {item: ring_mire, rarity: rare}
       - {item: amulet_mire, rarity: rare}
       - {item: relic_mire, rarity: rare}
+
+mire_leech_oil:
+  type: side
+  order: 1
+  title: 거머리 기름 값
+  summary: 툰은 말거머리 기름주머니를 기사단 소금과 바꾸기로 이미 약속해 버렸다.
+  description:
+    - 말거머리 배에는 누런 기름주머니가 있다. 등불에 넣으면 그을음이 덜 나서 설원 기사단이 소금을 주고 사 간다. 툰은 주머니 하나에 소금 한 되를 받기로 약속했다. 가게에 주머니는 하나도 없다.
+  giver: tun_herbs
+  level: 56
+  zone: ashen_mire
+  requires:
+    quests: [ch5_01_ember_ferry]
+  offer:
+    lines:
+      - "말거머리 기름주머니 하나에 소금 한 되. 기사단과 그렇게 정했소. 정한 건 정한 거요. 문제는 그 주머니가 내 가게에 없다는 거지."
+      - "거머리는 늪 얕은 데 다 있소. 배를 가르면 누런 주머니가 나오오. 셋만 가져오시오. 수고비는 따로 하겠소. 얼마냐고는 묻지 마시오. 아직 안 정했으니."
+  progress:
+    lines:
+      - "거머리가 다리에 붙으면 소금을 뿌리시오. 잡아떼면 이빨이 살에 남소. 소금은 공짜가 아니오. 그래도 이빨보단 싸지."
+  complete:
+    lines:
+      - "셋이오. 누런 게 좋소. 이 정도면 기사단 등불이 한 달은 덜 그을리겠소."
+      - "수고비 말이오? …뭐라 했소? 이쪽 귀가 먹어서. 농담이오. 여기 있소. 셈은 정확히 하오. 그래서 육십 년을 버텼소."
+  stages:
+    - id: leeches
+      journal: 늪 얕은 곳의 말거머리를 잡아 기름주머니 셋을 챙겨 툰에게 가져간다.
+      objectives:
+        - type: kill
+          mob: bog_leech
+          count: 8
+          text: 말거머리 처치
+        - type: kill
+          mob: bog_leech
+          count: 3
+          chance: 0.35
+          text: 기름주머니 챙기기
+  rewards:
+    xp_share: 0.75
+    gold: 300
+    gold_per_level: 10
+    reputation: {bellwardens: 15}
+    items:
+      - mana_potion_mire:3
+
+mire_abbey_garden:
+  type: side
+  order: 4
+  title: 수도원 뒤뜰
+  summary: 얀의 수첩 귀퉁이에 불탄 수도원 뒤뜰 그림이 있다. 보리는 그게 약초밭이라고 우긴다.
+  description:
+    - 이랑 넷, 팻말 셋. 얀은 그림에 아무 설명도 달지 않았다. 보리는 수도원 사람들이 뭘 키웠는지 봐야겠다고 했다. 늪을 떠도는 기름 점액들이 뒤뜰까지 밀려와 흙을 덮었다.
+  giver: bori
+  level: 61
+  zone: ashen_mire
+  requires:
+    quests: [ch5_03b_salt_for_herbs]
+  offer:
+    lines:
+      - "얀 수첩 봤제? 귀퉁이에 요상한 그림 있잖여. 이랑 너이, 팻말 서이. 그거 약초밭이여. 수도원 사람들이 뭘 키웠는지 내가 봐야 쓰겄어."
+      - "근디 기름 점액들이 뒤뜰을 다 덮어 부렀대. 그것들 좀 걷어 내 줘. 흙만 보이면 나머진 내가 혀. 쑥인지 귀막이풀인지 냄새로 알어."
+  progress:
+    lines:
+      - "기름 점액은 불 가까이 가면 터져. 그니께 불 쓰는 사람은 조심혀. 수도원이 왜 탔겄어."
+  complete:
+    lines:
+      - "워메, 흙 냄새 좀 봐. 재 밑에서 아직도 박하가 올라온당가. 백 년은 됐을 텐디. 질기기도 하지."
+      - "팻말 하나는 글씨가 남았드라고? '귀막이풀, 쓰지 말 것.' …수도원 사람들도 알았던 거여, 그 풀이 뭔 짓 하는지. 근디 쓰지 말 걸 왜 심었을까. 그건 모르겄네."
+  stages:
+    - id: garden
+      journal: 불탄 수도원에 가 보고, 뒤뜰까지 밀려온 기름 점액들을 걷어 낸다.
+      objectives:
+        - type: reach
+          poi: burnt_abbey
+          text: 불탄 수도원 도착
+          marker: {poi: burnt_abbey}
+        - type: kill
+          mob: ember_ooze
+          count: 8
+          text: 기름 점액 처치
+  rewards:
+    xp_share: 0.75
+    gold: 340
+    gold_per_level: 11
+    reputation: {wildbloom: 25}
+    items:
+      - health_potion_mire:3
+
+mire_hessa_knife:
+  type: side
+  order: 7
+  title: 뼈 손잡이 약초칼
+  summary: 헤사가 쓰러진 뒤에도 늪지기 사냥꾼들은 나루 길을 돈다. 툰은 그중 하나가 헤사의 약초칼을 차고 있다고 했다.
+  description:
+    - 툰은 헤사 이야기를 하지 않는다. 이번에도 칼 이야기만 했다. 뼈 손잡이에 날 끝이 조금 휜 약초칼. 육십 년 전 툰이 판 물건이고, 값은 아직 받지 못했다고 한다.
+  giver: tun_herbs
+  level: 68
+  zone: ashen_mire
+  requires:
+    quests: [ch5_06_hessa]
+  offer:
+    lines:
+      - "헤사 얘기는 안 하오. 칼 얘기를 하겠소. 뼈 손잡이에 날 끝이 조금 휜 약초칼. 늪지기 사냥꾼 하나가 그걸 차고 다니오."
+      - "내가 판 칼이오. 육십 년 전에. 값은 아직 못 받았소. 받을 사람이 이제 없으니 칼이라도 돌려받아야 셈이 맞지."
+  progress:
+    lines:
+      - "사냥꾼들은 둘씩 다니오. 하나를 쫓으면 하나가 뒤로 돌아오. 헤사가 그렇게 가르쳤소. …못 들은 걸로 하시오."
+  complete:
+    lines:
+      - "…이 칼이오. 손잡이에 내 가게 표시. 날은 헤사가 갈았군. 나는 이렇게 얇게 갈아 준 적이 없소."
+      - "셈은 맞췄소. 그런데 이걸 어디 둘지는 못 정하겠소. 당신이 가져왔으니 당신이 정하시오. 값은 안 받겠소. 이번만."
+    choices:
+      - label: 할아버지가 가지세요.
+        tooltip: "<c:muted>툰의 약재</c:muted>"
+        reply:
+          - "…가게 뒤에 두겠소. 진열대엔 안 올리오. 값을 못 매기는 물건이니."
+          - "헤사가 이 칼을 사던 날, 값을 반이나 깎아 줬소. 그땐 내가 왜 깎아 줬는지 몰랐소. 지금은 아오. 그만 물으시오."
+        flags: {quest.side.hessa_knife: 1}
+        rewards:
+          items:
+            - health_potion_mire:3
+            - mana_potion_mire:3
+      - label: 보리한테 주세요.
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "보리라. 약초 하는 애지. 헤사도 처음엔 그 애처럼 시끄러웠소."
+          - "칼은 쓰는 손에 가야 무뎌지지 않소. 전해 주겠소. 누구 칼이었는지는 빼고."
+        flags: {quest.side.hessa_knife: 2}
+        reputation: {wildbloom: 30}
+        rewards:
+          xp_share: 0.1
+      - label: 늪에 가라앉혀요.
+        tooltip: "<c:muted>종지기 기사단 평판 · 골드</c:muted>"
+        reply:
+          - "가라앉히라. 서른일곱이 가라앉은 물에. …맞는 말이오. 그 사람들 몫이지. 나루 끝에서 던지겠소. 내 손으로."
+          - "이건 수고비요. 칼값이 아니라 수고비. 헷갈리지 마시오."
+        flags: {quest.side.hessa_knife: 3}
+        reputation: {bellwardens: 30}
+        rewards:
+          gold: 150
+          gold_per_level: 6
+  stages:
+    - id: hunters
+      journal: 나루 길을 도는 늪지기 사냥꾼과 재 늪지기들을 쓰러뜨리고, 사냥꾼이 차고 다니던 약초칼을 찾아 툰에게 가져간다. 늪지기 사냥꾼은 정예다.
+      objectives:
+        - type: kill
+          mob: mire_hunter
+          count: 2
+          text: 늪지기 사냥꾼 처치
+        - type: kill
+          mob: ash_bogkeeper
+          count: 6
+          text: 재 늪지기 처치
+  rewards:
+    xp_share: 0.85
+    gold: 390
+    gold_per_level: 12
+    reputation: {wildbloom: 15}
+    items:
+      - treasure_map_mire:1

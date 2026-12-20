@@ -365,7 +365,7 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 | 5장 잿빛 늪 | `05_mire_main.yml` | 메인 12 (`ch5_01_ember_ferry` → `ch5_07_thirty_eighth`) |
 | 6장 공허 심연 | `06_deep_main.yml` | 메인 14 (`ch6_01_last_page` → `ch6_07_amur`) |
 | 7장 무너진 종탑 | `07_belfry_main.yml` | 메인 16 (`ch7_01_chain` → `ch7_08_velkar`, 끝나면 엔딩 `content/endings/velkar.yml`) |
-| 설원 / 늪 / 심연 / 종탑 서브 | `04`~`07_*_side.yml` | 4 / 4 / 3 / 3 |
+| 설원 / 늪 / 심연 / 종탑 서브 | `04`~`07_*_side.yml` | 7 / 7 / 7 / 7 |
 | 의뢰 | `content/bounties/01`~`07` | 지역마다 일일 6 + 주간 5 = 77 |
 | 신규 NPC | `quest_npcs.yml`, `quest_npcs_ch4_5.yml`, `quest_npcs_ch6_7.yml` | `brita`, `selma`, `elsa_supply`(4장), `tun_herbs`(5장), `magda`·`niko`(6장), `hagen`·`kaya`(7장) |
 

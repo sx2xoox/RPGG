@@ -55,7 +55,7 @@ deep_three_names:
           chance: 0.3
           text: 놋쇠 광부 명찰 찾기
   rewards:
-    xp_share: 0.4
+    xp_share: 0.65
     gold: 500
     gold_per_level: 14
     reputation: {bellwardens: 25}
@@ -64,7 +64,7 @@ deep_three_names:
 
 deep_wall_crawlers:
   type: side
-  order: 2
+  order: 3
   title: 벽거미
   summary: 벽거미들이 광산촌 승강 줄을 갉아 놓았다.
   description:
@@ -94,13 +94,13 @@ deep_wall_crawlers:
           count: 10
           text: 벽거미 처치
   rewards:
-    xp_share: 0.4
+    xp_share: 0.65
     gold: 540
     gold_per_level: 14
 
 deep_stair_names:
   type: side
-  order: 3
+  order: 5
   title: 계단의 이름들
   summary: 에델은 교단에 바친 자기 이름을 되찾고 싶어 한다.
   description:
@@ -139,7 +139,7 @@ deep_stair_names:
           chance: 0.4
           text: 이름 적힌 쪽지 모으기
   rewards:
-    xp_share: 0.5
+    xp_share: 0.65
     gold: 600
     gold_per_level: 16
     reputation: {wildbloom: 40}
@@ -147,3 +147,210 @@ deep_stair_names:
       - {item: ring_deep, rarity: rare}
       - {item: amulet_deep, rarity: rare}
       - {item: relic_deep, rarity: rare}
+
+deep_rope_pegs:
+  type: side
+  order: 2
+  title: 사십 선반 말뚝
+  summary: 돌 삼키는 점액이 줄 말뚝 박힌 바위를 통째로 삼켰다. 말뚝이 없으면 니코는 사십 선반 아래로 줄을 못 맨다.
+  description:
+    - 매달린 마을 줄꾼들은 선반마다 쇠말뚝을 박고 줄을 건다. 돌 삼키는 점액이 말뚝 박힌 바위째 먹어 치워 사십 선반 아래 말뚝이 셋 없어졌다. 니코는 쇠는 소화가 안 되니 배 속에 남아 있을 거라고 했다.
+  giver: niko
+  level: 73
+  zone: hollow_deep
+  requires:
+    quests: [ch6_02b_moth]
+  offer:
+    lines:
+      - "사십 선반 말뚝이 셋 없어졌어. 돌 삼키는 점액 알지? 그게 바위를 먹는데, 말뚝 박힌 바위도 먹어. 말뚝째로."
+      - "배 가르면 나와. 쇠는 소화가 안 되거든. 형이 그랬어. 형은 한 번 해 봤대. 냄새 때문에 사흘 밥을 못 먹었대."
+      - "셋 찾아 줘. 그거 없으면 사십 선반 밑으로 줄 못 매. 줄 못 매면 형 찾으러 못 가."
+  progress:
+    lines:
+      - "점액 근처에선 발밑 봐. 걔네 지나간 자리는 돌이 없어. 그냥 구멍이야. 나 한 번 빠질 뻔했어. 아니, 빠졌어. 형이 끌어 올렸어."
+  complete:
+    lines:
+      - "셋! 이거 봐, 녹도 안 슬었어. 점액 배 속이 깨끗한가 봐. 냄새는 안 깨끗한데."
+      - "오늘 박을게. 사십, 삼십구, 삼십팔. 형이 박던 자리에. 구멍이 아직 있어. 형은 구멍을 비스듬히 팠거든. 그래야 안 빠진대."
+  stages:
+    - id: oozes
+      journal: 돌 삼키는 점액을 쓰러뜨리고 배 속에 남은 쇠말뚝 셋을 찾아 니코에게 가져간다.
+      objectives:
+        - type: kill
+          mob: null_ooze
+          count: 8
+          text: 돌 삼키는 점액 처치
+        - type: kill
+          mob: null_ooze
+          count: 3
+          chance: 0.35
+          text: 쇠말뚝 찾기
+  rewards:
+    xp_share: 0.65
+    gold: 520
+    gold_per_level: 14
+    items:
+      - health_potion_deep:3
+
+deep_line_seven:
+  type: side
+  order: 4
+  title: 칠 번 줄의 추
+  summary: 마그다의 칠 번 줄꾼이 측량 추를 잃고 돌아왔다. 갱도 궁수가 줄을 쏘아 끊었다.
+  description:
+    - 칠 번 줄꾼은 줄 끝에 매단 놋쇠 추로 깊이를 잰다. 갱도 궁수들이 그 줄을 쏘아 끊었고, 떨어진 추는 궁수들이 주워 갔다. 추가 없으면 종추까지 남은 깊이를 셀 수 없다.
+  giver: magda
+  level: 77
+  zone: hollow_deep
+  requires:
+    quests: [ch6_04_stair]
+  offer:
+    lines:
+      - "칠 번이 추를 잃고 왔소. 줄이 화살에 끊겼소. 칠 번은 멀쩡하오. 추가 멀쩡하지 않소."
+      - "추는 놋쇠요. 갱도 궁수들이 주워 갔을 거요. 그놈들은 반짝이는 걸 화살촉으로 갈아 쓰오. 갈기 전에 찾아 주시오. 둘이면 되오. 하나는 예비요."
+  progress:
+    lines:
+      - "궁수들은 높은 데서 쏘오. 위를 보시오. 우리 줄꾼들은 위를 안 보오. 줄이 위에 있으니까. 그게 문제요."
+  complete:
+    lines:
+      - "둘이오. 하나는 날이 조금 갈렸군. 무게가 서 푼 빠졌소. 셈에서 빼면 되오."
+      - "칠 번한테 주겠소. 칠 번은 고맙다는 말을 못 하는 사람이오. 그 대신 내일 깊이를 하나 더 재 올 거요. 그게 그 사람 인사요."
+  stages:
+    - id: archers
+      journal: 갱도 궁수들을 쓰러뜨리고 그들이 주워 간 놋쇠 측량 추 둘을 찾아 마그다에게 가져간다.
+      objectives:
+        - type: kill
+          mob: abyss_archer
+          count: 8
+          text: 갱도 궁수 처치
+        - type: kill
+          mob: abyss_archer
+          count: 2
+          chance: 0.3
+          text: 놋쇠 측량 추 찾기
+  rewards:
+    xp_share: 0.65
+    gold: 560
+    gold_per_level: 15
+    reputation: {glass_consortium: 20}
+    items:
+      - mana_potion_deep:3
+
+deep_spoken_name:
+  type: side
+  order: 6
+  title: 우물한테만 들리게
+  summary: 에델은 되찾은 이름을 아직 소리 내어 읽지 못했다. 대답하는 우물이라면 해 볼 수 있을 것 같다고 했다.
+  description:
+    - 대답하는 우물에 대고 말하면 한참 뒤에 우물이 그 말을 돌려준다. 교단은 그 우물을 메우려다 그만두었다. 요즘은 공허 촉수들이 우물가에 몰린다. 에델은 촉수가 없을 때 가 보고 싶어 한다.
+  giver: edel
+  level: 80
+  zone: hollow_deep
+  requires:
+    quests: [deep_stair_names, ch6_05b_well]
+  offer:
+    lines:
+      - "쪽지 기억나요? 내 이름. 아직 소리 내서 못 읽었어요. 입을 열면… 목이 먼저 닫혀요. 삼 년을 그렇게 살아서."
+      - "대답하는 우물에 대고 말하면 우물이 나중에 돌려준대요. 그럼 내가 안 읽어도 내 이름을 듣는 거잖아요."
+      - "요즘 촉수들이 우물가에 몰려요. 소리 나는 데로 오거든요. 치워 줄래요? 나는 뒤에 있을게요. …조용히."
+  progress:
+    lines:
+      - "촉수는 귀가 없어요. 그런데 들어요. 교단에선 그걸 축복이라고 불렀어요. 나는 지금도 그 말이 싫어요."
+  complete:
+    lines:
+      - "조용하네요. 우물이요. 촉수가 없으니까 물 떨어지는 소리가 들려요. …아니, 내 손이 떨리는 소리인가."
+      - "누가 먼저 말할지 정해 줄래요. 나는 못 정하겠어요. 정하는 것도 교단에선 안 가르쳐 줬어요."
+    choices:
+      - label: 내가 먼저 불러 볼게.
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "…그렇게 들리는구나. 남이 부르면. 우물이 돌려줄 때까지 기다릴게요. 두 번 들으면 내 것 같겠죠."
+          - "고마워요. 이건… 버릇 말고 진짜예요."
+        flags: {quest.side.spoken_name: 1}
+        reputation: {wildbloom: 30}
+      - label: 네가 직접 해 봐.
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "내가… 네. 아주 작게 할게요. 우물한테만 들리게."
+          - "…했어요. 들었어요? 못 들었으면 다행이에요. 우물은 들었을 거예요. 오늘은 이걸로 됐어요."
+        flags: {quest.side.spoken_name: 2}
+        reputation: {wildbloom: 20}
+        rewards:
+          xp_share: 0.1
+      - label: 오늘은 그냥 듣기만 하자.
+        tooltip: "<c:muted>에델의 공명력 물약</c:muted>"
+        reply:
+          - "듣기만요? 우물 소리만. …그것도 괜찮네요. 교단에선 조용한 걸 들으라고 했는데, 이건 다른 조용함이에요."
+          - "이름은 다음에요. 쪽지는 계속 갖고 있을게요. 접은 데가 닳을 때까지."
+        flags: {quest.side.spoken_name: 3}
+        rewards:
+          items:
+            - mana_potion_deep:3
+  stages:
+    - id: well
+      journal: 대답하는 우물로 가서 우물가에 몰린 공허 촉수들을 치운다.
+      objectives:
+        - type: reach
+          poi: hp_answering_well
+          text: 대답하는 우물 도착
+          marker: {location: [250, -1080]}
+        - type: kill
+          mob: hollow_tendril
+          count: 10
+          text: 공허 촉수 처치
+  rewards:
+    xp_share: 0.65
+    gold: 600
+    gold_per_level: 16
+    reputation: {wildbloom: 20}
+    items:
+      - health_potion_deep:2
+
+deep_last_stone:
+  type: side
+  order: 7
+  title: 마지막 돌
+  summary: 아무르가 쓰러진 뒤로 그렌은 매일 돌을 던진다. 아직 바닥 소리가 안 들린다.
+  description:
+    - 그렌은 셈을 멈추지 않았다. 구덩이 주인이 사라졌으니 돌이 바닥에 닿아야 하는데, 종추 둘레를 공허 촉수 군체가 틀어막고 있다. 촉수에 걸린 돌은 소리를 내지 않는다.
+  giver: gren
+  level: 84
+  zone: hollow_deep
+  requires:
+    quests: [deep_wall_crawlers, ch6_07_amur]
+  offer:
+    lines:
+      - "아무르 죽었다며. 그럼 들려야지. 어제 돌 던졌어. 셌어. 천까지. 안 들렸어."
+      - "종추 쪽에 촉수 덩어리가 구멍을 막고 있대. 니코가 봤어. 돌이 거기 걸리는 거야. 걸린 돌은 소리를 안 내."
+      - "치워 줘. 그거 치우면 하나 던질 거야. 마지막으로. 아마."
+  progress:
+    lines:
+      - "벽거미들이 또 줄을 탄대. 촉수 덩어리 옆에 붙어서. 같이 치워. 하나, 둘."
+  complete:
+    lines:
+      - "치웠어? 그럼 던진다. 하나, 둘, 셋, 넷…"
+      - "…들렸어? 들렸지. 나도 들었어. 탁. 작더라. 그렇게 작은 소리를 그렇게 오래 기다렸네."
+      - "셈 끝. 이제 뭐 하지. …몰라. 내일 생각할래. 오늘은 그냥 앉아 있을래. 너도 앉아."
+  stages:
+    - id: clapper
+      journal: 종추로 가서 구멍을 막은 공허 촉수 군체와 들러붙은 벽거미들을 치운다. 공허 촉수 군체는 정예다.
+      objectives:
+        - type: reach
+          poi: the_clapper
+          text: 종추 도착
+          marker: {poi: the_clapper}
+        - type: kill
+          mob: tendril_mass
+          text: 공허 촉수 군체 처치
+        - type: kill
+          mob: hollow_crawler
+          count: 6
+          text: 벽거미 처치
+  rewards:
+    xp_share: 0.75
+    gold: 660
+    gold_per_level: 17
+    reputation: {bellwardens: 25}
+    items:
+      - smoked_cavefish:3
+      - health_potion_deep:3

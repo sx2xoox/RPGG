@@ -188,9 +188,17 @@ kaya:
     - {if: {flag: {key: quest.ch7.serban, value: 1}}, node: after_both}
     - {if: {flag: {key: quest.ch7.serban, value: 2}}, node: after_chosen}
     - {if: {flag: {key: quest.ch7.serban, value: 3}}, node: after_blank}
+    - {if: {flag: {key: quest.side.blindfolds, value: 1}}, node: after_blindfolds_used}
+    - {if: {flag: {key: quest.side.blindfolds, value: 2}}, node: after_blindfolds_burned}
     - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: greet_after}
     - greet
   nodes:
+    after_blindfolds_used:
+      text: "오늘은 넷 맞았어. 어제는 일곱. 숫자는 세엘이 셌어. 나는 누가 안 맞았는지만 봐. 다시."
+      next: back
+    after_blindfolds_burned:
+      text: "천 태운 냄새 아직 화로에 배어 있어. 애들은 눈 뜨고 막아. 그래도 돼. 눈 뜨고 끝까지 보는 것도 배워야 해."
+      next: back
     first:
       text: "구경하러 왔어? 저기 앉아. 칼 날아가면 피하고."
       next: greet

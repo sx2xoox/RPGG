@@ -30,7 +30,7 @@ belfry_count_tolls:
           count: 10
           text: 침묵교단 광신도 처치
   rewards:
-    xp_share: 0.35
+    xp_share: 0.85
     gold: 800
     gold_per_level: 18
     reputation: {bellwardens: 40}
@@ -39,7 +39,7 @@ belfry_count_tolls:
 
 belfry_crown_shard:
   type: side
-  order: 2
+  order: 3
   title: 종고리 한 조각
   summary: 루포는 종고리 파편 한 조각을 팔아 은퇴하고 싶어 한다. 세엘은 그 조각이 기사단 것이라고 한다.
   description:
@@ -96,13 +96,13 @@ belfry_crown_shard:
           chance: 0.25
           text: 쓸 만한 종 조각 줍기
   rewards:
-    xp_share: 0.45
+    xp_share: 0.85
     gold: 900
     gold_per_level: 20
 
 belfry_erased_record:
   type: side
-  order: 3
+  order: 6
   title: 지운 기록
   summary: 세엘은 벨카르를 지키는 변절 기사들의 이름을 기록에서 지웠다.
   description:
@@ -131,7 +131,7 @@ belfry_erased_record:
           mob: hush_vanguard
           text: 변절 기사 처치
   rewards:
-    xp_share: 0.6
+    xp_share: 1
     gold: 1100
     gold_per_level: 24
     reputation: {bellwardens: 60}
@@ -139,3 +139,201 @@ belfry_erased_record:
       - {item: ring_belfry, rarity: epic}
       - {item: amulet_belfry, rarity: epic}
       - {item: relic_belfry, rarity: epic}
+
+belfry_dropped_crates:
+  type: side
+  order: 2
+  title: 날수가 안 맞는 이유
+  summary: 종탑 가고일들이 선착장 보급 상자를 물고 날아가 떨어뜨린다. 하겐의 날수 셈이 하루씩 어긋난다.
+  description:
+    - 하겐은 식량을 날수로 센다. 요즘은 아침에 센 날수가 저녁이면 하루씩 줄어 있다. 선착장 끝에 쌓아 둔 상자를 종탑 가고일들이 물고 날아가 떨어뜨린다. 하겐은 상자에 두른 쇠 띠가 반짝여서 그렇다고 믿는다.
+  giver: hagen
+  level: 88
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_02_rations]
+  offer:
+    lines:
+      - "열이틀 치라고 했지. 오늘 아침엔 열이틀이었네. 저녁엔 열하루야. 내 셈이 틀린 게 아닐세. 가고일이 상자를 물어 가."
+      - "상자에 쇠 띠를 둘렀더니 그게 반짝여서 놈들이 좋아하나 봐. 띠를 안 두르면 상자가 터지고. 우리 할머니가 늘 하던 말이 있는데… 아니, 그 얘긴 나중에 하지."
+      - "놈들을 좀 쫓고, 떨어뜨린 상자 몇 개만 건져 오게. 셋이면 사흘 치야. 세엘한테는 말하지 말고. 그 애 또 자기 밥 덜어."
+  progress:
+    lines:
+      - "가고일은 앉아 있을 땐 그냥 돌일세. 날 때만 살아. 그러니 앉은 놈은 건드리지 말게. 아니, 건드려야 하나. 모르겠네. 칼은 자네가 들었으니 자네가 정하게."
+  complete:
+    lines:
+      - "셋. 하나는 뚜껑이 깨졌군. 말린 사과야. 사과는 깨져도 사과지. 열나흘 치가 됐네. 반올림하면."
+      - "자네 몫도 셌네. 그러니 저녁 먹고 가게. 종 세 번 치면 저녁일세."
+  stages:
+    - id: gargoyles
+      journal: 종탑 가고일들을 쫓고, 놈들이 물어다 떨어뜨린 보급 상자 셋을 건져 하겐에게 가져간다.
+      objectives:
+        - type: kill
+          mob: belfry_gargoyle
+          count: 8
+          text: 종탑 가고일 처치
+        - type: kill
+          mob: belfry_gargoyle
+          count: 3
+          chance: 0.35
+          text: 보급 상자 건지기
+  rewards:
+    xp_share: 0.85
+    gold: 820
+    gold_per_level: 18
+    reputation: {bellwardens: 25}
+    items:
+      - health_potion_belfry:3
+
+belfry_blindfolds:
+  type: side
+  order: 4
+  title: 망나니의 눈가리개
+  summary: 카야는 망나니들이 쓰는 눈가리개 두 장을 구해 오라고 했다. 쓸 데가 있다고만 했다.
+  description:
+    - 침묵교단 망나니들은 눈을 가리고 칼을 쓴다. 보지 않고 소리로만 벤다. 카야는 그 눈가리개를 원한다. 어디에 쓸지는 돌아오면 말하겠다고 했다.
+  giver: kaya
+  level: 92
+  zone: fallen_belfry
+  requires:
+    quests: [ch7_04b_living_voice]
+  offer:
+    lines:
+      - "망나니 알아? 교단 놈들. 눈 가리고 칼 써. 보지 않고 소리로 베."
+      - "그 눈가리개 가져와. 두 장. …어디 쓰냐고? 쓸 데 있어. 다녀와서 말해."
+  progress:
+    lines:
+      - "망나니는 발소리로 너를 찾아. 그러니까 멈추지 마. 멈추면 숨소리가 들려. 숨소리가 더 커."
+  complete:
+    lines:
+      - "두 장. 피 냄새 나네. 빨면 빠져."
+      - "애들 눈 가리고 막는 연습 시키려고. 다리 건너면 앞이 안 보여. 연기, 재, 어두운 데. 눈으로만 막는 애들은 거기서 안 돌아와."
+      - "…근데 이게 교단 거라서. 세엘은 싫어할 거야. 네가 정해. 네가 가져왔으니까."
+    choices:
+      - label: 애들 훈련에 써.
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "그래. 오늘부터 눈 가리고 다시. 처음엔 다 맞을 거야. 맞으면서 배워."
+          - "세엘한텐 내가 말해. 된다고 할게. 나 된다는 말 아끼는 거 알지? 이번엔 쓴다."
+        flags: {quest.side.blindfolds: 1}
+        reputation: {bellwardens: 30}
+        rewards:
+          xp_share: 0.1
+      - label: 태워 버려.
+        tooltip: "<c:muted>들꽃 순례단 평판 · 골드</c:muted>"
+        reply:
+          - "…그래. 교단 거 쓰면 교단 버릇도 따라와. 화로에 넣을게."
+          - "이건 수고비. 세엘이 맡겨 둔 거야. 얼마인지는 세엘한테 물어. 숫자는 세엘이 세."
+        flags: {quest.side.blindfolds: 2}
+        reputation: {wildbloom: 25}
+        rewards:
+          gold: 300
+          gold_per_level: 8
+  stages:
+    - id: executioners
+      journal: 망나니들을 쓰러뜨리고 그들이 쓰던 눈가리개 두 장을 챙겨 카야에게 가져간다.
+      objectives:
+        - type: kill
+          mob: hush_executioner
+          count: 6
+          text: 망나니 처치
+        - type: kill
+          mob: hush_executioner
+          count: 2
+          chance: 0.35
+          text: 눈가리개 챙기기
+  rewards:
+    xp_share: 0.85
+    gold: 880
+    gold_per_level: 19
+    reputation: {bellwardens: 15}
+    items:
+      - health_potion_belfry:2
+      - mana_potion_belfry:2
+
+belfry_bolt_bronze:
+  type: side
+  order: 5
+  title: 화살촉 청동
+  summary: 루포는 종탑 석궁병들의 화살촉이 종 청동을 녹여 부은 거라고 귀띔했다. 모아 오면 반씩 나누자고 한다.
+  description:
+    - 루포 말로는 교단 석궁병들이 부서진 종을 녹여 화살촉을 부어 쓴다. 종 청동은 항구에서 값이 좋다. 하겐이 들으면 그게 원래 기사단 종이었다고 할 것이다. 루포도 그건 안다.
+  giver: lupo
+  level: 93
+  zone: fallen_belfry
+  requires:
+    quests: [belfry_crown_shard]
+  offer:
+    lines:
+      - "쉿, 가까이. 석궁병들 화살촉 말이야, 그거 종 청동이야. 부서진 종을 녹여서 부었어. 항구에 가져가면 한 근에 금화 열. 아니, 열둘."
+      - "넷만 모아 와. 반은 네 몫, 반은 내 몫. 공정하지? 공정은 내 장사 원칙에 없는데, 너랑은 해 줄게. 이번만. 내가 말한 거 아니다."
+  progress:
+    lines:
+      - "석궁병은 장전이 느려. 한 발 쏘면 숨 다섯 번. 그동안 붙어. 라힘 그 친구는 그것도 몰라서 엉덩이에 한 대 맞았지."
+  complete:
+    lines:
+      - "이야, 이 빛깔. 진짜 종 청동이야. 녹이면 소리가 나. 아니, 진짜로. 녹을 때 운다니까."
+      - "네 몫은 여기. 아, 하겐 영감한텐 비밀이다. 영감이 알면 기사단 종이었으니 다 내놓으라고 할 거야. 맞는 말이라 더 곤란해."
+  stages:
+    - id: crossbowmen
+      journal: 종탑 석궁병들을 쓰러뜨리고 종 청동으로 부은 화살촉 넷을 모아 루포에게 가져간다.
+      objectives:
+        - type: kill
+          mob: hush_crossbowman
+          count: 8
+          text: 종탑 석궁병 처치
+        - type: kill
+          mob: hush_crossbowman
+          count: 4
+          chance: 0.4
+          text: 청동 화살촉 모으기
+  rewards:
+    xp_share: 0.85
+    gold: 1000
+    gold_per_level: 22
+    items:
+      - scroll_protection:1
+
+belfry_quiet_stair:
+  type: side
+  order: 7
+  title: 계단이 계단 소리를 낼 때까지
+  summary: 대주교가 쓰러졌는데도 오라클장 하나가 독창자들을 모아 거룻배 계단에서 노래를 이어 간다.
+  description:
+    - 세르반이 쓰러진 뒤에도 교단 독창자들은 흩어지지 않았다. 오라클장 하나가 그들을 모아 노래를 한다. 젊은 기사들은 곧 그 계단으로 거룻배를 타러 내려가야 한다. 하겐은 아이들을 그 노래 속으로 내려보낼 수 없다고 했다.
+  giver: hagen
+  level: 98
+  zone: fallen_belfry
+  requires:
+    quests: [belfry_dropped_crates, ch7_06_serban]
+  offer:
+    lines:
+      - "대주교가 쓰러졌다며. 그런데 계단에서 아직 노래가 들리네. 오라클장이라는 자가 독창자들을 모아 부르고 있어. 지휘자 없는 합창단이 더 시끄러운 법이지."
+      - "애들이 곧 그 계단으로 내려가야 하네. 거룻배 타러. 그 노래를 들으며 보낼 수는 없어. 내 무릎으론 못 가니 자네가 가 주게."
+  progress:
+    lines:
+      - "오라클장은 높은 음에서 숨을 쉬네. 그때 들어가게. 우리 할머니가 성가대를 했거든. 아니, 할머니 얘긴 다음에. 지금은 가게."
+  complete:
+    lines:
+      - "조용해졌군. 계단이 계단 소리를 내네. 발소리만. 그래야 계단이지."
+      - "애들한텐 자네 얘기 안 했네. 했으면 다들 자네 따라가겠다고 했을 걸세. 거룻배가 그렇게 크지 않아."
+  stages:
+    - id: stair
+      journal: 거룻배로 내려가는 계단에서 노래를 이어 가는 오라클장과 교단 독창자들을 쓰러뜨린다. 오라클장은 정예다.
+      objectives:
+        - type: kill
+          mob: grand_cantor
+          text: 오라클장 처치
+        - type: kill
+          mob: hush_cantor
+          count: 6
+          text: 교단 독창자 처치
+  rewards:
+    xp_share: 1
+    gold: 1150
+    gold_per_level: 24
+    reputation: {bellwardens: 40}
+    choice:
+      - {item: heavy_boots_belfry, rarity: rare}
+      - {item: light_boots_belfry, rarity: rare}
+      - {item: robe_boots_belfry, rarity: rare}

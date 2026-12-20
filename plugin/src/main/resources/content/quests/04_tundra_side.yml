@@ -30,14 +30,14 @@ tundra_wolf_count:
           count: 10
           text: 서리 늑대 처치
   rewards:
-    xp_share: 0.35
+    xp_share: 0.9
     gold: 200
     gold_per_level: 8
     reputation: {bellwardens: 25}
 
 tundra_fan_silk:
   type: side
-  order: 2
+  order: 3
   title: 의장대 부채
   summary: 노르만은 의장대 부채 한 벌을 제대로 물려주고 싶어 한다.
   description:
@@ -70,7 +70,7 @@ tundra_fan_silk:
           consume: true
           text: 서리 늑대 모피 모으기
   rewards:
-    xp_share: 0.4
+    xp_share: 0.9
     gold: 220
     gold_per_level: 8
     reputation: {bellwardens: 20}
@@ -79,7 +79,7 @@ tundra_fan_silk:
 
 tundra_same_crest:
   type: side
-  order: 3
+  order: 4
   title: 같은 문양
   summary: 무음 기사 갑옷 문양이 종지기 기사단 것과 같다.
   description:
@@ -134,14 +134,14 @@ tundra_same_crest:
           chance: 0.4
           text: 무음 기사 문장 떼어 내기
   rewards:
-    xp_share: 0.45
+    xp_share: 0.9
     gold: 250
     gold_per_level: 9
     reputation: {bellwardens: 20}
 
 tundra_bell_post:
   type: side
-  order: 4
+  order: 6
   title: 얼어붙은 종루의 손자국
   summary: 종 치는 줄이 얼음 기둥이 됐다. 마지막으로 당긴 손자국이 남아 있다.
   description:
@@ -175,7 +175,7 @@ tundra_bell_post:
           count: 6
           text: 얼어붙은 오라클원 처치
   rewards:
-    xp_share: 0.5
+    xp_share: 0.9
     gold: 280
     gold_per_level: 10
     reputation: {bellwardens: 30}
@@ -183,3 +183,163 @@ tundra_bell_post:
       - {item: ring_tundra, rarity: rare}
       - {item: amulet_tundra, rarity: rare}
       - {item: relic_tundra, rarity: rare}
+
+tundra_sled_meals:
+  type: side
+  order: 2
+  title: 썰매개 끼니
+  summary: 엘사는 썰매개 먹이가 닷새 치밖에 안 남았다며 고드름뿔 산양 고기를 원한다.
+  description:
+    - 야영지 썰매개 열넷은 하루 두 끼를 먹는다. 엘사는 개 밥이 끊기면 썰매가 서고, 썰매가 서면 사람이 굶는다고 했다. 고드름뿔 산양은 기름이 많아서 개들이 그 고기를 먹으면 하루를 더 끈다.
+  giver: elsa_supply
+  level: 42
+  zone: hushed_tundra
+  requires:
+    quests: [ch4_02_supply_line]
+  offer:
+    lines:
+      - "개 밥이 닷새 치야. 썰매개 열넷이 하루 두 끼. 계산해 봐. 아니, 하지 마. 내가 했어. 모자라."
+      - "고드름뿔 산양 잡아 와. 기름 많은 놈들이라 개들이 그거 먹으면 하루를 더 끌어. 뒷다리 셋이면 돼. 나머진 너 먹어."
+  progress:
+    lines:
+      - "산양은 위로 도망가. 쫓지 말고 길목에 서 있어. 노르만 영감이 그러던데, 그건 맞는 말이더라."
+  complete:
+    lines:
+      - "뒷다리 셋. 좋아. 이걸로 여드레. 적어 둬. …내가 적을게. 네 글씨가 어떤지 모르니까."
+      - "개들이 네 냄새 기억할 거야. 다음에 오면 안 짖을걸. 꼬리는 안 흔들어. 그건 나한테만 해."
+  stages:
+    - id: goats
+      journal: 고드름뿔 산양을 사냥해 썰매개 먹일 뒷다리를 챙겨 엘사에게 가져간다.
+      objectives:
+        - type: kill
+          mob: frosthorn_goat
+          count: 6
+          text: 고드름뿔 산양 사냥
+        - type: kill
+          mob: frosthorn_goat
+          count: 3
+          chance: 0.4
+          text: 산양 뒷다리 챙기기
+  rewards:
+    xp_share: 0.9
+    gold: 210
+    gold_per_level: 8
+    reputation: {bellwardens: 15}
+    items:
+      - health_potion_tundra:2
+
+tundra_dan_whistle:
+  type: side
+  order: 5
+  title: 단의 호루라기
+  summary: 밤마다 늑대 고개에서 척후대 호루라기 소리가 난다. 짧게 두 번, '적 발견'.
+  description:
+    - 척후대 호루라기는 한 번이면 이상 없음, 두 번이면 적 발견이다. 지금 늑대 고개에 나가 있는 척후는 없다. 단의 수첩은 돌아왔지만 호루라기는 같이 나오지 않았다. 이수는 혼자 순찰을 나갈 수 없다. 조가 비어 있어서.
+  giver: isu
+  level: 49
+  zone: hushed_tundra
+  requires:
+    quests: [tundra_wolf_count, ch4_03b_one_came_back]
+  offer:
+    lines:
+      - "보고 사항. 사흘째 밤마다 늑대 고개에서 호루라기 소리. 짧게 두 번. 척후대 신호로 '적 발견'입니다."
+      - "지금 그 고개에 나간 척후는 없습니다. 기록상 없습니다. …단의 호루라기는 수첩이랑 같이 안 나왔습니다."
+      - "확인해 주십시오. 저는 못 갑니다. 규정상 혼자 순찰은 금지입니다. 제 조는 지금 비어 있습니다."
+  progress:
+    lines:
+      - "호루라기는 바람만 불어도 웁니다. 소리 나는 쪽에 늑대가 몰려 있다면, 늑대가 그 소리를 따라다닌다는 뜻입니다."
+  complete:
+    lines:
+      - "…우두머리 목털에 걸려 있었다고요. 끈이 털에 엉켜서. 바람 불 때마다 놈이 신호를 보내고 다녔군요. 적 발견, 적 발견."
+      - "단의 것 맞습니다. 이 자국. 단은 불기 전에 꼭 깨물었습니다. 고치라고 했는데 안 고쳤습니다."
+      - "이걸 어떻게 할지 여쭙고 싶습니다. 개인적인 질문입니다. 대답 안 하셔도 됩니다."
+    choices:
+      - label: 네가 갖고 있어.
+        tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
+        reply:
+          - "알겠습니다. 순찰 장비 목록에 한 줄 추가합니다. 호루라기 하나, 단 소유. 소유자 칸은 고치지 않습니다."
+          - "불지는 않겠습니다. 받을 사람이 없는 신호는 신호가 아닙니다. 이상입니다."
+        flags: {quest.side.dan_whistle: 1}
+        reputation: {bellwardens: 25}
+        rewards:
+          xp_share: 0.1
+      - label: 누리한테 줘.
+        tooltip: "<c:muted>들꽃 순례단 평판 · 설원 회복약</c:muted>"
+        reply:
+          - "누리. …마지막까지 단 옆에 있던 사람은 누리입니다. 맞습니다. 제가 아니라."
+          - "직접 건네겠습니다. 누리가 받을지는 모르겠습니다. 안 받으면 누리 침상 머리맡에 두겠습니다. 그건 규정에 없습니다. 금지도 아닙니다."
+        flags: {quest.side.dan_whistle: 2}
+        reputation: {wildbloom: 25}
+        rewards:
+          items:
+            - health_potion_tundra:3
+  stages:
+    - id: pass
+      journal: 밤마다 호루라기 소리가 난다는 늑대 고개로 간다.
+      objectives:
+        - type: reach
+          poi: wolf_pass
+          text: 늑대 고개 도착
+          marker: {poi: wolf_pass}
+    - id: pack
+      journal: 서리 늑대들을 쓰러뜨리고 무리를 이끄는 서리 늑대 우두머리를 찾는다. 우두머리는 정예다.
+      objectives:
+        - type: kill
+          mob: frost_wolf
+          count: 6
+          text: 서리 늑대 처치
+        - type: kill
+          mob: pack_alpha
+          text: 서리 늑대 우두머리 처치
+  rewards:
+    xp_share: 1.05
+    gold: 260
+    gold_per_level: 10
+    reputation: {bellwardens: 15}
+    items:
+      - treasure_map_tundra:1
+
+tundra_empty_frame:
+  type: side
+  order: 7
+  title: 빈 종대
+  summary: 노르만은 종루 줄에 손자국을 남긴 동기에게 빈 종대 의식을 해 주고 싶어 한다.
+  description:
+    - 의장대는 종을 칠 수 없는 날이면 빈 종대 앞에서 부채를 편다. 바람을 모았다가 한 번에 내보내 종소리를 대신한다. 노르만은 그 의식을 고요 호수에서 하고 싶어 한다. 호수 위로 다른 바람이 지나가면 안 된다.
+  giver: norman
+  level: 53
+  zone: hushed_tundra
+  requires:
+    quests: [tundra_bell_post, ch4_05b_bring_quietly]
+  offer:
+    lines:
+      - "종루 줄 말일세. 그 친구 손이 아직 거기 있다고 했지. 그럼 해 줄 게 하나 남았네. 빈 종대 의식이라고, 종을 못 치는 날 부채로 대신 치는 걸세."
+      - "고요 호수에서 하고 싶네. 거긴 소리가 안 번지거든. 그런데 밤마다 눈보라 망령들이 내려와서 호수 위를 휘저어. 바람이 섞이면 부채가 엉뚱한 데로 울어."
+      - "자네가 그놈들 좀 쫓아 주게. 나는 그동안 부채를 손보겠네. 자네가 뿔 구해다 준 그 부채 말일세. 살이 아직 덜 말랐어."
+  progress:
+    lines:
+      - "망령은 해 떨어지고 나서 내려오네. 나는 그 시간엔 무릎이 시려서 못 나가. 늙은이랑 망령은 다니는 시간이 안 맞아."
+  complete:
+    lines:
+      - "조용하군. 호수가 제 이름값을 하네. 그럼 시작하지. 하나, 접고. 둘, 받고. 셋은… 셋은 원래 종지기 몫이었네. 오늘은 내가 하지."
+      - "…들었나. 아니, 아무 소리도 안 났지. 원래 안 나는 걸세. 그래도 그 친구는 들었을 걸세. 마디 굵은 손으로 줄 잡고. 그랬지, 그랬을 거야."
+  stages:
+    - id: lake
+      journal: 고요 호수로 가서, 밤이 되면 호수 위로 내려오는 눈보라 망령들을 쫓는다.
+      objectives:
+        - type: reach
+          poi: soundless_lake
+          text: 고요 호수 도착
+          marker: {poi: soundless_lake}
+        - type: kill
+          mob: rime_wing
+          count: 6
+          text: 눈보라 망령 처치
+  rewards:
+    xp_share: 0.9
+    gold: 290
+    gold_per_level: 10
+    reputation: {bellwardens: 25}
+    items:
+      - health_potion_tundra:3
+      - mana_potion_tundra:2

@@ -1,6 +1,5 @@
 package gg.resona.core.balance;
 
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -12,15 +11,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Pins the played-hours pacing of the XP curves against the bundled quests, bounty, rift and constellation config
- * (GDD §12, docs/BALANCE.md "성장 속도"): 1→100 ≈ 200 h for a normal player, boards 4/5/6 ≈ 400 / 1,150 / 3,100 h
- * after 100, resonance still paying past 5,000 h.
+ * (GDD §12, docs/BALANCE.md "성장 속도"): 1→100 ≈ 34 h for a normal player who follows the story (the quests carry
+ * the leveling, {@link QuestPathTest}), boards 4/5/6 ≈ 400 / 1,150 / 3,100 h after 100, resonance still paying past
+ * 5,000 h.
  */
 class PacingTest {
 
@@ -28,6 +27,7 @@ class PacingTest {
     static final int[][] BANDS = {{1, 12}, {12, 25}, {25, 40}, {40, 55}, {55, 70}, {70, 85}, {85, 100}};
 
     static Map<Integer, Double> questShare = new HashMap<>();
+    static Map<Integer, Double> questMinutes = new HashMap<>();
     static double bountyPerDay;
     static double clearXpPerTier;
     static int tutorialToLevel;
@@ -41,16 +41,9 @@ class PacingTest {
 
     @BeforeAll
     static void load() throws Exception {
-        try (Stream<Path> files = Files.list(RES.resolve("content/quests"))) {
-            for (Path f : files.filter(p -> p.toString().endsWith(".yml")).toList()) {
-                YamlConfiguration y = yaml(f);
-                for (String id : y.getKeys(false)) {
-                    ConfigurationSection q = y.getConfigurationSection(id);
-                    if (q == null || q.getInt("level") <= 0) continue;
-                    questShare.merge(q.getInt("level"), q.getDouble("rewards.xp_share"), Double::sum);
-                }
-            }
-        }
+        QuestPath quests = QuestPath.load();
+        questShare = quests.sharePerLevel();
+        questMinutes = quests.minutesPerLevel();
         YamlConfiguration quest = yaml(RES.resolve("modules/quest.yml"));
         bountyPerDay = quest.getInt("bounty.daily-count") * quest.getDouble("bounty.daily.xp-share")
                 + quest.getInt("bounty.weekly-count") * quest.getDouble("bounty.weekly.xp-share") / 7;
@@ -62,7 +55,8 @@ class PacingTest {
     }
 
     static Pacing.Leveling normal() {
-        return Pacing.Leveling.normal(bountyPerDay, l -> questShare.getOrDefault(l, 0.0), tutorialToLevel);
+        return Pacing.Leveling.normal(bountyPerDay, l -> questShare.getOrDefault(l, 0.0), l -> questMinutes.getOrDefault(l, 0.0),
+                tutorialToLevel);
     }
 
     static String table(double[] h) {
@@ -72,21 +66,22 @@ class PacingTest {
     }
 
     @Test
-    void normalPlayerReachesTheCapInAbout115Hours() {
+    void normalPlayerReachesTheCapAlongTheStory() {
+        // The quests carry the leveling (QuestPathTest), so 1-100 is about the time the quests take plus a few hours
+        // of hunting where a level's quests fall short. Quest minutes come from their objectives (Pacing.questMinutes).
         double[] h = Pacing.hoursAtLevel(normal());
         String report = table(h);
-        System.out.print("normal\n" + report);
-        assertTrue(h[100] >= 105 && h[100] <= 125, "1-100 " + h[100] + " h\n" + report);
-        assertTrue(h[10] >= 1.0 && h[10] <= 2.0, "1-10 must stay quick: " + h[10] + " h\n" + report);
-        double prev = 0;
-        for (int[] b : BANDS) {
-            double band = h[b[1]] - h[b[0]];
-            assertTrue(band > prev, "each region takes longer than the one before: Lv." + b[0] + "\n" + report);
-            prev = band;
+        double questHours = questMinutes.values().stream().mapToDouble(Double::doubleValue).sum() / 60;
+        System.out.printf("normal (quests alone %.1f h)%n%s", questHours, report);
+        assertTrue(h[100] >= 30 && h[100] <= 42, "1-100 " + h[100] + " h\n" + report);
+        assertTrue(h[10] >= 2.0 && h[10] <= 4.0, "1-10 stays a short opening: " + h[10] + " h\n" + report);
+        for (int i = 0; i < BANDS.length; i++) {
+            double band = h[BANDS[i][1]] - h[BANDS[i][0]];
+            double floor = i < 3 ? 2 : 4;
+            assertTrue(band >= floor, "Lv." + BANDS[i][0] + " region takes at least " + floor + " h\n" + report);
         }
-        // The late regions carry the bulk, the first two stay a short opening.
-        assertTrue(h[25] < 0.06 * h[100], "fields + rustwood are the opening\n" + report);
-        assertTrue(h[100] - h[55] > 0.6 * h[100], "mire, deep and belfry are the long haul\n" + report);
+        // The late regions carry the bulk: they hold the most quests and the longest ones.
+        assertTrue(h[100] - h[40] > 0.6 * h[100], "tundra, mire, deep and belfry are the long haul\n" + report);
     }
 
     @Test
@@ -94,10 +89,12 @@ class PacingTest {
         double normal = Pacing.hoursAtLevel(normal())[100];
         double focused = Pacing.hoursAtLevel(normal().withRate(Pacing.FOCUSED_MOBS_PER_MINUTE))[100];
         double pure = Pacing.hoursAtLevel(new Pacing.Leveling(Pacing.FOCUSED_MOBS_PER_MINUTE, 0, Pacing.SESSION_MINUTES,
-                Balance.MAX_LEVEL, l -> 0, 1))[100];
+                Balance.MAX_LEVEL, l -> 0, l -> 0, 1))[100];
         System.out.printf("focused %.1f h, pure hunting %.1f h, normal %.1f h%n", focused, pure, normal);
-        assertTrue(focused < normal && focused > 50, "focused " + focused);
-        assertTrue(pure > focused && pure < normal * 1.2, "pure hunting skips quests and bounties: " + pure);
+        // Faster hunting only shortens the few hours between quests: the story itself sets the pace.
+        assertTrue(focused < normal && focused > 0.85 * normal, "focused " + focused);
+        // Skipping the story is the slow road (PathPacing pins the hunting-only paths on their own).
+        assertTrue(pure > 2.5 * normal, "pure hunting skips quests and bounties: " + pure);
     }
 
     @Test

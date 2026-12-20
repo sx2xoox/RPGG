@@ -67,8 +67,20 @@ tun_herbs:
     - {if: {flag: {key: quest.ch5.ledger, value: 1}}, node: after_ledger_pilgrims}
     - {if: {flag: {key: quest.ch5.ledger, value: 2}}, node: after_ledger_burned}
     - {if: {flag: {key: quest.ch5.ledger, value: 3}}, node: after_ledger_sold}
+    - {if: {flag: {key: quest.side.hessa_knife, value: 1}}, node: after_knife_kept}
+    - {if: {flag: {key: quest.side.hessa_knife, value: 2}}, node: after_knife_bori}
+    - {if: {flag: {key: quest.side.hessa_knife, value: 3}}, node: after_knife_sunk}
     - greet
   nodes:
+    after_knife_kept:
+      text: "가게 뒤 선반 말이오? 거긴 파는 물건 없소. 물어봐도 값은 안 나오오. …다른 거 보시오. 귀막이풀은 오늘 35요."
+      next: greet
+    after_knife_bori:
+      text: "보리가 그 칼로 독초를 써는데 소리가 다르오. 사각사각. 헤사도… 뭐라 했소? 이쪽 귀가. 값은 따로 하시오."
+      next: greet
+    after_knife_sunk:
+      text: "나루 끝에서 던진 뒤로 그쪽은 잘 안 가오. 갈 일도 없고. 모르 그놈은 그 자리에 배를 대더군. 일부러."
+      next: greet
     first:
       text: "어서 오시오. 귀막이풀 한 다발 40, 늪 난초 한 뿌리 25. 물어보는 값은 따로 받소. 농담이오. 반은."
       next: greet

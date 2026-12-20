@@ -42,7 +42,7 @@ ch6_01_last_page:
           text: 매달린 마을 도착
           marker: {waystone: deep_rim}
   rewards:
-    xp_share: 0.1
+    xp_share: 0.5
     gold: 500
     gold_per_level: 14
 
@@ -138,7 +138,7 @@ ch6_01b_doorplates:
               - "마지막 장이 빠졌으니 찾으면 보내라 하오. 안 보내겠소. 지도 옆에 두겠다고 했으니."
               - "본점 편지는 보고서 밑에 깔아 두겠소. 거기가 제일 안 읽히는 자리요."
   rewards:
-    xp_share: 0.1
+    xp_share: 0.65
     gold: 500
     gold_per_level: 14
     items:
@@ -221,7 +221,7 @@ ch6_02_lamps:
           text: 벼랑 멧돼지 처치
           marker: {poi: priests_stair}
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 520
     gold_per_level: 14
     items:
@@ -299,7 +299,7 @@ ch6_02b_moth:
               - "다 날아갔어? 촉수 냄새 때문이야. 걔들도 코가 있나 봐. 괜찮아. 미신이야."
               - "…미신인데 기분 나쁘네. 등불 찾았으면 보여 줘."
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 520
     gold_per_level: 14
     items:
@@ -352,7 +352,7 @@ ch6_03_tags:
           text: 놋쇠 명찰 떼기
           marker: {poi: entranced_mine}
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 560
     gold_per_level: 14
     items:
@@ -412,7 +412,7 @@ ch6_03b_surveyor:
           text: 토마의 수첩 찾기
           marker: {location: [-30, -1300]}
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 580
     gold_per_level: 14
     reputation: {glass_consortium: -10}
@@ -475,7 +475,7 @@ ch6_04_stair:
           mob: abyss_hierarch
           text: 심연 대사제 처치
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 600
     gold_per_level: 15
     reputation: {wildbloom: 20}
@@ -531,7 +531,7 @@ ch6_04b_empty_seat:
           text: 이름 받으러 온 사제
           marker: {poi: priests_stair}
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 620
     gold_per_level: 15
     reputation: {wildbloom: 15}
@@ -595,7 +595,7 @@ ch6_04c_crooked_hand:
           text: 쪽지 꽁지 묶음 모으기
           marker: {poi: priests_stair}
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 640
     gold_per_level: 15
     items:
@@ -654,7 +654,7 @@ ch6_05_nameless:
               - "형은 늦어. 원래. 점심도 늦게 먹고 대답도 늦게 하고. 그러니까 지금도 그냥 늦는 거야. 가장자리라서 소리가 늦게 가는 거고."
               - "…아니면 내 이름을 까먹은 거고. 형 이름이 아니라 내 이름을. 그게 더 싫어."
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 640
     gold_per_level: 15
 
@@ -699,7 +699,7 @@ ch6_05b_well:
           text: 우물 둘레 홀린 광부
           marker: {location: [250, -1080]}
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 660
     gold_per_level: 15
     items:
@@ -784,7 +784,7 @@ ch6_06_lead_box:
           count: 2
           text: 빛 먹는 가루 모으기
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 680
     gold_per_level: 16
     choice:
@@ -867,7 +867,7 @@ ch6_06b_who_tells:
               - "키트만? …그래. 하스랑 몰리는 상자에 들어가고."
               - "괜찮아. 걔들은 나랑 같이 늙었어. 기다리는 거 잘해. 셈 두 개는 계속할게. 상자 안에서도 숫자는 들리겠지."
   rewards:
-    xp_share: 0.15
+    xp_share: 0.65
     gold: 700
     gold_per_level: 16
     items:
@@ -959,7 +959,7 @@ ch6_07_amur:
           text: 구덩이 주인 아무르 처치
           marker: {location: [150, -1180]}
   rewards:
-    xp_share: 0.25
+    xp_share: 0.9
     gold: 900
     gold_per_level: 20
     flags: {quest.ch6.done: 1}

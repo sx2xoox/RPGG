@@ -14,10 +14,14 @@
   탈리와의 약속(`quest.ch3.tali_*`), 셀마 편에 설지(`quest.ch3.selma`). 거울 여왕 이세라를 깨자
   깨진 조각에 눈 덮인 종루가 비친다. 칭호 `mirror_breaker`.
 
+- **경험치(1~3장)**: 4~7장과 같은 기준(레벨 제한까지 퀘스트로 닿기)으로 `xp_share` 를 올렸다. 1장 ×1.2, 2장 ×1.9, 3장 ×2.5 안팎
+  (보스 퀘스트 `ch2_08` 1.3, `ch3_06` 1.5). 표는 docs/BALANCE.md "퀘스트 길".
+
 ## 4장 침묵의 설원 (Lv.40–55): 얼음 위의 이름 — 구현됨 (`04_tundra_main.yml`, 메인 10)
 
-장이 올라갈수록 메인 퀘스트가 늘어난다(1장 9 · 2장 8 · 3장 6 · 4장 10 · 5장 12). 4·5장에서 늘린 퀘스트는 장 전체 `xp_share` 합(2.1)을
-그대로 두고 나눠 가진다(`PacingTest`).
+장이 올라갈수록 메인 퀘스트가 늘어난다(1장 9 · 2장 8 · 3장 6 · 4장 10 · 5장 12).
+- **경험치**: 메인 0.9(첫 퀘스트 0.7, 오르빈 1.25, 마지막 1.05), 서브 0.9(`tundra_dan_whistle` 1.05). 메인과 서브를 다 하면
+  레벨 제한마다 사냥 없이 닿는다(`QuestPathTest`, docs/BALANCE.md "퀘스트 길").
 - **넘어가는 고리**: 이세라 거울 조각에 비친 종루. 탈리가 조각을 셀마에게, 셀마가 기사단 척후병 이수에게 보낸다.
 - **의뢰인**: 셀마, 이수, 노르만, 신규 **엘사**(`elsa_supply`, 기사단 보급관, 단장이 종탑 선착장에 가 있는 동안 야영지를 맡음.
   `quest_npcs_ch4_5.yml`, 자리 `tundra_bellward_camp` [-8, -6], 스킨은 설원 호위 행사의 보급관 엘사와 같은 팩 스킨).
@@ -69,6 +73,7 @@
 | `ch5_06_hessa` | 68 | 모르 | 늪지기 사냥꾼 2(정예), `bog_matron_hessa` (-1300, 60) | 장신구 고르기 |
 | `ch5_07_thirty_eighth` | 69 | 모르 | 툰 장면(장부 읽기) → 보리 장면(선택) → 모르와 종 세기(갈림) | **선택** `quest.ch5.ledger`, `quest.ch5.done`, 칭호 `thirty_eighth_bell` 「서른여덟 번째 종」, 무기 고르기 |
 
+- **경험치**: 1번 0.6, 헤사 1.0, 마지막 0.85, 나머지 0.75. 서브 0.75(`mire_hessa_knife` 0.85).
 - **선택 플래그**
   - `quest.ch5.salve`: 1 = 직접 채집·연금(순례단 +20, 약초 채집 48·연금술 48 필요), 2 = 두꺼비 사냥.
   - `quest.ch5.ledger`: 1 = 순례단(오나)에 보냄(순례단 +50, 기사단 −20), 2 = 태움(기사단 +50, 순례단 −20),
@@ -104,7 +109,7 @@
 - **선행**: `ch6_01_last_page` 는 `requires.quests: [ch5_07_thirty_eighth]` + Lv.70. 그 뒤로 14개가 한 줄.
 - **선택**: `quest.ch6.lamps` 1 버섯 / 2 촉수(작은 선택). `quest.ch6.names` 1 모두 부른다(들꽃 +50, 기사단 +20)
   / 2 납 상자에 봉인(유리 상회 +60, 들꽃 −30, 골드) / 3 키트 이름만 돌려준다(경험치). `ch6_06b`·`ch6_07`·7장 `ch7_01b` 가 갈린다.
-- **경험치**: 장 합계 `xp_share` 2.1(+ 선택 보상 0.1) 그대로. 1·2번 0.1, 14번 0.25, 나머지 0.15.
+- **경험치**: 1번 0.5, 14번 0.9, 나머지 0.65. 서브 0.65(`deep_last_stone` 0.75). 서브까지 하면 레벨 제한에 사냥 없이 닿는다(`QuestPathTest`).
 - **끝**: `quest.ch6.done: 1`, 칭호 `name_returner`(이름 돌려준 사람).
 
 ## 7장 무너진 종탑 (Lv.85–100): 적막왕 (구현됨, 16개)
@@ -132,7 +137,7 @@
 - **선택**: `quest.ch7.metal` 1 주괴 / 2 파편(작은 선택). `quest.ch7.barge` 1 나무 / 2 가고일(작은 선택).
   `quest.ch7.serban` 1 두 이름 다(기사단 +60) / 2 대주교 세르반만(골드) / 3 아무것도 적지 않음(들꽃 +40).
   `quest.ch7.toll` 1 세엘이 친다(기사단 +50) / 2 내가 친다(경험치) / 3 걸어만 둔다(들꽃 +50, 기사단 −20).
-- **경험치**: 장 합계 `xp_share` 2.1(+ 선택 보상 0.1) 그대로. 1·2번 0.1, 10번 0.18, 16번 0.28, 나머지 0.12.
+- **경험치**: 1번 0.7, 10번(세르반) 1.2, 16번(벨카르) 1.2, 11~15번 0.4(97~99레벨에 몰려 있다), 나머지 0.85. 서브 0.85(`belfry_erased_record`·`belfry_quiet_stair` 1.0).
 - **끝**: `quest.ch7.velkar_down: 1`, `quest.ch7.done: 1`, 칭호 `bell_rehanger`(종을 다시 건 사람), 전설 목걸이 `amulet_belfry`.
 - **벨카르 복선**: `ch6_04c`(꽁지의 손바닥) → `ch7_06b`(세르반 장부의 같은 손, 하겐 할머니의 '맨손으로 주운 사내').
   벨카르 전투·엔딩을 만드는 쪽은 그의 왼손 둘째 손가락 끝 한 마디가 없다는 점을 맞춰 주면 된다.
@@ -150,6 +155,18 @@
   `quest.ch1.bran`, `quest.ch2.crew_told`, `quest.ch3.tali_*`, `quest.ch7.barge` 를 읽고, 엔딩 안에서
   `quest.ending.record`(벨카르를 뭐라고 기록할지)를 고른다. 끝나면 `quest.ending.seen`, `quest.ending.path` 가 선다.
 
+## 4~7장 서브 퀘스트 (지역마다 7개)
+1~3장처럼 지역마다 6~7개다. 레벨은 메인 레벨 제한 사이를 메우게 잡았고, 본편 사건을 말하는 퀘스트는 그 메인 퀘스트를 선행으로 건다.
+
+| 지역 | id (레벨, 의뢰인) | 비고 |
+|---|---|---|
+| 설원 | `tundra_wolf_count`(41, 이수) · `tundra_sled_meals`(42, 엘사) · `tundra_fan_silk`(44, 노르만) · `tundra_same_crest`(48, 이수) · `tundra_dan_whistle`(49, 이수) · `tundra_bell_post`(52, 노르만) · `tundra_empty_frame`(53, 노르만) | 선택 `quest.side.same_crest`, `quest.side.dan_whistle`(1 이수가 지님 / 2 누리에게). 단의 호루라기는 `ch4_03b` 선행, 서리 늑대 우두머리(정예) |
+| 늪 | `mire_leech_oil`(56, 툰) · `mire_new_oar`(57, 모르) · `mire_toad_glands`(60, 보리) · `mire_abbey_garden`(61, 보리) · `mire_thirty_seven`(64, 모르) · `mire_witch_recipe`(66, 보리) · `mire_hessa_knife`(68, 툰) | 선택 `quest.side.witch_book`, `quest.side.hessa_knife`(1 툰 / 2 보리 / 3 늪에). 약초칼은 `ch5_06_hessa` 선행 |
+| 심연 | `deep_three_names`(72, 그렌) · `deep_rope_pegs`(73, 니코) · `deep_wall_crawlers`(75, 그렌) · `deep_line_seven`(77, 마그다) · `deep_stair_names`(78, 에델) · `deep_spoken_name`(80, 에델) · `deep_last_stone`(84, 그렌) | 선택 `quest.side.three_names`, `quest.side.spoken_name`(1 내가 부름 / 2 에델이 직접 / 3 듣기만). 마지막 돌은 `ch6_07_amur` 선행 |
+| 종탑 | `belfry_count_tolls`(86, 세엘) · `belfry_dropped_crates`(88, 하겐) · `belfry_crown_shard`(90, 루포) · `belfry_blindfolds`(92, 카야) · `belfry_bolt_bronze`(93, 루포) · `belfry_erased_record`(96, 세엘) · `belfry_quiet_stair`(98, 하겐) | 선택 `quest.side.crown_shard`, `quest.side.blindfolds`(1 훈련 / 2 태움). 계단은 `ch7_06_serban` 선행, 오라클장(정예) |
+
+- 새 선택마다 도감 한 편(`codex/lore_choices.yml` 176~185)과 의뢰인 뒷대사(이수·툰·에델·카야 start 노드)가 있다.
+
 ## 쓰기 전에 확인할 것
 - 의뢰인 NPC 추가는 `content/npcs/quest_npcs*.yml` + 같은 이름의 `content/dialogues` 파일(인사 노드에 `extensions: true`).
 - 장 마지막 퀘스트는 칭호(`content/titles`, 이름표 이름 `quest.title_name.<id>`)와 성장 업적 `prog_chapter_<N>` 을 함께 둔다.
@@ -157,7 +174,7 @@
   (6장 `quest.ch6.names` 는 `ch6_06` 에서 서지만 대사는 `ch6_07_amur` 완료 뒤에 나온다). 7장 사람들(세엘·하겐·카야·루포)은
   `ch7_08_velkar` 완료 뒤 `greet_after` 로 넘어간다(1장 브리타·3장 셀마의 `greet_after` 와 같은 자리).
 - 서브 퀘스트가 본편 사건을 말하면 그 사건의 메인 퀘스트를 선행으로 건다(1~3장과 같은 방식, 예: `tundra_bell_post` ← `ch4_03`).
-- 도감 `order` 는 장 순서대로 겹치지 않게 쓴다: 공통·1~3장 1~42, 모험 101~130, 1~3장·서브 선택 140~175, 4·5장 300~318, 6·7장 320~346, 엔딩 350~356.
+- 도감 `order` 는 장 순서대로 겹치지 않게 쓴다: 공통·1~3장 1~42, 모험 101~130, 1~3장·서브 선택 140~185, 4·5장 300~318, 6·7장 320~346, 엔딩 350~356.
 - 7장 마지막은 `dungeon_clear` 대신 `kill velkar` 로 썼다(위 벨카르 전투 참고). 엔딩 이후 플래그는 `quest.ending.*`.
 - 의뢰인 NPC 위치는 거점 앵커만 받으므로 6~7장 NPC 는 길잡이돌 오프셋으로 놓았다.
 - `craft` 목표의 레시피 검사는 콘텐츠 레지스트리도 본다(전문직 뷰가 퀘스트 검사보다 늦게 갱신될 수 있음).
