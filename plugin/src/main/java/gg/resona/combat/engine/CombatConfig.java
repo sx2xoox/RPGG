@@ -51,7 +51,7 @@ public record CombatConfig(
                 Math.clamp(c.getDouble("life-steal.per-hit-cap", 0.1), 0, 1),
                 Math.clamp(c.getDouble("potions.heal-factor", 1.0), 0, 5),
                 Math.clamp(c.getDouble("potions.regen-factor", 0.5), 0, 5),
-                Math.clamp(c.getDouble("death.xp-penalty", 0.05), 0, 1),
+                Math.clamp(c.getDouble("death.xp-penalty", 0.02), 0, 1),
                 c.getString("death.debuff-effect", "disrupted_echo"),
                 (int) Math.round(Math.clamp(c.getDouble("death.debuff-seconds", 30), 0, 3600) * 20),
                 Math.round(Math.clamp(c.getDouble("death.respawn-protection-seconds", 3), 0, 60) * 1000),

@@ -31,7 +31,7 @@ potions:
   regen-factor: 0.5
 
 death:
-  xp-penalty: 0.05
+  xp-penalty: 0.02
   debuff-effect: disrupted_echo
   debuff-seconds: 30
   respawn-protection-seconds: 3
