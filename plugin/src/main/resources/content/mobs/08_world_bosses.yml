@@ -14,10 +14,10 @@ herald_of_silence:
   body:
     hide_base: true
     shadow: 1.2
+    plate_lift: 0.4
     parts:
-      - {model: mob_body/herald, at: [0, 1.0, 0], scale: 1.0, walk: [mob_body/herald_a, mob_body/herald_b], attack: mob_body/herald_atk}
-      - {model: mob_body/herald_core, at: [0, 1.0, 0], scale: 1.0}
-      - {model: mob_body/herald_shards, at: [0, 1.0, 0], scale: 1.0, spin: 24}
+      - {model: mob_body/herald_of_silence_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/herald_of_silence_rm_a, mob_body/herald_of_silence_rm, mob_body/herald_of_silence_rm_b, mob_body/herald_of_silence_rm], attack: mob_body/herald_of_silence_rm_atk}
+      - {model: mob_body/herald_of_silence_shards_rm, at: [0, 1.5, 0], scale: 1.0, spin: 24}
   color: mythic
   resist: {void: 0.5}
   weakness: holy

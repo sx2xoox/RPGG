@@ -643,10 +643,10 @@ belfry_gargoyle_moss:
   codex: construct
   body:
     hide_base: true
-    pitch: true
     shadow: 0.6
+    pitch: true
     parts:
-      - {model: mob_body/gargoyle_moss, at: [0, 0.4, 0], scale: 1.0, walk: [mob_body/gargoyle_moss, mob_body/gargoyle_moss_up, mob_body/gargoyle_moss, mob_body/gargoyle_moss_down], attack: mob_body/gargoyle_moss_atk}
+      - {model: mob_body/belfry_gargoyle_moss_rm, at: [0, 0.4, 0], scale: 1, walk: [mob_body/belfry_gargoyle_moss_rm, mob_body/belfry_gargoyle_moss_rm_up, mob_body/belfry_gargoyle_moss_rm, mob_body/belfry_gargoyle_moss_rm_down], attack: mob_body/belfry_gargoyle_moss_rm_atk}
   loot: variant_belfry_gargoyle_moss
   gold: [46, 60]
   affix_count: 0
@@ -666,10 +666,9 @@ zealot_flagellant:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.25
+    plate_lift: 0.35
     parts:
-      - {model: mob_body/zealot_flagellant_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/zealot_flagellant_rig_a, mob_body/zealot_flagellant_rig_b], attack: mob_body/zealot_flagellant_rig_atk}
-      - {model: mob_body/zealot_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/zealot_flagellant_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/zealot_flagellant_rm_a, mob_body/zealot_flagellant_rm_b], attack: mob_body/zealot_flagellant_rm_atk}
   silent: true
   codex: cultist
   loot: variant_zealot_flagellant

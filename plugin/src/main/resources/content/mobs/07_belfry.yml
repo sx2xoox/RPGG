@@ -11,10 +11,9 @@ hush_zealot:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.25
+    plate_lift: 0.3
     parts:
-      - {model: mob_body/hush_zealot_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_zealot_rig_a, mob_body/hush_zealot_rig_b], attack: mob_body/hush_zealot_rig_atk}
-      - {model: mob_body/zealot_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/hush_zealot_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_zealot_rm_a, mob_body/hush_zealot_rm_b], attack: mob_body/hush_zealot_rm_atk}
   weakness: holy
   loot: zone_belfry_normal
   abilities:
@@ -37,10 +36,9 @@ hush_cantor:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.15
+    plate_lift: 0.3
     parts:
-      - {model: mob_body/hush_cantor_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_cantor_rig_a, mob_body/hush_cantor_rig_b], attack: mob_body/hush_cantor_rig_atk}
-      - {model: mob_body/cantor_mask, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/hush_cantor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_cantor_rm_a, mob_body/hush_cantor_rm_b], attack: mob_body/hush_cantor_rm_atk}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_belfry_normal
@@ -91,10 +89,10 @@ hush_executioner:
     - "형을 집행하기 전에 기도 대신 침묵을 1분 지킨다. 그 1분이 기회다."
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.5
+    plate_lift: 0.6
     parts:
-      - {model: mob_body/hush_executioner_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_executioner_rig_a, mob_body/hush_executioner_rig_b], attack: mob_body/hush_executioner_rig_atk}
-      - {model: mob_body/executioner_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/hush_executioner_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_executioner_rm_a, mob_body/hush_executioner_rm_b], attack: mob_body/hush_executioner_rm_atk}
 belfry_gargoyle:
   name: 종탑 가고일
   entity: phantom
@@ -110,10 +108,10 @@ belfry_gargoyle:
   codex: construct
   body:
     hide_base: true
-    pitch: true
     shadow: 0.6
+    pitch: true
     parts:
-      - {model: mob_body/gargoyle, at: [0, 0.4, 0], scale: 1.0, walk: [mob_body/gargoyle, mob_body/gargoyle_up, mob_body/gargoyle, mob_body/gargoyle_down], attack: mob_body/gargoyle_atk}
+      - {model: mob_body/belfry_gargoyle_rm, at: [0, 0.4, 0], scale: 1, walk: [mob_body/belfry_gargoyle_rm, mob_body/belfry_gargoyle_rm_up, mob_body/belfry_gargoyle_rm, mob_body/belfry_gargoyle_rm_down], attack: mob_body/belfry_gargoyle_rm_atk}
   resist: {physical: 0.85}
   loot: zone_belfry_normal
   lore:
@@ -133,12 +131,9 @@ hush_crossbowman:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.3
+    plate_lift: 0.35
     parts:
-      - {model: mob_body/hush_crossbowman_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_crossbowman_rig_a, mob_body/hush_crossbowman_rig_b], attack: mob_body/hush_crossbowman_rig_atk}
-      - {model: mob_body/hush_tunic, at: [0, 0.46875, 0], scale: 0.9375}
-      - {model: mob_body/hush_quiver, at: [-0.05, 1.1, -0.3], scale: 1}
-      - {model: mob_body/hush_kettle_hat, at: [0, 1.76875, 0], scale: 0.775}
+      - {model: mob_body/hush_crossbowman_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_crossbowman_rm_a, mob_body/hush_crossbowman_rm_b], attack: mob_body/hush_crossbowman_rm_atk}
   loot: zone_belfry_normal
   abilities:
     - {id: bolt_rain, type: projectile_volley, projectile: arrow, count: 4, spread: 30, speed: 1.6, cooldown: 11, cast: 1.0, coefficient: 0.8, range: [6, 24]}
@@ -160,9 +155,11 @@ hush_echo:
   codex: spirit
   body:
     hide_base: true
+    shadow: 0.3
     bob: 0.1
+    death: fade
     parts:
-      - {model: mob_body/hush_echo, at: [0, 0.5, 0], scale: 0.9, walk: [mob_body/hush_echo, mob_body/hush_echo_b]}
+      - {model: mob_body/hush_echo_rm, at: [0, 0.875, 0], scale: 1, walk: [mob_body/hush_echo_rm, mob_body/hush_echo_rm_b], attack: mob_body/hush_echo_rm_atk}
   resist: {void: 0.5}
   weakness: holy
   aura: {particle: soul, count: 1, spread: 0.3, speed: 0.01}
@@ -192,10 +189,10 @@ hush_vanguard:
     - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.5
+    plate_lift: 0.45
     parts:
-      - {model: mob_body/hush_vanguard_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_vanguard_rig_a, mob_body/hush_vanguard_rig_b], attack: mob_body/hush_vanguard_rig_atk}
-      - {model: mob_body/vanguard_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/hush_vanguard_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_vanguard_rm_a, mob_body/hush_vanguard_rm_b], attack: mob_body/hush_vanguard_rm_atk}
 grand_cantor:
   name: 오라클장
   entity: zombie_villager
@@ -212,11 +209,10 @@ grand_cantor:
   codex: cultist
   body:
     hide_base: true
-    shadow: 0.45
-    plate_lift: 0.75
+    shadow: 0.5
+    plate_lift: 0.9
     parts:
-      - {model: mob_body/grand_cantor_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/grand_cantor_rig_a, mob_body/grand_cantor_rig_b], attack: mob_body/grand_cantor_rig_atk}
-      - {model: mob_body/grand_cantor_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/grand_cantor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/grand_cantor_rm_a, mob_body/grand_cantor_rm_b], attack: mob_body/grand_cantor_rm_atk}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_belfry_elite
@@ -242,12 +238,10 @@ archbishop_serban:
   codex: cultist
   body:
     hide_base: true
-    shadow: 0.5
-    plate_lift: 0.9
+    shadow: 0.6
+    plate_lift: 1.0
     parts:
-      - {model: mob_body/archbishop_serban_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/archbishop_serban_rig_a, mob_body/archbishop_serban_rig_b], attack: mob_body/archbishop_serban_rig_atk}
-      - {model: mob_body/serban_rose, at: [0, 1.62, -0.42], scale: 1.0}
-      - {model: mob_body/serban_mitre, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/archbishop_serban_rm, at: [0, 1.35, 0], scale: 0.9, walk: [mob_body/archbishop_serban_rm_a, mob_body/archbishop_serban_rm, mob_body/archbishop_serban_rm_b, mob_body/archbishop_serban_rm], attack: mob_body/archbishop_serban_rm_atk}
   color: legendary
   resist: {void: 0.4}
   weakness: holy
