@@ -112,7 +112,7 @@ public record MobConfig(
         return new MobConfig(
                 List.copyOf(worlds),
                 y.getBoolean("natural-spawning.manage-gamerules", true),
-                y.getBoolean("natural-spawning.allow-passive-animals", true),
+                y.getBoolean("natural-spawning.allow-passive-animals", false),
                 y.getBoolean("spawner.enabled", true),
                 (int) clamp(y.getInt("spawner.interval-ticks", 20), 5, 200),
                 (int) clamp(y.getInt("spawner.max-spawns-per-cycle", 24), 1, 500),

@@ -222,6 +222,7 @@ public final class ResonaPlugin extends JavaPlugin {
         String res = "modules/" + id + ".yml";
         File f = new File(getDataFolder(), res);
         if (!f.exists() && getResource(res) != null) saveResource(res, false);
+        else refreshModuleFile(res, f);
         org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
         try (var in = getResource(res)) {
             if (in != null) {
@@ -231,6 +232,78 @@ public final class ResonaPlugin extends JavaPlugin {
         } catch (java.io.IOException ignored) {
         }
         return y;
+    }
+
+    /**
+     * Replaces a module file the owner never edited with this jar's copy, so changed defaults reach servers that
+     * already ran an older jar. "Never edited" means its hash is one this plugin wrote (recorded in
+     * {@code modules/.bundled.properties}) or one of the bundled versions shipped before that record existed
+     * ({@code modules/.history}). Edited files are kept and reported.
+     */
+    private void refreshModuleFile(String res, File f) {
+        try (var in = getResource(res)) {
+            if (in == null) return;
+            byte[] bundled = in.readAllBytes();
+            byte[] disk = java.nio.file.Files.readAllBytes(f.toPath());
+            String bundledHash = sha1Hex(bundled), diskHash = sha1Hex(disk);
+            File manifestFile = new File(getDataFolder(), "modules/.bundled.properties");
+            java.util.Properties manifest = new java.util.Properties();
+            if (manifestFile.exists()) {
+                try (var r = java.nio.file.Files.newBufferedReader(manifestFile.toPath())) {
+                    manifest.load(r);
+                }
+            }
+            if (diskHash.equals(bundledHash)) {
+                if (!bundledHash.equals(manifest.getProperty(res))) {
+                    manifest.setProperty(res, bundledHash);
+                    saveManifest(manifestFile, manifest);
+                }
+                return;
+            }
+            boolean untouched = diskHash.equals(manifest.getProperty(res)) || moduleHistory().contains(diskHash);
+            if (!untouched) {
+                getLogger().warning(res + " was edited on this server and is kept; compare it with the defaults of "
+                        + "this version (delete it to take the new defaults).");
+                return;
+            }
+            java.nio.file.Files.write(f.toPath(), bundled);
+            manifest.setProperty(res, bundledHash);
+            saveManifest(manifestFile, manifest);
+            getLogger().info(res + " updated to this version's defaults.");
+        } catch (java.io.IOException e) {
+            getLogger().warning("Could not refresh " + res + ": " + e.getMessage());
+        }
+    }
+
+    private java.util.Set<String> moduleHistory;
+
+    private java.util.Set<String> moduleHistory() throws java.io.IOException {
+        if (moduleHistory == null) {
+            java.util.Set<String> set = new java.util.HashSet<>();
+            try (var in = getResource("modules/.history")) {
+                if (in != null) {
+                    for (String line : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\\R")) {
+                        if (!line.isBlank()) set.add(line.strip());
+                    }
+                }
+            }
+            moduleHistory = set;
+        }
+        return moduleHistory;
+    }
+
+    private static void saveManifest(File file, java.util.Properties p) throws java.io.IOException {
+        try (var w = java.nio.file.Files.newBufferedWriter(file.toPath())) {
+            p.store(w, "SHA-1 of each module file as this plugin last wrote it");
+        }
+    }
+
+    private static String sha1Hex(byte[] b) {
+        try {
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(b));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public File jarFile() {

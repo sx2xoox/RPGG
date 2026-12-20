@@ -8,7 +8,7 @@ natural-spawning:
   # spawn_wandering_traders, spawner_blocks_work)을 끄고, 그래도 생긴 바닐라 적대 몹은 취소한다.
   manage-gamerules: true
   # 소·양 같은 수동 동물의 자연 생성 허용(spawn_mobs 규칙).
-  allow-passive-animals: true
+  allow-passive-animals: false
 
 spawner:
   enabled: true

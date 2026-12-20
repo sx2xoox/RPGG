@@ -119,6 +119,7 @@ final class CaravanEvent extends ActiveEvent {
             m.setAI(false);
             m.setInvulnerable(true);
             m.setSilent(true);
+            m.setInvisible(true); // only the custom cart is drawn: no vanilla animal on screen
             m.setCarryingChest(true);
             m.setTamed(true);
             m.setCollidable(false);

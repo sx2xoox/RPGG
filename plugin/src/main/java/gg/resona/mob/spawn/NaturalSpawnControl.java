@@ -89,4 +89,19 @@ public final class NaturalSpawnControl implements Listener {
         if (en.getPersistentDataContainer().has(Keys.NPC_ID)) return false;
         return en.getPersistentDataContainer().getKeys().isEmpty();
     }
+
+    /**
+     * A vanilla animal saved in the world from before {@code allow-passive-animals: false} (chunk generation or
+     * natural spawning). Anything a player or the plugin owns is kept: tamed, named, leashed, ridden or tagged.
+     */
+    public boolean isStrayVanillaAnimal(Entity en) {
+        if (rt.config.allowPassiveAnimals()) return false;
+        if (!(en instanceof org.bukkit.entity.Animals || en instanceof org.bukkit.entity.Ambient
+                || en instanceof org.bukkit.entity.WaterMob)) return false;
+        if (!rt.config.manageGamerules() || !rt.config.isRpgWorld(en.getWorld().getName())) return false;
+        if (en.customName() != null || !en.getPassengers().isEmpty() || en.getVehicle() != null) return false;
+        if (en instanceof org.bukkit.entity.Tameable t && t.isTamed()) return false;
+        if (en instanceof LivingEntity le && le.isLeashed()) return false;
+        return en.getPersistentDataContainer().getKeys().isEmpty();
+    }
 }

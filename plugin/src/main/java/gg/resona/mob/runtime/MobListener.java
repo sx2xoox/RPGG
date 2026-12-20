@@ -311,7 +311,7 @@ public final class MobListener implements Listener {
             en.remove();
             return 1;
         }
-        if (natural.isStrayVanillaHostile(en)) {
+        if (natural.isStrayVanillaHostile(en) || natural.isStrayVanillaAnimal(en)) {
             en.remove();
             return 1;
         }
