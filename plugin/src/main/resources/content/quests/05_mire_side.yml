@@ -35,7 +35,7 @@ mire_new_oar:
           chance: 0.2
           text: 모르의 노 찾기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 300
     gold_per_level: 10
     items:
@@ -72,7 +72,7 @@ mire_toad_glands:
           consume: true
           text: 역병 두꺼비 분비샘 모으기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 320
     gold_per_level: 10
     reputation: {wildbloom: 30}
@@ -115,7 +115,7 @@ mire_thirty_seven:
           count: 6
           text: 재투성이 종지기 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 360
     gold_per_level: 11
     reputation: {bellwardens: 25}
@@ -185,7 +185,7 @@ mire_witch_recipe:
           chance: 0.4
           text: 약초 장부 쪽 모으기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 400
     gold_per_level: 12
     reputation: {wildbloom: 30}
@@ -231,7 +231,7 @@ mire_leech_oil:
           chance: 0.35
           text: 기름주머니 챙기기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 300
     gold_per_level: 10
     reputation: {bellwardens: 15}
@@ -274,7 +274,7 @@ mire_abbey_garden:
           count: 8
           text: 기름 점액 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 340
     gold_per_level: 11
     reputation: {wildbloom: 25}
@@ -347,7 +347,7 @@ mire_hessa_knife:
           count: 6
           text: 재 늪지기 처치
   rewards:
-    xp_share: 0.85
+    xp_share: 0.65
     gold: 390
     gold_per_level: 12
     reputation: {wildbloom: 15}

@@ -42,7 +42,7 @@ ch5_01_ember_ferry:
           text: 잿빛 늪 도착
           marker: {waystone: mire_ember_ferry}
   rewards:
-    xp_share: 0.6
+    xp_share: 0.8
     gold: 300
     gold_per_level: 10
     items:
@@ -103,7 +103,7 @@ ch5_02_second_sled:
           chance: 0.35
           text: 보급 상자 되찾기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 320
     gold_per_level: 10
     reputation: {bellwardens: 25}
@@ -151,7 +151,7 @@ ch5_02b_ferry_knot:
           chance: 0.4
           text: 늪지기 밧줄 끊어 오기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 330
     gold_per_level: 10
     items:
@@ -235,7 +235,7 @@ ch5_03_ear_salve:
           consume: true
           text: 두꺼비 분비샘 모으기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 340
     gold_per_level: 11
     items:
@@ -315,7 +315,7 @@ ch5_03b_salt_for_herbs:
               - "말려 둔 분비샘 있어. 그걸로 개 볼게. 냄새는 참어. 니가 잡아 온 놈들 냄새여."
               - "…돌아봤어. 내 손뼉 소리에. 근디 코부터 막네. 귀가 뚫리니께 냄새도 맡아지는갑다."
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 350
     gold_per_level: 11
     reputation: {bellwardens: 15}
@@ -372,7 +372,7 @@ ch5_04_burnt_sound:
           chance: 0.3
           text: 기사단 명찰 찾기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 360
     gold_per_level: 11
     reputation: {bellwardens: 20, wildbloom: 20}
@@ -423,7 +423,7 @@ ch5_04b_three_tags:
               - "쪽지는 얀 글씨네. '셋은 귀를 안 막았다. 나는 막았다. 미안하다.' …바보. 막으라고 내가 챙겨 준 솜이잖아."
               - "얀한테 전해. 살아서 오면 밥 두 그릇이라고. 안 오면 내가 먹는다고."
   rewards:
-    xp_share: 0.75
+    xp_share: 1.05
     gold: 360
     gold_per_level: 11
     reputation: {bellwardens: 30}
@@ -482,7 +482,7 @@ ch5_05_plague_year:
           count: 10
           text: 역병 두꺼비 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 380
     gold_per_level: 12
     choice:
@@ -539,7 +539,7 @@ ch5_05b_toll:
           chance: 0.35
           text: 물어 간 동전 되찾기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 400
     gold_per_level: 12
     reputation: {wildbloom: 15}
@@ -596,7 +596,7 @@ ch5_05c_doorpost:
           count: 8
           text: 재 늪지기 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 410
     gold_per_level: 12
     choice:
@@ -642,7 +642,7 @@ ch5_06_hessa:
           text: 늪지기 대모 헤사 처치
           marker: {location: [-1300, 60]}
   rewards:
-    xp_share: 1
+    xp_share: 0.75
     gold: 420
     gold_per_level: 12
     choice:
@@ -770,7 +770,7 @@ ch5_07_thirty_eighth:
               - "서른다섯, 서른여섯, 서른일곱. 서른… 여덟."
               - "하나 늘었네. 할멈 몫이야. 이름 적힌 장은 보리가 떼어 갔다며. 이름은 안 팔렸으니 됐어."
   rewards:
-    xp_share: 0.85
+    xp_share: 0.65
     gold: 450
     gold_per_level: 13
     flags: {quest.ch5.done: 1}

@@ -30,7 +30,7 @@ rust_bark_roof:
           consume: true
           text: 녹철 나무껍질 모으기
   rewards:
-    xp_share: 0.6
+    xp_share: 0.55
     gold: 35
     gold_per_level: 3
 
@@ -65,7 +65,7 @@ rust_flume:
           count: 10
           text: 물길의 녹물 점액 처치
   rewards:
-    xp_share: 0.7
+    xp_share: 0.65
     gold: 40
     gold_per_level: 3
     items:
@@ -107,7 +107,7 @@ rust_golem_axes:
           chance: 0.4
           text: 벌목장 도끼 되찾기
   rewards:
-    xp_share: 0.8
+    xp_share: 0.7
     gold: 50
     gold_per_level: 3
     reputation: {wildbloom: 20}
@@ -145,7 +145,7 @@ rust_gear_samples:
           consume: true
           text: 녹슨 톱니바퀴 모으기
   rewards:
-    xp_share: 0.75
+    xp_share: 0.7
     gold: 45
     gold_per_level: 3
     items:
@@ -191,7 +191,7 @@ rust_ringing_map:
           text: 쇠나무 어귀 신전 울리기
           marker: {waystone: rustwood_gate}
   rewards:
-    xp_share: 0.95
+    xp_share: 0.85
     gold: 55
     gold_per_level: 4
 
@@ -251,7 +251,7 @@ rust_colossus_core:
           mob: scrap_colossus
           text: 고철 거인 처치
   rewards:
-    xp_share: 1.1
+    xp_share: 1
     gold: 70
     gold_per_level: 4
     choice:

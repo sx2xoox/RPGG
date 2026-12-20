@@ -30,7 +30,7 @@ tundra_wolf_count:
           count: 10
           text: 서리 늑대 처치
   rewards:
-    xp_share: 0.9
+    xp_share: 0.7
     gold: 200
     gold_per_level: 8
     reputation: {bellwardens: 25}
@@ -70,7 +70,7 @@ tundra_fan_silk:
           consume: true
           text: 서리 늑대 모피 모으기
   rewards:
-    xp_share: 0.9
+    xp_share: 0.7
     gold: 220
     gold_per_level: 8
     reputation: {bellwardens: 20}
@@ -134,7 +134,7 @@ tundra_same_crest:
           chance: 0.4
           text: 무음 기사 문장 떼어 내기
   rewards:
-    xp_share: 0.9
+    xp_share: 0.7
     gold: 250
     gold_per_level: 9
     reputation: {bellwardens: 20}
@@ -175,7 +175,7 @@ tundra_bell_post:
           count: 6
           text: 얼어붙은 오라클원 처치
   rewards:
-    xp_share: 0.9
+    xp_share: 0.7
     gold: 280
     gold_per_level: 10
     reputation: {bellwardens: 30}
@@ -221,7 +221,7 @@ tundra_sled_meals:
           chance: 0.4
           text: 산양 뒷다리 챙기기
   rewards:
-    xp_share: 0.9
+    xp_share: 0.7
     gold: 210
     gold_per_level: 8
     reputation: {bellwardens: 15}
@@ -292,7 +292,7 @@ tundra_dan_whistle:
           mob: pack_alpha
           text: 서리 늑대 우두머리 처치
   rewards:
-    xp_share: 1.05
+    xp_share: 0.8
     gold: 260
     gold_per_level: 10
     reputation: {bellwardens: 15}
@@ -336,7 +336,7 @@ tundra_empty_frame:
           count: 6
           text: 눈보라 망령 처치
   rewards:
-    xp_share: 0.9
+    xp_share: 0.7
     gold: 290
     gold_per_level: 10
     reputation: {bellwardens: 25}

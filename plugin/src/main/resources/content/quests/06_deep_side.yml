@@ -55,7 +55,7 @@ deep_three_names:
           chance: 0.3
           text: 놋쇠 광부 명찰 찾기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.5
     gold: 500
     gold_per_level: 14
     reputation: {bellwardens: 25}
@@ -94,7 +94,7 @@ deep_wall_crawlers:
           count: 10
           text: 벽거미 처치
   rewards:
-    xp_share: 0.65
+    xp_share: 0.5
     gold: 540
     gold_per_level: 14
 
@@ -139,7 +139,7 @@ deep_stair_names:
           chance: 0.4
           text: 이름 적힌 쪽지 모으기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.5
     gold: 600
     gold_per_level: 16
     reputation: {wildbloom: 40}
@@ -186,7 +186,7 @@ deep_rope_pegs:
           chance: 0.35
           text: 쇠말뚝 찾기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.5
     gold: 520
     gold_per_level: 14
     items:
@@ -229,7 +229,7 @@ deep_line_seven:
           chance: 0.3
           text: 놋쇠 측량 추 찾기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.5
     gold: 560
     gold_per_level: 15
     reputation: {glass_consortium: 20}
@@ -299,7 +299,7 @@ deep_spoken_name:
           count: 10
           text: 공허 촉수 처치
   rewards:
-    xp_share: 0.65
+    xp_share: 0.5
     gold: 600
     gold_per_level: 16
     reputation: {wildbloom: 20}
@@ -347,7 +347,7 @@ deep_last_stone:
           count: 6
           text: 벽거미 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.55
     gold: 660
     gold_per_level: 17
     reputation: {bellwardens: 25}

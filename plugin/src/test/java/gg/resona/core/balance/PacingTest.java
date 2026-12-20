@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Pins the played-hours pacing of the XP curves against the bundled quests, bounty, rift and constellation config
- * (GDD §12, docs/BALANCE.md "성장 속도"): 1→100 ≈ 34 h for a normal player who follows the story (the quests carry
- * the leveling, {@link QuestPathTest}), boards 4/5/6 ≈ 400 / 1,150 / 3,100 h after 100, resonance still paying past
+ * (GDD §12, docs/BALANCE.md "성장 속도"): 1→100 ≈ 54 h for a normal player who follows the story (the quests carry
+ * most of the leveling, {@link QuestPathTest}), boards 4/5/6 ≈ 400 / 1,150 / 3,100 h after 100, resonance still paying past
  * 5,000 h.
  */
 class PacingTest {
@@ -67,23 +67,24 @@ class PacingTest {
 
     @Test
     void normalPlayerReachesTheCapAlongTheStory() {
-        // The quests carry the leveling (QuestPathTest), so 1-100 is about the time the quests take plus a few hours
-        // of hunting where a level's quests fall short. Quest minutes come from their objectives (Pacing.questMinutes).
+        // The quests carry most of the leveling (QuestPathTest): 1-100 is the time the quests take plus short hunting
+        // stretches where a level's quests fall short, a little more of them in the late regions. Quest minutes come
+        // from their objectives (Pacing.questMinutes).
         double[] h = Pacing.hoursAtLevel(normal());
         String report = table(h);
         double questHours = questMinutes.values().stream().mapToDouble(Double::doubleValue).sum() / 60;
         System.out.printf("normal (quests alone %.1f h)%n%s", questHours, report);
-        assertTrue(h[100] >= 30 && h[100] <= 42, "1-100 " + h[100] + " h\n" + report);
-        // Quest minutes are counted now (talks, walks, kills), so the opening is the tutorial plus
-        // nine Lumen/fields quests: about 3 h, not the 0.5-1.5 h a hunting-only model gave.
-        assertTrue(h[10] >= 2.0 && h[10] <= 4.0, "1-10 stays a short opening: " + h[10] + " h\n" + report);
+        assertTrue(h[100] >= 50 && h[100] <= 60, "1-100 " + h[100] + " h\n" + report);
+        // Quest minutes are counted (talks, walks, kills), so the opening is the tutorial plus nine Lumen/fields
+        // quests: just under 3 h, above the 0.5-1.5 h a hunting-only model gave.
+        assertTrue(h[10] >= 1.0 && h[10] <= 3.0, "1-10 stays a short opening: " + h[10] + " h\n" + report);
         for (int i = 0; i < BANDS.length; i++) {
             double band = h[BANDS[i][1]] - h[BANDS[i][0]];
-            double floor = i < 3 ? 2 : 4;
+            double floor = i < 3 ? 3 : 7;
             assertTrue(band >= floor, "Lv." + BANDS[i][0] + " region takes at least " + floor + " h\n" + report);
         }
         // The late regions carry the bulk: they hold the most quests and the longest ones.
-        assertTrue(h[100] - h[40] > 0.6 * h[100], "tundra, mire, deep and belfry are the long haul\n" + report);
+        assertTrue(h[100] - h[40] > 0.7 * h[100], "tundra, mire, deep and belfry are the long haul\n" + report);
     }
 
     @Test
@@ -93,10 +94,10 @@ class PacingTest {
         double pure = Pacing.hoursAtLevel(new Pacing.Leveling(Pacing.FOCUSED_MOBS_PER_MINUTE, 0, Pacing.SESSION_MINUTES,
                 Balance.MAX_LEVEL, l -> 0, l -> 0, 1))[100];
         System.out.printf("focused %.1f h, pure hunting %.1f h, normal %.1f h%n", focused, pure, normal);
-        // Faster hunting only shortens the few hours between quests: the story itself sets the pace.
-        assertTrue(focused < normal && focused > 0.85 * normal, "focused " + focused);
+        // Faster hunting only shortens the stretches between quests: the story itself sets most of the pace.
+        assertTrue(focused < normal && focused > 0.7 * normal, "focused " + focused);
         // Skipping the story is the slow road (PathPacing pins the hunting-only paths on their own).
-        assertTrue(pure > 2.5 * normal, "pure hunting skips quests and bounties: " + pure);
+        assertTrue(pure > 1.7 * normal, "pure hunting skips quests and bounties: " + pure);
     }
 
     @Test
