@@ -213,7 +213,7 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 ### 4.4 성능 예산
 §2.4 측정값 기준. 리그 몬스터는 깨어 있는 몬스터만 계산(MobBrain 의 깨움과 같은 기준 — 플레이어 근처). 부품 수 상한: 일반 1–2, 정예 3, 보스 5.
 
-### 4.5 기반 엔티티 교체 (swap) — 본 세션 승인 필요
+### 4.5 기반 엔티티 교체 (swap) — 승인·구현 완료 (2026-12-19)
 약탈자 계열(vindicator·evoker·illusioner)과 마녀는 **장비 에셋 층을 그리지 않는다**(§2.1). 원본 몸을 입히는 길은 둘이다.
 1. **swap(권장)**: 콘텐츠 `entity` 를 사람형 렌더러로 바꾸고 S 를 입힌다 — 근접(vindicator) → `piglin_brute`(공격 시 도끼 드는 팔 자세가 같다),
    시전자(evoker·illusioner·witch) → `zombie_villager`(같은 주민형 몸 비례, 공격 시 두 팔을 앞으로 = 시전 자세, 장비 층 + 머리 층 + 손을 모두 그린다).
@@ -229,7 +229,7 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 ## 5. 몬스터별 외형 브리프
 
 기법 약어(§2): **S** 껍질(장비 에셋 층 + 3D 머리), **H** 머리·손(3D 머리 + 손 모델), **W** 늑대 몸 층(`wolf_body`), **R** 디스플레이 리그(몸 숨김 + 부품·프레임),
-**P** 바닐라 몸 + 디스플레이 부품, **swap→X** 기반 엔티티를 X 로 바꿔 S 를 쓰는 안(§4.5 — 본 세션 승인 필요, 거부되면 괄호 안 대안).
+**P** 바닐라 몸 + 디스플레이 부품, **swap→X** 기반 엔티티를 X 로 바꿔 S 를 쓰는 안(§4.5 — 승인·구현 완료).
 에셋 이름: 장비 에셋 `resona:mob_<id>`(콘텐츠 `asset: mob_<id>`), 3D 모델 `resona:mob_body/<이름>`, 손 모델 `resona:mob/<이름>`(기존 mob/* 와 같은 폴더).
 프레임 접미사: `_a`/`_b` 걸음 교대, `_atk` 공격, `_up`/`_down` 날갯짓, `_perch` 앉음. 크기는 현재 콘텐츠 `scale` 그대로(리그는 기반 크기를 따라 커진다).
 
@@ -391,7 +391,7 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
 |---|---|---|
 | R (리그, 몸 숨김) | 43 | silverfish 4 · endermite 1 · spider 7 · phantom 4 · hoglin 3 · zoglin 2 · slime 4 · magma_cube 2 · iron_golem 3 · vex 3 · enderman 3 · blaze 2 · parrot 2 · allay 1 · breeze 1 · ravager 1 |
 | S (사람형 몸 그대로) | 22 | zombie 10 · skeleton 6 · drowned 2 · piglin_brute 2 · husk 1 · zombie_villager 1 (이 중 3종은 + P 부품: 허수아비 장대, 물지게, 오르빈 얼음 결정) |
-| swap → S | 15 | vindicator 7 → piglin_brute, evoker 4 · illusioner 2 · witch 2 → zombie_villager (거부 시 H+P / 마녀는 P) |
+| swap → S | 15 | vindicator 7 → piglin_brute, evoker 4 · illusioner 2 · witch 2 → zombie_villager (완료 §6.8; 이세라는 숨긴 리그라 껍질 없이 기반만 교체) |
 | P (바닐라 몸 + 부품) | 10 | goat 4 · frog 4 · polar_bear 2 |
 | W (늑대 몸 층) | 7 | wolf 7 (`pack_alpha` 는 + P) |
 | H + P | 2 | pillager 2 |
@@ -581,8 +581,79 @@ API 가 들어오면: 콘텐츠 키 → jar + 팩 짝 빌드 → `--deploy-plugi
   녹슨 파수꾼·고철 거상·클로카라), 도적 줄, 늙은 숫양 뿔. 이후 회차는 상자 부하(load 35–60, 가용 메모리 1–3 GB, cgroup OOM)로 클라이언트가 접속 전에 죽었다.
   남은 줄은 `gen_mob_bodies_1.py` 주석의 명령으로 줄마다 돌린다(전체 스크립트 `mob_bodies_1_g2.yml` 은 `impl/` 를 통째로 지우므로 줄 단위로).
 
+### 6.8 기반 교체 swap 완료 (2026-12-19, 사용자 승인)
+대상 15종 전부 콘텐츠 `entity` 교체: 근접 7종(`field_bandit`·`bandit_duelist`·`bandit_captain`·`bandit_king_bran`·
+`hush_zealot`·`zealot_flagellant`·`rare_bell_thief`) vindicator → `piglin_brute`, 시전자 8종(`mirror_queen_isera`·
+`mire_witch`·`bog_matron_hessa`·`abyss_priest`·`abyss_hierarch`·`hush_cantor`·`grand_cantor`·`archbishop_serban`)
+evoker·illusioner·witch → `zombie_villager`. 석궁수 2종(`field_bandit_archer`·`hush_crossbowman`)은 조준 자세 때문에
+pillager 유지.
+
+- 껍질 14종 신규(`tools/pack/art/mob_bodies_swap.py` → `resourcepack/equipment/mob_bodies_swap.yml`,
+  `mob_field_bandit`·`mob_bandit_duelist`·`mob_bandit_captain`·`mob_bandit_king_bran`·`mob_hush_zealot`·
+  `mob_zealot_flagellant`·`mob_bell_thief`·`mob_mire_witch`·`mob_hessa`·`mob_abyss_priest`·`mob_abyss_hierarch`·
+  `mob_hush_cantor`·`mob_grand_cantor`·`mob_serban`): 기존 3D 머리·로브/망토 부품 아래 몸통·팔·손·다리를 덮는다.
+  이세라는 숨긴 전신 리그가 몸을 다 덮어 껍질 없이 기반만 교체(장비 층은 투명 기반 위에도 그려져 리그와 겹친다).
+- 머리 보정: 도적·광신도·종 도둑 머리에 피글린 귀를 덮는 넓은 옆판과 주둥이를 덮는 넓은 코 상자, 도적 얼굴 피부톤을
+  약탈자 회색에서 사람 피부로. 마녀 2종은 목 부품에 전용 얼굴을 그려 좀비 주민 얼굴이 안 보인다. 로브·드레스 부품은
+  0.9375 배율(약탈자·마녀 렌더러 축소)에서 실물 배율 1로 조정.
+- 소리: 교체 몹은 원래 기반 소리를 콘텐츠 `sounds`로 유지(vindicator·evoker·illusioner·witch ambient/hurt/death),
+  침묵 계열 3종은 기존 `silent` 유지, 세르반 사망 종소리 유지. 피글린·좀비 주민 소리는 나지 않는다.
+- 바닐라 행동 충돌 확인(코드 + 실전): 근접은 `MobBrain.vanillaAttack`이 피글린 브루트의 바닐라 근접을 그대로 쓰고
+  (약탈자와 같은 경로), 시전자는 뇌가 평타·능력을 운전하며 `MobListener`가 바닐라 목표 지정·주문 시전
+  (`EntitySpellCastEvent`)·물약 효과·발사체를 취소한다. 기반 자체가 바뀌어 소환사 송곳니·벡스, 마녀 물약, 환술사
+  분신·실명은 발생 경로가 없다. 좀비 주민 햇빛 연소와 피글린 좀비화는 `MobFactory`가 막고, 변환 이벤트도 취소된다.
+  환술사 숨김 불가 문제는 기반 교체로 해소됐다(독창자·독창자장 로브+껍질+가면, 파란 소매 없음).
+- 검수: 팩 `build.py --strict` 경고 0(7,757파일), 컴파일 메인 1,223 + 테스트 236, 테스트 1,213개 중 1개 실패
+  (`MobBodyContentTest` — 헤사 에셋 id 불일치) 수정 후 해당 테스트 통과. 서버 부팅 self-check OK(모듈 21/21,
+  콘텐츠 2,878 오류·경고 0). 실촬영 전/후 17종(대상 15 + 석궁수 2) `tools/client/scripts/mob_swap_qa.yml`,
+  실전 7종(도적·광신도·마녀·심연 사제·독창자·석궁수 2) `mob_swap_combat.yml`: 어그로·접근·평타·능력·석궁 조준·발사 확인.
+  이미지 `~/workspace/your_files/resona-previews/mobs-swap/{before,after,combat}/` + 콘택트시트 3장.
+
+### 6.9 전부 자체 제작 전환 (2026-12-20, 사용자 지시 "바닐라모델을 이상하게쓰지말고 자체 제작을 해 몬스터")
+swap 후에도 바닐라 몸·자세가 보이던 41종을 전부 디스플레이 리그(R)로 교체했다. 기반 엔티티는 AI·히트박스용으로만 쓰고
+`hide_base: true`로 숨긴다. 생성기 `tools/pack/art/mob_bodies_custom.py` → `mob_body/<id>_rig{,_a,_b,_atk}` 41종 164프레임,
+선언 `resourcepack/items/mob_bodies_custom.yml`, 미리보기 `resourcepack/build/previews/mob_bodies/custom/`.
+- 사람형 24종: 껍질(S) 22종(허수아비·벌목꾼 3·모래 망자 2·소금 과부·망루지기·매복꾼·무음 기사 3·언 성가대·순례자·
+  늪지기 2·종지기·광부 2·갱도 궁수·처형인·선봉대장)은 실촬영 판정에서 좀비 팔 뻗기·해골 활 자세·피글린 자세가
+  바닐라로 읽혀 전부 리그로 교체. 석궁수 2종(들판 도적 석궁수·교단 석궁수)도 조준 자세를 유지하는 자체 몸+머리
+  (기존 3D 모자)로 교체해 약탈자 얼굴이 사라졌다. 기존 3D 머리·손 모델·등 부품은 유지(투명 기반 위에도 그려짐),
+  장비 껍질 층은 콘텐츠에서 제거했다. 몸 색·무늬는 기존 껍질 스프라이트를 샘플링해 계열 정체성을 유지한다.
+- 늑대 7종: `wolf_body` 층 제거, 자체 네발 리그(대각선 다리 교대·꼬리 흔들림·공격 때 머리 숙임, 자칼 등 유리 파편,
+  들개·우두머리 목걸이). 염소 4종: 자체 몸(양털 등·수염·대각선 걸음·공격 머리 숙임) + 기존 뿔·양털 부품 유지.
+  개구리 4종: 자체 두꺼비 몸(눈 혹·접은 뒷다리), 걸음 프레임은 웅크림↔도약, 공격은 혀 내밀기 + 기존 등 부품 유지.
+  곰 2종: 자체 곰 몸(어깨 혹·굵은 다리), 공격 프레임은 일어서기 + 기존 가면·갈기 부품 유지.
+- 움직임 한계: 리그 공통으로 관절 애니메이션 없이 프레임 교대다. 늑대 앉기·개구리 혀의 바닐라 동작, 곰 일어서기의
+  연속 동작은 프레임으로 대체했다. 석궁은 바닐라 석궁 모델을 손에 든 채 조준 자세 리그와 맞춘다.
+
+### 6.10 마지막 14종 리그 교체 완료 (2026-12-20, 사용자 지시 "온리 모델링만으로 자체제작, AI·스킬 움직임도 제작")
+§6.8 swap 후에도 껍질+로브 부품으로 보이는 기반(piglin_brute/zombie_villager) 자세가 읽히던 마지막 14종을
+전부 자체 제작 리그로 교체했다. 이로써 **99종 전부 기반 숨김 리그**다(8번째 시전자 이세라는 §6.4부터 리그).
+생성기 `tools/pack/art/mob_bodies_custom.py` 확장(55종 220프레임, 기존 41종 모델 무변경 확인).
+- 근접 7종(`field_bandit`·`bandit_duelist`·`bandit_captain`·`bandit_king_bran`·`hush_zealot`·
+  `zealot_flagellant`·`rare_bell_thief`): 껍질 층 제거, `hide_base: true`. 걷기는 팔·다리 반대 교대,
+  공격 프레임은 무기 든 오른팔을 앞으로 수평으로 내리찍고 왼팔을 뒤로 던지는 런지 자세(기존 손 무기·3D 머리·
+  망토/맨틀/프레임 부품 유지(종 도둑 클로크는 리그를 덮어 제거, 허리 종은 리그에 그림) — 무기는 바닐라 피글린 스윙을 따라 같은 전방 위치로 온다).
+  광신도 2종은 로브 부품을 리그의 긴 치마 패널+금 중심선+보라 벨트로 대체, 채찍질꾼은 등 붉은 줄.
+- 시전자 7종(`mire_witch`·`bog_matron_hessa`·`abyss_priest`·`abyss_hierarch`·`hush_cantor`·
+  `grand_cantor`·`archbishop_serban`): 껍질+로브/드레스/제의 부품 제거, 종소매 커프+발목까지 긴 치마+
+  영대/앞치마/단추 등 정체성 악센트를 리그에 그림. **시전 프레임은 양팔 135° 상승**으로, 능력 시전 내내
+  (`cast != null`)와 기본 공격 발사 순간에 보인다(`MobBrain.drive`가 발사·휘두르기 시점에
+  `bodies.attack` 호출 — 기존에는 피해가 닿을 때만 번쩍였다). 향로·지휘봉·홀·국자·사발은 손 장비에서
+  리그에 베이킹해 올린 손을 따라간다(숨긴 좀비 주민 손 위치에 떠 있던 문제 제거). 머리·모자·바구니·
+  장미창 부품은 유지.
+- 피격은 리그 공통 10틱 붉은 틴트, 사망은 topple 쓰러짐(§4). 걷기·공격/시전·피격·사망 프레임은
+  `tools/client/scripts/mob_rigs_qa{,2,3}.yml`로 실촬영, 전후 이미지는
+  `~/workspace/your_files/resona-previews/playtest-fixes/mob-rigs/{before,after,combat}/`
+  (before = §6.8 swap 실촬영본, 같은 몸).
+- 전수 감사: `python3 tools/pack/audit_mob_bodies.py` — 99종 전부 기반 숨김, 껍질 에셋 0, 리그 모델·걷기·
+  공격 프레임 존재(예외 8종: squash 점액 6·태엽 딱정벌레·침묵 메아리는 설계상 공격 자세 없음).
+  같은 규칙을 `MobBodyContentTest.everyMobIsAFullyCustomRig`가 테스트로 강제한다.
+  바닐라 물건이 남은 곳은 석궁수 2종의 손 석궁 모델뿐이다(§6.9).
+- 검수: 팩 `build.py --strict` 경고 0(8,421파일). Gradle 데몬 연결 실패로 메인 전체 javac 컴파일 +
+  몹 테스트 79개 수동 실행 전부 통과(신규 감사 테스트 포함), jar는 새 클래스·콘텐츠·팩으로 교체 조립.
+
 ## 7. 위험 · 미해결
-- **약탈자 계열 swap 은 결정이 필요하다**(§4.5). 거부되면 15종이 H+P 로 가고, 바닐라 약탈자 얼굴·손·팔 일부가 남는다 — "바닐라 몸 0" 목표는 swap 없이 닿지 않는다.
+- ~~swap 15종의 자세~~: §6.10에서 마지막 14종까지 리그로 교체해 해소. 바닐라 몸·자세가 보이는 몹은 0종이다.
 - **리그 몬스터의 피격·사망 표현은 바닐라와 다르다.** 숨긴 몸에는 붉은 피격 색이 없어 부품에 10틱 붉은 틴트(`hurt: tint`)를 준다. 실제 클라이언트 확인은 §6.7.
 - **리그는 팔다리 관절 애니메이션이 없다**: 걸음·날갯짓은 2–3장 프레임 교대 + 변환 보간이다(펫·탈것과 같은 수준). 엔더맨·골렘처럼 큰 몸은 프레임을 3장(a/idle/b)으로 해 뚝뚝 끊기지 않게.
 - **비행 리그(팬텀·앵무새)**: 바닐라 팬텀은 몸 피치가 크게 변한다. `pitch: true` 부품은 피치까지 변환에 넣어야 하고, 승객 높이가 몸 방향과 함께 돌지 않는다 — 큰 날개는 몸 중심에 붙인다.

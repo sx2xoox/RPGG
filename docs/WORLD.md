@@ -706,7 +706,7 @@ Y 는 프로토타입 지형 기준 추정값(실제 생성 후 기록 값이 �
 |---|---|---|---|---|---|
 | 루멘 항구 | 허브 (0, 0) Y 66 | 순례자 (-120, 128) Y 72 | — | 허브 균열 광장(기존) | `lumen_plaza` (16, 16) |
 | 들판 | 갈대피리 (60, -330) Y 70 | 숫양 (-210, -500) Y 92 | 브란의 채석장 (-30, -600) | (420, -330) | `fields_wayside` (84, -312), `fields_old_mill` (-70, -392) |
-| 녹슨 숲 | 톱니골 (-830, -600) Y 76 | 사슴 (-960, -1010) Y 99 | 톱니 여왕의 둥지 (-760, -1440) | (-1000, -1280) | `rustwood_gate` (-800, -580), `rustwood_cog_hollow` (-718, -1262) |
+| 녹슨 숲 | 톱니골 (-830, -600) Y 76 | 사슴 (-960, -1010) Y 99 | 톱니 여왕의 둥지 (-760, -1440) | (-1000, -1280) | `rustwood_gate` (-800, -580), `rustwood_cog_hollow` (-684, -1264) |
 | 사구 | 오아시스 대상관 (960, -400) Y 72 | 전갈 (1190, -1000) Y 76 | 깨진 거울의 궁 (1320, -1360) | (1250, -170) | `dunes_oasis` (930, -380), `dunes_mirror_flats` (1250, -1250) |
 | 설원 | 종지기 야영지 (620, -1965) Y 165 | 늑대 (-430, -2100) Y 165 | 오르빈의 빙관 (120, -2200) | (860, -2100) | `tundra_bellward_camp` (600, -1935), `tundra_frozen_choir` (-790, -1975) |
 | 늪 | 잉걸 나루 (-1060, -120) Y 64 | 왜가리 (-990, -255) 수면, facing 216 | 헤사의 둥지 (-1300, 60) | (-1420, -1340) | `mire_ember_ferry` (-1040, -100), `mire_sunken_belltower` (-1420, -1060) |
@@ -937,6 +937,15 @@ StructureService (§8)  마을·석상·명소·다리·계단·신전 패드: B
 - 보스 투기장: `field` 하위 지역(title subtle, 이름 표시), 우선순위 15.
 - 미지: 래스터 밖 + 해안 200블록 밖 = `uncharted`.
 - `content/zones/regions.yml` 은 이 모양으로 바꾸고, 허브 하위 지역(훈련장·균열 광장)은 그대로.
+- **구현 상태(2026-12-19)**: 전 지역 전환 완료. 허브·들판·녹슨 숲·사구·설원·늪·심연·종탑·미지의 바다(여집합,
+  `priority: -1`)가 모두 layout 모양이고, 신전 15·부지 명소·숨은 장소 14 좌표가 layout 과 같다
+  (`ZoneContentTest.layoutRegionsMatchBuildSitesWaystonesAndPois` 가 전 부지·전 신전을 검사; 유리 호수 명소만
+  전갈 명소와 겹치지 않게 남동쪽 길목). 보스 투기장 하위 지역도 전부 있다(브란의 채석장·톱니 여왕의 둥지 포함).
+  아래 §18–§25 구현 기록의 "아직 동심원/옛 좌표" 서술은 그 시점 기록이다.
+- **옛 좌표 고아 구조물**: 신전은 정의 좌표가 기록과 다르면 다음 시작 때 옛 7×7 발자국을 먼저 정리한다
+  (대륙 월드 = 생성기 지형 복원, 그 밖 = 팔레트 재질 블록만 제거; `docs/modules/zone.md` §3.2).
+  부지 구조물은 원래 layout 좌표에 지어졌으므로 이전 대상이 아니고, NPC 는 비영속이라 신전 오프셋으로 따라간다.
+  mob 보스 앵커 7개와 퀘스트 마커 3개도 layout 투기장 `boss` 앵커로 옮겼다(2026-12-19, `MobContentTest.bossAnchorsMatchTheLayoutArenas`).
 
 ### 11.2 신전·명소
 - `content/waystones`·`content/points_of_interest` 는 사람이 쓰는 YAML(이름·설명 한국어)로 유지하되 좌표는 layout 과 같아야 한다.
@@ -950,7 +959,7 @@ StructureService (§8)  마을·석상·명소·다리·계단·신전 패드: B
 - mob 의 바닥 찾기는 `getHighestBlockYAt(MOTION_BLOCKING_NO_LEAVES)` 다. 그래서 x, z 만 돌려주는 `ZoneArea` 는 **위가 막힌 열을 아예 빼야 한다**:
   하늘섬 원 + 4 아래의 열(아니면 심연·사구 몹이 섬 위에 생긴다), 충돌구 벽의 3D 돌출 아래 선반 열, 다리·구조물 아래 열. 셀 목록은 생성기 함수로 만든다(청크 불필요).
 - 추가 제외: 능선 정상 안쪽 가장자리 12칸(밀려 떨어짐 방지), 레벨 낙차 경계(§1.4)의 길 교차점 48칸 안 고레벨 쪽, 잿빛 협곡 다리 아래 48칸.
-- mob 콘텐츠(minimal 변경): `content/spawn_groups/*` 의 보스 `anchors` 를 §4 투기장 좌표로 옮긴다. `modules/mob.yml zones.rings` 는 대체용으로 남지만 ZoneLookup 이 등록되면 쓰이지 않는다.
+- mob 콘텐츠: `content/spawn_groups/*` 의 보스 `anchors` 는 §4 투기장 플래너의 `boss` 앵커([x, y, z] 고정 높이)다. `modules/mob.yml zones.rings` 는 대체용으로 남지만 ZoneLookup 이 등록되면 쓰이지 않는다.
 
 ### 11.4 장식 제외 영역
 - 부지 반지름 + 12, 길 폭/2 + 3, 석상 시야 회랑(시점 → 석상 선분 반폭 6)에서는 바닐라 나무 장식을 끄고(청크 단위) FloraPopulator 가 풀·꽃만 깐다.
@@ -1470,7 +1479,7 @@ v5(`terrain_v5/`, 50장, 생성기 VERSION 2) 에서 보고 고친 것 → `terr
 - 지역: `oasis_caravanserai`(safe_town, world resona, 원기둥 (960, -400) 반지름 70, 우선순위 20), `shattered_mirror_palace`(field, world resona, 원기둥 (1320, -1360) 반지름 40, 우선순위 15, 제목 subtle, 레벨 없음 — 사구 레벨을 따름). 유리 사구 전체 모양은 아직 동심원.
 - 앵커(`plugins/Resona/zone/site_anchors.yml`): 대상관 `caravanserai.gate`·`caravanserai.court`·`innkeeper`·`quartermaster`·`merchant.<n>`·`warehouse.clerk`·`warehouse.door`·`trainer`·`training_yard`·`camel_pen`·`drover`·`pier`·`gate_north`·`door.<집>`,
   우물 `well_keeper`·`view`, 첨탑 `view`, 묻힌 대상 `view`·`cache`, 거울의 궁 `boss`·`entry`·`view`, 틈 `view`, 전망대 `view`, 유리 호수 `spur`.
-- 보스 생성 그룹(`spawn_groups/03_dunes.yml dunes_boss`)의 앵커는 아직 옛 평지 좌표 — 투기장 `boss` 앵커로 옮기는 것은 mob 콘텐츠 몫(§5, 다른 지역도 같음).
+- 보스 생성 그룹(`spawn_groups/03_dunes.yml dunes_boss`)의 앵커는 투기장 `boss` 앵커 (1320.5, 73, -1370.5)다(2026-12-19).
 
 ### 22.4 규칙 검사 (`build/dunes/DunesPlansTest`)
 사구 부지마다 계획이 있다(전갈은 석상 패키지), 같은 입력 → 같은 칸, 구리는 밀랍, 잎은 `persistent`, 옛 사슬 id 없음, 틱 도는 블록 엔티티 ≤ 20,
@@ -1539,7 +1548,7 @@ v5(`terrain_v5/`, 50장, 생성기 VERSION 2) 에서 보고 고친 것 → `terr
   도감 항목(`lore_bellringer_heron`)은 progression 몫이라 `codex` 를 비워 둠.
 - 지역: `ember_ferry`(safe_town, world resona, 원기둥 (-1050, -135) 반지름 66, 우선순위 20, 날씨 맑음), `hessas_brood`(field, world resona, 원기둥 (-1300, 60) 반지름 40, 우선순위 15, 제목 subtle). 잿빛 늪 전체 모양은 아직 동심원 — layout 래스터에서 늪 윤곽 다각형(25점)을 뽑아 보았으나(`MireSurvey` `RESONA_MIRE_REGION`) 동심원 검사(`ZoneContentTest` 고리 연속성·다른 지역 옛 좌표 신전이 다각형 안에 들어감)와 충돌해 넣지 않았다 — §11.1 의 `{type: layout}` 로 한꺼번에.
 - 앵커(`plugins/Resona/zone/site_anchors.yml`): 나루 `square`·`landing`·`jetty_end`·`ferry`·`mor`·`herbalist`·`captain`·`trainer`·`lookout`·`gate_causeway`·`view`·`view_lagoon`·`door.<집>`, 예배당 `view`·`belfry`·`door`, 종루 `view`·`bell`·`bori`·`door.bori`·`square`·`landing`, 잿더미 `view`·`summit`, 수도원 `view`·`nave`, 다리 `view`·`deck`·`underpass`, 둥지 `boss`·`entry`·`view`, 틈 `view`, 왜가리 `view1..3`·`drawing`·`close_a..d`.
-- 보스 생성 그룹(`spawn_groups/05_mire.yml mire_boss`)의 앵커는 아직 옛 좌표 — 둥지 `boss` 앵커 (-1299.5, 63, 60.5) 로 옮기는 것은 mob 콘텐츠 몫(사구와 같음).
+- 보스 생성 그룹(`spawn_groups/05_mire.yml mire_boss`)의 앵커는 둥지 `boss` 앵커 (-1299.5, 63, 60.5)다(2026-12-19).
 
 ### 23.4 규칙 검사 (`build/mire/MirePlansTest`, `build/HeronStatueTest`)
 늪 부지마다 계획이 있다(왜가리는 석상 패키지), 같은 입력 → 같은 칸, 구리는 밀랍, 잎은 `persistent`, 옛 사슬 id 없음, 진흙 맹그로브 뿌리에 물 잠김 없음, 틱 도는 블록 엔티티 ≤ 20,
@@ -1587,7 +1596,7 @@ v5(`terrain_v5/`, 50장, 생성기 VERSION 2) 에서 보고 고친 것 → `terr
 - 신전: `deep_rim` (-120, -912)·`deep_descent` (-30, -1070) — layout 자리(마을 광장·계단 발치)에 서지만 콘텐츠 좌표는 옛 동심원 자리 그대로(주석에 layout 좌표 — 늪과 같은 이유, §23.3).
 - 명소: 새 `entranced_mine`·`lantern_moth`·`the_clapper`(옛 동심원 안 좌표 + 주석에 layout 좌표, codex 는 progression 몫이라 비워 둠). 기존 `edge_of_quiet`·`priests_stair` 그대로.
 - 앵커(`plugins/Resona/zone/site_anchors.yml`): 마을 `plaza`·`view`·`guild`·`chief`·`guide`·`lift_top`·`lift_bottom`·`door.guild`·`door.shack0..5`·`door.slope0..1`, 계단 `head`·`head_down`·`village_foot`·`ledge40`·`ledge6`·`foot`·`view`, 종추 `entry`·`boss`(테 밖 r 23 — 평평한 바닥)·`view`·`jetty`, 사슬 곁 계단 `foot`·`top`, 고요 `view`, 갱도 `entrance`·`mouth`·`view`, 균열 `view`, 나방 `view1..3`·`drawing`·`close_a..d`.
-- 보스 생성 그룹(`spawn_groups/06_deep.yml deep_boss`)의 앵커는 아직 옛 좌표 — 종추 `boss` 앵커로 옮기는 것은 mob 콘텐츠 몫(사구·늪과 같음).
+- 보스 생성 그룹(`spawn_groups/06_deep.yml deep_boss`)의 앵커는 종추 `boss` 앵커 (130.84, -38, -1167.57)다(2026-12-19).
 
 ### 24.4 규칙 검사 (`build/deep/DeepPlansTest`)
 심연 부지마다 계획이 있다(나방은 석상 패키지), 같은 입력 → 같은 칸, 산화하는 구리는 밀랍(광석·원석 블록 제외), 잎은 `persistent`, 옛 사슬 id 없음, **따뜻한 빛 없음**(횃불·랜턴·모닥불·발광석…), 물 없음, 틱 도는 블록 엔티티 ≤ 20,
@@ -1635,7 +1644,7 @@ v5(`terrain_v5/`, 50장, 생성기 VERSION 2) 에서 보고 고친 것 → `terr
 - 신전: `belfry_last_landing` (520, -1490)·`belfry_broken_choir` (800, -1660) — layout 자리에 서지만 콘텐츠 좌표는 옛 동심원 자리 그대로(주석에 layout 좌표, §23.3 과 같은 이유). `map_slot` 을 layout 소켓에 맞춤(오라클석 7·선착장 16 — 이전엔 뒤바뀌어 있었음), 오라클석 `facing` south.
 - 명소: 새 `broken_choir`·`hushing_gargoyle`(문구 = §3.8 명소 문구)·`velkar_spire`(옛 동심원 안 좌표 + 주석에 layout 좌표, codex 는 progression 몫이라 비움), 기존 `crown_debris`·`last_bellwarden_grave`(숨김)에 layout 좌표 주석.
 - 앵커(`plugins/Resona/zone/site_anchors.yml`): 선착장 `arrival`·`square`·`seel`·`quartermaster`·`trainer`·`lookout`·`barge`·`bridge_west`·`bridge_east`·`cloud_bridge`·`view`·`view_high`, 오라클석 `square`·`lupo`·`organ`·`door`·`breach`·`bridge_west`·`bridge_east`·`view`, 종관 조각 `front`·`under`·`bridge_in`·`bridge_out`·`ring_top`, 무덤 `tomb`·`steps_start`·`steps_end`, 대성당 `boss`(단 맨 윗단)·`entry`·`nave`·`porch`·`view`·`view_bridge`·`terrace`·`view_apse`, 첨탑 `boss`(무대)·`entry`·`base`·`bridge`·`view`, 가고일 `view1..3`·`drawing`·`close_a..d`.
-- 보스 생성 그룹의 앵커를 대성당·첨탑 `boss` 앵커로 옮기는 것은 mob 콘텐츠 몫(다른 지역과 같음).
+- 보스 생성 그룹(`belfry_boss`)의 앵커는 대성당 `boss` 앵커 (1491.5, 234, -1959.5)다(2026-12-19). 첨탑(벨카르)은 월드 보스라 생성 그룹이 없다.
 
 ### 25.4 규칙 검사 (`build/belfry/BelfryPlansTest`)
 종탑 부지마다 계획이 있다(가고일은 석상 패키지), 같은 입력 → 같은 칸, 구리는 밀랍, 잎은 `persistent`, 옛 사슬 id 없음, 하늘에 물·용암 없음, 틱 도는 블록 엔티티 ≤ 20,

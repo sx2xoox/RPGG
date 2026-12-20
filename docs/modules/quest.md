@@ -83,13 +83,17 @@ KILL 이벤트의 ctx `zone`은 스폰 그룹에 적힌 문자열이라 별칭(`
 목표에 `shared: false` 를 쓰면 공유하지 않는다. 파티 정보는 `PartyHook`(social 모듈) 이 등록될 때만 쓴다.
 
 ### 표시
-- **HUD 추적기**: 추적 중인 퀘스트(최대 3, 일지에서 지정) 제목과 현재 목표, 보고 대상, 남은 시간.
+- **HUD 추적기**: 추적 중인 퀘스트(최대 3, 일지에서 지정) 제목과 현재 목표, 보고 대상, 남은 시간. 제목 줄은
+  종류마다 기호·라벨·색이 다르다(메인 = 금별 글리프 + 굵은 금색 `[메인]`, 서브 `[서브]`, 의뢰 `[일일]`/`[주간]`)
+  — 일지 밖에서도 메인이 메인으로 읽히게 한다. 일지 목록·대화 선택지·토스트의 퀘스트 이름도 같은 라벨을 쓴다.
 - **일지 보고**: 보고 NPC가 없는 퀘스트(`turn_in: none`)는 목표를 끝내면 바로 보상을 받는다. 선택 보상이 있거나
   가져갈 물품이 모자라 자동 보고가 안 되면 일지에서 그 퀘스트를 고른 뒤 가운데 아이콘(15번 칸)을 눌러 받는다.
-- **나침반**: 추적 퀘스트마다 `MarkerKind.QUEST` 표식. 보고 대기면 보고 NPC, 아니면 현재 목표의 `marker`
+- **나침반**: 추적 퀘스트마다 표식(메인 = `MarkerKind.QUEST_MAIN` 금 보석 + 별 새김, 그 외 `MarkerKind.QUEST` 주황 보석). 보고 대기면 보고 NPC, 아니면 현재 목표의 `marker`
   (없으면 talk 목표의 NPC, 단계 `marker`).
 - **토스트**: 수락, 목표 진행, 목표 완료, 다음 단계, 보고 가능, 완료, 시간 초과, 의뢰 만료, 남은 시간 경고.
 - **NPC 머리 위 표식**: `QuestMarkerProvider` 로 npc 모듈에 제공(받을 수 있음 / 반복 / 진행 중 / 보고 가능).
+  메인 퀘스트는 같은 !/?를 금 다이아 테두리 안에 넣은 표식(`icon.ui.quest_main_*`)이라 월드에서도 구분된다.
+  우선순위는 상태가 먼저(보고 > 수락 가능 > 반복 > 진행 중), 같은 상태에서는 메인이 서브를 이긴다.
   캐릭터별 결과를 `marker-cache-ms` 동안 재사용한다.
 
 ### 대화 연동
@@ -304,7 +308,7 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 | `menu.bg.journal` | 메뉴 배경 (176×222, 6줄 상자) | 일지 제목 배경. 없으면 기본 상자 |
 | `icon.ui.check` | 8×8 | 완료한 목표 줄 앞 체크 |
 | `icon.currency.<id>` | 8×8 | 보상 줄의 골드 / 의뢰 증표 |
-| `hud.compass.quest` | 나침반 표식 (hud 모듈 규격) | 추적 퀘스트 나침반 표식 |
+| `hud.compass.quest` / `quest_main` | 나침반 표식 (hud 모듈 규격) | 추적 퀘스트 나침반 표식(메인은 금 보석 + 별) |
 | screen `Art.navbar`, `Art.seat`, `Art.option` | screen 모듈 규격 | 게시판, 퀘스트 상세 화면 틀 |
 
 ### 10.2 신규 아이템 모델: `assets/resona/items/gui/...`, 텍스처 16×16
@@ -361,7 +365,7 @@ reroll-gold/reroll-gold-per-level/board-npc`, `bounty.daily|weekly.gold/gold-per
 | 의뢰 | `content/bounties/01`~`07` | 지역마다 일일 6 + 주간 5 = 77 |
 | 신규 NPC | `quest_npcs.yml` | `brita`, `selma` |
 
-장 넘김: 안내 퀘스트를 끝내면 미라가 `ch1_01_letter` 를 준다. 각 장 마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 준다.
+장 넘김: `ch1_01_letter` 는 선행 퀘스트 없이 미라가 준다(튜토리얼 QUEST 단계가 이 수락을 안내한다). 안내 퀘스트 `tut_first_day` 는 튜토리얼 GUIDE·TRAINING 단계와 겹치는 병행 퀘스트로, 메인 퀘스트의 선행 조건이 아니다. 각 장 마지막 퀘스트가 `quest.ch<N>.done` 플래그와 칭호를 준다. 이 연결은 `FirstMainQuestFlowTest` 가 고정한다.
 스토리 선택지 플래그: `quest.ch1.stones`, `quest.ch2.crew_told`, `quest.ch3.selma`, `quest.ch3.tali_alone|tali_paid|tali_promise`.
 
 ## 12. 테스트 (`src/test/java/gg/resona/quest`)

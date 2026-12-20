@@ -186,12 +186,12 @@ ActivityService act = plugin.services().require(ActivityService.class);
 | 투기장 | `arena.ArenaWorld`(빈 월드와 경기장 4면), `arena.ArenaService`(큐·경기·평점·PvP 규칙) |
 | 메뉴·명령 | `menu.ActivityMenu`(탭 5개), `command.ActivityCommands` |
 | 콘텐츠 | `content/fish_records`(17), `tournaments`(8), `commissions`(일일 53·주간 10), `explore_milestones`(15), `races`(7), `titles/activities.yml`(22), `shops/artisan_seals.yml`, `zones/arena.yml` |
-| 퀘스트 분기 | 메인 4개 장(1장 선돌·브란, 2장 명찰·심장 태엽, 3장 길잡이·장부)과 사이드 5개(`fields_old_ram`, `rust_colossus_core`, `mire_witch_recipe`, `deep_three_names`, `belfry_crown_shard`). 갈림 단계 7개(`ch1_07`, `ch2_06`, `ch3_06`). 선택값마다 도감 한 편(`codex/lore_choices.yml`, 30편). 뒷대사 NPC 10명(브리타·고드·오나·포포·도르카·피핀·셀마·보리·그렌·세엘) |
+| 퀘스트 분기 | 메인 4개 장(1장 선돌·브란, 2장 명찰·심장 태엽, 3장 길잡이·장부)과 사이드 7개(`fields_lost_sheep`, `fields_old_ram`, `rust_colossus_core`, `dune_guide_token`, `mire_witch_recipe`, `deep_three_names`, `belfry_crown_shard`). 갈림 단계 7개(`ch1_07`, `ch2_06`, `ch3_06`). 선택값마다 도감 한 편(`codex/lore_choices.yml`, 33편). 뒷대사 NPC 12명(브리타·고드·오나·포포·도르카·피핀·셀마·보리·그렌·세엘·탈리·이브라) |
 | 대화 연결 | 누리(`의뢰 게시판 관리인`): 장인 의뢰 → `commission_board`, 장인 인장 상점 `shop:artisan_seals`, 투기장 신청 → `arena_desk`. 메인 메뉴 아래 줄 50번 칸 `활동` |
 | 시험 | `ActivityLogicTest`, `CommissionMatchTest`, `BundledActivityContentTest`(검증기 0건·분량·만렙 시간), `ActivityLangTest`, `QuestBranchingTest`, `LumenActivitySitesTest`(허브 경주 코스·의뢰 게시판이 `HubPlanner` 의 빈 바닥 위인지) |
 
 성장 속도 시뮬레이션(`BundledActivityContentTest`, 기본 설정): 사냥 36.2시간, 낚시 61.2, 채집 63.2, 제작 60.3, 투기장 63.0. 모든 경로가
 사냥의 1.0–2.0배 안에 든다. 이를 맞추려고 `modules/profession.yml` 의 캐릭터 경험치 비율을 채집 1.0, 낚시 1.6, 제작 0.5 로 올렸다.
 
-알려진 한계: 퀘스트 일지의 단계 수는 고르지 않은 갈림 단계까지 센다.
-탐험 `zones` 마일스톤은 투기장 지역도 센다.
+퀘스트 일지의 단계 수와 진행률은 고르지 않은 갈림 단계를 빼고 센다(`Progression.visibleStep`).
+탐험 `zones` 마일스톤은 투기장 같은 PvP 지역을 세지 않는다(`ExploreService.countZones`).

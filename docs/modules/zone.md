@@ -11,11 +11,14 @@ WaystoneService waystones = plugin.services().require(WaystoneService.class);
 
 ## 1. 핵심 개념
 
-- **지역(zone)**: 모양(`ring`·`cuboid`·`cylinder`·`polygon`) + 종류 + 레벨 범위 + 규칙. 겹치는 곳은 `priority` 가 높은 지역,
-  같으면 면적이 작은 지역, 그다음 id 순으로 이긴다. 예: 허브 고리(10) 안의 훈련장 직육면체(20).
-- **기본 배치**: `(0, 0)` 중심 동심원. 루멘 항구 0–80, 속삭이는 들판 80–400(Lv.1–12), 녹슨 숲 400–800(12–25),
-  유리 사구 800–1200(25–40), 침묵의 설원 1200–1600(40–55), 잿빛 늪 1600–2000(55–70), 공허 심연 2000–2400(70–85),
-  무너진 종탑 2400–2800(85–100), 그 밖은 미지(uncharted, 진입 불가 — 부드러운 경계).
+- **지역(zone)**: 모양(`ring`·`cuboid`·`cylinder`·`polygon`·`layout`) + 종류 + 레벨 범위 + 규칙. 겹치는 곳은 `priority` 가 높은 지역,
+  같으면 면적이 작은 지역, 그다음 id 순으로 이긴다. 예: 루멘 항구(10) 안의 훈련장 직육면체(20).
+- **기본 배치**: 대륙 지역은 전부 `world/layout.yml` 레이아웃 모양(`{type: layout, region: <id>}`, `docs/WORLD.md` §11.1)이다.
+  지형 래스터의 지역 층을 그대로 쓰므로 지형·바이옴·지역 판정이 일치하고, 레벨 기울기는 layout 의
+  `regions.<id>.level`(입구 → 출구)을 따른다. 루멘 항구(허브), 속삭이는 들판(Lv.1–12), 녹슨 숲(12–25),
+  유리 사구(25–40), 침묵의 설원(40–55), 잿빛 늪(55–70), 공허 심연(70–85), 무너진 종탑(85–100, 하늘섬+회랑, `min_y` 165),
+  미지의 바다(`region: uncharted` = 래스터에서 지역이 없는 곳의 여집합, `priority: -1`, 진입 불가 — 부드러운 경계).
+  마을·보스 투기장 하위 지역은 원기둥(`world: resona`, 우선순위 20/15)으로 얹는다.
 - **종류(type)와 기본 규칙**
 
   | type | pvp | 몹 자연 생성 | 건축 | 낙하 피해 | 진입 | 진입 연출 |
@@ -97,6 +100,8 @@ rustwood:
   # {type: cuboid, min: [x, y, z], max: [x, y, z]}              양 끝 블록 포함
   # {type: cylinder, center: [x, z], radius: 12, min_y: 60, max_y: 90}
   # {type: polygon, points: [[x, z], [x, z], [x, z]], min_y: 0, max_y: 255}
+  # {type: layout, region: ashen_mire}  # world/layout.yml 지역 모양(지형 래스터 지역 층, 종탑은 하늘섬+연결 회랑,
+  #                                     # uncharted 는 지역 없는 곳의 여집합). 레벨 기울기는 layout 의 regions.<id>.level
   # outer: infinite 가능. min_y/max_y 는 블록 높이(포함), 생략 시 무제한(cuboid 는 필수)
   color: primary               # 이름 팔레트 색(기본: 종류별)
   aliases: [rustwood_old]      # 다른 모듈이 쓰는 id. 첫 항목은 mob 지역 id
@@ -130,10 +135,10 @@ rustwood:
 rustwood_gate:
   name: 녹슨 문 신전
   zone: rustwood               # 필수. 정식 지역 id(별칭 불가 — 검증기가 알려 줌)
-  location: [470, 120]         # [x, z] = 지면 자동 배치(처음 높이를 재고 월드에 기록) / [x, y, z] = 바닥 블록 높이 고정
+  location: [-800, -580]       # [x, z] = 지면 자동 배치(처음 높이를 재고 월드에 기록) / [x, y, z] = 바닥 블록 높이 고정
   world: ""
-  facing: west                 # 코어 → 도착 지점 방향
-  map_slot: 19                 # menu.bg.waystones 소켓 번호(2,3,7,16,13,22,19,28,24,33,30,31,36,37,40,41) 또는 -1
+  facing: east                 # 코어 → 도착 지점 방향
+  map_slot: 28                 # menu.bg.waystones 소켓 번호(2,3,7,16,13,22,19,28,24,33,30,31,36,37,40,41) 또는 -1
   starter: false               # true = 모든 캐릭터 자동 공명(부활 기본값)
   palette: ""                  # 다른 지역 팔레트 사용 시 지역 id
   build: true                  # false = 직접 지은 신전(블록 생성 안 함, 코어 위치만 사용)
@@ -143,14 +148,20 @@ rustwood_gate:
 중앙 받침(y+1)·코어(y+2)·결정(y+3)이 상호작용 블록.
 지형은 바닥 아래를 메우고 위 6칸을 비운다. 상태(바닥 높이·팔레트 서명)는 월드 PDC `resona:zone_state_gz`(gzip JSON 바이트 — NBT 문자열은 65,535 바이트에서 막혀 부지 발자국이 쌓이면 월드 저장이 실패하던 것을 고침, 옛 문자열 `resona:zone_state` 는 읽은 뒤 지움)에 저장되어
 `--fresh` 로 플러그인 데이터를 지워도 다시 짓지 않는다. 팔레트가 바뀌면 다음 시작 때 다시 짓는다.
+**신전 좌표가 바뀌면**(콘텐츠·런타임 정의 이동) 기록된 옛 자리의 신전은 고아로 보고 다음 시작 때 정리한다:
+새 자리 건설보다 먼저 대기열에 넣어, RPG 대륙 월드에서는 7×7 발자국과 기초 채움을 생성기 지형으로 되살리고
+(구조물 재건설 복원과 같은 방식, `docs/WORLD.md` §8), 그 밖의 월드에서는 발자국 안에서 신전 팔레트 재질의
+블록만 지운다(지면으로 다진 기초 패치는 남음). 기록 서명이 없으면(플러그인이 짓다 만 신전) 건드리지 않는다.
+정리 도중 서버가 멈추면 기록이 옛 자리를 그대로 가리켜 다음 시작 때 다시 시도한다. NPC 는 비영속 엔티티라
+신전 기준 오프셋으로 새 자리에 다시 서고, 옛 엔티티는 고아 제거가 치운다.
 
 ### 3.3 명소 (`content/points_of_interest/*.yml`)
 ```yaml
 iron_oak:
   name: 쇠참나무 고목
   zone: rustwood
-  location: [610, 40]        # [x, z] 또는 [x, y, z](y 기준 ±height 안에서만)
-  radius: 14                   # 2..128
+  location: [-660, -800]     # [x, z] 또는 [x, y, z](y 기준 ±height 안에서만)
+  radius: 18                   # 2..128
   height: 24
   codex: lore_iron_oak         # 발견 시 도감 항목(progression 모듈 소유), REACH context 로 전달
   discovery_xp: 0
@@ -269,15 +280,17 @@ cost{base 20·per-block 0.08·min 10·max 2000·cross-world 500·remote-multipli
 허브·신전은 바닐라 블록으로 절차 생성하므로 리소스 팩 에셋이 필요 없다. 사운드는 바닐라 키(종·구리·자수정).
 
 ## 11. 번들 콘텐츠
-- 지역 13: 허브 3(루멘 항구·훈련장·균열 광장), 사냥터 링 7, 미지 1, RPG 대륙 월드 전용 2(등불곶 `lumen_lantern_point`, 갈대피리 마을 `reedpipe_village`).
-- 신전 15: 허브 1(시작) + 지역별 2.
-- 명소 19 이상(숨김 1), 모두 도감 id `lore_*`. 등불곶 `listening_pilgrim` 은 `world: resona` 전용.
+- 지역 27: 허브 3(루멘 항구·훈련장·균열 광장), 레이아웃 사냥터 7, 미지 1, RPG 대륙 월드 전용 하위 지역 16
+  (등불곶, 마을 7, 보스 투기장 8).
+- 신전 15: 허브 1(시작) + 지역별 2. 좌표·`facing`·`map_slot` 은 `world/layout.yml` 신전과 같다(검사 있음).
+- 명소 56(숨김 14). 부지 명소는 layout 부지 좌표와 같고(유리 호수만 남동쪽 길목으로 비킴), 도감 id `lore_*` 는
+  있는 것만 연결한다(신규 명소 도감은 progression 몫). 등불곶 `listening_pilgrim` 은 `world: resona` 전용.
 - 메시지 `lang/ko_kr/zone.yml`.
 
 ## 12. 테스트
 `src/test/java/gg/resona/zone/`: 도형(경계 포함/제외, 표본·중심), `ZoneIndex`(우선순위, 면적, 높이 띠, 음수 좌표, 캐시 한도,
-경계 청크), `PointIndex`, 이동 비용, 나침반, 위험도, 발견 경험치, 번들 콘텐츠(오류·경고 0, 링 연속성, 모든 좌표의 소유 지역,
-mob 링 id/반경 일치, 신전·명소 위치), 블록 계획(키 패킹, 회전, 울타리·벽·판유리 연결, 축 상태, 신전·허브 계획의 블록 이름과
+경계 청크), `PointIndex`, 이동 비용, 나침반, 위험도, 발견 경험치, 번들 콘텐츠(오류·경고 0, 레이아웃 지역·레벨 연속성, 모든 좌표의 소유 지역,
+mob 링 폴백 id, layout 부지·신전·명소 좌표 일치, 레벨 기울기), 블록 계획(키 패킹, 회전, 울타리·벽·판유리 연결, 축 상태, 신전·허브 계획의 블록 이름과
 상태·앵커), 언어 키(사용된 모든 `zone.*` 키 존재, 팔레트 색만, 어투).
 `build/RestoreFootprintTest`: 재건설 복원이 옛 계획이 쓴 열만 되살림(넓고 성긴 부지의 bbox 안 마을은 그대로), 다음 버전 footprint 가 옛 열을 이어받음, footprint 없는 옛 기록은 허브 원판을 건드리지 않음.
 `HubTownTest`: 허브 줄집 — NPC 자리(앵커 + `content/npcs/lumen_harbor.yml` 오프셋)가 비어 있음, 문 18개 이상이 빈 땅으로 열림, 북쪽 대로·서쪽 길·안벽 길이 막히지 않음, 대로·항구 양쪽에 집이 있음.

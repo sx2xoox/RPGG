@@ -36,7 +36,7 @@
   서버의 `modules/npc.yml` 에 `nameplate.npc` 키가 없으면 번들 기본값을 쓴다(`npc: {}` 로 모두 끈다).
 - 표식: `visibleByDefault=false` `TextDisplay`, 퀘스트 표식 상태 × 거리 단계(A–E)마다 하나씩 필요할 때 만든다. 플레이어에게는 자기 상태와 자기 이름표 단계의 것만
   `showEntity`. 단계마다 배율이 다르고(0.6 … 7.0) 그 단계 판 위에 놓인다. E(32–48)는 판 없이 표식만.
-  글리프 `icon.ui.quest_available / quest_turnin / quest_in_progress / quest_repeatable`, 없으면 `npc.marker.*` 글자. 1초마다 위아래로 살짝 흔들림(보간 20틱).
+  글리프 `icon.ui.quest_available / quest_turnin / quest_in_progress / quest_repeatable`와 메인 퀘스트용 금 다이아 테두리 변형 `icon.ui.quest_main_*`, 없으면 `npc.marker.*` 글자(메인은 ★를 얹음). 1초마다 위아래로 살짝 흔들림(보간 20틱).
 - 고아 정리: 청크 엔티티가 로드될 때(`EntitiesLoadEvent`) 이 모듈 PDC를 단 엔티티 중 지금 관리 중이 아닌 것은 지운다(크래시로 남은 것 포함).
 
 ### 자리 잡기
@@ -259,6 +259,7 @@ garon:
 | `icon.ui.npc_rift` | 9×9 | 균열 관리인 |
 | `icon.ui.quest_available` / `quest_repeatable` | 8×9 | 머리 위 표식(× 단계 배율 `nameplate.bands[].marker`) |
 | `icon.ui.quest_in_progress` / `quest_turnin` | 9×9 | 머리 위 표식 |
+| `icon.ui.quest_main_available` / `quest_main_turnin` / `quest_main_in_progress` | 13×13 | 메인 퀘스트 머리 위 표식(!/? + 금 다이아 테두리) |
 | (아이콘 없음) | — | 그 밖의 주민·필드 NPC: 이름표 둘째 줄은 역할 글자만 |
 | `screen.portrait.frame` | 57×60 | 대화 화면 초상 틀 |
 | `screen.portrait.unknown` | 49×48 | 초상이 없는 NPC 대체 |
