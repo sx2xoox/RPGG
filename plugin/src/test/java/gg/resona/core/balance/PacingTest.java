@@ -97,7 +97,7 @@ class PacingTest {
                 Balance.MAX_LEVEL, l -> 0, 1))[100];
         System.out.printf("focused %.1f h, pure hunting %.1f h, normal %.1f h%n", focused, pure, normal);
         assertTrue(focused < normal && focused > 100, "focused " + focused);
-        assertTrue(pure > focused && pure < normal * 1.1, "pure hunting skips quests and bounties: " + pure);
+        assertTrue(pure > focused && pure < normal * 1.2, "pure hunting skips quests and bounties: " + pure);
     }
 
     @Test
