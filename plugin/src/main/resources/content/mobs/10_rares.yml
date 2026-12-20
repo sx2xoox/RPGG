@@ -184,11 +184,9 @@ rare_toad_king:
   codex: beast
   body:
     hide_base: true
-    shadow: 0.5
-    frog_variant: cold
+    shadow: 0.9
     parts:
-      - {model: mob_body/rare_toad_king_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rare_toad_king_rig_a, mob_body/rare_toad_king_rig_b], attack: mob_body/rare_toad_king_rig_atk}
-      - {model: mob_body/toad_king_crown, at: [0, 0.44, 0.09], scale: 1}
+      - {model: mob_body/remake/rare_toad_king, at: [0, 0.2426, 0.0], scale: 0.4853, walk: [mob_body/remake/rare_toad_king_a, mob_body/remake/rare_toad_king, mob_body/remake/rare_toad_king_b, mob_body/remake/rare_toad_king], attack: mob_body/remake/rare_toad_king_atk}
   loot: rare_mire
   gold: [120, 170]
   affix_count: 0
@@ -234,9 +232,11 @@ rare_lamp_eater:
   knockback_resist: 0.6
   codex: aberration
   body:
-    shadow: 0.45
+    hide_base: true
+    shadow: 0.6
+    plate_lift: 0.2
     parts:
-      - {model: mob_body/lamp_eater, at: [0, 1.25, 0], scale: 1, walk: [mob_body/lamp_eater_a, mob_body/lamp_eater_b], attack: mob_body/lamp_eater_atk}
+      - {model: mob_body/remake/rare_lamp_eater, at: [0, 0.7013, 0.0], scale: 1.4025, walk: [mob_body/remake/rare_lamp_eater_a, mob_body/remake/rare_lamp_eater_b], attack: mob_body/remake/rare_lamp_eater_atk}
   loot: rare_deep
   gold: [150, 200]
   affix_count: 0

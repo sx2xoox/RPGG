@@ -324,3 +324,45 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 | frozen_chorister | 성가대 로브 위 서리 흰 중백의, 노래하다 얼어붙은 벌린 입의 고드름, 얼어붙은 찬송가집 | 흔들기, 두 팔 벌린 시전(얼음 파편) |
 | frostbitten_pilgrim | 등짐에 눈 쌓인 순례자, 털 두른 두건·고드름 수염, 종 달린 지팡이 | 지팡이 짚고 걷기, 지팡이 내려치기 |
 | rime_wing | 눈보라 맹금, 서리 깃 끝의 긴 날개, 하얀 맹금 얼굴(부유·피치) | 날갯짓 up/down, 급강하 공격, 사라지는 죽음 |
+
+## 6. 진행 — 배치 3 (잿빛 늪 + 공허 심연, 28종 완료)
+
+- 생성기: `tools/pack/art/mob_remake_mire.py`, `tools/pack/art/mob_remake_deep.py`, 공용 도우미 `tools/pack/art/mob_remake_kit_md.py`
+  (좌표 −16..32 자동 클램프·발 아래 금지, 키 큰 몹은 `k` 축척으로 그려서 맞춤). 실행: `python3 tools/pack/art/mob_remake_mire.py [--no-yaml] [id...]`
+  — 모델·텍스처·`resourcepack/items/mob_remake_{mire,deep}.yml`을 쓰고, 해당 몹의 `body:` 블록을 키(`height`/`ps`)로부터 다시 계산해 교체한다.
+- 모델 id: `mob_body/remake/<id>` (+ `_a` `_b` `_c` 걷기, `_atk` 공격/시전, 까마귀는 `_up` `_down`). 예전 `mob_body/<id>_rig`·`neck` 모델은 선언만 남고 더 이상 쓰이지 않음(분리 삭제는 별도 정리).
+- 점액(`ember_ooze*`, `null_ooze*`)은 squash 몹이지만 `_atk` 프레임도 있다. `audit_mob_bodies.py` NO_ATTACK_OK / `MobBodyContentTest` noAttackPose 목록은 공유 목록이라 손대지 않음 — 리드가 정리.
+
+### 6.1 잿빛 늪 (mire)
+
+| id | 설계 요지 |
+|---|---|
+| ash_bogkeeper | 구부정한 늪지기. 녹청 종 모양 투구 + 녹청 조각 가면 사이로 잉걸불 눈, 갈고리 장대. 공격: 장대 찌르기 돌진. |
+| mire_witch | 곱사등 위에 초가 오두막 지붕과 굴뚝을 짊어진 노파. 국자·바구니. 시전: 국자를 치켜들고 보라 저주 손. |
+| ash_bellringer | 어깨 멍에에 매단 교수대 틀과 종, 헝겊으로 귀를 동여맨 종지기. 망치는 어깨에, 공격 시 머리 뒤로 크게 감아올림. |
+| mire_hunter | 갈대·깃털 망토, 뿌리 가면, 금귀걸이, 그물을 찬 정예 사냥꾼. 공격: 작살을 뒤로 젖혀 투척 자세. |
+| bog_matron_hessa | 거대한 늪의 대모. 등에 불 켜진 창문이 있는 오두막, 연통 모자 끝 잉걸불, 큰 국자. 3걸음 보행 + 내려치기. |
+| plague_toad / _pale | 사람만 한 두꺼비, 금빛 눈·사마귀 등·목주머니. 웅크림/도약 걷기, 공격 시 입 벌리고 목주머니 팽창. 창백 변종은 탈색 피부. |
+| toad_mother | 등에 반투명 알 덩어리를 업은 더 큰 두꺼비(같은 골격). |
+| rare_toad_king | 수련 왕관·보라 띠·이끼 수염의 왕 두꺼비(같은 골격, 최대 크기). |
+| ember_ooze / _swollen | 주저앉은 타르 덩어리, 표면의 빛나는 기포와 갈라진 잉걸불 균열, 바닥 웅덩이·방울. 부푼 변종은 더 크고 밝음. |
+| ash_crow / _scarlet | 재빛 큰 까마귀. 앉음/날개 위·아래/급강하 공격. 진홍 변종은 볏과 깃끝이 붉다. |
+| bog_leech | 7마디 거머리, 이빨 고리 흡반. 자벌레식 보행, 공격 시 앞몸을 들어 흡반을 벌림. |
+
+### 6.2 공허 심연 (deep)
+
+| id | 설계 요지 |
+|---|---|
+| hollow_tendril | 바닥 균열에서 솟은 촉수 기둥 끝에 커다란 보라 외눈 구근. 공격: 줄기를 꺾어 눈으로 들이받음. |
+| abyss_priest | 검은 두건 안에 가운데가 빈 은빛 원반 가면(보라 빛), 은 펜던트, 손 위에 뜬 새장 등불. 시전: 등불을 치켜들고 다른 손 치유광. |
+| abyss_hierarch | 사제의 정예형: 더 크고 원통 관·금 걸쇠 망토, 어깨 곁을 도는 공허 원반 둘(시전 시 양손 앞으로). |
+| hollow_crawler | 자수정이 돋은 낮은 기는 짐승(비거미형 다리 배치). |
+| null_ooze / _clear | 반투명 검은 점액 덩어리 안에 삼킨 돌과 보라 심장이 비친다. 맑은 변종은 연회색 유리 점액 속 녹는 청록 광석. |
+| entranced_miner / miner_foreman_lost | 투구를 뚫고 자수정이 자란 넋 나간 광부, 금 간 곡괭이 끌기 → 공격 시 머리 위로 들어올림. 감독 변종은 놋쇠 완장·밧줄·호루라기·청록 등. |
+| hollow_boar / _pale | 등에 자수정 군락이 돋은 둥근 몸통 멧돼지, 엄니. 창백 변종은 탈색. |
+| abyss_archer | 갱목 판자·사슬 갑옷을 묶은 해골 광부, 꺼진 램프 투구, 눈구멍의 보라 빛, 보라 현의 갱목 활. 공격: 완전 당김. |
+| tendril_mass | 여러 촉수가 뭉친 덩어리 정예(외눈 여럿). |
+| devourer_amur | 보스: 이빨 고리가 겹친 거대한 원형 아가리, 입술 고리, 등의 자수정 군락, 앞다리. |
+| rare_lamp_eater | 구부정한 긴 팔 추적자. 앞으로 튀어나온 큰 턱, 이마에서 늘어진 미끼 줄기 끝에 훔친 광부 등불(청록, 시선 초점), 반투명 배 속 삼킨 등불 둘. 공격: 턱이 크게 벌어지고 미끼가 치솟음. |
+
+미리보기: `resourcepack/build/previews/mob_remake/mire_{1,2,3}.png`, `deep_{1,2,3}.png` (빌드 산출물, 커밋 안 함).

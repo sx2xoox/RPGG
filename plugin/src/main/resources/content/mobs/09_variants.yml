@@ -422,11 +422,9 @@ plague_toad_pale:
   codex: beast
   body:
     hide_base: true
-    shadow: 0.5
-    frog_variant: temperate
+    shadow: 0.6
     parts:
-      - {model: mob_body/plague_toad_pale_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/plague_toad_pale_rig_a, mob_body/plague_toad_pale_rig_b], attack: mob_body/plague_toad_pale_rig_atk}
-      - {model: mob_body/plague_boils_pale, at: [0, 0.875, -0.12], scale: 1}
+      - {model: mob_body/remake/plague_toad_pale, at: [0, 0.2381, 0.0], scale: 0.4762, walk: [mob_body/remake/plague_toad_pale_a, mob_body/remake/plague_toad_pale_b], attack: mob_body/remake/plague_toad_pale_atk}
   loot: variant_plague_toad_pale
   gold: [31, 45]
   affix_count: 0
@@ -462,9 +460,11 @@ ash_crow_scarlet:
   aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
   codex: beast
   body:
+    hide_base: true
     shadow: 0.25
+    pitch: true
     parts:
-      - {model: mob_body/ash_crow_scarlet, at: [0, 0.333, 0], scale: 0.667, walk: [mob_body/ash_crow_scarlet_up, mob_body/ash_crow_scarlet_down], attack: mob_body/ash_crow_scarlet_atk}
+      - {model: mob_body/remake/ash_crow_scarlet, at: [0, 0.3, 0.0], scale: 0.6, walk: [mob_body/remake/ash_crow_scarlet_up, mob_body/remake/ash_crow_scarlet_down], attack: mob_body/remake/ash_crow_scarlet_atk}
   loot: variant_ash_crow_scarlet
   gold: [31, 45]
   affix_count: 0
@@ -489,10 +489,12 @@ ember_ooze_swollen:
   size: 3
   codex: elemental
   body:
-    shadow: 0.35
+    hide_base: true
+    shadow: 0.42
     squash: true
+    death: fade
     parts:
-      - {model: mob_body/ember_ooze_swollen, at: [0, 0.21, 0], scale: 0.42}
+      - {model: mob_body/remake/ember_ooze_swollen, at: [0, 0.21, 0.0], scale: 0.42, attack: mob_body/remake/ember_ooze_swollen_atk}
   loot: variant_ember_ooze_swollen
   gold: [31, 45]
   affix_count: 1
@@ -521,10 +523,12 @@ null_ooze_clear:
   aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
   codex: aberration
   body:
-    shadow: 0.3
+    hide_base: true
+    shadow: 0.35
     squash: true
+    death: fade
     parts:
-      - {model: mob_body/null_ooze_clear, at: [0, 0.185, 0], scale: 0.37}
+      - {model: mob_body/remake/null_ooze_clear, at: [0, 0.185, 0.0], scale: 0.37, attack: mob_body/remake/null_ooze_clear_atk}
   loot: variant_null_ooze_clear
   gold: [39, 52]
   affix_count: 0
@@ -547,9 +551,10 @@ hollow_boar_pale:
   resist: {void: 0.7}
   codex: beast
   body:
+    hide_base: true
     shadow: 0.7
     parts:
-      - {model: mob_body/hollow_boar_pale, at: [0, 0.5, -0.1], scale: 1, walk: [mob_body/hollow_boar_pale_a, mob_body/hollow_boar_pale_b], attack: mob_body/hollow_boar_pale_atk}
+      - {model: mob_body/remake/hollow_boar_pale, at: [0, 0.425, 0.0], scale: 0.85, walk: [mob_body/remake/hollow_boar_pale_a, mob_body/remake/hollow_boar_pale_b], attack: mob_body/remake/hollow_boar_pale_atk}
   loot: variant_hollow_boar_pale
   gold: [39, 52]
   affix_count: 0
@@ -591,10 +596,9 @@ miner_foreman_lost:
 # ---------------------------------------------------------------- 무너진 종탑
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.5
     parts:
-      - {model: mob_body/miner_foreman_lost_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/miner_foreman_lost_rig_a, mob_body/miner_foreman_lost_rig_b], attack: mob_body/miner_foreman_lost_rig_atk}
-      - {model: mob_body/miner_foreman_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/miner_foreman_lost, at: [0, 0.6488, 0.0], scale: 1.2976, walk: [mob_body/remake/miner_foreman_lost_a, mob_body/remake/miner_foreman_lost_b], attack: mob_body/remake/miner_foreman_lost_atk}
 bell_ember_cold:
   name: 식은 종 조각
   entity: blaze

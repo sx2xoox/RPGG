@@ -13,9 +13,11 @@ hollow_tendril:
   aggro: 12
   codex: aberration
   body:
-    shadow: 0.4
+    hide_base: true
+    shadow: 0.45
+    death: fade
     parts:
-      - {model: mob_body/hollow_tendril, at: [0, 1.25, 0], scale: 1, walk: [mob_body/hollow_tendril_a, mob_body/hollow_tendril_b], attack: mob_body/hollow_tendril_atk}
+      - {model: mob_body/remake/hollow_tendril, at: [0, 0.7487, 0.0], scale: 1.4974, walk: [mob_body/remake/hollow_tendril_a, mob_body/remake/hollow_tendril_b], attack: mob_body/remake/hollow_tendril_atk}
   resist: {void: 0.5}
   weakness: holy
   aura: {particle: reverse_portal, count: 2, spread: 0.5, speed: 0.02}
@@ -40,10 +42,8 @@ abyss_priest:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.1
     parts:
-      - {model: mob_body/abyss_priest_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_priest_rig_a, mob_body/abyss_priest_rig_b], attack: mob_body/abyss_priest_rig_atk}
-      - {model: mob_body/abyss_priest_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/abyss_priest, at: [0, 0.5244, 0.0], scale: 1.0487, walk: [mob_body/remake/abyss_priest_a, mob_body/remake/abyss_priest_b], attack: mob_body/remake/abyss_priest_atk}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_deep_normal
@@ -66,9 +66,10 @@ hollow_crawler:
   attack: {style: melee, element: void}
   codex: aberration
   body:
-    shadow: 0.6
+    hide_base: true
+    shadow: 0.7
     parts:
-      - {model: mob_body/hollow_crawler, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hollow_crawler_a, mob_body/hollow_crawler_b], attack: mob_body/hollow_crawler_atk}
+      - {model: mob_body/remake/hollow_crawler, at: [0, 0.4, 0.0], scale: 0.8, walk: [mob_body/remake/hollow_crawler_a, mob_body/remake/hollow_crawler_b], attack: mob_body/remake/hollow_crawler_atk}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_deep_normal
@@ -90,10 +91,12 @@ null_ooze:
   damage: 1.0
   codex: aberration
   body:
-    shadow: 0.3
+    hide_base: true
+    shadow: 0.35
     squash: true
+    death: fade
     parts:
-      - {model: mob_body/null_ooze, at: [0, 0.185, 0], scale: 0.37}
+      - {model: mob_body/remake/null_ooze, at: [0, 0.18, 0.0], scale: 0.36, attack: mob_body/remake/null_ooze_atk}
   resist: {void: 0.5, physical: 0.85}
   weakness: holy
   aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
@@ -116,9 +119,7 @@ entranced_miner:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/entranced_miner_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/entranced_miner_rig_a, mob_body/entranced_miner_rig_b], attack: mob_body/entranced_miner_rig_atk}
-      - {model: mob_body/miner_crystals, at: [0, 1.53, 0], scale: 1}
-      - {model: mob_body/miner_lamp_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/entranced_miner, at: [0, 0.5442, 0.0], scale: 1.0884, walk: [mob_body/remake/entranced_miner_a, mob_body/remake/entranced_miner_b], attack: mob_body/remake/entranced_miner_atk}
   weakness: holy
   loot: zone_deep_normal
   lore:
@@ -136,9 +137,10 @@ hollow_boar:
   damage: 1.15
   codex: beast
   body:
+    hide_base: true
     shadow: 0.7
     parts:
-      - {model: mob_body/hollow_boar, at: [0, 0.5, -0.1], scale: 1, walk: [mob_body/hollow_boar_a, mob_body/hollow_boar_b], attack: mob_body/hollow_boar_atk}
+      - {model: mob_body/remake/hollow_boar, at: [0, 0.425, 0.0], scale: 0.85, walk: [mob_body/remake/hollow_boar_a, mob_body/remake/hollow_boar_b], attack: mob_body/remake/hollow_boar_atk}
   resist: {void: 0.7}
   loot: zone_deep_normal
   abilities:
@@ -168,8 +170,7 @@ abyss_archer:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/abyss_archer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_archer_rig_a, mob_body/abyss_archer_rig_b], attack: mob_body/abyss_archer_rig_atk}
-      - {model: mob_body/abyss_archer_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/abyss_archer, at: [0, 0.5288, 0.0], scale: 1.0576, walk: [mob_body/remake/abyss_archer_a, mob_body/remake/abyss_archer_b], attack: mob_body/remake/abyss_archer_atk}
 abyss_hierarch:
   name: 심연 대사제
   entity: zombie_villager
@@ -186,11 +187,10 @@ abyss_hierarch:
   codex: cultist
   body:
     hide_base: true
-    shadow: 0.45
-    plate_lift: 0.7
+    shadow: 0.55
+    plate_lift: 0.4
     parts:
-      - {model: mob_body/abyss_hierarch_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_hierarch_rig_a, mob_body/abyss_hierarch_rig_b], attack: mob_body/abyss_hierarch_rig_atk}
-      - {model: mob_body/abyss_hierarch_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
+      - {model: mob_body/remake/abyss_hierarch, at: [0, 0.5418, 0.0], scale: 1.0835, walk: [mob_body/remake/abyss_hierarch_a, mob_body/remake/abyss_hierarch_b], attack: mob_body/remake/abyss_hierarch_atk}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_deep_elite
@@ -215,9 +215,11 @@ tendril_mass:
   scale: 1.6
   codex: aberration
   body:
-    shadow: 0.5
+    hide_base: true
+    shadow: 0.7
+    death: fade
     parts:
-      - {model: mob_body/tendril_mass, at: [0, 1.25, 0], scale: 1, walk: [mob_body/tendril_mass_a, mob_body/tendril_mass_b], attack: mob_body/tendril_mass_atk}
+      - {model: mob_body/remake/tendril_mass, at: [0, 0.4793, 0.0], scale: 0.9586, walk: [mob_body/remake/tendril_mass_a, mob_body/remake/tendril_mass_b], attack: mob_body/remake/tendril_mass_atk}
   resist: {void: 0.4}
   weakness: holy
   aura: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.02}
@@ -241,10 +243,10 @@ devourer_amur:
   scale: 1.5
   codex: aberration
   body:
-    shadow: 1.5
+    hide_base: true
+    shadow: 1.6
     parts:
-      - {model: mob_body/amur, at: [0, 0.5, 0.5], scale: 1, walk: [mob_body/amur_a, mob_body/amur_b]}
-      - {model: mob_body/amur_maw, at: [0, 0.53, 1.05], scale: 0.75, attack: mob_body/amur_maw_open}
+      - {model: mob_body/remake/devourer_amur, at: [0, 0.425, 0.0], scale: 0.85, walk: [mob_body/remake/devourer_amur_a, mob_body/remake/devourer_amur, mob_body/remake/devourer_amur_b, mob_body/remake/devourer_amur], attack: mob_body/remake/devourer_amur_atk}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_deep_boss
