@@ -1,0 +1,67 @@
+# 유리 상회 평판 상점. 거래소 관리인 라힘이 맡는다(대화 선택지 → 평판 창 → 상점 버튼).
+# 고유 효과 장신구·세트는 캐릭터당 평생 1개씩만 판다(드롭이 본 경로, 상점은 확정 경로).
+# 가격은 docs/modules/diversity_builds.md §3.1 과 미리보기 표(economy-reputation-season) 기준.
+
+consortium_exchange:
+  name: 유리 상회 거래처 창구
+  greeting: 거래처 등급부터 보고 얘기하자고. 장부에 이름이 올라야 물건도 나와.
+  buys: false
+  categories:
+    supplies:
+      name: 탁본
+      icon: material/builds/rubbing
+      entries:
+        rubbing:
+          item: engraving_rubbing
+          price: {gold: 900}
+          limit: {amount: 4, per: weekly}
+          requires: {reputation: {faction: glass_consortium, rank: 3}}
+        rubbing_vivid:
+          item: engraving_rubbing_vivid
+          price: {gold: 6000}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 30, reputation: {faction: glass_consortium, rank: 5}}
+    unique:
+      name: 장부에 없는 물건
+      icon: accessory/builds/keen_eye_ring
+      entries:
+        keen_eye_ring:
+          item: keen_eye_ring
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 240, gold: 45000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 55, reputation: {faction: glass_consortium, rank: 6}}
+        festering_ring:
+          item: festering_ring
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 240, gold: 45000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 55, reputation: {faction: glass_consortium, rank: 7}}
+    set_edge_tempo:
+      name: 칼끝 박자 세트
+      icon: accessory/builds/edge_tempo_ring_a
+      entries:
+        edge_tempo_ring_a:
+          item: edge_tempo_ring_a
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: glass_consortium, rank: 6}}
+        edge_tempo_ring_b:
+          item: edge_tempo_ring_b
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: glass_consortium, rank: 6}}
+        edge_tempo_amulet:
+          item: edge_tempo_amulet
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: glass_consortium, rank: 6}}
+        edge_tempo_relic:
+          item: edge_tempo_relic
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: glass_consortium, rank: 6}}

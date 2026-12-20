@@ -33,12 +33,11 @@ earth_cleave:
     - type: particles
       particle: dust
       color: hp
-      size: 1.4
-      shape: arc
-      radius: 3.6
+      size: 1.7
+      shape: slash
+      radius: 4.3
       angle: 120
-      points: 22
-      y: 0.9
+      y: 1.0
     - type: sound
       sound: entity.player.attack.strong
       volume: 0.8
@@ -249,11 +248,17 @@ whirlwind:
     - type: particles
       particle: dust
       color: hp
-      size: 1.1
+      size: 1.4
+      shape: wave
+      radius: 3.2
+      y: 0.15
+    - type: particles
+      particle: dust
+      color: primary
+      size: 1.2
       shape: ring
-      radius: 3.0
-      points: 18
-      y: 0.6
+      radius: 2.7
+      y: 1.0
     - type: sound
       sound: entity.player.attack.sweep
       volume: 0.6
@@ -357,7 +362,7 @@ leap_slam:
       particle: dust
       color: physical
       size: 2.0
-      shape: ring
+      shape: wave
       radius: 4
       y: 0.15
     - type: sound

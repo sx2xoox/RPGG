@@ -42,7 +42,8 @@ class NpcLangTest {
             }
         }
         for (String s : List.of("spawned", "unloaded", "unresolved")) used.add("npc.cmd.state." + s);
-        for (String s : List.of("none", "available", "repeatable", "in_progress", "turn_in")) used.add("npc.marker." + s);
+        for (String s : List.of("none", "available", "repeatable", "in_progress", "turn_in",
+                    "main_available", "main_in_progress", "main_turn_in")) used.add("npc.marker." + s);
         List<String> missing = new ArrayList<>();
         for (String key : used) if (!lang.isString(key)) missing.add(key);
         assertEquals(List.of(), missing);

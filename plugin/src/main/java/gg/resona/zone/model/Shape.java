@@ -7,7 +7,7 @@ import java.util.random.RandomGenerator;
  * the vertical range is half-open {@code [minY, maxY)} so a YAML block range {@code [y0, y1]} maps to
  * {@code [y0, y1 + 1)}. Implementations are immutable and thread-safe.
  */
-public sealed interface Shape permits RingShape, CuboidShape, CylinderShape, PolygonShape {
+public sealed interface Shape permits RingShape, CuboidShape, CylinderShape, PolygonShape, LayoutShape {
 
     /** Horizontal containment (ignores height). */
     boolean containsColumn(double x, double z);

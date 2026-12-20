@@ -59,6 +59,10 @@ class SkillTooltipTextTest {
         Field f = Messages.class.getDeclaredField("strings");
         f.setAccessible(true);
         f.set(null, Map.copyOf(map));
+        // other test classes may have touched Messages before the lang files were loaded
+        Field missing = Messages.class.getDeclaredField("missing");
+        missing.setAccessible(true);
+        ((java.util.Set<?>) missing.get(null)).clear();
     }
 
     private static List<String> effects(SkillDef s, int rank) {

@@ -25,10 +25,11 @@ deep_elites:
   elite_chance: 0
   champion_chance: 0
 
+# 종추(150, -1180) 투기장 boss 앵커(입구 쪽 테 안, r 23).
 deep_boss:
   zone: deep
   anchors:
-    - [-1550, -1550]
+    - [130.84, -38, -1167.57]
   radius: 4
   mobs:
     devourer_amur: 1

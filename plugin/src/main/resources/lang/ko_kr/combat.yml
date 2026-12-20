@@ -122,3 +122,5 @@ combat:
     healed: "<prefix><c:success><player></c:success><c:muted> 생명력·공명력 완전 회복</c:muted>"
     log_on: "<prefix><c:success><player></c:success><c:muted>의 피해 계산 기록 켬 · 서버 로그 [dmg]</c:muted>"
     log_off: "<prefix><c:success><player></c:success><c:muted>의 피해 계산 기록 끔</c:muted>"
+    log_summary: "<prefix><c:success><player></c:success><c:muted> 피해 분포 · 총 <count>타 (스킬·계수별)</c:muted>"
+    log_summary_empty: "<prefix><c:muted><player>의 피해 기록 없음 · 피해 기록을 켜고 다시 확인</c:muted>"

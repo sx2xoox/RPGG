@@ -13,9 +13,10 @@ import org.bukkit.event.Listener;
 import java.util.Iterator;
 
 /**
- * Holds other players' chat for a player who is talking (docs/modules/hud_dialogue.md §10.1): vanilla chat is drawn
- * over the action bar and would cover the box. The line is rendered for that viewer, kept (at most
- * {@code chat-hold-max}, oldest dropped) and sent when the conversation ends. System messages are never held.
+ * Holds chat for a player who is talking (docs/modules/hud_dialogue.md §10.1): vanilla chat is drawn over the
+ * action bar and would cover the box, the talker's own line included. The line is rendered for that viewer, kept
+ * (at most {@code chat-hold-max}, oldest dropped) and sent when the conversation ends. System messages are never
+ * held.
  */
 final class ChatHold implements Listener {
 
@@ -32,7 +33,7 @@ final class ChatHold implements Listener {
         if (max <= 0) return;
         for (Iterator<Audience> it = e.viewers().iterator(); it.hasNext(); ) {
             Audience a = it.next();
-            if (!(a instanceof Player viewer) || viewer.equals(e.getPlayer())) continue;
+            if (!(a instanceof Player viewer)) continue;
             DialogueSession s = svc.session(viewer);
             if (s == null || !s.holdChat) continue;
             Component line;

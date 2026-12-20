@@ -25,10 +25,11 @@ mire_elites:
   elite_chance: 0
   champion_chance: 0
 
+# 헤사의 둥지(-1300, 60) 투기장 boss 앵커.
 mire_boss:
   zone: mire
   anchors:
-    - [1270, -1270]
+    - [-1299.5, 63, 60.5]
   radius: 3
   mobs:
     bog_matron_hessa: 1

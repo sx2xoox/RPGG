@@ -25,7 +25,7 @@ public final class DialogueSettings {
 
     public Speed textSpeed = Speed.NORMAL;
     public Mode mode = Mode.HUD;
-    /** Holds other players' chat while talking and shows it when the conversation ends. */
+    /** Holds chat (the talker's own line included) while talking and shows it when the conversation ends. */
     public boolean holdChat = true;
     /** Mouse chips next to the F chip in the hint row. */
     public boolean mouseHints = false;

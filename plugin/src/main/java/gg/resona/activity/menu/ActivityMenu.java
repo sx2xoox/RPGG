@@ -89,14 +89,21 @@ public final class ActivityMenu extends Menu {
 
     private final ActivityService svc;
     private final Act act;
+    /** Reopens the screen this window came from (hub tile, NPC dialogue); null = slot 45 closes. */
+    private final Runnable back;
     private Tab tab;
     private int page;
 
     public ActivityMenu(Player viewer, ActivityService svc, Tab tab) {
+        this(viewer, svc, tab, null);
+    }
+
+    public ActivityMenu(Player viewer, ActivityService svc, Tab tab, Runnable back) {
         super(viewer, 6);
         this.svc = svc;
         this.act = svc.act;
         this.tab = tab;
+        this.back = back;
     }
 
     @Override
@@ -149,7 +156,7 @@ public final class ActivityMenu extends Menu {
                 page = 0;
                 gg.resona.ui.menu.MenuService.ownSound();
                 viewer.playSound(viewer.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
-                new ActivityMenu(viewer, svc, tab).open();
+                new ActivityMenu(viewer, svc, tab, back).open();
             }));
         }
         switch (tab) {
@@ -164,8 +171,16 @@ public final class ActivityMenu extends Menu {
                 paged(entries);
             }
         }
-        set(45, Button.of(icon("gui/close", Material.BARRIER, Messages.item("activity.menu.close"), List.of(), false),
-                ctx -> viewer.closeInventory()));
+        if (back == null) {
+            set(45, Button.of(icon("gui/close", Material.BARRIER, Messages.item("activity.menu.close"), List.of(), false),
+                    ctx -> viewer.closeInventory()));
+        } else {
+            set(45, Button.of(icon("gui/back", Material.ARROW, Messages.item("activity.menu.back"), List.of(), false),
+                    ctx -> {
+                        viewer.closeInventory();
+                        back.run();
+                    }));
+        }
         set(53, Button.display(icon("gui/activity/ledger", Material.BOOK, Messages.item("activity.menu.summary.name"), summary(s), false)));
     }
 

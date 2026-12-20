@@ -18,6 +18,7 @@ import java.util.Locale;
  * {type: cuboid, min: [x, y, z], max: [x, y, z]}                  # inclusive block corners
  * {type: cylinder, center: [x, z], radius: 12, min_y: 60, max_y: 90}
  * {type: polygon, points: [[x, z], [x, z], [x, z], ...], min_y: 0, max_y: 255}
+ * {type: layout, region: ashen_mire, min_y: 165}                 # a world/layout.yml region (docs/WORLD.md §11.1)
  * </pre>
  * {@code min_y}/{@code max_y} are inclusive block heights and optional (unbounded) except for cuboids.
  */
@@ -27,6 +28,13 @@ public final class ShapeParser {
     }
 
     public static Shape parse(ConfigurationSection s, ContentContext ctx) {
+        return parse(s, ctx, 0, 0);
+    }
+
+    /**
+     * @param levelMin the zone's level range, for a layout shape's level gradient (0 when the zone has none)
+     */
+    public static Shape parse(ConfigurationSection s, ContentContext ctx, int levelMin, int levelMax) {
         if (s == null) return null;
         String type = s.getString("type", "").trim().toLowerCase(Locale.ROOT);
         double minY = s.contains("min_y") ? ctx.number(s, "min_y", 0) : Double.NEGATIVE_INFINITY;
@@ -101,8 +109,18 @@ public final class ShapeParser {
                         yield null;
                     }
                 }
+                case "layout" -> {
+                    String region = s.getString("region", "").trim().toLowerCase(Locale.ROOT);
+                    if (region.isEmpty()) {
+                        ctx.error(s, "region", "layout shape needs region: <layout region id>");
+                        yield null;
+                    }
+                    Shape shape = LayoutShapes.create(region, minY, maxY, levelMin, levelMax);
+                    if (shape == null) ctx.error(s, "region", "world/layout.yml has no region '" + region + "'");
+                    yield shape;
+                }
                 default -> {
-                    ctx.error(s, "type", "unknown shape type '" + type + "' (ring, cuboid, cylinder, polygon)");
+                    ctx.error(s, "type", "unknown shape type '" + type + "' (ring, cuboid, cylinder, polygon, layout)");
                     yield null;
                 }
             };

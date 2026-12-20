@@ -195,7 +195,17 @@ public final class StructureService {
         }));
     }
 
+    /** Last progress-cursor save per site (millis); the cursor only bounds how much an interrupted build rechecks. */
+    private final Map<String, Long> progressSavedAt = new java.util.HashMap<>();
+
     private void progress(String site, long done) {
+        // The queue reports about every two seconds, and each save re-reads and re-writes the whole built
+        // state (every site's footprint) on the main thread. Saving the resume cursor every ten seconds is
+        // plenty: cells between saves are simply rechecked on resume, and matching blocks are skipped.
+        long now = System.currentTimeMillis();
+        Long last = progressSavedAt.get(site);
+        if (last != null && now - last < 10_000) return;
+        progressSavedAt.put(site, now);
         World w = world();
         BuiltState st = BuiltState.load(w);
         BuiltState.Structure r = st.structures.get(site);

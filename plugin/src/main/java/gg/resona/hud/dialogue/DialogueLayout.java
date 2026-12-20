@@ -63,11 +63,14 @@ public final class DialogueLayout {
     public static final int NAME_B = 118;
     public static final int ROLE_B = 116;
 
-    /** Body text. */
+    /**
+     * Body text. The width stops 6 px short of the hint row's right edge (advance ends at x 144, the last glyph
+     * paints to 142, its shadow to 143): a full third line used to run into the box frame on the right.
+     */
     public static final int BODY_X = -88;
-    public static final int BODY_W = 238;
+    public static final int BODY_W = 232;
     public static final int BODY_X_NO_PORTRAIT = -148;
-    public static final int BODY_W_NO_PORTRAIT = 298;
+    public static final int BODY_W_NO_PORTRAIT = 292;
     public static final int[] BODY_B = {101, 88, 75};
     public static final int LINES_PER_PAGE = 3;
 

@@ -58,7 +58,11 @@ song_boar_gilded:
 
 bandit_duelist:
   name: 외팔 결투꾼
-  entity: vindicator
+  entity: piglin_brute
+  sounds:
+    ambient: {sound: entity.vindicator.ambient}
+    hurt: {sound: entity.vindicator.hurt}
+    death: {sound: entity.vindicator.death}
   rank: elite
   level: [3, 9]
   hp: 1.35
@@ -69,8 +73,10 @@ bandit_duelist:
     main_hand: {material: iron_sword, model: mob/bandit_dagger}
     head: {material: leather_helmet, dye: "#35482a", model: mob_body/bandit_duelist_head}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/bandit_duelist_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_duelist_rig_a, mob_body/bandit_duelist_rig_b], attack: mob_body/bandit_duelist_rig_atk}
       - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
   codex: humanoid
   loot: variant_bandit_duelist
@@ -102,8 +108,6 @@ cog_hound_soot:
   speed: 1.21
   aggro: 14
   codex: beast
-  equipment:
-    body: {material: wolf_armor, asset: mob_cog_hound_soot}
   loot: variant_cog_hound_soot
   gold: [10, 22]
   affix_count: 0
@@ -119,7 +123,11 @@ cog_hound_soot:
     effect: {id: bleed, seconds: 4, chance: 0.6}
   tags: [variant, colour]
   lore: [화덕 옆에서 자란 놈이다. 털에서 아직 탄내가 나서 바람만 맞으면 어디 있는지 안다.]
-
+  body:
+    hide_base: true
+    shadow: 0.4
+    parts:
+      - {model: mob_body/cog_hound_soot_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/cog_hound_soot_rig_a, mob_body/cog_hound_soot_rig_b], attack: mob_body/cog_hound_soot_rig_atk}
 rust_ooze_verdigris:
   name: 푸른녹 점액
   entity: slime
@@ -154,13 +162,12 @@ logger_veteran:
   speed: 1.0
   equipment:
     main_hand: {material: iron_axe, model: mob/rust_felling_axe}
-    chest: {material: leather_chestplate, dye: '#7a4b2a', asset: mob_logger_veteran}
-    legs: {material: leather_leggings, asset: mob_logger_veteran}
-    feet: {material: leather_boots, asset: mob_logger_veteran}
     head: {material: leather_helmet, dye: '#5d3a1f', model: mob_body/logger_veteran_head}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/logger_veteran_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/logger_veteran_rig_a, mob_body/logger_veteran_rig_b], attack: mob_body/logger_veteran_rig_atk}
       - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
   codex: undead
   loot: variant_logger_veteran
@@ -183,14 +190,16 @@ glass_jackal_spotted:
   speed: 1.44
   aggro: 12
   codex: beast
-  equipment:
-    body: {material: wolf_armor, asset: mob_glass_jackal_spotted}
   loot: variant_glass_jackal_spotted
   gold: [16, 30]
   affix_count: 0
   tags: [variant, colour]
   lore: [모래 위에서 점박이 무늬가 그림자처럼 보인다. 대상들은 그림자가 움직이면 활부터 든다.]
-
+  body:
+    hide_base: true
+    shadow: 0.4
+    parts:
+      - {model: mob_body/glass_jackal_spotted_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/glass_jackal_spotted_rig_a, mob_body/glass_jackal_spotted_rig_b], attack: mob_body/glass_jackal_spotted_rig_atk}
 prism_scorpion_dusk:
   name: 노을 전갈
   entity: spider
@@ -236,13 +245,12 @@ dune_ghoul_waterbearer:
   speed: 1.0
   resist: {fire: 0.8}
   equipment:
-    chest: {material: leather_chestplate, dye: '#d8c08a', asset: mob_dune_ghoul}
-    legs: {material: leather_leggings, dye: '#c2a66b', asset: mob_dune_ghoul}
-    feet: {material: leather_boots, dye: '#c2a66b', asset: mob_dune_ghoul}
     head: {material: leather_helmet, dye: '#e5d3a1', model: mob_body/sand_wrap_hood}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+    - {model: mob_body/dune_ghoul_waterbearer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_waterbearer_rig_a, mob_body/dune_ghoul_waterbearer_rig_b], attack: mob_body/dune_ghoul_waterbearer_rig_atk}
     - {model: mob_body/waterbearer_yoke, at: [0.0, 1.03, 0.06], scale: 1.0}
   codex: undead
   loot: variant_dune_ghoul_waterbearer
@@ -268,8 +276,6 @@ frost_wolf_black:
   resist: {frost: 0.6}
   weakness: fire
   codex: beast
-  equipment:
-    body: {material: wolf_armor, asset: mob_frost_wolf_black}
   loot: variant_frost_wolf_black
   gold: [24, 37]
   affix_count: 0
@@ -286,7 +292,11 @@ frost_wolf_black:
     effect: {id: chill, seconds: 3}
   tags: [variant, colour]
   lore: ['눈밭에서 혼자 검다. 무리에 못 껴서 혼자 사냥한다고들 하는데, 기사단 척후병 이수는 무리가 이놈을 피한다고 했다.']
-
+  body:
+    hide_base: true
+    shadow: 0.4
+    parts:
+      - {model: mob_body/frost_wolf_black_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_black_rig_a, mob_body/frost_wolf_black_rig_b], attack: mob_body/frost_wolf_black_rig_atk}
 frosthorn_goat_screamer:
   name: 비명 산양
   entity: goat
@@ -300,9 +310,11 @@ frosthorn_goat_screamer:
   resist: {frost: 0.6}
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     vanilla_horns: false
     parts:
+    - {model: mob_body/frosthorn_goat_screamer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frosthorn_goat_screamer_rig_a, mob_body/frosthorn_goat_screamer_rig_b], attack: mob_body/frosthorn_goat_screamer_rig_atk}
     - {model: mob_body/frosthorn_horns_screamer, at: [-0.03, 1.5625, 0.56], neck: [0, 0.625, 0]}
   loot: variant_frosthorn_goat_screamer
   gold: [24, 37]
@@ -334,8 +346,10 @@ snow_stalker_elder:
   weakness: fire
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.6
     parts:
+    - {model: mob_body/snow_stalker_elder_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/snow_stalker_elder_rig_a, mob_body/snow_stalker_elder_rig_b], attack: mob_body/snow_stalker_elder_rig_atk}
     - {model: mob_body/snow_stalker_mask, at: [0.0, 0.84, -0.81], scale: 1.0}
     - {model: mob_body/snow_stalker_mane_elder, at: [0.0, 1.19, -0.06], scale: 1.0}
     - {model: mob_body/stalker_elder_muzzle, at: [0.0, 0.71875, 1.28125], neck: [0.0, 0.875, 1.0]}
@@ -371,9 +385,11 @@ plague_toad_pale:
   weakness: fire
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.5
     frog_variant: temperate
     parts:
+      - {model: mob_body/plague_toad_pale_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/plague_toad_pale_rig_a, mob_body/plague_toad_pale_rig_b], attack: mob_body/plague_toad_pale_rig_atk}
       - {model: mob_body/plague_boils_pale, at: [0, 0.875, -0.12], scale: 1}
   loot: variant_plague_toad_pale
   gold: [31, 45]
@@ -511,9 +527,6 @@ miner_foreman_lost:
   equipment:
     main_hand: {material: iron_pickaxe, model: mob/miner_pick_cracked}
     head: {material: leather_helmet, dye: '#3a3346', model: mob_body/miner_foreman_helm}
-    chest: {material: leather_chestplate, dye: '#4c4459', asset: mob_miner_foreman_lost}
-    legs: {material: leather_leggings, dye: '#3c454e', asset: mob_miner_foreman_lost}
-    feet: {material: leather_boots, dye: '#241d19', asset: mob_miner_foreman_lost}
   codex: undead
   loot: variant_miner_foreman_lost
   gold: [39, 52]
@@ -523,7 +536,11 @@ miner_foreman_lost:
   lore: ['호루라기를 불면 홀린 광부들이 모여든다. 아직도 작업 순서를 외치는데, 그 갱도는 오십 년 전에 막혔다.']
 
 # ---------------------------------------------------------------- 무너진 종탑
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/miner_foreman_lost_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/miner_foreman_lost_rig_a, mob_body/miner_foreman_lost_rig_b], attack: mob_body/miner_foreman_lost_rig_atk}
 bell_ember_cold:
   name: 식은 종 조각
   entity: blaze
@@ -576,7 +593,7 @@ belfry_gargoyle_moss:
 
 zealot_flagellant:
   name: 채찍 고행자
-  entity: vindicator
+  entity: piglin_brute
   rank: elite
   level: [85, 93]
   hp: 1.65
@@ -589,9 +606,10 @@ zealot_flagellant:
     head: {material: paper, model: mob_body/zealot_hood}
   body:
     hide_base: true
+    shadow: 0.45
     plate_lift: 0.25
     parts:
-      - {model: mob_body/flagellant_robe, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/zealot_flagellant_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/zealot_flagellant_rig_a, mob_body/zealot_flagellant_rig_b], attack: mob_body/zealot_flagellant_rig_atk}
   silent: true
   codex: cultist
   loot: variant_zealot_flagellant

@@ -460,6 +460,17 @@ public final class PackService {
         if (served == null || !http.running()) return null;
         URI uri = UrlResolver.resolve(cfg.hostPublicUrl, virtualHost, Bukkit.getIp(), http.port(), served.path());
         if (uri == null) {
+            // Some clients send no handshake host (quick-play, IP-literal joins). Offering nothing would
+            // silently bypass strict enforcement and leave the player without the pack, so fall back to
+            // this machine's own address: reachable from the same PC and from the LAN.
+            uri = UrlResolver.resolve("", localHostAddress(), null, http.port(), served.path());
+            if (uri != null && warn && !warnedNoHost) {
+                warnedNoHost = true;
+                log.warning("Pack: client sent no host name; offering the pack via " + uri.getHost()
+                        + " (set host.public-url for external players)");
+            }
+        }
+        if (uri == null) {
             if (warn && !warnedNoHost) {
                 warnedNoHost = true;
                 log.warning("Pack: no host name for the download URL (client sent none, server-ip empty); set host.public-url");
@@ -478,6 +489,37 @@ public final class PackService {
                 .prompt(Messages.get(required ? "pack.prompt.required" : "pack.prompt.optional", Text.ph("size", size)))
                 .callback(callback)
                 .build();
+    }
+
+    private static volatile String localHost;
+
+    /** This machine's LAN address (or loopback), for clients that sent no handshake host. */
+    private static String localHostAddress() {
+        String cached = localHost;
+        if (cached != null) return cached;
+        // A private LAN address reaches same-PC and LAN clients. Without one (public IP only, or a
+        // container), loopback is the best guess: the client that sent no host is most likely local.
+        String found = "::1";
+        try {
+            var interfaces = java.net.NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                var ni = interfaces.nextElement();
+                if (!ni.isUp() || ni.isLoopback()) continue;
+                var addrs = ni.getInetAddresses();
+                while (addrs.hasMoreElements()) {
+                    var addr = addrs.nextElement();
+                    if (addr instanceof java.net.Inet4Address && addr.isSiteLocalAddress()) {
+                        found = addr.getHostAddress();
+                        interfaces = java.util.Collections.emptyEnumeration();
+                        break;
+                    }
+                }
+            }
+        } catch (java.net.SocketException ignored) {
+            // keep loopback
+        }
+        localHost = found;
+        return found;
     }
 
     private static String virtualHost(Player p) {

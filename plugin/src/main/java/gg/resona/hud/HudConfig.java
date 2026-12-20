@@ -68,6 +68,7 @@ public final class HudConfig {
     public final int textTop;
     // tracker
     public final int trackerLines;
+    public final int trackerWidth;
     public final int teamSyncTicks;
     // layout
     public final int hotbarHalf;
@@ -123,6 +124,7 @@ public final class HudConfig {
         textFace = r.string("text-font.face", "body");
         textTop = r.integer("text-font.top", 6, -64, 256);
         trackerLines = r.integer("tracker.max-lines", 5, 1, 14);
+        trackerWidth = r.integer("tracker.max-width", 188, 80, 320);
         teamSyncTicks = r.integer("tracker.team-sync-ticks", 20, 1, 200);
         hotbarHalf = r.integer("layout.hotbar-half-width", 91, 40, 200);
         barInsetOuter = r.integer("layout.bar-inset-outer", 13, 0, 60);

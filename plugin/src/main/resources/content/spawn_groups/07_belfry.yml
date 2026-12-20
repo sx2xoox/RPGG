@@ -36,10 +36,11 @@ belfry_elites:
   elite_chance: 0
   champion_chance: 0
 
+# 세르반 대성당(1460, -1960) 투기장 boss 앵커(단 맨 윗단).
 belfry_boss:
   zone: belfry
   anchors:
-    - [2600, 0]
+    - [1491.5, 234, -1959.5]
   radius: 3
   mobs:
     archbishop_serban: 1

@@ -141,6 +141,7 @@ counter_dance:
           ring: {particle: trail, color: mythic, y: 0.15, speed: 0.6}
           actions:
             - {type: particles, particle: trail, color: holy, shape: ring, radius: 0.45, points: 10, speed: 0.55, at: caster, y: 2.3}
+            - {type: particles, particle: cherry_leaves, shape: ring, radius: 1.4, points: 6, at: caster, y: 0.9}
 
 gale_flurry:
   class: dancer

@@ -7,6 +7,7 @@ import gg.resona.hud.Toast;
 import gg.resona.profile.DataKey;
 import gg.resona.profile.PlayerSession;
 import gg.resona.progression.Ctx;
+import gg.resona.progression.common.RewardItems;
 import gg.resona.progression.title.TitleService;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -189,7 +190,7 @@ public final class ReputationService {
         if (rewards == null || rank > best(s, f) || claimed(s, f, rank) || ctx.items == null) return false;
         List<ItemStack> stacks = new ArrayList<>();
         for (FactionDef.ItemReward r : rewards) {
-            ItemStack st = ctx.items.create(r.item(), r.amount());
+            ItemStack st = RewardItems.create(ctx.items, r.item(), r.amount(), s.level());
             if (st == null || st.isEmpty()) {
                 ctx.plugin.getLogger().warning("Progression: reputation reward item '" + r.item() + "' of " + f.id() + " cannot be created");
                 return false;

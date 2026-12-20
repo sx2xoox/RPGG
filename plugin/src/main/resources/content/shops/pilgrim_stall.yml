@@ -1,0 +1,67 @@
+# 들꽃 순례단 평판 상점. 속삭이는 들판 선돌 곁 오나가 맡는다(대화 선택지 → 평판 창 → 상점 버튼).
+# 고유 효과 장신구·세트는 캐릭터당 평생 1개씩만 판다(드롭이 본 경로, 상점은 확정 경로).
+# 가격은 docs/modules/diversity_builds.md §3.1 과 미리보기 표(economy-reputation-season) 기준.
+
+pilgrim_stall:
+  name: 순례단 길목 좌판
+  greeting: 순례단이 길에서 주운 것들이에요. 주운 사람이 길동무면, 값은 그만큼만 받아요.
+  buys: false
+  categories:
+    supplies:
+      name: 탁본
+      icon: material/builds/rubbing
+      entries:
+        rubbing:
+          item: engraving_rubbing
+          price: {bounty_token: 6}
+          limit: {amount: 4, per: weekly}
+          requires: {reputation: {faction: wildbloom, rank: 3}}
+        rubbing_vivid:
+          item: engraving_rubbing_vivid
+          price: {bounty_token: 30, gold: 5000}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 30, reputation: {faction: wildbloom, rank: 5}}
+    unique:
+      name: 길에서 주운 것
+      icon: accessory/builds/pilgrim_handbell
+      entries:
+        pilgrim_handbell:
+          item: pilgrim_handbell
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 160, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 35, reputation: {faction: wildbloom, rank: 5}}
+        falconer_plume:
+          item: falconer_plume
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 180, gold: 25000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 35, reputation: {faction: wildbloom, rank: 6}}
+    set_pilgrim_chord:
+      name: 순례 화음 세트
+      icon: accessory/builds/pilgrim_chord_ring_a
+      entries:
+        pilgrim_chord_ring_a:
+          item: pilgrim_chord_ring_a
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: wildbloom, rank: 6}}
+        pilgrim_chord_ring_b:
+          item: pilgrim_chord_ring_b
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: wildbloom, rank: 6}}
+        pilgrim_chord_amulet:
+          item: pilgrim_chord_amulet
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: wildbloom, rank: 6}}
+        pilgrim_chord_relic:
+          item: pilgrim_chord_relic
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: wildbloom, rank: 6}}

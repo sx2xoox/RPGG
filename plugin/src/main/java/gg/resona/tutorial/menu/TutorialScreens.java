@@ -184,6 +184,11 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
 
     @Override
     public void stepDetail(Player p) {
+        stepDetail(p, null);
+    }
+
+    /** Step detail; {@code back} (may be null) is the caller's way back, kept through the menu. */
+    public void stepDetail(Player p, Runnable back) {
         PlayerSession s = session(p);
         if (s == null) return;
         TutorialData d = rt.peek(s);
@@ -196,7 +201,8 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             if (none) {
                 b.response(DialogueScreen.Response.of(Messages.get("tutorial.detail.start"), pl -> offer(pl)));
             }
-            b.response(DialogueScreen.Response.of(Messages.get("tutorial.detail.menu"), this::menu));
+            b.response(DialogueScreen.Response.of(Messages.get("tutorial.detail.menu"), pl -> menu(pl, back)));
+            if (back != null) b.onClose(pl -> menu(pl, back));
             b.build().show();
             return;
         }
@@ -221,7 +227,7 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             case CLASS -> extra.add(DialogueScreen.Response.of(Messages.get("tutorial.detail.class"), this::classWelcome));
             case GROWTH -> {
                 if (pending(d, ObjectiveKind.ATTRIBUTES)) {
-                    extra.add(DialogueScreen.Response.of(Messages.get("tutorial.detail.attributes"), pl -> attributes(pl, () -> stepDetail(pl))));
+                    extra.add(DialogueScreen.Response.of(Messages.get("tutorial.detail.attributes"), pl -> attributes(pl, () -> stepDetail(pl, back))));
                 }
                 if (pending(d, ObjectiveKind.EQUIP) && rt.hooks().items() != null) {
                     extra.add(DialogueScreen.Response.of(Messages.get("tutorial.detail.equipment"), this::openEquipment));
@@ -234,7 +240,7 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
                         QuestService quests = rt.hooks().quests();
                         if (quests != null && quests.accept(pl, q.target()).ok()) click(pl);
                         else deny(pl);
-                        stepDetail(pl);
+                        stepDetail(pl, back);
                     }));
                 }
             }
@@ -242,8 +248,9 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             }
         }
         for (DialogueScreen.Response r : extra) b.response(r);
-        b.response(DialogueScreen.Response.of(Messages.get("tutorial.detail.menu"), this::menu));
+        b.response(DialogueScreen.Response.of(Messages.get("tutorial.detail.menu"), pl -> menu(pl, back)));
         b.response(DialogueScreen.Response.of(Messages.get("tutorial.detail.close"), this::close));
+        if (back != null) b.onClose(pl -> menu(pl, back));
         b.build().show();
     }
 
@@ -269,6 +276,11 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
     // ------------------------------------------------------------------ main menu
 
     public void menu(Player p) {
+        menu(p, null);
+    }
+
+    /** Main menu; {@code back} (may be null) is where the back button / Escape returns (hub, NPC dialogue). */
+    public void menu(Player p, Runnable back) {
         PlayerSession s = session(p);
         if (s == null) return;
         TutorialData d = rt.peek(s);
@@ -279,40 +291,41 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             case NONE -> opts.add(option("gui/tutorial/start", "gui/quest/available", Material.WRITABLE_BOOK,
                     Messages.get("tutorial.menu.start"), null, tip("tutorial.menu.start_tip"), this::offer));
             case ACTIVE -> opts.add(option("gui/tutorial/" + d.step.id(), "gui/quest/progress", Material.COMPASS,
-                    Messages.get("tutorial.menu.current"), Messages.get(d.step.langKey()), tip("tutorial.menu.current_tip"), this::stepDetail));
+                    Messages.get("tutorial.menu.current"), Messages.get(d.step.langKey()), tip("tutorial.menu.current_tip"), pl -> stepDetail(pl, back)));
             default -> opts.add(option("gui/tutorial/done", "gui/quest/completed", Material.BOOK,
                     Messages.get("tutorial.menu.finished"), Messages.get(d.status() == Status.SKIPPED ? "tutorial.menu.state_skipped" : "tutorial.menu.state_completed"),
-                    tip("tutorial.menu.finished_tip"), this::stepDetail));
+                    tip("tutorial.menu.finished_tip"), pl -> stepDetail(pl, back)));
         }
         opts.add(option("gui/tutorial/steps", "gui/quest/tutorial", Material.MAP, Messages.get("tutorial.menu.steps"),
-                Messages.get("tutorial.menu.steps_value", Text.ph("total", m.plan().size())), tip("tutorial.menu.steps_tip"), this::steps));
+                Messages.get("tutorial.menu.steps_value", Text.ph("total", m.plan().size())), tip("tutorial.menu.steps_tip"), pl -> steps(pl, back)));
         long seen = rt.allTips().stream().filter(t -> d.tips.contains(t.id())).count();
         opts.add(option("gui/tutorial/tip", "gui/info", Material.PAPER, Messages.get("tutorial.menu.tips"),
                 Messages.get("tutorial.menu.count", Text.ph("count", seen), Text.ph("total", rt.allTips().size())), tip("tutorial.menu.tips_tip"),
-                this::tips));
+                pl -> tips(pl, back)));
         opts.add(toggle(set.tips, Messages.get("tutorial.menu.tips_toggle"), tip("tutorial.menu.tips_toggle_tip"), pl -> {
             PlayerSession now = session(pl);
             if (now != null) rt.saveSettings(now, x -> x.tips = !x.tips);
             click(pl);
-            menu(pl);
+            menu(pl, back);
         }));
         opts.add(toggle(set.guidance, Messages.get("tutorial.menu.guidance_toggle"), tip("tutorial.menu.guidance_toggle_tip"), pl -> {
             PlayerSession now = session(pl);
             if (now != null) rt.saveSettings(now, x -> x.guidance = !x.guidance);
             click(pl);
-            menu(pl);
+            menu(pl, back);
         }));
         AttributePoints ap = s.character().peek(ProfileService.ATTRIBUTES);
         if (rt.hooks().attributes() != null) {
             opts.add(option("gui/tutorial/attributes", "gui/feature/character", Material.EXPERIENCE_BOTTLE, Messages.get("tutorial.menu.attributes"),
                     Messages.get("tutorial.menu.points", Text.ph("points", ap.unspent)), tip("tutorial.menu.attributes_tip"),
-                    pl -> attributes(pl, () -> menu(pl))));
+                    pl -> attributes(pl, () -> menu(pl, back))));
         }
         if (!d.status().finished()) {
             opts.add(option("gui/tutorial/skip", "gui/cancel", Material.BARRIER, Messages.get("tutorial.menu.skip"), null,
-                    tip("tutorial.menu.skip_tip"), pl -> skipConfirm(pl, () -> menu(pl))));
+                    tip("tutorial.menu.skip_tip"), pl -> skipConfirm(pl, () -> menu(pl, back))));
         }
-        new ChoiceScreen(p, FRAME, Messages.get("tutorial.menu.title"), menuIntro(s, d), opts, null).show();
+        new ChoiceScreen(p, FRAME, Messages.get("tutorial.menu.title"), menuIntro(s, d), opts,
+                back == null ? null : pl -> back.run()).show();
     }
 
     private Component menuIntro(PlayerSession s, TutorialData d) {
@@ -338,6 +351,11 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
     // ------------------------------------------------------------------ step list
 
     public void steps(Player p) {
+        steps(p, null);
+    }
+
+    /** Step list; {@code back} is the menu's own way back, preserved when returning to the menu. */
+    public void steps(Player p, Runnable back) {
         PlayerSession s = session(p);
         if (s == null) return;
         TutorialData d = rt.peek(s);
@@ -350,9 +368,9 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             opts.add(option("gui/tutorial/" + step.id().id(), state.equals("done") ? "gui/quest/completed" : state.equals("current")
                             ? "gui/quest/progress" : "gui/quest/tutorial", Material.MAP,
                     Messages.get("tutorial.list.step", Text.ph("pos", m.plan().position(step.id())), Text.ph("step", Messages.get(step.id().langKey()))),
-                    Messages.get("tutorial.list.state." + state), tooltip, pl -> stepInfo(pl, step.id())));
+                    Messages.get("tutorial.list.state." + state), tooltip, pl -> stepInfo(pl, step.id(), back)));
         }
-        new ChoiceScreen(p, FRAME, Messages.get("tutorial.list.title"), Messages.get("tutorial.list.intro"), opts, this::menu).show();
+        new ChoiceScreen(p, FRAME, Messages.get("tutorial.list.title"), Messages.get("tutorial.list.intro"), opts, pl -> menu(pl, back)).show();
     }
 
     /** done, current, todo, skipped. */
@@ -365,13 +383,13 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
         };
     }
 
-    private void stepInfo(Player p, StepId step) {
+    private void stepInfo(Player p, StepId step, Runnable back) {
         PlayerSession s = session(p);
         if (s == null) return;
         TutorialData d = rt.peek(s);
         TutorialMachine m = rt.machine();
         if (d.status() == Status.ACTIVE && d.step == step) {
-            stepDetail(p);
+            stepDetail(p, back);
             return;
         }
         List<Component> text = new ArrayList<>();
@@ -389,14 +407,19 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
                 .speaker(Messages.get(step.langKey()))
                 .role(Messages.get("tutorial.list.state." + stepState(d, step)))
                 .text(lines(text))
-                .response(DialogueScreen.Response.of(Messages.get("tutorial.detail.back"), this::steps))
-                .onClose(this::steps)
+                .response(DialogueScreen.Response.of(Messages.get("tutorial.detail.back"), pl -> steps(pl, back)))
+                .onClose(pl -> steps(pl, back))
                 .build().show();
     }
 
     // ------------------------------------------------------------------ tips
 
     public void tips(Player p) {
+        tips(p, null);
+    }
+
+    /** Tip list; {@code back} is the menu's own way back, preserved when returning to the menu. */
+    public void tips(Player p, Runnable back) {
         PlayerSession s = session(p);
         if (s == null) return;
         TutorialData d = rt.peek(s);
@@ -405,13 +428,13 @@ public final class TutorialScreens implements TutorialRuntime.Screens {
             boolean seen = d.tips.contains(t.id());
             if (seen) {
                 opts.add(option(t.icon() == null ? "gui/tutorial/tip" : t.icon(), "gui/info", Material.PAPER, Text.mm(t.title()), null,
-                        List.of(Text.mm(t.toast())), pl -> tipDetail(pl, t, this::tips)));
+                        List.of(Text.mm(t.toast())), pl -> tipDetail(pl, t, pl2 -> tips(pl2, back))));
             } else {
                 opts.add(option("gui/tutorial/tip_locked", "gui/slot_locked", Material.GRAY_DYE, Messages.get("tutorial.tips.locked"), null,
                         tip("tutorial.tips.trigger." + t.trigger().name().toLowerCase(java.util.Locale.ROOT)), TutorialScreens::deny));
             }
         }
-        new ChoiceScreen(p, FRAME, Messages.get("tutorial.tips.title"), Messages.get("tutorial.tips.intro"), opts, this::menu).show();
+        new ChoiceScreen(p, FRAME, Messages.get("tutorial.tips.title"), Messages.get("tutorial.tips.intro"), opts, pl -> menu(pl, back)).show();
     }
 
     public void tipDetail(Player p, TipDef t, Consumer<Player> back) {

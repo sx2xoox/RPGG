@@ -72,6 +72,15 @@ import java.util.logging.Level;
  */
 public final class ClassModule implements RpgModule, Listener {
 
+    /**
+     * Starting kit gear (weapon + armor): item level 2, uncommon. A fresh character leaves the tutorial at
+     * level 2 and meets level 3–4 monsters at the fields drop point; the old item-level-1 common kit needed
+     * 9–13 basic attacks per bandit (docs/BALANCE.md target: 3–6). Level 3–4 drops still beat this kit, so
+     * the first loot upgrades survive. Verified by {@code EarlyGameBalanceTest}.
+     */
+    public static final int STARTER_KIT_ITEM_LEVEL = 2;
+    public static final Rarity STARTER_KIT_RARITY = Rarity.UNCOMMON;
+
     private ResonaPlugin plugin;
     private ContentRegistry<ClassDef> classReg;
     private ContentRegistry<SkillDef> skillReg;
@@ -283,12 +292,18 @@ public final class ClassModule implements RpgModule, Listener {
 
     private static StanceController.Config stanceConfig(YamlConfiguration cfg) {
         return new StanceController.Config(
-                // 7 or 8 only: the scroll wheel moves one slot (and 9 wraps to 1), so any other anchor
-                // would let scrolling land on keys 1–5 and fire a skill
-                Math.clamp(cfg.getInt("stance.anchor-slot", 8), 7, 8) - 1,
                 Math.max(0, Math.round(cfg.getDouble("stance.auto-exit-seconds", 6) * 1000)),
                 cfg.getBoolean("stance.action-bar", true),
                 Math.clamp(cfg.getInt("stance.action-bar-interval", 4), 1, 20));
+    }
+
+    /**
+     * Hotbar slot the starting weapon is handed over in ({@code stance.anchor-slot}). The stance itself
+     * never moves the weapon any more; this only decides where a new character first finds it, and
+     * 7/8 keep the plain 1–5 skill keys (a weapon in 1–5 shifts that skill to key 6).
+     */
+    private static int starterWeaponSlot(YamlConfiguration cfg) {
+        return Math.clamp(cfg.getInt("stance.anchor-slot", 8), 7, 8) - 1;
     }
 
     private SkillProgression progression(YamlConfiguration cfg) {
@@ -416,9 +431,10 @@ public final class ClassModule implements RpgModule, Listener {
     private void grantKit(PlayerSession s, ClassDef c, WeaponFamily fam) {
         Player p = s.player();
         PlayerInventory inv = p.getInventory();
-        int anchor = stanceConfig(plugin.moduleConfig(id())).anchorSlot();
+        int anchor = starterWeaponSlot(plugin.moduleConfig(id()));
         try {
-            ItemStack weapon = items.generate(fam.kitItem(), 1, Rarity.COMMON, ThreadLocalRandom.current());
+            ItemStack weapon = items.generate(fam.kitItem(), STARTER_KIT_ITEM_LEVEL, STARTER_KIT_RARITY,
+                    ThreadLocalRandom.current());
             items.render(weapon, p);
             if (inv.getItem(anchor) == null || inv.getItem(anchor).isEmpty()) inv.setItem(anchor, weapon);
             else items.give(p, weapon);
@@ -426,7 +442,8 @@ public final class ClassModule implements RpgModule, Listener {
             for (ClassDef.KitEntry k : c.kit()) {
                 ItemDef def = items.def(k.item()).orElse(null);
                 if (def == null) continue;
-                ItemStack stack = def.isGear() ? items.generate(def.id(), 1, Rarity.COMMON, ThreadLocalRandom.current())
+                ItemStack stack = def.isGear() ? items.generate(def.id(), STARTER_KIT_ITEM_LEVEL, STARTER_KIT_RARITY,
+                        ThreadLocalRandom.current())
                         : items.create(def.id(), k.amount());
                 if (def.slot() != null && def.slot().isArmor()) {
                     items.render(stack, p);

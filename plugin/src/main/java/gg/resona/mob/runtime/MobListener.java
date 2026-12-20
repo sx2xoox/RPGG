@@ -89,14 +89,14 @@ public final class MobListener implements Listener {
         if (m == null) return;
         LivingEntity target = e.getTarget();
         if (e.getReason() == EntityTargetEvent.TargetReason.CUSTOM) {
-            if (target != null && (!(target instanceof Player) || m.evading)) {
-                e.setCancelled(true); // never re-aimed mid leash reset (it walks home invulnerable)
+            if (target != null && (!(target instanceof Player) || (m.evading && m.boss != null && m.leash > 0))) {
+                e.setCancelled(true); // a resetting boss is never re-aimed; a normal mob turns back and fights
                 return;
             }
             // Plugin-forced target (class taunt, scripts): the brain must follow it, otherwise its next think re-aims
             // the mob at its old target (and non-vanilla attackers never look at the vanilla target at all). The
             // brain's own setTarget calls already point m.target at the player, so this never re-enters.
-            if (target instanceof Player p && m.target != p && !m.evading && engine.validTarget(p)) {
+            if (target instanceof Player p && m.target != p && engine.validTarget(p)) {
                 engine.brain.engage(m, p, MobRuntime.now(), false);
             }
             return;
@@ -155,8 +155,12 @@ public final class MobListener implements Listener {
         Combatant attacker = r.request().attacker();
         if (r.request().target() instanceof ActiveMob t && !t.removed) {
             Player by = attacker != null && attacker.isPlayer() && attacker.entity() instanceof Player p ? p : null;
-            if (by != null && !t.evading && t.health() > 0 && engine.validTarget(by)
-                    && (t.target == null || t.engagedSince < 0)) {
+            // Combat memory (player-caused only: lava/cactus ticks must not pin a mob in place forever).
+            if (by != null && r.amount() > 0) t.lastHurtTick = now;
+            // Hitting a mob that lost its target (grace) or is walking home re-engages it where it stands;
+            // engage() itself refuses to pull back a resetting boss.
+            if (by != null && t.health() > 0 && engine.validTarget(by)
+                    && (t.evading || t.target == null || t.engagedSince < 0)) {
                 engine.brain.engage(t, by);
             }
             if (t.health() > 0) {

@@ -170,6 +170,7 @@ activity:
       arena: "<c:muted>원하는 사람끼리만 겨루는 대전.</c:muted><newline><c:muted>장비 차이를 줄여서 싸운다.</c:muted>"
       explore: "<c:muted>지역을 다 돌아보고 이야기를 모으면 받는 보상.</c:muted><newline><c:muted>일부는 계정 전체의 경험치를 올린다.</c:muted>"
     close: "<c:text>닫기</c:text>"
+    back: "<c:text>뒤로</c:text>"
     prev: "<c:text>이전 쪽</c:text>"
     next: "<c:text>다음 쪽</c:text>"
     page: "<c:muted><page> / <pages> 쪽</c:muted>"

@@ -8,7 +8,7 @@ import java.util.List;
  *
  * @param stance         Resonance Stance is active (number keys cast)
  * @param canCast        not silenced or stunned
- * @param slots          the 5 equipped slots, index 0 = key 1
+ * @param slots          the 5 equipped slots, index 0 = skill slot 1 (its key is {@link Slot#key})
  * @param cast           cast or channel in progress, or null
  * @param gcdRemaining   global cooldown left
  * @param gcdTotal       length of the current global cooldown
@@ -31,9 +31,13 @@ public record SkillBarState(boolean stance, boolean canCast, List<Slot> slots, C
      * @param enoughMana        current mana covers the cost
      * @param levelLocked       character level is below the skill's requirement (after a level change)
      * @param active            this slot is being cast or channelled
+     * @param key               1-based number key that casts this slot in stance; {@code index + 1}, except
+     *                          6 for the slot whose number is the weapon's hotbar slot when the selection
+     *                          could not park outside the skill keys (see {@link StanceKeys})
      */
     public record Slot(int index, String skillId, String icon, String name, int rank, long cooldownRemaining,
-                       long cooldownTotal, double manaCost, boolean enoughMana, boolean levelLocked, boolean active) {
+                       long cooldownTotal, double manaCost, boolean enoughMana, boolean levelLocked, boolean active,
+                       int key) {
 
         public boolean empty() {
             return skillId == null;

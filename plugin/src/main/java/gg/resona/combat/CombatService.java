@@ -5,6 +5,7 @@ import gg.resona.combat.engine.CombatConfig;
 import gg.resona.combat.engine.CombatState;
 import gg.resona.combat.engine.ContributionTracker;
 import gg.resona.combat.engine.DamageEngine;
+import gg.resona.combat.engine.DamageLogStats;
 import gg.resona.combat.engine.DeathManager;
 import gg.resona.combat.engine.PlayerCombatant;
 import gg.resona.combat.engine.VanillaCombatant;
@@ -54,8 +55,10 @@ public final class CombatService {
     private final ContributionTracker contributions = new ContributionTracker();
     private final StatusEffectEngine status;
     private DamageEngine damage;
-    /** Players whose outgoing hits are logged term by term ({@code /rpgcombat log}): balance checks, off by default. */
-    private final java.util.Set<UUID> damageLog = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** Players whose outgoing hits are logged term by term ({@code /rpgcombat log}), with the running
+     *  per-component distribution for the summary: balance checks, off by default. */
+    private final Map<UUID, DamageLogStats> damageLog = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, DamageLogStats> finishedDamageLogs = new java.util.concurrent.ConcurrentHashMap<>();
     private DeathManager deaths;
     private volatile MainStatResolver mainStat;
     private volatile ZoneLevelHook zoneLevel;
@@ -91,15 +94,34 @@ public final class CombatService {
     }
 
     /** Internal wiring by the module. */
-    /** Turns the per-hit damage log of a player on or off; returns the new state. */
+    /** Turns the per-hit damage log of a player on or off; returns the new state. Turning it on
+     *  starts a fresh distribution; the finished one stays readable via {@link #damageLogStats}
+     *  until the next time it is turned on. */
     public boolean toggleDamageLog(UUID player) {
-        if (damageLog.remove(player)) return false;
-        damageLog.add(player);
+        DamageLogStats running = damageLog.remove(player);
+        if (running != null) {
+            finishedDamageLogs.put(player, running);
+            return false;
+        }
+        finishedDamageLogs.remove(player);
+        damageLog.put(player, new DamageLogStats());
         return true;
     }
 
     public boolean logsDamage(UUID player) {
-        return player != null && !damageLog.isEmpty() && damageLog.contains(player);
+        return player != null && damageLog.containsKey(player);
+    }
+
+    /** Records one applied outgoing hit into the player's running distribution, if logging. */
+    public void recordDamageLog(UUID player, String skill, double coefficient, double amount, boolean crit) {
+        DamageLogStats stats = player == null ? null : damageLog.get(player);
+        if (stats != null) stats.record(skill, coefficient, amount, crit);
+    }
+
+    /** The running (or most recently finished) distribution of a player, or null if never logged. */
+    public DamageLogStats damageLogStats(UUID player) {
+        DamageLogStats stats = damageLog.get(player);
+        return stats != null ? stats : finishedDamageLogs.get(player);
     }
 
     public java.util.logging.Logger logger() {

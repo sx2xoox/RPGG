@@ -9,6 +9,7 @@ import gg.resona.profile.DataKey;
 import gg.resona.profile.PlayerSession;
 import gg.resona.progression.Ctx;
 import gg.resona.progression.common.Progressing;
+import gg.resona.progression.common.RewardItems;
 import gg.resona.progression.title.TitleService;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -24,7 +25,8 @@ import java.util.function.Consumer;
 
 /**
  * Season journey (시즌 기록). Per character: points from weekly and season-long objectives fill a reward
- * track of cosmetic and convenience rewards (no power). Weekly objectives rotate every seven days from the season start
+ * track of mostly cosmetic and convenience rewards; the only power on it is the engraving rubbings and one
+ * unique-effect accessory at a high tier (content/seasons, docs/modules/diversity_builds.md §3.1). Weekly objectives rotate every seven days from the season start
  * ({@link SeasonClock#rotation}). When a season ends the character's result is archived. Main thread only.
  */
 public final class SeasonService {
@@ -270,7 +272,7 @@ public final class SeasonService {
             }
             case ITEM -> {
                 if (ctx.items == null) return;
-                ItemStack st = ctx.items.create(r.id(), (int) Math.max(1, r.amount()));
+                ItemStack st = RewardItems.create(ctx.items, r.id(), (int) Math.max(1, r.amount()), s.level());
                 if (st == null || st.isEmpty()) {
                     ctx.plugin.getLogger().warning("Progression: season reward item '" + r.id() + "' cannot be created");
                     return;

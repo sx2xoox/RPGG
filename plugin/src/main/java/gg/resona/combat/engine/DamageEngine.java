@@ -133,6 +133,7 @@ public final class DamageEngine {
 
     /** One line per hit with every term of {@link DamageFormula#compute} ({@code /rpgcombat log}). */
     private void log(DamageRequest r, Combatant t, DamageFormula.Inputs in, DamageFormula.Outcome o, double finalAmount) {
+        service.recordDamageLog(r.attacker().uuid(), r.sourceSkill(), in.coefficient(), finalAmount, o.crit());
         double stat = Balance.mainStatMultiplier(Math.max(0, in.mainStat()));
         double level = in.attackerLevel() > 0 ? Balance.levelDiffDamageFactor(in.attackerLevel(), in.defenderLevel()) : 1;
         service.logger().info(String.format(java.util.Locale.ROOT,

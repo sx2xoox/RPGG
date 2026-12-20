@@ -30,12 +30,11 @@ holy_smite:
     - type: particles
       particle: dust
       color: holy
-      size: 1.5
-      shape: arc
-      radius: 3.2
+      size: 1.8
+      shape: slash
+      radius: 3.9
       angle: 90
-      points: 18
-      y: 1.0
+      y: 1.05
     - type: particles
       particle: end_rod
       shape: arc
@@ -135,13 +134,20 @@ bell_of_judgment:
           effect: stun
           duration: [1, 1, 1.25, 1.25, 1.5]
         - type: particles
-          particle: end_rod
-          shape: spiral
-          radius: 0.6
-          height: 4
-          turns: 2.5
-          points: 30
-          y: 0
+          particle: dust
+          color: holy
+          size: 1.8
+          shape: pillar
+          radius: 1.3
+          height: 5
+          y: 0.1
+        - type: particles
+          particle: dust
+          color: gold
+          size: 1.7
+          shape: wave
+          radius: 3.5
+          y: 0.15
         - type: particles
           particle: firework
           shape: ring
@@ -333,11 +339,12 @@ echo_wave:
     - type: particles
       particle: dust
       color: set
-      size: 1.4
+      size: 1.7
       shape: line
       length: 12
-      points: 36
-      spread: 0.3
+      radius: 1.5
+      points: 40
+      spread: 0.15
       y: 1.0
     - type: sound
       sound: entity.warden.sonic_boom

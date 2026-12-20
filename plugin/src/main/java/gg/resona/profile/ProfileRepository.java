@@ -47,10 +47,15 @@ public final class ProfileRepository {
             """
     );
 
-    private final Database db;
+    private final java.util.function.Supplier<Dialect> dialect;
 
     public ProfileRepository(Database db) {
-        this.db = db;
+        this.dialect = db::dialect;
+    }
+
+    /** Test seam: a repository over a bare JDBC connection with a fixed dialect. */
+    ProfileRepository(Dialect dialect) {
+        this.dialect = () -> dialect;
     }
 
     public Account loadOrCreateAccount(Connection c, UUID uuid, String name, int defaultSlots) throws SQLException {
@@ -71,7 +76,7 @@ public final class ProfileRepository {
     }
 
     public void saveAccount(Connection c, Account a, String json) throws SQLException {
-        Dialect d = db.dialect();
+        Dialect d = dialect.get();
         try (PreparedStatement ps = c.prepareStatement(
                 "INSERT INTO resona_accounts (uuid, name, created_at, last_login, active_slot, unlocked_slots, data) VALUES (?, ?, ?, ?, ?, ?, ?)"
                         + d.upsertSuffix("uuid", "name", "last_login", "active_slot", "unlocked_slots", "data"))) {

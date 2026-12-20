@@ -24,6 +24,8 @@ public final class BottomState {
         public int step;
         /** Seconds label ("" = none). */
         public String label = "";
+        /** Number key that casts this slot (1–5; 6 only when the stance selection could not park). */
+        public int key = 1;
         /** Silenced/stunned: the whole bar is dimmed. */
         public boolean silenced;
     }
@@ -56,7 +58,10 @@ public final class BottomState {
     public int barSpan = 65;
 
     public BottomState() {
-        for (int i = 0; i < SLOTS; i++) slots[i] = new Slot();
+        for (int i = 0; i < SLOTS; i++) {
+            slots[i] = new Slot();
+            slots[i].key = i + 1;
+        }
         for (int i = 0; i < MAX_STATUS; i++) status[i] = new Status();
     }
 
@@ -72,7 +77,7 @@ public final class BottomState {
                 .add(lowHp).add(lowHp && pulse).add(lowMp).add(stance);
         if (stance) {
             for (Slot s : slots) {
-                sig.add(s.skillId).add(s.mode.ordinal()).add(s.step).add(s.label).add(s.silenced);
+                sig.add(s.skillId).add(s.mode.ordinal()).add(s.step).add(s.label).add(s.silenced).add(s.key);
             }
         }
         sig.add(statusCount);

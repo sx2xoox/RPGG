@@ -45,11 +45,16 @@ public final class SpecFlow {
 
     /** Opens the comparison screen ({@code change} = trainer mode). */
     public void open(Player p, boolean change) {
+        open(p, change, null);
+    }
+
+    /** {@link #open(Player, boolean)}; {@code back} (may be null) is where the back button / Escape returns. */
+    public void open(Player p, boolean change, Runnable back) {
         PlayerSession s = plugin.sessions().active(p);
         if (s == null) return;
         ClassDef c = classes.classOf(s).orElse(null);
         if (c == null || c.specs().isEmpty()) return;
-        new SpecSelectScreen(p, this, s, change).show();
+        new SpecSelectScreen(p, this, s, change, back).show();
     }
 
     void apply(Player p, PlayerSession s, String specId) {

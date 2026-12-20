@@ -51,6 +51,10 @@ public final class CasterState {
     final Map<String, Long> totalMs = new HashMap<>();
 
     boolean stance;
+    /** Hotbar index the weapon occupied when the stance was entered (the weapon never moves); -1 outside. */
+    int stanceSlot = -1;
+    /** Hotbar index the selection is parked on for this stance, or -1 when it stays on the weapon. */
+    int parkSlot = -1;
     long stanceSince;
     long lastStanceActivity;
     long gcdUntil;
@@ -67,6 +71,8 @@ public final class CasterState {
     /** Last skill that completed its cast, and the one before it (for {@code when: previous_skill}). */
     String lastSkill;
     String previousSkill;
+    /** Last melee basic-attack effect draw (ms), throttled to the family's swing period. */
+    long lastMeleeFxAt;
     /** Swing basic attack combo: swings landed in a row and the time of the last one (ms). */
     int comboCount;
     long lastSwingAt;
@@ -110,7 +116,28 @@ public final class CasterState {
         if (on) {
             stanceSince = System.currentTimeMillis();
             lastStanceActivity = stanceSince;
+        } else {
+            stanceSlot = -1;
+            parkSlot = -1;
         }
+    }
+
+    /** Records the weapon's hotbar index for this stance (see {@link gg.resona.clazz.StanceKeys}). */
+    public void stanceSlot(int slot) {
+        stanceSlot = slot;
+    }
+
+    public int stanceSlot() {
+        return stanceSlot;
+    }
+
+    /** Records the parked selection index for this stance (-1 = selection stays on the weapon). */
+    public void parkSlot(int slot) {
+        parkSlot = slot;
+    }
+
+    public int parkSlot() {
+        return parkSlot;
     }
 
     public void markActivity() {

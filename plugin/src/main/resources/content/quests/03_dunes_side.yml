@@ -256,6 +256,25 @@ dune_guide_token:
     lines:
       - "이게… 증표야? 낙타 세 마리. 진짜다. 진짜야!"
       - "할머니한테 보여 줘야지. 할머니는 상회 싫어하는데. 그래도 좋아하겠지. 이건 내 거니까."
+    choices:
+      - label: 비뚤어진 건 네 탓이래.
+        tooltip: "<c:muted>유리 상회 평판</c:muted>"
+        reply:
+          - "뭐? 낙인은 아줌마가 찍었으면서! …봐 봐. 진짜 비뚤어. 낙타 한 마리가 언덕 오르는 것 같아."
+          - "됐어. 비뚤어도 내 증표야. 언덕 오르는 낙타가 제일 앞에 있는 거로 치자."
+        flags: {quest.side.tali_token: 1}
+        reputation: {glass_consortium: 15}
+        rewards:
+          xp_share: 0.1
+      - label: 두 번 잃은 건 적은 거래.
+        tooltip: "<c:muted>탈리의 물주머니</c:muted>"
+        reply:
+          - "…아줌마가 그랬어? 숫자로 대답할 줄 알았는데. 두 번은 적은 거라고."
+          - "야, 이거 가져가. 내 물주머니에서 덜어 준 거야. 길잡이가 주는 물은 비싼 거야. 이제 정식이라서."
+        flags: {quest.side.tali_token: 2}
+        rewards:
+          items:
+            - health_potion_dunes:2
   stages:
     - id: selma
       journal: 오아시스 대상관의 셀마를 찾아가 탈리에게 정식 길잡이 증표를 내 달라고 부탁한다.
@@ -274,4 +293,3 @@ dune_guide_token:
     gold: 150
     gold_per_level: 6
     reputation: {glass_consortium: 20}
-    flags: {quest.side.tali_token: 1}

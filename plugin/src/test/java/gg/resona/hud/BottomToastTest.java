@@ -25,8 +25,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Notifications stacked in the action bar above the skill bar (docs/modules/hud.md §2): the toast strip variants
- * {@code @toast0..2} and the Galmuri line fonts at {@code toasts.bottom-text-tops} are synthesised here the way the
- * pack build produces them, so the layout and the fallback rules can be checked before the art ships.
+ * {@code @toast0..2} and the Galmuri line fonts at {@code toasts.bottom-text-tops} ship in the pack; they are also
+ * synthesised here the way the pack build produces them, so the layout and the fallback rules stay checked even
+ * if a variant goes missing.
  */
 class BottomToastTest {
 
@@ -76,12 +77,12 @@ class BottomToastTest {
         HudArt art = new HudArt(PACK, CFG);
         assertEquals(3, art.bottomToastRows);
         assertEquals(3, new BottomRenderer(art, CFG, FONT).toastRows());
-        // the shipped screen fonts have no action-bar tops yet: notifications stay on the top lines
+        // the shipped screen fonts carry the action-bar tops, and the shipped pack the @toast variants:
+        // notifications stack in the action bar out of the box, leaving the top lines to compass/plate/boss
         FontMetrics.Face plain = FontMetrics.bundled().face("body");
-        assertEquals(0, new BottomRenderer(art, CFG, TextFont.of(plain, plain.font(6))).toastRows());
+        assertEquals(3, new BottomRenderer(art, CFG, TextFont.of(plain, plain.font(6))).toastRows());
         assertEquals(0, new BottomRenderer(art, CFG, null).toastRows());
-        // the shipped pack has no @toast variants yet
-        assertEquals(0, new HudArt(PackGlyphs.INSTANCE, CFG).bottomToastRows);
+        assertEquals(3, new HudArt(PackGlyphs.INSTANCE, CFG).bottomToastRows);
         // only consecutive rows from the bottom count
         HudArt gap = new HudArt(PACK.without("hud.toast.right@toast1"), CFG);
         assertEquals(1, gap.bottomToastRows);

@@ -6,6 +6,7 @@ import gg.resona.core.event.CharacterLoadEvent;
 import gg.resona.core.event.LevelUpEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.util.Keys;
+import gg.resona.item.HeldWeapon;
 import gg.resona.item.ItemService;
 import gg.resona.item.RpgItemView;
 import gg.resona.item.drop.GroundDrops;
@@ -171,11 +172,15 @@ public final class EquipmentManager implements StatProvider, Listener {
         return UseCheck.OK;
     }
 
-    /** Active gear: usable held weapon, armor in matching slots, usable accessories. */
+    /**
+     * Active gear: usable held weapon, armor in matching slots, usable accessories. The held weapon
+     * is read through {@link HeldWeapon}: in stance the selection parks on an empty slot while the
+     * weapon stays in its own slot, and its stats must not drop for the stance.
+     */
     public List<RpgItemView> equippedViews(PlayerSession s) {
         List<RpgItemView> out = new ArrayList<>(9);
         PlayerInventory inv = s.player().getInventory();
-        items.read(inv.getItemInMainHand()).ifPresent(v -> {
+        items.read(HeldWeapon.stack(s)).ifPresent(v -> {
             if (v.def().category() == ItemCategory.WEAPON && check(s, v).ok()) out.add(v);
         });
         for (EquipSlot slot : ARMOR) {
@@ -386,14 +391,18 @@ public final class EquipmentManager implements StatProvider, Listener {
         if (s == null) return;
         State st = state(s);
         PlayerInventory inv = p.getInventory();
-        ItemStack hand = inv.getItemInMainHand();
+        // parked stance: the weapon is read from its own slot, so parking/unparking is not a hand
+        // change (no stat churn); bind-on-equip already ran when the weapon was really held, and
+        // writing a bound copy into the parked main hand would create a second weapon
+        boolean parked = HeldWeapon.parked(s);
+        ItemStack hand = HeldWeapon.stack(s);
         String key = handKey(hand);
         if (!key.equals(st.mainHandKey)) {
             st.mainHandKey = key;
             plugin.stats().markDirty(s);
             refresher.queue(p);
         }
-        if (key.isEmpty()) return;
+        if (key.isEmpty() || parked) return;
         Optional<RpgItemView> v = items.read(hand);
         if (v.isEmpty() || v.get().def().category() != ItemCategory.WEAPON || v.get().isBound()
                 || v.get().bindRule() != BindRule.ON_EQUIP || !check(s, v.get()).ok()) return;

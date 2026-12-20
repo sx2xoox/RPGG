@@ -3,8 +3,9 @@
 quest:
   # ------------------------------------------------------------------ names and kinds
   name:
-    main: "<c:gold><title></c:gold>"
-    tutorial: "<c:gold><title></c:gold>"
+    # 메인/안내는 라벨까지 붙여 일지 밖(추적기·대화 선택지·알림)에서도 종류가 바로 보이게 한다
+    main: "<c:gold><bold>[메인] <title></bold></c:gold>"
+    tutorial: "<c:gold>[안내] <title></c:gold>"
     side: "<c:primary><title></c:primary>"
     daily: "<c:success><title></c:success>"
     weekly: "<c:secondary><title></c:secondary>"
@@ -110,7 +111,12 @@ quest:
 
   # ------------------------------------------------------------------ HUD tracker
   tracker:
-    quest: "<c:gold>▸</c:gold> <title>"
+    # 종류마다 기호·라벨·색이 다르다. 메인은 금별 글리프 + 굵은 금색 라벨로 가장 먼저 눈에 띈다
+    main: "<icon><c:gold><bold>[메인] <title></bold></c:gold>"
+    tutorial: "<c:gold>▸ [안내] <title></c:gold>"
+    side: "<c:primary>▸ [서브] <title></c:primary>"
+    daily: "<c:success>▸ [일일] <title></c:success>"
+    weekly: "<c:secondary>▸ [주간] <title></c:secondary>"
     objective: "<c:dim>  </c:dim><line>"
     turnin: "<c:dim>  </c:dim><c:success>보고</c:success> <c:text><npc></c:text>"
     claim: "<c:dim>  </c:dim><c:success>일지에서 보상 수령</c:success>"

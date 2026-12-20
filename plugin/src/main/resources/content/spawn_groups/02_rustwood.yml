@@ -25,11 +25,11 @@ rustwood_elites:
   elite_chance: 0
   champion_chance: 0
 
-# 녹슨 숲 한가운데, 멈춘 시계탑 아래 둥지.
+# 톱니 여왕의 둥지(-760, -1440) 투기장 boss 앵커.
 rustwood_boss:
   zone: rustwood
   anchors:
-    - [420, 420]
+    - [-763.5, 91, -1439.5]
   radius: 3
   mobs:
     cog_queen_clocara: 1

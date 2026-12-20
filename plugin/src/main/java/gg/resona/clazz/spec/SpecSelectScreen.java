@@ -56,12 +56,15 @@ final class SpecSelectScreen extends Screen {
     private final SpecFlow flow;
     private final PlayerSession session;
     private final boolean change;
+    /** Where the back button / Escape returns (trainer dialogue, talent menu); null = just close. */
+    private final Runnable back;
 
-    SpecSelectScreen(Player viewer, SpecFlow flow, PlayerSession session, boolean change) {
+    SpecSelectScreen(Player viewer, SpecFlow flow, PlayerSession session, boolean change, Runnable back) {
         super(viewer, Frame.INVENTORY);
         this.flow = flow;
         this.session = session;
         this.change = change;
+        this.back = back;
     }
 
     private ClassDef def() {
@@ -172,7 +175,9 @@ final class SpecSelectScreen extends Screen {
             int b = k == 0 ? LEFT_BUTTON : RIGHT_BUTTON;
             spanRow(pick, NAV_ROW, b, b + 2);
         }
-        set(Grid.slot(NAV_ROW, BACK_COL), action(Art.icon("gui/back", Messages.get("clazz.spec.screen.back"), List.of()), ctx -> {
+        set(Grid.slot(NAV_ROW, BACK_COL), action(Art.icon(back != null ? "gui/back" : "gui/close",
+                Messages.get(back != null ? "clazz.spec.screen.back" : "ui.screen.close"), List.of()), ctx -> {
+            if (back != null) back.run();
         }));
         long cost = flow.classes().specChangeCost(session);
         List<Component> info = new ArrayList<>();
@@ -243,11 +248,12 @@ final class SpecSelectScreen extends Screen {
                 .note(cost > 0 ? Messages.get("clazz.spec.confirm.cost", Text.ph("cost", Formats.integer(cost)))
                         : Messages.get("clazz.spec.confirm.free"))
                 .confirm(Messages.get("clazz.spec.confirm.accept"), Art.Style.PRIMARY, p -> flow.apply(p, session, sp.id()))
-                .cancel(Messages.get("clazz.spec.confirm.cancel"), p -> flow.open(p, change))
+                .cancel(Messages.get("clazz.spec.confirm.cancel"), p -> flow.open(p, change, back))
                 .build().show();
     }
 
     @Override
     protected void onEscape() {
+        if (back != null) back.run();
     }
 }

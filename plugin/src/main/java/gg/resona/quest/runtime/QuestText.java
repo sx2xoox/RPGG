@@ -56,6 +56,16 @@ public final class QuestText {
         return Text.mm(d.title());
     }
 
+    /**
+     * Sidebar tracker header line of a quest: kind symbol, label and colour together (main = gold star glyph and a
+     * bold [메인] label), so the main quest reads as main outside the journal too.
+     */
+    public Component trackerLine(QuestDef d) {
+        Component icon = d.type().mainStory() && Glyphs.has("icon.ui.star")
+                ? Component.textOfChildren(Glyphs.of("icon.ui.star"), Component.space()) : Component.empty();
+        return Messages.get("quest.tracker." + typeKey(d.type()), Text.ph("icon", icon), Text.ph("title", plainTitle(d)));
+    }
+
     /** "메인 1장" / "사이드" / "일일 의뢰" */
     public Component kind(QuestDef d) {
         if (d.type() == QuestType.MAIN && d.chapter() > 0) return Messages.get("quest.kind.main_chapter", Text.ph("chapter", d.chapter()));

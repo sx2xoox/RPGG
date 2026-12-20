@@ -5,9 +5,15 @@ public final class Fx {
     private Fx() {
     }
 
-    /** Particle shapes drawn by {@link Particles}. */
-    /** {@code LINK}: a line from the caster's right hand (feet plus {@code y}, 0.35 to the right) to the primary target's centre. */
-    public enum Shape { POINT, BURST, RING, ARC, LINE, SPIRAL, SPHERE, LINK }
+    /**
+     * Particle shapes drawn by the fx renderer. The outline shapes (RING, ARC, LINE) render as layered
+     * bands with a ground projection so the judged area reads at a glance; the filled shapes are:
+     * {@code SECTOR} a filled ground fan (cone areas), {@code SLASH} an animated sweeping weapon band,
+     * {@code WAVE} an expanding ground ring, {@code PILLAR} a vertical column of stacked rings.
+     * {@code LINK}: a line from the caster's right hand (feet plus {@code y}, 0.35 to the right) to the
+     * primary target's centre.
+     */
+    public enum Shape { POINT, BURST, RING, ARC, LINE, SPIRAL, SPHERE, LINK, SECTOR, SLASH, WAVE, PILLAR }
 
     /** Where an effect is drawn relative to the action context. */
     public enum At { ORIGIN, CASTER, PRIMARY }

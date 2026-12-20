@@ -127,7 +127,7 @@ bounty_rust_elites:
 bounty_rust_queen:
   kind: weekly
   title: 새 여왕
-  summary: "빈터 옆 둥지에 여왕이 또 들어앉음. 톱니 구렁 피핀"
+  summary: "빈터 남서쪽 둥지에 여왕이 또 들어앉음. 톱니 구렁 피핀"
   zone: rustwood
   levels: [22, 25]
   weight: 8

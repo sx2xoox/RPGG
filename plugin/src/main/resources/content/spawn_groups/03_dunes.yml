@@ -36,10 +36,11 @@ dunes_elites:
   elite_chance: 0
   champion_chance: 0
 
+# 깨진 거울의 궁(1320, -1360) 투기장 boss 앵커.
 dunes_boss:
   zone: dunes
   anchors:
-    - [-1000, 0]
+    - [1320.5, 73, -1370.5]
   radius: 3
   mobs:
     mirror_queen_isera: 1

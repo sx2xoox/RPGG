@@ -65,7 +65,8 @@ public final class QuestDetailScreen extends Screen {
         ActiveQuest a = engine.active(s, quest.id());
         if (a != null) {
             Stage st = Progression.stage(quest, a);
-            out.add(Messages.get("quest.detail.step", Text.ph("step", a.stage + 1), Text.ph("steps", quest.stages().size()),
+            Progression.Step step = Progression.visibleStep(quest, a, i -> engine.skipped(s, quest.stages().get(i)));
+            out.add(Messages.get("quest.detail.step", Text.ph("step", step.current()), Text.ph("steps", step.total()),
                     Text.ph("text", st.journal().isBlank() ? text.plainTitle(quest) : Text.mm(st.journal()))));
             if (Progression.ready(quest, a)) {
                 out.add(quest.turnIn() == null ? Messages.get("quest.detail.claim")

@@ -52,16 +52,17 @@ dune_ghoul:
   damage: 1.0
   codex: undead
   equipment:
-    chest: {material: leather_chestplate, dye: "#d8c08a", asset: mob_dune_ghoul}
-    legs: {material: leather_leggings, dye: "#c2a66b", asset: mob_dune_ghoul}
-    feet: {material: leather_boots, dye: "#c2a66b", asset: mob_dune_ghoul}
     head: {material: leather_helmet, dye: "#e5d3a1", model: mob_body/sand_wrap_hood}
     off_hand: {material: leather, model: mob/empty_waterskin}
   resist: {fire: 0.8}
   loot: zone_dunes_normal
   lore:
     - "물통을 쥔 채로 걷는다. 비어 있는 걸 알면서도 놓지 않는다."
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/dune_ghoul_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_rig_a, mob_body/dune_ghoul_rig_b], attack: mob_body/dune_ghoul_rig_atk}
 sand_breeze:
   name: 웃는 회오리
   entity: breeze
@@ -97,12 +98,14 @@ glass_jackal:
   speed: 1.25
   aggro: 12
   codex: beast
-  equipment:
-    body: {material: wolf_armor, asset: mob_glass_jackal}
   loot: zone_dunes_normal
   lore:
     - "털 끝에 유리 가루가 맺혀 있다. 쓰다듬으려던 상회 견습생 손이 아직 성치 않다. 서넛이 함께 다닌다."
-
+  body:
+    hide_base: true
+    shadow: 0.4
+    parts:
+      - {model: mob_body/glass_jackal_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/glass_jackal_rig_a, mob_body/glass_jackal_rig_b], attack: mob_body/glass_jackal_rig_atk}
 dune_sniper:
   name: 사구 매복꾼
   entity: skeleton
@@ -114,14 +117,16 @@ dune_sniper:
   equipment:
     main_hand: {material: bow, model: mob/glass_bow}
     head: {material: leather_helmet, dye: "#d8c08a", model: mob_body/dune_sniper_head}
-    chest: {material: leather_chestplate, dye: "#d8c08a", asset: mob_dune_sniper}
-    legs: {material: leather_leggings, dye: "#c2a66b", asset: mob_dune_sniper}
   loot: zone_dunes_normal
   abilities:
     - {id: triple_shot, type: projectile_volley, projectile: arrow, count: 3, spread: 18, speed: 1.6, cooldown: 10, cast: 1.0, coefficient: 0.8, range: [6, 24]}
   lore:
     - "사구 꼭대기에 누워 있다가 일어난다. 그 자리 모래만 유리가 아니라 그냥 모래다."
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/dune_sniper_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_sniper_rig_a, mob_body/dune_sniper_rig_b], attack: mob_body/dune_sniper_rig_atk}
 sand_burrower:
   name: 모래벌레
   entity: silverfish
@@ -198,7 +203,11 @@ wraith_lord:
 
 mirror_queen_isera:
   name: 거울 여왕 이세라
-  entity: evoker
+  entity: zombie_villager
+  sounds:
+    ambient: {sound: entity.evoker.ambient}
+    hurt: {sound: entity.evoker.hurt}
+    death: {sound: entity.evoker.death}
   rank: boss
   level: [40, 40]
   hp: 1.0

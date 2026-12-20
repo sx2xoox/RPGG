@@ -194,23 +194,34 @@ final class AdminCommand {
 
     // ------------------------------------------------------------------ save-all
 
+    /**
+     * The combined save-all write: for every session BOTH the character document and the account document
+     * must finish before the combined future completes (regression guard for b41fb4a, where save-all
+     * reported success while the account write was still in flight).
+     */
+    static <T> CompletableFuture<Void> saveAllFutures(List<T> sessions,
+                                                      java.util.function.Function<T, CompletableFuture<?>> characterSave,
+                                                      java.util.function.Function<T, CompletableFuture<?>> accountSave) {
+        List<CompletableFuture<?>> futures = new ArrayList<>();
+        for (T session : sessions) {
+            futures.add(characterSave.apply(session));
+            futures.add(accountSave.apply(session));
+        }
+        return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+    }
+
     private int saveAll(CommandSender s) {
         long start = System.nanoTime();
-        List<CompletableFuture<?>> futures = new ArrayList<>();
-        int accounts = 0;
-        for (PlayerSession session : List.copyOf(plugin.sessions().all())) {
-            futures.add(plugin.profiles().saveNow(session));
-            futures.add(plugin.profiles().saveAccountNow(session)); // account document too: wait for both writes
-            accounts++;
-        }
-        int count = accounts;
+        List<PlayerSession> sessions = List.copyOf(plugin.sessions().all());
+        int count = sessions.size();
         Messages.send(s, "admin.save.start", Text.ph("count", count));
-        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((v, err) -> plugin.sync(() -> {
-            long ms = (System.nanoTime() - start) / 1_000_000;
-            if (s instanceof Player p && !p.isOnline()) return;
-            if (err != null) Messages.send(s, "admin.save.failed", Text.ph("error", String.valueOf(err.getMessage())));
-            else Messages.send(s, "admin.save.done", Text.ph("count", count), Text.ph("ms", ms));
-        }));
+        saveAllFutures(sessions, plugin.profiles()::saveNow, plugin.profiles()::saveAccountNow)
+                .whenComplete((v, err) -> plugin.sync(() -> {
+                    long ms = (System.nanoTime() - start) / 1_000_000;
+                    if (s instanceof Player p && !p.isOnline()) return;
+                    if (err != null) Messages.send(s, "admin.save.failed", Text.ph("error", String.valueOf(err.getMessage())));
+                    else Messages.send(s, "admin.save.done", Text.ph("count", count), Text.ph("ms", ms));
+                }));
         return 1;
     }
 

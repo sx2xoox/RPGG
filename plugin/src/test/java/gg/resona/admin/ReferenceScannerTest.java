@@ -51,7 +51,9 @@ class ReferenceScannerTest {
     void classifyRecognisesGlyphAndModelNames() {
         Map<String, String> g = new TreeMap<>(), m = new TreeMap<>();
         for (String s : List.of("menu.bg.main", "icon.stat.armor", "icon.status.burn@hud", "icon.class.", "menu.bg",
-                "gui/back", "gui/feature/codex", "screen/blank", "gui/", "item/sword", "ui.hub.title", "Icon.x")) {
+                "gui/back", "gui/feature/codex", "screen/blank", "gui/", "item/sword", "ui.hub.title", "Icon.x",
+                // concatenation prefixes of dynamically built names are not references
+                "menu.bg.generic_", "icon.ui.npc_", "gui/rift/party_", "gui/codex/tab_")) {
             ReferenceScanner.classify(s, "src", g, m);
         }
         assertEquals(List.of("icon.stat.armor", "icon.status.burn@hud", "menu.bg.main"), List.copyOf(g.keySet()));

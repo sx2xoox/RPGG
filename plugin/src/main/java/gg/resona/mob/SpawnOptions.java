@@ -23,10 +23,12 @@ import java.util.UUID;
  * @param minion      reduced XP, no loot (summons, splits, adds)
  * @param scaleMult   extra size multiplier
  * @param tag         free-form owner tag (e.g. a rift instance id) visible through {@link MobView#tag()}
+ * @param noLeash     never return home / reset for distance (moving events such as caravan ambushes, whose
+ *                    anchor travels; the owning system despawns them). Overrides {@code home}/{@code leash}.
  */
 public record SpawnOptions(MobRank rank, List<String> affixes, double hpScale, double damageScale, boolean noLoot,
                            boolean noRewards, String group, String zone, Location home, double leash, UUID summoner,
-                           boolean minion, double scaleMult, String tag) {
+                           boolean minion, double scaleMult, String tag, boolean noLeash) {
 
     public static final SpawnOptions DEFAULT = builder().build();
 
@@ -55,6 +57,7 @@ public record SpawnOptions(MobRank rank, List<String> affixes, double hpScale, d
         b.minion = minion;
         b.scaleMult = scaleMult;
         b.tag = tag;
+        b.noLeash = noLeash;
         return b;
     }
 
@@ -73,6 +76,7 @@ public record SpawnOptions(MobRank rank, List<String> affixes, double hpScale, d
         private boolean minion;
         private double scaleMult = 1;
         private String tag;
+        private boolean noLeash;
 
         public Builder rank(MobRank v) {
             rank = v;
@@ -144,9 +148,14 @@ public record SpawnOptions(MobRank rank, List<String> affixes, double hpScale, d
             return this;
         }
 
+        public Builder noLeash(boolean v) {
+            noLeash = v;
+            return this;
+        }
+
         public SpawnOptions build() {
             return new SpawnOptions(rank, affixes, hpScale, damageScale, noLoot, noRewards, group, zone, home, leash,
-                    summoner, minion, scaleMult, tag);
+                    summoner, minion, scaleMult, tag, noLeash);
         }
     }
 }

@@ -101,6 +101,7 @@ tether:
         - {type: particles, particle: trail, color: legendary, shape: link, speed: 1.05, y: 1.3}
         - {type: particles, particle: dust, color: legendary, size: 1.2, shape: ring, radius: 4.3, points: 30, y: 0.3}
         - {type: particles, particle: trail, color: holy, shape: ring, radius: 0.7, points: 10, speed: 1.0, at: primary, y: 1.5}
+        - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.55, height: 1.7, turns: 2, points: 20, speed: 0.8, at: primary, y: 0.1}
         - {type: sound, sound: block.chain.step, volume: 0.8, pitch: 1.3}
   by_weapon:
     chain_sickle:
@@ -132,6 +133,7 @@ tether:
               hit: {particle: sweep_attack, count: 1}
             - {type: pull, strength: 0.6, vertical: 0.05, players: false}
             - {type: particles, particle: trail, color: muted, shape: link, speed: 1.05, y: 1.3}
+            - {type: particles, particle: trail, color: physical, shape: spiral, radius: 0.55, height: 1.7, turns: 2, points: 20, speed: 0.8, at: primary, y: 0.1}
             - {type: particles, particle: dust, color: physical, size: 1.2, shape: ring, radius: 4.3, points: 30, y: 0.3}
             - {type: sound, sound: block.chain.step, volume: 0.8, pitch: 1.3}
 
@@ -226,6 +228,8 @@ cinch:
             - {type: status, area: {radius: 4.5, at: caster}, effect: bleed, duration: 4}
             - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 4.2, points: 40, at: caster, y: 0.4}
             - {type: particles, particle: trail, color: physical, shape: ring, radius: 4.4, points: 44, speed: 0.5, at: caster, y: 0.4}
+            - {type: particles, particle: trail, color: physical, shape: ring, radius: 4.4, points: 44, speed: 0.5, at: caster, y: 1.2}
+            - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.6, height: 2.2, turns: 2, points: 18, speed: 0.5, at: caster, y: 0.1}
             - type: delay
               ticks: 3
               actions:
@@ -478,12 +482,13 @@ first_crack:
       aim: self
       actions:
         # 발목 높이로 땅을 쓸고 돈다. 허리 높이(1.4칸)·3~4배였을 때는 원판이 눈 바로 아래 있어 1인칭 화면 아래 4분의 1을
-        # 흰 판으로 덮고 앞 3인칭 화면 절반을 가렸다(adv critic 2). 바깥 테 지름이 맞는 범위(5칸)에 닿도록 키운다.
+        # 흰 판으로 덮고 앞 3인칭 화면 절반을 가렸다(adv critic 2). 3.8→5.0배로도 소용돌이 테(반지름 4.8칸)가 앞 3인칭
+        # 카메라를 스쳐 3.2→4.2배·높이 0.2로 더 줄였다. 맞는 범위(5칸)는 파티클 고리가 표시한다.
         - type: show
           at: caster
-          display: {model: fx/ult/great_sickle, material: iron_hoe, scale: 3.8, height: 0.3}
+          display: {model: fx/ult/great_sickle, material: iron_hoe, scale: 3.2, height: 0.2}
           ticks: 30
-          end_scale: 5.0
+          end_scale: 4.2
           spin: 720
         - {type: pull, area: {radius: 9, at: caster}, toward: caster, strength: 1.6, vertical: 0.2}
         - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 8.5, points: 56, at: caster, y: 0.3}

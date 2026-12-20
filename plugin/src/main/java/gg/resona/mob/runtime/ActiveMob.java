@@ -8,6 +8,7 @@ import gg.resona.mob.MobView;
 import gg.resona.mob.SpawnOptions;
 import gg.resona.mob.boss.BossState;
 import gg.resona.mob.logic.CooldownTracker;
+import gg.resona.mob.logic.LeashRules;
 import gg.resona.mob.logic.MobStats;
 import gg.resona.mob.model.AbilityDef;
 import gg.resona.mob.model.MobAffixDef;
@@ -48,7 +49,9 @@ public final class ActiveMob implements Combatant {
     public final SpawnOptions options;
     public final String group;
     public final String zone;
-    public final Location home;
+    /** Leash anchor. Mutable: a returning mob that is hit re-anchors where it stands and fights on. */
+    public Location home;
+    /** Soft leash range; {@code <= 0} = leashless (moving-event mobs never return home). */
     public final double leash;
     public final long spawnTick;
 
@@ -62,7 +65,7 @@ public final class ActiveMob implements Combatant {
     public final Map<String, Double> dealtBonus = new HashMap<>();
     /** Damage taken multiplier (iron skin). */
     public double takenMult = 1;
-    /** Damage is ignored while > now (phase transitions, evading, shield phase). */
+    /** Damage is ignored while > now (phase transitions, shield phase). */
     public long invulnerableUntil;
     /** Shield phase: invulnerable while any of these adds live. */
     public final Set<UUID> shieldAdds = new HashSet<>();
@@ -88,8 +91,18 @@ public final class ActiveMob implements Combatant {
     /** Vanilla goals perform the basic attack (melee monsters, bow skeletons); otherwise the brain drives it. */
     public boolean vanillaAttack;
     /** Last tick this mob damaged a player (unreachable-target detection). */
-    public long lastDealtTick;
+    public long lastDealtTick = Long.MIN_VALUE / 4;
+    /** Last tick this mob took damage (combat memory for leash / target-loss grace). */
+    public long lastHurtTick = Long.MIN_VALUE / 4;
     public long lastReachCheck;
+    /** Tick the current target was lost (-1 = has a target); the return-home grace runs from here. */
+    public long lostTargetSince = -1;
+    /** Tick the mob continuously crossed its leash (-1 = inside); boss/hard-leash grace runs from here. */
+    public long leashBreachSince = -1;
+    /** First tick of the current run of failed path checks to the target (-1 = reachable). */
+    public long unreachableSince = -1;
+    /** Target position and mob-target distance when the current unreachable run began. */
+    public double unreachableTargetX, unreachableTargetZ, unreachableDist;
 
     // ---------------------------------------------------------------- abilities
     public List<AbilityDef> abilities = List.of();
@@ -258,7 +271,11 @@ public final class ActiveMob implements Combatant {
     }
 
     public boolean isInvulnerable(long now) {
-        return evading || now < invulnerableUntil || !shieldAdds.isEmpty();
+        // A normal mob walking home stays hittable (a hit turns it back to fight); only a resetting boss,
+        // a phase transition or a shield phase ignores damage. Leashless event mobs (caravan ambushes)
+        // never get evade invulnerability, even with a boss def.
+        return (evading && LeashRules.evadeInvulnerable(boss != null, leash <= 0))
+                || now < invulnerableUntil || !shieldAdds.isEmpty();
     }
 
     /** Rescales the health pool (world boss participants), keeping the current fraction. */

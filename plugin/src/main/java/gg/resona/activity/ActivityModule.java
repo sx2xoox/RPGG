@@ -149,9 +149,10 @@ public final class ActivityModule implements RpgModule {
                 "arena", "투기장 창 열기 (arena)", "races", "경주 창 열기 (races)");
         for (String a : ACTIONS) {
             if (ar.hasPrefix(a)) continue;
-            ar.register(a, (p, arg) -> {
+            // back-aware: the hub tile (action:activities) and NPC dialogue get the slot-45 back button
+            ar.register(a, (ActionRegistry.BackHandler) (p, arg, back) -> {
                 if (act.session(p) == null) return false;
-                svc.open(p, arg == null || arg.isEmpty() ? tabs.get(a) : ActivityMenu.Tab.parse(arg));
+                svc.open(p, arg == null || arg.isEmpty() ? tabs.get(a) : ActivityMenu.Tab.parse(arg), back);
                 return true;
             }, arg -> true, desc.get(a));
         }
@@ -165,7 +166,7 @@ public final class ActivityModule implements RpgModule {
             @Override
             public boolean open(Player player, NpcContext context, Map<String, String> args, Runnable back) {
                 if (act.session(player) == null) return false;
-                svc.open(player, ActivityMenu.Tab.COMMISSIONS);
+                svc.open(player, ActivityMenu.Tab.COMMISSIONS, back);
                 return true;
             }
         });
@@ -173,7 +174,7 @@ public final class ActivityModule implements RpgModule {
             @Override
             public boolean open(Player player, NpcContext context, Map<String, String> args, Runnable back) {
                 if (act.session(player) == null) return false;
-                svc.open(player, ActivityMenu.Tab.ARENA);
+                svc.open(player, ActivityMenu.Tab.ARENA, back);
                 return true;
             }
         });

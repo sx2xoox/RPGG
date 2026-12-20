@@ -15,6 +15,10 @@ npc:
     repeatable: "<c:info>!</c:info>"
     in_progress: "<c:dim>?</c:dim>"
     turn_in: "<c:gold>?</c:gold>"
+    # 메인 퀘스트는 글리프의 금 다이아 테두리 대신 ★를 얹어 구분한다
+    main_available: "<c:gold>★<newline>!</c:gold>"
+    main_in_progress: "<c:gold>★</c:gold><newline><c:dim>?</c:dim>"
+    main_turn_in: "<c:gold>★<newline>?</c:gold>"
 
   interact:
     no_character: "<prefix><c:muted>캐릭터를 고른 뒤에 말을 걸 수 있음</c:muted>"

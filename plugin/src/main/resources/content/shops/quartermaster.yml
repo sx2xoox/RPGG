@@ -24,6 +24,16 @@ quartermaster:
           price: {bounty_token: 6}
           limit: {amount: 2, per: weekly}
           requires: {level: 15}
+        rubbing:
+          item: engraving_rubbing
+          price: {bounty_token: 6}
+          limit: {amount: 4, per: weekly}
+          requires: {reputation: {faction: bellwardens, rank: 3}}
+        rubbing_vivid:
+          item: engraving_rubbing_vivid
+          price: {bounty_token: 30, gold: 5000}
+          limit: {amount: 1, per: weekly}
+          requires: {level: 30, reputation: {faction: bellwardens, rank: 5}}
     gems:
       name: 보석
       icon: gem/ruby_3
@@ -164,3 +174,40 @@ quartermaster:
           price: {bounty_token: 15}
           limit: {amount: 1, per: weekly}
           requires: {level: 25, reputation: {faction: bellwardens, rank: 2}}
+        # 고유 효과 장신구·세트: 캐릭터당 평생 1개씩(드롭이 본 경로, 상점은 확정 경로).
+        rampart_stone:
+          item: rampart_stone
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 180, gold: 30000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 45, reputation: {faction: bellwardens, rank: 6}}
+        echo_collector_ring:
+          item: echo_collector_ring
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 240, gold: 45000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 45, reputation: {faction: bellwardens, rank: 7}}
+        echo_keeper_ring_a:
+          item: echo_keeper_ring_a
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: bellwardens, rank: 6}}
+        echo_keeper_ring_b:
+          item: echo_keeper_ring_b
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: bellwardens, rank: 6}}
+        echo_keeper_amulet:
+          item: echo_keeper_amulet
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: bellwardens, rank: 6}}
+        echo_keeper_relic:
+          item: echo_keeper_relic
+          gear: {level: player, rarity: legendary}
+          price: {bounty_token: 140, gold: 20000}
+          limit: {amount: 1, per: lifetime}
+          requires: {level: 50, reputation: {faction: bellwardens, rank: 6}}

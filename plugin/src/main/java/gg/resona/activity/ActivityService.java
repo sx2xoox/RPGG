@@ -37,7 +37,12 @@ public final class ActivityService {
     }
 
     public void open(Player p, ActivityMenu.Tab tab) {
+        open(p, tab, null);
+    }
+
+    /** {@link #open(Player, ActivityMenu.Tab)} with a back button (null = close button) at slot 45. */
+    public void open(Player p, ActivityMenu.Tab tab, Runnable back) {
         if (act.session(p) == null) return;
-        new ActivityMenu(p, this, tab).open();
+        new ActivityMenu(p, this, tab, back).open();
     }
 }

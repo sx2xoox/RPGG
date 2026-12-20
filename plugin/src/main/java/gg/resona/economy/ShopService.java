@@ -146,13 +146,18 @@ public final class ShopService {
      * False for an unknown shop or tab, or a player without a character.
      */
     public boolean open(Player player, String target) {
+        return open(player, target, null);
+    }
+
+    /** {@link #open(Player, String)} with a back button (null = close button) at slot 45. */
+    public boolean open(Player player, String target, Runnable back) {
         PlayerSession s = plugin.sessions().active(player);
         String[] parts = splitTarget(target);
         ShopDef def = shops.find(parts[0]).orElse(null);
         if (s == null || def == null) return false;
         int category = parts[1].isEmpty() ? 0 : def.categoryIndex(parts[1]);
         if (category < 0) return false;
-        new ShopMenu(player, this, def, new ShopMenu.State(category, 0, false)).open();
+        new ShopMenu(player, this, def, new ShopMenu.State(category, 0, false), back).open();
         return true;
     }
 

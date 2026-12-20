@@ -227,10 +227,44 @@ public final class ActionExecutor {
 
     // ------------------------------------------------------------------ actions
 
+    /** Last area-telegraph draw per caster+shape, so zone pulses and multi-action skills do not redraw every tick. */
+    private final java.util.Map<String, Long> telegraphAt = new java.util.HashMap<>();
+
+    /**
+     * Draws the judged area on the ground (sector / disc / lane) in the action's colour. This is what
+     * makes a skill's range readable regardless of its authored particles; throttled per caster and
+     * shape so channels and zones pulse instead of flooding.
+     */
+    private void telegraph(Selector sel, SkillContext ctx, String color) {
+        if (!sel.isArea()) return;
+        String key = ctx.caster().getUniqueId() + "|" + sel.shape() + "|" + Math.round(sel.radius() * 2)
+                + "|" + Math.round(sel.length() * 2) + "|" + Math.round(sel.angle());
+        long now = runtime.tick();
+        Long last = telegraphAt.get(key);
+        if (last != null && now - last < 14) return;
+        telegraphAt.put(key, now);
+        if (telegraphAt.size() > 512) telegraphAt.clear();
+        Location center = switch (sel.anchor()) {
+            case CASTER -> ctx.caster().getLocation();
+            case PRIMARY -> ctx.primary() != null && ctx.primary().isValid() ? ctx.primary().getLocation() : ctx.origin();
+            case ORIGIN -> ctx.origin();
+        };
+        Vector dir = ctx.direction();
+        if (dir == null || dir.getX() * dir.getX() + dir.getZ() * dir.getZ() < 1e-6) {
+            dir = Geometry.horizontal(ctx.caster().getLocation().getYaw());
+        }
+        if (sel.shape() == Selector.Shape.CIRCLE && sel.offset() != 0 && center.getWorld() != null) {
+            center = TargetFinder.offsetCenter(center.getWorld(), center, Geometry.flatten(dir), sel.offset());
+        }
+        // line areas start at the caster's chest / origin; the lane is drawn from that same start
+        fx.areaTelegraph(center, dir, sel, color);
+    }
+
     private void damage(SkillAction.Damage d, SkillContext ctx) {
         Selector sel = withDefault(d.selector(), Selector.Who.ENEMIES);
         double coefficient = d.coefficient().at(ctx.rank()) * ctx.power() * talentPower(ctx, d.basic());
         if (coefficient <= 0) return;
+        if (!d.dot() && !d.basic()) telegraph(sel, ctx, d.element() == null ? "physical" : d.element().id());
         for (LivingEntity e : select(sel, ctx)) {
             if (e == ctx.caster()) continue;
             if (!targets.isEnemy(ctx.caster(), e)) continue;
@@ -262,6 +296,7 @@ public final class ActionExecutor {
     }
 
     private void heal(SkillAction.Heal h, SkillContext ctx) {
+        telegraph(withDefault(h.selector(), Selector.Who.ALLIES), ctx, "success");
         double coef = h.coefficient().at(ctx.rank());
         double pct = h.percent().at(ctx.rank());
         for (LivingEntity e : select(withDefault(h.selector(), Selector.Who.ALLIES), ctx)) {
@@ -276,6 +311,7 @@ public final class ActionExecutor {
     }
 
     private void shield(SkillAction.Shield s, SkillContext ctx) {
+        telegraph(withDefault(s.selector(), Selector.Who.ALLIES), ctx, "secondary");
         double coef = s.coefficient().at(ctx.rank());
         double pct = s.percent().at(ctx.rank());
         int ticks = (int) Math.round(s.duration().at(ctx.rank()) * 20);
@@ -295,6 +331,7 @@ public final class ActionExecutor {
         var def = combat.effects().registry() == null ? null : combat.effects().registry().find(s.effect()).orElse(null);
         if (def == null) return;
         Selector sel = withDefault(s.selector(), def.harmful() ? Selector.Who.ENEMIES : Selector.Who.ALLIES);
+        telegraph(sel, ctx, def.harmful() ? "void" : "success");
         double chance = s.chance().at(ctx.rank());
         int ticks = (int) Math.round(s.duration().at(ctx.rank()) * 20);
         boolean hitEnemy = false;

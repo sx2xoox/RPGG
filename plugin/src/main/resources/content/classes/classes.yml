@@ -150,8 +150,8 @@ seeker:
       passive:
         name: 매의 눈
         description:
-          - 8블록 이상 떨어진 적에게 주는 스킬 피해 +20%.
-          - 스킬 치명타 피해 +10%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
+          - 8블록 이상 떨어진 적에게 주는 스킬 피해 +17%.
+          - 스킬 치명타 피해 +8%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
           - type: trigger
             event: hit
@@ -161,10 +161,10 @@ seeker:
           - type: damage
             kinds: [skill]
             when: {min_distance: 8}
-            per_rank: 0.20
+            per_rank: 0.17
           - type: crit_damage
             kinds: [skill]
-            per_rank: 0.10
+            per_rank: 0.08
     trapper:
       name: 트랩마스터
       role: 덫 · 독 · 제어
@@ -225,8 +225,8 @@ arcanist:
         hit_radius: 0.45
         trail:
           particle: flame
-          count: 2
-          spread: 0.03
+          count: 5
+          spread: 0.09
         sounds:
           - sound: entity.blaze.shoot
             volume: 0.5
@@ -234,7 +234,7 @@ arcanist:
             at: caster
         hit:
           particle: flame
-          count: 10
+          count: 18
     tome:
       kit_item: tome_fields
       basic: bolt
@@ -248,8 +248,8 @@ arcanist:
         hit_radius: 0.4
         trail:
           particle: electric_spark
-          count: 3
-          spread: 0.05
+          count: 6
+          spread: 0.1
         sounds:
           - sound: block.amethyst_block.hit
             volume: 0.7
@@ -257,7 +257,7 @@ arcanist:
             at: caster
         hit:
           particle: electric_spark
-          count: 12
+          count: 20
   kit:
     - robe_helmet_fields
     - robe_chest_fields
@@ -354,8 +354,8 @@ cantor:
         hit_radius: 0.5
         trail:
           particle: end_rod
-          count: 1
-          spread: 0.02
+          count: 4
+          spread: 0.08
         sounds:
           - sound: block.note_block.bell
             volume: 0.5
@@ -363,7 +363,7 @@ cantor:
             at: caster
         hit:
           particle: end_rod
-          count: 8
+          count: 16
   kit:
     - heavy_helmet_fields
     - heavy_chest_fields
@@ -409,15 +409,15 @@ cantor:
       passive:
         name: 심판의 무게
         description:
-          - 신성 피해 +8%, 기본 공격 피해 +8%.
+          - 신성 피해 +12%, 기본 공격 피해 +12%.
           - 약화된 적에게 주는 피해 +8%.
         effects:
           - type: stat
             stat: holy_damage_percent
-            per_rank: 0.08
+            per_rank: 0.12
           - type: damage
             kinds: [basic]
-            per_rank: 0.08
+            per_rank: 0.12
           - type: damage
             when: {target_status: weaken}
             per_rank: 0.08
@@ -452,8 +452,8 @@ lasher:
         cooldown: 0.9
         tip: {from: 4.5, coefficient: 1.0, crit_bonus: 0.10}
         close: {within: 2.0, factor: 0.6}
-        trail: {particle: dust, color: legendary, size: 0.7}
-        hit: {particle: crit, count: 5}
+        trail: {particle: dust, color: legendary, size: 1.5}
+        hit: {particle: crit, count: 12}
         tip_hit: {particle: sweep_attack, count: 1}
         sounds:
           - {sound: entity.fishing_bobber.throw, volume: 0.6, pitch: 1.7, at: caster}
@@ -478,7 +478,7 @@ lasher:
           coefficient: 1.0
           actions:
             - {type: pull, toward: caster, strength: 0.45, vertical: 0.1, players: false}
-        trail: {particle: dust, color: physical, size: 0.8}
+        trail: {particle: dust, color: physical, size: 1.6}
         hit: {particle: sweep_attack, count: 1}
         sounds:
           - {sound: block.chain.hit, volume: 0.7, pitch: 1.4, at: caster}
@@ -510,16 +510,18 @@ lasher:
         description:
           - 옭아매기·목줄 걸기·조이기 피해 +35%, 묶인 적에게 주는 피해 +10%.
           - 기본 공격 피해 -40%, 단일 대상 스킬 피해 -20%.
-          - 받는 피해 -12%, 최대 생명력 +10%.
+          - 받는 피해 -15%, 최대 생명력 +15%.
           - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         # 받는 피해·생명력(adv critic 2): 체인리퍼는 가벼운 갑옷(윈드체이서와 같은 생명력)을 입고 4.5~7칸에서 싸운다. 원거리
         # 직업처럼 거리를 벌려 둘 수 없어 같은 레벨 무리에 몇 초 만에 쓰러졌다. 두 전문화 모두 같은 값이다.
+        # -12%/+10% 에서 -15%/+15% 로 올렸다: 희귀 장비 기준 유효체력이 Lv60 뱅가드 타이탄의 75%→81% 가 된다
+        # (윈드체이서 60%, 아르카나 53% — 둘은 거리를 벌릴 수 있다). 무거운 갑옷 직업보다는 여전히 얇다.
         effects:
           - type: damage_taken
-            per_rank: 0.12
+            per_rank: 0.15
           - type: stat
             stat: health_percent
-            per_rank: 0.10
+            per_rank: 0.15
           - type: trigger
             event: hit
             kinds: [basic]
@@ -550,14 +552,14 @@ lasher:
         name: 벼락 끝
         description:
           - 번개 채찍질·벼락 터뜨리기·끝내기 피해 +10%.
-          - 받는 피해 -12%, 최대 생명력 +10%.
+          - 받는 피해 -15%, 최대 생명력 +15%.
           - 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
           - type: damage_taken
-            per_rank: 0.12
+            per_rank: 0.15
           - type: stat
             stat: health_percent
-            per_rank: 0.10
+            per_rank: 0.15
           - type: trigger
             event: hit
             kinds: [basic]
@@ -594,22 +596,25 @@ dancer:
         angle: 110
         max_targets: 3
         secondary_factor: 0.6
-        coefficient: 0.37
+        # 0.37→0.52, 콤보 바람날 0.6→0.15 (초반 조정 후속): 스윙만으로 잰 처치 시간이 다른 직업의
+        # 약 1.7배였다. 콤보까지 평균낸 실효 계수는 0.57/0.65초 = 초당 0.88 로, Lv10 단일 대상
+        # 시뮬레이션 편차(+15% 상한) 안에 든다.
+        coefficient: 0.52
         cooldown: 0.65
         combo:
           every: 3
           window: 2.0
           bolt:
-            coefficient: 0.6
+            coefficient: 0.15
             element: physical
             speed: 2.2
             range: 10
             hit_radius: 0.6
             pierce: 2
-            trail: {particle: small_gust, count: 1}
+            trail: {particle: small_gust, count: 3, spread: 0.08}
             hit: {particle: sweep_attack, count: 1}
-        trail: {particle: dust, color: mythic, size: 0.7}
-        hit: {particle: crit, count: 4}
+        trail: {particle: dust, color: mythic, size: 1.5}
+        hit: {particle: crit, count: 10}
         sounds:
           - {sound: item.armor.equip_elytra, volume: 0.5, pitch: 1.8, at: caster}
         combo_sounds:
@@ -628,7 +633,7 @@ dancer:
         pierce: -1
         return: true
         display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
-        trail: {particle: cherry_leaves, count: 1, spread: 0.1}
+        trail: {particle: cherry_leaves, count: 4, spread: 0.16}
         sounds:
           - {sound: entity.wind_charge.throw, volume: 0.5, pitch: 1.6, at: caster}
         hit: {particle: sweep_attack, count: 1}
@@ -657,15 +662,17 @@ dancer:
         name: 되받는 칼날
         description:
           - 가림새·맞받기 피해 +15%, 가림새 재사용 대기 -10%.
-          - 박자가 있을 때 주는 피해 +6%. 받는 피해 -15%, 최대 생명력 +15%.
+          - 박자가 있을 때 주는 피해 +6%. 받는 피해 -18%, 최대 생명력 +20%.
         # 받는 피해·생명력(adv critic 2): 윈드댄서는 아르카나와 같은 로브를 입고 철선 2.8칸에서 싸운다. 30레벨 게일댄서가 같은
         # 레벨 몹 셋에게 3초 만에 쓰러졌다. 근접 직업 가운데 가장 얇아서 두 전문화 모두에 넣었다.
+        # -15%/+15% 에서 -18%/+20% 로 올렸다: 희귀 장비 기준 유효체력이 Lv60 뱅가드 타이탄의 72%→78%,
+        # Lv30 에서는 82%→89% 가 된다. 로브 근접이라 체인리퍼보다 한 단계 더 받는다.
         effects:
           - type: damage_taken
-            per_rank: 0.15
+            per_rank: 0.18
           - type: stat
             stat: health_percent
-            per_rank: 0.15
+            per_rank: 0.20
           - type: skill_power
             skills: [deflect, counter_dance]
             per_rank: 0.15
@@ -687,13 +694,13 @@ dancer:
         name: 이어지는 장단
         description:
           - 순풍가·장단 마당 재사용 대기 -15%, 대무 보호막·피해 +10%.
-          - 주는 피해 -5%. 받는 피해 -15%, 최대 생명력 +15%.
+          - 주는 피해 -5%. 받는 피해 -18%, 최대 생명력 +20%.
         effects:
           - type: damage_taken
-            per_rank: 0.15
+            per_rank: 0.18
           - type: stat
             stat: health_percent
-            per_rank: 0.15
+            per_rank: 0.20
           - type: cooldown
             skills: [gale_verse, rhythm_circle]
             per_rank: 0.15

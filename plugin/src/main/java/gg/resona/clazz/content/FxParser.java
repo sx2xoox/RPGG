@@ -78,6 +78,9 @@ public final class FxParser {
             case SPIRAL -> 24;
             case SPHERE -> 30;
             case LINK -> 2;
+            case SECTOR, SLASH -> Math.max(8, (int) Math.round(radius * angle / 24));
+            case WAVE -> Math.max(10, (int) Math.round(radius * 10));
+            case PILLAR -> Math.max(10, (int) Math.round(radius * 8));
             case POINT, BURST -> 1;
         };
         int points = intIn(ctx, s, "points", defPoints, 1, 256);

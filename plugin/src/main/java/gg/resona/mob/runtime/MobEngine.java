@@ -194,9 +194,12 @@ public final class MobEngine implements CombatantResolver {
         boolean copy = mobId == null;
         MobDef def = copy ? owner.def : rt.mobs.find(mobId).orElse(null);
         if (def == null) return null;
+        // Boss adds stay leashed to the arena; other summons anchor where they were summoned (their owner may
+        // be fighting far from its own home, and anchoring there reset them the moment they engaged).
+        // Leashless owners (caravan ambushes) pass noLeash through toBuilder.
         SpawnOptions opt = owner.options.toBuilder()
                 .rank(MobRank.NORMAL).affixes(List.of()).minion(true).noLoot(true).summoner(owner.uuid)
-                .zone(owner.zone).home(owner.home).leash(Math.max(owner.leash, 24)).group(null)
+                .zone(owner.zone).home(owner.boss != null ? owner.home : at).leash(Math.max(owner.leash, 24)).group(null)
                 .hpScale(copy ? owner.options.hpScale() * copyHp : owner.options.hpScale())
                 .damageScale(copy ? owner.options.damageScale() * 0.6 : owner.options.damageScale())
                 .scaleMult(copy ? copyScale : 1)

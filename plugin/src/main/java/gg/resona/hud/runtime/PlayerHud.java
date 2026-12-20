@@ -88,6 +88,8 @@ final class PlayerHud {
     long zoneChangedAt;
     List<Component> trackerLines = List.of();
     Component trackerTitle;
+    /** Party member lines for the sidebar section below the tracker (social module). */
+    List<Component> partyLines = List.of();
     /** Notifications are drawn in the action bar (art rows exist and the bottom line is graphic). */
     boolean bottomToasts;
     TrackerBoard board;
@@ -131,6 +133,8 @@ final class PlayerHud {
         tallies.clear();
         trackerLines = List.of();
         trackerTitle = null;
+        // partyLines stay: party membership is per player, not per character, and the social module re-sends
+        // them on character load anyway
         trackerDirty = true;
         zoneId = null;
         zoneChangedAt = 0;

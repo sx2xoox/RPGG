@@ -206,7 +206,11 @@ public final class BossManager {
         Location home = m.home;
         double arena = b.spec.arenaRadius();
         for (Player p : viewers) {
-            if (engine.validTarget(p) && p.getLocation().distanceSquared(home) <= arena * arena) {
+            // Horizontal distance, matching the brain's arena leash: fighting on a ledge above or below the
+            // anchor still counts as occupying the arena.
+            Location pl = p.getLocation();
+            double dx = pl.getX() - home.getX(), dz = pl.getZ() - home.getZ();
+            if (engine.validTarget(p) && pl.getWorld() == home.getWorld() && dx * dx + dz * dz <= arena * arena) {
                 b.lastOccupiedTick = now;
                 break;
             }

@@ -14,8 +14,13 @@ public final class SpawnLevels {
     private SpawnLevels() {
     }
 
-    /** A monster may appear where the local level is at most this far below its minimum level. */
-    public static final int AHEAD = 2;
+    /**
+     * A monster may appear where the local level is at most this far below its minimum level. One, not two:
+     * {@link #level} clamps the roll up to the monster's minimum, so AHEAD 2 put level-5 breeze hawks (range
+     * 5–11) at the fields drop point (local 3) in front of level-2 characters. With one, each zone entrance
+     * still holds its lowest-range monsters and the next tier joins one local level deeper.
+     */
+    public static final int AHEAD = 1;
     /** ...and at most this far above its maximum level (weak monsters thin out deeper in). */
     public static final int BEHIND = 4;
     /** Spread of rolled levels around the local level (local − 1 … local + 1). */

@@ -1,5 +1,11 @@
 # RESONA - clazz module strings (직업·스킬·캐릭터 선택). Colors only via <c:palette>. Game UI tone (명사형/평서형).
 clazz:
+  # ---------------------------------------------------------------- 공명 자세 진입 실패 (액션 바)
+  stance:
+    wrong_weapon: "<c:warning>직업 무기가 아님 · 공명 자세 불가</c:warning>"
+    level: "<c:warning>레벨 <level> 필요 · 공명 자세 불가</c:warning>"
+    bound_other: "<c:warning>다른 계정에 귀속된 무기 · 공명 자세 불가</c:warning>"
+
   # ---------------------------------------------------------------- 시전 실패 (액션 바)
   cast:
     empty_slot: "<c:muted>비어 있는 스킬 칸</c:muted>"

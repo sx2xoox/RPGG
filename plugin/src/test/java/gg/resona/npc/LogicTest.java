@@ -1,5 +1,7 @@
 package gg.resona.npc;
 
+import gg.resona.core.action.ActionRegistry;
+import gg.resona.core.service.Services;
 import gg.resona.npc.logic.CommandWhitelist;
 import gg.resona.npc.logic.GroundFinder;
 import gg.resona.npc.logic.LookMath;
@@ -125,5 +127,22 @@ class LogicTest {
         assertEquals("x:y", RegistryAction.actionString("x", Map.of("arg", "y")));
         assertNull(RegistryAction.actionString("x", Map.of("a", "1", "b", "2")));
         assertNull(RegistryAction.actionString("x", Map.of("arg", "1", "b", "2")));
+    }
+
+    @Test
+    void registryActionForwardsBack() {
+        // A menu opened from NPC dialogue (open: bank) must get the dialogue's way back for its slot-45 button.
+        ActionRegistry registry = ActionRegistry.of(new Services());
+        Runnable[] seen = new Runnable[1];
+        String[] arg = new String[1];
+        registry.register("bank", (ActionRegistry.BackHandler) (player, a, back) -> {
+            arg[0] = a;
+            seen[0] = back;
+            return true;
+        }, a -> true, "test");
+        Runnable back = () -> { };
+        assertTrue(new RegistryAction(registry, "bank").open(null, null, Map.of("shared", "true"), back));
+        assertEquals("shared", arg[0]);
+        assertEquals(back, seen[0]);
     }
 }

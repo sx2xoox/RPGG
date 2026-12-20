@@ -33,6 +33,11 @@ public enum QuestType {
         return this == DAILY_BOUNTY || this == WEEKLY_BOUNTY;
     }
 
+    /** Main-story quest: marked as such everywhere it is shown outside the journal tab (tracker, NPC, compass). */
+    public boolean mainStory() {
+        return this == MAIN;
+    }
+
     public String id() {
         return name().toLowerCase(Locale.ROOT);
     }

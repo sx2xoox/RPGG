@@ -101,6 +101,33 @@ class ProgressionTest {
     }
 
     @Test
+    void journalStepsLeaveOutRuledOutBranchStages() {
+        Stage branchA = stage("branch_a", false, objective("x", ObjectiveType.TALK, 1));
+        Stage branchB = stage("branch_b", false, objective("y", ObjectiveType.TALK, 1));
+        Stage last = stage("last", false, objective("z", ObjectiveType.TALK, 1));
+        QuestDef branched = quest("b", Repeat.NONE, Requirements.NONE, first, branchA, branchB, last);
+        ActiveQuest a = new ActiveQuest("b", 2, 0, 5);
+        java.util.function.IntPredicate ruledOut = i -> i == 2;
+        assertEquals(new Progression.Step(1, 3), Progression.visibleStep(branched, a, ruledOut));
+        a.stage = 1;
+        a.resetProgress(1);
+        assertEquals(new Progression.Step(2, 3), Progression.visibleStep(branched, a, ruledOut));
+        assertEquals(1.0 / 3, Progression.fraction(branched, a, ruledOut), 1e-9);
+        a.stage = 3;
+        a.resetProgress(1);
+        a.set(0, 1);
+        assertEquals(new Progression.Step(3, 3), Progression.visibleStep(branched, a, ruledOut));
+        assertEquals(1.0, Progression.fraction(branched, a, ruledOut), 1e-9);
+        // resting on a ruled-out final branch (filled by the engine) still reads as the last step, complete
+        QuestDef endsOnBranch = quest("c", Repeat.NONE, Requirements.NONE, first, branchA, branchB);
+        a.stage = 2;
+        a.resetProgress(1);
+        a.set(0, 1);
+        assertEquals(new Progression.Step(2, 2), Progression.visibleStep(endsOnBranch, a, ruledOut));
+        assertEquals(1.0, Progression.fraction(endsOnBranch, a, ruledOut), 1e-9);
+    }
+
+    @Test
     void fractionCountsFinishedStagesWhole() {
         ActiveQuest a = fresh();
         assertEquals(0.0, Progression.fraction(def, a), 1e-9);

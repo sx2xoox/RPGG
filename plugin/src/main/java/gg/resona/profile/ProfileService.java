@@ -292,17 +292,18 @@ public final class ProfileService implements Listener {
      * Detaches the active character. Inventory is captured and cleared on the main thread before the
      * async write so nothing can be duplicated across characters.
      */
-    private void detach(PlayerSession s, CharacterUnloadEvent.Reason reason, boolean quitting) {
-        if (s.character == null) return;
+    private CompletableFuture<?> detach(PlayerSession s, CharacterUnloadEvent.Reason reason, boolean quitting) {
+        if (s.character == null) return CompletableFuture.completedFuture(null);
         new CharacterUnloadEvent(s, reason).callEvent();
         s.character().addPlaytime(s.consumePlaytimeSeconds());
         captureVanilla(s);
         ProfileRepository.CharacterSnapshot snap = snapshot(s.character());
         if (!quitting) s.player().getInventory().clear();
-        queueSave(s.uuid(), snap);
+        CompletableFuture<?> save = queueSave(s.uuid(), snap);
         s.character(null);
         s.clearAttachments();
         s.stats().clear();
+        return save;
     }
 
     private void captureVanilla(PlayerSession s) {
@@ -351,12 +352,25 @@ public final class ProfileService implements Listener {
         return next;
     }
 
+    /**
+     * Queues an account write behind this account's earlier saves and registers it in {@link #pendingSaves},
+     * so a quick relogin (pre-login waits on that map) and shutdown both wait for the account document too,
+     * not just the character document. Without this, on a pooled database the account write could land
+     * after the next login had already read the stale row and then overwrite its newer state.
+     */
     private CompletableFuture<?> saveAccount(Account a) {
         String json = a.data().encode();
-        return db.async(c -> {
+        CompletableFuture<?> prev = pendingSaves.getOrDefault(a.uuid(), CompletableFuture.completedFuture(null));
+        CompletableFuture<?> next = prev.handle((x, err) -> null).thenCompose(x -> db.async(c -> {
             repo.saveAccount(c, a, json);
             return null;
+        }));
+        next.whenComplete((ok, err) -> {
+            if (err != null) plugin.getLogger().log(Level.SEVERE, "Saving account " + a.uuid() + " failed", err);
+            pendingSaves.remove(a.uuid(), next);
         });
+        pendingSaves.put(a.uuid(), next);
+        return next;
     }
 
     private void enterLimbo(Player player) {
@@ -382,20 +396,19 @@ public final class ProfileService implements Listener {
 
     /** Synchronously detaches every session. Called from plugin disable before the DB shuts down. */
     public void shutdown() {
+        List<CompletableFuture<?>> saves = new ArrayList<>(pendingSaves.values());
         for (PlayerSession s : new ArrayList<>(sessions.all())) {
             try {
-                detach(s, CharacterUnloadEvent.Reason.SHUTDOWN, true);
-                saveAccount(s.account());
+                saves.add(detach(s, CharacterUnloadEvent.Reason.SHUTDOWN, true));
+                saves.add(saveAccount(s.account()));
             } catch (Exception ex) {
                 plugin.getLogger().log(Level.SEVERE, "Failed to save " + s.player().getName() + " on shutdown", ex);
             }
         }
-        for (CompletableFuture<?> f : pendingSaves.values()) {
-            try {
-                f.get(20, TimeUnit.SECONDS);
-            } catch (Exception ex) {
-                plugin.getLogger().log(Level.SEVERE, "Pending save did not complete on shutdown", ex);
-            }
+        try {
+            CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new)).get(20, TimeUnit.SECONDS);
+        } catch (Exception ex) {
+            plugin.getLogger().log(Level.SEVERE, "Pending save did not complete on shutdown", ex);
         }
     }
 

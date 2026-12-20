@@ -54,9 +54,13 @@ public final class QuestPresenter implements QuestEngine.Listener {
     private static final int MAX_LINES = 5;
 
     /** Per-character view state (cleared on character switch with the other attachments). */
+    /** A compass target: where it points and how it is drawn (main-story quests get their own marker). */
+    record TargetMark(Location location, MarkerKind kind) {
+    }
+
     static final class View {
         List<Component> lines = List.of();
-        Map<String, Location> markers = new LinkedHashMap<>();
+        Map<String, TargetMark> markers = new LinkedHashMap<>();
         boolean shown;
         long warnedDeadline;
     }
@@ -107,7 +111,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
 
     @Override
     public void accepted(PlayerSession s, QuestDef d) {
-        toast(s, Toast.of(Toast.Kind.QUEST, Messages.get("quest.toast.accepted", Text.ph("title", text.plainTitle(d))))
+        toast(s, Toast.of(Toast.Kind.QUEST, Messages.get("quest.toast.accepted", Text.ph("title", text.name(d))))
                 .withKey("quest:" + d.id()).withPriority(Toast.Priority.HIGH));
         sound(s.player(), org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.1f);
         Stage first = d.stage(0);
@@ -125,7 +129,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
     @Override
     public void stageChanged(PlayerSession s, QuestDef d, Stage stage) {
         Component line = stage.journal().isBlank() ? text.plainTitle(d) : Text.mm(stage.journal());
-        toast(s, Toast.of(Toast.Kind.QUEST, Messages.get("quest.toast.stage", Text.ph("title", text.plainTitle(d)), Text.ph("step", line)))
+        toast(s, Toast.of(Toast.Kind.QUEST, Messages.get("quest.toast.stage", Text.ph("title", text.name(d)), Text.ph("step", line)))
                 .withKey("quest:" + d.id()).withPriority(Toast.Priority.HIGH));
         sound(s.player(), org.bukkit.Sound.ITEM_BOOK_PAGE_TURN, 1.3f);
         // the stage that just finished may have an ending dialogue, the new one an opening one
@@ -139,8 +143,8 @@ public final class QuestPresenter implements QuestEngine.Listener {
     @Override
     public void ready(PlayerSession s, QuestDef d) {
         Component msg = d.turnIn() == null
-                ? Messages.get("quest.toast.ready_self", Text.ph("title", text.plainTitle(d)))
-                : Messages.get("quest.toast.ready", Text.ph("title", text.plainTitle(d)), Text.ph("npc", text.npc(d.turnIn())));
+                ? Messages.get("quest.toast.ready_self", Text.ph("title", text.name(d)))
+                : Messages.get("quest.toast.ready", Text.ph("title", text.name(d)), Text.ph("npc", text.npc(d.turnIn())));
         toast(s, Toast.of(Toast.Kind.QUEST, msg).withKey("quest:" + d.id()).withPriority(Toast.Priority.HIGH).withMillis(4000));
         sound(s.player(), org.bukkit.Sound.BLOCK_NOTE_BLOCK_CHIME, 1.2f);
         DialogueRef end = d.stages().getLast().endDialogue();
@@ -150,7 +154,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
     @Override
     public void completed(PlayerSession s, QuestDef d, RewardPlan.Payout payout, List<ItemStack> items) {
         Player p = s.player();
-        toast(s, Toast.of(Toast.Kind.ACHIEVE, Messages.get("quest.toast.completed", Text.ph("title", text.plainTitle(d))))
+        toast(s, Toast.of(Toast.Kind.ACHIEVE, Messages.get("quest.toast.completed", Text.ph("title", text.name(d))))
                 .withKey("quest:" + d.id()).withPriority(Toast.Priority.HIGH).withMillis(4000));
         sound(p, org.bukkit.Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f);
         p.sendMessage(Messages.get("quest.msg.completed", Text.ph("title", text.name(d))));
@@ -174,7 +178,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
     public void failed(PlayerSession s, QuestDef d, boolean expired) {
         if (expired) {
             toast(s, Toast.of(Toast.Kind.WARN, Messages.get(d.type().bounty() ? "quest.toast.bounty_expired" : "quest.toast.expired",
-                    Text.ph("title", text.plainTitle(d)))).withKey("quest:" + d.id()).withPriority(Toast.Priority.HIGH));
+                    Text.ph("title", text.name(d)))).withKey("quest:" + d.id()).withPriority(Toast.Priority.HIGH));
         } else {
             s.player().sendMessage(Messages.get("quest.msg.abandoned", Text.ph("title", text.name(d))));
         }
@@ -227,7 +231,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
             if ((a.deadline - System.currentTimeMillis()) / 1000 > warn) continue;
             v.warnedDeadline = a.deadline;
             engine.def(a.quest).ifPresent(d -> toast(s, Toast.of(Toast.Kind.WARN, Messages.get("quest.toast.timer",
-                    Text.ph("title", text.plainTitle(d)), Text.ph("time", gg.resona.core.util.Formats.duration(left))))
+                    Text.ph("title", text.name(d)), Text.ph("time", gg.resona.core.util.Formats.duration(left))))
                     .withKey("quest:timer").withPriority(Toast.Priority.HIGH)));
             return;
         }
@@ -238,7 +242,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
         View v = s.attachment(VIEW, View::new);
         QuestData data = engine.peek(s);
         List<Component> lines = new ArrayList<>();
-        Map<String, Location> want = new LinkedHashMap<>();
+        Map<String, TargetMark> want = new LinkedHashMap<>();
         long now = System.currentTimeMillis();
         for (String id : List.copyOf(data.tracked)) {
             ActiveQuest a = data.active.get(id);
@@ -246,7 +250,8 @@ public final class QuestPresenter implements QuestEngine.Listener {
             if (a == null || d == null) continue;
             if (lines.size() < MAX_LINES) lines.addAll(lines(d, a, now, MAX_LINES - lines.size()));
             Location loc = target(s, d, a);
-            if (loc != null) want.put(MARKER_PREFIX + id, loc);
+            if (loc != null) want.put(MARKER_PREFIX + id, new TargetMark(loc,
+                    d.type().mainStory() ? MarkerKind.QUEST_MAIN : MarkerKind.QUEST));
         }
         HudService h = hud();
         if (h == null) return;
@@ -263,10 +268,10 @@ public final class QuestPresenter implements QuestEngine.Listener {
                 v.markers.remove(id);
             }
         }
-        for (Map.Entry<String, Location> e : want.entrySet()) {
-            Location old = v.markers.get(e.getKey());
-            if (old != null && same(old, e.getValue())) continue;
-            h.setMarker(p, e.getKey(), MarkerKind.QUEST, e.getValue());
+        for (Map.Entry<String, TargetMark> e : want.entrySet()) {
+            TargetMark old = v.markers.get(e.getKey());
+            if (old != null && old.kind() == e.getValue().kind() && same(old.location(), e.getValue().location())) continue;
+            h.setMarker(p, e.getKey(), e.getValue().kind(), e.getValue().location());
             v.markers.put(e.getKey(), e.getValue());
         }
     }
@@ -277,7 +282,7 @@ public final class QuestPresenter implements QuestEngine.Listener {
 
     private List<Component> lines(QuestDef d, ActiveQuest a, long now, int room) {
         List<Component> out = new ArrayList<>();
-        out.add(Messages.get("quest.tracker.quest", Text.ph("title", text.plainTitle(d))));
+        out.add(text.trackerLine(d));
         if (Progression.ready(d, a)) {
             out.add(d.turnIn() == null ? Messages.get("quest.tracker.claim")
                     : Messages.get("quest.tracker.turnin", Text.ph("npc", text.npc(d.turnIn()))));

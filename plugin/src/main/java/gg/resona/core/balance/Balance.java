@@ -89,9 +89,17 @@ public final class Balance {
         return Math.min(0.75, armor / (armor + 50.0 * attackerLevel + 400.0));
     }
 
+    /**
+     * Elemental resistance reduction. Unlike armor, resistance has no base value from gear (suffixes
+     * only, and affix tiers stop growing at item level 80), so the denominator grows more slowly past
+     * level 25: {@code 30·min(L,25) + 10·max(0,L−25) + 200}. Identical to the old {@code 30·L + 200}
+     * at level 25 and below. See docs/BALANCE.md (global curve pass).
+     */
     public static double resistReduction(double resist, int attackerLevel) {
         if (resist <= 0) return 0;
-        return Math.min(0.75, resist / (resist + 30.0 * attackerLevel + 200.0));
+        double denom = 30.0 * Math.min(attackerLevel, CURVE_BREAK_LEVEL)
+                + 10.0 * Math.max(0, attackerLevel - CURVE_BREAK_LEVEL) + 200.0;
+        return Math.min(0.75, resist / (resist + denom));
     }
 
     public static double mainStatMultiplier(double mainStat) {
@@ -171,12 +179,26 @@ public final class Balance {
         };
     }
 
+    /**
+     * Level where mob growth (and the resistance denominator) bends. Up to here the original
+     * exponentials apply unchanged, so the tuned early game (levels 1–25) is untouched; past it the
+     * rates drop because player health and weapon damage grow mostly linearly/stepwise (affix tiers
+     * cap at item level 80) and the old rates outran them: at level 100 a rare-geared character
+     * needed 11–13 basic attacks per normal monster and survived 3–5 physical / 1–2 elemental hits,
+     * against the docs/BALANCE.md targets of 3–6 and 12–25. Verified by {@code GlobalCurveBalanceTest}.
+     */
+    public static final int CURVE_BREAK_LEVEL = 25;
+
     public static double mobHealth(int level, MobRank rank, double hpMult) {
-        return hpMult * (40 + 22.0 * level) * Math.pow(1.045, level) * rankHealthMultiplier(rank);
+        double growth = Math.pow(1.045, Math.min(level, CURVE_BREAK_LEVEL))
+                * Math.pow(1.035, Math.max(0, level - CURVE_BREAK_LEVEL));
+        return hpMult * (40 + 22.0 * level) * growth * rankHealthMultiplier(rank);
     }
 
     public static double mobDamage(int level, MobRank rank, double dmgMult) {
-        return dmgMult * (6 + 2.2 * level) * Math.pow(1.035, level) * rankDamageMultiplier(rank);
+        double growth = Math.pow(1.035, Math.min(level, CURVE_BREAK_LEVEL))
+                * Math.pow(1.012, Math.max(0, level - CURVE_BREAK_LEVEL));
+        return dmgMult * (6 + 2.2 * level) * growth * rankDamageMultiplier(rank);
     }
 
     public static double mobArmor(int level, double defMult) {

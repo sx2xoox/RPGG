@@ -10,6 +10,7 @@ import gg.resona.clazz.model.WeaponFamily;
 import gg.resona.clazz.select.SelectController;
 import gg.resona.core.content.ContentRegistry;
 import gg.resona.core.text.Messages;
+import gg.resona.item.HeldWeapon;
 import gg.resona.item.ItemService;
 import gg.resona.item.RpgItemView;
 import gg.resona.item.model.ItemCategory;
@@ -62,9 +63,15 @@ public final class ClassService {
         });
     }
 
+    /** Opens the specialization screen; {@code back} (may be null) is where its back button / Escape returns. */
+    @FunctionalInterface
+    public interface SpecScreen {
+        void open(Player player, boolean change, Runnable back);
+    }
+
     /** Wiring of the talent system (after {@link #wire}). */
     public void wireTalents(gg.resona.clazz.talent.TalentService talents, SpecPricing pricing,
-                            java.util.function.BiConsumer<Player, Boolean> specScreen) {
+                            SpecScreen specScreen) {
         this.talents = talents;
         this.specPricing = pricing;
         this.specScreen = specScreen;
@@ -74,7 +81,7 @@ public final class ClassService {
         this.specPricing = pricing;
     }
 
-    private java.util.function.BiConsumer<Player, Boolean> specScreen;
+    private SpecScreen specScreen;
 
     // ------------------------------------------------------------------ definitions
 
@@ -129,9 +136,37 @@ public final class ClassService {
         return f;
     }
 
-    /** Family of the weapon in the main hand, or null. */
+    /**
+     * Family of the held weapon, or null. In stance the selection may be parked on an empty slot
+     * while the weapon stays in its own slot; {@link HeldWeapon} points at the real weapon then.
+     */
     public WeaponFamily heldFamily(PlayerSession s) {
-        return s == null || !s.hasCharacter() ? null : family(s, s.player().getInventory().getItemInMainHand());
+        return s == null || !s.hasCharacter() ? null : family(s, HeldWeapon.stack(s));
+    }
+
+    /**
+     * Why Resonance Stance cannot be entered with the held item, as a lang key; null when the held item is
+     * not a weapon at all (plain hand swap stays silent) or stance entry would succeed.
+     */
+    public String stanceBlockKey(PlayerSession s) {
+        if (s == null || !s.hasCharacter()) return null;
+        ClassDef c = classOf(s).orElse(null);
+        if (c == null) return null;
+        RpgItemView v = items.read(s.player().getInventory().getItemInMainHand()).orElse(null);
+        if (v == null || v.def().category() != ItemCategory.WEAPON || v.def().weaponType() == null) return null;
+        if (c.weapon(v.def().weaponType()) == null) return "clazz.stance.wrong_weapon";
+        return switch (items.canUse(s.player(), v)) {
+            case LEVEL -> "clazz.stance.level";
+            case BOUND_OTHER -> "clazz.stance.bound_other";
+            case CLASS -> "clazz.stance.wrong_weapon";
+            default -> null;
+        };
+    }
+
+    /** Required level of the held weapon, for the stance level feedback. */
+    public int heldWeaponRequiredLevel(PlayerSession s) {
+        return items.read(s.player().getInventory().getItemInMainHand())
+                .map(RpgItemView::requiredLevel).orElse(1);
     }
 
     /** Specialization id or null. */
@@ -216,6 +251,11 @@ public final class ClassService {
      * already chose are told to visit a class trainer. Returns true when the screen opened.
      */
     public boolean openSpecSelect(Player p) {
+        return openSpecSelect(p, null);
+    }
+
+    /** {@link #openSpecSelect(Player)} with a way back (talent menu, hub); null = the back button just closes. */
+    public boolean openSpecSelect(Player p, Runnable back) {
         PlayerSession s = plugin.sessions().active(p);
         if (s == null || specScreen == null) return false;
         if (s.level() < ClassDef.SPEC_LEVEL) {
@@ -226,7 +266,7 @@ public final class ClassService {
             Messages.send(p, "clazz.spec.visit_trainer");
             return false;
         }
-        specScreen.accept(p, false);
+        specScreen.open(p, false, back);
         return true;
     }
 
@@ -235,13 +275,18 @@ public final class ClassService {
      * choice too; changes cost gold. Returns true when the screen opened.
      */
     public boolean openSpecChange(Player p) {
+        return openSpecChange(p, null);
+    }
+
+    /** {@link #openSpecChange(Player)} with a way back (trainer dialogue); null = the back button just closes. */
+    public boolean openSpecChange(Player p, Runnable back) {
         PlayerSession s = plugin.sessions().active(p);
         if (s == null || specScreen == null) return false;
         if (s.level() < ClassDef.SPEC_LEVEL) {
             Messages.send(p, "clazz.spec.need_level", gg.resona.core.text.Text.ph("level", ClassDef.SPEC_LEVEL));
             return false;
         }
-        specScreen.accept(p, true);
+        specScreen.open(p, true, back);
         return true;
     }
 

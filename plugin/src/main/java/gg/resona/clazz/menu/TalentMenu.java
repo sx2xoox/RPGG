@@ -149,7 +149,7 @@ public final class TalentMenu extends Menu {
         set(SPEC_BUTTON, Button.of(icon(model, Material.NETHER_STAR, Messages.item("clazz.talents.spec.name"), lore), ctx -> {
             if (!alive() || chosen != null || !canPick) return;
             viewer.closeInventory();
-            classes.openSpecSelect(viewer);
+            classes.openSpecSelect(viewer, () -> open(Page.SPEC));
         }));
     }
 

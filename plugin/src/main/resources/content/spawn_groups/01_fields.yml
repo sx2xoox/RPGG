@@ -13,7 +13,9 @@ fields_wilds:
     song_boar: 3
     reed_wisp: 2
   max_alive: 48
-  per_player: 6
+  # 다른 지역(6)보다 적게: 새 캐릭터는 무리 어그로(6블록)에 걸리면 처치 시간만큼 그대로 맞는다.
+  # 도적 1 + 들쥐 2 무리만으로 초반 체력의 35–80%가 빠지므로 동시 등장 상한을 낮춘다.
+  per_player: 4
   respawn: 25
   elite_chance: 0.02
   champion_chance: 0.003
@@ -41,11 +43,11 @@ fields_elites:
   elite_chance: 0
   champion_chance: 0
 
-# 도적왕 브란의 야영지. 고정 위치에만 나타나고 출현을 알린다.
+# 브란의 채석장(-30, -600) 투기장 boss 앵커. 고정 위치에만 나타나고 출현을 알린다.
 fields_boss:
   zone: fields
   anchors:
-    - [0, -260]
+    - [-29.5, 86, -607.5]
   radius: 3
   mobs:
     bandit_king_bran: 1

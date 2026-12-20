@@ -67,6 +67,7 @@ class QuestLangTest {
         for (QuestType t : QuestType.values()) {
             used.add("quest.name." + QuestText.typeKey(t));
             used.add("quest.kind." + QuestText.typeKey(t));
+            used.add("quest.tracker." + QuestText.typeKey(t));
         }
         for (QuestRules.Block b : QuestRules.Block.values()) used.add("quest.block." + lower(b));
         for (QuestEngine.AcceptResult r : QuestEngine.AcceptResult.values()) used.add("quest.accept." + lower(r));

@@ -1,10 +1,13 @@
 # 속삭이는 들판 (Lv 1–12)
+# hp 배율은 다른 지역보다 낮게 잡았다: 새 캐릭터는 시작 장비(iLvl 2 고급)로 Lv.3–4 몹을 만나므로
+# 기본 공격 처치 3–6회(docs/BALANCE.md 검증 목표)에 맞추려면 몹 체력이 먼저 양보해야 한다.
+# 단일 몹 생존은 이미 23–46회로 목표(12–25회) 이상이라 damage 배율은 건드리지 않았다.
 
 echo_rat:
   name: 메아리 들쥐
   entity: silverfish
   level: [1, 5]
-  hp: 0.6
+  hp: 0.45
   damage: 0.7
   speed: 1.1
   scale: 1.7
@@ -20,17 +23,23 @@ echo_rat:
 
 field_bandit:
   name: 들판 도적
-  entity: vindicator
+  entity: piglin_brute
+  sounds:
+    ambient: {sound: entity.vindicator.ambient}
+    hurt: {sound: entity.vindicator.hurt}
+    death: {sound: entity.vindicator.death}
   level: [3, 9]
-  hp: 0.9
+  hp: 0.65
   damage: 0.9
   codex: humanoid
   equipment:
     main_hand: {material: iron_sword, model: mob/bandit_dagger}
     head: {material: leather_helmet, dye: "#5c3323", model: mob_body/field_bandit_head}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/field_bandit_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/field_bandit_rig_a, mob_body/field_bandit_rig_b], attack: mob_body/field_bandit_rig_atk}
       - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
   loot: zone_fields_normal
   abilities:
@@ -42,7 +51,7 @@ field_bandit_archer:
   name: 들판 도적 석궁수
   entity: pillager
   level: [4, 10]
-  hp: 0.75
+  hp: 0.5
   damage: 0.85
   attack: ranged
   codex: humanoid
@@ -50,8 +59,10 @@ field_bandit_archer:
     main_hand: crossbow
     head: {material: leather_helmet, dye: "#cfb68b", model: mob_body/bandit_archer_hat}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/field_bandit_archer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/field_bandit_archer_rig_a, mob_body/field_bandit_archer_rig_b], attack: mob_body/field_bandit_archer_rig_atk}
       - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
       - {model: mob_body/bandit_quiver, at: [0.05, 1.1, -0.28], scale: 1}
   loot: zone_fields_normal
@@ -62,7 +73,7 @@ breeze_hawk:
   name: 바람결 매
   entity: phantom
   level: [5, 11]
-  hp: 0.7
+  hp: 0.55
   damage: 0.9
   scale: 0.7
   aggro: 16
@@ -80,7 +91,7 @@ song_boar:
   name: 노래하는 멧돼지
   entity: hoglin
   level: [6, 12]
-  hp: 1.2
+  hp: 0.9
   damage: 1.0
   speed: 0.95
   aggro: 8
@@ -99,7 +110,7 @@ reed_wisp:
   name: 갈대피리 도깨비불
   entity: allay
   level: [7, 12]
-  hp: 0.55
+  hp: 0.45
   damage: 0.9
   scale: 1.2
   attack: {style: caster, element: lightning, range: 10, interval: 2.2, model: mob/orb_lightning}
@@ -120,18 +131,18 @@ scarecrow_sentinel:
   name: 허수아비 파수꾼
   entity: zombie
   level: [8, 12]
-  hp: 1.1
+  hp: 0.85
   damage: 1.0
   speed: 0.85
   codex: construct
   equipment:
     head: {material: leather_helmet, dye: "#8a6a3b", model: mob_body/scarecrow_head}
-    chest: {material: leather_chestplate, dye: "#8a6a3b", asset: mob_scarecrow}
-    legs: {material: leather_leggings, dye: "#5b4a2f", asset: mob_scarecrow}
     main_hand: {material: wooden_hoe, model: mob/scarecrow_pitchfork}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/scarecrow_sentinel_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/scarecrow_sentinel_rig_a, mob_body/scarecrow_sentinel_rig_b], attack: mob_body/scarecrow_sentinel_rig_atk}
       - {model: mob_body/scarecrow_pole, at: [0, 1.42, -0.18], scale: 1}
   resist: {fire: 1.4}
   loot: zone_fields_normal
@@ -144,10 +155,14 @@ scarecrow_sentinel:
 
 bandit_captain:
   name: 들판 도적 두목
-  entity: vindicator
+  entity: piglin_brute
+  sounds:
+    ambient: {sound: entity.vindicator.ambient}
+    hurt: {sound: entity.vindicator.hurt}
+    death: {sound: entity.vindicator.death}
   rank: elite
   level: [10, 12]
-  hp: 1.1
+  hp: 0.85
   damage: 1.0
   scale: 1.15
   codex: humanoid
@@ -155,8 +170,10 @@ bandit_captain:
     main_hand: {material: iron_axe, model: mob/bandit_cleaver}
     head: {material: leather_helmet, dye: "#8e593b", model: mob_body/bandit_captain_head}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/bandit_captain_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_captain_rig_a, mob_body/bandit_captain_rig_b], attack: mob_body/bandit_captain_rig_atk}
       - {model: mob_body/bandit_captain_mantle, at: [0, 1.42, 0], scale: 1}
   loot: zone_fields_elite
   gold: [6, 12]
@@ -171,15 +188,17 @@ old_ram:
   entity: goat
   rank: elite
   level: [9, 12]
-  hp: 1.2
+  hp: 0.9
   damage: 1.1
   scale: 1.4
   aggro: 10
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     vanilla_horns: false
     parts:
+      - {model: mob_body/old_ram_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/old_ram_rig_a, mob_body/old_ram_rig_b], attack: mob_body/old_ram_rig_atk}
       - {model: mob_body/old_ram_fleece, at: [0, 1.25, 0.03]}
       - {model: mob_body/old_ram_horns, at: [0, 1.16, 0.56], neck: [0, 0.625, 0]}
   loot: zone_fields_elite
@@ -194,7 +213,11 @@ old_ram:
 
 bandit_king_bran:
   name: 도적왕 브란
-  entity: vindicator
+  entity: piglin_brute
+  sounds:
+    ambient: {sound: entity.vindicator.ambient}
+    hurt: {sound: entity.vindicator.hurt}
+    death: {sound: entity.vindicator.death}
   rank: boss
   level: [12, 12]
   hp: 1.0
@@ -206,9 +229,11 @@ bandit_king_bran:
     main_hand: {material: iron_axe, model: mob/bran_cleaver}
     head: {material: leather_helmet, dye: "#6b3e2a", model: mob_body/bran_head}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.5
     plate_lift: 0.5
     parts:
+      - {model: mob_body/bandit_king_bran_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_king_bran_rig_a, mob_body/bandit_king_bran_rig_b], attack: mob_body/bandit_king_bran_rig_atk}
       - {model: mob_body/bran_frame, at: [0, 1.1, -0.25], scale: 1}
   loot: zone_fields_boss
   gold: [40, 70]

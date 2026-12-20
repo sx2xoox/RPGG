@@ -20,7 +20,7 @@ wind_blade:
       area: {shape: cone, radius: 4.5, angle: 140}
       coefficient: {base: 1.2, per_rank: 0.13}
       hit: {particle: sweep_attack, count: 1}
-    - {type: particles, particle: dust, color: mythic, size: 1.2, shape: arc, radius: 3.8, angle: 140, points: 24, y: 1.0}
+    - {type: particles, particle: dust, color: mythic, size: 1.7, shape: slash, radius: 4.4, angle: 140, y: 1.0}
     - {type: particles, particle: small_gust, shape: arc, radius: 3.0, angle: 140, points: 5, y: 1.0}
   by_weapon:
     twin_fans:
@@ -36,7 +36,7 @@ wind_blade:
         count: 2
         spread: 14
         return: true                                 # [E3]
-        trail: {particle: cherry_leaves, count: 1, spread: 0.1}
+        trail: {particle: cherry_leaves, count: 4, spread: 0.16}
         display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
       actions:                                       # 두 장 × 왕복 = 한 대상 최대 4타. 0.6 이면 2.4/3초로 다른 직업 주력기의 두 배
         - type: damage
@@ -156,7 +156,8 @@ whirling_petals:
           coefficient: {base: 0.25, per_rank: 0.03}
           hit: {particle: sweep_attack, count: 1}
         - {type: status, who: allies, effect: haste, duration: 1}
-        - {type: particles, particle: cherry_leaves, shape: ring, radius: 2.8, points: 10, y: 1.0}
+        - {type: particles, particle: dust, color: mythic, size: 1.4, shape: wave, radius: 3.5, y: 0.15}
+        - {type: particles, particle: cherry_leaves, shape: ring, radius: 2.8, points: 16, y: 1.0}
         - {type: sound, sound: entity.breeze.whirl, volume: 0.4, pitch: 1.6}
 
 gale_verse:
@@ -207,7 +208,8 @@ north_wind:
       hit: {particle: snowflake, count: 8}
     - {type: status, area: {shape: cone, radius: 8, angle: 70}, effect: chill, duration: 4, stacks: 2}
     - {type: knockback, area: {shape: cone, radius: 8, angle: 70}, strength: 0.5, vertical: 0.2}   # 철선은 근접 계열: 멀리 밀면 반격·바람날이 닿지 않는다
-    - {type: particles, particle: snowflake, shape: arc, radius: 6, angle: 70, points: 30, speed: 0.1, y: 1.0}
+    - {type: particles, particle: dust, color: frost, size: 1.6, shape: sector, radius: 8, angle: 70, y: 0.15}
+    - {type: particles, particle: snowflake, shape: slash, radius: 6.5, angle: 70, speed: 0.1, y: 1.0}
     - {type: sound, sound: entity.breeze.wind_burst, volume: 0.9, pitch: 0.8}
   by_weapon:
     twin_fans:

@@ -1,6 +1,7 @@
 # RESONA 시즌. 형식: docs/modules/progression.md (Season)
 # 날짜는 서버 시간대(modules/progression.yml season.zone)의 초기화 시각 기준, end 는 그날 초기화 직전까지.
-# 보상은 꾸밈·편의 전용(칭호, 골드, 현상 증표, 물약, 보호 주문서). 능력치 보상은 넣지 않는다.
+# 보상은 꾸밈·편의가 중심(칭호, 골드, 현상 증표, 물약, 보호 주문서). 고유 효과 경로는 탁본(12·22·32단계)과
+# 전설 장신구 1개(45단계, 시즌마다 교체, 캐릭터당 시즌에 1개)로만 연다(docs/modules/diversity_builds.md §3.1).
 
 s1_first_frost:
   name: 첫서리 시즌
@@ -48,6 +49,7 @@ s1_first_frost:
     - {tier: 10, item: scroll_protection, amount: 1}
     - {tier: 11, gold: 2000}
     - {tier: 12, item: mana_potion_dunes, amount: 5}
+    - {tier: 12, item: engraving_rubbing, amount: 2}
     - {tier: 13, gold: 2500}
     - {tier: 14, gold: 2500}
     - {tier: 15, bounty_token: 16}
@@ -59,6 +61,7 @@ s1_first_frost:
     - {tier: 20, item: scroll_protection, amount: 1}
     - {tier: 21, item: health_potion_tundra, amount: 5}
     - {tier: 22, gold: 3500}
+    - {tier: 22, item: engraving_rubbing_vivid, amount: 1}
     - {tier: 23, gold: 3500}
     - {tier: 24, item: mana_potion_tundra, amount: 5}
     - {tier: 25, bounty_token: 20}
@@ -69,6 +72,7 @@ s1_first_frost:
     - {tier: 30, title: s1_frost_walker}
     - {tier: 31, gold: 4500}
     - {tier: 32, gold: 5000}
+    - {tier: 32, item: engraving_rubbing_vivid, amount: 1}
     - {tier: 33, item: health_potion_mire, amount: 5}
     - {tier: 34, gold: 5000}
     - {tier: 35, bounty_token: 24}
@@ -82,6 +86,7 @@ s1_first_frost:
     - {tier: 43, gold: 6000}
     - {tier: 44, gold: 6500}
     - {tier: 45, bounty_token: 28}
+    - {tier: 45, item: festering_ring, amount: 1}
     - {tier: 46, gold: 6500}
     - {tier: 47, gold: 6500}
     - {tier: 48, item: mana_potion_belfry, amount: 5}
@@ -135,6 +140,7 @@ s2_thaw:
     - {tier: 10, item: scroll_protection, amount: 1}
     - {tier: 11, gold: 2000}
     - {tier: 12, item: mana_potion_tundra, amount: 5}
+    - {tier: 12, item: engraving_rubbing, amount: 2}
     - {tier: 13, gold: 2500}
     - {tier: 14, gold: 2500}
     - {tier: 15, bounty_token: 16}
@@ -146,6 +152,7 @@ s2_thaw:
     - {tier: 20, item: scroll_protection, amount: 1}
     - {tier: 21, item: health_potion_mire, amount: 5}
     - {tier: 22, gold: 3500}
+    - {tier: 22, item: engraving_rubbing_vivid, amount: 1}
     - {tier: 23, gold: 3500}
     - {tier: 24, item: mana_potion_mire, amount: 5}
     - {tier: 25, bounty_token: 20}
@@ -156,6 +163,7 @@ s2_thaw:
     - {tier: 30, title: s2_thaw_morning}
     - {tier: 31, gold: 4500}
     - {tier: 32, gold: 5000}
+    - {tier: 32, item: engraving_rubbing_vivid, amount: 1}
     - {tier: 33, item: health_potion_deep, amount: 5}
     - {tier: 34, gold: 5000}
     - {tier: 35, bounty_token: 24}
@@ -169,6 +177,7 @@ s2_thaw:
     - {tier: 43, gold: 6000}
     - {tier: 44, gold: 6500}
     - {tier: 45, bounty_token: 28}
+    - {tier: 45, item: echo_collector_ring, amount: 1}
     - {tier: 46, gold: 6500}
     - {tier: 47, gold: 6500}
     - {tier: 48, item: mana_potion_resonant, amount: 5}

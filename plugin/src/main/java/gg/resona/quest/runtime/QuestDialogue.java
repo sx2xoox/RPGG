@@ -108,7 +108,7 @@ public final class QuestDialogue implements DialogueExtension, QuestActionHook {
             @Override
             public @Nullable Component describe(Map<String, String> args) {
                 QuestDef d = engine.def(args.get("value")).orElse(null);
-                return d == null ? null : Messages.get(describeKey, Text.ph("title", text.plainTitle(d)));
+                return d == null ? null : Messages.get(describeKey, Text.ph("title", text.name(d)));
             }
 
             @Override
@@ -208,15 +208,15 @@ public final class QuestDialogue implements DialogueExtension, QuestActionHook {
     private DialogueExtension.Choice turnInChoice(QuestDef d, String npc) {
         List<Component> tip = new ArrayList<>();
         tip.add(Messages.get("quest.choice.turnin_tip"));
-        return new DialogueExtension.Choice(text.plainTitle(d), tip,
-                QuestUi.icon(QuestUi.TURN_IN, Material.WRITABLE_BOOK, text.plainTitle(d), tip),
+        return new DialogueExtension.Choice(text.name(d), tip,
+                QuestUi.icon(QuestUi.TURN_IN, Material.WRITABLE_BOOK, text.name(d), tip),
                 p -> scenes.complete(p, d, npc));
     }
 
     private DialogueExtension.Choice talkChoice(QuestDef d, Objective o) {
         List<Component> tip = List.of(Messages.get("quest.choice.talk_tip", Text.ph("text", Text.mm(o.text()))));
-        return new DialogueExtension.Choice(text.plainTitle(d), tip,
-                QuestUi.icon(QuestUi.PROGRESS, Material.WRITABLE_BOOK, text.plainTitle(d), tip),
+        return new DialogueExtension.Choice(text.name(d), tip,
+                QuestUi.icon(QuestUi.PROGRESS, Material.WRITABLE_BOOK, text.name(d), tip),
                 p -> scenes.talk(p, d, o));
     }
 
@@ -227,15 +227,15 @@ public final class QuestDialogue implements DialogueExtension, QuestActionHook {
         List<QuestRules.Block> blocks = engine.blocks(s, d);
         if (blocks.contains(QuestRules.Block.FULL)) tip.add(text.block(QuestRules.Block.FULL, d));
         boolean again = d.repeatable() && engine.peek(s).completed.containsKey(d.id());
-        return new DialogueExtension.Choice(text.plainTitle(d), tip,
-                QuestUi.icon(QuestUi.AVAILABLE, again ? Material.BOOK : Material.WRITABLE_BOOK, text.plainTitle(d), tip),
+        return new DialogueExtension.Choice(text.name(d), tip,
+                QuestUi.icon(QuestUi.AVAILABLE, again ? Material.BOOK : Material.WRITABLE_BOOK, text.name(d), tip),
                 p -> scenes.offer(p, d, npc));
     }
 
     private DialogueExtension.Choice progressChoice(QuestDef d, String npc) {
         List<Component> tip = List.of(Messages.get("quest.choice.progress_tip"));
-        return new DialogueExtension.Choice(text.plainTitle(d), tip,
-                QuestUi.icon(QuestUi.PROGRESS, Material.BOOK, text.plainTitle(d), tip),
+        return new DialogueExtension.Choice(text.name(d), tip,
+                QuestUi.icon(QuestUi.PROGRESS, Material.BOOK, text.name(d), tip),
                 p -> scenes.progress(p, d, npc));
     }
 }

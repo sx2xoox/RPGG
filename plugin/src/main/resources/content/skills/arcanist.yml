@@ -16,7 +16,7 @@ fireball:
     hit_radius: 0.6
     max_distance: 26
     detonate: true
-    trail: {particle: flame, count: 3, spread: 0.08}
+    trail: {particle: flame, count: 7, spread: 0.14}
     display: {model: fx/fireball, material: fire_charge, scale: 0.8}
   on_cast:
     - type: sound
@@ -44,10 +44,17 @@ fireball:
     - type: particles
       particle: flame
       shape: sphere
-      radius: 1.6
-      points: 30
+      radius: 1.9
+      points: 56
       speed: 0.03
       y: 0.5
+    - type: particles
+      particle: dust
+      color: fire
+      size: 1.7
+      shape: wave
+      radius: 2.5
+      y: 0.15
     - type: sound
       sound: entity.generic.explode
       volume: 0.6
@@ -70,7 +77,7 @@ frost_lance:
     pierce: 2
     hit_radius: 0.45
     max_distance: 28
-    trail: {particle: snowflake, count: 2, spread: 0.05}
+    trail: {particle: snowflake, count: 6, spread: 0.1}
     display: {model: fx/frost_lance, material: prismarine_shard, scale: 0.9, spin: true}
   on_cast:
     - type: sound
@@ -83,7 +90,7 @@ frost_lance:
       target: primary
       coefficient: {base: 1.5, per_rank: 0.15}
       element: frost
-      hit: {particle: snowflake, count: 12}
+      hit: {particle: snowflake, count: 22}
     - type: status
       target: primary
       effect: chill
@@ -327,12 +334,20 @@ meteor:
           spread: 1.2
           y: 0.6
         - type: particles
-          particle: flame
-          shape: ring
-          radius: 4
-          points: 36
-          speed: 0.06
-          y: 0.2
+          particle: dust
+          color: fire
+          size: 2.0
+          shape: pillar
+          radius: 1.6
+          height: 5
+          y: 0.1
+        - type: particles
+          particle: dust
+          color: fire
+          size: 1.9
+          shape: wave
+          radius: 4.5
+          y: 0.15
         - type: particles
           particle: lava
           shape: burst

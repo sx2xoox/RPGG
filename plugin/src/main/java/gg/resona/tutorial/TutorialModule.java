@@ -78,11 +78,12 @@ public final class TutorialModule implements RpgModule {
             extension = this::guideChoices;
             d.addExtension(extension);
         });
-        ActionRegistry.of(plugin.services()).register("tutorial", (p, arg) -> {
-            if (rt.session(p) == null) return false;
-            screens.menu(p);
-            return true;
-        }, String::isEmpty, "튜토리얼 메뉴 열기");
+        ActionRegistry.of(plugin.services()).register("tutorial",
+                (gg.resona.core.action.ActionRegistry.BackHandler) (p, arg, back) -> {
+                    if (rt.session(p) == null) return false;
+                    screens.menu(p, back);
+                    return true;
+                }, String::isEmpty, "튜토리얼 메뉴 열기");
 
         new TutorialCommands(plugin, rt, screens).register(plugin.commands());
         plugin.content().validator(this::validate);

@@ -363,3 +363,55 @@ lore_choice_shard_returned:
     - "기사단은 마흔두 번째를 기다립니다. 저는 그 조각이 그 한 번의 일부라고 생각합니다. 근거는 없습니다. 기록에는 적었습니다."
   unlocks:
     - {flag: quest.side.crown_shard, eq: 2}
+
+# ── 사이드: 솜이와 뭉치 (quest.side.popo_sheep) ──────────────────────
+lore_choice_sheep_water:
+  type: lore
+  title: 진흙탕도 물이다
+  category: people
+  source: 목동 아이 포포
+  portrait: popo
+  order: 166
+  text:
+    - "뭉치는 물레방아 터에서 혼자 놀고 있었대. 내 말 맞지? 뭉치는 물 좋아해. 진흙탕도 물이잖아."
+    - "솜이는 덤불, 뭉치는 진흙탕. 다음에 없어지면 거기부터 볼 거야. 엄마한테는 말 안 했어. 알면 울타리를 더 높이 쌓을 거야."
+  unlocks:
+    - {flag: quest.side.popo_sheep, eq: 1}
+lore_choice_sheep_rats:
+  type: lore
+  title: 들쥐는 양을 안 쫓는다
+  category: people
+  source: 들꽃 순례자 오나
+  portrait: ona
+  order: 167
+  text:
+    - "포포가 그러더군요. 들쥐가 뭉치를 쫓아다녔다고, 공명자가 쫓아 줬다고요. 들쥐는 양을 안 쫓아요. 그건 알아요."
+    - "그래도 그날 밤 포포는 일찍 잤어요. 뭉치도 제자리에서 잤고요. 사실이 어떻든 밤이 조용하면 됐어요."
+  unlocks:
+    - {flag: quest.side.popo_sheep, eq: 2}
+
+# ── 사이드: 정식 길잡이 증표 (quest.side.tali_token) ──────────────────────
+lore_choice_token_stamp:
+  type: lore
+  title: 언덕 오르는 낙타
+  category: people
+  source: 사막 길잡이 탈리
+  portrait: tali
+  order: 168
+  text:
+    - "내 증표 낙인, 비뚤어. 셀마 아줌마는 내 탓이래. 찍은 건 아줌마면서."
+    - "근데 봐. 낙타 한 마리가 언덕을 올라. 다른 증표는 다 평지야. 내 낙타만 언덕을 올라. 할머니도 그게 더 낫대."
+  unlocks:
+    - {flag: quest.side.tali_token, eq: 1}
+lore_choice_token_twice:
+  type: lore
+  title: 두 번은 적은 겁니다
+  category: people
+  source: 유리 상회 측량대 이브라
+  portrait: ibra
+  order: 169
+  text:
+    - "탈리가 증표를 자랑하러 왔어요. 셀마 지부장님이 길 두 번 잃은 건 적은 거라고 했다면서요. 그 말을 세 번 반복했어요."
+    - "맞는 말이에요. 저는 측량하다 세 번 잃었거든요. 지부장님은 그 얘기를 장부에 안 적으셨어요. 고마운 일이죠."
+  unlocks:
+    - {flag: quest.side.tali_token, eq: 2}

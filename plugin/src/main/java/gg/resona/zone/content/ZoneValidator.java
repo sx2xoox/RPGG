@@ -61,7 +61,7 @@ public final class ZoneValidator {
             if (zone != null) {
                 String world = ws.world() == null ? mainWorld : ws.world();
                 ZoneDef at = index.resolveColumn(world, ws.x() + 0.5, ws.z() + 0.5);
-                if (at == null || !at.id().equals(zone.id())) {
+                if (!insideDeclared(zone, world, ws.x() + 0.5, ws.z() + 0.5, mainWorld, at)) {
                     issues.warn(w + ".location", "lies in zone '" + (at == null ? "none" : at.id()) + "', not '" + zone.id() + "'");
                 }
                 if (!zone.rules().enterable()) issues.error(w + ".zone", "waystones cannot be placed in a non-enterable zone");
@@ -81,10 +81,22 @@ public final class ZoneValidator {
             if (zone == null) continue;
             String world = p.world() == null ? mainWorld : p.world();
             ZoneDef at = index.resolveColumn(world, p.x(), p.z());
-            if (at == null || !at.id().equals(zone.id())) {
+            if (!insideDeclared(zone, world, p.x(), p.z(), mainWorld, at)) {
                 issues.warn(w + ".location", "lies in zone '" + (at == null ? "none" : at.id()) + "', not '" + zone.id() + "'");
             }
         }
+    }
+
+    /**
+     * Whether a position counts as inside its declared zone. A nested higher-priority zone (a safe-town village
+     * inside its field region, e.g. reedpipe_village inside whispering_fields) wins resolution without making the
+     * placement wrong: the declared zone is the owning region (menu grouping, shrine palette), so containment in
+     * its shape is enough. The shape test only applies when both live in the same world.
+     */
+    private static boolean insideDeclared(ZoneDef zone, String world, double x, double z, String mainWorld, ZoneDef at) {
+        if (at != null && at.id().equals(zone.id())) return true;
+        String zoneWorld = zone.world() == null ? mainWorld : zone.world();
+        return zoneWorld.equals(world) && zone.shape().containsColumn(x, z);
     }
 
     private static String aliasHint(Map<String, String> owners, String id) {

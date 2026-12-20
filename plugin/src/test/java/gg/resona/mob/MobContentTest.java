@@ -72,9 +72,6 @@ class MobContentTest {
         for (SpawnGroupDef g : c.groups.values()) {
             assertNotNull(rings.ring(g.zone()), g.id() + " zone");
             spawned.addAll(g.mobs().keySet());
-            for (SpawnGroupDef.Anchor a : g.anchors()) {
-                assertEquals(g.zone(), rings.zoneAt(a.x(), a.z()), g.id() + " anchor outside its ring");
-            }
             int band = List.of(ZONES).indexOf(g.zone());
             for (String id : g.mobs().keySet()) {
                 MobDef d = c.mobs.get(id);
@@ -98,6 +95,37 @@ class MobContentTest {
             assertFalse(g.anchors().isEmpty(), g.id());
             assertTrue(g.announce(), g.id());
             assertEquals(1, g.maxAlive(), g.id());
+        }
+    }
+
+    /**
+     * Boss anchors sit on the layout arena's {@code boss} anchor (docs/WORLD.md §11.1), not the old
+     * concentric-ring spots: fixed Y included, because several arenas have chains, arches or a nave
+     * overhead and the surface search would put the boss on top of them. The expected points are the
+     * site planners' boss anchors for the seven {@code kind: arena} sites in world/layout.yml.
+     */
+    @Test
+    void bossAnchorsMatchTheLayoutArenas() throws Exception {
+        java.util.Map<String, double[]> expected = java.util.Map.of(
+                "fields_boss", new double[]{-29.5, 86, -607.5},
+                "rustwood_boss", new double[]{-763.5, 91, -1439.5},
+                "dunes_boss", new double[]{1320.5, 73, -1370.5},
+                "tundra_boss", new double[]{120.5, 177, -2209.5},
+                "mire_boss", new double[]{-1299.5, 63, 60.5},
+                "deep_boss", new double[]{130.84, -38, -1167.57},
+                "belfry_boss", new double[]{1491.5, 234, -1959.5});
+        // the layout still declares exactly these seven arenas, one per boss group
+        String layout = Files.readString(Path.of("src/main/resources/world/layout.yml"), StandardCharsets.UTF_8);
+        assertEquals(7, layout.lines().filter(l -> l.contains("kind: arena")).count(), "layout arenas");
+        for (var e : expected.entrySet()) {
+            SpawnGroupDef g = c.groups.get(e.getKey());
+            assertNotNull(g, e.getKey());
+            assertEquals(1, g.anchors().size(), e.getKey());
+            SpawnGroupDef.Anchor a = g.anchors().getFirst();
+            assertTrue(a.hasY(), e.getKey() + " anchor needs a fixed Y");
+            assertEquals(e.getValue()[0], a.x(), 0.01, e.getKey() + " x");
+            assertEquals(e.getValue()[1], a.y(), 0.01, e.getKey() + " y");
+            assertEquals(e.getValue()[2], a.z(), 0.01, e.getKey() + " z");
         }
     }
 

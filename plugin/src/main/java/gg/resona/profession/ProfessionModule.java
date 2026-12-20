@@ -147,11 +147,11 @@ public final class ProfessionModule implements RpgModule, Listener {
 
         dialogue = plugin.services().find(DialogueService.class).orElse(null);
         if (dialogue != null) NpcHooks.register(dialogue, service);
-        ActionRegistry.of(plugin.services()).register("profession", (p, arg) -> {
-            if (arg == null || arg.isEmpty()) return service.openOverview(p, null);
+        ActionRegistry.of(plugin.services()).register("profession", (ActionRegistry.BackHandler) (p, arg, back) -> {
+            if (arg == null || arg.isEmpty()) return service.openOverview(p, back);
             Profession prof = Profession.parse(arg);
             if (prof == null) return false;
-            return prof.crafting() ? service.openCrafting(p, prof, null, null) : service.openMastery(p, prof, null);
+            return prof.crafting() ? service.openCrafting(p, prof, null, back) : service.openMastery(p, prof, back);
         }, arg -> arg.isEmpty() || Profession.parse(arg) != null, "전문 기술 창 열기 (profession, profession:<전문 기술 id>)");
 
         ProfessionCommand cmd = new ProfessionCommand(plugin, service, progress, gather, buffs, () -> view);

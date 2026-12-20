@@ -21,10 +21,13 @@ import java.util.regex.Pattern;
  */
 public final class ReferenceScanner {
 
+    // A name segment never ends in '_': a literal like "gui/rift/party_" or "menu.bg.generic_" is a
+    // concatenation prefix for a dynamically built name, not a reference, and must not be reported missing.
+    private static final String SEG = "[a-z0-9]+(_[a-z0-9]+)*";
     /** Glyph names written as literals: {@code menu.bg.*} and {@code icon.*} (optionally {@code @variant}). */
-    static final Pattern GLYPH = Pattern.compile("^(menu\\.bg|icon)\\.[a-z0-9_]+(\\.[a-z0-9_]+)*(@[a-z0-9_]+)?$");
+    static final Pattern GLYPH = Pattern.compile("^(menu\\.bg|icon)\\." + SEG + "(\\." + SEG + ")*(@" + SEG + ")?$");
     /** Item-model names of GUI art written as literals. */
-    static final Pattern MODEL = Pattern.compile("^(gui|screen)/[a-z0-9_]+(/[a-z0-9_]+)*$");
+    static final Pattern MODEL = Pattern.compile("^(gui|screen)/" + SEG + "(/" + SEG + ")*$");
     static final Pattern LANG_GLYPH = Pattern.compile("<glyph:([a-z0-9_.@]+)>");
     static final Pattern CONTENT_MODEL = Pattern.compile("^\\s*(?:model|icon):\\s*[\"']?([a-z0-9_]+(?:/[a-z0-9_]+)+)[\"']?\\s*(?:#.*)?$",
             Pattern.MULTILINE);

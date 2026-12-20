@@ -114,8 +114,8 @@ public final class QuestModule implements RpgModule {
         DialogueService ds = deps.dialogues();
         if (ds != null) dialogue.register(ds);
 
-        ActionRegistry.of(plugin.services()).register("journal", (player, arg) -> {
-            service.openJournal(player);
+        ActionRegistry.of(plugin.services()).register("journal", (ActionRegistry.BackHandler) (player, arg, back) -> {
+            service.openJournal(player, back == null ? null : p -> back.run());
             return true;
         }, arg -> arg.isEmpty(), "퀘스트 일지 열기");
 

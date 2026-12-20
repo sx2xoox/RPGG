@@ -60,10 +60,14 @@ public record ItemDef(
         return consume != null;
     }
 
-    /** Required character level for an instance with the given item level. */
+    /**
+     * Required character level for an instance with the given item level. Item levels 1–2 require level 1:
+     * the starting kit is item level 2, and a fresh level-1 character must be able to use it (weapon family
+     * detection, and with it Resonance Stance, goes through the usability check).
+     */
     public int requiredLevel(int itemLevel) {
         if (requiredLevel != AUTO_LEVEL) return requiredLevel;
-        return Math.clamp(itemLevel, 1, 100);
+        return Math.clamp(itemLevel - 1, 1, 100);
     }
 
     /** Required level for stackables and generic display (uses the minimum item level). */

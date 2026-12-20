@@ -52,6 +52,7 @@ glass_consortium:
     6: [{item: dye_bronze, amount: 1}]
     7: [{item: health_potion_resonant, amount: 10}, {item: mana_potion_resonant, amount: 10}]
     8: [{item: reforge_stone_3, amount: 1}]
+  shop: consortium_exchange
 
 wildbloom:
   name: 들꽃 순례단
@@ -76,3 +77,4 @@ wildbloom:
     6: [{item: mount_mire_buffalo, amount: 1}]
     7: [{item: harbor_grill_platter, amount: 5}]
     8: [{item: scroll_blessing, amount: 2}]
+  shop: pilgrim_stall

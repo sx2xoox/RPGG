@@ -83,6 +83,16 @@ class QuestBranchingTest {
     }
 
     @Test
+    void designedSideQuestsAllBranch() {
+        // the side quests named in docs/modules/diversity_activities.md §1.1
+        for (String id : List.of("fields_lost_sheep", "fields_old_ram", "rust_colossus_core",
+                "dune_guide_token", "mire_witch_recipe", "deep_three_names")) {
+            assertTrue(branching.getOrDefault(id, 0) >= 2,
+                    id + " has no lasting choice: " + branching);
+        }
+    }
+
+    @Test
     void branchedStagesComeInPairsAndAreNotFirst() {
         int branches = 0;
         for (QuestDef q : quests.values()) {

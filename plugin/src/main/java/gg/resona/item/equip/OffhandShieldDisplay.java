@@ -1,7 +1,10 @@
 package gg.resona.item.equip;
 
 import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent;
+import gg.resona.ResonaPlugin;
+import gg.resona.item.HeldWeapon;
 import gg.resona.item.render.ItemModels;
+import gg.resona.profile.PlayerSession;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemLore;
 import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
@@ -28,7 +31,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
@@ -58,7 +60,7 @@ public final class OffhandShieldDisplay implements Listener {
 
     private static final long SWEEP_TICKS = 40L;
 
-    private final Plugin plugin;
+    private final ResonaPlugin plugin;
     private final NamespacedKey mark;
     /** Wielder → display model sent to the viewers. */
     private final Map<UUID, String> shown = new HashMap<>();
@@ -68,7 +70,7 @@ public final class OffhandShieldDisplay implements Listener {
     private final Map<String, ItemStack> stacks = new HashMap<>();
     private BukkitTask sweep;
 
-    public OffhandShieldDisplay(Plugin plugin) {
+    public OffhandShieldDisplay(ResonaPlugin plugin) {
         this.plugin = plugin;
         this.mark = new NamespacedKey(plugin, "offhand_display");
     }
@@ -117,7 +119,10 @@ public final class OffhandShieldDisplay implements Listener {
             self.remove(id);
             return;
         }
-        String model = OffhandShieldRules.displayModel(mainModel(p.getInventory().getItemInMainHand()),
+        // in stance the selection parks on an empty slot; the sword stays in its own slot (HeldWeapon)
+        PlayerSession s = plugin.sessions().get(p);
+        ItemStack main = s == null ? p.getInventory().getItemInMainHand() : HeldWeapon.stack(s);
+        String model = OffhandShieldRules.displayModel(mainModel(main),
                 p.getInventory().getItemInOffHand().isEmpty(), ItemModels::has);
         if (model == null) {
             if (shown.containsKey(id) || self.contains(id)) clear(p);

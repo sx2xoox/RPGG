@@ -5,7 +5,7 @@
 hp_fox_den:
   name: 여우굴 밑 창고
   zone: whispering_fields
-  location: [182, 306]
+  location: [280, -420]   # east hills, south of the first shardfall
   radius: 6
   hidden: true
   codex: lore_hp_fox_den
@@ -16,7 +16,7 @@ hp_fox_den:
 hp_drowned_scarecrow:
   name: 물에 잠긴 허수아비
   zone: whispering_fields
-  location: [-334, 58]
+  location: [-200, -200]   # west bend of the Songwater
   radius: 6
   hidden: true
   codex: lore_hp_drowned_scarecrow
@@ -27,7 +27,7 @@ hp_drowned_scarecrow:
 hp_first_cog:
   name: 첫 톱니
   zone: rustwood
-  location: [-522, 298]
+  location: [-560, -700]   # east rustwood, off the rim road
   radius: 6
   hidden: true
   codex: lore_hp_first_cog
@@ -38,7 +38,7 @@ hp_first_cog:
 hp_loggers_names:
   name: 벌목꾼 이름 기둥
   zone: rustwood
-  location: [104, -688]
+  location: [-980, -1180]   # west of the rustwater gorge
   radius: 6
   hidden: true
   codex: lore_hp_loggers_names
@@ -49,7 +49,7 @@ hp_loggers_names:
 hp_glass_garden:
   name: 유리 정원
   zone: glass_dunes
-  location: [-1046, 302]
+  location: [820, -520]   # dune hollow west of the north road
   radius: 7
   hidden: true
   codex: lore_hp_glass_garden
@@ -60,7 +60,7 @@ hp_glass_garden:
 hp_salt_cistern:
   name: 소금 저수조
   zone: glass_dunes
-  location: [452, 982]
+  location: [1350, -800]   # east coast, south of the prism spires
   radius: 6
   hidden: true
   codex: lore_hp_salt_cistern
@@ -71,7 +71,7 @@ hp_salt_cistern:
 hp_frozen_choir:
   name: 얼어붙은 합창석
   zone: hushed_tundra
-  location: [-902, -1098]
+  location: [-620, -1900]   # west tundra, north of the crossing road
   radius: 7
   hidden: true
   codex: lore_hp_frozen_choir
@@ -82,7 +82,7 @@ hp_frozen_choir:
 hp_hermit_hut:
   name: 은자의 오두막
   zone: hushed_tundra
-  location: [1302, 498]
+  location: [980, -1900]   # east tundra, beyond the bellwarden camp
   radius: 6
   hidden: true
   codex: lore_hp_hermit_hut
@@ -93,7 +93,7 @@ hp_hermit_hut:
 hp_sunken_toll:
   name: 가라앉은 통행소
   zone: ashen_mire
-  location: [-1302, 1248]
+  location: [-1200, -180]   # west of Ember Ferry, off the thaw descent
   radius: 7
   hidden: true
   codex: lore_hp_sunken_toll
@@ -104,7 +104,7 @@ hp_sunken_toll:
 hp_crow_court:
   name: 까마귀 재판정
   zone: ashen_mire
-  location: [598, 1752]
+  location: [-1500, -650]   # dead-tree flat west of the drowned chapel
   radius: 7
   hidden: true
   codex: lore_hp_crow_court
@@ -115,7 +115,7 @@ hp_crow_court:
 hp_lamp_graveyard:
   name: 꺼진 등불 무덤
   zone: hollow_deep
-  location: [1502, -1698]
+  location: [-180, -1080]   # crater floor west of the moth tower
   radius: 7
   hidden: true
   codex: lore_hp_lamp_graveyard
@@ -126,7 +126,7 @@ hp_lamp_graveyard:
 hp_answering_well:
   name: 대답하는 우물
   zone: hollow_deep
-  location: [-602, 2148]
+  location: [250, -1080]   # crater floor east, below the mine ledge
   radius: 6
   hidden: true
   codex: lore_hp_answering_well
@@ -137,7 +137,7 @@ hp_answering_well:
 hp_bell_mold:
   name: 종 거푸집 터
   zone: fallen_belfry
-  location: [-2502, 898]
+  location: [990, -1810]   # bellmetal reef isle
   radius: 7
   hidden: true
   codex: lore_hp_bell_mold
@@ -148,7 +148,7 @@ hp_bell_mold:
 hp_unsent_letters:
   name: 부치지 못한 편지함
   zone: fallen_belfry
-  location: [1198, -2352]
+  location: [360, -1370]   # rubble islet between the landing and the clapper
   radius: 6
   hidden: true
   codex: lore_hp_unsent_letters

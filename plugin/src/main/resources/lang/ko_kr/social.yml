@@ -102,7 +102,7 @@ social:
 
     hud:
       leader_mark: "<c:gold>★</c:gold> "
-      line: "<leader><emblem> <c:text><player></c:text> <c:muted>Lv.<level></c:muted> <c:dim>·</c:dim> <c:text><hp>%</c:text>"
+      line: "<leader><emblem> <c:text><player></c:text> <c:muted>Lv.<level></c:muted> <bar> <c:text><hp>%</c:text>"
       dead: "<leader><emblem> <c:dim><player></c:dim> <c:error>쓰러짐</c:error>"
       offline: "<leader><c:dim><player> · 접속 끊김 · <time></c:dim>"
 

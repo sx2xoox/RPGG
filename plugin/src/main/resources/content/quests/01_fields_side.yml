@@ -21,6 +21,25 @@ fields_lost_sheep:
     lines:
       - "뭉치다! 봐 봐, 더 희지? …아니, 이건 진흙이야. 씻기면 더 희어."
       - "고마워. 이거 줄게. 엄마 몰래 챙긴 거야. 엄마한텐 비밀."
+    choices:
+      - label: 물가에서 혼자 놀았어.
+        tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
+        reply:
+          - "봐, 내 말 맞지? 뭉치는 물 좋아해. 근데 왜 진흙이야. 물에서 놀았으면 깨끗해야지."
+          - "…아, 진흙탕에서 놀았구나. 뭉치는 진흙도 좋아해. 몰랐어."
+        flags: {quest.side.popo_sheep: 1}
+        reputation: {wildbloom: 15}
+        rewards:
+          xp_share: 0.1
+      - label: 들쥐가 쫓아다녔어.
+        tooltip: "<c:muted>포포의 간식</c:muted>"
+        reply:
+          - "들쥐가? 뭉치를? 뭉치는 양인데? 들쥐보다 훨씬 큰데?"
+          - "그래도 쫓아 줬으니까 됐어. 이거 하나 더 줄게. 엄마 몰래 챙긴 거, 사실 두 개였어."
+        flags: {quest.side.popo_sheep: 2}
+        rewards:
+          items:
+            - health_potion_fields:2
   stages:
     - id: search
       journal: 물레방아 터 근처 물가에서 뭉치를 찾고, 근처 들쥐를 쫓는다.
@@ -39,7 +58,6 @@ fields_lost_sheep:
     gold_per_level: 1
     items:
       - health_potion_fields:2
-    flags: {quest.side.popo_sheep: 1}
 
 fields_north_wind:
   type: side

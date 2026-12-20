@@ -57,7 +57,7 @@ public final class TutorialText {
             }
             case DUMMY_HITS, DODGE -> Messages.get("tutorial.objective." + o.id(), Text.ph("count", count), Text.ph("required", o.required()));
             case SKILL -> Messages.get("tutorial.objective.skill", Text.ph("slot", o.target()),
-                    Text.ph("key", Component.keybind("key.hotbar." + o.target())));
+                    Text.ph("key", Component.keybind("key.hotbar." + skillKey(s, o.target()))));
             case ATTRIBUTES -> Messages.get("tutorial.objective.attributes",
                     Text.ph("points", s.character().peek(ProfileService.ATTRIBUTES).unspent));
             case QUEST_ACCEPT -> {
@@ -69,6 +69,24 @@ public final class TutorialText {
             }
             default -> Messages.get("tutorial.objective." + o.id());
         };
+    }
+
+    /**
+     * Number key that casts skill slot {@code target} right now. In stance the slot whose number is
+     * the weapon's hotbar slot moves to key 6, so the hint follows the skill bar instead of assuming
+     * the slot number is the key.
+     */
+    private int skillKey(PlayerSession s, String target) {
+        int slot;
+        try {
+            slot = Integer.parseInt(target);
+        } catch (NumberFormatException e) {
+            return 1;
+        }
+        gg.resona.clazz.SkillService skills = hooks.skills();
+        gg.resona.clazz.SkillBarState bar = skills == null ? null : skills.getSkillBarState(s);
+        if (bar != null && slot >= 1 && slot <= bar.slots().size()) return bar.slots().get(slot - 1).key();
+        return slot;
     }
 
     /** Objective line with a check mark or an open box, for lists. */

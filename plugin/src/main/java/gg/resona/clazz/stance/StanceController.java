@@ -4,6 +4,7 @@ import gg.resona.ResonaPlugin;
 import gg.resona.clazz.ClassService;
 import gg.resona.clazz.SkillBarState;
 import gg.resona.clazz.SkillService;
+import gg.resona.clazz.StanceKeys;
 import gg.resona.clazz.data.ClassSettings;
 import gg.resona.clazz.engine.CasterState;
 import gg.resona.clazz.engine.SkillEngine;
@@ -13,12 +14,15 @@ import gg.resona.core.event.CharacterUnloadEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
+import gg.resona.item.HeldWeapon;
 import gg.resona.profile.PlayerSession;
+import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -29,10 +33,10 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -40,17 +44,26 @@ import java.util.UUID;
 
 /**
  * Resonance Stance input: F toggles the stance while a class weapon is in the main hand; in stance the
- * hotbar keys 1–5 cast the equipped skills instead of switching slots. Also handles right-click quick
- * cast and the staff-family left-click bolt, and draws the action-bar skill bar when no HUD does.
+ * hotbar keys 1–5 cast the equipped skills 1–5 instead of switching slots, whatever slot the weapon
+ * is in. Also handles right-click quick cast and the staff-family left-click bolt, and draws the
+ * action-bar skill bar when no HUD does.
  *
- * <p>Keys are read from {@link PlayerItemHeldEvent}: the client only reports a key when it selects a
- * different slot, so on entering the stance the weapon is moved to the anchor slot (default 8th) and
- * keys 1–5 always arrive as changes. The cancelled change keeps the weapon selected.
+ * <p>The weapon is never moved: it stays in the slot the player put it in, and leaving the stance
+ * changes nothing in the inventory. Keys are read from {@link PlayerItemHeldEvent} (every one is
+ * cancelled), which the client only sends when the selection actually changes — re-selecting the
+ * already-selected slot sends no packet at all. So when the weapon sits on a skill key (slots 1–5),
+ * the <em>selection</em> parks on an empty slot among 6–9 for the stance ({@link StanceKeys}) and
+ * returns to the weapon slot on exit; the weapon is shown in the hand by a per-viewer equipment
+ * packet and read from its own slot through {@link HeldWeapon} (family, stats, shield display), so
+ * basic attacks and skill power are unchanged. Bows are not parked (the draw needs the bow really in
+ * the main hand) and neither is a hotbar without an empty 6–9 slot: there the displaced skill moves
+ * to key 6 and the HUD labels it 6. The scroll wheel is indistinguishable from pressing the adjacent
+ * number key, so scrolling in stance casts the neighbouring skill the same way.
  */
 public final class StanceController implements Listener {
 
     /** Tunables from {@code modules/clazz.yml} → {@code stance}. */
-    public record Config(int anchorSlot, long autoExitMillis, boolean actionBar, int actionBarInterval) {
+    public record Config(long autoExitMillis, boolean actionBar, int actionBarInterval) {
     }
 
     private final ResonaPlugin plugin;
@@ -85,28 +98,42 @@ public final class StanceController implements Listener {
             exit(s, true);
             return;
         }
-        if (classes.heldFamily(s) == null) return;
+        if (classes.heldFamily(s) == null) {
+            String block = classes.stanceBlockKey(s);
+            if (block != null) {
+                e.getPlayer().sendActionBar(Messages.get(block,
+                        Text.ph("level", classes.heldWeaponRequiredLevel(s))));
+            }
+            return;
+        }
         e.setCancelled(true);
         enter(s);
     }
 
-    /** Enters the stance (moves the class weapon to the anchor slot). Returns false without a class weapon. */
+    /**
+     * Enters the stance with the weapon exactly where it is. When the weapon sits on a skill key the
+     * selection parks on an empty slot among 6–9 (see class doc); the weapon slot is remembered so
+     * the selection can return to it on exit. Returns false without a class weapon in the main hand.
+     */
     public boolean enter(PlayerSession s) {
         Player p = s.player();
-        if (classes.heldFamily(s) == null) return false;
-        PlayerInventory inv = p.getInventory();
-        int held = inv.getHeldItemSlot();
-        int anchor = config.anchorSlot();
-        if (held != anchor) {
-            ItemStack weapon = inv.getItem(held);
-            ItemStack other = inv.getItem(anchor);
-            inv.setItem(anchor, weapon);
-            inv.setItem(held, other);
-            inv.setHeldItemSlot(anchor);
-        }
+        WeaponFamily family = classes.heldFamily(s);
+        if (family == null) return false;
         CasterState st = engine.state(s);
+        if (st.inStance()) return true;
+        int weaponSlot = p.getInventory().getHeldItemSlot();
+        // bows keep the selection on the weapon: drawing needs the bow really in the main hand
+        int park = family.basic() == WeaponFamily.BasicAttack.BOW ? -1
+                : StanceKeys.parkSlot(weaponSlot, slot -> emptySlot(p, slot));
         st.stance(true);
+        st.stanceSlot(weaponSlot);
+        st.parkSlot(park);
         inStance.add(s.uuid());
+        if (park >= 0) {
+            HeldWeapon.park(s, weaponSlot);
+            p.getInventory().setHeldItemSlot(park);
+            showWeapon(s);
+        }
         p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.PLAYER, 1.0f, 1.25f));
         p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_BEACON_POWER_SELECT, Sound.Source.PLAYER, 0.25f, 1.8f));
         if (!skills.hudProvidesSkillBar()) {
@@ -115,14 +142,76 @@ public final class StanceController implements Listener {
         return true;
     }
 
+    /**
+     * Leaves the stance: the selection returns to the weapon slot (the weapon itself never moved)
+     * and the display copy the client holds in the parked slot is cleared by a real inventory sync.
+     */
+    @SuppressWarnings("deprecation") // Player#updateInventory: the only way to resync the parked slot
     public void exit(PlayerSession s, boolean sound) {
         CasterState st = s.attachment(CasterState.KEY);
         inStance.remove(s.uuid());
-        if (st == null || !st.inStance()) return;
+        if (st == null || !st.inStance()) {
+            HeldWeapon.clear(s);
+            return;
+        }
+        int weaponSlot = st.stanceSlot();
+        int park = st.parkSlot();
         st.stance(false);
+        HeldWeapon.clear(s);
         Player p = s.player();
+        if (park >= 0) {
+            if (weaponSlot >= 0 && p.getInventory().getHeldItemSlot() == park) {
+                p.getInventory().setHeldItemSlot(weaponSlot);
+            }
+            if (!p.isDead()) p.updateInventory();
+            ItemStack real = p.getInventory().getItemInMainHand();
+            for (Player viewer : p.getTrackedBy()) viewer.sendEquipmentChange(p, EquipmentSlot.HAND, real);
+        }
         if (sound) p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.PLAYER, 0.8f, 0.7f));
         if (!skills.hudProvidesSkillBar()) p.sendActionBar(Component.empty());
+    }
+
+    /**
+     * Shows the parked weapon in the hand by equipment packet (the parked slot is really empty).
+     * The wielder's own client writes it into the parked slot, so first person and the hotbar show
+     * the weapon there while the real weapon stays in its slot; exit resyncs the parked slot empty.
+     * Never to the wielder in creative, whose inventory could send the copy back as a real item
+     * (same rule as the off-hand shield display).
+     */
+    private void showWeapon(PlayerSession s) {
+        Player p = s.player();
+        CasterState st = s.attachment(CasterState.KEY);
+        if (st == null || st.parkSlot() < 0) return;
+        ItemStack weapon = p.getInventory().getItem(st.stanceSlot());
+        if (weapon == null || weapon.isEmpty()) return;
+        ItemStack display = weapon.clone();
+        for (Player viewer : p.getTrackedBy()) viewer.sendEquipmentChange(p, EquipmentSlot.HAND, display);
+        if (!p.isDead() && p.getGameMode() != GameMode.CREATIVE && p.getGameMode() != GameMode.SPECTATOR) {
+            p.sendEquipmentChange(p, EquipmentSlot.HAND, display);
+        }
+    }
+
+    private static boolean emptySlot(Player p, int slot) {
+        ItemStack stack = p.getInventory().getItem(slot);
+        return stack == null || stack.isEmpty();
+    }
+
+    /** A viewer who starts tracking a parked player gets the weapon-in-hand display a tick later. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onTrack(PlayerTrackEntityEvent e) {
+        if (!(e.getEntity() instanceof Player wielder) || !inStance.contains(wielder.getUniqueId())) return;
+        Player viewer = e.getPlayer();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            PlayerSession s = plugin.sessions().get(wielder);
+            if (s != null && viewer.isOnline() && wielder.isTrackedBy(viewer)) showWeapon(s);
+        });
+    }
+
+    /** Restore the selection to the weapon slot before the player data is saved. */
+    @EventHandler
+    public void onQuit(PlayerQuitEvent e) {
+        PlayerSession s = plugin.sessions().get(e.getPlayer());
+        if (s != null) exit(s, false);
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -130,11 +219,24 @@ public final class StanceController implements Listener {
         if (!inStance.contains(e.getPlayer().getUniqueId())) return;
         PlayerSession s = plugin.sessions().active(e.getPlayer());
         if (s == null) return;
+        // the selection never leaves its stance slot (parked, or the weapon slot when not parked);
+        // the key is skill input instead
         e.setCancelled(true);
-        int slot = e.getNewSlot();
-        if (slot < 0 || slot >= 5) return;
-        engine.state(s).markActivity();
-        skills.cast(s, slot);
+        CasterState st = engine.state(s);
+        // nudge the client selection back right away instead of waiting for the next inventory sync
+        // (the client already moved its highlight to the pressed key)
+        int pin = st.parkSlot() >= 0 ? st.parkSlot() : st.stanceSlot();
+        if (pin >= 0) e.getPlayer().getInventory().setHeldItemSlot(pin);
+        int skill = StanceKeys.skillForSlot(st.stanceSlot(), st.parkSlot(), e.getNewSlot());
+        if (skill < 0) return;
+        // the weapon may have been swapped out through the inventory since the last tick check:
+        // casting without it must not slip through, and the stance ends instead
+        if (classes.heldFamily(s) == null) {
+            exit(s, true);
+            return;
+        }
+        st.markActivity();
+        skills.cast(s, skill);
     }
 
     @EventHandler
@@ -166,6 +268,11 @@ public final class StanceController implements Listener {
             // every left click is stance input, vanilla melee families (greatsword, sword & shield, daggers) included:
             // the auto-exit must not fire while the player is swinging at something
             st.markActivity();
+            if (f.basic() == WeaponFamily.BasicAttack.MELEE) {
+                ClassDef c = classes.classOf(s).orElse(null);
+                if (c != null && Bukkit.getCurrentTick() - st.lastDrop() > 2) engine.meleeFx(s, c, f);
+                return;
+            }
             if (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING) return;
             // dropping an item also swings the arm; ignore that swing
             if (Bukkit.getCurrentTick() - st.lastDrop() <= 2) return;
@@ -200,10 +307,40 @@ public final class StanceController implements Listener {
         WeaponFamily f = classes.heldFamily(s);
         if (f == null) return;
         engine.state(s).markActivity(); // a vanilla melee hit is stance input too (see onInteract)
+        if (f.basic() == WeaponFamily.BasicAttack.MELEE) {
+            ClassDef c = classes.classOf(s).orElse(null);
+            if (c != null) engine.meleeFx(s, c, f);
+            return;
+        }
         if (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING) return;
         e.setCancelled(true);
         ClassDef c = classes.classOf(s).orElse(null);
         if (c != null) basicAttack(s, c, f);
+    }
+
+    /**
+     * Bow basic attack visual: a muzzle spark and a full-bright trail that follows the arrow, so the
+     * shot reads at night and its line is visible to the party. Damage stays vanilla + combat.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onShootBow(org.bukkit.event.entity.EntityShootBowEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        PlayerSession s = plugin.sessions().active(p);
+        if (s == null) return;
+        WeaponFamily f = classes.heldFamily(s);
+        if (f == null || f.basic() != WeaponFamily.BasicAttack.BOW) return;
+        ClassDef c = classes.classOf(s).orElse(null);
+        String color = c == null ? "uncommon" : c.color();
+        org.bukkit.entity.Entity arrow = e.getProjectile();
+        engine.fx().impact(p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(0.8)), color, 0.55);
+        for (int i = 1; i <= 24; i++) {
+            engine.fx().later(i, () -> {
+                if (arrow.isValid() && !arrow.isOnGround()) {
+                    engine.fx().glowMote(arrow.getLocation(), color, 9);
+                    engine.fx().glowMote(arrow.getLocation().add(0, 0.12, 0), "physical", 7);
+                }
+            });
+        }
     }
 
     /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */
@@ -215,7 +352,11 @@ public final class StanceController implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDrop(PlayerDropItemEvent e) {
         PlayerSession s = plugin.sessions().active(e.getPlayer());
-        if (s != null) engine.state(s).markDrop(Bukkit.getCurrentTick());
+        if (s == null) return;
+        engine.state(s).markDrop(Bukkit.getCurrentTick());
+        // dropping the weapon (Q, or dragging it out of the hand) ends the stance at once;
+        // dropping anything else while the weapon stays in hand does not
+        if (inStance.contains(s.uuid()) && classes.heldFamily(s) == null) exit(s, true);
     }
 
     // ------------------------------------------------------------------ tick
@@ -233,8 +374,14 @@ public final class StanceController implements Listener {
             }
             CasterState st = engine.state(s);
             Player p = s.player();
+            // selection moved off its stance slot by something other than a stance key (which is
+            // cancelled in onHeld), an item landed in the parked slot (pickup, inventory), or the
+            // weapon left its slot through the inventory: stance ends, the weapon itself is left
+            // wherever the player put it, and exit() returns the selection to the weapon slot
+            int pin = st.parkSlot() >= 0 ? st.parkSlot() : st.stanceSlot();
             boolean leave = !st.inStance()
-                    || p.getInventory().getHeldItemSlot() != config.anchorSlot()
+                    || p.getInventory().getHeldItemSlot() != pin
+                    || (st.parkSlot() >= 0 && !emptySlot(p, st.parkSlot()))
                     || (tick % 10 == 0 && classes.heldFamily(s) == null);
             if (!leave && config.autoExitMillis() > 0 && skills.settings(s).autoExitStance && st.cast() == null
                     && !s.inCombat() && now - st.lastActivity() > config.autoExitMillis()) {
@@ -242,13 +389,13 @@ public final class StanceController implements Listener {
             }
             if (leave) {
                 it.remove();
-                if (st.inStance()) {
-                    st.stance(false);
-                    p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.PLAYER, 0.8f, 0.7f));
-                    if (!skills.hudProvidesSkillBar()) p.sendActionBar(Component.empty());
-                }
+                // exit() also removes from inStance; the id is already gone, so the set is untouched
+                // and the iterator stays valid
+                if (st.inStance()) exit(s, true);
                 continue;
             }
+            // heal the weapon-in-hand display (inventory clicks clear the client's parked copy)
+            if (st.parkSlot() >= 0 && tick % 20 == 0) showWeapon(s);
             if (config.actionBar() && !skills.hudProvidesSkillBar() && tick % config.actionBarInterval() == 0) {
                 p.sendActionBar(render(s));
             }
@@ -287,7 +434,7 @@ public final class StanceController implements Listener {
         for (SkillBarState.Slot slot : b.slots()) {
             if (!first) out = out.append(Messages.get("clazz.bar.separator"));
             first = false;
-            TagResolver key = Text.ph("key", slot.index() + 1);
+            TagResolver key = Text.ph("key", slot.key());
             String state;
             if (slot.empty()) state = "empty";
             else if (!b.canCast()) state = "silenced";

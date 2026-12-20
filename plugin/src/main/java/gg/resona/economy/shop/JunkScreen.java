@@ -35,12 +35,15 @@ final class JunkScreen extends Screen {
     private final ShopService shops;
     private final ShopDef shop;
     private final ShopMenu.State back;
+    /** The shop's own way back (NPC dialogue), kept when returning to the shop; may be null. */
+    private final Runnable exit;
 
-    JunkScreen(Player viewer, ShopService shops, ShopDef shop, ShopMenu.State back) {
+    JunkScreen(Player viewer, ShopService shops, ShopDef shop, ShopMenu.State back, Runnable exit) {
         super(viewer, Frame.INVENTORY);
         this.shops = shops;
         this.shop = shop;
         this.back = back;
+        this.exit = exit;
     }
 
     static Component filterText(EconomyData.Prefs p) {
@@ -145,7 +148,7 @@ final class JunkScreen extends Screen {
             closeQuietly();
             return;
         }
-        new ShopMenu(viewer, shops, fresh, back).open();
+        new ShopMenu(viewer, shops, fresh, back, exit).open();
     }
 
     @Override

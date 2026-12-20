@@ -586,6 +586,11 @@ public final class RiftManager {
 
     /** Opens the gate menu (gate NPC, veil, command). */
     public void openGate(Player p) {
+        openGate(p, null);
+    }
+
+    /** {@link #openGate(Player)} with a back button (null = close button) at slot 45. */
+    public void openGate(Player p, Runnable back) {
         PlayerSession s = plugin.sessions().active(p);
         if (s == null || !s.hasCharacter()) {
             Messages.send(p, "dungeon.gate.no_character");
@@ -595,7 +600,7 @@ public final class RiftManager {
             Messages.send(p, "dungeon.gate.busy");
             return;
         }
-        new gg.resona.dungeon.ui.RiftGateMenu(p, s, this).open();
+        new gg.resona.dungeon.ui.RiftGateMenu(p, s, this, back).open();
     }
 
     public Optional<Location> gateLocation() {

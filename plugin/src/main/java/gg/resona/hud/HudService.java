@@ -64,7 +64,7 @@ public final class HudService {
     /**
      * Runs {@code listener} (main thread) right after the HUD showed or re-showed its own boss-bar lines for a player
      * (mode change, respawn, screen closed, boss bar in text mode). The client draws boss bars in the order they were
-     * shown, so a module with its own bars (party frames) hides and re-shows them here to stay below the HUD lines.
+     * shown, so a module with its own bars hides and re-shows them here to stay below the HUD lines.
      */
     public void onBarsShown(java.util.function.Consumer<Player> listener) {
         runtime.onBarsShown(listener);
@@ -89,6 +89,22 @@ public final class HudService {
 
     public void clearTracker(Player player) {
         setTracker(player, null, List.of());
+    }
+
+    // ------------------------------------------------------------------ party frames (sidebar section)
+
+    /**
+     * Sets the party member lines shown in their own section of the same right-edge sidebar, below the quest
+     * tracker (the sidebar is the one surface the client anchors to a screen edge at every GUI scale; boss bars
+     * stack in the top centre). An empty list hides the section. Independent of the tracker hide setting.
+     */
+    public void setPartyLines(Player player, List<Component> lines) {
+        List<Component> copy = lines == null ? List.of() : List.copyOf(lines);
+        plugin.sync(() -> runtime.setPartyLines(player, copy));
+    }
+
+    public void clearPartyLines(Player player) {
+        setPartyLines(player, List.of());
     }
 
     // ------------------------------------------------------------------ compass markers

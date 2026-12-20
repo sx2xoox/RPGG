@@ -16,7 +16,7 @@ piercing_shot:
     pierce: -1
     hit_radius: 0.45
     max_distance: 32
-    trail: {particle: crit, count: 2, spread: 0.02}
+    trail: {particle: crit, count: 5, spread: 0.06}
   on_cast:
     - type: sound
       sound: item.crossbow.shoot
@@ -32,7 +32,7 @@ piercing_shot:
     - type: damage
       target: primary
       coefficient: {base: 1.8, per_rank: 0.18}
-      hit: {particle: enchanted_hit, count: 10}
+      hit: {particle: enchanted_hit, count: 18}
     - type: sound
       sound: entity.arrow.hit
       volume: 0.7
@@ -218,9 +218,16 @@ arrow_rain:
         - type: particles
           particle: crit
           shape: burst
-          count: 30
-          spread: 2.2
-          y: 3.0
+          count: 46
+          spread: 2.4
+          y: 3.2
+        - type: particles
+          particle: dust
+          color: uncommon
+          size: 1.4
+          shape: wave
+          radius: 4.5
+          y: 0.15
         - type: particles
           particle: enchanted_hit
           shape: burst
@@ -351,7 +358,7 @@ explosive_arrow:
     hit_radius: 0.5
     max_distance: 28
     detonate: true
-    trail: {particle: smoke, count: 2, spread: 0.03}
+    trail: {particle: flame, count: 4, spread: 0.07}
   on_cast:
     - type: sound
       sound: item.crossbow.shoot
@@ -381,10 +388,17 @@ explosive_arrow:
     - type: particles
       particle: flame
       shape: sphere
-      radius: 2.5
-      points: 40
+      radius: 2.8
+      points: 64
       speed: 0.02
       y: 0.6
+    - type: particles
+      particle: dust
+      color: fire
+      size: 1.8
+      shape: wave
+      radius: 4
+      y: 0.15
     - type: sound
       sound: entity.generic.explode
       volume: 0.9

@@ -28,7 +28,13 @@ public final class Planners {
     }
 
     static void add(SitePlanner p) {
-        ALL.put(p.site(), p);
+        // A duplicate registration used to silently replace the earlier planner, so a site could build the
+        // wrong structure with no error anywhere; fail at startup instead.
+        SitePlanner prev = ALL.putIfAbsent(p.site(), p);
+        if (prev != null) {
+            throw new IllegalStateException("duplicate site planner for '" + p.site() + "': "
+                    + prev.getClass().getName() + " and " + p.getClass().getName());
+        }
     }
 
     public static SitePlanner get(String site) {

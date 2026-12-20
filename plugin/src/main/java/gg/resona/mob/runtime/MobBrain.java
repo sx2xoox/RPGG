@@ -6,6 +6,7 @@ import gg.resona.combat.DamageRequest;
 import gg.resona.combat.DamageType;
 import gg.resona.combat.Element;
 import gg.resona.mob.ability.Strike;
+import gg.resona.mob.logic.LeashRules;
 import gg.resona.mob.model.AttackStyle;
 import gg.resona.mob.model.ProjectileKind;
 import org.bukkit.Bukkit;
@@ -50,8 +51,6 @@ public final class MobBrain {
     public static final int PERIOD = 5;
     /** Ticks an evading mob walks home before it is teleported. */
     private static final int EVADE_TIMEOUT = 100;
-    /** No damage dealt for this long while the target cannot be reached → reset (anti pillar/cheese). */
-    private static final int UNREACHABLE_TICKS = 160;
 
     private final MobEngine engine;
     private final MobRuntime rt;
@@ -160,12 +159,13 @@ public final class MobBrain {
         }
         if (t == null) t = acquire(m);
         if (t == null) {
-            if (m.engagedSince >= 0) disengage(m, now);
+            if (m.engagedSince >= 0 && !targetLost(m, now)) return; // grace: stay put, vulnerable, re-aggroable
             idle(m, now);
             return;
         }
         if (t != m.target || m.engagedSince < 0) engage(m, t, now, true);
-        if (outOfLeash(m)) {
+        m.lostTargetSince = -1;
+        if (leashVerdict(m, now) == LeashRules.Verdict.EVADE) {
             startEvade(m, now);
             return;
         }
@@ -190,6 +190,9 @@ public final class MobBrain {
         if (e.getTarget() instanceof Player vt && keep(m, vt)) return vt;
         double range = m.def.aggroRange();
         if (range <= 0) return null;
+        // During the target-loss grace the mob is still looking for its fight: re-acquire at keep range,
+        // not just aggro range, so a player hovering nearby is not dropped into a reset.
+        if (m.lostTargetSince >= 0) range = Math.max(range, Math.max(24, Math.max(range * 2.5, m.leash + 8)));
         Location at = e.getLocation();
         Player best = null;
         double bestD = Double.MAX_VALUE;
@@ -208,8 +211,21 @@ public final class MobBrain {
      * sets the vanilla target).
      */
     public void engage(ActiveMob m, Player p, long now, boolean setVanilla) {
-        if (m.evading || !m.isAlive() || p == null) return;
-        boolean fresh = m.engagedSince < 0;
+        if (!m.isAlive() || p == null) return;
+        if (m.evading) {
+            // A resetting boss cannot be pulled back; a normal mob that is hit or taunted on its way home
+            // turns around and fights where it stands (re-anchored, so it does not immediately return again).
+            if (!LeashRules.hitCancelsEvade(m.boss != null, m.leash <= 0)) return;
+            m.evading = false;
+            m.home = m.entity.getLocation();
+            m.leashBreachSince = -1;
+            m.lostTargetSince = -1;
+            m.plateDirty = true;
+        }
+        // Re-acquiring a target after the loss grace restarts abilities like a fresh engage (they were stood
+        // down while the mob waited); a plain target swap mid-fight does not.
+        boolean fresh = m.engagedSince < 0 || m.lostTargetSince >= 0;
+        m.lostTargetSince = -1;
         m.target = p;
         wake(m, now);
         if (setVanilla && m.vanillaAttack && m.entity.getTarget() != p) m.entity.setTarget(p);
@@ -234,6 +250,7 @@ public final class MobBrain {
             if (o == m || o.engagedSince >= 0 || o.evading || !o.isAlive() || o.def.aggroRange() <= 0) continue;
             if (!(Objects.equals(o.group, m.group) && o.group != null) && o.def != m.def) continue;
             o.target = p;
+            o.lostTargetSince = -1;
             wake(o, now);
             if (o.vanillaAttack) o.entity.setTarget(p);
             o.engagedSince = now;
@@ -243,38 +260,100 @@ public final class MobBrain {
         }
     }
 
-    private void disengage(ActiveMob m, long now) {
-        m.target = null;
-        if (m.entity.getTarget() != null) m.entity.setTarget(null);
+    /**
+     * The mob has no target. Returns false while the target-loss grace is still running (the caller leaves the
+     * mob standing where it is: vulnerable, and a hit or a reappearing player re-engages it at once). Once the
+     * grace expires it either returns home to reset or, when already home and whole — or leashless — simply
+     * disengages. Returns true when the mob is idle again.
+     */
+    private boolean targetLost(ActiveMob m, long now) {
+        if (m.lostTargetSince < 0) {
+            m.lostTargetSince = now;
+            m.target = null;
+            if (m.entity.getTarget() != null) m.entity.setTarget(null);
+            m.entity.getPathfinder().stopPathfinding();
+            engine.abilities.disengage(m); // stand abilities down while waiting; re-engage restarts them
+        }
+        long sinceLost = now - m.lostTargetSince;
+        long sinceHurt = now - m.lastHurtTick;
+        if (!LeashRules.targetLostGraceExpired(sinceLost, sinceHurt)) return false;
+        m.lostTargetSince = -1;
         engine.abilities.disengage(m);
-        double d2 = horizontalDistSq(m.entity.getLocation(), m.home);
-        if (d2 > 9 || m.hpFraction() < 1 || !m.summons.isEmpty()) startEvade(m, now);
-        else m.engagedSince = -1;
+        double distHome = Math.sqrt(horizontalDistSq(m.entity.getLocation(), m.home));
+        if (LeashRules.targetLostEvade(sinceLost, sinceHurt, distHome, m.hpFraction() < 1,
+                !m.summons.isEmpty(), m.leash <= 0)) {
+            startEvade(m, now);
+        } else {
+            m.engagedSince = -1;
+        }
+        return true;
     }
 
-    private boolean outOfLeash(ActiveMob m) {
+    /** Leash verdict for a mob with a target; tracks how long the breach has continuously lasted. */
+    private LeashRules.Verdict leashVerdict(ActiveMob m, long now) {
+        // Leashless first: a boss-def mob spawned by a moving event (caravan ambush pool) must not get its
+        // arena leash substituted back in — leash <= 0 means never return, whatever the def.
+        if (m.leash <= 0) return LeashRules.Verdict.FIGHT;
         double leash = m.boss != null ? m.boss.spec.arenaRadius() + 4 : m.leash;
-        if (leash <= 0) return false;
         Location at = m.entity.getLocation();
-        if (at.getWorld() != m.home.getWorld()) return true;
-        return horizontalDistSq(at, m.home) > leash * leash;
+        if (at.getWorld() != m.home.getWorld()) return LeashRules.Verdict.EVADE;
+        double distHome = Math.sqrt(horizontalDistSq(at, m.home));
+        if (distHome <= leash) {
+            m.leashBreachSince = -1;
+            return LeashRules.Verdict.FIGHT;
+        }
+        if (m.leashBreachSince < 0) m.leashBreachSince = now;
+        long sinceCombat = Math.min(now - m.lastHurtTick, now - m.lastDealtTick);
+        return LeashRules.leashVerdict(distHome, leash, m.boss != null, sinceCombat, now - m.leashBreachSince);
     }
 
+    /**
+     * Anti-pillar/cheese: a melee mob that has dealt no damage for a long while, whose path checks keep failing
+     * across a long span while the target stays put and the mob gets no closer, resets. One bad path check, a
+     * kiting player or a mob still working its way around terrain never does (see {@link LeashRules}).
+     */
     private boolean unreachable(ActiveMob m, Player t, long now) {
-        if (m.def.attack() != AttackStyle.MELEE || now - m.lastDealtTick < UNREACHABLE_TICKS) return false;
+        if (m.leash <= 0 || m.def.attack() != AttackStyle.MELEE
+                || now - m.lastDealtTick < LeashRules.UNREACHABLE_NO_DEALT_TICKS) {
+            m.unreachableSince = -1;
+            return false;
+        }
         if (now - m.lastReachCheck < 40) return false;
         m.lastReachCheck = now;
         Mob e = m.entity;
         if (e instanceof Phantom || e instanceof Ghast || e instanceof Blaze) return false; // fliers reach anything
         Pathfinder.PathResult path = e.getPathfinder().findPath(t);
-        return path == null || !path.canReachFinalPoint();
+        if (path != null && path.canReachFinalPoint()) {
+            m.unreachableSince = -1;
+            return false;
+        }
+        Location at = e.getLocation(), tl = t.getLocation();
+        double dist = Math.sqrt(horizontalDistSq(at, tl));
+        if (m.unreachableSince < 0) {
+            m.unreachableSince = now;
+            m.unreachableTargetX = tl.getX();
+            m.unreachableTargetZ = tl.getZ();
+            m.unreachableDist = dist;
+            return false;
+        }
+        double moved = Math.hypot(tl.getX() - m.unreachableTargetX, tl.getZ() - m.unreachableTargetZ);
+        return LeashRules.unreachableEvade(now - m.lastDealtTick, now - m.unreachableSince, moved,
+                m.unreachableDist - dist, false);
     }
 
-    /** Leash reset: invulnerable, walks home, then full heal and a clean slate. */
+    /**
+     * Leash reset: walks home, then full heal and a clean slate. Only a boss is invulnerable on the way; a
+     * normal mob can be hit, which cancels the return and re-engages it (see {@link #engage}).
+     */
     public void startEvade(ActiveMob m, long now) {
-        if (m.evading) return;
+        // Leashless event mobs never return home, through any caller (boss arena-empty reset included);
+        // the owning event despawns them on cleanup.
+        if (m.evading || m.leash <= 0) return;
         m.evading = true;
         m.evadeSince = now;
+        m.lostTargetSince = -1;
+        m.leashBreachSince = -1;
+        m.unreachableSince = -1;
         m.target = null;
         m.entity.setTarget(null);
         m.engagedSince = -1;
@@ -335,6 +414,7 @@ public final class MobBrain {
             if (dist <= reach && Math.abs(dy) < e.getHeight() + 1 && now >= m.nextAttackTick && e.hasLineOfSight(t)) {
                 m.nextAttackTick = now + m.def.attackInterval();
                 e.swingMainHand();
+                engine.bodies.attack(m); // rig attack frame at swing time, not only when damage lands
                 Combatant tc = rt.combat.resolve(t);
                 if (tc != null) {
                     rt.combat.deal(DamageRequest.builder(m, tc).type(DamageType.MELEE).element(m.def.attackElement())
@@ -367,6 +447,9 @@ public final class MobBrain {
                 e.swingMainHand();
                 e.getWorld().playSound(at, org.bukkit.Sound.ENTITY_SKELETON_SHOOT, 0.9f, 1.0f);
             }
+            // rig cast/attack frame on the shot itself (casters raise both arms; the damage
+            // event alone would only flash it when the orb lands, seconds later)
+            engine.bodies.attack(m);
             engine.projectiles.fire(m, ranged ? ProjectileKind.ARROW : ProjectileKind.ORB, aim,
                     ranged ? 1.6 : 0.7, Strike.basic(m), m.def.attackModel());
         }
@@ -377,7 +460,7 @@ public final class MobBrain {
     private void idle(ActiveMob m, long now) {
         flavour(m, now);
         if (m.leash > 0 && !m.entity.getPathfinder().hasPath()
-                && horizontalDistSq(m.entity.getLocation(), m.home) > m.leash * m.leash * 0.5) {
+                && horizontalDistSq(m.entity.getLocation(), m.home) > m.leash * m.leash * 0.64) {
             m.entity.getPathfinder().moveTo(m.home, 1.0);
         }
     }

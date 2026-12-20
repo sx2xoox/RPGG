@@ -280,10 +280,20 @@ public abstract class ActiveEvent {
         return null;
     }
 
+    /**
+     * Whether this event's mobs ignore leashing. Moving events (the caravan) must: their anchor travels the
+     * route, so a home fixed at the start point put later ambushes outside their own leash the moment they
+     * spawned and they reset invulnerable instead of fighting. The event despawns them on cleanup.
+     */
+    protected boolean leashlessMobs() {
+        return false;
+    }
+
     /** Spawns an event mob (tagged, leashed to the event). Respects the per-event cap. */
     protected MobView spawnMob(String mobId, Location at, int mobLevel, double hpScale) {
         if (mobs.size() >= cfg().maxMobs() || at == null) return null;
-        SpawnOptions opt = SpawnOptions.builder().tag(tag).zone(adv.mobs().zoneAt(at)).home(center).leash(48)
+        SpawnOptions opt = SpawnOptions.builder().tag(tag).zone(adv.mobs().zoneAt(at))
+                .home(leashlessMobs() ? at : center).leash(48).noLeash(leashlessMobs())
                 .hpScale(hpScale).build();
         MobView v = adv.mobs().spawn(mobId, at, mobLevel, opt).orElse(null);
         if (v == null) return null;

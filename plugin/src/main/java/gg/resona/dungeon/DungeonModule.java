@@ -77,10 +77,11 @@ public final class DungeonModule implements RpgModule {
             barsListener = mgr::reshowBar;
             h.onBarsShown(barsListener);
         });
-        ActionRegistry.of(plugin.services()).register("rift", (p, arg) -> {
-            mgr.openGate(p);
-            return true;
-        }, String::isEmpty, "균열 관문 메뉴 열기");
+        ActionRegistry.of(plugin.services()).register("rift",
+                (ActionRegistry.BackHandler) (p, arg, back) -> {
+                    mgr.openGate(p, back);
+                    return true;
+                }, String::isEmpty, "균열 관문 메뉴 열기");
         new RiftCommands(plugin, mgr).register(plugin.commands());
         plugin.content().validator(this::validate);
         plugin.services().register(RiftService.class, new RiftService(mgr));

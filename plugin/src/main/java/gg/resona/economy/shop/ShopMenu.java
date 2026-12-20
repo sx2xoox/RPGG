@@ -35,7 +35,8 @@ import java.util.Set;
 
 /**
  * Vendor window ({@code menu.bg.shop}, ART §14.2): products 1–7 · 10–16 · 19–25 · 28–34, buyback tray 37–41 (latest five),
- * 43 junk sale, 45 close, 46/47/51 category tabs, 48/50 pages, 49 wallet, 52 buyback tab, 53 help.
+ * 43 junk sale, 45 close (back to the caller when opened from dialogue), 46/47/51 category tabs, 48/50 pages,
+ * 49 wallet, 52 buyback tab, 53 help.
  *
  * <p>Products: left click buys one unit, shift + left click a full stack, right click asks for a quantity. Clicking an
  * item in the player inventory sells it (left / shift = the whole stack, right = one). Expensive purchases and precious
@@ -66,13 +67,20 @@ public final class ShopMenu extends Menu {
     private final ShopService shops;
     private final ItemService items;
     private final ShopDef shop;
+    /** Reopens the screen this window came from (NPC dialogue); null = slot 45 closes. */
+    private final Runnable exit;
     private State state;
 
     public ShopMenu(Player viewer, ShopService shops, ShopDef shop, State state) {
+        this(viewer, shops, shop, state, null);
+    }
+
+    public ShopMenu(Player viewer, ShopService shops, ShopDef shop, State state, Runnable exit) {
         super(viewer, 6);
         this.shops = shops;
         this.items = shops.items();
         this.shop = shop;
+        this.exit = exit;
         int cat = Math.clamp(state.category(), 0, Math.max(0, shop.categories().size() - 1));
         this.state = new State(cat, Math.max(0, state.page()), state.buyback() && shop.buys());
     }
@@ -98,7 +106,7 @@ public final class ShopMenu extends Menu {
             viewer.closeInventory();
             return;
         }
-        new ShopMenu(viewer, shops, fresh, next).open();
+        new ShopMenu(viewer, shops, fresh, next, exit).open();
     }
 
     // ------------------------------------------------------------------ render
@@ -252,9 +260,7 @@ public final class ShopMenu extends Menu {
     }
 
     private void renderFrame(PlayerSession s) {
-        set(CLOSE, Button.of(Ui.icon("gui/close", Material.BARRIER, Ui.line("economy.ui.close"), List.of()), ctx -> {
-            if (plain(ctx)) viewer.closeInventory();
-        }));
+        set(CLOSE, Ui.closeOrBack(viewer, exit));
         if (shop.categories().size() > 1) {
             for (int i = 0; i < shop.categories().size() && i < TABS.length; i++) {
                 ShopCategory c = shop.categories().get(i);
@@ -302,7 +308,7 @@ public final class ShopMenu extends Menu {
         List<Component> lore = new ArrayList<>(Ui.lines("economy.shop.junk.lore", Text.ph("count", junk.size()),
                 Text.ph("gold", Ui.amount(Currency.GOLD, gold)), Text.ph("filter", JunkScreen.filterText(prefs))));
         set(JUNK, Button.of(Ui.icon("gui/shop/sell_junk", Material.GOLD_NUGGET, Ui.line("economy.shop.junk.name"), lore), ctx -> {
-            if (plain(ctx)) new JunkScreen(viewer, shops, shop, state).show();
+            if (plain(ctx)) new JunkScreen(viewer, shops, shop, state, exit).show();
         }));
     }
 

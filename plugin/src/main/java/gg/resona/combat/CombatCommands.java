@@ -32,7 +32,9 @@ import java.util.Locale;
  * effect apply &lt;player&gt; &lt;effect&gt; &lt;seconds&gt; [stacks]
  * effect clear &lt;player&gt;
  * heal &lt;player&gt;                  full health and mana, clears harmful effects
- * log &lt;player&gt;                   toggle the server-log line per outgoing hit (every damage term)
+ * log &lt;player&gt;                   toggle the server-log line per outgoing hit (every damage term);
+ *                                  turning it off prints the per-component damage distribution
+ * log &lt;player&gt; summary           print that distribution without toggling
  * </pre>
  */
 final class CombatCommands {
@@ -74,7 +76,8 @@ final class CombatCommands {
                 .then(Commands.literal("heal")
                         .then(Commands.argument("player", ArgumentTypes.player()).executes(this::heal)))
                 .then(Commands.literal("log")
-                        .then(Commands.argument("player", ArgumentTypes.player()).executes(this::toggleLog)))
+                        .then(Commands.argument("player", ArgumentTypes.player()).executes(this::toggleLog)
+                                .then(Commands.literal("summary").executes(this::logSummary))))
                 .build();
         registry.register(node, "RESONA 전투 관리 명령", "rcombat");
     }
@@ -145,7 +148,28 @@ final class CombatCommands {
         Player target = player(ctx);
         boolean on = service.toggleDamageLog(target.getUniqueId());
         Messages.send(ctx.getSource().getSender(), on ? "combat.cmd.log_on" : "combat.cmd.log_off", Text.ph("player", target.getName()));
+        if (!on) printLogSummary(ctx.getSource().getSender(), target);
         return Command.SINGLE_SUCCESS;
+    }
+
+    private int logSummary(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        printLogSummary(ctx.getSource().getSender(), player(ctx));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    /** Distribution lines to the sender and the server log, so a controlled cast series is quotable. */
+    private void printLogSummary(CommandSender sender, Player target) {
+        var stats = service.damageLogStats(target.getUniqueId());
+        if (stats == null || stats.isEmpty()) {
+            Messages.send(sender, "combat.cmd.log_summary_empty", Text.ph("player", target.getName()));
+            return;
+        }
+        Messages.send(sender, "combat.cmd.log_summary", Text.ph("player", target.getName()),
+                Text.ph("count", stats.total()));
+        for (String line : stats.summaryLines()) {
+            sender.sendMessage(net.kyori.adventure.text.Component.text("  " + line));
+            service.logger().info("[dmg-summary] " + target.getName() + " " + line);
+        }
     }
 
     private int heal(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

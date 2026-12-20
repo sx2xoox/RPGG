@@ -65,8 +65,9 @@ public final class ExploreService implements StatProvider {
                     }
                 }
                 case ZONES -> {
-                    total = zones.zones().size();
-                    have = codex.zones(s).size();
+                    int[] counted = countZones(zones.zones(), codex.zones(s));
+                    have = counted[0];
+                    total = counted[1];
                 }
                 case LORE -> {
                     total = Math.max(1, codex.loreTotal());
@@ -77,6 +78,21 @@ public final class ExploreService implements StatProvider {
         int need = d.count() > 0 ? d.count() : Math.max(1, total);
         boolean paid = act.peek(s).milestones.contains(d.id());
         return new Progress(d, Math.min(have, need), need, paid);
+    }
+
+    /**
+     * Explored-zone count {@code [have, total]}. Opt-in PvP areas (the arena) are not exploration: they count
+     * neither in the total nor in what the player has found, even if an older record lists them.
+     */
+    static int[] countZones(java.util.Collection<gg.resona.zone.model.ZoneDef> all, Set<String> found) {
+        int have = 0;
+        int total = 0;
+        for (gg.resona.zone.model.ZoneDef z : all) {
+            if (z.type() == gg.resona.zone.model.ZoneType.PVP) continue;
+            total++;
+            if (found.contains(z.id())) have++;
+        }
+        return new int[]{have, total};
     }
 
     /** Pays every milestone that is now met. Called on discoveries and at join. */

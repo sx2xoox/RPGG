@@ -7,9 +7,17 @@ popo:
   start:
     - {if: {not_met: popo}, node: first}
     - {if: {flag: {key: quest.side.old_ram, value: 2}}, node: horn}
+    - {if: {flag: {key: quest.side.popo_sheep, value: 1}}, node: after_sheep_water}
+    - {if: {flag: {key: quest.side.popo_sheep, value: 2}}, node: after_sheep_rats}
     - {if: {flag: popo_found}, node: greet_after}
     - greet
   nodes:
+    after_sheep_water:
+      text: "뭉치는 오늘도 진흙탕에 앉아 있어. 씻기면 또 가. 이제 안 씻겨. 진흙이 뭉치 옷이야."
+      next: greet
+    after_sheep_rats:
+      text: "들쥐는 이제 뭉치 근처에 안 와. 네가 쫓아 줘서 그래. 솜이는 아직 덤불에 걸려. 솜이는 원래 그래."
+      next: greet
     horn:
       text: "뿌우— 들었어? 숫양 뿔피리야! 오나 할머니가 줬어. 불면 뭉치가 와. 솜이는 안 와. 솜이는 귀가 나빠."
       next: greet_after
@@ -112,8 +120,16 @@ ona:
     - {if: {not_met: ona}, node: first}
     - {if: {flag: {key: quest.ch1.stones, value: 1}}, node: after_stones_kept}
     - {if: {flag: {key: quest.ch1.stones, value: 2}}, node: after_stones_priced}
+    - {if: {flag: {key: quest.side.popo_sheep, value: 1}}, node: after_sheep_water}
+    - {if: {flag: {key: quest.side.popo_sheep, value: 2}}, node: after_sheep_rats}
     - greet
   nodes:
+    after_sheep_water:
+      text: "포포네 뭉치가 물레방아 터에서 놀고 있었다면서요. 그 양은 물소리를 좋아해요. 솜이는 바람 소리를 좋아하고요. 양마다 좋아하는 소리가 달라요."
+      next: greet
+    after_sheep_rats:
+      text: "포포가 그러던데요. 들쥐가 뭉치를 쫓아다녔다고요. …들쥐는 양을 안 쫓아요. 그래도 포포는 이제 밤에 잘 자겠네요. 그걸로 됐어요."
+      next: greet
     after_stones_kept:
       text: "어젯밤에 북풍이 불었어요. 돌 발치에 묻은 가루가 같이 울었어요. 조금 늦게, 조금 낮게. 네 덕분이에요. 고맙다는 말은 한 번만 할게요."
       next: greet
@@ -143,7 +159,11 @@ ona:
       next: pilgrims2
     pilgrims2:
       text: "하늬라고 알아요? 항구에서 부채 가르치는 애. 그 애가 어릴 때 여기서 춤을 췄어요. 돌이 남풍에도 한 번 울었어요. 딱 한 번."
-      next: greet
+      choices:
+        - text: "좌판 물건 좀 볼게요."
+          actions: [{open: reputation_shop, faction: wildbloom}]
+        - text: "다른 얘기도 들려줘요."
+          goto: greet
 
 # ================================================================ 녹슨 숲
 # ---------------------------------------------------------------- 벌목장 반장 도르카 (사슬낫)
@@ -260,8 +280,16 @@ ibra:
   npc: ibra
   start:
     - {if: {not_met: ibra}, node: first}
+    - {if: {flag: {key: quest.side.tali_token, value: 1}}, node: after_token_stamp}
+    - {if: {flag: {key: quest.side.tali_token, value: 2}}, node: after_token_twice}
     - greet
   nodes:
+    after_token_stamp:
+      text: "탈리가 증표를 자랑하러 왔어요. 낙인이 비뚤다고 셀마 지부장님 탓을 하던데요. …지부장님은 비뚤게 찍은 적이 없어요. 그 아이 손이 떨렸겠죠."
+      next: greet
+    after_token_twice:
+      text: "탈리가 증표를 자랑하러 왔어요. 길 두 번 잃은 건 적은 거라고, 셀마 지부장님이 그랬다고요. …맞는 말이에요. 저는 측량하다 세 번 잃었어요."
+      next: greet
     first:
       text: "유리 상회 측량대 이브라예요. 이 언덕, 어제보다 북쪽으로 네 걸음 갔어요. 기록할게요. …아, 손님이었구나."
       next: greet
@@ -292,9 +320,26 @@ tali:
   npc: tali
   start:
     - {if: {not_met: tali}, node: first}
+    - {if: {flag: {key: quest.side.tali_token, value: 1}}, node: after_token_stamp}
+    - {if: {flag: {key: quest.side.tali_token, value: 2}}, node: after_token_twice}
     - {if: {level: [1, 24]}, node: greet_low}
     - greet
   nodes:
+    after_token_stamp:
+      text: "봐, 내 증표. 낙타 한 마리가 언덕을 올라. 비뚤게 찍힌 게 아니라, 오르는 중인 거야. 셀마 아줌마한테는 그렇게 말했어."
+      next: greet_token
+    after_token_twice:
+      text: "나 이제 정식 길잡이야. 길 두 번 잃은 건 적은 거래. 셀마 아줌마가 그랬어. 평균이 다섯 번이래. 나는 평균보다 나아."
+      next: greet_token
+    greet_token:
+      text: "길잡이 필요해? 정식 증표 있어. 낙타 세 마리. 대상도 이끌 수 있어. 값은… 아직 안 정했어. 첫 손님은 싸게 해 줄게."
+      extensions: true
+      choices:
+        - text: "거울 평원이 뭐야?"
+          goto: mirror
+        - text: "이세라가 누구야?"
+          goto: isera
+        - text: "<c:muted>혼자 갈게.</c:muted>"
     first:
       text: "야, 발밑 보지 마. 내가 말했지. 거울 평원에서 땅 오래 보면 땅이 너를 봐."
       next: greet

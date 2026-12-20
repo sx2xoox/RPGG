@@ -128,20 +128,22 @@ public final class EconomyModule implements RpgModule, Listener {
 
     private void registerActions(ResonaPlugin plugin, ContentRegistry<ShopDef> shopDefs) {
         ActionRegistry actions = ActionRegistry.of(plugin.services());
-        actions.register("shop", (p, arg) -> shops.open(p, arg), shops::validTarget, "상점 열기 (shop:<상점 id>[/<분류 id>])");
-        actions.register("bank", (p, arg) -> {
+        // back-aware: opened from NPC dialogue, slot 45 returns to the dialogue instead of closing
+        actions.register("shop", (ActionRegistry.BackHandler) (p, arg, back) -> shops.open(p, arg, back),
+                shops::validTarget, "상점 열기 (shop:<상점 id>[/<분류 id>])");
+        actions.register("bank", (ActionRegistry.BackHandler) (p, arg, back) -> {
             if (plugin.sessions().active(p) == null) return false;
-            bank.open(p, "shared".equals(arg));
+            bank.open(p, "shared".equals(arg), back);
             return true;
         }, arg -> arg.isEmpty() || arg.equals("shared"), "보관함 열기 (bank, bank:shared)");
-        actions.register("mail", (p, arg) -> {
+        actions.register("mail", (ActionRegistry.BackHandler) (p, arg, back) -> {
             if (plugin.sessions().active(p) == null) return false;
-            mail.open(p);
+            mail.open(p, back);
             return true;
         }, String::isEmpty, "우편함 열기 (mail)");
-        actions.register("market", (p, arg) -> {
+        actions.register("market", (ActionRegistry.BackHandler) (p, arg, back) -> {
             if (plugin.sessions().active(p) == null) return false;
-            market.open(p);
+            market.open(p, back);
             return true;
         }, String::isEmpty, "거래소 열기 (market)");
     }

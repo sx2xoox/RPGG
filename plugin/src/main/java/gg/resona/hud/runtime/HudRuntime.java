@@ -13,6 +13,7 @@ import gg.resona.hud.HudSettings;
 import gg.resona.hud.MarkerKind;
 import gg.resona.hud.Toast;
 import gg.resona.hud.art.HudArt;
+import gg.resona.hud.dialogue.HudDialogueService;
 import gg.resona.hud.layout.CompassRibbon;
 import gg.resona.hud.layout.CooldownDisplay;
 import gg.resona.hud.layout.DayPhase;
@@ -338,6 +339,17 @@ public final class HudRuntime {
         return h == null ? List.of() : h.trackerLines;
     }
 
+    /** Party member lines for the sidebar section below the tracker; empty hides the section. */
+    public void setPartyLines(Player p, List<Component> lines) {
+        PlayerHud h = players.get(p.getUniqueId());
+        if (h == null) return;
+        List<Component> copy = lines == null ? List.of()
+                : List.copyOf(lines.subList(0, Math.min(lines.size(), TrackerBoard.MAX_LINES)));
+        if (copy.equals(h.partyLines)) return;
+        h.partyLines = copy;
+        h.trackerDirty = true;
+    }
+
     public void setMarker(Player p, String id, MarkerKind kind, Location loc) {
         PlayerHud h = players.get(p.getUniqueId());
         if (h == null || id == null || kind == null || loc == null || loc.getWorld() == null) return;
@@ -477,6 +489,10 @@ public final class HudRuntime {
         }
         HudSettings.Scale scale = st.scaleOrDefault();
         xp(p, s);
+        // a dialogue box owns the action bar: if its blank was lost (the box opened before this player's HUD
+        // existed, another caller cleared the reason) re-apply it, so the bottom line and its toasts are never
+        // drawn over the box and the toast clock stays stopped for the whole conversation
+        if (h.blanked.isEmpty() && HudDialogueService.isTalking(p)) blank(p, HudDialogueService.HUD_REASON, true);
         if (!h.blanked.isEmpty()) {
             frameBlank(h, show, glyph);
             return;
@@ -666,6 +682,7 @@ public final class HudRuntime {
             out.silenced = !st.canCast();
             out.label = "";
             out.step = 0;
+            out.key = src == null ? i + 1 : src.key();
             if (src == null || src.empty()) {
                 out.skillId = null;
                 out.name = "";
@@ -1024,26 +1041,29 @@ public final class HudRuntime {
     private void applyTracker(PlayerHud h, boolean show, boolean glyph) {
         h.trackerDirty = false;
         HudSettings st = settings(h);
-        boolean want = show && !st.hideTracker && !h.trackerLines.isEmpty();
+        // the party section is independent of the quest-tracker hide setting (it has its own player toggle)
+        List<Component> tracker = !st.hideTracker ? h.trackerLines : List.of();
+        boolean want = show && (!tracker.isEmpty() || !h.partyLines.isEmpty());
         if (!want) {
             removeBoard(h, true);
             return;
         }
-        if (h.board == null || h.trackerGlyphTitle != glyph) {
+        if (h.board == null || h.trackerGlyphTitle != glyph || h.board.maxWidth != cfg.trackerWidth) {
             removeBoard(h, true);
             Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
             teams.sync(main, boards());
             Scoreboard sb = Bukkit.getScoreboardManager().getNewScoreboard();
             teams.copyAll(main, sb);
-            h.board = new TrackerBoard(sb, trackerTitle(h, glyph), cfg.trackerLines);
+            h.board = new TrackerBoard(sb, trackerTitle(h, glyph, tracker), TrackerBoard.MAX_LINES, cfg.trackerWidth);
             h.trackerGlyphTitle = glyph;
             h.player.setScoreboard(sb);
         }
-        h.board.title(trackerTitle(h, glyph));
-        h.board.lines(h.trackerLines);
+        h.board.title(trackerTitle(h, glyph, tracker));
+        h.board.lines(TrackerBoard.compose(tracker, h.partyLines, Messages.get("hud.tracker.party")));
     }
 
-    private Component trackerTitle(PlayerHud h, boolean glyph) {
+    private Component trackerTitle(PlayerHud h, boolean glyph, List<Component> tracker) {
+        if (tracker.isEmpty()) return Messages.get("hud.tracker.party");
         if (h.trackerTitle != null) return h.trackerTitle;
         Component icon = glyph && art.trackerIcon != null
                 ? Component.textOfChildren(art.trackerIcon.component(), Component.space()) : Component.empty();   // a child space took the icon font: tofu box
@@ -1106,7 +1126,7 @@ public final class HudRuntime {
         out.add("settings compact=" + st.compact + " hideTracker=" + st.hideTracker + " scale=" + st.scaleOrDefault()
                 + " textMode=" + st.textMode);
         out.add("markers=" + h.markers.keySet() + " bosses=" + h.bosses.size() + " toasts=" + h.toasts.visible().size()
-                + "+" + h.toasts.queued() + " tracker=" + h.trackerLines.size() + " sends=" + h.sends);
+                + "+" + h.toasts.queued() + " tracker=" + h.trackerLines.size() + " party=" + h.partyLines.size() + " sends=" + h.sends);
         return out;
     }
 }

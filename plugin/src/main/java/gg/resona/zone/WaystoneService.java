@@ -22,6 +22,11 @@ import gg.resona.ui.world.PlateBands;
 import gg.resona.ui.world.PlateLayout;
 import gg.resona.ui.world.PlateStyle;
 import gg.resona.ui.world.WorldPlate;
+import gg.resona.zone.terrain.ResonaChunkGenerator;
+import gg.resona.zone.terrain.TerrainService;
+import gg.resona.zone.terrain.WorldBootstrap;
+import gg.resona.zone.worldgen.BlockPlan;
+import gg.resona.zone.worldgen.BlockSpec;
 import gg.resona.zone.worldgen.BuildQueue;
 import gg.resona.zone.worldgen.BuiltState;
 import gg.resona.zone.worldgen.ShrinePlanner;
@@ -37,6 +42,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -197,6 +203,16 @@ public final class WaystoneService implements Listener {
             String sig = signature(d);
             BuiltState.Shrine rec = BuiltState.load(w).shrines.get(d.id());
             boolean recorded = rec != null && rec.x == d.x() && rec.z == d.z();
+            if (rec != null && !recorded && rec.signature != null) {
+                // The definition moved (e.g. the layout-coordinate migration, docs/WORLD.md §11.1): the shrine
+                // recorded at the old place is an orphan. Queue its cleanup ahead of the build below, while the
+                // record still points at it — if the server stops mid-cleanup, the record is untouched and the
+                // next start retries. A null signature means the plugin never finished building it, so there is
+                // nothing of ours to remove.
+                BuiltState.Shrine orphan = rec;
+                jobs.add(queue.submit("waystone " + d.id() + " orphan cleanup", w, orphan.x, orphan.z,
+                        world -> orphanPlan(world, orphan, palette(d))));
+            }
             if (!force && site.resolved() && (!build || recorded && sig.equals(rec.signature))) continue;
             jobs.add(queue.submit("waystone " + d.id(), w, d.x(), d.z(), world -> {
                 int floor = !d.onGround() ? d.y() : recorded ? rec.floorY
@@ -224,6 +240,52 @@ public final class WaystoneService implements Listener {
             }));
         }
         return CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new)).handle((v, e) -> null);
+    }
+
+    /**
+     * Plan that removes a shrine the plugin built at a place its definition no longer points to. In the RPG
+     * continent world the 7×7 footprint (and the foundation fill under it) is restored to the generated
+     * terrain, the same restore a structure rebuild uses (docs/WORLD.md §8). In any other world there is no
+     * generator to restore from, so only blocks made of the shrine palette's materials inside the footprint
+     * are cleared; the foundation patch the build levelled into the ground stays.
+     */
+    private BlockPlan orphanPlan(World world, BuiltState.Shrine rec, ShrinePalette palette) {
+        BlockPlan plan = new BlockPlan();
+        TerrainService terrain = WorldBootstrap.service();
+        if (terrain != null && terrain.world().equals(world)) {
+            ResonaChunkGenerator gen = terrain.generator();
+            int minH = world.getMinHeight(), maxH = world.getMaxHeight();
+            int y0 = Math.max(minH + 1, rec.floorY - 13), y1 = Math.min(maxH - 1, rec.floorY + 7);
+            Map<String, BlockSpec> specs = new HashMap<>();
+            int[] lastXZ = {Integer.MIN_VALUE, Integer.MIN_VALUE};
+            Material[][] col = new Material[1][];
+            BlockPlan.Restorer src = (x, y, z) -> {
+                if (x != lastXZ[0] || z != lastXZ[1]) {
+                    col[0] = gen.column(x, z, y0, y1, minH, maxH);
+                    lastXZ[0] = x;
+                    lastXZ[1] = z;
+                }
+                Material m = y < y0 || y > y1 ? Material.AIR : col[0][y - y0];
+                return specs.computeIfAbsent(m.name(), BlockSpec::of);
+            };
+            plan.restore(new BlockPlan.RestoreOp(rec.x - 3, rec.z - 3, rec.x + 3, rec.z + 3, y0, y1, src));
+            return plan;
+        }
+        java.util.Set<String> materials = new java.util.HashSet<>();
+        for (BlockSpec cell : ShrinePlanner.plan(rec.x, rec.floorY, rec.z, palette).cells().values()) {
+            if (!cell.isAir()) materials.add(cell.material());
+        }
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                for (int dy = 0; dy <= 6; dy++) {
+                    Block b = world.getBlockAt(rec.x + dx, rec.floorY + dy, rec.z + dz);
+                    if (materials.contains(b.getType().name())) {
+                        plan.set(rec.x + dx, rec.floorY + dy, rec.z + dz, BlockSpec.AIR);
+                    }
+                }
+            }
+        }
+        return plan;
     }
 
     private void updateSite(String id, int floor) {

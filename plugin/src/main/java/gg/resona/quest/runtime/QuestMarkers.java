@@ -70,21 +70,22 @@ public final class QuestMarkers implements QuestMarkerProvider {
             QuestDef d = engine.def(a.quest).orElse(null);
             if (d == null) continue;
             if (Progression.ready(d, a)) {
-                if (d.turnIn() != null) put(out, d.turnIn(), QuestMarker.TURN_IN);
+                if (d.turnIn() != null) put(out, d.turnIn(), QuestMarker.of(QuestMarker.TURN_IN, d.type().mainStory()));
                 continue;
             }
-            if (d.turnIn() != null && !d.type().bounty()) put(out, d.turnIn(), QuestMarker.IN_PROGRESS);
+            if (d.turnIn() != null && !d.type().bounty()) put(out, d.turnIn(), QuestMarker.of(QuestMarker.IN_PROGRESS, d.type().mainStory()));
             Stage st = Progression.stage(d, a);
             for (int i = 0; i < st.objectives().size(); i++) {
                 Objective o = st.objectives().get(i);
-                if (o.type() == ObjectiveType.TALK && o.npc() != null && Progression.open(st, a, i)) put(out, o.npc(), QuestMarker.TURN_IN);
+                if (o.type() == ObjectiveType.TALK && o.npc() != null && Progression.open(st, a, i)) put(out, o.npc(), QuestMarker.of(QuestMarker.TURN_IN, d.type().mainStory()));
             }
         }
         for (QuestDef d : engine.quests()) {
             if (d.giver() == null || d.autoAccept() || data.active.containsKey(d.id())) continue;
             if (engine.state(s, d) != QuestState.AVAILABLE) continue;
             boolean again = d.repeatable() && data.completed.containsKey(d.id());
-            put(out, d.giver(), again ? QuestMarker.REPEATABLE : QuestMarker.AVAILABLE);
+            put(out, d.giver(), again ? QuestMarker.REPEATABLE
+                    : QuestMarker.of(QuestMarker.AVAILABLE, d.type().mainStory()));
         }
         String board = engine.config().boardNpc();
         if (board != null && !engine.bounties().isEmpty() && openOffers(data, now)) put(out, board, QuestMarker.REPEATABLE);

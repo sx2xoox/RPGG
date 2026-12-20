@@ -199,22 +199,23 @@ final class SwingAttack {
 
     private void drawTrail(Player p, WeaponFamily.Swing sw, Vector look, Vector flat, List<Hit> hits) {
         if (sw.trail() == null) return;
-        Location eye = p.getEyeLocation().subtract(0, 0.3, 0);
+        String color = sw.trail().color() == null ? "physical" : sw.trail().color();
         if (sw.shape() == WeaponFamily.Swing.Shape.LINE) {
+            // whip: double-strand chain to the tip, the judged lane on the ground, a crack at the end
+            Location eye = p.getEyeLocation().subtract(0, 0.3, 0);
             double len = hits.isEmpty() ? sw.reach() : Math.max(1, hits.getLast().distance());
             RayTraceResult wall = p.getWorld().rayTraceBlocks(p.getEyeLocation(), look, len, FluidCollisionMode.NEVER, true);
             if (wall != null) len = wall.getHitPosition().distance(p.getEyeLocation().toVector());
-            exec.fx().link(sw.trail(), eye, eye.clone().add(look.clone().multiply(len)));
+            Location tip = eye.clone().add(look.clone().multiply(len));
+            exec.fx().link(sw.trail(), eye, tip, FxPlayer.CAMERA_CLEARANCE);
+            Fx.Particle lane = new Fx.Particle("DUST", color, 1.3f, Fx.Shape.LINE, Fx.At.CASTER,
+                    Math.max(0.3, sw.width() / 2), 0, len, 0, 0, 24, 1, 0, 0, 0.15);
+            exec.fx().draw(lane, p.getLocation(), flat);
+            exec.fx().impact(tip, color, hits.isEmpty() ? 0.8 : 1.25);
             return;
         }
-        double half = sw.angle() / 2;
-        double radius = sw.reach() * 0.8;
-        int points = Math.max(5, (int) Math.round(sw.angle() / 12));
-        for (int i = 0; i < points; i++) {
-            double a = -half + sw.angle() * i / (points - 1);
-            Vector d = Geometry.rotateY(flat, a).multiply(radius);
-            exec.fx().trail(sw.trail(), eye.clone().add(d));
-        }
+        // cone families (chain sickle, war fan): a travelling slash band over the judged sector
+        exec.fx().meleeSlash(p, sw.reach() * 0.92, sw.angle(), color, false);
     }
 
     private void fireComboBolt(Player p, Combatant me, ClassDef cls, WeaponFamily fam, WeaponFamily.Bolt b, Vector look) {

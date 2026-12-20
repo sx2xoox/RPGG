@@ -10,9 +10,6 @@ ash_bogkeeper:
   codex: undead
   equipment:
     head: {material: leather_helmet, dye: "#3c4a46", model: mob_body/bogkeeper_helm}
-    chest: {material: leather_chestplate, dye: "#4a4440", asset: mob_ash_bogkeeper}
-    legs: {material: leather_leggings, dye: "#3a3532", asset: mob_ash_bogkeeper}
-    feet: {material: leather_boots, dye: "#2e1913", asset: mob_ash_bogkeeper}
     main_hand: {material: stick, model: mob/bog_hook}
   resist: {fire: 0.6}
   weakness: frost
@@ -22,7 +19,11 @@ ash_bogkeeper:
     - {id: ember_grasp, type: charge, element: fire, cooldown: 11, cast: 0.9, coefficient: 1.3, length: 8, speed: 0.9, range: [3, 9], effect: {id: burn, seconds: 3}}
   lore:
     - "늪 바닥에 가라앉은 종을 지키던 사람들. 지금은 누가 다가오든 종 도둑으로 본다."
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/ash_bogkeeper_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/ash_bogkeeper_rig_a, mob_body/ash_bogkeeper_rig_b], attack: mob_body/ash_bogkeeper_rig_atk}
 plague_toad:
   name: 역병 두꺼비
   entity: frog
@@ -33,9 +34,11 @@ plague_toad:
   aggro: 10
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.5
     frog_variant: cold
     parts:
+      - {model: mob_body/plague_toad_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/plague_toad_rig_a, mob_body/plague_toad_rig_b], attack: mob_body/plague_toad_rig_atk}
       - {model: mob_body/plague_boils, at: [0, 0.875, -0.12], scale: 1}
   resist: {void: 0.8}
   weakness: fire
@@ -66,18 +69,23 @@ ember_ooze:
 
 mire_witch:
   name: 오두막 마녀
-  entity: witch
+  entity: zombie_villager
+  sounds:
+    ambient: {sound: entity.witch.ambient}
+    hurt: {sound: entity.witch.hurt}
+    death: {sound: entity.witch.death}
   level: [58, 68]
   hp: 0.9
   damage: 1.15
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
   codex: humanoid
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     plate_lift: 0.35
     parts:
-      - {model: mob_body/mire_witch_dress, at: [0, 0.46875, 0], scale: 0.9375}
-      - {model: mob_body/mire_witch_cap, at: [0, 1.5234375, 0], scale: 0.9375, neck: [0, 1.40625, 0]}
+      - {model: mob_body/mire_witch_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/mire_witch_rig_a, mob_body/mire_witch_rig_b], attack: mob_body/mire_witch_rig_atk}
+      - {model: mob_body/mire_witch_cap, at: [0, 1.625, 0], scale: 1, neck: [0, 1.5, 0]}
   resist: {void: 0.7}
   loot: zone_mire_normal
   abilities:
@@ -95,9 +103,6 @@ ash_bellringer:
   codex: undead
   equipment:
     main_hand: {material: iron_shovel, model: mob/bell_clapper}
-    chest: {material: leather_chestplate, dye: "#4a4440", asset: mob_ash_bellringer}
-    legs: {material: leather_leggings, dye: "#2e2a27", asset: mob_ash_bellringer}
-    feet: {material: leather_boots, dye: "#1b1512", asset: mob_ash_bellringer}
     head: {material: leather_helmet, dye: "#2e2a27", model: mob_body/soot_bell_hood}
   weakness: frost
   loot: zone_mire_normal
@@ -105,7 +110,11 @@ ash_bellringer:
     - {id: toll_slam, type: aoe_pulse, element: fire, cooldown: 13, cast: 1.2, radius: 3.5, coefficient: 1.3, effect: {id: burn, seconds: 3}}
   lore:
     - "손에 쥔 건 종의 추다. 종은 녹아 없어졌는데 추만 남았다."
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/ash_bellringer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/ash_bellringer_rig_a, mob_body/ash_bellringer_rig_b], attack: mob_body/ash_bellringer_rig_atk}
 ash_crow:
   name: 검댕 까마귀
   entity: parrot
@@ -153,9 +162,11 @@ toad_mother:
   scale: 3.3
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.5
     frog_variant: cold
     parts:
+      - {model: mob_body/toad_mother_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/toad_mother_rig_a, mob_body/toad_mother_rig_b], attack: mob_body/toad_mother_rig_atk}
       - {model: mob_body/toad_mother_boils, at: [0, 0.875, 0.04], scale: 1}
       - {model: mob_body/toad_mother_eggs, at: [0, 0.875, -0.2], scale: 1}
       - {model: mob_body/toad_mother_sac, at: [0, 0.11, 0.16], scale: 0.6}
@@ -181,9 +192,6 @@ mire_hunter:
   equipment:
     main_hand: {material: iron_sword, model: mob/ash_harpoon}
     head: {material: leather_helmet, dye: "#583821", model: mob_body/mire_hunter_head}
-    chest: {material: leather_chestplate, dye: "#383032", asset: mob_mire_hunter}
-    legs: {material: leather_leggings, dye: "#383032", asset: mob_mire_hunter}
-    feet: {material: leather_boots, dye: "#2e1913", asset: mob_mire_hunter}
   weakness: frost
   loot: zone_mire_elite
   gold: [40, 70]
@@ -194,10 +202,18 @@ mire_hunter:
     - "늪지기들 중에 유일하게 말이 통한다고 했다. 그 말이라는 게 '꺼져' 한마디였지만."
 
 # ---------------------------------------------------------------- 지역 보스
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/mire_hunter_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/mire_hunter_rig_a, mob_body/mire_hunter_rig_b], attack: mob_body/mire_hunter_rig_atk}
 bog_matron_hessa:
   name: 늪지기 대모 헤사
-  entity: witch
+  entity: zombie_villager
+  sounds:
+    ambient: {sound: entity.witch.ambient}
+    hurt: {sound: entity.witch.hurt}
+    death: {sound: entity.witch.death}
   rank: boss
   level: [70, 70]
   hp: 1.0
@@ -206,12 +222,13 @@ bog_matron_hessa:
   attack: {style: caster, element: fire, range: 14, interval: 1.8, model: mob/orb_fire}
   codex: humanoid
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.5
     plate_lift: 0.3
     parts:
-      - {model: mob_body/hessa_robe, at: [0, 0.46875, 0], scale: 0.9375}
-      - {model: mob_body/hessa_head, at: [0, 1.5234375, 0], scale: 0.9375, neck: [0, 1.40625, 0]}
-      - {model: mob_body/hessa_basket, at: [0, 0.9375, 0], scale: 0.9375}
+      - {model: mob_body/bog_matron_hessa_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bog_matron_hessa_rig_a, mob_body/bog_matron_hessa_rig_b], attack: mob_body/bog_matron_hessa_rig_atk}
+      - {model: mob_body/hessa_head, at: [0, 1.625, 0], scale: 1, neck: [0, 1.5, 0]}
+      - {model: mob_body/hessa_basket, at: [0, 1, 0], scale: 1}
   color: legendary
   resist: {fire: 0.5, void: 0.7}
   weakness: frost

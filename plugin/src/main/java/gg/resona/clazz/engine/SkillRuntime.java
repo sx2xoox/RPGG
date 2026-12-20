@@ -57,7 +57,7 @@ public final class SkillRuntime {
      * re-engaged on their own brain; the default only pokes the vanilla target, which is all plain mobs need.
      */
     public interface Taunter {
-        /** Makes {@code mob} turn on {@code caster}. False when it cannot be taunted (evading, invalid caster). */
+        /** Makes {@code mob} turn on {@code caster}. False when it cannot be taunted (resetting boss, invalid caster). */
         boolean taunt(Mob mob, Player caster);
     }
 
@@ -529,6 +529,7 @@ public final class SkillRuntime {
 
     public void tickAll() {
         tick++;
+        if (exec != null) exec.fx().tickFx(); // scheduled effect frames (slash sweeps, expanding waves)
         if (!pending.isEmpty()) {
             List<Pending> due = new ArrayList<>();
             for (Iterator<Pending> it = pending.iterator(); it.hasNext(); ) {

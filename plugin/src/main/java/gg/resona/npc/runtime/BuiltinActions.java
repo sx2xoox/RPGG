@@ -58,7 +58,7 @@ public final class BuiltinActions {
         if (items != null) {
             hooks.builtinAction("equipment", (p, ctx, args, back) -> {
                 if (plugin.sessions().active(p) == null) return false;
-                items.openEquipment(p);
+                items.openEquipment(p, back);
                 return true;
             });
         }
@@ -94,7 +94,7 @@ public final class BuiltinActions {
     private record SpecChange(ResonaPlugin plugin, ClassService classes) implements ActionHook {
         @Override
         public boolean open(Player p, NpcContext ctx, Map<String, String> args, Runnable back) {
-            return classes.openSpecChange(p);
+            return classes.openSpecChange(p, back);
         }
 
         @Override

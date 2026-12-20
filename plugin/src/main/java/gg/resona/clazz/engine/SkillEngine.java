@@ -2,6 +2,7 @@ package gg.resona.clazz.engine;
 
 import gg.resona.clazz.CastRule;
 import gg.resona.clazz.SkillBarState;
+import gg.resona.clazz.StanceKeys;
 import gg.resona.clazz.data.ClassKeys;
 import gg.resona.clazz.data.SkillData;
 import gg.resona.clazz.model.ClassDef;
@@ -836,6 +837,46 @@ public final class SkillEngine {
         return true;
     }
 
+    /** The effect renderer (basic-attack visuals drawn outside the skill pipeline). */
+    public FxPlayer fx() {
+        return exec.fx();
+    }
+
+    /**
+     * Visual for a vanilla melee basic attack (greatsword, sword &amp; shield, daggers, bellhammer):
+     * damage stays vanilla, but the swing now draws a slash band over its ground sector in the class
+     * colour. Throttled to the family's swing period so click spam cannot flood particles.
+     */
+    public void meleeFx(PlayerSession s, ClassDef cls, WeaponFamily fam) {
+        if (fam.basic() != WeaponFamily.BasicAttack.MELEE) return;
+        Player p = s.player();
+        if (p.isDead() || s.isDead()) return;
+        CasterState st = state(s);
+        long now = System.currentTimeMillis();
+        double period = fam.swing() > 0 ? fam.swing() : 0.8;
+        if (now - st.lastMeleeFxAt < period * 720) return;
+        st.lastMeleeFxAt = now;
+        switch (fam.type()) {
+            case GREATSWORD -> exec.fx().meleeSlash(p, 3.3, 135, cls.color(), true);
+            case SWORD_SHIELD -> exec.fx().meleeSlash(p, 2.7, 115, "secondary", false);
+            case DAGGERS -> {
+                exec.fx().meleeSlash(p, 2.4, 95, cls.color(), false);
+                // second, shorter slash a beat later: twin blades read as two cuts
+                exec.fx().later(2, () -> {
+                    if (p.isValid() && !p.isDead()) {
+                        exec.fx().meleeSlash(p, 2.1, 80, "physical", false);
+                    }
+                });
+            }
+            case BELLHAMMER -> {
+                exec.fx().meleeSlash(p, 2.9, 90, "holy", true);
+                Location front = p.getLocation().add(Geometry.horizontal(p.getLocation().getYaw()).multiply(2.2)).add(0, 0.6, 0);
+                exec.fx().impact(front, "holy", 1.2);
+            }
+            default -> exec.fx().meleeSlash(p, 2.7, 110, cls.color(), false);
+        }
+    }
+
     /** Swing basic attack of {@code basic: swing} families. Returns false when not ready or unable to act. */
     public boolean swing(PlayerSession s, ClassDef cls, WeaponFamily fam) {
         return swingAttack.swing(s, state(s), cls, fam, config.boltMinSeconds());
@@ -884,8 +925,9 @@ public final class SkillEngine {
         for (int i = 0; i < Loadout.SLOTS; i++) {
             String id = bar.get(i);
             SkillDef def = id.isEmpty() ? null : resolve(s, skills.apply(id));
+            int key = StanceKeys.keyForSkill(st.stance ? st.stanceSlot : -1, st.stance ? st.parkSlot : -1, i);
             if (def == null) {
-                slots.add(new SkillBarState.Slot(i, null, null, null, 0, 0, 0, 0, true, false, false));
+                slots.add(new SkillBarState.Slot(i, null, null, null, 0, 0, 0, 0, true, false, false, key));
                 continue;
             }
             int rank = rankOf(s, data, id);
@@ -898,7 +940,7 @@ public final class SkillEngine {
             double cost = manaCost(s, def, rank);
             boolean active = st.cast != null && st.cast.skill.id().equals(id);
             slots.add(new SkillBarState.Slot(i, id, def.icon(), Text.plain(Text.mm(def.name())),
-                    rank, left, left > 0 ? total : 0, cost, s.mana() + 1e-6 >= cost, s.level() < def.level(), active));
+                    rank, left, left > 0 ? total : 0, cost, s.mana() + 1e-6 >= cost, s.level() < def.level(), active, key));
         }
         SkillBarState.CastBar bar0 = null;
         if (st.cast != null) {

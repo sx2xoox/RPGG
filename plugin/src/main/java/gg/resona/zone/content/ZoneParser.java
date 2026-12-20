@@ -65,7 +65,7 @@ public final class ZoneParser implements ContentParser<ZoneDef> {
         String world = s.getString("world");
         if (world != null && world.isBlank()) world = null;
         int priority = ctx.integer(s, "priority", 0);
-        Shape shape = ShapeParser.parse(ctx.section(s, "shape"), ctx);
+        Shape shape = ShapeParser.parse(ctx.section(s, "shape"), ctx, min, max);
         if (shape == null && !s.contains("shape")) ctx.error(s, "shape", "zone needs a shape");
         ZoneRules rules = parseRules(ctx, s.getConfigurationSection("rules"), type.defaults());
         TitleStyle title = parseTitle(ctx, s.getConfigurationSection("title"), type);

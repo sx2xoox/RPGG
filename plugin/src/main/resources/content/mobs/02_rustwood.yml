@@ -67,13 +67,12 @@ rusted_logger:
   codex: undead
   equipment:
     main_hand: {material: iron_axe, model: mob/rust_felling_axe}
-    chest: {material: leather_chestplate, dye: "#7a4b2a", asset: mob_rusted_logger}
-    legs: {material: leather_leggings, asset: mob_rusted_logger}
-    feet: {material: leather_boots, asset: mob_rusted_logger}
     head: {material: leather_helmet, dye: "#5d3a1f", model: mob_body/rusted_logger_head}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/rusted_logger_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rusted_logger_rig_a, mob_body/rusted_logger_rig_b], attack: mob_body/rusted_logger_rig_atk}
       - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
   loot: zone_rustwood_normal
   lore:
@@ -107,14 +106,16 @@ cog_hound:
   speed: 1.1
   codex: beast
   aggro: 14
-  equipment:
-    body: {material: wolf_armor, asset: mob_cog_hound}
   loot: zone_rustwood_normal
   abilities:
     - {id: bite_rush, type: charge, cooldown: 9, cast: 0.7, coefficient: 1.2, length: 8, speed: 1.0, range: [4, 9], effect: {id: bleed, seconds: 4, chance: 0.6}}
   lore:
     - "벌목장 개들이 숲에 버려진 뒤로 이빨이 톱날처럼 갈렸다. 무리로 다닌다."
-
+  body:
+    hide_base: true
+    shadow: 0.4
+    parts:
+      - {model: mob_body/cog_hound_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/cog_hound_rig_a, mob_body/cog_hound_rig_b], attack: mob_body/cog_hound_rig_atk}
 rust_sentry:
   name: 망루지기
   entity: skeleton
@@ -126,13 +127,16 @@ rust_sentry:
   equipment:
     main_hand: {material: bow, model: mob/rust_longbow}
     head: {material: chainmail_helmet, model: mob_body/rust_cog_helm}
-    chest: {material: chainmail_chestplate, asset: mob_rust_sentry}
   loot: zone_rustwood_normal
   lore:
     - "벌목장 망루를 아직도 지킨다. 누구를 위해서인지는 본인도 모르는 눈치다."
 
 # ---------------------------------------------------------------- 정예
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/rust_sentry_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rust_sentry_rig_a, mob_body/rust_sentry_rig_b], attack: mob_body/rust_sentry_rig_atk}
 scrap_colossus:
   name: 고철 거인
   entity: iron_golem
@@ -168,9 +172,6 @@ logger_foreman:
   codex: undead
   equipment:
     main_hand: {material: iron_axe, model: mob/rust_greataxe}
-    chest: {material: iron_chestplate, asset: mob_logger_foreman}
-    legs: {material: leather_leggings, asset: mob_logger_foreman}
-    feet: {material: leather_boots, asset: mob_logger_foreman}
     head: {material: leather_helmet, dye: "#3f2a18", model: mob_body/logger_foreman_head}
   loot: zone_rustwood_elite
   gold: [12, 20]
@@ -181,7 +182,11 @@ logger_foreman:
     - "조원들 일당 장부를 아직 품에 넣고 다닌다. 펼쳐 보면 숫자가 전부 녹슬어 있다."
 
 # ---------------------------------------------------------------- 지역 보스
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/logger_foreman_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/logger_foreman_rig_a, mob_body/logger_foreman_rig_b], attack: mob_body/logger_foreman_rig_atk}
 cog_queen_clocara:
   name: 톱니 여왕 클로카라
   entity: spider

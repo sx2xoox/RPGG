@@ -93,6 +93,10 @@ class DialogueLayoutTest {
         for (boolean portrait : new boolean[]{true, false}) {
             int right = DialogueLayout.bodyX(portrait) + DialogueLayout.bodyWidth(portrait) - 1;
             assertTrue(right <= DialogueLayout.MAX_X);
+            // a full line (the third one included) keeps a right margin inside the frame: advance ends at
+            // x 144, so the last glyph and its shadow stay clear of the frame and the hint row's right edge
+            assertEquals(144, DialogueLayout.bodyX(portrait) + DialogueLayout.bodyWidth(portrait));
+            assertTrue(right + 1 < DialogueLayout.HINT_END);
         }
         assertTrue(DialogueLayout.BODY_X > DialogueLayout.PORTRAIT_FRAME_X + 56 - 1);
     }

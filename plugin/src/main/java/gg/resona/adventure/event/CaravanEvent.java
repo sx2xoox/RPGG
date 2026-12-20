@@ -140,6 +140,11 @@ final class CaravanEvent extends ActiveEvent {
     }
 
     @Override
+    protected boolean leashlessMobs() {
+        return true; // ambushes anchor to the moving cart, not the route start: they never return home
+    }
+
+    @Override
     protected Entity markerEntity() {
         return mule;
     }
@@ -382,8 +387,8 @@ final class CaravanEvent extends ActiveEvent {
             Location at = spotNear(ahead, 2, 5);
             String id = EventDirector.pick(pool);
             if (at != null && id != null && mobs.size() < cfg().maxMobs() + 2) {
-                gg.resona.mob.SpawnOptions opt = gg.resona.mob.SpawnOptions.builder().tag(tag).zone(adv.mobs().zoneAt(at)).home(center)
-                        .leash(48).rank(MobRank.ELITE).build();
+                gg.resona.mob.SpawnOptions opt = gg.resona.mob.SpawnOptions.builder().tag(tag).zone(adv.mobs().zoneAt(at)).home(at)
+                        .noLeash(true).rank(MobRank.ELITE).build();
                 adv.mobs().spawn(id, at, level + 1, opt).ifPresent(v -> mobs.add(v.entity().getUniqueId()));
             }
         }

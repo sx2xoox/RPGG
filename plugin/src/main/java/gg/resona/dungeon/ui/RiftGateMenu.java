@@ -46,14 +46,21 @@ public final class RiftGateMenu extends Menu {
 
     private final RiftManager mgr;
     private final PlayerSession session;
+    /** Reopens the screen this window came from (NPC dialogue); null = slot 45 closes. */
+    private final Runnable back;
     private int tier;
     private String theme;
     private int themePage;
 
     public RiftGateMenu(Player viewer, PlayerSession session, RiftManager mgr) {
+        this(viewer, session, mgr, null);
+    }
+
+    public RiftGateMenu(Player viewer, PlayerSession session, RiftManager mgr, Runnable back) {
         super(viewer, 6);
         this.mgr = mgr;
         this.session = session;
+        this.back = back;
         this.tier = mgr.keystone(session);
         String last = mgr.peekProgress(session).lastTheme;
         this.theme = last != null && mgr.theme(last).isPresent() ? last : "";
@@ -125,13 +132,20 @@ public final class RiftGateMenu extends Menu {
                 .hideVanillaTooltip().menuItem().build(), ctx -> new LeaderboardMenu(viewer, session, mgr, this::reopen).show()));
 
         // row 5
-        set(45, Button.of(RiftIcons.nav("gui/close", Material.BARRIER, "dungeon.menu.close"), ctx -> viewer.closeInventory()));
+        if (back == null) {
+            set(45, Button.of(RiftIcons.nav("gui/close", Material.BARRIER, "dungeon.menu.close"), ctx -> viewer.closeInventory()));
+        } else {
+            set(45, Button.of(RiftIcons.nav("gui/back", Material.ARROW, "dungeon.menu.back"), ctx -> {
+                viewer.closeInventory();
+                back.run();
+            }));
+        }
         set(49, Button.of(startIcon(), this::start));
         set(53, Button.display(guideIcon()));
     }
 
     private void reopen() {
-        RiftGateMenu next = new RiftGateMenu(viewer, session, mgr);
+        RiftGateMenu next = new RiftGateMenu(viewer, session, mgr, back);
         next.tier = tier;
         next.theme = theme;
         next.themePage = themePage;

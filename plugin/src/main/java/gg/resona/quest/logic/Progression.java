@@ -88,14 +88,47 @@ public final class Progression {
         return true;
     }
 
+    /** Journal step numbers: the current stage and the total, counting only stages the player will actually play. */
+    public record Step(int current, int total) {
+    }
+
+    /**
+     * Step numbers for the journal, leaving out conditional stages the player's choices ruled out
+     * ({@code skipped} by stage index). A quest resting on a ruled-out final branch counts as its last step.
+     */
+    public static Step visibleStep(QuestDef d, ActiveQuest a, java.util.function.IntPredicate skipped) {
+        int total = 0;
+        int current = 0;
+        for (int i = 0; i < d.stages().size(); i++) {
+            if (skipped.test(i)) continue;
+            total++;
+            if (i <= a.stage) current = total;
+        }
+        return new Step(Math.max(1, current), Math.max(1, total));
+    }
+
     /** Overall progress 0..1 (finished stages count whole, the current one by its counters). */
     public static double fraction(QuestDef d, ActiveQuest a) {
-        int stages = d.stages().size();
-        Stage st = stage(d, a);
+        return fraction(d, a, i -> false);
+    }
+
+    /** As {@link #fraction(QuestDef, ActiveQuest)}, leaving ruled-out conditional stages out of both sides. */
+    public static double fraction(QuestDef d, ActiveQuest a, java.util.function.IntPredicate skipped) {
+        int total = 0;
+        int finished = 0;
+        for (int i = 0; i < d.stages().size(); i++) {
+            if (skipped.test(i)) continue;
+            total++;
+            if (i < a.stage) finished++;
+        }
+        if (total == 0) return 1;
         double cur = 0;
-        int n = st.objectives().size();
-        for (int i = 0; i < n; i++) cur += Math.min(1.0, a.get(i) / (double) st.objectives().get(i).count());
-        cur = n == 0 ? 1 : cur / n;
-        return Math.clamp((a.stage + cur) / stages, 0, 1);
+        if (!skipped.test(Math.clamp(a.stage, 0, d.stages().size() - 1))) {
+            Stage st = stage(d, a);
+            int n = st.objectives().size();
+            for (int i = 0; i < n; i++) cur += Math.min(1.0, a.get(i) / (double) st.objectives().get(i).count());
+            cur = n == 0 ? 1 : cur / n;
+        }
+        return Math.clamp((finished + cur) / total, 0, 1);
     }
 }

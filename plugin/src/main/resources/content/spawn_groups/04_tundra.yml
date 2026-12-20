@@ -36,10 +36,11 @@ tundra_elites:
   elite_chance: 0
   champion_chance: 0
 
+# 오르빈의 빙관(120, -2200) 투기장 boss 앵커(왕좌 단 앞).
 tundra_boss:
   zone: tundra
   anchors:
-    - [0, 1400]
+    - [120.5, 177, -2209.5]
   radius: 3
   mobs:
     silent_king_orvin: 1

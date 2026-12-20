@@ -47,8 +47,8 @@ import java.util.logging.Level;
  */
 public final class HudDialogueService {
 
-    /** HUD blank reason while a box is open. */
-    static final String HUD_REASON = "dialogue";
+    /** HUD blank reason while a box is open (the HUD frame re-applies it if it is ever lost, see HudRuntime). */
+    public static final String HUD_REASON = "dialogue";
 
     public enum Result {
         /** The scene is on screen (HUD box or chat lines), or will be next tick. */

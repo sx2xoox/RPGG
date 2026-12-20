@@ -101,7 +101,7 @@ public final class MobFactory {
         if (!entity.isValid()) return null;
         Location home = opt.home() != null ? opt.home() : at.clone();
         String zone = opt.zone() != null ? opt.zone() : rt.zoneAt(at);
-        double leash = opt.leash() > 0 ? opt.leash() : def.isBoss() && def.boss() != null ? def.boss().arenaRadius() : def.leashRange();
+        double leash = opt.noLeash() ? 0 : opt.leash() > 0 ? opt.leash() : def.isBoss() && def.boss() != null ? def.boss().arenaRadius() : def.leashRange();
         ActiveMob m = new ActiveMob(def, entity, lvl, rank, affixes, opt, opt.group(), zone, home, leash, MobRuntime.now());
         m.restoreFull();
         rt.registry.add(m);
@@ -303,7 +303,9 @@ public final class MobFactory {
         if (!entity.isValid()) return null;
         String zone = opt.zone() != null ? opt.zone() : rt.zoneAt(at);
         Location home = opt.home() != null ? opt.home() : at.clone();
-        ActiveMob m = new ActiveMob(def, entity, level, rank, List.of(), opt, opt.group(), zone, home, def.leashRange(), MobRuntime.now());
+        // Companions (mounts/passengers) share the owner's leash rules, including leashless event mobs.
+        double leash = opt.noLeash() ? 0 : opt.leash() > 0 ? opt.leash() : def.leashRange();
+        ActiveMob m = new ActiveMob(def, entity, level, rank, List.of(), opt, opt.group(), zone, home, leash, MobRuntime.now());
         m.companion = true;
         m.restoreFull();
         rt.registry.add(m);

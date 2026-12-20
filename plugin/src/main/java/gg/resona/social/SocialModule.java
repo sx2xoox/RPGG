@@ -6,7 +6,6 @@ import gg.resona.core.content.ContentManager;
 import gg.resona.core.content.ContentRegistry;
 import gg.resona.core.module.RpgModule;
 import gg.resona.core.text.Messages;
-import gg.resona.hud.HudService;
 import gg.resona.social.command.ChatCommands;
 import gg.resona.social.command.FriendCommand;
 import gg.resona.social.command.GuildCommand;
@@ -40,7 +39,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Consumer;
 import java.util.logging.Logger;
 
 /**
@@ -59,7 +57,6 @@ public final class SocialModule implements RpgModule {
     private PartyHud hud;
     private PartyRules rules;
     private final List<BukkitTask> tasks = new ArrayList<>();
-    private Consumer<Player> barsListener;
 
     @Override
     public String id() {
@@ -111,11 +108,6 @@ public final class SocialModule implements RpgModule {
 
         hud = new PartyHud(ctx, social.parties);
         social.parties.listen(hud);
-        HudService hudService = ctx.hud();
-        if (hudService != null) {
-            barsListener = hud::reshow;
-            hudService.onBarsShown(barsListener);
-        }
         social.parties.listen(new PartyService.Events() {
             @Override
             public void changed(Party party) {
@@ -243,8 +235,6 @@ public final class SocialModule implements RpgModule {
         social.trades.shutdown();
         social.guilds.shutdown();
         if (writer != null) writer.drain(30);
-        if (barsListener != null && ctx.hud() != null) ctx.hud().removeBarsListener(barsListener);
-        barsListener = null;
         if (hud != null) hud.shutdown();
         if (rules != null) rules.unwire();
         social.parties.shutdown();

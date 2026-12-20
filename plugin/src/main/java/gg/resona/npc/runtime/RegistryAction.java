@@ -19,7 +19,7 @@ public record RegistryAction(ActionRegistry registry, String prefix) implements 
     @Override
     public boolean open(Player player, NpcContext context, Map<String, String> args, Runnable back) {
         String a = actionString(prefix, args);
-        return a != null && registry.run(player, a);
+        return a != null && registry.run(player, a, back);
     }
 
     @Override

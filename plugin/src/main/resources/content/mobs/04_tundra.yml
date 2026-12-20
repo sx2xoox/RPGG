@@ -11,8 +11,6 @@ frost_wolf:
   aggro: 14
   attack: {style: melee, element: frost}
   codex: beast
-  equipment:
-    body: {material: wolf_armor, asset: mob_frost_wolf}
   resist: {frost: 0.6}
   weakness: fire
   loot: zone_tundra_normal
@@ -20,7 +18,11 @@ frost_wolf:
     - {id: frost_bite, type: charge, element: frost, cooldown: 10, cast: 0.8, coefficient: 1.2, length: 9, speed: 1.0, range: [4, 10], effect: {id: chill, seconds: 3}}
   lore:
     - "울지 않는 늑대다. 설원에선 소리가 얼어서라고들 하는데, 사냥꾼 오렌은 놈들이 일부러 참는 거라고 했다."
-
+  body:
+    hide_base: true
+    shadow: 0.4
+    parts:
+      - {model: mob_body/frost_wolf_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_rig_a, mob_body/frost_wolf_rig_b], attack: mob_body/frost_wolf_rig_atk}
 hushed_knight:
   name: 무음 기사
   entity: skeleton
@@ -33,8 +35,6 @@ hushed_knight:
   equipment:
     main_hand: {material: iron_sword, model: mob/hushed_blade}
     head: {material: iron_helmet, model: mob_body/hushed_knight_helm}
-    chest: {material: iron_chestplate, asset: mob_hushed_knight}
-    legs: {material: iron_leggings, asset: mob_hushed_knight}
   resist: {frost: 0.7}
   weakness: holy
   loot: zone_tundra_normal
@@ -42,7 +42,11 @@ hushed_knight:
     - {id: hush_strike, type: charge, cooldown: 12, cast: 1.0, coefficient: 1.4, length: 8, speed: 0.9, range: [4, 9], effect: {id: silence, seconds: 2}}
   lore:
     - "갑옷이 부딪혀도 아무 소리가 안 난다. 기사단 문장은 긁어서 지웠다."
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/hushed_knight_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hushed_knight_rig_a, mob_body/hushed_knight_rig_b], attack: mob_body/hushed_knight_rig_atk}
 snow_stalker:
   name: 뒷걸음 곰
   entity: polar_bear
@@ -53,8 +57,10 @@ snow_stalker:
   aggro: 10
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.6
     parts:
+      - {model: mob_body/snow_stalker_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/snow_stalker_rig_a, mob_body/snow_stalker_rig_b], attack: mob_body/snow_stalker_rig_atk}
       - {model: mob_body/snow_stalker_mask, at: [0.0, 0.84, -0.81], scale: 1.0}
       - {model: mob_body/snow_stalker_mane, at: [0.0, 1.19, -0.06], scale: 1.0}
   resist: {frost: 0.5}
@@ -75,8 +81,6 @@ frozen_chorister:
   codex: undead
   equipment:
     head: {material: paper, model: mob_body/chorister_head}
-    chest: {material: leather_chestplate, dye: "#283660", asset: mob_frozen_chorister}
-    legs: {material: leather_leggings, dye: "#283660", asset: mob_frozen_chorister}
     off_hand: {material: book, model: mob/frozen_hymnal}
   resist: {frost: 0.5}
   weakness: fire
@@ -84,7 +88,11 @@ frozen_chorister:
   loot: zone_tundra_normal
   lore:
     - "입을 벌린 채 얼었다. 마지막 음이 목에 걸린 것처럼 가끔 떨린다."
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/frozen_chorister_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frozen_chorister_rig_a, mob_body/frozen_chorister_rig_b], attack: mob_body/frozen_chorister_rig_atk}
 frosthorn_goat:
   name: 고드름뿔 산양
   entity: goat
@@ -95,9 +103,11 @@ frosthorn_goat:
   aggro: 9
   codex: beast
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     vanilla_horns: false
     parts:
+      - {model: mob_body/frosthorn_goat_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frosthorn_goat_rig_a, mob_body/frosthorn_goat_rig_b], attack: mob_body/frosthorn_goat_rig_atk}
       - {model: mob_body/frosthorn_horns, at: [-0.03, 1.5625, 0.56], neck: [0, 0.625, 0]}
   resist: {frost: 0.6}
   loot: zone_tundra_normal
@@ -134,8 +144,6 @@ frostbitten_pilgrim:
   speed: 0.9
   codex: undead
   equipment:
-    chest: {material: leather_chestplate, dye: "#9fb7c9", asset: mob_frostbitten_pilgrim}
-    legs: {material: leather_leggings, dye: "#9fb7c9", asset: mob_frostbitten_pilgrim}
     main_hand: {material: stick, model: mob/pilgrim_staff}
     head: {material: leather_helmet, dye: "#d6e4ee", model: mob_body/frost_pilgrim_hood}
   weakness: fire
@@ -144,7 +152,11 @@ frostbitten_pilgrim:
     - "들꽃 순례단 표식이 목에 걸려 있다. 순례단은 설원 쪽 명부에서 이름을 지우지 않았다."
 
 # ---------------------------------------------------------------- 정예
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/frostbitten_pilgrim_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frostbitten_pilgrim_rig_a, mob_body/frostbitten_pilgrim_rig_b], attack: mob_body/frostbitten_pilgrim_rig_atk}
 hushed_captain:
   name: 무음 기사 단장
   entity: skeleton
@@ -159,10 +171,12 @@ hushed_captain:
   equipment:
     main_hand: {material: diamond_sword, model: mob/hushed_greatsword}
     head: {material: diamond_helmet, model: mob_body/hushed_captain_helm}
-    chest: {material: iron_chestplate, asset: mob_hushed_captain}
-    legs: {material: iron_leggings, asset: mob_hushed_captain}
-    feet: {material: iron_boots, asset: mob_hushed_captain}
-  body: {hide_base: false, plate_lift: 0.35}   # the frozen plume crest rises over the hitbox: lift the plate only
+  body:
+    hide_base: true
+    shadow: 0.45
+    plate_lift: 0.35   # the frozen plume crest rises over the hitbox
+    parts:
+      - {model: mob_body/hushed_captain_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hushed_captain_rig_a, mob_body/hushed_captain_rig_b], attack: mob_body/hushed_captain_rig_atk}
   weakness: holy
   loot: zone_tundra_elite
   gold: [30, 50]
@@ -183,11 +197,11 @@ pack_alpha:
   speed: 1.1
   attack: {style: melee, element: frost}
   codex: beast
-  equipment:
-    body: {material: wolf_armor, asset: mob_pack_alpha}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.4
     parts:
+      - {model: mob_body/pack_alpha_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/pack_alpha_rig_a, mob_body/pack_alpha_rig_b], attack: mob_body/pack_alpha_rig_atk}
       - {model: mob_body/pack_alpha_collar, at: [0.0, 0.66, 0.34], scale: 1.0}
       - {model: mob_body/pack_alpha_ears, at: [0.0, 0.65625, 0.4375], neck: [0.0, 0.65625, 0.4375]}
   resist: {frost: 0.5}
@@ -216,13 +230,12 @@ silent_king_orvin:
   equipment:
     main_hand: {material: netherite_sword, model: mob/orvin_blade}
     head: {material: netherite_helmet, model: mob_body/orvin_helm}
-    chest: {material: netherite_chestplate, asset: mob_orvin}
-    legs: {material: iron_leggings, asset: mob_orvin}
-    feet: {material: iron_boots, asset: mob_orvin}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     plate_lift: 0.6
     parts:
+      - {model: mob_body/silent_king_orvin_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/silent_king_orvin_rig_a, mob_body/silent_king_orvin_rig_b], attack: mob_body/silent_king_orvin_rig_atk}
       - {model: mob_body/orvin_ice, at: [0.30, 1.72, 0.0], scale: 1.0}
   weakness: holy
   resist: {frost: 0.6}

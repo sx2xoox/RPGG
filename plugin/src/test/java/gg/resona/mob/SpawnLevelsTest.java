@@ -48,7 +48,9 @@ class SpawnLevelsTest {
     @Test
     void monstersFarAboveOrBelowTheLocalLevelStayAway() {
         assertFalse(SpawnLevels.fits(new LevelRange(6, 12), 3), "boar (6-12) not next to the harbour");
-        assertTrue(SpawnLevels.fits(new LevelRange(5, 11), 3), "hawk (5-11) may appear: two levels ahead");
+        // AHEAD is 1: a hawk (5-11) at local 3 would clamp up to level 5 in front of a level-2 character.
+        assertFalse(SpawnLevels.fits(new LevelRange(5, 11), 3), "hawk (5-11) waits until local 4");
+        assertTrue(SpawnLevels.fits(new LevelRange(5, 11), 4), "hawk (5-11) may appear one level ahead");
         assertFalse(SpawnLevels.fits(new LevelRange(1, 5), 10), "rats thin out deep in the field");
         assertTrue(SpawnLevels.fits(new LevelRange(1, 5), 9));
     }
@@ -59,7 +61,8 @@ class SpawnLevelsTest {
         // (0, 125): whispering_fields ring 80 → 400, levels 1 → 12 → round(1 + 11 × 45/320) = 3
         int local = 3;
         Set<String> wilds = fitting(c, c.groups.get("fields_wilds"), local);
-        assertEquals(Set.of("echo_rat", "field_bandit", "field_bandit_archer", "breeze_hawk"), wilds);
+        // No breeze_hawk: its minimum (5) is two above the local level and would clamp to a level-5 spawn.
+        assertEquals(Set.of("echo_rat", "field_bandit", "field_bandit_archer"), wilds);
         assertTrue(fitting(c, c.groups.get("fields_elites"), local).isEmpty(), "no elite next to the harbour");
         assertEquals(Set.of("bandit_captain", "old_ram"), fitting(c, c.groups.get("fields_elites"), 11));
     }

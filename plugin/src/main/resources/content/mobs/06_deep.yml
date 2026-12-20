@@ -23,7 +23,11 @@ hollow_tendril:
 
 abyss_priest:
   name: 심연 사제
-  entity: evoker
+  entity: zombie_villager
+  sounds:
+    ambient: {sound: entity.evoker.ambient}
+    hurt: {sound: entity.evoker.hurt}
+    death: {sound: entity.evoker.death}
   level: [72, 82]
   hp: 0.95
   damage: 1.15
@@ -31,12 +35,12 @@ abyss_priest:
   codex: cultist
   equipment:
     head: {material: paper, model: mob_body/abyss_priest_head}
-    main_hand: {material: stick, model: mob/void_censer}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     plate_lift: 0.1
     parts:
-      - {model: mob_body/abyss_priest_robe, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/abyss_priest_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_priest_rig_a, mob_body/abyss_priest_rig_b], attack: mob_body/abyss_priest_rig_atk}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_deep_normal
@@ -96,12 +100,11 @@ entranced_miner:
   equipment:
     main_hand: {material: iron_pickaxe, model: mob/miner_pick_cracked}
     head: {material: leather_helmet, dye: "#3a3346", model: mob_body/miner_lamp_helm}
-    chest: {material: leather_chestplate, dye: "#4c4459", asset: mob_entranced_miner}
-    legs: {material: leather_leggings, dye: "#3c454e", asset: mob_entranced_miner}
-    feet: {material: leather_boots, dye: "#241d19", asset: mob_entranced_miner}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     parts:
+      - {model: mob_body/entranced_miner_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/entranced_miner_rig_a, mob_body/entranced_miner_rig_b], attack: mob_body/entranced_miner_rig_atk}
       - {model: mob_body/miner_crystals, at: [0, 1.53, 0], scale: 1}
   weakness: holy
   loot: zone_deep_normal
@@ -137,19 +140,24 @@ abyss_archer:
   equipment:
     main_hand: {material: bow, model: mob/void_bow}
     head: {material: leather_helmet, dye: "#2b2238", model: mob_body/abyss_archer_head}
-    chest: {material: leather_chestplate, dye: "#583821", asset: mob_abyss_archer}
-    legs: {material: leather_leggings, dye: "#1f2429", asset: mob_abyss_archer}
-    feet: {material: leather_boots, dye: "#583821", asset: mob_abyss_archer}
   weakness: holy
   loot: zone_deep_normal
   lore:
     - "화살이 땅에 박히면 구멍이 생긴다. 구멍은 화살보다 깊다."
 
 # ---------------------------------------------------------------- 정예
-
+  body:
+    hide_base: true
+    shadow: 0.45
+    parts:
+      - {model: mob_body/abyss_archer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_archer_rig_a, mob_body/abyss_archer_rig_b], attack: mob_body/abyss_archer_rig_atk}
 abyss_hierarch:
   name: 심연 대사제
-  entity: evoker
+  entity: zombie_villager
+  sounds:
+    ambient: {sound: entity.evoker.ambient}
+    hurt: {sound: entity.evoker.hurt}
+    death: {sound: entity.evoker.death}
   rank: elite
   level: [80, 85]
   hp: 1.1
@@ -159,12 +167,12 @@ abyss_hierarch:
   codex: cultist
   equipment:
     head: {material: paper, model: mob_body/abyss_hierarch_head}
-    main_hand: {material: stick, model: mob/void_censer}
   body:
-    hide_base: false
+    hide_base: true
+    shadow: 0.45
     plate_lift: 0.7
     parts:
-      - {model: mob_body/abyss_hierarch_robe, at: [0, 0.46875, 0], scale: 0.9375}
+      - {model: mob_body/abyss_hierarch_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_hierarch_rig_a, mob_body/abyss_hierarch_rig_b], attack: mob_body/abyss_hierarch_rig_atk}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_deep_elite

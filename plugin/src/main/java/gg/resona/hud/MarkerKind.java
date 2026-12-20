@@ -13,7 +13,9 @@ public enum MarkerKind {
     /** Open-world event (shard fall, invasion, caravan, rare monster, merchant): gold bell (adventure module). */
     EVENT,
     /** Tracked quest objective: large orange gem. */
-    QUEST;
+    QUEST,
+    /** Tracked main-story quest objective: gold gem with an ink star, drawn over {@link #QUEST}. */
+    QUEST_MAIN;
 
     public String id() {
         return name().toLowerCase(java.util.Locale.ROOT);

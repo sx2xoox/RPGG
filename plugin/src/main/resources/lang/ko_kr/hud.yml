@@ -35,6 +35,8 @@ hud:
 
   tracker:
     title: "<icon><c:primary>진행 중인 퀘스트</c:primary>"
+    # 사이드바 파티 섹션 제목 (퀘스트 추적기 아래, 파티만 있으면 사이드바 제목)
+    party: "<c:success>파티</c:success>"
 
   # ---------------------------------------------------------------- 텍스트 HUD (리소스팩 미적용)
   text:
@@ -62,6 +64,7 @@ hud:
       right: "오른쪽"
     marker:
       quest: "  <c:dim>·</c:dim>  <c:legendary>목표</c:legendary> <c:text><dir> <distance>m</c:text>"
+      quest_main: "  <c:dim>·</c:dim>  <c:gold><bold>메인 목표</bold></c:gold> <c:text><dir> <distance>m</c:text>"
       danger: "  <c:dim>·</c:dim>  <c:epic>위험</c:epic> <c:text><dir> <distance>m</c:text>"
       waypoint: "  <c:dim>·</c:dim>  <c:info>지점</c:info> <c:text><dir> <distance>m</c:text>"
       party: "  <c:dim>·</c:dim>  <c:success>동료</c:success> <c:text><dir> <distance>m</c:text>"

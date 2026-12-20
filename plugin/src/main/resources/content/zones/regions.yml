@@ -1,6 +1,8 @@
 # RESONA 지역 정의. 형식: docs/modules/zone.md §3.1
-# 기본 배치는 (0, 0) 을 중심으로 한 동심원 고리다. 실제 맵을 쓰면 shape 를 cuboid / cylinder / polygon 으로 바꾼다.
-# 겹치는 곳은 priority 가 높은 지역, 같으면 면적이 작은 지역이 이긴다.
+# 대륙 지역은 전부 world/layout.yml 레이아웃 모양(docs/WORLD.md §11.1)이다: 지형 래스터의 지역 층을 그대로
+# 쓰므로 지형·바이옴·지역 판정이 일치한다. 종탑은 하늘섬+연결 회랑(min_y 165), 미지의 바다는 래스터에서
+# 지역이 없는 곳(해안 200블록 밖 바다와 레이아웃 범위 밖)의 여집합이다.
+# 겹치는 곳은 priority 가 높은 지역, 같으면 면적이 작은 지역이 이긴다(마을·투기장 하위 지역 15/20).
 # aliases 의 첫 항목은 mob 모듈이 쓰는 지역 id(스폰 그룹·전리품 테이블) 다.
 
 lumen_harbor:
@@ -8,11 +10,7 @@ lumen_harbor:
   subtitle: 등대 불이 꺼진 적 없는 항구
   type: safe_town
   priority: 10
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 0
-    outer: 80
+  shape: {type: layout, region: lumen_harbor}
   rules:
     weather: clear
     ambient:
@@ -87,7 +85,7 @@ lumen_lantern_point:
   description:
     - 징검돌 사이가 한 걸음이라 아이들도 건넌다. 돌아올 때는 다들 한 번씩 뒤를 본다.
 
-# 갈대피리 마을(RPG 대륙 월드 전용, docs/WORLD.md §3.2, §11.1). 들판 전체 모양은 아직 링(§16.6).
+# 갈대피리 마을(RPG 대륙 월드 전용, docs/WORLD.md §3.2, §11.1).
 reedpipe_village:
   name: 갈대피리 마을
   subtitle: 바람개비가 도는 첫 마을
@@ -104,7 +102,7 @@ reedpipe_village:
   description:
     - 집집마다 처마에 갈대 피리를 매단다. 바람이 바뀌면 마을이 먼저 안다.
 
-# 톱니골(RPG 대륙 월드 전용, docs/WORLD.md §3.3, §19). 녹슨 숲 전체 모양은 아직 링(§16.6).
+# 톱니골(RPG 대륙 월드 전용, docs/WORLD.md §3.3, §19).
 cogvale:
   name: 톱니골
   subtitle: 수로가 지붕 위를 건너는 벌목 마을
@@ -121,16 +119,29 @@ cogvale:
   description:
     - 물레바퀴 소리가 멎으면 반장 도르카가 먼저 수로에 올라간다. 대장장이는 그다음이다.
 
+# 브란의 채석장(RPG 대륙 월드 전용, docs/WORLD.md §3.2): 보스 투기장 하위 지역.
+brans_quarry:
+  name: 브란의 채석장
+  subtitle: 도적왕이 파낸 언덕의 우묵지
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [-30, -600]
+    radius: 38
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 채석 단마다 도적 천막이 붙어 있다. 기중기는 아직 도는 척만 한다.
+
 whispering_fields:
   name: 속삭이는 들판
   subtitle: 바람에 노래가 실린 초원
   type: field
   level: [1, 12]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 80
-    outer: 400
+  shape: {type: layout, region: whispering_fields}
   rules:
     ambient:
       sound: minecraft:block.amethyst_block.resonate
@@ -154,16 +165,29 @@ whispering_fields:
     - 풀잎이 서로 스칠 때 사람 목소리 같은 음이 난다.
     - 들쥐와 들판 도적이 흔하다. 첫 사냥터.
 
+# 톱니 여왕의 둥지(RPG 대륙 월드 전용, docs/WORLD.md §3.3): 보스 투기장 하위 지역.
+clocara_nest:
+  name: 톱니 여왕의 둥지
+  subtitle: 쇠나무 사이 쇠사슬 거미줄
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [-760, -1440]
+    radius: 40
+  title:
+    style: subtle
+  discovery_xp: 0
+  description:
+    - 알 주머니가 구리 전구처럼 빛난다. 가까이 가면 쇠사슬이 먼저 운다.
+
 rustwood:
   name: 녹슨 숲
   subtitle: 나무가 쇠로 변해 삐걱이는 숲
   type: field
   level: [12, 25]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 400
-    outer: 800
+  shape: {type: layout, region: rustwood}
   rules:
     ambient:
       sound: minecraft:block.chain.step
@@ -191,11 +215,7 @@ glass_dunes:
   subtitle: 모래가 녹아 유리로 굳은 사막
   type: field
   level: [25, 40]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 800
-    outer: 1200
+  shape: {type: layout, region: glass_dunes}
   rules:
     weather: clear
     ambient:
@@ -219,7 +239,7 @@ glass_dunes:
   description:
     - 한낮엔 땅이 거울처럼 하늘을 비춘다. 발밑을 오래 보면 길을 잃는다.
 
-# 오아시스 대상관·깨진 거울의 궁(RPG 대륙 월드 전용, docs/WORLD.md §3.4, §22). 유리 사구 전체 모양은 아직 링(§11.1).
+# 오아시스 대상관·깨진 거울의 궁(RPG 대륙 월드 전용, docs/WORLD.md §3.4, §22).
 oasis_caravanserai:
   name: 오아시스 대상관
   subtitle: 바람탑 넷이 모래를 세는 상회 지부
@@ -254,7 +274,7 @@ shattered_mirror_palace:
   description:
     - 왕좌 뒤 큰 거울만 금이 간 채로 서 있다. 여왕 이세라는 그 금을 세지 말라고 한다.
 
-# 종지기 야영지·오르빈의 빙관(RPG 대륙 월드 전용, docs/WORLD.md §3.5, §21). 침묵의 설원 전체 모양은 아직 링(§11.1).
+# 종지기 야영지·오르빈의 빙관(RPG 대륙 월드 전용, docs/WORLD.md §3.5, §21).
 bellwarden_camp:
   name: 종지기 야영지
   subtitle: 바위벽 아래 목책을 친 기사단 겨울 진영
@@ -294,11 +314,7 @@ hushed_tundra:
   subtitle: 소리마저 얼어붙은 땅
   type: field
   level: [40, 55]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 1200
-    outer: 1600
+  shape: {type: layout, region: hushed_tundra}
   rules:
     weather: clear
     ambient:
@@ -322,7 +338,7 @@ hushed_tundra:
   description:
     - 외쳐도 메아리가 돌아오지 않는다. 무음 기사들은 그걸 좋아한다.
 
-# 잉걸 나루·헤사의 둥지(RPG 대륙 월드 전용, docs/WORLD.md §3.6, §23). 잿빛 늪 전체 모양은 아직 링(§11.1).
+# 잉걸 나루·헤사의 둥지(RPG 대륙 월드 전용, docs/WORLD.md §3.6, §23).
 ember_ferry:
   name: 잉걸 나루
   subtitle: 잿빛 석호 남쪽, 말뚝 위 뱃사공 마을
@@ -355,7 +371,7 @@ hessas_brood:
   description:
     - 뿌리 아치 아래 웅덩이에서 거품이 끊이지 않는다. 가운데 진흙 둔덕의 알은 밤에 초록으로 빛난다.
 
-# 매달린 마을·종추(RPG 대륙 월드 전용, docs/WORLD.md §3.7, §24). 공허 심연 전체 모양은 아직 링(§11.1).
+# 매달린 마을·종추(RPG 대륙 월드 전용, docs/WORLD.md §3.7, §24).
 hanging_village:
   name: 매달린 마을
   subtitle: 충돌구 벽 선반, 비계와 쇠사슬로 붙든 광부 마을
@@ -393,11 +409,7 @@ ashen_mire:
   subtitle: 타버린 종소리가 가라앉은 늪
   type: field
   level: [55, 70]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 1600
-    outer: 2000
+  shape: {type: layout, region: ashen_mire}
   rules:
     weather: rain
     ambient:
@@ -425,11 +437,7 @@ hollow_deep:
   subtitle: 바닥이 보이지 않는 구멍
   type: field
   level: [70, 85]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 2000
-    outer: 2400
+  shape: {type: layout, region: hollow_deep}
   rules:
     ambient:
       sound: minecraft:ambient.cave
@@ -457,11 +465,7 @@ fallen_belfry:
   subtitle: 종의 잔해가 떠도는 하늘섬
   type: field
   level: [85, 100]
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 2400
-    outer: 2800
+  shape: {type: layout, region: fallen_belfry, min_y: 165}
   rules:
     weather: clear
     time: 12800
@@ -486,10 +490,10 @@ fallen_belfry:
   description:
     - 해가 지는 채로 멈춰 있다. 벨카르의 종지기들이 마지막 파편을 지킨다.
 
-# 마지막 착륙지·세르반 대성당·벨카르 첨탑(RPG 대륙 월드 전용, docs/WORLD.md §3.8, §25). 무너진 종탑 전체 모양은 아직 링(§11.1).
+# 기사단 선착장·세르반 대성당·벨카르 첨탑(RPG 대륙 월드 전용, docs/WORLD.md §3.8, §25).
 # 하늘섬이라 min_y 로 섬 아래(구름 밑 지역)와 가른다 — 섬 밑동까지 덮도록 윗면에서 섬 깊이만큼 내렸다.
 last_landing:
-  name: 마지막 착륙지
+  name: 기사단 선착장
   subtitle: 구름 아래 첫 섬, 기사단 전초기지
   type: safe_town
   world: resona
@@ -550,11 +554,8 @@ uncharted:
   name: 미지의 바다
   subtitle: 해도에 없는 곳
   type: uncharted
-  shape:
-    type: ring
-    center: [0, 0]
-    inner: 2800
-    outer: infinite
+  priority: -1   # 모든 지역 아래: 하늘섬 아래 바다처럼 다른 지역이 겹치면 그쪽이 이긴다
+  shape: {type: layout, region: uncharted}
   discovery_xp: 0
   description:
     - 지도 끝. 짙은 안개 때문에 더 나아갈 수 없다.
