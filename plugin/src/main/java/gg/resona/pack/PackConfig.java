@@ -44,10 +44,14 @@ public final class PackConfig {
     public final int rateRequests;
     public final int rateWindowSeconds;
     public final int graceSeconds;
+    /** Try UPnP IGD mapping for the pack port so home servers need no manual port forwarding. */
+    public final boolean hostUpnp;
 
     public final boolean deliveryEnabled;
     public final Phase phase;
     public final boolean enforce;
+    /** Download/URL/timeout failures let the player in (manual pack install still works) instead of kicking. */
+    public final boolean downloadFailureSoft;
     public final int timeoutSeconds;
     public final int joinDelayTicks;
     public final Set<String> exempt;
@@ -104,6 +108,7 @@ public final class PackConfig {
         rateRequests = r.integer("host.rate-limit.requests", 30, 1, 10_000);
         rateWindowSeconds = r.integer("host.rate-limit.per-seconds", 60, 1, 86_400);
         graceSeconds = r.integer("host.previous-grace-seconds", 600, 0, 86_400);
+        hostUpnp = r.bool("host.upnp", true);
 
         boolean enabled = r.bool("delivery.enabled", true);
         deliveryEnabled = enabled && urlOk;
@@ -114,6 +119,12 @@ public final class PackConfig {
             mode = "strict";
         }
         enforce = mode.equals("strict");
+        String failure = r.string("delivery.download-failure", "soft").trim().toLowerCase(Locale.ROOT);
+        if (!failure.equals("strict") && !failure.equals("soft")) {
+            warn.accept("delivery.download-failure: '" + failure + "' must be strict or soft; using soft");
+            failure = "soft";
+        }
+        downloadFailureSoft = failure.equals("soft");
         timeoutSeconds = r.integer("delivery.timeout-seconds", 120, 10, 1800);
         joinDelayTicks = r.integer("delivery.join-delay-ticks", 10, 0, 200);
         Set<String> ex = new HashSet<>();

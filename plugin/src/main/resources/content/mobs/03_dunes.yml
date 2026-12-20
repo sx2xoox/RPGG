@@ -3,6 +3,10 @@
 prism_scorpion:
   name: 프리즘 전갈
   entity: spider
+  sounds:
+    ambient: {sound: entity.spider.ambient, pitch: 0.8}
+    hurt: {sound: entity.spider.hurt, pitch: 0.8}
+    death: {sound: entity.spider.death, pitch: 0.8}
   level: [25, 33]
   hp: 1.0
   damage: 1.05
@@ -26,6 +30,10 @@ prism_scorpion:
 glass_wraith:
   name: 유리 망령
   entity: vex
+  sounds:
+    ambient: {sound: entity.vex.ambient, pitch: 0.75}
+    hurt: {sound: entity.vex.hurt, pitch: 0.75}
+    death: {sound: entity.vex.death, pitch: 0.75}
   level: [27, 36]
   hp: 0.7
   damage: 1.05
@@ -47,6 +55,10 @@ glass_wraith:
 dune_ghoul:
   name: 모래 망자
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   level: [25, 32]
   hp: 1.1
   damage: 1.0
@@ -66,6 +78,10 @@ dune_ghoul:
 sand_breeze:
   name: 웃는 회오리
   entity: breeze
+  sounds:
+    ambient: {sound: entity.breeze.idle_air, pitch: 0.9}
+    hurt: {sound: entity.breeze.hurt, pitch: 0.9}
+    death: {sound: entity.breeze.death, pitch: 0.9}
   level: [28, 38]
   hp: 0.75
   damage: 1.05
@@ -91,6 +107,10 @@ sand_breeze:
 glass_jackal:
   name: 가시털 자칼
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   level: [26, 34]
   hp: 0.75
   damage: 1.0
@@ -109,6 +129,10 @@ glass_jackal:
 dune_sniper:
   name: 사구 매복꾼
   entity: skeleton
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.9}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.9}
+    death: {sound: entity.vindicator.death, pitch: 0.9}
   level: [30, 40]
   hp: 0.8
   damage: 1.15
@@ -130,6 +154,10 @@ dune_sniper:
 sand_burrower:
   name: 모래벌레
   entity: silverfish
+  sounds:
+    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
+    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
+    death: {sound: entity.silverfish.death, pitch: 0.9}
   level: [32, 40]
   hp: 0.9
   damage: 1.1
@@ -151,6 +179,10 @@ sand_burrower:
 prism_matriarch:
   name: 프리즘 전갈 여왕
   entity: spider
+  sounds:
+    ambient: {sound: entity.spider.ambient, pitch: 0.8}
+    hurt: {sound: entity.spider.hurt, pitch: 0.8}
+    death: {sound: entity.spider.death, pitch: 0.8}
   rank: elite
   level: [34, 40]
   hp: 1.2
@@ -176,6 +208,10 @@ prism_matriarch:
 wraith_lord:
   name: 유리 망령 군주
   entity: vex
+  sounds:
+    ambient: {sound: entity.vex.ambient, pitch: 0.75}
+    hurt: {sound: entity.vex.hurt, pitch: 0.75}
+    death: {sound: entity.vex.death, pitch: 0.75}
   rank: elite
   level: [34, 40]
   hp: 1.0

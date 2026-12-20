@@ -470,9 +470,6 @@ public final class MobBrain {
             m.nextAmbientTick = now + 120 + ThreadLocalRandom.current().nextInt(200);
             if (m.def.ambient() != null) {
                 engine.sound(m, m.def.ambient(), false, m.entity.getLocation());
-            } else if (m.def.customSounds() && !m.def.silent()) {
-                var s = m.entity.getAmbientSound();
-                if (s != null) m.entity.getWorld().playSound(m.entity.getLocation(), s, 1f, 1f);
             }
         }
         if (m.def.aura() != null && ((now / PERIOD) % 2 == 0)) {

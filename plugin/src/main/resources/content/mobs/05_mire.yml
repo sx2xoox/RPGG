@@ -3,6 +3,10 @@
 ash_bogkeeper:
   name: 재 늪지기
   entity: drowned
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   level: [55, 63]
   hp: 1.15
   damage: 1.1
@@ -27,6 +31,10 @@ ash_bogkeeper:
 plague_toad:
   name: 역병 두꺼비
   entity: frog
+  sounds:
+    ambient: {sound: entity.frog.ambient, pitch: 0.8}
+    hurt: {sound: entity.frog.hurt, pitch: 0.8}
+    death: {sound: entity.frog.death, pitch: 0.8}
   level: [55, 64]
   hp: 1.0
   damage: 1.0
@@ -51,6 +59,10 @@ plague_toad:
 ember_ooze:
   name: 기름 점액
   entity: magma_cube
+  sounds:
+    ambient: {sound: entity.magma_cube.squish, pitch: 0.8}
+    hurt: {sound: entity.magma_cube.hurt, pitch: 0.8}
+    death: {sound: entity.magma_cube.death, pitch: 0.8}
   size: 3
   level: [56, 66]
   hp: 1.05
@@ -96,6 +108,10 @@ mire_witch:
 ash_bellringer:
   name: 재투성이 종지기
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   level: [60, 70]
   hp: 1.2
   damage: 1.1
@@ -118,6 +134,10 @@ ash_bellringer:
 ash_crow:
   name: 검댕 까마귀
   entity: parrot
+  sounds:
+    ambient: {sound: entity.bat.ambient, pitch: 0.7}
+    hurt: {sound: entity.bat.hurt, pitch: 0.7}
+    death: {sound: entity.bat.death, pitch: 0.7}
   level: [57, 67]
   hp: 0.65
   damage: 1.05
@@ -137,6 +157,10 @@ ash_crow:
 bog_leech:
   name: 말거머리
   entity: silverfish
+  sounds:
+    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
+    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
+    death: {sound: entity.silverfish.death, pitch: 0.9}
   level: [55, 62]
   hp: 0.8
   damage: 1.0
@@ -155,6 +179,10 @@ bog_leech:
 toad_mother:
   name: 역병 두꺼비 어미
   entity: frog
+  sounds:
+    ambient: {sound: entity.frog.ambient, pitch: 0.8}
+    hurt: {sound: entity.frog.hurt, pitch: 0.8}
+    death: {sound: entity.frog.death, pitch: 0.8}
   rank: elite
   level: [64, 70]
   hp: 1.25
@@ -183,6 +211,10 @@ toad_mother:
 mire_hunter:
   name: 늪지기 사냥꾼
   entity: drowned
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   rank: elite
   level: [62, 70]
   hp: 1.1

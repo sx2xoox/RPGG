@@ -3,6 +3,10 @@
 frost_wolf:
   name: 서리 늑대
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   level: [40, 48]
   hp: 0.9
   damage: 1.05
@@ -50,6 +54,10 @@ hushed_knight:
 snow_stalker:
   name: 뒷걸음 곰
   entity: polar_bear
+  sounds:
+    ambient: {sound: entity.polar_bear.warning, pitch: 0.85}
+    hurt: {sound: entity.polar_bear.hurt, pitch: 0.85}
+    death: {sound: entity.polar_bear.death, pitch: 0.85}
   level: [43, 52]
   hp: 1.4
   damage: 1.15
@@ -74,6 +82,10 @@ snow_stalker:
 frozen_chorister:
   name: 얼어붙은 오라클원
   entity: zombie_villager
+  sounds:
+    ambient: {sound: entity.evoker.ambient, pitch: 0.85}
+    hurt: {sound: entity.evoker.hurt, pitch: 0.85}
+    death: {sound: block.bell.resonate, pitch: 0.85}
   level: [44, 54]
   hp: 0.85
   damage: 1.1
@@ -96,6 +108,10 @@ frozen_chorister:
 frosthorn_goat:
   name: 고드름뿔 산양
   entity: goat
+  sounds:
+    ambient: {sound: entity.goat.ambient, pitch: 0.85}
+    hurt: {sound: entity.goat.hurt, pitch: 0.85}
+    death: {sound: entity.goat.death, pitch: 0.85}
   level: [40, 50]
   hp: 1.0
   damage: 1.05
@@ -119,6 +135,10 @@ frosthorn_goat:
 rime_wing:
   name: 눈보라 망령
   entity: phantom
+  sounds:
+    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
+    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
+    death: {sound: entity.phantom.death, pitch: 0.85}
   level: [46, 55]
   hp: 0.8
   damage: 1.1
@@ -138,6 +158,10 @@ rime_wing:
 frostbitten_pilgrim:
   name: 동상 입은 순례자
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   level: [40, 47]
   hp: 1.0
   damage: 1.0
@@ -189,6 +213,10 @@ hushed_captain:
 pack_alpha:
   name: 서리 늑대 우두머리
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   rank: elite
   level: [48, 55]
   hp: 1.2
@@ -242,6 +270,7 @@ silent_king_orvin:
   loot: zone_tundra_boss
   gold: [160, 260]
   sounds:
+    ambient: {sound: block.bell.resonate, pitch: 0.5, volume: 0.6}
     hurt: {sound: entity.skeleton.hurt, pitch: 0.6}
     death: {sound: block.bell.resonate, pitch: 0.6, volume: 2.0}
   spawn_particles: {particle: snowflake, count: 60, spread: 1.6, speed: 0.04}

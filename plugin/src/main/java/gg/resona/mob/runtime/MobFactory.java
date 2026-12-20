@@ -140,7 +140,9 @@ public final class MobFactory {
         e.setPersistent(false);
         e.setRemoveWhenFarAway(false);
         e.setCanPickupItems(false);
-        e.setSilent(def.silent() || def.customSounds());
+        // Base entity is only AI/hitbox: always silence it so vanilla ambient/hurt/death/step
+        // sounds never leak. Mob voice comes from the definition sounds (or silence by design).
+        e.setSilent(true);
         e.customName(null);
         e.setCustomNameVisible(false);
         attribute(e, Attribute.MAX_HEALTH, ActiveMob.VANILLA_MAX);

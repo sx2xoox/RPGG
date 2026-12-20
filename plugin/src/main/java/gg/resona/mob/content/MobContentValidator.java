@@ -95,6 +95,10 @@ public final class MobContentValidator {
                 issues.error(w + ".passengers", "passenger '" + p + "' must not have its own mount or passengers");
             }
         }
+        if (!m.silent() && (m.ambient() == null || m.hurt() == null || m.death() == null)) {
+            issues.error(w + ".sounds", "every mob needs ambient/hurt/death sounds (or silent: true); "
+                    + "the base entity is silenced and has no vanilla fallback");
+        }
         for (var snd : new Object[]{m.ambient(), m.hurt(), m.death()}) {
             if (snd instanceof gg.resona.mob.model.SoundSpec ss && !refs.sound(ss.key())) {
                 issues.error(w + ".sounds", "unknown sound '" + ss.key().asString() + "'");

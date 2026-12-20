@@ -7,6 +7,10 @@
 echo_rat_white:
   name: 흰털 메아리 들쥐
   entity: silverfish
+  sounds:
+    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
+    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
+    death: {sound: entity.silverfish.death, pitch: 0.9}
   rank: elite
   level: [1, 5]
   hp: 0.75
@@ -28,6 +32,10 @@ echo_rat_white:
 song_boar_gilded:
   name: 금빛 갈기 멧돼지
   entity: hoglin
+  sounds:
+    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
+    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
+    death: {sound: entity.hoglin.death, pitch: 0.85}
   rank: elite
   level: [6, 12]
   hp: 1.5
@@ -100,6 +108,10 @@ bandit_duelist:
 cog_hound_soot:
   name: 검댕 들개
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   rank: elite
   level: [16, 24]
   hp: 1.19
@@ -131,6 +143,10 @@ cog_hound_soot:
 rust_ooze_verdigris:
   name: 푸른녹 점액
   entity: slime
+  sounds:
+    ambient: {sound: entity.slime.squish, pitch: 0.8}
+    hurt: {sound: entity.slime.hurt, pitch: 0.8}
+    death: {sound: entity.slime.death, pitch: 0.8}
   rank: elite
   level: [12, 18]
   hp: 1.25
@@ -154,6 +170,10 @@ rust_ooze_verdigris:
 logger_veteran:
   name: 스무 해 벌목꾼
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   rank: elite
   level: [14, 22]
   hp: 1.65
@@ -182,6 +202,10 @@ logger_veteran:
 glass_jackal_spotted:
   name: 점박이 자칼
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   rank: elite
   level: [26, 34]
   hp: 0.94
@@ -203,6 +227,10 @@ glass_jackal_spotted:
 prism_scorpion_dusk:
   name: 노을 전갈
   entity: spider
+  sounds:
+    ambient: {sound: entity.spider.ambient, pitch: 0.8}
+    hurt: {sound: entity.spider.hurt, pitch: 0.8}
+    death: {sound: entity.spider.death, pitch: 0.8}
   rank: elite
   level: [25, 33]
   hp: 1.25
@@ -237,6 +265,10 @@ prism_scorpion_dusk:
 dune_ghoul_waterbearer:
   name: 물지게 망자
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   rank: elite
   level: [25, 32]
   hp: 1.65
@@ -265,6 +297,10 @@ dune_ghoul_waterbearer:
 frost_wolf_black:
   name: 검은 서리 늑대
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   rank: elite
   level: [40, 48]
   hp: 1.12
@@ -300,6 +336,10 @@ frost_wolf_black:
 frosthorn_goat_screamer:
   name: 비명 산양
   entity: goat
+  sounds:
+    ambient: {sound: entity.goat.ambient, pitch: 0.85}
+    hurt: {sound: entity.goat.hurt, pitch: 0.85}
+    death: {sound: entity.goat.death, pitch: 0.85}
   rank: elite
   level: [40, 50]
   hp: 1.25
@@ -335,6 +375,10 @@ frosthorn_goat_screamer:
 snow_stalker_elder:
   name: 늙은 뒷걸음 곰
   entity: polar_bear
+  sounds:
+    ambient: {sound: entity.polar_bear.warning, pitch: 0.85}
+    hurt: {sound: entity.polar_bear.hurt, pitch: 0.85}
+    death: {sound: entity.polar_bear.death, pitch: 0.85}
   rank: elite
   level: [43, 52]
   hp: 2.1
@@ -374,6 +418,10 @@ snow_stalker_elder:
 plague_toad_pale:
   name: 흰배 두꺼비
   entity: frog
+  sounds:
+    ambient: {sound: entity.frog.ambient, pitch: 0.8}
+    hurt: {sound: entity.frog.hurt, pitch: 0.8}
+    death: {sound: entity.frog.death, pitch: 0.8}
   rank: elite
   level: [55, 64]
   hp: 1.25
@@ -412,6 +460,10 @@ plague_toad_pale:
 ash_crow_scarlet:
   name: 홍관 까마귀
   entity: parrot
+  sounds:
+    ambient: {sound: entity.bat.ambient, pitch: 0.7}
+    hurt: {sound: entity.bat.hurt, pitch: 0.7}
+    death: {sound: entity.bat.death, pitch: 0.7}
   rank: elite
   level: [57, 67]
   hp: 0.81
@@ -434,6 +486,10 @@ ash_crow_scarlet:
 ember_ooze_swollen:
   name: 부푼 기름 점액
   entity: magma_cube
+  sounds:
+    ambient: {sound: entity.magma_cube.squish, pitch: 0.8}
+    hurt: {sound: entity.magma_cube.hurt, pitch: 0.8}
+    death: {sound: entity.magma_cube.death, pitch: 0.8}
   rank: elite
   level: [56, 66]
   hp: 1.58
@@ -461,6 +517,10 @@ ember_ooze_swollen:
 null_ooze_clear:
   name: 맑은 점액
   entity: slime
+  sounds:
+    ambient: {sound: entity.slime.squish, pitch: 0.8}
+    hurt: {sound: entity.slime.hurt, pitch: 0.8}
+    death: {sound: entity.slime.death, pitch: 0.8}
   rank: elite
   level: [72, 80]
   hp: 1.38
@@ -486,6 +546,10 @@ null_ooze_clear:
 hollow_boar_pale:
   name: 흰 벼랑 멧돼지
   entity: zoglin
+  sounds:
+    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
+    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
+    death: {sound: entity.hoglin.death, pitch: 0.85}
   rank: elite
   level: [74, 84]
   hp: 1.62
@@ -517,6 +581,10 @@ hollow_boar_pale:
 miner_foreman_lost:
   name: 길 잃은 십장
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   rank: elite
   level: [70, 79]
   hp: 1.72
@@ -544,6 +612,10 @@ miner_foreman_lost:
 bell_ember_cold:
   name: 식은 종 조각
   entity: blaze
+  sounds:
+    ambient: {sound: entity.blaze.ambient, pitch: 0.9}
+    hurt: {sound: entity.blaze.hurt, pitch: 0.9}
+    death: {sound: block.bell.resonate, pitch: 0.9}
   rank: elite
   level: [88, 98]
   hp: 1.06
@@ -570,6 +642,10 @@ bell_ember_cold:
 belfry_gargoyle_moss:
   name: 이끼 가고일
   entity: phantom
+  sounds:
+    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
+    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
+    death: {sound: entity.phantom.death, pitch: 0.85}
   rank: elite
   level: [85, 95]
   hp: 1.12

@@ -3,6 +3,10 @@
 rust_golem:
   name: 녹슨 골렘
   entity: iron_golem
+  sounds:
+    ambient: {sound: entity.iron_golem.hurt, pitch: 0.7}
+    hurt: {sound: entity.iron_golem.hurt, pitch: 0.7}
+    death: {sound: entity.iron_golem.death, pitch: 0.7}
   level: [13, 20]
   hp: 1.5
   damage: 1.1
@@ -24,6 +28,10 @@ rust_golem:
 cog_spider:
   name: 톱니 거미
   entity: spider
+  sounds:
+    ambient: {sound: entity.spider.ambient, pitch: 0.8}
+    hurt: {sound: entity.spider.hurt, pitch: 0.8}
+    death: {sound: entity.spider.death, pitch: 0.8}
   level: [12, 20]
   hp: 0.85
   damage: 1.0
@@ -43,6 +51,10 @@ cog_spider:
 rust_ooze:
   name: 녹물 점액
   entity: slime
+  sounds:
+    ambient: {sound: entity.slime.squish, pitch: 0.8}
+    hurt: {sound: entity.slime.hurt, pitch: 0.8}
+    death: {sound: entity.slime.death, pitch: 0.8}
   size: 3
   level: [12, 18]
   hp: 1.0
@@ -61,6 +73,10 @@ rust_ooze:
 rusted_logger:
   name: 녹슨 벌목꾼
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   level: [14, 22]
   hp: 1.1
   damage: 1.1
@@ -81,6 +97,10 @@ rusted_logger:
 clockwork_beetle:
   name: 태엽 딱정벌레
   entity: endermite
+  sounds:
+    ambient: {sound: entity.silverfish.ambient, pitch: 1.3}
+    hurt: {sound: entity.silverfish.hurt, pitch: 1.3}
+    death: {sound: entity.silverfish.death, pitch: 1.3}
   level: [15, 23]
   hp: 0.7
   damage: 0.9
@@ -100,6 +120,10 @@ clockwork_beetle:
 cog_hound:
   name: 벌목장 들개
   entity: wolf
+  sounds:
+    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
+    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
+    death: {sound: entity.wolf.death, pitch: 0.8}
   level: [16, 24]
   hp: 0.95
   damage: 1.1
@@ -119,6 +143,10 @@ cog_hound:
 rust_sentry:
   name: 망루지기
   entity: skeleton
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.9}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.9}
+    death: {sound: entity.vindicator.death, pitch: 0.9}
   level: [18, 25]
   hp: 0.8
   damage: 1.0
@@ -140,6 +168,10 @@ rust_sentry:
 scrap_colossus:
   name: 고철 거인
   entity: iron_golem
+  sounds:
+    ambient: {sound: entity.iron_golem.hurt, pitch: 0.7}
+    hurt: {sound: entity.iron_golem.hurt, pitch: 0.7}
+    death: {sound: entity.iron_golem.death, pitch: 0.7}
   rank: elite
   level: [20, 25]
   hp: 1.2
@@ -164,6 +196,10 @@ scrap_colossus:
 logger_foreman:
   name: 벌목 조장
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   rank: elite
   level: [18, 25]
   hp: 1.1

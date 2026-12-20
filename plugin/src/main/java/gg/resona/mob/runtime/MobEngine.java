@@ -299,18 +299,13 @@ public final class MobEngine implements CombatantResolver {
     // ------------------------------------------------------------------ sounds
 
     /**
-     * Plays a definition sound, or the vanilla one when the entity was silenced for custom sounds but this slot
-     * has none.
+     * Plays a definition sound. No vanilla fallback: the base entity is silenced and its voice must
+     * never leak (a missing slot is silence by design, e.g. the silent king has no ambient).
      */
     public void sound(ActiveMob m, SoundSpec spec, boolean death, Location at) {
-        if (spec != null) {
-            at.getWorld().playSound(net.kyori.adventure.sound.Sound.sound(spec.key(), net.kyori.adventure.sound.Sound.Source.HOSTILE,
-                    spec.volume(), spec.pitch()), at.getX(), at.getY(), at.getZ());
-            return;
-        }
-        if (!m.def.customSounds() || m.def.silent()) return;
-        Sound vanilla = death ? m.entity.getDeathSound() : m.entity.getHurtSound();
-        if (vanilla != null) at.getWorld().playSound(at, vanilla, 1f, 1f);
+        if (spec == null || m.def.silent()) return;
+        at.getWorld().playSound(net.kyori.adventure.sound.Sound.sound(spec.key(), net.kyori.adventure.sound.Sound.Source.HOSTILE,
+                spec.volume(), spec.pitch()), at.getX(), at.getY(), at.getZ());
     }
 
     public boolean isCustom(Entity e) {

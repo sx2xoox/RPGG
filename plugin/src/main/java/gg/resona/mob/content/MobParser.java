@@ -12,6 +12,8 @@ import gg.resona.mob.model.EquipSpec;
 import gg.resona.mob.model.LevelRange;
 import gg.resona.mob.model.LootSpec;
 import gg.resona.mob.model.MobDef;
+import gg.resona.mob.model.SoundSpec;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
@@ -154,6 +156,15 @@ public final class MobParser implements ContentParser<MobDef> {
         var ambient = snd == null ? null : Fields.sound(ctx, snd, "ambient");
         var hurt = snd == null ? null : Fields.sound(ctx, snd, "hurt");
         var death = snd == null ? null : Fields.sound(ctx, snd, "death");
+        // Stale extracted content (copyDefaults never overwrites) may predate the sounds section.
+        // Fill themed defaults in code so a jar swap alone fixes mob voice; the silenced base
+        // entity (piglin brute, zombie villager, zombie...) must never be heard.
+        if (!ctx.bool(s, "silent", false)) {
+            SoundSpec[] dflt = defaultSounds(type);
+            if (ambient == null) ambient = dflt[0];
+            if (hurt == null) hurt = dflt[1];
+            if (death == null) death = dflt[2];
+        }
         var spawnParticles = Fields.particle(ctx, s, "spawn_particles", 16);
         var aura = Fields.particle(ctx, s, "aura", 2);
         int affixCount = (int) Fields.num(ctx, s, "affix_count", -1, -1, 4);
@@ -173,6 +184,36 @@ public final class MobParser implements ContentParser<MobDef> {
                 aggro, leash, kbResist, attack, attackElement, attackRange, attackInterval, attackModel, resist, weakness,
                 equipment, abilities, boss, loot, xp, gold, codex, color, icon, lore, mount, passengers, ambient, hurt, death,
                 spawnParticles, aura, affixCount, affixes, nameplate, baby, size, silent, clearance, tags, body);
+    }
+
+
+    /** Themed voice by base body family, pitch-shifted so the vanilla base is not identifiable. */
+    private static SoundSpec[] defaultSounds(EntityType type) {
+        String[] keys = switch (type == null ? EntityType.ZOMBIE : type) {
+            case SPIDER, CAVE_SPIDER -> new String[]{"entity.spider.ambient", "entity.spider.hurt", "entity.spider.death"};
+            case SLIME -> new String[]{"entity.slime.squish", "entity.slime.hurt", "entity.slime.death"};
+            case MAGMA_CUBE -> new String[]{"entity.magma_cube.squish", "entity.magma_cube.hurt", "entity.magma_cube.death"};
+            case WOLF -> new String[]{"entity.wolf.ambient", "entity.wolf.hurt", "entity.wolf.death"};
+            case GOAT -> new String[]{"entity.goat.ambient", "entity.goat.hurt", "entity.goat.death"};
+            case FROG -> new String[]{"entity.frog.ambient", "entity.frog.hurt", "entity.frog.death"};
+            case POLAR_BEAR -> new String[]{"entity.polar_bear.warning", "entity.polar_bear.hurt", "entity.polar_bear.death"};
+            case HOGLIN, ZOGLIN -> new String[]{"entity.hoglin.ambient", "entity.hoglin.hurt", "entity.hoglin.death"};
+            case PHANTOM -> new String[]{"entity.phantom.ambient", "entity.phantom.hurt", "entity.phantom.death"};
+            case VEX -> new String[]{"entity.vex.ambient", "entity.vex.hurt", "entity.vex.death"};
+            case ALLAY -> new String[]{"entity.allay.ambient_without_item", "entity.allay.hurt", "entity.allay.death"};
+            case SILVERFISH, ENDERMITE -> new String[]{"entity.silverfish.ambient", "entity.silverfish.hurt", "entity.silverfish.death"};
+            case ENDERMAN -> new String[]{"entity.enderman.ambient", "entity.enderman.hurt", "entity.enderman.death"};
+            case BLAZE -> new String[]{"entity.blaze.ambient", "entity.blaze.hurt", "block.bell.resonate"};
+            case IRON_GOLEM -> new String[]{"entity.iron_golem.hurt", "entity.iron_golem.hurt", "entity.iron_golem.death"};
+            case PARROT -> new String[]{"entity.bat.ambient", "entity.bat.hurt", "entity.bat.death"};
+            case BREEZE -> new String[]{"entity.breeze.idle_air", "entity.breeze.hurt", "entity.breeze.death"};
+            case PILLAGER -> new String[]{"entity.pillager.ambient", "entity.pillager.hurt", "entity.pillager.death"};
+            case ZOMBIE_VILLAGER -> new String[]{"entity.evoker.ambient", "entity.evoker.hurt", "entity.evoker.death"};
+            default -> new String[]{"entity.vindicator.ambient", "entity.vindicator.hurt", "entity.vindicator.death"};
+        };
+        SoundSpec[] out = new SoundSpec[3];
+        for (int i = 0; i < 3; i++) out[i] = new SoundSpec(Key.key(keys[i]), 1f, 0.85f);
+        return out;
     }
 
     private static EntityType entityType(ContentContext ctx, ConfigurationSection s) {

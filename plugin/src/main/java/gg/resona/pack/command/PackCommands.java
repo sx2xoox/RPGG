@@ -133,6 +133,8 @@ public final class PackCommands {
                     Text.ph("bytes", PackSources.bytes(st.bytesSent())), Text.ph("limited", Formats.integer(st.rateLimited())),
                     Text.ph("busy", Formats.integer(st.busy())), Text.ph("missing", Formats.integer(st.notFound())));
         }
+        Messages.send(s, "pack.cmd.status.ports", Text.ph("game", Bukkit.getPort()),
+                Text.ph("pack", service.httpPort()), Text.ph("upnp", service.upnpResult()));
         Map<PackState, Integer> counts = service.counts();
         StringBuilder sb = new StringBuilder();
         for (PackState st : PackState.values()) {

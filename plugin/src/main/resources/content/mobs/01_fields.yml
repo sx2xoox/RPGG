@@ -6,6 +6,10 @@
 echo_rat:
   name: 메아리 들쥐
   entity: silverfish
+  sounds:
+    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
+    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
+    death: {sound: entity.silverfish.death, pitch: 0.9}
   level: [1, 5]
   hp: 0.45
   damage: 0.7
@@ -50,6 +54,10 @@ field_bandit:
 field_bandit_archer:
   name: 들판 도적 석궁수
   entity: pillager
+  sounds:
+    ambient: {sound: entity.pillager.ambient, pitch: 0.9}
+    hurt: {sound: entity.pillager.hurt, pitch: 0.9}
+    death: {sound: entity.pillager.death, pitch: 0.9}
   level: [4, 10]
   hp: 0.5
   damage: 0.85
@@ -72,6 +80,10 @@ field_bandit_archer:
 breeze_hawk:
   name: 바람결 매
   entity: phantom
+  sounds:
+    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
+    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
+    death: {sound: entity.phantom.death, pitch: 0.85}
   level: [5, 11]
   hp: 0.55
   damage: 0.9
@@ -90,6 +102,10 @@ breeze_hawk:
 song_boar:
   name: 노래하는 멧돼지
   entity: hoglin
+  sounds:
+    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
+    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
+    death: {sound: entity.hoglin.death, pitch: 0.85}
   level: [6, 12]
   hp: 0.9
   damage: 1.0
@@ -109,6 +125,10 @@ song_boar:
 reed_wisp:
   name: 갈대피리 도깨비불
   entity: allay
+  sounds:
+    ambient: {sound: entity.allay.ambient_without_item, pitch: 1.2}
+    hurt: {sound: entity.allay.hurt, pitch: 1.2}
+    death: {sound: entity.allay.death, pitch: 1.2}
   level: [7, 12]
   hp: 0.45
   damage: 0.9
@@ -130,6 +150,10 @@ reed_wisp:
 scarecrow_sentinel:
   name: 허수아비 파수꾼
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.7}
+    hurt: {sound: block.hay.break, pitch: 0.7}
+    death: {sound: block.hay.break, pitch: 0.7}
   level: [8, 12]
   hp: 0.85
   damage: 1.0
@@ -186,6 +210,10 @@ bandit_captain:
 old_ram:
   name: 금간뿔 숫양
   entity: goat
+  sounds:
+    ambient: {sound: entity.goat.ambient, pitch: 0.85}
+    hurt: {sound: entity.goat.hurt, pitch: 0.85}
+    death: {sound: entity.goat.death, pitch: 0.85}
   rank: elite
   level: [9, 12]
   hp: 0.9

@@ -11,6 +11,7 @@ import gg.resona.pack.delivery.DeliveryPolicy;
 import gg.resona.pack.delivery.UrlResolver;
 import gg.resona.pack.http.PackHttpServer;
 import gg.resona.pack.http.PackRouter;
+import gg.resona.pack.http.UpnpPortMapper;
 import gg.resona.pack.source.PackArtifact;
 import gg.resona.pack.source.PackSources;
 import gg.resona.profile.PlayerSession;
@@ -100,6 +101,7 @@ public final class PackService {
     /** Why players cannot get the pack right now; null when delivery works (or is switched off). */
     private volatile String problem;
     private volatile boolean warnedNoHost;
+    private volatile String upnpResult = "UPnP 미시도";
     private PackHttpServer.Settings httpSettings;
     private boolean replaying;
     private BukkitTask sweepTask;
@@ -255,6 +257,15 @@ public final class PackService {
         }
         router.publish(new PackRouter.Served(PackRouter.pathFor(cfg.hostPath, a.sha1()), a.sha1(), a.data()),
                 clock.millis(), cfg.graceSeconds * 1000L);
+        if (cfg.hostUpnp && cfg.hostPublicUrl.isEmpty()) {
+            upnpResult = "UPnP 시도 중";
+            UpnpPortMapper.mapAsync(port).thenAccept(result -> {
+                upnpResult = result;
+                log.info("Pack: " + result);
+            });
+        } else {
+            upnpResult = cfg.hostPublicUrl.isEmpty() ? "UPnP 꺼짐" : "public-url 사용 중";
+        }
     }
 
     private void stopHosting() {
@@ -380,6 +391,11 @@ public final class PackService {
         return http.port();
     }
 
+    /** Last UPnP port-mapping result, for {@code /rpgpack} status. */
+    public String upnpResult() {
+        return upnpResult;
+    }
+
     /** Players per state (online only). */
     public Map<PackState, Integer> counts() {
         Map<PackState, Integer> m = new java.util.EnumMap<>(PackState.class);
@@ -400,6 +416,7 @@ public final class PackService {
         mirror(p, t);
         boolean required = enforce(p.getName(), p.getUniqueId());
         p.sendResourcePacks(request(o, required, ResourcePackCallback.noOp()));
+        log.info("Pack: offered to " + p.getName() + " via " + o.uri());
         return true;
     }
 
@@ -480,13 +497,17 @@ public final class PackService {
         return new Offer(packId(a.sha1()), uri, a.sha1(), a.size());
     }
 
-    private ResourcePackRequest request(Offer o, boolean required, ResourcePackCallback callback) {
+    private ResourcePackRequest request(Offer o, boolean enforce, ResourcePackCallback callback) {
+        // A client-side "required" pack disconnects the player itself when the download fails, before any
+        // server policy runs. When download failure is soft the offer must be optional on the wire; the
+        // prompt still says the pack is needed, and declining is still enforced by DeliveryPolicy.
+        boolean required = enforce && !config.downloadFailureSoft;
         Component size = o.size() < 0 ? Component.empty() : Messages.get("pack.prompt.size", Text.ph("size", PackSources.bytes(o.size())));
         return ResourcePackRequest.resourcePackRequest()
                 .packs(ResourcePackInfo.resourcePackInfo(o.id(), o.uri(), o.sha1()))
                 .required(required)
                 .replace(true)
-                .prompt(Messages.get(required ? "pack.prompt.required" : "pack.prompt.optional", Text.ph("size", size)))
+                .prompt(Messages.get(enforce ? "pack.prompt.required" : "pack.prompt.optional", Text.ph("size", size)))
                 .callback(callback)
                 .build();
     }
@@ -580,7 +601,12 @@ public final class PackService {
             trackers.remove(uuid, t);
             return;
         }
-        DeliveryPolicy.Decision d = result == null ? DeliveryPolicy.timeout(required) : DeliveryPolicy.decide(result, required);
+        DeliveryPolicy.Decision d = result == null ? DeliveryPolicy.timeout(required, cfg.downloadFailureSoft)
+                : DeliveryPolicy.decide(result, required, cfg.downloadFailureSoft);
+        if (d.reaction() == DeliveryPolicy.Reaction.DISCONNECT || d.reaction() == DeliveryPolicy.Reaction.NOTIFY) {
+            log.warning("Pack: " + name + " outcome " + (result == null ? "TIMEOUT" : result) + " for " + o.uri()
+                    + " -> " + d.reaction() + " (" + d.reason() + ")");
+        }
         switch (d.reaction()) {
             case LOADED -> {
                 t.state = PackState.LOADED;
@@ -656,7 +682,7 @@ public final class PackService {
         Tracker t = trackers.get(p.getUniqueId());
         if (t == null || !id.equals(t.offerId) || !t.inGame) return;
         ResourcePackStatus s = DeliveryPolicy.fromBukkit(status);
-        apply(p, t, DeliveryPolicy.decide(s, enforce(p.getName(), p.getUniqueId())));
+        apply(p, t, DeliveryPolicy.decide(s, enforce(p.getName(), p.getUniqueId()), config.downloadFailureSoft));
     }
 
     private void apply(Player p, Tracker t, DeliveryPolicy.Decision d) {
@@ -717,7 +743,7 @@ public final class PackService {
         for (Tracker t : trackers.values()) {
             if (!t.inGame || !t.state.waiting() || now - t.sentAt < timeout) continue;
             Player p = Bukkit.getPlayer(t.player);
-            if (p != null) apply(p, t, DeliveryPolicy.timeout(enforce(p.getName(), p.getUniqueId())));
+            if (p != null) apply(p, t, DeliveryPolicy.timeout(enforce(p.getName(), p.getUniqueId()), cfg.downloadFailureSoft));
         }
         var it = pushQueue.iterator();
         for (int i = 0; i < cfg.reloadPushPerSecond && it.hasNext(); i++) {

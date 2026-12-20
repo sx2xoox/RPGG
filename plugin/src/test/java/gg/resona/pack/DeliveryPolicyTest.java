@@ -24,8 +24,11 @@ class DeliveryPolicyTest {
         expect(ResourcePackStatus.DOWNLOADED, true, PackState.DOWNLOADED, Reaction.PROGRESS, null);
         expect(ResourcePackStatus.SUCCESSFULLY_LOADED, true, PackState.LOADED, Reaction.LOADED, null);
         expect(ResourcePackStatus.DECLINED, true, PackState.DECLINED, Reaction.DISCONNECT, "declined");
-        expect(ResourcePackStatus.FAILED_DOWNLOAD, true, PackState.FAILED, Reaction.DISCONNECT, "failed_download");
-        expect(ResourcePackStatus.INVALID_URL, true, PackState.FAILED, Reaction.DISCONNECT, "invalid_url");
+        // download failure is soft by default even under strict enforcement (manual install must work)
+        expect(ResourcePackStatus.FAILED_DOWNLOAD, true, PackState.FAILED, Reaction.NOTIFY, "failed_download");
+        expect(ResourcePackStatus.INVALID_URL, true, PackState.FAILED, Reaction.NOTIFY, "invalid_url");
+        assertEquals(Reaction.DISCONNECT,
+                DeliveryPolicy.decide(ResourcePackStatus.FAILED_DOWNLOAD, true, false).reaction());
         // a pack the client cannot apply is the server's fault: never disconnect for it
         expect(ResourcePackStatus.FAILED_RELOAD, true, PackState.FAILED, Reaction.NOTIFY, "failed_reload");
         expect(ResourcePackStatus.DISCARDED, true, null, Reaction.IGNORE, null);
@@ -43,7 +46,8 @@ class DeliveryPolicyTest {
 
     @Test
     void timeout() {
-        assertEquals(Reaction.DISCONNECT, DeliveryPolicy.timeout(true).reaction());
+        assertEquals(Reaction.NOTIFY, DeliveryPolicy.timeout(true).reaction());
+        assertEquals(Reaction.DISCONNECT, DeliveryPolicy.timeout(true, false).reaction());
         assertEquals(Reaction.NOTIFY, DeliveryPolicy.timeout(false).reaction());
         assertEquals("timeout", DeliveryPolicy.timeout(false).reason());
         assertEquals(PackState.FAILED, DeliveryPolicy.timeout(true).state());

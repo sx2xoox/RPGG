@@ -5,6 +5,10 @@
 rare_reed_king:
   name: 갈대숲 영감
   entity: hoglin
+  sounds:
+    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
+    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
+    death: {sound: entity.hoglin.death, pitch: 0.85}
   rank: champion
   level: [8, 12]
   hp: 1.7
@@ -37,6 +41,10 @@ rare_reed_king:
 rare_saw_mother:
   name: 톱날 어미
   entity: spider
+  sounds:
+    ambient: {sound: entity.spider.ambient, pitch: 0.8}
+    hurt: {sound: entity.spider.hurt, pitch: 0.8}
+    death: {sound: entity.spider.death, pitch: 0.8}
   rank: champion
   level: [21, 25]
   hp: 1.7
@@ -69,6 +77,10 @@ rare_saw_mother:
 rare_salt_widow:
   name: 소금 과부
   entity: husk
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   rank: champion
   level: [36, 40]
   hp: 1.7
@@ -115,6 +127,10 @@ rare_salt_widow:
 rare_old_horn:
   name: 외뿔 노인
   entity: goat
+  sounds:
+    ambient: {sound: entity.goat.ambient, pitch: 0.85}
+    hurt: {sound: entity.goat.hurt, pitch: 0.85}
+    death: {sound: entity.goat.death, pitch: 0.85}
   rank: champion
   level: [51, 55]
   hp: 1.7
@@ -154,6 +170,10 @@ rare_old_horn:
 rare_toad_king:
   name: 늪 두꺼비 영감
   entity: frog
+  sounds:
+    ambient: {sound: entity.frog.ambient, pitch: 0.8}
+    hurt: {sound: entity.frog.hurt, pitch: 0.8}
+    death: {sound: entity.frog.death, pitch: 0.8}
   rank: champion
   level: [66, 70]
   hp: 1.7
@@ -201,6 +221,10 @@ rare_toad_king:
 rare_lamp_eater:
   name: 등불 먹는 것
   entity: enderman
+  sounds:
+    ambient: {sound: entity.enderman.ambient, pitch: 0.7}
+    hurt: {sound: entity.enderman.hurt, pitch: 0.7}
+    death: {sound: entity.enderman.death, pitch: 0.7}
   rank: champion
   level: [81, 85]
   hp: 1.7

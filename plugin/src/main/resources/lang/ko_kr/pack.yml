@@ -10,9 +10,9 @@ pack:
     timeout: "<c:primary>RESONA</c:primary><newline><newline><c:warning>리소스팩 응답 시간이 지났습니다.</c:warning><newline><newline><c:muted>다시 접속해 리소스팩을 적용해 주세요.</c:muted>"
   notice:
     declined: "<prefix><c:warning>리소스팩 없이 접속했습니다.</c:warning> <c:muted>일부 화면이 글자로 표시됩니다. 적용하려면 <c:text>/리소스팩</c:text></c:muted>"
-    failed_download: "<prefix><c:warning>리소스팩을 내려받지 못했습니다.</c:warning> <c:muted>일부 화면이 글자로 표시됩니다. 다시 받으려면 <c:text>/리소스팩</c:text></c:muted>"
+    failed_download: "<prefix><c:warning>리소스팩을 내려받지 못해 팩 없이 입장했습니다.</c:warning> <c:muted>서버 주인에게 받은 resona-pack.zip을 resourcepacks 폴더에 넣고 설정에서 활성화하면 화면이 정상으로 보입니다. 다시 받으려면 <c:text>/리소스팩</c:text></c:muted>"
     invalid_url: "<prefix><c:warning>리소스팩 주소에 연결하지 못했습니다.</c:warning> <c:muted>관리자에게 알려 주세요.</c:muted>"
-    timeout: "<prefix><c:warning>리소스팩 응답이 없어 팩 없이 접속했습니다.</c:warning> <c:muted>다시 받으려면 <c:text>/리소스팩</c:text></c:muted>"
+    timeout: "<prefix><c:warning>리소스팩 응답이 없어 팩 없이 입장했습니다.</c:warning> <c:muted>서버 주인에게 받은 resona-pack.zip을 resourcepacks 폴더에 넣고 활성화하면 됩니다. 다시 받으려면 <c:text>/리소스팩</c:text></c:muted>"
     failed_reload: "<prefix><c:error>리소스팩을 적용하지 못했습니다.</c:error> <c:muted>게임을 다시 시작한 뒤 접속하고, 계속되면 관리자에게 알려 주세요.</c:muted>"
     updated: "<prefix><c:info>리소스팩이 새 버전으로 바뀌어 다시 적용합니다.</c:info>"
   state:
@@ -59,6 +59,7 @@ pack:
       problem: "<c:error>문제</c:error> <c:muted><reason></c:muted>"
       http: "<c:muted>HTTP</c:muted> <c:text><bind>:<port></c:text> <c:muted>· 전송</c:muted> <c:text><served>회 (<bytes>)</c:text> <c:muted>· 제한</c:muted> <c:text><limited></c:text> <c:muted>· 혼잡</c:muted> <c:text><busy></c:text> <c:muted>· 잘못된 경로</c:muted> <c:text><missing></c:text>"
       players: "<c:muted>접속자</c:muted> <c:text><list></c:text>"
+      ports: "<c:muted>포트</c:muted> 게임 <c:text><game></c:text> · 팩 <c:text><pack></c:text> <c:dim>(외부 접속자는 둘 다 열려 있어야 함)</c:dim> · <c:text><upnp></c:text>"
     reload_failed: "<prefix><c:error>리소스팩을 다시 불러오지 못했습니다.</c:error> <c:muted>기존 팩을 계속 사용합니다. <reason></c:muted>"
     reload_same: "<prefix><c:info>설정을 다시 불러왔습니다.</c:info> <c:muted>팩 변경 없음 (<sha1>)</c:muted>"
     reload_same_pushed: "<prefix><c:info>설정을 다시 불러왔습니다.</c:info> <c:muted>팩 변경 없음 (<sha1>) · 아직 팩을 받지 못한 접속자 <count>명에게 전송</c:muted>"

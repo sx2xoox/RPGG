@@ -32,6 +32,9 @@ host:
     per-seconds: 60
   # 팩 교체 후 이전 버전을 계속 내려주는 시간(초). 교체 직전에 다운로드를 시작한 클라이언트용.
   previous-grace-seconds: 600
+  # 공유기 UPnP로 팩 포트를 자동 개방 시도 (가정용 서버에서 포트포워딩 없이 외부 접속자 다운로드 가능).
+  # 실패하면 로그와 /rpgpack 상태에 이유가 남고, 수동 포트포워딩이 필요하다.
+  upnp: true
 
 delivery:
   enabled: true
@@ -41,6 +44,10 @@ delivery:
   # strict: 거절·다운로드 실패·주소 오류 시 안내 문구와 함께 연결 종료 (팩 필수)
   # soft:   그대로 입장. 텍스트 HUD로 표시하고 /리소스팩 으로 다시 받을 수 있게 안내
   enforce: strict
+  # 다운로드 실패·주소 오류·시간 초과 시 처리. soft(기본): 킥하지 않고 입장시킨다. 팩 포트가 막힌 외부 접속자도
+  # 수동 설치한 팩으로 플레이할 수 있다. 거절(DECLINED)은 enforce 설정을 그대로 따른다.
+  # strict: 다운로드 실패 시에도 연결 종료 (팩 포트 개방이 보장된 서버 전용)
+  download-failure: soft
   # 응답 대기 시간(초). 넘으면 strict는 연결 종료, soft는 팩 없이 입장
   timeout-seconds: 120
   # join 단계 전송(또는 설정 단계에서 보내지 못한 경우) 지연(틱)

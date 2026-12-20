@@ -55,6 +55,10 @@ hush_cantor:
 bell_ember:
   name: 식지 않은 종 조각
   entity: blaze
+  sounds:
+    ambient: {sound: entity.blaze.ambient, pitch: 0.9}
+    hurt: {sound: entity.blaze.hurt, pitch: 0.9}
+    death: {sound: block.bell.resonate, pitch: 0.9}
   level: [88, 98]
   hp: 0.85
   damage: 1.2
@@ -99,6 +103,10 @@ hush_executioner:
 belfry_gargoyle:
   name: 종탑 가고일
   entity: phantom
+  sounds:
+    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
+    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
+    death: {sound: entity.phantom.death, pitch: 0.85}
   level: [85, 95]
   hp: 0.9
   damage: 1.15
@@ -145,6 +153,10 @@ hush_crossbowman:
 hush_echo:
   name: 떠도는 유언
   entity: vex
+  sounds:
+    ambient: {sound: entity.vex.ambient, pitch: 0.75}
+    hurt: {sound: entity.vex.hurt, pitch: 0.75}
+    death: {sound: entity.vex.death, pitch: 0.75}
   level: [90, 100]
   hp: 0.7
   damage: 1.15

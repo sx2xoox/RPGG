@@ -3,6 +3,10 @@
 hollow_tendril:
   name: 공허 촉수
   entity: enderman
+  sounds:
+    ambient: {sound: entity.enderman.ambient, pitch: 0.7}
+    hurt: {sound: entity.enderman.hurt, pitch: 0.7}
+    death: {sound: entity.enderman.death, pitch: 0.7}
   level: [70, 78]
   hp: 1.1
   damage: 1.15
@@ -52,6 +56,10 @@ abyss_priest:
 hollow_crawler:
   name: 벽거미
   entity: spider
+  sounds:
+    ambient: {sound: entity.spider.ambient, pitch: 0.8}
+    hurt: {sound: entity.spider.hurt, pitch: 0.8}
+    death: {sound: entity.spider.death, pitch: 0.8}
   level: [70, 80]
   hp: 1.0
   damage: 1.1
@@ -73,6 +81,10 @@ hollow_crawler:
 null_ooze:
   name: 돌 삼키는 점액
   entity: slime
+  sounds:
+    ambient: {sound: entity.slime.squish, pitch: 0.8}
+    hurt: {sound: entity.slime.hurt, pitch: 0.8}
+    death: {sound: entity.slime.death, pitch: 0.8}
   size: 3
   level: [72, 80]
   hp: 1.1
@@ -93,6 +105,10 @@ null_ooze:
 entranced_miner:
   name: 홀린 광부
   entity: zombie
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
+    death: {sound: entity.vindicator.death, pitch: 0.75}
   level: [70, 79]
   hp: 1.15
   damage: 1.1
@@ -114,6 +130,10 @@ entranced_miner:
 hollow_boar:
   name: 벼랑 멧돼지
   entity: zoglin
+  sounds:
+    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
+    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
+    death: {sound: entity.hoglin.death, pitch: 0.85}
   level: [74, 84]
   hp: 1.3
   damage: 1.15
@@ -132,6 +152,10 @@ hollow_boar:
 abyss_archer:
   name: 갱도 궁수
   entity: skeleton
+  sounds:
+    ambient: {sound: entity.vindicator.ambient, pitch: 0.9}
+    hurt: {sound: entity.vindicator.hurt, pitch: 0.9}
+    death: {sound: entity.vindicator.death, pitch: 0.9}
   level: [76, 85]
   hp: 0.85
   damage: 1.15
@@ -186,6 +210,10 @@ abyss_hierarch:
 tendril_mass:
   name: 공허 촉수 군체
   entity: enderman
+  sounds:
+    ambient: {sound: entity.enderman.ambient, pitch: 0.7}
+    hurt: {sound: entity.enderman.hurt, pitch: 0.7}
+    death: {sound: entity.enderman.death, pitch: 0.7}
   rank: elite
   level: [80, 85]
   hp: 1.25
