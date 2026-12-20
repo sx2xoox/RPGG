@@ -37,6 +37,10 @@ import java.util.function.Supplier;
  */
 public final class BodyRigs {
 
+    /** Horizontal move in one rig update that can only be a teleport. */
+    private static final double JUMP_BLOCKS = 4.0;
+
+
     public static final NamespacedKey PART = Keys.of("mob_body_part");
     /** Part transformation updates sent per tick at most (each is one metadata packet per viewer). */
     static final int UPDATE_BUDGET = 480;
@@ -286,10 +290,24 @@ public final class BodyRigs {
         LivingEntity e = r.m.entity;
         Location now = e.getLocation();
         float yaw = e.getBodyYaw();
-        double moved = r.last == null || r.last.getWorld() != now.getWorld() ? 0
-                : Math.hypot(now.getX() - r.last.getX(), now.getZ() - r.last.getZ());
+        boolean sameWorld = r.last != null && r.last.getWorld() == now.getWorld();
+        double dx = sameWorld ? now.getX() - r.last.getX() : 0, dz = sameWorld ? now.getZ() - r.last.getZ() : 0;
+        double moved = Math.hypot(dx, dz);
+        boolean jumped = r.last != null && (!sameWorld || moved > JUMP_BLOCKS);
         r.last = now;
-        boolean changed = Math.abs(BodyMath.wrap(yaw - r.yaw)) > 1.5f;
+        boolean attackingNow = tick < r.attackUntil || r.m.cast != null || r.m.vanillaAttack && e.isHandRaised();
+        if (jumped) {
+            // a teleport (ours, a blink ability, or a vanilla base's own) hands the riding parts the destination's
+            // yaw as their own rotation; on top of the transform's heading that turns the body twice and skews it
+            for (Slot sl : r.parts) if (sl.d.isValid()) sl.d.setRotation(0, 0);
+            moved = 0;
+        } else if (moved > 0.05 && !attackingNow) {
+            // kiting and other backward moves keep the base looking at its target: the rig turns to where it walks
+            // instead of moonwalking with a walk cycle
+            float moveYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+            if (Math.abs(BodyMath.wrap(moveYaw - yaw)) > 100f) yaw = moveYaw;
+        }
+        boolean changed = jumped || Math.abs(BodyMath.wrap(yaw - r.yaw)) > 1.5f;
         if (r.spec.pitch()) {
             float pitch = now.getPitch();
             if (Math.abs(pitch - r.pitch) > 2f) {
@@ -334,7 +352,7 @@ public final class BodyRigs {
         // interpolates the turn, instead of a packet every other tick while the mob stands still.
         boolean spinDue = r.spinPeriod > 0 && tick >= r.spinNext;
         // vanilla ranged attackers: the whole bow draw / crossbow load shows the aiming frame, not only the release
-        boolean attacking = tick < r.attackUntil || r.m.cast != null || r.m.vanillaAttack && e.isHandRaised();
+        boolean attacking = attackingNow;
         boolean tint = tick < r.hurtUntil;
         int sent = 0;
         for (Slot sl : r.parts) {
@@ -349,7 +367,7 @@ public final class BodyRigs {
         }
         if (!changed && !spinDue) return sent;
         r.yaw = yaw;
-        return sent + send(r, step ? 4 : changed ? 2 : r.spinPeriod, step);
+        return sent + send(r, jumped ? 0 : step ? 4 : changed ? 2 : r.spinPeriod, step);
     }
 
     private int send(Rig r, int interpolation, boolean stepped) {
