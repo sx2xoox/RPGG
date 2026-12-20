@@ -105,7 +105,7 @@ rustwood:
   # outer: infinite 가능. min_y/max_y 는 블록 높이(포함), 생략 시 무제한(cuboid 는 필수)
   color: primary               # 이름 팔레트 색(기본: 종류별)
   aliases: [rustwood_old]      # 다른 모듈이 쓰는 id. 첫 항목은 mob 지역 id
-  discovery_xp: 9600           # 지역 최소 레벨 캐릭터 기준 발견 경험치(그 레벨 요구량의 약 30%)
+  discovery_xp: 4800           # 지역 최소 레벨 캐릭터 기준 발견 경험치(그 레벨 요구량의 약 30%)
   rules:                       # 종류 기본값 덮어쓰기
     pvp: false
     mob_spawning: true         # false 면 자연 생성(NATURAL·패트롤 등) 차단. 플러그인 생성은 허용

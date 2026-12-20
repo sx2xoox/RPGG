@@ -74,6 +74,8 @@ class PacingTest {
         double questHours = questMinutes.values().stream().mapToDouble(Double::doubleValue).sum() / 60;
         System.out.printf("normal (quests alone %.1f h)%n%s", questHours, report);
         assertTrue(h[100] >= 30 && h[100] <= 42, "1-100 " + h[100] + " h\n" + report);
+        // Quest minutes are counted now (talks, walks, kills), so the opening is the tutorial plus
+        // nine Lumen/fields quests: about 3 h, not the 0.5-1.5 h a hunting-only model gave.
         assertTrue(h[10] >= 2.0 && h[10] <= 4.0, "1-10 stays a short opening: " + h[10] + " h\n" + report);
         for (int i = 0; i < BANDS.length; i++) {
             double band = h[BANDS[i][1]] - h[BANDS[i][0]];
