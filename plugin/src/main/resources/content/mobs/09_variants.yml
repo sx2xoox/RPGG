@@ -8,9 +8,9 @@ echo_rat_white:
   name: 흰털 메아리 들쥐
   entity: silverfish
   sounds:
-    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
-    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
-    death: {sound: entity.silverfish.death, pitch: 0.9}
+    ambient: {sound: resona:mob.vermin.ambient, pitch: 1.12}
+    hurt: {sound: resona:mob.vermin.hurt, pitch: 1.12}
+    death: {sound: resona:mob.vermin.death, pitch: 1.12}
   rank: elite
   level: [1, 5]
   hp: 0.75
@@ -33,9 +33,9 @@ song_boar_gilded:
   name: 금빛 갈기 멧돼지
   entity: hoglin
   sounds:
-    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
-    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
-    death: {sound: entity.hoglin.death, pitch: 0.85}
+    ambient: {sound: resona:mob.boar.ambient, pitch: 0.92}
+    hurt: {sound: resona:mob.boar.hurt, pitch: 0.92}
+    death: {sound: resona:mob.boar.death, pitch: 0.92}
   rank: elite
   level: [6, 12]
   hp: 1.5
@@ -68,24 +68,22 @@ bandit_duelist:
   name: 외팔 결투꾼
   entity: piglin_brute
   sounds:
-    ambient: {sound: entity.vindicator.ambient}
-    hurt: {sound: entity.vindicator.hurt}
-    death: {sound: entity.vindicator.death}
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 0.95}
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 0.95}
+    death: {sound: resona:mob.brigand.death, pitch: 0.95}
   rank: elite
   level: [3, 9]
   hp: 1.35
   damage: 1.12
   scale: 1.1
   speed: 1.05
-  equipment:
-    main_hand: {material: iron_sword, model: mob/bandit_dagger}
-    head: {material: leather_helmet, dye: "#35482a", model: mob_body/bandit_duelist_head}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/bandit_duelist_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_duelist_rig_a, mob_body/bandit_duelist_rig_b], attack: mob_body/bandit_duelist_rig_atk}
       - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
+      - {model: mob_body/bandit_duelist_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   codex: humanoid
   loot: variant_bandit_duelist
   gold: [4, 16]
@@ -109,9 +107,9 @@ cog_hound_soot:
   name: 검댕 들개
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.hound.ambient, pitch: 0.92}
+    hurt: {sound: resona:mob.hound.hurt, pitch: 0.92}
+    death: {sound: resona:mob.hound.death, pitch: 0.92}
   rank: elite
   level: [16, 24]
   hp: 1.19
@@ -144,9 +142,9 @@ rust_ooze_verdigris:
   name: 푸른녹 점액
   entity: slime
   sounds:
-    ambient: {sound: entity.slime.squish, pitch: 0.8}
-    hurt: {sound: entity.slime.hurt, pitch: 0.8}
-    death: {sound: entity.slime.death, pitch: 0.8}
+    ambient: {sound: resona:mob.ooze.ambient, pitch: 0.92}
+    hurt: {sound: resona:mob.ooze.hurt, pitch: 0.92}
+    death: {sound: resona:mob.ooze.death, pitch: 0.92}
   rank: elite
   level: [12, 18]
   hp: 1.25
@@ -171,24 +169,22 @@ logger_veteran:
   name: 스무 해 벌목꾼
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 0.94}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.94}
+    death: {sound: resona:mob.ghoul.death, pitch: 0.94}
   rank: elite
   level: [14, 22]
   hp: 1.65
   damage: 1.32
   scale: 1.1
   speed: 1.0
-  equipment:
-    main_hand: {material: iron_axe, model: mob/rust_felling_axe}
-    head: {material: leather_helmet, dye: '#5d3a1f', model: mob_body/logger_veteran_head}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/logger_veteran_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/logger_veteran_rig_a, mob_body/logger_veteran_rig_b], attack: mob_body/logger_veteran_rig_atk}
       - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
+      - {model: mob_body/logger_veteran_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   codex: undead
   loot: variant_logger_veteran
   gold: [10, 22]
@@ -203,9 +199,9 @@ glass_jackal_spotted:
   name: 점박이 자칼
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.jackal.ambient, pitch: 1.06}
+    hurt: {sound: resona:mob.jackal.hurt, pitch: 1.06}
+    death: {sound: resona:mob.jackal.death, pitch: 1.06}
   rank: elite
   level: [26, 34]
   hp: 0.94
@@ -228,9 +224,9 @@ prism_scorpion_dusk:
   name: 노을 전갈
   entity: spider
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.8}
-    hurt: {sound: entity.spider.hurt, pitch: 0.8}
-    death: {sound: entity.spider.death, pitch: 0.8}
+    ambient: {sound: resona:mob.prism.ambient, pitch: 0.95}
+    hurt: {sound: resona:mob.prism.hurt, pitch: 0.95}
+    death: {sound: resona:mob.prism.death, pitch: 0.95}
   rank: elite
   level: [25, 33]
   hp: 1.25
@@ -266,9 +262,9 @@ dune_ghoul_waterbearer:
   name: 물지게 망자
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 0.97}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.97}
+    death: {sound: resona:mob.ghoul.death, pitch: 0.97}
   rank: elite
   level: [25, 32]
   hp: 1.65
@@ -276,14 +272,13 @@ dune_ghoul_waterbearer:
   scale: 1.1
   speed: 1.0
   resist: {fire: 0.8}
-  equipment:
-    head: {material: leather_helmet, dye: '#e5d3a1', model: mob_body/sand_wrap_hood}
   body:
     hide_base: true
     shadow: 0.45
     parts:
     - {model: mob_body/dune_ghoul_waterbearer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_waterbearer_rig_a, mob_body/dune_ghoul_waterbearer_rig_b], attack: mob_body/dune_ghoul_waterbearer_rig_atk}
     - {model: mob_body/waterbearer_yoke, at: [0.0, 1.03, 0.06], scale: 1.0}
+    - {model: mob_body/sand_wrap_hood, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
   codex: undead
   loot: variant_dune_ghoul_waterbearer
   gold: [16, 30]
@@ -298,9 +293,9 @@ frost_wolf_black:
   name: 검은 서리 늑대
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.frostwolf.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.frostwolf.hurt, pitch: 0.9}
+    death: {sound: resona:mob.frostwolf.death, pitch: 0.9}
   rank: elite
   level: [40, 48]
   hp: 1.12
@@ -337,9 +332,9 @@ frosthorn_goat_screamer:
   name: 비명 산양
   entity: goat
   sounds:
-    ambient: {sound: entity.goat.ambient, pitch: 0.85}
-    hurt: {sound: entity.goat.hurt, pitch: 0.85}
-    death: {sound: entity.goat.death, pitch: 0.85}
+    ambient: {sound: resona:mob.ram.ambient, pitch: 1.18}
+    hurt: {sound: resona:mob.ram.hurt, pitch: 1.18}
+    death: {sound: resona:mob.ram.death, pitch: 1.18}
   rank: elite
   level: [40, 50]
   hp: 1.25
@@ -376,9 +371,9 @@ snow_stalker_elder:
   name: 늙은 뒷걸음 곰
   entity: polar_bear
   sounds:
-    ambient: {sound: entity.polar_bear.warning, pitch: 0.85}
-    hurt: {sound: entity.polar_bear.hurt, pitch: 0.85}
-    death: {sound: entity.polar_bear.death, pitch: 0.85}
+    ambient: {sound: resona:mob.bear.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.bear.hurt, pitch: 0.9}
+    death: {sound: resona:mob.bear.death, pitch: 0.9}
   rank: elite
   level: [43, 52]
   hp: 2.1
@@ -419,9 +414,9 @@ plague_toad_pale:
   name: 흰배 두꺼비
   entity: frog
   sounds:
-    ambient: {sound: entity.frog.ambient, pitch: 0.8}
-    hurt: {sound: entity.frog.hurt, pitch: 0.8}
-    death: {sound: entity.frog.death, pitch: 0.8}
+    ambient: {sound: resona:mob.toad.ambient, pitch: 1.08}
+    hurt: {sound: resona:mob.toad.hurt, pitch: 1.08}
+    death: {sound: resona:mob.toad.death, pitch: 1.08}
   rank: elite
   level: [55, 64]
   hp: 1.25
@@ -461,9 +456,9 @@ ash_crow_scarlet:
   name: 홍관 까마귀
   entity: parrot
   sounds:
-    ambient: {sound: entity.bat.ambient, pitch: 0.7}
-    hurt: {sound: entity.bat.hurt, pitch: 0.7}
-    death: {sound: entity.bat.death, pitch: 0.7}
+    ambient: {sound: resona:mob.crow.ambient, pitch: 1.08}
+    hurt: {sound: resona:mob.crow.hurt, pitch: 1.08}
+    death: {sound: resona:mob.crow.death, pitch: 1.08}
   rank: elite
   level: [57, 67]
   hp: 0.81
@@ -487,9 +482,9 @@ ember_ooze_swollen:
   name: 부푼 기름 점액
   entity: magma_cube
   sounds:
-    ambient: {sound: entity.magma_cube.squish, pitch: 0.8}
-    hurt: {sound: entity.magma_cube.hurt, pitch: 0.8}
-    death: {sound: entity.magma_cube.death, pitch: 0.8}
+    ambient: {sound: resona:mob.tar.ambient, pitch: 0.88}
+    hurt: {sound: resona:mob.tar.hurt, pitch: 0.88}
+    death: {sound: resona:mob.tar.death, pitch: 0.88}
   rank: elite
   level: [56, 66]
   hp: 1.58
@@ -518,9 +513,9 @@ null_ooze_clear:
   name: 맑은 점액
   entity: slime
   sounds:
-    ambient: {sound: entity.slime.squish, pitch: 0.8}
-    hurt: {sound: entity.slime.hurt, pitch: 0.8}
-    death: {sound: entity.slime.death, pitch: 0.8}
+    ambient: {sound: resona:mob.ooze.ambient, pitch: 1.1}
+    hurt: {sound: resona:mob.ooze.hurt, pitch: 1.1}
+    death: {sound: resona:mob.ooze.death, pitch: 1.1}
   rank: elite
   level: [72, 80]
   hp: 1.38
@@ -547,9 +542,9 @@ hollow_boar_pale:
   name: 흰 벼랑 멧돼지
   entity: zoglin
   sounds:
-    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
-    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
-    death: {sound: entity.hoglin.death, pitch: 0.85}
+    ambient: {sound: resona:mob.boar.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.boar.hurt, pitch: 0.9}
+    death: {sound: resona:mob.boar.death, pitch: 0.9}
   rank: elite
   level: [74, 84]
   hp: 1.62
@@ -582,9 +577,9 @@ miner_foreman_lost:
   name: 길 잃은 십장
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 0.88}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.88}
+    death: {sound: resona:mob.ghoul.death, pitch: 0.88}
   rank: elite
   level: [70, 79]
   hp: 1.72
@@ -592,9 +587,6 @@ miner_foreman_lost:
   scale: 1.1
   speed: 1.0
   weakness: holy
-  equipment:
-    main_hand: {material: iron_pickaxe, model: mob/miner_pick_cracked}
-    head: {material: leather_helmet, dye: '#3a3346', model: mob_body/miner_foreman_helm}
   codex: undead
   loot: variant_miner_foreman_lost
   gold: [39, 52]
@@ -609,13 +601,14 @@ miner_foreman_lost:
     shadow: 0.45
     parts:
       - {model: mob_body/miner_foreman_lost_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/miner_foreman_lost_rig_a, mob_body/miner_foreman_lost_rig_b], attack: mob_body/miner_foreman_lost_rig_atk}
+      - {model: mob_body/miner_foreman_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
 bell_ember_cold:
   name: 식은 종 조각
   entity: blaze
   sounds:
-    ambient: {sound: entity.blaze.ambient, pitch: 0.9}
-    hurt: {sound: entity.blaze.hurt, pitch: 0.9}
-    death: {sound: block.bell.resonate, pitch: 0.9}
+    ambient: {sound: resona:mob.bellshard.ambient, pitch: 0.88}
+    hurt: {sound: resona:mob.bellshard.hurt, pitch: 0.88}
+    death: {sound: resona:mob.bellshard.death, pitch: 0.88}
   rank: elite
   level: [88, 98]
   hp: 1.06
@@ -643,9 +636,9 @@ belfry_gargoyle_moss:
   name: 이끼 가고일
   entity: phantom
   sounds:
-    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
-    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
-    death: {sound: entity.phantom.death, pitch: 0.85}
+    ambient: {sound: resona:mob.gargoyle.ambient, pitch: 0.92}
+    hurt: {sound: resona:mob.gargoyle.hurt, pitch: 0.92}
+    death: {sound: resona:mob.gargoyle.death, pitch: 0.92}
   rank: elite
   level: [85, 95]
   hp: 1.12
@@ -677,15 +670,13 @@ zealot_flagellant:
   scale: 1.1
   speed: 1.0
   weakness: holy
-  equipment:
-    main_hand: {material: iron_axe, model: mob/flagellant_scourge}
-    head: {material: paper, model: mob_body/zealot_hood}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.25
     parts:
       - {model: mob_body/zealot_flagellant_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/zealot_flagellant_rig_a, mob_body/zealot_flagellant_rig_b], attack: mob_body/zealot_flagellant_rig_atk}
+      - {model: mob_body/zealot_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   silent: true
   codex: cultist
   loot: variant_zealot_flagellant

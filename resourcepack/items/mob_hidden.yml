@@ -1,0 +1,7 @@
+# Draws nothing anywhere (docs/modules/mob_bodies.md §6.11). MobFactory puts it on the bow / crossbow a rig mob's hidden
+# base must still hold for the vanilla ranged goals (skeleton bow, pillager crossbow): the item keeps its type for the
+# AI, but the invisible base no longer shows a floating vanilla launcher. The rig draws its own weapon.
+items:
+  mob/hidden:
+    type: model
+    model: cosmetic/empty

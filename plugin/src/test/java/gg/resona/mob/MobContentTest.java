@@ -44,6 +44,30 @@ class MobContentTest {
         assertTrue(all.isEmpty(), () -> all.stream().map(Object::toString).collect(Collectors.joining("\n")));
     }
 
+    /** Custom mobs never sound like vanilla mobs: every voice is a generated resona:mob.* event in the pack. */
+    @Test
+    void mobVoicesAreCustomPackSounds() {
+        List<String> bad = new ArrayList<>();
+        for (MobDef m : c.mobs.values()) {
+            for (var s : new gg.resona.mob.model.SoundSpec[]{m.ambient(), m.hurt(), m.death()}) {
+                if (s == null) continue;
+                String k = s.key().asString();
+                if (gg.resona.mob.content.MobContentValidator.isVanillaMobVoice(s.key()) || !k.startsWith("resona:mob.")
+                        || !BundledMobContent.PACK_SOUNDS.contains(k)) {
+                    bad.add(m.id() + " -> " + k);
+                }
+            }
+        }
+        assertTrue(bad.isEmpty(), () -> "mob voices must be resona:mob.* sounds from the pack:\n" + String.join("\n", bad));
+        assertTrue(BundledMobContent.PACK_SOUNDS.size() >= 30 * 3, "pack sounds.json " + BundledMobContent.PACK_SOUNDS.size());
+    }
+
+    @Test
+    void vanillaMobVoiceIsRejected() {
+        assertTrue(gg.resona.mob.content.MobContentValidator.isVanillaMobVoice(net.kyori.adventure.key.Key.key("entity.wolf.ambient")));
+        assertFalse(gg.resona.mob.content.MobContentValidator.isVanillaMobVoice(net.kyori.adventure.key.Key.key("resona:mob.hound.ambient")));
+    }
+
     @Test
     void everyZoneHasItsRoster() {
         for (String zone : ZONES) {

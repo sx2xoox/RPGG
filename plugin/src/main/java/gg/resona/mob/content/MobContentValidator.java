@@ -100,7 +100,11 @@ public final class MobContentValidator {
                     + "the base entity is silenced and has no vanilla fallback");
         }
         for (var snd : new Object[]{m.ambient(), m.hurt(), m.death()}) {
-            if (snd instanceof gg.resona.mob.model.SoundSpec ss && !refs.sound(ss.key())) {
+            if (!(snd instanceof gg.resona.mob.model.SoundSpec ss)) continue;
+            if (isVanillaMobVoice(ss.key())) {
+                issues.error(w + ".sounds", "'" + ss.key().asString() + "' is a vanilla mob voice; mobs speak only "
+                        + "with custom resona:mob.<family>.<event> sounds (tools/pack/gen/mob_sounds.py)");
+            } else if (!refs.sound(ss.key())) {
                 issues.error(w + ".sounds", "unknown sound '" + ss.key().asString() + "'");
             }
         }
@@ -145,5 +149,10 @@ public final class MobContentValidator {
         }
         for (String b : g.biomes()) if (!refs.biome(b)) issues.error(w + ".biomes", "unknown biome '" + b + "'");
         if (g.perPlayer() > g.maxAlive()) issues.warn(w + ".per_player", "per_player exceeds max_alive and is capped by it");
+    }
+
+    /** A vanilla creature sound ({@code minecraft:entity.*}): custom mobs must never sound like vanilla mobs. */
+    public static boolean isVanillaMobVoice(net.kyori.adventure.key.Key key) {
+        return net.kyori.adventure.key.Key.MINECRAFT_NAMESPACE.equals(key.namespace()) && key.value().startsWith("entity.");
     }
 }

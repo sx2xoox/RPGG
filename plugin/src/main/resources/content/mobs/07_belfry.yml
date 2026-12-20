@@ -8,15 +8,13 @@ hush_zealot:
   damage: 1.15
   silent: true
   codex: cultist
-  equipment:
-    main_hand: {material: iron_axe, model: mob/hush_axe}
-    head: {material: paper, model: mob_body/zealot_hood}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.25
     parts:
       - {model: mob_body/hush_zealot_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_zealot_rig_a, mob_body/hush_zealot_rig_b], attack: mob_body/hush_zealot_rig_atk}
+      - {model: mob_body/zealot_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   weakness: holy
   loot: zone_belfry_normal
   abilities:
@@ -28,22 +26,21 @@ hush_cantor:
   name: 교단 독창자
   entity: zombie_villager
   sounds:
-    ambient: {sound: entity.illusioner.ambient}
-    hurt: {sound: entity.illusioner.hurt}
-    death: {sound: entity.illusioner.death}
+    ambient: {sound: resona:mob.choir.ambient, pitch: 1.06}
+    hurt: {sound: resona:mob.choir.hurt, pitch: 1.06}
+    death: {sound: resona:mob.choir.death, pitch: 1.06}
   level: [86, 96]
   hp: 0.95
   damage: 1.2
   attack: {style: caster, element: void, range: 13, interval: 1.9, model: mob/orb_void}
   codex: cultist
-  equipment:
-    head: {material: paper, model: mob_body/cantor_mask}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.15
     parts:
       - {model: mob_body/hush_cantor_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_cantor_rig_a, mob_body/hush_cantor_rig_b], attack: mob_body/hush_cantor_rig_atk}
+      - {model: mob_body/cantor_mask, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_belfry_normal
@@ -56,9 +53,9 @@ bell_ember:
   name: 식지 않은 종 조각
   entity: blaze
   sounds:
-    ambient: {sound: entity.blaze.ambient, pitch: 0.9}
-    hurt: {sound: entity.blaze.hurt, pitch: 0.9}
-    death: {sound: block.bell.resonate, pitch: 0.9}
+    ambient: {sound: resona:mob.bellshard.ambient}
+    hurt: {sound: resona:mob.bellshard.hurt}
+    death: {sound: resona:mob.bellshard.death}
   level: [88, 98]
   hp: 0.85
   damage: 1.2
@@ -86,9 +83,6 @@ hush_executioner:
   scale: 1.15
   silent: true
   codex: cultist
-  equipment:
-    main_hand: {material: golden_axe, model: mob/executioner_axe}
-    head: {material: paper, model: mob_body/executioner_hood}
   weakness: holy
   loot: zone_belfry_normal
   abilities:
@@ -100,13 +94,14 @@ hush_executioner:
     shadow: 0.45
     parts:
       - {model: mob_body/hush_executioner_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_executioner_rig_a, mob_body/hush_executioner_rig_b], attack: mob_body/hush_executioner_rig_atk}
+      - {model: mob_body/executioner_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
 belfry_gargoyle:
   name: 종탑 가고일
   entity: phantom
   sounds:
-    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
-    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
-    death: {sound: entity.phantom.death, pitch: 0.85}
+    ambient: {sound: resona:mob.gargoyle.ambient}
+    hurt: {sound: resona:mob.gargoyle.hurt}
+    death: {sound: resona:mob.gargoyle.death}
   level: [85, 95]
   hp: 0.9
   damage: 1.15
@@ -134,8 +129,7 @@ hush_crossbowman:
   silent: true
   codex: cultist
   equipment:
-    main_hand: crossbow
-    head: {material: paper, model: mob_body/hush_kettle_hat}
+    main_hand: {material: crossbow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   body:
     hide_base: true
     shadow: 0.45
@@ -144,6 +138,7 @@ hush_crossbowman:
       - {model: mob_body/hush_crossbowman_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_crossbowman_rig_a, mob_body/hush_crossbowman_rig_b], attack: mob_body/hush_crossbowman_rig_atk}
       - {model: mob_body/hush_tunic, at: [0, 0.46875, 0], scale: 0.9375}
       - {model: mob_body/hush_quiver, at: [-0.05, 1.1, -0.3], scale: 1}
+      - {model: mob_body/hush_kettle_hat, at: [0, 1.76875, 0], scale: 0.775}
   loot: zone_belfry_normal
   abilities:
     - {id: bolt_rain, type: projectile_volley, projectile: arrow, count: 4, spread: 30, speed: 1.6, cooldown: 11, cast: 1.0, coefficient: 0.8, range: [6, 24]}
@@ -154,9 +149,9 @@ hush_echo:
   name: 떠도는 유언
   entity: vex
   sounds:
-    ambient: {sound: entity.vex.ambient, pitch: 0.75}
-    hurt: {sound: entity.vex.hurt, pitch: 0.75}
-    death: {sound: entity.vex.death, pitch: 0.75}
+    ambient: {sound: resona:mob.whisper.ambient}
+    hurt: {sound: resona:mob.whisper.hurt}
+    death: {sound: resona:mob.whisper.death}
   level: [90, 100]
   hp: 0.7
   damage: 1.15
@@ -187,9 +182,6 @@ hush_vanguard:
   scale: 1.35
   silent: true
   codex: cultist
-  equipment:
-    main_hand: {material: netherite_axe, model: mob/hush_halberd}
-    head: {material: paper, model: mob_body/vanguard_helm}
   weakness: holy
   loot: zone_belfry_elite
   gold: [90, 150]
@@ -203,13 +195,14 @@ hush_vanguard:
     shadow: 0.45
     parts:
       - {model: mob_body/hush_vanguard_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hush_vanguard_rig_a, mob_body/hush_vanguard_rig_b], attack: mob_body/hush_vanguard_rig_atk}
+      - {model: mob_body/vanguard_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
 grand_cantor:
   name: 오라클장
   entity: zombie_villager
   sounds:
-    ambient: {sound: entity.illusioner.ambient}
-    hurt: {sound: entity.illusioner.hurt}
-    death: {sound: entity.illusioner.death}
+    ambient: {sound: resona:mob.choir.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.choir.hurt, pitch: 0.9}
+    death: {sound: resona:mob.choir.death, pitch: 0.9}
   rank: elite
   level: [95, 100]
   hp: 1.1
@@ -217,14 +210,13 @@ grand_cantor:
   scale: 1.25
   attack: {style: caster, element: void, range: 14, interval: 1.7, model: mob/orb_void}
   codex: cultist
-  equipment:
-    head: {material: paper, model: mob_body/grand_cantor_head}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.75
     parts:
       - {model: mob_body/grand_cantor_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/grand_cantor_rig_a, mob_body/grand_cantor_rig_b], attack: mob_body/grand_cantor_rig_atk}
+      - {model: mob_body/grand_cantor_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_belfry_elite
@@ -248,8 +240,6 @@ archbishop_serban:
   scale: 1.6
   attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
   codex: cultist
-  equipment:
-    head: {material: paper, model: mob_body/serban_mitre}
   body:
     hide_base: true
     shadow: 0.5
@@ -257,15 +247,16 @@ archbishop_serban:
     parts:
       - {model: mob_body/archbishop_serban_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/archbishop_serban_rig_a, mob_body/archbishop_serban_rig_b], attack: mob_body/archbishop_serban_rig_atk}
       - {model: mob_body/serban_rose, at: [0, 1.62, -0.42], scale: 1.0}
+      - {model: mob_body/serban_mitre, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   color: legendary
   resist: {void: 0.4}
   weakness: holy
   loot: zone_belfry_boss
   gold: [450, 700]
   sounds:
-    ambient: {sound: entity.evoker.ambient}
-    hurt: {sound: entity.evoker.hurt}
-    death: {sound: block.bell.resonate, pitch: 0.5, volume: 2.0}
+    ambient: {sound: resona:mob.priest.ambient, pitch: 0.84}
+    hurt: {sound: resona:mob.priest.hurt, pitch: 0.84}
+    death: {sound: resona:mob.priest.death, pitch: 0.84, volume: 2.0}
   spawn_particles: {particle: soul, count: 60, spread: 1.6, speed: 0.05}
   boss:
     arena: 34

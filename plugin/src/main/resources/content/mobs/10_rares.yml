@@ -6,9 +6,9 @@ rare_reed_king:
   name: 갈대숲 영감
   entity: hoglin
   sounds:
-    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
-    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
-    death: {sound: entity.hoglin.death, pitch: 0.85}
+    ambient: {sound: resona:mob.boar.ambient, pitch: 0.78}
+    hurt: {sound: resona:mob.boar.hurt, pitch: 0.78}
+    death: {sound: resona:mob.boar.death, pitch: 0.78}
   rank: champion
   level: [8, 12]
   hp: 1.7
@@ -42,9 +42,9 @@ rare_saw_mother:
   name: 톱날 어미
   entity: spider
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.8}
-    hurt: {sound: entity.spider.hurt, pitch: 0.8}
-    death: {sound: entity.spider.death, pitch: 0.8}
+    ambient: {sound: resona:mob.clockwork.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.clockwork.hurt, pitch: 0.9}
+    death: {sound: resona:mob.clockwork.death, pitch: 0.9}
   rank: champion
   level: [21, 25]
   hp: 1.7
@@ -78,17 +78,15 @@ rare_salt_widow:
   name: 소금 과부
   entity: husk
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.crone.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.crone.hurt, pitch: 0.9}
+    death: {sound: resona:mob.crone.death, pitch: 0.9}
   rank: champion
   level: [36, 40]
   hp: 1.7
   damage: 1.12
   scale: 1.3
   resist: {fire: 0.8}
-  equipment:
-    head: {material: leather_helmet, dye: '#2e2520', model: mob_body/salt_widow_veil}
   knockback_resist: 0.6
   codex: undead
   loot: rare_dunes
@@ -124,13 +122,14 @@ rare_salt_widow:
     shadow: 0.45
     parts:
       - {model: mob_body/rare_salt_widow_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rare_salt_widow_rig_a, mob_body/rare_salt_widow_rig_b], attack: mob_body/rare_salt_widow_rig_atk}
+      - {model: mob_body/salt_widow_veil, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
 rare_old_horn:
   name: 외뿔 노인
   entity: goat
   sounds:
-    ambient: {sound: entity.goat.ambient, pitch: 0.85}
-    hurt: {sound: entity.goat.hurt, pitch: 0.85}
-    death: {sound: entity.goat.death, pitch: 0.85}
+    ambient: {sound: resona:mob.ram.ambient, pitch: 0.8}
+    hurt: {sound: resona:mob.ram.hurt, pitch: 0.8}
+    death: {sound: resona:mob.ram.death, pitch: 0.8}
   rank: champion
   level: [51, 55]
   hp: 1.7
@@ -171,9 +170,9 @@ rare_toad_king:
   name: 늪 두꺼비 영감
   entity: frog
   sounds:
-    ambient: {sound: entity.frog.ambient, pitch: 0.8}
-    hurt: {sound: entity.frog.hurt, pitch: 0.8}
-    death: {sound: entity.frog.death, pitch: 0.8}
+    ambient: {sound: resona:mob.toad.ambient, pitch: 0.75}
+    hurt: {sound: resona:mob.toad.hurt, pitch: 0.75}
+    death: {sound: resona:mob.toad.death, pitch: 0.75}
   rank: champion
   level: [66, 70]
   hp: 1.7
@@ -222,9 +221,9 @@ rare_lamp_eater:
   name: 등불 먹는 것
   entity: enderman
   sounds:
-    ambient: {sound: entity.enderman.ambient, pitch: 0.7}
-    hurt: {sound: entity.enderman.hurt, pitch: 0.7}
-    death: {sound: entity.enderman.death, pitch: 0.7}
+    ambient: {sound: resona:mob.void.ambient, pitch: 1.12}
+    hurt: {sound: resona:mob.void.hurt, pitch: 1.12}
+    death: {sound: resona:mob.void.death, pitch: 1.12}
   rank: champion
   level: [81, 85]
   hp: 1.7
@@ -272,15 +271,13 @@ rare_bell_thief:
   scale: 1.15
   speed: 1.15
   weakness: holy
-  equipment:
-    main_hand: {material: iron_axe, model: mob/hush_axe}
-    head: {material: paper, model: mob_body/bell_thief_hood}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.15
     parts:
       - {model: mob_body/rare_bell_thief_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rare_bell_thief_rig_a, mob_body/rare_bell_thief_rig_b], attack: mob_body/rare_bell_thief_rig_atk}
+      - {model: mob_body/bell_thief_hood, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   silent: true
   knockback_resist: 0.6
   codex: cultist

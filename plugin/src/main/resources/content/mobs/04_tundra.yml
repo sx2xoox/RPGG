@@ -4,9 +4,9 @@ frost_wolf:
   name: 서리 늑대
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.frostwolf.ambient}
+    hurt: {sound: resona:mob.frostwolf.hurt}
+    death: {sound: resona:mob.frostwolf.death}
   level: [40, 48]
   hp: 0.9
   damage: 1.05
@@ -36,9 +36,6 @@ hushed_knight:
   defense: 1.3
   silent: true
   codex: undead
-  equipment:
-    main_hand: {material: iron_sword, model: mob/hushed_blade}
-    head: {material: iron_helmet, model: mob_body/hushed_knight_helm}
   resist: {frost: 0.7}
   weakness: holy
   loot: zone_tundra_normal
@@ -51,13 +48,14 @@ hushed_knight:
     shadow: 0.45
     parts:
       - {model: mob_body/hushed_knight_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hushed_knight_rig_a, mob_body/hushed_knight_rig_b], attack: mob_body/hushed_knight_rig_atk}
+      - {model: mob_body/hushed_knight_helm, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
 snow_stalker:
   name: 뒷걸음 곰
   entity: polar_bear
   sounds:
-    ambient: {sound: entity.polar_bear.warning, pitch: 0.85}
-    hurt: {sound: entity.polar_bear.hurt, pitch: 0.85}
-    death: {sound: entity.polar_bear.death, pitch: 0.85}
+    ambient: {sound: resona:mob.bear.ambient}
+    hurt: {sound: resona:mob.bear.hurt}
+    death: {sound: resona:mob.bear.death}
   level: [43, 52]
   hp: 1.4
   damage: 1.15
@@ -83,17 +81,14 @@ frozen_chorister:
   name: 얼어붙은 오라클원
   entity: zombie_villager
   sounds:
-    ambient: {sound: entity.evoker.ambient, pitch: 0.85}
-    hurt: {sound: entity.evoker.hurt, pitch: 0.85}
-    death: {sound: block.bell.resonate, pitch: 0.85}
+    ambient: {sound: resona:mob.choir.ambient}
+    hurt: {sound: resona:mob.choir.hurt}
+    death: {sound: resona:mob.choir.death}
   level: [44, 54]
   hp: 0.85
   damage: 1.1
   attack: {style: caster, element: frost, range: 11, interval: 2.2, model: mob/orb_frost}
   codex: undead
-  equipment:
-    head: {material: paper, model: mob_body/chorister_head}
-    off_hand: {material: book, model: mob/frozen_hymnal}
   resist: {frost: 0.5}
   weakness: fire
   aura: {particle: snowflake, count: 1, spread: 0.4, speed: 0.01}
@@ -105,13 +100,14 @@ frozen_chorister:
     shadow: 0.45
     parts:
       - {model: mob_body/frozen_chorister_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frozen_chorister_rig_a, mob_body/frozen_chorister_rig_b], attack: mob_body/frozen_chorister_rig_atk}
+      - {model: mob_body/chorister_head, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
 frosthorn_goat:
   name: 고드름뿔 산양
   entity: goat
   sounds:
-    ambient: {sound: entity.goat.ambient, pitch: 0.85}
-    hurt: {sound: entity.goat.hurt, pitch: 0.85}
-    death: {sound: entity.goat.death, pitch: 0.85}
+    ambient: {sound: resona:mob.ram.ambient}
+    hurt: {sound: resona:mob.ram.hurt}
+    death: {sound: resona:mob.ram.death}
   level: [40, 50]
   hp: 1.0
   damage: 1.05
@@ -136,9 +132,9 @@ rime_wing:
   name: 눈보라 망령
   entity: phantom
   sounds:
-    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
-    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
-    death: {sound: entity.phantom.death, pitch: 0.85}
+    ambient: {sound: resona:mob.rime.ambient}
+    hurt: {sound: resona:mob.rime.hurt}
+    death: {sound: resona:mob.rime.death}
   level: [46, 55]
   hp: 0.8
   damage: 1.1
@@ -159,17 +155,14 @@ frostbitten_pilgrim:
   name: 동상 입은 순례자
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient}
+    hurt: {sound: resona:mob.ghoul.hurt}
+    death: {sound: resona:mob.ghoul.death}
   level: [40, 47]
   hp: 1.0
   damage: 1.0
   speed: 0.9
   codex: undead
-  equipment:
-    main_hand: {material: stick, model: mob/pilgrim_staff}
-    head: {material: leather_helmet, dye: "#d6e4ee", model: mob_body/frost_pilgrim_hood}
   weakness: fire
   loot: zone_tundra_normal
   lore:
@@ -181,6 +174,7 @@ frostbitten_pilgrim:
     shadow: 0.45
     parts:
       - {model: mob_body/frostbitten_pilgrim_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frostbitten_pilgrim_rig_a, mob_body/frostbitten_pilgrim_rig_b], attack: mob_body/frostbitten_pilgrim_rig_atk}
+      - {model: mob_body/frost_pilgrim_hood, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
 hushed_captain:
   name: 무음 기사 단장
   entity: skeleton
@@ -192,15 +186,13 @@ hushed_captain:
   scale: 1.25
   silent: true
   codex: undead
-  equipment:
-    main_hand: {material: diamond_sword, model: mob/hushed_greatsword}
-    head: {material: diamond_helmet, model: mob_body/hushed_captain_helm}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.35   # the frozen plume crest rises over the hitbox
     parts:
       - {model: mob_body/hushed_captain_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hushed_captain_rig_a, mob_body/hushed_captain_rig_b], attack: mob_body/hushed_captain_rig_atk}
+      - {model: mob_body/hushed_captain_helm, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
   weakness: holy
   loot: zone_tundra_elite
   gold: [30, 50]
@@ -214,9 +206,9 @@ pack_alpha:
   name: 서리 늑대 우두머리
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.frostwolf.ambient, pitch: 0.84}
+    hurt: {sound: resona:mob.frostwolf.hurt, pitch: 0.84}
+    death: {sound: resona:mob.frostwolf.death, pitch: 0.84}
   rank: elite
   level: [48, 55]
   hp: 1.2
@@ -255,9 +247,6 @@ silent_king_orvin:
   scale: 1.9
   codex: undead
   color: legendary
-  equipment:
-    main_hand: {material: netherite_sword, model: mob/orvin_blade}
-    head: {material: netherite_helmet, model: mob_body/orvin_helm}
   body:
     hide_base: true
     shadow: 0.45
@@ -265,14 +254,15 @@ silent_king_orvin:
     parts:
       - {model: mob_body/silent_king_orvin_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/silent_king_orvin_rig_a, mob_body/silent_king_orvin_rig_b], attack: mob_body/silent_king_orvin_rig_atk}
       - {model: mob_body/orvin_ice, at: [0.30, 1.72, 0.0], scale: 1.0}
+      - {model: mob_body/orvin_helm, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
   weakness: holy
   resist: {frost: 0.6}
   loot: zone_tundra_boss
   gold: [160, 260]
   sounds:
-    ambient: {sound: block.bell.resonate, pitch: 0.5, volume: 0.6}
-    hurt: {sound: entity.skeleton.hurt, pitch: 0.6}
-    death: {sound: block.bell.resonate, pitch: 0.6, volume: 2.0}
+    ambient: {sound: resona:mob.herald.ambient, pitch: 0.75, volume: 0.6}
+    hurt: {sound: resona:mob.herald.hurt, pitch: 0.75}
+    death: {sound: resona:mob.herald.death, pitch: 0.75, volume: 2.0}
   spawn_particles: {particle: snowflake, count: 60, spread: 1.6, speed: 0.04}
   boss:
     arena: 32

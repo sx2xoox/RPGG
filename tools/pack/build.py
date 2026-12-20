@@ -39,7 +39,7 @@ from rpack.skins import build_npc_skins  # noqa: E402
 from rpack.ttf import build_ttf_fonts  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
-GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates", "gen.portraits", "gen.hud_dialogue", "gen.adventure", "gen.cosmetic_menus", "gen.activity", "gen.menus_extra", "gen.builds_menus"]
+GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates", "gen.portraits", "gen.hud_dialogue", "gen.adventure", "gen.cosmetic_menus", "gen.activity", "gen.menus_extra", "gen.builds_menus", "gen.mob_sounds"]
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
@@ -89,6 +89,7 @@ def make_zip(files: dict) -> bytes:
 
 def run(check: bool = False) -> BuildContext:
     ctx = BuildContext(root=ROOT)
+    ctx.check = check
     ctx.palette = Palette(ctx.rp / "palette.yml")
     build_meta(ctx)
     copy_static(ctx)

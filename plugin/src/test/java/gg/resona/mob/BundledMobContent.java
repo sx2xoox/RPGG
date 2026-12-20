@@ -34,6 +34,9 @@ final class BundledMobContent {
 
     static final Path ROOT = Path.of("src/main/resources/content");
     static final Path CONFIG = Path.of("src/main/resources/modules/mob.yml");
+    static final Path PACK = Path.of("src/main/resources/pack/resona-pack.zip");
+    /** Sound events of the bundled resource pack ({@code resona:mob.<family>.<event>} voices). */
+    static final Set<String> PACK_SOUNDS = packSounds();
 
     final ContentIssues issues = new ContentIssues();
     final Map<String, MobDef> mobs;
@@ -85,7 +88,8 @@ final class BundledMobContent {
 
             @Override
             public boolean sound(Key key) {
-                return true;
+                // vanilla keys need a running server's registry; custom ones must be in the bundled pack
+                return Key.MINECRAFT_NAMESPACE.equals(key.namespace()) || PACK_SOUNDS.contains(key.asString());
             }
 
             @Override
@@ -100,6 +104,14 @@ final class BundledMobContent {
         }, issues);
         List<String> scheduled = config.getMapList("world-boss.bosses").stream().map(m -> String.valueOf(m.get("mob"))).toList();
         MobContentValidator.validateWorldBosses(scheduled, mobs, issues);
+    }
+
+    private static Set<String> packSounds() {
+        try (var in = Files.newInputStream(PACK)) {
+            return Set.copyOf(gg.resona.mob.content.PackSounds.read(in));
+        } catch (Exception e) {
+            throw new IllegalStateException("cannot read " + PACK + ": " + e.getMessage(), e);
+        }
     }
 
     static boolean materialExists(String id) {

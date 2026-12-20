@@ -7,21 +7,22 @@ skeleton bow stance, piglin-brute stance), the 2 pillager crossbowmen (H+P), the
 the 10 part-only animals (P: goat 4, frog 4, polar bear 2), and (2026-12-20, second order
 "온리 모델링만으로 자체제작") the last 14 base-swap mobs that still wore a shell + robe/dress part on a
 visible piglin_brute / zombie_villager base: 7 melee (bandits, zealots, bell thief - weapon arm chop in
-the attack frame, hand weapon kept) and 7 casters (witches, abyss priests, cantors, archbishop - both
+the attack frame, weapon in the fist) and 7 casters (witches, abyss priests, cantors, archbishop - both
 arms raised in the cast/attack frame, bell sleeves, long skirt, and the censer/baton/crozier/ladle/bowl
 baked into the rig so it follows the raised hand instead of floating at the zombie-villager hand point).
 The 8th swapped caster, mirror_queen_isera, already had a hidden-base rig with a cast frame.
 
 Every target gets a display-rig body (`mob_body/<id>_rig{,_a,_b,_atk}`) and `hide_base: true`;
-the base entity remains only for AI/hitbox. Existing 3D heads, hand models and back/shoulder parts
-stay (they render on an invisible base); the equipment shell layers are removed from content so no
-vanilla-posed shell is drawn over the rig.
+the base entity remains only for AI/hitbox. Back/shoulder parts stay; the equipment shell layers are
+removed from content so no vanilla-posed shell is drawn over the rig. Hand weapons are modelled into
+the frames at the rig's own fist (mob_bodies_weapons.py) and 3D heads ride as `neck` parts, because a
+hidden base still draws its equipment on the invisible vanilla bones (mob_bodies.md §6.11).
 
 Art reuse: humanoid and wolf rigs sample their existing shell sprite (same colours/patterns, new
 geometry and pose). Goats, frogs and bears are drawn from the region palette. Movement is frame
 alternation (walk a/b, attack) as with the other rigs: quadruped diagonal leg swing + tail sway,
 frog hop crouch/extend + tongue attack, bear rear-up attack, humanoid arm/leg swing with segmented
-limbs. Crossbowmen keep an aiming stance in every frame so the vanilla crossbow in hand lines up.
+limbs. Crossbowmen keep an aiming stance in every frame with their own modelled crossbow.
 
 Run: python3 tools/pack/art/mob_bodies_custom.py [--no-preview]
 """
@@ -38,6 +39,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 
 import mob_bodies_common as mb  # noqa: E402
+import mob_bodies_weapons as weapons  # noqa: E402
 from mob_bodies_common import Body, face_rects, HUMANOID, WOLF, flat, shade, ramp, over, pts  # noqa: E402
 
 RP = ROOT / "resourcepack"
@@ -93,6 +95,8 @@ GOATS = ["old_ram", "frosthorn_goat", "frosthorn_goat_screamer", "rare_old_horn"
 FROGS = ["plague_toad", "plague_toad_pale", "toad_mother", "rare_toad_king"]
 BEARS = ["snow_stalker", "snow_stalker_elder"]
 TARGETS = list(HUMANOIDS) + WOLVES + GOATS + FROGS + BEARS
+
+ANGLES: dict[str, dict[str, float]] = {}  # chosen weapon angle per mob and frame (report)
 
 CROSSBOW_COLOURS = {
     "field_bandit_archer": (ramp("leather", 0, 1, 2), ramp("parch", 1, 2, 3), "hp.1"),
@@ -189,7 +193,7 @@ def limb(c, origin, length, width, paint, angle, name, key, end_paint=None, end_
 
 
 # ============================================================================================ humanoids
-def humanoid(ident, kind, asset, pal):
+def humanoid(ident, kind, asset, pal, tex=128):
     grid = sprite_grid(asset) if asset else None
     legs_grid = sprite_grid(asset + "_legs") if asset else None
     wings_grid = sprite_grid(asset + "_wings") if asset else None
@@ -213,7 +217,8 @@ def humanoid(ident, kind, asset, pal):
     leg_w = 3.0 if thin else (4.4 if wide else 3.8)
     chest_w = 7.6 if thin else (10.4 if wide else 9.2)
 
-    b = Body(f"{ident}_rig", pal, f"{ident}: fully custom rig body (was vanilla-posed shell)", tex=128)
+    b = Body(f"{ident}_rig", pal, f"{ident}: fully custom rig body (was vanilla-posed shell)",
+             tex=tex)
     # frame -> (arm_l, arm_r, leg_l, leg_r) swing degrees; + forward
     if kind == "scarecrow":
         poses = {"main": (0, 0, 0, 0), "a": (0, 0, 22.5, -22.5), "b": (0, 0, -22.5, 22.5), "atk": (0, 0, 22.5, 0)}
@@ -228,8 +233,7 @@ def humanoid(ident, kind, asset, pal):
                  "b": (45, 22.5, 22.5, -22.5), "atk": (90, 90, 22.5, 0)}
     elif kind in ("melee", "melee_brute", "zealot"):
         # idle neutral, walk = opposite arm/leg swing, atk = weapon (right) arm chopped forward
-        # horizontal with a lunge step and the left arm thrown back (the kept hand weapon follows
-        # the vanilla piglin swing into the same forward position)
+        # horizontal with a lunge step and the left arm thrown back (the modelled weapon chops with it)
         poses = {"main": (0, 0, 0, 0), "a": (-22.5, 22.5, 22.5, -22.5),
                  "b": (22.5, -22.5, -22.5, 22.5), "atk": (-45, 90, 22.5, -22.5)}
     elif kind in ("caster", "caster_boss"):
@@ -265,7 +269,8 @@ def humanoid(ident, kind, asset, pal):
                                                     (0, 5): dom, (1, 5): dom, (2, 5): dom, (3, 5): dom, (4, 5): dom, (5, 5): dom})})
             b.box((4.9, 25.2, 4.9), (11.1, 31.4, 11.1), face, name="head", key="head")
         if kind == "scarecrow":
-            # arms lashed along the cross pole, straw hands
+            # arms lashed along the cross pole, straw hands; the pitchfork is lashed to the right one
+            hand_l, hand_r = (8 - 15 - 1.2, 24.8, 8), (8 + 15 + 1.2, 24.8, 8)
             for sgn, nm in ((-1, "arm_l"), (1, "arm_r")):
                 x0 = 8 + sgn * 4
                 x1 = 8 + sgn * 15
@@ -311,6 +316,11 @@ def humanoid(ident, kind, asset, pal):
                       name=f"rib{i}", key="rib")
         if kind in ("melee", "melee_brute", "zealot", "caster", "caster_boss"):
             accents(b, ident, kind, frame, hand_l, hand_r, (al, ar))
+        # the mob's weapon / held object, modelled into the frame at the rig's own fist (no hand item on the base)
+        grip = lambda h: (h[0], h[1], h[2] - 0.6)  # noqa: E731 - the fist box sits 0.6 forward of the limb end
+        w = weapons.draw(b, ident, frame, grip(hand_l), grip(hand_r), (al, ar), CROSSBOW_COLOURS.get(ident))
+        if w is not None:
+            ANGLES.setdefault(ident, {})[frame] = w
     return b
 
 
@@ -591,7 +601,12 @@ def main():
     pal = mb.palette()
     bodies = []
     for ident, (kind, asset) in HUMANOIDS.items():
-        bodies.append(humanoid(ident, kind, asset, pal))
+        try:
+            bodies.append(humanoid(ident, kind, asset, pal))
+        except ValueError as e:  # atlas full (a carried weapon adds faces): next atlas size
+            if "atlas full" not in str(e):
+                raise
+            bodies.append(humanoid(ident, kind, asset, pal, tex=256))
     bodies += [wolf(i, pal) for i in WOLVES]
     bodies += [goat(i, pal) for i in GOATS]
     bodies += [frog(i, pal) for i in FROGS]

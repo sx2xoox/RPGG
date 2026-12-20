@@ -4,9 +4,9 @@ prism_scorpion:
   name: 프리즘 전갈
   entity: spider
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.8}
-    hurt: {sound: entity.spider.hurt, pitch: 0.8}
-    death: {sound: entity.spider.death, pitch: 0.8}
+    ambient: {sound: resona:mob.prism.ambient}
+    hurt: {sound: resona:mob.prism.hurt}
+    death: {sound: resona:mob.prism.death}
   level: [25, 33]
   hp: 1.0
   damage: 1.05
@@ -31,9 +31,9 @@ glass_wraith:
   name: 유리 망령
   entity: vex
   sounds:
-    ambient: {sound: entity.vex.ambient, pitch: 0.75}
-    hurt: {sound: entity.vex.hurt, pitch: 0.75}
-    death: {sound: entity.vex.death, pitch: 0.75}
+    ambient: {sound: resona:mob.glass.ambient}
+    hurt: {sound: resona:mob.glass.hurt}
+    death: {sound: resona:mob.glass.death}
   level: [27, 36]
   hp: 0.7
   damage: 1.05
@@ -56,16 +56,13 @@ dune_ghoul:
   name: 모래 망자
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.03}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.03}
+    death: {sound: resona:mob.ghoul.death, pitch: 1.03}
   level: [25, 32]
   hp: 1.1
   damage: 1.0
   codex: undead
-  equipment:
-    head: {material: leather_helmet, dye: "#e5d3a1", model: mob_body/sand_wrap_hood}
-    off_hand: {material: leather, model: mob/empty_waterskin}
   resist: {fire: 0.8}
   loot: zone_dunes_normal
   lore:
@@ -75,13 +72,14 @@ dune_ghoul:
     shadow: 0.45
     parts:
       - {model: mob_body/dune_ghoul_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_rig_a, mob_body/dune_ghoul_rig_b], attack: mob_body/dune_ghoul_rig_atk}
+      - {model: mob_body/sand_wrap_hood, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
 sand_breeze:
   name: 웃는 회오리
   entity: breeze
   sounds:
-    ambient: {sound: entity.breeze.idle_air, pitch: 0.9}
-    hurt: {sound: entity.breeze.hurt, pitch: 0.9}
-    death: {sound: entity.breeze.death, pitch: 0.9}
+    ambient: {sound: resona:mob.gale.ambient}
+    hurt: {sound: resona:mob.gale.hurt}
+    death: {sound: resona:mob.gale.death}
   level: [28, 38]
   hp: 0.75
   damage: 1.05
@@ -108,9 +106,9 @@ glass_jackal:
   name: 가시털 자칼
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.jackal.ambient}
+    hurt: {sound: resona:mob.jackal.hurt}
+    death: {sound: resona:mob.jackal.death}
   level: [26, 34]
   hp: 0.75
   damage: 1.0
@@ -130,17 +128,16 @@ dune_sniper:
   name: 사구 매복꾼
   entity: skeleton
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.9}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.9}
-    death: {sound: entity.vindicator.death, pitch: 0.9}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.08}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.08}
+    death: {sound: resona:mob.ghoul.death, pitch: 1.08}
   level: [30, 40]
   hp: 0.8
   damage: 1.15
   attack: ranged
   codex: undead
   equipment:
-    main_hand: {material: bow, model: mob/glass_bow}
-    head: {material: leather_helmet, dye: "#d8c08a", model: mob_body/dune_sniper_head}
+    main_hand: {material: bow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   loot: zone_dunes_normal
   abilities:
     - {id: triple_shot, type: projectile_volley, projectile: arrow, count: 3, spread: 18, speed: 1.6, cooldown: 10, cast: 1.0, coefficient: 0.8, range: [6, 24]}
@@ -151,13 +148,14 @@ dune_sniper:
     shadow: 0.45
     parts:
       - {model: mob_body/dune_sniper_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_sniper_rig_a, mob_body/dune_sniper_rig_b], attack: mob_body/dune_sniper_rig_atk}
+      - {model: mob_body/dune_sniper_head, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
 sand_burrower:
   name: 모래벌레
   entity: silverfish
   sounds:
-    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
-    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
-    death: {sound: entity.silverfish.death, pitch: 0.9}
+    ambient: {sound: resona:mob.chitin.ambient, pitch: 0.85}
+    hurt: {sound: resona:mob.chitin.hurt, pitch: 0.85}
+    death: {sound: resona:mob.chitin.death, pitch: 0.85}
   level: [32, 40]
   hp: 0.9
   damage: 1.1
@@ -180,9 +178,9 @@ prism_matriarch:
   name: 프리즘 전갈 여왕
   entity: spider
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.8}
-    hurt: {sound: entity.spider.hurt, pitch: 0.8}
-    death: {sound: entity.spider.death, pitch: 0.8}
+    ambient: {sound: resona:mob.prism.ambient, pitch: 0.85}
+    hurt: {sound: resona:mob.prism.hurt, pitch: 0.85}
+    death: {sound: resona:mob.prism.death, pitch: 0.85}
   rank: elite
   level: [34, 40]
   hp: 1.2
@@ -209,9 +207,9 @@ wraith_lord:
   name: 유리 망령 군주
   entity: vex
   sounds:
-    ambient: {sound: entity.vex.ambient, pitch: 0.75}
-    hurt: {sound: entity.vex.hurt, pitch: 0.75}
-    death: {sound: entity.vex.death, pitch: 0.75}
+    ambient: {sound: resona:mob.glass.ambient, pitch: 0.85}
+    hurt: {sound: resona:mob.glass.hurt, pitch: 0.85}
+    death: {sound: resona:mob.glass.death, pitch: 0.85}
   rank: elite
   level: [34, 40]
   hp: 1.0
@@ -241,9 +239,9 @@ mirror_queen_isera:
   name: 거울 여왕 이세라
   entity: zombie_villager
   sounds:
-    ambient: {sound: entity.evoker.ambient}
-    hurt: {sound: entity.evoker.hurt}
-    death: {sound: entity.evoker.death}
+    ambient: {sound: resona:mob.sorceress.ambient}
+    hurt: {sound: resona:mob.sorceress.hurt}
+    death: {sound: resona:mob.sorceress.death}
   rank: boss
   level: [40, 40]
   hp: 1.0

@@ -65,6 +65,11 @@
 - 아이템 모델: 콘텐츠의 `model: <id>` → `assets/resona/items/<id>.json`. 스킬 아이콘 아이템은 `skill/<skill_id>`, GUI 아이콘은 `gui/<name>`.
 - 툴팁 프레임: `tooltip_style` = 희귀도 id (`common`…`mythic`, `set`).
 - 코드가 참조한 글리프/모델이 팩에 없으면 `/rpgadmin validate` 가 목록을 출력한다.
+- **몹 목소리(Mob voices)**: 몹은 소리를 끈 바닐라 개체 위에서 `content/mobs/*.yml` 의 `sounds` 로만 말한다. 바닐라 몹 소리(`minecraft:entity.*`)는 금지 —
+  검증기가 오류로 막고 `MobContentTest.mobVoicesAreCustomPackSounds` 가 지킨다. 쓸 수 있는 것은 `resona:mob.<family>.<ambient|hurt|death>` 뿐이며,
+  `tools/pack/gen/mob_voices.py`(음색 설계)·`gen/sfx.py`(numpy 합성)가 만들고 `gen/mob_sounds.py` 가 ffmpeg 로 Ogg Vorbis 로 굳혀
+  `resourcepack/sounds/mob/`(추적, `.stamp` = 생성기 해시)에 캐시한다. 새 음색은 `FAMILIES` 에 추가, 몹별 차이는 yml 의 `pitch` 로 준다.
+  들어 보기: `cd tools/pack && python3 -m gen.mob_sounds --wav /tmp/voices --only hound,ghoul`.
 
 ## 디자인 기준
 건축·월드, 갑옷·장비, 무기, UI/UX 작업은 사용자 디자인 가이드 `docs/DESIGN_GUIDE.md` 와 `docs/ART.md` 를 따른다. UI 화면은 아이콘만으로 기능이 불분명하면 툴팁·명칭을 붙이고, 선택·비활성·마우스 오버 상태를 구분하며, 기능마다 알맞은 레이아웃을 쓴다.

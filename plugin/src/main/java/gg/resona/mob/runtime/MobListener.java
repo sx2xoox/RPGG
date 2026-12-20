@@ -181,6 +181,18 @@ public final class MobListener implements Listener {
         }
     }
 
+    /**
+     * Vanilla melee swing of a mob whose vanilla goals attack (zombie, skeleton, piglin brute bases): vanilla calls
+     * doHurtTarget on the swing, so this fires at swing time even when the RPG hit is then dodged or blocked. The
+     * rig shows its attack frame here (the hidden base's own swing animation is invisible).
+     */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onVanillaSwing(org.bukkit.event.entity.EntityDamageByEntityEvent e) {
+        if (e.getCause() != org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
+        ActiveMob m = mob(e.getDamager());
+        if (m != null && m.vanillaAttack) engine.bodies.attack(m);
+    }
+
     // ------------------------------------------------------------------ projectiles
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

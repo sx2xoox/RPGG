@@ -2,7 +2,13 @@ package gg.resona.mob;
 
 import gg.resona.mob.body.BodySpec;
 import gg.resona.mob.model.EquipSpec;
+import gg.resona.mob.model.AttackStyle;
 import gg.resona.mob.model.MobDef;
+import gg.resona.mob.runtime.MobFactory;
+import gg.resona.combat.Element;
+import org.bukkit.Material;
+import org.bukkit.entity.AbstractSkeleton;
+import org.bukkit.entity.Pillager;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.EquipmentSlot;
@@ -87,6 +93,40 @@ class MobBodyContentTest {
                 bad.add(d.id() + ": no attack/cast frame");
             }
         }
+        assertTrue(bad.isEmpty(), () -> String.join("\n", bad));
+    }
+
+    /**
+     * A hidden base still renders its equipment on the invisible vanilla bones (a floating axe, crossbow or helmet
+     * beside the rig), so a rig mob carries its weapon and head in the rig itself (docs/modules/mob_bodies.md §6.11).
+     * The only equipment left is a plain bow / crossbow for the vanilla ranged goals, which MobFactory draws with the
+     * empty {@code mob/hidden} model; mobs the brain shoots for do not need even that.
+     * Mirrors tools/pack/audit_mob_bodies.py.
+     */
+    @Test
+    void hiddenBasesShowNoVanillaItem() throws Exception {
+        Set<String> items = declared("items", "items");
+        List<String> bad = new ArrayList<>();
+        boolean launcher = false;
+        for (MobDef d : BundledMobContent.get().mobs.values()) {
+            BodySpec b = d.body();
+            if (b == null || !b.hideBase()) continue;
+            Class<?> type = d.entity().getEntityClass();
+            boolean vanillaRanged = d.attack() == AttackStyle.RANGED && d.attackElement() == Element.PHYSICAL
+                    && type != null && (AbstractSkeleton.class.isAssignableFrom(type) || Pillager.class.isAssignableFrom(type));
+            for (var e : d.equipment().entrySet()) {
+                EquipSpec s = e.getValue();
+                Material m = s.material() == null ? null : Material.matchMaterial(s.material());
+                if (m == null || !MobFactory.keptOnHiddenBase(e.getKey(), m) || s.model() != null || s.item() != null) {
+                    bad.add(d.id() + ": " + e.getKey() + " item on a hidden base (carry it in the rig instead)");
+                } else if (!vanillaRanged) {
+                    bad.add(d.id() + ": " + e.getKey() + " launcher kept but no vanilla ranged goal uses it");
+                } else {
+                    launcher = true;
+                }
+            }
+        }
+        if (launcher && !items.contains(MobFactory.HIDDEN_MODEL)) bad.add("pack lacks " + MobFactory.HIDDEN_MODEL);
         assertTrue(bad.isEmpty(), () -> String.join("\n", bad));
     }
 }

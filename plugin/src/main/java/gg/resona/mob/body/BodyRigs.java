@@ -333,7 +333,8 @@ public final class BodyRigs {
         // Spinning parts (rings, shards) are sent a target angle SPIN_PERIOD-ish ticks ahead and the client
         // interpolates the turn, instead of a packet every other tick while the mob stands still.
         boolean spinDue = r.spinPeriod > 0 && tick >= r.spinNext;
-        boolean attacking = tick < r.attackUntil || r.m.cast != null;
+        // vanilla ranged attackers: the whole bow draw / crossbow load shows the aiming frame, not only the release
+        boolean attacking = tick < r.attackUntil || r.m.cast != null || r.m.vanillaAttack && e.isHandRaised();
         boolean tint = tick < r.hurtUntil;
         int sent = 0;
         for (Slot sl : r.parts) {

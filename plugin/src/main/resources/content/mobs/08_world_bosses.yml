@@ -25,9 +25,9 @@ herald_of_silence:
   gold: [500, 900]
   aura: {particle: soul, count: 3, spread: 1.4, speed: 0.02}
   sounds:
-    ambient: {sound: block.bell.resonate, pitch: 0.5, volume: 2.0}
-    hurt: {sound: entity.iron_golem.hurt, pitch: 0.5}
-    death: {sound: block.bell.use, pitch: 0.5, volume: 3.0}
+    ambient: {sound: resona:mob.herald.ambient, volume: 2.0}
+    hurt: {sound: resona:mob.herald.hurt}
+    death: {sound: resona:mob.herald.death, volume: 3.0}
   spawn_particles: {particle: sonic_boom, count: 3, spread: 1.0, speed: 0.0}
   boss:
     arena: 48

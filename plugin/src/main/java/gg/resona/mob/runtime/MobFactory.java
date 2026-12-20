@@ -176,12 +176,38 @@ public final class MobFactory {
             eq.setItem(slot, null, true);
             eq.setDropChance(slot, 0f);
         }
+        boolean hidden = hidesBase(def);
         for (Map.Entry<EquipmentSlot, EquipSpec> en : def.equipment().entrySet()) {
             if (en.getKey() == EquipmentSlot.BODY && !e.canUseEquipmentSlot(en.getKey())) continue;
             ItemStack item = item(en.getValue(), en.getKey());
-            if (item != null) eq.setItem(en.getKey(), item, true);
+            if (item == null) continue;
+            if (hidden) {
+                // An invisible base still renders its equipment on the hidden vanilla bones (a floating axe or
+                // crossbow beside the rig): the rig draws the mob's weapon and head itself. Only the launcher the
+                // vanilla ranged goals check for stays in hand, drawn with the empty item model.
+                if (!keptOnHiddenBase(en.getKey(), item.getType())) continue;
+                if (rt.models.has(HIDDEN_MODEL)) item.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", HIDDEN_MODEL));
+            }
+            eq.setItem(en.getKey(), item, true);
         }
         body(e, def);
+    }
+
+    /** Item model that draws nothing (resourcepack/items/mob_hidden.yml). */
+    public static final String HIDDEN_MODEL = "mob/hidden";
+
+    /** Whether the mob's base entity will be invisible: its body hides the base and the rig's main model ships. */
+    private boolean hidesBase(MobDef def) {
+        gg.resona.mob.body.BodySpec b = def.body();
+        return b != null && b.hideBase() && !b.parts().isEmpty() && rt.models.has(b.parts().getFirst().model());
+    }
+
+    /**
+     * Equipment a hidden base keeps (drawn invisible): only a bow or crossbow in the main hand, which the vanilla
+     * skeleton/pillager ranged goals need to shoot at all. Everything else would float on the invisible bones.
+     */
+    public static boolean keptOnHiddenBase(EquipmentSlot slot, Material type) {
+        return slot == EquipmentSlot.HAND && (type == Material.BOW || type == Material.CROSSBOW);
     }
 
     /** Vanilla body tweaks of an original body (docs/modules/mob_bodies.md §4.1), only when its rig will be drawn. */

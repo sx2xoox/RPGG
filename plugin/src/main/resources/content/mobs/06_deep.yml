@@ -4,9 +4,9 @@ hollow_tendril:
   name: 공허 촉수
   entity: enderman
   sounds:
-    ambient: {sound: entity.enderman.ambient, pitch: 0.7}
-    hurt: {sound: entity.enderman.hurt, pitch: 0.7}
-    death: {sound: entity.enderman.death, pitch: 0.7}
+    ambient: {sound: resona:mob.void.ambient}
+    hurt: {sound: resona:mob.void.hurt}
+    death: {sound: resona:mob.void.death}
   level: [70, 78]
   hp: 1.1
   damage: 1.15
@@ -29,22 +29,21 @@ abyss_priest:
   name: 심연 사제
   entity: zombie_villager
   sounds:
-    ambient: {sound: entity.evoker.ambient}
-    hurt: {sound: entity.evoker.hurt}
-    death: {sound: entity.evoker.death}
+    ambient: {sound: resona:mob.priest.ambient}
+    hurt: {sound: resona:mob.priest.hurt}
+    death: {sound: resona:mob.priest.death}
   level: [72, 82]
   hp: 0.95
   damage: 1.15
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
   codex: cultist
-  equipment:
-    head: {material: paper, model: mob_body/abyss_priest_head}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.1
     parts:
       - {model: mob_body/abyss_priest_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_priest_rig_a, mob_body/abyss_priest_rig_b], attack: mob_body/abyss_priest_rig_atk}
+      - {model: mob_body/abyss_priest_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   resist: {void: 0.6}
   weakness: holy
   loot: zone_deep_normal
@@ -57,9 +56,9 @@ hollow_crawler:
   name: 벽거미
   entity: spider
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.8}
-    hurt: {sound: entity.spider.hurt, pitch: 0.8}
-    death: {sound: entity.spider.death, pitch: 0.8}
+    ambient: {sound: resona:mob.chitin.ambient}
+    hurt: {sound: resona:mob.chitin.hurt}
+    death: {sound: resona:mob.chitin.death}
   level: [70, 80]
   hp: 1.0
   damage: 1.1
@@ -82,9 +81,9 @@ null_ooze:
   name: 돌 삼키는 점액
   entity: slime
   sounds:
-    ambient: {sound: entity.slime.squish, pitch: 0.8}
-    hurt: {sound: entity.slime.hurt, pitch: 0.8}
-    death: {sound: entity.slime.death, pitch: 0.8}
+    ambient: {sound: resona:mob.ooze.ambient, pitch: 0.85}
+    hurt: {sound: resona:mob.ooze.hurt, pitch: 0.85}
+    death: {sound: resona:mob.ooze.death, pitch: 0.85}
   size: 3
   level: [72, 80]
   hp: 1.1
@@ -106,22 +105,20 @@ entranced_miner:
   name: 홀린 광부
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.02}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.02}
+    death: {sound: resona:mob.ghoul.death, pitch: 1.02}
   level: [70, 79]
   hp: 1.15
   damage: 1.1
   codex: undead
-  equipment:
-    main_hand: {material: iron_pickaxe, model: mob/miner_pick_cracked}
-    head: {material: leather_helmet, dye: "#3a3346", model: mob_body/miner_lamp_helm}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/entranced_miner_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/entranced_miner_rig_a, mob_body/entranced_miner_rig_b], attack: mob_body/entranced_miner_rig_atk}
       - {model: mob_body/miner_crystals, at: [0, 1.53, 0], scale: 1}
+      - {model: mob_body/miner_lamp_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   weakness: holy
   loot: zone_deep_normal
   lore:
@@ -131,9 +128,9 @@ hollow_boar:
   name: 벼랑 멧돼지
   entity: zoglin
   sounds:
-    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
-    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
-    death: {sound: entity.hoglin.death, pitch: 0.85}
+    ambient: {sound: resona:mob.boar.ambient, pitch: 0.85}
+    hurt: {sound: resona:mob.boar.hurt, pitch: 0.85}
+    death: {sound: resona:mob.boar.death, pitch: 0.85}
   level: [74, 84]
   hp: 1.3
   damage: 1.15
@@ -153,17 +150,14 @@ abyss_archer:
   name: 갱도 궁수
   entity: skeleton
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.9}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.9}
-    death: {sound: entity.vindicator.death, pitch: 0.9}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.07}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.07}
+    death: {sound: resona:mob.ghoul.death, pitch: 1.07}
   level: [76, 85]
   hp: 0.85
   damage: 1.15
   attack: {style: ranged, element: void, range: 16, interval: 1.8}
   codex: undead
-  equipment:
-    main_hand: {material: bow, model: mob/void_bow}
-    head: {material: leather_helmet, dye: "#2b2238", model: mob_body/abyss_archer_head}
   weakness: holy
   loot: zone_deep_normal
   lore:
@@ -175,13 +169,14 @@ abyss_archer:
     shadow: 0.45
     parts:
       - {model: mob_body/abyss_archer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_archer_rig_a, mob_body/abyss_archer_rig_b], attack: mob_body/abyss_archer_rig_atk}
+      - {model: mob_body/abyss_archer_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
 abyss_hierarch:
   name: 심연 대사제
   entity: zombie_villager
   sounds:
-    ambient: {sound: entity.evoker.ambient}
-    hurt: {sound: entity.evoker.hurt}
-    death: {sound: entity.evoker.death}
+    ambient: {sound: resona:mob.priest.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.priest.hurt, pitch: 0.9}
+    death: {sound: resona:mob.priest.death, pitch: 0.9}
   rank: elite
   level: [80, 85]
   hp: 1.1
@@ -189,14 +184,13 @@ abyss_hierarch:
   scale: 1.3
   attack: {style: caster, element: void, range: 13, interval: 1.8, model: mob/orb_void}
   codex: cultist
-  equipment:
-    head: {material: paper, model: mob_body/abyss_hierarch_head}
   body:
     hide_base: true
     shadow: 0.45
     plate_lift: 0.7
     parts:
       - {model: mob_body/abyss_hierarch_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/abyss_hierarch_rig_a, mob_body/abyss_hierarch_rig_b], attack: mob_body/abyss_hierarch_rig_atk}
+      - {model: mob_body/abyss_hierarch_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   resist: {void: 0.5}
   weakness: holy
   loot: zone_deep_elite
@@ -211,9 +205,9 @@ tendril_mass:
   name: 공허 촉수 군체
   entity: enderman
   sounds:
-    ambient: {sound: entity.enderman.ambient, pitch: 0.7}
-    hurt: {sound: entity.enderman.hurt, pitch: 0.7}
-    death: {sound: entity.enderman.death, pitch: 0.7}
+    ambient: {sound: resona:mob.void.ambient, pitch: 0.85}
+    hurt: {sound: resona:mob.void.hurt, pitch: 0.85}
+    death: {sound: resona:mob.void.death, pitch: 0.85}
   rank: elite
   level: [80, 85]
   hp: 1.25
@@ -256,9 +250,9 @@ devourer_amur:
   loot: zone_deep_boss
   gold: [300, 480]
   sounds:
-    ambient: {sound: entity.ravager.ambient, pitch: 0.6, volume: 1.6}
-    hurt: {sound: entity.ravager.hurt, pitch: 0.6}
-    death: {sound: entity.ravager.death, pitch: 0.5, volume: 2.0}
+    ambient: {sound: resona:mob.behemoth.ambient, volume: 1.6}
+    hurt: {sound: resona:mob.behemoth.hurt}
+    death: {sound: resona:mob.behemoth.death, volume: 2.0}
   spawn_particles: {particle: reverse_portal, count: 80, spread: 2.0, speed: 0.1}
   boss:
     arena: 34

@@ -64,6 +64,14 @@ public final class MobModule implements RpgModule, Listener {
         } catch (Exception ex) {
             plugin.getLogger().log(Level.WARNING, "Could not read bundled resource pack models", ex);
         }
+        java.util.Set<String> packSounds;
+        try (InputStream pack = plugin.getResource("pack/resona-pack.zip")) {
+            packSounds = gg.resona.mob.content.PackSounds.read(pack);
+        } catch (Exception ex) {
+            packSounds = java.util.Set.of();
+            plugin.getLogger().log(Level.WARNING, "Could not read bundled resource pack sounds", ex);
+        }
+        final java.util.Set<String> customSounds = packSounds;
         engine = new MobEngine(rt);
         natural = new NaturalSpawnControl(rt, engine.factory::isSpawning);
         listener = new MobListener(engine, natural);
@@ -92,6 +100,8 @@ public final class MobModule implements RpgModule, Listener {
 
             @Override
             public boolean sound(Key key) {
+                // resona: voices live only in the pack's sounds.json; vanilla keys must be real registry sounds
+                if (!Key.MINECRAFT_NAMESPACE.equals(key.namespace())) return customSounds.contains(key.asString());
                 return Registry.SOUNDS.get(new NamespacedKey(key.namespace(), key.value())) != null;
             }
 

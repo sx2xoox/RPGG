@@ -4,9 +4,9 @@ rust_golem:
   name: 녹슨 골렘
   entity: iron_golem
   sounds:
-    ambient: {sound: entity.iron_golem.hurt, pitch: 0.7}
-    hurt: {sound: entity.iron_golem.hurt, pitch: 0.7}
-    death: {sound: entity.iron_golem.death, pitch: 0.7}
+    ambient: {sound: resona:mob.rust.ambient}
+    hurt: {sound: resona:mob.rust.hurt}
+    death: {sound: resona:mob.rust.death}
   level: [13, 20]
   hp: 1.5
   damage: 1.1
@@ -29,9 +29,9 @@ cog_spider:
   name: 톱니 거미
   entity: spider
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.8}
-    hurt: {sound: entity.spider.hurt, pitch: 0.8}
-    death: {sound: entity.spider.death, pitch: 0.8}
+    ambient: {sound: resona:mob.clockwork.ambient}
+    hurt: {sound: resona:mob.clockwork.hurt}
+    death: {sound: resona:mob.clockwork.death}
   level: [12, 20]
   hp: 0.85
   damage: 1.0
@@ -52,9 +52,9 @@ rust_ooze:
   name: 녹물 점액
   entity: slime
   sounds:
-    ambient: {sound: entity.slime.squish, pitch: 0.8}
-    hurt: {sound: entity.slime.hurt, pitch: 0.8}
-    death: {sound: entity.slime.death, pitch: 0.8}
+    ambient: {sound: resona:mob.ooze.ambient}
+    hurt: {sound: resona:mob.ooze.hurt}
+    death: {sound: resona:mob.ooze.death}
   size: 3
   level: [12, 18]
   hp: 1.0
@@ -74,22 +74,20 @@ rusted_logger:
   name: 녹슨 벌목꾼
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient}
+    hurt: {sound: resona:mob.ghoul.hurt}
+    death: {sound: resona:mob.ghoul.death}
   level: [14, 22]
   hp: 1.1
   damage: 1.1
   codex: undead
-  equipment:
-    main_hand: {material: iron_axe, model: mob/rust_felling_axe}
-    head: {material: leather_helmet, dye: "#5d3a1f", model: mob_body/rusted_logger_head}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/rusted_logger_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rusted_logger_rig_a, mob_body/rusted_logger_rig_b], attack: mob_body/rusted_logger_rig_atk}
       - {model: mob_body/rusted_logger_bark, at: [0.36, 1.84, 0.0], scale: 0.7}
+      - {model: mob_body/rusted_logger_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   loot: zone_rustwood_normal
   lore:
     - "숲이 쇠로 변하던 해에 일하던 벌목 조. 도끼 날만큼은 아직 반짝인다."
@@ -98,9 +96,9 @@ clockwork_beetle:
   name: 태엽 딱정벌레
   entity: endermite
   sounds:
-    ambient: {sound: entity.silverfish.ambient, pitch: 1.3}
-    hurt: {sound: entity.silverfish.hurt, pitch: 1.3}
-    death: {sound: entity.silverfish.death, pitch: 1.3}
+    ambient: {sound: resona:mob.clockwork.ambient, pitch: 1.2}
+    hurt: {sound: resona:mob.clockwork.hurt, pitch: 1.2}
+    death: {sound: resona:mob.clockwork.death, pitch: 1.2}
   level: [15, 23]
   hp: 0.7
   damage: 0.9
@@ -121,9 +119,9 @@ cog_hound:
   name: 벌목장 들개
   entity: wolf
   sounds:
-    ambient: {sound: entity.wolf.ambient, pitch: 0.8}
-    hurt: {sound: entity.wolf.hurt, pitch: 0.8}
-    death: {sound: entity.wolf.death, pitch: 0.8}
+    ambient: {sound: resona:mob.hound.ambient}
+    hurt: {sound: resona:mob.hound.hurt}
+    death: {sound: resona:mob.hound.death}
   level: [16, 24]
   hp: 0.95
   damage: 1.1
@@ -144,17 +142,16 @@ rust_sentry:
   name: 망루지기
   entity: skeleton
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.9}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.9}
-    death: {sound: entity.vindicator.death, pitch: 0.9}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.06}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.06}
+    death: {sound: resona:mob.ghoul.death, pitch: 1.06}
   level: [18, 25]
   hp: 0.8
   damage: 1.0
   attack: ranged
   codex: undead
   equipment:
-    main_hand: {material: bow, model: mob/rust_longbow}
-    head: {material: chainmail_helmet, model: mob_body/rust_cog_helm}
+    main_hand: {material: bow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   loot: zone_rustwood_normal
   lore:
     - "벌목장 망루를 아직도 지킨다. 누구를 위해서인지는 본인도 모르는 눈치다."
@@ -165,13 +162,14 @@ rust_sentry:
     shadow: 0.45
     parts:
       - {model: mob_body/rust_sentry_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/rust_sentry_rig_a, mob_body/rust_sentry_rig_b], attack: mob_body/rust_sentry_rig_atk}
+      - {model: mob_body/rust_cog_helm, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
 scrap_colossus:
   name: 고철 거인
   entity: iron_golem
   sounds:
-    ambient: {sound: entity.iron_golem.hurt, pitch: 0.7}
-    hurt: {sound: entity.iron_golem.hurt, pitch: 0.7}
-    death: {sound: entity.iron_golem.death, pitch: 0.7}
+    ambient: {sound: resona:mob.colossus.ambient}
+    hurt: {sound: resona:mob.colossus.hurt}
+    death: {sound: resona:mob.colossus.death}
   rank: elite
   level: [20, 25]
   hp: 1.2
@@ -197,18 +195,15 @@ logger_foreman:
   name: 벌목 조장
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.75}
-    hurt: {sound: entity.vindicator.hurt, pitch: 0.75}
-    death: {sound: entity.vindicator.death, pitch: 0.75}
+    ambient: {sound: resona:mob.ghoul.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.9}
+    death: {sound: resona:mob.ghoul.death, pitch: 0.9}
   rank: elite
   level: [18, 25]
   hp: 1.1
   damage: 1.2
   scale: 1.3
   codex: undead
-  equipment:
-    main_hand: {material: iron_axe, model: mob/rust_greataxe}
-    head: {material: leather_helmet, dye: "#3f2a18", model: mob_body/logger_foreman_head}
   loot: zone_rustwood_elite
   gold: [12, 20]
   abilities:
@@ -223,6 +218,7 @@ logger_foreman:
     shadow: 0.45
     parts:
       - {model: mob_body/logger_foreman_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/logger_foreman_rig_a, mob_body/logger_foreman_rig_b], attack: mob_body/logger_foreman_rig_atk}
+      - {model: mob_body/logger_foreman_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
 cog_queen_clocara:
   name: 톱니 여왕 클로카라
   entity: spider
@@ -243,9 +239,9 @@ cog_queen_clocara:
   loot: zone_rustwood_boss
   gold: [80, 130]
   sounds:
-    ambient: {sound: entity.spider.ambient, pitch: 0.6, volume: 1.4}
-    hurt: {sound: entity.spider.hurt, pitch: 0.6}
-    death: {sound: entity.spider.death, pitch: 0.5, volume: 1.6}
+    ambient: {sound: resona:mob.clockwork.ambient, pitch: 0.82, volume: 1.4}
+    hurt: {sound: resona:mob.clockwork.hurt, pitch: 0.82}
+    death: {sound: resona:mob.clockwork.death, pitch: 0.82, volume: 1.6}
   spawn_particles: {particle: crit, count: 40, spread: 1.5, speed: 0.2}
   boss:
     arena: 30

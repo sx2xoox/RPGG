@@ -7,16 +7,17 @@ Fails (exit 1) if any of the 99 content mobs:
     resourcepack/models/ (a missing main model leaves the vanilla base visible at runtime,
     BodyRigs.drawable; a missing side part silently drops that part),
   - wears an equipment shell asset (chest/legs/feet/body `asset:` - a vanilla-posed layer),
-  - wears equipment without a custom model (the vanilla carrier item would show), or whose
-    equipment model has no item definition in resourcepack/items/ (runtime falls back to the
-    vanilla carrier, EquipSpec) - except the two crossbowmen below, whose vanilla crossbow
-    is kept on purpose for the pillager aim pose (mob_bodies.md §6.9),
+  - shows any vanilla item on its hidden base: a hidden (invisible) base still renders its equipment on the
+    invisible vanilla bones (a floating axe / crossbow / helmet beside the rig), so weapons and heads are carried
+    by the rig itself (mob_bodies_weapons.py, neck parts; mob_bodies.md §6.11). The only equipment allowed is a
+    plain bow / crossbow in main_hand (no model) on a vanilla-ranged mob (skeleton / pillager base, ranged, physical
+    element): the vanilla ranged goal needs it, and MobFactory draws it with the empty `mob/hidden` model, which
+    must be declared in resourcepack/items/,
   - has no walk frame and no squash/bob movement, or no attack frame on any part
     (documented exceptions below: squash oozes move by squash, the beetle/echo have no
     attack pose by design - see mob_bodies.md §7).
 
-Head-slot 3D models and hand weapons are allowed (they render on the hidden base and are
-custom models, not vanilla body/pose). Run: python3 tools/pack/audit_mob_bodies.py
+Run: python3 tools/pack/audit_mob_bodies.py
 """
 from __future__ import annotations
 
@@ -33,8 +34,17 @@ MODELS = ROOT / "resourcepack" / "models"
 NO_WALK_OK = {"rust_ooze", "rust_ooze_verdigris", "ember_ooze", "ember_ooze_swollen",
               "null_ooze", "null_ooze_clear"}  # squash: true
 NO_ATTACK_OK = NO_WALK_OK | {"clockwork_beetle", "hush_echo"}  # spin key / bob scroll
-# vanilla crossbow kept for the aim pose (mob_bodies.md §6.9); the only vanilla item left on a mob
-VANILLA_EQUIPMENT_OK = {"field_bandit_archer", "hush_crossbowman"}
+# launchers the vanilla ranged goals check for (MobBrain.vanillaAttack / MobFactory.keptOnHiddenBase)
+LAUNCHERS = {"bow", "crossbow"}
+RANGED_BASES = {"skeleton", "stray", "bogged", "wither_skeleton", "pillager"}
+HIDDEN_MODEL = "mob/hidden"
+
+
+def vanilla_ranged(v: dict) -> bool:
+    a = v.get("attack")
+    style = a if isinstance(a, str) else (a or {}).get("style") if isinstance(a, dict) else None
+    element = (a or {}).get("element", "physical") if isinstance(a, dict) else "physical"
+    return style == "ranged" and element == "physical" and v.get("entity") in RANGED_BASES
 
 
 def model_exists(model_id: str) -> bool:
@@ -66,6 +76,7 @@ def main() -> int:
                 mobs[k] = v
     item_defs = item_definitions()
     problems: list[str] = []
+    launchers = 0
     for ident, v in sorted(mobs.items()):
         body = v.get("body") or {}
         if body.get("hide_base") is False:
@@ -75,14 +86,16 @@ def main() -> int:
             problems.append(f"{ident}: no body parts")
             continue
         for slot, spec in (v.get("equipment") or {}).items():
-            if isinstance(spec, dict) and spec.get("asset"):
+            spec = {"material": spec} if isinstance(spec, str) else (spec or {})
+            if spec.get("asset"):
                 problems.append(f"{ident}: equipment shell asset {spec['asset']} on {slot}")
-            elif isinstance(spec, dict) and spec.get("model"):
-                if spec["model"] not in item_defs and not model_exists(spec["model"]):
-                    problems.append(f"{ident}: equipment model {spec['model']} on {slot} has no "
-                                    "item definition - vanilla carrier would show")
-            elif ident not in VANILLA_EQUIPMENT_OK:
-                problems.append(f"{ident}: equipment on {slot} has no custom model - vanilla item visible")
+            elif (slot != "main_hand" or spec.get("material") not in LAUNCHERS or spec.get("model")
+                  or spec.get("item")):
+                problems.append(f"{ident}: {slot} item would show on the hidden base - carry it in the rig")
+            elif not vanilla_ranged(v):
+                problems.append(f"{ident}: {slot} launcher kept but no vanilla ranged goal uses it")
+            else:
+                launchers += 1
         main_part = parts[0]
         for part in parts:
             for model_id in [part.get("model")] + list(part.get("walk") or []) + [part.get("attack")]:
@@ -93,13 +106,16 @@ def main() -> int:
             problems.append(f"{ident}: no walk frames and no squash/bob")
         if not any(p.get("attack") for p in parts) and ident not in NO_ATTACK_OK:
             problems.append(f"{ident}: no attack/cast frame on any part")
+    if launchers and HIDDEN_MODEL not in item_defs:
+        problems.append(f"{HIDDEN_MODEL} is not declared in resourcepack/items/ - kept launchers would show")
     print(f"audited {len(mobs)} mobs")
     if problems:
         print(f"{len(problems)} problem(s):")
         for p in problems:
             print(f"  - {p}")
         return 1
-    print("OK: 0 mobs show a vanilla body/pose; all rigs have walk + attack/cast frames "
+    print(f"OK: 0 mobs show a vanilla body/pose/item ({launchers} launchers kept invisible for vanilla ranged AI); "
+          "all rigs have walk + attack/cast frames "
           f"(exceptions: {len(NO_ATTACK_OK)} squash/spin/bob mobs, see docstring)")
     return 0
 

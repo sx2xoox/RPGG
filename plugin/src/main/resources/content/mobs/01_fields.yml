@@ -7,9 +7,9 @@ echo_rat:
   name: 메아리 들쥐
   entity: silverfish
   sounds:
-    ambient: {sound: entity.silverfish.ambient, pitch: 0.9}
-    hurt: {sound: entity.silverfish.hurt, pitch: 0.9}
-    death: {sound: entity.silverfish.death, pitch: 0.9}
+    ambient: {sound: resona:mob.vermin.ambient}
+    hurt: {sound: resona:mob.vermin.hurt}
+    death: {sound: resona:mob.vermin.death}
   level: [1, 5]
   hp: 0.45
   damage: 0.7
@@ -29,22 +29,20 @@ field_bandit:
   name: 들판 도적
   entity: piglin_brute
   sounds:
-    ambient: {sound: entity.vindicator.ambient}
-    hurt: {sound: entity.vindicator.hurt}
-    death: {sound: entity.vindicator.death}
+    ambient: {sound: resona:mob.brigand.ambient}
+    hurt: {sound: resona:mob.brigand.hurt}
+    death: {sound: resona:mob.brigand.death}
   level: [3, 9]
   hp: 0.65
   damage: 0.9
   codex: humanoid
-  equipment:
-    main_hand: {material: iron_sword, model: mob/bandit_dagger}
-    head: {material: leather_helmet, dye: "#5c3323", model: mob_body/field_bandit_head}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/field_bandit_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/field_bandit_rig_a, mob_body/field_bandit_rig_b], attack: mob_body/field_bandit_rig_atk}
       - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
+      - {model: mob_body/field_bandit_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   loot: zone_fields_normal
   abilities:
     - {id: lunge, type: charge, cooldown: 12, cast: 0.8, coefficient: 1.3, length: 8, speed: 0.9, range: [4, 9]}
@@ -55,17 +53,16 @@ field_bandit_archer:
   name: 들판 도적 석궁수
   entity: pillager
   sounds:
-    ambient: {sound: entity.pillager.ambient, pitch: 0.9}
-    hurt: {sound: entity.pillager.hurt, pitch: 0.9}
-    death: {sound: entity.pillager.death, pitch: 0.9}
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 1.06}
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 1.06}
+    death: {sound: resona:mob.brigand.death, pitch: 1.06}
   level: [4, 10]
   hp: 0.5
   damage: 0.85
   attack: ranged
   codex: humanoid
   equipment:
-    main_hand: crossbow
-    head: {material: leather_helmet, dye: "#cfb68b", model: mob_body/bandit_archer_hat}
+    main_hand: {material: crossbow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   body:
     hide_base: true
     shadow: 0.45
@@ -73,6 +70,7 @@ field_bandit_archer:
       - {model: mob_body/field_bandit_archer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/field_bandit_archer_rig_a, mob_body/field_bandit_archer_rig_b], attack: mob_body/field_bandit_archer_rig_atk}
       - {model: mob_body/bandit_cape, at: [0, 1.42, 0], scale: 1}
       - {model: mob_body/bandit_quiver, at: [0.05, 1.1, -0.28], scale: 1}
+      - {model: mob_body/bandit_archer_hat, at: [0, 1.76875, 0], scale: 0.775}
   loot: zone_fields_normal
   lore:
     - "볼트를 아끼느라 두 번 쏠 걸 한 번만 쏜다. 그 한 번이 꽤 아프다."
@@ -81,9 +79,9 @@ breeze_hawk:
   name: 바람결 매
   entity: phantom
   sounds:
-    ambient: {sound: entity.phantom.ambient, pitch: 0.85}
-    hurt: {sound: entity.phantom.hurt, pitch: 0.85}
-    death: {sound: entity.phantom.death, pitch: 0.85}
+    ambient: {sound: resona:mob.raptor.ambient}
+    hurt: {sound: resona:mob.raptor.hurt}
+    death: {sound: resona:mob.raptor.death}
   level: [5, 11]
   hp: 0.55
   damage: 0.9
@@ -103,9 +101,9 @@ song_boar:
   name: 노래하는 멧돼지
   entity: hoglin
   sounds:
-    ambient: {sound: entity.hoglin.ambient, pitch: 0.85}
-    hurt: {sound: entity.hoglin.hurt, pitch: 0.85}
-    death: {sound: entity.hoglin.death, pitch: 0.85}
+    ambient: {sound: resona:mob.boar.ambient}
+    hurt: {sound: resona:mob.boar.hurt}
+    death: {sound: resona:mob.boar.death}
   level: [6, 12]
   hp: 0.9
   damage: 1.0
@@ -126,9 +124,9 @@ reed_wisp:
   name: 갈대피리 도깨비불
   entity: allay
   sounds:
-    ambient: {sound: entity.allay.ambient_without_item, pitch: 1.2}
-    hurt: {sound: entity.allay.hurt, pitch: 1.2}
-    death: {sound: entity.allay.death, pitch: 1.2}
+    ambient: {sound: resona:mob.wisp.ambient}
+    hurt: {sound: resona:mob.wisp.hurt}
+    death: {sound: resona:mob.wisp.death}
   level: [7, 12]
   hp: 0.45
   damage: 0.9
@@ -151,23 +149,21 @@ scarecrow_sentinel:
   name: 허수아비 파수꾼
   entity: zombie
   sounds:
-    ambient: {sound: entity.vindicator.ambient, pitch: 0.7}
-    hurt: {sound: block.hay.break, pitch: 0.7}
-    death: {sound: block.hay.break, pitch: 0.7}
+    ambient: {sound: resona:mob.scarecrow.ambient}
+    hurt: {sound: resona:mob.scarecrow.hurt}
+    death: {sound: resona:mob.scarecrow.death}
   level: [8, 12]
   hp: 0.85
   damage: 1.0
   speed: 0.85
   codex: construct
-  equipment:
-    head: {material: leather_helmet, dye: "#8a6a3b", model: mob_body/scarecrow_head}
-    main_hand: {material: wooden_hoe, model: mob/scarecrow_pitchfork}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/scarecrow_sentinel_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/scarecrow_sentinel_rig_a, mob_body/scarecrow_sentinel_rig_b], attack: mob_body/scarecrow_sentinel_rig_atk}
       - {model: mob_body/scarecrow_pole, at: [0, 1.42, -0.18], scale: 1}
+      - {model: mob_body/scarecrow_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   resist: {fire: 1.4}
   loot: zone_fields_normal
   abilities:
@@ -181,24 +177,22 @@ bandit_captain:
   name: 들판 도적 두목
   entity: piglin_brute
   sounds:
-    ambient: {sound: entity.vindicator.ambient}
-    hurt: {sound: entity.vindicator.hurt}
-    death: {sound: entity.vindicator.death}
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 0.9}
+    death: {sound: resona:mob.brigand.death, pitch: 0.9}
   rank: elite
   level: [10, 12]
   hp: 0.85
   damage: 1.0
   scale: 1.15
   codex: humanoid
-  equipment:
-    main_hand: {material: iron_axe, model: mob/bandit_cleaver}
-    head: {material: leather_helmet, dye: "#8e593b", model: mob_body/bandit_captain_head}
   body:
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/bandit_captain_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_captain_rig_a, mob_body/bandit_captain_rig_b], attack: mob_body/bandit_captain_rig_atk}
       - {model: mob_body/bandit_captain_mantle, at: [0, 1.42, 0], scale: 1}
+      - {model: mob_body/bandit_captain_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   loot: zone_fields_elite
   gold: [6, 12]
   abilities:
@@ -211,9 +205,9 @@ old_ram:
   name: 금간뿔 숫양
   entity: goat
   sounds:
-    ambient: {sound: entity.goat.ambient, pitch: 0.85}
-    hurt: {sound: entity.goat.hurt, pitch: 0.85}
-    death: {sound: entity.goat.death, pitch: 0.85}
+    ambient: {sound: resona:mob.ram.ambient, pitch: 0.9}
+    hurt: {sound: resona:mob.ram.hurt, pitch: 0.9}
+    death: {sound: resona:mob.ram.death, pitch: 0.9}
   rank: elite
   level: [9, 12]
   hp: 0.9
@@ -243,9 +237,9 @@ bandit_king_bran:
   name: 도적왕 브란
   entity: piglin_brute
   sounds:
-    ambient: {sound: entity.vindicator.ambient}
-    hurt: {sound: entity.vindicator.hurt}
-    death: {sound: entity.vindicator.death}
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 0.8}
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 0.8}
+    death: {sound: resona:mob.brigand.death, pitch: 0.8}
   rank: boss
   level: [12, 12]
   hp: 1.0
@@ -253,9 +247,6 @@ bandit_king_bran:
   scale: 1.5
   codex: humanoid
   color: legendary
-  equipment:
-    main_hand: {material: iron_axe, model: mob/bran_cleaver}
-    head: {material: leather_helmet, dye: "#6b3e2a", model: mob_body/bran_head}
   body:
     hide_base: true
     shadow: 0.5
@@ -263,6 +254,7 @@ bandit_king_bran:
     parts:
       - {model: mob_body/bandit_king_bran_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/bandit_king_bran_rig_a, mob_body/bandit_king_bran_rig_b], attack: mob_body/bandit_king_bran_rig_atk}
       - {model: mob_body/bran_frame, at: [0, 1.1, -0.25], scale: 1}
+      - {model: mob_body/bran_head, at: [0, 1.75, 0], scale: 1.0, neck: [0, 1.5, 0]}
   loot: zone_fields_boss
   gold: [40, 70]
   spawn_particles: {particle: cloud, count: 30, spread: 1.0, speed: 0.05}
