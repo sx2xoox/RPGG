@@ -1,0 +1,198 @@
+# Dunes monster remake (tools/pack/art/mob_remake_dunes.py, docs/modules/mob_remake.md): one standalone rig
+# model per monster, head / limbs / props baked into every frame.
+items:
+  mob_body/glass_wraith_rm:            # glass wraith: cracked bottle torso with trapped sand storm, mirror-shard face, glass talons, sand vortex tail
+    type: model
+    model: mob_body/glass_wraith_rm
+    textures: {"0": {png: item/mob_body/glass_wraith_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_wraith_rm_b:            # glass wraith: cracked bottle torso with trapped sand storm, mirror-shard face, glass talons, sand vortex tail
+    type: model
+    model: mob_body/glass_wraith_rm_b
+    textures: {"0": {png: item/mob_body/glass_wraith_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_wraith_rm_atk:            # glass wraith: cracked bottle torso with trapped sand storm, mirror-shard face, glass talons, sand vortex tail
+    type: model
+    model: mob_body/glass_wraith_rm_atk
+    textures: {"0": {png: item/mob_body/glass_wraith_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord_rm:            # wraith lord: bigger glass wraith, stained-glass mantle, prism crown, glowing heart
+    type: model
+    model: mob_body/wraith_lord_rm
+    textures: {"0": {png: item/mob_body/wraith_lord_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord_rm_b:            # wraith lord: bigger glass wraith, stained-glass mantle, prism crown, glowing heart
+    type: model
+    model: mob_body/wraith_lord_rm_b
+    textures: {"0": {png: item/mob_body/wraith_lord_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord_rm_atk:            # wraith lord: bigger glass wraith, stained-glass mantle, prism crown, glowing heart
+    type: model
+    model: mob_body/wraith_lord_rm_atk
+    textures: {"0": {png: item/mob_body/wraith_lord_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/wraith_lord_orbit_rm:            # wraith lord orbit: four mirror shards circling (spin part)
+    type: model
+    model: mob_body/wraith_lord_orbit_rm
+    textures: {"0": {png: item/mob_body/wraith_lord_orbit_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_rm:            # laughing whirl: sand funnel, hooded sand cloud, grinning porcelain mask, sand arms
+    type: model
+    model: mob_body/sand_breeze_rm
+    textures: {"0": {png: item/mob_body/sand_breeze_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_rm_b:            # laughing whirl: sand funnel, hooded sand cloud, grinning porcelain mask, sand arms
+    type: model
+    model: mob_body/sand_breeze_rm_b
+    textures: {"0": {png: item/mob_body/sand_breeze_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_rm_atk:            # laughing whirl: sand funnel, hooded sand cloud, grinning porcelain mask, sand arms
+    type: model
+    model: mob_body/sand_breeze_rm_atk
+    textures: {"0": {png: item/mob_body/sand_breeze_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sand_breeze_band_rm:            # laughing whirl ribbon: three uneven sand arcs (spin part)
+    type: model
+    model: mob_body/sand_breeze_band_rm
+    textures: {"0": {png: item/mob_body/sand_breeze_band_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mirror_queen_isera_rm:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
+    type: model
+    model: mob_body/mirror_queen_isera_rm
+    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mirror_queen_isera_rm_a:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
+    type: model
+    model: mob_body/mirror_queen_isera_rm_a
+    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mirror_queen_isera_rm_b:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
+    type: model
+    model: mob_body/mirror_queen_isera_rm_b
+    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/mirror_queen_isera_rm_atk:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
+    type: model
+    model: mob_body/mirror_queen_isera_rm_atk
+    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_sniper_rm:            # dune ambusher: sand cloth and strips, brass goggles, glass longbow
+    type: model
+    model: mob_body/dune_sniper_rm
+    textures: {"0": {png: item/mob_body/dune_sniper_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_sniper_rm_a:            # dune ambusher: sand cloth and strips, brass goggles, glass longbow
+    type: model
+    model: mob_body/dune_sniper_rm_a
+    textures: {"0": {png: item/mob_body/dune_sniper_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_sniper_rm_b:            # dune ambusher: sand cloth and strips, brass goggles, glass longbow
+    type: model
+    model: mob_body/dune_sniper_rm_b
+    textures: {"0": {png: item/mob_body/dune_sniper_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_sniper_rm_atk:            # dune ambusher: sand cloth and strips, brass goggles, glass longbow
+    type: model
+    model: mob_body/dune_sniper_rm_atk
+    textures: {"0": {png: item/mob_body/dune_sniper_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_salt_widow_rm:            # salt widow: black mourning dress crusting into salt, crystal veil, violet brooch
+    type: model
+    model: mob_body/rare_salt_widow_rm
+    textures: {"0": {png: item/mob_body/rare_salt_widow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_salt_widow_rm_a:            # salt widow: black mourning dress crusting into salt, crystal veil, violet brooch
+    type: model
+    model: mob_body/rare_salt_widow_rm_a
+    textures: {"0": {png: item/mob_body/rare_salt_widow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_salt_widow_rm_b:            # salt widow: black mourning dress crusting into salt, crystal veil, violet brooch
+    type: model
+    model: mob_body/rare_salt_widow_rm_b
+    textures: {"0": {png: item/mob_body/rare_salt_widow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_salt_widow_rm_atk:            # salt widow: black mourning dress crusting into salt, crystal veil, violet brooch
+    type: model
+    model: mob_body/rare_salt_widow_rm_atk
+    textures: {"0": {png: item/mob_body/rare_salt_widow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_rm:            # sand ghoul: hunched pilgrim corpse, hood dried to the skull, glass ribs, empty waterskin
+    type: model
+    model: mob_body/dune_ghoul_rm
+    textures: {"0": {png: item/mob_body/dune_ghoul_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_rm_a:            # sand ghoul: hunched pilgrim corpse, hood dried to the skull, glass ribs, empty waterskin
+    type: model
+    model: mob_body/dune_ghoul_rm_a
+    textures: {"0": {png: item/mob_body/dune_ghoul_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_rm_b:            # sand ghoul: hunched pilgrim corpse, hood dried to the skull, glass ribs, empty waterskin
+    type: model
+    model: mob_body/dune_ghoul_rm_b
+    textures: {"0": {png: item/mob_body/dune_ghoul_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_rm_atk:            # sand ghoul: hunched pilgrim corpse, hood dried to the skull, glass ribs, empty waterskin
+    type: model
+    model: mob_body/dune_ghoul_rm_atk
+    textures: {"0": {png: item/mob_body/dune_ghoul_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_waterbearer_rm:            # waterbearer ghoul: ochre robe, shoulder yoke with two clay jars, brass rings
+    type: model
+    model: mob_body/dune_ghoul_waterbearer_rm
+    textures: {"0": {png: item/mob_body/dune_ghoul_waterbearer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_waterbearer_rm_a:            # waterbearer ghoul: ochre robe, shoulder yoke with two clay jars, brass rings
+    type: model
+    model: mob_body/dune_ghoul_waterbearer_rm_a
+    textures: {"0": {png: item/mob_body/dune_ghoul_waterbearer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_waterbearer_rm_b:            # waterbearer ghoul: ochre robe, shoulder yoke with two clay jars, brass rings
+    type: model
+    model: mob_body/dune_ghoul_waterbearer_rm_b
+    textures: {"0": {png: item/mob_body/dune_ghoul_waterbearer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_ghoul_waterbearer_rm_atk:            # waterbearer ghoul: ochre robe, shoulder yoke with two clay jars, brass rings
+    type: model
+    model: mob_body/dune_ghoul_waterbearer_rm_atk
+    textures: {"0": {png: item/mob_body/dune_ghoul_waterbearer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_rm:            # glass jackal: deep-chested desert jackal, huge ears, prism quill crest
+    type: model
+    model: mob_body/glass_jackal_rm
+    textures: {"0": {png: item/mob_body/glass_jackal_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_rm_a:            # glass jackal: deep-chested desert jackal, huge ears, prism quill crest
+    type: model
+    model: mob_body/glass_jackal_rm_a
+    textures: {"0": {png: item/mob_body/glass_jackal_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_rm_b:            # glass jackal: deep-chested desert jackal, huge ears, prism quill crest
+    type: model
+    model: mob_body/glass_jackal_rm_b
+    textures: {"0": {png: item/mob_body/glass_jackal_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_rm_atk:            # glass jackal: deep-chested desert jackal, huge ears, prism quill crest
+    type: model
+    model: mob_body/glass_jackal_rm_atk
+    textures: {"0": {png: item/mob_body/glass_jackal_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_spotted_rm:            # spotted jackal: dark-spotted pale coat, gold earring
+    type: model
+    model: mob_body/glass_jackal_spotted_rm
+    textures: {"0": {png: item/mob_body/glass_jackal_spotted_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_spotted_rm_a:            # spotted jackal: dark-spotted pale coat, gold earring
+    type: model
+    model: mob_body/glass_jackal_spotted_rm_a
+    textures: {"0": {png: item/mob_body/glass_jackal_spotted_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_spotted_rm_b:            # spotted jackal: dark-spotted pale coat, gold earring
+    type: model
+    model: mob_body/glass_jackal_spotted_rm_b
+    textures: {"0": {png: item/mob_body/glass_jackal_spotted_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/glass_jackal_spotted_rm_atk:            # spotted jackal: dark-spotted pale coat, gold earring
+    type: model
+    model: mob_body/glass_jackal_spotted_rm_atk
+    textures: {"0": {png: item/mob_body/glass_jackal_spotted_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

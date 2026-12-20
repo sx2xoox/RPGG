@@ -26,7 +26,7 @@ frost_wolf:
     hide_base: true
     shadow: 0.4
     parts:
-      - {model: mob_body/frost_wolf_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_rig_a, mob_body/frost_wolf_rig_b], attack: mob_body/frost_wolf_rig_atk}
+      - {model: mob_body/frost_wolf_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_rm_a, mob_body/frost_wolf_rm, mob_body/frost_wolf_rm_b, mob_body/frost_wolf_rm], attack: mob_body/frost_wolf_rm_atk}
 hushed_knight:
   name: 무음 기사
   entity: skeleton
@@ -47,8 +47,7 @@ hushed_knight:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/hushed_knight_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hushed_knight_rig_a, mob_body/hushed_knight_rig_b], attack: mob_body/hushed_knight_rig_atk}
-      - {model: mob_body/hushed_knight_helm, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
+      - {model: mob_body/hushed_knight_rm, at: [0, 0.6875, 0], scale: 1, walk: [mob_body/hushed_knight_rm_a, mob_body/hushed_knight_rm_b], attack: mob_body/hushed_knight_rm_atk}
 snow_stalker:
   name: 뒷걸음 곰
   entity: polar_bear
@@ -66,9 +65,7 @@ snow_stalker:
     hide_base: true
     shadow: 0.6
     parts:
-      - {model: mob_body/snow_stalker_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/snow_stalker_rig_a, mob_body/snow_stalker_rig_b], attack: mob_body/snow_stalker_rig_atk}
-      - {model: mob_body/snow_stalker_mask, at: [0.0, 0.84, -0.81], scale: 1.0}
-      - {model: mob_body/snow_stalker_mane, at: [0.0, 1.19, -0.06], scale: 1.0}
+      - {model: mob_body/snow_stalker_rm, at: [0, 1.25, 0], scale: 1, walk: [mob_body/snow_stalker_rm_a, mob_body/snow_stalker_rm, mob_body/snow_stalker_rm_b, mob_body/snow_stalker_rm], attack: mob_body/snow_stalker_rm_atk}
   resist: {frost: 0.5}
   weakness: fire
   loot: zone_tundra_normal
@@ -99,8 +96,7 @@ frozen_chorister:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/frozen_chorister_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frozen_chorister_rig_a, mob_body/frozen_chorister_rig_b], attack: mob_body/frozen_chorister_rig_atk}
-      - {model: mob_body/chorister_head, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
+      - {model: mob_body/frozen_chorister_rm, at: [0, 0.875, 0], scale: 1, walk: [mob_body/frozen_chorister_rm_a, mob_body/frozen_chorister_rm_b], attack: mob_body/frozen_chorister_rm_atk}
 frosthorn_goat:
   name: 고드름뿔 산양
   entity: goat
@@ -119,8 +115,7 @@ frosthorn_goat:
     shadow: 0.45
     vanilla_horns: false
     parts:
-      - {model: mob_body/frosthorn_goat_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frosthorn_goat_rig_a, mob_body/frosthorn_goat_rig_b], attack: mob_body/frosthorn_goat_rig_atk}
-      - {model: mob_body/frosthorn_horns, at: [-0.03, 1.5625, 0.56], neck: [0, 0.625, 0]}
+      - {model: mob_body/frosthorn_goat_rm, at: [0, 0.75, 0], scale: 1, walk: [mob_body/frosthorn_goat_rm_a, mob_body/frosthorn_goat_rm_b], attack: mob_body/frosthorn_goat_rm_atk}
   resist: {frost: 0.6}
   loot: zone_tundra_normal
   abilities:
@@ -140,9 +135,12 @@ rime_wing:
   damage: 1.1
   scale: 1.2
   body:
+    hide_base: true
+    shadow: 0.0
+    death: fade
     pitch: true
     parts:
-      - {model: mob_body/rime_wing, at: [0, 0.25, 0], scale: 0.833, walk: [mob_body/rime_wing_up, mob_body/rime_wing_down], attack: mob_body/rime_wing_down}
+      - {model: mob_body/rime_wing_rm, at: [0, 0.25, 0], scale: 1, walk: [mob_body/rime_wing_rm, mob_body/rime_wing_rm_down], attack: mob_body/rime_wing_rm_atk}
   aggro: 18
   codex: spirit
   resist: {frost: 0.5}
@@ -173,8 +171,7 @@ frostbitten_pilgrim:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/frostbitten_pilgrim_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frostbitten_pilgrim_rig_a, mob_body/frostbitten_pilgrim_rig_b], attack: mob_body/frostbitten_pilgrim_rig_atk}
-      - {model: mob_body/frost_pilgrim_hood, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
+      - {model: mob_body/frostbitten_pilgrim_rm, at: [0, 1.0625, 0], scale: 1, walk: [mob_body/frostbitten_pilgrim_rm_a, mob_body/frostbitten_pilgrim_rm_b], attack: mob_body/frostbitten_pilgrim_rm_atk}
 hushed_captain:
   name: 무음 기사 단장
   entity: skeleton
@@ -189,10 +186,9 @@ hushed_captain:
   body:
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.35   # the frozen plume crest rises over the hitbox
+    plate_lift: 0.35
     parts:
-      - {model: mob_body/hushed_captain_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/hushed_captain_rig_a, mob_body/hushed_captain_rig_b], attack: mob_body/hushed_captain_rig_atk}
-      - {model: mob_body/hushed_captain_helm, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
+      - {model: mob_body/hushed_captain_rm, at: [0, 0.9375, 0], scale: 1, walk: [mob_body/hushed_captain_rm_a, mob_body/hushed_captain_rm_b], attack: mob_body/hushed_captain_rm_atk}
   weakness: holy
   loot: zone_tundra_elite
   gold: [30, 50]
@@ -221,9 +217,7 @@ pack_alpha:
     hide_base: true
     shadow: 0.4
     parts:
-      - {model: mob_body/pack_alpha_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/pack_alpha_rig_a, mob_body/pack_alpha_rig_b], attack: mob_body/pack_alpha_rig_atk}
-      - {model: mob_body/pack_alpha_collar, at: [0.0, 0.66, 0.34], scale: 1.0}
-      - {model: mob_body/pack_alpha_ears, at: [0.0, 0.65625, 0.4375], neck: [0.0, 0.65625, 0.4375]}
+      - {model: mob_body/pack_alpha_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/pack_alpha_rm_a, mob_body/pack_alpha_rm, mob_body/pack_alpha_rm_b, mob_body/pack_alpha_rm], attack: mob_body/pack_alpha_rm_atk}
   resist: {frost: 0.5}
   weakness: fire
   loot: zone_tundra_elite
@@ -249,12 +243,10 @@ silent_king_orvin:
   color: legendary
   body:
     hide_base: true
-    shadow: 0.45
+    shadow: 0.6
     plate_lift: 0.6
     parts:
-      - {model: mob_body/silent_king_orvin_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/silent_king_orvin_rig_a, mob_body/silent_king_orvin_rig_b], attack: mob_body/silent_king_orvin_rig_atk}
-      - {model: mob_body/orvin_ice, at: [0.30, 1.72, 0.0], scale: 1.0}
-      - {model: mob_body/orvin_helm, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
+      - {model: mob_body/silent_king_orvin_rm, at: [0, 1.4375, 0], scale: 1, walk: [mob_body/silent_king_orvin_rm_a, mob_body/silent_king_orvin_rm, mob_body/silent_king_orvin_rm_b, mob_body/silent_king_orvin_rm], attack: mob_body/silent_king_orvin_rm_atk}
   weakness: holy
   resist: {frost: 0.6}
   loot: zone_tundra_boss

@@ -1,0 +1,278 @@
+# Tundra monster remake (tools/pack/art/mob_remake_tundra.py, docs/modules/mob_remake.md): one standalone rig
+# model per monster, head / limbs / props baked into every frame.
+items:
+  mob_body/frost_wolf_rm:            # frost wolf: high shaggy shoulders, icicle ridge, frozen-breath muzzle
+    type: model
+    model: mob_body/frost_wolf_rm
+    textures: {"0": {png: item/mob_body/frost_wolf_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_rm_a:            # frost wolf: high shaggy shoulders, icicle ridge, frozen-breath muzzle
+    type: model
+    model: mob_body/frost_wolf_rm_a
+    textures: {"0": {png: item/mob_body/frost_wolf_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_rm_b:            # frost wolf: high shaggy shoulders, icicle ridge, frozen-breath muzzle
+    type: model
+    model: mob_body/frost_wolf_rm_b
+    textures: {"0": {png: item/mob_body/frost_wolf_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_rm_atk:            # frost wolf: high shaggy shoulders, icicle ridge, frozen-breath muzzle
+    type: model
+    model: mob_body/frost_wolf_rm_atk
+    textures: {"0": {png: item/mob_body/frost_wolf_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_black_rm:            # black frost wolf: black coat, gold eyes
+    type: model
+    model: mob_body/frost_wolf_black_rm
+    textures: {"0": {png: item/mob_body/frost_wolf_black_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_black_rm_a:            # black frost wolf: black coat, gold eyes
+    type: model
+    model: mob_body/frost_wolf_black_rm_a
+    textures: {"0": {png: item/mob_body/frost_wolf_black_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_black_rm_b:            # black frost wolf: black coat, gold eyes
+    type: model
+    model: mob_body/frost_wolf_black_rm_b
+    textures: {"0": {png: item/mob_body/frost_wolf_black_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frost_wolf_black_rm_atk:            # black frost wolf: black coat, gold eyes
+    type: model
+    model: mob_body/frost_wolf_black_rm_atk
+    textures: {"0": {png: item/mob_body/frost_wolf_black_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pack_alpha_rm:            # pack alpha: big ruff, ice-tooth necklace, scar, missing ear
+    type: model
+    model: mob_body/pack_alpha_rm
+    textures: {"0": {png: item/mob_body/pack_alpha_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pack_alpha_rm_a:            # pack alpha: big ruff, ice-tooth necklace, scar, missing ear
+    type: model
+    model: mob_body/pack_alpha_rm_a
+    textures: {"0": {png: item/mob_body/pack_alpha_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pack_alpha_rm_b:            # pack alpha: big ruff, ice-tooth necklace, scar, missing ear
+    type: model
+    model: mob_body/pack_alpha_rm_b
+    textures: {"0": {png: item/mob_body/pack_alpha_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pack_alpha_rm_atk:            # pack alpha: big ruff, ice-tooth necklace, scar, missing ear
+    type: model
+    model: mob_body/pack_alpha_rm_atk
+    textures: {"0": {png: item/mob_body/pack_alpha_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_knight_rm:            # hushed knight: frosted plate, stitched bell helm, scratched tabard, long sword
+    type: model
+    model: mob_body/hushed_knight_rm
+    textures: {"0": {png: item/mob_body/hushed_knight_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_knight_rm_a:            # hushed knight: frosted plate, stitched bell helm, scratched tabard, long sword
+    type: model
+    model: mob_body/hushed_knight_rm_a
+    textures: {"0": {png: item/mob_body/hushed_knight_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_knight_rm_b:            # hushed knight: frosted plate, stitched bell helm, scratched tabard, long sword
+    type: model
+    model: mob_body/hushed_knight_rm_b
+    textures: {"0": {png: item/mob_body/hushed_knight_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_knight_rm_atk:            # hushed knight: frosted plate, stitched bell helm, scratched tabard, long sword
+    type: model
+    model: mob_body/hushed_knight_rm_atk
+    textures: {"0": {png: item/mob_body/hushed_knight_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_captain_rm:            # hushed captain: cape, frozen plume crest, gold trim
+    type: model
+    model: mob_body/hushed_captain_rm
+    textures: {"0": {png: item/mob_body/hushed_captain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_captain_rm_a:            # hushed captain: cape, frozen plume crest, gold trim
+    type: model
+    model: mob_body/hushed_captain_rm_a
+    textures: {"0": {png: item/mob_body/hushed_captain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_captain_rm_b:            # hushed captain: cape, frozen plume crest, gold trim
+    type: model
+    model: mob_body/hushed_captain_rm_b
+    textures: {"0": {png: item/mob_body/hushed_captain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/hushed_captain_rm_atk:            # hushed captain: cape, frozen plume crest, gold trim
+    type: model
+    model: mob_body/hushed_captain_rm_atk
+    textures: {"0": {png: item/mob_body/hushed_captain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rm:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
+    type: model
+    model: mob_body/silent_king_orvin_rm
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rm_a:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
+    type: model
+    model: mob_body/silent_king_orvin_rm_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rm_b:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
+    type: model
+    model: mob_body/silent_king_orvin_rm_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rm_atk:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
+    type: model
+    model: mob_body/silent_king_orvin_rm_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_rm:            # snow stalker: knuckle-walking beast, backward feet, snow drift back, skull mask
+    type: model
+    model: mob_body/snow_stalker_rm
+    textures: {"0": {png: item/mob_body/snow_stalker_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_rm_a:            # snow stalker: knuckle-walking beast, backward feet, snow drift back, skull mask
+    type: model
+    model: mob_body/snow_stalker_rm_a
+    textures: {"0": {png: item/mob_body/snow_stalker_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_rm_b:            # snow stalker: knuckle-walking beast, backward feet, snow drift back, skull mask
+    type: model
+    model: mob_body/snow_stalker_rm_b
+    textures: {"0": {png: item/mob_body/snow_stalker_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_rm_atk:            # snow stalker: knuckle-walking beast, backward feet, snow drift back, skull mask
+    type: model
+    model: mob_body/snow_stalker_rm_atk
+    textures: {"0": {png: item/mob_body/snow_stalker_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_elder_rm:            # elder stalker: yellowed fur, gold-mended cracked mask
+    type: model
+    model: mob_body/snow_stalker_elder_rm
+    textures: {"0": {png: item/mob_body/snow_stalker_elder_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_elder_rm_a:            # elder stalker: yellowed fur, gold-mended cracked mask
+    type: model
+    model: mob_body/snow_stalker_elder_rm_a
+    textures: {"0": {png: item/mob_body/snow_stalker_elder_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_elder_rm_b:            # elder stalker: yellowed fur, gold-mended cracked mask
+    type: model
+    model: mob_body/snow_stalker_elder_rm_b
+    textures: {"0": {png: item/mob_body/snow_stalker_elder_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/snow_stalker_elder_rm_atk:            # elder stalker: yellowed fur, gold-mended cracked mask
+    type: model
+    model: mob_body/snow_stalker_elder_rm_atk
+    textures: {"0": {png: item/mob_body/snow_stalker_elder_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frozen_chorister_rm:            # frozen chorister: indigo robe, surplice, bell collar, mouth frozen open with icicles, hymnal
+    type: model
+    model: mob_body/frozen_chorister_rm
+    textures: {"0": {png: item/mob_body/frozen_chorister_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frozen_chorister_rm_a:            # frozen chorister: indigo robe, surplice, bell collar, mouth frozen open with icicles, hymnal
+    type: model
+    model: mob_body/frozen_chorister_rm_a
+    textures: {"0": {png: item/mob_body/frozen_chorister_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frozen_chorister_rm_b:            # frozen chorister: indigo robe, surplice, bell collar, mouth frozen open with icicles, hymnal
+    type: model
+    model: mob_body/frozen_chorister_rm_b
+    textures: {"0": {png: item/mob_body/frozen_chorister_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frozen_chorister_rm_atk:            # frozen chorister: indigo robe, surplice, bell collar, mouth frozen open with icicles, hymnal
+    type: model
+    model: mob_body/frozen_chorister_rm_atk
+    textures: {"0": {png: item/mob_body/frozen_chorister_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_rm:            # frosthorn goat: shaggy skirt coat, curling ice horns with icicles
+    type: model
+    model: mob_body/frosthorn_goat_rm
+    textures: {"0": {png: item/mob_body/frosthorn_goat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_rm_a:            # frosthorn goat: shaggy skirt coat, curling ice horns with icicles
+    type: model
+    model: mob_body/frosthorn_goat_rm_a
+    textures: {"0": {png: item/mob_body/frosthorn_goat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_rm_b:            # frosthorn goat: shaggy skirt coat, curling ice horns with icicles
+    type: model
+    model: mob_body/frosthorn_goat_rm_b
+    textures: {"0": {png: item/mob_body/frosthorn_goat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_rm_atk:            # frosthorn goat: shaggy skirt coat, curling ice horns with icicles
+    type: model
+    model: mob_body/frosthorn_goat_rm_atk
+    textures: {"0": {png: item/mob_body/frosthorn_goat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_screamer_rm:            # screamer goat: dark coat, jaw frozen open, gold ear tag
+    type: model
+    model: mob_body/frosthorn_goat_screamer_rm
+    textures: {"0": {png: item/mob_body/frosthorn_goat_screamer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_screamer_rm_a:            # screamer goat: dark coat, jaw frozen open, gold ear tag
+    type: model
+    model: mob_body/frosthorn_goat_screamer_rm_a
+    textures: {"0": {png: item/mob_body/frosthorn_goat_screamer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_screamer_rm_b:            # screamer goat: dark coat, jaw frozen open, gold ear tag
+    type: model
+    model: mob_body/frosthorn_goat_screamer_rm_b
+    textures: {"0": {png: item/mob_body/frosthorn_goat_screamer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frosthorn_goat_screamer_rm_atk:            # screamer goat: dark coat, jaw frozen open, gold ear tag
+    type: model
+    model: mob_body/frosthorn_goat_screamer_rm_atk
+    textures: {"0": {png: item/mob_body/frosthorn_goat_screamer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_old_horn_rm:            # old horn: white elder goat spirit, one great horn with a banner, sapling
+    type: model
+    model: mob_body/rare_old_horn_rm
+    textures: {"0": {png: item/mob_body/rare_old_horn_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_old_horn_rm_a:            # old horn: white elder goat spirit, one great horn with a banner, sapling
+    type: model
+    model: mob_body/rare_old_horn_rm_a
+    textures: {"0": {png: item/mob_body/rare_old_horn_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_old_horn_rm_b:            # old horn: white elder goat spirit, one great horn with a banner, sapling
+    type: model
+    model: mob_body/rare_old_horn_rm_b
+    textures: {"0": {png: item/mob_body/rare_old_horn_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rare_old_horn_rm_atk:            # old horn: white elder goat spirit, one great horn with a banner, sapling
+    type: model
+    model: mob_body/rare_old_horn_rm_atk
+    textures: {"0": {png: item/mob_body/rare_old_horn_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rime_wing_rm:            # rime wing: frost-feather bird wraith, skull beak, icicle wingtips
+    type: model
+    model: mob_body/rime_wing_rm
+    textures: {"0": {png: item/mob_body/rime_wing_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rime_wing_rm_down:            # rime wing: frost-feather bird wraith, skull beak, icicle wingtips
+    type: model
+    model: mob_body/rime_wing_rm_down
+    textures: {"0": {png: item/mob_body/rime_wing_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rime_wing_rm_atk:            # rime wing: frost-feather bird wraith, skull beak, icicle wingtips
+    type: model
+    model: mob_body/rime_wing_rm_atk
+    textures: {"0": {png: item/mob_body/rime_wing_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frostbitten_pilgrim_rm:            # frostbitten pilgrim: frozen fur hood, icicle beard, bedroll, bell staff, wildflower token
+    type: model
+    model: mob_body/frostbitten_pilgrim_rm
+    textures: {"0": {png: item/mob_body/frostbitten_pilgrim_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frostbitten_pilgrim_rm_a:            # frostbitten pilgrim: frozen fur hood, icicle beard, bedroll, bell staff, wildflower token
+    type: model
+    model: mob_body/frostbitten_pilgrim_rm_a
+    textures: {"0": {png: item/mob_body/frostbitten_pilgrim_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frostbitten_pilgrim_rm_b:            # frostbitten pilgrim: frozen fur hood, icicle beard, bedroll, bell staff, wildflower token
+    type: model
+    model: mob_body/frostbitten_pilgrim_rm_b
+    textures: {"0": {png: item/mob_body/frostbitten_pilgrim_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/frostbitten_pilgrim_rm_atk:            # frostbitten pilgrim: frozen fur hood, icicle beard, bedroll, bell staff, wildflower token
+    type: model
+    model: mob_body/frostbitten_pilgrim_rm_atk
+    textures: {"0": {png: item/mob_body/frostbitten_pilgrim_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

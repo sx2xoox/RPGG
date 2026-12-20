@@ -219,7 +219,7 @@ glass_jackal_spotted:
     hide_base: true
     shadow: 0.4
     parts:
-      - {model: mob_body/glass_jackal_spotted_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/glass_jackal_spotted_rig_a, mob_body/glass_jackal_spotted_rig_b], attack: mob_body/glass_jackal_spotted_rig_atk}
+      - {model: mob_body/glass_jackal_spotted_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/glass_jackal_spotted_rm_a, mob_body/glass_jackal_spotted_rm_b], attack: mob_body/glass_jackal_spotted_rm_atk}
 prism_scorpion_dusk:
   name: 노을 전갈
   entity: spider
@@ -276,9 +276,7 @@ dune_ghoul_waterbearer:
     hide_base: true
     shadow: 0.45
     parts:
-    - {model: mob_body/dune_ghoul_waterbearer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_waterbearer_rig_a, mob_body/dune_ghoul_waterbearer_rig_b], attack: mob_body/dune_ghoul_waterbearer_rig_atk}
-    - {model: mob_body/waterbearer_yoke, at: [0.0, 1.03, 0.06], scale: 1.0}
-    - {model: mob_body/sand_wrap_hood, at: [0, 1.75, 0], scale: 1.25, neck: [0, 1.5, 0]}
+      - {model: mob_body/dune_ghoul_waterbearer_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/dune_ghoul_waterbearer_rm_a, mob_body/dune_ghoul_waterbearer_rm_b], attack: mob_body/dune_ghoul_waterbearer_rm_atk}
   codex: undead
   loot: variant_dune_ghoul_waterbearer
   gold: [16, 30]
@@ -327,7 +325,7 @@ frost_wolf_black:
     hide_base: true
     shadow: 0.4
     parts:
-      - {model: mob_body/frost_wolf_black_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_black_rig_a, mob_body/frost_wolf_black_rig_b], attack: mob_body/frost_wolf_black_rig_atk}
+      - {model: mob_body/frost_wolf_black_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_black_rm_a, mob_body/frost_wolf_black_rm, mob_body/frost_wolf_black_rm_b, mob_body/frost_wolf_black_rm], attack: mob_body/frost_wolf_black_rm_atk}
 frosthorn_goat_screamer:
   name: 비명 산양
   entity: goat
@@ -349,8 +347,7 @@ frosthorn_goat_screamer:
     shadow: 0.45
     vanilla_horns: false
     parts:
-    - {model: mob_body/frosthorn_goat_screamer_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frosthorn_goat_screamer_rig_a, mob_body/frosthorn_goat_screamer_rig_b], attack: mob_body/frosthorn_goat_screamer_rig_atk}
-    - {model: mob_body/frosthorn_horns_screamer, at: [-0.03, 1.5625, 0.56], neck: [0, 0.625, 0]}
+      - {model: mob_body/frosthorn_goat_screamer_rm, at: [0, 0.75, 0], scale: 1, walk: [mob_body/frosthorn_goat_screamer_rm_a, mob_body/frosthorn_goat_screamer_rm_b], attack: mob_body/frosthorn_goat_screamer_rm_atk}
   loot: variant_frosthorn_goat_screamer
   gold: [24, 37]
   affix_count: 0
@@ -388,10 +385,7 @@ snow_stalker_elder:
     hide_base: true
     shadow: 0.6
     parts:
-    - {model: mob_body/snow_stalker_elder_rig, at: [0, 0.5, 0], scale: 1, walk: [mob_body/snow_stalker_elder_rig_a, mob_body/snow_stalker_elder_rig_b], attack: mob_body/snow_stalker_elder_rig_atk}
-    - {model: mob_body/snow_stalker_mask, at: [0.0, 0.84, -0.81], scale: 1.0}
-    - {model: mob_body/snow_stalker_mane_elder, at: [0.0, 1.19, -0.06], scale: 1.0}
-    - {model: mob_body/stalker_elder_muzzle, at: [0.0, 0.71875, 1.28125], neck: [0.0, 0.875, 1.0]}
+      - {model: mob_body/snow_stalker_elder_rm, at: [0, 1.25, 0], scale: 1, walk: [mob_body/snow_stalker_elder_rm_a, mob_body/snow_stalker_elder_rm, mob_body/snow_stalker_elder_rm_b, mob_body/snow_stalker_elder_rm], attack: mob_body/snow_stalker_elder_rm_atk}
   loot: variant_snow_stalker_elder
   gold: [24, 37]
   affix_count: 1
