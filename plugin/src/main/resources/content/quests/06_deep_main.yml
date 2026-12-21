@@ -867,7 +867,7 @@ ch6_06b_who_tells:
               - "키트만? …그래. 하스랑 몰리는 상자에 들어가고."
               - "괜찮아. 걔들은 나랑 같이 늙었어. 기다리는 거 잘해. 셈 두 개는 계속할게. 상자 안에서도 숫자는 들리겠지."
   rewards:
-    xp_share: 1.3
+    xp_share: 1.35
     gold: 700
     gold_per_level: 16
     items:
@@ -959,7 +959,7 @@ ch6_07_amur:
           text: 구덩이 주인 아무르 처치
           marker: {location: [150, -1180]}
   rewards:
-    xp_share: 1.05
+    xp_share: 1.1
     gold: 900
     gold_per_level: 20
     flags: {quest.ch6.done: 1}

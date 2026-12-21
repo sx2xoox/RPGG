@@ -30,7 +30,7 @@ belfry_count_tolls:
           count: 10
           text: 침묵교단 광신도 처치
   rewards:
-    xp_share: 0.65
+    xp_share: 0.55
     gold: 800
     gold_per_level: 18
     reputation: {bellwardens: 40}
@@ -96,7 +96,7 @@ belfry_crown_shard:
           chance: 0.25
           text: 쓸 만한 종 조각 줍기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.55
     gold: 900
     gold_per_level: 20
 
@@ -131,7 +131,7 @@ belfry_erased_record:
           mob: hush_vanguard
           text: 변절 기사 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.65
     gold: 1100
     gold_per_level: 24
     reputation: {bellwardens: 60}
@@ -178,7 +178,7 @@ belfry_dropped_crates:
           chance: 0.35
           text: 보급 상자 건지기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.55
     gold: 820
     gold_per_level: 18
     reputation: {bellwardens: 25}
@@ -243,7 +243,7 @@ belfry_blindfolds:
           chance: 0.35
           text: 눈가리개 챙기기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.55
     gold: 880
     gold_per_level: 19
     reputation: {bellwardens: 15}
@@ -288,7 +288,7 @@ belfry_bolt_bronze:
           chance: 0.4
           text: 청동 화살촉 모으기
   rewards:
-    xp_share: 0.65
+    xp_share: 0.55
     gold: 1000
     gold_per_level: 22
     items:
@@ -329,7 +329,7 @@ belfry_quiet_stair:
           count: 6
           text: 교단 독창자 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.65
     gold: 1150
     gold_per_level: 24
     reputation: {bellwardens: 40}

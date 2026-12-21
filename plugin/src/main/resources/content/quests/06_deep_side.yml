@@ -347,7 +347,7 @@ deep_last_stone:
           count: 6
           text: 벽거미 처치
   rewards:
-    xp_share: 0.55
+    xp_share: 0.6
     gold: 660
     gold_per_level: 17
     reputation: {bellwardens: 25}

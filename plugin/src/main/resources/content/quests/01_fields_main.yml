@@ -35,7 +35,7 @@ ch1_01_letter:
           text: 속삭이는 들판 도착
           marker: {waystone: fields_wayside}
   rewards:
-    xp_share: 0.6
+    xp_share: 0.7
     gold: 10
     items:
       - health_potion_fields:3
@@ -79,7 +79,7 @@ ch1_02_granary:
           chance: 0.5
           text: 밀 이삭 되찾기
   rewards:
-    xp_share: 0.55
+    xp_share: 0.65
     gold: 15
     gold_per_level: 2
     items:
@@ -132,7 +132,7 @@ ch1_03_mill:
           text: 물레방아 터 도랑 살펴보기
           marker: {poi: old_mill_race}
   rewards:
-    xp_share: 0.55
+    xp_share: 0.65
     gold: 20
     gold_per_level: 2
 
@@ -174,7 +174,7 @@ ch1_04_tolls:
           count: 4
           text: 들판 도적 석궁수 처치
   rewards:
-    xp_share: 0.6
+    xp_share: 0.7
     gold: 25
     gold_per_level: 3
 
@@ -214,7 +214,7 @@ ch1_05_ledger:
           chance: 0.4
           text: 도적 장부 쪽 찾기
   rewards:
-    xp_share: 0.6
+    xp_share: 0.7
     gold: 25
     gold_per_level: 3
     items:
@@ -291,7 +291,7 @@ ch1_06_stones:
           count: 5
           text: 갈대피리 도깨비불 처치
   rewards:
-    xp_share: 0.6
+    xp_share: 0.7
     gold: 30
     gold_per_level: 3
 
@@ -366,7 +366,7 @@ ch1_07_scarecrows:
               - "근데 이거 봐. 저울 바늘이 가만히 안 있어. 가루가 떨려서 그래. 밀가루는 이런 짓 안 하는데."
               - "팔든 말든 네 맘인데, 오나 할멈 앞에서는 이 얘기 꺼내지 마. 그 할멈은 화나면 바람 얘기를 세 시간 해."
   rewards:
-    xp_share: 0.65
+    xp_share: 0.75
     gold: 35
     gold_per_level: 3
     items:
@@ -404,7 +404,7 @@ ch1_08_captain:
           mob: bandit_captain
           text: 들판 도적 두목 처치
   rewards:
-    xp_share: 0.75
+    xp_share: 0.9
     gold: 45
     gold_per_level: 4
     choice:
@@ -480,7 +480,7 @@ ch1_09_bran:
           text: 도적왕 브란 처치
           marker: {location: [-30, -608]}
   rewards:
-    xp_share: 1.1
+    xp_share: 1.3
     gold: 80
     gold_per_level: 5
     flags: {quest.ch1.done: 1}

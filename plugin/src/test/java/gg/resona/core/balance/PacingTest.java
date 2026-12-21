@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Pins the played-hours pacing of the XP curves against the bundled quests, bounty, rift and constellation config
- * (GDD §12, docs/BALANCE.md "성장 속도"): 1→100 ≈ 54 h for a normal player who follows the story (the quests carry
+ * (GDD §12, docs/BALANCE.md "성장 속도"): 1→100 ≈ 57 h for a normal player who follows the story (the quests carry
  * most of the leveling, {@link QuestPathTest}), boards 4/5/6 ≈ 400 / 1,150 / 3,100 h after 100, resonance still paying past
  * 5,000 h.
  */
@@ -25,6 +25,8 @@ class PacingTest {
 
     static final Path RES = Path.of("src/main/resources");
     static final int[][] BANDS = {{1, 12}, {12, 25}, {25, 40}, {40, 55}, {55, 70}, {70, 85}, {85, 100}};
+    /** Target hours of each region band for the normal player (docs/BALANCE.md "성장 속도"): each one longer. */
+    static final double[] BAND_HOURS = {3.5, 4.5, 6, 7.5, 9.5, 12, 14.5};
 
     static Map<Integer, Double> questShare = new HashMap<>();
     static Map<Integer, Double> questMinutes = new HashMap<>();
@@ -67,21 +69,24 @@ class PacingTest {
 
     @Test
     void normalPlayerReachesTheCapAlongTheStory() {
-        // The quests carry most of the leveling (QuestPathTest): 1-100 is the time the quests take plus short hunting
-        // stretches where a level's quests fall short, a little more of them in the late regions. Quest minutes come
-        // from their objectives (Pacing.questMinutes).
+        // The quests carry most of the leveling (QuestPathTest): 1-100 is the time the quests take plus hunting
+        // stretches where a level's quests fall short, longer in each later region. Quest minutes come from their
+        // objectives (Pacing.questMinutes).
         double[] h = Pacing.hoursAtLevel(normal());
         String report = table(h);
         double questHours = questMinutes.values().stream().mapToDouble(Double::doubleValue).sum() / 60;
         System.out.printf("normal (quests alone %.1f h)%n%s", questHours, report);
-        assertTrue(h[100] >= 50 && h[100] <= 60, "1-100 " + h[100] + " h\n" + report);
+        assertTrue(h[100] >= 52 && h[100] <= 62, "1-100 " + h[100] + " h\n" + report);
         // Quest minutes are counted (talks, walks, kills), so the opening is the tutorial plus nine Lumen/fields
         // quests: just under 3 h, above the 0.5-1.5 h a hunting-only model gave.
         assertTrue(h[10] >= 1.0 && h[10] <= 3.0, "1-10 stays a short opening: " + h[10] + " h\n" + report);
+        double prev = 0;
         for (int i = 0; i < BANDS.length; i++) {
             double band = h[BANDS[i][1]] - h[BANDS[i][0]];
-            double floor = i < 3 ? 3 : 7;
-            assertTrue(band >= floor, "Lv." + BANDS[i][0] + " region takes at least " + floor + " h\n" + report);
+            assertTrue(Math.abs(band - BAND_HOURS[i]) <= 0.15 * BAND_HOURS[i],
+                    "Lv." + BANDS[i][0] + " region near " + BAND_HOURS[i] + " h\n" + report);
+            assertTrue(band >= 1.15 * prev, "Lv." + BANDS[i][0] + " region takes clearly longer than the one before\n" + report);
+            prev = band;
         }
         // The late regions carry the bulk: they hold the most quests and the longest ones.
         assertTrue(h[100] - h[40] > 0.7 * h[100], "tundra, mire, deep and belfry are the long haul\n" + report);

@@ -13,18 +13,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * The story carries most of the leveling (docs/BALANCE.md "퀘스트 길"): a player who does the main quests and the
  * region's side quests, killing what the quests send them to plus a few monsters on the way, arrives at each main-quest
- * level gate at most a short hunting stretch short, never the old "more than a level per quest" grind. Chapters 1-3 keep
- * the stretches shorter; 4-7 leave a little more. Bounties, events and rifts shorten them further.
+ * level gate at most a hunting stretch short, never the old "more than a level per quest" grind. The stretches grow
+ * region by region (so each region takes longer than the one before, PacingTest), but stay spread over the gates
+ * instead of piling up at one. Bounties, events and rifts shorten them further.
  */
 class QuestPathTest {
 
-    /** Largest shortfall allowed at any one gate, in levels. */
-    static final double MAX_GATE_SHORTFALL = 0.8;
-    /** Largest total shortfall allowed over one of chapters 1-3, in levels. */
-    static final double MAX_EARLY_CHAPTER_SHORTFALL = 1.0;
-    /** Largest total shortfall allowed over one of chapters 4-7, in levels. */
-    static final double MAX_LATE_CHAPTER_SHORTFALL = 3.0;
-    /** The late chapters do leave some hunting: their total shortfall stays above this, so 1-100 does not fall back to ~34 h. */
+    /** Largest shortfall allowed at any one gate of chapter 1..7 (index), in levels: rises with the region. */
+    static final double[] MAX_GATE_SHORTFALL = {0, 0.6, 0.6, 0.65, 0.75, 0.9, 1.0, 1.25};
+    /** Largest total shortfall allowed over chapter 1..7 (index), in levels. */
+    static final double[] MAX_CHAPTER_SHORTFALL = {0, 1.0, 1.5, 2.0, 3.0, 3.0, 3.5, 4.5};
+    /** Chapters 4-7 do leave some hunting, so 1-100 does not fall back to ~34 h. */
     static final double MIN_LATE_CHAPTER_SHORTFALL = 1.0;
 
     static QuestPath path;
@@ -65,15 +64,16 @@ class QuestPathTest {
         String report = report();
         System.out.print("quest path\n" + report);
         for (Pacing.GateCheck g : walk) {
-            assertTrue(g.shortfall() <= MAX_GATE_SHORTFALL, g.quest() + " Lv." + g.gate() + " arrived at " + g.level() + "\n" + report);
+            assertTrue(g.shortfall() <= MAX_GATE_SHORTFALL[g.chapter()], g.quest() + " Lv." + g.gate() + " arrived at " + g.level() + "\n" + report);
         }
         Map<Integer, Double> perChapter = new TreeMap<>();
         for (Pacing.GateCheck g : walk) perChapter.merge(g.chapter(), g.shortfall(), Double::sum);
         perChapter.forEach((c, s) -> {
-            double max = c <= 3 ? MAX_EARLY_CHAPTER_SHORTFALL : MAX_LATE_CHAPTER_SHORTFALL;
-            assertTrue(s <= max, "chapter " + c + " total " + s + "\n" + report);
+            assertTrue(s <= MAX_CHAPTER_SHORTFALL[c], "chapter " + c + " total " + s + "\n" + report);
             if (c >= 4) assertTrue(s >= MIN_LATE_CHAPTER_SHORTFALL, "chapter " + c + " leaves some hunting: " + s + "\n" + report);
         });
+        assertTrue(perChapter.get(7) > perChapter.get(4) && perChapter.get(4) > perChapter.get(2),
+                "the hunting between quests grows toward the late regions\n" + report);
     }
 
     @Test

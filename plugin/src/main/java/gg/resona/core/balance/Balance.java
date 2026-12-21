@@ -17,7 +17,7 @@ public final class Balance {
     /**
      * XP required to go from {@code level} to {@code level + 1}: {@code 50·L^2.3 + 225·L}. Hunting alone takes ≈111 h
      * from 1 to 100; a player who follows the story gets most of it from quests ({@code xp_share} is a fraction of
-     * this) and reaches 100 in ≈54 h, ≈3 h to level 10; see {@link Pacing} and docs/BALANCE.md. At the cap there is no next level: share-based rewards (quests, bounties)
+     * this) and reaches 100 in ≈57 h, ≈3 h to level 10; see {@link Pacing} and docs/BALANCE.md. At the cap there is no next level: share-based rewards (quests, bounties)
      * keep the level-99 basis so they stay worth the same after 100 instead of collapsing to a resonance level.
      */
     public static long xpToNext(int level) {
