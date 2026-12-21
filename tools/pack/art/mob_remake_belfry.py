@@ -688,7 +688,7 @@ def bell_thief(mob, note):
 # Remade from the user's concept (docs/concepts/serban_concept.png, docs/modules/mob_remake.md §6.1): "what silence
 # takes becomes void". Serban's NAME was erased (lore_serban: the order struck him from its rolls), so only his face
 # and his hands are starry void; everything under the vestments - the knight-chaplain's grey plate - stays solid.
-SB_PLATE = ["steel.0", "steel.1", "steel.2", "steel.3"]
+SB_PLATE = ["ink.2", "steel.0", "steel.1", "steel.2"]
 SB_DARK = ["ink.2", "steel.0", "steel.1", "steel.2"]
 SB_VIO = ["vio.0", "vio.1", "vio.2", "vio.3"]
 SB_STARS = ["parch.5", "vio.5", "cyan.5", "parch.5", "mythic.3"]
@@ -721,8 +721,8 @@ def plate(tone=SB_PLATE, trim=None, ridge=False, lames=0):
     if lames:
         ov.append(lambda f, x, y, w, h: "steel.0" if f in SIDES and y % lames == lames - 1 else None)
     if ridge:
-        ov.append(lambda f, x, y, w, h: "steel.3" if f == "north" and x == w // 2 else None)
-    ov.append(lambda f, x, y, w, h: "steel.3" if f in ("north", "west") and H(x, y, 77) % 23 == 0 else None)
+        ov.append(lambda f, x, y, w, h: "steel.2" if f == "north" and x == w // 2 else None)
+    ov.append(lambda f, x, y, w, h: "steel.2" if f in ("north", "west") and H(x, y, 77) % 23 == 0 else None)
     return mat(tone, *ov)
 
 
@@ -743,9 +743,9 @@ def chasuble(trim_in=None, k=0):
 
 
 def breast_crest():
-    """The grey breastplate with the Bellwarden order's bell crest, scored out with knife gouges: a light polished
-    steel ground, the bell engraved as a dark outline over a darker steel fill, and three bold diagonal gouges of
-    bright scraped metal slashed across it - readable from across the nave."""
+    """The grey breastplate with the Bellwarden order's bell crest scored out: a dark blued-steel ground, the bell
+    only a faint engraved outline, crossed by two shallow knife scratches one tone lighter - a scar in the metal, not a
+    sign painted on it."""
     rows = ["....KKK....",
             "...KAAAK...",
             "..KAAAAAK..",
@@ -755,7 +755,7 @@ def breast_crest():
             "KKKKKKKKKKK",
             ".....K.....",
             "....KKK...."]
-    crest = decal(rows, {"K": "ink.2", "A": "steel.0"}, "north", top=1)
+    crest = decal(rows, {"K": "ink.2", "A": None}, "north", top=1)
 
     def gouge(f, x, y, w, h):
         """three scraped-bright cuts, only across the bell itself (the dark fill), so the silhouette stays whole"""
@@ -763,51 +763,12 @@ def breast_crest():
             return None
         c = (w - 11) // 2
         xx, yy = x - c, y - 1
-        if 0 <= yy < len(rows) and 0 <= xx < 11 and rows[yy][xx] == "A" and (xx - yy) in (-1, 2, 5):
-            return "steel.3"
+        if 0 <= yy < len(rows) and 0 <= xx < 11 and rows[yy][xx] != "." and (xx - yy) in (0, 4):
+            return "steel.1"
         return None
-    ridge = lambda f, x, y, w, h: "steel.3" if f == "north" and x == w // 2 and y >= 11 else None  # noqa: E731
-    return mat(["steel.1", "steel.2", "steel.2", "steel.3"], gouge, crest, ridge,
+    ridge = lambda f, x, y, w, h: "steel.1" if f == "north" and x == w // 2 and y >= 11 else None  # noqa: E731
+    return mat(["ink.2", "steel.0", "steel.0", "steel.1"], gouge, crest, ridge,
                lambda f, x, y, w, h: "steel.0" if f in SIDES and (x == 0 or x == w - 1) else None, rim=False)
-
-
-def rose_window(r, c, rad, cast=False, name="rose"):
-    """The broken rose window floating behind him: a dark stone tracery ring with lit gold nodes, eight bright violet
-    petal panes round an eight-pointed inner star and a gold hub, glowing; the ring is broken at the upper right, two
-    petals there are smashed to stubs and three shards drift off."""
-    cx, cy, cz = c
-    g = 15 if cast else 13
-    stone = mat(["ink.2", "dye_slate.0", "dye_slate.1", "dye_slate.2"])
-    pane = [mat(["vio.3", "vio.4", "vio.4", "vio.5"], border("vio.2", ("north", "south")),
-                lambda f, x, y, w, h: "vio.5" if f == "north" and x == (y * 2) % max(1, w) else None,
-                lambda f, x, y, w, h: "vio.1" if f == "south" else None),
-            mat(["epic.2", "epic.3", "epic.3", "vio.4"], border("vio.2", ("north", "south")),
-                lambda f, x, y, w, h: "vio.5" if f == "north" and x == (y * 2 + 1) % max(1, w) else None,
-                lambda f, x, y, w, h: "vio.1" if f == "south" else None)]
-    broken = (1, 2)
-    for i in range(16):
-        a = math.radians(i * 22.5)
-        px, py = cx + math.sin(a) * rad, cy + math.cos(a) * rad
-        if i == 3:
-            continue          # the ring itself is broken there
-        r.obox((px, py, cz), (rad * 0.42, 1.5, 1.25), stone, axis="z", ang=-(i * 22.5), name=f"{name}ring{i}")
-        if i % 2 == 0:
-            r.obox((px, py, cz - 0.4), (1.25, 1.25, 1.0), flat("gold.4"), name=f"{name}node{i}", glow=10)
-    for i in range(8):
-        a = math.radians(i * 45)
-        mx, my = cx + math.sin(a) * rad * 0.58, cy + math.cos(a) * rad * 0.58
-        if i in broken:
-            sx, sy = cx + math.sin(a) * rad * 0.36, cy + math.cos(a) * rad * 0.36
-            r.obox((sx, sy, cz + 0.1), (3.0, 2.25, 0.6), pane[i % 2], axis="z", ang=-(i * 45) + 22.5, name=f"{name}stub{i}", glow=g)
-        else:
-            r.obox((mx, my, cz + 0.1), (5.25, rad * 0.66, 0.6), pane[i % 2], axis="z", ang=-(i * 45), name=f"{name}pane{i}", glow=g)
-    # eight-pointed inner star (two squares) and the gold hub
-    r.obox((cx, cy, cz), (5.0, 5.0, 0.7), pane[1], axis="z", ang=0, name=f"{name}in0", glow=g)
-    r.obox((cx, cy, cz - 0.05), (5.0, 5.0, 0.7), pane[0], axis="z", ang=45, name=f"{name}in1", glow=g)
-    r.obox((cx, cy, cz - 0.4), (2.25, 2.25, 1.0), mat(["gold.2", "gold.3", "gold.3", "gold.4"]), axis="z", ang=45,
-           name=f"{name}hub", glow=11)
-    for j, (dx, dy, a) in enumerate(((rad * 0.92, rad * 0.86, 22.5), (rad * 1.18, rad * 0.5, -22.5), (rad * 0.62, rad * 1.02, 45))):
-        r.obox((cx + dx, cy + dy, cz + 0.2), (1.5, 2.0, 0.5), pane[j % 2], axis="z", ang=a, name=f"{name}sh{j}", glow=g)
 
 
 def blessing_hand(r, hc, forward=False):
@@ -830,34 +791,47 @@ def blessing_hand(r, hc, forward=False):
 
 
 def sb_crozier(r, hand, ang=180.0, up=20.0, down=None, cast=False):
-    """Tall crozier: dark shaft with gold bands, a gold knop, curled iron arms, the bronze bell on top (mouth glowing
-    violet while he channels)."""
-    shaft = mat(["ink.1", "ink.2", "leather.0", "leather.1"], hbands("gold.3", 5, 0, SIDES),
-                lambda f, x, y, w, h: "gold.4" if f in SIDES and y % 5 == 1 and x == 0 else None)
+    """Archbishop's battle crozier: a thick dark shaft with gold bands, a heavy gold knop above the grip and a weighted
+    gold-and-iron butt with a spike; on top a wrought-iron cage (four ribs bowed out round the bell, a crown ring with
+    gilt finials, a cross on top) hanging a large bronze bell, its mouth glowing violet while he channels."""
+    shaft = mat(["ink.1", "ink.2", "leather.0", "leather.1"], hbands("gold.3", 6, 0, SIDES),
+                lambda f, x, y, w, h: "gold.4" if f in SIDES and y % 6 == 1 and x == 0 else None)
+    goldp = mat(["gold.1", "gold.2", "gold.3", "gold.4"], border("gold.1", SIDES, "b"))
+    ironp = mat(["ink.1", "ink.2", "steel.0", "steel.1"])
     rise = -math.cos(math.radians(ang))
     if rise > 0.3:
-        up = min(up, (31.5 - r.feet - hand[1]) / rise - 11.0)
-    top = r.seg(hand, ang, up, 1.25, 1.25, shaft, name="czshaft")
+        up = min(up, (31.5 - r.feet - hand[1]) / rise - 17.5)
+    top = r.seg(hand, ang, up, 1.75, 1.75, shaft, name="czshaft")
+    with held(r, hand, ang):
+        hx, hy, hz = hand
+        r.box((hx - 1.6, hy + 2.0, hz - 1.6), (hx + 1.6, hy + 3.5, hz + 1.6), goldp, name="czgrip")
     if down:
-        r.seg(hand, ang + 180, down, 1.25, 1.25, shaft, name="czshaftb")
+        r.seg(hand, ang + 180, down, 1.75, 1.75, shaft, name="czshaftb")
         end = kb.along(hand, ang + 180, down)
-        r.obox(end, (1.75, 1.25, 1.75), mat(GOLD), name="czfoot")
-    goldp = mat(["gold.1", "gold.2", "gold.3", "gold.4"], border("gold.1", SIDES, "b"))
+        with held(r, end, ang):
+            ex, ey, ez = end
+            r.box((ex - 1.6, ey - 0.25, ez - 1.6), (ex + 1.6, ey + 1.75, ez + 1.6), goldp, name="czfoot")
+            r.box((ex - 1.1, ey - 1.0, ez - 1.1), (ex + 1.1, ey - 0.25, ez + 1.1), ironp, name="czspike")
     with held(r, top, ang):
         tx, ty, tz = top
-        r.box((tx - 1.25, ty - 2.5, tz - 1.25), (tx + 1.25, ty - 1.25, tz + 1.25), goldp, name="czband1")
-        r.box((tx - 1.6, ty - 0.5, tz - 1.6), (tx + 1.6, ty + 1.75, tz + 1.6), goldp, name="czknop")
-        r.box((tx - 1.0, ty + 1.75, tz - 1.0), (tx + 1.0, ty + 3.25, tz + 1.0), goldp, name="czneck")
-        # iron curled arms (the cage that once held the bell rope)
-        ironp = mat(["ink.1", "ink.2", "steel.0", "steel.1"])
-        for s_ in (-1, 1):
-            r.box((tx + s_ * 1.0, ty + 3.0, tz - 0.4), (tx + s_ * 3.75, ty + 3.75, tz + 0.4), ironp, name=f"czarm{s_}")
-            r.box((tx + s_ * 3.0, ty + 3.75, tz - 0.4), (tx + s_ * 3.75, ty + 5.25, tz + 0.4), ironp, name=f"czup{s_}")
-            r.box((tx + s_ * 3.75, ty + 4.75, tz - 0.4), (tx + s_ * 4.5, ty + 5.25, tz + 0.4), ironp, name=f"cztip{s_}")
-        r.box((tx - 0.6, ty + 3.25, tz - 0.6), (tx + 0.6, ty + 4.5, tz + 0.6), goldp, name="czstem")
-        bell(r, (tx, ty + 9.25, tz), 4.75, 3.75, paint=bell_paint(BRONZE, True, "bronze.1"), name="czbell",
+        r.box((tx - 1.4, ty - 3.0, tz - 1.4), (tx + 1.4, ty - 1.75, tz + 1.4), goldp, name="czband1")
+        r.box((tx - 2.25, ty - 0.75, tz - 2.25), (tx + 2.25, ty + 2.0, tz + 2.25), goldp, name="czknop")
+        r.box((tx - 1.75, ty + 2.0, tz - 1.75), (tx + 1.75, ty + 2.75, tz + 1.75), ironp, name="czcollar")
+        r.box((tx - 3.0, ty + 2.75, tz - 3.0), (tx + 3.0, ty + 3.5, tz + 3.0), ironp, name="czring0")
+        dirs = ((-1, 0), (1, 0), (0, -1), (0, 1))
+        for k, (dx, dz) in enumerate(dirs):
+            for j, (y0, y1, o) in enumerate(((3.5, 6.0, 3.25), (6.0, 11.0, 4.0), (11.0, 13.5, 3.25))):
+                cx, cz = tx + dx * o, tz + dz * o
+                r.box((cx - 0.45, ty + y0, cz - 0.45), (cx + 0.45, ty + y1, cz + 0.45), ironp, name=f"czrib{k}{j}")
+        r.box((tx - 3.5, ty + 13.5, tz - 3.5), (tx + 3.5, ty + 14.25, tz + 3.5), ironp, name="czring1")
+        for k, (dx, dz) in enumerate(dirs):
+            cx, cz = tx + dx * 3.25, tz + dz * 3.25
+            r.box((cx - 0.4, ty + 14.25, cz - 0.4), (cx + 0.4, ty + 15.75, cz + 0.4), ironp, name=f"czfin{k}")
+            r.box((cx - 0.6, ty + 15.75, cz - 0.6), (cx + 0.6, ty + 16.5, cz + 0.6), goldp, name=f"czfint{k}", glow=5)
+        r.box((tx - 0.5, ty + 14.25, tz - 0.5), (tx + 0.5, ty + 17.5, tz + 0.5), goldp, name="czcr1")
+        r.box((tx - 1.4, ty + 16.0, tz - 0.5), (tx + 1.4, ty + 16.75, tz + 0.5), goldp, name="czcr2")
+        bell(r, (tx, ty + 13.25, tz), 7.0, 5.5, paint=bell_paint(BRONZE, True, "bronze.1"), name="czbell",
              hollow=flat("vio.4" if cast else "ink.0"), glow_mouth=15 if cast else 0)
-        r.box((tx - 0.5, ty + 9.25, tz - 0.5), (tx + 0.5, ty + 10.25, tz + 0.5), mat(BRONZE), name="czloop")
 
 
 def serban(mob, note):
@@ -865,11 +839,11 @@ def serban(mob, note):
     rounded pauldrons with dark edges, a light breastplate with the Bellwarden crest gouged out, faulds and tassets)
     under a long violet chasuble that falls from the shoulders in an A-line to near the floor, open down the front and
     edged in gold along its vertical edges; a classic tall mitre (two pointed panels, gold edging, one bronze bell
-    emblem, a small gold cross at the tip); a starry void face with glowing white eyes; void hands - the left raised
-    to the side in the two-finger blessing, the right out at his side on a tall bell-topped crozier with gold bands; a
-    broken violet rose window floating behind him.
+    emblem, a small gold cross at the tip); a starry void face with small, fierce glowing eyes; void hands - the left
+    held before the chest in the two-finger blessing, the right out at his side on a heavy bell-caged battle crozier;
+    a long violet cape falling from under the pauldrons to the floor.
     Frames: rest, a/b glide, atk (crozier swung forward, the blessing hand thrust out), cast (crozier raised, the
-    window and the bell's mouth flaring, the left palm open with violet light)."""
+    bell's mouth flaring, the left palm open with violet light)."""
     r = Rig(mob, note, tex=512, feet=-16.0)
     S = skel(1.0, foot=(4.0, 1.5, 5.5), shin=7.0, shin_w=3.5, thigh=7.0, thigh_w=4.0, leg_gap=2.25,
              pelvis=(10.0, 3.0, 6.5), torso=(13.0, 11.5, 7.0), waist=11.0, shoulder_in=0.75, upper=6.5, upper_w=3.75,
@@ -878,12 +852,12 @@ def serban(mob, note):
     P = {"thigh": dark, "shin": dark, "foot": dark, "pelvis": dark, "waist": dark, "torso": plate(),
          "upper": plate(lames=3), "fore": plate(SB_DARK), "hand": sb_void(71), "neck": sb_void(72),
          "shoulder": plate(), "knee": dark}
-    bless = ("free", 45, 202.5, "open")
+    bless = ("free", 67.5, 90, "open")
     poses = {
         "main": {"arm_l": bless, "arm_r": ("xy", 45, 22.5)},
         "a": {"arm_l": bless, "arm_r": ("xy", 45, 22.5), "leg_l": (22.5, 0), "leg_r": (-22.5, -22.5)},
         "b": {"arm_l": bless, "arm_r": ("xy", 45, 22.5), "leg_l": (-22.5, -22.5), "leg_r": (22.5, 0)},
-        "atk": {"arm_l": (67.5, 112.5, "open"), "arm_r": (90, 112.5), "leg_l": (22.5, 0), "leg_r": (-22.5, 0)},
+        "atk": {"arm_l": (67.5, 112.5, "open"), "arm_r": (67.5, 90), "leg_l": (22.5, 0), "leg_r": (-22.5, 0)},
         "cast": {"arm_l": (45, 135, "open"), "arm_r": ("xy", 67.5, 157.5), "head": (-22.5, 0)},
     }
     for fr, pose in poses.items():
@@ -901,9 +875,9 @@ def serban(mob, note):
             r.box((3.75, cy, nz - 4.0), (12.25, cy + hh, nz + 4.0), sb_void(73), name="head")
             fz = nz - 4.0
             for s_ in (-1, 1):
-                ex = 8 + s_ * 2.0
-                r.box((ex - 1.1, cy + 3.75, fz - 0.3), (ex + 1.1, cy + 4.75, fz), flat("parch.5"), name=f"eye{s_}", glow=15)
-                r.box((ex - 1.4, cy + 3.5, fz - 0.15), (ex + 1.4, cy + 5.0, fz - 0.05), flat("vio.3@170"), name=f"eyeg{s_}", glow=12)
+                ex = 8 + s_ * 1.75
+                r.box((ex - 0.5, cy + 4.0, fz - 0.3), (ex + 0.5, cy + 5.0, fz), flat("parch.5"), name=f"eye{s_}", glow=15)
+                r.box((ex - 0.85, cy + 3.75, fz - 0.15), (ex + 0.85, cy + 5.25, fz - 0.05), flat("cyan.4@150"), name=f"eyeg{s_}", glow=13)
             # ---- the mitre: gold band, then two pointed panels (front and back): a violet body and a diamond turned
             # 45 degrees whose upper half makes the peak; gold edging up every edge and a gold centre orphrey
             top = cy + hh
@@ -933,14 +907,14 @@ def serban(mob, note):
             # ---- chasuble: a long back-and-sides robe in two tiers (A-line: wider at the hem), and two long front
             # panels per side framing the open front, gold only along the vertical edges and the final hem
             mid = hy - 2.5
-            for i, (y1, y0, w, d) in enumerate(((tt - 0.5, mid, 16.0, 7.5), (mid, 0.75, 18.5, 9.5))):
+            for i, (y1, y0, w, d) in enumerate(((tt - 0.5, mid, 16.0, 7.0), (mid, 0.25, 16.0, 7.0))):
                 xo = sway * i
                 hem = i == 1
                 back = mat(SB_VIO, lambda f, x, y, w_, h, hem=hem: "gold.3" if hem and f in SIDES and y == h - 1 else None,
                            lambda f, x, y, w_, h, k=i: "vio.1" if f in SIDES and H(x, w_, k + FACES.index(f)) % 5 == 0 and y > 0 else None,
                            rim=False, low=False)
-                r.box((8 - w / 2 + xo, y0, z - d / 2 + 2.0), (8 + w / 2 + xo, y1, z + d / 2), back, name=f"chb{i}")
-                gap = 4.5 + i * 0.25
+                r.box((8 - w / 2 + xo, y0, z - d / 2 + 0.75), (8 + w / 2 + xo, y1, z + d / 2), back, name=f"chb{i}")
+                gap = 4.25 + i * 0.25
                 for s_, nm in ((-1, "l"), (1, "r")):
                     xa, xb = (8 - w / 2 - 0.25 + xo, 8 - gap + xo) if s_ < 0 else (8 + gap + xo, 8 + w / 2 + 0.25 + xo)
                     inner = "r" if s_ < 0 else "l"
@@ -950,9 +924,10 @@ def serban(mob, note):
                                  "gold.3" if hem and f in SIDES and y == h - 1 else None),
                              lambda f, x, y, w_, h, k=i: "vio.1" if f == "north" and H(x, w_, k + 7) % 5 == 0 and 0 < y else None,
                              rim=False, low=False)
-                    r.box((xa, y0, z - d / 2 - 0.25), (xb, y1, z - d / 2 + 2.25), fp, name=f"chf{nm}{i}")
+                    r.box((xa, y0, z - d / 2 - 0.25), (xb, y1, z - d / 2 + 0.75), fp, name=f"chf{nm}{i}")
             # dark under-robe in the opening below the tassets
-            r.box((8 - 4.5, 0.75, tz0 + 0.1), (8 + 4.5, hy - 5.0, tz0 + 1.0), mat(["ink.1", "ink.2", "steel.0", "steel.0"]), name="under")
+            r.box((8 - 4.5, 0.25, tz0 - 0.1), (8 + 4.5, hy - 5.0, tz0 + 0.9), mat(["ink.1", "ink.2", "dye_indigo.0", "vio.0"],
+                  lambda f, x, y, w, h: "vio.1" if f == "north" and x % 3 == 1 and y > 0 else None, rim=False, low=False), name="under")
             # ---- breastplate with the gouged crest, gorget
             r.box((8 - 5.0, hy + 1.0, tz0 - 0.6), (8 + 5.0, tt - 0.25, tz0 + 0.5), breast_crest(), name="breast")
             r.box((8 - 3.25, tt - 0.75, z - 3.0), (8 + 3.25, tt + 1.25, z + 3.0), plate(), name="gorget")
@@ -983,13 +958,21 @@ def serban(mob, note):
             hr = pts["hand_r"]
             r.box((hr[0] - 1.6, hr[1] - 1.6, hr[2] - 1.6), (hr[0] + 1.6, hr[1] + 1.6, hr[2] + 1.6), sb_void(75), name="rfist")
             if fr == "atk":
-                sb_crozier(r, hr, ang=157.5, up=12.0, down=4.0)
+                sb_crozier(r, hr, ang=180.0, up=3.0, down=8.0)
             elif fr == "cast":
                 sb_crozier(r, hr, ang=180.0, up=14.0, down=6.0, cast=True)
             else:
-                sb_crozier(r, hr, ang=180.0, up=22.0, down=hr[1] - 0.65)
-            # ---- the rose window floating behind his head and shoulders
-            rose_window(r, (8, tt + 4.5, z + 7.5), 12.5, cast=cast)
+                sb_crozier(r, hr, ang=180.0, up=22.0, down=hr[1] - 1.75)
+            # ---- a long violet cape from under the pauldrons to the floor, widening a little toward the hem, with
+            # deep vertical folds and a gold hem; it hangs a hand's width off the back so the outline reads as cloth
+            cape_hem = lambda f, x, y, w, h: "gold.3" if f in SIDES and y == h - 1 else None  # noqa: E731
+            cape_fold = lambda f, x, y, w, h: (("vio.0" if x % 4 == 0 else "vio.1" if x % 4 == 1 else None)  # noqa: E731
+                                               if f in ("south", "north") and y > 0 else None)
+            cape = mat(SB_VIO, cape_fold, rim=False, low=False)
+            cape_low = mat(SB_VIO, cape_hem, cape_fold, rim=False, low=False)
+            for i, (y1, y0, w, zb) in enumerate(((tt + 1.5, hy, 17.5, 4.5), (hy, 0.0, 19.5, 5.25))):
+                r.box((8 - w / 2 - sway * 0.5 * i, y0, z + 3.25), (8 + w / 2 - sway * 0.5 * i, y1, z + zb),
+                      cape_low if i else cape, name=f"cape{i}")
         figure(r, S, pose, P, head=head, over=over)
     return r
 
@@ -1256,7 +1239,7 @@ def builds():
                     "bronze bell on the back, three clappers on the belt"), {"shadow": 0.45, "plate_lift": 0.4}),
         (serban("archbishop_serban", "archbishop serban: knight-chaplain plate under a violet chasuble, defaced order "
                 "crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, "
-                "broken rose window"), {"shadow": 0.8, "plate_lift": 1.3, "scale": 1.0, "walk": ["a", "main", "b", "main"],
+                "long violet cape"), {"shadow": 0.8, "plate_lift": 1.3, "scale": 1.0, "walk": ["a", "main", "b", "main"],
                 "tail": ["    ambient: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.01, at: [0, 2.05, -0.5], every: 10}",
                          "    fx:",
                          "      attack: {particle: end_rod, count: 14, speed: 0.12, ring: 0.4, at: [0.48, 2.71, 1.21]}",

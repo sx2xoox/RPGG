@@ -264,7 +264,7 @@ archbishop_serban:
     intro: "쉿. 들리나? 아무것도. 그게 평화다."
     phases:
       - at: 1.0
-        # 시전 예고 동안 크로지어를 치켜들고 장미창·종 입이 빛나는 cast 프레임
+        # 시전 예고 동안 크로지어를 치켜들고 종 입이 빛나는 cast 프레임
         frames: [{cast: mob_body/archbishop_serban_rm_cast}]
         abilities:
           - {id: litany, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.85, cooldown: 8, cast: 1.0, coefficient: 0.85, effect: {id: silence, seconds: 1, chance: 0.3}}
