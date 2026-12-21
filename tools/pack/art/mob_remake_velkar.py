@@ -60,23 +60,33 @@ FEET = -16.0                  # model y of the ground (design space: ground at 0
 LIFT = {"p2": 1.5, "p2_a": 1.75, "p2_b": 1.25, "p2_atk": 1.5}
 
 # ------------------------------------------------------------------------------------------- materials
-SHARD = ["cyan.3", "cyan.4", "cyan.5", "parch.5"]
-STARS = ["parch.5", "cyan.5", "vio.5", "parch.5", "mythic.3", "cyan.4", "parch.5", "rare.3"]
+SHARD = ["cyan.2", "cyan.3", "cyan.3", "cyan.4"]       # saturated glowing cyan (white only as a core pixel)
+STARS = ["parch.5", "cyan.5", "parch.5", "vio.4", "cyan.4", "parch.5", "vio.5", "cyan.5"]
 CLOAK = ["ink.0", "ink.1", "ink.2", "ink.3"]
 BELL = ["bronze.1", "bronze.2", "bronze.3", "parch.4"]
 
 
-def starry(k=0, face_dark=False, crack=None, density=23, bright=False):
-    """Starry void: low-frequency indigo / violet nebula with scattered one-texel stars; darker edges and bottoms so the
-    lanky limbs keep their volume. ``crack``: overlay f(face, x, y, w, h) (phase-2 light cracks) painted on top."""
-    neb = ["dye_indigo.0", "vio.0", "dye_indigo.1", "vio.1", "rare.0", "dye_indigo.1", "epic.0", "vio.1", "dye_indigo.2",
-           "vio.2"]
+def _smooth(u, v, k):
+    """Value noise in 0..1 (bilinear between hashed lattice points) - soft nebula clouds, no blotches."""
+    x0, y0 = math.floor(u), math.floor(v)
+    fx, fy = u - x0, v - y0
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    g = lambda a, b: (H(a, b, k) % 1000) / 999.0  # noqa: E731
+    top = g(x0, y0) * (1 - fx) + g(x0 + 1, y0) * fx
+    bot = g(x0, y0 + 1) * (1 - fx) + g(x0 + 1, y0 + 1) * fx
+    return top * (1 - fy) + bot * fy
+
+
+def starry(k=0, face_dark=False, crack=None, density=29, bright=False):
+    """Starry void: a deep, almost even navy-violet ground, darker toward the edges and bottom of every face (so the
+    thin limbs keep their volume), one or two faint soft violet nebula clouds, and sparse one-texel stars (white, pale
+    cyan, a few light violet). ``crack``: overlay f(face, x, y, w, h) (phase-2 light cracks) painted on top."""
+    #        edge          base           cloud         cloud core
+    ramp = ["dye_indigo.0", "dye_indigo.1", "vio.1", "epic.0"]
     if bright:
-        neb = ["dye_indigo.1", "vio.1", "dye_indigo.1", "rare.1", "vio.2", "dye_indigo.2", "epic.1", "vio.2",
-               "dye_indigo.2", "dye_indigo.3"]
+        ramp = ["dye_indigo.1", "dye_indigo.2", "vio.1", "vio.2"]
     if face_dark:
-        neb = ["ink.1", "vio.0", "dye_indigo.0", "ink.1", "vio.0", "dye_indigo.0", "epic.0", "vio.0", "dye_indigo.1",
-               "vio.1"]
+        ramp = ["ink.1", "dye_indigo.0", "dye_indigo.0", "vio.1"]
 
     def f(face, x, y, w, h):
         if crack:
@@ -85,21 +95,19 @@ def starry(k=0, face_dark=False, crack=None, density=23, bright=False):
                 return v
         fk = FACE_K[face]
         hv = H(x, y, k * 13 + fk)
-        if hv % density == 0:
+        if face != "down" and hv % density == 0:
             return STARS[(hv >> 6) % len(STARS)]
-        if hv % (density * 2 + 3) == 4:
-            return "vio.3"
-        n = (H(x // 2, y // 2, k * 3 + fk) % 6 + H(x // 3 + 1, y // 4, k * 5 + fk) % 5)
-        n = min(9, n)
         if face == "down":
-            return neb[min(1, n)]
-        if face == "up":
-            return neb[min(9, n + 2)]
-        if face in SIDES and (x == 0 or x == w - 1) and w >= 3:
-            n = max(0, n - 3)
-        if face in SIDES and h >= 4 and y >= h - 1:
-            n = max(0, n - 4)
-        return neb[n]
+            return ramp[0]
+        edge = face in SIDES and ((w >= 3 and (x == 0 or x == w - 1)) or (h >= 5 and y >= h - 1))
+        n = _smooth(x / 5.0, y / 6.0, k * 7 + fk)
+        if edge:
+            return ramp[0]
+        if n > 0.9:
+            return ramp[3]
+        if n > 0.76:
+            return ramp[2]
+        return ramp[1]
     return f
 
 
@@ -171,7 +179,7 @@ def cloak_paint(k=0, lining=False, hem=True):
             lambda f, x, y, w, h: "ink.0" if f in SIDES and H(x + 1, w, 9 + k) % 6 == 0 and y > 1 else None,
             lambda f, x, y, w, h: "hair_grey.0" if f in SIDES and H(x, y, 31 + k) % 41 == 0 else None]
     if lining:
-        over.insert(0, lambda f, x, y, w, h: ("vio.0" if (x + y) % 3 else "ink.0") if f == "north" else None)
+        over.insert(0, lambda f, x, y, w, h: ("vio.0" if H(x, y, 17 + k) % 9 else "ink.1") if f == "north" else None)
     return holes(mat(CLOAK, *over, rim=False, low=False), ragged(3, k) if hem else (lambda *a: False))
 
 
@@ -181,41 +189,44 @@ def crack_x(ay, lip):
     return 8.6 + (0.0 if int(t) % 4 < 2 else 1.0) - (1.0 if int(t) % 7 == 3 else 0.0) + max(0.0, (t - 6) * 0.12)
 
 
-def bell_paint(tier, x0, top, lip, p2=False, zw=None):
-    """Weathered copper-bronze of the great bell: cylinder shading across each face (lit left of centre, dark edges),
-    darker toward the lip, verdigris streaks running down, and the crack - a one-texel dark zigzag down the front
-    from the crown (light leaks through it in phase 2)."""
+def bell_paint(tier, x0, top, lip, p2=False, c0=8.0, hw=8.0, z0=None):
+    """Smooth copper-bronze of the great bell. Shading runs across the WHOLE bell (world x on the front and back, world
+    z on the sides, ``c0`` = bell centre, ``hw`` = the tier's half width) so the stacked tiers read as one cast surface:
+    a soft highlight left of centre, mid bronze, dark rims; a little darker toward the lip. One clear crack - a dark
+    one-texel zigzag down the front from the crown (light leaks through it in phase 2); rare verdigris drips."""
     def f(face, x, y, w, h):
-        ax, ay = x0 + x + 0.5, top - y - 0.5
+        ay = top - y - 0.5
         t = ay - lip
-        if face == "north" and 4.5 < t:
-            d = abs(ax - crack_x(ay, lip))
+        if face in ("north", "south"):
+            a = x0 + x + 0.5
+        else:
+            a = (z0 if z0 is not None else x0) + x + 0.5
+        u = (a - (c0 - hw)) / (2 * hw)
+        if face in ("south", "west"):
+            u = 1 - u
+        if face == "north" and 2.5 < t:
+            d = abs(a - crack_x(ay, lip))
             if d < 0.5:
                 return ("parch.5" if int(ay) % 2 else "cyan.5") if p2 else "ink.0"
-            if d < 1.0 and (p2 or H(int(ax), int(ay), tier) % 2 == 0):
-                return "bronze.0"
+            if d < 1.0:
+                return "bronze.0" if p2 else "bronze.1"
         if face == "up":
-            return "bronze.3" if H(x, y, tier) % 4 else "bronze.2"
+            return "bronze.2"
         if face == "down":
             return "ink.0"
-        if H(int(ax * 2), 2, FACE_K[face]) % 13 == 0 and t > 3 and H(int(ax), int(ay) // 3, 5) % 3 == 0:
+        if face in SIDES and t > 4 and H(int(a), 7, FACE_K[face]) % 17 == 0 and y < h // 2:
             return "cyan.1"
-        u = (x + 0.5) / w
-        lit = 0.32 if face in ("north", "west") else 0.5
+        lit = 0.34 if face in ("north", "east") else 0.6
         dist = abs(u - lit)
-        if face in ("east", "south"):
-            dist += 0.18
-        if dist < 0.16 and t > 2:
-            tone = "bronze.3"
-        elif dist < 0.36:
-            tone = "bronze.2"
-        else:
-            tone = "bronze.1"
-        if t < 2.0 and tone == "bronze.3":
-            tone = "bronze.2"
-        if H(x, y, tier + FACE_K[face]) % 11 == 0:
-            tone = "bronze.1" if tone != "bronze.1" else "bronze.0"
-        return tone
+        if face in ("south", "west"):
+            dist += 0.2
+        if dist < 0.12 and t > 3:
+            return "parch.4" if face == "north" and dist < 0.05 and t > 6 else "bronze.3"
+        if dist < 0.3:
+            return "bronze.2"
+        if dist < 0.5:
+            return "bronze.1"
+        return "bronze.0"
     return f
 
 
@@ -228,41 +239,39 @@ def octa(r, c, half, y0, y1, paint, name, glow=0, k_=0.72):
 
 
 def great_bell(r, c, lip_y, p2=False):
-    """The cracked great bell worn over the head, lip at ``lip_y``: a smooth bell profile of octagonal tiers (flared
-    lip, waist, rounded shoulder, crown, the snapped canon), a hollow lip ring with a dark inside so the face shows
-    under it. Phase 2: a chunk out of the lip and the shoulder, light leaking through the crack."""
+    """The cracked great bell worn over the head, lip at ``lip_y``: a clean bell silhouette - a stepped, flaring lip, a
+    straight slightly tapering waist, a rounded shoulder and crown dome, a small canon - built of octagonal tiers (two
+    crossed boxes) shaded as one surface. The hollow lip ring has a dark inside so the face shows under it. Phase 2: a
+    chunk out of the shoulder and the lip, light leaking through the crack."""
     cx, _, cz = c
     sfx = "_p2" if p2 else ""
-    prof = [(1.25, 8.0), (2.25, 7.4), (4.0, 7.0), (6.25, 6.75), (8.25, 6.4), (9.75, 5.75), (10.75, 4.9), (11.5, 3.6)]
-    y0 = lip_y + 1.25
-    for i, (top, hw) in enumerate(prof[1:], 1):
+    k_ = 0.72
+    # (top above the lip, half width)
+    prof = [(2.75, 7.75), (6.5, 7.0), (9.0, 6.5), (10.5, 5.5), (11.5, 3.75)]
+    y0 = lip_y + 1.5
+    for i, (top, hw_) in enumerate(prof):
         y1 = lip_y + top
-        hw_ = (prof[i - 1][1] + hw) / 2 if i == 1 else hw
-        hw_ = prof[i][1]
-        if p2 and i == 5:
+        bp = lambda x0, z0=None, i=i, y1=y1, hw_=hw_: bell_paint(i, x0, y1, lip_y, p2, cx, hw_, z0)  # noqa: E731
+        if p2 and i == 3:
             # a chunk knocked out of the shoulder on the right
-            r.box((cx - hw_, y0, cz - hw_ * 0.72), (cx + 1.5, y1, cz + hw_ * 0.72), bell_paint(i, cx - hw_, y1, lip_y, p2), name=f"bt{i}a{sfx}")
-            r.box((cx - hw_ * 0.72, y0, cz - hw_), (cx + 1.5, y1, cz + hw_), bell_paint(i, cx - hw_ * 0.72, y1, lip_y, p2), name=f"bt{i}b{sfx}")
-            r.box((cx + 3.5, y0, cz - hw_ * 0.72), (cx + hw_, y1, cz + hw_ * 0.72), bell_paint(i, cx + 3.5, y1, lip_y, p2), name=f"bt{i}c{sfx}")
+            r.box((cx - hw_, y0, cz - hw_ * k_), (cx + 1.5, y1, cz + hw_ * k_), bp(cx - hw_, cz - hw_ * k_), name=f"bt{i}a{sfx}")
+            r.box((cx - hw_ * k_, y0, cz - hw_), (cx + 1.5, y1, cz + hw_), bp(cx - hw_ * k_, cz - hw_), name=f"bt{i}b{sfx}")
+            r.box((cx + 3.25, y0, cz - hw_ * k_), (cx + hw_, y1, cz + hw_ * k_), bp(cx + 3.25, cz - hw_ * k_), name=f"bt{i}c{sfx}")
         else:
-            r.box((cx - hw_, y0, cz - hw_ * 0.72), (cx + hw_, y1, cz + hw_ * 0.72), bell_paint(i, cx - hw_, y1, lip_y, p2), name=f"bt{i}x{sfx}")
-            r.box((cx - hw_ * 0.72, y0, cz - hw_), (cx + hw_ * 0.72, y1, cz + hw_), bell_paint(i, cx - hw_ * 0.72, y1, lip_y, p2), name=f"bt{i}z{sfx}")
+            r.box((cx - hw_, y0, cz - hw_ * k_), (cx + hw_, y1, cz + hw_ * k_), bp(cx - hw_, cz - hw_ * k_), name=f"bt{i}x{sfx}")
+            r.box((cx - hw_ * k_, y0, cz - hw_), (cx + hw_ * k_, y1, cz + hw_), bp(cx - hw_ * k_, cz - hw_), name=f"bt{i}z{sfx}")
         y0 = y1
     top = lip_y + prof[-1][0]
     if not p2:
-        # the canon (hanging loop) on the crown, snapped off at one side (gone in phase 2)
-        r.box((cx - 1.5, top, cz - 0.75), (cx - 0.5, top + 1.5, cz + 0.75), mat(BELL), name="canon1")
-        r.box((cx - 1.5, top + 1.5, cz - 0.75), (cx + 1.25, top + 2.25, cz + 0.75), mat(BELL), name="canon2")
-    # one raised sound-bow band above the lip
-    band = mat(["bronze.0", "bronze.1", "bronze.1", "bronze.2"], lambda f, x, y, w, h: "bronze.1" if f == "down" else None)
-    r.box((cx - 7.65, lip_y + 2.0, cz - 7.65 * 0.72), (cx + 7.65, lip_y + 2.6, cz + 7.65 * 0.72), band, name="bandx")
-    r.box((cx - 7.65 * 0.72, lip_y + 2.0, cz - 7.65), (cx + 7.65 * 0.72, lip_y + 2.6, cz + 7.65), band, name="bandz")
+        # the canon (hanging loop) on the crown
+        r.box((cx - 1.25, top, cz - 0.6), (cx - 0.5, top + 1.25, cz + 0.6), mat(BELL), name="canon1")
+        r.box((cx - 1.25, top + 1.25, cz - 0.6), (cx + 1.25, top + 1.9, cz + 0.6), mat(BELL), name="canon2")
+        r.box((cx + 0.5, top, cz - 0.6), (cx + 1.25, top + 1.25, cz + 0.6), mat(BELL), name="canon3")
     # the hollow lip: a ring of four slabs (octagon-cut), a dark ceiling inside (the bell's mouth seen from below)
     hw, t = 8.5, 1.75
     lipp = mat(["bronze.0", "bronze.1", "bronze.2", "bronze.2"], lambda f, x, y, w, h: "ink.1" if f == "down" else None,
-               lambda f, x, y, w, h: "bronze.3" if f in SIDES and y == 0 and H(x, 1, 2) % 3 else None)
+               lambda f, x, y, w, h: "bronze.3" if f in SIDES and y == 0 else None, rim=False)
     y0, y1 = lip_y, lip_y + 1.5
-    k_ = 0.72
     if p2:
         r.box((cx - hw * k_, y0, cz - hw), (cx - 1.75, y1, cz - hw + t), lipp, name="lipf1_p2")
         r.box((cx + 0.75, y0, cz - hw), (cx + hw * k_, y1, cz - hw + t), lipp, name="lipf2_p2")
@@ -280,65 +289,68 @@ def great_bell(r, c, lip_y, p2=False):
           lambda f, x, y, w, h: "ink.0" if f == "down" else "bronze.1", name="mouth" + sfx)
     if p2:
         # light from inside the bell leaking through the crack (glowing slits proud of the front)
-        for j, tt in enumerate((5.0, 6.75, 8.5, 10.0)):
+        for j, tt in enumerate((3.5, 5.25, 7.0, 8.75)):
             yy = lip_y + tt
-            hwf = 7.0 if tt < 7 else 6.6 if tt < 9 else 5.9
+            hwf = 7.0 if tt < 6.5 else 6.5
             xx = crack_x(yy + 0.6, lip_y)
-            r.box((xx - 0.4, yy, cz - hwf - 0.35), (xx + 0.4, yy + 1.6, cz - hwf - 0.05), flat("cyan.5"), name=f"leak{j}", glow=15)
+            r.box((xx - 0.4, yy, cz - hwf - 0.35), (xx + 0.4, yy + 1.4, cz - hwf - 0.05), flat("cyan.5"), name=f"leak{j}", glow=15)
 
 
 def void_face(r, c, chin, lip, p2=False):
-    """Dark void head under the bell: cyan glowing eyes, tear streaks, a sad mouth (phase 2: a silent scream)."""
+    """Dark void face filling the bell's mouth, set forward so it reads under the rim from the front and at 3/4: two
+    tall glowing cyan eye-slits with white cores, tear streaks of light running from them to the jaw, a downturned
+    mouth (phase 2: a silent scream of light). The face is faintly self-lit so it never drops to black under the
+    bell."""
     cx, _, cz = c
     head = starry(31, face_dark=True)
-    r.box((cx - 4.25, chin, cz - 4.0), (cx + 4.25, lip + 3.5, cz + 4.0), head, name="head")
-    fz = cz - 4.0
-    ey = lip - 1.5
+    fz = cz - 5.25
+    r.box((cx - 4.5, chin, fz), (cx + 4.5, lip + 3.0, cz + 4.0), head, name="head", glow=3)
+    ey0, ey1 = lip - 3.25, lip - 0.75
     for s in (-1, 1):
-        ex = cx + s * 2.25
-        # eye: a glowing cyan block with a darker inner slit (looking down, sad)
-        r.box((ex - 1.1, ey, fz - 0.3), (ex + 1.1, ey + 1.35, fz), flat("cyan.4"), name=f"eye{s}", glow=15)
-        r.box((ex - 0.5, ey + 0.1, fz - 0.4), (ex + 0.5, ey + 0.6, fz - 0.3), flat("parch.5"), name=f"pupil{s}", glow=15)
-        # tears: two streaks running down to the jaw, the inner one longer
-        r.box((ex - 0.3, chin + 0.75, fz - 0.25), (ex + 0.3, ey, fz - 0.05), flat("cyan.4"), name=f"tear{s}", glow=12)
-        r.box((ex + s * 0.9 - 0.2, chin + 2.0, fz - 0.2), (ex + s * 0.9 + 0.2, ey, fz - 0.05), flat("cyan.3"),
-              name=f"tearb{s}", glow=10)
-    my = chin + 1.0
+        ex = cx + s * 2.0
+        # eye: a tall glowing slit, white core
+        r.box((ex - 0.65, ey0, fz - 0.3), (ex + 0.65, ey1, fz), flat("cyan.4"), name=f"eye{s}", glow=15)
+        r.box((ex - 0.25, ey0 + 0.5, fz - 0.4), (ex + 0.25, ey1 - 0.4, fz - 0.3), flat("parch.5"), name=f"pupil{s}", glow=15)
+        # tears: a streak from under each eye to the jaw, and a shorter outer one
+        r.box((ex - 0.25, chin + 0.5, fz - 0.25), (ex + 0.25, ey0, fz - 0.05), flat("cyan.3"), name=f"tear{s}", glow=13)
+        r.box((ex + s * 0.85 - 0.2, chin + 1.75, fz - 0.2), (ex + s * 0.85 + 0.2, ey0 + 0.5, fz - 0.05), flat("cyan.2"),
+              name=f"tearb{s}", glow=11)
+    my = chin + 0.75
     if not p2:
-        # sad mouth: a short top bar with corners dropping down
-        r.box((cx - 0.75, my + 0.5, fz - 0.25), (cx + 0.75, my + 1.0, fz - 0.05), flat("cyan.4"), name="mouth_t", glow=13)
+        # downturned mouth: a short top bar with its corners dropping
+        r.box((cx - 0.75, my + 0.75, fz - 0.25), (cx + 0.75, my + 1.25, fz - 0.05), flat("cyan.4"), name="mouth_t", glow=13)
         for s in (-1, 1):
-            r.box((cx + s * 0.75 - (0.5 if s > 0 else 0), my - 0.25, fz - 0.25), (cx + s * 0.75 + (0.5 if s < 0 else 0), my + 0.5, fz - 0.05),
+            r.box((cx + s * 1.0 - 0.25, my, fz - 0.25), (cx + s * 1.0 + 0.25, my + 1.0, fz - 0.05),
                   flat("cyan.4"), name=f"mouth_c{s}", glow=13)
     else:
         # silent scream: a tall open mouth of light
-        r.box((cx - 1.5, chin + 0.25, fz - 0.25), (cx + 1.5, my + 1.75, fz - 0.05), flat("cyan.5"), name="scream", glow=15)
-        r.box((cx - 0.75, chin + 0.75, fz - 0.35), (cx + 0.75, my + 1.25, fz - 0.25), flat("parch.5"), name="scream2", glow=15)
+        r.box((cx - 1.25, chin + 0.25, fz - 0.25), (cx + 1.25, my + 1.75, fz - 0.05), flat("cyan.4"), name="scream", glow=15)
+        r.box((cx - 0.6, chin + 0.75, fz - 0.35), (cx + 0.6, my + 1.25, fz - 0.25), flat("parch.5"), name="scream2", glow=15)
 
 
 def throat_shard(r, nb, flare=False, burst=False):
     """The resonance shard lodged in the throat: a glowing white-cyan diamond (45 degrees about z)."""
     x, y, z = nb
-    c = (x + 0.9, y + 0.75, z - 3.9)
-    r.obox(c, (2.0, 2.0, 1.5), mat(SHARD, lambda f, x_, y_, w, h: "parch.5" if x_ == 0 or y_ == 0 else None),
-           axis="z", ang=45, name="shard", glow=15)
-    r.obox((c[0], c[1], c[2] - 0.6), (0.9, 0.9, 0.6), flat("parch.5"), axis="z", ang=45, name="shardcore", glow=15)
+    c = (x + 0.75, y + 0.5, z - 3.0)
+    r.obox(c, (2.0, 2.0, 1.5), mat(SHARD, lambda f, x_, y_, w, h: "cyan.4" if f == "north" and (x_ == 0 or y_ == 0) else None,
+                                   rim=False), axis="z", ang=45, name="shard", glow=15)
+    r.obox((c[0], c[1], c[2] - 0.8), (0.5, 0.5, 0.3), flat("parch.5"), axis="z", ang=45, name="shardcore", glow=15)
     # glowing veins spreading from it over the throat
     for s in (-1, 1):
-        r.box((c[0] + s * 1.6 - 0.2, c[1] - 1.75, z - 3.3), (c[0] + s * 1.6 + 0.2, c[1] + 0.25, z - 3.05), flat("cyan.3"),
+        r.box((c[0] + s * 1.4 - 0.2, c[1] - 1.75, z - 2.5), (c[0] + s * 1.4 + 0.2, c[1] + 0.25, z - 2.25), flat("cyan.2"),
               name=f"vein{s}", glow=11)
     if flare:
-        r.obox((c[0], c[1], c[2] - 1.0), (4.5, 4.5, 0.5), flat("cyan.4@150"), axis="z", ang=45, name="flare", glow=15)
-        r.obox((c[0], c[1], c[2] - 1.2), (2.75, 2.75, 0.5), flat("parch.5@200"), axis="z", ang=45, name="flare2", glow=15)
+        r.obox((c[0], c[1], c[2] - 1.0), (4.5, 4.5, 0.5), flat("cyan.3@150"), axis="z", ang=45, name="flare", glow=15)
+        r.obox((c[0], c[1], c[2] - 1.2), (2.75, 2.75, 0.5), flat("cyan.4@200"), axis="z", ang=45, name="flare2", glow=15)
     return c
 
 
 def crystal(r, base, ang, ln, w, name, axis="x", glow=15):
     """A burst crystal: a glowing column with a narrower tip along an angle (yz plane for axis x, xy for z)."""
     plane = "yz" if axis == "x" else "xy"
-    col = mat(SHARD, lambda f, x, y, ww, hh: "parch.5" if f in ("up", "north", "west") and x == 0 else None)
+    col = mat(SHARD, lambda f, x, y, ww, hh: "cyan.4" if f in ("up", "north", "west") and x == 0 else None, rim=False)
     m = r.seg(base, ang, ln * 0.65, w, w, col, plane=plane, name=name, glow=glow)
-    r.seg(m, ang, ln * 0.35, w * 0.55, w * 0.55, flat("parch.5"), plane=plane, name=name + "t", glow=glow)
+    r.seg(m, ang, ln * 0.35, w * 0.55, w * 0.55, flat("cyan.4"), plane=plane, name=name + "t", glow=glow)
 
 
 def left_hand(r, hc, short=True, open_=False):
@@ -347,41 +359,40 @@ def left_hand(r, hc, short=True, open_=False):
     scarred tip - the handprint of the cult ledger."""
     x, y, z = hc
     vp = starry(41, bright=True)
-    r.box((x - 2.0, y - 1.5, z - 1.0), (x + 2.0, y + 1.25, z + 1.0), vp, name="lpalm")
-    fz0, fz1 = z - 0.85, z + 0.6
+    r.box((x - 1.6, y - 1.4, z - 0.85), (x + 1.6, y + 1.25, z + 0.85), vp, name="lpalm")
+    fz0, fz1 = z - 0.7, z + 0.5
     fingers = [  # (x centre, length) from the thumb side: index, middle, ring, little
-        (x + 1.45, 1.1 if short else 2.9), (x + 0.45, 3.25), (x - 0.55, 3.0), (x - 1.5, 2.25)]
+        (x + 1.2, 1.1 if short else 3.0), (x + 0.4, 3.5), (x - 0.4, 3.25), (x - 1.2, 2.5)]
     if open_:
         fingers = [(fx, ln * 0.85) for fx, ln in fingers]
     for i, (fx, ln) in enumerate(fingers):
-        r.box((fx - 0.45, y + 1.25, fz0), (fx + 0.45, y + 1.25 + ln, fz1), starry(43 + i, bright=True), name=f"lfin{i}")
-        # knuckle shade line
-        r.box((fx - 0.42, y + 1.0, fz0 - 0.05), (fx + 0.42, y + 1.35, fz1 + 0.05), flat("vio.0"), name=f"lknk{i}")
+        r.box((fx - 0.36, y + 1.25, fz0), (fx + 0.36, y + 1.25 + ln, fz1), starry(43 + i, bright=True), name=f"lfin{i}")
     if short:
         fx, ln = fingers[0]
         # the stump: a pale scarred cap where the last joint should be
-        r.box((fx - 0.42, y + 1.25 + ln - 0.05, fz0 - 0.05), (fx + 0.42, y + 1.25 + ln + 0.3, fz1 + 0.05),
+        r.box((fx - 0.38, y + 1.25 + ln - 0.05, fz0 - 0.05), (fx + 0.38, y + 1.25 + ln + 0.3, fz1 + 0.05),
               flat("vio.4"), name="lstump", glow=4)
     # thumb: from the palm's inner edge, up and in toward the shard
-    r.box((x + 1.75, y - 0.75, fz0 + 0.1), (x + 2.85, y + 1.5, fz1 - 0.1), vp, axis="z", ang=-45,
-          origin=(x + 2.0, y - 0.75, z), name="lthumb")
+    r.box((x + 1.4, y - 0.75, fz0 + 0.1), (x + 2.3, y + 1.4, fz1 - 0.1), vp, axis="z", ang=-45,
+          origin=(x + 1.6, y - 0.75, z), name="lthumb")
 
 
 def right_fist(r, hc):
     x, y, z = hc
     vp = starry(47, bright=True)
-    r.box((x - 1.6, y - 1.6, z - 1.6), (x + 1.6, y + 1.6, z + 1.6), vp, name="rfist")
-    for i in range(4):
-        r.box((x - 1.75, y + 1.1 - i * 0.8, z - 1.75), (x + 1.0, y + 0.55 - i * 0.8, z - 1.55), flat("vio.0"), name=f"rknk{i}")
+    r.box((x - 1.35, y - 1.35, z - 1.35), (x + 1.35, y + 1.35, z + 1.35), vp, name="rfist")
+    for i in range(3):
+        r.box((x - 1.45, y + 0.9 - i * 0.8, z - 1.45), (x + 0.8, y + 0.5 - i * 0.8, z - 1.3), flat("dye_indigo.0"), name=f"rknk{i}")
 
 
 def foot_toes(r, foot, side):
     """A row of four bare void toes in front of the skeleton's foot (``foot`` = its point: ankle x, sole centre y)."""
     x, y, z = foot
-    y0 = y - 0.875
+    y0 = y - 0.75
+    front = z - 4.75 * 0.75
     for i in range(4):
-        tx = x - 1.5 + i * 1.0
-        r.box((tx - 0.42, y0, z - 5.4), (tx + 0.42, y0 + 1.1 - 0.12 * abs(1.5 - i), z - 4.4), starry(57 + i),
+        tx = x - 1.05 + i * 0.7
+        r.box((tx - 0.3, y0, front - 0.9), (tx + 0.3, y0 + 0.9 - 0.1 * abs(1.5 - i), front + 0.2), starry(57 + i),
               name=f"toe{side}{i}")
 
 
@@ -422,7 +433,7 @@ def cloak(r, pts, sway=0.0, lift=0.0):
     panel each side closing the triangle, ragged strands below."""
     z = pts["hip"][2]
     ty = pts["torso_top"] + 0.25
-    zb = z + 3.5                      # behind the back
+    zb = z + 2.75                     # behind the back
     bottom = 1.5 - lift if lift else 1.5
     bottom = max(0.25, bottom)
     n = 6
@@ -431,7 +442,7 @@ def cloak(r, pts, sway=0.0, lift=0.0):
         y1 = ty - i * tier_h
         y0 = y1 - tier_h - 0.6
         t = (i + 0.5) / n
-        hw = 7.5 + t * 9.5
+        hw = 6.75 + t * 10.25
         xo = sway * t
         zz = zb + i * 0.55
         p = cloak_paint(i, lining=True, hem=i == n - 1)
@@ -439,11 +450,11 @@ def cloak(r, pts, sway=0.0, lift=0.0):
     # side panels: leaned 22.5 degrees out from the shoulder tips, spanning front to back
     ln = (ty - bottom) / math.cos(math.radians(22.5))
     for s in (-1, 1):
-        top = (8 + s * 7.75, ty, z)
+        top = (8 + s * 6.5, ty, z)
         with r.lean(top, 22.5 * s, "z"):
             r.box((top[0] - 0.65, top[1] - ln, z - 1.5), (top[0] + 0.65, top[1], zb + 3.5), cloak_paint(7 + s), name=f"cls{s}")
     # shoulder mantle
-    r.box((8 - 8.0, ty - 2.0, z + 1.0), (8 + 8.0, ty + 0.5, zb + 1.2), mat(CLOAK, border("ink.3", SIDES, "b"),
+    r.box((8 - 7.0, ty - 2.0, z + 1.0), (8 + 7.0, ty + 0.5, zb + 1.2), mat(CLOAK, border("ink.3", SIDES, "b"),
           lambda f, x, y, w, h: "ink.3" if f == "up" and x % 4 == 1 else None), name="mantle")
     # ragged strands hanging below the hem
     hem = bottom
@@ -462,15 +473,15 @@ def ribbons(r, pts, lift):
     ty = pts["torso_top"] + 0.25
     rp = [cloak_paint(20 + i) for i in range(3)]
     specs = [  # (x at the shoulder, lean about z, length, lean back about x)
-        (-7.5, -45, 14.0, -22.5), (-6.0, -22.5, 22.0, -22.5), (-3.5, -22.5, 17.0, 0), (-1.5, 0, 24.0, -22.5),
-        (1.5, 0, 20.0, -22.5), (3.5, 22.5, 23.0, 0), (6.0, 22.5, 16.0, -22.5), (7.5, 45, 13.0, -22.5)]
+        (-6.5, -45, 14.0, -22.5), (-5.0, -22.5, 22.0, -22.5), (-3.0, -22.5, 17.0, 0), (-1.25, 0, 24.0, -22.5),
+        (1.25, 0, 20.0, -22.5), (3.0, 22.5, 23.0, 0), (5.0, 22.5, 16.0, -22.5), (6.5, 45, 13.0, -22.5)]
     for i, (dx, a, ln, back) in enumerate(specs):
         top = (8 + dx, ty, z + 3.75)
         ln = min(ln, ty + lift - 0.5)
         with r.lean(top, back, "x"):
             with r.lean(top, a, "z"):
                 r.box((top[0] - 0.9, top[1] - ln, top[2]), (top[0] + 0.9, top[1], top[2] + 0.75), rp[i % 3], name=f"rib{i}")
-    r.box((8 - 8.0, ty - 2.0, z - 3.0), (8 + 8.0, ty + 0.75, z + 4.5), mat(CLOAK, border("ink.3", SIDES, "b")), name="mantle_p2")
+    r.box((8 - 7.0, ty - 2.0, z - 2.5), (8 + 7.0, ty + 0.75, z + 4.0), mat(CLOAK, border("ink.3", SIDES, "b")), name="mantle_p2")
 
 
 # ------------------------------------------------------------------------------------------- the king
@@ -478,9 +489,11 @@ def velkar():
     r = Rig("velkar", "velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, "
             "wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff",
             tex=512, feet=FEET)
-    S = skel(1.0, foot=(4.0, 1.75, 6.0), shin=6.75, shin_w=3.5, thigh=6.75, thigh_w=4.0, leg_gap=2.5,
-             pelvis=(9.0, 3.0, 5.5), torso=(11.5, 9.5, 6.0), waist=8.0, shoulder_in=0.75, upper=7.25, upper_w=3.25,
-             fore=7.0, fore_w=3.0, hand=(3.25, 3.25, 3.25), neck=1.25, neck_w=3.25)
+    # lanky: long thin limbs, narrow waist, thin ribbed chest - his presence comes from the height, the bell and the
+    # cloak, not from bulk
+    S = skel(1.0, foot=(2.75, 1.5, 4.75), shin=8.25, shin_w=2.4, thigh=8.0, thigh_w=2.75, leg_gap=1.9,
+             pelvis=(6.0, 2.5, 3.75), torso=(9.5, 9.0, 4.5), waist=4.75, shoulder_in=0.5, upper=7.75, upper_w=2.3,
+             fore=7.5, fore_w=2.1, hand=(2.6, 2.6, 2.6), neck=0.75, neck_w=2.4)
     frames = {
         # name: pose
         "main": {"arm_l": ("free", 45, 135, "open"), "arm_r": ("xy", 22.5, 22.5)},
@@ -489,11 +502,11 @@ def velkar():
         "atk": {"arm_l": ("free", 45, 135, "open"), "arm_r": (90, 135), "head": (0, 0), "leg_l": (22.5, 0),
                 "leg_r": (-22.5, -22.5)},
         "cast": {"arm_l": (90, 90), "arm_r": ("xy", 45, 45), "head": (-22.5, 0), "leg_l": (0, 0), "leg_r": (-22.5, 0)},
-        "p2": {"arm_l": ("xy", 45, 67.5), "arm_r": ("xy", 45, 67.5), "head": (-22.5, 0), "leg_l": (22.5, 0),
+        "p2": {"arm_l": ("xy", 45, 67.5), "arm_r": ("xy", 45, 67.5), "head": (0, 0), "leg_l": (22.5, 0),
                "leg_r": (0, -22.5)},
-        "p2_a": {"arm_l": ("xy", 45, 45), "arm_r": ("xy", 67.5, 67.5), "head": (-22.5, 0), "leg_l": (0, 0),
+        "p2_a": {"arm_l": ("xy", 45, 45), "arm_r": ("xy", 67.5, 67.5), "head": (0, 0), "leg_l": (0, 0),
                  "leg_r": (22.5, 0)},
-        "p2_b": {"arm_l": ("xy", 67.5, 67.5), "arm_r": ("xy", 45, 45), "head": (-22.5, 0), "leg_l": (22.5, 22.5),
+        "p2_b": {"arm_l": ("xy", 67.5, 67.5), "arm_r": ("xy", 45, 45), "head": (0, 0), "leg_l": (22.5, 22.5),
                  "leg_r": (0, -22.5)},
         "p2_atk": {"arm_l": (67.5, 90), "arm_r": (67.5, 90), "head": (0, 0), "leg_l": (22.5, 0), "leg_r": (0, -22.5)},
     }
@@ -515,8 +528,8 @@ def velkar():
 
         def head(r, pts, p2=p2, fr=fr):
             nx, ny, nz = pts["neck"]
-            chin = ny - 0.25
-            lip = chin + 5.5
+            chin = ny - 0.5
+            lip = chin + 5.0
             c = (8.0, 0, nz)
             void_face(r, c, chin, lip, p2)
             great_bell(r, c, lip, p2)
@@ -597,8 +610,10 @@ def velkar_orbit():
         n = 13 if p2 else 9
         for i in range(n):
             a = math.radians(i * 360 / n + 7)
-            rad = (11.0 + (i % 3) * 1.5) if not p2 else (12.0 + (i % 4) * 2.0)
-            y = min(44.5, 39.5 + (i % 3) * 1.75 + (H(i, 4) % 3) * 0.75 + (lift * 0.6 if p2 else 0))
+            # above and round the crown (the bell's shoulder is ~6 wide there), so the fragments frame the dome
+            # instead of crossing the bell's face
+            rad = (11.5 + (i % 3) * 1.25) if not p2 else (12.5 + (i % 4) * 1.75)
+            y = min(45.0, 42.0 + (i % 3) * 1.25 + (H(i, 4) % 3) * 0.5 + (lift * 0.5 if p2 else 0))
             x, z = 8 + math.sin(a) * rad, 8 + math.cos(a) * rad
             if p2 and i % 4 == 1:
                 r.obox((x, y, z), (0.9, 2.75, 0.9), mat(SHARD), axis="z", ang=22.5, name=f"sl{i}", glow=15)
@@ -634,11 +649,11 @@ def velkar_rings():
     circles behind the burst crystals."""
     r = Rig("velkar_rings", "velkar sound rings: concentric cyan and violet arcs round the throat shard", tex=64, feet=0.0)
     r.frame("main")
-    ring_arcs(r, 8.0, (8.0, 10.0, 12.0), 26, ("cyan.4", "cyan.3", "vio.4"), "a", w=0.7)
+    ring_arcs(r, 8.0, (8.0, 10.0, 12.0), 26, ("cyan.4", "cyan.3", "vio.2"), "a", w=0.7)
     r.frame("cast")
-    ring_arcs(r, 8.0, (7.5, 9.75, 12.0, 14.25), 32, ("cyan.5", "cyan.4", "cyan.3", "vio.4"), "c", w=0.75)
+    ring_arcs(r, 8.0, (7.5, 9.75, 12.0, 14.25), 32, ("cyan.4", "cyan.4", "cyan.3", "vio.2"), "c", w=0.75)
     r.frame("p2")
-    ring_arcs(r, 8.0, (9.0, 11.5, 14.0), 40, ("cyan.5", "cyan.4", "vio.4"), "p", w=0.75, cy=8.0 + LIFT["p2"])
+    ring_arcs(r, 8.0, (9.0, 11.5, 14.0), 40, ("cyan.4", "cyan.3", "vio.2"), "p", w=0.75, cy=8.0 + LIFT["p2"])
     return r
 
 
