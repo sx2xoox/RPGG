@@ -175,6 +175,12 @@ rust_golem:
         attack: mob_body/rust_golem_atk                        # 공격·능력 시전 6틱
         spin: 0              # 별 부품 지속 회전(도/초, 고리·파편)
         neck: [0, 0.625, 0]  # (선택) 머리 회전축 [오른쪽, 높이, 앞]: 부품이 기반의 머리 yaw·pitch 로 이 점을 돌아간다(바닐라 머리 위 뿔·관). 없으면 몸만 따른다
+        glow: 15             # (선택) 0–15: 디스플레이 밝기를 고정(빛나는 파편·고리가 밤에도 밝게)
+        pulse: 0.12          # (선택) 0–0.5: 30틱 주기로 크기가 1±pulse 로 숨쉰다(중심 기준, 5틱마다 보냄)
+    ambient: {particle: glow, count: 2, spread: 0.9, speed: 0.01, at: [0, 2.6, 0.2], every: 8}   # (선택) 상시 파티클. every 5–200틱, 몹마다 시차
+    fx:                      # (선택) 공격·시전이 시작되는 순간 한 번 터지는 파티클(시전 중이면 cast 우선), 최소 10틱 간격
+      attack: {particle: scrape, count: 18, speed: 0.35, ring: 0.5, at: [0.75, 0.25, 0.9]}   # ring 0–8 = 그 반경 원 위에서 바깥으로 퍼짐
+      cast: {particle: glow, count: 20, speed: 0.25, ring: 0.6, at: [0, 1.74, 0.26]}
 old_ram:
   body: {hide_base: false, vanilla_horns: false, parts: [{model: mob_body/old_ram_horns, at: [0, 1.2, 0.55]}]}
 plague_toad:
@@ -185,6 +191,7 @@ plague_toad:
 - `body.parts[].model` 이 팩에 없으면 그 몬스터는 리그 없이 바닐라 몸을 보인다(`hide_base` 무시) — 아트가 덜 들어와도 투명 몬스터가 생기지 않는다.
 - 부품 없는 몸 `body: {hide_base: false, plate_lift: 0.35}` 도 받는다 — 리그 없이 이름표만 올린다(3D 투구·관이 이름표 체력바를 덮는 사람형, 예: `hushed_captain`).
   `hide_base: true` 는 부품이 있어야 한다.
+- `ambient`·`fx` 의 `at` 은 부품과 같은 몸 좌표(기반 크기 1 기준, 몸 yaw 로 돈다)이고, 파티클은 데이터 없는 종류만 받으며 32블록 안 플레이어에게만 보낸다.
 - `spin` 부품은 매 2틱이 아니라 `BodyMath.spinPeriod`(120° 한 걸음, 2–10틱) 간격으로 보내고, 보낸 보간 끝 시점의 각도를 실어 클라이언트 보간이 끊기지 않는다(60°/s → 10틱, 600°/s → 4틱).
 
 ### 4.2 Java 작업 목록 (배치 1)

@@ -19,12 +19,36 @@ import java.util.List;
  * @param vanillaHorns goats keep their own horns (false: horns removed, the parts carry new ones)
  * @param frogVariant  fixed frog variant ({@code cold}, {@code temperate}, {@code warm}) or null
  * @param parts        parts; the first is the main part (its model decides whether the rig is used at all)
+ * @param ambient      particles drawn around the body while it is near players ({@link Fx#every()} ticks apart), or null
+ * @param attackFx     particle burst when an attack frame starts (weapon resonance), or null
+ * @param castFx       particle burst when an ability's telegraph starts (cast frame), or null: {@code attackFx}
  */
 public record BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, boolean squash, double bob,
-                       Hurt hurt, Death death, boolean vanillaHorns, String frogVariant, List<Part> parts) {
+                       Hurt hurt, Death death, boolean vanillaHorns, String frogVariant, List<Part> parts,
+                       Fx ambient, Fx attackFx, Fx castFx) {
 
     public BodySpec {
         parts = List.copyOf(parts);
+    }
+
+    public BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, boolean squash, double bob,
+                    Hurt hurt, Death death, boolean vanillaHorns, String frogVariant, List<Part> parts) {
+        this(hideBase, shadow, plateLift, pitch, squash, bob, hurt, death, vanillaHorns, frogVariant, parts, null, null,
+                null);
+    }
+
+    /**
+     * A particle effect anchored in body space (blocks at base scale 1, like a part's {@code at}).
+     *
+     * @param particle data-less particle, count, spread (cloud) and speed
+     * @param x        right of the body
+     * @param y        height above the ground
+     * @param z        forward
+     * @param ring     radius of a horizontal ring the particles start on and fly outward from at {@code speed}
+     *                 (a resonance wave); 0 = a cloud of {@code spread}
+     * @param every    ambient cadence, ticks (bursts ignore it)
+     */
+    public record Fx(gg.resona.mob.model.ParticleSpec particle, double x, double y, double z, double ring, int every) {
     }
 
     /** Hurt feedback: TINT turns the parts red for a few ticks (item tint, like the vanilla hurt overlay). */
@@ -46,11 +70,20 @@ public record BodySpec(boolean hideBase, double shadow, double plateLift, boolea
      * @param spin   constant spin around the part's own vertical axis, degrees per second
      * @param neck   head pivot (body space, blocks at base scale 1) the part turns around with the base's head yaw and
      *               pitch (horns, crowns on a visible head), or null: the part follows the body only
+     * @param glow   display brightness override 0-15 (block and sky light: glowing rings, windows stay lit at night),
+     *               or -1: lit by the world
+     * @param pulse  scale breathing amplitude (0.1 = +-10 % over {@link BodyMath#PULSE_TICKS} ticks) about the part
+     *               centre, 0 = none
      */
     public record Part(String model, double x, double y, double z, double scale, List<String> walk, String attack,
-                       double spin, Pivot neck) {
+                       double spin, Pivot neck, int glow, double pulse) {
         public Part {
             walk = List.copyOf(walk);
+        }
+
+        public Part(String model, double x, double y, double z, double scale, List<String> walk, String attack,
+                    double spin, Pivot neck) {
+            this(model, x, y, z, scale, walk, attack, spin, neck, -1, 0);
         }
 
         public Part(String model, double x, double y, double z, double scale, List<String> walk, String attack,

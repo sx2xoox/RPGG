@@ -344,7 +344,8 @@ public final class MobParser implements ContentParser<MobDef> {
             int transition = Fields.ticks(ctx, p, "transition", i == 0 ? 0 : 1.5, 0, 10);
             double dmg = Fields.num(ctx, p, "damage_bonus", 0, 0, 5);
             double spd = Fields.num(ctx, p, "speed_bonus", 0, 0, 2);
-            phases.add(new BossPhase(at, abilities, say, transition, dmg, spd, frames(ctx, p)));
+            double bob = p.contains("bob") ? Fields.num(ctx, p, "bob", 0, 0, 1) : Double.NaN;
+            phases.add(new BossPhase(at, abilities, say, transition, dmg, spd, frames(ctx, p), bob));
             i++;
         }
         if (phases.isEmpty()) phases.add(new BossPhase(1.0, List.of(), "", 0, 0, 0));

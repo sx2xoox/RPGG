@@ -70,7 +70,7 @@ class BossPhaseFramesTest {
         BodySpec.Frames p2 = v.boss().framesThrough(1).get(0);
         assertEquals("mob_body/velkar_rm_p2", p2.model());
         assertEquals("mob_body/velkar_rm_p2_atk", p2.attack());
-        assertEquals("mob_body/velkar_rm_cast", p2.cast());
+        assertEquals("mob_body/velkar_rm_p2_atk", p2.cast());
         assertTrue(p2.walk().contains("mob_body/velkar_rm_p2_a") && p2.walk().contains("mob_body/velkar_rm_p2_b"));
         assertEquals("mob_body/velkar_rm_p2_a", BodyMath.frame(v.body().parts().get(0), p2, true, 0, false, false));
 
@@ -92,5 +92,24 @@ class BossPhaseFramesTest {
             }
         }
         assertTrue(missing.isEmpty(), () -> String.join("\n", missing));
+    }
+
+    @Test
+    void aPhaseCanStartHoveringAndLaterPhasesKeepIt() {
+        BossSpec spec = new BossSpec(20, 15, 0, 1, 0.05, BossBar.Color.PURPLE, BossBar.Overlay.PROGRESS, List.of(
+                new BossPhase(1.0, List.of(), "", 0, 0, 0),
+                new BossPhase(0.6, List.of(), "", 0, 0, 0, List.of(), 0.12),
+                new BossPhase(0.3, List.of(), "", 0, 0, 0)), "");
+        assertEquals(0.0, spec.bobThrough(0, 0), 1e-9);
+        assertEquals(0.05, spec.bobThrough(0, 0.05), 1e-9);
+        assertEquals(0.12, spec.bobThrough(1, 0), 1e-9);
+        assertEquals(0.12, spec.bobThrough(2, 0), 1e-9);
+    }
+
+    @Test
+    void velkarHoversFromPhaseTwo() {
+        MobDef v = BundledMobContent.get().mobs.get("velkar");
+        assertEquals(0.0, v.boss().bobThrough(0, v.body().bob()), 1e-9);
+        assertTrue(v.boss().bobThrough(1, v.body().bob()) > 0);
     }
 }

@@ -224,6 +224,7 @@ boss:
       abilities: [...]  # 이 단계부터 추가되는 능력
       frames:           # (선택) 몸체 부품 순서대로 이 단계부터 바꿀 프레임. ~ 는 그 부품을 그대로 둔다
         - {model: mob_body/x_p2, walk: [mob_body/x_p2_a, mob_body/x_p2_b], attack: mob_body/x_p2_atk, cast: mob_body/x_cast}
+      bob: 0.12         # (선택) 0–1: 이 단계부터 몸이 떠서 위아래로 흔들리는 폭(블록). 뒤 단계가 다시 쓰지 않으면 이어진다
 ```
 
 `frames` 는 단계마다 누적으로 합쳐진다(뒤 단계의 빈 값은 앞 단계 값을 이어 씀). `cast` 는 능력 시전 예고 동안 보이고,

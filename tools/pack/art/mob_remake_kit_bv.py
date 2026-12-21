@@ -210,7 +210,7 @@ def face_box(r, c, size, rows, key, paint, name="head", top=None, glow_eyes=None
 def figure(r, S, pose, P, head=None, under=None, over=None):
     """``biped`` with richer arms: pose arm_l / arm_r may be (upper, fore) yz, ("xy", upper, fore) sideways (+ =
     outward), ("free", upper_yz, fore_xy) with fore_xy + = toward the body's middle (hand to throat / chest / two-hand
-    grips), or None (no arm: the caller draws it). ``over`` runs after the arms with every hand point."""
+    grips; a 4th item "open" leaves the hand to the caller), or None (no arm: the caller draws it). ``over`` runs after the arms with every hand point."""
     S = dict(k.BIPED, **S)
     pts = biped(r, S, pose, P, head=head, under=under, arms=False)
     for side, key in ((-1, "arm_l"), (1, "arm_r")):
@@ -221,7 +221,8 @@ def figure(r, S, pose, P, head=None, under=None, over=None):
         sfx = "l" if side < 0 else "r"
         if a[0] == "free":
             fa = a[2] * (-side)
-            el, hc = arm2(r, shp, a[1], fa, S, P, side, name="arm")
+            # ("free", upper, fore, "open"): no fist box - the caller draws a hand with fingers at pts["hand_*"]
+            el, hc = arm2(r, shp, a[1], fa, S, P, side, name="arm", fist=not (len(a) > 3 and a[3] == "open"))
             hv = (math.sin(math.radians(_q(fa))), -math.cos(math.radians(_q(fa))), 0)
         else:
             r.obox(shp, (S["upper_w"] + 0.6, S["upper_w"] + 0.4, S["upper_w"] + 0.6), P.get("shoulder", P["upper"]),

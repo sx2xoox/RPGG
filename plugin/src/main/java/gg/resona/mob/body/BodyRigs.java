@@ -49,6 +49,10 @@ public final class BodyRigs {
     private static final int HURT_TICKS = 10; // the vanilla hurt overlay lasts 10 ticks too
     private static final int DEATH_TICKS = 10;
     private static final Color HURT_TINT = Color.fromRGB(0xFF, 0x70, 0x70);
+    /** Fewest ticks between two particle bursts of one body (attack spam must not flood the wire). */
+    static final int FX_GAP = 10;
+    /** Players within this many blocks see a body's particles. */
+    static final int FX_RANGE = 32;
 
     private final PackModels models;
     private final Supplier<Float> viewRange;
@@ -103,6 +107,10 @@ public final class BodyRigs {
         long spinNext;
         int spinPeriod;
         float squashY = 1;
+        boolean wasAttacking;
+        boolean wasCasting;
+        long fxNext;
+        final int fxPhase;
 
         Rig(ActiveMob m, BodySpec spec, double s) {
             this.m = m;
@@ -114,6 +122,11 @@ public final class BodyRigs {
                 spin = Math.max(spin, Math.abs(p.spin()));
             }
             spinPeriod = BodyMath.spinPeriod(spin);
+            boolean pulse = false;
+            for (BodySpec.Part p : spec.parts()) pulse |= p.pulse() > 0;
+            // breathing parts need a steady trickle of scale updates, like spinning ones need angle updates
+            if (pulse) spinPeriod = spinPeriod == 0 ? BodyMath.PULSE_STEP : Math.min(spinPeriod, BodyMath.PULSE_STEP);
+            fxPhase = Math.floorMod(m.uuid.hashCode(), 200);
         }
     }
 
@@ -155,6 +168,7 @@ public final class BodyRigs {
                 e.setBillboard(Display.Billboard.FIXED);
                 e.setViewRange(range);
                 e.setRotation(0, 0);
+                if (p.glow() >= 0) e.setBrightness(new Display.Brightness(p.glow(), p.glow()));
                 if (main && spec.hideBase() && spec.shadow() > 0) {
                     e.setShadowRadius((float) (spec.shadow() * s));
                     e.setShadowStrength(0.7f);
@@ -352,7 +366,7 @@ public final class BodyRigs {
                 changed = true;
             }
         }
-        if (r.spec.bob() > 0 && tick % 4 == 0) changed = true;
+        if (bob(r) > 0 && tick % 4 == 0) changed = true;
         // Spinning parts (rings, shards) are sent a target angle SPIN_PERIOD-ish ticks ahead and the client
         // interpolates the turn, instead of a packet every other tick while the mob stands still.
         boolean spinDue = r.spinPeriod > 0 && tick >= r.spinNext;
@@ -363,6 +377,7 @@ public final class BodyRigs {
         // a boss phase may dress the body differently (boss.phases[].frames); casting = an ability's telegraph
         List<BodySpec.Frames> phaseFrames = r.m.boss != null ? r.m.boss.spec.framesThrough(r.m.boss.phase()) : List.of();
         boolean casting = gg.resona.mob.ability.AbilityRunner.winding(r.m);
+        sent += effects(r, attacking, casting);
         for (Slot sl : r.parts) {
             BodySpec.Frames over = sl.index < phaseFrames.size() ? phaseFrames.get(sl.index) : null;
             String want = BodyMath.frame(sl.p, over, r.moving, r.step, attacking, casting);
@@ -379,8 +394,56 @@ public final class BodyRigs {
         return sent + send(r, jumped ? 0 : step ? 4 : changed ? 2 : r.spinPeriod, step);
     }
 
+    /** Float amplitude now: a boss phase may start (or stop) hovering ({@code boss.phases[].bob}). */
+    private static double bob(Rig r) {
+        return r.m.boss != null ? r.m.boss.spec.bobThrough(r.m.boss.phase(), r.spec.bob()) : r.spec.bob();
+    }
+
+    /**
+     * Body particles: a burst when an attack or cast frame starts (rate-limited by {@link #FX_GAP}) and the ambient
+     * trickle every {@link BodySpec.Fx#every()} ticks (staggered per mob). Only awake rigs get here, and only players
+     * within {@link #FX_RANGE} blocks receive them. Returns the packets' weight against the update budget.
+     */
+    private int effects(Rig r, boolean attacking, boolean casting) {
+        BodySpec spec = r.spec;
+        int n = 0;
+        BodySpec.Fx burst = null;
+        if (casting && !r.wasCasting) burst = spec.castFx() != null ? spec.castFx() : spec.attackFx();
+        else if (attacking && !r.wasAttacking) burst = casting && spec.castFx() != null ? spec.castFx() : spec.attackFx();
+        r.wasAttacking = attacking;
+        r.wasCasting = casting;
+        if (burst != null && tick >= r.fxNext) {
+            r.fxNext = tick + FX_GAP;
+            n += spawn(r, burst);
+        }
+        BodySpec.Fx amb = spec.ambient();
+        if (amb != null && (tick + r.fxPhase) % amb.every() == 0) n += spawn(r, amb);
+        return n;
+    }
+
+    private int spawn(Rig r, BodySpec.Fx fx) {
+        LivingEntity e = r.m.entity;
+        float yaw = Float.isNaN(r.yaw) ? e.getBodyYaw() : r.yaw;
+        Vector3f o = BodyMath.fxPoint(fx, r.s, yaw, BodyMath.bob(bob(r) * r.s, tick));
+        Location at = e.getLocation().add(o.x, o.y, o.z);
+        var p = fx.particle();
+        if (fx.ring() <= 0) {
+            double sp = p.spread() * r.s;
+            p.particle().builder().location(at).count(p.count()).offset(sp, sp, sp).speed(p.speed())
+                    .receivers(FX_RANGE).spawn();
+            return 1;
+        }
+        // a ring: each particle starts on the circle and flies outward (count 0 = offset is the direction)
+        double rad = fx.ring() * r.s;
+        for (float[] d : BodyMath.ring(p.count())) {
+            p.particle().builder().location(at.clone().add(d[0] * rad, 0, d[1] * rad)).count(0)
+                    .offset(d[0], 0, d[1]).speed(p.speed()).receivers(FX_RANGE).spawn();
+        }
+        return Math.max(1, p.count() / 4);
+    }
+
     private int send(Rig r, int interpolation, boolean stepped) {
-        float lift = (r.up && stepped ? 0.04f : 0) + BodyMath.bob(r.spec.bob() * r.s, tick);
+        float lift = (r.up && stepped ? 0.04f : 0) + BodyMath.bob(bob(r) * r.s, tick);
         int n = 0;
         // spin angle at the end of this interpolation, so consecutive sends join into one continuous turn
         r.spinNext = tick + Math.max(1, interpolation);
@@ -391,7 +454,8 @@ public final class BodyRigs {
             sl.d.setInterpolationDuration(interpolation);
             sl.d.setTransformation(sl.p.neck() != null
                     ? BodyMath.neck(sl.p, r.s, r.yaw, r.headYaw, r.headPitch, r.attach, lift)
-                    : BodyMath.transform(sl.p, r.s, r.yaw, r.pitch, r.attach, lift, sl.spin, r.squashY));
+                    : BodyMath.transform(sl.p, r.s, r.yaw, r.pitch, r.attach, lift, sl.spin, r.squashY,
+                    BodyMath.pulse(sl.p.pulse(), tick + interpolation)));
             n++;
         }
         return n;

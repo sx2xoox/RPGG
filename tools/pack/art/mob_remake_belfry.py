@@ -685,122 +685,295 @@ def bell_thief(mob, note):
 
 
 # =========================================================================================== archbishop serban
-def rose_window(r, c, rad, name="rose", missing=(2, 5)):
-    """Broken rose window ring: blackstone tracery, violet / magenta glass petals, two petals knocked out, a gold
-    rosette hub (``c`` = centre, ring in the xy plane)."""
+# Remade from the user's concept (docs/concepts/serban_concept.png, docs/modules/mob_remake.md §6.1): "what silence
+# takes becomes void". Serban's NAME was erased (lore_serban: the order struck him from its rolls), so only his face
+# and his hands are starry void; everything under the vestments - the knight-chaplain's grey plate - stays solid.
+SB_PLATE = ["steel.0", "steel.1", "steel.2", "steel.3"]
+SB_DARK = ["ink.2", "steel.0", "steel.1", "steel.2"]
+SB_VIO = ["vio.0", "vio.1", "vio.2", "vio.3"]
+SB_STARS = ["parch.5", "vio.5", "cyan.5", "parch.5", "mythic.3"]
+
+
+def sb_void(k=0):
+    """Starry void (face and hands only): deep indigo-violet nebula, sparse one-texel stars."""
+    neb = ["ink.1", "vio.0", "dye_indigo.0", "vio.1", "dye_indigo.1", "epic.0", "vio.1", "dye_indigo.1"]
+
+    def f(face, x, y, w, h):
+        fk = FACES.index(face) * 17
+        hv = H(x, y, k * 13 + fk)
+        if hv % 19 == 0:
+            return SB_STARS[(hv >> 6) % len(SB_STARS)]
+        n = (H(x // 2, y // 2, k + fk) % 5 + H(x // 3, y // 3, k * 3 + fk) % 4)
+        if face == "down":
+            n = 0
+        if face == "up":
+            n = min(7, n + 2)
+        return neb[min(7, n)]
+    return f
+
+
+def plate(tone=SB_PLATE, trim=None, ridge=False, lames=0):
+    """Polished grey plate: lit top edge, cool body, a dark lower lip; ``lames`` = overlapping strap rows,
+    ``ridge`` = a raised centre line on the front, ``trim`` = gold edge at the bottom."""
+    ov = []
+    if trim:
+        ov.append(lambda f, x, y, w, h: trim if f in SIDES and h >= 2 and y == h - 1 else None)
+    if lames:
+        ov.append(lambda f, x, y, w, h: "steel.0" if f in SIDES and y % lames == lames - 1 else None)
+    if ridge:
+        ov.append(lambda f, x, y, w, h: "steel.3" if f == "north" and x == w // 2 else None)
+    ov.append(lambda f, x, y, w, h: "steel.3" if f in ("north", "west") and H(x, y, 77) % 23 == 0 else None)
+    return mat(tone, *ov)
+
+
+def chasuble(trim_in=None, k=0):
+    """Purple chasuble cloth with gold edging (on the opening side ``trim_in`` = 'l' / 'r' column) and fold lines."""
+    def edge(f, x, y, w, h):
+        if f in SIDES and h >= 4 and y >= h - 1:
+            return "gold.3"
+        if f == "north" and trim_in == "l" and x <= 0:
+            return "gold.3"
+        if f == "north" and trim_in == "r" and x >= w - 1:
+            return "gold.3"
+        if f == "north" and trim_in and (x == 1 if trim_in == "l" else x == w - 2):
+            return "gold.1"
+        return None
+    fold = lambda f, x, y, w, h: ("vio.1" if H(x, w, k + FACES.index(f)) % 4 == 0 and y > 0 else None) if f in SIDES else None
+    return mat(SB_VIO, edge, fold)
+
+
+def defaced_crest():
+    """The Bellwarden order's bell crest engraved on the breastplate and scored out with crude knife cuts: a dark
+    bell outline, bright scratches slashing across it."""
+    rows = ["...KKK...",
+            "..KAAAK..",
+            ".KAAAAAK.",
+            ".KAAAAAK.",
+            "KAAAAAAAK",
+            "KKKKKKKKK",
+            "....K...."]
+    cuts = lambda f, x, y, w, h: ("parch.4" if (x - y) in (0, 4) or (x + y) == 7 else None) if f == "north" else None
+    return mat(["steel.0", "steel.1", "steel.1", "steel.2"], cuts,
+               decal(rows, {"K": "ink.2", "A": "steel.0"}, "north", top=0))
+
+
+def rose_window(r, c, rad, cast=False, name="rose"):
+    """The broken rose window floating behind him: dark stone tracery ring with lit gold nodes, eight violet petal
+    panes and an inner ring round a gold hub, glowing; the upper-right petals are smashed out (jagged stubs, a few
+    shards drifting off)."""
     cx, cy, cz = c
-    glass = [mat(["vio.2", "vio.3", "vio.4", "vio.5"], border("ink.1", ("north", "south")),
-                 lambda f, x, y, w, h: "vio.5" if f in ("north", "south") and x == y % w else None),
-             mat(["cloth.1", "cloth.2", "cloth.3", "hp.3"], border("ink.1", ("north", "south")),
-                 lambda f, x, y, w, h: "hp.3" if f in ("north", "south") and x == y % w else None)]
+    g = 15 if cast else 13
+    stone = mat(["ink.2", "dye_slate.0", "dye_slate.1", "dye_slate.2"])
+    pane = [mat(["vio.3", "vio.4", "vio.4", "vio.5"], border("vio.1", ("north", "south")),
+                lambda f, x, y, w, h: "vio.5" if f == "north" and x == (y * 2) % max(1, w) else None,
+                lambda f, x, y, w, h: "vio.1" if f == "south" else None),
+            mat(["epic.2", "epic.3", "epic.3", "vio.4"], border("vio.2", ("north", "south")),
+                lambda f, x, y, w, h: "vio.5" if f == "north" and x == (y * 2 + 1) % max(1, w) else None,
+                lambda f, x, y, w, h: "vio.1" if f == "south" else None)]
+    broken = (1, 2)   # petals at 45 and 90 degrees (upper right, seen from the front: +x is his right)
+    for i in range(16):
+        a = math.radians(i * 22.5)
+        px, py = cx + math.sin(a) * rad, cy + math.cos(a) * rad
+        if i in (3,):
+            continue          # the ring itself is broken there
+        r.obox((px, py, cz), (rad * 0.42, 1.5, 1.25), stone, axis="z", ang=-(i * 22.5), name=f"{name}ring{i}")
+        if i % 2 == 0:
+            r.obox((px, py, cz - 0.4), (1.25, 1.25, 1.0), flat("gold.4"), name=f"{name}node{i}", glow=10)
     for i in range(8):
         a = math.radians(i * 45)
-        px, py = cx + math.sin(a) * rad, cy + math.cos(a) * rad
-        r.obox((px, py, cz), (2.5, 2.5, 1.25), mat(["ink.1", "ink.2", "ink.3", "ink.4"]), name=f"{name}frame{i}")
-        if i in missing:
-            continue
-        mx, my = cx + math.sin(a) * rad * 0.55, cy + math.cos(a) * rad * 0.55
-        r.obox((mx, my, cz), (5.5, rad * 0.62, 0.75), glass[i % 2], axis="z", ang=-(i * 45), name=f"{name}pane{i}", glow=11)
-        ax, ay = cx + math.sin(a + math.radians(22.5)) * rad, cy + math.cos(a + math.radians(22.5)) * rad
-        r.obox((ax, ay, cz), (rad * 0.8, 1.0, 1.0), mat(["ink.1", "ink.2", "ink.3", "ink.4"]), axis="z", ang=-(i * 45 + 22.5) + 90,
-               name=f"{name}rim{i}")
-    r.obox((cx, cy, cz - 0.25), (3.5, 3.5, 1.5), mat(GOLD, border("gold.4", SIDES)), name=f"{name}hub", glow=8)
+        mx, my = cx + math.sin(a) * rad * 0.58, cy + math.cos(a) * rad * 0.58
+        if i in broken:
+            # jagged stub of glass left in the frame
+            sx, sy = cx + math.sin(a) * rad * 0.36, cy + math.cos(a) * rad * 0.36
+            r.obox((sx, sy, cz + 0.1), (3.0, 2.25, 0.6), pane[i % 2], axis="z", ang=-(i * 45) + 22.5, name=f"{name}stub{i}", glow=g)
+        else:
+            r.obox((mx, my, cz + 0.1), (5.25, rad * 0.66, 0.6), pane[i % 2], axis="z", ang=-(i * 45), name=f"{name}pane{i}", glow=g)
+        # mullion between petals
+        ma = math.radians(i * 45 + 22.5)
+        r.obox((cx + math.sin(ma) * rad * 0.55, cy + math.cos(ma) * rad * 0.55, cz - 0.2), (0.7, rad * 0.78, 1.0), stone,
+               axis="z", ang=-(i * 45 + 22.5), name=f"{name}mul{i}")
+    # inner ring and hub
+    for i in range(8):
+        a = math.radians(i * 45 + 22.5)
+        r.obox((cx + math.sin(a) * 3.3, cy + math.cos(a) * 3.3, cz), (1.75, 1.75, 0.7), pane[(i + 1) % 2], axis="z",
+               ang=45, name=f"{name}in{i}", glow=g)
+    r.obox((cx, cy, cz - 0.3), (2.5, 2.5, 1.2), mat(["gold.2", "gold.3", "gold.3", "gold.4"]), axis="z", ang=45,
+           name=f"{name}hub", glow=11)
+    # shards drifting off the break
+    for j, (dx, dy, a) in enumerate(((rad * 0.92, rad * 0.86, 22.5), (rad * 1.18, rad * 0.5, -22.5), (rad * 0.62, rad * 1.02, 45))):
+        r.obox((cx + dx, cy + dy, cz + 0.2), (1.5, 2.0, 0.5), pane[j % 2], axis="z", ang=a, name=f"{name}sh{j}", glow=g)
+
+
+def blessing_hand(r, hc, forward=False):
+    """The raised left hand in the old knight-chaplain's two-finger blessing (the habit of crossing himself): palm to
+    the front, index and middle fingers straight up, ring and little fingers folded, thumb across them. Void, drawn a
+    size larger than the fist so the gesture reads from across the arena."""
+    x, y, z = hc
+    vp = sb_void(61)
+    r.box((x - 2.1, y - 2.0, z - 1.0), (x + 2.1, y + 1.5, z + 1.0), vp, name="bpalm")
+    # index (toward the middle of the body, +x for the left hand) and middle finger up
+    for i, (fx, ln) in enumerate(((x + 1.35, 4.0), (x + 0.2, 4.5))):
+        r.box((fx - 0.55, y + 1.5, z - 0.7), (fx + 0.55, y + 1.5 + ln, z + 0.5), sb_void(62 + i), name=f"bfin{i}")
+    # ring and little folded down over the palm
+    for i, fx in enumerate((x - 0.9, x - 1.65)):
+        r.box((fx - 0.45, y + 0.5, z - 1.7), (fx + 0.45, y + 1.75, z - 0.8), sb_void(64 + i), name=f"bfold{i}")
+    # thumb across the folded fingers
+    r.box((x - 1.9, y - 0.25, z - 1.8), (x + 0.4, y + 0.6, z - 0.9), sb_void(66), name="bthumb")
+    # a faint violet glint on the fingertips
+    r.box((x + 0.2 - 0.55, y + 5.75, z - 0.75), (x + 1.9, y + 6.0, z + 0.55), flat("vio.4"), name="bglint", glow=12)
+
+
+def sb_crozier(r, hand, ang=180.0, up=20.0, down=None, cast=False):
+    """Tall crozier: dark shaft with gold bands, a gold knop, curled iron arms, the bronze bell on top (mouth glowing
+    violet while he channels)."""
+    shaft = mat(["ink.1", "ink.2", "leather.0", "leather.1"], hbands("gold.3", 5, 0, SIDES),
+                lambda f, x, y, w, h: "gold.4" if f in SIDES and y % 5 == 1 and x == 0 else None)
+    rise = -math.cos(math.radians(ang))
+    if rise > 0.3:
+        up = min(up, (31.5 - r.feet - hand[1]) / rise - 11.0)
+    top = r.seg(hand, ang, up, 1.25, 1.25, shaft, name="czshaft")
+    if down:
+        r.seg(hand, ang + 180, down, 1.25, 1.25, shaft, name="czshaftb")
+        end = kb.along(hand, ang + 180, down)
+        r.obox(end, (1.75, 1.25, 1.75), mat(GOLD), name="czfoot")
+    goldp = mat(["gold.1", "gold.2", "gold.3", "gold.4"], border("gold.1", SIDES, "b"))
+    with held(r, top, ang):
+        tx, ty, tz = top
+        r.box((tx - 1.25, ty - 2.5, tz - 1.25), (tx + 1.25, ty - 1.25, tz + 1.25), goldp, name="czband1")
+        r.box((tx - 1.6, ty - 0.5, tz - 1.6), (tx + 1.6, ty + 1.75, tz + 1.6), goldp, name="czknop")
+        r.box((tx - 1.0, ty + 1.75, tz - 1.0), (tx + 1.0, ty + 3.25, tz + 1.0), goldp, name="czneck")
+        # iron curled arms (the cage that once held the bell rope)
+        ironp = mat(["ink.1", "ink.2", "steel.0", "steel.1"])
+        for s_ in (-1, 1):
+            r.box((tx + s_ * 1.0, ty + 3.0, tz - 0.4), (tx + s_ * 3.75, ty + 3.75, tz + 0.4), ironp, name=f"czarm{s_}")
+            r.box((tx + s_ * 3.0, ty + 3.75, tz - 0.4), (tx + s_ * 3.75, ty + 5.25, tz + 0.4), ironp, name=f"czup{s_}")
+            r.box((tx + s_ * 3.75, ty + 4.75, tz - 0.4), (tx + s_ * 4.5, ty + 5.25, tz + 0.4), ironp, name=f"cztip{s_}")
+        r.box((tx - 0.6, ty + 3.25, tz - 0.6), (tx + 0.6, ty + 4.5, tz + 0.6), goldp, name="czstem")
+        bell(r, (tx, ty + 9.25, tz), 4.75, 3.75, paint=bell_paint(BRONZE, True, "bronze.1"), name="czbell",
+             hollow=flat("vio.4" if cast else "ink.0"), glow_mouth=15 if cast else 0)
+        r.box((tx - 0.5, ty + 9.25, tz - 0.5), (tx + 0.5, ty + 10.25, tz + 0.5), mat(BRONZE), name="czloop")
 
 
 def serban(mob, note):
-    """Archbishop Serban (boss, 4 blocks): a towering old priest in a black cassock under a violet chasuble with a
-    gold Y-orphrey, the knightly bell crest on the chest half scraped away, a gold pallium, a tall mitre with a gold
-    bell finial, a broken rose window standing behind his shoulders, a long bell crozier. His face is old and
-    watchful (eyes open, as when he heard confessions), the left index finger raised to the lips ("쉿").
-    Frames: rest, a/b glide, atk = cast (crozier thrust up, the left palm open with a violet light)."""
+    """Archbishop Serban (boss, ~4.1 blocks): a towering knight-chaplain gone to the cult. Grey plate (great
+    pauldrons, breastplate with the Bellwarden crest scraped off, tassets, greaves) under a violet chasuble with gold
+    edging, open down the front; a tall violet-and-gold mitre with a bronze bell emblem and a small cross; a starry
+    void face with glowing white eyes and nothing human left; void hands - the left raised in the two-finger blessing,
+    the right on a tall bell-topped crozier with gold bands; a broken violet rose window floating behind him.
+    Frames: rest, a/b glide, atk (crozier swung forward, the blessing hand thrust out), cast (crozier raised, the
+    window and the bell's mouth flaring, the left palm open with violet light)."""
     r = Rig(mob, note, tex=512, feet=-16.0)
-    big = 1.0
-    cassock = cult_cloth(ROBE, None)
-    chas = mat(VIO, lambda f, x, y, w, h: "gold.3" if f in ("north", "south") and (abs(x - w // 2) <= 0 or (y < h // 3 and abs(x - w // 2) == (h // 3 - y))) else None,
-               lambda f, x, y, w, h: "gold.2" if f in SIDES and y == h - 1 else None, vbands("vio.1", 4, 2, SIDES))
-    S = skel(big, torso=(11.5, 11.0, 7.0), waist=10.0, upper_w=3.5, fore_w=3.25)
-    sleeve = mat(VIO, border("gold.3", SIDES, "b"), vbands("vio.1", 3, 0, SIDES))
-    P = {"thigh": mat(ROBE), "shin": mat(ROBE), "foot": mat(["ink.0", "ink.1", "vio.0", "vio.1"]), "pelvis": cassock,
-         "waist": chas, "torso": chas, "upper": sleeve, "fore": sleeve, "hand": mat(SKIN), "neck": mat(SKIN), "shoulder": sleeve}
+    S = skel(1.0, foot=(4.0, 1.75, 5.5), shin=6.5, shin_w=3.75, thigh=6.5, thigh_w=4.25, leg_gap=2.5,
+             pelvis=(10.0, 3.0, 6.5), torso=(12.0, 10.5, 7.0), waist=10.5, shoulder_in=0.75, upper=6.5, upper_w=3.75,
+             fore=6.25, fore_w=3.5, hand=(3.25, 3.25, 3.25), neck=1.0, neck_w=4.0)
+    P = {"thigh": plate(lames=3), "shin": plate(ridge=True), "foot": plate(SB_DARK), "pelvis": plate(lames=2),
+         "waist": plate(lames=2), "torso": plate(ridge=True, trim="gold.3"), "upper": plate(lames=3),
+         "fore": plate(SB_DARK, trim="gold.3"), "hand": sb_void(71), "neck": sb_void(72), "shoulder": plate(),
+         "knee": plate(SB_DARK)}
     poses = {
-        "main": {"arm_l": ("free", 45, 135), "arm_r": (22.5, 67.5)},
-        "a": {"arm_l": ("free", 45, 135), "arm_r": (22.5, 67.5), "leg_l": (22.5, 0), "leg_r": (-22.5, -22.5)},
-        "b": {"arm_l": ("free", 45, 135), "arm_r": (22.5, 45), "leg_l": (-22.5, -22.5), "leg_r": (22.5, 0)},
-        "atk": {"arm_l": (90, 112.5), "arm_r": (112.5, 135), "head": (-22.5, 0)},
+        "main": {"arm_l": ("free", 45, 112.5, "open"), "arm_r": ("xy", 22.5, 0)},
+        "a": {"arm_l": ("free", 45, 112.5, "open"), "arm_r": ("xy", 22.5, 0), "leg_l": (22.5, 0), "leg_r": (-22.5, -22.5)},
+        "b": {"arm_l": ("free", 45, 112.5, "open"), "arm_r": ("xy", 22.5, 0), "leg_l": (-22.5, -22.5), "leg_r": (22.5, 0)},
+        "atk": {"arm_l": (67.5, 112.5, "open"), "arm_r": (90, 112.5), "leg_l": (22.5, 0), "leg_r": (-22.5, 0)},
+        "cast": {"arm_l": (45, 135, "open"), "arm_r": (157.5, 180), "head": (-22.5, 0)},
     }
     for fr, pose in poses.items():
         r.frame(fr)
-        cast = fr == "atk"
-        sway = {"a": 1.25, "b": -1.25}.get(fr, 0.0)
+        cast = fr == "cast"
+        sway = {"a": 1.0, "b": -1.0}.get(fr, 0.0)
+        pose = dict(pose)
+        open_l = pose["arm_l"][-1] == "open" and pose["arm_l"][0] != "free"
+        if open_l:
+            pose["arm_l"] = pose["arm_l"][:2]
 
-        def head(r, pts):
+        def head(r, pts, cast=cast):
             nx, ny, nz = pts["neck"]
-            cy = ny + 4.0
-            face = decal(["..........", "..........", ".GGG..GGG.", ".KEW..WEK.", "..k....k..", "....NN....", "..........",
-                          "..BBBBBB..", ".BBBMMBBB.", ".BBBBBBBB.", "..BBBBBB..", "...BBBB..."],
-                         {"G": "hair_grey.3", "K": "skin_a.0", "E": "vio.4", "W": "parch.5", "k": "skin_a.1", "N": "skin_a.1",
-                          "B": "hair_grey.2", "M": "skin_a.0"}, "north", top=0)
-            r.box((3.5, cy - 5.0, nz - 4.5), (12.5, cy + 4.0, nz + 4.5), mat(SKIN, face), name="head")
-            r.box((3.25, cy - 6.5, nz - 4.75), (12.75, cy - 1.5, nz + 1.0), mat(["hair_grey.0", "hair_grey.1", "hair_grey.2", "hair_grey.3"],
-                  tips("hair_grey.1", 2, SIDES)), faces=("east", "west", "down"), name="beardside")
-            r.box((4.5, cy - 7.5, nz - 4.9), (11.5, cy - 4.0, nz - 2.5), mat(["hair_grey.0", "hair_grey.1", "hair_grey.2", "hair_grey.3"],
-                  tips("hair_grey.1", 2, SIDES)), name="beard")
-            # mitre: two tall violet-gold shields rising to a point, gold bell finial
-            mitre = mat(["dye_linen.1", "dye_linen.2", "dye_linen.3", "parch.5"], lambda f, x, y, w, h: "gold.3" if f in ("north", "south") and abs(x - w // 2) <= 0 else None,
-                        border("gold.3", SIDES, "lrb"), lambda f, x, y, w, h: "vio.3" if f == "north" and y == h // 2 and 1 <= x < w - 1 else None)
-            r.box((3.75, cy + 4.0, nz - 4.0), (12.25, cy + 6.0, nz + 4.0), mat(GOLD), name="mitreband")
-            r.box((4.25, cy + 6.0, nz - 3.0), (11.75, cy + 10.0, nz + 3.0), mitre, name="mitre1")
-            r.box((5.0, cy + 10.0, nz - 2.25), (11.0, cy + 12.5, nz + 2.25), mitre, name="mitre2")
-            r.box((6.25, cy + 12.5, nz - 1.5), (9.75, cy + 14.0, nz + 1.5), mitre, name="mitre3")
-            bell(r, (8, cy + 15.5, nz), 2.0, 1.75, paint=mat(GOLD), name="finial", hollow=flat("ink.0"))
-            # lappets falling behind
+            cy = ny - 0.5
+            r.box((3.75, cy, nz - 4.25), (12.25, cy + 8.5, nz + 4.25), sb_void(73), name="head")
+            fz = nz - 4.25
             for s_ in (-1, 1):
-                x = 8 + s_ * 2.5
-                r.box((x - 0.75, cy - 6.0, nz + 4.25), (x + 0.75, cy + 4.5, nz + 5.0), mat(["dye_linen.1", "dye_linen.2", "dye_linen.3", "parch.5"],
-                      border("gold.3", SIDES, "b")), name=f"lappet{s_}")
-            # violet glints of the open eyes
-            r.box((5.25, cy + 0.0, nz - 4.7), (6.25, cy + 0.75, nz - 4.5), flat("vio.4"), name="eyel", glow=10)
-            r.box((9.75, cy + 0.0, nz - 4.7), (10.75, cy + 0.75, nz - 4.5), flat("vio.4"), name="eyer", glow=10)
+                ex = 8 + s_ * 2.0
+                r.box((ex - 1.1, cy + 4.5, fz - 0.3), (ex + 1.1, cy + 5.5, fz), flat("parch.5"), name=f"eye{s_}", glow=15)
+                r.box((ex - 1.4, cy + 4.25, fz - 0.15), (ex + 1.4, cy + 5.75, fz - 0.05), flat("vio.3@170"), name=f"eyeg{s_}", glow=12)
+            # mitre: gold band, two violet tiers with gold frame and a centre band, a peak, the bronze bell emblem,
+            # a small gold cross on top; lappets falling behind
+            top = cy + 8.5
+            mit = lambda w_: mat(SB_VIO, border("gold.3", SIDES, "lr"),
+                                 lambda f, x, y, w, h: "gold.3" if f in ("north", "south") and abs(x - (w - 1) / 2) < 0.6 else None)
+            r.box((3.5, top - 0.75, nz - 4.5), (12.5, top + 1.25, nz + 4.5), mat(GOLD, hbands("gold.2", 2, 1, SIDES)), name="mband")
+            r.box((4.0, top + 1.25, nz - 3.75), (12.0, top + 5.0, nz + 3.75), mit(8), name="mit1")
+            r.box((4.75, top + 5.0, nz - 3.0), (11.25, top + 7.25, nz + 3.0), mit(6), name="mit2")
+            r.box((5.75, top + 7.25, nz - 2.25), (10.25, top + 9.0, nz + 2.25), mit(4), name="mit3")
+            r.box((6.75, top + 9.0, nz - 1.5), (9.25, top + 10.0, nz + 1.5), mat(GOLD), name="mit4")
+            r.box((7.6, top + 10.0, nz - 0.4), (8.4, top + 11.75, nz + 0.4), mat(GOLD), name="mcross1", glow=6)
+            r.box((6.9, top + 10.6, nz - 0.4), (9.1, top + 11.2, nz + 0.4), mat(GOLD), name="mcross2", glow=6)
+            # bell emblem on the front
+            bell(r, (8, top + 4.6, nz - 4.1), 3.0, 2.5, paint=mat(BRONZE), name="memb")
+            r.box((7.6, top + 4.6, nz - 4.0), (8.4, top + 5.1, nz - 3.75), mat(GOLD), name="membl")
+            for s_ in (-1, 1):
+                x = 8 + s_ * 2.25
+                r.box((x - 0.75, cy - 2.5, nz + 4.25), (x + 0.75, top + 0.5, nz + 4.9), mat(SB_VIO, border("gold.3", SIDES, "b")),
+                      name=f"lappet{s_}")
 
         def over(r, pts, fr=fr, cast=cast, sway=sway):
             z = pts["hip"][2]
             hy = pts["hip"][1]
             tt = pts["torso_top"]
-            robe(r, hy + 1.0, z, [(12.0, 8.5, 5.0), (14.0, 10.0, 6.0), (16.0, 12.0, 99)], cassock, sway=sway,
-                 hem=mat(GOLD, vbands("gold.1", 3, 0, SIDES)))
-            # chasuble falls front and back over the cassock
-            r.box((4.0, hy - 9.0, z - 6.25), (12.0, hy + 2.0, z - 4.5), chas, name="chasf")
-            r.box((3.5, hy - 10.0, z + 4.5), (12.5, hy + 2.0, z + 6.0), chas, name="chasb")
-            # scraped knightly bell crest on the chest
-            r.box((6.0, tt - 7.0, z - 4.05), (10.0, tt - 3.0, z - 3.75), mat(BRONZE, decal([".BB.", "BBBB", "B..X", "XX.X"],
-                  {"B": "bronze.2", "X": "vio.1"}, "north", top=0)), name="crest")
-            # pallium: gold yoke over the shoulders with black crosses
-            r.box((1.5, tt - 1.25, z - 4.25), (14.5, tt + 1.0, z + 4.25), mat(GOLD, decal([".K..K..K..K..K."], {"K": "ink.1"}, "north", top=1)), name="pallium")
-            # rose window behind the shoulders
-            rose_window(r, (8, tt + 1.0, z + 7.0), 15.0)
+            tz0 = z - 3.5
+            # ---- chasuble: two front panels framing the armour, sides and back to the floor, flaring as they fall
+            tiers = [(hy + 9.5, hy + 1.0, 13.0, 8.0), (hy + 1.0, hy - 6.5, 15.0, 10.0), (hy - 6.5, 0.0, 17.0, 11.5)]
+            for i, (y1, y0, w, d) in enumerate(tiers):
+                xo = sway * i / 2
+                gap = 3.0 + i * 0.75
+                for s_, nm in ((-1, "l"), (1, "r")):
+                    xa, xb = (8 - w / 2 + xo, 8 - gap + xo) if s_ < 0 else (8 + gap + xo, 8 + w / 2 + xo)
+                    r.box((xa, y0, z - d / 2), (xb, y1, z - d / 2 + 2.5), chasuble("r" if s_ < 0 else "l", i), name=f"chf{nm}{i}")
+                r.box((8 - w / 2 + xo, y0, z - d / 2 + 2.5), (8 + w / 2 + xo, y1, z + d / 2), chasuble(None, 7 + i), name=f"chb{i}")
+            # ---- breastplate front and the defaced crest
+            r.box((8 - 4.5, tt - 9.0, tz0 - 0.5), (8 + 4.5, tt - 0.5, tz0 + 0.5), plate(ridge=True), name="breast")
+            r.box((8 - 2.25, tt - 7.25, tz0 - 0.75), (8 + 2.25, tt - 2.75, tz0 - 0.5), defaced_crest(), name="crest")
+            # gorget
+            r.box((8 - 3.25, tt - 0.75, z - 3.0), (8 + 3.25, tt + 1.25, z + 3.0), plate(trim="gold.3"), name="gorget")
+            # ---- faulds and tassets in the opening
+            r.box((8 - 3.75, hy - 1.5, tz0 - 0.6), (8 + 3.75, hy + 2.0, tz0 + 0.4), plate(lames=1, trim="gold.2"), name="faulds")
             for s_ in (-1, 1):
-                r.box((8 + s_ * 3.0 - 0.6, tt - 3.0, z + 4.0), (8 + s_ * 3.0 + 0.6, tt + 1.0, z + 7.5), mat(IRON), name=f"rosearm{s_}")
-            # left index finger to the lips (rest / walk)
-            if not cast:
-                hx, hy2, hz = pts["hand_l"]
-                r.box((hx + 0.2, hy2 + 1.5, hz - 0.6), (hx + 1.2, hy2 + 4.0, hz + 0.4), mat(SKIN), name="finger")
+                r.box((8 + s_ * 2.0 - 1.9, hy - 6.5, tz0 - 0.4), (8 + s_ * 2.0 + 1.9, hy - 1.5, tz0 + 0.5), plate(lames=2),
+                      name=f"tasset{s_}")
+            # ---- great pauldrons: violet cloth cap with gold edge over two grey lames
+            for s_, key in ((-1, "sh_l"), (1, "sh_r")):
+                sx, sy, sz = pts[key]
+                ox = s_ * 0.75
+                r.box((sx - 3.5 + ox, sy + 0.75, sz - 3.75), (sx + 3.5 + ox, sy + 3.25, sz + 3.75),
+                      mat(SB_VIO, border("gold.3", SIDES, "b"), lambda f, x, y, w, h: "gold.3" if f == "up" and (x == 0 or x == w - 1) else None),
+                      name=f"pcap{s_}")
+                r.box((sx - 3.25 + ox * 1.6, sy - 1.0, sz - 3.5), (sx + 3.25 + ox * 1.6, sy + 1.0, sz + 3.5), plate(trim="steel.0"), name=f"pl1{s_}")
+                r.box((sx - 3.0 + ox * 2.0, sy - 3.0, sz - 3.25), (sx + 3.0 + ox * 2.0, sy - 1.0, sz + 3.25), plate(trim="gold.2"), name=f"pl2{s_}")
+            # chasuble over the shoulders / back (the yoke) with a gold collar line
+            r.box((8 - 6.25, tt - 1.0, z - 1.5), (8 + 6.25, tt + 1.0, z + 3.75), chasuble(None, 11), name="yoke")
+            r.box((8 - 6.25, hy + 1.0, z + 2.5), (8 + 6.25, tt - 1.0, z + 3.75), chasuble(None, 12), name="chback")
+            for s_ in (-1, 1):
+                r.box((8 + s_ * 4.6 - 1.65, hy + 1.0, tz0 - 0.9), (8 + s_ * 4.6 + 1.65, tt, tz0 + 1.0),
+                      chasuble("r" if s_ < 0 else "l", 13), name=f"chest{s_}")
+            # ---- the hands
+            hl = pts["hand_l"]
+            if fr == "cast":
+                # palm turned up, violet light over it
+                hx, hy2, hz = hl
+                r.box((hx - 1.6, hy2 - 1.0, hz - 1.6), (hx + 1.6, hy2 + 0.75, hz + 1.6), sb_void(74), name="lpalmup")
+                r.obox((hx, hy2 + 2.0, hz), (2.25, 2.25, 2.25), mat(["vio.3", "vio.4", "vio.4", "vio.5"]), axis="y", ang=45,
+                       name="palmlight", glow=15)
             else:
-                hx, hy2, hz = pts["hand_l"]
-                r.obox((hx, hy2 + 0.5, hz - 2.75), (3.0, 3.0, 3.0), lit_flat("vio.3", "vio.5"), name="palmlight", glow=15)
-            # bell crozier in the right hand
-            hx, hy2, hz = pts["hand_r"]
-            ang = 157.5 if cast else 180
-            top = r.seg((hx, hy2, hz), ang, 9.0 if cast else 18.0, 1.0, 1.0, mat(GOLD, hbands("gold.1", 4, 0, SIDES)), name="staff")
-            if not cast:
-                r.seg((hx, hy2, hz), 0, min(hy2 - 0.25, 10.0), 1.0, 1.0, mat(GOLD), name="staffb")
-            with held(r, top, ang):
-                tx, ty, tz = top
-                r.box((tx - 1.25, ty - 0.5, tz - 1.25), (tx + 1.25, ty + 1.25, tz + 1.25), mat(GOLD), name="knop")
-                r.box((tx - 0.6, ty + 1.25, tz - 0.6), (tx + 0.6, ty + 6.0, tz + 0.6), mat(GOLD), name="crook1")
-                r.box((tx - 0.6, ty + 5.25, tz - 4.5), (tx + 0.6, ty + 6.5, tz + 0.6), mat(GOLD), name="crook2")
-                r.box((tx - 0.6, ty + 3.5, tz - 4.5), (tx + 0.6, ty + 5.5, tz - 3.4), mat(GOLD), name="crook3")
-                bell(r, (tx, ty + 5.25, tz - 2.0), 2.5, 2.0, paint=mat(BRONZE), name="crookbell", hollow=flat("vio.3" if cast else "ink.0"),
-                     glow_mouth=12 if cast else 0)
+                blessing_hand(r, (hl[0] + 0.5, hl[1] + 0.5, hl[2] - 1.75))
+            hr = pts["hand_r"]
+            r.box((hr[0] - 1.6, hr[1] - 1.6, hr[2] - 1.6), (hr[0] + 1.6, hr[1] + 1.6, hr[2] + 1.6), sb_void(75), name="rfist")
+            if fr == "atk":
+                sb_crozier(r, hr, ang=157.5, up=12.0, down=4.0)
+            elif fr == "cast":
+                sb_crozier(r, hr, ang=180.0, up=16.0, down=6.0, cast=True)
+            else:
+                sb_crozier(r, hr, ang=180.0, up=22.0, down=hr[1] - 0.65)
+            # ---- the rose window floating behind his head and shoulders
+            rose_window(r, (8, tt + 6.5, z + 7.5), 12.5, cast=cast)
         figure(r, S, pose, P, head=head, over=over)
     return r
 
@@ -1065,8 +1238,13 @@ def builds():
                   "engraving, bell-lip pauldrons, violet cape, cracked oath shield, long sword"), {"shadow": 0.5, "plate_lift": 0.45}),
         (bell_thief("rare_bell_thief", "bell thief Mushi: ragged grey cloak with violet hem, violet rag mask, stolen "
                     "bronze bell on the back, three clappers on the belt"), {"shadow": 0.45, "plate_lift": 0.4}),
-        (serban("archbishop_serban", "archbishop serban: violet chasuble, mitre with bell finial, broken rose window, "
-                "bell crozier, finger to the lips"), {"shadow": 0.6, "plate_lift": 1.0, "scale": 0.9, "walk": ["a", "main", "b", "main"]}),
+        (serban("archbishop_serban", "archbishop serban: knight-chaplain plate under a violet chasuble, defaced order "
+                "crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, "
+                "broken rose window"), {"shadow": 0.7, "plate_lift": 1.0, "scale": 0.9, "walk": ["a", "main", "b", "main"],
+                "tail": ["    ambient: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.01, at: [0, 1.86, -0.45], every: 10}",
+                         "    fx:",
+                         "      attack: {particle: end_rod, count: 14, speed: 0.12, ring: 0.4, at: [0.4, 2.44, 1.13]}",
+                         "      cast: {particle: reverse_portal, count: 24, speed: 0.3, ring: 0.8, at: [0, 1.86, -0.4]}"]}),
         (gargoyle("belfry_gargoyle", GARG, "belfry gargoyle: polished blackstone grotesque, gold veins, horned brow, "
                   "fanged jaw, thick stone-boned bat wings"), {"shadow": 0.6, "pitch": True, "y": 0.4, "walk": ["main", "up", "main", "down"]}),
         (gargoyle("belfry_gargoyle_moss", GARG_MOSS, "moss gargoyle: moss-patched stone, moss ruff and beard, gold "

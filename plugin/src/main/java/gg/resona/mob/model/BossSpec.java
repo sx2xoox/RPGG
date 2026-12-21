@@ -54,4 +54,12 @@ public record BossSpec(double arenaRadius, int resetSeconds, int enrageSeconds, 
         }
         return out;
     }
+
+    /** Body float amplitude in phase {@code phase}: the latest phase up to it that sets {@code bob}, else {@code base}. */
+    public double bobThrough(int phase, double base) {
+        double out = base;
+        int last = Math.min(phase, phases.size() - 1);
+        for (int i = 0; i <= last; i++) if (!Double.isNaN(phases.get(i).bob())) out = phases.get(i).bob();
+        return out;
+    }
 }

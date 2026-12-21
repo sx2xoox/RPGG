@@ -247,4 +247,85 @@ class BodyRigTest {
         assertTrue(issues.all().isEmpty(), issues.all()::toString);
         assertEquals(0.6, b.parts().getFirst().neck().y(), 1e-9);
     }
+
+    @Test
+    void breathingPartsScaleAboutTheirCentreAndAreSentOften() {
+        near(1, BodyMath.pulse(0, 7));
+        near(1, BodyMath.pulse(0.2, 0));
+        // peak and trough sit a quarter / three quarters of the way through the period (30 ticks: tick 7 and 22)
+        int q = BodyMath.PULSE_TICKS / 4, q3 = BodyMath.PULSE_TICKS * 3 / 4;
+        near((float) (1 + 0.2 * Math.sin(2 * Math.PI * q / BodyMath.PULSE_TICKS)), BodyMath.pulse(0.2, q));
+        assertTrue(BodyMath.pulse(0.2, q) > 1.19f && BodyMath.pulse(0.2, q3) < 0.81f);
+        BodySpec.Part ring = new BodySpec.Part("ring", 0, 2, 0.5, 1.5, List.of(), null, 0, null, 15, 0.2);
+        Transformation rest = BodyMath.transform(ring, 1.6, 0, 0, 1, 0, 0, 1);
+        Transformation big = BodyMath.transform(ring, 1.6, 0, 0, 1, 0, 0, 1, 1.2f);
+        near(rest.getScale().x() * 1.2f, big.getScale().x());
+        near(rest.getScale().y() * 1.2f, big.getScale().y());
+        // the centre stays put: it is a breath, not a drift
+        near(rest.getTranslation().y(), big.getTranslation().y());
+        near(rest.getTranslation().z(), big.getTranslation().z());
+    }
+
+    @Test
+    void ringParticlesAreEvenlySpacedUnitDirections() {
+        float[][] r = BodyMath.ring(8);
+        assertEquals(8, r.length);
+        for (float[] d : r) near(1, (float) Math.hypot(d[0], d[1]));
+        near(1, r[0][0]);
+        near(0, r[0][1]);
+        near(-1, r[4][0]);
+        near(1, r[2][1]);
+        assertEquals(0, BodyMath.ring(0).length);
+    }
+
+    @Test
+    void effectPointsTurnWithTheBodyAndScale() {
+        BodySpec.Fx fx = new BodySpec.Fx(new gg.resona.mob.model.ParticleSpec(org.bukkit.Particle.GLOW, 4, 0.3, 0.01),
+                0.5, 2.0, 1.0, 0, 10);
+        Vector3f p = BodyMath.fxPoint(fx, 1.6, 0, 0.1f);
+        // yaw 0 faces +Z, the body's right is -X
+        near(-0.8f, p.x());
+        near(3.3f, p.y());
+        near(1.6f, p.z());
+        Vector3f q = BodyMath.fxPoint(fx, 1.6, 180, 0);
+        near(0.8f, q.x());
+        near(-1.6f, q.z());
+    }
+
+    @Test
+    void parserReadsGlowPulseAndParticles() throws Exception {
+        var y = yaml("""
+                body:
+                  ambient: {particle: glow, count: 2, spread: 0.6, speed: 0.01, at: [0, 2.9, 0.3], every: 12}
+                  fx:
+                    attack: {particle: scrape, count: 16, speed: 0.2, ring: 0.6, at: [0.6, 1.2, 0.8]}
+                    cast: {particle: glow, count: 20, ring: 0.4, at: [0, 2.9, 0.4]}
+                  parts:
+                    - {model: mob_body/k, at: [0, 1.5, 0]}
+                    - {model: mob_body/k_rings, at: [0, 2.9, 0.3], glow: 15, pulse: 0.15}
+                """);
+        ContentIssues issues = new ContentIssues();
+        BodySpec b = BodyParser.parse(new ContentContext(issues), y, EntityType.ZOMBIE_VILLAGER);
+        assertTrue(issues.all().isEmpty(), issues.all()::toString);
+        assertEquals(-1, b.parts().get(0).glow());
+        assertEquals(0, b.parts().get(0).pulse(), 1e-9);
+        assertEquals(15, b.parts().get(1).glow());
+        assertEquals(0.15, b.parts().get(1).pulse(), 1e-9);
+        assertEquals(org.bukkit.Particle.GLOW, b.ambient().particle().particle());
+        assertEquals(12, b.ambient().every());
+        assertEquals(2.9, b.ambient().y(), 1e-9);
+        assertEquals(0.6, b.attackFx().ring(), 1e-9);
+        assertEquals(16, b.attackFx().particle().count());
+        assertEquals(org.bukkit.Particle.GLOW, b.castFx().particle().particle());
+
+        issues = new ContentIssues();
+        BodyParser.parse(new ContentContext(issues), yaml("""
+                body:
+                  ambient: {particle: dust, every: 2}
+                  fx: {strike: {particle: glow}}
+                  parts: [{model: mob_body/k, glow: 20, pulse: 2}]
+                """), EntityType.ZOMBIE);
+        // dust needs data, every < 5, unknown fx key, glow > 15, pulse > 0.5
+        assertEquals(5, issues.all().size(), issues.all()::toString);
+    }
 }

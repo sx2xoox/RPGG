@@ -56,7 +56,46 @@ public final class BodyParser {
             return null;
         }
         if (parts.size() > 6) ctx.warn(b, "parts", parts.size() + " parts; the budget is 1-2 (normal), 3 (elite), 5 (boss)");
-        return new BodySpec(hide, shadow, lift, pitch, squash, bob, hurt, death, horns, frog, parts);
+        BodySpec.Fx ambient = fx(ctx, b, "ambient", true);
+        BodySpec.Fx attackFx = null, castFx = null;
+        ConfigurationSection fx = b.contains("fx") ? ctx.section(b, "fx") : null;
+        if (fx != null) {
+            for (String k : fx.getKeys(false)) {
+                if (!k.equals("attack") && !k.equals("cast")) ctx.error(fx, k, "unknown fx '" + k + "' (attack, cast)");
+            }
+            attackFx = fx(ctx, fx, "attack", false);
+            castFx = fx(ctx, fx, "cast", false);
+        }
+        return new BodySpec(hide, shadow, lift, pitch, squash, bob, hurt, death, horns, frog, parts, ambient, attackFx,
+                castFx);
+    }
+
+    /**
+     * {@code {particle, count, spread, speed, at: [right, height, forward], ring, every}}: a body-anchored particle
+     * effect (data-less particles only, like {@code aura}). {@code every} (ticks, ambient only) is at least 5.
+     */
+    private static BodySpec.Fx fx(ContentContext ctx, ConfigurationSection s, String key, boolean ambient) {
+        if (!s.contains(key)) return null;
+        ConfigurationSection c = ctx.section(s, key);
+        if (c == null) return null;
+        double[] at = {0, 1, 0};
+        if (c.contains("at")) {
+            List<?> raw = c.getList("at");
+            if (raw == null || raw.size() != 3 || !raw.stream().allMatch(o -> o instanceof Number)) {
+                ctx.error(c, "at", "expected [right, height, forward] in blocks");
+            } else {
+                for (int i = 0; i < 3; i++) at[i] = ((Number) raw.get(i)).doubleValue();
+                if (Math.abs(at[0]) > 8 || at[1] < -2 || at[1] > 16 || Math.abs(at[2]) > 8) {
+                    ctx.error(c, "at", "offset out of range (|right|, |forward| <= 8, height -2..16)");
+                }
+            }
+        }
+        double ring = Fields.num(ctx, c, "ring", 0, 0, 8);
+        int every = (int) Fields.num(ctx, c, "every", 10, 5, 200);
+        if (!ambient && c.contains("every")) ctx.warn(c, "every", "only ambient particles repeat");
+        gg.resona.mob.model.ParticleSpec p = Fields.particle(ctx, s, key, ambient ? 2 : 12);
+        if (p == null) return null;
+        return new BodySpec.Fx(p, at[0], at[1], at[2], ring, every);
     }
 
     private static BodySpec.Part part(ContentContext ctx, ConfigurationSection p) {
@@ -104,6 +143,8 @@ public final class BodyParser {
                 }
             }
         }
-        return new BodySpec.Part(model, at[0], at[1], at[2], scale, walk, attack, spin, neck);
+        int glow = p.contains("glow") ? (int) Fields.num(ctx, p, "glow", 15, 0, 15) : -1;
+        double pulse = Fields.num(ctx, p, "pulse", 0, 0, 0.5);
+        return new BodySpec.Part(model, at[0], at[1], at[2], scale, walk, attack, spin, neck, glow, pulse);
     }
 }

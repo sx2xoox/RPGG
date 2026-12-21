@@ -14,14 +14,21 @@ import java.util.List;
  * @param speedBonus  additional movement fraction while in this phase
  * @param frames      body frames from this phase on, one entry per body part (null entry = unchanged); later phases
  *                    merge over earlier ones ({@link BossSpec#framesThrough})
+ * @param bob         body float amplitude from this phase on (blocks, a boss that starts to hover), or NaN: unchanged
  */
 public record BossPhase(double at, List<AbilityDef> abilities, String say, int transition,
-                        double damageBonus, double speedBonus, List<gg.resona.mob.body.BodySpec.Frames> frames) {
+                        double damageBonus, double speedBonus, List<gg.resona.mob.body.BodySpec.Frames> frames,
+                        double bob) {
 
     public BossPhase {
         abilities = List.copyOf(abilities);
         say = say == null ? "" : say;
         frames = frames == null ? List.of() : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(frames));
+    }
+
+    public BossPhase(double at, List<AbilityDef> abilities, String say, int transition, double damageBonus,
+                     double speedBonus, List<gg.resona.mob.body.BodySpec.Frames> frames) {
+        this(at, abilities, say, transition, damageBonus, speedBonus, frames, Double.NaN);
     }
 
     public BossPhase(double at, List<AbilityDef> abilities, String say, int transition, double damageBonus,

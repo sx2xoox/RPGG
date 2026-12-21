@@ -59,8 +59,14 @@ public final class BodyMath {
      */
     public static Transformation transform(BodySpec.Part p, double s, float yaw, float pitch, float attach, float lift,
                                            float spin, float squashY) {
+        return transform(p, s, yaw, pitch, attach, lift, spin, squashY, 1);
+    }
+
+    /** As above with the part's scale multiplied by {@code grow} about its centre ({@link #pulse}). */
+    public static Transformation transform(BodySpec.Part p, double s, float yaw, float pitch, float attach, float lift,
+                                           float spin, float squashY, float grow) {
         Vector3f o = offset(p.x() * s, p.z() * s, yaw);
-        float k = (float) (p.scale() * s);
+        float k = (float) (p.scale() * s * grow);
         float cy = (float) (p.y() * s);
         // squash about the ground, not the model centre: the feet stay planted
         float y = cy * squashY - attach + lift;
@@ -143,6 +149,35 @@ public final class BodyMath {
     /** Spin angle (degrees, 0..360) of a part spinning at {@code degPerSec} at tick {@code t}. */
     public static float spinAngle(double degPerSec, long t) {
         return (float) Math.floorMod((long) Math.round(degPerSec * t * 50), 360_000L) / 1000f;
+    }
+
+    /** Period of a part's scale breathing ({@link BodySpec.Part#pulse()}), ticks. */
+    public static final int PULSE_TICKS = 30;
+    /** Update interval of a breathing part, ticks: the client interpolates the scale linearly between updates. */
+    static final int PULSE_STEP = 5;
+
+    /** Scale factor of a part breathing with amplitude {@code amp} at tick {@code t} (1 = rest size). */
+    public static float pulse(double amp, long t) {
+        return amp <= 0 ? 1 : (float) (1 + amp * Math.sin(t * 2 * Math.PI / PULSE_TICKS));
+    }
+
+    /**
+     * Horizontal unit directions (x, z) of {@code n} particles evenly spaced on a ring (resonance waves), starting at
+     * angle 0; the caller scales them by the ring radius and uses them as the outward velocity too.
+     */
+    public static float[][] ring(int n) {
+        float[][] out = new float[Math.max(0, n)][];
+        for (int i = 0; i < out.length; i++) {
+            double a = 2 * Math.PI * i / out.length;
+            out[i] = new float[]{(float) Math.cos(a), (float) Math.sin(a)};
+        }
+        return out;
+    }
+
+    /** World offset (x, y, z from the base's feet) of a body-space effect point for a body facing {@code yaw}. */
+    public static Vector3f fxPoint(BodySpec.Fx fx, double s, float yaw, float lift) {
+        Vector3f o = offset(fx.x() * s, fx.z() * s, yaw);
+        return new Vector3f(o.x, (float) (fx.y() * s) + lift, o.z);
     }
 
     /** Float offset of a hovering body at tick {@code t} (2 s period). */

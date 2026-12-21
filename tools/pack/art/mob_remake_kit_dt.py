@@ -72,6 +72,7 @@ class Rig:
         self.feet = feet
         self.xf = []                     # transform stack: (axis, angle, origin)
         self.frame_name = None
+        self.ksfx = ""                   # texture key suffix: frames that repaint same-named boxes (phase looks)
 
     # ------------------------------------------------------------------ frames / ids
     def frame(self, name):
@@ -127,7 +128,7 @@ class Rig:
         to = (c[0] + sx / 2, c[1] + sy / 2 + self.feet, c[2] + sz / 2)
         rot = (axis, r, (c[0], c[1] + self.feet, c[2])) if r else None
         return self.b.box(frm, to, paint, faces=faces, rot=rot, name=name, glow=glow,
-                          key=key if key is not None else (name or None))
+                          key=key if key is not None else ((name + self.ksfx) if name else None))
 
     def box(self, frm, to, paint, axis="x", ang=0.0, origin=None, name="", glow=0, faces=FACES, key=None):
         """Axis box frm..to, optionally turned ``ang`` about ``axis`` through ``origin`` (default its centre)."""
@@ -394,6 +395,7 @@ def body_lines(rig, opts):
     lines.append(part + "}")
     for e in opts.get("extra", []):
         lines.append(f"      - {e}")
+    lines += opts.get("tail", [])          # extra body keys after the parts (ambient, fx), already indented
     return lines
 
 

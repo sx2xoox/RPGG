@@ -1,53 +1,74 @@
-# Final boss Velkar (tools/pack/art/mob_remake_velkar.py, docs/modules/mob_remake.md): one standalone rig model,
-# head / limbs / props baked into every frame; p2* = phase-2 look, cast = channel pose.
+# Final boss Velkar (tools/pack/art/mob_remake_velkar.py, docs/modules/mob_remake.md §6.2): one standalone rig
+# (bell head, void body, cloak, clapper staff baked into every frame; p2* = phase 2, cast = shard flare) plus
+# the orbiting bell fragments and the throat's sound rings as their own parts.
 items:
-  mob_body/velkar_rm:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_a:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_a:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_a
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_b:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_b:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_b
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_atk:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_atk:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_atk
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_cast:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_cast:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_cast
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_p2:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_p2
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2_a:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_p2_a:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_p2_a
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2_b:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_p2_b:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_p2_b
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2_atk:            # velkar, king of silence: shard-throated gaunt king, broken bell collar, shard crown, clapper sceptre, broken halo; p2 = the shard bursting out
+  mob_body/velkar_rm_p2_atk:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
     type: model
     model: mob_body/velkar_rm_p2_atk
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_orbit_rm:            # velkar orbit: great-bell fragments and resonance slivers circling the king
+  mob_body/velkar_orbit_rm:            # velkar orbit: great-bell fragments floating round the bell crown
     type: model
     model: mob_body/velkar_orbit_rm
     textures: {"0": {png: item/mob_body/velkar_orbit_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_orbit_rm_p2:            # velkar orbit: great-bell fragments floating round the bell crown
+    type: model
+    model: mob_body/velkar_orbit_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_orbit_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_rings_rm:            # velkar sound rings: concentric cyan and violet arcs round the throat shard
+    type: model
+    model: mob_body/velkar_rings_rm
+    textures: {"0": {png: item/mob_body/velkar_rings_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_rings_rm_cast:            # velkar sound rings: concentric cyan and violet arcs round the throat shard
+    type: model
+    model: mob_body/velkar_rings_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_rings_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_rings_rm_p2:            # velkar sound rings: concentric cyan and violet arcs round the throat shard
+    type: model
+    model: mob_body/velkar_rings_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_rings_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

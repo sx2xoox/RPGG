@@ -238,10 +238,14 @@ archbishop_serban:
   codex: cultist
   body:
     hide_base: true
-    shadow: 0.6
+    shadow: 0.7
     plate_lift: 1.0
     parts:
       - {model: mob_body/archbishop_serban_rm, at: [0, 1.35, 0], scale: 0.9, walk: [mob_body/archbishop_serban_rm_a, mob_body/archbishop_serban_rm, mob_body/archbishop_serban_rm_b, mob_body/archbishop_serban_rm], attack: mob_body/archbishop_serban_rm_atk}
+    ambient: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.01, at: [0, 1.86, -0.45], every: 10}
+    fx:
+      attack: {particle: end_rod, count: 14, speed: 0.12, ring: 0.4, at: [0.4, 2.44, 1.13]}
+      cast: {particle: reverse_portal, count: 24, speed: 0.3, ring: 0.8, at: [0, 1.86, -0.4]}
   color: legendary
   resist: {void: 0.4}
   weakness: holy
@@ -260,6 +264,8 @@ archbishop_serban:
     intro: "쉿. 들리나? 아무것도. 그게 평화다."
     phases:
       - at: 1.0
+        # 시전 예고 동안 크로지어를 치켜들고 장미창·종 입이 빛나는 cast 프레임
+        frames: [{cast: mob_body/archbishop_serban_rm_cast}]
         abilities:
           - {id: litany, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.85, cooldown: 8, cast: 1.0, coefficient: 0.85, effect: {id: silence, seconds: 1, chance: 0.3}}
           - {id: absolution, type: teleport_behind, cooldown: 12, cast: 0.6, coefficient: 1.4, range: [6, 24]}
