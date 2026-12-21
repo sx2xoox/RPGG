@@ -28,6 +28,21 @@ public final class Balance {
         return (long) Math.floor((80 * Math.pow(l, 1.9) + 150 * l) * late);
     }
 
+    /** The level curve before the current one ({@code 50·L^2.3 + 225·L}); live characters were saved on it. */
+    public static long previousXpToNext(int level) {
+        int l = Math.clamp(level, 1, MAX_LEVEL - 1);
+        return (long) Math.floor(50 * Math.pow(l, 2.3) + 225 * l);
+    }
+
+    /**
+     * Factor on a rift's clear XP so a clear is worth the same share of a level bar as before the curve change
+     * (below 100 only: resonance requirements did not change, so a clear at the cap keeps its old value).
+     */
+    public static double riftClearScale(int level) {
+        if (level >= MAX_LEVEL) return 1;
+        return (double) xpToNext(level) / previousXpToNext(level);
+    }
+
     /**
      * Resonance (post-100) level requirement: {@code 500,000 + 1,000·p^1.35}. Gently super-linear, so the hours to
      * reach resonance p grow a little faster than p² and never stop: constellation boards 4/5/6 (resonance 300/500/800)

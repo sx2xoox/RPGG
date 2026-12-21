@@ -72,7 +72,8 @@ rewards:
   crystals-per-tier: 1.5
   shards-base: 3
   shards-per-tier: 0.8
-  # Clear XP = guardian kill XP × (1 + this × (tier - 1)); halved on overtime.
+  # Clear XP = guardian kill XP × (1 + this × (tier - 1)) × Balance.riftClearScale (same share of a level bar as before
+  # the curve change, below 100); halved on overtime.
   clear-xp-per-tier: 0.06
   guardian-table: rift_guardian
   overtime-table: rift_elite

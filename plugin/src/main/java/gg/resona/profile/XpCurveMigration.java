@@ -23,8 +23,7 @@ public final class XpCurveMigration {
     private XpCurveMigration() {}
 
     static long curve1(int level) {
-        int l = Math.clamp(level, 1, Balance.MAX_LEVEL - 1);
-        return (long) Math.floor(50 * Math.pow(l, 2.3) + 225 * l);
+        return Balance.previousXpToNext(level);
     }
 
     /** XP inside {@code level} on the current curve, keeping the filled fraction of the curve-1 bar. */

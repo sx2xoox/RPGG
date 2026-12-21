@@ -44,4 +44,14 @@ class XpCurveMigrationTest {
         XpCurveMigration.apply(cap);
         assertEquals(0, cap.xp());
     }
+
+    @Test
+    void riftClearKeepsItsOldShareOfALevel() {
+        for (int lv : new int[] {20, 40, 60, 80, 99}) {
+            double before = Balance.mobXp(lv, Balance.MobRank.BOSS) / (double) Balance.previousXpToNext(lv);
+            double now = Balance.mobXp(lv, Balance.MobRank.BOSS) * Balance.riftClearScale(lv) / Balance.xpToNext(lv);
+            assertEquals(before, now, 1e-9);
+        }
+        assertEquals(1.0, Balance.riftClearScale(Balance.MAX_LEVEL));
+    }
 }
