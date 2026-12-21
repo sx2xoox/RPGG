@@ -62,7 +62,7 @@ final class RiftRewards {
         long crystals = RiftScaling.crystals(run.tier, c.crystalsBase(), c.crystalsPerTier(), timed);
         long shards = RiftScaling.shards(run.tier, c.shardsBase(), c.shardsPerTier(), timed);
         long xp = Math.round(Balance.mobXp(run.mobLevel, MobRank.BOSS) * (1 + c.clearXpPerTier() * (run.tier - 1))
-                * Balance.riftClearScale(run.mobLevel) * (timed ? 1 : 0.5));
+                * Balance.riftXpScale(run.mobLevel) * (timed ? 1 : 0.5));
         String table = timed ? c.guardianTable() : c.overtimeTable();
 
         WalletService wallet = mgr.wallet();

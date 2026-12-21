@@ -35,10 +35,10 @@ public final class Balance {
     }
 
     /**
-     * Factor on a rift's clear XP so a clear is worth the same share of a level bar as before the curve change
+     * Factor on rift XP (kills inside a rift and the clear bonus) so a rift is worth the same share of a level bar as before the curve change
      * (below 100 only: resonance requirements did not change, so a clear at the cap keeps its old value).
      */
-    public static double riftClearScale(int level) {
+    public static double riftXpScale(int level) {
         if (level >= MAX_LEVEL) return 1;
         return (double) xpToNext(level) / previousXpToNext(level);
     }

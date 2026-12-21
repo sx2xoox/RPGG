@@ -91,6 +91,8 @@ public final class KillRewards implements Listener {
             if (s == null) continue;
             if (!m.options.noRewards()) {
                 double factor = share.xpFactor() * (m.options.minion() ? rt.config.minionXp() : 1);
+                // Rift mobs keep the share of a level bar they paid before the curve change (below 100).
+                if ("rift".equals(m.options.zone())) factor *= gg.resona.core.balance.Balance.riftXpScale(m.level);
                 long xp = RewardMath.xp(m.level, m.rank, s.level(), def.xp(), factor);
                 if (xp > 0) levels.grant(s, xp, LevelService.Source.MOB);
                 // gold is part of the loot: XP-only shares (party members nearby who did not fight) get none
