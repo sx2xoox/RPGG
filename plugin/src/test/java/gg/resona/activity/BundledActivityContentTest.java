@@ -224,7 +224,7 @@ class BundledActivityContentTest {
                 cfg.getInt("arena.full-reward-matches"), daily, weekly, tourney);
         List<PathPacing.Path> paths = PathPacing.paths(in);
         double hunting = paths.getFirst().hours();
-        assertTrue(hunting > 95 && hunting < 130, "hunting " + hunting + " h (pure hunting, no quests or bounties; docs/BALANCE.md)");
+        assertTrue(hunting > 60 && hunting < 80, "hunting " + hunting + " h (pure hunting, no quests or bounties; docs/BALANCE.md)");
         StringBuilder report = new StringBuilder();
         for (PathPacing.Path p : paths) report.append(String.format("%s %.2f/min %.1f h%n", p.id(), p.perMinute(), p.hours()));
         for (PathPacing.Path p : paths) {

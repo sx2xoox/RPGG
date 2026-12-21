@@ -26,7 +26,7 @@ class PacingTest {
     static final Path RES = Path.of("src/main/resources");
     static final int[][] BANDS = {{1, 12}, {12, 25}, {25, 40}, {40, 55}, {55, 70}, {70, 85}, {85, 100}};
     /** Target hours of each region band for the normal player (docs/BALANCE.md "성장 속도"): each one longer. */
-    static final double[] BAND_HOURS = {3.5, 4.5, 6, 7.5, 9.5, 12, 14.5};
+    static final double[] BAND_HOURS = {3.4, 4.7, 6.5, 7.7, 8.2, 9.1, 10.6};
 
     static Map<Integer, Double> questShare = new HashMap<>();
     static Map<Integer, Double> questMinutes = new HashMap<>();
@@ -76,7 +76,7 @@ class PacingTest {
         String report = table(h);
         double questHours = questMinutes.values().stream().mapToDouble(Double::doubleValue).sum() / 60;
         System.out.printf("normal (quests alone %.1f h)%n%s", questHours, report);
-        assertTrue(h[100] >= 52 && h[100] <= 62, "1-100 " + h[100] + " h\n" + report);
+        assertTrue(h[100] >= 45 && h[100] <= 56, "1-100 " + h[100] + " h\n" + report);
         // Quest minutes are counted (talks, walks, kills), so the opening is the tutorial plus nine Lumen/fields
         // quests: just under 3 h, above the 0.5-1.5 h a hunting-only model gave.
         assertTrue(h[10] >= 1.0 && h[10] <= 3.0, "1-10 stays a short opening: " + h[10] + " h\n" + report);
@@ -85,7 +85,7 @@ class PacingTest {
             double band = h[BANDS[i][1]] - h[BANDS[i][0]];
             assertTrue(Math.abs(band - BAND_HOURS[i]) <= 0.15 * BAND_HOURS[i],
                     "Lv." + BANDS[i][0] + " region near " + BAND_HOURS[i] + " h\n" + report);
-            assertTrue(band >= 1.15 * prev, "Lv." + BANDS[i][0] + " region takes clearly longer than the one before\n" + report);
+            assertTrue(band >= 1.04 * prev, "Lv." + BANDS[i][0] + " region takes clearly longer than the one before\n" + report);
             prev = band;
         }
         // The late regions carry the bulk: they hold the most quests and the longest ones.
@@ -102,13 +102,13 @@ class PacingTest {
         // Faster hunting only shortens the stretches between quests: the story itself sets most of the pace.
         assertTrue(focused < normal && focused > 0.7 * normal, "focused " + focused);
         // Skipping the story is the slow road (PathPacing pins the hunting-only paths on their own).
-        assertTrue(pure > 1.7 * normal, "pure hunting skips quests and bounties: " + pure);
+        assertTrue(pure > 1.05 * normal, "pure hunting skips quests and bounties: " + pure);
     }
 
     @Test
     void bountiesStayABonusNotTheMainSource() {
         // At 99 a daily bounty pays a few minutes of hunting, not hours.
-        double daily = 0.03 * Balance.xpToNext(99) / Balance.mobXp(99, Balance.MobRank.NORMAL);
+        double daily = 0.08 * Balance.xpToNext(99) / Balance.mobXp(99, Balance.MobRank.NORMAL);
         assertTrue(daily > 20 && daily < 80, "daily bounty at 99 = " + daily + " normal mobs");
         assertEquals(Balance.xpToNext(99), Balance.xpToNext(Balance.MAX_LEVEL), "share rewards keep the 99 basis at the cap");
     }

@@ -7,7 +7,7 @@ first_toll_shard:
   location: [0, 0]
   radius: 7
   codex: lore_first_toll
-  discovery_xp: 95
+  discovery_xp: 40
   description:
     - 침묵의 날에 떨어진 조각 중 제일 큰 것. 항구 사람들은 그 아래에서 약속을 한다.
 
@@ -17,7 +17,7 @@ lumen_lighthouse:
   location: [0, 45]
   radius: 9
   codex: lore_lumen_lighthouse
-  discovery_xp: 70
+  discovery_xp: 30
   description:
     - 등대지기 미라가 이백 년 동안 한 번도 불을 끄지 않았다고 우긴다. 미라는 쉰 살이다.
 
@@ -29,7 +29,7 @@ listening_pilgrim:
   location: [-120, 128]
   radius: 14
   codex: lore_listening_pilgrim
-  discovery_xp: 95
+  discovery_xp: 40
   description:
     - 어부들은 저 석상이 귀를 막고 있다고 한다. 순례자들은 듣는 중이라고 한다. 손 모양을 보면 순례자 쪽이 맞다.
 
@@ -38,7 +38,7 @@ rift_veil:
   zone: lumen_rift_court
   location: [30, -34]
   radius: 6
-  discovery_xp: 70
+  discovery_xp: 30
   description:
     - 관문 안쪽의 빛은 손을 넣어도 따뜻하지도 차갑지도 않다.
 
@@ -49,7 +49,7 @@ singing_stones:
   location: [-250, -260]
   radius: 16
   codex: lore_singing_stones
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 바람이 북쪽에서 불 때만 운다. 남풍엔 입을 다문다.
 
@@ -58,7 +58,7 @@ scarecrow_hill:
   zone: whispering_fields
   location: [320, -260]
   radius: 16
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 허수아비 열세 개가 전부 바다 쪽을 보고 서 있다. 누가 돌려놓는지는 아무도 모른다.
 
@@ -67,7 +67,7 @@ old_mill_race:
   zone: whispering_fields
   location: [-90, -410]
   radius: 18
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 물레바퀴가 아직 돈다. 갈아 줄 밀이 없는 날에도 돈다.
 
@@ -76,7 +76,7 @@ first_shardfall:
   zone: whispering_fields
   location: [340, -530]
   radius: 18
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 작은 충돌구 바닥에 청록 결정이 박혀 있다. 둘레 풀만 은빛으로 바랬다.
 
@@ -85,7 +85,7 @@ toll_ridge_overlook:
   zone: whispering_fields
   location: [170, -768]
   radius: 12
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 순례 북로의 끝. 여기서 처음 심연 안과 하늘섬 아랫면이 보인다.
 
@@ -94,7 +94,7 @@ ram_knoll:
   zone: whispering_fields
   location: [-210, -500]
   radius: 20
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 뿔에 매단 풍경은 서른 개가 넘는다. 북풍이 불면 숫양이 우는 것처럼 들린다. 남풍엔 그냥 시끄럽다.
 
@@ -103,7 +103,7 @@ brans_quarry:
   zone: whispering_fields
   location: [-30, -600]
   radius: 20
-  discovery_xp: 60
+  discovery_xp: 25
   description:
     - 언덕을 파낸 채석장 우묵지. 도적왕 브란의 천막이 채석 단마다 붙어 있다.
 
@@ -114,7 +114,7 @@ iron_oak:
   location: [-660, -800]
   radius: 18
   codex: lore_iron_oak
-  discovery_xp: 2700
+  discovery_xp: 900
   description:
     - 숲에서 제일 먼저 녹이 슨 나무. 나이테 대신 톱니 자국이 있다.
 
@@ -123,7 +123,7 @@ stopped_clockwork:
   zone: rustwood
   location: [-660, -1250]
   radius: 18
-  discovery_xp: 2700
+  discovery_xp: 900
   description:
     - 거대한 멈춘 톱니바퀴 셋이 숲 바닥에 비스듬히 박혀 있다. 피핀은 매일 이를 센다.
 
@@ -132,7 +132,7 @@ rustfall:
   zone: rustwood
   location: [-810, -1110]
   radius: 14
-  discovery_xp: 2700
+  discovery_xp: 900
   description:
     - 주황 물이 협곡 단을 떨어진다. 물보라 닿는 바위마다 이끼가 붉게 물들었다.
 
@@ -141,7 +141,7 @@ colossus_grave:
   zone: rustwood
   location: [-1080, -760]
   radius: 20
-  discovery_xp: 2700
+  discovery_xp: 900
   description:
     - 쓰러진 녹슨 거인의 잔해가 숲을 가로질러 누워 있다. 손가락 하나가 통나무만 하다.
 
@@ -150,7 +150,7 @@ stag_rock:
   zone: rustwood
   location: [-960, -1010]
   radius: 20
-  discovery_xp: 2700
+  discovery_xp: 900
   description:
     - 사슴 고개가 해마다 조금씩 돌아간다는 소문이 있다. 반장 도르카가 매달 각도를 재는데, 아직은 그대로라고 한다.
 
@@ -162,7 +162,7 @@ consortium_well:
   location: [1000, -290]
   radius: 14
   codex: lore_consortium_well
-  discovery_xp: 12000
+  discovery_xp: 3200
   description:
     - 유리 상회가 처음 천막을 친 자리. 우물 바닥에 아직 장부가 묻혀 있다는 말이 돈다.
 
@@ -171,7 +171,7 @@ glass_lake:
   zone: glass_dunes
   location: [1245, -1080]   # 부지 중심 (1210, -1010) 남동쪽 길목 — 전갈 명소와 겹치지 않게
   radius: 30
-  discovery_xp: 12000
+  discovery_xp: 3200
   description:
     - 거울 평원의 유리가 호수처럼 굳었다. 한낮엔 하늘이 발밑에도 있다.
 
@@ -180,7 +180,7 @@ prism_spires:
   zone: glass_dunes
   location: [1340, -560]
   radius: 24
-  discovery_xp: 12000
+  discovery_xp: 3200
   description:
     - 색유리 층을 이룬 첨탑 무리. 해가 기울면 그림자마다 색이 갈라진다.
 
@@ -189,7 +189,7 @@ sundial_scorpion:
   zone: glass_dunes
   location: [1190, -1000]
   radius: 20
-  discovery_xp: 12000
+  discovery_xp: 3200
   description:
     - 표석은 열두 개인데 그림자는 열한 개 위로만 지나간다. 상회는 이걸 '쉬는 시간'이라고 부르고, 그 시간엔 장사를 안 한다.
 
@@ -198,7 +198,7 @@ buried_caravan:
   zone: glass_dunes
   location: [720, -800]
   radius: 18
-  discovery_xp: 12000
+  discovery_xp: 3200
   description:
     - 깃대에 걸린 깃발은 아직 상회 색이다. 짐칸 자물쇠는 안에서 잠겨 있었다.
 
@@ -209,7 +209,7 @@ frozen_bell_post:
   location: [200, -1800]
   radius: 14
   codex: lore_frozen_bell_post
-  discovery_xp: 33000
+  discovery_xp: 7500
   description:
     - 종 치는 줄이 얼음 기둥이 됐다. 마지막으로 당긴 손자국이 그대로 남았다.
 
@@ -218,7 +218,7 @@ wolf_pass:
   zone: hushed_tundra
   location: [-440, -2010]
   radius: 18
-  discovery_xp: 33000
+  discovery_xp: 7500
   description:
     - 설원 횡단로가 고요 호수 쪽으로 꺾이는 고개. 발자국은 눈이 와도 지워지지 않는다고 한다.
 
@@ -227,7 +227,7 @@ frozen_choir:
   zone: hushed_tundra
   location: [-820, -2060]
   radius: 20
-  discovery_xp: 33000
+  discovery_xp: 7500
   description:
     - 노래하다 얼어붙은 오라클원 열한 명이 반원으로 서 있다. 입 모양이 전부 같은 음이다.
 
@@ -236,7 +236,7 @@ soundless_lake:
   zone: hushed_tundra
   location: [-250, -2090]
   radius: 48
-  discovery_xp: 33000
+  discovery_xp: 7500
   description:
     - 반지름 백삼십의 언 호수. 얼음 위에서는 제 발소리도 늦게 들린다.
 
@@ -245,7 +245,7 @@ last_howl:
   zone: hushed_tundra
   location: [-430, -2100]
   radius: 20
-  discovery_xp: 33000
+  discovery_xp: 7500
   description:
     - 고리에 손을 대면 아무 소리도 안 난다. 이수는 그게 제일 무섭다고 했다. 얼음은 원래 손 대면 소리가 난다고.
 
@@ -255,7 +255,7 @@ drowned_chapel:
   location: [-1360, -520]
   radius: 14
   codex: lore_drowned_chapel
-  discovery_xp: 65000
+  discovery_xp: 13000
   description:
     - 지붕만 물 위에 나와 있다. 안에서 누가 의자를 끄는 소리가 난다.
 
@@ -264,14 +264,14 @@ ash_heap:
   zone: ashen_mire
   location: [-1340, -1560]
   radius: 14
-  discovery_xp: 65000
+  discovery_xp: 13000
 
 bellringer_heron:
   name: 종지기 왜가리
   zone: ashen_mire
   location: [-990, -255]   # the heron on the sunken bell in Ember Lagoon (docs/WORLD.md §3.6)
   radius: 20
-  discovery_xp: 65000
+  discovery_xp: 13000
   description:
     - 모르는 왜가리 앞을 지날 때 노를 멈춘다. 이유를 물으면 '듣는 중이잖아' 하고 끝이다.
 
@@ -280,7 +280,7 @@ sunken_belltower:
   zone: ashen_mire
   location: [-1470, -1040]
   radius: 16
-  discovery_xp: 65000
+  discovery_xp: 13000
   description:
     - 종루가 해마다 조금씩 더 기운다고 보리는 말한다. 재 보면 그대로인데, 보리는 자를 믿지 않는다.
 
@@ -289,7 +289,7 @@ burnt_abbey:
   zone: ashen_mire
   location: [-580, -602]   # the abbey ruin on the Ash Gorge floor (docs/WORLD.md §3.6)
   radius: 16
-  discovery_xp: 65000
+  discovery_xp: 13000
   description:
     - 지붕이 타서 내려앉은 뒤에도 수도사들은 석 달을 더 여기서 기도했다. 그다음엔 아무도 몰랐다.
 
@@ -298,7 +298,7 @@ ashgorge_bridge:
   zone: ashen_mire
   location: [-690, -510]   # the covered bridge where the west road crosses the gorge (docs/WORLD.md §3.6)
   radius: 14
-  discovery_xp: 65000
+  discovery_xp: 13000
   description:
     - 통행료 탑의 문은 둘 다 열려 있다. 받을 사람이 없어도 동전을 놓고 가는 사람이 아직 있다.
 
@@ -308,7 +308,7 @@ edge_of_quiet:
   location: [330, -1350]
   radius: 16
   codex: lore_edge_of_quiet
-  discovery_xp: 110000
+  discovery_xp: 21000
   description:
     - 여기서부터는 자기 발소리도 늦게 들린다.
 
@@ -317,14 +317,14 @@ priests_stair:
   zone: hollow_deep
   location: [-110, -920]
   radius: 12
-  discovery_xp: 110000
+  discovery_xp: 21000
 
 entranced_mine:
   name: 홀린 광부의 갱도
   zone: hollow_deep
   location: [410, -1080]   # the mine mouth in the east wall (docs/WORLD.md §3.7)
   radius: 12
-  discovery_xp: 110000
+  discovery_xp: 21000
   description:
     - 입구 판자는 안에서 밖으로 뜯겨 있다. 갱도 안쪽에서 아직도 곡괭이 소리가 난다고 그렌은 말한다.
 
@@ -333,7 +333,7 @@ lantern_moth:
   zone: hollow_deep
   location: [10, -1040]   # the moth on its tower on the crater floor (docs/WORLD.md §3.7)
   radius: 20
-  discovery_xp: 110000
+  discovery_xp: 21000
   description:
     - 그렌은 나방 눈이 깜빡이는 걸 봤다고 한다. 에델은 그렌이 깜빡인 거라고 한다.
 
@@ -342,7 +342,7 @@ the_clapper:
   zone: hollow_deep
   location: [150, -1180]   # the arena around the fallen clapper (docs/WORLD.md §3.7)
   radius: 24
-  discovery_xp: 110000
+  discovery_xp: 21000
   description:
     - 추에 손을 대면 아주 낮은 소리가 뼈로 올라온다. 종이 아직 울리는 중인 것처럼.
 
@@ -352,7 +352,7 @@ crown_debris:
   location: [950, -1590]   # the bell crown ring on the crown shard isle (docs/WORLD.md §3.8)
   radius: 16
   codex: lore_crown_debris
-  discovery_xp: 170000
+  discovery_xp: 30000
   description:
     - 종을 매달던 고리의 일부. 사람 키 세 배는 된다.
 
@@ -362,7 +362,7 @@ last_bellwarden_grave:
   location: [1230, -2060]   # the tomb on the grave isle, reached by stepping stones (docs/WORLD.md §3.8)
   radius: 8
   codex: lore_last_bellwarden
-  discovery_xp: 170000
+  discovery_xp: 30000
   hidden: true
   description:
     - 비석에 이름 대신 종 치는 횟수가 새겨져 있다. 마흔한 번.
@@ -372,7 +372,7 @@ broken_choir:
   zone: fallen_belfry
   location: [800, -1660]   # the roofless choir and its leaning organ pipes (docs/WORLD.md §3.8)
   radius: 24
-  discovery_xp: 170000
+  discovery_xp: 30000
   description:
     - 오르간 관이 바람에 기울어 저절로 운다. 루포는 그 음이 매일 반음씩 낮아진다고 적어 둔다.
 
@@ -381,7 +381,7 @@ hushing_gargoyle:
   zone: fallen_belfry
   location: [1400, -1910]   # the gargoyle on its spire on the cathedral island (docs/WORLD.md §3.8)
   radius: 20
-  discovery_xp: 170000
+  discovery_xp: 30000
   description:
     - 루포 말로는 저 손가락 끝에 금이 갔다고 한다. 세엘은 루포가 그런 말을 할 때마다 칼집에 손을 얹는다.
 
@@ -390,6 +390,6 @@ velkar_spire:
   zone: fallen_belfry
   location: [1640, -2080]   # the spire and its empty bell frame (docs/WORLD.md §3.8)
   radius: 30
-  discovery_xp: 170000
+  discovery_xp: 30000
   description:
     - 종틀은 비어 있고 쇠고리만 흔들린다. 꼭대기 바닥의 금에서 보랏빛 빛이 새어 나온다.

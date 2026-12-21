@@ -37,7 +37,7 @@ ch2_01_dust_buyer:
           text: 녹슨 숲 도착
           marker: {waystone: rustwood_gate}
   rewards:
-    xp_share: 0.55
+    xp: 6600
     gold: 40
     gold_per_level: 3
 
@@ -78,7 +78,7 @@ ch2_02_quiet_trees:
           count: 6
           text: 녹물 점액 처치
   rewards:
-    xp_share: 0.6
+    xp: 7620
     gold: 45
     gold_per_level: 3
     items:
@@ -120,7 +120,7 @@ ch2_03_teeth:
           text: 성한 거미 다리 챙기기
           marker: {npc: pippin}
   rewards:
-    xp_share: 0.6
+    xp: 8720
     gold: 45
     gold_per_level: 3
 
@@ -164,7 +164,7 @@ ch2_04_rusted_crew:
           - "고맙다. 그래도 고맙다."
         flags: {quest.ch2.crew_told: 2}
         rewards:
-          xp_share: 0.1
+          xp: 1860
   stages:
     - id: crew
       journal: 녹슨 벌목꾼들을 쓰러뜨리고 목에 걸린 벌목장 명찰을 거둬 도르카에게 가져간다.
@@ -179,7 +179,7 @@ ch2_04_rusted_crew:
           chance: 0.4
           text: 벌목장 명찰 거두기
   rewards:
-    xp_share: 0.65
+    xp: 11200
     gold: 50
     gold_per_level: 3
     reputation: {wildbloom: 30}
@@ -226,7 +226,7 @@ ch2_05_watchtower:
           text: 쇠참나무 고목 도착
           marker: {poi: iron_oak}
   rewards:
-    xp_share: 1.1
+    xp: 13900
     gold: 55
     gold_per_level: 4
     items:
@@ -293,7 +293,7 @@ ch2_06_foreman:
               - "괜찮아. 나도 같은 말 할게. 오토 아저씨도 편히 갔다고. 둘이 같은 말 하면 셋째 날쯤엔 진짜처럼 들려."
               - "도끼는 반장님한테 바로 가져가. 날 얘기는 하지 말고. 날이 서 있으면 편히 간 사람 같지 않잖아."
   rewards:
-    xp_share: 1.55
+    xp: 17000
     gold: 70
     gold_per_level: 4
     choice:
@@ -341,7 +341,7 @@ ch2_07_clockwork:
           count: 8
           text: 태엽 딱정벌레 처치
   rewards:
-    xp_share: 0.75
+    xp: 20400
     gold: 70
     gold_per_level: 4
     items:
@@ -391,7 +391,7 @@ ch2_08_clocara:
         flags: {quest.ch2.heart: 2}
         reputation: {wildbloom: 40}
         rewards:
-          xp_share: 0.2
+          xp: 8080
       - label: 깨 버릴게요.
         tooltip: "<c:muted>종지기 기사단 평판</c:muted>"
         reply:
@@ -411,7 +411,7 @@ ch2_08_clocara:
           text: 톱니 여왕 클로카라 처치
           marker: {location: [-764, -1440]}
   rewards:
-    xp_share: 0.9
+    xp: 24200
     gold: 140
     gold_per_level: 6
     flags: {quest.ch2.done: 1}

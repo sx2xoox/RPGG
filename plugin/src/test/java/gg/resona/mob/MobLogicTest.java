@@ -81,8 +81,9 @@ class MobLogicTest {
         assertEquals(Math.round(Balance.mobXp(23, MobRank.NORMAL) * 1.15), RewardMath.xp(23, MobRank.NORMAL, 20, -1, 1));
         assertEquals(Math.round(Balance.mobXp(40, MobRank.NORMAL) * 1.25), RewardMath.xp(40, MobRank.NORMAL, 20, -1, 1));
         // 10 or more levels below the player: nothing.
-        assertEquals(0, RewardMath.xp(10, MobRank.BOSS, 20, -1, 1));
-        assertEquals(Math.round(Balance.mobXp(15, MobRank.NORMAL) * 0.5), RewardMath.xp(15, MobRank.NORMAL, 20, -1, 1));
+        assertEquals(Math.round(Balance.mobXp(10, MobRank.BOSS) * 0.5), RewardMath.xp(10, MobRank.BOSS, 20, -1, 1));
+        assertEquals(Math.round(Balance.mobXp(1, MobRank.NORMAL) * 0.2), RewardMath.xp(1, MobRank.NORMAL, 40, -1, 1));
+        assertEquals(Math.round(Balance.mobXp(15, MobRank.NORMAL) * 0.75), RewardMath.xp(15, MobRank.NORMAL, 20, -1, 1));
         // Fixed override and minion factor.
         assertEquals(500, RewardMath.xp(30, MobRank.ELITE, 30, 500, 1));
         assertEquals(Math.round(Balance.mobXp(30, MobRank.NORMAL) * 0.25), RewardMath.xp(30, MobRank.NORMAL, 30, -1, 0.25));

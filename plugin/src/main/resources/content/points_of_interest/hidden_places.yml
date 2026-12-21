@@ -9,7 +9,7 @@ hp_fox_den:
   radius: 6
   hidden: true
   codex: lore_hp_fox_den
-  discovery_xp: 290
+  discovery_xp: 120
   description:
     - 여우굴인 줄 알았는데 안에 선반이 있다. 누가 썼는지는 선반에 남은 이름 첫 글자로만 짐작할 수 있다.
 
@@ -20,7 +20,7 @@ hp_drowned_scarecrow:
   radius: 6
   hidden: true
   codex: lore_hp_drowned_scarecrow
-  discovery_xp: 290
+  discovery_xp: 120
   description:
     - 연못 한가운데 허수아비가 허리까지 잠겨 있다. 지키는 밭은 없다.
 
@@ -31,7 +31,7 @@ hp_first_cog:
   radius: 6
   hidden: true
   codex: lore_hp_first_cog
-  discovery_xp: 780
+  discovery_xp: 260
   description:
     - 이끼에 덮인 큰 톱니 하나. 이빨이 일곱 개뿐이다. 실수로 만든 건지 일부러 그런 건지 모른다.
 
@@ -42,7 +42,7 @@ hp_loggers_names:
   radius: 6
   hidden: true
   codex: lore_hp_loggers_names
-  discovery_xp: 780
+  discovery_xp: 260
   description:
     - 껍질을 벗긴 기둥에 이름이 빼곡하다. 맨 아래 이름 몇 개는 칼이 아니라 손톱으로 판 것 같다.
 
@@ -53,7 +53,7 @@ hp_glass_garden:
   radius: 7
   hidden: true
   codex: lore_hp_glass_garden
-  discovery_xp: 1600
+  discovery_xp: 420
   description:
     - 꽃이 핀 채로 유리가 됐다. 바람이 불면 꽃잎끼리 부딪쳐 작게 운다.
 
@@ -64,7 +64,7 @@ hp_salt_cistern:
   radius: 6
   hidden: true
   codex: lore_hp_salt_cistern
-  discovery_xp: 1600
+  discovery_xp: 420
   description:
     - 상회가 지도에서 지운 저수조. 물 대신 소금이 차 있다.
 
@@ -75,7 +75,7 @@ hp_frozen_choir:
   radius: 7
   hidden: true
   codex: lore_hp_frozen_choir
-  discovery_xp: 2700
+  discovery_xp: 600
   description:
     - 나무 의자 열두 개가 반원으로 놓여 있고, 의자마다 얼음이 사람 모양으로 앉아 있다.
 
@@ -86,7 +86,7 @@ hp_hermit_hut:
   radius: 6
   hidden: true
   codex: lore_hp_hermit_hut
-  discovery_xp: 2700
+  discovery_xp: 600
   description:
     - 굴뚝에 아직 그을음이 새것이다. 문은 안에서 잠겨 있고, 아무도 대답하지 않는다.
 
@@ -97,7 +97,7 @@ hp_sunken_toll:
   radius: 7
   hidden: true
   codex: lore_hp_sunken_toll
-  discovery_xp: 4000
+  discovery_xp: 800
   description:
     - 지붕만 물 위로 나와 있다. 통행료 함은 열려 있고 비어 있다.
 
@@ -108,7 +108,7 @@ hp_crow_court:
   radius: 7
   hidden: true
   codex: lore_hp_crow_court
-  discovery_xp: 4000
+  discovery_xp: 800
   description:
     - 죽은 나무에 까마귀가 둥글게 앉아 가운데 한 마리를 내려다본다. 사람이 오면 다 같이 고개를 돌린다.
 
@@ -119,7 +119,7 @@ hp_lamp_graveyard:
   radius: 7
   hidden: true
   codex: lore_hp_lamp_graveyard
-  discovery_xp: 5400
+  discovery_xp: 1000
   description:
     - 광부 등불 수백 개가 줄지어 묻혀 있다. 하나도 켜져 있지 않다.
 
@@ -130,7 +130,7 @@ hp_answering_well:
   radius: 6
   hidden: true
   codex: lore_hp_answering_well
-  discovery_xp: 5400
+  discovery_xp: 1000
   description:
     - 우물에 대고 말하면 메아리가 아니라 대답이 돌아온다. 질문은 안 맞는다.
 
@@ -141,7 +141,7 @@ hp_bell_mold:
   radius: 7
   hidden: true
   codex: lore_hp_bell_mold
-  discovery_xp: 7000
+  discovery_xp: 1200
   description:
     - 큰 종을 부었던 흙 거푸집이 반쯤 남아 있다. 안쪽에 손바닥 자국이 가득하다.
 
@@ -152,6 +152,6 @@ hp_unsent_letters:
   radius: 6
   hidden: true
   codex: lore_hp_unsent_letters
-  discovery_xp: 7000
+  discovery_xp: 1200
   description:
     - 우편함 안에 봉투가 가득하다. 받는 사람 이름은 다 같다.

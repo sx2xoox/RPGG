@@ -30,7 +30,7 @@ dune_glass_sand:
           consume: true
           text: 유리 모래 모으기
   rewards:
-    xp_share: 0.55
+    xp: 28400
     gold: 110
     gold_per_level: 6
     reputation: {glass_consortium: 25}
@@ -70,7 +70,7 @@ dune_jackal_bells:
           chance: 0.5
           text: 대상 방울 되찾기
   rewards:
-    xp_share: 0.65
+    xp: 30700
     gold: 100
     gold_per_level: 5
     items:
@@ -106,7 +106,7 @@ dune_laughing_wind:
           count: 6
           text: 웃는 회오리 흩기
   rewards:
-    xp_share: 0.65
+    xp: 35500
     gold: 105
     gold_per_level: 5
 
@@ -145,7 +145,7 @@ dune_sniper_maps:
           chance: 0.4
           text: 매복꾼 지도 조각 모으기
   rewards:
-    xp_share: 0.7
+    xp: 40800
     gold: 120
     gold_per_level: 6
     reputation: {glass_consortium: 20}
@@ -187,7 +187,7 @@ dune_survey_stakes:
           chance: 0.5
           text: 측량 말뚝 되찾기
   rewards:
-    xp_share: 0.75
+    xp: 46600
     gold: 130
     gold_per_level: 6
     items:
@@ -224,7 +224,7 @@ dune_matriarch:
           mob: prism_matriarch
           text: 프리즘 전갈 여왕 처치
   rewards:
-    xp_share: 0.8
+    xp: 52900
     gold: 160
     gold_per_level: 7
     reputation: {glass_consortium: 30}
@@ -265,7 +265,7 @@ dune_guide_token:
         flags: {quest.side.tali_token: 1}
         reputation: {glass_consortium: 15}
         rewards:
-          xp_share: 0.1
+          xp: 9960
       - label: 두 번 잃은 건 적은 거래.
         tooltip: "<c:muted>탈리의 물주머니</c:muted>"
         reply:
@@ -289,7 +289,7 @@ dune_guide_token:
               - "…장부에 없는 얘기를 하나 하지요. 저도 그 나이 때 증표가 없었습니다. 낙타 세 마리뿐이었지요."
               - "가져가십시오. 낙인은 제가 찍었습니다. 비뚤게 찍혔으면 그 아이 탓입니다."
   rewards:
-    xp_share: 0.75
+    xp: 59700
     gold: 150
     gold_per_level: 6
     reputation: {glass_consortium: 20}

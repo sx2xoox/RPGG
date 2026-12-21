@@ -52,7 +52,7 @@ tut_first_day:
         - type: skill_cast
           text: 스킬 한 번 써 보기
   rewards:
-    xp_share: 0.9
+    xp: 210
     gold: 15
     items:
       - health_potion_fields:3
@@ -86,7 +86,7 @@ lumen_first_temper:
           text: 장비 +3 강화
           marker: {npc: orban}
   rewards:
-    xp_share: 0.4
+    xp: 980
     gold: 20
     gold_per_level: 4
     items:

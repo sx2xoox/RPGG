@@ -37,7 +37,7 @@ ch3_01_stamp:
           text: 유리 사구 도착
           marker: {waystone: dunes_oasis}
   rewards:
-    xp_share: 0.65
+    xp: 26300
     gold: 90
     gold_per_level: 5
 
@@ -83,7 +83,7 @@ ch3_02_scorpion_road:
           chance: 0.35
           text: 흩어진 대상 장부 줍기
   rewards:
-    xp_share: 0.75
+    xp: 28400
     gold: 100
     gold_per_level: 5
     items:
@@ -139,7 +139,7 @@ ch3_03_surveyor:
           count: 8
           text: 우물가 모래 망자 처치
   rewards:
-    xp_share: 1.8
+    xp: 33100
     gold: 110
     gold_per_level: 5
     reputation: {glass_consortium: 30}
@@ -206,7 +206,7 @@ ch3_04_mirror_flats:
           count: 6
           text: 유리 망령 처치
   rewards:
-    xp_share: 2.1
+    xp: 40800
     gold: 120
     gold_per_level: 6
     items:
@@ -257,7 +257,7 @@ ch3_05_wraith_ledger:
         flags: {quest.ch3.selma: 2}
         reputation: {bellwardens: 60, glass_consortium: -30}
         rewards:
-          xp_share: 0.2
+          xp: 17600
       - label: 이 일은 덮어 두자.
         tooltip: "<c:muted>유리 상회 평판 · 종지기 기사단 평판 하락</c:muted>"
         reply:
@@ -275,7 +275,7 @@ ch3_05_wraith_ledger:
           mob: wraith_lord
           text: 유리 망령 군주 처치
   rewards:
-    xp_share: 1.35
+    xp: 52900
     gold: 140
     gold_per_level: 6
     choice:
@@ -359,7 +359,7 @@ ch3_06_isera:
               - "이상하지요. 다 고쳐 썼는데 빈 줄이 자꾸 보입니다. 지운 칸이 있던 자리에요. 잉크는 없는데."
               - "당신 이름은 어디에도 없습니다. 약속대로요. …제 이름은 있습니다. 맨 아래에. 그건 지울 수가 없더군요."
   rewards:
-    xp_share: 1.35
+    xp: 63400
     gold: 220
     gold_per_level: 8
     flags: {quest.ch3.done: 1}

@@ -114,16 +114,20 @@ public final class ProfileRepository {
             ps.setInt(2, slot);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) return null;
-                return new CharacterRecord(rs.getLong(1), account, slot, rs.getString(2), rs.getInt(3), rs.getLong(4),
+                CharacterRecord rec = new CharacterRecord(rs.getLong(1), account, slot, rs.getString(2), rs.getInt(3), rs.getLong(4),
                         rs.getInt(5), rs.getLong(6), rs.getLong(7), rs.getLong(8), rs.getLong(9),
                         DataContainer.decode(rs.getString(10)));
+                XpCurveMigration.apply(rec);
+                return rec;
             }
         }
     }
 
     public CharacterRecord createCharacter(Connection c, UUID account, int slot, String classId) throws SQLException {
         long now = System.currentTimeMillis();
-        String data = DataContainer.decode(null).encode();
+        DataContainer fresh = DataContainer.decode(null);
+        fresh.get(XpCurveMigration.KEY).curve = XpCurveMigration.CURRENT;
+        String data = fresh.encode();
         try (PreparedStatement ps = c.prepareStatement(
                 "INSERT INTO resona_characters (account, slot, class_id, level, xp, paragon, paragon_xp, playtime, created_at, updated_at, version, deleted, data) "
                         + "VALUES (?, ?, ?, 1, 0, 0, 0, 0, ?, ?, 0, 0, ?)", Statement.RETURN_GENERATED_KEYS)) {

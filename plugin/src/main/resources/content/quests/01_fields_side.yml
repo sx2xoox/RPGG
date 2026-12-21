@@ -30,7 +30,7 @@ fields_lost_sheep:
         flags: {quest.side.popo_sheep: 1}
         reputation: {wildbloom: 15}
         rewards:
-          xp_share: 0.1
+          xp: 110
       - label: 들쥐가 쫓아다녔어.
         tooltip: "<c:muted>포포의 간식</c:muted>"
         reply:
@@ -53,7 +53,7 @@ fields_lost_sheep:
           count: 5
           text: 뭉치 곁 들쥐 쫓기
   rewards:
-    xp_share: 0.4
+    xp: 660
     gold: 8
     gold_per_level: 1
     items:
@@ -90,7 +90,7 @@ fields_north_wind:
           consume: true
           text: 바람결 깃털 모으기
   rewards:
-    xp_share: 0.4
+    xp: 1480
     gold: 12
     gold_per_level: 2
     reputation: {wildbloom: 25}
@@ -128,7 +128,7 @@ fields_mill_song:
           consume: true
           text: 노래풀 잎 모으기
   rewards:
-    xp_share: 0.55
+    xp: 1990
     gold: 20
     gold_per_level: 2
     items:
@@ -166,7 +166,7 @@ fields_boar_wheat:
           count: 6
           text: 노래하는 멧돼지 처치
   rewards:
-    xp_share: 0.55
+    xp: 2580
     gold: 25
     gold_per_level: 3
     reputation: {wildbloom: 20}
@@ -208,7 +208,7 @@ fields_shiny_prints:
           chance: 0.5
           text: 반짝이는 가루 한 줌 줍기
   rewards:
-    xp_share: 0.55
+    xp: 3240
     gold: 20
     gold_per_level: 2
     items:
@@ -245,7 +245,7 @@ fields_old_ram:
         flags: {quest.side.old_ram: 1}
         reputation: {wildbloom: 20}
         rewards:
-          xp_share: 0.1
+          xp: 800
       - label: 포포한테 뿔피리로 주세요.
         tooltip: "<c:muted>포포가 양을 부를 수 있게</c:muted>"
         reply:
@@ -271,7 +271,7 @@ fields_old_ram:
           mob: old_ram
           text: 금간뿔 숫양 처치
   rewards:
-    xp_share: 0.7
+    xp: 4780
     gold: 40
     gold_per_level: 3
     reputation: {wildbloom: 30}
@@ -314,7 +314,7 @@ fields_spare_key:
           chance: 0.2
           text: 물레 새긴 창고 열쇠 찾기
   rewards:
-    xp_share: 0.6
+    xp: 5650
     gold: 30
     gold_per_level: 3
     titles: [mill_regular]

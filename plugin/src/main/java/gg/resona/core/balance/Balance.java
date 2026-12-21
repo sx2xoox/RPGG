@@ -15,14 +15,17 @@ public final class Balance {
     // ---------------------------------------------------------------- experience
 
     /**
-     * XP required to go from {@code level} to {@code level + 1}: {@code 50·L^2.3 + 225·L}. Hunting alone takes ≈111 h
-     * from 1 to 100; a player who follows the story gets most of it from quests ({@code xp_share} is a fraction of
-     * this) and reaches 100 in ≈57 h, ≈3 h to level 10; see {@link Pacing} and docs/BALANCE.md. At the cap there is no next level: share-based rewards (quests, bounties)
-     * keep the level-99 basis so they stay worth the same after 100 instead of collapsing to a resonance level.
+     * XP required to go from {@code level} to {@code level + 1}: {@code (80·L^1.9 + 150·L)·(1 + 1.6·((L-1)/98)²)}.
+     * The base is the original pre-200h curve; the late factor (×1.0 at 1, ×1.2 at 37, ×2.6 at 99) makes each later
+     * region take longer to hunt through. Quests pay fixed {@code xp} well under one bar; ≈50 h from 1 to 100 for a
+     * story player, ≈62 h pure hunting; see {@link Pacing} and docs/BALANCE.md. Characters saved on the previous
+     * curve keep their level and bar fraction ({@link gg.resona.profile.XpCurveMigration}). At the cap the level-99
+     * basis is kept so share-based rewards (bounties) stay worth the same after 100.
      */
     public static long xpToNext(int level) {
         int l = Math.clamp(level, 1, MAX_LEVEL - 1);
-        return (long) Math.floor(50 * Math.pow(l, 2.3) + 225 * l);
+        double late = 1 + 1.6 * Math.pow((l - 1) / 98.0, 2);
+        return (long) Math.floor((80 * Math.pow(l, 1.9) + 150 * l) * late);
     }
 
     /**
@@ -50,11 +53,14 @@ public final class Balance {
         return (long) Math.floor((14 + 5 * Math.pow(mobLevel, 1.3)) * rankXpMultiplier(rank));
     }
 
-    /** XP multiplier from level difference (mob - player). */
+    /**
+     * XP multiplier from level difference (mob - player): +5% per level above (max +25%); below, -5% per level down
+     * to a 20% floor, so mobs a few levels under you still move the bar instead of paying nothing.
+     */
     public static double levelDiffXpFactor(int mobLevel, int playerLevel) {
         int d = mobLevel - playerLevel;
         if (d >= 0) return 1 + 0.05 * Math.min(d, 5);
-        return Math.max(0, 1 + 0.1 * d);
+        return Math.max(0.2, 1 + 0.05 * d);
     }
 
     // ---------------------------------------------------------------- player derived

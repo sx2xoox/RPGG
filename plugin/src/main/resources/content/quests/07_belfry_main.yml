@@ -44,7 +44,7 @@ ch7_01_chain:
           text: 기사단 선착장 도착
           marker: {waystone: belfry_last_landing}
   rewards:
-    xp_share: 0.45
+    xp: 394000
     gold: 820
     gold_per_level: 18
     items:
@@ -128,7 +128,7 @@ ch7_01b_parcel:
               - "글씨가 아주 느립니다. 획마다 쉬었다 쓴 글씨입니다. '키트. 짐 올려 보냄. 늦어서 미안.'"
               - "사흘 늦은 이유를 알겠습니다. 기록에는 보급 지연, 사유 정당이라고 적겠습니다."
   rewards:
-    xp_share: 0.55
+    xp: 481000
     gold: 820
     gold_per_level: 18
     items:
@@ -209,7 +209,7 @@ ch7_02_rations:
           count: 10
           text: 보급로 광신도 처치
   rewards:
-    xp_share: 0.55
+    xp: 498000
     gold: 860
     gold_per_level: 19
     reputation: {bellwardens: 30}
@@ -278,7 +278,7 @@ ch7_02b_mold:
             lines:
               - "흙 좋네. 파편 녹일 때 거품이 많았는데 이 흙이면 덜할 걸세. 파편은 한 번 깨진 쇠라 성질이 있어. 늙은이처럼."
   rewards:
-    xp_share: 0.55
+    xp: 516000
     gold: 860
     gold_per_level: 19
     items:
@@ -343,7 +343,7 @@ ch7_03_crown:
           count: 5
           text: 종탑 가고일 처치
   rewards:
-    xp_share: 0.75
+    xp: 574000
     gold: 900
     gold_per_level: 20
     items:
@@ -401,7 +401,7 @@ ch7_04_erased:
           chance: 0.35
           text: 베르트 부르는 유언 듣기
   rewards:
-    xp_share: 0.55
+    xp: 571000
     gold: 960
     gold_per_level: 21
     reputation: {bellwardens: 40}
@@ -455,7 +455,7 @@ ch7_04b_living_voice:
           text: 교단 독창자 처치
           marker: {poi: broken_choir}
   rewards:
-    xp_share: 0.55
+    xp: 590000
     gold: 980
     gold_per_level: 21
     items:
@@ -511,7 +511,7 @@ ch7_05_executioners:
           text: 망나니 처치
           marker: {location: [1320, -1845]}
   rewards:
-    xp_share: 0.55
+    xp: 630000
     gold: 1000
     gold_per_level: 22
     choice:
@@ -558,7 +558,7 @@ ch7_05b_back_door:
           text: 뒷문 위 가고일 처치
           marker: {poi: hushing_gargoyle}
   rewards:
-    xp_share: 0.55
+    xp: 651000
     gold: 1040
     gold_per_level: 22
     choice:
@@ -638,7 +638,7 @@ ch7_06_serban:
           text: 대주교 세르반 처치
           marker: {location: [1460, -1960]}
   rewards:
-    xp_share: 0.65
+    xp: 747000
     gold: 1200
     gold_per_level: 24
     choice:
@@ -723,7 +723,7 @@ ch7_06b_palm:
               - "빈 줄이요. 그분이 제일 바라던 거네요. 아무것도 안 남는 거."
               - "화가 나야 하는데 잘 모르겠어요. 빈 줄은 제가 받아 적을 게 없어서 좋아요. 그건 알겠어요."
   rewards:
-    xp_share: 0.45
+    xp: 588000
     gold: 1100
     gold_per_level: 23
     reputation: {wildbloom: 20}
@@ -795,7 +795,7 @@ ch7_06c_grave:
               - "설원 보고서가 와 있었습니다. 척후병 이수가 썼습니다. 오르빈 단장 이름은 지운 채 두었다고."
               - "규율로는 옳습니다. …규율대로 한 일을 이렇게 자주 다시 생각하게 될 줄은 몰랐습니다. 베르트 신부님 다음부터입니다."
   rewards:
-    xp_share: 0.45
+    xp: 607000
     gold: 1150
     gold_per_level: 24
     reputation: {bellwardens: 30}
@@ -838,7 +838,7 @@ ch7_07_frame:
           - "공명자가 칩니다. 기사단 기록에 외부인이 종을 친 건 처음입니다. 처음이라는 건 좋은 일입니다. 아마도."
         flags: {quest.ch7.toll: 2}
         rewards:
-          xp_share: 0.1
+          xp: 128000
       - label: 치지 말고 걸어만 두자.
         tooltip: "<c:muted>들꽃 순례단 평판 · 종지기 기사단 평판 하락</c:muted>"
         reply:
@@ -900,7 +900,7 @@ ch7_07_frame:
               - "빈 줄을 하겐이 봤습니다. 국자를 든 채로요. 거기 국물 자국이 남았습니다. 이제 빈 줄이 아닙니다."
               - "하겐은 사과하지 않았습니다. 저도 그대로 두었습니다. 베르트 신부님도 국을 좋아했습니다. 기사들 몫까지 먹는다고 단장님께 혼나곤 했지요."
   rewards:
-    xp_share: 0.45
+    xp: 607000
     gold: 1300
     gold_per_level: 25
     reputation: {bellwardens: 30}
@@ -984,7 +984,7 @@ ch7_07b_letters:
               - "바람한테 부칠 수는 없으니 종틀 아래 두겠습니다. 바람이 종을 칠 때마다 한 통씩 날아가겠지요."
               - "순례단이 들으면 그것도 노래로 만들 겁니다. 가사는 엉망이겠지요. 저는 그 노래를 기록하지 않겠습니다. 외우겠습니다."
   rewards:
-    xp_share: 0.45
+    xp: 627000
     gold: 1250
     gold_per_level: 25
     reputation: {wildbloom: 20}
@@ -1067,7 +1067,7 @@ ch7_07c_barge:
               - "나는 안 타. 내 애들은 태워. 일곱 중에 다섯. 둘은 안 탄대. 나 닮아서."
               - "그 둘 이름은 지금 안 알려 줘. 내려가면 말해 줄게. 돌아오면 이름 말하라고 했잖아. 그 반대야."
   rewards:
-    xp_share: 0.45
+    xp: 627000
     gold: 1300
     gold_per_level: 25
     reputation: {bellwardens: 20}
@@ -1143,7 +1143,7 @@ ch7_08_velkar:
           text: 적막왕 벨카르 처치
           marker: {location: [1640, -2080]}
   rewards:
-    xp_share: 0.7
+    xp: 796000
     gold: 2000
     gold_per_level: 30
     flags: {quest.ch7.velkar_down: 1, quest.ch7.done: 1}

@@ -78,7 +78,7 @@ ch4_01_snow_in_glass:
               - "정지. …셀마 지부장 소개라고요. 그 사람 장부에는 빈 줄이 많다고 들었습니다."
               - "개인 의견은 삼가겠습니다. 소개장은 받겠습니다. 조각도요. 장갑 위로."
   rewards:
-    xp_share: 0.5
+    xp: 71100
     gold: 200
     gold_per_level: 8
     items:
@@ -125,7 +125,7 @@ ch4_02_supply_line:
           consume: true
           text: 설원 회복약 챙기기
   rewards:
-    xp_share: 0.75
+    xp: 75200
     gold: 210
     gold_per_level: 8
     reputation: {bellwardens: 20}
@@ -176,7 +176,7 @@ ch4_03_bell_post_workers:
           chance: 0.35
           text: 나르던 얼음 빼앗기
   rewards:
-    xp_share: 0.75
+    xp: 83800
     gold: 230
     gold_per_level: 9
     reputation: {bellwardens: 25}
@@ -234,7 +234,7 @@ ch4_03b_one_came_back:
           chance: 0.3
           text: 단의 수첩 찾기
   rewards:
-    xp_share: 0.8
+    xp: 88400
     gold: 235
     gold_per_level: 9
     reputation: {bellwardens: 15}
@@ -345,7 +345,7 @@ ch4_04_choir_roll:
               - "받아 적었습니다. 열한 이름, 전부 오라클 단원입니다. 그리고 맨 앞에 한 소절이 비어 있습니다. 단장 소절 자리입니다."
               - "개인 의견입니다. 빈 소절 앞에서 열한 명이 숨을 쉽니다. 그런데 박자가 이상합니다. 숨 쉬는 박자가 아니라 누구를 기다리는 박자입니다. 이상입니다."
   rewards:
-    xp_share: 0.75
+    xp: 98200
     gold: 240
     gold_per_level: 9
     items:
@@ -420,7 +420,7 @@ ch4_04b_pilgrim_marks:
               - "보고 사항. 오라클 둘레 깨진 자리마다 발자국이 모여 있었습니다. 얼음에 귀를 댄 자국도 있습니다. 새어 나온 소절을 들으려고."
               - "보고서에 '노래 일부 회수'라고 쓴 건 저입니다. 회수가 덜 됐던 것 같습니다."
   rewards:
-    xp_share: 1.4
+    xp: 103000
     gold: 245
     gold_per_level: 9
     reputation: {wildbloom: 20}
@@ -474,7 +474,7 @@ ch4_05_captains_order:
           level: 50
           text: 레벨 50 달성
   rewards:
-    xp_share: 0.75
+    xp: 114000
     gold: 260
     gold_per_level: 10
     reputation: {bellwardens: 30}
@@ -538,7 +538,7 @@ ch4_05b_bring_quietly:
               - "손에 그 얼음을 쥐고 있습니다. 펴 보려다 그만뒀습니다. 보급관님 판단에 맡기겠습니다."
               - "개인 의견입니다. 단이었으면 그림으로 보고했을 겁니다. 저는 그림을 못 그립니다. 그래서 업고 왔습니다. 이상입니다."
   rewards:
-    xp_share: 0.75
+    xp: 126000
     gold: 270
     gold_per_level: 10
     reputation: {bellwardens: 25}
@@ -582,7 +582,7 @@ ch4_06_orvin:
           text: 무음 기사왕 오르빈 처치
           marker: {location: [120, -2200]}
   rewards:
-    xp_share: 1
+    xp: 138000
     gold: 300
     gold_per_level: 10
     choice:
@@ -673,7 +673,7 @@ ch4_07_name_on_ice:
               - "잘했다는 말은 안 할게. 나도 모르겠으니까. 근데 명부 고칠 일이 없어서 좋다. 잉크가 얼었거든."
               - "영감은 오늘 밤 혼자 노래할 거야. 맨 앞 소절 비워 놓고. 들리면 모른 척해 줘."
   rewards:
-    xp_share: 0.85
+    xp: 145000
     gold: 320
     gold_per_level: 11
     flags: {quest.ch4.done: 1}
