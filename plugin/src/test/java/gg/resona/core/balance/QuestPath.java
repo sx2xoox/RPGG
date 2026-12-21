@@ -121,7 +121,9 @@ final class QuestPath {
                 kills.add(new Pacing.KillTarget(m.min(), m.max(), m.rank(), e.getValue()));
             }
         }
-        Pacing.QuestStep step = new Pacing.QuestStep(id, "main".equals(type), gate, level, s.getDouble("rewards.xp_share"),
+        // fixed rewards.xp counts as the share of the quest level's requirement it amounts to
+        double share = s.getDouble("rewards.xp_share") + s.getLong("rewards.xp") / (double) Balance.xpToNext(level);
+        Pacing.QuestStep step = new Pacing.QuestStep(id, "main".equals(type), gate, level, share,
                 s.getStringList("requires.quests"), List.copyOf(kills), levelUp);
         return new Loaded(step, chapter, s.getInt("order"), Pacing.questMinutes(talks, reaches, items, others, kills));
     }
