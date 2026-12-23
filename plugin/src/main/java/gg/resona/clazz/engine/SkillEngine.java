@@ -5,7 +5,10 @@ import gg.resona.clazz.SkillBarState;
 import gg.resona.clazz.StanceKeys;
 import gg.resona.clazz.data.ClassKeys;
 import gg.resona.clazz.data.SkillData;
+import gg.resona.clazz.model.BasicForm;
+import gg.resona.clazz.model.BasicGrowth;
 import gg.resona.clazz.model.ClassDef;
+import gg.resona.clazz.model.SpecDef;
 import gg.resona.clazz.model.WeaponFamily;
 import gg.resona.clazz.skill.Delivery;
 import gg.resona.clazz.skill.Fx;
@@ -79,9 +82,13 @@ public final class SkillEngine {
     private final Function<String, ClassDef> classes;
     private final List<CastRule> castRules = new CopyOnWriteArrayList<>();
     private final Set<UUID> busy = new HashSet<>();
-    private final Map<WeaponFamily, SkillDef> boltDefs = new HashMap<>();
+    /** Bolt per family, spec and growth step. */
+    private final Map<String, SkillDef> boltDefs = new HashMap<>();
     private final SwingAttack swingAttack;
     private Config config;
+    private Function<PlayerSession, SpecDef> specResolver = s -> null;
+    /** A finisher is dealing its damage (its own hits do not count towards the next one). */
+    private boolean finishing;
     private boolean hudShowsFeedback;
     private SkillModifiers modifiers = SkillModifiers.NONE;
     private SkillOverlay overlay = SkillOverlay.NONE;
@@ -829,7 +836,9 @@ public final class SkillEngine {
         if (me == null) return false;
         WeaponFamily.Bolt b = fam.bolt();
         st.boltReadyAt = now + Cooldowns.attackIntervalMillis(b.cooldown(), s.stat(Stat.ATTACK_SPEED_PERCENT), config.boltMinSeconds());
-        SkillDef def = boltDefs.computeIfAbsent(fam, f -> boltDef(cls, f));
+        BasicGrowth.Tier tier = basicTier(s);
+        SkillDef def = boltDefs.computeIfAbsent(fam.type().id() + "/" + cls.id() + "/" + tier.step(), k -> boltDef(cls, fam, tier));
+        st.basicSeq++;
         Delivery.Projectile pr = (Delivery.Projectile) def.delivery();
         SkillContext ctx = new SkillContext(p, me, def, 1, p.getEyeLocation(), p.getEyeLocation().getDirection(), null, 1.0);
         for (var snd : b.sounds()) exec.fx().sound(snd, p.getLocation());
@@ -844,11 +853,91 @@ public final class SkillEngine {
 
     /** Swing basic attack of {@code basic: swing} families. Returns false when not ready or unable to act. */
     public boolean swing(PlayerSession s, ClassDef cls, WeaponFamily fam) {
-        return swingAttack.swing(s, state(s), cls, fam, config.boltMinSeconds());
+        return swingAttack.swing(s, state(s), cls, fam, spec(s), config.boltMinSeconds());
     }
 
-    private static SkillDef boltDef(ClassDef cls, WeaponFamily f) {
-        WeaponFamily.Bolt b = f.bolt();
+    // ------------------------------------------------------------------ basic attack growth (BasicGrowth)
+
+    /** Installs the lookup of a character's specialization. */
+    public void specs(Function<PlayerSession, SpecDef> resolver) {
+        this.specResolver = resolver == null ? s -> null : resolver;
+    }
+
+    private SpecDef spec(PlayerSession s) {
+        return s.hasCharacter() ? specResolver.apply(s) : null;
+    }
+
+    /** Growth step of the character's basic attack. */
+    public BasicGrowth.Tier basicTier(PlayerSession s) {
+        return BasicGrowth.of(spec(s), s.level());
+    }
+
+    /** Colour of the character's basic attack, {@code fallback} before the specialization. */
+    public String basicColor(PlayerSession s, String fallback) {
+        return basicTier(s).step() == 0 ? fallback : spec(s).basic().color();
+    }
+
+    /** A fully drawn arrow left the bow: it counts as a basic attack. */
+    public void arrowShot(PlayerSession s) {
+        state(s).basicSeq++;
+    }
+
+    /**
+     * A basic hit landed. One attack counts once however many enemies it hits (or however often a thrown fan passes);
+     * every {@link BasicGrowth#FINISHER_EVERY}-th sets off the specialization's finisher on the enemy hit.
+     */
+    public void basicLanded(PlayerSession s, LivingEntity target) {
+        if (finishing || target == null) return;
+        BasicGrowth.Tier tier = basicTier(s);
+        if (tier.step() == 0) return;
+        CasterState st = state(s);
+        if (st.basicCounted == st.basicSeq) return;
+        st.basicCounted = st.basicSeq;
+        long now = System.currentTimeMillis();
+        st.basicLanded = now - st.lastBasicHitAt > FINISHER_WINDOW_MS ? 1 : st.basicLanded + 1;
+        st.lastBasicHitAt = now;
+        if (st.basicLanded < BasicGrowth.FINISHER_EVERY) return;
+        st.basicLanded = 0;
+        Player p = s.player();
+        SpecDef spec = spec(s);
+        // the enemy may fall to this very hit: the finisher still goes off where it stood
+        org.bukkit.Location at = target.getLocation();
+        exec.fx().later(3, () -> {
+            if (p.isOnline() && !p.isDead() && p.getWorld().equals(at.getWorld()) && sessions.active(p) == s) finish(p, spec, tier, target, at);
+        });
+    }
+
+    private void finish(Player p, SpecDef spec, BasicGrowth.Tier tier, LivingEntity target, org.bukkit.Location was) {
+        Combatant me = combat.player(p);
+        if (me == null) return;
+        BasicForm f = spec.basic();
+        boolean alive = target.isValid() && !target.isDead();
+        org.bukkit.Location at = alive ? target.getLocation() : was;
+        org.bukkit.util.Vector dir = Geometry.flatten(at.toVector().subtract(p.getLocation().toVector()));
+        if (dir.lengthSquared() < 1e-6) dir = Geometry.horizontal(p.getLocation().getYaw());
+        SkillDef def = new SkillDef("basic_" + spec.id(), "", null, null, List.of(), "", "stick", 1, 0, Scaled.ZERO, Scaled.ZERO,
+                Scaled.ZERO, 0, SkillDef.Aim.DIRECTION, 3, new Delivery.Instant(), List.of(), List.of(), Set.of("basic"));
+        SkillContext ctx = new SkillContext(p, me, def, 1, at, dir, alive ? target : null, 1.0);
+        Selector sel = f.radius() <= 0 ? Selector.primary(Selector.Who.ENEMIES)
+                : new Selector(Selector.Target.AREA, Selector.Who.ENEMIES, Selector.Shape.CIRCLE, f.radius(), 0, 0, 0,
+                Selector.Anchor.ORIGIN, Selector.DEFAULT_MAX, false, true);
+        finishing = true;
+        try {
+            exec.run(f.actions(), ctx);
+            if (alive || f.radius() > 0) {
+                exec.run(List.of(new SkillAction.Damage(sel, Scaled.constant(f.coefficient() * tier.finisherPower()), f.element(),
+                        false, true, false, true, f.hit())), ctx);
+            }
+        } finally {
+            finishing = false;
+        }
+    }
+
+    /** A pause this long between hits starts the count to the finisher over. */
+    private static final long FINISHER_WINDOW_MS = 6000;
+
+    private static SkillDef boltDef(ClassDef cls, WeaponFamily f, BasicGrowth.Tier tier) {
+        WeaponFamily.Bolt b = BasicGrowth.grow(f.bolt(), tier);
         Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, b.pierce(), b.hitRadius(), b.range(), 1, 0, 1, 1, false,
                 b.trail(), b.display(), b.returns(), List.of());
         SkillAction dmg = new SkillAction.Damage(Selector.primary(Selector.Who.ENEMIES), Scaled.constant(b.coefficient()), b.element(),

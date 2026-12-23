@@ -1,5 +1,7 @@
 package gg.resona.clazz.menu;
 
+import gg.resona.clazz.model.BasicGrowth;
+import gg.resona.clazz.model.SpecDef;
 import gg.resona.clazz.engine.PackModels;
 import gg.resona.clazz.ClassService;
 import gg.resona.clazz.SkillService;
@@ -21,6 +23,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -201,6 +204,8 @@ public final class SkillMenu extends Menu {
                 .lore(Messages.item("clazz.menu.summary.spent", Text.ph("spent", skills.spentPoints(session)),
                         Text.ph("earned", skills.earnedPoints(session))))
                 .blankLine()
+                .lore(basicLines())
+                .blankLine()
                 .lore(gg.resona.client.ClientLinks.linked(viewer.getUniqueId())
                         ? Messages.item("clazz.menu.summary.controls_mod", Text.ph("keys", keyList()))
                         : Messages.item("clazz.menu.summary.controls"))
@@ -208,6 +213,30 @@ public final class SkillMenu extends Menu {
                 .lore(Messages.item(cost <= 0 ? "clazz.menu.summary.reset_free" : "clazz.menu.summary.reset_cost",
                         Text.ph("cost", Formats.integer(cost))));
         return b.glint(avail > 0).hideVanillaTooltip().menuItem().build();
+    }
+
+    /** What the specialization makes of the basic attack, and when it grows next. */
+    private List<Component> basicLines() {
+        List<Component> out = new ArrayList<>();
+        String spec = classes.specialization(session);
+        SpecDef sp = spec == null ? null : classes.classOf(session).map(c -> c.specs().get(spec)).orElse(null);
+        BasicGrowth.Tier t = BasicGrowth.of(sp, session.level());
+        if (t.step() > 0) {
+            out.add(Messages.item("clazz.menu.summary.basic", Text.ph("step", t.step()), Text.ph("damage", percent(t.damage()))));
+            out.add(Messages.item("clazz.menu.summary.basic_size", Text.ph("size", percent(t.size() - 1))));
+            out.add(Messages.item("clazz.menu.summary.basic_finisher", Text.ph("name", sp.basic().name())));
+            out.addAll(gg.resona.core.text.LoreWrap.wrap(Messages.item("clazz.menu.summary.basic_text",
+                    Text.ph("text", sp.basic().description())), gg.resona.core.text.LoreWrap.WIDTH, false));
+            BasicGrowth.Tier next = BasicGrowth.next(session.level());
+            if (next != null) out.add(Messages.item("clazz.menu.summary.basic_next", Text.ph("level", next.level()), Text.ph("step", next.step())));
+        } else {
+            out.add(Messages.item("clazz.menu.summary.basic_locked", Text.ph("level", BasicGrowth.TIERS.getFirst().level())));
+        }
+        return out;
+    }
+
+    private static String percent(double v) {
+        return Math.round(v * 100) + "%";
     }
 
     private ItemStack settingsIcon() {

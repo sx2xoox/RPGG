@@ -139,7 +139,7 @@ public final class ClassParser implements ContentParser<ClassDef> {
                 }
                 specs.put(key, new SpecDef(key, ctx.requireString(c, "name"), ctx.requireString(c, "role"), sd,
                         c.getString("icon", "gui/spec/" + key), archetype, ids(ctx, c, "skills"), passiveName, passiveText,
-                        passive));
+                        passive, basicForm(ctx, ctx.section(c, "basic"))));
             }
         }
         String ultimate = s.contains("ultimate") ? SkillParser.lower(s.getString("ultimate")) : null;
@@ -192,6 +192,23 @@ public final class ClassParser implements ContentParser<ClassDef> {
             }
         }
         return new WeaponFamily(type, kitItem, basic, bolt, quickCast, ctx.requireString(w, "summary"), swing, swingAttack);
+    }
+
+    /** {@code basic:} section of a specialization: colour and finisher of its basic attack. */
+    private gg.resona.clazz.model.BasicForm basicForm(ContentContext ctx, ConfigurationSection b) {
+        if (b == null) return null;
+        String color = SkillParser.lower(b.getString("color", "physical"));
+        if (!gg.resona.clazz.engine.Tone.known(color)) {
+            ctx.error(b, "color", "unknown colour '" + color + "'");
+            color = "physical";
+        }
+        List<gg.resona.clazz.skill.SkillAction> actions = new SkillParser(fx).actions(ctx, b, "actions", 1, 0);
+        if (actions.stream().anyMatch(a -> a instanceof gg.resona.clazz.skill.SkillAction.Damage)) {
+            ctx.error(b, "actions", "finisher damage goes into coefficient, element and radius");
+        }
+        return new gg.resona.clazz.model.BasicForm(ctx.requireString(b, "name"), ctx.requireString(b, "description"), color,
+                FxParser.nonNegative(ctx, b, "coefficient", 0, 5), ctx.enumValue(b, "element", Element.class, Element.PHYSICAL),
+                FxParser.nonNegative(ctx, b, "radius", 0, 8), fx.hit(ctx, ctx.section(b, "hit")), actions);
     }
 
     private WeaponFamily.Bolt bolt(ContentContext ctx, ConfigurationSection b) {

@@ -15,7 +15,9 @@ import gg.resona.clazz.engine.SkillEngine;
 import gg.resona.clazz.engine.SkillProgression;
 import gg.resona.clazz.engine.SkillRuntime;
 import gg.resona.clazz.engine.TargetFinder;
+import gg.resona.clazz.model.BasicGrowth;
 import gg.resona.clazz.model.ClassDef;
+import gg.resona.clazz.model.SpecDef;
 import gg.resona.clazz.model.WeaponFamily;
 import gg.resona.clazz.select.SelectController;
 import gg.resona.clazz.spec.SpecFlow;
@@ -159,6 +161,10 @@ public final class ClassModule implements RpgModule, Listener {
         builds.wire(engine);
         builds.configure(buildConfig(cfg));
         engine.overlay(builds);
+        engine.specs(s -> {
+            String spec = classes.specialization(s);
+            return spec == null ? null : classes.classOf(s).map(c -> c.specs().get(spec)).orElse(null);
+        });
         skills.builds(builds);
         mastery = new gg.resona.clazz.build.MasteryTracker(builds, plugin.sessions());
         SpecFlow specFlow = new SpecFlow(plugin, classes, skills);
@@ -497,6 +503,13 @@ public final class ClassModule implements RpgModule, Listener {
             Messages.send(s.player(), "clazz.spec.unlocked");
         }
         ClassDef c = classes.classOf(s).orElse(null);
+        String specId = classes.specialization(s);
+        SpecDef spec = c == null || specId == null ? null : c.specs().get(specId);
+        BasicGrowth.Tier grown = BasicGrowth.of(spec, e.newLevel());
+        if (grown.step() > BasicGrowth.of(spec, e.oldLevel()).step()) {
+            Messages.send(s.player(), "clazz.spec.basic_grown", Text.ph("step", grown.step()),
+                    Text.ph("damage", Math.round(grown.damage() * 100) + "%"), Text.ph("name", spec.basic().name()));
+        }
         if (c != null && c.ultimate() != null && e.oldLevel() < ClassDef.ULTIMATE_LEVEL && e.newLevel() >= ClassDef.ULTIMATE_LEVEL) {
             skillReg.find(c.ultimate()).ifPresent(u -> Messages.send(s.player(), "clazz.skills.ultimate_unlocked",
                     Text.ph("skill", Text.mm(u.name()))));

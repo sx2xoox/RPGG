@@ -49,4 +49,32 @@ class GiantsTest {
         build(b, "deep_rift_scar", "hollow_deep", null);
         assertEquals(a.cells(), b.cells());
     }
+
+    /** The landmarks named after great shapes (landmarks.yml, below the "큰 지형물" line) stand where the plans put them. */
+    @Test
+    void namedGiantsStandWhereTheMapSays() throws Exception {
+        String yml;
+        try (var in = getClass().getResourceAsStream("/content/points_of_interest/landmarks.yml")) {
+            yml = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        yml = yml.substring(yml.indexOf("큰 지형물"));
+        Set<String> at = new HashSet<>();
+        Object[][] sites = {{"fields_pilgrim_arch", Waysides.FIELDS, 0}, {"rustfall", Waysides.RUST, 0}, {"consortium_well", Waysides.DUNES, 0},
+                {"frozen_bell_post", Waysides.TUNDRA, 0xBE11}, {"ashgorge_bridge", Waysides.MIRE, 0xB41D}, {"deep_rift_scar", null, 0xD1F7}};
+        for (Object[] r : sites) {
+            SiteContext ctx = new SiteContext(MODEL.layout.site((String) r[0]), MODEL, -64, 320);
+            Waysides.Style st = (Waysides.Style) r[1];
+            long salt = (ctx.seed ^ (int) r[2]) + 7000 + (st == null ? 0 : 900_000);
+            for (int[] d : Giants.build(new BlockPlan(), ctx, st == null ? "hollow_deep" : st.region(), st, salt)) {
+                if (d[2] < 200) at.add(d[0] + ", " + d[1]);
+            }
+        }
+        var m = java.util.regex.Pattern.compile("location: \\[([^]]+)]").matcher(yml);
+        int n = 0;
+        while (m.find()) {
+            assertTrue(at.contains(m.group(1)), "no great shape at " + m.group(1));
+            n++;
+        }
+        assertEquals(22, n);
+    }
 }

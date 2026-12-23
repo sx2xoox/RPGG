@@ -44,7 +44,8 @@ class CrossingBalanceTest {
      * by weakening crossing for everyone.
      */
     static final Map<String, String> KNOWN = Map.of(
-            "lasher/thunderlash/100/arrow_rain", "lash_flurry falls behind at level 100 (content/skills/lasher*.yml)");
+            "lasher/thunderlash/100/arrow_rain", "lash_flurry falls behind at level 100 (content/skills/lasher*.yml)",
+            "cantor/judicator/100/venom_arrow", "echo_wave falls behind at level 100, whatever the finisher deals (content/skills/cantor.yml)");
     /** ... and the best borrowed skill never leaves the build crippled. */
     static final double FLOOR = 0.80;
 

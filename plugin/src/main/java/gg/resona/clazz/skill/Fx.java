@@ -90,6 +90,10 @@ public final class Fx {
             return new Book(name, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, l);
         }
 
+        public Book sized(double k) {
+            return new Book(name, frames, hold, (float) (scale * k), y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, look);
+        }
+
         public Book place(double y, double forward, double roll) {
             return new Book(name, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, look);
         }

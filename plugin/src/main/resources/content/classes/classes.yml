@@ -126,6 +126,20 @@ vanguard:
         - 땅을 내리찍어 몰려든 적을 한 번에 쓸어 낸다.
         - 기절과 넉백으로 적이 달려들 틈을 주지 않는다.
       skills: [shatter_strike, quake, cataclysm]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 여진
+        description: 때린 자리의 땅이 한 번 더 솟아 둘레 3칸을 함께 친다
+        color: fire
+        coefficient: 0.6
+        element: physical
+        radius: 3
+        hit: {particle: crit, count: 0, flash: {book: impact, color: fire, scale: 1.2, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: wave, color: fire, scale: 3, hold: 2, y: 0.1, at: origin}
+          - {type: rubble, radius: 3, angle: 360, count: 8, lanes: 8, size: 0.7, at: origin}
+          - {type: knockback, area: {radius: 3, include_self: false}, strength: 0.25, vertical: 0.2}
+          - {type: sound, sound: item.mace.smash_ground, volume: 0.7, pitch: 0.9}
       passive:
         name: 부서지는 대지
         description:
@@ -155,6 +169,19 @@ vanguard:
         - 울림 방패로 아군 전체를 감싸고 적의 시선을 끈다.
         - 파티 맨 앞에서 매를 대신 맞는 자리.
       skills: [bulwark_bash, aegis_wall, retribution]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 방패 반향
+        description: 부딪힌 울림이 되돌아와 최대 생명력 2%의 보호막이 된다
+        color: rare
+        coefficient: 0.35
+        element: physical
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: rare, scale: 1.5, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: shield, target: self, percent: 0.02, duration: 4}
+          - {type: drawn, book: bubble, color: rare, scale: 1.15, y: 1.0, hold: 2, stay: 3, follow: true}
+          - {type: sound, sound: item.shield.block, volume: 0.7, pitch: 1.4}
       passive:
         name: 흔들리지 않는 방벽
         description:
@@ -259,6 +286,19 @@ seeker:
         - 멀찍이 떨어져 한 발씩 공들여 쏜다.
         - 거리가 멀수록 더 아프게 박힌다.
       skills: [deadeye_shot, crippling_shot, killshot]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 급소 뚫기
+        description: 같은 자리를 다시 꿰뚫는다. 한 대상에게 가장 아프다
+        color: legendary
+        coefficient: 0.7
+        element: physical
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: legendary, scale: 1.7, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: impact, color: legendary, scale: 1.6, y: 1.1, billboard: true, at: origin}
+          - {type: drawn, book: pillar, color: legendary, scale: 0.7, tall: 2.2, y: 0, hold: 2, at: origin}
+          - {type: sound, sound: entity.player.attack.crit, volume: 0.9, pitch: 1.6}
       passive:
         name: 매의 눈
         description:
@@ -285,6 +325,20 @@ seeker:
         - 덫과 독안개를 미리 깔아 두고 적이 걸어 들어오길 기다린다.
         - 한 번에 잡기보다 오래 괴롭혀서 잡는 쪽이다.
       skills: [caltrops, poison_cloud, blast_trap]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 독침 파편
+        description: 독침이 터져 둘레 3칸에 튀고 발을 늦춘다
+        color: venom
+        coefficient: 0.5
+        element: physical
+        radius: 3
+        hit: {particle: crit, count: 0, flash: {book: puff, color: venom, scale: 1.0, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: wave, color: venom, scale: 3, hold: 2, y: 0.1, at: origin}
+          - {type: drawn, book: puff, color: venom, scale: 1.6, y: 0.8, hold: 2, at: origin}
+          - {type: status, area: {radius: 3, include_self: false}, who: enemies, effect: chill, duration: 1.5}
+          - {type: sound, sound: entity.puffer_fish.blow_out, volume: 0.8, pitch: 1.3}
       passive:
         name: 사냥터의 주인
         description:
@@ -391,6 +445,20 @@ arcanist:
         - 세 원소를 엮어 연쇄 반응을 일으킨다.
         - 화상과 빙결, 감전을 겹쳐 쌓아 피해를 키운다.
       skills: [flame_wave, glacial_spike, storm_call]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 원소 폭발
+        description: 맺힌 원소가 터져 둘레 3칸을 태운다
+        color: fire
+        coefficient: 0.45
+        element: fire
+        radius: 3
+        hit: {particle: crit, count: 0, flash: {book: burst, color: fire, scale: 1.1, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: boom, color: fire, scale: 3, y: 0.9, hold: 2, at: origin}
+          - {type: drawn, book: zap, color: lightning, scale: 1.2, y: 0, hold: 2, at: origin}
+          - {type: drawn, book: wave, color: frost, scale: 3, y: 0.1, hold: 2, delay: 2, at: origin}
+          - {type: sound, sound: entity.generic.explode, volume: 0.4, pitch: 1.7}
       passive:
         name: 원소 공명
         description:
@@ -416,6 +484,19 @@ arcanist:
         - 공명의 흐름을 비틀어 적을 늦추고 아군을 앞당긴다.
         - 한 방보다는 오래 쌓이는 지속 피해로 잡는다.
       skills: [temporal_lance, accelerate, time_collapse]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 늦은 메아리
+        description: 방금 친 한 대가 뒤늦게 다시 닿고 적을 늦춘다
+        color: void
+        coefficient: 0.7
+        element: void
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: void, scale: 1.4, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: sigil_clock, color: void, scale: 1.5, hold: 2, stay: 6, spin: 160, at: origin}
+          - {type: status, target: primary, effect: chill, duration: 2}
+          - {type: sound, sound: block.amethyst_block.resonate, volume: 0.8, pitch: 0.8}
       passive:
         name: 늘어나는 순간
         description:
@@ -536,6 +617,19 @@ cantor:
         - 찬가를 쉬지 않고 불러 아군을 치유하고 북돋운다.
         - 이 사람이 쓰러지면 파티도 오래 못 버틴다.
       skills: [hymn_of_valor, sanctuary, choir_of_light]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 화답
+        description: 종소리가 화답해 나와 둘레 8칸 아군에게 최대 생명력 1.5%의 보호막을 준다
+        color: holy
+        coefficient: 0.4
+        element: holy
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: holy, scale: 1.4, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: sigil_bell, color: holy, scale: 1.4, hold: 2, stay: 5, spin: 50, at: origin}
+          - {type: shield, area: {radius: 8, at: caster}, percent: 0.015, duration: 5}
+          - {type: sound, sound: block.bell.use, volume: 0.6, pitch: 1.6}
       passive:
         name: 끊이지 않는 찬가
         description:
@@ -557,6 +651,19 @@ cantor:
         - 종망치를 들고 직접 적을 때려눕힌다.
         - 치유는 동료에게 맡기고 맨 앞에 선다.
       skills: [verdict, chains_of_judgment, final_sentence]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 판결의 울림
+        description: 머리 위에서 빛기둥이 떨어진다
+        color: holy
+        coefficient: 0.55
+        element: holy
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: holy, scale: 1.6, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: pillar, color: holy, scale: 1.3, tall: 1.8, y: 0, hold: 2, at: origin}
+          - {type: drawn, book: wave, color: holy, scale: 1.8, y: 0.1, hold: 2, at: origin}
+          - {type: sound, sound: block.bell.resonate, volume: 0.7, pitch: 1.3}
       passive:
         name: 심판의 무게
         description:
@@ -679,6 +786,19 @@ lasher:
         - 적을 직접 걸어서 끌어오고 한데 모은다.
         - 여럿을 한꺼번에 묶고, 묶인 무리를 한 번에 조인다.
       skills: [lashing_snare, tether, cinch]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 사슬 조임
+        description: 사슬이 둘레 4칸의 적을 맞은 적 쪽으로 당겨 조인다
+        color: void
+        coefficient: 0.6
+        element: physical
+        radius: 4
+        hit: {particle: crit, count: 0, flash: {book: impact, color: void, scale: 1.1, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: sigil_snare, color: void, scale: 4, hold: 2, stay: 3, spin: -60, at: origin}
+          - {type: pull, area: {radius: 4, include_self: false}, strength: 0.4, vertical: 0.05, players: false}
+          - {type: sound, sound: block.chain.place, volume: 0.9, pitch: 0.7}
       passive:
         name: 사슬 매듭
         description:
@@ -722,6 +842,19 @@ lasher:
         - 채찍 끝에 벼락을 실어 한 대상을 쪼갠다.
         - 감전을 쌓았다가 터뜨리고, 감전된 적을 채찍 끝으로 끝낸다.
       skills: [lightning_lash, shock_burst, finisher]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 낙뢰
+        description: 맞은 자리로 벼락이 떨어진다
+        color: lightning
+        coefficient: 0.3
+        element: lightning
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: lightning, scale: 1.6, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: zap, color: lightning, scale: 1.6, y: 0, hold: 2, at: origin}
+          - {type: drawn, book: wave, color: lightning, scale: 1.6, y: 0.1, at: origin}
+          - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.5, pitch: 1.6}
       passive:
         name: 벼락 끝
         description:
@@ -842,6 +975,19 @@ dancer:
         - 막아 낸 공격을 그대로 되돌려 벤다.
         - 쌓인 박자를 한꺼번에 피해로 바꾼다.
       skills: [gust_cut, counter_dance, gale_flurry]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 맞바람
+        description: 엇갈린 바람날이 같은 자리를 십자로 벤다
+        color: rare
+        coefficient: 0.75
+        element: physical
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: rare, scale: 1.4, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: gust_a, color: rare, scale: 2.2, y: 1.0, roll: 45, hold: 1, at: origin}
+          - {type: drawn, book: gust_b, color: rare, scale: 2.2, y: 1.0, roll: -45, hold: 1, delay: 2, at: origin}
+          - {type: sound, sound: entity.breeze.shoot, volume: 0.7, pitch: 1.4}
       passive:
         name: 되받는 칼날
         description:
@@ -874,6 +1020,19 @@ dancer:
         - 자신의 박자를 파티 전체에 나눠 준다.
         - 치유 대신 발걸음과 공명력, 보호막으로 파티를 받쳐 싸움을 빨리 끝낸다.
       skills: [keep_time, rhythm_cheer, onrush]
+      # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
+      basic:
+        name: 추임새
+        description: 장단이 퍼져 나와 둘레 8칸 아군이 공명력 4를 되찾는다
+        color: mythic
+        coefficient: 0.45
+        element: physical
+        radius: 0
+        hit: {particle: crit, count: 0, flash: {book: burst, color: mythic, scale: 1.4, y: 0.2, forward: 0.8}}
+        actions:
+          - {type: drawn, book: sigil_petal, color: mythic, scale: 1.5, hold: 2, stay: 5, spin: 90, at: origin}
+          - {type: mana, area: {radius: 8, at: caster}, flat: 4}
+          - {type: sound, sound: block.note_block.pling, volume: 0.8, pitch: 1.5}
       passive:
         name: 이어지는 장단
         description:

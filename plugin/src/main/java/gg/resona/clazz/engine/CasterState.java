@@ -81,6 +81,11 @@ public final class CasterState {
     boolean strikeQueued;
     int strikeSlot;
     long lastSwingAt;
+    /** Basic attacks made, the last one that counted towards the finisher, and how many have landed since the last finisher. */
+    long basicSeq;
+    long basicCounted;
+    int basicLanded;
+    long lastBasicHitAt;
     /** Active guard stance, or null. */
     GuardState guard;
 

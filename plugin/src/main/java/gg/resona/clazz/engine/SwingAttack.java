@@ -1,6 +1,8 @@
 package gg.resona.clazz.engine;
 
+import gg.resona.clazz.model.BasicGrowth;
 import gg.resona.clazz.model.ClassDef;
+import gg.resona.clazz.model.SpecDef;
 import gg.resona.clazz.model.WeaponFamily;
 import gg.resona.clazz.skill.Delivery;
 import gg.resona.clazz.skill.Fx;
@@ -47,6 +49,8 @@ final class SwingAttack {
     private final ActionExecutor exec;
     private final SkillRuntime runtime;
     private final Map<WeaponFamily, SkillDef> defs = new HashMap<>();
+    /** Swing per family, spec and growth step ({@link BasicGrowth}). */
+    private final Map<String, WeaponFamily.Swing> grown = new HashMap<>();
 
     SwingAttack(CombatService combat, ActionExecutor exec, SkillRuntime runtime) {
         this.combat = combat;
@@ -56,12 +60,16 @@ final class SwingAttack {
 
     void contentReloaded() {
         defs.clear();
+        grown.clear();
     }
 
     /** Swings once. Returns false when the basic attack is not ready or the caster cannot act. */
-    boolean swing(PlayerSession s, CasterState st, ClassDef cls, WeaponFamily fam, double minSeconds) {
-        WeaponFamily.Swing sw = fam.swingAttack();
-        if (sw == null) return false;
+    boolean swing(PlayerSession s, CasterState st, ClassDef cls, WeaponFamily fam, SpecDef spec, double minSeconds) {
+        if (fam.swingAttack() == null) return false;
+        BasicGrowth.Tier tier = BasicGrowth.of(spec, s.level());
+        WeaponFamily.Swing sw = tier.step() == 0 ? fam.swingAttack() : grown.computeIfAbsent(
+                cls.id() + "/" + fam.type().id() + "/" + spec.id() + "/" + tier.step(),
+                k -> BasicGrowth.grow(fam.swingAttack(), tier, spec.basic().color()));
         Player p = s.player();
         long now = System.currentTimeMillis();
         if (now < st.boltReadyAt) {
@@ -72,7 +80,7 @@ final class SwingAttack {
                 exec.fx().later((int) Math.ceil(wait / 50.0), () -> {
                     st.strikeQueued = false;
                     if (p.isOnline() && s.player() == p && p.getInventory().getHeldItemSlot() == st.strikeSlot) {
-                        swing(s, st, cls, fam, minSeconds);
+                        swing(s, st, cls, fam, spec, minSeconds);
                     }
                 });
                 st.strikeSlot = p.getInventory().getHeldItemSlot();
@@ -84,6 +92,8 @@ final class SwingAttack {
         Combatant me = combat.player(p);
         if (me == null) return false;
         st.boltReadyAt = now + Cooldowns.attackIntervalMillis(sw.cooldown(), s.stat(Stat.ATTACK_SPEED_PERCENT), minSeconds);
+
+        st.basicSeq++;
 
         Location eye = p.getEyeLocation();
         Vector look = eye.getDirection();

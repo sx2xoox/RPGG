@@ -1,5 +1,6 @@
 package gg.resona.clazz.balance;
 
+import gg.resona.clazz.model.BasicGrowth;
 import gg.resona.clazz.model.ClassDef;
 import gg.resona.clazz.model.SpecDef;
 import gg.resona.clazz.model.WeaponFamily;
@@ -330,6 +331,7 @@ public final class DpsSimulator {
         double busyUntil;
         double gcdUntil;
         double basicReady;
+        int basics;
         double total;
         final Map<String, Double> ready = new HashMap<>();
         final Map<String, Double> bySource = new LinkedHashMap<>();
@@ -547,21 +549,24 @@ public final class DpsSimulator {
         void basic() {
             WeaponFamily w = b.weapon();
             double as = Math.clamp(sheet.get(Stat.ATTACK_SPEED_PERCENT), -0.5, 1.0);
+            gg.resona.clazz.model.SpecDef spec = b.spec() == null ? null : b.cls().specs().get(b.spec());
+            BasicGrowth.Tier tier = BasicGrowth.of(spec, b.level());
+            double grown = 1 + tier.damage();
             switch (w.basic()) {
                 case MELEE -> {
                     double haste = selfStacks("haste") > 0 ? statusMagnitude("haste") : 0;
                     double swing = w.swing() > 0 ? w.swing() : 0.25;
                     basicReady = t + swing / (1 + Math.min(1.0, as + haste));
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, 1.0, true, false, 1, false);
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, grown, true, false, 1, false);
                 }
                 case BOW -> {
                     basicReady = t + BOW_DRAW;
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, 1.0, true, false, 1, false);
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, grown, true, false, 1, false);
                 }
                 case BOLT -> {
                     WeaponFamily.Bolt bolt = w.bolt();
                     basicReady = t + Math.max(BOLT_MIN, bolt.cooldown() / (1 + as));
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, bolt.element(), bolt.coefficient() * (bolt.returns() ? 2 : 1),
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, bolt.element(), grown * bolt.coefficient() * (bolt.returns() ? 2 : 1),
                             true, false, 1, false);
                 }
                 case SWING -> {
@@ -575,8 +580,14 @@ public final class DpsSimulator {
                         double bolt = sw.combo().bolt() == null ? 0 : sw.combo().bolt().coefficient();
                         coef = (coef * (sw.combo().every() - 1) + comboCoef + bolt) / sw.combo().every();
                     }
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, coef, true, false, 1, false);
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, grown * coef, true, false, 1, false);
                 }
+            }
+            if (tier.step() > 0 && ++basics % BasicGrowth.FINISHER_EVERY == 0) {
+                var f = spec.basic();
+                boolean area = f.radius() > 0;
+                damage(null, Set.of(), HitFilter.Kind.BASIC, f.element(), grown * f.coefficient() * tier.finisherPower(), true, area,
+                        area ? sc.targets() : 1, false);
             }
         }
 

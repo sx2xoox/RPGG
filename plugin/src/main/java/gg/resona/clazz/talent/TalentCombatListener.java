@@ -64,6 +64,7 @@ public final class TalentCombatListener implements Listener {
         double amount = e.amount();
         PlayerSession atk = kind == null ? null : session(req.attacker());
         if (atk != null) {
+            if (kind == HitFilter.Kind.BASIC) amount *= 1 + engine.basicTier(atk).damage();
             TalentModifiers mods = talents.modifiers(atk);
             if (mods.hasDamageHooks()) {
                 View view = new View(atk, req.target());
@@ -97,6 +98,7 @@ public final class TalentCombatListener implements Listener {
         if (kind == null) return;
         PlayerSession s = session(req.attacker());
         if (s == null) return;
+        if (kind == HitFilter.Kind.BASIC) engine.basicLanded(s, req.target().entity());
         TalentModifiers mods = talents.modifiers(s);
         if (mods.triggers().isEmpty()) return;
         LivingEntity target = req.target().entity();

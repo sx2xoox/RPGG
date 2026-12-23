@@ -162,6 +162,11 @@ final class SpecSelectScreen extends Screen {
                 for (String line : sp.passiveDescription()) tip.addAll(gg.resona.core.text.LoreWrap.wrap(
                         Messages.get("clazz.spec.screen.passive_text", Text.ph("text", Text.mm(line))), gg.resona.core.text.LoreWrap.WIDTH));
             }
+            if (sp.basic() != null) {
+                tip.add(Messages.get("clazz.spec.screen.basic", Text.ph("name", sp.basic().name())));
+                tip.addAll(gg.resona.core.text.LoreWrap.wrap(Messages.get("clazz.spec.screen.passive_text",
+                        Text.ph("text", sp.basic().description())), gg.resona.core.text.LoreWrap.WIDTH));
+            }
             if (disabled) {
                 tip.add(Messages.get("clazz.spec.screen.current_tip"));
                 spanRow(disabled(Art.blank(Messages.get("clazz.spec.screen.current"), tip)),
@@ -191,6 +196,7 @@ final class SpecSelectScreen extends Screen {
         }
         info.add(Messages.get("clazz.spec.screen.info_talents"));
         info.add(Messages.get("clazz.spec.screen.info_passive"));
+        info.add(Messages.get("clazz.spec.screen.info_basic", Text.ph("levels", levelsText(SpecDef.SKILL_LEVELS))));
         info.add(Component.empty());
         info.add(cost > 0 ? Messages.get("clazz.spec.screen.info_cost", Text.ph("cost", Formats.integer(cost)))
                 : Messages.get("clazz.spec.screen.info_free"));

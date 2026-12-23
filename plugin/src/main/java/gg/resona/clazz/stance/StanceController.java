@@ -386,10 +386,12 @@ public final class StanceController implements Listener {
         WeaponFamily f = classes.heldFamily(s);
         if (f == null || f.basic() != WeaponFamily.BasicAttack.BOW) return;
         ClassDef c = classes.classOf(s).orElse(null);
-        String color = c == null ? "uncommon" : c.color();
+        String color = engine.basicColor(s, c == null ? "uncommon" : c.color());
+        double size = engine.basicTier(s).size();
+        if (e.getForce() >= 0.9f) engine.arrowShot(s);
         org.bukkit.entity.Entity arrow = e.getProjectile();
-        engine.fx().impact(p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(0.8)), color, 0.55);
-        engine.fx().escort(arrow, color);
+        engine.fx().impact(p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(0.8)), color, 0.55 * size);
+        engine.fx().escort(arrow, color, size);
     }
 
     /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */

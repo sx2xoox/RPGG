@@ -13,10 +13,16 @@ import java.util.List;
  * @param passiveName        name of the identity passive
  * @param passiveDescription hand-written passive text (numbers are generated from {@code passive})
  * @param passive            identity passive effects (rank 1)
+ * @param basic              what the basic attack becomes, or null
  */
 public record SpecDef(String id, String name, String role, List<String> description, String icon, Archetype archetype,
                       List<String> skills, String passiveName, List<String> passiveDescription,
-                      List<TalentEffect> passive) {
+                      List<TalentEffect> passive, BasicForm basic) {
+
+    public SpecDef(String id, String name, String role, List<String> description, String icon, Archetype archetype,
+                   List<String> skills, String passiveName, List<String> passiveDescription, List<TalentEffect> passive) {
+        this(id, name, role, description, icon, archetype, skills, passiveName, passiveDescription, passive, null);
+    }
 
     /** Levels at which the three spec skills unlock. */
     public static final List<Integer> SKILL_LEVELS = List.of(30, 45, 60);

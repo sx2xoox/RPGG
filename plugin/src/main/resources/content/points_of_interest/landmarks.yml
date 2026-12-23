@@ -393,3 +393,202 @@ velkar_spire:
   discovery_xp: 30000
   description:
     - 종틀은 비어 있고 쇠고리만 흔들린다. 꼭대기 바닥의 금에서 보랏빛 빛이 새어 나온다.
+
+# --- 큰 지형물(build/kit/Giants.java). 씨앗으로 정해지는 자리라 좌표가 어긋나면 GiantsTest 가 잡는다.
+grandmother_tree:
+  name: 할미나무
+  zone: whispering_fields
+  location: [-149, -83]
+  radius: 24
+  discovery_xp: 25
+  description:
+    - 밑동을 한 바퀴 도는 데 스무 걸음이 넘는다. 갈대피리 아이들은 심부름 가기 싫으면 여기 숨는다.
+
+broken_aqueduct:
+  name: 끊어진 물다리
+  zone: whispering_fields
+  location: [-194, -367]
+  radius: 24
+  discovery_xp: 25
+  description:
+    - 항구까지 물을 나르던 다리. 가운데가 내려앉은 뒤로는 제비만 드나든다.
+
+wind_gate:
+  name: 바람문
+  zone: whispering_fields
+  location: [305, -7]
+  radius: 24
+  discovery_xp: 25
+  description:
+    - 바위 한가운데가 뚫려 문이 됐다. 바닷바람이 지날 때마다 낮은 휘파람 소리가 난다.
+
+leaning_bellshard:
+  name: 비스듬한 종 조각
+  zone: whispering_fields
+  location: [-518, -450]
+  radius: 24
+  discovery_xp: 25
+  description:
+    - 첫 종이 깨질 때 여기까지 날아온 조각. 양들이 비를 피하느라 아래쪽 풀이 다 닳았다.
+
+iron_giant_oak:
+  name: 쇠껍질 거목
+  zone: rustwood
+  location: [-491, -976]
+  radius: 24
+  discovery_xp: 900
+  description:
+    - 껍질이 쇠판처럼 벗겨진다. 톱을 댔다가 톱만 버린 나무꾼이 셋이나 된다.
+
+sunken_cogwheel:
+  name: 묻힌 큰 톱니
+  zone: rustwood
+  location: [-871, -1319]
+  radius: 24
+  discovery_xp: 900
+  description:
+    - 집채만 한 톱니가 반쯤 땅에 묻혔다. 비 오는 날이면 한 칸 돌아가 있다고 한다.
+
+coal_viaduct:
+  name: 석탄 다리
+  zone: rustwood
+  location: [-437, -1530]
+  radius: 24
+  discovery_xp: 900
+  description:
+    - 석탄 수레가 다니던 다리. 양 끝이 다 끊겨서 이제 어디로도 가지 않는다.
+
+rustbound_shard:
+  name: 녹 먹은 종 조각
+  zone: rustwood
+  location: [-1179, -395]
+  radius: 24
+  discovery_xp: 900
+  description:
+    - 숲이 녹슨 게 이 조각 탓이라는 사람이 많다. 둘레 흙이 유난히 붉다.
+
+sunset_arch:
+  name: 노을 아치
+  zone: glass_dunes
+  location: [577, -1276]
+  radius: 24
+  discovery_xp: 3200
+  description:
+    - 해 질 녘이면 아치 안으로 해가 쏙 들어온다. 대상들이 여기서 하루를 접는다.
+
+glass_thorns:
+  name: 유리 가시밭
+  zone: glass_dunes
+  location: [855, -739]
+  radius: 24
+  discovery_xp: 3200
+  description:
+    - 벼락 맞은 모래가 가시처럼 솟아 굳었다. 맨손으로 짚으면 베인다.
+
+sandwyrm_ribs:
+  name: 모래벌레 갈비뼈
+  zone: glass_dunes
+  location: [1100, -412]
+  radius: 24
+  discovery_xp: 3200
+  description:
+    - 갈비뼈 사이로 낙타 두 마리가 나란히 지나간다. 머리는 아직 아무도 못 찾았다.
+
+windbreak_spruce:
+  name: 바람막이 가문비
+  zone: hushed_tundra
+  location: [-550, -2104]
+  radius: 24
+  discovery_xp: 7500
+  description:
+    - 설원에서 바람이 죽는 몇 안 되는 자리. 밑동에 모닥불 자국이 겹겹이 남아 있다.
+
+ice_thorns:
+  name: 얼음 송곳니
+  zone: hushed_tundra
+  location: [923, -1942]
+  radius: 24
+  discovery_xp: 7500
+  description:
+    - 해가 들면 속까지 파랗게 비친다. 밤에는 금 가는 소리가 난다.
+
+frozen_leviathan:
+  name: 얼어 죽은 짐승
+  zone: hushed_tundra
+  location: [686, -1637]
+  radius: 24
+  discovery_xp: 7500
+  description:
+    - 살은 오래전에 사라지고 뼈만 눈 위로 솟았다. 늑대들도 이 안에서는 자지 않는다.
+
+snowmelt_arch:
+  name: 눈 녹는 바위문
+  zone: hushed_tundra
+  location: [-119, -1660]
+  radius: 24
+  discovery_xp: 7500
+  description:
+    - 바위 아래만 눈이 쌓이지 않는다. 손을 대 보면 미지근하다.
+
+parched_deadwood:
+  name: 목마른 고사목
+  zone: ashen_mire
+  location: [-1190, -919]
+  radius: 24
+  discovery_xp: 13000
+  description:
+    - 사방이 물인데 저 혼자 말라 죽었다. 가지마다 누가 매단 헝겊이 삭아 간다.
+
+basalt_organ:
+  name: 돌 오르간
+  zone: ashen_mire
+  location: [-1208, -640]
+  radius: 24
+  discovery_xp: 13000
+  description:
+    - 돌기둥이 관처럼 늘어섰다. 늪에 가스가 차오르면 정말로 한 음이 울린다.
+
+umbrella_caps:
+  name: 우산 버섯골
+  zone: ashen_mire
+  location: [-1229, -253]
+  radius: 24
+  discovery_xp: 13000
+  description:
+    - 갓 하나 아래 열 명이 비를 피한다. 떨어지는 가루는 들이마시지 않는 게 좋다.
+
+bog_ribs:
+  name: 늪에 잠긴 갈비뼈
+  zone: ashen_mire
+  location: [-1521, -48]
+  radius: 24
+  discovery_xp: 13000
+  description:
+    - 갈비뼈 끝만 진흙 위로 솟았다. 나룻배들이 이 뼈를 보고 길을 잡는다.
+
+amethyst_thorns:
+  name: 보라 수정 숲
+  zone: hollow_deep
+  location: [51, -996]
+  radius: 24
+  discovery_xp: 21000
+  description:
+    - 발소리가 수정을 타고 돌아온다. 한 걸음에 메아리는 셋.
+
+lightless_organ:
+  name: 빛 없는 오르간
+  zone: hollow_deep
+  location: [227, -1184]
+  radius: 24
+  discovery_xp: 21000
+  description:
+    - 기둥 사이로 바람이 지나는데, 심연에는 바람 불 데가 없다.
+
+lantern_caps:
+  name: 등불 버섯 군락
+  zone: hollow_deep
+  location: [-88, -1109]
+  radius: 24
+  discovery_xp: 21000
+  description:
+    - 갓 밑이 희미하게 빛난다. 매달린 마을 사람들은 여기까지만 등불 없이 내려온다.

@@ -70,3 +70,8 @@ and reports in system dialogs. Places: `~/Library/Application Support/minecraft`
 macOS commands. The app is signed ad hoc, not notarized (that needs a paid Apple developer account): after a browser
 download macOS blocks the first start until "Open Anyway" in Privacy & Security. `curl -fsSL <worker>/mac.sh | sh` in
 Terminal avoids that, because curl does not mark downloads.
+
+## 메뉴 클릭과 O 키
+- `MenuClickMixin`: `resona:menu_item` 아이템이 든 창에서는 클릭을 서버에 알리기만 하고 화면에서 먼저 옮기지 않는다. 지연이 있어도 버튼이 커서에 붙지 않는다.
+- `FriendsKeyMixin`: 우리 키(O 등)와 겹치는 바닐라 친구 목록 단축키는 무시한다.
+- F 는 바닐라 손 바꾸기다. 모드가 없는 플레이어만 F 로 공명 자세(1~5 시전)를 쓴다(다른 키가 없어서).

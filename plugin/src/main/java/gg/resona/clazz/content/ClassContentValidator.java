@@ -114,6 +114,8 @@ public final class ClassContentValidator {
                     issues.warn(sat + ".skills", "specialization has " + spec.skills().size() + " skills (design: "
                             + SpecDef.SKILL_LEVELS.size() + ")");
                 }
+                if (spec.basic() == null) issues.warn(sat + ".basic", "specialization does not change the basic attack");
+                else checkFinisher(sat + ".basic", spec.basic().actions(), statusExists, issues);
                 checkEffects(sat + ".passive", c, spec.passive(), skills, statusExists, issues);
             }
             if (c.ultimate() == null) {
@@ -248,6 +250,15 @@ public final class ClassContentValidator {
     }
 
     /** Whether any level-30+ content (spec skills or an ultimate) is authored for the class. */
+    private static void checkFinisher(String at, List<gg.resona.clazz.skill.SkillAction> actions, java.util.function.Predicate<String> statusExists,
+                                      ContentIssues issues) {
+        for (gg.resona.clazz.skill.SkillAction a : actions) {
+            if (a instanceof gg.resona.clazz.skill.SkillAction.Status st && !statusExists.test(st.effect())) {
+                issues.error(at + ".actions", "unknown status effect '" + st.effect() + "'");
+            }
+        }
+    }
+
     private static boolean advanced(ClassDef c) {
         return c.ultimate() != null || c.specs().values().stream().anyMatch(sp -> !sp.skills().isEmpty());
     }

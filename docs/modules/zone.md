@@ -283,7 +283,7 @@ cost{base 20·per-block 0.08·min 10·max 2000·cross-world 500·remote-multipli
 - 지역 27: 허브 3(루멘 항구·훈련장·균열 광장), 레이아웃 사냥터 7, 미지 1, RPG 대륙 월드 전용 하위 지역 16
   (등불곶, 마을 7, 보스 투기장 8).
 - 신전 15: 허브 1(시작) + 지역별 2. 좌표·`facing`·`map_slot` 은 `world/layout.yml` 신전과 같다(검사 있음).
-- 명소 56(숨김 14). 부지 명소는 layout 부지 좌표와 같고(유리 호수만 남동쪽 길목으로 비킴), 도감 id `lore_*` 는
+- 명소 78(숨김 14, 큰 지형물 22). 큰 지형물 명소는 `Giants` 가 세운 자리이며 `GiantsTest` 가 좌표를 맞춰 본다. 부지 명소는 layout 부지 좌표와 같고(유리 호수만 남동쪽 길목으로 비킴), 도감 id `lore_*` 는
   있는 것만 연결한다(신규 명소 도감은 progression 몫). 등불곶 `listening_pilgrim` 은 `world: resona` 전용.
 - 메시지 `lang/ko_kr/zone.yml`.
 
