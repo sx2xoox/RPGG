@@ -122,3 +122,10 @@ activities:
   fallback: fishing_rod
   open: action:activities
   requires: activity
+
+# ---- 아래 줄 (월드맵: docs/modules/worldmap.md)
+map:
+  slot: 48
+  model: gui/feature/map
+  fallback: filled_map
+  open: action:map

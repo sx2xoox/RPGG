@@ -12,6 +12,7 @@ Outputs (normal build):
     resourcepack/build/manifest.json            glyph names, item model ids, fonts, tooltip styles, sha1
     plugin/src/main/resources/glyphs.json       consumed by gg.resona.core.text.Glyphs
     plugin/src/main/resources/<set>_fonts.json  line fonts + advance tables (resourcepack/fonts/<set>/fonts.yml)
+    plugin/src/main/resources/world/map_art.json  placed pieces of the world map (gen/mapbook.py)
     plugin/src/main/resources/pack/resona-pack.zip
 """
 from __future__ import annotations
@@ -39,7 +40,7 @@ from rpack.skins import build_npc_skins  # noqa: E402
 from rpack.ttf import build_ttf_fonts  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
-GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates", "gen.portraits", "gen.hud_dialogue", "gen.adventure", "gen.cosmetic_menus", "gen.activity", "gen.menus_extra", "gen.builds_menus", "gen.mob_sounds"]
+GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates", "gen.portraits", "gen.hud_dialogue", "gen.adventure", "gen.cosmetic_menus", "gen.activity", "gen.menus_extra", "gen.builds_menus", "gen.mob_sounds", "gen.mapbook"]
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
@@ -121,6 +122,8 @@ def write_outputs(ctx: BuildContext):
     for sid, tables in sorted(getattr(ctx, "ttf_sets", {}).items()):
         # compact: the advance tables are long lists of small arrays
         (res / f"{sid}_fonts.json").write_text(json.dumps(tables, separators=(",", ":"), sort_keys=True) + "\n")
+    for rel, obj in sorted(ctx.gen_resources.items()):
+        (res / rel).write_text(json.dumps(obj, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     (res / "pack").mkdir(parents=True, exist_ok=True)
     (res / "pack" / "resona-pack.zip").write_bytes(data)
     return sha1, len(data)

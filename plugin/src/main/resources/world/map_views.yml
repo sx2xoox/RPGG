@@ -1,0 +1,41 @@
+# RESONA world map (M: docs/modules/worldmap.md): the projection of every page of the map screen.
+# Read by the plugin (gg.resona.zone.map.MapViews) and by the painter (tools/pack/gen/mapbook.py), so a pin and
+# the drawn terrain can never disagree. After editing: python3 tools/pack/build.py --strict.
+#
+# Panel pixels: origin = top-left of the 304 x 192 map panel. World -> panel:
+#   px = window.x + window.w / 2 + (x - center.x) / scale        (z likewise; scale = blocks per pixel)
+panel: {w: 304, h: 192}
+window: {x: 33, y: 7, w: 264, h: 178}
+
+# Page order = tab order. label = where the region name stands on the world page (blocks).
+views:
+  world: {center: [60, -1035], scale: 14.8}
+  whispering_fields: {center: [0, -320], scale: 5.5, label: [30, -455]}
+  rustwood: {center: [-800, -960], scale: 7.2, label: [-840, -1000]}
+  glass_dunes: {center: [1000, -780], scale: 8.2, label: [1030, -760]}
+  hushed_tundra: {center: [0, -1985], scale: 7.9, label: [-130, -1890]}
+  ashen_mire: {center: [-930, -760], scale: 11.0, label: [-1270, -330]}
+  hollow_deep: {center: [120, -1140], scale: 5.0, label: [140, -1130]}
+  fallen_belfry: {center: [1030, -1730], scale: 5.8, label: [1390, -1800]}
+
+# Towns: settlement zone id -> the page that writes its name.
+towns:
+  lumen_harbor: whispering_fields
+  reedpipe_village: whispering_fields
+  cogvale: rustwood
+  oasis_caravanserai: glass_dunes
+  bellwarden_camp: hushed_tundra
+  ember_ferry: ashen_mire
+  hanging_village: hollow_deep
+  last_landing: fallen_belfry
+
+# Boss lairs: zone id -> page. The landmark of the same name is not drawn twice.
+lairs:
+  brans_quarry: whispering_fields
+  clocara_nest: rustwood
+  shattered_mirror_palace: glass_dunes
+  orvins_ice_throne: hushed_tundra
+  hessas_brood: ashen_mire
+  the_clapper: hollow_deep
+  serbans_cathedral: fallen_belfry
+  velkar_spire: fallen_belfry

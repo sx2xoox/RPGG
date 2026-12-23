@@ -388,6 +388,19 @@ public final class HudRuntime {
         return out;
     }
 
+    /** Where every marker of a player points now, in the order they were set (entities that left are skipped). */
+    public List<gg.resona.hud.MarkerView> markerViews(Player p) {
+        PlayerHud h = players.get(p.getUniqueId());
+        if (h == null) return List.of();
+        List<gg.resona.hud.MarkerView> out = new java.util.ArrayList<>();
+        h.markers.forEach((id, m) -> {
+            Entity e = m.entity() == null ? null : org.bukkit.Bukkit.getEntity(m.entity());
+            Location at = m.entity() == null ? m.location().clone() : e == null ? null : e.getLocation();
+            if (at != null) out.add(new gg.resona.hud.MarkerView(id, m.kind(), at, m.entity()));
+        });
+        return out;
+    }
+
     /** Hides (or shows again) the whole HUD for a reason (cutscene, full-screen menu …). */
     public void suppress(Player p, String reason, boolean hidden) {
         PlayerHud h = players.get(p.getUniqueId());

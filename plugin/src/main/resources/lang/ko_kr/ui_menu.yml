@@ -62,6 +62,9 @@ ui:
       codex:
         name: "<c:primary>도감</c:primary>"
         lore: "<c:muted>발견한 몬스터 · 아이템 · 지역</c:muted>"
+      map:
+        name: "<c:primary>월드맵</c:primary>"
+        lore: "<c:muted>현재 위치 · 마을 · 명소 · 퀘스트 목적지</c:muted>"
       waystones:
         name: "<c:primary>공명 신전</c:primary>"
         lore: "<c:muted>활성화한 공명 신전으로 이동</c:muted>"

@@ -52,6 +52,9 @@ class BuildContext:
     manifest: dict = field(default_factory=dict)
     glyphs: dict = field(default_factory=dict)         # name -> glyph record (for glyphs.json)
     previews: dict = field(default_factory=dict)       # preview group -> list of (label, image, meta)
+    gen_glyphs: list = field(default_factory=list)     # glyph declarations made by generators (glyphs/*.yml format)
+    gen_sheets: list = field(default_factory=list)     # fonts.build_row_sheet specs
+    gen_resources: dict = field(default_factory=dict)  # plugin resource path -> JSON object
     palette_exempt: set = field(default_factory=set)   # zip paths exempt from palette check
 
     @property

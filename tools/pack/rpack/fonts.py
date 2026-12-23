@@ -36,6 +36,7 @@ from .ctx import NS, BuildContext
 SPACE_RIGHT_BASE = 0xF000   # U+F000 + n -> advance +n   (n = 1..1024)  keep in sync with Space.java
 SPACE_LEFT_BASE = 0xF800    # U+F800 + n -> advance -n
 SPACE_MAX = 1024
+RIGHT_TO_LEFT = "\u202e"      # invisible here; the world map page starts with it (gg.resona.zone.map.MapPage)
 
 NAME_RE = re.compile(r"^[a-z0-9_]+(\.[a-z0-9_]+)*$")
 FONT_RE = re.compile(r"^[a-z0-9_]+$")
@@ -73,6 +74,7 @@ def build_space_font(ctx: BuildContext):
         advances[chr(SPACE_RIGHT_BASE + n)] = n
     for n in range(1, SPACE_MAX + 1):
         advances[chr(SPACE_LEFT_BASE + n)] = -n
+    advances[RIGHT_TO_LEFT] = 0
     ctx.put_json(f"assets/{NS}/font/space.json", {"providers": [{"type": "space", "advances": advances}]})
     ctx.manifest["space"] = {"font": f"{NS}:space", "right_base": "U+F000", "left_base": "U+F800", "max": SPACE_MAX}
 
@@ -100,14 +102,61 @@ def _variant_ascent(base_ascent: int, spec, where, ctx) -> int | None:
     return None
 
 
+def build_row_sheet(ctx: BuildContext, sheet: dict, font_providers: dict, glyph_records: dict, seen_names: dict):
+    """Small glyphs that may stand on any of many rows (world map pins): one shared cell sheet and one font per
+    row, ``resona:<font>_y<top>`` with ascent ``origin - top``, instead of one bitmap per glyph and row.
+    ``sheet``: {font, origin, tops, cell, glyphs: {name: generator image id}}. The glyph record names the font of the first row."""
+    font, origin, cell = sheet["font"], sheet["origin"], sheet["cell"]
+    glyphs = {name: ctx.resolve_image({"gen": gen}, f"{font}: {name}") for name, gen in sheet["glyphs"].items()}
+    if None in glyphs.values():
+        return
+    names = sorted(glyphs)
+    cols = 12
+    names_by_row = [names[i:i + cols] for i in range(0, len(names), cols)]
+    if len(names) % cols:
+        ctx.error(f"{font}: a row sheet needs a multiple of {cols} glyphs, got {len(names)}")
+        return
+    seq = codepoint_seq()
+    chars = [chr(next(seq)) for _ in names]
+    for name, ch in zip(names, chars):
+        img = glyphs[name]
+        if img.width > cell or img.height > cell:
+            ctx.error(f"{font}: {name} is {img.width}x{img.height}, larger than the {cell} px cell")
+            return
+        if not NAME_RE.match(name) or name in seen_names:
+            ctx.error(f"{font}: bad or duplicate glyph name {name}")
+            return
+        seen_names[name] = font
+        glyph_records[name] = {"font": f"{NS}:{font}_y{sheet['tops'][0]}", "char": ch,
+                               "width": advance_for(img, img.height), "height": img.height, "ascent": origin - sheet["tops"][0]}
+        ctx.add_preview(font, name, img, font=f"{NS}:{font}", cp=f"U+{ord(ch):04X}", width=img.width + 1,
+                        ascent=origin, height=img.height)
+    for top in sheet["tops"]:
+        ascent = origin - top
+        height = max(cell, ascent)                     # client rule: ascent <= height
+        rel = f"font/{font}/row_{height}"
+        path = ctx.texture_path(NS, rel)
+        if path not in ctx.files:
+            im = Image.new("RGBA", (cell * cols, height * len(names_by_row)), (0, 0, 0, 0))
+            for j, row in enumerate(names_by_row):
+                for i, name in enumerate(row):
+                    im.paste(glyphs[name], (i * cell, j * height))
+            ctx.put_png(path, im)
+        font_providers[f"{font}_y{top}"] = [(ord(chars[0]), {
+            "type": "bitmap", "file": f"{NS}:{rel}.png", "ascent": ascent, "height": height, 
+            "chars": ["".join(chars[i:i + cols]) for i in range(0, len(chars), cols)]})]
+
+
 def build_glyph_fonts(ctx: BuildContext):
     decl_dir = ctx.rp / "glyphs"
     fonts: dict[str, dict] = {}          # font -> name -> record
     seen_names: dict[str, str] = {}
+    docs = []
     for path in sorted(decl_dir.glob("*.yml")):
-        rel = path.relative_to(ctx.root)
         with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f) or {}
+            docs.append((path.relative_to(ctx.root), yaml.safe_load(f) or {}))
+    docs += [(f"generated:{d.get('font')}", d) for d in ctx.gen_glyphs]      # same format, declared by a generator
+    for rel, data in docs:
         font = data.get("font")
         if not font or not FONT_RE.match(str(font)) or font in RESERVED_FONTS:
             ctx.error(f"{rel}: invalid or reserved font id '{font}'")
@@ -195,12 +244,15 @@ def build_glyph_fonts(ctx: BuildContext):
             ctx.add_preview(rec["group"] or ".".join(name.split(".")[:2]), name, img,
                             font=f"{NS}:{font}", cp=f"U+{cp:04X}", width=adv, ascent=ascent, height=height)
 
+    for sheet in ctx.gen_sheets:
+        build_row_sheet(ctx, sheet, font_providers, glyph_records, seen_names)
     for vfont, provs in sorted(font_providers.items()):
         provs.sort(key=lambda p: p[0])
         cps = [p[0] for p in provs]
         if len(cps) != len(set(cps)):
             ctx.error(f"font {NS}:{vfont}: duplicate code points")
         ctx.put_json(f"assets/{NS}/font/{vfont}.json", {"providers": [p[1] for p in provs]})
+
 
     ctx.glyphs = dict(sorted(glyph_records.items()))
     ctx.manifest["fonts"] = sorted(f"{NS}:{f}" for f in font_providers) + [f"{NS}:space"]

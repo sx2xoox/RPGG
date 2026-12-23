@@ -27,7 +27,7 @@ class HubContentTest {
     private static final Set<Integer> RESERVED = Set.of(45, 49, 53, 1, 3, 5, 7);
     /** Button seats painted by tools/pack/gen/menus.py layout "main". */
     private static final Set<Integer> SEATS = Set.of(10, 19, 28, 37, 12, 21, 30, 39, 14, 23, 32, 41, 16, 25, 34, 43,
-            47, 50, 51);
+            47, 48, 50, 51);
 
     private static Map<String, HubEntry> load(String yaml, ContentIssues issues) throws Exception {
         YamlConfiguration y = new YamlConfiguration();
@@ -49,7 +49,7 @@ class HubContentTest {
         ContentIssues issues = new ContentIssues();
         Map<String, HubEntry> entries = load(Files.readString(HUB, StandardCharsets.UTF_8), issues);
         assertEquals(0, issues.errorCount(), issues.all().toString());
-        assertEquals(19, entries.size());
+        assertEquals(20, entries.size());
         Set<Integer> slots = new java.util.HashSet<>();
         for (HubEntry e : entries.values()) slots.add(e.slot());
         assertEquals(SEATS, slots);

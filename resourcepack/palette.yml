@@ -59,3 +59,15 @@ character:   # NPC skins (docs/modules/npc_presentation.md §3.2): skin tones li
   dye_ochre:   ["#3d2a0e", "#6e4c1b", "#a8792e", "#d6aa5c"]
   dye_slate:   ["#1f2429", "#3c454e", "#63707b", "#97a2aa"]
   dye_linen:   ["#6e6553", "#a39a84", "#d3cbb4", "#f0ead8"]
+
+chart:       # world map terrain (gen/mapbook.py): deep shade -> snow/sun light, muted so gold and cyan pins stand out
+  chart_sea:    ["#10202c", "#16303e", "#1d3f4e", "#285363", "#3a6c7a"]
+  chart_fields: ["#2f4427", "#456034", "#5d7a40", "#7b944f", "#a0b169"]
+  chart_rust:   ["#43210f", "#673317", "#8a4a20", "#a9652f", "#c98a4a"]
+  chart_mire:   ["#23271f", "#363c2e", "#4b523d", "#64694f", "#838567"]
+  chart_dunes:  ["#6d5227", "#957339", "#b8944f", "#d3b26c", "#ead198"]
+  chart_tundra: ["#5d7485", "#86a0ae", "#b0c6cf", "#d3e1e4", "#f2f7f6"]
+  chart_deep:   ["#0f0a18", "#1a1228", "#2a1d3f", "#3d2c58", "#574377"]
+  chart_belfry: ["#4d4454", "#6d6275", "#8f8495", "#b3a9b5", "#d8d0d6"]
+  chart_harbor: ["#4c4a38", "#6f6a4c", "#928b64", "#b3aa80", "#d2c9a0"]
+  chart_fog:    ["#1d1916", "#28221e", "#332c26", "#40382f", "#4f463b"]

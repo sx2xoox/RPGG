@@ -1023,6 +1023,20 @@ S["activities"] = [
 ]
 BADGES["feature/activities"] = ("world", "activities", "gold", "hp.2")
 
+# world map (docs/modules/worldmap.md): a location pin standing on a chart
+S["map"] = [
+    "...####...",
+    "..######..",
+    "..##++##..",
+    "..##++##..",
+    "..######..",
+    "...####...",
+    "#...##...#",
+    "##..##..##",
+    "##########",
+]
+BADGES["feature/map"] = ("world", "map", "ivory", "cyan.4")
+
 
 def generate(ctx):
     pal = ctx.palette

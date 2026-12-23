@@ -367,7 +367,8 @@ def bell_emblem(p: Painter, cx: int, cy: int, arcs=True):
                     32: "button:gui/feature/waystones", 41: "button:gui/feature/market",
                     16: "button:gui/feature/party", 25: "button:gui/feature/guild", 34: "button:gui/feature/mail",
                     43: "button:gui/feature/bank", 45: "button:gui/feature/character_select",
-                    47: "button:gui/feature/wardrobe", 49: "item", 51: "button:gui/feature/collection",
+                    47: "button:gui/feature/wardrobe", 48: "button:gui/feature/map", 49: "item",
+                    50: "button:gui/feature/activities", 51: "button:gui/feature/collection",
                     53: "button:gui/feature/settings"}, "Resona")
 def _main(p: Painter):
     p.nav_bar({45: "seat", 53: "seat"})
@@ -377,9 +378,9 @@ def _main(p: Painter):
         medallion(p, c, sym, gem)
         for r in range(1, 5):
             p.seat_slot(c + 9 * r)
-    # wardrobe (47) and collection (51) seats sit between the banner tails; drawn last so their rims stay whole
-    p.seat_slot(47)
-    p.seat_slot(51)
+    # the bottom row's seats sit between the banner tails; drawn last so their rims stay whole
+    for s in (47, 48, 50, 51):
+        p.seat_slot(s)
     bell_emblem(p, 88, 26, arcs=False)
     p.ornate(49)
 

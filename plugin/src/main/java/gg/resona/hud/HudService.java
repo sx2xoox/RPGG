@@ -133,6 +133,11 @@ public final class HudService {
         plugin.sync(() -> runtime.clearMarkers(player));
     }
 
+    /** Every marker with its current place, for map screens (main thread). */
+    public List<MarkerView> markerViews(Player player) {
+        return runtime.markerViews(player);
+    }
+
     /** Marker ids and kinds of a player (main thread). */
     public Map<String, MarkerKind> markers(Player player) {
         return runtime.markers(player);

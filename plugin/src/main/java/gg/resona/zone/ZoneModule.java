@@ -17,6 +17,10 @@ import gg.resona.zone.content.ZoneValidator;
 import gg.resona.zone.menu.PackModels;
 import gg.resona.zone.model.PoiDef;
 import gg.resona.zone.model.WaystoneDef;
+import gg.resona.core.action.ActionRegistry;
+import gg.resona.zone.map.MapCommand;
+import gg.resona.zone.map.MapViews;
+import gg.resona.zone.map.WorldMapService;
 import gg.resona.zone.model.ZoneDef;
 import gg.resona.zone.model.ZoneType;
 import gg.resona.zone.runtime.CombatRules;
@@ -32,6 +36,8 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.PluginManager;
 
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
@@ -58,6 +64,7 @@ public final class ZoneModule implements RpgModule {
     private HubManager hub;
     private gg.resona.zone.build.StructureService structures;
     private PvpRule pvpRule;
+    private WorldMapService maps;
     private boolean started;
 
     @Override
@@ -98,10 +105,22 @@ public final class ZoneModule implements RpgModule {
         hookCombat();
         hookMobs();
         new ZoneCommands(this, zones, waystones).register(plugin.commands());
+        maps = new WorldMapService(plugin, zones, waystones, loadMapViews(plugin));
+        plugin.services().register(WorldMapService.class, maps);
+        new MapCommand(maps).register(plugin.commands());
+        ActionRegistry.of(plugin.services()).register("map", (p, arg) -> maps.open(p), String::isEmpty, "월드맵");
+        maps.start();
 
         tracker.start();
         waystones.start();
         rules.applyGameRules();
+    }
+
+    private static MapViews loadMapViews(ResonaPlugin plugin) throws Exception {
+        try (var y = new InputStreamReader(plugin.getResource("world/map_views.yml"), StandardCharsets.UTF_8);
+             var a = new InputStreamReader(plugin.getResource("world/map_art.json"), StandardCharsets.UTF_8)) {
+            return MapViews.load(y, a);
+        }
     }
 
     private static boolean isBlock(String name) {
@@ -210,6 +229,7 @@ public final class ZoneModule implements RpgModule {
     @Override
     public void disable(ResonaPlugin plugin) {
         if (tracker != null) tracker.stop();
+        if (maps != null) maps.stop();
         if (waystones != null) waystones.stop();
         if (structures != null) structures.close();
         if (queue != null) queue.close();
