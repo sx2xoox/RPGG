@@ -7,6 +7,7 @@ admin:
     - "<c:text>status</c:text> <c:muted>TPS · 틱 시간 · 세션 · 인스턴스 · 몬스터 · DB</c:muted>"
     - "<c:text>profile</c:text> <c:dim><플레이어></c:dim> <c:muted>계정 · 캐릭터 정보</c:muted>"
     - "<c:text>save-all</c:text> <c:muted>접속 중인 모든 캐릭터 · 계정 즉시 저장</c:muted>"
+    - "<c:text>backup</c:text> <c:dim>[list]</c:dim> <c:muted>DB 백업 만들기 · 최근 백업 보기</c:muted>"
     - "<c:text>debug</c:text> <c:dim>[플래그]</c:dim> <c:muted>디버그 출력 켜기 / 끄기</c:muted>"
     - "<c:text>perf</c:text> <c:dim>[reset]</c:dim> <c:muted>작업 시간 · 최근 느린 틱</c:muted>"
     - "<c:text>selfcheck</c:text> <c:muted>시작 점검 다시 실행</c:muted>"
@@ -82,6 +83,14 @@ admin:
     start: "<prefix><c:muted>접속 중인 <count>명 저장 중...</c:muted>"
     done: "<prefix><c:success><count>명 저장 완료</c:success> <c:muted>(<ms>ms)</c:muted>"
     failed: "<prefix><c:error>저장 실패: <error></c:error>"
+
+  backup:
+    start: "<prefix><c:muted>저장 후 DB 백업 중...</c:muted>"
+    done: "<prefix><c:success>백업 완료</c:success> <c:text><file></c:text> <c:muted>(<size> KB)</c:muted>"
+    failed: "<prefix><c:error>백업 실패: <error></c:error>"
+    mysql: "<prefix><c:error>MySQL은 플러그인 백업 대상이 아님. DB 서버에서 mysqldump 사용</c:error>"
+    header: "<c:primary>━ DB 백업</c:primary> <c:muted><count>개 · plugins/Resona/backups</c:muted>"
+    line: "<c:text><file></c:text> <c:muted><size> KB</c:muted>"
 
   debug:
     header: "<c:primary>━ 디버그 플래그</c:primary> <c:muted><count>개 · 클릭해서 전환</c:muted>"

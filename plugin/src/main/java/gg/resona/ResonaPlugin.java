@@ -39,6 +39,7 @@ public final class ResonaPlugin extends JavaPlugin {
     private final List<RpgModule> modules = new ArrayList<>();
     private final List<RpgModule> enabled = new ArrayList<>();
     private Database database;
+    private gg.resona.data.BackupService backups;
     private ContentManager content;
     private SessionRegistry sessions;
     private StatService stats;
@@ -59,6 +60,8 @@ public final class ResonaPlugin extends JavaPlugin {
         // RPG continent world (modules/zone.yml terrain): created before modules so mainWorld() points at it
         gg.resona.zone.terrain.WorldBootstrap.ensure(this);
 
+        backups = new gg.resona.data.BackupService(this);
+        backups.beforeOpen(new java.io.File(getDataFolder(), getConfig().getString("database.file", "resona.db")), getFile());
         try {
             database = new Database(this);
             database.start(getConfig().getConfigurationSection("database"));
@@ -123,6 +126,8 @@ public final class ResonaPlugin extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimer(this,
                 gg.resona.core.perf.TaskTimings.wrap("core", "resource_ticker", 5_000, new ResourceTicker(this, sessions)), 1L, 1L);
 
+        backups.startTimer();
+
         getLogger().info(String.format("Resona enabled: %d modules in %d ms", enabled.size(),
                 TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)));
     }
@@ -139,6 +144,7 @@ public final class ResonaPlugin extends JavaPlugin {
             }
         }
         enabled.clear();
+        if (backups != null) backups.shutdown();
         if (database != null) database.shutdown();
         services.clear();
         instance = null;
@@ -180,6 +186,10 @@ public final class ResonaPlugin extends JavaPlugin {
 
     public CommandRegistry commands() {
         return commands;
+    }
+
+    public gg.resona.data.BackupService backups() {
+        return backups;
     }
 
     public Database database() {

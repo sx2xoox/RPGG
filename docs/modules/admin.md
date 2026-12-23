@@ -13,6 +13,7 @@
 | `status` | TPS(1·5·15분), 평균 틱 시간, 세션(캐릭터 · 불러오는 중 · 전투 중), 균열 인스턴스와 참가자, 몬스터 수와 상위 스폰 그룹, 월드 · 청크 · 엔티티, DB 종류와 대기 작업 수, 메모리, 측정 작업 상위 5개, 최근 느린 틱 |
 | `profile <플레이어>` | 접속 중: 계정(UUID · 생성 · 슬롯), 접속(핑 · 위치 · 접속 시간), 캐릭터(id · 슬롯 · 클래스/전문화 · 레벨 · 공명 · 경험치 · 플레이 시간), 지갑 전체 통화, 능력치 분배, 생명력 · 공명력 · 방어 · 치명타 · 전투 여부, 데이터 섹션 목록. 오프라인: DB에서 이름으로 계정과 캐릭터 목록(비동기) |
 | `save-all` | 접속 중인 모든 캐릭터와 계정 문서를 즉시 저장하고 둘 다 완료될 때까지 기다려 ms 를 보고한다 |
+| `backup [list]` | 접속 중인 캐릭터를 모두 저장한 뒤 DB 백업을 만든다 / 최근 백업 10개 표시(§9) |
 | `debug [플래그]` | 플래그 목록(클릭으로 전환) / 전환. 구독은 보낸 사람별(콘솔 포함), 퇴장 시 해제 |
 | `perf [reset]` | `TaskTimings`로 측정된 모든 작업(평균 · 최대 · 예산 · 초과 횟수)과 최근 느린 틱(모듈별 표본) / 기록 초기화 |
 | `selfcheck` | 시작 점검을 다시 실행해 채팅으로 출력 |
@@ -115,3 +116,28 @@ Bukkit.getScheduler().runTaskTimer(plugin, TaskTimings.wrap("mob", "spawner", 3_
 
 `ChatPagerTest`(쪽 나누기 · 경계), `ReferenceScannerTest`(상수 풀 파서, 이름 분류, lang/콘텐츠 패턴),
 `PerfWatchdogTest`(클래스 → 모듈, 스택 귀속, 상태 색), `AdminLangKeysTest`(사용 키 존재, 팔레트 색).
+
+## 9. DB 백업 (`data.DatabaseBackup`, `data.BackupService`)
+
+SQLite DB(`plugins/Resona/resona.db`)를 `plugins/Resona/backups/` 에 `resona-<날짜>-<시각>-<종류>.db` 로 남긴다.
+별도 연결의 `VACUUM INTO` 로 커밋된 내용만 뜨고, `PRAGMA quick_check` 를 통과한 파일만 최종 이름을 받는다.
+오래된 백업은 새 백업이 성공한 뒤에만 지운다. 빈 공간이 DB 크기의 2배보다 적으면 만들지 않고 콘솔에 오류를 남긴다.
+
+| 종류 | 만드는 때 | 보관 |
+|---|---|---|
+| `auto` | 서버를 켤 때(10분 안에 만든 백업이 있으면 생략), `backup.interval-minutes` 마다 | 최근 `keep-recent` 개 + 하루 1개씩 `keep-days` 일 |
+| `update` | 플러그인 jar 가 바뀌고 처음 켤 때, DB 를 열기 전 | 최근 `keep-updates` 개 |
+| `manual` | `/rpgadmin backup` | 지우지 않음 |
+
+접속 중인 캐릭터는 `characters.autosave-minutes`(기본 5분)마다 DB 에 저장되므로 자동 백업은 최대 그만큼 이전 상태일 수 있다.
+수동 백업은 먼저 모두 저장한다. MySQL 은 대상이 아니다(DB 서버에서 `mysqldump`). 월드 파일도 대상이 아니다.
+
+### 복구 방법
+
+1. 서버를 `stop` 으로 끈다. 켜진 채로 파일을 바꾸면 DB 가 깨진다.
+2. `plugins/Resona` 에서 `resona.db`, `resona.db-wal`, `resona.db-shm` 을 다른 폴더로 옮긴다(뒤의 둘은 없을 수 있다).
+   **`-wal`, `-shm` 을 남겨 두면 안 된다.** 옛 내용이 복구한 DB 에 섞인다.
+3. `backups` 에서 원하는 파일을 `plugins/Resona` 로 **복사**하고 이름을 `resona.db` 로 바꾼다.
+4. 서버를 켠다. 백업 시각 이후의 진행은 사라진다.
+
+백업은 같은 디스크에 있다. 디스크 고장에 대비하려면 `backups` 폴더를 다른 곳에도 주기적으로 복사한다.

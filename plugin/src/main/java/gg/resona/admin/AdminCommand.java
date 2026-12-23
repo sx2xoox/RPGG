@@ -24,7 +24,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * {@code /rpgadmin} ({@code radmin}, permission {@code resona.admin}): reload, validate, status, profile, save-all,
+ * {@code /rpgadmin} ({@code radmin}, permission {@code resona.admin}): reload, validate, status, profile, save-all, backup,
  * debug, perf, selfcheck.
  */
 final class AdminCommand {
@@ -69,6 +69,9 @@ final class AdminCommand {
                     return 1;
                 })));
         root.then(Commands.literal("save-all").executes(ctx -> saveAll(ctx.getSource().getSender())));
+        root.then(Commands.literal("backup")
+                .executes(ctx -> backup(ctx.getSource().getSender()))
+                .then(Commands.literal("list").executes(ctx -> backupList(ctx.getSource().getSender()))));
         root.then(Commands.literal("debug")
                 .executes(ctx -> debugList(ctx.getSource().getSender()))
                 .then(Commands.argument("flag", StringArgumentType.word())
@@ -222,6 +225,50 @@ final class AdminCommand {
                     if (err != null) Messages.send(s, "admin.save.failed", Text.ph("error", String.valueOf(err.getMessage())));
                     else Messages.send(s, "admin.save.done", Text.ph("count", count), Text.ph("ms", ms));
                 }));
+        return 1;
+    }
+
+    // ------------------------------------------------------------------ backup
+
+    /** Writes every online character first, so the snapshot holds the state of this moment. */
+    private int backup(CommandSender s) {
+        if (!plugin.backups().supported()) {
+            Messages.send(s, "admin.backup.mysql");
+            return 0;
+        }
+        Messages.send(s, "admin.backup.start");
+        saveAllFutures(List.copyOf(plugin.sessions().all()), plugin.profiles()::saveNow, plugin.profiles()::saveAccountNow)
+                .thenCompose(v -> plugin.backups().create(gg.resona.data.DatabaseBackup.Kind.MANUAL))
+                .whenComplete((e, err) -> plugin.sync(() -> {
+                    if (s instanceof Player p && !p.isOnline()) return;
+                    if (err != null) {
+                        Throwable cause = err.getCause() == null ? err : err.getCause();
+                        Messages.send(s, "admin.backup.failed", Text.ph("error", String.valueOf(cause.getMessage())));
+                    } else {
+                        Messages.send(s, "admin.backup.done", Text.ph("file", e.file().getFileName().toString()),
+                                Text.ph("size", Math.max(1, e.size() / 1024)));
+                    }
+                }));
+        return 1;
+    }
+
+    private int backupList(CommandSender s) {
+        if (!plugin.backups().supported()) {
+            Messages.send(s, "admin.backup.mysql");
+            return 0;
+        }
+        plugin.backups().list().whenComplete((list, err) -> plugin.sync(() -> {
+            if (s instanceof Player p && !p.isOnline()) return;
+            if (err != null) {
+                Messages.send(s, "admin.backup.failed", Text.ph("error", String.valueOf(err.getMessage())));
+                return;
+            }
+            Messages.send(s, "admin.backup.header", Text.ph("count", list.size()));
+            for (var e : list.subList(0, Math.min(10, list.size()))) {
+                Messages.send(s, "admin.backup.line", Text.ph("file", e.file().getFileName().toString()),
+                        Text.ph("size", Math.max(1, e.size() / 1024)));
+            }
+        }));
         return 1;
     }
 
