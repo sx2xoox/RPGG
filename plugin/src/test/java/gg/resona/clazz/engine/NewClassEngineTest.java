@@ -166,7 +166,7 @@ class NewClassEngineTest {
         assertEquals(1.0, sw.coefficient() * sw.meanStrikeFactor() / sw.cooldown(), 1e-6);
         for (WeaponFamily.Swing.Strike st : sw.strikes()) {
             // what is drawn is what is hit: the rim ends at the judged reach, give or take a body's half width
-            assertEquals(sw.reach(), st.book().scale(), 0.3);
+            assertEquals(sw.reach(), st.books().getFirst().scale(), 0.3);
         }
     }
 }

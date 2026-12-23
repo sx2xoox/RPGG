@@ -32,9 +32,25 @@ items:
     textures: {"0": {sprite: item/weapon3d/fishmonger_knives}, particle: {sprite: item/weapon3d/icon/fishmonger_knives}}
     icon: {sprite: item/weapon3d/icon/fishmonger_knives}
     icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/fishmonger_knives_main}
+  weapon/fishmonger_knives_offhand:
+    type: model
+    model: weapon3d/fishmonger_knives_second
+    textures: {"0": {sprite: item/weapon3d/fishmonger_knives}, particle: {sprite: item/weapon3d/icon/fishmonger_knives}}
+    icon: {sprite: item/weapon3d/icon/fishmonger_knives}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/crow_beaks:
     type: model
     model: weapon3d/crow_beaks
+    textures: {"0": {sprite: item/weapon3d/crow_beaks}, particle: {sprite: item/weapon3d/icon/crow_beaks}}
+    icon: {sprite: item/weapon3d/icon/crow_beaks}
+    icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/crow_beaks_main}
+  weapon/crow_beaks_offhand:
+    type: model
+    model: weapon3d/crow_beaks_main
     textures: {"0": {sprite: item/weapon3d/crow_beaks}, particle: {sprite: item/weapon3d/icon/crow_beaks}}
     icon: {sprite: item/weapon3d/icon/crow_beaks}
     icon_contexts: [gui, fixed, on_shelf]
@@ -71,6 +87,14 @@ items:
   weapon/rat_fire_fans:
     type: model
     model: weapon3d/rat_fire_fans
+    textures: {"0": {sprite: item/weapon3d/rat_fire_fans}, particle: {sprite: item/weapon3d/icon/rat_fire_fans}}
+    icon: {sprite: item/weapon3d/icon/rat_fire_fans}
+    icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/rat_fire_fans_main}
+  weapon/rat_fire_fans_offhand:
+    type: model
+    model: weapon3d/rat_fire_fans_main
     textures: {"0": {sprite: item/weapon3d/rat_fire_fans}, particle: {sprite: item/weapon3d/icon/rat_fire_fans}}
     icon: {sprite: item/weapon3d/icon/rat_fire_fans}
     icon_contexts: [gui, fixed, on_shelf]

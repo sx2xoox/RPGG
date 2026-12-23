@@ -33,21 +33,20 @@ deadeye_shot:
       volume: 0.4
       pitch: 2.0
       at: caster
+    - {type: drawn, book: beam, color: holy, scale: 1.92, length: 16, hold: 2, y: 1.4, forward: 0.8, aim: 1}
+    - {type: drawn, book: wave, color: gold, scale: 1.3, y: 1.4, forward: 1.4, pitch: 90, aim: 1}
+    - {type: drawn, book: wave, color: gold, scale: 0.8, y: 1.4, forward: 2.6, pitch: 90, aim: 1, delay: 2}
   actions:
     - type: damage
       target: primary
       coefficient: {base: 4.6, per_rank: 0.22}
       hit: {particle: enchanted_hit, count: 18}
-    - type: particles
-      particle: flash
-      shape: point
-      color: uncommon
-      at: primary
-      y: 1.0
     - type: sound
       sound: entity.arrow.hit_player
       volume: 1.0
       pitch: 0.6
+    - {type: drawn, book: burst, color: gold, scale: 2.6, y: 1.1, at: primary}
+    - {type: drawn, book: flare, color: holy, scale: 2.0, y: 1.1, at: primary}
 
 crippling_shot:
   class: seeker
@@ -73,6 +72,7 @@ crippling_shot:
       volume: 1.0
       pitch: 1.4
       at: caster
+    - {type: drawn, book: zap, color: lightning, scale: 2.56, length: 5, y: 1.35, forward: 0.8, aim: 1}
   actions:
     - type: damage
       target: primary
@@ -92,6 +92,11 @@ crippling_shot:
       sound: block.chain.place
       volume: 0.9
       pitch: 1.6
+    - {type: drawn, book: sigil_snare, color: lightning, scale: 1.2, hold: 2, stay: 24, at: primary, spin: 90}
+    - {type: drawn, book: burst, color: lightning, scale: 1.8, y: 0.8, at: primary}
+    - {type: drawn, book: chain, color: lightning, scale: 1.2, at: primary, y: 0.8, length: 1.8, pitch: 18, turn: 60}
+    - {type: drawn, book: chain, color: lightning, scale: 1.2, at: primary, y: 0.8, length: 1.8, pitch: 18, turn: 180}
+    - {type: drawn, book: chain, color: lightning, scale: 1.2, at: primary, y: 0.8, length: 1.8, pitch: 18, turn: 300}
 
 killshot:
   class: seeker
@@ -118,24 +123,19 @@ killshot:
       volume: 1.0
       pitch: 0.5
       at: caster
+    - {type: drawn, book: beam, color: hp, scale: 1.92, length: 9, hold: 2, y: 1.35, forward: 0.8, aim: 1}
+    - {type: drawn, book: wave, color: hp, scale: 1.0, y: 1.35, forward: 1.3, pitch: 90, aim: 1}
   actions:
     - type: damage
       target: primary
       coefficient: {base: 6.0, per_rank: 0.05}
       hit: {particle: damage_indicator, count: 6}
-    - type: particles
-      particle: dust
-      color: hp
-      size: 1.6
-      shape: burst
-      count: 20
-      spread: 0.4
-      at: primary
-      y: 1.0
     - type: sound
       sound: entity.arrow.hit_player
       volume: 1.0
       pitch: 0.5
+    - {type: drawn, book: boom, color: hp, scale: 2.0, y: 1.1, hold: 2, at: primary}
+    - {type: drawn, book: impact, color: hp, scale: 2.6, at: primary, y: 1.1, forward: 0.8}
 
 # ---------------------------------------------------------------- 트랩마스터 (trapper)
 
@@ -172,16 +172,12 @@ caltrops:
         - type: status
           effect: bleed
           duration: 4
-        - type: particles
-          particle: crit
-          shape: burst
-          count: 14
-          spread: 2.2
-          y: 0.1
         - type: sound
           sound: block.chain.step
           volume: 0.8
           pitch: 1.4
+        - {type: rain, book: impact, color: physical, scale: 0.8, radius: 3.5, count: 5, over: 14, y: 0.35}
+        - {type: rain, book: nick, color: physical, scale: 0.6, radius: 3.4, count: 3, over: 10, y: 0.3}
 
 poison_cloud:
   class: seeker
@@ -218,20 +214,9 @@ poison_cloud:
           effect: chill
           duration: 2
           chance: 0.25
-        - type: particles
-          particle: witch
-          shape: burst
-          count: 10
-          spread: 2.6
-          y: 0.6
-        - type: particles
-          particle: dust
-          color: uncommon
-          size: 1.8
-          shape: burst
-          count: 16
-          spread: 2.8
-          y: 0.5
+        - {type: rain, book: puff, color: venom, scale: 2.4, radius: 3.6, count: 2, over: 8, y: 0.9, hold: 2, rise: 0.9}
+        - {type: rain, book: puff, color: shade, scale: 1.8, radius: 3.8, count: 1, over: 4, y: 0.6, hold: 2, rise: 0.6}
+        - {type: drawn, book: wave, color: venom, scale: 5, at: origin, hold: 2}
     - type: sound
       sound: block.respawn_anchor.deplete
       volume: 0.8
@@ -279,23 +264,19 @@ blast_trap:
           effect: burn
           duration: 4
           stacks: 2
-        - type: particles
-          particle: explosion
-          shape: burst
-          count: 3
-          spread: 1.0
-          y: 0.5
-        - type: particles
-          particle: flame
-          shape: ring
-          radius: 4
-          points: 30
-          speed: 0.05
-          y: 0.2
         - type: sound
           sound: entity.generic.explode
           volume: 1.1
           pitch: 1.1
+        - {type: drawn, book: boom, color: fire, scale: 3.6, y: 1.3, hold: 2, at: origin}
+        - {type: drawn, book: wave, color: fire, scale: 4.5, at: origin}
+        - {type: drawn, book: pillar, color: fire, scale: 2.4, tall: 1.11, y: 0, hold: 2, at: origin}
+        - {type: drawn, book: puff, color: dim, scale: 2.8, y: 1.4, hold: 2, delay: 6, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.2, hold: 2, stay: 8, turn: -144, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.2, hold: 2, stay: 8, turn: -72, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.2, hold: 2, stay: 8, turn: 0, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.2, hold: 2, stay: 8, turn: 72, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.2, hold: 2, stay: 8, turn: 144, at: origin}
 
 # ---------------------------------------------------------------- 궁극기
 
@@ -348,31 +329,15 @@ storm_of_arrows:
           effect: shock
           duration: 3
           chance: 0.2
-        - type: particles
-          particle: crit
-          shape: burst
-          count: 40
-          spread: 3.6
-          speed: 0.1
-          y: 5.0
-        - type: particles
-          particle: enchanted_hit
-          shape: burst
-          count: 16
-          spread: 3.4
-          y: 0.3
         - type: sound
           sound: entity.arrow.hit
           volume: 0.7
           pitch: 1.2
-    - type: particles
-      particle: end_rod
-      shape: ring
-      radius: 3
-      points: 32
-      speed: 0.05
-      y: 7.0
+        - {type: rain, book: dart, color: uncommon, scale: 2.0, radius: 6.4, count: 6, over: 5, y: 7.5, pitch: 90, hold: 2, stay: 5, rise: -7.2}
+        - {type: rain, book: impact, color: gold, scale: 1.1, radius: 6.2, count: 3, over: 5, y: 0.4, delay: 5}
     - type: sound
       sound: entity.arrow.shoot
       volume: 1.4
       pitch: 0.5
+    - {type: drawn, book: wave, color: uncommon, scale: 7, at: origin}
+    - {type: drawn, book: pillar, color: uncommon, scale: 3.2, tall: 1.67, y: 0, hold: 2, at: origin}

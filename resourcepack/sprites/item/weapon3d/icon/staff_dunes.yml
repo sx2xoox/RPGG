@@ -1,0 +1,31 @@
+# Staff (dunes): a rayed sun disc round a lens of sea glass, silk tassels - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: ash.4
+  B: bronze.3
+  C: cyan.3
+  D: cyan.4
+  E: cyan.5
+  F: gold.2
+  G: holy.0
+  H: legendary.1
+  I: legendary.2
+  J: parch.2
+  K: parch.4
+pixels: |
+  ..........o.....
+  .......o.oBo.o..
+  ......oBoGKGoKo.
+  ......oBKGBKBo..
+  ......oGGEEEKGo.
+  .....oKBDDIDDKBo
+  ....oKGKGDDDBGo.
+  ...oHKGFBCCGKo..
+  ....ooBGBKBGBBo.
+  ....ooGKGBBooo..
+  ...oBGooKKo.....
+  ...oGBooHo......
+  .ooGoo..o.......
+  oJBo............
+  oJAo............
+  .oo.............

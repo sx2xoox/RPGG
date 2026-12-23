@@ -72,8 +72,35 @@ def display_for(family, hold, grip_top=None):
     tp = THIRD_PERSON.get(family)
     if tp:
         d.update(third_person(tp, tp_hold(family, hold, grip_top), P["hands"]))
+    if family in FIRST_PERSON:
+        d.update(first_person(FIRST_PERSON[family], hold))
     d.update(rest(*P["rest"]))
     return d
+
+
+# ---------------------------------------------------------------------------- first person: the vanilla sword's hold
+# User feedback (2026-12-23): "in first person the sword is held a little oddly, compare it with the vanilla sword".
+# item/handheld (rotation 0, -90, 25; translation 1.13, 3.2, 1.13; scale 0.68) stands the blade 70 degrees up with its
+# tip leaning 20 degrees TOWARDS the eye, flat sideways, edge forward; the fist is at VANILLA_FIST. The earlier rule
+# ("same world direction as third person") leaned the blade 50 degrees away from the eye: foreshortened to a stub that
+# pointed at the crosshair. family -> (tilt toward the eye, outward lean, spin about the grip, scale, shift of the fist)
+VANILLA_FIST = (1.13, -0.87, -0.35)
+FIRST_PERSON = {
+    "greatsword": (20, 0, 0, 0.36, (-0.6, 0, 0)),
+    "sword_shield": (20, 0, 0, 0.46, (0, 0, 0)),
+    "daggers": (20, 0, 0, 0.46, (0, 0, 0)),
+}
+
+
+def first_person(spec, hold):
+    tilt, lean, spin, s, shift = spec
+    R = _mul(_axis_rot((1.0, 0.0, 0.0), tilt), _axis_rot((0.0, 1.0, 0.0), spin))
+    if lean:
+        R = _mul(_axis_rot((0.0, 0.0, 1.0), -lean), R)
+    rot = _euler_xyz(R)
+    at = [VANILLA_FIST[i] + shift[i] for i in range(3)]
+    p = pose(rot, _land(rot, s, hold, at), s)
+    return {"firstperson_righthand": p, "firstperson_lefthand": dict(p)}      # the client mirrors the left entry itself
 
 
 def grip_top_of(model):
@@ -82,7 +109,7 @@ def grip_top_of(model):
     return max(ys) if ys else None
 
 
-TP_HOLD_Y = {"chain_sickle": -2.0, "war_fan": -3.0, "twin_fans": -4.0}
+TP_HOLD_Y = {"chain_sickle": -2.0}
 
 
 def tp_hold(family, hold, grip_top):
@@ -195,11 +222,11 @@ def _mul(m, n):
     return [[sum(m[i][k] * n[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
 
 
-def _land(rot, s, hold):
-    """translation (px) that puts model point ``hold`` on FIST for rotation ``rot`` and scale ``s``."""
+def _land(rot, s, hold, at=FIST):
+    """translation (px) that puts model point ``hold`` on ``at`` for rotation ``rot`` and scale ``s``."""
     R = _mat(*rot)
     v = [s * (hold[i] - 8.0) for i in range(3)]
-    return [round(FIST[i] - sum(R[i][j] * v[j] for j in range(3)), 3) for i in range(3)]
+    return [round(at[i] - sum(R[i][j] * v[j] for j in range(3)), 3) for i in range(3)]
 
 
 def _tp_rot(spec, hands_preset):

@@ -41,17 +41,81 @@ import band_reg as R  # noqa: E402
 import band_a  # noqa: E402,F401
 import band_b  # noqa: E402,F401
 import band_c  # noqa: E402,F401
+import band_e  # noqa: E402,F401  (redraws whip, fans, tome)
+import band_f  # noqa: E402,F401  (redraws the bows)
+import band_g  # noqa: E402,F401  (redraws the blades: greatsword, sword of sword and shield, daggers)
+import band_h  # noqa: E402,F401  (redraws the staffs and chain sickles)
 
 MODEL_DIR = ROOT / "resourcepack" / "models" / "weapon3d"
 TEX_DIR = "item/weapon3d"
 PREVIEW = ROOT / "resourcepack" / "build" / "previews" / "weapon3d"
 CREDIT = "RESONA - authored with tools/pack/art/band_weapons.py"
+ICON_COLOURS = [(k, i) for k, n in (("ink", 7), ("parch", 6), ("gold", 6), ("cyan", 6), ("vio", 6), ("hp", 4), ("mp", 4), ("uncommon", 4),
+                                    ("legendary", 4), ("mythic", 4), ("set", 4), ("fire", 3), ("frost", 3), ("lightning", 3), ("holy", 3),
+                                    ("steel", 4), ("bronze", 4), ("wood", 4), ("leather", 4), ("rust", 4), ("ash", 5)) for i in range(n)]
 BANDS = ("fields", "rustwood", "dunes", "tundra", "mire", "deep", "belfry", "resonant")
+
+
+def drawn_icon(m, fam, pal):
+    """16x16 inventory icon read off the model itself, so the icon always shows the weapon that is held: the broad
+    side turned like the family's icon, every cell the colour that covers most of it, one dark line around."""
+    im = render(m, pal, view=(0, 0, 0) if fam == "bow" else (0, 90, 0), scale=12, bg=(0, 0, 0, 0))
+    im = im.crop(im.getbbox())
+    if fam == "staff":                          # the head and the upper half of the pole, or the head is five pixels wide
+        im = im.crop((0, 0, im.width, int(im.height * 0.62)))
+    turn = {"war_fan": -45, "whip": -18, "twin_fans": 0, "staff": -45}.get(fam, 0)
+    if turn:
+        im = im.rotate(turn, expand=True, resample=Image.NEAREST)
+        im = im.crop(im.getbbox())
+    n = 14
+    cell = max(im.size) / n
+    ox, oy = (n - im.width / cell) / 2, (n - im.height / cell) / 2
+    ramp = [(k, i, pal.ramps[k][i]) for k, i in ICON_COLOURS]
+    grid = [[None] * 16 for _ in range(16)]
+    px = im.load()
+    for gy in range(n):
+        for gx in range(n):
+            votes, hit, tot = {}, 0, 0
+            for sy in range(6):
+                for sx in range(6):
+                    x, y = int((gx - ox + (sx + 0.5) / 6) * cell), int((gy - oy + (sy + 0.5) / 6) * cell)
+                    tot += 1
+                    if 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] > 128:
+                        hit += 1
+                        c = px[x, y][:3]
+                        votes[c] = votes.get(c, 0) + 1
+            if hit / tot > (0.3 if fam in ("whip", "bow", "staff", "chain_sickle") else 0.45):
+                best = {}
+                for c, v in votes.items():
+                    k = min(ramp, key=lambda r: sum(w * (a - b) ** 2 for w, a, b in zip((3, 4, 2), r[2], c)))
+                    best[f"{k[0]}.{k[1]}"] = best.get(f"{k[0]}.{k[1]}", 0) + v
+                grid[gy + 1][gx + 1] = max(best, key=best.get)
+    refs = sorted({c for r in grid for c in r if c})
+    chars = dict(zip(refs, "ABCDEFGHIJKLMNPQRSTUVWXYZabcdefghijklmnpqrstuvwxyz0123456789"))
+    rows = []
+    for y in range(16):
+        row = ""
+        for x in range(16):
+            if grid[y][x]:
+                row += chars[grid[y][x]]
+            elif any(0 <= y + dy < 16 and 0 <= x + dx < 16 and grid[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                row += "o"
+            else:
+                row += "."
+        rows.append(row)
+    return rows, {v: k for k, v in chars.items()}
+
+
+REDRAWN = ("whip_", "staff_", "mire_boatman_weapon")       # weapons whose icon is read off the new model (the others keep their drawn icons)
 
 
 def icon_of(ident):
     """(rows, keys, sprite id) of the inventory icon."""
     d = R.DESIGNS[ident]
+    kept = SPRITES / TEX_DIR / "icon" / f"{ident}.yml"
+    if ident not in R.ICONS and kept.exists():      # drawn by hand to the 3D silhouette earlier: keep it
+        rows, keys = HI.load_band(f"weapon3d/icon/{ident}")
+        return rows, keys, f"{TEX_DIR}/icon/{ident}"
     if ident in R.ICONS:
         rows, keys = R.ICONS[ident]
         return rows, keys, f"item/weapon3d/icon/{ident}"
@@ -83,7 +147,15 @@ def build(ident, pal):
         m, comment = d["fn"]()
         states = []
         m.display = display(m, fam)
-        m.build(pal)
+        if "single" in d:                      # one of the pair, held in each hand; drawn from the pair's atlas
+            states = [d[k]() for k in ("single", "second") if k in d]
+            for one in states:
+                one.display = display(one, fam)
+            m.share_atlas(states, pal)
+        else:
+            m.build(pal)
+    if ident.startswith(REDRAWN):
+        R.ICONS[ident] = drawn_icon(m, fam, pal)
     m.ident = ident
     return m, states, comment
 
@@ -153,7 +225,12 @@ def yml_entry(ident):
         lines.append(f"    pulling: [weapon3d/{ident}_pulling_0, weapon3d/{ident}_pulling_1, weapon3d/{ident}_pulling_2]")
     lines += [f"    icon: {{sprite: {sid}}}", "    icon_contexts: [gui, fixed, on_shelf]"]
     lines += HW.tp_variant_yml("weapon3d", ident, d["family"])
-    lines += HW.offhand_yml("weapon3d", ident, d["family"], lines[3].split("textures: ", 1)[1])
+    tex = lines[3].split("textures: ", 1)[1]
+    lines += HW.offhand_yml("weapon3d", ident, d["family"], tex)
+    if "single" in d:
+        lines += ["    context_models:", f"      - {{when: {HW.HAND_CONTEXTS}, model: weapon3d/{ident}_main}}",
+                  f"  weapon/{ident}_offhand:", "    type: model", f"    model: weapon3d/{ident}_{'second' if 'second' in d else 'main'}",
+                  f"    textures: {tex}", f"    icon: {{sprite: {sid}}}", "    icon_contexts: [gui, fixed, on_shelf]"]
     return lines
 
 
@@ -196,8 +273,10 @@ def main(argv=None):
     ap.add_argument("--yml", action="store_true")
     a = ap.parse_args(argv)
     if a.yml:
-        for d in R.DESIGNS.values():      # designs register their redrawn icons (R.ICONS) when built
-            if d["family"] != "bow":
+        for ident, d in R.DESIGNS.items():      # designs register their redrawn icons (R.ICONS) when built
+            if ident.startswith(REDRAWN):
+                R.ICONS[ident] = ([], {})
+            elif d["family"] != "bow":
                 d["fn"]()
         patch_yml(set(R.DESIGNS))
         return

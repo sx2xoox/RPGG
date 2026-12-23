@@ -112,9 +112,10 @@ public final class ActionExecutor {
             case SkillAction.Show s -> runtime.show(s, ctx);
             case SkillAction.Drawn d -> {
                 if (d.arm()) ctx.caster().swingMainHand();
-                fx.play(d.book(), FxPlayer.anchor(d.book().at(), ctx), ctx.direction(), ctx.caster());
+                fx.play(d.book(), ctx);
             }
-            case SkillAction.Rubble r -> fx.rubble(r, ctx.caster().getLocation(), ctx.direction());
+            case SkillAction.Rain r -> fx.rain(r, FxPlayer.anchor(r.book().at(), ctx), ctx.direction());
+            case SkillAction.Rubble r -> fx.rubble(r, FxPlayer.anchor(r.at(), ctx), ctx.direction());
             case SkillAction.RemoveStatus r -> {
                 for (LivingEntity e : select(r.selector(), ctx)) combat.effects().removeStacks(e, r.effect(), r.stacks());
             }

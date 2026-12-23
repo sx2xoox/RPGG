@@ -50,7 +50,7 @@ public final class ElementFx {
         String name = p.particle();
         String color = p.color();
         boolean changed = false;
-        if (name != null && ELEMENTAL.contains(name)) {
+        if (name != null && ELEMENTAL.contains(name.toLowerCase(java.util.Locale.ROOT))) {
             name = PARTICLE.get(e);
             changed = true;
         }
@@ -68,7 +68,7 @@ public final class ElementFx {
         String name = h.particle();
         String color = h.color();
         boolean changed = false;
-        if (name != null && ELEMENTAL.contains(name)) {
+        if (name != null && ELEMENTAL.contains(name.toLowerCase(java.util.Locale.ROOT))) {
             name = PARTICLE.get(e);
             changed = true;
         }
@@ -76,7 +76,13 @@ public final class ElementFx {
             color = color(e);
             changed = true;
         }
-        return changed ? new Fx.Hit(name, color, h.count(), h.flash()) : h;
+        return changed ? new Fx.Hit(name, color, h.count(), book(h.flash(), e)) : h.flash() == null ? h : new Fx.Hit(name, color, h.count(), book(h.flash(), e));
+    }
+
+    /** Drawn effects painted in an element's colour take the new element's. */
+    public static Fx.Book book(Fx.Book b, Element e) {
+        if (b == null || e == null || !ELEMENT_COLORS.contains(b.look().color())) return b;
+        return b.with(b.look().color(color(e)));
     }
 
     public static Fx.Display display(Fx.Display d, Element e) {

@@ -275,11 +275,6 @@ public final class StanceController implements Listener {
             // every left click is stance input, vanilla melee families (greatsword, sword & shield, daggers) included:
             // the auto-exit must not fire while the player is swinging at something
             st.markActivity();
-            if (f.basic() == WeaponFamily.BasicAttack.MELEE) {
-                ClassDef c = classes.classOf(s).orElse(null);
-                if (c != null && Bukkit.getCurrentTick() - st.lastDrop() > 2) engine.meleeFx(s, c, f);
-                return;
-            }
             if (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING) return;
             // dropping an item also swings the arm; ignore that swing
             if (Bukkit.getCurrentTick() - st.lastDrop() <= 2) return;
@@ -314,11 +309,6 @@ public final class StanceController implements Listener {
         WeaponFamily f = classes.heldFamily(s);
         if (f == null) return;
         engine.state(s).markActivity(); // a vanilla melee hit is stance input too (see onInteract)
-        if (f.basic() == WeaponFamily.BasicAttack.MELEE) {
-            ClassDef c = classes.classOf(s).orElse(null);
-            if (c != null) engine.meleeFx(s, c, f);
-            return;
-        }
         if (f.basic() != WeaponFamily.BasicAttack.BOLT && f.basic() != WeaponFamily.BasicAttack.SWING) return;
         e.setCancelled(true);
         ClassDef c = classes.classOf(s).orElse(null);
@@ -326,7 +316,7 @@ public final class StanceController implements Listener {
     }
 
     /**
-     * Bow basic attack visual: a muzzle spark and a full-bright trail that follows the arrow, so the
+     * Bow basic attack visual: a muzzle flash and a drawn dart that rides the arrow, so the
      * shot reads at night and its line is visible to the party. Damage stays vanilla + combat.
      */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -340,14 +330,7 @@ public final class StanceController implements Listener {
         String color = c == null ? "uncommon" : c.color();
         org.bukkit.entity.Entity arrow = e.getProjectile();
         engine.fx().impact(p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(0.8)), color, 0.55);
-        for (int i = 1; i <= 24; i++) {
-            engine.fx().later(i, () -> {
-                if (arrow.isValid() && !arrow.isOnGround()) {
-                    engine.fx().glowMote(arrow.getLocation(), color, 9);
-                    engine.fx().glowMote(arrow.getLocation().add(0, 0.12, 0), "physical", 7);
-                }
-            });
-        }
+        engine.fx().escort(arrow, color);
     }
 
     /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */

@@ -1,0 +1,28 @@
+# Staff (deep): a great arm out of the dark curled round an open eye - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: ink.4
+  B: steel.1
+  C: steel.3
+  D: vio.0
+  E: vio.2
+  F: vio.3
+  G: vio.4
+  H: vio.5
+pixels: |
+  .........oooo...
+  ........oGGGGo..
+  ......ooGEoEFGo.
+  .....oGoCooooFGo
+  ....oGo.oEHEoEGo
+  ....oGo.oHHHooEo
+  ....oGFooGGGoEGo
+  .....oGooEGEoEGo
+  .....oEAEoooEGo.
+  ....oAFFFFEEGo..
+  ...oABGoooGGo...
+  ..oAAoo...oo....
+  .oAAo...........
+  oDDo............
+  oDo.............
+  .o..............

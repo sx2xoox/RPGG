@@ -402,9 +402,17 @@ public final class SkillParser implements ContentParser<SkillDef> {
                 Fx.Book b = fx.book(ctx, a);
                 yield b == null ? null : new SkillAction.Drawn(b, ctx.bool(a, "arm", false));
             }
-            case "rubble" -> new SkillAction.Rubble(positive(ctx, a, "radius", 4, 12),
-                    FxParser.nonNegative(ctx, a, "angle", 90, 360), FxParser.intIn(ctx, a, "count", 9, 1, 24),
-                    FxParser.intIn(ctx, a, "ticks", 16, 8, 100));
+            case "rubble" -> new SkillAction.Rubble("ice".equals(lower(a.getString("art", "rock"))) ? "ice" : "rock",
+                    a.getString("color", "stone"), positive(ctx, a, "radius", 4, 16),
+                    FxParser.nonNegative(ctx, a, "angle", 90, 360), FxParser.intIn(ctx, a, "count", 9, 1, 40),
+                    FxParser.intIn(ctx, a, "lanes", 3, 1, 16), positive(ctx, a, "size", 1, 4), FxParser.intIn(ctx, a, "ticks", 16, 6, 100),
+                    FxParser.intIn(ctx, a, "step", 2, 0, 10), FxParser.intIn(ctx, a, "delay", 0, 0, 60),
+                    ctx.enumValue(a, "at", Fx.At.class, Fx.At.CASTER));
+            case "rain" -> {
+                Fx.Book b = fx.book(ctx, a);
+                yield b == null ? null : new SkillAction.Rain(b, positive(ctx, a, "radius", 3, 16),
+                        FxParser.intIn(ctx, a, "count", 3, 1, 12), FxParser.intIn(ctx, a, "over", 6, 0, 60));
+            }
             case "sound" -> {
                 Fx.Sound snd = fx.sound(ctx, a);
                 yield snd == null ? null : new SkillAction.Sound(snd);

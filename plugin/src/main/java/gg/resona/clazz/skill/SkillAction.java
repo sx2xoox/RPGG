@@ -158,10 +158,25 @@ public sealed interface SkillAction {
     }
 
     /**
-     * The ground itself breaks open ahead of the caster: pieces of the very blocks there jut out in a wave running
-     * outward over the cone, then sink back. Pure visual, no block changes.
+     * Shards of rock (or ice) burst out of the ground ahead of the caster, row after row outward over the cone, stand
+     * for a moment and sink back. Pure visual, no block changes.
+     *
+     * @param art   {@code rock} or {@code ice}
+     * @param color tone of the shards
+     * @param count shards in all, spread over {@code lanes} lines from the caster outward (angle 360: all around)
+     * @param size  height of the outermost shards in blocks (about)
+     * @param ticks how long each stands
+     * @param step  ticks between rows
      */
-    record Rubble(double radius, double angle, int count, int ticks) implements SkillAction {
+    record Rubble(String art, String color, double radius, double angle, int count, int lanes, double size, int ticks,
+                  int step, int delay, Fx.At at) implements SkillAction {
+    }
+
+    /**
+     * The same drawing {@code count} times at random places of a disc, spread over {@code over} ticks: falling arrows,
+     * lightning, drifting poison.
+     */
+    record Rain(Fx.Book book, double radius, int count, int over) implements SkillAction {
     }
 
     /** Pure audio. */

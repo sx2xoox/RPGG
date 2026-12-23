@@ -16,7 +16,7 @@ piercing_shot:
     pierce: -1
     hit_radius: 0.45
     max_distance: 32
-    trail: {particle: crit, count: 5, spread: 0.06}
+    trail: {particle: dust, color: primary, count: 1}
   on_cast:
     - type: sound
       sound: item.crossbow.shoot
@@ -28,6 +28,8 @@ piercing_shot:
       volume: 0.5
       pitch: 1.8
       at: caster
+    - {type: drawn, book: beam, color: primary, scale: 1.76, length: 7, hold: 2, y: 1.35, forward: 0.8, aim: 1}
+    - {type: drawn, book: wave, color: primary, scale: 0.9, y: 1.35, forward: 1.2, pitch: 90, aim: 1}
   actions:
     - type: damage
       target: primary
@@ -55,13 +57,15 @@ rapid_volley:
     max_distance: 26
     volleys: 4
     volley_interval: 3
-    trail: {particle: crit, count: 1}
+    trail: {particle: dust, color: uncommon, count: 1}
   on_cast:
     - type: sound
       sound: entity.arrow.shoot
       volume: 0.9
       pitch: 1.4
       at: caster
+    - {type: drawn, book: nick, color: uncommon, scale: 1.3, y: 1.3, roll: 10, follow: true}
+    - {type: drawn, book: lane, color: uncommon, scale: 1.0, length: 5, y: 1.3, forward: 0.8, aim: 1}
   actions:
     - type: damage
       target: primary
@@ -99,30 +103,21 @@ shadow_leap:
       area: {radius: 3, at: caster}
       effect: chill
       duration: 2
-    - type: particles
-      particle: large_smoke
-      shape: burst
-      count: 24
-      spread: 0.6
-      speed: 0.02
-      y: 0.8
     - type: sound
       sound: entity.illusioner.mirror_move
       volume: 0.8
       pitch: 1.4
+    - {type: drawn, book: puff, color: dim, scale: 2.6, y: 0.9, hold: 2}
+    - {type: drawn, book: puff, color: shade, scale: 2.0, y: 0.5, hold: 2, delay: 2}
+    - {type: drawn, book: wave, color: shade, scale: 3}
+    - {type: drawn, book: streak, color: uncommon, scale: 3.0, length: 5, y: 0.12, turn: 180}
   actions:
     - type: status
       target: self
       effect: haste
       duration: 3
-    - type: particles
-      particle: dust
-      color: uncommon
-      size: 1.0
-      shape: ring
-      radius: 0.8
-      points: 12
-      y: 0.1
+    - {type: drawn, book: wave, color: uncommon, scale: 1.4}
+    - {type: drawn, book: aura, color: uncommon, scale: 1.16, tall: 1.1, y: 0, hold: 2, stay: 12, follow: true}
 
 venom_arrow:
   class: seeker
@@ -166,14 +161,8 @@ venom_arrow:
         - type: status
           effect: weaken
           duration: 2
-        - type: particles
-          particle: dust
-          color: uncommon
-          size: 1.8
-          shape: burst
-          count: 18
-          spread: 1.4
-          y: 0.5
+        - {type: rain, book: puff, color: venom, scale: 2.0, radius: 2.4, count: 2, over: 6, y: 0.8, hold: 2, rise: 0.8}
+        - {type: drawn, book: wave, color: venom, scale: 3.5, at: origin}
     - type: sound
       sound: entity.splash_potion.break
       volume: 0.8
@@ -196,14 +185,8 @@ arrow_rain:
       volume: 1.0
       pitch: 0.6
       at: caster
-    - type: particles
-      particle: crit
-      shape: burst
-      count: 12
-      spread: 0.2
-      speed: 0.4
-      at: caster
-      y: 2.0
+    - {type: drawn, book: beam, color: uncommon, scale: 1.92, length: 6, hold: 2, y: 1.6, pitch: -62, forward: 0.3}
+    - {type: drawn, book: dart, color: uncommon, scale: 1.4, y: 2, pitch: -70, hold: 2, stay: 8, travel: 9}
   actions:
     - type: zone
       radius: 4.5
@@ -215,29 +198,12 @@ arrow_rain:
         - type: damage
           coefficient: {base: 0.35, per_rank: 0.04}
           hit: {particle: crit, count: 3}
-        - type: particles
-          particle: crit
-          shape: burst
-          count: 46
-          spread: 2.4
-          y: 3.2
-        - type: particles
-          particle: dust
-          color: uncommon
-          size: 1.4
-          shape: wave
-          radius: 4.5
-          y: 0.15
-        - type: particles
-          particle: enchanted_hit
-          shape: burst
-          count: 10
-          spread: 2.2
-          y: 0.3
         - type: sound
           sound: entity.arrow.hit
           volume: 0.6
           pitch: 1.0
+        - {type: rain, book: dart, color: uncommon, scale: 1.5, radius: 4.0, count: 5, over: 6, y: 6.5, pitch: 90, hold: 2, stay: 5, rise: -6.3}
+        - {type: rain, book: impact, color: uncommon, scale: 0.9, radius: 3.8, count: 2, over: 5, y: 0.4, delay: 5}
 
 snare_trap:
   class: seeker
@@ -281,14 +247,6 @@ snare_trap:
           area: {radius: 2.2}
           effect: bleed
           duration: 4
-        - type: particles
-          particle: dust
-          color: uncommon
-          size: 1.6
-          shape: ring
-          radius: 1.8
-          points: 18
-          y: 0.2
         - type: sound
           sound: block.tripwire.click_on
           volume: 1.0
@@ -297,6 +255,12 @@ snare_trap:
           sound: entity.player.attack.crit
           volume: 0.8
           pitch: 0.8
+        - {type: drawn, book: sigil_snare, color: uncommon, scale: 2.2, hold: 2, stay: 14, at: origin, spin: 60}
+        - {type: drawn, book: wave, color: uncommon, scale: 2.2, at: origin}
+        - {type: drawn, book: burst, color: uncommon, scale: 1.8, y: 0.7, at: origin}
+        - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 0}
+        - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 120}
+        - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 240}
 
 hunters_mark:
   class: seeker
@@ -319,27 +283,14 @@ hunters_mark:
       effect: shock
       duration: [5, 5.5, 6, 6.5, 7]
       stacks: 2
-    - type: particles
-      particle: dust
-      color: warning
-      size: 1.2
-      shape: ring
-      radius: 0.7
-      points: 14
-      at: primary
-      y: 2.3
-    - type: particles
-      particle: glow
-      shape: burst
-      count: 8
-      spread: 0.3
-      at: primary
-      y: 1.2
     - type: sound
       sound: block.amethyst_block.chime
       volume: 1.0
       pitch: 1.6
       at: caster
+    - {type: drawn, book: sigil_hunt, color: hp, scale: 1.0, hold: 2, stay: 30, at: primary, y: 1.3, pitch: 90, forward: 1.0, billboard: true, grow: 0.8}
+    - {type: drawn, book: wave, color: warning, scale: 1.3, at: primary}
+    - {type: drawn, book: flare, color: hp, scale: 1.2, y: 1.3, at: primary}
 
 explosive_arrow:
   class: seeker
@@ -379,27 +330,12 @@ explosive_arrow:
       area: {radius: 4}
       strength: 0.6
       vertical: 0.3
-    - type: particles
-      particle: explosion
-      shape: burst
-      count: 3
-      spread: 0.8
-      y: 0.5
-    - type: particles
-      particle: flame
-      shape: sphere
-      radius: 2.8
-      points: 64
-      speed: 0.02
-      y: 0.6
-    - type: particles
-      particle: dust
-      color: fire
-      size: 1.8
-      shape: wave
-      radius: 4
-      y: 0.15
     - type: sound
       sound: entity.generic.explode
       volume: 0.9
       pitch: 1.2
+    - {type: drawn, book: boom, color: fire, scale: 3.6, y: 1.0, hold: 2, at: origin}
+    - {type: drawn, book: wave, color: fire, scale: 4, at: origin}
+    - {type: drawn, book: wave, color: gold, scale: 4, delay: 3, at: origin}
+    - {type: drawn, book: puff, color: dim, scale: 2.6, y: 1.6, hold: 2, delay: 7, at: origin}
+    - {type: rubble, radius: 3.4, angle: 360, count: 8, lanes: 8, size: 0.7, at: origin}

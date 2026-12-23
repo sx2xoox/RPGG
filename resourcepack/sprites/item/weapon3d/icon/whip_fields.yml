@@ -1,0 +1,28 @@
+# Band whip (fields): coiled plaited calf leather, twine bindings and cracker, wrapped hickory stock - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: ash.4
+  B: gold.2
+  C: leather.1
+  D: parch.2
+  E: parch.3
+  F: wood.1
+  G: wood.2
+  H: wood.3
+pixels: |
+  ........oooo....
+  .......oGGHGo...
+  ......oDACCCGo..
+  .....oHCDooCCCo.
+  ....oHCoo.oCHCo.
+  ...ooHCo...oBEo.
+  ..oEoHCo...oHBo.
+  .oEEoCCHoooHCo..
+  .oEooGoCCHECHo..
+  ..oEGo.oooDCCo..
+  ...oo.....oHo...
+  .........oCHo...
+  .........oHCo...
+  ........oFBo....
+  .........oGo....
+  ..........o.....

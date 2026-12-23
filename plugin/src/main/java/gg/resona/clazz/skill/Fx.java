@@ -54,10 +54,10 @@ public final class Fx {
     }
 
     /**
-     * A drawn effect played frame by frame (art: {@code resona:fx/slash/<name>_<frame>}, tools/pack/art/slash_fx.py).
-     * The model lies flat with its pivot on the anchor and its blade pointing ahead, and sweeps left to right.
+     * A drawn effect: one display whose picture changes every {@code hold} ticks ({@code fx/slash/<name>_<frame>}, drawn by
+     * tools/pack/art/slash_fx.py). The pictures are colourless; {@code look} colours them.
      *
-     * @param frames   number of drawn frames
+     * @param frames   number of drawn frames, 0 = all the drawing has ({@link gg.resona.clazz.engine.Flipbook})
      * @param hold     ticks each frame stays
      * @param scale    1 = the art reaches one block (slashes) from the pivot
      * @param y        pivot height above the anchor
@@ -71,13 +71,90 @@ public final class Fx {
      * @param billboard always faces the viewer (impacts)
      */
     public record Book(String name, int frames, int hold, float scale, double y, double forward, double pitch,
-                       double roll, double turn, double aim, int delay, boolean follow, boolean billboard, At at) {
+                       double roll, double turn, double aim, int delay, boolean follow, boolean billboard, At at, Look look) {
+
+        /** A plain drawing in {@code color} at {@code scale}. */
+        public static Book of(String name, String color, double scale) {
+            return new Book(name, 0, 1, (float) scale, 0, 0, 0, 0, 0, 0, 0, false, false, At.CASTER, Look.of(color));
+        }
+
         public String model(int frame) {
             return "fx/slash/" + name + "_" + frame;
         }
+
+        public Book named(String other, double roll) {
+            return new Book(other, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, look);
+        }
+
+        public Book with(Look l) {
+            return new Book(name, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, l);
+        }
+
+        public Book place(double y, double forward, double roll) {
+            return new Book(name, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, look);
+        }
+
+        public Book play(int hold, int delay, boolean follow, boolean billboard) {
+            return new Book(name, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, at, look);
+        }
     }
 
-    /** Burst drawn on every entity an action affects; {@code flash} replaces the layered burst with a drawn impact. */
+    /**
+     * Colour, proportions and motion of a {@link Book}.
+     *
+     * @param color  palette colour (or a tone of {@link gg.resona.clazz.engine.Tone})
+     * @param wide   width multiplier (the caster's left-right)
+     * @param tall   height multiplier
+     * @param length blocks along the aim for drawings that run forward, 0 = {@code scale}
+     * @param stay   ticks the drawing rests on its fullest frame (areas, shields); looping drawings keep running
+     * @param grow   size reached at the end, as a multiple of {@code scale}
+     * @param spin   degrees turned over its life
+     * @param travel blocks flown along the aim over its life
+     * @param rise   blocks climbed over its life
+     * @param side   blocks to the caster's right
+     * @param link   runs from the caster's hand to the target
+     * @param ahead  blocks the pivot moves along the aim ({@code forward} of a drawing that faces the viewer brings it
+     *               towards the viewer instead)
+     */
+    public record Look(String color, double wide, double tall, double length, int stay, double grow, double spin,
+                       double travel, double rise, double side, boolean link, double ahead) {
+
+        public Look(String color, double wide, double tall, double length, int stay, double grow, double spin,
+                    double travel, double rise, double side, boolean link) {
+            this(color, wide, tall, length, stay, grow, spin, travel, rise, side, link, 0);
+        }
+
+        public static Look of(String color) {
+            return new Look(color, 1, 1, 0, 0, 1, 0, 0, 0, 0, false);
+        }
+
+        public Look color(String c) {
+            return new Look(c, wide, tall, length, stay, grow, spin, travel, rise, side, link, ahead);
+        }
+
+        public Look size(double wide, double tall, double length) {
+            return new Look(color, wide, tall, length, stay, grow, spin, travel, rise, side, link, ahead);
+        }
+
+        public Look stay(int ticks) {
+            return new Look(color, wide, tall, length, ticks, grow, spin, travel, rise, side, link, ahead);
+        }
+
+        /** Moves the pivot {@code blocks} along the aim. */
+        public Look ahead(double blocks) {
+            return new Look(color, wide, tall, length, stay, grow, spin, travel, rise, side, link, blocks);
+        }
+
+        public Look move(double grow, double spin, double travel, double rise) {
+            return new Look(color, wide, tall, length, stay, grow, spin, travel, rise, side, link, ahead);
+        }
+
+        public boolean moves() {
+            return grow != 1 || spin != 0 || travel != 0 || rise != 0;
+        }
+    }
+
+    /** Burst drawn on every entity an action affects; {@code flash} replaces the automatic one. */
     public record Hit(String particle, String color, int count, Book flash) {
         public Hit(String particle, String color, int count) {
             this(particle, color, count, null);

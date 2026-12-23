@@ -1,4 +1,4 @@
-# Crow Beaks: hooked glossy black beak blades, feathered guards, crow-skull pommels with a glowing eye - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+# Daggers: hooked glossy black beaks, feather ruff, a glowing eye, one in each hand - 16x16 inventory icon (tools/pack/art/band_weapons.py)
 keys:
   o: ink.1
   L: ink.3

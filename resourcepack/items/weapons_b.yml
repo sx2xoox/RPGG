@@ -11,50 +11,49 @@ items:
     type: model
     model: weapon3d/staff_fields
     textures: {"0": {sprite: item/weapon3d/staff_fields}, particle: {sprite: item/weapon_b/staff_fields}}
-    icon: {sprite: item/weapon_b/staff_fields}
+    icon: {sprite: item/weapon3d/icon/staff_fields}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/staff_rustwood:
     type: model
     model: weapon3d/staff_rustwood
     textures: {"0": {sprite: item/weapon3d/staff_rustwood}, particle: {sprite: item/weapon_b/staff_rustwood}}
-    icon: {sprite: item/weapon_b/staff_rustwood}
+    icon: {sprite: item/weapon3d/icon/staff_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/staff_dunes:
     type: model
     model: weapon3d/staff_dunes
     textures: {"0": {sprite: item/weapon3d/staff_dunes}, particle: {sprite: item/weapon_b/staff_dunes}}
-    icon: {sprite: item/weapon_b/staff_dunes}
+    icon: {sprite: item/weapon3d/icon/staff_dunes}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/staff_tundra:
     type: model
     model: weapon3d/staff_tundra
     textures: {"0": {sprite: item/weapon3d/staff_tundra}, particle: {sprite: item/weapon_b/staff_tundra}}
-    icon: {sprite: item/weapon_b/staff_tundra}
+    icon: {sprite: item/weapon3d/icon/staff_tundra}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/staff_mire:
     type: model
     model: weapon3d/staff_mire
     textures: {"0": {sprite: item/weapon3d/staff_mire}, particle: {sprite: item/weapon_b/staff_mire}}
-    icon: {sprite: item/weapon_b/staff_mire}
+    icon: {sprite: item/weapon3d/icon/staff_mire}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/staff_deep:
     type: model
     model: weapon3d/staff_deep
     textures: {"0": {sprite: item/weapon3d/staff_deep}, particle: {sprite: item/weapon_b/staff_deep}}
-    icon: {sprite: item/weapon_b/staff_deep}
+    icon: {sprite: item/weapon3d/icon/staff_deep}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/staff_belfry:
     type: model
     model: weapon3d/staff_belfry
     textures: {"0": {sprite: item/weapon3d/staff_belfry}, particle: {sprite: item/weapon_b/staff_belfry}}
-    icon: {sprite: item/weapon_b/staff_belfry}
+    icon: {sprite: item/weapon3d/icon/staff_belfry}
     icon_contexts: [gui, fixed, on_shelf]
-  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/staff_resonant:
     type: model
-    model: hero/staff_resonant
-    textures: {"0": {sprite: item/hero/3d/staff_resonant}, particle: {sprite: item/weapon_b/staff_resonant}}
-    icon: {sprite: item/hero/icon/staff_resonant}
+    model: weapon3d/staff_resonant
+    textures: {"0": {sprite: item/weapon3d/staff_resonant}, particle: {sprite: item/weapon_b/staff_resonant}}
+    icon: {sprite: item/weapon3d/icon/staff_resonant}
     icon_contexts: [gui, fixed, on_shelf]
   # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/bellstaff_fields:
@@ -187,12 +186,11 @@ items:
     textures: {"0": {sprite: item/weapon3d/tome_mire}, particle: {sprite: item/weapon_b/tome_mire}}
     icon: {sprite: item/weapon_b/tome_mire}
     icon_contexts: [gui, fixed, on_shelf]
-  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/tome_deep:
     type: model
-    model: hero/tome_deep
-    textures: {"0": {sprite: item/hero/3d/tome_deep}, particle: {sprite: item/weapon_b/tome_deep}}
-    icon: {sprite: item/hero/icon/tome_deep}
+    model: weapon3d/tome_deep
+    textures: {"0": {sprite: item/weapon3d/tome_deep}, particle: {sprite: item/weapon_b/tome_deep}}
+    icon: {sprite: item/weapon3d/icon/tome_deep}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/tome_belfry:
     type: model

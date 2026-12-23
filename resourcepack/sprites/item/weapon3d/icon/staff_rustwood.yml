@@ -1,0 +1,31 @@
+# Staff (rustwood): a mill wheel with a lamp burning in its hub, driven by a bronze pinion - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: bronze.3
+  B: fire.2
+  C: gold.1
+  D: gold.2
+  E: ink.4
+  F: ink.5
+  G: rust.1
+  H: rust.2
+  I: rust.3
+  J: wood.0
+  K: wood.2
+pixels: |
+  .........ooo....
+  .......ooIIIoo..
+  ......oHIGGGIIo.
+  ......oIGDoDGHo.
+  .....oIIoDAADGIo
+  ......oIDDBAoGIo
+  .....oHIGoDADGIo
+  ......oIHGDoGIo.
+  .....oAFIIIIIHo.
+  ....oDFFDEDIoo..
+  ...oDHooCDDo....
+  ..ooFFo.ooo.....
+  .oFFoo..........
+  oJKFo...........
+  oJKo............
+  .oo.............

@@ -90,17 +90,8 @@ public final class SkillRuntime {
         UUID owner = ctx.caster().getUniqueId();
         Location at = ctx.origin().clone();
         if (d.telegraph() != null && d.telegraphRadius() > 0) {
-            for (int t = 0; t < d.ticks(); t += 5) {
-                int step = t;
-                Runnable draw = () -> {
-                    // the ring closes in as the impact approaches
-                    double r = d.telegraphRadius() * (1 - 0.35 * step / Math.max(1.0, d.ticks()));
-                    exec.fx().ring(d.telegraph(), at, d.telegraphRadius());
-                    if (step > 0) exec.fx().ring(d.telegraph(), at, r);
-                };
-                if (t == 0) draw.run();
-                else later(owner, t, draw);
-            }
+            exec.fx().warn(Sketch.sigil(ctx.skill().classId(), ctx.skill().id()), Sketch.color(Sketch.name(d.telegraph()), d.telegraph().color()),
+                    at, d.telegraphRadius(), d.ticks());
         }
         later(owner, d.ticks(), () -> {
             if (ctx.valid()) exec.run(d.actions(), ctx);
@@ -231,6 +222,9 @@ public final class SkillRuntime {
         final Vector vel;
         final Set<UUID> hit = new HashSet<>();
         final ItemDisplay display;
+        /** Drawn body and tail, beside or instead of the model. */
+        ItemDisplay drawn;
+        Fx.Book flight;
         final List<SkillAction> actions;
         double travelled;
         int hits;
@@ -248,6 +242,11 @@ public final class SkillRuntime {
             this.pos = pos;
             this.vel = vel;
             this.display = display;
+        }
+
+        void removeDisplays() {
+            if (display != null && display.isValid()) display.remove();
+            if (drawn != null && drawn.isValid()) drawn.remove();
         }
     }
 
@@ -294,7 +293,12 @@ public final class SkillRuntime {
         if (projectiles.size() >= MAX_PROJECTILES) return;
         if (projectileCount(ctx.caster().getUniqueId()) >= MAX_PROJECTILES_PER_CASTER) return;
         ItemDisplay d = spec.display() == null ? null : exec.fx().display(spec.display(), start);
-        projectiles.add(new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions));
+        ProjectileRun run = new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions);
+        if (spec.display() == null || !spec.display().spin()) { // a spinning model (a thrown fan) is its own picture
+            run.flight = Sketch.flight(spec.trail(), "seeker".equals(ctx.skill().classId()), spec.hitRadius());
+            run.drawn = exec.fx().flight(run.flight, start, dir);
+        }
+        projectiles.add(run);
     }
 
     /** Safety limit on the way back (ticks); the projectile is dropped if it cannot reach the caster. */
@@ -398,6 +402,7 @@ public final class SkillRuntime {
                 break;
             }
         }
+        if (!p.done && p.drawn != null) exec.fx().fly(p.drawn, p.flight, p.pos, p.vel, p.age);
         if (!p.done && p.display != null) FxPlayer.moveDisplay(p.display, p.pos, p.spec.display(), p.age, p.vel);
     }
 
@@ -413,6 +418,8 @@ public final class SkillRuntime {
         final long armed;
         final ItemDisplay display;
         final Set<UUID> inside = new HashSet<>();
+        /** The drawn circle under the area. */
+        ItemDisplay sigil;
         long nextPulse;
         int triggers;
         boolean done;
@@ -462,12 +469,18 @@ public final class SkillRuntime {
         long duration = Math.round(z.duration().at(ctx.rank()) * 20);
         ItemDisplay d = z.display() == null ? null : exec.fx().display(z.display(), center);
         long first = z.trigger() == SkillAction.Zone.Trigger.PULSE ? tick : tick + z.armTicks();
-        zones.add(new ZoneRun(z, ctx.withOrigin(center), center, follow, tick, tick + duration, tick + z.armTicks(), d, first));
+        ZoneRun run = new ZoneRun(z, ctx.withOrigin(center), center, follow, tick, tick + duration, tick + z.armTicks(), d, first);
+        if (z.ring() != null) {
+            run.sigil = exec.fx().sigil(Sketch.sigil(ctx.skill().classId(), ctx.skill().id()), Sketch.color(Sketch.name(z.ring()), z.ring().color()),
+                    center, z.radius(), (int) duration);
+        }
+        zones.add(run);
     }
 
     private void end(ZoneRun r) {
         r.done = true;
         if (r.display != null && r.display.isValid()) r.display.remove();
+        if (r.sigil != null && r.sigil.isValid()) r.sigil.remove();
     }
 
     private void tickZone(ZoneRun z) {
@@ -489,9 +502,14 @@ public final class SkillRuntime {
             z.center.setX(l.getX());
             z.center.setY(l.getY());
             z.center.setZ(l.getZ());
+            if (z.sigil != null && z.sigil.isValid()) {
+                Location to = z.center.clone().add(0, 0.07, 0);
+                to.setYaw(z.sigil.getYaw());
+                to.setPitch(0);
+                if (to.distanceSquared(z.sigil.getLocation()) > 1e-4) z.sigil.teleport(to);
+            }
         }
         long age = tick - z.start;
-        if (z.spec.ring() != null && age % 10 == 0) exec.fx().ring(z.spec.ring(), z.center, z.spec.radius());
         if (z.display != null && (z.follow != null || z.spec.display().spin())) {
             FxPlayer.moveDisplay(z.display, z.center, z.spec.display(), age, null);
         }
@@ -564,7 +582,7 @@ public final class SkillRuntime {
             for (Iterator<ProjectileRun> it = projectiles.iterator(); it.hasNext(); ) {
                 ProjectileRun p = it.next();
                 if (p.done) {
-                    if (p.display != null && p.display.isValid()) p.display.remove();
+                    p.removeDisplays();
                     it.remove();
                 }
             }
@@ -625,9 +643,7 @@ public final class SkillRuntime {
 
     public void clear() {
         pending.clear();
-        for (ProjectileRun p : projectiles) {
-            if (p.display != null && p.display.isValid()) p.display.remove();
-        }
+        for (ProjectileRun p : projectiles) p.removeDisplays();
         projectiles.clear();
         for (ZoneRun z : zones) end(z);
         zones.clear();

@@ -27,26 +27,13 @@ holy_smite:
     - type: heal
       target: self
       percent: {base: 0.03, per_rank: 0.005}
-    - type: particles
-      particle: dust
-      color: holy
-      size: 1.8
-      shape: slash
-      radius: 3.9
-      angle: 90
-      y: 1.05
-    - type: particles
-      particle: end_rod
-      shape: arc
-      radius: 2.4
-      angle: 90
-      points: 9
-      speed: 0.02
-      y: 1.1
     - type: sound
       sound: block.bell.use
       volume: 0.7
       pitch: 1.4
+    - {type: drawn, book: slash, color: holy, scale: 4, y: 1.1, roll: 14, follow: true, arm: true}
+    - {type: drawn, book: cone, color: holy, scale: 4, wide: 0.84}
+    - {type: drawn, book: flare, color: holy, scale: 1.6, y: 1.2, ahead: 2.6}
 
 healing_chant:
   class: cantor
@@ -71,24 +58,6 @@ healing_chant:
       target: primary
       effect: regen
       duration: 4
-    - type: particles
-      particle: end_rod
-      shape: spiral
-      radius: 0.8
-      height: 2.2
-      turns: 2
-      points: 26
-      at: primary
-      y: 0
-    - type: particles
-      particle: dust
-      color: set
-      size: 1.2
-      shape: ring
-      radius: 1.0
-      points: 14
-      at: primary
-      y: 0.1
     - type: sound
       sound: block.amethyst_block.chime
       volume: 1.0
@@ -99,6 +68,9 @@ healing_chant:
       volume: 0.6
       pitch: 1.5
       at: primary
+    - {type: drawn, book: sigil_bell, color: set, scale: 1.4, hold: 2, stay: 18, at: primary, spin: 60}
+    - {type: drawn, book: aura, color: set, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 20, at: primary}
+    - {type: drawn, book: flare, color: holy, scale: 1.4, y: 1.2, at: primary}
 
 bell_of_judgment:
   class: cantor
@@ -133,36 +105,6 @@ bell_of_judgment:
           area: {radius: 3.5}
           effect: stun
           duration: [1, 1, 1.25, 1.25, 1.5]
-        - type: particles
-          particle: dust
-          color: holy
-          size: 1.8
-          shape: pillar
-          radius: 1.3
-          height: 5
-          y: 0.1
-        - type: particles
-          particle: dust
-          color: gold
-          size: 1.7
-          shape: wave
-          radius: 3.5
-          y: 0.15
-        - type: particles
-          particle: firework
-          shape: ring
-          radius: 3.2
-          points: 28
-          speed: 0.05
-          y: 0.3
-        - type: particles
-          particle: dust
-          color: gold
-          size: 2.0
-          shape: burst
-          count: 30
-          spread: 1.2
-          y: 1.2
         - type: sound
           sound: block.bell.use
           volume: 1.2
@@ -171,6 +113,16 @@ bell_of_judgment:
           sound: entity.lightning_bolt.impact
           volume: 0.5
           pitch: 1.4
+        - {type: drawn, book: pillar, color: holy, scale: 3.47, tall: 1.54, y: 0, hold: 2, at: origin}
+        - {type: drawn, book: flare, color: holy, scale: 3.0, y: 1.5, at: origin}
+        - {type: drawn, book: wave, color: gold, scale: 3.5, at: origin}
+        - {type: drawn, book: wave, color: holy, scale: 3.5, delay: 4, at: origin}
+        - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: -150, at: origin}
+        - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: -90, at: origin}
+        - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: -30, at: origin}
+        - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: 30, at: origin}
+        - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: 90, at: origin}
+        - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: 150, at: origin}
 
 warding_toll:
   class: cantor
@@ -189,27 +141,6 @@ warding_toll:
       percent: {base: 0.06, per_rank: 0.01}
       duration: 8
       hit: {particle: end_rod, count: 6}
-    - type: particles
-      particle: dust
-      color: set
-      size: 1.6
-      shape: ring
-      radius: 2.5
-      y: 0.3
-    - type: particles
-      particle: dust
-      color: set
-      size: 1.3
-      shape: ring
-      radius: 5
-      y: 0.3
-    - type: particles
-      particle: dust
-      color: set
-      size: 1.0
-      shape: ring
-      radius: 7.5
-      y: 0.3
     - type: sound
       sound: block.bell.resonate
       volume: 1.0
@@ -218,6 +149,11 @@ warding_toll:
       sound: block.amethyst_block.chime
       volume: 1.0
       pitch: 0.9
+    - {type: drawn, book: wave, color: set, scale: 3.0}
+    - {type: drawn, book: wave, color: set, scale: 5.5, delay: 4}
+    - {type: drawn, book: wave, color: set, scale: 8, delay: 8}
+    - {type: drawn, book: bubble, color: set, scale: 1.5, y: 1.0, hold: 2, stay: 16, follow: true}
+    - {type: drawn, book: sigil_bell, color: set, scale: 2.4, hold: 2, stay: 18, follow: true}
 
 purify:
   class: cantor
@@ -239,26 +175,15 @@ purify:
       coefficient: {base: 0.6, per_rank: 0.06}
       percent: 0.03
       hit: {particle: end_rod, count: 10}
-    - type: particles
-      particle: totem_of_undying
-      shape: burst
-      count: 20
-      spread: 0.4
-      speed: 0.2
-      at: primary
-      y: 1.0
-    - type: particles
-      particle: wax_off
-      shape: sphere
-      radius: 1.0
-      points: 20
-      at: primary
-      y: 1.0
     - type: sound
       sound: block.beacon.power_select
       volume: 0.7
       pitch: 1.6
       at: primary
+    - {type: drawn, book: pillar, color: holy, scale: 1.87, tall: 1.43, y: 0, hold: 2, at: primary}
+    - {type: drawn, book: flare, color: holy, scale: 1.9, y: 1.2, at: primary}
+    - {type: drawn, book: bubble, color: holy, scale: 1.2, y: 1.0, hold: 2, stay: 5, at: primary}
+    - {type: drawn, book: wave, color: set, scale: 1.7, at: primary}
 
 resonance_hymn:
   class: cantor
@@ -294,16 +219,11 @@ resonance_hymn:
           who: allies
           effect: empower
           duration: 2
-        - type: particles
-          particle: note
-          shape: ring
-          radius: 2.5
-          points: 8
-          y: 2.0
         - type: sound
           sound: block.note_block.chime
           volume: 0.5
           pitch: 1.2
+        - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
 
 echo_wave:
   class: cantor
@@ -330,22 +250,6 @@ echo_wave:
       area: {shape: line, length: 12, width: 3, at: caster, include_self: false}
       coefficient: {base: 0.5, per_rank: 0.05}
       hit: {particle: happy_villager, count: 6}
-    - type: particles
-      particle: sonic_boom
-      shape: line
-      length: 11
-      points: 5
-      y: 1.1
-    - type: particles
-      particle: dust
-      color: set
-      size: 1.7
-      shape: line
-      length: 12
-      radius: 1.5
-      points: 40
-      spread: 0.15
-      y: 1.0
     - type: sound
       sound: entity.warden.sonic_boom
       volume: 0.4
@@ -354,6 +258,11 @@ echo_wave:
       sound: block.bell.use
       volume: 0.8
       pitch: 1.0
+    - {type: drawn, book: gust, color: set, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4, delay: 0}
+    - {type: drawn, book: gust, color: holy, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4, delay: 3}
+    - {type: drawn, book: gust, color: set, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4, delay: 6}
+    - {type: drawn, book: streak, color: set, scale: 3.4, length: 12, y: 0.12, hold: 2}
+    - {type: drawn, book: wave, color: set, scale: 1.5, y: 1.1, forward: 1, pitch: 90}
 
 guardian_totem:
   class: cantor
@@ -394,14 +303,10 @@ guardian_totem:
           coefficient: {base: 0.4, per_rank: 0.05}
           element: holy
           hit: {particle: end_rod, count: 3}
-        - type: particles
-          particle: end_rod
-          shape: ring
-          radius: 1.0
-          points: 10
-          speed: 0.03
-          y: 1.6
         - type: sound
           sound: block.bell.use
           volume: 0.4
           pitch: 1.8
+        - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
+        - {type: drawn, book: flare, color: holy, scale: 1.4, y: 2.0, at: origin}
+        - {type: drawn, book: pillar, color: set, scale: 1.6, tall: 1.88, y: 0, hold: 2, at: origin}

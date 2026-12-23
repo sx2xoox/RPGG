@@ -274,12 +274,15 @@ public final class ClassParser implements ContentParser<ClassDef> {
     private List<WeaponFamily.Swing.Strike> strikes(ContentContext ctx, ConfigurationSection sw) {
         List<WeaponFamily.Swing.Strike> out = new ArrayList<>();
         for (ConfigurationSection s : ctx.sectionList(sw, "strikes")) {
-            Fx.Book book = fx.book(ctx, ctx.section(s, "slash"));
-            if (book == null) {
+            List<Fx.Book> books = new ArrayList<>();
+            if (s.isConfigurationSection("slash")) books.add(fx.book(ctx, ctx.section(s, "slash")));
+            else for (ConfigurationSection one : ctx.sectionList(s, "slash")) books.add(fx.book(ctx, one));
+            books.removeIf(java.util.Objects::isNull);
+            if (books.isEmpty()) {
                 ctx.error(s, "slash", "a strike needs a slash");
                 continue;
             }
-            out.add(new WeaponFamily.Swing.Strike(FxParser.nonNegative(ctx, s, "factor", 1, 4), book, sounds(ctx, s, "sounds"),
+            out.add(new WeaponFamily.Swing.Strike(FxParser.nonNegative(ctx, s, "factor", 1, 4), List.copyOf(books), sounds(ctx, s, "sounds"),
                     sounds(ctx, s, "hit_sounds"), new SkillParser(fx).actions(ctx, s, "actions", 1, 0)));
         }
         return List.copyOf(out);

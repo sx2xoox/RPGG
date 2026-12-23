@@ -6,11 +6,13 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -62,5 +64,20 @@ class OffhandShieldRulesTest {
         }
         assertTrue(n >= 8, "expected the eight sword_shield models, found " + n);
         assertEquals(Set.of(), missing);
+    }
+
+    @Test
+    void everyFanAndDaggerPairHasAnOffhandModel() throws Exception {
+        PackManifest m = PackManifest.read(Files.readAllBytes(Path.of("src/main/resources/pack/resona-pack.zip")));
+        Set<String> missing = new TreeSet<>();
+        for (String v : List.of("twin_fans_fields", "twin_fans_rustwood", "twin_fans_dunes", "twin_fans_tundra", "twin_fans_mire", "twin_fans_deep",
+                "twin_fans_belfry", "twin_fans_resonant", "snowfall_duet", "rat_fire_fans",
+                "daggers_fields", "daggers_rustwood", "daggers_dunes", "daggers_tundra", "daggers_mire", "daggers_deep", "daggers_belfry",
+                "daggers_resonant", "fishmonger_knives", "crow_beaks")) {
+            if (OffhandShieldRules.displayModel("weapon/" + v, true, x -> m.itemModels().contains(x) || m.itemModels().contains("resona:" + x)) == null) missing.add(v);
+            assertNotEquals(OffhandShieldRules.Kind.SHIELD, OffhandShieldRules.kind("weapon/" + v + OffhandShieldRules.SUFFIX), v);
+        }
+        assertEquals(Set.of(), missing);
+        assertEquals(OffhandShieldRules.Kind.SHIELD, OffhandShieldRules.kind("weapon/sword_shield_deep_offhand"));
     }
 }

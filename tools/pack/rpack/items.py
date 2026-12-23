@@ -197,7 +197,8 @@ def build_items(ctx: BuildContext):
                 rel_tex = f"item/{ident}" if key == "0" else f"item/{ident}_{key}"
                 tex_path = ctx.texture_path(NS, rel_tex)
                 if tex_path not in ctx.files:
-                    ctx.put_png(tex_path, img)
+                    # mask: true = greyscale picture coloured in game by a tint, outside the palette rule
+                    ctx.put_png(tex_path, img, palette_check=not (isinstance(spec, dict) and spec.get("mask")))
                 tex_map[str(key)] = f"{NS}:{rel_tex}"
                 ctx.add_preview("items_3d_textures", f"{ident}#{key}", img)
             if "particle" not in tex_map and tex_map:

@@ -1,0 +1,29 @@
+# Band whip (mire): charred briar with embers in the bark, thorns, live coal cracker - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: ash.0
+  B: ash.1
+  C: ash.2
+  D: ash.3
+  E: bronze.3
+  F: fire.0
+  G: fire.1
+  H: fire.2
+  I: ink.3
+pixels: |
+  .........o......
+  .......ooCooo...
+  ......oCBCBCDo..
+  .....oCAAAFABo..
+  ....oCCooooCCAo.
+  ....oCAo..oBCBo.
+  ..oooCCo..oCCBo.
+  .oGHoCCooooCBo..
+  .oEooAABCCCACo..
+  .oBBCoooAAACo...
+  ..ooo...ooBIo...
+  .........oCIo...
+  ........oICo....
+  ........oCCo....
+  ........oCDo....
+  .........oo.....

@@ -13,15 +13,19 @@ earth_cleave:
   cooldown: [5, 5, 4.5, 4.5, 4]
   aim: direction
   on_cast:
-    - {type: drawn, book: cleave, frames: 7, scale: 4.5, y: 1.15, roll: 7, follow: true, arm: true}
+    - {type: drawn, book: cleave, color: hp, scale: 4.5, y: 1.15, roll: 7, follow: true, arm: true}
     - {type: sound, sound: entity.player.attack.sweep, volume: 1.0, pitch: 0.6, at: caster}
+  # 베어 낸 힘이 땅을 타고 다섯 갈래로 갈라져 나가며 바위가 차례로 솟는다
   actions:
     - type: damage
       area: {shape: cone, radius: 4.5, angle: 120}
       coefficient: {base: 1.6, per_rank: 0.15}
-      hit: {particle: crit, count: 0, flash: {book: impact, frames: 5, scale: 1.5, y: 0.15, forward: 0.8, billboard: true}}
-    - {type: drawn, book: crack, frames: 7, hold: 3, scale: 4.7, y: 0.06, delay: 1}
-    - {type: rubble, radius: 4.5, angle: 110, count: 12, ticks: 14}
+      hit: {particle: crit, count: 0, flash: {book: impact, color: hp, scale: 1.5, y: 0.15, forward: 0.8}}
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 4.6, hold: 2, stay: 8, delay: 1}
+    - {type: drawn, book: rift, color: legendary, scale: 2.0, length: 4.4, hold: 2, stay: 6, turn: 46, delay: 2}
+    - {type: drawn, book: rift, color: legendary, scale: 2.0, length: 4.4, hold: 2, stay: 6, turn: -46, delay: 2}
+    - {type: rubble, radius: 4.4, angle: 104, count: 15, lanes: 5, size: 1.0, ticks: 15, step: 2, delay: 1}
+    - {type: drawn, book: cone, color: legendary, scale: 4.5, wide: 1.4, delay: 2}
     - {type: sound, sound: item.mace.smash_ground_heavy, volume: 0.7, pitch: 1.0, at: caster}
     - {type: sound, sound: block.deepslate.break, volume: 1.0, pitch: 0.6, at: caster}
 
@@ -45,18 +49,18 @@ charge_slash:
       - type: damage
         target: primary
         coefficient: {base: 1.3, per_rank: 0.12}
-        hit: {particle: crit, count: 0, flash: {book: impact, frames: 5, scale: 1.5, y: 0.15, forward: 0.8, billboard: true}}
+        hit: {particle: crit, count: 0, flash: {book: impact, color: hp, scale: 1.5, y: 0.15, forward: 0.8}}
       - type: status
         target: primary
         effect: bleed
         duration: 4
   on_cast:
-    - {type: drawn, book: streak, frames: 6, hold: 2, scale: 4.0, y: 0.12, forward: 3.6, turn: 90}
-    - {type: drawn, book: slash_a, frames: 7, scale: 2.6, y: 1.25, roll: 10, follow: true, arm: true}
+    - {type: drawn, book: streak, color: hp, hold: 2, scale: 4.0, length: 7, y: 0.12}
+    - {type: drawn, book: slash_a, color: hp, scale: 2.6, y: 1.25, roll: 10, follow: true, arm: true}
     - {type: sound, sound: entity.ender_dragon.flap, volume: 0.6, pitch: 1.6, at: caster}
     - {type: sound, sound: item.trident.riptide_1, volume: 0.35, pitch: 1.5, at: caster}
   actions:
-    - {type: drawn, book: slash_b, frames: 7, scale: 3.6, y: 1.3, roll: -12, follow: true, arm: true}
+    - {type: drawn, book: slash_b, color: hp, scale: 3.6, y: 1.3, roll: -12, follow: true, arm: true}
     - {type: sound, sound: entity.player.attack.sweep, volume: 0.9, pitch: 0.9, at: caster}
 
   by_weapon:
@@ -93,11 +97,14 @@ charge_slash:
       on_cast:
         - {type: status, target: self, effect: fortify, duration: 3}
         - {type: sound, sound: item.armor.equip_iron, volume: 0.9, pitch: 0.8, at: caster}
+        - {type: drawn, book: streak, color: gold, scale: 3.6, length: 6, y: 0.12, hold: 2}
+        - {type: drawn, book: bubble, color: accent, scale: 1.3, y: 1.0, hold: 2, stay: 6, follow: true}
       actions:
         - {type: status, target: self, effect: fortify, duration: 3}
-        - {type: particles, particle: dust, color: accent, size: 1.3, shape: arc, radius: 1.2, angle: 120, points: 12, y: 1.0}
-        - {type: particles, particle: poof, shape: burst, count: 10, spread: 0.4, speed: 0.05, y: 0.4}
         - {type: sound, sound: entity.iron_golem.attack, volume: 0.6, pitch: 1.3}
+        - {type: drawn, book: nick, color: gold, scale: 2.6, y: 1.1, roll: 10, follow: true, arm: true}
+        - {type: drawn, book: cone, color: gold, scale: 2.6, wide: 1.45}
+        - {type: drawn, book: burst, color: accent, scale: 1.6, y: 1.1, ahead: 1.4}
 
 resonant_guard:
   class: vanguard
@@ -121,22 +128,6 @@ resonant_guard:
       target: self
       effect: fortify
       duration: 4
-    - type: particles
-      particle: dust
-      color: accent
-      size: 1.6
-      shape: ring
-      radius: 1.3
-      points: 20
-      y: 0.2
-    - type: particles
-      particle: dust
-      color: accent
-      size: 1.2
-      shape: sphere
-      radius: 1.5
-      points: 40
-      y: 1.0
     - type: sound
       sound: item.shield.block
       volume: 0.9
@@ -145,6 +136,10 @@ resonant_guard:
       sound: block.amethyst_block.chime
       volume: 1.0
       pitch: 0.7
+    - {type: drawn, book: bubble, color: gold, scale: 1.6, y: 1.0, hold: 2, stay: 12, follow: true}
+    - {type: drawn, book: wave, color: gold, scale: 5}
+    - {type: drawn, book: wave, color: accent, scale: 3.2, delay: 3}
+    - {type: drawn, book: flare, color: holy, scale: 1.3, y: 1.2}
 
   by_weapon:
     sword_shield:
@@ -176,12 +171,14 @@ resonant_guard:
               hit: {particle: crit, count: 8}
             - {type: status, area: {shape: cone, radius: 3.5, angle: 90}, effect: weaken, duration: 4}
             - {type: status, target: self, effect: empower, duration: 3}
-            - {type: particles, particle: dust, color: accent, size: 1.4, shape: arc, radius: 2.4, angle: 90, points: 14, y: 1.0}
             - {type: sound, sound: entity.iron_golem.attack, volume: 0.8, pitch: 1.2}
-        - {type: particles, particle: dust, color: accent, size: 1.2, shape: arc, radius: 1.0, angle: 120, points: 12, y: 1.1}
-        - {type: particles, particle: dust, color: accent, size: 1.4, shape: ring, radius: 1.3, points: 18, y: 0.2}
+            - {type: drawn, book: slash, color: gold, scale: 3.5, y: 1.1, roll: 10}
+            - {type: drawn, book: cone, color: gold, scale: 3.5, wide: 0.84}
         - {type: sound, sound: item.shield.block, volume: 1.0, pitch: 0.9}
         - {type: sound, sound: block.amethyst_block.chime, volume: 0.8, pitch: 0.8}
+        - {type: drawn, book: bubble, color: accent, scale: 1.5, y: 1.0, hold: 2, stay: 34, follow: true}
+        - {type: drawn, book: wave, color: accent, scale: 5}
+        - {type: drawn, book: sigil_bell, color: gold, scale: 1.6, hold: 2, stay: 30, follow: true}
 
 whirlwind:
   class: vanguard
@@ -210,30 +207,12 @@ whirlwind:
       area: {radius: 3.2, at: caster}
       coefficient: {base: 0.45, per_rank: 0.05}
       hit: {particle: crit, count: 4}
-    - type: particles
-      particle: sweep_attack
-      shape: ring
-      radius: 2.4
-      points: 6
-      y: 1.0
-    - type: particles
-      particle: dust
-      color: hp
-      size: 1.4
-      shape: wave
-      radius: 3.2
-      y: 0.15
-    - type: particles
-      particle: dust
-      color: primary
-      size: 1.2
-      shape: ring
-      radius: 2.7
-      y: 1.0
     - type: sound
       sound: entity.player.attack.sweep
       volume: 0.6
       pitch: 1.4
+    - {type: drawn, book: spin, color: hp, scale: 3.2, y: 1.0, roll: 5, follow: true}
+    - {type: drawn, book: spin, color: physical, scale: 2.4, y: 1.45, roll: -6, delay: 2, follow: true}
 
 taunting_roar:
   class: vanguard
@@ -258,30 +237,14 @@ taunting_roar:
       target: self
       effect: fortify
       duration: 6
-    - type: particles
-      particle: dust
-      color: hp
-      size: 1.8
-      shape: ring
-      radius: 3.5
-      y: 0.3
-    - type: particles
-      particle: dust
-      color: warning
-      size: 1.4
-      shape: ring
-      radius: 6.5
-      y: 0.3
-    - type: particles
-      particle: angry_villager
-      shape: burst
-      count: 6
-      spread: 0.5
-      y: 2.2
     - type: sound
       sound: entity.ravager.roar
       volume: 0.9
       pitch: 1.2
+    - {type: drawn, book: wave, color: hp, scale: 7, hold: 2}
+    - {type: drawn, book: wave, color: legendary, scale: 5, delay: 3}
+    - {type: drawn, book: burst, color: hp, scale: 2.2, y: 1.7}
+    - {type: drawn, book: aura, color: hp, scale: 1.6, tall: 1.1, y: 0, hold: 2, stay: 14, follow: true}
 
 leap_slam:
   class: vanguard
@@ -318,28 +281,19 @@ leap_slam:
       area: {radius: 4}
       strength: 0.8
       vertical: 0.35
-    - type: particles
-      particle: explosion
-      shape: point
-      y: 0.3
-    - type: particles
-      particle: cloud
-      shape: ring
-      radius: 3.5
-      points: 28
-      speed: 0.04
-      y: 0.2
-    - type: particles
-      particle: dust
-      color: physical
-      size: 2.0
-      shape: wave
-      radius: 4
-      y: 0.15
     - type: sound
       sound: item.mace.smash_ground_heavy
       volume: 1.0
       pitch: 0.9
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 3.9, hold: 2, stay: 8, turn: -150, at: origin}
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 3.9, hold: 2, stay: 8, turn: -90, at: origin}
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 3.9, hold: 2, stay: 8, turn: -30, at: origin}
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 3.9, hold: 2, stay: 8, turn: 30, at: origin}
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 3.9, hold: 2, stay: 8, turn: 90, at: origin}
+    - {type: drawn, book: rift, color: legendary, scale: 2.4, length: 3.9, hold: 2, stay: 8, turn: 150, at: origin}
+    - {type: rubble, radius: 3.8, angle: 360, count: 14, lanes: 7, size: 0.95, at: origin}
+    - {type: drawn, book: wave, color: legendary, scale: 4, at: origin}
+    - {type: drawn, book: puff, color: dim, scale: 2.4, y: 0.6, hold: 2, at: origin}
 
   by_weapon:
     sword_shield:
@@ -366,11 +320,13 @@ leap_slam:
           percent: {base: 0.04, per_rank: 0.005}
           duration: 5
           hit: {particle: end_rod, count: 4}
-        - {type: particles, particle: explosion, shape: point, y: 0.3}
-        - {type: particles, particle: dust, color: accent, size: 1.6, shape: ring, radius: 3.5, points: 28, y: 0.15}
-        - {type: particles, particle: end_rod, shape: ring, radius: 5, points: 24, speed: 0.02, y: 0.2}
         - {type: sound, sound: item.mace.smash_ground, volume: 1.0, pitch: 1.0}
         - {type: sound, sound: item.shield.block, volume: 0.9, pitch: 0.6}
+        - {type: drawn, book: wave, color: gold, scale: 3.5, at: origin}
+        - {type: drawn, book: wave, color: accent, scale: 5, delay: 3, at: origin}
+        - {type: rubble, radius: 3.2, angle: 360, count: 8, lanes: 8, size: 0.6, at: origin}
+        - {type: drawn, book: bubble, color: gold, scale: 1.5, y: 1.0, hold: 2, stay: 8, follow: true}
+        - {type: drawn, book: flare, color: holy, scale: 1.6, y: 1.2, at: origin}
 
 fissure:
   class: vanguard
@@ -392,32 +348,9 @@ fissure:
       area: {shape: line, length: 10, width: 2.5}
       strength: 0.15
       vertical: 0.75
-    - type: particles
-      particle: large_smoke
-      shape: line
-      length: 10
-      points: 20
-      spread: 0.2
-      speed: 0.02
-      y: 0.2
-    - type: particles
-      particle: dust
-      color: physical
-      size: 2.0
-      shape: line
-      length: 10
-      points: 30
-      spread: 0.25
-      y: 0.1
     - type: delay
       ticks: 4
       actions:
-        - type: particles
-          particle: explosion
-          shape: line
-          length: 9
-          points: 4
-          y: 0.5
     - type: sound
       sound: item.mace.smash_ground
       volume: 1.0
@@ -426,6 +359,10 @@ fissure:
       sound: entity.zombie.attack_iron_door
       volume: 0.6
       pitch: 0.6
+    - {type: drawn, book: slam, color: hp, scale: 3.2, y: 1.3, roll: 80, turn: 30, follow: true, arm: true}
+    - {type: drawn, book: rift, color: legendary, scale: 3.6, length: 10, hold: 2, stay: 12}
+    - {type: rubble, radius: 9.8, angle: 13, count: 18, lanes: 2, size: 1.35, step: 1, ticks: 18}
+    - {type: drawn, book: lane, color: legendary, scale: 5.0, length: 10, y: 0.25, delay: 1}
 
   by_weapon:
     sword_shield:
@@ -448,10 +385,12 @@ fissure:
           from: caster
           strength: 0.9
           vertical: 0.25
-        - {type: particles, particle: dust, color: accent, size: 1.8, shape: line, length: 7, points: 24, spread: 0.6, y: 0.15}
-        - {type: particles, particle: cloud, shape: line, length: 7, points: 14, spread: 0.5, speed: 0.03, y: 0.3}
         - {type: sound, sound: item.mace.smash_ground, volume: 1.0, pitch: 0.9}
         - {type: sound, sound: item.shield.block, volume: 1.0, pitch: 0.5}
+        - {type: drawn, book: lane, color: gold, scale: 7.0, length: 7, y: 0.25}
+        - {type: rubble, radius: 6.8, angle: 28, count: 12, lanes: 3, size: 0.8, step: 1}
+        - {type: drawn, book: rift, color: gold, scale: 3.0, length: 7, hold: 2, stay: 6}
+        - {type: drawn, book: wave, color: accent, scale: 2.2}
 
 wardens_resolve:
   class: vanguard
@@ -479,22 +418,6 @@ wardens_resolve:
       target: self
       effect: regen
       duration: 8
-    - type: particles
-      particle: end_rod
-      shape: spiral
-      radius: 1.1
-      height: 2.6
-      turns: 3
-      points: 40
-      speed: 0.01
-      y: 0
-    - type: particles
-      particle: dust
-      color: gold
-      size: 1.5
-      shape: ring
-      radius: 1.6
-      y: 0.1
     - type: sound
       sound: block.bell.resonate
       volume: 0.8
@@ -503,3 +426,7 @@ wardens_resolve:
       sound: block.beacon.power_select
       volume: 0.7
       pitch: 1.3
+    - {type: drawn, book: pillar, color: gold, scale: 2.4, tall: 1.39, y: 0, hold: 2, follow: true}
+    - {type: drawn, book: aura, color: gold, scale: 1.6, tall: 1.2, y: 0, hold: 2, stay: 24, follow: true}
+    - {type: drawn, book: sigil_bell, color: gold, scale: 1.9, hold: 2, stay: 22, follow: true}
+    - {type: drawn, book: flare, color: holy, scale: 1.8, y: 1.4}

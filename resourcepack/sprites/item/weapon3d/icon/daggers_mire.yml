@@ -1,0 +1,31 @@
+# Daggers (mire): a pair of broken executioner's blades, cracks still burning through the soot - 16x16 inventory icon
+keys:
+  o: ink.1
+  A: ash.3
+  D: ink.3
+  P: fire.1
+  W: ink.3
+  b: ash.2
+  c: ink.3
+  k: leather.1
+  p: fire.2
+  q: fire.0
+  u: ash.1
+  w: ash.2
+pixels: |
+  ..o..........o..
+  .oAo........oAo.
+  .oDAo......oADo.
+  .oDpo......opDo.
+  ..oPAo....oAPo..
+  ...oDAo..oADo...
+  ...oDoo..opDo...
+  ....oboooAPo....
+  ....obbADqPo....
+  ....owuuoooo....
+  ..ooWWouooWWoo..
+  .obbWo.oo.oWbbo.
+  ..ouuo....ouuo..
+  ...oco....oco...
+  ....occkkcco....
+  .....oooooo.....

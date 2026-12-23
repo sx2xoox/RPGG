@@ -88,6 +88,8 @@ public final class EngravingApplier {
             case SkillAction.ScaleByStacks sb -> new SkillAction.ScaleByStacks(st.getOrDefault(sb.effect(), sb.effect()), sb.ofCaster(),
                     sb.perStack(), sb.max(), sb.action());
             case SkillAction.Particles p -> new SkillAction.Particles(ElementFx.particle(p.spec(), el));
+            case SkillAction.Rain r -> new SkillAction.Rain(ElementFx.book(r.book(), el), r.radius(), r.count(), r.over());
+            case SkillAction.Drawn d -> new SkillAction.Drawn(ElementFx.book(d.book(), el), d.arm());
             case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), h.coefficient(), h.percent(), ElementFx.hit(h.hit(), el));
             case SkillAction.Zone z -> new SkillAction.Zone(z.radius(), z.duration(), z.interval(), z.follow(), z.trigger(), z.armTicks(),
                     z.maxTriggers(), z.at(), z.limit(), z.actions(), ElementFx.particle(z.ring(), el), z.display());
@@ -197,7 +199,7 @@ public final class EngravingApplier {
                 List<SkillAction> pulse = new ArrayList<>();
                 for (SkillAction a : w.actions) {
                     if (a instanceof SkillAction.Sound || a instanceof SkillAction.Particles || a instanceof SkillAction.Show
-                            || a instanceof SkillAction.Drawn || a instanceof SkillAction.Rubble
+                            || a instanceof SkillAction.Drawn || a instanceof SkillAction.Rubble || a instanceof SkillAction.Rain
                             || a instanceof SkillAction.Knockback || a instanceof SkillAction.Zone) once.add(a);
                     else if (repeatable(a)) pulse.add(a);
                 }

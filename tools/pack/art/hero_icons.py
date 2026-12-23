@@ -58,38 +58,6 @@ def edit(rows, changes):
     return ["".join(r) for r in g]
 
 
-def _greatsword():
-    rows, keys = load_band("weapon/greatsword_belfry")
-    # small gold bell hanging from the upper-left quillon tip (the 3D model's asymmetry)
-    rows = edit(rows, {(12, 3): "h", (2, 6): "j", (1, 7): "o", (2, 7): "h", (0, 8): "o", (1, 8): "h", (2, 8): "g", (3, 8): "j",
-                       (1, 9): "o", (2, 9): "o", (3, 9): "o"})
-    return raw("greatsword_belfry", keys, rows)
-
-
-def _staff():
-    keys = {"C": "cyan.4", "G": "gold.4", "W": "cyan.5", "b": "gold.3", "c": "gold.1", "g": "gold.3", "h": "gold.2",
-            "k": "cyan.3", "K": "ink.5", "j": "ink.4"}
-    rows = [
-        "........oooo....",
-        "......oogWWgoo..",
-        ".....og.oWCo.go.",
-        ".....oGoWWCkoGo.",
-        "....oGooWCCkooho",
-        "....oGoGoCkoGoho",
-        ".....oGoGokGoho.",
-        ".....oogGoGbgoo.",
-        "......oobGbhoo..",
-        ".......oKbcooo..",
-        "......ojKco.....",
-        ".....obgco......",
-        "....ojKo........",
-        "...ojKo.........",
-        "..ohco..........",
-        "...oo...........",
-    ]
-    return raw("staff_resonant", keys, rows)
-
-
 def _tome():
     rows, keys = load_band("weapon_b/tome_deep")
     keys = dict(keys, s="steel.2", S="steel.1", y="vio.4")
@@ -205,24 +173,9 @@ def _twin_fans():
     return raw("twin_fans_resonant", keys, rows)
 
 
-def _daggers():
-    """Band V of krises, grips recoloured to the hero's green-leather wrap, and the cord that joins the
-    pommels in 3D drawn as a knotted loop under them."""
-    rows, keys = load_band("weapon/daggers_mire")
-    keys.update({"W": "uncommon.0", "w": "leather.1", "c": "ink.3", "k": "leather.1"})
-    rows = rows[:13] + ["...oco....oco...", "....occkkcco....", ".....oooooo....."]
-    return raw("daggers_mire", keys, rows)
-
-
 ICON_BUILDERS = [
-    _greatsword, _staff, _tome, _war_fan, _twin_fans,
     _bellhammer_icon,
     lambda: _copy("bellstaff_fields", "weapon_b/bellstaff_fields"),
-    lambda: _copy("whip_belfry", "weapon_c/whip_belfry"),
-    lambda: _copy("chain_sickle_deep", "weapon_c/chain_sickle_deep"),
-    lambda: _copy("bow_dunes", "weapon/bow_dunes"),
-    lambda: _copy("sword_shield_tundra", "weapon/sword_shield_tundra"),
-    _daggers,
 ]
 
 

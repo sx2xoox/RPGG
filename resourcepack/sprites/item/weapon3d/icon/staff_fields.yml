@@ -1,0 +1,30 @@
+# Staff (fields): living crook in leaf, an amber seed hanging in its curl - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: ash.4
+  B: bronze.2
+  C: legendary.0
+  D: legendary.2
+  E: parch.1
+  F: parch.2
+  G: uncommon.1
+  H: uncommon.2
+  I: wood.1
+  J: wood.2
+pixels: |
+  ................
+  ...........oo...
+  ......ooo.oIBoo.
+  .....oHGHooooBHo
+  .....oHBIoDDoIo.
+  .....oBIoCDDoBHo
+  .....oBIooCCIBGo
+  .....oBIJJIIBoo.
+  ....ooIBBBBBGo..
+  ...oEIooooooo...
+  ..ooIo..........
+  .oIIo...........
+  oFFo............
+  oFAo............
+  .oo.............
+  ................

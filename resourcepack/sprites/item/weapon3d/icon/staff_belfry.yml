@@ -1,0 +1,35 @@
+# Staff (belfry): a rose window of coloured glass in a gold ring, two small bells - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: bronze.3
+  B: cyan.3
+  C: cyan.4
+  D: holy.0
+  E: hp.0
+  F: hp.1
+  G: hp.2
+  H: ink.3
+  I: legendary.1
+  J: legendary.2
+  K: parch.4
+  L: vio.3
+  M: vio.4
+  N: wood.0
+  P: wood.2
+pixels: |
+  .......ooooooo..
+  ......oKKKKKKKo.
+  ......oKACCMDKKo
+  ......oKJACLADKo
+  ......oDJIGDFGKo
+  .....oDDGGEGJJKo
+  ....oAoKFAMCAIKo
+  ....oAoKALLBCAKo
+  .....oHAKAADKKKo
+  ....ooHHooDoooo.
+  ...oHAooAAo.....
+  ..ooHHo.oo......
+  .oHHoo..........
+  oNAHo...........
+  oPNo............
+  .oo.............

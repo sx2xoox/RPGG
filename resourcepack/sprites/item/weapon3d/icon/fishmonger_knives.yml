@@ -1,4 +1,4 @@
-# Fishmonger Knives: long filleting knife and hook-bellied gutting knife, riveted handles, auction tag - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+# Daggers: long filleting knife and heavy gutting knife, riveted handles, auction tag, one in each hand - 16x16 inventory icon (tools/pack/art/band_weapons.py)
 keys:
   o: ink.1
   G: gold.3

@@ -41,7 +41,8 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Shows the shield of a sword-and-shield weapon in the wielder's off-hand (docs/ART.md "검과 방패 보조손 방패").
+ * Shows the shield of a sword-and-shield weapon, or the second fan of twin fans, in the wielder's off-hand
+ * (docs/ART.md "검과 방패 보조손 방패").
  *
  * <p>The weapon item is a sword in every hand context; its shield is a separate display-only model
  * ({@code <model>_offhand}, {@link OffhandShieldRules}). The server never puts that item anywhere: every viewer that
@@ -162,9 +163,20 @@ public final class OffhandShieldDisplay implements Listener {
         return stacks.computeIfAbsent(model, m -> {
             ItemStack s = ItemStack.of(Material.PAPER);
             s.setData(DataComponentTypes.ITEM_MODEL, Key.key("resona", m));
-            s.setData(DataComponentTypes.ITEM_NAME, Component.text("방패", NamedTextColor.GRAY));
+            OffhandShieldRules.Kind kind = OffhandShieldRules.kind(m);
+            String name = switch (kind) {
+                case FAN -> "쌍선 한 짝";
+                case DAGGER -> "단검 한 자루";
+                case SHIELD -> "방패";
+            };
+            String with = switch (kind) {
+                case FAN -> "쌍선을";
+                case DAGGER -> "단검을";
+                case SHIELD -> "검과 방패를";
+            };
+            s.setData(DataComponentTypes.ITEM_NAME, Component.text(name, NamedTextColor.GRAY));
             s.setData(DataComponentTypes.LORE, ItemLore.lore(List.of(
-                    Component.text("검과 방패를 든 동안 보조손에 보인다.", NamedTextColor.DARK_GRAY)
+                    Component.text(with + " 든 동안 보조손에 보인다.", NamedTextColor.DARK_GRAY)
                             .decoration(TextDecoration.ITALIC, false),
                     Component.text("보조손에 다른 물건을 들면 그 물건이 보인다.", NamedTextColor.DARK_GRAY)
                             .decoration(TextDecoration.ITALIC, false))));

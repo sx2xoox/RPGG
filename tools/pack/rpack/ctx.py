@@ -109,6 +109,8 @@ class BuildContext:
                 return None
             kind, _, val = spec.partition(":")
             spec = {kind: val}
+        if isinstance(spec, dict):
+            spec = {k: v for k, v in spec.items() if k != "mask"}
         if not isinstance(spec, dict) or len(spec) != 1:
             self.error(f"{where}: image source must have exactly one of sprite/png/gen")
             return None

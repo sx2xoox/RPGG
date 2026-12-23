@@ -20,8 +20,9 @@ wind_blade:
       area: {shape: cone, radius: 4.5, angle: 140}
       coefficient: {base: 1.2, per_rank: 0.13}
       hit: {particle: sweep_attack, count: 1}
-    - {type: particles, particle: dust, color: mythic, size: 1.7, shape: slash, radius: 4.4, angle: 140, y: 1.0}
-    - {type: particles, particle: small_gust, shape: arc, radius: 3.0, angle: 140, points: 5, y: 1.0}
+    - {type: drawn, book: gust, color: mythic, scale: 4.5, y: 1.0, roll: 8, follow: true, arm: true}
+    - {type: drawn, book: gust, color: secondary, scale: 3.4, y: 1.15, roll: -10, delay: 2, follow: true}
+    - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 1.5, y: 1.0}
   by_weapon:
     twin_fans:
       description:
@@ -38,6 +39,8 @@ wind_blade:
         return: true                                 # [E3]
         trail: {particle: cherry_leaves, count: 4, spread: 0.16}
         display: {model: fx/twin_fan, material: paper, scale: 0.6, spin: true}
+      on_cast:
+        - {type: drawn, book: gust, color: mythic, scale: 2.0, y: 1.2, roll: 8, follow: true, arm: true}
       actions:                                       # 두 장 × 왕복 = 한 대상 최대 4타. 0.6 이면 2.4/3초로 다른 직업 주력기의 두 배
         - type: damage
           target: primary
@@ -73,6 +76,8 @@ fan_step:
     - {type: remove_status, target: self, effect: tempo, when: {previous_skill: same}}
     - {type: status, target: self, effect: tempo, when: {previous_skill: different}}
     - {type: sound, sound: entity.breeze.slide, volume: 0.9, pitch: 1.4, at: caster}
+    - {type: drawn, book: streak, color: mythic, scale: 3.0, length: 6, y: 0.12, hold: 2}
+    - {type: drawn, book: gust, color: mythic, scale: 2.2, y: 1.0, roll: 12, follow: true, arm: true}
   actions:
     - {type: status, target: self, effect: haste, duration: 2.5}
     - {type: particles, particle: small_gust, shape: burst, count: 6, spread: 0.6, y: 0.5}
@@ -106,9 +111,12 @@ deflect:
         - {type: status, area: {shape: cone, radius: 4, angle: 120}, effect: weaken, duration: 3}
         - {type: status, area: {shape: cone, radius: 4, angle: 120}, effect: stun, duration: 0.5}
         - {type: status, target: self, effect: tempo}                     # 반격 성공 = 박자 +1
-        - {type: particles, particle: dust, color: mythic, size: 1.4, shape: arc, radius: 3.4, angle: 120, points: 22, y: 1.0}
         - {type: sound, sound: entity.breeze.deflect, volume: 1.0, pitch: 1.2}
-    - {type: particles, particle: dust, color: physical, size: 1.0, shape: arc, radius: 1.0, angle: 140, points: 12, y: 1.2}
+        - {type: drawn, book: gust, color: mythic, scale: 4, y: 1.05, roll: 8, arm: true}
+        - {type: drawn, book: cone, color: mythic, scale: 4, wide: 1.45}
+        - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 1.2, y: 1.0}
+    - {type: drawn, book: bubble, color: mythic, scale: 1.35, y: 1.0, hold: 2, stay: 18, follow: true}
+    - {type: drawn, book: gust, color: mythic, scale: 1.7, y: 1.2, follow: true}
   by_weapon:
     twin_fans:
       description:
@@ -124,8 +132,11 @@ deflect:
           duration: 4
           hit: {particle: small_gust, count: 2}
         - {type: knockback, area: {radius: 3, at: caster}, strength: 0.7, vertical: 0.2}
-        - {type: particles, particle: gust, shape: ring, radius: 2.5, points: 6, y: 0.8}
         - {type: sound, sound: entity.wind_charge.wind_burst, volume: 0.7, pitch: 1.3}
+        - {type: drawn, book: bubble, color: mythic, scale: 1.35, y: 1.0, hold: 2, stay: 18, follow: true}
+        - {type: drawn, book: spin, color: mythic, scale: 2.5, y: 1.0, follow: true}
+        - {type: drawn, book: wave, color: mythic, scale: 2.5}
+        - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 1.2, y: 1.0}
 
 whirling_petals:
   class: dancer
@@ -156,9 +167,10 @@ whirling_petals:
           coefficient: {base: 0.25, per_rank: 0.03}
           hit: {particle: sweep_attack, count: 1}
         - {type: status, who: allies, effect: haste, duration: 1}
-        - {type: particles, particle: dust, color: mythic, size: 1.4, shape: wave, radius: 3.5, y: 0.15}
-        - {type: particles, particle: cherry_leaves, shape: ring, radius: 2.8, points: 16, y: 1.0}
         - {type: sound, sound: entity.breeze.whirl, volume: 0.4, pitch: 1.6}
+        - {type: drawn, book: spin, color: mythic, scale: 3.5, y: 0.7, hold: 2, follow: true}
+        - {type: drawn, book: spin, color: secondary, scale: 2.4, y: 1.5, roll: 6, hold: 2, delay: 4, follow: true}
+        - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 1.6, y: 1.0, at: caster}
 
 gale_verse:
   class: dancer
@@ -183,8 +195,10 @@ gale_verse:
     - {type: mana, target: primary, include_self: false, percent: {base: 0.08, per_rank: 0.005}}       # 기존 직업에 없는 지원 축
     - {type: status, target: primary, include_self: false, effect: empower, duration: [5, 5, 6, 6, 7], when: {status: tempo, of: caster, min_stacks: 3}}
     # 치유(재생)는 뺐다: 오라클의 몫. 자신 강화도 뺐다: 박자(+15%)와 겹쳐 윈드댄서 혼자 +30% 가 상시가 된다.
-    - {type: particles, particle: cherry_leaves, shape: spiral, radius: 0.8, height: 2.2, turns: 2, points: 24, at: primary, y: 0}
     - {type: sound, sound: block.note_block.flute, volume: 1.0, pitch: 1.4, at: primary}
+    - {type: drawn, book: sigil_petal, color: mythic, scale: 1.4, hold: 2, stay: 18, at: primary, spin: 90}
+    - {type: drawn, book: aura, color: mythic, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 18, at: primary}
+    - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 0.7, y: 1.0, at: primary}
 
 north_wind:
   class: dancer
@@ -208,9 +222,12 @@ north_wind:
       hit: {particle: snowflake, count: 8}
     - {type: status, area: {shape: cone, radius: 8, angle: 70}, effect: chill, duration: 4, stacks: 2}
     - {type: knockback, area: {shape: cone, radius: 8, angle: 70}, strength: 0.5, vertical: 0.2}   # 철선은 근접 계열: 멀리 밀면 반격·바람날이 닿지 않는다
-    - {type: particles, particle: dust, color: frost, size: 1.6, shape: sector, radius: 8, angle: 70, y: 0.15}
-    - {type: particles, particle: snowflake, shape: slash, radius: 6.5, angle: 70, speed: 0.1, y: 1.0}
     - {type: sound, sound: entity.breeze.wind_burst, volume: 0.9, pitch: 0.8}
+    - {type: drawn, book: cone, color: frost, scale: 8, wide: 0.59}
+    - {type: drawn, book: gust_a, color: frost, scale: 4.2, y: 1.1, travel: 3.4, hold: 2, follow: false, arm: true}
+    - {type: drawn, book: gust_b, color: frost, scale: 3.4, y: 0.7, travel: 3.6, hold: 2, delay: 3}
+    - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 1.6, y: 1.0, offset: 3}
+    - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 2.0, y: 1.0, offset: 5.5}
   by_weapon:
     twin_fans:
       description:
@@ -225,6 +242,8 @@ north_wind:
         detonate: true
         trail: {particle: snowflake, count: 4, spread: 0.6}
         display: {model: fx/tornado, material: white_wool, scale: 1.2, spin: true}
+      on_cast:
+        - {type: drawn, book: gust, color: frost, scale: 2.0, y: 1.2, follow: true, arm: true}
       actions:
         - type: damage
           target: primary
@@ -240,7 +259,10 @@ north_wind:
           element: frost
           hit: {particle: snowflake, count: 4}
         - {type: status, area: {radius: 3}, effect: chill, duration: 3}
-        - {type: particles, particle: gust, shape: burst, count: 3, spread: 1.0, y: 0.8}
+        - {type: drawn, book: boom, color: frost, scale: 2.6, y: 1.2, hold: 2, at: origin}
+        - {type: drawn, book: wave, color: frost, scale: 3, at: origin}
+        - {type: drawn, book: spin, color: frost, scale: 2.8, at: origin, y: 0.8, hold: 2}
+        - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 1.4, y: 1.0}
 
 rhythm_circle:
   class: dancer
@@ -271,8 +293,10 @@ rhythm_circle:
         - {type: damage, coefficient: {base: 0.25, per_rank: 0.03}, hit: {particle: sweep_attack, count: 1}}
         - {type: status, effect: weaken, duration: 2}
         - {type: status, target: self, effect: tempo, when: {caster_within: 6}}     # [E6]
-        - {type: particles, particle: cherry_leaves, shape: ring, radius: 5, points: 16, y: 0.4}
         - {type: sound, sound: block.note_block.hat, volume: 0.5, pitch: 1.4}
+        - {type: drawn, book: wave, color: mythic, scale: 6, at: origin, hold: 2}
+        - {type: drawn, book: wave, color: gold, scale: 3.4, at: origin, hold: 2, delay: 5}
+        - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 2.6, y: 0.6, at: origin}
 
 grand_finale:
   class: dancer
@@ -301,6 +325,10 @@ grand_finale:
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
       hit: {particle: cherry_leaves, count: 4}
     - {type: remove_status, target: self, effect: tempo}                     # [E7] 마지막에 소모
-    - {type: particles, particle: cherry_leaves, shape: sphere, radius: 4, points: 60, speed: 0.05, y: 1.0}
-    - {type: particles, particle: dust, color: mythic, size: 1.8, shape: ring, radius: 5, points: 30, y: 0.2}
     - {type: sound, sound: entity.breeze.wind_burst, volume: 1.0, pitch: 1.2}
+    - {type: drawn, book: spin, color: mythic, scale: 5, y: 0.7, hold: 2, follow: true}
+    - {type: drawn, book: spin, color: gold, scale: 3.8, y: 1.3, roll: 8, hold: 2, delay: 3, follow: true}
+    - {type: drawn, book: spin, color: mythic, scale: 2.6, y: 1.9, roll: -8, hold: 2, delay: 6, follow: true}
+    - {type: drawn, book: wave, color: mythic, scale: 5}
+    - {type: drawn, book: flare, color: mythic, scale: 2.6, y: 1.3}
+    - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 2.6, y: 1.0}

@@ -2,12 +2,13 @@ package gg.resona.item.equip;
 
 import org.bukkit.GameMode;
 
+import java.util.Set;
 import java.util.function.Predicate;
 
 /**
  * Pure rules of the off-hand shield display ({@link OffhandShieldDisplay}): which display model a wielder shows and
  * who gets it. A main-hand item model {@code resona:<m>} shows {@code resona:<m>_offhand} in the off-hand when the
- * resource pack has that model (the sword-and-shield weapons, docs/ART.md "검과 방패 보조손 방패") and the real
+ * resource pack has that model (the sword-and-shield weapons, the twin fans and the daggers, docs/ART.md "검과 방패 보조손 방패") and the real
  * off-hand is empty - a real off-hand item always wins.
  */
 public final class OffhandShieldRules {
@@ -16,6 +17,19 @@ public final class OffhandShieldRules {
     public static final String SUFFIX = "_offhand";
 
     private OffhandShieldRules() {
+    }
+
+    /** What the display-only off-hand item is. */
+    public enum Kind { SHIELD, FAN, DAGGER }
+
+    private static final Set<String> FANS = Set.of("weapon/snowfall_duet_offhand", "weapon/rat_fire_fans_offhand");
+    private static final Set<String> DAGGERS = Set.of("weapon/fishmonger_knives_offhand", "weapon/crow_beaks_offhand");
+
+    /** The second fan or dagger of a pair, otherwise a shield. */
+    public static Kind kind(String offhandModel) {
+        if (offhandModel.startsWith("weapon/twin_fans_") || FANS.contains(offhandModel)) return Kind.FAN;
+        if (offhandModel.startsWith("weapon/daggers_") || DAGGERS.contains(offhandModel)) return Kind.DAGGER;
+        return Kind.SHIELD;
     }
 
     /**

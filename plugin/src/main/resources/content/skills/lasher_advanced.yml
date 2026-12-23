@@ -30,11 +30,10 @@ lashing_snare:
       duration: [1.25, 1.25, 1.5, 1.5, 1.5]
       hit: {particle: trail, color: legendary, count: 10}
     # 휘두른 채찍 자국: 낮에는 호박 먼지, 밤에는 스스로 빛나는 trail 이 읽힌다(먼지는 주변 밝기를 따라 밤에 검게 죽는다)
-    - {type: particles, particle: dust, color: legendary, size: 1.5, shape: arc, radius: 6, angle: 100, points: 34, y: 1.0}
-    - {type: particles, particle: trail, color: legendary, shape: arc, radius: 6.4, angle: 104, points: 40, speed: 0.6, y: 1.0}
-    - {type: particles, particle: trail, color: holy, shape: arc, radius: 4.6, angle: 96, points: 24, speed: 0.4, y: 0.8}
-    - {type: particles, particle: crit, shape: arc, radius: 4, angle: 100, points: 10, y: 1.1}
     - {type: sound, sound: block.chain.place, volume: 1.0, pitch: 1.1}
+    - {type: drawn, book: slash, color: legendary, scale: 7, y: 0.9, roll: 5, follow: true, arm: true}
+    - {type: drawn, book: slash, color: holy, scale: 5.2, y: 1.1, roll: -8, delay: 3, follow: true}
+    - {type: drawn, book: cone, color: legendary, scale: 7, wide: 1.0}
   by_weapon:
     chain_sickle:
       # 기본 사슬낫은 묶지 않는다(출혈은 움직일 때만 들고 결박은 움직임을 멈춘다). 소울바인더는 끌어온 뒤에 묶는다:
@@ -50,9 +49,10 @@ lashing_snare:
         - {type: pull, area: {shape: cone, radius: 6, angle: 110, max: 5}, toward: caster, strength: 1.2, vertical: 0.15}
         - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bind, duration: 1, hit: {particle: trail, color: legendary, count: 8}}
         - {type: status, area: {shape: cone, radius: 6, angle: 110, max: 5}, effect: bleed, duration: 5}
-        - {type: particles, particle: dust, color: physical, size: 1.4, shape: arc, radius: 5, angle: 110, points: 30, y: 1.0}
-        - {type: particles, particle: trail, color: physical, shape: arc, radius: 5.4, angle: 114, points: 36, speed: 0.6, y: 1.0}
         - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.1, pitch: 0.7}
+        - {type: drawn, book: slash, color: physical, scale: 6, y: 0.9, roll: 5, follow: true, arm: true}
+        - {type: drawn, book: slash, color: hp, scale: 4.4, y: 1.1, roll: -8, delay: 3, follow: true}
+        - {type: drawn, book: cone, color: physical, scale: 6, wide: 1.2}
 
 tether:
   class: lasher
@@ -78,9 +78,6 @@ tether:
       coefficient: {base: 0.8, per_rank: 0.05}
       hit: {particle: crit, count: 8}
     # 목줄: 시전자 손에서 대상 목까지 이어진 줄. 장판이 맥동할 때마다(1초) 다시 그리고 1초 동안 남아 5초 내내 이어져 보인다
-    - {type: particles, particle: trail, color: legendary, shape: link, speed: 1.05, y: 1.3}
-    - {type: particles, particle: dust, color: legendary, size: 0.9, shape: link, y: 1.3}
-    - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.55, height: 1.7, turns: 2, points: 20, speed: 0.8, at: primary, y: 0.1}
     - type: zone
       at: primary
       follow: true
@@ -98,11 +95,12 @@ tether:
           coefficient: {base: 0.35, per_rank: 0.03}
           hit: {particle: sweep_attack, count: 1}
         - {type: pull, strength: 0.6, vertical: 0.05, players: false}
-        - {type: particles, particle: trail, color: legendary, shape: link, speed: 1.05, y: 1.3}
-        - {type: particles, particle: dust, color: legendary, size: 1.2, shape: ring, radius: 4.3, points: 30, y: 0.3}
-        - {type: particles, particle: trail, color: holy, shape: ring, radius: 0.7, points: 10, speed: 1.0, at: primary, y: 1.5}
-        - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.55, height: 1.7, turns: 2, points: 20, speed: 0.8, at: primary, y: 0.1}
         - {type: sound, sound: block.chain.step, volume: 0.8, pitch: 1.3}
+        - {type: drawn, book: chain, color: legendary, scale: 1.5, link: true, hold: 2, stay: 3}
+        - {type: drawn, book: wave, color: legendary, scale: 4.5, at: origin, hold: 2}
+        - {type: drawn, book: aura, color: legendary, scale: 0.95, tall: 1.44, y: 0, hold: 2, stay: 18, at: primary}
+    - {type: drawn, book: chain, color: legendary, scale: 1.8, link: true, hold: 2, stay: 6}
+    - {type: drawn, book: aura, color: legendary, scale: 1.02, tall: 1.41, y: 0, hold: 2, stay: 26, at: primary}
   by_weapon:
     chain_sickle:
       description:
@@ -112,7 +110,6 @@ tether:
           target: primary
           coefficient: {base: 0.8, per_rank: 0.05}
           hit: {particle: sweep_attack, count: 1}
-        - {type: particles, particle: trail, color: muted, shape: link, speed: 1.05, y: 1.3}
         - {type: pull, target: primary, toward: caster, strength: 1.3, vertical: 0.2}
         - {type: status, target: primary, effect: bleed, duration: 5}
         - type: zone
@@ -132,10 +129,11 @@ tether:
               coefficient: {base: 0.35, per_rank: 0.03}
               hit: {particle: sweep_attack, count: 1}
             - {type: pull, strength: 0.6, vertical: 0.05, players: false}
-            - {type: particles, particle: trail, color: muted, shape: link, speed: 1.05, y: 1.3}
-            - {type: particles, particle: trail, color: physical, shape: spiral, radius: 0.55, height: 1.7, turns: 2, points: 20, speed: 0.8, at: primary, y: 0.1}
-            - {type: particles, particle: dust, color: physical, size: 1.2, shape: ring, radius: 4.3, points: 30, y: 0.3}
             - {type: sound, sound: block.chain.step, volume: 0.8, pitch: 1.3}
+            - {type: drawn, book: chain, color: physical, scale: 1.6, link: true, hold: 2, stay: 3}
+            - {type: drawn, book: wave, color: physical, scale: 4.5, at: origin, hold: 2}
+            - {type: drawn, book: nick, color: hp, scale: 1.5, at: primary, y: 1.0}
+        - {type: drawn, book: chain, color: physical, scale: 1.9, link: true, hold: 2, stay: 6}
 
 cinch:
   class: lasher
@@ -175,27 +173,25 @@ cinch:
         - {type: remove_status, area: {radius: 5}, who: enemies, effect: bind}
         - {type: pull, area: {radius: 5}, strength: 0.7, vertical: 0.1}
         # 올가미가 조여 드는 모양: 넓은 고리 두 겹이 0.15초 간격으로 가운데까지 좁혀 들고, 다 조이면 불티가 튄다
-        - {type: particles, particle: dust, color: legendary, size: 2.0, shape: ring, radius: 4.6, points: 44, y: 0.3}
-        - {type: particles, particle: trail, color: legendary, shape: ring, radius: 4.8, points: 48, speed: 0.5, y: 0.3}
-        - {type: particles, particle: trail, color: legendary, shape: ring, radius: 4.8, points: 48, speed: 0.5, y: 1.1}
         - type: delay
           ticks: 3
           actions:
-            - {type: particles, particle: trail, color: legendary, shape: ring, radius: 3.2, points: 34, speed: 0.4, y: 0.5}
-            - {type: particles, particle: dust, color: legendary, size: 1.6, shape: ring, radius: 3.2, points: 26, y: 0.9}
+            - {type: drawn, book: spin, color: legendary, scale: 3.4, at: origin, y: 0.8, hold: 2, grow: 0.25, spin: 170}
         - type: delay
           ticks: 6
           actions:
-            - {type: particles, particle: trail, color: holy, shape: ring, radius: 1.6, points: 20, speed: 0.4, y: 0.7}
-            - {type: particles, particle: dust, color: legendary, size: 1.4, shape: ring, radius: 1.6, points: 14, y: 1.2}
         - type: delay
           ticks: 9
           actions:
-            - {type: particles, particle: end_rod, shape: burst, count: 18, spread: 0.5, speed: 0.12, y: 0.9}
-            - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.5, height: 2.2, turns: 2, points: 18, speed: 0.5, y: 0.1}
             - {type: sound, sound: block.chain.break, volume: 1.0, pitch: 1.4}
+            - {type: drawn, book: boom, color: legendary, scale: 2.2, y: 1.1, hold: 2, at: origin}
+            - {type: drawn, book: pillar, color: legendary, scale: 1.6, tall: 1.67, y: 0, hold: 2, at: origin}
+            - {type: drawn, book: wave, color: holy, scale: 2.4, at: origin}
         - {type: sound, sound: block.chain.break, volume: 1.2, pitch: 0.8}
         - {type: sound, sound: block.note_block.snare, volume: 1.2, pitch: 0.6}
+        - {type: drawn, book: wave, color: legendary, scale: 5, at: origin}
+        - {type: drawn, book: spin, color: legendary, scale: 5, at: origin, y: 0.5, hold: 2, grow: 0.3, spin: 170}
+        - {type: drawn, book: spin, color: holy, scale: 5, at: origin, y: 1.1, hold: 2, grow: 0.3, spin: 170, delay: 2}
   by_weapon:
     chain_sickle:
       description:
@@ -226,16 +222,15 @@ cinch:
               duration: 5
             - {type: remove_status, area: {radius: 4.5, at: caster}, who: enemies, effect: bind}
             - {type: status, area: {radius: 4.5, at: caster}, effect: bleed, duration: 4}
-            - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 4.2, points: 40, at: caster, y: 0.4}
-            - {type: particles, particle: trail, color: physical, shape: ring, radius: 4.4, points: 44, speed: 0.5, at: caster, y: 0.4}
-            - {type: particles, particle: trail, color: physical, shape: ring, radius: 4.4, points: 44, speed: 0.5, at: caster, y: 1.2}
-            - {type: particles, particle: trail, color: legendary, shape: spiral, radius: 0.6, height: 2.2, turns: 2, points: 18, speed: 0.5, at: caster, y: 0.1}
             - type: delay
               ticks: 3
               actions:
-                - {type: particles, particle: trail, color: legendary, shape: ring, radius: 2.8, points: 30, speed: 0.4, at: caster, y: 0.3}
-                - {type: particles, particle: end_rod, shape: ring, radius: 2.8, points: 12, speed: 0.04, at: caster, y: 0.4}
+                - {type: drawn, book: wave, color: hp, scale: 2.8}
+                - {type: drawn, book: flare, color: physical, scale: 1.8, y: 1.2}
             - {type: sound, sound: block.chain.break, volume: 1.2, pitch: 0.8}
+            - {type: drawn, book: wave, color: physical, scale: 4.5}
+            - {type: drawn, book: spin, color: physical, scale: 4.5, y: 0.6, hold: 2, follow: true}
+            - {type: drawn, book: spin, color: physical, scale: 3.4, y: 1.2, roll: 8, delay: 3, hold: 2, follow: true}
 
 # ---------------------------------------------------------------- 템페스트 (thunderlash)
 
@@ -267,14 +262,13 @@ lightning_lash:
       coefficient: {base: 1.4, per_rank: 0.02}
       element: lightning
       hit: {particle: trail, color: lightning, count: 18}
-    - {type: particles, particle: dust, color: lightning, size: 1.2, shape: line, length: 11, points: 34, y: 1.2}
-    - {type: particles, particle: trail, color: lightning, shape: line, length: 11, points: 40, spread: 0.08, speed: 0.5, y: 1.2}
-    - {type: particles, particle: electric_spark, shape: line, length: 11, points: 16, y: 1.2}
     # 끝 구간에 떨어지는 벼락: 위에서 내리꽂는 줄 + 땅의 끝 원(8~11칸)
-    - {type: particles, particle: trail, color: lightning, shape: spiral, radius: 0.18, height: 4.5, turns: 3, points: 30, speed: 0.45, offset: 9.5, y: 0}
-    - {type: particles, particle: trail, color: holy, shape: ring, radius: 1.6, points: 20, speed: 0.6, offset: 9.5, y: 0.15}
-    - {type: particles, particle: end_rod, shape: burst, count: 10, spread: 0.4, speed: 0.06, offset: 9.5, y: 0.4}
     - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.8, pitch: 1.6}
+    - {type: drawn, book: lash, color: lightning, scale: 1.8, y: 1.2, length: 10.5, follow: true, arm: true}
+    - {type: drawn, book: zap, color: lightning, scale: 3.2, length: 10.5, y: 1.15, forward: 0.6}
+    - {type: drawn, book: bolt, color: lightning, scale: 1.87, tall: 2.5, y: 0, hold: 2, forward: 9.5, delay: 2}
+    - {type: drawn, book: burst, color: lightning, scale: 2.2, y: 0.8, ahead: 9.5, delay: 2}
+    - {type: drawn, book: wave, color: lightning, scale: 1.6, forward: 9.5, delay: 2}
   by_weapon:
     chain_sickle:
       description:
@@ -290,12 +284,13 @@ lightning_lash:
           hit: {particle: electric_spark, count: 10}
         - {type: status, target: primary, effect: shock, duration: 5}
         # 던진 사슬(쇳빛) 위로 번개가 타고 간다. 끌기 전에 그려야 끈이 적이 서 있던 자리까지 닿는다.
-        - {type: particles, particle: dust, color: muted, size: 0.9, shape: link, y: 1.2}
-        - {type: particles, particle: trail, color: lightning, shape: link, spread: 0.3, speed: 0.5, y: 1.2}
-        - {type: particles, particle: electric_spark, shape: link, spread: 0.2, y: 1.2}
         - {type: pull, target: primary, toward: caster, strength: 1.0, vertical: 0.15}
         - {type: sound, sound: entity.fishing_bobber.retrieve, volume: 1.0, pitch: 1.2, at: primary}
         - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.7, pitch: 1.6, at: primary}
+        - {type: drawn, book: chain, color: physical, scale: 1.8, link: true, hold: 2}
+        - {type: drawn, book: zap, color: lightning, scale: 3.0, link: true, delay: 1}
+        - {type: drawn, book: bolt, color: lightning, scale: 1.6, tall: 2.08, y: 0, hold: 2, at: primary, delay: 2}
+        - {type: drawn, book: burst, color: lightning, scale: 2.0, y: 1.0, at: primary, delay: 2}
 
 shock_burst:
   class: lasher
@@ -329,12 +324,15 @@ shock_burst:
       scale_by_stacks: {status: shock, of: target, per_stack: 0.6, max: 3}
       hit: {particle: electric_spark, count: 6}
     - {type: remove_status, target: primary, effect: shock}     # 소모는 마지막
-    - {type: particles, particle: electric_spark, shape: sphere, radius: 2.5, points: 40, at: primary, y: 1.0}
-    - {type: particles, particle: dust, color: lightning, size: 1.6, shape: ring, radius: 3.2, points: 28, at: primary, y: 0.4}
-    - {type: particles, particle: trail, color: lightning, shape: ring, radius: 3.4, points: 34, speed: 0.6, at: primary, y: 0.3}
-    - {type: particles, particle: trail, color: holy, shape: sphere, radius: 1.1, points: 26, speed: 0.4, at: primary, y: 1.0}
-    - {type: particles, particle: end_rod, shape: burst, count: 14, spread: 0.3, speed: 0.15, at: primary, y: 1.0}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 0.6, pitch: 1.9, at: primary}
+    - {type: drawn, book: bolt, color: lightning, scale: 2.13, tall: 2.19, y: 0, hold: 2, at: primary}
+    - {type: drawn, book: boom, color: lightning, scale: 2.6, y: 1.1, hold: 2, at: primary}
+    - {type: drawn, book: wave, color: lightning, scale: 3.5, at: primary}
+    - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 3.3, y: 0.7, at: primary, turn: 20, delay: 2}
+    - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 3.3, y: 0.7, at: primary, turn: 95, delay: 2}
+    - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 3.3, y: 0.7, at: primary, turn: 165, delay: 2}
+    - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 3.3, y: 0.7, at: primary, turn: 240, delay: 2}
+    - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 3.3, y: 0.7, at: primary, turn: 310, delay: 2}
 
 finisher:
   class: lasher
@@ -366,20 +364,21 @@ finisher:
       hit: {particle: electric_spark, count: 16}
     - {type: remove_status, area: {shape: circle, radius: 1.6, offset: 6, max: 1}, who: enemies, effect: shock}   # 판정 뒤에 끊는다
     # 끝내기의 표식: 채찍 줄(호박) 끝, 맞는 원(4.5~7.5칸) 위로 하늘에서 내리꽂는 벼락 한 줄기와 땅에 갈라지는 별 금
-    - {type: particles, particle: dust, color: legendary, size: 1.1, shape: line, length: 6, points: 20, y: 1.2}
-    - {type: particles, particle: trail, color: legendary, shape: line, length: 6, points: 22, speed: 0.4, y: 1.2}
-    - {type: particles, particle: trail, color: lightning, shape: spiral, radius: 0.2, height: 6, turns: 4, points: 40, speed: 0.55, offset: 6, y: 0}
-    - {type: particles, particle: trail, color: holy, shape: spiral, radius: 0.08, height: 6, turns: 1, points: 24, speed: 0.55, offset: 6, y: 0}
-    - {type: particles, particle: trail, color: lightning, shape: ring, radius: 1.6, points: 22, speed: 0.7, offset: 6, y: 0.15}
-    - {type: particles, particle: dust, color: lightning, size: 1.4, shape: ring, radius: 1.6, points: 16, offset: 6, y: 0.2}
-    - {type: particles, particle: electric_spark, shape: burst, count: 24, spread: 0.6, offset: 6, y: 1.0}
-    - {type: particles, particle: end_rod, shape: burst, count: 14, spread: 0.2, speed: 0.12, offset: 6, y: 0.3}
     - type: delay
       ticks: 4
       actions:
-        - {type: particles, particle: trail, color: legendary, shape: ring, radius: 2.6, points: 28, speed: 0.4, offset: 6, y: 0.15}
+        - {type: drawn, book: wave, color: legendary, scale: 2.8, forward: 6}
+        - {type: drawn, book: rift, color: lightning, scale: 2.4, length: 2.4, hold: 2, stay: 6, turn: -144, forward: 6}
+        - {type: drawn, book: rift, color: lightning, scale: 2.4, length: 2.4, hold: 2, stay: 6, turn: -72, forward: 6}
+        - {type: drawn, book: rift, color: lightning, scale: 2.4, length: 2.4, hold: 2, stay: 6, turn: 0, forward: 6}
+        - {type: drawn, book: rift, color: lightning, scale: 2.4, length: 2.4, hold: 2, stay: 6, turn: 72, forward: 6}
+        - {type: drawn, book: rift, color: lightning, scale: 2.4, length: 2.4, hold: 2, stay: 6, turn: 144, forward: 6}
     - {type: sound, sound: entity.player.attack.crit, volume: 1.0, pitch: 1.9}
     - {type: sound, sound: entity.lightning_bolt.impact, volume: 1.0, pitch: 1.2}
+    - {type: drawn, book: lash, color: legendary, scale: 1.8, y: 1.2, length: 6.2, follow: true, arm: true}
+    - {type: drawn, book: bolt, color: lightning, scale: 2.93, tall: 2.05, y: 0, hold: 2, forward: 6, delay: 2}
+    - {type: drawn, book: boom, color: lightning, scale: 2.4, y: 1.0, hold: 2, ahead: 6, delay: 2}
+    - {type: drawn, book: wave, color: lightning, scale: 1.8, forward: 6, delay: 2}
   by_weapon:
     chain_sickle:
       # 사슬낫에는 끝 구간이 없다. 끌어온 뒤 내려치므로 거리 조건이 없는 대신 계수를 낮췄다.
@@ -406,11 +405,11 @@ finisher:
               element: lightning
               hit: {particle: electric_spark, count: 16}
             - {type: remove_status, target: primary, effect: shock}
-            - {type: particles, particle: electric_spark, shape: burst, count: 24, spread: 0.6, at: primary, y: 1.0}
-            - {type: particles, particle: trail, color: lightning, shape: spiral, radius: 0.2, height: 5, turns: 3, points: 34, speed: 0.55, at: primary, y: 0}
-            - {type: particles, particle: trail, color: lightning, shape: ring, radius: 1.4, points: 18, speed: 0.6, at: primary, y: 0.15}
-            - {type: particles, particle: end_rod, shape: burst, count: 12, spread: 0.2, speed: 0.12, at: primary, y: 0.4}
             - {type: sound, sound: entity.lightning_bolt.impact, volume: 1.0, pitch: 1.2, at: primary}
+            - {type: drawn, book: bolt, color: lightning, scale: 2.67, tall: 2.0, y: 0, hold: 2, at: primary}
+            - {type: drawn, book: boom, color: lightning, scale: 2.2, y: 1.0, hold: 2, at: primary}
+            - {type: drawn, book: nick, color: physical, scale: 2.6, at: primary, y: 1.1, roll: 60}
+            - {type: drawn, book: wave, color: lightning, scale: 1.8, at: primary}
 
 # ---------------------------------------------------------------- 궁극기
 
@@ -451,15 +450,8 @@ first_crack:
     - {type: status, area: {shape: line, length: 16, width: 3, max: 12}, effect: bind, duration: 1.5}
     # 땅에 남는 금: 가운데 흰 심(holy), 맞는 폭(3칸) 양 끝에 호박 테 두 줄(radius = 옆으로 1.4칸). 가운데 한 줄만
     # 깔면 3인칭 뒤 카메라에서 시전자 몸에 가려 보이지 않았다. 섬광(flash)은 화면을 하얗게 덮어 흰 불티(end_rod)로 바꿨다.
-    - {type: particles, particle: dust, color: legendary, size: 2.0, shape: line, radius: 1.4, length: 16, points: 48, spread: 0.12, y: 0.15}
-    - {type: particles, particle: dust, color: holy, size: 1.3, shape: line, length: 16, points: 48, spread: 0.3, y: 0.2}
     # 밤: 먼지는 주변 밝기를 따라 검게 죽는다(adv critic 2, 흰 점 몇 개만 남았다). 스스로 빛나는 trail 로 같은 금을 한 번 더
     # 긋고 1.2초 남긴다. 가운데 흰 심은 지그재그(spread)로, 끝 구간(10.5~17.5칸)은 번개색 원으로 표시한다.
-    - {type: particles, particle: trail, color: legendary, shape: line, radius: 1.4, length: 16, points: 56, spread: 0.06, speed: 1.2, y: 0.15}
-    - {type: particles, particle: trail, color: holy, shape: line, length: 16, points: 64, spread: 0.22, speed: 1.2, y: 0.2}
-    - {type: particles, particle: trail, color: lightning, shape: ring, radius: 3.5, points: 40, speed: 1.0, offset: 14, y: 0.2}
-    - {type: particles, particle: end_rod, shape: line, length: 16, points: 24, spread: 0.4, speed: 0.02, y: 0.6}
-    - {type: particles, particle: electric_spark, shape: line, length: 16, points: 40, spread: 0.6, y: 1.0}
     - {type: sound, sound: entity.lightning_bolt.thunder, volume: 1.0, pitch: 1.4}
     - {type: sound, sound: block.glass.break, volume: 1.2, pitch: 0.5}
     - type: delay                                    # 되돌아오는 소리
@@ -472,9 +464,20 @@ first_crack:
           element: lightning
           hit: {particle: sweep_attack, count: 2}
         - {type: remove_status, area: {shape: line, length: 16, width: 3, max: 12}, who: enemies, effect: bind}
-        - {type: particles, particle: dust, color: lightning, size: 1.4, shape: line, radius: 1.4, length: 16, points: 32, y: 0.8}
-        - {type: particles, particle: trail, color: lightning, shape: line, radius: 1.4, length: 16, points: 40, spread: 0.15, speed: 0.6, y: 0.8}
         - {type: sound, sound: block.bell.resonate, volume: 0.8, pitch: 1.8}
+        - {type: drawn, book: bolt, color: lightning, scale: 1.87, tall: 2.5, y: 0, hold: 2, forward: 3.0, delay: 0, side: 0.7}
+        - {type: drawn, book: bolt, color: lightning, scale: 1.87, tall: 2.5, y: 0, hold: 2, forward: 6.6, delay: 2, side: -0.7}
+        - {type: drawn, book: bolt, color: lightning, scale: 1.87, tall: 2.5, y: 0, hold: 2, forward: 10.2, delay: 4, side: 0.7}
+        - {type: drawn, book: bolt, color: lightning, scale: 1.87, tall: 2.5, y: 0, hold: 2, forward: 13.8, delay: 6, side: -0.7}
+        - {type: drawn, book: lane, color: lightning, scale: 6.0, length: 16, y: 0.4}
+    - {type: drawn, book: lash, color: legendary, scale: 2.6, y: 1.6, length: 15.5, hold: 2, arm: true}
+    - {type: drawn, book: rift, color: lightning, scale: 5.5, length: 16, hold: 2, stay: 22}
+    - {type: drawn, book: zap, color: lightning, scale: 4.48, length: 15.5, y: 0.8, forward: 0.6, side: 1.3, delay: 3}
+    - {type: drawn, book: zap, color: lightning, scale: 4.48, length: 15.5, y: 0.8, forward: 0.6, side: -1.3, delay: 3}
+    - {type: drawn, book: bolt, color: lightning, scale: 4.0, tall: 2.0, y: 0, hold: 2, forward: 14, delay: 4}
+    - {type: drawn, book: boom, color: lightning, scale: 3.6, y: 1.4, hold: 2, ahead: 14, delay: 4}
+    - {type: drawn, book: wave, color: lightning, scale: 3.5, forward: 14, delay: 4}
+    - {type: rubble, radius: 15.5, angle: 11, count: 20, lanes: 2, size: 1.5, step: 1, ticks: 24}
   by_weapon:
     chain_sickle:
       description:
@@ -491,8 +494,6 @@ first_crack:
           end_scale: 4.2
           spin: 720
         - {type: pull, area: {radius: 9, at: caster}, toward: caster, strength: 1.6, vertical: 0.2}
-        - {type: particles, particle: dust, color: physical, size: 1.8, shape: ring, radius: 8.5, points: 56, at: caster, y: 0.3}
-        - {type: particles, particle: trail, color: physical, shape: ring, radius: 8.7, points: 64, speed: 0.6, at: caster, y: 0.3}
         - {type: sound, sound: block.chain.hit, volume: 1.4, pitch: 0.5}
         - type: delay
           ticks: 8
@@ -504,11 +505,13 @@ first_crack:
               hit: {particle: sweep_attack, count: 2}
             - {type: status, area: {radius: 5, at: caster}, effect: bleed, duration: 6, stacks: 2}
             - {type: status, area: {radius: 5, at: caster}, effect: shock, duration: 5, stacks: 2}
-            - {type: particles, particle: dust, color: physical, size: 2.0, shape: ring, radius: 4.6, points: 40, at: caster, y: 0.4}
-            - {type: particles, particle: trail, color: lightning, shape: ring, radius: 4.8, points: 48, speed: 0.8, at: caster, y: 0.3}
-            - {type: particles, particle: electric_spark, shape: ring, radius: 4.4, points: 30, at: caster, y: 0.8}
             - {type: sound, sound: entity.lightning_bolt.thunder, volume: 1.0, pitch: 1.4}
             - {type: sound, sound: block.glass.break, volume: 1.2, pitch: 0.5}
+            - {type: drawn, book: spin, color: physical, scale: 5, y: 0.9, hold: 2, follow: true}
+            - {type: drawn, book: wave, color: lightning, scale: 5}
+            - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 4.6, y: 0.7, turn: 0}
+            - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 4.6, y: 0.7, turn: 120}
+            - {type: drawn, book: zap, color: lightning, scale: 2.88, length: 4.6, y: 0.7, turn: 240}
         - type: delay
           ticks: 20
           actions:
@@ -517,6 +520,10 @@ first_crack:
               coefficient: {base: 1.5, per_rank: 0.12}
               element: lightning
               hit: {particle: sweep_attack, count: 2}
-            - {type: particles, particle: sweep_attack, shape: ring, radius: 3.5, points: 10, at: caster, y: 1.0}
-            - {type: particles, particle: trail, color: holy, shape: ring, radius: 3.6, points: 36, speed: 0.5, at: caster, y: 0.3}
             - {type: sound, sound: block.bell.resonate, volume: 0.8, pitch: 1.8}
+            - {type: drawn, book: spin, color: physical, scale: 5, y: 0.9, hold: 2, follow: true}
+            - {type: drawn, book: spin, color: lightning, scale: 3.6, y: 1.5, roll: -8, delay: 3, hold: 2, follow: true}
+            - {type: drawn, book: wave, color: holy, scale: 5}
+        - {type: drawn, book: wave, color: physical, scale: 8.5}
+        - {type: drawn, book: spin, color: physical, scale: 6.5, y: 1.0, hold: 2, follow: true}
+        - {type: drawn, book: spin, color: hp, scale: 4.6, y: 1.5, roll: 8, delay: 4, hold: 2, follow: true}

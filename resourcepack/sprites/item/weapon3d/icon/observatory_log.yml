@@ -1,4 +1,4 @@
-# Observatory Log: navy logbook with brass compass rose and star chart, scorched corner, slips, pencil, spark - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+# Observatory Log: navy logbook open at a star chart and a compass rose, scorched corners, slips, a bolt over the page - 16x16 inventory icon (tools/pack/art/band_weapons.py)
 keys:
   o: ink.1
   A: gold.3

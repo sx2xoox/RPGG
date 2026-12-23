@@ -30,27 +30,17 @@ flame_wave:
       area: {shape: line, length: 11, width: 3}
       effect: burn
       duration: 4
-    - type: particles
-      particle: flame
-      shape: line
-      length: 11
-      points: 44
-      spread: 0.6
-      speed: 0.03
-      y: 0.8
-    - type: particles
-      particle: dust
-      color: fire
-      size: 1.6
-      shape: line
-      length: 11
-      points: 30
-      spread: 0.9
-      y: 0.4
     - type: sound
       sound: entity.blaze.shoot
       volume: 1.0
       pitch: 0.6
+    - {type: drawn, book: streak, color: fire, scale: 3.4, length: 11, y: 0.12, hold: 2}
+    - {type: drawn, book: gust_a, color: fire, scale: 2.4, y: 0.7, travel: 9, hold: 2, stay: 4}
+    - {type: drawn, book: gust_b, color: fire, scale: 2.2, y: 1.1, travel: 8.5, hold: 2, stay: 4, delay: 2}
+    - {type: drawn, book: boom, color: fire, scale: 1.6, y: 0.8, hold: 2, ahead: 2.5, delay: 1}
+    - {type: drawn, book: boom, color: fire, scale: 1.8, y: 0.8, hold: 2, ahead: 5.5, delay: 4}
+    - {type: drawn, book: boom, color: fire, scale: 2.0, y: 0.8, hold: 2, ahead: 8.5, delay: 7}
+    - {type: drawn, book: boom, color: fire, scale: 2.2, y: 0.8, hold: 2, ahead: 11.5, delay: 10}
 
 glacial_spike:
   class: arcanist
@@ -88,22 +78,6 @@ glacial_spike:
           effect: chill
           duration: 4
           stacks: 2
-        - type: particles
-          particle: snowflake
-          shape: spiral
-          radius: 1.4
-          height: 3.5
-          turns: 2
-          points: 40
-          y: 0.1
-        - type: particles
-          particle: dust
-          color: frost
-          size: 1.8
-          shape: ring
-          radius: 3.6
-          points: 36
-          y: 0.2
         - type: sound
           sound: block.glass.break
           volume: 1.2
@@ -112,6 +86,12 @@ glacial_spike:
           sound: entity.player.hurt_freeze
           volume: 0.8
           pitch: 0.7
+        - {type: rubble, art: ice, color: frost, radius: 3.5, angle: 360, count: 16, lanes: 8, size: 1.5, ticks: 20, at: origin}
+        - {type: rubble, art: ice, color: frost, radius: 0.7, angle: 360, count: 3, lanes: 3, size: 3.2, ticks: 22, at: origin}
+        - {type: drawn, book: wave, color: frost, scale: 3.8, at: origin}
+        - {type: drawn, book: burst, color: frost, scale: 2.8, y: 1.4, at: origin}
+        - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 1.8, y: 1.8}
+    - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 1.6, y: 2.0}
 
 storm_call:
   class: arcanist
@@ -150,23 +130,14 @@ storm_call:
           effect: shock
           duration: 4
           chance: 0.4
-        - type: particles
-          particle: electric_spark
-          shape: burst
-          count: 40
-          spread: 3.2
-          speed: 0.2
-          y: 4.0
-        - type: particles
-          particle: end_rod
-          shape: line
-          length: 5
-          points: 14
-          y: 0.2
         - type: sound
           sound: entity.lightning_bolt.impact
           volume: 0.8
           pitch: 1.3
+        - {type: rain, book: bolt, color: lightning, scale: 1.7, radius: 4.6, count: 2, over: 7, y: 0, tall: 2.8, hold: 2}
+        - {type: rain, book: burst, color: lightning, scale: 1.3, radius: 4.6, count: 2, over: 7, y: 0.5}
+        - {type: rain, book: puff, color: shade, scale: 3.2, radius: 3.0, count: 1, over: 1, y: 6.6, hold: 3}
+    - {type: drawn, book: puff, color: shade, scale: 4.0, y: 6.0, hold: 2, at: origin, stay: 20}
 
 # ---------------------------------------------------------------- 크로노맨서 (chronomancer)
 
@@ -194,6 +165,7 @@ temporal_lance:
       volume: 0.8
       pitch: 1.4
       at: caster
+    - {type: drawn, book: sigil_clock, color: void, scale: 1.0, hold: 2, stay: 6, y: 1.35, forward: 1.2, pitch: 90, aim: 1, spin: 120}
   actions:
     - type: damage
       target: primary
@@ -208,6 +180,8 @@ temporal_lance:
       sound: block.amethyst_block.resonate
       volume: 1.0
       pitch: 0.7
+    - {type: drawn, book: sigil_clock, color: void, scale: 1.3, hold: 2, stay: 14, at: primary, y: 1.1, forward: 1.0, pitch: 90, billboard: true, spin: -180}
+    - {type: drawn, book: burst, color: void, scale: 2.2, y: 1.1, at: primary}
 
 accelerate:
   class: arcanist
@@ -233,29 +207,15 @@ accelerate:
       duration: 8
     - type: mana
       percent: {base: 0.15, per_rank: 0.02}
-    - type: particles
-      particle: reverse_portal
-      shape: spiral
-      radius: 1.0
-      height: 2.4
-      turns: 3
-      points: 40
-      at: caster
-      y: 0.1
-    - type: particles
-      particle: dust
-      color: void
-      size: 1.4
-      shape: ring
-      radius: 1.4
-      points: 24
-      at: caster
-      y: 0.1
     - type: sound
       sound: block.beacon.power_select
       volume: 0.8
       pitch: 1.8
       at: caster
+    - {type: drawn, book: sigil_clock, color: void, scale: 1.9, hold: 2, stay: 26, follow: true, spin: 360}
+    - {type: drawn, book: aura, color: void, scale: 1.38, tall: 1.33, y: 0, hold: 2, stay: 26, follow: true}
+    - {type: drawn, book: wave, color: rare, scale: 2.4}
+    - {type: drawn, book: flare, color: rare, scale: 1.6, y: 1.2}
 
 time_collapse:
   class: arcanist
@@ -291,19 +251,17 @@ time_collapse:
           target: primary
           effect: stun
           duration: 1
-        - type: particles
-          particle: dust
-          color: void
-          size: 2.0
-          shape: sphere
-          radius: 1.5
-          points: 50
-          at: primary
-          y: 1.0
         - type: sound
           sound: block.end_portal.spawn
           volume: 0.5
           pitch: 1.6
+        - {type: drawn, book: boom, color: void, scale: 2.8, y: 1.2, hold: 2, at: primary}
+        - {type: drawn, book: bubble, color: void, scale: 1.7, y: 1.0, hold: 2, stay: 6, at: primary}
+        - {type: drawn, book: wave, color: void, scale: 2.6, at: primary}
+        - {type: drawn, book: wave, color: rare, scale: 2.6, delay: 3, at: primary}
+        - {type: drawn, book: pillar, color: void, scale: 1.87, tall: 2.14, y: 0, hold: 2, at: primary}
+    - {type: drawn, book: sigil_clock, color: void, scale: 2.0, hold: 2, stay: 30, at: primary, spin: -540}
+    - {type: drawn, book: sigil_clock, color: rare, scale: 1.2, hold: 2, stay: 28, at: primary, y: 2.4, spin: 360}
 
 # ---------------------------------------------------------------- 궁극기
 
@@ -349,13 +307,9 @@ singularity:
         - type: pull
           strength: 0.5
           vertical: 0.1
-        - type: particles
-          particle: reverse_portal
-          shape: sphere
-          radius: 4
-          points: 60
-          speed: 0.2
-          y: 1.6
+        - {type: drawn, book: spin, color: void, scale: 5.5, at: origin, y: 1.5, hold: 2, grow: 0.25, spin: 170}
+        - {type: drawn, book: spin, color: rare, scale: 3.8, at: origin, y: 1.7, roll: 22, hold: 2, grow: 0.25, delay: 5}
+        - {type: drawn, book: wave, color: void, scale: 7, at: origin, hold: 2, grow: 0.3}
     - type: delay
       ticks: 40
       telegraph_radius: 7
@@ -370,25 +324,6 @@ singularity:
           area: {radius: 7}
           effect: stun
           duration: 1
-        - type: particles
-          particle: explosion_emitter
-          shape: point
-          y: 1.0
-        - type: particles
-          particle: dust
-          color: void
-          size: 2.4
-          shape: sphere
-          radius: 6
-          points: 90
-          y: 1.0
-        - type: particles
-          particle: end_rod
-          shape: burst
-          count: 60
-          spread: 2.0
-          speed: 0.5
-          y: 1.6
         - type: sound
           sound: entity.warden.sonic_boom
           volume: 1.2
@@ -397,3 +332,10 @@ singularity:
           sound: entity.generic.explode
           volume: 1.2
           pitch: 0.5
+        - {type: drawn, book: boom, color: void, scale: 6.0, y: 1.8, hold: 2, at: origin}
+        - {type: drawn, book: wave, color: void, scale: 7, at: origin}
+        - {type: drawn, book: wave, color: rare, scale: 7, delay: 3, at: origin}
+        - {type: drawn, book: pillar, color: void, scale: 3.73, tall: 1.96, y: 0, hold: 2, at: origin}
+        - {type: drawn, book: bubble, color: rare, scale: 3.4, y: 1.6, hold: 2, stay: 4, at: origin}
+        - {type: drawn, book: burst, color: holy, scale: 3.0, y: 1.8, at: origin}
+    - {type: drawn, book: sigil_rune, color: void, scale: 7, hold: 2, stay: 36, at: origin, spin: -360}

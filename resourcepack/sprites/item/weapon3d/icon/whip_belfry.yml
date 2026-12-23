@@ -1,0 +1,30 @@
+# Band whip (belfry): black silk bell rope with a gold strand, small bells, gold tassel - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: bronze.3
+  B: gold.2
+  C: holy.0
+  D: ink.0
+  E: ink.1
+  F: ink.2
+  G: ink.3
+  H: ink.4
+  I: ink.5
+  J: parch.4
+pixels: |
+  ........oooo....
+  ......ooJHHHo...
+  .....oHHDHDDHo..
+  .....oHDJooHHFo.
+  ....oJHoo.oDHHo.
+  ...ooHDo..oHDFo.
+  ..oJAHHo..oJJJo.
+  .oJJJHDHoooHGo..
+  .oHooBoJHHDCCo..
+  ..oDDooJoooGo...
+  ...oo..o.oECo...
+  .........oIIo...
+  .........oECo...
+  ........oJJo....
+  ........oJJo....
+  .........oo.....

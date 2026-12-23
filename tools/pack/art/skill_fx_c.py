@@ -259,16 +259,14 @@ def guard_fan():
         return "parch.5" if i % 2 else "parch.4"                 # cream inner silk
     fan(m, pivot, R, a0, a1, n, leaf, x0=6.6, dx=0.22, t=0.4, name="slat", rin=rin)
     lac = ["ink.0", "ink.1", "ink.2"]
-    # guard sticks (outer slats) and the grip below the pivot
+    # guard sticks (outer slats) run to the rivet; the fan ends there, no grip below it (as every held fan, band_e.py)
     for phi, x, nm in ((a0, 6.2, "guard_back"), (a1, 6.6 + 0.22 * (n - 1) + 0.45, "guard_front")):
         tip = (pivot[0] + math.sin(math.radians(phi)) * (R - 0.4), pivot[1] + math.cos(math.radians(phi)) * (R - 0.4))
         seg_box(m, pivot, tip, 0.9, lac, x=x, name=nm, over=0.2, xt=0.5)
-    m.add((7.1, -4.0, 7.2), (9.9, pivot[1] + 0.4, 8.8), lac, name="grip")
-    m.add((6.9, -4.8, 7.0), (10.1, -4.0, 9.0), ["gold.2", "gold.3", "gold.4"], name="grip_end")
-    m.add((5.8, pivot[1] - 0.7, 7.3), (10.8, pivot[1] + 0.7, 8.7), ["gold.2", "gold.3", "gold.4"], name="rivet")
-    # crimson tassel hanging from the grip end
-    m.add((8.1, -7.4, 7.6), (8.9, -4.8, 8.4), ["mythic.0", "mythic.1", "mythic.2"], name="tassel_cord")
-    m.add((7.6, -9.6, 7.3), (9.4, -7.4, 8.7), ["mythic.0", "mythic.1", "mythic.2"], name="tassel")
+    m.add((5.8, pivot[1] - 1.0, 7.0), (10.8, pivot[1] + 1.0, 9.0), ["gold.2", "gold.3", "gold.4"], name="rivet")
+    # crimson tassel swinging from the rivet
+    m.add((8.1, -1.4, 7.6), (8.9, 0.5, 8.4), ["mythic.0", "mythic.1", "mythic.2"], name="tassel_cord")
+    m.add((7.6, -3.8, 7.3), (9.4, -1.4, 8.7), ["mythic.0", "mythic.1", "mythic.2"], name="tassel")
     # the leaf is drawn in the YZ plane (faces east / west); turn it to face the cast direction at spawn
     m.display = disp(fixed_rot=(0, 90, 0), gui_rot=(0, 90, 0), gui_scale=0.55)
     return m, ("Twelve Fans - one honour-guard fan: crimson and cream silk between black-lacquer sticks, gold rim and "

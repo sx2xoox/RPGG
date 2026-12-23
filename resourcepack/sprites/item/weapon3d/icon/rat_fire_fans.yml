@@ -1,4 +1,4 @@
-# Rat-Fire Fans: mulberry paper fans with a soot rat and a fire whirl, scorched rims, glowing ember tips, tin-can charm - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+# Band twin fans: (rat-fire) mulberry paper with a soot rat dragging fire, burning hem, tin-can charm - 16x16 inventory icon (tools/pack/art/band_weapons.py)
 keys:
   o: ink.1
   K: fire.0

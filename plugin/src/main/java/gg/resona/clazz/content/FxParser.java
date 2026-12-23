@@ -143,11 +143,25 @@ public final class FxParser {
             ctx.error(s, "book", "invalid flipbook name '" + name + "'");
             return null;
         }
-        return new Fx.Book(name, intIn(ctx, s, "frames", 6, 1, 24), intIn(ctx, s, "hold", 1, 1, 20),
-                (float) nonNegative(ctx, s, "scale", 1.0, 12), ctx.number(s, "y", 1.0), ctx.number(s, "forward", 0.0),
+        if (gg.resona.clazz.engine.Flipbook.of(name) == null) {
+            ctx.error(s, "book", "unknown drawing '" + name + "'");
+            return null;
+        }
+        String color = s.getString("color", "physical");
+        if (!gg.resona.clazz.engine.Tone.known(color)) {
+            ctx.error(s, "color", "unknown colour '" + color + "'");
+            color = "physical";
+        }
+        gg.resona.clazz.engine.Flipbook art = gg.resona.clazz.engine.Flipbook.of(name);
+        Fx.Look look = new Fx.Look(color, nonNegative(ctx, s, "wide", 1, 8), nonNegative(ctx, s, "tall", 1, 8),
+                nonNegative(ctx, s, "length", 0, 48), intIn(ctx, s, "stay", 0, 0, 1200), nonNegative(ctx, s, "grow", 1, 8),
+                ctx.number(s, "spin", 0), ctx.number(s, "travel", 0), ctx.number(s, "rise", 0), ctx.number(s, "side", 0),
+                ctx.bool(s, "link", false), ctx.number(s, "ahead", 0));
+        return new Fx.Book(name, intIn(ctx, s, "frames", 0, 0, 24), intIn(ctx, s, "hold", 1, 1, 20),
+                (float) nonNegative(ctx, s, "scale", 1.0, 16), ctx.number(s, "y", art.flat() ? 0.08 : 1.0), ctx.number(s, "forward", 0.0),
                 ctx.number(s, "pitch", 0.0), ctx.number(s, "roll", 0.0), ctx.number(s, "turn", 0.0),
-                nonNegative(ctx, s, "aim", 0.0, 1), intIn(ctx, s, "delay", 0, 0, 40), ctx.bool(s, "follow", false),
-                ctx.bool(s, "billboard", false), ctx.enumValue(s, "at", Fx.At.class, Fx.At.CASTER));
+                nonNegative(ctx, s, "aim", 0.0, 1), intIn(ctx, s, "delay", 0, 0, 200), ctx.bool(s, "follow", false),
+                ctx.bool(s, "billboard", art.billboard()), ctx.enumValue(s, "at", Fx.At.class, Fx.At.CASTER), look);
     }
 
     public Fx.Hit hit(ContentContext ctx, ConfigurationSection s) {

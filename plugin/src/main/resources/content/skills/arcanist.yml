@@ -35,30 +35,13 @@ fireball:
       effect: burn
       duration: 3
       chance: {base: 0.5, per_rank: 0.1}
-    - type: particles
-      particle: lava
-      shape: burst
-      count: 8
-      spread: 0.6
-      y: 0.4
-    - type: particles
-      particle: flame
-      shape: sphere
-      radius: 1.9
-      points: 56
-      speed: 0.03
-      y: 0.5
-    - type: particles
-      particle: dust
-      color: fire
-      size: 1.7
-      shape: wave
-      radius: 2.5
-      y: 0.15
     - type: sound
       sound: entity.generic.explode
       volume: 0.6
       pitch: 1.5
+    - {type: drawn, book: boom, color: fire, scale: 2.5, y: 0.6, hold: 2, at: origin}
+    - {type: drawn, book: wave, color: fire, scale: 2.5, at: origin}
+    - {type: drawn, book: puff, color: dim, scale: 1.8, y: 1.2, hold: 2, delay: 6, at: origin}
 
 frost_lance:
   class: arcanist
@@ -85,6 +68,7 @@ frost_lance:
       volume: 0.7
       pitch: 1.5
       at: caster
+    - {type: drawn, book: beam, color: frost, scale: 1.6, length: 5, hold: 2, y: 1.35, forward: 0.8, aim: 1}
   actions:
     - type: damage
       target: primary
@@ -99,6 +83,8 @@ frost_lance:
       sound: block.glass.break
       volume: 0.6
       pitch: 1.6
+    - {type: rubble, art: ice, color: frost, radius: 1.1, angle: 360, count: 6, lanes: 6, size: 0.7, ticks: 12, at: primary}
+    - {type: drawn, book: wave, color: frost, scale: 1.6, at: primary}
 
 chain_lightning:
   class: arcanist
@@ -118,6 +104,7 @@ chain_lightning:
       volume: 0.6
       pitch: 1.6
       at: caster
+    - {type: drawn, book: sigil_rune, color: lightning, scale: 1.4, hold: 2, stay: 8, follow: true}
   actions:
     - type: chain
       jumps: [3, 3, 4, 4, 5]
@@ -140,6 +127,7 @@ chain_lightning:
           sound: block.amethyst_block.hit
           volume: 0.8
           pitch: 1.8
+        - {type: drawn, book: burst, color: lightning, scale: 1.8, y: 1.1, at: primary}
 
 blink:
   class: arcanist
@@ -160,39 +148,17 @@ blink:
         area: {radius: 3}
         effect: chill
         duration: 2
-      - type: particles
-        particle: reverse_portal
-        shape: burst
-        count: 40
-        spread: 0.4
-        speed: 0.05
-        y: 1.0
-      - type: particles
-        particle: snowflake
-        shape: ring
-        radius: 2.5
-        points: 18
-        y: 0.3
+      - {type: drawn, book: pillar, color: void, scale: 1.6, tall: 1.17, y: 0, hold: 2, at: origin}
+      - {type: drawn, book: puff, color: shade, scale: 1.8, y: 1.0, hold: 2, at: origin}
+      - {type: drawn, book: wave, color: frost, scale: 2.5, at: origin}
   actions:
-    - type: particles
-      particle: portal
-      shape: burst
-      count: 40
-      spread: 0.4
-      speed: 0.4
-      y: 1.0
-    - type: particles
-      particle: dust
-      color: rare
-      size: 1.2
-      shape: ring
-      radius: 1.0
-      points: 14
-      y: 0.1
     - type: sound
       sound: entity.enderman.teleport
       volume: 0.8
       pitch: 1.4
+    - {type: drawn, book: sigil_rune, color: rare, scale: 1.5, hold: 2, stay: 10, at: origin, spin: 90}
+    - {type: drawn, book: pillar, color: rare, scale: 1.6, tall: 1.17, y: 0, hold: 2, at: origin}
+    - {type: drawn, book: burst, color: void, scale: 1.7, y: 1.1, at: origin}
 
 arcane_burst:
   class: arcanist
@@ -214,26 +180,6 @@ arcane_burst:
       area: {radius: 5}
       strength: 1.2
       vertical: 0.35
-    - type: particles
-      particle: witch
-      shape: sphere
-      radius: 2.5
-      points: 50
-      y: 1.0
-    - type: particles
-      particle: dust
-      color: void
-      size: 2.0
-      shape: ring
-      radius: 4.5
-      y: 0.2
-    - type: particles
-      particle: reverse_portal
-      shape: burst
-      count: 40
-      spread: 0.3
-      speed: 0.3
-      y: 1.0
     - type: sound
       sound: entity.evoker.cast_spell
       volume: 0.9
@@ -242,6 +188,10 @@ arcane_burst:
       sound: entity.breeze.wind_burst
       volume: 0.8
       pitch: 0.9
+    - {type: drawn, book: sigil_rune, color: void, scale: 5, hold: 2, stay: 6, spin: 60}
+    - {type: drawn, book: boom, color: void, scale: 3.4, y: 1.1, hold: 2}
+    - {type: drawn, book: wave, color: void, scale: 5}
+    - {type: drawn, book: wave, color: rare, scale: 3.6, delay: 3}
 
 time_warp:
   class: arcanist
@@ -281,19 +231,13 @@ time_warp:
           who: allies
           effect: haste
           duration: 2
-        - type: particles
-          particle: enchant
-          shape: spiral
-          radius: 4
-          height: 1.5
-          turns: 1.5
-          points: 36
-          speed: 0.2
-          y: 0.1
         - type: sound
           sound: block.amethyst_block.resonate
           volume: 0.5
           pitch: 0.6
+        - {type: drawn, book: wave, color: void, scale: 5, at: origin, hold: 2}
+        - {type: drawn, book: aura, color: rare, scale: 2.18, tall: 0.73, y: 0, hold: 2, stay: 18, at: origin}
+        - {type: drawn, book: spin, color: rare, scale: 2.6, at: origin, y: 1.0, hold: 3}
 
 meteor:
   class: arcanist
@@ -327,33 +271,6 @@ meteor:
           area: {radius: 4.5}
           effect: burn
           duration: 4
-        - type: particles
-          particle: explosion
-          shape: burst
-          count: 4
-          spread: 1.2
-          y: 0.6
-        - type: particles
-          particle: dust
-          color: fire
-          size: 2.0
-          shape: pillar
-          radius: 1.6
-          height: 5
-          y: 0.1
-        - type: particles
-          particle: dust
-          color: fire
-          size: 1.9
-          shape: wave
-          radius: 4.5
-          y: 0.15
-        - type: particles
-          particle: lava
-          shape: burst
-          count: 20
-          spread: 1.5
-          y: 0.5
         - type: sound
           sound: entity.generic.explode
           volume: 1.2
@@ -368,17 +285,26 @@ meteor:
               coefficient: {base: 0.25, per_rank: 0.03}
               element: fire
               dot: true
-            - type: particles
-              particle: small_flame
-              shape: burst
-              count: 16
-              spread: 1.6
-              y: 0.2
+            - {type: rain, book: boom, color: fire, scale: 0.9, radius: 2.8, count: 3, over: 9, y: 0.5}
+        - {type: drawn, book: boom, color: fire, scale: 4.8, y: 1.6, hold: 2, at: origin}
+        - {type: drawn, book: wave, color: fire, scale: 4.5, at: origin}
+        - {type: drawn, book: wave, color: gold, scale: 4.5, delay: 3, at: origin}
+        - {type: drawn, book: pillar, color: fire, scale: 3.2, tall: 1.46, y: 0, hold: 2, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.4, hold: 2, stay: 20, turn: -150, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.4, hold: 2, stay: 20, turn: -90, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.4, hold: 2, stay: 20, turn: -30, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.4, hold: 2, stay: 20, turn: 30, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.4, hold: 2, stay: 20, turn: 90, at: origin}
+        - {type: drawn, book: rift, color: fire, scale: 2.4, length: 4.4, hold: 2, stay: 20, turn: 150, at: origin}
+        - {type: rubble, radius: 4.2, angle: 360, count: 18, lanes: 9, size: 1.3, ticks: 20, at: origin}
+        - {type: drawn, book: puff, color: dim, scale: 3.4, y: 2.2, hold: 2, delay: 8, at: origin}
     - type: sound
       sound: entity.blaze.shoot
       volume: 0.8
       pitch: 0.5
       at: caster
+    - {type: drawn, book: comet, color: fire, scale: 5.0, at: origin, y: 20, forward: -7, pitch: 70, hold: 2, stay: 24, travel: 7, rise: -19.4}
+    - {type: drawn, book: sigil_rune, color: fire, scale: 4.5, hold: 2, stay: 18, at: origin, spin: 120}
 
 resonance_beam:
   class: arcanist
@@ -402,28 +328,18 @@ resonance_beam:
       volume: 0.8
       pitch: 1.8
       at: caster
+    - {type: drawn, book: sigil_rune, color: rare, scale: 1.6, hold: 2, stay: 30, follow: true, spin: 180}
   actions:
     - type: damage
       area: {shape: line, length: 16, width: 1.6, at: caster}
       coefficient: {base: 0.4, per_rank: 0.05}
       element: void
       hit: {particle: end_rod, count: 3}
-    - type: particles
-      particle: end_rod
-      shape: line
-      length: 16
-      points: 40
-      y: 1.3
-    - type: particles
-      particle: dust
-      color: rare
-      size: 1.3
-      shape: line
-      length: 16
-      points: 32
-      spread: 0.08
-      y: 1.3
     - type: sound
       sound: block.amethyst_block.resonate
       volume: 0.4
       pitch: 1.9
+    - {type: drawn, book: beam, color: void, scale: 5.44, length: 16, hold: 2, y: 1.2, forward: 0.9}
+    - {type: drawn, book: beam, color: rare, scale: 2.56, length: 16, hold: 2, y: 1.2, forward: 0.9, roll: 45}
+    - {type: drawn, book: wave, color: rare, scale: 1.1, y: 1.2, forward: 1.1, pitch: 90}
+    - {type: drawn, book: burst, color: void, scale: 1.3, y: 1.2, ahead: 15.5}

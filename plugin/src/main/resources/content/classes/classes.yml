@@ -32,10 +32,10 @@ vanguard:
         secondary_factor: 0.5
         coefficient: 1.0
         cooldown: 1.0
-        hit: {particle: crit, count: 0, flash: {book: impact, frames: 5, scale: 1.25, y: 0.15, forward: 0.8, billboard: true}}
+        hit: {particle: crit, count: 0, flash: {book: impact, color: hp, scale: 1.25, y: 0.15, forward: 0.8}}
         strikes:
           - factor: 0.9
-            slash: {book: slash_a, frames: 7, scale: 3.15, y: 1.3, roll: 15, aim: 0.6, follow: true}
+            slash: {book: slash_a, color: hp, scale: 3.15, y: 1.3, roll: 15, aim: 0.6, follow: true}
             sounds:
               - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.75, at: caster}
               - {sound: item.trident.riptide_1, volume: 0.18, pitch: 1.7, at: caster}
@@ -45,7 +45,7 @@ vanguard:
             actions:
               - {type: knockback, target: primary, from: caster, strength: 0.22, vertical: 0.1}
           - factor: 0.9
-            slash: {book: slash_b, frames: 7, scale: 3.15, y: 1.3, roll: -15, aim: 0.6, follow: true}
+            slash: {book: slash_b, color: hp, scale: 3.15, y: 1.3, roll: -15, aim: 0.6, follow: true}
             sounds:
               - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.85, at: caster}
               - {sound: item.trident.riptide_1, volume: 0.18, pitch: 1.9, at: caster}
@@ -55,7 +55,7 @@ vanguard:
             actions:
               - {type: knockback, target: primary, from: caster, strength: 0.22, vertical: 0.1}
           - factor: 1.2
-            slash: {book: slam, frames: 7, scale: 3.2, y: 1.3, roll: 50, turn: 40, aim: 0.5, follow: true}
+            slash: {book: slam, color: hp, scale: 3.2, y: 1.3, roll: 50, turn: 40, aim: 0.5, follow: true}
             sounds:
               - {sound: entity.player.attack.nodamage, volume: 1.0, pitch: 0.55, at: caster}
               - {sound: item.trident.riptide_2, volume: 0.22, pitch: 1.4, at: caster}
@@ -66,9 +66,45 @@ vanguard:
               - {type: knockback, target: primary, from: caster, strength: 0.5, vertical: 0.18}
     sword_shield:
       kit_item: sword_shield_fields
-      basic: melee
-      swing: 0.8
-      summary: 빠른 한손 베기와 방패. 받는 피해를 줄여 버티는 운용.
+      basic: swing
+      summary: 빠른 한손 베기 두 번에 방패 밀치기. 받는 피해를 줄여 버티는 운용.
+      swing:
+        shape: cone
+        reach: 3.0
+        angle: 100
+        max_targets: 3
+        secondary_factor: 0.4
+        coefficient: 1.0
+        cooldown: 0.8
+        hit: {particle: crit, count: 0, flash: {book: impact, color: physical, scale: 1.05, y: 0.15, forward: 0.8}}
+        strikes:
+          - factor: 0.95
+            slash:
+              - {book: slash_a, color: physical, scale: 2.85, y: 1.3, roll: 22, aim: 0.6, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.8, pitch: 1.1, at: caster}
+              - {sound: item.trident.riptide_1, volume: 0.12, pitch: 2.0, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.7, pitch: 1.15}
+          - factor: 0.95
+            slash:
+              - {book: slash_b, color: physical, scale: 2.85, y: 1.3, roll: -20, aim: 0.6, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.8, pitch: 1.2, at: caster}
+              - {sound: item.trident.riptide_1, volume: 0.12, pitch: 2.0, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.7, pitch: 1.25}
+          - factor: 1.1
+            slash:
+              - {book: cone, color: secondary, scale: 3.0, y: 0.9, forward: 0.2, aim: 0.6}
+              - {book: burst, color: secondary, scale: 1.0, y: 1.1, forward: 1.3, delay: 1}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.7, at: caster}
+              - {sound: item.armor.equip_iron, volume: 0.8, pitch: 0.8, at: caster}
+            hit_sounds:
+              - {sound: item.shield.block, volume: 0.9, pitch: 0.8}
+            actions:
+              - {type: knockback, target: primary, from: caster, strength: 0.4, vertical: 0.12}
   kit:
     - heavy_helmet_fields
     - heavy_chest_fields
@@ -163,9 +199,45 @@ seeker:
       summary: 시위를 당겨 쏘는 정통 사격. 거리 유지가 핵심.
     daggers:
       kit_item: daggers_fields
-      basic: melee
-      swing: 0.8
-      summary: 빠른 연속 찌르기. 가까이 붙어 약점을 노린다.
+      basic: swing
+      summary: 좌우로 긋고 엇갈려 베는 3연격. 가까이 붙어 약점을 노린다.
+      swing:
+        shape: cone
+        reach: 2.8
+        angle: 80
+        max_targets: 2
+        secondary_factor: 0.35
+        coefficient: 1.0
+        cooldown: 0.8
+        hit: {particle: crit, count: 0, flash: {book: impact, color: uncommon, scale: 0.95, y: 0.15, forward: 0.8}}
+        strikes:
+          - factor: 0.9
+            slash:
+              - {book: nick_a, color: uncommon, scale: 2.6, y: 1.25, roll: 26, aim: 0.7, follow: true}
+              - {book: nick_a, color: physical, scale: 2.2, y: 1.15, roll: 14, aim: 0.7, follow: true, delay: 2}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.6, pitch: 1.6, at: caster}
+              - {sound: item.armor.equip_chain, volume: 0.35, pitch: 1.8, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.6, pitch: 1.6}
+          - factor: 0.9
+            slash:
+              - {book: nick_b, color: uncommon, scale: 2.6, y: 1.25, roll: -26, aim: 0.7, follow: true}
+              - {book: nick_b, color: physical, scale: 2.2, y: 1.15, roll: -14, aim: 0.7, follow: true, delay: 2}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.6, pitch: 1.7, at: caster}
+              - {sound: item.armor.equip_chain, volume: 0.35, pitch: 2.0, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.6, pitch: 1.7}
+          - factor: 1.2
+            slash:
+              - {book: nick_a, color: uncommon, scale: 2.8, y: 1.3, roll: 52, aim: 0.7, follow: true}
+              - {book: nick_b, color: uncommon, scale: 2.8, y: 1.3, roll: -52, aim: 0.7, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.8, pitch: 1.4, at: caster}
+              - {sound: item.trident.riptide_1, volume: 0.12, pitch: 2.0, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.crit, volume: 0.8, pitch: 1.5}
   kit:
     - light_helmet_fields
     - light_chest_fields
@@ -378,9 +450,48 @@ cantor:
   weapons:
     bellhammer:
       kit_item: bellhammer_fields
-      basic: melee
-      swing: 1.0
-      summary: 종을 매단 망치로 내려치는 근접 공격. 앞에 나서서 싸운다.
+      basic: swing
+      summary: 종을 매단 망치로 후려치고 내려찍는 3연격. 앞에 나서서 싸운다.
+      swing:
+        shape: cone
+        reach: 3.0
+        angle: 110
+        max_targets: 3
+        secondary_factor: 0.5
+        coefficient: 1.0
+        cooldown: 1.0
+        hit: {particle: end_rod, count: 0, flash: {book: burst, color: holy, scale: 1.1, y: 0.15, forward: 0.8}}
+        strikes:
+          - factor: 0.9
+            slash:
+              - {book: slash_a, color: holy, scale: 2.85, y: 1.2, roll: 20, aim: 0.5, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.7, at: caster}
+              - {sound: block.bell.use, volume: 0.25, pitch: 1.7, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.8, pitch: 0.8}
+              - {sound: block.bell.use, volume: 0.5, pitch: 1.4}
+          - factor: 0.9
+            slash:
+              - {book: slash_b, color: holy, scale: 2.85, y: 1.2, roll: -20, aim: 0.5, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.75, at: caster}
+              - {sound: block.bell.use, volume: 0.25, pitch: 1.8, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.8, pitch: 0.85}
+              - {sound: block.bell.use, volume: 0.5, pitch: 1.55}
+          - factor: 1.2
+            slash:
+              - {book: slam, color: holy, scale: 2.9, y: 1.3, roll: 60, turn: 40, aim: 0.4, follow: true}
+              - {book: wave, color: holy, scale: 1.7, forward: 1.9, delay: 3}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 1.0, pitch: 0.55, at: caster}
+              - {sound: block.bell.use, volume: 0.4, pitch: 1.1, at: caster}
+            hit_sounds:
+              - {sound: block.bell.use, volume: 0.9, pitch: 0.9}
+              - {sound: item.mace.smash_ground, volume: 0.5, pitch: 1.3}
+            actions:
+              - {type: knockback, target: primary, from: caster, strength: 0.35, vertical: 0.15}
     bellstaff:
       kit_item: bellstaff_fields
       basic: bolt
@@ -492,11 +603,19 @@ lasher:
         cooldown: 0.9
         tip: {from: 4.5, coefficient: 1.0, crit_bonus: 0.10}
         close: {within: 2.0, factor: 0.6}
-        trail: {particle: dust, color: legendary, size: 1.5}
-        hit: {particle: crit, count: 12}
-        tip_hit: {particle: sweep_attack, count: 1}
-        sounds:
-          - {sound: entity.fishing_bobber.throw, volume: 0.6, pitch: 1.7, at: caster}
+        hit: {particle: crit, count: 0, flash: {book: impact, color: legendary, scale: 0.95, y: 0.1, forward: 0.8}}
+        tip_hit: {particle: crit, count: 0, flash: {book: burst, color: legendary, scale: 1.6, y: 0.1, forward: 0.8}}
+        strikes:
+          - factor: 1.0
+            slash:
+              - {book: lash_a, color: legendary, scale: 4.2, y: 1.15, forward: 0.6, side: 0.3, aim: 1}
+            sounds:
+              - {sound: entity.fishing_bobber.throw, volume: 0.7, pitch: 1.7, at: caster}
+          - factor: 1.0
+            slash:
+              - {book: lash_b, color: legendary, scale: 4.2, y: 1.15, forward: 0.6, side: 0.3, aim: 1}
+            sounds:
+              - {sound: entity.fishing_bobber.throw, volume: 0.7, pitch: 1.9, at: caster}
         tip_sounds:
           - {sound: entity.player.attack.crit, volume: 0.8, pitch: 1.9}
           - {sound: block.note_block.snare, volume: 0.7, pitch: 1.6}
@@ -518,10 +637,25 @@ lasher:
           coefficient: 1.0
           actions:
             - {type: pull, toward: caster, strength: 0.45, vertical: 0.1, players: false}
-        trail: {particle: dust, color: physical, size: 1.6}
-        hit: {particle: sweep_attack, count: 1}
-        sounds:
-          - {sound: block.chain.hit, volume: 0.7, pitch: 1.4, at: caster}
+            - {type: drawn, book: chain, color: physical, scale: 1.8, hold: 2, link: true}
+        hit: {particle: crit, count: 0, flash: {book: impact, color: physical, scale: 1.05, y: 0.15, forward: 0.8}}
+        strikes:
+          - factor: 1.0
+            slash:
+              - {book: slash_a, color: physical, scale: 4.3, y: 1.1, roll: 30, aim: 0.6, follow: true}
+            sounds:
+              - {sound: block.chain.hit, volume: 0.7, pitch: 1.4, at: caster}
+              - {sound: entity.player.attack.nodamage, volume: 0.5, pitch: 1.3, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.6, pitch: 1.2}
+          - factor: 1.0
+            slash:
+              - {book: slash_b, color: physical, scale: 4.3, y: 1.1, roll: -30, aim: 0.6, follow: true}
+            sounds:
+              - {sound: block.chain.hit, volume: 0.7, pitch: 1.6, at: caster}
+              - {sound: entity.player.attack.nodamage, volume: 0.5, pitch: 1.4, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.6, pitch: 1.3}
         combo_sounds:
           - {sound: entity.fishing_bobber.retrieve, volume: 0.9, pitch: 0.8}
   kit:
@@ -653,10 +787,20 @@ dancer:
             pierce: 2
             trail: {particle: small_gust, count: 3, spread: 0.08}
             hit: {particle: sweep_attack, count: 1}
-        trail: {particle: dust, color: mythic, size: 1.5}
-        hit: {particle: crit, count: 10}
-        sounds:
-          - {sound: item.armor.equip_elytra, volume: 0.5, pitch: 1.8, at: caster}
+        hit: {particle: crit, count: 0, flash: {book: burst, color: mythic, scale: 0.9, y: 0.15, forward: 0.8}}
+        strikes:
+          - factor: 1.0
+            slash:
+              - {book: gust_a, color: mythic, scale: 3.65, y: 1.15, roll: 28, aim: 0.6, follow: true}
+            sounds:
+              - {sound: item.armor.equip_elytra, volume: 0.5, pitch: 1.8, at: caster}
+              - {sound: entity.breeze.idle_ground, volume: 0.2, pitch: 1.7, at: caster}
+          - factor: 1.0
+            slash:
+              - {book: gust_b, color: mythic, scale: 3.65, y: 1.15, roll: -28, aim: 0.6, follow: true}
+            sounds:
+              - {sound: item.armor.equip_elytra, volume: 0.5, pitch: 2.0, at: caster}
+              - {sound: entity.breeze.idle_ground, volume: 0.2, pitch: 1.9, at: caster}
         combo_sounds:
           - {sound: entity.breeze.shoot, volume: 0.6, pitch: 1.5}
     twin_fans:

@@ -1,0 +1,29 @@
+# Band whip (dunes): sun viper, gold and bronze scales, sea-glass eyes, bone rattle for a cracker - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: ash.4
+  B: bronze.0
+  C: bronze.3
+  D: cyan.4
+  E: gold.2
+  F: holy.0
+  G: mp.3
+  H: parch.2
+  I: parch.4
+pixels: |
+  .......ooooo....
+  ......oCIICIo...
+  .....oIEEEEFCo..
+  .....oCEooECBCo.
+  ....oIBo..oEIIo.
+  ...ooIEo..oEFFo.
+  ..oAoICo..oIHCo.
+  .oAooIEIoooIHo..
+  .oCooEoEIIBAAo..
+  .oCIBo.ooEoHo...
+  ..ooo....oHHo...
+  .........oHHo...
+  .........oHAo...
+  ........oDCo....
+  ........oDGo....
+  .........oo.....

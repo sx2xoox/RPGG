@@ -72,7 +72,6 @@ public final class CasterState {
     String lastSkill;
     String previousSkill;
     /** Last melee basic-attack effect draw (ms), throttled to the family's swing period. */
-    long lastMeleeFxAt;
     /** Swing basic attack combo: swings landed in a row and the time of the last one (ms). */
     int comboCount;
     /** Next step of a drawn combo and when the last one was swung. */

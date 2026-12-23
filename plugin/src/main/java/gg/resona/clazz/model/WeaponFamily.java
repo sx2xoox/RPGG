@@ -77,12 +77,12 @@ public record WeaponFamily(WeaponType type, String kitItem, BasicAttack basic, B
          * {@link #STRIKE_WINDOW_SECONDS} without a swing. Replaces the trail, the sounds and the coefficient.
          *
          * @param factor    multiplier on the swing's coefficient
-         * @param book      the drawn slash
+         * @param books     the drawn slash (several when the step is more than one cut)
          * @param sounds    played on every swing (air)
          * @param hitSounds played once when at least one enemy is hit
          * @param actions   run on every enemy hit (primary target)
          */
-        public record Strike(double factor, Fx.Book book, List<Fx.Sound> sounds, List<Fx.Sound> hitSounds,
+        public record Strike(double factor, List<Fx.Book> books, List<Fx.Sound> sounds, List<Fx.Sound> hitSounds,
                              List<gg.resona.clazz.skill.SkillAction> actions) {
         }
 

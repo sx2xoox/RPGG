@@ -114,21 +114,4 @@ class GeometryTest {
         assertEquals(64, pos.getY(), g * ticks);
     }
 
-    @Test
-    void shapePoints() {
-        List<Vector> ring = ShapePoints.ring(2, 16);
-        assertEquals(16, ring.size());
-        for (Vector v : ring) assertEquals(2, v.length(), 1e-9);
-        List<Vector> arc = ShapePoints.arc(3, 90, 7, NORTH);
-        assertEquals(7, arc.size());
-        assertEquals(0, arc.get(3).getX(), 1e-9);
-        assertEquals(-3, arc.get(3).getZ(), 1e-9);
-        for (Vector v : arc) assertTrue(v.getZ() < 0);
-        List<Vector> line = ShapePoints.line(10, 11, new Vector(0, 0, 2));
-        assertEquals(10, line.getLast().getZ(), 1e-9);
-        assertEquals(1, line.get(1).getZ(), 1e-9);
-        List<Vector> spiral = ShapePoints.spiral(1, 3, 2, 20);
-        assertEquals(3, spiral.getLast().getY(), 1e-9);
-        for (Vector v : ShapePoints.sphere(2, 30)) assertEquals(2, v.length(), 1e-9);
-    }
 }

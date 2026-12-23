@@ -3,7 +3,7 @@
 
     python3 tools/pack/art/hero_weapons.py              # write models + atlases + icons + previews
     python3 tools/pack/art/hero_weapons.py --preview    # previews only (nothing written to resourcepack/)
-    python3 tools/pack/art/hero_weapons.py greatsword_belfry ...   # only these
+    python3 tools/pack/art/hero_weapons.py bellhammer_rustwood ...   # only these
 
 Outputs
     resourcepack/models/hero/<id>.json            Blockbench Java model (32 px/block, hero_kit.py)
@@ -151,6 +151,13 @@ def write(m, icon_rows, icon_keys, comment, pal, preview_only=False):
         HI.write_icon(m.ident, icon_rows, icon_keys, comment)
 
 
+# drawn again for the band set (band_e.py, band_f.py -> models/weapon3d); kept here only as the frames the
+# family geometry was calibrated on, never written
+SUPERSEDED = {"whip_belfry", "war_fan_rustwood", "twin_fans_resonant", "tome_deep", "bow_dunes",
+              "greatsword_belfry", "sword_shield_tundra", "daggers_mire",
+              "staff_resonant", "chain_sickle_deep"}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
@@ -160,7 +167,7 @@ def main(argv=None):
     if not a.preview and not a.ids:
         HI.build_all()
     for ident, fn in HD.DESIGNS.items():
-        if "_pulling_" in ident:
+        if "_pulling_" in ident or ident in SUPERSEDED:
             continue                                  # written with their rest model (shared atlas)
         if a.ids and ident not in a.ids:
             continue

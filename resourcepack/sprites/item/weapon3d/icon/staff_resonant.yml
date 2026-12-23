@@ -1,0 +1,28 @@
+# Staff (resonant): a broken halo with a crystal hanging free inside it - 16x16 inventory icon (tools/pack/art/band_weapons.py)
+keys:
+  o: ink.1
+  A: bronze.3
+  B: cyan.3
+  C: cyan.4
+  D: cyan.5
+  E: gold.4
+  F: holy.2
+  G: parch.3
+  H: parch.4
+pixels: |
+  ........ooooo...
+  .......oFEFCDo..
+  ......oFEooooCo.
+  .....oFEoBoFooo.
+  .....oEoDoDFFoDo
+  .....oEBoDDCooFo
+  .....oFoDDCoCoFo
+  .....oCoCCo.oEFo
+  .....oHHoooooFo.
+  ....ooAHDFEFFo..
+  ...oHAooooooo...
+  ...oAHo.........
+  .ooAoo..........
+  oHHo............
+  oGHo............
+  .oo.............

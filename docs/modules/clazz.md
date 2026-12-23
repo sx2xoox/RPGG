@@ -180,10 +180,16 @@ vanguard:
 피해를, 나머지는 `secondary_factor` 만큼 받는다. 단계마다 `factor`(피해 배율), `slash`(그림), `sounds`(헛스윙 포함),
 `hit_sounds`(맞았을 때만), `actions`(맞은 적마다)를 둔다. 준비되기 0.3초 전 클릭은 버리지 않고 이어 휘두른다.
 
-**그린 이펙트** — `tools/pack/art/slash_fx.py` 가 프레임별 그림과 휘어진 칼날 모델을 만들고 `FxPlayer.play` 가 틱마다 갈아 끼운다.
-스킬 동작은 `type: drawn`(book, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, arm)과
-`type: rubble`(바닥 블록 조각이 솟았다 꺼짐, 블록은 바꾸지 않음), 타격은 `hit.flash`. `flash` 가 있으면 자동 파티클 범위선과
-겹겹의 타격 파티클을 그리지 않는다.
+**그린 이펙트** — 기본 공격과 스킬의 모습은 모두 그림이다. `tools/pack/art/slash_fx.py` 가 무채색 프레임 그림과 모델(휘어진 칼날,
+바닥 원·문양, 기둥, 막, 줄기 등)을 만들고, `Flipbook` 이 그림마다 프레임 수를, `Tone` 이 팔레트 색을 준다. `FxPlayer.play` 가
+틱마다 프레임을 갈아 끼운다(표시 엔티티 1개). 그림 목록은 `resourcepack/items/fx_slash.yml`, 그리는 함수는 `slash_fx.py`.
+- 동작 `type: drawn` = `book`(그림), `color`, `core`(뜨거운 안쪽 색), `scale`, `length`·`tall`(앞·위로만 늘림), `y`, `forward`,
+  `pitch`, `roll`, `turn`, `aim`, `hold`(프레임당 틱), `stay`(마지막 앞에서 머묾), `delay`, `follow`, `billboard`, `at`.
+  앞으로 뻗는 그림(`streak` 등)은 기준점에서 시작해 `length` 칸 앞에서 끝난다. `turn: 180` 이면 뒤로 뻗는다.
+- `type: rubble` = 그 자리 땅의 블록 조각이 솟았다 꺼진다(블록은 바꾸지 않음), `type: rain` = 원 안에 그림이 차례로 떨어진다.
+- 타격은 `hit.flash`(그림 이름 + 색). 파티클은 꾸밈으로만 적게 쓴다.
+- **보이는 것이 곧 판정**: `drawn` 을 쓰지 않은 광역 동작은 `Sketch` 가 판정 형태(부채꼴·원·직선)를 같은 크기의 그림으로 그린다.
+  `drawn` 을 직접 쓸 때는 `scale`(반지름 칸)·`length` 를 그 동작의 `area` 와 맞춘다.
 아이템 모듈이 바닐라 공격 속도 속성을 지우므로 `SwingController` 가 무기를 든 동안 임시 기본 수정치를 건다
 (공격 속도 능력치·가속은 그 위에 곱해짐, 5틱마다·핫바 변경 시 점검, 값이 바뀔 때만 적용).
 
@@ -231,6 +237,9 @@ vanguard:
 | `delay` | `ticks`, `telegraph_radius`, `telegraph`, `actions` |
 | `chain` | `jumps`(Scaled), `range`, `falloff`, `jump_delay`, `actions`, `link` |
 | `particles` | 파티클 사양(아래) |
+| `drawn` | 그린 이펙트. 키는 §4.1 "그린 이펙트" |
+| `rubble` | `art`(`rock`\|`ice`), `color`, `radius`, `angle`(360 = 사방), `count`, `lanes`, `size`(바깥 조각 높이), `ticks`, `step`(줄 사이 틱), `delay`, `at` |
+| `rain` | `drawn` 의 그림 키 + `radius`, `count`, `over`(몇 틱에 나눠 떨어질지) |
 | `sound` | `sound`, `volume`, `pitch`(0.5–2), `at` |
 | `show` | `display`(필수), `at`, `ticks`(6–200), `end_scale`, `rise`(블록, 음수 = 내려옴), `spin`(도), `count`, `radius`, `side`(시전자 오른쪽으로 블록, 음수 = 왼쪽) — 비영속 ItemDisplay 를 보간 애니메이션(크기·높이·회전)으로 보여 주고 지운다. 궁극기 연출용. `count` > 1 이면 `radius` 원 위에 배치 |
 
@@ -242,24 +251,12 @@ vanguard:
 
 파티클 사양: `particle`(Bukkit 이름, 데이터가 필요한 것은 `dust`·`entity_effect` 류만), `color`(팔레트, dust 류 필수), `size`,
 `shape: point | burst | ring | arc | line | spiral | sphere | link | sector | slash | wave | pillar`, `at`, `radius`, `angle`, `length`, `height`, `turns`, `points`, `count`, `spread`, `speed`, `y`.
-렌더러(`FxPlayer`)는 어떤 형태든 점 한 줄로 그리지 않는다. 외곽 형태(`arc`·`ring`·`line`)는 타격 높이의 밴드(호는 반경 3겹이
-2틱 간격 프레임으로 쓸고 지나가는 궤적, 고리는 안쪽 고리+눈금, 직선은 중심+양옆 레일)에 판정 범위의 지면 투영(부채꼴 채움·고리·
-셰브런 레인)을 겹치고, 채움 형태는 범위 자체를 그린다: `sector` 지면 부채꼴 채움+솟은 외곽 호, `slash` 큰 궤적 밴드+채운
-부채꼴, `wave` 0.45→0.72→1.0 반경으로 퍼지는 지면 고리, `pillar` 쌓은 고리 기둥. 외곽 밀도는 0.3칸 간격 하한이 있어
-`points` 를 적게 적어도 듬성해지지 않고, 먼지 입자에는 같은 색의 전밝기 `trail` 코어가 한 칸 걸러 붙어 밤에도 읽힌다.
-입자 예산: 그리기 1회 560개, 50ms 창 전체 16000개 상한(다수 전투 보호). 단 `sonic_boom`·`explosion`·`flash`·
-`sweep_attack`·`gust` 같은 대형 바닐라 스프라이트는 밀도 하한·겹침을 적용하지 않고 작성된 `points` 만큼만 그린다
-(겹치면 화면을 덮는다). `trail` 코어는 스폰 지점보다 0.45칸 위를 목표로 삼아 수명 내내 떠오른다(같은 지점을
-목표로 하면 도착 즉시 사라진다). `line` 의 `radius` 는 레일 반폭이다(기본 0.38칸).
-`link` 는 시전자 오른손(발 + `y`, 오른쪽 0.35칸)에서 주 대상 중심까지 두 가닥+발광 코어다.
+형태(`shape`)가 있는 파티클 사양은 점을 뿌리지 않고 `Sketch` 가 같은 크기의 그림으로 바꿔 그린다(`ring`·`wave`·`sector`·`slash`·
+`arc`·`line`·`pillar`·`link` …). `point`·`burst` 만 실제 입자이며, 한 번에 많아야 수십 개다.
 `offset`(−16–48칸): 기준점을 시전자가 보는 수평 방향으로 옮긴다(채찍 끝 구간의 벼락·고리처럼 범위 원 위에 그릴 때).
 `particle: trail` 은 `color` 를 받는 정지한 빛 점이다(`speed` = 남는 초, 기본 0.7초). 밤에도 밝기가 그대로라(먼지는 주변 빛을 받아
 밤에 거의 안 보인다) 스킬 연출의 밤 가독성을 맡는다.
-판정 범위 표시: 광역 피해·치유·보호막·상태이상 동작은 작성된 파티클과 별개로 실제 판정 형태(원뿔 부채꼴·원 원반·직선 레인)를
-원소/행동 색으로 지면에 그린다(`ActionExecutor.telegraph`, 시전자+형태별 14틱 간격 제한이라 장판·집중은 맥동으로 보인다).
-기본 공격: 근접 계열(대검·검방·쌍단검·종망치)은 바닐라 피해에 직업 색 슬래시 밴드+지면 부채꼴을 겹치고(쌍단검은 두 번째
-베기, 종망치는 앞쪽 임팩트), 활은 화살을 따라가는 발광 궤적을, 휘두르기 계열은 궤적 밴드/사슬 두 가닥+지면 레인+끝 균열을,
-마력탄은 굵어진 궤적+발광 코어를 그린다. 맞은 대상은 섬광+파편+발밑 고리 확산으로 표시된다.
+기본 공격도 같은 규칙이다: 근접은 휘두르는 궤적 그림이 닿은 적이 맞고, 활·마력탄은 날아가는 그림과 맞은 자리의 섬광을 그린다.
 1인칭 카메라 보호: `link` 는 시전자 쪽 1.1칸을 건너뛰고, 시전자 발치(1칸 안)에서 시작하는 `line` 은 첫 1.1칸을 그리지 않는다.
 그 안의 입자는 1인칭 화면 아래를 큰 네모로 덮는다. 시청자 눈앞 1.2칸 안 입자는 그 시청자에게만 생략한다.
 `display: {model, material, scale, height, spin}` — 투사체·장판 ItemDisplay (비영속, 서버 재시작 시 자동 정리).

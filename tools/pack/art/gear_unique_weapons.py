@@ -11,6 +11,7 @@ them (models/weapon3d/<id>.json, sprites/item/weapon3d/<id>.yml, icons, previews
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 
 from band_reg import *  # noqa: F401,F403
@@ -20,6 +21,9 @@ from band_a import (SS_HOLD, SX, shield, straps, arming_sword, dagger_hilt, pair
 from band_b import (BS_HOLD, BZ, octo_bell, staff_shaft, TOME_HOLD, Y1, Z0, Z1, book, both_boards, corners)
 from band_c import (THONG, WHIP_HOLD, stock, end_dir, along, thick_at, CS_HOLD, sickle_haft,
                     sickle_chain, WF_HOLD, WPZ, WPY, war_fan, fold, twin)
+from band_e import (tome, glyph, motes, both, ledge, half_box, coil, where, handle, tube, fan_leaf, fan_ribs, fan_guards,
+                    fan_butt, pleat, strands, twin_of, turned, scallop, disc, FPY, FAN_HOLD, WHIP_HOLD as COIL_HOLD)
+from band_g import DAGGER, blade, daggers_of, grip, keen, poly
 from armor_icons import outline
 
 R_ICON = R_DIR = None  # noqa
@@ -214,66 +218,41 @@ icon("barracks_door", [
 
 
 # ============================================================================ daggers
-@reg("fishmonger_knives", "daggers", "u")
-def fishmonger_knives():
-    """어시장 칼 - the Lumen dawn-auction knives: the upper one a long thin filleting knife (straight back, the edge
-    sweeping up into a fine point, a sea-cyan sheen along the honed edge), the lower one a short heavy-backed gutting
-    knife with a hooked belly; both on salt-bleached wooden handles with three brass rivets and a brass bolster.
-    Between the pommels a market tally cord with a wooden auction tag ("다음!") and a small fish-scale charm."""
-    m = HModel("fishmonger_knives")
+def _fish_hilt(m, F):
+    """Salt-bleached wooden scales with three brass rivets, brass bolster and heel."""
+    r = F.r
+    m.add((8 - r, F.g0, 8 - r - 0.2), (8 + r, F.y0 - 0.6, 8 + r + 0.2), grain(["parch.1", "parch.2", "parch.3", "parch.4"], 2, seed=4), name="scales")
+    m.add((8 - r - 0.2, F.g0 - 0.6, 8 - r - 0.5), (8 + r + 0.2, F.g0, 8 + r + 0.6), metal(BRASS, 2), name="heel")
+    m.add((8 - r - 0.2, F.y0 - 0.8, 8 - r - 0.6), (8 + r + 0.2, F.y0 + 0.3, 8 + r + 0.6), metal(BRASS, 3), name="bolster")
+    for k in range(3):
+        turned(m, F.g0 + 0.7 + k * 1.35, 8, 0.65, 0.65, 2 * r + 0.3, flat("gold.4"), rot=0, name=f"rivet{k}")
 
-    def handle(m, Y, name, grip_len=2.9):
-        for k, d in enumerate((-0.9, -1.9, -2.9)):
-            a, b = _lo(Y(d - 0.25), Y(d + 0.25))
-            for x0 in (7.25, 8.6):
-                m.add((x0, a, 7.75), (x0 + 0.15, b, 8.25), flat("gold.4"), name=f"{name}_rivet{k}_{x0}")
 
-    def one(m, base, sgn, name, L):
-        def pom(m, y, sgn, name):
-            a, b = _lo(y, y - sgn * 0.6)
-            m.add((7.3, a, 7.3), (8.7, b, 8.7), metal(BRASS, 2), name=f"{name}_cap")
-        Y = dagger_hilt(m, base, sgn, name, grain(["parch.1", "parch.2", "parch.3", "parch.4"], 2, seed=4),
-                        metal(BRASS, 3), pom, guard_w=(7.2, 8.8), grip_len=3.4)
-        handle(m, Y, name)
-        if name == "upper":
-            n = 12
-            for i in range(n):
-                d0, d1 = 0.9 + (L + 1.4) * i / n, 0.9 + (L + 1.4) * (i + 1) / n
-                k = (i + 0.5) / n
-                ze = 6.9 + 1.9 * k ** 2.6                        # edge sweeping up into the point
-                a, b = _lo(Y(d0), Y(d1))
+def _filleting(m, F=DAGGER):
+    """Long and thin, straight back, the edge sweeping up into a fine point; sea sheen along the hone."""
+    F = dataclasses.replace(F, y1=15.6)
+    shape = poly([(0, -0.55, 0.5), (0.1, -0.72, 0.5), (0.55, -0.62, 0.5), (0.85, -0.2, 0.48), (1, 0.36, 0.42)])
+    blade(m, F, shape, (keen("cyan.5", "steel.2"), lambda p: "holy.2" if p.lit else "steel.3", None), side="steel.3", inset=(0, 0.26, 0.5))
+    _fish_hilt(m, F)
+    seg(m, (7.7, F.g0 - 0.4), (6.7, F.g0 - 2.6), 0.35, flat("parch.2"), xt=0.3, name="tag_cord")
+    m.add((7.7, F.g0 - 5.0, 5.7), (8.3, F.g0 - 2.4, 7.5), lambda t: "hp.1" if t.side and 1 <= t.c <= t.w - 2 and 1 <= t.r <= 3 else ("wood.3" if t.r == 0 else "wood.2"), name="tag")
 
-                def mat(t, ze=ze):
-                    if t.d in ("up", "down", "north", "south"):
-                        return "steel.3"
-                    if t.z < ze + 0.3:
-                        return "cyan.4"                          # sea sheen on the honed edge
-                    if t.z < ze + 0.6:
-                        return "physical.1"
-                    return "steel.3" if t.z < 8.6 else "steel.2"
-                m.add((7.8, a, ze), (8.2, b, 9.0 - 0.1 * k), mat, name=f"{name}_blade{i}")
-            a, b = _lo(Y(0.9), Y(4.0))
-            m.add((7.7, a, 8.7), (8.3, b, 9.05), metal(STEEL, 2), name=f"{name}_spine")
-        else:
-            n = 8
-            for i in range(n):
-                d0, d1 = 0.9 + L * 0.8 * i / n, 0.9 + L * 0.8 * (i + 1) / n
-                k = (i + 0.5) / n
-                ze = 6.6 + 2.1 * k ** 2.0                         # heavy deba: wide heel, edge curving to the point
-                a, b = _lo(Y(d0), Y(d1))
-                m.add((7.75, a, ze), (8.25, b, 9.2), _eb(STEEL, ze, 9.2, band=0.45, base=2, hot=3), name=f"{name}_blade{i}")
-                if 9.2 - ze > 1.0:
-                    m.add((7.55, a, 8.5), (8.45, b, 9.25), metal(BLACKIRON, 3), name=f"{name}_back{i}")
-    def cord(m):
-        cord_knots(m, lambda i: tone(TWINE, 1 + i % 2), tone(TWINE, 2))
-        # the auction tag: a little wooden plank with a painted number stroke, on a loop off the cord
-        seg(m, (7.6, 0.9), (6.2, -0.6), 0.3, flat("parch.2"), x=8.0, xt=0.3, name="tag_cord")
-        m.add((7.6, -2.6, 4.8), (8.4, -0.6, 6.6),
-              lambda t: ("hp.1" if (t.d in ("east", "west") and 1 <= t.c <= 2 and 1 <= t.r <= 2) else
-                         ("wood.3" if t.r == 0 else "wood.2")), name="tag")
-        diamond(m, -1.9, 9.0, 0.6, 0.5, lambda t: "cyan.5" if t.c + t.r < 2 else "cyan.3", x=8.0, name="scale_charm", emission=6)
-    pair(m, one, cord)
-    return m, "Fishmonger Knives: long filleting knife and hook-bellied gutting knife, riveted handles, auction tag"
+
+def _gutting(m, F=DAGGER):
+    """Short heavy deba: wide heel, black forged back, the edge curving to the point; a fish-scale charm."""
+    F = dataclasses.replace(F, y1=10.4)
+    shape = poly([(0, -0.6, 0.72), (0.07, -1.35, 0.74), (0.3, -1.3, 0.74), (0.7, -0.75, 0.7), (1, 0.45, 0.6)])
+
+    def flank(p):
+        if p.a > 0.62:
+            return "ink.4" if (int(p.y * 2) + int(p.z * 2)) % 5 else "ink.5"          # forge scale left on the back
+        return "steel.3" if p.a < 0.4 else "steel.2"
+    blade(m, F, shape, (keen("physical.2", "ink.3"), flank, None), side="steel.2", inset=(0, 0.2, 0.5))
+    _fish_hilt(m, F)
+    turned(m, F.g0 - 1.9, 8, 1.7, 1.7, 0.7, crystal, name="scale_charm", emission=6)
+
+
+daggers_of("fishmonger_knives", _filleting, "long filleting knife and heavy gutting knife, riveted handles, auction tag", second=_gutting, batch="u")
 
 
 icon("fishmonger_knives", [
@@ -297,50 +276,42 @@ icon("fishmonger_knives", [
     "H": "parch.2", "t": "parch.2", "T": "parch.1", "r": "wood.2", "R": "hp.1"})
 
 
-@reg("crow_beaks", "daggers", "u")
-def crow_beaks():
-    """까마귀 부리 - the quarry gang's pair of hooked knives: each blade a glossy black crow's beak - thick at the root,
-    curving forward and down into a hooked tip, a blue-black sheen along the top ridge and a pale honed lower edge;
-    black iron collars, grips bound in black leather with a fan of black feathers at the guard, pommels shaped as a
-    crow's skull with one violet-red glowing eye. A black cord with a feather between them."""
-    m = HModel("crow_beaks")
+def _crow(m, F=DAGGER):
+    """까마귀 부리 - a glossy black crow's beak for a blade, thick at the root and hooked at the tip, a honed grey lower
+    edge; the guard is the crow's brow with one glowing eye and a ruff of feathers, black leather below."""
+    k = F.y0
+    pts = catmull([(8.7, k), (8.6, k + 3.0), (8.0, k + 6.4), (6.6, k + 9.4), (4.6, k + 11.2), (3.2, k + 10.9), (2.6, k + 9.7)], step=0.8)
+    n = len(pts) - 1
+    for i, (p, q) in enumerate(zip(pts, pts[1:])):
+        u = i / max(1, n - 1)
+        th = 3.5 - 2.9 * u ** 1.15
 
-    def one(m, base, sgn, name, L):
-        def pom(m, y, sgn, name):
-            a, b = _lo(y, y - sgn * 1.6)
-            m.add((7.25, a, 7.0), (8.75, b, 9.0), metal(BLACKIRON, 2), name=f"{name}_skull")
-            c = (a + b) / 2
-            m.add((7.15, c - 0.2, 8.2), (8.85, c + 0.25, 8.65), flat("hp.2"), emission=10, name=f"{name}_eye")
-            seg(m, (7.0, c), (6.0, c - sgn * 1.0), 0.5, metal(BLACKIRON, 1), xt=0.8, name=f"{name}_skull_beak")
-        Y = dagger_hilt(m, base, sgn, name, wrap(["ink.0", "ink.1", "ink.2", "ink.3"], 1, pitch=0.6, lean=0.7),
-                        metal(BLACKIRON, 3), pom, guard_w=(6.9, 9.1))
-        # feathers fanned at the guard (toward -Z, the back)
-        for k, (dz, dy) in enumerate(((-1.6, 0.6), (-2.1, -0.1), (-1.9, -0.9))):
-            seg(m, (7.4, Y(0.2)), (7.4 + dz, Y(0.2 + dy * sgn * -1 + 0.4)), 0.55,
-                by_face(flat("ink.2"), up=flat("vio.1")), xt=0.25, over=0.05, name=f"{name}_feather{k}")
-        # the beak: thick at the root, arching forward (+Z) and hooking down at the tip
-        pts = catmull([(8.0, 0.9), (8.5, 2.6), (9.5, 4.3), (10.9, 5.6), (12.2, 6.2), (13.0, 5.8), (13.2, 4.9)], step=0.8)
-        n = len(pts) - 1
-        for i, (p, q) in enumerate(zip(pts, pts[1:])):
-            th = 2.9 - 2.4 * (i / max(1, n - 1)) ** 0.8
+        lying = abs(q[0] - p[0]) > abs(q[1] - p[1])
 
-            def mat(t, i=i):
-                if not t.side:
-                    return "ink.4" if t.d == "up" else "ink.2"
-                if t.v < 0.3:
-                    return "rare.1" if (t.c + i) % 4 else "vio.1"     # blue-black gloss on the ridge
-                if t.v > 0.8:
-                    return "steel.3" if t.v > 0.9 else "steel.2"      # honed lower (inner) edge
-                return "ink.3" if (t.c + 2 * i) % 6 else "ink.4"
-            seg(m, (p[0], Y(p[1])), (q[0], Y(q[1])), th, mat, xt=min(1.3, 0.5 + th * 0.35), over=0.35, name=f"{name}_beak{i}")
-        # nostril groove near the root (the beak's cere), a dark slit on both faces
-        a, b = _lo(Y(1.6), Y(2.0))
-        m.add((7.25, a, 8.3), (8.75, b, 9.5), flat("ink.1"), name=f"{name}_nostril")
-    def cord(m):
-        cord_knots(m, lambda i: tone(["ink.0", "ink.1", "ink.2", "ink.3"], 1 + i % 2), tone(["ink.0", "ink.2", "ink.3"], 1))
-        seg(m, (7.4, -0.6), (5.6, -2.8), 0.7, by_face(flat("ink.2"), up=flat("rare.1")), x=8.0, xt=0.25, name="cord_feather")
-    pair(m, one, cord)
-    return m, "Crow Beaks: hooked glossy black beak blades, feathered guards, crow-skull pommels with a glowing eye"
+        def mat(t, u=u, i=i, lying=lying):
+            if t.d not in ("east", "west"):
+                return "ink.5" if u < 0.8 else "steel.3"
+            zz = 1 - t.v if lying else (t.u if t.d == "west" else 1 - t.u)              # 0 = honed (inner) side
+            if zz < 0.2:
+                return "physical.2"
+            if zz < 0.36:
+                return "steel.2"
+            if zz > 0.8:
+                return "mp.2" if i % 5 else "frost.1"                                  # blue gloss on the ridge
+            return "ink.4" if zz < 0.6 else "ink.3"
+        seg(m, p, q, th, mat, xt=0.5 + th * 0.32, over=0.35, name=f"beak{i}")
+    m.add((7.0, k + 1.6, 8.4), (9.0, k + 2.1, 9.7), flat("ink.1"), name="nostril")
+    m.add((6.9, k - 0.9, 6.9), (9.1, k + 0.9, 10.4), metal(["ink.1", "ink.2", "ink.3", "ink.4", "ink.5"], 2), name="brow")
+    turned(m, k + 0.1, 8.5, 1.1, 1.1, 2.7, flat("hp.2"), name="eye", emission=11)
+    for j, (dz, dy) in enumerate(((3.6, 1.6), (4.3, 0.2), (3.8, -1.2), (-2.6, -1.4), (-2.9, -0.2))):
+        seg(m, (8.6, k - 0.2), (8.4 + dz, k - 0.3 + dy), 1.0 - 0.1 * (j % 3), lambda t: "mp.1" if t.c == 0 else ("ink.4" if t.c == 1 else "ink.2"), x=8.0 + 0.12 * (j % 2), xt=0.5,
+            name=f"feather{j}")
+    grip(m, F, wrap(["ink.1", "ink.3", "ink.4", "ink.5"], 1, pitch=0.9, lean=0.7), metal(BLACKIRON, 3))
+    turned(m, F.g0 - 1.5, 8, 1.7, 1.7, 1.6, metal(BLACKIRON, 3), name="pommel")
+    seg(m, (8.0, F.g0 - 1.8), (9.4, F.g0 - 4.6), 1.0, lambda t: "mp.1" if t.c == 0 else "ink.3", xt=0.35, name="pommel_feather")
+
+
+daggers_of("crow_beaks", _crow, "hooked glossy black beaks, feather ruff, a glowing eye", batch="u")
 
 
 icon("crow_beaks", [
@@ -364,52 +335,53 @@ icon("crow_beaks", [
 # ============================================================================ tomes
 @reg("observatory_log", "tome", "u")
 def observatory_log():
-    """천문대 관측 일지 - the dune observatory junior's logbook: navy cloth boards with brass corners, a brass
-    compass-rose plate with a star chart scratched in gold round it on both covers, one corner scorched black by a
-    lightning strike, loose note slips sticking out of the fore edge, a pencil pushed through the strap on the spine,
-    and the static that still crawls up the cover - a small zig-zag spark (the glow)."""
-    m = HModel("observatory_log")
-    stars = ((5.0, 10.4), (6.2, 4.6), (11.0, 11.0), (10.3, 3.0), (4.6, 7.3))
+    """천문대 관측 일지 - the dune observatory junior's logbook, open at tonight's page: navy cloth boards with brass
+    corners, a star chart on the left leaf and a compass rose on the right, the top corners scorched by a lightning
+    strike, loose note slips out of the fore edge, a pencil on the spine - and the static that never left the book:
+    a small bolt standing over the pages (the glow)."""
+    STARS = ((0.22, 0.24), (0.42, 0.16), (0.6, 0.3), (0.52, 0.5), (0.74, 0.58), (0.34, 0.68))
 
-    def board(t):
-        if t.d in ("east", "west"):
-            if t.c == 0 or t.r == 0:
-                return "dye_indigo.2"
-            if t.c == t.w - 1 or t.r == t.h - 1:
-                return "dye_indigo.0"
-            if (t.z - Z0) + (Y1 - t.y) < 3.2:
-                return "ink.1" if (t.z - Z0) + (Y1 - t.y) < 2.4 else "ink.3"     # lightning scorch at the top spine corner
-            for sz, sy in stars:
-                if abs(t.z - sz) < 0.3 and abs(t.y - sy) < 0.3:
-                    return "gold.4"
-            return "dye_indigo.1"
-        return "dye_indigo.2" if t.d == "up" else "dye_indigo.1"
-    book(m, board, metal(NAVY, 2), bands=(2.0, 6.0, 10.0), spine_ramp=BRASS)
-    corners(m, metal(BRASS, 3), size=1.25)
-    s = len(m.boxes)
-    octagon_ring(m, 6.6, 8.0, 2.7, 0.35, metal(BRASS, 3, rim=False), x=10.4, xt=0.3, name="rose_ring", n=12, phase=0)
-    for ang in (0, 45):
-        m.add((10.35, 4.2, 7.7), (10.65, 9.0, 8.3), metal(BRASS, 3, rim=False),
-              rot=("x", ang if ang else 0.001, (10.5, 6.6, 8.0)), name=f"rose_arm{ang}")
-    m.add((10.35, 6.3, 5.6), (10.6, 6.9, 10.4), metal(BRASS, 2, rim=False), name="rose_bar")
-    diamond(m, 6.6, 8.0, 0.6, 0.45, gem(AMBER, "legendary.3"), x=10.75, name="rose_jewel")
-    both_boards(m, s)
-    # spark crawling up the front cover's fore edge (front board only)
-    for i, (a, b) in enumerate(((11.6, 2.0), (10.8, 3.2), (11.7, 4.2), (10.9, 5.4))):
-        pass
-    pts = [(11.7, 1.6), (10.9, 2.8), (11.8, 3.9), (11.0, 5.1)]
-    for i, (p, q) in enumerate(zip(pts, pts[1:])):
-        seg(m, p, q, 0.3, flat("lightning.2" if i % 2 else "lightning.1"), x=10.5, xt=0.25, over=0.08, name=f"spark{i}", emission=12)
-    # loose note slips from the fore edge
-    for i, (y, dz, c) in enumerate(((3.2, 1.4, "parch.5"), (8.6, 1.0, "parch.4"), (10.4, 1.7, "physical.1"))):
-        m.add((7.2 + i * 0.6, y, Z1 - 0.5), (7.4 + i * 0.6, y + 1.6, Z1 + dz), by_face(flat(c), side=lambda t, c=c: "ink.4" if t.r == 1 and t.c > 1 else c),
-              name=f"slip{i}")
-    # pencil through the spine strap
-    m.add((7.6, -1.4, 2.4), (8.4, 12.4, 2.9), lambda t: "parch.4" if t.y > 11.6 else ("ink.2" if t.y < -0.8 else "lightning.0"),
-          name="pencil")
-    m.add((5.6, 5.4, 2.3), (10.4, 6.4, 3.05), metal(LEATHER, 2), name="pencil_strap")
-    m.hold = TOME_HOLD
-    return m, "Observatory Log: navy logbook with brass compass rose and star chart, scorched corner, slips, pencil, spark"
+    def scorch(u, v):
+        k = (1 - u) + v
+        return "ink.1" if k < 0.2 else ("ash.1" if k < 0.27 else None)
+
+    def chart(u, v):
+        if scorch(u, v):
+            return scorch(u, v)
+        if not (0.1 < u < 0.92 and 0.07 < v < 0.8):
+            return None
+        for a, b in STARS:
+            if abs(u - a) < 0.05 and abs(v - b) < 0.035:
+                return "gold.5"
+        for (a, b), (c, d) in zip(STARS, STARS[1:]):
+            L = math.dist((a, b), (c, d))
+            k = ((u - a) * (c - a) + (v - b) * (d - b)) / L ** 2
+            if 0 < k < 1 and math.dist((u, v), (a + (c - a) * k, b + (d - b) * k)) < 0.022:
+                return "gold.2"
+        return "dye_indigo.1"
+
+    def rose(u, v):
+        if scorch(u, v):
+            return scorch(u, v)
+        dz, dy = (u - 0.5) * 0.72, v - 0.38
+        d = math.hypot(dz, dy)
+        a = math.degrees(math.atan2(dz, dy)) % 90
+        if abs(d - 0.27) < 0.022:
+            return "gold.2"
+        return "gold.3" if d < 0.23 and min(a, 90 - a) < 26 * (1 - d / 0.24) else None
+
+    def extras(m):
+        for i, (y, w, c) in enumerate(((2.6, 1.7, "parch.5"), (8.4, 1.3, "physical.1"), (10.6, 1.9, "parch.4"))):
+            half_box(m, 1 if i != 1 else -1, (8.3, y, 8.6), (8.45, y + 1.8, 9.4 + w), lambda t, c=c: "ink.4" if t.r == 1 and t.d in ("east", "west") else c, f"slip{i}")
+        m.add((10.4, -0.6, 7.6), (11.2, 13.0, 8.4), lambda t: "parch.4" if t.y > 12.2 else ("ink.2" if t.y < 0 else "lightning.0"), name="pencil")
+        m.add((10.2, 5.2, 7.2), (11.4, 6.2, 8.8), metal(LEATHER, 2), name="pencil_strap")
+    bolt = ["...bb.", "..bb..", ".bab..", ".baab.", "..ab..", ".ab...", ".b...."]
+    m = tome("observatory_log", cover=ledge("dye_indigo.1", "dye_indigo.3", "dye_indigo.0", "gold.3"), spine=metal(NAVY, 2),
+             metal_mat=metal(BRASS, 2), ribbon=tone(["leather.1", "leather.2", "leather.3"], 1), left=chart, right=rose, lines=("dye_indigo.2", "gold.2"),
+             sign=both(glyph(bolt, {"a": "holy.2", "b": "lightning.2"}, cell=0.66),
+                       motes("lightning.1", [(13.0, 6.0), (12.2, 10.6), (7.0, 5.6), (6.4, 10.0)])),
+             extra=extras)
+    return m, "Observatory Log: navy logbook open at a star chart and a compass rose, scorched corners, slips, a bolt over the page"
 
 
 icon("observatory_log", [
@@ -435,53 +407,43 @@ icon("observatory_log", [
 
 @reg("confiscated_hymnal", "tome", "u")
 def confiscated_hymnal():
-    """압수한 찬송가 - the silent order's hymnal the knights carried off as evidence: black boards with a gold bell
-    device half scraped off, gold corner caps, pages edged with empty staves (music without words), a violet
-    silence-seal clasp (the glow), and the knights' evidence tag still tied on: a buff card on red string hanging off
-    the lower fore corner, with a red wax stamp on it."""
-    m = HModel("confiscated_hymnal")
+    """압수한 찬송가 - the silent order's hymnal the knights carried off as evidence: black boards, gold corners, open
+    at staves that hold no notes (music without words), one leaf struck out in red by the clerk, the violet silence
+    seal hanging over the page (the glow), and the knights' evidence tag still tied to the fore edge on red string."""
+    def staves(u, v):
+        for b in (0.14, 0.4, 0.66):
+            for k in range(4):
+                if abs(v - b - 0.045 * k) < 0.012 and 0.1 < u < 0.92:
+                    return "ink.4"
+        return "parch.5" if 0.08 < u < 0.92 and 0.1 < v < 0.9 else None
 
-    def board(t):
-        if t.d in ("east", "west"):
-            if t.c == 0 or t.r == 0:
-                return "ink.5"
-            if t.c == t.w - 1 or t.r == t.h - 1:
-                return "ink.1"
-            return "ink.3"
-        return "ink.4"
+    def struck(u, v):
+        if 0.12 < u < 0.92 and abs(v - 0.16 - 0.62 * (u - 0.12) / 0.8) < 0.028:
+            return "hp.1"
+        return staves(u, v)
 
-    def pages(t):
-        if t.d in ("up", "down", "south"):
-            return "ink.4" if (int(t.y * 2) % 3 == 0 and t.d == "south") else "parch.4"
-        return "parch.2"
-    book(m, board, metal(BLACKIRON, 2), bands=(1.5, 5.5, 9.5), pages=pages, spine_ramp=GOLD)
-    corners(m, metal(GOLD, 3), size=1.5)
-    s = len(m.boxes)
-    # the bell device, its right half scraped back to the board (scratches)
-    for i, (y0, y1, hw) in enumerate(((3.0, 3.6, 2.3), (3.6, 5.6, 1.8), (5.6, 7.4, 1.5), (7.4, 8.2, 1.0), (8.2, 8.8, 0.45))):
-        m.add((10.25, y0, 8.0 - hw), (10.5, y1, 8.0), metal(GOLD, 3 if i == 0 else 2, rim=False), name=f"bell_l{i}")
-        m.add((10.25, y0, 8.0), (10.5, y1, 8.0 + hw),
-              lambda t: ("gold.2" if (t.c + t.r) % 3 else "ink.4") if t.d in ("east", "west") else "gold.2",
-              name=f"bell_scrape{i}")                       # the right half scored through by a knife
-    m.add((10.25, 2.2, 7.6), (10.5, 3.0, 8.4), metal(GOLD, 3, rim=False), name="bell_clapper")
-    both_boards(m, s)
-    # violet silence-seal clasp across the fore edge
-    m.add((5.55, 6.1, Z1 - 0.7), (10.45, 7.1, Z1 + 0.25), metal(GOLD, 3), name="clasp")
-    octo(m, (7.3, 5.85, Z1 + 0.1), (8.7, 7.35, Z1 + 0.9), gem(VIO, "vio.5"), "z", name="seal", emission=10)
-    # evidence tag on red string from the lower fore corner
-    seg(m, (Z1 - 0.2, 0.6), (Z1 + 1.2, -2.4), 0.3, flat("hp.1"), x=10.5, xt=0.3, name="tag_string")
+    def seal(m):
+        octagon_ring(m, 9.6, 8.0, 2.7, 0.55, metal(VSTEEL, 4), x=3.9, xt=0.6, name="seal_ring", emission=5)
+        turned(m, 9.6, 8.0, 2.5, 2.5, 0.8, flat("vio.3"), x=3.6, name="seal", emission=11)
+        turned(m, 9.6, 8.0, 1.5, 1.5, 1.1, flat("vio.5"), x=3.6, name="seal_core", emission=13)
+        seg(m, (6.1, 11.5), (9.9, 7.7), 0.5, flat("ink.1"), x=3.1, xt=0.3, over=0.2, name="seal_bar")
 
     def tag(t):
         if t.d in ("east", "west"):
-            if 1 <= t.c <= 2 and t.r in (1, 2):
-                return "hp.1"                       # wax stamp
-            if t.r == 4 and 1 <= t.c <= t.w - 2:
-                return "ink.4"                      # written line
+            if t.r in (1, 2) and 1 <= t.c <= 2:
+                return "hp.1"
+            if t.r in (4, 6) and 1 <= t.c <= t.w - 2:
+                return "ink.4"
             return "parch.4" if t.r else "parch.5"
         return "parch.3"
-    m.add((10.4, -5.4, Z1 + 0.1), (10.65, -2.4, Z1 + 2.6), tag, name="tag")
-    m.hold = TOME_HOLD
-    return m, "Confiscated Hymnal: black hymnal with a half-scraped gold bell, violet seal clasp, evidence tag on red string"
+
+    def extras(m):
+        half_box(m, 1, (8.9, 0.4, 9.7), (9.2, 0.7, 11.6), flat("hp.1"), "string")
+        half_box(m, 1, (8.9, -3.6, 10.6), (9.2, 0.6, 13.2), tag, "tag")
+    m = tome("confiscated_hymnal", cover=ledge("ink.2", "ink.5", "ink.0", "gold.3"), spine=metal(BLACKIRON, 2), metal_mat=metal(GOLD, 3),
+             ribbon=tone(["vio.0", "vio.1", "vio.2"], 1), left=staves, right=struck, lines=("ink.4", "ink.4"),
+             sign=both(seal, motes("vio.4", [(13.2, 5.8), (12.8, 10.6), (6.2, 5.4), (6.0, 10.4)])), extra=extras)
+    return m, "Confiscated Hymnal: black hymnal open at empty staves, a leaf struck out in red, violet silence seal, evidence tag"
 
 
 icon("confiscated_hymnal", [
@@ -681,54 +643,47 @@ icon("boatman_hook", [
 
 
 # ============================================================================ twin fans
-@reg("rat_fire_fans", "twin_fans", "u")
-def rat_fire_fans():
-    """쥐불 부채 - the fields children's new-year fire fans: two plain mulberry-paper fans on bamboo sticks, one
-    painted with a running rat in soot, one with a whirl of red fire; every rib tip scorched and the outer rim eaten
-    black by the embers, little ember beads still glowing on the rib tips (the glow), a twine binding and a tiny tin
-    can charm (the 쥐불 깡통 they replaced) hanging off the cord."""
-    m = HModel("rat_fire_fans")
-    R, rin = 11.0, 3.0
+def _rat_fire(m, R, half, n, c, small):
+    """One rat-fire fan: mulberry paper on bamboo, a soot rat running from the fire it carries on its tail, the hem
+    eaten black with embers still alive in it."""
+    paper = pleat("parch.5", "parch.4")
 
-    def leaf_for(k):
-        def leaf(i, r, p, z, y, t):
-            f = t.c == (0 if t.d == "west" else t.w - 1)
-            edge = R - 1.2 - 0.5 * math.sin(i * 1.7 + k)       # charred rim, uneven
-            if r > edge + 0.5:
+    def paint(i, r, u, z, y, t):
+        edge = R - 0.9 - 0.9 * abs(math.sin(i * 2.3 + u * 2.6))
+        if r > edge:
+            return None
+        if r > edge - 0.55:
+            return "fire.2" if (i * 3 + int((u + 1) * 4)) % 4 == 0 else "fire.0"
+        if r > edge - 1.5:
+            return "ink.2"
+        if r > edge - 2.1:
+            return "rust.1"
+        q, h = z / R, y / R - 0.6
+        if (q + 0.08) ** 2 / 0.032 + h * h / 0.0085 < 1 or math.hypot(q - 0.14, h - 0.015) < 0.062 or math.hypot(q - 0.12, h - 0.085) < 0.034:
+            return "gold.5" if math.hypot(q - 0.155, h - 0.03) < 0.016 else "ink.2"                 # body, head, ear, eye
+        if 0.12 < q < 0.24 and abs(h - 0.01 + (q - 0.12) * 0.12) < 0.034 - (q - 0.12) * 0.2:
+            return "ink.2"                                                                        # snout
+        for leg in (-0.2, -0.13, 0.0, 0.07):
+            if abs(q - leg - h * 0.35) < 0.018 and -0.145 < h < -0.05:
                 return "ink.2"
-            if r > edge:
-                return "fire.0" if (i + k) % 2 else "rust.1"
-            if r < rin:
-                return "dye_ochre.2"
-            # pictures: rat (soot) on fan 0, fire whirl on fan 1
-            pc = -56 if k == 0 else 56
-            dt = (p - pc) * math.radians(1) * r
-            dr = r - 7.0
-            if k == 0:
-                if (dt / 2.2) ** 2 + (dr / 1.2) ** 2 < 1:
-                    return "ink.3"                               # body
-                if (abs(dt - 2.6 * (1 if pc > 0 else -1) * -1) < 0.6 and abs(dr - 0.6) < 0.6):
-                    return "ink.3"                               # head
-                if abs(dr + 0.2 + 0.3 * math.sin(dt)) < 0.25 and 2.0 < -dt < 5.5:
-                    return "ink.4"                               # tail
-            else:
-                ang = math.atan2(dr, dt)
-                rr = math.hypot(dt, dr)
-                if rr < 2.6 and abs(((ang + rr * 1.1) % (math.pi * 2 / 3)) - 0.6) < 0.35:
-                    return "hp.2" if rr < 1.4 else "fire.1"
-            return ("parch.5" if f else ("parch.4" if i % 2 else "parch.3"))
-        return leaf
+        ty = 0.02 + 0.09 * math.sin((q + 0.24) * -9)
+        if -0.52 < q < -0.24 and abs(h - ty) < 0.02:
+            return "ink.3"                                                                        # tail
+        d = math.hypot(q + 0.54, (h - 0.1) * 0.8)
+        if d < 0.105:
+            return "fire.2" if d < 0.05 else "fire.1"                                             # the fire at its end
+        if r < R * 0.42:
+            return "dye_ochre.2" if u < 0 else "dye_ochre.1"
+        return paper(i, u)
+    fan_leaf(m, R, R * 0.36, half, n, paint, **c)
+    fan_ribs(m, R - 0.4, half, n, tube(BAMBOO, 2), leaf=(R * 0.36, R - 1.2), **c, tip=lambda mm, i, p, q, px: turned(
+        mm, q[1], q[0], 0.7, 0.7, 1.3, flat("fire.2"), x=px, name=f"ember{i}", emission=12))
+    fan_guards(m, R + 0.3, half, tube(BAMBOO, 2), **c)
+    fan_butt(m, metal(BRASS, 2), flat("fire.1"), "parch.2", lambda t: "steel.3" if t.r == 0 or t.c == 0 else ("rust.2" if (t.r + t.c) % 4 == 0 else "steel.2"),
+             **c, eye=9)
 
-    def tip(m, k, i, z, y, x):
-        if i % 2 == 0:
-            m.add((x - 0.25, y - 0.3, z - 0.3), (x + 0.25, y + 0.3, z + 0.3), flat("fire.2"), emission=11, name=f"ember{k}_{i}")
-    twin(m, leaf_for, R=R, n=7, edge="dye_ochre.1", stick=metal(BAMBOO, 2), tip=tip, pivot=metal(BRASS, 2),
-         grip=wrap(BAMBOO, 2, pitch=0.8, lean=0.0), cord=wrap(TWINE, 2, pitch=0.5, lean=1.0),
-         tassel=lambda m: (seg(m, (8.6, -0.2), (9.6, -3.4), 0.4, flat("parch.2"), x=10.0, xt=0.4, name="can_cord"),
-                           m.add((9.5, -5.4, 9.0), (10.5, -3.6, 10.4),
-                                 lambda t: "steel.3" if t.r == 0 or t.c == 0 else ("rust.2" if (t.r + t.c) % 4 == 0 else "steel.2"),
-                                 name="tin_can")))
-    return m, "Rat-Fire Fans: mulberry paper fans with a soot rat and a fire whirl, scorched rims, glowing ember tips, tin-can charm"
+
+twin_of("rat_fire_fans", _rat_fire, "(rat-fire) mulberry paper with a soot rat dragging fire, burning hem, tin-can charm", batch="u")
 
 
 icon("rat_fire_fans", [
@@ -753,37 +708,32 @@ icon("rat_fire_fans", [
 # ============================================================================ set weapons
 @reg("mire_boatman_weapon", "whip", "u")
 def mire_boatman_weapon():
-    """늪 뱃사공 닻줄 - the mire boatmen's anchor line (set weapon): a thick twisted hemp rope, tarred dark at the
-    root and bleached toward the end, whipped with set-teal cord every few turns (the set mark), a rope-wrapped stock
-    with a teal-lashed iron eye for a knob, and at the end a three-fluke iron grapnel."""
+    """늪 뱃사공 닻줄 - the mire boatmen's anchor line (set weapon): a thick laid hemp rope in two coils, tarred at the
+    root and bleached toward the end, whipped with set-teal cord at the joints (the set mark), a three-fluke iron
+    grapnel hanging free, an iron eye for a knob."""
     m = HModel("mire_boatman_weapon")
-    stock(m, wrap(TAR, 2, pitch=0.7, lean=1.0),
-          lambda m: (octagon_ring(m, -7.6, 8.0, 1.1, 0.45, metal(BLACKIRON, 3), x=8.0, xt=0.9, name="eye", n=8, phase=22.5),),
-          metal(BLACKIRON, 3))
-    m.add((7.0, -6.6, 7.0), (9.0, -5.8, 9.0), wrap(SETC, 2, pitch=0.4, lean=0.0), name="eye_lash")
-    pts = catmull(THONG, step=1.6)
-    n = len(pts) - 1
-    for i, (a, b) in enumerate(zip(pts, pts[1:])):
-        th = thick_at(pts, i, 1.5, 0.75)
+
+    def rope(i, n):
         ramp = TAR if i < n * 0.35 else (HEMP if i > n * 0.6 else ["ink.2", "wood.1", "dye_linen.1", "dye_linen.2"])
-        seg(m, a, b, th, wrap(ramp, 2 if i % 2 else 1, pitch=0.6, lean=1.4), xt=th, over=0.3, name=f"rope{i}")
-        if i % 3 == 1:
-            seg(m, a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), th + 0.3, wrap(SETC, 2, pitch=0.35, lean=0.0), xt=th + 0.3,
-                over=0.0, name=f"whipping{i}")
-    p, d = end_dir(pts)
-    c = along(p, d, 0.6)
-    m.add((7.3, c[1] - 0.8, c[0] - 0.8), (8.7, c[1] + 0.8, c[0] + 0.8), metal(BLACKIRON, 3), name="grapnel_hub")
-    q = along(p, d, 2.4)
-    seg(m, c, q, 0.6, metal(BLACKIRON, 3), xt=0.6, name="grapnel_shank")
-    for k, ang in enumerate((-130, 130)):
-        a = math.radians(ang)
-        dd = (d[0] * math.cos(a) - d[1] * math.sin(a), d[0] * math.sin(a) + d[1] * math.cos(a))
-        e = along(q, dd, 1.6)
-        seg(m, q, e, 0.5, metal(STEEL, 2), xt=0.5, over=0.1, name=f"fluke{k}")
-        diamond(m, e[1], e[0], 0.4, 0.6, flat("steel.3"), name=f"fluke_tip{k}")
-    seg(m, q, along(q, d, -1.0), 0.5, metal(STEEL, 2), x=9.1, xt=1.6, over=0.0, name="fluke_x")
-    m.hold = WHIP_HOLD
-    return m, "Mire Boatman's Anchor Line: tarred-to-bleached hemp rope whipped in set teal, iron eye stock, grapnel end"
+        return tube(ramp, 2, plait=1.1)
+    pts = coil(m, rope, t0=1.9, t1=1.15)
+    for i in (3, 8, 13, 18):
+        p, x, _ = where(pts, i)
+        turned(m, p[1], p[0], 1.9, 1.9, 1.9, metal(SETC, 2), x=x, name=f"whipping{i}")
+    (z, y), x, _ = where(pts, len(pts) - 1)
+    turned(m, y, z, 1.7, 1.7, 1.7, metal(BLACKIRON, 3), x=x, name="grapnel_hub")
+    e = (z + 2.3, y + 1.5)
+    seg(m, (z, y), e, 0.8, metal(BLACKIRON, 3), x=x, xt=0.8, name="shank")
+    for k, (a, b) in enumerate((((1.6, -1.4), (0.2, -2.6)), ((-1.3, 1.7), (-2.6, 0.7)))):
+        q = (e[0] + a[0], e[1] + a[1])
+        seg(m, e, q, 0.7, metal(STEEL, 2), x=x, xt=0.7, over=0.2, name=f"fluke{k}")
+        seg(m, q, (e[0] + b[0], e[1] + b[1]), 0.55, metal(STEEL, 3), x=x, xt=0.55, over=0.15, name=f"barb{k}")
+    m.add((x - 2.0, e[1] - 0.3, e[0] - 0.3), (x + 2.0, e[1] + 0.3, e[0] + 0.3), metal(STEEL, 2), name="fluke_x")
+    handle(m, wrap(TAR, 2, pitch=0.8, lean=1.0),
+           lambda mm, y0: octagon_ring(mm, y0 - 1.3, 8.0, 1.5, 0.55, metal(BLACKIRON, 3), x=8.0, xt=0.9, name="eye", n=8, phase=22.5),
+           metal(BLACKIRON, 3), metal(SETC, 2))
+    m.hold = COIL_HOLD
+    return m, "Mire Boatman's Anchor Line: coiled tarred hemp whipped in set teal, three-fluke iron grapnel, iron eye"
 
 
 icon("mire_boatman_weapon", [
@@ -802,46 +752,51 @@ icon("mire_boatman_weapon", [
 
 @reg("tightrope_troupe_weapon", "war_fan", "u")
 def tightrope_troupe_weapon():
-    """줄광대 합죽선 - the tightrope troupe's big folding fan (set weapon): pale bamboo ribs under cream mulberry paper,
-    painted with the act itself - a rope line strung between two poles across the leaf with a little walker on it in
-    ink and red - a lacquered outer guard stick, a brass pivot, and the set-teal tassel (선추) with a knot hanging
-    from the grip."""
+    """줄광대 합죽선 - the tightrope troupe's big folding fan (set weapon): bamboo sticks under cream mulberry paper,
+    painted with the act itself - a rope strung between two poles over evening hills, a walker on it with a red fan
+    held out for balance - lacquered outer sticks and the set-teal tassel (선추) swinging from the rivet."""
     m = HModel("tightrope_troupe_weapon")
-    R, rin = 14.0, 4.6
+    R, half, n = 18.0, 62.0, 11
+    c = dict(px=8.0, py=FPY, pz=8.0)
+    paper = pleat("parch.5", "parch.4")
 
-    def leaf(i, r, p, z, y, t):
-        f = fold(t)
-        if r > R - 0.7:
-            return "parch.3" if f else "parch.2"                 # paper hem, slightly toned
-        if r < rin:
-            return "dye_ochre.3" if f else "dye_ochre.2"        # bare bamboo ribs
-        # rope: a gentle catenary between the two poles across the leaf
-        dz = z - WPZ
-        rope_y = WPY + 10.2 - 0.03 * dz * dz
-        if abs(y - rope_y) < 0.22 and abs(dz) < 10.5:
-            return "ink.3"
-        for pz in (-8.0, 8.0):
-            if abs(dz - pz) < 0.3 and WPY + 4.8 < y < WPY + 10.6 + 0.6:
+    def paint(i, r, u, z, y, t):
+        if r > R - 0.6:
+            return "set.2"
+        if R - 1.6 < r < R - 1.15:
+            return "set.1"
+        q = z - 0.6
+        rope = 11.0 + 0.022 * z * z
+        if -0.25 < y - rope < 0.3 and abs(z) < 10.2:
+            return "ink.2"
+        for pz in (-9.4, 9.4):
+            if abs(z - pz) < 0.42 and 6.5 < y < rope + 1.2:
                 return "wood.1"
-        # the walker: body, head, balancing fan (red)
-        if abs(dz - 1.2) < 0.4 and rope_y < y < rope_y + 1.8:
+        # the walker, one leg out, arms spread, the red fan in the right hand
+        h = y - rope
+        if 0 <= h < 1.7 and (abs(q - 0.35 * h + 0.5) < 0.3 or abs(q + 0.45 * h - 0.9) < 0.3):
             return "ink.2"
-        if abs(dz - 1.2) < 0.45 and rope_y + 1.8 <= y < rope_y + 2.5:
+        if 1.6 <= h < 3.2 and abs(q) < 0.62:
+            return "set.1"
+        if abs(h - 2.9 - abs(q) * 0.16) < 0.27 and abs(q) < 2.4:
+            return "set.2"
+        if disc(q, h, 0.0, 3.95, 0.68):
             return "ink.2"
-        if abs(y - (rope_y + 1.4)) < 0.3 and -0.6 < dz - 1.2 < 0.0 or (0.4 < dz - 1.2 < 1.8 and abs(y - (rope_y + 1.6 + (dz - 1.6) * 0.5)) < 0.35):
-            return "hp.1"
-        return "parch.5" if f else ("parch.4" if i % 2 else "parch.3")
-    war_fan(m, leaf, n=13, R=R, a0=-62, a1=62, edge="dye_ochre.2", guard=metal(["ink.1", "ink.2", "wood.0", "wood.1"], 2),
-            guard_xt=0.6, grip=wrap(BAMBOO, 2, pitch=0.9, lean=0.0), cap=metal(BRASS, 2),
-            pivot=lambda m: (m.add((6.3, WPY - 0.7, WPZ - 0.7), (9.9, WPY + 0.7, WPZ + 0.7), metal(BRASS, 3), name="pivot"),
-                             m.add((6.1, WPY - 0.35, WPZ - 0.35), (10.1, WPY + 0.35, WPZ + 0.35), gem(SETC, "set.3"), name="pivot_gem")),
-            t=0.25, dx=0.2)
-    # set-teal tassel: cord from the grip cap, a knot, a hanging fringe
-    m.add((7.75, -7.6, 7.75), (8.25, -5.5, 8.25), flat("set.1"), name="tassel_cord")
-    m.add((7.3, -8.6, 7.3), (8.7, -7.6, 8.7), wrap(SETC, 2, pitch=0.4, lean=1.0), name="tassel_knot")
-    m.add((7.4, -11.6, 7.4), (8.6, -8.6, 8.6), lambda t: "set.2" if t.c % 2 else "set.1", name="tassel")
-    m.hold = WF_HOLD
-    return m, "Tightrope Fan: bamboo-ribbed mulberry paper fan painted with a rope walker, lacquer guards, set-teal tassel"
+        if disc(q, h, 3.0, 3.5, 1.15) and h > 3.0:
+            return "hp.2"
+        if disc(z, y, -5.2, 14.2, 1.7):
+            return "legendary.2" if u < 0 else "legendary.1"                          # the evening sun
+        if y < 7.6 + 1.1 * math.sin(z * 0.55 + 1) and r > R * 0.4:
+            return "dye_ochre.3" if u < 0 else "dye_ochre.2"                          # hills
+        if r < R * 0.42:
+            return "dye_ochre.2" if u < 0 else "dye_ochre.1"
+        return paper(i, u)
+    fan_leaf(m, R, R * 0.38, half, n, paint, **c)
+    fan_ribs(m, R + 0.8, half, n, tube(BAMBOO, 2), leaf=(R * 0.38, R), **c)
+    fan_guards(m, R + 0.8, half, overlay(metal(["ink.0", "ink.1", "ink.3", "ink.5"], 2), when(lambda t: t.d in ("east", "west") and t.r % 12 < 2, flat("gold.3"))), **c)
+    fan_butt(m, metal(BRASS, 2), flat("set.3"), "set.1", strands("set.2", "set.1"), **c)
+    m.hold = FAN_HOLD
+    return m, "Tightrope Fan: folding fan painted with a rope walker over evening hills, lacquer sticks, set-teal tassel"
 
 
 icon("tightrope_troupe_weapon", [

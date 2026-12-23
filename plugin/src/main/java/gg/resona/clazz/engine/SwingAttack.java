@@ -94,14 +94,13 @@ final class SwingAttack {
         WeaponFamily.Swing.Strike strike = null;
         if (sw.strikes().isEmpty()) {
             for (Fx.Sound snd : sw.sounds()) exec.fx().sound(snd, p.getLocation());
-            drawTrail(p, sw, look, flat, hits);
         } else {
             int step = strikeStep(st.strikeStep, st.lastStrikeAt, now, sw.strikes().size());
             st.strikeStep = step + 1;
             st.lastStrikeAt = now;
             strike = sw.strikes().get(step);
             for (Fx.Sound snd : strike.sounds()) exec.fx().sound(snd, p.getLocation());
-            exec.fx().play(strike.book(), p.getLocation(), look, p);
+            for (Fx.Book b : strike.books()) exec.fx().play(reachOf(p, sw, b, look, hits), p.getLocation(), look, p);
         }
         if (hits.isEmpty()) return true;
 
@@ -256,25 +255,13 @@ final class SwingAttack {
 
     // ------------------------------------------------------------------ fx & combo bolt
 
-    private void drawTrail(Player p, WeaponFamily.Swing sw, Vector look, Vector flat, List<Hit> hits) {
-        if (sw.trail() == null) return;
-        String color = sw.trail().color() == null ? "physical" : sw.trail().color();
-        if (sw.shape() == WeaponFamily.Swing.Shape.LINE) {
-            // whip: double-strand chain to the tip, the judged lane on the ground, a crack at the end
-            Location eye = p.getEyeLocation().subtract(0, 0.3, 0);
-            double len = hits.isEmpty() ? sw.reach() : Math.max(1, hits.getLast().distance());
-            RayTraceResult wall = p.getWorld().rayTraceBlocks(p.getEyeLocation(), look, len, FluidCollisionMode.NEVER, true);
-            if (wall != null) len = wall.getHitPosition().distance(p.getEyeLocation().toVector());
-            Location tip = eye.clone().add(look.clone().multiply(len));
-            exec.fx().link(sw.trail(), eye, tip, FxPlayer.CAMERA_CLEARANCE);
-            Fx.Particle lane = new Fx.Particle("DUST", color, 1.3f, Fx.Shape.LINE, Fx.At.CASTER,
-                    Math.max(0.3, sw.width() / 2), 0, len, 0, 0, 24, 1, 0, 0, 0.15);
-            exec.fx().draw(lane, p.getLocation(), flat);
-            exec.fx().impact(tip, color, hits.isEmpty() ? 0.8 : 1.25);
-            return;
-        }
-        // cone families (chain sickle, war fan): a travelling slash band over the judged sector
-        exec.fx().meleeSlash(p, sw.reach() * 0.92, sw.angle(), color, false);
+    /** A whip ends where it is stopped: at the wall or the last body it reached. */
+    private Fx.Book reachOf(Player p, WeaponFamily.Swing sw, Fx.Book b, Vector look, List<Hit> hits) {
+        if (sw.shape() != WeaponFamily.Swing.Shape.LINE) return b;
+        double len = hits.isEmpty() ? sw.reach() : Math.max(1.5, hits.getLast().distance() + 0.3);
+        RayTraceResult wall = p.getWorld().rayTraceBlocks(p.getEyeLocation(), look, len, FluidCollisionMode.NEVER, true);
+        if (wall != null) len = Math.max(1, wall.getHitPosition().distance(p.getEyeLocation().toVector()));
+        return b.with(b.look().size(b.look().wide(), b.look().tall(), Math.max(0.8, len - b.forward())));
     }
 
     private void fireComboBolt(Player p, Combatant me, ClassDef cls, WeaponFamily fam, WeaponFamily.Bolt b, Vector look) {

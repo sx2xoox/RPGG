@@ -41,12 +41,11 @@ items:
     textures: {"0": {sprite: item/weapon3d/greatsword_deep}, particle: {sprite: item/weapon/greatsword_deep}}
     icon: {sprite: item/weapon/greatsword_deep}
     icon_contexts: [gui, fixed, on_shelf]
-  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/greatsword_belfry:
     type: model
-    model: hero/greatsword_belfry
-    textures: {"0": {sprite: item/hero/3d/greatsword_belfry}, particle: {sprite: item/weapon/greatsword_belfry}}
-    icon: {sprite: item/hero/icon/greatsword_belfry}
+    model: weapon3d/greatsword_belfry
+    textures: {"0": {sprite: item/weapon3d/greatsword_belfry}, particle: {sprite: item/weapon/greatsword_belfry}}
+    icon: {sprite: item/weapon3d/icon/greatsword_belfry}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/greatsword_resonant:
     type: model
@@ -90,19 +89,18 @@ items:
     type: model
     model: weapon3d/sword_shield_dunes_offhand
     textures: {"0": {sprite: item/weapon3d/sword_shield_dunes}, particle: {sprite: item/weapon/sword_shield_dunes}}
-  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/sword_shield_tundra:
     type: model
-    model: hero/sword_shield_tundra
-    textures: {"0": {sprite: item/hero/3d/sword_shield_tundra}, particle: {sprite: item/weapon/sword_shield_tundra}}
-    icon: {sprite: item/hero/icon/sword_shield_tundra}
+    model: weapon3d/sword_shield_tundra
+    textures: {"0": {sprite: item/weapon3d/sword_shield_tundra}, particle: {sprite: item/weapon/sword_shield_tundra}}
+    icon: {sprite: item/weapon3d/icon/sword_shield_tundra}
     icon_contexts: [gui, fixed, on_shelf]
     context_models:
-      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: hero/sword_shield_tundra_blade}
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/sword_shield_tundra_blade}
   weapon/sword_shield_tundra_offhand:
     type: model
-    model: hero/sword_shield_tundra_offhand
-    textures: {"0": {sprite: item/hero/3d/sword_shield_tundra}, particle: {sprite: item/weapon/sword_shield_tundra}}
+    model: weapon3d/sword_shield_tundra_offhand
+    textures: {"0": {sprite: item/weapon3d/sword_shield_tundra}, particle: {sprite: item/weapon/sword_shield_tundra}}
   weapon/sword_shield_mire:
     type: model
     model: weapon3d/sword_shield_mire
@@ -157,9 +155,25 @@ items:
     textures: {"0": {sprite: item/weapon3d/daggers_fields}, particle: {sprite: item/weapon/daggers_fields}}
     icon: {sprite: item/weapon/daggers_fields}
     icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_fields_main}
+  weapon/daggers_fields_offhand:
+    type: model
+    model: weapon3d/daggers_fields_main
+    textures: {"0": {sprite: item/weapon3d/daggers_fields}, particle: {sprite: item/weapon/daggers_fields}}
+    icon: {sprite: item/weapon/daggers_fields}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/daggers_rustwood:
     type: model
     model: weapon3d/daggers_rustwood
+    textures: {"0": {sprite: item/weapon3d/daggers_rustwood}, particle: {sprite: item/weapon/daggers_rustwood}}
+    icon: {sprite: item/weapon/daggers_rustwood}
+    icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_rustwood_main}
+  weapon/daggers_rustwood_offhand:
+    type: model
+    model: weapon3d/daggers_rustwood_main
     textures: {"0": {sprite: item/weapon3d/daggers_rustwood}, particle: {sprite: item/weapon/daggers_rustwood}}
     icon: {sprite: item/weapon/daggers_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
@@ -169,22 +183,53 @@ items:
     textures: {"0": {sprite: item/weapon3d/daggers_dunes}, particle: {sprite: item/weapon/daggers_dunes}}
     icon: {sprite: item/weapon/daggers_dunes}
     icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_dunes_main}
+  weapon/daggers_dunes_offhand:
+    type: model
+    model: weapon3d/daggers_dunes_main
+    textures: {"0": {sprite: item/weapon3d/daggers_dunes}, particle: {sprite: item/weapon/daggers_dunes}}
+    icon: {sprite: item/weapon/daggers_dunes}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/daggers_tundra:
     type: model
     model: weapon3d/daggers_tundra
     textures: {"0": {sprite: item/weapon3d/daggers_tundra}, particle: {sprite: item/weapon/daggers_tundra}}
     icon: {sprite: item/weapon/daggers_tundra}
     icon_contexts: [gui, fixed, on_shelf]
-  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_tundra_main}
+  weapon/daggers_tundra_offhand:
+    type: model
+    model: weapon3d/daggers_tundra_main
+    textures: {"0": {sprite: item/weapon3d/daggers_tundra}, particle: {sprite: item/weapon/daggers_tundra}}
+    icon: {sprite: item/weapon/daggers_tundra}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/daggers_mire:
     type: model
-    model: hero/daggers_mire
-    textures: {"0": {sprite: item/hero/3d/daggers_mire}, particle: {sprite: item/weapon/daggers_mire}}
-    icon: {sprite: item/hero/icon/daggers_mire}
+    model: weapon3d/daggers_mire
+    textures: {"0": {sprite: item/weapon3d/daggers_mire}, particle: {sprite: item/weapon/daggers_mire}}
+    icon: {sprite: item/weapon3d/icon/daggers_mire}
+    icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_mire_main}
+  weapon/daggers_mire_offhand:
+    type: model
+    model: weapon3d/daggers_mire_main
+    textures: {"0": {sprite: item/weapon3d/daggers_mire}, particle: {sprite: item/weapon/daggers_mire}}
+    icon: {sprite: item/weapon3d/icon/daggers_mire}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/daggers_deep:
     type: model
     model: weapon3d/daggers_deep
+    textures: {"0": {sprite: item/weapon3d/daggers_deep}, particle: {sprite: item/weapon/daggers_deep}}
+    icon: {sprite: item/weapon/daggers_deep}
+    icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_deep_main}
+  weapon/daggers_deep_offhand:
+    type: model
+    model: weapon3d/daggers_deep_main
     textures: {"0": {sprite: item/weapon3d/daggers_deep}, particle: {sprite: item/weapon/daggers_deep}}
     icon: {sprite: item/weapon/daggers_deep}
     icon_contexts: [gui, fixed, on_shelf]
@@ -194,9 +239,25 @@ items:
     textures: {"0": {sprite: item/weapon3d/daggers_belfry}, particle: {sprite: item/weapon/daggers_belfry}}
     icon: {sprite: item/weapon/daggers_belfry}
     icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_belfry_main}
+  weapon/daggers_belfry_offhand:
+    type: model
+    model: weapon3d/daggers_belfry_main
+    textures: {"0": {sprite: item/weapon3d/daggers_belfry}, particle: {sprite: item/weapon/daggers_belfry}}
+    icon: {sprite: item/weapon/daggers_belfry}
+    icon_contexts: [gui, fixed, on_shelf]
   weapon/daggers_resonant:
     type: model
     model: weapon3d/daggers_resonant
+    textures: {"0": {sprite: item/weapon3d/daggers_resonant}, particle: {sprite: item/weapon/daggers_resonant}}
+    icon: {sprite: item/weapon/daggers_resonant}
+    icon_contexts: [gui, fixed, on_shelf]
+    context_models:
+      - {when: [thirdperson_righthand, thirdperson_lefthand, firstperson_righthand, firstperson_lefthand], model: weapon3d/daggers_resonant_main}
+  weapon/daggers_resonant_offhand:
+    type: model
+    model: weapon3d/daggers_resonant_main
     textures: {"0": {sprite: item/weapon3d/daggers_resonant}, particle: {sprite: item/weapon/daggers_resonant}}
     icon: {sprite: item/weapon/daggers_resonant}
     icon_contexts: [gui, fixed, on_shelf]
@@ -214,13 +275,12 @@ items:
     pulling: [weapon3d/bow_rustwood_pulling_0, weapon3d/bow_rustwood_pulling_1, weapon3d/bow_rustwood_pulling_2]
     icon: {sprite: item/weapon/bow_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
-  # hero model (tools/pack/art/hero_weapons.py, docs/ART.md 영웅 무기); band sprite kept for reference
   weapon/bow_dunes:
     type: model
-    model: hero/bow_dunes
-    textures: {"0": {sprite: item/hero/3d/bow_dunes}, particle: {sprite: item/weapon/bow_dunes}}
-    pulling: [hero/bow_dunes_pulling_0, hero/bow_dunes_pulling_1, hero/bow_dunes_pulling_2]
-    icon: {sprite: item/hero/icon/bow_dunes}
+    model: weapon3d/bow_dunes
+    textures: {"0": {sprite: item/weapon3d/bow_dunes}, particle: {sprite: item/weapon/bow_dunes}}
+    pulling: [weapon3d/bow_dunes_pulling_0, weapon3d/bow_dunes_pulling_1, weapon3d/bow_dunes_pulling_2]
+    icon: {sprite: item/weapon3d/icon/bow_dunes}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/bow_tundra:
     type: model
