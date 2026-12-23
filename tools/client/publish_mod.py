@@ -3,7 +3,8 @@
 
     /manifest.json       what the mod (Updater) and the installer read: version, minecraft, file, sha256, server
     /mod/<jar>           the mod
-    /RESONA-Setup.exe    the installer, when installer/build/RESONA-Setup.exe exists
+    /RESONA-Setup.exe, /RESONA-Setup-mac.zip   the installers, when built (installer/build)
+    /mac.sh              for Terminal: fetches the zip and opens the app; nothing for Gatekeeper to stop
 
 Raise `version` in client-mod/build.gradle.kts first: installations only fetch a higher version. The server address
 comes from client-mod/release.json. Needs the same Cloudflare access as tools/pack/publish_mirror.py.
@@ -21,6 +22,13 @@ sys.path.insert(0, str(ROOT / "tools/pack"))
 import publish_mirror as cf  # noqa: E402
 
 NAME = "resona-client"
+MAC_SH = """#!/bin/sh
+set -e
+d=$(mktemp -d)
+curl -fsSL https://%s/RESONA-Setup-mac.zip -o "$d/app.zip"
+ditto -xk "$d/app.zip" "$d"
+open "$d/RESONA-Setup.app"
+"""
 JS = """
 %(imports)s
 const FILES = %(table)s;
@@ -60,6 +68,12 @@ def main():
     exe = ROOT / "installer/build/RESONA-Setup.exe"
     if exe.exists():
         files.append(("/RESONA-Setup.exe", exe.read_bytes(), "application/octet-stream", "no-cache", exe.name))
+    mac = ROOT / "installer/build/RESONA-Setup-mac.zip"
+    acc = cf.account_id()
+    sub = (cf.request("GET", f"/accounts/{acc}/workers/subdomain").get("result") or {}).get("subdomain")
+    if mac.exists():
+        files += [("/RESONA-Setup-mac.zip", mac.read_bytes(), "application/zip", "no-cache", mac.name),
+                  ("/mac.sh", (MAC_SH % f"{NAME}.{sub}.workers.dev").encode(), "text/plain; charset=utf-8", "no-cache", "")]
     if "server" not in manifest:
         print("note: no server address in client-mod/release.json, the server list entry is left out")
     parts, imports, table = [], [], []
@@ -67,10 +81,8 @@ def main():
         parts.append((f"f{i}.bin", f"f{i}.bin", "application/octet-stream", data))
         imports.append(f'import f{i} from "./f{i}.bin";')
         table.append(f"{json.dumps(path)}: {{data: f{i}, type: {json.dumps(ctype)}, cache: {json.dumps(cache)}, save: {json.dumps(save)}}}")
-    acc = cf.account_id()
     cf.upload(acc, NAME, JS % {"imports": "\n".join(imports), "table": "{" + ", ".join(table) + "}"}, parts, [])
     cf.request("POST", f"/accounts/{acc}/workers/scripts/{NAME}/subdomain", {"enabled": True, "previews_enabled": False})
-    sub = (cf.request("GET", f"/accounts/{acc}/workers/subdomain").get("result") or {}).get("subdomain")
     left = {p: d for p, d, *_ in files}
     for _ in range(15):
         for path in list(left):

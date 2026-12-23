@@ -60,3 +60,12 @@ installations and mods stay untouched; everything else in `launcher_profiles.jso
 `.before-resona` once. Running it again repairs or refreshes the installation. It refuses while the launcher is open,
 because the launcher writes its own copy back. Signing in stays with the launcher. A new Minecraft or Fabric version
 needs `installer/assets/fabric.json` replaced and a new installer. The exe is not code-signed: Windows SmartScreen warns.
+
+### macOS
+
+`installer/build_mac.py` builds `RESONA-Setup-mac.zip`, a universal app with the same `install.go`; `main_mac.go` asks
+and reports in system dialogs. Places: `~/Library/Application Support/minecraft` and, for our game folder,
+`~/Library/Application Support/resona`. `installer/mac_test.sh` runs the flow on any system with stand-ins for the
+macOS commands. The app is signed ad hoc, not notarized (that needs a paid Apple developer account): after a browser
+download macOS blocks the first start until "Open Anyway" in Privacy & Security. `curl -fsSL <worker>/mac.sh | sh` in
+Terminal avoids that, because curl does not mark downloads.
