@@ -215,6 +215,7 @@ item:
       salvage: "<c:warning>분해</c:warning>"
       current: "<c:dim>현재 작업대</c:dim>"
       open: "<c:primary>클릭</c:primary> <c:muted>작업대 전환</c:muted>"
+      town_only: "<c:warning>마을 안에서만 이용 가능</c:warning>"
     tab_lore:
       enhance:
         - "<c:muted>무기·방어구의 강화 단계 상승</c:muted>"
@@ -488,6 +489,7 @@ item:
     msg:
       refused: "<prefix><c:error><reason></c:error>"
       no_character: "<prefix><c:error>캐릭터를 선택한 뒤 이용할 수 있습니다.</c:error>"
+      town_only: "<prefix><c:warning>마을 안에서만 이용할 수 있습니다.</c:warning> <c:muted>가까운 마을의 대장장이를 찾으십시오. 분해는 어디서나 가능합니다.</c:muted>"
       pick_gear: "<prefix><c:muted>이 작업대에는 장비만 올릴 수 있습니다.</c:muted>"
       pick_gem_or_gear: "<prefix><c:muted>장비 또는 보석을 클릭하십시오.</c:muted>"
       lock_not_gear: "<prefix><c:error>손에 든 장비만 잠글 수 있습니다.</c:error>"

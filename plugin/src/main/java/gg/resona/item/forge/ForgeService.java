@@ -131,6 +131,24 @@ public final class ForgeService implements Listener {
         ForgeMenus.create(tab, player, this, back, preselect).open();
     }
 
+    /**
+     * Whether the player may use this station where they stand: salvage anywhere, the others in safe towns only
+     * ({@code forge.town-only}). Smith NPCs open the forge directly and are not asked.
+     */
+    public boolean allowedHere(Player player, ForgeTab tab) {
+        if (tab == ForgeTab.SALVAGE || !config.townOnly()) return true;
+        return plugin.services().find(gg.resona.zone.ZoneService.class).map(z -> {
+            gg.resona.zone.model.ZoneDef zone = z.zoneAt(player.getLocation());
+            return zone != null && zone.type() == gg.resona.zone.model.ZoneType.SAFE_TOWN;
+        }).orElse(true);
+    }
+
+    /** Tells the player to look for a town smith. */
+    public void denyOutsideTown(Player player) {
+        ForgeFx.deny(player);
+        Messages.send(player, "item.forge.msg.town_only");
+    }
+
     /** Selection of the item in the player's main hand, or null when it is not gear. */
     public Selection heldSelection(Player player) {
         return Selection.of(player.getInventory().getHeldItemSlot(), player.getInventory().getItemInMainHand());

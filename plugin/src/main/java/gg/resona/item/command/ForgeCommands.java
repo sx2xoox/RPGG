@@ -37,12 +37,17 @@ public final class ForgeCommands {
         this.forge = forge;
     }
 
-    /** {@code /강화}, {@code /보석}, {@code /재련}, {@code /분해}: opens the station with the held gear preselected. */
+    /** {@code /강화}, {@code /보석}, {@code /재련}, {@code /분해}: opens the station with the held gear preselected.
+     * All but salvage need a safe town. */
     public LiteralCommandNode<CommandSourceStack> station(String literal, ForgeTab tab) {
         return Commands.literal(literal)
                 .requires(src -> src.getSender() instanceof Player)
                 .executes(ctx -> {
                     Player p = (Player) ctx.getSource().getSender();
+                    if (!forge.allowedHere(p, tab)) {
+                        forge.denyOutsideTown(p);
+                        return 0;
+                    }
                     Selection held = tab == ForgeTab.SALVAGE ? null : forge.heldSelection(p);
                     forge.open(p, tab, null, held);
                     return 1;

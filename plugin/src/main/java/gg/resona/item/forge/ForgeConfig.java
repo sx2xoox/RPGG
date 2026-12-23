@@ -14,10 +14,11 @@ import java.util.function.Consumer;
  * is reported through {@code warn} and replaced by its default, so a typo never disables the forge.
  *
  * @param actionCooldownMs minimum time between two forge actions of one player
- * @param playerCommands   whether {@code /강화 /보석 /재련 /분해 /대장간} open the forge anywhere (NPC smiths use the service)
+ * @param playerCommands   whether {@code /강화 /보석 /재련 /분해 /대장간} open the forge (NPC smiths use the service)
+ * @param townOnly         commands and tabs reach enhancing, gems and reforging in safe towns only; salvage works anywhere
  */
 public record ForgeConfig(Enhance enhance, Gems gems, Reforge reforge, Salvage salvage, long actionCooldownMs,
-                          boolean playerCommands) {
+                          boolean playerCommands, boolean townOnly) {
 
     /**
      * Enhancement costs. Gold for reaching {@code target}:
@@ -120,7 +121,8 @@ public record ForgeConfig(Enhance enhance, Gems gems, Reforge reforge, Salvage s
                 (long) r.num("salvage.confirm-window-ms", 5000, 1000, 60000));
         return new ForgeConfig(enhance, gems, reforge, salvage,
                 (long) r.num("action-cooldown-ms", 300, 0, 10000),
-                root == null || root.getBoolean("player-commands", true));
+                root == null || root.getBoolean("player-commands", true),
+                root == null || root.getBoolean("town-only", true));
     }
 
     private record Reader(ConfigurationSection root, Consumer<String> warn) {

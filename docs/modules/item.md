@@ -351,6 +351,7 @@ zone_tundra_boss:
 플레이어 명령(권한 없음, 캐릭터 필요): `/대장간`(`/forge`) · `/강화`(`/enhance`) · `/보석`(`/gems`) · `/재련`(`/reforge`) ·
 `/분해`(`/salvage`) — `forge.player-commands: false` 면 등록하지 않는다(NPC·메뉴 전용 서버). `/잠금`(`/itemlock`) 은 항상 등록:
 손에 든 장비 잠금 전환.
+`forge.town-only`(기본 true): 분해를 뺀 네 명령과 작업대 탭 전환은 `SAFE_TOWN` 구역 안에서만 된다. NPC 가 여는 것은 막지 않는다.
 
 ---
 
@@ -646,6 +647,7 @@ salvage_rare:
 ```yaml
 forge:
   player-commands: true        # /대장간 /강화 /보석 /재련 /분해 등록(재시작 시 적용). /잠금 은 항상
+  town-only: true             # 강화·보석·재련은 마을 안에서만(분해는 어디서나)
   action-cooldown-ms: 300
   enhance: {gold-base: 25, gold-per-ilvl: 0.10, gold-growth: 1.25, rarity-step: 0.15, shard-start: 4,
             shard-per-ilvl: 0.03, shard-exponent: 1.3, blessing-bonus: 0.10, drop-from: 10, animation-ticks: 32}

@@ -97,10 +97,15 @@ abstract class ForgeMenu extends Menu implements ForgeMenus.Marker {
             boolean current = t == tab;
             List<Component> lore = new ArrayList<>(Ui.lines("item.forge.tab_lore." + t.id()));
             lore.add(Component.empty());
-            lore.add(Ui.line(current ? "item.forge.tab.current" : "item.forge.tab.open"));
+            lore.add(Ui.line(current ? "item.forge.tab.current"
+                    : forge.allowedHere(viewer, t) ? "item.forge.tab.open" : "item.forge.tab.town_only"));
             set(t.tabSlot(), Button.of(Ui.button(t.model(), tabFallback(t), Ui.line("item.forge.tab." + t.id()), lore, current),
                     ctx -> {
                         if (current || !leaveAllowed()) return;
+                        if (!forge.allowedHere(viewer, t)) {
+                            forge.denyOutsideTown(viewer);
+                            return;
+                        }
                         forge.open(viewer, t, back, t == ForgeTab.SALVAGE ? null : selection);
                     }));
         }

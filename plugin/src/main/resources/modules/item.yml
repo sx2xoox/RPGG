@@ -33,6 +33,8 @@ tooltips:
 forge:
   # /강화 /보석 /재련 /분해 /대장간 플레이어 명령 등록(false = NPC·메뉴로만 열기). /잠금 은 항상 등록. 재시작 시 적용.
   player-commands: true
+  # true = 강화·보석·재련 명령어와 작업대 전환은 안전 지대(항구·지역 마을) 안에서만. 분해는 어디서나 열린다.
+  town-only: true
   # 같은 플레이어의 대장간 작업(실행·잠금) 최소 간격(ms). 클릭 연타 방지.
   action-cooldown-ms: 300
 
