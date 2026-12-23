@@ -43,6 +43,7 @@
 | 종류 | YAML | 규칙 |
 |---|---|---|
 | 허브 앵커 | `{anchor: bank}` | 앵커 위치·방향 그대로. |
+| 마을 앵커 | `{anchor: reedpipe_village.door.store, offset: [4, 2], yaw: -90}` | 대륙 구조물이 내놓는 `<부지>.<앵커>`. 구조물이 지어진 뒤에 자리를 잡는다. 부지 이름은 콘텐츠 검증이, 앵커와 설 자리는 `TownNpcPlacementTest` 가 설계도로 검사한다. |
 | 앵커 근처 | `{anchor: plaza, offset: [5, 2]}` | 앵커+오프셋 근처 땅(반경 4칸 나선 탐색) 위. 방향은 앵커 방향(또는 `yaw`). |
 | 앵커 정확히 | `{anchor: x, offset: [dx, dy, dz]}` | 앵커+오프셋 정확히. |
 | 공명 신전 | `{waystone: id, offset: [dx, dz]}` | 신전 중심 + 오프셋 근처 땅 위, 신전을 바라봄. 신전(7×7) 밖이 되도록 5칸 이상. |
@@ -318,6 +319,8 @@ garon:
 
 ## 8. 번들 콘텐츠
 - `npcs/lumen_harbor.yml` 19명(허브 기능 NPC 12 + 미라 + 부두·광장·관문 사람들 + 직업 안내 카심·하늬), `npcs/field_zones.yml` 15명(필드 7개 지역 × 2~3명).
+- `npcs/town_services.yml` 24명(지역 마을의 상인·대장장이·창고지기·교관, 지역마다 3~5명) + `dialogues/town_services.yml`. 여는 상점은
+  `shops/town_shops.yml`. 약재상 툰은 `ember_remedies`, 노르만과 카야는 전직·스킬·특성 창구를 겸한다.
 - `dialogues/lumen_market.yml`, `lumen_services.yml`, `lumen_people.yml`, `field_zones.yml` — NPC마다 대화 하나, 노드 약 250개.
 - 처음 만남(`not_met`), 직업별 조언(갈래 노드), 레벨별 소문(누리), 플래그 반응(라힘 친분, 포포), 일회성 선물(미라·마사 회복약), 초보 마차(토비, 레벨 1–12).
 - 전승: 세력(종지기 기사단, 유리 상회, 들꽃 순례단, 침묵교단), 시원의 종·침묵의 날, 벨카르, 지역 보스·명소 소문을 각자 아는 만큼만, 틀린 말과 섞어서.

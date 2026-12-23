@@ -72,6 +72,10 @@
 번들(루멘 항구): `outfitter` 항구 시장 무구점(무기상 가론·방어구상 에미, 무기·방어구·장신구, 구매자 레벨), `apothecary` 항구 시장
 물약(물약상 피오·식료품상 마사, 물약 16종), `forge_supplier` 벤의 잡화점(주문서·재련석·드릴·원석, 일/주 한도), `quartermaster`
 의뢰 보급관 세라인(의뢰 증표, 일부 기사단 평판 조건, 매입 안 함), `rift_trader` 균열 상인 노아(균열 결정, 주간 한도 희귀 장신구), `consortium_exchange` 유리 상회 거래처 창구(라힘, 상회 평판), `pilgrim_stall` 순례단 길목 좌판(오나, 순례단 평판). 평판 상점 셋은 고유 효과 장신구·세트를 캐릭터당 평생 1개씩 판다(`diversity_builds.md` §3.1).
+지역 마을(`town_shops.yml`, 15곳): 무구점 6(`cogvale_arms`·`caravan_arms`·`bellward_arms`·`ember_arms`·`hollow_arms`·`landing_arms`),
+물약·끼니·재료점 9(`reedpipe_store`·`reedpipe_hearth`·`cogvale_yard`·`caravan_gems`·`caravan_remedies`·`bellward_aid`·`ember_remedies`·
+`hollow_remedies`·`landing_aid`). 장비는 그 지역 레벨부터 구매자 레벨의 일반 등급이고, 사구부터는 품목마다 하루 3개다.
+물약 값은 항구와 같다.
 여러 NPC 가 함께 쓰는 상점은 인사말을 두지 않는다(인사는 NPC 대화가 맡는다).
 - 차익 검증: 골드로만 사는 상품의 가격은 어느 상점이 사 주는 값(판매가 × 가장 높은 `sell_rate`)보다 높아야 한다. 장비는 생성될 수 있는
   아이템 레벨 범위 양 끝에서 검사하며, 어기면 콘텐츠 오류다.

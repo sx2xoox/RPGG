@@ -512,6 +512,9 @@ def all_hats(pal):
         work_goggles(pal),                                              # pippin
         head_wrap(pal, "head_wrap", "dye_linen", ("bronze", 3)),        # ibra
         head_wrap(pal, "head_wrap_indigo", "dye_indigo", ("gold", 4)),  # selma
+        head_wrap(pal, "head_wrap_cloth", "cloth", ("bronze", 3)),      # farid
+        head_wrap(pal, "head_wrap_ochre", "dye_ochre", ("cyan", 4)),    # hasna
+        straw_hat(pal, "straw_hat_red", band="cloth", frayed=True),     # marlo
         drover_hood(pal),                                               # tobi
         scout_helm(pal),                                                # isu
         souwester(pal),                                                 # mor

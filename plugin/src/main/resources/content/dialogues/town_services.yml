@@ -1,0 +1,990 @@
+# RESONA - 지역 마을 상인·대장장이·창고지기·교관 대화. 형식: docs/modules/npc.md §3.2
+# 말투는 npcs/town_services.yml 의 voice 카드를 따른다.
+
+# ---------------------------------------------------------------- 갈피리 마을 상점 주인 마를로 (넉살 좋은 해요체)
+marlo:
+  npc: marlo
+  start:
+    - {if: {not_met: marlo}, node: first}
+    - {if: {quest: {id: ch1_09_bran, state: completed}}, node: after_bran}
+    - greet
+  nodes:
+    first:
+      text: "어서 와요. 처음 보는 얼굴이네. 외상은 안 돼요. …아니, 처음 온 사람한테만요. 두 번째부터는 콩 한 알로 쳐 줘요."
+      next: greet
+    after_bran:
+      text: "들었어요? 채석장이 텅 비었대요. 난 장사꾼이라 그런지, 도적이 떼먹은 외상부터 생각나더라고요. 콩으로 열네 알이에요."
+      next: greet
+    greet:
+      text: "물약 있고, 낚싯대 있고, 밀가루는 고드네서 직접 사는 게 싸요. 장인어른한텐 내가 그랬다고 하지 말고."
+      choices:
+        - text: "물건 좀 볼게요."
+          actions: [{open: shop, id: reedpipe_store}]
+        - text: "외상을 콩으로 세요?"
+          goto: beans
+        - text: "마을에 별일 없어요?"
+          goto: news
+        - text: "<c:muted>다음에 올게요.</c:muted>"
+    beans:
+      text: "집집마다 항아리가 하나씩 있어요. 외상 한 번에 콩 한 알. 글씨 쓰는 것보다 빠르거든요."
+      next: beans2
+    beans2:
+      mood: smile
+      text: "작년에 쥐가 고드네 항아리를 털었어요. 고드 외상이 다섯 알로 줄었죠. 쥐는 고드가 풀어놓은 것 같은데, 증거가 없어요."
+      next: greet
+    news:
+      branch:
+        - {if: {quest: {id: ch1_09_bran, state: completed}}, node: news_after}
+        - news_before
+    news_before:
+      text: "넬라네 화덕에서 또 연기가 났어요. 이번 주에 세 번째예요. 불난 줄 알고 물동이 들고 뛰었더니 빵이더라고요."
+      next: greet
+    news_after:
+      mood: smile
+      text: "요새 밤에 문을 안 잠그는 집이 생겼어요. 우리 장인어른은 두 번 잠가요. 도적 말고 나 때문이래요. 술 먹고 늦게 들어온다고."
+      next: greet
+
+# ---------------------------------------------------------------- 갈피리 마을 화덕지기 넬라 (허둥대는 해요체)
+nella:
+  npc: nella
+  start:
+    - {if: {not_met: nella}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어서 오… 아, 잠깐만요! …네, 됐어요. 겉만 탔어요. 속은 멀쩡해요. 아마도요."
+      next: greet
+    greet:
+      text: "오늘 건 진짜 괜찮아요. 생선은 안 태웠어요. 빵은… 빵은 안 팔아요. 오늘은."
+      choices:
+        - text: "먹을 것 좀 살게요."
+          actions: [{open: shop, id: reedpipe_hearth}]
+        - text: "화덕 본 지 오래됐어요?"
+          goto: oven
+        - text: "손은 왜 그래요?"
+          goto: hand
+        - text: "<c:muted>냄새만 맡고 갈게요.</c:muted>"
+    oven:
+      text: "석 달이요. 할머니가 보시던 거예요. 불씨가 마흔 해째 안 꺼졌대요. 그걸 저한테 맡기셨어요. 무섭지 않아요? 저는 무서워요."
+      next: oven2
+    oven2:
+      mood: worry
+      text: "밤에 두 번 일어나서 봐요. 꺼져도 다시 피우면 된다고 하시는데, 그럼 왜 마흔 해나 안 꺼뜨리셨냐고요."
+      next: greet
+    hand:
+      mood: smile
+      text: "데었어요. 이번 달에 여덟 번째. 할머니는 한 달에 스무 번이셨대요. 그러니까 저는 소질이 있는 거예요."
+      next: greet
+
+# ---------------------------------------------------------------- 갈피리 마을 자경단 교관 다인 (띄엄띄엄한 반말)
+dain:
+  npc: dain
+  start:
+    - {if: {not_met: dain}, node: first}
+    - {if: {quest: {id: ch1_09_bran, state: completed}}, node: after_bran}
+    - greet
+  nodes:
+    first:
+      text: "…칼 쥔 손이 왜 그래. 너무 꽉 쥐었어. 그러다 손목 나가. 이리 와."
+      next: greet
+    after_bran:
+      text: "브란 잡았다며. …그래. 허리춤에 여벌 칼 있는 거, 알고 갔어? 몰랐으면 운 좋았네. 그건 됐고."
+      next: greet
+    greet:
+      text: "배울 거면 줄 서. 나 혼자니까 줄은 짧아."
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬 좀 봐 줘."
+          goto: training
+        - text: "그 손목은 다친 거야?"
+          goto: wrist
+        - text: "<c:muted>갈게.</c:muted>"
+    training:
+      text: "뭐. 배우는 거, 고르는 거, 무르는 거. 무르는 건 돈 들어. 내가 갖는 거 아니야."
+      choices:
+        - text: "스킬 배울래."
+          actions: [{open: skills}]
+        - text: "특성 찍을래."
+          actions: [{open: talents}]
+        - text: "전부 되돌릴래."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>됐어.</c:muted>"
+          goto: greet
+    wrist:
+      branch:
+        - {if: {quest: {id: ch1_09_bran, state: completed}}, node: wrist_true}
+        - wrist_no
+    wrist_no:
+      text: "데인 거야. 화덕에. …넬라한테 물어보지는 마."
+      next: greet
+    wrist_true:
+      mood: worry
+      text: "먹으로 새긴 거 가리는 거야. 브란네 표시. 두 해 있었어, 거기. 마을에선 촌장만 알아. 이제 너도 아네."
+      next: wrist_true2
+    wrist_true2:
+      text: "애들이 나한테 막는 법 배우는 건 괜찮아. 누가 어디로 들어올지 내가 제일 잘 아니까. 그게 웃기지. 안 웃겨도 돼."
+      next: greet
+
+# ---------------------------------------------------------------- 톱니골 대장장이 힐다 (호탕한 반말)
+hilda:
+  npc: hilda
+  start:
+    - {if: {not_met: hilda}, node: first}
+    - {if: {quest: {id: ch2_08_clocara, state: completed}}, node: after_ch2}
+    - greet
+  nodes:
+    first:
+      text: "하! 그 칼 누가 갈았어? 원수야? 이리 내. 보고 있자니 내 눈에 녹이 슬겠다."
+      next: greet
+    after_ch2:
+      mood: smile
+      text: "태엽 소리가 멎으니까 귀가 심심하더라. 하룻밤은. 둘째 날은 열네 시간 잤어. 서른 해 만에!"
+      next: greet
+    greet:
+      text: "사러 왔어, 고치러 왔어? 떠들러 왔으면 풀무라도 밟아."
+      choices:
+        - text: "장비 좀 보자."
+          actions: [{open: shop, id: cogvale_arms}]
+        - text: "대장간 일 맡길게."
+          goto: work
+        - text: "도르카랑 친해?"
+          goto: dorka
+        - text: "<c:muted>구경만 했어.</c:muted>"
+    work:
+      text: "올려놔. 부러지면 욕은 해도 되는데 환불은 없어."
+      choices:
+        - text: "강화할래."
+          actions: [{open: forge, tab: enhance}]
+          tooltip: ["<c:muted>손에 든 장비가 먼저 올라감</c:muted>"]
+        - text: "재련할래."
+          actions: [{open: forge, tab: reforge}]
+        - text: "분해해 줘."
+          actions: [{open: forge, tab: salvage}]
+        - text: "보석 박아 줘."
+          actions: [{open: forge, tab: gems}]
+    dorka:
+      text: "친하긴! 그 인간이 톱날 하나로 백 그루를 베나 못 베나 내기한 게 스무 해야. 내가 만든 톱날로 내가 져."
+      next: dorka2
+    dorka2:
+      mood: smile
+      text: "밀린 술이 서른한 병이야. 이기려면 톱날을 못나게 만들어야 하는데, 그건 또 못 하겠더라고. 하!"
+      next: greet
+
+# ---------------------------------------------------------------- 톱니골 고철상 오스크 (또박또박 빠른 해요체)
+osk:
+  npc: osk
+  start:
+    - {if: {not_met: osk}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "잠시만요. …십칠 근 사 푼. 네, 어서 오세요. 들고 오신 거 전부 합쳐서 스물세 근쯤 되시네요. 쯤이라고 해서 죄송해요."
+      next: greet
+    greet:
+      text: "고철은 근으로 사고, 물약은 병으로 팔아요. 섞어서 셈하시면 제가 잠을 못 자요."
+      choices:
+        - text: "물건 볼게요."
+          actions: [{open: shop, id: cogvale_yard}]
+        - text: "왜 숲에서 장사해요?"
+          goto: why
+        - text: "고철이 돈이 돼요?"
+          goto: scrap
+        - text: "<c:muted>수고하세요.</c:muted>"
+    why:
+      text: "항구 회계소에 있었어요. 어느 날 끝자리가 1 틀렸는데, 제가 틀린 게 아니라 소장님이 틀린 거였거든요. 그걸 말했어요. 손님들 앞에서."
+      next: why2
+    why2:
+      text: "그래서 여기 있어요. 여기선 틀릴 사람이 저밖에 없어서 마음이 편해요. 아직 한 번도 안 틀렸고요."
+      next: greet
+    scrap:
+      text: "자동인형 팔 하나가 구 근 이 푼이에요. 왼팔이요. 오른팔은 톱이 달려서 십일 근. 다리는 안 사요. 자꾸 걸어가서."
+      next: greet
+
+# ---------------------------------------------------------------- 톱니골 경비대 신참 교관 레나 (어설픈 하십시오체)
+rena:
+  npc: rena
+  start:
+    - {if: {not_met: rena}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "훈련생은 정렬하십… 아, 한 명이구나. 한 명도 정렬은 하십시오. 경비대 교관 레나입니다. 임시지만요."
+      next: greet
+    greet:
+      text: "용건을 말씀하십시오. 교본 사십이 쪽까지는 외웠습니다. 그 뒤는 같이 보시면 돼요."
+      choices:
+        - text: "전직하고 싶어요."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬을 손보려고요."
+          goto: training
+        - text: "진짜 교관은 어디 갔어요?"
+          goto: old
+        - text: "<c:muted>수고하십시오!</c:muted>"
+    training:
+      text: "교본 십이 쪽! 익히기, 고르기, 되돌리기. 되돌리기는 요금이 있습니다. 이건 교본에 없어서 저도 어제 알았어요."
+      choices:
+        - text: "스킬 배울게요."
+          actions: [{open: skills}]
+        - text: "특성 고를게요."
+          actions: [{open: talents}]
+        - text: "전부 되돌릴게요."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>다시 생각해 볼게요.</c:muted>"
+          goto: greet
+    old:
+      text: "진짜라니요. …네. 열흘 전에 톱날에 다리를 다치셨습니다. 의자에 앉아서 가르치겠다고 우기시는 걸 말렸어요."
+      next: old2
+    old2:
+      mood: worry
+      text: "어제 목발 짚고 저 담 뒤에 서 계셨어요. 제가 자세 시범 보이는데. 아무 말도 안 하고 가셨는데, 그게 합격이에요, 불합격이에요?"
+      next: greet
+
+# ---------------------------------------------------------------- 오아시스 무기상 바키르 (허풍 섞인 해요체)
+bakir:
+  npc: bakir
+  start:
+    - {if: {not_met: bakir}, node: first}
+    - {if: {quest: {id: ch3_06_isera, state: completed}}, node: after_ch3}
+    - greet
+  nodes:
+    first:
+      text: "이 흉터가 궁금하시죠? 유리 전갈이에요. 셋이었어요. …칼은 그 전갈도 못 이긴 이 집 걸로 사시고요."
+      next: greet
+    after_ch3:
+      text: "거울 궁전에 들어갔다 나오셨다면서요. 이건 비밀인데, 그 얘기 저한테 파시면 안 돼요? 등장인물 이름만 저로 바꾸게."
+      next: greet
+    greet:
+      text: "날은 다 섰고 값은 다 정직해요. 흉터 얘기는 공짜고요."
+      choices:
+        - text: "장비 볼게요."
+          actions: [{open: shop, id: caravan_arms}]
+        - text: "흉터는 어쩌다 생겼어요?"
+          goto: scar
+        - text: "장사는 잘돼요?"
+          goto: trade
+        - text: "<c:muted>다음에요.</c:muted>"
+    scar:
+      branch:
+        - {if: {class: vanguard}, node: scar_duel}
+        - {if: {class: seeker}, node: scar_arrow}
+        - {if: {class: arcanist}, node: scar_glass}
+        - {if: {class: cantor}, node: scar_bell}
+        - {if: {class: lasher}, node: scar_whip}
+        - scar_dance
+    scar_duel:
+      text: "칼 쓰시는 분이니까 아시겠네. 새벽 결투였어요. 상대는 이름난 검객이었고, 저는… 제 얘기에 왜 웃으세요?"
+      next: scar_end
+    scar_arrow:
+      text: "활이요. 삼백 걸음 밖에서 날아왔어요. 고개를 이렇게 틀어서 스친 거예요. 활 쏘시는 분이니 아시겠죠, 삼백 걸음이면."
+      next: scar_end
+    scar_glass:
+      text: "마법이죠. 거울 속에서 불이 나왔어요. 그쪽 분들은 그런 거 하시잖아요. 거울에서 불. 안 하세요? 아, 안 하시는구나."
+      next: scar_end
+    scar_bell:
+      text: "무너지는 종탑에서 아이를 안고 뛰었어요. 종이 제 얼굴을 스쳤고요. 이 근처에 종탑이 어디 있냐고요? …멀리 있었어요."
+      next: scar_end
+    scar_whip:
+      text: "채찍이요. 라일라 누님이랑 시비가 붙어서. 아, 누님한테는 묻지 마세요. 절대로요. 제가 이긴 걸로 돼 있어요."
+      next: scar_end
+    scar_dance:
+      text: "칼춤 추는 무희를 구하다가 그랬어요. 부채였나? 부채였어요. 부채 쓰시니까 아시겠네. 부채가 이렇게 무섭습니다."
+      next: scar_end
+    scar_end:
+      mood: worry
+      text: "…염소예요. 여덟 살 때 염소한테 들이받혔어요. 어머니가 바자르에 오시면 그 얘기부터 하세요. 그러니까 칼 사시고 잊어 주세요."
+      next: greet
+    trade:
+      text: "자밀 영감님 돌은 안 상하고 하스나 누님 약은 다 팔려요. 제 칼은 모래만 먹고요. 그래도 매일 닦아요. 닦는 건 제가 제일 잘해요."
+      next: greet
+
+# ---------------------------------------------------------------- 오아시스 보석상 자밀 (나긋한 하오체)
+jamil:
+  npc: jamil
+  start:
+    - {if: {not_met: jamil}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "거기 서서, 숨 쉬지 마시오. …됐소. 이 애가 바람에 약해서 말이오. 이름은 넷째요. 토파즈고."
+      next: greet
+    greet:
+      text: "천천히 보시오. 돌은 도망 안 가오. 사람이 도망가지."
+      choices:
+        - text: "쟁반 좀 보여 주세요."
+          actions: [{open: shop, id: caravan_gems}]
+        - text: "돌에 이름을 붙여요?"
+          goto: names
+        - text: "눈은 괜찮으세요?"
+          goto: eye
+        - text: "<c:muted>눈으로만 볼게요.</c:muted>"
+    names:
+      text: "팔릴 때까지만 부르는 이름이오. 첫째는 어느 신부한테 갔고, 둘째는 도둑맞았고, 셋째는 내 손가락에 있소. 셋째는 안 파오."
+      next: names2
+    names2:
+      text: "그대 칼에 박히면 이름은 그대가 다시 지으시오. 나쁜 이름만 아니면 되오. 지난번 손님은 '돌'이라고 지었더군. 다시는 안 팔았소."
+      next: greet
+    eye:
+      text: "왼쪽은 유리 불꽃에 상했소. 스물두 살 때였지. 오른쪽이 두 몫을 하느라 요즘 고단한 모양이오. 저녁이면 전부 셋으로 보이오."
+      next: eye2
+    eye2:
+      mood: smile
+      text: "셋으로 보이면 나쁠 것도 없소. 루비가 세 알이잖소. …웃으시오. 웃으라고 한 말이오."
+      next: greet
+
+# ---------------------------------------------------------------- 오아시스 약장수 하스나 (바쁜 반말)
+hasna:
+  npc: hasna
+  start:
+    - {if: {not_met: hasna}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어서 와. 어디 아파? 안 아프면 저쪽 그늘에… 나딤! 그거 약이야, 내려놔! …미안. 어디까지 했지."
+      next: greet
+    greet:
+      text: "물약이랑 탕약, 먹을 것도 좀 있어. 만지지 말고 말로 해. 애들도 만져서 골치야."
+      choices:
+        - text: "좀 살게."
+          actions: [{open: shop, id: caravan_remedies}]
+        - text: "애들이 몇이야?"
+          goto: kids
+        - text: "남편은 어디 있어?"
+          goto: husband
+        - text: "<c:muted>바빠 보이네. 갈게.</c:muted>"
+    kids:
+      text: "셋. 나딤, 라나, 그리고 막내. 막내 이름은… 잠깐, 라나야 동생 어디 있어! …탁자 밑이래. 됐어, 셋 다 있어."
+      next: kids2
+    kids2:
+      mood: smile
+      text: "전에는 넷인 줄 알고 하루 종일 하나를 찾은 적이 있어. 옆집 애였어. 저녁까지 먹여서 보냈지."
+      next: greet
+    husband:
+      mood: worry
+      text: "대상 끌고 북쪽 갔어. 열이틀 길인데 오늘이 열나흘째야. 늦는 거야 흔하지. 흔해. …병 다 닦았네. 또 닦지 뭐."
+      next: greet
+
+# ---------------------------------------------------------------- 대상 숙영지 여관 주인 파리드 (기름진 하십시오체)
+farid:
+  npc: farid
+  start:
+    - {if: {not_met: farid}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "아이고, 오셨습니까! 처음 뵙는다고요? 그럴 리가요. 우리 집 단골 얼굴이신데. 방은 없지만 짐은 얼마든지 맡아 드립니다."
+      next: greet
+    greet:
+      text: "맡기십니까, 찾으십니까? 대상들 편지도 다 저를 거쳐 갑니다. 읽지는 않습니다. 겉봉만요."
+      choices:
+        - text: "짐 맡길게요."
+          goto: bank
+        - text: "온 편지 있어요?"
+          actions: [{open: mail}]
+        - text: "방은 왜 없어요?"
+          goto: room
+        - text: "<c:muted>또 올게요.</c:muted>"
+    bank:
+      text: "열쇠는 저한테 하나, 손님 머릿속에 하나 있습니다. 항구 금고하고 같은 장부를 쓰니 거기서 찾으셔도 됩니다."
+      choices:
+        - text: "내 보관함 열어 주세요."
+          actions: [{open: bank}]
+        - text: "함께 쓰는 보관함이요."
+          actions: [{open: bank, shared: true}]
+        - text: "<c:muted>아니에요.</c:muted>"
+          goto: greet
+    room:
+      text: "우리 집이 또 베개로 유명하지 않습니까. 낙타 목털에 말린 박하를 넣습니다. 한 번 베면 이틀을 안 일어나십니다. 그래서 방이 안 빕니다."
+      next: room2
+    room2:
+      mood: worry
+      text: "구석방 손님은 여섯 달째입니다. 아, 주무시는 게 아니라 짐만 있습니다. 값은 받아 뒀는데 사람이 안 와서요. …먼지는 매일 텁니다."
+      next: greet
+
+# ---------------------------------------------------------------- 대상 호위 교관 라일라 (물기 없는 반말)
+raila:
+  npc: raila
+  start:
+    - {if: {not_met: raila}, node: first}
+    - {if: {class: lasher}, node: greet_lasher}
+    - greet
+  nodes:
+    first:
+      text: "물은 마셨어? 안 마셨으면 마시고 와. 쓰러진 사람한테는 안 가르쳐."
+      next: greet
+    greet:
+      text: "해 저기 걸릴 때까지만 봐 줘. 그 뒤엔 두부 밥 줘야 해."
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬 좀 손보려고."
+          goto: training
+        - text: "두부가 누구야?"
+          goto: camel
+        - text: "<c:muted>물 마시러 갈게.</c:muted>"
+    greet_lasher:
+      text: "그 손목. 카심한테 배웠지? 걔는 아직도 새끼손가락을 띄우고 가르치나 보네. 붙여."
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬 좀 손보려고."
+          goto: training
+        - text: "카심을 알아?"
+          goto: kasim
+        - text: "<c:muted>붙일게.</c:muted>"
+    training:
+      text: "골라. 모래밭에선 오래 고민하는 사람이 제일 먼저 묻혀. 여긴 마당이니까 좀 고민해도 되고."
+      choices:
+        - text: "스킬 배울래."
+          actions: [{open: skills}]
+        - text: "특성 찍을래."
+          actions: [{open: talents}]
+        - text: "전부 되돌릴래."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>좀 더 생각할게.</c:muted>"
+          goto: greet
+    camel:
+      text: "내 낙타. 하얗고 물러. 스물여덟 살이야. 사람으로 치면 나보다 어른이지. 모래바람 오는 걸 나보다 반나절 먼저 알아."
+      next: camel2
+    camel2:
+      mood: worry
+      text: "일곱 해 전에 나는 가자고 했고 두부는 안 간다고 버텼어. 내 말 들은 대상은 못 돌아왔고. 그 뒤로 길은 두부가 정해."
+      next: greet
+    kasim:
+      text: "같은 선생 밑에서 배웠어. 걔는 끝을 봤고 나는 손을 봤지. 선생은 우리 둘 다 틀렸다고 했어. 그 양반은 아무도 안 맞았다고 하는 사람이라."
+      next: greet_lasher
+
+# ---------------------------------------------------------------- 종지기 야영지 대장장이 토르벤 (토막 난 반말)
+torben:
+  npc: torben
+  start:
+    - {if: {not_met: torben}, node: first}
+    - {if: {quest: {id: ch4_07_name_on_ice, state: completed}}, node: after_ch4}
+    - greet
+  nodes:
+    first:
+      text: "음. …불 옆. 거기."
+      next: greet
+    after_ch4:
+      text: "오르빈. 그 친구 말. 이름이 소금이야. 편자, 내가 박았어. 앞발이 까다로웠지. …그만. 물건."
+      next: greet
+    greet:
+      text: "음."
+      choices:
+        - text: "장비 볼게요."
+          actions: [{open: shop, id: bellward_arms}]
+        - text: "일 좀 맡길게요."
+          goto: work
+        - text: "원래 말수가 적으세요?"
+          goto: talk
+        - text: "<c:muted>음.</c:muted>"
+    work:
+      text: "올려."
+      choices:
+        - text: "강화요."
+          actions: [{open: forge, tab: enhance}]
+          tooltip: ["<c:muted>손에 든 장비가 먼저 올라감</c:muted>"]
+        - text: "재련이요."
+          actions: [{open: forge, tab: reforge}]
+        - text: "분해요."
+          actions: [{open: forge, tab: salvage}]
+        - text: "보석이요."
+          actions: [{open: forge, tab: gems}]
+    talk:
+      text: "아니."
+      next: talk2
+    talk2:
+      text: "…편자공은 말한테 말해. 사람한테 말고. 여긴 이제 말이 없어. 그래서."
+      next: greet
+
+# ---------------------------------------------------------------- 종지기 야영지 의무관 마렌 (꾸짖는 해요체)
+maren:
+  npc: maren
+  start:
+    - {if: {not_met: maren}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "손부터 내밀어요. 아니, 돈 말고 손이요. 손톱 색 좀 보게. …장갑은 어디다 두고 왔어요, 이 날씨에?"
+      next: greet
+    greet:
+      text: "발가락 몇 개예요? 농담 아니에요. 아침저녁으로 세라고 했잖아요."
+      choices:
+        - text: "약 사러 왔어요."
+          actions: [{open: shop, id: bellward_aid}]
+        - text: "열 개 다 있어요."
+          goto: toes
+        - text: "여기 온 지 오래됐어요?"
+          goto: years
+        - text: "<c:muted>괜찮아요, 안 아파요.</c:muted>"
+          goto: fine
+    fine:
+      text: "그 말 제일 싫어해요. 지난겨울에 괜찮다던 사람이 누웠던 자리가 저기예요. 세 번째 침상. …가 봐요. 장갑 끼고."
+      next: greet
+    toes:
+      text: "좋아요. 저녁에도 세요. 작년엔 셋 잘랐어요. 재작년엔 일곱. 올해는 아직 영이에요. 벽에 적어 놨어요. 망치지 마요."
+      next: greet
+    years:
+      mood: smile
+      text: "네 번째 겨울이요. 항구 의원에서 한 철만 돕겠다고 왔어요. 봄에 가려고 했는데, 여기는 봄이 안 오더라고요. 속은 거죠."
+      next: greet
+
+# ---------------------------------------------------------------- 종지기 야영지 짐꾼 우두머리 시그리 (부산 말씨 반말)
+sigri:
+  npc: sigri
+  start:
+    - {if: {not_met: sigri}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "마! 거기 서 봐라. 니 등에 그거 몇 근이고? …서른 근은 넘겠네. 그래 지고 설원을 우예 넘을라고. 내리 놔라, 맡아 주께."
+      next: greet
+    greet:
+      text: "짐이가, 편지가? 썰매는 오늘 안 뜬다. 얼음이 운다 아이가."
+      choices:
+        - text: "짐 좀 맡길게."
+          goto: bank
+        - text: "편지 온 거 있어?"
+          actions: [{open: mail}]
+        - text: "바닷가 사람이야?"
+          goto: sea
+        - text: "<c:muted>수고해.</c:muted>"
+    bank:
+      text: "항구 창고랑 내 창고랑 장부가 하나다. 썰매가 매일 나른다. 물어보지 마라, 우리 집안 비법이다."
+      choices:
+        - text: "내 보관함 열어 줘."
+          actions: [{open: bank}]
+        - text: "같이 쓰는 거 열어 줘."
+          actions: [{open: bank, shared: true}]
+        - text: "<c:muted>됐어.</c:muted>"
+          goto: greet
+    sea:
+      text: "하모. 남쪽 끝이다. 우리 아부지는 배에서 짐 내리고, 나는 썰매에 짐 싣고. 물이 얼었나 안 얼었나, 그 차이밖에 없다."
+      next: sea2
+    sea2:
+      mood: smile
+      text: "여기 놈들은 생선을 끓이기만 한다. 회를 모린다! 빙어를 날로 묵었더니 마렌이가 사흘을 따라댕기더라. 배 안 아프냐고."
+      next: greet
+
+# ---------------------------------------------------------------- 잉걸 나루 수선공 가스퍼 (걱정 많은 해요체)
+gasper:
+  npc: gasper
+  start:
+    - {if: {not_met: gasper}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "아, 만지지 마세요. 녹이 옮아요. 사람한테 옮는다는 건 아니고요. 아직 그런 사람은 못 봤는데… 제 말은 그냥, 조심하자는 거예요."
+      next: greet
+    greet:
+      text: "다 물에서 건진 쇠예요. 말리고 두드리고 기름 먹였어요. 부러지진 않을 거예요. 아마. 비 오는 날만 아니면."
+      choices:
+        - text: "장비 볼게요."
+          actions: [{open: shop, id: ember_arms}]
+        - text: "고칠 게 있어요."
+          goto: work
+        - text: "걱정이 많으시네요."
+          goto: worry
+        - text: "<c:muted>조심할게요.</c:muted>"
+    work:
+      text: "올려놓으세요. 최악의 경우부터 말씀드릴게요. …아니에요, 말 안 할게요. 하고 나서 말씀드릴게요."
+      choices:
+        - text: "강화해 주세요."
+          actions: [{open: forge, tab: enhance}]
+          tooltip: ["<c:muted>손에 든 장비가 먼저 올라감</c:muted>"]
+        - text: "재련해 주세요."
+          actions: [{open: forge, tab: reforge}]
+        - text: "분해해 주세요."
+          actions: [{open: forge, tab: salvage}]
+        - text: "보석 박아 주세요."
+          actions: [{open: forge, tab: gems}]
+    worry:
+      text: "열쇠공이었거든요. 마을이 잠기던 날에도 문을 잠그고 나왔어요. 습관이라서. 물이 문 앞까지 왔는데."
+      next: worry2
+    worry2:
+      mood: worry
+      text: "열쇠는 갖고 있어요. 물속에서도 녹이 안 슬게 매주 기름칠해요. 저 밑 자물쇠는 다 삭았겠지만… 모르잖아요. 제 말은 그냥."
+      next: greet
+
+# ---------------------------------------------------------------- 재 사냥꾼 대장 한네 (속삭이는 반말)
+hanne:
+  npc: hanne
+  start:
+    - {if: {not_met: hanne}, node: first}
+    - {if: {class: seeker}, node: greet_seeker}
+    - greet
+  nodes:
+    first:
+      text: "쉿. …됐어. 왜가리야. 왜가리가 걷는 동안은 괜찮아. 멈추면 너도 멈춰."
+      next: greet
+    greet:
+      text: "작게 말해. 재가 소리를 먹는 줄 알지? 반대야. 모아 뒀다가 한꺼번에 뱉어."
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬을 손보고 싶어."
+          goto: training
+        - text: "혼자 사냥해?"
+          goto: sisters
+        - text: "<c:muted>(고개를 끄덕인다)</c:muted>"
+    greet_seeker:
+      text: "활 쓰는구나. 시위에 기름 먹였어? 여기선 안 먹이면 세 발째에 끊겨. 넷째 발이 필요한 놈들이 꼭 있거든."
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬을 손보고 싶어."
+          goto: training
+        - text: "혼자 사냥해?"
+          goto: sisters
+        - text: "<c:muted>(고개를 끄덕인다)</c:muted>"
+    training:
+      text: "천천히 골라. 서두르면 늪이 먼저 알아."
+      choices:
+        - text: "스킬 배울래."
+          actions: [{open: skills}]
+        - text: "특성 찍을래."
+          actions: [{open: talents}]
+        - text: "전부 되돌릴래."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>나중에 할게.</c:muted>"
+          goto: greet
+    sisters:
+      mood: worry
+      text: "셋이었어. 큰언니는 활, 작은언니는 덫, 나는 짐꾼. 둘이 먼저 들어가고 내가 뒤따랐는데, 새가 한꺼번에 조용해졌어."
+      next: sisters2
+    sisters2:
+      text: "그래서 나는 새 있는 데로만 다녀. 활 줍거든 보여 줘. 손잡이에 버들잎 새겨진 거. 값은 네가 부르는 대로 줄게."
+      next: greet
+
+# ---------------------------------------------------------------- 잉걸 나루 창고지기 이벳 (할머니 반말)
+ibet:
+  npc: ibet
+  start:
+    - {if: {not_met: ibet}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "아이고, 아가. 젖었네. 이리 와, 불 쬐어. …누구 집 애더라? 됐어, 누구 집이면 어때. 감자 먹을래?"
+      next: greet
+    greet:
+      text: "맡길 거 있으면 줘. 이 창고는 물 안 들어와. 물이 와도 내가 먼저 젖지, 짐은 안 젖어."
+      choices:
+        - text: "짐 맡길게요, 할머니."
+          goto: bank
+        - text: "편지 온 거 있어요?"
+          actions: [{open: mail}]
+        - text: "열쇠가 많네요."
+          goto: keys
+        - text: "<c:muted>감자 잘 먹을게요.</c:muted>"
+          goto: potato
+    potato:
+      mood: smile
+      text: "하나 더 가져가. 가다가 먹어. 모르 줄 것도 하나. 그놈은 달라는 말을 안 해."
+      next: greet
+    bank:
+      text: "어디 보자. 네 건 이 열쇠. 항구 창고 것도 여기로 열려. 어떻게 그러냐고? 나도 몰라. 열리니까 열지."
+      choices:
+        - text: "제 보관함 열어 주세요."
+          actions: [{open: bank}]
+        - text: "같이 쓰는 거 열어 주세요."
+          actions: [{open: bank, shared: true}]
+        - text: "<c:muted>아니에요, 할머니.</c:muted>"
+          goto: greet
+    keys:
+      text: "이건 빵집, 이건 가스퍼네, 이건 우물집 쌍둥이네. 물 들어올 때 살림만 건져 놨어. 찾으러들 오라고."
+      next: keys2
+    keys2:
+      mood: worry
+      text: "이건… 이건 누구네더라. 아까는 알았는데. …아, 됐다. 파란 대문 집. 파란 대문이야. 감자 먹었나, 아가?"
+      next: greet
+
+# ---------------------------------------------------------------- 매달린 마을 광부 조합 서기 웬드 (무덤덤한 하십시오체)
+wend:
+  npc: wend
+  start:
+    - {if: {not_met: wend}, node: first}
+    - {if: {quest: {id: ch6_07_amur, state: completed}}, node: after_ch6}
+    - greet
+  nodes:
+    first:
+      text: "이름, 출신, 허리줄 길이. 순서대로 말씀하십시오. …줄이 없으십니까? '없음'이라고 적겠습니다. 빈칸보다는 낫습니다."
+      next: greet
+    after_ch6:
+      text: "제칠 조, 귀환자는 본인이 서명한다. 이번 달 서명이 넷입니다. 지난 열두 해를 합친 것보다 많습니다. 잉크를 더 주문했습니다."
+      next: greet
+    greet:
+      text: "조합 창구입니다. 보관, 우편. 분실물은 삼 조에 따라 석 달 뒤에 바닥으로 돌려보냅니다."
+      choices:
+        - text: "보관함을 열고 싶습니다."
+          goto: bank
+        - text: "우편물을 찾으러 왔어요."
+          actions: [{open: mail}]
+        - text: "명부에는 뭘 적어요?"
+          goto: ledger
+        - text: "<c:muted>실례했습니다.</c:muted>"
+    bank:
+      text: "오 조. 보관물은 항구 은행 장부와 함께 관리한다. 읽어 드렸으니 서명은 생략하겠습니다."
+      choices:
+        - text: "제 보관함이요."
+          actions: [{open: bank}]
+        - text: "공용 보관함이요."
+          actions: [{open: bank, shared: true}]
+        - text: "<c:muted>아닙니다.</c:muted>"
+          goto: greet
+    ledger:
+      text: "왼쪽 칸은 내려간 시각, 오른쪽 칸은 올라온 시각입니다. 왼쪽은 다 찼습니다."
+      next: ledger2
+    ledger2:
+      mood: worry
+      text: "오른쪽 빈칸은 서른여섯 개입니다. 저는 빈칸이 있으면 잠을 못 잡니다. 직업병입니다. 그렇게만 적어 두겠습니다."
+      next: greet
+
+# ---------------------------------------------------------------- 매달린 마을 시약사 미렐 (들뜬 해요체)
+mirel:
+  npc: mirel
+  start:
+    - {if: {not_met: mirel}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "어! 안색이 좋으시네요. 아쉽다. 아니, 다행이라고요. 심연 두통 오면 꼭 저한테 먼저 오세요. 치료 전에요!"
+      next: greet
+    greet:
+      text: "어제 새 버섯을 먹어 봤는데 왼쪽 손톱만 파래졌어요. 보실래요? 파는 약은 다 검증된 거예요. 저로요."
+      choices:
+        - text: "약 볼게요."
+          actions: [{open: shop, id: hollow_remedies}]
+        - text: "직접 먹어 본다고요?"
+          goto: test
+        - text: "피오 선생을 알아요?"
+          goto: pio
+        - text: "<c:muted>손톱은 됐어요.</c:muted>"
+    test:
+      mood: smile
+      text: "쥐는 어디가 아픈지 말을 안 해 주잖아요. 저는 말을 하거든요. 많이요. 한 번은 사흘 동안 숫자 6이 안 보였어요. 안 죽었잖아요?"
+      next: greet
+    pio:
+      text: "제 선생님이세요. 이셨어요. 논문을 세 번 돌려보내셨는데, 세 번째엔 '살아 있으면 다시 쓸 것'이라고 적혀 있었어요. 그래서 살아 있죠."
+      next: pio2
+    pio2:
+      text: "항구 가시면 제 손톱 얘긴 하지 마세요. 아니, 하세요. 오른쪽은 멀쩡하다고요."
+      next: greet
+
+# ---------------------------------------------------------------- 매달린 마을 대장장이 루크 (크게 외치는 반말)
+ruk:
+  npc: ruk
+  start:
+    - {if: {not_met: ruk}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "뭐? 크게 말해! 여긴 망치질 한 번 하면 벽이 여섯 번 따라 해! 귀가 남아나질 않아!"
+      next: greet
+    greet:
+      text: "어서 와! 오늘은 네 번까지 들려! 그러니까 좋은 날이야!"
+      choices:
+        - text: "장비 보여 줘!"
+          actions: [{open: shop, id: hollow_arms}]
+        - text: "대장간 일 맡길게!"
+          goto: work
+        - text: "요새 어때?"
+          goto: mishear
+        - text: "<c:muted>갈게!</c:muted>"
+    work:
+      text: "올려! 말로 하지 말고 손가락으로 가리켜!"
+      choices:
+        - text: "강화!"
+          actions: [{open: forge, tab: enhance}]
+          tooltip: ["<c:muted>손에 든 장비가 먼저 올라감</c:muted>"]
+        - text: "재련!"
+          actions: [{open: forge, tab: reforge}]
+        - text: "분해!"
+          actions: [{open: forge, tab: salvage}]
+        - text: "보석!"
+          actions: [{open: forge, tab: gems}]
+    mishear:
+      text: "요새? 요새는 무슨! 여긴 선반이야! 성 같은 건 위에나 있지!"
+      next: mishear2
+    mishear2:
+      text: "…아, 어떠냐고. 입 모양 보고 알았어. 괜찮아. 근데 줄 끊어지는 소리는 못 들을까 봐, 잘 때 발목에 줄을 묶고 자. 흔들리면 깨게."
+      next: greet
+
+# ---------------------------------------------------------------- 매달린 마을 줄타기 교관 시그네 (장난기 있는 반말)
+signe:
+  npc: signe
+  start:
+    - {if: {not_met: signe}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "자, 오늘의 손님! 심연 위에 두 발로 선 용자… 아니, 발 떨고 있네? 괜찮아. 떠는 사람이 안 떨어져."
+      next: greet
+    greet:
+      text: "연습은 두 자 높이에서, 허풍은 이천 자 높이에서. 뭐부터 할까?"
+      choices:
+        - text: "전직하고 싶어."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬 좀 봐 줘."
+          goto: training
+        - text: "몇 번이나 떨어져 봤어?"
+          goto: fall
+        - text: "<c:muted>박수만 치고 갈게.</c:muted>"
+          goto: clap
+    clap:
+      mood: smile
+      text: "한 명… 짝, 짝, 짝. 세 번이네. 곡예단 마지막 날보다 많아. 고마워!"
+      next: greet
+    training:
+      text: "새 재주를 배우거나, 버릇을 고치거나, 싹 잊고 처음부터. 싹 잊는 표가 제일 비싸. 다들 그걸 사고 싶어 하거든."
+      choices:
+        - text: "스킬 배울래."
+          actions: [{open: skills}]
+        - text: "특성 찍을래."
+          actions: [{open: talents}]
+        - text: "전부 되돌릴래."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>좀 더 볼게.</c:muted>"
+          goto: greet
+    fall:
+      text: "열아홉 번! 그물 있을 때 열여덟, 없을 때 한 번. 한 번은 건초 마차였어. 마부가 나보다 더 놀랐지."
+      next: fall2
+    fall2:
+      text: "곡예단은 흩어졌어. 항구가 표를 안 사더라고. 그래서 제일 높은 데로 왔지. 저 건너편까지 줄을 걸면, 표는 안 사도 쳐다는 볼 거 아냐."
+      next: greet
+
+# ---------------------------------------------------------------- 마지막 나루 야전 대장장이 에이다 (담담한 해요체)
+ada:
+  npc: ada
+  start:
+    - {if: {not_met: ada}, node: first}
+    - {if: {quest: {id: ch7_08_velkar, state: completed}}, node: after_ch7}
+    - greet
+  nodes:
+    first:
+      text: "칼 이름은 됐고, 주인 이름을 말해 줘요. 여기 적어 두면 칼이 혼자 돌아왔을 때 누구 건지 알거든요."
+      next: greet
+    after_ch7:
+      text: "종 울린 날엔 칼이 열아홉 자루 나가서 열아홉 자루 들어왔어요. 다 손에 들려서요. 두 번 셌어요. 세 번째는 울까 봐 안 셌고."
+      next: greet
+    greet:
+      text: "오늘은 바람이 북쪽이네요. 쇠가 잘 식겠어요. 뭐 해 드려요?"
+      choices:
+        - text: "장비 볼게요."
+          actions: [{open: shop, id: landing_arms}]
+        - text: "손볼 게 있어요."
+          goto: work
+        - text: "원래 대장장이였어요?"
+          goto: shoulder
+        - text: "<c:muted>고마워요.</c:muted>"
+    work:
+      text: "올려 주세요. 어깨가 한쪽뿐이라 두 번에 할 걸 네 번에 해요. 대신 네 번 봐요."
+      choices:
+        - text: "강화해 주세요."
+          actions: [{open: forge, tab: enhance}]
+          tooltip: ["<c:muted>손에 든 장비가 먼저 올라감</c:muted>"]
+        - text: "재련해 주세요."
+          actions: [{open: forge, tab: reforge}]
+        - text: "분해해 주세요."
+          actions: [{open: forge, tab: salvage}]
+        - text: "보석 박아 주세요."
+          actions: [{open: forge, tab: gems}]
+    shoulder:
+      text: "기사였어요. 다리 건너다 오른쪽 어깨를 맞았죠. 방패를 못 들게 되니까 단장님이 망치를 주셨어요. 망치는 왼손으로도 되니까."
+      next: shoulder2
+    shoulder2:
+      text: "저 못에 걸린 두 자루는 안 팔아요. 주인이 아직 다리 저쪽에 있거든요. 날은 세워 놨어요. 오면 바로 쓰게."
+      next: greet
+
+# ---------------------------------------------------------------- 마지막 나루 의무병 로넌 (작은 목소리의 해요체)
+ronan:
+  npc: ronan
+  start:
+    - {if: {not_met: ronan}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "(손바닥을 펴 보인다) …아. 말로 해야죠. 어디 다치셨어요? 미안해요. 아직 손이 먼저 나와요."
+      next: greet
+    greet:
+      text: "…약은 넉넉해요. 붕대는 아껴 쓰고 있고요."
+      choices:
+        - text: "약을 사고 싶어요."
+          actions: [{open: shop, id: landing_aid}]
+        - text: "교단에 있었어요?"
+          goto: order
+        - text: "방금 콧노래 불렀어요?"
+          goto: hum
+        - text: "<c:muted>(손바닥을 펴 보인다)</c:muted>"
+          goto: sign
+    sign:
+      mood: smile
+      text: "(잠깐 멈췄다가, 같은 손짓으로 답한다) …그건 '무사히'라는 뜻이에요. 알고 하신 거예요?"
+      next: greet
+    order:
+      text: "일곱 해요. 수련생이었어요. 다친 사람이 다리 밑에 있었는데, 소리를 내면 안 되니까 다들 지나갔어요. 저도 지나갔다가… 돌아갔어요."
+      next: order2
+    order2:
+      mood: worry
+      text: "업고 뛰면서 계속 소리를 냈어요. 숨소리랑, 미안하다는 말이랑. 다들 나쁜 사람은 아니에요. 지나간 사람들도요. 그걸 여기선 잘 말 못 해요."
+      next: greet
+    hum:
+      text: "들렸어요? …콜레트 선장님이 짐 내릴 때 부르는 곡이에요. 세 마디까지는 괜찮은데 네 번째에서 목이 닫혀요. 누가 들으면 큰일 난다고, 몸이 아직 그래요."
+      next: greet
+
+# ---------------------------------------------------------------- 마지막 나루 거룻배 선장 콜레트 (걸걸한 반말)
+colette:
+  npc: colette
+  start:
+    - {if: {not_met: colette}, node: first}
+    - greet
+  nodes:
+    first:
+      text: "난간에 기대지 마! …아니, 네가 떨어질까 봐가 아니라, 배가 기울까 봐. 그래. 배 때문이야."
+      next: greet
+    greet:
+      text: "짐 실을 거야, 찾을 거야? 빨리 정해. 이 망할 배는 가만히 있어도 흔들려."
+      choices:
+        - text: "짐 맡길게."
+          goto: bank
+        - text: "편지 온 거 있어?"
+          actions: [{open: mail}]
+        - text: "혹시 높은 데 무서워해?"
+          goto: height
+        - text: "<c:muted>수고해, 선장.</c:muted>"
+    bank:
+      text: "아랫 섬 창고랑 항구 금고까지 내 배가 돌아. 물에 젖을 일은 없어. 물이 없으니까. 젠장."
+      choices:
+        - text: "내 보관함 열어 줘."
+          actions: [{open: bank}]
+        - text: "같이 쓰는 거 열어 줘."
+          actions: [{open: bank, shared: true}]
+        - text: "<c:muted>됐어.</c:muted>"
+          goto: greet
+    height:
+      mood: angry
+      text: "누가 그래? 하겐이지? 그 영감이 그래? 바다에서 서른다섯 해를 탔어! 파도가 집채만 했다고!"
+      next: height2
+    height2:
+      text: "…바다는 빠지면 받아 주기라도 하지. 여긴 밑이 없잖아. 품삯이 두 배라 왔어. 그리고 나 말곤 아무도 안 온다기에. 가서 소문내면 짐 버린다."
+      next: greet

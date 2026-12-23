@@ -155,6 +155,15 @@ public final class NpcValidator {
         Placement p = n.placement();
         switch (p.kind()) {
             case ANCHOR -> {
+                // <site>.<anchor> of a continent structure: published once the structure stands, so only the site is checked
+                // here (TownNpcPlacementTest checks the anchor itself against the building plan).
+                int dot = p.ref().indexOf('.');
+                if (dot > 0) {
+                    if (gg.resona.zone.build.Planners.get(p.ref().substring(0, dot)) == null) {
+                        issues.error(w + ".location.anchor", "unknown structure in '" + p.ref() + "'");
+                    }
+                    return;
+                }
                 Set<String> known = look.anchors();
                 if (known != null && !known.contains(p.ref())) issues.error(w + ".location.anchor", "unknown hub anchor '" + p.ref() + "'");
             }

@@ -41,6 +41,18 @@ items:
     type: model
     model: npc/head_wrap_indigo
     textures: {"0": {png: item/npc/head_wrap_indigo.png}}
+  npc/head_wrap_cloth:            # wound cloth head wrap, diagonal folds, tail at the back
+    type: model
+    model: npc/head_wrap_cloth
+    textures: {"0": {png: item/npc/head_wrap_cloth.png}}
+  npc/head_wrap_ochre:            # wound dye_ochre head wrap, diagonal folds, tail at the back
+    type: model
+    model: npc/head_wrap_ochre
+    textures: {"0": {png: item/npc/head_wrap_ochre.png}}
+  npc/straw_hat_red:            # wide plaited brim, low crown, cloth band
+    type: model
+    model: npc/straw_hat_red
+    textures: {"0": {png: item/npc/straw_hat_red.png}}
   npc/drover_hood:            # felt drover's hood, short peak, leather band
     type: model
     model: npc/drover_hood

@@ -117,7 +117,7 @@ Bukkit.getScheduler().runTaskTimer(plugin, TaskTimings.wrap("mob", "spawner", 3_
 `ChatPagerTest`(쪽 나누기 · 경계), `ReferenceScannerTest`(상수 풀 파서, 이름 분류, lang/콘텐츠 패턴),
 `PerfWatchdogTest`(클래스 → 모듈, 스택 귀속, 상태 색), `AdminLangKeysTest`(사용 키 존재, 팔레트 색).
 
-## 9. DB 백업 (`data.DatabaseBackup`, `data.BackupService`)
+## 10. DB 백업 (`data.DatabaseBackup`, `data.BackupService`)
 
 SQLite DB(`plugins/Resona/resona.db`)를 `plugins/Resona/backups/` 에 `resona-<날짜>-<시각>-<종류>.db` 로 남긴다.
 별도 연결의 `VACUUM INTO` 로 커밋된 내용만 뜨고, `PRAGMA quick_check` 를 통과한 파일만 최종 이름을 받는다.

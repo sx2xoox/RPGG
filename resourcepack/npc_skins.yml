@@ -269,3 +269,127 @@ skins:
     region: ashen_mire
     kind: villager
     src: entity/npc/tun_herbs.png
+  marlo:
+    model: wide
+    region: whispering_fields
+    kind: merchant
+    src: entity/npc/marlo.png
+    hat: npc/straw_hat_red
+  nella:
+    model: slim
+    region: whispering_fields
+    kind: merchant
+    src: entity/npc/nella.png
+  dain:
+    model: wide
+    region: whispering_fields
+    kind: trainer
+    src: entity/npc/dain.png
+  hilda:
+    model: wide
+    region: rustwood
+    kind: merchant
+    src: entity/npc/hilda.png
+  osk:
+    model: slim
+    region: rustwood
+    kind: facility
+    src: entity/npc/osk.png
+  rena:
+    model: slim
+    region: rustwood
+    kind: trainer
+    src: entity/npc/rena.png
+  jamil:
+    model: slim
+    region: glass_dunes
+    kind: merchant
+    src: entity/npc/jamil.png
+  hasna:
+    model: slim
+    region: glass_dunes
+    kind: merchant
+    src: entity/npc/hasna.png
+    hat: npc/head_wrap_ochre
+  farid:
+    model: wide
+    region: glass_dunes
+    kind: facility
+    src: entity/npc/farid.png
+    hat: npc/head_wrap_cloth
+  raila:
+    model: slim
+    region: glass_dunes
+    kind: trainer
+    src: entity/npc/raila.png
+  bakir:
+    model: wide
+    region: glass_dunes
+    kind: merchant
+    src: entity/npc/bakir.png
+  torben:
+    model: wide
+    region: hushed_tundra
+    kind: merchant
+    src: entity/npc/torben.png
+  maren:
+    model: slim
+    region: hushed_tundra
+    kind: merchant
+    src: entity/npc/maren.png
+  sigri:
+    model: wide
+    region: hushed_tundra
+    kind: facility
+    src: entity/npc/sigri.png
+    hat: npc/fur_cap
+  gasper:
+    model: wide
+    region: ashen_mire
+    kind: merchant
+    src: entity/npc/gasper.png
+  hanne:
+    model: slim
+    region: ashen_mire
+    kind: trainer
+    src: entity/npc/hanne.png
+  ibet:
+    model: slim
+    region: ashen_mire
+    kind: facility
+    src: entity/npc/ibet.png
+  wend:
+    model: slim
+    region: hollow_deep
+    kind: facility
+    src: entity/npc/wend.png
+  mirel:
+    model: slim
+    region: hollow_deep
+    kind: merchant
+    src: entity/npc/mirel.png
+  ruk:
+    model: wide
+    region: hollow_deep
+    kind: merchant
+    src: entity/npc/ruk.png
+  signe:
+    model: slim
+    region: hollow_deep
+    kind: trainer
+    src: entity/npc/signe.png
+  ada:
+    model: slim
+    region: fallen_belfry
+    kind: merchant
+    src: entity/npc/ada.png
+  colette:
+    model: slim
+    region: fallen_belfry
+    kind: facility
+    src: entity/npc/colette.png
+  ronan:
+    model: wide
+    region: fallen_belfry
+    kind: merchant
+    src: entity/npc/ronan.png

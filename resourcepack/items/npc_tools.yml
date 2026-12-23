@@ -105,3 +105,23 @@ items:
     type: model
     model: npc/sheathed_sword
     textures: {"0": {png: item/npc/sheathed_sword.png}}
+  npc/smith_tongs:            # steel tongs closed on a glowing billet
+    type: model
+    model: npc/smith_tongs
+    textures: {"0": {png: item/npc/smith_tongs.png}}
+  npc/wooden_waster:            # wooden practice sword, cord grip, nicked edge
+    type: model
+    model: npc/wooden_waster
+    textures: {"0": {png: item/npc/wooden_waster.png}}
+  npc/key_ring:            # iron ring, two iron keys and one brass key
+    type: model
+    model: npc/key_ring
+    textures: {"0": {png: item/npc/key_ring.png}}
+  npc/medicine_case:            # leather medicine case, linen roll on top, vials in the front loops
+    type: model
+    model: npc/medicine_case
+    textures: {"0": {png: item/npc/medicine_case.png}}
+  npc/gem_tray:            # bronze-edged tray, indigo velvet, five cut stones
+    type: model
+    model: npc/gem_tray
+    textures: {"0": {png: item/npc/gem_tray.png}}

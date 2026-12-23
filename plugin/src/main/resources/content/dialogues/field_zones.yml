@@ -410,19 +410,66 @@ norman:
       text: "나는 노르만일세. 기사단 의장대에서 부채를 잡았지. 마흔 해를. …앉게. 이야기가 좀 기네."
       extensions: true
       choices:
+        - text: "배우고 싶은 게 있어요."
+          goto: lesson
+        - text: "이야기 들려주세요."
+          goto: story
+        - text: "<c:muted>다음에 들을게요.</c:muted>"
+    story:
+      text: "어느 이야기 말인가. 긴 것하고, 더 긴 것이 있네."
+      choices:
         - text: "의장대가 뭐예요?"
           goto: guard
         - text: "얼어붙은 종루요?"
           goto: bell_post
-        - text: "<c:muted>다음에 들을게요.</c:muted>"
+        - text: "<c:muted>다른 볼일이요.</c:muted>"
+          goto: back
+    story_dancer:
+      text: "부채 든 사람한테는 할 이야기가 하나 더 있지."
+      choices:
+        - text: "철선은 어떻게 펴요?"
+          goto: fan
+        - text: "의장대가 뭐예요?"
+          goto: guard
+        - text: "얼어붙은 종루요?"
+          goto: bell_post
+        - text: "<c:muted>다른 볼일이요.</c:muted>"
+          goto: greet_dancer
+    lesson:
+      text: "젊은 기사들도 불 옆에서 가르쳤네. 언 손으로는 아무것도 못 배워. 손부터 녹이게. …그래, 뭘 봐 주면 되겠나."
+      choices:
+        - text: "전직하고 싶어요."
+          if: {level: 30}
+          locked: true
+          tooltip: ["<c:muted>직업마다 두 갈래 전직</c:muted>"]
+          actions: [{open: spec_change}]
+        - text: "스킬을 손보고 싶어요."
+          goto: training
+        - text: "<c:muted>손만 녹일게요.</c:muted>"
+          goto: back
+    training:
+      text: "익히고, 고르고, 되돌리고. 되돌리는 데는 돈이 드네. 장작값이라고 생각하게."
+      choices:
+        - text: "스킬을 배울게요."
+          actions: [{open: skills}]
+        - text: "특성을 찍을게요."
+          actions: [{open: talents}]
+        - text: "전부 되돌릴게요."
+          actions: [{open: skill_reset}]
+        - text: "<c:muted>좀 더 생각할게요.</c:muted>"
+          goto: back
+    back:
+      branch:
+        - {if: {class: dancer}, node: greet_dancer}
+        - greet
     greet_dancer:
       text: "하늬가 보냈구먼. 그 아이 손뼉은 아직도 빠른가. 부채 들어 보게. …펴지 말고. 접은 채로."
       extensions: true
       choices:
-        - text: "철선을 배우고 싶어요."
-          goto: fan
-        - text: "의장대가 뭐예요?"
-          goto: guard
+        - text: "배우고 싶은 게 있어요."
+          goto: lesson
+        - text: "이야기 들려주세요."
+          goto: story_dancer
         - text: "<c:muted>다음에 올게요.</c:muted>"
     guard:
       text: "종대 앞에 서는 사람들일세. 종이 울릴 때 부채를 펴서 소리를 사방으로 고르게 보냈지. 하나, 접고. 둘, 들고. 셋, 펴고…"

@@ -88,11 +88,20 @@ tun_herbs:
       text: "약재상 툰이오. 늪에서 나는 건 다 독이고, 독은 다 약이오. 값이 다를 뿐이지."
       extensions: true
       choices:
+        - text: "약 좀 살게요."
+          actions: [{open: shop, id: ember_remedies}]
+        - text: "좀 여쭤볼게요."
+          goto: ask
+        - text: "<c:muted>구경만 할게요.</c:muted>"
+    ask:
+      text: "묻는 건 공짜요. 대답은 내 기분이오."
+      choices:
         - text: "장사 오래 했어요?"
           goto: trade
         - text: "헤사를 알아요?"
           goto: hessa
-        - text: "<c:muted>구경만 할게요.</c:muted>"
+        - text: "<c:muted>됐어요.</c:muted>"
+          goto: greet
     trade:
       text: "육십 년이오. 열 살에 아비 배를 탔소. 그땐 늪이 아니라 마을이었는데, 마을이 늪이 되는 걸 이 나루에서 봤소."
       next: trade2

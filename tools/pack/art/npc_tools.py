@@ -984,11 +984,107 @@ def sheathed_sword():
     return t
 
 
+def smith_tongs():
+    """hilda, torben (village smiths): long steel tongs closed on a glowing billet. Held out forward and up like the
+    hammer so the billet stays clear of the face."""
+    t = Tool("smith_tongs", "steel tongs closed on a glowing billet", hold=(8, -1, 8), world=35, scale=0.85)
+    t.box((6.25, -5, 7.4), (7.5, 5, 8.6), steel(1), name="rein_r")
+    t.box((8.5, -5, 7.4), (9.75, 5, 8.6), steel(2), name="rein_l")
+    t.box((6.75, 5, 7), (9.25, 7, 9), rows((0, 1, "steel.3"), default=solid("steel.2")), name="pivot")
+    t.box((7.5, 5.5, 6.6), (8.5, 6.5, 7), solid("bronze.3"), faces=("north", "east", "west", "up", "down"), name="rivet")
+    t.box((6, 7, 7.4), (7.25, 12, 8.6), steel(2), name="jaw_r")
+    t.box((8.75, 7, 7.4), (10, 12, 8.6), steel(2), name="jaw_l")
+
+    def hot(face, x, y, w, h):
+        return "fire.2" if (x + y) % 3 else "fire.1"
+    t.box((7.25, 9, 6), (8.75, 13.5, 10), hot, name="billet", glow=9)
+    return t
+
+
+def wooden_waster():
+    """dain, rena (drill instructors): a wooden practice sword, cord grip, nicked edges."""
+    t = Tool("wooden_waster", "wooden practice sword, cord grip, nicked edge", hold=(8, -5, 8), world=52, scale=0.85,
+             lean=6)
+
+    def blade(face, x, y, w, h):
+        if face in ("east", "west") and y % 5 == 3 and x == 0:
+            return "wood.0"                                          # nicks along the edge
+        return "wood.3" if (y + x) % 4 else "wood.2"
+    t.box((7.4, 0, 6.75), (8.6, 16, 9.25), blade, name="blade")
+    t.box((7.5, 16, 7.25), (8.5, 17, 8.75), wood(3), name="tip")
+    t.box((7, -1.25, 4.5), (9, 0, 11.5), wood(1), name="guard")
+
+    def cord(face, x, y, w, h):
+        return "dye_linen.2" if (x + y) % 2 else "dye_linen.1"
+    t.box((7.25, -8, 7.25), (8.75, -1.25, 8.75), cord, name="grip")
+    t.box((7, -9.25, 7), (9, -8, 9), wood(1), name="pommel")
+    return t
+
+
+def key_ring():
+    """farid, ibet (keepers of the store rooms): an iron ring with three big keys, one of them brass."""
+    t = Tool("key_ring", "iron ring, two iron keys and one brass key", hold=(8, 10, 8), world=90)
+    st = steel(2)
+    t.box((5.5, 10.5, 7.5), (10.5, 11.5, 8.5), st, name="ring_top")
+    t.box((5.5, 6.5, 7.5), (10.5, 7.5, 8.5), st, name="ring_bottom")
+    t.box((5.5, 7.5, 7.5), (6.5, 10.5, 8.5), st, name="ring_r")
+    t.box((9.5, 7.5, 7.5), (10.5, 10.5, 8.5), st, name="ring_l")
+    for i, (x, z, ln, m) in enumerate(((5.25, 7, 6.5, steel(2)), (7.25, 7.9, 8, bronze(3)), (9.25, 7, 5.5, steel(3)))):
+        t.box((x, 6.5 - 2, z), (x + 1.75, 6.5, z + 1), m, name=f"bow{i}")
+        t.box((x + 0.4, 4.5 - ln, z), (x + 1.35, 4.5, z + 1), m, name=f"shank{i}")
+        t.box((x + 1.35, 4.5 - ln, z), (x + 2.6, 5.75 - ln, z + 1), m, name=f"bit{i}")
+        t.box((x + 1.35, 6.75 - ln, z), (x + 2.1, 7.75 - ln, z + 1), m, name=f"bit_b{i}")
+    return t
+
+
+def medicine_case():
+    """maren, ronan (field medics): a leather medicine case with a linen roll strapped on top and two vials."""
+    t = Tool("medicine_case", "leather medicine case, linen roll on top, vials in the front loops", hold=(8, 11, 8),
+             world=90)
+    t.box((6.5, 10.5, 7.5), (9.5, 11.5, 8.5), leather(1), name="handle")
+
+    def body(face, x, y, w, h):
+        if face == "down":
+            return "leather.0"
+        if y == 0 or face == "up":
+            return "leather.3"
+        return "leather.1" if x in (0, w - 1) else "leather.2"
+    t.box((4.5, 1.5, 6), (11.5, 8.5, 10), body, name="body")
+    t.box((4, 8.5, 6.75), (12, 10.5, 9.25), rows(default=solid("dye_linen.3")), name="linen_roll")
+    for x in (5.5, 9.25):
+        t.box((x, 8.4, 6.6), (x + 1.25, 10.65, 9.4), leather(1), name="strap")
+    t.box((5.75, 3, 5.25), (7, 6, 6), rows((0, 1, "wood.3"), default=solid("hp.2")),
+          faces=("north", "east", "west", "up", "down"), name="vial_red")
+    t.box((9, 3, 5.25), (10.25, 6, 6), rows((0, 1, "wood.3"), default=solid("mp.2")),
+          faces=("north", "east", "west", "up", "down"), name="vial_blue")
+    t.box((5, 3.5, 4.9), (11, 4.25, 5.25), leather(3), name="loop")
+    return t
+
+
+def gem_tray():
+    """jamil (jeweller): a velvet-lined tray with cut stones, held level in front."""
+    t = Tool("gem_tray", "bronze-edged tray, indigo velvet, five cut stones", hold=(8, 2, 5), world=90)
+
+    def tray(face, x, y, w, h):
+        if face == "up":
+            return "bronze.3" if min(x, y, w - 1 - x, h - 1 - y) == 0 else "dye_indigo.1"
+        return "bronze.1" if face == "down" else "bronze.2"
+    t.box((3, 1.5, 6), (13, 3, 14), tray, name="tray")
+    for i, (x, z, c, s) in enumerate(((4.5, 7.5, "hp", 2), (7.25, 7.25, "mp", 1.5), (10, 7.75, "xp", 2),
+                                      (5.5, 11, "gold", 1.5), (8.75, 10.75, "vio", 2))):
+        t.box((x, 3, z), (x + s, 3 + s * 0.6, z + s), mat(c, 2, top=3), faces=("north", "south", "east", "west", "up"),
+              name=f"stone{i}")
+        t.box((x + s / 4, 3 + s * 0.6, z + s / 4), (x + s * 0.75, 3 + s, z + s * 0.75), mat(c, 3, top=3),
+              faces=("north", "south", "east", "west", "up"), name=f"table{i}")
+    return t
+
+
 def all_tools():
     return [punting_pole(), rift_lantern(), armor_helm(), potion_flask(), brass_compass(), ledger_market(),
             ledger_bank(), bread_basket(), hand_lens(), clipboard(), notice_bundle(), brass_spyglass(), survey_rod(),
             fishing_rod(), reins_coil(), shepherd_crook(), waterskin(), flour_sack(), wildflower_bunch(),
-            winding_key(), herb_bundle(), miner_pick(), strongbox(), reed_pipes(), smith_hammer(), sheathed_sword()]
+            winding_key(), herb_bundle(), miner_pick(), strongbox(), reed_pipes(), smith_hammer(), sheathed_sword(),
+            smith_tongs(), wooden_waster(), key_ring(), medicine_case(), gem_tray()]
 
 
 # ------------------------------------------------------------------------------------------ preview

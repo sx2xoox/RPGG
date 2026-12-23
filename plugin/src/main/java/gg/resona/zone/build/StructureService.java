@@ -124,6 +124,7 @@ public final class StructureService {
             boolean same = rec != null && sig.equals(rec.signature);
             if (!force && same && "done".equals(rec.phase)) {
                 status.put(site.id(), "done");
+                if (!anchors.containsKey(site.id())) recoverAnchors(p, site);
                 continue;
             }
             long resume = !force && same && "building".equals(rec.phase) ? rec.cells : 0;
@@ -248,6 +249,33 @@ public final class StructureService {
         }
     }
 
+    /** Anchors of one site. Names may hold dots ("door.store"), which YAML paths store as nested sections. */
+    static Map<String, double[]> readAnchors(org.bukkit.configuration.ConfigurationSection site) {
+        Map<String, double[]> m = new LinkedHashMap<>();
+        for (String name : site.getKeys(true)) {
+            if (!site.isConfigurationSection(name) || !site.contains(name + ".y")) continue;
+            m.put(name, new double[]{site.getDouble(name + ".x"), site.getDouble(name + ".y"), site.getDouble(name + ".z"),
+                    site.getDouble(name + ".w"), site.getDouble(name + ".p")});
+        }
+        return m;
+    }
+
+    /**
+     * Anchors of a finished site that the anchor file does not hold (file lost, or the site was built before anchors
+     * were recorded): plans it again off the main thread, without building anything. NPCs stand on these anchors.
+     */
+    private void recoverAnchors(SitePlanner p, WorldLayout.Site site) {
+        World w = world();
+        TerrainModel model = terrain.model();
+        int minY = w.getMinHeight(), maxY = w.getMaxHeight();
+        CompletableFuture.supplyAsync(() -> p.plan(new SiteContext(site, model, minY, maxY)), planner)
+                .whenComplete((plan, err) -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    if (closed) return;
+                    if (err != null) log.warning("Recovering anchors of " + site.id() + " failed: " + err);
+                    else if (!plan.anchors().isEmpty()) anchors(site.id(), plan);
+                }));
+    }
+
     private void publishAnchors() {
         if (anchors.isEmpty()) {
             java.io.File f = anchorFile();
@@ -259,10 +287,7 @@ public final class StructureService {
                         Map<String, double[]> m = new LinkedHashMap<>();
                         org.bukkit.configuration.ConfigurationSection ss = sec.getConfigurationSection(site);
                         if (ss == null) continue;
-                        for (String name : ss.getKeys(false)) {
-                            m.put(name, new double[]{ss.getDouble(name + ".x"), ss.getDouble(name + ".y"), ss.getDouble(name + ".z"),
-                                    ss.getDouble(name + ".w"), ss.getDouble(name + ".p")});
-                        }
+                        m.putAll(readAnchors(ss));
                         anchors.put(site, m);
                     }
                 }

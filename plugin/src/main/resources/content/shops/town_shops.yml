@@ -1,0 +1,1748 @@
+# RESONA - 지역 마을 상점 (형식: docs/modules/economy.md §3). 인사말은 각자 대화에 있다.
+# 지역 장비는 그 지역 레벨부터 구매자 레벨의 일반 등급으로 나온다. 값은 뒤 지역일수록 비싸고 하루 3개까지라 분해용으로 쓸 수 없다.
+# 물약 값은 항구와 같다. 끼니·탕약·재료는 하루 한도가 있고 항구 떠돌이 상인보다 조금 비싸다.
+
+cogvale_arms:
+  # 톱니골 대장장이 힐다. 녹슨 숲 장비(12레벨부터), 항구 시장과 같은 값.
+  name: 힐다네 대장간
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_rustwood
+      entries:
+        greatsword_rustwood:
+          item: greatsword_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        sword_shield_rustwood:
+          item: sword_shield_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        bow_rustwood:
+          item: bow_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        daggers_rustwood:
+          item: daggers_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        staff_rustwood:
+          item: staff_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        tome_rustwood:
+          item: tome_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        bellhammer_rustwood:
+          item: bellhammer_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        bellstaff_rustwood:
+          item: bellstaff_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        war_fan_rustwood:
+          item: war_fan_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        twin_fans_rustwood:
+          item: twin_fans_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        whip_rustwood:
+          item: whip_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+        chain_sickle_rustwood:
+          item: chain_sickle_rustwood
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 8
+          requires: {level: 12}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_rustwood
+      entries:
+        heavy_helmet_rustwood:
+          item: heavy_helmet_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        heavy_chest_rustwood:
+          item: heavy_chest_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        heavy_legs_rustwood:
+          item: heavy_legs_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        heavy_boots_rustwood:
+          item: heavy_boots_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        light_helmet_rustwood:
+          item: light_helmet_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        light_chest_rustwood:
+          item: light_chest_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        light_legs_rustwood:
+          item: light_legs_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        light_boots_rustwood:
+          item: light_boots_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        robe_helmet_rustwood:
+          item: robe_helmet_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+        robe_chest_rustwood:
+          item: robe_chest_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        robe_legs_rustwood:
+          item: robe_legs_rustwood
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 6
+          requires: {level: 12}
+        robe_boots_rustwood:
+          item: robe_boots_rustwood
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 5
+          requires: {level: 12}
+    accessories:
+      name: 장신구
+      icon: accessory/ring_rustwood
+      entries:
+        ring_rustwood:
+          item: ring_rustwood
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+          requires: {level: 12}
+        amulet_rustwood:
+          item: amulet_rustwood
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+          requires: {level: 12}
+        relic_rustwood:
+          item: relic_rustwood
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 10
+          requires: {level: 12}
+
+caravan_arms:
+  # 오아시스 대상 숙영지 무기상 바키르. 장신구는 보석상 자밀이 판다.
+  name: 바키르의 무기 천막
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_dunes
+      entries:
+        greatsword_dunes:
+          item: greatsword_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        sword_shield_dunes:
+          item: sword_shield_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        bow_dunes:
+          item: bow_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        daggers_dunes:
+          item: daggers_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        staff_dunes:
+          item: staff_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        tome_dunes:
+          item: tome_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        bellhammer_dunes:
+          item: bellhammer_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        bellstaff_dunes:
+          item: bellstaff_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        war_fan_dunes:
+          item: war_fan_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        twin_fans_dunes:
+          item: twin_fans_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        whip_dunes:
+          item: whip_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        chain_sickle_dunes:
+          item: chain_sickle_dunes
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_dunes
+      entries:
+        heavy_helmet_dunes:
+          item: heavy_helmet_dunes
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 7
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        heavy_chest_dunes:
+          item: heavy_chest_dunes
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 8
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        heavy_legs_dunes:
+          item: heavy_legs_dunes
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 8
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        heavy_boots_dunes:
+          item: heavy_boots_dunes
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 7
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        light_helmet_dunes:
+          item: light_helmet_dunes
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 7
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        light_chest_dunes:
+          item: light_chest_dunes
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 8
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        light_legs_dunes:
+          item: light_legs_dunes
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 8
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        light_boots_dunes:
+          item: light_boots_dunes
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 7
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        robe_helmet_dunes:
+          item: robe_helmet_dunes
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 7
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        robe_chest_dunes:
+          item: robe_chest_dunes
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 8
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        robe_legs_dunes:
+          item: robe_legs_dunes
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 8
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        robe_boots_dunes:
+          item: robe_boots_dunes
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 7
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+
+bellward_arms:
+  # 종지기 야영지 대장장이 토르벤.
+  name: 야영지 대장간
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_tundra
+      entries:
+        greatsword_tundra:
+          item: greatsword_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        sword_shield_tundra:
+          item: sword_shield_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        bow_tundra:
+          item: bow_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        daggers_tundra:
+          item: daggers_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        staff_tundra:
+          item: staff_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        tome_tundra:
+          item: tome_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        bellhammer_tundra:
+          item: bellhammer_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        bellstaff_tundra:
+          item: bellstaff_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        war_fan_tundra:
+          item: war_fan_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        twin_fans_tundra:
+          item: twin_fans_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        whip_tundra:
+          item: whip_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        chain_sickle_tundra:
+          item: chain_sickle_tundra
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_tundra
+      entries:
+        heavy_helmet_tundra:
+          item: heavy_helmet_tundra
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 9
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        heavy_chest_tundra:
+          item: heavy_chest_tundra
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 10
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        heavy_legs_tundra:
+          item: heavy_legs_tundra
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 10
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        heavy_boots_tundra:
+          item: heavy_boots_tundra
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 9
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        light_helmet_tundra:
+          item: light_helmet_tundra
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 9
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        light_chest_tundra:
+          item: light_chest_tundra
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 10
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        light_legs_tundra:
+          item: light_legs_tundra
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 10
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        light_boots_tundra:
+          item: light_boots_tundra
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 9
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        robe_helmet_tundra:
+          item: robe_helmet_tundra
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 9
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        robe_chest_tundra:
+          item: robe_chest_tundra
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 10
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        robe_legs_tundra:
+          item: robe_legs_tundra
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 10
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        robe_boots_tundra:
+          item: robe_boots_tundra
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 9
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+    accessories:
+      name: 장신구
+      icon: accessory/ring_tundra
+      entries:
+        ring_tundra:
+          item: ring_tundra
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 18
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        amulet_tundra:
+          item: amulet_tundra
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 18
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        relic_tundra:
+          item: relic_tundra
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 18
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+
+ember_arms:
+  # 잉걸 나루 수선공 가스퍼.
+  name: 가스퍼의 고물 수선
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_mire
+      entries:
+        greatsword_mire:
+          item: greatsword_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        sword_shield_mire:
+          item: sword_shield_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        bow_mire:
+          item: bow_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        daggers_mire:
+          item: daggers_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        staff_mire:
+          item: staff_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        tome_mire:
+          item: tome_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        bellhammer_mire:
+          item: bellhammer_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        bellstaff_mire:
+          item: bellstaff_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        war_fan_mire:
+          item: war_fan_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        twin_fans_mire:
+          item: twin_fans_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        whip_mire:
+          item: whip_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        chain_sickle_mire:
+          item: chain_sickle_mire
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 17
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_mire
+      entries:
+        heavy_helmet_mire:
+          item: heavy_helmet_mire
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        heavy_chest_mire:
+          item: heavy_chest_mire
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        heavy_legs_mire:
+          item: heavy_legs_mire
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        heavy_boots_mire:
+          item: heavy_boots_mire
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        light_helmet_mire:
+          item: light_helmet_mire
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        light_chest_mire:
+          item: light_chest_mire
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        light_legs_mire:
+          item: light_legs_mire
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        light_boots_mire:
+          item: light_boots_mire
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        robe_helmet_mire:
+          item: robe_helmet_mire
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        robe_chest_mire:
+          item: robe_chest_mire
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        robe_legs_mire:
+          item: robe_legs_mire
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        robe_boots_mire:
+          item: robe_boots_mire
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 11
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+    accessories:
+      name: 장신구
+      icon: accessory/ring_mire
+      entries:
+        ring_mire:
+          item: ring_mire
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 22
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        amulet_mire:
+          item: amulet_mire
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 22
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+        relic_mire:
+          item: relic_mire
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 22
+          limit: {amount: 3, per: daily}
+          requires: {level: 55}
+
+hollow_arms:
+  # 매달린 마을 대장장이 루크.
+  name: 선반 대장간
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_deep
+      entries:
+        greatsword_deep:
+          item: greatsword_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        sword_shield_deep:
+          item: sword_shield_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        bow_deep:
+          item: bow_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        daggers_deep:
+          item: daggers_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        staff_deep:
+          item: staff_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        tome_deep:
+          item: tome_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        bellhammer_deep:
+          item: bellhammer_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        bellstaff_deep:
+          item: bellstaff_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        war_fan_deep:
+          item: war_fan_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        twin_fans_deep:
+          item: twin_fans_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        whip_deep:
+          item: whip_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        chain_sickle_deep:
+          item: chain_sickle_deep
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 21
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_deep
+      entries:
+        heavy_helmet_deep:
+          item: heavy_helmet_deep
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        heavy_chest_deep:
+          item: heavy_chest_deep
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        heavy_legs_deep:
+          item: heavy_legs_deep
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        heavy_boots_deep:
+          item: heavy_boots_deep
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        light_helmet_deep:
+          item: light_helmet_deep
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        light_chest_deep:
+          item: light_chest_deep
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        light_legs_deep:
+          item: light_legs_deep
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        light_boots_deep:
+          item: light_boots_deep
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        robe_helmet_deep:
+          item: robe_helmet_deep
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        robe_chest_deep:
+          item: robe_chest_deep
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        robe_legs_deep:
+          item: robe_legs_deep
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        robe_boots_deep:
+          item: robe_boots_deep
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 13
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+    accessories:
+      name: 장신구
+      icon: accessory/ring_deep
+      entries:
+        ring_deep:
+          item: ring_deep
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 27
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        amulet_deep:
+          item: amulet_deep
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 27
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        relic_deep:
+          item: relic_deep
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 27
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+
+landing_arms:
+  # 마지막 나루 야전 대장장이 에이다.
+  name: 종지기 야전 대장간
+  sell_rate: 1.0
+  categories:
+    weapons:
+      name: 무기
+      icon: weapon/greatsword_belfry
+      entries:
+        greatsword_belfry:
+          item: greatsword_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        sword_shield_belfry:
+          item: sword_shield_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        bow_belfry:
+          item: bow_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        daggers_belfry:
+          item: daggers_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        staff_belfry:
+          item: staff_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        tome_belfry:
+          item: tome_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        bellhammer_belfry:
+          item: bellhammer_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        bellstaff_belfry:
+          item: bellstaff_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        war_fan_belfry:
+          item: war_fan_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        twin_fans_belfry:
+          item: twin_fans_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        whip_belfry:
+          item: whip_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        chain_sickle_belfry:
+          item: chain_sickle_belfry
+          gear: {level: player, rarity: common}
+          price: 60
+          price_per_level: 25
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+    armor:
+      name: 방어구
+      icon: armor/heavy_chest_belfry
+      entries:
+        heavy_helmet_belfry:
+          item: heavy_helmet_belfry
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        heavy_chest_belfry:
+          item: heavy_chest_belfry
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 19
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        heavy_legs_belfry:
+          item: heavy_legs_belfry
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 19
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        heavy_boots_belfry:
+          item: heavy_boots_belfry
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        light_helmet_belfry:
+          item: light_helmet_belfry
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        light_chest_belfry:
+          item: light_chest_belfry
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 19
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        light_legs_belfry:
+          item: light_legs_belfry
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 19
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        light_boots_belfry:
+          item: light_boots_belfry
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        robe_helmet_belfry:
+          item: robe_helmet_belfry
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        robe_chest_belfry:
+          item: robe_chest_belfry
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 19
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        robe_legs_belfry:
+          item: robe_legs_belfry
+          gear: {level: player, rarity: common}
+          price: 45
+          price_per_level: 19
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        robe_boots_belfry:
+          item: robe_boots_belfry
+          gear: {level: player, rarity: common}
+          price: 35
+          price_per_level: 16
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+    accessories:
+      name: 장신구
+      icon: accessory/ring_belfry
+      entries:
+        ring_belfry:
+          item: ring_belfry
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 32
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        amulet_belfry:
+          item: amulet_belfry
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 32
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+        relic_belfry:
+          item: relic_belfry
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 32
+          limit: {amount: 3, per: daily}
+          requires: {level: 85}
+
+reedpipe_store:
+  # 갈피리 마을 상점 주인 마를로.
+  name: 갈피리 마을 상점
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_fields:
+          item: health_potion_fields
+          price: 15
+        health_potion_rustwood:
+          item: health_potion_rustwood
+          price: 30
+          requires: {level: 12}
+        mana_potion_fields:
+          item: mana_potion_fields
+          price: 15
+        mana_potion_rustwood:
+          item: mana_potion_rustwood
+          price: 30
+          requires: {level: 12}
+    tools:
+      name: 연장과 재료
+      icon: material/oak_fishing_rod
+      entries:
+        oak_fishing_rod:
+          item: oak_fishing_rod
+          price: 75
+        wrought_iron_ingot:
+          item: wrought_iron_ingot
+          price: 75
+          limit: {amount: 12, per: daily}
+        reforge_stone_1:
+          item: reforge_stone_1
+          price: 120
+          limit: {amount: 5, per: daily}
+          requires: {level: 8}
+        treasure_map_fields:
+          item: treasure_map_fields
+          price: 260
+          limit: {amount: 1, per: daily}
+
+reedpipe_hearth:
+  # 갈피리 마을 화덕지기 넬라. 음식만 판다.
+  name: 넬라의 화덕
+  sell_rate: 1.0
+  categories:
+    food:
+      name: 끼니
+      icon: material/grilled_mackerel
+      entries:
+        grilled_mackerel:
+          item: grilled_mackerel
+          price: 25
+          limit: {amount: 10, per: daily}
+        steamed_crucian:
+          item: steamed_crucian
+          price: 25
+          limit: {amount: 10, per: daily}
+        harbor_grill_platter:
+          item: harbor_grill_platter
+          price: 55
+          limit: {amount: 6, per: daily}
+        catfish_stew:
+          item: catfish_stew
+          price: 55
+          limit: {amount: 6, per: daily}
+          requires: {level: 12}
+
+cogvale_yard:
+  # 톱니골 고철상 오스크.
+  name: 오스크의 고철 저울
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_fields:
+          item: health_potion_fields
+          price: 15
+        health_potion_rustwood:
+          item: health_potion_rustwood
+          price: 30
+          requires: {level: 12}
+        mana_potion_fields:
+          item: mana_potion_fields
+          price: 15
+        mana_potion_rustwood:
+          item: mana_potion_rustwood
+          price: 30
+          requires: {level: 12}
+    materials:
+      name: 쇠붙이와 재료
+      icon: material/wrought_iron_ingot
+      entries:
+        wrought_iron_ingot:
+          item: wrought_iron_ingot
+          price: 75
+          limit: {amount: 20, per: daily}
+        reforge_stone_1:
+          item: reforge_stone_1
+          price: 115
+          limit: {amount: 10, per: daily}
+        resonant_drill:
+          item: resonant_drill
+          price: 600
+          limit: {amount: 2, per: daily}
+          requires: {level: 15}
+        treasure_map_rustwood:
+          item: treasure_map_rustwood
+          price: 520
+          limit: {amount: 1, per: daily}
+          requires: {level: 12}
+    food:
+      name: 끼니
+      icon: material/catfish_stew
+      entries:
+        catfish_stew:
+          item: catfish_stew
+          price: 55
+          limit: {amount: 6, per: daily}
+          requires: {level: 12}
+        mandarin_fish_steam:
+          item: mandarin_fish_steam
+          price: 55
+          limit: {amount: 6, per: daily}
+          requires: {level: 12}
+
+caravan_gems:
+  # 오아시스 보석상 자밀.
+  name: 자밀의 보석 쟁반
+  sell_rate: 1.0
+  categories:
+    gems:
+      name: 원석
+      icon: material/rough_ruby
+      entries:
+        rough_ruby:
+          item: rough_ruby
+          price: 30
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        rough_sapphire:
+          item: rough_sapphire
+          price: 30
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        rough_topaz:
+          item: rough_topaz
+          price: 30
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        rough_emerald:
+          item: rough_emerald
+          price: 30
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        rough_amethyst:
+          item: rough_amethyst
+          price: 30
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        rough_diamond:
+          item: rough_diamond
+          price: 90
+          limit: {amount: 2, per: daily}
+          requires: {level: 40}
+        prism_shard:
+          item: prism_shard
+          price: 65
+          limit: {amount: 10, per: daily}
+          requires: {level: 25}
+    accessories:
+      name: 장신구
+      icon: accessory/ring_dunes
+      entries:
+        ring_dunes:
+          item: ring_dunes
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        amulet_dunes:
+          item: amulet_dunes
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+        relic_dunes:
+          item: relic_dunes
+          gear: {level: player, rarity: common}
+          price: 80
+          price_per_level: 14
+          limit: {amount: 3, per: daily}
+          requires: {level: 25}
+
+caravan_remedies:
+  # 오아시스 약장수 하스나.
+  name: 하스나의 약과 향신료
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_rustwood:
+          item: health_potion_rustwood
+          price: 30
+          requires: {level: 12}
+        health_potion_dunes:
+          item: health_potion_dunes
+          price: 55
+          requires: {level: 25}
+        mana_potion_rustwood:
+          item: mana_potion_rustwood
+          price: 30
+          requires: {level: 12}
+        mana_potion_dunes:
+          item: mana_potion_dunes
+          price: 55
+          requires: {level: 25}
+    tonics:
+      name: 탕약
+      icon: material/ox_tonic_1
+      entries:
+        ox_tonic_1:
+          item: ox_tonic_1
+          price: 85
+          limit: {amount: 5, per: daily}
+        swallow_tonic_1:
+          item: swallow_tonic_1
+          price: 85
+          limit: {amount: 5, per: daily}
+        owl_tonic_1:
+          item: owl_tonic_1
+          price: 85
+          limit: {amount: 5, per: daily}
+        crane_tonic_1:
+          item: crane_tonic_1
+          price: 85
+          limit: {amount: 5, per: daily}
+        bear_tonic_1:
+          item: bear_tonic_1
+          price: 85
+          limit: {amount: 5, per: daily}
+        ox_tonic_2:
+          item: ox_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        swallow_tonic_2:
+          item: swallow_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        owl_tonic_2:
+          item: owl_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        crane_tonic_2:
+          item: crane_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+        bear_tonic_2:
+          item: bear_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 30}
+    food:
+      name: 끼니
+      icon: material/carp_skewer
+      entries:
+        carp_skewer:
+          item: carp_skewer
+          price: 80
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        fried_gudgeon:
+          item: fried_gudgeon
+          price: 80
+          limit: {amount: 8, per: daily}
+          requires: {level: 25}
+        cactus_bloom:
+          item: cactus_bloom
+          price: 32
+          limit: {amount: 16, per: daily}
+
+bellward_aid:
+  # 종지기 야영지 의무관 마렌.
+  name: 야영지 의무 천막
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_dunes:
+          item: health_potion_dunes
+          price: 55
+          requires: {level: 25}
+        health_potion_tundra:
+          item: health_potion_tundra
+          price: 90
+          requires: {level: 40}
+        mana_potion_dunes:
+          item: mana_potion_dunes
+          price: 55
+          requires: {level: 25}
+        mana_potion_tundra:
+          item: mana_potion_tundra
+          price: 90
+          requires: {level: 40}
+    food:
+      name: 더운 끼니
+      icon: material/lenok_soup
+      entries:
+        fried_smelt:
+          item: fried_smelt
+          price: 115
+          limit: {amount: 8, per: daily}
+          requires: {level: 40}
+        lenok_soup:
+          item: lenok_soup
+          price: 115
+          limit: {amount: 8, per: daily}
+          requires: {level: 40}
+        mushroom_hotpot:
+          item: mushroom_hotpot
+          price: 115
+          limit: {amount: 6, per: daily}
+          requires: {level: 40}
+    tonics:
+      name: 탕약
+      icon: material/bear_tonic_2
+      entries:
+        bear_tonic_2:
+          item: bear_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        ox_tonic_2:
+          item: ox_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+        crane_tonic_2:
+          item: crane_tonic_2
+          price: 220
+          limit: {amount: 3, per: daily}
+          requires: {level: 40}
+
+ember_remedies:
+  # 잉걸 나루 약재상 툰.
+  name: 툰의 약재
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_tundra:
+          item: health_potion_tundra
+          price: 90
+          requires: {level: 40}
+        health_potion_mire:
+          item: health_potion_mire
+          price: 140
+          requires: {level: 55}
+        mana_potion_tundra:
+          item: mana_potion_tundra
+          price: 90
+          requires: {level: 40}
+        mana_potion_mire:
+          item: mana_potion_mire
+          price: 140
+          requires: {level: 55}
+    herbs:
+      name: 약재와 탕약
+      icon: material/marsh_orchid
+      entries:
+        marsh_orchid:
+          item: marsh_orchid
+          price: 75
+          limit: {amount: 10, per: daily}
+          requires: {level: 55}
+        ox_tonic_3:
+          item: ox_tonic_3
+          price: 420
+          limit: {amount: 2, per: daily}
+          requires: {level: 55}
+        swallow_tonic_3:
+          item: swallow_tonic_3
+          price: 420
+          limit: {amount: 2, per: daily}
+          requires: {level: 55}
+        owl_tonic_3:
+          item: owl_tonic_3
+          price: 420
+          limit: {amount: 2, per: daily}
+          requires: {level: 55}
+        crane_tonic_3:
+          item: crane_tonic_3
+          price: 420
+          limit: {amount: 2, per: daily}
+          requires: {level: 55}
+        bear_tonic_3:
+          item: bear_tonic_3
+          price: 420
+          limit: {amount: 2, per: daily}
+          requires: {level: 55}
+    food:
+      name: 끼니
+      icon: material/glazed_eel
+      entries:
+        glazed_eel:
+          item: glazed_eel
+          price: 155
+          limit: {amount: 6, per: daily}
+          requires: {level: 55}
+        snakehead_broth:
+          item: snakehead_broth
+          price: 155
+          limit: {amount: 6, per: daily}
+          requires: {level: 55}
+
+hollow_remedies:
+  # 매달린 마을 약사 미렐.
+  name: 미렐의 시약 선반
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_mire:
+          item: health_potion_mire
+          price: 140
+          requires: {level: 55}
+        health_potion_deep:
+          item: health_potion_deep
+          price: 210
+          requires: {level: 70}
+        mana_potion_mire:
+          item: mana_potion_mire
+          price: 140
+          requires: {level: 55}
+        mana_potion_deep:
+          item: mana_potion_deep
+          price: 210
+          requires: {level: 70}
+    food:
+      name: 끼니
+      icon: material/lamprey_hotpot
+      entries:
+        smoked_cavefish:
+          item: smoked_cavefish
+          price: 205
+          limit: {amount: 6, per: daily}
+          requires: {level: 70}
+        lamprey_hotpot:
+          item: lamprey_hotpot
+          price: 205
+          limit: {amount: 6, per: daily}
+          requires: {level: 70}
+    materials:
+      name: 채집품
+      icon: material/abyss_pearl
+      entries:
+        abyss_pearl:
+          item: abyss_pearl
+          price: 200
+          limit: {amount: 3, per: daily}
+          requires: {level: 70}
+        bell_metal_ingot:
+          item: bell_metal_ingot
+          price: 470
+          limit: {amount: 5, per: daily}
+          requires: {level: 70}
+
+landing_aid:
+  # 마지막 나루 의무병 로넌.
+  name: 마지막 나루 의무실
+  sell_rate: 1.0
+  categories:
+    potions:
+      name: 물약
+      icon: consumable/health_potion_1
+      entries:
+        health_potion_deep:
+          item: health_potion_deep
+          price: 210
+          requires: {level: 70}
+        health_potion_belfry:
+          item: health_potion_belfry
+          price: 300
+          requires: {level: 85}
+        mana_potion_deep:
+          item: mana_potion_deep
+          price: 210
+          requires: {level: 70}
+        mana_potion_belfry:
+          item: mana_potion_belfry
+          price: 300
+          requires: {level: 85}
+    tonics:
+      name: 탕약
+      icon: material/ox_tonic_4
+      entries:
+        ox_tonic_4:
+          item: ox_tonic_4
+          price: 680
+          limit: {amount: 2, per: daily}
+          requires: {level: 85}
+        swallow_tonic_4:
+          item: swallow_tonic_4
+          price: 680
+          limit: {amount: 2, per: daily}
+          requires: {level: 85}
+        owl_tonic_4:
+          item: owl_tonic_4
+          price: 680
+          limit: {amount: 2, per: daily}
+          requires: {level: 85}
+        crane_tonic_4:
+          item: crane_tonic_4
+          price: 680
+          limit: {amount: 2, per: daily}
+          requires: {level: 85}
+        bear_tonic_4:
+          item: bear_tonic_4
+          price: 680
+          limit: {amount: 2, per: daily}
+          requires: {level: 85}
+    food:
+      name: 끼니
+      icon: material/grilled_trout
+      entries:
+        grilled_trout:
+          item: grilled_trout
+          price: 260
+          limit: {amount: 6, per: daily}
+          requires: {level: 85}
+        braised_masu:
+          item: braised_masu
+          price: 260
+          limit: {amount: 6, per: daily}
+          requires: {level: 85}

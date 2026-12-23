@@ -218,7 +218,7 @@ class BundledNpcContentTest {
         for (String z : List.of("whispering_fields", "rustwood", "glass_dunes", "hushed_tundra", "ashen_mire", "hollow_deep",
                 "fallen_belfry")) {
             long n = npcs.values().stream().filter(d -> z.equals(d.zone())).count();
-            assertTrue(n >= 2 && n <= 4, z + " has " + n + " npcs");
+            assertTrue(n >= 5 && n <= 10, z + " has " + n + " npcs");
         }
     }
 

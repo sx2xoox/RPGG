@@ -1185,6 +1185,11 @@ import adventure_skins  # noqa: E402
 
 adventure_skins.register(npc, W, merchant_apron, hip_coat)
 
+# merchants, smiths, keepers and trainers of the regional towns (tools/pack/art/town_skins.py)
+import town_skins  # noqa: E402
+
+town_skins.register(npc, W, merchant_apron, trainer_sash, facility_coat, hip_coat)
+
 
 # ============================================================================================== writer
 

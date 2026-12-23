@@ -1,0 +1,517 @@
+# RESONA - 지역 마을 상인·대장장이·창고지기·교관. 형식: docs/modules/npc.md §3.1
+# 자리: 마을 건물이 만드는 앵커 <마을>.<앵커> 기준. TownNpcPlacementTest 가 설계도에서 설 수 있는 자리인지 검사한다.
+
+# ---------------------------------------------------------------- 속삭이는 들판 · 갈피리 마을
+marlo:
+  name: 마를로
+  role: 마을 상점 주인
+  icon: merchant
+  zone: whispering_fields
+  place: 갈피리 마을 상점 앞
+  location: {anchor: reedpipe_village.door.store, offset: [4, 2], yaw: -90}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {model: npc/ledger_market}
+    head: {model: npc/straw_hat_red}
+  gestures: {swing: [180, 360]}
+  dialogue: marlo
+  voice:
+    age: 40대
+    origin: 갈피리 마을 토박이, 장가들며 가게를 물려받음
+    register: 넉살 좋은 해요체. 동네 사람 흉을 보다 말고 "들었어요?"
+    tics: [외상을 콩알로 셈, 장인어른 핑계, "들었어요?"]
+    wants: 장인어른에게 가게 잘한다는 말 한 번 듣기
+    fears: 콩 항아리가 엎어져 외상 셈이 섞이는 것
+    avoid: 비장한 말
+
+nella:
+  name: 넬라
+  role: 화덕지기
+  icon: merchant
+  zone: whispering_fields
+  place: 갈피리 마을 공동 화덕
+  location: {anchor: reedpipe_village.baker, offset: [0, 1], yaw: 0}
+  skin: {model: slim, fallback: alex}
+  equipment:
+    main_hand: {model: npc/bread_basket}
+  gestures: {swing: [90, 180]}
+  dialogue: nella
+  voice:
+    age: 20대 초반
+    origin: 갈피리 마을. 할머니가 보던 화덕을 석 달 전에 맡음
+    register: 허둥대는 해요체. 말하다 화덕을 돌아봄
+    tics: [탄내에 놀람, "아, 잠깐만요", 덴 손가락을 셈]
+    wants: 할머니 맛이 나는 빵 한 판
+    fears: 화덕 불을 꺼뜨리는 것
+    avoid: 자신 있는 말투
+
+dain:
+  name: 다인
+  role: 마을 자경단 교관
+  icon: trainer
+  zone: whispering_fields
+  place: 갈피리 마을 훈련터
+  location: {anchor: reedpipe_village.trainer, offset: [0, 0]}
+  skin: {model: wide, fallback: efe}
+  equipment:
+    main_hand: {model: npc/wooden_waster}
+  gestures: {swing: [50, 110]}
+  dialogue: dain
+  voice:
+    age: 30대
+    origin: 한때 브란 밑에 있던 도적. 이태 전에 도망쳐 마을에 눌러앉음
+    register: 낮고 띄엄띄엄한 반말. 칭찬도 욕처럼 함
+    tics: [손목 천을 고쳐 묶음, 말끝을 삼킴, "그건 됐고"]
+    wants: 마을 사람들이 등을 보여도 괜찮은 사람이 되는 것
+    fears: 옛 패거리가 자기 얼굴을 알아보는 것
+    avoid: 변명, 무용담
+
+# ---------------------------------------------------------------- 녹슨 숲 · 톱니골
+hilda:
+  name: 힐다
+  role: 톱니골 대장장이
+  icon: blacksmith
+  zone: rustwood
+  place: 톱니골 대장간
+  location: {anchor: cogvale.smith, offset: [2, 0], yaw: -90}
+  skin: {model: wide, fallback: zuri}
+  equipment:
+    main_hand: {model: npc/smith_tongs}
+  gestures: {swing: [40, 90]}
+  dialogue: hilda
+  voice:
+    age: 50대
+    origin: 톱니골. 벌목장 톱날을 서른 해 갈아 옴
+    register: 호탕한 반말, 웃다가 욕이 섞임
+    tics: ["하!", 쇠를 사람 성질에 빗댐, 도르카와의 내기 얘기]
+    wants: 도르카에게 밀린 술내기 이기기
+    fears: 녹이 손까지 번진다는 소문(겉으로는 안 믿는 척)
+    avoid: 살가운 말, 존댓말
+
+osk:
+  name: 오스크
+  role: 고철상
+  icon: merchant
+  zone: rustwood
+  place: 톱니골 광장
+  location: {anchor: cogvale.square, offset: [7, 5], yaw: 135}
+  skin: {model: slim, fallback: ari}
+  equipment:
+    main_hand: {model: npc/clipboard}
+  gestures: {swing: [140, 280]}
+  dialogue: osk
+  voice:
+    age: 30대
+    origin: 루멘 항구 회계소에서 숫자 하나 틀려 잘리고 숲으로 옴
+    register: 또박또박 빠른 해요체. 소수점까지 말함
+    tics: [무게를 근 단위로 어림함, 반올림을 싫어함, 안경을 닦음]
+    wants: 자기를 자른 회계소장보다 장부를 잘 쓰는 것
+    fears: 끝자리가 안 맞는 저녁
+    avoid: 대충, 어림잡아
+
+rena:
+  name: 레나
+  role: 경비대 신참 교관
+  icon: trainer
+  zone: rustwood
+  place: 톱니골 경비대 마당
+  location: {anchor: cogvale.trainer, offset: [0, 0]}
+  skin: {model: slim, fallback: kai}
+  equipment:
+    main_hand: {model: npc/wooden_waster}
+  gestures: {swing: [40, 90]}
+  dialogue: rena
+  voice:
+    age: 20대 초반
+    origin: 톱니골 경비대. 교관이 다리를 다쳐 열흘 전에 떠맡음
+    register: 군대식 하십시오체를 흉내 내다 자꾸 해요체가 튀어나옴
+    tics: [교본을 외움, 말을 고침, 헛기침]
+    wants: 훈련생들이 자기보다 어려 보인다는 말을 안 하는 것
+    fears: 전임 교관이 목발 짚고 구경 오는 날
+    avoid: 능숙한 척 성공하기
+
+# ---------------------------------------------------------------- 유리 사구 · 오아시스 대상 숙영지
+bakir:
+  name: 바키르
+  role: 무기상
+  icon: merchant
+  zone: glass_dunes
+  place: 오아시스 바자르
+  location: {anchor: oasis_caravanserai.merchant.2, offset: [0, 0, 0], yaw: 0}
+  skin: {model: wide, fallback: noor}
+  equipment:
+    main_hand: {model: npc/sheathed_sword}
+  gestures: {swing: [70, 150]}
+  dialogue: bakir
+  voice:
+    age: 30대
+    origin: 사구 북쪽 유목민 집안 셋째. 싸움은 해 본 적 없음
+    register: 허풍 섞인 해요체, 목소리를 깔았다 풀었다 함
+    tics: [흉터 사연이 매번 다름, "이건 비밀인데", 금 단추를 만짐]
+    wants: 진짜 무용담 하나
+    fears: 어머니가 바자르에 와서 흉터의 진실을 말하는 것
+    avoid: 솔직한 첫마디
+
+jamil:
+  name: 자밀
+  role: 보석상
+  icon: merchant
+  zone: glass_dunes
+  place: 오아시스 바자르
+  location: {anchor: oasis_caravanserai.merchant.0, offset: [0, 0, 0], yaw: 0}
+  skin: {model: slim, fallback: makena}
+  equipment:
+    main_hand: {model: npc/gem_tray}
+  gestures: {swing: [200, 400]}
+  dialogue: jamil
+  voice:
+    age: 60대
+    origin: 사구 유리 세공인 집안. 왼눈은 불꽃에 상하고 오른눈으로만 돌을 봄
+    register: 나긋한 하오체. 손님보다 돌에게 더 다정함
+    tics: [돌에 이름을 붙임, "숨 쉬지 마시오", 안경알을 닦음]
+    wants: 거울 궁전이 묻히기 전에 깎인 돌 한 알
+    fears: 오른눈마저 흐려지는 것
+    avoid: 값을 먼저 부르는 것
+
+hasna:
+  name: 하스나
+  role: 약장수
+  icon: merchant
+  zone: glass_dunes
+  place: 오아시스 바자르
+  location: {anchor: oasis_caravanserai.merchant.1, offset: [0, 0, 0], yaw: 0}
+  skin: {model: slim, fallback: zuri}
+  equipment:
+    main_hand: {model: npc/potion_flask}
+    head: {model: npc/head_wrap_ochre}
+  gestures: {swing: [60, 130]}
+  dialogue: hasna
+  voice:
+    age: 30대
+    origin: 남쪽 오아시스에서 시집옴. 아이 셋, 남편은 대상 길잡이
+    register: 바쁜 반말. 손님과 말하다 아이들한테 소리침
+    tics: [아이 이름을 부름, 손으로는 계속 병을 닦음, "어디까지 했지"]
+    wants: 하루 저녁만 조용히 차 마시기
+    fears: 남편 대상이 늦는 달
+    avoid: 긴 설명
+
+farid:
+  name: 파리드
+  role: 여관 주인
+  icon: banker
+  zone: glass_dunes
+  place: 대상 숙영지 여관
+  location: {anchor: oasis_caravanserai.innkeeper, offset: [0, 0, 0]}
+  skin: {model: wide, fallback: sunny}
+  equipment:
+    main_hand: {model: npc/key_ring}
+    head: {model: npc/head_wrap_cloth}
+  gestures: {swing: [160, 320]}
+  dialogue: farid
+  voice:
+    age: 50대
+    origin: 숙영지 여관 3대째. 대상들의 짐과 편지를 맡아 둠
+    register: 기름진 하십시오체, 손님을 전부 단골 취급
+    tics: ["우리 집이 또", 베개 자랑, 남의 짐 얘기를 하다 입을 막음]
+    wants: 셀마네 상회 사람들을 이 집에 묵게 하기
+    fears: 맡은 짐의 주인이 안 돌아오는 것
+    avoid: 싸다는 말
+
+raila:
+  name: 라일라
+  role: 대상 호위 교관
+  icon: trainer
+  zone: glass_dunes
+  place: 대상 숙영지 훈련 마당
+  location: {anchor: oasis_caravanserai.trainer, offset: [0, 0]}
+  skin: {model: slim, fallback: noor}
+  equipment:
+    main_hand: {item: whip_dunes}
+  gestures: {swing: [50, 120]}
+  dialogue: raila
+  voice:
+    age: 40대
+    origin: 사구 대상 호위 스무 해. 카심과 같은 선생에게 채찍을 배움
+    register: 물기 없는 반말. 낙타 이야기만 다정함
+    tics: [낙타 "두부"를 기준으로 비유함, 해를 보고 시간 말함, "물은 마셨어?"]
+    wants: 늙은 낙타 두부를 편하게 은퇴시키기
+    fears: 대상을 통째로 잃었던 모래바람 계절
+    avoid: 응원, 큰소리
+
+# ---------------------------------------------------------------- 침묵의 설원 · 종지기 야영지
+torben:
+  name: 토르벤
+  role: 야영지 대장장이
+  icon: blacksmith
+  zone: hushed_tundra
+  place: 종지기 야영지 대장간
+  location: {anchor: bellwarden_camp.farrier, offset: [0, -3], yaw: 180}
+  skin: {model: wide, fallback: steve}
+  equipment:
+    main_hand: {model: npc/smith_hammer}
+  gestures: {swing: [40, 80]}
+  dialogue: torben
+  voice:
+    age: 60대
+    origin: 종지기 기사단 편자공. 말도 종도 없어진 뒤로 남은 쇠를 만짐
+    register: 토막 난 반말. 한 문장에 세 낱말을 안 넘기려 함
+    tics: ["음.", 쇠 소리로 대답을 대신함, 옛날 말 이름을 부름]
+    wants: 편자 한 벌 다시 박아 보기
+    fears: 불이 꺼진 아침
+    avoid: 긴 문장, 질문
+
+maren:
+  name: 마렌
+  role: 야영지 의무관
+  icon: merchant
+  zone: hushed_tundra
+  place: 종지기 야영지
+  location: {anchor: bellwarden_camp.square, offset: [-6, 2], yaw: -90}
+  skin: {model: slim, fallback: alex}
+  equipment:
+    main_hand: {model: npc/medicine_case}
+  gestures: {swing: [90, 180]}
+  dialogue: maren
+  voice:
+    age: 30대
+    origin: 항구 의원에서 자원해 온 의무관, 네 번째 겨울
+    register: 꾸짖는 해요체. 환자에게만 엄함
+    tics: [손부터 내밀라고 함, 발가락 수를 물음, 한숨]
+    wants: 올겨울 발가락을 하나도 안 자르기
+    fears: 괜찮다고 말하는 환자
+    avoid: 농담 받아 주기
+
+sigri:
+  name: 시그리
+  role: 짐꾼 우두머리
+  icon: banker
+  zone: hushed_tundra
+  place: 종지기 야영지 창고
+  location: {anchor: bellwarden_camp.quartermaster, offset: [0, 0], yaw: 0}
+  skin: {model: wide, fallback: makena}
+  equipment:
+    main_hand: {model: npc/ledger_bank}
+    head: {model: npc/fur_cap}
+  gestures: {swing: [130, 260]}
+  dialogue: sigri
+  voice:
+    age: 40대
+    origin: 남쪽 바닷가 짐꾼 집안. 썰매 길을 처음 낸 사람 중 하나
+    register: 부산 말씨 반말, 목소리가 큼
+    tics: [무게를 등으로 잼, "마!", 바다 자랑]
+    wants: 고향 가서 회 한 접시
+    fears: 얼음 갈라지는 소리
+    avoid: 점잔
+
+# ---------------------------------------------------------------- 잿빛 늪 · 잉걸 나루
+gasper:
+  name: 가스퍼
+  role: 수선공
+  icon: blacksmith
+  zone: ashen_mire
+  place: 잉걸 나루 광장
+  location: {waystone: mire_ember_ferry, offset: [-7, 3], yaw: -90}
+  skin: {model: wide, fallback: efe}
+  equipment:
+    main_hand: {model: npc/smith_hammer}
+  gestures: {swing: [60, 130]}
+  dialogue: gasper
+  voice:
+    age: 50대
+    origin: 늪에 잠긴 마을의 열쇠공. 물에서 건진 쇠를 고쳐 팜
+    register: 걱정을 달고 사는 해요체, 말끝이 흐려짐
+    tics: [최악의 경우부터 말함, 손을 자꾸 닦음, "제 말은 그냥…"]
+    wants: 잠긴 자기 집 문을 열쇠로 한번 열어 보기
+    fears: 녹, 습기, 안개, 침묵
+    avoid: 장담
+
+hanne:
+  name: 한네
+  role: 재 사냥꾼 대장
+  icon: trainer
+  zone: ashen_mire
+  place: 잉걸 나루 훈련터
+  location: {anchor: ember_ferry.trainer, offset: [0, 0]}
+  skin: {model: slim, fallback: sunny}
+  equipment:
+    main_hand: {item: bow_mire}
+  gestures: {swing: [80, 160]}
+  dialogue: hanne
+  voice:
+    age: 30대
+    origin: 잿빛 늪 사냥꾼 셋째 딸, 언니 둘은 안개에서 안 돌아옴
+    register: 속삭이는 반말. 듣다가 말을 멈춤
+    tics: ["쉿", 새소리로 거리를 잼, 사냥감 편을 듦]
+    wants: 언니들 활 중 하나라도 찾기
+    fears: 새가 한꺼번에 조용해지는 순간
+    avoid: 큰 소리, 자랑
+
+ibet:
+  name: 이벳
+  role: 나루 창고지기
+  icon: banker
+  zone: ashen_mire
+  place: 잉걸 나루 광장
+  location: {waystone: mire_ember_ferry, offset: [5, 7], yaw: 180}
+  skin: {model: slim, fallback: makena}
+  equipment:
+    main_hand: {model: npc/key_ring}
+  gestures: {swing: [200, 400]}
+  dialogue: ibet
+  voice:
+    age: 70대
+    origin: 나루 토박이. 물이 차오를 때 이웃들 살림을 건져 창고에 둠
+    register: 할머니 반말, "아가"라고 부름. 옛날 일과 어제 일이 섞임
+    tics: [열쇠를 만지며 집주인 이름을 댐, 먹을 걸 권함, 했던 말을 또 함]
+    wants: 맡은 살림 주인이 한 집이라도 찾아오기
+    fears: 열쇠 임자 이름을 까먹는 것
+    avoid: 신세 한탄
+
+# ---------------------------------------------------------------- 공허 심연 · 매달린 마을
+wend:
+  name: 웬드
+  role: 광부 조합 서기
+  icon: banker
+  zone: hollow_deep
+  place: 매달린 마을 조합 앞
+  location: {anchor: hanging_village.door.guild, offset: [3, 2], yaw: -90}
+  skin: {model: slim, fallback: ari}
+  equipment:
+    main_hand: {model: npc/ledger_bank}
+  gestures: {swing: [150, 300]}
+  dialogue: wend
+  voice:
+    age: 40대
+    origin: 광부 조합 서기 열두 해. 내려간 사람과 올라온 사람을 적음
+    register: 무덤덤한 하십시오체, 규정 문구를 읽음
+    tics: [조항 번호를 댐, 줄 상태를 물음, 빈칸을 못 견딤]
+    wants: 명부의 "올라옴" 칸이 다 차는 날
+    fears: 펜이 마르는 것
+    avoid: 감정 낱말
+
+mirel:
+  name: 미렐
+  role: 시약사
+  icon: merchant
+  zone: hollow_deep
+  place: 매달린 마을 광장
+  location: {anchor: hanging_village.plaza, offset: [0, 5], yaw: 180}
+  skin: {model: slim, fallback: alex}
+  equipment:
+    main_hand: {model: npc/potion_flask}
+  gestures: {swing: [60, 140]}
+  dialogue: mirel
+  voice:
+    age: 20대
+    origin: 항구 약학당을 중퇴하고 심연 버섯을 따라 내려옴. 피오의 옛 제자
+    register: 들뜬 해요체. 위험한 얘기를 신나게 함
+    tics: [자기 몸에 먼저 시험함, 색이 변한 손톱 자랑, "안 죽었잖아요"]
+    wants: 피오 선생에게 논문을 돌려받지 않고 통과하기
+    fears: 심심한 병
+    avoid: 안심시키는 말
+
+ruk:
+  name: 루크
+  role: 선반 대장장이
+  icon: blacksmith
+  zone: hollow_deep
+  place: 매달린 마을 광장
+  location: {anchor: hanging_village.plaza, offset: [-5, -2], yaw: -90}
+  skin: {model: wide, fallback: kai}
+  equipment:
+    main_hand: {model: npc/smith_tongs}
+  gestures: {swing: [40, 90]}
+  dialogue: ruk
+  voice:
+    age: 30대
+    origin: 절벽 선반 대장간. 망치 메아리에 귀가 반쯤 먹음
+    register: 크게 외치는 반말. 엉뚱하게 알아들음
+    tics: ["뭐?", 입 모양을 봄, 잘못 들은 말에 정성껏 대답]
+    wants: 메아리 없는 모루 자리
+    fears: 줄이 끊기는 소리를 못 듣는 것
+    avoid: 작은 목소리
+
+signe:
+  name: 시그네
+  role: 줄타기 교관
+  icon: trainer
+  zone: hollow_deep
+  place: 매달린 마을 승강기 옆
+  location: {anchor: hanging_village.guide, offset: [0, 0]}
+  skin: {model: slim, fallback: zuri}
+  equipment:
+    main_hand: {model: npc/reins_coil}
+  gestures: {swing: [60, 130]}
+  dialogue: signe
+  voice:
+    age: 50대
+    origin: 떠돌이 곡예단 줄꾼. 곡예단이 흩어지고 제일 높은 데를 찾아옴
+    register: 장난기 있는 반말, 관객 앞처럼 말함
+    tics: [박수를 세어 봄, 떨어진 횟수 자랑, 분필 가루를 턺]
+    wants: 심연을 가로지르는 줄 한 번
+    fears: 박수 없는 착지
+    avoid: 겁주는 말
+
+# ---------------------------------------------------------------- 무너진 종탑 · 마지막 나루
+ada:
+  name: 에이다
+  role: 야전 대장장이
+  icon: blacksmith
+  zone: fallen_belfry
+  place: 마지막 나루 보급 천막
+  location: {anchor: last_landing.quartermaster, offset: [0, 0], yaw: 90}
+  skin: {model: slim, fallback: sunny}
+  equipment:
+    main_hand: {model: npc/smith_hammer}
+  gestures: {swing: [40, 90]}
+  dialogue: ada
+  voice:
+    age: 40대
+    origin: 종지기 기사단 기사. 어깨를 다친 뒤 망치를 잡음
+    register: 담담한 해요체. 죽은 사람 얘기를 날씨처럼 함
+    tics: [칼 주인 이름을 먼저 물음, 어깨를 돌림, 돌아온 칼을 셈]
+    wants: 자기가 고친 칼이 주인 손에 돌아오는 것
+    fears: 주인 없이 돌아온 칼
+    avoid: 위로, 큰 감정
+
+ronan:
+  name: 로넌
+  role: 의무병
+  icon: merchant
+  zone: fallen_belfry
+  place: 마지막 나루 광장
+  location: {waystone: belfry_last_landing, offset: [-7, 3], yaw: -90}
+  skin: {model: wide, fallback: ari}
+  equipment:
+    main_hand: {model: npc/medicine_case}
+  gestures: {swing: [110, 220]}
+  dialogue: ronan
+  voice:
+    age: 20대
+    origin: 침묵교단 수련생이었다가 종탑 아래 부상병을 업고 넘어옴
+    register: 작은 목소리의 해요체. 말을 시작하기 전에 잠깐 멈춤
+    tics: [쉬는 숨, 손짓으로 먼저 말하다 고침, 자기 목소리에 놀람]
+    wants: 콧노래 한 곡을 끝까지 부르기
+    fears: 옛 스승이 다리를 건너오는 것
+    avoid: 교단을 싸잡아 욕하는 말
+
+colette:
+  name: 콜레트
+  role: 하늘 거룻배 선장
+  icon: banker
+  zone: fallen_belfry
+  place: 마지막 나루 거룻배
+  location: {anchor: last_landing.barge, offset: [0, 0, 0]}
+  skin: {model: slim, fallback: noor}
+  equipment:
+    main_hand: {model: npc/brass_spyglass}
+  gestures: {swing: [140, 280]}
+  dialogue: colette
+  voice:
+    age: 60대
+    origin: 바다 화물선 선장. 품삯 두 배라는 말에 하늘 배를 맡음
+    register: 걸걸한 반말, 뱃사람 욕을 삼킴
+    tics: [난간에서 떨어져 섬, 아래를 안 봄, "바다는 받아 주기라도 하지"]
+    wants: 다시 물 위에 뜨는 배
+    fears: 높은 곳(들키면 화냄)
+    avoid: 무섭다는 말
