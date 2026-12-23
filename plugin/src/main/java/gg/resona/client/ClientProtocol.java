@@ -84,11 +84,13 @@ final class ClientProtocol {
         return new byte[]{WELCOME, VERSION};
     }
 
-    static byte[] map(boolean visible, List<Dot> dots) {
+    /** @param armed a class weapon is held, so the skill keys work and win over vanilla actions on the same key */
+    static byte[] map(boolean visible, boolean armed, List<Dot> dots) {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream out = new DataOutputStream(bytes)) {
             out.writeByte(MAP);
             out.writeBoolean(visible);
+            out.writeBoolean(armed);
             out.writeShort(dots.size());
             for (Dot d : dots) {
                 out.writeUTF(d.icon());

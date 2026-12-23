@@ -55,10 +55,11 @@ class ClientProtocolTest {
     @Test
     void mapMessageCarriesEveryDot() throws IOException {
         UUID e = UUID.randomUUID();
-        var in = new DataInputStream(new ByteArrayInputStream(ClientProtocol.map(true, List.of(
+        var in = new DataInputStream(new ByteArrayInputStream(ClientProtocol.map(true, false, List.of(
                 new ClientProtocol.Dot("town", -5, 7, null), new ClientProtocol.Dot("marker_party", 1, 2, e)))));
         assertEquals(ClientProtocol.MAP, in.readByte());
         assertTrue(in.readBoolean());
+        assertFalse(in.readBoolean());
         assertEquals(2, in.readShort());
         assertEquals("town", in.readUTF());
         assertEquals(-5, in.readInt());

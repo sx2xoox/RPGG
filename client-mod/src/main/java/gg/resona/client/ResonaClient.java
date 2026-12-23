@@ -61,6 +61,8 @@ public final class ResonaClient implements ClientModInitializer {
 
     /** The server answered our hello. */
     private static boolean linked;
+    /** A class weapon is held: the skill keys work. */
+    private boolean armed;
     /** Key names of the last hello; null before the first. */
     private List<String> told;
     private int ticks;
@@ -87,13 +89,14 @@ public final class ResonaClient implements ClientModInitializer {
             }
 
             @Override
-            public void map(boolean visible, List<Wire.Dot> dots) {
+            public void map(boolean visible, boolean weapon, List<Wire.Dot> dots) {
+                armed = weapon;
                 minimap.update(visible, dots);
             }
         }));
         ClientPlayConnectionEvents.JOIN.register((l, s, mc) -> reset());
         ClientPlayConnectionEvents.DISCONNECT.register((l, mc) -> reset());
-        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        ClientTickEvents.START_CLIENT_TICK.register(this::tick);
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
             // the server's menus are containers, its world map is a book
             if (screen instanceof AbstractContainerScreen<?> && !(screen instanceof CreativeModeInventoryScreen)
@@ -142,6 +145,7 @@ public final class ResonaClient implements ClientModInitializer {
 
     private void reset() {
         linked = false;
+        armed = false;
         told = null;
         opened = -1;
         minimap.clear();
@@ -160,10 +164,16 @@ public final class ResonaClient implements ClientModInitializer {
         // the menu arrives a moment after the request
         if (mc.gui.screen() == null && ticks - openedAt > 40) opened = -1;
         for (int i = 0; i < screens.length; i++) {
-            if (pressed(screens[i])) open(i);
+            if (pressed(screens[i])) {
+                overrule(mc, screens[i]);
+                open(i);
+            }
         }
         for (int i = 0; i < skills.length; i++) {
-            if (pressed(skills[i])) Wire.cast(i);
+            if (pressed(skills[i]) && armed) {
+                overrule(mc, skills[i]);
+                Wire.cast(i);
+            }
         }
         if (pressed(minimapKey)) {
             settings.minimap = !settings.minimap;
@@ -181,6 +191,18 @@ public final class ResonaClient implements ClientModInitializer {
         boolean hit = false;
         while (key.consumeClick()) hit = true;
         return hit && linked;
+    }
+
+    /**
+     * A key shared with a vanilla action does only ours: this runs before vanilla looks at its presses. Without a class
+     * weapon in the hand a skill key does nothing, and the vanilla action keeps working.
+     */
+    private static void overrule(Minecraft mc, KeyMapping ours) {
+        InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(ours);
+        for (KeyMapping k : mc.options.keyMappings) {
+            if (k.getCategory() == CATEGORY || !k.matches(key)) continue;
+            while (k.consumeClick()) ;
+        }
     }
 
     private void open(int target) {

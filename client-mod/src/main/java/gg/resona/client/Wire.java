@@ -42,7 +42,7 @@ final class Wire {
     interface Handler {
         void welcome();
 
-        void map(boolean visible, List<Dot> dots);
+        void map(boolean visible, boolean armed, List<Dot> dots);
     }
 
     private interface Body {
@@ -102,7 +102,7 @@ final class Wire {
             switch (in.readUnsignedByte()) {
                 case 0 -> h.welcome();
                 case 1 -> {
-                    boolean visible = in.readBoolean();
+                    boolean visible = in.readBoolean(), armed = in.readBoolean();
                     int n = in.readUnsignedShort();
                     List<Dot> dots = new ArrayList<>(Math.min(n, 256));
                     for (int i = 0; i < n; i++) {
@@ -110,7 +110,7 @@ final class Wire {
                         int x = in.readInt(), z = in.readInt();
                         dots.add(new Dot(icon, x, z, in.readBoolean() ? new UUID(in.readLong(), in.readLong()) : null));
                     }
-                    h.map(visible, dots);
+                    h.map(visible, armed, dots);
                 }
                 default -> {
                 }

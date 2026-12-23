@@ -12,13 +12,16 @@ Players without it lose nothing but the extras below, and the mod does nothing o
 | Quests, main menu | commands, menus | **J**, **O** |
 | Minimap | - | upper right; **N** on/off, **B** zoom |
 
+A key shared with a vanilla action does only the RESONA one: skill keys while a class weapon is held (otherwise the
+vanilla action works), screen keys always.
+
 All keys are ordinary key bindings (Options > Controls > RESONA), mouse buttons included.
 
 ## Protocol (`resona:client`, raw bytes, `DataOutput` encoding)
 
 To the server: `0` hello (version, mod version, five key names; sent again when a key changes), `1` open (0 map, 1 skills,
 2 journal, 3 hub), `2` cast (slot), `3` assign (menu slot, bar slot). To the client: `0` welcome (version), `1` map (HUD
-on screen?, icons with position and, for players, entity id; twice a second when changed).
+on screen?, class weapon held?, icons with position and, for players, entity id; twice a second when changed).
 
 - A changed message needs a new `VERSION` in `ClientProtocol` and `Wire`. A client with another version stays unlinked
   and plays as without the mod.

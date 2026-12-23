@@ -157,7 +157,7 @@ public final class ClientModule implements RpgModule, Listener, PluginMessageLis
         PlayerSession s = plugin.sessions().active(p);
         HudService hud = plugin.services().find(HudService.class).orElse(null);
         if (s == null || !s.hasCharacter() || s.isLoading() || hud == null || !hud.showing(p)) {
-            return ClientProtocol.map(false, List.of());
+            return ClientProtocol.map(false, false, List.of());
         }
         if (link.beat++ % PLACES_EVERY == 0) {
             List<ClientProtocol.Dot> places = new ArrayList<>();
@@ -171,6 +171,7 @@ public final class ClientModule implements RpgModule, Listener, PluginMessageLis
             if (at.getWorld() != p.getWorld()) continue;
             dots.add(new ClientProtocol.Dot("marker_" + m.kind().id(), at.getBlockX(), at.getBlockZ(), m.entity()));
         }
-        return ClientProtocol.map(true, dots);
+        boolean armed = plugin.services().find(ClassService.class).map(c -> c.heldFamily(s) != null).orElse(false);
+        return ClientProtocol.map(true, armed, dots);
     }
 }
