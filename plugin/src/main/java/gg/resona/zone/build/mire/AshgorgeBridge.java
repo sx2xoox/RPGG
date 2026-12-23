@@ -1,5 +1,6 @@
 package gg.resona.zone.build.mire;
 
+import gg.resona.zone.build.kit.Waysides;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -31,7 +32,7 @@ public final class AshgorgeBridge implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 4;
     }
 
     static final double S0 = 784, S1 = 880, CROSS = 845, HALF = 2.6, WALL = 4.1, ROOF = 5.0;
@@ -154,6 +155,7 @@ public final class AshgorgeBridge implements SitePlanner {
         plan.anchor(new BlockPlan.Anchor("deck", mid[0] + 0.5, 81, mid[1] + 0.5, Props.yaw(-0.55, -0.83), 0));
         double[] under = m.roadPoint(road, CROSS);
         plan.anchor(new BlockPlan.Anchor("underpass", under[0] - 10, g.top((int) under[0] - 10, (int) under[1] + 10) + 1, under[1] + 10, Props.yaw(10, -10), -10));
+        Waysides.build(plan, ctx, Waysides.MIRE, salt + 7000);
         return plan;
     }
 

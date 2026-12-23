@@ -1,5 +1,7 @@
 package gg.resona.zone.build.tundra;
 
+import gg.resona.zone.build.kit.Trees;
+import gg.resona.zone.build.kit.Infill;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -57,7 +59,7 @@ public final class BellwardenCamp implements SitePlanner {
 
     @Override
     public int version() {
-        return 4;
+        return 5;
     }
 
     @Override
@@ -97,6 +99,7 @@ public final class BellwardenCamp implements SitePlanner {
         quarter(plan, g, salt + 85);
         defences(plan, g, salt + 90);
         lamps(plan, g, salt + 100);
+        infill(plan, g, salt + 200);
         drifts(plan, g, salt + 110);
 
         // snow on every exposed top except the trodden ways
@@ -606,6 +609,54 @@ public final class BellwardenCamp implements SitePlanner {
         // tent rows
         Props.lampPost(plan, 597, g.top(597, -1985) + 1, -1985, Dir.WEST, W);
         Props.lampPost(plan, 614, g.top(614, -2020) + 1, -2020, Dir.WEST, W);
+    }
+
+    /**
+     * The garrison grown into a winter town: log houses along the lanes, then tents, pyres, sleds, stores and snow
+     * spruces on the parade ground that was left bare.
+     */
+    private void infill(BlockPlan plan, Ground g, long salt) {
+        Infill f = new Infill(plan, g, 614, -1967, 62, way, salt, (x, z) -> inside(x, z, 3));
+        String[] walls = {"SPRUCE_PLANKS", "STRIPPED_SPRUCE_LOG", "CALCITE", "STRIPPED_SPRUCE_LOG", "TUFF_BRICKS"};
+        f.houses(11, new int[][]{{10, 8}, {9, 7}, {12, 8}, {8, 7}}, 1, 1, 3, "COBBLED_DEEPSLATE",
+                (pts, s) -> Paths.lay(plan, g, pts, 2.3, Frost.LANE, s), (x0, z0, w, d, G, door, i, s) -> {
+                    Mat wall = Mat.of(walls[i % walls.length]);
+                    int stories = i % 3 == 0 ? 1 : 2;
+                    House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, G, stories, door, Frost.snowRoof(W, wall, s), wall,
+                            "SPRUCE_LOG", "STRIPPED_SPRUCE_LOG", "SPRUCE_PLANKS", stories == 2, i % 2,
+                            i % 4 == 3 ? House.Fit.SHELTER : House.Fit.HOME, s, TundraKit.TRIM));
+                    bare.add(new int[]{x0 - 1, z0 - 1, x0 + w, z0 + d});
+                    return new int[]{b.frontX(), b.frontZ()};
+                });
+        Mat[] canvas = {Camp.CANVAS_WHITE, Camp.CANVAS_GREY, Camp.CANVAS_OILED};
+        f.scatter(7, 4, 12, 16, 1, (x, y, z, i, s) -> Camp.roundTent(plan, x, y, z, 2.8, i % 2 == 0, Dir.values()[i % 4], canvas[i % 3], W, s));
+        f.scatter(9, 3, 11, 20, 2, (x, y, z, i, s) -> Trees.spruce(plan, x, y, z, 8 + i % 4, s));
+        f.scatter(2, 2, 15, 10, 1, (x, y, z, i, s) -> {
+            Camp.firePit(plan, x, y, z, Dir.values()[i % 4], W, s);
+            bare.add(new int[]{x - 3, z - 3, x + 3, z + 3});
+        });
+        f.scatter(26, 2, 7, 10, 0, (x, y, z, i, s) -> {
+            switch (i % 4) {
+                case 0 -> Camp.sled(plan, x, y + 1, z, i % 8 == 0 ? Dir.EAST : Dir.SOUTH, i % 3, W, s);
+                case 1 -> Props.stack(plan, x, y + 1, z, Dir.EAST, s);
+                case 2 -> Props.firewood(plan, x - 1, y + 1, z, Dir.EAST, 3, s);
+                default -> Camp.pell(plan, x, y, z, Dir.SOUTH);
+            }
+        });
+        f.scatter(12, 1, 13, 3, 0, (x, y, z, i, s) -> Props.lampPost(plan, x, y + 1, z, Dir.values()[i % 4], W));
+    }
+
+    /** Whether (x, z) lies inside the palisade, at least {@code m} blocks from it. */
+    private static boolean inside(double x, double z, double m) {
+        boolean in = false;
+        int n = WALL.length / 2;
+        for (int i = 0, j = n - 1; i < n; j = i++) {
+            double ax = WALL[i * 2], az = WALL[i * 2 + 1], bx = WALL[j * 2], bz = WALL[j * 2 + 1];
+            if (az > z != bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) in = !in;
+            double t = Math.clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) * (bx - ax) + (bz - az) * (bz - az)), 0, 1);
+            if (Math.hypot(x - ax - (bx - ax) * t, z - az - (bz - az) * t) < m) return false;
+        }
+        return in;
     }
 
     /** Wind drifts in the lee (south-west) of the palisade and the big buildings. */

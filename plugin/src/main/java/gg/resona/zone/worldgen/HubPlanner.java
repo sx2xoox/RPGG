@@ -56,7 +56,8 @@ public final class HubPlanner {
     private void build() {
         BlockSpec grass = BlockSpec.of("GRASS_BLOCK");
         BlockSpec dirt = BlockSpec.of("DIRT");
-        plan.terrain(BlockPlan.TerrainOp.circle(c.worldX(0, 0) + 0.5, c.worldZ(0, 0) + 0.5, RADIUS + 0.5, c.worldY(0), 32,
+        // the op measures from block corners: -0.5 makes it the same rim LumenCity starts from, with no column between
+        plan.terrain(BlockPlan.TerrainOp.circle(c.worldX(0, 0) - 0.5, c.worldZ(0, 0) - 0.5, RADIUS + 0.5, c.worldY(0), 32,
                 grass, dirt, 3, dirt, 24));
         plaza();
         bell();
@@ -73,6 +74,7 @@ public final class HubPlanner {
         garden();
         waystoneApproach();
         houses();
+        town();
         trees();
         groundCover();
         limbo();
@@ -1145,16 +1147,63 @@ public final class HubPlanner {
         }
     }
 
+    /**
+     * The rest of the disc: lanes out to the ring street, the chapel, and houses and gardens on what was lawn
+     * ({@link CityFill}). Runs after everything with a fixed place, so it only ever takes free ground.
+     */
+    private void town() {
+        CityFill f = new CityFill(c, lots, 1);
+        f.rim(RADIUS);
+        f.chapel(45, -22);
+        for (int x = -RADIUS - 5; x <= RADIUS + 5; x++) {
+            for (int z = -RADIUS - 5; z <= RADIUS + 5; z++) {
+                double d = dist(x, z);
+                if (CityFill.ring(x, z)) f.street(x, z);       // paved by the outskirts, houses here front onto it
+                if (d > RADIUS - 0.5) continue;
+                boolean taken = lots.hits(x, z, 0);
+                for (int y = 0; y <= 6 && !taken; y++) {
+                    BlockSpec b = c.get(x, y, z);
+                    taken = b != null && !(y == 0 && b.material().equals("GRASS_BLOCK"));
+                }
+                boolean main = z <= 0 && Math.abs(x) <= 2 && d > 13.5 || Math.abs(z) <= 2 && d > 13.5;
+                if (main) f.street(x, z);
+                else if (CityFill.lane(x, z) && !lots.hits(x, z, 0) && (!taken || c.get(x, 1, z) == null)) {
+                    f.street(x, z);
+                    if (c.get(x, 0, z) == null) f.pave(x, z);
+                } else if (!taken && d > 17.5) f.open(x, z);
+            }
+        }
+        f.use(WAYSTONE_X, WAYSTONE_Z, 5);
+        for (BlockPlan.Anchor a : plan.anchors().values()) {
+            f.use((int) Math.floor(a.x()) - c.worldX(0, 0), (int) Math.floor(a.z()) - c.worldZ(0, 0), 5);
+        }
+        f.use(-51, 4, 4);                                      // the west gate's NPC stands beside the arch
+        for (int x = 28; x <= 34; x++) for (int z = -38; z <= -34; z++) f.use(x, z, 0);   // orchard gate
+        f.houses();
+        f.lamps(11);
+        f.gardens();
+        fill = f;
+    }
+
+    private CityFill fill;
+
     private void trees() {
         int[][] oaks = {{-14, -27}, {-36, -28}, {-8, -38}, {12, -24}, {45, -27}, {36, -46}, {27, 19}, {50, 22}, {-10, 21},
                 {-50, 30}, {-56, -12}, {58, 10}, {22, -44}};
         int[][] birches = {{-22, -31}, {16, -37}, {36, 15}, {-52, 18}, {-26, -44}};
         int[][] spruces = {{-46, -22}, {-20, -46}, {-40, -42}, {52, -35}, {8, -48}, {46, 32}, {-44, 38}, {57, -16}};
         int[][] cherries = {{-18, -22}, {-44, -30}, {33, 24}};
-        for (int[] t : oaks) if (!lots.hits(t[0], t[1], 2)) roundTree(t[0], t[1], "OAK_LOG", "OAK_LEAVES", 5, 2.7);
-        for (int[] t : birches) if (!lots.hits(t[0], t[1], 2)) roundTree(t[0], t[1], "BIRCH_LOG", "BIRCH_LEAVES", 6, 2.3);
-        for (int[] t : cherries) if (!lots.hits(t[0], t[1], 2)) roundTree(t[0], t[1], "CHERRY_LOG", "CHERRY_LEAVES", 5, 3.0);
-        for (int[] t : spruces) if (!lots.hits(t[0], t[1], 2)) spruce(t[0], t[1]);
+        for (int[] t : oaks) if (room(t[0], t[1])) roundTree(t[0], t[1], "OAK_LOG", "OAK_LEAVES", 5, 2.7);
+        for (int[] t : birches) if (room(t[0], t[1])) roundTree(t[0], t[1], "BIRCH_LOG", "BIRCH_LEAVES", 6, 2.3);
+        for (int[] t : cherries) if (room(t[0], t[1])) roundTree(t[0], t[1], "CHERRY_LOG", "CHERRY_LEAVES", 5, 3.0);
+        for (int[] t : spruces) if (room(t[0], t[1])) spruce(t[0], t[1]);
+    }
+
+    private boolean room(int x, int z) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) if (!fill.free(x + dx, z + dz)) return false;
+        }
+        return !lots.hits(x, z, 2);
     }
 
     private void roundTree(int x, int z, String log, String leaves, int height, double r) {

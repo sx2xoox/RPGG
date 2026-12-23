@@ -39,7 +39,7 @@ import java.util.Set;
  */
 public final class LumenOutskirts {
 
-    public static final int VERSION = 6;
+    public static final int VERSION = 7;
 
     /** Coastal meadow: short grass, dune-edge daisies and bluets, few tall stems (the sea wind keeps it low). */
     static final Cover.Style MEADOW = new Cover.Style(0.50, 0.14, 0.12,
@@ -76,6 +76,7 @@ public final class LumenOutskirts {
 
     public static BlockPlan plan(SiteContext ctx) {
         LumenOutskirts o = new LumenOutskirts(ctx);
+        LumenCity.build(ctx, o.plan);
         o.moles();
         o.boats();
         o.lamps();
@@ -84,8 +85,8 @@ public final class LumenOutskirts {
         o.shore();
         o.thickets();
         o.dunes();
-        Cover.paint(o.plan, o.g, ctx.layout, 0, 0, 92, MEADOW, o.salt + 1,
-                (x, z) -> Math.hypot(x + 0.5, z + 0.5) > EDGE && o.g.top(x, z) >= o.sea + 2);
+        Cover.paint(o.plan, o.g, ctx.layout, 0, 0, 118, MEADOW, o.salt + 1,
+                (x, z) -> Math.hypot(x + 0.5, z + 0.5) > EDGE && !LumenCity.contains(x + 0.5, z + 0.5) && o.g.top(x, z) >= o.sea + 2);
         // the town owns everything inside its radius, and the statue work owns r 32 round every statue site
         // (docs/WORLD.md §3.10): trim the odd rock skin or dune cell that reaches over either line
         List<double[]> statues = new ArrayList<>();
@@ -119,13 +120,13 @@ public final class LumenOutskirts {
 
     private boolean dry(int x, int z) {
         Ground.Col c = g.col(x, z);
-        return !c.wet() && c.top() >= sea + 1 && !(c.river() && c.riverD() < c.riverHalf() + 2) && !c.lake();
+        return !LumenCity.contains(x + 0.5, z + 0.5) && !c.wet() && c.top() >= sea + 1 && !(c.river() && c.riverD() < c.riverHalf() + 2) && !c.lake();
     }
 
     /** Walkable shore: not under water (the beaches here lie a block or two under sea level behind the swash). */
     private boolean beach(int x, int z) {
         Ground.Col c = g.col(x, z);
-        return !c.wet() && c.top() >= sea - 2 && !c.river() && !c.lake() && !(c.roadClass() > 0 && c.roadD() < c.roadHalf() + 1)
+        return !LumenCity.contains(x + 0.5, z + 0.5) && !c.wet() && c.top() >= sea - 2 && !c.river() && !c.lake() && !(c.roadClass() > 0 && c.roadD() < c.roadHalf() + 1)
                 && hubD(x + 0.5, z + 0.5) > EDGE + 0.5;
     }
 
@@ -666,7 +667,7 @@ public final class LumenOutskirts {
     // ------------------------------------------------------------------ allotments
 
     /** Plot centres in polar form (angle deg 0 = east, 90 = south; radius from the hub), between the roads. */
-    private static final double[][] PLOTS = {{218, 82}, {236, 76}, {252, 90}, {296, 84}, {318, 80}, {200, 96}};
+    private static final double[][] PLOTS = {{216, 112}, {234, 104}, {250, 108}, {294, 104}, {318, 112}, {200, 114}};
     private static final String[][] CROPS = {{"WHEAT", "age=7"}, {"CARROTS", "age=7"}, {"POTATOES", "age=7"},
             {"BEETROOTS", "age=3"}, {"WHEAT", "age=6"}};
 

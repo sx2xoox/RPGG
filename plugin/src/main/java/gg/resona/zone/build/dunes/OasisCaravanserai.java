@@ -1,5 +1,6 @@
 package gg.resona.zone.build.dunes;
 
+import gg.resona.zone.build.kit.Infill;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -45,7 +46,7 @@ public final class OasisCaravanserai implements SitePlanner {
 
     @Override
     public int version() {
-        return 7;
+        return 8;
     }
 
     @Override
@@ -106,6 +107,7 @@ public final class OasisCaravanserai implements SitePlanner {
         camelPen(plan, g, salt + 800);
         gardens(plan, g, G, salt + 600);
         streets(plan, g, G, salt + 400);
+        infill(plan, g, salt + 1100);
         flora(plan, g, salt + 1000);
 
         // the shrine owns its clearing: drop anything planned within r 10.5 of the waystone
@@ -726,6 +728,52 @@ public final class OasisCaravanserai implements SitePlanner {
             Paths.lay(plan, g, new double[]{b.frontX() + 0.5, b.frontZ() + 0.5, b.frontX() + 0.5 + l.door().dx * 2,
                     b.frontZ() + 0.5 + l.door().dz * 2, l.tx() + 0.5, l.tz() + 0.5}, 2.0, Desert.STREET, ls + 5);
         }
+    }
+
+    /** The caravan town round the block: flat-roofed homes along the streets, palms, jars, troughs and shaded rugs between. */
+    private void infill(BlockPlan plan, Ground g, long salt) {
+        Infill f = new Infill(plan, g, CX - 6, CZ - 4, 82, way, salt, (x, z) -> depth(x, z) < 0 && Math.hypot(x - CX + 6, z - CZ + 4) < 82
+                && (x < X0 - 3 || x > X1 + 3 || z < Z0 - 3 || z > Z1 + 3));
+        Desert.Finish[] fin = {Desert.WHITEWASH, Desert.MUD, Desert.CLAY, Desert.SANDSTONE, Desert.WHITEWASH, Desert.RED};
+        Adobe.Crown[] crowns = {Adobe.Crown.TERRACE, Adobe.Crown.UPPER, Adobe.Crown.DOME, Adobe.Crown.TERRACE, Adobe.Crown.WIND};
+        Adobe.Fit[] fits = {Adobe.Fit.HOME, Adobe.Fit.HOME, Adobe.Fit.WEAVER, Adobe.Fit.HOME, Adobe.Fit.STORE};
+        String[] shutters = {"WARPED", "CRIMSON", "DARK_OAK", null};
+        f.houses(14, new int[][]{{9, 9}, {10, 8}, {8, 8}, {9, 8}}, 2, 2, 2, "SANDSTONE",
+                (pts, s) -> Paths.lay(plan, g, pts, 2.0, Desert.STREET, s), (x0, z0, w, d, G, door, i, s) -> {
+                    Adobe.Crown crown = w == d || crowns[i % 5] != Adobe.Crown.DOME ? crowns[i % 5] : Adobe.Crown.TERRACE;
+                    Adobe.Built b = Adobe.build(plan, g, new Adobe.Spec(x0, z0, w, d, G, i % 3 == 1 ? 2 : 1, door, -1, fin[i % fin.length],
+                            crown, crown == Adobe.Crown.TERRACE || crown == Adobe.Crown.UPPER ? (i % 2 == 0 ? 1 : -1) : 0,
+                            "JUNGLE", shutters[i % 4], fits[i % 5], s));
+                    return new int[]{b.frontX(), b.frontZ()};
+                });
+        f.scatter(8, 3, 11, 12, 1, (x, y, z, i, s) -> {       // a rug under a striped awning, cushions and jars
+            for (int dx : new int[]{-2, 2}) {
+                for (int dz : new int[]{-2, 2}) for (int k = 1; k <= 3; k++) plan.set(x + dx, y + k, z + dz, BlockSpec.of("JUNGLE_FENCE"));
+            }
+            String a = Desert.RUGS[i % Desert.RUGS.length] + "_WOOL";
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) plan.set(x + dx, y + 4, z + dz, BlockSpec.of(Math.floorMod(dx, 2) == 0 ? a : "WHITE_WOOL"));
+            }
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    plan.set(x + dx, y, z + dz, BlockSpec.of("SMOOTH_SANDSTONE"));
+                    int t = g.top(x + dx, z + dz);
+                    for (int k = y + 1; k <= t; k++) plan.set(x + dx, k, z + dz, BlockSpec.AIR);
+                }
+            }
+            Desert.rug(plan, x - 1, z - 1, x + 1, z + 1, y + 1, s);
+            Desert.hangLantern(plan, x, y + 4, z, 1);
+        });
+        f.scatter(24, 2, 8, 22, 1, (x, y, z, i, s) -> Palms.palm(plan, x, y, z, 6 + i % 5, Rand.u(s, 1) * 360, 0.6 + Rand.u(s, 2) * 1.6, s));
+        f.scatter(26, 1, 6, 9, 0, (x, y, z, i, s) -> {
+            switch (i % 5) {
+                case 0, 3 -> Desert.jars(plan, x, y, z, s);
+                case 1 -> Desert.cargo(plan, x, y, z, i % 2 == 0 ? Dir.EAST : Dir.SOUTH, s);
+                case 2 -> Palms.young(plan, x, y, z, s);
+                default -> Desert.trough(plan, x, y, z, Dir.EAST, 2);
+            }
+        });
+        f.scatter(10, 1, 14, 3, 0, (x, y, z, i, s) -> Desert.lampPost(plan, x, y, z, s));
     }
 
     static int median(Ground g, int x0, int z0, int x1, int z1) {

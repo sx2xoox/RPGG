@@ -1,5 +1,8 @@
 package gg.resona.zone.build.belfry;
 
+import gg.resona.zone.build.kit.Roofs;
+import gg.resona.zone.build.kit.House;
+import gg.resona.zone.build.kit.Infill;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -43,7 +46,7 @@ import java.util.Set;
 public final class LastLanding implements SitePlanner {
 
     public static final String SITE = "last_landing";
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
     static final String ISLE = "last_landing";
 
     static final Paths.Style PATH = new Paths.Style(new Mat[]{Mat.of("COBBLED_DEEPSLATE"), Mat.of("TUFF_BRICKS"), Mat.of("POLISHED_TUFF")},
@@ -123,6 +126,7 @@ public final class LastLanding implements SitePlanner {
         plan.anchor(new BlockPlan.Anchor("view", footW[0] - 30, footW[1] + 1, footW[2] + 10,
                 StatueKit.yaw(footW[0] - 30, footW[2] + 10, sx, sz), 8));
         plan.anchor(new BlockPlan.Anchor("view_high", mx, cloud.b[1] + 2, mz, StatueKit.yaw(mx, mz, sx, sz), 18));
+        infill(plan, g, sky, way, salt + 200);
         return plan;
     }
 
@@ -613,6 +617,37 @@ public final class LastLanding implements SitePlanner {
             if (i % 2 == 0) Props.stack(plan, x, g.top(x, z) + 1, z, Dir.SOUTH, salt + 40 + i);
             else Props.firewood(plan, x, g.top(x, z) + 1, z, Dir.EAST, 3, salt + 40 + i);
         }
+    }
+
+    /** The last garrison's quarters: slate-roofed stone cottages, more tents and stores round the square. */
+    private static void infill(BlockPlan plan, Ground g, Sky sky, int[] way, long salt) {
+        Infill f = new Infill(plan, g, way[0], way[1], 56, way, salt, (x, z) -> {
+            for (int dx = -5; dx <= 5; dx += 5) for (int dz = -5; dz <= 5; dz += 5) if (sky.top(x + dx, z + dz) == Sky.NONE) return false;
+            return true;
+        });
+        House.Trim trim = new House.Trim(BelfryKit.WOOD, new String[]{"COBBLED_DEEPSLATE", "TUFF", "TUFF_BRICKS", "POLISHED_TUFF"},
+                "COBBLED_DEEPSLATE", "LANTERN", null, new String[]{"POTTED_BLUE_ORCHID", "POTTED_CORNFLOWER", "POTTED_WHITE_TULIP"});
+        String[] walls = {"CALCITE", "TUFF_BRICKS", "CALCITE", "POLISHED_TUFF"};
+        f.houses(9, new int[][]{{9, 8}, {8, 7}, {10, 7}}, 2, 2, 3, "COBBLED_DEEPSLATE",
+                (pts, s) -> path(plan, g, sky, pts, 2, s), (x0, z0, w, d, G, door, i, s) -> {
+                    Mat wall = Mat.of(walls[i % walls.length]);
+                    Mat tile = Mat.of(i % 3 == 1 ? "DARK_PRISMARINE" : "DEEPSLATE_TILES");
+                    House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, G, i % 3 == 0 ? 2 : 1, door, Roofs.tile(tile, wall), wall,
+                            "DARK_OAK_LOG", "STRIPPED_DARK_OAK_LOG", "DARK_OAK_PLANKS", false, i % 2, i % 4 == 2 ? House.Fit.SHELTER : House.Fit.HOME, s, trim));
+                    return new int[]{b.frontX(), b.frontZ()};
+                });
+        f.scatter(5, 4, 13, 16, 2, (x, y, z, i, s) -> Camp.roundTent(plan, x, y, z, 3.0, i % 2 == 0, Dir.of(way[0] - x, way[1] - z),
+                i % 2 == 0 ? Camp.CANVAS_WHITE : Camp.CANVAS_GREY, BelfryKit.WOOD, s));
+        f.scatter(8, 2, 12, 20, 2, (x, y, z, i, s) -> BelfryKit.windTree(plan, x, y, z, 4 + i % 3, 15 + 5 * (i % 4), s));
+        f.scatter(18, 2, 8, 12, 0, (x, y, z, i, s) -> {
+            switch (i % 4) {
+                case 0 -> Props.stack(plan, x, y + 1, z, Dir.EAST, s);
+                case 1 -> Camp.pell(plan, x, y, z, Dir.SOUTH);
+                case 2 -> Props.firewood(plan, x - 1, y + 1, z, Dir.EAST, 3, s);
+                default -> Props.bench(plan, x, y + 1, z, Dir.SOUTH, Dir.EAST, 2, BelfryKit.WOOD);
+            }
+        });
+        f.scatter(12, 1, 12, 3, 1, (x, y, z, i, s) -> Props.lampPost(plan, x, y + 1, z, Dir.values()[i % 4], BelfryKit.WOOD));
     }
 
     /** Whether a square of half-size r round (x, z) is on the island, roughly level and free of plan cells. */

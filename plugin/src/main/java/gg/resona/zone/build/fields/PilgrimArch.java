@@ -1,5 +1,6 @@
 package gg.resona.zone.build.fields;
 
+import gg.resona.zone.build.kit.Waysides;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Rand;
 import gg.resona.zone.build.SiteContext;
@@ -31,7 +32,7 @@ public final class PilgrimArch implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 5;
     }
 
     @Override
@@ -136,6 +137,7 @@ public final class PilgrimArch implements SitePlanner {
                 new Voxelizer.Options(1.6, Set.of(), y0 - 2));
         Props.stoneLantern(plan, xl - 2, g.top(xl - 2, z - 3) + 1, z - 3, salt + 32);
         plan.anchor(new BlockPlan.Anchor("view", rx + 0.5, g.top(rx, z + 45) + 2, z + 45.5, 180, -6));
+        Waysides.build(plan, ctx, Waysides.FIELDS, salt + 7000);
         return plan;
     }
 }

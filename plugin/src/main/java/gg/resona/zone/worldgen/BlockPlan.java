@@ -27,9 +27,8 @@ public final class BlockPlan {
 
         public static TerrainOp circle(double cx, double cz, double radius, int baseY, int clearUp, BlockSpec surface,
                                        BlockSpec subsurface, int subDepth, BlockSpec filler, int maxFill) {
-            int r = (int) Math.ceil(radius);
-            return new TerrainOp(true, (int) Math.floor(cx) - r, (int) Math.floor(cz) - r, (int) Math.floor(cx) + r,
-                    (int) Math.floor(cz) + r, cx, cz, radius, baseY, clearUp, surface, subsurface, subDepth, filler, maxFill);
+            return new TerrainOp(true, (int) Math.ceil(cx - radius), (int) Math.ceil(cz - radius), (int) Math.floor(cx + radius),
+                    (int) Math.floor(cz + radius), cx, cz, radius, baseY, clearUp, surface, subsurface, subDepth, filler, maxFill);
         }
 
         public static TerrainOp rect(int x0, int z0, int x1, int z1, int baseY, int clearUp, BlockSpec surface,

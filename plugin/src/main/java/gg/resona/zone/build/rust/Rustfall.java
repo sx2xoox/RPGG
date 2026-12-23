@@ -1,5 +1,6 @@
 package gg.resona.zone.build.rust;
 
+import gg.resona.zone.build.kit.Waysides;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -38,7 +39,7 @@ public final class Rustfall implements SitePlanner {
 
     @Override
     public int version() {
-        return 2;
+        return 4;
     }
 
     @Override
@@ -191,6 +192,7 @@ public final class Rustfall implements SitePlanner {
         RustRoads.build(plan, ctx, salt + 1000);
         plan.anchor(new BlockPlan.Anchor("view", -842.5, g.top(-843, -1098) + 2, -1097.5, Props.yaw(28, -6), -14));
         plan.anchor(new BlockPlan.Anchor("pool", -821.5, g.top(-822, -1101) + 1, -1100.5, Props.yaw(6, -2), -28));
+        Waysides.build(plan, ctx, Waysides.RUST, salt + 7000);
         return plan;
     }
 

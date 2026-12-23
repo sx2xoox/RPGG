@@ -47,7 +47,7 @@ public final class Cogvale implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 5;
     }
 
     @Override
@@ -71,22 +71,22 @@ public final class Cogvale implements SitePlanner {
             new Lot("office", -797, -607, 14, 10, 2, Dir.SOUTH, "copper", "PACKED_MUD", "DARK_OAK_LOG", true, 1, House.Fit.CHIEF, AWNING | BALCONY),
             new Lot("sawmill", -868, -652, 17, 12, 2, Dir.EAST, "dark_oak", "POPLAR_PLANKS", "DARK_OAK_LOG", false, -1, House.Fit.SHOP, AWNING),
             new Lot("e1", -788, -571, 8, 7, 1, Dir.WEST, "poplar", "PACKED_MUD", "DARK_OAK_LOG", false, 0, House.Fit.HOME, WOODPILE | GARDEN),
-            new Lot("e2", -783, -589, 9, 8, 2, Dir.WEST, "copper", "POPLAR_PLANKS", "DARK_OAK_LOG", true, 1, House.Fit.HOME, AWNING | MUSHLOG),
+            new Lot("e2", -783, -589, 9, 8, 2, Dir.WEST, "poplar", "POPLAR_PLANKS", "DARK_OAK_LOG", true, 1, House.Fit.HOME, AWNING | MUSHLOG),
             new Lot("e3", -806, -633, 9, 7, 1, Dir.WEST, "dark_oak", "MUD_BRICKS", "POPLAR_LOG", false, 1, House.Fit.HOME, WOODPILE),
             new Lot("e4", -779, -613, 8, 8, 2, Dir.WEST, "poplar", "PACKED_MUD", "DARK_OAK_LOG", false, 0, House.Fit.HOME, GARDEN | MUSHLOG),
             new Lot("w1", -817, -570, 8, 7, 2, Dir.EAST, "copper", "MUD_BRICKS", "DARK_OAK_LOG", true, 0, House.Fit.HOME, AWNING | WOODPILE),
             new Lot("w2", -833, -617, 9, 7, 1, Dir.EAST, "poplar", "POPLAR_PLANKS", "DARK_OAK_LOG", false, 0, House.Fit.HOME, GARDEN),
             new Lot("w3", -843, -631, 8, 8, 2, Dir.EAST, "dark_oak", "PACKED_MUD", "POPLAR_LOG", false, 1, House.Fit.HOME, WOODPILE | MUSHLOG),
-            new Lot("w4", -851, -606, 9, 8, 1, Dir.EAST, "copper", "MUD_BRICKS", "DARK_OAK_LOG", false, 1, House.Fit.HOME, GARDEN | AWNING),
+            new Lot("w4", -851, -606, 9, 8, 1, Dir.EAST, "poplar", "MUD_BRICKS", "DARK_OAK_LOG", false, 1, House.Fit.HOME, GARDEN | AWNING),
             new Lot("guard", -817, -668, 12, 9, 1, Dir.WEST, "dark_oak", "TUFF_BRICKS", "DARK_OAK_LOG", false, 1, House.Fit.SHELTER, 0),
             // v2 infill: street frontage north of the square, both sides of the south gate, a back lane east of the
             // training yard and a west lane behind the smithy, so the high street reads as a continuous town
             new Lot("n1", -822, -651, 8, 7, 2, Dir.WEST, "copper", "MUD_BRICKS", "DARK_OAK_LOG", true, 0, House.Fit.HOME, AWNING | WOODPILE),
-            new Lot("n2", -850, -680, 8, 7, 2, Dir.EAST, "copper", "PACKED_MUD", "DARK_OAK_LOG", true, 1, House.Fit.HOME, AWNING | MUSHLOG),
+            new Lot("n2", -850, -680, 8, 7, 2, Dir.EAST, "poplar", "PACKED_MUD", "DARK_OAK_LOG", true, 1, House.Fit.HOME, AWNING | MUSHLOG),
             new Lot("n3", -829, -685, 8, 7, 1, Dir.WEST, "poplar", "MUD_BRICKS", "POPLAR_LOG", false, 1, House.Fit.HOME, WOODPILE),
             new Lot("s1", -816, -560, 9, 7, 1, Dir.EAST, "dark_oak", "POPLAR_PLANKS", "DARK_OAK_LOG", false, 1, House.Fit.HOME, GARDEN | MUSHLOG),
             new Lot("s2", -791, -562, 8, 7, 2, Dir.WEST, "poplar", "PACKED_MUD", "DARK_OAK_LOG", false, 0, House.Fit.HOME, WOODPILE | AWNING),
-            new Lot("e5", -787, -651, 9, 8, 2, Dir.SOUTH, "copper", "POPLAR_PLANKS", "DARK_OAK_LOG", true, 1, House.Fit.SHOP, AWNING | WOODPILE),
+            new Lot("e5", -787, -651, 9, 8, 2, Dir.SOUTH, "dark_oak", "POPLAR_PLANKS", "DARK_OAK_LOG", true, 1, House.Fit.SHOP, AWNING | WOODPILE),
             new Lot("w5", -869, -613, 8, 8, 1, Dir.EAST, "dark_oak", "MUD_BRICKS", "POPLAR_LOG", false, 0, House.Fit.HOME, GARDEN | WOODPILE),
     };
 
@@ -132,6 +132,7 @@ public final class Cogvale implements SitePlanner {
                 FLUME_Z - 4.5, 0, 0));
         streetLamps(plan, g);
         laneBox(g);
+        CogWorks.build(plan, g, ctx, way, bare, salt + 1200);
         trees(plan, g, salt + 900);
         groveTrees(plan, g, ctx, salt + 950);
         Cover.paint(plan, g, ctx.layout, ctx.site.x(), ctx.site.z(), 78, Cover.RUST, salt + 1000, (x, z) -> {
@@ -143,6 +144,8 @@ public final class Cogvale implements SitePlanner {
 
         plan.anchor(new BlockPlan.Anchor("square", way[0] - 4.5, g.top(way[0] - 5, way[1]) + 1, way[1] + 0.5, -90, 0));
         plan.anchor(new BlockPlan.Anchor("view", -760.5, 104, -520.5, Props.yaw(-830 + 760, -610 + 520), 18));
+
+        CogWorks.recolour(plan);
 
         // the waystone owns its clearing: drop anything planned above the ground within r 10.5
         List<Long> drop = new ArrayList<>();
@@ -246,11 +249,11 @@ public final class Cogvale implements SitePlanner {
     private void house(BlockPlan plan, Ground g, Lot l, long salt) {
         long ls = Rand.seed(l.id()) ^ salt;
         int G = RustKit.median(g, l.x0(), l.z0(), l.x0() + l.w() - 1, l.z0() + l.d() - 1);
-        Mat plaster = Mat.of(l.plaster());
+        Mat plaster = Mat.of(l.plaster().equals("POPLAR_PLANKS") ? "BRICKS" : l.plaster());
         Roofs.Cover roof = switch (l.roof()) {
             case "copper" -> Roofs.copper(plaster, ls + 1);
-            case "dark_oak" -> Roofs.shingle("DARK_OAK", plaster);
-            default -> Roofs.shingle("POPLAR", plaster);
+            case "dark_oak" -> l.stories() == 1 ? Roofs.shingle("DARK_OAK", plaster) : CogWorks.brickRoof(plaster);
+            default -> CogWorks.ironRoof(plaster);
         };
         String floor = l.fit() == House.Fit.CHIEF ? "DARK_OAK_PLANKS" : "SPRUCE_PLANKS";
         House.Built b = House.build(plan, new House.Spec(l.x0(), l.z0(), l.w(), l.d(), G, l.stories(), l.door(), roof, plaster,
@@ -878,7 +881,7 @@ public final class Cogvale implements SitePlanner {
                 int z = gz + (int) Math.floor(Rand.u(salt + 1, gx, gz) * (step - 2)) - 2;
                 if (!Cover.decorFree(ctx.layout, Math.floorDiv(x, 16), Math.floorDiv(z, 16))) continue;
                 double r = Math.hypot(x + 0.5 - cx, z + 0.5 - cz);
-                double keep = r < 40 ? 0.12 : r < 58 ? 0.35 : r < 70 ? 0.7 : 0.9;
+                double keep = r < 40 ? 0.08 : r < 58 ? 0.22 : r < 70 ? 0.7 : 0.9;
                 if (Rand.u(salt + 2, gx, gz) > keep) continue;
                 if (Math.abs(x + 0.5 - streetX(z)) < 7) continue;
                 if (Math.hypot(x - way[0], z - way[1]) < 20) continue;
@@ -918,6 +921,7 @@ public final class Cogvale implements SitePlanner {
                 {-790, -628, 10}, {-765, -598, 12}, {-838, -560, 11}, {-881, -674, 14}};
         for (int i = 0; i < spots.length; i++) {
             int x = spots[i][0], z = spots[i][1];
+            if (blocked(plan, g, x, z)) continue;
             int y = g.top(x, z);
             IronTrees.Spec sp = IronTrees.Spec.forest(spots[i][2], salt + i * 31L);
             IronTrees.grow(plan, x, y, z, sp);

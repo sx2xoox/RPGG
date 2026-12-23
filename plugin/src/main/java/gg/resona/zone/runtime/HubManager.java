@@ -29,7 +29,7 @@ import java.util.logging.Logger;
 public final class HubManager {
 
     /** Bump when the hub plan changes in a way existing worlds should receive (rebuilt in place on next start). */
-    public static final int VERSION = 8;
+    public static final int VERSION = 9;
 
     private final ResonaPlugin plugin;
     private final BuildQueue queue;

@@ -1,5 +1,6 @@
 package gg.resona.zone.build.dunes;
 
+import gg.resona.zone.build.kit.Waysides;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -27,7 +28,7 @@ public final class ConsortiumWell implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 5;
     }
 
     @Override
@@ -156,6 +157,7 @@ public final class ConsortiumWell implements SitePlanner {
         }
         plan.anchor(new BlockPlan.Anchor("well_keeper", cx + 0.5, G + 1, pz - 1.5, 0, 0));
         plan.anchor(new BlockPlan.Anchor("view", cx + 0.5, G + 2, cz + R + 9.5, 180, -18));
+        Waysides.build(plan, ctx, Waysides.DUNES, salt + 7000);
         return plan;
     }
 

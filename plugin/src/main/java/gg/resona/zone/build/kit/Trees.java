@@ -23,6 +23,27 @@ public final class Trees {
         tree(plan, x, y, z, h, salt, "BIRCH_LOG", "BIRCH_LEAVES", 2, 1.9, 0.75);
     }
 
+    /** A birch whose short limbs stay inside its crown, for the open country where it is seen from every side. */
+    public static void slimBirch(BlockPlan plan, int x, int y, int z, int h, long salt) {
+        for (int k = 1; k <= h; k++) plan.set(x, y + k, z, BlockSpec.of("BIRCH_LOG", "axis=y"));
+        blob(plan, x + 0.5, y + h - 0.6, z + 0.5, 2.5, 1.5, "BIRCH_LEAVES", salt + 1, 0.25);
+        blob(plan, x + 0.2 + 0.6 * Rand.u(salt, 1), y + h + 1.2, z + 0.2 + 0.6 * Rand.u(salt, 2), 1.7, 1.7, "BIRCH_LEAVES", salt + 2, 0.25);
+    }
+
+    /** A narrow snow-country spruce: tiers of boughs that shrink to a pointed crown. */
+    public static void spruce(BlockPlan plan, int x, int y, int z, int h, long salt) {
+        for (int k = 1; k <= h; k++) plan.set(x, y + k, z, BlockSpec.of("SPRUCE_LOG", "axis=y"));
+        for (int k = 3; k <= h + 2; k++) {
+            double rr = Math.min(2.9, (h + 3 - k) * 0.42) * (k % 2 == 0 ? 0.62 : 1);
+            for (int dx = -3; dx <= 3; dx++) {
+                for (int dz = -3; dz <= 3; dz++) {
+                    if (Math.hypot(dx, dz) > rr + 0.35 * Rand.u(salt, dx * 9 + k, dz)) continue;
+                    plan.setIfAbsent(x + dx, y + k, z + dz, BlockSpec.of("SPRUCE_LEAVES", "persistent=true"));
+                }
+            }
+        }
+    }
+
     /** A low round shrub (leaf blob, optional flowering azalea). */
     public static void shrub(BlockPlan plan, int x, int y, int z, double r, String leaves, long salt) {
         blob(plan, x + 0.5, y + 1 + r * 0.6, z + 0.5, r, r * 0.75, leaves, salt, 0.15);

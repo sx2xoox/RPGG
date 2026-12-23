@@ -44,13 +44,18 @@ class PlanDump {
         for (String id : ids.split(",")) {
             id = id.strip();
             SitePlanner p = Planners.get(id);
-            if (p == null) {
+            boolean hub = id.equals("hub");   // the starter town disc is not a layout site (HubManager builds it)
+            if (p == null && !hub) {
                 System.out.println("no planner " + id);
                 continue;
             }
             long t0 = System.nanoTime();
-            BlockPlan plan = p.plan(new SiteContext(model.layout.site(id), model, -64, 320));
-            plan.connect();
+            BlockPlan plan = hub ? gg.resona.zone.worldgen.HubPlanner.plan(0, 66, 0, -64, 320)
+                    : p.plan(new SiteContext(model.layout.site(id), model, -64, 320));
+            if (!hub) plan.connect();
+            else for (long k : new java.util.ArrayList<>(plan.cells().keySet())) {   // drop the character room far above
+                if (BlockPlan.keyY(k) > 200) plan.remove(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));
+            }
             long ms = (System.nanoTime() - t0) / 1_000_000;
             int[] b = plan.bounds();
             System.out.printf("PLAN %s %d cells %d ms bounds %d,%d..%d,%d%n", id, plan.size(), ms, b[0], b[1], b[2], b[3]);

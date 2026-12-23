@@ -128,7 +128,11 @@ class DunesPlansTest {
     void theConsortiumWellIsDryAndHidesTheLedger() {
         BlockPlan p = PLANS.get("consortium_well");
         boolean chest = false;
-        for (BlockSpec b : p.cells().values()) {
+        WorldLayout.Site well = model.layout.site("consortium_well");
+        for (Map.Entry<Long, BlockSpec> e : p.cells().entrySet()) {
+            // the plan also carries the region's open-country scenes, pools among them
+            if (Math.hypot(BlockPlan.keyX(e.getKey()) - well.x(), BlockPlan.keyZ(e.getKey()) - well.z()) > well.radius() + 8) continue;
+            BlockSpec b = e.getValue();
             assertFalse(b.material().equals("WATER"), "the consortium well is a dry well");
             chest |= b.material().equals("CHEST");
         }

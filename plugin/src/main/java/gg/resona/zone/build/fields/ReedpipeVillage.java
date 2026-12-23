@@ -1,5 +1,7 @@
 package gg.resona.zone.build.fields;
 
+import gg.resona.zone.worldgen.CityFill;
+import gg.resona.zone.build.kit.Infill;
 import gg.resona.zone.build.Ground;
 import gg.resona.zone.build.Mat;
 import gg.resona.zone.build.Rand;
@@ -44,7 +46,7 @@ public final class ReedpipeVillage implements SitePlanner {
 
     @Override
     public int version() {
-        return 4;
+        return 5;
     }
 
     @Override
@@ -155,6 +157,8 @@ public final class ReedpipeVillage implements SitePlanner {
         gate(plan, g, -381, Dir.NORTH, salt + 401);
         plan.anchor(new BlockPlan.Anchor("gate_south", streetX(-279) + 0.5, g.top((int) streetX(-279), -279) + 1, -278.5, 180, 0));
         plan.anchor(new BlockPlan.Anchor("gate_north", streetX(-384) + 0.5, g.top((int) streetX(-384), -384) + 1, -384.5, 0, 0));
+
+        infill(plan, g, salt + 600, keepBare);
 
         // ---------------------------------------------------------------- trees and cover
         trees(plan, g, salt, keepBare);
@@ -945,6 +949,30 @@ public final class ReedpipeVillage implements SitePlanner {
     }
 
     /** Oaks and birches in loose groups on the outskirts and in gardens, never on roads, lots or fields. */
+    /** More homes along the lanes and gardens on the lawns between them, so the village reads as one place. */
+    private void infill(BlockPlan plan, Ground g, long salt, List<int[]> keepBare) {
+        Infill f = new Infill(plan, g, 62, -330, 74, way, salt, (x, z) -> z > -392 && z < -272 && Math.abs(x + 0.5 - streetX(z)) < 64);
+        String[] roofs = {"thatch", "spruce", "thatch", "dark_oak", "thatch"}, walls = {"CALCITE", "WHITE_TERRACOTTA", "DIORITE", "CALCITE", "BIRCH_PLANKS"};
+        f.houses(12, new int[][]{{9, 7}, {8, 8}, {10, 7}, {7, 7}}, 2, 3, 2, "COBBLESTONE",
+                (pts, s) -> Paths.lay(plan, g, pts, 2.2, Paths.LANE, s), (x0, z0, w, d, G, door, i, s) -> {
+                    int v = (int) (Rand.u(s, 1) * 5);
+                    Lot l = new Lot("in" + i, x0, z0, w, d, i % 3 == 1 ? 1 : 2, door, roofs[v], walls[(v + i) % 5], i % 2 == 0, i % 2, House.Fit.HOME);
+                    Mat plaster = Mat.of(l.plaster());
+                    Roofs.Cover roof = l.roof().equals("thatch") ? Roofs.thatch(plaster)
+                            : Roofs.shingle(l.roof().equals("spruce") ? "SPRUCE" : "DARK_OAK", plaster);
+                    House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, G, l.stories(), door, roof, plaster,
+                            l.roof().equals("dark_oak") ? "DARK_OAK_LOG" : "SPRUCE_LOG", "STRIPPED_SPRUCE_LOG", "SPRUCE_PLANKS",
+                            l.jetty(), l.chimney(), l.fit(), s));
+                    keepBare.add(new int[]{x0 - 2, z0 - 2, x0 + w + 1, z0 + d + 1});
+                    frontGarden(plan, g, l, b, G, s + 11);
+                    return new int[]{b.frontX(), b.frontZ()};
+                });
+        f.scatter(12, 3, 9, 14, 0, (x, y, z, i, s) -> CityFill.piece(plan, x, y, z, 3, i));
+        f.scatter(6, 3, 12, 20, 1, (x, y, z, i, s) -> Trees.oak(plan, x, y, z, 5 + i % 3, s));
+        f.scatter(22, 2, 6, 12, 0, (x, y, z, i, s) -> CityFill.piece(plan, x, y, z, 2, i));
+        f.scatter(36, 1, 5, 9, 0, (x, y, z, i, s) -> CityFill.piece(plan, x, y, z, 1, i));
+    }
+
     private void trees(BlockPlan plan, Ground g, long salt, List<int[]> keepBare) {
         double cx = 60, cz = -330;
         int placed = 0;
