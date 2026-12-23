@@ -310,6 +310,7 @@ def build_command(cfg: ClientConfig) -> list[str]:
         return res
 
     jvm = [f"-Xmx{cfg.memory_mb}M", f"-Xms{min(cfg.memory_mb, 1024)}M", "-XX:+UseG1GC"]
+    jvm += os.environ.get("RESONA_JVM_ARGS", "").split()
     jvm += expand(version["arguments"]["jvm"])
     game = expand(version["arguments"]["game"])
     return [JAVA] + jvm + [main_class] + game

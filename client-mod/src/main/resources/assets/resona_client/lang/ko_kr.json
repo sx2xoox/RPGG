@@ -10,5 +10,7 @@
   "key.resona_client.skill_4": "스킬 4",
   "key.resona_client.skill_5": "스킬 5",
   "key.resona_client.minimap": "미니맵 켜기/끄기",
-  "key.resona_client.zoom": "미니맵 배율"
+  "key.resona_client.zoom": "미니맵 배율",
+  "resona_client.update.title": "RESONA 모드 %s 준비 완료",
+  "resona_client.update.text": "다음 실행부터 적용"
 }

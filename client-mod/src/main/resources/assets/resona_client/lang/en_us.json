@@ -10,5 +10,7 @@
   "key.resona_client.skill_4": "Skill 4",
   "key.resona_client.skill_5": "Skill 5",
   "key.resona_client.minimap": "Toggle minimap",
-  "key.resona_client.zoom": "Minimap zoom"
+  "key.resona_client.zoom": "Minimap zoom",
+  "resona_client.update.title": "RESONA mod %s is ready",
+  "resona_client.update.text": "Used from the next start"
 }

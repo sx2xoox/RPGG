@@ -80,6 +80,7 @@ public final class ResonaClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        Updater.start(FabricLoader.getInstance().getModContainer(ID).orElseThrow());
         PayloadTypeRegistry.serverboundPlay().register(Wire.Packet.TYPE, Wire.Packet.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Wire.Packet.TYPE, Wire.Packet.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(Wire.Packet.TYPE, (packet, ctx) -> Wire.read(packet.data(), new Wire.Handler() {
