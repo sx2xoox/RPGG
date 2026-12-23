@@ -92,6 +92,7 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
 | `clearNotifications(Player)` | 알림·대기열 비우기 |
 | `setTrackerLines(Player, List<Component>)` | 추적기 줄(최대 5). 빈 목록 = 사이드바 숨김 |
 | `setTracker(Player, Component title, List<Component>)` / `clearTracker` | 제목 지정(null = `진행 중인 퀘스트`) |
+| `setTrackerOverlay(Player, …)` / `clearTrackerOverlay` | 추적기 자리를 잠시 다른 줄(균열 피해 표시)로 바꾼다. 지우면 퀘스트 줄이 돌아온다 |
 | `setPartyLines(Player, List<Component>)` / `clearPartyLines` | 사이드바 파티 섹션 줄(추적기 아래). 빈 목록 = 섹션 숨김. 추적기 숨김 설정과 독립, 15줄 상한에서는 퀘스트 줄이 먼저 줄음 |
 | `setMarker(Player, id, MarkerKind, Location)` | 고정 위치 표식(같은 id 는 이동) |
 | `trackEntity(Player, id, MarkerKind, Entity)` | 엔티티를 따라가는 표식(같은 월드일 때만) |

@@ -221,6 +221,28 @@ dungeon:
         l2: "<c:muted>높은 단계 우선 · 같은 단계는 빠른 기록 우선</c:muted>"
         l3: "<c:dim>상위 <top>위 진입 시 서버 전체 알림</c:dim>"
 
+  # ---------------------------------------------------------------- 피해 그래프
+  damage:
+    live_rooms: "<c:primary>피해 기록</c:primary> <c:muted>· 방</c:muted>"
+    live_guardian: "<c:primary>피해 기록</c:primary> <c:legendary>· 수호자</c:legendary>"
+    title_rift: "<theme> <c:accent>+<tier></c:accent>"
+    tab_all: "전체"
+    tab_rooms: "방"
+    tab_guardian: "수호자"
+    no_guardian: "<c:muted>수호자를 만나지 못한 기록</c:muted>"
+    total: "<c:muted>합계</c:muted> <c:text><damage></c:text>"
+    per_second: "<c:text>초당 <damage></c:text>"
+    offer: "<prefix><c:text>피해 기록</c:text> <c:secondary>[열기]</c:secondary>"
+    none: "<prefix><c:muted>남은 피해 기록 없음</c:muted> <c:dim>· 균열이나 보스 전투가 끝나면 기록</c:dim>"
+    tip:
+      name: "<c:primary><rank>위</c:primary> <c:text><name></c:text>"
+      total: "<c:muted>피해</c:muted> <c:text><damage></c:text> <c:dim>· <share></c:dim>"
+      rate: "<c:muted>초당 피해</c:muted> <c:text><damage></c:text>"
+      max: "<c:muted>가장 강한 한 방</c:muted> <c:text><damage></c:text>"
+      hits: "<c:muted>적중</c:muted> <c:text><hits>회</c:text>"
+      taken: "<c:muted>받은 피해</c:muted> <c:text><damage></c:text> <c:dim>· 전체 구간</c:dim>"
+      deaths: "<c:muted>쓰러짐</c:muted> <c:text><deaths>회</c:text>"
+
   # ---------------------------------------------------------------- 명령 (/균열, /rpgrift)
   cmd:
     players_only: "<c:error>플레이어만 사용할 수 있는 명령</c:error>"

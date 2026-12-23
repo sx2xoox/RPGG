@@ -1,0 +1,5 @@
+{
+  "RT_GROUP_ICON": {"#1": {"0000": "../../installer/assets/icon.png"}},
+  "RT_MANIFEST": {"#1": {"0409": {"identity": {"name": "RESONA.Server", "version": "1.0.0.0"}, "description": "RESONA 서버", "minimum-os": "win10", "execution-level": "as invoker"}}},
+  "RT_VERSION": {"#1": {"0000": {"fixed": {"file_version": "1.0.0.0", "product_version": "1.0.0.0"}, "info": {"0412": {"FileDescription": "RESONA 서버", "ProductName": "RESONA", "OriginalFilename": "RESONA-Server.exe", "FileVersion": "1.0.0", "ProductVersion": "1.0.0"}}}}}
+}

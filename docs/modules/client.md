@@ -48,7 +48,8 @@ At every start the mod (`Updater`) reads the manifest. A higher version for the 
 checked by SHA-256 and put next to the running jar; Fabric uses the newest one from the next start, which removes the
 old file. To release: raise `version` in `client-mod/build.gradle.kts`, build, run the script. Installations never go
 back to a lower version. `client-mod/release.json` (`{"server": "address"}`) is merged into the manifest; the mod then
-keeps a "RESONA" entry with that address in the server list.
+keeps a "RESONA" entry with that address in the server list and joins it once per start, from the first title screen.
+The file is not committed: the repository is public.
 
 The message layout between plugin and mod is not versioned per field: when it changes, publish mod and plugin together.
 

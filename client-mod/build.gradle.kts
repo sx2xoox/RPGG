@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "gg.resona"
-version = "1.0.0"
+version = "1.0.1"
 
 // must match the server's Minecraft version (plugin/build.gradle.kts) and installer/
 val minecraft = "26.4"

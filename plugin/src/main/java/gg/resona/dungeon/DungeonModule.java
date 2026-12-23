@@ -70,6 +70,7 @@ public final class DungeonModule implements RpgModule {
         mgr = new RiftManager(plugin, config, themes, modifiers, instance, repo);
         listener = new RiftListener(mgr);
         plugin.getServer().getPluginManager().registerEvents(listener, plugin);
+        plugin.getServer().getPluginManager().registerEvents(mgr.records(), plugin);
 
         hookRespawn();
         hookStats();
@@ -91,6 +92,7 @@ public final class DungeonModule implements RpgModule {
             long t = tick[0]++;
             mgr.tick(t);
             if (t % 1200 == 0) mgr.seasonCheck();
+            if (t % 1200 == 600) mgr.sweepRecords();
         }, 1L, 1L);
     }
 
@@ -145,6 +147,7 @@ public final class DungeonModule implements RpgModule {
         if (mgr != null) mgr.shutdown();
         statTarget = null;
         if (listener != null) HandlerList.unregisterAll(listener);
+        if (mgr != null) HandlerList.unregisterAll(mgr.records());
         if (barsListener != null) plugin.services().find(gg.resona.hud.HudService.class).ifPresent(h -> h.removeBarsListener(barsListener));
         barsListener = null;
         ActionRegistry.of(plugin.services()).unregister("rift");

@@ -20,6 +20,7 @@ import gg.resona.dungeon.layout.LayoutGenerator;
 import gg.resona.dungeon.layout.RiftLayout;
 import gg.resona.dungeon.logic.RiftSeason;
 import gg.resona.dungeon.logic.SlotAllocator;
+import gg.resona.dungeon.run.FightRecords;
 import gg.resona.dungeon.run.RiftManager;
 import gg.resona.dungeon.ui.LeaderboardMenu;
 import gg.resona.profile.PlayerSession;
@@ -53,6 +54,7 @@ import java.util.Set;
  * keystone &lt;player&gt; &lt;tier&gt;   set a character's keystone
  * test [seed]                generate and validate every theme's layout and blocks
  * room [index]               rooms of your run / teleport to a room (inspection)
+ * damage                     sample damage meter and record screen
  * season                     current season and reset time
  * modifiers                  weekly modifier picks and the full pool
  * </pre>
@@ -75,6 +77,8 @@ public final class RiftCommands {
                 .then(Commands.literal("정보").executes(ctx -> withPlayer(ctx, this::info)))
                 .build();
         registry.register(player, "균열 입장·현황·순위", "rift");
+        registry.register(Commands.literal(FightRecords.COMMAND)
+                .executes(ctx -> withPlayer(ctx, mgr.records()::open)).build(), "마지막 균열·보스 전투의 피해 기록", "damage");
 
         SuggestionProvider<CommandSourceStack> themes = (ctx, b) -> {
             String rem = b.getRemainingLowerCase();
@@ -97,6 +101,7 @@ public final class RiftCommands {
                         .then(Commands.argument("seed", LongArgumentType.longArg()).executes(ctx -> test(ctx, LongArgumentType.getLong(ctx, "seed")))))
                 .then(Commands.literal("room").executes(ctx -> withPlayer(ctx, this::rooms))
                         .then(Commands.argument("index", IntegerArgumentType.integer(0, 64)).executes(this::gotoRoom)))
+                .then(Commands.literal("damage").executes(ctx -> withPlayer(ctx, mgr.records()::sample)))
                 .then(Commands.literal("season").executes(this::season))
                 .then(Commands.literal("modifiers").executes(this::modifiers))
                 .build();

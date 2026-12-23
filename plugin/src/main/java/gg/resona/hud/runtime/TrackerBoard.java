@@ -210,10 +210,11 @@ final class TrackerBoard {
         objective.displayName(fitted);
     }
 
-    void lines(List<Component> lines) {
+    /** @param drawn lines that are already sized and must not be padded or cut */
+    void lines(List<Component> lines, List<Component> drawn) {
         int n = Math.min(maxLines, lines.size());
         for (int i = 0; i < maxLines; i++) {
-            Component c = i < n ? fit(lines.get(i), maxWidth) : null;
+            Component c = i >= n ? null : drawn.contains(lines.get(i)) ? lines.get(i) : fit(lines.get(i), maxWidth);
             if (Objects.equals(c, shown[i])) continue;
             if (c == null) {
                 board.resetScores(holder(i));

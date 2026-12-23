@@ -25,3 +25,18 @@ glyphs:
   screen.card.l.selected: {gen: screen/card_l_selected, ascent: -4}   # selected character (select screen)
   screen.card.r.selected: {gen: screen/card_r_selected, ascent: -4}
   screen.card.accent: {gen: screen/card_accent, ascent: -10}  # 2x24 tinted bar, card top + 6
+  # Damage graph (gg.resona.dungeon.ui.DamageScreen): grey bar pieces tinted per class, class icons
+  damage.bar.1: {gen: damage/bar_1, ascent: -6}
+  damage.bar.2: {gen: damage/bar_2, ascent: -6}
+  damage.bar.4: {gen: damage/bar_4, ascent: -6}
+  damage.bar.8: {gen: damage/bar_8, ascent: -6}
+  damage.bar.16: {gen: damage/bar_16, ascent: -6}
+  damage.bar.32: {gen: damage/bar_32, ascent: -6}
+  damage.bar.64: {gen: damage/bar_64, ascent: -6}
+  damage.bar.128: {gen: damage/bar_128, ascent: -6}
+  damage.class.vanguard: {sprite: icon/class/vanguard, ascent: -9}
+  damage.class.seeker: {sprite: icon/class/seeker, ascent: -9}
+  damage.class.arcanist: {sprite: icon/class/arcanist, ascent: -9}
+  damage.class.cantor: {sprite: icon/class/cantor, ascent: -9}
+  damage.class.lasher: {sprite: icon/class/lasher, ascent: -9}
+  damage.class.dancer: {sprite: icon/class/dancer, ascent: -9}

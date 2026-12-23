@@ -883,6 +883,22 @@ def option_bullet(pal):
     return p.image()
 
 
+def damage_bars(ctx, pal):
+    """Bar pieces of the damage graph (grey, tinted by the plugin): screen rows 14 px high, sidebar lines 8 px."""
+    shades = {"bar": [150] + [232, 214, 202, 192, 184, 178, 172, 166, 160, 152, 142] + [112, 84],
+              "live": [225, 205, 192, 182, 172, 162, 128, 0]}
+    for kind, col in shades.items():
+        for w in (1, 2, 4, 8, 16, 32, 64, 128):
+            a = np.zeros((len(col), w, 4), dtype=np.uint8)
+            a[..., :3] = np.array(col, dtype=np.uint8)[:, None, None]
+            a[..., 3] = np.where(np.array(col) > 0, 255, 0)[:, None]
+            ctx.gen_images[f"damage/{kind}_{w}"] = Image.fromarray(a)
+            for v in ("", "_r1", "_r2", "_r3", "_r4", "_r5"):          # greys, tinted at run time
+                ctx.palette_exempt.add(f"assets/resona/textures/font/screen/damage/{kind}/{w}{v}.png")
+    ctx.gen_glyphs.append({"font": "screen", "glyphs": {f"damage.live.{w}": {"gen": f"damage/live_{w}", "ascent": 8, "preview_group": "damage"}
+                                                       for w in (1, 2, 4, 8, 16, 32, 64, 128)}})
+
+
 def text_field(pal, enabled):
     p = mk(110, 16, pal)
     p.rect(0, 0, 109, 15, "ink.1" if enabled else "ink.0")
@@ -920,6 +936,7 @@ def generate(ctx):
         for style in BUTTON_STYLES:
             g[f"screen/button_{cells}{'_' + style if style else ''}"] = button(pal, cells, style)
     g["screen/option"] = option(pal, False)
+    damage_bars(ctx, pal)
     g["screen/option_selected"] = option(pal, True)
     g["screen/choice"] = choice(pal, False)
     g["screen/choice_selected"] = choice(pal, True)

@@ -14,3 +14,6 @@ __pycache__/
 
 # mineflayer for tools/e2e/bots.mjs (installed on demand, ~544MB)
 tools/e2e/node_modules/
+
+# the live server address stays out of the public repository
+/client-mod/release.json

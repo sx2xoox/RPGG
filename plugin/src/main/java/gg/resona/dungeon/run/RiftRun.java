@@ -15,6 +15,7 @@ import gg.resona.dungeon.content.ThemeDef;
 import gg.resona.dungeon.layout.RiftLayout;
 import gg.resona.dungeon.layout.RoomType;
 import gg.resona.dungeon.layout.Side;
+import gg.resona.dungeon.logic.DamageLog;
 import gg.resona.dungeon.logic.RiftScaling;
 import gg.resona.dungeon.logic.WavePlanner;
 import gg.resona.dungeon.world.BlockWriter;
@@ -107,6 +108,8 @@ public final class RiftRun {
     int meterTarget;
     boolean bossOpen;
     UUID guardian;
+    private final DamageLog damage = new DamageLog();
+    private long guardianAt;
     int guardianAdds;
     /** Time warnings already announced: 0 none, 1 half left, 2 quarter left, 3 last minute, 4 overtime. */
     int timeWarned;
@@ -311,6 +314,7 @@ public final class RiftRun {
             if (tickCount % 2 == 0) updateBar();
             if (tickCount % 4 == 0) {
                 ambient();
+                mgr.records().live(this);
                 timeWarnings(elapsed);
             }
         } else if (state == State.COMPLETE || state == State.FAILED) {
@@ -322,6 +326,23 @@ public final class RiftRun {
             }
             if (now >= closeAt) close();
         }
+    }
+
+    DamageLog.Part part() {
+        return guardianAt > 0 ? DamageLog.Part.GUARDIAN : DamageLog.Part.ROOMS;
+    }
+
+    /** Damage of every member, with the parts' lengths up to now (or the end). */
+    DamageLog damage() {
+        for (RunMember m : members.values()) damage.join(m.uuid);
+        long end = finishedAt > 0 ? finishedAt : System.currentTimeMillis();
+        if (startedAt > 0) damage.time(DamageLog.Part.ROOMS, (guardianAt > 0 ? guardianAt : end) - startedAt);
+        if (guardianAt > 0) damage.time(DamageLog.Part.GUARDIAN, Math.max(1, end - guardianAt));
+        return damage;
+    }
+
+    void dealt(RunMember m, double amount) {
+        if (state == State.RUNNING) damage.hit(m.uuid, part(), amount);
     }
 
     long elapsed(long now) {
@@ -570,6 +591,7 @@ public final class RiftRun {
         }
         haste(v.entity());
         guardian = v.entity().getUniqueId();
+        if (guardianAt == 0) guardianAt = System.currentTimeMillis();
         world.spawnParticle(Particle.SONIC_BOOM, loc(r.features.guardian).add(0, 1.2, 0), 1);
         world.playSound(loc(r.features.guardian), Sound.ENTITY_WITHER_SPAWN, 0.6f, 1.3f);
         for (Player p : online()) {
@@ -869,6 +891,7 @@ public final class RiftRun {
         }
         for (Player p : online()) mgr.statsDirty(p);
         mgr.rewards().complete(this);
+        mgr.records().finished(this, true);
     }
 
     void fail(boolean timeout) {
@@ -889,7 +912,8 @@ public final class RiftRun {
             bar.color(BossBar.Color.RED);
             bar.name(Messages.get("dungeon.bar.failed", Text.ph("theme", themeName()), Text.ph("tier", tier)));
         }
-        if (!wasRunning) close();
+        if (wasRunning) mgr.records().finished(this, false);
+        else close();
     }
 
     /** Sends everyone out and clears the instance. Idempotent. */

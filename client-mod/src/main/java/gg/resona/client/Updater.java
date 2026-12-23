@@ -8,8 +8,11 @@ import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.VersionParsingException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.ServerList;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
 
 import java.io.IOException;
@@ -37,6 +40,31 @@ final class Updater {
     private static final String PREFIX = "resona-client-";
     private static final String SERVER_NAME = "RESONA";
 
+    /** Where to go once the title screen of this start shows; null = nowhere (any more). */
+    private static String joinAddress;
+    private static boolean titleSeen;
+
+    /**
+     * Every tick: takes the player from the first title screen straight to the server, once per start. Going anywhere
+     * else first (settings, another server) cancels it, and leaving the server later ends at the title as usual.
+     */
+    static void joinOnce(Minecraft mc) {
+        if (titleSeen && !(mc.gui.screen() instanceof TitleScreen)) {
+            joinAddress = null;
+            return;
+        }
+        if (mc.gui.overlay() != null || !(mc.gui.screen() instanceof TitleScreen title)) return;
+        titleSeen = true;
+        if (joinAddress == null) return;
+        String address = joinAddress;
+        joinAddress = null;
+        ServerList list = new ServerList(mc);
+        list.load();
+        ServerData data = list.get(address);
+        if (data == null) data = new ServerData(SERVER_NAME, address, ServerData.Type.OTHER);
+        ConnectScreen.startConnecting(title, mc, ServerAddress.parseString(address), data, false, null);
+    }
+
     private Updater() {
     }
 
@@ -61,7 +89,10 @@ final class Updater {
             if (m.has("server")) {
                 String address = m.get("server").getAsString();
                 Minecraft mc = Minecraft.getInstance();
-                mc.execute(() -> listServer(mc, address));
+                mc.execute(() -> {
+                    listServer(mc, address);
+                    joinAddress = address;
+                });
             }
             // another Minecraft version needs the installer again
             String game = FabricLoader.getInstance().getModContainer("minecraft").orElseThrow().getMetadata().getVersion().getFriendlyString();

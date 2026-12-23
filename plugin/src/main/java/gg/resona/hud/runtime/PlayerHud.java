@@ -87,6 +87,9 @@ final class PlayerHud {
     String zoneId;
     long zoneChangedAt;
     List<Component> trackerLines = List.of();
+    /** Drawn instead of the tracker while not empty. */
+    List<Component> overlayLines = List.of();
+    Component overlayTitle;
     Component trackerTitle;
     /** Party member lines for the sidebar section below the tracker (social module). */
     List<Component> partyLines = List.of();
@@ -133,6 +136,8 @@ final class PlayerHud {
         tallies.clear();
         trackerLines = List.of();
         trackerTitle = null;
+        overlayLines = List.of();
+        overlayTitle = null;
         // partyLines stay: party membership is per player, not per character, and the social module re-sends
         // them on character load anyway
         trackerDirty = true;

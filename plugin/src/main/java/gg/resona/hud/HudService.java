@@ -87,6 +87,19 @@ public final class HudService {
         plugin.sync(() -> runtime.setTracker(player, title, copy));
     }
 
+    /**
+     * Shows ready-drawn lines (glyph bars, not fitted or cut) in place of the quest tracker until cleared, e.g. the
+     * damage meter in a rift. Hidden together with the tracker; the party section stays.
+     */
+    public void setTrackerOverlay(Player player, Component title, List<Component> lines) {
+        List<Component> copy = List.copyOf(lines);
+        plugin.sync(() -> runtime.setTrackerOverlay(player, title, copy));
+    }
+
+    public void clearTrackerOverlay(Player player) {
+        setTrackerOverlay(player, null, List.of());
+    }
+
     public void clearTracker(Player player) {
         setTracker(player, null, List.of());
     }

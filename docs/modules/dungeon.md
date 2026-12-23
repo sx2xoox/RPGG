@@ -213,6 +213,7 @@ death-penalty, disconnect-grace, room-reset, meter-fraction, puzzle-bonus, layou
 | `/균열 포기` | 귀환 확인 화면(진행 중이면 포기) |
 | `/균열 순위` | 시즌 순위표 |
 | `/균열 정보` | 열쇠·시즌·이번 주 변이 |
+| `/피해기록` (`/damage`) | 마지막 균열·보스의 피해 기록 화면 |
 | `/rpgrift list` (`/rrift`) | 인스턴스 목록·슬롯 상태 |
 | `/rpgrift end <id>` | 보상 없이 종료 |
 | `/rpgrift start <theme\|random> <tier>` | 관문·열쇠·카운트다운 없이 내 파티로 개방 |
@@ -220,6 +221,13 @@ death-penalty, disconnect-grace, room-reset, meter-fraction, puzzle-bonus, layou
 | `/rpgrift test [seed]` | 모든 테마 생성·블록 검증·크기 보고 |
 | `/rpgrift room [index]` | 내 균열의 방 목록 / 문 없는 벽 쪽 시점으로 이동(점검·스크린샷) |
 | `/rpgrift season` / `modifiers` | 시즌·초기화 / 주간 변이와 전체 풀 |
+| `/rpgrift damage` | 가짜 5인 기록으로 실시간 표시와 결과 화면 보기(점검·스크린샷) |
+
+### 피해 기록 (`FightRecords`, `DamageLog`)
+
+- 균열 진행 중: 사이드바 추적기 자리에 파티원별 초당 피해와 비율. 방과 수호자는 따로 집계하고, 수호자가 나오면 수호자 구간으로 바뀐다.
+- 클리어 뒤 결과 화면이 자동으로 열린다(전체·방·수호자 탭, 막대에 커서를 올리면 최대 한 방·적중·받은 피해). 채팅의 `피해 기록 [열기]` 로도 열린다.
+- 균열 밖 보스는 처치 뒤 채팅 줄만 나온다. 기록은 플레이어마다 마지막 하나, 저장하지 않는다.
 
 ## 10. 메뉴
 

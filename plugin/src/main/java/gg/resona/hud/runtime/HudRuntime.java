@@ -334,6 +334,14 @@ public final class HudRuntime {
         h.trackerDirty = true;
     }
 
+    public void setTrackerOverlay(Player p, Component title, List<Component> lines) {
+        PlayerHud h = players.get(p.getUniqueId());
+        if (h == null || lines.equals(h.overlayLines) && java.util.Objects.equals(title, h.overlayTitle)) return;
+        h.overlayLines = List.copyOf(lines.subList(0, Math.min(lines.size(), TrackerBoard.MAX_LINES)));
+        h.overlayTitle = title;
+        h.trackerDirty = true;
+    }
+
     public List<Component> trackerLines(Player p) {
         PlayerHud h = players.get(p.getUniqueId());
         return h == null ? List.of() : h.trackerLines;
@@ -1065,7 +1073,7 @@ public final class HudRuntime {
         h.trackerDirty = false;
         HudSettings st = settings(h);
         // the party section is independent of the quest-tracker hide setting (it has its own player toggle)
-        List<Component> tracker = !st.hideTracker ? h.trackerLines : List.of();
+        List<Component> tracker = st.hideTracker ? List.of() : glyph && !h.overlayLines.isEmpty() ? h.overlayLines : h.trackerLines;
         boolean want = show && (!tracker.isEmpty() || !h.partyLines.isEmpty());
         if (!want) {
             removeBoard(h, true);
@@ -1082,11 +1090,12 @@ public final class HudRuntime {
             h.player.setScoreboard(sb);
         }
         h.board.title(trackerTitle(h, glyph, tracker));
-        h.board.lines(TrackerBoard.compose(tracker, h.partyLines, Messages.get("hud.tracker.party")));
+        h.board.lines(TrackerBoard.compose(tracker, h.partyLines, Messages.get("hud.tracker.party")), h.overlayLines);
     }
 
     private Component trackerTitle(PlayerHud h, boolean glyph, List<Component> tracker) {
         if (tracker.isEmpty()) return Messages.get("hud.tracker.party");
+        if (tracker == h.overlayLines && h.overlayTitle != null) return h.overlayTitle;
         if (h.trackerTitle != null) return h.trackerTitle;
         Component icon = glyph && art.trackerIcon != null
                 ? Component.textOfChildren(art.trackerIcon.component(), Component.space()) : Component.empty();   // a child space took the icon font: tofu box

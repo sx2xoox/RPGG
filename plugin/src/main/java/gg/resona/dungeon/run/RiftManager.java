@@ -89,6 +89,7 @@ public final class RiftManager {
     private BlockWriter writer;
     private SlotAllocator slots;
     private final RiftRewards rewards;
+    private final FightRecords records;
     /** Explicit hook from {@link gg.resona.dungeon.RiftService#partyHook}; null = social's PartyService, else solo. */
     private RiftPartyHook partyOverride;
 
@@ -114,6 +115,7 @@ public final class RiftManager {
         this.writer = new BlockWriter(plugin, config.buildBlocksPerTick(), config.clearBlocksPerTick());
         this.slots = new SlotAllocator(config.maxInstances());
         this.rewards = new RiftRewards(this);
+        this.records = new FightRecords(this);
     }
 
     // ------------------------------------------------------------------ accessors
@@ -151,6 +153,10 @@ public final class RiftManager {
 
     RiftRewards rewards() {
         return rewards;
+    }
+
+    public FightRecords records() {
+        return records;
     }
 
     public LeaderboardRepo repo() {
@@ -435,7 +441,7 @@ public final class RiftManager {
     }
 
     void release(UUID player, RiftRun run) {
-        byMember.remove(player, run);
+        if (byMember.remove(player, run)) records.hideLive(Bukkit.getPlayer(player));
     }
 
     /** Character reconnecting within the grace window: returns them to the start room. */
@@ -794,6 +800,10 @@ public final class RiftManager {
             Messages.send(p, "dungeon.run.not_member");
             p.teleportAsync(plugin.spawnLocation());
         });
+    }
+
+    public void sweepRecords() {
+        records.sweep();
     }
 
     void statsDirty(Player p) {

@@ -67,9 +67,21 @@ public final class RiftListener implements Listener {
         if (m != 1) e.amount(e.amount() * m);
     }
 
+    /** Damage graph: includes what shields absorbed and hits of traps and projectiles their owner left behind. */
+    private void logDamage(RpgPostDamageEvent e) {
+        Combatant a = e.result().request().attacker();
+        Combatant t = e.result().request().target();
+        if (a == null || !a.isPlayer() || t == null || t.isPlayer() || t.entity() == null || t.entity().getWorld() != mgr.world()) return;
+        Player p = org.bukkit.Bukkit.getPlayer(a.uuid());
+        RiftRun run = p == null ? null : mgr.runOf(p);
+        RunMember m = run == null ? null : run.members.get(p.getUniqueId());
+        if (m != null && m.present) run.dealt(m, e.result().amount() + e.result().absorbed());
+    }
+
     /** Damage dealt and taken per member, for the AFK rule and loot eligibility. */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPostDamage(RpgPostDamageEvent e) {
+        if (e.result().applied()) logDamage(e);
         if (!e.result().applied() || !(e.result().amount() > 0)) return;
         long now = System.currentTimeMillis();
         Combatant a = e.result().request().attacker();
