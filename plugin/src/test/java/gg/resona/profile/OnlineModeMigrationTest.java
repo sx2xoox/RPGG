@@ -106,4 +106,11 @@ class OnlineModeMigrationTest {
             assertEquals(1, count(c, "SELECT COUNT(*) FROM resona_characters WHERE account = '" + real + "'"));
         }
     }
+
+    @Test
+    void firstStartHasNoTablesYet() throws Exception {
+        try (java.sql.Connection c = java.sql.DriverManager.getConnection("jdbc:sqlite::memory:")) {
+            org.junit.jupiter.api.Assertions.assertTrue(OnlineModeMigration.offlineAccounts(c).isEmpty());
+        }
+    }
 }

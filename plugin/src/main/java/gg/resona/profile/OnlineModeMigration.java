@@ -91,6 +91,9 @@ public final class OnlineModeMigration {
 
     static Map<UUID, String> offlineAccounts(Connection c) throws SQLException {
         Map<UUID, String> out = new LinkedHashMap<>();
+        try (ResultSet table = c.getMetaData().getTables(null, null, "resona_accounts", null)) {
+            if (!table.next()) return out; // the very first start: the tables come later
+        }
         try (PreparedStatement ps = c.prepareStatement("SELECT uuid, name FROM resona_accounts");
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
