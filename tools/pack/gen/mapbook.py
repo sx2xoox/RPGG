@@ -9,7 +9,7 @@ region, coasts carry an ink line and echo lines, roads are pale strokes, and sma
 conifers, dunes, peaks, reeds, spires) are scattered by a fixed seed. Light comes from the top-left.
 
 Output images (``ctx.gen_images``): map/page/<view>_{l,r}, map/fog/<view>/<region>_<n>, map/name/<region>,
-map/town/<id>, map/tab/<view>[_on|_locked], map/title/<view>, map/pin/*, map/self/<0..7>. Positions of the fixed
+map/town/<id>, map/tab/<view>[_on|_locked], map/title/<view>[_name|_level], map/pin/*, map/self/<0..7>. Positions of the fixed
 pieces go to ``plugin/src/main/resources/world/map_art.json``.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ from .screens import chamfer, frame_corners, mk, paint_frame
 ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / "plugin/src/main/resources"
 ART = ROOT / "tools/pack/art/worldmap"
-FONTS = ROOT / "resourcepack/fonts/screen"
+LETTERS = ROOT / "resourcepack/fonts/map/hahmlet.ttf"      # SIL OFL 1.1, only drawn into images, not shipped
 
 RAMP = {"lumen_harbor": "chart_harbor", "whispering_fields": "chart_fields", "rustwood": "chart_rust",
         "ashen_mire": "chart_mire", "glass_dunes": "chart_dunes", "hushed_tundra": "chart_tundra",
@@ -316,49 +316,57 @@ def fog_image(pal, mask, seed):
 
 
 # ------------------------------------------------------------------------------------------ text plates
-def text_mask(text, face="galmuri9.ttf", size=10):
-    f = ImageFont.truetype(str(FONTS / face), size)
-    w = int(f.getlength(text)) + 4
-    im = Image.new("1", (w, size + 8), 0)
-    d = ImageDraw.Draw(im)
-    d.fontmode = "1"
-    d.text((1, 2), text, font=f, fill=1)
-    m = np.asarray(im)
-    ys, xs = np.nonzero(m)
-    return m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+FINE = 6                     # texels per map pixel of lettering: the map is shown enlarged, its letters must not be blocks
+PIECE = 40                   # map px per glyph of a name (client limit: 256 texels)
 
 
-def outlined(pal, m, fill, ink="ink.0"):
-    """Text with a 1 px ink halo, readable on any ground."""
-    p = np.pad(m, 1)
-    halo = p.copy()
-    for dy in (-1, 0, 1):
-        for dx in (-1, 0, 1):
-            halo |= np.roll(np.roll(p, dy, 0), dx, 1)
-    a = np.zeros((*p.shape, 4), np.uint8)
-    a[halo] = (*pal.rgb(ink), 255)
-    a[p] = (*pal.rgb(fill), 255)
-    return Image.fromarray(a, "RGBA")
+def lettering(pal, text, size, fill, halo=0.7):
+    """Smooth serif lettering ``size`` map px high, with a soft ink halo. FINE texels per map px, both sides whole map px."""
+    f = ImageFont.truetype(str(LETTERS), round(size * FINE))
+    f.set_variation_by_axes([700])
+    stroke = round(halo * FINE)
+    box = f.getbbox(text, stroke_width=stroke)
+    w, h = (-(-(box[k + 2] - box[k]) // FINE) * FINE for k in (0, 1))
+    at = ((w - box[0] - box[2]) / 2, (h - box[1] - box[3]) / 2)
+    im = Image.new("RGBA", (w, h), (*pal.rgb("ink.0"), 0))
+    if stroke:
+        a = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(a).text(at, text, font=f, fill=255, stroke_width=stroke, stroke_fill=255)
+        im.putalpha(a.point(lambda v: v * 235 // 255))
+    a = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(a).text(at, text, font=f, fill=255)
+    top = Image.new("RGBA", (w, h), (*pal.rgb(fill), 0))
+    top.putalpha(a)
+    return Image.alpha_composite(im, top)
 
 
-def title_plate(pal, name, level):
-    m = text_mask(name, "galmuri11.ttf", 12)
-    lv = text_mask(level) if level else None
-    w = m.shape[1] + (lv.shape[1] + 8 if lv is not None else 0) + 20
-    h = 19
+def label(g, name, img, x, y):
+    """Registers lettering as a row of glyphs with its top-left map px at (x, y)."""
+    parts = []
+    for n, a in enumerate(range(0, img.width, PIECE * FINE)):
+        part = img.crop((a, 0, min(img.width, a + PIECE * FINE), img.height))
+        if part.getextrema()[3][1]:
+            g[f"{name}_{n}".replace(".", "/")] = part
+            parts.append({"glyph": f"{name}_{n}", "x": x + a // FINE, "y": y})
+    return {"x": x, "y": y, "w": img.width // FINE, "h": img.height // FINE, "parts": parts}
+
+
+def title(pal, g, vid, name, level, x, y):
+    """The plate (pixel frame like the panel) and its lettering."""
+    m = lettering(pal, name, 9.5, "gold.4", 0)
+    lv = lettering(pal, level, 7, "ui.3", 0) if level else None
+    mw = m.width // FINE
+    w, h = mw + (lv.width // FINE + 6 if lv else 0) + 22, 19
     p = mk(w, h, pal)
     paint_frame(p, chamfer(np.ones((h, w), dtype=bool)))
     p.rect(3, 3, w - 4, h - 4, "ink.1")
     p.diamond(0 + 5, h // 2, 2, "gold", "cyan", 0)
     p.diamond(w - 6, h // 2, 2, "gold", "cyan", 0)
-    y = (h - m.shape[0]) // 2
-    for j, i in zip(*np.nonzero(m)):
-        p.px(10 + i, y + j, "gold.4")
-    if lv is not None:
-        y = (h - lv.shape[0]) // 2
-        for j, i in zip(*np.nonzero(lv)):
-            p.px(18 + m.shape[1] + i, y + j, "ui.3")
-    return p.image()
+    g[f"map/title/{vid}"] = p.image()
+    out = [label(g, f"map.title.{vid}_name", m, x + 11, y + (h - m.height // FINE) // 2)]
+    if lv:
+        out.append(label(g, f"map.title.{vid}_level", lv, x + 17 + mw, y + (h - lv.height // FINE + 1) // 2))
+    return [q for o in out for q in o["parts"]]
 
 
 # ------------------------------------------------------------------------------------------ pins and tabs
@@ -452,11 +460,11 @@ def tab(pal, vid, state):
         keys["o"] = "ink.0"
     keys = {**keys, "G": "gold.4", "g": "gold.3"}
     if locked:
-        m = text_mask("?", "galmuri11.ttf", 12)
-        oy, ox = (h - m.shape[0]) // 2, (w - m.shape[1]) // 2
-        for j, i in zip(*np.nonzero(m)):
-            p.px(ox + i, oy + j, "chart_fog.4")
-        return p.image()
+        im = p.image()
+        im = im.resize((im.width * FINE, im.height * FINE), Image.NEAREST)
+        m = lettering(pal, "?", 10, "chart_fog.4", 0)
+        im.alpha_composite(m, ((im.width - m.width) // 2, (im.height - m.height) // 2))
+        return im
     g = parse_grid(rows)
     oy, ox = (h - g.shape[0]) // 2, (w - g.shape[1]) // 2
     for (j, i), c in np.ndenumerate(g):
@@ -465,10 +473,11 @@ def tab(pal, vid, state):
     return p.image()
 
 
-def placed(glyph, img, view, win, at, dy):
+def placed(g, name, img, view, win, at, dy):
+    w, h = img.width // FINE, img.height // FINE
     x, y = to_px(view, win, *at[:2])
-    return {"glyph": glyph, "x": int(round(win["x"] + x - img.width / 2)),
-            "y": int(min(win["y"] + win["h"] - img.height, round(win["y"] + y - img.height / 2 + dy)))}
+    return label(g, name, img, int(round(win["x"] + x - w / 2)),
+                 int(min(win["y"] + win["h"] - h, round(win["y"] + y - h / 2 + dy))))
 
 
 # ------------------------------------------------------------------------------------------ entry
@@ -479,7 +488,7 @@ def generate(ctx):
     land = Land()
     zones = zone_defs()
     sites = {s["id"]: s for s in yaml.safe_load((RES / "world/layout.yml").read_text(encoding="utf-8"))["sites"]}
-    art = {"fog": {}, "name": {}, "town": {}}
+    art = {"fog": {}, "name": {}, "town": {}, "title": {}}
     for vid, view in cfg["views"].items():
         near = []
         for s in sites.values():
@@ -521,14 +530,12 @@ def generate(ctx):
             g[f"map/tab/{vid}{state}"] = tab(pal, vid, state[1:])
         z = zones.get(vid)
         lv = z.get("level") if z else None
-        g[f"map/title/{vid}"] = title_plate(pal, z["name"] if z else "공명 대륙", f"Lv.{lv[0]}–{lv[1]}" if lv else None)
+        art["title"][vid] = title(pal, g, vid, z["name"] if z else "공명 대륙", f"Lv.{lv[0]}–{lv[1]}" if lv else None, win["x"] + 3, win["y"] + 3)
         if z:
-            img = g[f"map/name/{vid}"] = outlined(pal, text_mask(z["name"], "galmuri11.ttf", 12), "parch.5")
-            art["name"][vid] = placed(f"map.name.{vid}", img, cfg["views"]["world"], win, view["label"], 0)
+            art["name"][vid] = placed(g, f"map.name.{vid}", lettering(pal, z["name"], 9, "parch.5"), cfg["views"]["world"], win, view["label"], 0)
     for sid, home in cfg["towns"].items():
-        img = g[f"map/town/{sid}"] = outlined(pal, text_mask(zones[sid]["name"]), "gold.5")
         at = sites[sid]["at"] if sid in sites else [0, 0]
-        art["town"][sid] = {**placed(f"map.town.{sid}", img, cfg["views"][home], win, at, 11), "view": home,
+        art["town"][sid] = {**placed(g, f"map.town.{sid}", lettering(pal, zones[sid]["name"], 8, "gold.5"), cfg["views"][home], win, at, 11), "view": home,
                             "at": [int(at[0]), int(at[1])]}
     for name, (rows, keys) in PINS.items():
         g[f"map/pin/{name}"] = grid_image(pal, rows, keys)
@@ -546,21 +553,29 @@ def declare(ctx, cfg, art):
     panel = cfg["panel"]
     glyphs = {}
 
-    def fixed(name, top):
+    def fixed(name, top, fine=False):
         glyphs[name] = {"gen": name.replace(".", "/"), "ascent": ORIGIN - top, "preview_group": "map"}
+        if fine:
+            glyphs[name]["height"] = ctx.gen_images[name.replace(".", "/")].height // FINE
+            tex = f"assets/resona/textures/font/map/{name.replace('.', '/')}"
+            ctx.palette_exempt.update((f"{tex}.png", f"{tex}_pad{ORIGIN - top}.png"))          # antialiased edges
 
     for k, vid in enumerate(cfg["views"]):
         fixed(f"map.page.{vid}_l", 0)
         fixed(f"map.page.{vid}_r", 0)
         fixed(f"map.title.{vid}", cfg["window"]["y"] + 3)
         for state in ("", "_on") + (() if vid == "world" else ("_locked",)):
-            fixed(f"map.tab.{vid}{state}", TAB_TOP + TAB_PITCH * k)
+            fixed(f"map.tab.{vid}{state}", TAB_TOP + TAB_PITCH * k, state == "_locked")
         for pieces in art["fog"][vid].values():
             for p in pieces:
                 fixed(p["glyph"], p["y"])
     for kind in ("name", "town"):
         for p in art[kind].values():
-            fixed(p["glyph"], p["y"])
+            for q in p["parts"]:
+                fixed(q["glyph"], q["y"], True)
+    for parts in art["title"].values():
+        for q in parts:
+            fixed(q["glyph"], q["y"], True)
     ctx.gen_glyphs.append({"font": "map", "glyphs": glyphs})
     pins = {f"map.pin.{n}": f"map/pin/{n}" for n in PINS}
     pins.update({f"map.self.{k}": f"map/self/{k}" for k in range(8)})

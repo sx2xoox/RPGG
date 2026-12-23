@@ -7609,163 +7609,184 @@
       "height": 15,
       "ascent": 39
     },
-    "map.name.ashen_mire": {
+    "map.name.ashen_mire_0": {
       "font": "resona:map",
       "char": "\ue040",
-      "width": 43,
-      "height": 13,
-      "ascent": -98
+      "width": 30,
+      "height": 10,
+      "ascent": -100
     },
-    "map.name.fallen_belfry": {
+    "map.name.fallen_belfry_0": {
       "font": "resona:map",
       "char": "\ue041",
-      "width": 67,
-      "height": 13,
-      "ascent": 1
+      "width": 41,
+      "height": 10,
+      "ascent": 0
     },
-    "map.name.glass_dunes": {
+    "map.name.fallen_belfry_1": {
       "font": "resona:map",
       "char": "\ue042",
-      "width": 55,
-      "height": 13,
-      "ascent": -69
+      "width": 7,
+      "height": 10,
+      "ascent": 0
     },
-    "map.name.hollow_deep": {
+    "map.name.glass_dunes_0": {
       "font": "resona:map",
       "char": "\ue043",
-      "width": 54,
-      "height": 13,
-      "ascent": -44
+      "width": 39,
+      "height": 10,
+      "ascent": -71
     },
-    "map.name.hushed_tundra": {
+    "map.name.hollow_deep_0": {
       "font": "resona:map",
       "char": "\ue044",
-      "width": 66,
-      "height": 13,
-      "ascent": 7
+      "width": 38,
+      "height": 10,
+      "ascent": -46
     },
-    "map.name.rustwood": {
+    "map.name.hushed_tundra_0": {
       "font": "resona:map",
       "char": "\ue045",
-      "width": 43,
-      "height": 13,
-      "ascent": -53
+      "width": 41,
+      "height": 10,
+      "ascent": 6
     },
-    "map.name.whispering_fields": {
+    "map.name.hushed_tundra_1": {
       "font": "resona:map",
       "char": "\ue046",
-      "width": 79,
-      "height": 13,
-      "ascent": -90
+      "width": 7,
+      "height": 10,
+      "ascent": 6
     },
-    "map.page.ashen_mire_l": {
+    "map.name.rustwood_0": {
       "font": "resona:map",
       "char": "\ue047",
-      "width": 153,
-      "height": 192,
-      "ascent": 39
+      "width": 30,
+      "height": 10,
+      "ascent": -54
     },
-    "map.page.ashen_mire_r": {
+    "map.name.whispering_fields_0": {
       "font": "resona:map",
       "char": "\ue048",
-      "width": 153,
-      "height": 192,
-      "ascent": 39
+      "width": 41,
+      "height": 10,
+      "ascent": -91
     },
-    "map.page.fallen_belfry_l": {
+    "map.name.whispering_fields_1": {
       "font": "resona:map",
       "char": "\ue049",
-      "width": 153,
-      "height": 192,
-      "ascent": 39
+      "width": 15,
+      "height": 10,
+      "ascent": -91
     },
-    "map.page.fallen_belfry_r": {
+    "map.page.ashen_mire_l": {
       "font": "resona:map",
       "char": "\ue04a",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.glass_dunes_l": {
+    "map.page.ashen_mire_r": {
       "font": "resona:map",
       "char": "\ue04b",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.glass_dunes_r": {
+    "map.page.fallen_belfry_l": {
       "font": "resona:map",
       "char": "\ue04c",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.hollow_deep_l": {
+    "map.page.fallen_belfry_r": {
       "font": "resona:map",
       "char": "\ue04d",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.hollow_deep_r": {
+    "map.page.glass_dunes_l": {
       "font": "resona:map",
       "char": "\ue04e",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.hushed_tundra_l": {
+    "map.page.glass_dunes_r": {
       "font": "resona:map",
       "char": "\ue04f",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.hushed_tundra_r": {
+    "map.page.hollow_deep_l": {
       "font": "resona:map",
       "char": "\ue050",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.rustwood_l": {
+    "map.page.hollow_deep_r": {
       "font": "resona:map",
       "char": "\ue051",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.rustwood_r": {
+    "map.page.hushed_tundra_l": {
       "font": "resona:map",
       "char": "\ue052",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.whispering_fields_l": {
+    "map.page.hushed_tundra_r": {
       "font": "resona:map",
       "char": "\ue053",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.whispering_fields_r": {
+    "map.page.rustwood_l": {
       "font": "resona:map",
       "char": "\ue054",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.world_l": {
+    "map.page.rustwood_r": {
       "font": "resona:map",
       "char": "\ue055",
       "width": 153,
       "height": 192,
       "ascent": 39
     },
-    "map.page.world_r": {
+    "map.page.whispering_fields_l": {
       "font": "resona:map",
       "char": "\ue056",
+      "width": 153,
+      "height": 192,
+      "ascent": 39
+    },
+    "map.page.whispering_fields_r": {
+      "font": "resona:map",
+      "char": "\ue057",
+      "width": 153,
+      "height": 192,
+      "ascent": 39
+    },
+    "map.page.world_l": {
+      "font": "resona:map",
+      "char": "\ue058",
+      "width": 153,
+      "height": 192,
+      "ascent": 39
+    },
+    "map.page.world_r": {
+      "font": "resona:map",
+      "char": "\ue059",
       "width": 153,
       "height": 192,
       "ascent": 39
@@ -7891,276 +7912,437 @@
     },
     "map.tab.ashen_mire": {
       "font": "resona:map",
-      "char": "\ue057",
+      "char": "\ue05a",
       "width": 23,
       "height": 20,
       "ascent": -80
     },
     "map.tab.ashen_mire_locked": {
       "font": "resona:map",
-      "char": "\ue058",
+      "char": "\ue05b",
       "width": 23,
       "height": 20,
       "ascent": -80
     },
     "map.tab.ashen_mire_on": {
       "font": "resona:map",
-      "char": "\ue059",
+      "char": "\ue05c",
       "width": 23,
       "height": 20,
       "ascent": -80
     },
     "map.tab.fallen_belfry": {
       "font": "resona:map",
-      "char": "\ue05a",
+      "char": "\ue05d",
       "width": 23,
       "height": 20,
       "ascent": -124
     },
     "map.tab.fallen_belfry_locked": {
       "font": "resona:map",
-      "char": "\ue05b",
+      "char": "\ue05e",
       "width": 23,
       "height": 20,
       "ascent": -124
     },
     "map.tab.fallen_belfry_on": {
       "font": "resona:map",
-      "char": "\ue05c",
+      "char": "\ue05f",
       "width": 23,
       "height": 20,
       "ascent": -124
     },
     "map.tab.glass_dunes": {
       "font": "resona:map",
-      "char": "\ue05d",
+      "char": "\ue060",
       "width": 23,
       "height": 20,
       "ascent": -36
     },
     "map.tab.glass_dunes_locked": {
       "font": "resona:map",
-      "char": "\ue05e",
+      "char": "\ue061",
       "width": 23,
       "height": 20,
       "ascent": -36
     },
     "map.tab.glass_dunes_on": {
       "font": "resona:map",
-      "char": "\ue05f",
+      "char": "\ue062",
       "width": 23,
       "height": 20,
       "ascent": -36
     },
     "map.tab.hollow_deep": {
       "font": "resona:map",
-      "char": "\ue060",
+      "char": "\ue063",
       "width": 23,
       "height": 20,
       "ascent": -102
     },
     "map.tab.hollow_deep_locked": {
       "font": "resona:map",
-      "char": "\ue061",
+      "char": "\ue064",
       "width": 23,
       "height": 20,
       "ascent": -102
     },
     "map.tab.hollow_deep_on": {
       "font": "resona:map",
-      "char": "\ue062",
+      "char": "\ue065",
       "width": 23,
       "height": 20,
       "ascent": -102
     },
     "map.tab.hushed_tundra": {
       "font": "resona:map",
-      "char": "\ue063",
+      "char": "\ue066",
       "width": 23,
       "height": 20,
       "ascent": -58
     },
     "map.tab.hushed_tundra_locked": {
       "font": "resona:map",
-      "char": "\ue064",
+      "char": "\ue067",
       "width": 23,
       "height": 20,
       "ascent": -58
     },
     "map.tab.hushed_tundra_on": {
       "font": "resona:map",
-      "char": "\ue065",
+      "char": "\ue068",
       "width": 23,
       "height": 20,
       "ascent": -58
     },
     "map.tab.rustwood": {
       "font": "resona:map",
-      "char": "\ue066",
+      "char": "\ue069",
       "width": 23,
       "height": 20,
       "ascent": -14
     },
     "map.tab.rustwood_locked": {
       "font": "resona:map",
-      "char": "\ue067",
+      "char": "\ue06a",
       "width": 23,
       "height": 20,
       "ascent": -14
     },
     "map.tab.rustwood_on": {
       "font": "resona:map",
-      "char": "\ue068",
+      "char": "\ue06b",
       "width": 23,
       "height": 20,
       "ascent": -14
     },
     "map.tab.whispering_fields": {
       "font": "resona:map",
-      "char": "\ue069",
+      "char": "\ue06c",
       "width": 23,
       "height": 20,
       "ascent": 8
     },
     "map.tab.whispering_fields_locked": {
       "font": "resona:map",
-      "char": "\ue06a",
+      "char": "\ue06d",
       "width": 23,
       "height": 20,
       "ascent": 8
     },
     "map.tab.whispering_fields_on": {
       "font": "resona:map",
-      "char": "\ue06b",
+      "char": "\ue06e",
       "width": 23,
       "height": 20,
       "ascent": 8
     },
     "map.tab.world": {
       "font": "resona:map",
-      "char": "\ue06c",
+      "char": "\ue06f",
       "width": 23,
       "height": 20,
       "ascent": 30
     },
     "map.tab.world_on": {
       "font": "resona:map",
-      "char": "\ue06d",
+      "char": "\ue070",
       "width": 23,
       "height": 20,
       "ascent": 30
     },
     "map.title.ashen_mire": {
       "font": "resona:map",
-      "char": "\ue06e",
-      "width": 112,
+      "char": "\ue071",
+      "width": 91,
       "height": 19,
       "ascent": 29
+    },
+    "map.title.ashen_mire_level_0": {
+      "font": "resona:map",
+      "char": "\ue072",
+      "width": 33,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.ashen_mire_name_0": {
+      "font": "resona:map",
+      "char": "\ue073",
+      "width": 30,
+      "height": 9,
+      "ascent": 24
     },
     "map.title.fallen_belfry": {
       "font": "resona:map",
-      "char": "\ue06f",
-      "width": 140,
+      "char": "\ue074",
+      "width": 114,
       "height": 19,
       "ascent": 29
+    },
+    "map.title.fallen_belfry_level_0": {
+      "font": "resona:map",
+      "char": "\ue075",
+      "width": 39,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.fallen_belfry_name_0": {
+      "font": "resona:map",
+      "char": "\ue076",
+      "width": 41,
+      "height": 9,
+      "ascent": 24
+    },
+    "map.title.fallen_belfry_name_1": {
+      "font": "resona:map",
+      "char": "\ue077",
+      "width": 8,
+      "height": 9,
+      "ascent": 24
     },
     "map.title.glass_dunes": {
       "font": "resona:map",
-      "char": "\ue070",
-      "width": 125,
+      "char": "\ue078",
+      "width": 101,
       "height": 19,
       "ascent": 29
+    },
+    "map.title.glass_dunes_level_0": {
+      "font": "resona:map",
+      "char": "\ue079",
+      "width": 35,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.glass_dunes_name_0": {
+      "font": "resona:map",
+      "char": "\ue07a",
+      "width": 39,
+      "height": 9,
+      "ascent": 24
     },
     "map.title.hollow_deep": {
       "font": "resona:map",
-      "char": "\ue071",
-      "width": 123,
+      "char": "\ue07b",
+      "width": 101,
       "height": 19,
       "ascent": 29
+    },
+    "map.title.hollow_deep_level_0": {
+      "font": "resona:map",
+      "char": "\ue07c",
+      "width": 34,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.hollow_deep_name_0": {
+      "font": "resona:map",
+      "char": "\ue07d",
+      "width": 39,
+      "height": 9,
+      "ascent": 24
     },
     "map.title.hushed_tundra": {
       "font": "resona:map",
-      "char": "\ue072",
-      "width": 136,
-      "height": 19,
-      "ascent": 29
-    },
-    "map.title.rustwood": {
-      "font": "resona:map",
-      "char": "\ue073",
+      "char": "\ue07e",
       "width": 110,
       "height": 19,
       "ascent": 29
     },
-    "map.title.whispering_fields": {
+    "map.title.hushed_tundra_level_0": {
       "font": "resona:map",
-      "char": "\ue074",
-      "width": 138,
+      "char": "\ue07f",
+      "width": 34,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.hushed_tundra_name_0": {
+      "font": "resona:map",
+      "char": "\ue080",
+      "width": 41,
+      "height": 9,
+      "ascent": 24
+    },
+    "map.title.hushed_tundra_name_1": {
+      "font": "resona:map",
+      "char": "\ue081",
+      "width": 8,
+      "height": 9,
+      "ascent": 24
+    },
+    "map.title.rustwood": {
+      "font": "resona:map",
+      "char": "\ue082",
+      "width": 90,
       "height": 19,
       "ascent": 29
+    },
+    "map.title.rustwood_level_0": {
+      "font": "resona:map",
+      "char": "\ue083",
+      "width": 33,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.rustwood_name_0": {
+      "font": "resona:map",
+      "char": "\ue084",
+      "width": 30,
+      "height": 9,
+      "ascent": 24
+    },
+    "map.title.whispering_fields": {
+      "font": "resona:map",
+      "char": "\ue085",
+      "width": 112,
+      "height": 19,
+      "ascent": 29
+    },
+    "map.title.whispering_fields_level_0": {
+      "font": "resona:map",
+      "char": "\ue086",
+      "width": 28,
+      "height": 6,
+      "ascent": 22
+    },
+    "map.title.whispering_fields_name_0": {
+      "font": "resona:map",
+      "char": "\ue087",
+      "width": 41,
+      "height": 9,
+      "ascent": 24
+    },
+    "map.title.whispering_fields_name_1": {
+      "font": "resona:map",
+      "char": "\ue088",
+      "width": 17,
+      "height": 9,
+      "ascent": 24
     },
     "map.title.world": {
       "font": "resona:map",
-      "char": "\ue075",
-      "width": 73,
+      "char": "\ue089",
+      "width": 61,
       "height": 19,
       "ascent": 29
     },
-    "map.town.bellwarden_camp": {
+    "map.title.world_name_0": {
       "font": "resona:map",
-      "char": "\ue076",
-      "width": 65,
-      "height": 11,
-      "ascent": -65
+      "char": "\ue08a",
+      "width": 39,
+      "height": 9,
+      "ascent": 24
     },
-    "map.town.cogvale": {
+    "map.town.bellwarden_camp_0": {
       "font": "resona:map",
-      "char": "\ue077",
-      "width": 32,
-      "height": 11,
+      "char": "\ue08b",
+      "width": 41,
+      "height": 9,
+      "ascent": -66
+    },
+    "map.town.bellwarden_camp_1": {
+      "font": "resona:map",
+      "char": "\ue08c",
+      "width": 8,
+      "height": 9,
+      "ascent": -66
+    },
+    "map.town.cogvale_0": {
+      "font": "resona:map",
+      "char": "\ue08d",
+      "width": 25,
+      "height": 9,
       "ascent": -113
     },
-    "map.town.ember_ferry": {
+    "map.town.ember_ferry_0": {
       "font": "resona:map",
-      "char": "\ue078",
-      "width": 46,
-      "height": 11,
-      "ascent": -121
+      "char": "\ue08e",
+      "width": 35,
+      "height": 9,
+      "ascent": -122
     },
-    "map.town.hanging_village": {
+    "map.town.hanging_village_0": {
       "font": "resona:map",
-      "char": "\ue079",
-      "width": 56,
-      "height": 11,
+      "char": "\ue08f",
+      "width": 41,
+      "height": 9,
       "ascent": -105
     },
-    "map.town.last_landing": {
+    "map.town.hanging_village_1": {
       "font": "resona:map",
-      "char": "\ue07a",
-      "width": 66,
-      "height": 11,
-      "ascent": -104
+      "char": "\ue090",
+      "width": 2,
+      "height": 9,
+      "ascent": -105
     },
-    "map.town.lumen_harbor": {
+    "map.town.last_landing_0": {
       "font": "resona:map",
-      "char": "\ue07b",
-      "width": 46,
-      "height": 11,
-      "ascent": -121
+      "char": "\ue091",
+      "width": 41,
+      "height": 9,
+      "ascent": -105
     },
-    "map.town.oasis_caravanserai": {
+    "map.town.last_landing_1": {
       "font": "resona:map",
-      "char": "\ue07c",
-      "width": 76,
-      "height": 11,
-      "ascent": -109
+      "char": "\ue092",
+      "width": 10,
+      "height": 9,
+      "ascent": -105
     },
-    "map.town.reedpipe_village": {
+    "map.town.lumen_harbor_0": {
       "font": "resona:map",
-      "char": "\ue07d",
-      "width": 66,
-      "height": 11,
-      "ascent": -61
+      "char": "\ue093",
+      "width": 35,
+      "height": 9,
+      "ascent": -122
+    },
+    "map.town.oasis_caravanserai_0": {
+      "font": "resona:map",
+      "char": "\ue094",
+      "width": 41,
+      "height": 9,
+      "ascent": -110
+    },
+    "map.town.oasis_caravanserai_1": {
+      "font": "resona:map",
+      "char": "\ue095",
+      "width": 17,
+      "height": 9,
+      "ascent": -110
+    },
+    "map.town.reedpipe_village_0": {
+      "font": "resona:map",
+      "char": "\ue096",
+      "width": 41,
+      "height": 9,
+      "ascent": -62
+    },
+    "map.town.reedpipe_village_1": {
+      "font": "resona:map",
+      "char": "\ue097",
+      "width": 10,
+      "height": 9,
+      "ascent": -62
     },
     "menu.bg.achievements": {
       "font": "resona:menu",

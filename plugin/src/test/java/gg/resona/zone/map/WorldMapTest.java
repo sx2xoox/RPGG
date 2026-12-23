@@ -43,13 +43,14 @@ class WorldMapTest {
                     "map.tab." + v.id(), "map.tab." + v.id() + "_on"));
             if (!v.id().equals(MapViews.WORLD)) {
                 want.add("map.tab." + v.id() + "_locked");
-                want.add(views.regionName(v.id()).glyph());
+                views.regionName(v.id()).parts().forEach(q -> want.add(q.glyph()));
                 assertTrue(views.fog(v.id()).containsKey(v.id()), v.id() + " can be fogged on its own page");
                 assertTrue(views.fog(MapViews.WORLD).containsKey(v.id()), v.id() + " can be fogged on the world page");
             }
             views.fog(v.id()).values().forEach(l -> l.forEach(f -> want.add(f.glyph())));
         }
-        views.towns().values().forEach(t -> want.add(t.name().glyph()));
+        views.towns().values().forEach(t -> t.name().parts().forEach(q -> want.add(q.glyph())));
+        views.views().forEach(v -> views.title(v.id()).forEach(q -> want.add(q.glyph())));
         for (String pin : List.of("town", "waystone", "waystone_off", "landmark", "unknown", "secret", "lair", "lair_off", "rift")) {
             want.add("map.pin." + pin);
         }

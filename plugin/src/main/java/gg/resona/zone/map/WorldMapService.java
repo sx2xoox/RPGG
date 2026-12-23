@@ -1,7 +1,6 @@
 package gg.resona.zone.map;
 
 import gg.resona.ResonaPlugin;
-import gg.resona.core.text.Glyphs;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Palette;
 import gg.resona.core.text.Text;
@@ -53,8 +52,6 @@ public final class WorldMapService {
     public static final String GUIDE = "map:guide";
     private static final double ARRIVE = 12;
     private static final int WRAP = 26;
-    /** Height of a town's name plate, px. */
-    private static final int NAME_HEIGHT = 11;
 
     /** A drawn place. {@code id} is the argument of the guide command, or null when it cannot be a destination. */
     private static final class Pin extends PinLayout.Spot {
@@ -163,23 +160,13 @@ public final class WorldMapService {
             if (known(s, region)) return;
             for (MapViews.Placed f : pieces) page.fixed(f.glyph(), f.x(), null, stay);
         });
-        if (world) {
-            for (MapViews.View r : views.views()) {
-                MapViews.Placed name = views.regionName(r.id());
-                if (name == null || !known(s, r.id())) continue;
-                page.fixed(name.glyph(), name.x(), regionTip(s, r.id(), true), ClickEvent.changePage(pageNo.get(r.id())));
-            }
-        }
         List<Pin> pins = pins(p, s, v);
         for (MapViews.Town t : views.towns().values()) {
             if (!t.view().equals(v.id()) || !zones.hasDiscovered(s, t.id())) continue;
-            MapViews.Placed n = t.name();
-            PinLayout.clear(pins, n.x(), n.y(), Glyphs.get(n.glyph()).width(), NAME_HEIGHT);
+            MapViews.Label n = t.name();
+            PinLayout.clear(pins, n.x(), n.y(), n.width(), n.height());
         }
         PinLayout.settle(pins);
-        for (MapViews.Town t : views.towns().values()) {
-            if (t.view().equals(v.id()) && zones.hasDiscovered(s, t.id())) page.fixed(t.name().glyph(), t.name().x(), null, stay);
-        }
         String guided = guides.containsKey(p.getUniqueId()) ? guides.get(p.getUniqueId()).pin() : null;
         for (Pin pin : pins) {
             Component tip = pin.tip;
@@ -191,7 +178,20 @@ public final class WorldMapService {
             page.pin(pin.glyph, pin.x, pin.y, pin.height, HoverEvent.showText(tip), click);
         }
         self(page, p, v, stay);
-        page.fixed("map.title." + v.id(), views.titleX, world ? null : regionTip(s, v.id(), false), stay);
+        // names last: the own arrow must not cover them
+        if (world) {
+            for (MapViews.View r : views.views()) {
+                MapViews.Label name = views.regionName(r.id());
+                if (name == null || !known(s, r.id())) continue;
+                page.fixed(name.parts(), regionTip(s, r.id(), true), ClickEvent.changePage(pageNo.get(r.id())));
+            }
+        }
+        for (MapViews.Town t : views.towns().values()) {
+            if (t.view().equals(v.id()) && zones.hasDiscovered(s, t.id())) page.fixed(t.name().parts(), null, stay);
+        }
+        HoverEvent<?> about = world ? null : regionTip(s, v.id(), false);
+        page.fixed("map.title." + v.id(), views.titleX, about, stay);
+        page.fixed(views.title(v.id()), about, stay);
         for (MapViews.View t : views.views()) tab(page, s, v, t, pageNo);
         return page.build();
     }

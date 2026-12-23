@@ -38,8 +38,12 @@ public final class MapViews {
     public record Placed(String glyph, int x, int y) {
     }
 
+    /** A written name: its glyphs from left to right and the panel area they cover. */
+    public record Label(int x, int y, int width, int height, List<Placed> parts) {
+    }
+
     /** A town: the page that writes its name, its centre and the name plate. */
-    public record Town(String id, String view, double x, double z, Placed name) {
+    public record Town(String id, String view, double x, double z, Label name) {
     }
 
     public final int panelWidth, panelHeight;
@@ -50,7 +54,8 @@ public final class MapViews {
     private final Map<String, Town> towns = new LinkedHashMap<>();
     private final Map<String, String> lairs = new LinkedHashMap<>();
     private final Map<String, Map<String, List<Placed>>> fog = new LinkedHashMap<>();
-    private final Map<String, Placed> names = new LinkedHashMap<>();
+    private final Map<String, Label> names = new LinkedHashMap<>();
+    private final Map<String, List<Placed>> titles = new LinkedHashMap<>();
 
     private MapViews(ConfigurationSection y, JsonObject art) {
         panelWidth = y.getInt("panel.w");
@@ -75,17 +80,18 @@ public final class MapViews {
             JsonObject t = e.getValue().getAsJsonObject();
             JsonArray at = t.getAsJsonArray("at");
             towns.put(e.getKey(), new Town(e.getKey(), t.get("view").getAsString(), at.get(0).getAsDouble(),
-                    at.get(1).getAsDouble(), placed(t)));
+                    at.get(1).getAsDouble(), label(t)));
         }
         for (Map.Entry<String, JsonElement> e : art.getAsJsonObject("name").entrySet()) {
-            names.put(e.getKey(), placed(e.getValue().getAsJsonObject()));
+            names.put(e.getKey(), label(e.getValue().getAsJsonObject()));
+        }
+        for (Map.Entry<String, JsonElement> e : art.getAsJsonObject("title").entrySet()) {
+            titles.put(e.getKey(), parts(e.getValue().getAsJsonArray()));
         }
         for (Map.Entry<String, JsonElement> e : art.getAsJsonObject("fog").entrySet()) {
             Map<String, List<Placed>> regions = new LinkedHashMap<>();
             for (Map.Entry<String, JsonElement> r : e.getValue().getAsJsonObject().entrySet()) {
-                List<Placed> pieces = new ArrayList<>();
-                r.getValue().getAsJsonArray().forEach(p -> pieces.add(placed(p.getAsJsonObject())));
-                regions.put(r.getKey(), List.copyOf(pieces));
+                regions.put(r.getKey(), parts(r.getValue().getAsJsonArray()));
             }
             fog.put(e.getKey(), regions);
         }
@@ -93,6 +99,17 @@ public final class MapViews {
 
     private static Placed placed(JsonObject o) {
         return new Placed(o.get("glyph").getAsString(), o.get("x").getAsInt(), o.get("y").getAsInt());
+    }
+
+    private static List<Placed> parts(JsonArray a) {
+        List<Placed> out = new ArrayList<>();
+        a.forEach(p -> out.add(placed(p.getAsJsonObject())));
+        return List.copyOf(out);
+    }
+
+    private static Label label(JsonObject o) {
+        return new Label(o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("w").getAsInt(), o.get("h").getAsInt(),
+                parts(o.getAsJsonArray("parts")));
     }
 
     public static MapViews load(Reader views, Reader art) {
@@ -123,8 +140,13 @@ public final class MapViews {
     }
 
     /** Region name on the world page, or null. */
-    public Placed regionName(String region) {
+    public Label regionName(String region) {
         return names.get(region);
+    }
+
+    /** The lettering on a page's title plate. */
+    public List<Placed> title(String view) {
+        return titles.getOrDefault(view, List.of());
     }
 
     /** The page showing a zone in detail: its own, its town's or lair's, the fields for the harbor's sub-zones. */

@@ -50,6 +50,7 @@ def main():
             if not (6 <= px <= win["w"] - 6 and 6 <= py <= win["h"] - 6):
                 return
             im.alpha_composite(i, (max(0, round(win["x"] + px - i.width / 2)), round(win["y"] + py - i.height / 2 + dy)))
+        words = []
         for rid in fog:
             for p in art["fog"][vid].get(rid, []):
                 im.alpha_composite(g[p["glyph"].replace(".", "/")], (p["x"], p["y"]))
@@ -67,17 +68,23 @@ def main():
             if s["kind"] == "town" and (vid == "world" or s["region"] == vid):
                 put("map/pin/town", *s["at"][:2])
                 if vid != "world":
-                    put("map/town/" + s["id"], *s["at"][:2], dy=11)
+                    words += art["town"][s["id"]]["parts"]
         if vid == "world":
             for rid, v in cfg["views"].items():
                 if "label" in v and rid not in fog:
-                    put("map/name/" + rid, *v["label"])
+                    words += art["name"][rid]["parts"]
         put("map/self/3", *(view["center"]))
         t = g[f"map/title/{vid}"]
         im.alpha_composite(t, (win["x"] + 3, win["y"] + 3))
         for k, tid in enumerate(cfg["views"]):
-            im.alpha_composite(g[f"map/tab/{tid}" + ("_on" if tid == vid else "_locked" if tid in fog else "")], (6, 9 + 22 * k))
-        im.resize((im.width * args.scale, im.height * args.scale), Image.NEAREST).save(out / f"{vid}.png")
+            i = g[f"map/tab/{tid}" + ("_on" if tid == vid else "_locked" if tid in fog else "")]
+            im.alpha_composite(i.resize((21, 21), Image.NEAREST) if i.width > 60 else i, (6, 9 + 22 * k))
+        n = args.scale
+        im = im.resize((im.width * n, im.height * n), Image.NEAREST)
+        for p in words + art["title"][vid]:                    # nearest texel, as the client samples fonts
+            i = g[p["glyph"].replace(".", "/")]
+            im.alpha_composite(i.resize((i.width * n // mb.FINE, i.height * n // mb.FINE), Image.NEAREST), (p["x"] * n, p["y"] * n))
+        im.save(out / f"{vid}.png")
 
 
 main()

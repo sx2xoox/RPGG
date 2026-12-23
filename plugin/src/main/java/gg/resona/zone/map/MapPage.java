@@ -47,6 +47,12 @@ public final class MapPage {
         return this;
     }
 
+    /** Draws a row of such glyphs, each at its own place. */
+    public MapPage fixed(List<MapViews.Placed> parts, @Nullable HoverEvent<?> hover, @Nullable ClickEvent click) {
+        for (MapViews.Placed p : parts) fixed(p.glyph(), p.x(), hover, click);
+        return this;
+    }
+
     /** Draws a pin or marker centred on (px, py). Rows are 2 px apart. {@code h} = icon height. */
     public MapPage pin(String glyph, double px, double py, int h, @Nullable HoverEvent<?> hover, @Nullable ClickEvent click) {
         Glyphs.Glyph g = Glyphs.get(glyph);
