@@ -30,6 +30,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
@@ -131,8 +134,7 @@ public final class StanceController implements Listener {
         inStance.add(s.uuid());
         if (park >= 0) {
             HeldWeapon.park(s, weaponSlot);
-            p.getInventory().setHeldItemSlot(park);
-            showWeapon(s);
+            parkSelection(s);
         }
         p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_CHIME, Sound.Source.PLAYER, 1.0f, 1.25f));
         p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_BEACON_POWER_SELECT, Sound.Source.PLAYER, 0.25f, 1.8f));
@@ -172,9 +174,63 @@ public final class StanceController implements Listener {
     }
 
     /**
+     * Moves the selection to the parked slot and, on the wielder's own screen, the weapon with it: its real slot is
+     * drawn empty, so the hotbar never shows the weapon twice. The client writes a hand packet into the slot it has
+     * selected, hence the order; the first line undoes a number key pressed since F. Nothing changes on the server,
+     * and exit sends the real inventory. Not in creative, whose client could send the empty slot back as real.
+     */
+    private void parkSelection(PlayerSession s) {
+        Player p = s.player();
+        CasterState st = engine.state(s);
+        if (ownDisplay(p)) {
+            p.getInventory().setHeldItemSlot(st.stanceSlot());
+            p.sendEquipmentChange(p, EquipmentSlot.HAND, ItemStack.empty());
+        }
+        p.getInventory().setHeldItemSlot(st.parkSlot());
+        showWeapon(s);
+    }
+
+    /** Whether the wielder's own client gets the moved weapon. */
+    private static boolean ownDisplay(Player p) {
+        return !p.isDead() && p.getGameMode() != GameMode.CREATIVE && p.getGameMode() != GameMode.SPECTATOR;
+    }
+
+    private boolean parked(PlayerSession s) {
+        CasterState st = s == null ? null : s.attachment(CasterState.KEY);
+        return st != null && st.inStance() && st.parkSlot() >= 0;
+    }
+
+    /** The player's own inventory screen shows the moved weapon: the first click there ends the stance instead. */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onInventoryClick(InventoryClickEvent e) {
+        if (!(e.getWhoClicked() instanceof Player p) || e.getView().getType() != InventoryType.CRAFTING || !ownDisplay(p)) return;
+        PlayerSession s = plugin.sessions().get(p);
+        if (!parked(s)) return;
+        e.setCancelled(true);
+        Bukkit.getScheduler().runTask(plugin, () -> exit(s, true)); // after the click has been answered
+    }
+
+    /** Opening a menu or chest sent the client the real slots: move the weapon again once it is closed. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onInventoryClose(InventoryCloseEvent e) {
+        if (!(e.getPlayer() instanceof Player p) || !inStance.contains(p.getUniqueId())) return;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            PlayerSession s = plugin.sessions().get(p);
+            if (p.isOnline() && parked(s) && !menuOpen(p) && p.getInventory().getHeldItemSlot() == engine.state(s).parkSlot()) {
+                parkSelection(s);
+            }
+        });
+    }
+
+    private static boolean menuOpen(Player p) {
+        InventoryType t = p.getOpenInventory().getType();
+        return t != InventoryType.CRAFTING && t != InventoryType.CREATIVE;
+    }
+
+    /**
      * Shows the parked weapon in the hand by equipment packet (the parked slot is really empty).
      * The wielder's own client writes it into the parked slot, so first person and the hotbar show
-     * the weapon there while the real weapon stays in its slot; exit resyncs the parked slot empty.
+     * the weapon there while the real weapon stays in its slot (drawn empty, {@link #parkSelection}); exit resyncs the parked slot empty.
      * Never to the wielder in creative, whose inventory could send the copy back as a real item
      * (same rule as the off-hand shield display).
      */
@@ -186,7 +242,7 @@ public final class StanceController implements Listener {
         if (weapon == null || weapon.isEmpty()) return;
         ItemStack display = weapon.clone();
         for (Player viewer : p.getTrackedBy()) viewer.sendEquipmentChange(p, EquipmentSlot.HAND, display);
-        if (!p.isDead() && p.getGameMode() != GameMode.CREATIVE && p.getGameMode() != GameMode.SPECTATOR) {
+        if (ownDisplay(p) && !menuOpen(p)) {
             p.sendEquipmentChange(p, EquipmentSlot.HAND, display);
         }
     }
