@@ -207,7 +207,7 @@ burn:
 
 | 글리프 | 규격 | 용도 / 대체 |
 |---|---|---|
-| `font.damage.0` … `font.damage.9`, `comma`, `dot`, `k`, `m`, `b`, `plus`, `minus` | **완료.** 5×7 굵은 본체 + `ink.1` 외곽선 = 7×9(쉼표 7×10), 밝은 2톤 채움(틴트), 렌더러 −1px 자간. 소스 `resourcepack/sprites/font/damage/*.yml`, 선언 `resourcepack/glyphs/damage.yml` | 월드 피해 숫자. 없으면 `font.digits.*` 사용 |
+| `font.damage.<종류>.<글자>`, `font.damage.burst_s`/`burst_l` | **완료.** 종류 = 속성 6 · `crit` · `hurt` · `heal`. 7×11 기울임 숫자를 종류마다 색까지 칠해 만든다(`tools/pack/gen/damage_font.py`, docs/ART.md "전투 숫자") | 월드 피해·회복 숫자. 없으면 `font.digits.*` 사용 |
 | `font.digits.b` | 기존 `font.digits.*` 와 동일 규격 | 10억 단위 축약. 없으면 해당 숫자만 텍스트 대체 |
 | `icon.ui.crit` | 약 9×9, 방사형 별/파열, 밝은 금색 | 치명타 숫자 앞 표식. 없으면 생략 |
 | `icon.element.fire`, `frost`, `lightning`, `void`, `holy`, `physical` | 8~9px, 원소 팔레트 색 | 마법 원소 피해 숫자 앞 표식. 없으면 생략 |

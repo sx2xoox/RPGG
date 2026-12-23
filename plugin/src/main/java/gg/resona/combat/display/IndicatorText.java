@@ -1,6 +1,8 @@
 package gg.resona.combat.display;
 
+import gg.resona.combat.Element;
 import gg.resona.core.text.Glyphs;
+import gg.resona.core.text.Palette;
 import gg.resona.core.text.Space;
 import gg.resona.core.util.Formats;
 import net.kyori.adventure.text.Component;
@@ -8,18 +10,40 @@ import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 
+import java.util.Locale;
+
 /**
- * Renders damage numbers. Preference order:
- * <ol>
- *   <li>the dedicated damage font ({@code font.damage.*}, bold outlined digits, −1 px kerning),</li>
- *   <li>the HUD digit font ({@code font.digits.*}, drawn with −1 px kerning so outlines overlap),</li>
- *   <li>bold vanilla text, so the server stays readable before the pack is built.</li>
- * </ol>
- * Digit glyphs are white/two-tone and tinted with the element or feedback color.
+ * Renders combat numbers in the pack's slanted numerals ({@code font.damage.<look>.*}, coloured in full, see docs/ART.md
+ * "전투 숫자"). Without them it falls back to the HUD digit font, then to bold vanilla text, so the server stays readable
+ * before the pack is built.
  */
 public final class IndicatorText {
 
-    private static final String DAMAGE = "font.damage.";
+    /** Colouring of the numerals; {@code rims} outlines decide how far they overlap (KERN in damage_font.py). */
+    public enum Look {
+        PHYSICAL(1, Palette.TEXT), FIRE(1, TextColor.color(0xFF7A3D)), FROST(1, TextColor.color(0x8FDCFF)),
+        LIGHTNING(1, TextColor.color(0xFFE45C)), VOID(1, TextColor.color(0xA978FF)), HOLY(1, TextColor.color(0xFFF2B0)),
+        CRIT(2, Palette.PRIMARY), HURT(2, Palette.HP), HEAL(1, Palette.SUCCESS);
+
+        final int kerning;
+        final TextColor fallback;
+
+        Look(int rims, TextColor fallback) {
+            this.kerning = rims == 1 ? -3 : -4;
+            this.fallback = fallback;
+        }
+
+        String prefix() {
+            return "font.damage." + name().toLowerCase(Locale.ROOT) + ".";
+        }
+
+        /** Look of a hit of {@code element}. */
+        public static Look of(Element element) {
+            for (Look l : values()) if (l.name().equals(element.name())) return l;
+            return PHYSICAL;
+        }
+    }
+
     private static final String DIGITS = "font.digits.";
 
     private IndicatorText() {
@@ -56,24 +80,42 @@ public final class IndicatorText {
     }
 
     /** Number component in the best available pixel font, or bold fallback text. */
-    public static Component number(String s, TextColor color) {
-        if (drawable(DAMAGE, s)) return glyphs(DAMAGE, s, color, -1);
-        if (drawable(DIGITS, s)) return glyphs(DIGITS, s, color, -1);
-        return Component.text(s, color).decorate(TextDecoration.BOLD);
+    public static Component number(String s, Look look) {
+        if (drawable(look.prefix(), s)) return glyphs(look.prefix(), s, null, look.kerning);
+        if (drawable(DIGITS, s)) return glyphs(DIGITS, s, look.fallback, -1);
+        return Component.text(s, look.fallback).decorate(TextDecoration.BOLD);
+    }
+
+    /** Critical number on its jagged plate. The plate is drawn first and the pen stepped back over it. */
+    public static Component crit(String s) {
+        Look look = Look.CRIT;
+        Component num = number(s, look);
+        if (!drawable(look.prefix(), s)) return num;
+        int width = width(look.prefix(), s, look.kerning);
+        String plate = width > WIDE_CRIT ? "font.damage.burst_l" : "font.damage.burst_s";
+        if (!Glyphs.has(plate)) return num;
+        int over = Glyphs.get(plate).width() - width;
+        int left = over / 2;
+        return Component.text().append(Glyphs.get(plate).component())
+                .append(Space.of(-(width + over - left))).append(num).append(Space.of(over - left)).build();
+    }
+
+    /** Numbers wider than this take the long plate. */
+    private static final int WIDE_CRIT = 36;
+
+    static int width(String prefix, String s, int kerning) {
+        int w = 0;
+        for (int i = 0; i < s.length(); i++) w += Glyphs.get(prefix + suffix(s.charAt(i))).width() + (i > 0 ? kerning : 0);
+        return w;
     }
 
     private static Component glyphs(String prefix, String s, TextColor color, int kerning) {
         TextComponent.Builder b = Component.text();
         for (int i = 0; i < s.length(); i++) {
             if (i > 0 && kerning != 0) b.append(Space.of(kerning));
-            b.append(Glyphs.get(prefix + suffix(s.charAt(i))).component(color));
+            var g = Glyphs.get(prefix + suffix(s.charAt(i)));
+            b.append(color == null ? g.component() : g.component(color));
         }
         return b.build();
-    }
-
-    /** Optional prefix glyph (crit burst, element icon) followed by a 1 px gap; empty when absent from the pack. */
-    public static Component glyphOrEmpty(String name) {
-        if (!Glyphs.has(name)) return Component.empty();
-        return Component.empty().append(Glyphs.get(name).component()).append(Space.of(1));
     }
 }

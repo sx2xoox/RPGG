@@ -11,49 +11,65 @@ items:
   weapon/whip_fields:
     type: model
     model: weapon3d/whip_fields
-    textures: {"0": {sprite: item/weapon3d/whip_fields}, particle: {sprite: item/weapon_c/whip_fields}}
+    textures: {"0": {sprite: item/weapon3d/whip_fields}, particle: {sprite: item/weapon_c/whip_fields}, "1": {sprite: item/weapon3d/whip_fields_strike}}
+    strike_fp: [weapon3d/whip_fields_strike_fp0, weapon3d/whip_fields_strike_fp1, weapon3d/whip_fields_strike_fp2, weapon3d/whip_fields_strike_fp3, weapon3d/whip_fields_strike_fp4, weapon3d/whip_fields_strike_fp5, weapon3d/whip_fields_strike_fp6]
+    strike_tp: [weapon3d/whip_fields_strike_tp0, weapon3d/whip_fields_strike_tp1, weapon3d/whip_fields_strike_tp2, weapon3d/whip_fields_strike_tp3, weapon3d/whip_fields_strike_tp4, weapon3d/whip_fields_strike_tp5, weapon3d/whip_fields_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_fields}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_rustwood:
     type: model
     model: weapon3d/whip_rustwood
-    textures: {"0": {sprite: item/weapon3d/whip_rustwood}, particle: {sprite: item/weapon_c/whip_rustwood}}
+    textures: {"0": {sprite: item/weapon3d/whip_rustwood}, particle: {sprite: item/weapon_c/whip_rustwood}, "1": {sprite: item/weapon3d/whip_rustwood_strike}}
+    strike_fp: [weapon3d/whip_rustwood_strike_fp0, weapon3d/whip_rustwood_strike_fp1, weapon3d/whip_rustwood_strike_fp2, weapon3d/whip_rustwood_strike_fp3, weapon3d/whip_rustwood_strike_fp4, weapon3d/whip_rustwood_strike_fp5, weapon3d/whip_rustwood_strike_fp6]
+    strike_tp: [weapon3d/whip_rustwood_strike_tp0, weapon3d/whip_rustwood_strike_tp1, weapon3d/whip_rustwood_strike_tp2, weapon3d/whip_rustwood_strike_tp3, weapon3d/whip_rustwood_strike_tp4, weapon3d/whip_rustwood_strike_tp5, weapon3d/whip_rustwood_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_rustwood}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_dunes:
     type: model
     model: weapon3d/whip_dunes
-    textures: {"0": {sprite: item/weapon3d/whip_dunes}, particle: {sprite: item/weapon_c/whip_dunes}}
+    textures: {"0": {sprite: item/weapon3d/whip_dunes}, particle: {sprite: item/weapon_c/whip_dunes}, "1": {sprite: item/weapon3d/whip_dunes_strike}}
+    strike_fp: [weapon3d/whip_dunes_strike_fp0, weapon3d/whip_dunes_strike_fp1, weapon3d/whip_dunes_strike_fp2, weapon3d/whip_dunes_strike_fp3, weapon3d/whip_dunes_strike_fp4, weapon3d/whip_dunes_strike_fp5, weapon3d/whip_dunes_strike_fp6]
+    strike_tp: [weapon3d/whip_dunes_strike_tp0, weapon3d/whip_dunes_strike_tp1, weapon3d/whip_dunes_strike_tp2, weapon3d/whip_dunes_strike_tp3, weapon3d/whip_dunes_strike_tp4, weapon3d/whip_dunes_strike_tp5, weapon3d/whip_dunes_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_dunes}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_tundra:
     type: model
     model: weapon3d/whip_tundra
-    textures: {"0": {sprite: item/weapon3d/whip_tundra}, particle: {sprite: item/weapon_c/whip_tundra}}
+    textures: {"0": {sprite: item/weapon3d/whip_tundra}, particle: {sprite: item/weapon_c/whip_tundra}, "1": {sprite: item/weapon3d/whip_tundra_strike}}
+    strike_fp: [weapon3d/whip_tundra_strike_fp0, weapon3d/whip_tundra_strike_fp1, weapon3d/whip_tundra_strike_fp2, weapon3d/whip_tundra_strike_fp3, weapon3d/whip_tundra_strike_fp4, weapon3d/whip_tundra_strike_fp5, weapon3d/whip_tundra_strike_fp6]
+    strike_tp: [weapon3d/whip_tundra_strike_tp0, weapon3d/whip_tundra_strike_tp1, weapon3d/whip_tundra_strike_tp2, weapon3d/whip_tundra_strike_tp3, weapon3d/whip_tundra_strike_tp4, weapon3d/whip_tundra_strike_tp5, weapon3d/whip_tundra_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_tundra}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_mire:
     type: model
     model: weapon3d/whip_mire
-    textures: {"0": {sprite: item/weapon3d/whip_mire}, particle: {sprite: item/weapon_c/whip_mire}}
+    textures: {"0": {sprite: item/weapon3d/whip_mire}, particle: {sprite: item/weapon_c/whip_mire}, "1": {sprite: item/weapon3d/whip_mire_strike}}
+    strike_fp: [weapon3d/whip_mire_strike_fp0, weapon3d/whip_mire_strike_fp1, weapon3d/whip_mire_strike_fp2, weapon3d/whip_mire_strike_fp3, weapon3d/whip_mire_strike_fp4, weapon3d/whip_mire_strike_fp5, weapon3d/whip_mire_strike_fp6]
+    strike_tp: [weapon3d/whip_mire_strike_tp0, weapon3d/whip_mire_strike_tp1, weapon3d/whip_mire_strike_tp2, weapon3d/whip_mire_strike_tp3, weapon3d/whip_mire_strike_tp4, weapon3d/whip_mire_strike_tp5, weapon3d/whip_mire_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_mire}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_deep:
     type: model
     model: weapon3d/whip_deep
-    textures: {"0": {sprite: item/weapon3d/whip_deep}, particle: {sprite: item/weapon_c/whip_deep}}
+    textures: {"0": {sprite: item/weapon3d/whip_deep}, particle: {sprite: item/weapon_c/whip_deep}, "1": {sprite: item/weapon3d/whip_deep_strike}}
+    strike_fp: [weapon3d/whip_deep_strike_fp0, weapon3d/whip_deep_strike_fp1, weapon3d/whip_deep_strike_fp2, weapon3d/whip_deep_strike_fp3, weapon3d/whip_deep_strike_fp4, weapon3d/whip_deep_strike_fp5, weapon3d/whip_deep_strike_fp6]
+    strike_tp: [weapon3d/whip_deep_strike_tp0, weapon3d/whip_deep_strike_tp1, weapon3d/whip_deep_strike_tp2, weapon3d/whip_deep_strike_tp3, weapon3d/whip_deep_strike_tp4, weapon3d/whip_deep_strike_tp5, weapon3d/whip_deep_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_deep}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_belfry:
     type: model
     model: weapon3d/whip_belfry
-    textures: {"0": {sprite: item/weapon3d/whip_belfry}, particle: {sprite: item/weapon_c/whip_belfry}}
+    textures: {"0": {sprite: item/weapon3d/whip_belfry}, particle: {sprite: item/weapon_c/whip_belfry}, "1": {sprite: item/weapon3d/whip_belfry_strike}}
+    strike_fp: [weapon3d/whip_belfry_strike_fp0, weapon3d/whip_belfry_strike_fp1, weapon3d/whip_belfry_strike_fp2, weapon3d/whip_belfry_strike_fp3, weapon3d/whip_belfry_strike_fp4, weapon3d/whip_belfry_strike_fp5, weapon3d/whip_belfry_strike_fp6]
+    strike_tp: [weapon3d/whip_belfry_strike_tp0, weapon3d/whip_belfry_strike_tp1, weapon3d/whip_belfry_strike_tp2, weapon3d/whip_belfry_strike_tp3, weapon3d/whip_belfry_strike_tp4, weapon3d/whip_belfry_strike_tp5, weapon3d/whip_belfry_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_belfry}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/whip_resonant:
     type: model
     model: weapon3d/whip_resonant
-    textures: {"0": {sprite: item/weapon3d/whip_resonant}, particle: {sprite: item/weapon_c/whip_resonant}}
+    textures: {"0": {sprite: item/weapon3d/whip_resonant}, particle: {sprite: item/weapon_c/whip_resonant}, "1": {sprite: item/weapon3d/whip_resonant_strike}}
+    strike_fp: [weapon3d/whip_resonant_strike_fp0, weapon3d/whip_resonant_strike_fp1, weapon3d/whip_resonant_strike_fp2, weapon3d/whip_resonant_strike_fp3, weapon3d/whip_resonant_strike_fp4, weapon3d/whip_resonant_strike_fp5, weapon3d/whip_resonant_strike_fp6]
+    strike_tp: [weapon3d/whip_resonant_strike_tp0, weapon3d/whip_resonant_strike_tp1, weapon3d/whip_resonant_strike_tp2, weapon3d/whip_resonant_strike_tp3, weapon3d/whip_resonant_strike_tp4, weapon3d/whip_resonant_strike_tp5, weapon3d/whip_resonant_strike_tp6]
     icon: {sprite: item/weapon3d/icon/whip_resonant}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/chain_sickle_fields:
@@ -267,13 +283,17 @@ items:
   weapon/dune_thunder:
     type: model
     model: weapon3d/dune_thunder
-    textures: {"0": {sprite: item/weapon3d/dune_thunder}, particle: {sprite: item/weapon_c/icon/dune_thunder}}
+    textures: {"0": {sprite: item/weapon3d/dune_thunder}, particle: {sprite: item/weapon_c/icon/dune_thunder}, "1": {sprite: item/weapon3d/dune_thunder_strike}}
+    strike_fp: [weapon3d/dune_thunder_strike_fp0, weapon3d/dune_thunder_strike_fp1, weapon3d/dune_thunder_strike_fp2, weapon3d/dune_thunder_strike_fp3, weapon3d/dune_thunder_strike_fp4, weapon3d/dune_thunder_strike_fp5, weapon3d/dune_thunder_strike_fp6]
+    strike_tp: [weapon3d/dune_thunder_strike_tp0, weapon3d/dune_thunder_strike_tp1, weapon3d/dune_thunder_strike_tp2, weapon3d/dune_thunder_strike_tp3, weapon3d/dune_thunder_strike_tp4, weapon3d/dune_thunder_strike_tp5, weapon3d/dune_thunder_strike_tp6]
     icon: {sprite: item/weapon3d/icon/dune_thunder}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/breaking_note:
     type: model
     model: weapon3d/breaking_note
-    textures: {"0": {sprite: item/weapon3d/breaking_note}, particle: {sprite: item/weapon_c/icon/breaking_note}}
+    textures: {"0": {sprite: item/weapon3d/breaking_note}, particle: {sprite: item/weapon_c/icon/breaking_note}, "1": {sprite: item/weapon3d/breaking_note_strike}}
+    strike_fp: [weapon3d/breaking_note_strike_fp0, weapon3d/breaking_note_strike_fp1, weapon3d/breaking_note_strike_fp2, weapon3d/breaking_note_strike_fp3, weapon3d/breaking_note_strike_fp4, weapon3d/breaking_note_strike_fp5, weapon3d/breaking_note_strike_fp6]
+    strike_tp: [weapon3d/breaking_note_strike_tp0, weapon3d/breaking_note_strike_tp1, weapon3d/breaking_note_strike_tp2, weapon3d/breaking_note_strike_tp3, weapon3d/breaking_note_strike_tp4, weapon3d/breaking_note_strike_tp5, weapon3d/breaking_note_strike_tp6]
     icon: {sprite: item/weapon3d/icon/breaking_note}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/mire_reaper:

@@ -68,6 +68,7 @@ final class Sketch {
         String c = color(n, p.color());
         String loose = KEEP.contains(n) ? n : null;
         int few = loose == null ? 0 : Math.clamp(Math.round(p.count() * Math.max(1, p.points()) * 0.4), 3, SCATTER_MAX);
+        if ("SNOWFLAKE".equals(n)) few = Math.max(2, few / 3);      // the client draws these flakes large
         double r = Math.max(0.3, p.radius());
         Fx.Book b = switch (p.shape()) {
             case RING, WAVE -> flat("wave", c, r, p.y());

@@ -274,6 +274,20 @@ public final class FxPlayer {
 
     /** Mark on an affected entity. */
     public void hit(Fx.Hit spec, LivingEntity e) {
+        hit(spec, e, 0);
+    }
+
+    /** The hit's drawing, {@code delay} ticks from now (a whip's tip still on its way); on the spot where a body fell meanwhile. */
+    void hit(Fx.Hit spec, LivingEntity e, int delay) {
+        if (delay > 0) {
+            if (spec == null) return;
+            Location was = e.getLocation().add(0, e.getHeight() * 0.5, 0);
+            later(delay, () -> {
+                if (e.isValid()) hit(spec, e, 0);
+                else if (spec.flash() != null) play(spec.flash(), was, null, null);
+            });
+            return;
+        }
         if (spec == null || !e.isValid()) return;
         BoundingBox box = e.getBoundingBox();
         Location c = box.getCenter().toLocation(e.getWorld());
@@ -326,7 +340,7 @@ public final class FxPlayer {
                 LivingEntity t = ctx.primary();
                 Location to = t != null && t.isValid() && t != p ? TargetFinder.center(t) : ctx.origin().clone().add(0, 1, 0);
                 if (to.getWorld() == null || !to.getWorld().equals(p.getWorld())) return;
-                link(b, hand(p, b.look().side() == 0 ? 0.35 : b.look().side()), to);
+                link(b, hand(p, b.forward() > 0 ? b.forward() : 0.7, b.look().side() == 0 ? 0.35 : b.look().side()), to);
             };
             if (b.delay() > 0) later(b.delay(), run);
             else run.run();
@@ -336,9 +350,20 @@ public final class FxPlayer {
     }
 
     /** Where a line leaves the caster: beside and a little ahead of the body, clear of the first-person camera. */
-    static Location hand(Player p, double side) {
+    static Location hand(Player p, double ahead, double side) {
         Vector f = Geometry.horizontal(p.getLocation().getYaw());
-        return p.getLocation().add(f.getX() * 0.7 - f.getZ() * side, 1.05, f.getZ() * 0.7 + f.getX() * side);
+        return p.getLocation().add(f.getX() * ahead - f.getZ() * side, 1.05, f.getZ() * ahead + f.getX() * side);
+    }
+
+    /**
+     * From where a drawing of {@code caster} starts (it stands beside the body, at the whip's tip) to {@code to}: a
+     * line drawn parallel to the aim would miss what it hits.
+     */
+    static Vector converge(Player caster, Fx.Book b, Location to) {
+        Vector f = Geometry.horizontal(caster.getLocation().getYaw());
+        double ahead = b.forward() + b.look().ahead(), side = b.look().side();
+        Location from = caster.getLocation().add(f.getX() * ahead - f.getZ() * side, b.y(), f.getZ() * ahead + f.getX() * side);
+        return to.toVector().subtract(from.toVector());
     }
 
     /**

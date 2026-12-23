@@ -33,6 +33,7 @@ public final class ActionExecutor {
     private final SessionRegistry sessions;
     private final TargetFinder targets;
     private final FxPlayer fx;
+    private final WhipMotion whip;
     private final SkillRuntime runtime;
     private final SplittableRandom random = new SplittableRandom();
     private SkillModifiers modifiers = SkillModifiers.NONE;
@@ -42,6 +43,7 @@ public final class ActionExecutor {
         this.sessions = sessions;
         this.targets = targets;
         this.fx = fx;
+        this.whip = new WhipMotion(fx);
         this.runtime = runtime;
     }
 
@@ -60,16 +62,27 @@ public final class ActionExecutor {
         return targets;
     }
 
+    WhipMotion whip() {
+        return whip;
+    }
+
     public FxPlayer fx() {
         return fx;
     }
 
     /** Runs actions in order. Stops quietly when the caster left. */
     public void run(List<SkillAction> actions, SkillContext ctx) {
+        for (SkillAction a : actions) {                           // the whip leaves first: hits listed above it wait for its tip
+            if (a instanceof SkillAction.Drawn d && d.arm() && ctx.valid()) lashOut(d, ctx);
+        }
         for (SkillAction a : actions) {
             if (!ctx.valid()) return;
             run(a, ctx);
         }
+    }
+
+    private void lashOut(SkillAction.Drawn d, SkillContext ctx) {
+        whip.strike(sessions.active(ctx.caster()), WhipMotion.ticks(d.book()));
     }
 
     private void run(SkillAction action, SkillContext ctx) {
@@ -111,8 +124,17 @@ public final class ActionExecutor {
             case SkillAction.Sound s -> fx.sound(s.spec(), ctx);
             case SkillAction.Show s -> runtime.show(s, ctx);
             case SkillAction.Drawn d -> {
-                if (d.arm()) ctx.caster().swingMainHand();
-                fx.play(d.book(), ctx);
+                if (d.arm()) {
+                    ctx.caster().swingMainHand();
+                    lashOut(d, ctx);
+                }
+                if (d.book().name().startsWith("lash") && !d.book().look().link() && ctx.direction() != null) {
+                    Player p = ctx.caster();
+                    Vector aim = ctx.direction().clone().normalize().multiply(d.book().look().length() + 1);
+                    fx.play(d.book(), p.getLocation(), FxPlayer.converge(p, d.book(), p.getEyeLocation().add(aim)), p);
+                } else {
+                    fx.play(d.book(), ctx);
+                }
             }
             case SkillAction.Rain r -> fx.rain(r, FxPlayer.anchor(r.book().at(), ctx), ctx.direction());
             case SkillAction.Rubble r -> fx.rubble(r, FxPlayer.anchor(r.at(), ctx), ctx.direction());
@@ -289,7 +311,7 @@ public final class ActionExecutor {
                     .build();
             DamageResult r = combat.deal(req);
             if (r.applied()) {
-                fx.hit(d.hit(), e);
+                fx.hit(d.hit(), e, d.dot() ? 0 : whip.landing(ctx.caster()));
                 if (!d.basic()) modifiers.skillHit(ctx.caster(), ctx.skill(), e);
             }
         }

@@ -101,7 +101,9 @@ items:
   weapon/mire_boatman_weapon:
     type: model
     model: weapon3d/mire_boatman_weapon
-    textures: {"0": {sprite: item/weapon3d/mire_boatman_weapon}, particle: {sprite: item/weapon3d/icon/mire_boatman_weapon}}
+    textures: {"0": {sprite: item/weapon3d/mire_boatman_weapon}, particle: {sprite: item/weapon3d/icon/mire_boatman_weapon}, "1": {sprite: item/weapon3d/mire_boatman_weapon_strike}}
+    strike_fp: [weapon3d/mire_boatman_weapon_strike_fp0, weapon3d/mire_boatman_weapon_strike_fp1, weapon3d/mire_boatman_weapon_strike_fp2, weapon3d/mire_boatman_weapon_strike_fp3, weapon3d/mire_boatman_weapon_strike_fp4, weapon3d/mire_boatman_weapon_strike_fp5, weapon3d/mire_boatman_weapon_strike_fp6]
+    strike_tp: [weapon3d/mire_boatman_weapon_strike_tp0, weapon3d/mire_boatman_weapon_strike_tp1, weapon3d/mire_boatman_weapon_strike_tp2, weapon3d/mire_boatman_weapon_strike_tp3, weapon3d/mire_boatman_weapon_strike_tp4, weapon3d/mire_boatman_weapon_strike_tp5, weapon3d/mire_boatman_weapon_strike_tp6]
     icon: {sprite: item/weapon3d/icon/mire_boatman_weapon}
     icon_contexts: [gui, fixed, on_shelf]
   weapon/tightrope_troupe_weapon:

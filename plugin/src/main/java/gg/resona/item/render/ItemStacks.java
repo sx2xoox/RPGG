@@ -39,6 +39,9 @@ public final class ItemStacks {
         return m == null ? Material.PAPER : m;
     }
 
+    /** Cooldown group of whips: their item models play the strike off it (gg.resona.clazz.engine.WhipMotion). */
+    public static final Key WHIP_GROUP = Key.key("resona", "whip_strike");
+
     public static ItemStack base(ItemDef def, int amount) {
         return ItemStack.of(material(def), Math.clamp(amount, 1, def.stackSize()));
     }
@@ -119,7 +122,11 @@ public final class ItemStacks {
                     .cooldownGroup(cooldownGroup(c)).build());
         } else {
             s.unsetData(DataComponentTypes.CONSUMABLE);
-            s.unsetData(DataComponentTypes.USE_COOLDOWN);
+            if (def.weaponType() == gg.resona.item.model.WeaponType.WHIP) {
+                s.setData(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(0.35f).cooldownGroup(WHIP_GROUP).build());
+            } else {
+                s.unsetData(DataComponentTypes.USE_COOLDOWN);
+            }
         }
     }
 

@@ -1974,3 +1974,23 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 오라클은 `--class cantor)` 
   일시 정지·설정, 사망 화면, 추방 화면). 결과는 `resourcepack/build/screens/polish/art/impl/g2`·`g3`.
   공용 상자에서 클라이언트가 5분쯤 지나 메모리 부족으로 죽어서, 같은 단계를 짧은 두 부분 `_menus`·`_vanilla`
   (출력 `g2_menus`·`g2_vanilla` …)로도 만든다.
+
+## 전투 숫자
+
+- `tools/pack/gen/damage_font.py` 가 7x11 손그림 마스크 하나로 기울어진 숫자를 만든다. 색을 입히는(tint) 방식이 아니라 종류마다
+  따로 칠한다: 속성 여섯 가지, 치명타(`crit`), 내가 입은 피해(`hurt`), 회복(`heal`). 글리프 이름은 `font.damage.<종류>.<글자>`.
+- 치명타는 뾰족한 판(`font.damage.burst_s`/`burst_l`)을 뒤에 깐다. 판을 먼저 그리고 펜을 되돌려 숫자를 얹는다.
+- 숫자끼리는 `KERN` 만큼 겹친다. `IndicatorText.Look` 의 값과 같아야 한다.
+- 움직임은 `IndicatorMotion`: 적중은 좌우로 번갈아 튀고, 치명타는 내리꽂히고, 내 피해는 가라앉고, 회복은 떠오른다.
+
+## 채찍 휘두르기
+
+- 채찍은 평소 감겨 있다가 칠 때 풀려 뻗는다. 자세 7장을 `band_e.py` 의 `STRIKE` 에 (앞, 위) 좌표로 그리고,
+  팔이 도는 각도(`FP_TILT`, `TP_LIFT`)만큼 되돌려 1인칭·3인칭 모델을 따로 만든다(`<id>_strike_fp0..6`, `_tp0..6`, 전용 아틀라스 `<id>_strike`).
+- 휘두른 사람의 화면은 아이템 재사용 대기(`minecraft:cooldown`, 묶음 `resona:whip_strike`)로 자세를 고른다. 인벤토리는 건드리지 않는다.
+  다른 사람에게는 장비 패킷의 `custom_model_data` 문자열 `strike_<n>` 으로 보낸다(`WhipMotion`).
+- 새 채찍은 `band_e.coil()` 로 그리면 자세가 저절로 만들어진다.
+- 모션과 스킬의 박자: 전체 길이의 2/7 에서 채찍이 끝까지 뻗는다(`WhipMotion.REACH` = `items.py` 의 `STRIKE_ENDS`). `lash` 그림의
+  터지는 장면도 세 번째 장(2틱)이고, 적중 섬광은 끝이 닿을 때까지 기다린다. 스킬의 터짐·고리는 `delay: 2`(사슬은 3)로 맞춘다.
+- 채찍 스킬은 선을 그리는 `drawn` 에 `arm: true` 를 단다. 빠지면 감긴 채로 이펙트만 나간다(`WhipMotionTest` 가 막는다).
+  대상에게 잇는 사슬은 `actions` 에 둔다. `on_cast` 의 기준점은 시전자라서 뒤로 그려진다.

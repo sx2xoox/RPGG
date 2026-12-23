@@ -96,11 +96,81 @@ COIL = [(0, 0), (1.7, 0.5), (3.7, -0.4), (5.3, -2.6), (5.6, -5.4), (4.2, -8.0), 
 
 
 def coil_x(k):
+    if _STRIKE is not None:
+        return 8.0
     return 8.0 + 1.0 * math.sin(math.pi * min(1.0, k * 2.4)) - 1.5 * max(0.0, k - 0.42)
+
+
+# ---- the strike: while the whip lashes out, the coiled thong is replaced by these poses, one per tick (docs/ART.md
+# "채찍 휘두르기"). World plane (forward, up) from the ferrule; the hand itself turns during the swing, so each pose is
+# turned back by the hand's pitch at that tick, separately for first person (the hand tips forward) and third person
+# (the arm lifts).
+STRIKE = [
+    [(0, 0), (-1, 5), (-4, 10), (-9, 13), (-15, 13), (-20, 10), (-23, 5)],                      # thrown back overhead
+    [(0, 0), (2, 6), (6, 11), (12, 13), (17, 11), (18, 7), (15, 4), (10, 4)],                   # the loop rolls forward
+    [(0, 0), (6, 4), (13, 6.5), (20, 7), (26, 5), (27, 2), (24, 0.6)],
+    [(0, 0), (9, 1.4), (18, 1.7), (25, 1.2), (31, 0.2)],                                        # full reach: the crack
+    [(0, 0), (8, 0.4), (16, 1.6), (22, -0.6), (28, -3.4)],
+    [(0, 0), (6, -1.4), (11, -1.2), (16, -5), (20, -10), (24, -10.5)],                          # falls and is drawn in
+    [(0, 0), (3.4, -0.6), (6.6, -4), (7.6, -9), (4.6, -13), (0, -13.6), (-3, -10.6), (-2.6, -7)],
+]
+FP_TILT = (78, 78, 72, 60, 42, 24, 6)
+TP_LIFT = (84, 80, 62, 44, 28, 14, 0)
+_STRIKE = None
+
+
+def strike_points(frame, first):
+    t = math.radians(FP_TILT[frame] + 20 if first else TP_LIFT[frame])
+    c, s = math.cos(t), math.sin(t)
+    pts = []
+    for f, u in STRIKE[frame]:
+        if first:
+            hf, hu = f * c - u * s, f * s + u * c
+            pts.append((8 - hf, 5 + hu))
+        else:
+            pts.append(fu(f * c + u * s, -f * s + u * c))
+    k = 1.0
+    while any(not -12.5 <= v <= 28.4 for z, y in pts for v in (8 + (z - 8) * k, 5 + (y - 5) * k)):
+        k -= 0.02
+    return [(8 + (z - 8) * k, 5 + (y - 5) * k) for z, y in pts]
+
+
+def strikes(fn):
+    """Every strike pose of a whip drawn by ``fn``: [(suffix, model)], first person then third person."""
+    global _STRIKE
+    out = []
+    try:
+        for first in (True, False):
+            for i in range(len(STRIKE)):
+                _STRIKE = strike_points(i, first)
+                out.append((f"_strike_{'fp' if first else 'tp'}{i}", fn()[0]))
+    finally:
+        _STRIKE = None
+    return out
+
+
+def resample(ctrl, n):
+    """n points evenly spaced along the smooth curve through ``ctrl``."""
+    fine = catmull(ctrl, step=0.2)
+    acc = [0.0]
+    for a, b in zip(fine, fine[1:]):
+        acc.append(acc[-1] + math.dist(a, b))
+    out, j = [], 0
+    for i in range(n):
+        d = acc[-1] * i / (n - 1)
+        while j < len(fine) - 2 and acc[j + 1] < d:
+            j += 1
+        k = (d - acc[j]) / max(acc[j + 1] - acc[j], 1e-9)
+        out.append(tuple(fine[j][q] + (fine[j + 1][q] - fine[j][q]) * min(1, k) for q in (0, 1)))
+    return out
 
 
 def coil(m, mat_at, t0=1.5, t1=0.6, step=1.75, name="thong", emission=0, xk=1.0, over=0.32):
     pts = catmull([fu(*p) for p in COIL], step=step)
+    if _STRIKE is not None:                      # fewer, longer links; ornaments keep counting along the coil's points
+        n = len(pts)
+        lay(m, resample(_STRIKE, 17), t0, t1, mat_at, xs=coil_x, name=name, emission=emission, xk=xk, over=over)
+        return resample(_STRIKE, n)
     lay(m, pts, t0, t1, mat_at, xs=coil_x, name=name, emission=emission, xk=xk, over=over)
     return pts
 

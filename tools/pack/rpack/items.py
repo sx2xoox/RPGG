@@ -277,6 +277,8 @@ def build_items(ctx: BuildContext):
                         "fallback": {"type": "minecraft:model", "model": states[0]},
                     },
                 }
+        if d.get("strike_fp") or d.get("strike_tp"):
+            root = _strike(ctx, where, ident, d, dict(tex_map), root)
         if d.get("icon"):
             iimg = ctx.resolve_image(d["icon"], f"{where} icon")
             if iimg is not None:
@@ -312,6 +314,39 @@ def build_items(ctx: BuildContext):
         ids.append(ident)
     ctx.manifest["item_models"] = sorted(f"{NS}:{i}" for i in ids)
     ctx.manifest["item_models_dim"] = sorted(f"{NS}:{i}" for i in dimmed)
+
+
+#: Share of the strike after which each pose ends: thrown back fast, full reach at 2/7 (WhipMotion.REACH), drawn in slower.
+STRIKE_ENDS = (0.09, 0.18, 0.28, 0.5, 0.67, 0.83, 0.999)
+
+
+def _strike(ctx, where, ident, d, tex_map, rest):
+    """``strike_fp`` / ``strike_tp``: the poses of a lashing weapon, first and third person. The wielder's own
+    client plays them off the item cooldown (gg.resona.clazz.engine.WhipMotion sets it), other viewers get the pose by
+    name in ``custom_model_data.strings[0]`` ("strike_<n>") of the equipment packet."""
+    refs = {}
+    for view in ("fp", "tp"):
+        refs[view] = []
+        for n, src in enumerate(d.get(f"strike_{view}") or []):
+            p = ctx.rp / "models" / f"{src}.json"
+            if not p.exists():
+                ctx.error(f"{where}: missing 3D model resourcepack/models/{src}.json (strike_{view} {n})")
+                return rest
+            m = {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if k not in STRIP_MODEL_KEYS}
+            m["textures"] = dict(tex_map)
+            _validate_elements(ctx, f"{where} strike_{view} {n}", m)
+            ctx.put_json(f"assets/{NS}/models/item/{ident}_strike_{view}{n}.json", m)
+            refs[view].append({"type": "minecraft:model", "model": f"{NS}:item/{ident}_strike_{view}{n}"})
+    n = len(refs["fp"])
+    if n != len(refs["tp"]) or n != len(STRIKE_ENDS):
+        ctx.error(f"{where}: strike_fp and strike_tp need {len(STRIKE_ENDS)} poses each")
+        return rest
+    own = lambda poses: {"type": "minecraft:range_dispatch", "property": "minecraft:cooldown", "fallback": rest,
+                         "entries": [{"threshold": round(1 - STRIKE_ENDS[i], 4), "model": poses[i]} for i in reversed(range(n))]}
+    seen = {"type": "minecraft:select", "property": "minecraft:custom_model_data", "index": 0, "fallback": own(refs["tp"]),
+            "cases": [{"when": f"strike_{i}", "model": refs["tp"][i]} for i in range(n)]}
+    return {"type": "minecraft:select", "property": "minecraft:display_context", "fallback": seen,
+            "cases": [{"when": ["firstperson_righthand", "firstperson_lefthand"], "model": own(refs["fp"])}]}
 
 
 def _cmd_overlays(ctx, where, spec):

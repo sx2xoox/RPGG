@@ -608,12 +608,12 @@ lasher:
         strikes:
           - factor: 1.0
             slash:
-              - {book: lash_a, color: legendary, scale: 4.2, y: 1.15, forward: 0.6, side: 0.3, aim: 1}
+              - {book: lash_a, color: legendary, scale: 4.2, y: 1.2, forward: 1.2, side: 0.3, aim: 1}
             sounds:
               - {sound: entity.fishing_bobber.throw, volume: 0.7, pitch: 1.7, at: caster}
           - factor: 1.0
             slash:
-              - {book: lash_b, color: legendary, scale: 4.2, y: 1.15, forward: 0.6, side: 0.3, aim: 1}
+              - {book: lash_b, color: legendary, scale: 4.2, y: 1.2, forward: 1.2, side: 0.3, aim: 1}
             sounds:
               - {sound: entity.fishing_bobber.throw, volume: 0.7, pitch: 1.9, at: caster}
         tip_sounds:

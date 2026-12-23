@@ -91,6 +91,7 @@ final class SwingAttack {
         if (flat.lengthSquared() < 1e-6) flat = Geometry.horizontal(p.getLocation().getYaw());
         List<Hit> hits = sw.shape() == WeaponFamily.Swing.Shape.LINE ? lineHits(p, sw, look) : coneHits(p, sw, flat);
 
+        exec.whip().strike(s, WhipMotion.POSES);
         WeaponFamily.Swing.Strike strike = null;
         if (sw.strikes().isEmpty()) {
             for (Fx.Sound snd : sw.sounds()) exec.fx().sound(snd, p.getLocation());
@@ -100,7 +101,10 @@ final class SwingAttack {
             st.lastStrikeAt = now;
             strike = sw.strikes().get(step);
             for (Fx.Sound snd : strike.sounds()) exec.fx().sound(snd, p.getLocation());
-            for (Fx.Book b : strike.books()) exec.fx().play(reachOf(p, sw, b, look, hits), p.getLocation(), look, p);
+            for (Fx.Book b : strike.books()) {
+                if (sw.shape() == WeaponFamily.Swing.Shape.LINE) lash(p, sw, b, look, hits);
+                else exec.fx().play(b, p.getLocation(), look, p);
+            }
         }
         if (hits.isEmpty()) return true;
 
@@ -130,7 +134,7 @@ final class SwingAttack {
                     .build();
             DamageResult r = combat.deal(req);
             if (!r.applied()) continue;
-            exec.fx().hit(tip && sw.tipHit() != null ? sw.tipHit() : sw.hit(), h.target());
+            exec.fx().hit(tip && sw.tipHit() != null ? sw.tipHit() : sw.hit(), h.target(), exec.whip().landing(p));
             if (strike != null) {
                 if (!landed) for (Fx.Sound snd : strike.hitSounds()) exec.fx().sound(snd, TargetFinder.center(h.target()));
                 landed = true;
@@ -253,15 +257,20 @@ final class SwingAttack {
         return out.size() > sw.maxTargets() ? List.copyOf(out.subList(0, sw.maxTargets())) : out;
     }
 
-    // ------------------------------------------------------------------ fx & combo bolt
-
-    /** A whip ends where it is stopped: at the wall or the last body it reached. */
-    private Fx.Book reachOf(Player p, WeaponFamily.Swing sw, Fx.Book b, Vector look, List<Hit> hits) {
-        if (sw.shape() != WeaponFamily.Swing.Shape.LINE) return b;
-        double len = hits.isEmpty() ? sw.reach() : Math.max(1.5, hits.getLast().distance() + 0.3);
-        RayTraceResult wall = p.getWorld().rayTraceBlocks(p.getEyeLocation(), look, len, FluidCollisionMode.NEVER, true);
-        if (wall != null) len = Math.max(1, wall.getHitPosition().distance(p.getEyeLocation().toVector()));
-        return b.with(b.look().size(b.look().wide(), b.look().tall(), Math.max(0.8, len - b.forward())));
+    /** A whip ends where it is stopped: draws a line attack from the hand to the last body it hit, else to the end of its reach or the first wall. */
+    private void lash(Player p, WeaponFamily.Swing sw, Fx.Book b, Vector look, List<Hit> hits) {
+        Location to;
+        if (hits.isEmpty()) {
+            RayTraceResult wall = p.getWorld().rayTraceBlocks(p.getEyeLocation(), look, sw.reach(), FluidCollisionMode.NEVER, true);
+            to = wall != null ? wall.getHitPosition().toLocation(p.getWorld())
+                    : p.getEyeLocation().add(look.clone().normalize().multiply(sw.reach()));
+        } else {
+            to = TargetFinder.center(hits.getLast().target());
+        }
+        Vector line = FxPlayer.converge(p, b, to);
+        double len = line.length();
+        if (len < 0.6) line = look;
+        exec.fx().play(b.with(b.look().size(b.look().wide(), b.look().tall(), Math.max(0.8, len))), p.getLocation(), line, p);
     }
 
     private void fireComboBolt(Player p, Combatant me, ClassDef cls, WeaponFamily fam, WeaponFamily.Bolt b, Vector look) {

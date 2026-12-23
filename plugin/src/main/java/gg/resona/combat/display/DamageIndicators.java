@@ -7,11 +7,8 @@ import gg.resona.combat.DamageRequest;
 import gg.resona.combat.DamageType;
 import gg.resona.combat.engine.CombatConfig;
 import gg.resona.core.text.Messages;
-import gg.resona.core.text.Palette;
-import gg.resona.core.text.Text;
 import gg.resona.core.util.Keys;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -38,8 +35,8 @@ import java.util.UUID;
 
 /**
  * Floating combat text. Each number is a client-interpolated {@link TextDisplay} visible only to the
- * involved players (attacker and victim), with a short pop → rise → fade animation driven by a single
- * ticker. Spam limits: a per-viewer cap on simultaneously visible numbers, a per-target cap and a
+ * involved players (attacker and victim). Each kind moves its own way ({@link IndicatorMotion}): hits jump out to
+ * alternating sides, criticals slam down onto their plate, own wounds sink, heals float up. A single ticker drives them. Spam limits: a per-viewer cap on simultaneously visible numbers, a per-target cap and a
  * minimum interval between damage-over-time numbers on the same target. Displays are non-persistent
  * and tagged {@link Keys#TRANSIENT}; leftovers are removed on chunk load and startup.
  */
@@ -51,14 +48,18 @@ public final class DamageIndicators {
     private static final Vector UP = new Vector(0, 1, 0);
     /** Distance in front of the victim's eyes for their own incoming numbers. */
     private static final double SELF_DISTANCE = 2.2;
-    private static final float SELF_SCALE = 0.75f;
+    private static final float SELF_SCALE = 0.6f;
 
     private enum Style {
-        NORMAL(0.85f), CRIT(1.25f), DOT(0.6f), HEAL(0.8f), TEXT(0.75f), INCOMING(0.85f);
+        NORMAL(0.8f, IndicatorMotion.HIT), CRIT(1.05f, IndicatorMotion.SLAM), DOT(0.5f, IndicatorMotion.TICK),
+        HEAL(0.75f, IndicatorMotion.FLOAT), HEAL_CRIT(1.0f, IndicatorMotion.FLOAT), TEXT(0.75f, IndicatorMotion.TICK),
+        INCOMING(0.8f, IndicatorMotion.SINK), INCOMING_CRIT(1.05f, IndicatorMotion.SINK);
         final float scale;
+        final IndicatorMotion motion;
 
-        Style(float scale) {
+        Style(float scale, IndicatorMotion motion) {
             this.scale = scale;
+            this.motion = motion;
         }
     }
 
@@ -67,15 +68,22 @@ public final class DamageIndicators {
         final UUID target;
         final List<UUID> viewers;
         final float scale;
-        final boolean crit;
+        final IndicatorMotion motion;
+        final float side;
+        final float lift;
+        final Quaternionf roll;
         int age;
 
-        Live(TextDisplay display, UUID target, List<UUID> viewers, float scale, boolean crit) {
+        Live(TextDisplay display, UUID target, List<UUID> viewers, float scale, IndicatorMotion motion, float side, float lift,
+             Quaternionf roll) {
             this.display = display;
             this.target = target;
             this.viewers = viewers;
             this.scale = scale;
-            this.crit = crit;
+            this.motion = motion;
+            this.side = side;
+            this.lift = lift;
+            this.roll = roll;
         }
     }
 
@@ -85,6 +93,9 @@ public final class DamageIndicators {
     private final Map<UUID, Integer> perViewer = new HashMap<>();
     private final Map<UUID, Integer> perTarget = new HashMap<>();
     private final Map<UUID, Integer> lastDot = new HashMap<>();
+    /** Half see-through. Opacity is a signed byte: staying below zero keeps the client's blend from passing through 0. */
+    private static final byte FADED = (byte) 130;
+    private boolean flip;
     private final SplittableRandom random = new SplittableRandom();
 
     public DamageIndicators(ResonaPlugin plugin, CombatService service) {
@@ -109,22 +120,14 @@ public final class DamageIndicators {
             text = Messages.get("combat.indicator.absorbed");
             style = Style.TEXT;
         } else if (target.isPlayer()) {
-            text = IndicatorText.number("-" + IndicatorText.format(amount), Palette.HP);
-            style = dot ? Style.DOT : crit ? Style.CRIT : Style.INCOMING;
+            text = IndicatorText.number("-" + IndicatorText.format(amount), IndicatorText.Look.HURT);
+            style = dot ? Style.DOT : crit ? Style.INCOMING_CRIT : Style.INCOMING;
+        } else if (crit) {
+            text = IndicatorText.crit(IndicatorText.format(amount));
+            style = Style.CRIT;
         } else {
-            TextColor color = Text.color(r.element().paletteName());
-            Component num = IndicatorText.number(IndicatorText.format(amount), crit ? Palette.PRIMARY : color);
-            if (crit) {
-                Component burst = IndicatorText.glyphOrEmpty("icon.ui.crit");
-                text = Component.empty().append(burst).append(num);
-                style = Style.CRIT;
-            } else if (r.element().isMagic() && !dot) {
-                text = Component.empty().append(IndicatorText.glyphOrEmpty(r.element().icon())).append(num);
-                style = Style.NORMAL;
-            } else {
-                text = num;
-                style = dot ? Style.DOT : Style.NORMAL;
-            }
+            text = IndicatorText.number(IndicatorText.format(amount), IndicatorText.Look.of(r.element()));
+            style = dot ? Style.DOT : Style.NORMAL;
         }
         spawn(target, viewers, text, style, crit);
     }
@@ -134,8 +137,8 @@ public final class DamageIndicators {
         if (!cfg.indicatorsEnabled() || amount < 1) return;
         List<Player> viewers = viewers(source, target);
         if (viewers.isEmpty()) return;
-        spawn(target, viewers, IndicatorText.number("+" + IndicatorText.format(amount), Palette.SUCCESS),
-                crit ? Style.CRIT : Style.HEAL, crit);
+        spawn(target, viewers, IndicatorText.number("+" + IndicatorText.format(amount), IndicatorText.Look.HEAL),
+                crit ? Style.HEAL_CRIT : Style.HEAL, crit);
     }
 
     public void dodge(Combatant attacker, Combatant target) {
@@ -195,14 +198,13 @@ public final class DamageIndicators {
             else shown.add(v);
         }
         if (!shown.isEmpty()) {
-            Location loc = te.getLocation().add(random.nextDouble(-0.35, 0.35), te.getHeight() + 0.15 + random.nextDouble(0, 0.25),
-                    random.nextDouble(-0.35, 0.35));
-            spawnDisplay(loc, te.getUniqueId(), shown, text, style.scale, crit);
+            Location loc = te.getLocation().add(random.nextDouble(-0.12, 0.12), te.getHeight() + 0.2, random.nextDouble(-0.12, 0.12));
+            spawnDisplay(loc, te.getUniqueId(), shown, text, style, style.scale, onTarget);
         }
         if (self != null) {
             // The victim's own numbers would sit inside their camera; show them in front of the view, low-left of
             // the crosshair (away from the held item), slightly smaller because they are closer than any target.
-            spawnDisplay(selfAnchor(self), te.getUniqueId(), List.of(self), text, style.scale * SELF_SCALE, crit);
+            spawnDisplay(selfAnchor(self), te.getUniqueId(), List.of(self), text, style, style.scale * SELF_SCALE, onTarget);
         }
     }
 
@@ -219,15 +221,20 @@ public final class DamageIndicators {
         return eye.add(offset);
     }
 
-    private void spawnDisplay(Location loc, UUID target, List<Player> shown, Component text, float scale, boolean crit) {
-        float start = scale * (crit ? 1.7f : 1.25f);
+    private void spawnDisplay(Location loc, UUID target, List<Player> shown, Component text, Style style, float scale, int row) {
+        IndicatorMotion motion = style.motion;
+        // several numbers on one target fan out: every other one to the other side, each a little higher
+        float side = ((flip = !flip) ? 1 : -1) * (float) (row == 0 ? random.nextDouble(0.75, 1.25) : random.nextDouble(1.5, 2.1)) * scale;
+        float lift = Math.min(row, 4) * 0.3f * scale;
+        Quaternionf roll = new Quaternionf().rotateZ((float) Math.toRadians(motion.tilt() * random.nextDouble(-1, 1)));
+        IndicatorMotion.Key first = motion.keys().getFirst();
         TextDisplay d = loc.getWorld().spawn(loc, TextDisplay.class, td -> {
             td.setPersistent(false);
             td.setVisibleByDefault(false);
             td.text(text);
             td.setBillboard(Display.Billboard.CENTER);
             td.setBackgroundColor(CLEAR);
-            td.setShadowed(true);
+            td.setShadowed(false);
             td.setSeeThrough(false);
             td.setAlignment(TextDisplay.TextAlignment.CENTER);
             td.setBrightness(new Display.Brightness(15, 15));
@@ -235,7 +242,7 @@ public final class DamageIndicators {
             td.setShadowRadius(0);
             td.setInterpolationDuration(0);
             td.setTeleportDuration(0);
-            td.setTransformation(transform(0, start));
+            td.setTransformation(transform(first, scale, side, lift, roll));
             td.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
             td.getPersistentDataContainer().set(INDICATOR, PersistentDataType.BYTE, (byte) 1);
         });
@@ -246,11 +253,13 @@ public final class DamageIndicators {
             perViewer.merge(v.getUniqueId(), 1, Integer::sum);
         }
         perTarget.merge(target, 1, Integer::sum);
-        live.add(new Live(d, target, ids, scale, crit));
+        live.add(new Live(d, target, ids, scale, motion, side, lift, roll));
     }
 
-    private static Transformation transform(float rise, float scale) {
-        return new Transformation(new Vector3f(0, rise, 0), IDENTITY, new Vector3f(scale, scale, scale), IDENTITY);
+    /** The transformation of a billboard text is applied in screen space: x is to the viewer's right. */
+    private static Transformation transform(IndicatorMotion.Key k, float scale, float side, float lift, Quaternionf roll) {
+        float z = scale * k.size();
+        return new Transformation(new Vector3f(side * k.x(), lift + k.y(), 0), roll, new Vector3f(z, z, z), IDENTITY);
     }
 
     /** Advances animations; called every tick. */
@@ -258,31 +267,25 @@ public final class DamageIndicators {
         int now = Bukkit.getCurrentTick();
         if (now % 200 == 0 && !lastDot.isEmpty()) lastDot.entrySet().removeIf(e -> now - e.getValue() > 200);
         if (live.isEmpty()) return;
-        int lifetime = service.config().indicatorLifetime();
+        int base = service.config().indicatorLifetime();
         Iterator<Live> it = live.iterator();
         while (it.hasNext()) {
             Live l = it.next();
             l.age++;
             TextDisplay d = l.display;
+            int lifetime = l.motion.lifetime(base);
             if (!d.isValid() || l.age >= lifetime) {
                 if (d.isValid()) d.remove();
                 release(l);
                 it.remove();
                 continue;
             }
-            if (l.age == 1) {
-                // Pop: shrink from the oversized spawn scale to the resting size.
-                d.setInterpolationDelay(0);
-                d.setInterpolationDuration(3);
-                d.setTransformation(transform(0.15f, l.scale * (l.crit ? 1.1f : 1f)));
-            } else if (l.age == 4) {
-                // Rise and shrink for the rest of the lifetime.
-                d.setInterpolationDelay(0);
-                d.setInterpolationDuration(Math.max(1, lifetime - 5));
-                d.setTransformation(transform(l.crit ? 1.0f : 0.8f, l.scale * 0.55f));
-            } else if (l.age == lifetime - 4) {
-                d.setTextOpacity((byte) 110);
-            }
+            IndicatorMotion.Key next = l.motion.at(l.age, lifetime);
+            if (next == null) continue;
+            d.setInterpolationDelay(0);
+            d.setInterpolationDuration(l.motion.duration(l.age, lifetime));
+            d.setTransformation(transform(next, l.scale, l.side, l.lift, l.roll));
+            if (next == l.motion.keys().getLast()) d.setTextOpacity(FADED);
         }
     }
 

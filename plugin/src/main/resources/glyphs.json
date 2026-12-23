@@ -1,123 +1,1089 @@
 {
   "glyphs": {
-    "font.damage.0": {
+    "font.damage.burst_l": {
       "font": "resona:damage",
       "char": "\ue000",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 72,
+      "height": 29,
+      "ascent": 20
     },
-    "font.damage.1": {
+    "font.damage.burst_s": {
       "font": "resona:damage",
       "char": "\ue001",
-      "width": 6,
-      "height": 9,
-      "ascent": 8
+      "width": 48,
+      "height": 27,
+      "ascent": 19
     },
-    "font.damage.2": {
+    "font.damage.crit.0": {
       "font": "resona:damage",
       "char": "\ue002",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.3": {
+    "font.damage.crit.1": {
       "font": "resona:damage",
       "char": "\ue003",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 12,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.4": {
+    "font.damage.crit.2": {
       "font": "resona:damage",
       "char": "\ue004",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.5": {
+    "font.damage.crit.3": {
       "font": "resona:damage",
       "char": "\ue005",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.6": {
+    "font.damage.crit.4": {
       "font": "resona:damage",
       "char": "\ue006",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.7": {
+    "font.damage.crit.5": {
       "font": "resona:damage",
       "char": "\ue007",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.8": {
+    "font.damage.crit.6": {
       "font": "resona:damage",
       "char": "\ue008",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 13,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.9": {
+    "font.damage.crit.7": {
       "font": "resona:damage",
       "char": "\ue009",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.b": {
+    "font.damage.crit.8": {
       "font": "resona:damage",
       "char": "\ue00a",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.comma": {
+    "font.damage.crit.9": {
       "font": "resona:damage",
       "char": "\ue00b",
-      "width": 5,
-      "height": 10,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.dot": {
+    "font.damage.crit.b": {
       "font": "resona:damage",
       "char": "\ue00c",
-      "width": 5,
-      "height": 9,
-      "ascent": 8
+      "width": 14,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.k": {
+    "font.damage.crit.comma": {
       "font": "resona:damage",
       "char": "\ue00d",
-      "width": 8,
-      "height": 9,
-      "ascent": 8
+      "width": 9,
+      "height": 18,
+      "ascent": 13
     },
-    "font.damage.m": {
+    "font.damage.crit.dot": {
       "font": "resona:damage",
       "char": "\ue00e",
       "width": 8,
-      "height": 9,
-      "ascent": 8
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.minus": {
+    "font.damage.crit.k": {
       "font": "resona:damage",
       "char": "\ue00f",
-      "width": 7,
-      "height": 9,
-      "ascent": 8
+      "width": 15,
+      "height": 16,
+      "ascent": 13
     },
-    "font.damage.plus": {
+    "font.damage.crit.m": {
       "font": "resona:damage",
       "char": "\ue010",
+      "width": 16,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.crit.minus": {
+      "font": "resona:damage",
+      "char": "\ue011",
+      "width": 11,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.crit.plus": {
+      "font": "resona:damage",
+      "char": "\ue012",
+      "width": 12,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.fire.0": {
+      "font": "resona:damage",
+      "char": "\ue013",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.1": {
+      "font": "resona:damage",
+      "char": "\ue014",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.2": {
+      "font": "resona:damage",
+      "char": "\ue015",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.3": {
+      "font": "resona:damage",
+      "char": "\ue016",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.4": {
+      "font": "resona:damage",
+      "char": "\ue017",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.5": {
+      "font": "resona:damage",
+      "char": "\ue018",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.6": {
+      "font": "resona:damage",
+      "char": "\ue019",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.7": {
+      "font": "resona:damage",
+      "char": "\ue01a",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.8": {
+      "font": "resona:damage",
+      "char": "\ue01b",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.9": {
+      "font": "resona:damage",
+      "char": "\ue01c",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.b": {
+      "font": "resona:damage",
+      "char": "\ue01d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.comma": {
+      "font": "resona:damage",
+      "char": "\ue01e",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.fire.dot": {
+      "font": "resona:damage",
+      "char": "\ue01f",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.k": {
+      "font": "resona:damage",
+      "char": "\ue020",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.m": {
+      "font": "resona:damage",
+      "char": "\ue021",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.minus": {
+      "font": "resona:damage",
+      "char": "\ue022",
       "width": 9,
-      "height": 9,
-      "ascent": 8
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.fire.plus": {
+      "font": "resona:damage",
+      "char": "\ue023",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.0": {
+      "font": "resona:damage",
+      "char": "\ue024",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.1": {
+      "font": "resona:damage",
+      "char": "\ue025",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.2": {
+      "font": "resona:damage",
+      "char": "\ue026",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.3": {
+      "font": "resona:damage",
+      "char": "\ue027",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.4": {
+      "font": "resona:damage",
+      "char": "\ue028",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.5": {
+      "font": "resona:damage",
+      "char": "\ue029",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.6": {
+      "font": "resona:damage",
+      "char": "\ue02a",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.7": {
+      "font": "resona:damage",
+      "char": "\ue02b",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.8": {
+      "font": "resona:damage",
+      "char": "\ue02c",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.9": {
+      "font": "resona:damage",
+      "char": "\ue02d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.b": {
+      "font": "resona:damage",
+      "char": "\ue02e",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.comma": {
+      "font": "resona:damage",
+      "char": "\ue02f",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.frost.dot": {
+      "font": "resona:damage",
+      "char": "\ue030",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.k": {
+      "font": "resona:damage",
+      "char": "\ue031",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.m": {
+      "font": "resona:damage",
+      "char": "\ue032",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.minus": {
+      "font": "resona:damage",
+      "char": "\ue033",
+      "width": 9,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.frost.plus": {
+      "font": "resona:damage",
+      "char": "\ue034",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.0": {
+      "font": "resona:damage",
+      "char": "\ue035",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.1": {
+      "font": "resona:damage",
+      "char": "\ue036",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.2": {
+      "font": "resona:damage",
+      "char": "\ue037",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.3": {
+      "font": "resona:damage",
+      "char": "\ue038",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.4": {
+      "font": "resona:damage",
+      "char": "\ue039",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.5": {
+      "font": "resona:damage",
+      "char": "\ue03a",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.6": {
+      "font": "resona:damage",
+      "char": "\ue03b",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.7": {
+      "font": "resona:damage",
+      "char": "\ue03c",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.8": {
+      "font": "resona:damage",
+      "char": "\ue03d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.9": {
+      "font": "resona:damage",
+      "char": "\ue03e",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.b": {
+      "font": "resona:damage",
+      "char": "\ue03f",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.comma": {
+      "font": "resona:damage",
+      "char": "\ue040",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.heal.dot": {
+      "font": "resona:damage",
+      "char": "\ue041",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.k": {
+      "font": "resona:damage",
+      "char": "\ue042",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.m": {
+      "font": "resona:damage",
+      "char": "\ue043",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.minus": {
+      "font": "resona:damage",
+      "char": "\ue044",
+      "width": 9,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.heal.plus": {
+      "font": "resona:damage",
+      "char": "\ue045",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.0": {
+      "font": "resona:damage",
+      "char": "\ue046",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.1": {
+      "font": "resona:damage",
+      "char": "\ue047",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.2": {
+      "font": "resona:damage",
+      "char": "\ue048",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.3": {
+      "font": "resona:damage",
+      "char": "\ue049",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.4": {
+      "font": "resona:damage",
+      "char": "\ue04a",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.5": {
+      "font": "resona:damage",
+      "char": "\ue04b",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.6": {
+      "font": "resona:damage",
+      "char": "\ue04c",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.7": {
+      "font": "resona:damage",
+      "char": "\ue04d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.8": {
+      "font": "resona:damage",
+      "char": "\ue04e",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.9": {
+      "font": "resona:damage",
+      "char": "\ue04f",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.b": {
+      "font": "resona:damage",
+      "char": "\ue050",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.comma": {
+      "font": "resona:damage",
+      "char": "\ue051",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.holy.dot": {
+      "font": "resona:damage",
+      "char": "\ue052",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.k": {
+      "font": "resona:damage",
+      "char": "\ue053",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.m": {
+      "font": "resona:damage",
+      "char": "\ue054",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.minus": {
+      "font": "resona:damage",
+      "char": "\ue055",
+      "width": 9,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.holy.plus": {
+      "font": "resona:damage",
+      "char": "\ue056",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.hurt.0": {
+      "font": "resona:damage",
+      "char": "\ue057",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.1": {
+      "font": "resona:damage",
+      "char": "\ue058",
+      "width": 12,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.2": {
+      "font": "resona:damage",
+      "char": "\ue059",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.3": {
+      "font": "resona:damage",
+      "char": "\ue05a",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.4": {
+      "font": "resona:damage",
+      "char": "\ue05b",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.5": {
+      "font": "resona:damage",
+      "char": "\ue05c",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.6": {
+      "font": "resona:damage",
+      "char": "\ue05d",
+      "width": 13,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.7": {
+      "font": "resona:damage",
+      "char": "\ue05e",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.8": {
+      "font": "resona:damage",
+      "char": "\ue05f",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.9": {
+      "font": "resona:damage",
+      "char": "\ue060",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.b": {
+      "font": "resona:damage",
+      "char": "\ue061",
+      "width": 14,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.comma": {
+      "font": "resona:damage",
+      "char": "\ue062",
+      "width": 9,
+      "height": 18,
+      "ascent": 13
+    },
+    "font.damage.hurt.dot": {
+      "font": "resona:damage",
+      "char": "\ue063",
+      "width": 8,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.k": {
+      "font": "resona:damage",
+      "char": "\ue064",
+      "width": 15,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.m": {
+      "font": "resona:damage",
+      "char": "\ue065",
+      "width": 16,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.minus": {
+      "font": "resona:damage",
+      "char": "\ue066",
+      "width": 11,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.hurt.plus": {
+      "font": "resona:damage",
+      "char": "\ue067",
+      "width": 12,
+      "height": 16,
+      "ascent": 13
+    },
+    "font.damage.lightning.0": {
+      "font": "resona:damage",
+      "char": "\ue068",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.1": {
+      "font": "resona:damage",
+      "char": "\ue069",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.2": {
+      "font": "resona:damage",
+      "char": "\ue06a",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.3": {
+      "font": "resona:damage",
+      "char": "\ue06b",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.4": {
+      "font": "resona:damage",
+      "char": "\ue06c",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.5": {
+      "font": "resona:damage",
+      "char": "\ue06d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.6": {
+      "font": "resona:damage",
+      "char": "\ue06e",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.7": {
+      "font": "resona:damage",
+      "char": "\ue06f",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.8": {
+      "font": "resona:damage",
+      "char": "\ue070",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.9": {
+      "font": "resona:damage",
+      "char": "\ue071",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.b": {
+      "font": "resona:damage",
+      "char": "\ue072",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.comma": {
+      "font": "resona:damage",
+      "char": "\ue073",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.lightning.dot": {
+      "font": "resona:damage",
+      "char": "\ue074",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.k": {
+      "font": "resona:damage",
+      "char": "\ue075",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.m": {
+      "font": "resona:damage",
+      "char": "\ue076",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.minus": {
+      "font": "resona:damage",
+      "char": "\ue077",
+      "width": 9,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.lightning.plus": {
+      "font": "resona:damage",
+      "char": "\ue078",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.0": {
+      "font": "resona:damage",
+      "char": "\ue079",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.1": {
+      "font": "resona:damage",
+      "char": "\ue07a",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.2": {
+      "font": "resona:damage",
+      "char": "\ue07b",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.3": {
+      "font": "resona:damage",
+      "char": "\ue07c",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.4": {
+      "font": "resona:damage",
+      "char": "\ue07d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.5": {
+      "font": "resona:damage",
+      "char": "\ue07e",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.6": {
+      "font": "resona:damage",
+      "char": "\ue07f",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.7": {
+      "font": "resona:damage",
+      "char": "\ue080",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.8": {
+      "font": "resona:damage",
+      "char": "\ue081",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.9": {
+      "font": "resona:damage",
+      "char": "\ue082",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.b": {
+      "font": "resona:damage",
+      "char": "\ue083",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.comma": {
+      "font": "resona:damage",
+      "char": "\ue084",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.physical.dot": {
+      "font": "resona:damage",
+      "char": "\ue085",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.k": {
+      "font": "resona:damage",
+      "char": "\ue086",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.m": {
+      "font": "resona:damage",
+      "char": "\ue087",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.minus": {
+      "font": "resona:damage",
+      "char": "\ue088",
+      "width": 9,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.physical.plus": {
+      "font": "resona:damage",
+      "char": "\ue089",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.0": {
+      "font": "resona:damage",
+      "char": "\ue08a",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.1": {
+      "font": "resona:damage",
+      "char": "\ue08b",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.2": {
+      "font": "resona:damage",
+      "char": "\ue08c",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.3": {
+      "font": "resona:damage",
+      "char": "\ue08d",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.4": {
+      "font": "resona:damage",
+      "char": "\ue08e",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.5": {
+      "font": "resona:damage",
+      "char": "\ue08f",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.6": {
+      "font": "resona:damage",
+      "char": "\ue090",
+      "width": 11,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.7": {
+      "font": "resona:damage",
+      "char": "\ue091",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.8": {
+      "font": "resona:damage",
+      "char": "\ue092",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.9": {
+      "font": "resona:damage",
+      "char": "\ue093",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.b": {
+      "font": "resona:damage",
+      "char": "\ue094",
+      "width": 12,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.comma": {
+      "font": "resona:damage",
+      "char": "\ue095",
+      "width": 7,
+      "height": 16,
+      "ascent": 12
+    },
+    "font.damage.void.dot": {
+      "font": "resona:damage",
+      "char": "\ue096",
+      "width": 6,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.k": {
+      "font": "resona:damage",
+      "char": "\ue097",
+      "width": 13,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.m": {
+      "font": "resona:damage",
+      "char": "\ue098",
+      "width": 14,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.minus": {
+      "font": "resona:damage",
+      "char": "\ue099",
+      "width": 9,
+      "height": 14,
+      "ascent": 12
+    },
+    "font.damage.void.plus": {
+      "font": "resona:damage",
+      "char": "\ue09a",
+      "width": 10,
+      "height": 14,
+      "ascent": 12
     },
     "font.digits.0": {
       "font": "resona:digits",
@@ -5922,86 +6888,79 @@
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.crit": {
-      "font": "resona:icons",
-      "char": "\ue0b6",
-      "width": 10,
-      "height": 9,
-      "ascent": 8
-    },
     "icon.ui.cross": {
       "font": "resona:icons",
-      "char": "\ue0b7",
+      "char": "\ue0b6",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.lock": {
       "font": "resona:icons",
-      "char": "\ue0b8",
+      "char": "\ue0b7",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.npc_banker": {
       "font": "resona:icons",
-      "char": "\ue0b9",
+      "char": "\ue0b8",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_blacksmith": {
       "font": "resona:icons",
-      "char": "\ue0ba",
+      "char": "\ue0b9",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_guard": {
       "font": "resona:icons",
-      "char": "\ue0bb",
+      "char": "\ue0ba",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_guide": {
       "font": "resona:icons",
-      "char": "\ue0bc",
+      "char": "\ue0bb",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_guild": {
       "font": "resona:icons",
-      "char": "\ue0bd",
+      "char": "\ue0bc",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_market": {
       "font": "resona:icons",
-      "char": "\ue0be",
+      "char": "\ue0bd",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_merchant": {
       "font": "resona:icons",
-      "char": "\ue0bf",
+      "char": "\ue0be",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_rift": {
       "font": "resona:icons",
-      "char": "\ue0c0",
+      "char": "\ue0bf",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_trainer": {
       "font": "resona:icons",
-      "char": "\ue0c1",
+      "char": "\ue0c0",
       "width": 10,
       "height": 9,
       "ascent": 8
@@ -6015,140 +6974,140 @@
     },
     "icon.ui.quest_available": {
       "font": "resona:icons",
-      "char": "\ue0c2",
+      "char": "\ue0c1",
       "width": 8,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_in_progress": {
       "font": "resona:icons",
-      "char": "\ue0c3",
+      "char": "\ue0c2",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_main_available": {
       "font": "resona:icons",
-      "char": "\ue0c4",
+      "char": "\ue0c3",
       "width": 14,
       "height": 13,
       "ascent": 12
     },
     "icon.ui.quest_main_in_progress": {
       "font": "resona:icons",
-      "char": "\ue0c5",
+      "char": "\ue0c4",
       "width": 14,
       "height": 13,
       "ascent": 12
     },
     "icon.ui.quest_main_turnin": {
       "font": "resona:icons",
-      "char": "\ue0c6",
+      "char": "\ue0c5",
       "width": 14,
       "height": 13,
       "ascent": 12
     },
     "icon.ui.quest_repeatable": {
       "font": "resona:icons",
-      "char": "\ue0c7",
+      "char": "\ue0c6",
       "width": 8,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_turnin": {
       "font": "resona:icons",
-      "char": "\ue0c8",
+      "char": "\ue0c7",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.rarity.common": {
       "font": "resona:icons",
-      "char": "\ue0c9",
+      "char": "\ue0c8",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.epic": {
       "font": "resona:icons",
-      "char": "\ue0ca",
+      "char": "\ue0c9",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.legendary": {
       "font": "resona:icons",
-      "char": "\ue0cb",
+      "char": "\ue0ca",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.mythic": {
       "font": "resona:icons",
-      "char": "\ue0cc",
+      "char": "\ue0cb",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.rare": {
       "font": "resona:icons",
-      "char": "\ue0cd",
+      "char": "\ue0cc",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.set": {
       "font": "resona:icons",
-      "char": "\ue0ce",
+      "char": "\ue0cd",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.uncommon": {
       "font": "resona:icons",
-      "char": "\ue0cf",
+      "char": "\ue0ce",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.socket_empty": {
       "font": "resona:icons",
-      "char": "\ue0d0",
+      "char": "\ue0cf",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.socket_filled": {
       "font": "resona:icons",
-      "char": "\ue0d1",
+      "char": "\ue0d0",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.star": {
       "font": "resona:icons",
-      "char": "\ue0d2",
+      "char": "\ue0d1",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.star_empty": {
       "font": "resona:icons",
-      "char": "\ue0d3",
+      "char": "\ue0d2",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.tier_dot": {
       "font": "resona:icons",
-      "char": "\ue0d4",
+      "char": "\ue0d3",
       "width": 6,
       "height": 5,
       "ascent": 6
     },
     "icon.ui.tier_dot_empty": {
       "font": "resona:icons",
-      "char": "\ue0d5",
+      "char": "\ue0d4",
       "width": 6,
       "height": 5,
       "ascent": 6

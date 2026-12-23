@@ -160,12 +160,54 @@ def build(ident, pal):
     return m, states, comment
 
 
+def lashes(d):
+    return d["family"] == "whip" and d["batch"] in ("c", "u")
+
+
+def strikes(ident, pal):
+    """The whip's strike poses, on an atlas of their own (texture "1")."""
+    import band_e
+    d = R.DESIGNS[ident]
+    models = []
+    for suffix, m in band_e.strikes(d["fn"]):
+        m.ident = ident + suffix
+        m.display = display(m, "whip")
+        if "_fp" in suffix:
+            m.display.update(HDISP.first_person(HDISP.STRIKE_HOLD, m.hold))
+        models.append(m)
+    models[0].share_atlas(models[1:], pal)
+    return models
+
+
+def write_strikes(ident, pal, preview_only):
+    models = strikes(ident, pal)
+    tiles = [render(m, pal, view=(0, 90, 0), scale=5) for m in models]
+    w, h = max(t.width for t in tiles) + 6, max(t.height for t in tiles) + 6
+    out = Image.new("RGBA", (w * 7, h * 2), (40, 36, 44, 255))
+    for i, t in enumerate(tiles):
+        out.alpha_composite(t, (i % 7 * w, i // 7 * h))
+    out.save(PREVIEW / f"{ident}_strike.png")
+    if preview_only:
+        return
+    for m in models:
+        j = m.to_json(f"resona:{TEX_DIR}/{ident}", CREDIT)
+        for e in j["elements"]:
+            for f in e["faces"].values():
+                f["texture"] = "#1"
+        j["textures"] = {"1": f"resona:{TEX_DIR}/{ident}_strike", "particle": f"resona:{TEX_DIR}/{ident}"}
+        (MODEL_DIR / f"{m.ident}.json").write_text(json.dumps(j, separators=(",", ":")) + "\n", encoding="utf-8")
+    (SPRITES / TEX_DIR / f"{ident}_strike.yml").write_text(models[0].sprite_text(f"{ident} - strike poses").replace(
+        "tools/pack/art/hero_weapons.py", "tools/pack/art/band_weapons.py"), encoding="utf-8")
+
+
 def write(ident, m, states, comment, pal, preview_only):
     rows, keys, sid = icon_of(ident)
     PREVIEW.mkdir(parents=True, exist_ok=True)
     HW.sheet(m, pal, rows, keys).save(PREVIEW / f"{ident}.png")
     for s in states:
         HW.sheet(s, pal).save(PREVIEW / f"{s.ident}.png")
+    if lashes(R.DESIGNS[ident]):
+        write_strikes(ident, pal, preview_only)
     if preview_only:
         return
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -221,6 +263,10 @@ def yml_entry(ident):
     part = d.get("particle") or d["icon"]
     lines = [f"  weapon/{ident}:", "    type: model", f"    model: weapon3d/{ident}",
              f'    textures: {{"0": {{sprite: {TEX_DIR}/{ident}}}, particle: {{sprite: {part}}}}}']
+    if lashes(d):
+        lines[3] = lines[3][:-1] + f', "1": {{sprite: {TEX_DIR}/{ident}_strike}}}}'
+        for view in ("fp", "tp"):
+            lines.append(f"    strike_{view}: [" + ", ".join(f"weapon3d/{ident}_strike_{view}{i}" for i in range(7)) + "]")
     if d["family"] == "bow":
         lines.append(f"    pulling: [weapon3d/{ident}_pulling_0, weapon3d/{ident}_pulling_1, weapon3d/{ident}_pulling_2]")
     lines += [f"    icon: {{sprite: {sid}}}", "    icon_contexts: [gui, fixed, on_shelf]"]

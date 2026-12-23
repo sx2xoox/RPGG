@@ -219,7 +219,7 @@ def gust_book(seed, sweep, mirror=False):
     """Wind off a fan: separate ribbons that peel apart instead of one solid blade."""
     out = []
     rng = np.random.default_rng(seed)
-    ribs = [(rng.uniform(-3, 3) + 17 * i, rng.uniform(.0, .16), rng.uniform(.82, 1.0), 9.5 - 1.1 * i) for i in range(6)]
+    ribs = [(rng.uniform(-3, 3) + 18 * i, rng.uniform(.0, .16), rng.uniform(.82, 1.0), 15 - 1.7 * i) for i in range(6)]
     for head, tail, er in ((.5, 0, 0), (.92, .02, .05), (1, .14, .15), (1, .32, .35), (1, .5, .55), (1, .68, .75), (1, .84, .9)):
         c = Canvas(ARC_W, ARC_H)
         r = RIM - c.y
@@ -654,7 +654,7 @@ def chain_book():
 def lash_book(seed, mirror=False):
     """Whip: a loop runs down the cord and snaps at the tip (left = hand, right = tip)."""
     out = []
-    for f, (pos, amp, trail, er) in enumerate(((.22, 34, 0, 0), (.55, 30, .3, 0), (.86, 18, .7, 0), (1.0, 3, 1, .05), (1.0, 5, .8, .35), (1.0, 7, .5, .6), (1.0, 8, .2, .82))):
+    for f, (pos, amp, trail, er) in enumerate(((.45, 34, .2, 0), (.82, 24, .6, 0), (1.0, 3, 1, .05), (1.0, 5, .8, .3), (1.0, 6, .6, .5), (1.0, 7, .4, .7), (1.0, 8, .2, .87))):
         c = Canvas(512, 112)
         u = c.x / 512
         reach = min(1, pos + .1)
@@ -675,14 +675,14 @@ def lash_book(seed, mirror=False):
                 tint(c, on & (gd < 1) & (u < reach - .03 * g), np.clip(.45 + .1 * g + .3 * (n - .5), 0, 1), (1 - gd) * (.6 - .1 * g) * trail * (1 - er) * smooth((n - .2) / .3) * np.clip(u / .15, 0, 1))
         tint(c, on & (d < 1.9), np.full_like(d, .45), np.clip(1.9 - d, 0, 1) * (1 - er))
         tint(c, on & (d < 1), np.where(c.y < mid, .05, .3), np.full_like(d, 1 - er) * (n > er * .8))
-        if f in (3, 4, 5):                        # the crack
+        if f in (2, 3, 4):                        # the crack, when the held whip is at full reach
             X, Y = c.x - 458, c.y - 56
             R, A = np.hypot(X, Y), np.arctan2(Y, X)
-            s = (1, .8, .5)[f - 3]
+            s = (1, .8, .5)[f - 2]
             star = R / (5 + 46 * s * np.abs(np.cos(A * 2 + .5)) ** 26 + 24 * s * np.abs(np.cos(A * 2 + 1.9)) ** 26)
             tint(c, star < 1, star * .3, np.full_like(star, 1 - er * .8))
-            e = np.abs(R - (16, 30, 44)[f - 3]) / 2.2
-            tint(c, e < 1, np.full_like(e, .25), (1 - e) * (.9, .7, .4)[f - 3])
+            e = np.abs(R - (16, 30, 44)[f - 2]) / 2.2
+            tint(c, e < 1, np.full_like(e, .25), (1 - e) * (.9, .7, .4)[f - 2])
         out.append(c.image())
     return [ImageOps.flip(im) for im in out] if mirror else out
 

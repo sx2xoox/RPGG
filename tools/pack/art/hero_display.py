@@ -84,6 +84,7 @@ def display_for(family, hold, grip_top=None):
 # tip leaning 20 degrees TOWARDS the eye, flat sideways, edge forward; the fist is at VANILLA_FIST. The earlier rule
 # ("same world direction as third person") leaned the blade 50 degrees away from the eye: foreshortened to a stub that
 # pointed at the crosshair. family -> (tilt toward the eye, outward lean, spin about the grip, scale, shift of the fist)
+STRIKE_HOLD = (20, 0, 0, 0.5, (0, 0, 0))      # whip strike poses in first person: stock like a vanilla sword
 VANILLA_FIST = (1.13, -0.87, -0.35)
 FIRST_PERSON = {
     "greatsword": (20, 0, 0, 0.36, (-0.6, 0, 0)),

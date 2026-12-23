@@ -40,7 +40,7 @@ from rpack.skins import build_npc_skins  # noqa: E402
 from rpack.ttf import build_ttf_fonts  # noqa: E402
 from rpack.validate import validate  # noqa: E402
 
-GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates", "gen.portraits", "gen.hud_dialogue", "gen.adventure", "gen.cosmetic_menus", "gen.activity", "gen.menus_extra", "gen.builds_menus", "gen.mob_sounds", "gen.mapbook"]
+GENERATORS = ["gen.emblem", "gen.tooltips", "gen.vanilla_hud", "gen.vanilla_gui", "gen.vanilla_widgets", "gen.digits", "gen.damage_font", "gen.menus", "gen.hud", "gen.gui_icons", "gen.screens", "gen.vanilla_stations", "gen.vanilla_panels", "gen.plates", "gen.portraits", "gen.hud_dialogue", "gen.adventure", "gen.cosmetic_menus", "gen.activity", "gen.menus_extra", "gen.builds_menus", "gen.mob_sounds", "gen.mapbook"]
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
