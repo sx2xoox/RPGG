@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "resona_client",
+  "version": "${version}",
+  "name": "RESONA",
+  "description": "RESONA 서버 전용 모드: 월드맵 키, 실시간 미니맵, 스킬 단축키",
+  "authors": ["RESONA"],
+  "icon": "assets/resona_client/icon.png",
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": { "client": ["gg.resona.client.ResonaClient"] },
+  "mixins": ["resona_client.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.4", "java": ">=25" }
+}

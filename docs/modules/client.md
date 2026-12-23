@@ -1,0 +1,39 @@
+# client: the optional client mod
+
+`client-mod/` is a Fabric mod for the server's Minecraft version; `gg.resona.client` in the plugin is its server half.
+Players without it lose nothing but the extras below, and the mod does nothing on servers that do not answer it.
+
+| | Without the mod | With the mod |
+|---|---|---|
+| World map | `/map`, main menu, at the upper edge | **M**, centred and enlarged (`MapView`), M closes it |
+| Skills | F (stance), then 1-5 | also R Z X C V directly, whenever a class weapon is held |
+| Skill bar | while in the stance | always with a class weapon, labelled with the player's own keys |
+| Skill window | 1-5 over an icon puts it on that slot | also the skill keys; **K** opens it |
+| Quests, main menu | commands, menus | **J**, **O** |
+| Minimap | - | upper right; **N** on/off, **B** zoom |
+
+All keys are ordinary key bindings (Options > Controls > RESONA), mouse buttons included.
+
+## Protocol (`resona:client`, raw bytes, `DataOutput` encoding)
+
+To the server: `0` hello (version, mod version, five key names; sent again when a key changes), `1` open (0 map, 1 skills,
+2 journal, 3 hub), `2` cast (slot), `3` assign (menu slot, bar slot). To the client: `0` welcome (version), `1` map (HUD
+on screen?, icons with position and, for players, entity id; twice a second when changed).
+
+- A changed message needs a new `VERSION` in `ClientProtocol` and `Wire`. A client with another version stays unlinked
+  and plays as without the mod.
+- The server trusts nothing: 30 messages a second, key names from a fixed list, and a cast goes through the same
+  `SkillService.cast` as the stance. No input during a cutscene, a conversation or a character screen.
+- Only what the player's own world map shows is sent. Hidden places are left out until found.
+
+## Minimap
+
+Drawn from the client's loaded chunks into one wrapping 256 px texture: six chunks a tick, each again every three seconds.
+Under a roof it shows the floor around the player at twice the scale.
+Icons come from the world map's painters: run `python3 tools/pack/client_assets.py` after changing them (needs a built pack).
+
+## Build and test
+
+    cd client-mod && JAVA_HOME=/opt/jdk25 ./gradlew build        # build/libs/resona-client-<version>.jar
+
+`mod: true` under `client:` in a `tools/client/session.py` script starts the QA client with Fabric and this jar.

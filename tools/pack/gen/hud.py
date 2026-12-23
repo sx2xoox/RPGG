@@ -447,14 +447,35 @@ KEY_DIGITS = {
     "5": ["###", "#..", "##.", "..#", "##."],
     "6": [".##", "#..", "###", "#.#", "###"],
 }
+KEY_LETTERS = {
+    "0": [".#.", "#.#", "#.#", "#.#", ".#."], "7": ["###", "..#", ".#.", ".#.", ".#."],
+    "8": [".#.", "#.#", ".#.", "#.#", ".#."], "9": [".##", "#.#", ".##", "..#", "##."],
+    "A": [".#.", "#.#", "###", "#.#", "#.#"], "B": ["##.", "#.#", "##.", "#.#", "##."],
+    "C": [".##", "#..", "#..", "#..", ".##"], "D": ["##.", "#.#", "#.#", "#.#", "##."],
+    "E": ["###", "#..", "##.", "#..", "###"], "F": ["###", "#..", "##.", "#..", "#.."],
+    "G": [".###", "#...", "#.##", "#..#", ".###"], "H": ["#.#", "#.#", "###", "#.#", "#.#"],
+    "I": ["###", ".#.", ".#.", ".#.", "###"], "J": ["..#", "..#", "..#", "#.#", ".#."],
+    "K": ["#.#", "#.#", "##.", "#.#", "#.#"], "L": ["#..", "#..", "#..", "#..", "###"],
+    "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"], "N": ["#..#", "##.#", "#.##", "#..#", "#..#"],
+    "O": [".##.", "#..#", "#..#", "#..#", ".##."], "P": ["##.", "#.#", "##.", "#..", "#.."],
+    "Q": [".##.", "#..#", "#..#", "#.#.", ".#.#"], "R": ["##.", "#.#", "##.", "#.#", "#.#"],
+    "S": [".##", "#..", ".#.", "..#", "##."], "T": ["###", ".#.", ".#.", ".#.", ".#."],
+    "U": ["#.#", "#.#", "#.#", "#.#", "###"], "V": ["#.#", "#.#", "#.#", "#.#", ".#."],
+    "W": ["#...#", "#...#", "#.#.#", "##.##", "#...#"], "X": ["#.#", "#.#", ".#.", "#.#", "#.#"],
+    "Y": ["#.#", "#.#", ".#.", ".#.", ".#."], "Z": ["###", "..#", ".#.", "#..", "###"],
+    # mouse buttons 3-5; any other key: three dots
+    **{f"M{n}": [m + "." + d for m, d in zip(["#...#", "##.##", "#.#.#", "#...#", "#...#"], KEY_DIGITS[str(n)])] for n in (3, 4, 5)},
+    "OTHER": [".....", ".....", "#.#.#", ".....", "....."],
+}
 KEY_W, KEY_H = 7, 8
 KEY_CANVAS_H = 23          # slot canvas (20) + 3 px overhang; tab drawn at rows 15..22
 
 
 def key_tab(pal, digit: str) -> Image.Image:
     cv = Canvas(SLOT, KEY_CANVAS_H, pal)
-    ox, oy = (SLOT - KEY_W) // 2, KEY_CANVAS_H - KEY_H
-    w, h = KEY_W, KEY_H
+    m = grid_mask(KEY_DIGITS.get(digit) or KEY_LETTERS[digit])
+    w, h = m.shape[1] + 4, KEY_H
+    ox, oy = (SLOT - w) // 2, KEY_CANVAS_H - KEY_H
     cv.hline(ox + 1, ox + w - 2, oy, "ink.1")
     cv.hline(ox + 1, ox + w - 2, oy + h - 1, "ink.1")
     cv.vline(ox, oy + 1, oy + h - 2, "ink.1")
@@ -462,9 +483,8 @@ def key_tab(pal, digit: str) -> Image.Image:
     cv.rect(ox + 1, oy + 1, ox + w - 2, oy + h - 2, "ink.3")
     cv.hline(ox + 1, ox + w - 2, oy + 1, "ink.4")
     cv.hline(ox + 1, ox + w - 2, oy + h - 2, "ink.2")
-    m = grid_mask(KEY_DIGITS[digit])
     for y in range(5):
-        for x in range(3):
+        for x in range(m.shape[1]):
             if m[y, x]:
                 cv.px(ox + 2 + x, oy + 1 + y, "gold.5" if y < 2 else "gold.4")
     return cv.image()
@@ -1023,8 +1043,8 @@ def build_all(pal) -> dict:
         put(f"hud.skill.cooldown_{k}", cooldown_overlay(pal, k), "skill")
     put("hud.skill.no_mana", tint_overlay(pal, "mp.0", 150), "skill")
     put("hud.skill.silenced", tint_overlay(pal, "vio.0", 165), "skill")
-    for d in KEY_DIGITS:
-        g[f"hud.skill.key_{d}"] = (key_tab(pal, d), "skill")
+    for d in (*KEY_DIGITS, *KEY_LETTERS):
+        g[f"hud.skill.key_{d.lower()}"] = (key_tab(pal, d), "skill")
     # status frames
     put("hud.status.frame_buff", status_frame(pal, "gold.4", "gold.2", "gold.1"), "status")
     put("hud.status.frame_buff_flash", status_frame(pal, "gold.5", "gold.4", "gold.3"), "status")

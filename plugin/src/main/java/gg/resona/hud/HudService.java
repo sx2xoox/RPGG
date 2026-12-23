@@ -133,6 +133,11 @@ public final class HudService {
         plugin.sync(() -> runtime.clearMarkers(player));
     }
 
+    /** Whether the player's HUD is on screen right now (no cutscene, character screen ...). */
+    public boolean showing(Player player) {
+        return runtime.showing(player);
+    }
+
     /** Every marker with its current place, for map screens (main thread). */
     public List<MarkerView> markerViews(Player player) {
         return runtime.markerViews(player);

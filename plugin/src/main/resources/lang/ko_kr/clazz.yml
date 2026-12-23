@@ -278,6 +278,7 @@ clazz:
       max_rank: "<c:gold>최고 순위</c:gold>"
       need_level: "<c:warning>순위 <rank> · 레벨 <level> 필요</c:warning>"
       need_points: "<c:warning>순위 <rank> · 스킬 포인트 <cost> 필요</c:warning>"
+      hint_key: "<c:success><keys> · 그 칸에 바로 장착</c:success>"
       hint_pick: "<c:muted>좌클릭 · 들어 올리기 → 아래 스킬 칸 클릭</c:muted>"
       picked: "<c:accent>선택됨 · 아래 스킬 칸을 클릭해 장착</c:accent>"
     bar:
@@ -292,6 +293,7 @@ clazz:
       points: "<c:muted>남은 포인트</c:muted> <c:success><points></c:success>"
       spent: "<c:muted>사용</c:muted> <c:text><spent></c:text><c:dim> / 획득 <earned></c:dim>"
       controls: "<c:muted>F · 공명 자세 · 1~5 · 시전</c:muted>"
+      controls_mod: "<c:muted><keys> · 바로 시전</c:muted>"
       reset_free: "<c:muted>Shift+클릭 · 초기화</c:muted> <c:success>무료</c:success>"
       reset_cost: "<c:muted>Shift+클릭 · 초기화</c:muted> <c:gold><cost> 골드</c:gold>"
     settings:

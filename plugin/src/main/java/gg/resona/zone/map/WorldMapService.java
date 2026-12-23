@@ -236,8 +236,15 @@ public final class WorldMapService {
     // ------------------------------------------------------------------ pins
 
     private List<Pin> pins(Player p, PlayerSession s, MapViews.View v) {
-        boolean world = v.id().equals(MapViews.WORLD);
         List<Pin> out = new ArrayList<>();
+        towns(out, p, s, v);
+        if (!v.id().equals(MapViews.WORLD) && known(s, v.id())) places(out, p, s, v);
+        markers(out, p, v);
+        return out;
+    }
+
+    private void towns(List<Pin> out, Player p, PlayerSession s, MapViews.View v) {
+        boolean world = v.id().equals(MapViews.WORLD);
         for (MapViews.Town t : views.towns().values()) {
             boolean known = zones.hasDiscovered(s, t.id());
             if (world ? !known : !t.view().equals(v.id())) continue;
@@ -247,9 +254,31 @@ public final class WorldMapService {
                     .appendNewline().append(Messages.get("map.tip.town")).append(description(z.description())))
                     .orElse(Component.empty()), at);
         }
-        if (!world && known(s, v.id())) places(out, p, s, v);
-        markers(out, p, v);
-        return out;
+    }
+
+    /** Places around the player that their map shows, for the client mod's minimap: icon name and position. */
+    public void nearby(Player p, PlayerSession s, double range, java.util.function.BiConsumer<String, Location> out) {
+        if (p.getWorld() != plugin.mainWorld()) return;
+        Location me = p.getLocation();
+        for (MapViews.View v : views.views()) {
+            if (v.id().equals(MapViews.WORLD) || !v.id().equals(regionPage(me)) || !known(s, v.id())) continue;
+            List<Pin> pins = new ArrayList<>();
+            towns(pins, p, s, v);
+            places(pins, p, s, v);
+            for (Pin pin : pins) {
+                if (Math.hypot(pin.at.getX() - me.getX(), pin.at.getZ() - me.getZ()) <= range) {
+                    out.accept(pin.glyph.substring(pin.glyph.lastIndexOf('.') + 1), pin.at);
+                }
+            }
+        }
+    }
+
+    private String regionPage(Location at) {
+        for (ZoneDef z : zones.stack(at)) {
+            String page = views.pageOf(z.id());
+            if (!page.equals(MapViews.WORLD)) return page;
+        }
+        return MapViews.WORLD;
     }
 
     /** Lairs, waystones, dungeon entrances and landmarks of a region page. */

@@ -401,6 +401,12 @@ public final class HudRuntime {
         return out;
     }
 
+    /** Whether the HUD is on screen: the player has one and nothing suppresses or blanks it. */
+    public boolean showing(Player p) {
+        PlayerHud h = players.get(p.getUniqueId());
+        return h != null && h.suppressed.isEmpty() && h.blanked.isEmpty();
+    }
+
     /** Hides (or shows again) the whole HUD for a reason (cutscene, full-screen menu …). */
     public void suppress(Player p, String reason, boolean hidden) {
         PlayerHud h = players.get(p.getUniqueId());
@@ -674,7 +680,10 @@ public final class HudRuntime {
         SkillService sk = in.skills;
         b.stance = false;
         if (sk == null) return;
-        boolean stance = sk.isInStance(s);
+        // with the client mod the skill keys work whenever a class weapon is held, so the bar stays up with it
+        String[] modKeys = gg.resona.client.ClientLinks.skillKeys(s.uuid());
+        boolean direct = modKeys != null && in.classes != null && in.classes.heldFamily(s) != null;
+        boolean stance = direct || sk.isInStance(s);
         SkillBarState st = null;
         int pollFrames = Math.max(1, cfg.skillPollTicks / Math.max(1, cfg.frameTicks));
         if (stance || (cfg.skillFeedbackToasts && ++h.skillPoll >= pollFrames)) {
@@ -683,7 +692,7 @@ public final class HudRuntime {
         }
         if (st == null) return;
         feedback(h, st, now);
-        if (!stance || !st.stance()) {
+        if (!stance || !direct && !st.stance()) {
             java.util.Arrays.fill(h.wasCooling, false);
             return;
         }
@@ -696,6 +705,7 @@ public final class HudRuntime {
             out.label = "";
             out.step = 0;
             out.key = src == null ? i + 1 : src.key();
+            out.keyName = direct ? modKeys[i] : null;
             if (src == null || src.empty()) {
                 out.skillId = null;
                 out.name = "";

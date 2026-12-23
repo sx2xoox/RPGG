@@ -67,6 +67,7 @@ class ClientConfig:
     memory_mb: int = 2048
     lang: str = "en_us"
     extra_options: dict = field(default_factory=dict)
+    mod: bool = False  # Fabric + client-mod/build/libs (build it first)
 
 
 # ---------------------------------------------------------------- options.txt
@@ -214,6 +215,38 @@ def patched_client_jar() -> Path:
     return dst
 
 
+# ---------------------------------------------------------------- Fabric + our client mod
+
+FABRIC_PROFILE = "https://meta.fabricmc.net/v2/versions/loader/26.4/0.20.1/profile/json"
+
+
+def install_mod(cfg: ClientConfig) -> tuple[str, list[str]]:
+    """Puts the built client mod into the game directory; returns Fabric's main class and libraries."""
+    import urllib.request
+    profile = MC_DIR / "fabric-26.4.json"
+    if not profile.exists():
+        profile.write_bytes(urllib.request.urlopen(FABRIC_PROFILE, timeout=60).read())
+    data = json.loads(profile.read_text())
+    libs = []
+    for lib in data["libraries"]:
+        group, name, version = lib["name"].split(":")
+        rel = f"{group.replace('.', '/')}/{name}/{version}/{name}-{version}.jar"
+        dst = MC_DIR / "libraries" / rel
+        if not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(urllib.request.urlopen(lib["url"] + rel, timeout=60).read())
+        libs.append(str(dst))
+    jars = sorted((REPO / "client-mod/build/libs").glob("resona-client-*.jar"), key=lambda f: f.stat().st_mtime)
+    if not jars:
+        raise SystemExit("client-mod is not built: (cd client-mod && JAVA_HOME=/opt/jdk25 ./gradlew build)")
+    mods = cfg.game_dir / "mods"
+    mods.mkdir(parents=True, exist_ok=True)
+    for old in mods.glob("resona-client-*.jar"):
+        old.unlink()
+    shutil.copy2(jars[-1], mods)
+    return data["mainClass"], libs
+
+
 # ---------------------------------------------------------------- command line
 
 def build_command(cfg: ClientConfig) -> list[str]:
@@ -225,6 +258,10 @@ def build_command(cfg: ClientConfig) -> list[str]:
         (libs if p.exists() else missing).append(str(p))
     if missing or not (MC_DIR / "assets_store" / "indexes").exists():
         raise SystemExit("client libraries/assets missing: run python3 tools/client/fetch.py first")
+    main_class = version["mainClass"]
+    if cfg.mod:
+        main_class, extra = install_mod(cfg)
+        libs = extra + libs
     classpath = ":".join(libs + [str(patched_client_jar())])
     natives = cfg.game_dir / "natives"
     natives.mkdir(parents=True, exist_ok=True)
@@ -275,7 +312,7 @@ def build_command(cfg: ClientConfig) -> list[str]:
     jvm = [f"-Xmx{cfg.memory_mb}M", f"-Xms{min(cfg.memory_mb, 1024)}M", "-XX:+UseG1GC"]
     jvm += expand(version["arguments"]["jvm"])
     game = expand(version["arguments"]["game"])
-    return [JAVA] + jvm + [version["mainClass"]] + game
+    return [JAVA] + jvm + [main_class] + game
 
 
 def gl_env(display: int) -> dict:

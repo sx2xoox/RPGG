@@ -147,6 +147,7 @@ public final class SkillMenu extends Menu {
             case POINTS -> b.lore(Messages.item("clazz.menu.skill.need_points", Text.ph("cost", skills.progression().costOf(nextRank)),
                     Text.ph("rank", nextRank)));
         }
+        if (learned && !isPicked) b.lore(Messages.item("clazz.menu.skill.hint_key", Text.ph("keys", keyList())));
         if (learned) b.lore(Messages.item(isPicked ? "clazz.menu.skill.picked" : "clazz.menu.skill.hint_pick"));
         if (learned && skills.builds() != null) b.lore(CrossSlot.engraveLines(session, skills, def));
         // unlearned = grey copy of the icon (pack: items/ui_states.yml), so learned skills stand out at a glance
@@ -162,18 +163,29 @@ public final class SkillMenu extends Menu {
                 .hideVanillaTooltip().menuItem().build();
     }
 
+    /** The key that casts this slot: the client mod's own key, else the stance number. */
+    private String keyName(int slot) {
+        String[] keys = gg.resona.client.ClientLinks.skillKeys(viewer.getUniqueId());
+        return keys == null ? Integer.toString(slot + 1) : keys[slot];
+    }
+
+    private String keyList() {
+        String[] keys = gg.resona.client.ClientLinks.skillKeys(viewer.getUniqueId());
+        return keys == null ? "1~5" : String.join(" ", keys);
+    }
+
     private ItemStack barIcon(int slot, SkillDef def) {
         if (def == null) {
             ItemBuilder b = ItemBuilder.of(PackModels.has("gui/slot_skill") ? Material.PAPER : Material.LIGHT_GRAY_STAINED_GLASS_PANE)
                     .model(PackModels.pick("gui/slot_skill", null))
-                    .name(Messages.item("clazz.menu.bar.empty", Text.ph("key", slot + 1)));
+                    .name(Messages.item("clazz.menu.bar.empty", Text.ph("key", keyName(slot))));
             b.lore(Messages.item(picked != null ? "clazz.menu.bar.hint_place" : "clazz.menu.bar.hint_empty"));
             return b.hideVanillaTooltip().menuItem().build();
         }
         int rank = skills.rank(session, def.id());
         Material mat = Material.matchMaterial(def.material());
         ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(def.icon(), null))
-                .name(Messages.item("clazz.menu.bar.name", Text.ph("key", slot + 1), Text.ph("name", skillName(def)), Text.ph("rank", rank)));
+                .name(Messages.item("clazz.menu.bar.name", Text.ph("key", keyName(slot)), Text.ph("name", skillName(def)), Text.ph("rank", rank)));
         b.lore(gg.resona.core.text.LoreWrap.wrapAll(skills.describe(session, def, rank, false)));
         b.blankLine();
         b.lore(Messages.item(picked != null ? "clazz.menu.bar.hint_swap" : "clazz.menu.bar.hint_filled"));
@@ -189,7 +201,9 @@ public final class SkillMenu extends Menu {
                 .lore(Messages.item("clazz.menu.summary.spent", Text.ph("spent", skills.spentPoints(session)),
                         Text.ph("earned", skills.earnedPoints(session))))
                 .blankLine()
-                .lore(Messages.item("clazz.menu.summary.controls"))
+                .lore(gg.resona.client.ClientLinks.linked(viewer.getUniqueId())
+                        ? Messages.item("clazz.menu.summary.controls_mod", Text.ph("keys", keyList()))
+                        : Messages.item("clazz.menu.summary.controls"))
                 .blankLine()
                 .lore(Messages.item(cost <= 0 ? "clazz.menu.summary.reset_free" : "clazz.menu.summary.reset_cost",
                         Text.ph("cost", Formats.integer(cost))));
@@ -211,8 +225,40 @@ public final class SkillMenu extends Menu {
 
     // ------------------------------------------------------------------ clicks
 
+    /** A skill key pressed over an icon: a learned skill goes straight onto that bar slot (vanilla 1-5, client mod keys). */
+    public void assign(int topSlot, int barSlot) {
+        if (!alive() || barSlot < 0 || barSlot >= BAR.length) return;
+        List<SkillDef> list = skills.learnable(session);
+        for (int i = 0; i < LIST.length && i < list.size(); i++) {
+            if (LIST[i] == topSlot) {
+                equipAt(barSlot, list.get(i).id());
+                return;
+            }
+        }
+        List<String> bar = skills.loadout(session);
+        for (int i = 0; i < BAR.length; i++) {
+            if (BAR[i] == topSlot && !bar.get(i).isEmpty()) equipAt(barSlot, bar.get(i));
+        }
+    }
+
+    private void equipAt(int barSlot, String id) {
+        if (skills.rank(session, id) < 1) {
+            deny("clazz.skills.not_learned");
+            return;
+        }
+        if (skills.equip(session, barSlot, id)) {
+            viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_CLUSTER_PLACE, Sound.Source.PLAYER, 1f, 1.2f));
+        }
+        picked = null;
+        refresh();
+    }
+
     private void clickSkill(ClickContext ctx, SkillDef def) {
         if (!alive()) return;
+        if (ctx.hotbar() >= 0) {
+            assign(ctx.slot(), ctx.hotbar());
+            return;
+        }
         if (ctx.shift() && skills.builds() != null && skills.rank(session, def.id()) > 0
                 && !skills.builds().engravings(def.id()).isEmpty()) {
             new gg.resona.clazz.build.EngravingMenu(viewer, session, skills, skills.builds(), def, this::reopen).open();
@@ -244,6 +290,10 @@ public final class SkillMenu extends Menu {
 
     private void clickBar(ClickContext ctx, int slot, SkillDef current) {
         if (!alive()) return;
+        if (ctx.hotbar() >= 0) {
+            assign(ctx.slot(), ctx.hotbar());
+            return;
+        }
         if (picked != null) {
             if (skills.equip(session, slot, picked)) {
                 viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_AMETHYST_CLUSTER_PLACE, Sound.Source.PLAYER, 1f, 1.2f));

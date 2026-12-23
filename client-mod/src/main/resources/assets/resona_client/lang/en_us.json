@@ -1,0 +1,14 @@
+{
+  "key.category.resona_client.main": "RESONA",
+  "key.resona_client.map": "World map",
+  "key.resona_client.skills": "Skills",
+  "key.resona_client.journal": "Quests",
+  "key.resona_client.hub": "Main menu",
+  "key.resona_client.skill_1": "Skill 1",
+  "key.resona_client.skill_2": "Skill 2",
+  "key.resona_client.skill_3": "Skill 3",
+  "key.resona_client.skill_4": "Skill 4",
+  "key.resona_client.skill_5": "Skill 5",
+  "key.resona_client.minimap": "Toggle minimap",
+  "key.resona_client.zoom": "Minimap zoom"
+}

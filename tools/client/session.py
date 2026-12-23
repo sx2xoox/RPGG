@@ -200,7 +200,8 @@ class Session:
             gui_scale=int(a.gui_scale or c.get("gui_scale", 2)), fov=int(c.get("fov", 70)),
             render_distance=int(c.get("render_distance", 4)), max_fps=int(c.get("max_fps", 30)),
             join=c.get("join", "localhost:25565"), install_pack=install, pack_path=pack,
-            display=int(a.display), game_dir=Path(c.get("game_dir", launch.MC_DIR / "qa-game")),
+            display=int(a.display), game_dir=Path(c.get("game_dir", launch.MC_DIR / ("qa-game-mod" if c.get("mod") else "qa-game"))),
+            mod=bool(c.get("mod", False)),
             lang=c.get("lang", "en_us"), extra_options=c.get("options", {}),
             memory_mb=int(c.get("memory_mb", 2048)))  # client heap; lower it when the box is short of memory
 

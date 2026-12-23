@@ -87,6 +87,14 @@ public final class HudArt {
     public final Glyphs.Glyph slot, slotActive, slotReady, slotEmpty, glowReady, noMana, silenced;
     public final Glyphs.Glyph[] cooldown = new Glyphs.Glyph[9];
     public final Glyphs.Glyph[] keys = new Glyphs.Glyph[7];
+    private final java.util.Map<String, Glyphs.Glyph> modKeys = new java.util.HashMap<>();
+    private Glyphs.Glyph keyOther;
+
+    /** Key tab of a skill slot: the client mod's key when it has one, else the stance number. */
+    public Glyphs.Glyph key(int number, String name) {
+        Glyphs.Glyph g = name == null ? null : modKeys.getOrDefault(name, keyOther);
+        return g != null ? g : keys[Math.clamp(number, 1, 6)];
+    }
     // status
     public final Glyphs.Glyph buff, buffFlash, debuff, debuffFlash;
     // compass
@@ -148,6 +156,11 @@ public final class HudArt {
             cdOk &= cooldown[i] != null;
         }
         for (int i = 1; i <= 6; i++) keys[i] = opt("hud.skill.key_" + i);
+        keyOther = opt("hud.skill.key_other");
+        for (String k : gg.resona.client.ClientLinks.LABELS) {
+            Glyphs.Glyph g = opt("hud.skill.key_" + k.toLowerCase(java.util.Locale.ROOT));
+            if (g != null) modKeys.put(k, g);
+        }
 
         buff = req("hud.status.frame_buff");
         buffFlash = opt("hud.status.frame_buff_flash");

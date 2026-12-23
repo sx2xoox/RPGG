@@ -192,6 +192,40 @@ glyphs:
   hud.skill.key_4: {gen: hud.skill.key_4, ascent: 1, preview_group: hud.skill}
   hud.skill.key_5: {gen: hud.skill.key_5, ascent: 1, preview_group: hud.skill}
   hud.skill.key_6: {gen: hud.skill.key_6, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_0: {gen: hud.skill.key_0, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_7: {gen: hud.skill.key_7, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_8: {gen: hud.skill.key_8, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_9: {gen: hud.skill.key_9, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_a: {gen: hud.skill.key_a, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_b: {gen: hud.skill.key_b, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_c: {gen: hud.skill.key_c, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_d: {gen: hud.skill.key_d, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_e: {gen: hud.skill.key_e, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_f: {gen: hud.skill.key_f, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_g: {gen: hud.skill.key_g, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_h: {gen: hud.skill.key_h, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_i: {gen: hud.skill.key_i, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_j: {gen: hud.skill.key_j, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_k: {gen: hud.skill.key_k, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_l: {gen: hud.skill.key_l, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_m: {gen: hud.skill.key_m, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_n: {gen: hud.skill.key_n, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_o: {gen: hud.skill.key_o, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_p: {gen: hud.skill.key_p, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_q: {gen: hud.skill.key_q, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_r: {gen: hud.skill.key_r, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_s: {gen: hud.skill.key_s, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_t: {gen: hud.skill.key_t, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_u: {gen: hud.skill.key_u, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_v: {gen: hud.skill.key_v, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_w: {gen: hud.skill.key_w, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_x: {gen: hud.skill.key_x, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_y: {gen: hud.skill.key_y, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_z: {gen: hud.skill.key_z, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_m3: {gen: hud.skill.key_m3, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_m4: {gen: hud.skill.key_m4, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_m5: {gen: hud.skill.key_m5, ascent: 1, preview_group: hud.skill}
+  hud.skill.key_other: {gen: hud.skill.key_other, ascent: 1, preview_group: hud.skill}
   hud.skill.no_mana: {gen: hud.skill.no_mana, ascent: 1, preview_group: hud.skill}
   hud.skill.silenced: {gen: hud.skill.silenced, ascent: 1, preview_group: hud.skill}
   hud.skill.slot: {gen: hud.skill.slot, ascent: 1, preview_group: hud.skill}

@@ -36,6 +36,7 @@ final class Modules {
                 new gg.resona.finale.FinaleModule(),
                 new gg.resona.tutorial.TutorialModule(),
                 new gg.resona.ui.MainMenuModule(),
+                new gg.resona.client.ClientModule(),
                 new gg.resona.admin.AdminModule()
         );
     }

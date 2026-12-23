@@ -161,7 +161,7 @@ public final class BottomRenderer {
                     if (t.supports(sl.label)) t.drawCentered(line, x + slotPx / 2, sl.label);
                 }
             }
-            line.glyph(x, art.keys[Math.clamp(sl.key, 1, 6)]);
+            line.glyph(x, art.key(sl.key, sl.keyName));
         }
     }
 
@@ -271,7 +271,7 @@ public final class BottomRenderer {
                     default -> sl.silenced ? "hud.text.slot.locked" : "hud.text.slot.ready";
                 };
                 if (sl.silenced && sl.mode != BottomState.SlotMode.EMPTY) key = "hud.text.slot.locked";
-                slots.add(Messages.get(key, Text.ph("key", sl.key), Text.ph("name", shortName(sl.name)),
+                slots.add(Messages.get(key, Text.ph("key", sl.keyName == null ? Integer.toString(sl.key) : sl.keyName), Text.ph("name", shortName(sl.name)),
                         Text.ph("time", sl.label)));
             }
             parts.add(Component.join(JoinConfiguration.separator(Messages.get("hud.text.slot_separator")), slots));

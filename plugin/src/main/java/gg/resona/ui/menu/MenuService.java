@@ -90,7 +90,7 @@ public final class MenuService implements Listener {
 
         Inventory clicked = e.getClickedInventory();
         if (clicked == null) return;
-        ClickContext ctx = new ClickContext(player, menu, e.getSlot(), e.getClick());
+        ClickContext ctx = new ClickContext(player, menu, e.getSlot(), e.getClick(), e.getHotbarButton());
         try {
             if (clicked == e.getView().getTopInventory()) {
                 Button b = menu.button(e.getSlot());

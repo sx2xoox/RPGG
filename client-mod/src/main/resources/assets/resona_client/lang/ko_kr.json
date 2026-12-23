@@ -1,0 +1,14 @@
+{
+  "key.category.resona_client.main": "RESONA",
+  "key.resona_client.map": "월드맵",
+  "key.resona_client.skills": "스킬 창",
+  "key.resona_client.journal": "퀘스트",
+  "key.resona_client.hub": "메인 메뉴",
+  "key.resona_client.skill_1": "스킬 1",
+  "key.resona_client.skill_2": "스킬 2",
+  "key.resona_client.skill_3": "스킬 3",
+  "key.resona_client.skill_4": "스킬 4",
+  "key.resona_client.skill_5": "스킬 5",
+  "key.resona_client.minimap": "미니맵 켜기/끄기",
+  "key.resona_client.zoom": "미니맵 배율"
+}
