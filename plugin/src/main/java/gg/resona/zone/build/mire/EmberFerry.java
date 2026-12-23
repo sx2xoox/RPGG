@@ -7,6 +7,7 @@ import gg.resona.zone.build.SiteContext;
 import gg.resona.zone.build.SitePlanner;
 import gg.resona.zone.build.kit.Camp;
 import gg.resona.zone.build.kit.House;
+import gg.resona.zone.build.kit.Infill;
 import gg.resona.zone.build.kit.Paths;
 import gg.resona.zone.build.kit.Props;
 import gg.resona.zone.build.kit.Roofs;
@@ -37,7 +38,7 @@ public final class EmberFerry implements SitePlanner {
 
     @Override
     public int version() {
-        return 3;
+        return 4;
     }
 
     @Override
@@ -75,6 +76,7 @@ public final class EmberFerry implements SitePlanner {
         yard(plan, g, salt + 700);
         lanes(plan, g, salt + 800);
         lamps(plan, g, salt + 900);
+        infill(plan, g, salt + 1100);
         greenery(plan, g, salt + 1000);
 
         plan.anchor(new BlockPlan.Anchor("square", way[0] + 0.5, plazaY + 1, way[1] - 4.5, 0, 0));
@@ -497,12 +499,58 @@ public final class EmberFerry implements SitePlanner {
         for (int i = 0; i < ground.length; i++) MireKit.lamp(plan, g, ground[i][0], ground[i][1], salt + 20 + i);
     }
 
+    // ------------------------------------------------------------------ the dry side of the village
+
+    /** The knoll's back lanes: more cottages, the eel smokers' yards, net frames and stores, so the land side is lived in too. */
+    private void infill(BlockPlan plan, Ground g, long salt) {
+        Infill f = new Infill(plan, g, -1046, -100, 52, way, salt, (x, z) -> Math.hypot(x + 1046, z + 100) < 52 && g.top(x, z) >= 63);
+        for (int[] mg : MANGROVES) f.use(mg[0], mg[1], 5);
+        String[] walls = {"PACKED_MUD", "DARK_OAK_PLANKS", "MUD_BRICKS", "STRIPPED_MANGROVE_LOG", "TUFF_BRICKS"};
+        f.houses(9, new int[][]{{8, 7}, {10, 8}, {7, 7}, {9, 7}}, 1, 1, 3, "MUD_BRICKS",
+                (pts, s) -> Paths.lay(plan, g, pts, 2.2, MireKit.LANE, s), (x0, z0, w, d, G, door, i, s) -> {
+                    Roofs.Cover roof = i % 3 == 0 ? MireKit.shingle(s) : i % 3 == 1 ? MireKit.mudTile(s) : MireKit.mangrove(s);
+                    int stories = i % 3 == 1 ? 2 : 1;
+                    House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, G, stories, door, roof, Mat.of(walls[i % walls.length]),
+                            "DARK_OAK_LOG", "STRIPPED_DARK_OAK_LOG", "DARK_OAK_PLANKS", stories == 2, i % 2,
+                            i % 4 == 2 ? House.Fit.SHELTER : House.Fit.HOME, s, MireKit.TRIM));
+                    return new int[]{b.frontX(), b.frontZ()};
+                });
+        f.scatter(6, 3, 12, 14, 1, (x, y, z, i, s) -> rack(plan, x, y, z, i % 2 == 0 ? Dir.EAST : Dir.SOUTH, i));
+        f.scatter(9, 1, 11, 10, 1, (x, y, z, i, s) -> MireKit.lamp(plan, g, x, z, s));
+        f.scatter(24, 2, 7, 10, 0, (x, y, z, i, s) -> {
+            switch (i % 4) {
+                case 0 -> Props.stack(plan, x, y + 1, z, Dir.EAST, s);
+                case 1 -> Props.firewood(plan, x - 1, y + 1, z, Dir.EAST, 3, s);
+                case 2 -> Props.cart(plan, x, y + 1, z, Dir.SOUTH, false);
+                default -> {
+                    Props.barrel(plan, x, y + 1, z, true, Dir.NORTH);
+                    Props.barrel(plan, x + 1, y + 1, z, false, Dir.EAST);
+                }
+            }
+        });
+    }
+
+    /** A drying frame: two posts, a rail, and herb bundles or nets hung on it. */
+    private void rack(BlockPlan plan, int x, int y, int z, Dir along, int kind) {
+        for (int t = -3; t <= 3; t++) {
+            int px = x + along.dx * t, pz = z + along.dz * t;
+            boolean post = Math.abs(t) == 3;
+            if (post) for (int h = 1; h <= 3; h++) plan.set(px, y + h, pz, BlockSpec.of(MireKit.BEAM, "axis=y"));
+            else {
+                plan.set(px, y + 3, pz, BlockSpec.of(MireKit.BEAM, "axis=" + (along.dx != 0 ? "x" : "z")));
+                if (kind % 3 == 0) plan.set(px, y + 2, pz, BlockSpec.of("HANGING_ROOTS"));
+                else if (t % 2 == 0) plan.set(px, y + 2, pz, BlockSpec.of("IRON_CHAIN", "axis=y"));
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ mangroves, snags, reeds
 
+    private static final int[][] MANGROVES = {{-1096, -172, 8}, {-1079, -186, 7}, {-1018, -176, 9}, {-998, -152, 8}, {-1088, -96, 7}, {-996, -120, 9},
+            {-1103, -138, 8}, {-1066, -196, 6}, {-1012, -196, 7}, {-1028, -88, 6}};
+
     private void greenery(BlockPlan plan, Ground g, long salt) {
-        int[][] mangroves = {{-1096, -172, 8}, {-1079, -186, 7}, {-1018, -176, 9}, {-998, -152, 8}, {-1088, -96, 7}, {-996, -120, 9},
-                {-1103, -138, 8}, {-1066, -196, 6}, {-1012, -196, 7}, {-1028, -88, 6}};
-        for (int[] mg : mangroves) {
+        for (int[] mg : MANGROVES) {
             if (plan.get(mg[0], g.top(mg[0], mg[1]) + 1, mg[1]) != null) continue;
             MireKit.mangrove(plan, g, mg[0], mg[1], mg[2], salt + mg[0] * 31L + mg[1]);
         }

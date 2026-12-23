@@ -402,6 +402,7 @@ def air(sky, fog, start, end, light="#ffffff", cloud="#e6ffffff"):
     return dict(sky=sky, fog=fog, haze=(start, end), light=light, cloud=cloud)
 
 
+# The mire is always raining and the client takes 256 off the end and 160 off the start in rain: its numbers allow for it.
 AIR = {
     "lumen_coast": air("#5fb2ff", "#cdeaf6", 80, 460, "#fffaf0"),
     "lumen_sea": air("#5fb2ff", "#bfe2f4", 60, 400, "#fffaf0"),
@@ -409,10 +410,10 @@ AIR = {
     "golden_downs": air("#72b6f8", "#f3e8c2", 50, 360, "#fff4dc"),
     "songwater_banks": air("#63b4ff", "#c8eaf0", 40, 340, "#fbffff"),
     "toll_ridge": air("#58a8fa", "#cfe0f4", 60, 420),
-    "rustwood": air("#d9a27e", "#e2a878", 20, 270, "#ffe9d2", "#ccf6cfa8"),
-    "cog_hollow": air("#c98e6c", "#c98a60", 10, 210, "#ffe0c2", "#ccecbc92"),
-    "iron_crags": air("#d0a48c", "#dcb594", 30, 300, "#ffecd8", "#ccf6d4b4"),
-    "rustwater_gorge": air("#d0a48c", "#cfa078", 10, 220, "#ffe9d2", "#ccf6cfa8"),
+    "rustwood": air("#9db4cf", "#e8d3b4", 30, 300, "#fff0de", "#d9fbe6cc"),
+    "cog_hollow": air("#a5abb8", "#d8bd9c", 20, 250, "#ffead4", "#d9f2d8ba"),
+    "iron_crags": air("#9fb2cc", "#e2cfb8", 40, 330, "#fff0e0", "#d9f8e2cc"),
+    "rustwater_gorge": air("#a2b0c4", "#dcc4a6", 20, 260, "#ffeedc", "#d9f6dcc0"),
     "copperbirch_verge": air("#a5b4cc", "#ecd3a4", 40, 320, "#fff2de", "#d9fff0d8"),
     "glass_dunes": air("#6cbcf0", "#f7dca4", 30, 310, "#fff1d6", "#b3fff2d6"),
     "mirror_flats": air("#a2d8f8", "#fcead0", 20, 280, "#fff8ea", "#b3ffffff"),
@@ -427,11 +428,11 @@ AIR = {
     "hushed_fjord": air("#8cb6e6", "#d0e2f4", 20, 260, "#eef4ff"),
     "frostsand_steppe": air("#92bcea", "#efe7d6", 30, 290, "#fbf8f2"),
     "rime_rust": air("#b8a8b4", "#e0cfc6", 20, 250, "#fbeee6"),
-    "ashen_mire": air("#87917a", "#8e9478", 5, 180, "#e6ead0", "#d9b4b8a0"),
-    "ember_bog": air("#9a7660", "#b8794e", 5, 170, "#ffdfc0", "#d9c8a088"),
-    "ash_gorge": air("#7f7a78", "#7d7470", 5, 170, "#ebe2da", "#d9a8a09a"),
-    "charred_wood": air("#8a7f74", "#94826c", 5, 170, "#f0e2d0", "#d9b8a894"),
-    "thaw_peatland": air("#94a8b4", "#aebcae", 10, 210, "#eef4ea", "#d9d8e0dc"),
+    "ashen_mire": air("#a9b59a", "#b4bd9c", 90, 500, "#f2f5e0", "#d9ccd0b8"),
+    "ember_bog": air("#b8937a", "#d0986c", 90, 500, "#ffe6cc", "#d9d8b49c"),
+    "ash_gorge": air("#a09a98", "#a69c96", 90, 500, "#f4ece6", "#d9beb6b0"),
+    "charred_wood": air("#aca092", "#b8a68e", 90, 500, "#f8ecdc", "#d9cabca8"),
+    "thaw_peatland": air("#a4b8c4", "#c0cec0", 90, 500, "#f2f8ee", "#d9dce4e0"),
     "hollow_wall": air("#4b4a92", "#3a2f5c", 10, 230, "#d6d0ff", "#998a80c0"),
     "abyss_floor": air("#38367c", "#2c2250", 5, 180, "#c8c2ff", "#806a60a8"),
     "abyss_pool": air("#2f4a86", "#20305c", 5, 170, "#bcd0ff", "#806a60a8"),

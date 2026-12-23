@@ -171,9 +171,14 @@ public final class Giants {
             case GEAR -> gear(plan, g, x, z, yaw, s);
             case SPIRES -> spires(plan, g, set, x, z, s);
             case RIBS -> ribs(plan, g, x, z, yaw * 2, s);
-            case ORGAN -> organ(plan, g, x, z, s);
+            case ORGAN -> organ(plan, g, set, x, z, s);
             case MUSHROOMS -> mushrooms(plan, g, set, x, z, s);
         }
+    }
+
+    /** No warm light reaches the deep: what glows there glows cold. */
+    private static String glow(Set0 set) {
+        return set.region().equals("hollow_deep") ? "SEA_LANTERN" : "SHROOMLIGHT";
     }
 
     private static int low(Ground g, int x, int z, int r) {
@@ -323,9 +328,9 @@ public final class Giants {
         }
         Voxelizer.voxelize(s, c -> {
             if (c.part.equals("stem")) return full("MUSHROOM_STEM");
-            if (c.ny < -0.3) return Rand.patch(salt + 5, c.x, c.z, 1.7) > 0.1 ? full("SHROOMLIGHT") : full("MUSHROOM_STEM");
+            if (c.ny < -0.3) return Rand.patch(salt + 5, c.x, c.z, 1.7) > 0.1 ? full(glow(set)) : full("MUSHROOM_STEM");
             double spot = Rand.patch(salt + 6, c.x, c.y, c.z, 2.6);
-            return spot > 0.52 ? full(deep ? "VERDANT_FROGLIGHT" : "MUSHROOM_STEM") : spot < -0.45 ? cap2 : cap;
+            return spot > 0.52 ? full(deep ? "SEA_LANTERN" : "MUSHROOM_STEM") : spot < -0.45 ? cap2 : cap;
         }, plan, new Voxelizer.Options(2, Set.of(), minY - 3, true));
     }
 
@@ -395,7 +400,7 @@ public final class Giants {
     }
 
     /** Basalt that cooled in columns, stepped like the pipes of an organ, fire still in the joints. */
-    private static void organ(BlockPlan plan, Ground g, int x, int z, long salt) {
+    private static void organ(BlockPlan plan, Ground g, Set0 set, int x, int z, long salt) {
         double peak = 26 + Rand.u(salt, 1) * 8, dir = Rand.u(salt, 2) * Math.PI * 2;
         for (int dx = -18; dx <= 18; dx++) {
             for (int dz = -18; dz <= 18; dz++) {
@@ -413,7 +418,7 @@ public final class Giants {
                 int top = base + h - (joint ? 1 : 0);
                 for (int y = Math.min(y0, base) - 1; y <= top; y++) {
                     String m = joint ? "BLACKSTONE" : tint == 0 ? "POLISHED_BASALT" : tint == 1 ? "BASALT" : "SMOOTH_BASALT";
-                    if (joint && y > y0 && y < base + h * 0.45 && Rand.patch(salt + 5, x + dx, y * 0.4, z + dz, 2.2) > 0.42) m = "SHROOMLIGHT";
+                    if (joint && y > y0 && y < base + h * 0.45 && Rand.patch(salt + 5, x + dx, y * 0.4, z + dz, 2.2) > 0.42) m = glow(set);
                     if (y == top && !joint) m = "SMOOTH_BASALT";
                     plan.set(x + dx, y, z + dz, m.endsWith("BASALT") && !m.startsWith("SMOOTH") ? BlockSpec.of(m, "axis=y") : BlockSpec.of(m));
                 }

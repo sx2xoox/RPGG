@@ -7,6 +7,7 @@ import gg.resona.zone.build.SiteContext;
 import gg.resona.zone.build.SitePlanner;
 import gg.resona.zone.build.kit.Camp;
 import gg.resona.zone.build.kit.House;
+import gg.resona.zone.build.kit.Infill;
 import gg.resona.zone.build.kit.Paths;
 import gg.resona.zone.build.kit.Props;
 import gg.resona.zone.build.kit.Roofs;
@@ -42,7 +43,7 @@ import gg.resona.zone.worldgen.Dir;
 public final class HangingVillage implements SitePlanner {
 
     public static final String SITE = "hanging_village";
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     /** Shelf top (ground block) and the rim waystone. */
     static final int F = 74;
@@ -96,6 +97,7 @@ public final class HangingVillage implements SitePlanner {
         market(plan, g, salt + 1000);
         storeYard(plan, g, salt + 1100);
         watchPost(plan, g, -134, -948, salt + 1200);
+        infill(plan, g, wx, wz, salt + 1400);
         trample(plan, g, salt + 1300);
 
         plan.anchor(new BlockPlan.Anchor("plaza", wx + 0.5, F + 1, wz + 6.5, 180, 0));
@@ -702,6 +704,46 @@ public final class HangingVillage implements SitePlanner {
             int gx = x + (i & 1) * 3, gz = z + (i >> 1) * 3;
             Scaffold.groundPost(plan, g, gx, gz, y, T.post(), "COBBLED_DEEPSLATE");
         }
+    }
+
+    /**
+     * What the expedition added as it grew: more bunkhouses along the lanes, sleeping tents, ore heaps, stores and
+     * miner lamps on the rock that lay bare between the plaza and the lip.
+     */
+    private void infill(BlockPlan plan, Ground g, int wx, int wz, long salt) {
+        Infill f = new Infill(plan, g, -104, -928, 40, new int[]{wx, wz}, salt,
+                (x, z) -> Math.abs(g.top(x, z) - F) <= 1 && Math.hypot(x + 104, z + 928) < 40);
+        // the heads of both stairs belong to other plans
+        f.use(-96, -891, 9);
+        f.use(-131, -953, 9);
+        String[] walls = {"TUFF_BRICKS", "SPRUCE_PLANKS", "PACKED_MUD", "DARK_OAK_PLANKS"};
+        f.houses(7, new int[][]{{7, 6}, {8, 6}, {6, 6}, {9, 7}}, 1, 1, 1, "COBBLED_DEEPSLATE",
+                (pts, s) -> Paths.lay(plan, g, pts, 2.0, DeepKit.LANE, s), (x0, z0, w, d, G, door, i, s) -> {
+                    Roofs.Cover roof = i % 2 == 0 ? DeepKit.slate(Mat.of("DARK_OAK_PLANKS"), s) : DeepKit.boards(Mat.of("SPRUCE_PLANKS"), s);
+                    House.Built b = House.build(plan, new House.Spec(x0, z0, w, d, G, i % 3 == 1 ? 2 : 1, door, roof, Mat.of(walls[i % walls.length]),
+                            "DARK_OAK_LOG", "STRIPPED_DARK_OAK_LOG", "SPRUCE_PLANKS", false, -1,
+                            i % 2 == 0 ? House.Fit.SHELTER : House.Fit.HOME, s, DeepKit.TRIM));
+                    return new int[]{b.frontX(), b.frontZ()};
+                });
+        f.scatter(3, 4, 12, 16, 1, (x, y, z, i, s) -> Camp.roundTent(plan, x, y, z, 2.8, false, Dir.values()[i % 4], Camp.CANVAS_GREY, "DARK_OAK", s));
+        f.scatter(7, 1, 9, 12, 1, (x, y, z, i, s) -> DeepKit.minerLamp(plan, x, y + 1, z, 4, Dir.values()[i % 4]));
+        f.scatter(16, 2, 6, 12, 0, (x, y, z, i, s) -> {
+            switch (i % 4) {
+                case 0 -> Props.stack(plan, x, y + 1, z, Dir.EAST, s);
+                case 1 -> {
+                    for (int dx = -1; dx <= 1; dx++) {
+                        for (int dz = -1; dz <= 1; dz++) {
+                            double u = Rand.u(s, dx + 5, dz + 5);
+                            if (dx != 0 && dz != 0 && u < 0.5) continue;
+                            plan.set(x + dx, y + 1, z + dz, BlockSpec.of(u > 0.8 ? "RAW_COPPER_BLOCK" : u > 0.6 ? "DEEPSLATE_IRON_ORE" : "COBBLED_DEEPSLATE"));
+                        }
+                    }
+                    plan.set(x, y + 2, z, BlockSpec.of("AMETHYST_BLOCK"));
+                }
+                case 2 -> Props.cart(plan, x, y + 1, z, Dir.EAST, false);
+                default -> Props.firewood(plan, x - 1, y + 1, z, Dir.EAST, 3, s);
+            }
+        });
     }
 
     /**

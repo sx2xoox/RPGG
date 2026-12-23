@@ -56,12 +56,12 @@
       ],
       "modifier": "append"
     },
-    "minecraft:visual/cloud_color": "#d9c8a088",
-    "minecraft:visual/fog_color": "#b8794e",
-    "minecraft:visual/fog_end_distance": 170.0,
-    "minecraft:visual/fog_start_distance": 5.0,
-    "minecraft:visual/sky_color": "#9a7660",
-    "minecraft:visual/sky_light_color": "#ffdfc0",
+    "minecraft:visual/cloud_color": "#d9d8b49c",
+    "minecraft:visual/fog_color": "#d0986c",
+    "minecraft:visual/fog_end_distance": 500.0,
+    "minecraft:visual/fog_start_distance": 90.0,
+    "minecraft:visual/sky_color": "#b8937a",
+    "minecraft:visual/sky_light_color": "#ffe6cc",
     "minecraft:visual/water_fog_color": "#2e2a20",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.6,
