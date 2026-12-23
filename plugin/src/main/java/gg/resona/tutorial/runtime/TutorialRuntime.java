@@ -575,7 +575,7 @@ public final class TutorialRuntime {
 
     // ------------------------------------------------------------------ state polling
 
-    /** Completes objectives whose condition already holds (stance, points spent, accessory, quest, zone). */
+    /** Completes objectives whose condition already holds (points spent, accessory, quest, zone). */
     private void poll(PlayerSession s, PlayerState st) {
         TutorialData d = peek(s);
         if (d.status() != Status.ACTIVE) return;
@@ -590,7 +590,6 @@ public final class TutorialRuntime {
 
     private boolean satisfied(PlayerSession s, Player p, Objective o) {
         return switch (o.kind()) {
-            case STANCE -> hooks.skills() != null && hooks.skills().isInStance(s);
             case SKILL -> {
                 if (hooks.skills() == null) yield true;
                 List<String> bar = hooks.skills().loadout(s);
@@ -786,7 +785,7 @@ public final class TutorialRuntime {
                 yield l == null ? null : l.clone().add(0, 1.0, 0);
             }
             case WAYSTONE -> hooks.waystones() == null ? null : hooks.waystones().core(o.target()).orElse(null);
-            case DUMMY_HITS, STANCE, SKILL, DODGE -> {
+            case DUMMY_HITS, SKILL, DODGE -> {
                 if (o.kind() == ObjectiveKind.DODGE) {
                     LivingEntity c = yard.construct(p.getUniqueId()).orElse(null);
                     if (c != null) yield c.getLocation().add(0, 1.0, 0);

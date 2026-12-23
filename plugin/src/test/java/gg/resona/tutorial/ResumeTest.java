@@ -33,7 +33,7 @@ class ResumeTest {
     void relogMidStepKeepsProgress() {
         TutorialData d = at(StepId.TRAINING);
         d.progress.put("dummy_hits", 3);
-        d.done.add("stance");
+        d.done.add("skill_1");
         assertTrue(full.resume(d, 0).isEmpty());
         assertEquals(StepId.TRAINING, d.step);
         assertEquals(3, d.progress.get("dummy_hits"));

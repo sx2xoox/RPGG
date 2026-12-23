@@ -73,9 +73,9 @@ class TutorialMachineTest {
     void objectivesOfOtherStepsAreIgnored() {
         TutorialData d = fresh();
         m.start(d, 0);
-        assertTrue(m.complete(d, "stance", 1).isEmpty());
+        assertTrue(m.complete(d, "skill_1", 1).isEmpty());
         assertTrue(m.complete(d, "no_such_objective", 1).isEmpty());
-        assertFalse(d.done.contains("stance"));
+        assertFalse(d.done.contains("skill_1"));
         assertEquals(StepId.INTRO, d.step);
     }
 

@@ -15,8 +15,6 @@ public enum ObjectiveKind {
     WAYSTONE(Feature.WAYSTONE),
     /** Hit a training dummy {@code required} times. */
     DUMMY_HITS(Feature.COMBAT),
-    /** Enter Resonance Stance. */
-    STANCE(Feature.CLASS),
     /** Cast the skill in bar slot {@code target} (1-based). */
     SKILL(Feature.CLASS),
     /** Step out of the training construct's telegraphed attack {@code required} times. */

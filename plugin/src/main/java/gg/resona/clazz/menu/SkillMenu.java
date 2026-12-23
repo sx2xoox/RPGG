@@ -214,8 +214,6 @@ public final class SkillMenu extends Menu {
         ClassSettings st = skills.settings(session);
         return ItemBuilder.of(Material.PAPER).model("gui/info")
                 .name(Messages.item("clazz.menu.settings.name"))
-                .lore(Messages.item("clazz.menu.settings.stance"))
-                .blankLine()
                 .lore(Messages.item(st.quickCast ? "clazz.menu.settings.quick_on" : "clazz.menu.settings.quick_off"))
                 .lore(Messages.item(st.autoExitStance ? "clazz.menu.settings.auto_on" : "clazz.menu.settings.auto_off"))
                 .blankLine()

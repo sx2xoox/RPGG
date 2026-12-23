@@ -27,7 +27,7 @@ CharacterLoadEvent(firstTime) → eligible 표시, tutorial_start 앵커로 이�
              + 앵커로 카메라 패닝. 웅크리기 = 다음 장면. 컷신이 돌지 않는 채로 인트로 단계에 있으면 웅크리기로 넘어간다
   2 직업     직업 소개 화면(이름·별칭·설명·역할·난이도·주 능력치·무기). 시작 장비·스킬은 clazz 모듈이 이미 지급
   3 항구     tutorial_stops 순서대로: 미라 → 가론 → 오르반 → 광장 신전 → 누리 → 세실. 나침반 표시 + 빛줄기(본인만 보임)
-  4 훈련장   허수아비 5회 공격 → 공명 자세(F) → 1·2번 스킬 → 허수아비 파수꾼의 예고 공격 회피 1회
+  4 훈련장   허수아비 5회 공격 → 1·2번 스킬 → 허수아비 파수꾼의 예고 공격 회피 1회
   5 성장     능력치 포인트 배분(자체 화면) → 장신구 착용(반지 지급, 장비 창 버튼)
   6 들판으로 미라에게서 「갈대피리 마을의 편지」 수락 → 필드 지역 진입
   → 완료: 제목·토스트·완료 보상, Activity.TUTORIAL "complete"
@@ -53,7 +53,6 @@ CharacterLoadEvent(firstTime) → eligible 표시, tutorial_start 앵커로 이�
 | 대화 | `RpgActivityEvent(TALK, key = npc id)` |
 | 신전 | `RpgActivityEvent(INTERACT, "waystone:<id>")` |
 | 허수아비 | `RpgPostDamageEvent` 대상이 `isDummy()` 이고 공격자가 플레이어, 실제로 들어간 피해 |
-| 공명 자세 | `SkillService.isInStance` (1초 주기) |
 | 스킬 n | `RpgActivityEvent(SKILL_CAST, context slot = n)`. 그 칸이 비어 있으면 완료 처리 |
 | 회피 | 본인 전용 훈련 몬스터가 예고 공격을 시작할 때 범위(+1) 안에 있었고, 그 능력에 맞지 않고, 발동 시 범위 밖 |
 | 능력치 | 남은 포인트 0 (1초 주기) |

@@ -12,7 +12,6 @@ import gg.resona.ui.hub.HubEntry;
 import gg.resona.ui.hub.HubEntryParser;
 import gg.resona.ui.hub.HubMenu;
 import gg.resona.ui.hub.HubValidator;
-import gg.resona.ui.input.MenuKeyListener;
 import gg.resona.ui.join.JoinService;
 import gg.resona.ui.menu.MenuService;
 import gg.resona.ui.tab.TabListService;
@@ -34,7 +33,6 @@ public final class MainMenuModule implements RpgModule {
     private MainMenuService service;
     private TabListService tab;
     private JoinService join;
-    private MenuKeyListener keys;
 
     @Override
     public String id() {
@@ -61,11 +59,9 @@ public final class MainMenuModule implements RpgModule {
 
         tab = new TabListService(plugin, config);
         join = new JoinService(plugin, service, config);
-        keys = new MenuKeyListener(plugin, service);
         var pm = plugin.getServer().getPluginManager();
         pm.registerEvents(tab, plugin);
         pm.registerEvents(join, plugin);
-        pm.registerEvents(keys, plugin);
         pm.registerEvents(new org.bukkit.event.Listener() {
             @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
             public void onQuit(org.bukkit.event.player.PlayerQuitEvent e) {
@@ -96,7 +92,6 @@ public final class MainMenuModule implements RpgModule {
             HandlerList.unregisterAll(tab);
         }
         if (join != null) HandlerList.unregisterAll(join);
-        if (keys != null) HandlerList.unregisterAll(keys);
         plugin.services().find(MenuService.class).ifPresent(m -> m.clickVolume(null));
     }
 

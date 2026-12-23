@@ -28,7 +28,7 @@ class PlanTest {
         TutorialPlan p = Plans.full();
         assertEquals(List.of(StepId.values()), p.steps().stream().map(TutorialPlan.Step::id).toList());
         assertEquals(List.of("stop.mira", "stop.garon", "stop.lumen_plaza"), ids(p, StepId.GUIDE));
-        assertEquals(List.of("dummy_hits", "stance", "skill_1", "skill_2", "dodge"), ids(p, StepId.TRAINING));
+        assertEquals(List.of("dummy_hits", "skill_1", "skill_2", "dodge"), ids(p, StepId.TRAINING));
         assertEquals(List.of("quest_accept", "depart"), ids(p, StepId.QUEST));
         assertEquals(5, p.objective("dummy_hits").orElseThrow().required());
         assertEquals("2", p.objective("skill_2").orElseThrow().target());
@@ -50,7 +50,7 @@ class PlanTest {
 
     @Test
     void specSwitchesShapeThePlan() {
-        PlanSpec spec = new PlanSpec(false, 0, false, List.of(0, 3, 9), 0, false, false, null, false);
+        PlanSpec spec = new PlanSpec(false, 0, List.of(0, 3, 9), 0, false, false, null, false);
         TutorialPlan p = TutorialPlan.build(spec, List.of(), o -> true);
         assertEquals(List.of(StepId.CLASS, StepId.TRAINING), p.steps().stream().map(TutorialPlan.Step::id).toList());
         assertEquals(List.of("skill_3"), ids(p, StepId.TRAINING), "only slots 1-5");

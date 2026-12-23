@@ -135,10 +135,6 @@ public final class HubMenu extends Menu {
         long gold = service.plugin().services().find(WalletService.class).map(w -> w.balance(s, Currency.GOLD)).orElse(0L);
         lore.add(UiKit.line("ui.hub.summary.gold", Text.ph("amount", Formats.integer(gold))));
         lore.add(UiKit.line("ui.hub.summary.playtime", Text.ph("time", Formats.duration(c.playtimeSeconds()))));
-        if (service.config().menuKey() && service.settings(viewer).menuKey) {
-            lore.add(Component.empty());
-            lore.add(UiKit.line("ui.hub.summary.keybind"));
-        }
         lore.add(Component.empty());
         lore.add(UiKit.line("ui.hub.summary.click"));
         Component name = Messages.item("ui.hub.summary.name",

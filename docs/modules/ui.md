@@ -11,13 +11,10 @@
 | `/메뉴` (`/menu`) | 메인 메뉴 |
 | `/메뉴 캐릭터` (`/menu character`) | 캐릭터 정보 |
 | `/메뉴 설정` (`/menu settings`) | 설정 |
-| **웅크리고 F** (Shift + 손 바꾸기) | 메인 메뉴. 직업 무기를 들고 있거나 자세(stance) 중이면 clazz 모듈의 자세 전환이 우선한다. 컷신·NPC 대화 중에는 무시한다. |
-| F (웅크리지 않음) | 바닐라 손 바꾸기 / 직업 무기 자세 전환 (변경 없음) |
+| **O** (전용 모드) | 메인 메뉴 |
 
-메뉴 아이템은 따로 없다(인벤토리 슬롯을 차지하지 않음). 웅크리고 F는 플레이어마다 설정에서 끌 수 있고,
-서버 전체는 `modules/ui.yml`의 `menu-key.sneak-swap`으로 끈다. 손 바꾸기 이벤트 처리 순서:
-SelectController(LOWEST, 캐릭터 선택 화면) → DialogueProbe(LOWEST) → StanceController(LOW, 취소함) →
-**MenuKeyListener(NORMAL, ignoreCancelled)** → EquipmentManager(MONITOR).
+메뉴 아이템은 따로 없다(인벤토리 슬롯을 차지하지 않음). F는 바닐라 손 바꾸기다
+(모드 없이 접속한 사람만 직업 무기를 들었을 때 시전 자세, `docs/modules/clazz.md` §3).
 
 ## 2. 메인 메뉴 (`menu.bg.main`, 6줄)
 
@@ -106,7 +103,7 @@ titles, reputation, season …).
 | 파티 초대 받기, 거래 요청 받기 | `social.prefs` (`SocialContext.PREFS`) |
 | 소셜 세부 설정 | `/socialsettings` 열기 (귓속말 · 길드 초대 · 친구 알림 · 채널 숨기기) |
 | UI 효과음 크기 (0~100%, 25% 단위; 좌클릭 올림 · 우클릭 내림) | `ui.settings` |
-| 접속 환영 안내, 웅크리고 F로 메뉴, 접속 · 퇴장 알림 | `ui.settings` |
+| 접속 환영 안내, 접속 · 퇴장 알림 | `ui.settings` |
 
 UI 효과음 크기는 코어 `MenuService.clickVolume` 훅으로 모든 메뉴의 클릭음에도 적용된다.
 
@@ -150,7 +147,6 @@ menu.open(player, HubTarget.parse("action:codex"), back);
 
 | 키 | 기본 | 설명 |
 |---|---|---|
-| `menu-key.sneak-swap` | true | 웅크리고 F로 메뉴 |
 | `hub.columns.<칸>` | 1 growth, 3 renown, 5 adventure, 7 company | 기둥 메달 (lang `ui.hub.column.<id>`) |
 | `hub.mail-cache-seconds` | 30 | 우편 배지 캐시 (5~600) |
 | `tab.enabled` / `interval-ticks` / `logo-glyph` / `sort` / `names` | true / 40 / tab.logo / true / true | 탭 목록 |

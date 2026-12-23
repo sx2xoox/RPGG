@@ -97,8 +97,6 @@ public final class SettingsCatalog {
                 (p, right) -> editUi(p, u -> u.uiVolume = right ? UiSettings.previousVolume(u.uiVolume) : UiSettings.nextVolume(u.uiVolume))));
         out.add(toggle("welcome", "gui/feature/mail", Material.PAPER, p -> true,
                 p -> service.settings(p).welcome, p -> editUi(p, u -> u.welcome = !u.welcome)));
-        out.add(toggle("menu_key", "gui/feature/character", Material.KNOWLEDGE_BOOK, p -> service.config().menuKey(),
-                p -> service.settings(p).menuKey, p -> editUi(p, u -> u.menuKey = !u.menuKey)));
         out.add(toggle("join_notices", "gui/feature/party", Material.BELL, p -> true,
                 p -> service.settings(p).joinNotices, p -> editUi(p, u -> u.joinNotices = !u.joinNotices)));
         // ---- NPC dialogue (docs/modules/hud_dialogue.md §15.2, same data as /대화설정)

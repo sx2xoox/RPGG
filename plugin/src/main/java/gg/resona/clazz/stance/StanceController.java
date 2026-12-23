@@ -46,7 +46,9 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Resonance Stance input: F toggles the stance while a class weapon is in the main hand; in stance the
+ * Casting without the client mod. With the mod the skills have their own keys and F keeps its vanilla action
+ * ({@link #onSwap} leaves it alone); a vanilla client has no spare keys, so there F toggles the stance while a
+ * class weapon is in the main hand; in stance the
  * hotbar keys 1–5 cast the equipped skills 1–5 instead of switching slots, whatever slot the weapon
  * is in. Also handles right-click quick cast and the staff-family left-click bolt, and draws the
  * action-bar skill bar when no HUD does.
@@ -101,6 +103,7 @@ public final class StanceController implements Listener {
             exit(s, true);
             return;
         }
+        if (gg.resona.client.ClientLinks.linked(s.uuid())) return;
         if (classes.heldFamily(s) == null) {
             String block = classes.stanceBlockKey(s);
             if (block != null) {

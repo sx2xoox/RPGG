@@ -130,7 +130,6 @@ ui:
       paragon: "<c:muted>공명</c:muted> <c:info><paragon></c:info> <c:xp><bar></c:xp> <c:muted><pct></c:muted>"
       gold: "<glyph:icon.currency.gold> <c:gold><amount></c:gold>"
       playtime: "<c:muted>플레이 시간 <c:text><time></c:text></c:muted>"
-      keybind: "<c:dim>웅크리고 F: 메뉴 열기</c:dim>"
       click: "<c:accent>클릭</c:accent><c:muted>: 캐릭터 정보</c:muted>"
 
   character:
@@ -327,11 +326,6 @@ ui:
       welcome:
         name: "접속 환영 안내"
         lore: "<c:muted>다시 접속했을 때 자리 비운 동안의 소식</c:muted>"
-      menu_key:
-        name: "웅크리고 F로 메뉴"
-        lore:
-          - "<c:muted>웅크린 채 손 바꾸기 키로 메인 메뉴 열기</c:muted>"
-          - "<c:dim>직업 무기를 들고 있으면 자세 전환이 우선</c:dim>"
       join_notices:
         name: "접속 · 퇴장 알림"
         lore: "<c:muted>다른 플레이어의 접속과 퇴장 메시지</c:muted>"
@@ -400,7 +394,7 @@ ui:
       mail: "<c:accent>◆</c:accent> <c:text>읽지 않은 우편 <count>통</c:text>"
       season: "<c:muted>진행 중인 시즌</c:muted> <c:secondary><season></c:secondary>"
       menu: "<c:dim>/메뉴: 메인 메뉴</c:dim>"
-      menu_key: "<c:dim>/메뉴 또는 웅크리고 F: 메인 메뉴</c:dim>"
+      menu_mod: "<c:dim>O 또는 /메뉴: 메인 메뉴 · M: 지도 · K: 스킬</c:dim>"
 
   motd:
     line1: "<c:primary><bold>RESONA</bold></c:primary> <c:muted>· 한국어 RPG 서버</c:muted>"

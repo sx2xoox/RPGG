@@ -7,7 +7,6 @@ import java.util.List;
  *
  * @param intro       the intro cinematic has at least one scene
  * @param dummyHits   dummy hits to land (0 = no dummy objective)
- * @param stance      ask for Resonance Stance
  * @param skillSlots  bar slots (1-based) whose skill must be cast once
  * @param dodges      telegraphed attacks to dodge (0 = no dodge drill)
  * @param attributes  ask to spend attribute points
@@ -15,7 +14,7 @@ import java.util.List;
  * @param mainQuest   main quest to accept (null = none)
  * @param depart      ask to leave town
  */
-public record PlanSpec(boolean intro, int dummyHits, boolean stance, List<Integer> skillSlots, int dodges,
+public record PlanSpec(boolean intro, int dummyHits, List<Integer> skillSlots, int dodges,
                        boolean attributes, boolean equip, String mainQuest, boolean depart) {
 
     public PlanSpec {

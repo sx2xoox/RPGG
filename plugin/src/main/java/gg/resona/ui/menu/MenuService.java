@@ -10,12 +10,15 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -28,11 +31,13 @@ import java.util.logging.Level;
 public final class MenuService implements Listener {
 
     private static final long CLICK_THROTTLE_MS = 120;
+    private static final long STALE_CLOSE_MS = 250;
     /** Set by {@link #ownSound()} while a click handler runs: the handler made its own sound, so no generic click. */
     private static final ThreadLocal<boolean[]> OWN_SOUND = ThreadLocal.withInitial(() -> new boolean[1]);
 
     private final ResonaPlugin plugin;
     private final Map<UUID, Long> lastClick = new WeakHashMap<>();
+    private final Map<UUID, Long> opened = new HashMap<>();
 
     private final gg.resona.ui.screen.ScreenService screens;
     private volatile java.util.function.ToDoubleFunction<Player> clickVolume = p -> 1.0;
@@ -130,6 +135,33 @@ public final class MenuService implements Listener {
                 plugin.getLogger().log(Level.SEVERE, "Menu close failed", ex);
             }
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onOpen(InventoryOpenEvent e) {
+        opened.put(e.getPlayer().getUniqueId(), System.currentTimeMillis());
+    }
+
+    /**
+     * The server closes whatever is open when a close message arrives, even if the player closed the window before
+     * (Escape in the moment a click opens the next one, a server hiccup). The client then keeps showing the new window:
+     * nothing answers its buttons and they stick to the cursor like items. A close that comes sooner than the player
+     * can have seen the window is such a one, and closes the window on the client too.
+     */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onStaleClose(InventoryCloseEvent e) {
+        if (e.getReason() != InventoryCloseEvent.Reason.PLAYER || !(e.getPlayer() instanceof Player p)) return;
+        Long at = opened.get(p.getUniqueId());
+        if (at == null || System.currentTimeMillis() - at > STALE_CLOSE_MS + p.getPing()) return;
+        // two ticks: a screen that answers Escape by opening another one has done so by then
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && p.getOpenInventory().getTopInventory().getHolder(false) == p) p.closeInventory();
+        }, 2);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent e) {
+        opened.remove(e.getPlayer().getUniqueId());
     }
 
     @EventHandler

@@ -64,7 +64,6 @@ public final class TutorialPlan {
         }
         List<Objective> tr = m.get(StepId.TRAINING);
         if (spec.dummyHits() > 0) tr.add(new Objective("dummy_hits", StepId.TRAINING, ObjectiveKind.DUMMY_HITS, "", spec.dummyHits()));
-        if (spec.stance()) tr.add(Objective.of("stance", StepId.TRAINING, ObjectiveKind.STANCE));
         for (int slot : spec.skillSlots()) {
             if (slot < 1 || slot > 5) continue;
             tr.add(new Objective("skill_" + slot, StepId.TRAINING, ObjectiveKind.SKILL, Integer.toString(slot), 1));

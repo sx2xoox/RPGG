@@ -420,7 +420,8 @@ public final class ClassModule implements RpgModule, Listener {
             s.character().data().markDirty();
             grantKit(s, c, fam);
             skills.grantStartingSkills(s, c);
-            Messages.send(s.player(), "clazz.select.welcome", Text.ph("class", Text.mm(c.name()).color(Text.color(c.color()))));
+            Messages.send(s.player(), gg.resona.client.ClientLinks.linked(s.uuid())
+                    ? "clazz.select.welcome" : "clazz.select.welcome_vanilla", Text.ph("class", Text.mm(c.name()).color(Text.color(c.color()))));
         }
         engine.restoreCooldowns(s);
         skills.ensureValid(s);

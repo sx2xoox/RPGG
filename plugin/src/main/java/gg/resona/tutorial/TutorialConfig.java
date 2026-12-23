@@ -48,7 +48,7 @@ public record TutorialConfig(
     }
 
     public record Training(String zone, String anchor, int dummyHits, boolean maintainDummies, String dummyPrefix,
-                           int dummyLevel, int dummyCheckSeconds, boolean stance, List<Integer> skillSlots, Dodge dodge) {
+                           int dummyLevel, int dummyCheckSeconds, List<Integer> skillSlots, Dodge dodge) {
     }
 
     public record Quest(String main, Set<String> departTypes, String departAnchor) {
@@ -63,7 +63,7 @@ public record TutorialConfig(
     }
 
     public PlanSpec planSpec() {
-        return new PlanSpec(!intro.scenes().isEmpty(), training.dummyHits(), training.stance(), training.skillSlots(),
+        return new PlanSpec(!intro.scenes().isEmpty(), training.dummyHits(), training.skillSlots(),
                 training.dodge().count(), attributes, equip, quest.main(), !quest.departTypes().isEmpty());
     }
 
@@ -104,7 +104,7 @@ public record TutorialConfig(
         Training training = new Training(y.getString("training.zone", ""), y.getString("training.anchor", ""),
                 Math.clamp(y.getInt("training.dummy-hits", 5), 0, 50), y.getBoolean("training.dummies.maintain", true),
                 y.getString("training.dummies.anchor-prefix", "training_dummy_"), Math.clamp(y.getInt("training.dummies.level", 1), 1, 200),
-                Math.max(5, y.getInt("training.dummies.check-seconds", 30)), y.getBoolean("training.stance", true), slots, dodge);
+                Math.max(5, y.getInt("training.dummies.check-seconds", 30)), slots, dodge);
 
         Set<String> types = new java.util.LinkedHashSet<>();
         for (String t : y.getStringList("quest.depart-types")) types.add(t.trim().toLowerCase(Locale.ROOT));

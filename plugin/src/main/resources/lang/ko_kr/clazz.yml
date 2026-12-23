@@ -1,10 +1,10 @@
 # RESONA - clazz module strings (직업·스킬·캐릭터 선택). Colors only via <c:palette>. Game UI tone (명사형/평서형).
 clazz:
-  # ---------------------------------------------------------------- 공명 자세 진입 실패 (액션 바)
+  # ---------------------------------------------------------------- 시전 자세 진입 실패 (액션 바, 모드 없이 접속한 경우)
   stance:
-    wrong_weapon: "<c:warning>직업 무기가 아님 · 공명 자세 불가</c:warning>"
-    level: "<c:warning>레벨 <level> 필요 · 공명 자세 불가</c:warning>"
-    bound_other: "<c:warning>다른 계정에 귀속된 무기 · 공명 자세 불가</c:warning>"
+    wrong_weapon: "<c:warning>직업 무기가 아님 · 스킬 사용 불가</c:warning>"
+    level: "<c:warning>레벨 <level> 필요 · 스킬 사용 불가</c:warning>"
+    bound_other: "<c:warning>다른 계정에 귀속된 무기 · 스킬 사용 불가</c:warning>"
 
   # ---------------------------------------------------------------- 시전 실패 (액션 바)
   cast:
@@ -108,7 +108,8 @@ clazz:
     create_failed: "<prefix><c:error>캐릭터를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.</c:error>"
     no_chat: "<prefix><c:muted>캐릭터를 고른 뒤 대화할 수 있습니다.</c:muted>"
     return_in_combat: "<prefix><c:warning>전투 중에는 캐릭터 선택으로 돌아갈 수 없습니다.</c:warning>"
-    welcome: "<prefix><c:text><class></c:text><c:muted>의 첫걸음. </c:muted><c:primary>F</c:primary><c:muted> 키로 공명 자세, </c:muted><c:primary>/skills</c:primary><c:muted> 로 스킬 창.</c:muted>"
+    welcome: "<prefix><c:text><class></c:text><c:muted>의 첫걸음. 무기를 들면 화면 아래에 스킬 단축키 표시. 스킬 창은 </c:muted><c:primary>K</c:primary><c:muted>.</c:muted>"
+    welcome_vanilla: "<prefix><c:text><class></c:text><c:muted>의 첫걸음. 무기를 들고 </c:muted><c:primary>F</c:primary><c:muted>를 누른 뒤 1~5로 스킬 사용. </c:muted><c:primary>/skills</c:primary><c:muted> 로 스킬 창.</c:muted>"
     locked:
       name: "<c:dim>잠긴 슬롯</c:dim>"
       lore: "<c:dark>캐릭터 슬롯 확장 필요</c:dark>"
@@ -292,13 +293,12 @@ clazz:
       name: "<c:primary>스킬 포인트</c:primary>"
       points: "<c:muted>남은 포인트</c:muted> <c:success><points></c:success>"
       spent: "<c:muted>사용</c:muted> <c:text><spent></c:text><c:dim> / 획득 <earned></c:dim>"
-      controls: "<c:muted>F · 공명 자세 · 1~5 · 시전</c:muted>"
+      controls: "<c:muted>F를 누른 뒤 1~5 · 시전</c:muted>"
       controls_mod: "<c:muted><keys> · 바로 시전</c:muted>"
       reset_free: "<c:muted>Shift+클릭 · 초기화</c:muted> <c:success>무료</c:success>"
       reset_cost: "<c:muted>Shift+클릭 · 초기화</c:muted> <c:gold><cost> 골드</c:gold>"
     settings:
       name: "<c:primary>시전 설정</c:primary>"
-      stance: "<c:dim>공명 자세에서 단축키 1~5로 스킬 시전</c:dim>"
       quick_on: "<c:muted>우클릭 즉시 시전 (1번 칸)</c:muted> <c:success>켜짐</c:success>"
       quick_off: "<c:muted>우클릭 즉시 시전 (1번 칸)</c:muted> <c:dim>꺼짐</c:dim>"
       auto_on: "<c:muted>입력이 없으면 자세 자동 해제</c:muted> <c:success>켜짐</c:success>"

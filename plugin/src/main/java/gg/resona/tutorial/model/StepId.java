@@ -11,7 +11,7 @@ public enum StepId {
     CLASS,
     /** Harbour tour: the guide and the hub facilities (content {@code tutorial_stops}). */
     GUIDE,
-    /** Training yard: dummy, Resonance Stance, skills 1 and 2, dodging a telegraphed attack. */
+    /** Training yard: dummy, skills 1 and 2, dodging a telegraphed attack. */
     TRAINING,
     /** Attribute points and an accessory. */
     GROWTH,

@@ -6,7 +6,7 @@ Players without it lose nothing but the extras below, and the mod does nothing o
 | | Without the mod | With the mod |
 |---|---|---|
 | World map | `/map`, main menu, at the upper edge | **M**, centred and enlarged (`MapView`), M closes it |
-| Skills | F (stance), then 1-5 | also R Z X C V directly, whenever a class weapon is held |
+| Skills | F (casting stance), then 1-5 | R Z X C V directly, F swaps hands as in vanilla, whenever a class weapon is held |
 | Skill bar | while in the stance | always with a class weapon, labelled with the player's own keys |
 | Skill window | 1-5 over an icon puts it on that slot | also the skill keys; **K** opens it |
 | Quests, main menu | commands, menus | **J**, **O** |

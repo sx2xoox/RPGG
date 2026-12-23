@@ -8,7 +8,7 @@ import java.util.TreeMap;
 import java.util.function.Consumer;
 
 /** {@code modules/ui.yml}. Invalid values fall back to defaults with a warning. */
-public record UiConfig(boolean menuKey, Map<Integer, String> columns, int mailCacheSeconds,
+public record UiConfig(Map<Integer, String> columns, int mailCacheSeconds,
                        boolean tabEnabled, int tabIntervalTicks, String tabLogoGlyph, boolean tabSort, boolean tabNames,
                        boolean joinBroadcast, boolean welcome, int welcomeDelayTicks, boolean welcomeMail,
                        boolean motdEnabled, boolean motdHidePlayers) {
@@ -29,7 +29,6 @@ public record UiConfig(boolean menuKey, Map<Integer, String> columns, int mailCa
             }
         }
         return new UiConfig(
-                y.getBoolean("menu-key.sneak-swap", true),
                 Map.copyOf(columns),
                 range(y, "hub.mail-cache-seconds", 30, 5, 600, warn),
                 y.getBoolean("tab.enabled", true),

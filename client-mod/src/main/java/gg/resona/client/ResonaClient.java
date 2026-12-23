@@ -25,7 +25,11 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
@@ -72,6 +76,25 @@ public final class ResonaClient implements ClientModInitializer {
 
     public static boolean linked() {
         return linked;
+    }
+
+    /** On RESONA, whether one of our bindings uses this key. */
+    public static boolean uses(InputConstants.Key key) {
+        if (!linked) return false;
+        for (KeyMapping k : Minecraft.getInstance().options.keyMappings) {
+            if (k.getCategory() == CATEGORY && k.matches(key)) return true;
+        }
+        return false;
+    }
+
+    /** A menu of the server: a container whose items are buttons (the plugin's Keys.MENU_ITEM). */
+    public static boolean isMenu(AbstractContainerMenu menu) {
+        if (!linked || menu.containerId == 0) return false;
+        for (Slot slot : menu.slots) {
+            CustomData data = slot.getItem().get(DataComponents.CUSTOM_DATA);
+            if (data != null && data.copyTag().getCompoundOrEmpty("PublicBukkitValues").contains("resona:menu_item")) return true;
+        }
+        return false;
     }
 
     private static KeyMapping key(String name, int code) {

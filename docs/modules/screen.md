@@ -118,6 +118,7 @@ final class MyScreen extends Screen {
 - **스레드**: `show()` 는 어느 스레드에서 불러도 주 스레드에서 연다. 버튼 처리기는 주 스레드.
 - **연타·지난 화면 방지**: 플레이어마다 현재 화면과 세대 번호. 다른 화면이 열리면 이전 화면의 버튼은 무시된다.
   화면 동작 간격 250 ms(메뉴 서비스 120 ms 와 별도). 일반 좌/우/Shift 클릭만 받고 숫자 키·더블클릭·드래그는 막는다.
+  창이 바뀌는 순간 Esc가 겹치면 바닐라 서버는 새 창을 닫지만 화면에는 남는다(버튼이 아이템처럼 집힘). `MenuService.onStaleClose` 가 그 창을 화면에서도 닫는다.
   외부 코드는 `screens.token(p)` / `screens.isCurrent(p, token)` 로 비동기 작업 뒤 화면이 그대로인지 확인할 수 있다.
 - **닫힘**: Esc/인벤토리 키 → 다음 틱에 `onEscape()`(확인 창 = 취소, 대화 = onClose). 다른 화면으로 교체 → 아무것도 안 함.
   플러그인이 닫음(`ScreenService.close`) → 조용히 끝. 사망·순간 이동 등 → 다음 틱 `onInterrupted(reason)`. 접속 종료 → 정리만.

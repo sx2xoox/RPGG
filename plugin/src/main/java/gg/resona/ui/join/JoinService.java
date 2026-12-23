@@ -187,7 +187,7 @@ public final class JoinService implements Listener {
         if (mail > 0) out.add(Messages.get("ui.join.welcome.mail", Text.ph("count", mail)));
         plugin.services().find(SeasonService.class).map(SeasonService::active).ifPresent(season ->
                 out.add(Messages.get("ui.join.welcome.season", Text.ph("season", season.name()))));
-        out.add(Messages.get(config.menuKey() && menu.settings(p).menuKey ? "ui.join.welcome.menu_key" : "ui.join.welcome.menu"));
+        out.add(Messages.get(gg.resona.client.ClientLinks.linked(p.getUniqueId()) ? "ui.join.welcome.menu_mod" : "ui.join.welcome.menu"));
         out.add(Messages.get("ui.join.welcome.rule"));
         return out;
     }

@@ -497,14 +497,13 @@ false`), `error`(§6.1). 끝 이유는 디버그 로그에 남긴다.
 
 취소된 이벤트를 보지 않는 처리기(`ignoreCancelled = true`)는 대화가 LOWEST 에서 취소하면 저절로 빠진다:
 `StanceController.onSwap`·`onHeld`·`onAttack`, `SwingController`·`BowAmmo`·`EquipmentManager` 의 `onHeld`,
-`MenuKeyListener.onSwap`, `VanillaCombatListener.onPreAttack`, `SocialListener.onInteract`, `MobListener`,
+`VanillaCombatListener.onPreAttack`, `SocialListener.onInteract`, `MobListener`,
 `TutorialListener.onSneak`(Shift 를 취소하므로 튜토리얼 INTRO 단계가 대화의 Shift 로 끝나지 않는다).
 아이템 사용 처리기 `ConsumableListener`·`BuffController`·`EquipmentManager.onInteract` 는 `useItemInHand() == DENY`
 를 보므로 §7.1 의 DENY 로 빠진다.
 
 **취소 여부를 보지 않는 처리기**(`PlayerInteractEvent` 는 허공 클릭이 처음부터 취소 상태라 이 처리기들이
-`ignoreCancelled` 를 쓰지 않는다)에는 첫 줄에 "HUD 대화 중이면 반환"을 넣는다(`HudDialogueService.talking(p)`,
-`MenuKeyListener` 의 `inCinematic` 검사와 같은 방식). 넣지 않으면 대화 중에 실제로 일어나는 일:
+`ignoreCancelled` 를 쓰지 않는다)에는 첫 줄에 "HUD 대화 중이면 반환"을 넣는다(`HudDialogueService.talking(p)`). 넣지 않으면 대화 중에 실제로 일어나는 일:
 
 | 처리기 | 대화 중 일어나는 일 |
 |---|---|

@@ -1,11 +1,6 @@
 # RESONA ui 모듈 설정 (메인 메뉴 · 캐릭터 정보 · 설정 · 탭 목록 · 접속 안내 · 서버 목록 MOTD).
 # 자세한 설명: docs/modules/ui.md
 
-menu-key:
-  # 웅크린 채 F(손 바꾸기)로 메인 메뉴 열기. 직업 무기를 들고 있으면 자세 전환이 우선한다.
-  # 플레이어별로 설정 메뉴에서 끌 수 있다.
-  sneak-swap: true
-
 hub:
   # 기둥 꼭대기 메달(툴팁 전용). 슬롯: 분류 id (lang ui.hub.column.<id>.name/.lore)
   columns:

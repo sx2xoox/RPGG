@@ -15,7 +15,7 @@ final class Plans {
             new TourStop("mira", 1, ObjectiveKind.TALK, "mira", "등대지기 미라", "미라와 대화", List.of(), null),
             new TourStop("lumen_plaza", 3, ObjectiveKind.WAYSTONE, "lumen_plaza", "광장 신전", "신전 공명", List.of(), null));
 
-    static final PlanSpec SPEC = new PlanSpec(true, 5, true, List.of(1, 2), 1, true, true, "ch1_01_letter", true);
+    static final PlanSpec SPEC = new PlanSpec(true, 5, List.of(1, 2), 1, true, true, "ch1_01_letter", true);
 
     private Plans() {
     }

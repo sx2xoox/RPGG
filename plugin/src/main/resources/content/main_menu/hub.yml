@@ -1,4 +1,4 @@
-# 메인 메뉴(/메뉴, 웅크리고 F) 타일. 형식: docs/modules/ui.md
+# 메인 메뉴(/메뉴, 전용 모드에서는 O) 타일. 형식: docs/modules/ui.md
 #   slot      0~44 (45·49·53과 기둥 메달 1·3·5·7은 메뉴 틀이 사용)
 #   model     resona: 아이템 모델 (팩에 없으면 fallback 아이템 표시)
 #   open      내장 화면 id | action:<접두사>[:<인자>] | command:<명령어>

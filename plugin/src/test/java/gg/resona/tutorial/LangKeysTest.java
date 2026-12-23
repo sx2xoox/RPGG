@@ -73,7 +73,6 @@ class LangKeysTest {
                 case TALK -> "talk";
                 case WAYSTONE -> "waystone";
                 case DUMMY_HITS -> "dummy_hits";
-                case STANCE -> "stance";
                 case SKILL -> "skill";
                 case DODGE -> "dodge";
                 case ATTRIBUTES -> "attributes";

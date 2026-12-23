@@ -56,8 +56,14 @@ public final class TutorialText {
                         Text.ph("npc", npcName(o.target())));
             }
             case DUMMY_HITS, DODGE -> Messages.get("tutorial.objective." + o.id(), Text.ph("count", count), Text.ph("required", o.required()));
-            case SKILL -> Messages.get("tutorial.objective.skill", Text.ph("slot", o.target()),
-                    Text.ph("key", Component.keybind("key.hotbar." + skillKey(s, o.target()))));
+            case SKILL -> {
+                String[] keys = gg.resona.client.ClientLinks.skillKeys(s.uuid());
+                yield keys == null
+                        ? Messages.get("tutorial.objective.skill_vanilla", Text.ph("slot", o.target()),
+                        Text.ph("key", Component.keybind("key.hotbar." + skillKey(s, o.target()))))
+                        : Messages.get("tutorial.objective.skill", Text.ph("slot", o.target()),
+                        Text.ph("key", keys[Integer.parseInt(o.target()) - 1]));
+            }
             case ATTRIBUTES -> Messages.get("tutorial.objective.attributes",
                     Text.ph("points", s.character().peek(ProfileService.ATTRIBUTES).unspent));
             case QUEST_ACCEPT -> {

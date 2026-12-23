@@ -43,8 +43,6 @@ training:
     anchor-prefix: training_dummy_
     level: 1
     check-seconds: 30
-  # Enter Resonance Stance (F) once.
-  stance: true
   # Skill slots to cast once each (1-based). Empty slots count as done.
   skills: [1, 2]
   dodge:

@@ -10,8 +10,6 @@ public final class UiSettings {
     public int uiVolume = 100;
     /** Welcome-back panel in chat when the account logs in. */
     public boolean welcome = true;
-    /** Shift + F (swap hands) opens the main menu when no class weapon is held. */
-    public boolean menuKey = true;
     /** Join and leave notices of other players in chat. */
     public boolean joinNotices = true;
 
