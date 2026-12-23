@@ -40,3 +40,23 @@ Icons come from the world map's painters: run `python3 tools/pack/client_assets.
     cd client-mod && JAVA_HOME=/opt/jdk25 ./gradlew build        # build/libs/resona-client-<version>.jar
 
 `mod: true` under `client:` in a `tools/client/session.py` script starts the QA client with Fabric and this jar.
+
+## Releases and updates
+
+`tools/client/publish_mod.py` publishes `manifest.json`, the mod jar and the installer to the Worker `resona-client`.
+At every start the mod (`Updater`) reads the manifest. A higher version for the same Minecraft version is downloaded,
+checked by SHA-256 and put next to the running jar; Fabric uses the newest one from the next start, which removes the
+old file. To release: raise `version` in `client-mod/build.gradle.kts`, build, run the script. Installations never go
+back to a lower version. `client-mod/release.json` (`{"server": "address"}`) is merged into the manifest; the mod then
+keeps a "RESONA" entry with that address in the server list.
+
+The message layout between plugin and mod is not versioned per field: when it changes, publish mod and plugin together.
+
+## Installer (`installer/`)
+
+`installer/build.sh` builds `RESONA-Setup.exe` (Go, no other tools). It adds a "RESONA" installation to the official
+launcher (both the normal and the Microsoft Store edition), with its own game folder `%APPDATA%\.resona`, so other
+installations and mods stay untouched; everything else in `launcher_profiles.json` is kept and a copy is saved as
+`.before-resona` once. Running it again repairs or refreshes the installation. It refuses while the launcher is open,
+because the launcher writes its own copy back. Signing in stays with the launcher. A new Minecraft or Fabric version
+needs `installer/assets/fabric.json` replaced and a new installer. The exe is not code-signed: Windows SmartScreen warns.
