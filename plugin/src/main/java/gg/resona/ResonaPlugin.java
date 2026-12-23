@@ -62,6 +62,7 @@ public final class ResonaPlugin extends JavaPlugin {
         try {
             database = new Database(this);
             database.start(getConfig().getConfigurationSection("database"));
+            gg.resona.profile.OnlineModeMigration.run(database, getLogger());
         } catch (Exception e) {
             getLogger().log(Level.SEVERE, "Database unavailable; disabling Resona", e);
             Bukkit.getPluginManager().disablePlugin(this);
