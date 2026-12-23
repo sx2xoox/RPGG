@@ -329,6 +329,19 @@ class Session:
             self.record("wait_log", pattern=val["pattern"], found=bool(ok))
             if not ok and val.get("required", False):
                 raise RuntimeError(f"log pattern not found: {val['pattern']}")
+        elif kind == "video":
+            # {video: name} films the client window until {video: stop} (lossless, next to the screenshots)
+            if val == "stop":
+                self.film.communicate(b"q", timeout=30)
+            else:
+                import subprocess
+                path = self.out / f"{val}.mkv"
+                self.film = subprocess.Popen(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-f", "x11grab", "-framerate", "30", "-video_size",
+                     f"{cfg.width}x{cfg.height}", "-draw_mouse", "0", "-i", f":{self.client.display}", "-c:v", "libx264",
+                     "-preset", "ultrafast", "-qp", "8", str(path)], stdin=subprocess.PIPE)
+                time.sleep(1)
+            self.record("video", name=val)
         elif kind == "screenshot":
             if isinstance(val, dict):
                 self.shot(val["name"], val.get("crop"))

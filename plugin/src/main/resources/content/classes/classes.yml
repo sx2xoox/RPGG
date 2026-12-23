@@ -21,9 +21,49 @@ vanguard:
   weapons:
     greatsword:
       kit_item: greatsword_fields
-      basic: melee
-      swing: 1.0
-      summary: 느리지만 묵직한 양손 베기. 광역 스킬의 기본기.
+      basic: swing
+      summary: 넓게 베는 3연격. 마지막 내려치기가 가장 무겁다.
+      # 보이는 검기가 곧 판정이다. 평균 배율 1.0 / 1.0초 = 초당 1.0 (예전 바닐라 완충 공격과 같은 단일 피해)
+      swing:
+        shape: cone
+        reach: 3.4
+        angle: 130
+        max_targets: 4
+        secondary_factor: 0.5
+        coefficient: 1.0
+        cooldown: 1.0
+        hit: {particle: crit, count: 0, flash: {book: impact, frames: 5, scale: 1.25, y: 0.15, forward: 0.8, billboard: true}}
+        strikes:
+          - factor: 0.9
+            slash: {book: slash_a, frames: 7, scale: 3.15, y: 1.3, roll: 15, aim: 0.6, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.75, at: caster}
+              - {sound: item.trident.riptide_1, volume: 0.18, pitch: 1.7, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.9, pitch: 0.8}
+              - {sound: item.mace.smash_air, volume: 0.45, pitch: 1.4}
+            actions:
+              - {type: knockback, target: primary, from: caster, strength: 0.22, vertical: 0.1}
+          - factor: 0.9
+            slash: {book: slash_b, frames: 7, scale: 3.15, y: 1.3, roll: -15, aim: 0.6, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 0.9, pitch: 0.85, at: caster}
+              - {sound: item.trident.riptide_1, volume: 0.18, pitch: 1.9, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.strong, volume: 0.9, pitch: 0.9}
+              - {sound: item.mace.smash_air, volume: 0.45, pitch: 1.55}
+            actions:
+              - {type: knockback, target: primary, from: caster, strength: 0.22, vertical: 0.1}
+          - factor: 1.2
+            slash: {book: slam, frames: 7, scale: 3.2, y: 1.3, roll: 50, turn: 40, aim: 0.5, follow: true}
+            sounds:
+              - {sound: entity.player.attack.nodamage, volume: 1.0, pitch: 0.55, at: caster}
+              - {sound: item.trident.riptide_2, volume: 0.22, pitch: 1.4, at: caster}
+            hit_sounds:
+              - {sound: entity.player.attack.crit, volume: 1.0, pitch: 0.7}
+              - {sound: item.mace.smash_ground, volume: 0.7, pitch: 1.2}
+            actions:
+              - {type: knockback, target: primary, from: caster, strength: 0.5, vertical: 0.18}
     sword_shield:
       kit_item: sword_shield_fields
       basic: melee

@@ -804,6 +804,15 @@ public final class FxPlayer {
         Particle type = particle(spec.particle());
         if (type == null) return;
         BoundingBox box = e.getBoundingBox();
+        if (spec.flash() != null) {
+            Location c = box.getCenter().toLocation(e.getWorld());
+            play(spec.flash(), c, null, null);
+            List<Player> seen = viewers(e.getWorld(), c.getX(), c.getY(), c.getZ());
+            if (spec.count() > 0 && !seen.isEmpty()) spawn(seen, type, data(type, spec.color(), 1f), c.getX(), c.getY(), c.getZ(), spec.count(),
+                    box.getWidthX() * 0.3, new Fx.Particle(spec.particle(), spec.color(), 1f, Fx.Shape.BURST, Fx.At.PRIMARY,
+                            0, 0, 0, 0, 0, 1, spec.count(), 0.25, 0.25, 0), new Budget());
+            return;
+        }
         Location c = box.getCenter().toLocation(e.getWorld());
         List<Player> viewers = viewers(e.getWorld(), c.getX(), c.getY(), c.getZ());
         if (viewers.isEmpty()) return;
@@ -863,6 +872,149 @@ public final class FxPlayer {
             d.setViewRange(1.5f);
             d.setBrightness(new Display.Brightness(15, 15));
         });
+    }
+
+    /** Most drawn effects alive at once; further ones are skipped (their hits still count). */
+    static final int MAX_BOOKS = 160;
+    private int books;
+
+    /**
+     * Plays a drawn effect: one display whose picture is swapped every {@code hold} ticks. {@code dir} is the aim
+     * (null for billboards); {@code follow} books stay on {@code caster} while they play.
+     */
+    public void play(Fx.Book b, Location anchor, Vector dir, Player caster) {
+        if (b.delay() > 0) {
+            later(b.delay(), () -> {
+                if (caster == null || caster.isOnline() && !caster.isDead()) {
+                    start(b, b.follow() && caster != null ? caster.getLocation() : anchor, dir, caster);
+                }
+            });
+        } else {
+            start(b, anchor, dir, caster);
+        }
+    }
+
+    private void start(Fx.Book b, Location anchor, Vector dir, Player caster) {
+        World w = anchor.getWorld();
+        if (w == null || books >= MAX_BOOKS || viewers(w, anchor.getX(), anchor.getY(), anchor.getZ()).isEmpty()) return;
+        Vector flat = dir == null ? new Vector(0, 0, 1) : Geometry.flatten(dir);
+        if (flat.lengthSquared() < 1e-6) flat = caster == null ? new Vector(0, 0, 1) : Geometry.horizontal(caster.getLocation().getYaw());
+        // a billboard is brought towards the viewer instead, out of the body it marks
+        Vector shift = flat.clone().multiply(b.billboard() ? 0 : b.forward()).setY(b.y());
+        Vector3f near = new Vector3f(0, 0, b.billboard() ? (float) b.forward() : 0);
+        Location at = anchor.clone().add(shift);
+        at.setDirection(flat);
+        double pitch = b.pitch();
+        if (b.aim() > 0 && dir != null) pitch -= b.aim() * Math.toDegrees(Math.asin(Math.clamp(dir.clone().normalize().getY(), -1, 1)));
+        org.joml.Quaternionf turn = new org.joml.Quaternionf().rotateX((float) Math.toRadians(pitch))
+                .rotateZ((float) Math.toRadians(b.billboard() ? random.nextDouble(-22, 22) : b.roll()))
+                .rotateY((float) Math.toRadians(b.turn()));
+        ItemDisplay d = w.spawn(at, ItemDisplay.class, e -> {
+            e.setPersistent(false);
+            e.getPersistentDataContainer().set(DISPLAY_KEY, PersistentDataType.BYTE, (byte) 1);
+            e.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
+            e.setItemStack(frame(b, 0));
+            e.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
+            e.setBillboard(b.billboard() ? Display.Billboard.CENTER : Display.Billboard.FIXED);
+            e.setTransformation(new Transformation(near, turn, new Vector3f(b.scale()), new org.joml.Quaternionf()));
+            e.setTeleportDuration(1);
+            e.setInterpolationDuration(0);
+            e.setBrightness(new Display.Brightness(15, 15));
+        });
+        books++;
+        step(b, d, 1, b.follow() ? caster : null, shift);
+    }
+
+    private void step(Fx.Book b, ItemDisplay d, int tick, Player follow, Vector shift) {
+        boolean queued = frames.size() <= 3000;
+        if (!queued) {
+            books--;
+            d.remove();
+            return;
+        }
+        later(1, () -> {
+            if (!d.isValid() || tick >= b.frames() * b.hold()) {
+                books--;
+                d.remove();
+                return;
+            }
+            if (follow != null && follow.isOnline() && follow.getWorld().equals(d.getWorld())) {
+                Location to = follow.getLocation().add(shift);
+                to.setYaw(d.getYaw());
+                to.setPitch(d.getPitch());
+                if (to.distanceSquared(d.getLocation()) > 1e-4) d.teleport(to);
+            }
+            if (tick % b.hold() == 0) d.setItemStack(frame(b, tick / b.hold()));
+            step(b, d, tick + 1, follow, shift);
+        });
+    }
+
+    private static org.bukkit.inventory.ItemStack frame(Fx.Book b, int i) {
+        return ItemBuilder.of(Material.GLASS_PANE).model(PackModels.pick(b.model(i), null)).hideTooltip().build();
+    }
+
+    /** See {@link gg.resona.clazz.skill.SkillAction.Rubble}. */
+    void rubble(gg.resona.clazz.skill.SkillAction.Rubble r, Location from, Vector dir) {
+        World w = from.getWorld();
+        if (w == null || books >= MAX_BOOKS || viewers(w, from.getX(), from.getY(), from.getZ()).isEmpty()) return;
+        Vector flat = Geometry.flatten(dir);
+        if (flat.lengthSquared() < 1e-6) flat = Geometry.horizontal(from.getYaw());
+        double base = Math.atan2(flat.getZ(), flat.getX());
+        int rows = r.count() <= 4 ? 1 : 3;
+        for (int i = 0; i < r.count(); i++) {
+            int row = i % rows;
+            int inRow = (r.count() + rows - 1 - row) / rows;
+            double side = inRow <= 1 ? 0 : (double) (i / rows) / (inRow - 1) - 0.5;
+            double a = base + Math.toRadians(r.angle() * 0.86 * side + random.nextDouble(-7, 7));
+            double dist = r.radius() * (rows == 1 ? 0.75 : 0.42 + 0.25 * row) + random.nextDouble(-0.2, 0.2);
+            Location at = ground(from.clone().add(Math.cos(a) * dist, 0, Math.sin(a) * dist));
+            if (at == null) continue;
+            org.bukkit.block.data.BlockData block = at.clone().subtract(0, 0.5, 0).getBlock().getBlockData();
+            float size = (float) (0.42 + 0.16 * row + random.nextDouble(0.12));
+            // leaning outward, as if pushed up from below
+            org.joml.Quaternionf lean = new org.joml.Quaternionf()
+                    .rotateY((float) (Math.PI / 2 - a)).rotateX((float) Math.toRadians(random.nextDouble(24, 46)))
+                    .rotateY((float) random.nextDouble(-0.5, 0.5));
+            later(1 + row * 2, () -> piece(w, at, block, lean, size, r.ticks()));
+        }
+    }
+
+    private void piece(World w, Location at, org.bukkit.block.data.BlockData block, org.joml.Quaternionf lean, float size, int ticks) {
+        Vector3f half = lean.transform(new Vector3f(-size / 2, -size / 2, -size / 2));
+        Transformation down = new Transformation(new Vector3f(half).add(0, -size * 0.95f, 0), lean, new Vector3f(size), new org.joml.Quaternionf());
+        Transformation up = new Transformation(new Vector3f(half).add(0, size * 0.18f, 0), lean, new Vector3f(size), new org.joml.Quaternionf());
+        org.bukkit.entity.BlockDisplay d = w.spawn(at, org.bukkit.entity.BlockDisplay.class, e -> {
+            e.setPersistent(false);
+            e.getPersistentDataContainer().set(DISPLAY_KEY, PersistentDataType.BYTE, (byte) 1);
+            e.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);
+            e.setBlock(block);
+            e.setTransformation(down);
+        });
+        books++;
+        // turf particles are untinted grey; the soil under it is what flies up
+        var dust = block.getMaterial() == Material.GRASS_BLOCK ? Material.DIRT.createBlockData() : block;
+        w.spawnParticle(Particle.BLOCK, at, 4, 0.2, 0.1, 0.2, 0, dust);
+        later(1, () -> move(d, up, 2));
+        later(ticks, () -> move(d, down, 6));
+        later(ticks + 7, () -> {
+            books--;
+            d.remove();
+        });
+    }
+
+    private static void move(Display d, Transformation to, int ticks) {
+        if (!d.isValid()) return;
+        d.setInterpolationDelay(0);
+        d.setInterpolationDuration(ticks);
+        d.setTransformation(to);
+    }
+
+    /** Top of the ground within 1.5 blocks above or below, null over a drop or inside a wall. */
+    private static Location ground(Location l) {
+        Location top = l.clone().add(0, 1.5, 0);
+        if (!top.getBlock().isPassable()) return null;
+        var hit = l.getWorld().rayTraceBlocks(top, new Vector(0, -1, 0), 3, org.bukkit.FluidCollisionMode.NEVER, true);
+        return hit == null ? null : hit.getHitPosition().toLocation(l.getWorld());
     }
 
     /** Moves a display, rotating spinning ones about Y. */

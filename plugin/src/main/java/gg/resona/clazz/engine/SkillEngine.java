@@ -863,7 +863,6 @@ public final class SkillEngine {
         if (now - st.lastMeleeFxAt < period * 720) return;
         st.lastMeleeFxAt = now;
         switch (fam.type()) {
-            case GREATSWORD -> exec.fx().meleeSlash(p, REACH, 100, cls.color(), true);
             case SWORD_SHIELD -> exec.fx().meleeSlash(p, REACH, 80, "secondary", false);
             case DAGGERS -> {
                 exec.fx().meleeSlash(p, REACH, 60, cls.color(), false);

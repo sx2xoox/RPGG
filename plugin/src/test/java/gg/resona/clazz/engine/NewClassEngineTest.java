@@ -140,4 +140,33 @@ class NewClassEngineTest {
         assertEquals(0.80, Balance.critChanceWithBonus(0.80, 0.10), 1e-9, "a sheet above the cap is not lowered");
         assertEquals(0.30, Balance.critChanceWithBonus(0.30, 0), 1e-9);
     }
+
+    @Test
+    void drawnComboStepsInOrderAndRestartsAfterAPause() {
+        assertEquals(0, SwingAttack.strikeStep(0, 0, 1000, 3));
+        assertEquals(1, SwingAttack.strikeStep(1, 1000, 1800, 3));
+        assertEquals(2, SwingAttack.strikeStep(2, 1800, 2600, 3));
+        assertEquals(0, SwingAttack.strikeStep(3, 2600, 3400, 3));
+        assertEquals(0, SwingAttack.strikeStep(1, 1000, 3600, 3), "a pause starts the combo over");
+    }
+
+    @Test
+    void aimedEnemyIsTheOneNearestTheCrosshair() {
+        org.bukkit.util.Vector south = new org.bukkit.util.Vector(0, 0, 1);
+        assertEquals(0, SwingAttack.aimOffset(south, 0, 3), 1e-9);
+        assertTrue(SwingAttack.aimOffset(south, 0.3, 3) < SwingAttack.aimOffset(south, 1.5, 1.5));
+    }
+
+    @Test
+    void greatswordComboKeepsItsSingleTargetDamage() {
+        WeaponFamily g = gg.resona.clazz.content.BundledClassContent.get().classes.get("vanguard").weapons()
+                .get(gg.resona.item.model.WeaponType.GREATSWORD);
+        WeaponFamily.Swing sw = g.swingAttack();
+        assertEquals(3, sw.strikes().size());
+        assertEquals(1.0, sw.coefficient() * sw.meanStrikeFactor() / sw.cooldown(), 1e-6);
+        for (WeaponFamily.Swing.Strike st : sw.strikes()) {
+            // what is drawn is what is hit: the rim ends at the judged reach, give or take a body's half width
+            assertEquals(sw.reach(), st.book().scale(), 0.3);
+        }
+    }
 }

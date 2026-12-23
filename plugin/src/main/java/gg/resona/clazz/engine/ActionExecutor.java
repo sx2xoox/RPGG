@@ -110,6 +110,11 @@ public final class ActionExecutor {
             case SkillAction.Particles p -> fx.particles(p.spec(), ctx);
             case SkillAction.Sound s -> fx.sound(s.spec(), ctx);
             case SkillAction.Show s -> runtime.show(s, ctx);
+            case SkillAction.Drawn d -> {
+                if (d.arm()) ctx.caster().swingMainHand();
+                fx.play(d.book(), FxPlayer.anchor(d.book().at(), ctx), ctx.direction(), ctx.caster());
+            }
+            case SkillAction.Rubble r -> fx.rubble(r, ctx.caster().getLocation(), ctx.direction());
             case SkillAction.RemoveStatus r -> {
                 for (LivingEntity e : select(r.selector(), ctx)) combat.effects().removeStacks(e, r.effect(), r.stacks());
             }
@@ -264,7 +269,9 @@ public final class ActionExecutor {
         Selector sel = withDefault(d.selector(), Selector.Who.ENEMIES);
         double coefficient = d.coefficient().at(ctx.rank()) * ctx.power() * talentPower(ctx, d.basic());
         if (coefficient <= 0) return;
-        if (!d.dot() && !d.basic()) telegraph(sel, ctx, d.element() == null ? "physical" : d.element().id());
+        // drawn skills show their own area; the particle outline is for the rest
+        boolean drawn = d.hit() != null && d.hit().flash() != null;
+        if (!d.dot() && !d.basic() && !drawn) telegraph(sel, ctx, d.element() == null ? "physical" : d.element().id());
         for (LivingEntity e : select(sel, ctx)) {
             if (e == ctx.caster()) continue;
             if (!targets.isEnemy(ctx.caster(), e)) continue;

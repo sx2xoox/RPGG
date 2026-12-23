@@ -64,7 +64,21 @@ final class SwingAttack {
         if (sw == null) return false;
         Player p = s.player();
         long now = System.currentTimeMillis();
-        if (now < st.boltReadyAt) return false;
+        if (now < st.boltReadyAt) {
+            // a click a moment early is kept, so a steady rhythm never drops a combo step
+            long wait = st.boltReadyAt - now;
+            if (!sw.strikes().isEmpty() && wait <= EARLY_CLICK_MS && !st.strikeQueued) {
+                st.strikeQueued = true;
+                exec.fx().later((int) Math.ceil(wait / 50.0), () -> {
+                    st.strikeQueued = false;
+                    if (p.isOnline() && s.player() == p && p.getInventory().getHeldItemSlot() == st.strikeSlot) {
+                        swing(s, st, cls, fam, minSeconds);
+                    }
+                });
+                st.strikeSlot = p.getInventory().getHeldItemSlot();
+            }
+            return false;
+        }
         if (p.isDead() || s.isDead() || combat.isDying(p) || !combat.canAct(p)) return false;
         if ((st.cast != null && !st.cast.channel) || st.motion != null) return false;
         Combatant me = combat.player(p);
@@ -77,8 +91,18 @@ final class SwingAttack {
         if (flat.lengthSquared() < 1e-6) flat = Geometry.horizontal(p.getLocation().getYaw());
         List<Hit> hits = sw.shape() == WeaponFamily.Swing.Shape.LINE ? lineHits(p, sw, look) : coneHits(p, sw, flat);
 
-        for (Fx.Sound snd : sw.sounds()) exec.fx().sound(snd, p.getLocation());
-        drawTrail(p, sw, look, flat, hits);
+        WeaponFamily.Swing.Strike strike = null;
+        if (sw.strikes().isEmpty()) {
+            for (Fx.Sound snd : sw.sounds()) exec.fx().sound(snd, p.getLocation());
+            drawTrail(p, sw, look, flat, hits);
+        } else {
+            int step = strikeStep(st.strikeStep, st.lastStrikeAt, now, sw.strikes().size());
+            st.strikeStep = step + 1;
+            st.lastStrikeAt = now;
+            strike = sw.strikes().get(step);
+            for (Fx.Sound snd : strike.sounds()) exec.fx().sound(snd, p.getLocation());
+            exec.fx().play(strike.book(), p.getLocation(), look, p);
+        }
         if (hits.isEmpty()) return true;
 
         boolean comboHit = false;
@@ -91,11 +115,12 @@ final class SwingAttack {
         st.lastSwingAt = now;
         SkillDef def = defs.computeIfAbsent(fam, f -> basicDef(cls, f));
         boolean tipSounded = false;
+        boolean landed = false;
         for (int i = 0; i < hits.size(); i++) {
             Hit h = hits.get(i);
             Combatant target = combat.resolve(h.target());
             if (target == null) continue;
-            double coef = hitCoefficient(sw, h.distance(), i, comboHit);
+            double coef = hitCoefficient(sw, h.distance(), i, comboHit) * (strike == null ? 1 : strike.factor());
             boolean tip = sw.isTip(h.distance());
             DamageRequest req = DamageRequest.builder(me, target)
                     .type(DamageType.MELEE)
@@ -107,6 +132,14 @@ final class SwingAttack {
             DamageResult r = combat.deal(req);
             if (!r.applied()) continue;
             exec.fx().hit(tip && sw.tipHit() != null ? sw.tipHit() : sw.hit(), h.target());
+            if (strike != null) {
+                if (!landed) for (Fx.Sound snd : strike.hitSounds()) exec.fx().sound(snd, TargetFinder.center(h.target()));
+                landed = true;
+                if (!strike.actions().isEmpty()) {
+                    exec.run(strike.actions(), new SkillContext(p, me, def, 1, TargetFinder.center(h.target()), flat.clone(),
+                            h.target(), 1.0));
+                }
+            }
             if (tip && !tipSounded) {
                 tipSounded = true;
                 for (Fx.Sound snd : sw.tipSounds()) exec.fx().sound(snd, TargetFinder.center(h.target()));
@@ -133,6 +166,26 @@ final class SwingAttack {
     static int nextCombo(int count, long lastAt, long now, double windowSeconds) {
         boolean chained = lastAt > 0 && now - lastAt <= Math.round(windowSeconds * 1000);
         return chained ? count + 1 : 1;
+    }
+
+    /** Step (0-based) of a drawn combo for a swing now: the next one, or the first after a pause. */
+    static int strikeStep(int next, long lastAt, long now, int steps) {
+        boolean chained = lastAt > 0 && now - lastAt <= Math.round(WeaponFamily.Swing.STRIKE_WINDOW_SECONDS * 1000);
+        return chained ? Math.floorMod(next, steps) : 0;
+    }
+
+    /** Clicks this long before the attack is ready still count. */
+    private static final long EARLY_CLICK_MS = 300;
+
+    /**
+     * Puts the enemy closest to the aim first: it takes the full hit, the rest only the secondary share. Pure.
+     *
+     * @param dx east offset of the target from the caster, {@code dz} south offset
+     */
+    static double aimOffset(Vector flat, double dx, double dz) {
+        double len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 1e-6) return 0;
+        return Math.acos(Math.clamp((flat.getX() * dx + flat.getZ() * dz) / len, -1, 1));
     }
 
     /** Coefficient of the {@code index}-th nearest target hit at {@code distance}. */
@@ -192,6 +245,12 @@ final class SwingAttack {
             out.add(new Hit(e, Math.max(0, Math.sqrt(dx * dx + dz * dz) - pad)));
         }
         out.sort(Comparator.comparingDouble(Hit::distance));
+        if (!sw.strikes().isEmpty() && out.size() > 1) {
+            Hit aimed = java.util.Collections.min(out, Comparator.comparingDouble(h -> aimOffset(flat,
+                    h.target().getX() - apex.getX(), h.target().getZ() - apex.getZ())));
+            out.remove(aimed);
+            out.addFirst(aimed);
+        }
         return out.size() > sw.maxTargets() ? List.copyOf(out.subList(0, sw.maxTargets())) : out;
     }
 

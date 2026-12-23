@@ -62,7 +62,36 @@ public record WeaponFamily(WeaponType type, String kitItem, BasicAttack basic, B
     public record Swing(Shape shape, double reach, double width, double angle, int maxTargets, double secondaryFactor,
                         double coefficient, double cooldown, Tip tip, Close close, Combo combo, Fx.Particle trail,
                         Fx.Hit hit, Fx.Hit tipHit, List<Fx.Sound> sounds, List<Fx.Sound> tipSounds,
-                        List<Fx.Sound> comboSounds) {
+                        List<Fx.Sound> comboSounds, List<Strike> strikes) {
+
+        public Swing(Shape shape, double reach, double width, double angle, int maxTargets, double secondaryFactor,
+                     double coefficient, double cooldown, Tip tip, Close close, Combo combo, Fx.Particle trail,
+                     Fx.Hit hit, Fx.Hit tipHit, List<Fx.Sound> sounds, List<Fx.Sound> tipSounds,
+                     List<Fx.Sound> comboSounds) {
+            this(shape, reach, width, angle, maxTargets, secondaryFactor, coefficient, cooldown, tip, close, combo,
+                    trail, hit, tipHit, sounds, tipSounds, comboSounds, List.of());
+        }
+
+        /**
+         * One step of a drawn combo; steps follow each other whether or not they land, and start over after
+         * {@link #STRIKE_WINDOW_SECONDS} without a swing. Replaces the trail, the sounds and the coefficient.
+         *
+         * @param factor    multiplier on the swing's coefficient
+         * @param book      the drawn slash
+         * @param sounds    played on every swing (air)
+         * @param hitSounds played once when at least one enemy is hit
+         * @param actions   run on every enemy hit (primary target)
+         */
+        public record Strike(double factor, Fx.Book book, List<Fx.Sound> sounds, List<Fx.Sound> hitSounds,
+                             List<gg.resona.clazz.skill.SkillAction> actions) {
+        }
+
+        public static final double STRIKE_WINDOW_SECONDS = 2.5;
+
+        /** Mean strike factor over the combo (1 without strikes). */
+        public double meanStrikeFactor() {
+            return strikes.stream().mapToDouble(Strike::factor).average().orElse(1);
+        }
 
         public enum Shape { LINE, CONE }
 

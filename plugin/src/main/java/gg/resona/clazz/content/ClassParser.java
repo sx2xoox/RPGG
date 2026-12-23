@@ -268,7 +268,21 @@ public final class ClassParser implements ContentParser<ClassDef> {
         return new WeaponFamily.Swing(shape, reach, width, angle, maxTargets, secondary, coefficient, cooldown, tip, close,
                 combo, fx.particle(ctx, ctx.section(sw, "trail")), fx.hit(ctx, ctx.section(sw, "hit")),
                 fx.hit(ctx, ctx.section(sw, "tip_hit")), sounds(ctx, sw, "sounds"), sounds(ctx, sw, "tip_sounds"),
-                sounds(ctx, sw, "combo_sounds"));
+                sounds(ctx, sw, "combo_sounds"), strikes(ctx, sw));
+    }
+
+    private List<WeaponFamily.Swing.Strike> strikes(ContentContext ctx, ConfigurationSection sw) {
+        List<WeaponFamily.Swing.Strike> out = new ArrayList<>();
+        for (ConfigurationSection s : ctx.sectionList(sw, "strikes")) {
+            Fx.Book book = fx.book(ctx, ctx.section(s, "slash"));
+            if (book == null) {
+                ctx.error(s, "slash", "a strike needs a slash");
+                continue;
+            }
+            out.add(new WeaponFamily.Swing.Strike(FxParser.nonNegative(ctx, s, "factor", 1, 4), book, sounds(ctx, s, "sounds"),
+                    sounds(ctx, s, "hit_sounds"), new SkillParser(fx).actions(ctx, s, "actions", 1, 0)));
+        }
+        return List.copyOf(out);
     }
 
     private static List<ClassDef.KitEntry> kit(ContentContext ctx, ConfigurationSection s) {

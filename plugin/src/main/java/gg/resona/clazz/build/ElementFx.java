@@ -76,7 +76,7 @@ public final class ElementFx {
             color = color(e);
             changed = true;
         }
-        return changed ? new Fx.Hit(name, color, h.count()) : h;
+        return changed ? new Fx.Hit(name, color, h.count(), h.flash()) : h;
     }
 
     public static Fx.Display display(Fx.Display d, Element e) {

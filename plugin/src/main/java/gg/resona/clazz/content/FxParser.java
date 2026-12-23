@@ -135,6 +135,21 @@ public final class FxParser {
         return new Fx.Display(model, material, scale, height, spin);
     }
 
+    /** A drawn flipbook ({@code book: slash_a, frames: 6, scale: 3.4, roll: 24, ...}). */
+    public Fx.Book book(ContentContext ctx, ConfigurationSection s) {
+        if (s == null) return null;
+        String name = ctx.requireString(s, "book").trim();
+        if (!MODEL_KEY.matcher(name).matches()) {
+            ctx.error(s, "book", "invalid flipbook name '" + name + "'");
+            return null;
+        }
+        return new Fx.Book(name, intIn(ctx, s, "frames", 6, 1, 24), intIn(ctx, s, "hold", 1, 1, 20),
+                (float) nonNegative(ctx, s, "scale", 1.0, 12), ctx.number(s, "y", 1.0), ctx.number(s, "forward", 0.0),
+                ctx.number(s, "pitch", 0.0), ctx.number(s, "roll", 0.0), ctx.number(s, "turn", 0.0),
+                nonNegative(ctx, s, "aim", 0.0, 1), intIn(ctx, s, "delay", 0, 0, 40), ctx.bool(s, "follow", false),
+                ctx.bool(s, "billboard", false), ctx.enumValue(s, "at", Fx.At.class, Fx.At.CASTER));
+    }
+
     public Fx.Hit hit(ContentContext ctx, ConfigurationSection s) {
         if (s == null) return null;
         String raw = ctx.requireString(s, "particle");
@@ -149,7 +164,7 @@ public final class FxParser {
             ctx.error(s, "color", "unknown palette color '" + color + "'");
             color = "secondary";
         }
-        return new Fx.Hit(type.name(), color, intIn(ctx, s, "count", 8, 1, 60));
+        return new Fx.Hit(type.name(), color, intIn(ctx, s, "count", 8, s.contains("flash") ? 0 : 1, 60), book(ctx, ctx.section(s, "flash")));
     }
 
     private static Particle particleType(ContentContext ctx, ConfigurationSection s, String key, String raw) {

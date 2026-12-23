@@ -569,6 +569,7 @@ public final class DpsSimulator {
                     WeaponFamily.Swing sw = w.swingAttack();
                     basicReady = t + Math.max(BOLT_MIN, sw.cooldown() / (1 + as));
                     double coef = sw.tip() != null ? sw.tip().coefficient() : sw.coefficient();
+                    coef *= sw.meanStrikeFactor();
                     if (sw.combo() != null) {
                         double comboCoef = Double.isNaN(sw.combo().coefficient()) ? coef : sw.combo().coefficient();
                         double bolt = sw.combo().bolt() == null ? 0 : sw.combo().bolt().coefficient();

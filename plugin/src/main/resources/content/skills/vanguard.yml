@@ -13,35 +13,17 @@ earth_cleave:
   cooldown: [5, 5, 4.5, 4.5, 4]
   aim: direction
   on_cast:
-    - type: sound
-      sound: entity.player.attack.sweep
-      volume: 1.0
-      pitch: 0.8
-      at: caster
+    - {type: drawn, book: cleave, frames: 7, scale: 4.5, y: 1.15, roll: 7, follow: true, arm: true}
+    - {type: sound, sound: entity.player.attack.sweep, volume: 1.0, pitch: 0.6, at: caster}
   actions:
     - type: damage
       area: {shape: cone, radius: 4.5, angle: 120}
       coefficient: {base: 1.6, per_rank: 0.15}
-      hit: {particle: crit, count: 10}
-    - type: particles
-      particle: sweep_attack
-      shape: arc
-      radius: 2.8
-      angle: 120
-      points: 7
-      y: 1.0
-    - type: particles
-      particle: dust
-      color: hp
-      size: 1.7
-      shape: slash
-      radius: 4.3
-      angle: 120
-      y: 1.0
-    - type: sound
-      sound: entity.player.attack.strong
-      volume: 0.8
-      pitch: 0.7
+      hit: {particle: crit, count: 0, flash: {book: impact, frames: 5, scale: 1.5, y: 0.15, forward: 0.8, billboard: true}}
+    - {type: drawn, book: crack, frames: 7, hold: 3, scale: 4.7, y: 0.06, delay: 1}
+    - {type: rubble, radius: 4.5, angle: 110, count: 12, ticks: 14}
+    - {type: sound, sound: item.mace.smash_ground_heavy, volume: 0.7, pitch: 1.0, at: caster}
+    - {type: sound, sound: block.deepslate.break, volume: 1.0, pitch: 0.6, at: caster}
 
 charge_slash:
   class: vanguard
@@ -59,34 +41,23 @@ charge_slash:
     ticks: 6
     lift: 0.1
     hit_radius: 1.4
-    trail: {particle: cloud, count: 2, spread: 0.15, y: 0.3}
     path:
       - type: damage
         target: primary
         coefficient: {base: 1.3, per_rank: 0.12}
-        hit: {particle: sweep_attack, count: 1}
+        hit: {particle: crit, count: 0, flash: {book: impact, frames: 5, scale: 1.5, y: 0.15, forward: 0.8, billboard: true}}
       - type: status
         target: primary
         effect: bleed
         duration: 4
   on_cast:
-    - type: sound
-      sound: entity.ender_dragon.flap
-      volume: 0.6
-      pitch: 1.6
-      at: caster
+    - {type: drawn, book: streak, frames: 6, hold: 2, scale: 4.0, y: 0.12, forward: 3.6, turn: 90}
+    - {type: drawn, book: slash_a, frames: 7, scale: 2.6, y: 1.25, roll: 10, follow: true, arm: true}
+    - {type: sound, sound: entity.ender_dragon.flap, volume: 0.6, pitch: 1.6, at: caster}
+    - {type: sound, sound: item.trident.riptide_1, volume: 0.35, pitch: 1.5, at: caster}
   actions:
-    - type: particles
-      particle: poof
-      shape: burst
-      count: 14
-      spread: 0.4
-      speed: 0.05
-      y: 0.4
-    - type: sound
-      sound: entity.player.attack.sweep
-      volume: 0.9
-      pitch: 1.2
+    - {type: drawn, book: slash_b, frames: 7, scale: 3.6, y: 1.3, roll: -12, follow: true, arm: true}
+    - {type: sound, sound: entity.player.attack.sweep, volume: 0.9, pitch: 0.9, at: caster}
 
   by_weapon:
     sword_shield:

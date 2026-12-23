@@ -197,6 +197,7 @@ public final class EngravingApplier {
                 List<SkillAction> pulse = new ArrayList<>();
                 for (SkillAction a : w.actions) {
                     if (a instanceof SkillAction.Sound || a instanceof SkillAction.Particles || a instanceof SkillAction.Show
+                            || a instanceof SkillAction.Drawn || a instanceof SkillAction.Rubble
                             || a instanceof SkillAction.Knockback || a instanceof SkillAction.Zone) once.add(a);
                     else if (repeatable(a)) pulse.add(a);
                 }

@@ -173,7 +173,17 @@ vanguard:
         description: [평서형 줄]       # 비교 화면 요약. 정확한 수치는 effects 가 자동으로 그린다
         effects: [특성 효과 목록]      # §4.3 효과 형식, 순위 1 로 적용
 ```
-근접 무기 계열은 `swing`(초, 0.25–3)으로 완충 공격 간격을 정한다(대검·종망치 1.0, 검과 방패·쌍단검 0.8).
+근접 무기 계열은 `swing`(초, 0.25–3)으로 완충 공격 간격을 정한다(종망치 1.0, 검과 방패·쌍단검 0.8).
+
+**그린 연격(`swing.strikes`)** — 대검은 `basic: swing` 이고, `strikes` 목록을 순서대로 휘두른다(맞히지 않아도 다음 단계로,
+2.5초 쉬면 처음부터). 검기 그림이 곧 판정이다: 부채꼴 안의 적을 최대 `max_targets` 명 베며, 조준에 가장 가까운 적이 온전한
+피해를, 나머지는 `secondary_factor` 만큼 받는다. 단계마다 `factor`(피해 배율), `slash`(그림), `sounds`(헛스윙 포함),
+`hit_sounds`(맞았을 때만), `actions`(맞은 적마다)를 둔다. 준비되기 0.3초 전 클릭은 버리지 않고 이어 휘두른다.
+
+**그린 이펙트** — `tools/pack/art/slash_fx.py` 가 프레임별 그림과 휘어진 칼날 모델을 만들고 `FxPlayer.play` 가 틱마다 갈아 끼운다.
+스킬 동작은 `type: drawn`(book, frames, hold, scale, y, forward, pitch, roll, turn, aim, delay, follow, billboard, arm)과
+`type: rubble`(바닥 블록 조각이 솟았다 꺼짐, 블록은 바꾸지 않음), 타격은 `hit.flash`. `flash` 가 있으면 자동 파티클 범위선과
+겹겹의 타격 파티클을 그리지 않는다.
 아이템 모듈이 바닐라 공격 속도 속성을 지우므로 `SwingController` 가 무기를 든 동안 임시 기본 수정치를 건다
 (공격 속도 능력치·가속은 그 위에 곱해짐, 5틱마다·핫바 변경 시 점검, 값이 바뀔 때만 적용).
 

@@ -185,6 +185,8 @@ public final class SkillDescriber {
                 case SkillAction.Particles p -> null;
                 case SkillAction.Sound so -> null;
                 case SkillAction.Show sh -> null;
+                case SkillAction.Drawn dr -> null;
+                case SkillAction.Rubble ru -> null;
                 case SkillAction.RemoveStatus rs -> line("clazz.desc.remove_status", Component.text(names.name(rs.effect())));
                 case SkillAction.When w -> {
                     Component cond = condition(w.condition(), names);

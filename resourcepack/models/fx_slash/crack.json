@@ -1,0 +1,62 @@
+{
+ "credit": "RESONA - tools/pack/art/slash_fx.py",
+ "textures": {
+  "0": "resona:item/fx_slash/crack_0",
+  "particle": "resona:item/fx_slash/crack_0"
+ },
+ "elements": [
+  {
+   "from": [
+    -3.5,
+    8,
+    -8.0
+   ],
+   "to": [
+    19.5,
+    8,
+    8.0
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "display": {
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

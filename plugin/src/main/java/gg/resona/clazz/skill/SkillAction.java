@@ -153,6 +153,17 @@ public sealed interface SkillAction {
                 double radius, double side) implements SkillAction {
     }
 
+    /** Drawn frame-by-frame effect; {@code arm} also swings the caster's arm. */
+    record Drawn(Fx.Book book, boolean arm) implements SkillAction {
+    }
+
+    /**
+     * The ground itself breaks open ahead of the caster: pieces of the very blocks there jut out in a wave running
+     * outward over the cone, then sink back. Pure visual, no block changes.
+     */
+    record Rubble(double radius, double angle, int count, int ticks) implements SkillAction {
+    }
+
     /** Pure audio. */
     record Sound(Fx.Sound spec) implements SkillAction {
     }

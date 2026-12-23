@@ -75,6 +75,12 @@ public final class CasterState {
     long lastMeleeFxAt;
     /** Swing basic attack combo: swings landed in a row and the time of the last one (ms). */
     int comboCount;
+    /** Next step of a drawn combo and when the last one was swung. */
+    int strikeStep;
+    long lastStrikeAt;
+    /** A click just before the basic attack was ready is waiting to be swung. */
+    boolean strikeQueued;
+    int strikeSlot;
     long lastSwingAt;
     /** Active guard stance, or null. */
     GuardState guard;

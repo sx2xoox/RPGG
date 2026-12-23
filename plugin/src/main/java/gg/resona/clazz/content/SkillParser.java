@@ -398,6 +398,13 @@ public final class SkillParser implements ContentParser<SkillDef> {
                         FxParser.intIn(ctx, a, "count", 1, 1, 12),
                         FxParser.nonNegative(ctx, a, "radius", 0, 12), ctx.number(a, "side", 0));
             }
+            case "drawn" -> {
+                Fx.Book b = fx.book(ctx, a);
+                yield b == null ? null : new SkillAction.Drawn(b, ctx.bool(a, "arm", false));
+            }
+            case "rubble" -> new SkillAction.Rubble(positive(ctx, a, "radius", 4, 12),
+                    FxParser.nonNegative(ctx, a, "angle", 90, 360), FxParser.intIn(ctx, a, "count", 9, 1, 24),
+                    FxParser.intIn(ctx, a, "ticks", 16, 8, 100));
             case "sound" -> {
                 Fx.Sound snd = fx.sound(ctx, a);
                 yield snd == null ? null : new SkillAction.Sound(snd);

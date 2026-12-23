@@ -1,0 +1,62 @@
+{
+ "credit": "RESONA - tools/pack/art/slash_fx.py",
+ "textures": {
+  "0": "resona:item/fx_slash/impact_0",
+  "particle": "resona:item/fx_slash/impact_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    8
+   ],
+   "to": [
+    16.0,
+    16.0,
+    8
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "north": {
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "display": {
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

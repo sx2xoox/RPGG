@@ -53,7 +53,34 @@ public final class Fx {
     public record Display(String model, String material, float scale, double height, boolean spin) {
     }
 
-    /** Burst drawn on every entity an action affects. */
-    public record Hit(String particle, String color, int count) {
+    /**
+     * A drawn effect played frame by frame (art: {@code resona:fx/slash/<name>_<frame>}, tools/pack/art/slash_fx.py).
+     * The model lies flat with its pivot on the anchor and its blade pointing ahead, and sweeps left to right.
+     *
+     * @param frames   number of drawn frames
+     * @param hold     ticks each frame stays
+     * @param scale    1 = the art reaches one block (slashes) from the pivot
+     * @param y        pivot height above the anchor
+     * @param forward  pivot shift along the aim
+     * @param pitch    degrees the plane dips ahead (added to {@code aim} times the caster's own pitch)
+     * @param roll     degrees the right side dips; 180 plays the sweep right to left, 90 top to bottom
+     * @param turn     degrees the sweep's centre turns towards its starting side, within the plane
+     * @param aim      share of the caster's look pitch the plane follows
+     * @param delay    ticks before the first frame
+     * @param follow   the drawing moves along with the caster
+     * @param billboard always faces the viewer (impacts)
+     */
+    public record Book(String name, int frames, int hold, float scale, double y, double forward, double pitch,
+                       double roll, double turn, double aim, int delay, boolean follow, boolean billboard, At at) {
+        public String model(int frame) {
+            return "fx/slash/" + name + "_" + frame;
+        }
+    }
+
+    /** Burst drawn on every entity an action affects; {@code flash} replaces the layered burst with a drawn impact. */
+    public record Hit(String particle, String color, int count, Book flash) {
+        public Hit(String particle, String color, int count) {
+            this(particle, color, count, null);
+        }
     }
 }
