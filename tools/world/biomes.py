@@ -336,13 +336,13 @@ BIOMES = {
                         spawns=spawns(), particles=particles(("ash", 0.006)),
                         ambient={"mood": {"sound": "minecraft:ambient.warped_forest.mood", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}},
                         feat=["minecraft:glow_lichen", "minecraft:patch_grass_taiga", "minecraft:vines"]),
-    "abyss_floor": dict(temp=0.5, down=0.4, sky="#5c6a9a", fog="#2a2433", fog_dist=0.75, water="#2a3d66", wfog="#141c33",
+    "abyss_floor": dict(temp=0.5, down=0.4, sky="#5c6a9a", fog="#2a2433", water="#2a3d66", wfog="#141c33",
                         grass="#4a5a5a", foliage="#3e4e4e", music=music("music.overworld.deep_dark"),
                         spawns=spawns(), particles=particles(("ash", 0.01), ("warped_spore", 0.003)),
                         ambient={"loop": "minecraft:ambient.soul_sand_valley.loop",
                                  "mood": {"sound": "minecraft:ambient.warped_forest.mood", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}},
                         feat=["minecraft:glow_lichen", "minecraft:patch_grass_taiga"]),
-    "abyss_pool": dict(temp=0.5, down=0.4, sky="#5c6a9a", fog="#2a2433", fog_dist=0.75, water="#2a3d66", wfog="#141c33",
+    "abyss_pool": dict(temp=0.5, down=0.4, sky="#5c6a9a", fog="#2a2433", water="#2a3d66", wfog="#141c33",
                        grass="#4a5a5a", foliage="#3e4e4e", music=music("music.overworld.deep_dark"),
                        spawns=spawns(), particles=particles(("warped_spore", 0.004)),
                        ambient={"loop": "minecraft:ambient.soul_sand_valley.loop"},
@@ -392,6 +392,55 @@ BIOMES = {
 }
 
 
+# --------------------------------------------------------------------------- the air of each region
+# What a region looks like from far off (docs/WORLD.md §2.9): sky and haze colours, where the haze starts and where it
+# closes (blocks), the tint of daylight and of the clouds. These are vanilla biome attributes, so every client sees
+# them with or without the RESONA mod, and the game blends them across a border by itself. The haze never closes
+# nearer than 150 blocks, so the great landmarks (kit/Giants) stay readable as shapes.
+
+def air(sky, fog, start, end, light="#ffffff", cloud="#e6ffffff"):
+    return dict(sky=sky, fog=fog, haze=(start, end), light=light, cloud=cloud)
+
+
+AIR = {
+    "lumen_coast": air("#5fb2ff", "#cdeaf6", 80, 460, "#fffaf0"),
+    "lumen_sea": air("#5fb2ff", "#bfe2f4", 60, 400, "#fffaf0"),
+    "whispering_meadow": air("#63b4ff", "#d3ecf0", 60, 400, "#fffbef"),
+    "golden_downs": air("#72b6f8", "#f3e8c2", 50, 360, "#fff4dc"),
+    "songwater_banks": air("#63b4ff", "#c8eaf0", 40, 340, "#fbffff"),
+    "toll_ridge": air("#58a8fa", "#cfe0f4", 60, 420),
+    "rustwood": air("#d9a27e", "#e2a878", 20, 270, "#ffe9d2", "#ccf6cfa8"),
+    "cog_hollow": air("#c98e6c", "#c98a60", 10, 210, "#ffe0c2", "#ccecbc92"),
+    "iron_crags": air("#d0a48c", "#dcb594", 30, 300, "#ffecd8", "#ccf6d4b4"),
+    "rustwater_gorge": air("#d0a48c", "#cfa078", 10, 220, "#ffe9d2", "#ccf6cfa8"),
+    "copperbirch_verge": air("#a5b4cc", "#ecd3a4", 40, 320, "#fff2de", "#d9fff0d8"),
+    "glass_dunes": air("#6cbcf0", "#f7dca4", 30, 310, "#fff1d6", "#b3fff2d6"),
+    "mirror_flats": air("#a2d8f8", "#fcead0", 20, 280, "#fff8ea", "#b3ffffff"),
+    "prism_mesa": air("#b6a2e6", "#f4bd98", 30, 300, "#ffe8d8", "#ccffd8dc"),
+    "oasis": air("#5cc0ee", "#e6f0d2", 40, 330, "#fffaea"),
+    "glass_strand": air("#64bef4", "#f4e8c8", 50, 380, "#fff8ea"),
+    "dry_downs": air("#78baf4", "#f3e4b8", 40, 340, "#fff4dc"),
+    "hushed_tundra": air("#93bdec", "#dbe9f9", 20, 250, "#eef4ff"),
+    "frozen_peaks": air("#86b2ea", "#e6f0fc", 10, 210, "#f0f6ff"),
+    "rime_taiga": air("#9ab4d6", "#c6d6ea", 10, 200, "#e8f0ff"),
+    "soundless_lake": air("#8fc0f0", "#cfe4fb", 20, 230, "#eaf3ff"),
+    "hushed_fjord": air("#8cb6e6", "#d0e2f4", 20, 260, "#eef4ff"),
+    "frostsand_steppe": air("#92bcea", "#efe7d6", 30, 290, "#fbf8f2"),
+    "rime_rust": air("#b8a8b4", "#e0cfc6", 20, 250, "#fbeee6"),
+    "ashen_mire": air("#87917a", "#8e9478", 5, 180, "#e6ead0", "#d9b4b8a0"),
+    "ember_bog": air("#9a7660", "#b8794e", 5, 170, "#ffdfc0", "#d9c8a088"),
+    "ash_gorge": air("#7f7a78", "#7d7470", 5, 170, "#ebe2da", "#d9a8a09a"),
+    "charred_wood": air("#8a7f74", "#94826c", 5, 170, "#f0e2d0", "#d9b8a894"),
+    "thaw_peatland": air("#94a8b4", "#aebcae", 10, 210, "#eef4ea", "#d9d8e0dc"),
+    "hollow_wall": air("#4b4a92", "#3a2f5c", 10, 230, "#d6d0ff", "#998a80c0"),
+    "abyss_floor": air("#38367c", "#2c2250", 5, 180, "#c8c2ff", "#806a60a8"),
+    "abyss_pool": air("#2f4a86", "#20305c", 5, 170, "#bcd0ff", "#806a60a8"),
+    "fallen_belfry": air("#8d74c8", "#f2ab84", 40, 420, "#ffe8d8", "#e6ffd0b4"),
+    "belfry_isle": air("#9080c0", "#ecb898", 40, 380, "#ffeadc", "#e6ffd8c4"),
+    "uncharted_sea": air("#6aa6e6", "#b4d0e8", 20, 240),
+}
+
+
 def biome_json(b):
     attrs = {
         "minecraft:visual/sky_color": b["sky"],
@@ -402,8 +451,10 @@ def biome_json(b):
     }
     if "wfog_dist" in b:
         attrs["minecraft:visual/water_fog_end_distance"] = {"argument": b["wfog_dist"], "modifier": "multiply"}
-    if "fog_dist" in b:
-        attrs["minecraft:visual/fog_end_distance"] = {"argument": b["fog_dist"], "modifier": "multiply"}
+    if "haze" in b:
+        attrs["minecraft:visual/fog_start_distance"], attrs["minecraft:visual/fog_end_distance"] = map(float, b["haze"])
+        attrs["minecraft:visual/sky_light_color"] = b["light"]
+        attrs["minecraft:visual/cloud_color"] = b["cloud"]
     if "volume" in b:
         attrs["minecraft:audio/music_volume"] = b["volume"]
     if "particles" in b:
@@ -445,7 +496,7 @@ def main():
     for k, (feat, placement) in PLACED.items():
         write(os.path.join(data, "placed_feature", k + ".json"), {"feature": feat, "placement": placement})
     for k, b in BIOMES.items():
-        write(os.path.join(data, "biome", k + ".json"), biome_json(b))
+        write(os.path.join(data, "biome", k + ".json"), biome_json({**b, **AIR[k]}))
     # the order list itself, for the Java test
     write(os.path.join(out, "feature_order.json"), {"steps": [{"step": s, "features": ORDER.get(s, [])} for s in STEPS]})
     print("wrote %d biomes, %d placed, %d configured features to %s" % (len(BIOMES), len(PLACED), len(CONFIGURED), out))

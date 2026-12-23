@@ -80,12 +80,13 @@ public final class Waysides {
 
     private static final int R = 6;
 
-    /** Adds the scenes of one region; returns their centres {x, z, kind}. */
+    /** Adds the scenes of one region; returns their centres {x, z, kind} (giants also carry their radius). */
     public static List<int[]> build(BlockPlan plan, SiteContext ctx, Style st, long salt) {
         TerrainModel m = ctx.model;
         Ground g = ctx.ground;
         TerrainModel.Column col = new TerrainModel.Column();
-        List<int[]> done = new ArrayList<>();
+        // the great shapes take the land first; everything smaller keeps out from under them
+        List<int[]> done = Giants.build(plan, ctx, st.region(), st, salt + 900_000);
         int kind = (int) (Rand.u(salt, 1) * 7);
         for (int i = 0; i < m.roadCount(); i++) {
             double len = m.roadLength(i);
@@ -156,7 +157,7 @@ public final class Waysides {
         for (WorldLayout.Waystone w : ctx.layout.waystones) if (Math.hypot(w.x() - x, w.z() - z) < 24) return false;
         if (Math.hypot(x, z) < 124) return false;
         for (int[] h : HIDDEN) if (Math.hypot(h[0] - x, h[1] - z) < 22) return false;
-        for (int[] d : done) if (Math.hypot(d[0] - x, d[1] - z) < 24) return false;
+        for (int[] d : done) if (Math.hypot(d[0] - x, d[1] - z) < (d.length > 3 ? d[3] + 8 : 24)) return false;
         int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         for (int dx = -R; dx <= R; dx += 2) {
             for (int dz = -R; dz <= R; dz += 2) {

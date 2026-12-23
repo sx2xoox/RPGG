@@ -39,8 +39,12 @@
       ],
       "modifier": "append"
     },
-    "minecraft:visual/fog_color": "#eef3f8",
-    "minecraft:visual/sky_color": "#c3d2ec",
+    "minecraft:visual/cloud_color": "#e6ffffff",
+    "minecraft:visual/fog_color": "#e6f0fc",
+    "minecraft:visual/fog_end_distance": 210.0,
+    "minecraft:visual/fog_start_distance": 10.0,
+    "minecraft:visual/sky_color": "#86b2ea",
+    "minecraft:visual/sky_light_color": "#f0f6ff",
     "minecraft:visual/water_fog_color": "#22396a"
   },
   "carvers": [],

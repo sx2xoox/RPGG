@@ -32,7 +32,7 @@ public final class PilgrimArch implements SitePlanner {
 
     @Override
     public int version() {
-        return 5;
+        return 6;
     }
 
     @Override

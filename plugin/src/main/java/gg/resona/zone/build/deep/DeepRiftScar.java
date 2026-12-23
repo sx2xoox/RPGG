@@ -33,7 +33,7 @@ public final class DeepRiftScar implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -131,6 +131,7 @@ public final class DeepRiftScar implements SitePlanner {
         Voxelizer.voxelize(s, skin, plan, new Voxelizer.Options(1.6, Set.of(), G + 1));
         for (int[] c : cores) plan.set(c[0], c[1], c[2], BlockSpec.of("PEARLESCENT_FROGLIGHT", "axis=y"));
         plan.anchor(new BlockPlan.Anchor("view", cx + 16, g.top((int) cx + 16, (int) cz - 12) + 2, cz - 12, TheClapper.yaw(-16, 12), -18));
+        gg.resona.zone.build.kit.Giants.build(plan, ctx, "hollow_deep", null, salt + 7000);
         return plan;
     }
 }

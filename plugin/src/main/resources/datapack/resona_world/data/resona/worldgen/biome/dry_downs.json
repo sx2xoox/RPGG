@@ -36,8 +36,12 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/fog_color": "#eae0c4",
-    "minecraft:visual/sky_color": "#90bcf6",
+    "minecraft:visual/cloud_color": "#e6ffffff",
+    "minecraft:visual/fog_color": "#f3e4b8",
+    "minecraft:visual/fog_end_distance": 340.0,
+    "minecraft:visual/fog_start_distance": 40.0,
+    "minecraft:visual/sky_color": "#78baf4",
+    "minecraft:visual/sky_light_color": "#fff4dc",
     "minecraft:visual/water_fog_color": "#1f5a6e"
   },
   "carvers": [],
