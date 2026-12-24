@@ -77,6 +77,39 @@ def run_generators(ctx: BuildContext):
         mod.generate(ctx)
 
 
+def share_textures(ctx: BuildContext):
+    """Item textures with the same bytes become one. The client stitches every item texture into one atlas of
+    at most 16384 a side and doubles it when it is full, so a boss's five poses must not carry five equal skins."""
+    prefix = "assets/resona/textures/item/"
+    first, same = {}, {}
+    for path in sorted(ctx.files):
+        if path.startswith(prefix) and path.endswith(".png") and path + ".mcmeta" not in ctx.files:
+            keep = first.setdefault(ctx.files[path], path)
+            if keep != path:
+                same["resona:item/" + path[len(prefix):-4]] = "resona:item/" + keep[len(prefix):-4]
+    if not same:
+        return
+    others = []
+    for path, data in ctx.files.items():
+        if not path.endswith(".json"):
+            continue
+        if "/models/" not in path:
+            others.append(bytes(data))
+            continue
+        if b"resona:item/" not in data:
+            continue
+        model = json.loads(data)
+        tex = model.get("textures", {})
+        new = {k: same.get(v, v) if isinstance(v, str) else v for k, v in tex.items()}
+        if new != tex:
+            model["textures"] = new
+            ctx.files[path] = json_bytes(model)
+    rest = b"\n".join(others)                     # fonts name a texture with its extension; those files stay
+    for name in same:
+        if (name + ".png").encode() not in rest:
+            del ctx.files[prefix + name[len("resona:item/"):] + ".png"]
+
+
 def make_zip(files: dict) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -101,6 +134,7 @@ def run(check: bool = False) -> BuildContext:
     build_items(ctx)
     build_equipment(ctx)
     build_npc_skins(ctx)
+    share_textures(ctx)
     validate(ctx)
     return ctx
 

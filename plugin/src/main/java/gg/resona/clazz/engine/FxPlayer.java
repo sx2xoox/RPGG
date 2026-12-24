@@ -522,13 +522,16 @@ public final class FxPlayer {
         start(Fx.Book.of("rim", color, radius).place(0.12, 0, 0).with(Fx.Look.of(color).stay(Math.max(1, ticks - 1)).move(0.08, 0, 0, 0)), center, null, null);
     }
 
+    /** Seen end-on by its shooter, a drawing needs more size far out than beside them. */
+    private static final float FLIGHT_SIZE = 1.35f;
+
     /** Drawing of a projectile in flight; {@link #fly} moves it and turns its pages. */
     ItemDisplay flight(Fx.Book b, Location at, Vector dir) {
         if (at.getWorld() == null || Flipbook.of(b.name()) == null) return null;
         Location l = at.clone();
         l.setDirection(dir);
         ItemDisplay d = spawn(l, stack(b.name(), 0, b.look().color()),
-                new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(b.scale()), new Quaternionf()), false);
+                new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(b.scale() * 0.45f), new Quaternionf()), false);   // full size at the eye it would cover the screen
         d.setTeleportDuration(2);
         return d;
     }
@@ -538,6 +541,7 @@ public final class FxPlayer {
         Location l = at.clone();
         if (dir.lengthSquared() > 1e-6) l.setDirection(dir);
         d.teleport(l);
+        if (age == 2) scale(d, b.scale() * FLIGHT_SIZE, 4);
         if (age % b.hold() == 0) d.setItemStack(stack(b.name(), (int) (age / b.hold() % Flipbook.of(b.name()).frames()), b.look().color()));
     }
 

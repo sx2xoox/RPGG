@@ -153,9 +153,17 @@ public final class Attribute {
         return EngravingApplier.mapAll(list, EngravingApplier.elementLeaf(new EngravingChange.ElementSwap(el, st, true, true), true));
     }
 
+    /** Petals stay petals, but the specialization's drawing takes its colour from the trail. */
+    private static Fx.Particle trail(WeaponFamily.Bolt b, Element el) {
+        Fx.Particle t = b.trail(), p = ElementFx.particle(t, el);
+        if (p == null || p != t || b.flight() == null) return p;
+        return new Fx.Particle(p.particle(), ElementFx.color(el), p.size(), p.shape(), p.at(), p.radius(), p.angle(), p.length(),
+                p.height(), p.turns(), p.points(), p.count(), p.spread(), p.speed(), p.y(), p.offset());
+    }
+
     public static WeaponFamily.Bolt bolt(WeaponFamily.Bolt b, Element el) {
         if (b == null || el == null || b.element() == el) return b;
-        return new WeaponFamily.Bolt(b.coefficient(), el, b.cooldown(), b.speed(), b.range(), b.hitRadius(), ElementFx.particle(b.trail(), el),
+        return new WeaponFamily.Bolt(b.coefficient(), el, b.cooldown(), b.speed(), b.range(), b.hitRadius(), trail(b, el),
                 b.sounds(), ElementFx.hit(b.hit(), el), b.pierce(), b.returns(),
                 b.element() == Element.PHYSICAL ? b.display() : ElementFx.display(b.display(), el), b.flight());
     }
