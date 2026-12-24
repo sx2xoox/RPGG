@@ -712,6 +712,9 @@ def job(args):
             b.h = b.h + grow[b.key]
     for m in rest_first:
         bs = frames[m]
+        if not bs:  # a part that only shows in a later phase is empty before it
+            painted[m] = []
+            continue
         scene = Scene(b for b in bs if b.opaque or b.glow)
         ys = [b.c[1] + s * (np.abs(b.r[1]) @ b.h) for b in bs for s in (-1, 1)]
         lo, hi = min(ys), max(ys)
@@ -722,7 +725,7 @@ def job(args):
     made = {}
     for rest in rest_first:
         p = pairs.get(f"mob_body/{rest}")
-        if not p:
+        if not p or not frames[rest]:
             continue
         for frame, atk in sorted(p):
             fm = frame.removeprefix("mob_body/")

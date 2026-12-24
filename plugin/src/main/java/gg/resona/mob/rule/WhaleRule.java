@@ -136,14 +136,15 @@ final class WhaleRule extends Rule {
     }
 
     private void burst() {
+        Location up = mouth;                    // rise() forgets it
         Vector f = facing(m.target);
-        engine.teleport(m, mouth);
+        engine.teleport(m, up);
         yaw = (float) Math.toDegrees(Math.atan2(-f.getX(), f.getZ()));
         rise();
         engine.bodies.attack(m, 0, 16);
-        sand(mouth, 200, breach.radius() * 0.6);
-        Telegraphs.puff(Particle.CLOUD, mouth.clone().add(0, 3, 0), 50, 3, 0.1);
-        sound(mouth, "minecraft:entity.generic.explode", 1.6, 0.6);
+        sand(up, 200, breach.radius() * 0.6);
+        Telegraphs.puff(Particle.CLOUD, up.clone().add(0, 3, 0), 50, 3, 0.1);
+        sound(up, "minecraft:entity.generic.explode", 1.6, 0.6);
         ashoreUntil = now + ASHORE;
         next = now + 60;
         later(16, this::strand);

@@ -780,6 +780,146 @@ items:
     model: mob_body/dune_sniper_rm_b_in
     textures: {"0": {png: item/mob_body/dune_sniper_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_aft_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_aft_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_aft_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_aft_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_aft_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_aft_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_aft_rm_p2_a_in:
+    type: model
+    model: mob_body/dune_whale_aft_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_aft_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_aft_rm_p2_b_in:
+    type: model
+    model: mob_body/dune_whale_aft_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_aft_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_chest_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_chest_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_chest_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_chest_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_chest_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_chest_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_chest_rm_p2_a_in:
+    type: model
+    model: mob_body/dune_whale_chest_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_chest_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_chest_rm_p2_b_in:
+    type: model
+    model: mob_body/dune_whale_chest_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_chest_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_fluke_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_fluke_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_fluke_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_fluke_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_fluke_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_fluke_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_fluke_rm_p2_a_in:
+    type: model
+    model: mob_body/dune_whale_fluke_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_fluke_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_fluke_rm_p2_b_in:
+    type: model
+    model: mob_body/dune_whale_fluke_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_fluke_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_jaw_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_jaw_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_jaw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_jaw_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_jaw_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_jaw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_jaw_rm_p2_a_in:
+    type: model
+    model: mob_body/dune_whale_jaw_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_jaw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_jaw_rm_p2_b_in:
+    type: model
+    model: mob_body/dune_whale_jaw_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_jaw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_mid_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_mid_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_mid_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_mid_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_mid_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_mid_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_mid_rm_p2_a_in:
+    type: model
+    model: mob_body/dune_whale_mid_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_mid_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_mid_rm_p2_b_in:
+    type: model
+    model: mob_body/dune_whale_mid_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_mid_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_atk_in:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_atk_in
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_atk_wind:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_atk_wind
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_skull_rm_a_in:
+    type: model
+    model: mob_body/dune_whale_skull_rm_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_skull_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_skull_rm_b_in:
+    type: model
+    model: mob_body/dune_whale_skull_rm_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_skull_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_skull_rm_p2_a_in:
+    type: model
+    model: mob_body/dune_whale_skull_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/dune_whale_skull_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_skull_rm_p2_b_in:
+    type: model
+    model: mob_body/dune_whale_skull_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/dune_whale_skull_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/echo_rat_a_in:
     type: model
     model: mob_body/echo_rat_a_in
@@ -819,6 +959,106 @@ items:
     type: model
     model: mob_body/echo_rat_white_b_in
     textures: {"0": {png: item/mob_body/echo_rat_white.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_a_in:
+    type: model
+    model: mob_body/ferry_crane_body_rm_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_b_in:
+    type: model
+    model: mob_body/ferry_crane_body_rm_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_a_in:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_b_in:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_a_in:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_b_in:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_a_in:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_b_in:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_a_in:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_b_in:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_a_in:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_b_in:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_a_in:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_b_in:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_a_in:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_b_in:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_a_in:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_b_in:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/field_bandit_archer_body_a_in:
     type: model
@@ -1054,6 +1294,126 @@ items:
     type: model
     model: mob_body/grand_cantor_rm_b_in
     textures: {"0": {png: item/mob_body/grand_cantor_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_arml_rm_a_in:
+    type: model
+    model: mob_body/herald_of_silence_arml_rm_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_arml_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_arml_rm_b_in:
+    type: model
+    model: mob_body/herald_of_silence_arml_rm_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_arml_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_arml_rm_p2_a_in:
+    type: model
+    model: mob_body/herald_of_silence_arml_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_arml_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_arml_rm_p2_b_in:
+    type: model
+    model: mob_body/herald_of_silence_arml_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_arml_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_armr_rm_a_in:
+    type: model
+    model: mob_body/herald_of_silence_armr_rm_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_armr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_armr_rm_b_in:
+    type: model
+    model: mob_body/herald_of_silence_armr_rm_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_armr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_armr_rm_p2_a_in:
+    type: model
+    model: mob_body/herald_of_silence_armr_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_armr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_armr_rm_p2_b_in:
+    type: model
+    model: mob_body/herald_of_silence_armr_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_armr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_belfry_rm_a_in:
+    type: model
+    model: mob_body/herald_of_silence_belfry_rm_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_belfry_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_belfry_rm_b_in:
+    type: model
+    model: mob_body/herald_of_silence_belfry_rm_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_belfry_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_belfry_rm_p2_a_in:
+    type: model
+    model: mob_body/herald_of_silence_belfry_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_belfry_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_belfry_rm_p2_b_in:
+    type: model
+    model: mob_body/herald_of_silence_belfry_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_belfry_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_bell_rm_a_in:
+    type: model
+    model: mob_body/herald_of_silence_bell_rm_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_bell_rm_b_in:
+    type: model
+    model: mob_body/herald_of_silence_bell_rm_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_bell_rm_p2_a_in:
+    type: model
+    model: mob_body/herald_of_silence_bell_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_bell_rm_p2_b_in:
+    type: model
+    model: mob_body/herald_of_silence_bell_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_legs_rm_a_in:
+    type: model
+    model: mob_body/herald_of_silence_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_legs_rm_b_in:
+    type: model
+    model: mob_body/herald_of_silence_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/herald_of_silence_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/herald_of_silence_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_spire_rm_a_in:
+    type: model
+    model: mob_body/herald_of_silence_spire_rm_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_spire_rm_b_in:
+    type: model
+    model: mob_body/herald_of_silence_spire_rm_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_spire_rm_p2_a_in:
+    type: model
+    model: mob_body/herald_of_silence_spire_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/herald_of_silence_spire_rm_p2_b_in:
+    type: model
+    model: mob_body/herald_of_silence_spire_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/herald_of_silence_spire_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/hush_cantor_rm_a_in:
     type: model
@@ -1389,6 +1749,216 @@ items:
     type: model
     model: mob_body/pack_alpha_rm_b_in
     textures: {"0": {png: item/mob_body/pack_alpha_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_body_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_body_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_body_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_body_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_body_rm_p2_a_in:
+    type: model
+    model: mob_body/pit_catcher_body_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_body_rm_p2_b_in:
+    type: model
+    model: mob_body/pit_catcher_body_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handl_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_handl_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handl_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_handl_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handl_rm_p2_a_in:
+    type: model
+    model: mob_body/pit_catcher_handl_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handl_rm_p2_b_in:
+    type: model
+    model: mob_body/pit_catcher_handl_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handr_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_handr_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handr_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_handr_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handr_rm_p2_a_in:
+    type: model
+    model: mob_body/pit_catcher_handr_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_handr_rm_p2_b_in:
+    type: model
+    model: mob_body/pit_catcher_handr_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_heap_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_heap_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_heap_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_heap_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_heap_rm_p2_a_in:
+    type: model
+    model: mob_body/pit_catcher_heap_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_heap_rm_p2_b_in:
+    type: model
+    model: mob_body/pit_catcher_heap_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_body_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_left_body_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_body_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_left_body_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_handl_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_left_handl_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_handl_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_left_handl_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_handr_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_left_handr_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_handr_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_left_handr_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_heap_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_left_heap_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_left_heap_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_left_heap_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_left_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_palm_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_palm_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_palm_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_palm_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_palm_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_palm_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_stump_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_stump_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_stump_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_stump_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_stump_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_stump_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_thin_rm_a_in:
+    type: model
+    model: mob_body/pit_catcher_thin_rm_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_thin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_thin_rm_b_in:
+    type: model
+    model: mob_body/pit_catcher_thin_rm_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_thin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_thin_rm_p2_a_in:
+    type: model
+    model: mob_body/pit_catcher_thin_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/pit_catcher_thin_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_thin_rm_p2_b_in:
+    type: model
+    model: mob_body/pit_catcher_thin_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/pit_catcher_thin_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/prism_matriarch_a_in:
     type: model
@@ -2045,6 +2615,746 @@ items:
     model: mob_body/remake/toad_mother_b_in
     textures: {"0": {png: item/mob_body/remake/toad_mother.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_arms_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_arms_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_arms_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_arms_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_body_rm_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_body_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_body_rm_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_body_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_body_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_body_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_body_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_body_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_head_rm_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_head_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_head_rm_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_head_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_head_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_head_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_head_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_head_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_choir_conductor_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_choir_conductor_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_choir_conductor_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_choir_conductor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_arms_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_arms_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_arms_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_arms_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_body_rm_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_body_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_body_rm_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_body_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_body_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_body_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_body_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_body_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_head_rm_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_head_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_head_rm_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_head_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_head_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_head_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_head_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_head_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_crypt_warden_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_crypt_warden_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_crypt_warden_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_crypt_warden_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_millstone_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_millstone_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_arms_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_millstone_arms_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_arms_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_millstone_arms_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_body_rm_a_in:
+    type: model
+    model: mob_body/rift_millstone_body_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_body_rm_b_in:
+    type: model
+    model: mob_body/rift_millstone_body_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_body_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_millstone_body_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_body_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_millstone_body_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_dust_rm_a_in:
+    type: model
+    model: mob_body/rift_millstone_dust_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_dust_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_dust_rm_b_in:
+    type: model
+    model: mob_body/rift_millstone_dust_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_dust_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_grain_rm_a_in:
+    type: model
+    model: mob_body/rift_millstone_grain_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_grain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_grain_rm_b_in:
+    type: model
+    model: mob_body/rift_millstone_grain_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_grain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_grain_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_millstone_grain_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_grain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_grain_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_millstone_grain_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_grain_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_millstone_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_millstone_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_millstone_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_millstone_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_runner_rm_a_in:
+    type: model
+    model: mob_body/rift_millstone_runner_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_runner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_runner_rm_b_in:
+    type: model
+    model: mob_body/rift_millstone_runner_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_runner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_runner_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_millstone_runner_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_millstone_runner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_millstone_runner_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_millstone_runner_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_millstone_runner_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_arms_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_arms_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_arms_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_arms_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_body_rm_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_body_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_body_rm_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_body_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_body_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_body_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_body_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_body_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_head_rm_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_head_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_head_rm_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_head_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_head_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_head_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_head_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_head_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_mirror_tailor_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_mirror_tailor_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_mirror_tailor_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_arms_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_arms_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_arms_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_arms_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_head_rm_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_head_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_head_rm_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_head_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_head_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_head_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_head_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_head_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_house_rm_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_house_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_house_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_house_rm_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_house_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_house_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_house_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_house_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_house_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_house_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_house_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_house_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_roots_rm_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_roots_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_roots_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_roots_rm_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_roots_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_roots_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_roots_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_sluice_root_roots_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_roots_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_sluice_root_roots_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_sluice_root_roots_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_sluice_root_roots_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_bell_rm_a_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_bell_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_bell_rm_b_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_bell_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_bell_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_bell_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_bell_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_bell_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_a_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_b_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_half_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_half_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_half_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_half_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_half_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_half_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_half_cloth_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_half_cloth_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_half_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_half_cloth_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_half_cloth_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_half_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_half_cowl_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_half_cowl_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_half_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_half_cowl_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_half_cowl_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_half_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_other_arms_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_other_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_other_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_other_arms_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_other_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_other_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_other_cloth_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_other_cloth_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_other_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_other_cloth_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_other_cloth_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_other_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_other_cowl_rm_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_other_cowl_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_other_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_other_cowl_rm_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_other_cowl_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_other_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_chains_rm_a_in:
+    type: model
+    model: mob_body/rift_winch_chains_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_chains_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_chains_rm_b_in:
+    type: model
+    model: mob_body/rift_winch_chains_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_chains_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_chains_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_winch_chains_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_chains_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_chains_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_winch_chains_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_chains_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_crane_rm_a_in:
+    type: model
+    model: mob_body/rift_winch_crane_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_crane_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_crane_rm_b_in:
+    type: model
+    model: mob_body/rift_winch_crane_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_crane_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_crane_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_winch_crane_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_crane_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_crane_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_winch_crane_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_crane_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_drum_rm_a_in:
+    type: model
+    model: mob_body/rift_winch_drum_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_drum_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_drum_rm_b_in:
+    type: model
+    model: mob_body/rift_winch_drum_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_drum_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_drum_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_winch_drum_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_drum_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_drum_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_winch_drum_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_drum_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_legs_rm_a_in:
+    type: model
+    model: mob_body/rift_winch_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_legs_rm_b_in:
+    type: model
+    model: mob_body/rift_winch_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_legs_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_winch_legs_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_legs_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_winch_legs_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_seat_rm_a_in:
+    type: model
+    model: mob_body/rift_winch_seat_rm_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_seat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_seat_rm_b_in:
+    type: model
+    model: mob_body/rift_winch_seat_rm_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_seat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_seat_rm_p2_a_in:
+    type: model
+    model: mob_body/rift_winch_seat_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/rift_winch_seat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_winch_seat_rm_p2_b_in:
+    type: model
+    model: mob_body/rift_winch_seat_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/rift_winch_seat_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/rime_wing_rm_atk_in:
     type: model
     model: mob_body/rime_wing_rm_atk_in
@@ -2174,6 +3484,126 @@ items:
     type: model
     model: mob_body/sand_burrower_b_in
     textures: {"0": {png: item/mob_body/sand_burrower.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_fore_rm_a_in:
+    type: model
+    model: mob_body/sawmill_ox_fore_rm_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_fore_rm_b_in:
+    type: model
+    model: mob_body/sawmill_ox_fore_rm_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_fore_rm_p2_a_in:
+    type: model
+    model: mob_body/sawmill_ox_fore_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_fore_rm_p2_b_in:
+    type: model
+    model: mob_body/sawmill_ox_fore_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_head_rm_a_in:
+    type: model
+    model: mob_body/sawmill_ox_head_rm_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_head_rm_b_in:
+    type: model
+    model: mob_body/sawmill_ox_head_rm_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_head_rm_p2_a_in:
+    type: model
+    model: mob_body/sawmill_ox_head_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_head_rm_p2_b_in:
+    type: model
+    model: mob_body/sawmill_ox_head_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_hind_rm_a_in:
+    type: model
+    model: mob_body/sawmill_ox_hind_rm_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_hind_rm_b_in:
+    type: model
+    model: mob_body/sawmill_ox_hind_rm_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_hind_rm_p2_a_in:
+    type: model
+    model: mob_body/sawmill_ox_hind_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_hind_rm_p2_b_in:
+    type: model
+    model: mob_body/sawmill_ox_hind_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_saw_rm_a_in:
+    type: model
+    model: mob_body/sawmill_ox_saw_rm_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_saw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_saw_rm_b_in:
+    type: model
+    model: mob_body/sawmill_ox_saw_rm_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_saw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_saw_rm_p2_a_in:
+    type: model
+    model: mob_body/sawmill_ox_saw_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_saw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_saw_rm_p2_b_in:
+    type: model
+    model: mob_body/sawmill_ox_saw_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_saw_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_sled_rm_a_in:
+    type: model
+    model: mob_body/sawmill_ox_sled_rm_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_sled_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_sled_rm_b_in:
+    type: model
+    model: mob_body/sawmill_ox_sled_rm_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_sled_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_sled_rm_p2_a_in:
+    type: model
+    model: mob_body/sawmill_ox_sled_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_sled_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_sled_rm_p2_b_in:
+    type: model
+    model: mob_body/sawmill_ox_sled_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_sled_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_trunk_rm_a_in:
+    type: model
+    model: mob_body/sawmill_ox_trunk_rm_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_trunk_rm_b_in:
+    type: model
+    model: mob_body/sawmill_ox_trunk_rm_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_trunk_rm_p2_a_in:
+    type: model
+    model: mob_body/sawmill_ox_trunk_rm_p2_a_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/sawmill_ox_trunk_rm_p2_b_in:
+    type: model
+    model: mob_body/sawmill_ox_trunk_rm_p2_b_in
+    textures: {"0": {png: item/mob_body/sawmill_ox_trunk_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/scarecrow_sentinel_body_a_in:
     type: model
@@ -2454,6 +3884,36 @@ items:
     type: model
     model: mob_body/song_boar_gilded_body_b_in
     textures: {"0": {png: item/mob_body/song_boar_gilded_body.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tailor_reflection_arms_rm_a_in:
+    type: model
+    model: mob_body/tailor_reflection_arms_rm_a_in
+    textures: {"0": {png: item/mob_body/tailor_reflection_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tailor_reflection_arms_rm_b_in:
+    type: model
+    model: mob_body/tailor_reflection_arms_rm_b_in
+    textures: {"0": {png: item/mob_body/tailor_reflection_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tailor_reflection_body_rm_a_in:
+    type: model
+    model: mob_body/tailor_reflection_body_rm_a_in
+    textures: {"0": {png: item/mob_body/tailor_reflection_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tailor_reflection_body_rm_b_in:
+    type: model
+    model: mob_body/tailor_reflection_body_rm_b_in
+    textures: {"0": {png: item/mob_body/tailor_reflection_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tailor_reflection_legs_rm_a_in:
+    type: model
+    model: mob_body/tailor_reflection_legs_rm_a_in
+    textures: {"0": {png: item/mob_body/tailor_reflection_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/tailor_reflection_legs_rm_b_in:
+    type: model
+    model: mob_body/tailor_reflection_legs_rm_b_in
+    textures: {"0": {png: item/mob_body/tailor_reflection_legs_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/velkar_arm_l_rm_a_in:
     type: model

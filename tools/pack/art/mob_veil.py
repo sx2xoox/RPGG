@@ -252,6 +252,6 @@ def half(x, part):
 
 if __name__ == "__main__":
     n = lambda y: f"{ID}_{y}_rm"  # noqa: E731
-    make(ID, F, SCALE, {n("cloth"): cloth, n("night"): night, n("cowl"): cowl, n("arms"): arms, n("wreck"): wreck}, FRAMES, pose, texel=1)
+    make(ID, F, SCALE, {n("cloth"): cloth, n("night"): night, n("cowl"): cowl, n("arms"): arms, n("wreck"): wreck}, FRAMES, pose, texel=.7)
     for x, i in ((1, "half"), (-1, "other")):
         make(f"{ID}_{i}", F, SCALE, {n(i + "_cloth"): half(x, cloth), n(i + "_cowl"): half(x, cowl), n(i + "_arms"): half(x, arms)}, ONE, pose, ())

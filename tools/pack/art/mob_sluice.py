@@ -295,4 +295,4 @@ def arms(s, P):
 
 if __name__ == "__main__":
     n = lambda x: f"{ID}_{x}_rm"  # noqa: E731
-    make(ID, F, SCALE, {n("roots"): trunk, n("house"): house, n("head"): head, n("arms"): arms}, FRAMES, pose, texel=1)
+    make(ID, F, SCALE, {n("roots"): trunk, n("house"): house, n("head"): head, n("arms"): arms}, FRAMES, pose, texel=.7)

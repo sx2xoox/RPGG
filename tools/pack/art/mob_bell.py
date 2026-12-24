@@ -157,5 +157,5 @@ def shutlegs(s, P):
 
 if __name__ == "__main__":
     n = lambda x: f"{ID}_{x}_rm"  # noqa: E731
-    make(ID, F, SCALE, {n("bell"): bell, n("legs"): legs}, FRAMES, pose, texel=1)
+    make(ID, F, SCALE, {n("bell"): bell, n("legs"): legs}, FRAMES, pose, texel=.7)
     make(ID + "_shut", F, SCALE, {n("shut"): shut, n("shut_legs"): shutlegs}, ONE, pose, ())

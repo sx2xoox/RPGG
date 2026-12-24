@@ -43,6 +43,8 @@ def main() -> int:
         if body.get("hide_base") is False:
             problems.append(f"{ident}: hide_base false - vanilla body/pose visible")
         parts = body.get("parts") or []
+        if not parts and v.get("nameplate") is False and "summoned" in (v.get("tags") or []):
+            continue  # the hit box of a prop a boss rule puts down
         if not parts:
             problems.append(f"{ident}: no body parts")
             continue
