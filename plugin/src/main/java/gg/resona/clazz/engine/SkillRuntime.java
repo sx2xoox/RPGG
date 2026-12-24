@@ -292,8 +292,9 @@ public final class SkillRuntime {
     private void spawn(Delivery.Projectile spec, SkillContext ctx, Location start, Vector dir, List<SkillAction> actions) {
         if (projectiles.size() >= MAX_PROJECTILES) return;
         if (projectileCount(ctx.caster().getUniqueId()) >= MAX_PROJECTILES_PER_CASTER) return;
-        ItemDisplay d = spec.display() == null ? null : exec.fx().display(spec.display(), start);
-        if (d != null && !spec.display().spin()) FxPlayer.scale(d, 0.02f, 0); // at the eye it would cover the caster's screen
+        // full size at the eye it would cover the caster's screen
+        ItemDisplay d = spec.display() == null ? null
+                : exec.fx().display(spec.display(), start, spec.display().spin() ? spec.display().scale() : 0.02f);
         ProjectileRun run = new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions);
         if (spec.display() == null || !spec.display().spin()) { // a spinning model (a thrown fan) is its own picture
             run.flight = Sketch.flight(spec.trail(), "seeker".equals(ctx.skill().classId()), spec.hitRadius());
@@ -302,7 +303,7 @@ public final class SkillRuntime {
         projectiles.add(run);
     }
 
-    /** Ticks in flight before the orb grows to size: the first ticks reach the client merged into its spawn. */
+    /** Ticks in flight before the orb grows to size. */
     private static final int GROW_AT = 3;
 
     /** Safety limit on the way back (ticks); the projectile is dropped if it cannot reach the caster. */

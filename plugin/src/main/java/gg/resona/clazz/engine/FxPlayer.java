@@ -307,6 +307,11 @@ public final class FxPlayer {
 
     /** Spawns a non-persistent item display for a projectile or zone. */
     public ItemDisplay display(Fx.Display spec, Location at) {
+        return spec == null ? null : display(spec, at, spec.scale());
+    }
+
+    /** As {@link #display(Fx.Display, Location)}, but first seen at {@code scale}: the client gets the spawn state at once. */
+    ItemDisplay display(Fx.Display spec, Location at, float scale) {
         if (spec == null || at.getWorld() == null) return null;
         Material mat = Material.matchMaterial(spec.material());
         if (mat == null || !mat.isItem()) mat = Material.AMETHYST_SHARD;
@@ -319,7 +324,7 @@ public final class FxPlayer {
             d.setItemStack(stack);
             d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
             d.setBillboard(spec.spin() ? Display.Billboard.FIXED : Display.Billboard.CENTER);
-            d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(spec.scale()), new AxisAngle4f()));
+            d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(scale), new AxisAngle4f()));
             d.setTeleportDuration(2);
             d.setInterpolationDuration(2);
             d.setViewRange(1.5f);
