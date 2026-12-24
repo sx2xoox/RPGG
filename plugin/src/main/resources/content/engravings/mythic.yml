@@ -57,6 +57,12 @@ mythic_arcanist_fireball:
   description: [불덩이가 터진 뒤 불길이 근처 적 넷에게 차례로 옮겨붙는다. 옮길 때마다 위력이 15% 줄어든다.]
   changes:
     form: {type: chain, jumps: 5, range: 6, falloff: 0.85}
+  by_weapon:
+    tome:
+      name: 옮겨붙는 별불
+      description: ["낱장이 터질 때마다 불길이 근처 적 둘에게 차례로 옮겨붙는다. 옮길 때마다 위력이 15% 줄어든다."]
+      changes:
+        form: {type: chain, jumps: 3, range: 6, falloff: 0.85}
 
 mythic_cantor_smite:
   skill: holy_smite
@@ -68,6 +74,10 @@ mythic_cantor_smite:
     form: {type: nova, radius: 5}
     add:
       - {type: heal, area: {radius: 5, at: caster}, who: allies, percent: 0.03}
+  by_weapon:
+    bellstaff:
+      name: 사방으로 울리는 추
+      description: ["멀리 쏘지 않고 내 둘레 5칸에 울림을 퍼뜨린다. 둘레의 아군은 최대 생명력의 3%만큼 회복한다."]
 
 mythic_lasher_snare:
   skill: binding_lash
@@ -146,6 +156,19 @@ mythic_cantor_wave_twice:
   description: [1초 뒤 파동이 한 번 더 지나간다. 두 번째는 위력 80%다.]
   changes:
     form: {type: echo, delay: 20, radius: 4, power: 0.8}
+  by_weapon:
+    bellstaff:
+      name: 두 번 우는 되울림
+      description: ["되돌아온 울림이 한 번 더 앞으로 나가 적을 친다. 두 번째는 위력 80%다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 28
+            actions:
+              - {type: damage, area: {shape: line, length: 12, width: 3}, coefficient: {base: 1.64, per_rank: 0.164}, element: holy, hit: {particle: end_rod, count: 6}}
+              - {type: sound, sound: block.bell.use, volume: 0.9, pitch: 1.0, at: caster}
+              - {type: drawn, book: gust, color: gold, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4}
+              - {type: drawn, book: streak, color: gold, scale: 3.4, length: 12, y: 0.12, hold: 2}
 
 mythic_lasher_clap_ring:
   skill: thunderclap

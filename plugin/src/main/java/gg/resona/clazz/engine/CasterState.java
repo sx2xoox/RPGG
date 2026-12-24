@@ -86,6 +86,28 @@ public final class CasterState {
     long basicCounted;
     int basicLanded;
     long lastBasicHitAt;
+    /** Where a recalling blink left from, until {@code untilTick}. */
+    record Recall(String skill, Location at, long untilTick) {
+    }
+
+    Recall recall;
+
+    boolean recalls(String skill, long tick) {
+        return recall != null && recall.skill().equals(skill) && tick <= recall.untilTick();
+    }
+
+    /** Damage being remembered by {@code rewind} actions. */
+    static final class Tally {
+        final java.util.UUID target;
+        double sum;
+
+        Tally(java.util.UUID target) {
+            this.target = target;
+        }
+    }
+
+    final java.util.List<Tally> tallies = new java.util.ArrayList<>();
+
     /** Active guard stance, or null. */
     GuardState guard;
 

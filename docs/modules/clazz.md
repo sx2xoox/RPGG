@@ -218,11 +218,11 @@ vanguard:
 | 종류 | 키 |
 |---|---|
 | `instant` | — |
-| `projectile` | `speed`, `gravity`, `pierce`(−1 = 무제한), `hit_radius`, `max_distance`, `count`, `spread`(도), `volleys`, `volley_interval`, `detonate`(벽·소멸 지점에서도 실행), `trail`, `display` |
+| `projectile` | `speed`, `gravity`, `pierce`(−1 = 무제한), `hit_radius`, `max_distance`, `count`, `spread`(도), `volleys`, `volley_interval`, `detonate`(벽·소멸 지점에서도 실행), `trail`, `display`, `flight`(날아가는 그림: `page`·`hand`·`chime` 등), `ramp`(뒤 `volley` 일수록 위력 +비율) |
 | `channel` | `duration`(Scaled), `interval`(틱), `move_factor` |
 | `dash` | `distance`, `ticks`, `backward`, `lift`, `hit_radius`, `path`(지나친 적마다 1회), `trail`, `to_target`·`stop_short`(대상 앞까지. 대상이 발 기준 1.2칸보다 높으면 최대 5칸까지 호를 그리며 기어오르고, 길에 블록이 있으면 거기서 멈춘다. 도착 판정은 그대로: 수평 `stop_short`+2, 높이 차 3칸 이하, 눈에서 대상까지 막힘 없음) |
 | `leap` | `ticks`, `trail` (`aim: ground` 필수) |
-| `blink` | `distance`, `depart`(떠난 자리) |
+| `blink` | `distance`, `depart`(떠난 자리), `recall`(초: 그 안에 같은 스킬을 다시 쓰면 공명력·대기 없이 떠난 자리로 복귀) |
 
 동작(`type`):
 
@@ -232,13 +232,15 @@ vanguard:
 | `heal` | `coefficient`, `percent`(대상 최대 생명력) — 치유량 = 평균 무기 피해 × 계수 × 주능력치 배율 + 최대 생명력 × 비율, 치유량% 적용 |
 | `shield` | `coefficient`, `percent`, `duration` (combat `shield` 상태이상) |
 | `status` | `effect`(combat 상태이상 id), `duration`(0 = 기본), `stacks`, `chance` — 해로운 효과는 적, 이로운 효과는 아군이 기본 |
-| `cleanse` | 해로운 효과 해제 |
+| `cleanse` | 해로운 효과 해제. `max`: 남은 시간이 긴 것부터 그 수만큼(0 = 전부) |
 | `knockback` / `pull` | `strength`, `vertical` (대상 제어 저항 적용) |
 | `taunt` | `duration` — 몬스터의 대상을 시전자로 고정. 커스텀 몬스터는 `MobService.taunt` 로 두뇌 대상까지 바꾼다(바닐라 `setTarget` 만 부르면 두뇌가 다음 판단에 되돌린다) |
 | `mana` | `flat`, `percent` |
-| `zone` | `radius`, `duration`, `interval`, `follow`, `trigger`(pulse/enter), `arm_ticks`, `max_triggers`, `at`, `limit`(스킬별 동시 개수), `actions`, `ring`, `display` |
-| `delay` | `ticks`, `telegraph_radius`, `telegraph`, `actions` |
-| `chain` | `jumps`(Scaled), `range`, `falloff`, `jump_delay`, `actions`, `link` |
+| `zone` | `radius`, `duration`, `interval`, `follow`, `trigger`(pulse/enter), `arm_ticks`, `max_triggers`, `at`, `limit`(스킬별 동시 개수), `actions`, `ring`, `display`, `answer`(시전자가 다른 스킬로 치유할 때 그 치유량의 비율만큼 장판 안 아군도 치유, 0.5초에 한 번) |
+| `delay` | `ticks`, `telegraph_radius`, `telegraph`, `actions`, `pass_on`(칸: 주 대상이 죽으면 그 거리 안의 가까운 적에게 옮겨 다시 실행, 최대 3번) |
+| `hasten` | `seconds` — 시전자의 다른 스킬 재사용 대기를 줄인다 |
+| `rewind` | `ticks`, `share`, `element`, `actions` — 그동안 시전자가 주 대상에게 준 피해를 모아 `share` 만큼 한 번에 준다(치명·방어 무시, 다시 모이지 않음). 이어서 `actions` |
+| `chain` | `jumps`(Scaled), `range`, `falloff`, `jump_delay`, `actions`, `link`, `who: allies`(아군에서 아군으로. 옮겨 갈 아군이 없으면 처음 사람에게 한 번 더) |
 | `particles` | 파티클 사양(아래) |
 | `drawn` | 그린 이펙트. 키는 §4.1 "그린 이펙트" |
 | `rubble` | `art`(`rock`\|`ice`), `color`, `radius`, `angle`(360 = 사방), `count`, `lanes`, `size`(바깥 조각 높이), `ticks`, `step`(줄 사이 틱), `delay`, `at` |
@@ -705,3 +707,50 @@ HUD 스킬 바용 글리프 `icon.skill.<id>` (16×16, ascent −1, ART §13) �
 밸런스(`DaggerFamilyBalanceTest`): 단일 대상은 활보다 강하고 범위는 비슷하거나 약하다. 시뮬레이터는 이동 손실을 모르므로 목표 10%보다 위에 띠를 둔다.
 **주의:** `by_weapon` 은 적은 키만 덮는다. 활의 `delivery`(발사체 `volleys`)가 남지 않도록 근접판은 `delivery: {type: instant}` 를 꼭 적는다.
 그림은 `tools/pack/art/basic_fx.py` 의 `knife`(날아가고 꽂힌 단검)와 `stab`(찌르기)이다.
+
+## 12. 아르카나 마도서 (`by_weapon.tome`)
+
+지팡이는 멀리서 크게 한 방, 마도서는 움직이면서 여러 발·몸 둘레 싸움이다. 스킬 15개 모두 마도서판이 있고 칸·습득 레벨·순위·대기 시간은 같다.
+
+| Lv | 지팡이 | 마도서 | 동작 |
+|---|---|---|---|
+| 1 | 화염구 | 불씨 낱장 | 불붙은 종이 세 장 부채꼴, 각각 폭발 |
+| 1 | 서리 창 | 서리 책갈피 | 꿰뚫고 돌아오며 한 번 더(`return`) |
+| 3 | 연쇄 번개 | 번개 필사 | 적 셋에게 글자, 0.7초 뒤 동시에 벼락 |
+| 6 | 점멸 | 접힌 쪽 | 3초 안에 다시 누르면 복귀(`recall`) |
+| 10 | 마력 폭발 | 휘도는 낱장 | 3초 동안 몸 둘레를 베고 밀어냄 |
+| 14 | 시간 왜곡장 | 느린 문단 | 좁고, 따라다님 |
+| 18 | 운석 낙하 | 별똥별 구절 | 집중 없이 다섯 개, 마지막만 기절 |
+| 24 | 공명 광선 | 낭독 | 걸으며 가까운 적에게 자동 연사 |
+| 30 | 화염 파도 | 타는 여백 | 둘레로 불 고리 |
+| 30 | 시곗바늘 | 세 바늘 | 뒤로 갈수록 센 세 발(`ramp`) |
+| 45 | 얼음 송곳 | 얼음 각주 | 앞으로 줄지어 세 번 |
+| 45 | 가속 | 건너뛴 쪽 | 강화는 짧고 다른 대기 시간 감소(`hasten`) |
+| 50 | 특이점 | 마지막 장 | 둘레 폭풍 3초 뒤 폭발 |
+| 60 | 폭풍 소환 | 뇌우의 장 | 뇌운이 따라다님 |
+| 60 | 시간 붕괴 | 되감기 | 2초 동안 준 피해 일부를 한꺼번에(`rewind`) |
+
+## 13. 오라클 성종 지팡이 (`by_weapon.bellstaff`)
+
+종망치는 앞에서 때리고, 성종 지팡이는 뒤에서 원하는 곳에 소리를 보낸다. 아군을 고르는 스킬은 혼자일 때 자신에게 걸린다.
+
+| Lv | 종망치 | 성종 지팡이 | 동작 |
+|---|---|---|---|
+| 1 | 신성 강타 | 맑은 울림 | 원거리 탄, 맞은 곳 근처 아군 회복 |
+| 1 | 치유 찬가 | 번지는 찬가 | 아군에게 한 번 더 옮겨 감 |
+| 3 | 심판의 종 | 세 번 치는 종 | 작게 둘, 크게 하나. 마지막만 기절 |
+| 6 | 가호 | 먼 가호 | 대상 두껍게, 둘레 얇게 |
+| 10 | 정화 | 정화의 물결 | 지정한 곳의 아군에게서 하나씩(`max`) |
+| 14 | 공명 찬가 | 맡긴 찬가 | 아군을 따라다님 |
+| 18 | 울림 파동 | 되울림 | 나갈 때 밀고 돌아올 때 치유 |
+| 24 | 수호 종탑 | 메아리 종탑 | 내 치유에 함께 울림(`answer`) |
+| 30 | 출정가 | 돌림노래 | 아군에서 아군으로 번짐 |
+| 30 | 판결 | 먼 판결 | 원거리 빛기둥 |
+| 45 | 성역 | 먼 성역 | 지정한 곳에 펼침 |
+| 45 | 포박 사슬 | 모으는 사슬 | 지정한 곳으로 끌어모아 묶음 |
+| 50 | 하늘 종 | 하늘의 종소리 | 6초 동안 울리고 끝에 크게 |
+| 60 | 대합창 | 점점 크게 | 걸으며 세 번, 갈수록 넓게 |
+| 60 | 최후 선고 | 옮겨 가는 선고 | 대상이 쓰러지면 옮겨 감(`pass_on`) |
+
+밸런스는 `TomeFamilyBalanceTest`·`BellstaffFamilyBalanceTest` 가 같은 직업의 다른 무기와 견준다. 그림은 `tools/pack/art/script_fx.py`.
+설명문에서 종류가 같은 연속 `delay` 는 한 묶음으로 합쳐 "합계"로 적는다(`clazz.desc.delay_total`).

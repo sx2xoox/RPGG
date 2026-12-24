@@ -93,7 +93,8 @@ public final class ActionExecutor {
             case SkillAction.Status s -> status(s, ctx);
             case SkillAction.Cleanse c -> {
                 for (LivingEntity e : select(withDefault(c.selector(), Selector.Who.ALLIES), ctx)) {
-                    if (combat.effects().cleanse(e) > 0 || c.hit() != null) fx.hit(c.hit(), e);
+                    int n = c.max() > 0 ? combat.effects().cleanse(e, c.max()) : combat.effects().cleanse(e);
+                    if (n > 0 || c.hit() != null) fx.hit(c.hit(), e);
                 }
             }
             case SkillAction.Knockback k -> knockback(k, ctx);
@@ -120,6 +121,8 @@ public final class ActionExecutor {
             case SkillAction.Zone z -> runtime.zone(z, ctx);
             case SkillAction.Delay d -> runtime.delay(d, ctx);
             case SkillAction.Chain c -> chain(c, ctx);
+            case SkillAction.Hasten h -> hasten(h, ctx);
+            case SkillAction.Rewind r -> rewind(r, ctx);
             case SkillAction.Hop h -> hop(h, ctx);
             case SkillAction.Dart d -> dart(d, ctx);
             case SkillAction.Particles p -> fx.particles(p.spec(), ctx);
@@ -209,6 +212,43 @@ public final class ActionExecutor {
         } finally {
             filter = prev;
         }
+    }
+
+    private void hasten(SkillAction.Hasten h, SkillContext ctx) {
+        PlayerSession s = sessions.active(ctx.caster());
+        CasterState st = s == null ? null : s.attachment(CasterState.KEY);
+        if (st == null) return;
+        long now = System.currentTimeMillis(), off = Math.round(h.seconds().at(ctx.rank()) * 1000);
+        String self = ctx.skill().id();
+        st.readyAt.replaceAll((id, at) -> id.equals(self) || at <= now ? at : Math.max(now, at - off));
+    }
+
+    private void rewind(SkillAction.Rewind r, SkillContext ctx) {
+        LivingEntity target = ctx.primary();
+        PlayerSession s = sessions.active(ctx.caster());
+        if (s == null || target == null || !targets.isEnemy(ctx.caster(), target)) return;
+        CasterState st = s.attachment(CasterState.KEY, CasterState::new);
+        CasterState.Tally tally = new CasterState.Tally(target.getUniqueId());
+        st.tallies.add(tally);
+        // the owner may leave before the end: later() drops the task then, and the session with its tallies goes too
+        runtime.later(ctx.caster().getUniqueId(), r.ticks(), () -> {
+            st.tallies.remove(tally);
+            if (!ctx.valid() || !target.isValid() || !targets.isEnemy(ctx.caster(), target)) return;
+            Combatant t = combat.resolve(target);
+            double amount = tally.sum * r.share().at(ctx.rank());
+            if (t != null && amount >= 1) {
+                combat.deal(DamageRequest.builder(ctx.combatant(), t).type(DamageType.TRUE).element(r.element()).flat(amount)
+                        .canCrit(false).noLifeSteal(true).skill(ctx.skill().id()).build());
+            }
+            if (target.isValid()) run(r.actions(), ctx.withOrigin(TargetFinder.center(target)));
+        });
+    }
+
+    /** Called for every hit a caster lands: feeds the running {@code rewind}s on that target. */
+    public void dealt(PlayerSession s, LivingEntity target, double amount) {
+        CasterState st = s.attachment(CasterState.KEY);
+        if (st == null || st.tallies.isEmpty() || target == null) return;
+        for (CasterState.Tally t : st.tallies) if (t.target.equals(target.getUniqueId())) t.sum += amount;
     }
 
     /** Blocks a hop covers per block/tick of launch speed: nine ticks in the air under vanilla drag, then a short slide. */
@@ -385,16 +425,39 @@ public final class ActionExecutor {
         telegraph(withDefault(h.selector(), Selector.Who.ALLIES), ctx, "success");
         double coef = h.coefficient().at(ctx.rank());
         double pct = h.percent().at(ctx.rank());
+        double most = 0;
         for (LivingEntity e : select(withDefault(h.selector(), Selector.Who.ALLIES), ctx)) {
             if (!targets.isAlly(ctx.caster(), e)) continue;
             Combatant t = combat.resolve(e);
             if (t == null) continue;
             double amount = supportAmount(ctx, coef, pct, t);
             if (amount <= 0) continue;
+            most = Math.max(most, amount);
             combat.heal(ctx.combatant(), t, amount, false);
             fx.hit(h.hit(), e);
         }
+        if (most > 0) runtime.answer(ctx, most);
     }
+
+    /** A bell tower repeats part of a heal for the allies around it. */
+    void answered(SkillContext zone, double radius, double amount) {
+        Selector around = new Selector(Selector.Target.AREA, Selector.Who.ALLIES, Selector.Shape.CIRCLE, radius, 0, 0, 0,
+                Selector.Anchor.ORIGIN, Selector.DEFAULT_MAX, true, true);
+        boolean any = false;
+        for (LivingEntity e : targets.select(around, zone)) {
+            Combatant t = combat.resolve(e);
+            if (t == null || !targets.isAlly(zone.caster(), e)) continue;
+            combat.heal(zone.combatant(), t, amount, false);
+            fx.play(Fx.Book.of("flare", "set", 1.1).place(1.2, 0, 0), e.getLocation(), null, null);
+            any = true;
+        }
+        if (!any) return;
+        fx.play(Fx.Book.of("wave", "gold", radius).place(0.1, 0, 0), zone.origin(), null, null);
+        fx.play(Fx.Book.of("toll", "gold", 1.5).place(3.6, 0, 0), zone.origin(), null, null);
+        fx.sound(ANSWER_SOUND, zone.origin());
+    }
+
+    private static final Fx.Sound ANSWER_SOUND = new Fx.Sound("minecraft:block.bell.use", 0.5f, 1.6f, Fx.At.ORIGIN);
 
     private void shield(SkillAction.Shield s, SkillContext ctx) {
         telegraph(withDefault(s.selector(), Selector.Who.ALLIES), ctx, "secondary");
@@ -478,13 +541,21 @@ public final class ActionExecutor {
 
     private void chain(SkillAction.Chain c, SkillContext ctx) {
         int jumps = (int) Math.round(c.jumps().at(ctx.rank()));
+        if (c.allies()) {
+            LivingEntity one = ctx.primary() != null && ctx.primary().isValid() && targets.isAlly(ctx.caster(), ctx.primary()) ? ctx.primary() : ctx.caster();
+            chainStep(c, ctx, one, one == ctx.caster() ? null : ctx.caster().getEyeLocation().subtract(0, 0.3, 0), 0, jumps, new HashSet<>());
+            return;
+        }
         LivingEntity first = ctx.primary();
+        boolean aimed = first != null;
         if (first == null || !targets.isEnemy(ctx.caster(), first)) {
             first = nearestEnemy(ctx, ctx.origin(), c.range(), Set.of());
         }
         if (first == null) return;
         // a chain cast straight from the hand (not from a projectile or zone) starts its first link at the caster
-        Location from = ctx.skill().delivery() instanceof Delivery.Instant && first == ctx.primary()
+        boolean hand = ctx.skill().delivery() instanceof Delivery.Instant && first == ctx.primary()
+                || ctx.skill().delivery() instanceof Delivery.Channel && !aimed;
+        Location from = hand
                 ? ctx.caster().getEyeLocation().subtract(0, 0.3, 0) : null;
         chainStep(c, ctx, first, from, 0, jumps, new HashSet<>());
     }
@@ -498,20 +569,25 @@ public final class ActionExecutor {
         SkillContext hop = ctx.withOrigin(at).withPrimary(target).withPower(ctx.power() * Math.pow(c.falloff(), index));
         run(c.actions(), hop);
         if (index + 1 >= jumps) return;
-        LivingEntity next = nearestEnemy(ctx, at, c.range(), visited);
+        LivingEntity near = nearest(ctx, at, c.range(), visited, c.allies());
+        LivingEntity next = near == null && c.allies() && index == 0 ? target : near;
         if (next == null) return;
         Runnable step = () -> chainStep(c, ctx, next, at, index + 1, jumps, visited);
         if (c.jumpDelay() <= 0) step.run();
         else runtime.later(ctx.caster().getUniqueId(), c.jumpDelay(), step);
     }
 
-    private LivingEntity nearestEnemy(SkillContext ctx, Location around, double range, Set<UUID> exclude) {
+    LivingEntity nearestEnemy(SkillContext ctx, Location around, double range, Set<UUID> exclude) {
+        return nearest(ctx, around, range, exclude, false);
+    }
+
+    private LivingEntity nearest(SkillContext ctx, Location around, double range, Set<UUID> exclude, boolean allies) {
         if (around.getWorld() == null) return null;
         LivingEntity best = null;
         double bestD = Double.MAX_VALUE;
         Vector from = around.toVector();
         for (LivingEntity e : around.getWorld().getNearbyLivingEntities(around, range, range, range)) {
-            if (exclude.contains(e.getUniqueId()) || !targets.isEnemy(ctx.caster(), e)) continue;
+            if (exclude.contains(e.getUniqueId()) || !(allies ? targets.isAlly(ctx.caster(), e) : targets.isEnemy(ctx.caster(), e))) continue;
             Vector c = e.getBoundingBox().getCenter();
             double d = c.distanceSquared(from);
             if (d > range * range || d >= bestD) continue;

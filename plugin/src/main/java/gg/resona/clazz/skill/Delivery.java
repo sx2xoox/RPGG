@@ -25,11 +25,19 @@ public sealed interface Delivery {
      *                    hitting each enemy once more (pierce refilled); removed within 1 block of the caster
      * @param detonateActions run only where the projectile hits a block or expires (outbound end of a returning one)
      * @param flight      drawing of the projectile in the air, null = by class
+     * @param ramp        each volley after the first is this much stronger (0.5: 100%, 150%, 200%) and drawn larger
      */
     record Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
                       double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
                       Fx.Display display, boolean returns, java.util.List<SkillAction> detonateActions,
-                      String flight) implements Delivery {
+                      String flight, double ramp) implements Delivery {
+
+        public Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
+                          double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
+                          Fx.Display display, boolean returns, java.util.List<SkillAction> detonateActions, String flight) {
+            this(speed, gravity, pierce, hitRadius, maxDistance, count, spread, volleys, volleyInterval, detonate, trail,
+                    display, returns, detonateActions, flight, 0);
+        }
 
         public Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
                           double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
@@ -47,7 +55,7 @@ public sealed interface Delivery {
 
         public Projectile withDetonateActions(java.util.List<SkillAction> actions) {
             return new Projectile(speed, gravity, pierce, hitRadius, maxDistance, count, spread, volleys, volleyInterval,
-                    detonate, trail, display, returns, java.util.List.copyOf(actions), flight);
+                    detonate, trail, display, returns, java.util.List.copyOf(actions), flight, ramp);
         }
     }
 
@@ -85,7 +93,10 @@ public sealed interface Delivery {
     record Flank(Dash retreat, java.util.List<SkillAction> retreatActions) implements Delivery {
     }
 
-    /** Instant teleport up to {@code distance} along the aim, stopping before walls. */
-    record Blink(double distance, java.util.List<SkillAction> departActions) implements Delivery {
+    /**
+     * Instant teleport up to {@code distance} along the aim, stopping before walls. With {@code recall} the same key
+     * brings the caster back to where they left within that many seconds, free of charge.
+     */
+    record Blink(double distance, java.util.List<SkillAction> departActions, double recall) implements Delivery {
     }
 }

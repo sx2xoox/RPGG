@@ -297,6 +297,7 @@ public final class ClassContentValidator {
                         case SkillAction.Delay d -> accept(d.actions());
                         case SkillAction.Chain c -> accept(c.actions());
                         case SkillAction.Dart d -> accept(d.actions());
+                        case SkillAction.Rewind r -> accept(r.actions());
                         case SkillAction.When w -> accept(List.of(w.action()));
                         case SkillAction.ScaleByStacks sb -> accept(List.of(sb.action()));
                         case SkillAction.Guard g -> accept(g.counter());

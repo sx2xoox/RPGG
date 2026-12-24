@@ -59,6 +59,12 @@ public record Flipbook(int frames, int rest, boolean loop, boolean billboard, bo
             Map.entry("lash_b", LASH),
             Map.entry("knife", FLIGHT), Map.entry("stab", new Flipbook(5, 1, false, false, false)),
             Map.entry("comet", FLIGHT),
+            // tome and bell staff (tools/pack/art/script_fx.py)
+            Map.entry("page", FLIGHT), Map.entry("hand", FLIGHT),
+            Map.entry("leaves", new Flipbook(6, 0, true, false, false)),
+            Map.entry("glyph", new Flipbook(5, 2, false, true, false)),
+            Map.entry("toll", new Flipbook(4, 0, true, true, false)),
+            Map.entry("folio", new Flipbook(5, 1, false, true, false)),
             Map.entry("dart", FLIGHT),
             Map.entry("rock", new Flipbook(1, 0, false, false, false)),
             Map.entry("ice", new Flipbook(1, 0, false, false, false)),

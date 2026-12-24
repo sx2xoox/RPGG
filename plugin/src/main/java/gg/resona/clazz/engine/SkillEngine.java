@@ -291,6 +291,7 @@ public final class SkillEngine {
             if (deny != null) return fail(s, st, Fail.DENIED, deny);
         }
         long now = System.currentTimeMillis();
+        if (now >= st.gcdUntil && st.recalls(id, runtime.tick()) && recall(s, st, skill, rank)) return null;
         if (now < st.gcdUntil || now < st.readyAt(id)) return fail(s, st, Fail.COOLDOWN);
         double cost = manaCost(s, skill, rank);
         if (s.mana() + 1e-6 < cost) return fail(s, st, Fail.NO_MANA);
@@ -687,7 +688,37 @@ public final class SkillEngine {
         return Math.max(0, best);
     }
 
+    /** Farther than this from the spot a recall is off: something else (a gate, a portal) moved the player meanwhile. */
+    private static final double RECALL_RANGE = 32;
+
+    /** Second press of a recalling blink: back to where it left from. False when that spot is no longer there to stand on. */
+    private boolean recall(PlayerSession s, CasterState st, SkillDef skill, int rank) {
+        Location at = st.recall.at();
+        st.recall = null;
+        Player p = s.player();
+        Combatant me = combat.player(p);
+        if (me == null || !(skill.delivery() instanceof Delivery.Blink b) || !p.getWorld().equals(at.getWorld())
+                || p.getLocation().distanceSquared(at) > RECALL_RANGE * RECALL_RANGE) return false;
+        Location dest = Footing.standable(at);
+        if (dest == null) return false;
+        dest = dest.clone();
+        dest.setYaw(p.getLocation().getYaw());
+        dest.setPitch(p.getLocation().getPitch());
+        SkillContext ctx = new SkillContext(p, me, skill, rank, p.getLocation(), p.getEyeLocation().getDirection(), null, 1.0);
+        exec.run(b.departActions(), ctx);
+        p.teleport(dest);
+        p.setFallDistance(0);
+        st.gcdUntil = System.currentTimeMillis() + config.gcdMillis();
+        st.gcdTotal = config.gcdMillis();
+        exec.run(skill.actions(), ctx.withOrigin(dest));
+        return true;
+    }
+
     private void blink(Player p, SkillContext ctx, SkillDef skill, Delivery.Blink b) {
+        PlayerSession session = sessions.active(p);
+        if (b.recall() > 0 && session != null) {
+            state(session).recall = new CasterState.Recall(skill.id(), p.getLocation(), runtime.tick() + Math.round(b.recall() * 20));
+        }
         exec.run(b.departActions(), ctx.withOrigin(p.getLocation()));
         Vector dir = p.getEyeLocation().getDirection();
         dir.setY(Math.clamp(dir.getY(), -0.35, 0.35));
@@ -897,6 +928,11 @@ public final class SkillEngine {
      * A basic hit landed. One attack counts once however many enemies it hits (or however often a thrown fan passes);
      * every {@link BasicGrowth#FINISHER_EVERY}-th sets off the specialization's finisher on the enemy hit.
      */
+    /** A hit of the caster landed (feeds {@code rewind}). */
+    public void dealt(PlayerSession s, LivingEntity target, double amount) {
+        exec.dealt(s, target, amount);
+    }
+
     public void basicLanded(PlayerSession s, LivingEntity target) {
         if (finishing || target == null) return;
         BasicGrowth.Tier tier = basicTier(s);
@@ -1005,7 +1041,13 @@ public final class SkillEngine {
                 total = st.gcdTotal;
             }
             double cost = manaCost(s, def, rank);
-            boolean active = st.cast != null && st.cast.skill.id().equals(id);
+            boolean back = st.recalls(id, runtime.tick());
+            if (back) {                                     // the second press is free and ready
+                left = gcdLeft;
+                total = st.gcdTotal;
+                cost = 0;
+            }
+            boolean active = back || st.cast != null && st.cast.skill.id().equals(id);
             slots.add(new SkillBarState.Slot(i, id, def.icon(), Text.plain(Text.mm(def.name())),
                     rank, left, left > 0 ? total : 0, cost, s.mana() + 1e-6 >= cost, s.level() < def.level(), active, key));
         }

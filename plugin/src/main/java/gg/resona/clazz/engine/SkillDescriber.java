@@ -2,6 +2,7 @@ package gg.resona.clazz.engine;
 
 import gg.resona.clazz.skill.Delivery;
 import gg.resona.clazz.skill.Scaled;
+import gg.resona.clazz.skill.Selector;
 import gg.resona.clazz.skill.SkillAction;
 import gg.resona.clazz.skill.SkillDef;
 import gg.resona.core.text.Messages;
@@ -81,6 +82,7 @@ public final class SkillDescriber {
                 if (p.pierce() < 0) add(out, seen, Messages.item("clazz.desc.pierce_all"));
                 else if (p.pierce() > 0) add(out, seen, line("clazz.desc.pierce", Component.text(p.pierce())));
                 if (p.returns()) add(out, seen, Messages.item("clazz.desc.returns"));
+                if (p.ramp() > 0) add(out, seen, line("clazz.desc.ramp", Component.text(PCT.apply(p.ramp()))));
             }
             case Delivery.Dash d -> {
                 String key = d.toTarget() ? "clazz.desc.dash_target" : d.backward() ? "clazz.desc.dash_back" : "clazz.desc.dash";
@@ -98,6 +100,7 @@ public final class SkillDescriber {
             }
             case Delivery.Blink b -> {
                 add(out, seen, line("clazz.desc.blink", Component.text(Formats.decimal(b.distance()))));
+                if (b.recall() > 0) add(out, seen, line("clazz.desc.recall", Component.text(Formats.decimal(b.recall()))));
                 describe(b.departActions(), r, n, next, out, seen, names, 0);
             }
             default -> {
@@ -115,6 +118,49 @@ public final class SkillDescriber {
     @FunctionalInterface
     public interface EffectNames {
         String name(String effectId);
+    }
+
+    /** Index of the next action that is more than a picture or a sound. */
+    private static int next(List<SkillAction> actions, int i) {
+        int j = i + 1;
+        while (j < actions.size() && decor(actions.get(j))) j++;
+        return j;
+    }
+
+    private static boolean decor(SkillAction a) {
+        return a instanceof SkillAction.Drawn || a instanceof SkillAction.Sound || a instanceof SkillAction.Particles
+                || a instanceof SkillAction.Show || a instanceof SkillAction.Rain || a instanceof SkillAction.Rubble;
+    }
+
+    /** Two rounds of the same damage, heals and effects added up, or null when they differ in kind. Offsets are dropped. */
+    private static List<SkillAction> sum(List<SkillAction> a, List<SkillAction> b) {
+        List<SkillAction> x = a.stream().filter(e -> !decor(e)).toList(), y = b.stream().filter(e -> !decor(e)).toList();
+        if (x.size() != y.size()) return null;
+        List<SkillAction> out = new ArrayList<>();
+        for (int k = 0; k < x.size(); k++) {
+            SkillAction other = y.get(k);
+            switch (x.get(k)) {
+                case SkillAction.Damage p when other instanceof SkillAction.Damage q && p.element() == q.element() && p.dot() == q.dot()
+                        && p.ignoreArmor() == q.ignoreArmor() && p.basic() == q.basic() && p.selector().target() == q.selector().target() ->
+                        out.add(new SkillAction.Damage(new Selector(p.selector().target(), p.selector().who(), Selector.Shape.CIRCLE, q.selector().radius(),
+                                0, 0, 0, p.selector().anchor(), p.selector().max(), p.selector().includeSelf(), false),
+                                plus(p.coefficient(), q.coefficient()), p.element(), p.dot(), p.canCrit(), p.ignoreArmor(), p.basic(), p.hit()));
+                case SkillAction.Heal p when other instanceof SkillAction.Heal q ->
+                        out.add(new SkillAction.Heal(p.selector(), plus(p.coefficient(), q.coefficient()), plus(p.percent(), q.percent()), p.hit()));
+                case SkillAction.Status p when other instanceof SkillAction.Status q && p.effect().equals(q.effect())
+                        && p.duration().equals(q.duration()) && p.chance().equals(q.chance()) -> out.add(p);
+                default -> {
+                    return null;
+                }
+            }
+        }
+        return out;
+    }
+
+    private static Scaled plus(Scaled a, Scaled b) {
+        double[] v = new double[Scaled.MAX_RANK];
+        for (int k = 0; k < v.length; k++) v[k] = a.at(k + 1) + b.at(k + 1);
+        return Scaled.of(v);
     }
 
     private static void describe(List<SkillAction> actions, int r, int n, boolean next, List<Component> out, Set<String> seen,
@@ -143,7 +189,7 @@ public final class SkillDescriber {
                             Text.ph("chance", pair(st.chance().at(r), st.chance().at(n), PCT, next && changes(st.chance(), r, n))),
                             Text.ph("stacks", stacks));
                 }
-                case SkillAction.Cleanse cl -> Messages.item("clazz.desc.cleanse");
+                case SkillAction.Cleanse cl -> cl.max() > 0 ? line("clazz.desc.cleanse_some", Component.text(cl.max())) : Messages.item("clazz.desc.cleanse");
                 case SkillAction.Knockback k -> Messages.item(k.pull() ? "clazz.desc.pull" : "clazz.desc.knockback");
                 case SkillAction.Taunt t -> line("clazz.desc.taunt", pair(t.duration().at(r), t.duration().at(n), SEC, next && changes(t.duration(), r, n)));
                 case SkillAction.RestoreMana m -> {
@@ -161,6 +207,8 @@ public final class SkillDescriber {
                             Text.ph("interval", Formats.decimal(z.interval() / 20.0)));
                     add(out, seen, indent(indent, zl));
                     describe(z.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
+                    if (z.answer() != null) add(out, new LinkedHashSet<>(), indent("  ".repeat(depth + 1), line("clazz.desc.answer",
+                            pair(z.answer().at(r), z.answer().at(n), PCT, next && changes(z.answer(), r, n)))));
                     yield null;
                 }
                 case SkillAction.Delay d -> {
@@ -172,22 +220,45 @@ public final class SkillDescriber {
                     // a delay that only plays particles or sounds (a closing ring, an echo flash) says nothing to the player
                     if (body.isEmpty()) yield null;
                     List<String> times = new ArrayList<>(List.of(Formats.decimal2(d.ticks() / 20.0)));
-                    while (i + 1 < actions.size() && actions.get(i + 1) instanceof SkillAction.Delay d2 && !body.isEmpty()) {
+                    List<SkillAction> sum = d.actions();
+                    boolean total = false;
+                    for (int j = next(actions, i); j < actions.size() && actions.get(j) instanceof SkillAction.Delay d2; j = next(actions, j)) {
                         List<Component> other = new ArrayList<>();
                         describe(d2.actions(), r, n, next, other, new LinkedHashSet<>(), names, depth + 1);
-                        if (!plain(other).equals(plain(body))) break;
+                        if (!plain(other).equals(plain(body)) || total) {
+                            // the same hit growing or walking away from the caster: one block with everything added up
+                            List<SkillAction> added = sum(sum, d2.actions());
+                            if (added == null) break;
+                            total = true;
+                            sum = added;
+                        } else {
+                            List<SkillAction> added = sum(sum, d2.actions());
+                            if (added != null) sum = added;
+                        }
                         times.add(Formats.decimal2(d2.ticks() / 20.0));
-                        i++;
+                        i = j;
                     }
-                    add(out, seen, indent(indent, line("clazz.desc.delay", Component.text(String.join(" · ", times)))));
+                    if (total) {
+                        body.clear();
+                        describe(sum, r, n, next, body, new LinkedHashSet<>(), names, depth + 1);
+                    }
+                    add(out, seen, indent(indent, line(total ? "clazz.desc.delay_total" : "clazz.desc.delay", Component.text(String.join(" · ", times)))));
                     out.addAll(body);
+                    if (d.passOn() > 0) add(out, seen, indent(indent, line("clazz.desc.pass_on", Component.text(Formats.decimal(d.passOn())))));
                     yield null;
                 }
                 case SkillAction.Chain ch -> {
-                    add(out, seen, indent(indent, line("clazz.desc.chain",
+                    add(out, seen, indent(indent, line(ch.allies() ? "clazz.desc.chain_allies" : "clazz.desc.chain",
                             pair(ch.jumps().at(r), ch.jumps().at(n), NUM, next && changes(ch.jumps(), r, n)),
                             Text.ph("falloff", PCT.apply(ch.falloff())))));
                     describe(ch.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
+                    yield null;
+                }
+                case SkillAction.Hasten h -> line("clazz.desc.hasten", pair(h.seconds().at(r), h.seconds().at(n), SEC, next && changes(h.seconds(), r, n)));
+                case SkillAction.Rewind w -> {
+                    add(out, seen, indent(indent, line("clazz.desc.rewind", pair(w.share().at(r), w.share().at(n), PCT, next && changes(w.share(), r, n)),
+                            Text.ph("time", Formats.decimal(w.ticks() / 20.0)))));
+                    describe(w.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
                     yield null;
                 }
                 case SkillAction.Hop h -> line("clazz.desc.hop", Component.text(Formats.decimal(h.distance())));

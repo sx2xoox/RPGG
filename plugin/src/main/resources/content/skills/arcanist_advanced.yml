@@ -41,6 +41,31 @@ flame_wave:
     - {type: drawn, book: boom, color: fire, scale: 1.8, y: 0.8, hold: 2, ahead: 5.5, delay: 4}
     - {type: drawn, book: boom, color: fire, scale: 2.0, y: 0.8, hold: 2, ahead: 8.5, delay: 7}
     - {type: drawn, book: boom, color: fire, scale: 2.2, y: 0.8, hold: 2, ahead: 11.5, delay: 10}
+  by_weapon:
+    tome:
+      name: 타는 여백
+      description:
+        - 책장의 여백에 불이 붙어 나를 중심으로 불 고리가 퍼진다. 닿은 적은 불탄다.
+      aim: self
+      on_cast:
+        - {type: sound, sound: item.firecharge.use, volume: 0.9, pitch: 0.9, at: caster}
+        - {type: sound, sound: item.book.page_turn, volume: 1.0, pitch: 0.7, at: caster}
+      actions:
+        - {type: damage, area: {radius: 5.5, at: caster}, coefficient: {base: 2.3, per_rank: 0.12}, element: fire, hit: {particle: flame, count: 8}}
+        - {type: status, area: {radius: 5.5, at: caster}, effect: burn, duration: 4}
+        - {type: sound, sound: entity.blaze.shoot, volume: 0.9, pitch: 0.7}
+        - {type: drawn, book: leaves, color: fire, scale: 2.0, y: 0.1, stay: 10, follow: true}
+        - {type: drawn, book: spin, color: fire, scale: 3.4, y: 0.6, hold: 2}
+        - {type: drawn, book: wave, color: fire, scale: 5.5, hold: 2}
+        - {type: drawn, book: wave, color: gold, scale: 5.5, delay: 4, hold: 2}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: 0.00, forward: 4.20, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: 2.97, forward: 2.97, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: 4.20, forward: 0.00, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: 2.97, forward: -2.97, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: 0.00, forward: -4.20, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: -2.97, forward: -2.97, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: -4.20, forward: -0.00, delay: 4}
+        - {type: drawn, book: boom, color: fire, scale: 1.7, y: 0.7, hold: 2, side: -2.97, forward: 2.97, delay: 4}
 
 glacial_spike:
   class: arcanist
@@ -92,6 +117,42 @@ glacial_spike:
         - {type: drawn, book: burst, color: frost, scale: 2.8, y: 1.4, at: origin}
         - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 1.8, y: 1.8}
     - {type: particles, particle: snowflake, shape: burst, count: 24, spread: 1.6, y: 2.0}
+  by_weapon:
+    tome:
+      name: 얼음 각주
+      description:
+        - 바라보는 쪽으로 얼음 송곳 세 개가 줄지어 솟는다.
+        - 송곳이 겹치는 가운데에 선 적은 세 번 모두 맞고 얼어붙는다.
+      aim: direction
+      range: 0
+      on_cast:
+        - {type: sound, sound: block.glass.break, volume: 0.7, pitch: 0.8, at: caster}
+      actions:
+        - type: delay
+          ticks: 6
+          actions:
+            - {type: damage, area: {radius: 2.6, offset: 2.2}, coefficient: {base: 1.05, per_rank: 0.1}, element: frost, hit: {particle: snowflake, count: 10}}
+            - {type: status, area: {radius: 2.6, offset: 2.2}, effect: chill, duration: 4}
+            - {type: sound, sound: block.glass.break, volume: 0.9, pitch: 1.20, at: origin}
+            - {type: drawn, book: wave, color: frost, scale: 2.6, ahead: 2.2, at: origin}
+            - {type: drawn, book: burst, color: frost, scale: 2.0, y: 1.2, ahead: 2.2, at: origin}
+        - type: delay
+          ticks: 11
+          actions:
+            - {type: damage, area: {radius: 2.6, offset: 4.6}, coefficient: {base: 1.05, per_rank: 0.1}, element: frost, hit: {particle: snowflake, count: 10}}
+            - {type: status, area: {radius: 2.6, offset: 4.6}, effect: chill, duration: 4}
+            - {type: sound, sound: block.glass.break, volume: 0.9, pitch: 1.05, at: origin}
+            - {type: drawn, book: wave, color: frost, scale: 2.6, ahead: 4.6, at: origin}
+            - {type: drawn, book: burst, color: frost, scale: 2.0, y: 1.2, ahead: 4.6, at: origin}
+        - type: delay
+          ticks: 16
+          actions:
+            - {type: damage, area: {radius: 2.6, offset: 7.0}, coefficient: {base: 1.05, per_rank: 0.1}, element: frost, hit: {particle: snowflake, count: 10}}
+            - {type: status, area: {radius: 2.6, offset: 7.0}, effect: chill, duration: 4}
+            - {type: sound, sound: block.glass.break, volume: 0.9, pitch: 0.90, at: origin}
+            - {type: drawn, book: wave, color: frost, scale: 2.6, ahead: 7.0, at: origin}
+            - {type: drawn, book: burst, color: frost, scale: 2.0, y: 1.2, ahead: 7.0, at: origin}
+        - {type: rubble, art: ice, color: frost, radius: 8.2, angle: 26, count: 15, lanes: 3, size: 1.9, ticks: 20, step: 3, delay: 4, at: caster}
 
 storm_call:
   class: arcanist
@@ -138,6 +199,33 @@ storm_call:
         - {type: rain, book: burst, color: lightning, scale: 1.3, radius: 4.6, count: 2, over: 7, y: 0.5}
         - {type: rain, book: puff, color: shade, scale: 3.2, radius: 3.0, count: 1, over: 1, y: 6.6, hold: 3}
     - {type: drawn, book: puff, color: shade, scale: 4.0, y: 6.0, hold: 2, at: origin, stay: 20}
+  by_weapon:
+    tome:
+      name: 뇌우의 장
+      description:
+        - 뇌운을 머리 위에 띄운다. 뇌운은 나를 따라다니며 둘레의 적에게 번개를 내리친다.
+        - 번개에 맞은 적은 감전될 수 있다.
+      aim: self
+      range: 0
+      cast_time: 0
+      on_cast:
+        - {type: sound, sound: entity.lightning_bolt.thunder, volume: 0.6, pitch: 1.5, at: caster}
+      actions:
+        - type: zone
+          radius: 4.8
+          duration: [4, 4, 4.5, 4.5, 5]
+          interval: 10
+          at: caster
+          follow: true
+          limit: 1
+          ring: {particle: dust, color: lightning, size: 1.4, y: 0.15}
+          actions:
+            - {type: damage, coefficient: {base: 0.48, per_rank: 0.044}, element: lightning, hit: {particle: electric_spark, count: 8}}
+            - {type: status, effect: shock, duration: 4, chance: 0.4}
+            - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.6, pitch: 1.6}
+            - {type: rain, book: bolt, color: lightning, scale: 1.4, radius: 4.2, count: 2, over: 7, y: 0, tall: 2.6, hold: 2}
+            - {type: rain, book: burst, color: lightning, scale: 1.2, radius: 4.2, count: 2, over: 7, y: 0.5}
+            - {type: drawn, book: puff, color: shade, scale: 2.6, y: 5.2, hold: 2, follow: true}
 
 # ---------------------------------------------------------------- 크로노맨서 (chronomancer)
 
@@ -182,6 +270,23 @@ temporal_lance:
       pitch: 0.7
     - {type: drawn, book: sigil_clock, color: void, scale: 1.3, hold: 2, stay: 14, at: primary, y: 1.1, forward: 1.0, pitch: 90, billboard: true, spin: -180}
     - {type: drawn, book: burst, color: void, scale: 2.2, y: 1.1, at: primary}
+  by_weapon:
+    tome:
+      name: 세 바늘
+      description:
+        - 초침, 분침, 시침을 차례로 던진다. 뒤에 던지는 바늘일수록 크고 세다.
+        - 맞은 적은 둔화될 수 있다.
+      delivery: {type: projectile, speed: 2.4, hit_radius: 0.5, max_distance: 26, volleys: 3, volley_interval: 4, ramp: 0.5, flight: hand, trail: {particle: reverse_portal, count: 2, spread: 0.05}}
+      on_cast:
+        - {type: sound, sound: block.note_block.hat, volume: 1.0, pitch: 1.6, at: caster}
+        - {type: sound, sound: entity.illusioner.cast_spell, volume: 0.6, pitch: 1.7, at: caster}
+        - {type: drawn, book: sigil_clock, color: void, scale: 1.1, hold: 2, stay: 12, y: 1.35, forward: 1.3, pitch: 90, aim: 1, spin: 200}
+      actions:
+        - {type: damage, target: primary, coefficient: {base: 1.3, per_rank: 0.05}, element: void, hit: {particle: reverse_portal, count: 12}}
+        - {type: status, target: primary, effect: chill, duration: 3, chance: 0.4}
+        - {type: sound, sound: block.amethyst_block.resonate, volume: 0.8, pitch: 0.9}
+        - {type: drawn, book: burst, color: void, scale: 1.7, y: 1.1, at: primary}
+        - {type: drawn, book: wave, color: rare, scale: 1.4, at: primary}
 
 accelerate:
   class: arcanist
@@ -216,6 +321,23 @@ accelerate:
     - {type: drawn, book: aura, color: void, scale: 1.38, tall: 1.33, y: 0, hold: 2, stay: 26, follow: true}
     - {type: drawn, book: wave, color: rare, scale: 2.4}
     - {type: drawn, book: flare, color: rare, scale: 1.6, y: 1.2}
+  by_weapon:
+    tome:
+      name: 건너뛴 쪽
+      description:
+        - 책장을 건너뛰어 다른 스킬의 재사용 대기 시간을 줄인다.
+        - 짧은 동안 가속과 강화를 얻고 공명력을 되찾는다.
+      actions:
+        - {type: hasten, seconds: [4, 4.1, 4.2, 4.3, 4.5]}
+        - {type: status, target: self, effect: haste, duration: 7, stacks: 2}
+        - {type: status, target: self, effect: empower, duration: 7}
+        - {type: mana, percent: {base: 0.15, per_rank: 0.02}}
+        - {type: sound, sound: item.book.page_turn, volume: 1.0, pitch: 1.6, at: caster}
+        - {type: sound, sound: block.beacon.power_select, volume: 0.6, pitch: 2.0, at: caster}
+        - {type: drawn, book: leaves, color: void, scale: 1.6, y: 0.1, stay: 24, follow: true}
+        - {type: drawn, book: sigil_clock, color: void, scale: 1.9, hold: 2, stay: 16, follow: true, spin: 540}
+        - {type: drawn, book: folio, color: rare, scale: 1.0, y: 2.6, hold: 2, follow: true}
+        - {type: drawn, book: wave, color: rare, scale: 2.4}
 
 time_collapse:
   class: arcanist
@@ -262,6 +384,30 @@ time_collapse:
         - {type: drawn, book: pillar, color: void, scale: 1.87, tall: 2.14, y: 0, hold: 2, at: primary}
     - {type: drawn, book: sigil_clock, color: void, scale: 2.0, hold: 2, stay: 30, at: primary, spin: -540}
     - {type: drawn, book: sigil_clock, color: rare, scale: 1.2, hold: 2, stay: 28, at: primary, y: 2.4, spin: 360}
+  by_weapon:
+    tome:
+      name: 되감기
+      description:
+        - 대상의 시간을 책갈피로 끼워 둔다. 2초 동안 내가 준 피해가 책갈피에 쌓인다.
+        - 책갈피를 뽑는 순간 쌓인 피해의 일부를 다시 입고 기절한다.
+      on_cast:
+        - {type: sound, sound: block.respawn_anchor.charge, volume: 0.8, pitch: 1.2, at: caster}
+      actions:
+        - type: rewind
+          ticks: 40
+          share: [0.3, 0.31, 0.32, 0.33, 0.35]
+          element: void
+          actions:
+            - {type: damage, target: primary, coefficient: {base: 3.4, per_rank: 0.4}, element: void, hit: {particle: reverse_portal, count: 24}}
+            - {type: status, target: primary, effect: stun, duration: 1}
+            - {type: sound, sound: block.end_portal.spawn, volume: 0.4, pitch: 1.8, at: primary}
+            - {type: sound, sound: item.book.page_turn, volume: 1.0, pitch: 0.6, at: primary}
+            - {type: drawn, book: folio, color: void, scale: 2.2, y: 1.4, hold: 2, at: primary}
+            - {type: drawn, book: boom, color: void, scale: 2.4, y: 1.2, hold: 2, at: primary}
+            - {type: drawn, book: wave, color: void, scale: 2.6, at: primary}
+            - {type: drawn, book: wave, color: rare, scale: 2.6, delay: 3, at: primary}
+        - {type: drawn, book: sigil_clock, color: void, scale: 1.8, hold: 2, stay: 34, at: primary, spin: -720}
+        - {type: drawn, book: glyph, color: rare, scale: 1.0, y: 2.7, hold: 2, stay: 32, at: primary}
 
 # ---------------------------------------------------------------- 궁극기
 
@@ -339,3 +485,45 @@ singularity:
         - {type: drawn, book: bubble, color: rare, scale: 3.4, y: 1.6, hold: 2, stay: 4, at: origin}
         - {type: drawn, book: burst, color: holy, scale: 3.0, y: 1.8, at: origin}
     - {type: drawn, book: sigil_rune, color: void, scale: 7, hold: 2, stay: 36, at: origin, spin: -360}
+  by_weapon:
+    tome:
+      name: 마지막 장
+      description:
+        - 3초 동안 몸 둘레에 종이 폭풍이 일어 적을 끌어당기며 벤다.
+        - 책을 덮는 순간 크게 폭발해 기절시킨다.
+      aim: self
+      range: 0
+      cast_time: 0
+      on_cast:
+        - {type: sound, sound: block.end_portal.spawn, volume: 0.5, pitch: 1.5, at: caster}
+      actions:
+        - type: zone
+          radius: 6
+          duration: 3
+          interval: 10
+          at: caster
+          follow: true
+          limit: 1
+          ring: {particle: dust, color: void, size: 1.6, y: 0.15}
+          actions:
+            - {type: damage, coefficient: {base: 0.62, per_rank: 0.05}, element: void, hit: {particle: enchant, count: 4}}
+            - {type: pull, strength: 0.35, vertical: 0.05}
+            - {type: sound, sound: item.book.page_turn, volume: 1.0, pitch: 1.1}
+            - {type: drawn, book: spin, color: void, scale: 5.6, y: 1.0, hold: 2, follow: true}
+            - {type: drawn, book: spin, color: rare, scale: 4.0, y: 1.8, hold: 2, delay: 4, follow: true}
+        - type: delay
+          ticks: 60
+          actions:
+            - {type: damage, area: {radius: 6.5, at: caster}, coefficient: {base: 6.4, per_rank: 0.42}, element: void, hit: {particle: reverse_portal, count: 20}}
+            - {type: status, area: {radius: 6.5, at: caster}, effect: stun, duration: 1}
+            - {type: sound, sound: entity.warden.sonic_boom, volume: 1.0, pitch: 0.9, at: caster}
+            - {type: sound, sound: entity.generic.explode, volume: 1.0, pitch: 0.6, at: caster}
+            - {type: drawn, book: wave, color: void, scale: 6.5}
+            - {type: drawn, book: wave, color: rare, scale: 6.5, delay: 3}
+            - {type: drawn, book: pillar, color: void, scale: 3.4, tall: 1.8, y: 0, hold: 2}
+            - {type: drawn, book: burst, color: rare, scale: 4.2, y: 3.0}
+        - {type: drawn, book: leaves, color: rare, scale: 5.4, tall: 0.6, y: 0.0, stay: 60, follow: true}
+        - {type: drawn, book: leaves, color: void, scale: 3.8, tall: 0.8, y: 0.3, stay: 60, follow: true, turn: 25}
+        - {type: drawn, book: leaves, color: rare, scale: 2.4, y: 0.6, stay: 60, follow: true, turn: 70}
+        - {type: drawn, book: folio, color: rare, scale: 1.8, y: 3.4, hold: 3, delay: 50, follow: true}
+        - {type: drawn, book: sigil_rune, color: void, scale: 6, hold: 2, stay: 52, follow: true, spin: -360}

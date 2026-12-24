@@ -34,6 +34,28 @@ hymn_of_valor:
     - {type: drawn, book: wave, color: hp, scale: 6, delay: 4, hold: 2}
     - {type: drawn, book: sigil_bell, color: gold, scale: 3.0, hold: 2, stay: 20, follow: true, spin: 90}
     - {type: drawn, book: aura, color: gold, scale: 1.45, tall: 1.26, y: 0, hold: 2, stay: 20, follow: true}
+  by_weapon:
+    bellstaff:
+      name: 돌림노래
+      description:
+        - 싸우러 나설 때 부르던 노래가 아군에게서 아군으로 번진다. 번진 아군은 강화되고 빨라진다.
+        - 서로 가까이 있기만 하면 멀리 있는 동료에게도 닿는다.
+      actions:
+        - type: chain
+          who: allies
+          jumps: [6, 6, 7, 7, 8]
+          range: 14
+          falloff: 1
+          jump_delay: 4
+          link: {particle: dust, color: gold}
+          actions:
+            - {type: status, target: primary, who: allies, effect: empower, duration: [8, 8, 9, 9, 10]}
+            - {type: status, target: primary, who: allies, effect: haste, duration: [8, 8, 9, 9, 10]}
+            - {type: sound, sound: block.note_block.bell, volume: 0.9, pitch: 1.2, at: primary}
+            - {type: drawn, book: sigil_bell, color: gold, scale: 1.8, hold: 2, stay: 16, at: primary, spin: 90}
+            - {type: drawn, book: aura, color: gold, scale: 1.45, tall: 1.26, y: 0, hold: 2, stay: 18, at: primary}
+            - {type: drawn, book: wave, color: gold, scale: 2.4, hold: 2, at: primary}
+        - {type: sound, sound: item.goat_horn.sound.0, volume: 0.8, pitch: 1.4, at: caster}
 
 sanctuary:
   class: cantor
@@ -78,6 +100,29 @@ sanctuary:
       at: caster
     - {type: drawn, book: pillar, color: holy, scale: 2.67, tall: 1.5, y: 0, hold: 2}
     - {type: drawn, book: flare, color: holy, scale: 2.4, y: 1.5}
+  by_weapon:
+    bellstaff:
+      name: 먼 성역
+      description:
+        - 지정한 곳에 성역을 펼친다. 6초 동안 안의 아군은 매초 치유되고 적은 신성 피해를 입는다.
+      aim: ground
+      range: 20
+      actions:
+        - type: zone
+          radius: 6
+          duration: [6, 6, 6.5, 6.5, 7]
+          interval: 20
+          limit: 1
+          ring: {particle: dust, color: holy, size: 1.4, y: 0.15}
+          actions:
+            - {type: heal, who: allies, coefficient: {base: 0.42, per_rank: 0.038}, percent: {base: 0.019, per_rank: 0.0038}, hit: {particle: happy_villager, count: 4}}
+            - {type: damage, coefficient: {base: 0.55, per_rank: 0.055}, element: holy, hit: {particle: end_rod, count: 3}}
+            - {type: sound, sound: block.bell.resonate, volume: 0.4, pitch: 1.8}
+            - {type: drawn, book: wave, color: holy, scale: 6, at: origin, hold: 2}
+            - {type: rain, book: pillar, color: holy, scale: 0.9, radius: 5.0, count: 5, over: 15, y: 0, tall: 2.4, hold: 2}
+        - {type: sound, sound: block.beacon.activate, volume: 0.9, pitch: 1.4, at: origin}
+        - {type: drawn, book: pillar, color: holy, scale: 2.67, tall: 1.5, y: 0, hold: 2, at: origin}
+        - {type: drawn, book: flare, color: holy, scale: 2.4, y: 1.5, at: origin}
 
 choir_of_light:
   class: cantor
@@ -123,6 +168,46 @@ choir_of_light:
     - {type: drawn, book: pillar, color: holy, scale: 0.93, tall: 2.86, y: 0, hold: 2, side: -2.94, forward: 2.94, delay: 3}
     - {type: drawn, book: pillar, color: holy, scale: 0.93, tall: 2.86, y: 0, hold: 2, side: 2.94, forward: -2.94, delay: 3}
     - {type: drawn, book: pillar, color: holy, scale: 0.93, tall: 2.86, y: 0, hold: 2, side: -2.94, forward: -2.94, delay: 3}
+  by_weapon:
+    bellstaff:
+      name: 점점 크게
+      description:
+        - 걸으면서 세 번 노래한다. 부를수록 크고 넓게 퍼져 아군을 치유하고 적을 친다.
+      cast_time: 0
+      actions:
+        - type: delay
+          ticks: 1
+          actions:
+            - {type: heal, area: {radius: 5, at: caster}, who: allies, coefficient: {base: 0.45, per_rank: 0.04}, percent: {base: 0.02, per_rank: 0.003}, hit: {particle: totem_of_undying, count: 3}}
+            - {type: damage, area: {radius: 5, at: caster}, coefficient: {base: 0.47, per_rank: 0.042}, element: holy, hit: {particle: end_rod, count: 4}}
+            - {type: sound, sound: block.note_block.bell, volume: 0.7, pitch: 1.0, at: caster}
+            - {type: sound, sound: block.amethyst_block.resonate, volume: 0.6, pitch: 1.4, at: caster}
+            - {type: drawn, book: wave, color: holy, scale: 5, hold: 2}
+            - {type: drawn, book: wave, color: set, scale: 5, hold: 2, delay: 3}
+            - {type: drawn, book: pillar, color: holy, scale: 1.6, tall: 1.6, y: 0, hold: 2, follow: true}
+            - {type: drawn, book: toll, color: gold, scale: 0.8, y: 3.0, hold: 3, stay: 13, follow: true}
+        - type: delay
+          ticks: 14
+          actions:
+            - {type: heal, area: {radius: 6.5, at: caster}, who: allies, coefficient: {base: 0.7, per_rank: 0.064}, percent: {base: 0.032, per_rank: 0.0048}, hit: {particle: totem_of_undying, count: 5}}
+            - {type: damage, area: {radius: 6.5, at: caster}, coefficient: {base: 0.72, per_rank: 0.064}, element: holy, hit: {particle: end_rod, count: 6}}
+            - {type: sound, sound: block.note_block.bell, volume: 1.0, pitch: 1.26, at: caster}
+            - {type: sound, sound: block.amethyst_block.resonate, volume: 0.9, pitch: 1.4, at: caster}
+            - {type: drawn, book: wave, color: holy, scale: 6.5, hold: 2}
+            - {type: drawn, book: wave, color: set, scale: 6.5, hold: 2, delay: 3}
+            - {type: drawn, book: pillar, color: holy, scale: 2.6, tall: 1.6, y: 0, hold: 2, follow: true}
+            - {type: drawn, book: toll, color: gold, scale: 1.2, y: 3.5, hold: 3, stay: 13, follow: true}
+        - type: delay
+          ticks: 28
+          actions:
+            - {type: heal, area: {radius: 8, at: caster}, who: allies, coefficient: {base: 1.1, per_rank: 0.1}, percent: {base: 0.05, per_rank: 0.0075}, hit: {particle: totem_of_undying, count: 7}}
+            - {type: damage, area: {radius: 8, at: caster}, coefficient: {base: 1.12, per_rank: 0.1}, element: holy, hit: {particle: end_rod, count: 8}}
+            - {type: sound, sound: block.note_block.bell, volume: 1.3, pitch: 1.5, at: caster}
+            - {type: sound, sound: block.amethyst_block.resonate, volume: 1.2, pitch: 1.4, at: caster}
+            - {type: drawn, book: wave, color: holy, scale: 8, hold: 2}
+            - {type: drawn, book: wave, color: set, scale: 8, hold: 2, delay: 3}
+            - {type: drawn, book: pillar, color: holy, scale: 3.6, tall: 1.6, y: 0, hold: 2, follow: true}
+            - {type: drawn, book: toll, color: gold, scale: 1.6, y: 4.0, hold: 3, stay: 13, follow: true}
 
 # ---------------------------------------------------------------- 인퀴지터 (judicator)
 
@@ -161,6 +246,21 @@ verdict:
     - {type: drawn, book: pillar, color: holy, scale: 1.2, tall: 3.33, y: 0, hold: 2, at: primary}
     - {type: drawn, book: flare, color: holy, scale: 2.0, y: 1.2, at: primary}
     - {type: drawn, book: wave, color: gold, scale: 1.5, at: primary}
+  by_weapon:
+    bellstaff:
+      name: 먼 판결
+      description:
+        - 멀리 있는 대상 위로 빛기둥을 떨어뜨려 감전시킨다.
+      range: 20
+      actions:
+        - {type: damage, target: primary, coefficient: {base: 2.2, per_rank: 0.175}, element: holy, hit: {particle: end_rod, count: 14}}
+        - {type: status, target: primary, effect: shock, duration: 5}
+        - {type: sound, sound: block.bell.use, volume: 1.0, pitch: 1.0, at: primary}
+        - {type: sound, sound: entity.lightning_bolt.impact, volume: 0.4, pitch: 1.7, at: primary}
+        - {type: drawn, book: pillar, color: holy, scale: 1.6, tall: 3.6, y: 0, hold: 2, at: primary}
+        - {type: drawn, book: flare, color: holy, scale: 2.2, y: 1.2, at: primary}
+        - {type: drawn, book: wave, color: gold, scale: 1.8, at: primary}
+        - {type: drawn, book: sigil_bell, color: gold, scale: 1.5, hold: 2, stay: 6, at: primary}
 
 chains_of_judgment:
   class: cantor
@@ -205,6 +305,35 @@ chains_of_judgment:
           pitch: 1.2
         - {type: drawn, book: sigil_snare, color: gold, scale: 1.1, hold: 2, stay: 26, at: primary, spin: 90}
         - {type: drawn, book: aura, color: gold, scale: 1.09, tall: 1.17, y: 0, hold: 2, stay: 22, at: primary}
+  by_weapon:
+    bellstaff:
+      name: 모으는 사슬
+      description:
+        - 지정한 곳에서 신성한 사슬이 뻗어 나와 둘레의 적을 가운데로 끌어모은다.
+        - 모인 적은 잠깐 묶이고 약화된다.
+      aim: ground
+      range: 18
+      on_cast:
+        - {type: sound, sound: block.chain.break, volume: 1.0, pitch: 0.8, at: caster}
+      actions:
+        - {type: pull, area: {radius: 5.5}, strength: 1.3, vertical: 0.15}
+        - {type: sound, sound: block.chain.place, volume: 1.0, pitch: 0.7, at: origin}
+        - {type: drawn, book: sigil_snare, color: gold, scale: 5.5, hold: 2, stay: 12, at: origin, spin: -120, grow: 0.5}
+        - {type: drawn, book: chain, color: gold, scale: 2.2, length: 5.4, y: 0.7, hold: 3, stay: 6, turn: -150, at: origin}
+        - {type: drawn, book: chain, color: gold, scale: 2.2, length: 5.4, y: 0.7, hold: 3, stay: 6, turn: -90, at: origin}
+        - {type: drawn, book: chain, color: gold, scale: 2.2, length: 5.4, y: 0.7, hold: 3, stay: 6, turn: -30, at: origin}
+        - {type: drawn, book: chain, color: gold, scale: 2.2, length: 5.4, y: 0.7, hold: 3, stay: 6, turn: 30, at: origin}
+        - {type: drawn, book: chain, color: gold, scale: 2.2, length: 5.4, y: 0.7, hold: 3, stay: 6, turn: 90, at: origin}
+        - {type: drawn, book: chain, color: gold, scale: 2.2, length: 5.4, y: 0.7, hold: 3, stay: 6, turn: 150, at: origin}
+        - type: delay
+          ticks: 10
+          actions:
+            - {type: damage, area: {radius: 5.5}, coefficient: {base: 1.9, per_rank: 0.165}, element: holy, hit: {particle: end_rod, count: 8}}
+            - {type: status, area: {radius: 5.5}, effect: weaken, duration: 6}
+            - {type: status, area: {radius: 5.5}, effect: bind, duration: 1}
+            - {type: sound, sound: block.bell.use, volume: 0.9, pitch: 0.9, at: origin}
+            - {type: drawn, book: wave, color: holy, scale: 5.5, at: origin}
+            - {type: drawn, book: aura, color: gold, scale: 2.6, tall: 0.7, y: 0, hold: 2, stay: 16, at: origin}
 
 final_sentence:
   class: cantor
@@ -257,6 +386,30 @@ final_sentence:
       pitch: 1.0
     - {type: drawn, book: sigil_bell, color: holy, scale: 1.7, hold: 2, stay: 18, at: primary, spin: 180}
     - {type: drawn, book: sigil_bell, color: gold, scale: 1.1, at: primary, y: 3.4, hold: 2, stay: 16, spin: -180}
+  by_weapon:
+    bellstaff:
+      name: 옮겨 가는 선고
+      description:
+        - 대상 머리 위에 심판의 종을 매단다. 1초 뒤 종이 떨어져 큰 피해를 주고 기절시킨다.
+        - 대상이 쓰러지면 종은 가까운 다른 적에게 옮겨 간다. 세 번까지 옮겨 간다.
+      range: 20
+      actions:
+        - type: delay
+          ticks: 20
+          pass_on: 10
+          telegraph_radius: 1.5
+          telegraph: {particle: dust, color: holy, size: 1.2, y: 3.0}
+          actions:
+            - {type: damage, target: primary, coefficient: {base: 3.7, per_rank: 0.325}, element: holy, hit: {particle: end_rod, count: 20}}
+            - {type: status, target: primary, effect: stun, duration: 1}
+            - {type: sound, sound: block.bell.use, volume: 1.4, pitch: 0.6, at: primary}
+            - {type: drawn, book: pillar, color: holy, scale: 2.4, tall: 2.75, y: 0, hold: 2, at: primary}
+            - {type: drawn, book: flare, color: holy, scale: 2.6, y: 1.3, at: primary}
+            - {type: drawn, book: wave, color: gold, scale: 2.4, at: primary}
+            - {type: drawn, book: wave, color: holy, scale: 2.4, delay: 3, at: primary}
+        - {type: sound, sound: block.bell.resonate, volume: 0.8, pitch: 1.2, at: primary}
+        - {type: drawn, book: toll, color: gold, scale: 1.3, y: 3.7, hold: 3, stay: 20, at: primary}
+        - {type: drawn, book: sigil_bell, color: holy, scale: 1.6, hold: 2, stay: 14, at: primary, spin: 180}
 
 # ---------------------------------------------------------------- 궁극기
 
@@ -335,3 +488,52 @@ grand_toll:
         - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.5, hold: 2, stay: 10, turn: 68}
         - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.5, hold: 2, stay: 10, turn: 112}
         - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.5, hold: 2, stay: 10, turn: 158}
+  by_weapon:
+    bellstaff:
+      name: 하늘의 종소리
+      description:
+        - 지정한 곳 위에 하늘의 종을 띄운다. 종은 6초 동안 울리고, 끝에 한 번 크게 울린다.
+      aim: ground
+      range: 20
+      on_cast:
+        - {type: sound, sound: block.beacon.power_select, volume: 1.0, pitch: 0.8, at: caster}
+      actions:
+        - type: show
+          display: {model: fx/ult/grand_bell, material: bell, scale: 1.0, height: 5.0}
+          ticks: 128
+          end_scale: 3.4
+          rise: -1.0
+          spin: 90
+        - type: zone
+          radius: 7
+          duration: 6
+          interval: 20
+          limit: 1
+          ring: {particle: dust, color: holy, size: 1.6, y: 0.15}
+          actions:
+            - {type: damage, coefficient: {base: 0.55, per_rank: 0.045}, element: holy, hit: {particle: end_rod, count: 6}}
+            - {type: heal, percent: {base: 0.025, per_rank: 0.0034}, hit: {particle: happy_villager, count: 3}}
+            - {type: sound, sound: block.bell.use, volume: 1.0, pitch: 0.9}
+            - {type: drawn, book: wave, color: holy, scale: 7, hold: 2, at: origin}
+            - {type: drawn, book: wave, color: gold, scale: 7, hold: 2, delay: 6, at: origin}
+        - type: delay
+          ticks: 120
+          actions:
+            - {type: damage, area: {radius: 7.5}, coefficient: {base: 3.6, per_rank: 0.29}, element: holy, hit: {particle: end_rod, count: 16}}
+            - {type: status, area: {radius: 7.5}, effect: stun, duration: 1.2}
+            - {type: heal, area: {radius: 7.5}, who: allies, coefficient: {base: 3.0, per_rank: 0.25}, hit: {particle: totem_of_undying, count: 10}}
+            - {type: sound, sound: block.bell.use, volume: 2.0, pitch: 0.5, at: origin}
+            - {type: sound, sound: block.bell.resonate, volume: 1.4, pitch: 0.7, at: origin}
+            - {type: drawn, book: pillar, color: holy, scale: 4.8, tall: 1.67, y: 0, hold: 2, at: origin}
+            - {type: drawn, book: flare, color: holy, scale: 4.0, y: 2.6, at: origin}
+            - {type: drawn, book: wave, color: holy, scale: 7.5, at: origin}
+            - {type: drawn, book: wave, color: gold, scale: 7.5, delay: 4, hold: 2, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: -158, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: -112, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: -68, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: -22, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: 22, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: 68, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: 112, at: origin}
+            - {type: drawn, book: rift, color: gold, scale: 2.4, length: 7.0, hold: 2, stay: 10, turn: 158, at: origin}
+        - {type: drawn, book: sigil_bell, color: gold, scale: 7, hold: 2, stay: 112, at: origin, spin: 180}

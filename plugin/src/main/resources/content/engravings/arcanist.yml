@@ -8,6 +8,10 @@ fireball_frost:
   name: 서리 불씨
   description: [불 대신 냉기로 터진다. 화상 대신 냉기가 쌓인다.]
   changes: {element: frost, statuses: {burn: chill}}
+  by_weapon:
+    tome:
+      name: 서리 낱장
+      description: ["불 대신 냉기로 터진다. 화상 대신 냉기가 쌓인다."]
 
 fireball_embers:
   skill: fireball
@@ -17,6 +21,12 @@ fireball_embers:
   description: [터진 자리에 4초 동안 불길이 남아 1초마다 주변을 태운다.]
   changes:
     form: {type: zone, radius: 2.5, duration: 4, interval: 20, power: 0.22, limit: 1}
+  by_weapon:
+    tome:
+      name: 잔불
+      description: ["마지막 장이 터진 자리에 4초 동안 불길이 남아 1초마다 주변을 태운다."]
+      changes:
+        form: {type: zone, radius: 2.5, duration: 4, interval: 20, power: 0.44, limit: 1}
 
 fireball_split:
   skill: fireball
@@ -26,6 +36,12 @@ fireball_split:
   description: [불덩이 세 개를 부채꼴로 날린다. 하나하나의 위력은 낮아진다.]
   changes:
     form: {type: volley, count: 2, spread: 16, power: 0.55}
+  by_weapon:
+    tome:
+      name: 다섯 낱장
+      description: ["종이를 두 장 더 날려 더 넓게 퍼뜨린다. 한 장의 위력은 낮아진다."]
+      changes:
+        form: {type: volley, count: 2, spread: 34, power: 0.68}
 
 frost_lance_storm:
   skill: frost_lance
@@ -34,6 +50,9 @@ frost_lance_storm:
   name: 벼락 창
   description: [얼음 대신 번개를 던진다. 냉기 대신 감전이 쌓인다.]
   changes: {element: lightning, statuses: {chill: shock}}
+  by_weapon:
+    tome:
+      name: 벼락 책갈피
 
 frost_lance_through:
   skill: frost_lance
@@ -43,6 +62,9 @@ frost_lance_through:
   description: [몇 명이든 끝까지 꿰뚫는다. 위력은 조금 낮아진다.]
   changes:
     form: {type: pierce, pierce: -1, power: 0.85}
+  by_weapon:
+    tome:
+      name: 끝없는 책갈피
 
 frost_lance_shards:
   skill: frost_lance
@@ -60,6 +82,10 @@ chain_lightning_fire:
   name: 불꽃 사슬
   description: [번개 대신 불꽃이 옮겨붙는다. 감전 대신 화상을 남긴다.]
   changes: {element: fire, statuses: {shock: burn}}
+  by_weapon:
+    tome:
+      name: 불꽃 필사
+      description: ["번개 대신 불꽃 글자를 새긴다. 감전 대신 화상을 남긴다."]
 
 chain_lightning_orb:
   skill: chain_lightning
@@ -69,6 +95,10 @@ chain_lightning_orb:
   description: [번개를 구슬로 뭉쳐 조준한 방향으로 날린다. 처음 맞은 적에서 사슬이 퍼진다.]
   changes:
     form: {type: projectile, speed: 1.2, distance: 22}
+  by_weapon:
+    tome:
+      name: 날아가는 글자
+      description: ["글자를 조준한 방향으로 날린다. 처음 맞은 적과 그 곁의 적에게 새겨진다."]
 
 chain_lightning_return:
   skill: chain_lightning
@@ -79,6 +109,10 @@ chain_lightning_return:
   changes:
     add:
       - {type: mana, target: self, percent: 0.04}
+  by_weapon:
+    tome:
+      name: 되돌아오는 글자
+      description: ["새긴 글자 일부가 책으로 돌아와 공명력을 4% 채운다."]
 
 blink_frost:
   skill: blink
@@ -119,6 +153,10 @@ arcane_burst_holy:
   name: 맑은 폭발
   description: [공허 대신 신성한 빛으로 터진다.]
   changes: {element: holy}
+  by_weapon:
+    tome:
+      name: 맑은 낱장
+      description: ["공허 대신 신성한 빛을 두른 책장이 돈다."]
 
 arcane_burst_twice:
   skill: arcane_burst
@@ -128,6 +166,19 @@ arcane_burst_twice:
   description: [0.75초 뒤 같은 자리에서 한 번 더 터진다. 두 번째는 위력이 낮다.]
   changes:
     form: {type: echo, delay: 15, radius: 3.5, power: 0.55}
+  by_weapon:
+    tome:
+      name: 두 번 흩어짐
+      description: ["책장이 흩어지고 0.75초 뒤 한 번 더 터진다. 두 번째는 위력이 낮다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 75
+            actions:
+              - {type: damage, area: {radius: 3.6, at: caster}, coefficient: {base: 0.9, per_rank: 0.1}, element: void, hit: {particle: witch, count: 8}}
+              - {type: sound, sound: entity.illusioner.cast_spell, volume: 0.8, pitch: 1.2, at: caster}
+              - {type: drawn, book: burst, color: void, scale: 2.4, y: 1.1}
+              - {type: drawn, book: wave, color: void, scale: 3.6}
 
 arcane_burst_ward:
   skill: arcane_burst
@@ -138,6 +189,10 @@ arcane_burst_ward:
   changes:
     add:
       - {type: shield, target: self, percent: 0.06, duration: 5}
+  by_weapon:
+    tome:
+      name: 책장 갑옷
+      description: ["책장을 두르는 순간 최대 생명력의 6%만큼 보호막을 5초 동안 얻는다."]
 
 time_warp_frost:
   skill: time_warp
@@ -146,6 +201,10 @@ time_warp_frost:
   name: 언 시계
   description: [왜곡장이 공허 대신 냉기로 적을 깎는다.]
   changes: {element: frost}
+  by_weapon:
+    tome:
+      name: 언 문단
+      description: ["문단이 공허 대신 냉기로 적을 깎는다."]
 
 time_warp_drag:
   skill: time_warp
@@ -156,6 +215,10 @@ time_warp_drag:
   changes:
     add:
       - {type: status, area: {radius: 4}, effect: weaken, duration: 6}
+  by_weapon:
+    tome:
+      name: 늘어진 쉼표
+      description: ["문단을 펼칠 때 둘레 4칸의 적이 6초 동안 약해진다."]
 
 time_warp_here:
   skill: time_warp
@@ -165,6 +228,14 @@ time_warp_here:
   description: [조준하지 않고 자기 발밑에 왜곡장을 펼친다.]
   changes:
     form: {type: nova, radius: 4}
+  by_weapon:
+    tome:
+      name: 빽빽한 문단
+      description: ["문단을 펼치는 순간 둘레 6칸의 적을 끌어당긴다."]
+      changes:
+        add:
+          - {type: pull, area: {radius: 6, at: caster}, strength: 1.0, vertical: 0.1}
+          - {type: drawn, book: sigil_rune, color: void, scale: 6, hold: 2, stay: 8, spin: -120, grow: 0.5}
 
 meteor_hail:
   skill: meteor
@@ -190,6 +261,20 @@ meteor_second:
   description: [1.5초 뒤 같은 자리에 작은 운석이 하나 더 떨어진다.]
   changes:
     form: {type: echo, delay: 30, radius: 3.5, power: 0.5}
+  by_weapon:
+    tome:
+      name: 뒤따르는 별
+      description: ["마지막 운석이 떨어지고 1초 뒤 작은 운석이 하나 더 떨어진다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 56
+            actions:
+              - {type: damage, area: {radius: 3.4}, coefficient: {base: 1.6, per_rank: 0.15}, element: fire, hit: {particle: lava, count: 3}}
+              - {type: sound, sound: entity.generic.explode, volume: 0.8, pitch: 1.1, at: origin}
+              - {type: drawn, book: boom, color: fire, scale: 3.2, y: 1.1, hold: 2, at: origin}
+              - {type: drawn, book: wave, color: gold, scale: 3.4, at: origin}
+          - {type: drawn, book: comet, color: fire, scale: 3.2, at: origin, y: 13, forward: -4.7, pitch: 70, hold: 2, stay: 10, travel: 4.7, rise: -12.6, delay: 46}
 
 resonance_beam_heat:
   skill: resonance_beam
@@ -198,6 +283,10 @@ resonance_beam_heat:
   name: 열선
   description: [광선이 공허 대신 불로 태운다.]
   changes: {element: fire}
+  by_weapon:
+    tome:
+      name: 타는 낭독
+      description: ["글자가 공허 대신 불로 태운다."]
 
 resonance_beam_cold:
   skill: resonance_beam
@@ -208,6 +297,13 @@ resonance_beam_cold:
   changes:
     add:
       - {type: status, area: {shape: line, length: 16, width: 1.6, at: caster}, effect: chill, duration: 2}
+  by_weapon:
+    tome:
+      name: 찬 낭독
+      description: ["읽는 동안 가까운 적 셋이 냉기에 젖어 느려진다."]
+      changes:
+        add:
+          - {type: status, area: {radius: 11, at: caster, max: 3}, effect: chill, duration: 2}
 
 resonance_beam_focus:
   skill: resonance_beam
@@ -224,6 +320,10 @@ flame_wave_frost:
   name: 서리 물결
   description: [불길 대신 냉기가 밀려간다. 화상 대신 냉기를 남긴다.]
   changes: {element: frost, statuses: {burn: chill}}
+  by_weapon:
+    tome:
+      name: 서리 여백
+      description: ["불 대신 냉기 고리가 퍼진다. 화상 대신 냉기를 남긴다."]
 
 flame_wave_backwash:
   skill: flame_wave
@@ -233,6 +333,19 @@ flame_wave_backwash:
   description: [1초 뒤 같은 자리를 불길이 한 번 더 휩쓴다.]
   changes:
     form: {type: echo, delay: 20, radius: 3, power: 0.5}
+  by_weapon:
+    tome:
+      name: 되살아나는 불씨
+      description: ["1초 뒤 불 고리가 한 번 더 퍼진다. 두 번째는 위력이 낮다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 20
+            actions:
+              - {type: damage, area: {radius: 5.5, at: caster}, coefficient: {base: 1.1, per_rank: 0.06}, element: fire, hit: {particle: flame, count: 8}}
+              - {type: sound, sound: entity.blaze.shoot, volume: 0.8, pitch: 0.9, at: caster}
+              - {type: drawn, book: spin, color: fire, scale: 3.4, y: 0.6, hold: 2}
+              - {type: drawn, book: wave, color: fire, scale: 5.5, hold: 2}
 
 flame_wave_ring:
   skill: flame_wave
@@ -242,6 +355,14 @@ flame_wave_ring:
   description: [앞으로 보내지 않고 자기 둘레로 불길을 퍼뜨린다.]
   changes:
     form: {type: nova, radius: 5, power: 0.9}
+  by_weapon:
+    tome:
+      name: 밀어내는 여백
+      description: ["불 고리에 닿은 적을 멀리 밀어낸다."]
+      changes:
+        add:
+          - {type: knockback, area: {radius: 5.5, at: caster}, strength: 1.2, vertical: 0.3, from: caster}
+          - {type: drawn, book: wave, color: gold, scale: 5.5, delay: 2}
 
 glacial_spike_storm:
   skill: glacial_spike
@@ -250,6 +371,9 @@ glacial_spike_storm:
   name: 벼락 송곳
   description: [얼음 대신 번개가 솟는다. 냉기 대신 감전이 쌓인다.]
   changes: {element: lightning, statuses: {chill: shock}}
+  by_weapon:
+    tome:
+      name: 벼락 각주
 
 glacial_spike_field:
   skill: glacial_spike
@@ -259,6 +383,23 @@ glacial_spike_field:
   description: [송곳이 솟은 자리가 4초 동안 얼어 밟는 적을 깎는다.]
   changes:
     form: {type: zone, radius: 3, duration: 4, interval: 20, power: 0.2, limit: 1}
+  by_weapon:
+    tome:
+      name: 얼음밭
+      description: ["송곳을 뽑아 올린 발밑이 4초 동안 얼어 둘레 3.5칸의 적을 1초마다 깎는다."]
+      changes:
+        add:
+          - type: zone
+            radius: 3.5
+            duration: 4
+            interval: 20
+            at: caster
+            limit: 1
+            ring: {particle: dust, color: frost, size: 1.2, y: 0.15}
+            actions:
+              - {type: damage, coefficient: {base: 0.5, per_rank: 0.05}, element: frost, hit: {particle: snowflake, count: 4}}
+              - {type: status, effect: chill, duration: 3}
+              - {type: drawn, book: wave, color: frost, scale: 3.5, at: origin, hold: 2}
 
 glacial_spike_lock:
   skill: glacial_spike
@@ -269,6 +410,16 @@ glacial_spike_lock:
   changes:
     add:
       - {type: status, area: {radius: 2.5}, effect: freeze, duration: 1, chance: 0.35}
+  by_weapon:
+    tome:
+      name: 박힌 송곳
+      description: ["마지막 송곳이 솟을 때 줄 위의 적이 35% 확률로 1초 동안 얼어붙는다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 16
+            actions:
+              - {type: status, area: {shape: line, length: 9.5, width: 5}, effect: freeze, duration: 1, chance: 0.35}
 
 storm_call_fire:
   skill: storm_call
@@ -294,6 +445,15 @@ storm_call_eye:
   description: [폭풍을 자기 둘레에 부른다. 조준이 필요 없다.]
   changes:
     form: {type: nova, radius: 4.5}
+  by_weapon:
+    tome:
+      name: 폭풍의 눈
+      description: ["뇌운이 뜨는 순간 둘레의 적을 밀어내고 4초 동안 신속을 얻는다."]
+      changes:
+        add:
+          - {type: knockback, area: {radius: 4.8, at: caster}, strength: 1.1, vertical: 0.3, from: caster}
+          - {type: status, target: self, effect: haste, duration: 4}
+          - {type: drawn, book: wave, color: lightning, scale: 4.8}
 
 temporal_lance_dawn:
   skill: temporal_lance
@@ -302,6 +462,10 @@ temporal_lance_dawn:
   name: 새벽 바늘
   description: [공허 대신 신성한 빛으로 꿰뚫는다.]
   changes: {element: holy}
+  by_weapon:
+    tome:
+      name: 새벽 바늘
+      description: ["공허 대신 신성한 빛으로 꿰뚫는다."]
 
 temporal_lance_through:
   skill: temporal_lance
@@ -311,6 +475,10 @@ temporal_lance_through:
   description: [적을 세 명까지 꿰뚫는다. 위력은 조금 낮아진다.]
   changes:
     form: {type: pierce, pierce: 3, power: 0.8}
+  by_weapon:
+    tome:
+      name: 꿰뚫는 바늘
+      description: ["바늘마다 적을 세 명까지 꿰뚫는다. 위력은 조금 낮아진다."]
 
 temporal_lance_hands:
   skill: temporal_lance
@@ -320,6 +488,10 @@ temporal_lance_hands:
   description: [바늘 두 개를 나란히 날린다. 하나하나의 위력은 낮아진다.]
   changes:
     form: {type: volley, count: 1, spread: 10, power: 0.65}
+  by_weapon:
+    tome:
+      name: 겹친 바늘
+      description: ["바늘을 던질 때마다 두 개씩 나란히 날린다. 하나하나의 위력은 낮아진다."]
 
 accelerate_spill:
   skill: accelerate
@@ -344,6 +516,19 @@ accelerate_overdrive:
       - {type: particles, particle: reverse_portal, shape: spiral, radius: 0.8, points: 30, at: caster, y: 0.2}
       - {type: sound, sound: block.beacon.power_select, volume: 0.6, pitch: 1.8, at: caster}
     cooldown: 0.75
+  by_weapon:
+    tome:
+      name: 과열
+      description: ["재사용 대기 시간이 25% 줄어드는 대신 공명력을 채우지 못한다."]
+      changes:
+        replace:
+          - {type: hasten, seconds: [4, 4.1, 4.2, 4.3, 4.5]}
+          - {type: status, target: self, effect: haste, duration: 4}
+          - {type: status, target: self, effect: empower, duration: 4}
+          - {type: drawn, book: leaves, color: fire, scale: 1.6, y: 0.1, stay: 24, follow: true}
+          - {type: drawn, book: folio, color: rare, scale: 1.0, y: 2.6, hold: 2, follow: true}
+          - {type: sound, sound: block.beacon.power_select, volume: 0.6, pitch: 1.8, at: caster}
+        cooldown: 0.75
 
 accelerate_guard:
   skill: accelerate
@@ -362,6 +547,10 @@ time_collapse_fire:
   name: 타 버린 시간
   description: [공허 대신 불로 무너진다.]
   changes: {element: fire}
+  by_weapon:
+    tome:
+      name: 타 버린 쪽
+      description: ["공허 대신 불로 되감는다."]
 
 time_collapse_chain:
   skill: time_collapse
@@ -371,6 +560,24 @@ time_collapse_chain:
   description: [무너진 시간이 가까운 적 둘에게 옮아간다. 옮을 때마다 위력이 줄어든다.]
   changes:
     form: {type: chain, jumps: 2, range: 6, falloff: 0.7}
+  by_weapon:
+    tome:
+      name: 옮아가는 되감기
+      description: ["책갈피를 뽑을 때 붕괴가 대상에게서 가까운 적 둘에게 번진다. 번질 때마다 위력이 줄어든다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 42
+            actions:
+              - type: chain
+                jumps: 3
+                range: 6
+                falloff: 0.7
+                jump_delay: 3
+                link: {particle: dust, color: void}
+                actions:
+                  - {type: damage, target: primary, coefficient: {base: 1.05, per_rank: 0.12}, element: void, hit: {particle: reverse_portal, count: 10}}
+                  - {type: drawn, book: burst, color: void, scale: 1.8, y: 1.1, at: primary}
 
 time_collapse_late:
   skill: time_collapse
@@ -380,6 +587,19 @@ time_collapse_late:
   description: [2초 뒤 같은 자리가 한 번 더 무너진다.]
   changes:
     form: {type: echo, delay: 40, radius: 3, power: 0.6}
+  by_weapon:
+    tome:
+      name: 늦게 오는 종소리
+      description: ["책갈피를 뽑고 2초 뒤 대상 둘레 3칸이 한 번 더 무너진다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 80
+            actions:
+              - {type: damage, area: {radius: 3, at: primary}, coefficient: {base: 1.9, per_rank: 0.23}, element: void, hit: {particle: reverse_portal, count: 8}}
+              - {type: sound, sound: block.bell.use, volume: 0.8, pitch: 0.7, at: primary}
+              - {type: drawn, book: boom, color: void, scale: 2.4, y: 1.2, hold: 2, at: primary}
+              - {type: drawn, book: wave, color: void, scale: 3, at: primary}
 
 singularity_light:
   skill: singularity
@@ -388,6 +608,10 @@ singularity_light:
   name: 흰 구멍
   description: [공허 대신 빛을 빨아들였다가 터뜨린다.]
   changes: {element: holy}
+  by_weapon:
+    tome:
+      name: 흰 폭풍
+      description: ["공허 대신 신성한 빛이 휘몰아친다."]
 
 singularity_here:
   skill: singularity
@@ -397,3 +621,10 @@ singularity_here:
   description: [특이점을 자기 발밑에 연다. 위력은 조금 낮아진다.]
   changes:
     form: {type: nova, radius: 5, power: 0.85}
+  by_weapon:
+    tome:
+      name: 종이 장막
+      description: ["폭풍이 이는 동안 최대 생명력의 14%만큼 보호막을 두른다."]
+      changes:
+        add:
+          - {type: shield, target: self, percent: 0.14, duration: 4}

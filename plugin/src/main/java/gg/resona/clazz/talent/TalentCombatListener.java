@@ -98,6 +98,7 @@ public final class TalentCombatListener implements Listener {
         if (kind == null) return;
         PlayerSession s = session(req.attacker());
         if (s == null) return;
+        engine.dealt(s, req.target().entity(), r.amount());
         if (kind == HitFilter.Kind.BASIC) engine.basicLanded(s, req.target().entity());
         TalentModifiers mods = talents.modifiers(s);
         if (mods.triggers().isEmpty()) return;

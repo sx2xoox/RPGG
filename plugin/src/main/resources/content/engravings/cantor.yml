@@ -11,6 +11,14 @@ holy_smite_fire:
     element: fire
     add:
       - {type: status, area: {shape: cone, radius: 4, angle: 90}, effect: burn, duration: 4}
+  by_weapon:
+    bellstaff:
+      name: 불꽃 울림
+      description: ["신성 대신 불꽃이 울린다. 맞은 적에게 화상을 건다."]
+      changes:
+        element: fire
+        add:
+          - {type: status, area: {radius: 2}, effect: burn, duration: 4}
 
 holy_smite_echo:
   skill: holy_smite
@@ -20,6 +28,19 @@ holy_smite_echo:
   description: [0.75초 뒤 같은 자리에 빛이 한 번 더 떨어진다.]
   changes:
     form: {type: echo, delay: 15, radius: 3, power: 0.45}
+  by_weapon:
+    bellstaff:
+      name: 메아리치는 울림
+      description: ["0.75초 뒤 맞은 자리에서 울림이 한 번 더 퍼진다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 15
+            actions:
+              - {type: damage, area: {radius: 3}, coefficient: {base: 0.7, per_rank: 0.07}, element: holy, hit: {particle: end_rod, count: 6}}
+              - {type: sound, sound: block.amethyst_block.chime, volume: 0.9, pitch: 1.2, at: origin}
+              - {type: drawn, book: flare, color: holy, scale: 1.6, y: 1.0, at: origin}
+              - {type: drawn, book: wave, color: gold, scale: 3, at: origin}
 
 holy_smite_daze:
   skill: holy_smite
@@ -31,6 +52,13 @@ holy_smite_daze:
     power: 0.9
     add:
       - {type: status, area: {shape: cone, radius: 4, angle: 90}, effect: weaken, duration: 5}
+  by_weapon:
+    bellstaff:
+      name: 눈부신 울림
+      changes:
+        power: 0.9
+        add:
+          - {type: status, area: {radius: 2}, effect: weaken, duration: 5}
 
 healing_chant_ward:
   skill: healing_chant
@@ -42,6 +70,10 @@ healing_chant_ward:
     power: 0.85
     add:
       - {type: shield, target: primary, percent: 0.05, duration: 4}
+  by_weapon:
+    bellstaff:
+      name: 지키는 찬가
+      description: ["찬가가 옮겨 간 처음 아군에게 4초 동안 최대 생명력 5%의 보호막도 씌운다. 회복량은 15% 줄어든다."]
 
 healing_chant_round:
   skill: healing_chant
@@ -51,6 +83,18 @@ healing_chant_round:
   description: [한 사람이 아니라 내 둘레의 아군 모두를 회복한다. 한 사람이 받는 회복량은 45% 줄어든다.]
   changes:
     form: {type: nova, radius: 6, power: 0.55}
+  by_weapon:
+    bellstaff:
+      name: 둘러 부르는 찬가
+      description: ["옮겨 다니지 않고 내 둘레 7칸의 아군 모두를 한 번에 회복한다. 한 사람이 받는 회복량은 줄어든다."]
+      changes:
+        replace:
+          - {type: heal, area: {radius: 7, at: caster}, who: allies, coefficient: {base: 0.66, per_rank: 0.066}, percent: {base: 0.033, per_rank: 0.0055}, hit: {particle: happy_villager, count: 8}}
+          - {type: status, area: {radius: 7, at: caster}, who: allies, effect: regen, duration: 4}
+          - {type: sound, sound: block.amethyst_block.chime, volume: 1.0, pitch: 1.3, at: caster}
+          - {type: drawn, book: wave, color: set, scale: 7, hold: 2}
+          - {type: drawn, book: sigil_bell, color: set, scale: 2.2, hold: 2, stay: 14, spin: 60}
+          - {type: drawn, book: flare, color: holy, scale: 1.8, y: 1.2}
 
 healing_chant_swift:
   skill: healing_chant
@@ -67,6 +111,10 @@ bell_of_judgment_frost:
   name: 얼음 종
   description: [냉기 피해를 주고, 기절 대신 빙결을 건다.]
   changes: {element: frost, statuses: {stun: freeze}}
+  by_weapon:
+    bellstaff:
+      name: 얼음 종
+      description: ["냉기 피해를 주고, 마지막 울림은 기절 대신 빙결을 건다."]
 
 bell_of_judgment_lightning:
   skill: bell_of_judgment
@@ -79,6 +127,18 @@ bell_of_judgment_lightning:
     statuses: {stun: shock}
     add:
       - {type: status, area: {radius: 3.5}, effect: shock, duration: 4}
+  by_weapon:
+    bellstaff:
+      name: 벼락 종
+      description: ["번개 피해를 주고, 마지막 울림은 기절 대신 감전을 2중첩 건다."]
+      changes:
+        element: lightning
+        statuses: {stun: shock}
+        add:
+          - type: delay
+            ticks: 36
+            actions:
+              - {type: status, area: {radius: 3.8}, effect: shock, duration: 4}
 
 bell_of_judgment_toll:
   skill: bell_of_judgment
@@ -88,6 +148,20 @@ bell_of_judgment_toll:
   description: [1.5초 뒤 종이 한 번 더 울린다. 두 번째 울림은 위력이 낮다.]
   changes:
     form: {type: echo, delay: 30, radius: 3.5, power: 0.5}
+  by_weapon:
+    bellstaff:
+      name: 네 번 치는 종
+      description: ["세 번을 다 친 뒤 1초 뒤에 한 번 더 크게 울린다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 56
+            actions:
+              - {type: damage, area: {radius: 3.8}, coefficient: {base: 1.15, per_rank: 0.11}, element: holy, hit: {particle: end_rod, count: 8}}
+              - {type: sound, sound: block.bell.use, volume: 1.2, pitch: 0.6, at: origin}
+              - {type: drawn, book: pillar, color: holy, scale: 2.6, tall: 1.5, y: 0, hold: 2, at: origin}
+              - {type: drawn, book: wave, color: gold, scale: 3.8, at: origin}
+          - {type: drawn, book: toll, color: gold, scale: 1.7, y: 4.4, hold: 5, stay: 20, delay: 38, at: origin}
 
 warding_toll_spikes:
   skill: warding_toll
@@ -99,6 +173,14 @@ warding_toll_spikes:
     add_on_cast:
       - {type: damage, area: {radius: 4, at: caster}, coefficient: {base: 0.6, per_rank: 0.06}, element: holy, hit: {particle: end_rod, count: 6}}
       - {type: particles, particle: end_rod, shape: ring, radius: 4, points: 24, at: caster, y: 0.3}
+  by_weapon:
+    bellstaff:
+      name: 가시 가호
+      description: ["가호를 두른 아군 둘레의 적에게 신성 피해를 준다."]
+      changes:
+        add:
+          - {type: damage, area: {radius: 4, at: primary}, coefficient: {base: 0.6, per_rank: 0.06}, element: holy, hit: {particle: end_rod, count: 6}}
+          - {type: drawn, book: wave, color: holy, scale: 4, at: primary, delay: 2}
 
 warding_toll_wide:
   skill: warding_toll
@@ -110,6 +192,14 @@ warding_toll_wide:
     power: 0.8
     add:
       - {type: shield, area: {radius: 7, at: caster, include_self: false, max: 4}, who: allies, percent: 0.06, duration: 5}
+  by_weapon:
+    bellstaff:
+      name: 넓은 가호
+      description: ["둘레의 얇은 보호막이 10칸까지 닿는다. 두꺼운 보호막은 조금 얇아진다."]
+      changes:
+        power: 0.8
+        add:
+          - {type: shield, area: {radius: 10, at: primary, include_self: false, max: 6}, who: allies, percent: 0.06, duration: 5}
 
 warding_toll_haste:
   skill: warding_toll
@@ -120,6 +210,13 @@ warding_toll_haste:
   changes:
     add:
       - {type: status, target: self, effect: haste, duration: 4}
+  by_weapon:
+    bellstaff:
+      name: 가벼운 가호
+      description: ["두꺼운 보호막을 받은 아군이 4초 동안 신속도 얻는다."]
+      changes:
+        add:
+          - {type: status, target: primary, who: allies, effect: haste, duration: 4}
 
 purify_burst:
   skill: purify
@@ -130,6 +227,13 @@ purify_burst:
   changes:
     add:
       - {type: damage, area: {radius: 3}, coefficient: {base: 0.5, per_rank: 0.05}, element: holy, hit: {particle: end_rod, count: 6}}
+  by_weapon:
+    bellstaff:
+      name: 털어 내는 물결
+      description: ["물결에 닿은 적에게 신성 피해를 준다."]
+      changes:
+        add:
+          - {type: damage, area: {radius: 4.5}, coefficient: {base: 0.5, per_rank: 0.05}, element: holy, hit: {particle: end_rod, count: 6}}
 
 purify_regen:
   skill: purify
@@ -140,6 +244,13 @@ purify_regen:
   changes:
     add:
       - {type: status, target: primary, effect: regen, duration: 6}
+  by_weapon:
+    bellstaff:
+      name: 남는 온기
+      description: ["물결에 닿은 아군에게 재생을 건다."]
+      changes:
+        add:
+          - {type: status, area: {radius: 4.5}, who: allies, effect: regen, duration: 6}
 
 purify_wide:
   skill: purify
@@ -149,6 +260,12 @@ purify_wide:
   description: [한 사람이 아니라 내 주변 아군 모두를 정화한다. 회복량은 30% 줄어든다.]
   changes:
     form: {type: nova, radius: 5, power: 0.7}
+  by_weapon:
+    bellstaff:
+      name: 둘레 물결
+      description: ["지정한 곳 대신 내 둘레 6칸에 물결을 일으킨다. 회복량은 30% 줄어든다."]
+      changes:
+        form: {type: nova, radius: 6, power: 0.7}
 
 resonance_hymn_haste:
   skill: resonance_hymn
@@ -159,6 +276,13 @@ resonance_hymn_haste:
   changes:
     add_on_cast:
       - {type: status, area: {radius: 6, at: caster}, who: allies, effect: haste, duration: 4}
+  by_weapon:
+    bellstaff:
+      name: 빠른 찬가
+      description: ["찬가를 맡길 때 그 둘레의 아군에게 신속을 건다."]
+      changes:
+        add:
+          - {type: status, area: {radius: 6, at: primary}, who: allies, effect: haste, duration: 4}
 
 resonance_hymn_ward:
   skill: resonance_hymn
@@ -170,6 +294,14 @@ resonance_hymn_ward:
     cooldown: 1.15
     add_on_cast:
       - {type: shield, area: {radius: 6, at: caster}, who: allies, percent: 0.05, duration: 5}
+  by_weapon:
+    bellstaff:
+      name: 감싸는 찬가
+      description: ["찬가를 맡길 때 그 둘레의 아군에게 최대 생명력 5%의 보호막을 씌운다. 재사용 대기 시간이 15% 늘어난다."]
+      changes:
+        cooldown: 1.15
+        add:
+          - {type: shield, area: {radius: 6, at: primary}, who: allies, percent: 0.05, duration: 5}
 
 resonance_hymn_long:
   skill: resonance_hymn
@@ -196,6 +328,20 @@ resonance_hymn_holy:
         ring: {particle: end_rod, size: 1.0, y: 0.4}
         actions:
           - {type: damage, coefficient: {base: 0.16, per_rank: 0.02}, element: holy, hit: {particle: end_rod, count: 2}}
+  by_weapon:
+    bellstaff:
+      name: 꾸짖는 찬가
+      changes:
+        add:
+          - type: zone
+            radius: 6
+            duration: [8, 8, 9, 9, 10]
+            interval: 20
+            at: primary
+            follow: true
+            limit: 1
+            actions:
+              - {type: damage, coefficient: {base: 0.16, per_rank: 0.02}, element: holy, hit: {particle: end_rod, count: 2}}
 
 echo_wave_frost:
   skill: echo_wave
@@ -207,6 +353,13 @@ echo_wave_frost:
     element: frost
     add:
       - {type: status, area: {shape: cone, radius: 6, angle: 90}, effect: chill, duration: 3}
+  by_weapon:
+    bellstaff:
+      name: 서늘한 되울림
+      changes:
+        element: frost
+        add:
+          - {type: status, area: {shape: line, length: 12, width: 3}, effect: chill, duration: 3}
 
 echo_wave_return:
   skill: echo_wave
@@ -216,6 +369,19 @@ echo_wave_return:
   description: [1초 뒤 파동이 한 번 더 지나간다.]
   changes:
     form: {type: echo, delay: 20, radius: 4, power: 0.5}
+  by_weapon:
+    bellstaff:
+      name: 거듭 울림
+      description: ["되돌아온 울림이 한 번 더 앞으로 나가 적을 친다. 위력은 절반이다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 28
+            actions:
+              - {type: damage, area: {shape: line, length: 12, width: 3}, coefficient: {base: 1.0, per_rank: 0.1}, element: holy, hit: {particle: end_rod, count: 6}}
+              - {type: sound, sound: block.bell.use, volume: 0.7, pitch: 1.1, at: caster}
+              - {type: drawn, book: gust, color: gold, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4}
+              - {type: drawn, book: streak, color: gold, scale: 3.4, length: 12, y: 0.12, hold: 2}
 
 echo_wave_ring:
   skill: echo_wave
@@ -225,6 +391,23 @@ echo_wave_ring:
   description: [앞이 아니라 내 둘레로 파동이 퍼진다. 위력은 조금 낮다.]
   changes:
     form: {type: nova, radius: 5, power: 0.85}
+  by_weapon:
+    bellstaff:
+      name: 둥근 되울림
+      description: ["앞이 아니라 내 둘레로 울림이 퍼졌다가 되돌아온다. 위력은 조금 낮다."]
+      changes:
+        replace:
+          - {type: damage, area: {radius: 5, at: caster}, coefficient: {base: 1.74, per_rank: 0.174}, element: holy, hit: {particle: end_rod, count: 6}}
+          - {type: knockback, area: {radius: 5, at: caster}, strength: 0.9, vertical: 0.25, from: caster}
+          - {type: sound, sound: block.bell.use, volume: 0.9, pitch: 1.2, at: caster}
+          - {type: drawn, book: wave, color: holy, scale: 5, hold: 2}
+          - {type: drawn, book: spin, color: gold, scale: 3.6, y: 0.9, hold: 2}
+          - type: delay
+            ticks: 16
+            actions:
+              - {type: heal, area: {radius: 5, at: caster}, who: allies, coefficient: {base: 0.43, per_rank: 0.043}, hit: {particle: happy_villager, count: 6}}
+              - {type: sound, sound: block.bell.use, volume: 0.6, pitch: 1.7, at: caster}
+              - {type: drawn, book: wave, color: set, scale: 5, hold: 2}
 
 guardian_totem_fire:
   skill: guardian_totem
@@ -267,6 +450,10 @@ hymn_of_valor_ward:
   changes:
     add:
       - {type: status, area: {radius: 8, at: caster}, who: allies, effect: fortify, duration: 6}
+  by_weapon:
+    bellstaff:
+      name: 방패의 노래
+      description: ["노래를 시작할 때 근처 아군에게 견고를 건다."]
 
 hymn_of_valor_mana:
   skill: hymn_of_valor
@@ -285,6 +472,9 @@ hymn_of_valor_short:
   name: 짧은 출정가
   description: [재사용 대기 시간이 25% 줄어드는 대신 공명력을 1.5배 쓴다.]
   changes: {cooldown: 0.75, cost: 1.5}
+  by_weapon:
+    bellstaff:
+      name: 짧은 돌림노래
 
 hymn_of_valor_camp:
   skill: hymn_of_valor
@@ -294,6 +484,23 @@ hymn_of_valor_camp:
   description: [노래가 그 자리에 10초 동안 남아, 6칸 안에 선 아군에게 2초마다 강화와 신속을 다시 건다.]
   changes:
     form: {type: zone, radius: 6, duration: 10, interval: 40, power: 1.0}
+  by_weapon:
+    bellstaff:
+      name: 머무는 돌림노래
+      description: ["노래가 부른 자리에 10초 동안 남아, 6칸 안에 선 아군에게 2초마다 강화와 신속을 다시 건다."]
+      changes:
+        add:
+          - type: zone
+            radius: 6
+            duration: 10
+            interval: 40
+            at: caster
+            limit: 1
+            ring: {particle: dust, color: gold, size: 1.2, y: 0.15}
+            actions:
+              - {type: status, who: allies, effect: empower, duration: 3}
+              - {type: status, who: allies, effect: haste, duration: 3}
+              - {type: drawn, book: wave, color: gold, scale: 6, at: origin, hold: 2}
 
 sanctuary_frost:
   skill: sanctuary
@@ -305,6 +512,13 @@ sanctuary_frost:
     element: frost
     add:
       - {type: status, area: {radius: 5, at: caster}, effect: chill, stacks: 2, duration: 4}
+  by_weapon:
+    bellstaff:
+      name: 서리 성역
+      changes:
+        element: frost
+        add:
+          - {type: status, area: {radius: 6}, effect: chill, stacks: 2, duration: 4}
 
 sanctuary_cleanse:
   skill: sanctuary
@@ -315,6 +529,13 @@ sanctuary_cleanse:
   changes:
     add:
       - {type: cleanse, area: {radius: 6, at: caster}}
+  by_weapon:
+    bellstaff:
+      name: 맑은 성역
+      description: ["펼친 자리에 선 아군의 해로운 효과를 걷어 낸다."]
+      changes:
+        add:
+          - {type: cleanse, area: {radius: 6}}
 
 sanctuary_haste:
   skill: sanctuary
@@ -325,6 +546,13 @@ sanctuary_haste:
   changes:
     add:
       - {type: status, area: {radius: 6, at: caster}, who: allies, effect: haste, duration: 5}
+  by_weapon:
+    bellstaff:
+      name: 재촉하는 성역
+      description: ["펼친 자리에 선 아군에게 신속을 건다."]
+      changes:
+        add:
+          - {type: status, area: {radius: 6}, who: allies, effect: haste, duration: 5}
 
 choir_of_light_fire:
   skill: choir_of_light
@@ -345,6 +573,20 @@ choir_of_light_echo:
   description: [1초 뒤 합창이 한 번 더 울린다. 두 번째 울림은 위력이 낮다.]
   changes:
     form: {type: echo, delay: 20, radius: 6, power: 0.45}
+  by_weapon:
+    bellstaff:
+      name: 네 번째 노래
+      description: ["세 번을 다 부르고 1초 뒤 여운이 한 번 더 퍼진다. 여운은 위력이 낮다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 48
+            actions:
+              - {type: heal, area: {radius: 8, at: caster}, who: allies, coefficient: {base: 1.0, per_rank: 0.09}, percent: {base: 0.045, per_rank: 0.007}, hit: {particle: totem_of_undying, count: 5}}
+              - {type: damage, area: {radius: 8, at: caster}, coefficient: {base: 0.9, per_rank: 0.08}, element: holy, hit: {particle: end_rod, count: 8}}
+              - {type: sound, sound: block.bell.resonate, volume: 1.0, pitch: 1.2, at: caster}
+              - {type: drawn, book: wave, color: holy, scale: 8, hold: 2}
+              - {type: drawn, book: wave, color: gold, scale: 8, hold: 2, delay: 3}
 
 choir_of_light_ward:
   skill: choir_of_light
@@ -400,6 +642,16 @@ chains_of_judgment_bind:
   changes:
     add:
       - {type: status, target: primary, effect: bind, duration: 1.5}
+  by_weapon:
+    bellstaff:
+      name: 단단한 포박
+      description: ["모인 적을 2.5초 동안 움직이지 못하게 한다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 11
+            actions:
+              - {type: status, area: {radius: 5.5}, effect: bind, duration: 2.5}
 
 chains_of_judgment_void:
   skill: chains_of_judgment
@@ -429,6 +681,19 @@ final_sentence_crowd:
   description: [선고가 떨어지고 1초 뒤, 그 자리 둘레의 적에게 여파가 한 번 더 떨어진다.]
   changes:
     form: {type: echo, delay: 20, radius: 3, power: 0.5}
+  by_weapon:
+    bellstaff:
+      name: 공개 처형
+      description: ["첫 선고가 떨어지고 1초 뒤, 그 자리 둘레의 적에게 여파가 한 번 더 떨어진다."]
+      changes:
+        add:
+          - type: delay
+            ticks: 40
+            actions:
+              - {type: damage, area: {radius: 3, at: primary}, coefficient: {base: 1.65, per_rank: 0.145}, element: holy, hit: {particle: end_rod, count: 10}}
+              - {type: sound, sound: block.bell.use, volume: 1.0, pitch: 0.8, at: primary}
+              - {type: drawn, book: wave, color: gold, scale: 3, at: primary}
+              - {type: drawn, book: flare, color: holy, scale: 2.2, y: 1.2, at: primary}
 
 final_sentence_mercy:
   skill: final_sentence
@@ -447,6 +712,10 @@ grand_toll_fire:
   name: 불타는 하늘 종
   description: [화염 피해를 주고, 기절 대신 화상을 건다.]
   changes: {element: fire, statuses: {stun: burn}}
+  by_weapon:
+    bellstaff:
+      name: 불타는 하늘 종
+      description: ["화염 피해를 주고, 마지막 울림은 기절 대신 화상을 건다."]
 
 grand_toll_ward:
   skill: grand_toll
@@ -458,3 +727,11 @@ grand_toll_ward:
     power: 0.85
     add_on_cast:
       - {type: shield, area: {radius: 8, at: caster}, who: allies, percent: 0.1, duration: 6}
+  by_weapon:
+    bellstaff:
+      name: 하늘의 덮개
+      description: ["종이 뜨는 순간 그 아래 아군에게 최대 생명력 10%의 보호막을 씌운다. 위력은 15% 낮아진다."]
+      changes:
+        power: 0.85
+        add:
+          - {type: shield, area: {radius: 7.5}, who: allies, percent: 0.1, duration: 6}

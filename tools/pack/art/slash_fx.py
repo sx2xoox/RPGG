@@ -975,7 +975,9 @@ def effects():
     for name, draw in basic_fx.THRUSTS.items():
         fx[name] = (draw, (), shaft(2.6, 0, -16), None)
     import omen_fx
+    import script_fx
     fx.update(omen_fx.effects())
+    fx.update(script_fx.effects())
     return fx
 
 

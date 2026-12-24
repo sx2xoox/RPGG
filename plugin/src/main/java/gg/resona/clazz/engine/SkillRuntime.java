@@ -94,8 +94,46 @@ public final class SkillRuntime {
                     at, d.telegraphRadius(), d.ticks());
         }
         later(owner, d.ticks(), () -> {
-            if (ctx.valid()) exec.run(d.actions(), ctx);
+            if (!ctx.valid()) return;
+            if (d.passOn() > 0 && ctx.primary() != null) sentence(d, ctx, 0);
+            else exec.run(d.actions(), ctx);
         });
+    }
+
+    /** How often a delay with {@code pass_on} may look for another target, and how long it takes to get there. */
+    private static final int PASSES = 3, PASS_TICKS = 10;
+
+    private void sentence(SkillAction.Delay d, SkillContext ctx, int passed) {
+        LivingEntity target = ctx.primary();
+        Location at = TargetFinder.center(target);
+        if (target.isValid() && !target.isDead() && exec.targets().isEnemy(ctx.caster(), target)) {
+            exec.run(d.actions(), ctx.withOrigin(at));
+            if (target.isValid() && !target.isDead() && exec.targets().isEnemy(ctx.caster(), target)) return;
+        }
+        if (passed >= PASSES || !ctx.valid() || !at.getWorld().equals(ctx.caster().getWorld())) return;
+        LivingEntity next = exec.nearestEnemy(ctx, at, d.passOn(), Set.of(target.getUniqueId()));
+        if (next == null) return;
+        String color = d.telegraph() == null ? "holy" : Sketch.color(Sketch.name(d.telegraph()), d.telegraph().color());
+        exec.fx().link(Sketch.link(color), at, TargetFinder.center(next));
+        SkillContext on = ctx.withPrimary(next).withOrigin(TargetFinder.center(next));
+        Fx.Book bell = Fx.Book.of("toll", color, 1.2).place(next.getHeight() + 1.4, 0, 0);
+        exec.fx().play(bell.with(Fx.Look.of(color).stay(PASS_TICKS)), next.getLocation(), null, null);
+        later(ctx.caster().getUniqueId(), PASS_TICKS, () -> {
+            if (on.valid()) sentence(d, on, passed + 1);
+        });
+    }
+
+    /** Ticks between two answers of the same bell tower. */
+    private static final int ANSWER_EVERY = 10;
+
+    /** The caster healed for {@code amount}: zones with {@code answer} repeat their share of it (their own heals excepted). */
+    void answer(SkillContext heal, double amount) {
+        for (ZoneRun z : List.copyOf(zones)) {
+            if (z.done || z.spec.answer() == null || !z.ctx.caster().equals(heal.caster()) || z.ctx.skill().id().equals(heal.skill().id())) continue;
+            if (tick - z.answered < ANSWER_EVERY) continue;
+            z.answered = tick;
+            exec.answered(z.ctx.withOrigin(z.center), z.spec.radius(), amount * z.spec.answer().at(z.ctx.rank()));
+        }
     }
 
     // ------------------------------------------------------------------ animated displays
@@ -261,8 +299,16 @@ public final class SkillRuntime {
      * hit entity as primary.
      */
     public void fire(Delivery.Projectile spec, SkillContext ctx, List<SkillAction> actions) {
-        Runnable volley = () -> {
-            if (!ctx.valid()) return;
+        volley(spec, ctx, actions, 0);
+        for (int v = 1; v < spec.volleys(); v++) {
+            int k = v;
+            later(ctx.caster().getUniqueId(), v * spec.volleyInterval(), () -> volley(spec, ctx, actions, k));
+        }
+    }
+
+    private void volley(Delivery.Projectile spec, SkillContext cast, List<SkillAction> actions, int index) {
+            if (!cast.valid()) return;
+            SkillContext ctx = spec.ramp() > 0 ? cast.withPower(cast.power() * (1 + spec.ramp() * index)) : cast;
             Player p = ctx.caster();
             Location eye = p.getEyeLocation();
             // free-aimed volleys follow the crosshair; locked shots keep the cast-time direction
@@ -278,18 +324,15 @@ public final class SkillRuntime {
             for (int i = 0; i < n; i++) {
                 double offset = n == 1 ? 0 : -spec.spread() / 2 + spec.spread() * i / (n - 1);
                 Vector dir = Geometry.rotateY(aim, offset).normalize();
-                spawn(spec, ctx.withDirection(dir), eye.clone().add(dir.clone().multiply(0.6)).subtract(0, 0.15, 0), dir, actions);
+                spawn(spec, ctx.withDirection(dir), eye.clone().add(dir.clone().multiply(0.6)).subtract(0, 0.15, 0), dir, actions, 1 + spec.ramp() * index * 0.6);
             }
-        };
-        volley.run();
-        for (int v = 1; v < spec.volleys(); v++) later(ctx.caster().getUniqueId(), v * spec.volleyInterval(), volley);
     }
 
     private static boolean volleyFollowsEye(SkillContext ctx) {
         return ctx.direction() == null || ctx.direction().lengthSquared() < 1e-6;
     }
 
-    private void spawn(Delivery.Projectile spec, SkillContext ctx, Location start, Vector dir, List<SkillAction> actions) {
+    private void spawn(Delivery.Projectile spec, SkillContext ctx, Location start, Vector dir, List<SkillAction> actions, double size) {
         if (projectiles.size() >= MAX_PROJECTILES) return;
         if (projectileCount(ctx.caster().getUniqueId()) >= MAX_PROJECTILES_PER_CASTER) return;
         // full size at the eye it would cover the caster's screen
@@ -298,7 +341,7 @@ public final class SkillRuntime {
         ProjectileRun run = new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions);
         if (spec.flight() != null || spec.display() == null || !spec.display().spin()) { // a spinning model (a thrown fan) is its own picture
             Fx.Book air = Sketch.flight(spec.trail(), "seeker".equals(ctx.skill().classId()), spec.hitRadius());
-            run.flight = spec.flight() == null ? air : air.named(spec.flight(), air.roll());
+            run.flight = (spec.flight() == null ? air : air.named(spec.flight(), air.roll())).sized(size);
             run.drawn = exec.fx().flight(run.flight, start, dir);
         }
         projectiles.add(run);
@@ -428,6 +471,7 @@ public final class SkillRuntime {
         /** The drawn circle under the area. */
         ItemDisplay sigil;
         long nextPulse;
+        long answered = -100;
         int triggers;
         boolean done;
 

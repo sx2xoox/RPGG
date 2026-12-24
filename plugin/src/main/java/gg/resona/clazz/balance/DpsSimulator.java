@@ -238,9 +238,9 @@ public final class DpsSimulator {
         sum += estimate(d.onCast(), d, rank, sc, 1, new Delivery.Instant());
         if (d.delivery() instanceof Delivery.Dash dash) sum += estimate(dash.pathActions(), d, rank, sc, Math.min(sc.targets(), 3), new Delivery.Instant());
         if (d.delivery() instanceof Delivery.Blink bl) sum += estimate(bl.departActions(), d, rank, sc, 1, new Delivery.Instant());
-        int repeats = switch (d.delivery()) {
+        double repeats = switch (d.delivery()) {
             case Delivery.Channel ch -> (int) Math.ceil(ch.duration().at(rank) * 20 / ch.interval());
-            case Delivery.Projectile p -> p.volleys() * projectileHits(p, sc);
+            case Delivery.Projectile p -> p.volleys() * projectileHits(p, sc) * (1 + p.ramp() * (p.volleys() - 1) / 2) * (p.returns() ? 2 : 1);
             default -> 1;
         };
         return sum * repeats;
@@ -278,6 +278,7 @@ public final class DpsSimulator {
                         * estimate(List.of(sb.action()), d, rank, sc, primaryHits, del);
                 case SkillAction.Guard g -> sum += Math.min(g.maxCounters(), g.duration().at(rank) * MOB_ATTACKS_PER_SECOND * sc.targets())
                         * estimate(g.counter(), d, rank, sc, 1, del);
+                case SkillAction.Chain ch when ch.allies() -> sum += estimate(ch.actions(), d, rank, sc, 1, del);
                 case SkillAction.Chain ch -> {
                     int hops = sc.targets() <= 1 ? 1 : Math.min(sc.targets(), (int) Math.round(ch.jumps().at(rank)));
                     double f = 0;
@@ -285,6 +286,9 @@ public final class DpsSimulator {
                     sum += f * estimate(ch.actions(), d, rank, new Scenario(sc.id(), 1, sc.seconds()), 1, del);
                 }
                 case SkillAction.Dart dt -> sum += estimate(dt.actions(), d, rank, sc, 1, del);
+                // the share of what else lands in the window: about one coefficient a second
+                case SkillAction.Rewind rw -> sum += rw.share().at(rank) * rw.ticks() / 20.0 * 1.5 + estimate(rw.actions(), d, rank, sc, 1, del);
+                case SkillAction.Hasten h -> sum += h.seconds().at(rank) * 0.5;
                 default -> {
                 }
             }
@@ -347,6 +351,8 @@ public final class DpsSimulator {
         double basicReady;
         int basics;
         double total;
+        /** Damage taken so far by the first target alone. */
+        double onOne;
         final Map<String, Double> ready = new HashMap<>();
         final Map<String, Double> bySource = new LinkedHashMap<>();
         final Map<String, Integer> casts = new LinkedHashMap<>();
@@ -460,11 +466,12 @@ public final class DpsSimulator {
                     int hits = projectileHits(p, sc);
                     for (int v = 0; v < p.volleys(); v++) {
                         double when = t + v * p.volleyInterval() / 20.0 + travel;
-                        at(when, () -> {
+                        double grown = power * (1 + p.ramp() * v);
+                        for (int pass = 0; pass < (p.returns() ? 2 : 1); pass++) at(when + pass * 0.5, () -> {
                             for (int k = 0; k < hits; k++) {
                                 int pierced = p.detonate() ? 1 : p.pierce() < 0 ? sc.targets() : Math.min(sc.targets(), 1 + p.pierce());
                                 if (sc.targets() > 1 && hits > 1) pierced = 1;
-                                for (int j = 0; j < pierced; j++) run(d.actions(), d, r, power, 1);
+                                for (int j = 0; j < pierced; j++) run(d.actions(), d, r, grown, 1);
                             }
                         });
                     }
@@ -554,6 +561,7 @@ public final class DpsSimulator {
                             at(t + 0.4 * (k + 1), () -> run(g.counter(), d, r, power * share, 1));
                         }
                     }
+                    case SkillAction.Chain ch when ch.allies() -> run(ch.actions(), d, r, power, 1);
                     case SkillAction.Chain ch -> {
                         int hops = sc.targets() <= 1 ? 1 : Math.min(sc.targets(), (int) Math.round(ch.jumps().at(r)));
                         for (int k = 0; k < hops; k++) {
@@ -564,6 +572,16 @@ public final class DpsSimulator {
                         }
                     }
                     case SkillAction.Dart dt -> run(dt.actions(), d, r, power, 1);
+                    case SkillAction.Hasten h -> ready.replaceAll((id, when) -> id.equals(d.id()) ? when : Math.max(t, when - h.seconds().at(r)));
+                    case SkillAction.Rewind rw -> {
+                        double before = onOne;
+                        at(t + rw.ticks() / 20.0, () -> {
+                            double back = (onOne - before) * rw.share().at(r);
+                            total += back;
+                            bySource.merge(d.id(), back, Double::sum);
+                            run(rw.actions(), d, r, power, 1);
+                        });
+                    }
                     default -> {
                     }
                 }
@@ -649,6 +667,7 @@ public final class DpsSimulator {
             double amount = weapon * coef * main * ampMult * critMult * (1 - mitigation) * dealt * taken * talent;
             double sum = amount * n;
             total += sum;
+            onOne += amount;
             String src = skill == null ? "basic" : kind == HitFilter.Kind.DOT ? skill + ":dot" : skill;
             bySource.merge(src, sum, Double::sum);
             if (raw) return;

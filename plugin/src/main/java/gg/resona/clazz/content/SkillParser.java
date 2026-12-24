@@ -204,7 +204,9 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     fx.particle(ctx, ctx.section(d, "trail")),
                     fx.display(ctx, ctx.section(d, "display")),
                     ctx.bool(d, "return", false),
-                    actions(ctx, d, "detonate_actions", 1, 0));
+                    actions(ctx, d, "detonate_actions", 1, 0),
+                    flight(ctx, d),
+                    FxParser.nonNegative(ctx, d, "ramp", 0, 3));
             case "channel" -> new Delivery.Channel(
                     scaled(ctx, d, "duration", 2, 0.25, 10),
                     FxParser.intIn(ctx, d, "interval", 10, 1, 40),
@@ -230,12 +232,21 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     actions(ctx, d, "retreat", 1, 0));
             case "blink" -> new Delivery.Blink(
                     positive(ctx, d, "distance", 8, 24),
-                    actions(ctx, d, "depart", 1, 0));
+                    actions(ctx, d, "depart", 1, 0),
+                    FxParser.nonNegative(ctx, d, "recall", 0, 10));
             default -> {
                 ctx.error(d, "type", "unknown delivery '" + type + "'");
                 yield new Delivery.Instant();
             }
         };
+    }
+
+    /** {@code flight}: drawing of a projectile in the air. */
+    private static String flight(ContentContext ctx, ConfigurationSection d) {
+        String name = d.getString("flight");
+        if (name == null || gg.resona.clazz.engine.Flipbook.flight(name)) return name;
+        ctx.error(d, "flight", "'" + name + "' is not a drawing of something in flight");
+        return null;
     }
 
     // ------------------------------------------------------------------ actions
@@ -356,7 +367,8 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     scaled(ctx, a, "chance", 1, 0, 1),
                     fx.hit(ctx, ctx.section(a, "hit")),
                     stackSource(ctx, a));
-            case "cleanse" -> new SkillAction.Cleanse(selector(ctx, a, Selector.Who.ALLIES, zoneRadius), fx.hit(ctx, ctx.section(a, "hit")));
+            case "cleanse" -> new SkillAction.Cleanse(selector(ctx, a, Selector.Who.ALLIES, zoneRadius), fx.hit(ctx, ctx.section(a, "hit")),
+                    FxParser.intIn(ctx, a, "max", 0, 0, 20));
             case "knockback", "pull" -> new SkillAction.Knockback(
                     selector(ctx, a, Selector.Who.ENEMIES, zoneRadius),
                     FxParser.nonNegative(ctx, a, "strength", 1.0, 4),
@@ -384,13 +396,17 @@ public final class SkillParser implements ContentParser<SkillDef> {
                 int ticks = FxParser.intIn(ctx, a, "ticks", 20, 1, 200);
                 double tr = FxParser.nonNegative(ctx, a, "telegraph_radius", 0, 16);
                 yield new SkillAction.Delay(ticks, tr, fx.particle(ctx, ctx.section(a, "telegraph")),
-                        actions(ctx, a, "actions", depth + 1, zoneRadius));
+                        actions(ctx, a, "actions", depth + 1, zoneRadius), FxParser.nonNegative(ctx, a, "pass_on", 0, 16));
             }
+            case "hasten" -> new SkillAction.Hasten(scaled(ctx, a, "seconds", 2, 0, 30));
+            case "rewind" -> new SkillAction.Rewind(FxParser.intIn(ctx, a, "ticks", 40, 5, 200), scaled(ctx, a, "share", 0.25, 0, 1),
+                    element(ctx, a), actions(ctx, a, "actions", depth + 1, 0));
             case "chain" -> {
                 Scaled jumps = scaled(ctx, a, "jumps", 3, 1, 12);
                 yield new SkillAction.Chain(jumps, positive(ctx, a, "range", 6, 16),
                         FxParser.nonNegative(ctx, a, "falloff", 0.85, 1), FxParser.intIn(ctx, a, "jump_delay", 3, 0, 20),
-                        actions(ctx, a, "actions", depth + 1, zoneRadius), fx.particle(ctx, ctx.section(a, "link")));
+                        actions(ctx, a, "actions", depth + 1, zoneRadius), fx.particle(ctx, ctx.section(a, "link")),
+                        ctx.enumValue(a, "who", Selector.Who.class, Selector.Who.ENEMIES) == Selector.Who.ALLIES);
             }
             case "hop" -> new SkillAction.Hop(positive(ctx, a, "distance", 3.5, 10), FxParser.nonNegative(ctx, a, "lift", 0.32, 1));
             case "dart" -> new SkillAction.Dart(positive(ctx, a, "range", 8, 16), positive(ctx, a, "reach", 2, 5),
@@ -463,7 +479,8 @@ public final class SkillParser implements ContentParser<SkillDef> {
         List<SkillAction> nested = actions(ctx, a, "actions", depth + 1, radius);
         if (nested.isEmpty()) ctx.error(a, "actions", "zone has no actions");
         return new SkillAction.Zone(radius, duration, interval, follow, trigger, arm, maxTriggers, at, limit, nested,
-                fx.particle(ctx, ctx.section(a, "ring")), fx.display(ctx, ctx.section(a, "display")));
+                fx.particle(ctx, ctx.section(a, "ring")), fx.display(ctx, ctx.section(a, "display")),
+                a.contains("answer") ? scaled(ctx, a, "answer", 0.3, 0, 2) : null);
     }
 
     private Selector selector(ContentContext ctx, ConfigurationSection a, Selector.Who defWho, double zoneRadius) {

@@ -43,8 +43,8 @@ public sealed interface SkillAction {
     record StackSource(String effect, boolean ofCaster) {
     }
 
-    /** Removes harmful, cleansable effects. */
-    record Cleanse(Selector selector, Fx.Hit hit) implements SkillAction {
+    /** Removes harmful, cleansable effects: all of them, or the {@code max} that would last longest (0 = all). */
+    record Cleanse(Selector selector, Fx.Hit hit, int max) implements SkillAction {
     }
 
     /**
@@ -123,24 +123,61 @@ public sealed interface SkillAction {
      * zone centre as origin and default their areas to the zone radius.
      *
      * @param limit maximum simultaneous zones of this skill per caster (oldest removed), 0 = unlimited
+     * @param answer share of every other heal of the caster that the zone repeats on the allies inside, null = none
      */
     record Zone(double radius, Scaled duration, int interval, boolean follow, Trigger trigger, int armTicks,
                 int maxTriggers, Selector.Anchor at, int limit, List<SkillAction> actions, Fx.Particle ring,
-                Fx.Display display) implements SkillAction {
+                Fx.Display display, Scaled answer) implements SkillAction {
         public enum Trigger { PULSE, ENTER }
+
+        public Zone withActions(List<SkillAction> a) {
+            return new Zone(radius, duration, interval, follow, trigger, armTicks, maxTriggers, at, limit, a, ring, display, answer);
+        }
     }
 
-    /** Runs actions after a delay, drawing a warning ring of {@code telegraphRadius} meanwhile. */
-    record Delay(int ticks, double telegraphRadius, Fx.Particle telegraph, List<SkillAction> actions) implements SkillAction {
+    /**
+     * Runs actions after a delay, drawing a warning ring of {@code telegraphRadius} meanwhile. With {@code passOn} the
+     * delay hangs on the primary target: when the target is gone by then, or falls to the actions, the delay moves on to
+     * the nearest enemy within that many blocks (a few times at most).
+     */
+    record Delay(int ticks, double telegraphRadius, Fx.Particle telegraph, List<SkillAction> actions, double passOn) implements SkillAction {
+
+        public Delay(int ticks, double telegraphRadius, Fx.Particle telegraph, List<SkillAction> actions) {
+            this(ticks, telegraphRadius, telegraph, actions, 0);
+        }
+
+        public Delay withActions(List<SkillAction> a) {
+            return new Delay(ticks, telegraphRadius, telegraph, a, passOn);
+        }
     }
 
     /**
      * Jumps from the primary target (or the nearest enemy to the origin) to the nearest unaffected enemy
      * within {@code range}, running {@code actions} on each with power multiplied by {@code falloff} per jump.
-     * {@code jumps} counts the first target.
+     * {@code jumps} counts the first target. With {@code allies} it passes from ally to ally instead, starting at an
+     * allied primary target or the caster; with nobody else in range the first one receives it once more.
      */
     record Chain(Scaled jumps, double range, double falloff, int jumpDelay, List<SkillAction> actions,
-                 Fx.Particle link) implements SkillAction {
+                 Fx.Particle link, boolean allies) implements SkillAction {
+
+        public Chain(Scaled jumps, double range, double falloff, int jumpDelay, List<SkillAction> actions, Fx.Particle link) {
+            this(jumps, range, falloff, jumpDelay, actions, link, false);
+        }
+
+        public Chain withActions(List<SkillAction> a) {
+            return new Chain(jumps, range, falloff, jumpDelay, a, link, allies);
+        }
+    }
+
+    /** Takes {@code seconds} off the running cooldowns of the caster's other skills. */
+    record Hasten(Scaled seconds) implements SkillAction {
+    }
+
+    /**
+     * Remembers the damage the caster deals to the primary target for {@code ticks}, then deals {@code share} of the sum
+     * to it at once and runs {@code actions} on it. The echo ignores armour, cannot crit and is not remembered itself.
+     */
+    record Rewind(int ticks, Scaled share, Element element, List<SkillAction> actions) implements SkillAction {
     }
 
     /** The caster hops about {@code distance} blocks backwards off the ground, still facing the enemy. */

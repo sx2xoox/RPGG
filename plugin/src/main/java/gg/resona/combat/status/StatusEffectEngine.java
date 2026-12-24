@@ -246,6 +246,18 @@ public final class StatusEffectEngine {
     }
 
     /** Removes harmful, cleansable effects. */
+    /** Removes at most {@code max} harmful effects, the ones with the most time left first. */
+    public int cleanse(LivingEntity target, int max) {
+        List<ActiveEffect> bad = new java.util.ArrayList<>();
+        Holder h = holders.get(target.getUniqueId());
+        if (h == null) return 0;
+        for (ActiveEffect e : h.effects.values()) if (e.def().harmful() && e.def().cleansable()) bad.add(e);
+        bad.sort(java.util.Comparator.comparingInt(ActiveEffect::remaining).reversed());
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (ActiveEffect e : bad.subList(0, Math.min(max, bad.size()))) ids.add(e.def().id());
+        return ids.isEmpty() ? 0 : removeIf(target, d -> ids.contains(d.id()));
+    }
+
     public int cleanse(LivingEntity target) {
         return removeIf(target, d -> d.harmful() && d.cleansable());
     }

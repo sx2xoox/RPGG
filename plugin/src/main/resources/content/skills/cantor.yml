@@ -34,6 +34,23 @@ holy_smite:
     - {type: drawn, book: slash, color: holy, scale: 4, y: 1.1, roll: 14, follow: true, arm: true}
     - {type: drawn, book: cone, color: holy, scale: 4, wide: 0.84}
     - {type: drawn, book: flare, color: holy, scale: 1.6, y: 1.2, ahead: 2.6}
+  by_weapon:
+    bellstaff:
+      name: 맑은 울림
+      description:
+        - 지팡이의 종소리를 멀리 쏘아 보낸다. 울림에 맞은 적과 그 곁의 적이 피해를 입는다.
+        - 맞은 적 가까이에 있는 아군과 자신은 생명력을 조금 회복한다.
+      delivery: {type: projectile, speed: 1.8, hit_radius: 0.6, max_distance: 22, flight: chime, trail: {particle: end_rod, count: 2, spread: 0.05}}
+      on_cast:
+        - {type: sound, sound: block.bell.use, volume: 0.6, pitch: 1.8, at: caster}
+      actions:
+        - {type: damage, area: {radius: 2}, coefficient: {base: 2.05, per_rank: 0.205}, element: holy, hit: {particle: end_rod, count: 6}}
+        - {type: heal, area: {radius: 6, include_self: false}, percent: {base: 0.025, per_rank: 0.004}, hit: {particle: happy_villager, count: 4}}
+        - {type: heal, target: self, percent: {base: 0.025, per_rank: 0.004}}
+        - {type: sound, sound: block.amethyst_block.chime, volume: 1.0, pitch: 1.4}
+        - {type: drawn, book: flare, color: holy, scale: 1.8, y: 1.1, at: primary}
+        - {type: drawn, book: wave, color: holy, scale: 2.0, at: origin}
+        - {type: drawn, book: wave, color: set, scale: 6, hold: 2, delay: 3, at: origin}
 
 healing_chant:
   class: cantor
@@ -71,6 +88,29 @@ healing_chant:
     - {type: drawn, book: sigil_bell, color: set, scale: 1.4, hold: 2, stay: 18, at: primary, spin: 60}
     - {type: drawn, book: aura, color: set, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 20, at: primary}
     - {type: drawn, book: flare, color: holy, scale: 1.4, y: 1.2, at: primary}
+  by_weapon:
+    bellstaff:
+      name: 번지는 찬가
+      description:
+        - 아군 하나를 치유하고 재생을 건다. 찬가는 가까운 아군에게 한 번 더 옮겨 간다.
+        - 옮겨 갈 아군이 없으면 같은 사람을 한 번 더 치유한다.
+      range: 22
+      actions:
+        - type: chain
+          who: allies
+          jumps: 2
+          range: 12
+          falloff: 0.7
+          jump_delay: 8
+          link: {particle: dust, color: set}
+          actions:
+            - {type: heal, target: primary, coefficient: {base: 0.78, per_rank: 0.078}, percent: {base: 0.039, per_rank: 0.0065}, hit: {particle: happy_villager, count: 8}}
+            - {type: status, target: primary, effect: regen, duration: 4}
+            - {type: sound, sound: block.amethyst_block.chime, volume: 1.0, pitch: 1.3, at: primary}
+            - {type: sound, sound: block.note_block.chime, volume: 0.6, pitch: 1.6, at: primary}
+            - {type: drawn, book: sigil_bell, color: set, scale: 1.3, hold: 2, stay: 12, at: primary, spin: 60}
+            - {type: drawn, book: aura, color: set, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 14, at: primary}
+            - {type: drawn, book: flare, color: holy, scale: 1.4, y: 1.2, at: primary}
 
 bell_of_judgment:
   class: cantor
@@ -123,6 +163,40 @@ bell_of_judgment:
         - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: 30, at: origin}
         - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: 90, at: origin}
         - {type: drawn, book: rift, color: gold, scale: 2.4, length: 3.3, hold: 2, stay: 5, turn: 150, at: origin}
+  by_weapon:
+    bellstaff:
+      name: 세 번 치는 종
+      description:
+        - 지정한 곳 위에 종을 띄워 세 번 친다. 두 번은 작게, 마지막은 크게 울린다.
+        - 마지막 울림에 맞은 적은 기절한다.
+      range: 18
+      actions:
+        - type: delay
+          ticks: 10
+          actions:
+            - {type: damage, area: {radius: 3}, coefficient: {base: 0.7, per_rank: 0.07}, element: holy, hit: {particle: end_rod, count: 4}}
+            - {type: sound, sound: block.bell.use, volume: 0.8, pitch: 1.5, at: origin}
+            - {type: drawn, book: wave, color: holy, scale: 3, at: origin}
+            - {type: drawn, book: flare, color: gold, scale: 1.6, y: 1.0, at: origin}
+        - type: delay
+          ticks: 21
+          actions:
+            - {type: damage, area: {radius: 3}, coefficient: {base: 0.7, per_rank: 0.07}, element: holy, hit: {particle: end_rod, count: 4}}
+            - {type: sound, sound: block.bell.use, volume: 0.8, pitch: 1.3, at: origin}
+            - {type: drawn, book: wave, color: holy, scale: 3, at: origin}
+            - {type: drawn, book: flare, color: gold, scale: 1.6, y: 1.0, at: origin}
+        - type: delay
+          ticks: 36
+          actions:
+            - {type: damage, area: {radius: 3.8}, coefficient: {base: 1.75, per_rank: 0.175}, element: holy, hit: {particle: end_rod, count: 8}}
+            - {type: status, area: {radius: 3.8}, effect: stun, duration: [1, 1, 1.25, 1.25, 1.5]}
+            - {type: sound, sound: block.bell.use, volume: 1.2, pitch: 0.7, at: origin}
+            - {type: drawn, book: wave, color: holy, scale: 3.8, at: origin}
+            - {type: drawn, book: pillar, color: holy, scale: 3.0, tall: 1.5, y: 0, hold: 2, at: origin}
+            - {type: drawn, book: flare, color: holy, scale: 2.8, y: 1.5, at: origin}
+            - {type: drawn, book: wave, color: gold, scale: 3.8, delay: 4, at: origin}
+        - {type: drawn, book: sigil_bell, color: holy, scale: 3.8, hold: 2, stay: 30, at: origin, spin: 60}
+        - {type: drawn, book: toll, color: gold, scale: 1.7, y: 4.4, hold: 5, stay: 40, at: origin}
 
 warding_toll:
   class: cantor
@@ -154,6 +228,23 @@ warding_toll:
     - {type: drawn, book: wave, color: set, scale: 8, delay: 8}
     - {type: drawn, book: bubble, color: set, scale: 1.5, y: 1.0, hold: 2, stay: 16, follow: true}
     - {type: drawn, book: sigil_bell, color: set, scale: 2.4, hold: 2, stay: 18, follow: true}
+  by_weapon:
+    bellstaff:
+      name: 먼 가호
+      description:
+        - 바라보는 아군에게 두꺼운 보호막을, 그 둘레의 아군에게 얇은 보호막을 씌운다.
+        - 바라보는 아군이 없으면 자신을 지킨다.
+      aim: ally
+      range: 22
+      actions:
+        - {type: shield, area: {radius: 6, at: primary}, coefficient: {base: 0.8, per_rank: 0.08}, percent: {base: 0.032, per_rank: 0.005}, duration: 8, hit: {particle: end_rod, count: 4}}
+        - {type: shield, target: primary, coefficient: {base: 1.9, per_rank: 0.19}, percent: {base: 0.075, per_rank: 0.012}, duration: 8, hit: {particle: end_rod, count: 10}}
+        - {type: sound, sound: block.bell.resonate, volume: 0.9, pitch: 1.7, at: primary}
+        - {type: sound, sound: block.amethyst_block.chime, volume: 1.0, pitch: 1.0, at: primary}
+        - {type: drawn, book: bubble, color: set, scale: 1.5, y: 1.0, hold: 2, stay: 16, at: primary}
+        - {type: drawn, book: sigil_bell, color: set, scale: 2.0, hold: 2, stay: 18, at: primary}
+        - {type: drawn, book: wave, color: set, scale: 6, hold: 2, at: primary}
+        - {type: drawn, book: toll, color: set, scale: 0.9, y: 3.0, hold: 3, stay: 18, at: primary}
 
 purify:
   class: cantor
@@ -184,6 +275,25 @@ purify:
     - {type: drawn, book: flare, color: holy, scale: 1.9, y: 1.2, at: primary}
     - {type: drawn, book: bubble, color: holy, scale: 1.2, y: 1.0, hold: 2, stay: 5, at: primary}
     - {type: drawn, book: wave, color: set, scale: 1.7, at: primary}
+  by_weapon:
+    bellstaff:
+      name: 정화의 물결
+      description:
+        - 지정한 곳에 맑은 물결을 일으켜 그 안의 아군과 자신에게서 해로운 효과를 하나씩 걷어 낸다.
+        - 물결에 닿은 아군은 생명력을 회복한다.
+      aim: ground
+      range: 20
+      actions:
+        - {type: cleanse, area: {radius: 4.5, include_self: false}, max: 1}
+        - {type: cleanse, target: self, max: 1}
+        - {type: heal, area: {radius: 4.5, include_self: false}, coefficient: {base: 0.45, per_rank: 0.045}, percent: 0.025, hit: {particle: end_rod, count: 8}}
+        - {type: heal, target: self, coefficient: {base: 0.45, per_rank: 0.045}, percent: 0.025, hit: {particle: end_rod, count: 8}}
+        - {type: sound, sound: block.beacon.power_select, volume: 0.6, pitch: 1.8, at: origin}
+        - {type: sound, sound: item.bucket.empty, volume: 0.5, pitch: 1.6, at: origin}
+        - {type: drawn, book: wave, color: holy, scale: 4.5, hold: 2, at: origin}
+        - {type: drawn, book: wave, color: set, scale: 4.5, hold: 2, delay: 4, at: origin}
+        - {type: rain, book: pillar, color: holy, scale: 0.8, radius: 3.8, count: 6, over: 8, y: 0, tall: 2.0, hold: 2, at: origin}
+        - {type: drawn, book: flare, color: holy, scale: 1.6, y: 1.2, at: caster}
 
 resonance_hymn:
   class: cantor
@@ -224,6 +334,32 @@ resonance_hymn:
           volume: 0.5
           pitch: 1.2
         - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
+  by_weapon:
+    bellstaff:
+      name: 맡긴 찬가
+      description:
+        - 찬가를 아군 한 명에게 맡긴다. 찬가는 그 사람을 따라다니며 둘레의 아군을 매초 치유하고 공격력을 높인다.
+        - 바라보는 아군이 없으면 자신이 부른다.
+      aim: ally
+      range: 22
+      on_cast:
+        - {type: sound, sound: block.beacon.activate, volume: 0.7, pitch: 1.7, at: caster}
+      actions:
+        - type: zone
+          radius: 6
+          duration: [8, 8, 9, 9, 10]
+          interval: 20
+          at: primary
+          follow: true
+          limit: 1
+          ring: {particle: dust, color: set, size: 1.2, y: 0.2}
+          actions:
+            - {type: heal, coefficient: {base: 0.25, per_rank: 0.03}, percent: 0.01, hit: {particle: heart, count: 1}}
+            - {type: status, who: allies, effect: empower, duration: 2}
+            - {type: sound, sound: block.note_block.chime, volume: 0.5, pitch: 1.4}
+            - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
+            - {type: drawn, book: toll, color: set, scale: 0.8, y: 2.9, hold: 4, stay: 16, at: origin}
+        - {type: drawn, book: aura, color: set, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 20, at: primary}
 
 echo_wave:
   class: cantor
@@ -263,6 +399,30 @@ echo_wave:
     - {type: drawn, book: gust, color: set, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4, delay: 6}
     - {type: drawn, book: streak, color: set, scale: 3.4, length: 12, y: 0.12, hold: 2}
     - {type: drawn, book: wave, color: set, scale: 1.5, y: 1.1, forward: 1, pitch: 90}
+  by_weapon:
+    bellstaff:
+      name: 되울림
+      description:
+        - 앞으로 울림을 보내 적을 밀어낸다.
+        - 울림은 끝에서 되돌아오며 지나온 길의 아군과 자신을 치유한다.
+      actions:
+        - {type: damage, area: {shape: line, length: 12, width: 3}, coefficient: {base: 2.05, per_rank: 0.205}, element: holy, hit: {particle: end_rod, count: 6}}
+        - {type: knockback, area: {shape: line, length: 12, width: 3}, strength: 0.9, vertical: 0.25}
+        - type: delay
+          ticks: 16
+          actions:
+            - {type: heal, area: {shape: line, length: 12, width: 3, include_self: false}, coefficient: {base: 0.5, per_rank: 0.05}, hit: {particle: happy_villager, count: 6}}
+            - {type: heal, target: self, coefficient: {base: 0.3, per_rank: 0.03}, hit: {particle: happy_villager, count: 6}}
+            - {type: sound, sound: block.bell.use, volume: 0.6, pitch: 1.7, at: caster}
+            - {type: drawn, book: gust_b, color: set, scale: 1.7, y: 1.1, ahead: 11, travel: -10, hold: 2, stay: 4, at: origin}
+            - {type: drawn, book: gust_b, color: holy, scale: 1.7, y: 1.1, ahead: 11, travel: -10, hold: 2, stay: 4, delay: 3, at: origin}
+            - {type: drawn, book: streak, color: set, scale: 3.4, length: 12, y: 0.12, hold: 2, at: origin}
+        - {type: sound, sound: entity.warden.sonic_boom, volume: 0.35, pitch: 2.0}
+        - {type: sound, sound: block.bell.use, volume: 0.8, pitch: 1.2}
+        - {type: drawn, book: gust, color: holy, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4}
+        - {type: drawn, book: gust, color: gold, scale: 1.7, y: 1.1, travel: 10, hold: 2, stay: 4, delay: 3}
+        - {type: drawn, book: streak, color: gold, scale: 3.4, length: 12, y: 0.12, hold: 2}
+        - {type: drawn, book: wave, color: holy, scale: 1.5, y: 1.1, forward: 1, pitch: 90}
 
 guardian_totem:
   class: cantor
@@ -310,3 +470,26 @@ guardian_totem:
         - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
         - {type: drawn, book: flare, color: holy, scale: 1.4, y: 2.0, at: origin}
         - {type: drawn, book: pillar, color: set, scale: 1.6, tall: 1.88, y: 0, hold: 2, at: origin}
+  by_weapon:
+    bellstaff:
+      name: 메아리 종탑
+      description:
+        - 지정한 곳에 종탑을 하나 세운다. 아군은 돕고 적은 친다.
+        - 내가 치유할 때마다 종탑도 함께 울려 치유한다.
+      range: 18
+      actions:
+        - type: zone
+          radius: 6
+          duration: [10, 10, 11, 11, 12]
+          interval: 20
+          limit: 1
+          answer: [0.3, 0.32, 0.34, 0.37, 0.4]
+          ring: {particle: dust, color: set, size: 1.3, y: 0.15}
+          display: {model: fx/guardian_totem, material: bell, scale: 1.2, height: 0.6}
+          actions:
+            - {type: heal, coefficient: {base: 0.22, per_rank: 0.025}, percent: 0.01, hit: {particle: happy_villager, count: 2}}
+            - {type: status, who: allies, effect: fortify, duration: 2}
+            - {type: damage, coefficient: {base: 0.47, per_rank: 0.058}, element: holy, hit: {particle: end_rod, count: 3}}
+            - {type: sound, sound: block.bell.use, volume: 0.3, pitch: 2.0}
+            - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
+            - {type: drawn, book: pillar, color: set, scale: 1.4, tall: 1.88, y: 0, hold: 2, at: origin}
