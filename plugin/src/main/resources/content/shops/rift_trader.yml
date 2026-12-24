@@ -76,7 +76,7 @@ rift_trader:
           item: reforge_stone_3
           price: {rift_crystal: 6}
           limit: {amount: 5, per: weekly}
-          requires: {level: 45}
+          requires: {level: 100}
         ruby_5:
           item: gem_ruby_5
           price: {rift_crystal: 8}
