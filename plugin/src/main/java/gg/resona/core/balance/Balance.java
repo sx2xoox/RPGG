@@ -135,6 +135,14 @@ public final class Balance {
         return Math.min(0.75, resist / (resist + denom));
     }
 
+    /** Resistance that stops the same share of a hit as {@code armor} does, at attacker level {@code level}. */
+    public static double resistMatching(double armor, int level) {
+        if (armor <= 0) return 0;
+        double armorDenom = 50.0 * level + 400.0;
+        double resistDenom = 30.0 * Math.min(level, CURVE_BREAK_LEVEL) + 10.0 * Math.max(0, level - CURVE_BREAK_LEVEL) + 200.0;
+        return armor * resistDenom / armorDenom;
+    }
+
     public static double mainStatMultiplier(double mainStat) {
         return 1 + mainStat * 0.004;
     }

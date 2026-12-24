@@ -164,15 +164,15 @@ class DamageFormulaTest {
     void amplifierBuckets() {
         StatSheet s = new StatSheet();
         s.set(Stat.DAMAGE_PERCENT, 0.10);
-        s.set(Stat.PHYSICAL_DAMAGE_PERCENT, 0.20);
-        s.set(Stat.MAGIC_DAMAGE_PERCENT, 0.30);
+        s.set(Stat.WEAPON_DAMAGE_PERCENT, 0.20);
+        s.set(Stat.ARMOR_PENETRATION, 0.10);
         s.set(Stat.FIRE_DAMAGE_PERCENT, 0.05);
         s.set(Stat.SKILL_DAMAGE_PERCENT, 0.15);
         s.set(Stat.ELITE_DAMAGE_PERCENT, 0.25);
-        assertEquals(0.30, DamageFormula.amplifier(s, Element.PHYSICAL, false, false), 1e-9);
-        assertEquals(0.45, DamageFormula.amplifier(s, Element.FIRE, false, false), 1e-9);
-        assertEquals(0.40, DamageFormula.amplifier(s, Element.FROST, false, false), 1e-9);
-        assertEquals(0.70, DamageFormula.amplifier(s, Element.PHYSICAL, true, true), 1e-9);
+        assertEquals(0.45, DamageFormula.amplifier(s, Element.PHYSICAL, false, false), 1e-9);
+        assertEquals(0.35, DamageFormula.amplifier(s, Element.FIRE, false, false), 1e-9);
+        assertEquals(0.30, DamageFormula.amplifier(s, Element.FROST, false, false), 1e-9);
+        assertEquals(0.85, DamageFormula.amplifier(s, Element.PHYSICAL, true, true), 1e-9);
     }
 
     @Test

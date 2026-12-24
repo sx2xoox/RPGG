@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ShieldFamilyBalanceTest {
 
     static final double MIN = 0.75, MAX = 1.0;
+    /** The guardian is the shield's own specialization: against groups the shield may about match the greatsword. */
+    static final double GUARDIAN_AREA_MAX = 1.05;
 
     @Test
     void shieldVariantsExistForTheDefensiveSkills() {
@@ -43,6 +45,7 @@ class ShieldFamilyBalanceTest {
         WeaponFamily great = c.weapon(WeaponType.GREATSWORD);
         WeaponFamily shield = c.weapon(WeaponType.SWORD_SHIELD);
         List<String> report = new ArrayList<>();
+        List<String> bad = new ArrayList<>();
         for (int level : BalanceTable.LEVELS) {
             List<String> specs = new ArrayList<>();
             if (level >= ClassDef.SPEC_LEVEL) specs.addAll(c.specs().keySet());
@@ -50,23 +53,30 @@ class ShieldFamilyBalanceTest {
             DpsSimulator.Gear gear = t.gear(c, level);
             for (String spec : specs) {
                 for (DpsSimulator.Scenario sc : List.of(DpsSimulator.Scenario.SINGLE, DpsSimulator.Scenario.AREA)) {
-                    double g = dps(t, c, great, spec, level, gear, sc);
-                    double s = dps(t, c, shield, spec, level, gear, sc);
+                    // the planner is greedy and may stop at a lesser plan for one family: each gets the better of both plans
+                    List<Map<String, Integer>> plans = List.of(plan(t, c, great, spec, level, gear, sc), plan(t, c, shield, spec, level, gear, sc));
+                    double g = best(t, c, great, spec, level, gear, sc, plans);
+                    double s = best(t, c, shield, spec, level, gear, sc, plans);
                     double ratio = s / g;
                     report.add(String.format("L%d %s %s %.2f", level, spec, sc.id(), ratio));
-                    assertTrue(ratio >= MIN && ratio <= MAX, String.format(
-                            "level %d %s %s: sword_shield %.1f vs greatsword %.1f = %.2f (band %.2f-%.2f) %s",
-                            level, spec, sc.id(), s, g, ratio, MIN, MAX, report));
+                    double max = "guardian".equals(spec) && sc == DpsSimulator.Scenario.AREA ? GUARDIAN_AREA_MAX : MAX;
+                    if (ratio < MIN || ratio > max) bad.add(String.format(
+                            "level %d %s %s: sword_shield %.1f vs greatsword %.1f = %.2f (band %.2f-%.2f)",
+                            level, spec, sc.id(), s, g, ratio, MIN, max));
                 }
             }
         }
+        assertTrue(bad.isEmpty(), () -> bad + " " + report);
         System.out.println("sword_shield / greatsword: " + report);
     }
 
-    private static double dps(BalanceTable t, ClassDef c, WeaponFamily w, String spec, int level, DpsSimulator.Gear gear,
-                              DpsSimulator.Scenario sc) {
-        Map<String, Integer> ranks = TalentPlanner.plan(t.sim, c, w, spec, level, gear, t.content.talents.values(),
-                TalentGraph.Rules.DEFAULT, sc);
-        return t.sim.run(new DpsSimulator.Build(c, w, spec, level, gear, ranks, null), sc).dps();
+    private static Map<String, Integer> plan(BalanceTable t, ClassDef c, WeaponFamily w, String spec, int level, DpsSimulator.Gear gear,
+                                             DpsSimulator.Scenario sc) {
+        return TalentPlanner.plan(t.sim, c, w, spec, level, gear, t.content.talents.values(), TalentGraph.Rules.DEFAULT, sc);
+    }
+
+    private static double best(BalanceTable t, ClassDef c, WeaponFamily w, String spec, int level, DpsSimulator.Gear gear,
+                               DpsSimulator.Scenario sc, List<Map<String, Integer>> plans) {
+        return plans.stream().mapToDouble(p -> t.sim.run(new DpsSimulator.Build(c, w, spec, level, gear, p, null), sc).dps()).max().orElseThrow();
     }
 }

@@ -6,11 +6,11 @@ import java.util.Locale;
 
 /**
  * Damage elements. PHYSICAL is mitigated by {@link Stat#ARMOR}; every other element by its own
- * resistance stat and is boosted by {@link Stat#MAGIC_DAMAGE_PERCENT} plus its element bonus.
+ * resistance stat and is boosted by {@link Stat#WEAPON_DAMAGE_PERCENT} plus its element bonus.
  * Display: lang {@code combat.element.<id>}, glyph {@code icon.element.<id>}, palette color {@code <id>}.
  */
 public enum Element {
-    PHYSICAL(Stat.PHYSICAL_DAMAGE_PERCENT, Stat.ARMOR),
+    PHYSICAL(null, Stat.ARMOR),
     FIRE(Stat.FIRE_DAMAGE_PERCENT, Stat.FIRE_RESISTANCE),
     FROST(Stat.FROST_DAMAGE_PERCENT, Stat.FROST_RESISTANCE),
     LIGHTNING(Stat.LIGHTNING_DAMAGE_PERCENT, Stat.LIGHTNING_RESISTANCE),
@@ -27,7 +27,7 @@ public enum Element {
         this.id = name().toLowerCase(Locale.ROOT);
     }
 
-    /** Element-specific damage bonus stat (PHYSICAL_DAMAGE_PERCENT for physical). */
+    /** Element-specific damage bonus stat; null for physical, which grows through ARMOR_PENETRATION instead. */
     public Stat damageStat() {
         return damageStat;
     }

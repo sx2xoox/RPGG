@@ -3,7 +3,7 @@
 
 implicit_greatsword:
   kind: implicit
-  stat: physical_damage_percent
+  stat: weapon_damage_percent
   tiers:
   - {ilvl: 1, min: 0.034, max: 0.04}
   - {ilvl: 25, min: 0.051, max: 0.06}
@@ -23,7 +23,7 @@ implicit_bow:
 
 implicit_staff:
   kind: implicit
-  stat: magic_damage_percent
+  stat: weapon_damage_percent
   tiers:
   - {ilvl: 1, min: 0.034, max: 0.04}
   - {ilvl: 25, min: 0.051, max: 0.06}
@@ -165,7 +165,7 @@ implicit_chain_sickle:
 
 implicit_war_fan:
   kind: implicit
-  stat: physical_damage_percent
+  stat: weapon_damage_percent
   tiers:
   - {ilvl: 1, min: 0.026, max: 0.03}
   - {ilvl: 25, min: 0.043, max: 0.05}

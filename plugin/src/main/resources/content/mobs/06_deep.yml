@@ -8,6 +8,8 @@ hollow_tendril:
     hurt: {sound: resona:mob.void.hurt}
     death: {sound: resona:mob.void.death}
   level: [70, 78]
+  weakness: holy
+  resist: {void: 0.75}
   hp: 1.1
   damage: 1.15
   aggro: 12
@@ -18,8 +20,6 @@ hollow_tendril:
     death: fade
     parts:
       - {model: mob_body/remake/hollow_tendril, at: [0, 0.7487, 0.0], scale: 1.4974, walk: [mob_body/remake/hollow_tendril_a, mob_body/remake/hollow_tendril_b], attack: mob_body/remake/hollow_tendril_atk}
-  resist: {void: 0.5}
-  weakness: holy
   aura: {particle: reverse_portal, count: 2, spread: 0.5, speed: 0.02}
   loot: zone_deep_normal
   abilities:
@@ -35,6 +35,8 @@ abyss_priest:
     hurt: {sound: resona:mob.priest.hurt}
     death: {sound: resona:mob.priest.death}
   level: [72, 82]
+  weakness: holy
+  resist: {void: 0.85}
   hp: 0.95
   damage: 1.15
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
@@ -44,8 +46,6 @@ abyss_priest:
     shadow: 0.45
     parts:
       - {model: mob_body/remake/abyss_priest, at: [0, 0.5782, 0.0], scale: 1.1563, walk: [mob_body/remake/abyss_priest_a, mob_body/remake/abyss_priest_b], attack: mob_body/remake/abyss_priest_atk}
-  resist: {void: 0.6}
-  weakness: holy
   loot: zone_deep_normal
   abilities:
     - {id: dark_mending, type: heal_allies, cooldown: 16, cast: 1.5, radius: 10, heal: 0.12}
@@ -60,6 +60,8 @@ hollow_crawler:
     hurt: {sound: resona:mob.chitin.hurt}
     death: {sound: resona:mob.chitin.death}
   level: [70, 80]
+  weakness: fire
+  resist: {void: 0.85}
   hp: 1.0
   damage: 1.1
   scale: 1.3
@@ -70,8 +72,6 @@ hollow_crawler:
     shadow: 0.7
     parts:
       - {model: mob_body/remake/hollow_crawler, at: [0, 0.4, 0.0], scale: 0.8, walk: [mob_body/remake/hollow_crawler_a, mob_body/remake/hollow_crawler_b], attack: mob_body/remake/hollow_crawler_atk}
-  resist: {void: 0.6}
-  weakness: holy
   loot: zone_deep_normal
   abilities:
     - {id: void_leap, type: leap_slam, element: void, cooldown: 12, cast: 1.0, radius: 3, coefficient: 1.5, range: [4, 12]}
@@ -87,6 +87,8 @@ null_ooze:
     death: {sound: resona:mob.ooze.death, pitch: 0.85}
   size: 3
   level: [72, 80]
+  weakness: lightning
+  resist: {void: 0.75, physical: 0.85}
   hp: 1.1
   damage: 1.0
   codex: aberration
@@ -97,8 +99,6 @@ null_ooze:
     death: fade
     parts:
       - {model: mob_body/remake/null_ooze, at: [0, 0.18, 0.0], scale: 0.36, attack: mob_body/remake/null_ooze_atk}
-  resist: {void: 0.5, physical: 0.85}
-  weakness: holy
   aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
   loot: zone_deep_normal
   lore:
@@ -112,6 +112,7 @@ entranced_miner:
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.02}
     death: {sound: resona:mob.ghoul.death, pitch: 1.02}
   level: [70, 79]
+  weakness: void
   hp: 1.15
   damage: 1.1
   codex: undead
@@ -120,7 +121,6 @@ entranced_miner:
     shadow: 0.45
     parts:
       - {model: mob_body/remake/entranced_miner, at: [0, 0.5843, 0.0], scale: 1.1685, walk: [mob_body/remake/entranced_miner_a, mob_body/remake/entranced_miner_b], attack: mob_body/remake/entranced_miner_atk}
-  weakness: holy
   loot: zone_deep_normal
   lore:
     - "조금만 더 파면 종소리가 들린다고 했다. 동료들은 그 말 듣고 먼저 올라갔다."
@@ -133,6 +133,8 @@ hollow_boar:
     hurt: {sound: resona:mob.boar.hurt, pitch: 0.85}
     death: {sound: resona:mob.boar.death, pitch: 0.85}
   level: [74, 84]
+  weakness: frost
+  resist: {void: 0.85}
   hp: 1.3
   damage: 1.15
   codex: beast
@@ -141,7 +143,6 @@ hollow_boar:
     shadow: 0.7
     parts:
       - {model: mob_body/remake/hollow_boar, at: [0, 0.425, 0.0], scale: 0.85, walk: [mob_body/remake/hollow_boar_a, mob_body/remake/hollow_boar_b], attack: mob_body/remake/hollow_boar_atk}
-  resist: {void: 0.7}
   loot: zone_deep_normal
   abilities:
     - {id: abyss_gore, type: charge, cooldown: 10, cast: 1.0, coefficient: 1.6, length: 12, speed: 1.1, knockback: 1.3, range: [4, 14]}
@@ -156,11 +157,11 @@ abyss_archer:
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.07}
     death: {sound: resona:mob.ghoul.death, pitch: 1.07}
   level: [76, 85]
+  weakness: lightning
   hp: 0.85
   damage: 1.15
   attack: {style: ranged, element: void, range: 16, interval: 1.8}
   codex: undead
-  weakness: holy
   loot: zone_deep_normal
   lore:
     - "화살이 땅에 박히면 구멍이 생긴다. 구멍은 화살보다 깊다."
@@ -180,6 +181,8 @@ abyss_hierarch:
     death: {sound: resona:mob.priest.death, pitch: 0.9}
   rank: elite
   level: [80, 85]
+  weakness: fire
+  resist: {void: 0.75}
   hp: 1.1
   damage: 1.2
   scale: 1.3
@@ -191,8 +194,6 @@ abyss_hierarch:
     plate_lift: 0.4
     parts:
       - {model: mob_body/remake/abyss_hierarch, at: [0, 0.5615, 0.0], scale: 1.1229, walk: [mob_body/remake/abyss_hierarch_a, mob_body/remake/abyss_hierarch_b], attack: mob_body/remake/abyss_hierarch_atk}
-  resist: {void: 0.5}
-  weakness: holy
   loot: zone_deep_elite
   gold: [60, 100]
   abilities:
@@ -210,6 +211,8 @@ tendril_mass:
     death: {sound: resona:mob.void.death, pitch: 0.85}
   rank: elite
   level: [80, 85]
+  weakness: holy
+  resist: {void: 0.75}
   hp: 1.25
   damage: 1.2
   scale: 1.6
@@ -220,8 +223,6 @@ tendril_mass:
     death: fade
     parts:
       - {model: mob_body/remake/tendril_mass, at: [0, 0.4793, 0.0], scale: 0.9586, walk: [mob_body/remake/tendril_mass_a, mob_body/remake/tendril_mass_b], attack: mob_body/remake/tendril_mass_atk}
-  resist: {void: 0.4}
-  weakness: holy
   aura: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.02}
   loot: zone_deep_elite
   gold: [60, 100]
@@ -238,6 +239,8 @@ devourer_amur:
   entity: ravager
   rank: boss
   level: [85, 85]
+  weakness: holy
+  resist: {void: 0.75}
   hp: 1.0
   damage: 1.0
   scale: 1.5
@@ -247,8 +250,6 @@ devourer_amur:
     shadow: 1.6
     parts:
       - {model: mob_body/remake/devourer_amur, at: [0, 0.425, 0.0], scale: 0.85, walk: [mob_body/remake/devourer_amur_a, mob_body/remake/devourer_amur, mob_body/remake/devourer_amur_b, mob_body/remake/devourer_amur], attack: mob_body/remake/devourer_amur_atk}
-  resist: {void: 0.5}
-  weakness: holy
   loot: zone_deep_boss
   gold: [300, 480]
   sounds:

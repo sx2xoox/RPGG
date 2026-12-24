@@ -548,3 +548,43 @@ syn_arc_slow_doom:
     - type: cooldown
       skills: [meteor]
       per_rank: 0.15
+
+# 공명 속성 특성: 고른 속성에 맞춰 효과가 바뀐다(docs/modules/clazz.md 공명 속성).
+arc_attuned_spell:
+  class: arcanist
+  name: 한 줄기 공부
+  flavor: 여러 책을 덮고 한 권만 폈다.
+  category: mastery
+  tier: 6
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      area: true
+      when: {target_status: attribute}
+      per_rank: 0.035
+
+arc_deep_study:
+  class: arcanist
+  name: 깊은 탐구
+  flavor: 밑줄을 긋다 보니 책장이 까매졌다.
+  category: mastery
+  tier: 8
+  column: 2
+  max_rank: 2
+  effects:
+    - type: attribute_power
+      per_rank: 0.15
+
+arc_critical_mass:
+  class: arcanist
+  name: 임계점
+  flavor: 넘치기 직전이 제일 조용하다.
+  category: keystone
+  tier: 10
+  column: 2
+  max_rank: 1
+  requires: {arc_deep_study: 1}
+  effects:
+    - type: attribute_burst
+      per_rank: 0.6

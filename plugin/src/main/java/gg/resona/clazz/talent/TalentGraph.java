@@ -238,6 +238,10 @@ public final class TalentGraph {
                 }
                 case TalentEffect.StatBonus s -> {
                 }
+                case TalentEffect.AttributePower a -> {
+                }
+                case TalentEffect.AttributeBurst a -> {
+                }
             }
         }
         return out;

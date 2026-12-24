@@ -149,7 +149,7 @@ public final class DamageEngine {
         StatSheet ts = t.stats();
         Element el = r.element();
         double defense = ts.get(el.defenseStat()) * status.defenseMultiplier(te);
-        double taken = status.takenMultiplier(te);
+        double taken = status.takenMultiplier(te) * t.elementTaken(el);
         if (t.weakness() == el) taken *= 1 + cfg.weaknessBonus();
         double dr = ts.get(Stat.DAMAGE_REDUCTION);
         double dodge = ts.get(Stat.DODGE_CHANCE);

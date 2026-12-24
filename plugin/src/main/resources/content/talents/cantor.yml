@@ -545,3 +545,42 @@ syn_cnt_guardian_bell:
     - type: damage_taken
       when: {self_status: shield}
       per_rank: 0.12
+
+# 공명 속성 특성: 고른 속성에 맞춰 효과가 바뀐다(docs/modules/clazz.md 공명 속성).
+cnt_attuned_toll:
+  class: cantor
+  name: 한결같은 종소리
+  flavor: 같은 음을 오래 치면 듣는 쪽도 함께 떨린다.
+  category: mastery
+  tier: 6
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: attribute}
+      per_rank: 0.03
+
+cnt_resounding_faith:
+  class: cantor
+  name: 울려 퍼지는 믿음
+  flavor: 작게 시작한 기도가 골짜기를 채운다.
+  category: mastery
+  tier: 8
+  column: 2
+  max_rank: 2
+  effects:
+    - type: attribute_power
+      per_rank: 0.15
+
+cnt_final_note:
+  class: cantor
+  name: 마지막 음
+  flavor: 종이 멎는 순간 가장 크게 들린다.
+  category: keystone
+  tier: 10
+  column: 2
+  max_rank: 1
+  requires: {cnt_resounding_faith: 1}
+  effects:
+    - type: attribute_burst
+      per_rank: 0.6

@@ -25,8 +25,8 @@ public enum Stat {
     WEAPON_DAMAGE_MIN(Category.OFFENSE, Format.FLAT),
     WEAPON_DAMAGE_MAX(Category.OFFENSE, Format.FLAT),
     DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),
-    PHYSICAL_DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),
-    MAGIC_DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),
+    /** Bonus on every hit made with the weapon, whatever its element. */
+    WEAPON_DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),
     FIRE_DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),
     FROST_DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),
     LIGHTNING_DAMAGE_PERCENT(Category.OFFENSE, Format.PERCENT),

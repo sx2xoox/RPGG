@@ -547,3 +547,42 @@ syn_skr_fire_rain:
       skills: [arrow_rain]
       when: {target_status: burn}
       per_rank: 0.25
+
+# 공명 속성 특성: 고른 속성에 맞춰 효과가 바뀐다(docs/modules/clazz.md 공명 속성).
+skr_attuned_tip:
+  class: seeker
+  name: 촉에 먹인 기운
+  flavor: 멀리 날아간 화살일수록 촉에 먹인 것이 진하다.
+  category: mastery
+  tier: 6
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: attribute, min_distance: 9}
+      per_rank: 0.035
+
+skr_long_echo:
+  class: seeker
+  name: 오래 가는 상처
+  flavor: 뽑아내도 기운은 남는다.
+  category: mastery
+  tier: 8
+  column: 2
+  max_rank: 2
+  effects:
+    - type: attribute_power
+      per_rank: 0.15
+
+skr_ripe_target:
+  class: seeker
+  name: 다 익은 과녁
+  flavor: 기다렸다가, 딱 한 발.
+  category: keystone
+  tier: 10
+  column: 2
+  max_rank: 1
+  requires: {skr_long_echo: 1}
+  effects:
+    - type: attribute_burst
+      per_rank: 0.6

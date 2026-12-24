@@ -149,7 +149,7 @@ ui:
       capped: "<c:warning>  └ 최대치 도달</c:warning>"
       crit_damage: "<c:dim>  └ 치명타 시 피해 배율 (기본 <base>)</c:dim>"
       attack_speed: "<c:dim>  └ 기본 공격 속도 증가 · 민첩 <dex> 포함</c:dim>"
-      penetration: "<c:dim>  └ 대상의 방어 · 원소 저항 <pct> 무시</c:dim>"
+      penetration: "<c:dim>  └ 대상의 방어 · 원소 저항 <pct> 무시 · 물리 피해 +<physical></c:dim>"
       life_steal: "<c:dim>  └ 준 피해의 <pct>만큼 생명력 회복</c:dim>"
       armor_same: "<c:dim>  └ 같은 레벨 적의 물리 피해 <c:text><pct></c:text> 감소</c:dim>"
       armor_hard: "<c:dim>  └ <gap>레벨 높은 적의 물리 피해 <c:text><pct></c:text> 감소</c:dim>"
@@ -161,7 +161,7 @@ ui:
       health_regen: "<c:dim>  └ 초당 회복 · 전투 중 <combat></c:dim>"
       mana_parts: "<c:dim>  └ 기본 <base> + 지능 <int> + 정신 <spi> + 장비 등 <flat></c:dim>"
       mana_regen: "<c:dim>  └ 초당 회복 · 정신 <spi> 포함</c:dim>"
-      element_total: "<c:dim>  └ 전체·마법 피해와 합산 <c:text><pct></c:text></c:dim>"
+      element_total: "<c:dim>  └ 피해 증가·무기 피해와 합산 <c:text><pct></c:text></c:dim>"
       resist: "<c:dim>  └ 같은 레벨 적의 해당 원소 피해 <c:text><pct></c:text> 감소</c:dim>"
       move_speed: "<c:dim>  └ 적용 범위 <min> ~ +<max></c:dim>"
       cooldown: "<c:dim>  └ 정신 <spi> 포함 · 최대 <cap></c:dim>"
@@ -178,7 +178,7 @@ ui:
       spi_cooldown: "<c:dim>  └ 재사용 대기시간 감소 +<pct></c:dim>"
       no_effect: "<c:dim>  └ 직업 주 능력치가 아니라 추가 효과 없음</c:dim>"
     note:
-      expected: "<c:muted>기대 피해 배율</c:muted> <c:text>물리 ×<physical> · 마법 ×<magic></c:text>"
+      expected: "<c:muted>기대 피해 배율</c:muted> <c:text>×<factor></c:text>"
       expected_hit: "<c:muted>기본 공격 평균 피해</c:muted> <c:text><hit></c:text> <c:dim>(방어 없는 같은 레벨 적)</c:dim>"
       ehp: "<c:muted>유효 생명력</c:muted> <c:text><ehp></c:text> <c:dim>(같은 레벨 적의 물리 피해 기준)</c:dim>"
     portrait:

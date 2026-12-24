@@ -13,14 +13,14 @@ rift_millstone:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: lightning
+  resist: {physical: 0.85}
   hp: 1.0
   damage: 1.0
   defense: 1.2
   scale: 1.35
   speed: 0.9
   codex: construct
-  resist: {physical: 0.85}
-  weakness: lightning
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -70,14 +70,14 @@ rift_winch:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: frost
+  resist: {physical: 0.85}
   hp: 1.0
   damage: 1.0
   defense: 1.25
   scale: 1.3
   speed: 0.85
   codex: construct
-  resist: {physical: 0.8}
-  weakness: lightning
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -126,14 +126,14 @@ rift_mirror_tailor:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: physical
+  resist: {lightning: 0.85}
   hp: 0.95
   damage: 1.05
   defense: 1.0
   scale: 1.6
   speed: 1.0
   codex: construct
-  resist: {lightning: 0.7}
-  weakness: physical
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -182,14 +182,14 @@ rift_crypt_warden:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: fire
+  resist: {frost: 0.75}
   hp: 1.05
   damage: 1.0
   defense: 1.2
   scale: 1.75
   speed: 0.9
   codex: undead
-  resist: {frost: 0.5}
-  weakness: fire
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -238,14 +238,14 @@ rift_sluice_root:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: fire
+  resist: {physical: 0.85, frost: 0.85}
   hp: 1.05
   damage: 0.95
   defense: 1.1
   scale: 1.35
   speed: 0.8
   codex: elemental
-  resist: {physical: 0.9, frost: 0.8}
-  weakness: fire
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -294,14 +294,14 @@ rift_choir_conductor:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: holy
+  resist: {void: 0.75}
   hp: 0.95
   damage: 1.05
   defense: 1.0
   scale: 1.7
   speed: 0.95
   codex: cultist
-  resist: {void: 0.5}
-  weakness: holy
   loot: rift_guardian
   gold: [120, 200]
   attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
@@ -351,14 +351,14 @@ rift_tongueless_bell:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: void
+  resist: {physical: 0.85}
   hp: 1.05
   damage: 1.0
   defense: 1.3
   scale: 1.3
   speed: 0.9
   codex: construct
-  resist: {void: 0.6, physical: 0.85}
-  weakness: holy
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -406,14 +406,14 @@ rift_veil_fold:
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
+  weakness: lightning
+  resist: {void: 0.75}
   hp: 1.0
   damage: 1.0
   defense: 1.0
   scale: 1.6
   speed: 0.95
   codex: aberration
-  resist: {void: 0.4}
-  weakness: holy
   loot: rift_guardian
   gold: [120, 200]
   sounds:
@@ -463,14 +463,14 @@ tailor_reflection:
   entity: husk
   tags: [summoned]
   level: [70, 70]
+  weakness: physical
+  resist: {lightning: 0.85}
   hp: 0.3
   damage: 0.6
   defense: 0.6
   scale: 1.05
   speed: 1.1
   codex: construct
-  resist: {lightning: 0.7}
-  weakness: physical
   loot: rift_normal
   sounds:
     ambient: {sound: resona:mob.glass.ambient, pitch: 1.3}

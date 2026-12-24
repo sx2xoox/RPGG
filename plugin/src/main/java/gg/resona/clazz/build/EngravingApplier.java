@@ -73,12 +73,24 @@ public final class EngravingApplier {
 
     // ------------------------------------------------------------------ element
 
-    private static void element(Work w, EngravingChange.ElementSwap s) {
+    /** A skill turned over to another element as a whole; {@code lines} are appended to its description. */
+    static SkillDef recolored(SkillDef def, EngravingChange.ElementSwap s, List<String> lines) {
+        Work w = new Work(def);
+        element(w, s);
+        List<String> desc = new ArrayList<>(def.description());
+        if (lines != null) desc.addAll(lines);
+        return new SkillDef(def.id(), def.classId(), def.spec(), def.name(), List.copyOf(desc), def.icon(), def.material(),
+                def.level(), def.rankStep(), w.cost, w.cooldown, w.castTime, def.castSlow(), w.aim, w.range, w.delivery,
+                w.onCast, w.actions, def.tags(), Map.of());
+    }
+
+    /** Turns one action over to the swap's element; {@code basics} also touches basic-attack damage. */
+    static UnaryOperator<SkillAction> elementLeaf(EngravingChange.ElementSwap s, boolean basics) {
         Element el = s.element();
         Map<String, String> st = s.statuses() == null ? Map.of() : s.statuses();
-        UnaryOperator<SkillAction> leaf = a -> switch (a) {
+        return a -> switch (a) {
             case SkillAction.Damage d -> new SkillAction.Damage(d.selector(), d.coefficient(),
-                    el != null && !d.basic() ? el : d.element(), d.dot(), d.canCrit(), d.ignoreArmor(), d.basic(), ElementFx.hit(d.hit(), el));
+                    el != null && (basics || !d.basic()) ? el : d.element(), d.dot(), d.canCrit(), d.ignoreArmor(), d.basic(), ElementFx.hit(d.hit(), el));
             case SkillAction.Status x -> new SkillAction.Status(x.selector(), st.getOrDefault(x.effect(), x.effect()), x.duration(),
                     x.stacks(), x.chance(), ElementFx.hit(x.hit(), el), x.stacksFrom());
             case SkillAction.RemoveStatus r -> new SkillAction.RemoveStatus(r.selector(), st.getOrDefault(r.effect(), r.effect()), r.stacks());
@@ -98,6 +110,11 @@ public final class EngravingApplier {
             case SkillAction.Delay d -> new SkillAction.Delay(d.ticks(), d.telegraphRadius(), ElementFx.particle(d.telegraph(), el), d.actions());
             default -> a;
         };
+    }
+
+    private static void element(Work w, EngravingChange.ElementSwap s) {
+        Element el = s.element();
+        UnaryOperator<SkillAction> leaf = elementLeaf(s, false);
         w.actions = mapAll(w.actions, leaf);
         w.onCast = mapAll(w.onCast, leaf);
         w.delivery = mapDelivery(w.delivery, leaf);

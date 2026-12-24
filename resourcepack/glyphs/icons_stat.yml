@@ -17,8 +17,7 @@ glyphs:
   icon.stat.weapon_damage_min: {sprite: icon/stat/weapon_damage_min, preview_group: icon.stat}
   icon.stat.weapon_damage_max: {sprite: icon/stat/weapon_damage_max, preview_group: icon.stat}
   icon.stat.damage_percent: {sprite: icon/stat/damage_percent, preview_group: icon.stat}
-  icon.stat.physical_damage_percent: {sprite: icon/element/physical, preview_group: icon.stat}
-  icon.stat.magic_damage_percent: {sprite: icon/stat/magic_damage_percent, preview_group: icon.stat}
+  icon.stat.weapon_damage_percent: {sprite: icon/stat/weapon_damage, preview_group: icon.stat}
   icon.stat.fire_damage_percent: {sprite: icon/element/fire, preview_group: icon.stat}
   icon.stat.frost_damage_percent: {sprite: icon/element/frost, preview_group: icon.stat}
   icon.stat.lightning_damage_percent: {sprite: icon/element/lightning, preview_group: icon.stat}

@@ -22,6 +22,17 @@ combat:
     freeze:
       name: 빙결
       desc: "<c:muted>얼어붙어 이동·공격·스킬 불가</c:muted>"
+    erosion:
+      name: 침식
+      desc: "<c:muted>주는 피해 <c:void>-<value></c:void>. 중첩 <c:text><stacks>/<max></c:text></c:muted>"
+    brand:
+      name: 성흔
+      desc: "<c:muted>받는 피해 <c:holy>+<value></c:holy>. 중첩 <c:text><stacks>/<max></c:text></c:muted>"
+    ward:
+      name: 성광 보호막
+      desc: "<c:muted>피해 <c:holy><value></c:holy> 흡수</c:muted>"
+    attribute:
+      name: 속성 효과
     shock:
       name: 감전
       desc: "<c:muted>받는 피해 <c:lightning>+<value></c:lightning></c:muted>"

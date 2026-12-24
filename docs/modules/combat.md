@@ -40,7 +40,7 @@ base  *= coefficient
 경감:  (1 − armorReduction 또는 resistReduction(관통 적용, 공격자 레벨 기준))
 레벨 차: × levelDiffDamageFactor
 변동:  × 0.95..1.05
-배율:  × 공격자 dealt(강화/약화) × 대상 taken(감전, 약점 원소 +25%)
+배율:  × 공격자 dealt(강화/약화) × 대상 taken(감전·성흔, 몬스터 저항 `resist`, 약점 원소 +25%)
 피해 감소(DR) 최대 90%, 단일 피해 상한 1e15, 회피 상한 75%
 ```
 

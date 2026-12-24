@@ -108,7 +108,7 @@ public final class EngravingMenu extends Menu {
         b.blankLine();
         for (String line : e.description()) b.lore(LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), LoreWrap.WIDTH, false));
         b.blankLine();
-        SkillDef preview = service.engraved(skills.engine().variant(session, skill), e);
+        SkillDef preview = service.preview(session, skills.engine().variant(session, skill), e);
         b.lore(LoreWrap.wrapAll(SkillDescriber.effects(preview, rank(), false, id -> Messages.raw("combat.effect." + id + ".name"))));
         b.blankLine();
         if (!unlocked) {

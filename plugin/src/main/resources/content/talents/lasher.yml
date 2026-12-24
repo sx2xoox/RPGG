@@ -557,3 +557,42 @@ syn_lsh_crack_thunder:
       skills: [thunderclap]
       when: {target_status: shock}
       per_rank: 0.2
+
+# 공명 속성 특성: 고른 속성에 맞춰 효과가 바뀐다(docs/modules/clazz.md 공명 속성).
+lsh_attuned_lash:
+  class: lasher
+  name: 감긴 자리
+  flavor: 두 번 감긴 자리는 스치기만 해도 쓰리다.
+  category: mastery
+  tier: 6
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: attribute, target_stacks: 2}
+      per_rank: 0.02
+
+lsh_lingering_sting:
+  class: lasher
+  name: 가시지 않는 얼얼함
+  flavor: 맞은 놈은 한참 뒤에야 비명을 지른다.
+  category: mastery
+  tier: 8
+  column: 2
+  max_rank: 2
+  effects:
+    - type: attribute_power
+      per_rank: 0.15
+
+lsh_snap_point:
+  class: lasher
+  name: 툭 끊기는 소리
+  flavor: 당길 만큼 당겼으면 놓을 차례다.
+  category: keystone
+  tier: 10
+  column: 2
+  max_rank: 1
+  requires: {lsh_lingering_sting: 1}
+  effects:
+    - type: attribute_burst
+      per_rank: 0.6

@@ -31,7 +31,7 @@ public final class KeystoneMath {
     }
 
     /**
-     * The element whose damage bonus stat is highest, or null when no element has a positive bonus or two share the
+     * The element gear strengthens most (physical through armor penetration), or null when no element has a positive bonus or two share the
      * top value (no clear specialisation).
      */
     public static Element dominant(ToDoubleFunction<Stat> stats) {
@@ -39,7 +39,8 @@ public final class KeystoneMath {
         double top = 0;
         boolean tie = false;
         for (Element e : Element.values()) {
-            double v = stats.applyAsDouble(e.damageStat());
+            double v = e.isMagic() ? stats.applyAsDouble(e.damageStat())
+                    : stats.applyAsDouble(Stat.ARMOR_PENETRATION) * gg.resona.combat.engine.DamageFormula.PHYSICAL_PENETRATION_BONUS;
             if (v > top + 1e-9) {
                 best = e;
                 top = v;

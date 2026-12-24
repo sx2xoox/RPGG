@@ -289,7 +289,7 @@ unique_dune_thunder_2:
 
 unique_mire_reaper_1:
   kind: unique
-  stat: physical_damage_percent
+  stat: weapon_damage_percent
   tiers:
   - {ilvl: 55, min: 0.208, max: 0.245}
   - {ilvl: 70, min: 0.253, max: 0.297}

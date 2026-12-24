@@ -90,6 +90,9 @@ public final class SkillMenu extends Menu {
             else if (c == CrossSlot.Click.UNPICK) picked = null;
             if (c != CrossSlot.Click.OPENED) refresh();
         }));
+        if (skills.builds() != null) set(48, Button.of(gg.resona.clazz.build.AttributeMenu.button(session, skills.builds()), ctx -> {
+            if (alive()) new gg.resona.clazz.build.AttributeMenu(viewer, session, skills.builds(), this::reopen).open();
+        }));
         set(50, Button.of(talentsIcon(), ctx -> {
             if (alive()) classes.openTalentMenu(viewer, this::reopen);
         }));

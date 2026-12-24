@@ -37,7 +37,7 @@ class MobLogicTest {
     void healthFollowsBalanceTimesMultipliers() {
         for (int level : new int[]{1, 12, 40, 100}) {
             for (MobRank rank : MobRank.values()) {
-                StatSheet s = MobStats.build(level, rank, 1.5, 1, 1, Map.of(), 2.0, 1);
+                StatSheet s = MobStats.build(level, rank, 1.5, 1, 1, 2.0, 1);
                 assertEquals(Balance.mobHealth(level, rank, 3.0), s.get(Stat.MAX_HEALTH), 1e-6, level + " " + rank);
             }
         }
@@ -47,28 +47,43 @@ class MobLogicTest {
     void damageAndRanksScaleMonotonically() {
         double prev = 0;
         for (int level = 1; level <= 100; level++) {
-            double avg = MobStats.averageDamage(MobStats.build(level, MobRank.NORMAL, 1, 1, 1, Map.of(), 1, 1));
+            double avg = MobStats.averageDamage(MobStats.build(level, MobRank.NORMAL, 1, 1, 1, 1, 1));
             assertTrue(avg > prev, "level " + level);
             prev = avg;
         }
         double lastHp = 0;
         for (MobRank rank : MobRank.values()) {
-            double hp = MobStats.build(50, rank, 1, 1, 1, Map.of(), 1, 1).get(Stat.MAX_HEALTH);
+            double hp = MobStats.build(50, rank, 1, 1, 1, 1, 1).get(Stat.MAX_HEALTH);
             assertTrue(hp > lastHp, rank.name());
             lastHp = hp;
         }
-        double base = MobStats.averageDamage(MobStats.build(30, MobRank.ELITE, 1, 1, 1, Map.of(), 1, 1));
-        double scaled = MobStats.averageDamage(MobStats.build(30, MobRank.ELITE, 1, 1.2, 1, Map.of(), 1, 1.5));
+        double base = MobStats.averageDamage(MobStats.build(30, MobRank.ELITE, 1, 1, 1, 1, 1));
+        double scaled = MobStats.averageDamage(MobStats.build(30, MobRank.ELITE, 1, 1.2, 1, 1, 1.5));
         assertEquals(base * 1.8, scaled, base * 1e-9);
     }
 
+    /** Every monster has one weakness, no element is left out of a region file and the five share them about equally. */
     @Test
-    void resistanceMultipliesTheElementDefense() {
-        StatSheet plain = MobStats.build(40, MobRank.NORMAL, 1, 1, 1, Map.of(), 1, 1);
-        StatSheet fireproof = MobStats.build(40, MobRank.NORMAL, 1, 1, 1, Map.of(Element.FIRE, 3.0, Element.FROST, 0.0), 1, 1);
-        assertEquals(plain.get(Element.FIRE.defenseStat()) * 3, fireproof.get(Element.FIRE.defenseStat()), 1e-9);
-        assertEquals(0, fireproof.get(Element.FROST.defenseStat()), 1e-9);
-        assertEquals(plain.get(Element.VOID.defenseStat()), fireproof.get(Element.VOID.defenseStat()), 1e-9);
+    void weaknessesAreSpreadOverTheElements() throws Exception {
+        java.util.Map<Element, Integer> total = new java.util.EnumMap<>(Element.class);
+        for (String f : java.util.List.of("01_fields", "02_rustwood", "03_dunes", "04_tundra", "05_mire", "06_deep", "07_belfry", "08_world_bosses")) {
+            java.util.Set<Element> here = java.util.EnumSet.noneOf(Element.class);
+            var y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                    new java.io.File("src/main/resources/content/mobs/" + f + ".yml"));
+            for (String id : y.getKeys(false)) {
+                String w = y.getString(id + ".weakness");
+                org.junit.jupiter.api.Assertions.assertNotNull(w, id + " has no weakness");
+                Element e = Element.valueOf(w.toUpperCase(java.util.Locale.ROOT));
+                org.junit.jupiter.api.Assertions.assertFalse(y.contains(id + ".resist." + w), id + " resists its own weakness");
+                here.add(e);
+                total.merge(e, 1, Integer::sum);
+            }
+            here.remove(Element.PHYSICAL);
+            assertEquals(5, here.size(), f + " lacks an element: " + here);
+        }
+        total.remove(Element.PHYSICAL);
+        int max = java.util.Collections.max(total.values()), min = java.util.Collections.min(total.values());
+        assertTrue(max - min <= 4, total.toString());
     }
 
     // ------------------------------------------------------------------ xp / gold

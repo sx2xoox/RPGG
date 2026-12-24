@@ -121,7 +121,7 @@ bandit_captain:
   leash: 32                    # 귀환 거리. 기본 32, 보스 48
   knockback_resist: 0.3        # 기본: 일반 0, 정예 0.3, 용사 0.5, 보스 1.0
   attack: melee                # 또는 {style: melee|ranged|caster, element, range, interval, model}
-  resist: {fire: 0.5}          # 원소별 저항 배율(1 = 기본, 0.5 = 절반, 0 = 무효)
+  resist: {fire: 0.5}          # 원소별 받는 피해 배율(1 = 기본, 0.75 = 25% 덜 받음). 약점과 겹치지 않게
   weakness: frost              # 약점 원소(전투 모듈 규칙)
   equipment:
     main_hand: {material: iron_axe, model: mob/bandit_cleaver}   # 또는 {item: <item id>} / {material, dye: "#rrggbb"}

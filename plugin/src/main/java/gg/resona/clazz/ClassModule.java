@@ -197,6 +197,7 @@ public final class ClassModule implements RpgModule, Listener {
             }
         });
 
+        combat.basicElement(engine::attribute);
         combat.mainStatResolver(s -> classes.mainStat(s.classId()));
         plugin.stats().register((s, acc) -> {
             ClassDef c = classReg.find(s.classId()).orElse(null);
@@ -210,6 +211,7 @@ public final class ClassModule implements RpgModule, Listener {
         pm.registerEvents(select, plugin);
         pm.registerEvents(stance, plugin);
         pm.registerEvents(talentListener, plugin);
+        pm.registerEvents(new gg.resona.clazz.build.AttributeListener(plugin, combat, talents, engine), plugin);
         pm.registerEvents(swing, plugin);
         pm.registerEvents(mastery, plugin);
         pm.registerEvents(new gg.resona.clazz.engine.GuardListener(plugin.sessions(), engine.executor()), plugin);
@@ -222,6 +224,7 @@ public final class ClassModule implements RpgModule, Listener {
         plugin.commands().register(cmd.talentsCommand(), "특성 창 열기", "talents");
         plugin.commands().register(cmd.specCommand(), "전직 선택 창 열기", "spec");
         plugin.commands().register(new gg.resona.clazz.build.BuildCommand(plugin, skills, builds).admin(), "RESONA 각인·교차 관리", "rbuild");
+        plugin.commands().register(new gg.resona.clazz.build.BuildCommand(plugin, skills, builds).attributeCommand(), "공명 속성 창 열기", "resonance");
 
         plugin.services().register(ClassService.class, classes);
         plugin.services().register(SkillService.class, skills);
@@ -293,7 +296,9 @@ public final class ClassModule implements RpgModule, Listener {
                 Math.max(0, cfg.getLong("engravings.swap-gold-base", d.swapGoldBase())),
                 Math.max(0, cfg.getLong("engravings.swap-gold-per-level", d.swapGoldPerLevel())),
                 Math.clamp(cfg.getDouble("engravings.shrine-radius", d.shrineRadius()), 2, 32),
-                lim, Math.clamp(cfg.getInt("engravings.mastery-level-gap", d.masteryLevelGap()), 0, 100));
+                lim, Math.clamp(cfg.getInt("engravings.mastery-level-gap", d.masteryLevelGap()), 0, 100),
+                Math.clamp(cfg.getInt("attribute.unlock-level", d.attributeLevel()), 1, Balance.MAX_LEVEL),
+                Math.max(0, cfg.getLong("attribute.swap-gold-per-level", d.attributeGoldPerLevel())));
     }
 
     private static StanceController.Config stanceConfig(YamlConfiguration cfg) {

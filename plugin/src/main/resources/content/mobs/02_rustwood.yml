@@ -8,6 +8,8 @@ rust_golem:
     hurt: {sound: resona:mob.rust.hurt}
     death: {sound: resona:mob.rust.death}
   level: [13, 20]
+  weakness: lightning
+  resist: {physical: 0.85}
   hp: 1.5
   damage: 1.1
   defense: 1.4
@@ -15,8 +17,6 @@ rust_golem:
   scale: 0.75
   aggro: 8
   codex: construct
-  weakness: lightning
-  resist: {physical: 0.85}
   body:
     hide_base: true
     shadow: 0.7
@@ -34,6 +34,7 @@ cog_spider:
     hurt: {sound: resona:mob.clockwork.hurt}
     death: {sound: resona:mob.clockwork.death}
   level: [12, 20]
+  weakness: lightning
   hp: 0.85
   damage: 1.0
   speed: 1.05
@@ -43,7 +44,6 @@ cog_spider:
     shadow: 0.6
     parts:
       - {model: mob_body/cog_spider_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/cog_spider_body_a, mob_body/cog_spider_body_b], attack: mob_body/cog_spider_body_atk}
-  weakness: lightning
   loot: zone_rustwood_normal
   abilities:
     - {id: pounce, type: leap_slam, cooldown: 11, cast: 1.0, radius: 2.5, coefficient: 1.3, range: [4, 10]}
@@ -59,6 +59,8 @@ rust_ooze:
     death: {sound: resona:mob.ooze.death}
   size: 3
   level: [12, 18]
+  weakness: fire
+  resist: {physical: 0.85}
   hp: 1.0
   damage: 0.9
   codex: aberration
@@ -69,7 +71,6 @@ rust_ooze:
     death: fade
     parts:
       - {model: mob_body/rust_ooze_body, at: [0, 0.185, 0], scale: 0.37, attack: mob_body/rust_ooze_body_atk}
-  resist: {physical: 0.8, fire: 1.3}
   loot: zone_rustwood_normal
   lore:
     - "쇠나무 뿌리에서 스며 나온 녹물이 뭉친 것. 밟으면 장화 밑창이 삭는다."
@@ -82,6 +83,7 @@ rusted_logger:
     hurt: {sound: resona:mob.ghoul.hurt}
     death: {sound: resona:mob.ghoul.death}
   level: [14, 22]
+  weakness: void
   hp: 1.1
   damage: 1.1
   codex: undead
@@ -102,6 +104,7 @@ clockwork_beetle:
     hurt: {sound: resona:mob.clockwork.hurt, pitch: 1.2}
     death: {sound: resona:mob.clockwork.death, pitch: 1.2}
   level: [15, 23]
+  weakness: lightning
   hp: 0.7
   damage: 0.9
   scale: 2.6
@@ -113,7 +116,6 @@ clockwork_beetle:
     parts:
       - {model: mob_body/clockwork_beetle_body, at: [0, 0.1925, 0], scale: 0.385, walk: [mob_body/clockwork_beetle_body_a, mob_body/clockwork_beetle_body_b], attack: mob_body/clockwork_beetle_body_atk}
       - {model: mob_body/clockwork_beetle_body_key, at: [0, 0.2888, -0.0361], scale: 0.385, spin: 90}
-  weakness: lightning
   loot: zone_rustwood_normal
   lore:
     - "등껍질 안에서 딸깍딸깍 소리가 난다. 고물상들은 껍질만 따로 사 간다."
@@ -126,6 +128,7 @@ cog_hound:
     hurt: {sound: resona:mob.hound.hurt}
     death: {sound: resona:mob.hound.death}
   level: [16, 24]
+  weakness: frost
   hp: 0.95
   damage: 1.1
   speed: 1.1
@@ -149,6 +152,7 @@ rust_sentry:
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.06}
     death: {sound: resona:mob.ghoul.death, pitch: 1.06}
   level: [18, 25]
+  weakness: holy
   hp: 0.8
   damage: 1.0
   attack: ranged
@@ -174,6 +178,7 @@ scrap_colossus:
     death: {sound: resona:mob.colossus.death}
   rank: elite
   level: [20, 25]
+  weakness: frost
   hp: 1.2
   damage: 1.15
   defense: 1.5
@@ -185,7 +190,6 @@ scrap_colossus:
     shadow: 1.0
     parts:
       - {model: mob_body/scrap_colossus_body, at: [0, 0.7899, 0], scale: 1.5799, walk: [mob_body/scrap_colossus_body_a, mob_body/scrap_colossus_body_b], attack: mob_body/scrap_colossus_body_atk}
-  weakness: lightning
   loot: zone_rustwood_elite
   gold: [12, 22]
   abilities:
@@ -203,6 +207,7 @@ logger_foreman:
     death: {sound: resona:mob.ghoul.death, pitch: 0.9}
   rank: elite
   level: [18, 25]
+  weakness: holy
   hp: 1.1
   damage: 1.2
   scale: 1.3
@@ -226,6 +231,7 @@ cog_queen_clocara:
   entity: spider
   rank: boss
   level: [25, 25]
+  weakness: lightning
   hp: 1.0
   damage: 1.0
   scale: 3.0
@@ -238,7 +244,6 @@ cog_queen_clocara:
     parts:
       - {model: mob_body/cog_queen_clocara_body, at: [0, 0.4076, 0], scale: 0.8152, walk: [mob_body/cog_queen_clocara_body_a, mob_body/cog_queen_clocara_body_b], attack: mob_body/cog_queen_clocara_body_atk}
       - {model: mob_body/cog_queen_clocara_body_gear, at: [0, 1.1484, -0.2344], scale: 0.75, spin: 30}
-  weakness: lightning
   loot: zone_rustwood_boss
   gold: [80, 130]
   sounds:

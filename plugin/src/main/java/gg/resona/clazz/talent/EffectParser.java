@@ -55,10 +55,12 @@ public final class EffectParser {
             case "damage" -> new TalentEffect.Damage(filter(ctx, e), condition(ctx, e), perRank(ctx, e, -0.9, 2));
             case "crit_damage" -> new TalentEffect.CritDamage(filter(ctx, e), condition(ctx, e), perRank(ctx, e, 0, 3));
             case "damage_taken" -> new TalentEffect.DamageTaken(condition(ctx, e), perRank(ctx, e, 0, TalentModifiers.TAKEN_CAP));
+            case "attribute_power" -> new TalentEffect.AttributePower(perRank(ctx, e, 0, 1));
+            case "attribute_burst" -> new TalentEffect.AttributeBurst(perRank(ctx, e, 0, 3));
             case "trigger" -> trigger(ctx, e);
             default -> {
                 ctx.error(e, "type", "unknown talent effect '" + type + "' (stat, skill_power, cooldown, cost, damage, "
-                        + "crit_damage, damage_taken, trigger)");
+                        + "crit_damage, damage_taken, attribute_power, attribute_burst, trigger)");
                 yield null;
             }
         };

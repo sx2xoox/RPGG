@@ -8,12 +8,12 @@ ash_bogkeeper:
     hurt: {sound: resona:mob.bogborn.hurt}
     death: {sound: resona:mob.bogborn.death}
   level: [55, 63]
+  weakness: frost
+  resist: {fire: 0.85}
   hp: 1.15
   damage: 1.1
   attack: {style: melee, element: fire}
   codex: undead
-  resist: {fire: 0.6}
-  weakness: frost
   aura: {particle: white_ash, count: 2, spread: 0.5, speed: 0.01}
   loot: zone_mire_normal
   abilities:
@@ -33,6 +33,8 @@ plague_toad:
     hurt: {sound: resona:mob.toad.hurt}
     death: {sound: resona:mob.toad.death}
   level: [55, 64]
+  weakness: fire
+  resist: {void: 0.85}
   hp: 1.0
   damage: 1.0
   scale: 2.2
@@ -43,8 +45,6 @@ plague_toad:
     shadow: 0.55
     parts:
       - {model: mob_body/remake/plague_toad, at: [0, 0.2273, 0.0], scale: 0.4545, walk: [mob_body/remake/plague_toad_a, mob_body/remake/plague_toad_b], attack: mob_body/remake/plague_toad_atk}
-  resist: {void: 0.8}
-  weakness: fire
   loot: zone_mire_normal
   abilities:
     - {id: bile_pool, type: ground_zone, element: void, cooldown: 12, cast: 1.0, radius: 2.5, duration: 5, interval: 0.5, coefficient: 0.25, range: [3, 14], effect: {id: weaken, seconds: 3}}
@@ -60,6 +60,8 @@ ember_ooze:
     death: {sound: resona:mob.tar.death}
   size: 3
   level: [56, 66]
+  weakness: frost
+  resist: {fire: 0.75}
   hp: 1.05
   damage: 1.05
   codex: elemental
@@ -70,8 +72,6 @@ ember_ooze:
     death: fade
     parts:
       - {model: mob_body/remake/ember_ooze, at: [0, 0.18, 0.0], scale: 0.36, attack: mob_body/remake/ember_ooze_atk}
-  resist: {fire: 0.4}
-  weakness: frost
   loot: zone_mire_normal
   lore:
     - "타다 남은 종 기름이 엉긴 덩어리. 밟고 지나간 자리에서 한참 연기가 난다."
@@ -84,6 +84,8 @@ mire_witch:
     hurt: {sound: resona:mob.crone.hurt}
     death: {sound: resona:mob.crone.death}
   level: [58, 68]
+  weakness: holy
+  resist: {void: 0.85}
   hp: 0.9
   damage: 1.15
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
@@ -93,7 +95,6 @@ mire_witch:
     shadow: 0.5
     parts:
       - {model: mob_body/remake/mire_witch, at: [0, 0.5162, 0.0], scale: 1.0324, walk: [mob_body/remake/mire_witch_a, mob_body/remake/mire_witch_b], attack: mob_body/remake/mire_witch_atk}
-  resist: {void: 0.7}
   loot: zone_mire_normal
   abilities:
     - {id: hex_cloud, type: ground_zone, element: void, cooldown: 14, cast: 1.2, radius: 3, duration: 6, interval: 0.5, coefficient: 0.3, range: [4, 16], effect: {id: weaken, seconds: 4}}
@@ -108,11 +109,11 @@ ash_bellringer:
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.95}
     death: {sound: resona:mob.ghoul.death, pitch: 0.95}
   level: [60, 70]
+  weakness: lightning
   hp: 1.2
   damage: 1.1
   attack: {style: melee, element: fire}
   codex: undead
-  weakness: frost
   loot: zone_mire_normal
   abilities:
     - {id: toll_slam, type: aoe_pulse, element: fire, cooldown: 13, cast: 1.2, radius: 3.5, coefficient: 1.3, effect: {id: burn, seconds: 3}}
@@ -132,6 +133,7 @@ ash_crow:
     hurt: {sound: resona:mob.crow.hurt}
     death: {sound: resona:mob.crow.death}
   level: [57, 67]
+  weakness: lightning
   hp: 0.65
   damage: 1.05
   scale: 1.5
@@ -157,6 +159,7 @@ bog_leech:
     hurt: {sound: resona:mob.ooze.hurt, pitch: 1.3}
     death: {sound: resona:mob.ooze.death, pitch: 1.3}
   level: [55, 62]
+  weakness: void
   hp: 0.8
   damage: 1.0
   scale: 2.0
@@ -181,6 +184,7 @@ toad_mother:
     death: {sound: resona:mob.toad.death, pitch: 0.85}
   rank: elite
   level: [64, 70]
+  weakness: fire
   hp: 1.25
   damage: 1.1
   scale: 3.3
@@ -190,7 +194,6 @@ toad_mother:
     shadow: 0.85
     parts:
       - {model: mob_body/remake/toad_mother, at: [0, 0.2348, 0.0], scale: 0.4697, walk: [mob_body/remake/toad_mother_a, mob_body/remake/toad_mother, mob_body/remake/toad_mother_b, mob_body/remake/toad_mother], attack: mob_body/remake/toad_mother_atk}
-  weakness: fire
   loot: zone_mire_elite
   gold: [40, 70]
   abilities:
@@ -209,11 +212,11 @@ mire_hunter:
     death: {sound: resona:mob.bogborn.death, pitch: 1.06}
   rank: elite
   level: [62, 70]
+  weakness: frost
   hp: 1.1
   damage: 1.2
   scale: 1.3
   codex: undead
-  weakness: frost
   loot: zone_mire_elite
   gold: [40, 70]
   abilities:
@@ -237,6 +240,8 @@ bog_matron_hessa:
     death: {sound: resona:mob.crone.death, pitch: 0.9}
   rank: boss
   level: [70, 70]
+  weakness: frost
+  resist: {fire: 0.75, void: 0.85}
   hp: 1.0
   damage: 1.0
   scale: 1.7
@@ -249,8 +254,6 @@ bog_matron_hessa:
     parts:
       - {model: mob_body/remake/bog_matron_hessa, at: [0, 0.5574, 0.0], scale: 1.1147, walk: [mob_body/remake/bog_matron_hessa_a, mob_body/remake/bog_matron_hessa_c, mob_body/remake/bog_matron_hessa_b, mob_body/remake/bog_matron_hessa_c], attack: mob_body/remake/bog_matron_hessa_atk}
   color: legendary
-  resist: {fire: 0.5, void: 0.7}
-  weakness: frost
   loot: zone_mire_boss
   gold: [220, 360]
   spawn_particles: {particle: large_smoke, count: 40, spread: 1.4, speed: 0.03}

@@ -60,7 +60,7 @@ public final class AffixParser implements ContentParser<AffixDef> {
                 weights.put(k, Math.max(0, w));
             }
         }
-        if (kind.isRandom() && weights.values().stream().noneMatch(w -> w > 0)) {
+        if (kind.isRandom() && !ctx.bool(s, "retired", false) && weights.values().stream().noneMatch(w -> w > 0)) {
             ctx.error(s, "weights", "random affix with no positive weight can never roll");
         }
 

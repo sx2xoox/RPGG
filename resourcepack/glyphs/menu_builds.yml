@@ -6,3 +6,4 @@ defaults: {ascent: 13}
 glyphs:
   menu.bg.engrave: {gen: menu/engrave}
   menu.bg.cross: {gen: menu/cross}
+  menu.bg.attribute: {gen: menu/attribute}

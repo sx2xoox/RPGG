@@ -57,6 +57,11 @@ spec:
     gold-per-level: 300
     max-multiplier: 5
 
+# 공명 속성: 모든 공격의 원소를 하나로 고른다. 첫 선택은 무료, 바꾸거나 풀 때 레벨 × 계수.
+attribute:
+  unlock-level: 30
+  swap-gold-per-level: 40
+
 engravings:
   # 공명 각인 단계별 해금 조건. 설명: docs/modules/diversity_builds.md
   # rank = 필요한 스킬 순위, mastery = 그 스킬로 잡은 몬스터 처치 수(숙련), items = 소모 재료, gold = 소모 골드.

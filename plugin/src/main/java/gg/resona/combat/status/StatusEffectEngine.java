@@ -285,7 +285,11 @@ public final class StatusEffectEngine {
         Holder h = holders.get(e.getUniqueId());
         if (h == null) return 0;
         ActiveEffect a = h.effects.get(effectId);
-        return a == null ? 0 : a.stacks();
+        if (a != null) return a.stacks();
+        // stacks that turned into their full form (chill -> freeze) still count as full
+        StatusEffectDef def = registry() == null ? null : registry().find(effectId).orElse(null);
+        return def != null && def.convertAt() > 0 && def.convertInto() != null && h.effects.containsKey(def.convertInto())
+                ? def.convertAt() : 0;
     }
 
     /** Active effects in application order. Empty list when none. */

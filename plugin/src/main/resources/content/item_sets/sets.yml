@@ -7,7 +7,7 @@ bellwarden_oath:
   pieces: [bellwarden_oath_helmet, bellwarden_oath_chest, bellwarden_oath_legs, bellwarden_oath_boots, bellwarden_oath_weapon]
   bonuses:
     '2': {health_percent: 0.1, damage_reduction: 0.05}
-    '4': {physical_damage_percent: 0.2, skill_damage_percent: 0.1}
+    '4': {weapon_damage_percent: 0.2, skill_damage_percent: 0.1}
 
 windrunner:
   name: 모래바람
@@ -23,7 +23,7 @@ prism_sage:
   pieces: [prism_sage_helmet, prism_sage_chest, prism_sage_legs, prism_sage_boots, prism_sage_weapon]
   bonuses:
     '2': {cooldown_reduction: 0.06, mana_regen: 3.0}
-    '4': {magic_damage_percent: 0.2, skill_damage_percent: 0.12}
+    '4': {weapon_damage_percent: 0.2, skill_damage_percent: 0.12}
 
 ashen_choir:
   name: 잿빛 오라클
@@ -39,7 +39,7 @@ mire_boatman:
   pieces: [mire_boatman_helmet, mire_boatman_chest, mire_boatman_legs, mire_boatman_boots, mire_boatman_weapon]
   bonuses:
     '2': {attack_speed_percent: 0.06, health_percent: 0.06}
-    '4': {lightning_damage_percent: 0.15, physical_damage_percent: 0.15}
+    '4': {lightning_damage_percent: 0.15, weapon_damage_percent: 0.15}
 
 tightrope_troupe:
   name: 줄광대

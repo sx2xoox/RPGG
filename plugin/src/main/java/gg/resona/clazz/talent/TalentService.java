@@ -52,8 +52,10 @@ public final class TalentService {
         final String spec;
         final long synergyMask;
         final TalentModifiers mods;
+        final gg.resona.combat.Element attribute;
 
-        Cache(long version, String spec, long synergyMask, TalentModifiers mods) {
+        Cache(long version, String spec, long synergyMask, gg.resona.combat.Element attribute, TalentModifiers mods) {
+            this.attribute = attribute;
             this.version = version;
             this.spec = spec;
             this.synergyMask = synergyMask;
@@ -275,10 +277,11 @@ public final class TalentService {
         SkillData skills = SkillEngine.data(s);
         long mask = 0;
         for (int i = 0; i < syn.size() && i < 63; i++) if (active(syn.get(i), skills)) mask |= 1L << i;
+        gg.resona.combat.Element attribute = engine.attribute(s);
         Cache c = s.attachment(CACHE);
-        if (c != null && c.version == version && c.synergyMask == mask && java.util.Objects.equals(c.spec, spec)) return c.mods;
-        TalentModifiers mods = TalentModifiers.compile(entries(s.classId(), spec, data(s).ranks, syn, mask));
-        s.attach(CACHE, new Cache(version, spec, mask, mods));
+        if (c != null && c.version == version && c.synergyMask == mask && c.attribute == attribute && java.util.Objects.equals(c.spec, spec)) return c.mods;
+        TalentModifiers mods = TalentModifiers.compile(entries(s.classId(), spec, data(s).ranks, syn, mask), attribute);
+        s.attach(CACHE, new Cache(version, spec, mask, attribute, mods));
         return mods;
     }
 

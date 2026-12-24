@@ -173,3 +173,37 @@ shared_tempo:
   magnitude: 0.02
   cleansable: false
   tick-interval: 20
+
+# 공허 속성이 남기는 상태(docs/modules/clazz.md 공명 속성). 대상이 주는 피해 감소.
+erosion:
+  mechanic: weaken
+  element: void
+  max-stacks: 3
+  duration: 5
+  max-duration: 8
+  refresh: refresh
+  magnitude: 0.04
+  tick-interval: 20
+  particle: reverse_portal
+
+# 신성 속성이 남기는 상태. 누구에게 맞든 받는 피해 증가.
+brand:
+  mechanic: shock
+  element: holy
+  max-stacks: 3
+  duration: 5
+  max-duration: 8
+  refresh: refresh
+  magnitude: 0.04
+  tick-interval: 20
+  particle: end_rod
+
+# 신성 속성의 얇은 보호막. 스킬 보호막과 따로 계산하며 더 큰 쪽을 깎지 않는다.
+ward:
+  mechanic: shield
+  element: holy
+  duration: 6
+  max-duration: 6
+  refresh: refresh
+  tick-interval: 20
+  magnitude: 0.03

@@ -28,6 +28,16 @@ public interface SkillOverlay {
         return 0;
     }
 
+    /** Resonance attribute of this character ({@link gg.resona.clazz.build.Attribute}), or null for none. */
+    default gg.resona.combat.Element attribute(PlayerSession s) {
+        return null;
+    }
+
+    /** Level from which attributes, and physical's own effect, work. */
+    default int attributeLevel() {
+        return gg.resona.clazz.model.ClassDef.SPEC_LEVEL;
+    }
+
     /** Extra multiplier on damage/heal/shield coefficients (crossed skills: below 1). */
     default double powerFactor(PlayerSession s, SkillDef skill) {
         return 1;

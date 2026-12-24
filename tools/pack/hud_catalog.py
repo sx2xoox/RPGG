@@ -23,7 +23,7 @@ from gen import hud  # noqa: E402
 from rpack.palette import Palette  # noqa: E402
 
 STATUS_IDS = ["burn", "chill", "freeze", "shock", "bleed", "stun", "weaken", "silence",
-              "haste", "shield", "regen", "empower", "fortify", "disrupted_echo", "bind", "tempo"]
+              "haste", "shield", "regen", "empower", "fortify", "disrupted_echo", "bind", "tempo", "erosion", "brand", "ward"]
 STATUS_HUD_ASCENT = hud.GROUPS["status"]["ascent"] - 1    # icon sits 1 px inside the 10x10 frame
 
 

@@ -53,11 +53,11 @@ class CodexMathTest {
     @Test
     void bonusesArePerTierAndCapped() {
         Map<String, CodexMath.BonusRule> rules = Map.of(
-                "beast", new CodexMath.BonusRule(Stat.PHYSICAL_DAMAGE_PERCENT, 0.0005, 0.02),
-                "undead", new CodexMath.BonusRule(Stat.PHYSICAL_DAMAGE_PERCENT, 0.0005, 0.02),
+                "beast", new CodexMath.BonusRule(Stat.WEAPON_DAMAGE_PERCENT, 0.0005, 0.02),
+                "undead", new CodexMath.BonusRule(Stat.WEAPON_DAMAGE_PERCENT, 0.0005, 0.02),
                 "construct", new CodexMath.BonusRule(Stat.ARMOR, 2, 100));
         Map<Stat, Double> b = CodexMath.bonuses(Map.of("beast", 10, "undead", 100, "construct", 7, "unknown", 50), rules);
-        assertEquals(0.005 + 0.02, b.get(Stat.PHYSICAL_DAMAGE_PERCENT), 1e-9, "undead capped at 2%");
+        assertEquals(0.005 + 0.02, b.get(Stat.WEAPON_DAMAGE_PERCENT), 1e-9, "undead capped at 2%");
         assertEquals(14, b.get(Stat.ARMOR), 1e-9);
         assertEquals(2, b.size());
     }

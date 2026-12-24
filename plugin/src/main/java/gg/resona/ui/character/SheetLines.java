@@ -47,7 +47,7 @@ public final class SheetLines {
 
     public static final Stat[] PRIMARY = {Stat.STRENGTH, Stat.DEXTERITY, Stat.INTELLIGENCE, Stat.VITALITY, Stat.SPIRIT};
 
-    private static final Stat[] OFFENSE = {Stat.DAMAGE_PERCENT, Stat.PHYSICAL_DAMAGE_PERCENT, Stat.MAGIC_DAMAGE_PERCENT,
+    private static final Stat[] OFFENSE = {Stat.DAMAGE_PERCENT, Stat.WEAPON_DAMAGE_PERCENT,
             Stat.SKILL_DAMAGE_PERCENT, Stat.ELITE_DAMAGE_PERCENT, Stat.CRIT_CHANCE, Stat.CRIT_DAMAGE, Stat.ATTACK_SPEED_PERCENT,
             Stat.ARMOR_PENETRATION, Stat.LIFE_STEAL};
     private static final Stat[][] ELEMENTS = {
@@ -135,7 +135,8 @@ public final class SheetLines {
                 case ATTACK_SPEED_PERCENT -> out.add(effect("attack_speed",
                         "dex", Formats.percent(StatFormulas.dexAttackSpeed(s.get(Stat.DEXTERITY)))));
                 case ARMOR_PENETRATION -> {
-                    if (v > 0) out.add(effect("penetration", "pct", Formats.percent(Math.min(1, v))));
+                    if (v > 0) out.add(effect("penetration", "pct", Formats.percent(Math.min(1, v)),
+                            "physical", Formats.percent(v * gg.resona.combat.engine.DamageFormula.PHYSICAL_PENETRATION_BONUS)));
                 }
                 case LIFE_STEAL -> {
                     if (v > 0) out.add(effect("life_steal", "pct", Formats.percent(v)));
@@ -146,12 +147,10 @@ public final class SheetLines {
         }
         double mainStat = in.mainStat() == null ? 0 : s.get(in.mainStat());
         double cc = s.get(Stat.CRIT_CHANCE), cd = s.get(Stat.CRIT_DAMAGE);
-        double physical = StatFormulas.expectedDamageFactor(mainStat,
-                s.get(Stat.DAMAGE_PERCENT) + s.get(Stat.PHYSICAL_DAMAGE_PERCENT), cc, cd);
-        double magic = StatFormulas.expectedDamageFactor(mainStat,
-                s.get(Stat.DAMAGE_PERCENT) + s.get(Stat.MAGIC_DAMAGE_PERCENT), cc, cd);
-        out.add(note("expected", "physical", Formats.decimal2(physical), "magic", Formats.decimal2(magic)));
-        out.add(note("expected_hit", "hit", Formats.integer(StatFormulas.expectedHit(min, max, physical))));
+        double factor = StatFormulas.expectedDamageFactor(mainStat,
+                s.get(Stat.DAMAGE_PERCENT) + s.get(Stat.WEAPON_DAMAGE_PERCENT), cc, cd);
+        out.add(note("expected", "factor", Formats.decimal2(factor)));
+        out.add(note("expected_hit", "hit", Formats.integer(StatFormulas.expectedHit(min, max, factor))));
         return out;
     }
 
@@ -213,7 +212,7 @@ public final class SheetLines {
         StatSheet s = in.sheet();
         int lvl = Math.max(1, in.level());
         List<Line> out = new ArrayList<>();
-        double shared = s.get(Stat.DAMAGE_PERCENT) + s.get(Stat.MAGIC_DAMAGE_PERCENT);
+        double shared = s.get(Stat.DAMAGE_PERCENT) + s.get(Stat.WEAPON_DAMAGE_PERCENT);
         for (Stat[] pair : ELEMENTS) {
             double dmg = s.get(pair[0]);
             out.add(stat(pair[0], dmg));

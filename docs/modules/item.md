@@ -113,9 +113,9 @@ items.rollAndDrop("zone_tundra_elite", killer, mob.getLocation(), mobLevel);
 
   | 직업 | 주 계열 (배율 · 고정 접사) | 보조 계열 (배율 · 고정 접사) |
   |---|---|---|
-  | 뱅가드 | `greatsword` 대검 (1.0 · 물리 피해%) | `sword_shield` 검과 방패 (0.85 · 피해 감소) |
+  | 뱅가드 | `greatsword` 대검 (1.0 · 무기 피해%) | `sword_shield` 검과 방패 (0.85 · 피해 감소) |
   | 윈드체이서 | `bow` 활 (1.0 · 치명타 확률) | `daggers` 쌍단검 (0.9 · 공격 속도) |
-  | 아르카나 | `staff` 지팡이 (1.0 · 마법 피해%) | `tome` 마도서 (0.9 · 스킬 피해%) |
+  | 아르카나 | `staff` 지팡이 (1.0 · 무기 피해%) | `tome` 마도서 (0.9 · 스킬 피해%) |
   | 오라클 | `bellhammer` 종망치 (1.0 · 신성 피해%) | `bellstaff` 성종 지팡이 (0.85 · 치유량) |
 
   무기 계열별 기본 공격·스킬 동작 차이는 전투/직업 모듈이 `RpgItemView.def().weaponType()` 으로 구분한다.
@@ -237,7 +237,7 @@ bellwarden_oath:
   pieces: [bellwarden_oath_helmet, bellwarden_oath_chest, bellwarden_oath_legs, bellwarden_oath_boots, bellwarden_oath_weapon]
   bonuses:
     2: {health_percent: 0.10, damage_reduction: 0.05}
-    4: {physical_damage_percent: 0.20, skill_damage_percent: 0.10}
+    4: {weapon_damage_percent: 0.20, skill_damage_percent: 0.10}
 ```
 
 각 부위 아이템은 `set: <세트 id>` 를 가져야 한다(검증기가 양방향 확인).
@@ -388,8 +388,7 @@ forge: {...}   # §10.6
 | `icon.stat.mana_regen` | 8×8 | 물방울 + 위쪽 화살표 — `mp` |
 | `icon.stat.weapon_damage` | 8×8 | 교차한 대검 — `steel` (툴팁 무기 피해 줄) |
 | `icon.stat.damage_percent` | 8×8 | 갈라진 칼끝 — `steel` + `gold` |
-| `icon.stat.physical_damage_percent` | 8×8 | 주먹 충격선 — `physical` |
-| `icon.stat.magic_damage_percent` | 8×8 | 마름모 결정 — `cyan` |
+| `icon.stat.weapon_damage_percent` | 8×8 | 무기 피해와 같은 그림 |
 | `icon.stat.fire_damage_percent` | 8×8 | 불꽃 — `fire` |
 | `icon.stat.frost_damage_percent` | 8×8 | 눈 결정 — `frost` |
 | `icon.stat.lightning_damage_percent` | 8×8 | 번개 — `lightning` |

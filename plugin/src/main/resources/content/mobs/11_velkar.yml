@@ -9,6 +9,8 @@ velkar:
   rank: boss
   tags: [staged]          # 생성 그룹 없이 첨탑 연출(finale 모듈)이 부른다 (MobContentTest 가 생성 그룹 검사에서 뺀다)
   level: [100, 100]
+  weakness: holy
+  resist: {void: 0.75, physical: 0.85}
   hp: 2.2
   damage: 1.15
   defense: 1.1
@@ -30,8 +32,6 @@ velkar:
       attack: {particle: scrape, count: 18, speed: 0.35, ring: 0.5, at: [0.75, 0.25, 0.9]}
       cast: {particle: glow, count: 20, speed: 0.25, ring: 0.6, at: [0, 1.8391, 0.1969]}
   color: mythic
-  resist: {void: 0.4, physical: 0.9}
-  weakness: holy
   loot: velkar_boss
   gold: [900, 1400]
   aura: {particle: soul, count: 2, spread: 0.9, speed: 0.01}

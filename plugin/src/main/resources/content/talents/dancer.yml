@@ -554,3 +554,42 @@ syn_dnc_wind_circle:
     - type: cooldown
       skills: [gale_verse]
       per_rank: 0.15
+
+# 공명 속성 특성: 고른 속성에 맞춰 효과가 바뀐다(docs/modules/clazz.md 공명 속성).
+dnc_attuned_step:
+  class: dancer
+  name: 바람에 실은 색
+  flavor: 박자가 붙으면 바람에도 색이 돈다.
+  category: mastery
+  tier: 6
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: attribute, self_status: tempo}
+      per_rank: 0.025
+
+dnc_carried_wind:
+  class: dancer
+  name: 실려 온 바람
+  flavor: 부채를 접어도 바람은 한 박자 더 간다.
+  category: mastery
+  tier: 8
+  column: 2
+  max_rank: 2
+  effects:
+    - type: attribute_power
+      per_rank: 0.15
+
+dnc_full_bloom:
+  class: dancer
+  name: 활짝
+  flavor: 꽃은 한꺼번에 핀다.
+  category: keystone
+  tier: 10
+  column: 2
+  max_rank: 1
+  requires: {dnc_carried_wind: 1}
+  effects:
+    - type: attribute_burst
+      per_rank: 0.6

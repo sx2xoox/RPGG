@@ -1,6 +1,7 @@
 package gg.resona.clazz.balance;
 
 import gg.resona.clazz.model.BasicGrowth;
+import gg.resona.clazz.build.Attribute;
 import gg.resona.clazz.model.ClassDef;
 import gg.resona.clazz.model.SpecDef;
 import gg.resona.clazz.model.WeaponFamily;
@@ -102,10 +103,19 @@ public final class DpsSimulator {
      * One character build.
      *
      * @param ranks   talent id → rank
+     * @param attribute resonance attribute, null = none
      * @param bar     equipped skills (max 5) with their ranks, null = choose automatically
      */
     public record Build(ClassDef cls, WeaponFamily weapon, String spec, int level, Gear gear, Map<String, Integer> ranks,
-                        Map<String, Integer> bar) {
+                        Map<String, Integer> bar, Element attribute) {
+        public Build(ClassDef cls, WeaponFamily weapon, String spec, int level, Gear gear, Map<String, Integer> ranks,
+                     Map<String, Integer> bar) {
+            this(cls, weapon, spec, level, gear, ranks, bar, null);
+        }
+
+        public Build with(Element attribute) {
+            return new Build(cls, weapon, spec, level, gear, ranks, bar, attribute);
+        }
     }
 
     /** Simulation output. */
@@ -193,7 +203,7 @@ public final class DpsSimulator {
             if (all) syn.add(n);
         }
         String spec = b.level() >= ClassDef.SPEC_LEVEL ? b.spec() : null;
-        return TalentModifiers.compile(TalentService.entries(b.cls(), spec, b.ranks(), syn, talents));
+        return TalentModifiers.compile(TalentService.entries(b.cls(), spec, b.ranks(), syn, talents), b.attribute());
     }
 
     /** Final stats: growth, all stat points in the main stat, gear main stat, weapon, talents. */
@@ -349,6 +359,10 @@ public final class DpsSimulator {
         final Map<String, Double> dither = new HashMap<>();
         final PriorityQueue<Event> events = new PriorityQueue<>(Comparator.comparingDouble(Event::at).thenComparingLong(Event::seq));
         long seq;
+        double effectReady;
+        double burstReady;
+        /** Set while the attribute itself deals damage: no talents, no effects of its own. */
+        boolean raw;
 
         Run(Build b, Scenario sc, TalentModifiers mods, Map<String, Integer> bar) {
             this.b = b;
@@ -357,7 +371,7 @@ public final class DpsSimulator {
             this.bar = bar;
             this.sheet = sheet(b, mods);
             this.armor = Balance.mobArmor(b.level(), 1);
-            this.resist = armor * 0.5;
+            this.resist = Balance.resistMatching(armor, b.level());
             this.distance = switch (b.weapon().basic()) {
                 case MELEE -> 3;
                 case SWING -> b.weapon().swingAttack().tip() != null
@@ -368,7 +382,7 @@ public final class DpsSimulator {
             this.mana = sheet.get(Stat.MAX_MANA);
             for (Map.Entry<String, Integer> e : bar.entrySet()) {
                 SkillDef d = skills.get(e.getKey());
-                if (d != null) d = d.forFamily(b.weapon().type());
+                if (d != null) d = Attribute.convert(d.forFamily(b.weapon().type()), b.attribute(), null);
                 if (d == null) continue;
                 double per = estimate(d, e.getValue(), sc, mods) * mods.power(d.id(), d.tags());
                 value.put(d.id(), per / Math.max(GCD, busy(d, e.getValue())));
@@ -399,7 +413,7 @@ public final class DpsSimulator {
             double bestValue = 0;
             for (Map.Entry<String, Integer> e : bar.entrySet()) {
                 SkillDef d = skills.get(e.getKey());
-                if (d != null) d = d.forFamily(b.weapon().type());
+                if (d != null) d = Attribute.convert(d.forFamily(b.weapon().type()), b.attribute(), null);
                 if (d == null) continue;
                 int r = e.getValue();
                 if (t + 1e-9 < ready.getOrDefault(d.id(), 0.0)) continue;
@@ -548,6 +562,7 @@ public final class DpsSimulator {
 
         void basic() {
             WeaponFamily w = b.weapon();
+            Element own = b.attribute() == null ? Element.PHYSICAL : b.attribute();
             double as = Math.clamp(sheet.get(Stat.ATTACK_SPEED_PERCENT), -0.5, 1.0);
             gg.resona.clazz.model.SpecDef spec = b.spec() == null ? null : b.cls().specs().get(b.spec());
             BasicGrowth.Tier tier = BasicGrowth.of(spec, b.level());
@@ -557,16 +572,16 @@ public final class DpsSimulator {
                     double haste = selfStacks("haste") > 0 ? statusMagnitude("haste") : 0;
                     double swing = w.swing() > 0 ? w.swing() : 0.25;
                     basicReady = t + swing / (1 + Math.min(1.0, as + haste));
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, grown, true, false, 1, false);
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, own, grown, true, false, 1, false);
                 }
                 case BOW -> {
                     basicReady = t + BOW_DRAW;
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, grown, true, false, 1, false);
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, own, grown, true, false, 1, false);
                 }
                 case BOLT -> {
                     WeaponFamily.Bolt bolt = w.bolt();
                     basicReady = t + Math.max(BOLT_MIN, bolt.cooldown() / (1 + as));
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, bolt.element(), grown * bolt.coefficient() * (bolt.returns() ? 2 : 1),
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, b.attribute() == null ? bolt.element() : own, grown * bolt.coefficient() * (bolt.returns() ? 2 : 1),
                             true, false, 1, false);
                 }
                 case SWING -> {
@@ -580,13 +595,13 @@ public final class DpsSimulator {
                         double bolt = sw.combo().bolt() == null ? 0 : sw.combo().bolt().coefficient();
                         coef = (coef * (sw.combo().every() - 1) + comboCoef + bolt) / sw.combo().every();
                     }
-                    damage(null, Set.of(), HitFilter.Kind.BASIC, Element.PHYSICAL, grown * coef, true, false, 1, false);
+                    damage(null, Set.of(), HitFilter.Kind.BASIC, own, grown * coef, true, false, 1, false);
                 }
             }
             if (tier.step() > 0 && ++basics % BasicGrowth.FINISHER_EVERY == 0) {
                 var f = spec.basic();
                 boolean area = f.radius() > 0;
-                damage(null, Set.of(), HitFilter.Kind.BASIC, f.element(), grown * f.coefficient() * tier.finisherPower(), true, area,
+                damage(null, Set.of(), HitFilter.Kind.BASIC, b.attribute() == null ? f.element() : own, grown * f.coefficient() * tier.finisherPower(), true, area,
                         area ? sc.targets() : 1, false);
             }
         }
@@ -597,8 +612,7 @@ public final class DpsSimulator {
             double weapon = (sheet.get(Stat.WEAPON_DAMAGE_MIN) + sheet.get(Stat.WEAPON_DAMAGE_MAX)) / 2;
             double main = Balance.mainStatMultiplier(sheet.get(b.cls().mainStat()));
             double amp = sheet.get(Stat.DAMAGE_PERCENT);
-            if (el.isMagic()) amp += sheet.get(Stat.MAGIC_DAMAGE_PERCENT) + sheet.get(el.damageStat());
-            else amp += sheet.get(Stat.PHYSICAL_DAMAGE_PERCENT);
+            amp += sheet.get(Stat.WEAPON_DAMAGE_PERCENT) + gg.resona.combat.engine.DamageFormula.elementBonus(sheet, el);
             if (kind == HitFilter.Kind.SKILL) amp += sheet.get(Stat.SKILL_DAMAGE_PERCENT);
             double ampMult = Math.max(0.1, 1 + amp);
             double mitigation = 0;
@@ -608,23 +622,56 @@ public final class DpsSimulator {
                         : Balance.resistReduction(resist * (1 - pen), b.level());
             }
             TalentModifiers.Hit hit = new TalentModifiers.Hit(skill, tags, kind, el, area);
-            double talent = mods.damage(hit, this);
+            double talent = raw ? 1 : mods.damage(hit, this);
+            Element carried = b.level() >= ClassDef.SPEC_LEVEL && !raw ? Attribute.carried(b.attribute(), el) : null;
+            if (carried != null) talent *= 1 + Attribute.bonus(el, this::stacks, kind == HitFilter.Kind.DOT, mods.attributePower(),
+                    b.attribute() != null);
             double critMult = 1;
             double cc = 0;
             if (canCrit && kind != HitFilter.Kind.DOT) {
                 cc = Math.clamp(sheet.get(Stat.CRIT_CHANCE), 0, 1);
                 double cd = Math.max(1, sheet.get(Stat.CRIT_DAMAGE));
-                double bonus = mods.critBonus(hit, this);
+                double bonus = raw ? 0 : mods.critBonus(hit, this);
                 critMult = 1 + cc * (cd + bonus - 1);
             }
             double dealt = 1 + selfEmpower();
-            double taken = 1 + statusMagnitude("shock") * stacks("shock");
+            double taken = 1 + statusMagnitude("shock") * stacks("shock") + statusMagnitude("brand") * stacks("brand");
             double amount = weapon * coef * main * ampMult * critMult * (1 - mitigation) * dealt * taken * talent;
             double sum = amount * n;
             total += sum;
             String src = skill == null ? "basic" : kind == HitFilter.Kind.DOT ? skill + ":dot" : skill;
             bySource.merge(src, sum, Double::sum);
+            if (raw) return;
             for (int k = 0; k < n; k++) triggers(hit, cc);
+            if (carried != null && kind != HitFilter.Kind.DOT) attributeHit(el);
+        }
+
+        /** The attribute's own effect ({@code AttributeListener}); mana counts, the ward does not. */
+        void attributeHit(Element el) {
+            Attribute.Effect fx = Attribute.effect(el);
+            if (mods.attributeBurst() > 0 && t + 1e-9 >= burstReady && Attribute.full(el, this::stacks)) {
+                burstReady = t + Attribute.BURST_COOLDOWN;
+                strike(el, mods.attributeBurst(), sc.targets());
+            }
+            if (t + 1e-9 < effectReady) return;
+            effectReady = t + fx.cooldown();
+            StatusEffectDef def = statuses.get(fx.status());
+            if (def != null) applyTarget(def, fx.seconds(), 1, 1, null);
+            double strength = 1 + mods.attributePower();
+            if (fx.arc() > 0) {
+                int others = Math.min(sc.targets() - 1, fx.arcs());
+                strike(el, fx.arc() * strength * (others > 0 ? 1 : 0.5), Math.max(1, others));
+            }
+            mana = Math.min(sheet.get(Stat.MAX_MANA), mana + sheet.get(Stat.MAX_MANA) * fx.mana() * strength);
+        }
+
+        void strike(Element el, double coef, int n) {
+            raw = true;
+            try {
+                damage(null, Set.of(), HitFilter.Kind.BASIC, el, coef, true, n > 1, n, false);
+            } finally {
+                raw = false;
+            }
         }
 
         void triggers(TalentModifiers.Hit hit, double critChance) {
@@ -644,7 +691,7 @@ public final class DpsSimulator {
                         for (String s : f.skills()) ready.computeIfPresent(s, (k, v) -> Math.max(t, v - a.value()));
                     }
                     case TalentEffect.Apply ap -> {
-                        StatusEffectDef def = statuses.get(ap.effect());
+                        StatusEffectDef def = statuses.get(Attribute.STATUS.equals(ap.effect()) ? Attribute.status(hit.element()) : ap.effect());
                         if (def == null) break;
                         double dur = ap.seconds() > 0 ? ap.seconds() : def.durationTicks() / 20.0;
                         if (ap.self()) addSelf(def, dur, ap.stacks());
@@ -737,7 +784,11 @@ public final class DpsSimulator {
 
         int stacks(String status) {
             Effect e = target.get(status);
-            return e == null || e.until <= t ? 0 : e.stacks;
+            if (e != null && e.until > t) return e.stacks;
+            StatusEffectDef def = statuses.get(status);
+            if (def == null || def.convertAt() <= 0 || def.convertInto() == null) return 0;
+            Effect full = target.get(def.convertInto());
+            return full != null && full.until > t ? def.convertAt() : 0;
         }
 
         boolean selfReceives(Selector s) {
@@ -794,7 +845,7 @@ public final class DpsSimulator {
 
         @Override
         public int targetStacks(String status) {
-            return stacks(status);
+            return Attribute.stacks(status, b.attribute(), this::stacks);
         }
 
         @Override

@@ -545,3 +545,42 @@ syn_van_guard_resolve:
     - type: damage_taken
       when: {self_status: fortify}
       per_rank: 0.1
+
+# 공명 속성 특성: 고른 속성에 맞춰 효과가 바뀐다(docs/modules/clazz.md 공명 속성).
+van_attuned_edge:
+  class: vanguard
+  name: 날에 밴 울림
+  flavor: 코앞에서 휘두를수록 칼에 밴 기운이 깊이 스민다.
+  category: mastery
+  tier: 6
+  column: 2
+  max_rank: 3
+  effects:
+    - type: damage
+      when: {target_status: attribute, max_distance: 5}
+      per_rank: 0.035
+
+van_heavy_resonance:
+  class: vanguard
+  name: 묵직한 공명
+  flavor: 무거운 쇠일수록 오래 울린다.
+  category: mastery
+  tier: 8
+  column: 2
+  max_rank: 2
+  effects:
+    - type: attribute_power
+      per_rank: 0.15
+
+van_breaking_point:
+  class: vanguard
+  name: 한계 돌파
+  flavor: 버티던 놈도 가득 차면 터진다.
+  category: keystone
+  tier: 10
+  column: 2
+  max_rank: 1
+  requires: {van_heavy_resonance: 1}
+  effects:
+    - type: attribute_burst
+      per_rank: 0.5

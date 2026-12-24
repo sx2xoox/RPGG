@@ -158,6 +158,18 @@ public final class CombatService {
         resolvers.remove(resolver);
     }
 
+    private java.util.function.Function<PlayerSession, Element> basicElement = s -> null;
+
+    /** Element of a player's vanilla-driven basic attacks (bow, plain melee); null = physical. */
+    public void basicElement(java.util.function.Function<PlayerSession, Element> resolver) {
+        this.basicElement = resolver == null ? s -> null : resolver;
+    }
+
+    public Element basicElement(PlayerSession s) {
+        Element e = s == null ? null : basicElement.apply(s);
+        return e == null ? Element.PHYSICAL : e;
+    }
+
     /** Main-stat source for players (class module). Null restores the default (STRENGTH). */
     public void mainStatResolver(MainStatResolver resolver) {
         this.mainStat = resolver;

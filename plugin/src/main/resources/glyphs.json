@@ -7154,150 +7154,157 @@
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.magic_damage_percent": {
+    "icon.stat.mana_regen": {
       "font": "resona:icons",
       "char": "\ue090",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.mana_regen": {
+    "icon.stat.max_health": {
       "font": "resona:icons",
       "char": "\ue091",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.max_health": {
+    "icon.stat.max_mana": {
       "font": "resona:icons",
       "char": "\ue092",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.max_mana": {
+    "icon.stat.move_speed_percent": {
       "font": "resona:icons",
       "char": "\ue093",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.move_speed_percent": {
+    "icon.stat.skill_damage_percent": {
       "font": "resona:icons",
       "char": "\ue094",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.physical_damage_percent": {
+    "icon.stat.spirit": {
       "font": "resona:icons",
       "char": "\ue095",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.skill_damage_percent": {
+    "icon.stat.strength": {
       "font": "resona:icons",
       "char": "\ue096",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.spirit": {
+    "icon.stat.thorns": {
       "font": "resona:icons",
       "char": "\ue097",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.strength": {
+    "icon.stat.vitality": {
       "font": "resona:icons",
       "char": "\ue098",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.thorns": {
+    "icon.stat.void_damage_percent": {
       "font": "resona:icons",
       "char": "\ue099",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.vitality": {
+    "icon.stat.void_resistance": {
       "font": "resona:icons",
       "char": "\ue09a",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.void_damage_percent": {
+    "icon.stat.weapon_damage": {
       "font": "resona:icons",
       "char": "\ue09b",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.void_resistance": {
+    "icon.stat.weapon_damage_max": {
       "font": "resona:icons",
       "char": "\ue09c",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.weapon_damage": {
+    "icon.stat.weapon_damage_min": {
       "font": "resona:icons",
       "char": "\ue09d",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.weapon_damage_max": {
+    "icon.stat.weapon_damage_percent": {
       "font": "resona:icons",
       "char": "\ue09e",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.weapon_damage_min": {
+    "icon.stat.xp_bonus": {
       "font": "resona:icons",
       "char": "\ue09f",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.stat.xp_bonus": {
-      "font": "resona:icons",
-      "char": "\ue0a0",
-      "width": 10,
-      "height": 9,
-      "ascent": 8
-    },
     "icon.status.bind": {
       "font": "resona:icons",
-      "char": "\ue0a1",
+      "char": "\ue0a0",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.bind@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0a1",
+      "char": "\ue0a0",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.bleed": {
       "font": "resona:icons",
-      "char": "\ue0a2",
+      "char": "\ue0a1",
       "width": 8,
       "height": 8,
       "ascent": 7
     },
     "icon.status.bleed@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0a2",
+      "char": "\ue0a1",
       "width": 8,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.brand": {
+      "font": "resona:icons",
+      "char": "\ue0a2",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.brand@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue0a2",
+      "width": 9,
       "height": 8,
       "ascent": 12
     },
@@ -7357,254 +7364,282 @@
       "height": 8,
       "ascent": 12
     },
-    "icon.status.fortify": {
+    "icon.status.erosion": {
       "font": "resona:icons",
       "char": "\ue0a7",
+      "width": 9,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.erosion@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue0a7",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.fortify": {
+      "font": "resona:icons",
+      "char": "\ue0a8",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.fortify@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0a7",
+      "char": "\ue0a8",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.freeze": {
       "font": "resona:icons",
-      "char": "\ue0a8",
+      "char": "\ue0a9",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.freeze@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0a8",
+      "char": "\ue0a9",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.haste": {
       "font": "resona:icons",
-      "char": "\ue0a9",
+      "char": "\ue0aa",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.haste@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0a9",
+      "char": "\ue0aa",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.regen": {
       "font": "resona:icons",
-      "char": "\ue0aa",
+      "char": "\ue0ab",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.regen@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0aa",
+      "char": "\ue0ab",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.shield": {
       "font": "resona:icons",
-      "char": "\ue0ab",
+      "char": "\ue0ac",
       "width": 8,
       "height": 8,
       "ascent": 7
     },
     "icon.status.shield@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0ab",
+      "char": "\ue0ac",
       "width": 8,
       "height": 8,
       "ascent": 12
     },
     "icon.status.shock": {
       "font": "resona:icons",
-      "char": "\ue0ac",
+      "char": "\ue0ad",
       "width": 8,
       "height": 8,
       "ascent": 7
     },
     "icon.status.shock@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0ac",
+      "char": "\ue0ad",
       "width": 8,
       "height": 8,
       "ascent": 12
     },
     "icon.status.silence": {
       "font": "resona:icons",
-      "char": "\ue0ad",
+      "char": "\ue0ae",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.silence@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0ad",
+      "char": "\ue0ae",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.stun": {
       "font": "resona:icons",
-      "char": "\ue0ae",
+      "char": "\ue0af",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.stun@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0ae",
+      "char": "\ue0af",
       "width": 9,
       "height": 8,
       "ascent": 12
     },
     "icon.status.tempo": {
       "font": "resona:icons",
-      "char": "\ue0af",
+      "char": "\ue0b0",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.status.tempo@hud": {
       "font": "resona:icons_hud",
-      "char": "\ue0af",
+      "char": "\ue0b0",
       "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.status.ward": {
+      "font": "resona:icons",
+      "char": "\ue0b1",
+      "width": 8,
+      "height": 8,
+      "ascent": 7
+    },
+    "icon.status.ward@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue0b1",
+      "width": 8,
       "height": 8,
       "ascent": 12
     },
     "icon.status.weaken": {
-      "font": "resona:icons",
-      "char": "\ue0b0",
-      "width": 9,
-      "height": 8,
-      "ascent": 7
-    },
-    "icon.status.weaken@hud": {
-      "font": "resona:icons_hud",
-      "char": "\ue0b0",
-      "width": 9,
-      "height": 8,
-      "ascent": 12
-    },
-    "icon.ui.arrow_down": {
-      "font": "resona:icons",
-      "char": "\ue0b1",
-      "width": 9,
-      "height": 8,
-      "ascent": 7
-    },
-    "icon.ui.arrow_left": {
       "font": "resona:icons",
       "char": "\ue0b2",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.arrow_right": {
+    "icon.status.weaken@hud": {
+      "font": "resona:icons_hud",
+      "char": "\ue0b2",
+      "width": 9,
+      "height": 8,
+      "ascent": 12
+    },
+    "icon.ui.arrow_down": {
       "font": "resona:icons",
       "char": "\ue0b3",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.arrow_up": {
+    "icon.ui.arrow_left": {
       "font": "resona:icons",
       "char": "\ue0b4",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.check": {
+    "icon.ui.arrow_right": {
       "font": "resona:icons",
       "char": "\ue0b5",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.cross": {
+    "icon.ui.arrow_up": {
       "font": "resona:icons",
       "char": "\ue0b6",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.lock": {
+    "icon.ui.check": {
       "font": "resona:icons",
       "char": "\ue0b7",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
-    "icon.ui.npc_banker": {
+    "icon.ui.cross": {
       "font": "resona:icons",
       "char": "\ue0b8",
-      "width": 10,
-      "height": 9,
-      "ascent": 8
+      "width": 9,
+      "height": 8,
+      "ascent": 7
     },
-    "icon.ui.npc_blacksmith": {
+    "icon.ui.lock": {
       "font": "resona:icons",
       "char": "\ue0b9",
-      "width": 10,
-      "height": 9,
-      "ascent": 8
+      "width": 9,
+      "height": 8,
+      "ascent": 7
     },
-    "icon.ui.npc_guard": {
+    "icon.ui.npc_banker": {
       "font": "resona:icons",
       "char": "\ue0ba",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.ui.npc_guide": {
+    "icon.ui.npc_blacksmith": {
       "font": "resona:icons",
       "char": "\ue0bb",
-      "width": 9,
+      "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.ui.npc_guild": {
+    "icon.ui.npc_guard": {
       "font": "resona:icons",
       "char": "\ue0bc",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.ui.npc_market": {
+    "icon.ui.npc_guide": {
       "font": "resona:icons",
       "char": "\ue0bd",
-      "width": 10,
+      "width": 9,
       "height": 9,
       "ascent": 8
     },
-    "icon.ui.npc_merchant": {
+    "icon.ui.npc_guild": {
       "font": "resona:icons",
       "char": "\ue0be",
       "width": 10,
       "height": 9,
       "ascent": 8
     },
-    "icon.ui.npc_rift": {
+    "icon.ui.npc_market": {
       "font": "resona:icons",
       "char": "\ue0bf",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_merchant": {
+      "font": "resona:icons",
+      "char": "\ue0c0",
+      "width": 10,
+      "height": 9,
+      "ascent": 8
+    },
+    "icon.ui.npc_rift": {
+      "font": "resona:icons",
+      "char": "\ue0c1",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.npc_trainer": {
       "font": "resona:icons",
-      "char": "\ue0c0",
+      "char": "\ue0c2",
       "width": 10,
       "height": 9,
       "ascent": 8
@@ -7618,140 +7653,140 @@
     },
     "icon.ui.quest_available": {
       "font": "resona:icons",
-      "char": "\ue0c1",
+      "char": "\ue0c3",
       "width": 8,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_in_progress": {
       "font": "resona:icons",
-      "char": "\ue0c2",
+      "char": "\ue0c4",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_main_available": {
       "font": "resona:icons",
-      "char": "\ue0c3",
+      "char": "\ue0c5",
       "width": 14,
       "height": 13,
       "ascent": 12
     },
     "icon.ui.quest_main_in_progress": {
       "font": "resona:icons",
-      "char": "\ue0c4",
+      "char": "\ue0c6",
       "width": 14,
       "height": 13,
       "ascent": 12
     },
     "icon.ui.quest_main_turnin": {
       "font": "resona:icons",
-      "char": "\ue0c5",
+      "char": "\ue0c7",
       "width": 14,
       "height": 13,
       "ascent": 12
     },
     "icon.ui.quest_repeatable": {
       "font": "resona:icons",
-      "char": "\ue0c6",
+      "char": "\ue0c8",
       "width": 8,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.quest_turnin": {
       "font": "resona:icons",
-      "char": "\ue0c7",
+      "char": "\ue0c9",
       "width": 9,
       "height": 9,
       "ascent": 8
     },
     "icon.ui.rarity.common": {
       "font": "resona:icons",
-      "char": "\ue0c8",
+      "char": "\ue0ca",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.epic": {
       "font": "resona:icons",
-      "char": "\ue0c9",
+      "char": "\ue0cb",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.legendary": {
       "font": "resona:icons",
-      "char": "\ue0ca",
+      "char": "\ue0cc",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.mythic": {
       "font": "resona:icons",
-      "char": "\ue0cb",
+      "char": "\ue0cd",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.rare": {
       "font": "resona:icons",
-      "char": "\ue0cc",
+      "char": "\ue0ce",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.set": {
       "font": "resona:icons",
-      "char": "\ue0cd",
+      "char": "\ue0cf",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.rarity.uncommon": {
       "font": "resona:icons",
-      "char": "\ue0ce",
+      "char": "\ue0d0",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.socket_empty": {
       "font": "resona:icons",
-      "char": "\ue0cf",
+      "char": "\ue0d1",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.socket_filled": {
       "font": "resona:icons",
-      "char": "\ue0d0",
+      "char": "\ue0d2",
       "width": 8,
       "height": 7,
       "ascent": 7
     },
     "icon.ui.star": {
       "font": "resona:icons",
-      "char": "\ue0d1",
+      "char": "\ue0d3",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.star_empty": {
       "font": "resona:icons",
-      "char": "\ue0d2",
+      "char": "\ue0d4",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "icon.ui.tier_dot": {
       "font": "resona:icons",
-      "char": "\ue0d3",
+      "char": "\ue0d5",
       "width": 6,
       "height": 5,
       "ascent": 6
     },
     "icon.ui.tier_dot_empty": {
       "font": "resona:icons",
-      "char": "\ue0d4",
+      "char": "\ue0d6",
       "width": 6,
       "height": 5,
       "ascent": 6
@@ -9009,6 +9044,13 @@
       "height": 221,
       "ascent": 13
     },
+    "menu.bg.attribute": {
+      "font": "resona:menu_builds",
+      "char": "\ue000",
+      "width": 177,
+      "height": 221,
+      "ascent": 13
+    },
     "menu.bg.bank": {
       "font": "resona:menu",
       "char": "\ue002",
@@ -9088,14 +9130,14 @@
     },
     "menu.bg.cross": {
       "font": "resona:menu_builds",
-      "char": "\ue000",
+      "char": "\ue001",
       "width": 177,
       "height": 221,
       "ascent": 13
     },
     "menu.bg.engrave": {
       "font": "resona:menu_builds",
-      "char": "\ue001",
+      "char": "\ue002",
       "width": 177,
       "height": 221,
       "ascent": 13

@@ -14,8 +14,8 @@ public final class CombatStats {
     public static final double MOB_DAMAGE_SPREAD = 0.10;
 
     /**
-     * Standard mob sheet: MAX_HEALTH, WEAPON_DAMAGE_MIN/MAX, ARMOR and every element resistance at half
-     * the armor value. Multipliers are the per-definition {@code hp/damage/defense} factors.
+     * Standard mob sheet: MAX_HEALTH, WEAPON_DAMAGE_MIN/MAX, ARMOR and every element resistance as high as
+     * it takes to stop the same share as the armor, so no element is better than another by itself. Multipliers are the per-definition {@code hp/damage/defense} factors.
      */
     public static StatSheet mobSheet(int level, MobRank rank, double hpMult, double dmgMult, double defMult) {
         int lvl = Math.max(1, level);
@@ -27,7 +27,7 @@ public final class CombatStats {
         double armor = Balance.mobArmor(lvl, defMult);
         s.set(Stat.ARMOR, armor);
         for (Element e : Element.values()) {
-            if (e.isMagic()) s.set(e.defenseStat(), armor * 0.5);
+            if (e.isMagic()) s.set(e.defenseStat(), Balance.resistMatching(armor, lvl));
         }
         s.set(Stat.CRIT_DAMAGE, 1.5);
         return s;

@@ -27,7 +27,7 @@ public final class ClassContentValidator {
     /** Classes the GDD requires; character creation lists exactly these, in this order. */
     public static final List<String> REQUIRED_CLASSES = List.of("vanguard", "seeker", "arcanist", "cantor", "lasher", "dancer");
     public static final int BASE_SKILLS_PER_CLASS = 8;
-    public static final int CLASS_TALENTS = 24;
+    public static final int CLASS_TALENTS = 27;
     public static final int SPEC_TALENTS = 6;
     public static final int MIN_SYNERGIES = 2;
     /** Tag carried by exactly one skill per class: its level-50 ultimate. */
@@ -203,7 +203,7 @@ public final class ClassContentValidator {
             ClassDef c = classes.get(n.classId());
             if (c == null) continue;
             for (String st : TalentGraph.referencedStatuses(n.effects())) {
-                if (!statusExists.test(st)) issues.error("talents:" + n.id(), "unknown status effect '" + st + "'");
+                if (!st.equals(gg.resona.clazz.build.Attribute.STATUS) && !statusExists.test(st)) issues.error("talents:" + n.id(), "unknown status effect '" + st + "'");
             }
             if (n.isSpecNode()) {
                 for (String sk : TalentGraph.referencedSkills(n.effects())) {

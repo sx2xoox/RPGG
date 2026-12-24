@@ -1122,7 +1122,7 @@ grand_finale:
 |---|---|---|---|---|---|
 | `whip` 채찍 | 체인리퍼 | 1.0 | `implicit_whip` 방어 관통 | .026–.03 / .034–.04 / .043–.05 / .051–.06 / .068–.08 | `leather` |
 | `chain_sickle` 사슬낫 | 체인리퍼 | 0.9 | `implicit_chain_sickle` 흡혈 | .009–.01 / .013–.015 / .017–.02 / .021–.025 / .025–.03 | `stone_hoe` → `iron_hoe` → `diamond_hoe` → `netherite_hoe` |
-| `war_fan` 철선 | 윈드댄서 | 1.0 | `implicit_war_fan` 물리 피해 % (`physical_damage_percent`, 대검보다 한 단계 낮음) | .026–.03 / .043–.05 / .051–.06 / .068–.08 / .085–.10 | `feather` |
+| `war_fan` 철선 | 윈드댄서 | 1.0 | `implicit_war_fan` 무기 피해 % (`weapon_damage_percent`, 대검보다 한 단계 낮음) | .026–.03 / .043–.05 / .051–.06 / .068–.08 / .085–.10 | `feather` |
 | `twin_fans` 쌍선 | 윈드댄서 | 0.9 | `implicit_twin_fans` 재사용 대기 감소 | .017–.02 / .026–.03 / .034–.04 / .043–.05 / .051–.06 | `paper` |
 
 운반체는 모델이 없을 때만 보인다. 우클릭 동작이 없거나(가죽·깃털·종이) 커스텀 아이템에서 막혀 있는(괭이) 재질만 골랐다.
@@ -1189,8 +1189,8 @@ id = `<계열>_<구간>`, 모델 `weapon/<id>`, 태그 `[weapon, <구간>]`.
 |---|---|---|
 | `whip` | `bow` | `strength` 10 추가, `armor_penetration` 키는 둬도 고정 접사 그룹이 막는다 |
 | `chain_sickle` | `daggers` | `strength` 12 추가, `crit_chance` 10, `thorns` 4 |
-| `war_fan` | `bellhammer` | `holy_damage_percent` 14 → 4, `physical_damage_percent` 14, `frost_damage_percent` 8, `dexterity` 12, `healing_percent` 8 |
-| `twin_fans` | `bellstaff` | `holy_damage_percent` 14 → 4, `physical_damage_percent` 10, `frost_damage_percent` 8, `dexterity` 10, `mana_regen` 10 |
+| `war_fan` | `bellhammer` | `holy_damage_percent` 14 → 4, `weapon_damage_percent` 14, `frost_damage_percent` 8, `dexterity` 12, `healing_percent` 8 |
+| `twin_fans` | `bellstaff` | `holy_damage_percent` 14 → 4, `weapon_damage_percent` 10, `frost_damage_percent` 8, `dexterity` 10, `mana_regen` 10 |
 
 방어구: `prefix_spirit` 의 `robe` 가중치 6 → 18(중갑과 같게). 아르카나의 보조 능력치도 정신이라 아르카나에게도 맞는 조정이다.
 
@@ -1202,7 +1202,7 @@ id = `<계열>_<구간>`, 모델 `weapon/<id>`, 태그 `[weapon, <구간>]`.
 | id | 이름 | 계열 | iLvl | 운반체 | 고유 접사 1 | 고유 접사 2 |
 |---|---|---|---|---|---|---|
 | `dune_thunder` | 사구의 천둥 | 채찍 | 25–150 | leather | `dexterity` 71–84 / 87–102 / 102–120 | `crit_damage` .268–.315 / .325–.383 / .383–.45 |
-| `mire_reaper` | 늦은 추수 | 사슬낫 | 55–150 | diamond_hoe | `physical_damage_percent` .208–.245 / .253–.297 / .297–.35 | `attack_speed_percent` .131–.154 / .145–.17 / .17–.2 |
+| `mire_reaper` | 늦은 추수 | 사슬낫 | 55–150 | diamond_hoe | `weapon_damage_percent` .208–.245 / .253–.297 / .297–.35 | `attack_speed_percent` .131–.154 / .145–.17 / .17–.2 |
 | `breaking_note` | 깨지는 음 | 채찍 | 85–150 | leather | `crit_damage` .361–.425 / .425–.5 (85/100) | `elite_damage_percent` .253–.297 / .297–.35 |
 | `pilgrims_breeze` | 첫 춤 | 철선 | 25–150 | feather | `spirit` 71–84 / 87–102 / 102–120 | `dodge_chance` .048–.056 / .058–.068 / .068–.08 |
 | `snowfall_duet` | 자매 부채 | 쌍선 | 55–150 | paper | `frost_damage_percent` .208–.245 / .253–.297 / .297–.35 | `move_speed_percent` .066–.078 / .072–.085 / .085–.1 |

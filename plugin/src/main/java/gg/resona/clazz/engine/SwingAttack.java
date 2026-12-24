@@ -1,5 +1,6 @@
 package gg.resona.clazz.engine;
 
+import gg.resona.clazz.build.Attribute;
 import gg.resona.clazz.model.BasicGrowth;
 import gg.resona.clazz.model.ClassDef;
 import gg.resona.clazz.model.SpecDef;
@@ -64,12 +65,13 @@ final class SwingAttack {
     }
 
     /** Swings once. Returns false when the basic attack is not ready or the caster cannot act. */
-    boolean swing(PlayerSession s, CasterState st, ClassDef cls, WeaponFamily fam, SpecDef spec, double minSeconds) {
+    boolean swing(PlayerSession s, CasterState st, ClassDef cls, WeaponFamily fam, SpecDef spec, Element attribute, double minSeconds) {
         if (fam.swingAttack() == null) return false;
         BasicGrowth.Tier tier = BasicGrowth.of(spec, s.level());
-        WeaponFamily.Swing sw = tier.step() == 0 ? fam.swingAttack() : grown.computeIfAbsent(
-                cls.id() + "/" + fam.type().id() + "/" + spec.id() + "/" + tier.step(),
-                k -> BasicGrowth.grow(fam.swingAttack(), tier, spec.basic().color()));
+        WeaponFamily.Swing sw = tier.step() == 0 && attribute == null ? fam.swingAttack() : grown.computeIfAbsent(
+                cls.id() + "/" + fam.type().id() + "/" + (tier.step() == 0 ? "" : spec.id()) + "/" + tier.step() + "/" + attribute,
+                k -> Attribute.swing(tier.step() == 0 ? fam.swingAttack()
+                        : BasicGrowth.grow(fam.swingAttack(), tier, spec.basic().color()), attribute));
         Player p = s.player();
         long now = System.currentTimeMillis();
         if (now < st.boltReadyAt) {
@@ -80,7 +82,7 @@ final class SwingAttack {
                 exec.fx().later((int) Math.ceil(wait / 50.0), () -> {
                     st.strikeQueued = false;
                     if (p.isOnline() && s.player() == p && p.getInventory().getHeldItemSlot() == st.strikeSlot) {
-                        swing(s, st, cls, fam, spec, minSeconds);
+                        swing(s, st, cls, fam, spec, attribute, minSeconds);
                     }
                 });
                 st.strikeSlot = p.getInventory().getHeldItemSlot();
@@ -137,7 +139,7 @@ final class SwingAttack {
             boolean tip = sw.isTip(h.distance());
             DamageRequest req = DamageRequest.builder(me, target)
                     .type(DamageType.MELEE)
-                    .element(Element.PHYSICAL)
+                    .element(attribute == null ? Element.PHYSICAL : attribute)
                     .coefficient(coef)
                     .critBonus(sw.critBonusAt(h.distance()))
                     .aoe(hits.size() > 1)

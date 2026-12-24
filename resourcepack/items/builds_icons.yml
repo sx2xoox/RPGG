@@ -40,6 +40,13 @@ items:
   gui/engrave/form: {texture: {sprite: item/builds/gui_engrave_form}}
   gui/engrave/extra: {texture: {sprite: item/builds/gui_engrave_extra}}
   gui/engrave/clear: {texture: {sprite: item/builds/gui_engrave_clear}}
+  gui/attribute/fire: {texture: {sprite: item/builds/gui_attribute_fire}}
+  gui/attribute/frost: {texture: {sprite: item/builds/gui_attribute_frost}}
+  gui/attribute/lightning: {texture: {sprite: item/builds/gui_attribute_lightning}}
+  gui/attribute/void: {texture: {sprite: item/builds/gui_attribute_void}}
+  gui/attribute/holy: {texture: {sprite: item/builds/gui_attribute_holy}}
+  gui/attribute/physical: {texture: {sprite: item/builds/gui_attribute_physical}}
+  gui/attribute/open: {texture: {sprite: item/builds/gui_attribute_open}}
   gui/cross_socket: {texture: {sprite: item/builds/gui_cross_socket}}
   fx/summon/echo_arrow: {texture: {sprite: item/builds/fx_summon_echo_arrow}}
   fx/summon/snow_fan: {texture: {sprite: item/builds/fx_summon_snow_fan}}

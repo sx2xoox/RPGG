@@ -563,7 +563,7 @@ def _character(p: Painter):
 # ========================================================================================== skills
 @layout("skills", 6, {**{i: "item" for i in (1, 2, 3, 4, 5, 10, 11, 12, 19)},
                       37: "item", 38: "item", 39: "item", 43: "item",
-                      45: "button:gui/back", 49: "button:gui/feature/skills",
+                      45: "button:gui/back", 48: "button:gui/attribute/open", 49: "button:gui/feature/skills",
                       50: "button:gui/feature/talents", 53: "button:gui/info"}, "Skills")
 def _skills(p: Painter):
     side_posts(p, (0, 8), 0, 2)
@@ -583,7 +583,7 @@ def _skills(p: Painter):
     p.trim_tray(x - 1, y - 1, x + 18, y + 18, "crystal")
     p.slot(43)
     # SkillMenu: 45 back, 49 points / reset, 50 talents, 53 cast settings - one page, so no page seats
-    p.nav_bar({45: "seat", 49: "seat", 50: "seat", 53: "seat"})
+    p.nav_bar({45: "seat", 48: "seat", 49: "seat", 50: "seat", 53: "seat"})
 
 
 # ========================================================================================= talents

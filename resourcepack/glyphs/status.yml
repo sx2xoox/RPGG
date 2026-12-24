@@ -22,3 +22,6 @@ glyphs:
   icon.status.disrupted_echo: {sprite: icon/status/disrupted_echo, preview_group: icon.status}
   icon.status.bind: {sprite: icon/status/bind, preview_group: icon.status}
   icon.status.tempo: {sprite: icon/status/tempo, preview_group: icon.status}
+  icon.status.erosion: {sprite: icon/status/erosion, preview_group: icon.status}
+  icon.status.brand: {sprite: icon/status/brand, preview_group: icon.status}
+  icon.status.ward: {sprite: icon/status/ward, preview_group: icon.status}

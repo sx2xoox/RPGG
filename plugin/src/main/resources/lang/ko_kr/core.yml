@@ -20,8 +20,7 @@ stat:
   weapon_damage_min: 최소 무기 피해
   weapon_damage_max: 최대 무기 피해
   damage_percent: 피해 증가
-  physical_damage_percent: 물리 피해
-  magic_damage_percent: 마법 피해
+  weapon_damage_percent: 무기 피해
   fire_damage_percent: 화염 피해
   frost_damage_percent: 냉기 피해
   lightning_damage_percent: 번개 피해

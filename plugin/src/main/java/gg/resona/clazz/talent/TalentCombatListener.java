@@ -123,12 +123,12 @@ public final class TalentCombatListener implements Listener {
                 if (now < icd.readyAt.getOrDefault(a.id(), 0L)) continue;
             }
             if (a.chance() < 1 && random.nextDouble() >= a.chance()) continue;
-            if (!fire(s, a, target)) continue;
+            if (!fire(s, a, target, hit.element())) continue;
             if (icd != null) icd.readyAt.put(a.id(), now + Math.round(t.cooldown() * 1000));
         }
     }
 
-    private boolean fire(PlayerSession s, TalentModifiers.Armed a, LivingEntity target) {
+    private boolean fire(PlayerSession s, TalentModifiers.Armed a, LivingEntity target, gg.resona.combat.Element hit) {
         Player p = s.player();
         switch (a.trigger().outcome()) {
             case TalentEffect.Mana m -> {
@@ -149,7 +149,8 @@ public final class TalentCombatListener implements Listener {
                 LivingEntity on = ap.self() ? p : target;
                 if (on == null || !on.isValid()) return false;
                 Combatant me = combat.player(p);
-                var res = combat.applyEffect(on, ap.effect(), me, (int) Math.round(ap.seconds() * 20), ap.stacks(), 0, null);
+                var res = combat.applyEffect(on, gg.resona.clazz.build.Attribute.STATUS.equals(ap.effect())
+                        ? gg.resona.clazz.build.Attribute.status(hit) : ap.effect(), me, (int) Math.round(ap.seconds() * 20), ap.stacks(), 0, null);
                 return res == gg.resona.combat.status.StatusEffectEngine.ApplyResult.APPLIED
                         || res == gg.resona.combat.status.StatusEffectEngine.ApplyResult.REFRESHED
                         || res == gg.resona.combat.status.StatusEffectEngine.ApplyResult.CONVERTED;
@@ -212,7 +213,7 @@ public final class TalentCombatListener implements Listener {
         @Override
         public int targetStacks(String status) {
             LivingEntity e = other == null ? null : other.entity();
-            return e == null ? 0 : combat.effectStacks(e, status);
+            return e == null ? 0 : gg.resona.clazz.build.Attribute.stacks(status, engine.attribute(self), id -> combat.effectStacks(e, id));
         }
 
         @Override

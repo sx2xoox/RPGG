@@ -835,9 +835,10 @@ public final class SkillEngine {
         Combatant me = combat.player(p);
         if (me == null) return false;
         WeaponFamily.Bolt b = fam.bolt();
+        gg.resona.combat.Element el = attribute(s);
         st.boltReadyAt = now + Cooldowns.attackIntervalMillis(b.cooldown(), s.stat(Stat.ATTACK_SPEED_PERCENT), config.boltMinSeconds());
         BasicGrowth.Tier tier = basicTier(s);
-        SkillDef def = boltDefs.computeIfAbsent(fam.type().id() + "/" + cls.id() + "/" + tier.step(), k -> boltDef(cls, fam, tier));
+        SkillDef def = boltDefs.computeIfAbsent(fam.type().id() + "/" + cls.id() + "/" + tier.step() + "/" + el, k -> boltDef(cls, fam, tier, el));
         st.basicSeq++;
         Delivery.Projectile pr = (Delivery.Projectile) def.delivery();
         SkillContext ctx = new SkillContext(p, me, def, 1, p.getEyeLocation(), p.getEyeLocation().getDirection(), null, 1.0);
@@ -853,7 +854,7 @@ public final class SkillEngine {
 
     /** Swing basic attack of {@code basic: swing} families. Returns false when not ready or unable to act. */
     public boolean swing(PlayerSession s, ClassDef cls, WeaponFamily fam) {
-        return swingAttack.swing(s, state(s), cls, fam, spec(s), config.boltMinSeconds());
+        return swingAttack.swing(s, state(s), cls, fam, spec(s), attribute(s), config.boltMinSeconds());
     }
 
     // ------------------------------------------------------------------ basic attack growth (BasicGrowth)
@@ -867,6 +868,15 @@ public final class SkillEngine {
         return s.hasCharacter() ? specResolver.apply(s) : null;
     }
 
+    /** Resonance attribute of the character, or null. */
+    public gg.resona.combat.Element attribute(PlayerSession s) {
+        return overlay.attribute(s);
+    }
+
+    public int attributeLevel() {
+        return overlay.attributeLevel();
+    }
+
     /** Growth step of the character's basic attack. */
     public BasicGrowth.Tier basicTier(PlayerSession s) {
         return BasicGrowth.of(spec(s), s.level());
@@ -874,6 +884,8 @@ public final class SkillEngine {
 
     /** Colour of the character's basic attack, {@code fallback} before the specialization. */
     public String basicColor(PlayerSession s, String fallback) {
+        gg.resona.combat.Element el = attribute(s);
+        if (el != null) return el.id();
         return basicTier(s).step() == 0 ? fallback : spec(s).basic().color();
     }
 
@@ -903,11 +915,12 @@ public final class SkillEngine {
         // the enemy may fall to this very hit: the finisher still goes off where it stood
         org.bukkit.Location at = target.getLocation();
         exec.fx().later(3, () -> {
-            if (p.isOnline() && !p.isDead() && p.getWorld().equals(at.getWorld()) && sessions.active(p) == s) finish(p, spec, tier, target, at);
+            if (p.isOnline() && !p.isDead() && p.getWorld().equals(at.getWorld()) && sessions.active(p) == s) finish(p, spec, tier, target, at, attribute(s));
         });
     }
 
-    private void finish(Player p, SpecDef spec, BasicGrowth.Tier tier, LivingEntity target, org.bukkit.Location was) {
+    private void finish(Player p, SpecDef spec, BasicGrowth.Tier tier, LivingEntity target, org.bukkit.Location was,
+                        gg.resona.combat.Element attribute) {
         Combatant me = combat.player(p);
         if (me == null) return;
         BasicForm f = spec.basic();
@@ -923,10 +936,11 @@ public final class SkillEngine {
                 Selector.Anchor.ORIGIN, Selector.DEFAULT_MAX, false, true);
         finishing = true;
         try {
-            exec.run(f.actions(), ctx);
+            exec.run(gg.resona.clazz.build.Attribute.actions(f.actions(), f.element(), attribute), ctx);
             if (alive || f.radius() > 0) {
-                exec.run(List.of(new SkillAction.Damage(sel, Scaled.constant(f.coefficient() * tier.finisherPower()), f.element(),
-                        false, true, false, true, f.hit())), ctx);
+                exec.run(List.of(new SkillAction.Damage(sel, Scaled.constant(f.coefficient() * tier.finisherPower()),
+                        attribute == null ? f.element() : attribute, false, true, false, true,
+                        attribute == null ? f.hit() : gg.resona.clazz.build.Attribute.hit(f.hit(), attribute))), ctx);
             }
         } finally {
             finishing = false;
@@ -936,8 +950,8 @@ public final class SkillEngine {
     /** A pause this long between hits starts the count to the finisher over. */
     private static final long FINISHER_WINDOW_MS = 6000;
 
-    private static SkillDef boltDef(ClassDef cls, WeaponFamily f, BasicGrowth.Tier tier) {
-        WeaponFamily.Bolt b = BasicGrowth.grow(f.bolt(), tier);
+    private static SkillDef boltDef(ClassDef cls, WeaponFamily f, BasicGrowth.Tier tier, gg.resona.combat.Element el) {
+        WeaponFamily.Bolt b = gg.resona.clazz.build.Attribute.bolt(BasicGrowth.grow(f.bolt(), tier), el);
         Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, b.pierce(), b.hitRadius(), b.range(), 1, 0, 1, 1, false,
                 b.trail(), b.display(), b.returns(), List.of());
         SkillAction dmg = new SkillAction.Damage(Selector.primary(Selector.Who.ENEMIES), Scaled.constant(b.coefficient()), b.element(),

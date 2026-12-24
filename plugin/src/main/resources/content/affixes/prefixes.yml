@@ -63,9 +63,9 @@ prefix_damage_percent:
 
 prefix_physical_damage_percent:
   kind: prefix
-  stat: physical_damage_percent
+  stat: weapon_damage_percent
   name: 잔혹한
-  weights: {greatsword: 14, sword_shield: 14, bow: 14, whip: 14, daggers: 14, chain_sickle: 14, bellhammer: 8, war_fan: 14, bellstaff: 8, twin_fans: 10, ring: 6, amulet: 6, relic: 6}
+  weights: {greatsword: 14, sword_shield: 14, bow: 14, whip: 14, daggers: 14, chain_sickle: 14, staff: 14, tome: 14, bellhammer: 14, war_fan: 14, bellstaff: 14, twin_fans: 14, ring: 9, amulet: 9, relic: 9}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
   - {ilvl: 12, min: 0.068, max: 0.1}
@@ -73,11 +73,13 @@ prefix_physical_damage_percent:
   - {ilvl: 55, min: 0.15, max: 0.2}
   - {ilvl: 80, min: 0.205, max: 0.25}
 
+# 예전 "마법 피해" 옵션. 이미 붙어 있는 장비를 위해 남겨 둔다(무기 피해로 계산). 새로 붙지는 않는다.
 prefix_magic_damage_percent:
   kind: prefix
-  stat: magic_damage_percent
+  retired: true
+  stat: weapon_damage_percent
   name: 마력 도는
-  weights: {staff: 14, tome: 14, bellhammer: 8, war_fan: 8, bellstaff: 8, twin_fans: 8, ring: 6, amulet: 6, relic: 6}
+  weights: {}
   tiers:
   - {ilvl: 1, min: 0.037, max: 0.062}
   - {ilvl: 12, min: 0.068, max: 0.1}

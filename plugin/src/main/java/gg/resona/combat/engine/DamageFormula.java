@@ -97,20 +97,28 @@ public final class DamageFormula {
     }
 
     /**
-     * Additive damage% buckets of an attacker: DAMAGE_PERCENT + PHYSICAL or MAGIC% + element% (magic
-     * elements) + SKILL% (skill damage) + ELITE% (target rank above normal).
+     * Additive damage% buckets of an attacker: DAMAGE_PERCENT + WEAPON% + the element's own bonus
+     * ({@link #elementBonus}) + SKILL% (skill damage) + ELITE% (target rank above normal).
      */
     public static double amplifier(StatSheet atk, Element element, boolean skill, boolean eliteTarget) {
         double sum = atk.get(Stat.DAMAGE_PERCENT);
-        if (element.isMagic()) {
-            sum += atk.get(Stat.MAGIC_DAMAGE_PERCENT) + atk.get(element.damageStat());
-        } else {
-            sum += atk.get(Stat.PHYSICAL_DAMAGE_PERCENT);
-        }
+        sum += atk.get(Stat.WEAPON_DAMAGE_PERCENT) + elementBonus(atk, element);
         if (skill) sum += atk.get(Stat.SKILL_DAMAGE_PERCENT);
         if (eliteTarget) sum += atk.get(Stat.ELITE_DAMAGE_PERCENT);
         return sum;
     }
+
+    /**
+     * What gear adds to one element: its damage% for the five elements. Physical has no such stat; armor
+     * penetration does the job, on top of what it does to the target's armor.
+     */
+    public static double elementBonus(StatSheet atk, Element element) {
+        return element.isMagic() ? atk.get(element.damageStat())
+                : Math.max(0, atk.get(Stat.ARMOR_PENETRATION)) * PHYSICAL_PENETRATION_BONUS;
+    }
+
+    /** Physical damage gained per point of armor penetration. */
+    public static final double PHYSICAL_PENETRATION_BONUS = 1.5;
 
     /**
      * Melee damage factor from the vanilla attack charge (0..1). Quadratic so that partially charged

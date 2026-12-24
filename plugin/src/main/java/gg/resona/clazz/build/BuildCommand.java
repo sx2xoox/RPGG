@@ -70,7 +70,45 @@ public final class BuildCommand {
                 .then(Commands.literal("menu").then(Commands.argument("player", ArgumentTypes.player())
                         .then(Commands.argument("skill", StringArgumentType.word()).suggests(skillIds).executes(this::menu))))
                 .then(Commands.literal("crossmenu").then(Commands.argument("player", ArgumentTypes.player()).executes(this::crossMenu)))
+                .then(Commands.literal("attribute").then(Commands.argument("player", ArgumentTypes.player())
+                        .then(Commands.argument("element", StringArgumentType.word()).suggests((c, b) -> {
+                            for (gg.resona.combat.Element e : gg.resona.combat.Element.values()) if (e.isMagic()) b.suggest(e.id());
+                            return b.suggest("none").buildFuture();
+                        }).executes(c -> {
+                            PlayerSession s = session(c.getSource().getSender(), player(c));
+                            if (s == null) return 0;
+                            String id = StringArgumentType.getString(c, "element");
+                            gg.resona.combat.Element el = Attribute.parse(id);
+                            if (el == null && !id.equals("none")) {
+                                Messages.send(c.getSource().getSender(), "clazz.attribute.unknown", Text.ph("id", id));
+                                return 0;
+                            }
+                            EngravingService.ChangeResult r = builds.setAttribute(s, el, true);
+                            Messages.send(c.getSource().getSender(), "clazz.engrave.cmd.result", Text.ph("result", r.name()));
+                            return r == EngravingService.ChangeResult.OK ? 1 : 0;
+                        }))))
+                .then(Commands.literal("attributemenu").then(Commands.argument("player", ArgumentTypes.player()).executes(c -> {
+                    Player p = player(c);
+                    PlayerSession s = session(c.getSource().getSender(), p);
+                    if (s == null) return 0;
+                    new AttributeMenu(p, s, builds, null).open();
+                    return 1;
+                })))
                 .build();
+    }
+
+    /** {@code /속성} (alias {@code /resonance}; {@code /attribute} is vanilla's): opens the resonance attribute screen. */
+    public LiteralCommandNode<CommandSourceStack> attributeCommand() {
+        return Commands.literal("속성").requires(src -> src.getSender() instanceof Player).executes(c -> {
+            Player p = (Player) c.getSource().getSender();
+            PlayerSession s = plugin.sessions().active(p);
+            if (s == null) {
+                Messages.send(p, "clazz.cmd.no_character_self");
+                return 0;
+            }
+            new AttributeMenu(p, s, builds, null).open();
+            return 1;
+        }).build();
     }
 
     private Player player(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

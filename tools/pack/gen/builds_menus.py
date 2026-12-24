@@ -93,7 +93,38 @@ def _cross(p: Painter):
     p.nav_bar({45: "seat", 49: "seat"})
 
 
-NAMES = ("engrave", "cross")
+# ring order follows AttributeMenu.SEATS; 22 = nothing chosen
+RING = (4, 24, 41, 39, 20)
+ATTRIBUTE_SLOTS = {4: "button:gui/attribute/fire", 20: "button:gui/attribute/frost", 24: "button:gui/attribute/lightning",
+                   39: "button:gui/attribute/void", 41: "button:gui/attribute/holy", 22: "button:gui/attribute/physical",
+                   45: "button:gui/back", 49: "button:gui/info"}
+
+
+@menus.layout("attribute", 6, ATTRIBUTE_SLOTS, "Resonance Attribute")
+def _attribute(p: Painter):
+    """Five ornate seats joined to the round middle seat by gold stems, side rails closing the ring."""
+    cx, cy = center(22)
+    _, ytop = slot_xy(4)
+    p.gold_v(cx, ytop + 18, slot_xy(22)[1] - 2)
+    p.gold_h(center(20)[0], center(24)[0], cy)
+    for low, side in ((39, 20), (41, 24)):
+        lx, ly = center(low)
+        sx, _ = center(side)
+        p.gold_v(sx, cy, ly)
+        p.gold_h(min(lx, sx), max(lx, sx), ly)
+        p.diamond(sx, ly, 2, "gold", "cyan", 1)
+        fx = center(4)[0]
+        fy = center(4)[1]
+        p.gold_h(min(fx, sx), max(fx, sx), fy)
+        p.gold_v(sx, fy, cy)
+        p.diamond(sx, fy, 2, "gold", "cyan", 1)
+    for i in RING:
+        p.ornate(i)
+    p.round_slot(22)
+    p.nav_bar({45: "seat", 49: "seat"})
+
+
+NAMES = ("engrave", "cross", "attribute")
 
 
 def generate(ctx):

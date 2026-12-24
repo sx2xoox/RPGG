@@ -1,12 +1,10 @@
 package gg.resona.mob.logic;
 
 import gg.resona.combat.CombatStats;
-import gg.resona.combat.Element;
 import gg.resona.core.balance.Balance.MobRank;
 import gg.resona.stat.Stat;
 import gg.resona.stat.StatSheet;
 
-import java.util.Map;
 
 /**
  * Builds mob stat sheets from {@code docs/BALANCE.md}: {@link CombatStats#mobSheet} for health, weapon damage, armor
@@ -22,13 +20,8 @@ public final class MobStats {
      * @param dmgScale extra damage multiplier (spawn options)
      */
     public static StatSheet build(int level, MobRank rank, double hpMult, double damageMult, double defenseMult,
-                                  Map<Element, Double> resist, double hpScale, double dmgScale) {
-        StatSheet s = CombatStats.mobSheet(level, rank, hpMult * hpScale, damageMult * dmgScale, defenseMult);
-        for (Map.Entry<Element, Double> e : resist.entrySet()) {
-            Stat stat = e.getKey().defenseStat();
-            s.set(stat, s.get(stat) * Math.max(0, e.getValue()));
-        }
-        return s;
+                                  double hpScale, double dmgScale) {
+        return CombatStats.mobSheet(level, rank, hpMult * hpScale, damageMult * dmgScale, defenseMult);
     }
 
     /** Average weapon roll of a sheet (used for display and ability previews). */

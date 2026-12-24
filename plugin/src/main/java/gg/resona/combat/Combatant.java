@@ -44,6 +44,11 @@ public interface Combatant {
         return null;
     }
 
+    /** Share of an element's damage this combatant takes (0.75 = a quarter less), before weakness. */
+    default double elementTaken(Element e) {
+        return 1;
+    }
+
     /** Value of the attacker's main stat used for the {@code 1 + main × 0.004} multiplier. */
     default double mainStatValue() {
         return 0;

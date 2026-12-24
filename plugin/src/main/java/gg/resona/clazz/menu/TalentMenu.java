@@ -72,7 +72,7 @@ public final class TalentMenu extends Menu {
         this.page = page == null ? Page.BASIC : page;
         this.describer = new TalentDescriber(
                 id -> skills.skill(id).map(d -> Text.mm(d.name())).orElse(Component.text(id)),
-                id -> Messages.get("combat.effect." + id + ".name"));
+                id -> Messages.get("combat.effect." + gg.resona.clazz.build.Attribute.shownStatus(id, attribute()) + ".name"));
     }
 
     @Override
@@ -80,6 +80,15 @@ public final class TalentMenu extends Menu {
         Component cls = classes.classOf(session).map(c -> Text.mm(c.name()).color(Text.color(c.color()))).orElse(Component.empty());
         return Menu.title("menu.bg.talents", Messages.get("clazz.talents.title", Text.ph("class", cls),
                 Text.ph("page", Messages.get(page.key()))));
+    }
+
+    private gg.resona.combat.Element attribute() {
+        return skills.engine().attribute(session);
+    }
+
+    /** Talent effects as they work for this character's resonance attribute. */
+    private List<gg.resona.clazz.talent.TalentEffect> adapted(List<gg.resona.clazz.talent.TalentEffect> effects) {
+        return gg.resona.clazz.build.Attribute.adapt(effects, attribute());
     }
 
     private boolean alive() {
@@ -213,7 +222,7 @@ public final class TalentMenu extends Menu {
         b.lore(Messages.item("clazz.talents.category." + n.category()));
         if (n.flavor() != null) b.lore(Text.item("<c:muted>" + n.flavor() + "</c:muted>"));
         b.blankLine();
-        b.lore(describer.describe(n.effects(), rank, n.maxRank(), true));
+        b.lore(describer.describe(adapted(n.effects()), rank, n.maxRank(), true));
         b.blankLine();
         requirements(b, n, rank);
         b.lore(switch (check) {
@@ -280,7 +289,7 @@ public final class TalentMenu extends Menu {
         b.blankLine();
         // wrapped here, with continuation lines indented: the client breaks long lore lines flush left by itself
         for (String line : sp.passiveDescription()) b.lore(gg.resona.core.text.LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), gg.resona.core.text.LoreWrap.WIDTH));
-        b.lore(gg.resona.core.text.LoreWrap.wrapAll(describer.describe(sp.passive(), 1, 1, false)));
+        b.lore(gg.resona.core.text.LoreWrap.wrapAll(describer.describe(adapted(sp.passive()), 1, 1, false)));
         return b.glint(chosen).hideVanillaTooltip().menuItem().build();
     }
 
@@ -291,7 +300,7 @@ public final class TalentMenu extends Menu {
                 .name(Messages.item(on ? "clazz.talents.synergy.name_on" : "clazz.talents.synergy.name_off", Text.ph("name", Text.mm(n.name()))));
         if (n.flavor() != null) b.lore(Text.item("<c:muted>" + n.flavor() + "</c:muted>"));
         b.blankLine();
-        b.lore(describer.describe(n.effects(), 1, 1, false));
+        b.lore(describer.describe(adapted(n.effects()), 1, 1, false));
         b.blankLine();
         for (String id : n.skills()) {
             boolean learned = skills.rank(session, id) > 0;

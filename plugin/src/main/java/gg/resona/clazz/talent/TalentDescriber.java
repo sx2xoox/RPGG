@@ -63,6 +63,11 @@ public final class TalentDescriber {
             case TalentEffect.DamageTaken t -> Messages.get("clazz.talents.fx.damage_taken",
                     Text.ph("when", condition(t.when())),
                     Text.ph("value", reduction(t.perRank(), r, n)));
+            case TalentEffect.AttributePower a -> Messages.get("clazz.talents.fx.attribute_power",
+                    Text.ph("value", value(a.perRank(), r, n, true, true)));
+            case TalentEffect.AttributeBurst a -> Messages.get("clazz.talents.fx.attribute_burst",
+                    Text.ph("value", value(a.perRank(), r, n, true, false)),
+                    Text.ph("s", Formats.decimal(gg.resona.clazz.build.Attribute.BURST_COOLDOWN)));
             case TalentEffect.Trigger t -> trigger(t, r, n);
         };
     }

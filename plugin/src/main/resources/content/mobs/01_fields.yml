@@ -11,6 +11,7 @@ echo_rat:
     hurt: {sound: resona:mob.vermin.hurt}
     death: {sound: resona:mob.vermin.death}
   level: [1, 5]
+  weakness: fire
   hp: 0.45
   damage: 0.7
   speed: 1.1
@@ -33,6 +34,7 @@ field_bandit:
     hurt: {sound: resona:mob.brigand.hurt}
     death: {sound: resona:mob.brigand.death}
   level: [3, 9]
+  weakness: frost
   hp: 0.65
   damage: 0.9
   codex: humanoid
@@ -55,6 +57,7 @@ field_bandit_archer:
     hurt: {sound: resona:mob.brigand.hurt, pitch: 1.06}
     death: {sound: resona:mob.brigand.death, pitch: 1.06}
   level: [4, 10]
+  weakness: lightning
   hp: 0.5
   damage: 0.85
   attack: ranged
@@ -78,6 +81,7 @@ breeze_hawk:
     hurt: {sound: resona:mob.raptor.hurt}
     death: {sound: resona:mob.raptor.death}
   level: [5, 11]
+  weakness: lightning
   hp: 0.55
   damage: 0.9
   scale: 0.7
@@ -101,6 +105,7 @@ song_boar:
     hurt: {sound: resona:mob.boar.hurt}
     death: {sound: resona:mob.boar.death}
   level: [6, 12]
+  weakness: frost
   hp: 0.9
   damage: 1.0
   speed: 0.95
@@ -125,6 +130,7 @@ reed_wisp:
     hurt: {sound: resona:mob.wisp.hurt}
     death: {sound: resona:mob.wisp.death}
   level: [7, 12]
+  weakness: void
   hp: 0.45
   damage: 0.9
   scale: 1.2
@@ -137,7 +143,6 @@ reed_wisp:
     bob: 0.08
     parts:
       - {model: mob_body/reed_wisp_body, at: [0, 0.4165, 0], scale: 0.833, walk: [mob_body/reed_wisp_body, mob_body/reed_wisp_body_b], attack: mob_body/reed_wisp_body_atk}
-  weakness: void
   aura: {particle: electric_spark, count: 1, spread: 0.3, speed: 0.01}
   loot: zone_fields_normal
   lore:
@@ -151,6 +156,7 @@ scarecrow_sentinel:
     hurt: {sound: resona:mob.scarecrow.hurt}
     death: {sound: resona:mob.scarecrow.death}
   level: [8, 12]
+  weakness: fire
   hp: 0.85
   damage: 1.0
   speed: 0.85
@@ -160,7 +166,6 @@ scarecrow_sentinel:
     shadow: 0.45
     parts:
       - {model: mob_body/scarecrow_sentinel_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/scarecrow_sentinel_body_a, mob_body/scarecrow_sentinel_body_b], attack: mob_body/scarecrow_sentinel_body_atk}
-  resist: {fire: 1.4}
   loot: zone_fields_normal
   abilities:
     - {id: straw_burst, type: aoe_pulse, cooldown: 14, cast: 1.2, radius: 3.5, coefficient: 1.1, knockback: 0.7}
@@ -178,6 +183,7 @@ bandit_captain:
     death: {sound: resona:mob.brigand.death, pitch: 0.9}
   rank: elite
   level: [10, 12]
+  weakness: holy
   hp: 0.85
   damage: 1.0
   scale: 1.15
@@ -204,6 +210,7 @@ old_ram:
     death: {sound: resona:mob.ram.death, pitch: 0.9}
   rank: elite
   level: [9, 12]
+  weakness: frost
   hp: 0.9
   damage: 1.1
   scale: 1.4
@@ -233,6 +240,7 @@ bandit_king_bran:
     death: {sound: resona:mob.brigand.death, pitch: 0.8}
   rank: boss
   level: [12, 12]
+  weakness: fire
   hp: 1.0
   damage: 1.0
   scale: 1.5

@@ -161,6 +161,7 @@ public final class VanillaCombatListener implements Listener {
                 }
                 attacker = shot.attacker();
                 coefficient = shot.charge();
+                element = service.basicElement(sessions.active((Player) attackerEntity));
             } else {
                 attacker = service.resolve(attackerEntity);
             }
@@ -191,6 +192,7 @@ public final class VanillaCombatListener implements Listener {
                     e.setCancelled(true);
                     return;
                 }
+                element = service.basicElement(s);
                 CombatState st = service.state(s);
                 int tick = Bukkit.getCurrentTick();
                 float charge = st.lastChargeTick == tick ? st.lastCharge : p.getAttackCooldown();

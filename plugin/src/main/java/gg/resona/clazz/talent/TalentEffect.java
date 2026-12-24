@@ -53,6 +53,14 @@ public sealed interface TalentEffect {
         }
     }
 
+    /** The attribute's own effect ({@code Attribute.Effect}) is stronger by {@code perRank × r}. */
+    record AttributePower(double perRank) implements TalentEffect {
+    }
+
+    /** A hit on a target full of the attribute's status sets off a burst of {@code perRank × r} weapon damage around it. */
+    record AttributeBurst(double perRank) implements TalentEffect {
+    }
+
     /** What fires a trigger. */
     enum On { HIT, CRIT, KILL }
 

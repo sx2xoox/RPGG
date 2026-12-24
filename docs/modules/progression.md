@@ -128,7 +128,7 @@ hammer:
   icon: gui/constellation/board_hammer
   description: [두 줄 이내 설명]
   normal: {a: {stats: {strength: 4}, ranks: 3}}      # ranks 생략 시 3
-  magic:  {m1: {stats: {physical_damage_percent: 0.012}}}   # 기본 2단계
+  magic:  {m1: {stats: {weapon_damage_percent: 0.012}}}   # 기본 2단계
   rare:   {r1: {name: 모루 받침, stats: {armor: 150}, description: …}}   # 1단계, 보드에 한 번만
   keystone: {name: 무게중심, effect: bulwark, armor_per_percent: 300, cap: 0.4, slow: 0.1, description: …}
   layout:                       # 공백으로 나눈 칸. . 빈칸, S 시작, n:<틀>, m:<틀>, r:<id>, K

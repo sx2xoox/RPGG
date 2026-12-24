@@ -24,11 +24,14 @@ public final class BuildData {
         public String cross;
         /** Wall clock of the last cross change (ms). */
         public long crossChangedAt;
+        /** Resonance attribute (element id), or null. */
+        public String attribute;
 
         public Chosen normalize() {
             if (engraved == null) engraved = new HashMap<>();
             engraved.entrySet().removeIf(e -> e.getKey() == null || e.getValue() == null || e.getValue().isEmpty());
             if (cross != null && cross.isEmpty()) cross = null;
+            if (Attribute.parse(attribute) == null) attribute = null;
             return this;
         }
     }

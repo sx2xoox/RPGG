@@ -6,6 +6,7 @@ import gg.resona.clazz.engine.SkillEngine;
 import gg.resona.clazz.engine.SkillOverlay;
 import gg.resona.clazz.model.ClassDef;
 import gg.resona.clazz.skill.SkillDef;
+import gg.resona.combat.Element;
 import gg.resona.core.content.ContentRegistry;
 import gg.resona.core.economy.Currency;
 import gg.resona.core.economy.WalletService;
@@ -45,13 +46,13 @@ public final class EngravingService implements SkillOverlay {
     }
 
     public record Config(List<Tier> tiers, long swapGoldBase, long swapGoldPerLevel, double shrineRadius,
-                         CrossRules.Limits cross, int masteryLevelGap) {
+                         CrossRules.Limits cross, int masteryLevelGap, int attributeLevel, long attributeGoldPerLevel) {
         public static final Config DEFAULT = new Config(List.of(
                 new Tier(1, 0, Map.of("engraving_rubbing", 2), 300),
                 new Tier(3, 150, Map.of("engraving_rubbing", 5), 1500),
                 new Tier(5, 600, Map.of("engraving_rubbing_vivid", 1), 6000),
                 new Tier(5, 2000, Map.of("engraving_rubbing_pristine", 1), 20000)),
-                20, 4, 8, CrossRules.Limits.DEFAULT, 10);
+                20, 4, 8, CrossRules.Limits.DEFAULT, 10, ClassDef.SPEC_LEVEL, 40);
 
         public Tier tier(int t) {
             return tiers.get(Math.clamp(t, 1, tiers.size()) - 1);
@@ -73,6 +74,7 @@ public final class EngravingService implements SkillOverlay {
     private Map<String, String> crossReject = Map.of();
     private final IdentityHashMap<SkillDef, Map<String, SkillDef>> cache = new IdentityHashMap<>();
     private final IdentityHashMap<SkillDef, SkillDef> borrowed = new IdentityHashMap<>();
+    private final IdentityHashMap<SkillDef, Map<Element, SkillDef>> attributed = new IdentityHashMap<>();
     private Function<PlayerSession, Collection<String>> gearPatches = s -> List.of();
 
     public EngravingService(ResonaPlugin plugin, ContentRegistry<EngravingDef> registry, Function<String, SkillDef> skills,
@@ -120,6 +122,7 @@ public final class EngravingService implements SkillOverlay {
         crossReject = Map.copyOf(rej);
         cache.clear();
         borrowed.clear();
+        attributed.clear();
     }
 
     // ------------------------------------------------------------------ lookups
@@ -181,17 +184,80 @@ public final class EngravingService implements SkillOverlay {
     public SkillDef apply(PlayerSession s, SkillDef resolved) {
         if (resolved == null || !s.hasCharacter()) return resolved;
         SkillDef out = resolved;
+        boolean own = false; // an engraving or relic that names an element wins over the attribute for that skill
         EngravingDef e = worn(s, resolved.id());
-        if (e != null && unlocks(s).unlocked.contains(e.id()) && rank(s, resolved.id()) >= requiredRank(e)) out = engraved(out, e);
+        if (e != null && unlocks(s).unlocked.contains(e.id()) && rank(s, resolved.id()) >= requiredRank(e)) {
+            out = engraved(out, e);
+            own = namesElement(e);
+        }
         if (!resolved.classId().equals(s.classId())) out = borrowed.computeIfAbsent(out, d -> EngravingApplier.borrowed(d, config.cross().power()));
         Collection<String> patches = gearPatches.apply(s);
         if (!patches.isEmpty()) {
             for (String pid : patches) {
                 EngravingDef p = registry.find(pid).orElse(null);
-                if (p != null && p.skill().equals(resolved.id())) out = engraved(out, p);
+                if (p != null && p.skill().equals(resolved.id())) {
+                    out = engraved(out, p);
+                    own |= namesElement(p);
+                }
             }
         }
-        return out;
+        Element el = own ? null : attribute(s);
+        return el == null ? out : attributed(out, el);
+    }
+
+    private static boolean namesElement(EngravingDef e) {
+        for (EngravingChange c : e.changes()) if (c instanceof EngravingChange.ElementSwap x && x.element() != null) return true;
+        return false;
+    }
+
+    /** Cached copy of a definition in an attribute. */
+    public SkillDef attributed(SkillDef def, Element el) {
+        return attributed.computeIfAbsent(def, k -> new HashMap<>()).computeIfAbsent(el, k -> Attribute.convert(def, el, List.of(
+                Messages.raw("clazz.attribute.desc").replace("{element}", Messages.raw(el.langKey())).replace("{color}", el.paletteName()))));
+    }
+
+    /** What the skill would be with an engraving, in the character's attribute (menu preview). */
+    public SkillDef preview(PlayerSession s, SkillDef def, EngravingDef e) {
+        SkillDef d = engraved(def, e);
+        Element el = namesElement(e) ? null : attribute(s);
+        return el == null ? d : attributed(d, el);
+    }
+
+    @Override
+    public Element attribute(PlayerSession s) {
+        if (s == null || !s.hasCharacter() || s.level() < config.attributeLevel()) return null;
+        return Attribute.parse(chosen(s).attribute);
+    }
+
+    @Override
+    public int attributeLevel() {
+        return config.attributeLevel();
+    }
+
+    public long attributeCost(PlayerSession s) {
+        return chosen(s).attribute == null ? 0 : config.attributeGoldPerLevel() * s.level();
+    }
+
+    /** Chooses the resonance attribute; null goes back to every attack's own element. */
+    public ChangeResult setAttribute(PlayerSession s, Element el, boolean free) {
+        BuildData.Chosen c = chosen(s);
+        String id = el == null || !el.isMagic() ? null : el.id();
+        if (java.util.Objects.equals(id, c.attribute)) return ChangeResult.SAME;
+        if (s.level() < config.attributeLevel()) return ChangeResult.LEVEL;
+        if (!free) {
+            if (s.inCombat()) return ChangeResult.COMBAT;
+            if (!atShrine(s)) return ChangeResult.PLACE;
+            long cost = attributeCost(s);
+            if (cost > 0 && !pay(s, cost, "resonance_attribute")) return ChangeResult.GOLD;
+        }
+        if (engine != null) {
+            var st = engine.state(s);
+            if (st.cast() != null) engine.endCast(s, st, false);
+        }
+        c.attribute = id;
+        s.character().data().markDirty();
+        plugin.stats().markDirty(s);
+        return ChangeResult.OK;
     }
 
     /** Cached engraved copy of a definition. */

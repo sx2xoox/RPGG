@@ -229,9 +229,9 @@ public final class CodexMenu extends ProgressionMenu {
                     ? Messages.get("progression.codex.monster.none") : element(m.weakness()))));
             List<Component> res = new ArrayList<>();
             for (Map.Entry<Element, Double> e : m.resist().entrySet()) {
-                if (Math.abs(e.getValue()) < 1e-9) continue;
+                if (e.getValue() >= 1) continue;
                 res.add(Messages.get("progression.codex.monster.resist_entry", Text.ph("element", element(e.getKey())),
-                        Text.ph("value", (e.getValue() > 0 ? "+" : "") + Formats.percent(e.getValue()))));
+                        Text.ph("value", "-" + Formats.percent(1 - e.getValue()))));
             }
             if (!res.isEmpty()) {
                 lore.add(Messages.item("progression.codex.monster.resist",

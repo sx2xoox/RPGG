@@ -14,7 +14,7 @@ hammer:
     b: {stats: {max_health: 30}}
     c: {stats: {armor: 35}}
   magic:
-    m1: {stats: {physical_damage_percent: 0.012}}
+    m1: {stats: {weapon_damage_percent: 0.012}}
     m2: {stats: {health_percent: 0.008}}
   rare:
     r1:
@@ -23,7 +23,7 @@ hammer:
       description: 두드릴수록 단단해지는 쪽은 모루다.
     r2:
       name: 달군 쇠
-      stats: {strength: 20, physical_damage_percent: 0.02}
+      stats: {strength: 20, weapon_damage_percent: 0.02}
       description: 식기 전에 한 번 더.
     r3:
       name: 손잡이 가죽
@@ -117,7 +117,7 @@ reed:
     b: {stats: {max_mana: 12}}
     c: {stats: {cooldown_reduction: 0.003}}
   magic:
-    m1: {stats: {magic_damage_percent: 0.012}}
+    m1: {stats: {weapon_damage_percent: 0.012}}
     m2: {stats: {skill_damage_percent: 0.01}}
   rare:
     r1:

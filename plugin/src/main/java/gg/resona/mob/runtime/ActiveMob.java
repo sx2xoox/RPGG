@@ -153,7 +153,7 @@ public final class ActiveMob implements Combatant {
         this.spawnHome = home.clone();
         this.leash = leash;
         this.spawnTick = spawnTick;
-        this.baseStats = MobStats.build(level, rank, def.hpMult(), def.damageMult(), def.defenseMult(), def.resist(),
+        this.baseStats = MobStats.build(level, rank, def.hpMult(), def.damageMult(), def.defenseMult(),
                 options.hpScale(), options.damageScale());
         this.stats = baseStats;
         this.health = maxHealth();
@@ -229,6 +229,11 @@ public final class ActiveMob implements Combatant {
     @Override
     public Element weakness() {
         return def.weakness();
+    }
+
+    @Override
+    public double elementTaken(Element e) {
+        return def.resist().getOrDefault(e, 1.0);
     }
 
     @Override

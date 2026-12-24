@@ -69,6 +69,7 @@ public final class SpecFlow {
                 p.playSound(Sound.sound(org.bukkit.Sound.BLOCK_BELL_RESONATE, Sound.Source.PLAYER, 0.8f, 1.0f));
                 Messages.send(p, "clazz.spec.chosen", Text.ph("spec", name));
                 if (cost > 0) Messages.send(p, "clazz.spec.paid", Text.ph("cost", Formats.integer(cost)));
+                if (skills.builds() != null && skills.builds().attribute(s) == null) Messages.send(p, "clazz.attribute.notice");
             }
             case LEVEL -> Messages.send(p, "clazz.spec.need_level", Text.ph("level", ClassDef.SPEC_LEVEL));
             case SAME -> Messages.send(p, "clazz.spec.same");

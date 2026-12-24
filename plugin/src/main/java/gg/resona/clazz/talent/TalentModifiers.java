@@ -52,10 +52,14 @@ public final class TalentModifiers {
     private final List<Situational> taken;
     private final List<Armed> triggers;
     private final Set<String> markSkills;
+    private final double attributePower;
+    private final double attributeBurst;
 
     private TalentModifiers(Map<Stat, Double> stats, List<Scoped> power, List<Scoped> cooldown, List<Scoped> cost,
                             List<Situational> damage, List<Situational> crit, List<Situational> taken, List<Armed> triggers,
-                            Set<String> markSkills) {
+                            Set<String> markSkills, double attributePower, double attributeBurst) {
+        this.attributePower = attributePower;
+        this.attributeBurst = attributeBurst;
         this.stats = stats;
         this.power = power;
         this.cooldown = cooldown;
@@ -67,7 +71,16 @@ public final class TalentModifiers {
         this.markSkills = markSkills;
     }
 
+    /** Compiles for a character with a resonance attribute: element talents mean the chosen element. */
+    public static TalentModifiers compile(List<Entry> entries, Element attribute) {
+        if (attribute == null) return compile(entries);
+        List<Entry> out = new ArrayList<>(entries.size());
+        for (Entry e : entries) out.add(new Entry(gg.resona.clazz.build.Attribute.adapt(e.effect(), attribute), e.rank(), e.source()));
+        return compile(out);
+    }
+
     public static TalentModifiers compile(List<Entry> entries) {
+        double attributePower = 0, attributeBurst = 0;
         Map<Stat, Double> stats = new EnumMap<>(Stat.class);
         List<Scoped> power = new ArrayList<>(), cooldown = new ArrayList<>(), cost = new ArrayList<>();
         List<Situational> damage = new ArrayList<>(), crit = new ArrayList<>(), taken = new ArrayList<>();
@@ -91,6 +104,8 @@ public final class TalentModifiers {
                     if (d.when().markedBy() != null) marks.add(d.when().markedBy());
                 }
                 case TalentEffect.DamageTaken t -> taken.add(new Situational(HitFilter.ANY, t.when(), t.perRank() * r));
+                case TalentEffect.AttributePower a -> attributePower += a.perRank() * r;
+                case TalentEffect.AttributeBurst a -> attributeBurst += a.perRank() * r;
                 case TalentEffect.Trigger t -> {
                     double value = switch (t.outcome()) {
                         case TalentEffect.Mana m -> m.perRank() * r;
@@ -107,11 +122,21 @@ public final class TalentModifiers {
         }
         return new TalentModifiers(Collections.unmodifiableMap(stats), List.copyOf(power), List.copyOf(cooldown),
                 List.copyOf(cost), List.copyOf(damage), List.copyOf(crit), List.copyOf(taken), List.copyOf(triggers),
-                Set.copyOf(marks));
+                Set.copyOf(marks), attributePower, attributeBurst);
     }
 
     public Map<Stat, Double> stats() {
         return stats;
+    }
+
+    /** Extra strength of the attribute's own effect (0.2 = +20 %). */
+    public double attributePower() {
+        return attributePower;
+    }
+
+    /** Weapon-damage coefficient of the attribute burst, 0 = not learned. */
+    public double attributeBurst() {
+        return attributeBurst;
     }
 
     public List<Armed> triggers() {
