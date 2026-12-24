@@ -105,7 +105,8 @@ ROUND = {"echo_rat", "echo_rat_white", "rust_ooze_body", "rust_ooze_verdigris_bo
          "clockwork_beetle_body", "remake/ember_ooze", "remake/ember_ooze_swollen", "remake/null_ooze",
          "remake/null_ooze_clear", "remake/plague_toad", "remake/plague_toad_pale", "remake/toad_mother",
          "remake/rare_toad_king", "remake/bog_leech", "remake/hollow_boar", "remake/hollow_boar_pale",
-         "archbishop_serban_rm", "velkar_rm", "velkar_orbit_rm", "velkar_rings_rm"}
+         *(f"bandit_king_bran_{n}_rm" for n in ("body", "axe", "hook", "pack")),
+         "archbishop_serban_rm", "velkar_rm", *(f"velkar_{n}_rm" for n in ("arm_r", "arm_l", "skirt", "core", "bell", "palm_r", "palm_l", "wing_r", "wing_l"))}
 
 
 def write_bodies(bodies, decl: Path, header: str):

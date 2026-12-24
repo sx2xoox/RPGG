@@ -10,6 +10,8 @@ public enum Gait {
     STRIDE,
     /** Golems and giants: heavy steps, slow turns. */
     LUMBER,
+    /** Giants without legs: drift a hand above the floor, slow and level, robes and chains always swaying. */
+    GLIDE,
     /** Rats and beetles: short dashes with stops, never in a straight line. */
     SCURRY,
     /** Spiders and scorpions: closes in sideways, switching sides. */

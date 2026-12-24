@@ -187,23 +187,23 @@ add("old_ram", [
     "in the crack of the left horn, long pale face, thick cream curls over neck and shoulders.")
 
 add("bandit_king_bran", [
-    "...........QRR",
-    "...........*RR",
-    "....RRRRR..wrQ",
-    "...RRRRRrQ.w..",
-    "..RRSSSSSrQw..",
-    "..RSkSSkSzQw..",
-    "..RSSSzSSzQw..",
-    "...SSzzSSz.w..",
-    "...hhSSShhwW..",
-    "..hhhhhhhhWW..",
-    "SSShhhhhhzWWSS",
-    "SSSAhhhhCzSSSS",
-    "SSSAABBBCzSSzz",
-    "SSRRRRRRRRRSzz",
-], dict(FUR, **SKIN, **RED, h="hair_brown.2", W="wood.2", w="wood.3"),
-    "Bran the bandit king: a dockhand's face left bare - broken nose, red head wrap, short brown beard - bare "
-    "rope-wrapped arms, red sash, and over his shoulder the carrying frame flying the red flag.")
+    ".WWWWW....w.w.",
+    ".WXwXW...w.X.w",
+    ".WwXwW..wXXWX.",
+    "..KKKKKK.w.X.w",
+    ".TKKKKKKKTwTwT",
+    ".TSSSSSSzTTTTT",
+    "..khhSkhhTTTT.",
+    "..SSSzSSz.....",
+    "..hhhhhhh.....",
+    "SShLLLLhhSSSS.",
+    "SSRhhhhhSSBSSz",
+    "SSrRSSSSSBSSSz",
+    "SSSrRSSSBSSzSz",
+    "SzSSrRSBSSSzSS",
+], dict(**SKIN, **RED, K="ink.3", T="dye_linen.2", L="dye_linen.3", B="leather.2", h="hair_brown.1", W="wood.3", w="wood.2", X="wood.1"),
+    "Bran the bandit king: a dockhand's bare torso under his load - black head wrap, broken nose, dark beard and a "
+    "crooked grin, red rope and leather strap crossed on the chest, crate, canvas roll and a broken cart wheel behind.")
 
 # ==================================================================================== rustwood (band R)
 add("rust_golem", [

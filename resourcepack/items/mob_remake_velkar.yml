@@ -1,74 +1,522 @@
-# Final boss Velkar (tools/pack/art/mob_remake_velkar.py, docs/modules/mob_remake.md §6.2): one standalone rig
-# (bell head, void body, cloak, clapper staff baked into every frame; p2* = phase 2, cast = shard flare) plus
-# the orbiting bell fragments and the throat's sound rings as their own parts.
+# Final boss Velkar (tools/pack/art/mob_velkar.py): ten parts, ten poses each. Generated.
 items:
-  mob_body/velkar_rm:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm:
     type: model
     model: mob_body/velkar_rm
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_a:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_a:
     type: model
     model: mob_body/velkar_rm_a
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_b:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_b:
     type: model
     model: mob_body/velkar_rm_b
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_atk:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_atk:
     type: model
     model: mob_body/velkar_rm_atk
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_cast:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_cast:
     type: model
     model: mob_body/velkar_rm_cast
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_p2:
     type: model
     model: mob_body/velkar_rm_p2
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2_a:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_p2_a:
     type: model
     model: mob_body/velkar_rm_p2_a
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2_b:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_p2_b:
     type: model
     model: mob_body/velkar_rm_p2_b
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rm_p2_atk:            # velkar, king of silence: whole cracked great bell over a weeping void face, starry void body, wide tattered cloak, left hand with the short index finger on the throat shard, iron clapper staff
+  mob_body/velkar_rm_p2_atk:
     type: model
     model: mob_body/velkar_rm_p2_atk
     textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_orbit_rm:            # velkar orbit: great-bell fragments floating round the bell crown
+  mob_body/velkar_rm_p2_cast:
     type: model
-    model: mob_body/velkar_orbit_rm
-    textures: {"0": {png: item/mob_body/velkar_orbit_rm.png}}
+    model: mob_body/velkar_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_orbit_rm_p2:            # velkar orbit: great-bell fragments floating round the bell crown
+  mob_body/velkar_arm_r_rm:
     type: model
-    model: mob_body/velkar_orbit_rm_p2
-    textures: {"0": {png: item/mob_body/velkar_orbit_rm.png}}
+    model: mob_body/velkar_arm_r_rm
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rings_rm:            # velkar sound rings: concentric cyan and violet arcs round the throat shard
+  mob_body/velkar_arm_r_rm_a:
     type: model
-    model: mob_body/velkar_rings_rm
-    textures: {"0": {png: item/mob_body/velkar_rings_rm.png}}
+    model: mob_body/velkar_arm_r_rm_a
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rings_rm_cast:            # velkar sound rings: concentric cyan and violet arcs round the throat shard
+  mob_body/velkar_arm_r_rm_b:
     type: model
-    model: mob_body/velkar_rings_rm_cast
-    textures: {"0": {png: item/mob_body/velkar_rings_rm.png}}
+    model: mob_body/velkar_arm_r_rm_b
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/velkar_rings_rm_p2:            # velkar sound rings: concentric cyan and violet arcs round the throat shard
+  mob_body/velkar_arm_r_rm_atk:
     type: model
-    model: mob_body/velkar_rings_rm_p2
-    textures: {"0": {png: item/mob_body/velkar_rings_rm.png}}
+    model: mob_body/velkar_arm_r_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_cast:
+    type: model
+    model: mob_body/velkar_arm_r_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2_a:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2_b:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_atk_wind:
+    type: model
+    model: mob_body/velkar_arm_r_rm_atk_wind
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_atk_in:
+    type: model
+    model: mob_body/velkar_arm_r_rm_atk_in
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2_atk_wind:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_r_rm_p2_atk_in:
+    type: model
+    model: mob_body/velkar_arm_r_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/velkar_arm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm:
+    type: model
+    model: mob_body/velkar_arm_l_rm
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_a:
+    type: model
+    model: mob_body/velkar_arm_l_rm_a
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_b:
+    type: model
+    model: mob_body/velkar_arm_l_rm_b
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_atk:
+    type: model
+    model: mob_body/velkar_arm_l_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_cast:
+    type: model
+    model: mob_body/velkar_arm_l_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_p2:
+    type: model
+    model: mob_body/velkar_arm_l_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_p2_a:
+    type: model
+    model: mob_body/velkar_arm_l_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_p2_b:
+    type: model
+    model: mob_body/velkar_arm_l_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_arm_l_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_arm_l_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_arm_l_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_arm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm:
+    type: model
+    model: mob_body/velkar_skirt_rm
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_a:
+    type: model
+    model: mob_body/velkar_skirt_rm_a
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_b:
+    type: model
+    model: mob_body/velkar_skirt_rm_b
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_atk:
+    type: model
+    model: mob_body/velkar_skirt_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_cast:
+    type: model
+    model: mob_body/velkar_skirt_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_p2:
+    type: model
+    model: mob_body/velkar_skirt_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_p2_a:
+    type: model
+    model: mob_body/velkar_skirt_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_p2_b:
+    type: model
+    model: mob_body/velkar_skirt_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_skirt_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_skirt_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_skirt_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_skirt_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm:
+    type: model
+    model: mob_body/velkar_core_rm
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_a:
+    type: model
+    model: mob_body/velkar_core_rm_a
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_b:
+    type: model
+    model: mob_body/velkar_core_rm_b
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_atk:
+    type: model
+    model: mob_body/velkar_core_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_cast:
+    type: model
+    model: mob_body/velkar_core_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_p2:
+    type: model
+    model: mob_body/velkar_core_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_p2_a:
+    type: model
+    model: mob_body/velkar_core_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_p2_b:
+    type: model
+    model: mob_body/velkar_core_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_core_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_core_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_core_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_core_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm:
+    type: model
+    model: mob_body/velkar_bell_rm
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_a:
+    type: model
+    model: mob_body/velkar_bell_rm_a
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_b:
+    type: model
+    model: mob_body/velkar_bell_rm_b
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_atk:
+    type: model
+    model: mob_body/velkar_bell_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_cast:
+    type: model
+    model: mob_body/velkar_bell_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_p2:
+    type: model
+    model: mob_body/velkar_bell_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_p2_a:
+    type: model
+    model: mob_body/velkar_bell_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_p2_b:
+    type: model
+    model: mob_body/velkar_bell_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_bell_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_bell_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_bell_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_bell_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm:
+    type: model
+    model: mob_body/velkar_palm_r_rm
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_a:
+    type: model
+    model: mob_body/velkar_palm_r_rm_a
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_b:
+    type: model
+    model: mob_body/velkar_palm_r_rm_b
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_atk:
+    type: model
+    model: mob_body/velkar_palm_r_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_cast:
+    type: model
+    model: mob_body/velkar_palm_r_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_p2:
+    type: model
+    model: mob_body/velkar_palm_r_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_p2_a:
+    type: model
+    model: mob_body/velkar_palm_r_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_p2_b:
+    type: model
+    model: mob_body/velkar_palm_r_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_palm_r_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_r_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_palm_r_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_palm_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm:
+    type: model
+    model: mob_body/velkar_palm_l_rm
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_a:
+    type: model
+    model: mob_body/velkar_palm_l_rm_a
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_b:
+    type: model
+    model: mob_body/velkar_palm_l_rm_b
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_atk:
+    type: model
+    model: mob_body/velkar_palm_l_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_cast:
+    type: model
+    model: mob_body/velkar_palm_l_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_p2:
+    type: model
+    model: mob_body/velkar_palm_l_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_p2_a:
+    type: model
+    model: mob_body/velkar_palm_l_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_p2_b:
+    type: model
+    model: mob_body/velkar_palm_l_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_palm_l_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_palm_l_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_palm_l_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_palm_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm:
+    type: model
+    model: mob_body/velkar_wing_r_rm
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_a:
+    type: model
+    model: mob_body/velkar_wing_r_rm_a
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_b:
+    type: model
+    model: mob_body/velkar_wing_r_rm_b
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_atk:
+    type: model
+    model: mob_body/velkar_wing_r_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_cast:
+    type: model
+    model: mob_body/velkar_wing_r_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_p2:
+    type: model
+    model: mob_body/velkar_wing_r_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_p2_a:
+    type: model
+    model: mob_body/velkar_wing_r_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_p2_b:
+    type: model
+    model: mob_body/velkar_wing_r_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_wing_r_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_r_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_wing_r_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_wing_r_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm:
+    type: model
+    model: mob_body/velkar_wing_l_rm
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_a:
+    type: model
+    model: mob_body/velkar_wing_l_rm_a
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_b:
+    type: model
+    model: mob_body/velkar_wing_l_rm_b
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_atk:
+    type: model
+    model: mob_body/velkar_wing_l_rm_atk
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_cast:
+    type: model
+    model: mob_body/velkar_wing_l_rm_cast
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_p2:
+    type: model
+    model: mob_body/velkar_wing_l_rm_p2
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_p2_a:
+    type: model
+    model: mob_body/velkar_wing_l_rm_p2_a
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_p2_b:
+    type: model
+    model: mob_body/velkar_wing_l_rm_p2_b
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_p2_atk:
+    type: model
+    model: mob_body/velkar_wing_l_rm_p2_atk
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/velkar_wing_l_rm_p2_cast:
+    type: model
+    model: mob_body/velkar_wing_l_rm_p2_cast
+    textures: {"0": {png: item/mob_body/velkar_wing_l_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

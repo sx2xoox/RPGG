@@ -15,23 +15,35 @@ velkar:
   hp: 2.2
   damage: 1.15
   defense: 1.1
-  scale: 1.6
+  scale: 2.6              # 충돌 상자 1.6 × 5.1. 몸은 플레이어의 5.5배(종 꼭대기 10블록)
   aggro: 24
   leash: 40
-  attack: {style: caster, element: void, range: 14, interval: 1.5, model: mob/orb_void}
+  move: glide             # 다리가 없다. 바닥 위를 떠서 미끄러진다
+  attack: {style: caster, element: void, range: 14, interval: 1.5, model: mob/orb_hush}
   codex: cultist
   body:
-    plate_lift: 1.4
+    solo: true            # 한 번에 하나만 산다. 부품 예산 10
+    plate_lift: 2.15
+    bob: 0.05
     hide_base: true
-    shadow: 0.9
+    shadow: 1.1
     parts:
-      - {model: mob_body/velkar_rm, at: [0, 1.575, 0], scale: 1.05, walk: [mob_body/velkar_rm_a, mob_body/velkar_rm, mob_body/velkar_rm_b, mob_body/velkar_rm], attack: mob_body/velkar_rm_atk}
-      - {model: mob_body/velkar_orbit_rm, at: [0, 2.95, 0.05], scale: 1.05, spin: 30}
-      - {model: mob_body/velkar_rings_rm, at: [0, 2.23, 0.12], scale: 1.05, glow: 15, pulse: 0.12}
-    ambient: {particle: glow, count: 2, spread: 0.9, speed: 0.01, at: [0, 2.6, 0.2], every: 8}
+      #<parts> tools/pack/art/mob_velkar.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/velkar_rm, at: [0.0455, 2.245, 0.1592], scale: 0.7541, walk: [mob_body/velkar_rm_a, mob_body/velkar_rm, mob_body/velkar_rm_b, mob_body/velkar_rm], attack: mob_body/velkar_rm_atk}
+      - {model: mob_body/velkar_arm_r_rm, at: [0.1763, 1.8115, 0.6926], scale: 1.3378, walk: [mob_body/velkar_arm_r_rm_a, mob_body/velkar_arm_r_rm, mob_body/velkar_arm_r_rm_b, mob_body/velkar_arm_r_rm], attack: mob_body/velkar_arm_r_rm_atk}
+      - {model: mob_body/velkar_arm_l_rm, at: [-1.0141, 2.4678, 0.1666], scale: 0.8862, walk: [mob_body/velkar_arm_l_rm_a, mob_body/velkar_arm_l_rm, mob_body/velkar_arm_l_rm_b, mob_body/velkar_arm_l_rm], attack: mob_body/velkar_arm_l_rm_atk}
+      - {model: mob_body/velkar_skirt_rm, at: [0.0087, 0.7008, -0.0547], scale: 0.6203, walk: [mob_body/velkar_skirt_rm_a, mob_body/velkar_skirt_rm, mob_body/velkar_skirt_rm_b, mob_body/velkar_skirt_rm], attack: mob_body/velkar_skirt_rm_atk}
+      - {model: mob_body/velkar_core_rm, at: [0.0, 1.9618, 0.027], scale: 0.6203, walk: [mob_body/velkar_core_rm_a, mob_body/velkar_core_rm, mob_body/velkar_core_rm_b, mob_body/velkar_core_rm], attack: mob_body/velkar_core_rm_atk, glow: 15, pulse: 0.09}
+      - {model: mob_body/velkar_bell_rm, at: [0.0125, 3.2102, -0.5729], scale: 0.621, walk: [mob_body/velkar_bell_rm_a, mob_body/velkar_bell_rm, mob_body/velkar_bell_rm_b, mob_body/velkar_bell_rm], attack: mob_body/velkar_bell_rm_atk}
+      - {model: mob_body/velkar_palm_r_rm, at: [0.9577, 2.3882, 0.4039], scale: 0.7719, walk: [mob_body/velkar_palm_r_rm_a, mob_body/velkar_palm_r_rm, mob_body/velkar_palm_r_rm_b, mob_body/velkar_palm_r_rm], attack: mob_body/velkar_palm_r_rm_atk}
+      - {model: mob_body/velkar_palm_l_rm, at: [-0.9476, 2.4106, 0.4036], scale: 0.7873, walk: [mob_body/velkar_palm_l_rm_a, mob_body/velkar_palm_l_rm, mob_body/velkar_palm_l_rm_b, mob_body/velkar_palm_l_rm], attack: mob_body/velkar_palm_l_rm_atk}
+      - {model: mob_body/velkar_wing_r_rm, at: [1.2193, 2.9822, 0.2048], scale: 0.9669, walk: [mob_body/velkar_wing_r_rm_a, mob_body/velkar_wing_r_rm, mob_body/velkar_wing_r_rm_b, mob_body/velkar_wing_r_rm], attack: mob_body/velkar_wing_r_rm_atk}
+      - {model: mob_body/velkar_wing_l_rm, at: [-1.2179, 2.9807, 0.1873], scale: 0.9658, walk: [mob_body/velkar_wing_l_rm_a, mob_body/velkar_wing_l_rm, mob_body/velkar_wing_l_rm_b, mob_body/velkar_wing_l_rm], attack: mob_body/velkar_wing_l_rm_atk}
+      #</parts>
+    ambient: {particle: glow, count: 2, spread: 0.9, speed: 0.01, at: [0, 1.96, 0.3], every: 8}
     fx:
-      attack: {particle: scrape, count: 18, speed: 0.35, ring: 0.5, at: [-0.6, 3.1, 1.3]}
-      cast: {particle: glow, count: 20, speed: 0.25, ring: 0.6, at: [0, 2.23, 0.3]}
+      attack: {particle: scrape, count: 18, speed: 0.35, ring: 0.5, at: [-0.6, 0.7, 1.2]}
+      cast: {particle: glow, count: 20, speed: 0.25, ring: 0.9, at: [0, 1.96, 0.2]}
   color: mythic
   loot: velkar_boss
   gold: [900, 1400]
@@ -48,33 +60,49 @@ velkar:
     enrage_damage: 2.0
     loot_share: 0.03
     bar: {color: purple, overlay: notched_20}
-    intro: "*인장 한가운데 앉아 있던 사람이 일어난다. 왼손을 목에 대고 있다. 끝 마디 없는 둘째 손가락이 목울대를 누른다."
+    intro: "*인장 위에 떠 있던 것이 고개를 든다. 깨진 종 아래, 뼈만 남은 왕이다. 왼손이 목에 박힌 조각을 쥐고 있다. 둘째 손가락 끝 마디가 없다."
     phases:
-      # 1단계: 맨손. 손바닥으로 바닥 치기(원), 맨발 돌진(직선), 파편 노래(부채꼴), 따라온 기사들
+      # 1단계: 떠 있는 종 손으로 바닥 치기(원), 종추를 끌고 돌진(직선), 파편 노래(부채꼴), 따라온 기사들
       - at: 1.0
-        # 시전 자세: 리그(1번 부품)는 목에서 손을 떼고 파편이 번쩍이는 자세, 소리 고리(3번)는 한 겹 늘어난다.
-        # 부품 순서는 body.parts 와 같고 ~ 는 그대로 둔다(mob.md §3.3)
+        # 시전 자세: 목에서 손을 떼고 종추를 들어 올린다. 떠 있던 종 손 둘이 바닥을 덮친다 (부품 순서는 body.parts 와 같다)
         frames:
+          #<frames1>
           - {cast: mob_body/velkar_rm_cast}
-          - ~
-          - {cast: mob_body/velkar_rings_rm_cast}
+          - {cast: mob_body/velkar_arm_r_rm_cast}
+          - {cast: mob_body/velkar_arm_l_rm_cast}
+          - {cast: mob_body/velkar_skirt_rm_cast}
+          - {cast: mob_body/velkar_core_rm_cast}
+          - {cast: mob_body/velkar_bell_rm_cast}
+          - {cast: mob_body/velkar_palm_r_rm_cast}
+          - {cast: mob_body/velkar_palm_l_rm_cast}
+          - {cast: mob_body/velkar_wing_r_rm_cast}
+          - {cast: mob_body/velkar_wing_l_rm_cast}
+          #</frames1>
         abilities:
           - {id: palm_toll, type: aoe_pulse, element: void, cooldown: 11, cast: 1.6, radius: 6, coefficient: 1.8, knockback: 1.0}
-          - {id: barefoot, type: charge, element: physical, cooldown: 13, cast: 1.2, length: 16, width: 1.4, speed: 1.15, coefficient: 1.7, range: [5, 22]}
-          - {id: shard_hymn, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 5, spread: 60, speed: 0.8, cooldown: 8, cast: 1.0, coefficient: 0.8}
+          - {id: clapper_drag, type: charge, element: physical, cooldown: 13, cast: 1.2, length: 16, width: 2.2, speed: 1.15, coefficient: 1.7, range: [5, 22]}
+          - {id: shard_hymn, type: projectile_volley, projectile: orb, model: mob/orb_hush, element: void, count: 5, spread: 60, speed: 0.8, cooldown: 8, cast: 1.0, coefficient: 0.8}
           - {id: the_fourteen, type: summon, summon: hush_vanguard, count: 2, max_summons: 2, cooldown: 45, initial_cooldown: 15, cast: 1.5}
       # 2단계: 적막. 첨탑 위 소리가 꺼진다(스킬 봉인 → 빛나는 종을 울려 끊는다). 이름 부르기 시작
       - at: 0.66
-        say: "*벨카르가 왼손으로 목을 누른다. 첨탑 위의 소리가 한꺼번에 꺼진다. 바람 소리까지."
+        say: "*등 뒤의 종이 산산이 깨진다. 아무 소리도 나지 않는다. 떠 있던 손이 그의 팔에 붙는다. 첨탑 위의 소리가 한꺼번에 꺼진다. 바람 소리까지."
         transition: 2.5
         damage_bonus: 0.1
-        # 2단계부터 목의 파편이 터져 나와 떠오른다(p2 프레임 세트 + 위아래 흔들림). 떠 있는 채로 시전하도록 시전 자세도
-        # 2단계 방출 자세로 바꾼다. 종 파편은 더 많이·넓게 흩어지고 소리 고리는 커진다
-        bob: 0.12
+        # 2단계: 종이 깨져 날개로 펼쳐지고(wing), 떠 있던 손이 팔에 붙는다(arm). 가슴의 빛이 커진다
+        bob: 0.09
         frames:
-          - {model: mob_body/velkar_rm_p2, walk: [mob_body/velkar_rm_p2_a, mob_body/velkar_rm_p2, mob_body/velkar_rm_p2_b, mob_body/velkar_rm_p2], attack: mob_body/velkar_rm_p2_atk, cast: mob_body/velkar_rm_p2_atk}
-          - {model: mob_body/velkar_orbit_rm_p2}
-          - {model: mob_body/velkar_rings_rm_p2, cast: mob_body/velkar_rings_rm_p2}
+          #<frames2>
+          - {model: mob_body/velkar_rm_p2, walk: [mob_body/velkar_rm_p2_a, mob_body/velkar_rm_p2, mob_body/velkar_rm_p2_b, mob_body/velkar_rm_p2], attack: mob_body/velkar_rm_p2_atk, cast: mob_body/velkar_rm_p2_cast}
+          - {model: mob_body/velkar_arm_r_rm_p2, walk: [mob_body/velkar_arm_r_rm_p2_a, mob_body/velkar_arm_r_rm_p2, mob_body/velkar_arm_r_rm_p2_b, mob_body/velkar_arm_r_rm_p2], attack: mob_body/velkar_arm_r_rm_p2_atk, cast: mob_body/velkar_arm_r_rm_p2_cast}
+          - {model: mob_body/velkar_arm_l_rm_p2, walk: [mob_body/velkar_arm_l_rm_p2_a, mob_body/velkar_arm_l_rm_p2, mob_body/velkar_arm_l_rm_p2_b, mob_body/velkar_arm_l_rm_p2], attack: mob_body/velkar_arm_l_rm_p2_atk, cast: mob_body/velkar_arm_l_rm_p2_cast}
+          - {model: mob_body/velkar_skirt_rm_p2, walk: [mob_body/velkar_skirt_rm_p2_a, mob_body/velkar_skirt_rm_p2, mob_body/velkar_skirt_rm_p2_b, mob_body/velkar_skirt_rm_p2], attack: mob_body/velkar_skirt_rm_p2_atk, cast: mob_body/velkar_skirt_rm_p2_cast}
+          - {model: mob_body/velkar_core_rm_p2, walk: [mob_body/velkar_core_rm_p2_a, mob_body/velkar_core_rm_p2, mob_body/velkar_core_rm_p2_b, mob_body/velkar_core_rm_p2], attack: mob_body/velkar_core_rm_p2_atk, cast: mob_body/velkar_core_rm_p2_cast}
+          - {model: mob_body/velkar_bell_rm_p2, walk: [mob_body/velkar_bell_rm_p2_a, mob_body/velkar_bell_rm_p2, mob_body/velkar_bell_rm_p2_b, mob_body/velkar_bell_rm_p2], attack: mob_body/velkar_bell_rm_p2_atk, cast: mob_body/velkar_bell_rm_p2_cast}
+          - {model: mob_body/velkar_palm_r_rm_p2, walk: [mob_body/velkar_palm_r_rm_p2_a, mob_body/velkar_palm_r_rm_p2, mob_body/velkar_palm_r_rm_p2_b, mob_body/velkar_palm_r_rm_p2], attack: mob_body/velkar_palm_r_rm_p2_atk, cast: mob_body/velkar_palm_r_rm_p2_cast}
+          - {model: mob_body/velkar_palm_l_rm_p2, walk: [mob_body/velkar_palm_l_rm_p2_a, mob_body/velkar_palm_l_rm_p2, mob_body/velkar_palm_l_rm_p2_b, mob_body/velkar_palm_l_rm_p2], attack: mob_body/velkar_palm_l_rm_p2_atk, cast: mob_body/velkar_palm_l_rm_p2_cast}
+          - {model: mob_body/velkar_wing_r_rm_p2, walk: [mob_body/velkar_wing_r_rm_p2_a, mob_body/velkar_wing_r_rm_p2, mob_body/velkar_wing_r_rm_p2_b, mob_body/velkar_wing_r_rm_p2], attack: mob_body/velkar_wing_r_rm_p2_atk, cast: mob_body/velkar_wing_r_rm_p2_cast}
+          - {model: mob_body/velkar_wing_l_rm_p2, walk: [mob_body/velkar_wing_l_rm_p2_a, mob_body/velkar_wing_l_rm_p2, mob_body/velkar_wing_l_rm_p2_b, mob_body/velkar_wing_l_rm_p2], attack: mob_body/velkar_wing_l_rm_p2_atk, cast: mob_body/velkar_wing_l_rm_p2_cast}
+          #</frames2>
         abilities:
           - {id: still_ground, type: ground_zone, element: void, cooldown: 12, cast: 1.2, radius: 4, duration: 8, interval: 0.5, coefficient: 0.45}
           - {id: hush_lance, type: beam, element: void, cooldown: 14, cast: 1.6, length: 26, width: 1.1, coefficient: 2.2, duration: 1.5, interval: 0.25}
@@ -90,5 +118,6 @@ velkar:
           - {id: unheard, type: shield_phase, summon: hush_echo, count: 4, duration: 25, cast: 1.5}
           - {id: no_more_quiet, type: enrage, damage_bonus: 0.3, speed_bonus: 0.15, hp_below: 0.12}
   lore:
+    - "삼킨 조각은 이백 년 동안 자랐다. 그가 종을 지고 있는지 종이 그를 지고 있는지, 이제는 알 수 없다."
     - "침묵의 날 다음 날, 무너진 종탑 바닥에서 마지막 공명편을 맨손으로 주워 삼킨 사내. 그 뒤로 이백 년 동안 아무 말도 하지 않았다."
     - "왼손 둘째 손가락 끝 한 마디가 없다. 교단 장부의 '맡긴 사람' 칸에 찍힌 손바닥과 같은 손이다."

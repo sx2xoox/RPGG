@@ -158,7 +158,7 @@ public final class Locomotion {
             return;
         }
         switch (m.def.move()) {
-            case LUMBER, SURGE -> close(e, t, dist, reach, 1.0, now);
+            case LUMBER, SURGE, GLIDE -> close(e, t, dist, reach, 1.0, now);
             case SCURRY -> {
                 if (now < s.restUntil && dist > reach) {
                     e.getPathfinder().stopPathfinding();

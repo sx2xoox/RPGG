@@ -29,3 +29,4 @@ items:
   mob/orb_frost: {type: generated, texture: {sprite: item/mob/orb_frost}}
   mob/orb_fire: {type: generated, texture: {sprite: item/mob/orb_fire}}
   mob/orb_void: {type: generated, texture: {sprite: item/mob/orb_void}}
+  mob/orb_hush: {type: generated, texture: {sprite: item/mob/orb_hush}}

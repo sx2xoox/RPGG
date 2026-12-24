@@ -77,6 +77,10 @@ public record BodyPose(float forward, float up, float pitch, float roll, float s
                 if (in.gait == Gait.BARGE || in.gait == Gait.PROWL) pitch += 3.5 * Math.sin(2 * w) * run; // gallop rock
                 roll += Math.clamp(-in.turn * 0.5, -6, 6) * run;
             }
+            case GLIDE -> {
+                pitch = Math.clamp(in.speed * 32, 0, 7);
+                roll = 0.8 * Math.sin(in.clock * 0.035) + Math.clamp(-in.turn * 0.6, -4, 4);
+            }
             case SURGE -> {
                 double s = Math.sin(2 * Math.PI * in.clock / GaitMath.SURGE_PERIOD);
                 double amp = 0.035 + 0.13 * run;
@@ -97,7 +101,7 @@ public record BodyPose(float forward, float up, float pitch, float roll, float s
             }
             case SOAR -> roll = Math.clamp(-in.turn * 4.5, -38, 38);
         }
-        if (run < 0.1 && !in.gait.flies() && in.gait != Gait.SURGE && in.gait != Gait.LEAP) {
+        if (run < 0.1 && !in.gait.flies() && in.gait != Gait.SURGE && in.gait != Gait.LEAP && in.gait != Gait.GLIDE) {
             squash = 1 + 0.013 * Math.sin(in.clock * (in.gait == Gait.LUMBER ? 0.07 : 0.11)); // breathing
         }
         if (in.landed >= 0 && in.landed < 5 && !in.gait.flies()) squash *= 0.86 + 0.028 * in.landed;

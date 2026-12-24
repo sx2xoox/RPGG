@@ -33,6 +33,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
@@ -361,6 +362,7 @@ public final class VelkarEncounter implements Listener {
             f.phase = v.phase();
         }
         if (f.call != null) drawCall(f, boss);
+        if (tick % 5 == 0) keepOnStage(f, boss);
         if (tick % 20 == 0) second(f, boss);
     }
 
@@ -428,11 +430,37 @@ public final class VelkarEncounter implements Listener {
         }
     }
 
+    /** The spire top has no rail: thrown or lured over the edge, he is back over the seal at once. */
+    private static void keepOnStage(Fight f, LivingEntity boss) {
+        Location at = boss.getLocation();
+        double dx = at.getX() - f.anchor.getX(), dz = at.getZ() - f.anchor.getZ(), out = Arena.RADIUS + 2;
+        if (at.getWorld() == f.anchor.getWorld() && dx * dx + dz * dz <= out * out && at.getY() >= f.anchor.getY() - 4) return;
+        Location back = f.anchor.clone();
+        back.setYaw(at.getYaw());
+        boss.setVelocity(new org.bukkit.util.Vector());
+        boss.setFallDistance(0);
+        boss.teleport(back, PlayerTeleportEvent.TeleportCause.PLUGIN);
+        back.getWorld().playSound(back, Sound.BLOCK_BELL_RESONATE, 2f, 0.5f);
+        back.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, back.add(0, 3, 0), 40, 1.2, 2, 1.2, 0.04);
+    }
+
+    /** The great bell behind him bursts: bronze flies out of the place it hung in, and the sound is cut short. */
+    private static void bellBreaks(Entity boss) {
+        if (boss == null) return;
+        Location at = boss.getLocation();
+        at.add(at.getDirection().setY(0).normalize().multiply(-1.5)).add(0, 8.2, 0);
+        at.getWorld().spawnParticle(Particle.BLOCK, at, 160, 1.4, 1.5, 1.4, 0.6, Material.WAXED_EXPOSED_COPPER.createBlockData());
+        at.getWorld().spawnParticle(Particle.BLOCK, at, 60, 1.6, 1.6, 1.6, 0.4, Material.BROWN_TERRACOTTA.createBlockData());
+        at.getWorld().playSound(at, Sound.BLOCK_BELL_USE, 3f, 0.5f);
+        at.getWorld().playSound(at, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 2f, 0.6f);
+    }
+
     private void onPhase(Fight f, int phase) {
         List<Player> viewers = viewers(f);
         if (phase == 1) {
             f.nextHush = tick + 60;
             f.nextCall = tick + 8 * 20;
+            bellBreaks(Bukkit.getEntity(f.boss));
         } else if (phase == 2) {
             String key = switch (f.toll) {
                 case 2 -> "finale.fight.called_self";

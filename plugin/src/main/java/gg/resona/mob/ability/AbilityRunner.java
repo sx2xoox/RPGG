@@ -323,7 +323,7 @@ public final class AbilityRunner {
         AbilityDef a = c.a;
         int left = c.left(now);
         switch (a.type()) {
-            case CHARGE -> lane(c, 0, at, c.dir, clip(at, c.dir, a.length()), chargeReach(m, a), p, a.element(), left);
+            case CHARGE -> lane(c, 0, at, c.dir, floorAhead(at, c.dir, clip(at, c.dir, a.length())), chargeReach(m, a), p, a.element(), left);
             case LEAP_SLAM -> area(c, 0, ground(c.point), a, p, left + leapTicks(at, c.point));
             case AOE_PULSE -> area(c, 0, at, a, p, left);
             case GROUND_ZONE -> {
@@ -509,7 +509,8 @@ public final class AbilityRunner {
                 }
                 Telegraphs.puff(Particle.CLOUD, at.clone().add(0, 0.2, 0), 2, 0.2, 0.02);
                 boolean blocked = blockedAhead(e, c.dir);
-                if (now >= c.activeEnd || c.travelled >= a.length() || blocked) {
+                boolean edge = !blocked && e.isOnGround() && drop(at.clone().add(c.dir.clone().normalize().multiply(a.speed() + 0.8)));
+                if (now >= c.activeEnd || c.travelled >= a.length() || blocked || edge) {
                     e.setVelocity(new Vector(0, e.getVelocity().getY(), 0));
                     if (blocked) at.getWorld().playSound(at, Sound.ENTITY_IRON_GOLEM_DAMAGE, 0.8f, 0.7f);
                     finish(m);
@@ -862,6 +863,27 @@ public final class AbilityRunner {
         RayTraceResult r = from.getWorld().rayTraceBlocks(from.clone().add(0, 0.5, 0), dir.clone().normalize(), max,
                 FluidCollisionMode.NEVER, true);
         return r == null ? max : Math.max(0.5, r.getHitPosition().distance(from.toVector().add(new Vector(0, 0.5, 0))));
+    }
+
+    /** A fall deeper than this stops a charge. */
+    private static final int BRINK = 5;
+
+    /** How far of {@code max} a charge can run before the ground falls away: it brakes at the brink, and so does its strip. */
+    private static double floorAhead(Location from, Vector dir, double max) {
+        if (dir.lengthSquared() < 1e-6) return max;
+        Vector step = dir.clone().normalize();
+        for (double d = 1; d < max; d++) if (drop(from.clone().add(step.clone().multiply(d)))) return Math.max(0.5, d - 0.8);
+        return max;
+    }
+
+    /** No floor within {@link #BRINK} blocks under this point. */
+    private static boolean drop(Location at) {
+        Block b = at.clone().add(0, 1.2, 0).getBlock();
+        for (int i = 0; i <= BRINK + 1; i++) {
+            if (!b.isPassable() || b.isLiquid()) return false;
+            b = b.getRelative(0, -1, 0);
+        }
+        return true;
     }
 
     private static boolean blockedAhead(Mob e, Vector dir) {

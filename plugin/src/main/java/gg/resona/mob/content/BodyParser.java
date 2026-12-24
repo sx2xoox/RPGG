@@ -38,7 +38,11 @@ public final class BodyParser {
             ctx.error(b, "parts", "a body needs at least one part");
             return null;
         }
-        if (parts.size() > 6) ctx.warn(b, "parts", parts.size() + " parts; the budget is 1-2 (normal), 3 (elite), 5 (boss)");
+        // solo: a staged boss of which only one is ever alive may spend what a whole pack would
+        boolean solo = ctx.bool(b, "solo", false);
+        if (parts.size() > (solo ? 10 : 6)) {
+            ctx.warn(b, "parts", parts.size() + " parts; the budget is 1-2 (normal), 3 (elite), 5 (boss), 10 (solo boss)");
+        }
         BodySpec.Fx ambient = fx(ctx, b, "ambient", true);
         BodySpec.Fx attackFx = null, castFx = null;
         ConfigurationSection fx = b.contains("fx") ? ctx.section(b, "fx") : null;

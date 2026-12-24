@@ -2,6 +2,7 @@ package gg.resona.mob.ability;
 
 import gg.resona.core.util.Keys;
 import gg.resona.mob.model.EquipSpec;
+import gg.resona.mob.model.Gait;
 import gg.resona.mob.model.ProjectileKind;
 import gg.resona.mob.runtime.ActiveMob;
 import gg.resona.mob.runtime.MobFactory;
@@ -104,6 +105,7 @@ public final class Projectiles {
             case ORB -> {
                 if (orbs.size() >= MAX_ORBS) fizzle(orbs.removeFirst());
                 Location from = m.entity.getEyeLocation().add(dir.clone().normalize().multiply(0.6));
+                if (m.def.move() == Gait.GLIDE) from.add(0, m.entity.getHeight() * 0.13, 0); // out of the light in the ribs, not the belt
                 orbs.add(new Orb(strike, from, v, display(from, model)));
                 from.getWorld().playSound(from, Sound.ENTITY_BLAZE_SHOOT, 0.6f, 1.6f);
             }

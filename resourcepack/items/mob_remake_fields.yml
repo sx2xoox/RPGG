@@ -156,26 +156,6 @@ items:
     model: mob_body/old_ram_body_atk
     textures: {"0": {png: item/mob_body/old_ram_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/bandit_king_bran_body:            # bandit_king_bran: porter bandit king, cart-wheel shield, cleaver, rusted helm, banner spear
-    type: model
-    model: mob_body/bandit_king_bran_body
-    textures: {"0": {png: item/mob_body/bandit_king_bran_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/bandit_king_bran_body_a:            # bandit_king_bran: porter bandit king, cart-wheel shield, cleaver, rusted helm, banner spear
-    type: model
-    model: mob_body/bandit_king_bran_body_a
-    textures: {"0": {png: item/mob_body/bandit_king_bran_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/bandit_king_bran_body_b:            # bandit_king_bran: porter bandit king, cart-wheel shield, cleaver, rusted helm, banner spear
-    type: model
-    model: mob_body/bandit_king_bran_body_b
-    textures: {"0": {png: item/mob_body/bandit_king_bran_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/bandit_king_bran_body_atk:            # bandit_king_bran: porter bandit king, cart-wheel shield, cleaver, rusted helm, banner spear
-    type: model
-    model: mob_body/bandit_king_bran_body_atk
-    textures: {"0": {png: item/mob_body/bandit_king_bran_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/bandit_duelist_body:            # bandit_duelist: one-armed duelist, knotted left sleeve, half cape, rapier en garde, lunge
     type: model
     model: mob_body/bandit_duelist_body

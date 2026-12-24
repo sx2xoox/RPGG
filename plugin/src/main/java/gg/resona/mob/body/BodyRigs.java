@@ -379,7 +379,8 @@ public final class BodyRigs {
             if (Math.abs(BodyMath.wrap(moveYaw - yaw)) > 100f) yaw = moveYaw;
         }
         // big bodies turn slowly; the frame heading eases toward the carrier's instead of snapping to it
-        float maxTurn = r.in.gait == gg.resona.mob.model.Gait.LUMBER ? 9 : 24;
+        boolean glides = r.in.gait == gg.resona.mob.model.Gait.GLIDE;
+        float maxTurn = r.in.gait == gg.resona.mob.model.Gait.LUMBER || glides ? 9 : 24;
         float turn = Math.clamp(BodyMath.wrap(yaw - r.yaw), -maxTurn, maxTurn);
         if (jumped) turn = BodyMath.wrap(yaw - r.yaw);
         float heading = r.yaw + turn;
@@ -407,6 +408,7 @@ public final class BodyRigs {
         // legs follow the ground covered, wings the clock
         double stride = 1.1 * Math.min(3.2, r.in.height) + 0.4;
         if (flying) r.cycle += dy > 0.05 ? 1 / 12.0 : 1 / 18.0;
+        else if (glides) r.cycle += r.moving ? 1 / 36.0 : 1 / 56.0; // cloth and chains never hang still
         else if (r.moving) r.cycle += Math.min(1 / 9.0, moved / stride);
         boolean air = !flying && !e.isOnGround();
         if (!air && r.airborne) r.landedAt = tick;
@@ -423,7 +425,7 @@ public final class BodyRigs {
         in.since = tick - r.attackLands < BodyPose.RECOVER && r.attackStart >= 0 ? (int) (tick - r.attackStart) : -1;
         in.hurt = tick < r.hurtUntil ? (int) (HURT_TICKS - (r.hurtUntil - tick)) : -1;
         in.landed = (int) Math.min(100, tick - r.landedAt);
-        boolean lively = r.moving || flying || in.since >= 0 || in.hurt >= 0 || in.landed < 6 || Math.abs(turn) > 1;
+        boolean lively = r.moving || flying || glides || in.since >= 0 || in.hurt >= 0 || in.landed < 6 || Math.abs(turn) > 1;
         BodyPose pose = r.pose;
         if (tick >= r.poseNext) {
             pose = BodyPose.of(in);
@@ -448,7 +450,7 @@ public final class BodyRigs {
                 sl.over = over;
                 sl.frames = BodyFrames.of(sl.p, over, models::has);
             }
-            String want = sl.frames.at(r.moving || flying, r.cycle, casting, r.m.cast != null,
+            String want = sl.frames.at(r.moving || flying || glides, r.cycle, casting, r.m.cast != null,
                     attacking || in.since >= 0 ? (int) (tick - r.attackStart) : -1, in.lands, (int) (r.attackUntil - r.attackStart));
             if (!attacking && !flip && !want.equals(sl.shown)) want = sl.shown;
             if (!want.equals(sl.shown) || tint != sl.tint) {

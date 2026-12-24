@@ -851,90 +851,6 @@ def old_ram(ident="old_ram", c=RAM):
     return r
 
 
-# ============================================================================================ bandit_king_bran
-BRAN = {"skin": ramp("skin_d", 0, 1, 2, 3), "beard": ramp("hair_auburn", 0, 1, 2, 3), "helm": ramp("rust", 0, 1, 2, 3),
-        "iron": ramp("steel", 0, 1, 2, 3), "strap": ramp("leather", 0, 1, 2, 3), "sash": ramp("hp", 0, 1, 2, 3),
-        "pants": ramp("dye_ochre", 0, 1, 2, 3), "boot": ramp("leather", 0, 1, 2), "rope": ["parch.1", "parch.2", "parch.3"],
-        "wood": ramp("wood", 0, 1, 2, 3), "banner": ramp("hp", 0, 1, 2, 3), "eye": "legendary.3",
-        "gold": ramp("gold", 1, 2, 3, 4)}
-
-
-def cleaver(c):
-    def hold(r: Rig, cx, y, cz):
-        r.box((cx - 0.6, y - 2, cz - 0.6), (cx + 0.6, y + 2.2, cz + 0.6), mat(c["wood"], hstripes(c["rope"][0], 2)), name="cl_grip")
-        r.box((cx - 0.5, y - 13, cz - 4.5), (cx + 0.5, y - 2, cz + 0.8),
-              mat(c["iron"], lay(edge(c["iron"][3], ("east", "west"), top=False, bottom=True, sides=False),
-                                 on(("east", "west"), lambda x, y_, w, h: c["helm"][2] if (x + y_) % 7 == 0 else None),
-                                 on(("east", "west"), lambda x, y_, w, h: c["iron"][0] if (x == w - 2 and y_ == 2) else None))),
-              name="cl_blade")
-        r.box((cx - 0.6, y - 13.2, cz + 0.4), (cx + 0.6, y - 2, cz + 1.2), mat(c["iron"][:3]), name="cl_spine")
-    return hold
-
-
-def bandit_king_bran(ident="bandit_king_bran", c=BRAN):
-    """Bandit king, a former dock porter (3+ blocks at content scale 1.5): barrel chest under crossed porter straps,
-    rope-wrapped bare forearms, red sash, rusted open helm with nose guard and broken crest over a red beard and
-    ember eyes, cart-wheel shield on the left arm, butcher cleaver, banner spear on the back. Attack: cleaver
-    raised overhead, shield forward."""
-    r = Rig(f"{ident}_body", f"{ident}: porter bandit king, cart-wheel shield, cleaver, rusted helm, banner spear", tex=256)
-    r.fit = 0.8
-    skin = c["skin"]
-    boot = mat(c["boot"], top=c["boot"][1])
-    pants = mat(c["pants"], vstripes(c["pants"][1], 3))
-    rope = mat(c["rope"], hstripes(c["rope"][0], 2))
-    for fr in WALK:
-        r.frame(fr)
-        atk = fr == "atk"
-        sw = {"main": 0, "a": 22.5, "b": -22.5, "atk": 0}[fr]
-        ls, rs = (22.5, -22.5) if atk else (sw, -sw)
-        leg(r, 3.8, 7.4, 6.0, 10.0, 12, 6, ls, -22.5 if ls < 0 else 0, pants, pants, boot, name="leg_l", toe=2.4, boot_h=3)
-        leg(r, 8.6, 12.2, 6.0, 10.0, 12, 6, rs, -22.5 if rs < 0 else 0, pants, pants, boot, name="leg_r", toe=2.4, boot_h=3)
-        with r.move((0, -0.5 if atk else 0, 0)):
-            r.box((3.4, 11, 5.4), (12.6, 15, 10.6), pants, name="hips")
-            r.box((3.0, 13.5, 4.8), (13.0, 16, 11.2), mat(c["sash"], vstripes(c["sash"][1], 3)), name="sash")
-            r.box((11.6, 9.0, 4.8), (12.8, 14, 6.0), mat(c["sash"], rag(1, 1)), name="sash_tail")
-            r.box((2.8, 15.5, 4.6), (13.2, 25, 11.4), mat(skin, on("north", lambda x, y, w, h: skin[1] if (x == w // 2 and 2 < y < 7) else None)),
-                  name="chest")
-            r.box((3.0, 15.0, 4.0), (13.0, 19, 9.0), mat(skin), name="belly")
-            # crossed porter straps with a gold buckle where they meet
-            for i, ang in enumerate((45, -45)):
-                with r.rot("z", ang, (8, 20.5, 4.4)):
-                    r.box((7.2, 13.5, 4.1), (8.8, 27.5, 4.8), mat(c["strap"], rivets(c["iron"][3], 2, 3, 0, 1, ("north",))), name=f"strap{i}")
-            r.box((7.0, 19.5, 3.8), (9.0, 21.5, 4.4), mat(c["gold"]), name="buckle")
-            # banner spear on the back
-            r.box((10.0, 4, 11.4), (11.2, 31.6, 12.6), mat(c["wood"], vstripes(c["wood"][1], 2)), name="spear_pole")
-            r.box((9.9, 28.6, 11.3), (11.3, 29.6, 12.7), mat(c["iron"]), name="spear_collar")
-            for i, (y0, y1, x0) in enumerate(((19, 28.4, 11.2), (16, 22, 11.2))):
-                r.box((x0, y0, 11.7), (x0 + (6.5 if i == 0 else 4.5), y1, 12.3),
-                      mat(c["banner"], lay(rag(1, 1), on(("north", "south"), lambda x, y, w, h: c["gold"][2] if (x + y) % 5 == 0 and y < h - 2 else None))),
-                      name=f"banner{i}")
-            # head: rusted open helm, nose guard, cheek plates, broken crest; red beard, ember eyes
-            with r.rot("x", 22.5 if atk else 0, (8, 25, 8)):
-                r.box((6.4, 24.5, 6.4), (9.6, 26, 9.6), mat(skin), name="neck")
-                face = rows({"_": {"e": c["eye"], "b": skin[0], "n": skin[1]}, "rows": ["bbbbbb", "be..eb", "..nn.."], "y": 1})
-                r.box((5, 25.5, 4.8), (11, 31, 10.8), mat(skin, face), name="head", glow=0)
-                r.box((5.8, 27.5, 4.6), (6.8, 28.3, 4.8), solid(c["eye"]), name="eye_l", glow=15)
-                r.box((9.2, 27.5, 4.6), (10.2, 28.3, 4.8), solid(c["eye"]), name="eye_r", glow=15)
-                r.box((5.2, 24.2, 4.2), (10.8, 27.0, 6.6), mat(c["beard"], vstripes(c["beard"][0], 2)), name="beard")
-                r.box((4.6, 29.0, 4.4), (11.4, 31.8, 11.2), mat(c["helm"], lay(hstripes(c["helm"][1], 2), rivets(c["helm"][3], 3, 2, 1, 1))),
-                      name="helm")
-                r.box((7.6, 26.5, 4.0), (8.4, 30.0, 4.6), mat(c["helm"]), name="nose_guard")
-                r.box((4.4, 26.0, 5.0), (5.2, 29.2, 9.5), mat(c["helm"]), name="cheek_l")
-                r.box((10.8, 26.0, 5.0), (11.6, 29.2, 9.5), mat(c["helm"]), name="cheek_r")
-                r.box((7.4, 31.6, 6.5), (8.6, 32.0, 10.5), mat(c["iron"]), name="crest_stub")
-            # left arm: cart-wheel shield strapped to the forearm
-            def wheel(r_, cx, y, cz):
-                k.disc(r_, (cx - 2.2, y + 3.5, cz), 6.5, 1.2, mat(c["wood"], hstripes(c["wood"][1], 3)), axis="x", name="wheel",
-                       spokes=(mat(c["wood"][1:]), 3), hub=mat(c["iron"]), hub_r=1.4)
-                k.disc(r_, (cx - 2.4, y + 3.5, cz), 7.0, 0.6, mat(c["iron"], rivets(c["iron"][3], 3, 3)), axis="x", name="wheel_rim")
-            arm(r, 0.4, 2.8, 6.6, 9.8, 25, 19, 14, 45 if atk else -sw * 0.5 if False else (-22.5 if sw > 0 else 22.5 if sw < 0 else 0),
-                45 if atk else 22.5, mat(skin), rope, mat(skin), 2.6, name="arm_l", hold=wheel)
-            arm(r, 13.2, 15.6, 6.6, 9.8, 25, 19, 14, 90 if atk else (22.5 if sw > 0 else -22.5 if sw < 0 else 0),
-                22.5, mat(skin), rope, mat(skin), 2.6, name="arm_r", hold=cleaver(c))
-    k.ground(r)
-    return r
-
-
 # ============================================================================================ bandit_duelist
 DUELIST = {"skin": ramp("skin_a", 0, 1, 2, 3), "hair": ramp("hair_blond", 0, 1, 2, 3), "scarf": ramp("hp", 0, 1, 2),
            "shirt": ["dye_linen.1", "dye_linen.2", "dye_linen.3", "parch.5"], "vest": ramp("ink", 2, 3, 4, 5),
@@ -1034,7 +950,6 @@ BUILD = {
     "scarecrow_sentinel": (scarecrow_sentinel, 1.0, "01_fields.yml", {"shadow": 0.45}),
     "bandit_captain": (bandit_captain, 1.0, "01_fields.yml", {"shadow": 0.5}),
     "old_ram": (old_ram, 1.0, "01_fields.yml", {"shadow": 0.6}),
-    "bandit_king_bran": (bandit_king_bran, 1.0, "01_fields.yml", {"shadow": 0.6, "extra": "plate_lift: 0.5"}),
     "bandit_duelist": (bandit_duelist, 1.0, "09_variants.yml", {"shadow": 0.45}),
     "song_boar_gilded": (song_boar_gilded, 1.0, "09_variants.yml", {"shadow": 0.7}),
     "rare_reed_king": (rare_reed_king, 1.0, "10_rares.yml", {"shadow": 0.8}),
@@ -1046,7 +961,6 @@ HUMANOID_MASS = {
     "field_bandit_archer": (1.3, 1.25, 1.1),
     "bandit_captain": (1.3, 1.25, 1.08),
     "bandit_duelist": (1.25, 1.2, 1.08),
-    "bandit_king_bran": (1.18, 1.15, 1.0),
 }
 k.mb.MASS.update({f"{m}_body": v[:2] for m, v in HUMANOID_MASS.items()})
 

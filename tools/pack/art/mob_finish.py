@@ -737,7 +737,7 @@ def job(args):
             full, order = joints(frames[rest], move, touch[rest])
             for suffix, t in (("_in", .5),) + ((("_wind", WIND),) if atk else ()):
                 name = fm + suffix
-                if name in made:
+                if name in made or name in frames:  # drawn by hand
                     continue
                 base = min(0.0, min(b.c[1] - np.abs(b.r[1]) @ b.h for b in frames[rest]))
                 for k in (1, .6, .3):  # a wind-up that would push a foot or staff into the ground is made smaller

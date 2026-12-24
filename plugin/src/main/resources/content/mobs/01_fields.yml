@@ -255,15 +255,20 @@ bandit_king_bran:
   weakness: fire
   hp: 1.0
   damage: 1.0
-  scale: 1.5
+  scale: 2.0
   codex: humanoid
   color: legendary
   body:
     hide_base: true
-    shadow: 0.6
-    plate_lift: 0.5
+    shadow: 0.9
+    plate_lift: 1.35
     parts:
-      - {model: mob_body/bandit_king_bran_body, at: [0, 0.625, 0], scale: 1.25, walk: [mob_body/bandit_king_bran_body_a, mob_body/bandit_king_bran_body_b], attack: mob_body/bandit_king_bran_body_atk}
+      #<bandit_king_bran:parts> tools/pack/art/mob_bran.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/bandit_king_bran_body_rm, at: [0.0041, 1.2287, -0.0561], scale: 0.8466, walk: [mob_body/bandit_king_bran_body_rm_a, mob_body/bandit_king_bran_body_rm, mob_body/bandit_king_bran_body_rm_b, mob_body/bandit_king_bran_body_rm], attack: mob_body/bandit_king_bran_body_rm_atk}
+      - {model: mob_body/bandit_king_bran_axe_rm, at: [0.7758, 1.8292, 0.4541], scale: 1.2058, walk: [mob_body/bandit_king_bran_axe_rm_a, mob_body/bandit_king_bran_axe_rm, mob_body/bandit_king_bran_axe_rm_b, mob_body/bandit_king_bran_axe_rm], attack: mob_body/bandit_king_bran_axe_rm_atk}
+      - {model: mob_body/bandit_king_bran_hook_rm, at: [-0.9159, 1.8128, 0.396], scale: 1.1366, walk: [mob_body/bandit_king_bran_hook_rm_a, mob_body/bandit_king_bran_hook_rm, mob_body/bandit_king_bran_hook_rm_b, mob_body/bandit_king_bran_hook_rm], attack: mob_body/bandit_king_bran_hook_rm_atk}
+      - {model: mob_body/bandit_king_bran_pack_rm, at: [-0.0217, 1.7694, -0.8548], scale: 0.8065, walk: [mob_body/bandit_king_bran_pack_rm_a, mob_body/bandit_king_bran_pack_rm, mob_body/bandit_king_bran_pack_rm_b, mob_body/bandit_king_bran_pack_rm], attack: mob_body/bandit_king_bran_pack_rm_atk}
+      #</bandit_king_bran:parts>
   loot: zone_fields_boss
   gold: [40, 70]
   spawn_particles: {particle: cloud, count: 30, spread: 1.0, speed: 0.05}
@@ -275,11 +280,26 @@ bandit_king_bran:
     intro: "또 왔네. 이번엔 몇 명이야? 셋? 에이, 그럼 내 몫이 줄잖아."
     phases:
       - at: 1.0
+        frames:
+          #<bandit_king_bran:frames1>
+          - {cast: mob_body/bandit_king_bran_body_rm_cast}
+          - {cast: mob_body/bandit_king_bran_axe_rm_cast}
+          - {cast: mob_body/bandit_king_bran_hook_rm_cast}
+          - {cast: mob_body/bandit_king_bran_pack_rm_cast}
+          #</bandit_king_bran:frames1>
         abilities:
           - {id: cleave_rush, type: charge, cooldown: 9, cast: 0.9, coefficient: 1.7, length: 12, speed: 1.1, knockback: 1.0, range: [4, 14]}
           - {id: knife_fan, type: projectile_volley, projectile: orb, model: mob/thrown_knife, count: 5, spread: 50, speed: 0.9, cooldown: 8, cast: 0.8, coefficient: 0.7, effect: {id: bleed, seconds: 4, chance: 0.5}}
       - at: 0.6
         say: "얘들아! 밥값 할 시간이다!"
+        # 지고 있던 짐을 벗어 던지고 허리를 편다
+        frames:
+          #<bandit_king_bran:frames2>
+          - {model: mob_body/bandit_king_bran_body_rm_p2, walk: [mob_body/bandit_king_bran_body_rm_p2_a, mob_body/bandit_king_bran_body_rm_p2, mob_body/bandit_king_bran_body_rm_p2_b, mob_body/bandit_king_bran_body_rm_p2], attack: mob_body/bandit_king_bran_body_rm_p2_atk, cast: mob_body/bandit_king_bran_body_rm_p2_cast}
+          - {model: mob_body/bandit_king_bran_axe_rm_p2, walk: [mob_body/bandit_king_bran_axe_rm_p2_a, mob_body/bandit_king_bran_axe_rm_p2, mob_body/bandit_king_bran_axe_rm_p2_b, mob_body/bandit_king_bran_axe_rm_p2], attack: mob_body/bandit_king_bran_axe_rm_p2_atk, cast: mob_body/bandit_king_bran_axe_rm_p2_cast}
+          - {model: mob_body/bandit_king_bran_hook_rm_p2, walk: [mob_body/bandit_king_bran_hook_rm_p2_a, mob_body/bandit_king_bran_hook_rm_p2, mob_body/bandit_king_bran_hook_rm_p2_b, mob_body/bandit_king_bran_hook_rm_p2], attack: mob_body/bandit_king_bran_hook_rm_p2_atk, cast: mob_body/bandit_king_bran_hook_rm_p2_cast}
+          - {model: mob_body/bandit_king_bran_pack_rm_p2, walk: [mob_body/bandit_king_bran_pack_rm_p2_a, mob_body/bandit_king_bran_pack_rm_p2, mob_body/bandit_king_bran_pack_rm_p2_b, mob_body/bandit_king_bran_pack_rm_p2], attack: mob_body/bandit_king_bran_pack_rm_p2_atk, cast: mob_body/bandit_king_bran_pack_rm_p2_cast}
+          #</bandit_king_bran:frames2>
         abilities:
           - {id: call_crew, type: summon, summon: field_bandit, count: 3, max_summons: 3, cooldown: 30, cast: 1.5}
           - {id: whirl, type: aoe_pulse, cooldown: 12, cast: 1.4, radius: 5, coefficient: 1.6, knockback: 0.9}
