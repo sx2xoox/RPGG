@@ -161,7 +161,7 @@ bell_of_judgment_toll:
               - {type: sound, sound: block.bell.use, volume: 1.2, pitch: 0.6, at: origin}
               - {type: drawn, book: pillar, color: holy, scale: 2.6, tall: 1.5, y: 0, hold: 2, at: origin}
               - {type: drawn, book: wave, color: gold, scale: 3.8, at: origin}
-          - {type: drawn, book: toll, color: gold, scale: 1.7, y: 4.4, hold: 5, stay: 20, delay: 38, at: origin}
+          - {type: drawn, book: toll, color: gold, scale: 1.4, y: 3.2, hold: 5, stay: 20, delay: 38, at: origin}
 
 warding_toll_spikes:
   skill: warding_toll

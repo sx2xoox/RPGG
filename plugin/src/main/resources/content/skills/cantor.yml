@@ -196,7 +196,7 @@ bell_of_judgment:
             - {type: drawn, book: flare, color: holy, scale: 2.8, y: 1.5, at: origin}
             - {type: drawn, book: wave, color: gold, scale: 3.8, delay: 4, at: origin}
         - {type: drawn, book: sigil_bell, color: holy, scale: 3.8, hold: 2, stay: 30, at: origin, spin: 60}
-        - {type: drawn, book: toll, color: gold, scale: 1.7, y: 4.4, hold: 5, stay: 40, at: origin}
+        - {type: drawn, book: toll, color: gold, scale: 1.4, y: 3.2, hold: 5, stay: 40, at: origin}
 
 warding_toll:
   class: cantor

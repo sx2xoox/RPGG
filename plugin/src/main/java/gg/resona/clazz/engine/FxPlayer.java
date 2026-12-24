@@ -345,13 +345,29 @@ public final class FxPlayer {
                 LivingEntity t = ctx.primary();
                 Location to = t != null && t.isValid() && t != p ? TargetFinder.center(t) : ctx.origin().clone().add(0, 1, 0);
                 if (to.getWorld() == null || !to.getWorld().equals(p.getWorld())) return;
-                link(b, hand(p, b.forward() > 0 ? b.forward() : 0.7, b.look().side() == 0 ? 0.35 : b.look().side()), to);
+                Location from = hand(p, b.forward() > 0 ? b.forward() : 0.7, b.look().side() == 0 ? 0.35 : b.look().side());
+                if (b.look().travel() > 0) send(b, from, to);
+                else link(b, from, to);
             };
             if (b.delay() > 0) later(b.delay(), run);
             else run.run();
             return;
         }
         play(b, anchor(b.at(), ctx), ctx.direction(), ctx.caster());
+    }
+
+    /** {@code link} with {@code travel}: the drawing itself flies from the caster's hand to the target while it plays. */
+    private void send(Fx.Book b, Location from, Location to) {
+        Fx.Look k = b.look();
+        ItemDisplay d = start(new Fx.Book(b.name(), b.frames(), b.hold(), b.scale(), 0, 0, 0, b.roll(), 0, 0, 0, false, b.billboard(), b.at(),
+                new Fx.Look(k.color(), k.wide(), k.tall(), 0, k.stay(), k.grow(), 0, 0, 0, 0, false)), from, null, null);
+        if (d == null) return;
+        int life = Math.max(3, Flipbook.of(b.name()).life(b.hold(), k.stay()) - 2);
+        later(1, () -> {
+            if (!d.isValid()) return;
+            d.setTeleportDuration(life);
+            d.teleport(to.clone().setDirection(d.getLocation().getDirection()));
+        });
     }
 
     /** Where a line leaves the caster: beside and a little ahead of the body, clear of the first-person camera. */

@@ -64,8 +64,9 @@ def leaves(seed=67):
     """Leaves circling the body (the picture is one full turn round a drum, seamless)."""
     s = _kit()
     out = []
-    n = 9
-    spots = [(i / n, 72 + 44 * math.sin(i * 2.4), .92 + .16 * math.cos(i * 1.7)) for i in range(n)]
+    n = 15
+    # small, and mostly below the eyes: the reader has to see past their own pages
+    spots = [(i / n, 88 + 42 * math.sin(i * 2.4), .92 + .16 * math.cos(i * 1.7)) for i in range(n)]
     for f in range(6):
         c = s.Canvas(432, 144)
         shift = f / 6 * (2 / n)
@@ -77,14 +78,14 @@ def leaves(seed=67):
             x = (u + shift) % 1 * 432
             for wrap in (-432, 0, 432):
                 X = c.x - x - wrap
-                t = np.clip(-X / 46, 0, 1)
-                for off in (-9, 0, 9):
-                    q = np.abs(c.y - yy - off * (1 - .5 * t)) / 1.5
-                    s.tint(c, (X < -10) & (X > -46) & (q < 1), .25 + .4 * q, (1 - t) * .7)
-                q = np.abs(c.y - yy) / 15
-                s.tint(c, (X < -8) & (X > -42) & (q < 1), .72 + .2 * q, (1 - t) * .42 * (1 - q))
+                t = np.clip(-X / 28, 0, 1)
+                for off in (-5, 0, 5):
+                    q = np.abs(c.y - yy - off * (1 - .5 * t)) / 1.1
+                    s.tint(c, (X < -5) & (X > -28) & (q < 1), .25 + .4 * q, (1 - t) * .7)
+                q = np.abs(c.y - yy) / 8
+                s.tint(c, (X < -4) & (X > -26) & (q < 1), .72 + .2 * q, (1 - t) * .42 * (1 - q))
                 Xr, Yr = _turned(c, x + wrap, yy, .16 * math.sin(i * 2.1 + a * TAU))
-                _sheet(c, Xr, Yr, 13 * zz, 17 * zz, .97, 0, seed + i)
+                _sheet(c, Xr, Yr, 7 * zz, 9 * zz, .97, 0, seed + i)
         out.append(c.image())
     return out
 
