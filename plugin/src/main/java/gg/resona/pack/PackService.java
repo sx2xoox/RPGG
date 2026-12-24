@@ -415,19 +415,32 @@ public final class PackService {
      */
     private void checkMirror(PackConfig cfg, String path, long size) {
         mirrorOk = null;
+        checkMirror(cfg, path, size, 0);
+    }
+
+    /** Pause before asking a mirror again that did not answer: one bad moment at start-up must not last until the next restart. */
+    static long mirrorRetryTicks(int tries) {
+        return 20L * Math.min(300, 15L << Math.min(tries, 5));
+    }
+
+    private void checkMirror(PackConfig cfg, String path, long size, int tries) {
         if (!cfg.hostPublicUrl.isEmpty() || cfg.hostMirrorUrl.isEmpty()) {
             mirrorResult = cfg.hostPublicUrl.isEmpty() ? "mirror off" : "public-url in use";
             return;
         }
         String base = cfg.hostMirrorUrl.replaceAll("/+$", "");
         URI uri = URI.create(base + path);
-        mirrorResult = "mirror checking " + uri;
+        if (tries == 0) mirrorResult = "mirror checking " + uri;
         java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5))
                 .followRedirects(java.net.http.HttpClient.Redirect.NORMAL).build()
                 .sendAsync(java.net.http.HttpRequest.newBuilder(uri).timeout(java.time.Duration.ofSeconds(8))
                         .method("HEAD", java.net.http.HttpRequest.BodyPublishers.noBody()).build(),
                         java.net.http.HttpResponse.BodyHandlers.discarding())
                 .whenComplete((res, err) -> {
+                    PackArtifact now = artifact;
+                    // replaced or stopped while asking: the answer is about a pack no longer in service
+                    if (stopped || config != cfg || now == null || !PackRouter.pathFor(cfg.hostPath, now.sha1()).equals(path)) return;
+                    String before = mirrorResult;
                     if (err != null) {
                         mirrorResult = "mirror unreachable (" + err.getClass().getSimpleName() + "); offering the embedded server";
                     } else if (res.statusCode() != 200) {
@@ -441,7 +454,16 @@ public final class PackService {
                             mirrorResult = "mirror " + uri;
                         }
                     }
-                    log.info("Pack: " + mirrorResult);
+                    if (tries == 0 || !mirrorResult.equals(before)) log.info("Pack: " + mirrorResult);
+                    if (mirrorOk == null) {
+                        try {
+                            Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, () -> {
+                                if (!stopped && config == cfg) checkMirror(cfg, path, size, tries + 1);
+                            }, mirrorRetryTicks(tries));
+                        } catch (RuntimeException e) {
+                            // plugin disabled meanwhile
+                        }
+                    }
                 });
     }
 
