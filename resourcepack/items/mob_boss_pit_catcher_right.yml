@@ -1,0 +1,142 @@
+# pit_catcher_right (tools/pack/art/mob_right.py). Generated.
+items:
+  mob_body/pit_catcher_right_body_rm:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_a:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_a
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_b:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_b
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_atk:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_atk
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_cast:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_cast
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_atk_wind:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_atk_wind
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_body_rm_atk_in:
+    type: model
+    model: mob_body/pit_catcher_right_body_rm_atk_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_a:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_a
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_b:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_b
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_atk:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_atk
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_cast:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_cast
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_atk_wind:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_atk_wind
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handr_rm_atk_in:
+    type: model
+    model: mob_body/pit_catcher_right_handr_rm_atk_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_a:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_a
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_b:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_b
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_atk:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_atk
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_cast:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_cast
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_atk_wind:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_atk_wind
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_handl_rm_atk_in:
+    type: model
+    model: mob_body/pit_catcher_right_handl_rm_atk_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_handl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_a:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_a
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_b:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_b
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_atk:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_atk
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_cast:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_cast
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_atk_wind:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_atk_wind
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_right_heap_rm_atk_in:
+    type: model
+    model: mob_body/pit_catcher_right_heap_rm_atk_in
+    textures: {"0": {png: item/mob_body/pit_catcher_right_heap_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

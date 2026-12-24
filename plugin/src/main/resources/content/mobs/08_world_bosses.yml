@@ -305,7 +305,7 @@ ferry_crane:
     bar: {color: purple, overlay: notched_20}
     intro: "*잿물 위에 두루미 한 마리가 서 있다. 목에 나룻배 등불을 걸었다. 다리 사이로 물결이 퍼진다."
     phases:
-      # 1단계: 날갯바람은 밖으로 피하고, 물결 고리는 다리 밑으로 들어가 피한다. 부리 찌르기
+      # 1단계: 물에 비친 모습이 먼저 움직인다. 날개는 반대쪽으로, 부리는 옆으로 비켰다가 찔린 자리로. 물결 고리는 다리 밑으로
       - at: 1.0
         frames:
           #<ferry_crane:frames1>
@@ -316,10 +316,11 @@ ferry_crane:
           - {cast: mob_body/ferry_crane_wingl_rm_cast}
           #</ferry_crane:frames1>
         abilities:
-          - {id: wing_gust, type: aoe_pulse, element: physical, cooldown: 13, cast: 1.6, radius: 8, coefficient: 1.6, knockback: 1.6}
+          - {id: wing_fall, type: signature, script: wing, element: physical, cooldown: 14, initial_cooldown: 6, cast: 0.2, radius: 20, coefficient: 1.8, knockback: 0.8}
           - {id: still_water, type: aoe_pulse, element: frost, cooldown: 15, cast: 2.0, radius: 16, inner: 4.5, coefficient: 1.8, knockback: 0.4, effect: {id: chill, seconds: 3}}
-          - {id: beak_lance, type: beam, element: physical, cooldown: 9, cast: 1.4, length: 18, width: 0.9, coefficient: 2.2}
-      # 2단계: 날개 털면 재가 떨어지고, 까마귀가 따라온다
+          - {id: beak_lance, type: signature, script: lance, element: physical, cooldown: 9, cast: 0.2, length: 22, width: 1.2, coefficient: 2.0}
+          - {id: fare, type: signature, script: fare, element: fire, cooldown: 26, initial_cooldown: 12, cast: 0.2, coefficient: 1.6, effect: {id: burn, seconds: 4}}
+      # 2단계: 눈을 뜬다. 비친 모습의 좌우가 뒤집히고, 물길이 부리보다 먼저 갈라진다. 재가 떨어지고 까마귀가 따라온다
       - at: 0.66
         say: "*두루미가 한쪽 다리를 들고 선다. 나루 쪽에서 등불 하나가 꺼진다."
         transition: 2.0
@@ -335,7 +336,7 @@ ferry_crane:
         abilities:
           - {id: ash_shake, type: ground_zone, element: fire, count: 3, cooldown: 14, cast: 1.3, radius: 3.0, duration: 8, interval: 0.5, coefficient: 0.4, range: [0, 30], effect: {id: burn, seconds: 3}}
           - {id: crow_flock, type: summon, summon: ash_crow, count: 4, max_summons: 6, cooldown: 28, cast: 1.5}
-      # 3단계: 물결이 더 넓어지고 날갯바람이 세진다. 안팎을 번갈아 오가야 한다
+      # 3단계: 두 날개가 이어서 떨어지고 물결이 넓어진다
       - at: 0.33
         say: "*날개 끝의 재가 불씨처럼 일어난다. 저건 뱃삯을 안 낸다던 모르 말이 맞다."
         transition: 2.5
@@ -393,42 +394,186 @@ pit_catcher:
     bar: {color: purple, overlay: notched_20}
     intro: "*종추 구멍 밑에서 손이 올라온다. 손바닥에 돌이 한가득이다. 하나하나 숫자가 적혀 있다."
     phases:
-      # 1단계: 큰 돌을 떨어뜨린다. 원 안의 사람 수로 피해가 나뉜다(같이 받으면 덜 아프다). 손등 쓸기, 돌 던지기
+      # 1단계: 돌을 들지 않은 빈손만 내려친다. 돌을 던져 올리면 달려가서 다른 손으로 받는다
       - at: 1.0
         frames:
-          - {cast: mob_body/pit_catcher_rm_cast}
+          #<pit_catcher:frames1>
+          - {cast: mob_body/pit_catcher_body_rm_cast}
+          - {cast: mob_body/pit_catcher_handr_rm_cast}
+          - {cast: mob_body/pit_catcher_handl_rm_cast}
+          - {cast: mob_body/pit_catcher_heap_rm_cast}
+          - {cast: mob_body/pit_catcher_thin_rm_cast}
+          #</pit_catcher:frames1>
         abilities:
-          - {id: dropped_stone, type: leap_slam, element: void, share: true, cooldown: 14, cast: 2.2, radius: 5, coefficient: 3.6, knockback: 0.6, range: [4, 30]}
+          - {id: empty_hand, type: signature, script: slam, element: physical, cooldown: 9, initial_cooldown: 3, cast: 0.2, radius: 16, coefficient: 1.7, knockback: 0.8}
+          - {id: dropped_stone, type: signature, script: toss, element: void, cooldown: 15, initial_cooldown: 8, cast: 0.2, radius: 5.5, coefficient: 2.2, knockback: 0.6}
           - {id: knuckle_sweep, type: aoe_pulse, element: physical, cooldown: 11, cast: 1.4, radius: 7, coefficient: 1.6, knockback: 1.2}
           - {id: tally_throw, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 5, spread: 50, speed: 0.8, cooldown: 9, cast: 1.0, coefficient: 0.9}
-      # 2단계: 손에 쥔 돌을 흩뿌리고, 바닥에서 기는 것들이 따라 올라온다. 나눠 받는 돌이 더 커진다
+      # 2단계: 두 손이 떨어져 걸어 다니며 돌을 주고받는다. 한 손을 꺾으면 돌이 몸통에 떨어지고 다시 붙는다
       - at: 0.6
         say: "*받는 놈이 손바닥을 오므린다. 이백 년 동안 받은 돌이 손 안에서 덜그럭거린다."
         transition: 2.0
         damage_bonus: 0.1
+        frames:
+          #<pit_catcher:frames2>
+          - {model: mob_body/pit_catcher_body_rm_p2, walk: [mob_body/pit_catcher_body_rm_p2_a, mob_body/pit_catcher_body_rm_p2, mob_body/pit_catcher_body_rm_p2_b, mob_body/pit_catcher_body_rm_p2], attack: mob_body/pit_catcher_body_rm_p2_atk, cast: mob_body/pit_catcher_body_rm_p2_cast}
+          - {model: mob_body/pit_catcher_handr_rm_p2, walk: [mob_body/pit_catcher_handr_rm_p2_a, mob_body/pit_catcher_handr_rm_p2, mob_body/pit_catcher_handr_rm_p2_b, mob_body/pit_catcher_handr_rm_p2], attack: mob_body/pit_catcher_handr_rm_p2_atk, cast: mob_body/pit_catcher_handr_rm_p2_cast}
+          - {model: mob_body/pit_catcher_handl_rm_p2, walk: [mob_body/pit_catcher_handl_rm_p2_a, mob_body/pit_catcher_handl_rm_p2, mob_body/pit_catcher_handl_rm_p2_b, mob_body/pit_catcher_handl_rm_p2], attack: mob_body/pit_catcher_handl_rm_p2_atk, cast: mob_body/pit_catcher_handl_rm_p2_cast}
+          - {model: mob_body/pit_catcher_heap_rm_p2, walk: [mob_body/pit_catcher_heap_rm_p2_a, mob_body/pit_catcher_heap_rm_p2, mob_body/pit_catcher_heap_rm_p2_b, mob_body/pit_catcher_heap_rm_p2], attack: mob_body/pit_catcher_heap_rm_p2_atk, cast: mob_body/pit_catcher_heap_rm_p2_cast}
+          - {model: mob_body/pit_catcher_thin_rm_p2, walk: [mob_body/pit_catcher_thin_rm_p2_a, mob_body/pit_catcher_thin_rm_p2, mob_body/pit_catcher_thin_rm_p2_b, mob_body/pit_catcher_thin_rm_p2], attack: mob_body/pit_catcher_thin_rm_p2_atk, cast: mob_body/pit_catcher_thin_rm_p2_cast}
+          #</pit_catcher:frames2>
         abilities:
           - {id: stone_rain, type: ground_zone, element: void, count: 5, cooldown: 13, cast: 1.4, radius: 2.5, duration: 6, interval: 0.5, coefficient: 0.5, range: [0, 30]}
           - {id: crawl_up, type: summon, summon: hollow_crawler, count: 3, max_summons: 5, cooldown: 30, cast: 1.5}
-          - {id: whole_heap, type: aoe_pulse, element: void, share: true, cooldown: 20, cast: 2.4, radius: 6, coefficient: 4.4, knockback: 0.4}
-      # 3단계: 받아 둔 이름들(넋 나간 광부)이 막아선다. 다 쓰러뜨려야 손이 열린다
+          - {id: two_hands, type: signature, script: apart, element: void, cooldown: 75, initial_cooldown: 2, cast: 1.2, coefficient: 1.6, knockback: 0.5, priority: 3}
+      # 3단계: 손이 더 빨라지고 돌이 더 자주 오간다
       - at: 0.3
         say: "*그렌이 세던 숫자가 들린다. 열넷. 바닥이 올라온다."
         transition: 2.5
         damage_bonus: 0.2
-        frames:
-          - {model: mob_body/pit_catcher_rm_p3, walk: [mob_body/pit_catcher_rm_p3_a, mob_body/pit_catcher_rm_p3, mob_body/pit_catcher_rm_p3_b, mob_body/pit_catcher_rm_p3], attack: mob_body/pit_catcher_rm_p3_atk}
         abilities:
-          - {id: held_names, type: shield_phase, summon: entranced_miner, count: 4, duration: 25, cast: 1.5, hp_below: 0.3}
           - {id: let_go, type: enrage, damage_bonus: 0.35, speed_bonus: 0.1, hp_below: 0.15}
   lore:
     - "매달린 마을 사람들이 종추 구멍에 떨어뜨린 돌을 이백 년 동안 받아 온 것. 그래서 돌이 바닥에 닿는 소리가 한 번도 안 났다."
     - "종이 울린 뒤로 손을 놓았다. 돌이 처음으로 바닥에 닿았고, 그다음 날 이것이 올라왔다. 그렌은 받는 놈이라고 부른다. 이름을 붙이면 셈하기 편하다고 한다."
   body:
-    plate_lift: 0.4
+    plate_lift: 0.5
     hide_base: true
-    shadow: 1.2
+    shadow: 2.2
     parts:
-      - {model: mob_body/pit_catcher_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/pit_catcher_rm_a, mob_body/pit_catcher_rm, mob_body/pit_catcher_rm_b, mob_body/pit_catcher_rm], attack: mob_body/pit_catcher_rm_atk}
+      #<pit_catcher:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/pit_catcher_body_rm, at: [0.0, 0.8195, 0.0683], scale: 0.6452, walk: [mob_body/pit_catcher_body_rm_a, mob_body/pit_catcher_body_rm, mob_body/pit_catcher_body_rm_b, mob_body/pit_catcher_body_rm], attack: mob_body/pit_catcher_body_rm_atk}
+      - {model: mob_body/pit_catcher_handr_rm, at: [0.9323, 1.7385, 0.928], scale: 1.3719, walk: [mob_body/pit_catcher_handr_rm_a, mob_body/pit_catcher_handr_rm, mob_body/pit_catcher_handr_rm_b, mob_body/pit_catcher_handr_rm], attack: mob_body/pit_catcher_handr_rm_atk}
+      - {model: mob_body/pit_catcher_handl_rm, at: [-0.9323, 1.7385, 0.928], scale: 1.3719, walk: [mob_body/pit_catcher_handl_rm_a, mob_body/pit_catcher_handl_rm, mob_body/pit_catcher_handl_rm_b, mob_body/pit_catcher_handl_rm], attack: mob_body/pit_catcher_handl_rm_atk}
+      - {model: mob_body/pit_catcher_heap_rm, at: [0.0404, 2.9355, 0.2658], scale: 1.3671, walk: [mob_body/pit_catcher_heap_rm_a, mob_body/pit_catcher_heap_rm, mob_body/pit_catcher_heap_rm_b, mob_body/pit_catcher_heap_rm], attack: mob_body/pit_catcher_heap_rm_atk}
+      - {model: mob_body/pit_catcher_thin_rm, at: [-0.0025, 1.0701, 0.1864], scale: 1.4538, walk: [mob_body/pit_catcher_thin_rm_a, mob_body/pit_catcher_thin_rm, mob_body/pit_catcher_thin_rm_b, mob_body/pit_catcher_thin_rm], attack: mob_body/pit_catcher_thin_rm_atk}
+      #</pit_catcher:parts>
+
+# ---------------------------------------------------------------- 받는 놈이 돌을 한 손에 얹었을 때의 몸, 손이 떨어져 나간 몸통과 두 손
+pit_catcher_right:
+  name: 받는 놈
+  tags: [summoned]
+  entity: iron_golem
+  level: [100, 100]
+  weakness: fire
+  resist: {void: 0.75, physical: 0.85}
+  move: lumber
+  scale: 2.5
+  body:
+    hide_base: true
+    shadow: 2.2
+    plate_lift: 0.5
+    parts:
+      #<pit_catcher_right:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/pit_catcher_right_body_rm, at: [0.0, 0.8195, 0.0683], scale: 0.6452, walk: [mob_body/pit_catcher_right_body_rm_a, mob_body/pit_catcher_right_body_rm, mob_body/pit_catcher_right_body_rm_b, mob_body/pit_catcher_right_body_rm], attack: mob_body/pit_catcher_right_body_rm_atk}
+      - {model: mob_body/pit_catcher_right_handr_rm, at: [0.9039, 1.8715, 0.2104], scale: 0.8051, walk: [mob_body/pit_catcher_right_handr_rm_a, mob_body/pit_catcher_right_handr_rm, mob_body/pit_catcher_right_handr_rm_b, mob_body/pit_catcher_right_handr_rm], attack: mob_body/pit_catcher_right_handr_rm_atk}
+      - {model: mob_body/pit_catcher_right_handl_rm, at: [-0.8528, 1.3823, 0.5674], scale: 1.1973, walk: [mob_body/pit_catcher_right_handl_rm_a, mob_body/pit_catcher_right_handl_rm, mob_body/pit_catcher_right_handl_rm_b, mob_body/pit_catcher_right_handl_rm], attack: mob_body/pit_catcher_right_handl_rm_atk}
+      - {model: mob_body/pit_catcher_right_heap_rm, at: [0.761, 2.842, 0.1316], scale: 0.7232, walk: [mob_body/pit_catcher_right_heap_rm_a, mob_body/pit_catcher_right_heap_rm, mob_body/pit_catcher_right_heap_rm_b, mob_body/pit_catcher_right_heap_rm], attack: mob_body/pit_catcher_right_heap_rm_atk}
+      #</pit_catcher_right:parts>
+  loot: world_boss_pit_catcher
+  lore:
+    - "오른손에 돌을 얹었다. 왼손이 비었다."
+
+pit_catcher_left:
+  name: 받는 놈
+  tags: [summoned]
+  entity: iron_golem
+  level: [100, 100]
+  weakness: fire
+  resist: {void: 0.75, physical: 0.85}
+  move: lumber
+  scale: 2.5
+  body:
+    hide_base: true
+    shadow: 2.2
+    plate_lift: 0.5
+    parts:
+      #<pit_catcher_left:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/pit_catcher_left_body_rm, at: [0.0, 0.8195, 0.0683], scale: 0.6452, walk: [mob_body/pit_catcher_left_body_rm_a, mob_body/pit_catcher_left_body_rm, mob_body/pit_catcher_left_body_rm_b, mob_body/pit_catcher_left_body_rm], attack: mob_body/pit_catcher_left_body_rm_atk}
+      - {model: mob_body/pit_catcher_left_handr_rm, at: [0.8528, 1.3823, 0.5674], scale: 1.1973, walk: [mob_body/pit_catcher_left_handr_rm_a, mob_body/pit_catcher_left_handr_rm, mob_body/pit_catcher_left_handr_rm_b, mob_body/pit_catcher_left_handr_rm], attack: mob_body/pit_catcher_left_handr_rm_atk}
+      - {model: mob_body/pit_catcher_left_handl_rm, at: [-0.9053, 1.8715, 0.2104], scale: 0.8051, walk: [mob_body/pit_catcher_left_handl_rm_a, mob_body/pit_catcher_left_handl_rm, mob_body/pit_catcher_left_handl_rm_b, mob_body/pit_catcher_left_handl_rm], attack: mob_body/pit_catcher_left_handl_rm_atk}
+      - {model: mob_body/pit_catcher_left_heap_rm, at: [-0.6951, 2.8167, 0.1316], scale: 0.7059, walk: [mob_body/pit_catcher_left_heap_rm_a, mob_body/pit_catcher_left_heap_rm, mob_body/pit_catcher_left_heap_rm_b, mob_body/pit_catcher_left_heap_rm], attack: mob_body/pit_catcher_left_heap_rm_atk}
+      #</pit_catcher_left:parts>
+  loot: world_boss_pit_catcher
+  lore:
+    - "왼손에 돌을 얹었다. 오른손이 비었다."
+
+pit_catcher_stump:
+  name: 받는 놈
+  tags: [summoned]
+  entity: iron_golem
+  level: [100, 100]
+  weakness: fire
+  resist: {void: 0.75, physical: 0.85}
+  move: lumber
+  scale: 2.5
+  body:
+    hide_base: true
+    shadow: 1.8
+    plate_lift: 0.5
+    parts:
+      #<pit_catcher_stump:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/pit_catcher_stump_rm, at: [0.0026, 0.7159, 0.0683], scale: 0.6532, walk: [mob_body/pit_catcher_stump_rm_a, mob_body/pit_catcher_stump_rm, mob_body/pit_catcher_stump_rm_b, mob_body/pit_catcher_stump_rm], attack: mob_body/pit_catcher_stump_rm_atk}
+      #</pit_catcher_stump:parts>
+  loot: world_boss_pit_catcher
+  lore:
+    - "손이 떨어져 나간 몸통. 구멍 안에서 노란 불이 바닥을 본다."
+
+pit_catcher_palm:
+  name: 받는 놈의 왼손
+  tags: [summoned]
+  entity: ravager
+  level: [100, 100]
+  weakness: fire
+  resist: {void: 0.75, physical: 0.85}
+  hp: 1.0
+  damage: 0.8
+  defense: 1.2
+  speed: 0.9
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.7, volume: 1.0}
+    hurt: {sound: resona:mob.void.hurt, pitch: 0.7}
+    death: {sound: resona:mob.colossus.death, pitch: 0.8, volume: 1.4}
+  scale: 2.5
+  body:
+    hide_base: true
+    shadow: 1.6
+    plate_lift: 0.5
+    parts:
+      #<pit_catcher_palm:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/pit_catcher_palm_rm, at: [0.1728, 0.6014, 0.1707], scale: 0.7731, walk: [mob_body/pit_catcher_palm_rm_a, mob_body/pit_catcher_palm_rm, mob_body/pit_catcher_palm_rm_b, mob_body/pit_catcher_palm_rm], attack: mob_body/pit_catcher_palm_rm_atk}
+      #</pit_catcher_palm:parts>
+  loot: world_boss_pit_catcher
+  lore:
+    - "받는 손. 떨어지는 것은 무엇이든 받아 든다."
+
+pit_catcher_fist:
+  name: 받는 놈의 오른손
+  tags: [summoned]
+  entity: ravager
+  level: [100, 100]
+  weakness: fire
+  resist: {void: 0.75, physical: 0.85}
+  hp: 1.0
+  damage: 0.8
+  defense: 1.2
+  speed: 1.0
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.7, volume: 1.0}
+    hurt: {sound: resona:mob.void.hurt, pitch: 0.7}
+    death: {sound: resona:mob.colossus.death, pitch: 0.8, volume: 1.4}
+  scale: 2.5
+  body:
+    hide_base: true
+    shadow: 1.6
+    plate_lift: 0.5
+    parts:
+      #<pit_catcher_fist:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/pit_catcher_fist_rm, at: [-0.2446, 0.5432, 0.1707], scale: 0.8132, walk: [mob_body/pit_catcher_fist_rm_a, mob_body/pit_catcher_fist_rm, mob_body/pit_catcher_fist_rm_b, mob_body/pit_catcher_fist_rm], attack: mob_body/pit_catcher_fist_rm_atk}
+      #</pit_catcher_fist:parts>
+  loot: world_boss_pit_catcher
+  lore:
+    - "치는 손. 돌을 세던 손가락으로 사람을 튕긴다."
 
 # ---------------------------------------------------------------- 큰등이 모래 밑으로 다닐 때의 등줄기, 엎드렸을 때 밟고 치는 등
 dune_whale_ridge:

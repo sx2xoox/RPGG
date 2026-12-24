@@ -1,0 +1,72 @@
+# rift_tongueless_bell_shut (tools/pack/art/mob_shut.py). Generated.
+items:
+  mob_body/rift_tongueless_bell_shut_rm:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_a:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_a
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_b:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_b
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_atk:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_atk
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_cast:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_cast
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_atk_wind:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_rm_atk_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_a:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_a
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_b:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_b
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_atk:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_atk
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_cast:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_cast
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_atk_wind:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_tongueless_bell_shut_legs_rm_atk_in:
+    type: model
+    model: mob_body/rift_tongueless_bell_shut_legs_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_tongueless_bell_shut_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

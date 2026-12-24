@@ -9,18 +9,27 @@ foot, so the plugin shows them all at scale 2, lifted one block.
 from __future__ import annotations
 
 import math
+import sys
 
 import numpy as np
 
 import mob_amur as A
+import mob_catcher as K
 import mob_clocara as C
 import mob_herald as T
 import mob_hessa as H
 import mob_isera as I
 import mob_orvin as O
+import mob_millstone as M
 import mob_ox as X
 import mob_serban as Z
 import mob_whale as W
+import mob_winch as Y
+import mob_tailor as G
+import mob_warden as D
+import mob_sluice as U
+import mob_conductor as N
+import mob_veil as V
 from boss_kit import RP, Part
 from mob_round import SIDE, V3, flat, rot
 
@@ -220,6 +229,258 @@ def glass_spine(s):
     W.shard(s, "c", -4, 1, 11, dict(p2=False), -5, -12)
 
 
+DEEP, SHEEN, GLINT = flat("40596a"), flat("587689"), flat("8fb0c0")
+SHADE, SHADE2, FACE, GLOW = flat("0b0f14"), flat("131a21"), flat("b9c4c8"), flat("ffd98a")
+
+
+def shade(s, k):
+    """The crane as the water shows it: flat on the ground, feet at its feet, head toward whoever looks on."""
+    for i in range(9):
+        a = rad(40 * i)
+        s.box(f"o{i}", (15 * sin(a), .25, -19 + 19 * cos(a)), (11, .25 + .03 * (i % 3), 6.5), DEEP, rot(y=-40 * i))
+    s.box("om", (0, .3, -19), (17, .3, 17), DEEP)
+    for i, (x, z, w) in enumerate(((-17, -6, 5), (15, -9, 6), (-12, -37, 7), (13, -33, 5), (2, 1, 6))):
+        s.box(f"r{i}", (x, .75, z), (w, .1, .5), SHEEN if i % 2 else GLINT)
+    for x, sd in SIDE:
+        s.beam("l" + sd, V3(3.2 * x, .9, 2), V3(2.8 * x, .9, -12), .7, .3, SHADE)
+        s.box("f" + sd, (3.4 * x, .9, 2.2), (2.2, .3, .7), SHADE)
+    s.box("b0", (0, 1.0, -16), (4.4, .4, 6.4), SHADE)
+    s.box("b1", (0, 1.05, -19), (5.2, .4, 3.4), SHADE2)
+    reach = k == "lance"
+    pts = [(0, -22), (1.4, -27), (-.6, -31.5), (0, -35)] if not reach else [(0, -22), (.6, -27), (0, -32), (0, -37)]
+    for i in range(3):
+        s.beam(f"n{i}", V3(pts[i][0], 1.0, pts[i][1]), V3(pts[i + 1][0], 1.0, pts[i + 1][1]), 1.3, .4, SHADE)
+    h = pts[-1][1]
+    s.box("h", (0, 1.1, h - 1), (1.9, .45, 2.0), FACE, glow=9)
+    for x, sd in SIDE:
+        s.box("e" + sd, (.9 * x, 1.6, h - 1.4), (.5, .1, .4), SHADE)
+    s.box("bk", (0, 1.05, h - 5.6 - 1.5 * reach), (.6 + .5 * reach, .4, 3 + 1.5 * reach), FACE if reach else SHADE2, glow=9 if reach else 0)
+    s.box("la", (0, 1.4, -21), (1.0, .35, 1.2), GLOW, glow=15)
+    for x, sd in SIDE:
+        if (k == "right" and x > 0) or (k == "left" and x < 0):       # this wing is out
+            a = V3(4.4 * x, 1.0, -20)
+            e = V3(14 * x, 1.0, -27)
+            s.beam("w" + sd, a, e, 1.5, .4, SHADE, over=1)
+            for i in range(9):
+                p = a + (e - a) * (.1 + .11 * i)
+                q = rot(y=(4 + 6 * i) * x)
+                L = 5 + .7 * i
+                s.box(f"q{sd}{i}", p + q @ V3(0, .05 * (i % 2), L), (.95, .3, L), FACE if i % 2 else SHADE, q, 9 if i % 2 else 0)
+            for i in range(5):
+                q = rot(y=(56 + 19 * i) * x)
+                s.box(f"t{sd}{i}", e + q @ V3(0, .1 + .05 * (i % 2), 5.5), (1.1, .3, 5.5), SHADE if i % 2 else FACE, q, 0 if i % 2 else 9)
+        else:
+            s.box("w" + sd, (5.8 * x, 1.0, -14), (1.3, .35, 7), SHADE2, rot(y=-6 * x))
+
+
+@prop
+def shade_lance(s):
+    shade(s, "lance")
+
+
+@prop
+def shade_right(s):
+    shade(s, "right")
+
+
+@prop
+def shade_left(s):
+    shade(s, "left")
+
+
+@prop
+def fare(s):
+    """A coin on the water: step here to pay."""
+    for i in range(6):
+        s.box(f"c{i}", (0, 1.3, 0), (9.2, 1.0, 5.4 if i % 2 else 5.2), flat("b39a52" if i % 2 else "a48b46"), rot(y=30 * i))
+        s.box(f"e{i}", (8.4 * cos(rad(60 * i)), 2.4, 8.4 * sin(rad(60 * i))), (.9, .3, 4.6), flat("d8c078"), rot(y=-60 * i), 10)
+    s.box("h", (0, 2.6, 0), (2.4, .25, 2.4), flat("4b3f22"))
+    for i in range(4):
+        q = rot(y=90 * i)
+        s.box(f"m{i}", q @ V3(0, 2.6, 5.2), (.6, .25, 1.5), flat("5f5030"), q)
+
+
+@prop
+def tally_heap(s):
+    """What the Catcher throws from hand to hand."""
+    K.heap(s, V3(0, 0, 0), .84)
+
+
+@prop
+def tally_stone(s):
+    q = rot(x=9, y=20, z=-7)
+    c = V3(0, 10, 0)
+    s.box("s", c, (9.6, 9.0, 9.4), K.counted(K.STONE, q, c, 9.4, 2), q)
+
+
+@prop
+def mill_wheel(s):
+    M.wheel(s, V3(0, 16, 0))
+
+
+@prop
+def bale(s):
+    c = V3(0, 9, 0)
+    s.box("b", c, (12.5, 8.6, 8.8), M.STRAW)
+    for i in range(18):
+        a = 1 if i % 2 else -1
+        s.box(f"t{i}", c + V3(-11 + 2.6 * (i // 2), -4 + 3.1 * ((i * 5) % 4), 8.9 * a), (1.1, 4.4, .45), M.STRAWD if i % 3 else M.STRAW, rot(z=22 * ((i * 7) % 5 - 2)))
+    for i in range(10):
+        s.box(f"e{i}", c + V3(12.6 * (1 if i % 2 else -1), -5 + 2.4 * (i // 2), -5 + 2.7 * ((i * 3) % 5)), (1.8, .5, .5), M.STRAW, rot(y=30 * (i % 4) - 40, z=20 * (i % 3) - 20))
+        s.box(f"u{i}", c + V3(-9 + 2 * i, 8.7, -5 + 2.6 * ((i * 3) % 5)), (3.2, .45, .6), M.STRAWD if i % 2 else M.STRAW, rot(y=37 * i))
+    for x in (-5.5, 5.5):
+        s.box(f"r{x}", c + V3(x, 0, 0), (.8, 9.1, 9.3), K.ROPE)
+
+
+@prop
+def furrow(s):
+    """Ground the stone has gone over."""
+    for i in range(16):
+        a = 137.5 * i
+        r = 3.2 * math.sqrt(i) * 1.9
+        s.box(f"g{i}", (r * sin(rad(a)), .35 + .1 * (i % 3), r * cos(rad(a))), (6.2 - .1 * i, .35 + .1 * (i % 3), 5.4 - .1 * i), M.STONED, rot(y=a))
+    for i in range(14):
+        s.box(f"l{i}", (-19 + 2.9 * i, .95, 2 * sin(i * 2.1)), (.45, .15, 13 - abs(i - 6.5)), M.PIT if i % 2 else M.RIM, rot(y=6))
+    for i in range(9):
+        a = rad(40 * i + 9)
+        s.box(f"c{i}", (17 * sin(a), 1.4, 17 * cos(a)), (1.6, 1.3, 1.4), M.STONE, rot(y=33 * i, x=20 * i))
+
+
+@prop
+def runner_stone(s):
+    with s.turn(np.eye(3), (0, 0, 0), (0, 5, 0)):
+        M.stone(s, "u", 0, 5.4, r=16)
+        M.hopper(s, 5.4)
+
+
+@prop
+def chain_line(s):
+    s.chain("c", [(.35 * sin(i * 2.4), 2.4, -46 + 7.1 * i) for i in range(14)], Y.LINK, 1.55)
+
+
+@prop
+def lever(s):
+    s.box("b", (0, 1.6, 0), (3.4, 1.6, 3.4), Y.PLATE)
+    s.beam("l", (0, 2, 0), (0, 24, 0), 1.5, 1.5, Y.PLATE)
+    s.box("k", (0, 26, 0), (3.6, 4.0, 3.6), Y.RED, rot(y=45))
+    s.box("m", (0, 26, 0), (4.0, 1.0, 4.0), Y.YEL, rot(y=45))
+
+
+@prop
+def great_hook(s):
+    Y.hook(s, "h", V3(0, 27, 0), np.eye(3), 2.6)
+    s.box("b", (0, 32, 0), (5.2, 5.2, 5.2), Y.PLATE)
+    s.box("c", (0, 32, 0), (5.7, 1.8, 1.8), Y.LINK)
+    s.beam("r", (0, 36, 0), (0, 60, 0), 1.2, 1.2, Y.RUST)
+
+
+@prop
+def tape(s):
+    c = V3(0, 8, 0)
+    s.box("t", c, (3.4, .5, 24.3), G.ruled(c, rot(x=90)))
+    for z in (-24, 24):
+        s.box(f"e{z}", c + V3(0, 0, z), (3.6, .7, .7), G.PIN)
+
+
+def grave(k):
+    """A headstone with k notches and as many candles' worth of glow: the number reads from across the hall."""
+    def f(s):
+        s.box("m", (0, 1.4, 0), (11, 1.4, 6.5), D.SNOW)
+        s.box("b", (0, 13, 0), (8.6, 12, 2.6), D.STEEL)
+        s.box("t", (0, 26, 0), (6.4, 2.2, 2.5), D.STEEL)
+        s.box("c", (0, 28.6, 0), (6.8, .9, 3.0), D.SNOW)
+        s.box("d", (7.6, 25.4, 0), (1.6, .8, 2.9), D.SNOW)
+        s.box("e", (-7.6, 25.4, 0), (1.6, .8, 2.9), D.SNOW)
+        spots = {1: ((0, 0),), 2: ((-3, 0), (3, 0)), 3: ((0, 4), (-3.6, -3), (3.6, -3)), 4: ((-3.2, 3.6), (3.2, 3.6), (-3.2, -3.6), (3.2, -3.6)),
+                 5: ((-3.8, 4.4), (3.8, 4.4), (0, 0), (-3.8, -4.4), (3.8, -4.4)), 6: ((-3.4, 5.4), (3.4, 5.4), (-3.4, 0), (3.4, 0), (-3.4, -5.4), (3.4, -5.4))}[k]
+        for z in (-1, 1):
+            s.box(f"p{z}", (0, 14.6, 2.5 * z), (7.0, 8.6, .4), D.INK)
+            for i, (x, y) in enumerate(spots):
+                s.box(f"n{z}{i}", (x, 14.6 + y, 2.9 * z), (1.9, 1.9, .5), D.LAMP, rot(z=45), 14)
+        for i in range(5):
+            s.box(f"g{i}", (-8 + 4 * i, 2.8, -4 + (i % 2) * 8), (2.2, 1.0, 1.8), D.SNOW, rot(y=30 * i))
+    return f
+
+
+for _k in range(1, 7):
+    PROPS[f"grave_{_k}"] = grave(_k)
+
+
+@prop
+def coffin_lid(s):
+    D.lid(s, V3(0, 1.6, 0), rot(x=90), k=.62)
+
+
+@prop
+def root_spike(s):
+    p, w = V3(0, 0, 0), 5.0
+    for i in range(6):
+        q = p + V3((3, -4, 2.5, -2, 2, 0)[i], 7.4 - .5 * i, (1.5, -1, -2, 1.5, 0, -1)[i])
+        s.beam(f"r{i}", p, q, w, w * .92, U.BARK if i % 2 else U.BARKD, over=1.4)
+        if i in (1, 2, 3):
+            s.beam(f"t{i}", q, q + V3(6.5 * (-1) ** i, 5, 2), 1.4, 1.3, U.BARK)
+        p, w = q, w * .76
+    for i in range(6):
+        a = rad(60 * i)
+        s.box(f"c{i}", (6 * sin(a), 1.2, 6 * cos(a)), (2.6, 1.6, 2.2), U.BARKD, rot(y=60 * i, x=24))
+
+
+@prop
+def flood(s):
+    """A quarter of the hall's water, seen through."""
+    ink = K.mottle(["22343a", "2c444a", "3b5a5d", "567a78"], seed=128, f=.12, top=0)
+    s.box("w", (0, 0, 0), (48, .3, 48), ink, alpha=150)
+
+
+def hood(mouth):
+    """An empty hood of the choir. How it opens says what the next bar will be."""
+    out, dark, rim = K.mottle(["2f2c4a", "433f66", "565180", "6a6596"], seed=140, f=.35, top=.2), flat("0a0812"), flat("d9b6ff")
+
+    def f(s):
+        c = V3(0, 16, 0)
+        b = lambda n, p, h, paint, r=None, g=0: s.box(n, c + V3(*p), h, paint, r, g)  # noqa: E731
+        b("in", (0, 0, 3), (9.5, 11.5, 8), dark)
+        b("bk", (0, 0, 11), (10.5, 12, 1.6), out)
+        for x, d in SIDE:
+            b("s" + d, (10.6 * x, 1, 0), (1.6, 11, 11.6), out)
+            b("t" + d, (12.4 * x, -4.6, 1.5), (1.2, 5.4, 10), out)
+            b("u" + d, (8.6 * x, 11.4, -.6), (2.2, 2.0, 11.6), out, rot(z=-40 * x))
+            b("v" + d, (8.2 * x, -11.6, -.4), (2.4, 1.8, 11.4), out, rot(z=40 * x))
+            b("c" + d, (8.6 * x, 8.6, -11.4), (1.4, 1.6, .7), out)
+        b("tp", (0, 13.4, 0), (8.0, 1.4, 11.8), out)
+        b("tq", (0, 15.2, 2), (5.6, .9, 8.8), out)
+        b("bt", (0, -13.0, 0), (7.6, 1.4, 11.4), out)
+        w, h, y = {"idle": (0, 0, 0), "high": (3.4, 9.0, 0), "mid": (4.4, 4.4, 0), "low": (7.6, 2.6, -4.5)}[mouth]
+        if not w:
+            b("e", (2.4, 2, -5.4), (1.1, 1.1, .5), flat("a45cff"), None, 15)
+            return
+        for x in (-1, 1):
+            b(f"m{x}", (w * x, y, -8.4), (.9, h - .9, .7), rim, None, 15)
+            b(f"n{x}", (0, y + h * x, -8.4), (w - .9, .9, .7), rim, None, 15)
+            for z in (-1, 1):
+                b(f"o{x}{z}", ((w - .9) * x, y + (h - .9) * z, -8.4), (.7, .7, .7), rim, rot(z=45), 15)
+    return f
+
+
+for _k in ("idle", "high", "mid", "low"):
+    PROPS["hood_" + _k] = hood(_k)
+
+
+@prop
+def curtain(s):
+    """Three blocks of drawn cloth."""
+    for i in range(16):
+        x = -45 + 6 * i
+        z = 2.6 * sin(i * 1.3)
+        for j, (y0, y1) in enumerate(((78, 52), (52, 28), (28, 6 + 3 * ((i * 5) % 4) / 3))):
+            s.box(f"c{i}{j}", (x + .6 * (j % 2), (y0 + y1) / 2, z + .8 * sin(i * .9 + j)), (3.4, (y0 - y1) / 2 + .4, 1.3), V.robe(6, -26), rot(y=14 * cos(i * 1.3)))
+        for k in range(2):
+            L = 3 + 3 * ((i * 3 + k) % 3)
+            s.box(f"r{i}{k}", (x - 1.6 + 3.2 * k, 6.5 - L * .5, z), (1.2, L * .5 + 1, .8), V.robe(6, 0))
+    for i in range(12):
+        s.box(f"t{i}", (-44 + 8 * i, 78.4 + .8 * sin(i), 0), (4.4, 1.4, 3.6), V.COWL if i % 2 else V.COWLD, rot(z=6 * sin(i * 2)))
+
+
 def pool(s, n, r, h, paint, seed):
     """Flat uneven puddle."""
     for i in range(n):
@@ -293,17 +554,22 @@ def old_serban(s):
 
 
 def main():
+    """All props, or only the named ones (the item list is always whole)."""
+    only = sys.argv[1:]
     C0, k = V3(0, 16, 0), .5
     lines = ["# Stage props of the bosses (tools/pack/art/mob_props.py). Generated.", "items:"]
     for n, draw in PROPS.items():
         name = "prop_" + n
+        lines += [f"  mob_body/{name}:", "    type: model", f"    model: mob_body/{name}", f'    textures: {{"0": {{png: item/mob_body/{name}.png}}}}',
+                  '    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]']
+        if only and n not in only:
+            continue
         s = Part(name, 1)
         draw(s.frame(""))
         s.frames[""] = [(e, (c - C0) * k + 8, r, h * k, (lambda p, q, f=paint: f((p - 8) / k + C0, q)), g, a)
                         for e, c, r, h, paint, g, a in s.frames[""]]
+        s.dens = 2. if n.startswith("tally") else 1.
         s.write(name)
-        lines += [f"  mob_body/{name}:", "    type: model", f"    model: mob_body/{name}", f'    textures: {{"0": {{png: item/mob_body/{name}.png}}}}',
-                  '    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]']
     (RP / "items/mob_props.yml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

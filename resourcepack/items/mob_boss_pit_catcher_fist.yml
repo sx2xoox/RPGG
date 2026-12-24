@@ -1,0 +1,37 @@
+# pit_catcher_fist (tools/pack/art/mob_fist.py). Generated.
+items:
+  mob_body/pit_catcher_fist_rm:
+    type: model
+    model: mob_body/pit_catcher_fist_rm
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_a:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_a
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_b:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_b
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_atk:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_atk
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_cast:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_cast
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_atk_wind:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_atk_wind
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/pit_catcher_fist_rm_atk_in:
+    type: model
+    model: mob_body/pit_catcher_fist_rm_atk_in
+    textures: {"0": {png: item/mob_body/pit_catcher_fist_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

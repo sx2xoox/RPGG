@@ -28,6 +28,17 @@ public final class RuleBook {
                     Set.of("serban_ear", "serban_hush", "serban_bless", "serban_snuff", "serban_hollow"))),
             Map.entry("herald_of_silence", new Entry(HeraldRule::new, Set.of("fold", "rampart", "toll", "stones", "scatter"))),
             Map.entry("sawmill_ox", new Entry(OxRule::new, Set.of("run", "sled", "logs", "furnace"))),
+            Map.entry("ferry_crane", new Entry(CraneRule::new, Set.of("lance", "wing", "fare"))),
+            Map.entry("pit_catcher", new Entry(CatcherRule::new, Set.of("slam", "toss", "apart"),
+                    Set.of("pit_catcher_left", "pit_catcher_right", "pit_catcher_stump", "pit_catcher_palm", "pit_catcher_fist"))),
+            Map.entry("rift_millstone", new Entry(MillRule::new, Set.of("roll", "burst"), Set.of("rift_millstone_dust"))),
+            Map.entry("rift_winch", new Entry(WinchRule::new, Set.of("chains", "hook"))),
+            Map.entry("rift_mirror_tailor", new Entry(TailorRule::new, Set.of("measure", "pattern", "seam", "mirrors"), Set.of("tailor_reflection"))),
+            Map.entry("rift_crypt_warden", new Entry(WardenRule::new, Set.of("roll", "lids", "dig"))),
+            Map.entry("rift_sluice_root", new Entry(SluiceRule::new, Set.of("roots", "flood", "gate", "drink"))),
+            Map.entry("rift_choir_conductor", new Entry(ConductorRule::new, Set.of("bars"))),
+            Map.entry("rift_tongueless_bell", new Entry(BellRule::new, Set.of("leap"), Set.of("rift_tongueless_bell_shut"))),
+            Map.entry("rift_veil_fold", new Entry(VeilRule::new, Set.of("curtain", "tear"), Set.of("rift_veil_fold_half", "rift_veil_fold_other"))),
             Map.entry("dune_whale", new Entry(WhaleRule::new, Set.of("dive", "wave", "arcs"), Set.of("dune_whale_ridge", "dune_whale_back")))
     );
 

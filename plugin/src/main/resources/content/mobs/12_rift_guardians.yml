@@ -19,7 +19,7 @@ rift_millstone:
   hp: 1.0
   damage: 1.0
   defense: 1.2
-  scale: 1.35
+  scale: 1.7
   speed: 0.9
   codex: construct
   loot: rift_guardian
@@ -38,16 +38,30 @@ rift_millstone:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_millstone_rm_cast}
+          #<rift_millstone:frames1>
+          - {cast: mob_body/rift_millstone_body_rm_cast}
+          - {cast: mob_body/rift_millstone_runner_rm_cast}
+          - {cast: mob_body/rift_millstone_grain_rm_cast}
+          - {cast: mob_body/rift_millstone_legs_rm_cast}
+          - {cast: mob_body/rift_millstone_arms_rm_cast}
+          #</rift_millstone:frames1>
         abilities:
-          - {id: millstone_roll, type: charge, element: physical, cooldown: 10, cast: 1.3, length: 18, width: 2.0, speed: 1.25, coefficient: 1.8, knockback: 1.3, range: [4, 20]}
+          - {id: spiral, type: signature, script: roll, element: physical, cooldown: 24, initial_cooldown: 5, cast: 0.3, coefficient: 1.7, knockback: 1.2, priority: 2}
           - {id: chaff, type: projectile_volley, projectile: arrow, element: physical, count: 5, spread: 50, speed: 1.2, cooldown: 8, cast: 0.8, coefficient: 0.7}
       - at: 0.6
         say: "*맷돌 윗짝이 거꾸로 돌기 시작한다. 겨가 눈처럼 날린다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_millstone:frames2>
+          - {model: mob_body/rift_millstone_body_rm_p2, walk: [mob_body/rift_millstone_body_rm_p2_a, mob_body/rift_millstone_body_rm_p2, mob_body/rift_millstone_body_rm_p2_b, mob_body/rift_millstone_body_rm_p2], attack: mob_body/rift_millstone_body_rm_p2_atk, cast: mob_body/rift_millstone_body_rm_p2_cast}
+          - {model: mob_body/rift_millstone_runner_rm_p2, walk: [mob_body/rift_millstone_runner_rm_p2_a, mob_body/rift_millstone_runner_rm_p2, mob_body/rift_millstone_runner_rm_p2_b, mob_body/rift_millstone_runner_rm_p2], attack: mob_body/rift_millstone_runner_rm_p2_atk, cast: mob_body/rift_millstone_runner_rm_p2_cast}
+          - {model: mob_body/rift_millstone_grain_rm_p2, walk: [mob_body/rift_millstone_grain_rm_p2_a, mob_body/rift_millstone_grain_rm_p2, mob_body/rift_millstone_grain_rm_p2_b, mob_body/rift_millstone_grain_rm_p2], attack: mob_body/rift_millstone_grain_rm_p2_atk, cast: mob_body/rift_millstone_grain_rm_p2_cast}
+          - {model: mob_body/rift_millstone_legs_rm_p2, walk: [mob_body/rift_millstone_legs_rm_p2_a, mob_body/rift_millstone_legs_rm_p2, mob_body/rift_millstone_legs_rm_p2_b, mob_body/rift_millstone_legs_rm_p2], attack: mob_body/rift_millstone_legs_rm_p2_atk, cast: mob_body/rift_millstone_legs_rm_p2_cast}
+          - {model: mob_body/rift_millstone_arms_rm_p2, walk: [mob_body/rift_millstone_arms_rm_p2_a, mob_body/rift_millstone_arms_rm_p2, mob_body/rift_millstone_arms_rm_p2_b, mob_body/rift_millstone_arms_rm_p2], attack: mob_body/rift_millstone_arms_rm_p2_atk, cast: mob_body/rift_millstone_arms_rm_p2_cast}
+          #</rift_millstone:frames2>
         abilities:
-          - {id: second_roll, type: charge, element: physical, cooldown: 8, cast: 1.1, length: 22, width: 2.4, speed: 1.4, coefficient: 1.9, knockback: 1.4, range: [4, 22]}
+          - {id: runner_stone, type: signature, script: burst, element: physical, cooldown: 15, cast: 0.3, radius: 4, coefficient: 1.8, knockback: 0.8}
           - {id: grain_quake, type: aoe_pulse, element: physical, cooldown: 12, cast: 1.4, radius: 5.5, coefficient: 1.6, knockback: 1.0}
           - {id: chaff_patch, type: ground_zone, element: physical, count: 3, cooldown: 14, cast: 1.2, radius: 2.5, duration: 7, interval: 0.5, coefficient: 0.3, effect: {id: weaken, seconds: 3}}
       - at: 0.25
@@ -62,9 +76,15 @@ rift_millstone:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.0
+    shadow: 1.4
     parts:
-      - {model: mob_body/rift_millstone_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_millstone_rm_a, mob_body/rift_millstone_rm, mob_body/rift_millstone_rm_b, mob_body/rift_millstone_rm], attack: mob_body/rift_millstone_rm_atk}
+      #<rift_millstone:parts> tools/pack/art/mob_millstone.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_millstone_body_rm, at: [-0.0605, 1.1123, 0.1442], scale: 0.9488, walk: [mob_body/rift_millstone_body_rm_a, mob_body/rift_millstone_body_rm, mob_body/rift_millstone_body_rm_b, mob_body/rift_millstone_body_rm], attack: mob_body/rift_millstone_body_rm_atk}
+      - {model: mob_body/rift_millstone_runner_rm, at: [-0.1762, 2.5934, 0.246], scale: 1.2459, walk: [mob_body/rift_millstone_runner_rm_a, mob_body/rift_millstone_runner_rm, mob_body/rift_millstone_runner_rm_b, mob_body/rift_millstone_runner_rm], attack: mob_body/rift_millstone_runner_rm_atk}
+      - {model: mob_body/rift_millstone_grain_rm, at: [-0.0545, 1.8333, 0.1519], scale: 0.9488, walk: [mob_body/rift_millstone_grain_rm_a, mob_body/rift_millstone_grain_rm, mob_body/rift_millstone_grain_rm_b, mob_body/rift_millstone_grain_rm], attack: mob_body/rift_millstone_grain_rm_atk}
+      - {model: mob_body/rift_millstone_legs_rm, at: [0.0, 0.6736, 0.0423], scale: 0.9488, walk: [mob_body/rift_millstone_legs_rm_a, mob_body/rift_millstone_legs_rm, mob_body/rift_millstone_legs_rm_b, mob_body/rift_millstone_legs_rm], attack: mob_body/rift_millstone_legs_rm_atk}
+      - {model: mob_body/rift_millstone_arms_rm, at: [0.1794, 1.6283, 0.2043], scale: 1.4506, walk: [mob_body/rift_millstone_arms_rm_a, mob_body/rift_millstone_arms_rm, mob_body/rift_millstone_arms_rm_b, mob_body/rift_millstone_arms_rm], attack: mob_body/rift_millstone_arms_rm_atk}
+      #</rift_millstone:parts>
 rift_winch:
   name: 사슬 감개
   entity: iron_golem
@@ -77,7 +97,7 @@ rift_winch:
   hp: 1.0
   damage: 1.0
   defense: 1.25
-  scale: 1.3
+  scale: 1.75
   speed: 0.85
   codex: construct
   loot: rift_guardian
@@ -96,21 +116,33 @@ rift_winch:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_winch_rm_cast}
+          #<rift_winch:frames1>
+          - {cast: mob_body/rift_winch_legs_rm_cast}
+          - {cast: mob_body/rift_winch_drum_rm_cast}
+          - {cast: mob_body/rift_winch_crane_rm_cast}
+          - {cast: mob_body/rift_winch_seat_rm_cast}
+          - {cast: mob_body/rift_winch_chains_rm_cast}
+          #</rift_winch:frames1>
         abilities:
-          - {id: chain_cross, type: beam, element: physical, count: 4, cooldown: 11, cast: 1.6, length: 14, width: 0.9, coefficient: 1.6, duration: 1.5, interval: 0.25}
-          - {id: hook_drop, type: leap_slam, element: physical, cooldown: 12, cast: 1.2, radius: 4, coefficient: 1.8, knockback: 0.9, range: [4, 18]}
+          - {id: chain_cross, type: signature, script: chains, element: physical, cooldown: 20, initial_cooldown: 4, cast: 0.3, coefficient: 1.3, knockback: 0.9, priority: 2}
+          - {id: hook_drop, type: signature, script: hook, element: physical, cooldown: 11, cast: 0.2, radius: 3.4, coefficient: 1.7}
       - at: 0.6
         say: "*드럼이 헛돌다 걸린다. 사슬이 여덟 갈래로 갈라진다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_winch:frames2>
+          - {model: mob_body/rift_winch_legs_rm_p2, walk: [mob_body/rift_winch_legs_rm_p2_a, mob_body/rift_winch_legs_rm_p2, mob_body/rift_winch_legs_rm_p2_b, mob_body/rift_winch_legs_rm_p2], attack: mob_body/rift_winch_legs_rm_p2_atk, cast: mob_body/rift_winch_legs_rm_p2_cast}
+          - {model: mob_body/rift_winch_drum_rm_p2, walk: [mob_body/rift_winch_drum_rm_p2_a, mob_body/rift_winch_drum_rm_p2, mob_body/rift_winch_drum_rm_p2_b, mob_body/rift_winch_drum_rm_p2], attack: mob_body/rift_winch_drum_rm_p2_atk, cast: mob_body/rift_winch_drum_rm_p2_cast}
+          - {model: mob_body/rift_winch_crane_rm_p2, walk: [mob_body/rift_winch_crane_rm_p2_a, mob_body/rift_winch_crane_rm_p2, mob_body/rift_winch_crane_rm_p2_b, mob_body/rift_winch_crane_rm_p2], attack: mob_body/rift_winch_crane_rm_p2_atk, cast: mob_body/rift_winch_crane_rm_p2_cast}
+          - {model: mob_body/rift_winch_seat_rm_p2, walk: [mob_body/rift_winch_seat_rm_p2_a, mob_body/rift_winch_seat_rm_p2, mob_body/rift_winch_seat_rm_p2_b, mob_body/rift_winch_seat_rm_p2], attack: mob_body/rift_winch_seat_rm_p2_atk, cast: mob_body/rift_winch_seat_rm_p2_cast}
+          - {model: mob_body/rift_winch_chains_rm_p2, walk: [mob_body/rift_winch_chains_rm_p2_a, mob_body/rift_winch_chains_rm_p2, mob_body/rift_winch_chains_rm_p2_b, mob_body/rift_winch_chains_rm_p2], attack: mob_body/rift_winch_chains_rm_p2_atk, cast: mob_body/rift_winch_chains_rm_p2_cast}
+          #</rift_winch:frames2>
         abilities:
-          - {id: chain_star, type: beam, element: physical, count: 8, cooldown: 13, cast: 1.8, length: 14, width: 0.8, coefficient: 1.4, duration: 1.8, interval: 0.25}
           - {id: spark_pool, type: ground_zone, element: lightning, count: 2, cooldown: 14, cast: 1.2, radius: 3, duration: 7, interval: 0.5, coefficient: 0.35, effect: {id: shock, seconds: 2}}
       - at: 0.25
         say: "*브레이크가 끊어진다. 드럼이 멈추지 않고 돈다."
         abilities:
-          - {id: chain_turn, type: beam, element: physical, count: 4, sweep: 35, cooldown: 16, cast: 1.8, length: 13, width: 0.8, coefficient: 1.3, duration: 3.0, interval: 0.25}
           - {id: no_brake, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
   lore:
     - "제재소 지하에서 통나무를 끌어 올리던 권양기. 운전석은 비었는데 레버가 아직 당겨져 있다."
@@ -119,9 +151,15 @@ rift_winch:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.0
+    shadow: 1.6
     parts:
-      - {model: mob_body/rift_winch_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_winch_rm_a, mob_body/rift_winch_rm, mob_body/rift_winch_rm_b, mob_body/rift_winch_rm], attack: mob_body/rift_winch_rm_atk}
+      #<rift_winch:parts> tools/pack/art/mob_winch.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_winch_legs_rm, at: [-0.0446, 0.9502, -0.003], scale: 0.9466, walk: [mob_body/rift_winch_legs_rm_a, mob_body/rift_winch_legs_rm, mob_body/rift_winch_legs_rm_b, mob_body/rift_winch_legs_rm], attack: mob_body/rift_winch_legs_rm_atk}
+      - {model: mob_body/rift_winch_drum_rm, at: [0.0, 1.875, 0.0365], scale: 0.9568, walk: [mob_body/rift_winch_drum_rm_a, mob_body/rift_winch_drum_rm, mob_body/rift_winch_drum_rm_b, mob_body/rift_winch_drum_rm], attack: mob_body/rift_winch_drum_rm_atk}
+      - {model: mob_body/rift_winch_crane_rm, at: [0.0, 3.1348, 0.7915], scale: 1.2732, walk: [mob_body/rift_winch_crane_rm_a, mob_body/rift_winch_crane_rm, mob_body/rift_winch_crane_rm_b, mob_body/rift_winch_crane_rm], attack: mob_body/rift_winch_crane_rm_atk}
+      - {model: mob_body/rift_winch_seat_rm, at: [-1.2669, 1.8259, 0.1425], scale: 0.9217, walk: [mob_body/rift_winch_seat_rm_a, mob_body/rift_winch_seat_rm, mob_body/rift_winch_seat_rm_b, mob_body/rift_winch_seat_rm], attack: mob_body/rift_winch_seat_rm_atk}
+      - {model: mob_body/rift_winch_chains_rm, at: [0.0, 1.6524, 0.1017], scale: 1.0513, walk: [mob_body/rift_winch_chains_rm_a, mob_body/rift_winch_chains_rm, mob_body/rift_winch_chains_rm_b, mob_body/rift_winch_chains_rm], attack: mob_body/rift_winch_chains_rm_atk}
+      #</rift_winch:parts>
 rift_mirror_tailor:
   name: 유리 재단사
   entity: zombie
@@ -133,7 +171,7 @@ rift_mirror_tailor:
   hp: 0.95
   damage: 1.05
   defense: 1.0
-  scale: 1.6
+  scale: 1.5
   speed: 0.92
   codex: construct
   loot: rift_guardian
@@ -152,32 +190,50 @@ rift_mirror_tailor:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_mirror_tailor_rm_cast}
+          #<rift_mirror_tailor:frames1>
+          - {cast: mob_body/rift_mirror_tailor_body_rm_cast}
+          - {cast: mob_body/rift_mirror_tailor_head_rm_cast}
+          - {cast: mob_body/rift_mirror_tailor_arms_rm_cast}
+          - {cast: mob_body/rift_mirror_tailor_legs_rm_cast}
+          #</rift_mirror_tailor:frames1>
         abilities:
           - {id: pin_volley, type: projectile_volley, projectile: orb, model: mob/orb_prism, element: lightning, count: 6, spread: 40, speed: 0.9, cooldown: 7, cast: 0.8, coefficient: 0.75}
-          - {id: measure, type: teleport_behind, element: physical, cooldown: 12, cast: 0.7, coefficient: 1.4, range: [5, 22]}
+          - {id: measure, type: signature, script: measure, element: physical, cooldown: 11, initial_cooldown: 4, cast: 0.2, coefficient: 1.7, knockback: 0.5, priority: 2}
       - at: 0.6
         say: "*거울 조각마다 재단사가 하나씩 비친다. 비친 것들이 걸어 나온다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_mirror_tailor:frames2>
+          - {model: mob_body/rift_mirror_tailor_body_rm_p2, walk: [mob_body/rift_mirror_tailor_body_rm_p2_a, mob_body/rift_mirror_tailor_body_rm_p2, mob_body/rift_mirror_tailor_body_rm_p2_b, mob_body/rift_mirror_tailor_body_rm_p2], attack: mob_body/rift_mirror_tailor_body_rm_p2_atk, cast: mob_body/rift_mirror_tailor_body_rm_p2_cast}
+          - {model: mob_body/rift_mirror_tailor_head_rm_p2, walk: [mob_body/rift_mirror_tailor_head_rm_p2_a, mob_body/rift_mirror_tailor_head_rm_p2, mob_body/rift_mirror_tailor_head_rm_p2_b, mob_body/rift_mirror_tailor_head_rm_p2], attack: mob_body/rift_mirror_tailor_head_rm_p2_atk, cast: mob_body/rift_mirror_tailor_head_rm_p2_cast}
+          - {model: mob_body/rift_mirror_tailor_arms_rm_p2, walk: [mob_body/rift_mirror_tailor_arms_rm_p2_a, mob_body/rift_mirror_tailor_arms_rm_p2, mob_body/rift_mirror_tailor_arms_rm_p2_b, mob_body/rift_mirror_tailor_arms_rm_p2], attack: mob_body/rift_mirror_tailor_arms_rm_p2_atk, cast: mob_body/rift_mirror_tailor_arms_rm_p2_cast}
+          - {model: mob_body/rift_mirror_tailor_legs_rm_p2, walk: [mob_body/rift_mirror_tailor_legs_rm_p2_a, mob_body/rift_mirror_tailor_legs_rm_p2, mob_body/rift_mirror_tailor_legs_rm_p2_b, mob_body/rift_mirror_tailor_legs_rm_p2], attack: mob_body/rift_mirror_tailor_legs_rm_p2_atk, cast: mob_body/rift_mirror_tailor_legs_rm_p2_cast}
+          #</rift_mirror_tailor:frames2>
         abilities:
-          - {id: fitting, type: summon, summon: tailor_reflection, count: 2, max_summons: 3, cooldown: 30, cast: 1.5}
-          - {id: snip, type: beam, element: physical, cooldown: 9, cast: 1.2, length: 11, width: 1.2, coefficient: 2.0}
+          - {id: pattern, type: signature, script: pattern, element: physical, cooldown: 17, cast: 0.3, coefficient: 1.5}
+          - {id: fitting, type: signature, script: mirrors, count: 2, cooldown: 26, cast: 0.3, coefficient: 0.1, priority: 1}
+          - {id: seam, type: signature, script: seam, element: physical, cooldown: 9, cast: 0.2, length: 13, width: 1.1, coefficient: 1.9}
       - at: 0.3
         say: "*가위가 허공을 자른다. 회랑의 유리창이 전부 금 간다."
         abilities:
-          - {id: last_fitting, type: summon, summon: tailor_reflection, count: 3, max_summons: 4, cooldown: 24, cast: 1.5}
+          - {id: last_fitting, type: signature, script: mirrors, count: 3, cooldown: 24, cast: 0.3, coefficient: 0.1, priority: 1}
           - {id: rush_order, type: enrage, damage_bonus: 0.4, speed_bonus: 0.2}
   lore:
     - "상회 본점 진열창에 서 있던 유리 마네킹. 회랑이 녹아 붙을 때 같이 굳었다. 거울상은 치면 금이 가지만 진짜는 가위를 든 쪽이다."
 
 # ---------------------------------------------------------------- 얼음 묘실: 묘실 노병
   body:
-    plate_lift: 0.3
+    plate_lift: 0.4
     hide_base: true
-    shadow: 0.7
+    shadow: 0.8
     parts:
-      - {model: mob_body/rift_mirror_tailor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_mirror_tailor_rm_a, mob_body/rift_mirror_tailor_rm, mob_body/rift_mirror_tailor_rm_b, mob_body/rift_mirror_tailor_rm], attack: mob_body/rift_mirror_tailor_rm_atk}
+      #<rift_mirror_tailor:parts> tools/pack/art/mob_tailor.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_mirror_tailor_body_rm, at: [0.274, 2.6273, 0.1171], scale: 1.0753, walk: [mob_body/rift_mirror_tailor_body_rm_a, mob_body/rift_mirror_tailor_body_rm, mob_body/rift_mirror_tailor_body_rm_b, mob_body/rift_mirror_tailor_body_rm], attack: mob_body/rift_mirror_tailor_body_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_head_rm, at: [0.2869, 2.5271, 0.0425], scale: 1.3069, walk: [mob_body/rift_mirror_tailor_head_rm_a, mob_body/rift_mirror_tailor_head_rm, mob_body/rift_mirror_tailor_head_rm_b, mob_body/rift_mirror_tailor_head_rm], attack: mob_body/rift_mirror_tailor_head_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_arms_rm, at: [0.2553, 2.616, 0.728], scale: 1.661, walk: [mob_body/rift_mirror_tailor_arms_rm_a, mob_body/rift_mirror_tailor_arms_rm, mob_body/rift_mirror_tailor_arms_rm_b, mob_body/rift_mirror_tailor_arms_rm], attack: mob_body/rift_mirror_tailor_arms_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_legs_rm, at: [0.1979, 1.0584, -0.1083], scale: 1.0753, walk: [mob_body/rift_mirror_tailor_legs_rm_a, mob_body/rift_mirror_tailor_legs_rm, mob_body/rift_mirror_tailor_legs_rm_b, mob_body/rift_mirror_tailor_legs_rm], attack: mob_body/rift_mirror_tailor_legs_rm_atk}
+      #</rift_mirror_tailor:parts>
 rift_crypt_warden:
   name: 묘실 노병
   entity: zombie
@@ -189,7 +245,7 @@ rift_crypt_warden:
   hp: 1.05
   damage: 1.0
   defense: 1.2
-  scale: 1.75
+  scale: 1.5
   speed: 0.83
   codex: undead
   loot: rift_guardian
@@ -208,16 +264,29 @@ rift_crypt_warden:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_crypt_warden_rm_cast}
+          #<rift_crypt_warden:frames1>
+          - {cast: mob_body/rift_crypt_warden_body_rm_cast}
+          - {cast: mob_body/rift_crypt_warden_head_rm_cast}
+          - {cast: mob_body/rift_crypt_warden_arms_rm_cast}
+          - {cast: mob_body/rift_crypt_warden_legs_rm_cast}
+          #</rift_crypt_warden:frames1>
         abilities:
           - {id: spade_slam, type: leap_slam, element: physical, cooldown: 11, cast: 1.2, radius: 4, coefficient: 1.8, knockback: 0.9, range: [4, 18]}
-          - {id: frost_graves, type: ground_zone, element: frost, count: 3, cooldown: 13, cast: 1.2, radius: 3, duration: 8, interval: 0.5, coefficient: 0.35, effect: {id: chill, seconds: 3}}
+          - {id: last_roll, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15}
+          - {id: dig, type: signature, script: dig, element: frost, cooldown: 9, cast: 0.2, length: 14, width: 1.3, coefficient: 1.5}
       - at: 0.55
         say: "\"관 뚜껑 닫아. 아직 덜 셌다.\""
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_crypt_warden:frames2>
+          - {model: mob_body/rift_crypt_warden_body_rm_p2, walk: [mob_body/rift_crypt_warden_body_rm_p2_a, mob_body/rift_crypt_warden_body_rm_p2, mob_body/rift_crypt_warden_body_rm_p2_b, mob_body/rift_crypt_warden_body_rm_p2], attack: mob_body/rift_crypt_warden_body_rm_p2_atk, cast: mob_body/rift_crypt_warden_body_rm_p2_cast}
+          - {model: mob_body/rift_crypt_warden_head_rm_p2, walk: [mob_body/rift_crypt_warden_head_rm_p2_a, mob_body/rift_crypt_warden_head_rm_p2, mob_body/rift_crypt_warden_head_rm_p2_b, mob_body/rift_crypt_warden_head_rm_p2], attack: mob_body/rift_crypt_warden_head_rm_p2_atk, cast: mob_body/rift_crypt_warden_head_rm_p2_cast}
+          - {model: mob_body/rift_crypt_warden_arms_rm_p2, walk: [mob_body/rift_crypt_warden_arms_rm_p2_a, mob_body/rift_crypt_warden_arms_rm_p2, mob_body/rift_crypt_warden_arms_rm_p2_b, mob_body/rift_crypt_warden_arms_rm_p2], attack: mob_body/rift_crypt_warden_arms_rm_p2_atk, cast: mob_body/rift_crypt_warden_arms_rm_p2_cast}
+          - {model: mob_body/rift_crypt_warden_legs_rm_p2, walk: [mob_body/rift_crypt_warden_legs_rm_p2_a, mob_body/rift_crypt_warden_legs_rm_p2, mob_body/rift_crypt_warden_legs_rm_p2_b, mob_body/rift_crypt_warden_legs_rm_p2], attack: mob_body/rift_crypt_warden_legs_rm_p2_atk, cast: mob_body/rift_crypt_warden_legs_rm_p2_cast}
+          #</rift_crypt_warden:frames2>
         abilities:
-          - {id: coffin_lid, type: shield_phase, summon: frozen_chorister, count: 3, duration: 25, cast: 1.5, hp_below: 0.55}
+          - {id: lids, type: signature, script: lids, element: physical, count: 3, cooldown: 18, cast: 0.3, radius: 2.6, coefficient: 1.6}
           - {id: lid_bash, type: charge, element: physical, cooldown: 10, cast: 1.0, length: 14, width: 1.6, speed: 1.2, coefficient: 1.7, knockback: 1.3, range: [4, 16]}
       - at: 0.25
         say: "\"…다들 어디 갔어. 점호 시간인데.\""
@@ -229,11 +298,16 @@ rift_crypt_warden:
 
 # ---------------------------------------------------------------- 가라앉은 수문: 뿌리 수문지기
   body:
-    plate_lift: 0.3
+    plate_lift: 0.4
     hide_base: true
-    shadow: 0.8
+    shadow: 1.0
     parts:
-      - {model: mob_body/rift_crypt_warden_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_crypt_warden_rm_a, mob_body/rift_crypt_warden_rm, mob_body/rift_crypt_warden_rm_b, mob_body/rift_crypt_warden_rm], attack: mob_body/rift_crypt_warden_rm_atk}
+      #<rift_crypt_warden:parts> tools/pack/art/mob_warden.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_crypt_warden_body_rm, at: [0.0089, 2.2689, 0.1678], scale: 1.1786, walk: [mob_body/rift_crypt_warden_body_rm_a, mob_body/rift_crypt_warden_body_rm, mob_body/rift_crypt_warden_body_rm_b, mob_body/rift_crypt_warden_body_rm], attack: mob_body/rift_crypt_warden_body_rm_atk}
+      - {model: mob_body/rift_crypt_warden_head_rm, at: [0.1568, 3.188, 0.3777], scale: 1.0753, walk: [mob_body/rift_crypt_warden_head_rm_a, mob_body/rift_crypt_warden_head_rm, mob_body/rift_crypt_warden_head_rm_b, mob_body/rift_crypt_warden_head_rm], attack: mob_body/rift_crypt_warden_head_rm_atk}
+      - {model: mob_body/rift_crypt_warden_arms_rm, at: [-0.245, 2.5443, 0.6667], scale: 1.8229, walk: [mob_body/rift_crypt_warden_arms_rm_a, mob_body/rift_crypt_warden_arms_rm, mob_body/rift_crypt_warden_arms_rm_b, mob_body/rift_crypt_warden_arms_rm], attack: mob_body/rift_crypt_warden_arms_rm_atk}
+      - {model: mob_body/rift_crypt_warden_legs_rm, at: [-0.0144, 1.0665, 0.1083], scale: 1.0753, walk: [mob_body/rift_crypt_warden_legs_rm_a, mob_body/rift_crypt_warden_legs_rm, mob_body/rift_crypt_warden_legs_rm_b, mob_body/rift_crypt_warden_legs_rm], attack: mob_body/rift_crypt_warden_legs_rm_atk}
+      #</rift_crypt_warden:parts>
 rift_sluice_root:
   name: 뿌리 수문지기
   entity: iron_golem
@@ -246,7 +320,7 @@ rift_sluice_root:
   hp: 1.05
   damage: 0.95
   defense: 1.1
-  scale: 1.35
+  scale: 1.8
   speed: 0.8
   codex: elemental
   loot: rift_guardian
@@ -265,18 +339,30 @@ rift_sluice_root:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_sluice_root_rm_cast}
+          #<rift_sluice_root:frames1>
+          - {cast: mob_body/rift_sluice_root_roots_rm_cast}
+          - {cast: mob_body/rift_sluice_root_house_rm_cast}
+          - {cast: mob_body/rift_sluice_root_head_rm_cast}
+          - {cast: mob_body/rift_sluice_root_arms_rm_cast}
+          #</rift_sluice_root:frames1>
         abilities:
           - {id: leech_spill, type: summon, summon: bog_leech, count: 3, max_summons: 5, cooldown: 18, cast: 1.4}
-          - {id: root_drink, type: heal_allies, cooldown: 14, cast: 1.5, heal: 0.06, radius: 12}
-          - {id: root_spike, type: ground_zone, element: physical, count: 2, cooldown: 12, cast: 1.2, radius: 2.5, duration: 6, interval: 0.5, coefficient: 0.35, effect: {id: bind, seconds: 1}}
+          - {id: root_drink, type: signature, script: drink, cooldown: 30, initial_cooldown: 20, cast: 0.4, coefficient: 0.1, heal: 0.08}
+          - {id: root_run, type: signature, script: roots, element: physical, cooldown: 9, initial_cooldown: 3, cast: 0.2, length: 17, width: 1.2, coefficient: 1.5, effect: {id: bind, seconds: 0.7}, priority: 1}
+          - {id: gate_slam, type: signature, script: gate, element: physical, cooldown: 12, cast: 0.2, radius: 3.2, length: 12, coefficient: 1.7, knockback: 1.0}
       - at: 0.6
         say: "*수문이 한 칸 열린다. 잿물이 방 안으로 밀려든다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_sluice_root:frames2>
+          - {model: mob_body/rift_sluice_root_roots_rm_p2, walk: [mob_body/rift_sluice_root_roots_rm_p2_a, mob_body/rift_sluice_root_roots_rm_p2, mob_body/rift_sluice_root_roots_rm_p2_b, mob_body/rift_sluice_root_roots_rm_p2], attack: mob_body/rift_sluice_root_roots_rm_p2_atk, cast: mob_body/rift_sluice_root_roots_rm_p2_cast}
+          - {model: mob_body/rift_sluice_root_house_rm_p2, walk: [mob_body/rift_sluice_root_house_rm_p2_a, mob_body/rift_sluice_root_house_rm_p2, mob_body/rift_sluice_root_house_rm_p2_b, mob_body/rift_sluice_root_house_rm_p2], attack: mob_body/rift_sluice_root_house_rm_p2_atk, cast: mob_body/rift_sluice_root_house_rm_p2_cast}
+          - {model: mob_body/rift_sluice_root_head_rm_p2, walk: [mob_body/rift_sluice_root_head_rm_p2_a, mob_body/rift_sluice_root_head_rm_p2, mob_body/rift_sluice_root_head_rm_p2_b, mob_body/rift_sluice_root_head_rm_p2], attack: mob_body/rift_sluice_root_head_rm_p2_atk, cast: mob_body/rift_sluice_root_head_rm_p2_cast}
+          - {model: mob_body/rift_sluice_root_arms_rm_p2, walk: [mob_body/rift_sluice_root_arms_rm_p2_a, mob_body/rift_sluice_root_arms_rm_p2, mob_body/rift_sluice_root_arms_rm_p2_b, mob_body/rift_sluice_root_arms_rm_p2], attack: mob_body/rift_sluice_root_arms_rm_p2_atk, cast: mob_body/rift_sluice_root_arms_rm_p2_cast}
+          #</rift_sluice_root:frames2>
         abilities:
-          - {id: sluice_flood, type: aoe_pulse, element: frost, cooldown: 13, cast: 1.5, radius: 8, coefficient: 1.6, knockback: 1.2}
-          - {id: root_lash, type: beam, element: physical, cooldown: 10, cast: 1.2, length: 12, width: 1.0, coefficient: 1.8}
+          - {id: sluice_flood, type: signature, script: flood, element: frost, cooldown: 17, cast: 0.2, radius: 8, coefficient: 1.9, knockback: 1.3}
       - at: 0.3
         say: "*뿌리가 벽돌을 뚫고 나온다. 방이 좁아진다."
         abilities:
@@ -288,9 +374,14 @@ rift_sluice_root:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.0
+    shadow: 1.8
     parts:
-      - {model: mob_body/rift_sluice_root_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_sluice_root_rm_a, mob_body/rift_sluice_root_rm, mob_body/rift_sluice_root_rm_b, mob_body/rift_sluice_root_rm], attack: mob_body/rift_sluice_root_rm_atk}
+      #<rift_sluice_root:parts> tools/pack/art/mob_sluice.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_sluice_root_roots_rm, at: [0.0, 1.3449, 0.0904], scale: 1.2357, walk: [mob_body/rift_sluice_root_roots_rm_a, mob_body/rift_sluice_root_roots_rm, mob_body/rift_sluice_root_roots_rm_b, mob_body/rift_sluice_root_roots_rm], attack: mob_body/rift_sluice_root_roots_rm_atk}
+      - {model: mob_body/rift_sluice_root_house_rm, at: [-0.0361, 2.6088, 0.3485], scale: 1.3383, walk: [mob_body/rift_sluice_root_house_rm_a, mob_body/rift_sluice_root_house_rm, mob_body/rift_sluice_root_house_rm_b, mob_body/rift_sluice_root_house_rm], attack: mob_body/rift_sluice_root_house_rm_atk}
+      - {model: mob_body/rift_sluice_root_head_rm, at: [0.0606, 3.665, 0.4109], scale: 0.9928, walk: [mob_body/rift_sluice_root_head_rm_a, mob_body/rift_sluice_root_head_rm, mob_body/rift_sluice_root_head_rm_b, mob_body/rift_sluice_root_head_rm], attack: mob_body/rift_sluice_root_head_rm_atk}
+      - {model: mob_body/rift_sluice_root_arms_rm, at: [-0.0681, 2.8719, 0.5237], scale: 1.6591, walk: [mob_body/rift_sluice_root_arms_rm_a, mob_body/rift_sluice_root_arms_rm, mob_body/rift_sluice_root_arms_rm_b, mob_body/rift_sluice_root_arms_rm], attack: mob_body/rift_sluice_root_arms_rm_atk}
+      #</rift_sluice_root:parts>
 rift_choir_conductor:
   name: 성당 지휘자
   entity: zombie
@@ -302,7 +393,7 @@ rift_choir_conductor:
   hp: 0.95
   damage: 1.05
   defense: 1.0
-  scale: 1.7
+  scale: 1.5
   speed: 0.87
   codex: cultist
   loot: rift_guardian
@@ -322,14 +413,26 @@ rift_choir_conductor:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_choir_conductor_rm_cast}
+          #<rift_choir_conductor:frames1>
+          - {cast: mob_body/rift_choir_conductor_body_rm_cast}
+          - {cast: mob_body/rift_choir_conductor_head_rm_cast}
+          - {cast: mob_body/rift_choir_conductor_arms_rm_cast}
+          - {cast: mob_body/rift_choir_conductor_legs_rm_cast}
+          #</rift_choir_conductor:frames1>
         abilities:
-          - {id: chorus_fan, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 12, spread: 150, speed: 0.5, cooldown: 9, cast: 1.2, coefficient: 0.6}
+          - {id: bars, type: signature, script: bars, element: void, cooldown: 15, initial_cooldown: 4, cast: 0.2, radius: 13, coefficient: 1.35, priority: 2}
           - {id: downbeat, type: aoe_pulse, element: void, cooldown: 12, cast: 1.3, radius: 6, coefficient: 1.6, knockback: 1.0}
       - at: 0.6
         say: "*빈 자리 여섯이 한꺼번에 숨을 들이쉰다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_choir_conductor:frames2>
+          - {model: mob_body/rift_choir_conductor_body_rm_p2, walk: [mob_body/rift_choir_conductor_body_rm_p2_a, mob_body/rift_choir_conductor_body_rm_p2, mob_body/rift_choir_conductor_body_rm_p2_b, mob_body/rift_choir_conductor_body_rm_p2], attack: mob_body/rift_choir_conductor_body_rm_p2_atk, cast: mob_body/rift_choir_conductor_body_rm_p2_cast}
+          - {model: mob_body/rift_choir_conductor_head_rm_p2, walk: [mob_body/rift_choir_conductor_head_rm_p2_a, mob_body/rift_choir_conductor_head_rm_p2, mob_body/rift_choir_conductor_head_rm_p2_b, mob_body/rift_choir_conductor_head_rm_p2], attack: mob_body/rift_choir_conductor_head_rm_p2_atk, cast: mob_body/rift_choir_conductor_head_rm_p2_cast}
+          - {model: mob_body/rift_choir_conductor_arms_rm_p2, walk: [mob_body/rift_choir_conductor_arms_rm_p2_a, mob_body/rift_choir_conductor_arms_rm_p2, mob_body/rift_choir_conductor_arms_rm_p2_b, mob_body/rift_choir_conductor_arms_rm_p2], attack: mob_body/rift_choir_conductor_arms_rm_p2_atk, cast: mob_body/rift_choir_conductor_arms_rm_p2_cast}
+          - {model: mob_body/rift_choir_conductor_legs_rm_p2, walk: [mob_body/rift_choir_conductor_legs_rm_p2_a, mob_body/rift_choir_conductor_legs_rm_p2, mob_body/rift_choir_conductor_legs_rm_p2_b, mob_body/rift_choir_conductor_legs_rm_p2], attack: mob_body/rift_choir_conductor_legs_rm_p2_atk, cast: mob_body/rift_choir_conductor_legs_rm_p2_cast}
+          #</rift_choir_conductor:frames2>
         abilities:
           - {id: full_chorus, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 18, spread: 180, speed: 0.45, cooldown: 11, cast: 1.4, coefficient: 0.55}
           - {id: held_note, type: aoe_pulse, element: void, cooldown: 14, cast: 1.8, radius: 12, inner: 4, coefficient: 1.7, knockback: 0.4}
@@ -343,11 +446,16 @@ rift_choir_conductor:
 
 # ---------------------------------------------------------------- 종루 지하: 추 없는 종
   body:
-    plate_lift: 0.3
+    plate_lift: 0.4
     hide_base: true
-    shadow: 0.8
+    shadow: 1.0
     parts:
-      - {model: mob_body/rift_choir_conductor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_choir_conductor_rm_a, mob_body/rift_choir_conductor_rm, mob_body/rift_choir_conductor_rm_b, mob_body/rift_choir_conductor_rm], attack: mob_body/rift_choir_conductor_rm_atk}
+      #<rift_choir_conductor:parts> tools/pack/art/mob_conductor.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_choir_conductor_body_rm, at: [0.0406, 1.7879, -0.2177], scale: 1.1832, walk: [mob_body/rift_choir_conductor_body_rm_a, mob_body/rift_choir_conductor_body_rm, mob_body/rift_choir_conductor_body_rm_b, mob_body/rift_choir_conductor_body_rm], attack: mob_body/rift_choir_conductor_body_rm_atk}
+      - {model: mob_body/rift_choir_conductor_head_rm, at: [0.1283, 3.2753, 0.746], scale: 1.0753, walk: [mob_body/rift_choir_conductor_head_rm_a, mob_body/rift_choir_conductor_head_rm, mob_body/rift_choir_conductor_head_rm_b, mob_body/rift_choir_conductor_head_rm], attack: mob_body/rift_choir_conductor_head_rm_atk}
+      - {model: mob_body/rift_choir_conductor_arms_rm, at: [0.161, 3.4768, 1.0909], scale: 1.8339, walk: [mob_body/rift_choir_conductor_arms_rm_a, mob_body/rift_choir_conductor_arms_rm, mob_body/rift_choir_conductor_arms_rm_b, mob_body/rift_choir_conductor_arms_rm], attack: mob_body/rift_choir_conductor_arms_rm_atk}
+      - {model: mob_body/rift_choir_conductor_legs_rm, at: [0.0001, 1.1001, 0.0913], scale: 1.0753, walk: [mob_body/rift_choir_conductor_legs_rm_a, mob_body/rift_choir_conductor_legs_rm, mob_body/rift_choir_conductor_legs_rm_b, mob_body/rift_choir_conductor_legs_rm], attack: mob_body/rift_choir_conductor_legs_rm_atk}
+      #</rift_choir_conductor:parts>
 rift_tongueless_bell:
   name: 추 없는 종
   entity: iron_golem
@@ -360,7 +468,7 @@ rift_tongueless_bell:
   hp: 1.05
   damage: 1.0
   defense: 1.3
-  scale: 1.3
+  scale: 1.8
   speed: 0.9
   codex: construct
   loot: rift_guardian
@@ -379,17 +487,24 @@ rift_tongueless_bell:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_tongueless_bell_rm_cast}
+          #<rift_tongueless_bell:frames1>
+          - {cast: mob_body/rift_tongueless_bell_bell_rm_cast}
+          - {cast: mob_body/rift_tongueless_bell_legs_rm_cast}
+          #</rift_tongueless_bell:frames1>
         abilities:
-          - {id: bell_drop, type: leap_slam, element: physical, cooldown: 7, cast: 1.2, radius: 4.5, coefficient: 1.9, knockback: 1.0, range: [4, 20]}
+          - {id: bell_drop, type: signature, script: leap, element: physical, cooldown: 12, initial_cooldown: 3, cast: 0.2, length: 18, coefficient: 1.7, knockback: 0.4, priority: 2}
           - {id: dead_air, type: ground_zone, element: void, count: 2, cooldown: 13, cast: 1.2, radius: 3, duration: 7, interval: 0.5, coefficient: 0.3, effect: {id: silence, seconds: 1.5}}
       - at: 0.6
         say: "*종 안쪽이 보랏빛으로 달아오른다. 소리는 여전히 안 난다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_tongueless_bell:frames2>
+          - {model: mob_body/rift_tongueless_bell_bell_rm_p2, walk: [mob_body/rift_tongueless_bell_bell_rm_p2_a, mob_body/rift_tongueless_bell_bell_rm_p2, mob_body/rift_tongueless_bell_bell_rm_p2_b, mob_body/rift_tongueless_bell_bell_rm_p2], attack: mob_body/rift_tongueless_bell_bell_rm_p2_atk, cast: mob_body/rift_tongueless_bell_bell_rm_p2_cast}
+          - {model: mob_body/rift_tongueless_bell_legs_rm_p2, walk: [mob_body/rift_tongueless_bell_legs_rm_p2_a, mob_body/rift_tongueless_bell_legs_rm_p2, mob_body/rift_tongueless_bell_legs_rm_p2_b, mob_body/rift_tongueless_bell_legs_rm_p2], attack: mob_body/rift_tongueless_bell_legs_rm_p2_atk, cast: mob_body/rift_tongueless_bell_legs_rm_p2_cast}
+          #</rift_tongueless_bell:frames2>
         abilities:
           - {id: mute_ring, type: aoe_pulse, element: void, cooldown: 13, cast: 1.6, radius: 10, inner: 3.5, coefficient: 1.5, knockback: 0.4, effect: {id: silence, seconds: 2}}
-          - {id: bell_hop, type: leap_slam, element: physical, cooldown: 5, cast: 1.0, radius: 3.5, coefficient: 1.4, knockback: 0.8, range: [3, 16]}
       - at: 0.25
         say: "*종 입술에 금이 간다. 금 사이로 숨소리 같은 게 샌다."
         abilities:
@@ -401,9 +516,12 @@ rift_tongueless_bell:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.1
+    shadow: 1.8
     parts:
-      - {model: mob_body/rift_tongueless_bell_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_tongueless_bell_rm_a, mob_body/rift_tongueless_bell_rm, mob_body/rift_tongueless_bell_rm_b, mob_body/rift_tongueless_bell_rm], attack: mob_body/rift_tongueless_bell_rm_atk}
+      #<rift_tongueless_bell:parts> tools/pack/art/mob_bell.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_tongueless_bell_bell_rm, at: [0.0087, 2.3147, 0.0901], scale: 1.2698, walk: [mob_body/rift_tongueless_bell_bell_rm_a, mob_body/rift_tongueless_bell_bell_rm, mob_body/rift_tongueless_bell_bell_rm_b, mob_body/rift_tongueless_bell_bell_rm], attack: mob_body/rift_tongueless_bell_bell_rm_atk}
+      - {model: mob_body/rift_tongueless_bell_legs_rm, at: [0.0, 0.8423, 0.0364], scale: 1.4986, walk: [mob_body/rift_tongueless_bell_legs_rm_a, mob_body/rift_tongueless_bell_legs_rm, mob_body/rift_tongueless_bell_legs_rm_b, mob_body/rift_tongueless_bell_legs_rm], attack: mob_body/rift_tongueless_bell_legs_rm_atk}
+      #</rift_tongueless_bell:parts>
 rift_veil_fold:
   name: 장막 자락
   entity: zombie
@@ -415,7 +533,7 @@ rift_veil_fold:
   hp: 1.0
   damage: 1.0
   defense: 1.0
-  scale: 1.6
+  scale: 1.75
   speed: 0.87
   codex: aberration
   loot: rift_guardian
@@ -434,17 +552,31 @@ rift_veil_fold:
     phases:
       - at: 1.0
         frames:
-          - {cast: mob_body/rift_veil_fold_rm_cast}
+          #<rift_veil_fold:frames1>
+          - {cast: mob_body/rift_veil_fold_cloth_rm_cast}
+          - {cast: mob_body/rift_veil_fold_night_rm_cast}
+          - {cast: mob_body/rift_veil_fold_cowl_rm_cast}
+          - {cast: mob_body/rift_veil_fold_arms_rm_cast}
+          - {cast: mob_body/rift_veil_fold_wreck_rm_cast}
+          #</rift_veil_fold:frames1>
         abilities:
-          - {id: veil_sweep, type: beam, element: void, sweep: 45, cooldown: 16, cast: 1.8, length: 16, width: 0.9, coefficient: 1.4, duration: 6.0, interval: 0.25}
+          - {id: curtain, type: signature, script: curtain, element: void, cooldown: 14, initial_cooldown: 4, cast: 0.2, coefficient: 1.8, knockback: 1.1, priority: 2}
           - {id: step_through, type: teleport_behind, element: void, cooldown: 10, cast: 0.6, coefficient: 1.3, range: [5, 22]}
       - at: 0.6
         say: "*자락 끝이 풀리며 방바닥에 스민다."
         transition: 1.5
         damage_bonus: 0.15
+        frames:
+          #<rift_veil_fold:frames2>
+          - {model: mob_body/rift_veil_fold_cloth_rm_p2, walk: [mob_body/rift_veil_fold_cloth_rm_p2_a, mob_body/rift_veil_fold_cloth_rm_p2, mob_body/rift_veil_fold_cloth_rm_p2_b, mob_body/rift_veil_fold_cloth_rm_p2], attack: mob_body/rift_veil_fold_cloth_rm_p2_atk, cast: mob_body/rift_veil_fold_cloth_rm_p2_cast}
+          - {model: mob_body/rift_veil_fold_night_rm_p2, walk: [mob_body/rift_veil_fold_night_rm_p2_a, mob_body/rift_veil_fold_night_rm_p2, mob_body/rift_veil_fold_night_rm_p2_b, mob_body/rift_veil_fold_night_rm_p2], attack: mob_body/rift_veil_fold_night_rm_p2_atk, cast: mob_body/rift_veil_fold_night_rm_p2_cast}
+          - {model: mob_body/rift_veil_fold_cowl_rm_p2, walk: [mob_body/rift_veil_fold_cowl_rm_p2_a, mob_body/rift_veil_fold_cowl_rm_p2, mob_body/rift_veil_fold_cowl_rm_p2_b, mob_body/rift_veil_fold_cowl_rm_p2], attack: mob_body/rift_veil_fold_cowl_rm_p2_atk, cast: mob_body/rift_veil_fold_cowl_rm_p2_cast}
+          - {model: mob_body/rift_veil_fold_arms_rm_p2, walk: [mob_body/rift_veil_fold_arms_rm_p2_a, mob_body/rift_veil_fold_arms_rm_p2, mob_body/rift_veil_fold_arms_rm_p2_b, mob_body/rift_veil_fold_arms_rm_p2], attack: mob_body/rift_veil_fold_arms_rm_p2_atk, cast: mob_body/rift_veil_fold_arms_rm_p2_cast}
+          - {model: mob_body/rift_veil_fold_wreck_rm_p2, walk: [mob_body/rift_veil_fold_wreck_rm_p2_a, mob_body/rift_veil_fold_wreck_rm_p2, mob_body/rift_veil_fold_wreck_rm_p2_b, mob_body/rift_veil_fold_wreck_rm_p2], attack: mob_body/rift_veil_fold_wreck_rm_p2_atk, cast: mob_body/rift_veil_fold_wreck_rm_p2_cast}
+          #</rift_veil_fold:frames2>
         abilities:
           - {id: fray, type: ground_zone, element: void, count: 3, cooldown: 13, cast: 1.2, radius: 3, duration: 7, interval: 0.5, coefficient: 0.35}
-          - {id: twin_sweep, type: beam, element: void, count: 2, sweep: -40, cooldown: 18, cast: 2.0, length: 15, width: 0.9, coefficient: 1.3, duration: 5.0, interval: 0.25}
+          - {id: tear, type: signature, script: tear, element: void, cooldown: 62, initial_cooldown: 2, cast: 0.4, coefficient: 0.1, priority: 3}
       - at: 0.3
         say: "*틈 사이로 바깥 바다 냄새가 난다."
         abilities:
@@ -452,12 +584,18 @@ rift_veil_fold:
   lore:
     - "항구 앞 장막에서 떨어져 나온 자락. 균열이 깊을수록 자주 보인다고 자하가 말했다. 돌면서 긋는 빛줄기는 도는 방향을 보고 같이 걸으면 된다."
   body:
-    plate_lift: 0.3
+    plate_lift: 0.4
     hide_base: true
-    shadow: 0.6
+    shadow: 1.2
     bob: 0.12
     parts:
-      - {model: mob_body/rift_veil_fold_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_veil_fold_rm_a, mob_body/rift_veil_fold_rm, mob_body/rift_veil_fold_rm_b, mob_body/rift_veil_fold_rm], attack: mob_body/rift_veil_fold_rm_atk}
+      #<rift_veil_fold:parts> tools/pack/art/mob_veil.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_veil_fold_cloth_rm, at: [0.124, 2.0661, -0.2477], scale: 1.4359, walk: [mob_body/rift_veil_fold_cloth_rm_a, mob_body/rift_veil_fold_cloth_rm, mob_body/rift_veil_fold_cloth_rm_b, mob_body/rift_veil_fold_cloth_rm], attack: mob_body/rift_veil_fold_cloth_rm_atk}
+      - {model: mob_body/rift_veil_fold_night_rm, at: [0.01, 1.9721, -0.2251], scale: 1.1939, walk: [mob_body/rift_veil_fold_night_rm_a, mob_body/rift_veil_fold_night_rm, mob_body/rift_veil_fold_night_rm_b, mob_body/rift_veil_fold_night_rm], attack: mob_body/rift_veil_fold_night_rm_atk}
+      - {model: mob_body/rift_veil_fold_cowl_rm, at: [0.0679, 3.5509, 0.1229], scale: 0.9217, walk: [mob_body/rift_veil_fold_cowl_rm_a, mob_body/rift_veil_fold_cowl_rm, mob_body/rift_veil_fold_cowl_rm_b, mob_body/rift_veil_fold_cowl_rm], attack: mob_body/rift_veil_fold_cowl_rm_atk}
+      - {model: mob_body/rift_veil_fold_arms_rm, at: [0.0455, 3.074, 0.3861], scale: 1.4286, walk: [mob_body/rift_veil_fold_arms_rm_a, mob_body/rift_veil_fold_arms_rm, mob_body/rift_veil_fold_arms_rm_b, mob_body/rift_veil_fold_arms_rm], attack: mob_body/rift_veil_fold_arms_rm_atk}
+      - {model: mob_body/rift_veil_fold_wreck_rm, at: [0.3396, 1.5341, 0.8165], scale: 0.9303, walk: [mob_body/rift_veil_fold_wreck_rm_a, mob_body/rift_veil_fold_wreck_rm, mob_body/rift_veil_fold_wreck_rm_b, mob_body/rift_veil_fold_wreck_rm], attack: mob_body/rift_veil_fold_wreck_rm_atk}
+      #</rift_veil_fold:parts>
 
 # ---------------------------------------------------------------- 유리 재단사가 거울에서 꺼내는 거울상
 # 생성 그룹 없이 재단사의 fitting/last_fitting 소환으로만 나온다(tags: [summoned], MobContentTest 가 소환처를 확인한다).
@@ -472,7 +610,7 @@ tailor_reflection:
   hp: 0.3
   damage: 0.6
   defense: 0.6
-  scale: 1.05
+  scale: 0.8
   speed: 1.01
   codex: construct
   loot: rift_normal
@@ -490,4 +628,91 @@ tailor_reflection:
     hide_base: true
     shadow: 0.45
     parts:
-      - {model: mob_body/rift_mirror_tailor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_mirror_tailor_rm_a, mob_body/rift_mirror_tailor_rm, mob_body/rift_mirror_tailor_rm_b, mob_body/rift_mirror_tailor_rm], attack: mob_body/rift_mirror_tailor_rm_atk}
+      #<tailor_reflection:parts> tools/pack/art/mob_tailor.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/tailor_reflection_body_rm, at: [0.1833, 3.0089, 0.2332], scale: 2.0161, walk: [mob_body/tailor_reflection_body_rm_a, mob_body/tailor_reflection_body_rm, mob_body/tailor_reflection_body_rm_b, mob_body/tailor_reflection_body_rm], attack: mob_body/tailor_reflection_body_rm_atk}
+      - {model: mob_body/tailor_reflection_arms_rm, at: [0.2082, 2.9271, 0.7366], scale: 2.0161, walk: [mob_body/tailor_reflection_arms_rm_a, mob_body/tailor_reflection_arms_rm, mob_body/tailor_reflection_arms_rm_b, mob_body/tailor_reflection_arms_rm], attack: mob_body/tailor_reflection_arms_rm_atk}
+      - {model: mob_body/tailor_reflection_legs_rm, at: [0.0043, 1.231, 0.092], scale: 2.0161, walk: [mob_body/tailor_reflection_legs_rm_a, mob_body/tailor_reflection_legs_rm, mob_body/tailor_reflection_legs_rm_b, mob_body/tailor_reflection_legs_rm], attack: mob_body/tailor_reflection_legs_rm_atk}
+      #</tailor_reflection:parts>
+
+# ---------------------------------------------------------------- 수호자들이 싸우는 중에 입는 몸과 나뉜 몸(mob/rule). 생성 그룹 없음
+rift_millstone_dust:
+  name: 맷돌지기
+  tags: [summoned]
+  entity: iron_golem
+  move: lumber
+  level: [70, 70]
+  weakness: lightning
+  scale: 1.7
+  body:
+    hide_base: true
+    shadow: 1.2
+    plate_lift: 0.4
+    parts:
+      #<rift_millstone_dust:parts> tools/pack/art/mob_millstone.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_millstone_dust_rm, at: [-0.0166, 0.2504, -0.2206], scale: 0.9488, walk: [mob_body/rift_millstone_dust_rm_a, mob_body/rift_millstone_dust_rm, mob_body/rift_millstone_dust_rm_b, mob_body/rift_millstone_dust_rm], attack: mob_body/rift_millstone_dust_rm_atk}
+      #</rift_millstone_dust:parts>
+  loot: rift_guardian
+  lore:
+    - "굴러갈 때는 겨만 보인다."
+
+rift_tongueless_bell_shut:
+  name: 추 없는 종
+  tags: [summoned]
+  entity: iron_golem
+  level: [70, 70]
+  weakness: void
+  scale: 1.8
+  body:
+    hide_base: true
+    shadow: 1.6
+    plate_lift: 0.4
+    parts:
+      #<rift_tongueless_bell_shut:parts> tools/pack/art/mob_bell.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_tongueless_bell_shut_rm, at: [-0.0069, 1.3681, -0.0], scale: 1.2207, walk: [mob_body/rift_tongueless_bell_shut_rm_a, mob_body/rift_tongueless_bell_shut_rm, mob_body/rift_tongueless_bell_shut_rm_b, mob_body/rift_tongueless_bell_shut_rm], attack: mob_body/rift_tongueless_bell_shut_rm_atk}
+      - {model: mob_body/rift_tongueless_bell_shut_legs_rm, at: [0.0, 0.3207, -0.0], scale: 1.4603, walk: [mob_body/rift_tongueless_bell_shut_legs_rm_a, mob_body/rift_tongueless_bell_shut_legs_rm, mob_body/rift_tongueless_bell_shut_legs_rm_b, mob_body/rift_tongueless_bell_shut_legs_rm], attack: mob_body/rift_tongueless_bell_shut_legs_rm_atk}
+      #</rift_tongueless_bell_shut:parts>
+  loot: rift_guardian
+  lore:
+    - "안에서는 아무 소리도 안 들린다. 두드려 보기 전에는."
+
+rift_veil_fold_half:
+  name: 장막 자락
+  tags: [summoned]
+  entity: zombie
+  level: [70, 70]
+  weakness: lightning
+  scale: 1.75
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.4
+    parts:
+      #<rift_veil_fold_half:parts> tools/pack/art/mob_veil.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_veil_fold_half_cloth_rm, at: [0.0724, 2.0632, -0.2477], scale: 1.4339, walk: [mob_body/rift_veil_fold_half_cloth_rm_a, mob_body/rift_veil_fold_half_cloth_rm, mob_body/rift_veil_fold_half_cloth_rm_b, mob_body/rift_veil_fold_half_cloth_rm], attack: mob_body/rift_veil_fold_half_cloth_rm_atk}
+      - {model: mob_body/rift_veil_fold_half_cowl_rm, at: [0.0055, 3.5513, 0.0957], scale: 0.9217, walk: [mob_body/rift_veil_fold_half_cowl_rm_a, mob_body/rift_veil_fold_half_cowl_rm, mob_body/rift_veil_fold_half_cowl_rm_b, mob_body/rift_veil_fold_half_cowl_rm], attack: mob_body/rift_veil_fold_half_cowl_rm_atk}
+      - {model: mob_body/rift_veil_fold_half_arms_rm, at: [0.8388, 3.074, 0.7464], scale: 1.4286, walk: [mob_body/rift_veil_fold_half_arms_rm_a, mob_body/rift_veil_fold_half_arms_rm, mob_body/rift_veil_fold_half_arms_rm_b, mob_body/rift_veil_fold_half_arms_rm], attack: mob_body/rift_veil_fold_half_arms_rm_atk}
+      #</rift_veil_fold_half:parts>
+  loot: rift_guardian
+  lore:
+    - "찢어진 자락 한쪽. 다른 쪽이 곁에 오면 솔기가 저절로 맞물린다."
+
+rift_veil_fold_other:
+  name: 장막 자락
+  tags: [summoned]
+  entity: zombie
+  level: [70, 70]
+  weakness: lightning
+  scale: 1.75
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.4
+    parts:
+      #<rift_veil_fold_other:parts> tools/pack/art/mob_veil.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rift_veil_fold_other_cloth_rm, at: [0.0264, 2.0749, -0.2322], scale: 1.4265, walk: [mob_body/rift_veil_fold_other_cloth_rm_a, mob_body/rift_veil_fold_other_cloth_rm, mob_body/rift_veil_fold_other_cloth_rm_b, mob_body/rift_veil_fold_other_cloth_rm], attack: mob_body/rift_veil_fold_other_cloth_rm_atk}
+      - {model: mob_body/rift_veil_fold_other_cowl_rm, at: [0.1645, 3.5513, 0.1229], scale: 0.9217, walk: [mob_body/rift_veil_fold_other_cowl_rm_a, mob_body/rift_veil_fold_other_cowl_rm, mob_body/rift_veil_fold_other_cowl_rm_b, mob_body/rift_veil_fold_other_cowl_rm], attack: mob_body/rift_veil_fold_other_cowl_rm_atk}
+      - {model: mob_body/rift_veil_fold_other_arms_rm, at: [-0.5205, 3.0745, 0.3861], scale: 1.4283, walk: [mob_body/rift_veil_fold_other_arms_rm_a, mob_body/rift_veil_fold_other_arms_rm, mob_body/rift_veil_fold_other_arms_rm_b, mob_body/rift_veil_fold_other_arms_rm], attack: mob_body/rift_veil_fold_other_arms_rm_atk}
+      #</rift_veil_fold_other:parts>
+  loot: rift_guardian
+  lore:
+    - "찢어진 자락 한쪽. 다른 쪽이 곁에 오면 솔기가 저절로 맞물린다."

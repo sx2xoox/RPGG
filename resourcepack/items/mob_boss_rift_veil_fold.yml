@@ -1,0 +1,352 @@
+# rift_veil_fold (tools/pack/art/mob_fold.py). Generated.
+items:
+  mob_body/rift_veil_fold_cloth_rm:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_a:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_b:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_atk:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_cast:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_a:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_b:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_atk:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_cast:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cloth_rm_p2_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_cloth_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cloth_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_a:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_b:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_atk:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_cast:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_a:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_b:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_atk:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_cast:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_night_rm_p2_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_night_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_night_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_a:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_b:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_atk:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_cast:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_a:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_b:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_atk:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_cast:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_cowl_rm_p2_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_cowl_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_cowl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_a:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_b:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_atk:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_cast:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_a:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_b:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_atk:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_cast:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_arms_rm_p2_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_arms_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_a:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_b:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_atk:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_cast:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_a:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_a
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_b:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_b
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_atk:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_cast:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rift_veil_fold_wreck_rm_p2_atk_in:
+    type: model
+    model: mob_body/rift_veil_fold_wreck_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rift_veil_fold_wreck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

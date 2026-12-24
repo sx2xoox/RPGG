@@ -24,7 +24,7 @@ public final class Props {
     public static final class Prop {
         final ActiveMob owner;
         public final ItemDisplay display;
-        private final float scale, height;
+        private float scale, height;
         private Location at;
         private float turn, tilt, lift;
         long until;
@@ -73,6 +73,12 @@ public final class Props {
         private Transformation shape() {
             return new Transformation(new Vector3f(0, height / 2 + lift, 0), new Quaternionf().rotateY(-turn).rotateX(tilt),
                     new Vector3f(scale, scale, scale), new Quaternionf());
+        }
+
+        /** New size, shown with the next {@link #pose}. */
+        public void size(double blocks) {
+            height *= (float) (blocks / scale);
+            scale = (float) blocks;
         }
 
         public void remove() {

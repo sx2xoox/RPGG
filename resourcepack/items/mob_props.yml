@@ -80,6 +80,146 @@ items:
     model: mob_body/prop_glass_spine
     textures: {"0": {png: item/mob_body/prop_glass_spine.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_shade_lance:
+    type: model
+    model: mob_body/prop_shade_lance
+    textures: {"0": {png: item/mob_body/prop_shade_lance.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_shade_right:
+    type: model
+    model: mob_body/prop_shade_right
+    textures: {"0": {png: item/mob_body/prop_shade_right.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_shade_left:
+    type: model
+    model: mob_body/prop_shade_left
+    textures: {"0": {png: item/mob_body/prop_shade_left.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_fare:
+    type: model
+    model: mob_body/prop_fare
+    textures: {"0": {png: item/mob_body/prop_fare.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_tally_heap:
+    type: model
+    model: mob_body/prop_tally_heap
+    textures: {"0": {png: item/mob_body/prop_tally_heap.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_tally_stone:
+    type: model
+    model: mob_body/prop_tally_stone
+    textures: {"0": {png: item/mob_body/prop_tally_stone.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_mill_wheel:
+    type: model
+    model: mob_body/prop_mill_wheel
+    textures: {"0": {png: item/mob_body/prop_mill_wheel.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_bale:
+    type: model
+    model: mob_body/prop_bale
+    textures: {"0": {png: item/mob_body/prop_bale.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_furrow:
+    type: model
+    model: mob_body/prop_furrow
+    textures: {"0": {png: item/mob_body/prop_furrow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_runner_stone:
+    type: model
+    model: mob_body/prop_runner_stone
+    textures: {"0": {png: item/mob_body/prop_runner_stone.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_chain_line:
+    type: model
+    model: mob_body/prop_chain_line
+    textures: {"0": {png: item/mob_body/prop_chain_line.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_lever:
+    type: model
+    model: mob_body/prop_lever
+    textures: {"0": {png: item/mob_body/prop_lever.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_great_hook:
+    type: model
+    model: mob_body/prop_great_hook
+    textures: {"0": {png: item/mob_body/prop_great_hook.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_tape:
+    type: model
+    model: mob_body/prop_tape
+    textures: {"0": {png: item/mob_body/prop_tape.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_grave_1:
+    type: model
+    model: mob_body/prop_grave_1
+    textures: {"0": {png: item/mob_body/prop_grave_1.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_grave_2:
+    type: model
+    model: mob_body/prop_grave_2
+    textures: {"0": {png: item/mob_body/prop_grave_2.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_grave_3:
+    type: model
+    model: mob_body/prop_grave_3
+    textures: {"0": {png: item/mob_body/prop_grave_3.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_grave_4:
+    type: model
+    model: mob_body/prop_grave_4
+    textures: {"0": {png: item/mob_body/prop_grave_4.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_grave_5:
+    type: model
+    model: mob_body/prop_grave_5
+    textures: {"0": {png: item/mob_body/prop_grave_5.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_grave_6:
+    type: model
+    model: mob_body/prop_grave_6
+    textures: {"0": {png: item/mob_body/prop_grave_6.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_coffin_lid:
+    type: model
+    model: mob_body/prop_coffin_lid
+    textures: {"0": {png: item/mob_body/prop_coffin_lid.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_root_spike:
+    type: model
+    model: mob_body/prop_root_spike
+    textures: {"0": {png: item/mob_body/prop_root_spike.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_flood:
+    type: model
+    model: mob_body/prop_flood
+    textures: {"0": {png: item/mob_body/prop_flood.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_hood_idle:
+    type: model
+    model: mob_body/prop_hood_idle
+    textures: {"0": {png: item/mob_body/prop_hood_idle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_hood_high:
+    type: model
+    model: mob_body/prop_hood_high
+    textures: {"0": {png: item/mob_body/prop_hood_high.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_hood_mid:
+    type: model
+    model: mob_body/prop_hood_mid
+    textures: {"0": {png: item/mob_body/prop_hood_mid.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_hood_low:
+    type: model
+    model: mob_body/prop_hood_low
+    textures: {"0": {png: item/mob_body/prop_hood_low.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_curtain:
+    type: model
+    model: mob_body/prop_curtain
+    textures: {"0": {png: item/mob_body/prop_curtain.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/prop_candle:
     type: model
     model: mob_body/prop_candle
