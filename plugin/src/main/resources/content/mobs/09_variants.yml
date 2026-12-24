@@ -22,6 +22,7 @@ echo_rat_white:
   aggro: 9
   codex: beast
   body:
+    plate_lift: 0.27
     hide_base: true
     shadow: 0.2
     parts:
@@ -50,6 +51,7 @@ song_boar_gilded:
   aggro: 8
   codex: beast
   body:
+    plate_lift: 0.23
     hide_base: true
     shadow: 0.7
     parts:
@@ -142,7 +144,7 @@ cog_hound_soot:
   tags: [variant, colour]
   lore: [화덕 옆에서 자란 놈이다. 털에서 아직 탄내가 나서 바람만 맞으면 어디 있는지 안다.]
   body:
-    plate_lift: 0.1
+    plate_lift: 0.46
     hide_base: true
     shadow: 0.4706
     parts:
@@ -229,7 +231,7 @@ glass_jackal_spotted:
   tags: [variant, colour]
   lore: [모래 위에서 점박이 무늬가 그림자처럼 보인다. 대상들은 그림자가 움직이면 활부터 든다.]
   body:
-    plate_lift: 0.1
+    plate_lift: 0.85
     hide_base: true
     shadow: 0.4706
     parts:
@@ -341,7 +343,7 @@ frost_wolf_black:
   tags: [variant, colour]
   lore: ['눈밭에서 혼자 검다. 무리에 못 껴서 혼자 사냥한다고들 하는데, 기사단 척후병 이수는 무리가 이놈을 피한다고 했다.']
   body:
-    plate_lift: 0.1
+    plate_lift: 0.79
     hide_base: true
     shadow: 0.4706
     parts:
@@ -365,6 +367,7 @@ frosthorn_goat_screamer:
   aggro: 9
   codex: beast
   body:
+    plate_lift: 0.45
     hide_base: true
     shadow: 0.4839
     parts:
@@ -404,6 +407,7 @@ snow_stalker_elder:
   aggro: 10
   codex: beast
   body:
+    plate_lift: 0.23
     hide_base: true
     shadow: 0.6
     parts:
@@ -626,6 +630,7 @@ miner_foreman_lost:
 
 # ---------------------------------------------------------------- 무너진 종탑
   body:
+    plate_lift: 0.14
     hide_base: true
     shadow: 0.5
     parts:
@@ -681,6 +686,7 @@ belfry_gargoyle_moss:
   aggro: 20
   codex: construct
   body:
+    plate_lift: 0.22
     hide_base: true
     shadow: 0.2857
     pitch: true

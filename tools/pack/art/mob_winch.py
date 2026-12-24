@@ -16,7 +16,7 @@ from boss_kit import make, mottle
 from mob_round import SIDE, V3, flat, look, rot
 
 sin, cos, pi, rad = math.sin, math.cos, math.pi, math.radians
-ID, F, SCALE = "rift_winch", "12_rift_guardians.yml", 1.75
+ID, F, SCALE = "rift_winch", "12_rift_guardians.yml", 2.1
 SWING = ["atk_wind", "atk_in"]
 ONE = ["", "a", "b", "atk", "cast", *SWING]
 FRAMES = [*ONE, *("p2" + ("_" + x if x else "") for x in ONE)]

@@ -16,7 +16,7 @@ from boss_kit import make, mottle
 from mob_round import SIDE, V3, flat, hx, look, noise, rot
 
 sin, cos, pi, rad = math.sin, math.cos, math.pi, math.radians
-ID, F, SCALE = "rift_mirror_tailor", "12_rift_guardians.yml", 1.5
+ID, F, SCALE = "rift_mirror_tailor", "12_rift_guardians.yml", 2.8
 SWING = ["atk_wind", "atk_in"]
 ONE = ["", "a", "b", "atk", "cast", *SWING]
 FRAMES = [*ONE, *("p2" + ("_" + x if x else "") for x in ONE)]
@@ -326,4 +326,4 @@ if __name__ == "__main__":
     n = lambda x: f"{ID}_{x}_rm"  # noqa: E731
     make(ID, F, SCALE, {n("body"): body, n("head"): heads, n("arms"): arms, n("legs"): feet}, FRAMES, pose, texel=.9)
     n = lambda x: f"tailor_reflection_{x}_rm"  # noqa: E731
-    make("tailor_reflection", F, .8, {n("body"): gbody, n("arms"): garms, n("legs"): glegs}, ONE, pose, ())
+    make("tailor_reflection", F, 1.6, {n("body"): gbody, n("arms"): garms, n("legs"): glegs}, ONE, pose, ())

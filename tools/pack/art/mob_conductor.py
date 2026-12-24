@@ -17,7 +17,7 @@ from mob_round import SIDE, V3, flat, hx, look, noise, rot
 from mob_tailor import bend
 
 sin, cos, pi, rad = math.sin, math.cos, math.pi, math.radians
-ID, F, SCALE = "rift_choir_conductor", "12_rift_guardians.yml", 1.5
+ID, F, SCALE = "rift_choir_conductor", "12_rift_guardians.yml", 2.8
 SWING = ["atk_wind", "atk_in"]
 ONE = ["", "a", "b", "atk", "cast", *SWING]
 FRAMES = [*ONE, *("p2" + ("_" + x if x else "") for x in ONE)]

@@ -48,6 +48,7 @@ abyss_priest:
   attack: {style: caster, element: void, range: 12, interval: 2.0, model: mob/orb_void}
   codex: cultist
   body:
+    plate_lift: 0.2
     hide_base: true
     shadow: 0.45
     parts:
@@ -128,6 +129,7 @@ entranced_miner:
   damage: 1.1
   codex: undead
   body:
+    plate_lift: 0.2
     hide_base: true
     shadow: 0.45
     parts:
@@ -181,7 +183,7 @@ abyss_archer:
 
 # ---------------------------------------------------------------- 정예
   body:
-    plate_lift: 0.04
+    plate_lift: 0.2
     hide_base: true
     shadow: 0.45
     parts:

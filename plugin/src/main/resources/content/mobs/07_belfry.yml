@@ -93,7 +93,7 @@ hush_executioner:
   lore:
     - "형을 집행하기 전에 기도 대신 침묵을 1분 지킨다. 그 1분이 기회다."
   body:
-    plate_lift: 0.6
+    plate_lift: 0.94
     hide_base: true
     shadow: 0.5
     parts:
@@ -116,6 +116,7 @@ belfry_gargoyle:
   aggro: 20
   codex: construct
   body:
+    plate_lift: 0.22
     hide_base: true
     shadow: 0.2857
     pitch: true
@@ -199,7 +200,7 @@ hush_vanguard:
   lore:
     - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
   body:
-    plate_lift: 0.45
+    plate_lift: 0.6
     hide_base: true
     shadow: 0.5
     parts:

@@ -75,7 +75,7 @@ rift_millstone:
 
 # ---------------------------------------------------------------- 녹슨 제재소: 사슬 감개
   body:
-    plate_lift: 0.4
+    plate_lift: 0.86
     hide_base: true
     shadow: 1.4
     parts:
@@ -98,7 +98,7 @@ rift_winch:
   hp: 1.0
   damage: 1.0
   defense: 1.25
-  scale: 1.75
+  scale: 2.1
   speed: 0.85
   codex: construct
   loot: rift_guardian
@@ -150,16 +150,16 @@ rift_winch:
 
 # ---------------------------------------------------------------- 유리 회랑: 유리 재단사
   body:
-    plate_lift: 0.4
+    plate_lift: 0.63
     hide_base: true
-    shadow: 1.6
+    shadow: 1.33
     parts:
       #<rift_winch:parts> tools/pack/art/mob_winch.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_winch_legs_rm, at: [-0.0446, 0.9502, -0.003], scale: 0.9466, walk: [mob_body/rift_winch_legs_rm_a, mob_body/rift_winch_legs_rm, mob_body/rift_winch_legs_rm_b, mob_body/rift_winch_legs_rm], attack: mob_body/rift_winch_legs_rm_atk}
-      - {model: mob_body/rift_winch_drum_rm, at: [0.0, 1.875, 0.0365], scale: 0.9568, walk: [mob_body/rift_winch_drum_rm_a, mob_body/rift_winch_drum_rm, mob_body/rift_winch_drum_rm_b, mob_body/rift_winch_drum_rm], attack: mob_body/rift_winch_drum_rm_atk}
-      - {model: mob_body/rift_winch_crane_rm, at: [0.0, 3.1348, 0.7915], scale: 1.2732, walk: [mob_body/rift_winch_crane_rm_a, mob_body/rift_winch_crane_rm, mob_body/rift_winch_crane_rm_b, mob_body/rift_winch_crane_rm], attack: mob_body/rift_winch_crane_rm_atk}
-      - {model: mob_body/rift_winch_seat_rm, at: [-1.2669, 1.8259, 0.1425], scale: 0.9217, walk: [mob_body/rift_winch_seat_rm_a, mob_body/rift_winch_seat_rm, mob_body/rift_winch_seat_rm_b, mob_body/rift_winch_seat_rm], attack: mob_body/rift_winch_seat_rm_atk}
-      - {model: mob_body/rift_winch_chains_rm, at: [0.0, 1.6524, 0.1017], scale: 1.0513, walk: [mob_body/rift_winch_chains_rm_a, mob_body/rift_winch_chains_rm, mob_body/rift_winch_chains_rm_b, mob_body/rift_winch_chains_rm], attack: mob_body/rift_winch_chains_rm_atk}
+      - {model: mob_body/rift_winch_legs_rm, at: [-0.0372, 0.7918, -0.0025], scale: 0.7888, walk: [mob_body/rift_winch_legs_rm_a, mob_body/rift_winch_legs_rm, mob_body/rift_winch_legs_rm_b, mob_body/rift_winch_legs_rm], attack: mob_body/rift_winch_legs_rm_atk}
+      - {model: mob_body/rift_winch_drum_rm, at: [0.0, 1.5625, 0.0304], scale: 0.7973, walk: [mob_body/rift_winch_drum_rm_a, mob_body/rift_winch_drum_rm, mob_body/rift_winch_drum_rm_b, mob_body/rift_winch_drum_rm], attack: mob_body/rift_winch_drum_rm_atk}
+      - {model: mob_body/rift_winch_crane_rm, at: [0.0, 2.6123, 0.6596], scale: 1.061, walk: [mob_body/rift_winch_crane_rm_a, mob_body/rift_winch_crane_rm, mob_body/rift_winch_crane_rm_b, mob_body/rift_winch_crane_rm], attack: mob_body/rift_winch_crane_rm_atk}
+      - {model: mob_body/rift_winch_seat_rm, at: [-1.0557, 1.5216, 0.1187], scale: 0.7681, walk: [mob_body/rift_winch_seat_rm_a, mob_body/rift_winch_seat_rm, mob_body/rift_winch_seat_rm_b, mob_body/rift_winch_seat_rm], attack: mob_body/rift_winch_seat_rm_atk}
+      - {model: mob_body/rift_winch_chains_rm, at: [0.0, 1.377, 0.0848], scale: 0.8761, walk: [mob_body/rift_winch_chains_rm_a, mob_body/rift_winch_chains_rm, mob_body/rift_winch_chains_rm_b, mob_body/rift_winch_chains_rm], attack: mob_body/rift_winch_chains_rm_atk}
       #</rift_winch:parts>
 rift_mirror_tailor:
   name: 유리 재단사
@@ -172,7 +172,7 @@ rift_mirror_tailor:
   hp: 0.95
   damage: 1.05
   defense: 1.0
-  scale: 1.5
+  scale: 2.8
   speed: 0.92
   codex: construct
   loot: rift_guardian
@@ -227,13 +227,13 @@ rift_mirror_tailor:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 0.8
+    shadow: 0.43
     parts:
       #<rift_mirror_tailor:parts> tools/pack/art/mob_tailor.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_mirror_tailor_body_rm, at: [0.274, 2.6273, 0.1171], scale: 1.0753, walk: [mob_body/rift_mirror_tailor_body_rm_a, mob_body/rift_mirror_tailor_body_rm, mob_body/rift_mirror_tailor_body_rm_b, mob_body/rift_mirror_tailor_body_rm], attack: mob_body/rift_mirror_tailor_body_rm_atk}
-      - {model: mob_body/rift_mirror_tailor_head_rm, at: [0.2869, 2.5271, 0.0425], scale: 1.3069, walk: [mob_body/rift_mirror_tailor_head_rm_a, mob_body/rift_mirror_tailor_head_rm, mob_body/rift_mirror_tailor_head_rm_b, mob_body/rift_mirror_tailor_head_rm], attack: mob_body/rift_mirror_tailor_head_rm_atk}
-      - {model: mob_body/rift_mirror_tailor_arms_rm, at: [0.2553, 2.616, 0.728], scale: 1.661, walk: [mob_body/rift_mirror_tailor_arms_rm_a, mob_body/rift_mirror_tailor_arms_rm, mob_body/rift_mirror_tailor_arms_rm_b, mob_body/rift_mirror_tailor_arms_rm], attack: mob_body/rift_mirror_tailor_arms_rm_atk}
-      - {model: mob_body/rift_mirror_tailor_legs_rm, at: [0.1979, 1.0584, -0.1083], scale: 1.0753, walk: [mob_body/rift_mirror_tailor_legs_rm_a, mob_body/rift_mirror_tailor_legs_rm, mob_body/rift_mirror_tailor_legs_rm_b, mob_body/rift_mirror_tailor_legs_rm], attack: mob_body/rift_mirror_tailor_legs_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_body_rm, at: [0.1468, 1.4075, 0.0627], scale: 0.5761, walk: [mob_body/rift_mirror_tailor_body_rm_a, mob_body/rift_mirror_tailor_body_rm, mob_body/rift_mirror_tailor_body_rm_b, mob_body/rift_mirror_tailor_body_rm], attack: mob_body/rift_mirror_tailor_body_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_head_rm, at: [0.1537, 1.3538, 0.0228], scale: 0.7001, walk: [mob_body/rift_mirror_tailor_head_rm_a, mob_body/rift_mirror_tailor_head_rm, mob_body/rift_mirror_tailor_head_rm_b, mob_body/rift_mirror_tailor_head_rm], attack: mob_body/rift_mirror_tailor_head_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_arms_rm, at: [0.1368, 1.4014, 0.39], scale: 0.8898, walk: [mob_body/rift_mirror_tailor_arms_rm_a, mob_body/rift_mirror_tailor_arms_rm, mob_body/rift_mirror_tailor_arms_rm_b, mob_body/rift_mirror_tailor_arms_rm], attack: mob_body/rift_mirror_tailor_arms_rm_atk}
+      - {model: mob_body/rift_mirror_tailor_legs_rm, at: [0.106, 0.567, -0.058], scale: 0.5761, walk: [mob_body/rift_mirror_tailor_legs_rm_a, mob_body/rift_mirror_tailor_legs_rm, mob_body/rift_mirror_tailor_legs_rm_b, mob_body/rift_mirror_tailor_legs_rm], attack: mob_body/rift_mirror_tailor_legs_rm_atk}
       #</rift_mirror_tailor:parts>
 rift_crypt_warden:
   name: 묘실 노병
@@ -246,7 +246,7 @@ rift_crypt_warden:
   hp: 1.05
   damage: 1.0
   defense: 1.2
-  scale: 1.5
+  scale: 2.8
   speed: 0.83
   codex: undead
   loot: rift_guardian
@@ -301,13 +301,13 @@ rift_crypt_warden:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.0
+    shadow: 0.54
     parts:
       #<rift_crypt_warden:parts> tools/pack/art/mob_warden.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_crypt_warden_body_rm, at: [0.0089, 2.2689, 0.1678], scale: 1.1786, walk: [mob_body/rift_crypt_warden_body_rm_a, mob_body/rift_crypt_warden_body_rm, mob_body/rift_crypt_warden_body_rm_b, mob_body/rift_crypt_warden_body_rm], attack: mob_body/rift_crypt_warden_body_rm_atk}
-      - {model: mob_body/rift_crypt_warden_head_rm, at: [0.1568, 3.188, 0.3777], scale: 1.0753, walk: [mob_body/rift_crypt_warden_head_rm_a, mob_body/rift_crypt_warden_head_rm, mob_body/rift_crypt_warden_head_rm_b, mob_body/rift_crypt_warden_head_rm], attack: mob_body/rift_crypt_warden_head_rm_atk}
-      - {model: mob_body/rift_crypt_warden_arms_rm, at: [-0.245, 2.5443, 0.6667], scale: 1.8229, walk: [mob_body/rift_crypt_warden_arms_rm_a, mob_body/rift_crypt_warden_arms_rm, mob_body/rift_crypt_warden_arms_rm_b, mob_body/rift_crypt_warden_arms_rm], attack: mob_body/rift_crypt_warden_arms_rm_atk}
-      - {model: mob_body/rift_crypt_warden_legs_rm, at: [-0.0144, 1.0665, 0.1083], scale: 1.0753, walk: [mob_body/rift_crypt_warden_legs_rm_a, mob_body/rift_crypt_warden_legs_rm, mob_body/rift_crypt_warden_legs_rm_b, mob_body/rift_crypt_warden_legs_rm], attack: mob_body/rift_crypt_warden_legs_rm_atk}
+      - {model: mob_body/rift_crypt_warden_body_rm, at: [0.0048, 1.2155, 0.0899], scale: 0.6314, walk: [mob_body/rift_crypt_warden_body_rm_a, mob_body/rift_crypt_warden_body_rm, mob_body/rift_crypt_warden_body_rm_b, mob_body/rift_crypt_warden_body_rm], attack: mob_body/rift_crypt_warden_body_rm_atk}
+      - {model: mob_body/rift_crypt_warden_head_rm, at: [0.084, 1.7079, 0.2023], scale: 0.5761, walk: [mob_body/rift_crypt_warden_head_rm_a, mob_body/rift_crypt_warden_head_rm, mob_body/rift_crypt_warden_head_rm_b, mob_body/rift_crypt_warden_head_rm], attack: mob_body/rift_crypt_warden_head_rm_atk}
+      - {model: mob_body/rift_crypt_warden_arms_rm, at: [-0.1313, 1.363, 0.3572], scale: 0.9766, walk: [mob_body/rift_crypt_warden_arms_rm_a, mob_body/rift_crypt_warden_arms_rm, mob_body/rift_crypt_warden_arms_rm_b, mob_body/rift_crypt_warden_arms_rm], attack: mob_body/rift_crypt_warden_arms_rm_atk}
+      - {model: mob_body/rift_crypt_warden_legs_rm, at: [-0.0077, 0.5713, 0.058], scale: 0.5761, walk: [mob_body/rift_crypt_warden_legs_rm_a, mob_body/rift_crypt_warden_legs_rm, mob_body/rift_crypt_warden_legs_rm_b, mob_body/rift_crypt_warden_legs_rm], attack: mob_body/rift_crypt_warden_legs_rm_atk}
       #</rift_crypt_warden:parts>
 rift_sluice_root:
   name: 뿌리 수문지기
@@ -321,7 +321,7 @@ rift_sluice_root:
   hp: 1.05
   damage: 0.95
   defense: 1.1
-  scale: 1.8
+  scale: 2.5
   speed: 0.8
   codex: elemental
   loot: rift_guardian
@@ -373,15 +373,15 @@ rift_sluice_root:
 
 # ---------------------------------------------------------------- 공허 성당: 성당 지휘자
   body:
-    plate_lift: 0.4
+    plate_lift: 0.83
     hide_base: true
-    shadow: 1.8
+    shadow: 1.3
     parts:
       #<rift_sluice_root:parts> tools/pack/art/mob_sluice.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_sluice_root_roots_rm, at: [0.0, 1.3449, 0.0904], scale: 1.2357, walk: [mob_body/rift_sluice_root_roots_rm_a, mob_body/rift_sluice_root_roots_rm, mob_body/rift_sluice_root_roots_rm_b, mob_body/rift_sluice_root_roots_rm], attack: mob_body/rift_sluice_root_roots_rm_atk}
-      - {model: mob_body/rift_sluice_root_house_rm, at: [-0.0361, 2.6088, 0.3485], scale: 1.3383, walk: [mob_body/rift_sluice_root_house_rm_a, mob_body/rift_sluice_root_house_rm, mob_body/rift_sluice_root_house_rm_b, mob_body/rift_sluice_root_house_rm], attack: mob_body/rift_sluice_root_house_rm_atk}
-      - {model: mob_body/rift_sluice_root_head_rm, at: [0.0606, 3.665, 0.4109], scale: 0.9928, walk: [mob_body/rift_sluice_root_head_rm_a, mob_body/rift_sluice_root_head_rm, mob_body/rift_sluice_root_head_rm_b, mob_body/rift_sluice_root_head_rm], attack: mob_body/rift_sluice_root_head_rm_atk}
-      - {model: mob_body/rift_sluice_root_arms_rm, at: [-0.0681, 2.8719, 0.5237], scale: 1.6591, walk: [mob_body/rift_sluice_root_arms_rm_a, mob_body/rift_sluice_root_arms_rm, mob_body/rift_sluice_root_arms_rm_b, mob_body/rift_sluice_root_arms_rm], attack: mob_body/rift_sluice_root_arms_rm_atk}
+      - {model: mob_body/rift_sluice_root_roots_rm, at: [0.0, 0.9683, 0.0651], scale: 0.8897, walk: [mob_body/rift_sluice_root_roots_rm_a, mob_body/rift_sluice_root_roots_rm, mob_body/rift_sluice_root_roots_rm_b, mob_body/rift_sluice_root_roots_rm], attack: mob_body/rift_sluice_root_roots_rm_atk}
+      - {model: mob_body/rift_sluice_root_house_rm, at: [-0.026, 1.8783, 0.2509], scale: 0.9636, walk: [mob_body/rift_sluice_root_house_rm_a, mob_body/rift_sluice_root_house_rm, mob_body/rift_sluice_root_house_rm_b, mob_body/rift_sluice_root_house_rm], attack: mob_body/rift_sluice_root_house_rm_atk}
+      - {model: mob_body/rift_sluice_root_head_rm, at: [0.0436, 2.6388, 0.2958], scale: 0.7148, walk: [mob_body/rift_sluice_root_head_rm_a, mob_body/rift_sluice_root_head_rm, mob_body/rift_sluice_root_head_rm_b, mob_body/rift_sluice_root_head_rm], attack: mob_body/rift_sluice_root_head_rm_atk}
+      - {model: mob_body/rift_sluice_root_arms_rm, at: [-0.049, 2.0678, 0.3771], scale: 1.1946, walk: [mob_body/rift_sluice_root_arms_rm_a, mob_body/rift_sluice_root_arms_rm, mob_body/rift_sluice_root_arms_rm_b, mob_body/rift_sluice_root_arms_rm], attack: mob_body/rift_sluice_root_arms_rm_atk}
       #</rift_sluice_root:parts>
 rift_choir_conductor:
   name: 성당 지휘자
@@ -394,7 +394,7 @@ rift_choir_conductor:
   hp: 0.95
   damage: 1.05
   defense: 1.0
-  scale: 1.5
+  scale: 2.8
   speed: 0.87
   codex: cultist
   loot: rift_guardian
@@ -447,15 +447,15 @@ rift_choir_conductor:
 
 # ---------------------------------------------------------------- 종루 지하: 추 없는 종
   body:
-    plate_lift: 0.4
+    plate_lift: 0.54
     hide_base: true
-    shadow: 1.0
+    shadow: 0.54
     parts:
       #<rift_choir_conductor:parts> tools/pack/art/mob_conductor.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_choir_conductor_body_rm, at: [0.0406, 1.7879, -0.2177], scale: 1.1832, walk: [mob_body/rift_choir_conductor_body_rm_a, mob_body/rift_choir_conductor_body_rm, mob_body/rift_choir_conductor_body_rm_b, mob_body/rift_choir_conductor_body_rm], attack: mob_body/rift_choir_conductor_body_rm_atk}
-      - {model: mob_body/rift_choir_conductor_head_rm, at: [0.1283, 3.2753, 0.746], scale: 1.0753, walk: [mob_body/rift_choir_conductor_head_rm_a, mob_body/rift_choir_conductor_head_rm, mob_body/rift_choir_conductor_head_rm_b, mob_body/rift_choir_conductor_head_rm], attack: mob_body/rift_choir_conductor_head_rm_atk}
-      - {model: mob_body/rift_choir_conductor_arms_rm, at: [0.161, 3.4768, 1.0909], scale: 1.8339, walk: [mob_body/rift_choir_conductor_arms_rm_a, mob_body/rift_choir_conductor_arms_rm, mob_body/rift_choir_conductor_arms_rm_b, mob_body/rift_choir_conductor_arms_rm], attack: mob_body/rift_choir_conductor_arms_rm_atk}
-      - {model: mob_body/rift_choir_conductor_legs_rm, at: [0.0001, 1.1001, 0.0913], scale: 1.0753, walk: [mob_body/rift_choir_conductor_legs_rm_a, mob_body/rift_choir_conductor_legs_rm, mob_body/rift_choir_conductor_legs_rm_b, mob_body/rift_choir_conductor_legs_rm], attack: mob_body/rift_choir_conductor_legs_rm_atk}
+      - {model: mob_body/rift_choir_conductor_body_rm, at: [0.0218, 0.9578, -0.1166], scale: 0.6339, walk: [mob_body/rift_choir_conductor_body_rm_a, mob_body/rift_choir_conductor_body_rm, mob_body/rift_choir_conductor_body_rm_b, mob_body/rift_choir_conductor_body_rm], attack: mob_body/rift_choir_conductor_body_rm_atk}
+      - {model: mob_body/rift_choir_conductor_head_rm, at: [0.0687, 1.7546, 0.3996], scale: 0.5761, walk: [mob_body/rift_choir_conductor_head_rm_a, mob_body/rift_choir_conductor_head_rm, mob_body/rift_choir_conductor_head_rm_b, mob_body/rift_choir_conductor_head_rm], attack: mob_body/rift_choir_conductor_head_rm_atk}
+      - {model: mob_body/rift_choir_conductor_arms_rm, at: [0.0863, 1.8626, 0.5844], scale: 0.9824, walk: [mob_body/rift_choir_conductor_arms_rm_a, mob_body/rift_choir_conductor_arms_rm, mob_body/rift_choir_conductor_arms_rm_b, mob_body/rift_choir_conductor_arms_rm], attack: mob_body/rift_choir_conductor_arms_rm_atk}
+      - {model: mob_body/rift_choir_conductor_legs_rm, at: [0.0001, 0.5893, 0.0489], scale: 0.5761, walk: [mob_body/rift_choir_conductor_legs_rm_a, mob_body/rift_choir_conductor_legs_rm, mob_body/rift_choir_conductor_legs_rm_b, mob_body/rift_choir_conductor_legs_rm], attack: mob_body/rift_choir_conductor_legs_rm_atk}
       #</rift_choir_conductor:parts>
 rift_tongueless_bell:
   name: 추 없는 종
@@ -469,7 +469,7 @@ rift_tongueless_bell:
   hp: 1.05
   damage: 1.0
   defense: 1.3
-  scale: 1.8
+  scale: 2.3
   speed: 0.9
   codex: construct
   loot: rift_guardian
@@ -517,11 +517,11 @@ rift_tongueless_bell:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.8
+    shadow: 1.41
     parts:
       #<rift_tongueless_bell:parts> tools/pack/art/mob_bell.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_tongueless_bell_bell_rm, at: [0.0087, 2.3147, 0.0901], scale: 1.2698, walk: [mob_body/rift_tongueless_bell_bell_rm_a, mob_body/rift_tongueless_bell_bell_rm, mob_body/rift_tongueless_bell_bell_rm_b, mob_body/rift_tongueless_bell_bell_rm], attack: mob_body/rift_tongueless_bell_bell_rm_atk}
-      - {model: mob_body/rift_tongueless_bell_legs_rm, at: [0.0, 0.8423, 0.0364], scale: 1.4986, walk: [mob_body/rift_tongueless_bell_legs_rm_a, mob_body/rift_tongueless_bell_legs_rm, mob_body/rift_tongueless_bell_legs_rm_b, mob_body/rift_tongueless_bell_legs_rm], attack: mob_body/rift_tongueless_bell_legs_rm_atk}
+      - {model: mob_body/rift_tongueless_bell_bell_rm, at: [0.0068, 1.8115, 0.0705], scale: 0.9938, walk: [mob_body/rift_tongueless_bell_bell_rm_a, mob_body/rift_tongueless_bell_bell_rm, mob_body/rift_tongueless_bell_bell_rm_b, mob_body/rift_tongueless_bell_bell_rm], attack: mob_body/rift_tongueless_bell_bell_rm_atk}
+      - {model: mob_body/rift_tongueless_bell_legs_rm, at: [0.0, 0.6592, 0.0285], scale: 1.1728, walk: [mob_body/rift_tongueless_bell_legs_rm_a, mob_body/rift_tongueless_bell_legs_rm, mob_body/rift_tongueless_bell_legs_rm_b, mob_body/rift_tongueless_bell_legs_rm], attack: mob_body/rift_tongueless_bell_legs_rm_atk}
       #</rift_tongueless_bell:parts>
 rift_veil_fold:
   name: 장막 자락
@@ -534,7 +534,7 @@ rift_veil_fold:
   hp: 1.0
   damage: 1.0
   defense: 1.0
-  scale: 1.75
+  scale: 3.0
   speed: 0.87
   codex: aberration
   loot: rift_guardian
@@ -587,15 +587,15 @@ rift_veil_fold:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.2
-    bob: 0.12
+    shadow: 0.7
+    bob: 0.07
     parts:
       #<rift_veil_fold:parts> tools/pack/art/mob_veil.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_veil_fold_cloth_rm, at: [0.124, 2.0661, -0.2477], scale: 1.4359, walk: [mob_body/rift_veil_fold_cloth_rm_a, mob_body/rift_veil_fold_cloth_rm, mob_body/rift_veil_fold_cloth_rm_b, mob_body/rift_veil_fold_cloth_rm], attack: mob_body/rift_veil_fold_cloth_rm_atk}
-      - {model: mob_body/rift_veil_fold_night_rm, at: [0.01, 1.9721, -0.2251], scale: 1.1939, walk: [mob_body/rift_veil_fold_night_rm_a, mob_body/rift_veil_fold_night_rm, mob_body/rift_veil_fold_night_rm_b, mob_body/rift_veil_fold_night_rm], attack: mob_body/rift_veil_fold_night_rm_atk}
-      - {model: mob_body/rift_veil_fold_cowl_rm, at: [0.0679, 3.5509, 0.1229], scale: 0.9217, walk: [mob_body/rift_veil_fold_cowl_rm_a, mob_body/rift_veil_fold_cowl_rm, mob_body/rift_veil_fold_cowl_rm_b, mob_body/rift_veil_fold_cowl_rm], attack: mob_body/rift_veil_fold_cowl_rm_atk}
-      - {model: mob_body/rift_veil_fold_arms_rm, at: [0.0455, 3.074, 0.3861], scale: 1.4286, walk: [mob_body/rift_veil_fold_arms_rm_a, mob_body/rift_veil_fold_arms_rm, mob_body/rift_veil_fold_arms_rm_b, mob_body/rift_veil_fold_arms_rm], attack: mob_body/rift_veil_fold_arms_rm_atk}
-      - {model: mob_body/rift_veil_fold_wreck_rm, at: [0.3396, 1.5341, 0.8165], scale: 0.9303, walk: [mob_body/rift_veil_fold_wreck_rm_a, mob_body/rift_veil_fold_wreck_rm, mob_body/rift_veil_fold_wreck_rm_b, mob_body/rift_veil_fold_wreck_rm], attack: mob_body/rift_veil_fold_wreck_rm_atk}
+      - {model: mob_body/rift_veil_fold_cloth_rm, at: [0.0723, 1.2052, -0.1445], scale: 0.8376, walk: [mob_body/rift_veil_fold_cloth_rm_a, mob_body/rift_veil_fold_cloth_rm, mob_body/rift_veil_fold_cloth_rm_b, mob_body/rift_veil_fold_cloth_rm], attack: mob_body/rift_veil_fold_cloth_rm_atk}
+      - {model: mob_body/rift_veil_fold_night_rm, at: [0.0058, 1.1504, -0.1313], scale: 0.6964, walk: [mob_body/rift_veil_fold_night_rm_a, mob_body/rift_veil_fold_night_rm, mob_body/rift_veil_fold_night_rm_b, mob_body/rift_veil_fold_night_rm], attack: mob_body/rift_veil_fold_night_rm_atk}
+      - {model: mob_body/rift_veil_fold_cowl_rm, at: [0.0396, 2.0714, 0.0717], scale: 0.5377, walk: [mob_body/rift_veil_fold_cowl_rm_a, mob_body/rift_veil_fold_cowl_rm, mob_body/rift_veil_fold_cowl_rm_b, mob_body/rift_veil_fold_cowl_rm], attack: mob_body/rift_veil_fold_cowl_rm_atk}
+      - {model: mob_body/rift_veil_fold_arms_rm, at: [0.0265, 1.7932, 0.2252], scale: 0.8334, walk: [mob_body/rift_veil_fold_arms_rm_a, mob_body/rift_veil_fold_arms_rm, mob_body/rift_veil_fold_arms_rm_b, mob_body/rift_veil_fold_arms_rm], attack: mob_body/rift_veil_fold_arms_rm_atk}
+      - {model: mob_body/rift_veil_fold_wreck_rm, at: [0.1981, 0.8949, 0.4763], scale: 0.5427, walk: [mob_body/rift_veil_fold_wreck_rm_a, mob_body/rift_veil_fold_wreck_rm, mob_body/rift_veil_fold_wreck_rm_b, mob_body/rift_veil_fold_wreck_rm], attack: mob_body/rift_veil_fold_wreck_rm_atk}
       #</rift_veil_fold:parts>
 
 # ---------------------------------------------------------------- 유리 재단사가 거울에서 꺼내는 거울상
@@ -611,7 +611,7 @@ tailor_reflection:
   hp: 0.3
   damage: 0.6
   defense: 0.6
-  scale: 0.8
+  scale: 1.6
   speed: 1.01
   codex: construct
   loot: rift_normal
@@ -625,14 +625,14 @@ tailor_reflection:
   lore:
     - "재단사 거울에 비친 쪽이 걸어 나온 것. 치면 쨍 하고 금이 간다. 두세 번이면 부서진다."
   body:
-    plate_lift: 0.3
+    plate_lift: 0.6
     hide_base: true
-    shadow: 0.45
+    shadow: 0.23
     parts:
       #<tailor_reflection:parts> tools/pack/art/mob_tailor.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/tailor_reflection_body_rm, at: [0.1833, 3.0089, 0.2332], scale: 2.0161, walk: [mob_body/tailor_reflection_body_rm_a, mob_body/tailor_reflection_body_rm, mob_body/tailor_reflection_body_rm_b, mob_body/tailor_reflection_body_rm], attack: mob_body/tailor_reflection_body_rm_atk}
-      - {model: mob_body/tailor_reflection_arms_rm, at: [0.2082, 2.9271, 0.7366], scale: 2.0161, walk: [mob_body/tailor_reflection_arms_rm_a, mob_body/tailor_reflection_arms_rm, mob_body/tailor_reflection_arms_rm_b, mob_body/tailor_reflection_arms_rm], attack: mob_body/tailor_reflection_arms_rm_atk}
-      - {model: mob_body/tailor_reflection_legs_rm, at: [0.0043, 1.231, 0.092], scale: 2.0161, walk: [mob_body/tailor_reflection_legs_rm_a, mob_body/tailor_reflection_legs_rm, mob_body/tailor_reflection_legs_rm_b, mob_body/tailor_reflection_legs_rm], attack: mob_body/tailor_reflection_legs_rm_atk}
+      - {model: mob_body/tailor_reflection_body_rm, at: [0.0916, 1.5045, 0.1166], scale: 1.008, walk: [mob_body/tailor_reflection_body_rm_a, mob_body/tailor_reflection_body_rm, mob_body/tailor_reflection_body_rm_b, mob_body/tailor_reflection_body_rm], attack: mob_body/tailor_reflection_body_rm_atk}
+      - {model: mob_body/tailor_reflection_arms_rm, at: [0.1041, 1.4635, 0.3683], scale: 1.008, walk: [mob_body/tailor_reflection_arms_rm_a, mob_body/tailor_reflection_arms_rm, mob_body/tailor_reflection_arms_rm_b, mob_body/tailor_reflection_arms_rm], attack: mob_body/tailor_reflection_arms_rm_atk}
+      - {model: mob_body/tailor_reflection_legs_rm, at: [0.0022, 0.6155, 0.046], scale: 1.008, walk: [mob_body/tailor_reflection_legs_rm_a, mob_body/tailor_reflection_legs_rm, mob_body/tailor_reflection_legs_rm_b, mob_body/tailor_reflection_legs_rm], attack: mob_body/tailor_reflection_legs_rm_atk}
       #</tailor_reflection:parts>
 
 # ---------------------------------------------------------------- 수호자들이 싸우는 중에 입는 몸과 나뉜 몸(mob/rule). 생성 그룹 없음
@@ -666,15 +666,15 @@ rift_tongueless_bell_shut:
   entity: iron_golem
   level: [70, 70]
   weakness: void
-  scale: 1.8
+  scale: 2.3
   body:
     hide_base: true
-    shadow: 1.6
+    shadow: 1.25
     plate_lift: 0.4
     parts:
       #<rift_tongueless_bell_shut:parts> tools/pack/art/mob_bell.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_tongueless_bell_shut_rm, at: [-0.0069, 1.3681, -0.0], scale: 1.2207, walk: [mob_body/rift_tongueless_bell_shut_rm_a, mob_body/rift_tongueless_bell_shut_rm, mob_body/rift_tongueless_bell_shut_rm_b, mob_body/rift_tongueless_bell_shut_rm], attack: mob_body/rift_tongueless_bell_shut_rm_atk}
-      - {model: mob_body/rift_tongueless_bell_shut_legs_rm, at: [0.0, 0.3207, -0.0], scale: 1.4603, walk: [mob_body/rift_tongueless_bell_shut_legs_rm_a, mob_body/rift_tongueless_bell_shut_legs_rm, mob_body/rift_tongueless_bell_shut_legs_rm_b, mob_body/rift_tongueless_bell_shut_legs_rm], attack: mob_body/rift_tongueless_bell_shut_legs_rm_atk}
+      - {model: mob_body/rift_tongueless_bell_shut_rm, at: [-0.0054, 1.0707, -0.0], scale: 0.9553, walk: [mob_body/rift_tongueless_bell_shut_rm_a, mob_body/rift_tongueless_bell_shut_rm, mob_body/rift_tongueless_bell_shut_rm_b, mob_body/rift_tongueless_bell_shut_rm], attack: mob_body/rift_tongueless_bell_shut_rm_atk}
+      - {model: mob_body/rift_tongueless_bell_shut_legs_rm, at: [0.0, 0.251, -0.0], scale: 1.1428, walk: [mob_body/rift_tongueless_bell_shut_legs_rm_a, mob_body/rift_tongueless_bell_shut_legs_rm, mob_body/rift_tongueless_bell_shut_legs_rm_b, mob_body/rift_tongueless_bell_shut_legs_rm], attack: mob_body/rift_tongueless_bell_shut_legs_rm_atk}
       #</rift_tongueless_bell_shut:parts>
   sounds:
     ambient: {sound: resona:mob.bellshard.ambient, pitch: 0.6, volume: 1.5}
@@ -690,16 +690,16 @@ rift_veil_fold_half:
   entity: zombie
   level: [70, 70]
   weakness: lightning
-  scale: 1.75
+  scale: 3.0
   body:
     hide_base: true
-    shadow: 0.8
+    shadow: 0.47
     plate_lift: 0.4
     parts:
       #<rift_veil_fold_half:parts> tools/pack/art/mob_veil.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_veil_fold_half_cloth_rm, at: [0.0724, 2.0632, -0.2477], scale: 1.4339, walk: [mob_body/rift_veil_fold_half_cloth_rm_a, mob_body/rift_veil_fold_half_cloth_rm, mob_body/rift_veil_fold_half_cloth_rm_b, mob_body/rift_veil_fold_half_cloth_rm], attack: mob_body/rift_veil_fold_half_cloth_rm_atk}
-      - {model: mob_body/rift_veil_fold_half_cowl_rm, at: [0.0055, 3.5513, 0.0957], scale: 0.9217, walk: [mob_body/rift_veil_fold_half_cowl_rm_a, mob_body/rift_veil_fold_half_cowl_rm, mob_body/rift_veil_fold_half_cowl_rm_b, mob_body/rift_veil_fold_half_cowl_rm], attack: mob_body/rift_veil_fold_half_cowl_rm_atk}
-      - {model: mob_body/rift_veil_fold_half_arms_rm, at: [0.8388, 3.074, 0.7464], scale: 1.4286, walk: [mob_body/rift_veil_fold_half_arms_rm_a, mob_body/rift_veil_fold_half_arms_rm, mob_body/rift_veil_fold_half_arms_rm_b, mob_body/rift_veil_fold_half_arms_rm], attack: mob_body/rift_veil_fold_half_arms_rm_atk}
+      - {model: mob_body/rift_veil_fold_half_cloth_rm, at: [0.0422, 1.2035, -0.1445], scale: 0.8364, walk: [mob_body/rift_veil_fold_half_cloth_rm_a, mob_body/rift_veil_fold_half_cloth_rm, mob_body/rift_veil_fold_half_cloth_rm_b, mob_body/rift_veil_fold_half_cloth_rm], attack: mob_body/rift_veil_fold_half_cloth_rm_atk}
+      - {model: mob_body/rift_veil_fold_half_cowl_rm, at: [0.0032, 2.0716, 0.0558], scale: 0.5377, walk: [mob_body/rift_veil_fold_half_cowl_rm_a, mob_body/rift_veil_fold_half_cowl_rm, mob_body/rift_veil_fold_half_cowl_rm_b, mob_body/rift_veil_fold_half_cowl_rm], attack: mob_body/rift_veil_fold_half_cowl_rm_atk}
+      - {model: mob_body/rift_veil_fold_half_arms_rm, at: [0.4893, 1.7932, 0.4354], scale: 0.8334, walk: [mob_body/rift_veil_fold_half_arms_rm_a, mob_body/rift_veil_fold_half_arms_rm, mob_body/rift_veil_fold_half_arms_rm_b, mob_body/rift_veil_fold_half_arms_rm], attack: mob_body/rift_veil_fold_half_arms_rm_atk}
       #</rift_veil_fold_half:parts>
   sounds:
     ambient: {sound: resona:mob.whisper.ambient, pitch: 0.6, volume: 1.4}
@@ -715,16 +715,16 @@ rift_veil_fold_other:
   entity: zombie
   level: [70, 70]
   weakness: lightning
-  scale: 1.75
+  scale: 3.0
   body:
     hide_base: true
-    shadow: 0.8
+    shadow: 0.47
     plate_lift: 0.4
     parts:
       #<rift_veil_fold_other:parts> tools/pack/art/mob_veil.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/rift_veil_fold_other_cloth_rm, at: [0.0264, 2.0749, -0.2322], scale: 1.4265, walk: [mob_body/rift_veil_fold_other_cloth_rm_a, mob_body/rift_veil_fold_other_cloth_rm, mob_body/rift_veil_fold_other_cloth_rm_b, mob_body/rift_veil_fold_other_cloth_rm], attack: mob_body/rift_veil_fold_other_cloth_rm_atk}
-      - {model: mob_body/rift_veil_fold_other_cowl_rm, at: [0.1645, 3.5513, 0.1229], scale: 0.9217, walk: [mob_body/rift_veil_fold_other_cowl_rm_a, mob_body/rift_veil_fold_other_cowl_rm, mob_body/rift_veil_fold_other_cowl_rm_b, mob_body/rift_veil_fold_other_cowl_rm], attack: mob_body/rift_veil_fold_other_cowl_rm_atk}
-      - {model: mob_body/rift_veil_fold_other_arms_rm, at: [-0.5205, 3.0745, 0.3861], scale: 1.4283, walk: [mob_body/rift_veil_fold_other_arms_rm_a, mob_body/rift_veil_fold_other_arms_rm, mob_body/rift_veil_fold_other_arms_rm_b, mob_body/rift_veil_fold_other_arms_rm], attack: mob_body/rift_veil_fold_other_arms_rm_atk}
+      - {model: mob_body/rift_veil_fold_other_cloth_rm, at: [0.0154, 1.2104, -0.1355], scale: 0.8321, walk: [mob_body/rift_veil_fold_other_cloth_rm_a, mob_body/rift_veil_fold_other_cloth_rm, mob_body/rift_veil_fold_other_cloth_rm_b, mob_body/rift_veil_fold_other_cloth_rm], attack: mob_body/rift_veil_fold_other_cloth_rm_atk}
+      - {model: mob_body/rift_veil_fold_other_cowl_rm, at: [0.096, 2.0716, 0.0717], scale: 0.5377, walk: [mob_body/rift_veil_fold_other_cowl_rm_a, mob_body/rift_veil_fold_other_cowl_rm, mob_body/rift_veil_fold_other_cowl_rm_b, mob_body/rift_veil_fold_other_cowl_rm], attack: mob_body/rift_veil_fold_other_cowl_rm_atk}
+      - {model: mob_body/rift_veil_fold_other_arms_rm, at: [-0.3036, 1.7935, 0.2252], scale: 0.8332, walk: [mob_body/rift_veil_fold_other_arms_rm_a, mob_body/rift_veil_fold_other_arms_rm, mob_body/rift_veil_fold_other_arms_rm_b, mob_body/rift_veil_fold_other_arms_rm], attack: mob_body/rift_veil_fold_other_arms_rm_atk}
       #</rift_veil_fold_other:parts>
   sounds:
     ambient: {sound: resona:mob.whisper.ambient, pitch: 0.6, volume: 1.4}

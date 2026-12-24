@@ -25,7 +25,7 @@ frost_wolf:
   lore:
     - "울지 않는 늑대다. 설원에선 소리가 얼어서라고들 하는데, 사냥꾼 오렌은 놈들이 일부러 참는 거라고 했다."
   body:
-    plate_lift: 0.1
+    plate_lift: 0.79
     hide_base: true
     shadow: 0.4706
     parts:
@@ -47,7 +47,7 @@ hushed_knight:
   lore:
     - "갑옷이 부딪혀도 아무 소리가 안 난다. 기사단 문장은 긁어서 지웠다."
   body:
-    plate_lift: 0.04
+    plate_lift: 0.31
     hide_base: true
     shadow: 0.45
     parts:
@@ -69,6 +69,7 @@ snow_stalker:
   aggro: 10
   codex: beast
   body:
+    plate_lift: 0.23
     hide_base: true
     shadow: 0.6
     parts:
@@ -121,6 +122,7 @@ frosthorn_goat:
   aggro: 9
   codex: beast
   body:
+    plate_lift: 0.45
     hide_base: true
     shadow: 0.4839
     parts:
@@ -147,6 +149,7 @@ rime_wing:
   damage: 1.1
   scale: 2.52
   body:
+    plate_lift: 0.37
     hide_base: true
     shadow: 0
     death: fade
@@ -229,7 +232,7 @@ pack_alpha:
   attack: {style: melee, element: frost}
   codex: beast
   body:
-    plate_lift: 0.1
+    plate_lift: 0.88
     hide_base: true
     shadow: 0.4706
     parts:

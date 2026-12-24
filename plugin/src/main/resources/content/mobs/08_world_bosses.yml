@@ -437,7 +437,7 @@ pit_catcher:
     - "매달린 마을 사람들이 종추 구멍에 떨어뜨린 돌을 이백 년 동안 받아 온 것. 그래서 돌이 바닥에 닿는 소리가 한 번도 안 났다."
     - "종이 울린 뒤로 손을 놓았다. 돌이 처음으로 바닥에 닿았고, 그다음 날 이것이 올라왔다. 그렌은 받는 놈이라고 부른다. 이름을 붙이면 셈하기 편하다고 한다."
   body:
-    plate_lift: 0.5
+    plate_lift: 1.52
     hide_base: true
     shadow: 2.2
     parts:
@@ -462,7 +462,7 @@ pit_catcher_right:
   body:
     hide_base: true
     shadow: 2.2
-    plate_lift: 0.5
+    plate_lift: 1.12
     parts:
       #<pit_catcher_right:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/pit_catcher_right_body_rm, at: [0.0, 0.8195, 0.0683], scale: 0.6452, walk: [mob_body/pit_catcher_right_body_rm_a, mob_body/pit_catcher_right_body_rm, mob_body/pit_catcher_right_body_rm_b, mob_body/pit_catcher_right_body_rm], attack: mob_body/pit_catcher_right_body_rm_atk}
@@ -490,7 +490,7 @@ pit_catcher_left:
   body:
     hide_base: true
     shadow: 2.2
-    plate_lift: 0.5
+    plate_lift: 1.12
     parts:
       #<pit_catcher_left:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/pit_catcher_left_body_rm, at: [0.0, 0.8195, 0.0683], scale: 0.6452, walk: [mob_body/pit_catcher_left_body_rm_a, mob_body/pit_catcher_left_body_rm, mob_body/pit_catcher_left_body_rm_b, mob_body/pit_catcher_left_body_rm], attack: mob_body/pit_catcher_left_body_rm_atk}

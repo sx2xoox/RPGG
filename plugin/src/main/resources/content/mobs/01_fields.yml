@@ -20,6 +20,7 @@ echo_rat:
   aggro: 9
   codex: beast
   body:
+    plate_lift: 0.15
     hide_base: true
     shadow: 0.2
     parts:
@@ -42,6 +43,7 @@ field_bandit:
   damage: 0.9
   codex: humanoid
   body:
+    plate_lift: 0.21
     hide_base: true
     shadow: 0.45
     parts:
@@ -67,6 +69,7 @@ field_bandit_archer:
   attack: ranged
   codex: humanoid
   body:
+    plate_lift: 0.22
     hide_base: true
     shadow: 0.45
     parts:
@@ -92,6 +95,7 @@ breeze_hawk:
   aggro: 16
   codex: beast
   body:
+    plate_lift: 1.14
     hide_base: true
     shadow: 0.3
     pitch: true
@@ -117,6 +121,7 @@ song_boar:
   aggro: 8
   codex: beast
   body:
+    plate_lift: 0.23
     hide_base: true
     shadow: 0.7
     parts:
@@ -198,6 +203,7 @@ bandit_captain:
   scale: 1.15
   codex: humanoid
   body:
+    plate_lift: 0.2
     hide_base: true
     shadow: 0.5
     parts:

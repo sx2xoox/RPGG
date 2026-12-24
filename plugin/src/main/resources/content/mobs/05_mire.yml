@@ -22,6 +22,7 @@ ash_bogkeeper:
   lore:
     - "늪 바닥에 가라앉은 종을 지키던 사람들. 지금은 누가 다가오든 종 도둑으로 본다."
   body:
+    plate_lift: 0.15
     hide_base: true
     shadow: 0.45
     parts:

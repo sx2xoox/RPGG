@@ -148,7 +148,7 @@ cog_hound:
   lore:
     - "벌목장 개들이 숲에 버려진 뒤로 이빨이 톱날처럼 갈렸다. 무리로 다닌다."
   body:
-    plate_lift: 0.1
+    plate_lift: 0.46
     hide_base: true
     shadow: 0.4706
     parts:
@@ -172,7 +172,7 @@ rust_sentry:
 
 # ---------------------------------------------------------------- 정예
   body:
-    plate_lift: 0.04
+    plate_lift: 0.2
     hide_base: true
     shadow: 0.45
     parts:
@@ -232,6 +232,7 @@ logger_foreman:
 
 # ---------------------------------------------------------------- 지역 보스
   body:
+    plate_lift: 0.18
     hide_base: true
     shadow: 0.5
     parts:

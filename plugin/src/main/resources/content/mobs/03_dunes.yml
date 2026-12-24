@@ -130,7 +130,7 @@ glass_jackal:
   lore:
     - "털 끝에 유리 가루가 맺혀 있다. 쓰다듬으려던 상회 견습생 손이 아직 성치 않다. 서넛이 함께 다닌다."
   body:
-    plate_lift: 0.1
+    plate_lift: 0.85
     hide_base: true
     shadow: 0.4706
     parts:
@@ -235,6 +235,7 @@ wraith_lord:
   damage: 1.15
   scale: 1.6
   body:
+    plate_lift: 0.51
     hide_base: true
     shadow: 0.375
     bob: 0.075
