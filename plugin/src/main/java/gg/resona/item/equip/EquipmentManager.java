@@ -458,6 +458,12 @@ public final class EquipmentManager implements StatProvider, Listener {
         queueHand(e.getPlayer());
     }
 
+    /** Whatever else puts a weapon into the hand or takes it away (rewards, crafting, commands). */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onEquipment(io.papermc.paper.event.entity.EntityEquipmentChangedEvent e) {
+        if (e.getEntity() instanceof Player p && e.getEquipmentChanges().containsKey(EquipmentSlot.HAND)) queueHand(p);
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onSwap(PlayerSwapHandItemsEvent e) {
         queueHand(e.getPlayer());
