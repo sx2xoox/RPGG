@@ -180,7 +180,7 @@ add("herald_of_silence", [
     ".SsSkGHHIkzsz.",
     ".SsSGHHHIJzsz.",
     ".VvSkkkkkkzVv.",
-], dict(BRASS, n="steel.2", N="steel.1", m="steel.0", S="steel.4", s="steel.3", z="steel.2", V="cyan.2", v="cyan.1", C="ice.5", c="ice.4", k="ink.0"),
+], dict(BRASS, n="ink.6", N="ink.4", m="ink.2", S="steel.3", s="steel.2", z="steel.1", V="cyan.2", v="cyan.1", C="frost.1", c="cyan.3", k="ink.0"),
     "the Herald of Silence: a walking bell tower of grey brick - a dark spire, one pale light in the empty window, "
     "stone arms gone green, and the great bronze bell hanging in the arch of its chest.")
 

@@ -448,6 +448,8 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 생성기 둘을 새로 만들었다(기존 생성기는 그대로). 둘 다 `--content` 로 해당 몹의 `body:` 만 쓰고, 미리보기는
 `resourcepack/build/previews/bosses/` 에 나온다(`*_frames.png` = 프레임별, `*_sheet.png` = 게임 배치 그대로).
 
+> **2026-12-24:** 이 절의 모델 열둘과 생성기 둘은 §10.9~§10.21 의 새 모델로 바뀌어 지워졌다. 아래는 옛 설계 기록이다.
+
 - `tools/pack/art/mob_remake_worldboss.py` → `items/mob_remake_worldboss.yml`. 프레임 main, a, b, atk, cast + 마지막 단계용
   p3, p3_a, p3_b, p3_atk(`boss.phases[].frames`, mob.md §3.3). p3 에서 모양이 달라지는 상자는 이름을 바꿔 아틀라스 칸을 따로 쓴다.
 - `tools/pack/art/mob_remake_riftboss.py` → `items/mob_remake_riftboss.yml`. 프레임 main, a, b, atk, cast.
@@ -591,3 +593,32 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 - 네 갈래 턱을 가진 낮고 긴 몸, 등에 삼킨 광산(갱목, 선로, 살아 있는 등불). 2단계에는 돌틈에서 촉수가 나온다.
 - **네 짐승:** `amur_biter`, `amur_digger`, `amur_spitter`, `amur_hider`. 몸통, 다리, 꼬리, 광산은 아무르의 파트를 그대로 쓰고(`make(..., share=)`) 머리만 새로 조각했다. 크기는 절반(1.7).
 - 갈라진 동안 아무르 자신은 숨는 턱의 몸을 입는다(`BodyRigs.wear`). 체력 막대와 전리품은 하나다.
+
+### 10.8 대주교 세르반 (`mob_serban.py`)
+- 텅 빈 사제복을 여섯 쌍의 손이 붙들고 있다. 머리 없는 손 사제들(`serban_ear` `serban_hush` `serban_bless` `serban_snuff`)과 손이 떠난 빈 옷(`serban_hollow`)은 따로 싸우는 몸이다.
+- 쓰러진 뒤 옷 속에 귀를 막은 작은 노인(`prop_old_man`)이 남는다.
+
+### 10.9 적막의 전령 (`mob_herald.py`)
+- 걸어 다니는 종탑. 검은 뾰족지붕, 빈 창의 창백한 빛 하나, 가슴 아치 안의 청동 종, 이끼 낀 돌팔. 도감 그림도 새 모습으로 다시 그렸다.
+
+### 10.10 제재소 황소 (`mob_ox.py`) · 10.11 모래고래 큰등 (`mob_whale.py`) · 10.12 나루 두루미 (`mob_crane.py`)
+- 황소: 보일러 몸통과 톱날 뿔, 등의 압력 밸브. 큰등: 모래 위로 나온 등(`dune_whale_ridge`)과 뭍에 오른 온몸, 등에는 보이지 않는 발판(`dune_whale_back`)이 깔린다. 두루미: 장대 다리와 창 부리, 훔친 등불.
+
+### 10.13 받는 놈 (`mob_catcher.py`)
+- 이백 년 동안 떨어진 돌을 받아 온 두 손. 짐을 든 손에 따라 몸을 바꿔 입고(`_left` `_right`), 2단계에는 손 둘(`_palm` `_fist`)과 몸통(`_stump`)이 따로 움직인다.
+
+### 10.14 맷돌지기 (`mob_millstone.py`) · 10.15 사슬 감개 (`mob_winch.py`) · 10.16 유리 재단사 (`mob_tailor.py`)
+- 맷돌지기는 짚과 자루로 된 농부가 맷돌을 굴린다. 멈춰 서면 가루 몸(`rift_millstone_dust`)만 남고 맷돌이 혼자 달린다.
+- 사슬 감개는 녹슨 감개와 운전석, 재단사는 유리 마네킹 몸에 가위 팔. 거울상(`tailor_reflection`)은 재단사 모형의 .62배.
+
+### 10.17 묘실 노병 (`mob_warden.py`) · 10.18 뿌리 수문지기 (`mob_sluice.py`) · 10.19 성당 지휘자 (`mob_conductor.py`)
+- 노병은 관 뚜껑을 방패로 든 서리 낀 병사, 수문지기는 뿌리 위에 얹힌 수문 집과 가슴의 물레 손잡이, 지휘자는 입이 달린 두건 셋을 거느린다(두건은 무대 물건이라 다음 박자를 미리 보여 준다).
+
+### 10.20 추 없는 종 (`mob_bell.py`)
+- 다리 여덟 달린 금 간 종. 입 안의 어둠에서 보랏빛 눈 둘이 내다본다. 사람을 덮으면 다리를 접은 몸(`rift_tongueless_bell_shut`)을 입는다.
+
+### 10.21 장막 자락 (`mob_veil.py`)
+- 안에 아무도 없는 납작한 옷. 앞뒤로 찢어진 틈에 밤바다가 보인다. 2단계에는 틈이 벌어져 가라앉은 배의 돛대가 뚫고 나온다. 두 조각(`_half` `_other`)으로 찢어진다.
+
+### 10.22 벨카르의 손과 조각 (`mob_velkar.py`, `mob_props.py`)
+- 1단계에 손이 떠나 있는 동안 왕은 손 없는 몸(`velkar_handless`, 같은 부품에서 손만 뺌)을 입는다. 손은 물건 `prop_king_hand_r/l`, 박힌 손을 때리는 자리는 보이지 않는 몸 `velkar_hand` 이다. 2단계의 박힌 종 조각은 `prop_bell_shard`.
