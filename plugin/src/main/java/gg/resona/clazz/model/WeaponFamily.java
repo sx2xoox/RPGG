@@ -38,10 +38,17 @@ public record WeaponFamily(WeaponType type, String kitItem, BasicAttack basic, B
      * @param pierce   extra enemies passed through after the first (-1 = unlimited)
      * @param returns  flies back to the caster from the end of its range (or a wall), hitting again
      * @param display  item display carried by the bolt, or null
+     * @param flight   drawing of the bolt in the air, null = by class
      */
     public record Bolt(double coefficient, Element element, double cooldown, double speed, double range,
                        double hitRadius, Fx.Particle trail, List<Fx.Sound> sounds, Fx.Hit hit, int pierce,
-                       boolean returns, Fx.Display display) {
+                       boolean returns, Fx.Display display, String flight) {
+
+        public Bolt(double coefficient, Element element, double cooldown, double speed, double range,
+                    double hitRadius, Fx.Particle trail, List<Fx.Sound> sounds, Fx.Hit hit, int pierce,
+                    boolean returns, Fx.Display display) {
+            this(coefficient, element, cooldown, speed, range, hitRadius, trail, sounds, hit, pierce, returns, display, null);
+        }
 
         public Bolt(double coefficient, Element element, double cooldown, double speed, double range,
                     double hitRadius, Fx.Particle trail, List<Fx.Sound> sounds, Fx.Hit hit) {

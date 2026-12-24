@@ -15,12 +15,28 @@ public record Flipbook(int frames, int rest, boolean loop, boolean billboard, bo
 
     private static final Flipbook ARC = new Flipbook(7, 2, false, false, false);
     private static final Flipbook SPIN = new Flipbook(6, 2, false, false, false);
+    private static final Flipbook LASH = new Flipbook(7, 3, false, false, false);
+    private static final Flipbook FLIGHT = new Flipbook(3, 0, true, false, false);
     private static final Flipbook SIGIL = new Flipbook(5, 2, false, false, true);
 
     private static final Map<String, Flipbook> ALL = Map.ofEntries(
             Map.entry("slash_a", ARC), Map.entry("slash_b", ARC), Map.entry("cleave", ARC), Map.entry("slam", ARC),
             Map.entry("nick_a", ARC), Map.entry("nick_b", ARC), Map.entry("gust_a", ARC), Map.entry("gust_b", ARC),
             Map.entry("spin", SPIN),
+            // a specialization's basic attack (tools/pack/art/basic_fx.py)
+            Map.entry("crag_a", ARC), Map.entry("crag_b", ARC),
+            Map.entry("aegis_a", ARC), Map.entry("aegis_b", ARC),
+            Map.entry("scope_a", ARC), Map.entry("scope_b", ARC),
+            Map.entry("thorn_a", ARC), Map.entry("thorn_b", ARC),
+            Map.entry("plume_a", ARC), Map.entry("plume_b", ARC),
+            Map.entry("verdict_a", ARC), Map.entry("verdict_b", ARC),
+            Map.entry("links_a", ARC), Map.entry("links_b", ARC),
+            Map.entry("storm_a", ARC), Map.entry("storm_b", ARC),
+            Map.entry("ribs_a", ARC), Map.entry("ribs_b", ARC),
+            Map.entry("petals_a", ARC), Map.entry("petals_b", ARC),
+            Map.entry("chainlash_a", LASH), Map.entry("chainlash_b", LASH), Map.entry("voltlash_a", LASH), Map.entry("voltlash_b", LASH),
+            Map.entry("prism", FLIGHT), Map.entry("dial", FLIGHT), Map.entry("chime", FLIGHT), Map.entry("lance", FLIGHT),
+            Map.entry("razor", FLIGHT), Map.entry("sway", FLIGHT), Map.entry("needle", FLIGHT), Map.entry("barb", FLIGHT),
             Map.entry("wave", new Flipbook(6, 4, false, false, true)),
             Map.entry("rim", new Flipbook(1, 0, false, false, true)),
             Map.entry("cone", new Flipbook(6, 3, false, false, true)),
@@ -39,10 +55,10 @@ public record Flipbook(int frames, int rest, boolean loop, boolean billboard, bo
             Map.entry("zap", new Flipbook(5, 1, false, false, false)),
             Map.entry("beam", new Flipbook(4, 0, true, false, false)),
             Map.entry("chain", new Flipbook(5, 1, false, false, false)),
-            Map.entry("lash_a", new Flipbook(7, 3, false, false, false)),
-            Map.entry("lash_b", new Flipbook(7, 3, false, false, false)),
-            Map.entry("comet", new Flipbook(3, 0, true, false, false)),
-            Map.entry("dart", new Flipbook(3, 0, true, false, false)),
+            Map.entry("lash_a", LASH),
+            Map.entry("lash_b", LASH),
+            Map.entry("comet", FLIGHT),
+            Map.entry("dart", FLIGHT),
             Map.entry("rock", new Flipbook(1, 0, false, false, false)),
             Map.entry("ice", new Flipbook(1, 0, false, false, false)),
             Map.entry("sigil_rune", SIGIL), Map.entry("sigil_bell", SIGIL), Map.entry("sigil_clock", SIGIL),
@@ -58,6 +74,19 @@ public record Flipbook(int frames, int rest, boolean loop, boolean billboard, bo
 
     public static Map<String, Flipbook> all() {
         return ALL;
+    }
+
+    /** Name of a sweep, whip or flight drawing as a specialization's {@code art:} gives it. */
+    public static boolean sweep(String name) {
+        return ALL.get(name + "_a") == ARC && ALL.get(name + "_b") == ARC;
+    }
+
+    public static boolean whip(String name) {
+        return ALL.get(name + "_a") == LASH && ALL.get(name + "_b") == LASH;
+    }
+
+    public static boolean flight(String name) {
+        return ALL.get(name) == FLIGHT;
     }
 
     /** A weapon's sweep around the pivot. */

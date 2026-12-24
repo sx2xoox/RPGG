@@ -71,7 +71,7 @@ final class SwingAttack {
         WeaponFamily.Swing sw = tier.step() == 0 && attribute == null ? fam.swingAttack() : grown.computeIfAbsent(
                 cls.id() + "/" + fam.type().id() + "/" + (tier.step() == 0 ? "" : spec.id()) + "/" + tier.step() + "/" + attribute,
                 k -> Attribute.swing(tier.step() == 0 ? fam.swingAttack()
-                        : BasicGrowth.grow(fam.swingAttack(), tier, spec.basic().color()), attribute));
+                        : BasicGrowth.grow(fam.swingAttack(), tier, spec.basic()), attribute));
         Player p = s.player();
         long now = System.currentTimeMillis();
         if (now < st.boltReadyAt) {
@@ -287,7 +287,7 @@ final class SwingAttack {
 
     private void fireComboBolt(Player p, Combatant me, ClassDef cls, WeaponFamily fam, WeaponFamily.Bolt b, Vector look) {
         Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, b.pierce(), b.hitRadius(), b.range(), 1, 0, 1, 1, false,
-                b.trail(), b.display(), b.returns(), List.of());
+                b.trail(), b.display(), b.returns(), List.of(), b.flight());
         SkillAction dmg = new SkillAction.Damage(Selector.primary(Selector.Who.ENEMIES), Scaled.constant(b.coefficient()),
                 b.element(), false, true, false, true, b.hit());
         SkillDef def = defs.computeIfAbsent(fam, f -> basicDef(cls, f));

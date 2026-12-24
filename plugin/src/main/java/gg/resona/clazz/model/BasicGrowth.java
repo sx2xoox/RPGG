@@ -52,16 +52,17 @@ public final class BasicGrowth {
     }
 
     /** The swing as it looks and reaches at {@code tier}: what is drawn stays what is hit. */
-    public static WeaponFamily.Swing grow(WeaponFamily.Swing sw, Tier tier, String color) {
+    public static WeaponFamily.Swing grow(WeaponFamily.Swing sw, Tier tier, BasicForm form) {
         if (tier.step() == 0) return sw;
+        String color = form.color();
         List<WeaponFamily.Swing.Strike> strikes = new ArrayList<>();
         for (WeaponFamily.Swing.Strike s : sw.strikes()) {
             List<Fx.Book> books = new ArrayList<>();
-            for (Fx.Book b : s.books()) books.add(scaled(b, tier.size(), 0, color));
+            for (Fx.Book b : s.books()) books.add(scaled(b, form.art(), tier.size(), 0, color));
             // the after-cut keeps the weapon's own colour; a whip has one lash, not two
             if (tier.echo() && sw.shape() == WeaponFamily.Swing.Shape.CONE) {
                 Fx.Book first = s.books().getFirst();
-                books.add(scaled(first, tier.size() * 0.8, 2, first.look().color()));
+                books.add(scaled(first, form.art(), tier.size() * 0.8, 2, first.look().color()));
             }
             strikes.add(new WeaponFamily.Swing.Strike(s.factor(), List.copyOf(books), s.sounds(), s.hitSounds(), s.actions()));
         }
@@ -72,13 +73,13 @@ public final class BasicGrowth {
     }
 
     /** The bolt at {@code tier}: bigger, further, through more enemies. Its element keeps its colour. */
-    public static WeaponFamily.Bolt grow(WeaponFamily.Bolt b, Tier tier) {
+    public static WeaponFamily.Bolt grow(WeaponFamily.Bolt b, Tier tier, BasicForm form) {
         if (tier.step() == 0) return b;
         Fx.Display d = b.display() == null ? null : new Fx.Display(b.display().model(), b.display().material(),
                 (float) (b.display().scale() * tier.size()), b.display().height(), b.display().spin());
         return new WeaponFamily.Bolt(b.coefficient(), b.element(), b.cooldown(), b.speed(), b.range() * tier.size(),
                 b.hitRadius() * (1 + (tier.size() - 1) * 2), b.trail(), b.sounds(), b.hit(),
-                b.pierce() < 0 ? b.pierce() : b.pierce() + tier.targets(), b.returns(), d);
+                b.pierce() < 0 ? b.pierce() : b.pierce() + tier.targets(), b.returns(), d, form.art().flight());
     }
 
     private static Fx.Hit hit(Fx.Hit h, String color) {
@@ -86,8 +87,8 @@ public final class BasicGrowth {
                 : new Fx.Hit(h.particle(), h.color(), h.count(), h.flash().with(h.flash().look().color(color)));
     }
 
-    private static Fx.Book scaled(Fx.Book b, double size, int delay, String color) {
-        return new Fx.Book(b.name(), b.frames(), b.hold(), (float) (b.scale() * size), b.y(), b.forward(), b.pitch(), b.roll(), b.turn(),
+    private static Fx.Book scaled(Fx.Book b, BasicForm.Art art, double size, int delay, String color) {
+        return new Fx.Book(art.of(b.name()), b.frames(), b.hold(), (float) (b.scale() * size), b.y(), b.forward(), b.pitch(), b.roll(), b.turn(),
                 b.aim(), b.delay() + delay, b.follow(), b.billboard(), b.at(), b.look().color(color));
     }
 }

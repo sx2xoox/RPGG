@@ -296,8 +296,9 @@ public final class SkillRuntime {
         ItemDisplay d = spec.display() == null ? null
                 : exec.fx().display(spec.display(), start, spec.display().spin() ? spec.display().scale() : 0.02f);
         ProjectileRun run = new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions);
-        if (spec.display() == null || !spec.display().spin()) { // a spinning model (a thrown fan) is its own picture
-            run.flight = Sketch.flight(spec.trail(), "seeker".equals(ctx.skill().classId()), spec.hitRadius());
+        if (spec.flight() != null || spec.display() == null || !spec.display().spin()) { // a spinning model (a thrown fan) is its own picture
+            Fx.Book air = Sketch.flight(spec.trail(), "seeker".equals(ctx.skill().classId()), spec.hitRadius());
+            run.flight = spec.flight() == null ? air : air.named(spec.flight(), air.roll());
             run.drawn = exec.fx().flight(run.flight, start, dir);
         }
         projectiles.add(run);

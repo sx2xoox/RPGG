@@ -206,9 +206,23 @@ public final class ClassParser implements ContentParser<ClassDef> {
         if (actions.stream().anyMatch(a -> a instanceof gg.resona.clazz.skill.SkillAction.Damage)) {
             ctx.error(b, "actions", "finisher damage goes into coefficient, element and radius");
         }
-        return new gg.resona.clazz.model.BasicForm(ctx.requireString(b, "name"), ctx.requireString(b, "description"), color,
+        return new gg.resona.clazz.model.BasicForm(ctx.requireString(b, "name"), ctx.requireString(b, "description"), color, art(ctx, ctx.section(b, "art")),
                 FxParser.nonNegative(ctx, b, "coefficient", 0, 5), ctx.enumValue(b, "element", Element.class, Element.PHYSICAL),
                 FxParser.nonNegative(ctx, b, "radius", 0, 8), fx.hit(ctx, ctx.section(b, "hit")), actions);
+    }
+
+    private gg.resona.clazz.model.BasicForm.Art art(ContentContext ctx, ConfigurationSection a) {
+        if (a == null) return gg.resona.clazz.model.BasicForm.Art.NONE;
+        return new gg.resona.clazz.model.BasicForm.Art(drawing(ctx, a, "sweep", gg.resona.clazz.engine.Flipbook::sweep),
+                drawing(ctx, a, "whip", gg.resona.clazz.engine.Flipbook::whip),
+                drawing(ctx, a, "flight", gg.resona.clazz.engine.Flipbook::flight));
+    }
+
+    private static String drawing(ContentContext ctx, ConfigurationSection a, String key, java.util.function.Predicate<String> known) {
+        String name = a.getString(key);
+        if (name == null || known.test(name)) return name;
+        ctx.error(a, key, "unknown " + key + " drawing '" + name + "'");
+        return null;
     }
 
     private WeaponFamily.Bolt bolt(ContentContext ctx, ConfigurationSection b) {

@@ -542,8 +542,9 @@ public final class FxPlayer {
     }
 
     /** A drawn dart that rides a vanilla arrow until it lands. */
-    public void escort(Entity arrow, String color, double size) {
+    public void escort(Entity arrow, String color, double size, String drawing) {
         Fx.Book b = Sketch.flight(new Fx.Particle("DUST", color, 1, Fx.Shape.POINT, Fx.At.ORIGIN, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0), true, 0).sized(size);
+        if (drawing != null) b = b.named(drawing, b.roll());
         ItemDisplay d = flight(b, arrow.getLocation(), arrow.getVelocity());
         if (d != null) escort(arrow, d, b, 1);
     }

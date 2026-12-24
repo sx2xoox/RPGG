@@ -157,7 +157,7 @@ public final class Attribute {
         if (b == null || el == null || b.element() == el) return b;
         return new WeaponFamily.Bolt(b.coefficient(), el, b.cooldown(), b.speed(), b.range(), b.hitRadius(), ElementFx.particle(b.trail(), el),
                 b.sounds(), ElementFx.hit(b.hit(), el), b.pierce(), b.returns(),
-                b.element() == Element.PHYSICAL ? b.display() : ElementFx.display(b.display(), el));
+                b.element() == Element.PHYSICAL ? b.display() : ElementFx.display(b.display(), el), b.flight());
     }
 
     public static WeaponFamily.Swing swing(WeaponFamily.Swing sw, Element el) {

@@ -131,6 +131,7 @@ vanguard:
         name: 여진
         description: 때린 자리의 땅이 한 번 더 솟아 둘레 3칸을 함께 친다
         color: fire
+        art: {sweep: crag}
         coefficient: 0.6
         element: physical
         radius: 3
@@ -174,6 +175,7 @@ vanguard:
         name: 방패 반향
         description: 부딪힌 울림이 되돌아와 최대 생명력 2%의 보호막이 된다
         color: rare
+        art: {sweep: aegis}
         coefficient: 0.35
         element: physical
         radius: 0
@@ -291,6 +293,7 @@ seeker:
         name: 급소 뚫기
         description: 같은 자리를 다시 꿰뚫는다. 한 대상에게 가장 아프다
         color: legendary
+        art: {sweep: scope, flight: needle}
         coefficient: 0.7
         element: physical
         radius: 0
@@ -330,6 +333,7 @@ seeker:
         name: 독침 파편
         description: 독침이 터져 둘레 3칸에 튀고 발을 늦춘다
         color: venom
+        art: {sweep: thorn, flight: barb}
         coefficient: 0.5
         element: physical
         radius: 3
@@ -450,6 +454,7 @@ arcanist:
         name: 원소 폭발
         description: 맺힌 원소가 터져 둘레 3칸을 태운다
         color: fire
+        art: {flight: prism}
         coefficient: 0.45
         element: fire
         radius: 3
@@ -489,6 +494,7 @@ arcanist:
         name: 늦은 메아리
         description: 방금 친 한 대가 뒤늦게 다시 닿고 적을 늦춘다
         color: void
+        art: {flight: dial}
         coefficient: 0.7
         element: void
         radius: 0
@@ -622,6 +628,7 @@ cantor:
         name: 화답
         description: 종소리가 화답해 나와 둘레 8칸 아군에게 최대 생명력 1.5%의 보호막을 준다
         color: holy
+        art: {sweep: plume, flight: chime}
         coefficient: 0.4
         element: holy
         radius: 0
@@ -656,6 +663,7 @@ cantor:
         name: 판결의 울림
         description: 머리 위에서 빛기둥이 떨어진다
         color: holy
+        art: {sweep: verdict, flight: lance}
         coefficient: 0.55
         element: holy
         radius: 0
@@ -791,6 +799,7 @@ lasher:
         name: 사슬 조임
         description: 사슬이 둘레 4칸의 적을 맞은 적 쪽으로 당겨 조인다
         color: void
+        art: {sweep: links, whip: chainlash}
         coefficient: 0.6
         element: physical
         radius: 4
@@ -847,6 +856,7 @@ lasher:
         name: 낙뢰
         description: 맞은 자리로 벼락이 떨어진다
         color: lightning
+        art: {sweep: storm, whip: voltlash}
         coefficient: 0.3
         element: lightning
         radius: 0
@@ -980,6 +990,7 @@ dancer:
         name: 맞바람
         description: 엇갈린 바람날이 같은 자리를 십자로 벤다
         color: rare
+        art: {sweep: ribs, flight: razor}
         coefficient: 0.75
         element: physical
         radius: 0
@@ -1025,6 +1036,7 @@ dancer:
         name: 추임새
         description: 장단이 퍼져 나와 둘레 8칸 아군이 공명력 4를 되찾는다
         color: mythic
+        art: {sweep: petals, flight: sway}
         coefficient: 0.45
         element: physical
         radius: 0

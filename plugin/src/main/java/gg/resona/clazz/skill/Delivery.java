@@ -24,10 +24,19 @@ public sealed interface Delivery {
      * @param returns     at max distance or a wall, fly back to the caster's current position at the same speed,
      *                    hitting each enemy once more (pierce refilled); removed within 1 block of the caster
      * @param detonateActions run only where the projectile hits a block or expires (outbound end of a returning one)
+     * @param flight      drawing of the projectile in the air, null = by class
      */
     record Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
                       double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
-                      Fx.Display display, boolean returns, java.util.List<SkillAction> detonateActions) implements Delivery {
+                      Fx.Display display, boolean returns, java.util.List<SkillAction> detonateActions,
+                      String flight) implements Delivery {
+
+        public Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
+                          double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
+                          Fx.Display display, boolean returns, java.util.List<SkillAction> detonateActions) {
+            this(speed, gravity, pierce, hitRadius, maxDistance, count, spread, volleys, volleyInterval, detonate, trail,
+                    display, returns, detonateActions, null);
+        }
 
         public Projectile(double speed, double gravity, int pierce, double hitRadius, double maxDistance, int count,
                           double spread, int volleys, int volleyInterval, boolean detonate, Fx.Particle trail,
@@ -38,7 +47,7 @@ public sealed interface Delivery {
 
         public Projectile withDetonateActions(java.util.List<SkillAction> actions) {
             return new Projectile(speed, gravity, pierce, hitRadius, maxDistance, count, spread, volleys, volleyInterval,
-                    detonate, trail, display, returns, java.util.List.copyOf(actions));
+                    detonate, trail, display, returns, java.util.List.copyOf(actions), flight);
         }
     }
 

@@ -391,7 +391,7 @@ public final class StanceController implements Listener {
         if (e.getForce() >= 0.9f) engine.arrowShot(s);
         org.bukkit.entity.Entity arrow = e.getProjectile();
         engine.fx().impact(p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(0.8)), color, 0.55 * size);
-        engine.fx().escort(arrow, color, size);
+        engine.fx().escort(arrow, color, size, engine.basicFlight(s));
     }
 
     /** Left-click basic attack of bolt and swing families (vanilla melee is cancelled for both). */

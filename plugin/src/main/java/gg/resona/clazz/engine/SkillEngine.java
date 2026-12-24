@@ -837,8 +837,9 @@ public final class SkillEngine {
         WeaponFamily.Bolt b = fam.bolt();
         gg.resona.combat.Element el = attribute(s);
         st.boltReadyAt = now + Cooldowns.attackIntervalMillis(b.cooldown(), s.stat(Stat.ATTACK_SPEED_PERCENT), config.boltMinSeconds());
-        BasicGrowth.Tier tier = basicTier(s);
-        SkillDef def = boltDefs.computeIfAbsent(fam.type().id() + "/" + cls.id() + "/" + tier.step() + "/" + el, k -> boltDef(cls, fam, tier, el));
+        SpecDef spec = spec(s);
+        BasicGrowth.Tier tier = BasicGrowth.of(spec, s.level());
+        SkillDef def = boltDefs.computeIfAbsent(fam.type().id() + "/" + cls.id() + "/" + (tier.step() == 0 ? "" : spec.id()) + "/" + tier.step() + "/" + el, k -> boltDef(cls, fam, tier, spec, el));
         st.basicSeq++;
         Delivery.Projectile pr = (Delivery.Projectile) def.delivery();
         SkillContext ctx = new SkillContext(p, me, def, 1, p.getEyeLocation(), p.getEyeLocation().getDirection(), null, 1.0);
@@ -887,6 +888,11 @@ public final class SkillEngine {
         gg.resona.combat.Element el = attribute(s);
         if (el != null) return el.id();
         return basicTier(s).step() == 0 ? fallback : spec(s).basic().color();
+    }
+
+    /** Drawing of the character's arrows, null before the specialization. */
+    public String basicFlight(PlayerSession s) {
+        return basicTier(s).step() == 0 ? null : spec(s).basic().art().flight();
     }
 
     /** A fully drawn arrow left the bow: it counts as a basic attack. */
@@ -950,10 +956,10 @@ public final class SkillEngine {
     /** A pause this long between hits starts the count to the finisher over. */
     private static final long FINISHER_WINDOW_MS = 6000;
 
-    private static SkillDef boltDef(ClassDef cls, WeaponFamily f, BasicGrowth.Tier tier, gg.resona.combat.Element el) {
-        WeaponFamily.Bolt b = gg.resona.clazz.build.Attribute.bolt(BasicGrowth.grow(f.bolt(), tier), el);
+    private static SkillDef boltDef(ClassDef cls, WeaponFamily f, BasicGrowth.Tier tier, SpecDef spec, gg.resona.combat.Element el) {
+        WeaponFamily.Bolt b = gg.resona.clazz.build.Attribute.bolt(tier.step() == 0 ? f.bolt() : BasicGrowth.grow(f.bolt(), tier, spec.basic()), el);
         Delivery.Projectile pr = new Delivery.Projectile(b.speed(), 0, b.pierce(), b.hitRadius(), b.range(), 1, 0, 1, 1, false,
-                b.trail(), b.display(), b.returns(), List.of());
+                b.trail(), b.display(), b.returns(), List.of(), b.flight());
         SkillAction dmg = new SkillAction.Damage(Selector.primary(Selector.Who.ENEMIES), Scaled.constant(b.coefficient()), b.element(),
                 false, true, false, true, b.hit());
         return new SkillDef("basic_" + f.type().id(), cls.id(), null, f.type().id(), List.of(), "", "stick", 1, 0, Scaled.ZERO,
