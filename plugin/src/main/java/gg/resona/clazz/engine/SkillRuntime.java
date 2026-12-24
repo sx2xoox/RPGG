@@ -302,6 +302,9 @@ public final class SkillRuntime {
         projectiles.add(run);
     }
 
+    /** Ticks in flight before the orb grows to size: the first ticks reach the client merged into its spawn. */
+    private static final int GROW_AT = 3;
+
     /** Safety limit on the way back (ticks); the projectile is dropped if it cannot reach the caster. */
     private static final int MAX_RETURN_TICKS = 80;
 
@@ -404,7 +407,7 @@ public final class SkillRuntime {
             }
         }
         if (!p.done && p.drawn != null) exec.fx().fly(p.drawn, p.flight, p.pos, p.vel, p.age);
-        if (!p.done && p.display != null && p.age <= 1 && !p.spec.display().spin()) FxPlayer.scale(p.display, p.spec.display().scale(), 3);
+        if (!p.done && p.display != null && p.age == GROW_AT && !p.spec.display().spin()) FxPlayer.scale(p.display, p.spec.display().scale(), 2);
         if (!p.done && p.display != null) FxPlayer.moveDisplay(p.display, p.pos, p.spec.display(), p.age, p.vel);
     }
 
