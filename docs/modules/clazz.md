@@ -338,6 +338,12 @@ YAML 1.1 은 따옴표 없는 `on` 키를 true 로 읽으므로 트리거 키는
 - **마무리타**: 기본 공격이 네 번 적중할 때마다 맞은 적에게 전직 고유의 한 방이 따라온다(`specs.<id>.basic`: `name`, `description`, `color`,
   `coefficient`, `element`, `radius`(0 = 한 대상), `hit`, `actions`). 한 번의 공격은 몇 명을 맞혀도 한 번으로 센다. 6초 쉬면 처음부터 센다.
   활은 90% 이상 당긴 화살만 센다. `actions` 기준점은 맞은 적의 발밑이고, 피해는 `coefficient` 로만 준다.
+- **전직 고유 그림** (`specs.<id>.basic.art`: `sweep` 휘두르기, `whip` 채찍, `flight` 마력탄·화살·던진 부채의 꼬리): 30레벨부터 무기의 그림을
+  바꾼다. 모양과 움직임만 다르고 사거리·판정·피해는 같다. 색은 전직 색, 속성을 고르면 속성 색. 이름은 `Flipbook` 이 검사한다.
+  그림은 `tools/pack/art/basic_fx.py`: 타이탄 깨지는 바위 날(crag) · 이지스 방패판(aegis) · 데드아이 조준선(scope, needle) · 트랩마스터 가시 덩굴(thorn, barb) ·
+  엘레멘탈리스트 세 가닥 결정(prism) · 크로노맨서 시계 고리(dial) · 세라핌 깃털(plume, chime) · 인퀴지터 빛의 검(verdict, lance) ·
+  소울바인더 사슬(links, chainlash) · 템페스트 번개(storm, voltlash) · 게일댄서 부챗살 칼날(ribs, razor) · 하모니스트 리본과 꽃잎(petals, sway).
+  아이템 아틀라스(8192×8192)가 거의 찼으니 좌우 반대 그림은 모델 UV 로 뒤집고 같은 프레임은 텍스처를 같이 쓴다.
 - 피해 보정은 `TalentCombatListener`(기본 공격 판정과 같은 곳), 마무리타는 `SkillEngine.basicLanded`. `DpsSimulator` 도 같은 값을 쓴다.
 - 안내: 스킬 창의 스킬 포인트 칸, 전직 비교 화면 툴팁, 단계가 오르는 레벨업 때 대화창 한 줄.
 
