@@ -196,31 +196,6 @@ items:
     model: mob_body/hush_echo_rm_atk
     textures: {"0": {png: item/mob_body/hush_echo_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
-    type: model
-    model: mob_body/herald_of_silence_rm
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_a:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
-    type: model
-    model: mob_body/herald_of_silence_rm_a
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_b:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
-    type: model
-    model: mob_body/herald_of_silence_rm_b
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_atk:            # herald of silence: walking bell tower, buttress legs, belfry storey with the great bell inside, lantern head with the void eye, rampart arms
-    type: model
-    model: mob_body/herald_of_silence_rm_atk
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_shards_rm:            # herald shards: bronze bell fragments orbiting the walking tower
-    type: model
-    model: mob_body/herald_of_silence_shards_rm
-    textures: {"0": {png: item/mob_body/herald_of_silence_shards_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/hush_executioner_rm:            # executioner: tall drooping cone hood with a gold bell, leather vest, bandaged bare arms, broad square-ended sword
     type: model
     model: mob_body/hush_executioner_rm

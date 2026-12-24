@@ -166,24 +166,23 @@ add("archbishop_serban", [
     "mouth, a black cassock with a violet stole, organ pipes behind him and the iron candle snuffer at his side.")
 
 add("herald_of_silence", [
-    "..............",
-    "...GGGGGGGGG..",
-    "...kkkkkkkkk..",
-    "...GHHHHHHIJ..",
-    "....HvHHvIJ...",
-    "....HvHHvIJ...",
-    ".....HvHvJ....",
-    "..VVXHHHIJXX..",
-    ".VvVVXIJXXXXX.",
-    "VvVGHHHHHIJXXX",
-    "VVGHkkkkkkIJXX",
-    "VvGHkkkkkkkIXX",
-    "VVGHkkvvkkkIXX",
-    "VVGHkkkkkkkIJX",
-], dict(BRASS, V="cyan.3", X="cyan.2", v="void.1", k="ink.0"),
-    "the Herald of Silence: a colossus of broken bells - for a face a small bell worn upside down, weeping "
-    "obsidian-violet tears, shoulders of verdigris copper, and for a body a great bell whose hollow mouth holds "
-    "darkness and a violet light.")
+    "......nm......",
+    ".....nNmm.....",
+    "....nNNmmm....",
+    "...nNNNmmmm...",
+    "...SSSssssz...",
+    "....SkkkkzN...",
+    "....SkCckz....",
+    "....SkkkkzV...",
+    "..VSSSssszzV..",
+    ".vVSskkkkszVv.",
+    ".SsSkGHHIkzsz.",
+    ".SsSkGHHIkzsz.",
+    ".SsSGHHHIJzsz.",
+    ".VvSkkkkkkzVv.",
+], dict(BRASS, n="steel.2", N="steel.1", m="steel.0", S="steel.4", s="steel.3", z="steel.2", V="cyan.2", v="cyan.1", C="ice.5", c="ice.4", k="ink.0"),
+    "the Herald of Silence: a walking bell tower of grey brick - a dark spire, one pale light in the empty window, "
+    "stone arms gone green, and the great bronze bell hanging in the arch of its chest.")
 
 # ================================================================================== variants (09_variants)
 variant("echo_rat_white", "echo_rat", dict(A="dye_linen.3", B="dye_linen.2", C="dye_linen.1", D="dye_linen.0",

@@ -39,6 +39,7 @@ public final class RuleBook {
             Map.entry("rift_choir_conductor", new Entry(ConductorRule::new, Set.of("bars"))),
             Map.entry("rift_tongueless_bell", new Entry(BellRule::new, Set.of("leap"), Set.of("rift_tongueless_bell_shut"))),
             Map.entry("rift_veil_fold", new Entry(VeilRule::new, Set.of("curtain", "tear"), Set.of("rift_veil_fold_half", "rift_veil_fold_other"))),
+            Map.entry("velkar", new Entry(VelkarRule::new, Set.of("hands", "shards", "peal"), Set.of("velkar_handless", "velkar_hand"))),
             Map.entry("dune_whale", new Entry(WhaleRule::new, Set.of("dive", "wave", "arcs"), Set.of("dune_whale_ridge", "dune_whale_back")))
     );
 

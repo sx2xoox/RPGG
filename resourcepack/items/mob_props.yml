@@ -220,6 +220,21 @@ items:
     model: mob_body/prop_curtain
     textures: {"0": {png: item/mob_body/prop_curtain.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_king_hand_r:
+    type: model
+    model: mob_body/prop_king_hand_r
+    textures: {"0": {png: item/mob_body/prop_king_hand_r.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_king_hand_l:
+    type: model
+    model: mob_body/prop_king_hand_l
+    textures: {"0": {png: item/mob_body/prop_king_hand_l.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_bell_shard:
+    type: model
+    model: mob_body/prop_bell_shard
+    textures: {"0": {png: item/mob_body/prop_bell_shard.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/prop_candle:
     type: model
     model: mob_body/prop_candle

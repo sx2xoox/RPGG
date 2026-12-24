@@ -30,6 +30,7 @@ import mob_warden as D
 import mob_sluice as U
 import mob_conductor as N
 import mob_veil as V
+import mob_velkar as L
 from boss_kit import RP, Part
 from mob_round import SIDE, V3, flat, rot
 
@@ -468,17 +469,48 @@ for _k in ("idle", "high", "mid", "low"):
 
 @prop
 def curtain(s):
-    """Three blocks of drawn cloth."""
+    """Five blocks of drawn cloth."""
     for i in range(16):
         x = -45 + 6 * i
         z = 2.6 * sin(i * 1.3)
-        for j, (y0, y1) in enumerate(((78, 52), (52, 28), (28, 6 + 3 * ((i * 5) % 4) / 3))):
-            s.box(f"c{i}{j}", (x + .6 * (j % 2), (y0 + y1) / 2, z + .8 * sin(i * .9 + j)), (3.4, (y0 - y1) / 2 + .4, 1.3), V.robe(6, -26), rot(y=14 * cos(i * 1.3)))
+        for j, (y0, y1) in enumerate(((60, 41), (41, 23), (23, 6 + 3 * ((i * 5) % 4) / 3))):
+            s.box(f"c{i}{j}", (x + .6 * (j % 2), (y0 + y1) / 2, z + .8 * sin(i * .9 + j)), (3.4, (y0 - y1) / 2 + .4, 1.3), V.robe(6, -44), rot(y=14 * cos(i * 1.3)))
         for k in range(2):
             L = 3 + 3 * ((i * 3 + k) % 3)
-            s.box(f"r{i}{k}", (x - 1.6 + 3.2 * k, 6.5 - L * .5, z), (1.2, L * .5 + 1, .8), V.robe(6, 0))
+            s.box(f"r{i}{k}", (x - 1.6 + 3.2 * k, 6.5 - L * .5, z), (1.2, L * .5 + 1, .8), V.robe(6, -4))
     for i in range(12):
-        s.box(f"t{i}", (-44 + 8 * i, 78.4 + .8 * sin(i), 0), (4.4, 1.4, 3.6), V.COWL if i % 2 else V.COWLD, rot(z=6 * sin(i * 2)))
+        s.box(f"t{i}", (-44 + 8 * i, 60.4 + .8 * sin(i), 0), (4.4, 1.4, 3.6), V.COWL if i % 2 else V.COWLD, rot(z=6 * sin(i * 2)))
+
+
+def king_hand(side):
+    """One of the two bronze hands: palm ahead, fingers up."""
+    def f(s):
+        was, L.HAND = L.HAND, 1.62
+        L.bronze_hand(s, "h", V3(0, 18, 0), rot(z=180), 11, 11, side < 0)
+        L.HAND = was
+    return f
+
+
+PROPS["king_hand_r"], PROPS["king_hand_l"] = king_hand(1), king_hand(-1)
+
+
+@prop
+def bell_shard(s):
+    """A piece of the great bell, driven into the floor."""
+    q = rot(x=9, z=-7)
+    with s.turn(q, (0, 0, 0), (0, -3, 0)):
+        for j, (y0, y1, r, h0, h1) in enumerate(((0, 10, 30, -40, 34), (10, 20, 27, -44, 38), (20, 31, 24.5, -38, 46), (31, 42, 22.5, -30, 50), (42, 52, 21, -8, 52), (52, 60, 20, 12, 40))):
+            n = 7
+            for i in range(n):
+                a = rad(h0 + (h1 - h0) * (i + .5) / n)
+                w = (r + 1.2) * rad(h1 - h0) / n / 2 + .5
+                s.box(f"p{j}{i}", (r * sin(a), (y0 + y1) / 2, 20 - r * cos(a)), (w, (y1 - y0) / 2 + .2 + .9 * ((i * 3 + j) % 2), 1.7), L.RIM if j in (0, 3) else L.SOOT if i % 3 else L.SOOTD, rot(y=-math.degrees(a)))
+        for i in range(3):
+            s.box(f"gl{i}", (-9 + 8 * i, 24 + 7 * i, -6.0 + 1.2 * (i % 2)), (.7, 5.0, .6), L.LIGHT, rot(z=-24 + 30 * (i % 2)), 13)
+    for i in range(12):
+        a = i * 2.4
+        z = 1.6 + 1.6 * ((i * 7) % 5) / 4
+        s.box(f"r{i}", ((11 + 1.1 * i) * sin(a), z * .7, -2 + (9 + .8 * i) * cos(a)), (z * 1.4, z, z), (L.SOOT, L.SOOTD, L.RIM)[i % 3], rot(x=30 * i, y=50 * i))
 
 
 def pool(s, n, r, h, paint, seed):

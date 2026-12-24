@@ -1,10 +1,11 @@
 # 균열 수호자. 공명 균열(content/rifts/themes.yml)의 마지막 방에만 나온다(생성 그룹 없음, tags: [rift_guardian]).
 # 레벨·체력·피해는 균열 단계가 정한다(RiftScaling, 등급은 boss 고정, 전리품은 균열 보상표). 여기 level 은 기본값일 뿐이다.
-# 몸체(body:)는 tools/pack/art/mob_remake_riftboss.py 가 쓴다. 테마마다 자기 수호자가 하나씩 있고,
-# 장막 자락은 어느 테마에서나 가끔 나온다.
-# 고유 기믹: 맷돌지기 = 넓은 굴림 길, 사슬 감개 = 십자·팔방 사슬(beam count), 유리 재단사 = 거울상 소환(tailor_reflection),
-#           묘실 노병 = 관 뚜껑 방패(shield_phase), 뿌리 수문지기 = 거머리가 살아 있으면 회복, 성당 지휘자 = 부채꼴 구체 탄막,
-#           추 없는 종 = 연달아 덮치기와 침묵, 장막 자락 = 도는 광선(beam sweep)과 등 뒤 이동.
+# 몸체(body:)는 tools/pack/art/mob_{millstone,winch,tailor,warden,sluice,conductor,bell,veil}.py 가 쓴다. 테마마다 자기
+# 수호자가 하나씩 있고, 장막 자락은 어느 테마에서나 가끔 나온다.
+# 고유 규칙은 mob/rule 의 규칙 클래스가 맡는다(type: signature, docs/concepts/BOSS_FIGHTS.md):
+#   맷돌지기 = 갈리는 길과 짚더미(MillRule), 사슬 감개 = 도는 줄과 손잡이(WinchRule), 유리 재단사 = 잰 거리를 자름(TailorRule),
+#   묘실 노병 = 번호 매긴 무덤 점호(WardenRule), 뿌리 수문지기 = 오르는 물과 가슴 바퀴(SluiceRule),
+#   성당 지휘자 = 세 박자와 쉼(ConductorRule), 추 없는 종 = 갇힌 사람이 추(BellRule), 장막 자락 = 틈으로 지나는 장막과 두 자락(VeilRule).
 
 # ---------------------------------------------------------------- 들녘 폐허: 맷돌지기
 rift_millstone:

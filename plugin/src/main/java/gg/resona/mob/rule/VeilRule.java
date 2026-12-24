@@ -24,7 +24,7 @@ import java.util.UUID;
 final class VeilRule extends Rule {
 
     static final int WARN = 40, APART = 40 * 20;
-    static final double PANEL = 5, GAP = 3.4, SPEED = 0.26, NEAR = 7, FAR = 13, MEND = 0.0012;
+    static final double PANEL = 5.2, GAP = 3.4, SPEED = 0.26, NEAR = 7, FAR = 13, MEND = 0.0012;
 
     /** One curtain on its way across. */
     private static final class Curtain {
@@ -105,7 +105,7 @@ final class VeilRule extends Rule {
         }
         later(wait + 1, () -> {
             for (double x : c.places) {
-                Props.Prop p = prop("mob_body/prop_curtain", step(from, side, x).add(0, -4.4, 0), PANEL / 3, PANEL / 3, 0);
+                Props.Prop p = prop("mob_body/prop_curtain", step(from, side, x).add(0, -4.4, 0), 2, 2, 0);
                 p.pose(yaw(d), 0, 0, 0);
                 later(1, () -> p.move(step(from, side, x), 24));
                 c.panels.add(p);

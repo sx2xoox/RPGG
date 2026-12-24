@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Region 7 "무너진 종탑" (Fallen Belfry) + world boss monster remake (docs/modules/mob_remake.md §3.7, progress §6).
 
-Every REMAKE-verdict belfry monster and the world boss ``herald_of_silence`` is rebuilt as one complete original rig
+Every REMAKE-verdict belfry monster is rebuilt as one complete original rig
 model (head with face, body, limbs, weapons and props baked into each frame - no vanilla body, no neck part).
 Variants share their base builder with a palette / feature change. KEEP: bell_ember, bell_ember_cold (untouched).
 
@@ -827,100 +827,6 @@ def echo(mob, note):
     return r
 
 
-# =========================================================================================== herald of silence
-def herald(mob, note):
-    """Herald of Silence (world boss, ~8 blocks): a bell tower that walks. Legs are stepped stone buttress piers, the
-    body is a belfry storey of tuff block with pointed arch openings and the great bronze bell still hanging inside,
-    the head is the lantern stage with four open arches and a void eye blazing in its hollow, under a slate spire with
-    a broken gold cross; the arms are crenellated rampart walls ending in iron-banded masonry fists. Frames: rest,
-    a/b (3-beat with rest) heavy stride, atk (toll_fall: both rampart arms raised overhead, the tower bowing in, the
-    eye flaring)."""
-    r = Rig(mob, note, tex=512, feet=-16.0)
-    block = mat(TUFF, lambda f, x, y, w, h: "dye_slate.0" if f in SIDES and (y % 4 == 3 or (x + (y // 4) * 3) % 6 == 0) else None,
-                lambda f, x, y, w, h: "dye_moss.1" if f in SIDES and H(x, y, 31) % 23 == 0 else None)
-    block2 = mat(["ash.1", "ash.2", "ash.3", "ash.4"], lambda f, x, y, w, h: "ash.1" if f in SIDES and (y % 3 == 2 or (x + (y // 3) * 2) % 5 == 0) else None)
-    slate = mat(["ink.1", "ink.2", "dye_slate.0", "dye_slate.1"], hbands("ink.1", 2, 0, SIDES))
-    band = mat(GOLD, vbands("gold.1", 3, 0, SIDES))
-    frames = {"main": (0, 0, (22.5, 22.5), (22.5, 22.5), 0), "a": (22.5, -22.5, (0, 22.5), (45, 45), 0),
-              "b": (-22.5, 22.5, (45, 45), (0, 22.5), 0), "atk": (22.5, -22.5, (157.5, 180), (157.5, 180), -22.5)}
-    for fr, (ll, lr, al, ar, bow) in frames.items():
-        r.frame(fr)
-        hip_y = 13.0
-        # legs: stepped buttress piers
-        for s_, sw in ((-1, ll), (1, lr)):
-            x = 8 + s_ * 5.0
-            with r.lean((x, hip_y, 8), sw):
-                r.box((x - 3.0, 3.0, 5.0), (x + 3.0, hip_y + 1.0, 11.0), block, name=f"pier{s_}")
-                r.box((x - 3.5, 7.0, 4.0), (x + 3.5, 9.0, 11.5), block2, name=f"pierstep{s_}")
-                r.box((x - 4.0, 0.0, 3.0), (x + 4.0, 3.0, 12.0), block2, name=f"plinth{s_}")
-                r.box((x - 2.0, 3.0, 2.5), (x + 2.0, 8.0, 4.0), block, name=f"spur{s_}")
-        with r.lean((8, hip_y, 8), bow):
-            # foundation course + belfry storey
-            r.box((-1.0, hip_y - 1.0, 1.0), (17.0, hip_y + 2.0, 15.0), block2, name="course")
-            body = mat(TUFF, lambda f, x, y, w, h: "dye_slate.0" if f in SIDES and (y % 4 == 3 or (x + (y // 4) * 3) % 6 == 0) else None,
-                       decal(["...................", "...................", "......KKKKKKK......", ".....KK.....KK.....", "....KK.......KK....",
-                              "....K.........K....", "....K.........K....", "....K.........K....", "....K.........K....", "....K.........K....",
-                              "....K.........K....", "....K.........K....", "....K.........K....", "....K.........K...."],
-                             {"K": "ink.2"}, "north", top=0))
-            r.box((0.0, hip_y + 2.0, 1.5), (16.0, hip_y + 15.0, 14.5), body, name="storey")
-            # the arch opening is a dark recess; the great bell hangs inside, its lip showing
-            r.box((4.0, hip_y + 3.0, 1.25), (12.0, hip_y + 11.5, 1.75), flat("ink.0"), name="archvoid")
-            bell(r, (8, hip_y + 11.0, 2.75), 8.0, 7.0, paint=bell_paint(BRONZE, True, "gold.3"), name="greatbell",
-                 hollow=flat("vio.1"), glow_mouth=8)
-            for s_ in (-1, 1):
-                x = 8 + s_ * 8.25
-                r.box((x - 1.25, hip_y + 1.0, 0.5), (x + 1.25, hip_y + 16.0, 3.0), block2, name=f"rib{s_}")
-                r.box((x - 1.25, hip_y + 1.0, 12.0), (x + 1.25, hip_y + 16.0, 14.5), block2, name=f"ribb{s_}")
-            r.box((-0.5, hip_y + 14.5, 1.0), (16.5, hip_y + 16.0, 15.0), band, name="band")
-            # lantern head with the void eye, spire roof, broken gold cross
-            hy0 = hip_y + 16.0
-            lant = mat(TUFF, lambda f, x, y, w, h: "ink.0" if f in SIDES and 2 <= x < w - 2 and 1 <= y < h - 1 and not (y == 1 and x in (2, w - 3)) else None)
-            r.box((3.0, hy0, 3.5), (13.0, hy0 + 7.0, 12.5), lant, name="lantern")
-            r.box((6.0, hy0 + 2.5, 3.25), (10.0, hy0 + 6.0, 3.6), lit_flat("vio.3", "vio.5"), name="eye", glow=15)
-            r.box((7.25, hy0 + 3.5, 3.0), (8.75, hy0 + 5.0, 3.3), flat("parch.5"), name="pupil", glow=15)
-            r.box((5.0, hy0 + 2.0, 6.0), (11.0, hy0 + 6.5, 10.0), lit_flat("vio.1", "vio.3"), name="eyeglow", glow=10)
-            for s_ in (-1, 1):
-                x = 8 + s_ * 5.0
-                r.box((x - 1.0, hy0, 3.0), (x + 1.0, hy0 + 7.5, 5.0), block2, name=f"lpost{s_}")
-            r.box((2.0, hy0 + 7.0, 2.5), (14.0, hy0 + 8.5, 13.5), block2, name="cornice")
-            r.box((3.5, hy0 + 8.5, 4.0), (12.5, hy0 + 10.5, 12.0), slate, name="spire1")
-            r.box((5.0, hy0 + 10.5, 5.5), (11.0, hy0 + 12.5, 10.5), slate, name="spire2")
-            r.box((6.5, hy0 + 12.5, 7.0), (9.5, hy0 + 14.5, 9.0), slate, name="spire3")
-            r.box((7.5, hy0 + 14.5, 7.5), (8.5, hy0 + 17.5, 8.5), mat(GOLD), name="cross")
-            r.box((6.0, hy0 + 16.0, 7.6), (8.0, hy0 + 16.75, 8.4), mat(GOLD), name="crossarm", axis="z", ang=-22.5)
-            sh = {-1: (-2.5, hip_y + 12.5, 8.0), 1: (18.5, hip_y + 12.5, 8.0)}
-        # rampart arms (world angles from the bowed shoulders)
-        for s_, (ua, fa) in ((-1, al), (1, ar)):
-            shp = r.pt(sh[s_]) if False else sh[s_]
-            if bow:
-                # follow the bow approximately: shoulders move forward/down with the tower
-                shp = (shp[0], shp[1] - 1.0, shp[2] - 3.0)
-            r.obox(shp, (7.0, 6.0, 8.0), block2, name=f"shoulder{s_}")
-            for j, dz in enumerate((-2.5, 0.0, 2.5)):
-                r.box((shp[0] - 3.5 + (1.0 if s_ < 0 else 0), shp[1] + 3.0, shp[2] + dz - 0.9),
-                      (shp[0] + 3.5 - (1.0 if s_ > 0 else 0), shp[1] + 4.5, shp[2] + dz + 0.9), block2, name=f"merlon{s_}{j}")
-            e = r.seg(shp, ua, 9.0, 5.0, 6.0, block, name=f"uarm{s_}")
-            f = r.seg(e, fa, 9.0, 6.0, 6.5, block, name=f"farm{s_}")
-            hv = kb.P_dir(fa)
-            fist = tuple(f[i] + hv[i] * 2.5 for i in range(3))
-            r.obox(fist, (7.5, 6.0, 7.5), block2, axis="x", ang=fa, name=f"fist{s_}")
-            r.obox(tuple(f[i] + hv[i] * 0.25 for i in range(3)), (8.0, 1.5, 8.0), mat(IRON, vbands("steel.2", 3, 1, SIDES)), axis="x", ang=fa, name=f"fband{s_}")
-    return r
-
-
-def herald_shards():
-    """Bell shards orbiting the herald (spin part): eight bronze / verdigris pieces on a ring at chest height."""
-    r = Rig("herald_of_silence_shards", "herald shards: bronze bell fragments orbiting the walking tower", tex=128, feet=-16.0)
-    r.frame("main")
-    for i in range(8):
-        a = math.radians(i * 45 + 10)
-        x, z = 8 + math.sin(a) * 19.0, 8 + math.cos(a) * 19.0
-        y = 22.0 + (i % 3) * 2.5
-        shard(r, (x, y - 16.0 + 16.0, z), (3.5 - (i % 2), 4.5, 1.25), ang=22.5 * (1 if i % 2 else -1), axis="z",
-              tone=BRONZE if i % 3 else VERD, name=f"s{i}")
-    return r
-
-
 # =========================================================================================== registry
 def builds():
     return [
@@ -944,10 +850,6 @@ def builds():
                   "chain collar with a bell"), {"shadow": 0.6, "pitch": True, "y": 0.4, "walk": ["main", "up", "main", "down"]}),
         (echo("hush_echo", "wandering last words: translucent ghost doll, hollow O mouth, bronze clapper heart, blank "
               "paper strips"), {"shadow": 0.3, "bob": 0.1, "death": "fade", "walk": ["main", "b"]}),
-        (herald("herald_of_silence", "herald of silence: walking bell tower, buttress legs, belfry storey with the great "
-                "bell inside, lantern head with the void eye, rampart arms"), {"shadow": 1.2, "plate_lift": 0.4,
-                "walk": ["a", "main", "b", "main"], "extra": ["{model: mob_body/herald_of_silence_shards_rm, at: [0, 1.5, 0], scale: 1.0, spin: 24}"]}),
-        (herald_shards(), None),
         (executioner("hush_executioner", "executioner: tall drooping cone hood with a gold bell, leather vest, bandaged "
                      "bare arms, broad square-ended sword"), {"shadow": 0.5, "plate_lift": 0.6}),
     ]

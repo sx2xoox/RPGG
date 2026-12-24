@@ -570,7 +570,8 @@ def content(at):
         parts.append(f"      - {{model: {m(n)}, at: {p}, scale: {k}, walk: [{m(n, 'a')}, {m(n)}, {m(n, 'b')}, {m(n)}], attack: {m(n, 'atk')}{extra}}}")
         one.append(f"          - {{cast: {m(n, 'cast')}}}")
         two.append(f"          - {{model: {m(n, 'p2')}, walk: [{m(n, 'p2_a')}, {m(n, 'p2')}, {m(n, 'p2_b')}, {m(n, 'p2')}], attack: {m(n, 'p2_atk')}, cast: {m(n, 'p2_cast')}}}")
-    for tag, lines in (("parts", parts), ("frames1", one), ("frames2", two)):
+    bare = [f"{p[:-1]}, cast: {m(n, 'cast')}}}" for p, n in zip(parts, at) if "palm" not in n]
+    for tag, lines in (("parts", parts), ("handless", bare), ("frames1", one), ("frames2", two)):
         t, c = re.subn(rf"(#<{tag}>[^\n]*\n).*?([ ]*#</{tag}>)", lambda g: g[1] + "\n".join(lines) + "\n" + g[2], t, flags=re.S)
         assert c == 1, tag
     CONTENT.write_text(t, encoding="utf-8")

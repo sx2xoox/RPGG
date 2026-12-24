@@ -1,8 +1,8 @@
 # 월드 보스. 출현 일정은 modules/mob.yml의 world-boss.bosses.
 # 적막의 전령 말고 넷은 엔딩 뒤(종이 한 번 울린 뒤)에 깨어난 것들이다. 요일마다 돌아가며 나온다(mob.yml days).
-# 몸체(body:)는 tools/pack/art/mob_remake_worldboss.py 가 쓴다. 단계 frames 의 p3 는 마지막 단계 모습.
-# 고유 기믹: 황소 = 도는 톱날(beam sweep), 큰등 = 사람마다 꺼지는 모래(ground_zone count),
-#           두루미 = 안쪽은 안전한 물결(aoe_pulse inner)과 바깥으로 미는 날갯바람, 받는 놈 = 같이 받으면 나뉘는 돌(share).
+# 몸체(body:)는 tools/pack/art/mob_ox.py, mob_whale.py, mob_crane.py, mob_catcher.py, mob_herald.py 가 쓴다. 단계 frames 의 p3 는 마지막 단계 모습.
+# 고유 규칙(mob/rule, docs/concepts/BOSS_FIGHTS.md): 전령 = 걸어 다니는 종탑(HeraldRule), 황소 = 압력 밸브(OxRule),
+#           큰등 = 등에 올라탐(WhaleRule), 두루미 = 물에 비친 모습(CraneRule), 받는 놈 = 손을 옮겨 다니는 짐(CatcherRule).
 
 herald_of_silence:
   name: 적막의 전령
