@@ -3,6 +3,7 @@
 rust_golem:
   name: 녹슨 골렘
   entity: iron_golem
+  move: lumber
   sounds:
     ambient: {sound: resona:mob.rust.ambient}
     hurt: {sound: resona:mob.rust.hurt}
@@ -29,6 +30,7 @@ rust_golem:
 cog_spider:
   name: 톱니 거미
   entity: spider
+  move: skitter
   sounds:
     ambient: {sound: resona:mob.clockwork.ambient}
     hurt: {sound: resona:mob.clockwork.hurt}
@@ -37,7 +39,7 @@ cog_spider:
   weakness: lightning
   hp: 0.85
   damage: 1.0
-  speed: 1.05
+  speed: 1.26
   codex: construct
   body:
     hide_base: true
@@ -52,12 +54,15 @@ cog_spider:
 
 rust_ooze:
   name: 녹물 점액
-  entity: slime
+  entity: pig
+  move: surge
+  scale: 1.7333
+  speed: 0.9
+  clearance: 2
   sounds:
     ambient: {sound: resona:mob.ooze.ambient}
     hurt: {sound: resona:mob.ooze.hurt}
     death: {sound: resona:mob.ooze.death}
-  size: 3
   level: [12, 18]
   weakness: fire
   resist: {physical: 0.85}
@@ -66,11 +71,10 @@ rust_ooze:
   codex: aberration
   body:
     hide_base: true
-    shadow: 0.3
-    squash: true
+    shadow: 0.5192
     death: fade
     parts:
-      - {model: mob_body/rust_ooze_body, at: [0, 0.185, 0], scale: 0.37, attack: mob_body/rust_ooze_body_atk}
+      - {model: mob_body/rust_ooze_body, at: [0, 0.3202, 0], scale: 0.6404, attack: mob_body/rust_ooze_body_atk}
   loot: zone_rustwood_normal
   lore:
     - "쇠나무 뿌리에서 스며 나온 녹물이 뭉친 것. 밟으면 장화 밑창이 삭는다."
@@ -78,6 +82,7 @@ rust_ooze:
 rusted_logger:
   name: 녹슨 벌목꾼
   entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient}
     hurt: {sound: resona:mob.ghoul.hurt}
@@ -98,7 +103,8 @@ rusted_logger:
 
 clockwork_beetle:
   name: 태엽 딱정벌레
-  entity: endermite
+  entity: silverfish
+  move: scurry
   sounds:
     ambient: {sound: resona:mob.clockwork.ambient, pitch: 1.2}
     hurt: {sound: resona:mob.clockwork.hurt, pitch: 1.2}
@@ -122,7 +128,9 @@ clockwork_beetle:
 
 cog_hound:
   name: 벌목장 들개
-  entity: wolf
+  entity: pig
+  move: prowl
+  scale: 0.85
   sounds:
     ambient: {sound: resona:mob.hound.ambient}
     hurt: {sound: resona:mob.hound.hurt}
@@ -131,7 +139,7 @@ cog_hound:
   weakness: frost
   hp: 0.95
   damage: 1.1
-  speed: 1.1
+  speed: 1.32
   codex: beast
   aggro: 14
   loot: zone_rustwood_normal
@@ -140,13 +148,14 @@ cog_hound:
   lore:
     - "벌목장 개들이 숲에 버려진 뒤로 이빨이 톱날처럼 갈렸다. 무리로 다닌다."
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/cog_hound_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/cog_hound_body_a, mob_body/cog_hound_body_b], attack: mob_body/cog_hound_body_atk}
+      - {model: mob_body/cog_hound_body, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/cog_hound_body_a, mob_body/cog_hound_body_b], attack: mob_body/cog_hound_body_atk}
 rust_sentry:
   name: 망루지기
-  entity: skeleton
+  entity: zombie
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.06}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.06}
@@ -157,14 +166,13 @@ rust_sentry:
   damage: 1.0
   attack: ranged
   codex: undead
-  equipment:
-    main_hand: {material: bow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   loot: zone_rustwood_normal
   lore:
     - "벌목장 망루를 아직도 지킨다. 누구를 위해서인지는 본인도 모르는 눈치다."
 
 # ---------------------------------------------------------------- 정예
   body:
+    plate_lift: 0.04
     hide_base: true
     shadow: 0.45
     parts:
@@ -172,6 +180,7 @@ rust_sentry:
 scrap_colossus:
   name: 고철 거인
   entity: iron_golem
+  move: lumber
   sounds:
     ambient: {sound: resona:mob.colossus.ambient}
     hurt: {sound: resona:mob.colossus.hurt}
@@ -201,6 +210,7 @@ scrap_colossus:
 logger_foreman:
   name: 벌목 조장
   entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.9}
@@ -229,18 +239,19 @@ logger_foreman:
 cog_queen_clocara:
   name: 톱니 여왕 클로카라
   entity: spider
+  move: skitter
   rank: boss
   level: [25, 25]
   weakness: lightning
   hp: 1.0
   damage: 1.0
-  scale: 3.0
-  speed: 0.95
+  scale: 3
+  speed: 1.14
   codex: construct
   body:
+    plate_lift: 0.6
     hide_base: true
     shadow: 0.8
-    plate_lift: 0.6
     parts:
       - {model: mob_body/cog_queen_clocara_body, at: [0, 0.4076, 0], scale: 0.8152, walk: [mob_body/cog_queen_clocara_body_a, mob_body/cog_queen_clocara_body_b], attack: mob_body/cog_queen_clocara_body_atk}
       - {model: mob_body/cog_queen_clocara_body_gear, at: [0, 1.1484, -0.2344], scale: 0.75, spin: 30}

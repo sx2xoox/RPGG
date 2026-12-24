@@ -273,7 +273,7 @@ final class ShardFallEvent extends ActiveEvent {
         }
         guardian = v.entity().getUniqueId();
         mobs.add(guardian);
-        v.entity().setGlowing(true);
+        adv.mobs().glow(v.entity(), org.bukkit.Color.fromRGB(0xB98CFF));
         toastNear(96, Toast.Kind.WARN, Messages.get("adventure.event.shard_fall.guardian", Text.ph("name", Text.mm(v.name()))));
     }
 

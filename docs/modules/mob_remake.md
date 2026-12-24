@@ -471,6 +471,8 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 
 ## 8. 7장 보스 재설계 — 세르반 · 벨카르 (2026-12-21)
 
+> 모양은 §9.4 에서 다시 만들었다. 부품 구성·프레임 이름·파티클은 이 절 그대로다.
+
 해석: "침묵이 가져간 자리는 공허가 된다". 세르반은 얼굴과 손만 공허, 벨카르는 온몸이 공허다. 개념화: `docs/concepts/serban_concept.png`,
 `docs/concepts/velkar_concept.png`. 생성기: `tools/pack/art/mob_remake_belfry.py`(세르반), `tools/pack/art/mob_remake_velkar.py`(벨카르).
 시트: `python3 tools/pack/preview_boss_remake.py` → `resourcepack/build/previews/boss_remake/<mob>_frames.png`(모든 프레임·단계 합성),
@@ -510,3 +512,33 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 - 세르반의 손 방향은 승인된 수정안대로 개념화와 좌우가 바뀌었다.
 - 걷는 동안 별 부품과 몸이 최대 1단위쯤 어긋날 수 있다. 세르반 프레임은 요소 98–103개다.
 - 개념화의 매끈한 곡면(종, 제의의 A자)은 블록 층으로 나눠 만들었다. 한 단 정도의 계단은 보인다.
+
+## 9. 마무리 공정과 새 조각 (2026-12-24, 사용자 지시 "몬스터나 보스 생김새 개선")
+
+### 9.1 순서
+1. 조각: `mob_remake_*.py`(기존 생성기), `mob_round.py`(둥근 몸), `mob_boss.py`(세르반·벨카르) → `resourcepack/mob_src/`
+2. 마무리: `python3 tools/pack/art/mob_finish.py [이름…]` → `models/mob_body`, `textures/item/mob_body`, `items/mob_frames.yml`
+3. 확인: `preview_mobs.py --frames out.png <id…>`, `audit_mob_shape.py`, `audit_mob_bodies.py`
+4. `build.py --strict` → `gradlew shadowJar`(jar 가 팩을 품는다)
+
+`models/mob_body` 를 손으로 고치면 다음 마무리 때 지워진다.
+
+### 9.2 마무리가 하는 일
+바깥 모서리 45° 깎기, 2배 텍스처와 구운 그늘, 발광 부품에서 번지는 빛, 묻힌 면 제거, 중간 프레임(`<프레임>_in`, `<공격>_wind`)
+만들기. 중간 프레임은 부품마다 두 자세 사이의 나선 운동을 따르므로 팔다리가 관절에서 돈다(`BodyFrames`).
+
+### 9.3 둥근 몸 (`mob_round.py`)
+쥐·점액·두꺼비·모래굴 벌레·거머리·멧돼지·딱정벌레·고래와 변종. 자유 각도 상자를 겹쳐 곡면을 만든다.
+
+### 9.4 7장 보스 다시 조각 (`mob_boss.py`, §8 의 모양 설명을 대신한다)
+- **세르반:** 뾰족한 주교관(금 틀, 종 문양, 보석 띠), 얼굴 둘레 높은 옷깃, 겹겹이 퍼지는 제의와 앞에 늘어진 영대, 가슴의 지우다 만
+  기사단 종, 어깨 갑옷 세 겹, 등롱과 종이 달린 지팡이.
+- **벨카르:** 앞이 뜯겨 나간 큰 종을 투구이자 왕관으로 쓴 해골 왕. 치켜 올라간 눈과 빛의 눈물 자국, 갈비뼈 가슴, 종 조각 어깨 갑옷,
+  찢긴 망토, 발톱 달린 맨발, 빛이 새는 종추 철퇴. 왼손은 그대로 목의 파편을 움켜쥐고 검지 한 마디가 없다.
+- 소리 고리와 종 파편의 부착 높이는 `11_velkar.yml` 의 `at` 이 정한다(고리 = 목, 파편 = 왕관).
+
+### 9.5 좌우·동작 점검 (`audit_mob_shape.py`)
+짝 없는 부품, 좌우 색 차이, 프레임에서 떨어지는 부품, 땅에 박히거나 뜨는 프레임, 한쪽만 큰 걸음을 적어 준다. 무기·장식·흉터처럼 한쪽에만
+다는 것은 괜찮다. 113종을 확인해 고친 것: 처형인(쉬는 자세가 칼을 땅에 짚고 있어 걸을 때마다 칼이 땅과 어깨를 오갔다 → 늘 어깨에 멘다),
+모래 구울(한 걸음에서 두 발이 모두 뒤에 있었다).
+걷기 순환은 항상 쉬는 자세를 지나가므로, 쉬는 자세와 걷는 자세에서 무기 위치가 같아야 한다.

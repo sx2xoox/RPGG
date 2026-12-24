@@ -1,6 +1,6 @@
 package gg.resona.mob;
 
-import gg.resona.mob.body.BodyMath;
+import gg.resona.mob.body.BodyFrames;
 import gg.resona.mob.body.BodySpec;
 import gg.resona.mob.model.BossPhase;
 import gg.resona.mob.model.BossSpec;
@@ -29,18 +29,23 @@ class BossPhaseFramesTest {
 
     private static final BodySpec.Part PART = new BodySpec.Part("k", 0, 0, 0, 1, List.of("k_a", "k_b"), "k_atk", 0);
 
+    /** The frame shown with no in-between frames in the pack. */
+    private static String show(BodySpec.Part p, BodySpec.Frames over, boolean moving, int step, boolean attacking, boolean casting) {
+        return BodyFrames.of(p, over, m -> false).at(moving, step / 2.0, casting, false, attacking ? 0 : -1, 0, 6);
+    }
+
     @Test
     void overrideFramesWinAndCastBeatsAttack() {
         BodySpec.Frames castOnly = new BodySpec.Frames(null, List.of(), null, "k_cast");
-        assertEquals("k", BodyMath.frame(PART, castOnly, false, 0, false, false));
-        assertEquals("k_b", BodyMath.frame(PART, castOnly, true, 1, false, false));
-        assertEquals("k_atk", BodyMath.frame(PART, castOnly, false, 0, true, false));
-        assertEquals("k_cast", BodyMath.frame(PART, castOnly, false, 0, true, true));
+        assertEquals("k", show(PART, castOnly, false, 0, false, false));
+        assertEquals("k_b", show(PART, castOnly, true, 1, false, false));
+        assertEquals("k_atk", show(PART, castOnly, false, 0, true, false));
+        assertEquals("k_cast", show(PART, castOnly, false, 0, true, true));
         BodySpec.Frames p2 = new BodySpec.Frames("k2", List.of("k2_a", "k2_b"), "k2_atk", null);
-        assertEquals("k2", BodyMath.frame(PART, p2, false, 0, false, false));
-        assertEquals("k2_a", BodyMath.frame(PART, p2, true, 2, false, false));
-        assertEquals("k2_atk", BodyMath.frame(PART, p2, false, 0, true, true));   // no cast frame: attack pose
-        assertEquals("k", BodyMath.frame(PART, null, false, 0, false, true));     // no override: the part's own
+        assertEquals("k2", show(PART, p2, false, 0, false, false));
+        assertEquals("k2_a", show(PART, p2, true, 2, false, false));
+        assertEquals("k2_atk", show(PART, p2, false, 0, true, true));   // no cast frame: attack pose
+        assertEquals("k", show(PART, null, false, 0, false, true));     // no override: the part's own
     }
 
     @Test
@@ -72,7 +77,7 @@ class BossPhaseFramesTest {
         assertEquals("mob_body/velkar_rm_p2_atk", p2.attack());
         assertEquals("mob_body/velkar_rm_p2_atk", p2.cast());
         assertTrue(p2.walk().contains("mob_body/velkar_rm_p2_a") && p2.walk().contains("mob_body/velkar_rm_p2_b"));
-        assertEquals("mob_body/velkar_rm_p2_a", BodyMath.frame(v.body().parts().get(0), p2, true, 0, false, false));
+        assertEquals("mob_body/velkar_rm_p2_a", show(v.body().parts().get(0), p2, true, 0, false, false));
 
         Set<String> declared = new HashSet<>();
         try (Stream<Path> files = Files.list(Path.of("../resourcepack/items"))) {

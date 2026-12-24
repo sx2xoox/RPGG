@@ -113,8 +113,10 @@ def write(bodies, decl: Path, header: str):
     mb.write_bodies(bodies, decl, header)
     # credit line: point at the remake generators
     for b in bodies:
+        if b.id in mb.ROUND:
+            continue
         for fr in b.frames:
-            p = RP / "models" / f"{b.model_id(fr)}.json"
+            p = mb.MODELS / f"{b.model_id(fr).removeprefix('mob_body/')}.json"
             t = p.read_text(encoding="utf-8").replace("tools/pack/art/mob_bodies_*.py",
                                                      "tools/pack/art/mob_remake_*.py")
             p.write_text(t, encoding="utf-8")

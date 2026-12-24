@@ -2,7 +2,11 @@
 
 hollow_tendril:
   name: 공허 촉수
-  entity: enderman
+  entity: zombie
+  move: surge
+  scale: 1.35
+  speed: 1.2
+  clearance: 2
   sounds:
     ambient: {sound: resona:mob.void.ambient}
     hurt: {sound: resona:mob.void.hurt}
@@ -15,11 +19,12 @@ hollow_tendril:
   aggro: 12
   codex: aberration
   body:
+    plate_lift: 0.198
     hide_base: true
-    shadow: 0.45
+    shadow: 0.3333
     death: fade
     parts:
-      - {model: mob_body/remake/hollow_tendril, at: [0, 0.7487, 0.0], scale: 1.4974, walk: [mob_body/remake/hollow_tendril_a, mob_body/remake/hollow_tendril_b], attack: mob_body/remake/hollow_tendril_atk}
+      - {model: mob_body/remake/hollow_tendril, at: [0, 0.5546, 0], scale: 1.1092, walk: [mob_body/remake/hollow_tendril_a, mob_body/remake/hollow_tendril_b], attack: mob_body/remake/hollow_tendril_atk}
   aura: {particle: reverse_portal, count: 2, spread: 0.5, speed: 0.02}
   loot: zone_deep_normal
   abilities:
@@ -29,7 +34,8 @@ hollow_tendril:
 
 abyss_priest:
   name: 심연 사제
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.priest.ambient}
     hurt: {sound: resona:mob.priest.hurt}
@@ -55,6 +61,8 @@ abyss_priest:
 hollow_crawler:
   name: 벽거미
   entity: spider
+  move: skitter
+  speed: 1.2
   sounds:
     ambient: {sound: resona:mob.chitin.ambient}
     hurt: {sound: resona:mob.chitin.hurt}
@@ -80,12 +88,15 @@ hollow_crawler:
 
 null_ooze:
   name: 돌 삼키는 점액
-  entity: slime
+  entity: pig
+  move: surge
+  scale: 1.7333
+  speed: 0.9
+  clearance: 2
   sounds:
     ambient: {sound: resona:mob.ooze.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.ooze.hurt, pitch: 0.85}
     death: {sound: resona:mob.ooze.death, pitch: 0.85}
-  size: 3
   level: [72, 80]
   weakness: lightning
   resist: {void: 0.75, physical: 0.85}
@@ -94,11 +105,10 @@ null_ooze:
   codex: aberration
   body:
     hide_base: true
-    shadow: 0.35
-    squash: true
+    shadow: 0.6058
     death: fade
     parts:
-      - {model: mob_body/remake/null_ooze, at: [0, 0.18, 0.0], scale: 0.36, attack: mob_body/remake/null_ooze_atk}
+      - {model: mob_body/remake/null_ooze, at: [0, 0.3115, 0], scale: 0.6231, attack: mob_body/remake/null_ooze_atk}
   aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
   loot: zone_deep_normal
   lore:
@@ -107,6 +117,7 @@ null_ooze:
 entranced_miner:
   name: 홀린 광부
   entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.02}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.02}
@@ -127,7 +138,9 @@ entranced_miner:
 
 hollow_boar:
   name: 벼랑 멧돼지
-  entity: zoglin
+  entity: polar_bear
+  move: barge
+  speed: 1.2
   sounds:
     ambient: {sound: resona:mob.boar.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.boar.hurt, pitch: 0.85}
@@ -151,7 +164,7 @@ hollow_boar:
 
 abyss_archer:
   name: 갱도 궁수
-  entity: skeleton
+  entity: zombie
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.07}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.07}
@@ -168,13 +181,15 @@ abyss_archer:
 
 # ---------------------------------------------------------------- 정예
   body:
+    plate_lift: 0.04
     hide_base: true
     shadow: 0.45
     parts:
       - {model: mob_body/remake/abyss_archer, at: [0, 0.6423, 0.0], scale: 1.2846, walk: [mob_body/remake/abyss_archer_a, mob_body/remake/abyss_archer_b], attack: mob_body/remake/abyss_archer_atk}
 abyss_hierarch:
   name: 심연 대사제
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.priest.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.priest.hurt, pitch: 0.9}
@@ -189,9 +204,9 @@ abyss_hierarch:
   attack: {style: caster, element: void, range: 13, interval: 1.8, model: mob/orb_void}
   codex: cultist
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 0.55
-    plate_lift: 0.4
     parts:
       - {model: mob_body/remake/abyss_hierarch, at: [0, 0.5615, 0.0], scale: 1.1229, walk: [mob_body/remake/abyss_hierarch_a, mob_body/remake/abyss_hierarch_b], attack: mob_body/remake/abyss_hierarch_atk}
   loot: zone_deep_elite
@@ -204,7 +219,10 @@ abyss_hierarch:
 
 tendril_mass:
   name: 공허 촉수 군체
-  entity: enderman
+  entity: zombie
+  move: surge
+  speed: 1.2
+  clearance: 4
   sounds:
     ambient: {sound: resona:mob.void.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.void.hurt, pitch: 0.85}
@@ -215,14 +233,15 @@ tendril_mass:
   resist: {void: 0.75}
   hp: 1.25
   damage: 1.2
-  scale: 1.6
+  scale: 2.16
   codex: aberration
   body:
+    plate_lift: 0.198
     hide_base: true
-    shadow: 0.7
+    shadow: 0.5185
     death: fade
     parts:
-      - {model: mob_body/remake/tendril_mass, at: [0, 0.4793, 0.0], scale: 0.9586, walk: [mob_body/remake/tendril_mass_a, mob_body/remake/tendril_mass_b], attack: mob_body/remake/tendril_mass_atk}
+      - {model: mob_body/remake/tendril_mass, at: [0, 0.355, 0], scale: 0.7101, walk: [mob_body/remake/tendril_mass_a, mob_body/remake/tendril_mass_b], attack: mob_body/remake/tendril_mass_atk}
   aura: {particle: reverse_portal, count: 3, spread: 0.8, speed: 0.02}
   loot: zone_deep_elite
   gold: [60, 100]
@@ -237,6 +256,8 @@ tendril_mass:
 devourer_amur:
   name: 구덩이 주인 아무르
   entity: ravager
+  move: lumber
+  speed: 1.2
   rank: boss
   level: [85, 85]
   weakness: holy

@@ -29,10 +29,13 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mob_bodies_common as mb  # noqa: E402
+from cosmetic_models import rot_matrix  # noqa: E402
 from mob_bodies_common import Body  # noqa: E402
 
 FACES = mb.FACES
@@ -107,13 +110,16 @@ class Rig:
     def obox(self, c, size, paint, axis="x", ang=0.0, name="", glow=0, faces=FACES, key=None):
         ang = _q(ang)
         c = tuple(c)
+        turn, mixed = rot_matrix(axis, ang), False
         for t_axis, t_ang, o in reversed(self.xf):
             d = _rot(t_axis, t_ang, (c[0] - o[0], c[1] - o[1], c[2] - o[2]))
             c = (d[0] + o[0], d[1] + o[1], d[2] + o[2])
             if t_ang:
+                turn = rot_matrix(t_axis, t_ang) @ turn
                 if ang == 0 or axis == t_axis:
                     axis, ang = t_axis, ang + t_ang
-                # different axes cannot compose in one element: keep the box's own turn (position still follows)
+                else:  # two axes: the full turn goes along for mob_finish.py
+                    mixed = True
         k = math.floor((ang + 45) / 90)
         r = ang - 90 * k
         sx, sy, sz = size
@@ -127,8 +133,12 @@ class Rig:
         frm = (c[0] - sx / 2, c[1] - sy / 2 + self.feet, c[2] - sz / 2)
         to = (c[0] + sx / 2, c[1] + sy / 2 + self.feet, c[2] + sz / 2)
         rot = (axis, r, (c[0], c[1] + self.feet, c[2])) if r else None
-        return self.b.box(frm, to, paint, faces=faces, rot=rot, name=name, glow=glow,
-                          key=key if key is not None else ((name + self.ksfx) if name else None))
+        el = self.b.box(frm, to, paint, faces=faces, rot=rot, name=name, glow=glow,
+                        key=key if key is not None else ((name + self.ksfx) if name else None))
+        if mixed and el is not None:
+            turn = turn @ rot_matrix(axis, -90 * k)  # the box above already took the whole quarter turns
+            el["matrix"] = [round(float(v), 5) for v in np.asarray(turn).ravel()]
+        return el
 
     def box(self, frm, to, paint, axis="x", ang=0.0, origin=None, name="", glow=0, faces=FACES, key=None):
         """Axis box frm..to, optionally turned ``ang`` about ``axis`` through ``origin`` (default its centre)."""

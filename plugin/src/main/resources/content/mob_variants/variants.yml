@@ -25,14 +25,12 @@ cog_hound_soot:
   kind: colour
   chance: 0.006
   glow: dark_gray
-  entity_variant: black
   announce: local
 rust_ooze_verdigris:
   base: rust_ooze
   kind: colour
   chance: 0.006
   glow: aqua
-  entity_variant: big
   announce: server
 logger_veteran:
   base: rusted_logger
@@ -45,7 +43,6 @@ glass_jackal_spotted:
   kind: colour
   chance: 0.006
   glow: yellow
-  entity_variant: spotted
   announce: local
 prism_scorpion_dusk:
   base: prism_scorpion
@@ -64,14 +61,12 @@ frost_wolf_black:
   kind: colour
   chance: 0.006
   glow: dark_blue
-  entity_variant: black
   announce: server
 frosthorn_goat_screamer:
   base: frosthorn_goat
   kind: colour
   chance: 0.006
   glow: aqua
-  entity_variant: screaming
   announce: local
 snow_stalker_elder:
   base: snow_stalker
@@ -84,21 +79,18 @@ plague_toad_pale:
   kind: colour
   chance: 0.006
   glow: white
-  entity_variant: cold
   announce: local
 ash_crow_scarlet:
   base: ash_crow
   kind: colour
   chance: 0.006
   glow: red
-  entity_variant: red
   announce: server
 ember_ooze_swollen:
   base: ember_ooze
   kind: empowered
   chance: 0.008
   glow: gold
-  entity_variant: big
   announce: local
 null_ooze_clear:
   base: null_ooze

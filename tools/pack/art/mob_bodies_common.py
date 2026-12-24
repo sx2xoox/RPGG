@@ -39,8 +39,9 @@ from cosmetic_models import (FACES, SIDES, bands, euler_xyz, eyes_on, flat, legs
 from rpack.palette import Palette  # noqa: E402
 
 RP = ROOT / "resourcepack"
-MODELS = RP / "models" / "mob_body"
-TEXTURES = RP / "textures" / "item" / "mob_body"
+# raw sculpts; tools/pack/art/mob_finish.py turns them into the shipped models and textures
+MODELS = RP / "mob_src" / "models"
+TEXTURES = RP / "mob_src" / "textures"
 SPRITES = RP / "sprites" / "equipment"
 PREVIEWS = RP / "build" / "previews" / "mob_bodies"
 VANILLA = Path("/home/user/mcclient/assets/assets/minecraft/textures/entity")
@@ -99,6 +100,14 @@ class Body(cm.Creature):
         return doc
 
 
+# bodies sculpted anew in mob_round.py / mob_boss.py: the older generators still declare them, but no longer write their files
+ROUND = {"echo_rat", "echo_rat_white", "rust_ooze_body", "rust_ooze_verdigris_body", "sand_burrower", "dune_whale_rm",
+         "clockwork_beetle_body", "remake/ember_ooze", "remake/ember_ooze_swollen", "remake/null_ooze",
+         "remake/null_ooze_clear", "remake/plague_toad", "remake/plague_toad_pale", "remake/toad_mother",
+         "remake/rare_toad_king", "remake/bog_leech", "remake/hollow_boar", "remake/hollow_boar_pale",
+         "archbishop_serban_rm", "velkar_rm", "velkar_orbit_rm", "velkar_rings_rm"}
+
+
 def write_bodies(bodies, decl: Path, header: str):
     """Writes models, atlases and the item declaration ``decl`` for ``bodies``."""
     MODELS.mkdir(parents=True, exist_ok=True)
@@ -106,11 +115,13 @@ def write_bodies(bodies, decl: Path, header: str):
     lines = [f"# {l}" if l else "#" for l in header.strip().splitlines()]
     lines.append("items:")
     for b in bodies:
-        b.atlas.img.save(TEXTURES / f"{b.id}.png", optimize=True)
+        if b.id not in ROUND:
+            b.atlas.img.save(TEXTURES / f"{b.id}.png", optimize=True)
         for fr in b.frames:
             mid = b.model_id(fr)
-            p = RP / "models" / f"{mid}.json"
-            p.write_text(json.dumps(b.model(fr), indent=1) + "\n", encoding="utf-8")
+            p = MODELS / f"{mid.removeprefix('mob_body/')}.json"
+            if b.id not in ROUND:
+                p.write_text(json.dumps(b.model(fr), indent=1) + "\n", encoding="utf-8")
             lines += [f"  {mid}:            # {b.note}", "    type: model", f"    model: {mid}",
                       f'    textures: {{"0": {{png: item/mob_body/{b.id}.png}}}}',
                       "    tints: [{type: \"minecraft:custom_model_data\", index: 0, default: 16777215}]"]

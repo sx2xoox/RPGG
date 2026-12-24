@@ -116,9 +116,7 @@ public final class MobService {
 
     /**
      * Class taunt: turns {@code mob} on {@code caster}. A custom mob is engaged on its own brain, so its next think
-     * keeps the caster (only poking the vanilla target was cancelled for brain-driven mobs and woke the vanilla AI
-     * of vanilla-attack mobs onto a target its brain did not know about); the vanilla target is set for mobs that
-     * attack through vanilla goals. False when the mob cannot be taunted (a resetting boss, dead) or the caster is not a
+     * keeps the caster. False when the mob cannot be taunted (a resetting boss, dead) or the caster is not a
      * valid target.
      */
     public boolean taunt(Entity entity, Player caster) {
@@ -126,8 +124,7 @@ public final class MobService {
         ActiveMob m = rt.registry.get(entity.getUniqueId());
         if (m != null && !m.removed) {
             if ((m.evading && m.boss != null && m.leash > 0) || !m.isAlive()) return false; // taunting a returning mob turns it back
-            engine.brain.engage(m, caster, MobRuntime.now(), false);
-            if (m.vanillaAttack && m.entity.getTarget() != caster) m.entity.setTarget(caster);
+            engine.brain.engage(m, caster, MobRuntime.now());
             return true;
         }
         if (entity instanceof Mob mob) {
@@ -135,6 +132,18 @@ public final class MobService {
             return true;
         }
         return false;
+    }
+
+    // ------------------------------------------------------------------ looks
+
+    /**
+     * Outlines a custom mob in {@code colour} (null = off). Always use this instead of {@link Entity#setGlowing}: that
+     * would outline the invisible carrier's vanilla shape. Entities without a drawn body glow themselves.
+     */
+    public void glow(Entity e, org.bukkit.Color colour) {
+        if (e == null) return;
+        ActiveMob m = rt.registry.get(e.getUniqueId());
+        if (m == null || !engine.bodies.glow(m, colour)) e.setGlowing(colour != null);
     }
 
     // ------------------------------------------------------------------ queries

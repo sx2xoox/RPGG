@@ -3,7 +3,6 @@ package gg.resona.mob.content;
 import gg.resona.core.content.ContentContext;
 import gg.resona.mob.body.BodySpec;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.EntityType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,13 +12,12 @@ import java.util.Locale;
 public final class BodyParser {
 
     private static final String MODEL = "[a-z0-9_./-]+";
-    private static final List<String> FROGS = List.of("cold", "temperate", "warm");
 
     private BodyParser() {
     }
 
     /** Null when the mob has no {@code body:} section. */
-    public static BodySpec parse(ContentContext ctx, ConfigurationSection s, EntityType type) {
+    public static BodySpec parse(ContentContext ctx, ConfigurationSection s) {
         if (!s.contains("body")) return null;
         ConfigurationSection b = ctx.section(s, "body");
         if (b == null) return null;
@@ -27,31 +25,16 @@ public final class BodyParser {
         double shadow = Fields.num(ctx, b, "shadow", hide ? 0.5 : 0, 0, 8);
         double lift = Fields.num(ctx, b, "plate_lift", 0, 0, 8);
         boolean pitch = ctx.bool(b, "pitch", false);
-        boolean squash = ctx.bool(b, "squash", false);
         double bob = Fields.num(ctx, b, "bob", 0, 0, 1);
         BodySpec.Hurt hurt = ctx.enumValue(b, "hurt", BodySpec.Hurt.class, BodySpec.Hurt.TINT);
         BodySpec.Death death = ctx.enumValue(b, "death", BodySpec.Death.class, hide ? BodySpec.Death.TOPPLE : BodySpec.Death.NONE);
-        boolean horns = ctx.bool(b, "vanilla_horns", true);
-        if (b.contains("vanilla_horns") && type != null && type != EntityType.GOAT) {
-            ctx.warn(b, "vanilla_horns", "only goats have horns");
-        }
-        String frog = Fields.lowerId(b.getString("frog_variant"));
-        if (frog != null) {
-            if (type != null && type != EntityType.FROG) {
-                ctx.warn(b, "frog_variant", "only frogs have a frog variant");
-                frog = null;
-            } else if (!FROGS.contains(frog)) {
-                ctx.error(b, "frog_variant", "unknown frog variant '" + frog + "' (cold, temperate, warm)");
-                frog = null;
-            }
-        }
         List<BodySpec.Part> parts = new ArrayList<>();
         for (ConfigurationSection p : ctx.sectionList(b, "parts")) {
             BodySpec.Part part = part(ctx, p);
             if (part != null) parts.add(part);
         }
-        // part-less bodies: goats without horns, or a visible body that only lifts its nameplate (tall 3D head)
-        if (parts.isEmpty() && (hide || (horns && lift <= 0))) {
+        // part-less body: a visible carrier that only lifts its nameplate
+        if (parts.isEmpty() && (hide || lift <= 0)) {
             ctx.error(b, "parts", "a body needs at least one part");
             return null;
         }
@@ -66,7 +49,7 @@ public final class BodyParser {
             attackFx = fx(ctx, fx, "attack", false);
             castFx = fx(ctx, fx, "cast", false);
         }
-        return new BodySpec(hide, shadow, lift, pitch, squash, bob, hurt, death, horns, frog, parts, ambient, attackFx,
+        return new BodySpec(hide, shadow, lift, pitch, bob, hurt, death, parts, ambient, attackFx,
                 castFx);
     }
 

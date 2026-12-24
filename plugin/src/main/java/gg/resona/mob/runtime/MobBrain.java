@@ -42,20 +42,21 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Mob AI on top of vanilla movement. Only mobs near players are awake (found by a cheap chunk-bucket pass over
+ * Mob AI; the carrier entities have no goals of their own ({@link Locomotion} moves them). Only mobs near players are awake (found by a cheap chunk-bucket pass over
  * online players every second); awake mobs think every {@link #PERIOD} ticks: keep/acquire a target, leash and
- * evade, the basic attack for mobs whose vanilla goals cannot do it, and idle flavour (ambient sound, aura).
+ * evade, movement and the basic attack, and idle life (strolls, ambient sound, aura).
  */
 public final class MobBrain {
 
     public static final int PERIOD = 5;
-    /** Ticks an evading mob walks home before it is teleported. */
-    private static final int EVADE_TIMEOUT = 100;
+    /** Ticks an evading mob walks home before the reset completes wherever it is. */
+    private static final int EVADE_TIMEOUT = 160;
 
     private final MobEngine engine;
     private final MobRuntime rt;
     private final Set<ActiveMob> awake = new LinkedHashSet<>();
-    private long lastWakePass = Long.MIN_VALUE;
+    /** Not Long.MIN_VALUE: {@code now - MIN_VALUE} overflows to a negative number and the pass would never run. */
+    private long nextWakePass;
 
     MobBrain(MobEngine engine) {
         this.engine = engine;
@@ -77,34 +78,11 @@ public final class MobBrain {
         m.target = null;
     }
 
-    /** Whether vanilla goals perform this mob's basic attack (decided once at spawn). */
-    static boolean vanillaAttack(ActiveMob m) {
-        Mob e = m.entity;
-        return switch (m.def.attack()) {
-            // Vanilla melee always deals physical damage: elemental melee mobs are driven by the brain instead.
-            case MELEE -> m.def.attackElement() == Element.PHYSICAL && (e instanceof Enemy && !(e instanceof Creeper || e instanceof Ghast || e instanceof Blaze
-                    || e instanceof Witch || e instanceof Spellcaster || e instanceof Pillager || e instanceof Shulker
-                    || e instanceof Guardian || e instanceof Breeze || e instanceof Warden
-                    || e instanceof Giant || e instanceof AbstractSkeleton && holdsLauncher(e))
-                    || e instanceof IronGolem || e instanceof PolarBear || e instanceof Wolf || e instanceof Phantom
-                    || e instanceof Slime);
-            case RANGED -> (e instanceof AbstractSkeleton || e instanceof Pillager) && holdsLauncher(e)
-                    && m.def.attackElement() == Element.PHYSICAL;
-            case CASTER -> false;
-        };
-    }
-
-    private static boolean holdsLauncher(Mob e) {
-        ItemStack hand = e.getEquipment().getItemInMainHand();
-        Material t = hand.getType();
-        return t == Material.BOW || t == Material.CROSSBOW;
-    }
-
     // ------------------------------------------------------------------ tick
 
     void tick(long now) {
-        if (now - lastWakePass >= 20) {
-            lastWakePass = now;
+        if (now >= nextWakePass) {
+            nextWakePass = now + 20;
             wakePass(now);
         }
         if (awake.isEmpty()) return;
@@ -155,7 +133,6 @@ public final class MobBrain {
         if (t != null && !keep(m, t)) {
             t = null;
             m.target = null;
-            if (m.vanillaAttack && e.getTarget() != null) e.setTarget(null);
         }
         if (t == null) t = acquire(m);
         if (t == null) {
@@ -163,7 +140,7 @@ public final class MobBrain {
             idle(m, now);
             return;
         }
-        if (t != m.target || m.engagedSince < 0) engage(m, t, now, true);
+        if (t != m.target || m.engagedSince < 0) engage(m, t, now);
         m.lostTargetSince = -1;
         if (leashVerdict(m, now) == LeashRules.Verdict.EVADE) {
             startEvade(m, now);
@@ -188,7 +165,6 @@ public final class MobBrain {
 
     private Player acquire(ActiveMob m) {
         Mob e = m.entity;
-        if (e.getTarget() instanceof Player vt && keep(m, vt)) return vt;
         double range = m.def.aggroRange();
         if (range <= 0) return null;
         // During the target-loss grace the mob is still looking for its fight: re-acquire at keep range,
@@ -208,10 +184,9 @@ public final class MobBrain {
     }
 
     /**
-     * Makes the mob fight {@code p}. {@code setVanilla} false is used from inside target events (the event itself
-     * sets the vanilla target).
+     * Makes the mob fight {@code p}.
      */
-    public void engage(ActiveMob m, Player p, long now, boolean setVanilla) {
+    public void engage(ActiveMob m, Player p, long now) {
         if (!m.isAlive() || p == null) return;
         if (m.evading) {
             // A resetting boss cannot be pulled back; a normal mob that is hit or taunted on its way home
@@ -233,7 +208,6 @@ public final class MobBrain {
         m.lostTargetSince = -1;
         m.target = p;
         wake(m, now);
-        if (setVanilla && m.vanillaAttack && m.entity.getTarget() != p) m.entity.setTarget(p);
         if (fresh) {
             m.engagedSince = now;
             m.lastDealtTick = now;
@@ -244,7 +218,7 @@ public final class MobBrain {
     }
 
     public void engage(ActiveMob m, Player p) {
-        engage(m, p, MobRuntime.now(), true);
+        engage(m, p, MobRuntime.now());
     }
 
     private void groupAggro(ActiveMob m, Player p, long now) {
@@ -257,7 +231,6 @@ public final class MobBrain {
             o.target = p;
             o.lostTargetSince = -1;
             wake(o, now);
-            if (o.vanillaAttack) o.entity.setTarget(p);
             o.engagedSince = now;
             o.lastDealtTick = now;
             engine.abilities.engage(o, now);
@@ -275,8 +248,7 @@ public final class MobBrain {
         if (m.lostTargetSince < 0) {
             m.lostTargetSince = now;
             m.target = null;
-            if (m.entity.getTarget() != null) m.entity.setTarget(null);
-            m.entity.getPathfinder().stopPathfinding();
+            engine.locomotion.stop(m);
             engine.abilities.disengage(m); // stand abilities down while waiting; re-engage restarts them
         }
         long sinceLost = now - m.lostTargetSince;
@@ -331,7 +303,7 @@ public final class MobBrain {
         if (now - m.lastReachCheck < 40) return false;
         m.lastReachCheck = now;
         Mob e = m.entity;
-        if (e instanceof Phantom || e instanceof Ghast || e instanceof Blaze) return false; // fliers reach anything
+        if (m.def.move().flies()) return false; // fliers reach anything
         Pathfinder.PathResult path = e.getPathfinder().findPath(t);
         if (path != null && path.canReachFinalPoint()) {
             m.unreachableSince = -1;
@@ -366,12 +338,12 @@ public final class MobBrain {
         m.leashBreachSince = -1;
         m.unreachableSince = -1;
         m.target = null;
-        m.entity.setTarget(null);
+        engine.locomotion.stop(m);
         m.engagedSince = -1;
         engine.abilities.reset(m);
         engine.bosses.reset(m);
         m.plateDirty = true;
-        m.entity.getPathfinder().moveTo(m.home, 1.3);
+        engine.locomotion.homeward(m, 1.3, now);
     }
 
     private void evadeTick(ActiveMob m, long now) {
@@ -380,11 +352,17 @@ public final class MobBrain {
         boolean sameWorld = at.getWorld() == m.home.getWorld();
         double d2 = sameWorld ? horizontalDistSq(at, m.home) : Double.MAX_VALUE;
         if (d2 <= 6.25 || now - m.evadeSince > EVADE_TIMEOUT) {
-            if (d2 > 6.25) engine.teleport(m, m.home);
+            // A mob that cannot find its way back settles where it is and strolls home later: vanishing in front of
+            // a player read as a despawn. Only a boss has to be back in its arena.
+            if (d2 > 6.25 && (m.boss != null || !sameWorld)) {
+                MobFactory.spawnFx(m.def.spawnParticles(), at.add(0, e.getHeight() / 2, 0));
+                engine.teleport(m, m.home);
+                MobFactory.spawnFx(m.def.spawnParticles(), m.home.clone().add(0, e.getHeight() / 2, 0));
+            }
             finishEvade(m);
             return;
         }
-        if (!e.getPathfinder().hasPath()) e.getPathfinder().moveTo(m.home, 1.3);
+        engine.locomotion.homeward(m, 1.3, now);
     }
 
     private void finishEvade(ActiveMob m) {
@@ -397,82 +375,25 @@ public final class MobBrain {
         m.invulnerableUntil = 0;
         m.engagedSince = -1;
         m.plateDirty = true;
-        m.entity.getPathfinder().stopPathfinding();
+        engine.locomotion.stop(m);
     }
 
     // ------------------------------------------------------------------ attacks
 
     private void drive(ActiveMob m, Player t, long now) {
-        Mob e = m.entity;
-        if (engine.abilities.isBusy(m) || !rt.combat.canAct(e)) return;
-        if (m.vanillaAttack) {
-            if (e.getTarget() != t) e.setTarget(t);
-            return;
-        }
-        Location at = e.getLocation();
-        Location tl = t.getLocation();
-        double dist = Math.sqrt(horizontalDistSq(at, tl));
-        double dy = tl.getY() - at.getY();
-        Pathfinder nav = e.getPathfinder();
-        if (m.def.attack() == AttackStyle.MELEE) {
-            double reach = e.getWidth() / 2 + 0.3 + 1.3;
-            if (dist > reach * 0.8) {
-                if (!nav.hasPath() || now % 10 == 0) nav.moveTo(t, 1.0);
-            } else {
-                nav.stopPathfinding();
-            }
-            e.lookAt(t);
-            if (dist <= reach && Math.abs(dy) < e.getHeight() + 1 && now >= m.nextAttackTick && e.hasLineOfSight(t)) {
-                m.nextAttackTick = now + m.def.attackInterval();
-                e.swingMainHand();
-                engine.bodies.attack(m); // rig attack frame at swing time, not only when damage lands
-                Combatant tc = rt.combat.resolve(t);
-                if (tc != null) {
-                    rt.combat.deal(DamageRequest.builder(m, tc).type(DamageType.MELEE).element(m.def.attackElement())
-                            .coefficient(1.0).build());
-                }
-            }
-            return;
-        }
-        double range = m.def.attackRange();
-        boolean sight = e.hasLineOfSight(t);
-        if (dist > range || !sight) {
-            if (!nav.hasPath() || now % 10 == 0) nav.moveTo(t, 1.0);
-        } else if (dist < range * 0.35) {
-            Vector away = at.toVector().subtract(tl.toVector()).setY(0);
-            if (away.lengthSquared() < 1e-4) away = new Vector(1, 0, 0);
-            Location to = at.clone().add(away.normalize().multiply(5));
-            nav.moveTo(to, 1.15);
-        } else {
-            nav.stopPathfinding();
-        }
-        e.lookAt(t);
-        if (sight && dist <= range && now >= m.nextAttackTick) {
-            m.nextAttackTick = now + m.def.attackInterval();
-            Location eye = e.getEyeLocation();
-            Vector aim = tl.clone().add(0, t.getHeight() * 0.55, 0).toVector().subtract(eye.toVector());
-            boolean ranged = m.def.attack() == AttackStyle.RANGED;
-            aim.normalize();
-            if (ranged) {
-                aim.setY(aim.getY() + Math.min(0.25, dist * 0.012));
-                e.swingMainHand();
-                e.getWorld().playSound(at, org.bukkit.Sound.ENTITY_SKELETON_SHOOT, 0.9f, 1.0f);
-            }
-            // rig cast/attack frame on the shot itself (casters raise both arms; the damage
-            // event alone would only flash it when the orb lands, seconds later)
-            engine.bodies.attack(m);
-            engine.projectiles.fire(m, ranged ? ProjectileKind.ARROW : ProjectileKind.ORB, aim,
-                    ranged ? 1.6 : 0.7, Strike.basic(m), m.def.attackModel());
-        }
+        if (engine.abilities.isBusy(m) || !rt.combat.canAct(m.entity)) return;
+        if (m.def.attack() == AttackStyle.MELEE) engine.locomotion.approach(m, t, now);
+        else engine.locomotion.shoot(m, t, now);
     }
 
     // ------------------------------------------------------------------ idle
 
     private void idle(ActiveMob m, long now) {
         flavour(m, now);
-        if (m.leash > 0 && !m.entity.getPathfinder().hasPath()
-                && horizontalDistSq(m.entity.getLocation(), m.home) > m.leash * m.leash * 0.64) {
-            m.entity.getPathfinder().moveTo(m.home, 1.0);
+        if (m.leash > 0 && horizontalDistSq(m.entity.getLocation(), m.home) > m.leash * m.leash * 0.64) {
+            engine.locomotion.homeward(m, 0.9, now);
+        } else {
+            engine.locomotion.wander(m, now);
         }
     }
 

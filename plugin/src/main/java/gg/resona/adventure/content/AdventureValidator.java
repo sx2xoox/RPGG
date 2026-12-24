@@ -44,17 +44,6 @@ public final class AdventureValidator {
         boolean lore(String id);
     }
 
-    /** Vanilla sub-variants the variant service can apply, by entity type. */
-    public static final Map<String, Set<String>> ENTITY_VARIANTS = Map.of(
-            "wolf", Set.of("pale", "spotted", "snowy", "black", "ashen", "rusty", "woods", "chestnut", "striped"),
-            "frog", Set.of("temperate", "warm", "cold"),
-            "parrot", Set.of("red", "blue", "green", "cyan", "gray"),
-            "fox", Set.of("red", "snow"),
-            "goat", Set.of("screaming"),
-            "slime", Set.of("big"),
-            "magma_cube", Set.of("big"),
-            "rabbit", Set.of("brown", "white", "black", "black_and_white", "gold", "salt_and_pepper"));
-
     public static final Set<String> GLOWS = Set.of("black", "dark_blue", "dark_green", "dark_aqua", "dark_red",
             "dark_purple", "gold", "gray", "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white");
 
@@ -224,13 +213,6 @@ public final class AdventureValidator {
         if (!r.mob(v.base())) issues.error(w, "unknown base mob '" + v.base() + "'");
         if (v.id().equals(v.base())) issues.error(w, "variant cannot replace itself");
         if (v.glow() != null && !GLOWS.contains(v.glow())) issues.error(w, "unknown glow colour '" + v.glow() + "'");
-        if (v.entityVariant() != null) {
-            String ent = r.entity(v.id());
-            Set<String> ok = ent == null ? null : ENTITY_VARIANTS.get(ent);
-            if (ok == null || !ok.contains(v.entityVariant())) {
-                issues.error(w, "entity_variant '" + v.entityVariant() + "' not supported for " + ent);
-            }
-        }
         String be = r.entity(v.base()), ve = r.entity(v.id());
         if (be != null && ve != null && !be.equals(ve)) issues.warn(w, "variant body " + ve + " differs from base " + be);
     }

@@ -14,23 +14,12 @@ import gg.resona.mob.hook.VariantHook;
 import gg.resona.mob.model.MobDef;
 import gg.resona.mob.model.SpawnGroupDef;
 import gg.resona.profile.PlayerSession;
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Fox;
-import org.bukkit.entity.Frog;
-import org.bukkit.entity.Goat;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.MagmaCube;
-import org.bukkit.entity.Parrot;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Rabbit;
-import org.bukkit.entity.Slime;
-import org.bukkit.entity.Wolf;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 
@@ -107,73 +96,16 @@ public final class VariantService implements VariantHook {
         announce(mob, v);
     }
 
-    /** Applies the vanilla sub-variant and glow (also used by the admin spawn command). */
+    /** Outlines the variant's own body in its colour (also used by the admin spawn command). */
     public void look(LivingEntity e, VariantDef v) {
-        if (v.entityVariant() != null) applyEntityVariant(e, v.entityVariant());
-        if (v.glow() != null) {
-            Team t = team(v.glow());
-            if (t != null) {
-                t.addEntry(e.getUniqueId().toString());
-                e.setGlowing(true);
-            }
-        }
+        NamedTextColor c = v.glow() == null ? null : NamedTextColor.NAMES.value(v.glow());
+        if (c != null) adv.mobs().glow(e, org.bukkit.Color.fromRGB(c.value()));
     }
 
-    private static Team team(String colour) {
-        NamedTextColor c = NamedTextColor.NAMES.value(colour);
-        if (c == null) return null;
-        Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
-        String name = TEAM_PREFIX + colour;
-        Team t = main.getTeam(name);
-        if (t == null) {
-            t = main.registerNewTeam(name);
-            t.color(c);
-            t.setOption(Team.Option.COLLISION_RULE, Team.OptionStatus.ALWAYS);
-        }
-        return t;
-    }
-
-    /** Empties the glow teams at startup: entries of mobs from before a restart or crash would otherwise pile up in scoreboard.dat. */
+    /** Removes the glow teams older versions left in scoreboard.dat (variants glow through their own body now). */
     public static void clearTeams() {
         Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
-        for (Team t : main.getTeams()) {
-            if (!t.getName().startsWith(TEAM_PREFIX)) continue;
-            for (String entry : Set.copyOf(t.getEntries())) t.removeEntry(entry);
-        }
-    }
-
-    /** Removes the dead mob's glow entry so the team does not grow without end. */
-    public void forget(Entity e) {
-        String entry = e.getUniqueId().toString();
-        Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
-        Team t = main.getEntryTeam(entry);
-        if (t != null && t.getName().startsWith(TEAM_PREFIX)) t.removeEntry(entry);
-    }
-
-    private static void applyEntityVariant(LivingEntity e, String name) {
-        String n = name.toLowerCase(Locale.ROOT);
-        try {
-            switch (e) {
-                case Wolf w -> {
-                    Wolf.Variant wv = RegistryAccess.registryAccess().getRegistry(RegistryKey.WOLF_VARIANT).get(Key.key(n));
-                    if (wv != null) w.setVariant(wv);
-                }
-                case Frog f -> {
-                    Frog.Variant fv = RegistryAccess.registryAccess().getRegistry(RegistryKey.FROG_VARIANT).get(Key.key(n));
-                    if (fv != null) f.setVariant(fv);
-                }
-                case Parrot p -> p.setVariant(Parrot.Variant.valueOf(n.toUpperCase(Locale.ROOT)));
-                case Fox f -> f.setFoxType(Fox.Type.valueOf(n.toUpperCase(Locale.ROOT)));
-                case Goat g -> g.setScreaming(n.equals("screaming"));
-                case Rabbit r -> r.setRabbitType(Rabbit.Type.valueOf(n.toUpperCase(Locale.ROOT)));
-                case MagmaCube m -> m.setSize(4);
-                case Slime s -> s.setSize(4);
-                default -> {
-                }
-            }
-        } catch (IllegalArgumentException ignored) {
-            // validated at load; an unknown name leaves the default look
-        }
+        for (Team t : Set.copyOf(main.getTeams())) if (t.getName().startsWith(TEAM_PREFIX)) t.unregister();
     }
 
     private void announce(MobView mob, VariantDef v) {
@@ -213,7 +145,6 @@ public final class VariantService implements VariantHook {
         boolean variant = adv.variants.contains(victim.mobId());
         MobDef def = adv.mobs().def(victim.mobId()).orElse(null);
         boolean rare = def != null && def.tags().contains("rare");
-        forget(victim.entity());
         if (!variant && !rare) return;
         Set<UUID> who = new HashSet<>(contributions.eligible(0.10));
         if (killer != null) who.add(killer.getUniqueId());

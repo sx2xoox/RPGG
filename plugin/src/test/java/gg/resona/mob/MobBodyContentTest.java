@@ -2,13 +2,8 @@ package gg.resona.mob;
 
 import gg.resona.mob.body.BodySpec;
 import gg.resona.mob.model.EquipSpec;
-import gg.resona.mob.model.AttackStyle;
+import gg.resona.mob.model.Gait;
 import gg.resona.mob.model.MobDef;
-import gg.resona.mob.runtime.MobFactory;
-import gg.resona.combat.Element;
-import org.bukkit.Material;
-import org.bukkit.entity.AbstractSkeleton;
-import org.bukkit.entity.Pillager;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.EquipmentSlot;
@@ -67,7 +62,7 @@ class MobBodyContentTest {
     /**
      * User order 2026-12-20 ("온리 모델링만으로 자체제작"): no mob may show a vanilla body or pose.
      * Every mob hides its base, wears no equipment shell layer, and its rig has walk + attack/cast
-     * frames (squash oozes move by squash but still lunge with an attack frame, mob_remake.md §7).
+     * frames (oozes move by contracting but still lunge with an attack frame, mob_remake.md §7).
      * Mirrors tools/pack/audit_mob_bodies.py.
      */
     @Test
@@ -86,7 +81,7 @@ class MobBodyContentTest {
                 }
             }
             BodySpec.Part main = b.parts().getFirst();
-            if (main.walk().isEmpty() && !b.squash() && b.bob() <= 0) bad.add(d.id() + ": no walk frames");
+            if (main.walk().isEmpty() && d.move() != Gait.SURGE && b.bob() <= 0) bad.add(d.id() + ": no walk frames");
             if (b.parts().stream().noneMatch(p -> p.attack() != null)) {
                 bad.add(d.id() + ": no attack/cast frame");
             }
@@ -97,34 +92,28 @@ class MobBodyContentTest {
     /**
      * A hidden base still renders its equipment on the invisible vanilla bones (a floating axe, crossbow or helmet
      * beside the rig), so a rig mob carries its weapon and head in the rig itself (docs/modules/mob_bodies.md §6.11).
-     * The only equipment left is a plain bow / crossbow for the vanilla ranged goals, which MobFactory draws with the
-     * empty {@code mob/hidden} model; mobs the brain shoots for do not need even that.
      * Mirrors tools/pack/audit_mob_bodies.py.
      */
     @Test
-    void hiddenBasesShowNoVanillaItem() throws Exception {
-        Set<String> items = declared("items", "items");
+    void hiddenBasesShowNoVanillaItem() {
         List<String> bad = new ArrayList<>();
-        boolean launcher = false;
         for (MobDef d : BundledMobContent.get().mobs.values()) {
-            BodySpec b = d.body();
-            if (b == null || !b.hideBase()) continue;
-            Class<?> type = d.entity().getEntityClass();
-            boolean vanillaRanged = d.attack() == AttackStyle.RANGED && d.attackElement() == Element.PHYSICAL
-                    && type != null && (AbstractSkeleton.class.isAssignableFrom(type) || Pillager.class.isAssignableFrom(type));
-            for (var e : d.equipment().entrySet()) {
-                EquipSpec s = e.getValue();
-                Material m = s.material() == null ? null : Material.matchMaterial(s.material());
-                if (m == null || !MobFactory.keptOnHiddenBase(e.getKey(), m) || s.model() != null || s.item() != null) {
-                    bad.add(d.id() + ": " + e.getKey() + " item on a hidden base (carry it in the rig instead)");
-                } else if (!vanillaRanged) {
-                    bad.add(d.id() + ": " + e.getKey() + " launcher kept but no vanilla ranged goal uses it");
-                } else {
-                    launcher = true;
-                }
-            }
+            if (d.body() != null && d.body().hideBase() && !d.equipment().isEmpty()) bad.add(d.id() + ": " + d.equipment().keySet());
         }
-        if (launcher && !items.contains(MobFactory.HIDDEN_MODEL)) bad.add("pack lacks " + MobFactory.HIDDEN_MODEL);
         assertTrue(bad.isEmpty(), () -> String.join("\n", bad));
+    }
+
+    /** User order 2026-12-24: no mob moves like a vanilla one; every movement style is in use, fliers turn with their flight. */
+    @Test
+    void gaitsMatchTheBodies() {
+        Set<Gait> used = java.util.EnumSet.noneOf(Gait.class);
+        List<String> bad = new ArrayList<>();
+        for (MobDef d : BundledMobContent.get().mobs.values()) {
+            used.add(d.move());
+            if (d.move() == Gait.SOAR && !d.body().pitch()) bad.add(d.id() + ": soars without pitch");
+            if (d.move() == Gait.SOAR && d.attack() != gg.resona.mob.model.AttackStyle.MELEE) bad.add(d.id() + ": only melee mobs can stoop");
+        }
+        assertTrue(bad.isEmpty(), () -> String.join("\n", bad));
+        assertTrue(used.containsAll(List.of(Gait.values())), used::toString);
     }
 }

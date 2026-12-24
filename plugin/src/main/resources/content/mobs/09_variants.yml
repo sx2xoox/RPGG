@@ -7,6 +7,7 @@
 echo_rat_white:
   name: 흰털 메아리 들쥐
   entity: silverfish
+  move: scurry
   sounds:
     ambient: {sound: resona:mob.vermin.ambient, pitch: 1.12}
     hurt: {sound: resona:mob.vermin.hurt, pitch: 1.12}
@@ -21,6 +22,7 @@ echo_rat_white:
   aggro: 9
   codex: beast
   body:
+    hide_base: true
     shadow: 0.2
     parts:
       - {model: mob_body/echo_rat_white, at: [0, 0.294, 0], scale: 0.588, walk: [mob_body/echo_rat_white_a, mob_body/echo_rat_white_b], attack: mob_body/echo_rat_white_atk}
@@ -32,7 +34,8 @@ echo_rat_white:
 
 song_boar_gilded:
   name: 금빛 갈기 멧돼지
-  entity: hoglin
+  entity: polar_bear
+  move: barge
   sounds:
     ambient: {sound: resona:mob.boar.ambient, pitch: 0.92}
     hurt: {sound: resona:mob.boar.hurt, pitch: 0.92}
@@ -43,7 +46,7 @@ song_boar_gilded:
   hp: 1.5
   damage: 1.1
   scale: 1.15
-  speed: 0.95
+  speed: 1.14
   aggro: 8
   codex: beast
   body:
@@ -69,7 +72,7 @@ song_boar_gilded:
 
 bandit_duelist:
   name: 외팔 결투꾼
-  entity: piglin_brute
+  entity: zombie
   sounds:
     ambient: {sound: resona:mob.brigand.ambient, pitch: 0.95}
     hurt: {sound: resona:mob.brigand.hurt, pitch: 0.95}
@@ -80,7 +83,7 @@ bandit_duelist:
   hp: 1.35
   damage: 1.12
   scale: 1.1
-  speed: 1.05
+  speed: 1.47
   body:
     hide_base: true
     shadow: 0.45
@@ -107,7 +110,9 @@ bandit_duelist:
 
 cog_hound_soot:
   name: 검댕 들개
-  entity: wolf
+  entity: pig
+  move: prowl
+  clearance: 3
   sounds:
     ambient: {sound: resona:mob.hound.ambient, pitch: 0.92}
     hurt: {sound: resona:mob.hound.hurt, pitch: 0.92}
@@ -117,8 +122,8 @@ cog_hound_soot:
   weakness: frost
   hp: 1.19
   damage: 1.16
-  scale: 1.05
-  speed: 1.21
+  scale: 0.8925
+  speed: 1.45
   aggro: 14
   codex: beast
   loot: variant_cog_hound_soot
@@ -137,13 +142,16 @@ cog_hound_soot:
   tags: [variant, colour]
   lore: [화덕 옆에서 자란 놈이다. 털에서 아직 탄내가 나서 바람만 맞으면 어디 있는지 안다.]
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/cog_hound_soot_body, at: [0, 0.5, 0], scale: 1.0, walk: [mob_body/cog_hound_soot_body_a, mob_body/cog_hound_soot_body_b], attack: mob_body/cog_hound_soot_body_atk}
+      - {model: mob_body/cog_hound_soot_body, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/cog_hound_soot_body_a, mob_body/cog_hound_soot_body_b], attack: mob_body/cog_hound_soot_body_atk}
 rust_ooze_verdigris:
   name: 푸른녹 점액
-  entity: slime
+  entity: pig
+  move: surge
+  clearance: 2
   sounds:
     ambient: {sound: resona:mob.ooze.ambient, pitch: 0.92}
     hurt: {sound: resona:mob.ooze.hurt, pitch: 0.92}
@@ -154,17 +162,15 @@ rust_ooze_verdigris:
   resist: {physical: 0.85}
   hp: 1.25
   damage: 0.9
-  scale: 1.0
-  speed: 1.0
-  size: 3
+  scale: 1.7333
+  speed: 0.9
   codex: aberration
   body:
     hide_base: true
-    shadow: 0.3
-    squash: true
+    shadow: 0.5192
     death: fade
     parts:
-      - {model: mob_body/rust_ooze_verdigris_body, at: [0, 0.185, 0], scale: 0.37, attack: mob_body/rust_ooze_verdigris_body_atk}
+      - {model: mob_body/rust_ooze_verdigris_body, at: [0, 0.3202, 0], scale: 0.6404, attack: mob_body/rust_ooze_verdigris_body_atk}
   loot: variant_rust_ooze_verdigris
   gold: [10, 22]
   affix_count: 0
@@ -184,7 +190,7 @@ logger_veteran:
   hp: 1.65
   damage: 1.32
   scale: 1.1
-  speed: 1.0
+  speed: 0.92
   body:
     hide_base: true
     shadow: 0.45
@@ -202,7 +208,8 @@ logger_veteran:
 
 glass_jackal_spotted:
   name: 점박이 자칼
-  entity: wolf
+  entity: pig
+  move: prowl
   sounds:
     ambient: {sound: resona:mob.jackal.ambient, pitch: 1.06}
     hurt: {sound: resona:mob.jackal.hurt, pitch: 1.06}
@@ -212,8 +219,8 @@ glass_jackal_spotted:
   weakness: lightning
   hp: 0.94
   damage: 1.05
-  scale: 0.9
-  speed: 1.44
+  scale: 0.765
+  speed: 1.73
   aggro: 12
   codex: beast
   loot: variant_glass_jackal_spotted
@@ -222,13 +229,15 @@ glass_jackal_spotted:
   tags: [variant, colour]
   lore: [모래 위에서 점박이 무늬가 그림자처럼 보인다. 대상들은 그림자가 움직이면 활부터 든다.]
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/glass_jackal_spotted_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/glass_jackal_spotted_rm_a, mob_body/glass_jackal_spotted_rm_b], attack: mob_body/glass_jackal_spotted_rm_atk}
+      - {model: mob_body/glass_jackal_spotted_rm, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/glass_jackal_spotted_rm_a, mob_body/glass_jackal_spotted_rm_b], attack: mob_body/glass_jackal_spotted_rm_atk}
 prism_scorpion_dusk:
   name: 노을 전갈
   entity: spider
+  move: skitter
   sounds:
     ambient: {sound: resona:mob.prism.ambient, pitch: 0.95}
     hurt: {sound: resona:mob.prism.hurt, pitch: 0.95}
@@ -241,10 +250,11 @@ prism_scorpion_dusk:
   damage: 1.16
   defense: 1.3
   scale: 1.32
-  speed: 1.05
+  speed: 1.26
   body:
-    shadow: 0.7
+    hide_base: true
     plate_lift: 0.4
+    shadow: 0.7
     parts:
     - {model: mob_body/prism_scorpion_dusk, at: [0, 0.5, -0.094], scale: 1.0, walk: [mob_body/prism_scorpion_dusk_a, mob_body/prism_scorpion_dusk_b], attack: mob_body/prism_scorpion_dusk_atk}
   aggro: 10
@@ -279,7 +289,7 @@ dune_ghoul_waterbearer:
   hp: 1.65
   damage: 1.15
   scale: 1.1
-  speed: 1.0
+  speed: 0.92
   body:
     hide_base: true
     shadow: 0.45
@@ -297,7 +307,8 @@ dune_ghoul_waterbearer:
 
 frost_wolf_black:
   name: 검은 서리 늑대
-  entity: wolf
+  entity: pig
+  move: prowl
   sounds:
     ambient: {sound: resona:mob.frostwolf.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.frostwolf.hurt, pitch: 0.9}
@@ -308,8 +319,8 @@ frost_wolf_black:
   resist: {frost: 0.85}
   hp: 1.12
   damage: 1.16
-  scale: 1.21
-  speed: 1.26
+  scale: 1.0285
+  speed: 1.51
   aggro: 14
   attack: {style: melee, element: frost}
   codex: beast
@@ -330,13 +341,15 @@ frost_wolf_black:
   tags: [variant, colour]
   lore: ['눈밭에서 혼자 검다. 무리에 못 껴서 혼자 사냥한다고들 하는데, 기사단 척후병 이수는 무리가 이놈을 피한다고 했다.']
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/frost_wolf_black_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_black_rm_a, mob_body/frost_wolf_black_rm, mob_body/frost_wolf_black_rm_b, mob_body/frost_wolf_black_rm], attack: mob_body/frost_wolf_black_rm_atk}
+      - {model: mob_body/frost_wolf_black_rm, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/frost_wolf_black_rm_a, mob_body/frost_wolf_black_rm, mob_body/frost_wolf_black_rm_b, mob_body/frost_wolf_black_rm], attack: mob_body/frost_wolf_black_rm_atk}
 frosthorn_goat_screamer:
   name: 비명 산양
-  entity: goat
+  entity: cow
+  move: barge
   sounds:
     ambient: {sound: resona:mob.ram.ambient, pitch: 1.18}
     hurt: {sound: resona:mob.ram.hurt, pitch: 1.18}
@@ -347,16 +360,15 @@ frosthorn_goat_screamer:
   resist: {frost: 0.85}
   hp: 1.25
   damage: 1.1
-  scale: 1.37
-  speed: 1.0
+  scale: 1.2741
+  speed: 1.05
   aggro: 9
   codex: beast
   body:
     hide_base: true
-    shadow: 0.45
-    vanilla_horns: false
+    shadow: 0.4839
     parts:
-      - {model: mob_body/frosthorn_goat_screamer_rm, at: [0, 0.75, 0], scale: 1, walk: [mob_body/frosthorn_goat_screamer_rm_a, mob_body/frosthorn_goat_screamer_rm_b], attack: mob_body/frosthorn_goat_screamer_rm_atk}
+      - {model: mob_body/frosthorn_goat_screamer_rm, at: [0, 0.8065, 0], scale: 1.0753, walk: [mob_body/frosthorn_goat_screamer_rm_a, mob_body/frosthorn_goat_screamer_rm_b], attack: mob_body/frosthorn_goat_screamer_rm_atk}
   loot: variant_frosthorn_goat_screamer
   gold: [24, 37]
   affix_count: 0
@@ -376,6 +388,7 @@ frosthorn_goat_screamer:
 snow_stalker_elder:
   name: 늙은 뒷걸음 곰
   entity: polar_bear
+  move: barge
   sounds:
     ambient: {sound: resona:mob.bear.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.bear.hurt, pitch: 0.9}
@@ -387,7 +400,7 @@ snow_stalker_elder:
   hp: 2.1
   damage: 1.38
   scale: 1.2
-  speed: 0.9
+  speed: 1.12
   aggro: 10
   codex: beast
   body:
@@ -415,7 +428,9 @@ snow_stalker_elder:
 
 plague_toad_pale:
   name: 흰배 두꺼비
-  entity: frog
+  entity: pig
+  move: leap
+  clearance: 5
   sounds:
     ambient: {sound: resona:mob.toad.ambient, pitch: 1.08}
     hurt: {sound: resona:mob.toad.hurt, pitch: 1.08}
@@ -426,15 +441,15 @@ plague_toad_pale:
   resist: {void: 0.85}
   hp: 1.25
   damage: 1.0
-  scale: 2.31
-  speed: 1.0
+  scale: 1.386
+  speed: 1.1
   aggro: 10
   codex: beast
   body:
     hide_base: true
-    shadow: 0.6
+    shadow: 1
     parts:
-      - {model: mob_body/remake/plague_toad_pale, at: [0, 0.2381, 0.0], scale: 0.4762, walk: [mob_body/remake/plague_toad_pale_a, mob_body/remake/plague_toad_pale_b], attack: mob_body/remake/plague_toad_pale_atk}
+      - {model: mob_body/remake/plague_toad_pale, at: [0, 0.3968, 0], scale: 0.7937, walk: [mob_body/remake/plague_toad_pale_a, mob_body/remake/plague_toad_pale_b], attack: mob_body/remake/plague_toad_pale_atk}
   loot: variant_plague_toad_pale
   gold: [31, 45]
   affix_count: 0
@@ -455,7 +470,9 @@ plague_toad_pale:
 
 ash_crow_scarlet:
   name: 홍관 까마귀
-  entity: parrot
+  entity: pig
+  move: soar
+  clearance: 4
   sounds:
     ambient: {sound: resona:mob.crow.ambient, pitch: 1.08}
     hurt: {sound: resona:mob.crow.hurt, pitch: 1.08}
@@ -465,17 +482,18 @@ ash_crow_scarlet:
   weakness: lightning
   hp: 0.81
   damage: 1.1
-  scale: 1.65
+  scale: 1.485
   speed: 1.26
   aggro: 16
   aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
   codex: beast
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.25
+    shadow: 0.2778
     pitch: true
     parts:
-      - {model: mob_body/remake/ash_crow_scarlet, at: [0, 0.3, 0.0], scale: 0.6, walk: [mob_body/remake/ash_crow_scarlet_up, mob_body/remake/ash_crow_scarlet_down], attack: mob_body/remake/ash_crow_scarlet_atk}
+      - {model: mob_body/remake/ash_crow_scarlet, at: [0, 0.3333, 0], scale: 0.6667, walk: [mob_body/remake/ash_crow_scarlet_up, mob_body/remake/ash_crow_scarlet_down], attack: mob_body/remake/ash_crow_scarlet_atk}
   loot: variant_ash_crow_scarlet
   gold: [31, 45]
   affix_count: 0
@@ -484,7 +502,9 @@ ash_crow_scarlet:
 
 ember_ooze_swollen:
   name: 부푼 기름 점액
-  entity: magma_cube
+  entity: pig
+  move: surge
+  clearance: 2
   sounds:
     ambient: {sound: resona:mob.tar.ambient, pitch: 0.88}
     hurt: {sound: resona:mob.tar.hurt, pitch: 0.88}
@@ -495,17 +515,15 @@ ember_ooze_swollen:
   resist: {fire: 0.75}
   hp: 1.58
   damage: 1.21
-  scale: 1.0
-  speed: 1.0
-  size: 3
+  scale: 1.7333
+  speed: 0.9
   codex: elemental
   body:
     hide_base: true
-    shadow: 0.42
-    squash: true
+    shadow: 0.7269
     death: fade
     parts:
-      - {model: mob_body/remake/ember_ooze_swollen, at: [0, 0.21, 0.0], scale: 0.42, attack: mob_body/remake/ember_ooze_swollen_atk}
+      - {model: mob_body/remake/ember_ooze_swollen, at: [0, 0.3635, 0], scale: 0.7269, attack: mob_body/remake/ember_ooze_swollen_atk}
   loot: variant_ember_ooze_swollen
   gold: [31, 45]
   affix_count: 1
@@ -517,7 +535,9 @@ ember_ooze_swollen:
 
 null_ooze_clear:
   name: 맑은 점액
-  entity: slime
+  entity: pig
+  move: surge
+  clearance: 3
   sounds:
     ambient: {sound: resona:mob.ooze.ambient, pitch: 1.1}
     hurt: {sound: resona:mob.ooze.hurt, pitch: 1.1}
@@ -528,18 +548,16 @@ null_ooze_clear:
   resist: {void: 0.75, physical: 0.85}
   hp: 1.38
   damage: 1.05
-  scale: 1.05
-  speed: 1.0
-  size: 3
+  scale: 1.82
+  speed: 0.9
   aura: {particle: portal, count: 2, spread: 0.6, speed: 0.1}
   codex: aberration
   body:
     hide_base: true
-    shadow: 0.35
-    squash: true
+    shadow: 0.6058
     death: fade
     parts:
-      - {model: mob_body/remake/null_ooze_clear, at: [0, 0.185, 0.0], scale: 0.37, attack: mob_body/remake/null_ooze_clear_atk}
+      - {model: mob_body/remake/null_ooze_clear, at: [0, 0.3202, 0], scale: 0.6404, attack: mob_body/remake/null_ooze_clear_atk}
   loot: variant_null_ooze_clear
   gold: [39, 52]
   affix_count: 0
@@ -548,7 +566,8 @@ null_ooze_clear:
 
 hollow_boar_pale:
   name: 흰 벼랑 멧돼지
-  entity: zoglin
+  entity: polar_bear
+  move: barge
   sounds:
     ambient: {sound: resona:mob.boar.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.boar.hurt, pitch: 0.9}
@@ -560,7 +579,7 @@ hollow_boar_pale:
   hp: 1.62
   damage: 1.21
   scale: 1.05
-  speed: 1.0
+  speed: 1.2
   codex: beast
   body:
     hide_base: true
@@ -596,7 +615,7 @@ miner_foreman_lost:
   hp: 1.72
   damage: 1.26
   scale: 1.1
-  speed: 1.0
+  speed: 0.92
   codex: undead
   loot: variant_miner_foreman_lost
   gold: [39, 52]
@@ -613,7 +632,9 @@ miner_foreman_lost:
       - {model: mob_body/remake/miner_foreman_lost, at: [0, 0.6941, 0.0], scale: 1.3881, walk: [mob_body/remake/miner_foreman_lost_a, mob_body/remake/miner_foreman_lost_b], attack: mob_body/remake/miner_foreman_lost_atk}
 bell_ember_cold:
   name: 식은 종 조각
-  entity: blaze
+  entity: zombie
+  move: hover
+  clearance: 3
   sounds:
     ambient: {sound: resona:mob.bellshard.ambient, pitch: 0.88}
     hurt: {sound: resona:mob.bellshard.hurt, pitch: 0.88}
@@ -624,17 +645,17 @@ bell_ember_cold:
   resist: {fire: 0.75}
   hp: 1.06
   damage: 1.26
-  scale: 1.05
-  speed: 1.0
+  scale: 0.945
   attack: {style: caster, element: fire, range: 12, interval: 2.0, model: mob/orb_fire}
   codex: elemental
   body:
+    plate_lift: 0.05
     hide_base: true
-    shadow: 0.4
-    bob: 0.08
+    shadow: 0.4444
+    bob: 0.0889
     parts:
-      - {model: mob_body/bell_ember_cold, at: [0, 1.05, 0], scale: 1.0, walk: [mob_body/bell_ember_cold, mob_body/bell_ember_cold_b], attack: mob_body/bell_ember_cold_atk}
-      - {model: mob_body/bell_ember_shard_cold, at: [0, 1.05, 0], scale: 1.0, spin: 120}
+      - {model: mob_body/bell_ember_cold, at: [0, 1.1667, 0], scale: 1.1111, walk: [mob_body/bell_ember_cold, mob_body/bell_ember_cold_b], attack: mob_body/bell_ember_cold_atk}
+      - {model: mob_body/bell_ember_shard_cold, at: [0, 1.1667, 0], scale: 1.1111, spin: 120}
   loot: variant_bell_ember_cold
   gold: [46, 60]
   affix_count: 0
@@ -643,7 +664,9 @@ bell_ember_cold:
 
 belfry_gargoyle_moss:
   name: 이끼 가고일
-  entity: phantom
+  entity: silverfish
+  move: soar
+  clearance: 4
   sounds:
     ambient: {sound: resona:mob.gargoyle.ambient, pitch: 0.92}
     hurt: {sound: resona:mob.gargoyle.hurt, pitch: 0.92}
@@ -654,16 +677,15 @@ belfry_gargoyle_moss:
   resist: {physical: 0.85}
   hp: 1.12
   damage: 1.21
-  scale: 1.76
-  speed: 1.0
+  scale: 3.696
   aggro: 20
   codex: construct
   body:
     hide_base: true
-    shadow: 0.6
+    shadow: 0.2857
     pitch: true
     parts:
-      - {model: mob_body/belfry_gargoyle_moss_rm, at: [0, 0.4, 0], scale: 1, walk: [mob_body/belfry_gargoyle_moss_rm, mob_body/belfry_gargoyle_moss_rm_up, mob_body/belfry_gargoyle_moss_rm, mob_body/belfry_gargoyle_moss_rm_down], attack: mob_body/belfry_gargoyle_moss_rm_atk}
+      - {model: mob_body/belfry_gargoyle_moss_rm, at: [0, 0.1905, 0], scale: 0.4762, walk: [mob_body/belfry_gargoyle_moss_rm, mob_body/belfry_gargoyle_moss_rm_up, mob_body/belfry_gargoyle_moss_rm, mob_body/belfry_gargoyle_moss_rm_down], attack: mob_body/belfry_gargoyle_moss_rm_atk}
   loot: variant_belfry_gargoyle_moss
   gold: [46, 60]
   affix_count: 0
@@ -672,18 +694,18 @@ belfry_gargoyle_moss:
 
 zealot_flagellant:
   name: 채찍 고행자
-  entity: piglin_brute
+  entity: zombie
   rank: elite
   level: [85, 93]
   weakness: void
   hp: 1.65
   damage: 1.38
   scale: 1.1
-  speed: 1.0
+  speed: 1.4
   body:
+    plate_lift: 0.35
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.35
     parts:
       - {model: mob_body/zealot_flagellant_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/zealot_flagellant_rm_a, mob_body/zealot_flagellant_rm_b], attack: mob_body/zealot_flagellant_rm_atk}
   silent: true

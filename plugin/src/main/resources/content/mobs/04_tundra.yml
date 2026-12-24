@@ -2,7 +2,9 @@
 
 frost_wolf:
   name: 서리 늑대
-  entity: wolf
+  entity: pig
+  move: prowl
+  clearance: 3
   sounds:
     ambient: {sound: resona:mob.frostwolf.ambient}
     hurt: {sound: resona:mob.frostwolf.hurt}
@@ -12,8 +14,8 @@ frost_wolf:
   resist: {frost: 0.85}
   hp: 0.9
   damage: 1.05
-  speed: 1.15
-  scale: 1.1
+  speed: 1.38
+  scale: 0.935
   aggro: 14
   attack: {style: melee, element: frost}
   codex: beast
@@ -23,13 +25,14 @@ frost_wolf:
   lore:
     - "울지 않는 늑대다. 설원에선 소리가 얼어서라고들 하는데, 사냥꾼 오렌은 놈들이 일부러 참는 거라고 했다."
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/frost_wolf_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/frost_wolf_rm_a, mob_body/frost_wolf_rm, mob_body/frost_wolf_rm_b, mob_body/frost_wolf_rm], attack: mob_body/frost_wolf_rm_atk}
+      - {model: mob_body/frost_wolf_rm, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/frost_wolf_rm_a, mob_body/frost_wolf_rm, mob_body/frost_wolf_rm_b, mob_body/frost_wolf_rm], attack: mob_body/frost_wolf_rm_atk}
 hushed_knight:
   name: 무음 기사
-  entity: skeleton
+  entity: zombie
   level: [42, 52]
   weakness: holy
   resist: {frost: 0.85}
@@ -44,6 +47,7 @@ hushed_knight:
   lore:
     - "갑옷이 부딪혀도 아무 소리가 안 난다. 기사단 문장은 긁어서 지웠다."
   body:
+    plate_lift: 0.04
     hide_base: true
     shadow: 0.45
     parts:
@@ -51,6 +55,7 @@ hushed_knight:
 snow_stalker:
   name: 뒷걸음 곰
   entity: polar_bear
+  move: barge
   sounds:
     ambient: {sound: resona:mob.bear.ambient}
     hurt: {sound: resona:mob.bear.hurt}
@@ -60,7 +65,7 @@ snow_stalker:
   resist: {frost: 0.75}
   hp: 1.4
   damage: 1.15
-  speed: 0.95
+  speed: 1.19
   aggro: 10
   codex: beast
   body:
@@ -76,7 +81,8 @@ snow_stalker:
 
 frozen_chorister:
   name: 얼어붙은 오라클원
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.choir.ambient}
     hurt: {sound: resona:mob.choir.hurt}
@@ -99,7 +105,9 @@ frozen_chorister:
       - {model: mob_body/frozen_chorister_rm, at: [0, 0.875, 0], scale: 1.0, walk: [mob_body/frozen_chorister_rm_a, mob_body/frozen_chorister_rm_b], attack: mob_body/frozen_chorister_rm_atk}
 frosthorn_goat:
   name: 고드름뿔 산양
-  entity: goat
+  entity: cow
+  move: barge
+  speed: 1.05
   sounds:
     ambient: {sound: resona:mob.ram.ambient}
     hurt: {sound: resona:mob.ram.hurt}
@@ -109,15 +117,14 @@ frosthorn_goat:
   resist: {frost: 0.85}
   hp: 1.0
   damage: 1.05
-  scale: 1.3
+  scale: 1.209
   aggro: 9
   codex: beast
   body:
     hide_base: true
-    shadow: 0.45
-    vanilla_horns: false
+    shadow: 0.4839
     parts:
-      - {model: mob_body/frosthorn_goat_rm, at: [0, 0.75, 0], scale: 1, walk: [mob_body/frosthorn_goat_rm_a, mob_body/frosthorn_goat_rm_b], attack: mob_body/frosthorn_goat_rm_atk}
+      - {model: mob_body/frosthorn_goat_rm, at: [0, 0.8065, 0], scale: 1.0753, walk: [mob_body/frosthorn_goat_rm_a, mob_body/frosthorn_goat_rm_b], attack: mob_body/frosthorn_goat_rm_atk}
   loot: zone_tundra_normal
   abilities:
     - {id: horn_slam, type: charge, cooldown: 10, cast: 1.0, coefficient: 1.4, length: 11, speed: 1.1, knockback: 1.6, range: [5, 13]}
@@ -126,7 +133,9 @@ frosthorn_goat:
 
 rime_wing:
   name: 눈보라 망령
-  entity: phantom
+  entity: silverfish
+  move: soar
+  clearance: 3
   sounds:
     ambient: {sound: resona:mob.rime.ambient}
     hurt: {sound: resona:mob.rime.hurt}
@@ -136,14 +145,14 @@ rime_wing:
   resist: {frost: 0.75}
   hp: 0.8
   damage: 1.1
-  scale: 1.2
+  scale: 2.52
   body:
     hide_base: true
-    shadow: 0.0
+    shadow: 0
     death: fade
     pitch: true
     parts:
-      - {model: mob_body/rime_wing_rm, at: [0, 0.25, 0], scale: 1, walk: [mob_body/rime_wing_rm, mob_body/rime_wing_rm_down], attack: mob_body/rime_wing_rm_atk}
+      - {model: mob_body/rime_wing_rm, at: [0, 0.119, 0], scale: 0.4762, walk: [mob_body/rime_wing_rm, mob_body/rime_wing_rm_down], attack: mob_body/rime_wing_rm_atk}
   aggro: 18
   codex: spirit
   aura: {particle: snowflake, count: 1, spread: 0.6, speed: 0.01}
@@ -162,7 +171,7 @@ frostbitten_pilgrim:
   weakness: void
   hp: 1.0
   damage: 1.0
-  speed: 0.9
+  speed: 0.83
   codex: undead
   loot: zone_tundra_normal
   lore:
@@ -176,7 +185,7 @@ frostbitten_pilgrim:
       - {model: mob_body/frostbitten_pilgrim_rm, at: [0, 1.1262, 0], scale: 1.06, walk: [mob_body/frostbitten_pilgrim_rm_a, mob_body/frostbitten_pilgrim_rm_b], attack: mob_body/frostbitten_pilgrim_rm_atk}
 hushed_captain:
   name: 무음 기사 단장
-  entity: skeleton
+  entity: zombie
   rank: elite
   level: [50, 55]
   weakness: frost
@@ -187,9 +196,9 @@ hushed_captain:
   silent: true
   codex: undead
   body:
+    plate_lift: 0.39
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.35
     parts:
       - {model: mob_body/hushed_captain_rm, at: [0, 0.9844, 0], scale: 1.05, walk: [mob_body/hushed_captain_rm_a, mob_body/hushed_captain_rm_b], attack: mob_body/hushed_captain_rm_atk}
   loot: zone_tundra_elite
@@ -202,7 +211,9 @@ hushed_captain:
 
 pack_alpha:
   name: 서리 늑대 우두머리
-  entity: wolf
+  entity: pig
+  move: prowl
+  clearance: 4
   sounds:
     ambient: {sound: resona:mob.frostwolf.ambient, pitch: 0.84}
     hurt: {sound: resona:mob.frostwolf.hurt, pitch: 0.84}
@@ -213,15 +224,16 @@ pack_alpha:
   resist: {frost: 0.75}
   hp: 1.2
   damage: 1.15
-  scale: 1.6
-  speed: 1.1
+  scale: 1.36
+  speed: 1.32
   attack: {style: melee, element: frost}
   codex: beast
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/pack_alpha_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/pack_alpha_rm_a, mob_body/pack_alpha_rm, mob_body/pack_alpha_rm_b, mob_body/pack_alpha_rm], attack: mob_body/pack_alpha_rm_atk}
+      - {model: mob_body/pack_alpha_rm, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/pack_alpha_rm_a, mob_body/pack_alpha_rm, mob_body/pack_alpha_rm_b, mob_body/pack_alpha_rm], attack: mob_body/pack_alpha_rm_atk}
   loot: zone_tundra_elite
   gold: [28, 46]
   abilities:
@@ -234,7 +246,7 @@ pack_alpha:
 
 silent_king_orvin:
   name: 무음 기사왕 오르빈
-  entity: skeleton
+  entity: zombie
   rank: boss
   level: [55, 55]
   weakness: holy
@@ -246,9 +258,9 @@ silent_king_orvin:
   codex: undead
   color: legendary
   body:
+    plate_lift: 0.64
     hide_base: true
     shadow: 0.6
-    plate_lift: 0.6
     parts:
       - {model: mob_body/silent_king_orvin_rm, at: [0, 1.4375, 0], scale: 1, walk: [mob_body/silent_king_orvin_rm_a, mob_body/silent_king_orvin_rm, mob_body/silent_king_orvin_rm_b, mob_body/silent_king_orvin_rm], attack: mob_body/silent_king_orvin_rm_atk}
   loot: zone_tundra_boss

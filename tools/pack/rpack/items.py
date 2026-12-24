@@ -195,10 +195,14 @@ def build_items(ctx: BuildContext):
                 if img is None:
                     continue
                 rel_tex = f"item/{ident}" if key == "0" else f"item/{ident}_{key}"
+                src_png = spec.get("png", "") if isinstance(spec, dict) else ""
+                lit = src_png.startswith("item/mob_body/")
+                if lit:  # one sheet for all frames of a body; mob_finish.py bakes light into it, so no palette rule
+                    rel_tex = src_png.removesuffix(".png")
                 tex_path = ctx.texture_path(NS, rel_tex)
                 if tex_path not in ctx.files:
                     # mask: true = greyscale picture coloured in game by a tint, outside the palette rule
-                    ctx.put_png(tex_path, img, palette_check=not (isinstance(spec, dict) and spec.get("mask")))
+                    ctx.put_png(tex_path, img, palette_check=not lit and not (isinstance(spec, dict) and spec.get("mask")))
                 tex_map[str(key)] = f"{NS}:{rel_tex}"
                 ctx.add_preview("items_3d_textures", f"{ident}#{key}", img)
             if "particle" not in tex_map and tex_map:
@@ -207,7 +211,10 @@ def build_items(ctx: BuildContext):
             if d.get("display"):
                 model["display"] = d["display"]
             _validate_elements(ctx, where, model)
-            ctx.put_json(model_path, model)
+            if ident.startswith("mob_body/"):  # thousands of plates each: no spaces, no names, three decimals
+                ctx.put_bytes(model_path, json.dumps(_lean(model), separators=(",", ":")).encode("ascii"))
+            else:
+                ctx.put_json(model_path, model)
             for n, state_src in enumerate(d.get("pulling") or []):
                 sp = ctx.rp / "models" / f"{state_src}.json"
                 if not sp.exists():
@@ -318,6 +325,17 @@ def build_items(ctx: BuildContext):
 
 #: Share of the strike after which each pose ends: thrown back fast, full reach at 2/7 (WhipMotion.REACH), drawn in slower.
 STRIKE_ENDS = (0.09, 0.18, 0.28, 0.5, 0.67, 0.83, 0.999)
+
+
+def _lean(node, digits=3):
+    if isinstance(node, dict):
+        return {k: _lean(v) for k, v in node.items() if not (k == "name" and "faces" in node)}
+    if isinstance(node, list):
+        return [_lean(v) for v in node]
+    if isinstance(node, float):
+        node = round(node, digits)
+        return int(node) if node == int(node) else node
+    return node
 
 
 def _strike(ctx, where, ident, d, tex_map, rest):

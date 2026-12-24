@@ -160,7 +160,8 @@ def part_faces(model_id, at, k):
         R, o = np.eye(3), np.zeros(3)
         r = el.get("rotation")
         if r:
-            R = rot_matrix(r["axis"], r["angle"])
+            R = (rot_matrix(r["axis"], r["angle"]) if "axis" in r else rot_matrix("z", r.get("z", 0))
+                 @ rot_matrix("y", r.get("y", 0)) @ rot_matrix("x", r.get("x", 0)))
             if r.get("rescale"):
                 sc = 1 / math.cos(math.radians(abs(r["angle"])))
                 S = np.diag([1 if r["axis"] == "x" else sc, 1 if r["axis"] == "y" else sc,
@@ -181,8 +182,8 @@ def part_faces(model_id, at, k):
     return faces
 
 
-def assemble(d, attack=False):
-    """All faces of the mob in body space, plus the list of skipped (missing) models."""
+def assemble(d, attack=False, pick=None):
+    """All faces of the mob in body space, plus the list of skipped (missing) models. ``pick(part)`` names a frame."""
     s = base_scale(d)
     faces, missing = [], []
     defs = item_definitions()
@@ -190,6 +191,9 @@ def assemble(d, attack=False):
         mid = p["attack"] if attack and p["attack"] else p["model"]
         if attack and p["attack"] and p["attack"] not in defs:
             mid = p["model"]  # BodyRigs falls back to the rest model
+        if pick:
+            want = pick(p)
+            mid = want if want and (RP / "models" / f"{want}.json").exists() else p["model"]
         if p["model"] not in defs:
             missing.append(p["model"])
             continue
@@ -363,6 +367,34 @@ def render_mob(d, cell=(250, 250)):
     return cells, missing, ppb, (hi - lo)
 
 
+def frame_strip(d, cell=300):
+    """Close look without the scale figure: rest, front, half and full step, wind-up, half and full attack."""
+    walk = lambda p, sfx="": next((w + sfx for w in p["walk"] if w != p["model"]), None)  # noqa: E731
+    atk = lambda sfx: (lambda p: p["attack"] and p["attack"] + sfx)  # noqa: E731
+    plans = [("rest", None, (35, 18)), ("front", None, (0, 6)), ("step/2", lambda p: walk(p, "_in"), (70, 10)),
+             ("step", walk, (70, 10)), ("wind-up", atk("_wind"), (50, 12)), ("strike/2", atk("_in"), (50, 12)),
+             ("strike", atk(""), (50, 12))]
+    out = []
+    sets = [(n, v, assemble(d, pick=p)[0]) for n, p, v in plans]
+    ppb = 1e9
+    for _, view, fs in sets:
+        right, up, _c = camera(*view)
+        pts = np.concatenate([f[0] for f in fs])
+        ppb = min(ppb, (cell - 12) / np.ptp(pts @ right), (cell - 24) / np.ptp(pts @ up))
+    for name, view, fs in sets:
+        right, up, _c = camera(*view)
+        pts = np.concatenate([f[0] for f in fs])
+        sx, sy = pts @ right, -(pts @ up)
+        img, z = raster([], view, ppb, (cell, cell), (0, 0))
+        tr = []
+        raster(fs, view, ppb, (cell, cell), (cell / 2 - (sx.min() + sx.max()) / 2 * ppb, cell - 6 - sy.max() * ppb), img, z, trans=tr)
+        blend(img, z, tr)
+        im = Image.fromarray(img, "RGBA")
+        ImageDraw.Draw(im).text((4, 2), name, fill=(170, 160, 150))
+        out.append(im)
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ sheets
 def font():
     try:
@@ -417,6 +449,16 @@ def main(argv=None):
         cell = int(argv[i + 1])
         del argv[i:i + 2]
     mobs = load_mobs()
+    if "--frames" in argv:  # --frames out.png id ...: every pose, close up
+        i = argv.index("--frames")
+        rows = [(m[0], frame_strip(m[1])) for m in mobs if m[0] in argv[i + 2:]]
+        im = Image.new("RGB", (300 * 7, 300 * len(rows)))
+        for y, (mid, cs) in enumerate(rows):
+            for x, c in enumerate(cs):
+                im.paste(c.convert("RGB"), (x * 300, y * 300))
+            ImageDraw.Draw(im).text((60, y * 300 + 2), mid, fill=(240, 232, 210))
+        im.save(argv[i + 1])
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     if argv:
         pick = [m for m in mobs if m[0] in argv]

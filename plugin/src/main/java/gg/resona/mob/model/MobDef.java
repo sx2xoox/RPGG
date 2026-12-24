@@ -27,8 +27,8 @@ public record MobDef(
         SoundSpec ambient, SoundSpec hurt, SoundSpec death,
         ParticleSpec spawnParticles, ParticleSpec aura,
         int affixCount, List<String> affixes,
-        boolean nameplate, boolean baby, int size, boolean silent, int clearance, List<String> tags,
-        gg.resona.mob.body.BodySpec body) {
+        boolean nameplate, boolean baby, boolean silent, int clearance, List<String> tags,
+        gg.resona.mob.body.BodySpec body, Gait move) {
 
     public MobDef {
         resist = Map.copyOf(resist);

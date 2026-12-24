@@ -15,9 +15,7 @@ public final class VariantParser implements ContentParser<VariantDef> {
         double chance = ctx.number(s, "chance", 0.005);
         if (chance <= 0 || chance > 0.2) ctx.error(s, "chance", "chance must be within (0, 0.2]");
         String glow = s.getString("glow", "none");
-        String ev = s.getString("entity_variant", "none");
         VariantDef.Announce ann = ctx.enumValue(s, "announce", VariantDef.Announce.class, VariantDef.Announce.LOCAL);
-        return new VariantDef(id, base, kind, chance, "none".equalsIgnoreCase(glow) ? null : glow,
-                "none".equalsIgnoreCase(ev) ? null : ev, ann);
+        return new VariantDef(id, base, kind, chance, "none".equalsIgnoreCase(glow) ? null : glow, ann);
     }
 }

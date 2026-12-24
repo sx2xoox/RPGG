@@ -7,6 +7,7 @@
 herald_of_silence:
   name: 적막의 전령
   entity: iron_golem
+  move: lumber
   rank: world_boss
   level: [60, 60]
   weakness: holy
@@ -18,9 +19,9 @@ herald_of_silence:
   speed: 0.9
   codex: construct
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.2
-    plate_lift: 0.4
     parts:
       - {model: mob_body/herald_of_silence_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/herald_of_silence_rm_a, mob_body/herald_of_silence_rm, mob_body/herald_of_silence_rm_b, mob_body/herald_of_silence_rm], attack: mob_body/herald_of_silence_rm_atk}
       - {model: mob_body/herald_of_silence_shards_rm, at: [0, 1.5, 0], scale: 1.0, spin: 24}
@@ -67,6 +68,7 @@ herald_of_silence:
 sawmill_ox:
   name: 제재소 황소
   entity: iron_golem
+  move: barge
   rank: world_boss
   level: [100, 100]
   weakness: lightning
@@ -128,14 +130,15 @@ sawmill_ox:
 
 # ---------------------------------------------------------------- 유리 사구: 모래고래 큰등
   body:
+    plate_lift: 0.6
     hide_base: true
     shadow: 1.2
-    plate_lift: 0.6
     parts:
       - {model: mob_body/sawmill_ox_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/sawmill_ox_rm_a, mob_body/sawmill_ox_rm, mob_body/sawmill_ox_rm_b, mob_body/sawmill_ox_rm], attack: mob_body/sawmill_ox_rm_atk}
 dune_whale:
   name: 모래고래 큰등
   entity: ravager
+  move: lumber
   rank: world_boss
   level: [100, 100]
   weakness: frost
@@ -144,7 +147,7 @@ dune_whale:
   damage: 1.0
   defense: 1.1
   scale: 2.4
-  speed: 0.8
+  speed: 0.96
   codex: beast
   color: mythic
   loot: world_boss_dune_whale
@@ -197,9 +200,9 @@ dune_whale:
 
 # ---------------------------------------------------------------- 잿빛 늪: 나루 두루미
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.4
-    plate_lift: 0.4
     parts:
       - {model: mob_body/dune_whale_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/dune_whale_rm_a, mob_body/dune_whale_rm, mob_body/dune_whale_rm_b, mob_body/dune_whale_rm], attack: mob_body/dune_whale_rm_atk}
 ferry_crane:
@@ -266,14 +269,15 @@ ferry_crane:
 
 # ---------------------------------------------------------------- 공허 심연: 받는 놈
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 0.9
-    plate_lift: 0.4
     parts:
       - {model: mob_body/ferry_crane_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/ferry_crane_rm_a, mob_body/ferry_crane_rm, mob_body/ferry_crane_rm_b, mob_body/ferry_crane_rm], attack: mob_body/ferry_crane_rm_atk}
 pit_catcher:
   name: 받는 놈
   entity: iron_golem
+  move: lumber
   rank: world_boss
   level: [100, 100]
   weakness: fire
@@ -333,8 +337,8 @@ pit_catcher:
     - "매달린 마을 사람들이 종추 구멍에 떨어뜨린 돌을 이백 년 동안 받아 온 것. 그래서 돌이 바닥에 닿는 소리가 한 번도 안 났다."
     - "종이 울린 뒤로 손을 놓았다. 돌이 처음으로 바닥에 닿았고, 그다음 날 이것이 올라왔다. 그렌은 받는 놈이라고 부른다. 이름을 붙이면 셈하기 편하다고 한다."
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.2
-    plate_lift: 0.4
     parts:
       - {model: mob_body/pit_catcher_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/pit_catcher_rm_a, mob_body/pit_catcher_rm, mob_body/pit_catcher_rm_b, mob_body/pit_catcher_rm], attack: mob_body/pit_catcher_rm_atk}

@@ -45,7 +45,10 @@ public final class BodyRigs {
     /** Part transformation updates sent per tick at most (each is one metadata packet per viewer). */
     static final int UPDATE_BUDGET = 480;
     private static final int ATTACH_AGE = 3;
-    private static final int ATTACK_TICKS = 6;
+    /** Ticks the strike frame stays after a blow lands. */
+    private static final int STRIKE_HOLD = 6;
+    /** Fewest ticks between two frames of a walk cycle. */
+    private static final int FRAME_GAP = 2;
     private static final int HURT_TICKS = 10; // the vanilla hurt overlay lasts 10 ticks too
     private static final int DEATH_TICKS = 10;
     private static final Color HURT_TINT = Color.fromRGB(0xFF, 0x70, 0x70);
@@ -75,11 +78,15 @@ public final class BodyRigs {
         String shown;
         boolean tint;
         float spin;
+        /** Frame set in use (the part's own, or a boss phase's on top) with its in-between frames. */
+        BodyFrames frames;
+        BodySpec.Frames over;
 
-        Slot(BodySpec.Part p, ItemDisplay d) {
+        Slot(BodySpec.Part p, ItemDisplay d, BodyFrames frames) {
             this.p = p;
             this.d = d;
             this.shown = p.model();
+            this.frames = frames;
         }
     }
 
@@ -95,18 +102,27 @@ public final class BodyRigs {
         float headYaw;
         float headPitch;
         boolean neck;
-        int step;
-        boolean up;
+        /** Walk cycle position (turns) and the tick its frame last changed. */
+        double cycle;
+        long frameNext;
         boolean moving;
+        long movingUntil;
         Location last;
+        /** Current blow: started, lands, strike frame ends. */
+        long attackStart = Long.MIN_VALUE / 4;
+        long attackLands;
         long attackUntil;
         long hurtUntil;
+        BodyPose pose = BodyPose.REST;
+        final BodyPose.Input in = new BodyPose.Input();
+        long poseNext;
+        double speed;
+        boolean glowing;
         long deathStart = -1;
         boolean airborne;
-        long squashUntil;
+        long landedAt = Long.MIN_VALUE / 4;
         long spinNext;
         int spinPeriod;
-        float squashY = 1;
         boolean wasAttacking;
         boolean wasCasting;
         long fxNext;
@@ -181,20 +197,37 @@ public final class BodyRigs {
                 d.remove();
                 continue;
             }
-            Slot slot = new Slot(p, d);
+            Slot slot = new Slot(p, d, BodyFrames.of(p, null, models::has));
             slot.index = pi;
             r.parts.add(slot);
         }
         if (r.parts.isEmpty()) return;
         if (spec.hideBase()) m.entity.setInvisible(true);
         m.plateLift += (float) (spec.plateLift() * s);
+        r.in.gait = m.def.move();
+        r.in.height = m.entity.getHeight();
         rigs.put(m.uuid, r);
+    }
+
+    /**
+     * Outline of a mob in {@code colour} (null = off). The hidden carrier never glows (its vanilla shape would show):
+     * the parts carry the outline. False when the mob has no rig.
+     */
+    public boolean glow(ActiveMob m, Color colour) {
+        Rig r = rigs.get(m.uuid);
+        if (r == null) return false;
+        r.glowing = colour != null;
+        for (Slot sl : r.parts) {
+            if (!sl.d.isValid()) continue;
+            sl.d.setGlowColorOverride(colour);
+            sl.d.setGlowing(r.glowing);
+        }
+        return true;
     }
 
     private static double scale(LivingEntity e) {
         var a = e.getAttribute(org.bukkit.attribute.Attribute.SCALE);
         double s = a == null ? 1 : a.getValue();
-        if (e instanceof org.bukkit.entity.Slime sl) s *= sl.getSize();
         return s;
     }
 
@@ -206,16 +239,34 @@ public final class BodyRigs {
         return rigs.size();
     }
 
-    /** The mob hit something or started a cast: attack frames for a few ticks. */
+    /** A blow or shot starts now and lands {@code wind} ticks later: draws back, strikes, recovers. */
+    public void attack(ActiveMob m, int wind) {
+        attack(m, wind, STRIKE_HOLD);
+    }
+
+    /** As above, holding the strike frame for {@code hold} ticks after it lands. */
+    public void attack(ActiveMob m, int wind, int hold) {
+        Rig r = rigs.get(m.uuid);
+        if (r == null || r.deathStart >= 0) return;
+        r.attackStart = tick;
+        r.attackLands = tick + wind;
+        r.attackUntil = r.attackLands + hold;
+        r.poseNext = 0;
+    }
+
+    /** Damage dealt outside a basic attack (abilities, contact): strike frame at once, unless a blow is under way. */
     public void attack(ActiveMob m) {
         Rig r = rigs.get(m.uuid);
-        if (r != null && r.deathStart < 0) r.attackUntil = tick + ATTACK_TICKS;
+        if (r != null && tick >= r.attackUntil) attack(m, 0);
     }
 
     /** The mob took damage: tint the parts red (the hidden base has no hurt overlay of its own). */
     public void hurt(ActiveMob m) {
         Rig r = rigs.get(m.uuid);
-        if (r != null && r.deathStart < 0 && r.spec.hurt() == BodySpec.Hurt.TINT) r.hurtUntil = tick + HURT_TICKS;
+        if (r != null && r.deathStart < 0 && r.spec.hurt() == BodySpec.Hurt.TINT) {
+            r.hurtUntil = tick + HURT_TICKS;
+            r.poseNext = 0;
+        }
     }
 
     /** The mob died: start the death animation; the parts go with the corpse (or after the animation at the latest). */
@@ -302,7 +353,7 @@ public final class BodyRigs {
         r.last = r.m.entity.getLocation();
         r.headYaw = r.last.getYaw();
         r.headPitch = r.last.getPitch();
-        return send(r, 0, false);
+        return send(r, 0);
     }
 
     private int animate(Rig r) {
@@ -311,22 +362,28 @@ public final class BodyRigs {
         float yaw = e.getBodyYaw();
         boolean sameWorld = r.last != null && r.last.getWorld() == now.getWorld();
         double dx = sameWorld ? now.getX() - r.last.getX() : 0, dz = sameWorld ? now.getZ() - r.last.getZ() : 0;
+        double dy = sameWorld ? now.getY() - r.last.getY() : 0;
         double moved = Math.hypot(dx, dz);
         boolean jumped = r.last != null && (!sameWorld || moved > JUMP_BLOCKS);
         r.last = now;
-        boolean attackingNow = tick < r.attackUntil || r.m.cast != null || r.m.vanillaAttack && e.isHandRaised();
+        boolean attacking = tick < r.attackUntil || r.m.cast != null;
         if (jumped) {
-            // a teleport (ours, a blink ability, or a vanilla base's own) hands the riding parts the destination's
-            // yaw as their own rotation; on top of the transform's heading that turns the body twice and skews it
+            // a teleport (ours or a blink ability) hands the riding parts the destination's yaw as their own
+            // rotation; on top of the transform's heading that turns the body twice and skews it
             for (Slot sl : r.parts) if (sl.d.isValid()) sl.d.setRotation(0, 0);
             moved = 0;
-        } else if (moved > 0.05 && !attackingNow) {
+        } else if (moved > 0.05 && !attacking && !r.in.gait.flies()) {
             // kiting and other backward moves keep the base looking at its target: the rig turns to where it walks
             // instead of moonwalking with a walk cycle
             float moveYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
             if (Math.abs(BodyMath.wrap(moveYaw - yaw)) > 100f) yaw = moveYaw;
         }
-        boolean changed = jumped || Math.abs(BodyMath.wrap(yaw - r.yaw)) > 1.5f;
+        // big bodies turn slowly; the frame heading eases toward the carrier's instead of snapping to it
+        float maxTurn = r.in.gait == gg.resona.mob.model.Gait.LUMBER ? 9 : 24;
+        float turn = Math.clamp(BodyMath.wrap(yaw - r.yaw), -maxTurn, maxTurn);
+        if (jumped) turn = BodyMath.wrap(yaw - r.yaw);
+        float heading = r.yaw + turn;
+        boolean changed = jumped;
         if (r.spec.pitch()) {
             float pitch = now.getPitch();
             if (Math.abs(pitch - r.pitch) > 2f) {
@@ -343,44 +400,57 @@ public final class BodyRigs {
                 changed = true;
             }
         }
-        boolean wasMoving = r.moving;
-        r.moving = moved > 0.02;
-        boolean step = r.moving && tick % 4 == 0;
-        if (step) {
-            r.step++;
-            r.up = !r.up;
-            changed = true;
-        } else if (wasMoving && !r.moving) {
-            r.up = false;
-            changed = true;
+        r.speed += (moved - r.speed) * 0.35;
+        if (moved > 0.02) r.movingUntil = tick + 4; // one stalled tick must not break the stride
+        r.moving = tick < r.movingUntil;
+        boolean flying = r.in.gait.flies();
+        // legs follow the ground covered, wings the clock
+        double stride = 1.1 * Math.min(3.2, r.in.height) + 0.4;
+        if (flying) r.cycle += dy > 0.05 ? 1 / 12.0 : 1 / 18.0;
+        else if (r.moving) r.cycle += Math.min(1 / 9.0, moved / stride);
+        boolean air = !flying && !e.isOnGround();
+        if (!air && r.airborne) r.landedAt = tick;
+        r.airborne = air;
+
+        BodyPose.Input in = r.in;
+        in.cycle = r.cycle;
+        in.speed = r.moving || flying ? r.speed : 0;
+        in.rise = dy;
+        in.turn = turn;
+        in.grounded = !air;
+        in.clock = gg.resona.mob.runtime.MobRuntime.now() + (r.m.uuid.hashCode() & 31);
+        in.lands = (int) (r.attackLands - r.attackStart);
+        in.since = tick - r.attackLands < BodyPose.RECOVER && r.attackStart >= 0 ? (int) (tick - r.attackStart) : -1;
+        in.hurt = tick < r.hurtUntil ? (int) (HURT_TICKS - (r.hurtUntil - tick)) : -1;
+        in.landed = (int) Math.min(100, tick - r.landedAt);
+        boolean lively = r.moving || flying || in.since >= 0 || in.hurt >= 0 || in.landed < 6 || Math.abs(turn) > 1;
+        BodyPose pose = r.pose;
+        if (tick >= r.poseNext) {
+            pose = BodyPose.of(in);
+            r.poseNext = tick + (lively ? 2 : 8);
+            if (pose.differs(r.pose) || Math.abs(BodyMath.wrap(heading - r.yaw)) > 1.5f) changed = true;
+            if (bob(r) > 0) changed = true;
         }
-        if (r.spec.squash()) {
-            boolean air = !e.isOnGround();
-            if (air != r.airborne) {
-                r.airborne = air;
-                r.squashY = air ? 1.15f : 0.85f;
-                r.squashUntil = tick + 3;
-                changed = true;
-            } else if (r.squashY != 1 && tick >= r.squashUntil) {
-                r.squashY = 1;
-                changed = true;
-            }
-        }
-        if (bob(r) > 0 && tick % 4 == 0) changed = true;
         // Spinning parts (rings, shards) are sent a target angle SPIN_PERIOD-ish ticks ahead and the client
         // interpolates the turn, instead of a packet every other tick while the mob stands still.
         boolean spinDue = r.spinPeriod > 0 && tick >= r.spinNext;
-        // vanilla ranged attackers: the whole bow draw / crossbow load shows the aiming frame, not only the release
-        boolean attacking = attackingNow;
         boolean tint = tick < r.hurtUntil;
         int sent = 0;
         // a boss phase may dress the body differently (boss.phases[].frames); casting = an ability's telegraph
         List<BodySpec.Frames> phaseFrames = r.m.boss != null ? r.m.boss.spec.framesThrough(r.m.boss.phase()) : List.of();
         boolean casting = gg.resona.mob.ability.AbilityRunner.winding(r.m);
         sent += effects(r, attacking, casting);
+        boolean flip = tick >= r.frameNext;
+        if (flip) r.frameNext = tick + FRAME_GAP;
         for (Slot sl : r.parts) {
             BodySpec.Frames over = sl.index < phaseFrames.size() ? phaseFrames.get(sl.index) : null;
-            String want = BodyMath.frame(sl.p, over, r.moving, r.step, attacking, casting);
+            if (over != sl.over) {
+                sl.over = over;
+                sl.frames = BodyFrames.of(sl.p, over, models::has);
+            }
+            String want = sl.frames.at(r.moving || flying, r.cycle, casting, r.m.cast != null,
+                    attacking || in.since >= 0 ? (int) (tick - r.attackStart) : -1, in.lands, (int) (r.attackUntil - r.attackStart));
+            if (!attacking && !flip && !want.equals(sl.shown)) want = sl.shown;
             if (!want.equals(sl.shown) || tint != sl.tint) {
                 if (!models.has(want)) want = sl.p.model();
                 sl.shown = want;
@@ -390,8 +460,9 @@ public final class BodyRigs {
             }
         }
         if (!changed && !spinDue) return sent;
-        r.yaw = yaw;
-        return sent + send(r, jumped ? 0 : step ? 4 : changed ? 2 : r.spinPeriod, step);
+        r.yaw = heading;
+        r.pose = pose;
+        return sent + send(r, jumped ? 0 : !changed ? r.spinPeriod : lively ? 3 : 9);
     }
 
     /** Float amplitude now: a boss phase may start (or stop) hovering ({@code boss.phases[].bob}). */
@@ -442,8 +513,9 @@ public final class BodyRigs {
         return Math.max(1, p.count() / 4);
     }
 
-    private int send(Rig r, int interpolation, boolean stepped) {
-        float lift = (r.up && stepped ? 0.04f : 0) + BodyMath.bob(bob(r) * r.s, tick);
+    private int send(Rig r, int interpolation) {
+        float lift = BodyMath.bob(bob(r) * r.s, tick);
+        float pivot = r.in.gait.flies() ? (float) r.in.height / 2 : 0;
         int n = 0;
         // spin angle at the end of this interpolation, so consecutive sends join into one continuous turn
         r.spinNext = tick + Math.max(1, interpolation);
@@ -452,10 +524,11 @@ public final class BodyRigs {
             if (sl.p.spin() != 0) sl.spin = BodyMath.spinAngle(sl.p.spin(), tick + interpolation);
             sl.d.setInterpolationDelay(0);
             sl.d.setInterpolationDuration(interpolation);
-            sl.d.setTransformation(sl.p.neck() != null
+            Transformation t = sl.p.neck() != null
                     ? BodyMath.neck(sl.p, r.s, r.yaw, r.headYaw, r.headPitch, r.attach, lift)
-                    : BodyMath.transform(sl.p, r.s, r.yaw, r.pitch, r.attach, lift, sl.spin, r.squashY,
-                    BodyMath.pulse(sl.p.pulse(), tick + interpolation)));
+                    : BodyMath.transform(sl.p, r.s, r.yaw, r.pitch, r.attach, lift, sl.spin, r.pose.squash(),
+                    BodyMath.pulse(sl.p.pulse(), tick + interpolation));
+            sl.d.setTransformation(r.pose.on(t, r.yaw, r.attach, pivot));
             n++;
         }
         return n;

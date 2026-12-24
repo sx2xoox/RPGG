@@ -149,7 +149,10 @@ public final class MobFactory {
         e.setHealth(ActiveMob.VANILLA_MAX);
         attribute(e, Attribute.SCALE, scale);
         AttributeInstance speed = e.getAttribute(Attribute.MOVEMENT_SPEED);
-        if (speed != null) speed.setBaseValue(speed.getBaseValue() * def.speedMult());
+        if (speed != null) speed.setBaseValue(BASE_SPEED * def.speedMult());
+        attribute(e, Attribute.SPAWN_REINFORCEMENTS, 0);
+        attribute(e, Attribute.STEP_HEIGHT, Math.max(1.0, 0.6 * scale));
+        if (def.move().flies()) e.setGravity(false);
         attribute(e, Attribute.FOLLOW_RANGE, Math.clamp(Math.max(def.aggroRange() * 2, def.leashRange()) + 8, 16, 96));
         attribute(e, Attribute.KNOCKBACK_RESISTANCE, def.knockbackResist());
         if (rank.ordinal() >= MobRank.BOSS.ordinal()) attribute(e, Attribute.EXPLOSION_KNOCKBACK_RESISTANCE, 1);
@@ -157,18 +160,8 @@ public final class MobFactory {
             if (def.baby()) a.setBaby();
             else a.setAdult();
         }
-        if (e instanceof Slime s && def.size() > 0) s.setSize(def.size());
         if (e instanceof Zombie z) z.setShouldBurnInDay(false);
-        if (e instanceof AbstractSkeleton sk) sk.setShouldBurnInDay(false);
-        if (e instanceof Phantom ph) ph.setShouldBurnInDay(false);
-        if (e instanceof PiglinAbstract pa) pa.setImmuneToZombification(true);
-        if (e instanceof Hoglin h) h.setImmuneToZombification(true);
-        // Fleeing goals fight the brain's pathing for neutral bodies (parrot, wolf): hostile mobs never panic.
-        if (e instanceof Creature c) {
-            Bukkit.getMobGoals().removeGoal(c, VanillaGoal.PANIC);
-            Bukkit.getMobGoals().removeGoal(c, VanillaGoal.AVOID_ENTITY);
-        }
-        if (e instanceof Wolf w) Bukkit.getMobGoals().removeGoal(w, VanillaGoal.WOLF_AVOID_ENTITY);
+        stripGoals(e);
         EntityEquipment eq = e.getEquipment();
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (!slot.isHand() && !slot.isArmor() && slot != EquipmentSlot.BODY) continue;
@@ -190,7 +183,17 @@ public final class MobFactory {
             }
             eq.setItem(en.getKey(), item, true);
         }
-        body(e, def);
+    }
+
+    /** Walking speed of a mob with {@code speed: 1}, the same on every carrier. */
+    public static final double BASE_SPEED = 0.25;
+
+    /** Nothing vanilla decides what a mob does: every goal goes, only keeping afloat stays. */
+    private static void stripGoals(Mob e) {
+        var goals = Bukkit.getMobGoals();
+        for (var g : goals.getAllGoals(e)) {
+            if (!g.getKey().getNamespacedKey().getKey().equals("float")) goals.removeGoal(e, g);
+        }
     }
 
     /** Item model that draws nothing (resourcepack/items/mob_hidden.yml). */
@@ -208,36 +211,6 @@ public final class MobFactory {
      */
     public static boolean keptOnHiddenBase(EquipmentSlot slot, Material type) {
         return slot == EquipmentSlot.HAND && (type == Material.BOW || type == Material.CROSSBOW);
-    }
-
-    /** Vanilla body tweaks of an original body (docs/modules/mob_bodies.md §4.1), only when its rig will be drawn. */
-    private void body(Mob e, MobDef def) {
-        gg.resona.mob.body.BodySpec b = def.body();
-        if (b == null || b.parts().isEmpty() || !rt.models.has(b.parts().getFirst().model())) return;
-        if (e instanceof Slime s && s.getSize() > 1) {
-            // The 26.4 client seats passengers of a big cube mob about twice as high as the server reports (rust
-            // ooze size 3: server 1.51 blocks), so a rig measured on the server floats above the body. A size-1 body
-            // grown by the scale attribute has the same hitbox and seats passengers where the server says.
-            int size = s.getSize();
-            AttributeInstance sc = e.getAttribute(Attribute.SCALE);
-            double grow = (sc == null ? 1 : sc.getBaseValue()) * size;
-            s.setSize(1); // also resets max health, speed and damage to size-1 values
-            attribute(e, Attribute.SCALE, grow);
-            attribute(e, Attribute.MAX_HEALTH, ActiveMob.VANILLA_MAX);
-            e.setHealth(ActiveMob.VANILLA_MAX);
-            attribute(e, Attribute.MOVEMENT_SPEED, (0.2 + 0.1 * size) * def.speedMult()); // vanilla speed of that size
-        }
-        if (e instanceof org.bukkit.entity.Goat g && !b.vanillaHorns()) {
-            g.setLeftHorn(false);
-            g.setRightHorn(false);
-        }
-        if (e instanceof org.bukkit.entity.Frog f && b.frogVariant() != null) {
-            f.setVariant(switch (b.frogVariant()) {
-                case "cold" -> org.bukkit.entity.Frog.Variant.COLD;
-                case "warm" -> org.bukkit.entity.Frog.Variant.WARM;
-                default -> org.bukkit.entity.Frog.Variant.TEMPERATE;
-            });
-        }
     }
 
     private static void attribute(LivingEntity e, Attribute a, double v) {

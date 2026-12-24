@@ -336,8 +336,8 @@ def cantor(mob, note, grand=False):
 def executioner(mob, note):
     """Executioner (망나니): a huge-shouldered heavy man, a tall black cone hood with only eye holes whose tip droops
     back (a small gold bell on it) and whose skirt falls over the shoulders, a black leather vest with iron buckles,
-    bare arms wrapped in stained bandages, heavy boots, a broad square-ended executioner's sword. Frames: rest (both
-    hands on the pommel, blade planted in front), a/b march (sword on the shoulder), atk (verdict: sword raised high
+    bare arms wrapped in stained bandages, heavy boots, a broad square-ended executioner's sword. Frames: rest and
+    a/b march (sword on the shoulder; the walk passes through the rest pose, so both carry it alike), atk (verdict: sword raised high
     in both hands for the leap slam)."""
     r = Rig(mob, note, tex=256, feet=-16.0)
     skin = mat(["skin_c.0", "skin_c.1", "skin_c.2", "skin_c.3"], wraps("dye_linen.2", 3, SIDES),
@@ -353,7 +353,7 @@ def executioner(mob, note):
          "waist": vest, "torso": vest, "upper": skin, "fore": skin, "hand": mat(["leather.0", "leather.1", "leather.2", "leather.3"]),
          "neck": mat(INK), "knee": boot, "shoulder": skin}
     poses = {
-        "main": {"arm_l": ("free", 45, 67.5), "arm_r": ("free", 45, 67.5)},
+        "main": {"arm_l": (0, 22.5), "arm_r": (45, 157.5)},
         "a": {"arm_l": (22.5, 45), "arm_r": (45, 157.5), "leg_l": (22.5, 0), "leg_r": (-22.5, -22.5)},
         "b": {"arm_l": (-22.5, 0), "arm_r": (45, 157.5), "leg_l": (-22.5, -22.5), "leg_r": (22.5, 0)},
         "atk": {"arm_l": (135, 135), "arm_r": (135, 135), "leg_l": (22.5, 0), "leg_r": (-22.5, -22.5), "lean": 22.5,
@@ -393,11 +393,7 @@ def executioner(mob, note):
                 r.box((5.0, hy - 6.5, z - 3.75), (11.0, hy + 1.0, z - 3.25), mat(["leather.0", "leather.1", "leather.2", "leather.3"],
                       tips("leather.0", 2, SIDES), lambda f, x, y, w, h: "hp.0" if f == "north" and H(x, y, 4) % 9 == 0 else None), name="apron")
             # executioner's sword: long two-hand grip, straight cross, broad square-ended blade with a hole near the end
-            if fr == "main":
-                grip = ((pts["hand_l"][0] + pts["hand_r"][0]) / 2, (pts["hand_l"][1] + pts["hand_r"][1]) / 2,
-                        min(pts["hand_l"][2], pts["hand_r"][2]) - 0.5)
-                ang = 0                    # blade straight down to the ground in front
-            elif fr == "atk":
+            if fr == "atk":
                 grip = ((pts["hand_l"][0] + pts["hand_r"][0]) / 2, (pts["hand_l"][1] + pts["hand_r"][1]) / 2 + 1.0,
                         (pts["hand_l"][2] + pts["hand_r"][2]) / 2)
                 ang = 225                  # raised overhead, blade over the back
@@ -406,8 +402,6 @@ def executioner(mob, note):
                 ang = 225                  # resting on the right shoulder, blade behind
             gx, gy, gz = grip
             blen = 17.0 if fr != "atk" else 12.0
-            if ang == 0:
-                blen = min(blen, gy - 2.0 - 2.25)
             with held(r, grip, ang):
                 r.box((gx - 0.7, gy - 3.0, gz - 0.7), (gx + 0.7, gy + 1.75, gz + 0.7), GRIP, name="sgrip")
                 r.box((gx - 1.0, gy - 4.0, gz - 1.0), (gx + 1.0, gy - 3.0, gz + 1.0), mat(IRON), name="pommel")

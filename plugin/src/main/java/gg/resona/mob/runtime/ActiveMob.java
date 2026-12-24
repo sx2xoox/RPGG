@@ -90,10 +90,10 @@ public final class ActiveMob implements Combatant {
     public long nextAmbientTick;
     public long lastHurtSoundTick;
     public long lastReflectTick;
-    /** Current target (the vanilla target too when {@link #vanillaAttack}). */
+    /** Current target. The carrier's vanilla target stays empty. */
     public org.bukkit.entity.Player target;
-    /** Vanilla goals perform the basic attack (melee monsters, bow skeletons); otherwise the brain drives it. */
-    public boolean vanillaAttack;
+    /** Movement state of its gait. */
+    public final Locomotion.State move = new Locomotion.State();
     /** Last tick this mob damaged a player (unreachable-target detection). */
     public long lastDealtTick = Long.MIN_VALUE / 4;
     /** Last tick this mob took damage (combat memory for leash / target-loss grace). */

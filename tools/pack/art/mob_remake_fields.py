@@ -417,13 +417,11 @@ def song_boar(ident="song_boar", c=BOAR, king=False):
         # legs: short and thin; the attack braces the forelegs and kicks the hind legs back
         fl = [(4.4, 6.8, 0.6, 3.0, 6.5, 3.2, 1, hide, shin, hoof, 0), (9.2, 11.6, 0.6, 3.0, 6.5, 3.2, -1, hide, shin, hoof, 0)]
         hl = [(5.0, 7.4, 13.6, 16.0, 7.0, 3.6, -1, hide, shin, hoof, 0), (8.6, 11.0, 13.6, 16.0, 7.0, 3.6, 1, hide, shin, hoof, 0)]
-        if atk:
-            for l in fl:
-                k.quad_legs(r, [l[:6] + (1,) + l[7:]], 22.5, name=f"fleg{l[0]:.0f}")
+        for l in fl:
+            k.quad_legs(r, [l[:6] + (1 if atk else l[6],) + l[7:]], 22.5 if atk else sw, name=f"fleg{l[0]:.0f}")
+        with r.rot("x", -22.5 if atk else 0, (8, 3, 2)):  # the hind legs hang on the pitched body
             for l in hl:
-                k.quad_legs(r, [l[:6] + (1,) + l[7:]], -45, name=f"hleg{l[0]:.0f}")
-        else:
-            k.quad_legs(r, fl + hl, sw)
+                k.quad_legs(r, [l[:6] + (1 if atk else l[6],) + l[7:]], -22.5 if atk else sw, name=f"hleg{l[0]:.0f}")
         if king:  # gnarled root feet: splayed toes over the hooves
             for i, (x, z) in enumerate(((5.6, 1.8), (10.4, 1.8), (6.2, 14.8), (9.8, 14.8))):
                 if atk and z > 10:

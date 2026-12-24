@@ -12,29 +12,20 @@ import java.util.List;
  * @param shadow       shadow radius drawn by the main part, blocks at base scale 1 (invisible bodies cast none)
  * @param plateLift    extra nameplate height, blocks at base scale 1 (tall horns, crowns)
  * @param pitch        parts follow the base pitch too (flyers)
- * @param squash       stretch on take-off and squash on landing (slimes)
  * @param bob          float amplitude, blocks (hovering bodies)
  * @param hurt         hurt feedback of the parts
  * @param death        death animation of the parts
- * @param vanillaHorns goats keep their own horns (false: horns removed, the parts carry new ones)
- * @param frogVariant  fixed frog variant ({@code cold}, {@code temperate}, {@code warm}) or null
  * @param parts        parts; the first is the main part (its model decides whether the rig is used at all)
  * @param ambient      particles drawn around the body while it is near players ({@link Fx#every()} ticks apart), or null
  * @param attackFx     particle burst when an attack frame starts (weapon resonance), or null
  * @param castFx       particle burst when an ability's telegraph starts (cast frame), or null: {@code attackFx}
  */
-public record BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, boolean squash, double bob,
-                       Hurt hurt, Death death, boolean vanillaHorns, String frogVariant, List<Part> parts,
+public record BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, double bob,
+                       Hurt hurt, Death death, List<Part> parts,
                        Fx ambient, Fx attackFx, Fx castFx) {
 
     public BodySpec {
         parts = List.copyOf(parts);
-    }
-
-    public BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, boolean squash, double bob,
-                    Hurt hurt, Death death, boolean vanillaHorns, String frogVariant, List<Part> parts) {
-        this(hideBase, shadow, plateLift, pitch, squash, bob, hurt, death, vanillaHorns, frogVariant, parts, null, null,
-                null);
     }
 
     /**

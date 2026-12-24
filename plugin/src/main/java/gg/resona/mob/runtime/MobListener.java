@@ -50,13 +50,6 @@ import java.util.Set;
  */
 public final class MobListener implements Listener {
 
-    private static final Set<EntityTargetEvent.TargetReason> HOSTILE_REASONS = EnumSet.of(
-            EntityTargetEvent.TargetReason.CLOSEST_PLAYER, EntityTargetEvent.TargetReason.RANDOM_TARGET,
-            EntityTargetEvent.TargetReason.CLOSEST_ENTITY, EntityTargetEvent.TargetReason.COLLISION,
-            EntityTargetEvent.TargetReason.REINFORCEMENT_TARGET, EntityTargetEvent.TargetReason.TARGET_ATTACKED_NEARBY_ENTITY,
-            EntityTargetEvent.TargetReason.FOLLOW_LEADER, EntityTargetEvent.TargetReason.DEFEND_VILLAGE,
-            EntityTargetEvent.TargetReason.UNKNOWN);
-
     private static final Set<EntityPotionEffectEvent.Cause> VANILLA_POTION_CAUSES = EnumSet.of(
             EntityPotionEffectEvent.Cause.POTION_DRINK, EntityPotionEffectEvent.Cause.POTION_SPLASH,
             EntityPotionEffectEvent.Cause.AREA_EFFECT_CLOUD, EntityPotionEffectEvent.Cause.ARROW,
@@ -88,39 +81,13 @@ public final class MobListener implements Listener {
         ActiveMob m = mob(e.getEntity());
         if (m == null) return;
         LivingEntity target = e.getTarget();
-        if (e.getReason() == EntityTargetEvent.TargetReason.CUSTOM) {
-            if (target != null && (!(target instanceof Player) || (m.evading && m.boss != null && m.leash > 0))) {
-                e.setCancelled(true); // a resetting boss is never re-aimed; a normal mob turns back and fights
-                return;
-            }
-            // Plugin-forced target (class taunt, scripts): the brain must follow it, otherwise its next think re-aims
-            // the mob at its old target (and non-vanilla attackers never look at the vanilla target at all). The
-            // brain's own setTarget calls already point m.target at the player, so this never re-enters.
-            if (target instanceof Player p && m.target != p && engine.validTarget(p)) {
-                engine.brain.engage(m, p, MobRuntime.now(), false);
-            }
-            return;
+        if (target == null) return;
+        e.setCancelled(true); // the carrier itself never has a target: the brain decides
+        // a plugin-forced target (class taunt, scripts) is the brain's new target
+        if (e.getReason() == EntityTargetEvent.TargetReason.CUSTOM && target instanceof Player p && m.target != p
+                && engine.validTarget(p) && !(m.evading && m.boss != null && m.leash > 0)) {
+            engine.brain.engage(m, p, MobRuntime.now());
         }
-        if (target == null) {
-            // Vanilla wants to drop the target (forgot it, follow range); keep chasing while the brain still wants it.
-            if (m.vanillaAttack && m.target != null && engine.validTarget(m.target) && !m.evading) e.setCancelled(true);
-            return;
-        }
-        if (!(target instanceof Player p) || !m.vanillaAttack || m.evading || !engine.validTarget(p)) {
-            e.setCancelled(true);
-            return;
-        }
-        if (m.target == p) return;
-        boolean provoked = e.getReason() == EntityTargetEvent.TargetReason.TARGET_ATTACKED_ENTITY;
-        if (!provoked) {
-            double r = m.def.aggroRange();
-            if (r <= 0 || !HOSTILE_REASONS.contains(e.getReason())
-                    || p.getLocation().distanceSquared(m.entity.getLocation()) > r * r) {
-                e.setCancelled(true);
-                return;
-            }
-        }
-        engine.brain.engage(m, p, MobRuntime.now(), false);
     }
 
     // ------------------------------------------------------------------ damage
@@ -181,18 +148,6 @@ public final class MobListener implements Listener {
         }
     }
 
-    /**
-     * Vanilla melee swing of a mob whose vanilla goals attack (zombie, skeleton, piglin brute bases): vanilla calls
-     * doHurtTarget on the swing, so this fires at swing time even when the RPG hit is then dodged or blocked. The
-     * rig shows its attack frame here (the hidden base's own swing animation is invisible).
-     */
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onVanillaSwing(org.bukkit.event.entity.EntityDamageByEntityEvent e) {
-        if (e.getCause() != org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
-        ActiveMob m = mob(e.getDamager());
-        if (m != null && m.vanillaAttack) engine.bodies.attack(m);
-    }
-
     // ------------------------------------------------------------------ projectiles
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -200,10 +155,7 @@ public final class MobListener implements Listener {
         Projectile pr = e.getEntity();
         if (!(pr.getShooter() instanceof Entity shooter)) return;
         ActiveMob m = mob(shooter);
-        if (m == null || engine.projectiles.isLaunching()) return;
-        boolean plain = pr instanceof AbstractArrow || pr instanceof Snowball || pr instanceof Trident;
-        if (!m.vanillaAttack || !plain || m.evading) e.setCancelled(true);
-        else engine.bodies.attack(m);
+        if (m != null && !engine.projectiles.isLaunching()) e.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -264,7 +216,13 @@ public final class MobListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onPotion(EntityPotionEffectEvent e) {
         if (e.getAction() == EntityPotionEffectEvent.Action.REMOVED || e.getAction() == EntityPotionEffectEvent.Action.CLEARED) return;
-        if (!VANILLA_POTION_CAUSES.contains(e.getCause()) || mob(e.getEntity()) == null) return;
+        ActiveMob m = mob(e.getEntity());
+        if (m == null) return;
+        if (e.getModifiedType() == org.bukkit.potion.PotionEffectType.GLOWING) {
+            e.setCancelled(true); // would outline the hidden carrier (spectral arrows)
+            return;
+        }
+        if (!VANILLA_POTION_CAUSES.contains(e.getCause())) return;
         e.setCancelled(true);
     }
 

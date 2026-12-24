@@ -10,6 +10,7 @@
 rift_millstone:
   name: 맷돌지기
   entity: iron_golem
+  move: lumber
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -59,14 +60,15 @@ rift_millstone:
 
 # ---------------------------------------------------------------- 녹슨 제재소: 사슬 감개
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.0
-    plate_lift: 0.4
     parts:
       - {model: mob_body/rift_millstone_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_millstone_rm_a, mob_body/rift_millstone_rm, mob_body/rift_millstone_rm_b, mob_body/rift_millstone_rm], attack: mob_body/rift_millstone_rm_atk}
 rift_winch:
   name: 사슬 감개
   entity: iron_golem
+  move: lumber
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -115,14 +117,14 @@ rift_winch:
 
 # ---------------------------------------------------------------- 유리 회랑: 유리 재단사
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.0
-    plate_lift: 0.4
     parts:
       - {model: mob_body/rift_winch_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_winch_rm_a, mob_body/rift_winch_rm, mob_body/rift_winch_rm_b, mob_body/rift_winch_rm], attack: mob_body/rift_winch_rm_atk}
 rift_mirror_tailor:
   name: 유리 재단사
-  entity: husk
+  entity: zombie
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -132,7 +134,7 @@ rift_mirror_tailor:
   damage: 1.05
   defense: 1.0
   scale: 1.6
-  speed: 1.0
+  speed: 0.92
   codex: construct
   loot: rift_guardian
   gold: [120, 200]
@@ -171,14 +173,14 @@ rift_mirror_tailor:
 
 # ---------------------------------------------------------------- 얼음 묘실: 묘실 노병
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.7
-    plate_lift: 0.3
     parts:
       - {model: mob_body/rift_mirror_tailor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_mirror_tailor_rm_a, mob_body/rift_mirror_tailor_rm, mob_body/rift_mirror_tailor_rm_b, mob_body/rift_mirror_tailor_rm], attack: mob_body/rift_mirror_tailor_rm_atk}
 rift_crypt_warden:
   name: 묘실 노병
-  entity: husk
+  entity: zombie
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -188,7 +190,7 @@ rift_crypt_warden:
   damage: 1.0
   defense: 1.2
   scale: 1.75
-  speed: 0.9
+  speed: 0.83
   codex: undead
   loot: rift_guardian
   gold: [120, 200]
@@ -227,14 +229,15 @@ rift_crypt_warden:
 
 # ---------------------------------------------------------------- 가라앉은 수문: 뿌리 수문지기
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.8
-    plate_lift: 0.3
     parts:
       - {model: mob_body/rift_crypt_warden_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_crypt_warden_rm_a, mob_body/rift_crypt_warden_rm, mob_body/rift_crypt_warden_rm_b, mob_body/rift_crypt_warden_rm], attack: mob_body/rift_crypt_warden_rm_atk}
 rift_sluice_root:
   name: 뿌리 수문지기
   entity: iron_golem
+  move: lumber
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -283,14 +286,14 @@ rift_sluice_root:
 
 # ---------------------------------------------------------------- 공허 성당: 성당 지휘자
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.0
-    plate_lift: 0.4
     parts:
       - {model: mob_body/rift_sluice_root_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_sluice_root_rm_a, mob_body/rift_sluice_root_rm, mob_body/rift_sluice_root_rm_b, mob_body/rift_sluice_root_rm], attack: mob_body/rift_sluice_root_rm_atk}
 rift_choir_conductor:
   name: 성당 지휘자
-  entity: husk
+  entity: zombie
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -300,7 +303,7 @@ rift_choir_conductor:
   damage: 1.05
   defense: 1.0
   scale: 1.7
-  speed: 0.95
+  speed: 0.87
   codex: cultist
   loot: rift_guardian
   gold: [120, 200]
@@ -340,14 +343,15 @@ rift_choir_conductor:
 
 # ---------------------------------------------------------------- 종루 지하: 추 없는 종
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.8
-    plate_lift: 0.3
     parts:
       - {model: mob_body/rift_choir_conductor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_choir_conductor_rm_a, mob_body/rift_choir_conductor_rm, mob_body/rift_choir_conductor_rm_b, mob_body/rift_choir_conductor_rm], attack: mob_body/rift_choir_conductor_rm_atk}
 rift_tongueless_bell:
   name: 추 없는 종
   entity: iron_golem
+  move: lumber
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -395,14 +399,14 @@ rift_tongueless_bell:
 
 # ---------------------------------------------------------------- 어느 테마든: 장막 자락
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 1.1
-    plate_lift: 0.4
     parts:
       - {model: mob_body/rift_tongueless_bell_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_tongueless_bell_rm_a, mob_body/rift_tongueless_bell_rm, mob_body/rift_tongueless_bell_rm_b, mob_body/rift_tongueless_bell_rm], attack: mob_body/rift_tongueless_bell_rm_atk}
 rift_veil_fold:
   name: 장막 자락
-  entity: husk
+  entity: zombie
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -412,7 +416,7 @@ rift_veil_fold:
   damage: 1.0
   defense: 1.0
   scale: 1.6
-  speed: 0.95
+  speed: 0.87
   codex: aberration
   loot: rift_guardian
   gold: [120, 200]
@@ -448,9 +452,9 @@ rift_veil_fold:
   lore:
     - "항구 앞 장막에서 떨어져 나온 자락. 균열이 깊을수록 자주 보인다고 자하가 말했다. 돌면서 긋는 빛줄기는 도는 방향을 보고 같이 걸으면 된다."
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.6
-    plate_lift: 0.3
     bob: 0.12
     parts:
       - {model: mob_body/rift_veil_fold_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_veil_fold_rm_a, mob_body/rift_veil_fold_rm, mob_body/rift_veil_fold_rm_b, mob_body/rift_veil_fold_rm], attack: mob_body/rift_veil_fold_rm_atk}
@@ -460,7 +464,7 @@ rift_veil_fold:
 # 몸은 재단사 모형을 그대로 쓰고 크기만 작다.
 tailor_reflection:
   name: 재단사 거울상
-  entity: husk
+  entity: zombie
   tags: [summoned]
   level: [70, 70]
   weakness: physical
@@ -469,7 +473,7 @@ tailor_reflection:
   damage: 0.6
   defense: 0.6
   scale: 1.05
-  speed: 1.1
+  speed: 1.01
   codex: construct
   loot: rift_normal
   sounds:
@@ -482,8 +486,8 @@ tailor_reflection:
   lore:
     - "재단사 거울에 비친 쪽이 걸어 나온 것. 치면 쨍 하고 금이 간다. 두세 번이면 부서진다."
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.3
     parts:
       - {model: mob_body/rift_mirror_tailor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/rift_mirror_tailor_rm_a, mob_body/rift_mirror_tailor_rm, mob_body/rift_mirror_tailor_rm_b, mob_body/rift_mirror_tailor_rm], attack: mob_body/rift_mirror_tailor_rm_atk}

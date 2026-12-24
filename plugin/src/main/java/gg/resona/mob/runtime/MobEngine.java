@@ -48,6 +48,7 @@ public final class MobEngine implements CombatantResolver {
     public final Hazards hazards;
     public final AbilityRunner abilities;
     public final MobBrain brain;
+    public final Locomotion locomotion;
     public final AffixEngine affixes;
     public final BossManager bosses;
     public final SpawnDirector spawner;
@@ -67,6 +68,7 @@ public final class MobEngine implements CombatantResolver {
         this.hazards = new Hazards(rt);
         this.abilities = new AbilityRunner(this);
         this.brain = new MobBrain(this);
+        this.locomotion = new Locomotion(this);
         this.affixes = new AffixEngine(this);
         this.bosses = new BossManager(this);
         this.spawner = new SpawnDirector(this);
@@ -80,7 +82,6 @@ public final class MobEngine implements CombatantResolver {
         if ((m.rank == MobRank.BOSS || m.rank == MobRank.WORLD_BOSS) && m.def.boss() != null) bosses.init(m, now);
         abilities.rebuild(m, now);
         affixes.init(m, now);
-        m.vanillaAttack = MobBrain.vanillaAttack(m);
         bodies.attach(m); // before the plate: plate_lift
         plates.create(m);
         brain.wake(m, now);
@@ -116,6 +117,7 @@ public final class MobEngine implements CombatantResolver {
         run("omens", gg.resona.mob.ability.Omens::tick);
         if (now % MobBrain.PERIOD == 0) run("brain", () -> brain.tick(now));
         if (now % 4 == 0) run("bosses", () -> bosses.tick(now));
+        run("locomotion", () -> locomotion.tick(brain.awake(), now));
         run("spawner", () -> spawner.tick(now));
         if (now % 20 == 10) run("world bosses", worldBosses::tick);
         run("nameplates", () -> plates.tick(brain.awake(), now));

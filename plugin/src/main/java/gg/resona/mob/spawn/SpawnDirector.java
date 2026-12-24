@@ -340,7 +340,30 @@ public final class SpawnDirector {
             long seen = Math.max(m.lastNearTick, m.spawnTick);
             if (now - seen < limit) continue;
             if (m.boss != null && m.boss.worldBoss) continue; // world bosses expire by lifetime
+            if (watched(m, cfg)) continue;
             engine.despawn(m);
         }
+    }
+
+    /**
+     * Whether removing the mob now could be seen: a player within the despawn range, or one whose client has it loaded
+     * and who is not looking well away from it. (The time limit alone removed mobs in front of players who were
+     * walking up to them from beyond the range.)
+     */
+    private boolean watched(ActiveMob m, MobConfig cfg) {
+        if (!m.entity.isValid()) return false;
+        rt.registry.reindex(m);
+        Location at = m.entity.getLocation();
+        double r2 = cfg.despawnRange() * cfg.despawnRange();
+        java.util.Set<Player> tracking = m.entity.getTrackedBy();
+        for (Player p : at.getWorld().getPlayers()) {
+            Location eye = p.getEyeLocation();
+            double dx = at.getX() - eye.getX(), dz = at.getZ() - eye.getZ();
+            if (SpawnRules.seesRemoval(dx, dz, eye.getDirection().getX(), eye.getDirection().getZ(), r2, tracking.contains(p))) {
+                m.lastNearTick = Math.max(m.lastNearTick, MobRuntime.now() - (m.boss != null ? cfg.bossDespawnTicks() : cfg.despawnTicks()) + SWEEP_PERIOD);
+                return true;
+            }
+        }
+        return false;
     }
 }

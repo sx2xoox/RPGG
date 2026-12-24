@@ -33,4 +33,20 @@ public final class SpawnRules {
         }
         return true;
     }
+
+    /**
+     * Whether a player would notice a mob at horizontal offset (dx, dz) disappear.
+     *
+     * @param lx      look direction x (z likewise), not necessarily normalized
+     * @param range2  squared range inside which a mob is never removed
+     * @param tracked the player's client has the mob loaded
+     */
+    public static boolean seesRemoval(double dx, double dz, double lx, double lz, double range2, boolean tracked) {
+        double d2 = dx * dx + dz * dz;
+        if (d2 <= range2) return true;
+        if (!tracked) return false;
+        double l = Math.hypot(lx, lz);
+        if (l < 0.2) return true; // looking almost straight up or down: turning back takes a moment, wait
+        return (dx * lx + dz * lz) / (Math.sqrt(d2) * l) > -0.2;
+    }
 }

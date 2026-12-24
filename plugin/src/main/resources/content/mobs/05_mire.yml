@@ -2,7 +2,8 @@
 
 ash_bogkeeper:
   name: 재 늪지기
-  entity: drowned
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.bogborn.ambient}
     hurt: {sound: resona:mob.bogborn.hurt}
@@ -27,7 +28,10 @@ ash_bogkeeper:
       - {model: mob_body/remake/ash_bogkeeper, at: [0, 0.566, 0.0], scale: 1.132, walk: [mob_body/remake/ash_bogkeeper_a, mob_body/remake/ash_bogkeeper_b], attack: mob_body/remake/ash_bogkeeper_atk}
 plague_toad:
   name: 역병 두꺼비
-  entity: frog
+  entity: pig
+  move: leap
+  speed: 1.1
+  clearance: 5
   sounds:
     ambient: {sound: resona:mob.toad.ambient}
     hurt: {sound: resona:mob.toad.hurt}
@@ -37,14 +41,14 @@ plague_toad:
   resist: {void: 0.85}
   hp: 1.0
   damage: 1.0
-  scale: 2.2
+  scale: 1.32
   aggro: 10
   codex: beast
   body:
     hide_base: true
-    shadow: 0.55
+    shadow: 0.9167
     parts:
-      - {model: mob_body/remake/plague_toad, at: [0, 0.2273, 0.0], scale: 0.4545, walk: [mob_body/remake/plague_toad_a, mob_body/remake/plague_toad_b], attack: mob_body/remake/plague_toad_atk}
+      - {model: mob_body/remake/plague_toad, at: [0, 0.3788, 0], scale: 0.7575, walk: [mob_body/remake/plague_toad_a, mob_body/remake/plague_toad_b], attack: mob_body/remake/plague_toad_atk}
   loot: zone_mire_normal
   abilities:
     - {id: bile_pool, type: ground_zone, element: void, cooldown: 12, cast: 1.0, radius: 2.5, duration: 5, interval: 0.5, coefficient: 0.25, range: [3, 14], effect: {id: weaken, seconds: 3}}
@@ -53,12 +57,15 @@ plague_toad:
 
 ember_ooze:
   name: 기름 점액
-  entity: magma_cube
+  entity: pig
+  move: surge
+  scale: 1.7333
+  speed: 0.9
+  clearance: 2
   sounds:
     ambient: {sound: resona:mob.tar.ambient}
     hurt: {sound: resona:mob.tar.hurt}
     death: {sound: resona:mob.tar.death}
-  size: 3
   level: [56, 66]
   weakness: frost
   resist: {fire: 0.75}
@@ -67,18 +74,18 @@ ember_ooze:
   codex: elemental
   body:
     hide_base: true
-    shadow: 0.35
-    squash: true
+    shadow: 0.6058
     death: fade
     parts:
-      - {model: mob_body/remake/ember_ooze, at: [0, 0.18, 0.0], scale: 0.36, attack: mob_body/remake/ember_ooze_atk}
+      - {model: mob_body/remake/ember_ooze, at: [0, 0.3115, 0], scale: 0.6231, attack: mob_body/remake/ember_ooze_atk}
   loot: zone_mire_normal
   lore:
     - "타다 남은 종 기름이 엉긴 덩어리. 밟고 지나간 자리에서 한참 연기가 난다."
 
 mire_witch:
   name: 오두막 마녀
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.crone.ambient}
     hurt: {sound: resona:mob.crone.hurt}
@@ -104,6 +111,7 @@ mire_witch:
 ash_bellringer:
   name: 재투성이 종지기
   entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 0.95}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 0.95}
@@ -120,14 +128,15 @@ ash_bellringer:
   lore:
     - "손에 쥔 건 종의 추다. 종은 녹아 없어졌는데 추만 남았다."
   body:
+    plate_lift: 0.1
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.1
     parts:
       - {model: mob_body/remake/ash_bellringer, at: [0, 0.5424, 0.0], scale: 1.0848, walk: [mob_body/remake/ash_bellringer_a, mob_body/remake/ash_bellringer_b], attack: mob_body/remake/ash_bellringer_atk}
 ash_crow:
   name: 검댕 까마귀
-  entity: parrot
+  entity: pig
+  move: soar
   sounds:
     ambient: {sound: resona:mob.crow.ambient}
     hurt: {sound: resona:mob.crow.hurt}
@@ -136,16 +145,17 @@ ash_crow:
   weakness: lightning
   hp: 0.65
   damage: 1.05
-  scale: 1.5
+  scale: 1.35
   speed: 1.2
   aggro: 16
   codex: beast
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.25
+    shadow: 0.2778
     pitch: true
     parts:
-      - {model: mob_body/remake/ash_crow, at: [0, 0.3, 0.0], scale: 0.6, walk: [mob_body/remake/ash_crow_up, mob_body/remake/ash_crow_down], attack: mob_body/remake/ash_crow_atk}
+      - {model: mob_body/remake/ash_crow, at: [0, 0.3333, 0], scale: 0.6667, walk: [mob_body/remake/ash_crow_up, mob_body/remake/ash_crow_down], attack: mob_body/remake/ash_crow_atk}
   aura: {particle: ash, count: 2, spread: 0.4, speed: 0.01}
   loot: zone_mire_normal
   lore:
@@ -154,6 +164,7 @@ ash_crow:
 bog_leech:
   name: 말거머리
   entity: silverfish
+  move: surge
   sounds:
     ambient: {sound: resona:mob.ooze.ambient, pitch: 1.3}
     hurt: {sound: resona:mob.ooze.hurt, pitch: 1.3}
@@ -162,7 +173,7 @@ bog_leech:
   weakness: void
   hp: 0.8
   damage: 1.0
-  scale: 2.0
+  scale: 2
   codex: beast
   body:
     hide_base: true
@@ -177,7 +188,10 @@ bog_leech:
 
 toad_mother:
   name: 역병 두꺼비 어미
-  entity: frog
+  entity: pig
+  move: leap
+  speed: 1.1
+  clearance: 6
   sounds:
     ambient: {sound: resona:mob.toad.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.toad.hurt, pitch: 0.85}
@@ -187,13 +201,13 @@ toad_mother:
   weakness: fire
   hp: 1.25
   damage: 1.1
-  scale: 3.3
+  scale: 1.98
   codex: beast
   body:
     hide_base: true
-    shadow: 0.85
+    shadow: 1.4167
     parts:
-      - {model: mob_body/remake/toad_mother, at: [0, 0.2348, 0.0], scale: 0.4697, walk: [mob_body/remake/toad_mother_a, mob_body/remake/toad_mother, mob_body/remake/toad_mother_b, mob_body/remake/toad_mother], attack: mob_body/remake/toad_mother_atk}
+      - {model: mob_body/remake/toad_mother, at: [0, 0.3913, 0], scale: 0.7828, walk: [mob_body/remake/toad_mother_a, mob_body/remake/toad_mother, mob_body/remake/toad_mother_b, mob_body/remake/toad_mother], attack: mob_body/remake/toad_mother_atk}
   loot: zone_mire_elite
   gold: [40, 70]
   abilities:
@@ -205,7 +219,8 @@ toad_mother:
 
 mire_hunter:
   name: 늪지기 사냥꾼
-  entity: drowned
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.bogborn.ambient, pitch: 1.06}
     hurt: {sound: resona:mob.bogborn.hurt, pitch: 1.06}
@@ -233,7 +248,8 @@ mire_hunter:
       - {model: mob_body/remake/mire_hunter, at: [0, 0.532, 0.0], scale: 1.064, walk: [mob_body/remake/mire_hunter_a, mob_body/remake/mire_hunter_b], attack: mob_body/remake/mire_hunter_atk}
 bog_matron_hessa:
   name: 늪지기 대모 헤사
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.crone.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.crone.hurt, pitch: 0.9}
@@ -248,9 +264,9 @@ bog_matron_hessa:
   attack: {style: caster, element: fire, range: 14, interval: 1.8, model: mob/orb_fire}
   codex: humanoid
   body:
+    plate_lift: 0.4
     hide_base: true
     shadow: 0.8
-    plate_lift: 0.4
     parts:
       - {model: mob_body/remake/bog_matron_hessa, at: [0, 0.5574, 0.0], scale: 1.1147, walk: [mob_body/remake/bog_matron_hessa_a, mob_body/remake/bog_matron_hessa_c, mob_body/remake/bog_matron_hessa_b, mob_body/remake/bog_matron_hessa_c], attack: mob_body/remake/bog_matron_hessa_atk}
   color: legendary

@@ -5,7 +5,8 @@
 
 velkar:
   name: 적막왕 벨카르
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   rank: boss
   tags: [staged]          # 생성 그룹 없이 첨탑 연출(finale 모듈)이 부른다 (MobContentTest 가 생성 그룹 검사에서 뺀다)
   level: [100, 100]
@@ -20,17 +21,17 @@ velkar:
   attack: {style: caster, element: void, range: 14, interval: 1.5, model: mob/orb_void}
   codex: cultist
   body:
+    plate_lift: 1.4
     hide_base: true
     shadow: 0.9
-    plate_lift: 1.4
     parts:
       - {model: mob_body/velkar_rm, at: [0, 1.575, 0], scale: 1.05, walk: [mob_body/velkar_rm_a, mob_body/velkar_rm, mob_body/velkar_rm_b, mob_body/velkar_rm], attack: mob_body/velkar_rm_atk}
-      - {model: mob_body/velkar_orbit_rm, at: [0, 1.575, 0], scale: 1.05, spin: 30}
-      - {model: mob_body/velkar_rings_rm, at: [0, 1.8391, 0.1969], scale: 1.05, glow: 15, pulse: 0.12}
+      - {model: mob_body/velkar_orbit_rm, at: [0, 2.95, 0.05], scale: 1.05, spin: 30}
+      - {model: mob_body/velkar_rings_rm, at: [0, 2.23, 0.12], scale: 1.05, glow: 15, pulse: 0.12}
     ambient: {particle: glow, count: 2, spread: 0.9, speed: 0.01, at: [0, 2.6, 0.2], every: 8}
     fx:
-      attack: {particle: scrape, count: 18, speed: 0.35, ring: 0.5, at: [0.75, 0.25, 0.9]}
-      cast: {particle: glow, count: 20, speed: 0.25, ring: 0.6, at: [0, 1.8391, 0.1969]}
+      attack: {particle: scrape, count: 18, speed: 0.35, ring: 0.5, at: [-0.6, 3.1, 1.3]}
+      cast: {particle: glow, count: 20, speed: 0.25, ring: 0.6, at: [0, 2.23, 0.3]}
   color: mythic
   loot: velkar_boss
   gold: [900, 1400]

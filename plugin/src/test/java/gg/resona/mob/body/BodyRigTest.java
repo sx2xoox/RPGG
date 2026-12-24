@@ -4,7 +4,6 @@ import gg.resona.core.content.ContentContext;
 import gg.resona.core.content.ContentIssues;
 import gg.resona.mob.content.BodyParser;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.EntityType;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
@@ -97,15 +96,19 @@ class BodyRigTest {
         near(0, upAxis.y);
     }
 
+    private static String show(BodySpec.Part p, boolean moving, int step, boolean attacking) {
+        return BodyFrames.of(p, null, m -> false).at(moving, step / 2.0, false, false, attacking ? 0 : -1, 0, 6);
+    }
+
     @Test
     void framesPreferAttackThenWalk() {
         BodySpec.Part p = new BodySpec.Part("a", 0, 0, 0, 1, List.of("a_a", "a_b"), "a_atk", 0);
-        assertEquals("a", BodyMath.frame(p, false, 3, false));
-        assertEquals("a_b", BodyMath.frame(p, true, 3, false));
-        assertEquals("a_a", BodyMath.frame(p, true, 4, false));
-        assertEquals("a_atk", BodyMath.frame(p, true, 4, true));
+        assertEquals("a", show(p, false, 3, false));
+        assertEquals("a_b", show(p, true, 3, false));
+        assertEquals("a_a", show(p, true, 4, false));
+        assertEquals("a_atk", show(p, true, 4, true));
         BodySpec.Part still = new BodySpec.Part("b", 0, 0, 0, 1, List.of(), null, 0);
-        assertEquals("b", BodyMath.frame(still, true, 1, true));
+        assertEquals("b", show(still, true, 1, true));
         assertEquals(List.of("a", "a_a", "a_b", "a_atk"), p.models());
     }
 
@@ -125,14 +128,13 @@ class BodyRigTest {
     @Test
     void parserAcceptsAPlateLiftOnlyBody() throws Exception {
         ContentIssues issues = new ContentIssues();
-        BodySpec b = BodyParser.parse(new ContentContext(issues), yaml("body: {hide_base: false, plate_lift: 0.3}"),
-                EntityType.SKELETON);
+        BodySpec b = BodyParser.parse(new ContentContext(issues), yaml("body: {hide_base: false, plate_lift: 0.3}"));
         assertTrue(issues.all().isEmpty(), issues.all()::toString);
         assertTrue(b.parts().isEmpty());
         assertEquals(0.3, b.plateLift(), 1e-9);
         // a hidden base still needs something to draw
         issues = new ContentIssues();
-        assertNull(BodyParser.parse(new ContentContext(issues), yaml("body: {plate_lift: 0.3}"), EntityType.SKELETON));
+        assertNull(BodyParser.parse(new ContentContext(issues), yaml("body: {plate_lift: 0.3}")));
         assertFalse(issues.all().isEmpty());
     }
 
@@ -155,7 +157,6 @@ class BodyRigTest {
                   hide_base: true
                   shadow: 0.7
                   plate_lift: 0.4
-                  squash: true
                   hurt: none
                   death: fade
                   parts:
@@ -163,12 +164,11 @@ class BodyRigTest {
                     - {model: mob_body/gear, at: [0.2, 2, -0.3], scale: 0.5, spin: 90}
                 """);
         ContentIssues issues = new ContentIssues();
-        BodySpec b = BodyParser.parse(new ContentContext(issues), y, EntityType.IRON_GOLEM);
+        BodySpec b = BodyParser.parse(new ContentContext(issues), y);
         assertTrue(issues.all().isEmpty(), issues.all()::toString);
         assertTrue(b.hideBase());
         assertEquals(0.7, b.shadow(), 1e-9);
         assertEquals(0.4, b.plateLift(), 1e-9);
-        assertTrue(b.squash());
         assertEquals(BodySpec.Hurt.NONE, b.hurt());
         assertEquals(BodySpec.Death.FADE, b.death());
         assertEquals(2, b.parts().size());
@@ -183,13 +183,12 @@ class BodyRigTest {
     @Test
     void parserDefaultsForAccessoryBodies() throws Exception {
         var y = yaml("""
-                body: {hide_base: false, vanilla_horns: false, parts: [{model: mob_body/old_ram_horns, at: [0, 1.2, 0.55]}]}
+                body: {hide_base: false, parts: [{model: mob_body/old_ram_horns, at: [0, 1.2, 0.55]}]}
                 """);
         ContentIssues issues = new ContentIssues();
-        BodySpec b = BodyParser.parse(new ContentContext(issues), y, EntityType.GOAT);
+        BodySpec b = BodyParser.parse(new ContentContext(issues), y);
         assertTrue(issues.all().isEmpty(), issues.all()::toString);
         assertFalse(b.hideBase());
-        assertFalse(b.vanillaHorns());
         assertEquals(0, b.shadow(), 1e-9);
         assertEquals(BodySpec.Death.NONE, b.death());
         assertEquals(BodySpec.Hurt.TINT, b.hurt());
@@ -198,19 +197,18 @@ class BodyRigTest {
     @Test
     void parserRejectsBrokenBodies() throws Exception {
         ContentIssues issues = new ContentIssues();
-        assertNull(BodyParser.parse(new ContentContext(issues), yaml("body: {parts: []}"), EntityType.SPIDER));
+        assertNull(BodyParser.parse(new ContentContext(issues), yaml("body: {parts: []}")));
         assertFalse(issues.all().isEmpty());
 
         issues = new ContentIssues();
-        BodyParser.parse(new ContentContext(issues), yaml("body: {parts: [{model: 'Bad Model'}]}"), EntityType.SPIDER);
+        BodyParser.parse(new ContentContext(issues), yaml("body: {parts: [{model: 'Bad Model'}]}"));
         assertFalse(issues.all().isEmpty());
 
         issues = new ContentIssues();
-        BodySpec b = BodyParser.parse(new ContentContext(issues), yaml("""
-                body: {hide_base: false, frog_variant: cold, parts: [{model: mob_body/x, at: [0, 1]}]}
-                """), EntityType.ZOMBIE);
-        assertNull(b.frogVariant());
-        assertEquals(2, issues.all().size(), issues.all()::toString); // frog_variant on a zombie + bad 'at'
+        BodyParser.parse(new ContentContext(issues), yaml("""
+                body: {hide_base: false, parts: [{model: mob_body/x, at: [0, 1]}]}
+                """));
+        assertEquals(1, issues.all().size(), issues.all()::toString); // bad 'at'
     }
 
     @Test
@@ -240,10 +238,10 @@ class BodyRigTest {
     @Test
     void parserReadsANeckPivot() throws Exception {
         var y = yaml("""
-                body: {hide_base: false, vanilla_horns: false, parts: [{model: mob_body/horns, at: [0, 1.4, 0.5], neck: [0, 0.6, 0]}]}
+                body: {hide_base: false, parts: [{model: mob_body/horns, at: [0, 1.4, 0.5], neck: [0, 0.6, 0]}]}
                 """);
         ContentIssues issues = new ContentIssues();
-        BodySpec b = BodyParser.parse(new ContentContext(issues), y, EntityType.GOAT);
+        BodySpec b = BodyParser.parse(new ContentContext(issues), y);
         assertTrue(issues.all().isEmpty(), issues.all()::toString);
         assertEquals(0.6, b.parts().getFirst().neck().y(), 1e-9);
     }
@@ -305,7 +303,7 @@ class BodyRigTest {
                     - {model: mob_body/k_rings, at: [0, 2.9, 0.3], glow: 15, pulse: 0.15}
                 """);
         ContentIssues issues = new ContentIssues();
-        BodySpec b = BodyParser.parse(new ContentContext(issues), y, EntityType.ZOMBIE_VILLAGER);
+        BodySpec b = BodyParser.parse(new ContentContext(issues), y);
         assertTrue(issues.all().isEmpty(), issues.all()::toString);
         assertEquals(-1, b.parts().get(0).glow());
         assertEquals(0, b.parts().get(0).pulse(), 1e-9);
@@ -324,7 +322,7 @@ class BodyRigTest {
                   ambient: {particle: dust, every: 2}
                   fx: {strike: {particle: glow}}
                   parts: [{model: mob_body/k, glow: 20, pulse: 2}]
-                """), EntityType.ZOMBIE);
+                """));
         // dust needs data, every < 5, unknown fx key, glow > 15, pulse > 0.5
         assertEquals(5, issues.all().size(), issues.all()::toString);
     }

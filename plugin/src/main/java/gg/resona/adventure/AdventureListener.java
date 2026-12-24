@@ -244,15 +244,6 @@ final class AdventureListener implements Listener {
         }
     }
 
-    /**
-     * A glowing variant left the world without a kill (despawn, unload; RESONA mobs are not saved, so either is final):
-     * drop its glow-team entry now instead of at the next boot sweep.
-     */
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onRemoved(org.bukkit.event.entity.EntityRemoveEvent e) {
-        if (e.getEntity() instanceof org.bukkit.entity.LivingEntity le && !(le instanceof Player) && le.isGlowing()) variants.forget(le);
-    }
-
     /** Leftovers of events, digs or puzzles from before a crash or restart. */
     @EventHandler
     public void onEntitiesLoad(EntitiesLoadEvent e) {

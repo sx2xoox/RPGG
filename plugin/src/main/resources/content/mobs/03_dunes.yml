@@ -3,6 +3,7 @@
 prism_scorpion:
   name: 프리즘 전갈
   entity: spider
+  move: skitter
   sounds:
     ambient: {sound: resona:mob.prism.ambient}
     hurt: {sound: resona:mob.prism.hurt}
@@ -14,10 +15,11 @@ prism_scorpion:
   damage: 1.05
   defense: 1.3
   scale: 1.15
-  speed: 1.05
+  speed: 1.26
   body:
-    shadow: 0.7
+    hide_base: true
     plate_lift: 0.4
+    shadow: 0.7
     parts:
       - {model: mob_body/prism_scorpion, at: [0, 0.5, -0.094], scale: 1.0, walk: [mob_body/prism_scorpion_a, mob_body/prism_scorpion_b], attack: mob_body/prism_scorpion_atk}
   aggro: 10
@@ -30,7 +32,8 @@ prism_scorpion:
 
 glass_wraith:
   name: 유리 망령
-  entity: vex
+  entity: zombie
+  move: hover
   sounds:
     ambient: {sound: resona:mob.glass.ambient}
     hurt: {sound: resona:mob.glass.hurt}
@@ -40,14 +43,14 @@ glass_wraith:
   resist: {holy: 0.85, void: 0.85}
   hp: 0.7
   damage: 1.05
-  scale: 1.3
+  scale: 1.04
   body:
     hide_base: true
-    shadow: 0.3
-    bob: 0.06
+    shadow: 0.375
+    bob: 0.075
     death: fade
     parts:
-      - {model: mob_body/glass_wraith_rm, at: [0, 0.6875, 0], scale: 1, walk: [mob_body/glass_wraith_rm_b, mob_body/glass_wraith_rm], attack: mob_body/glass_wraith_rm_atk}
+      - {model: mob_body/glass_wraith_rm, at: [0, 0.8594, 0], scale: 1.25, walk: [mob_body/glass_wraith_rm_b, mob_body/glass_wraith_rm], attack: mob_body/glass_wraith_rm_atk}
   aggro: 14
   codex: spirit
   aura: {particle: end_rod, count: 1, spread: 0.3, speed: 0.01}
@@ -58,6 +61,7 @@ glass_wraith:
 dune_ghoul:
   name: 모래 망자
   entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.03}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.03}
@@ -78,7 +82,9 @@ dune_ghoul:
       - {model: mob_body/dune_ghoul_rm, at: [0, 0.575, 0], scale: 1.15, walk: [mob_body/dune_ghoul_rm_a, mob_body/dune_ghoul_rm_b], attack: mob_body/dune_ghoul_rm_atk}
 sand_breeze:
   name: 웃는 회오리
-  entity: breeze
+  entity: zombie
+  move: hover
+  scale: 0.9
   sounds:
     ambient: {sound: resona:mob.gale.ambient}
     hurt: {sound: resona:mob.gale.hurt}
@@ -89,12 +95,12 @@ sand_breeze:
   hp: 0.75
   damage: 1.05
   body:
+    plate_lift: 0.35
     hide_base: true
-    shadow: 0.4
-    plate_lift: 0.3
+    shadow: 0.4444
     parts:
-      - {model: mob_body/sand_breeze_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/sand_breeze_rm_b, mob_body/sand_breeze_rm], attack: mob_body/sand_breeze_rm_atk}
-      - {model: mob_body/sand_breeze_band_rm, at: [0, 0.8, 0], scale: 1.0, spin: -140}
+      - {model: mob_body/sand_breeze_rm, at: [0, 0.5556, 0], scale: 1.1111, walk: [mob_body/sand_breeze_rm_b, mob_body/sand_breeze_rm], attack: mob_body/sand_breeze_rm_atk}
+      - {model: mob_body/sand_breeze_band_rm, at: [0, 0.8889, 0], scale: 1.1111, spin: -140}
   attack: {style: caster, element: lightning, range: 12, interval: 2.0, model: mob/orb_lightning}
   aggro: 16
   codex: elemental
@@ -106,7 +112,8 @@ sand_breeze:
 
 glass_jackal:
   name: 가시털 자칼
-  entity: wolf
+  entity: pig
+  move: prowl
   sounds:
     ambient: {sound: resona:mob.jackal.ambient}
     hurt: {sound: resona:mob.jackal.hurt}
@@ -115,21 +122,22 @@ glass_jackal:
   weakness: lightning
   hp: 0.75
   damage: 1.0
-  scale: 0.9
-  speed: 1.25
+  scale: 0.765
+  speed: 1.5
   aggro: 12
   codex: beast
   loot: zone_dunes_normal
   lore:
     - "털 끝에 유리 가루가 맺혀 있다. 쓰다듬으려던 상회 견습생 손이 아직 성치 않다. 서넛이 함께 다닌다."
   body:
+    plate_lift: 0.1
     hide_base: true
-    shadow: 0.4
+    shadow: 0.4706
     parts:
-      - {model: mob_body/glass_jackal_rm, at: [0, 0.5, 0], scale: 1, walk: [mob_body/glass_jackal_rm_a, mob_body/glass_jackal_rm_b], attack: mob_body/glass_jackal_rm_atk}
+      - {model: mob_body/glass_jackal_rm, at: [0, 0.5882, 0], scale: 1.1765, walk: [mob_body/glass_jackal_rm_a, mob_body/glass_jackal_rm_b], attack: mob_body/glass_jackal_rm_atk}
 dune_sniper:
   name: 사구 매복꾼
-  entity: skeleton
+  entity: zombie
   sounds:
     ambient: {sound: resona:mob.ghoul.ambient, pitch: 1.08}
     hurt: {sound: resona:mob.ghoul.hurt, pitch: 1.08}
@@ -140,14 +148,13 @@ dune_sniper:
   damage: 1.15
   attack: ranged
   codex: undead
-  equipment:
-    main_hand: {material: bow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   loot: zone_dunes_normal
   abilities:
     - {id: triple_shot, type: projectile_volley, projectile: arrow, count: 3, spread: 18, speed: 1.6, cooldown: 10, cast: 1.0, coefficient: 0.8, range: [6, 24]}
   lore:
     - "사구 꼭대기에 누워 있다가 일어난다. 그 자리 모래만 유리가 아니라 그냥 모래다."
   body:
+    plate_lift: 0.04
     hide_base: true
     shadow: 0.45
     parts:
@@ -155,6 +162,7 @@ dune_sniper:
 sand_burrower:
   name: 모래벌레
   entity: silverfish
+  move: surge
   sounds:
     ambient: {sound: resona:mob.chitin.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.chitin.hurt, pitch: 0.85}
@@ -166,6 +174,7 @@ sand_burrower:
   scale: 2.6
   speed: 1.1
   body:
+    hide_base: true
     shadow: 0.35
     parts:
       - {model: mob_body/sand_burrower, at: [0, 0.192, -0.096], scale: 0.385, walk: [mob_body/sand_burrower_a, mob_body/sand_burrower_b], attack: mob_body/sand_burrower_atk}
@@ -181,6 +190,7 @@ sand_burrower:
 prism_matriarch:
   name: 프리즘 전갈 여왕
   entity: spider
+  move: skitter
   sounds:
     ambient: {sound: resona:mob.prism.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.prism.hurt, pitch: 0.85}
@@ -193,10 +203,11 @@ prism_matriarch:
   damage: 1.1
   defense: 1.4
   scale: 2.1
-  speed: 1.0
+  speed: 1.2
   body:
-    shadow: 0.7
+    hide_base: true
     plate_lift: 0.35
+    shadow: 0.7
     parts:
       - {model: mob_body/prism_matriarch, at: [0, 0.31, 0.215], scale: 0.619, walk: [mob_body/prism_matriarch_a, mob_body/prism_matriarch_b], attack: mob_body/prism_matriarch_atk}
   codex: beast
@@ -210,7 +221,8 @@ prism_matriarch:
 
 wraith_lord:
   name: 유리 망령 군주
-  entity: vex
+  entity: zombie
+  move: hover
   sounds:
     ambient: {sound: resona:mob.glass.ambient, pitch: 0.85}
     hurt: {sound: resona:mob.glass.hurt, pitch: 0.85}
@@ -221,16 +233,15 @@ wraith_lord:
   resist: {holy: 0.75}
   hp: 1.0
   damage: 1.15
-  scale: 2.0
+  scale: 1.6
   body:
     hide_base: true
-    shadow: 0.3
-    plate_lift: 0.5
-    bob: 0.06
+    shadow: 0.375
+    bob: 0.075
     death: fade
     parts:
-      - {model: mob_body/wraith_lord_rm, at: [0, 0.6875, 0], scale: 1, walk: [mob_body/wraith_lord_rm_b, mob_body/wraith_lord_rm], attack: mob_body/wraith_lord_rm_atk}
-      - {model: mob_body/wraith_lord_orbit_rm, at: [0, 0.6, 0], scale: 1.0, spin: 60}
+      - {model: mob_body/wraith_lord_rm, at: [0, 0.8594, 0], scale: 1.25, walk: [mob_body/wraith_lord_rm_b, mob_body/wraith_lord_rm], attack: mob_body/wraith_lord_rm_atk}
+      - {model: mob_body/wraith_lord_orbit_rm, at: [0, 0.75, 0], scale: 1.25, spin: 60}
   codex: spirit
   aura: {particle: end_rod, count: 2, spread: 0.6, speed: 0.01}
   loot: zone_dunes_elite
@@ -245,7 +256,8 @@ wraith_lord:
 
 mirror_queen_isera:
   name: 거울 여왕 이세라
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.sorceress.ambient}
     hurt: {sound: resona:mob.sorceress.hurt}
@@ -258,9 +270,9 @@ mirror_queen_isera:
   damage: 1.0
   scale: 1.6
   body:
+    plate_lift: 0.6
     hide_base: true
     shadow: 0.55
-    plate_lift: 0.6
     parts:
       - {model: mob_body/mirror_queen_isera_rm, at: [0, 1.4375, 0], scale: 1, walk: [mob_body/mirror_queen_isera_rm_a, mob_body/mirror_queen_isera_rm, mob_body/mirror_queen_isera_rm_b, mob_body/mirror_queen_isera_rm], attack: mob_body/mirror_queen_isera_rm_atk}
   attack: {style: caster, element: holy, range: 12, interval: 1.8, model: mob/orb_prism}

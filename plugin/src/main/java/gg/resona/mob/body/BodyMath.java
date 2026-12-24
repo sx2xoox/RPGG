@@ -5,8 +5,6 @@ import org.joml.AxisAngle4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-import java.util.List;
-
 /**
  * Pure transform math of a body rig (docs/modules/mob_bodies.md §2.4). Parts ride the base as passengers, so their
  * translation is relative to the passenger point ({@code attach} blocks above the base's feet). A passenger display
@@ -106,29 +104,6 @@ public final class BodyMath {
         Vector3f tr = new Vector3f(t.getTranslation()).sub(pivot).rotate(r).add(pivot);
         Quaternionf left = new Quaternionf(r).mul(t.getLeftRotation());
         return new Transformation(tr, left, new Vector3f(t.getScale()), new Quaternionf(t.getRightRotation()));
-    }
-
-    /** The model a part shows: attack frame while attacking, walk frame {@code step} while moving, else the rest model. */
-    /**
-     * As {@link #frame(BodySpec.Part, boolean, int, boolean)} with a boss phase's frame set on top ({@code over} may be
-     * null). While {@code casting} (an ability's telegraph) the cast frame shows, else the attack frame.
-     */
-    public static String frame(BodySpec.Part p, BodySpec.Frames over, boolean moving, int step, boolean attacking,
-                               boolean casting) {
-        if (over == null) return frame(p, moving, step, attacking);
-        String attack = over.attack() != null ? over.attack() : p.attack();
-        if (casting && over.cast() != null) return over.cast();
-        if (attacking && attack != null) return attack;
-        List<String> walk = !over.walk().isEmpty() ? over.walk() : p.walk();
-        if (moving && !walk.isEmpty()) return walk.get(Math.floorMod(step, walk.size()));
-        return over.model() != null ? over.model() : p.model();
-    }
-
-    public static String frame(BodySpec.Part p, boolean moving, int step, boolean attacking) {
-        if (attacking && p.attack() != null) return p.attack();
-        List<String> walk = p.walk();
-        if (moving && !walk.isEmpty()) return walk.get(Math.floorMod(step, walk.size()));
-        return p.model();
     }
 
     /** Longest spin update interval, ticks (the client interpolates the turn between updates). */

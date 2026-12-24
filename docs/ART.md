@@ -1514,6 +1514,8 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 오라클은 `--class cantor)` 
 (예: `mob/rust_cog_helm`, `mob/sand_wrap_hood`, `mob/frost_pilgrim_hood`, `mob/soot_bell_hood`, `mob/miner_lamp_helm`)을 지정하고 아트가 그 이름으로 그린다.
 
 ### 원본 몬스터 몸체 — 공용 도구와 규칙 (mob_bodies 배치 1, 전체 계획 `docs/modules/mob_bodies.md`)
+> 2026-12-24부터 몸체 생성기는 `resourcepack/mob_src/` 에 조각만 쓴다. 출하 모델은 `mob_finish.py` 가 만든다(`docs/modules/mob_remake.md` §9).
+
 | 위치 | 내용 |
 |---|---|
 | `tools/pack/art/mob_bodies_common.py` | `Body`(3D 리그 부품·3D 머리·손, `cosmetic_models.Creature` 문법: 발 y=0, 앞 −Z, x 중심 8), `Shell`(64×32 장비 층 `humanoid`·`humanoid_leggings`·`wings`·`wolf_body`), 쓰기(`write_bodies`·`write_shells`), 미리보기(`body_sheet`·`humanoid_sheet`·`wolf_sheet`). 배치 생성기는 import 만 한다 |

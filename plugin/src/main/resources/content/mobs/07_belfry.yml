@@ -2,7 +2,8 @@
 
 hush_zealot:
   name: 침묵교단 광신도
-  entity: piglin_brute
+  entity: zombie
+  speed: 1.4
   level: [85, 93]
   weakness: void
   hp: 1.1
@@ -10,9 +11,9 @@ hush_zealot:
   silent: true
   codex: cultist
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.3
     parts:
       - {model: mob_body/hush_zealot_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_zealot_rm_a, mob_body/hush_zealot_rm_b], attack: mob_body/hush_zealot_rm_atk}
   loot: zone_belfry_normal
@@ -23,7 +24,8 @@ hush_zealot:
 
 hush_cantor:
   name: 교단 독창자
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.choir.ambient, pitch: 1.06}
     hurt: {sound: resona:mob.choir.hurt, pitch: 1.06}
@@ -35,9 +37,9 @@ hush_cantor:
   attack: {style: caster, element: void, range: 13, interval: 1.9, model: mob/orb_void}
   codex: cultist
   body:
+    plate_lift: 0.3
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.3
     parts:
       - {model: mob_body/hush_cantor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_cantor_rm_a, mob_body/hush_cantor_rm_b], attack: mob_body/hush_cantor_rm_atk}
   loot: zone_belfry_normal
@@ -48,7 +50,9 @@ hush_cantor:
 
 bell_ember:
   name: 식지 않은 종 조각
-  entity: blaze
+  entity: zombie
+  move: hover
+  scale: 0.9
   sounds:
     ambient: {sound: resona:mob.bellshard.ambient}
     hurt: {sound: resona:mob.bellshard.hurt}
@@ -61,19 +65,21 @@ bell_ember:
   attack: {style: caster, element: fire, range: 12, interval: 2.0, model: mob/orb_fire}
   codex: elemental
   body:
+    plate_lift: 0.05
     hide_base: true
-    shadow: 0.4
-    bob: 0.08
+    shadow: 0.4444
+    bob: 0.0889
     parts:
-      - {model: mob_body/bell_ember, at: [0, 1.05, 0], scale: 1.0, walk: [mob_body/bell_ember, mob_body/bell_ember_b], attack: mob_body/bell_ember_atk}
-      - {model: mob_body/bell_ember_shard, at: [0, 1.05, 0], scale: 1.0, spin: 120}
+      - {model: mob_body/bell_ember, at: [0, 1.1667, 0], scale: 1.1111, walk: [mob_body/bell_ember, mob_body/bell_ember_b], attack: mob_body/bell_ember_atk}
+      - {model: mob_body/bell_ember_shard, at: [0, 1.1667, 0], scale: 1.1111, spin: 120}
   loot: zone_belfry_normal
   lore:
     - "종이 깨진 날 떨어진 조각이다. 이백 년이 지났는데 아직 맨손으로 못 만진다."
 
 hush_executioner:
   name: 망나니
-  entity: piglin_brute
+  entity: zombie
+  speed: 1.4
   level: [88, 97]
   weakness: lightning
   hp: 1.3
@@ -87,14 +93,16 @@ hush_executioner:
   lore:
     - "형을 집행하기 전에 기도 대신 침묵을 1분 지킨다. 그 1분이 기회다."
   body:
+    plate_lift: 0.6
     hide_base: true
     shadow: 0.5
-    plate_lift: 0.6
     parts:
       - {model: mob_body/hush_executioner_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_executioner_rm_a, mob_body/hush_executioner_rm_b], attack: mob_body/hush_executioner_rm_atk}
 belfry_gargoyle:
   name: 종탑 가고일
-  entity: phantom
+  entity: silverfish
+  move: soar
+  clearance: 4
   sounds:
     ambient: {sound: resona:mob.gargoyle.ambient}
     hurt: {sound: resona:mob.gargoyle.hurt}
@@ -104,22 +112,23 @@ belfry_gargoyle:
   resist: {physical: 0.85}
   hp: 0.9
   damage: 1.15
-  scale: 1.6
+  scale: 3.36
   aggro: 20
   codex: construct
   body:
     hide_base: true
-    shadow: 0.6
+    shadow: 0.2857
     pitch: true
     parts:
-      - {model: mob_body/belfry_gargoyle_rm, at: [0, 0.4, 0], scale: 1, walk: [mob_body/belfry_gargoyle_rm, mob_body/belfry_gargoyle_rm_up, mob_body/belfry_gargoyle_rm, mob_body/belfry_gargoyle_rm_down], attack: mob_body/belfry_gargoyle_rm_atk}
+      - {model: mob_body/belfry_gargoyle_rm, at: [0, 0.1905, 0], scale: 0.4762, walk: [mob_body/belfry_gargoyle_rm, mob_body/belfry_gargoyle_rm_up, mob_body/belfry_gargoyle_rm, mob_body/belfry_gargoyle_rm_down], attack: mob_body/belfry_gargoyle_rm_atk}
   loot: zone_belfry_normal
   lore:
     - "종탑 처마에 앉아 있을 땐 조각상이다. 종이 울리던 시절엔 정말 조각상이었다."
 
 hush_crossbowman:
   name: 종탑 석궁병
-  entity: pillager
+  entity: zombie
+  speed: 1.4
   level: [90, 100]
   weakness: fire
   hp: 0.9
@@ -127,12 +136,10 @@ hush_crossbowman:
   attack: ranged
   silent: true
   codex: cultist
-  equipment:
-    main_hand: {material: crossbow}   # kept for the vanilla ranged goal; drawn invisible (mob/hidden), the rig carries the weapon
   body:
+    plate_lift: 0.35
     hide_base: true
     shadow: 0.45
-    plate_lift: 0.35
     parts:
       - {model: mob_body/hush_crossbowman_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_crossbowman_rm_a, mob_body/hush_crossbowman_rm_b], attack: mob_body/hush_crossbowman_rm_atk}
   loot: zone_belfry_normal
@@ -143,7 +150,9 @@ hush_crossbowman:
 
 hush_echo:
   name: 떠도는 유언
-  entity: vex
+  entity: zombie
+  move: hover
+  clearance: 3
   sounds:
     ambient: {sound: resona:mob.whisper.ambient}
     hurt: {sound: resona:mob.whisper.hurt}
@@ -153,16 +162,16 @@ hush_echo:
   resist: {void: 0.75}
   hp: 0.7
   damage: 1.15
-  scale: 1.2
+  scale: 0.96
   aggro: 16
   codex: spirit
   body:
     hide_base: true
-    shadow: 0.3
-    bob: 0.1
+    shadow: 0.375
+    bob: 0.125
     death: fade
     parts:
-      - {model: mob_body/hush_echo_rm, at: [0, 0.875, 0], scale: 1, walk: [mob_body/hush_echo_rm, mob_body/hush_echo_rm_b], attack: mob_body/hush_echo_rm_atk}
+      - {model: mob_body/hush_echo_rm, at: [0, 1.0938, 0], scale: 1.25, walk: [mob_body/hush_echo_rm, mob_body/hush_echo_rm_b], attack: mob_body/hush_echo_rm_atk}
   aura: {particle: soul, count: 1, spread: 0.3, speed: 0.01}
   loot: zone_belfry_normal
   lore:
@@ -172,7 +181,8 @@ hush_echo:
 
 hush_vanguard:
   name: 변절 기사
-  entity: piglin_brute
+  entity: zombie
+  speed: 1.4
   rank: elite
   level: [95, 100]
   weakness: lightning
@@ -189,14 +199,15 @@ hush_vanguard:
   lore:
     - "교단이 종지기 기사단에서 빼 온 기사들. 맹세의 단어만 바꿔서 그대로 외운다."
   body:
+    plate_lift: 0.45
     hide_base: true
     shadow: 0.5
-    plate_lift: 0.45
     parts:
       - {model: mob_body/hush_vanguard_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/hush_vanguard_rm_a, mob_body/hush_vanguard_rm_b], attack: mob_body/hush_vanguard_rm_atk}
 grand_cantor:
   name: 오라클장
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   sounds:
     ambient: {sound: resona:mob.choir.ambient, pitch: 0.9}
     hurt: {sound: resona:mob.choir.hurt, pitch: 0.9}
@@ -210,9 +221,9 @@ grand_cantor:
   attack: {style: caster, element: void, range: 14, interval: 1.7, model: mob/orb_void}
   codex: cultist
   body:
+    plate_lift: 0.9
     hide_base: true
     shadow: 0.5
-    plate_lift: 0.9
     parts:
       - {model: mob_body/grand_cantor_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/grand_cantor_rm_a, mob_body/grand_cantor_rm_b], attack: mob_body/grand_cantor_rm_atk}
   loot: zone_belfry_elite
@@ -228,7 +239,8 @@ grand_cantor:
 
 archbishop_serban:
   name: 대주교 세르반
-  entity: zombie_villager
+  entity: zombie
+  speed: 0.92
   rank: boss
   level: [100, 100]
   weakness: holy
@@ -239,9 +251,9 @@ archbishop_serban:
   attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
   codex: cultist
   body:
+    plate_lift: 1.3
     hide_base: true
     shadow: 0.8
-    plate_lift: 1.3
     parts:
       - {model: mob_body/archbishop_serban_rm, at: [0, 1.725, 0], scale: 1.15, walk: [mob_body/archbishop_serban_rm_a, mob_body/archbishop_serban_rm, mob_body/archbishop_serban_rm_b, mob_body/archbishop_serban_rm], attack: mob_body/archbishop_serban_rm_atk}
     ambient: {particle: reverse_portal, count: 6, spread: 1.1, speed: 0.02, at: [0, 2.3, -0.3], every: 8}
