@@ -75,6 +75,8 @@ class MobLogicTest {
                 org.junit.jupiter.api.Assertions.assertNotNull(w, id + " has no weakness");
                 Element e = Element.valueOf(w.toUpperCase(java.util.Locale.ROOT));
                 org.junit.jupiter.api.Assertions.assertFalse(y.contains(id + ".resist." + w), id + " resists its own weakness");
+                // bodies a boss sends out share the boss's weakness and count once, as the boss
+                if (gg.resona.mob.rule.RuleBook.bodies().contains(id)) continue;
                 here.add(e);
                 total.merge(e, 1, Integer::sum);
             }

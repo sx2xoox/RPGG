@@ -39,7 +39,7 @@ class Part(Boss):
     """A part in world units, fitted into the model box when written."""
     def __init__(self, name, scale, kmax=.62):
         super().__init__()
-        self.name, self.scale, self.kmax = name, scale, kmax
+        self.name, self.scale, self.kmax, self.texel = name, scale, kmax, 0
 
     def frame(self, name):
         super().frame(name)
@@ -60,6 +60,10 @@ class Part(Boss):
         for i in range(at, len(self.cur)):
             n, c, r, h, *rest = self.cur[i]
             self.cur[i] = (n, (c - d) * k + d, r, h * k, *rest)
+
+    def held(self, paint, r, c):
+        """``local`` for a body added inside ``turn``."""
+        return local(paint, self.base[0] @ r, self.at(c))
 
     def drum16(self, name, c, r, h, paint, q=None):
         self.drum(name, c, r, h, paint, q, k=8)
@@ -89,15 +93,19 @@ class Part(Boss):
         for fr, els in self.frames.items():
             self.frames[fr] = [(n, (c - C) * k + 8, r, h * k, (lambda p, q, f=paint: f((p - 8) / k + C, q)), g, a)
                                for n, c, r, h, paint, g, a in els]
+        self.dens = min(3., max(1., self.texel / k))
         self.write(self.name)
         return [round(float(v) / 16 / self.scale, 4) for v in (C[0], C[1], -C[2])], round(float(1 / k / self.scale), 4)
 
 
-def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frames2", "p2")), extra=None):
-    """parts: {name: draw(s, P)}. frames: pose names; "" is rest, a/b the walk, <x>_atk, <x>_cast, *_atk_wind, *_atk_in."""
+def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frames2", "p2")), extra=None, share=None, texel=0):
+    """parts: {name: draw(s, P)}. frames: pose names; "" is rest, a/b the walk, <x>_atk, <x>_cast, *_atk_wind, *_atk_in.
+    ``texel``: at least this many texels per world unit (giants, whose parts are shrunk a lot to fit).
+    ``share``: parts of another body worn as they are, as returned by its make."""
     at = {}
     for name, draw in parts.items():
         s = Part(name, scale)
+        s.texel = texel
         for fr in frames:
             draw(s.frame(fr), pose(fr))
         at[name] = s.export()
@@ -113,7 +121,7 @@ def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frame
     t = f.read_text(encoding="utf-8")
     m = lambda n, x="": f"mob_body/{n}{'_' + x if x else ''}"  # noqa: E731
     out = {"parts": [f"      - {{model: {m(n)}, at: {p}, scale: {k}, walk: [{m(n, 'a')}, {m(n)}, {m(n, 'b')}, {m(n)}], attack: {m(n, 'atk')}{(extra or {}).get(n, '')}}}"
-                     for n, (p, k) in at.items()]}
+                     for n, (p, k) in {**at, **(share or {})}.items()]}
     for tag, pre in phases:
         q = lambda x, z=pre: "_".join(v for v in (z, x) if v)  # noqa: E731
         out[tag] = [f"          - {{cast: {m(n, q('cast'))}}}" if not pre else
@@ -125,3 +133,4 @@ def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frame
     f.write_text(t, encoding="utf-8")
     for n, v in at.items():
         print(n, *v)
+    return at

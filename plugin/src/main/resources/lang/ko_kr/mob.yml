@@ -44,6 +44,23 @@ mob:
     bar_enraged: "<name> <c:error>격노</c:error> <c:muted>Lv.<level> · <percent>% · 단계 <phase>/<phases></c:muted>"
     bar_invulnerable: "<name> <c:shard>무적</c:shard> <c:muted>Lv.<level> · <percent>% · 단계 <phase>/<phases></c:muted>"
 
+  # 보스마다 하나뿐인 규칙을 풀었을 때
+  rule:
+    isera_turned: "<prefix><c:success>햇살 창을 되돌림</c:success> <c:muted>· 한동안 한 줄로 약화</c:muted>"
+    orvin_lance: "<prefix><c:success>창끝 부러짐</c:success> <c:muted>· 한동안 돌격 거리 절반</c:muted>"
+    serban_hands: "<prefix><c:warning>세르반의 손 분리</c:warning> <c:muted>· 손에 준 피해가 세르반에게 전달됨 · 쓰러뜨린 손의 공격은 봉인</c:muted>"
+    serban_lost: "<prefix><c:success>쓰러진 손의 공격 봉인</c:success>"
+    serban_dark: "<prefix><c:warning>소등</c:warning> <c:muted>· 기술을 쓴 자리의 촛불 곁만 안전</c:muted>"
+    serban_fell: "<c:muted>제의가 주저앉는다. 남은 관 하나가 울리고, 귀를 막고 있던 노인이 천천히 손을 내린다.</c:muted>"
+    whale_ashore: "<prefix><c:success>큰등 좌초</c:success> <c:muted>· 꼬리로 올라가면 땅 위 공격이 닿지 않음 · 등의 유리 가시 파괴 가능</c:muted>"
+    whale_spine: "<prefix><c:success>유리 가시 파괴</c:success> <c:muted>· 번개가 잇는 자리 감소</c:muted>"
+    ox_pressure: "<prefix><c:warning>압력 상승</c:warning> <c:muted>· 황소의 옆구리를 치면 밸브가 돌아 김이 빠짐</c:muted>"
+    ox_burst: "<prefix><c:error>보일러 폭발 임박</c:error> <c:muted>· 옆구리 밸브로 중단 가능</c:muted>"
+    ox_vented: "<prefix><c:success>밸브 개방</c:success> <c:muted>· 폭발 중단</c:muted>"
+    amur_apart: "<prefix><c:warning>아무르 분열</c:warning> <c:muted>· 30초 뒤 다시 합쳐짐 · 남은 짐승만큼 강해짐</c:muted>"
+    amur_joined: "<prefix><c:warning>아무르 결합</c:warning> <c:muted>· 한동안 주는 피해 +<percent>%</c:muted>"
+    amur_alone: "<prefix><c:success>짐승 셋 모두 처치</c:success> <c:muted>· 강화 없이 결합</c:muted>"
+
   worldboss:
     soon: "<prefix><c:warning>월드 보스</c:warning> <name> <c:muted>출현까지</c:muted> <c:text><time></c:text> <c:muted>· <where></c:muted>"
     spawned: "<prefix><c:warning>월드 보스 출현</c:warning> <name> <c:muted>· <where></c:muted>"

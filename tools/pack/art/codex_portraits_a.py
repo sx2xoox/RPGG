@@ -380,20 +380,20 @@ add("logger_foreman", [
     "an iron breastplate with copper rivets over the leather apron, two chains slung across the shoulders.")
 
 add("cog_queen_clocara", [
-    "..G.G.G.G.G...",
-    "..GGHGHGHGI...",
-    "...GHHHHHI....",
-    "MM..GHHHI...MM",
-    "..MGHHHHHIM...",
-    "M.GHeHeeHeIJ.M",
-    ".MGHHHHHHHIJM.",
-    "M.GHHHkkHHIJ.M",
-    "..HHHHHHHIIJ..",
-    "MHeIHeIHeIHeJM",
-    ".IIJIIJIIJIIJ.",
-    "MJeJJeJJeJJeJM",
-    ".JJJJJJJJJJJJ.",
-    "M............M",
-], dict(IRON, **COPPER, **AMBER),
-    "Clocara, queen of the cog spiders: a half-cog ring rising over her head like a crown, six amber bulb eyes, "
-    "the copper lattice egg basket behind her with amber cores glowing in each cogwheel egg, sawtooth legs.")
+    "....rRrrRr....",
+    "...RrLLLLrR...",
+    "..RrGggggGrR..",
+    "..rLg.kk.gLr..",
+    "MM.rGgLgGgr.MM",
+    "M.M.rGGGGr.M.M",
+    "L..MGBGBGBM..L",
+    "L.MrkekkekrM.L",
+    "M.MLLkLLkLLM.M",
+    "r.MkeLeeLekM.r",
+    "r.MGkLkkLkGM.r",
+    "L..NwNLLNwN..L",
+    "L...wN..Nw...L",
+    "N...w....w...N",
+], dict(IRON, **AMBER, R="rust.2", r="rust.1", G="gold.3", g="gold.2", B="gold.4", w="parch.5"),
+    "Clocara, the clock spider: a rusted spring barrel as big as herself on her back, six amber eyes in an iron mask, bone "
+    "fangs, long jointed legs round the frame.")

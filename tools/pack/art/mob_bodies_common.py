@@ -105,8 +105,22 @@ ROUND = {"echo_rat", "echo_rat_white", "rust_ooze_body", "rust_ooze_verdigris_bo
          "clockwork_beetle_body", "remake/ember_ooze", "remake/ember_ooze_swollen", "remake/null_ooze",
          "remake/null_ooze_clear", "remake/plague_toad", "remake/plague_toad_pale", "remake/toad_mother",
          "remake/rare_toad_king", "remake/bog_leech", "remake/hollow_boar", "remake/hollow_boar_pale",
+         *(f"prop_{n}" for n in ("crate", "cart_wheel", "cog", "cog_egg", "mirror", "ice_pillar", "cradle", "ember_child", "pit_prop", "boulder", "lamp", "candle", "wax", "hush", "old_serban", "rampart", "masonry", "log", "stump", "glass_spine")),
          *(f"bandit_king_bran_{n}_rm" for n in ("body", "axe", "hook", "pack")),
-         "archbishop_serban_rm", "velkar_rm", *(f"velkar_{n}_rm" for n in ("arm_r", "arm_l", "skirt", "core", "bell", "palm_r", "palm_l", "wing_r", "wing_l"))}
+         *(f"cog_queen_clocara_{n}_rm" for n in ("body", "legr", "legl", "wheel",)),
+         *(f"mirror_queen_isera_{n}_rm" for n in ("body", "armr", "arml", "skirt", "halo",)),
+         *(f"silent_king_orvin_{n}_rm" for n in ("horse", "rider", "lance", "shield", "flag",)),
+         *(f"bog_matron_hessa_{n}_rm" for n in ("stump", "body", "house", "arms", "thin", "yoke",)),
+         *(f"amur_{n}_rm" for n in ("digger", "spitter", "hider")),
+         *(f"devourer_amur_{n}_rm" for n in ("jaws", "trunk", "forer", "forel", "rear", "mine",)),
+         *(f"archbishop_serban_{n}_rm" for n in ("robe", "head", "armsu", "armsl")),
+         "serban_hollow_rm", "serban_bare_rm", *(f"serban_{n}_rm" for n in ("ear", "hush", "bless", "snuff")),
+         *(f"herald_of_silence_{n}_rm" for n in ("legs", "belfry", "bell", "spire", "armr", "arml")),
+         *(f"sawmill_ox_{n}_rm" for n in ("trunk", "head", "saw", "fore", "hind", "sled",)),
+         *(f"dune_whale_{n}_rm" for n in ("skull", "jaw", "chest", "mid", "aft", "fluke",)),
+         "dune_whale_ridge_rm",
+         *(f"ferry_crane_{n}_rm" for n in ("body", "neck", "legs", "wingr", "wingl",)),
+         "velkar_rm", *(f"velkar_{n}_rm" for n in ("arm_r", "arm_l", "skirt", "core", "bell", "palm_r", "palm_l", "wing_r", "wing_l"))}
 
 
 def write_bodies(bodies, decl: Path, header: str):

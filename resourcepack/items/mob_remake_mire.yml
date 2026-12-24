@@ -81,31 +81,6 @@ items:
     model: mob_body/remake/mire_hunter_atk
     textures: {"0": {png: item/mob_body/remake/mire_hunter.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/bog_matron_hessa:            # bog_matron_hessa: giant matron with a hut on her back and a chimney hat
-    type: model
-    model: mob_body/remake/bog_matron_hessa
-    textures: {"0": {png: item/mob_body/remake/bog_matron_hessa.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/bog_matron_hessa_a:            # bog_matron_hessa: giant matron with a hut on her back and a chimney hat
-    type: model
-    model: mob_body/remake/bog_matron_hessa_a
-    textures: {"0": {png: item/mob_body/remake/bog_matron_hessa.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/bog_matron_hessa_c:            # bog_matron_hessa: giant matron with a hut on her back and a chimney hat
-    type: model
-    model: mob_body/remake/bog_matron_hessa_c
-    textures: {"0": {png: item/mob_body/remake/bog_matron_hessa.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/bog_matron_hessa_b:            # bog_matron_hessa: giant matron with a hut on her back and a chimney hat
-    type: model
-    model: mob_body/remake/bog_matron_hessa_b
-    textures: {"0": {png: item/mob_body/remake/bog_matron_hessa.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/bog_matron_hessa_atk:            # bog_matron_hessa: giant matron with a hut on her back and a chimney hat
-    type: model
-    model: mob_body/remake/bog_matron_hessa_atk
-    textures: {"0": {png: item/mob_body/remake/bog_matron_hessa.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/remake/plague_toad:            # plague toad: flat warty mud toad with sulphur pus sacs
     type: model
     model: mob_body/remake/plague_toad

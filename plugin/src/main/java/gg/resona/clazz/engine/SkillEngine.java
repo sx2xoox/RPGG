@@ -404,6 +404,7 @@ public final class SkillEngine {
         st.gcdTotal = config.gcdMillis();
         st.lastStanceActivity = now;
         st.recordSkill(skill.id());
+        new gg.resona.clazz.event.SkillCastEvent(p, skill.id()).callEvent();
 
         Location origin = switch (skill.aim()) {
             case ENEMY -> aim.point.clone();

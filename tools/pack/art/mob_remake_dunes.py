@@ -788,92 +788,6 @@ def mirror_panel(sky="frost.1"):
     return mat(["dye_slate.1", "dye_slate.2", "dye_slate.3", "parch.5"], o)
 
 
-def isera(mob, note):
-    """Mirror queen: a tall queen whose bell gown is built of mirror shards in gold leading, a slim gold-trimmed
-    bodice with a blazing prism heart, a serene gold mask for a face, long dark hair, a crown of prism spires, a great
-    halo of mirror shards behind her head, glass-shard sleeves and a gold sceptre topped with a prism.
-    Frames: rest, a/b gliding (4-beat with rest), atk = cast (both arms raised, sceptre high)."""
-    r = Rig(mob, note, tex=256, feet=-15.0)
-    gold = mat(GOLD)
-    bodice = mat(["dye_linen.1", "dye_linen.2", "dye_linen.3", "parch.5"],
-                 lambda f, x, y, w, h: "gold.3" if f == "north" and (x in (0, w - 1) or y == h - 1) else None,
-                 lambda f, x, y, w, h: "gold.2" if f in ("east", "west") and y % 3 == 0 else None)
-    sleeve = mat(["cyan.1@215", "cyan.3@205", "frost.1@210", "frost.2@225"], border("gold.3@240", k.SIDES, "b"))
-    S = {"no_legs": True, "shin": 7.0, "thigh": 7.0, "foot": (2, 1, 3), "pelvis": (6.5, 2.5, 4.5), "torso": (7.0, 8.5, 4.5),
-         "waist": 5.0, "upper": 6.5, "upper_w": 2.25, "fore": 6.0, "fore_w": 2.0, "hand": (2.0, 2.5, 2.0), "neck": 1.75,
-         "neck_w": 2.25}
-    P = {"thigh": gold, "shin": gold, "foot": gold, "pelvis": mirror_panel(), "waist": bodice, "torso": bodice,
-         "upper": sleeve, "fore": sleeve, "hand": gold, "neck": mat(GOLD), "shoulder": mat(GOLD)}
-
-    def head(r, pts):
-        nx, ny, nz = pts["neck"]
-        cy, cz = ny + 3.25, nz
-        face = decal(["......", ".LL.LL", ".KE.EK", "...N..", "..MM..", "......"],
-                     {"L": "gold.4", "K": "gold.0", "E": "parch.5", "N": "gold.2", "M": "hp.1"}, "north", top=0)
-        r.box((5.0, cy - 3.25, cz - 3.0), (11.0, cy + 3.25, cz + 3.0), mat(GOLD, face), name="mask")
-        r.box((6.5, cy - 0.75, cz - 3.25), (7.5, cy - 0.25, cz - 3.0), flat("parch.5"), name="eyel", glow=15)
-        r.box((8.5, cy - 0.75, cz - 3.25), (9.5, cy - 0.25, cz - 3.0), flat("parch.5"), name="eyer", glow=15)
-        hair = mat(["ink.1", "ink.2", "ink.3", "vio.1"], vbands("ink.1", 2, 0, k.SIDES))
-        r.box((4.5, cy - 2.0, cz - 1.5), (11.5, cy + 3.75, cz + 3.5), hair, faces=("up", "south", "east", "west"), name="hair")
-        r.box((5.0, cy - 12.0, cz + 2.5), (11.0, cy - 2.0, cz + 4.0), hair, name="hairfall")
-        # crown of prism spires on a gold band
-        r.box((4.75, cy + 2.75, cz - 3.25), (11.25, cy + 3.75, cz + 3.25), mat(GOLD, border("gold.4", k.SIDES, "t")), name="band")
-        for i, (x, h, ln) in enumerate(((5.75, 3.0, 22.5), (7.0, 4.5, 0), (8.0, 6.0, 0), (9.0, 4.5, 0), (10.25, 3.0, -22.5))):
-            prism_shard(r, (x, cy + 3.75, cz - 2.0), h, 1.25 if i != 2 else 1.5, ln, "z", f"crown{i}", "s", "v")
-
-    poses = {
-        "main": {"head": (0, 0), "arm_l": (22.5, 45), "arm_r": (22.5, 67.5)},
-        "a": {"head": (0, 0), "arm_l": (0, 22.5), "arm_r": (22.5, 67.5)},
-        "b": {"head": (0, 0), "arm_l": (22.5, 45), "arm_r": (45, 67.5)},
-        "atk": {"head": (22.5, 0), "arm_l": (157.5, 157.5), "arm_r": (157.5, 180)},
-    }
-    for fr, pose in poses.items():
-        r.frame(fr)
-        sway = {"a": 0.75, "b": -0.75}.get(fr, 0.0)
-
-        def over(r, pts, fr=fr, sway=sway):
-            hy, z = pts["hip"][1], pts["hip"][2]
-            # bell gown of mirror shards, three flaring tiers, gold hems
-            for i, (y1, y0, w, d) in enumerate(((hy + 0.75, hy - 4.5, 9.0, 7.0), (hy - 4.5, hy - 9.5, 12.5, 10.0),
-                                                (hy - 9.5, 0.0, 16.0, 13.0))):
-                xo = sway * i / 2
-                r.box((8 - w / 2 + xo, y0, z - d / 2), (8 + w / 2 + xo, y1, z + d / 2), mirror_panel("frost.1" if i % 2 else "cyan.4"),
-                      name=f"gown{i}")
-                r.box((8 - w / 2 - 0.25 + xo, y0, z - d / 2 - 0.25), (8 + w / 2 + 0.25 + xo, y0 + 1.0, z + d / 2 + 0.25),
-                      mat(GOLD, vbands("gold.1", 3, 0, k.SIDES)), name=f"hem{i}")
-            tt = pts["torso_top"]
-            # prism heart, gold collar fan
-            r.box((7.0, tt - 4.5, z - 2.75), (9.0, tt - 2.5, z - 2.25), lit_flat("vio.4", "parch.5"), name="heart", glow=15)
-            for i, ang in enumerate((-45, -22.5, 0, 22.5, 45)):
-                base = (8 + ang / 22.5 * 1.0, tt, z + 1.5)
-                with r.lean(base, -ang, "z"):
-                    r.box((base[0] - 0.75, tt - 0.5, z + 1.0), (base[0] + 0.75, tt + 4.0, z + 1.75),
-                          mat(["dye_slate.2", "dye_slate.3", "frost.1", "parch.5"], border("gold.3", k.SIDES)), name=f"collar{i}")
-            # mirror halo behind the head: eight shards round a gold ring
-            hc = (8, pts["torso_top"] + 7.0, z + 5.0)
-            for i in range(8):
-                ang = i * 45
-                import math as _m
-                cx = hc[0] + _m.sin(_m.radians(ang)) * 8.5
-                cy = hc[1] + _m.cos(_m.radians(ang)) * 8.5
-                r.box((cx - 1.75, cy - 2.75, hc[2] - 0.4), (cx + 1.75, cy + 2.75, hc[2] + 0.4),
-                      mat(["dye_slate.2", "frost.1", "frost.2", "parch.5"], border("gold.3", ("north", "south"), "tb"),
-                          lambda f, x, y, w, h: "parch.5" if f in ("north", "south") and x == y else None),
-                      axis="z", ang=-ang, name=f"halo{i}")
-                r.box((hc[0] + _m.sin(_m.radians(ang + 22.5)) * 6.25 - 0.5, hc[1] + _m.cos(_m.radians(ang + 22.5)) * 6.25 - 0.5, hc[2] - 0.25),
-                      (hc[0] + _m.sin(_m.radians(ang + 22.5)) * 6.25 + 0.5, hc[1] + _m.cos(_m.radians(ang + 22.5)) * 6.25 + 0.5, hc[2] + 0.25),
-                      flat("gold.3"), name=f"ring{i}")
-            # sceptre in the right hand: gold staff, prism head (glows on the cast)
-            hx, hy2, hz = pts["hand_r"]
-            up = 135 if fr == "atk" else 157.5
-            top = r.seg((hx, hy2, hz), up, 7.0 if fr == "atk" else 10.0, 1.0, 1.0, mat(GOLD, hbands("gold.1", 3)), name="staff")
-            r.seg((hx, hy2, hz), up - 180, 4.0, 1.0, 1.0, mat(GOLD), name="staffbutt")
-            prism_shard(r, top, 4.0, 2.0, up - 180, "x", "sceptre", "s", "v")
-            r.obox(top, (2.5, 1.0, 2.5), mat(GOLD), name="sceptrecup")
-        k.biped(r, S, pose, P, head=head, over=over)
-    return r
-
-
 # humanoid mass pass (docs/modules/mob_remake.md §7): mob -> (width x, depth z, content height factor)
 HUMANOID_MASS = {
     "dune_ghoul": (1.22, 1.2, 1.15),
@@ -887,8 +801,6 @@ k.mb.MASS.update({f"{m}_rm": v[:2] for m, v in HUMANOID_MASS.items()})
 # =========================================================================================== registry
 def builds():
     orbit = wraith_orbit()
-    queen = isera("mirror_queen_isera", "mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, "
-                  "prism sceptre")
     band = sand_breeze_band()
     return [
         (wraith("glass_wraith", "glass wraith: cracked bottle torso with trapped sand storm, mirror-shard face, glass "
@@ -901,7 +813,6 @@ def builds():
                      "arms"), {"shadow": 0.4, "plate_lift": 0.3, "walk": ["b", "main"],
                                "extra": [f"{{model: {band.mid()}, at: [0, 0.8, 0], scale: 1.0, spin: -140}}"]}),
         (band, None),
-        (queen, {"shadow": 0.55, "plate_lift": 0.6, "walk": ["a", "main", "b", "main"]}),
         (sniper("dune_sniper", SNIPER, "dune ambusher: sand cloth and strips, brass goggles, glass longbow"),
          {"shadow": 0.45}),
         (widow("rare_salt_widow", WIDOW, "salt widow: black mourning dress crusting into salt, crystal veil, violet brooch"),

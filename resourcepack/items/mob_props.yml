@@ -1,0 +1,102 @@
+# Stage props of the bosses (tools/pack/art/mob_props.py). Generated.
+items:
+  mob_body/prop_crate:
+    type: model
+    model: mob_body/prop_crate
+    textures: {"0": {png: item/mob_body/prop_crate.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_cart_wheel:
+    type: model
+    model: mob_body/prop_cart_wheel
+    textures: {"0": {png: item/mob_body/prop_cart_wheel.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_cog:
+    type: model
+    model: mob_body/prop_cog
+    textures: {"0": {png: item/mob_body/prop_cog.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_cog_egg:
+    type: model
+    model: mob_body/prop_cog_egg
+    textures: {"0": {png: item/mob_body/prop_cog_egg.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_mirror:
+    type: model
+    model: mob_body/prop_mirror
+    textures: {"0": {png: item/mob_body/prop_mirror.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_ice_pillar:
+    type: model
+    model: mob_body/prop_ice_pillar
+    textures: {"0": {png: item/mob_body/prop_ice_pillar.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_cradle:
+    type: model
+    model: mob_body/prop_cradle
+    textures: {"0": {png: item/mob_body/prop_cradle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_ember_child:
+    type: model
+    model: mob_body/prop_ember_child
+    textures: {"0": {png: item/mob_body/prop_ember_child.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_pit_prop:
+    type: model
+    model: mob_body/prop_pit_prop
+    textures: {"0": {png: item/mob_body/prop_pit_prop.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_boulder:
+    type: model
+    model: mob_body/prop_boulder
+    textures: {"0": {png: item/mob_body/prop_boulder.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_lamp:
+    type: model
+    model: mob_body/prop_lamp
+    textures: {"0": {png: item/mob_body/prop_lamp.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_rampart:
+    type: model
+    model: mob_body/prop_rampart
+    textures: {"0": {png: item/mob_body/prop_rampart.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_masonry:
+    type: model
+    model: mob_body/prop_masonry
+    textures: {"0": {png: item/mob_body/prop_masonry.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_log:
+    type: model
+    model: mob_body/prop_log
+    textures: {"0": {png: item/mob_body/prop_log.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_stump:
+    type: model
+    model: mob_body/prop_stump
+    textures: {"0": {png: item/mob_body/prop_stump.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_glass_spine:
+    type: model
+    model: mob_body/prop_glass_spine
+    textures: {"0": {png: item/mob_body/prop_glass_spine.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_candle:
+    type: model
+    model: mob_body/prop_candle
+    textures: {"0": {png: item/mob_body/prop_candle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_wax:
+    type: model
+    model: mob_body/prop_wax
+    textures: {"0": {png: item/mob_body/prop_wax.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_hush:
+    type: model
+    model: mob_body/prop_hush
+    textures: {"0": {png: item/mob_body/prop_hush.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_old_serban:
+    type: model
+    model: mob_body/prop_old_serban
+    textures: {"0": {png: item/mob_body/prop_old_serban.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

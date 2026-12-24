@@ -435,94 +435,6 @@ def mire_hunter():
     return b
 
 
-# ================================================================================================ bog_matron_hessa
-def hessa():
-    """Boss: a towering bog matron carrying an entire stilt hut on her back (plank walls, a glowing window, shingle
-    roof), a tall stovepipe-chimney hat growing out of her head-shawl with embers in its mouth, broad ash-stained
-    apron over a black skirt, an old heavy face with ember eyes, and a huge iron ladle dripping fire. Cast (fire orbs):
-    ladle raised two-handed over the head, embers in the bowl."""
-    b = RBody("bog_matron_hessa", "bog_matron_hessa: giant matron with a hut on her back and a chimney hat", tex=256)
-    b.k = 0.8
-    skirt = mat(["ink.1", "ash.0", "ash.1", "ash.2"], bottom("wood.1", 1), top("ash.0", 1),
-                K.folds("ash.2", "ash.0", 5), dots("ash.3", 7, 3, 3, SIDES, 2), flat_sides=True)
-    apron = mat(LINEN, K.folds("dye_linen.3", "dye_linen.1", 4, ("north",)), bottom("wood.1", 2),
-                dots("rust.1", 5, 3, 2, ("north",), 2), dots("ash.2", 4, 5, 1, ("north",), 4))
-    shawl = mat(["ink.1", "ash.1", "ash.2", "ash.3"], K.folds("ash.3", "ash.1", 6), tatter("ash.0", None, n=2))
-    face = art("north", ["##########",
-                         "#........#",
-                         ".==....==.",
-                         ".oO....Oo.",
-                         "....ss....",
-                         "...ssss...",
-                         "..=....=..",
-                         "...====...",
-                         "..........",
-                         "...wwww..."], {"#": "ash.1", "=": "skin_c.0", "o": EMB, "O": EMB2, "s": "skin_c.1",
-                                        "w": "hair_grey.2"})
-    head = mat(["skin_c.0", "skin_c.1", "skin_c.2", "skin_c.3"], face)
-    stove = mat(["ink.1", "ink.3", "steel.0", "steel.1"], hlines("ink.1", 4, 1), dots("rust.1", 3, 4, 1, SIDES, 2))
-    plank = mat(WOOD, vlines("wood.0", 3, 1, SIDES, 0), dots("dye_moss.2", 5, 4, 2, SIDES, 1))
-    sh = shingles(["wood.0", "wood.1", "leather.1", "leather.2"])
-    window = art("south", ["#####", "#ooo#", "#o#o#", "#ooo#", "#####"], {"#": "wood.0", "o": "fire.1"}, dy=2)
-    wall = mat(WOOD, window, vlines("wood.0", 3, 1, ("east", "west"), 0), on(("east",), lambda x, y, w, h: "wood.0" if y % 3 == 0 else None))
-    stilt = mat(WOOD, hlines("wood.0", 3, 1))
-    ladle = mat(IRON, dots("steel.3", 4, 2, 1))
-    skin = mat(["skin_c.0", "skin_c.1", "skin_c.2", "skin_c.3"])
-    boot = mat(MUDD)
-    for fr in ("main", "a", "c", "b", "atk"):
-        b.pose(fr)
-        atk = fr == "atk"
-        sw = {"main": 0, "a": 1, "c": 0, "b": -1, "atk": 0}[fr]
-        for side, x in ((1, 11.0), (-1, 5.0)):
-            dz = -2.0 * sw * side
-            b.box((x - 2.0, 0, Z - 4 + dz), (x + 2.0, 2.0, Z + 1.5 + dz), boot, name=f"foot{side}")
-        skirt_tiers(b, 8, Z + 0.5, 13.5, [(6.0, 5.0, 4.5), (7.0, 6.0, 4.5), (7.75, 6.75, 4.0)], skirt, "skirt",
-                    dz=0.75 * sw, dx=0.5 * sw)
-        b.box((4.0, 1.5, Z - 6.6), (12.0, 15.0, Z - 5.1), apron, name="apron")
-        # massive upright torso, shawl over the shoulders
-        b.box((2.5, 13.0, Z - 4.0), (13.5, 23.5, Z + 4.5), shawl, name="torso")
-        b.box((1.5, 19.5, Z - 4.5), (14.5, 24.0, Z + 5.0), shawl, name="shawl")
-        K.strips(b, 1.5, 14.5, Z - 4.5, Z + 5.0, 19.5, (3.0, 4.5, 2.0, 3.5), shawl, "shawl_t", side="front")
-        b.box((5.0, 15.0, Z - 4.6), (11.0, 19.5, Z - 4.0), apron, name="bib")
-        # the hut on her back: stilts on her shoulders, plank box, window, roof
-        hz0, hz1 = Z + 5.0, Z + 15.0
-        for i, x in enumerate((3.0, 13.0)):
-            seg(b, (x, 14.0, Z + 5.5), (x, 20.0, Z + 6.5), 1.25, 1.25, stilt, f"stilt{i}")
-        b.box((1.0, 13.5, hz0), (15.0, 24.5, hz1), wall, name="hut")
-        b.box((0.5, 13.0, hz0 - 0.5), (15.5, 14.0, hz1 + 0.5), plank, name="hut_floor")
-        roof(b, -1.0, 17.0, hz0 - 1.0, hz1 + 1.0, 24.5, 7.0, sh, mat(WOOD), "roof")
-        b.box((-0.5, 14.0, hz1), (2.0, 16.5, hz1 + 1.5), mat(LINEN), name="jar")
-        b.box((13.5, 15.0, hz1), (15.5, 18.0, hz1 + 1.25), mat(["gold.0", "gold.1", "gold.2", "gold.3"]), name="bellcharm")
-        # head with shawl wrap and the stovepipe chimney hat
-        hx, hy, hz = 8, 27.0, Z - 0.5
-        b.box((hx - 4.0, hy - 3.5, hz - 4.0), (hx + 4.0, hy + 4.0, hz + 4.0), head, name="head")
-        b.box((hx - 4.5, hy + 1.0, hz - 3.0), (hx + 4.5, hy + 4.75, hz + 4.5), shawl, name="wrap")
-        b.box((hx - 4.5, hy - 3.5, hz - 1.5), (hx - 3.8, hy + 1.0, hz + 4.5), shawl, name="wrap_l")
-        b.box((hx + 3.8, hy - 3.5, hz - 1.5), (hx + 4.5, hy + 1.0, hz + 4.5), shawl, name="wrap_r")
-        octo(b, hx, hz + 0.5, hy + 4.5, hy + 5.25, 4.25, 4.25, stove, "brim")
-        octo(b, hx, hz + 0.5, hy + 5.25, hy + 12.0, 2.75, 2.75, stove, "pipe")
-        glowbox(b, (hx, hy + 11.9, hz + 0.5), (2.0, 0.15, 2.0), EMB2, "pipe_fire")
-        glowbox(b, (hx - 1.75, hy + 0.0, hz - 4.05), (0.75, 0.4, 0.15), EMB2, "eye_l")
-        glowbox(b, (hx + 1.75, hy + 0.0, hz - 4.05), (0.75, 0.4, 0.15), EMB2, "eye_r")
-        sh_r, sh_l = (14.5, 22.0, Z + 0.5), (1.5, 22.0, Z + 0.5)
-        if atk:
-            hr = arm(b, sh_r, 157.5, 180, 5.5, 5.0, 3.0, shawl, skin, skin, "arm_r", 1.5)
-            hl = arm(b, sh_l, 157.5, 180, 5.5, 5.0, 3.0, shawl, skin, skin, "arm_l", 1.5)
-            yy = hr[1]
-            seg(b, (2.0, yy, hr[2]), (14.0, yy, hr[2]), 1.25, 1.25, ladle, "ladle")
-            b.box((-3.0, yy - 1.0, hr[2] - 2.5), (1.5, yy + 2.0, hr[2] + 2.5), ladle, name="ladle_bowl")
-            glowbox(b, (-0.75, yy + 2.1, hr[2]), (1.75, 0.3, 2.0), EMB2, "ladle_fire")
-        else:
-            hr = arm(b, sh_r, 22.5 - 22.5 * sw, 67.5, 5.5, 5.0, 3.0, shawl, skin, skin, "arm_r", 1.5)
-            arm(b, sh_l, 22.5 * sw, 22.5, 5.5, 5.0, 3.0, shawl, skin, skin, "arm_l", 1.5)
-            px = hr[0] + 0.5
-            seg(b, (px, hr[1] - 12.0, hr[2]), (px, hr[1] + 3.0, hr[2]), 1.25, 1.25, ladle, "ladle")
-            b.box((px - 2.25, max(0.0, hr[1] - 14.5), hr[2] - 2.25), (px + 2.25, max(0.0, hr[1] - 14.5) + 2.5, hr[2] + 2.25),
-                  ladle, name="ladle_bowl")
-            glowbox(b, (px, max(0.0, hr[1] - 14.5) + 2.6, hr[2]), (1.5, 0.2, 1.5), EMB2, "ladle_fire")
-    return b
-
-
 # ================================================================================================ toads
 TOADS = {
     "plague_toad": dict(skin=["ink.2", "dye_moss.0", "dye_moss.1", "dye_moss.2"], wart="dye_moss.3",
@@ -890,7 +802,6 @@ BUILDERS = {
     "mire_witch": (mire_witch, dict(height=1.9, shadow=0.5)),
     "ash_bellringer": (ash_bellringer, dict(height=2.15, shadow=0.45, plate=0.1)),
     "mire_hunter": (mire_hunter, dict(height=2.55, shadow=0.5)),
-    "bog_matron_hessa": (hessa, dict(height=3.7, shadow=0.8, walk=["a", "c", "b", "c"], plate=0.4)),
     "plague_toad": (lambda: toad("plague_toad"), dict(ps=1 / 2.2, shadow=0.55)),
     "plague_toad_pale": (lambda: toad("plague_toad_pale"), dict(ps=1.1 / 2.31, shadow=0.6)),
     "toad_mother": (lambda: toad("toad_mother"), dict(ps=1.55 / 3.3, shadow=0.85, walk=["a", "main", "b", "main"])),

@@ -1,0 +1,37 @@
+# amur_spitter (tools/pack/art/mob_spitter.py). Generated.
+items:
+  mob_body/amur_spitter_rm:
+    type: model
+    model: mob_body/amur_spitter_rm
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_spitter_rm_a:
+    type: model
+    model: mob_body/amur_spitter_rm_a
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_spitter_rm_b:
+    type: model
+    model: mob_body/amur_spitter_rm_b
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_spitter_rm_atk:
+    type: model
+    model: mob_body/amur_spitter_rm_atk
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_spitter_rm_cast:
+    type: model
+    model: mob_body/amur_spitter_rm_cast
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_spitter_rm_atk_wind:
+    type: model
+    model: mob_body/amur_spitter_rm_atk_wind
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/amur_spitter_rm_atk_in:
+    type: model
+    model: mob_body/amur_spitter_rm_atk_in
+    textures: {"0": {png: item/mob_body/amur_spitter_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

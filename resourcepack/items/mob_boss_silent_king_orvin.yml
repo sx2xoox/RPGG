@@ -1,0 +1,352 @@
+# silent_king_orvin (tools/pack/art/mob_orvin.py). Generated.
+items:
+  mob_body/silent_king_orvin_horse_rm:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_a:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_b:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_atk:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_cast:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2_a:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2_b:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2_atk:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2_cast:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_horse_rm_p2_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_horse_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_horse_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_a:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_b:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_atk:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_cast:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2_a:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2_b:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2_atk:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2_cast:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_rider_rm_p2_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_rider_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_rider_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_a:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_b:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_atk:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_cast:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2_a:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2_b:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2_atk:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2_cast:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_lance_rm_p2_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_lance_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_lance_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_a:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_b:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_atk:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_cast:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2_a:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2_b:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2_atk:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2_cast:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_shield_rm_p2_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_shield_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_shield_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_a:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_b:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_atk:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_cast:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2_a:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2_a
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2_b:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2_b
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2_atk:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2_atk
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2_cast:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2_cast
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2_atk_wind:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/silent_king_orvin_flag_rm_p2_atk_in:
+    type: model
+    model: mob_body/silent_king_orvin_flag_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/silent_king_orvin_flag_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

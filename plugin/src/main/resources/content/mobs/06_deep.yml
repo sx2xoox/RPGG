@@ -264,13 +264,21 @@ devourer_amur:
   resist: {void: 0.75}
   hp: 1.0
   damage: 1.0
-  scale: 1.5
+  scale: 3.4
   codex: aberration
   body:
+    plate_lift: 1.0
     hide_base: true
-    shadow: 1.6
+    shadow: 2.2
     parts:
-      - {model: mob_body/remake/devourer_amur, at: [0, 0.425, 0.0], scale: 0.85, walk: [mob_body/remake/devourer_amur_a, mob_body/remake/devourer_amur, mob_body/remake/devourer_amur_b, mob_body/remake/devourer_amur], attack: mob_body/remake/devourer_amur_atk}
+      #<devourer_amur:parts> tools/pack/art/mob_amur.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/devourer_amur_jaws_rm, at: [0.0, 1.0065, 1.6525], scale: 0.7577, walk: [mob_body/devourer_amur_jaws_rm_a, mob_body/devourer_amur_jaws_rm, mob_body/devourer_amur_jaws_rm_b, mob_body/devourer_amur_jaws_rm], attack: mob_body/devourer_amur_jaws_rm_atk}
+      - {model: mob_body/devourer_amur_trunk_rm, at: [0.0, 1.0652, 0.1783], scale: 0.7502, walk: [mob_body/devourer_amur_trunk_rm_a, mob_body/devourer_amur_trunk_rm, mob_body/devourer_amur_trunk_rm_b, mob_body/devourer_amur_trunk_rm], attack: mob_body/devourer_amur_trunk_rm_atk}
+      - {model: mob_body/devourer_amur_forer_rm, at: [0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forer_rm_a, mob_body/devourer_amur_forer_rm, mob_body/devourer_amur_forer_rm_b, mob_body/devourer_amur_forer_rm], attack: mob_body/devourer_amur_forer_rm_atk}
+      - {model: mob_body/devourer_amur_forel_rm, at: [-0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forel_rm_a, mob_body/devourer_amur_forel_rm, mob_body/devourer_amur_forel_rm_b, mob_body/devourer_amur_forel_rm], attack: mob_body/devourer_amur_forel_rm_atk}
+      - {model: mob_body/devourer_amur_rear_rm, at: [0.0, 0.7169, -1.982], scale: 0.9855, walk: [mob_body/devourer_amur_rear_rm_a, mob_body/devourer_amur_rear_rm, mob_body/devourer_amur_rear_rm_b, mob_body/devourer_amur_rear_rm], attack: mob_body/devourer_amur_rear_rm_atk}
+      - {model: mob_body/devourer_amur_mine_rm, at: [-0.0117, 1.8034, -0.7438], scale: 1.3969, walk: [mob_body/devourer_amur_mine_rm_a, mob_body/devourer_amur_mine_rm, mob_body/devourer_amur_mine_rm_b, mob_body/devourer_amur_mine_rm], attack: mob_body/devourer_amur_mine_rm_atk}
+      #</devourer_amur:parts>
   loot: zone_deep_boss
   gold: [300, 480]
   sounds:
@@ -286,20 +294,172 @@ devourer_amur:
     intro: "*심연 쪽에서 땅이 숨을 들이켜는 소리가 난다."
     phases:
       - at: 1.0
+        frames:
+          #<devourer_amur:frames1>
+          - {cast: mob_body/devourer_amur_jaws_rm_cast}
+          - {cast: mob_body/devourer_amur_trunk_rm_cast}
+          - {cast: mob_body/devourer_amur_forer_rm_cast}
+          - {cast: mob_body/devourer_amur_forel_rm_cast}
+          - {cast: mob_body/devourer_amur_rear_rm_cast}
+          - {cast: mob_body/devourer_amur_mine_rm_cast}
+          #</devourer_amur:frames1>
         abilities:
-          - {id: maw_charge, type: charge, cooldown: 9, cast: 1.0, coefficient: 1.9, length: 16, speed: 1.2, knockback: 1.4, range: [4, 18]}
-          - {id: crater, type: leap_slam, element: void, cooldown: 12, cast: 1.3, radius: 5, coefficient: 2.0, knockback: 1.0, range: [4, 18]}
+          - {id: maw_charge, type: charge, cooldown: 11, cast: 1.2, coefficient: 1.9, length: 16, width: 2.0, speed: 1.2, knockback: 1.2, range: [6, 20]}
+          - {id: long_breath, type: signature, script: inhale, cooldown: 15, initial_cooldown: 6, cast: 0.3, length: 22, radius: 3.6, coefficient: 1.8}
+          - {id: old_spoil, type: signature, script: rubble, cooldown: 9, cast: 0.3, count: 5, radius: 2.6, coefficient: 1.4, knockback: 0.4}
       - at: 0.6
         say: "*아무르의 등에서 검은 김이 솟는다. 주변 소리가 한 겹씩 꺼진다."
+        frames:
+          #<devourer_amur:frames2>
+          - {model: mob_body/devourer_amur_jaws_rm_p2, walk: [mob_body/devourer_amur_jaws_rm_p2_a, mob_body/devourer_amur_jaws_rm_p2, mob_body/devourer_amur_jaws_rm_p2_b, mob_body/devourer_amur_jaws_rm_p2], attack: mob_body/devourer_amur_jaws_rm_p2_atk, cast: mob_body/devourer_amur_jaws_rm_p2_cast}
+          - {model: mob_body/devourer_amur_trunk_rm_p2, walk: [mob_body/devourer_amur_trunk_rm_p2_a, mob_body/devourer_amur_trunk_rm_p2, mob_body/devourer_amur_trunk_rm_p2_b, mob_body/devourer_amur_trunk_rm_p2], attack: mob_body/devourer_amur_trunk_rm_p2_atk, cast: mob_body/devourer_amur_trunk_rm_p2_cast}
+          - {model: mob_body/devourer_amur_forer_rm_p2, walk: [mob_body/devourer_amur_forer_rm_p2_a, mob_body/devourer_amur_forer_rm_p2, mob_body/devourer_amur_forer_rm_p2_b, mob_body/devourer_amur_forer_rm_p2], attack: mob_body/devourer_amur_forer_rm_p2_atk, cast: mob_body/devourer_amur_forer_rm_p2_cast}
+          - {model: mob_body/devourer_amur_forel_rm_p2, walk: [mob_body/devourer_amur_forel_rm_p2_a, mob_body/devourer_amur_forel_rm_p2, mob_body/devourer_amur_forel_rm_p2_b, mob_body/devourer_amur_forel_rm_p2], attack: mob_body/devourer_amur_forel_rm_p2_atk, cast: mob_body/devourer_amur_forel_rm_p2_cast}
+          - {model: mob_body/devourer_amur_rear_rm_p2, walk: [mob_body/devourer_amur_rear_rm_p2_a, mob_body/devourer_amur_rear_rm_p2, mob_body/devourer_amur_rear_rm_p2_b, mob_body/devourer_amur_rear_rm_p2], attack: mob_body/devourer_amur_rear_rm_p2_atk, cast: mob_body/devourer_amur_rear_rm_p2_cast}
+          - {model: mob_body/devourer_amur_mine_rm_p2, walk: [mob_body/devourer_amur_mine_rm_p2_a, mob_body/devourer_amur_mine_rm_p2, mob_body/devourer_amur_mine_rm_p2_b, mob_body/devourer_amur_mine_rm_p2], attack: mob_body/devourer_amur_mine_rm_p2_atk, cast: mob_body/devourer_amur_mine_rm_p2_cast}
+          #</devourer_amur:frames2>
         abilities:
-          - {id: hollow_ground, type: ground_zone, element: void, cooldown: 11, cast: 1.2, radius: 5, duration: 8, interval: 0.5, coefficient: 0.45, effect: {id: silence, seconds: 1.5}}
-          - {id: void_spit, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.8, cooldown: 8, cast: 1.0, coefficient: 0.85}
+          - {id: four_beasts, type: signature, script: split, element: void, cooldown: 72, initial_cooldown: 2, cast: 1.4, coefficient: 1.7, knockback: 0.7}
+          - {id: lamps_out, type: signature, script: blackout, element: void, cooldown: 30, initial_cooldown: 40, cast: 0.4, coefficient: 2.2, effect: {id: silence, seconds: 1.5}}
       - at: 0.3
         say: "*심연 바닥에서 촉수들이 기어 올라와 아무르를 감싼다."
         transition: 2.0
         abilities:
-          - {id: tendril_cocoon, type: shield_phase, summon: hollow_tendril, count: 3, duration: 25, cast: 1.5}
-          - {id: abyss_roar, type: aoe_pulse, element: void, cooldown: 10, cast: 1.5, radius: 7, coefficient: 1.9, knockback: 1.2}
-          - {id: starving, type: enrage, damage_bonus: 0.4, speed_bonus: 0.2, hp_below: 0.2}
+          - {id: abyss_roar, type: aoe_pulse, element: void, cooldown: 14, cast: 1.5, radius: 8, inner: 3.5, coefficient: 1.8, knockback: 0.8}
+          - {id: starving, type: enrage, damage_bonus: 0.3, speed_bonus: 0.15, hp_below: 0.2}
   lore:
     - "광부들은 심연 바닥이 가끔 움직인다고 했다. 바닥이 아니라 이 녀석 등이었다."
+
+amur_biter:
+  name: 무는 턱
+  tags: [summoned]
+  entity: ravager
+  move: lumber
+  speed: 1.45
+  level: [85, 85]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 2.2
+  damage: 1.1
+  scale: 1.7
+  body:
+    hide_base: true
+    shadow: 1.1
+    plate_lift: 1.0
+    parts:
+      #<amur_biter:parts> tools/pack/art/mob_amur.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/devourer_amur_jaws_rm, at: [0.0, 1.0065, 1.6525], scale: 0.7577, walk: [mob_body/devourer_amur_jaws_rm_a, mob_body/devourer_amur_jaws_rm, mob_body/devourer_amur_jaws_rm_b, mob_body/devourer_amur_jaws_rm], attack: mob_body/devourer_amur_jaws_rm_atk}
+      - {model: mob_body/devourer_amur_trunk_rm, at: [0.0, 1.0652, 0.1783], scale: 0.7502, walk: [mob_body/devourer_amur_trunk_rm_a, mob_body/devourer_amur_trunk_rm, mob_body/devourer_amur_trunk_rm_b, mob_body/devourer_amur_trunk_rm], attack: mob_body/devourer_amur_trunk_rm_atk}
+      - {model: mob_body/devourer_amur_forer_rm, at: [0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forer_rm_a, mob_body/devourer_amur_forer_rm, mob_body/devourer_amur_forer_rm_b, mob_body/devourer_amur_forer_rm], attack: mob_body/devourer_amur_forer_rm_atk}
+      - {model: mob_body/devourer_amur_forel_rm, at: [-0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forel_rm_a, mob_body/devourer_amur_forel_rm, mob_body/devourer_amur_forel_rm_b, mob_body/devourer_amur_forel_rm], attack: mob_body/devourer_amur_forel_rm_atk}
+      - {model: mob_body/devourer_amur_rear_rm, at: [0.0, 0.7169, -1.982], scale: 0.9855, walk: [mob_body/devourer_amur_rear_rm_a, mob_body/devourer_amur_rear_rm, mob_body/devourer_amur_rear_rm_b, mob_body/devourer_amur_rear_rm], attack: mob_body/devourer_amur_rear_rm_atk}
+      - {model: mob_body/devourer_amur_mine_rm, at: [-0.0117, 1.8034, -0.7438], scale: 1.3969, walk: [mob_body/devourer_amur_mine_rm_a, mob_body/devourer_amur_mine_rm, mob_body/devourer_amur_mine_rm_b, mob_body/devourer_amur_mine_rm], attack: mob_body/devourer_amur_mine_rm_atk}
+      #</amur_biter:parts>
+  loot: zone_deep_normal
+  sounds:
+    ambient: {sound: resona:mob.behemoth.ambient, volume: 0.9}
+    hurt: {sound: resona:mob.behemoth.hurt}
+    death: {sound: resona:mob.behemoth.death}
+  abilities:
+    - {id: snap_rush, type: charge, cooldown: 6, cast: 1.0, coefficient: 1.3, length: 9, speed: 1.3, knockback: 0.6, range: [4, 12]}
+  lore:
+    - "아무르의 네 턱 중 가장 먼저 움직인다. 배고픔을 혼자 다 가졌다."
+
+amur_digger:
+  name: 파는 턱
+  tags: [summoned]
+  entity: ravager
+  move: lumber
+  speed: 1.0
+  level: [85, 85]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 2.2
+  damage: 0.9
+  scale: 1.7
+  body:
+    hide_base: true
+    shadow: 1.1
+    plate_lift: 1.0
+    parts:
+      #<amur_digger:parts> tools/pack/art/mob_amur.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/amur_digger_rm, at: [0.0, 1.0588, 1.5865], scale: 0.587, walk: [mob_body/amur_digger_rm_a, mob_body/amur_digger_rm, mob_body/amur_digger_rm_b, mob_body/amur_digger_rm], attack: mob_body/amur_digger_rm_atk}
+      - {model: mob_body/devourer_amur_trunk_rm, at: [0.0, 1.0652, 0.1783], scale: 0.7502, walk: [mob_body/devourer_amur_trunk_rm_a, mob_body/devourer_amur_trunk_rm, mob_body/devourer_amur_trunk_rm_b, mob_body/devourer_amur_trunk_rm], attack: mob_body/devourer_amur_trunk_rm_atk}
+      - {model: mob_body/devourer_amur_forer_rm, at: [0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forer_rm_a, mob_body/devourer_amur_forer_rm, mob_body/devourer_amur_forer_rm_b, mob_body/devourer_amur_forer_rm], attack: mob_body/devourer_amur_forer_rm_atk}
+      - {model: mob_body/devourer_amur_forel_rm, at: [-0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forel_rm_a, mob_body/devourer_amur_forel_rm, mob_body/devourer_amur_forel_rm_b, mob_body/devourer_amur_forel_rm], attack: mob_body/devourer_amur_forel_rm_atk}
+      - {model: mob_body/devourer_amur_rear_rm, at: [0.0, 0.7169, -1.982], scale: 0.9855, walk: [mob_body/devourer_amur_rear_rm_a, mob_body/devourer_amur_rear_rm, mob_body/devourer_amur_rear_rm_b, mob_body/devourer_amur_rear_rm], attack: mob_body/devourer_amur_rear_rm_atk}
+      - {model: mob_body/devourer_amur_mine_rm, at: [-0.0117, 1.8034, -0.7438], scale: 1.3969, walk: [mob_body/devourer_amur_mine_rm_a, mob_body/devourer_amur_mine_rm, mob_body/devourer_amur_mine_rm_b, mob_body/devourer_amur_mine_rm], attack: mob_body/devourer_amur_mine_rm_atk}
+      #</amur_digger:parts>
+  loot: zone_deep_normal
+  sounds:
+    ambient: {sound: resona:mob.behemoth.ambient, volume: 0.9}
+    hurt: {sound: resona:mob.behemoth.hurt}
+    death: {sound: resona:mob.behemoth.death}
+  lore:
+    - "바닥으로 들어가는 건 봤는데, 나오는 건 발밑에서 봤다."
+
+amur_spitter:
+  name: 뱉는 턱
+  tags: [summoned]
+  entity: ravager
+  move: lumber
+  speed: 0.8
+  level: [85, 85]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 2.0
+  damage: 0.8
+  scale: 1.7
+  body:
+    hide_base: true
+    shadow: 1.1
+    plate_lift: 1.0
+    parts:
+      #<amur_spitter:parts> tools/pack/art/mob_amur.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/amur_spitter_rm, at: [0.0, 0.9661, 1.4178], scale: 0.6192, walk: [mob_body/amur_spitter_rm_a, mob_body/amur_spitter_rm, mob_body/amur_spitter_rm_b, mob_body/amur_spitter_rm], attack: mob_body/amur_spitter_rm_atk}
+      - {model: mob_body/devourer_amur_trunk_rm, at: [0.0, 1.0652, 0.1783], scale: 0.7502, walk: [mob_body/devourer_amur_trunk_rm_a, mob_body/devourer_amur_trunk_rm, mob_body/devourer_amur_trunk_rm_b, mob_body/devourer_amur_trunk_rm], attack: mob_body/devourer_amur_trunk_rm_atk}
+      - {model: mob_body/devourer_amur_forer_rm, at: [0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forer_rm_a, mob_body/devourer_amur_forer_rm, mob_body/devourer_amur_forer_rm_b, mob_body/devourer_amur_forer_rm], attack: mob_body/devourer_amur_forer_rm_atk}
+      - {model: mob_body/devourer_amur_forel_rm, at: [-0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forel_rm_a, mob_body/devourer_amur_forel_rm, mob_body/devourer_amur_forel_rm_b, mob_body/devourer_amur_forel_rm], attack: mob_body/devourer_amur_forel_rm_atk}
+      - {model: mob_body/devourer_amur_rear_rm, at: [0.0, 0.7169, -1.982], scale: 0.9855, walk: [mob_body/devourer_amur_rear_rm_a, mob_body/devourer_amur_rear_rm, mob_body/devourer_amur_rear_rm_b, mob_body/devourer_amur_rear_rm], attack: mob_body/devourer_amur_rear_rm_atk}
+      - {model: mob_body/devourer_amur_mine_rm, at: [-0.0117, 1.8034, -0.7438], scale: 1.3969, walk: [mob_body/devourer_amur_mine_rm_a, mob_body/devourer_amur_mine_rm, mob_body/devourer_amur_mine_rm_b, mob_body/devourer_amur_mine_rm], attack: mob_body/devourer_amur_mine_rm_atk}
+      #</amur_spitter:parts>
+  loot: zone_deep_normal
+  sounds:
+    ambient: {sound: resona:mob.behemoth.ambient, volume: 0.9}
+    hurt: {sound: resona:mob.behemoth.hurt}
+    death: {sound: resona:mob.behemoth.death}
+  lore:
+    - "광산 하나를 통째로 삼켰다. 돌은 소화가 안 됐다."
+
+amur_hider:
+  name: 숨는 턱
+  tags: [summoned]
+  entity: ravager
+  move: lumber
+  speed: 1.0
+  level: [85, 85]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 2.0
+  damage: 0.5
+  scale: 1.7
+  body:
+    hide_base: true
+    shadow: 1.1
+    plate_lift: 1.0
+    parts:
+      #<amur_hider:parts> tools/pack/art/mob_amur.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/amur_hider_rm, at: [0.0, 1.0118, 1.5477], scale: 0.6238, walk: [mob_body/amur_hider_rm_a, mob_body/amur_hider_rm, mob_body/amur_hider_rm_b, mob_body/amur_hider_rm], attack: mob_body/amur_hider_rm_atk}
+      - {model: mob_body/devourer_amur_trunk_rm, at: [0.0, 1.0652, 0.1783], scale: 0.7502, walk: [mob_body/devourer_amur_trunk_rm_a, mob_body/devourer_amur_trunk_rm, mob_body/devourer_amur_trunk_rm_b, mob_body/devourer_amur_trunk_rm], attack: mob_body/devourer_amur_trunk_rm_atk}
+      - {model: mob_body/devourer_amur_forer_rm, at: [0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forer_rm_a, mob_body/devourer_amur_forer_rm, mob_body/devourer_amur_forer_rm_b, mob_body/devourer_amur_forer_rm], attack: mob_body/devourer_amur_forer_rm_atk}
+      - {model: mob_body/devourer_amur_forel_rm, at: [-0.9704, 0.7576, 0.7859], scale: 0.7637, walk: [mob_body/devourer_amur_forel_rm_a, mob_body/devourer_amur_forel_rm, mob_body/devourer_amur_forel_rm_b, mob_body/devourer_amur_forel_rm], attack: mob_body/devourer_amur_forel_rm_atk}
+      - {model: mob_body/devourer_amur_rear_rm, at: [0.0, 0.7169, -1.982], scale: 0.9855, walk: [mob_body/devourer_amur_rear_rm_a, mob_body/devourer_amur_rear_rm, mob_body/devourer_amur_rear_rm_b, mob_body/devourer_amur_rear_rm], attack: mob_body/devourer_amur_rear_rm_atk}
+      - {model: mob_body/devourer_amur_mine_rm, at: [-0.0117, 1.8034, -0.7438], scale: 1.3969, walk: [mob_body/devourer_amur_mine_rm_a, mob_body/devourer_amur_mine_rm, mob_body/devourer_amur_mine_rm_b, mob_body/devourer_amur_mine_rm], attack: mob_body/devourer_amur_mine_rm_atk}
+      #</amur_hider:parts>
+  loot: zone_deep_normal
+  sounds:
+    ambient: {sound: resona:mob.behemoth.ambient, volume: 0.9}
+    hurt: {sound: resona:mob.behemoth.hurt}
+    death: {sound: resona:mob.behemoth.death}
+  lore:
+    - "심장을 문 채로는 싸울 수 없다. 그래서 도망친다."

@@ -247,19 +247,24 @@ archbishop_serban:
   resist: {void: 0.75}
   hp: 1.0
   damage: 1.0
-  scale: 1.6
+  scale: 2.7
   attack: {style: caster, element: void, range: 14, interval: 1.6, model: mob/orb_void}
   codex: cultist
   body:
-    plate_lift: 1.3
+    plate_lift: 0.6
     hide_base: true
-    shadow: 0.8
+    shadow: 1.1
     parts:
-      - {model: mob_body/archbishop_serban_rm, at: [0, 1.725, 0], scale: 1.15, walk: [mob_body/archbishop_serban_rm_a, mob_body/archbishop_serban_rm, mob_body/archbishop_serban_rm_b, mob_body/archbishop_serban_rm], attack: mob_body/archbishop_serban_rm_atk}
-    ambient: {particle: reverse_portal, count: 6, spread: 1.1, speed: 0.02, at: [0, 2.3, -0.3], every: 8}
+      #<archbishop_serban:parts> tools/pack/art/mob_serban.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/archbishop_serban_robe_rm, at: [-0.0005, 0.7867, 0.0443], scale: 0.5974, walk: [mob_body/archbishop_serban_robe_rm_a, mob_body/archbishop_serban_robe_rm, mob_body/archbishop_serban_robe_rm_b, mob_body/archbishop_serban_robe_rm], attack: mob_body/archbishop_serban_robe_rm_atk}
+      - {model: mob_body/archbishop_serban_head_rm, at: [-0.0075, 1.3691, 0.034], scale: 0.5974, walk: [mob_body/archbishop_serban_head_rm_a, mob_body/archbishop_serban_head_rm, mob_body/archbishop_serban_head_rm_b, mob_body/archbishop_serban_head_rm], attack: mob_body/archbishop_serban_head_rm_atk}
+      - {model: mob_body/archbishop_serban_armsu_rm, at: [0.0, 1.4145, 0.2654], scale: 0.7981, walk: [mob_body/archbishop_serban_armsu_rm_a, mob_body/archbishop_serban_armsu_rm, mob_body/archbishop_serban_armsu_rm_b, mob_body/archbishop_serban_armsu_rm], attack: mob_body/archbishop_serban_armsu_rm_atk}
+      - {model: mob_body/archbishop_serban_armsl_rm, at: [0.0, 1.3511, 0.0739], scale: 1.5285, walk: [mob_body/archbishop_serban_armsl_rm_a, mob_body/archbishop_serban_armsl_rm, mob_body/archbishop_serban_armsl_rm_b, mob_body/archbishop_serban_armsl_rm], attack: mob_body/archbishop_serban_armsl_rm_atk}
+      #</archbishop_serban:parts>
+    ambient: {particle: reverse_portal, count: 4, spread: 0.5, speed: 0.02, at: [0, 0.4, 0], every: 8}
     fx:
-      attack: {particle: end_rod, count: 14, speed: 0.12, ring: 0.4, at: [0.48, 2.71, 1.21]}
-      cast: {particle: reverse_portal, count: 24, speed: 0.3, ring: 0.8, at: [0, 2.05, -0.44]}
+      attack: {particle: end_rod, count: 14, speed: 0.12, ring: 0.4, at: [0.05, 0.6, 1.9]}
+      cast: {particle: reverse_portal, count: 24, speed: 0.3, ring: 0.8, at: [0, 1.6, 0]}
   color: legendary
   loot: zone_belfry_boss
   gold: [450, 700]
@@ -276,23 +281,175 @@ archbishop_serban:
     intro: "쉿. 들리나? 아무것도. 그게 평화다."
     phases:
       - at: 1.0
-        # 시전 예고 동안 크로지어를 치켜들고 종 입이 빛나는 cast 프레임
-        frames: [{cast: mob_body/archbishop_serban_rm_cast}]
+        frames:
+          #<archbishop_serban:frames1>
+          - {cast: mob_body/archbishop_serban_robe_rm_cast}
+          - {cast: mob_body/archbishop_serban_head_rm_cast}
+          - {cast: mob_body/archbishop_serban_armsu_rm_cast}
+          - {cast: mob_body/archbishop_serban_armsl_rm_cast}
+          #</archbishop_serban:frames1>
         abilities:
-          - {id: litany, type: projectile_volley, projectile: orb, model: mob/orb_void, element: void, count: 6, spread: 70, speed: 0.85, cooldown: 8, cast: 1.0, coefficient: 0.85, effect: {id: silence, seconds: 1, chance: 0.3}}
-          - {id: absolution, type: teleport_behind, cooldown: 12, cast: 0.6, coefficient: 1.4, range: [6, 24]}
+          - {id: snuff_out, type: signature, script: snuff, element: void, cooldown: 7, initial_cooldown: 5, cast: 0.2, coefficient: 1.7, knockback: 0.3}
+          - {id: silent_organ, type: signature, script: pipes, element: void, cooldown: 14, initial_cooldown: 9, cast: 0.2, coefficient: 1.5}
       - at: 0.6
         say: "너희가 모으는 파편 하나하나가 비명이다. 그걸 다시 붙이겠다고?"
         transition: 2.0
+        frames:
+          #<archbishop_serban:frames2>
+          - {model: mob_body/archbishop_serban_robe_rm_p2, walk: [mob_body/archbishop_serban_robe_rm_p2_a, mob_body/archbishop_serban_robe_rm_p2, mob_body/archbishop_serban_robe_rm_p2_b, mob_body/archbishop_serban_robe_rm_p2], attack: mob_body/archbishop_serban_robe_rm_p2_atk, cast: mob_body/archbishop_serban_robe_rm_p2_cast}
+          - {model: mob_body/archbishop_serban_head_rm_p2, walk: [mob_body/archbishop_serban_head_rm_p2_a, mob_body/archbishop_serban_head_rm_p2, mob_body/archbishop_serban_head_rm_p2_b, mob_body/archbishop_serban_head_rm_p2], attack: mob_body/archbishop_serban_head_rm_p2_atk, cast: mob_body/archbishop_serban_head_rm_p2_cast}
+          - {model: mob_body/archbishop_serban_armsu_rm_p2, walk: [mob_body/archbishop_serban_armsu_rm_p2_a, mob_body/archbishop_serban_armsu_rm_p2, mob_body/archbishop_serban_armsu_rm_p2_b, mob_body/archbishop_serban_armsu_rm_p2], attack: mob_body/archbishop_serban_armsu_rm_p2_atk, cast: mob_body/archbishop_serban_armsu_rm_p2_cast}
+          - {model: mob_body/archbishop_serban_armsl_rm_p2, walk: [mob_body/archbishop_serban_armsl_rm_p2_a, mob_body/archbishop_serban_armsl_rm_p2, mob_body/archbishop_serban_armsl_rm_p2_b, mob_body/archbishop_serban_armsl_rm_p2], attack: mob_body/archbishop_serban_armsl_rm_p2_atk, cast: mob_body/archbishop_serban_armsl_rm_p2_cast}
+          #</archbishop_serban:frames2>
         abilities:
-          - {id: vigil_of_silence, type: shield_phase, summon: hush_zealot, count: 3, duration: 25, cast: 1.5}
-          - {id: hush_lance, type: beam, element: void, cooldown: 10, cast: 1.5, length: 24, width: 1.0, coefficient: 2.4, duration: 1.5, interval: 0.25}
+          - {id: six_hands, type: signature, script: hands, element: void, cooldown: 62, initial_cooldown: 2, cast: 1.2, coefficient: 1.5, knockback: 0.4}
       - at: 0.3
         say: "괜찮다. 곧 조용해질 거다. 다들 그렇게 된다."
         damage_bonus: 0.25
         abilities:
-          - {id: still_ground, type: ground_zone, element: void, cooldown: 10, cast: 1.2, radius: 5, duration: 8, interval: 0.5, coefficient: 0.5, effect: {id: silence, seconds: 1.5}}
-          - {id: final_hush, type: aoe_pulse, element: void, cooldown: 12, cast: 1.6, radius: 7, coefficient: 2.0, knockback: 1.1}
-          - {id: zeal_unbound, type: enrage, damage_bonus: 0.35, speed_bonus: 0.15}
+          - {id: last_vesper, type: signature, script: vesper, element: void, cooldown: 7, initial_cooldown: 3, cast: 0.2, coefficient: 1.8, knockback: 0.4}
+          - {id: lights_out, type: signature, script: dark, element: void, cooldown: 34, initial_cooldown: 12, cast: 0.2, coefficient: 2.8}
+          - {id: zeal_unbound, type: enrage, damage_bonus: 0.3, speed_bonus: 0.1, hp_below: 0.15}
   lore:
     - "종지기 기사단 군종 사제 출신이라는 소문이 있다. 기사단 쪽에 물어보면 다들 말을 돌린다."
+
+serban_hollow:
+  name: 대주교 세르반
+  tags: [summoned]
+  entity: zombie
+  speed: 0.8
+  level: [100, 100]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 1.0
+  damage: 1.0
+  scale: 2.7
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.6
+    parts:
+      #<serban_hollow:parts> tools/pack/art/mob_serban.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/serban_hollow_rm, at: [-0.0071, 0.9927, 0.0377], scale: 0.5974, walk: [mob_body/serban_hollow_rm_a, mob_body/serban_hollow_rm, mob_body/serban_hollow_rm_b, mob_body/serban_hollow_rm], attack: mob_body/serban_hollow_rm_atk}
+      - {model: mob_body/serban_bare_rm, at: [-0.0075, 1.3691, 0.034], scale: 0.5974, walk: [mob_body/serban_bare_rm_a, mob_body/serban_bare_rm, mob_body/serban_bare_rm_b, mob_body/serban_bare_rm], attack: mob_body/serban_bare_rm_atk}
+      - {model: mob_body/archbishop_serban_robe_rm, at: [-0.0005, 0.7867, 0.0443], scale: 0.5974, walk: [mob_body/archbishop_serban_robe_rm_a, mob_body/archbishop_serban_robe_rm, mob_body/archbishop_serban_robe_rm_b, mob_body/archbishop_serban_robe_rm], attack: mob_body/archbishop_serban_robe_rm_atk}
+      #</serban_hollow:parts>
+  loot: zone_belfry_normal
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt}
+    death: {sound: resona:mob.priest.death}
+  lore:
+    - "손이 모두 떠난 자리에 소매만 남았다."
+
+serban_ear:
+  name: 귀 막은 손
+  tags: [summoned]
+  entity: zombie
+  speed: 1.05
+  level: [100, 100]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 1.6
+  damage: 0.8
+  scale: 1.94
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.6
+    parts:
+      #<serban_ear:parts> tools/pack/art/mob_serban.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/serban_ear_rm, at: [0.0694, 1.7458, 0.2149], scale: 0.5974, walk: [mob_body/serban_ear_rm_a, mob_body/serban_ear_rm, mob_body/serban_ear_rm_b, mob_body/serban_ear_rm], attack: mob_body/serban_ear_rm_atk}
+      - {model: mob_body/archbishop_serban_robe_rm, at: [-0.0005, 0.7867, 0.0443], scale: 0.5974, walk: [mob_body/archbishop_serban_robe_rm_a, mob_body/archbishop_serban_robe_rm, mob_body/archbishop_serban_robe_rm_b, mob_body/archbishop_serban_robe_rm], attack: mob_body/archbishop_serban_robe_rm_atk}
+      #</serban_ear:parts>
+  loot: zone_belfry_normal
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt}
+    death: {sound: resona:mob.priest.death}
+  lore:
+    - "사십 년 동안 그의 귀를 막고 있었다. 손바닥에 귀 모양이 눌려 있다."
+
+serban_hush:
+  name: 입 막은 손
+  tags: [summoned]
+  entity: zombie
+  speed: 1.15
+  level: [100, 100]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 1.4
+  damage: 0.7
+  scale: 1.94
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.6
+    parts:
+      #<serban_hush:parts> tools/pack/art/mob_serban.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/serban_hush_rm, at: [0.0211, 1.4473, 0.2679], scale: 0.6864, walk: [mob_body/serban_hush_rm_a, mob_body/serban_hush_rm, mob_body/serban_hush_rm_b, mob_body/serban_hush_rm], attack: mob_body/serban_hush_rm_atk}
+      - {model: mob_body/archbishop_serban_robe_rm, at: [-0.0005, 0.7867, 0.0443], scale: 0.5974, walk: [mob_body/archbishop_serban_robe_rm_a, mob_body/archbishop_serban_robe_rm, mob_body/archbishop_serban_robe_rm_b, mob_body/archbishop_serban_robe_rm], attack: mob_body/archbishop_serban_robe_rm_atk}
+      #</serban_hush:parts>
+  loot: zone_belfry_normal
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt}
+    death: {sound: resona:mob.priest.death}
+  lore:
+    - "그가 기도하려 할 때마다 이 손이 먼저 올라왔다."
+
+serban_bless:
+  name: 축복하는 손
+  tags: [summoned]
+  entity: zombie
+  speed: 0.85
+  level: [100, 100]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 1.5
+  damage: 0.7
+  scale: 1.94
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.6
+    parts:
+      #<serban_bless:parts> tools/pack/art/mob_serban.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/serban_bless_rm, at: [-0.0833, 1.4395, 0.1486], scale: 0.6811, walk: [mob_body/serban_bless_rm_a, mob_body/serban_bless_rm, mob_body/serban_bless_rm_b, mob_body/serban_bless_rm], attack: mob_body/serban_bless_rm_atk}
+      - {model: mob_body/archbishop_serban_robe_rm, at: [-0.0005, 0.7867, 0.0443], scale: 0.5974, walk: [mob_body/archbishop_serban_robe_rm_a, mob_body/archbishop_serban_robe_rm, mob_body/archbishop_serban_robe_rm_b, mob_body/archbishop_serban_robe_rm], attack: mob_body/archbishop_serban_robe_rm_atk}
+      #</serban_bless:parts>
+  loot: zone_belfry_normal
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt}
+    death: {sound: resona:mob.priest.death}
+  lore:
+    - "누구에게나 똑같이 축복한다. 듣고 있지 않아서다."
+
+serban_snuff:
+  name: 끄개 든 손
+  tags: [summoned]
+  entity: zombie
+  speed: 1.2
+  level: [100, 100]
+  weakness: holy
+  resist: {void: 0.75}
+  hp: 1.6
+  damage: 1.0
+  scale: 1.94
+  body:
+    hide_base: true
+    shadow: 0.8
+    plate_lift: 0.6
+    parts:
+      #<serban_snuff:parts> tools/pack/art/mob_serban.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/serban_snuff_rm, at: [0.0126, 1.419, 0.1995], scale: 1.348, walk: [mob_body/serban_snuff_rm_a, mob_body/serban_snuff_rm, mob_body/serban_snuff_rm_b, mob_body/serban_snuff_rm], attack: mob_body/serban_snuff_rm_atk}
+      - {model: mob_body/archbishop_serban_robe_rm, at: [-0.0005, 0.7867, 0.0443], scale: 0.5974, walk: [mob_body/archbishop_serban_robe_rm_a, mob_body/archbishop_serban_robe_rm, mob_body/archbishop_serban_robe_rm_b, mob_body/archbishop_serban_robe_rm], attack: mob_body/archbishop_serban_robe_rm_atk}
+      #</serban_snuff:parts>
+  loot: zone_belfry_normal
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt}
+    death: {sound: resona:mob.priest.death}
+  lore:
+    - "켜진 것을 보면 끈다. 이유를 물은 적은 없다."

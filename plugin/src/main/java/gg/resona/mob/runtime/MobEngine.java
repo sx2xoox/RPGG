@@ -51,6 +51,9 @@ public final class MobEngine implements CombatantResolver {
     public final Locomotion locomotion;
     public final AffixEngine affixes;
     public final BossManager bosses;
+    /** Timed blows and stage props of the bosses' own rules. */
+    public final gg.resona.mob.rule.Blows blows;
+    public final gg.resona.mob.rule.Props props;
     public final SpawnDirector spawner;
     public final WorldBossScheduler worldBosses;
     /** Original display bodies (docs/modules/mob_bodies.md). */
@@ -71,6 +74,8 @@ public final class MobEngine implements CombatantResolver {
         this.locomotion = new Locomotion(this);
         this.affixes = new AffixEngine(this);
         this.bosses = new BossManager(this);
+        this.blows = new gg.resona.mob.rule.Blows(this);
+        this.props = new gg.resona.mob.rule.Props(this);
         this.spawner = new SpawnDirector(this);
         this.worldBosses = new WorldBossScheduler(this);
         this.bodies = new gg.resona.mob.body.BodyRigs(rt.models, () -> 1.0f);
@@ -102,6 +107,8 @@ public final class MobEngine implements CombatantResolver {
         for (ActiveMob m : rt.registry.snapshot()) despawn(m);
         projectiles.clear();
         hazards.clear();
+        blows.clear();
+        props.clear();
         gg.resona.mob.ability.Omens.clear();
         bosses.clear();
         worldBosses.clear();
@@ -114,6 +121,9 @@ public final class MobEngine implements CombatantResolver {
         run("projectiles", projectiles::tick);
         run("hazards", () -> hazards.tick(now));
         run("abilities", () -> abilities.tick(now));
+        run("blows", () -> blows.tick(now));
+        run("props", () -> props.tick(now));
+        run("rules", () -> bosses.rules(now));
         run("omens", gg.resona.mob.ability.Omens::tick);
         if (now % MobBrain.PERIOD == 0) run("brain", () -> brain.tick(now));
         if (now % 4 == 0) run("bosses", () -> bosses.tick(now));

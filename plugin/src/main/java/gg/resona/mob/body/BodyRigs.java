@@ -125,6 +125,7 @@ public final class BodyRigs {
         int spinPeriod;
         boolean wasAttacking;
         boolean wasCasting;
+        long castUntil;
         long fxNext;
         final int fxPhase;
 
@@ -160,7 +161,22 @@ public final class BodyRigs {
      * models are missing from the pack are skipped; without the main part no rig is built and the base stays visible.
      */
     public void attach(ActiveMob m) {
-        BodySpec spec = m.def.body();
+        attach(m, m.def.body());
+    }
+
+    /** Dresses a living mob in another body ({@code null} = its own again), at the size it has now. */
+    public void wear(ActiveMob m, BodySpec other) {
+        Rig old = rigs.get(m.uuid);
+        if (old == null || old.deathStart >= 0) return;
+        BodySpec want = other == null ? m.def.body() : other;
+        if (!drawable(want)) return;
+        m.plateLift -= (float) (old.spec.plateLift() * old.s);
+        remove(m);
+        attach(m, want);
+        m.plateDirty = true;
+    }
+
+    private void attach(ActiveMob m, BodySpec spec) {
         if (spec == null || rigs.containsKey(m.uuid)) return;
         if (!drawable(spec)) {
             // a part-less body (plate_lift only: a tall 3D helmet or crown on a shell) still raises the nameplate
@@ -251,6 +267,14 @@ public final class BodyRigs {
         r.attackStart = tick;
         r.attackLands = tick + wind;
         r.attackUntil = r.attackLands + hold;
+        r.poseNext = 0;
+    }
+
+    /** Holds the casting pose for {@code ticks} (signature attacks with a gesture instead of a blow). */
+    public void cast(ActiveMob m, int ticks) {
+        Rig r = rigs.get(m.uuid);
+        if (r == null || r.deathStart >= 0) return;
+        r.castUntil = tick + ticks;
         r.poseNext = 0;
     }
 
@@ -439,8 +463,8 @@ public final class BodyRigs {
         boolean tint = tick < r.hurtUntil;
         int sent = 0;
         // a boss phase may dress the body differently (boss.phases[].frames); casting = an ability's telegraph
-        List<BodySpec.Frames> phaseFrames = r.m.boss != null ? r.m.boss.spec.framesThrough(r.m.boss.phase()) : List.of();
-        boolean casting = gg.resona.mob.ability.AbilityRunner.winding(r.m);
+        List<BodySpec.Frames> phaseFrames = r.m.boss != null && r.spec == r.m.def.body() ? r.m.boss.spec.framesThrough(r.m.boss.phase()) : List.of();
+        boolean casting = gg.resona.mob.ability.AbilityRunner.winding(r.m) || tick < r.castUntil;
         sent += effects(r, attacking, casting);
         boolean flip = tick >= r.frameNext;
         if (flip) r.frameNext = tick + FRAME_GAP;
@@ -450,7 +474,7 @@ public final class BodyRigs {
                 sl.over = over;
                 sl.frames = BodyFrames.of(sl.p, over, models::has);
             }
-            String want = sl.frames.at(r.moving || flying || glides, r.cycle, casting, r.m.cast != null,
+            String want = sl.frames.at(r.moving || flying || glides, r.cycle, casting, r.m.cast != null || tick < r.castUntil,
                     attacking || in.since >= 0 ? (int) (tick - r.attackStart) : -1, in.lands, (int) (r.attackUntil - r.attackStart));
             if (!attacking && !flip && !want.equals(sl.shown)) want = sl.shown;
             if (!want.equals(sl.shown) || tint != sl.tint) {

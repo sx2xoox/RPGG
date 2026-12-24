@@ -193,7 +193,7 @@ public final class AbilityRunner {
             if (m.enrageUntil != 0 && now >= m.enrageUntil) clearEnrage(m);
             if (m.cast instanceof Cast c) {
                 progress(m, c, now);
-            } else if (!m.abilities.isEmpty() && ((now + m.uuid.hashCode()) & 3) == 0) {
+            } else if (!m.abilities.isEmpty() && !gg.resona.mob.boss.BossManager.driven(m) && ((now + m.uuid.hashCode()) & 3) == 0) {
                 choose(m, now, rng);
             }
         }
@@ -485,6 +485,14 @@ public final class AbilityRunner {
                 }
             }
             case SHIELD_PHASE -> shieldPhase(m, a, c.target, now);
+            case SIGNATURE -> {
+                int stand = engine.bosses.signature(m, a, c.target, now);
+                if (stand > 0) {
+                    c.stage = Stage.ACTIVE;
+                    c.activeEnd = now + stand;
+                    return;
+                }
+            }
         }
         finish(m);
     }
@@ -544,6 +552,9 @@ public final class AbilityRunner {
                     beamPulse(m, c, false);
                 }
                 drawBeam(m, c);
+                if (now >= c.activeEnd) finish(m);
+            }
+            case SIGNATURE -> {
                 if (now >= c.activeEnd) finish(m);
             }
             default -> finish(m);
@@ -797,6 +808,7 @@ public final class AbilityRunner {
                 case ENRAGE -> Sound.ENTITY_RAVAGER_STUNNED;
                 case TELEPORT_BEHIND -> Sound.ENTITY_ENDERMAN_AMBIENT;
                 case BEAM -> Sound.ENTITY_GUARDIAN_ATTACK;
+                case SIGNATURE -> Sound.ENTITY_RAVAGER_STEP;
             };
             if (a.cast() > 0) w.playSound(at, s, 0.9f, a.type() == AbilityType.BEAM ? 0.6f : 1f);
         } else if (a.type() == AbilityType.AOE_PULSE) {
@@ -852,7 +864,7 @@ public final class AbilityRunner {
         }
     }
 
-    private static Vector horizontal(Vector v) {
+    public static Vector horizontal(Vector v) {
         v.setY(0);
         return v.lengthSquared() < 1e-6 ? new Vector(0, 0, 1) : v.normalize();
     }
@@ -876,6 +888,11 @@ public final class AbilityRunner {
         return max;
     }
 
+    /** Free run along {@code dir}: up to a wall, a brink or {@code max}. */
+    public static double reach(Location from, Vector dir, double max) {
+        return floorAhead(from, dir, clip(from, dir, max));
+    }
+
     /** No floor within {@link #BRINK} blocks under this point. */
     private static boolean drop(Location at) {
         Block b = at.clone().add(0, 1.2, 0).getBlock();
@@ -895,7 +912,7 @@ public final class AbilityRunner {
     }
 
     /** Snaps a point to the ground below it (within 6 blocks), for telegraph and zone placement. */
-    private static Location ground(Location p) {
+    public static Location ground(Location p) {
         Location l = p.clone();
         Block b = l.getBlock();
         for (int i = 0; i < 6 && !b.getRelative(0, -1, 0).isSolid() && b.getY() > l.getWorld().getMinHeight(); i++) {

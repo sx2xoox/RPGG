@@ -36,6 +36,7 @@ final class AbilityParser {
             case TELEPORT_BEHIND -> new Defaults(12, 0.6, 1.2, 6, 24, 0, 0, 0, 0, 0, 0, 0);
             case BEAM -> new Defaults(14, 1.4, 2.0, 0, 18, 0, 0.8, 18, 0, 0, 0, 0.25);
             case GROUND_ZONE -> new Defaults(14, 1.0, 0.35, 0, 20, 3, 0, 0, 0, 0, 8, 0.5);
+            case SIGNATURE -> new Defaults(12, 0.4, 1.2, 0, Fields.FAR, 3, 1, 16, 1, 0, 8, 0);
             case SHIELD_PHASE -> new Defaults(60, 1.5, 0, 0, Fields.FAR, 4, 0, 0, 3, 0, 25, 0);
         };
     }
@@ -106,6 +107,8 @@ final class AbilityParser {
         double inner = Fields.num(ctx, a, "inner", 0, 0, 48);
         double sweep = Fields.num(ctx, a, "sweep", 0, -180, 180);
         boolean share = ctx.bool(a, "share", false);
+        String script = type == AbilityType.SIGNATURE ? Fields.lowerId(a.getString("script")) : null;
+        if (type == AbilityType.SIGNATURE && script == null) ctx.error(a, "script", "signature needs the script of the boss's rule");
         if (inner > 0 && type != AbilityType.AOE_PULSE) ctx.error(a, "inner", "inner (safe ring) is for aoe_pulse only");
         if (inner > 0 && inner >= radius - 1) ctx.error(a, "inner", "inner must leave at least 1 block of ring inside the radius");
         if (sweep != 0 && type != AbilityType.BEAM) ctx.error(a, "sweep", "sweep is for beam only");
@@ -153,6 +156,6 @@ final class AbilityParser {
         return new AbilityDef(id, type, cooldown, initial, cast, weight, priority, hpBelow, hpAbove, range[0], range[1],
                 chance, minPlayers, once, coefficient, element, effect, radius, width, length, count, spread, knockback,
                 speed, projectile, model, summon, maxSummons, duration, interval, heal, damageBonus, speedBonus, mobile,
-                inner, sweep, share);
+                inner, sweep, share, script);
     }
 }

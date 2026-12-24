@@ -1,0 +1,27 @@
+# dune_whale_ridge (tools/pack/art/mob_ridge.py). Generated.
+items:
+  mob_body/dune_whale_ridge_rm:
+    type: model
+    model: mob_body/dune_whale_ridge_rm
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_a:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_a
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_b:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_b
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_atk:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_atk
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/dune_whale_ridge_rm_cast:
+    type: model
+    model: mob_body/dune_whale_ridge_rm_cast
+    textures: {"0": {png: item/mob_body/dune_whale_ridge_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

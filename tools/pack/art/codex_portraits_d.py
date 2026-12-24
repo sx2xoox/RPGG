@@ -147,25 +147,23 @@ add("hush_echo", [
     "hanging in it, the strip's two ends trailing below.")
 
 add("archbishop_serban", [
-    "..RrR.gg.RrR..",
-    ".RF..VGGV..FR.",
-    "RF..VVGGVV..FR",
-    "rF..VVGGVV..Fr",
-    "R...VVGGVV...R",
-    "rF.GGGGGGGG.Fr",
-    "RF..SSSSSz..FR",
-    ".F..SkSSkz..F.",
-    ".RF.SSzSSz.FR.",
-    "..RFhSSSShFR..",
-    ".VVVVGGGGVVVV.",
-    "VVVVVGkkGVVVVV",
-    "VVKVVGGGGVVKVV",
-    "VVKVVGVVGVVKVV",
-], dict(SKIN, G="gold.4", g="gold.5", V="vio.2", K="ink.3", k="ink.2", R="vio.3", r="mythic.2", F="ink.2",
-        h="hair_grey.3"),
-    "Serban, the archbishop: a tall violet mitre with a gold band and a gold bell finial, a grey beard, violet "
-    "and black vestments with gold embroidery and a half-erased bell crest on the chest, and behind his head "
-    "the broken ring of a rose window in violet and magenta glass.")
+    "....ggGGgg....",
+    "kk.gHHHHHHg...",
+    "KKkHHhHHhHHg..",
+    "KkSHhHHhHHhS..",
+    ".kSHHhHHhHHS..",
+    ".kSShHhHHhSS..",
+    ".kSShhzSSSSS..",
+    ".kSzSSSSSSzS..",
+    ".kFFzSSSSzFF..",
+    ".kFVVFzzFFVF..",
+    ".kFVFFPPFFVFF.",
+    "SSSVFFFFFFVFF.",
+    "SzSVFFFFFFVFF.",
+    ".kFVFFFFFFVFF.",
+], dict(SKIN, H="hair_blond.3", h="hair_blond.2", G="gold.4", g="steel.3", K="ink.3", k="ink.2", F="ink.1", V="vio.1", P="parch.4"),
+    "Serban, the archbishop: blond hair cut in a bowl over his eyes, his own hands pressed over his ears and his "
+    "mouth, a black cassock with a violet stole, organ pipes behind him and the iron candle snuffer at his side.")
 
 add("herald_of_silence", [
     "..............",

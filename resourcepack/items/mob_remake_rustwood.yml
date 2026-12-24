@@ -171,26 +171,6 @@ items:
     model: mob_body/logger_foreman_body_atk
     textures: {"0": {png: item/mob_body/logger_foreman_body.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/cog_queen_clocara_body:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
-    type: model
-    model: mob_body/cog_queen_clocara_body
-    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/cog_queen_clocara_body_a:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
-    type: model
-    model: mob_body/cog_queen_clocara_body_a
-    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/cog_queen_clocara_body_b:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
-    type: model
-    model: mob_body/cog_queen_clocara_body_b
-    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/cog_queen_clocara_body_atk:            # cog_queen_clocara: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs
-    type: model
-    model: mob_body/cog_queen_clocara_body_atk
-    textures: {"0": {png: item/mob_body/cog_queen_clocara_body.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/cog_hound_soot_body:            # cog_hound_soot: clockwork hound skeleton, trap jaw, rib hoops round a gear heart, piston legs, chain tail
     type: model
     model: mob_body/cog_hound_soot_body
@@ -265,9 +245,4 @@ items:
     type: model
     model: mob_body/clockwork_beetle_body_key
     textures: {"0": {png: item/mob_body/clockwork_beetle_body_key.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/cog_queen_clocara_body_gear:            # cog queen: back gear (spin part)
-    type: model
-    model: mob_body/cog_queen_clocara_body_gear
-    textures: {"0": {png: item/mob_body/cog_queen_clocara_body_gear.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

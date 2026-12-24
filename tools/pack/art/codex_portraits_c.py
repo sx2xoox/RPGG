@@ -181,25 +181,24 @@ add("mire_hunter", [
     "heron feathers over the shoulders.")
 
 add("bog_matron_hessa", [
-    ".h.Hb.hH.y....",
-    ".hWHWWbWhWW...",
-    ".WwWwKKKKwWw..",
-    ".wWwKKkkkKKw..",
-    "..WKKSSSSKKW..",
-    "..wKSeSSeSKw..",
-    "..WKSSzSSSKW..",
-    "..wKKSzzSKKw..",
-    "...KKKSSKKK...",
-    "..KKKAAAAKKK..",
-    ".KKKAAAAAAKKK.",
-    "KKKAAAqAAAAKKK",
-    "KKAAAqqAAAqAKK",
-    "KKAAAAAAAqqAKK",
-], dict(EMBER, h="xp.1", H="xp.2", b="frost.1", y="bronze.3", W="wood.2", w="wood.1", K="ink.3", k="ink.2",
-        S="skin_a.2", z="skin_a.1", A="dye_linen.2", q="cloth.1"),
-    "Hessa, the bog matron: a black shawl wrapped round her head, an old face with ember eyes, an ash-stained "
-    "white apron with red-brown stains, and on her back the great herb basket - dried herbs, a bottle and a "
-    "small bell - rising over her head.")
+    "....hh..hh....",
+    "...hwWhhWwh...",
+    "..hWwWwWWwWh..",
+    ".hWwWeEEeWwWh.",
+    ".wWwWeEEeWwWw.",
+    "...KKKKKKKK...",
+    "..KBBbBBbBBK..",
+    ".TKBkkBBkkBKT.",
+    "TBKbkebbekbKBT",
+    "BbKBBBbbBBBKbB",
+    "BBKbBkkkkBbKBB",
+    "bB.BBbBBbBB.Bb",
+    "B.TqqAqqAqqT.B",
+    ".TBAqqAqqAqBT.",
+], dict(EMBER, h="wood.1", W="wood.3", w="wood.2", K="ink.2", B="leather.2", b="leather.1", T="wood.1",
+        A="dye_linen.2", q="dye_linen.1"),
+    "Hessa, the bog matron: a stump-bodied old giantess whose hut with its lit window rides on her head, bark face with "
+    "ember eyes, long root arms and a swaddling cloth over her lap.")
 
 # ======================================================================================= deep (band Dp)
 add("hollow_tendril", [
@@ -362,20 +361,21 @@ add("tendril_mass", [
     "gold ring where they are bound together.")
 
 add("devourer_amur", [
-    "..v..vV...v...",
-    ".vV.NvVvN.vV..",
-    "NNNNNNNNNNNNNN",
-    "NnnWwWwWwWwnnN",
-    "NnWwkkkkkkwWnN",
-    "NWwkWwWwWkkwWN",
-    "NwkWkkkkkWkkwN",
-    "NWkwkkVVkkwkWN",
-    "NwkWkVvvVkWkwN",
-    "NWkwkkVVkkwkWN",
-    "NwkWkkkkkWkkwN",
-    "NWwkWwWwWkkwWN",
-    "NnWwkkkkkkwWnN",
-    "NnnWwWwWwWwnnN",
-], dict(N="steel.1", n="steel.0", W="parch.4", w="parch.3", k="ink.0", v="void.1", V="vio.3"),
-    "Amur the devourer: a vast round mouth with three rings of teeth and violet light deep inside, deepslate "
-    "plates and amethyst clusters along the low back above it.")
+    "......oo......",
+    ".....oYYo.....",
+    "...RRoYYoRR...",
+    "..RrRrRrRrRr..",
+    ".NnnNNnnNNnnN.",
+    "NnWwVvkkvVWwnN",
+    "NWwVkkkkkkVwWN",
+    "nwVvkkkkkkvVwn",
+    "nWwkkkkkkkkwWn",
+    "nwVvkkkkkkvVwn",
+    "NWwVkkkkkkVwWN",
+    "NnWwVvkkvVWwnN",
+    ".NnnNNnnNNnnN.",
+    "..cC..nn..Cc..",
+], dict(N="steel.2", n="steel.0", W="parch.4", w="parch.3", k="ink.0", v="void.1", V="void.2", R="dye_slate.2",
+        r="ink.1", o="wood.2", Y="gold.4", C="parch.4", c="parch.2"),
+    "Amur the devourer: four toothed jaws opening on a black throat, the mine it swallowed on its back with one "
+    "lamp still burning.")

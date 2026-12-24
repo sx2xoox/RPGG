@@ -41,6 +41,7 @@ import gg.resona.combat.Element;
  * @param mobile        caster keeps moving while casting
  * @param inner         aoe_pulse: safe inner radius (a ring - players closer than this are not hit), 0 = full disc
  * @param sweep         beam: degrees per second the channelled beam(s) turn about the caster (0 = fixed aim)
+ * @param script        signature: the attack of the boss's own rule, else null
  * @param share         aoe_pulse / leap_slam: the hit is split evenly between every player caught (stack to soak)
  */
 public record AbilityDef(
@@ -51,7 +52,7 @@ public record AbilityDef(
         double radius, double width, double length, int count, double spread, double knockback, double speed,
         ProjectileKind projectile, String model, String summon, int maxSummons,
         int duration, int interval, double heal, double damageBonus, double speedBonus, boolean mobile,
-        double inner, double sweep, boolean share) {
+        double inner, double sweep, boolean share, String script) {
 
     /** Beams fired at once, evenly spaced around the caster (spokes); 1 = a single aimed beam. */
     public int beams() {

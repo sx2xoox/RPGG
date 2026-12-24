@@ -101,26 +101,6 @@ items:
     model: mob_body/hushed_captain_rm_atk
     textures: {"0": {png: item/mob_body/hushed_captain_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/silent_king_orvin_rm:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
-    type: model
-    model: mob_body/silent_king_orvin_rm
-    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/silent_king_orvin_rm_a:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
-    type: model
-    model: mob_body/silent_king_orvin_rm_a
-    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/silent_king_orvin_rm_b:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
-    type: model
-    model: mob_body/silent_king_orvin_rm_b
-    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/silent_king_orvin_rm_atk:            # silent king orvin: fur mantle, ice crown helm, ice throne back, glacier greatsword
-    type: model
-    model: mob_body/silent_king_orvin_rm_atk
-    textures: {"0": {png: item/mob_body/silent_king_orvin_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/snow_stalker_rm:            # snow stalker: knuckle-walking beast, backward feet, snow drift back, skull mask
     type: model
     model: mob_body/snow_stalker_rm

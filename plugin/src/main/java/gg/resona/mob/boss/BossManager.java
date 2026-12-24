@@ -58,6 +58,7 @@ public final class BossManager {
         b.lastOccupiedTick = now;
         if (b.worldBoss) b.expiresAtMillis = System.currentTimeMillis() + rt.config.worldBoss().lifetimeMinutes() * 60_000L;
         m.boss = b;
+        b.rule = gg.resona.mob.rule.RuleBook.of(engine, m);
         bosses.add(m);
         if (!b.spec.intro().isEmpty()) {
             for (Player p : viewers(m)) say(p, m, b.spec.intro());
@@ -72,7 +73,10 @@ public final class BossManager {
 
     public void onEngage(ActiveMob m, long now) {
         if (m.boss == null) return;
-        if (m.boss.fightStart < 0) m.boss.fightStart = now;
+        if (m.boss.fightStart < 0) {
+            m.boss.fightStart = now;
+            if (m.boss.rule != null) m.boss.rule.start(now);
+        }
         m.boss.lastOccupiedTick = now;
     }
 
@@ -90,6 +94,8 @@ public final class BossManager {
         BossPhase phase = b.spec.phases().get(idx);
         engine.abilities.cancel(m, false);
         engine.abilities.rebuild(m, now, true);
+        engine.blows.clear(m.uuid);
+        if (b.rule != null) b.rule.phase(idx);
         m.invulnerableUntil = Math.max(m.invulnerableUntil, now + phase.transition());
         if (phase.damageBonus() != 0) m.dealtBonus.put("phase", phase.damageBonus());
         else m.dealtBonus.remove("phase");
@@ -110,6 +116,58 @@ public final class BossManager {
         }
     }
 
+    /** Whether the boss's rule moves it right now ({@link gg.resona.mob.rule.Rule#drives}). */
+    public static boolean driven(ActiveMob m) {
+        return m.boss != null && m.boss.rule != null && m.boss.rule.drives();
+    }
+
+    /** Every tick: the rules of the bosses that are fighting. */
+    public void rules(long now) {
+        for (ActiveMob m : bosses.toArray(new ActiveMob[0])) {
+            BossState b = m.boss;
+            if (b != null && b.rule != null && b.fightStart >= 0 && m.isAlive() && !m.evading) b.rule.run(now);
+        }
+    }
+
+    /** Runs a signature attack; returns the ticks the boss stands still. */
+    public int signature(ActiveMob m, gg.resona.mob.model.AbilityDef a, Player target, long now) {
+        return m.boss == null || m.boss.rule == null ? 0 : m.boss.rule.cast(a.script(), a, target);
+    }
+
+    /** A player hurt a body that a boss sent out. */
+    public void onLimb(ActiveMob limb, Player by, double amount) {
+        if (!(amount > 0)) return;
+        for (ActiveMob m : bosses) {
+            if (m.uuid.equals(limb.options.summoner()) && m.boss != null && m.boss.rule != null && m.isAlive()) {
+                m.boss.rule.hurt(limb, by.getUniqueId(), amount);
+                return;
+            }
+        }
+    }
+
+    /** The rule's say in a blow to its boss. */
+    public double taken(ActiveMob m, Player by) {
+        return m.boss == null || m.boss.rule == null ? 1 : Math.max(0.1, m.boss.rule.taken(by));
+    }
+
+    public void onStruck(ActiveMob m, Player by, double amount) {
+        if (m.boss != null && m.boss.rule != null && m.isAlive()) m.boss.rule.struck(by, amount);
+    }
+
+    /** A player used a skill: the rules of the fights around them hear of it. */
+    public void onSkill(Player p) {
+        for (ActiveMob m : bosses) {
+            BossState b = m.boss;
+            if (b != null && b.rule != null && b.fightStart >= 0 && m.isAlive() && m.home.getWorld() == p.getWorld()) b.rule.skill(p);
+        }
+    }
+
+    private void endRule(ActiveMob m) {
+        engine.blows.clear(m.uuid);
+        engine.props.clear(m.uuid);
+        if (m.boss != null && m.boss.rule != null) m.boss.rule.end();
+    }
+
     /** A boss line: speech by default, narration (no speaker) when the content line starts with {@code *}. */
     private static void say(Player p, ActiveMob m, String line) {
         if (line.startsWith("*")) {
@@ -124,6 +182,7 @@ public final class BossManager {
         BossState b = m.boss;
         if (b == null) return;
         boolean wasFighting = b.fightStart >= 0;
+        endRule(m);
         b.fightStart = -1;
         b.hardEnraged = false;
         b.phases.reset();
@@ -158,6 +217,7 @@ public final class BossManager {
 
     public void remove(ActiveMob m) {
         if (!bosses.remove(m)) return;
+        endRule(m);
         try {
             bars().remove(m.uuid);
         } catch (Exception ex) {

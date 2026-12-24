@@ -68,6 +68,24 @@ class MobContentTest {
         assertFalse(gg.resona.mob.content.MobContentValidator.isVanillaMobVoice(net.kyori.adventure.key.Key.key("resona:mob.hound.ambient")));
     }
 
+    /** {@code type: signature} runs only through the rule of the boss that has it, and every such boss uses its rule. */
+    @Test
+    void signatureAttacksExist() {
+        List<String> bad = new ArrayList<>();
+        Set<String> used = new HashSet<>();
+        for (MobDef m : c.mobs.values()) {
+            List<gg.resona.mob.model.AbilityDef> all = new ArrayList<>(m.abilities());
+            if (m.boss() != null) m.boss().phases().forEach(p -> all.addAll(p.abilities()));
+            for (var a : all) {
+                if (a.type() != gg.resona.mob.model.AbilityType.SIGNATURE) continue;
+                used.add(m.id());
+                if (!gg.resona.mob.rule.RuleBook.knows(m.id(), a.script())) bad.add(m.id() + " " + a.id() + " -> " + a.script());
+            }
+        }
+        assertTrue(bad.isEmpty(), () -> String.join("\n", bad));
+        assertEquals(gg.resona.mob.rule.RuleBook.bosses(), used);
+    }
+
     @Test
     void everyZoneHasItsRoster() {
         for (String zone : ZONES) {
@@ -197,7 +215,7 @@ class MobContentTest {
     }
 
     private static final Set<gg.resona.mob.model.AbilityType> DAMAGING = EnumSet.of(
-            gg.resona.mob.model.AbilityType.CHARGE, gg.resona.mob.model.AbilityType.LEAP_SLAM,
+            gg.resona.mob.model.AbilityType.SIGNATURE, gg.resona.mob.model.AbilityType.CHARGE, gg.resona.mob.model.AbilityType.LEAP_SLAM,
             gg.resona.mob.model.AbilityType.PROJECTILE_VOLLEY, gg.resona.mob.model.AbilityType.AOE_PULSE,
             gg.resona.mob.model.AbilityType.BEAM, gg.resona.mob.model.AbilityType.GROUND_ZONE,
             gg.resona.mob.model.AbilityType.TELEPORT_BEHIND);
@@ -241,7 +259,7 @@ class MobContentTest {
     }
 
     private Set<String> summoned() {
-        Set<String> out = new HashSet<>();
+        Set<String> out = new HashSet<>(gg.resona.mob.rule.RuleBook.bodies());
         for (MobDef d : c.mobs.values()) {
             List<gg.resona.mob.model.AbilityDef> all = new ArrayList<>(d.abilities());
             if (d.boss() != null) d.boss().phases().forEach(p -> all.addAll(p.abilities()));

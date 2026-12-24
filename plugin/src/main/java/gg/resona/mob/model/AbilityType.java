@@ -23,7 +23,9 @@ public enum AbilityType {
     /** Persistent hazard on the ground at the target's position. */
     GROUND_ZONE(true),
     /** Invulnerable until its summoned adds die (or a timeout). */
-    SHIELD_PHASE(false);
+    SHIELD_PHASE(false),
+    /** An attack only this boss has: {@code script} names it in the boss's {@link gg.resona.mob.rule.Rule}. */
+    SIGNATURE(false);
 
     private final boolean needsTarget;
 

@@ -254,15 +254,21 @@ silent_king_orvin:
   hp: 1.0
   damage: 1.0
   defense: 1.2
-  scale: 1.9
+  scale: 2.9
   codex: undead
   color: legendary
   body:
-    plate_lift: 0.64
+    plate_lift: 0.8
     hide_base: true
-    shadow: 0.6
+    shadow: 1.5
     parts:
-      - {model: mob_body/silent_king_orvin_rm, at: [0, 1.4375, 0], scale: 1, walk: [mob_body/silent_king_orvin_rm_a, mob_body/silent_king_orvin_rm, mob_body/silent_king_orvin_rm_b, mob_body/silent_king_orvin_rm], attack: mob_body/silent_king_orvin_rm_atk}
+      #<silent_king_orvin:parts> tools/pack/art/mob_orvin.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/silent_king_orvin_horse_rm, at: [-0.0138, 0.9511, 0.2438], scale: 0.7136, walk: [mob_body/silent_king_orvin_horse_rm_a, mob_body/silent_king_orvin_horse_rm, mob_body/silent_king_orvin_horse_rm_b, mob_body/silent_king_orvin_horse_rm], attack: mob_body/silent_king_orvin_horse_rm_atk}
+      - {model: mob_body/silent_king_orvin_rider_rm, at: [0.0, 1.3326, -0.0491], scale: 0.6522, walk: [mob_body/silent_king_orvin_rider_rm_a, mob_body/silent_king_orvin_rider_rm, mob_body/silent_king_orvin_rider_rm_b, mob_body/silent_king_orvin_rider_rm], attack: mob_body/silent_king_orvin_rider_rm_atk}
+      - {model: mob_body/silent_king_orvin_lance_rm, at: [0.6672, 1.9489, 0.5944], scale: 0.9439, walk: [mob_body/silent_king_orvin_lance_rm_a, mob_body/silent_king_orvin_lance_rm, mob_body/silent_king_orvin_lance_rm_b, mob_body/silent_king_orvin_lance_rm], attack: mob_body/silent_king_orvin_lance_rm_atk}
+      - {model: mob_body/silent_king_orvin_shield_rm, at: [-0.4278, 1.3414, -0.0147], scale: 0.5562, walk: [mob_body/silent_king_orvin_shield_rm_a, mob_body/silent_king_orvin_shield_rm, mob_body/silent_king_orvin_shield_rm_b, mob_body/silent_king_orvin_shield_rm], attack: mob_body/silent_king_orvin_shield_rm_atk}
+      - {model: mob_body/silent_king_orvin_flag_rm, at: [0.1098, 1.7762, -0.4571], scale: 0.5562, walk: [mob_body/silent_king_orvin_flag_rm_a, mob_body/silent_king_orvin_flag_rm, mob_body/silent_king_orvin_flag_rm_b, mob_body/silent_king_orvin_flag_rm], attack: mob_body/silent_king_orvin_flag_rm_atk}
+      #</silent_king_orvin:parts>
   loot: zone_tundra_boss
   gold: [160, 260]
   sounds:
@@ -278,19 +284,36 @@ silent_king_orvin:
     intro: "물러나라. 여긴 기사단이 버린 땅이다."
     phases:
       - at: 1.0
+        frames:
+          #<silent_king_orvin:frames1>
+          - {cast: mob_body/silent_king_orvin_horse_rm_cast}
+          - {cast: mob_body/silent_king_orvin_rider_rm_cast}
+          - {cast: mob_body/silent_king_orvin_lance_rm_cast}
+          - {cast: mob_body/silent_king_orvin_shield_rm_cast}
+          - {cast: mob_body/silent_king_orvin_flag_rm_cast}
+          #</silent_king_orvin:frames1>
         abilities:
-          - {id: kings_charge, type: charge, cooldown: 9, cast: 0.9, coefficient: 1.8, length: 14, speed: 1.2, knockback: 1.0, range: [4, 16]}
-          - {id: frozen_oath, type: aoe_pulse, element: frost, cooldown: 13, cast: 1.4, radius: 5.5, coefficient: 1.5, effect: {id: silence, seconds: 2}}
+          - {id: felt_charge, type: signature, script: charge, cooldown: 10, cast: 0.3, length: 20, width: 1.6, coefficient: 1.8, knockback: 1.0}
+          - {id: hoof_cracks, type: signature, script: hooves, element: frost, cooldown: 12, cast: 0.4, radius: 2.4, coefficient: 1.0, effect: {id: chill, seconds: 3}}
+          - {id: frozen_oath, type: signature, script: oath, element: frost, cooldown: 14, cast: 0.6, radius: 1.8, coefficient: 1.1, effect: {id: chill, seconds: 2}}
       - at: 0.55
         say: "종이 깨진 날 나는 들었다. 그 뒤로 아무것도 듣지 않기로 했다."
+        frames:
+          #<silent_king_orvin:frames2>
+          - {model: mob_body/silent_king_orvin_horse_rm_p2, walk: [mob_body/silent_king_orvin_horse_rm_p2_a, mob_body/silent_king_orvin_horse_rm_p2, mob_body/silent_king_orvin_horse_rm_p2_b, mob_body/silent_king_orvin_horse_rm_p2], attack: mob_body/silent_king_orvin_horse_rm_p2_atk, cast: mob_body/silent_king_orvin_horse_rm_p2_cast}
+          - {model: mob_body/silent_king_orvin_rider_rm_p2, walk: [mob_body/silent_king_orvin_rider_rm_p2_a, mob_body/silent_king_orvin_rider_rm_p2, mob_body/silent_king_orvin_rider_rm_p2_b, mob_body/silent_king_orvin_rider_rm_p2], attack: mob_body/silent_king_orvin_rider_rm_p2_atk, cast: mob_body/silent_king_orvin_rider_rm_p2_cast}
+          - {model: mob_body/silent_king_orvin_lance_rm_p2, walk: [mob_body/silent_king_orvin_lance_rm_p2_a, mob_body/silent_king_orvin_lance_rm_p2, mob_body/silent_king_orvin_lance_rm_p2_b, mob_body/silent_king_orvin_lance_rm_p2], attack: mob_body/silent_king_orvin_lance_rm_p2_atk, cast: mob_body/silent_king_orvin_lance_rm_p2_cast}
+          - {model: mob_body/silent_king_orvin_shield_rm_p2, walk: [mob_body/silent_king_orvin_shield_rm_p2_a, mob_body/silent_king_orvin_shield_rm_p2, mob_body/silent_king_orvin_shield_rm_p2_b, mob_body/silent_king_orvin_shield_rm_p2], attack: mob_body/silent_king_orvin_shield_rm_p2_atk, cast: mob_body/silent_king_orvin_shield_rm_p2_cast}
+          - {model: mob_body/silent_king_orvin_flag_rm_p2, walk: [mob_body/silent_king_orvin_flag_rm_p2_a, mob_body/silent_king_orvin_flag_rm_p2, mob_body/silent_king_orvin_flag_rm_p2_b, mob_body/silent_king_orvin_flag_rm_p2], attack: mob_body/silent_king_orvin_flag_rm_p2_atk, cast: mob_body/silent_king_orvin_flag_rm_p2_cast}
+          #</silent_king_orvin:frames2>
         abilities:
-          - {id: rime_field, type: ground_zone, element: frost, cooldown: 12, cast: 1.2, radius: 4.5, duration: 8, interval: 0.5, coefficient: 0.35, effect: {id: chill, seconds: 2}}
-          - {id: rise_knights, type: summon, summon: hushed_knight, count: 2, max_summons: 3, cooldown: 30, cast: 1.6}
+          - {id: dead_blades, type: signature, script: dead, cooldown: 13, cast: 0.4, count: 6, length: 11, width: 0.8, coefficient: 1.3, knockback: 0.4}
+          - {id: rise_knights, type: summon, summon: hushed_knight, count: 2, max_summons: 2, cooldown: 36, cast: 1.6}
       - at: 0.25
         say: "조용히. 조용히 끝내자."
         damage_bonus: 0.25
         abilities:
-          - {id: glacier_line, type: beam, element: frost, cooldown: 10, cast: 1.5, length: 20, width: 1.0, coefficient: 2.4, effect: {id: chill, seconds: 3, stacks: 2}}
-          - {id: last_vigil, type: enrage, damage_bonus: 0.35, speed_bonus: 0.15}
+          - {id: rime_field, type: ground_zone, element: frost, cooldown: 14, cast: 1.3, radius: 4, duration: 7, interval: 0.5, coefficient: 0.3, effect: {id: chill, seconds: 2}}
+          - {id: last_vigil, type: enrage, damage_bonus: 0.3, speed_bonus: 0.15}
   lore:
     - "기사단 연대기에 오르빈의 이름은 '실종'으로 적혀 있다. 설원 사람들은 그 단어를 비웃는다."

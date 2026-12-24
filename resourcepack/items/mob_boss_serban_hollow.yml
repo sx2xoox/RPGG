@@ -1,0 +1,72 @@
+# serban_hollow (tools/pack/art/mob_hollow.py). Generated.
+items:
+  mob_body/serban_hollow_rm:
+    type: model
+    model: mob_body/serban_hollow_rm
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_hollow_rm_a:
+    type: model
+    model: mob_body/serban_hollow_rm_a
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_hollow_rm_b:
+    type: model
+    model: mob_body/serban_hollow_rm_b
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_hollow_rm_atk:
+    type: model
+    model: mob_body/serban_hollow_rm_atk
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_hollow_rm_cast:
+    type: model
+    model: mob_body/serban_hollow_rm_cast
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_hollow_rm_atk_wind:
+    type: model
+    model: mob_body/serban_hollow_rm_atk_wind
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_hollow_rm_atk_in:
+    type: model
+    model: mob_body/serban_hollow_rm_atk_in
+    textures: {"0": {png: item/mob_body/serban_hollow_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm:
+    type: model
+    model: mob_body/serban_bare_rm
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm_a:
+    type: model
+    model: mob_body/serban_bare_rm_a
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm_b:
+    type: model
+    model: mob_body/serban_bare_rm_b
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm_atk:
+    type: model
+    model: mob_body/serban_bare_rm_atk
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm_cast:
+    type: model
+    model: mob_body/serban_bare_rm_cast
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm_atk_wind:
+    type: model
+    model: mob_body/serban_bare_rm_atk_wind
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/serban_bare_rm_atk_in:
+    type: model
+    model: mob_body/serban_bare_rm_atk_in
+    textures: {"0": {png: item/mob_body/serban_bare_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

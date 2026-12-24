@@ -1,0 +1,352 @@
+# ferry_crane (tools/pack/art/mob_crane.py). Generated.
+items:
+  mob_body/ferry_crane_body_rm:
+    type: model
+    model: mob_body/ferry_crane_body_rm
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_a:
+    type: model
+    model: mob_body/ferry_crane_body_rm_a
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_b:
+    type: model
+    model: mob_body/ferry_crane_body_rm_b
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_atk:
+    type: model
+    model: mob_body/ferry_crane_body_rm_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_cast:
+    type: model
+    model: mob_body/ferry_crane_body_rm_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_body_rm_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_atk_in:
+    type: model
+    model: mob_body/ferry_crane_body_rm_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_a:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_a
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_b:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_b
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_atk:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_cast:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_body_rm_p2_atk_in:
+    type: model
+    model: mob_body/ferry_crane_body_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm:
+    type: model
+    model: mob_body/ferry_crane_neck_rm
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_a:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_a
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_b:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_b
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_atk:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_cast:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_atk_in:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_a:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_a
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_b:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_b
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_atk:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_cast:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_neck_rm_p2_atk_in:
+    type: model
+    model: mob_body/ferry_crane_neck_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_neck_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm:
+    type: model
+    model: mob_body/ferry_crane_legs_rm
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_a:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_a
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_b:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_b
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_atk:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_cast:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_atk_in:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_a:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_a
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_b:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_b
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_atk:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_cast:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_legs_rm_p2_atk_in:
+    type: model
+    model: mob_body/ferry_crane_legs_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_legs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_a:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_a
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_b:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_b
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_atk:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_cast:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_atk_in:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_a:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_a
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_b:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_b
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_atk:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_cast:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingr_rm_p2_atk_in:
+    type: model
+    model: mob_body/ferry_crane_wingr_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingr_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_a:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_a
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_b:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_b
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_atk:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_cast:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_atk_in:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_a:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_a
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_b:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_b
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_atk:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_atk
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_cast:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_cast
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_atk_wind:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/ferry_crane_wingl_rm_p2_atk_in:
+    type: model
+    model: mob_body/ferry_crane_wingl_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/ferry_crane_wingl_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

@@ -1,0 +1,422 @@
+# devourer_amur (tools/pack/art/mob_amur.py). Generated.
+items:
+  mob_body/devourer_amur_jaws_rm:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_a:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_a
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_b:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_b
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_atk:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_cast:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_atk_in:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2_a:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2_a
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2_b:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2_b
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2_atk:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2_cast:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_jaws_rm_p2_atk_in:
+    type: model
+    model: mob_body/devourer_amur_jaws_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_jaws_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_a:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_a
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_b:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_b
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_atk:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_cast:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_atk_in:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2_a:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2_a
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2_b:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2_b
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2_atk:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2_cast:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_trunk_rm_p2_atk_in:
+    type: model
+    model: mob_body/devourer_amur_trunk_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm:
+    type: model
+    model: mob_body/devourer_amur_forer_rm
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_a:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_a
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_b:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_b
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_atk:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_cast:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_atk_in:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2_a:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2_a
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2_b:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2_b
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2_atk:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2_cast:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forer_rm_p2_atk_in:
+    type: model
+    model: mob_body/devourer_amur_forer_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_forer_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm:
+    type: model
+    model: mob_body/devourer_amur_forel_rm
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_a:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_a
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_b:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_b
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_atk:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_cast:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_atk_in:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2_a:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2_a
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2_b:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2_b
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2_atk:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2_cast:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_forel_rm_p2_atk_in:
+    type: model
+    model: mob_body/devourer_amur_forel_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_forel_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm:
+    type: model
+    model: mob_body/devourer_amur_rear_rm
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_a:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_a
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_b:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_b
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_atk:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_cast:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_atk_in:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2_a:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2_a
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2_b:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2_b
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2_atk:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2_cast:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_rear_rm_p2_atk_in:
+    type: model
+    model: mob_body/devourer_amur_rear_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_rear_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm:
+    type: model
+    model: mob_body/devourer_amur_mine_rm
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_a:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_a
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_b:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_b
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_atk:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_cast:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_atk_in:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2_a:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2_a
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2_b:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2_b
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2_atk:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2_atk
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2_cast:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2_cast
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2_atk_wind:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/devourer_amur_mine_rm_p2_atk_in:
+    type: model
+    model: mob_body/devourer_amur_mine_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/devourer_amur_mine_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

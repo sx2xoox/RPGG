@@ -108,10 +108,16 @@ public final class MobListener implements Listener {
                 return;
             }
             if (e.request().type() != DamageType.TRUE) e.amount(e.amount() * t.takenMult);
+            if (t.boss != null && attacker != null && attacker.entity() instanceof Player by) e.amount(e.amount() * engine.bosses.taken(t, by));
         }
         if (a != null && e.request().type() != DamageType.THORNS) {
             e.amount(e.amount() * a.dealtMultiplier());
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onSkill(gg.resona.clazz.event.SkillCastEvent e) {
+        engine.bosses.onSkill(e.player());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -139,6 +145,8 @@ public final class MobListener implements Listener {
                 engine.bosses.onDamaged(t, now);
                 engine.affixes.onDamaged(t, by, r, now);
             }
+            if (by != null && t.boss != null && r.amount() > 0) engine.bosses.onStruck(t, by, r.amount());
+            if (by != null && t.options.minion()) engine.bosses.onLimb(t, by, r.amount());
         }
         ActiveMob a = attacker instanceof ActiveMob am ? am : null;
         if (a != null && r.request().target() != null && r.request().target().isPlayer()) {

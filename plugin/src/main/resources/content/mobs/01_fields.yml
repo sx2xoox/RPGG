@@ -288,8 +288,11 @@ bandit_king_bran:
           - {cast: mob_body/bandit_king_bran_pack_rm_cast}
           #</bandit_king_bran:frames1>
         abilities:
-          - {id: cleave_rush, type: charge, cooldown: 9, cast: 0.9, coefficient: 1.7, length: 12, speed: 1.1, knockback: 1.0, range: [4, 14]}
-          - {id: knife_fan, type: projectile_volley, projectile: orb, model: mob/thrown_knife, count: 5, spread: 50, speed: 0.9, cooldown: 8, cast: 0.8, coefficient: 0.7, effect: {id: bleed, seconds: 4, chance: 0.5}}
+          - {id: cleave_rush, type: charge, cooldown: 13, cast: 1.5, coefficient: 1.2, length: 12, speed: 1.0, knockback: 0.8, range: [4, 14]}
+          - {id: stolen_crate, type: signature, script: crate, cooldown: 9, cast: 0.3, count: 2, radius: 2.4, coefficient: 0.9, knockback: 0.5}
+          - {id: knife_fan, type: signature, script: knives, cooldown: 10, cast: 0.3, count: 5, spread: 64, length: 16, width: 0.5, coefficient: 0.7, effect: {id: bleed, seconds: 4, chance: 0.4}}
+          - {id: cart_wheel, type: signature, script: wheel, cooldown: 14, cast: 0.3, length: 13, width: 0.9, coefficient: 1.0, knockback: 0.7}
+          - {id: long_hook, type: signature, script: hook, cooldown: 16, initial_cooldown: 9, cast: 0.3, length: 15, width: 0.6, radius: 2.8, coefficient: 1.1}
       - at: 0.6
         say: "얘들아! 밥값 할 시간이다!"
         # 지고 있던 짐을 벗어 던지고 허리를 편다
@@ -301,13 +304,12 @@ bandit_king_bran:
           - {model: mob_body/bandit_king_bran_pack_rm_p2, walk: [mob_body/bandit_king_bran_pack_rm_p2_a, mob_body/bandit_king_bran_pack_rm_p2, mob_body/bandit_king_bran_pack_rm_p2_b, mob_body/bandit_king_bran_pack_rm_p2], attack: mob_body/bandit_king_bran_pack_rm_p2_atk, cast: mob_body/bandit_king_bran_pack_rm_p2_cast}
           #</bandit_king_bran:frames2>
         abilities:
-          - {id: call_crew, type: summon, summon: field_bandit, count: 3, max_summons: 3, cooldown: 30, cast: 1.5}
-          - {id: whirl, type: aoe_pulse, cooldown: 12, cast: 1.4, radius: 5, coefficient: 1.6, knockback: 0.9}
+          - {id: call_crew, type: summon, summon: field_bandit, count: 2, max_summons: 2, cooldown: 34, cast: 1.5}
+          - {id: light_hands, type: signature, script: flurry, cooldown: 11, cast: 0.3, radius: 2.6, coefficient: 1.0, knockback: 0.4}
       - at: 0.25
         say: "좋아, 좋아. 이제 진짜 화났다."
         damage_bonus: 0.2
         abilities:
-          - {id: last_stand, type: enrage, damage_bonus: 0.4, speed_bonus: 0.2}
-          - {id: cleave_rush_2, type: charge, cooldown: 7, cast: 0.8, coefficient: 1.9, length: 14, speed: 1.2, knockback: 1.2, range: [4, 16]}
+          - {id: last_stand, type: enrage, damage_bonus: 0.2, speed_bonus: 0.15}
   lore:
     - "원래 항구 짐꾼이었다. 하역장 감독 코를 부러뜨린 날 들판으로 나왔고, 그 뒤로 일당은 직접 걷는다."

@@ -141,31 +141,6 @@ items:
     model: mob_body/rare_bell_thief_rm_atk
     textures: {"0": {png: item/mob_body/rare_bell_thief_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/archbishop_serban_rm:            # archbishop serban: knight-chaplain plate under a violet chasuble, defaced order crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, long violet cape
-    type: model
-    model: mob_body/archbishop_serban_rm
-    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/archbishop_serban_rm_a:            # archbishop serban: knight-chaplain plate under a violet chasuble, defaced order crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, long violet cape
-    type: model
-    model: mob_body/archbishop_serban_rm_a
-    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/archbishop_serban_rm_b:            # archbishop serban: knight-chaplain plate under a violet chasuble, defaced order crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, long violet cape
-    type: model
-    model: mob_body/archbishop_serban_rm_b
-    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/archbishop_serban_rm_atk:            # archbishop serban: knight-chaplain plate under a violet chasuble, defaced order crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, long violet cape
-    type: model
-    model: mob_body/archbishop_serban_rm_atk
-    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/archbishop_serban_rm_cast:            # archbishop serban: knight-chaplain plate under a violet chasuble, defaced order crest, mitre with bell emblem and cross, starry void face and hands, two-finger blessing, bell crozier, long violet cape
-    type: model
-    model: mob_body/archbishop_serban_rm_cast
-    textures: {"0": {png: item/mob_body/archbishop_serban_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/belfry_gargoyle_rm:            # belfry gargoyle: polished blackstone grotesque, gold veins, horned brow, fanged jaw, thick stone-boned bat wings
     type: model
     model: mob_body/belfry_gargoyle_rm

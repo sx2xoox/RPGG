@@ -15,16 +15,22 @@ herald_of_silence:
   hp: 1.0
   damage: 1.0
   defense: 1.2
-  scale: 2.8
+  scale: 4.2
   speed: 0.9
   codex: construct
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 1.2
+    shadow: 1.8
     parts:
-      - {model: mob_body/herald_of_silence_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/herald_of_silence_rm_a, mob_body/herald_of_silence_rm, mob_body/herald_of_silence_rm_b, mob_body/herald_of_silence_rm], attack: mob_body/herald_of_silence_rm_atk}
-      - {model: mob_body/herald_of_silence_shards_rm, at: [0, 1.5, 0], scale: 1.0, spin: 24}
+      #<herald_of_silence:parts> tools/pack/art/mob_herald.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/herald_of_silence_legs_rm, at: [0.0, 0.4203, 0.0149], scale: 0.384, walk: [mob_body/herald_of_silence_legs_rm_a, mob_body/herald_of_silence_legs_rm, mob_body/herald_of_silence_legs_rm_b, mob_body/herald_of_silence_legs_rm], attack: mob_body/herald_of_silence_legs_rm_atk}
+      - {model: mob_body/herald_of_silence_belfry_rm, at: [0.0, 1.1529, 0.1272], scale: 0.4294, walk: [mob_body/herald_of_silence_belfry_rm_a, mob_body/herald_of_silence_belfry_rm, mob_body/herald_of_silence_belfry_rm_b, mob_body/herald_of_silence_belfry_rm], attack: mob_body/herald_of_silence_belfry_rm_atk}
+      - {model: mob_body/herald_of_silence_bell_rm, at: [-0.0092, 1.3343, 0.0539], scale: 0.7256, walk: [mob_body/herald_of_silence_bell_rm_a, mob_body/herald_of_silence_bell_rm, mob_body/herald_of_silence_bell_rm_b, mob_body/herald_of_silence_bell_rm], attack: mob_body/herald_of_silence_bell_rm_atk}
+      - {model: mob_body/herald_of_silence_spire_rm, at: [0.0, 2.162, 0.1581], scale: 0.4119, walk: [mob_body/herald_of_silence_spire_rm_a, mob_body/herald_of_silence_spire_rm, mob_body/herald_of_silence_spire_rm_b, mob_body/herald_of_silence_spire_rm], attack: mob_body/herald_of_silence_spire_rm_atk}
+      - {model: mob_body/herald_of_silence_armr_rm, at: [0.5059, 1.4256, 0.4753], scale: 1.0246, walk: [mob_body/herald_of_silence_armr_rm_a, mob_body/herald_of_silence_armr_rm, mob_body/herald_of_silence_armr_rm_b, mob_body/herald_of_silence_armr_rm], attack: mob_body/herald_of_silence_armr_rm_atk}
+      - {model: mob_body/herald_of_silence_arml_rm, at: [-0.4701, 1.4256, 0.4753], scale: 1.0246, walk: [mob_body/herald_of_silence_arml_rm_a, mob_body/herald_of_silence_arml_rm, mob_body/herald_of_silence_arml_rm_b, mob_body/herald_of_silence_arml_rm], attack: mob_body/herald_of_silence_arml_rm_atk}
+      #</herald_of_silence:parts>
   color: mythic
   loot: world_boss
   gold: [500, 900]
@@ -44,21 +50,40 @@ herald_of_silence:
     intro: "종을 울린 게 너희냐. 왕께서 얼굴을 기억해 두라 하셨다."
     phases:
       - at: 1.0
+        frames:
+          #<herald_of_silence:frames1>
+          - {cast: mob_body/herald_of_silence_legs_rm_cast}
+          - {cast: mob_body/herald_of_silence_belfry_rm_cast}
+          - {cast: mob_body/herald_of_silence_bell_rm_cast}
+          - {cast: mob_body/herald_of_silence_spire_rm_cast}
+          - {cast: mob_body/herald_of_silence_armr_rm_cast}
+          - {cast: mob_body/herald_of_silence_arml_rm_cast}
+          #</herald_of_silence:frames1>
         abilities:
-          - {id: toll_fall, type: leap_slam, element: void, cooldown: 12, cast: 1.5, radius: 6, coefficient: 2.0, knockback: 1.2, range: [5, 24]}
-          - {id: dead_peal, type: aoe_pulse, element: void, cooldown: 14, cast: 1.6, radius: 8, coefficient: 1.6, knockback: 0.8, effect: {id: silence, seconds: 1.5}}
+          - {id: folded_wall, type: signature, script: fold, cooldown: 24, initial_cooldown: 14, cast: 0.2, duration: 7}
+          - {id: town_wall, type: signature, script: rampart, cooldown: 19, initial_cooldown: 7, cast: 0.2, length: 15, width: 1.6, duration: 9, coefficient: 1.8, knockback: 0.6}
+          - {id: unheard_toll, type: signature, script: toll, element: void, cooldown: 14, initial_cooldown: 3, cast: 0.2, radius: 14, coefficient: 1.7, effect: {id: silence, seconds: 1.5}}
+          - {id: loose_courses, type: signature, script: stones, cooldown: 11, cast: 0.2, count: 6, radius: 2.4, coefficient: 1.3, knockback: 0.3}
       - at: 0.66
         say: "왕께서 전하신다. 더는 울리지 마라."
         transition: 2.0
+        frames:
+          #<herald_of_silence:frames2>
+          - {model: mob_body/herald_of_silence_legs_rm_p2, walk: [mob_body/herald_of_silence_legs_rm_p2_a, mob_body/herald_of_silence_legs_rm_p2, mob_body/herald_of_silence_legs_rm_p2_b, mob_body/herald_of_silence_legs_rm_p2], attack: mob_body/herald_of_silence_legs_rm_p2_atk, cast: mob_body/herald_of_silence_legs_rm_p2_cast}
+          - {model: mob_body/herald_of_silence_belfry_rm_p2, walk: [mob_body/herald_of_silence_belfry_rm_p2_a, mob_body/herald_of_silence_belfry_rm_p2, mob_body/herald_of_silence_belfry_rm_p2_b, mob_body/herald_of_silence_belfry_rm_p2], attack: mob_body/herald_of_silence_belfry_rm_p2_atk, cast: mob_body/herald_of_silence_belfry_rm_p2_cast}
+          - {model: mob_body/herald_of_silence_bell_rm_p2, walk: [mob_body/herald_of_silence_bell_rm_p2_a, mob_body/herald_of_silence_bell_rm_p2, mob_body/herald_of_silence_bell_rm_p2_b, mob_body/herald_of_silence_bell_rm_p2], attack: mob_body/herald_of_silence_bell_rm_p2_atk, cast: mob_body/herald_of_silence_bell_rm_p2_cast}
+          - {model: mob_body/herald_of_silence_spire_rm_p2, walk: [mob_body/herald_of_silence_spire_rm_p2_a, mob_body/herald_of_silence_spire_rm_p2, mob_body/herald_of_silence_spire_rm_p2_b, mob_body/herald_of_silence_spire_rm_p2], attack: mob_body/herald_of_silence_spire_rm_p2_atk, cast: mob_body/herald_of_silence_spire_rm_p2_cast}
+          - {model: mob_body/herald_of_silence_armr_rm_p2, walk: [mob_body/herald_of_silence_armr_rm_p2_a, mob_body/herald_of_silence_armr_rm_p2, mob_body/herald_of_silence_armr_rm_p2_b, mob_body/herald_of_silence_armr_rm_p2], attack: mob_body/herald_of_silence_armr_rm_p2_atk, cast: mob_body/herald_of_silence_armr_rm_p2_cast}
+          - {model: mob_body/herald_of_silence_arml_rm_p2, walk: [mob_body/herald_of_silence_arml_rm_p2_a, mob_body/herald_of_silence_arml_rm_p2, mob_body/herald_of_silence_arml_rm_p2_b, mob_body/herald_of_silence_arml_rm_p2], attack: mob_body/herald_of_silence_arml_rm_p2_atk, cast: mob_body/herald_of_silence_arml_rm_p2_cast}
+          #</herald_of_silence:frames2>
         abilities:
           - {id: hush_beam, type: beam, element: void, cooldown: 11, cast: 1.6, length: 28, width: 1.2, coefficient: 2.4, duration: 2.0, interval: 0.25}
-          - {id: echo_swarm, type: summon, summon: hush_echo, count: 4, max_summons: 6, cooldown: 26, cast: 1.5}
+          - {id: stones_let_go, type: signature, script: scatter, cooldown: 23, initial_cooldown: 12, cast: 0.2, length: 20, width: 1.1, coefficient: 1.6, knockback: 0.8}
       - at: 0.33
         say: "들리지 않으면 아프지도 않다. 왕께서 그러셨다."
         transition: 2.5
         damage_bonus: 0.2
         abilities:
-          - {id: silent_shell, type: shield_phase, summon: hush_echo, count: 4, duration: 30, cast: 1.5}
           - {id: grave_of_sound, type: ground_zone, element: void, cooldown: 9, cast: 1.3, radius: 6, duration: 10, interval: 0.5, coefficient: 0.5, effect: {id: silence, seconds: 1.5}}
           - {id: last_toll, type: enrage, damage_bonus: 0.4, speed_bonus: 0.15, hp_below: 0.15}
   lore:
@@ -76,7 +101,7 @@ sawmill_ox:
   hp: 1.1
   damage: 1.0
   defense: 1.3
-  scale: 2.2
+  scale: 3.4
   speed: 0.85
   codex: construct
   color: mythic
@@ -97,30 +122,46 @@ sawmill_ox:
     bar: {color: yellow, overlay: notched_20}
     intro: "*숲 안쪽에서 교대 종이 한 번 울린다. 이백 년 만이다. 쇠 짐승이 굴뚝 두 개로 숨을 내쉰다."
     phases:
-      # 1단계: 톱날 붐이 두 갈래로 돈다(사이로 빠지거나 끝 밖으로). 통나무 끌기 돌진, 톱밥 일제 사격
+      # 1단계: 톱날 붐이 두 갈래로 돈다(사이로 빠지거나 끝 밖으로). 통나무 끌기 돌진, 썰매 휘두르기, 구르는 통나무. 압력은 늘 오른다
       - at: 1.0
         frames:
-          - {cast: mob_body/sawmill_ox_rm_cast}
+          #<sawmill_ox:frames1>
+          - {cast: mob_body/sawmill_ox_trunk_rm_cast}
+          - {cast: mob_body/sawmill_ox_head_rm_cast}
+          - {cast: mob_body/sawmill_ox_saw_rm_cast}
+          - {cast: mob_body/sawmill_ox_fore_rm_cast}
+          - {cast: mob_body/sawmill_ox_hind_rm_cast}
+          - {cast: mob_body/sawmill_ox_sled_rm_cast}
+          #</sawmill_ox:frames1>
         abilities:
           - {id: saw_sweep, type: beam, element: physical, count: 2, sweep: 50, cooldown: 16, cast: 1.8, length: 13, width: 1.0, coefficient: 1.6, duration: 4.0, interval: 0.25}
-          - {id: log_drag, type: charge, element: physical, cooldown: 13, cast: 1.4, length: 22, width: 2.0, speed: 1.2, coefficient: 2.0, knockback: 1.4, range: [6, 26]}
-          - {id: chip_spray, type: projectile_volley, projectile: arrow, element: physical, count: 7, spread: 70, speed: 1.3, cooldown: 9, cast: 1.0, coefficient: 0.6}
-      # 2단계: 굴뚝 검댕이 사람마다 떨어지고, 보일러가 터지듯 밀어낸다. 교대 인부가 온다
+          - {id: log_drag, type: signature, script: run, cooldown: 13, initial_cooldown: 4, cast: 0.2, length: 24, width: 2.0, count: 1, coefficient: 1.9, knockback: 1.2}
+          - {id: sled_swing, type: signature, script: sled, cooldown: 10, cast: 0.2, length: 11, width: 1.6, coefficient: 1.6, knockback: 1.0}
+          - {id: loose_logs, type: signature, script: logs, cooldown: 17, initial_cooldown: 9, cast: 0.2, length: 18, width: 1.3, count: 4, coefficient: 1.4, knockback: 0.7}
+      # 2단계: 멈추는 장치가 떨어져 그루터기에 박을 때까지 달린다. 왼쪽 화실 문이 열린다. 교대 인부가 온다
       - at: 0.66
         say: "*굴뚝 두 개가 한꺼번에 검은 연기를 토한다. 어디선가 교대 종이 두 번 울린다."
         transition: 2.0
         damage_bonus: 0.1
+        frames:
+          #<sawmill_ox:frames2>
+          - {model: mob_body/sawmill_ox_trunk_rm_p2, walk: [mob_body/sawmill_ox_trunk_rm_p2_a, mob_body/sawmill_ox_trunk_rm_p2, mob_body/sawmill_ox_trunk_rm_p2_b, mob_body/sawmill_ox_trunk_rm_p2], attack: mob_body/sawmill_ox_trunk_rm_p2_atk, cast: mob_body/sawmill_ox_trunk_rm_p2_cast}
+          - {model: mob_body/sawmill_ox_head_rm_p2, walk: [mob_body/sawmill_ox_head_rm_p2_a, mob_body/sawmill_ox_head_rm_p2, mob_body/sawmill_ox_head_rm_p2_b, mob_body/sawmill_ox_head_rm_p2], attack: mob_body/sawmill_ox_head_rm_p2_atk, cast: mob_body/sawmill_ox_head_rm_p2_cast}
+          - {model: mob_body/sawmill_ox_saw_rm_p2, walk: [mob_body/sawmill_ox_saw_rm_p2_a, mob_body/sawmill_ox_saw_rm_p2, mob_body/sawmill_ox_saw_rm_p2_b, mob_body/sawmill_ox_saw_rm_p2], attack: mob_body/sawmill_ox_saw_rm_p2_atk, cast: mob_body/sawmill_ox_saw_rm_p2_cast}
+          - {model: mob_body/sawmill_ox_fore_rm_p2, walk: [mob_body/sawmill_ox_fore_rm_p2_a, mob_body/sawmill_ox_fore_rm_p2, mob_body/sawmill_ox_fore_rm_p2_b, mob_body/sawmill_ox_fore_rm_p2], attack: mob_body/sawmill_ox_fore_rm_p2_atk, cast: mob_body/sawmill_ox_fore_rm_p2_cast}
+          - {model: mob_body/sawmill_ox_hind_rm_p2, walk: [mob_body/sawmill_ox_hind_rm_p2_a, mob_body/sawmill_ox_hind_rm_p2, mob_body/sawmill_ox_hind_rm_p2_b, mob_body/sawmill_ox_hind_rm_p2], attack: mob_body/sawmill_ox_hind_rm_p2_atk, cast: mob_body/sawmill_ox_hind_rm_p2_cast}
+          - {model: mob_body/sawmill_ox_sled_rm_p2, walk: [mob_body/sawmill_ox_sled_rm_p2_a, mob_body/sawmill_ox_sled_rm_p2, mob_body/sawmill_ox_sled_rm_p2_b, mob_body/sawmill_ox_sled_rm_p2], attack: mob_body/sawmill_ox_sled_rm_p2_atk, cast: mob_body/sawmill_ox_sled_rm_p2_cast}
+          #</sawmill_ox:frames2>
         abilities:
           - {id: soot_fall, type: ground_zone, element: fire, count: 4, cooldown: 15, cast: 1.4, radius: 3.5, duration: 9, interval: 0.5, coefficient: 0.4, range: [0, 32], effect: {id: burn, seconds: 3}}
-          - {id: boiler_blow, type: aoe_pulse, element: fire, cooldown: 18, cast: 1.8, radius: 9, coefficient: 1.8, knockback: 1.4}
+          - {id: no_brake, type: signature, script: run, cooldown: 24, initial_cooldown: 4, cast: 0.2, length: 26, width: 2.0, count: 3, coefficient: 1.9, knockback: 1.2, priority: 2}
+          - {id: open_furnace, type: signature, script: furnace, element: fire, cooldown: 12, cast: 0.2, length: 12, width: 1.8, coefficient: 1.5, effect: {id: burn, seconds: 3}}
           - {id: shift_crew, type: summon, summon: rusted_logger, count: 3, max_summons: 4, cooldown: 32, cast: 1.5}
       # 3단계: 야간 작업. 톱날 넷이 거꾸로 돈다
       - at: 0.33
         say: "*압력계 바늘이 빨간 칸을 넘어간다. 황소가 멈추지 않는다. 야간 작업이다."
         transition: 2.5
         damage_bonus: 0.2
-        frames:
-          - {model: mob_body/sawmill_ox_rm_p3, walk: [mob_body/sawmill_ox_rm_p3_a, mob_body/sawmill_ox_rm_p3, mob_body/sawmill_ox_rm_p3_b, mob_body/sawmill_ox_rm_p3], attack: mob_body/sawmill_ox_rm_p3_atk}
         abilities:
           - {id: night_shift, type: beam, element: physical, count: 4, sweep: -40, cooldown: 20, cast: 2.0, length: 15, width: 1.1, coefficient: 1.5, duration: 5.0, interval: 0.25}
           - {id: overtime, type: enrage, damage_bonus: 0.35, speed_bonus: 0.15, hp_below: 0.15}
@@ -132,9 +173,16 @@ sawmill_ox:
   body:
     plate_lift: 0.6
     hide_base: true
-    shadow: 1.2
+    shadow: 2.0
     parts:
-      - {model: mob_body/sawmill_ox_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/sawmill_ox_rm_a, mob_body/sawmill_ox_rm, mob_body/sawmill_ox_rm_b, mob_body/sawmill_ox_rm], attack: mob_body/sawmill_ox_rm_atk}
+      #<sawmill_ox:parts> tools/pack/art/mob_ox.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/sawmill_ox_trunk_rm, at: [-0.1166, 1.188, 0.0399], scale: 0.7725, walk: [mob_body/sawmill_ox_trunk_rm_a, mob_body/sawmill_ox_trunk_rm, mob_body/sawmill_ox_trunk_rm_b, mob_body/sawmill_ox_trunk_rm], attack: mob_body/sawmill_ox_trunk_rm_atk}
+      - {model: mob_body/sawmill_ox_head_rm, at: [0.0, 1.3224, 1.1901], scale: 0.5901, walk: [mob_body/sawmill_ox_head_rm_a, mob_body/sawmill_ox_head_rm, mob_body/sawmill_ox_head_rm_b, mob_body/sawmill_ox_head_rm], attack: mob_body/sawmill_ox_head_rm_atk}
+      - {model: mob_body/sawmill_ox_saw_rm, at: [0.0, 1.5008, 1.6544], scale: 0.941, walk: [mob_body/sawmill_ox_saw_rm_a, mob_body/sawmill_ox_saw_rm, mob_body/sawmill_ox_saw_rm_b, mob_body/sawmill_ox_saw_rm], attack: mob_body/sawmill_ox_saw_rm_atk}
+      - {model: mob_body/sawmill_ox_fore_rm, at: [0.0, 0.7645, 0.4844], scale: 0.531, walk: [mob_body/sawmill_ox_fore_rm_a, mob_body/sawmill_ox_fore_rm, mob_body/sawmill_ox_fore_rm_b, mob_body/sawmill_ox_fore_rm], attack: mob_body/sawmill_ox_fore_rm_atk}
+      - {model: mob_body/sawmill_ox_hind_rm, at: [0.0, 0.6081, -0.7665], scale: 0.4744, walk: [mob_body/sawmill_ox_hind_rm_a, mob_body/sawmill_ox_hind_rm, mob_body/sawmill_ox_hind_rm_b, mob_body/sawmill_ox_hind_rm], attack: mob_body/sawmill_ox_hind_rm_atk}
+      - {model: mob_body/sawmill_ox_sled_rm, at: [-0.0455, 0.6773, -1.4441], scale: 0.6568, walk: [mob_body/sawmill_ox_sled_rm_a, mob_body/sawmill_ox_sled_rm, mob_body/sawmill_ox_sled_rm_b, mob_body/sawmill_ox_sled_rm], attack: mob_body/sawmill_ox_sled_rm_atk}
+      #</sawmill_ox:parts>
 dune_whale:
   name: 모래고래 큰등
   entity: ravager
@@ -167,19 +215,36 @@ dune_whale:
     bar: {color: yellow, overlay: notched_20}
     intro: "*사구 하나가 움직인다. 모래가 흘러내리고 그 밑에서 유리 가시가 줄지어 올라온다."
     phases:
-      # 1단계: 서 있는 사람마다 발밑 모래가 꺼진다(흩어져 피한다). 솟구쳐 덮치기, 유리 가시 뿜기
+      # 1단계: 모래 밑으로 들어가 등줄기만 보이다가 솟구친 뒤 20초 엎드린다. 그동안 꼬리 쪽으로 등에 올라 유리 가시를 부순다
       - at: 1.0
         frames:
-          - {cast: mob_body/dune_whale_rm_cast}
+          #<dune_whale:frames1>
+          - {cast: mob_body/dune_whale_skull_rm_cast}
+          - {cast: mob_body/dune_whale_jaw_rm_cast}
+          - {cast: mob_body/dune_whale_chest_rm_cast}
+          - {cast: mob_body/dune_whale_mid_rm_cast}
+          - {cast: mob_body/dune_whale_aft_rm_cast}
+          - {cast: mob_body/dune_whale_fluke_rm_cast}
+          #</dune_whale:frames1>
         abilities:
           - {id: sinkholes, type: ground_zone, element: physical, count: 6, cooldown: 14, cast: 1.6, radius: 3.0, duration: 8, interval: 0.5, coefficient: 0.45, range: [0, 34], effect: {id: chill, seconds: 2}}
-          - {id: breach, type: leap_slam, element: physical, cooldown: 16, cast: 1.8, radius: 7, coefficient: 2.2, knockback: 1.4, range: [8, 28]}
-          - {id: glass_spout, type: projectile_volley, projectile: orb, model: mob/orb_prism, element: lightning, count: 8, spread: 120, speed: 0.7, cooldown: 9, cast: 1.0, coefficient: 0.7}
+          - {id: breach, type: signature, script: dive, cooldown: 40, initial_cooldown: 9, cast: 0.6, radius: 6.5, coefficient: 2.1, knockback: 1.3, priority: 2}
+          - {id: sand_rings, type: signature, script: wave, cooldown: 13, initial_cooldown: 3, cast: 0.3, coefficient: 1.5, knockback: 0.7}
+          - {id: glass_lightning, type: signature, script: arcs, element: lightning, cooldown: 12, cast: 0.3, width: 0.9, coefficient: 1.4}
       # 2단계: 모래 밑으로 미끄러지는 돌진, 따라붙는 자칼 떼
       - at: 0.6
         say: "*큰등이 모래 밑으로 반쯤 가라앉는다. 사구 전체가 한숨 쉬듯 내려앉는다."
         transition: 2.0
         damage_bonus: 0.1
+        frames:
+          #<dune_whale:frames2>
+          - {model: mob_body/dune_whale_skull_rm_p2, walk: [mob_body/dune_whale_skull_rm_p2_a, mob_body/dune_whale_skull_rm_p2, mob_body/dune_whale_skull_rm_p2_b, mob_body/dune_whale_skull_rm_p2], attack: mob_body/dune_whale_skull_rm_p2_atk, cast: mob_body/dune_whale_skull_rm_p2_cast}
+          - {model: mob_body/dune_whale_jaw_rm_p2, walk: [mob_body/dune_whale_jaw_rm_p2_a, mob_body/dune_whale_jaw_rm_p2, mob_body/dune_whale_jaw_rm_p2_b, mob_body/dune_whale_jaw_rm_p2], attack: mob_body/dune_whale_jaw_rm_p2_atk, cast: mob_body/dune_whale_jaw_rm_p2_cast}
+          - {model: mob_body/dune_whale_chest_rm_p2, walk: [mob_body/dune_whale_chest_rm_p2_a, mob_body/dune_whale_chest_rm_p2, mob_body/dune_whale_chest_rm_p2_b, mob_body/dune_whale_chest_rm_p2], attack: mob_body/dune_whale_chest_rm_p2_atk, cast: mob_body/dune_whale_chest_rm_p2_cast}
+          - {model: mob_body/dune_whale_mid_rm_p2, walk: [mob_body/dune_whale_mid_rm_p2_a, mob_body/dune_whale_mid_rm_p2, mob_body/dune_whale_mid_rm_p2_b, mob_body/dune_whale_mid_rm_p2], attack: mob_body/dune_whale_mid_rm_p2_atk, cast: mob_body/dune_whale_mid_rm_p2_cast}
+          - {model: mob_body/dune_whale_aft_rm_p2, walk: [mob_body/dune_whale_aft_rm_p2_a, mob_body/dune_whale_aft_rm_p2, mob_body/dune_whale_aft_rm_p2_b, mob_body/dune_whale_aft_rm_p2], attack: mob_body/dune_whale_aft_rm_p2_atk, cast: mob_body/dune_whale_aft_rm_p2_cast}
+          - {model: mob_body/dune_whale_fluke_rm_p2, walk: [mob_body/dune_whale_fluke_rm_p2_a, mob_body/dune_whale_fluke_rm_p2, mob_body/dune_whale_fluke_rm_p2_b, mob_body/dune_whale_fluke_rm_p2], attack: mob_body/dune_whale_fluke_rm_p2_atk, cast: mob_body/dune_whale_fluke_rm_p2_cast}
+          #</dune_whale:frames2>
         abilities:
           - {id: dune_wake, type: charge, element: physical, cooldown: 14, cast: 1.6, length: 26, width: 2.6, speed: 1.3, coefficient: 2.0, knockback: 1.6, range: [6, 30]}
           - {id: jackal_pack, type: summon, summon: glass_jackal, count: 4, max_summons: 6, cooldown: 30, cast: 1.5}
@@ -188,11 +253,8 @@ dune_whale:
         say: "*등의 유리 가시가 하나씩 금 가며 빛난다. 대상들이 말하던 큰등 우는 소리가 이거다."
         transition: 2.5
         damage_bonus: 0.2
-        frames:
-          - {model: mob_body/dune_whale_rm_p3, walk: [mob_body/dune_whale_rm_p3_a, mob_body/dune_whale_rm_p3, mob_body/dune_whale_rm_p3_b, mob_body/dune_whale_rm_p3], attack: mob_body/dune_whale_rm_p3_atk}
         abilities:
           - {id: salt_collapse, type: ground_zone, element: lightning, count: 8, cooldown: 12, cast: 1.6, radius: 3.5, duration: 7, interval: 0.5, coefficient: 0.55, range: [0, 34]}
-          - {id: deep_breach, type: leap_slam, element: physical, cooldown: 18, cast: 2.2, radius: 9, coefficient: 2.6, knockback: 1.6, range: [6, 30]}
           - {id: last_breath, type: enrage, damage_bonus: 0.35, speed_bonus: 0.1, hp_below: 0.15}
   lore:
     - "대상들이 움직이는 사구라고 부르며 돌아가던 것. 종이 울린 날 모래가 흘러내려 등이 드러났다. 등줄기에 박힌 유리 가시는 오래 묵은 번개 자국이다."
@@ -200,11 +262,18 @@ dune_whale:
 
 # ---------------------------------------------------------------- 잿빛 늪: 나루 두루미
   body:
-    plate_lift: 0.4
+    plate_lift: 0.7
     hide_base: true
-    shadow: 1.4
+    shadow: 2.2
     parts:
-      - {model: mob_body/dune_whale_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/dune_whale_rm_a, mob_body/dune_whale_rm, mob_body/dune_whale_rm_b, mob_body/dune_whale_rm], attack: mob_body/dune_whale_rm_atk}
+      #<dune_whale:parts> tools/pack/art/mob_whale.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/dune_whale_skull_rm, at: [0.0, 2.1045, 0.6235], scale: 1.8684, walk: [mob_body/dune_whale_skull_rm_a, mob_body/dune_whale_skull_rm, mob_body/dune_whale_skull_rm_b, mob_body/dune_whale_skull_rm], attack: mob_body/dune_whale_skull_rm_atk}
+      - {model: mob_body/dune_whale_jaw_rm, at: [0.0, 0.8519, 0.8852], scale: 1.3641, walk: [mob_body/dune_whale_jaw_rm_a, mob_body/dune_whale_jaw_rm, mob_body/dune_whale_jaw_rm_b, mob_body/dune_whale_jaw_rm], attack: mob_body/dune_whale_jaw_rm_atk}
+      - {model: mob_body/dune_whale_chest_rm, at: [0.0, 0.8443, -0.9182], scale: 1.6733, walk: [mob_body/dune_whale_chest_rm_a, mob_body/dune_whale_chest_rm, mob_body/dune_whale_chest_rm_b, mob_body/dune_whale_chest_rm], attack: mob_body/dune_whale_chest_rm_atk}
+      - {model: mob_body/dune_whale_mid_rm, at: [0.0, 0.1217, -2.0189], scale: 1.1766, walk: [mob_body/dune_whale_mid_rm_a, mob_body/dune_whale_mid_rm, mob_body/dune_whale_mid_rm_b, mob_body/dune_whale_mid_rm], attack: mob_body/dune_whale_mid_rm_atk}
+      - {model: mob_body/dune_whale_aft_rm, at: [0.0, -0.0752, -2.8831], scale: 1.2055, walk: [mob_body/dune_whale_aft_rm_a, mob_body/dune_whale_aft_rm, mob_body/dune_whale_aft_rm_b, mob_body/dune_whale_aft_rm], attack: mob_body/dune_whale_aft_rm_atk}
+      - {model: mob_body/dune_whale_fluke_rm, at: [0.0, -0.6016, -4.5449], scale: 1.4833, walk: [mob_body/dune_whale_fluke_rm_a, mob_body/dune_whale_fluke_rm, mob_body/dune_whale_fluke_rm_b, mob_body/dune_whale_fluke_rm], attack: mob_body/dune_whale_fluke_rm_atk}
+      #</dune_whale:parts>
 ferry_crane:
   name: 나루 두루미
   entity: iron_golem
@@ -239,7 +308,13 @@ ferry_crane:
       # 1단계: 날갯바람은 밖으로 피하고, 물결 고리는 다리 밑으로 들어가 피한다. 부리 찌르기
       - at: 1.0
         frames:
-          - {cast: mob_body/ferry_crane_rm_cast}
+          #<ferry_crane:frames1>
+          - {cast: mob_body/ferry_crane_body_rm_cast}
+          - {cast: mob_body/ferry_crane_neck_rm_cast}
+          - {cast: mob_body/ferry_crane_legs_rm_cast}
+          - {cast: mob_body/ferry_crane_wingr_rm_cast}
+          - {cast: mob_body/ferry_crane_wingl_rm_cast}
+          #</ferry_crane:frames1>
         abilities:
           - {id: wing_gust, type: aoe_pulse, element: physical, cooldown: 13, cast: 1.6, radius: 8, coefficient: 1.6, knockback: 1.6}
           - {id: still_water, type: aoe_pulse, element: frost, cooldown: 15, cast: 2.0, radius: 16, inner: 4.5, coefficient: 1.8, knockback: 0.4, effect: {id: chill, seconds: 3}}
@@ -249,6 +324,14 @@ ferry_crane:
         say: "*두루미가 한쪽 다리를 들고 선다. 나루 쪽에서 등불 하나가 꺼진다."
         transition: 2.0
         damage_bonus: 0.1
+        frames:
+          #<ferry_crane:frames2>
+          - {model: mob_body/ferry_crane_body_rm_p2, walk: [mob_body/ferry_crane_body_rm_p2_a, mob_body/ferry_crane_body_rm_p2, mob_body/ferry_crane_body_rm_p2_b, mob_body/ferry_crane_body_rm_p2], attack: mob_body/ferry_crane_body_rm_p2_atk, cast: mob_body/ferry_crane_body_rm_p2_cast}
+          - {model: mob_body/ferry_crane_neck_rm_p2, walk: [mob_body/ferry_crane_neck_rm_p2_a, mob_body/ferry_crane_neck_rm_p2, mob_body/ferry_crane_neck_rm_p2_b, mob_body/ferry_crane_neck_rm_p2], attack: mob_body/ferry_crane_neck_rm_p2_atk, cast: mob_body/ferry_crane_neck_rm_p2_cast}
+          - {model: mob_body/ferry_crane_legs_rm_p2, walk: [mob_body/ferry_crane_legs_rm_p2_a, mob_body/ferry_crane_legs_rm_p2, mob_body/ferry_crane_legs_rm_p2_b, mob_body/ferry_crane_legs_rm_p2], attack: mob_body/ferry_crane_legs_rm_p2_atk, cast: mob_body/ferry_crane_legs_rm_p2_cast}
+          - {model: mob_body/ferry_crane_wingr_rm_p2, walk: [mob_body/ferry_crane_wingr_rm_p2_a, mob_body/ferry_crane_wingr_rm_p2, mob_body/ferry_crane_wingr_rm_p2_b, mob_body/ferry_crane_wingr_rm_p2], attack: mob_body/ferry_crane_wingr_rm_p2_atk, cast: mob_body/ferry_crane_wingr_rm_p2_cast}
+          - {model: mob_body/ferry_crane_wingl_rm_p2, walk: [mob_body/ferry_crane_wingl_rm_p2_a, mob_body/ferry_crane_wingl_rm_p2, mob_body/ferry_crane_wingl_rm_p2_b, mob_body/ferry_crane_wingl_rm_p2], attack: mob_body/ferry_crane_wingl_rm_p2_atk, cast: mob_body/ferry_crane_wingl_rm_p2_cast}
+          #</ferry_crane:frames2>
         abilities:
           - {id: ash_shake, type: ground_zone, element: fire, count: 3, cooldown: 14, cast: 1.3, radius: 3.0, duration: 8, interval: 0.5, coefficient: 0.4, range: [0, 30], effect: {id: burn, seconds: 3}}
           - {id: crow_flock, type: summon, summon: ash_crow, count: 4, max_summons: 6, cooldown: 28, cast: 1.5}
@@ -257,8 +340,6 @@ ferry_crane:
         say: "*날개 끝의 재가 불씨처럼 일어난다. 저건 뱃삯을 안 낸다던 모르 말이 맞다."
         transition: 2.5
         damage_bonus: 0.2
-        frames:
-          - {model: mob_body/ferry_crane_rm_p3, walk: [mob_body/ferry_crane_rm_p3_a, mob_body/ferry_crane_rm_p3, mob_body/ferry_crane_rm_p3_b, mob_body/ferry_crane_rm_p3], attack: mob_body/ferry_crane_rm_p3_atk}
         abilities:
           - {id: full_tide, type: aoe_pulse, element: frost, cooldown: 14, cast: 2.2, radius: 18, inner: 5, coefficient: 2.4, knockback: 0.4, effect: {id: chill, seconds: 3}}
           - {id: wing_storm, type: aoe_pulse, element: fire, cooldown: 12, cast: 1.6, radius: 10, coefficient: 2.0, knockback: 1.8}
@@ -271,9 +352,15 @@ ferry_crane:
   body:
     plate_lift: 0.4
     hide_base: true
-    shadow: 0.9
+    shadow: 1.1
     parts:
-      - {model: mob_body/ferry_crane_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/ferry_crane_rm_a, mob_body/ferry_crane_rm, mob_body/ferry_crane_rm_b, mob_body/ferry_crane_rm], attack: mob_body/ferry_crane_rm_atk}
+      #<ferry_crane:parts> tools/pack/art/mob_crane.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/ferry_crane_body_rm, at: [0.0, 1.3203, 0.0965], scale: 0.6809, walk: [mob_body/ferry_crane_body_rm_a, mob_body/ferry_crane_body_rm, mob_body/ferry_crane_body_rm_b, mob_body/ferry_crane_body_rm], attack: mob_body/ferry_crane_body_rm_atk}
+      - {model: mob_body/ferry_crane_neck_rm, at: [0.0, 1.7659, 0.974], scale: 0.9743, walk: [mob_body/ferry_crane_neck_rm_a, mob_body/ferry_crane_neck_rm, mob_body/ferry_crane_neck_rm_b, mob_body/ferry_crane_neck_rm], attack: mob_body/ferry_crane_neck_rm_atk}
+      - {model: mob_body/ferry_crane_legs_rm, at: [-0.0014, 0.6359, 0.1117], scale: 0.6203, walk: [mob_body/ferry_crane_legs_rm_a, mob_body/ferry_crane_legs_rm, mob_body/ferry_crane_legs_rm_b, mob_body/ferry_crane_legs_rm], attack: mob_body/ferry_crane_legs_rm_atk}
+      - {model: mob_body/ferry_crane_wingr_rm, at: [1.3172, 1.8668, 0.4303], scale: 1.0421, walk: [mob_body/ferry_crane_wingr_rm_a, mob_body/ferry_crane_wingr_rm, mob_body/ferry_crane_wingr_rm_b, mob_body/ferry_crane_wingr_rm], attack: mob_body/ferry_crane_wingr_rm_atk}
+      - {model: mob_body/ferry_crane_wingl_rm, at: [-1.3333, 1.8668, 0.427], scale: 1.0421, walk: [mob_body/ferry_crane_wingl_rm_a, mob_body/ferry_crane_wingl_rm, mob_body/ferry_crane_wingl_rm_b, mob_body/ferry_crane_wingl_rm], attack: mob_body/ferry_crane_wingl_rm_atk}
+      #</ferry_crane:parts>
 pit_catcher:
   name: 받는 놈
   entity: iron_golem
@@ -342,3 +429,42 @@ pit_catcher:
     shadow: 1.2
     parts:
       - {model: mob_body/pit_catcher_rm, at: [0, 1.5, 0], scale: 1, walk: [mob_body/pit_catcher_rm_a, mob_body/pit_catcher_rm, mob_body/pit_catcher_rm_b, mob_body/pit_catcher_rm], attack: mob_body/pit_catcher_rm_atk}
+
+# ---------------------------------------------------------------- 큰등이 모래 밑으로 다닐 때의 등줄기, 엎드렸을 때 밟고 치는 등
+dune_whale_ridge:
+  name: 큰등의 등줄기
+  tags: [summoned]
+  entity: ravager
+  move: lumber
+  level: [100, 100]
+  weakness: frost
+  scale: 2.4
+  body:
+    hide_base: true
+    shadow: 0.5
+    plate_lift: 0
+    parts:
+      #<dune_whale_ridge:parts> tools/pack/art/mob_whale.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/dune_whale_ridge_rm, at: [0.0, 0.2786, -1.1261], scale: 1.8319, walk: [mob_body/dune_whale_ridge_rm_a, mob_body/dune_whale_ridge_rm, mob_body/dune_whale_ridge_rm_b, mob_body/dune_whale_ridge_rm], attack: mob_body/dune_whale_ridge_rm_atk}
+      #</dune_whale_ridge:parts>
+  loot: world_boss_dune_whale
+  lore:
+    - "모래 위로 유리 가시만 줄지어 지나간다. 그 밑에 스무 걸음짜리 몸이 있다."
+
+dune_whale_back:
+  name: 큰등의 등
+  tags: [summoned]
+  nameplate: false
+  entity: shulker
+  level: [100, 100]
+  weakness: frost
+  resist: {lightning: 0.85, physical: 0.85}
+  hp: 1.0
+  defense: 1.1
+  scale: 3.0
+  speed: 0
+  loot: world_boss_dune_whale
+  sounds:
+    hurt: {sound: resona:mob.behemoth.hurt, pitch: 0.6}
+  lore:
+    - "엎드린 큰등의 등은 단단하게 눌린 모래다. 대상 하나가 그 위에서 이틀을 잤다고 한다."

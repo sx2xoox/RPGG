@@ -618,89 +618,6 @@ def tendril_mass():
     return b
 
 
-# ================================================================================================ devourer amur
-def amur():
-    """Boss: the pit's owner, half risen out of the floor - a wide low back of deep-stone plates crusted with
-    stalagmites and amethyst clusters, the whole front one huge round maw ringed with three circles of teeth and a
-    violet glow deep in the throat, two massive clawed forelegs; the rear sinks into a skirt of rubble. Walk:
-    forelegs heave in turn; atk: the maw gapes wider (tooth rings spread, lips peel back)."""
-    b = RBody("devourer_amur", "devourer_amur: half-buried pit mouth, tooth rings, crystal back")
-    b.k = 0.92
-    plate = mat(STONE_D, on(("up",), lambda x, y, w, h: "dye_slate.2" if x % 5 == 0 or y % 5 == 0 else None),
-                on(SIDES, lambda x, y, w, h: "dye_slate.2" if y == 0 else ("ink.0" if x % 6 == 0 else None)))
-    rubble = mat(["ink.0", "ink.1", "dye_slate.0", "dye_slate.1"], dots("dye_slate.2", 3, 2, 1, ALL, 0))
-    lip = mat(["ink.0", "vio.0", "ink.3", "vio.1"], dots("vio.2", 3, 2, 1, SIDES, 0))
-    tooth = mat(BONE, top("parch.5", 1), bottom("dye_linen.0", 1))
-    throat = mat(["vio.0", "vio.0", "vio.1", "vio.1"])
-    stal = mat(STONE, top("dye_slate.3", 1))
-    claw = mat(BONE)
-    for fr in ("main", "a", "b", "atk"):
-        b.pose(fr)
-        atk = fr == "atk"
-        ph = {"main": 0, "a": 1, "b": -1, "atk": 0}[fr]
-        heave = 0.75 * abs(ph) + (2.0 if atk else 0.0)  # atk (§7): the whole front rears up out of the floor
-        # rubble skirt at the rear (half-buried look), low wide back
-        octo(b, 8, 18.0, 0.0, 3.0, 17.0, 11.0, rubble, "rubble")
-        octo(b, 8, 13.0, 2.0 + heave, 12.0 + heave, 14.5, 12.0, plate, "back0")
-        octo(b, 8, 13.5, 12.0 + heave, 17.0 + heave, 11.5, 9.5, plate, "back1")
-        octo(b, 8, 14.0, 17.0 + heave, 20.0 + heave, 7.5, 6.0, plate, "back2")
-        # stalagmites and crystal clusters on the back
-        for i, (x, z, hgt) in enumerate(((1.0, 16.0, 6.0), (15.0, 12.0, 5.0), (6.0, 20.0, 4.0), (12.0, 21.0, 5.5))):
-            yb = (12.0 if abs(x - 8) > 6 else 17.0) + heave
-            b.box((x - 1.25, yb, z - 1.25), (x + 1.25, yb + hgt * 0.6, z + 1.25), stal, name=f"stal{i}")
-            b.box((x - 0.6, yb + hgt * 0.6, z - 0.6), (x + 0.6, yb + hgt, z + 0.6), stal, name=f"stalt{i}")
-        for i, (x, z, hgt, lean) in enumerate(((5.0, 11.0, 8.0, ("z", 22.5)), (10.5, 10.0, 9.5, ("x", -22.5)),
-                                                (8.0, 14.0, 7.0, None), (3.5, 15.0, 5.0, ("z", 45)),
-                                                (12.5, 16.5, 6.0, ("z", -22.5)))):
-            yb = (17.0 if abs(x - 8) < 6 else 12.0) + heave
-            amethyst(b, (x, yb + 2.5, z), hgt, 2.75 if i < 3 else 2.0, lean, f"am{i}", glow=(i == 1))
-        # the maw: thick lip ring, three tooth rings, glowing throat
-        open_ = 3.25 if atk else 0.0
-        mz = -2.5 if atk else 0.0
-        my = 10.0 + heave + (1.5 if atk else 0.0)
-        R = 9.0 + open_
-        disc_xy(b, (8, my, mz + 1.5), R - 2.5, 2.0, throat, throat, "throat")
-        glowbox(b, (8, my, mz + 3.0), (3.0 + open_, 3.0 + open_, 0.2), V2, "gullet")
-        glowbox(b, (8, my, mz + 2.9), (1.5, 1.5, 0.2), V3, "gullet_c")
-        # lip ring (8 blocks round the opening)
-        for i in range(8):
-            a = i / 8 * 2 * math.pi
-            cx, cy = 8 + math.cos(a) * (R - 0.25), my + math.sin(a) * (R - 0.25)
-            b.box((cx - 2.25, max(0.0, cy - 2.25), mz - 0.5), (cx + 2.25, cy + 2.25, mz + 3.0), lip, name=f"lip{i}")
-        for ring, (rr, n, ln, zz) in enumerate(((R - 2.0, 12, 2.5, mz - 0.25), (R - 4.0, 10, 2.0, mz + 0.75), (R - 5.75, 8, 1.5, mz + 1.75))):
-            for i in range(n):
-                a = (i + 0.5 * ring) / n * 2 * math.pi
-                cx, cy = 8 + math.cos(a) * rr, my + math.sin(a) * rr
-                tip = (8 + math.cos(a) * (rr - ln), my + math.sin(a) * (rr - ln), zz - (0.75 if atk else 0.0))
-                if cy < 0.5:
-                    continue
-                seg(b, (cx, cy, zz), tip, 0.9, 0.9, tooth, f"tooth{ring}_{i}")
-        if atk:  # a ribbed violet tongue lolls out of the gaping maw
-            t0 = (8, my - 3.0, mz + 2.0)
-            t1 = seg(b, t0, (8, my - 6.0, mz - 4.0), 3.5, 2.0, throat, "tongue0")
-            t2 = seg(b, t1, (8, max(1.5, my - 8.5), mz - 9.0), 2.75, 1.5, throat, "tongue1")
-            glowbox(b, (t2[0], t2[1], t2[2]), (1.25, 0.6, 1.25), V2, "tongue_tip")
-        # forelegs with claws (atk: both flung forward and up, claws spread for the slam)
-        for side in (-1, 1):
-            x = 8 + side * 12.0
-            if atk:
-                sh = (x, 12.0 + heave, 5.0)
-                kn = seg(b, sh, (x + side * 2.5, 13.0 + heave, -3.0), 5.0, 5.0, plate, f"arm{side}")
-                ft = seg(b, kn, (x + side * 1.5, 8.0 + heave, -8.5), 4.0, 4.0, plate, f"fore{side}")
-                b.box((ft[0] - 3.0, ft[1] - 1.0, ft[2] - 3.0), (ft[0] + 3.0, ft[1] + 1.0, ft[2] + 2.0), plate, name=f"paw{side}")
-                for t, dx in enumerate((-2.0, 0.0, 2.0)):
-                    seg(b, (ft[0] + dx, ft[1], ft[2] - 2.5), (ft[0] + dx * 1.5, ft[1] - 2.5, ft[2] - 5.5), 1.0, 1.0, claw, f"claw{side}{t}")
-                continue
-            st = 2.5 * ph * side
-            sh = (x, 10.0 + heave, 6.0)
-            kn = seg(b, sh, (x + side * 2.0, 5.0, 3.0 + st), 5.0, 5.0, plate, f"arm{side}")
-            ft = seg(b, kn, (x + side * 1.5, 1.0, 0.0 + st), 4.0, 4.0, plate, f"fore{side}")
-            b.box((ft[0] - 3.0, 0.0, ft[2] - 3.0), (ft[0] + 3.0, 2.0, ft[2] + 2.0), plate, name=f"paw{side}")
-            for t, dx in enumerate((-2.0, 0.0, 2.0)):
-                seg(b, (ft[0] + dx, 1.0, ft[2] - 2.5), (ft[0] + dx, 0.25, ft[2] - 5.5), 1.0, 1.0, claw, f"claw{side}{t}")
-    return b
-
-
 # ================================================================================================ lamp eater
 def lamp_eater():
     """Champion: a hunched long-armed stalker of the deep with a huge forward-jutting maw. From its brow a long
@@ -798,7 +715,6 @@ BUILDERS = {
     "abyss_archer": (abyss_archer, dict(height=2.15, shadow=0.45)),
     "abyss_hierarch": (lambda: priest("abyss_hierarch"), dict(height=2.85, shadow=0.55, plate=0.4)),
     "tendril_mass": (tendril_mass, dict(height=2.6, shadow=0.7, death="fade")),
-    "devourer_amur": (amur, dict(ps=0.85, shadow=1.6, walk=["a", "main", "b", "main"])),
     "null_ooze_clear": (lambda: null_ooze("null_ooze_clear"), dict(ps=0.37, shadow=0.35, walk=[], squash=True, death="fade")),
     "hollow_boar_pale": (lambda: hollow_boar("hollow_boar_pale"), dict(ps=0.85, shadow=0.7)),
     "miner_foreman_lost": (lambda: miner("miner_foreman_lost"), dict(height=2.3, shadow=0.5)),

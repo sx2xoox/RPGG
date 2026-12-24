@@ -384,7 +384,6 @@ def goat(mob, c, note):
 # =========================================================================================== hushed knights
 KNIGHT = {"plate": STEEL, "tabard": INDIGO, "trim": None, "eye": "cyan.5", "cape": None, "crest": False, "king": False}
 CAPTAIN = dict(KNIGHT, trim="gold.3", cape=INDIGO, crest=True)
-ORVIN = dict(KNIGHT, plate=["steel.0", "steel.1", "steel.2", "frost.1"], trim="gold.3", cape=GREY, king=True, eye="frost.2")
 
 
 def plate(c, *extra):
@@ -738,8 +737,6 @@ def builds():
          {"shadow": 0.45}),
         (knight("hushed_captain", CAPTAIN, "hushed captain: cape, frozen plume crest, gold trim"),
          {"shadow": 0.45, "plate_lift": 0.35}),
-        (knight("silent_king_orvin", ORVIN, "silent king orvin: fur mantle, ice crown helm, ice throne back, glacier "
-                "greatsword"), {"shadow": 0.6, "plate_lift": 0.6, "walk": ["a", "main", "b", "main"]}),
         (snow_stalker("snow_stalker", STALKER, "snow stalker: knuckle-walking beast, backward feet, snow drift back, "
                       "skull mask"), {"shadow": 0.6, "walk": ["a", "main", "b", "main"]}),
         (snow_stalker("snow_stalker_elder", STALKER_ELDER, "elder stalker: yellowed fur, gold-mended cracked mask"),

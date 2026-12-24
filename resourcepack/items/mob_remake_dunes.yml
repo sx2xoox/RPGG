@@ -56,26 +56,6 @@ items:
     model: mob_body/sand_breeze_band_rm
     textures: {"0": {png: item/mob_body/sand_breeze_band_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/mirror_queen_isera_rm:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
-    type: model
-    model: mob_body/mirror_queen_isera_rm
-    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/mirror_queen_isera_rm_a:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
-    type: model
-    model: mob_body/mirror_queen_isera_rm_a
-    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/mirror_queen_isera_rm_b:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
-    type: model
-    model: mob_body/mirror_queen_isera_rm_b
-    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/mirror_queen_isera_rm_atk:            # mirror queen isera: mirror-shard bell gown, gold mask, prism crown, mirror halo, prism sceptre
-    type: model
-    model: mob_body/mirror_queen_isera_rm_atk
-    textures: {"0": {png: item/mob_body/mirror_queen_isera_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/dune_sniper_rm:            # dune ambusher: sand cloth and strips, brass goggles, glass longbow
     type: model
     model: mob_body/dune_sniper_rm

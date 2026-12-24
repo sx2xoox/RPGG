@@ -616,80 +616,6 @@ def logger_foreman(ident="logger_foreman"):
     return r
 
 
-# ============================================================================================ cog_queen_clocara
-def clocara(ident="cog_queen_clocara"):
-    """Cog queen: her body is a clock-tower dial standing upright - cream face with hour marks, two amber lamp eyes
-    at ten and two, a grille mouth at six, glowing hands - set in a copper-and-oak tower case. A crown of verdigris
-    spires on top, a gold pendulum swinging beneath, two scythe forelegs and six sickle legs.
-    Attack: scythes raised high, pendulum thrown aside."""
-    r = Rig(f"{ident}_body", f"{ident}: clock-dial body with lamp eyes, spire crown, pendulum, scythe forelegs, sickle legs", tex=256)
-    dial = mat(["parch.2", "parch.3", "parch.4", "parch.5"], lay(
-        on(("north",), lambda x, y, w, h: "ink.2" if ((x in (w // 2 - 1, w // 2) and y in (1, h - 2)) or (y in (h // 2 - 1, h // 2) and x in (1, w - 2))) else None),
-        on(("north",), lambda x, y, w, h: "bronze.1" if (x == 0 or y == 0 or x == w - 1 or y == h - 1) else None)))
-    for fr in WALK:
-        r.frame(fr)
-        atk = fr == "atk"
-        sw = {"main": 0, "a": 22.5, "b": -22.5, "atk": 0}[fr]
-        lift = 1.5 if atk else 0
-        with r.move((0, lift, 0)):
-            # tower case behind the dial
-            r.box((1.0, 7.0, 6.0), (15.0, 23.0, 16.0), mat(OAK, lay(vstripes("wood.0", 3), hstripes("wood.1", 5))), name="case")
-            r.box((0.4, 6.0, 5.4), (15.6, 7.4, 16.6), mat(COPPER, rivets("legendary.3", 3, 9)), name="case_foot")
-            r.box((0.4, 22.6, 5.4), (15.6, 24.0, 16.6), mat(COPPER, rivets("legendary.3", 3, 9)), name="case_top")
-            k.disc(r, (8, 15, 5.4), 9.4, 1.6, mat(COPPER, edge("legendary.3")), axis="z", name="bezel")
-            k.disc(r, (8, 15, 4.4), 8.2, 0.6, dial, axis="z", name="dial")
-            # eyes at ten and two, grille mouth at six, glowing hands
-            for side, x in (("l", 3.6), ("r", 10.4)):
-                r.box((x, 17.4, 3.4), (x + 2.0, 19.4, 4.2), mat(["bronze.1", "bronze.2", "bronze.3"]), name=f"lamp_{side}")
-                r.box((x + 0.4, 17.8, 3.2), (x + 1.6, 19.0, 3.4), solid("legendary.3"), name=f"eye_{side}", glow=15)
-            for i in range(3):
-                r.box((6.0 + i * 1.5, 9.4, 3.6), (6.8 + i * 1.5, 12.0, 4.2), solid("ink.1"), name=f"grille{i}")
-            with r.rot("z", -45 if atk else 22.5, (8, 15, 3.9)):
-                r.box((7.6, 15, 3.6), (8.4, 21.0, 3.9), solid("legendary.2"), name="hand_min", glow=12)
-            with r.rot("z", 45 if atk else -45, (8, 15, 3.9)):
-                r.box((7.5, 15, 3.5), (8.5, 19.0, 3.8), solid("legendary.3"), name="hand_hr", glow=12)
-            r.box((7.2, 14.2, 3.2), (8.8, 15.8, 3.6), mat(COPPER), name="hand_pin")
-            # crown of spires
-            for i, (x, z, hgt) in enumerate(((2.0, 9.0, 4), (5.0, 8.5, 6), (8.0, 8.0, 8), (11.0, 8.5, 6), (14.0, 9.0, 4))):
-                w = 1.4 if hgt < 8 else 2.0
-                r.box((x - w, 24, z - w), (x + w, 24 + hgt * 0.5, z + w), mat(VERD, rivets("dye_moss.3", 2, 2)), name=f"spire{i}_base")
-                r.box((x - w * 0.55, 24 + hgt * 0.5, z - w * 0.55), (x + w * 0.55, 24 + hgt, z + w * 0.55), mat(VERD), name=f"spire{i}_top")
-                r.box((x - 0.3, 24 + hgt, z - 0.3), (x + 0.3, 24 + hgt + 1, z + 0.3), solid("legendary.3"), name=f"spire{i}_tip",
-                      glow=10 if i == 2 else 0)
-            # pendulum under the case
-            pen = {"main": 0, "a": 22.5, "b": -22.5, "atk": 45}[fr]
-            with r.rot("z", pen, (8, 7, 11)):
-                r.box((7.6, 1.5, 10.6), (8.4, 7.0, 11.4), mat(COPPER), name="pend_rod")
-                k.disc(r, (8, 1.8, 11), 1.6, 0.8, mat(ramp("gold", 1, 2, 3, 4)), axis="z", name="pend_bob")
-            # scythe forelegs (pointing forward, raised when attacking)
-            for side, x in (("l", 1.0), ("r", 13.6)):
-                with r.rot("x", -45 if atk else 22.5, (x + 0.7, 14, 6)):
-                    r.box((x, 13.2, -4.0), (x + 1.4, 14.6, 6.0), mat(DIRON), name=f"scythe_arm_{side}")
-                    r.box((x - 0.2, 12.6, -5.0), (x + 1.6, 15.2, -3.6), mat(COPPER), name=f"scythe_joint_{side}")
-                    with r.rot("x", -67.5, (x + 0.7, 14, -4.3)):
-                        r.box((x + 0.2, 6.0, -5.0), (x + 1.2, 14.0, -3.6), mat(IRON, edge("steel.3", ("north",), top=False, bottom=False)),
-                              name=f"scythe_blade_{side}")
-            # six sickle legs
-            legs = [((15.0, 10, 8.5), 22.5, 1), ((15.0, 10, 11.5), -22.5, -1), ((15.0, 10, 14.5), -67.5, 1),
-                    ((1.0, 10, 8.5), 157.5, -1), ((1.0, 10, 11.5), 202.5, 1), ((1.0, 10, 14.5), 247.5, -1)]
-            for i, (root, yaw, ph) in enumerate(legs):
-                def hook(r_, jx, jy, jz, i=i):
-                    r_.box((jx - 0.4, jy, jz - 0.4), (jx + 2.4, jy + 1.0, jz + 0.4), mat(IRON), name=f"sickle_tip{i}")
-                k.spider_leg(r, root, yaw + sw * ph, 6.5, 10 + lift, mat(DIRON, rivets("bronze.2", 3, 9)), mat(IRON, vstripes("steel.3", 2)),
-                             knee=mat(COPPER), w=1.4, name=f"leg{i}", claw=hook, lift=1.0)
-    k.ground(r)
-    return r
-
-
-def clocara_gear():
-    """Gear turning on the queen's back (separate spin part, flat about its centre)."""
-    r = Rig("cog_queen_clocara_body_gear", "cog queen: back gear (spin part)", tex=64)
-    r.frame("main")
-    k.disc(r, (8, 8, 8), 4.6, 1.2, mat(COPPER, rivets("legendary.3", 2, 2)), axis="y", name="g", teeth=16, tooth=mat(COPPER[:3]),
-           tooth_len=1.0, tooth_w=0.9, hub=mat(VERD), hub_r=1.2)
-    return r
-
-
 # ============================================================================================ rare_saw_mother
 def saw_mother(ident="rare_saw_mother"):
     """Saw mother: her body is a great circular saw standing on edge between two copper hub housings, an amber
@@ -741,11 +667,6 @@ def key_part():
             f"{round(-(9.5 - 8) / 16 * ps, 4)}], scale: {ps}, spin: 90}}\n")
 
 
-def gear_part(ps):
-    return (f"  - {{model: mob_body/cog_queen_clocara_body_gear, at: [0, {round(24.5 / 16 * ps, 4)}, "
-            f"{round(-(13 - 8) / 16 * ps, 4)}], scale: {round(ps, 4)}, spin: 30}}\n")
-
-
 BUILD = {
     "rust_golem": (rust_golem, 1.333, "02_rustwood.yml", {"shadow": 0.7}),
     "cog_spider": (cog_spider, 1.0, "02_rustwood.yml", {"shadow": 0.6}),
@@ -756,7 +677,6 @@ BUILD = {
     "rust_sentry": (rust_sentry, 1.0, "02_rustwood.yml", {"shadow": 0.45}),
     "scrap_colossus": (scrap_colossus, 1.365, "02_rustwood.yml", {"shadow": 1.0}),
     "logger_foreman": (logger_foreman, 1.0, "02_rustwood.yml", {"shadow": 0.5}),
-    "cog_queen_clocara": (clocara, 0.75, "02_rustwood.yml", {"shadow": 0.8, "extra": "plate_lift: 0.6", "parts": gear_part(0.75)}),
     "cog_hound_soot": (cog_hound_soot, 1.0, "09_variants.yml", {"shadow": 0.4}),
     "rust_ooze_verdigris": (lambda: rust_ooze("rust_ooze_verdigris", VERDIGRIS), 0.37, "09_variants.yml",
                             {"shadow": 0.3, "extra": "squash: true\ndeath: fade", "walk": []}),

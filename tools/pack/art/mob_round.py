@@ -94,6 +94,7 @@ class Sculpt:
         self.frames = {}
         self.cur = None
         self.soft = set()
+        self.dens = 1.0  # texels per model unit
 
     def frame(self, name):
         self.cur = self.frames.setdefault(name, [])
@@ -164,7 +165,7 @@ class Sculpt:
                 faces[name] = {}
                 for f in mf.N:
                     hu, hv = np.dot(np.abs(mf.U[f]), h), np.dot(np.abs(mf.V[f]), h)
-                    w, k = max(1, round(2 * hu)), max(1, round(2 * hv))
+                    w, k = max(1, round(2 * hu * self.dens)), max(1, round(2 * hv * self.dens))
                     vv, uu = np.meshgrid((np.arange(k) + .5) / k * 2 - 1, (np.arange(w) + .5) / w * 2 - 1, indexing="ij")
                     loc = mf.N[f] * h + uu.reshape(-1, 1) * hu * mf.U[f] + vv.reshape(-1, 1) * hv * mf.V[f]
                     rgb = np.clip(paint(c + loc @ r.T, r @ mf.N[f]), 0, 255)

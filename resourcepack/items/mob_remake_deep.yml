@@ -171,26 +171,6 @@ items:
     model: mob_body/remake/tendril_mass_atk
     textures: {"0": {png: item/mob_body/remake/tendril_mass.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/devourer_amur:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
-    type: model
-    model: mob_body/remake/devourer_amur
-    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/devourer_amur_a:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
-    type: model
-    model: mob_body/remake/devourer_amur_a
-    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/devourer_amur_b:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
-    type: model
-    model: mob_body/remake/devourer_amur_b
-    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/remake/devourer_amur_atk:            # devourer_amur: half-buried pit mouth, tooth rings, crystal back
-    type: model
-    model: mob_body/remake/devourer_amur_atk
-    textures: {"0": {png: item/mob_body/remake/devourer_amur.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/remake/null_ooze_clear:            # clear ooze with melting cyan ore
     type: model
     model: mob_body/remake/null_ooze_clear

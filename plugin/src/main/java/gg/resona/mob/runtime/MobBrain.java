@@ -146,14 +146,15 @@ public final class MobBrain {
             startEvade(m, now);
             return;
         }
-        if (unreachable(m, t, now)) {
+        boolean driven = gg.resona.mob.boss.BossManager.driven(m);
+        if (!driven && unreachable(m, t, now)) {
             startEvade(m, now);
             m.evadeUnreachable = m.evading;
             return;
         }
         engine.affixes.tick(m, t, now);
         if (((now / PERIOD) & 1) == 0) m.plateDirty = true; // status icons
-        drive(m, t, now);
+        if (!driven) drive(m, t, now);
         flavour(m, now);
     }
 

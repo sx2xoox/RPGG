@@ -23,7 +23,7 @@ import preview_mobs as pm  # noqa: E402
 ROOT = HERE.parents[1]
 OUT = ROOT / "resourcepack" / "build" / "previews" / "boss_remake"
 CONCEPT = {"velkar": ROOT / "docs" / "concepts" / "velkar_concept_king.png",
-           "archbishop_serban": ROOT / "docs" / "concepts" / "serban_concept.png"}
+           "archbishop_serban": ROOT / "docs" / "concepts" / "bosses" / "07_servan_turnaround.webp"}
 NIGHT = (16, 16, 26)
 
 

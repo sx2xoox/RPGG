@@ -20,6 +20,8 @@ public final class BossState {
     public final Set<java.util.UUID> viewers = new HashSet<>();
     /** World bosses: wall-clock expiry. */
     public long expiresAtMillis;
+    /** The boss's own way of fighting, or null. */
+    public gg.resona.mob.rule.Rule rule;
     public String lastBarSig = "";
 
     public BossState(BossSpec spec, boolean worldBoss) {

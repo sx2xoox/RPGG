@@ -173,23 +173,23 @@ variant("wraith_lord", "glass_wraith", {"Y": "gold.4", "m": "frost.2", "M": "cya
         ])
 
 add("mirror_queen_isera", [
-    "..c..v..c..w..",
-    "..cw.vw.cw.c..",
-    "..GcGGvGGcGG..",
-    "...hhhhhhhh...",
-    "..hSSSSmmmmh..",
-    "..hSkSSmkwmh..",
-    "..hSSSzmmmmh..",
-    "..hhSzzmwmhh..",
-    ".ccchSSSmhccc.",
-    "cwcwLLGGLLcwcw",
-    "cccLLLGGLLLccc",
-    "wcLLLLGGLLLLcw",
-    "ccLLLGGGGLLLcc",
-    "cLLLLLGGLLLLLc",
-], dict(PRISM, **SKIN, G="gold.4", h="hair_dark.2", m="frost.2", L="dye_linen.3"),
-    "Isera, the mirror queen: a crown of broken mirror shards (five prisms) above dark hair, a cracked mirror mask "
-    "over half her face, white silk with gold inlay, the mirror-shard cape spread behind her shoulders.")
+    "...R.P.PR.P...",
+    "..P.PRPPRPR.P.",
+    "c..RPRPPRPR..c",
+    "cc..PRRRRP..cc",
+    ".c.mmmdmmmm.c.",
+    "...mkkdmkkm...",
+    "c..mvkdmeEm..c",
+    "cc.mddmddmm.cc",
+    ".c..mmddmm..c.",
+    "....mRkkRm....",
+    ".....RPPR.....",
+    "..RPPPYYPPPR..",
+    ".RPPPYeeYPPPR.",
+    ".PR.RPYYPR.RP.",
+], dict(PRISM, e="holy.1", E="legendary.3", P="skin_a.3", R="skin_a.2", m="frost.2", d="cloth.1", Y="gold.4"),
+    "Isera, the mirror queen: a porcelain doll with rose petals of hair, a cracked mirror for a face with one lit eye, "
+    "mirror shards floating round her and a sun stone on her breast.")
 
 # ====================================================================================== tundra (band T)
 add("frost_wolf", [
@@ -349,21 +349,21 @@ variant("pack_alpha", "frost_wolf", {"g": "gold.4", "L": "steel.2", "l": "steel.
         ])
 
 add("silent_king_orvin", [
-    "...c.F.c......",
-    "...cFcFcF.....",
-    "...zSSSSz..fF.",
-    "..zSSSSSsz.fcF",
-    "..zWSSSSszfFcF",
-    "..zkbbkbbz.fcF",
-    "..zSSSSSSzfFcf",
-    "..zSSSSSszfcFc",
-    ".VzzssssszfFcf",
-    "VVSSSSSSSzfcFc",
-    "VSSWSgSSszzfc.",
-    "VSSSSSSSszVVf.",
-    "VVSSSSSSszVVV.",
-    "VVVSSSSSzVVVV.",
-], dict(W="steel.2", S="steel.1", s="steel.0", z="ink.1", b="frost.1", V="vio.2", g="gold.4",
+    "c....F..F....c",
+    "cc..FfFFfF..cc",
+    ".c..fSSSSf..c.",
+    "...cSSWWSSc...",
+    "...sSkkkkSs...",
+    "...sSbkkbSs...",
+    "c...sSkkSs...c",
+    ".czzsSSSSszzc.",
+    ".zVVzsSSszVVz.",
+    "zVSSWzggzWSSVz",
+    "zSSsSWSSWSsSSz",
+    ".zsFsSccSsFsz.",
+    ".zFfzSSSSzfFz.",
+    "..Fz.zSSz.zF..",
+], dict(W="steel.2", S="steel.1", s="steel.0", z="ink.1", b="frost.2", V="vio.2", g="gold.4",
         f="frost.1", F="frost.2", c="frost.0"),
-    "Orvin, the silent king: dark royal steel, a helm with ice crystals rising from it like a crown and blue "
-    "light in the eye slit, a cluster of ice grown huge out of one shoulder, the torn violet cape of his house.")
+    "Orvin, the silent king: a rider without ears grown together with his horse in the ice - ice crown, two cold eyes in a "
+    "dark visor, pauldrons with icicles hanging from them.")
