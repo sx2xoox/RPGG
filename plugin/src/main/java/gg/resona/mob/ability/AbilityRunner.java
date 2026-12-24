@@ -65,6 +65,8 @@ public final class AbilityRunner {
         long activeEnd;
         long nextPulse;
         final Set<UUID> hit = new HashSet<>();
+        /** When a channelled beam last touched each player: only the first touch hits in full. */
+        final java.util.Map<UUID, Long> burnt = new java.util.HashMap<>();
         Location origin;
         double travelled;
         /** Extra ground-zone targets and their points (zones dropped on several players), primary first. */
@@ -720,7 +722,14 @@ public final class AbilityRunner {
             Location pl = p.getLocation().add(0, p.getHeight() / 2, 0);
             double dsq = Geometry.distSqToSegment(pl.getX(), pl.getY(), pl.getZ(), eye.getX(), eye.getY(), eye.getZ(),
                     end.getX(), end.getY(), end.getZ());
-            if (dsq <= w * w && (struck == null || struck.add(p.getUniqueId()))) s.apply(rt, p, single ? eye : null);
+            if (dsq > w * w || struck != null && !struck.add(p.getUniqueId())) continue;
+            if (single) {
+                s.apply(rt, p, eye);
+                continue;
+            }
+            Long last = c.burnt.put(p.getUniqueId(), c.nextPulse);
+            boolean staying = last != null && c.nextPulse - last <= AbilityShapes.BEAM_FORGET;
+            (staying ? s.scaled(AbilityShapes.BEAM_STAY) : s).apply(rt, p, null);
         }
         if (single) {
             if (Omens.ray(eye, dir, len, beamReach(c.a), c.a.element(), 7) == null) drawLine(eye, dir, len, c.a);

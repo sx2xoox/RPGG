@@ -314,7 +314,7 @@ bog_matron_hessa:
           - {model: mob_body/bog_matron_hessa_yoke_rm_p2, walk: [mob_body/bog_matron_hessa_yoke_rm_p2_a, mob_body/bog_matron_hessa_yoke_rm_p2, mob_body/bog_matron_hessa_yoke_rm_p2_b, mob_body/bog_matron_hessa_yoke_rm_p2], attack: mob_body/bog_matron_hessa_yoke_rm_p2_atk, cast: mob_body/bog_matron_hessa_yoke_rm_p2_cast}
           #</bog_matron_hessa:frames2>
         abilities:
-          - {id: hearth_turn, type: beam, element: fire, cooldown: 18, initial_cooldown: 3, cast: 1.6, length: 13, width: 1.2, count: 2, sweep: 30, duration: 6, interval: 0.5, coefficient: 0.7, effect: {id: burn, seconds: 2}}
+          - {id: hearth_turn, type: beam, element: fire, cooldown: 18, initial_cooldown: 3, cast: 1.6, length: 13, width: 1.2, count: 2, sweep: 30, duration: 6, interval: 0.5, coefficient: 1.2, effect: {id: burn, seconds: 2}}
           - {id: raise_keepers, type: summon, summon: ash_bogkeeper, count: 2, max_summons: 2, cooldown: 34, cast: 1.6}
       - at: 0.3
         say: "자네들 같은 젊은 것들이 종을 다시 울리겠다고? 다 타 버린 걸 누가 다시 울려."

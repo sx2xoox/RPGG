@@ -208,7 +208,7 @@ bandit_captain:
 | `heal_allies` | 18 / 1.5 | — | `heal` 0.15, `radius` 10 | 반경 내 아군 최대 생명력 비율 회복 |
 | `enrage` | 1 / 1.0 | — | `damage_bonus` 0.5, `speed_bonus` 0.25, `duration` 0 = 영구 | 격노(이름표 표시) |
 | `teleport_behind` | 12 / 0.6 | 1.2 | `range` [6, 24] | 연기 후 대상 등 뒤로 순간이동 + 기습 |
-| `beam` | 14 / 1.4 | 2.0 | `length` 18, `width` 0.8, `duration`(0 = 단발), `interval` 0.25, `mobile`, `count` 1(최대 12), `sweep` 0 | 조준선 표시 후 광선(지속형은 시전자 고정). `count` > 1 이면 조준 방향부터 같은 간격의 수평 광선 여러 줄(바퀴살), `sweep`(도/초, −180..180, `duration` 필요)이면 지속 시간 동안 돈다. 텔레그래프에 도는 방향 화살표. 한 번의 박동에 한 사람은 한 줄에만 맞는다 |
+| `beam` | 14 / 1.4 | 2.0 | `length` 18, `width` 0.8, `duration`(0 = 단발), `interval` 0.25, `mobile`, `count` 1(최대 12), `sweep` 0 | 조준선 표시 후 광선(지속형은 시전자 고정). `count` > 1 이면 조준 방향부터 같은 간격의 수평 광선 여러 줄(바퀴살), `sweep`(도/초, −180..180, `duration` 필요)이면 지속 시간 동안 돈다. 텔레그래프에 도는 방향 화살표. 한 번의 박동에 한 사람은 한 줄에만 맞는다. 지속형은 처음 닿을 때만 전체 피해, 그대로 서 있으면 박동마다 12%(0.75초 넘게 벗어났다 닿으면 다시 전체) |
 | `ground_zone` | 14 / 1.0 | 0.35 | `radius` 3, `duration` 8, `interval` 0.5, `count` 1(최대 12) | 대상 발밑 장판(지속 피해). `count` > 1 이면 사거리 안 플레이어 여럿(주 대상 먼저) 발밑에 하나씩 — 흩어지라는 기믹 |
 | `shield_phase` | 60 / 1.5 | — | `count` 3, `summon`, `duration` 25 | 무적 + 수호자 소환, 수호자 전멸 또는 시간 초과 시 해제 |
 | `signature` | 12 / 0.4 | 1.2 | `script`(필수), 그 밖의 키는 공격마다 | 그 보스에게만 있는 공격. `mob/rule/<보스>Rule.java` 의 `cast(script, …)` 를 부른다(§3.2.1) |

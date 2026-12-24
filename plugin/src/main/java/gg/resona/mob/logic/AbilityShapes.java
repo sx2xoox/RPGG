@@ -8,6 +8,11 @@ import java.util.List;
  * about the caster, zones dropped on several players, and hits split between the players who soak them.
  */
 public final class AbilityShapes {
+
+    /** Share of its hit a channelled beam deals on every pulse after the first to a player who stays in it. */
+    public static final double BEAM_STAY = 0.12;
+    /** Ticks out of the beam after which its next touch hits in full again (the next spoke of a turning wheel). */
+    public static final int BEAM_FORGET = 15;
     private AbilityShapes() {
     }
 

@@ -309,7 +309,7 @@ archbishop_serban:
         damage_bonus: 0.25
         abilities:
           - {id: last_vesper, type: signature, script: vesper, element: void, cooldown: 7, initial_cooldown: 3, cast: 0.2, coefficient: 1.8, knockback: 0.4}
-          - {id: lights_out, type: signature, script: dark, element: void, cooldown: 34, initial_cooldown: 12, cast: 0.2, coefficient: 2.8}
+          - {id: lights_out, type: signature, script: dark, element: void, cooldown: 34, initial_cooldown: 12, cast: 0.2, coefficient: 2.25}
           - {id: zeal_unbound, type: enrage, damage_bonus: 0.3, speed_bonus: 0.1, hp_below: 0.15}
   lore:
     - "종지기 기사단 군종 사제 출신이라는 소문이 있다. 기사단 쪽에 물어보면 다들 말을 돌린다."
