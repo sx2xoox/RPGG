@@ -70,6 +70,7 @@ class MobBodyContentTest {
         List<String> bad = new ArrayList<>();
         for (MobDef d : BundledMobContent.get().mobs.values()) {
             BodySpec b = d.body();
+            if (!d.nameplate() && d.tags().contains("summoned") && gg.resona.mob.rule.RuleBook.bodies().contains(d.id())) continue; // hit box of a prop
             if (b == null || b.parts().isEmpty()) {
                 bad.add(d.id() + ": no rig parts");
                 continue;

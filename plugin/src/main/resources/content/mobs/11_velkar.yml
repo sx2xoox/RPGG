@@ -150,6 +150,10 @@ velkar_handless:
       - {model: mob_body/velkar_wing_r_rm, at: [1.2193, 2.9822, 0.2048], scale: 0.9669, walk: [mob_body/velkar_wing_r_rm_a, mob_body/velkar_wing_r_rm, mob_body/velkar_wing_r_rm_b, mob_body/velkar_wing_r_rm], attack: mob_body/velkar_wing_r_rm_atk, cast: mob_body/velkar_wing_r_rm_cast}
       - {model: mob_body/velkar_wing_l_rm, at: [-1.2179, 2.9807, 0.1873], scale: 0.9658, walk: [mob_body/velkar_wing_l_rm_a, mob_body/velkar_wing_l_rm, mob_body/velkar_wing_l_rm_b, mob_body/velkar_wing_l_rm], attack: mob_body/velkar_wing_l_rm_atk, cast: mob_body/velkar_wing_l_rm_cast}
       #</handless>
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, pitch: 0.6, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt, pitch: 0.6}
+    death: {sound: resona:mob.priest.death, pitch: 0.55, volume: 2.5}
   loot: velkar_boss
   lore:
     - "두 손이 떠나 있는 동안의 왕."
@@ -167,6 +171,10 @@ velkar_hand:
   defense: 1.1
   scale: 2.0
   speed: 0
+  sounds:
+    ambient: {sound: resona:mob.priest.ambient, pitch: 0.6, volume: 0.6}
+    hurt: {sound: resona:mob.priest.hurt, pitch: 0.6}
+    death: {sound: resona:mob.priest.death, pitch: 0.55, volume: 2.5}
   loot: velkar_boss
   lore:
     - "왕의 손이 아니다. 종이 기억하는 손이다."

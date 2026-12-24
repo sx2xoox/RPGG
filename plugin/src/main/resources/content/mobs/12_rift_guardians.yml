@@ -652,6 +652,10 @@ rift_millstone_dust:
       #<rift_millstone_dust:parts> tools/pack/art/mob_millstone.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/rift_millstone_dust_rm, at: [-0.0166, 0.2504, -0.2206], scale: 0.9488, walk: [mob_body/rift_millstone_dust_rm_a, mob_body/rift_millstone_dust_rm, mob_body/rift_millstone_dust_rm_b, mob_body/rift_millstone_dust_rm], attack: mob_body/rift_millstone_dust_rm_atk}
       #</rift_millstone_dust:parts>
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.9, volume: 1.4}
+    hurt: {sound: resona:mob.colossus.hurt, pitch: 0.95}
+    death: {sound: resona:mob.colossus.death, pitch: 0.85, volume: 1.8}
   loot: rift_guardian
   lore:
     - "굴러갈 때는 겨만 보인다."
@@ -672,6 +676,10 @@ rift_tongueless_bell_shut:
       - {model: mob_body/rift_tongueless_bell_shut_rm, at: [-0.0069, 1.3681, -0.0], scale: 1.2207, walk: [mob_body/rift_tongueless_bell_shut_rm_a, mob_body/rift_tongueless_bell_shut_rm, mob_body/rift_tongueless_bell_shut_rm_b, mob_body/rift_tongueless_bell_shut_rm], attack: mob_body/rift_tongueless_bell_shut_rm_atk}
       - {model: mob_body/rift_tongueless_bell_shut_legs_rm, at: [0.0, 0.3207, -0.0], scale: 1.4603, walk: [mob_body/rift_tongueless_bell_shut_legs_rm_a, mob_body/rift_tongueless_bell_shut_legs_rm, mob_body/rift_tongueless_bell_shut_legs_rm_b, mob_body/rift_tongueless_bell_shut_legs_rm], attack: mob_body/rift_tongueless_bell_shut_legs_rm_atk}
       #</rift_tongueless_bell_shut:parts>
+  sounds:
+    ambient: {sound: resona:mob.bellshard.ambient, pitch: 0.6, volume: 1.5}
+    hurt: {sound: resona:mob.bellshard.hurt, pitch: 0.6}
+    death: {sound: resona:mob.bellshard.death, pitch: 0.5, volume: 2.0}
   loot: rift_guardian
   lore:
     - "안에서는 아무 소리도 안 들린다. 두드려 보기 전에는."
@@ -693,6 +701,10 @@ rift_veil_fold_half:
       - {model: mob_body/rift_veil_fold_half_cowl_rm, at: [0.0055, 3.5513, 0.0957], scale: 0.9217, walk: [mob_body/rift_veil_fold_half_cowl_rm_a, mob_body/rift_veil_fold_half_cowl_rm, mob_body/rift_veil_fold_half_cowl_rm_b, mob_body/rift_veil_fold_half_cowl_rm], attack: mob_body/rift_veil_fold_half_cowl_rm_atk}
       - {model: mob_body/rift_veil_fold_half_arms_rm, at: [0.8388, 3.074, 0.7464], scale: 1.4286, walk: [mob_body/rift_veil_fold_half_arms_rm_a, mob_body/rift_veil_fold_half_arms_rm, mob_body/rift_veil_fold_half_arms_rm_b, mob_body/rift_veil_fold_half_arms_rm], attack: mob_body/rift_veil_fold_half_arms_rm_atk}
       #</rift_veil_fold_half:parts>
+  sounds:
+    ambient: {sound: resona:mob.whisper.ambient, pitch: 0.6, volume: 1.4}
+    hurt: {sound: resona:mob.whisper.hurt, pitch: 0.6}
+    death: {sound: resona:mob.whisper.death, pitch: 0.5, volume: 1.8}
   loot: rift_guardian
   lore:
     - "찢어진 자락 한쪽. 다른 쪽이 곁에 오면 솔기가 저절로 맞물린다."
@@ -714,6 +726,10 @@ rift_veil_fold_other:
       - {model: mob_body/rift_veil_fold_other_cowl_rm, at: [0.1645, 3.5513, 0.1229], scale: 0.9217, walk: [mob_body/rift_veil_fold_other_cowl_rm_a, mob_body/rift_veil_fold_other_cowl_rm, mob_body/rift_veil_fold_other_cowl_rm_b, mob_body/rift_veil_fold_other_cowl_rm], attack: mob_body/rift_veil_fold_other_cowl_rm_atk}
       - {model: mob_body/rift_veil_fold_other_arms_rm, at: [-0.5205, 3.0745, 0.3861], scale: 1.4283, walk: [mob_body/rift_veil_fold_other_arms_rm_a, mob_body/rift_veil_fold_other_arms_rm, mob_body/rift_veil_fold_other_arms_rm_b, mob_body/rift_veil_fold_other_arms_rm], attack: mob_body/rift_veil_fold_other_arms_rm_atk}
       #</rift_veil_fold_other:parts>
+  sounds:
+    ambient: {sound: resona:mob.whisper.ambient, pitch: 0.6, volume: 1.4}
+    hurt: {sound: resona:mob.whisper.hurt, pitch: 0.6}
+    death: {sound: resona:mob.whisper.death, pitch: 0.5, volume: 1.8}
   loot: rift_guardian
   lore:
     - "찢어진 자락 한쪽. 다른 쪽이 곁에 오면 솔기가 저절로 맞물린다."

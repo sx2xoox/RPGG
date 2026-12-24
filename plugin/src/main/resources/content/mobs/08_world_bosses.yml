@@ -470,6 +470,10 @@ pit_catcher_right:
       - {model: mob_body/pit_catcher_right_handl_rm, at: [-0.8528, 1.3823, 0.5674], scale: 1.1973, walk: [mob_body/pit_catcher_right_handl_rm_a, mob_body/pit_catcher_right_handl_rm, mob_body/pit_catcher_right_handl_rm_b, mob_body/pit_catcher_right_handl_rm], attack: mob_body/pit_catcher_right_handl_rm_atk}
       - {model: mob_body/pit_catcher_right_heap_rm, at: [0.761, 2.842, 0.1316], scale: 0.7232, walk: [mob_body/pit_catcher_right_heap_rm_a, mob_body/pit_catcher_right_heap_rm, mob_body/pit_catcher_right_heap_rm_b, mob_body/pit_catcher_right_heap_rm], attack: mob_body/pit_catcher_right_heap_rm_atk}
       #</pit_catcher_right:parts>
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.5, volume: 2.0}
+    hurt: {sound: resona:mob.void.hurt, pitch: 0.55}
+    death: {sound: resona:mob.colossus.death, pitch: 0.5, volume: 3.0}
   loot: world_boss_pit_catcher
   lore:
     - "오른손에 돌을 얹었다. 왼손이 비었다."
@@ -494,6 +498,10 @@ pit_catcher_left:
       - {model: mob_body/pit_catcher_left_handl_rm, at: [-0.9053, 1.8715, 0.2104], scale: 0.8051, walk: [mob_body/pit_catcher_left_handl_rm_a, mob_body/pit_catcher_left_handl_rm, mob_body/pit_catcher_left_handl_rm_b, mob_body/pit_catcher_left_handl_rm], attack: mob_body/pit_catcher_left_handl_rm_atk}
       - {model: mob_body/pit_catcher_left_heap_rm, at: [-0.6951, 2.8167, 0.1316], scale: 0.7059, walk: [mob_body/pit_catcher_left_heap_rm_a, mob_body/pit_catcher_left_heap_rm, mob_body/pit_catcher_left_heap_rm_b, mob_body/pit_catcher_left_heap_rm], attack: mob_body/pit_catcher_left_heap_rm_atk}
       #</pit_catcher_left:parts>
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.5, volume: 2.0}
+    hurt: {sound: resona:mob.void.hurt, pitch: 0.55}
+    death: {sound: resona:mob.colossus.death, pitch: 0.5, volume: 3.0}
   loot: world_boss_pit_catcher
   lore:
     - "왼손에 돌을 얹었다. 오른손이 비었다."
@@ -515,6 +523,10 @@ pit_catcher_stump:
       #<pit_catcher_stump:parts> tools/pack/art/mob_catcher.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/pit_catcher_stump_rm, at: [0.0026, 0.7159, 0.0683], scale: 0.6532, walk: [mob_body/pit_catcher_stump_rm_a, mob_body/pit_catcher_stump_rm, mob_body/pit_catcher_stump_rm_b, mob_body/pit_catcher_stump_rm], attack: mob_body/pit_catcher_stump_rm_atk}
       #</pit_catcher_stump:parts>
+  sounds:
+    ambient: {sound: resona:mob.colossus.ambient, pitch: 0.5, volume: 2.0}
+    hurt: {sound: resona:mob.void.hurt, pitch: 0.55}
+    death: {sound: resona:mob.colossus.death, pitch: 0.5, volume: 3.0}
   loot: world_boss_pit_catcher
   lore:
     - "손이 떨어져 나간 몸통. 구멍 안에서 노란 불이 바닥을 본다."
@@ -592,6 +604,10 @@ dune_whale_ridge:
       #<dune_whale_ridge:parts> tools/pack/art/mob_whale.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/dune_whale_ridge_rm, at: [0.0, 0.2786, -1.1261], scale: 1.8319, walk: [mob_body/dune_whale_ridge_rm_a, mob_body/dune_whale_ridge_rm, mob_body/dune_whale_ridge_rm_b, mob_body/dune_whale_ridge_rm], attack: mob_body/dune_whale_ridge_rm_atk}
       #</dune_whale_ridge:parts>
+  sounds:
+    ambient: {sound: resona:mob.behemoth.ambient, pitch: 0.55, volume: 2.2}
+    hurt: {sound: resona:mob.behemoth.hurt, pitch: 0.6}
+    death: {sound: resona:mob.behemoth.death, pitch: 0.5, volume: 3.0}
   loot: world_boss_dune_whale
   lore:
     - "모래 위로 유리 가시만 줄지어 지나간다. 그 밑에 스무 걸음짜리 몸이 있다."
@@ -608,8 +624,10 @@ dune_whale_back:
   defense: 1.1
   scale: 3.0
   speed: 0
-  loot: world_boss_dune_whale
   sounds:
+    ambient: {sound: resona:mob.behemoth.ambient, pitch: 0.55, volume: 2.2}
     hurt: {sound: resona:mob.behemoth.hurt, pitch: 0.6}
+    death: {sound: resona:mob.behemoth.death, pitch: 0.5, volume: 3.0}
+  loot: world_boss_dune_whale
   lore:
     - "엎드린 큰등의 등은 단단하게 눌린 모래다. 대상 하나가 그 위에서 이틀을 잤다고 한다."

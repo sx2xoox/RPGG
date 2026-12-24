@@ -232,7 +232,9 @@ public final class MobParser implements ContentParser<MobDef> {
                 ctx.error(s, "entity", "'" + raw + "' is not a mob entity type");
                 return null;
             }
-            if (!CARRIERS.contains(t)) {
+            // a hit box a boss's rule puts down (no plate, no body, no will of its own) may be a solid one
+            boolean box = t == EntityType.SHULKER && !s.getBoolean("nameplate", true) && !s.contains("body");
+            if (!box && !CARRIERS.contains(t)) {
                 ctx.error(s, "entity", "'" + raw + "' moves by its own hard-coded logic; carriers are " + CARRIERS
                         + " (size only, the movement style is 'move')");
                 return null;

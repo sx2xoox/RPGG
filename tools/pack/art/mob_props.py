@@ -248,7 +248,7 @@ def shade(s, k):
     s.box("b0", (0, 1.0, -16), (4.4, .4, 6.4), SHADE)
     s.box("b1", (0, 1.05, -19), (5.2, .4, 3.4), SHADE2)
     reach = k == "lance"
-    pts = [(0, -22), (1.4, -27), (-.6, -31.5), (0, -35)] if not reach else [(0, -22), (.6, -27), (0, -32), (0, -37)]
+    pts = [(0, -22), (1.4, -27), (-.6, -31.5), (0, -35)] if not reach else [(0, -22), (.6, -26.5), (0, -31), (0, -35.6)]
     for i in range(3):
         s.beam(f"n{i}", V3(pts[i][0], 1.0, pts[i][1]), V3(pts[i + 1][0], 1.0, pts[i + 1][1]), 1.3, .4, SHADE)
     h = pts[-1][1]
@@ -471,7 +471,7 @@ for _k in ("idle", "high", "mid", "low"):
 def curtain(s):
     """Five blocks of drawn cloth."""
     for i in range(16):
-        x = -45 + 6 * i
+        x = -43.5 + 5.8 * i
         z = 2.6 * sin(i * 1.3)
         for j, (y0, y1) in enumerate(((60, 41), (41, 23), (23, 6 + 3 * ((i * 5) % 4) / 3))):
             s.box(f"c{i}{j}", (x + .6 * (j % 2), (y0 + y1) / 2, z + .8 * sin(i * .9 + j)), (3.4, (y0 - y1) / 2 + .4, 1.3), V.robe(6, -44), rot(y=14 * cos(i * 1.3)))
@@ -479,7 +479,7 @@ def curtain(s):
             L = 3 + 3 * ((i * 3 + k) % 3)
             s.box(f"r{i}{k}", (x - 1.6 + 3.2 * k, 6.5 - L * .5, z), (1.2, L * .5 + 1, .8), V.robe(6, -4))
     for i in range(12):
-        s.box(f"t{i}", (-44 + 8 * i, 60.4 + .8 * sin(i), 0), (4.4, 1.4, 3.6), V.COWL if i % 2 else V.COWLD, rot(z=6 * sin(i * 2)))
+        s.box(f"t{i}", (-41.8 + 7.6 * i, 60.4 + .8 * sin(i), 0), (4.4, 1.4, 3.6), V.COWL if i % 2 else V.COWLD, rot(z=6 * sin(i * 2)))
 
 
 def king_hand(side):

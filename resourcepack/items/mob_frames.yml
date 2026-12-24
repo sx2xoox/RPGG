@@ -780,46 +780,6 @@ items:
     model: mob_body/dune_sniper_rm_b_in
     textures: {"0": {png: item/mob_body/dune_sniper_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_a_in:
-    type: model
-    model: mob_body/dune_whale_rm_a_in
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_atk_in:
-    type: model
-    model: mob_body/dune_whale_rm_atk_in
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_atk_wind:
-    type: model
-    model: mob_body/dune_whale_rm_atk_wind
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_b_in:
-    type: model
-    model: mob_body/dune_whale_rm_b_in
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_p3_a_in:
-    type: model
-    model: mob_body/dune_whale_rm_p3_a_in
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_p3_atk_in:
-    type: model
-    model: mob_body/dune_whale_rm_p3_atk_in
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_p3_atk_wind:
-    type: model
-    model: mob_body/dune_whale_rm_p3_atk_wind
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/dune_whale_rm_p3_b_in:
-    type: model
-    model: mob_body/dune_whale_rm_p3_b_in
-    textures: {"0": {png: item/mob_body/dune_whale_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/echo_rat_a_in:
     type: model
     model: mob_body/echo_rat_a_in
@@ -859,46 +819,6 @@ items:
     type: model
     model: mob_body/echo_rat_white_b_in
     textures: {"0": {png: item/mob_body/echo_rat_white.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_a_in:
-    type: model
-    model: mob_body/ferry_crane_rm_a_in
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_atk_in:
-    type: model
-    model: mob_body/ferry_crane_rm_atk_in
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_atk_wind:
-    type: model
-    model: mob_body/ferry_crane_rm_atk_wind
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_b_in:
-    type: model
-    model: mob_body/ferry_crane_rm_b_in
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_p3_a_in:
-    type: model
-    model: mob_body/ferry_crane_rm_p3_a_in
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_p3_atk_in:
-    type: model
-    model: mob_body/ferry_crane_rm_p3_atk_in
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_p3_atk_wind:
-    type: model
-    model: mob_body/ferry_crane_rm_p3_atk_wind
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/ferry_crane_rm_p3_b_in:
-    type: model
-    model: mob_body/ferry_crane_rm_p3_b_in
-    textures: {"0": {png: item/mob_body/ferry_crane_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/field_bandit_archer_body_a_in:
     type: model
@@ -1134,26 +1054,6 @@ items:
     type: model
     model: mob_body/grand_cantor_rm_b_in
     textures: {"0": {png: item/mob_body/grand_cantor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_a_in:
-    type: model
-    model: mob_body/herald_of_silence_rm_a_in
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_atk_in:
-    type: model
-    model: mob_body/herald_of_silence_rm_atk_in
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_atk_wind:
-    type: model
-    model: mob_body/herald_of_silence_rm_atk_wind
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/herald_of_silence_rm_b_in:
-    type: model
-    model: mob_body/herald_of_silence_rm_b_in
-    textures: {"0": {png: item/mob_body/herald_of_silence_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/hush_cantor_rm_a_in:
     type: model
@@ -1489,46 +1389,6 @@ items:
     type: model
     model: mob_body/pack_alpha_rm_b_in
     textures: {"0": {png: item/mob_body/pack_alpha_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_a_in:
-    type: model
-    model: mob_body/pit_catcher_rm_a_in
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_atk_in:
-    type: model
-    model: mob_body/pit_catcher_rm_atk_in
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_atk_wind:
-    type: model
-    model: mob_body/pit_catcher_rm_atk_wind
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_b_in:
-    type: model
-    model: mob_body/pit_catcher_rm_b_in
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_p3_a_in:
-    type: model
-    model: mob_body/pit_catcher_rm_p3_a_in
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_p3_atk_in:
-    type: model
-    model: mob_body/pit_catcher_rm_p3_atk_in
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_p3_atk_wind:
-    type: model
-    model: mob_body/pit_catcher_rm_p3_atk_wind
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/pit_catcher_rm_p3_b_in:
-    type: model
-    model: mob_body/pit_catcher_rm_p3_b_in
-    textures: {"0": {png: item/mob_body/pit_catcher_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/prism_matriarch_a_in:
     type: model
@@ -2185,166 +2045,6 @@ items:
     model: mob_body/remake/toad_mother_b_in
     textures: {"0": {png: item/mob_body/remake/toad_mother.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_choir_conductor_rm_a_in:
-    type: model
-    model: mob_body/rift_choir_conductor_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_choir_conductor_rm_atk_in:
-    type: model
-    model: mob_body/rift_choir_conductor_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_choir_conductor_rm_atk_wind:
-    type: model
-    model: mob_body/rift_choir_conductor_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_choir_conductor_rm_b_in:
-    type: model
-    model: mob_body/rift_choir_conductor_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_choir_conductor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_crypt_warden_rm_a_in:
-    type: model
-    model: mob_body/rift_crypt_warden_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_crypt_warden_rm_atk_in:
-    type: model
-    model: mob_body/rift_crypt_warden_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_crypt_warden_rm_atk_wind:
-    type: model
-    model: mob_body/rift_crypt_warden_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_crypt_warden_rm_b_in:
-    type: model
-    model: mob_body/rift_crypt_warden_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_crypt_warden_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_millstone_rm_a_in:
-    type: model
-    model: mob_body/rift_millstone_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_millstone_rm_atk_in:
-    type: model
-    model: mob_body/rift_millstone_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_millstone_rm_atk_wind:
-    type: model
-    model: mob_body/rift_millstone_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_millstone_rm_b_in:
-    type: model
-    model: mob_body/rift_millstone_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_millstone_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_mirror_tailor_rm_a_in:
-    type: model
-    model: mob_body/rift_mirror_tailor_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_mirror_tailor_rm_atk_in:
-    type: model
-    model: mob_body/rift_mirror_tailor_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_mirror_tailor_rm_atk_wind:
-    type: model
-    model: mob_body/rift_mirror_tailor_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_mirror_tailor_rm_b_in:
-    type: model
-    model: mob_body/rift_mirror_tailor_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_mirror_tailor_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_sluice_root_rm_a_in:
-    type: model
-    model: mob_body/rift_sluice_root_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_sluice_root_rm_atk_in:
-    type: model
-    model: mob_body/rift_sluice_root_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_sluice_root_rm_atk_wind:
-    type: model
-    model: mob_body/rift_sluice_root_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_sluice_root_rm_b_in:
-    type: model
-    model: mob_body/rift_sluice_root_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_sluice_root_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_tongueless_bell_rm_a_in:
-    type: model
-    model: mob_body/rift_tongueless_bell_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_tongueless_bell_rm_atk_in:
-    type: model
-    model: mob_body/rift_tongueless_bell_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_tongueless_bell_rm_atk_wind:
-    type: model
-    model: mob_body/rift_tongueless_bell_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_tongueless_bell_rm_b_in:
-    type: model
-    model: mob_body/rift_tongueless_bell_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_tongueless_bell_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_veil_fold_rm_a_in:
-    type: model
-    model: mob_body/rift_veil_fold_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_veil_fold_rm_atk_in:
-    type: model
-    model: mob_body/rift_veil_fold_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_veil_fold_rm_atk_wind:
-    type: model
-    model: mob_body/rift_veil_fold_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_veil_fold_rm_b_in:
-    type: model
-    model: mob_body/rift_veil_fold_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_veil_fold_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_winch_rm_a_in:
-    type: model
-    model: mob_body/rift_winch_rm_a_in
-    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_winch_rm_atk_in:
-    type: model
-    model: mob_body/rift_winch_rm_atk_in
-    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_winch_rm_atk_wind:
-    type: model
-    model: mob_body/rift_winch_rm_atk_wind
-    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/rift_winch_rm_b_in:
-    type: model
-    model: mob_body/rift_winch_rm_b_in
-    textures: {"0": {png: item/mob_body/rift_winch_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/rime_wing_rm_atk_in:
     type: model
     model: mob_body/rime_wing_rm_atk_in
@@ -2474,46 +2174,6 @@ items:
     type: model
     model: mob_body/sand_burrower_b_in
     textures: {"0": {png: item/mob_body/sand_burrower.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_a_in:
-    type: model
-    model: mob_body/sawmill_ox_rm_a_in
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_atk_in:
-    type: model
-    model: mob_body/sawmill_ox_rm_atk_in
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_atk_wind:
-    type: model
-    model: mob_body/sawmill_ox_rm_atk_wind
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_b_in:
-    type: model
-    model: mob_body/sawmill_ox_rm_b_in
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_p3_a_in:
-    type: model
-    model: mob_body/sawmill_ox_rm_p3_a_in
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_p3_atk_in:
-    type: model
-    model: mob_body/sawmill_ox_rm_p3_atk_in
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_p3_atk_wind:
-    type: model
-    model: mob_body/sawmill_ox_rm_p3_atk_wind
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
-    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
-  mob_body/sawmill_ox_rm_p3_b_in:
-    type: model
-    model: mob_body/sawmill_ox_rm_p3_b_in
-    textures: {"0": {png: item/mob_body/sawmill_ox_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/scarecrow_sentinel_body_a_in:
     type: model
