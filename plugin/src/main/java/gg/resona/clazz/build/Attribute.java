@@ -128,7 +128,17 @@ public final class Attribute {
         for (Element e : had) if (e != el) statuses.put(status(e), status(el));
         boolean blade = had.size() == 1 && had.contains(Element.PHYSICAL);
         if (had.size() == 1 && had.contains(el)) return def;
-        return EngravingApplier.recolored(def, new EngravingChange.ElementSwap(el, statuses, blade, true), lines);
+        return EngravingApplier.recolored(def, new EngravingChange.ElementSwap(el, statuses, blade, Paint.of(colors(def), el)), lines);
+    }
+
+    private static final java.util.regex.Pattern COLOR = java.util.regex.Pattern.compile("\\bcolor=([a-z_]+)");
+
+    /** How often the skill's drawings and particles use each colour, wherever in its action tree they sit. */
+    static Map<String, Integer> colors(SkillDef def) {
+        Map<String, Integer> used = new HashMap<>();
+        java.util.regex.Matcher m = COLOR.matcher(def.actions() + " " + def.onCast() + " " + def.delivery());
+        while (m.find()) if (!m.group(1).equals("null")) used.merge(m.group(1), 1, Integer::sum);
+        return used;
     }
 
     /** Elements of the skill's damage actions. */
@@ -150,7 +160,7 @@ public final class Attribute {
     public static List<SkillAction> actions(List<SkillAction> list, Element had, Element el) {
         if (el == null) return list;
         Map<String, String> st = had == null || had == el ? Map.of() : Map.of(status(had), status(el));
-        return EngravingApplier.mapAll(list, EngravingApplier.elementLeaf(new EngravingChange.ElementSwap(el, st, true, true), true));
+        return EngravingApplier.mapAll(list, EngravingApplier.elementLeaf(new EngravingChange.ElementSwap(el, st, true, Paint.ALL), true));
     }
 
     /** Petals stay petals, but the specialization's drawing takes its colour from the trail. */

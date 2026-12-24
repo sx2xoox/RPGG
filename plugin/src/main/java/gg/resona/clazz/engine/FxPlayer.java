@@ -448,15 +448,23 @@ public final class FxPlayer {
         float s = b.scale();
         Vector3f size = new Vector3f((float) (s * k.wide()), (float) (s * k.tall()), k.length() > 0 ? (float) k.length() : s);
         Playing p = new Playing(b, art, turn, size, b.billboard() ? (float) b.forward() : 0);
-        ItemDisplay d = spawn(at, stack(b.name(), 0, k.color()), p.at(0), b.billboard());
+        // a burst on the caster's own body fills their view and shows them nothing; everyone else sees it
+        boolean blinding = caster != null && b.billboard() && !art.loop() && !b.name().equals("bubble")
+                && caster.getWorld() == w && caster.getEyeLocation().distanceSquared(at) < 1;
+        ItemDisplay d = spawn(at, stack(b.name(), 0, k.color()), p.at(0), b.billboard(), blinding ? caster : null);
         books++;
         recent.addLast(new Recent(fxTick, b.name(), anchor.getX(), anchor.getY(), anchor.getZ(), s, at, reach(b, art)));
         step(p, d, 1, b.follow() ? caster : null, shift);
         return d;
     }
 
-    private static ItemDisplay spawn(Location at, ItemStack stack, Transformation pose, boolean billboard) {
+    private ItemDisplay spawn(Location at, ItemStack stack, Transformation pose, boolean billboard) {
+        return spawn(at, stack, pose, billboard, null);
+    }
+
+    private ItemDisplay spawn(Location at, ItemStack stack, Transformation pose, boolean billboard, Player hiddenFrom) {
         return at.getWorld().spawn(at, ItemDisplay.class, e -> {
+            if (hiddenFrom != null) hiddenFrom.hideEntity(gg.resona.ResonaPlugin.get(), e);
             e.setPersistent(false);
             e.getPersistentDataContainer().set(DISPLAY_KEY, PersistentDataType.BYTE, (byte) 1);
             e.getPersistentDataContainer().set(Keys.TRANSIENT, PersistentDataType.BYTE, (byte) 1);

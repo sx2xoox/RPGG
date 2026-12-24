@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Turning the bundled content over to one element. */
 class AttributeTest {
 
+    private static final Set<String> DUST = Set.of("dim", "shade", "muted", "common", "stone");
+
     private final BundledClassContent content = BundledClassContent.get();
 
     @Test
@@ -35,17 +37,32 @@ class AttributeTest {
                     SkillDef d = Attribute.convert(def, el, List.of());
                     assertEquals(Set.of(el), Attribute.elements(d), def.id() + " in " + el.id());
                     if (Attribute.elements(def).equals(Set.of(el))) continue; // already its own colours
-                    String painted = d.actions() + " " + d.onCast() + " " + d.delivery();
-                    for (String accent : List.of("legendary", "gold", "hp", "mythic", "uncommon")) {
-                        assertTrue(!painted.contains("color=" + accent + ",") && !painted.contains("color=" + accent + "]"),
-                                def.id() + " keeps " + accent + " in " + el.id());
+                    Map<String, Integer> was = Attribute.colors(def), now = Attribute.colors(d);
+                    String at = def.id() + " in " + el.id() + ": " + was + " -> " + now;
+                    long own = now.keySet().stream().filter(c -> !c.equals(el.id()) && !DUST.contains(c)).count();
+                    assertTrue(own <= 1, at);
+                    if (was.keySet().stream().anyMatch(c -> !DUST.contains(c))) assertTrue(now.containsKey(el.id()), at);
+                    for (Element e : Element.values()) {
+                        if (e != el && e != Element.PHYSICAL && e != Element.HOLY) assertTrue(!now.containsKey(e.id()), at);
                     }
+                    if (el != Element.FIRE) for (String hot : List.of("hp", "warning", "legendary")) assertTrue(!now.containsKey(hot), at);
                     assertEquals(def.cost(), d.cost(), def.id());
                     assertEquals(def.tags(), d.tags(), def.id());
                     assertEquals(coefficients(def), coefficients(d), def.id());
                 }
             }
         }
+    }
+
+    /** The main colour turns, the second stays; red beside another element becomes gold or silver. */
+    @Test
+    void aSecondColourStays() {
+        assertEquals(new Paint(true, "gold", "gold"), Paint.of(Map.of("mythic", 7, "gold", 4), Element.FROST));
+        assertEquals(new Paint(true, "hp", "gold"), Paint.of(Map.of("legendary", 4, "hp", 2), Element.VOID));
+        assertEquals(new Paint(true, "hp", "physical"), Paint.of(Map.of("legendary", 4, "hp", 2), Element.LIGHTNING));
+        assertEquals(new Paint(true, "hp", "hp"), Paint.of(Map.of("legendary", 4, "hp", 2), Element.FIRE));
+        assertEquals(Paint.ALL, Paint.of(Map.of("void", 4, "frost", 2), Element.HOLY));
+        assertEquals(Paint.ALL, Paint.of(Map.of("mythic", 7), Element.FROST));
     }
 
     private List<SkillDef> variants(SkillDef d) {

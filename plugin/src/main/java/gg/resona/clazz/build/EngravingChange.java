@@ -14,10 +14,10 @@ public sealed interface EngravingChange {
      * Damage element (null = unchanged) and status replacements. Element changes also recolour hit,
      * trail and burst particles, and swap a projectile's display for the element orb unless {@code keepDisplay}.
      */
-    record ElementSwap(Element element, Map<String, String> statuses, boolean keepDisplay, boolean whole) implements EngravingChange {
+    record ElementSwap(Element element, Map<String, String> statuses, boolean keepDisplay, Paint paint) implements EngravingChange {
         /** An engraving: only what is painted as an element changes, the skill's own accents stay. */
         public ElementSwap(Element element, Map<String, String> statuses, boolean keepDisplay) {
-            this(element, statuses, keepDisplay, false);
+            this(element, statuses, keepDisplay, Paint.ELEMENTS);
         }
 
     }
