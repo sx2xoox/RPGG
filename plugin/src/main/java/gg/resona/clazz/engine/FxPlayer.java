@@ -629,6 +629,14 @@ public final class FxPlayer {
         return hit == null ? null : hit.getHitPosition().toLocation(l.getWorld());
     }
 
+    /** Sets a display's size, growing into it over {@code ticks}. */
+    static void scale(ItemDisplay d, float scale, int ticks) {
+        if (!d.isValid()) return;
+        d.setInterpolationDelay(0);
+        d.setInterpolationDuration(ticks);
+        d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(scale), new AxisAngle4f()));
+    }
+
     /** Moves a display, rotating spinning ones about Y. */
     public static void moveDisplay(ItemDisplay d, Location to, Fx.Display spec, long age, Vector facing) {
         if (d == null || !d.isValid()) return;

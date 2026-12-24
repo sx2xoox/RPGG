@@ -128,7 +128,7 @@ public final class Attribute {
         for (Element e : had) if (e != el) statuses.put(status(e), status(el));
         boolean blade = had.size() == 1 && had.contains(Element.PHYSICAL);
         if (had.size() == 1 && had.contains(el)) return def;
-        return EngravingApplier.recolored(def, new EngravingChange.ElementSwap(el, statuses, blade), lines);
+        return EngravingApplier.recolored(def, new EngravingChange.ElementSwap(el, statuses, blade, true), lines);
     }
 
     /** Elements of the skill's damage actions. */
@@ -150,7 +150,7 @@ public final class Attribute {
     public static List<SkillAction> actions(List<SkillAction> list, Element had, Element el) {
         if (el == null) return list;
         Map<String, String> st = had == null || had == el ? Map.of() : Map.of(status(had), status(el));
-        return EngravingApplier.mapAll(list, EngravingApplier.elementLeaf(new EngravingChange.ElementSwap(el, st, true), true));
+        return EngravingApplier.mapAll(list, EngravingApplier.elementLeaf(new EngravingChange.ElementSwap(el, st, true, true), true));
     }
 
     public static WeaponFamily.Bolt bolt(WeaponFamily.Bolt b, Element el) {

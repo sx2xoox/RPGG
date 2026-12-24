@@ -34,6 +34,12 @@ class AttributeTest {
                     if (!el.isMagic() || !EngravingApplier.hasDamage(def)) continue;
                     SkillDef d = Attribute.convert(def, el, List.of());
                     assertEquals(Set.of(el), Attribute.elements(d), def.id() + " in " + el.id());
+                    if (Attribute.elements(def).equals(Set.of(el))) continue; // already its own colours
+                    String painted = d.actions() + " " + d.onCast() + " " + d.delivery();
+                    for (String accent : List.of("legendary", "gold", "hp", "mythic", "uncommon")) {
+                        assertTrue(!painted.contains("color=" + accent + ",") && !painted.contains("color=" + accent + "]"),
+                                def.id() + " keeps " + accent + " in " + el.id());
+                    }
                     assertEquals(def.cost(), d.cost(), def.id());
                     assertEquals(def.tags(), d.tags(), def.id());
                     assertEquals(coefficients(def), coefficients(d), def.id());

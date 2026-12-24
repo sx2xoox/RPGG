@@ -293,6 +293,7 @@ public final class SkillRuntime {
         if (projectiles.size() >= MAX_PROJECTILES) return;
         if (projectileCount(ctx.caster().getUniqueId()) >= MAX_PROJECTILES_PER_CASTER) return;
         ItemDisplay d = spec.display() == null ? null : exec.fx().display(spec.display(), start);
+        if (d != null && !spec.display().spin()) FxPlayer.scale(d, 0.02f, 0); // at the eye it would cover the caster's screen
         ProjectileRun run = new ProjectileRun(ctx.withOrigin(start), spec, start.clone(), dir.clone().multiply(spec.speed()), d, actions);
         if (spec.display() == null || !spec.display().spin()) { // a spinning model (a thrown fan) is its own picture
             run.flight = Sketch.flight(spec.trail(), "seeker".equals(ctx.skill().classId()), spec.hitRadius());
@@ -403,6 +404,7 @@ public final class SkillRuntime {
             }
         }
         if (!p.done && p.drawn != null) exec.fx().fly(p.drawn, p.flight, p.pos, p.vel, p.age);
+        if (!p.done && p.display != null && p.age <= 1 && !p.spec.display().spin()) FxPlayer.scale(p.display, p.spec.display().scale(), 3);
         if (!p.done && p.display != null) FxPlayer.moveDisplay(p.display, p.pos, p.spec.display(), p.age, p.vel);
     }
 

@@ -90,24 +90,24 @@ public final class EngravingApplier {
         Map<String, String> st = s.statuses() == null ? Map.of() : s.statuses();
         return a -> switch (a) {
             case SkillAction.Damage d -> new SkillAction.Damage(d.selector(), d.coefficient(),
-                    el != null && (basics || !d.basic()) ? el : d.element(), d.dot(), d.canCrit(), d.ignoreArmor(), d.basic(), ElementFx.hit(d.hit(), el));
+                    el != null && (basics || !d.basic()) ? el : d.element(), d.dot(), d.canCrit(), d.ignoreArmor(), d.basic(), ElementFx.hit(d.hit(), el, s.whole()));
             case SkillAction.Status x -> new SkillAction.Status(x.selector(), st.getOrDefault(x.effect(), x.effect()), x.duration(),
-                    x.stacks(), x.chance(), ElementFx.hit(x.hit(), el), x.stacksFrom());
+                    x.stacks(), x.chance(), ElementFx.hit(x.hit(), el, s.whole()), x.stacksFrom());
             case SkillAction.RemoveStatus r -> new SkillAction.RemoveStatus(r.selector(), st.getOrDefault(r.effect(), r.effect()), r.stacks());
             case SkillAction.When wh when wh.condition() instanceof SkillAction.Condition.HasStatus h ->
                     new SkillAction.When(new SkillAction.Condition.HasStatus(st.getOrDefault(h.effect(), h.effect()), h.ofCaster(),
                             h.minStacks()), wh.action());
             case SkillAction.ScaleByStacks sb -> new SkillAction.ScaleByStacks(st.getOrDefault(sb.effect(), sb.effect()), sb.ofCaster(),
                     sb.perStack(), sb.max(), sb.action());
-            case SkillAction.Particles p -> new SkillAction.Particles(ElementFx.particle(p.spec(), el));
-            case SkillAction.Rain r -> new SkillAction.Rain(ElementFx.book(r.book(), el), r.radius(), r.count(), r.over());
-            case SkillAction.Drawn d -> new SkillAction.Drawn(ElementFx.book(d.book(), el), d.arm());
-            case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), h.coefficient(), h.percent(), ElementFx.hit(h.hit(), el));
+            case SkillAction.Particles p -> new SkillAction.Particles(ElementFx.particle(p.spec(), el, s.whole()));
+            case SkillAction.Rain r -> new SkillAction.Rain(ElementFx.book(r.book(), el, s.whole()), r.radius(), r.count(), r.over());
+            case SkillAction.Drawn d -> new SkillAction.Drawn(ElementFx.book(d.book(), el, s.whole()), d.arm());
+            case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), h.coefficient(), h.percent(), ElementFx.hit(h.hit(), el, s.whole()));
             case SkillAction.Zone z -> new SkillAction.Zone(z.radius(), z.duration(), z.interval(), z.follow(), z.trigger(), z.armTicks(),
-                    z.maxTriggers(), z.at(), z.limit(), z.actions(), ElementFx.particle(z.ring(), el), z.display());
+                    z.maxTriggers(), z.at(), z.limit(), z.actions(), ElementFx.particle(z.ring(), el, s.whole()), z.display());
             case SkillAction.Chain c -> new SkillAction.Chain(c.jumps(), c.range(), c.falloff(), c.jumpDelay(), c.actions(),
-                    ElementFx.particle(c.link(), el));
-            case SkillAction.Delay d -> new SkillAction.Delay(d.ticks(), d.telegraphRadius(), ElementFx.particle(d.telegraph(), el), d.actions());
+                    ElementFx.particle(c.link(), el, s.whole()));
+            case SkillAction.Delay d -> new SkillAction.Delay(d.ticks(), d.telegraphRadius(), ElementFx.particle(d.telegraph(), el, s.whole()), d.actions());
             default -> a;
         };
     }
@@ -121,11 +121,11 @@ public final class EngravingApplier {
         if (el != null) {
             w.delivery = switch (w.delivery) {
                 case Delivery.Projectile p -> new Delivery.Projectile(p.speed(), p.gravity(), p.pierce(), p.hitRadius(), p.maxDistance(),
-                        p.count(), p.spread(), p.volleys(), p.volleyInterval(), p.detonate(), ElementFx.particle(p.trail(), el),
+                        p.count(), p.spread(), p.volleys(), p.volleyInterval(), p.detonate(), ElementFx.particle(p.trail(), el, s.whole()),
                         s.keepDisplay() ? p.display() : ElementFx.display(p.display(), el), p.returns(), p.detonateActions());
                 case Delivery.Dash d -> new Delivery.Dash(d.distance(), d.ticks(), d.backward(), d.lift(), d.hitRadius(), d.pathActions(),
-                        ElementFx.particle(d.trail(), el), d.toTarget(), d.stopShort());
-                case Delivery.Leap l -> new Delivery.Leap(l.ticks(), ElementFx.particle(l.trail(), el));
+                        ElementFx.particle(d.trail(), el, s.whole()), d.toTarget(), d.stopShort());
+                case Delivery.Leap l -> new Delivery.Leap(l.ticks(), ElementFx.particle(l.trail(), el, s.whole()));
                 default -> w.delivery;
             };
             w.element = el;

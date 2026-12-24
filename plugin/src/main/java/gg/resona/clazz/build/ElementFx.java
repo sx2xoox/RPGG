@@ -21,6 +21,17 @@ public final class ElementFx {
             "electric_spark", "end_rod", "reverse_portal", "portal", "witch", "crit", "enchanted_hit");
     private static final Set<String> ELEMENT_COLORS = Set.of("physical", "fire", "frost", "lightning", "void", "holy");
 
+    /**
+     * Colours a skill uses as its own accent. A chosen attribute repaints these too, so the whole attack reads as
+     * one element; dust, smoke and stone (dim, shade, muted, common) stay.
+     */
+    private static final Set<String> ACCENTS = Set.of("legendary", "mythic", "gold", "hp", "mp", "uncommon", "rare", "set",
+            "accent", "venom", "primary", "secondary", "warning");
+
+    private static boolean painted(String color, boolean whole) {
+        return color != null && (ELEMENT_COLORS.contains(color) || whole && ACCENTS.contains(color));
+    }
+
     private static final Map<Element, String> PARTICLE = Map.of(
             Element.PHYSICAL, "crit",
             Element.FIRE, "flame",
@@ -46,6 +57,10 @@ public final class ElementFx {
     }
 
     public static Fx.Particle particle(Fx.Particle p, Element e) {
+        return particle(p, e, false);
+    }
+
+    public static Fx.Particle particle(Fx.Particle p, Element e, boolean whole) {
         if (p == null || e == null) return p;
         String name = p.particle();
         String color = p.color();
@@ -54,7 +69,7 @@ public final class ElementFx {
             name = PARTICLE.get(e);
             changed = true;
         }
-        if (color != null && ELEMENT_COLORS.contains(color)) {
+        if (painted(color, whole)) {
             color = color(e);
             changed = true;
         }
@@ -64,6 +79,10 @@ public final class ElementFx {
     }
 
     public static Fx.Hit hit(Fx.Hit h, Element e) {
+        return hit(h, e, false);
+    }
+
+    public static Fx.Hit hit(Fx.Hit h, Element e, boolean whole) {
         if (h == null || e == null) return h;
         String name = h.particle();
         String color = h.color();
@@ -72,16 +91,20 @@ public final class ElementFx {
             name = PARTICLE.get(e);
             changed = true;
         }
-        if (color != null && ELEMENT_COLORS.contains(color)) {
+        if (painted(color, whole)) {
             color = color(e);
             changed = true;
         }
-        return changed ? new Fx.Hit(name, color, h.count(), book(h.flash(), e)) : h.flash() == null ? h : new Fx.Hit(name, color, h.count(), book(h.flash(), e));
+        return changed ? new Fx.Hit(name, color, h.count(), book(h.flash(), e, whole)) : h.flash() == null ? h : new Fx.Hit(name, color, h.count(), book(h.flash(), e, whole));
     }
 
     /** Drawn effects painted in an element's colour take the new element's. */
     public static Fx.Book book(Fx.Book b, Element e) {
-        if (b == null || e == null || !ELEMENT_COLORS.contains(b.look().color())) return b;
+        return book(b, e, false);
+    }
+
+    public static Fx.Book book(Fx.Book b, Element e, boolean whole) {
+        if (b == null || e == null || !painted(b.look().color(), whole)) return b;
         return b.with(b.look().color(color(e)));
     }
 
