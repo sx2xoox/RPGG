@@ -169,6 +169,11 @@ public final class EngravingService implements SkillOverlay {
         return e;
     }
 
+    /** The engraving as it reads and works with the weapon the character fights with (null stays null). */
+    public EngravingDef shown(PlayerSession s, EngravingDef e) {
+        return e == null || e.variants().isEmpty() || engine == null ? e : e.forFamily(engine.family(s));
+    }
+
     /** Skill rank required to wear an engraving. */
     public int requiredRank(EngravingDef e) {
         return config.tier(e.tier()).rank();
@@ -185,7 +190,7 @@ public final class EngravingService implements SkillOverlay {
         if (resolved == null || !s.hasCharacter()) return resolved;
         SkillDef out = resolved;
         boolean own = false; // an engraving or relic that names an element wins over the attribute for that skill
-        EngravingDef e = worn(s, resolved.id());
+        EngravingDef e = shown(s, worn(s, resolved.id()));
         if (e != null && unlocks(s).unlocked.contains(e.id()) && rank(s, resolved.id()) >= requiredRank(e)) {
             out = engraved(out, e);
             own = namesElement(e);
@@ -194,7 +199,7 @@ public final class EngravingService implements SkillOverlay {
         Collection<String> patches = gearPatches.apply(s);
         if (!patches.isEmpty()) {
             for (String pid : patches) {
-                EngravingDef p = registry.find(pid).orElse(null);
+                EngravingDef p = shown(s, registry.find(pid).orElse(null));
                 if (p != null && p.skill().equals(resolved.id())) {
                     out = engraved(out, p);
                     own |= namesElement(p);
@@ -217,7 +222,8 @@ public final class EngravingService implements SkillOverlay {
     }
 
     /** What the skill would be with an engraving, in the character's attribute (menu preview). */
-    public SkillDef preview(PlayerSession s, SkillDef def, EngravingDef e) {
+    public SkillDef preview(PlayerSession s, SkillDef def, EngravingDef listed) {
+        EngravingDef e = shown(s, listed);
         SkillDef d = engraved(def, e);
         Element el = namesElement(e) ? null : attribute(s);
         return el == null ? d : attributed(d, el);

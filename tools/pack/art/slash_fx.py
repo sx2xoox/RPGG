@@ -851,11 +851,10 @@ def shaft(width, start=0.0, end=-16.0, tilt=45):
     lo, hi = 8 + min(start, end), 8 + max(start, end)
     for roll in ((tilt, tilt + 90) if tilt is not None else (0,)):
         for tex, e in (("#0", 0), ("#1", EPS)):
-            f = {"up": 90, "down": 90}
             out.append({"from": [8 - width / 2, 8 - e, lo], "to": [8 + width / 2, 8 + e, hi], "shade": False, "light_emission": 15,
                         "rotation": {"origin": [8, 8, 8], "x": 0, "y": 0, "z": roll},
-                        "faces": {"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": tex, "tintindex": int(tex[1])},
-                                  "down": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": tex, "tintindex": int(tex[1])}}})
+                        "faces": {"up": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": tex, "tintindex": int(tex[1])},
+                                  "down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": tex, "tintindex": int(tex[1])}}})
     return out
 
 
@@ -973,6 +972,10 @@ def effects():
         fx[name] = (draw, (), shaft(6, 12, -4), None)
     for name, draw in basic_fx.DARTS.items():
         fx[name] = (draw, (), shaft(3.4, 14, -2), None)
+    for name, draw in basic_fx.THRUSTS.items():
+        fx[name] = (draw, (), shaft(2.6, 0, -16), None)
+    import omen_fx
+    fx.update(omen_fx.effects())
     return fx
 
 

@@ -41,6 +41,7 @@ public final class Hazards {
         final long until;
         long nextHit;
         long nextDraw;
+        final Omens.Churn churn;
 
         Hazard(Strike strike, Location center, Spec spec, long now) {
             this.strike = strike;
@@ -48,6 +49,7 @@ public final class Hazards {
             this.spec = spec;
             this.until = now + spec.durationTicks();
             this.nextHit = now + Math.max(1, spec.intervalTicks() / 2);
+            this.churn = Omens.churn(center, spec.radius(), strike.element(), spec.durationTicks());
         }
     }
 
@@ -77,6 +79,7 @@ public final class Hazards {
     }
 
     private void drop(Hazard h) {
+        if (h.churn != null) h.churn.remove();
         perOwner.computeIfPresent(h.strike.source().uuid, (k, v) -> v <= 1 ? null : v - 1);
     }
 
@@ -94,7 +97,7 @@ public final class Hazards {
             }
             if (now >= h.nextDraw) {
                 h.nextDraw = now + 5;
-                Telegraphs.zone(h.center, h.spec.radius(), h.strike.element(), rng);
+                if (h.churn == null) Telegraphs.zone(h.center, h.spec.radius(), h.strike.element(), rng);
                 if (h.spec.flavor() != null) {
                     Telegraphs.puff(h.spec.flavor(), h.center.clone().add(0, 0.2, 0),
                             Math.max(1, (int) (h.spec.radius() * 1.5)), h.spec.radius() * 0.45, 0.01);
@@ -116,7 +119,11 @@ public final class Hazards {
     /** Removes every hazard of an owner (death, reset). */
     public void clearOwner(UUID owner) {
         if (perOwner.remove(owner) == null) return;
-        hazards.removeIf(h -> h.strike.source().uuid.equals(owner));
+        hazards.removeIf(h -> {
+            if (!h.strike.source().uuid.equals(owner)) return false;
+            if (h.churn != null) h.churn.remove();
+            return true;
+        });
     }
 
     public void clear() {

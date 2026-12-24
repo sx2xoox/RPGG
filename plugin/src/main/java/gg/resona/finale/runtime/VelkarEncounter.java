@@ -105,6 +105,8 @@ public final class VelkarEncounter implements Listener {
         final Location at;
         final long resolveAt;
         final long start;
+        boolean drawn;
+        gg.resona.mob.ability.Omens.Mark omen;
 
         Call(Location at, long start) {
             this.at = at;
@@ -544,10 +546,13 @@ public final class VelkarEncounter implements Listener {
     private void drawCall(Fight f, LivingEntity boss) {
         Call c = f.call;
         double progress = Math.min(1, (tick - c.start) / (double) CALL_WINDUP);
-        Telegraphs.circle(c.at, CALL_RADIUS, progress, Element.VOID);
+        if (!c.drawn) c.omen = gg.resona.mob.ability.Omens.area(c.at, CALL_RADIUS, 0, false, Element.VOID, (int) Math.max(1, c.resolveAt - tick));
+        c.drawn = true;
+        if (c.omen == null) Telegraphs.circle(c.at, CALL_RADIUS, progress, Element.VOID);
         if (tick < c.resolveAt) return;
         f.call = null;
-        Telegraphs.burst(c.at, CALL_RADIUS, Element.VOID);
+        if (c.omen != null) c.omen.remove();
+        Telegraphs.impact(c.at, 0, CALL_RADIUS, Element.VOID);
         c.at.getWorld().playSound(c.at, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.8f, 1.3f);
         CombatService combat = svc(CombatService.class);
         Combatant src = combat == null ? null : combat.resolve(boss);

@@ -39,6 +39,29 @@ piercing_shot:
       sound: entity.arrow.hit
       volume: 0.7
       pitch: 1.1
+  by_weapon:
+    daggers:
+      name: 꿰뚫기
+      description:
+        - 단검을 앞세워 여섯 칸을 파고들며 스치는 적을 모두 찌른다.
+      delivery:
+        type: dash
+        distance: 6
+        ticks: 5
+        lift: 0.05
+        hit_radius: 1.3
+        path:
+          - {type: damage, target: primary, coefficient: {base: 1.8, per_rank: 0.18}, hit: {particle: enchanted_hit, count: 10, flash: {book: impact, color: primary, scale: 1.7, y: 0.2, forward: 0.8}}}
+          - {type: sound, sound: entity.player.attack.crit, volume: 0.8, pitch: 1.3}
+      on_cast:
+        - {type: sound, sound: item.trident.throw, volume: 0.8, pitch: 1.5, at: caster}
+        - {type: sound, sound: block.amethyst_block.resonate, volume: 0.5, pitch: 1.8, at: caster}
+        - {type: drawn, book: stab, color: primary, scale: 1.8, length: 6.5, hold: 2, y: 1.05, forward: 0.8}
+        - {type: drawn, book: streak, color: primary, scale: 2.0, length: 6.5, y: 0.12}
+        - {type: drawn, book: wave, color: uncommon, scale: 1.0, y: 1.1, forward: 1.0, pitch: 90}
+      actions:
+        - {type: drawn, book: nick, color: primary, scale: 2.2, y: 1.1, roll: 14, follow: true, arm: true}
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.6}
 
 rapid_volley:
   class: seeker
@@ -75,6 +98,38 @@ rapid_volley:
       sound: entity.arrow.hit
       volume: 0.5
       pitch: 1.3
+  by_weapon:
+    daggers:
+      name: 난도질
+      description:
+        - 두 단검으로 앞의 적을 둘까지 네 번 난도질한다. 마지막은 두 날을 엇갈려 깊게 벤다.
+      aim: direction
+      delivery: {type: instant}
+      on_cast:
+        - {type: sound, sound: entity.player.attack.sweep, volume: 0.8, pitch: 1.7, at: caster}
+      actions:
+        - {type: damage, area: {shape: cone, radius: 3.6, angle: 100, max: 2}, coefficient: {base: 0.44, per_rank: 0.046}, hit: {particle: crit, count: 0, flash: {book: impact, color: uncommon, scale: 1.0, y: 0.2, forward: 0.7}}}
+        - {type: drawn, book: slash_a, color: uncommon, scale: 2.7, y: 1.15, roll: -24, follow: true, arm: true}
+        - type: delay
+          ticks: 3
+          actions:
+            - {type: damage, area: {shape: cone, radius: 3.6, angle: 100, max: 2}, coefficient: {base: 0.44, per_rank: 0.046}, hit: {particle: crit, count: 0, flash: {book: impact, color: uncommon, scale: 1.0, y: 0.2, forward: 0.7}}}
+            - {type: drawn, book: slash_b, color: uncommon, scale: 2.7, y: 1.05, roll: 20, follow: true}
+            - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.9}
+        - type: delay
+          ticks: 6
+          actions:
+            - {type: damage, area: {shape: cone, radius: 3.6, angle: 100, max: 2}, coefficient: {base: 0.44, per_rank: 0.046}, hit: {particle: crit, count: 0, flash: {book: impact, color: uncommon, scale: 1.0, y: 0.2, forward: 0.7}}}
+            - {type: drawn, book: slash_a, color: uncommon, scale: 2.9, y: 1.0, roll: 8, follow: true, arm: true}
+            - {type: sound, sound: entity.player.attack.sweep, volume: 0.6, pitch: 1.8}
+        - type: delay
+          ticks: 10
+          actions:
+            - {type: damage, area: {shape: cone, radius: 3.6, angle: 100, max: 2}, coefficient: {base: 0.74, per_rank: 0.077}, hit: {particle: crit, count: 8, flash: {book: burst, color: gold, scale: 1.7, y: 0.2, forward: 0.8}}}
+            - {type: drawn, book: slash_a, color: gold, scale: 3.4, y: 1.1, roll: -42, follow: true, arm: true}
+            - {type: drawn, book: slash_b, color: uncommon, scale: 3.4, y: 1.1, roll: 42, follow: true}
+            - {type: sound, sound: entity.player.attack.crit, volume: 0.9, pitch: 1.2}
+            - {type: sound, sound: entity.player.attack.sweep, volume: 0.9, pitch: 1.2}
 
 shadow_leap:
   class: seeker
@@ -118,6 +173,38 @@ shadow_leap:
       duration: 3
     - {type: drawn, book: wave, color: uncommon, scale: 1.4}
     - {type: drawn, book: aura, color: uncommon, scale: 1.16, tall: 1.1, y: 0, hold: 2, stay: 12, follow: true}
+  by_weapon:
+    daggers:
+      name: 그림자 걸음
+      description:
+        - 조준한 적의 등 뒤로 파고들어 베고 둔화시킨다. 잠시 이동 속도가 오른다.
+        - 조준한 적이 없으면 뒤로 물러나며 서 있던 자리의 적을 벤다.
+      aim: enemy
+      range: 12
+      delivery:
+        type: flank
+        distance: 7
+        ticks: 5
+        lift: 0.35
+        trail: {particle: large_smoke, count: 2, spread: 0.15, y: 0.6}
+        retreat:
+          - {type: damage, area: {radius: 3, at: caster}, coefficient: {base: 0.8, per_rank: 0.08}, hit: {particle: smoke, count: 8}}
+          - {type: status, area: {radius: 3, at: caster}, effect: chill, duration: 2}
+          - {type: drawn, book: wave, color: shade, scale: 3}
+          - {type: drawn, book: streak, color: uncommon, scale: 3.0, length: 5, y: 0.12, turn: 180}
+      on_cast:
+        - {type: status, target: self, effect: haste, duration: 3}
+        - {type: sound, sound: entity.illusioner.mirror_move, volume: 0.8, pitch: 1.4}
+        - {type: drawn, book: puff, color: dim, scale: 2.4, y: 0.9, hold: 2}
+        - {type: drawn, book: puff, color: shade, scale: 2.0, y: 0.5, hold: 2, delay: 2}
+      actions:
+        - {type: damage, target: primary, coefficient: {base: 1.1, per_rank: 0.11}, hit: {particle: crit, count: 8}}
+        - {type: status, target: primary, effect: chill, duration: 2.5}
+        - {type: sound, sound: entity.player.attack.crit, volume: 0.9, pitch: 0.9}
+        - {type: drawn, book: slash, color: shade, scale: 2.6, y: 1.1, roll: -34, follow: true, arm: true}
+        - {type: drawn, book: nick, color: uncommon, scale: 2.3, y: 1.1, roll: 30, delay: 2, follow: true}
+        - {type: drawn, book: impact, color: uncommon, scale: 1.5, at: primary, y: 1.0, forward: 0.6}
+        - {type: drawn, book: wave, color: shade, scale: 1.8}
 
 venom_arrow:
   class: seeker
@@ -167,6 +254,34 @@ venom_arrow:
       sound: entity.splash_potion.break
       volume: 0.8
       pitch: 0.8
+  by_weapon:
+    daggers:
+      name: 독니
+      description:
+        - 독을 바른 단검 두 자루를 깊이 찔러 넣는다. 발밑에 작은 독안개가 퍼진다.
+        - 독안개 속의 적은 지속 피해를 입고 약해진다.
+      aim: enemy
+      range: 4
+      delivery: {type: instant}
+      on_cast:
+        - {type: sound, sound: entity.player.attack.strong, volume: 0.8, pitch: 1.4, at: caster}
+      actions:
+        - {type: damage, target: primary, coefficient: {base: 1.15, per_rank: 0.12}, hit: {particle: crit, count: 6}}
+        - type: zone
+          at: primary
+          radius: 2.4
+          duration: [5, 5, 5.5, 5.5, 6]
+          interval: 10
+          ring: {particle: dust, color: uncommon, size: 1.0, y: 0.15}
+          actions:
+            - {type: damage, coefficient: {base: 0.2, per_rank: 0.033}, dot: true, hit: {particle: dust, color: uncommon, count: 4}}
+            - {type: status, effect: weaken, duration: 2}
+            - {type: rain, book: puff, color: venom, scale: 1.5, radius: 1.6, count: 2, over: 6, y: 0.6, hold: 2, rise: 0.7}
+            - {type: drawn, book: wave, color: venom, scale: 2.4, at: origin}
+        - {type: sound, sound: entity.spider.hurt, volume: 0.5, pitch: 1.6}
+        - {type: drawn, book: stab, color: venom, scale: 1.5, length: 2.8, hold: 2, y: 1.3, forward: 0.4, side: 0.3, aim: 1, arm: true}
+        - {type: drawn, book: stab, color: uncommon, scale: 1.5, length: 2.8, hold: 2, y: 1.2, forward: 0.4, side: -0.3, aim: 1, delay: 2}
+        - {type: drawn, book: puff, color: venom, scale: 1.7, at: primary, y: 1.0, hold: 2}
 
 arrow_rain:
   class: seeker
@@ -204,6 +319,29 @@ arrow_rain:
           pitch: 1.0
         - {type: rain, book: dart, color: uncommon, scale: 1.5, radius: 4.0, count: 5, over: 6, y: 6.5, pitch: 90, hold: 2, stay: 5, rise: -6.3}
         - {type: rain, book: impact, color: uncommon, scale: 0.9, radius: 3.8, count: 2, over: 5, y: 0.4, delay: 5}
+  by_weapon:
+    daggers:
+      name: 칼날비
+      description:
+        - 단검을 흩뿌려 내 둘레 네 칸을 벤다. 칼날은 나를 따라다닌다.
+      aim: self
+      delivery: {type: instant}
+      on_cast:
+        - {type: sound, sound: item.trident.throw, volume: 0.9, pitch: 1.2, at: caster}
+        - {type: drawn, book: spin, color: uncommon, scale: 3.2, y: 1.0, follow: true}
+      actions:
+        - type: zone
+          at: caster
+          follow: true
+          radius: 4
+          duration: [3, 3, 3.5, 3.5, 4]
+          interval: 6
+          actions:
+            - {type: damage, coefficient: {base: 0.27, per_rank: 0.03}, hit: {particle: crit, count: 3}}
+            - {type: sound, sound: entity.player.attack.sweep, volume: 0.4, pitch: 1.9}
+            - {type: rain, book: knife, color: uncommon, scale: 1.5, radius: 3.5, count: 4, over: 6, y: 5.2, pitch: 90, hold: 2, stay: 5, rise: -5.0}
+            - {type: rain, book: impact, color: gold, scale: 0.8, radius: 3.3, count: 2, over: 5, y: 0.4, delay: 5}
+            - {type: drawn, book: rim, color: uncommon, scale: 4, stay: 6}
 
 snare_trap:
   class: seeker
@@ -261,6 +399,54 @@ snare_trap:
         - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 0}
         - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 120}
         - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 240}
+  by_weapon:
+    daggers:
+      name: 발목 덫
+      description:
+        - 발밑에 덫을 놓고 뒤로 가볍게 물러난다. 최대 두 개까지 설치할 수 있다.
+        - 덫을 밟은 적은 피해를 입고 기절하며 출혈한다.
+      aim: self
+      delivery: {type: instant}
+      actions:
+        - type: zone
+          at: caster
+          radius: 1.8
+          duration: 20
+          interval: 4
+          trigger: enter
+          arm_ticks: 8
+          max_triggers: 1
+          limit: 2
+          ring: {particle: dust, color: dim, size: 0.9, y: 0.08}
+          display: {model: fx/snare_trap, material: tripwire_hook, scale: 0.9, height: 0.15}
+          actions:
+            - type: damage
+              area: {radius: 2.2}
+              coefficient: {base: 1.2, per_rank: 0.12}
+              hit: {particle: crit, count: 8}
+            - type: status
+              area: {radius: 2.2}
+              effect: stun
+              duration: [1.5, 1.5, 1.75, 1.75, 2]
+            - type: status
+              area: {radius: 2.2}
+              effect: bleed
+              duration: 4
+            - type: sound
+              sound: block.tripwire.click_on
+              volume: 1.0
+              pitch: 0.7
+            - type: sound
+              sound: entity.player.attack.crit
+              volume: 0.8
+              pitch: 0.8
+            - {type: drawn, book: sigil_snare, color: uncommon, scale: 2.2, hold: 2, stay: 14, at: origin, spin: 60}
+            - {type: drawn, book: wave, color: uncommon, scale: 2.2, at: origin}
+            - {type: drawn, book: burst, color: uncommon, scale: 1.8, y: 0.7, at: origin}
+            - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 0}
+            - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 120}
+            - {type: drawn, book: chain, color: uncommon, scale: 1.4, at: origin, y: 0.9, length: 2.2, pitch: 20, turn: 240}
+        - {type: hop, distance: 3.5}
 
 hunters_mark:
   class: seeker
@@ -291,6 +477,24 @@ hunters_mark:
     - {type: drawn, book: sigil_hunt, color: hp, scale: 1.0, hold: 2, stay: 30, at: primary, y: 1.3, pitch: 90, forward: 1.0, billboard: true, grow: 0.8}
     - {type: drawn, book: wave, color: warning, scale: 1.3, at: primary}
     - {type: drawn, book: flare, color: hp, scale: 1.2, y: 1.3, at: primary}
+  by_weapon:
+    daggers:
+      name: 급소 표식
+      description:
+        - 바짝 붙어 급소에 칼자국으로 표식을 새긴다.
+        - 표식이 새겨진 적은 받는 피해가 늘어난다.
+      aim: enemy
+      range: 4
+      delivery: {type: instant}
+      actions:
+        - {type: damage, target: primary, coefficient: {base: 0.8, per_rank: 0.08}}
+        - {type: status, target: primary, effect: shock, duration: [5, 5.5, 6, 6.5, 7], stacks: 2}
+        - {type: sound, sound: entity.player.attack.crit, volume: 0.7, pitch: 1.5}
+        - {type: sound, sound: block.amethyst_block.chime, volume: 1.0, pitch: 1.6, at: caster}
+        - {type: drawn, book: nick, color: hp, scale: 2.0, y: 1.2, roll: 45, follow: true, arm: true}
+        - {type: drawn, book: nick, color: warning, scale: 2.0, y: 1.2, roll: -45, delay: 3, follow: true}
+        - {type: drawn, book: sigil_hunt, color: hp, scale: 0.55, hold: 2, stay: 30, delay: 3, at: primary, y: 1.25, pitch: 90, forward: 0.6, billboard: true, grow: 0.85}
+        - {type: drawn, book: wave, color: warning, scale: 1.3, at: primary}
 
 explosive_arrow:
   class: seeker
@@ -339,3 +543,31 @@ explosive_arrow:
     - {type: drawn, book: wave, color: gold, scale: 4, delay: 3, at: origin}
     - {type: drawn, book: puff, color: dim, scale: 2.6, y: 1.6, hold: 2, delay: 7, at: origin}
     - {type: rubble, radius: 3.4, angle: 360, count: 8, lanes: 8, size: 0.7, at: origin}
+  by_weapon:
+    daggers:
+      name: 화약 단검
+      description:
+        - 화약을 매단 단검을 적에게 꽂고 뒤로 물러난다. 잠시 뒤 터져 주변의 적을 태운다.
+      aim: enemy
+      range: 4
+      delivery: {type: instant}
+      on_cast:
+        - {type: sound, sound: entity.player.attack.strong, volume: 0.9, pitch: 1.1, at: caster}
+        - {type: sound, sound: entity.tnt.primed, volume: 0.9, pitch: 1.5}
+      actions:
+        - {type: drawn, book: stab, color: fire, scale: 1.5, length: 2.8, hold: 2, y: 1.3, forward: 0.4, aim: 1, arm: true}
+        - {type: drawn, book: knife, color: fire, scale: 1.3, at: primary, y: 2.6, pitch: 90, stay: 15}
+        - {type: rain, book: flare, color: gold, scale: 0.7, at: primary, radius: 0.3, count: 5, over: 15, y: 2.7}
+        - {type: hop, distance: 4.5}
+        - type: delay
+          ticks: 15
+          actions:
+            - {type: damage, area: {radius: 3.5, at: primary}, coefficient: {base: 2.6, per_rank: 0.27}, element: fire, hit: {particle: flame, count: 8}}
+            - {type: status, area: {radius: 3.5, at: primary}, effect: burn, duration: 3}
+            - {type: knockback, area: {radius: 3.5, at: primary}, strength: 0.5, vertical: 0.3, from: caster}
+            - {type: sound, sound: entity.generic.explode, volume: 0.9, pitch: 1.3, at: primary}
+            - {type: drawn, book: boom, color: fire, scale: 3.2, y: 1.0, hold: 2, at: primary}
+            - {type: drawn, book: wave, color: fire, scale: 3.5, at: primary}
+            - {type: drawn, book: wave, color: gold, scale: 3.5, delay: 3, at: primary}
+            - {type: drawn, book: puff, color: dim, scale: 2.4, y: 1.6, hold: 2, delay: 7, at: primary}
+

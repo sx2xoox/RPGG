@@ -84,7 +84,7 @@ final class CrossSlot {
         List<Component> out = new ArrayList<>();
         List<EngravingDef> list = b.engravings(def.id());
         if (list.isEmpty()) return out;
-        EngravingDef worn = b.worn(s, def.id());
+        EngravingDef worn = b.shown(s, b.worn(s, def.id()));
         int unlocked = 0;
         for (EngravingDef e : list) if (b.unlocked(s, e)) unlocked++;
         if (worn != null) out.add(Messages.item("clazz.engrave.line.worn", Text.ph("name", Text.mm(worn.name()))));

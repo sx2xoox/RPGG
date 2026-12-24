@@ -285,8 +285,8 @@ seeker:
       role: 단일 고피해
       archetype: single
       description:
-        - 멀찍이 떨어져 한 발씩 공들여 쏜다.
-        - 거리가 멀수록 더 아프게 박힌다.
+        - 활로는 멀찍이서 한 발씩 공들여 쏘고, 쌍단검으로는 등 뒤에서 급소를 찌른다.
+        - 한 놈만 노릴 때 가장 강하다.
       skills: [deadeye_shot, crippling_shot, killshot]
       # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
       basic:
@@ -305,7 +305,7 @@ seeker:
       passive:
         name: 매의 눈
         description:
-          - 8블록 이상 떨어진 적에게 주는 스킬 피해 +17%.
+          - 8칸 이상 떨어진 적(쌍단검은 4칸 안의 적)에게 주는 스킬 피해 +17%.
           - 스킬 치명타 피해 +8%. 기본 공격이 적중하면 공명력 +3(0.4초에 한 번).
         effects:
           - type: trigger
@@ -315,7 +315,7 @@ seeker:
             outcome: {type: mana, per_rank: 3}
           - type: damage
             kinds: [skill]
-            when: {min_distance: 8}
+            when: {min_distance: 8, blades_within: 4}
             per_rank: 0.17
           - type: crit_damage
             kinds: [skill]

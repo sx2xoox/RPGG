@@ -32,6 +32,12 @@ public enum WeaponType {
         this.damageFactor = damageFactor;
     }
 
+    /** The type with that id (any case), or null. */
+    public static WeaponType byId(String id) {
+        for (WeaponType t : values()) if (t.id.equalsIgnoreCase(id == null ? "" : id.trim())) return t;
+        return null;
+    }
+
     public String classId() {
         return classId;
     }

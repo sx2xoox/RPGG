@@ -70,6 +70,21 @@ public final class AbilityRunner {
         /** Extra ground-zone targets and their points (zones dropped on several players), primary first. */
         final List<Player> targets = new ArrayList<>(2);
         final List<Location> points = new ArrayList<>(2);
+        /** Drawn warnings, in the order {@link #telegraph} asks for them; a null entry is drawn with particles. */
+        final List<Omens.Mark> omens = new ArrayList<>(2);
+        /** The beam itself while it is channelled, one per spoke. */
+        final List<Omens.Mark> rays = new ArrayList<>(2);
+
+        int left(long now) {
+            return (int) Math.max(1, windupEnd - now);
+        }
+
+        void clearOmens() {
+            for (Omens.Mark o : omens) if (o != null) o.remove();
+            for (Omens.Mark o : rays) if (o != null) o.remove();
+            omens.clear();
+            rays.clear();
+        }
 
         Cast(AbilityDef a, int index, long start) {
             this.a = a;
@@ -147,8 +162,7 @@ public final class AbilityRunner {
 
     public void forget(ActiveMob m) {
         engaged.remove(m);
-        unroot(m);
-        m.cast = null;
+        finish(m);
     }
 
     /** Whether the mob is busy with an ability (the brain does not move or attack meanwhile). */
@@ -276,7 +290,7 @@ public final class AbilityRunner {
             track(m, c, p);
             if (!c.a.mobile()) e.getPathfinder().stopPathfinding();
             if (c.target != null && c.target.isValid()) e.lookAt(c.target);
-            if (((now - c.start) & 1) == 0) telegraph(m, c, p);
+            if (((now - c.start) & 1) == 0) telegraph(m, c, p, now);
             if (now >= c.windupEnd) release(m, c, now);
             return;
         }
@@ -304,38 +318,93 @@ public final class AbilityRunner {
         if (d.lengthSquared() > 1e-4) c.dir = d;
     }
 
-    private void telegraph(ActiveMob m, Cast c, double p) {
+    private void telegraph(ActiveMob m, Cast c, double p, long now) {
         Location at = m.entity.getLocation();
         AbilityDef a = c.a;
+        int left = c.left(now);
         switch (a.type()) {
-            case CHARGE -> Telegraphs.lane(at, c.dir.getX(), 0, c.dir.getZ(), clip(at, c.dir, a.length()), a.width(), p, a.element());
-            case LEAP_SLAM -> Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
-            case AOE_PULSE -> {
-                Telegraphs.circle(at, a.radius(), p, a.element());
-                if (a.inner() > 0) Telegraphs.safeRing(at, a.inner());
-            }
+            case CHARGE -> lane(c, 0, at, c.dir, clip(at, c.dir, a.length()), chargeReach(m, a), p, a.element(), left);
+            case LEAP_SLAM -> area(c, 0, ground(c.point), a, p, left + leapTicks(at, c.point));
+            case AOE_PULSE -> area(c, 0, at, a, p, left);
             case GROUND_ZONE -> {
-                if (c.points.isEmpty()) Telegraphs.circle(ground(c.point), a.radius(), p, a.element());
-                for (Location pt : c.points) Telegraphs.circle(ground(pt), a.radius(), p, a.element());
+                if (c.points.isEmpty()) area(c, 0, ground(c.point), a, p, left);
+                for (int i = 0; i < c.points.size(); i++) area(c, i, ground(c.points.get(i)), a, p, left);
             }
-            case BEAM -> {
-                if (a.radialBeam()) {
-                    Location base = radialOrigin(m);
-                    for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), a.beams())) {
-                        Vector v = new Vector(d[0], 0, d[1]);
-                        Telegraphs.lane(base.clone().subtract(0, 0.85, 0), d[0], 0, d[1], clip(base, v, a.length()),
-                                Math.max(0.3, a.width()), p, a.element());
-                    }
-                    if (a.sweep() != 0) Telegraphs.sweepArrow(base, c.dir.getX(), c.dir.getZ(), a.sweep(), a.length() * 0.6, a.element());
-                    return;
-                }
-                Location eye = m.entity.getEyeLocation();
-                Vector dir = beamDir(m, c);
-                Telegraphs.lane(eye.clone().subtract(0, 0.4, 0), dir.getX(), dir.getY(), dir.getZ(),
-                        clip(eye, dir, a.length()), Math.max(0.3, a.width()), p, a.element());
+            case BEAM -> beamLanes(m, c, p, left);
+            case PROJECTILE_VOLLEY -> {
+                if (m.boss == null || a.count() < 2) Telegraphs.charge(at, m.entity.getHeight(), p, a.element());
+                else volleyLanes(m, c, p, left);
             }
             case TELEPORT_BEHIND -> Telegraphs.puff(Particle.PORTAL, at.clone().add(0, 1, 0), 6, 0.4, 0.2);
             default -> Telegraphs.charge(at, m.entity.getHeight(), p, a.element());
+        }
+    }
+
+    /** Half-width of the strip a charging body really sweeps. */
+    private static double chargeReach(ActiveMob m, AbilityDef a) {
+        return a.width() + m.entity.getWidth() / 2;
+    }
+
+    /** Half-width in which a beam hits (see {@link #beamLine}), measured to the edge of a player's body. */
+    private static double beamReach(AbilityDef a) {
+        return Math.max(0.3, a.width()) + 0.1;
+    }
+
+    private static int leapTicks(Location from, Location to) {
+        return (int) Math.clamp(Math.round(8 + Math.sqrt(Geometry.distSqXZ(from.getX(), from.getZ(), to.getX(), to.getZ())) * 0.9), 10, 28);
+    }
+
+    private static void area(Cast c, int i, Location center, AbilityDef a, double p, int left) {
+        double inner = a.type() == AbilityType.AOE_PULSE ? a.inner() : 0;
+        if (c.omens.size() <= i) c.omens.add(Omens.area(center, a.radius(), inner, a.share(), a.element(), left));
+        else if (c.omens.get(i) instanceof Omens.Area o) o.move(center);
+        if (c.omens.get(i) != null) return;
+        Telegraphs.circle(center, a.radius(), p, a.element());
+        if (inner > 0) Telegraphs.safeRing(center, inner);
+    }
+
+    /** {@code left} 0: the lane is hurting now. */
+    private static void lane(Cast c, int i, Location from, Vector dir, double length, double half, double p, Element e, int left) {
+        if (c.omens.size() <= i) c.omens.add(Omens.lane(from, dir, length, half, e, left));
+        else if (c.omens.get(i) instanceof Omens.Lane o) o.aim(from, dir, length);
+        if (c.omens.get(i) == null) Telegraphs.lane(from, dir.getX(), 0, dir.getZ(), length, half, p, e);
+    }
+
+    /** Ground under every spoke of a beam, and the way a sweeping one will turn. */
+    private static void beamLanes(ActiveMob m, Cast c, double p, int left) {
+        AbilityDef a = c.a;
+        Location feet = m.entity.getLocation();
+        if (!a.radialBeam()) {
+            Location eye = m.entity.getEyeLocation();
+            Vector dir = beamDir(m, c);
+            double flat = Math.hypot(dir.getX(), dir.getZ());
+            lane(c, 0, feet, dir, clip(eye, dir, a.length()) * Math.max(0.2, flat), beamReach(a), p, a.element(), left);
+            return;
+        }
+        Location base = radialOrigin(m);
+        int i = 0;
+        for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), a.beams())) {
+            Vector v = new Vector(d[0], 0, d[1]);
+            lane(c, i++, feet, v, clip(base, v, a.length()), beamReach(a), p, a.element(), left);
+        }
+        if (a.sweep() == 0 || left <= 0) return;
+        for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), a.beams())) {
+            Vector v = new Vector(d[0], 0, d[1]);
+            if (c.omens.size() <= i) c.omens.add(Omens.turn(feet, v, Math.min(5.5, a.length() * 0.55), a.sweep() > 0, a.element(), left));
+            else if (c.omens.get(i) instanceof Omens.Turn t) t.aim(feet, v);
+            if (c.omens.get(i++) == null) Telegraphs.sweepArrow(base, d[0], d[1], a.sweep(), a.length() * 0.6, a.element());
+        }
+    }
+
+    /** A boss fanning out projectiles shows where each will fly. */
+    private static void volleyLanes(ActiveMob m, Cast c, double p, int left) {
+        Location at = m.entity.getLocation();
+        Vector aim = c.target != null && c.target.isValid() ? horizontal(c.target.getLocation().toVector().subtract(at.toVector())) : c.dir;
+        int n = Math.min(9, c.a.count());
+        for (int i = 0; i < n; i++) {
+            double[] r = Geometry.rotateXZ(aim.getX(), aim.getZ(), -c.a.spread() / 2 + c.a.spread() * i / (n - 1));
+            Vector v = new Vector(r[0], 0, r[1]);
+            lane(c, i, at, v, clip(at, v, 9), 0.35, p, c.a.element(), left);
         }
     }
 
@@ -352,6 +421,7 @@ public final class AbilityRunner {
                 c.origin = at.clone();
                 int ticks = (int) Math.ceil(a.length() / Math.max(0.2, a.speed()));
                 c.activeEnd = now + Math.clamp(ticks, 2, 60);
+                for (Omens.Mark o : c.omens) if (o != null) o.grace = 70;
                 unroot(m);
                 return;
             }
@@ -359,7 +429,7 @@ public final class AbilityRunner {
                 Location dest = ground(c.point);
                 double dx = dest.getX() - at.getX(), dz = dest.getZ() - at.getZ();
                 double d = Math.sqrt(dx * dx + dz * dz);
-                int ticks = (int) Math.clamp(Math.round(8 + d * 0.9), 10, 28);
+                int ticks = leapTicks(at, dest);
                 double h = LeapArc.horizontalSpeed(d, ticks);
                 double vy = LeapArc.verticalSpeed(dest.getY() - at.getY(), ticks);
                 Vector v = d < 1e-3 ? new Vector(0, 0.6, 0) : new Vector(dx / d * h, Math.max(0.42, vy), dz / d * h);
@@ -369,6 +439,11 @@ public final class AbilityRunner {
                 c.stage = Stage.ACTIVE;
                 c.point = dest;
                 c.activeEnd = now + ticks + 20;
+                if (!c.omens.isEmpty() && c.omens.getFirst() instanceof Omens.Area o) {
+                    o.move(dest);
+                    o.grace = 30;
+                    o.retime(ticks);
+                }
                 c.nextPulse = now + 4;
                 return;
             }
@@ -382,8 +457,7 @@ public final class AbilityRunner {
                 }
                 if (a.share()) s = s.scaled(AbilityShapes.shareFactor(hit.size()));
                 for (Player p : hit) s.apply(rt, p, at);
-                if (a.inner() > 0) Telegraphs.ringBurst(at, a.inner(), a.radius(), a.element());
-                else Telegraphs.burst(at, a.radius(), a.element());
+                Telegraphs.impact(at, a.inner(), a.radius(), a.element());
             }
             case SUMMON -> summon(m, a, c.target, false);
             case HEAL_ALLIES -> heal(m, a);
@@ -395,6 +469,7 @@ public final class AbilityRunner {
                     beamPulse(m, c, true);
                 } else {
                     c.stage = Stage.ACTIVE;
+                    c.clearOmens();
                     c.activeEnd = now + a.duration();
                     c.nextPulse = now;
                     return;
@@ -406,7 +481,7 @@ public final class AbilityRunner {
                     Location center = ground(pt);
                     engine.hazards.place(Strike.of(m, a, true), center,
                             new Hazards.Spec(a.radius(), 2.5, a.duration(), a.interval(), zoneFlavor(a.element())), now);
-                    Telegraphs.burst(center, a.radius() * 0.6, a.element());
+                    Telegraphs.impact(center, 0, a.radius(), a.element());
                 }
             }
             case SHIELD_PHASE -> shieldPhase(m, a, c.target, now);
@@ -448,7 +523,7 @@ public final class AbilityRunner {
                     List<Player> hit = playersInRadius(at, a.radius(), 3);
                     if (a.share()) s = s.scaled(AbilityShapes.shareFactor(hit.size()));
                     for (Player p : hit) s.apply(rt, p, at);
-                    Telegraphs.burst(at, a.radius(), a.element());
+                    Telegraphs.impact(at, 0, a.radius(), a.element());
                     at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.9f, 0.7f);
                     finish(m);
                 }
@@ -466,9 +541,8 @@ public final class AbilityRunner {
                 if (now >= c.nextPulse) {
                     c.nextPulse = now + a.interval();
                     beamPulse(m, c, false);
-                } else {
-                    drawBeam(m, c);
                 }
+                drawBeam(m, c);
                 if (now >= c.activeEnd) finish(m);
             }
             default -> finish(m);
@@ -597,7 +671,7 @@ public final class AbilityRunner {
         at.getWorld().playSound(at, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.4f);
     }
 
-    private Vector beamDir(ActiveMob m, Cast c) {
+    private static Vector beamDir(ActiveMob m, Cast c) {
         Location eye = m.entity.getEyeLocation();
         if (c.stage == Stage.WINDUP && c.target != null && c.target.isValid() && c.progress(MobRuntime.now()) <= 0.7) {
             Vector v = c.target.getLocation().add(0, c.target.getHeight() * 0.5, 0).toVector().subtract(eye.toVector());
@@ -636,21 +710,32 @@ public final class AbilityRunner {
                     end.getX(), end.getY(), end.getZ());
             if (dsq <= w * w && (struck == null || struck.add(p.getUniqueId()))) s.apply(rt, p, single ? eye : null);
         }
-        drawLine(eye, dir, len, c.a);
+        if (single) {
+            if (Omens.ray(eye, dir, len, beamReach(c.a), c.a.element(), 7) == null) drawLine(eye, dir, len, c.a);
+        }
     }
 
+    /** The channelled beam and the ground it covers, every tick. */
     private void drawBeam(ActiveMob m, Cast c) {
+        beamLanes(m, c, 1, 0);
         if (c.a.radialBeam()) {
             Location base = radialOrigin(m);
+            int i = 0;
             for (double[] d : AbilityShapes.spokes(c.dir.getX(), c.dir.getZ(), c.a.beams())) {
                 Vector v = new Vector(d[0], 0, d[1]);
-                drawLine(base, v, clip(base, v, c.a.length()), c.a);
+                ray(c, i++, base, v, clip(base, v, c.a.length()));
             }
             return;
         }
         Location eye = m.entity.getEyeLocation();
         Vector dir = c.dir.clone().normalize();
-        drawLine(eye, dir, clip(eye, dir, c.a.length()), c.a);
+        ray(c, 0, eye, dir, clip(eye, dir, c.a.length()));
+    }
+
+    private static void ray(Cast c, int i, Location from, Vector dir, double length) {
+        if (c.rays.size() <= i) c.rays.add(Omens.ray(from, dir, length, beamReach(c.a), c.a.element(), c.a.duration() + 5));
+        else if (c.rays.get(i) instanceof Omens.Ray r) r.aim(from, dir, length);
+        if (c.rays.get(i) == null) drawLine(from, dir, length, c.a);
     }
 
     private static void drawLine(Location eye, Vector dir, double len, AbilityDef a) {
@@ -665,6 +750,7 @@ public final class AbilityRunner {
     // ------------------------------------------------------------------ lifecycle helpers
 
     private void finish(ActiveMob m) {
+        if (m.cast instanceof Cast c) c.clearOmens();
         unroot(m);
         m.cast = null;
     }

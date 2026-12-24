@@ -284,6 +284,7 @@ public final class DpsSimulator {
                     for (int i = 0; i < hops; i++) f += Math.pow(ch.falloff(), i);
                     sum += f * estimate(ch.actions(), d, rank, new Scenario(sc.id(), 1, sc.seconds()), 1, del);
                 }
+                case SkillAction.Dart dt -> sum += estimate(dt.actions(), d, rank, sc, 1, del);
                 default -> {
                 }
             }
@@ -327,6 +328,9 @@ public final class DpsSimulator {
 
     // ------------------------------------------------------------------ simulation state
 
+    /** How long a lone target takes to turn round after a flanking step. */
+    static final double BEHIND_SECONDS = 1.0;
+
     private final class Run implements Condition.View {
         final Build b;
         final Scenario sc;
@@ -360,6 +364,7 @@ public final class DpsSimulator {
         final PriorityQueue<Event> events = new PriorityQueue<>(Comparator.comparingDouble(Event::at).thenComparingLong(Event::seq));
         long seq;
         double effectReady;
+        double behindUntil = -1;
         double burstReady;
         /** Set while the attribute itself deals damage: no talents, no effects of its own. */
         boolean raw;
@@ -473,6 +478,10 @@ public final class DpsSimulator {
                     at(t + dash.ticks() / 20.0, () -> run(d.actions(), d, r, power, 1));
                 }
                 case Delivery.Leap l -> at(t + l.ticks() / 20.0, () -> run(d.actions(), d, r, power, 1));
+                case Delivery.Flank fl -> {
+                    behindUntil = t + BEHIND_SECONDS;
+                    run(d.actions(), d, r, power, 1);
+                }
                 case Delivery.Blink bl -> {
                     run(bl.departActions(), d, r, power, 1);
                     run(d.actions(), d, r, power, 1);
@@ -554,6 +563,7 @@ public final class DpsSimulator {
                             else at(when, () -> run(ch.actions(), d, r, p, 1));
                         }
                     }
+                    case SkillAction.Dart dt -> run(dt.actions(), d, r, power, 1);
                     default -> {
                     }
                 }
@@ -822,6 +832,7 @@ public final class DpsSimulator {
                 case SkillAction.Condition.HasStatus hs -> (hs.ofCaster() ? selfStacks(hs.effect()) : stacks(hs.effect())) >= hs.minStacks();
                 case SkillAction.Condition.PreviousSkill ps -> ((castPrev != null && castPrev.equals(d.id())) == ps.same());
                 case SkillAction.Condition.CasterWithin cw -> true;
+                case SkillAction.Condition.Behind b -> t <= behindUntil;
             };
         }
 
@@ -867,6 +878,11 @@ public final class DpsSimulator {
         @Override
         public double distance() {
             return distance;
+        }
+
+        @Override
+        public boolean blades() {
+            return b.weapon().type() == gg.resona.item.model.WeaponType.DAGGERS;
         }
 
         @Override

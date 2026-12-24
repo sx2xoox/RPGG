@@ -296,6 +296,7 @@ public final class ClassContentValidator {
                         case SkillAction.Zone z -> accept(z.actions());
                         case SkillAction.Delay d -> accept(d.actions());
                         case SkillAction.Chain c -> accept(c.actions());
+                        case SkillAction.Dart d -> accept(d.actions());
                         case SkillAction.When w -> accept(List.of(w.action()));
                         case SkillAction.ScaleByStacks sb -> accept(List.of(sb.action()));
                         case SkillAction.Guard g -> accept(g.counter());
@@ -308,6 +309,7 @@ public final class ClassContentValidator {
         walk.accept(s.onCast());
         walk.accept(s.actions());
         if (s.delivery() instanceof Delivery.Dash d) walk.accept(d.pathActions());
+        if (s.delivery() instanceof Delivery.Flank f) walk.accept(f.retreatActions());
         if (s.delivery() instanceof Delivery.Blink b) walk.accept(b.departActions());
         if (s.delivery() instanceof Delivery.Projectile p) walk.accept(p.detonateActions());
     }

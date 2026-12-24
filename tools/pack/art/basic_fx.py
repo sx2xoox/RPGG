@@ -7,6 +7,7 @@ arcs     crag (breaker), aegis (guardian), scope (sniper), thorn (trapper), plum
          links (binder), storm (thunderlash), ribs (bladedancer), petals (rhythmist)
 whips    chainlash (binder), voltlash (thunderlash)
 flights  prism, dial, chime, lance, needle, barb, razor, sway
+daggers  knife (thrown or stuck), stab (thrust): the seeker's twin-dagger skills
 """
 from __future__ import annotations
 
@@ -699,8 +700,57 @@ def sway(seed=45):
     return out
 
 
+def knife(seed=47):
+    """A dagger in flight or stuck fast (right = point): leaf blade with a fuller, short guard, wrapped grip, ring pommel."""
+    out = []
+    for f in range(3):
+        c = Canvas(256, 56)
+        x, Y = c.x, c.y - 28
+        A = np.abs(Y)
+        n = noise((x + f * 45) / 22, c.y / 1.5, seed)
+        for s in (-1, 1):                                                       # wind off the guard, one turn per loop
+            yy = s * (9 + 9 * (1 - x / 128)) * np.cos(x / 21 + f * 2.1)
+            e = np.abs(Y - yy) / 2.2
+            tint(c, (e < 1) & (x < 118), .35 + .3 * e, (1 - e) * np.clip(x / 118, 0, 1) ** 1.4 * (.35 + .65 * n))
+        t = np.clip((x - 118) / 134, 0, 1)
+        w = 12.5 * np.clip(1 - t, 0, 1) ** .72 * (.8 + .5 * np.sin(np.clip(t * 1.6, 0, 1) * math.pi) ** 2)
+        blade = (x > 116) & (x < 252) & (A < w)
+        tint(c, (x > 112) & (A < w + 7), np.full_like(x, .72), np.clip(1 - (A - w) / 7, 0, 1) ** 2 * .5)
+        tint(c, blade, np.where(A > w - 2.4, 0, np.where(A < 1.5, .5, np.where(Y < 0, .1, .34))), np.full_like(x, 1.0))
+        tint(c, (np.abs(x - 112) < 4.6 - A * .08) & (A < 21), np.where(x > 112, .12, .42), np.full_like(x, 1.0))
+        tint(c, (x > 66) & (x < 109) & (A < 4.8), np.where((x + Y * .8) % 9 < 3, .85, .45), np.full_like(x, 1.0))
+        q = np.hypot(x - 57, Y)
+        tint(c, (q < 9.5) & (q > 4.2), np.where(Y < 0, .15, .5), np.full_like(x, 1.0))
+        out.append(c.image())
+    return out
+
+
+def stab(seed=49):
+    """One thrust (right = as deep as it goes): a white spike that shoots out, then splits into two sprung hairlines."""
+    out = []
+    for head, tail, w, gap in ((.6, 0, 1, 0), (1, .06, 1.15, 0), (1, .3, .8, 3), (1, .55, .5, 8), (1, .78, .3, 13)):
+        c = Canvas(256, 56)
+        u, Y = c.x / 256, c.y - 28
+        v = np.clip((u - tail) / (head - tail), 0, 1)
+        on = (u > tail) & (u < head)
+        n = noise(c.x / 34, c.y / 1.4, seed)
+        body = 11 * w * v ** .9 * np.clip((1 - v) / .22, 0, 1) ** .8
+        for s in ((0,) if gap == 0 else (-1, 1)):
+            A = np.abs(Y - s * gap * np.sin(v * math.pi))
+            k = body if gap == 0 else body * .45
+            tint(c, on & (A < k + 9), np.full_like(u, .7), np.clip(1 - (A - k) / 9, 0, 1) ** 2 * v * .55 * w)
+            tint(c, on & (A < k), np.clip(A / np.maximum(k, .1) * .5 + .25 * (n - .5), 0, 1), np.clip(v * 2, 0, 1))
+        for s in (-1, 1):                                                       # air pushed aside at the point
+            X = c.x - 256 * (tail + (head - tail) * .72)
+            q = np.abs(np.abs(Y) - (6 + gap + (22 - X) * .42)) / 2.6
+            tint(c, (X > -16) & (X < 14) & (s * Y > 0) & (q < 1), .1 + .3 * q, (1 - q) * w)
+        out.append(c.image())
+    return out
+
+
 ARCS = {"crag": crag, "aegis": aegis, "scope": scope, "thorn": thorn, "plume": plume, "verdict": verdict, "links": links,
         "storm": storm, "ribs": ribs, "petals": petals}
 LASHES = {"chainlash": chainlash, "voltlash": voltlash}
 COMETS = {"prism": prism, "dial": dial, "chime": chime, "lance": lance, "razor": razor, "sway": sway}
-DARTS = {"needle": needle, "barb": barb}
+DARTS = {"needle": needle, "barb": barb, "knife": knife}
+THRUSTS = {"stab": stab}

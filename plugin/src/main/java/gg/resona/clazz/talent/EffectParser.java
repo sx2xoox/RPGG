@@ -155,7 +155,7 @@ public final class EffectParser {
         if (w == null) return Condition.ALWAYS;
         Set<String> known = Set.of("target_status", "target_stacks", "target_missing", "target_health_below",
                 "target_health_above", "target_elite", "marked_by", "mark_seconds", "min_distance", "max_distance",
-                "self_status", "self_health_below", "self_health_above");
+                "self_status", "self_health_below", "self_health_above", "blades_within");
         for (String k : w.getKeys(false)) if (!known.contains(k)) ctx.error(w, k, "unknown condition '" + k + "'");
         String marked = lower(w.getString("marked_by"));
         double markSeconds = fraction(ctx, w, "mark_seconds", marked == null ? 0 : 6, 0, 60);
@@ -165,7 +165,8 @@ public final class EffectParser {
                 fraction(ctx, w, "target_health_above", 0, 0, 1), ctx.bool(w, "target_elite", false), marked, markSeconds,
                 fraction(ctx, w, "min_distance", 0, 0, 64), fraction(ctx, w, "max_distance", 0, 0, 64),
                 lower(w.getString("self_status")), fraction(ctx, w, "self_health_below", 0, 0, 1),
-                fraction(ctx, w, "self_health_above", 0, 0, 1));
+                fraction(ctx, w, "self_health_above", 0, 0, 1), fraction(ctx, w, "blades_within", 0, 0, 16));
+        if (c.bladesWithin() > 0 && c.minDistance() <= 0) ctx.error(w, "blades_within", "blades_within needs min_distance");
         if (c.targetStacks() < 0 || c.targetStacks() > 100) ctx.error(w, "target_stacks", "target_stacks outside [0, 100]");
         if (c.targetStacks() > 0 && c.targetStatus() == null) ctx.error(w, "target_stacks", "target_stacks needs target_status");
         return c;

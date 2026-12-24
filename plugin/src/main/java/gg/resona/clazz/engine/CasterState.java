@@ -213,6 +213,9 @@ public final class CasterState {
     }
 
     /** Movement skill in flight. */
+    /** Enemies a {@code dart} struck, longest ago first. */
+    final java.util.List<java.util.UUID> struck = new java.util.ArrayList<>();
+
     static final class Motion {
         final SkillDef skill;
         final int rank;

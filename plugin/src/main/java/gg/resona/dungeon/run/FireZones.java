@@ -1,6 +1,8 @@
 package gg.resona.dungeon.run;
 
+import gg.resona.combat.Element;
 import gg.resona.dungeon.content.ModifierEffect;
+import gg.resona.mob.ability.Omens;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -27,6 +29,8 @@ final class FireZones {
     private final Map<Long, Long> next = new HashMap<>();
     private final List<Zone> zones = new ArrayList<>();
     private final Map<Zone, Long> lastBurn = new HashMap<>();
+    /** Drawn mark of each zone: the warning first, the burning ground after. */
+    private final Map<Zone, Omens.Mark> marks = new HashMap<>();
 
     FireZones(List<ModifierEffect.FireZones> defs) {
         this.defs = List.copyOf(defs);
@@ -45,11 +49,16 @@ final class FireZones {
 
     void roomEnded(RoomRuntime r) {
         for (int i = 0; i < defs.size(); i++) next.remove(key(i, r.room.index()));
-        zones.removeIf(z -> z.room() == r.room.index());
+        zones.removeIf(z -> {
+            if (z.room() != r.room.index()) return false;
+            unmark(z);
+            return true;
+        });
     }
 
     void stop() {
         next.clear();
+        for (Zone z : zones) unmark(z);
         zones.clear();
         lastBurn.clear();
     }
@@ -68,7 +77,9 @@ final class FireZones {
                 if (!r.room.containsInterior(l.getX() - run.ox, l.getZ() - run.oz)) continue;
                 Location c = new Location(run.world, l.getBlockX() + 0.5, run.oy + 1, l.getBlockZ() + 0.5);
                 long lit = now + fx.telegraphTicks() * 50L;
-                zones.add(new Zone(room, c, lit, lit + fx.durationTicks() * 50L, fx.radius(), fx.damage()));
+                Zone z = new Zone(room, c, lit, lit + fx.durationTicks() * 50L, fx.radius(), fx.damage());
+                zones.add(z);
+                marks.put(z, Omens.area(c, fx.radius(), 0, false, Element.FIRE, fx.telegraphTicks()));
                 run.world.playSound(c, Sound.ITEM_FIRECHARGE_USE, 0.6f, 0.6f);
             }
         }
@@ -77,13 +88,18 @@ final class FireZones {
             Zone z = it.next();
             if (now >= z.endsAt()) {
                 it.remove();
+                unmark(z);
                 lastBurn.remove(z);
                 continue;
             }
             World w = z.center().getWorld();
             if (now < z.litAt()) {
-                ring(w, z.center(), z.radius());
+                if (marks.get(z) == null) ring(w, z.center(), z.radius());
                 continue;
+            }
+            if (marks.get(z) instanceof Omens.Area warning) {
+                warning.remove();
+                marks.put(z, Omens.churn(z.center(), z.radius(), Element.FIRE, (int) ((z.endsAt() - now) / 50)));
             }
             burnEffect(w, z.center(), z.radius());
             Long last = lastBurn.get(z);
@@ -98,6 +114,11 @@ final class FireZones {
                 run.mgr.burn(p, z.damage() * 0.5);
             }
         }
+    }
+
+    private void unmark(Zone z) {
+        Omens.Mark m = marks.remove(z);
+        if (m != null) m.remove();
     }
 
     private static void ring(World w, Location c, double radius) {

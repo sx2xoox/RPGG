@@ -128,7 +128,7 @@ public final class AffixEngine {
         for (Player p : at.getWorld().getNearbyPlayers(at, r)) {
             if (engine.validTarget(p)) s.apply(rt, p, null);
         }
-        Telegraphs.circle(at, r, 0, Element.FROST);
+        if (!gg.resona.mob.ability.Omens.pulse(at, r, Element.FROST)) Telegraphs.circle(at, r, 0, Element.FROST);
         Telegraphs.puff(Particle.SNOWFLAKE, at.clone().add(0, 0.5, 0), (int) (r * 3), r * 0.5, 0.01);
     }
 

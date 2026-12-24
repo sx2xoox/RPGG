@@ -93,6 +93,10 @@ public sealed interface SkillAction {
         record PreviousSkill(boolean same) implements Condition {
         }
 
+        /** The caster stands in the back half of the target (checked per entity). */
+        record Behind() implements Condition {
+        }
+
         /** The caster stands within {@code radius} blocks (horizontal) of the action origin. */
         record CasterWithin(double radius) implements Condition {
         }
@@ -137,6 +141,18 @@ public sealed interface SkillAction {
      */
     record Chain(Scaled jumps, double range, double falloff, int jumpDelay, List<SkillAction> actions,
                  Fx.Particle link) implements SkillAction {
+    }
+
+    /** The caster hops about {@code distance} blocks backwards off the ground, still facing the enemy. */
+    record Hop(double distance, double lift) implements SkillAction {
+    }
+
+    /**
+     * The caster slips to the next enemy within {@code range} (the one struck longest ago first) and {@code actions} run
+     * with it as primary. The look direction never turns: the caster arrives {@code reach} blocks before the enemy as seen
+     * along the look, so each new target appears in front. Alone with one enemy in reach the caster stays put.
+     */
+    record Dart(double range, double reach, List<SkillAction> actions) implements SkillAction {
     }
 
     /** Pure visual. */

@@ -54,6 +54,10 @@ clazz:
     pierce: "<c:muted>관통</c:muted> <c:text><value>명</c:text>"
     dash: "<c:muted>앞으로</c:muted> <c:text><value>칸</c:text> <c:muted>돌진</c:muted>"
     dash_back: "<c:muted>뒤로</c:muted> <c:text><value>칸</c:text> <c:muted>도약</c:muted>"
+    flank: "<c:muted>대상의 등 뒤로 이동</c:muted>"
+    flank_retreat: "<c:muted>대상이 없으면 뒤로</c:muted> <c:text><value>칸</c:text> <c:muted>도약</c:muted>"
+    hop: "<c:muted>뒤로</c:muted> <c:text><value>칸</c:text> <c:muted>물러남</c:muted>"
+    dart: "<c:muted>둘레</c:muted> <c:text><value>칸</c:text> <c:muted>안의 적 사이를 옮겨 다니며</c:muted>"
     leap: "<c:muted>지정 지점으로 도약</c:muted>"
     blink: "<c:muted>최대</c:muted> <c:text><value>칸</c:text> <c:muted>순간 이동</c:muted>"
     damage: "<element> <c:muted>피해 · 무기 피해의</c:muted> <value>"
@@ -97,6 +101,7 @@ clazz:
       caster_status: "<c:dim><effect> <n>중첩 이상:</c:dim> "
       same: "<c:dim>같은 스킬을 이어 쓰면:</c:dim> "
       different: "<c:dim>다른 스킬 뒤:</c:dim> "
+      behind: "<c:dim>등 뒤에서 치면:</c:dim> "
       caster_within: "<c:dim>시전자가 안에 있으면:</c:dim> "
 
   # ---------------------------------------------------------------- 캐릭터 선택
@@ -525,6 +530,7 @@ clazz:
       target_elite: "정예 이상의 적"
       marked: "<s>초 안에 <skill>에 맞은 적"
       min_distance: "<d>칸 이상 떨어진 적"
+      min_distance_blades: "<d>칸 이상 떨어진 적(쌍단검은 <m>칸 안의 적)"
       max_distance: "<d>칸 안의 적"
       self_status: "자신이 <effect> 상태"
       self_below: "자신의 생명력 <p> 이하"

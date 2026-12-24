@@ -71,7 +71,7 @@ public final class TalentMenu extends Menu {
         this.back = back;
         this.page = page == null ? Page.BASIC : page;
         this.describer = new TalentDescriber(
-                id -> skills.skill(id).map(d -> Text.mm(d.name())).orElse(Component.text(id)),
+                id -> skills.skill(id).map(d -> Text.mm(skills.resolved(session, d).name())).orElse(Component.text(id)),
                 id -> Messages.get("combat.effect." + gg.resona.clazz.build.Attribute.shownStatus(id, attribute()) + ".name"));
     }
 
@@ -185,7 +185,7 @@ public final class TalentMenu extends Menu {
     private ItemStack synergySkillIcon(String id) {
         boolean learned = skills.rank(session, id) > 0;
         gg.resona.clazz.skill.SkillDef def = skills.skill(id).orElse(null);
-        Component name = def == null ? Component.text(id) : Text.mm(def.name());
+        Component name = def == null ? Component.text(id) : Text.mm(skills.resolved(session, def).name());
         Material mat = def == null ? null : Material.matchMaterial(def.material());
         ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat)
                 .model(def == null ? null : PackModels.pick(def.icon(), null))
@@ -304,7 +304,7 @@ public final class TalentMenu extends Menu {
         b.blankLine();
         for (String id : n.skills()) {
             boolean learned = skills.rank(session, id) > 0;
-            Component name = skills.skill(id).map(d -> Text.mm(d.name())).orElse(Component.text(id));
+            Component name = skills.skill(id).map(d -> Text.mm(skills.resolved(session, d).name())).orElse(Component.text(id));
             b.lore(Messages.item(learned ? "clazz.talents.synergy.skill_on" : "clazz.talents.synergy.skill_off", Text.ph("skill", name)));
         }
         b.lore(Messages.item(on ? "clazz.talents.synergy.active" : "clazz.talents.synergy.inactive"));

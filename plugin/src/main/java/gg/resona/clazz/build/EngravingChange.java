@@ -32,8 +32,11 @@ public sealed interface EngravingChange {
                 int limit) implements EngravingChange {
     }
 
-    /** Appends actions (skill action syntax) to the impact actions and/or the cast actions. */
-    record Add(List<SkillAction> impact, List<SkillAction> onCast) implements EngravingChange {
+    /** Appends actions (skill action syntax) to the impact actions, the cast actions and/or a dash's path actions. */
+    record Add(List<SkillAction> impact, List<SkillAction> onCast, List<SkillAction> onPath) implements EngravingChange {
+        public Add(List<SkillAction> impact, List<SkillAction> onCast) {
+            this(impact, onCast, List.of());
+        }
     }
 
     /** Replaces every impact action. */

@@ -88,6 +88,14 @@ public final class SkillDescriber {
                 describe(d.pathActions(), r, n, next, out, seen, names, 0);
             }
             case Delivery.Leap l -> add(out, seen, Messages.item("clazz.desc.leap"));
+            case Delivery.Flank f -> {
+                add(out, seen, Messages.item("clazz.desc.flank"));
+                describe(s.onCast(), r, n, next, out, seen, names, 0);
+                describe(s.actions(), r, n, next, out, seen, names, 0);
+                add(out, seen, line("clazz.desc.flank_retreat", Component.text(Formats.decimal(f.retreat().distance()))));
+                describe(f.retreatActions(), r, n, next, out, new LinkedHashSet<>(), names, 1);
+                return out;
+            }
             case Delivery.Blink b -> {
                 add(out, seen, line("clazz.desc.blink", Component.text(Formats.decimal(b.distance()))));
                 describe(b.departActions(), r, n, next, out, seen, names, 0);
@@ -182,6 +190,12 @@ public final class SkillDescriber {
                     describe(ch.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
                     yield null;
                 }
+                case SkillAction.Hop h -> line("clazz.desc.hop", Component.text(Formats.decimal(h.distance())));
+                case SkillAction.Dart d -> {
+                    add(out, seen, indent(indent, line("clazz.desc.dart", Component.text(Formats.decimal(d.range())))));
+                    describe(d.actions(), r, n, next, out, new LinkedHashSet<>(), names, depth + 1);
+                    yield null;
+                }
                 case SkillAction.Particles p -> null;
                 case SkillAction.Sound so -> null;
                 case SkillAction.Show sh -> null;
@@ -272,6 +286,7 @@ public final class SkillDescriber {
             case SkillAction.Condition.HasStatus hs -> Messages.get(hs.ofCaster() ? "clazz.desc.when.caster_status" : "clazz.desc.when.status",
                     Text.ph("effect", names.name(hs.effect())), Text.ph("n", hs.minStacks()));
             case SkillAction.Condition.PreviousSkill ps -> Messages.get(ps.same() ? "clazz.desc.when.same" : "clazz.desc.when.different");
+            case SkillAction.Condition.Behind b -> Messages.get("clazz.desc.when.behind");
             case SkillAction.Condition.CasterWithin cw -> Messages.get("clazz.desc.when.caster_within");
         };
     }

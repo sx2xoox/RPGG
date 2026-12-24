@@ -101,6 +101,7 @@ public final class MobEngine implements CombatantResolver {
         for (ActiveMob m : rt.registry.snapshot()) despawn(m);
         projectiles.clear();
         hazards.clear();
+        gg.resona.mob.ability.Omens.clear();
         bosses.clear();
         worldBosses.clear();
         bodies.clear();
@@ -112,6 +113,7 @@ public final class MobEngine implements CombatantResolver {
         run("projectiles", projectiles::tick);
         run("hazards", () -> hazards.tick(now));
         run("abilities", () -> abilities.tick(now));
+        run("omens", gg.resona.mob.ability.Omens::tick);
         if (now % MobBrain.PERIOD == 0) run("brain", () -> brain.tick(now));
         if (now % 4 == 0) run("bosses", () -> bosses.tick(now));
         run("spawner", () -> spawner.tick(now));

@@ -38,6 +38,10 @@ public final class EngravingApplier {
                 case EngravingChange.Add a -> {
                     w.actions = concat(w.actions, a.impact());
                     w.onCast = concat(w.onCast, a.onCast());
+                    if (!a.onPath().isEmpty() && w.delivery instanceof Delivery.Dash d) {
+                        w.delivery = new Delivery.Dash(d.distance(), d.ticks(), d.backward(), d.lift(), d.hitRadius(),
+                                concat(d.pathActions(), a.onPath()), d.trail(), d.toTarget(), d.stopShort());
+                    }
                 }
                 case EngravingChange.Replace r -> w.actions = List.copyOf(r.impact());
             }
@@ -128,6 +132,8 @@ public final class EngravingApplier {
                 case Delivery.Dash d -> new Delivery.Dash(d.distance(), d.ticks(), d.backward(), d.lift(), d.hitRadius(), d.pathActions(),
                         ElementFx.particle(d.trail(), el, s.paint()), d.toTarget(), d.stopShort());
                 case Delivery.Leap l -> new Delivery.Leap(l.ticks(), ElementFx.particle(l.trail(), el, s.paint()));
+                case Delivery.Flank k -> new Delivery.Flank(new Delivery.Dash(k.retreat().distance(), k.retreat().ticks(), true, k.retreat().lift(),
+                        0, List.of(), ElementFx.particle(k.retreat().trail(), el, s.paint())), k.retreatActions());
                 default -> w.delivery;
             };
             w.element = el;
@@ -180,6 +186,7 @@ public final class EngravingApplier {
                 case SkillAction.Delay d -> new SkillAction.Delay(d.ticks(), d.telegraphRadius(), d.telegraph(), withoutResources(d.actions()));
                 case SkillAction.Chain c -> new SkillAction.Chain(c.jumps(), c.range(), c.falloff(), c.jumpDelay(),
                         withoutResources(c.actions()), c.link());
+                case SkillAction.Dart d -> new SkillAction.Dart(d.range(), d.reach(), withoutResources(d.actions()));
                 default -> a;
             });
         }
@@ -354,6 +361,7 @@ public final class EngravingApplier {
                     z.maxTriggers(), z.at(), z.limit(), mapAll(z.actions(), leaf), z.ring(), z.display());
             case SkillAction.Delay d -> new SkillAction.Delay(d.ticks(), d.telegraphRadius(), d.telegraph(), mapAll(d.actions(), leaf));
             case SkillAction.Chain c -> new SkillAction.Chain(c.jumps(), c.range(), c.falloff(), c.jumpDelay(), mapAll(c.actions(), leaf), c.link());
+            case SkillAction.Dart d -> new SkillAction.Dart(d.range(), d.reach(), mapAll(d.actions(), leaf));
             case SkillAction.When w -> new SkillAction.When(w.condition(), map(w.action(), leaf));
             case SkillAction.ScaleByStacks s -> new SkillAction.ScaleByStacks(s.effect(), s.ofCaster(), s.perStack(), s.max(), map(s.action(), leaf));
             case SkillAction.Guard g -> new SkillAction.Guard(g.duration(), g.reduction(), g.counterRange(), g.maxCounters(), mapAll(g.counter(), leaf));
@@ -367,6 +375,7 @@ public final class EngravingApplier {
             case Delivery.Projectile p -> p.detonateActions().isEmpty() ? p : p.withDetonateActions(mapAll(p.detonateActions(), leaf));
             case Delivery.Dash x -> new Delivery.Dash(x.distance(), x.ticks(), x.backward(), x.lift(), x.hitRadius(), mapAll(x.pathActions(), leaf),
                     x.trail(), x.toTarget(), x.stopShort());
+            case Delivery.Flank k -> new Delivery.Flank(k.retreat(), mapAll(k.retreatActions(), leaf));
             case Delivery.Blink b -> new Delivery.Blink(b.distance(), mapAll(b.departActions(), leaf));
             default -> d;
         };

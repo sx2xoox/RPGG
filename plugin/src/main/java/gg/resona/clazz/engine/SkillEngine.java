@@ -181,22 +181,20 @@ public final class SkillEngine {
     public SkillDef resolve(PlayerSession s, SkillDef skill) {
         if (skill == null) return null;
         if (!skill.hasVariants()) return overlay.apply(s, skill);
-        gg.resona.item.model.WeaponType t;
-        try {
-            t = familyResolver.apply(s);
-        } catch (RuntimeException ex) {
-            t = null;
-        }
-        return overlay.apply(s, skill.forFamily(t));
+        return overlay.apply(s, skill.forFamily(family(s)));
     }
 
     /** The weapon variant a character would cast, before the build overlay (engraving previews). */
     public SkillDef variant(PlayerSession s, SkillDef skill) {
-        if (skill == null || !skill.hasVariants()) return skill;
+        return skill == null || !skill.hasVariants() ? skill : skill.forFamily(family(s));
+    }
+
+    /** Weapon family the character's skills follow right now (held, else last chosen), or null. */
+    public gg.resona.item.model.WeaponType family(PlayerSession s) {
         try {
-            return skill.forFamily(familyResolver.apply(s));
+            return familyResolver.apply(s);
         } catch (RuntimeException ex) {
-            return skill;
+            return null;
         }
     }
 
@@ -298,6 +296,8 @@ public final class SkillEngine {
         if (s.mana() + 1e-6 < cost) return fail(s, st, Fail.NO_MANA);
 
         Aim aim = aim(s, skill);
+        // a flanking step with nobody in sight is a leap back instead
+        if (aim == null && skill.delivery() instanceof Delivery.Flank) aim = new Aim(null, p.getLocation(), p.getEyeLocation().getDirection());
         if (aim == null) return fail(s, st, Fail.NO_TARGET);
 
         int castTicks = (int) Math.round(skill.castTime().at(rank) * 20);
@@ -432,6 +432,15 @@ public final class SkillEngine {
             case Delivery.Dash d -> startDash(s, st, skill, rank, d, aim.primary);
             case Delivery.Leap l -> startLeap(s, st, skill, rank, l, aim.point);
             case Delivery.Blink b -> blink(p, ctx, skill, b);
+            case Delivery.Flank f -> {
+                if (aim.primary != null && Footing.flank(p, aim.primary)) {
+                    Vector to = aim.primary.getLocation().toVector().subtract(p.getLocation().toVector());
+                    exec.run(skill.actions(), ctx.withDirection(Geometry.flatten(to)));
+                } else {
+                    exec.run(f.retreatActions(), atCaster);
+                    startDash(s, st, skill.delivered(f.retreat(), List.of()), rank, f.retreat(), null);
+                }
+            }
         }
 
         boolean hostile = aim.primary != null && aim.primary != p && exec.targets().isEnemy(p, aim.primary);
@@ -689,7 +698,7 @@ public final class SkillEngine {
         Location dest = null;
         for (double d = dist; d >= 0; d -= 0.5) {
             Location c = from.clone().add(dir.clone().multiply(d)).subtract(0, 0.6, 0);
-            Location safe = standable(c);
+            Location safe = Footing.standable(c);
             if (safe != null) {
                 dest = safe;
                 break;
@@ -701,23 +710,6 @@ public final class SkillEngine {
         p.teleport(dest);
         p.setFallDistance(0);
         exec.run(skill.actions(), ctx.withOrigin(dest));
-    }
-
-    /** A spot where the player fits, snapped up to 1 block or down to 2 blocks onto the floor. */
-    private static Location standable(Location at) {
-        for (int dy : new int[]{0, 1, -1, -2}) {
-            Location l = at.clone().add(0, dy, 0);
-            Block feet = l.getBlock();
-            Block head = feet.getRelative(0, 1, 0);
-            Block below = feet.getRelative(0, -1, 0);
-            if (feet.isPassable() && head.isPassable() && !below.isPassable()) {
-                l.setY(feet.getY());
-                return l;
-            }
-        }
-        Block feet = at.getBlock();
-        if (feet.isPassable() && feet.getRelative(0, 1, 0).isPassable()) return at;
-        return null;
     }
 
     // ------------------------------------------------------------------ cancel & tick

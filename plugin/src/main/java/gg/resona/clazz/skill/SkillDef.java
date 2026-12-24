@@ -54,13 +54,19 @@ public record SkillDef(
     }
 
     /**
-     * The definition used while wielding {@code family}: its {@code by_weapon} variant (same id, name,
+     * The definition used while wielding {@code family}: its {@code by_weapon} variant (same id,
      * level and tags), or this definition when there is none. Cooldowns are tracked per skill id.
      */
     public SkillDef forFamily(gg.resona.item.model.WeaponType family) {
         if (family == null || variants == null || variants.isEmpty()) return this;
         SkillDef v = variants.get(family);
         return v == null ? this : v;
+    }
+
+    /** The same skill delivered another way with other impact actions (a flanking step that found no target). */
+    public SkillDef delivered(Delivery d, List<SkillAction> impact) {
+        return new SkillDef(id, classId, spec, name, description, icon, material, level, rankStep, cost, cooldown, castTime,
+                castSlow, aim, range, d, onCast, impact, tags, java.util.Map.of());
     }
 
     public boolean hasVariants() {

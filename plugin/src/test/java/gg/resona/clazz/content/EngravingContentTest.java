@@ -86,4 +86,18 @@ class EngravingContentTest {
             assertTrue(out.description().size() > base.description().size(), e.id() + " adds its description lines");
         }
     }
+
+    /** A dagger skill takes the dagger wording and changes; the bow keeps its own. */
+    @Test
+    void engravingsFollowTheHeldWeapon() throws Exception {
+        EngravingDef e = load(new ContentIssues()).get("piercing_shot_frost");
+        EngravingDef blades = e.forFamily(gg.resona.item.model.WeaponType.DAGGERS);
+        assertTrue(e != blades);
+        assertEquals(e.id(), blades.id());
+        assertEquals(e, e.forFamily(gg.resona.item.model.WeaponType.BOW));
+        SkillDef dive = gg.resona.clazz.build.EngravingApplier.apply(BundledClassContent.get().skills.get("piercing_shot").forFamily(gg.resona.item.model.WeaponType.DAGGERS), blades, null);
+        var dash = (gg.resona.clazz.skill.Delivery.Dash) dive.delivery();
+        assertTrue(dash.pathActions().stream().anyMatch(a -> a instanceof gg.resona.clazz.skill.SkillAction.Status s && s.effect().equals("chill")),
+                "everyone passed on the way is chilled");
+    }
 }

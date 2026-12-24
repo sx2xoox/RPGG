@@ -1447,7 +1447,7 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 오라클은 `--class cantor)` 
 ## 몬스터 비주얼 배치 (mob-visuals, 구현 완료)
 
 범위: `docs/modules/mob.md` §9 — 몬스터 장비·투사체 아이템 모델 `resona:mob/*` 19종(+ 유리 활 당김 3단)과 이름표 배지 글리프 5종.
-텔레그래프는 입자 전용(`Telegraphs.java`, 디스플레이 모델 없음), 체력 틀·채움(`hud.mob.*`)과 보스 바(§8, §13 `hud.boss.*`)는 이미 완료,
+공격 범위 예고는 그림(`tools/pack/art/omen_fx.py` → `fx/slash/omen_*`, `mob/ability/Omens.java`; 입자 `Telegraphs.java` 는 예산 초과 때의 대체), 체력 틀·채움(`hud.mob.*`)과 보스 바(§8, §13 `hud.boss.*`)는 이미 완료,
 접사는 이름표에 색 글자로만 표시되어(`Nameplates.affixLine`) 아이콘을 참조하지 않는다.
 
 | 위치 | 내용 |
@@ -1497,7 +1497,7 @@ armor/heavy_helmet_<b>` (밴드 · 무게마다, 오라클은 `--class cantor)` 
 
 ### 아트 디렉터 검수 (mob-visuals critique)
 이름 대조: 플러그인이 참조하는 `resona:mob/*` 19종(콘텐츠 `model:`·`attack.model`·`projectile_volley.model`), `icon.mob.*` 5종,
-`hud.mob.*`·`hud.boss.*` 가 모두 `build/manifest.json` 에 있다(빠진 이름 0, 실제 클라이언트에서 마젠타 0). 텔레그래프는 입자 전용이라 모델 없음, 접사는 글자만.
+`hud.mob.*`·`hud.boss.*` 가 모두 `build/manifest.json` 에 있다(빠진 이름 0, 실제 클라이언트에서 마젠타 0). 공격 범위 예고는 `fx/slash/omen_*`, 접사는 글자만.
 
 고친 것 (x12 시트 + 실제 클라이언트 `build/screens/mob_visuals/g2·g3/`):
 - `rust_greataxe` — 볼 전체를 `rust.2/3` 로 칠해 **닭다리·막대사탕**으로 읽혔다. 곧은 윗날 + 홈으로 떨어진 턱수염 실루엣으로 다시 그리고 면은 부식 철 + 눈에서 번지는 녹으로.

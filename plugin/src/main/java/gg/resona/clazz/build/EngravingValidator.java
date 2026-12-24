@@ -31,18 +31,22 @@ public final class EngravingValidator {
             if (!e.hidden()) listed.merge(e.skill(), 1, Integer::sum);
             if (!names.computeIfAbsent(e.skill(), k -> new HashSet<>()).add(e.name())) issues.warn(where, "duplicate engraving name " + e.name());
             if (e.name().equals(skill.name())) issues.warn(where, "engraving name equals the skill name");
-            for (EngravingChange c : e.changes()) {
+            for (gg.resona.item.model.WeaponType w : e.variants().keySet()) {
+                if (!skill.variants().containsKey(w)) issues.error(where, "by_weapon." + w.id() + ": the skill has no such variant");
+            }
+            for (Map.Entry<EngravingDef, List<SkillDef>> form : forms(e, skill).entrySet()) for (EngravingChange c : form.getKey().changes()) {
                 switch (c) {
                     case EngravingChange.ElementSwap s -> {
                         if (s.element() != null && !EngravingApplier.hasDamage(skill)) issues.error(where, "element change on a skill without damage");
-                        Set<String> used = EngravingApplier.statuses(skill);
+                        Set<String> used = new HashSet<>();
+                        for (SkillDef v : form.getValue()) used.addAll(EngravingApplier.statuses(v));
                         for (Map.Entry<String, String> m : s.statuses().entrySet()) {
                             if (!effectExists.test(m.getValue())) issues.error(where, "unknown status effect " + m.getValue());
                             if (!used.contains(m.getKey())) issues.warn(where, "status " + m.getKey() + " is not used by " + skill.id());
                         }
                     }
                     case EngravingChange.Form f -> {
-                        for (SkillDef v : variantsOf(skill)) {
+                        for (SkillDef v : form.getValue()) {
                             String bad = formProblem(v, f);
                             if (bad == null && f.type() != EngravingChange.FormType.NOVA && f.type() != EngravingChange.FormType.PROJECTILE
                                     && f.type() != EngravingChange.FormType.VOLLEY && f.type() != EngravingChange.FormType.PIERCE
@@ -58,9 +62,16 @@ public final class EngravingValidator {
                 }
             }
             // every weapon variant must still produce something to run
-            for (SkillDef v : variantsOf(skill)) {
-                SkillDef out = EngravingApplier.apply(v, e, null);
+            for (Map.Entry<EngravingDef, List<SkillDef>> form : forms(e, skill).entrySet()) for (SkillDef v : form.getValue()) {
+                SkillDef out = EngravingApplier.apply(v, form.getKey(), null);
                 if (out.actions().isEmpty() && out.onCast().isEmpty()) issues.error(where, "engraved skill has no actions");
+                for (EngravingChange c : form.getKey().changes()) {
+                    if (c instanceof EngravingChange.Add a && !a.onPath().isEmpty() && !(v.delivery() instanceof Delivery.Dash))
+                        issues.error(where, "add_on_path needs a dash");
+                    if (c instanceof EngravingChange.Add a && v.delivery() instanceof Delivery.Dash d && !d.toTarget()
+                            && a.impact().stream().anyMatch(EngravingValidator::needsPrimary))
+                        issues.error(where, "a free dash arrives at nobody: target primary belongs in add_on_path");
+                }
             }
         }
         for (Map.Entry<String, Integer> en : listed.entrySet()) {
@@ -81,6 +92,20 @@ public final class EngravingValidator {
             case NOVA -> skill.aim() == SkillDef.Aim.SELF || d instanceof Delivery.Channel || d instanceof Delivery.Dash
                     || d instanceof Delivery.Leap ? "needs a targeted instant or projectile skill" : null;
         };
+    }
+
+    /** Each wording of the engraving with the skill definitions it is applied to. */
+    static Map<EngravingDef, List<SkillDef>> forms(EngravingDef e, SkillDef skill) {
+        Map<EngravingDef, List<SkillDef>> out = new java.util.LinkedHashMap<>();
+        out.computeIfAbsent(e, k -> new java.util.ArrayList<>()).add(skill);
+        skill.variants().forEach((w, v) -> out.computeIfAbsent(e.forFamily(w), k -> new java.util.ArrayList<>()).add(v));
+        return out;
+    }
+
+    private static boolean needsPrimary(gg.resona.clazz.skill.SkillAction a) {
+        gg.resona.clazz.skill.Selector s = a instanceof gg.resona.clazz.skill.SkillAction.Status st ? st.selector()
+                : a instanceof gg.resona.clazz.skill.SkillAction.Damage d ? d.selector() : null;
+        return s != null && s.target() == gg.resona.clazz.skill.Selector.Target.PRIMARY;
     }
 
     static List<SkillDef> variantsOf(SkillDef skill) {

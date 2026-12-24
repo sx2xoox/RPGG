@@ -20,6 +20,18 @@ mythic_seeker_fan:
   description: [화살 다섯 발이 부채꼴로 날아가 모두 끝까지 꿰뚫는다. 한 발의 위력은 45%다.]
   changes:
     form: {type: volley, count: 4, spread: 32, power: 0.45}
+  by_weapon:
+    daggers:
+      name: 다섯 갈래 꿰뚫기
+      description: [파고든 끝에서 앞쪽 7칸을 다섯 갈래로 한 번 더 찌른다.]
+      changes:
+        add:
+          - {type: damage, area: {shape: cone, radius: 7, angle: 100, at: caster}, coefficient: {base: 0.9, per_rank: 0.09}}
+          - {type: drawn, book: stab, color: primary, scale: 1.6, length: 7, hold: 2, y: 1.05, turn: -40}
+          - {type: drawn, book: stab, color: primary, scale: 1.6, length: 7, hold: 2, y: 1.05, turn: -20}
+          - {type: drawn, book: stab, color: primary, scale: 1.6, length: 7, hold: 2, y: 1.05}
+          - {type: drawn, book: stab, color: primary, scale: 1.6, length: 7, hold: 2, y: 1.05, turn: 20}
+          - {type: drawn, book: stab, color: primary, scale: 1.6, length: 7, hold: 2, y: 1.05, turn: 40}
 
 mythic_seeker_fan_pierce:
   skill: piercing_shot
@@ -29,6 +41,13 @@ mythic_seeker_fan_pierce:
   description: [다섯 갈래 화살이 모두 끝까지 꿰뚫는다.]
   changes:
     form: {type: pierce, pierce: -1}
+  by_weapon:
+    daggers:
+      name: 깊은 상처
+      description: [스치며 찌른 적에게 출혈을 2중첩 남긴다.]
+      changes:
+        add_on_path:
+          - {type: status, target: primary, effect: bleed, stacks: 2, duration: 5}
 
 mythic_arcanist_fireball:
   skill: fireball
@@ -96,6 +115,19 @@ mythic_seeker_late_blast:
   description: [터지고 0.75초 뒤 같은 자리에서 한 번 더 크게 터진다. 두 번째는 반경 3.5칸, 위력 60%다.]
   changes:
     form: {type: echo, delay: 15, radius: 3.5, power: 0.6}
+  by_weapon:
+    daggers:
+      description: [터지고 0.75초 뒤 같은 적 둘레에서 한 번 더 크게 터진다. 두 번째는 반경 3.5칸, 위력 60%다.]
+      changes:
+        add:
+          - type: delay
+            ticks: 30
+            actions:
+              - {type: damage, area: {radius: 3.5, at: primary}, coefficient: {base: 1.55, per_rank: 0.16}, element: fire}
+              - {type: status, area: {radius: 3.5, at: primary}, effect: burn, duration: 3}
+              - {type: drawn, book: boom, color: fire, scale: 3.2, y: 1.0, hold: 2, at: primary}
+              - {type: drawn, book: wave, color: gold, scale: 3.5, at: primary}
+              - {type: sound, sound: entity.generic.explode, volume: 0.9, pitch: 1.0, at: primary}
 
 mythic_arcanist_lance_chain:
   skill: frost_lance

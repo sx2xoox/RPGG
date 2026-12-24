@@ -16,11 +16,19 @@ package gg.resona.clazz.talent;
  * @param selfStatus         the attacker (or, for damage taken, the victim player) has this status effect
  * @param selfHealthBelow    own health fraction below this
  * @param selfHealthAbove    own health fraction above this
+ * @param bladesWithin       with twin daggers in hand, a target this close satisfies {@code minDistance} instead
  */
 public record Condition(String targetStatus, int targetStacks, String targetMissing, double targetHealthBelow,
                         double targetHealthAbove, boolean targetElite, String markedBy, double markSeconds,
                         double minDistance, double maxDistance, String selfStatus, double selfHealthBelow,
-                        double selfHealthAbove) {
+                        double selfHealthAbove, double bladesWithin) {
+
+    public Condition(String targetStatus, int targetStacks, String targetMissing, double targetHealthBelow,
+                     double targetHealthAbove, boolean targetElite, String markedBy, double markSeconds,
+                     double minDistance, double maxDistance, String selfStatus, double selfHealthBelow, double selfHealthAbove) {
+        this(targetStatus, targetStacks, targetMissing, targetHealthBelow, targetHealthAbove, targetElite, markedBy, markSeconds,
+                minDistance, maxDistance, selfStatus, selfHealthBelow, selfHealthAbove, 0);
+    }
 
     public static final Condition ALWAYS = new Condition(null, 0, null, 0, 0, false, null, 0, 0, 0, null, 0, 0);
 
@@ -40,6 +48,11 @@ public record Condition(String targetStatus, int targetStacks, String targetMiss
 
         double distance();
 
+        /** The attacker fights with twin daggers. */
+        default boolean blades() {
+            return false;
+        }
+
         boolean selfHas(String status);
 
         double selfHealthFraction();
@@ -52,7 +65,8 @@ public record Condition(String targetStatus, int targetStacks, String targetMiss
         if (targetHealthAbove > 0 && !(v.targetHealthFraction() > targetHealthAbove)) return false;
         if (targetElite && !v.targetElite()) return false;
         if (markedBy != null && !v.marked(markedBy, markSeconds)) return false;
-        if (minDistance > 0 && !(v.distance() >= minDistance)) return false;
+        if (minDistance > 0 && !(v.distance() >= minDistance)
+                && !(bladesWithin > 0 && v.blades() && v.distance() <= bladesWithin)) return false;
         if (maxDistance > 0 && !(v.distance() <= maxDistance)) return false;
         if (selfStatus != null && !v.selfHas(selfStatus)) return false;
         if (selfHealthBelow > 0 && !(v.selfHealthFraction() < selfHealthBelow)) return false;

@@ -77,6 +77,14 @@ public sealed interface Delivery {
     record Leap(int ticks, Fx.Particle trail) implements Delivery {
     }
 
+    /**
+     * Step behind the locked enemy ({@code aim: enemy}): the caster stands at its back, facing it, and the skill's actions
+     * run with it as primary. With no enemy under the crosshair the skill still fires as {@code retreat}: {@code
+     * retreatActions} run where the caster stands and a backward dash follows (the skill's actions do not run).
+     */
+    record Flank(Dash retreat, java.util.List<SkillAction> retreatActions) implements Delivery {
+    }
+
     /** Instant teleport up to {@code distance} along the aim, stopping before walls. */
     record Blink(double distance, java.util.List<SkillAction> departActions) implements Delivery {
     }

@@ -90,6 +90,9 @@ public final class SkillParser implements ContentParser<SkillDef> {
         if (delivery instanceof Delivery.Dash d && d.toTarget() && aim != SkillDef.Aim.ENEMY) {
             ctx.error(s, "delivery", "dash to_target needs aim: enemy");
         }
+        if (delivery instanceof Delivery.Flank && aim != SkillDef.Aim.ENEMY) {
+            ctx.error(s, "delivery", "flank needs aim: enemy");
+        }
         return delivery;
     }
 
@@ -101,7 +104,7 @@ public final class SkillParser implements ContentParser<SkillDef> {
     }
 
     /**
-     * {@code by_weapon.<family>}: overrides of description, aim, range, cost, cooldown, cast_time, delivery,
+     * {@code by_weapon.<family>}: overrides of name, description, aim, range, cost, cooldown, cast_time, delivery,
      * on_cast, actions (and detonate_actions). Unset keys inherit the base skill.
      */
     private Map<WeaponType, SkillDef> variants(ContentContext ctx, ConfigurationSection s, SkillDef base) {
@@ -121,6 +124,7 @@ public final class SkillParser implements ContentParser<SkillDef> {
                 ctx.error(bw, key, "expected a section of overrides");
                 continue;
             }
+            String name = v.contains("name") ? ctx.requireString(v, "name") : base.name();
             List<String> description = v.contains("description") ? ctx.strings(v, "description") : base.description();
             SkillDef.Aim aim = v.contains("aim") ? ctx.enumValue(v, "aim", SkillDef.Aim.class, base.aim()) : base.aim();
             double range = v.contains("range") || aim != base.aim() ? range(ctx, v, aim, base.range()) : base.range();
@@ -131,7 +135,7 @@ public final class SkillParser implements ContentParser<SkillDef> {
             List<SkillAction> onCast = v.contains("on_cast") ? actions(ctx, v, "on_cast", 0, 0) : base.onCast();
             List<SkillAction> actions = v.contains("actions") ? actions(ctx, v, "actions", 0, 0) : base.actions();
             checkActions(ctx, v, delivery, actions);
-            out.put(type, new SkillDef(base.id(), base.classId(), base.spec(), base.name(), description, base.icon(),
+            out.put(type, new SkillDef(base.id(), base.classId(), base.spec(), name, description, base.icon(),
                     base.material(), base.level(), base.rankStep(), cost, cooldown, castTime, base.castSlow(), aim, range,
                     delivery, onCast, actions, base.tags()));
         }
@@ -218,6 +222,12 @@ public final class SkillParser implements ContentParser<SkillDef> {
             case "leap" -> new Delivery.Leap(
                     FxParser.intIn(ctx, d, "ticks", 14, 6, 40),
                     fx.particle(ctx, ctx.section(d, "trail")));
+            case "flank" -> new Delivery.Flank(new Delivery.Dash(
+                    positive(ctx, d, "distance", 7, 20),
+                    FxParser.intIn(ctx, d, "ticks", 5, 2, 30), true,
+                    FxParser.nonNegative(ctx, d, "lift", 0.35, 1.5), 0, List.of(),
+                    fx.particle(ctx, ctx.section(d, "trail"))),
+                    actions(ctx, d, "retreat", 1, 0));
             case "blink" -> new Delivery.Blink(
                     positive(ctx, d, "distance", 8, 24),
                     actions(ctx, d, "depart", 1, 0));
@@ -292,7 +302,7 @@ public final class SkillParser implements ContentParser<SkillDef> {
     private static SkillAction.Condition condition(ContentContext ctx, ConfigurationSection a) {
         ConfigurationSection w = ctx.section(a, "when");
         if (w == null) {
-            ctx.error(a, "when", "expected {status, of, min_stacks}, {previous_skill} or {caster_within}");
+            ctx.error(a, "when", "expected {status, of, min_stacks}, {previous_skill}, {behind} or {caster_within}");
             return null;
         }
         if (w.contains("status")) {
@@ -307,10 +317,11 @@ public final class SkillParser implements ContentParser<SkillDef> {
             }
             return new SkillAction.Condition.PreviousSkill("same".equals(v));
         }
+        if (w.contains("behind")) return new SkillAction.Condition.Behind();
         if (w.contains("caster_within")) {
             return new SkillAction.Condition.CasterWithin(positive(ctx, w, "caster_within", 4, 64));
         }
-        ctx.error(a, "when", "expected status, previous_skill or caster_within");
+        ctx.error(a, "when", "expected status, previous_skill, behind or caster_within");
         return null;
     }
 
@@ -381,6 +392,9 @@ public final class SkillParser implements ContentParser<SkillDef> {
                         FxParser.nonNegative(ctx, a, "falloff", 0.85, 1), FxParser.intIn(ctx, a, "jump_delay", 3, 0, 20),
                         actions(ctx, a, "actions", depth + 1, zoneRadius), fx.particle(ctx, ctx.section(a, "link")));
             }
+            case "hop" -> new SkillAction.Hop(positive(ctx, a, "distance", 3.5, 10), FxParser.nonNegative(ctx, a, "lift", 0.32, 1));
+            case "dart" -> new SkillAction.Dart(positive(ctx, a, "range", 8, 16), positive(ctx, a, "reach", 2, 5),
+                    actions(ctx, a, "actions", depth + 1, zoneRadius));
             case "particles" -> {
                 Fx.Particle p = fx.particle(ctx, a);
                 yield p == null ? null : new SkillAction.Particles(p);

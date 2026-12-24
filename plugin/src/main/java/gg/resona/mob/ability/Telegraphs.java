@@ -9,7 +9,8 @@ import org.bukkit.Particle;
 import org.bukkit.World;
 
 /**
- * Particle telegraphs. Every ability that hits an area shows exactly where it lands before it lands: an outline
+ * Particle telegraphs: the fallback of {@link Omens} (which draws every mark while its budget lasts), and small loose
+ * effects. Every ability that hits an area shows exactly where it lands before it lands: an outline
  * at full size plus a fill that grows with the cast progress, in the ability's element color (physical uses the
  * warning red so it reads as danger on any terrain). Particles go only to players within 48 blocks.
  */
@@ -122,6 +123,13 @@ public final class Telegraphs {
         }
         Particle.EXPLOSION.builder().location(at).count(Math.max(1, (int) (radius / 2))).offset(radius * 0.3, 0.1, radius * 0.3)
                 .receivers(RECEIVE).spawn();
+    }
+
+    /** The blow lands: drawn over the whole struck area, or a particle burst when that is not possible. */
+    public static void impact(Location at, double inner, double radius, Element e) {
+        if (Omens.hit(at, radius, inner, e)) return;
+        if (inner > 0) ringBurst(at, inner, radius, e);
+        else burst(at, radius, e);
     }
 
     /** Vanilla particle at a point (zones, auras, teleports). */

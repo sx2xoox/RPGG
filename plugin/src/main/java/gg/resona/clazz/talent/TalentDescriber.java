@@ -164,7 +164,9 @@ public final class TalentDescriber {
             parts.add(Messages.get("clazz.talents.when.marked", Text.ph("skill", skillName.apply(c.markedBy())),
                     Text.ph("s", Formats.decimal(c.markSeconds()))));
         }
-        if (c.minDistance() > 0) parts.add(Messages.get("clazz.talents.when.min_distance", Text.ph("d", Formats.decimal(c.minDistance()))));
+        if (c.minDistance() > 0 && c.bladesWithin() > 0) parts.add(Messages.get("clazz.talents.when.min_distance_blades",
+                Text.ph("d", Formats.decimal(c.minDistance())), Text.ph("m", Formats.decimal(c.bladesWithin()))));
+        else if (c.minDistance() > 0) parts.add(Messages.get("clazz.talents.when.min_distance", Text.ph("d", Formats.decimal(c.minDistance()))));
         if (c.maxDistance() > 0) parts.add(Messages.get("clazz.talents.when.max_distance", Text.ph("d", Formats.decimal(c.maxDistance()))));
         if (c.selfStatus() != null) parts.add(Messages.get("clazz.talents.when.self_status", Text.ph("effect", effectName.apply(c.selfStatus()))));
         if (c.selfHealthBelow() > 0) parts.add(Messages.get("clazz.talents.when.self_below", Text.ph("p", pct(c.selfHealthBelow()))));

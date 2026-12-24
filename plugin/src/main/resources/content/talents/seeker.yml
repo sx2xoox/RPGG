@@ -43,7 +43,7 @@ skr_calm_breath:
 skr_marksman:
   class: seeker
   name: 명사수
-  flavor: 화살 기술이 더 깊이 박힌다.
+  flavor: 화살이든 단검이든 더 깊이 박힌다.
   category: offense
   tier: 2
   column: 1
@@ -139,14 +139,14 @@ skr_instinct:
 skr_long_range:
   class: seeker
   name: 먼 과녁
-  flavor: 멀리 떨어진 적일수록 정확히 꿰뚫는다.
+  flavor: 활은 멀수록, 단검은 바짝 붙을수록 정확하다.
   category: offense
   tier: 5
   column: 0
   max_rank: 3
   effects:
     - type: damage
-      when: {min_distance: 10}
+      when: {min_distance: 10, blades_within: 4}
       per_rank: 0.04
 
 skr_chain_fire:
@@ -344,14 +344,14 @@ snp_far_sight:
   class: seeker
   spec: sniper
   name: 먼 시야
-  flavor: 먼 거리의 적을 더 정확히 노린다.
+  flavor: 멀리 있어도 코앞에 있어도 급소는 똑같이 보인다.
   category: offense
   tier: 1
   column: 1
   max_rank: 3
   effects:
     - type: damage
-      when: {min_distance: 12}
+      when: {min_distance: 12, blades_within: 4}
       per_rank: 0.03
 
 snp_executioner:
@@ -552,14 +552,14 @@ syn_skr_fire_rain:
 skr_attuned_tip:
   class: seeker
   name: 촉에 먹인 기운
-  flavor: 멀리 날아간 화살일수록 촉에 먹인 것이 진하다.
+  flavor: 촉에 먹이고 칼에도 먹인다.
   category: mastery
   tier: 6
   column: 2
   max_rank: 3
   effects:
     - type: damage
-      when: {target_status: attribute, min_distance: 9}
+      when: {target_status: attribute, min_distance: 9, blades_within: 4}
       per_rank: 0.035
 
 skr_long_echo:

@@ -120,6 +120,8 @@ public final class ActionExecutor {
             case SkillAction.Zone z -> runtime.zone(z, ctx);
             case SkillAction.Delay d -> runtime.delay(d, ctx);
             case SkillAction.Chain c -> chain(c, ctx);
+            case SkillAction.Hop h -> hop(h, ctx);
+            case SkillAction.Dart d -> dart(d, ctx);
             case SkillAction.Particles p -> fx.particles(p.spec(), ctx);
             case SkillAction.Sound s -> fx.sound(s.spec(), ctx);
             case SkillAction.Show s -> runtime.show(s, ctx);
@@ -176,16 +178,8 @@ public final class ActionExecutor {
             case SkillAction.Condition.HasStatus hs when hs.ofCaster() -> {
                 if (combat.effects().stacks(ctx.caster(), hs.effect()) >= hs.minStacks()) run(w.action(), ctx);
             }
-            case SkillAction.Condition.HasStatus hs -> {
-                java.util.function.Predicate<LivingEntity> prev = filter;
-                java.util.function.Predicate<LivingEntity> test = e -> combat.effects().stacks(e, hs.effect()) >= hs.minStacks();
-                filter = prev == null ? test : prev.and(test);
-                try {
-                    run(w.action(), ctx);
-                } finally {
-                    filter = prev;
-                }
-            }
+            case SkillAction.Condition.HasStatus hs -> perTarget(e -> combat.effects().stacks(e, hs.effect()) >= hs.minStacks(), w, ctx);
+            case SkillAction.Condition.Behind b -> perTarget(e -> Footing.behind(ctx.caster(), e), w, ctx);
             case SkillAction.Condition.PreviousSkill ps -> {
                 PlayerSession s = sessions.active(ctx.caster());
                 CasterState st = s == null ? null : s.attachment(CasterState.KEY);
@@ -200,6 +194,68 @@ public final class ActionExecutor {
                 }
             }
         }
+    }
+
+    /** Runs the wrapped action on those selected entities that pass; a drawing at the primary follows the primary's answer. */
+    private void perTarget(java.util.function.Predicate<LivingEntity> test, SkillAction.When w, SkillContext ctx) {
+        if (w.action() instanceof SkillAction.Drawn || w.action() instanceof SkillAction.Sound) {
+            if (ctx.primary() != null && test.test(ctx.primary())) run(w.action(), ctx);
+            return;
+        }
+        java.util.function.Predicate<LivingEntity> prev = filter;
+        filter = prev == null ? test : prev.and(test);
+        try {
+            run(w.action(), ctx);
+        } finally {
+            filter = prev;
+        }
+    }
+
+    /** Blocks a hop covers per block/tick of launch speed: nine ticks in the air under vanilla drag, then a short slide. */
+    private static final double HOP_REACH = 6.8;
+
+    private void hop(SkillAction.Hop h, SkillContext ctx) {
+        Player p = ctx.caster();
+        PlayerSession s = sessions.active(p);
+        CasterState st = s == null ? null : s.attachment(CasterState.KEY);
+        if (st != null && st.motion != null || !combat.canAct(p)) return;
+        Vector v = Geometry.horizontal(p.getLocation().getYaw()).multiply(-h.distance() / HOP_REACH);
+        p.setVelocity(v.setY(h.lift()));
+        p.setFallDistance(0);
+    }
+
+    private void dart(SkillAction.Dart d, SkillContext ctx) {
+        Player p = ctx.caster();
+        PlayerSession s = sessions.active(p);
+        if (s == null) return;
+        List<UUID> struck = s.attachment(CasterState.KEY, CasterState::new).struck;
+        LivingEntity next = null;
+        int bestRank = Integer.MAX_VALUE;
+        double bestD = 0;
+        for (LivingEntity e : p.getWorld().getNearbyLivingEntities(p.getLocation(), d.range(), 4, d.range())) {
+            if (!targets.isEnemy(p, e)) continue;
+            double dist = e.getLocation().distanceSquared(p.getLocation());
+            int rank = struck.indexOf(e.getUniqueId()); // -1: not struck yet; later in the list = more recent
+            if (dist > d.range() * d.range() || rank > bestRank || rank == bestRank && dist >= bestD) continue;
+            if (!TargetFinder.clearPath(p.getWorld(), p.getEyeLocation().toVector(), e.getBoundingBox().getCenter())) continue;
+            next = e;
+            bestRank = rank;
+            bestD = dist;
+        }
+        if (next == null) return;
+        struck.remove(next.getUniqueId());
+        struck.add(next.getUniqueId());
+        if (struck.size() > 24) struck.removeFirst();
+        double near = d.reach() + next.getWidth() / 2 + 0.8;
+        Vector to = next.getLocation().toVector().subtract(p.getLocation().toVector()).setY(0);
+        boolean ahead = to.lengthSquared() < 1e-6 || to.clone().normalize().dot(Geometry.horizontal(p.getLocation().getYaw())) > 0.5;
+        if (to.lengthSquared() > near * near || !ahead) {
+            // walled off: no hit from afar
+            if (!Footing.approach(p, next, d.reach()) && to.lengthSquared() > near * near) return;
+            to = next.getLocation().toVector().subtract(p.getLocation().toVector()).setY(0);
+        }
+        Vector dir = to.lengthSquared() < 1e-6 ? ctx.direction() : to.normalize();
+        run(d.actions(), ctx.withOrigin(TargetFinder.center(next)).withPrimary(next).withDirection(dir));
     }
 
     /** {@code previous_skill}: no previous skill counts as different. */

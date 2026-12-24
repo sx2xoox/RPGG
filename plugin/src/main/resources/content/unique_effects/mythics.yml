@@ -19,7 +19,7 @@ mythic_wedge_of_belfry:
 mythic_split_fletching:
   items: [mythic_split_fletching]
   name: 다섯 갈래 깃
-  description: [관통 사격이 화살 다섯 발을 부채꼴로 쏘고, 다섯 발 모두 끝까지 꿰뚫는다. 한 발의 위력은 45%다. 12칸 넘게 떨어진 적을 맞히면 공명력을 1% 되찾는다(0.5초에 한 번).]
+  description: [관통 사격이 화살 다섯 발을 부채꼴로 쏘고, 다섯 발 모두 끝까지 꿰뚫는다. 한 발의 위력은 45%다. 12칸 넘게 떨어진 적을 맞히면 공명력을 1% 되찾는다(0.5초에 한 번). 쌍단검을 들면 파고든 끝에서 앞쪽을 다섯 갈래로 더 찌른다.]
   axis: [ranged]
   skill_patch: [mythic_seeker_fan, mythic_seeker_fan_pierce]
   procs:

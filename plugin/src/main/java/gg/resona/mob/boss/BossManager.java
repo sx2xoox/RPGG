@@ -102,7 +102,7 @@ public final class BossManager {
         }
         m.plateDirty = true;
         Location at = m.entity.getLocation();
-        Telegraphs.burst(at, 3, m.def.attackElement());
+        Telegraphs.impact(at, 0, 4, m.def.attackElement());
         Telegraphs.puff(Particle.SONIC_BOOM, at.clone().add(0, m.entity.getHeight() / 2, 0), 1, 0, 0);
         for (Player p : viewers(m)) {
             p.playSound(at, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.7f, 1.2f);

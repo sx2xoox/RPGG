@@ -6,6 +6,7 @@ import gg.resona.clazz.skill.SkillAction;
 import gg.resona.combat.Element;
 import gg.resona.core.content.ContentContext;
 import gg.resona.core.content.ContentParser;
+import gg.resona.item.model.WeaponType;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
@@ -35,12 +36,31 @@ public final class EngravingParser implements ContentParser<EngravingDef> {
         boolean hidden = ctx.bool(s, "hidden", false);
         if (description.isEmpty()) ctx.error(s, "description", "required description missing");
         int tier = hidden ? 1 : ctx.requireInt(s, "tier", 1, 4);
-        List<EngravingChange> changes = new ArrayList<>();
         ConfigurationSection c = ctx.section(s, "changes");
         if (c == null) {
             ctx.error(s, "changes", "required changes missing");
             return new EngravingDef(id, skill, kind, name, description, tier, List.of(), hidden);
         }
+        List<EngravingChange> changes = changes(c, ctx);
+        if (changes.isEmpty()) ctx.error(s, "changes", "engraving changes nothing");
+        Map<WeaponType, EngravingDef> variants = new LinkedHashMap<>();
+        ConfigurationSection bw = ctx.section(s, "by_weapon");
+        if (bw != null) for (String key : bw.getKeys(false)) {
+            ConfigurationSection v = ctx.section(bw, key);
+            WeaponType type = WeaponType.byId(key);
+            if (type == null || v == null) {
+                ctx.error(bw, key, "expected a weapon type with name, description or changes");
+                continue;
+            }
+            List<EngravingChange> own = v.contains("changes") ? changes(ctx.section(v, "changes"), ctx) : changes;
+            variants.put(type, new EngravingDef(id, skill, kind, v.getString("name", name),
+                    v.contains("description") ? ctx.strings(v, "description") : List.copyOf(description), tier, List.copyOf(own), hidden));
+        }
+        return new EngravingDef(id, skill, kind, name, List.copyOf(description), tier, List.copyOf(changes), hidden, Map.copyOf(variants));
+    }
+
+    private List<EngravingChange> changes(ConfigurationSection c, ContentContext ctx) {
+        List<EngravingChange> changes = new ArrayList<>();
         // fixed order regardless of YAML key order: replace → element → form → add → scale
         if (c.contains("replace")) changes.add(new EngravingChange.Replace(skills.actions(ctx, c, "replace", 0, 0)));
         if (c.contains("element") || c.contains("statuses")) {
@@ -62,10 +82,10 @@ public final class EngravingParser implements ContentParser<EngravingDef> {
             ConfigurationSection f = ctx.section(c, "form");
             if (f != null) changes.add(form(f, ctx));
         }
-        if (c.contains("add") || c.contains("add_on_cast")) {
+        if (c.contains("add") || c.contains("add_on_cast") || c.contains("add_on_path")) {
             List<SkillAction> impact = skills.actions(ctx, c, "add", 0, 0);
             List<SkillAction> onCast = skills.actions(ctx, c, "add_on_cast", 0, 0);
-            changes.add(new EngravingChange.Add(impact, onCast));
+            changes.add(new EngravingChange.Add(impact, onCast, skills.actions(ctx, c, "add_on_path", 1, 0)));
         }
         double power = num(ctx, c, "power", 1, 0.1, 3);
         double cooldown = num(ctx, c, "cooldown", 1, 0.2, 4);
@@ -73,8 +93,7 @@ public final class EngravingParser implements ContentParser<EngravingDef> {
         double castTime = num(ctx, c, "cast_time", 1, 0, 4);
         if (power != 1 || cooldown != 1 || cost != 1 || castTime != 1)
             changes.add(new EngravingChange.Scale(power, cooldown, cost, castTime));
-        if (changes.isEmpty()) ctx.error(s, "changes", "engraving changes nothing");
-        return new EngravingDef(id, skill, kind, name, List.copyOf(description), tier, List.copyOf(changes), hidden);
+        return changes;
     }
 
     private static EngravingChange.Form form(ConfigurationSection f, ContentContext ctx) {

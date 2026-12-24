@@ -241,6 +241,11 @@ public final class TalentCombatListener implements Listener {
         }
 
         @Override
+        public boolean blades() {
+            return engine.family(self) == gg.resona.item.model.WeaponType.DAGGERS;
+        }
+
+        @Override
         public boolean selfHas(String status) {
             return combat.hasEffect(self.player(), status);
         }

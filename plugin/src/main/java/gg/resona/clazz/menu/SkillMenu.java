@@ -111,7 +111,7 @@ public final class SkillMenu extends Menu {
     // ------------------------------------------------------------------ icons
 
     private Component skillName(SkillDef def) {
-        return Text.mm(def.name());
+        return Text.mm(skills.resolved(session, def).name());
     }
 
     private ItemStack skillIcon(SkillDef def) {

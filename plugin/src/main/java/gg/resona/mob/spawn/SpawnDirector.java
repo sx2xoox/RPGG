@@ -321,7 +321,7 @@ public final class SpawnDirector {
     private void announce(ActiveMob m) {
         Location at = m.entity.getLocation();
         Telegraphs.puff(Particle.SCULK_SOUL, at.clone().add(0, 0.5, 0), 40, 1.2, 0.05);
-        Telegraphs.burst(at, 3.5, m.def.attackElement());
+        Telegraphs.impact(at, 0, 4.5, m.def.attackElement());
         for (Player p : at.getWorld().getNearbyPlayers(at, 64)) {
             p.playSound(at, Sound.ENTITY_WARDEN_EMERGE, 0.8f, 1.1f);
             Messages.send(p, "mob.spawn.announce", Text.ph("name", m.displayName()));

@@ -51,7 +51,7 @@ public final class EngravingMenu extends Menu {
 
     @Override
     protected Component title() {
-        return Menu.title("menu.bg.engrave", Messages.get("clazz.engrave.title", Text.ph("skill", Text.mm(skill.name()))));
+        return Menu.title("menu.bg.engrave", Messages.get("clazz.engrave.title", Text.ph("skill", skillName())));
     }
 
     private boolean alive() {
@@ -62,8 +62,8 @@ public final class EngravingMenu extends Menu {
     protected void render() {
         if (!alive()) return;
         set(4, Button.display(skillIcon()));
-        List<EngravingDef> list = service.engravings(skill.id());
-        EngravingDef worn = service.worn(session, skill.id());
+        List<EngravingDef> list = service.engravings(skill.id()).stream().map(e -> service.shown(session, e)).toList();
+        EngravingDef worn = service.shown(session, service.worn(session, skill.id()));
         for (int i = 0; i < CARDS.length; i++) {
             if (i >= list.size()) {
                 clear(CARDS[i]);
@@ -81,6 +81,11 @@ public final class EngravingMenu extends Menu {
         set(49, Button.display(summary()));
     }
 
+    /** The skill's name with the weapon in hand. */
+    private net.kyori.adventure.text.Component skillName() {
+        return Text.mm(skills.resolved(session, skill).name());
+    }
+
     private int rank() {
         return Math.max(1, service.rank(session, skill.id()));
     }
@@ -89,7 +94,7 @@ public final class EngravingMenu extends Menu {
         Material mat = Material.matchMaterial(skill.material());
         SkillDef now = skills.resolved(session, skill);
         ItemBuilder b = ItemBuilder.of(mat == null || !mat.isItem() ? Material.PAPER : mat).model(PackModels.pick(skill.icon(), null))
-                .name(Messages.item("clazz.engrave.skill_name", Text.ph("name", Text.mm(skill.name())), Text.ph("rank", service.rank(session, skill.id())),
+                .name(Messages.item("clazz.engrave.skill_name", Text.ph("name", skillName()), Text.ph("rank", service.rank(session, skill.id())),
                         Text.ph("max", Scaled.MAX_RANK)));
         for (String line : now.description()) b.lore(LoreWrap.wrap(Text.item("<c:muted>" + line + "</c:muted>"), LoreWrap.WIDTH, false));
         b.blankLine();
@@ -190,7 +195,7 @@ public final class EngravingMenu extends Menu {
             switch (r) {
                 case OK -> {
                     viewer.playSound(Sound.sound(org.bukkit.Sound.BLOCK_ENCHANTMENT_TABLE_USE, Sound.Source.PLAYER, 1f, 1.1f));
-                    Messages.send(viewer, "clazz.engrave.msg.unlocked", Text.ph("name", Text.mm(e.name())), Text.ph("skill", Text.mm(skill.name())));
+                    Messages.send(viewer, "clazz.engrave.msg.unlocked", Text.ph("name", Text.mm(e.name())), Text.ph("skill", skillName()));
                 }
                 case MASTERY -> deny("clazz.engrave.msg.need_mastery");
                 case ITEMS -> deny("clazz.engrave.msg.need_items");
@@ -215,8 +220,8 @@ public final class EngravingMenu extends Menu {
             case OK -> {
                 viewer.playSound(Sound.sound(wearing == null ? org.bukkit.Sound.BLOCK_AMETHYST_CLUSTER_BREAK
                         : org.bukkit.Sound.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.PLAYER, 1f, 1.2f));
-                if (wearing == null) Messages.send(viewer, "clazz.engrave.msg.removed", Text.ph("skill", Text.mm(skill.name())));
-                else Messages.send(viewer, "clazz.engrave.msg.worn", Text.ph("name", Text.mm(wearing.name())), Text.ph("skill", Text.mm(skill.name())));
+                if (wearing == null) Messages.send(viewer, "clazz.engrave.msg.removed", Text.ph("skill", skillName()));
+                else Messages.send(viewer, "clazz.engrave.msg.worn", Text.ph("name", Text.mm(wearing.name())), Text.ph("skill", skillName()));
             }
             case PLACE -> deny("clazz.engrave.msg.place");
             case COMBAT -> deny("clazz.engrave.msg.combat");
