@@ -109,7 +109,7 @@ healing_chant:
             - {type: sound, sound: block.amethyst_block.chime, volume: 1.0, pitch: 1.3, at: primary}
             - {type: sound, sound: block.note_block.chime, volume: 0.6, pitch: 1.6, at: primary}
             - {type: drawn, book: sigil_bell, color: set, scale: 1.3, hold: 2, stay: 12, at: primary, spin: 60}
-            - {type: drawn, book: aura, color: set, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 14, at: primary}
+            - {type: drawn, book: aura, color: set, scale: 1.31, tall: 0.5, y: 0, hold: 2, stay: 14, at: primary}
             - {type: drawn, book: flare, color: holy, scale: 1.4, y: 1.2, at: primary}
 
 bell_of_judgment:
@@ -359,7 +359,7 @@ resonance_hymn:
             - {type: sound, sound: block.note_block.chime, volume: 0.5, pitch: 1.4}
             - {type: drawn, book: wave, color: set, scale: 6, at: origin, hold: 2}
             - {type: drawn, book: toll, color: set, scale: 0.8, y: 2.9, hold: 4, stay: 16, at: origin}
-        - {type: drawn, book: aura, color: set, scale: 1.31, tall: 1.34, y: 0, hold: 2, stay: 20, at: primary}
+        - {type: drawn, book: aura, color: set, scale: 1.31, tall: 0.5, y: 0, hold: 2, stay: 20, at: primary}
 
 echo_wave:
   class: cantor
