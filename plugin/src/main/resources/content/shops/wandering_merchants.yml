@@ -25,7 +25,7 @@ wandering_tinker:
           item: reforge_stone_3
           price: 880
           limit: {amount: 3, per: weekly}
-          requires: {level: 45}
+          requires: {level: 100}
         drill:
           item: resonant_drill
           price: 520
