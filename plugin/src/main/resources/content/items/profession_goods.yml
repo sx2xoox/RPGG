@@ -348,7 +348,7 @@ bear_tonic_1:
   material: potion
   stack: 16
   sell_value: 28
-  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +10, 받는 피해 감소 +1%.", 탕약 효과는 하나만 유지된다.]
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 활력 +10, 받는 피해 감소 +1%.", 탕약 효과는 하나만 유지된다.]
   tags: [elixir, buff, alchemy]
 
 bear_tonic_2:
@@ -358,7 +358,7 @@ bear_tonic_2:
   material: potion
   stack: 16
   sell_value: 72
-  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +25, 받는 피해 감소 +2%.", 탕약 효과는 하나만 유지된다.]
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 활력 +25, 받는 피해 감소 +2%.", 탕약 효과는 하나만 유지된다.]
   tags: [elixir, buff, alchemy]
 
 bear_tonic_3:
@@ -368,7 +368,7 @@ bear_tonic_3:
   material: potion
   stack: 16
   sell_value: 132
-  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +45, 받는 피해 감소 +3%.", 탕약 효과는 하나만 유지된다.]
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 활력 +45, 받는 피해 감소 +3%.", 탕약 효과는 하나만 유지된다.]
   tags: [elixir, buff, alchemy]
 
 bear_tonic_4:
@@ -378,7 +378,7 @@ bear_tonic_4:
   material: potion
   stack: 16
   sell_value: 208
-  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 체력 +70, 받는 피해 감소 +4%.", 탕약 효과는 하나만 유지된다.]
+  description: [설원 사냥꾼들은 겨울잠 자는 곰 기운을 받는다고 말한다., "마시면 30분 동안 활력 +70, 받는 피해 감소 +4%.", 탕약 효과는 하나만 유지된다.]
   tags: [elixir, buff, alchemy]
 
 oak_fishing_rod:

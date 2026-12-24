@@ -20,11 +20,14 @@ SCALE = 2.9
 SWING = ["atk_wind", "atk_in"]
 FRAMES = ["", "a", "b", "atk", "cast", *SWING, "p2", "p2_a", "p2_b", "p2_atk", "p2_cast", *("p2_" + x for x in SWING)]
 
-STEEL = mottle(["24273a", "343850", "474c66", "61677f"], seed=61, f=.26, top=.16)
-STEELD = mottle(["12131e", "1b1d2c", "272a3d"], seed=62, f=.3)
-ICE = mottle(["86a3b4", "abc4cf", "cfdfe3", "f0f5f4"], seed=63, f=.3, top=.14)
-ICED = mottle(["5f7c92", "7f9bae", "a3bcc8"], seed=64, f=.35)
-CLOTH = mottle(["1b2138", "262f4d", "354063"], seed=65, f=.35)
+ICE = mottle(["9dbccb", "c2dbe4", "e2f0f3", "fbffff"], seed=63, f=.3, top=.14)
+ICED = mottle(["7296ad", "93b4c6", "b9d3de"], seed=64, f=.35)
+
+
+# the game shades sides to .6-.8: the steel is painted lighter than the concept so that it lands on it
+STEEL = mottle(["3a3e4f", "4d5165", "62667c", "7d8297"], seed=61, f=.26, top=.16)
+STEELD = mottle(["1f222f", "2c3042", "3d4257"], seed=62, f=.3)
+CLOTH = mottle(["262d42", "38435f", "4e5b7a"], seed=65, f=.35)
 LEATH = mottle(["2a2020", "3b2c2a", "4f3c37"], seed=66, f=.4)
 BONE = mottle(["8c8676", "b4ad9a", "d2ccb9"], seed=67, f=.35)
 DARK, BLUE = flat("05060c"), flat("2f55e8")
@@ -38,7 +41,7 @@ def rimed(base, seed, lo, hi, up=True):
         t = t if up else 1 - t
         j = noise(p, .55, seed) * .9 - .45
         c = base(p, n)
-        return np.where((t + j > .62)[:, None], ICE(p, n), np.where((t + j > .5)[:, None], ICED(p, n), c))
+        return np.where((t + j > .60)[:, None], ICE(p, n), np.where((t + j > .47)[:, None], ICED(p, n), c))
     return f
 
 
@@ -165,6 +168,7 @@ def hooves(s, P):
             q = look(an - kn)
             s.box("kn" + n, kn, (3.6, 3.7, 3.0), ICE, q)
             s.box("gr" + n, kn + (an - kn) * .55, (3.3, 3.4, 2.6), STEEL, q)
+            s.box("gi" + n, kn + (an - kn) * .32, (3.45, 3.55, .8), ICED, q)
             s.box("st" + n, kn + (an - kn) * .8, (3.4, 3.5, .6), LEATH, q)
             r = np.eye(3) if not up else look(kn - ft) @ rot(x=90)
             s.box("fe" + n, ft + r @ V3(0, 5.2, .2), (4.1, 2.6, 4.2), ICE, r)
@@ -206,6 +210,7 @@ def rider(s, P):
             q = rot(x=24, z=-6 * x)
             for j in range(3):
                 s.box(f"tas{k}{j}", V3(9.0 * x, 52 - 3.8 * j, -.5 - 1.8 * j), (1.6, 2.3, 4.4), STEEL if j % 2 else STEELD, q)
+                s.box(f"tai{k}{j}", V3(9.0 * x, 52 - 3.8 * j, -.5 - 1.8 * j) + q @ V3(0, -2.2, 0), (1.75, .45, 4.55), ICED, q)
             plate(s, "knee" + k, (10.6 * x, 44.5, -8), (2.6, 2.8, 2.8), rot(x=-12), seed=80)
             s.box("shin" + k, (10.6 * x, 37.0, -6.5), (2.5, 5.4, 2.6), STEEL, rot(x=-12))
             s.box("ank" + k, (10.6 * x, 31.6, -6.4), (2.9, 1.2, 3.4), ICE)
@@ -238,8 +243,8 @@ def rider(s, P):
 
 def helm(s, c):
     b = lambda n, p, h, m, q=np.eye(3), g=0: s.box("h" + n, c + V3(*p), h, m, q, g)  # noqa: E731
-    b("bar", (0, 0, .3), (6.2, 7.2, 6.0), STEEL)
-    b("top", (0, 7.4, .3), (5.4, .8, 5.2), STEELD)
+    b("bar", (0, 0, .3), (6.2, 7.2, 6.0), s.held(rimed(STEEL, 86, -14, 12), np.eye(3), c + V3(0, 0, .3)))
+    b("top", (0, 7.4, .3), (5.4, .8, 5.2), ICE)
     b("rim", (0, -6.8, .1), (6.6, .9, 6.4), STEELD)
     b("bandv", (0, 1.4, -6.1), (1.0, 7.0, .6), ICED)
     b("bandh", (0, 4.0, -6.0), (6.3, .9, .5), STEELD)
@@ -299,7 +304,7 @@ def shield(s, P):
     s.beam("fo", el, c + V3(2.5, 0, 0), 3.0, 3.0, STEEL)
     r = P["R"] @ rot(y=52, z=9)
     b = lambda n, p, h, m, q=np.eye(3): s.box(n, c + r @ V3(*p), h, m, r @ q)  # noqa: E731
-    b("fld", (0, 0, 0), (7.6, 14.0, 1.0), local(STEEL, r, c))
+    b("fld", (0, 0, 0), (7.6, 14.0, 1.0), local(rimed(STEEL, 87, -26, 20), r, c))
     b("bck", (0, 0, 1.2), (6.8, 13.0, .4), LEATH)
     for u in (-1, 1):
         b(f"rv{u}", (8.0 * u, 0, -.3), (.9, 14.8, 1.5), ICE)

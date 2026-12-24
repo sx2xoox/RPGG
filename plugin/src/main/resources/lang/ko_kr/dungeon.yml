@@ -129,7 +129,7 @@ dungeon:
       tier:
         name: "<c:accent>균열 단계 +<tier></c:accent>"
         keystone: "<c:muted>열 수 있는 최고 단계</c:muted> <c:accent>+<keystone></c:accent>"
-        health: "<c:muted>적 체력</c:muted> <c:hp><value></c:hp>"
+        health: "<c:muted>적 생명력</c:muted> <c:hp><value></c:hp>"
         damage: "<c:muted>적 공격력</c:muted> <c:fire><value></c:fire>"
         ilvl: "<c:muted>보상 아이템 레벨</c:muted> <c:text><ilvl></c:text>"
         ilvl_ascended: "<c:muted>보상 아이템 레벨</c:muted> <c:legendary><ilvl> · 승천</c:legendary>"

@@ -10,7 +10,7 @@ stat:
   strength: 힘
   dexterity: 민첩
   intelligence: 지능
-  vitality: 체력
+  vitality: 활력
   spirit: 정신
   max_health: 최대 생명력
   health_percent: 생명력 증가

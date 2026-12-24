@@ -69,7 +69,7 @@ mob:
     warden_none: "<prefix><c:success>묘비를 전부 부숨</c:success> <c:muted>· 점호 취소</c:muted>"
     sluice_wheel: "<prefix><c:text>물이 깊을수록 모든 공격이 커짐</c:text> <c:muted>· 정면에서 가슴의 핸들을 치면 물이 빠짐</c:muted>"
     sluice_deep: "<prefix><c:danger>물이 깊음</c:danger> <c:muted>· 발밑에서 뿌리가 솟고 걸음이 느려짐</c:muted>"
-    sluice_drink: "<prefix><c:text>뿌리가 물을 빨아올림</c:text> <c:muted>· 고인 물만큼 체력을 회복함</c:muted>"
+    sluice_drink: "<prefix><c:text>뿌리가 물을 빨아올림</c:text> <c:muted>· 고인 물만큼 생명력을 회복함</c:muted>"
     choir_mouths: "<prefix><c:text>두건의 입 모양이 다음 마디를 알려 줌</c:text> <c:muted>· 세로는 위에서 떨어짐, 동그라미는 바깥으로 퍼짐, 가로는 바닥을 훑음</c:muted>"
     choir_lost: "<prefix><c:success>박자 흐트러짐</c:success> <c:muted>· 다음 마디 취소</c:muted>"
     bell_clapper: "<prefix><c:text>종이 덮치면 안에 갇힘</c:text> <c:muted>· 안팎에서 세 번 치면 종이 울리고 풀려남</c:muted>"

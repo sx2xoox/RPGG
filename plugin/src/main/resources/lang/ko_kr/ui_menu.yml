@@ -157,7 +157,7 @@ ui:
       damage_reduction: "<c:dim>  └ 모든 피해에 곱연산 적용 · 최대 <cap></c:dim>"
       dodge: "<c:dim>  └ 공격을 완전히 피할 확률 · 최대 <cap></c:dim>"
       thorns: "<c:dim>  └ 근접 공격자에게 <value> 반사</c:dim>"
-      health_parts: "<c:dim>  └ 기본 <base> + 체력 <vit> + 장비 등 <flat></c:dim>"
+      health_parts: "<c:dim>  └ 기본 <base> + 활력 <vit> + 장비 등 <flat></c:dim>"
       health_regen: "<c:dim>  └ 초당 회복 · 전투 중 <combat></c:dim>"
       mana_parts: "<c:dim>  └ 기본 <base> + 지능 <int> + 정신 <spi> + 장비 등 <flat></c:dim>"
       mana_regen: "<c:dim>  └ 초당 회복 · 정신 <spi> 포함</c:dim>"

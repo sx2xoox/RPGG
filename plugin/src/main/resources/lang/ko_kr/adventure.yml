@@ -41,7 +41,7 @@ adventure:
       invasion_open: "균열이 열리는 중"
       invasion: "<wave> / <total> 물결 · 남은 적 <alive>"
       caravan: "도착까지 <progress>% · 수레 <hp>%"
-      rare_monster: "체력 <hp>%"
+      rare_monster: "생명력 <hp>%"
       rare_monster_gone: "자취를 감췄다"
       merchant: "<minutes>분쯤 더 머문다"
       shard_fall_hum: "가운데 수정이 운다 · 깨울지 정할 때"

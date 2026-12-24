@@ -73,7 +73,7 @@ admin:
     character: "<c:muted>캐릭터</c:muted> <c:text>#<id></c:text> <c:dim>슬롯 <slot> ·</c:dim> <c:text><class></c:text> <c:dim>· Lv.<level> · 공명 <paragon> · 경험치 <xp>/<need> · 플레이 <playtime></c:dim>"
     summary: "<c:muted>슬롯 <slot></c:muted> <c:text>#<id> <class></c:text> <c:dim>Lv.<level> · 공명 <paragon> · 플레이 <playtime> · 최근 <last></c:dim>"
     wallet: "<c:muted>지갑</c:muted> <c:text><balances></c:text>"
-    attributes: "<c:muted>능력치 분배</c:muted> <c:text>힘 <str> · 민첩 <dex> · 지능 <int> · 체력 <vit> · 정신 <spi></c:text> <c:dim>· 미분배 <unspent> · 초기화 <resets>회</c:dim>"
+    attributes: "<c:muted>능력치 분배</c:muted> <c:text>힘 <str> · 민첩 <dex> · 지능 <int> · 활력 <vit> · 정신 <spi></c:text> <c:dim>· 미분배 <unspent> · 초기화 <resets>회</c:dim>"
     stats: "<c:muted>상태</c:muted> <c:text>생명력 <hp> · 공명력 <mp> · 방어 <armor> · 치명타 <crit></c:text> <c:dim>· 전투 중 <combat></c:dim>"
     sections: "<c:muted>데이터 (<kind>)</c:muted> <c:dim><ids></c:dim>"
     "yes": "예"
