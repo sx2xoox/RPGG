@@ -739,8 +739,14 @@ public final class RiftBuilder {
             for (int y = h; y > h - 4; y--) put(x, y, z, LIGHT_CHAIN);
             put(x, h - 4, z, LIGHT_HANGING);
         }
-        // the dais glows from below
-        put(r.cx(), 0, r.cz(), LIGHT_BLOCK);
+        // lamps set flush into the floor: the heart and rim of the dais, then the inlaid ring around it. The walls and
+        // chandeliers are too far to reach the middle, and nothing may stand in the guardian's way
+        put(r.cx(), 1, r.cz(), LIGHT_BLOCK);
+        for (int i = 0; i < 8; i++) {
+            double a = i * Math.PI / 4;
+            put(r.cx() + (int) Math.round(Math.cos(a) * 4), 1, r.cz() + (int) Math.round(Math.sin(a) * 4), LIGHT_BLOCK);
+            put(r.cx() + (int) Math.round(Math.cos(a) * 11), 0, r.cz() + (int) Math.round(Math.sin(a) * 11), LIGHT_BLOCK);
+        }
         corners(r, reserved, 5);
         edgeClutter(r, reserved, 0.04);
         f.guardian = new int[]{r.cx(), 2, r.cz()};
