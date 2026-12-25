@@ -22,9 +22,17 @@ import preview_mobs as pm  # noqa: E402
 
 ROOT = HERE.parents[1]
 OUT = ROOT / "resourcepack" / "build" / "previews" / "boss_remake"
-CONCEPT = {"velkar": ROOT / "docs" / "concepts" / "velkar_concept_king.png",
-           "silent_king_orvin": ROOT / "docs" / "concepts" / "bosses" / "04_orvin_turnaround.webp",
-           "archbishop_serban": ROOT / "docs" / "concepts" / "bosses" / "07_servan_turnaround.webp"}
+_C = ROOT / "docs" / "concepts" / "bosses"
+CONCEPT = {mob: _C / f"{f}_turnaround.webp" for mob, f in {
+    "bandit_king_bran": "01_bran", "cog_queen_clocara": "02_clokara", "mirror_queen_isera": "03_isera",
+    "silent_king_orvin": "04_orvin", "bog_matron_hessa": "05_hesa", "devourer_amur": "06_amur",
+    "archbishop_serban": "07_servan", "herald_of_silence": "08_herald", "sawmill_ox": "09_sawmill_bull",
+    "dune_whale": "10_sandwhale", "ferry_crane": "11_ferry_crane", "pit_catcher": "12_catcher",
+    "rift_millstone": "13_millstone", "rift_winch": "14_chain_winch", "rift_mirror_tailor": "15_glass_tailor",
+    "rift_crypt_warden": "16_crypt_veteran", "rift_sluice_root": "17_root_keeper",
+    "rift_choir_conductor": "18_conductor", "rift_tongueless_bell": "19_clapperless_bell",
+    "rift_veil_fold": "20_veil_hem"}.items()}
+CONCEPT["velkar"] = ROOT / "docs" / "concepts" / "velkar_concept_king.png"
 NIGHT = (16, 16, 26)
 
 
@@ -122,11 +130,19 @@ def concept_sheet(d, mob, rows, out):
     fs = faces_for(d, rows[0][1])
     pts = np.concatenate([f[0] for f in fs])
     lo, hi = pts.min(axis=0), pts.max(axis=0)
-    ppb = (cell[1] - 40) / (hi[1] - lo[1] + 0.2)
-    ppb = min(ppb, (cell[0] - 20) / (hi[0] - lo[0] + 0.6))
-    org = (cell[0] / 2, cell[1] - 16 - (-lo[1]) * ppb)
-    a = render(fs, (20, 8), cell, ppb, org, (46, 50, 62))
-    b = render(fs, (-25, 8), cell, ppb, org, NIGHT)
+    # a long body (whale, pit lord, ox) gets a side view instead of the second quarter, and both are fitted whole
+    long = hi[2] - lo[2] > 1.35 * (hi[1] - lo[1])
+    shots = []
+    for view, bg in (((20, 8), (46, 50, 62)), ((78, 6) if long else (-25, 8), NIGHT)):
+        ya = np.radians(view[0])
+        best = None
+        for sgn in (1, -1):         # whichever way the raster turns, take the wider span
+            u = pts[:, 0] * np.cos(ya) + sgn * pts[:, 2] * np.sin(ya)
+            w = max(abs(u.min()), abs(u.max()))
+            best = w if best is None else max(best, w)
+        ppb = min((cell[1] - 60) / (hi[1] - lo[1] + .12 * (hi[2] - lo[2]) + .2), (cell[0] / 2 - 12) / best)
+        shots.append(render(fs, view, cell, ppb, (cell[0] / 2, cell[1] / 2 + (hi[1] + lo[1]) / 2 * ppb), bg))
+    a, b = shots
     parts = []
     if cpath and cpath.exists():
         c = Image.open(cpath).convert("RGBA")
@@ -138,7 +154,7 @@ def concept_sheet(d, mob, rows, out):
     x = 0
     big, small = pm.font()
     dr = ImageDraw.Draw(im)
-    labels = (["concept"] if len(parts) == 3 else []) + ["model 3/4 (left)", "model 3/4 (right), night bg"]
+    labels = (["concept"] if len(parts) == 3 else []) + ["model 3/4 (left)", "model side, night bg" if long else "model 3/4 (right), night bg"]
     for p, lab in zip(parts, labels):
         im.paste(p, (x, 30))
         dr.text((x + 8, 6), lab, fill=(240, 232, 210), font=big)
